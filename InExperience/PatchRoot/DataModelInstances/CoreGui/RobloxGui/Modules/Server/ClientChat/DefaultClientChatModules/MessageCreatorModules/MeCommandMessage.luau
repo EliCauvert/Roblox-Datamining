@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script.Parent.Parent
 local ChatSettingsModule = require(Parent:WaitForChild("ChatSettings"))
 local ChatConstantsModule = require(Parent:WaitForChild("ChatConstants"))
 local UtilModule = require(script.Parent:WaitForChild("Util"))
@@ -24,8 +27,6 @@ function CreateMeCommandMessageLabel(p1, OriginalChannel)
 		-- upvalues: p1 (copy), BaseMessage2 (copy), UtilModule (upval), NewNumberOfSpaces (ref)
 		if p1.IsFiltered then
 			BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. UtilModule:SanitizeForRichText(p2.FromSpeaker .. " " .. string.sub(p2.Message, 5))
-			
-			return
 		else
 			BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. string.rep("_", utf8.len(utf8.nfcnormalize(p2.FromSpeaker)) + (p2.MessageLengthUtf8 or p2.MessageLength) - 4)
 		end
@@ -38,7 +39,7 @@ function CreateMeCommandMessageLabel(p1, OriginalChannel)
 		return UtilModule:GetMessageHeight(BaseMessage2, BaseMessage, p2)
 	end
 	
-	local config = {
+	local Map = {
 		[BaseMessage2] = {
 			TextTransparency = { FadedIn = 0, FadedOut = 1 },
 			TextStrokeTransparency = { FadedIn = 0.75, FadedOut = 1 }
@@ -46,12 +47,12 @@ function CreateMeCommandMessageLabel(p1, OriginalChannel)
 	}
 	
 	if AddChannelButtonToBaseMessageResult then
-		config[AddChannelButtonToBaseMessageResult] = {
+		Map[AddChannelButtonToBaseMessageResult] = {
 			TextTransparency = { FadedIn = 0, FadedOut = 1 },
 			TextStrokeTransparency = { FadedIn = 0.75, FadedOut = 1 }
 		}
 	end
-	local FadeFunctions, FadeFunctions2, FadeFunctions3 = UtilModule:CreateFadeFunctions(config)
+	local FadeFunctions, FadeFunctions2, FadeFunctions3 = UtilModule:CreateFadeFunctions(Map)
 	
 	return {
 		[UtilModule.KEY_BASE_FRAME] = BaseMessage,

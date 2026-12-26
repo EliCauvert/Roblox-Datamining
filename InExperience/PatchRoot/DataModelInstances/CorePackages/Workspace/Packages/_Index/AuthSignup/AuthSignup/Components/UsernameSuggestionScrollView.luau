@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AuthSignup").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script:FindFirstAncestor("AuthSignup").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -11,13 +14,13 @@ return function(p1)
 	-- upvalues: ReactModule (copy), FoundationModule (copy), UsernameSuggestionShownFunction (copy), EventStreamConstants (copy), View (copy), ScrollBarVisibility (copy)
 	local Elements = {}
 	
-	for i, suggestionUsername in ipairs(p1.suggestionUsernames) do
+	for i, SuggestionUsername in ipairs(p1.suggestionUsernames) do
 		Elements[i] = ReactModule.createElement(FoundationModule.Pill, {
 			isDisabled = false,
-			text = suggestionUsername,
+			text = SuggestionUsername,
 			onActivated = function()
-				-- upvalues: p1 (copy), suggestionUsername (copy)
-				p1.onUsernameSelected(suggestionUsername)
+				-- upvalues: p1 (copy), SuggestionUsername (copy)
+				p1.onUsernameSelected(SuggestionUsername)
 			end
 		})
 	end

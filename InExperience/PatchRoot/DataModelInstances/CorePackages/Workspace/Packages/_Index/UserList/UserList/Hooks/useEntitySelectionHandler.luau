@@ -1,4 +1,7 @@
-﻿local UserList = script:FindFirstAncestor("UserList")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -21,7 +24,7 @@ return function(Callback, p1)
 			
 			return
 		end
-		local config = {
+		local Data = {
 			name = AppPage.ProfilePlatform,
 			detail = Detail,
 			extraProps = {
@@ -31,11 +34,9 @@ return function(Callback, p1)
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-			
-			return
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			UseDispatchResult(NavigateDownFunction(config))
+			UseDispatchResult(NavigateDownFunction(Data))
 		end
 	end, { Callback, UseDispatchResult, p1 or false }))
 end

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script.Parent.Parent
 local CaptureServiceModule = require(Parent.Services.CaptureService)
 local ExternalShareSourceTypeModule = require(Parent.Enums.ExternalShareSourceType)
 local PromptDismissedModule = require(Parent.Actions.PromptDismissed)
@@ -26,7 +29,9 @@ return function(PromptId, p1, Accepted)
 						if Content.Object ~= nil then
 							if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then
 								if CaptureInfo.CaptureTime ~= Content.Object.CaptureTime then return end
-							elseif CaptureInfo.type == CaptureTypeModule.Video and CaptureInfo.videoCapture.CaptureTime ~= Content.Object.CaptureTime then return end
+							elseif CaptureInfo.type == CaptureTypeModule.Video and CaptureInfo.videoCapture.CaptureTime ~= Content.Object.CaptureTime then
+								return
+							end
 						end
 						local CaptureInfo1 = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then CaptureInfo elseif CaptureInfo.type == CaptureTypeModule.Video then CaptureInfo.videoCapture else CaptureInfo.filePath
 						

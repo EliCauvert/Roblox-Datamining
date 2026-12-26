@@ -1,4 +1,7 @@
-﻿return function(IXPService, LayerName)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+return function(IXPService, LayerName)
 	return {
 		isTreatment = function(): boolean
 			-- upvalues: LayerName (copy), IXPService (copy)
@@ -20,8 +23,6 @@
 					-- upvalues: IXPService (upval), LayerName (upval)
 					IXPService:LogUserLayerExposure(LayerName)
 				end)
-				
-				return
 			end
 		end
 	}

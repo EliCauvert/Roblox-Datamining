@@ -1,6 +1,10 @@
-﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+local ConstantsModule = require(AbuseReportMenu.Components.Constants)
 local _ = require(AbuseReportMenu.Components.Types)
-local PlayerMenuActions = require(AbuseReportMenu.Components.Constants).PlayerMenuActions
+local PlayerMenuActions = ConstantsModule.PlayerMenuActions
 
 return function(Tbl, p1)
 	-- upvalues: PlayerMenuActions (copy)

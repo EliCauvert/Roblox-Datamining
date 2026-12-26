@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local ReactModule = require(Parent.React)
 local ChatConversationTelemetryLayerModule = require(Parent.AppChat.ChatConversationTelemetryLayer)
 local ExpChatConversationListAdapterModule = require(script.Parent.Parent.Parent.ConversationList.ExpChatConversationListAdapter)

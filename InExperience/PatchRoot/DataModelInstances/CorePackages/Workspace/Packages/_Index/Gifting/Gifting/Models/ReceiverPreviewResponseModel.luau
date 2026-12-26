@@ -1,4 +1,7 @@
-﻿local Gifting = script:FindFirstAncestor("Gifting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Gifting = script:FindFirstAncestor("Gifting")
 local TModule = require(Gifting.Parent.t)
 local GiftModelUtilsModule = require(Gifting.Models.GiftModelUtils)
 local _ = require(Gifting.Types)

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -12,8 +15,8 @@ local DevProductSummaryModule = require(BuildExperience.Components.AgentCard.dev
 local StepListToolLabelsModule = require(script.Parent.stepListToolLabels)
 local LocalizeActivityLabelFunction = ActivityLabelHelpersModule.localizeActivityLabel
 local UseReactiveValueFunction = ActivityLabelHelpersModule.useReactiveValue
-local t = {}
-local t1 = {}
+local T = {}
+local T1 = {}
 
 local function localizeFailedActivityLabel(Title, DisplaySummary, p1, p2)
 	-- upvalues: StepListToolLabelsModule (copy), LocalizationStringsModule (copy)
@@ -35,27 +38,35 @@ local function localizeFailedActivityLabel(Title, DisplaySummary, p1, p2)
 	})
 end
 
-local function localizeStepLabel(CHATTOOL, p1, p2, Tool, p3)
+local function localizeStepLabel(ChatTool, p1, p2, Tool, p3)
 	-- upvalues: localizeFailedActivityLabel (copy), LocalizeActivityLabelFunction (copy), StepListToolLabelsModule (copy)
-	return if p2[CHATTOOL] == nil and p1 ~= nil and p1.kind == "tool_call" and p1.status == "failed" then localizeFailedActivityLabel(p1.title, p1.displaySummary, Tool, p3) else LocalizeActivityLabelFunction(CHATTOOL, p1, p2, Tool, p3, StepListToolLabelsModule.getRunningKey)
+	if p2[ChatTool] == nil and p1 ~= nil and p1.kind == "tool_call" and p1.status == "failed" then
+		return localizeFailedActivityLabel(p1.title, p1.displaySummary, Tool, p3)
+	else
+		return LocalizeActivityLabelFunction(ChatTool, p1, p2, Tool, p3, StepListToolLabelsModule.getRunningKey)
+	end
 end
 
-local config = {
+local Data = {
 	tool = LocalizationStringsModule.CHAT_TOOL,
 	defaultName = LocalizationStringsModule.AGENT_DEV_PRODUCT_DEFAULT_NAME,
 	unavailablePrice = LocalizationStringsModule.AGENT_DEV_PRODUCT_PRICE_UNAVAILABLE
 }
 
 local function buildStepRows(p1, p2, IsCompleted, Current, p3, UseContextResult)
-	-- upvalues: StepSentencesModule (copy), localizeStepLabel (copy), LocalizationStringsModule (copy), t1 (copy), LocalToolStepsModule (copy), DevProductSummaryModule (copy)
+	-- upvalues: StepSentencesModule (copy), localizeStepLabel (copy), LocalizationStringsModule (copy), T1 (copy), LocalToolStepsModule (copy), DevProductSummaryModule (copy)
 	return StepSentencesModule.buildStepRows(p1, function(p4)
-		-- upvalues: localizeStepLabel (upval), LocalizationStringsModule (upval), t1 (upval), p3 (copy), UseContextResult (copy)
-		return localizeStepLabel(LocalizationStringsModule.CHAT_TOOL, p4, t1, p3.tool, UseContextResult)
+		-- upvalues: localizeStepLabel (upval), LocalizationStringsModule (upval), T1 (upval), p3 (copy), UseContextResult (copy)
+		return localizeStepLabel(LocalizationStringsModule.CHAT_TOOL, p4, T1, p3.tool, UseContextResult)
 	end, p2, IsCompleted, Current, function(p4)
 		-- upvalues: LocalToolStepsModule (upval), DevProductSummaryModule (upval), UseContextResult (copy), p3 (copy)
-		return if p4.plan == nil then if p4.devProduct == nil then nil else {
-			text = DevProductSummaryModule.cardText(p4.devProduct, UseContextResult, p3.defaultName, p3.unavailablePrice)
-		} else LocalToolStepsModule.getPlanBody(p4.plan)
+		if p4.plan == nil then
+			return if p4.devProduct == nil then nil else {
+				text = DevProductSummaryModule.cardText(p4.devProduct, UseContextResult, p3.defaultName, p3.unavailablePrice)
+			}
+		else
+			return LocalToolStepsModule.getPlanBody(p4.plan)
+		end
 	end)
 end
 
@@ -63,9 +74,9 @@ return {
 	getHeaderStep = function(p1, p2, p3, p4)
 		if p2 and p1.isWaitingForLocalTool ~= true and p1.hasLabelOverride ~= true then
 			local v1 = if p1.ignoresEarlierSteps == true then nil else p4
-			local P22 = if p3 == nil or not p3.isRunning then (v1 == nil or not v1.isRunning) and p3 or v1 else p3
+			local p5 = if p3 == nil or not p3.isRunning then (v1 == nil or not v1.isRunning) and p3 or v1 else p3
 			
-			return if P22 == nil or P22.isFailed ~= true then P22 else nil
+			return if p5 == nil or p5.isFailed ~= true then p5 else nil
 		else
 			return nil
 		end
@@ -77,14 +88,14 @@ return {
 		local OtherStep = nil
 		local v1 = nil
 		
-		for _, value in List do
-			if value.kind == "agent_message" then
+		for _, Value in List do
+			if Value.kind == "agent_message" then
 				Count += 1
-			elseif value.kind == "activity_summary" then
-				HeaderSegment = value
+			elseif Value.kind == "activity_summary" then
+				HeaderSegment = Value
 				AgentMessagesBeforeHeader = Count
 				OtherStep = v1
-				local v2 = p1[value.key]
+				local v2 = p1[Value.key]
 				
 				if v2 ~= nil and (v2.isRunning or v1 == nil or not v1.isRunning) then
 					v1 = v2
@@ -98,7 +109,7 @@ return {
 		}
 	end,
 	buildStepRows = buildStepRows,
-	STEP_ROW_STRINGS = config,
+	STEP_ROW_STRINGS = Data,
 	getNamedStep = function(SegmentKey, p2)
 		local v3 = p2[#p2]
 		
@@ -119,10 +130,10 @@ return {
 	end,
 	localizeStepLabel = localizeStepLabel,
 	useStepRows = function(p3)
-		-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), LocalizationRoactContext (copy), UseReactiveValueFunction (copy), t (copy), LocalToolStepsModule (copy), buildStepRows (copy)
-		local UseLocalizationResult = UseLocalizationFunction(config)
+		-- upvalues: UseLocalizationFunction (copy), Data (copy), ReactModule (copy), LocalizationRoactContext (copy), UseReactiveValueFunction (copy), T (copy), LocalToolStepsModule (copy), buildStepRows (copy)
+		local UseLocalizationResult = UseLocalizationFunction(Data)
 		local UseContextResult = ReactModule.useContext(LocalizationRoactContext)
-		local UseReactiveValueResult = UseReactiveValueFunction(p3.activityItems or t)
+		local UseReactiveValueResult = UseReactiveValueFunction(p3.activityItems or T)
 		local UseReactiveValueResult1 = UseReactiveValueFunction(p3.isLoading or false)
 		local UseRefResult = ReactModule.useRef(p3.localToolSteps)
 		

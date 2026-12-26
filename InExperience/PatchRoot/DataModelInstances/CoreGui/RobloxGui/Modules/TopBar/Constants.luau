@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local SignalsModule = require(CorePackages.Packages.Signals)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
 local DisplayModule = require(CorePackages.Workspace.Packages.Display)
@@ -13,40 +16,35 @@ local FFlagResponsiveUnitsDeprecateTenFoot = require(CorePackages.Workspace.Pack
 local IsSideSheetEnabledModule = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
 local v1 = if EnabledFunction() then require(ChromeShared.Utility.GetStyleTokens)() else nil
 
-local function _(p1)
+local function withUIScale(A) --[[ Line: 22 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FFlagResponsiveUnitsDeprecateTenFoot (copy), TenFootInterfaceModule (copy), EnabledFunction (copy)
 	if FFlagResponsiveUnitsDeprecateTenFoot then
-		return p1
+		return A
 	else
-		local v2: number = if TenFootInterfaceModule:IsEnabled() then 1.5 else 1
+		local B: number = if TenFootInterfaceModule:IsEnabled() then 1.5 else 1
 		
-		return if EnabledFunction() then v2 * p1 else p1
+		return if EnabledFunction() then B * A else A
 	end
 end
 
 local Size900 = if EnabledFunction() then v1.Size.Size_900 else 36
 local SizeDelta = Size900 - 4
-local v2 = nil
+local WithUIScaleResult = nil
 
 if EnabledFunction() then
-	if FFlagResponsiveUnitsDeprecateTenFoot then
-		v2 = 58
-	else
-		local v3: number = if TenFootInterfaceModule:IsEnabled() then 1.5 else 1
-		v2 = if EnabledFunction() then v3 * 58 else 58
-	end
+	WithUIScaleResult = withUIScale(58)
 else
-	v2 = 58
+	WithUIScaleResult = 58
 end
 local Size1100 = if EnabledFunction() then v1.Size.Size_1100 else 44
 
-local _ = function()
-	-- upvalues: IsNewTiltIconEnabledModule (copy), Size900 (copy), EnabledFunction (copy), v2 (copy)
-	return if IsNewTiltIconEnabledModule() and EnabledFunction() then v2 else Size900
+local function getTopbarHeight() --[[ Line: 35 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: IsNewTiltIconEnabledModule (copy), Size900 (copy), EnabledFunction (copy), WithUIScaleResult (copy)
+	return if IsNewTiltIconEnabledModule() and EnabledFunction() then WithUIScaleResult else Size900
 end
 
-local Size: number = if IsNewTiltIconEnabledModule() and EnabledFunction() then v2 else Size900
-local Size1 = if EnabledFunction() then Size1100 else SizeDelta
+local TopbarHeight: number = getTopbarHeight()
+local Size = if EnabledFunction() then Size1100 else SizeDelta
 local XXSmall = if EnabledFunction() then v1.Padding.XXSmall else 2
 local Large = if EnabledFunction() then v1.Gap.Large else 16
 local Small = if EnabledFunction() then v1.Padding.Small else 12
@@ -61,9 +59,9 @@ return {
 	TopBarKeepOutAreaId = "roblox-topbar",
 	InitialHealth = 100,
 	HealthPercentForOverlay = 0.05,
-	ApplyDisplayScale = function(p1)
+	ApplyDisplayScale = function(Scale)
 		-- upvalues: GetUIScaleFunction (copy)
-		return GetUIScaleFunction(false) * p1
+		return GetUIScaleFunction(false) * Scale
 	end,
 	useDisplayScaleState = function(p1)
 		-- upvalues: SignalsReactModule (copy), SignalsModule (copy), DisplayModule (copy)
@@ -72,18 +70,18 @@ return {
 			return p1 * DisplayModule.GetDisplayStore(p2).getUIScale(p2)
 		end))
 	end,
-	TopBarHeight = Size,
+	TopBarHeight = TopbarHeight,
 	TopBarHeightTenFoot = if EnabledFunction() then nil else 72,
-	TopBarButtonHeight = Size1,
+	TopBarButtonHeight = Size,
 	TopBarButtonPadding = XXSmall,
-	TopBarTopMargin = if FFlagTopBarRefactor then v1.Gap.Medium else Size - Size1 - 2 * XXSmall,
-	LegacyCloseMenuIconSize = if IsNewTiltIconEnabledModule() then Size - v1.Size.Size_100 else 30,
+	TopBarTopMargin = if FFlagTopBarRefactor then v1.Gap.Medium else TopbarHeight - Size - 2 * XXSmall,
+	LegacyCloseMenuIconSize = if IsNewTiltIconEnabledModule() then TopbarHeight - v1.Size.Size_100 else 30,
 	MENU_ICON_SIZE = if EnabledFunction() then v1.Size.Size_600 else 24,
 	UnibarFrame = {
 		PaddingTop = if EnabledFunction() then v1.Padding.XXSmall else 2,
 		PaddingBottom = if EnabledFunction() then v1.Padding.XXSmall else 2,
-		PaddingLeft = Large + Small + (if IsSideSheetEnabledModule then 0 else Size) + (if EnabledFunction() then v1.Padding.XXSmall else 2),
-		ExtendedSize = Size - (if EnabledFunction() then v1.Size.Size_100 else 4)
+		PaddingLeft = Large + Small + (if IsSideSheetEnabledModule then 0 else TopbarHeight) + (if EnabledFunction() then v1.Padding.XXSmall else 2),
+		ExtendedSize = TopbarHeight - (if EnabledFunction() then v1.Size.Size_100 else 4)
 	},
 	ScreenSideOffset = Large,
 	ScreenSideOffsetTenFoot = if EnabledFunction() then nil else 48,

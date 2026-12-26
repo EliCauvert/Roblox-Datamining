@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local AvatarModule = require(Foundation.Components.Avatar)
 local InputSizeModule = require(Foundation.Enums.InputSize)
@@ -11,16 +14,16 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local AvatarGroupTypeModule = require(Foundation.Enums.AvatarGroupType)
 local UsePresentationContextFunction = require(Foundation.Providers.Style.PresentationContext).usePresentationContext
 local GetAvatarSizeModule = require(Foundation.Components.Avatar.getAvatarSize)
-local config = {
-	max = 1e999,
+local Data = {
+	max = math.huge,
 	testId = "--foundation-avatar-group",
 	type = AvatarGroupTypeModule.Spread,
 	size = InputSizeModule.Medium
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UsePresentationContextFunction (copy), UseTokensModule (copy), AvatarGroupTypeModule (copy), InputSizeModule (copy), GetAvatarSizeModule (copy), ReactModule (copy), AvatarModule (copy), InternalAvatarGroupModule (copy), WithCommonPropsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UsePresentationContextFunction (copy), UseTokensModule (copy), AvatarGroupTypeModule (copy), InputSizeModule (copy), GetAvatarSizeModule (copy), ReactModule (copy), AvatarModule (copy), InternalAvatarGroupModule (copy), WithCommonPropsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UsePresentationContextResult = UsePresentationContextFunction()
 	local UseTokensModuleResult = UseTokensModule()
 	local Size = WithDefaultsModuleResult.size

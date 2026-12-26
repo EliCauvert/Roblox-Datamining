@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local HttpService = game:GetService("HttpService")
 local PromiseModule = require(game:GetService("CorePackages").Packages.Promise)
 local Extreme = Enum.ThrottlingPriority.Extreme
 local ApplicationJson = Enum.HttpContentType.ApplicationJson
@@ -29,7 +32,7 @@ return function(HttpRbxApiService)
 		end
 	end
 	
-	local function _(p1)
+	local function doHttpGet(p1)
 		-- upvalues: HttpRbxApiService (copy), Extreme (upval)
 		return function()
 			-- upvalues: HttpRbxApiService (upval), p1 (copy), Extreme (upval)
@@ -74,14 +77,10 @@ return function(HttpRbxApiService)
 					
 					if Success1 then
 						Callback1({ responseBody = Result1 })
-						
-						return
 					else
 						Callback(Result1)
 					end
 				end)
-				
-				return
 			else
 				Callback()
 			end

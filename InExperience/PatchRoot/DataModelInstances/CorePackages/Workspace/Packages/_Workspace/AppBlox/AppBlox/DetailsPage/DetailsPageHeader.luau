@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
+
+local Parent = script:FindFirstAncestor("AppBlox").Parent
 local UIBloxModule = require(Parent.UIBlox)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
 local WithStyleFunction = UIBloxModule.Core.Style.withStyle
@@ -153,7 +156,9 @@ function DetailsPageHeader.renderDesktopMode(p1, p2)
 			AnchorPoint = Vector2.new(0.5, 1)
 		}, if p1.props.renderCustomHeader then {
 			CustomHeader = p1.props.renderCustomHeader(),
-			UISizeConstraint = if p1.props.maxContentWidth then RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(p1.props.maxContentWidth, 1e999) }) else nil
+			UISizeConstraint = if p1.props.maxContentWidth then RoactModule.createElement("UISizeConstraint", {
+				MaxSize = Vector2.new(p1.props.maxContentWidth, math.huge)
+			}) else nil
 		} else {
 			Layout = RoactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
@@ -163,7 +168,9 @@ function DetailsPageHeader.renderDesktopMode(p1, p2)
 			}),
 			ThumbnailTileFrame = p1:renderThumbnail(p2, ThumbnailShadowHeight, ScaledThumbnailHeight, ThumbnailHeight),
 			InfoFrame = Frame,
-			UISizeConstraint = if p1.props.maxContentWidth then RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(p1.props.maxContentWidth, 1e999) }) else nil
+			UISizeConstraint = if p1.props.maxContentWidth then RoactModule.createElement("UISizeConstraint", {
+				MaxSize = Vector2.new(p1.props.maxContentWidth, math.huge)
+			}) else nil
 		})
 	}
 end

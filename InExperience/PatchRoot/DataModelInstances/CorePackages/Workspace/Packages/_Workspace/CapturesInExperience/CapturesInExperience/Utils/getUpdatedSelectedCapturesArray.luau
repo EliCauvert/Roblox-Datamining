@@ -1,12 +1,15 @@
-﻿function getUpdatedSelectedCapturesArray(List, p1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+function getUpdatedSelectedCapturesArray(List, p1)
 	local List1 = {}
 	local Flag = false
 	
-	for _, value in ipairs(List) do
-		if value == p1 then
+	for _, Value in ipairs(List) do
+		if Value == p1 then
 			Flag = true
 		else
-			table.insert(List1, value)
+			table.insert(List1, Value)
 		end
 	end
 	if not Flag then

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 37.5ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
@@ -67,7 +70,7 @@ local function renderMaxAttachmentsSnackbar(Count, MaxFiles, DismissPickError, T
 	})
 end
 
-local function _(p1, p2)
+local function createChipTranscriptHandler(p1, p2)
 	-- upvalues: MatchPromptChipModule (copy)
 	return function(p3): boolean
 		-- upvalues: MatchPromptChipModule (upval), p1 (copy), p2 (copy)
@@ -83,27 +86,31 @@ local function _(p1, p2)
 	end
 end
 
-local _ = function(p1, p2)
+local function getTruncatedAddedCount(p1, FIntBuildChatMaxResourceAttachmentsModule) --[[ Line: 171 | Recovered 4 calls inlined by the compiler ]]
 	local PickError = p1.pickError
 	
-	return if PickError == nil or PickError.addedCount == nil then p2 else PickError.addedCount
+	return if PickError == nil or PickError.addedCount == nil then FIntBuildChatMaxResourceAttachmentsModule else PickError.addedCount
 end
 
-local _ = function(p1, p2, p3, TestId)
+local function createPickErrorSnackbar(p1, p2, p3, TestId)
 	-- upvalues: renderMaxAttachmentsSnackbar (copy)
 	local PickError = p1.pickError
 	
-	return if PickError == nil then nil else renderMaxAttachmentsSnackbar(PickError.count, if PickError.reason == "Truncated" then p3 else p2, p1.dismissPickError, TestId)
+	if PickError == nil then
+		return nil
+	else
+		return renderMaxAttachmentsSnackbar(PickError.count, if PickError.reason == "Truncated" then p3 else p2, p1.dismissPickError, TestId)
+	end
 end
 
-local _ = function(p1, Surface)
+local function withSurface(p1, Surface)
 	return if p1 == nil then nil else function(p2)
 		-- upvalues: p1 (copy), Surface (copy)
 		p1(p2, Surface)
 	end
 end
 
-local _ = function(p1, Attachments, p2)
+local function logsRemoval(p1, Attachments, p2)
 	return if p1 == nil then nil else function(p3)
 		-- upvalues: Attachments (copy), p2 (copy), p1 (copy)
 		local v1 = Attachments[p3]
@@ -116,39 +123,39 @@ local _ = function(p1, Attachments, p2)
 end
 
 local function countNewCaptures(List, Images): number
-	local t = {}
+	local T = {}
 	
-	for _, image in Images do
-		if image.capture ~= nil then
-			t[image.capture] = true
+	for _, Image in Images do
+		if Image.capture ~= nil then
+			T[Image.capture] = true
 		end
 	end
 	local Count = 0
 	
-	for _, value in List do
-		if not t[value] then
+	for _, Value in List do
+		if not T[Value] then
 			Count += 1
 		end
 	end
 	return Count
 end
 
-local _ = function(List): number
+local function countScreenshots(List): number
 	local Count = 0
 	
-	for _, value in List do
-		if value.CaptureType == Enum.CaptureType.Screenshot then
+	for _, Value in List do
+		if Value.CaptureType == Enum.CaptureType.Screenshot then
 			Count += 1
 		end
 	end
 	return Count
 end
 
-local function useDictationOptions(Frame, PromptChips, p1)
+local function useDictationOptions(Frame, PromptChips, Enabled)
 	-- upvalues: FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildExperienceComposerDictationChipsModule (copy), ReactModule (copy), MatchPromptChipModule (copy)
 	if FFlagBuildExperienceComposerDictationModule then
 		local OnPromptChipActivatedFunction = Frame.onPromptChipActivated
-		local HasOnPromptChipActivatedFunction: boolean = FFlagBuildExperienceComposerDictationChipsModule and (p1 and (#PromptChips > 0 and OnPromptChipActivatedFunction ~= nil))
+		local HasOnPromptChipActivatedFunction: boolean = FFlagBuildExperienceComposerDictationChipsModule and (Enabled and (#PromptChips > 0 and OnPromptChipActivatedFunction ~= nil))
 		local DictationSurface = Frame.dictationSurface
 		local GetDictationTelemetryGranularity = Frame.getDictationTelemetryGranularity
 		local IsDictationSurfaceVisible = Frame.isDictationSurfaceVisible
@@ -159,9 +166,9 @@ local function useDictationOptions(Frame, PromptChips, p1)
 				surface = DictationSurface or "other",
 				getTelemetryGranularity = GetDictationTelemetryGranularity,
 				isSurfaceVisible = IsDictationSurfaceVisible,
-				onTranscript = if HasOnPromptChipActivatedFunction and OnPromptChipActivatedFunction ~= nil then function(p2): boolean
+				onTranscript = if HasOnPromptChipActivatedFunction and OnPromptChipActivatedFunction ~= nil then function(p1): boolean
 					-- upvalues: MatchPromptChipModule (upval), PromptChips (copy), OnPromptChipActivatedFunction (copy)
-					local v1 = MatchPromptChipModule(p2, PromptChips)
+					local v1 = MatchPromptChipModule(p1, PromptChips)
 					
 					if v1 == nil then
 						return false
@@ -184,7 +191,7 @@ local function useDictationOptions(Frame, PromptChips, p1)
 end
 
 return function(Frame)
-	-- upvalues: FFlagBuildChatAttachmentTelemetryModule (copy), ReactModule (copy), CreateComposerAttachmentTelemetryModule (copy), FFlagBuildChatCapturesMaxImagesMessageModule (copy), UseMaxAttachmentsMessageModule (copy), GetRemainingResourceAttachmentsModule (copy), FFlagBuildChatAttachTextFilesModule (copy), UsePickedTextFilesModule (copy), GetRemainingImageAttachmentsModule (copy), FFlagBuildChatAttachPhotosModule (copy), UsePickedImagesModule (copy), FFlagBuildEnableFTUXChipsModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), useDictationOptions (copy), IsImageAttachmentSupportedModule (copy), FFlagBuildChatAttachmentMenuModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FIntBuildChatMaxResourceAttachmentsModule (copy), ChatConstantsModule (copy), FFlagBuildChatFilePickerErrorMessagesModule (copy), FFlagBuildChatSingularTruncatedMessagesModule (copy), CreateGalleryCaptureSourceModule (copy), countNewCaptures (copy), IconName (copy), ChatResourceAttachmentListModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachmentsInComposerModule (copy), View (copy), FFlagBuildExperiencePromptQueueModule (copy), PromptQueuePanelModule (copy), renderMaxAttachmentsSnackbar (copy), AutoDismissSnackbarModule (copy), FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule (copy), ChatImagePreviewListModule (copy), ChatComposerModule (copy), FFlagBuildExperienceModelPickerModule (copy), ChatComposerAttachmentRowModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), ChatTypesModule (copy), PastedTextAttachmentModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceSingleLineComposerModule (copy), PromptChipGroupModule (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), Text (copy), ChatCaptureGalleryContainerModule (copy), ChatSessionTelemetryGranularityContextModule (copy)
+	-- upvalues: FFlagBuildChatAttachmentTelemetryModule (copy), ReactModule (copy), CreateComposerAttachmentTelemetryModule (copy), FFlagBuildChatCapturesMaxImagesMessageModule (copy), UseMaxAttachmentsMessageModule (copy), GetRemainingResourceAttachmentsModule (copy), FFlagBuildChatAttachTextFilesModule (copy), UsePickedTextFilesModule (copy), GetRemainingImageAttachmentsModule (copy), FFlagBuildChatAttachPhotosModule (copy), UsePickedImagesModule (copy), FFlagBuildEnableFTUXChipsModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), useDictationOptions (copy), IsImageAttachmentSupportedModule (copy), FFlagBuildChatAttachmentMenuModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FIntBuildChatMaxResourceAttachmentsModule (copy), ChatConstantsModule (copy), FFlagBuildChatFilePickerErrorMessagesModule (copy), FFlagBuildChatSingularTruncatedMessagesModule (copy), CreateGalleryCaptureSourceModule (copy), countNewCaptures (copy), IconName (copy), ChatResourceAttachmentListModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachmentsInComposerModule (copy), View (copy), FFlagBuildExperiencePromptQueueModule (copy), PromptQueuePanelModule (copy), renderMaxAttachmentsSnackbar (copy), AutoDismissSnackbarModule (copy), FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule (copy), ChatImagePreviewListModule (copy), ChatComposerModule (copy), FFlagBuildExperienceModelPickerModule (copy), ChatComposerAttachmentRowModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), ChatTypesModule (copy), PastedTextAttachmentModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceSingleLineComposerModule (copy), PromptChipGroupModule (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), Text (copy), ChatCaptureGalleryContainerModule (copy), ChatSessionTelemetryGranularityContextModule (copy), getTruncatedAddedCount (copy)
 	local Images = Frame.images or {}
 	local ResourceAttachments = Frame.resourceAttachments or {}
 	local PromptChips = Frame.promptChips or {}
@@ -200,7 +207,7 @@ return function(Frame)
 	local v1 = nil
 	
 	if FFlagBuildChatAttachTextFilesModule then
-		local config = { resourceAttachments = ResourceAttachments }
+		local Data = { resourceAttachments = ResourceAttachments }
 		local OnAddPickedTextFiles1 = nil
 		
 		if FFlagBuildChatAttachmentTelemetryModule then
@@ -212,13 +219,13 @@ return function(Frame)
 		else
 			OnAddPickedTextFiles1 = Frame.onAddPickedTextFiles
 		end
-		config.onAddPickedTextFiles = OnAddPickedTextFiles1
-		config.onPickAtLimit = if FFlagBuildChatCapturesMaxImagesMessageModule then UseMaxAttachmentsMessageModuleResult.show else nil
-		config.onPickFinished = if FFlagBuildChatAttachmentTelemetryModule then function(p1)
+		Data.onAddPickedTextFiles = OnAddPickedTextFiles1
+		Data.onPickAtLimit = if FFlagBuildChatCapturesMaxImagesMessageModule then UseMaxAttachmentsMessageModuleResult.show else nil
+		Data.onPickFinished = if FFlagBuildChatAttachmentTelemetryModule then function(p1)
 			-- upvalues: UseMemoResult (copy)
 			UseMemoResult.logFilePickFinished("files", p1)
 		end else nil
-		v1 = UsePickedTextFilesModule(config)
+		v1 = UsePickedTextFilesModule(Data)
 	else
 		v1 = nil
 	end
@@ -227,7 +234,7 @@ return function(Frame)
 	local v2 = nil
 	
 	if FFlagBuildChatAttachPhotosModule then
-		local config = { images = Images }
+		local Data = { images = Images }
 		local OnAddPickedImages = nil
 		
 		if FFlagBuildChatAttachmentTelemetryModule then
@@ -239,31 +246,31 @@ return function(Frame)
 		else
 			OnAddPickedImages = Frame.onAddPickedImages
 		end
-		config.onAddPickedImages = OnAddPickedImages
-		config.onPickAtLimit = if FFlagBuildChatCapturesMaxImagesMessageModule then UseMaxAttachmentsMessageModuleResult1.show else nil
-		config.onPickFinished = if FFlagBuildChatAttachmentTelemetryModule then function(p1)
+		Data.onAddPickedImages = OnAddPickedImages
+		Data.onPickAtLimit = if FFlagBuildChatCapturesMaxImagesMessageModule then UseMaxAttachmentsMessageModuleResult1.show else nil
+		Data.onPickFinished = if FFlagBuildChatAttachmentTelemetryModule then function(p1)
 			-- upvalues: UseMemoResult (copy)
 			UseMemoResult.logFilePickFinished("photos", p1)
 		end else nil
-		v2 = UsePickedImagesModule(config)
+		v2 = UsePickedImagesModule(Data)
 	else
 		v2 = nil
 	end
-	local v3 = #Images > 0
-	local v4 = #ResourceAttachments > 0
-	local v5: boolean = FFlagBuildEnableFTUXChipsModule and (#PromptChips > 0 or Frame.isPromptChipsLoading == true)
-	local HasFtuxGuidanceText: boolean = FFlagBuildExperienceFTUXChipSendGuidanceModule and (v5 and Frame.ftuxGuidanceText ~= nil)
-	local LayoutOrder: number = if v4 then if v3 then 3 else 2 elseif v3 then 2 else 1
-	local UseDictationOptionsResult = useDictationOptions(Frame, PromptChips, v5)
+	local Enabled = #Images > 0
+	local Enabled1 = #ResourceAttachments > 0
+	local Enabled2: boolean = FFlagBuildEnableFTUXChipsModule and (#PromptChips > 0 or Frame.isPromptChipsLoading == true)
+	local HasFtuxGuidanceText: boolean = FFlagBuildExperienceFTUXChipSendGuidanceModule and (Enabled2 and Frame.ftuxGuidanceText ~= nil)
+	local LayoutOrder: number = if Enabled1 then if Enabled then 3 else 2 elseif Enabled then 2 else 1
+	local UseDictationOptionsResult = useDictationOptions(Frame, PromptChips, Enabled2)
 	local Unmounted, Unmounted2 = ReactModule.useState("unmounted")
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = if FFlagBuildChatAttachmentTelemetryModule then ReactModule.useRef(nil) else nil
 	local UseRefResult2 = ReactModule.useRef(false)
 	local IsImageAttachmentSupportedModule1 = Frame.allowImageAttachments ~= false and IsImageAttachmentSupportedModule()
-	local v6 = nil
+	local v3 = nil
 	
 	if FFlagBuildChatAttachmentMenuModule then
-		local config = {
+		local Data = {
 			captures = LocalizationStringsModule.CHAT_ATTACHMENT_MENU_CAPTURES,
 			files = if FFlagBuildChatAttachTextFilesModule then LocalizationStringsModule.CHAT_ATTACHMENT_MENU_FILES else nil,
 			maxFiles = if FFlagBuildChatAttachTextFilesModule then {
@@ -277,55 +284,60 @@ return function(Frame)
 			} else nil,
 			pickFailed = if FFlagBuildChatFilePickerErrorMessagesModule and (FFlagBuildChatAttachTextFilesModule or FFlagBuildChatAttachPhotosModule) then LocalizationStringsModule.CHAT_ATTACHMENT_PICK_FAILED else nil
 		}
-		local CHATATTACHMENTFILESTRUNCATEDSINGULAR = nil
-		repeat
-			if FFlagBuildChatFilePickerErrorMessagesModule and FFlagBuildChatAttachTextFilesModule then
-				if FFlagBuildChatSingularTruncatedMessagesModule then
-					local PickError = v1.pickError
-					
-					if (if PickError == nil or PickError.addedCount == nil then FIntBuildChatMaxResourceAttachmentsModule else PickError.addedCount) == 1 then
-						CHATATTACHMENTFILESTRUNCATEDSINGULAR = LocalizationStringsModule.CHAT_ATTACHMENT_FILES_TRUNCATED_SINGULAR
-						break
-					end
+		local ChatAttachmentFilesTruncatedSingular = nil
+		
+		if FFlagBuildChatFilePickerErrorMessagesModule and FFlagBuildChatAttachTextFilesModule then
+			local Flag = false
+			
+			if FFlagBuildChatSingularTruncatedMessagesModule then
+				if getTruncatedAddedCount(v1, FIntBuildChatMaxResourceAttachmentsModule) == 1 then
+					ChatAttachmentFilesTruncatedSingular = LocalizationStringsModule.CHAT_ATTACHMENT_FILES_TRUNCATED_SINGULAR
+				else
+					Flag = true
 				end
-				local PickError = v1.pickError
-				CHATATTACHMENTFILESTRUNCATEDSINGULAR = {
-					LocalizationStringsModule.CHAT_ATTACHMENT_FILES_TRUNCATED,
-					count = if PickError == nil or PickError.addedCount == nil then FIntBuildChatMaxResourceAttachmentsModule else PickError.addedCount
-				}
-				break
-			end
-			CHATATTACHMENTFILESTRUNCATEDSINGULAR = nil
-		until true
-		config.filesTruncated = CHATATTACHMENTFILESTRUNCATEDSINGULAR
-		local CHATATTACHMENTIMAGESTRUNCATEDSINGULAR = nil
-		repeat
-			if FFlagBuildChatFilePickerErrorMessagesModule and FFlagBuildChatAttachPhotosModule then
-				if FFlagBuildChatSingularTruncatedMessagesModule then
-					local MAXIMAGEATTACHMENTS = ChatConstantsModule.MAX_IMAGE_ATTACHMENTS
-					local PickError = v2.pickError
-					
-					if (if PickError == nil or PickError.addedCount == nil then MAXIMAGEATTACHMENTS else PickError.addedCount) == 1 then
-						CHATATTACHMENTIMAGESTRUNCATEDSINGULAR = LocalizationStringsModule.CHAT_ATTACHMENT_IMAGES_TRUNCATED_SINGULAR
-						break
-					end
-				end
-				local MAXIMAGEATTACHMENTS = ChatConstantsModule.MAX_IMAGE_ATTACHMENTS
-				local PickError = v2.pickError
-				CHATATTACHMENTIMAGESTRUNCATEDSINGULAR = {
-					LocalizationStringsModule.CHAT_ATTACHMENT_IMAGES_TRUNCATED,
-					count = if PickError == nil or PickError.addedCount == nil then MAXIMAGEATTACHMENTS else PickError.addedCount
-				}
-				break
 			else
-				CHATATTACHMENTIMAGESTRUNCATEDSINGULAR = nil
-				continue
+				Flag = true
 			end
-		until true
-		config.imagesTruncated = CHATATTACHMENTIMAGESTRUNCATEDSINGULAR
-		v6 = UseLocalizationFunction(config)
+			if Flag then
+				ChatAttachmentFilesTruncatedSingular = {
+					LocalizationStringsModule.CHAT_ATTACHMENT_FILES_TRUNCATED,
+					count = getTruncatedAddedCount(v1, FIntBuildChatMaxResourceAttachmentsModule)
+				}
+			end
+		else
+			ChatAttachmentFilesTruncatedSingular = nil
+		end
+		Data.filesTruncated = ChatAttachmentFilesTruncatedSingular
+		local ChatAttachmentImagesTruncatedSingular = nil
+		
+		if FFlagBuildChatFilePickerErrorMessagesModule and FFlagBuildChatAttachPhotosModule then
+			local Flag1 = false
+			
+			if FFlagBuildChatSingularTruncatedMessagesModule then
+				local MaxImageAttachments = ChatConstantsModule.MAX_IMAGE_ATTACHMENTS
+				
+				if getTruncatedAddedCount(v2, MaxImageAttachments) == 1 then
+					ChatAttachmentImagesTruncatedSingular = LocalizationStringsModule.CHAT_ATTACHMENT_IMAGES_TRUNCATED_SINGULAR
+				else
+					Flag1 = true
+				end
+			else
+				Flag1 = true
+			end
+			if Flag1 then
+				local MaxImageAttachments = ChatConstantsModule.MAX_IMAGE_ATTACHMENTS
+				ChatAttachmentImagesTruncatedSingular = {
+					LocalizationStringsModule.CHAT_ATTACHMENT_IMAGES_TRUNCATED,
+					count = getTruncatedAddedCount(v2, MaxImageAttachments)
+				}
+			end
+		else
+			ChatAttachmentImagesTruncatedSingular = nil
+		end
+		Data.imagesTruncated = ChatAttachmentImagesTruncatedSingular
+		v3 = UseLocalizationFunction(Data)
 	else
-		v6 = nil
+		v3 = nil
 	end
 	local function setCapturedImages(List)
 		-- upvalues: Frame (copy), FFlagBuildChatAttachPhotosModule (upval), Images (copy), FFlagBuildChatAttachmentTelemetryModule (upval), DictationSurface (copy)
@@ -333,44 +345,42 @@ return function(Frame)
 		local List1 = {}
 		
 		if FFlagBuildChatAttachPhotosModule then
-			local t = {}
+			local T = {}
 			
-			for _, value in List do
-				t[value] = true
+			for _, Value in List do
+				T[Value] = true
 			end
-			local t1 = {}
+			local T1 = {}
 			
-			for _, image in Images do
-				if image.capture == nil or t[image.capture] then
-					table.insert(List1, image)
+			for _, Image in Images do
+				if Image.capture == nil or T[Image.capture] then
+					table.insert(List1, Image)
 				end
-				if image.capture ~= nil then
-					t1[image.capture] = true
+				if Image.capture ~= nil then
+					T1[Image.capture] = true
 				end
 			end
 			for _, Capture in List do
-				if not t1[Capture] then
+				if not T1[Capture] then
 					table.insert(List1, { capture = Capture })
 				end
 			end
 		else
-			local v7 = nil
-			for _, Capture1 in List do
-				v7 = nil
+			local v4 = nil
+			for _, Capture in List do
+				v4 = nil
 				
-				for _, image1 in Images do
-					if image1.capture == Capture1 then
-						v7 = image1
+				for _, Image in Images do
+					if Image.capture == Capture then
+						v4 = Image
 						break
 					end
 				end
-				table.insert(List1, v7 or { capture = Capture1 })
+				table.insert(List1, v4 or { capture = Capture })
 			end
 		end
 		if FFlagBuildChatAttachmentTelemetryModule then
 			Frame.onImagesChanged(List1, DictationSurface)
-			
-			return
 		else
 			Frame.onImagesChanged(List1)
 		end
@@ -390,7 +400,7 @@ return function(Frame)
 		Unmounted2("open")
 	end
 	
-	local v8 = if FFlagBuildChatCapturesMaxImagesMessageModule then function()
+	local v5 = if FFlagBuildChatCapturesMaxImagesMessageModule then function()
 		-- upvalues: IsRemainingImageAttachmentsModuleAbove (copy), openCaptureGallery (copy), FFlagBuildChatAttachmentTelemetryModule (upval), UseMemoResult (copy), UseMaxAttachmentsMessageModuleResult1 (copy)
 		if IsRemainingImageAttachmentsModuleAbove then
 			openCaptureGallery()
@@ -403,18 +413,18 @@ return function(Frame)
 		UseMaxAttachmentsMessageModuleResult1.show()
 	end else nil
 	
-	local function _()
+	local function requestCloseCaptureGallery() --[[ Line: 474 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Unmounted2 (copy)
 		Unmounted2("closing")
 	end
 	
 	local function confirmCaptureGallery(p1)
-		-- upvalues: FFlagBuildChatAttachmentTelemetryModule (upval), UseRefResult1 (copy), countNewCaptures (upval), Images (copy), setCapturedImages (copy), Unmounted2 (copy)
+		-- upvalues: FFlagBuildChatAttachmentTelemetryModule (upval), UseRefResult1 (copy), countNewCaptures (upval), Images (copy), setCapturedImages (copy), Unmounted2 (copy), requestCloseCaptureGallery (copy)
 		if FFlagBuildChatAttachmentTelemetryModule and UseRefResult1.current ~= nil then
 			UseRefResult1.current.confirm((countNewCaptures(p1, Images)))
 		end
 		setCapturedImages(p1)
-		Unmounted2("closing")
+		requestCloseCaptureGallery()
 	end
 	
 	local function handleCaptureGalleryClosed()
@@ -429,8 +439,8 @@ return function(Frame)
 			else
 				Count = 0
 				
-				for _, value in Current.getCaptures(false) do
-					if value.CaptureType == Enum.CaptureType.Screenshot then
+				for _, Value in Current.getCaptures(false) do
+					if Value.CaptureType == Enum.CaptureType.Screenshot then
 						Count += 1
 					end
 				end
@@ -463,9 +473,9 @@ return function(Frame)
 	end, { Frame.onAddPastedText, DictationSurface }) else nil
 	local InitialCaptures = {}
 	
-	for _, image in Images do
-		if image.capture ~= nil then
-			table.insert(InitialCaptures, image.capture)
+	for _, Image in Images do
+		if Image.capture ~= nil then
+			table.insert(InitialCaptures, Image.capture)
 		end
 	end
 	local T = if FFlagBuildChatAttachmentMenuModule then {} else nil
@@ -473,7 +483,7 @@ return function(Frame)
 	if FFlagBuildChatAttachPhotosModule and v2.pick ~= nil then
 		table.insert(T, {
 			id = "photos",
-			text = v6.photos,
+			text = v3.photos,
 			icon = IconName.Image,
 			onActivated = v2.pick
 		})
@@ -481,7 +491,7 @@ return function(Frame)
 	if FFlagBuildChatAttachTextFilesModule and v1.pick ~= nil then
 		table.insert(T, {
 			id = "files",
-			text = v6.files,
+			text = v3.files,
 			icon = IconName.Page,
 			onActivated = v1.pick
 		})
@@ -489,15 +499,15 @@ return function(Frame)
 	if FFlagBuildChatAttachmentMenuModule and IsImageAttachmentSupportedModule1 then
 		table.insert(T, {
 			id = "captures",
-			text = v6.captures,
+			text = v3.captures,
 			icon = IconName.FrameCamera,
-			onActivated = if FFlagBuildChatCapturesMaxImagesMessageModule then v8 else openCaptureGallery
+			onActivated = if FFlagBuildChatCapturesMaxImagesMessageModule then v5 else openCaptureGallery
 		})
 	end
 	local ResourceList = nil
-	if v4 then
+	if Enabled1 then
 		local CreateElementFunction = ReactModule.createElement
-		local config = {
+		local Data = {
 			LayoutOrder = 1,
 			testId = "ChatActions.ResourceAttachments",
 			attachments = ResourceAttachments
@@ -508,73 +518,73 @@ return function(Frame)
 			local OnRemoveResourceAttachmentFunction = Frame.onRemoveResourceAttachment
 			OnRemoveResourceAttachment = if OnRemoveResourceAttachmentFunction == nil then nil else function(p1)
 				-- upvalues: ResourceAttachments (copy), UseMemoResult (copy), OnRemoveResourceAttachmentFunction (copy)
-				local v9 = ResourceAttachments[p1]
+				local v6 = ResourceAttachments[p1]
 				
-				if v9 ~= nil then
-					UseMemoResult.logResourceRemoved(v9)
+				if v6 ~= nil then
+					UseMemoResult.logResourceRemoved(v6)
 				end
 				OnRemoveResourceAttachmentFunction(p1)
 			end
 		else
 			OnRemoveResourceAttachment = Frame.onRemoveResourceAttachment
 		end
-		config.onRemove = OnRemoveResourceAttachment
-		config.isRemovable = if FFlagBuildLibraryAttachPhotosAndFilesModule then Frame.isResourceAttachmentRemovable else nil
-		config.onActivateAttachment = Frame.onActivateResourceAttachment
-		config.isSingleRow = if FFlagBuildChatAttachmentsInComposerModule then true else nil
-		config.previewFrom = if FFlagBuildChatAttachmentTelemetryModule then "Composer" else nil
-		ResourceList = CreateElementFunction(ChatResourceAttachmentListModule, config)
+		Data.onRemove = OnRemoveResourceAttachment
+		Data.isRemovable = if FFlagBuildLibraryAttachPhotosAndFilesModule then Frame.isResourceAttachmentRemovable else nil
+		Data.onActivateAttachment = Frame.onActivateResourceAttachment
+		Data.isSingleRow = if FFlagBuildChatAttachmentsInComposerModule then true else nil
+		Data.previewFrom = if FFlagBuildChatAttachmentTelemetryModule then "Composer" else nil
+		ResourceList = CreateElementFunction(ChatResourceAttachmentListModule, Data)
 	else
 		ResourceList = nil
 	end
 	local CreateElementFunction1 = ReactModule.createElement
-	local config1 = {
+	local Data1 = {
 		tag = "col gap-small size-full-0 auto-y",
 		LayoutOrder = Frame.LayoutOrder
 	}
-	local config2 = {
+	local Data2 = {
 		PromptQueue = if FFlagBuildExperiencePromptQueueModule and Frame.promptQueue ~= nil then ReactModule.createElement(PromptQueuePanelModule, { LayoutOrder = 0, promptQueue = Frame.promptQueue }) else nil,
-		MaxFilesSnackbar = if FFlagBuildChatCapturesMaxImagesMessageModule then if FFlagBuildChatAttachTextFilesModule and UseMaxAttachmentsMessageModuleResult.count ~= nil then renderMaxAttachmentsSnackbar(UseMaxAttachmentsMessageModuleResult.count, v6.maxFiles, UseMaxAttachmentsMessageModuleResult.dismiss, "ChatActions.MaxFilesSnackbar") else nil elseif FFlagBuildChatAttachTextFilesModule and v1.maxMessageCount ~= nil then if FFlagBuildChatAttachPhotosModule then renderMaxAttachmentsSnackbar(v1.maxMessageCount, v6.maxFiles, v1.dismissMaxMessage, "ChatActions.MaxFilesSnackbar") else ReactModule.createElement(ReactModule.Fragment, nil, {
+		MaxFilesSnackbar = if FFlagBuildChatCapturesMaxImagesMessageModule then if FFlagBuildChatAttachTextFilesModule and UseMaxAttachmentsMessageModuleResult.count ~= nil then renderMaxAttachmentsSnackbar(UseMaxAttachmentsMessageModuleResult.count, v3.maxFiles, UseMaxAttachmentsMessageModuleResult.dismiss, "ChatActions.MaxFilesSnackbar") else nil elseif FFlagBuildChatAttachTextFilesModule and v1.maxMessageCount ~= nil then if FFlagBuildChatAttachPhotosModule then renderMaxAttachmentsSnackbar(v1.maxMessageCount, v3.maxFiles, v1.dismissMaxMessage, "ChatActions.MaxFilesSnackbar") else ReactModule.createElement(ReactModule.Fragment, nil, {
 			[`Shown{v1.maxMessageCount}`] = ReactModule.createElement(AutoDismissSnackbarModule, {
 				testId = "ChatActions.MaxFilesSnackbar",
-				title = v6.maxFiles,
+				title = v3.maxFiles,
 				onClose = v1.dismissMaxMessage,
 				autoDismissSeconds = FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule
 			})
 		}) else nil,
-		MaxImagesSnackbar = if FFlagBuildChatCapturesMaxImagesMessageModule then if UseMaxAttachmentsMessageModuleResult1.count == nil then nil else renderMaxAttachmentsSnackbar(UseMaxAttachmentsMessageModuleResult1.count, v6.maxImages, UseMaxAttachmentsMessageModuleResult1.dismiss, "ChatActions.MaxImagesSnackbar") elseif FFlagBuildChatAttachPhotosModule and v2.maxMessageCount ~= nil then renderMaxAttachmentsSnackbar(v2.maxMessageCount, v6.maxImages, v2.dismissMaxMessage, "ChatActions.MaxImagesSnackbar") else nil
+		MaxImagesSnackbar = if FFlagBuildChatCapturesMaxImagesMessageModule then if UseMaxAttachmentsMessageModuleResult1.count == nil then nil else renderMaxAttachmentsSnackbar(UseMaxAttachmentsMessageModuleResult1.count, v3.maxImages, UseMaxAttachmentsMessageModuleResult1.dismiss, "ChatActions.MaxImagesSnackbar") elseif FFlagBuildChatAttachPhotosModule and v2.maxMessageCount ~= nil then renderMaxAttachmentsSnackbar(v2.maxMessageCount, v3.maxImages, v2.dismissMaxMessage, "ChatActions.MaxImagesSnackbar") else nil
 	}
 	local ChatActionsFilesPickErrorSnackbar = nil
 	
 	if FFlagBuildChatFilePickerErrorMessagesModule and FFlagBuildChatAttachTextFilesModule then
-		local PickFailed = v6.pickFailed
-		local FilesTruncated = v6.filesTruncated
+		local PickFailed = v3.pickFailed
+		local FilesTruncated = v3.filesTruncated
 		local PickError = v1.pickError
 		ChatActionsFilesPickErrorSnackbar = if PickError == nil then nil else renderMaxAttachmentsSnackbar(PickError.count, if PickError.reason == "Truncated" then FilesTruncated else PickFailed, v1.dismissPickError, "ChatActions.FilesPickErrorSnackbar")
 	else
 		ChatActionsFilesPickErrorSnackbar = nil
 	end
-	config2.FilesPickErrorSnackbar = ChatActionsFilesPickErrorSnackbar
+	Data2.FilesPickErrorSnackbar = ChatActionsFilesPickErrorSnackbar
 	local ChatActionsImagesPickErrorSnackbar = nil
 	
 	if FFlagBuildChatFilePickerErrorMessagesModule and FFlagBuildChatAttachPhotosModule then
-		local PickFailed = v6.pickFailed
-		local ImagesTruncated = v6.imagesTruncated
+		local PickFailed = v3.pickFailed
+		local ImagesTruncated = v3.imagesTruncated
 		local PickError = v2.pickError
 		ChatActionsImagesPickErrorSnackbar = if PickError == nil then nil else renderMaxAttachmentsSnackbar(PickError.count, if PickError.reason == "Truncated" then ImagesTruncated else PickFailed, v2.dismissPickError, "ChatActions.ImagesPickErrorSnackbar")
 	else
 		ChatActionsImagesPickErrorSnackbar = nil
 	end
-	config2.ImagesPickErrorSnackbar = ChatActionsImagesPickErrorSnackbar
-	config2.ResourceAttachments = if FFlagBuildChatAttachmentsInComposerModule then nil else ResourceList
-	config2.Images = if FFlagBuildChatAttachmentsInComposerModule or not v3 then nil else ReactModule.createElement(ChatImagePreviewListModule, {
+	Data2.ImagesPickErrorSnackbar = ChatActionsImagesPickErrorSnackbar
+	Data2.ResourceAttachments = if FFlagBuildChatAttachmentsInComposerModule then nil else ResourceList
+	Data2.Images = if FFlagBuildChatAttachmentsInComposerModule or not Enabled then nil else ReactModule.createElement(ChatImagePreviewListModule, {
 		testId = "ChatActions.Images",
-		LayoutOrder = if v4 then 2 else 1,
+		LayoutOrder = if Enabled1 then 2 else 1,
 		images = Images,
 		onRemove = removeImage,
 		onRetry = Frame.onRetryImage
 	})
-	config2.Composer = ReactModule.createElement(ChatComposerModule, {
+	Data2.Composer = ReactModule.createElement(ChatComposerModule, {
 		dictation = UseDictationOptionsResult,
 		LayoutOrder = LayoutOrder,
 		modelPicker = if FFlagBuildExperienceModelPickerModule then Frame.modelPicker else nil,
@@ -596,7 +606,7 @@ return function(Frame)
 		onOpenCaptureGallery = if FFlagBuildChatAttachmentMenuModule then nil elseif IsImageAttachmentSupportedModule1 then openCaptureGallery else nil,
 		attachmentMenuItems = T,
 		attachmentTelemetry = if FFlagBuildChatAttachmentTelemetryModule then UseMemoResult else nil,
-		attachmentRow = if FFlagBuildChatAttachmentsInComposerModule and (v4 or v3) then ReactModule.createElement(ChatComposerAttachmentRowModule, {
+		attachmentRow = if FFlagBuildChatAttachmentsInComposerModule and (Enabled1 or Enabled) then ReactModule.createElement(ChatComposerAttachmentRowModule, {
 			testId = "ChatActions.Attachments",
 			resourceList = ResourceList,
 			images = Images,
@@ -614,19 +624,19 @@ return function(Frame)
 		isSingleLine = if FFlagBuildExperienceSingleLineComposerModule then Frame.isSingleLine else nil,
 		composerDebug = Frame.composerDebug
 	})
-	config2.PromptChips = if v5 then ReactModule.createElement(PromptChipGroupModule, {
+	Data2.PromptChips = if Enabled2 then ReactModule.createElement(PromptChipGroupModule, {
 		LayoutOrder = LayoutOrder + (if HasFtuxGuidanceText then 2 else 1),
 		promptChips = PromptChips,
 		isLoading = Frame.isPromptChipsLoading,
 		onActivated = Frame.onPromptChipActivated,
 		onExhausted = if FFlagBuildExperienceFTUXChipExhaustedTelemetryModule or FFlagBuildFTUXChipInfiniteScrollModule then Frame.onPromptChipExhausted else nil
 	}) else nil
-	config2.FtuxGuidance = if HasFtuxGuidanceText then ReactModule.createElement(Text, {
+	Data2.FtuxGuidance = if HasFtuxGuidanceText then ReactModule.createElement(Text, {
 		tag = "size-full-0 auto-y text-caption-medium text-align-x-left content-muted",
 		LayoutOrder = LayoutOrder + 1,
 		Text = Frame.ftuxGuidanceText
 	}) else nil
-	config2.Gallery = if Unmounted == "unmounted" or (UseRefResult == nil or UseRefResult.current == nil) then nil else ReactModule.createElement(ChatCaptureGalleryContainerModule, {
+	Data2.Gallery = if Unmounted == "unmounted" or (UseRefResult == nil or UseRefResult.current == nil) then nil else ReactModule.createElement(ChatCaptureGalleryContainerModule, {
 		captureSource = UseRefResult.current,
 		initialCaptures = InitialCaptures,
 		isOpen = Unmounted == "open",
@@ -635,7 +645,7 @@ return function(Frame)
 		onConfirm = confirmCaptureGallery,
 		shouldProgressivelyLoad = UseRefResult2.current
 	})
-	local Element = CreateElementFunction1(View, config1, config2)
+	local Element = CreateElementFunction1(View, Data1, Data2)
 	
 	return if FFlagBuildChatAttachmentTelemetryModule and Frame.getDictationTelemetryGranularity ~= nil then ReactModule.createElement(ChatSessionTelemetryGranularityContextModule.Provider, { value = Frame.getDictationTelemetryGranularity }, Element) else Element
 end

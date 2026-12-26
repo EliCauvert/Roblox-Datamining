@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+return {
 	getMoveVector = function(p1, p2, p3: number, Value: number)
 		if p3 <= 0 then
 			return Vector2.zero

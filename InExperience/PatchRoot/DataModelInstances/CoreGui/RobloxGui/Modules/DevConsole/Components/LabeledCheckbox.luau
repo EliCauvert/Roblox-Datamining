@@ -1,4 +1,7 @@
-﻿local TextService = game:GetService("TextService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local TextService = game:GetService("TextService")
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local CheckboxModule = require(script.Parent.Checkbox)

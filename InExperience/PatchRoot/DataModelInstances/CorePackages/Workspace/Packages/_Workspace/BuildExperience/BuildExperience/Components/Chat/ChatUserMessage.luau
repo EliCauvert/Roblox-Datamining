@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -20,11 +23,11 @@ local InputSize = FoundationModule.Enums.InputSize
 local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local PopoverSide = FoundationModule.Enums.PopoverSide
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local config = {
+local Data = {
 	affordance = FoundationModule.Enums.StateLayerAffordance.None
 }
 
-local function _(p1)
+local function useEscapedRichText(p1)
 	-- upvalues: ReactModule (copy), EscapeRichTextModule (copy)
 	return ReactModule.useMemo(function()
 		-- upvalues: EscapeRichTextModule (upval), p1 (copy)
@@ -33,20 +36,22 @@ local function _(p1)
 end
 
 local function UserMessageBubble(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), EscapeRichTextModule (copy), Text (copy), config (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), EscapeRichTextModule (copy), Text (copy), Data (copy)
+	local UseTokensResult = UseTokensFunction()
 	local MessageText = Frame.messageText
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: EscapeRichTextModule (upval), MessageText (copy)
+		return EscapeRichTextModule(MessageText)
+	end, { MessageText })
 	
 	return ReactModule.createElement(Text, {
 		RichText = true,
 		tag = "auto-xy padding-medium text-body-medium text-wrap text-align-x-left bg-shift-200 content-emphasis",
 		LayoutOrder = Frame.LayoutOrder,
-		cornerRadius = UDim.new(0, UseTokensFunction().Size.Size_500),
+		cornerRadius = UDim.new(0, UseTokensResult.Size.Size_500),
 		onSecondaryActivated = Frame.onSecondaryActivated,
-		stateLayer = if Frame.onSecondaryActivated == nil then nil else config,
-		Text = ReactModule.useMemo(function()
-			-- upvalues: EscapeRichTextModule (upval), MessageText (copy)
-			return EscapeRichTextModule(MessageText)
-		end, { MessageText }),
+		stateLayer = if Frame.onSecondaryActivated == nil then nil else Data,
+		Text = UseMemoResult,
 		testId = Frame.testId
 	})
 end
@@ -99,8 +104,8 @@ return ReactModule.memo(function(Frame)
 	-- upvalues: ReactModule (copy), View (copy), FFlagBuildChatCompactMessageAttachmentsModule (copy), ChatMessageAttachmentListModule (copy), ChatResourceAttachmentListModule (copy), ChatImagePreviewListModule (copy), CopyableUserMessageBubble (copy)
 	local Text = Frame.message.text
 	local ResourceAttachments = Frame.message.resourceAttachments or {}
-	local v1: boolean = Frame.message.images ~= nil and #Frame.message.images > 0
-	local v2 = #ResourceAttachments > 0
+	local Enabled: boolean = Frame.message.images ~= nil and #Frame.message.images > 0
+	local Enabled1 = #ResourceAttachments > 0
 	
 	return ReactModule.createElement(View, {
 		tag = "row gap-small size-full-0 auto-y",
@@ -112,26 +117,26 @@ return ReactModule.memo(function(Frame)
 			Size = UDim2.new(0.78, 0, 0, 0),
 			tag = if FFlagBuildChatCompactMessageAttachmentsModule then "col align-x-right gap-small auto-y" else "col align-x-right gap-xsmall auto-y"
 		}, {
-			Attachments = if FFlagBuildChatCompactMessageAttachmentsModule and (v1 or v2) then ReactModule.createElement(ChatMessageAttachmentListModule, {
+			Attachments = if FFlagBuildChatCompactMessageAttachmentsModule and (Enabled or Enabled1) then ReactModule.createElement(ChatMessageAttachmentListModule, {
 				LayoutOrder = 1,
 				testId = "ChatUserMessage.Attachments",
 				images = Frame.message.images or {},
 				resourceAttachments = ResourceAttachments
 			}) else nil,
-			ResourceAttachments = if FFlagBuildChatCompactMessageAttachmentsModule or not v2 then nil else ReactModule.createElement(ChatResourceAttachmentListModule, {
+			ResourceAttachments = if FFlagBuildChatCompactMessageAttachmentsModule or not Enabled1 then nil else ReactModule.createElement(ChatResourceAttachmentListModule, {
 				alignRight = true,
 				LayoutOrder = 1,
 				testId = "ChatUserMessage.ResourceAttachments",
 				attachments = ResourceAttachments
 			}),
-			Images = if FFlagBuildChatCompactMessageAttachmentsModule or not v1 then nil else ReactModule.createElement(ChatImagePreviewListModule, {
+			Images = if FFlagBuildChatCompactMessageAttachmentsModule or not Enabled then nil else ReactModule.createElement(ChatImagePreviewListModule, {
 				alignRight = true,
 				testId = "ChatUserMessage.Images",
-				LayoutOrder = if v2 then 2 else 1,
+				LayoutOrder = if Enabled1 then 2 else 1,
 				images = Frame.message.images
 			}),
 			Bubble = if Text == "" then nil else ReactModule.createElement(CopyableUserMessageBubble, {
-				LayoutOrder = if FFlagBuildChatCompactMessageAttachmentsModule then 2 elseif v2 and v1 then 3 else 2,
+				LayoutOrder = if FFlagBuildChatCompactMessageAttachmentsModule then 2 elseif Enabled1 and Enabled then 3 else 2,
 				messageText = Text
 			})
 		})

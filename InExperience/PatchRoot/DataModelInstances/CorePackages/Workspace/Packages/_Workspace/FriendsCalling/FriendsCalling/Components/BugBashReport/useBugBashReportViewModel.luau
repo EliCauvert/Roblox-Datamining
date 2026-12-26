@@ -1,4 +1,7 @@
-﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
 local Parent = FriendsCalling.Parent
 local Players = game:GetService("Players")
 local ReactModule = require(Parent.React)
@@ -12,10 +15,10 @@ local GetLocalUserIdModule = require(FriendsCalling.Utils.getLocalUserId)
 local SubmitBugBashReportModule = require(FriendsCalling.Utils.submitBugBashReport)
 local _ = require(script.Parent.BugBashReportView)
 local UseSignalStateFunction = SignalsReactModule.useSignalState
-local config = { caller = "Caller", callee = "Callee" }
+local Config = { caller = "Caller", callee = "Callee" }
 
 return function(p1)
-	-- upvalues: UseSignalStateFunction (copy), GetRecentCallsStoreModule (copy), ReactModule (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), GetBugBashReportStoreModule (copy), GetLocalUserIdModule (copy), GetBugBashParticipantsModule (copy), config (copy), Players (copy), SubmitBugBashReportModule (copy), LoggerModule (copy)
+	-- upvalues: UseSignalStateFunction (copy), GetRecentCallsStoreModule (copy), ReactModule (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), GetBugBashReportStoreModule (copy), GetLocalUserIdModule (copy), GetBugBashParticipantsModule (copy), Config (copy), Players (copy), SubmitBugBashReportModule (copy), LoggerModule (copy)
 	local UseSignalStateResult = UseSignalStateFunction(GetRecentCallsStoreModule(false).getRecentCalls)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local BugBashReportStoreModule = if FFlagFriendsCallingBugBashReportInChatModule and GetBugBashReportStoreModule then GetBugBashReportStoreModule(false) else nil
@@ -28,25 +31,25 @@ return function(p1)
 	local LocalUserIdModule = GetLocalUserIdModule()
 	local RecentCalls = {}
 	
-	for _, value in UseSignalStateResult do
-		if value.localUserId == LocalUserIdModule then
-			table.insert(RecentCalls, value)
+	for _, Value in UseSignalStateResult do
+		if Value.localUserId == LocalUserIdModule then
+			table.insert(RecentCalls, Value)
 		end
 	end
 	local BugBashParticipantsModule = GetBugBashParticipantsModule(RecentCalls, LocalUserIdModule)
 	local Participants = {}
 	
-	for _, value1 in BugBashParticipantsModule do
-		local UserId = value1.userId
-		local Entry = config[value1.role]
+	for _, Value in BugBashParticipantsModule do
+		local UserId = Value.userId
+		local Setting = Config[Value.role]
 		
-		if value1.status ~= "" then
-			Entry = `{Entry} · {value1.status}`
+		if Value.status ~= "" then
+			Setting = `{Setting} · {Value.status}`
 		end
 		table.insert(Participants, {
 			userId = UserId,
-			label = value1.name,
-			hint = `{Entry} · {value1.callId}`,
+			label = Value.name,
+			hint = `{Setting} · {Value.callId}`,
 			isChecked = UseStateResult3[UserId] == true,
 			onToggled = function()
 				-- upvalues: UseStateResult2_2 (copy), UserId (copy)
@@ -83,8 +86,6 @@ return function(p1)
 				UseStateResult2_3(nil)
 				UseStateResult2_4(nil)
 				BugBashReportStoreModule.close()
-				
-				return
 			else
 				UseStateResult2(false)
 			end
@@ -97,9 +98,9 @@ return function(p1)
 			-- upvalues: BugBashParticipantsModule (copy), UseStateResult3 (copy), Players (upval), p1 (copy), SubmitBugBashReportModule (upval), UseStateResult1 (copy), LocalUserIdModule (copy), RecentCalls (copy), LoggerModule (upval), UseStateResult2_3 (copy), UseStateResult2_4 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy)
 			local ReportedUserIds = {}
 			
-			for _, value in BugBashParticipantsModule do
-				if UseStateResult3[value.userId] then
-					table.insert(ReportedUserIds, value.userId)
+			for _, Value in BugBashParticipantsModule do
+				if UseStateResult3[Value.userId] then
+					table.insert(ReportedUserIds, Value.userId)
 				end
 			end
 			local LocalPlayer = Players.LocalPlayer
@@ -118,8 +119,6 @@ return function(p1)
 				UseStateResult2_4(nil)
 				UseStateResult2_1("")
 				UseStateResult2_2({})
-				
-				return
 			else
 				LoggerModule:warning("{} - bug bash report failed: {}", script.Name, (tostring(Result)))
 				UseStateResult2_4("Couldn't send the report. Try again.")

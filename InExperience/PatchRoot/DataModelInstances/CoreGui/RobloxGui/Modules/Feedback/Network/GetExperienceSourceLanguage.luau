@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local Url = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Url
@@ -28,8 +31,6 @@ local function requestJson(Url)
 			
 			if Success then
 				Callback1(Result)
-				
-				return
 			else
 				Callback("Failed to decode response body")
 			end
@@ -40,7 +41,8 @@ end
 return function()
 	-- upvalues: Players (copy), Url (copy), PromiseModule (copy), HttpService (copy), requestJson (copy), ResolveSourceLanguageNameModule (copy)
 	local LocaleId: string = Players.LocalPlayer.LocaleId
-	local Formatted = string.format("%sv1/locales?displayValueLocale=%s", Url.LOCALE_URL, if LocaleId then LocaleId:gsub("-", "_") else "")
+	local v1 = if LocaleId then LocaleId:gsub("-", "_") else ""
+	local Formatted = string.format("%sv1/locales?displayValueLocale=%s", Url.LOCALE_URL, v1)
 	
 	return PromiseModule.all({
 		PromiseModule.new(function(Callback1, Callback)
@@ -64,8 +66,6 @@ return function()
 				
 				if Success then
 					Callback1(Result)
-					
-					return
 				else
 					Callback("Failed to decode response body")
 				end
@@ -76,6 +76,10 @@ return function()
 		-- upvalues: ResolveSourceLanguageNameModule (upval), PromiseModule (upval)
 		local ResolveSourceLanguageNameModuleResult = ResolveSourceLanguageNameModule(Entry[1].data, Entry[2].languageCode)
 		
-		return if ResolveSourceLanguageNameModuleResult == nil then PromiseModule.reject("Could not resolve source language name") else ResolveSourceLanguageNameModuleResult
+		if ResolveSourceLanguageNameModuleResult == nil then
+			return PromiseModule.reject("Could not resolve source language name")
+		else
+			return ResolveSourceLanguageNameModuleResult
+		end
 	end)
 end

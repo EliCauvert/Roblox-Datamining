@@ -1,13 +1,16 @@
-﻿local EscapingModule = require(script:FindFirstAncestor("CommonMark").internal.util.Escaping)
-local DefinitionMapModule = {}
-DefinitionMapModule.__index = DefinitionMapModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
 
-function DefinitionMapModule.new(_type)
-	-- upvalues: DefinitionMapModule (copy)
-	return (setmetatable({ _type = _type, _keys = {}, _definitions = {} }, DefinitionMapModule))
+local EscapingModule = require(script:FindFirstAncestor("CommonMark").internal.util.Escaping)
+local Module = {}
+Module.__index = Module
+
+function Module.new(_type)
+	-- upvalues: Module (copy)
+	return (setmetatable({ _type = _type, _keys = {}, _definitions = {} }, Module))
 end
 
-local function _(p1, p2, p3)
+local function putIfAbsentNormalized(p1, p2, p3)
 	local Definition = p1._definitions[p2]
 	
 	if Definition == nil then
@@ -20,22 +23,22 @@ local function _(p1, p2, p3)
 	end
 end
 
-function DefinitionMapModule:getType()
+function Module:getType()
 	return self._type
 end
 
-function DefinitionMapModule:addAll(p1)
-	for _, key in ipairs(p1._keys) do
-		local Definition = p1._definitions[key]
+function Module:addAll(p1)
+	for _, Key in ipairs(p1._keys) do
+		local Definition = p1._definitions[Key]
 		
-		if self._definitions[key] == nil then
-			table.insert(self._keys, key)
-			self._definitions[key] = Definition
+		if self._definitions[Key] == nil then
+			table.insert(self._keys, Key)
+			self._definitions[Key] = Definition
 		end
 	end
 end
 
-function DefinitionMapModule:putIfAbsent(p2, p3)
+function Module:putIfAbsent(p2, p3)
 	-- upvalues: EscapingModule (copy)
 	local NormalizeLabelContentResult = EscapingModule.normalizeLabelContent(p2)
 	local Definition = self._definitions[NormalizeLabelContentResult]
@@ -50,22 +53,24 @@ function DefinitionMapModule:putIfAbsent(p2, p3)
 	end
 end
 
-function DefinitionMapModule:get(p2)
+function Module:get(p2)
 	-- upvalues: EscapingModule (copy)
-	return self._definitions[EscapingModule.normalizeLabelContent(p2)]
+	local NormalizeLabelContentResult = EscapingModule.normalizeLabelContent(p2)
+	
+	return self._definitions[NormalizeLabelContentResult]
 end
 
-function DefinitionMapModule:keySet()
+function Module:keySet()
 	return table.clone(self._keys)
 end
 
-function DefinitionMapModule:values()
+function Module:values()
 	local Buffer = table.create(#self._keys)
 	
-	for i, key in ipairs(self._keys) do
-		Buffer[i] = self._definitions[key]
+	for i, Key in ipairs(self._keys) do
+		Buffer[i] = self._definitions[Key]
 	end
 	return Buffer
 end
 
-return DefinitionMapModule
+return Module

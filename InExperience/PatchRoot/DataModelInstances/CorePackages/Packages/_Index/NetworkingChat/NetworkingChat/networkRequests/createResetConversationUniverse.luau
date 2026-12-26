@@ -1,11 +1,14 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+local Parent = script.Parent.Parent
 local _ = require(Parent.networkingChatTypes)
-local CHATURLModule = require(Parent.CHAT_URL)
+local ChatUrlModule = require(Parent.CHAT_URL)
 
 return function(p1)
-	-- upvalues: CHATURLModule (copy)
+	-- upvalues: ChatUrlModule (copy)
 	return p1.roduxNetworking.POST({ Name = "ResetConversationUniverse" }, function(Callback, ConversationId)
-		-- upvalues: CHATURLModule (upval)
-		return Callback(CHATURLModule):path("v2"):path("reset-conversation-universe"):body({ conversationId = ConversationId }):setStatusIds({ ConversationId })
+		-- upvalues: ChatUrlModule (upval)
+		return Callback(ChatUrlModule):path("v2"):path("reset-conversation-universe"):body({ conversationId = ConversationId }):setStatusIds({ ConversationId })
 	end)
 end

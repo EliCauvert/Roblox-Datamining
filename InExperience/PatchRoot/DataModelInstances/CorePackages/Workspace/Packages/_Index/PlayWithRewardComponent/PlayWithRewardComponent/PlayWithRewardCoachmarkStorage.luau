@@ -1,8 +1,12 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("PlayWithRewardComponent").Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local TModule = require(Parent.t)
-local FFlagPlayWithRewardCoachmarkOverlayFix = require(Parent.SharedFlags).FFlagPlayWithRewardCoachmarkOverlayFix
+local FFlagPlayWithRewardCoachmarkOverlayFix = SharedFlagsModule.FFlagPlayWithRewardCoachmarkOverlayFix
 local PlayWithRewardCoachmarkWindowResets = game:DefineFastFlag("PlayWithRewardCoachmarkWindowResets", false)
 local PlayWithRewardCoachmarkMaxImpressions = game:DefineFastInt("PlayWithRewardCoachmarkMaxImpressions", 3)
 local PlayWithRewardCoachmarkMaxImpressions2 = game:DefineFastInt("PlayWithRewardCoachmarkMaxImpressions2", 3)
@@ -14,7 +18,7 @@ local InterfaceResult = TModule.interface({
 	isDismissed = TModule.boolean
 })
 
-local function _()
+local function getDefaultState()
 	return {
 		windowStartTime = 0,
 		impressionCount = 0,
@@ -22,7 +26,7 @@ local function _()
 	}
 end
 
-local _ = function(p1)
+local function parseState(p1) --[[ Line: 57 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: InterfaceResult (copy)
 	return if InterfaceResult(p1) then p1 else {
 		windowStartTime = 0,
@@ -69,8 +73,8 @@ local function writeStateLookup(Input)
 	end) else false
 end
 
-local _ = function(p1, Callback)
-	-- upvalues: readStateLookup (copy), InterfaceResult (copy), writeStateLookup (copy)
+local function mutateStateLookup(p1, Callback)
+	-- upvalues: readStateLookup (copy), InterfaceResult (copy), writeStateLookup (copy), parseState (copy)
 	local StateLookup = readStateLookup()
 	
 	if StateLookup == nil then
@@ -78,11 +82,7 @@ local _ = function(p1, Callback)
 	end
 	local Text = tostring(p1)
 	local State = StateLookup[Text]
-	local CallbackResult = Callback(if InterfaceResult(State) then State else {
-		windowStartTime = 0,
-		impressionCount = 0,
-		isDismissed = false
-	})
+	local CallbackResult = Callback(parseState(State))
 	
 	if CallbackResult == nil then
 		return false
@@ -93,32 +93,32 @@ local _ = function(p1, Callback)
 	end
 end
 
-local _ = function(p1, p2): boolean
+local function hasWindowExpired(p1, Timestamp): boolean --[[ Line: 126 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ScaledPlayWithRewardCoachmarkWindowDays (copy)
-	return p1.windowStartTime > 0 and ScaledPlayWithRewardCoachmarkWindowDays <= p2 - p1.windowStartTime
+	return p1.windowStartTime > 0 and ScaledPlayWithRewardCoachmarkWindowDays <= Timestamp - p1.windowStartTime
 end
 
 return {
 	consumeImpressionIfEligible = function(p1)
-		-- upvalues: FFlagPlayWithRewardCoachmarkOverlayFix (copy), PlayWithRewardCoachmarkMaxImpressions2 (copy), PlayWithRewardCoachmarkMaxImpressions (copy), PlayWithRewardCoachmarkStorageKeyEngineFeature (copy), ScaledPlayWithRewardCoachmarkWindowDays (copy), PlayWithRewardCoachmarkWindowResets (copy), readStateLookup (copy), InterfaceResult (copy), writeStateLookup (copy)
+		-- upvalues: FFlagPlayWithRewardCoachmarkOverlayFix (copy), PlayWithRewardCoachmarkMaxImpressions2 (copy), PlayWithRewardCoachmarkMaxImpressions (copy), PlayWithRewardCoachmarkStorageKeyEngineFeature (copy), ScaledPlayWithRewardCoachmarkWindowDays (copy), PlayWithRewardCoachmarkWindowResets (copy), readStateLookup (copy), InterfaceResult (copy), writeStateLookup (copy), parseState (copy), hasWindowExpired (copy)
 		local PlayWithRewardCoachmarkMaxImpressions1 = if FFlagPlayWithRewardCoachmarkOverlayFix then PlayWithRewardCoachmarkMaxImpressions2 else PlayWithRewardCoachmarkMaxImpressions
 		
 		if not PlayWithRewardCoachmarkStorageKeyEngineFeature or PlayWithRewardCoachmarkMaxImpressions1 <= 0 or ScaledPlayWithRewardCoachmarkWindowDays <= 0 then
 			return false
 		end
 		local Timestamp = os.time()
-		local config = {
+		local Data = {
 			impressionCount = 1,
 			isDismissed = false,
 			windowStartTime = Timestamp
 		}
 		
-		local function _(DefaultState)
-			-- upvalues: config (copy), Timestamp (copy), ScaledPlayWithRewardCoachmarkWindowDays (upval), PlayWithRewardCoachmarkWindowResets (upval), PlayWithRewardCoachmarkMaxImpressions1 (copy)
+		local function v31(DefaultState) --[[ Line: 148 | Recovered 1 call inlined by the compiler ]]
+			-- upvalues: Data (copy), Timestamp (copy), ScaledPlayWithRewardCoachmarkWindowDays (upval), PlayWithRewardCoachmarkWindowResets (upval), PlayWithRewardCoachmarkMaxImpressions1 (copy), hasWindowExpired (upval)
 			if DefaultState.windowStartTime == 0 then
-				return config
-			elseif DefaultState.windowStartTime > 0 and Timestamp - DefaultState.windowStartTime >= ScaledPlayWithRewardCoachmarkWindowDays then
-				return if PlayWithRewardCoachmarkWindowResets then config else nil
+				return Data
+			elseif hasWindowExpired(DefaultState, Timestamp) then
+				return if PlayWithRewardCoachmarkWindowResets then Data else nil
 			elseif DefaultState.isDismissed or PlayWithRewardCoachmarkMaxImpressions1 <= DefaultState.impressionCount then
 				return nil
 			else
@@ -135,34 +135,19 @@ return {
 		end
 		local Text = tostring(p1)
 		local State = StateLookup[Text]
-		local State1 = if InterfaceResult(State) then State else {
-			windowStartTime = 0,
-			impressionCount = 0,
-			isDismissed = false
-		}
-		local config1 = nil
-		
-		if State1.windowStartTime == 0 then
-			config1 = config
-		elseif State1.windowStartTime > 0 and Timestamp - State1.windowStartTime >= ScaledPlayWithRewardCoachmarkWindowDays then
-			config1 = if PlayWithRewardCoachmarkWindowResets then config else nil
-		elseif State1.isDismissed or PlayWithRewardCoachmarkMaxImpressions1 <= State1.impressionCount then
-			config1 = nil
-		else
-			State1.impressionCount += 1
-			config1 = State1
-		end
-		if config1 == nil then
+		local ParseStateResult = parseState(State)
+		local v1 = v31(ParseStateResult)
+		if v1 == nil then
 			return false
 		else
-			StateLookup[Text] = config1
+			StateLookup[Text] = v1
 			
 			return (writeStateLookup(StateLookup))
 		end
 	end,
 	dismissCurrentWindow = function(p1)
-		-- upvalues: readStateLookup (copy), InterfaceResult (copy), writeStateLookup (copy)
-		local function _(DefaultState)
+		-- upvalues: readStateLookup (copy), InterfaceResult (copy), writeStateLookup (copy), parseState (copy)
+		local function v37(DefaultState) --[[ Line: 167 | Recovered 1 call inlined by the compiler ]]
 			if DefaultState.windowStartTime == 0 or DefaultState.isDismissed then
 				return nil
 			else
@@ -177,24 +162,11 @@ return {
 		if StateLookup == nil then return end
 		local Text = tostring(p1)
 		local State = StateLookup[Text]
-		local State1 = if InterfaceResult(State) then State else {
-			windowStartTime = 0,
-			impressionCount = 0,
-			isDismissed = false
-		}
-		local v1 = nil
-		
-		if State1.windowStartTime == 0 or State1.isDismissed then
-			v1 = nil
-		else
-			State1.isDismissed = true
-			v1 = State1
-		end
+		local ParseStateResult = parseState(State)
+		local v1 = v37(ParseStateResult)
 		if v1 ~= nil then
 			StateLookup[Text] = v1
 			local _ = writeStateLookup(StateLookup)
-			
-			return
 		end
 	end
 }

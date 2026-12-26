@@ -1,7 +1,11 @@
-﻿local UserLib = script:FindFirstAncestor("UserLib")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local UserLib = script:FindFirstAncestor("UserLib")
+local Parent = UserLib.Parent
 local GetFriendsActiveGamesPlaceIdsFromUsersPresenceModule = require(UserLib.Utils.getFriendsActiveGamesPlaceIdsFromUsersPresence)
 local ReceiveUsersPresenceModule = require(UserLib.Utils.receiveUsersPresence)
-local ApiFetchGamesDataByPlaceIdsFunction = require(UserLib.Parent.GameDetailRodux).GamesByPlaceId.ApiFetchGamesDataByPlaceIds
+local ApiFetchGamesDataByPlaceIdsFunction = require(Parent.GameDetailRodux).GamesByPlaceId.ApiFetchGamesDataByPlaceIds
 local UsersGetPresenceModule = require(UserLib.Requests.UsersGetPresence)
 
 return function(p1, p2)

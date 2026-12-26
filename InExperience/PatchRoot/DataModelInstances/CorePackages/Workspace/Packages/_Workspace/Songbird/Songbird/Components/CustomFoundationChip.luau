@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Songbird").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script:FindFirstAncestor("Songbird").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -12,12 +15,13 @@ local IconSize = FoundationModule.Enums.IconSize
 local IconPosition = FoundationModule.Enums.IconPosition
 local StateLayerMode = FoundationModule.Enums.StateLayerMode
 local CursorType = FoundationModule.Enums.CursorType
-local config = { isDisabled = false, isChecked = false }
+local Flags = { isDisabled = false, isChecked = false }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsFunction (copy), config (copy), UseTokensFunction (copy), UseCursorFunction (copy), CursorType (copy), ReactModule (copy), IconPosition (copy), View (copy), WithCommonPropsFunction (copy), StateLayerMode (copy), Icon (copy), IconSize (copy), Text (copy)
-	local WithDefaultsResult = WithDefaultsFunction(p1, config)
+	-- upvalues: WithDefaultsFunction (copy), Flags (copy), UseTokensFunction (copy), UseCursorFunction (copy), CursorType (copy), ReactModule (copy), IconPosition (copy), View (copy), WithCommonPropsFunction (copy), StateLayerMode (copy), Icon (copy), IconSize (copy), Text (copy)
+	local WithDefaultsResult = WithDefaultsFunction(p1, Flags)
 	local UseTokensResult = UseTokensFunction()
+	local UseCursorResult = UseCursorFunction(CursorType.SmallPill)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: WithDefaultsResult (copy), IconPosition (upval)
 		return if typeof(WithDefaultsResult.icon) == "string" then {
@@ -31,7 +35,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		GroupTransparency = if WithDefaultsResult.isDisabled then 0.5 else nil,
 		selection = {
 			Selectable = not WithDefaultsResult.isDisabled,
-			SelectionImageObject = UseCursorFunction(CursorType.SmallPill)
+			SelectionImageObject = UseCursorResult
 		},
 		onActivated = WithDefaultsResult.onActivated,
 		isDisabled = WithDefaultsResult.isDisabled,

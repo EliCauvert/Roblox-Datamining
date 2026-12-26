@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -58,11 +61,15 @@ return function(Frame)
 	local AssetAccessContext = UseMomentDetailsModuleResult.assetAccessContext
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: NoNoFFlagAppChatMomentShareCardEdgeCasesModule (copy), Status (copy), MomentDetailsStatusModule (upval), BuildMomentShareCardMediaModule (upval), AssetId (copy), CaptureType (copy), AssetAccessContext (copy)
-		return if NoNoFFlagAppChatMomentShareCardEdgeCasesModule or Status ~= MomentDetailsStatusModule.Ready then nil else BuildMomentShareCardMediaModule({
-			assetId = AssetId,
-			captureType = CaptureType,
-			assetAccessContext = AssetAccessContext
-		})
+		if NoNoFFlagAppChatMomentShareCardEdgeCasesModule or Status ~= MomentDetailsStatusModule.Ready then
+			return nil
+		else
+			return BuildMomentShareCardMediaModule({
+				assetId = AssetId,
+				captureType = CaptureType,
+				assetAccessContext = AssetAccessContext
+			})
+		end
 	end, {
 		NoNoFFlagAppChatMomentShareCardEdgeCasesModule,
 		Status,

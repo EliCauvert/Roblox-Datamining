@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("PageLoadTracker").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local Parent = script:FindFirstAncestor("PageLoadTracker").Parent
 local ReactModule = require(Parent.React)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -60,7 +63,7 @@ return function(p1)
 		return p2.TopBar and p2.TopBar.topBarHeight or PageLoadConfigModule.SCREEN_BOUNDS.DEFAULT_TOP_BAR_HEIGHT
 	end)
 	
-	local function _(Gui)
+	local function addTrackingToChild(Gui)
 		-- upvalues: IsElementInScreenBoundsModule (upval), UseSelectorResult (copy), UseSelectorResult1 (copy), UsePageTrackerResult (copy), SharedFlagsModule (upval), UseRefResult (copy)
 		if not Gui:IsA("GuiObject") then return end
 		if IsElementInScreenBoundsModule(Gui, UseSelectorResult, UseSelectorResult1) then
@@ -142,8 +145,6 @@ return function(p1)
 				-- upvalues: SetupChildTrackingResult (copy)
 				SetupChildTrackingResult:Disconnect()
 			end)
-			
-			return
 		else
 			return function()
 				-- upvalues: SetupChildTrackingResult (copy)

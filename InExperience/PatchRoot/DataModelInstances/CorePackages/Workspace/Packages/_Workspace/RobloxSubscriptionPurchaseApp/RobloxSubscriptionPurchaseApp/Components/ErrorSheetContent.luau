@@ -1,4 +1,7 @@
-﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)

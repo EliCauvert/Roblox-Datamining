@@ -1,34 +1,37 @@
-﻿local GetFFlagVoiceDebugConsoleV2Module = require(script.Parent.Components.VoiceDebug.GetFFlagVoiceDebugConsoleV2)
-local CircularBufferModule = {}
-CircularBufferModule.__index = CircularBufferModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
 
-function CircularBufferModule.new(_maxSize: number)
-	-- upvalues: CircularBufferModule (copy)
+local GetFFlagVoiceDebugConsoleV2Module = require(script.Parent.Components.VoiceDebug.GetFFlagVoiceDebugConsoleV2)
+local Module = {}
+Module.__index = Module
+
+function Module.new(_maxSize: number)
+	-- upvalues: Module (copy)
 	assert(_maxSize, "Cannot initialize CircularBuffer with nil")
 	assert(_maxSize > 0, "Cannot initialize CircularBuffer to size < 1")
-	local t = {}
-	setmetatable(t, CircularBufferModule)
-	t._data = {}
-	t._backIndex = 0
-	t._maxSize = _maxSize
+	local T = {}
+	setmetatable(T, Module)
+	T._data = {}
+	T._backIndex = 0
+	T._maxSize = _maxSize
 	
-	return t
+	return T
 end
 
-function CircularBufferModule:reset()
+function Module:reset()
 	self._data = {}
 	self._backIndex = 0
 end
 
-function CircularBufferModule:getSize(): number
+function Module:getSize(): number
 	return #self._data
 end
 
-function CircularBufferModule:getMaxSize()
+function Module:getMaxSize()
 	return self._maxSize
 end
 
-function CircularBufferModule:setSize(_maxSize: number)
+function Module:setSize(_maxSize: number)
 	assert(_maxSize, "Cannot set CircularBuffer with nil")
 	assert(_maxSize > 0, "Cannot set CircularBuffer to size < 1")
 	
@@ -52,23 +55,23 @@ function CircularBufferModule:setSize(_maxSize: number)
 	self._maxSize = _maxSize
 end
 
-function CircularBufferModule:getFrontIndex(): number
+function Module:getFrontIndex(): number
 	local NewBackIndex = self._backIndex + 1
 	
 	return if self._data[NewBackIndex] then NewBackIndex else 1
 end
 
-function CircularBufferModule:front()
+function Module:front()
 	local FrontIndex = self:getFrontIndex()
 	
 	return if self._data[FrontIndex] then self._data[FrontIndex].entry else nil
 end
 
-function CircularBufferModule.back(p1)
+function Module.back(p1)
 	return if p1._data[p1._backIndex] then p1._data[p1._backIndex].entry else nil
 end
 
-function CircularBufferModule:iterator()
+function Module:iterator()
 	return {
 		data = self._data[self:getFrontIndex()],
 		next = function(p1)
@@ -82,44 +85,44 @@ function CircularBufferModule:iterator()
 	}
 end
 
-function CircularBufferModule:getData()
+function Module:getData()
 	return self._data
 end
 
 if GetFFlagVoiceDebugConsoleV2Module() then
-	function CircularBufferModule:clone()
-		-- upvalues: CircularBufferModule (copy)
-		local NewCircularBuffer = CircularBufferModule.new(self._maxSize)
+	function Module:clone()
+		-- upvalues: Module (copy)
+		local NewModule = Module.new(self._maxSize)
 		local _data = {}
 		
-		for i, entry in self._data do
-			_data[i] = { entry = entry.entry }
+		for i, Entry in self._data do
+			_data[i] = { entry = Entry.entry }
 		end
-		for i1, entry1 in self._data do
-			if entry1._next then
+		for i1, Entry1 in self._data do
+			if Entry1._next then
 				_data[i1]._next = _data[i1 % self._maxSize + 1]
 			end
 		end
-		NewCircularBuffer._data = _data
-		NewCircularBuffer._backIndex = self._backIndex
+		NewModule._data = _data
+		NewModule._backIndex = self._backIndex
 		
-		return NewCircularBuffer
+		return NewModule
 	end
 end
-function CircularBufferModule:at(p1)
+function Module:at(p1)
 	assert(p1, "Cannot index CircularBuffer with nil")
 	local NewFrontIndex = (self:getFrontIndex() + p1 - 2) % self._maxSize + 1
 	
 	return if self._data[NewFrontIndex] then self._data[NewFrontIndex].entry else nil
 end
 
-function CircularBufferModule:reverseAt(p1)
+function Module:reverseAt(p1)
 	local NewBackIndex = (self._backIndex - p1) % self._maxSize + 1
 	
 	return if self._data[NewBackIndex] then self._data[NewBackIndex].entry else nil
 end
 
-function CircularBufferModule:push_back(Entry)
+function Module:push_back(Entry)
 	local BackIndex: number = self._backIndex
 	local NewBackIndex = self._backIndex + 1
 	
@@ -141,4 +144,4 @@ function CircularBufferModule:push_back(Entry)
 	return Entry1 and Entry1.entry
 end
 
-return CircularBufferModule
+return Module

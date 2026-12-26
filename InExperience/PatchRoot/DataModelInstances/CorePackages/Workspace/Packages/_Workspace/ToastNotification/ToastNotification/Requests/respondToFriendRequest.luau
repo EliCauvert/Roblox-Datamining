@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ToastNotification").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Parent = script:FindFirstAncestor("ToastNotification").Parent
 local HttpService = game:GetService("HttpService")
 local HttpRequestModule = require(Parent.HttpRequest)
 local Url = require(Parent.Http).Url

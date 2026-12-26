@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(Parent1.React)
@@ -11,14 +14,15 @@ local DiagramLayoutViewModule = require(Parent.Components.Common.DiagramLayoutVi
 local ConstantsModule = require(Parent.Constants)
 local UseKeybindsModule = require(Parent.Hooks.useKeybinds)
 local SignalsReactModule = require(Parent1.SignalsReact)
+local RobloxAppHooksModule = require(Parent1.RobloxAppHooks)
 local RobloxAppEnumsModule = require(Parent1.RobloxAppEnums)
-local UseDeviceOrientationFunction = require(Parent1.RobloxAppHooks).useDeviceOrientation
+local UseDeviceOrientationFunction = RobloxAppHooksModule.useDeviceOrientation
 local DeviceOrientationMode = RobloxAppEnumsModule.DeviceOrientationMode
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagHelpPageCCLModule = require(Parent.Flags.FFlagHelpPageCCL)
 
-local function _(p1, p2, p3)
+local function getGamepadInput(p1, p2, p3)
 	-- upvalues: FFlagHelpPageCCLModule (copy), ConstantsModule (copy)
 	local GamepadInput = p1.gamepadInput
 	
@@ -39,17 +43,17 @@ local function _(p1, p2, p3)
 	return SpatialGamepadInput
 end
 
-local _ = function(Text: string): number
+local function getAbilitySlot(Text: string): number --[[ Line: 69 | Recovered 1 call inlined by the compiler ]]
 	return (tonumber(string.match(Text, "^AbilityAction(%d+)$")))
 end
 
 local function getResolvedControls(Controls, IsSpatial, Platform)
-	-- upvalues: FFlagHelpPageCCLModule (copy), ConstantsModule (copy)
-	local t = {}
-	local t1 = {}
+	-- upvalues: FFlagHelpPageCCLModule (copy), ConstantsModule (copy), getAbilitySlot (copy)
+	local T = {}
+	local T1 = {}
 	
 	local function addControl(p1)
-		-- upvalues: IsSpatial (copy), Platform (copy), FFlagHelpPageCCLModule (upval), ConstantsModule (upval), t (copy)
+		-- upvalues: IsSpatial (copy), Platform (copy), FFlagHelpPageCCLModule (upval), ConstantsModule (upval), T (copy)
 		local GamepadInput = p1.gamepadInput
 		local v1 = nil
 		
@@ -64,14 +68,14 @@ local function getResolvedControls(Controls, IsSpatial, Platform)
 			v1 = SpatialGamepadInput
 		end
 		if v1 == nil then return end
-		for _, value in ipairs(v1) do
-			if not IsSpatial or ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_SPATIAL[value] ~= nil then
-				local Input = { value }
-				local Text = tostring(value)
-				local Entry = t[Text]
+		for _, Value in ipairs(v1) do
+			if not IsSpatial or ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_SPATIAL[Value] ~= nil then
+				local Input = { Value }
+				local Text = tostring(Value)
+				local Entry = T[Text]
 				
 				if Entry == nil then
-					t[Text] = {
+					T[Text] = {
 						label = p1.label,
 						gamepadInput = { input = Input },
 						actionLabels = { { label = p1.label, disabled = p1.disabled } }
@@ -83,26 +87,26 @@ local function getResolvedControls(Controls, IsSpatial, Platform)
 		end
 	end
 	
-	for i, control in Controls do
-		local Number: number? = tonumber(string.match(i, "^AbilityAction(%d+)$"))
+	for i, Control in Controls do
+		local AbilitySlot: number? = getAbilitySlot(i)
 		
-		if Number == nil then
-			addControl(control)
+		if AbilitySlot == nil then
+			addControl(Control)
 		else
-			t1[Number] = control
+			T1[AbilitySlot] = Control
 		end
 	end
 	local List = {}
 	
-	for i1 in t1 do
+	for i1 in T1 do
 		table.insert(List, i1)
 	end
 	table.sort(List)
 	
-	for _, value in ipairs(List) do
-		addControl(t1[value])
+	for _, Value in ipairs(List) do
+		addControl(T1[Value])
 	end
-	return t
+	return T
 end
 
 return ReactModule.memo(function(p2)
@@ -111,53 +115,53 @@ return ReactModule.memo(function(p2)
 	local UseDeviceOrientationResult = UseDeviceOrientationFunction()
 	local Controls = UseKeybindsModule().controls
 	local UseTokensResult = UseTokensFunction()
-	local UseStateResult, UseStateResult2 = ReactModule.useState(1e999)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(math.huge)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(nil)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(SignalsReactModule.useSignalState(DisplayModule.GetDisplayStore).getViewportSize)
 	local IsUseDeviceOrientationResultMatch: boolean = not p2.isSpatial and (if UseSignalStateResult.X < ConstantsModule.HELP_PAGE.TOUCH_OFFSETS.SMALL_SCREEN_CUTOFF_X then UseDeviceOrientationResult == DeviceOrientationMode.Portrait else UseSignalStateResult.Y < ConstantsModule.HELP_PAGE.TOUCH_OFFSETS.SMALL_SCREEN_CUTOFF_Y and UseDeviceOrientationResult == DeviceOrientationMode.Portrait)
 	local UseMemoResult, UseMemoResult2, UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: FFlagHelpPageCCLModule (upval), getResolvedControls (upval), Controls (copy), p2 (copy), Platform (copy), ConstantsModule (upval)
-		local t = {}
-		local t2 = {}
-		local t3 = {}
+		local T = {}
+		local T1 = {}
+		local T2 = {}
 		
 		if FFlagHelpPageCCLModule then
-			for i, value in pairs((getResolvedControls(Controls, p2.isSpatial, Platform))) do
-				local Input = value.gamepadInput.input
+			for i, Value in pairs((getResolvedControls(Controls, p2.isSpatial, Platform))) do
+				local Input = Value.gamepadInput.input
 				
 				if Input ~= nil and #Input > 0 then
 					if ConstantsModule.HELP_PAGE.GAMEPAD_LAYOUT_ORDER[Input[1]] <= ConstantsModule.HELP_PAGE.GAMEPAD_CUTOFFS.LEFT_COL then
-						t[i] = value
+						T[i] = Value
 					else
-						t3[i] = value
+						T2[i] = Value
 					end
 				end
 			end
-			return t, t2, t3
+			return T, T1, T2
 		else
-			for i1, control in Controls do
-				if control.gamepadInput ~= nil then
-					local GamepadInput = control.gamepadInput
+			for i, Control in Controls do
+				if Control.gamepadInput ~= nil then
+					local GamepadInput = Control.gamepadInput
 					local Input = GamepadInput.input
 					
 					if Input == nil then
 						Input = if p2.isSpatial then GamepadInput.spatialGamepadInput elseif ConstantsModule.HELP_PAGE.GAMEPAD_PLAYSTATION_PLATFORMS[Platform] then GamepadInput.playstationInput else GamepadInput.xboxInput
 					end
 					if Input ~= nil and #Input > 0 then
-						local GAMEPADLAYOUTORDEREntry = ConstantsModule.HELP_PAGE.GAMEPAD_LAYOUT_ORDER[Input[1]]
+						local GamepadLayoutOrderEntry = ConstantsModule.HELP_PAGE.GAMEPAD_LAYOUT_ORDER[Input[1]]
 						
-						if GAMEPADLAYOUTORDEREntry <= ConstantsModule.HELP_PAGE.GAMEPAD_CUTOFFS.LEFT_COL then
-							t[i1] = control
-						elseif GAMEPADLAYOUTORDEREntry <= ConstantsModule.HELP_PAGE.GAMEPAD_CUTOFFS.BOTTOM_RIGHT_COL and ConstantsModule.HELP_PAGE.GAMEPAD_PLAYSTATION_PLATFORMS[Platform] then
-							t2[i1] = control
+						if GamepadLayoutOrderEntry <= ConstantsModule.HELP_PAGE.GAMEPAD_CUTOFFS.LEFT_COL then
+							T[i] = Control
+						elseif GamepadLayoutOrderEntry <= ConstantsModule.HELP_PAGE.GAMEPAD_CUTOFFS.BOTTOM_RIGHT_COL and ConstantsModule.HELP_PAGE.GAMEPAD_PLAYSTATION_PLATFORMS[Platform] then
+							T1[i] = Control
 						else
-							t3[i1] = control
+							T2[i] = Control
 						end
 					end
 				end
 			end
-			return t, t2, t3
+			return T, T1, T2
 		end
 	end, if FFlagHelpPageCCLModule then { Controls, Platform, p2.isSpatial } else { Controls })
 	local ImageLabel = ReactModule.createElement("ImageLabel", {
@@ -171,7 +175,11 @@ return ReactModule.memo(function(p2)
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function(): UDim
 		-- upvalues: p2 (copy), UseSignalStateResult (copy), ConstantsModule (upval), UseTokensResult (copy)
-		return if p2.isSpatial or UseSignalStateResult.X >= ConstantsModule.HELP_PAGE.TOUCH_OFFSETS.SMALL_SCREEN_CUTOFF_X and UseSignalStateResult.Y >= ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.NO_PADDING_CUTOFF_Y then UDim.new(0, UseTokensResult.Size.Size_2400) else UDim.new(0, 0)
+		if p2.isSpatial or not (UseSignalStateResult.X < ConstantsModule.HELP_PAGE.TOUCH_OFFSETS.SMALL_SCREEN_CUTOFF_X or UseSignalStateResult.Y < ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.NO_PADDING_CUTOFF_Y) then
+			return UDim.new(0, UseTokensResult.Size.Size_2400)
+		else
+			return UDim.new(0, 0)
+		end
 	end, if FFlagHelpPageCCLModule then {
 		UseSignalStateResult,
 		p2.isSpatial,
@@ -187,7 +195,7 @@ return ReactModule.memo(function(p2)
 			local ScaledUseStateResult = UseStateResult * ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.LEFT_COL_SCALE
 			local ScaledUseStateResult1 = UseStateResult * (1 - ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.RIGHT_COL_SCALE)
 			
-			return Vector2.new(1, 0), UDim2.fromScale(ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.LEFT_COL_SCALE, 0), Vector2.new(0, 0), UDim2.fromScale(ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.RIGHT_COL_SCALE, 0), if UseStateResult1 == nil or UseStateResult3 == nil or UseStateResult1.X <= 0 or UseStateResult3.X <= 0 or ScaledUseStateResult >= UseStateResult1.X and ScaledUseStateResult1 >= UseStateResult3.X then 1 else math.min(ScaledUseStateResult / UseStateResult1.X, ScaledUseStateResult1 / UseStateResult3.X), ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.IMAGE_MULTIPLIER_DEFAULT
+			return Vector2.new(1, 0), UDim2.fromScale(ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.LEFT_COL_SCALE, 0), Vector2.new(0, 0), UDim2.fromScale(ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.RIGHT_COL_SCALE, 0), if UseStateResult1 == nil or UseStateResult3 == nil or not (UseStateResult1.X > 0) or not (UseStateResult3.X > 0) or not (ScaledUseStateResult < UseStateResult1.X or ScaledUseStateResult1 < UseStateResult3.X) then 1 else math.min(ScaledUseStateResult / UseStateResult1.X, ScaledUseStateResult1 / UseStateResult3.X), ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.IMAGE_MULTIPLIER_DEFAULT
 		end
 	end, if FFlagHelpPageCCLModule then {
 		UseStateResult,
@@ -196,121 +204,125 @@ return ReactModule.memo(function(p2)
 		UseStateResult1,
 		UseStateResult3
 	} else { UseSignalStateResult, UseStateResult, p2.isSpatial })
-	local COLSIZEPORTRAIT = if FFlagHelpPageCCLModule and IsUseDeviceOrientationResultMatch then ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.COL_SIZE_PORTRAIT elseif FFlagHelpPageCCLModule then ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.COL_SIZE else nil
+	local ColSizePortrait = if FFlagHelpPageCCLModule and IsUseDeviceOrientationResultMatch then ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.COL_SIZE_PORTRAIT elseif FFlagHelpPageCCLModule then ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.COL_SIZE else nil
 	
-	return if FFlagHelpPageCCLModule then ReactModule.createElement(DiagramLayoutViewModule, {
-		testId = "Gamepad",
-		diagramTestId = "VRGamepadInstructions",
-		layout = {
-			diagramOffsetY = nil,
-			bottomPadding = nil,
-			leftAnchor = UseMemoResult4,
-			leftPosition = UseMemoResult2_1,
-			rightAnchor = UseMemoResult3_1,
-			rightPosition = UseMemoResult4_1,
-			columnWidth = COLSIZEPORTRAIT,
-			columnTopPadding = UDim.new(0, UseTokensResult.Padding.Large),
-			columnScale = UseMemoResult5,
-			diagramSize = Vector2.new(UseStateResult * UseMemoResult6, UseStateResult * UseMemoResult6 / ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.IMAGE_ASPECT_RATIO),
-			topPadding = UseMemoResult1
-		},
-		left = ReactModule.createElement(GamepadListModule, {
-			layoutOrderReversed = false,
-			addBlankIcon = false,
-			controls = UseMemoResult,
-			isSpatial = p2.isSpatial,
-			platform = Platform
-		}),
-		right = ReactModule.createElement(GamepadListModule, {
-			layoutOrderReversed = true,
-			addBlankIcon = false,
-			controls = UseMemoResult3,
-			isSpatial = p2.isSpatial,
-			platform = Platform
-		}),
-		diagram = ImageLabel,
-		onSizeChanged = function(Frame)
-			-- upvalues: UseStateResult2 (copy)
-			UseStateResult2(Frame.AbsoluteSize.X)
-		end,
-		onLeftSizeChanged = function(Frame)
-			-- upvalues: UseStateResult1 (copy), UseStateResult2_1 (copy)
-			if UseStateResult1 == nil then
-				UseStateResult2_1(Frame.AbsoluteSize)
-			end
-		end,
-		onRightSizeChanged = function(Frame)
-			-- upvalues: UseStateResult3 (copy), UseStateResult2_2 (copy)
-			if UseStateResult3 == nil then
-				UseStateResult2_2(Frame.AbsoluteSize)
-			end
-		end
-	}) else ReactModule.createElement(View, {
-		tag = "size-full-0 auto-y",
-		padding = { top = UseMemoResult1 },
-		onAbsoluteSizeChanged = function(Frame)
-			-- upvalues: UseStateResult2 (copy)
-			UseStateResult2(Frame.AbsoluteSize.X)
-		end
-	}, {
-		LeftColContainer = ReactModule.createElement(View, {
-			tag = "auto-xy padding-top-large",
-			AnchorPoint = UseMemoResult4,
-			Position = UseMemoResult2_1,
-			scale = UseMemoResult5,
-			onAbsoluteSizeChanged = function(Frame)
-				-- upvalues: UseStateResult1 (copy), UseStateResult2_1 (copy)
-				if UseStateResult1 == nil then
-					UseStateResult2_1(Frame.AbsoluteSize)
-				end
-			end
-		}, {
-			LeftCol = ReactModule.createElement(GamepadListModule, {
+	if FFlagHelpPageCCLModule then
+		return ReactModule.createElement(DiagramLayoutViewModule, {
+			testId = "Gamepad",
+			diagramTestId = "VRGamepadInstructions",
+			layout = {
+				diagramOffsetY = nil,
+				bottomPadding = nil,
+				leftAnchor = UseMemoResult4,
+				leftPosition = UseMemoResult2_1,
+				rightAnchor = UseMemoResult3_1,
+				rightPosition = UseMemoResult4_1,
+				columnWidth = ColSizePortrait,
+				columnTopPadding = UDim.new(0, UseTokensResult.Padding.Large),
+				columnScale = UseMemoResult5,
+				diagramSize = Vector2.new(UseStateResult * UseMemoResult6, UseStateResult * UseMemoResult6 / ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.IMAGE_ASPECT_RATIO),
+				topPadding = UseMemoResult1
+			},
+			left = ReactModule.createElement(GamepadListModule, {
 				layoutOrderReversed = false,
 				addBlankIcon = false,
 				controls = UseMemoResult,
 				isSpatial = p2.isSpatial,
 				platform = Platform
-			})
-		}),
-		ImageComponentContainer = ReactModule.createElement(View, {
-			testId = "VRGamepadInstructions",
-			Position = UDim2.fromScale(0.5, 0),
-			AnchorPoint = Vector2.new(0.5, 0),
-			Size = UDim2.fromOffset(UseStateResult * UseMemoResult6, UseStateResult * UseMemoResult6 / ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.IMAGE_ASPECT_RATIO)
-		}, { ImageComponent = ImageLabel }),
-		RightColContainer = ReactModule.createElement(View, {
-			tag = "auto-xy padding-top-large",
-			AnchorPoint = UseMemoResult3_1,
-			Position = UseMemoResult4_1,
-			scale = UseMemoResult5,
-			onAbsoluteSizeChanged = function(Frame)
+			}),
+			right = ReactModule.createElement(GamepadListModule, {
+				layoutOrderReversed = true,
+				addBlankIcon = false,
+				controls = UseMemoResult3,
+				isSpatial = p2.isSpatial,
+				platform = Platform
+			}),
+			diagram = ImageLabel,
+			onSizeChanged = function(Frame)
+				-- upvalues: UseStateResult2 (copy)
+				UseStateResult2(Frame.AbsoluteSize.X)
+			end,
+			onLeftSizeChanged = function(Frame)
+				-- upvalues: UseStateResult1 (copy), UseStateResult2_1 (copy)
+				if UseStateResult1 == nil then
+					UseStateResult2_1(Frame.AbsoluteSize)
+				end
+			end,
+			onRightSizeChanged = function(Frame)
 				-- upvalues: UseStateResult3 (copy), UseStateResult2_2 (copy)
 				if UseStateResult3 == nil then
 					UseStateResult2_2(Frame.AbsoluteSize)
 				end
 			end
+		})
+	else
+		return ReactModule.createElement(View, {
+			tag = "size-full-0 auto-y",
+			padding = { top = UseMemoResult1 },
+			onAbsoluteSizeChanged = function(Frame)
+				-- upvalues: UseStateResult2 (copy)
+				UseStateResult2(Frame.AbsoluteSize.X)
+			end
 		}, {
-			RightCol = ReactModule.createElement(View, { tag = "col auto-xy" }, {
-				TopRightColContainer = ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = 1 }, {
-					TopRightCol = ReactModule.createElement(GamepadListModule, {
-						layoutOrderReversed = true,
-						addBlankIcon = false,
-						controls = UseMemoResult3,
-						isSpatial = p2.isSpatial,
-						platform = Platform
-					})
-				}),
-				BottomRightColContainer = ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = 2 }, {
-					BottomRightCol = ReactModule.createElement(GamepadListModule, {
-						layoutOrderReversed = true,
-						addBlankIcon = true,
-						controls = UseMemoResult2,
-						isSpatial = p2.isSpatial,
-						platform = Platform
+			LeftColContainer = ReactModule.createElement(View, {
+				tag = "auto-xy padding-top-large",
+				AnchorPoint = UseMemoResult4,
+				Position = UseMemoResult2_1,
+				scale = UseMemoResult5,
+				onAbsoluteSizeChanged = function(Frame)
+					-- upvalues: UseStateResult1 (copy), UseStateResult2_1 (copy)
+					if UseStateResult1 == nil then
+						UseStateResult2_1(Frame.AbsoluteSize)
+					end
+				end
+			}, {
+				LeftCol = ReactModule.createElement(GamepadListModule, {
+					layoutOrderReversed = false,
+					addBlankIcon = false,
+					controls = UseMemoResult,
+					isSpatial = p2.isSpatial,
+					platform = Platform
+				})
+			}),
+			ImageComponentContainer = ReactModule.createElement(View, {
+				testId = "VRGamepadInstructions",
+				Position = UDim2.fromScale(0.5, 0),
+				AnchorPoint = Vector2.new(0.5, 0),
+				Size = UDim2.fromOffset(UseStateResult * UseMemoResult6, UseStateResult * UseMemoResult6 / ConstantsModule.HELP_PAGE.GAMEPAD_SIZES.IMAGE_ASPECT_RATIO)
+			}, { ImageComponent = ImageLabel }),
+			RightColContainer = ReactModule.createElement(View, {
+				tag = "auto-xy padding-top-large",
+				AnchorPoint = UseMemoResult3_1,
+				Position = UseMemoResult4_1,
+				scale = UseMemoResult5,
+				onAbsoluteSizeChanged = function(Frame)
+					-- upvalues: UseStateResult3 (copy), UseStateResult2_2 (copy)
+					if UseStateResult3 == nil then
+						UseStateResult2_2(Frame.AbsoluteSize)
+					end
+				end
+			}, {
+				RightCol = ReactModule.createElement(View, { tag = "col auto-xy" }, {
+					TopRightColContainer = ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = 1 }, {
+						TopRightCol = ReactModule.createElement(GamepadListModule, {
+							layoutOrderReversed = true,
+							addBlankIcon = false,
+							controls = UseMemoResult3,
+							isSpatial = p2.isSpatial,
+							platform = Platform
+						})
+					}),
+					BottomRightColContainer = ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = 2 }, {
+						BottomRightCol = ReactModule.createElement(GamepadListModule, {
+							layoutOrderReversed = true,
+							addBlankIcon = true,
+							controls = UseMemoResult2,
+							isSpatial = p2.isSpatial,
+							platform = Platform
+						})
 					})
 				})
 			})
 		})
-	})
+	end
 end)

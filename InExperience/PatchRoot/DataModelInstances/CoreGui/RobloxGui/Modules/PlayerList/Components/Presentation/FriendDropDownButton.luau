@@ -1,11 +1,15 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local LocalizationService = game:GetService("LocalizationService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
+local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local Localization = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization
 local DropDownButtonAnimatorModule = require(script.Parent.DropDownButtonAnimator)
-local Images = require(CorePackages.Packages.UIBlox).App.ImageSet.Images
+local Images = UIBloxModule.App.ImageSet.Images
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local LocalPlayer = game:GetService("Players").LocalPlayer
 local FriendDropDownButton = RoactModule.PureComponent:extend("FriendDropDownButton")

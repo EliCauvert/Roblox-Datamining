@@ -1,6 +1,10 @@
-﻿local SSMetabuiLuaEngineFeature = game:GetEngineFeature("SSMetabuiLua")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
 
-local function _()
+local FFlagReportBuildUIVisibilityModule = require(script:FindFirstAncestor("BuildExperience").Flags.FFlagReportBuildUIVisibility)
+local SSMetabuiLuaEngineFeature = game:GetEngineFeature("SSMetabuiLua")
+
+local function getSafetyService()
 	local Success, Result = pcall(function()
 		return game:GetService("SafetyService")
 	end)
@@ -21,8 +25,6 @@ local function createBuildUIVisibility(SafetyService)
 					-- upvalues: SafetyService (upval)
 					SafetyService:ReportBuildUIOpen()
 				end)
-				
-				return
 			end
 		end,
 		release = function()
@@ -35,8 +37,6 @@ local function createBuildUIVisibility(SafetyService)
 					-- upvalues: SafetyService (upval)
 					SafetyService:ReportBuildUIClose()
 				end)
-				
-				return
 			end
 		end,
 		getOpenPanelCountForTests = function()
@@ -47,7 +47,7 @@ local function createBuildUIVisibility(SafetyService)
 end
 local v1 = nil
 
-if require(script:FindFirstAncestor("BuildExperience").Flags.FFlagReportBuildUIVisibility) and SSMetabuiLuaEngineFeature then
+if FFlagReportBuildUIVisibilityModule and SSMetabuiLuaEngineFeature then
 	local Success, Result = pcall(function()
 		return game:GetService("SafetyService")
 	end)

@@ -1,6 +1,9 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local t = {}
+local T = {}
 local DefaultSoundEvents = ReplicatedStorage:FindFirstChild("DefaultSoundEvents")
 
 if not DefaultSoundEvents then
@@ -9,12 +12,12 @@ if not DefaultSoundEvents then
 	DefaultSoundEvents.Archivable = false
 	DefaultSoundEvents.Parent = ReplicatedStorage
 end
-local function _(ChildName, p1)
+local function createEvent(ChildName, Str) --[[ Line: 27 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DefaultSoundEvents (ref)
 	local ChildName1 = DefaultSoundEvents:FindFirstChild(ChildName)
 	
 	if not ChildName1 then
-		ChildName1 = Instance.new(p1)
+		ChildName1 = Instance.new(Str)
 		ChildName1.Name = ChildName
 		ChildName1.Parent = DefaultSoundEvents
 	end
@@ -43,30 +46,24 @@ if not RemoveCharacterEvent then
 	RemoveCharacterEvent.Parent = DefaultSoundEvents
 end
 local function fireDefaultServerSoundEventToClient(Player, p1, p2, p3)
-	-- upvalues: t (copy), DefaultServerSoundEvent (copy)
-	if t[Player] then
+	-- upvalues: T (copy), DefaultServerSoundEvent (copy)
+	if T[Player] then
 		DefaultServerSoundEvent:FireClient(Player, p1, p2, p3)
 	end
 end
 
 local function addCharacterLoaded(Player)
-	-- upvalues: t (copy)
-	t[Player] = true
+	-- upvalues: T (copy)
+	T[Player] = true
 end
 
 local function removeCharacter(Player)
-	-- upvalues: t (copy)
-	t[Player] = nil
+	-- upvalues: T (copy)
+	T[Player] = nil
 end
 
-local SoundDispatcher = DefaultSoundEvents:FindFirstChild("SoundDispatcher")
 
-if not SoundDispatcher then
-	SoundDispatcher = Instance.new("BindableEvent")
-	SoundDispatcher.Name = "SoundDispatcher"
-	SoundDispatcher.Parent = DefaultSoundEvents
-end
-SoundDispatcher.Event:Connect(fireDefaultServerSoundEventToClient)
+createEvent("SoundDispatcher", "BindableEvent").Event:Connect(fireDefaultServerSoundEventToClient)
 DefaultServerSoundEvent.OnServerEvent:Connect(function() end)
 AddCharacterLoadedEvent.OnServerEvent:Connect(addCharacterLoaded)
 RemoveCharacterEvent.OnServerEvent:Connect(removeCharacter)

@@ -1,4 +1,7 @@
-﻿local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local Parent = BulkPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -13,7 +16,7 @@ local DividerModule = require(BulkPurchaseApp.Components.Divider)
 local ItemListHeaderModule = require(BulkPurchaseApp.Components.ItemListHeader)
 local FullPagePromptScrollListModule = require(BulkPurchaseApp.Components.FullPagePromptScrollList)
 local BoxModule = require(BulkPurchaseApp.Components.Box)
-local PriceBoxLineDEPRECATEDModule = require(BulkPurchaseApp.Components.PriceBoxLine_DEPRECATED)
+local PriceBoxLineDeprecatedModule = require(BulkPurchaseApp.Components.PriceBoxLine_DEPRECATED)
 local _ = require(Parent.Style)
 local ItemCardThumbnail = require(Parent.AvatarExperienceUIKit).ItemCardComponents.ItemCardThumbnail
 local ItemListModule = require(BulkPurchaseApp.Components.ItemList)
@@ -21,14 +24,14 @@ local _ = require(Parent.AvatarExperienceCommon)
 local ItemStatusToItemStatusKeyModule = require(BulkPurchaseApp.Enums.ItemStatusToItemStatusKey)
 local ItemStatusKeyToLocalizationKeyModule = require(BulkPurchaseApp.Enums.ItemStatusKeyToLocalizationKey)
 
-local function _(Tbl, Id)
+local function toCardPropsWithId(Tbl, Id) --[[ Line: 32 | Recovered 1 call inlined by the compiler ]]
 	local Copy = table.clone(Tbl)
 	Copy.id = Id
 	
 	return Copy
 end
 
-local config = {
+local Config = {
 	heading = "CoreScripts.BulkPurchasePrompt.PartialPurchaseCompletedPrompt.Heading",
 	unsuccessfulHeading = "CoreScripts.BulkPurchasePrompt.CompletedPrompt.ErrorHeading",
 	notice = "CoreScripts.BulkPurchasePrompt.PartialPurchaseCompletedPrompt.Notice",
@@ -58,38 +61,37 @@ local function mapTokens(p1)
 end
 
 local function mapBulkPurchasePartialSuccessItemsToRowPresentation(SuccessfulItems, p1, SuccessColor, FailureColor)
-	-- upvalues: ItemStatusToItemStatusKeyModule (copy), ReactModule (copy), ItemCardThumbnail (copy)
+	-- upvalues: ItemStatusToItemStatusKeyModule (copy), ReactModule (copy), ItemCardThumbnail (copy), toCardPropsWithId (copy)
 	local List = {}
 	
-	for _, successfulItem in SuccessfulItems do
-		local Copy = table.clone({
-			presentationSlot = ReactModule.createElement(ItemCardThumbnail, { url = successfulItem.image }),
-			title = successfulItem.name,
+	for _, SuccessfulItem in SuccessfulItems do
+		local Id = SuccessfulItem.id
+		table.insert(List, toCardPropsWithId({
+			presentationSlot = ReactModule.createElement(ItemCardThumbnail, { url = SuccessfulItem.image }),
+			title = SuccessfulItem.name,
 			priceLineContent = {
 				{
 					type = "text",
-					text = p1[ItemStatusToItemStatusKeyModule[successfulItem.status]],
-					colorStyle = if successfulItem.status == Enum.MarketplaceItemPurchaseStatus.Success then SuccessColor else FailureColor
+					text = p1[ItemStatusToItemStatusKeyModule[SuccessfulItem.status]],
+					colorStyle = if SuccessfulItem.status == Enum.MarketplaceItemPurchaseStatus.Success then SuccessColor else FailureColor
 				}
 			}
-		})
-		Copy.id = successfulItem.id
-		table.insert(List, Copy)
+		}, Id))
 	end
 	return List
 end
 
 return function(p2)
-	-- upvalues: UseDesignTokensFunction (copy), mapTokens (copy), UseLocalizationFunction (copy), config (copy), ItemStatusKeyToLocalizationKeyModule (copy), ReactModule (copy), FullPagePromptModule (copy), StyledTextLabel (copy), FullPagePromptTwoPanelLayoutModule (copy), FullPagePromptScrollListModule (copy), ItemListHeaderModule (copy), ItemListModule (copy), mapBulkPurchasePartialSuccessItemsToRowPresentation (copy), DividerModule (copy), BoxModule (copy), PriceBoxLineDEPRECATEDModule (copy), Button (copy), ButtonType (copy)
+	-- upvalues: UseDesignTokensFunction (copy), mapTokens (copy), UseLocalizationFunction (copy), Config (copy), ItemStatusKeyToLocalizationKeyModule (copy), ReactModule (copy), FullPagePromptModule (copy), StyledTextLabel (copy), FullPagePromptTwoPanelLayoutModule (copy), FullPagePromptScrollListModule (copy), ItemListHeaderModule (copy), ItemListModule (copy), mapBulkPurchasePartialSuccessItemsToRowPresentation (copy), DividerModule (copy), BoxModule (copy), PriceBoxLineDeprecatedModule (copy), Button (copy), ButtonType (copy)
 	local UseDesignTokensResult = UseDesignTokensFunction(mapTokens)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local UseLocalizationResult1 = UseLocalizationFunction(ItemStatusKeyToLocalizationKeyModule)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(Vector2.new(0, 0))
-	local v1 = #p2.successfulItems > 0
+	local Enabled = #p2.successfulItems > 0
 	
 	return ReactModule.createElement(FullPagePromptModule, {
 		onClose = p2.onDismiss,
-		title = if v1 then UseLocalizationResult.heading else UseLocalizationResult.unsuccessfulHeading
+		title = if Enabled then UseLocalizationResult.heading else UseLocalizationResult.unsuccessfulHeading
 	}, ReactModule.createElement("UIListLayout", {
 		SortOrder = Enum.SortOrder.LayoutOrder,
 		HorizontalAlignment = Enum.HorizontalAlignment.Left,
@@ -126,11 +128,11 @@ return function(p2)
 		}), ReactModule.createElement(ItemListModule, {
 			LayoutOrder = 2,
 			items = mapBulkPurchasePartialSuccessItemsToRowPresentation(p2.unsuccessfulItems, UseLocalizationResult1, UseDesignTokensResult.successColor, UseDesignTokensResult.failureColor)
-		}), if v1 then ReactModule.createElement(DividerModule, { LayoutOrder = 3 }) else nil, if v1 then ReactModule.createElement(ItemListHeaderModule, {
+		}), if Enabled then ReactModule.createElement(DividerModule, { LayoutOrder = 3 }) else nil, if Enabled then ReactModule.createElement(ItemListHeaderModule, {
 			LayoutOrder = 4,
 			heading = UseLocalizationResult.itemListSuccessfulHeading,
 			itemCount = UseLocalizationResult.itemListSuccessfulCount:gsub("{.*}", (tostring(#p2.successfulItems)))
-		}) else nil, if v1 then ReactModule.createElement(ItemListModule, {
+		}) else nil, if Enabled then ReactModule.createElement(ItemListModule, {
 			LayoutOrder = 5,
 			items = mapBulkPurchasePartialSuccessItemsToRowPresentation(p2.successfulItems, UseLocalizationResult1, UseDesignTokensResult.successColor, UseDesignTokensResult.failureColor)
 		}) else nil),
@@ -157,13 +159,13 @@ return function(p2)
 				VerticalAlignment = Enum.VerticalAlignment.Top,
 				Padding = UDim.new(0, UseDesignTokensResult.lineItemSpacing)
 			}),
-			RobuxSpent = ReactModule.createElement(PriceBoxLineDEPRECATEDModule, {
+			RobuxSpent = ReactModule.createElement(PriceBoxLineDeprecatedModule, {
 				highlight = true,
 				LayoutOrder = 1,
 				text = UseLocalizationResult.robuxSpent,
 				amount = p2.robuxSpent
 			}),
-			CurrentBalance = ReactModule.createElement(PriceBoxLineDEPRECATEDModule, {
+			CurrentBalance = ReactModule.createElement(PriceBoxLineDeprecatedModule, {
 				LayoutOrder = 2,
 				text = UseLocalizationResult.currentBalance,
 				amount = p2.currentBalance

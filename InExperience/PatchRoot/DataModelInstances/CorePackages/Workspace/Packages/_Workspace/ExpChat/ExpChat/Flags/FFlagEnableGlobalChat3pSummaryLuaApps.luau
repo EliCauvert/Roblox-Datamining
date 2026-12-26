@@ -1,4 +1,7 @@
-﻿local EnableGlobalChat3pSummaryLuaApps = game:DefineFastFlag("EnableGlobalChat3pSummaryLuaApps", false)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+local EnableGlobalChat3pSummaryLuaApps = game:DefineFastFlag("EnableGlobalChat3pSummaryLuaApps", false)
 local FFlagEnableInExpChatSummaryOnLuaModule = require(script.Parent.FFlagEnableInExpChatSummaryOnLua)
 
 return game:GetEngineFeature("EnableGlobalChat3pSummary") and (EnableGlobalChat3pSummaryLuaApps and FFlagEnableInExpChatSummaryOnLuaModule)

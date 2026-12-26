@@ -1,12 +1,17 @@
-﻿local SessionService = game:GetService("SessionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.3ms ]]
+
+local SessionService = game:GetService("SessionService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.ReactFocusNavigation)
 local ResponsiveModule = require(Parent.Responsive)
 local UIBloxModule = require(Parent.UIBlox)
+local UserLibModule = require(Parent.UserLib)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local SocialCommonModule = require(Parent.SocialCommon)
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local Constants = UIBloxModule.App.Style.Constants
 local AppSessionService = require(Parent.RoactServiceTags).AppSessionService
 local RoactServices = require(Parent.RoactServices).RoactServices
@@ -16,7 +21,7 @@ local InExperienceAppChatContainerModule = require(AppChat.App.InExperienceAppCh
 local UseIsChatBesideSideSheetModule = require(AppChat.App.useIsChatBesideSideSheet)
 local GetAllFriendsAsyncModule = require(AppChat.Conversations.Thunks.getAllFriendsAsync)
 local GetLocalUserFriendsCountModule = require(AppChat.Conversations.Thunks.getLocalUserFriendsCount)
-local GetLocalUserFunction = require(Parent.UserLib).Thunks.GetLocalUser
+local GetLocalUserFunction = UserLibModule.Thunks.GetLocalUser
 local LayerCollectorProvider = UIBloxModule.Core.Layout.LayerCollector.LayerCollectorProvider
 local AppChatToastManagerInExpModule = require(AppChat.App.AppChatToastManagerInExp)
 local AppChatPersistentEventReceiversModule = require(AppChat.Components.EventReceivers.AppChatPersistentEventReceivers)
@@ -40,8 +45,8 @@ local FFlagAppChatReactiveFeatureRestrictions = require(Parent.SharedFlags).FFla
 local FFlagKeepSideSheetOpenBesideMenu = require(Parent.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
 local FFlagAppChatGateInExpSquadEventReceiverModule = require(AppChat.Flags.FFlagAppChatGateInExpSquadEventReceiver)
-local FFlagFriendsCallingClientGateDEV = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
-local AppChatOpenConversationEventReceiverModule = if FFlagFriendsCallingClientGateDEV then require(AppChat.Components.EventReceivers.AppChatOpenConversationEventReceiver) else nil
+local FFlagFriendsCallingClientGateDev = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
+local AppChatOpenConversationEventReceiverModule = if FFlagFriendsCallingClientGateDev then require(AppChat.Components.EventReceivers.AppChatOpenConversationEventReceiver) else nil
 local GetFFlagAppChatInExpToastSnoozeMenuDismissFixFunction = require(Parent.SharedFlags).GetFFlagAppChatInExpToastSnoozeMenuDismissFix
 local PartyPageCarouselExperimentation = require(Parent.SocialExperiments).PartyPageCarouselExperimentation
 local FFlagEnableAppChatSnoozeMenuFocus = require(Parent.SharedFlags).FFlagEnableAppChatSnoozeMenuFocus
@@ -58,24 +63,24 @@ local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelec
 local DrawerModule = require(Parent.Drawer)
 local UseDrawerVisibleFunction = DrawerModule.Hooks.useDrawerVisible
 local UseDrawerAnimatingFunction = DrawerModule.Hooks.useDrawerAnimating
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
 function wrapWithFocusRoot(p1, EventHandlers, p2)
-	-- upvalues: ReactModule (copy), FocusRoot (copy), EventMap (copy), FFlagEnableAppChatSnoozeMenuFocus (copy), FocusNavigableSurfaceIdentifierEnum (copy)
+	-- upvalues: ReactModule (copy), FocusRoot (copy), Map (copy), FFlagEnableAppChatSnoozeMenuFocus (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	return ReactModule.createElement(FocusRoot, {
 		isIsolated = true,
 		eventHandlers = EventHandlers,
-		eventMap = EventMap,
+		eventMap = Map,
 		isAutoFocusRoot = not FFlagEnableAppChatSnoozeMenuFocus or p2,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp
 	}, p1)
 end
 
 function InExperienceAppChat()
-	-- upvalues: ReactModule (copy), UseDispatchFunction (copy), UseIsAppChatVisibleModule (copy), DebugAppChatDisplayOnJoin (copy), ParentContainerContextModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseIsChatBesideSideSheetModule (copy), IsSideSheetEnabledModule (copy), FFlagEnableDrawerAnimatingHook (copy), UseDrawerVisibleFunction (copy), UseDrawerAnimatingFunction (copy), UseParentContainerVisibilitySignalModule (copy), UseAppChatUpdateSessionModule (copy), UsePreventExperienceControlsModule (copy), FFlagAppChatReactiveFeatureRestrictions (copy), UsePartyChatReactiveFeatureRestrictionModule (copy), GetAppLoadedStoreModule (copy), GetAllFriendsAsyncModule (copy), PartyPageCarouselExperimentation (copy), GetLocalUserFriendsCountModule (copy), GetLocalUserFunction (copy), GetFFlagIsSquadEnabledFunction (copy), UseSelectorFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseAppPolicyFunction (copy), FFlagEnableAppChatSnoozeMenuFocus (copy), NotificationSnoozeMenuVisibleSignal (copy), EnteredChatFromEntryPointModule (copy), FFlagFriendsCallingClientGateDEV (copy), SocialCommonModule (copy), FFlagAppChatGateInExpSquadEventReceiverModule (copy), AppChatInExperienceDisplayOrder (copy), Parent (copy), SquadEventReceiverModule (copy), AppChatPersistentEventReceiversModule (copy), AppChatToastManagerInExpModule (copy), GetFFlagAppChatInExpToastSnoozeMenuDismissFixFunction (copy), AppChatOpenConversationEventReceiverModule (copy), UiModeStyleProvider (copy), ColorMode (copy), Constants (copy), DesignTokenProvider (copy), SquadOverlayModule (copy), LayerCollectorProvider (copy), ResponsiveModule (copy), RoactServices (copy), AppSessionService (copy), SessionService (copy), InExperienceAppChatContainerModule (copy), OverlayHostModule (copy), FoundationModule (copy)
+	-- upvalues: ReactModule (copy), UseDispatchFunction (copy), UseIsAppChatVisibleModule (copy), DebugAppChatDisplayOnJoin (copy), ParentContainerContextModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseIsChatBesideSideSheetModule (copy), IsSideSheetEnabledModule (copy), FFlagEnableDrawerAnimatingHook (copy), UseDrawerVisibleFunction (copy), UseDrawerAnimatingFunction (copy), UseParentContainerVisibilitySignalModule (copy), UseAppChatUpdateSessionModule (copy), UsePreventExperienceControlsModule (copy), FFlagAppChatReactiveFeatureRestrictions (copy), UsePartyChatReactiveFeatureRestrictionModule (copy), GetAppLoadedStoreModule (copy), GetAllFriendsAsyncModule (copy), PartyPageCarouselExperimentation (copy), GetLocalUserFriendsCountModule (copy), GetLocalUserFunction (copy), GetFFlagIsSquadEnabledFunction (copy), UseSelectorFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseAppPolicyFunction (copy), FFlagEnableAppChatSnoozeMenuFocus (copy), NotificationSnoozeMenuVisibleSignal (copy), EnteredChatFromEntryPointModule (copy), FFlagFriendsCallingClientGateDev (copy), SocialCommonModule (copy), FFlagAppChatGateInExpSquadEventReceiverModule (copy), AppChatInExperienceDisplayOrder (copy), Parent (copy), SquadEventReceiverModule (copy), AppChatPersistentEventReceiversModule (copy), AppChatToastManagerInExpModule (copy), GetFFlagAppChatInExpToastSnoozeMenuDismissFixFunction (copy), AppChatOpenConversationEventReceiverModule (copy), UiModeStyleProvider (copy), ColorMode (copy), Constants (copy), DesignTokenProvider (copy), SquadOverlayModule (copy), LayerCollectorProvider (copy), ResponsiveModule (copy), RoactServices (copy), AppSessionService (copy), SessionService (copy), InExperienceAppChatContainerModule (copy), OverlayHostModule (copy), FoundationModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseIsAppChatVisibleModuleResult, UseIsAppChatVisibleModuleResult2 = UseIsAppChatVisibleModule(DebugAppChatDisplayOnJoin)
@@ -193,20 +198,18 @@ function InExperienceAppChat()
 		end, {})
 	end
 	local UseResult = ReactModule.useCallback(function(p1, p2)
-		-- upvalues: ShowParentContainerFunction (copy), UseStateResult2 (copy), UseDispatchResult (copy), EnteredChatFromEntryPointModule (upval), FFlagFriendsCallingClientGateDEV (upval), SocialCommonModule (upval), UseContextResult (copy)
-		local function _()
-			-- upvalues: ShowParentContainerFunction (upval), UseStateResult2 (upval), p1 (copy), UseDispatchResult (upval), EnteredChatFromEntryPointModule (upval), FFlagFriendsCallingClientGateDEV (upval), p2 (copy), SocialCommonModule (upval)
+		-- upvalues: ShowParentContainerFunction (copy), UseStateResult2 (copy), UseDispatchResult (copy), EnteredChatFromEntryPointModule (upval), FFlagFriendsCallingClientGateDev (upval), SocialCommonModule (upval), UseContextResult (copy)
+		local function openLegacyAppChat() --[[ Line: 215 | Recovered 1 call inlined by the compiler ]]
+			-- upvalues: ShowParentContainerFunction (upval), UseStateResult2 (upval), p1 (copy), UseDispatchResult (upval), EnteredChatFromEntryPointModule (upval), FFlagFriendsCallingClientGateDev (upval), p2 (copy), SocialCommonModule (upval)
 			ShowParentContainerFunction()
 			UseStateResult2(p1)
-			UseDispatchResult(EnteredChatFromEntryPointModule(if FFlagFriendsCallingClientGateDEV and p2 then p2 else SocialCommonModule.Enums.ChatEntryPointNames.ToastInExp))
+			UseDispatchResult(EnteredChatFromEntryPointModule(if FFlagFriendsCallingClientGateDev and p2 then p2 else SocialCommonModule.Enums.ChatEntryPointNames.ToastInExp))
 		end
 		
 		return UseContextResult.openFriendsChatConversation(p1):andThen(function(Result)
-			-- upvalues: ShowParentContainerFunction (upval), UseStateResult2 (upval), p1 (copy), UseDispatchResult (upval), EnteredChatFromEntryPointModule (upval), FFlagFriendsCallingClientGateDEV (upval), p2 (copy), SocialCommonModule (upval)
+			-- upvalues: ShowParentContainerFunction (upval), UseStateResult2 (upval), p1 (copy), UseDispatchResult (upval), EnteredChatFromEntryPointModule (upval), FFlagFriendsCallingClientGateDev (upval), p2 (copy), SocialCommonModule (upval), openLegacyAppChat (copy)
 			if not Result then
-				ShowParentContainerFunction()
-				UseStateResult2(p1)
-				UseDispatchResult(EnteredChatFromEntryPointModule(if FFlagFriendsCallingClientGateDEV and p2 then p2 else SocialCommonModule.Enums.ChatEntryPointNames.ToastInExp))
+				openLegacyAppChat()
 			end
 			return Result
 		end)

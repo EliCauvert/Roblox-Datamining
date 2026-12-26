@@ -1,4 +1,7 @@
-﻿local Badges = script:FindFirstAncestor("Badges")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Badges = script:FindFirstAncestor("Badges")
 local Parent = Badges.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
@@ -8,11 +11,14 @@ local GetBadgesSeeAllPageKeyModule = require(Badges.BadgesSeeAllPage.getBadgesSe
 
 return function(p1, LoadTimer, p2)
 	-- upvalues: GetBadgesSeeAllPageKeyModule (copy), Parent (copy), Badges (copy), SduiSharedUtilitiesModule (copy), GetSduiApiStoreFunction (copy), SduiResponseType (copy), AppPage (copy)
+	local BadgesSeeAllPageKeyModule = GetBadgesSeeAllPageKeyModule(p1)
 	local ServiceContractsProtoModule = require(Parent.ServiceContractsProto)
 	local BadgesSeeAll = ServiceContractsProtoModule.apppageplatform.badges.badges_see_all
+	local GetBadgesSeeAllPostUrlModule = require(Badges.BadgesSeeAllPage.getBadgesSeeAllPostUrl)
 	local BadgesSeeAllPageConstantsModule = require(Badges.BadgesSeeAllPage.BadgesSeeAllPageConstants)
+	local SduiApiStorePostConfigContentType = SduiSharedUtilitiesModule.SduiApiStorePostConfigContentType
 	local SduiCapabilities = SduiSharedUtilitiesModule.SduiCapabilities
-	local Url = require(Badges.BadgesSeeAllPage.getBadgesSeeAllPostUrl)()
+	local BadgesSeeAllPostUrlModule = GetBadgesSeeAllPostUrlModule()
 	local PageEntryFormat = ServiceContractsProtoModule.apppageplatform.shared.page_entry_content.PageEntryFormat
 	
 	local function buildBody(p3)
@@ -26,7 +32,7 @@ return function(p1, LoadTimer, p2)
 		}))
 	end
 	
-	local function _(p3)
+	local function nextCursor(p3) --[[ Line: 44 | Recovered 2 calls inlined by the compiler ]]
 		local NextCursor = p3 and (p3.pagination and p3.pagination.next_cursor)
 		
 		return if NextCursor and NextCursor ~= "" then NextCursor else nil
@@ -34,31 +40,29 @@ return function(p1, LoadTimer, p2)
 	
 	GetSduiApiStoreFunction().fetchIfNeeded({
 		responseType = SduiResponseType.Protobuf,
-		url = Url,
+		url = BadgesSeeAllPostUrlModule,
 		surfaceKey = AppPage.BadgesSeeAll,
-		configKey = GetBadgesSeeAllPageKeyModule(p1),
+		configKey = BadgesSeeAllPageKeyModule,
 		loadTimer = LoadTimer,
 		apiProto = BadgesSeeAll.BadgesSeeAllV2Response,
 		postConfig = {
-			contentType = SduiSharedUtilitiesModule.SduiApiStorePostConfigContentType.Proto,
+			contentType = SduiApiStorePostConfigContentType.Proto,
 			protoMessage = BadgesSeeAll.BadgesSeeAllRequest,
 			body = buildBody(nil)
 		},
 		buildNextPageUrl = function(p3)
-			-- upvalues: Url (copy)
-			local NextCursor = p3 and (p3.pagination and p3.pagination.next_cursor)
-			local NextCursor1 = if NextCursor and NextCursor ~= "" then NextCursor else nil
+			-- upvalues: BadgesSeeAllPostUrlModule (copy), nextCursor (copy)
+			local NextCursorResult = nextCursor(p3)
 			
-			return if NextCursor1 then Url else nil
+			return if NextCursorResult then BadgesSeeAllPostUrlModule else nil
 		end,
 		buildNextPagePostBody = function(p3)
-			-- upvalues: buildBody (copy)
-			local NextCursor = p3 and (p3.pagination and p3.pagination.next_cursor)
-			local NextCursor1 = if NextCursor and NextCursor ~= "" then NextCursor else nil
+			-- upvalues: buildBody (copy), nextCursor (copy)
+			local NextCursorResult = nextCursor(p3)
 			
-			return if NextCursor1 then buildBody(NextCursor1) else nil
+			return if NextCursorResult then buildBody(NextCursorResult) else nil
 		end
 	}, p2)
 	
-	return Url
+	return BadgesSeeAllPostUrlModule
 end

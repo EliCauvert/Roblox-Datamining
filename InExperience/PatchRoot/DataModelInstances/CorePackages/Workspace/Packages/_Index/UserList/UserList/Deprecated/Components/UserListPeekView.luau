@@ -1,16 +1,21 @@
-﻿local Parent = script:FindFirstAncestor("UserList").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script:FindFirstAncestor("UserList").Parent
 local ReactModule = require(Parent.React)
+local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local PeekViewModule = require(Parent.PeekView)
 local PeekViewWithTopBar = PeekViewModule.PeekViewWithTopBar
 local PeekViewState = PeekViewModule.PeekViewState
+local RoactUtilsModule = require(Parent.RoactUtils)
 local NavigateBackFunction = require(Parent.NavigationRodux).Thunks.NavigateBack
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UserListModule = require(script.Parent.UserList)
 local FoundationModule = require(Parent.Foundation)
 local Button = FoundationModule.Button
-local UseTopBarHeightFunction = require(Parent.RobloxAppHooks).useTopBarHeight
+local UseTopBarHeightFunction = RobloxAppHooksModule.useTopBarHeight
 local UserListPeekViewTopBarModule = require(script.Parent.UserListPeekViewTopBar)
 local View = FoundationModule.View
 local Text = FoundationModule.Text
@@ -24,8 +29,6 @@ return function(p1)
 		-- upvalues: FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateBackFunction (upval)
 		if FFlagSignalsNavP3Dispatch then
 			NavigationCommands.back(true)
-			
-			return
 		else
 			UseDispatchResult(NavigateBackFunction(true))
 		end

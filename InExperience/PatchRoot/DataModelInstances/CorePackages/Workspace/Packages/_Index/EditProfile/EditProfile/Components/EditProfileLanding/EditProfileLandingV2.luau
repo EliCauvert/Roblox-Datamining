@@ -1,4 +1,7 @@
-﻿local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local EditProfile = script:FindFirstAncestor("EditProfile")
 local Parent = EditProfile.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -23,28 +26,34 @@ local FFlagSplitPaneFullBleedEditProfile = require(Parent.SharedFlags).FFlagSpli
 local FFlagFixNonTruncatedTextModule = require(EditProfile.Flags.FFlagFixNonTruncatedText)
 local EditProfileProfileFramesSectionModule = if require(Parent.SharedFlags).FFlagEditProfileFramesEnabled then require(EditProfile.Components.EditProfileLanding.EditProfileProfileFramesSection) else nil
 local Number: number = tonumber(game:DefineFastString("EditProfileLandingTrailingWidthRatio", "0.4")) or 0.4
-local config = {
+local Config = {
 	isContained = true,
 	hasDivider = { hasDivider = true, isInset = false }
 }
 
 local function renderRowTrailing(AreNamesLoading, Text1, YOffset, p1)
 	-- upvalues: ReactModule (copy), Skeleton (copy), Radius (copy), FFlagFixNonTruncatedTextModule (copy), Text (copy), Number (copy)
-	return if AreNamesLoading then ReactModule.createElement(Skeleton, {
-		Size = UDim2.new(0.3, 0, 0, YOffset),
-		radius = Radius.Medium
-	}) elseif FFlagFixNonTruncatedTextModule and p1 ~= nil then ReactModule.createElement(Text, {
-		tag = "auto-y text-body-small text-align-x-right text-truncate-end",
-		Text = Text1,
-		Size = UDim2.new(0, p1 * Number, 0, 0)
-	}) else ReactModule.createElement(Text, {
-		tag = "auto-xy text-body-small text-truncate-end",
-		Text = Text1
-	})
+	if AreNamesLoading then
+		return ReactModule.createElement(Skeleton, {
+			Size = UDim2.new(0.3, 0, 0, YOffset),
+			radius = Radius.Medium
+		})
+	elseif FFlagFixNonTruncatedTextModule and p1 ~= nil then
+		return ReactModule.createElement(Text, {
+			tag = "auto-y text-body-small text-align-x-right text-truncate-end",
+			Text = Text1,
+			Size = UDim2.new(0, p1 * Number, 0, 0)
+		})
+	else
+		return ReactModule.createElement(Text, {
+			tag = "auto-xy text-body-small text-truncate-end",
+			Text = Text1
+		})
+	end
 end
 
 return function(p1)
-	-- upvalues: UseProfileCardWidthFunction (copy), UseTokensFunction (copy), FFlagAXEnableProfileTab (copy), FFlagSplitPaneFullBleedEditProfile (copy), TextKeysModule (copy), UseLocalizationFunction (copy), FFlagEditProfileAlignBioTranslationKeysModule (copy), ReactModule (copy), View (copy), EditProfileHeaderBarModule (copy), UserTileModule (copy), IconButton (copy), IconName (copy), IconSize (copy), ButtonVariant (copy), List (copy), config (copy), renderRowTrailing (copy), FFlagFixNonTruncatedTextModule (copy), EditProfileProfileFramesSectionModule (copy)
+	-- upvalues: UseProfileCardWidthFunction (copy), UseTokensFunction (copy), FFlagAXEnableProfileTab (copy), FFlagSplitPaneFullBleedEditProfile (copy), TextKeysModule (copy), UseLocalizationFunction (copy), FFlagEditProfileAlignBioTranslationKeysModule (copy), ReactModule (copy), View (copy), EditProfileHeaderBarModule (copy), UserTileModule (copy), IconButton (copy), IconName (copy), IconSize (copy), ButtonVariant (copy), List (copy), Config (copy), renderRowTrailing (copy), FFlagFixNonTruncatedTextModule (copy), EditProfileProfileFramesSectionModule (copy)
 	local UseProfileCardWidthResult = UseProfileCardWidthFunction()
 	local UseTokensResult = UseTokensFunction()
 	local IsFullBleed: boolean = if FFlagAXEnableProfileTab then p1.fullBleed == true else FFlagSplitPaneFullBleedEditProfile and p1.fullBleed == true
@@ -99,8 +108,8 @@ return function(p1)
 			TextComponentsList = ReactModule.createElement(List.Root, {
 				testId = "TextComponentsList",
 				LayoutOrder = 2,
-				isContained = config.isContained,
-				hasDivider = config.hasDivider
+				isContained = Config.isContained,
+				hasDivider = Config.hasDivider
 			}, {
 				EditDisplayNameRow = ReactModule.createElement(List.Item, {
 					testId = "EditDisplayNameRow",

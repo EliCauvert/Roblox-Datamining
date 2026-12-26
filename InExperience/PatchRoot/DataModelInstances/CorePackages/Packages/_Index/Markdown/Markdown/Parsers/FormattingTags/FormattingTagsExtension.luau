@@ -1,6 +1,10 @@
-﻿local Markdown = script:FindFirstAncestor("Markdown")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Markdown = script:FindFirstAncestor("Markdown")
+local Parent = Markdown.Parent
 local _ = require(Markdown.Adapter.AdapterTypes)
-local _ = require(Markdown.Parent.CommonMark)
+local _ = require(Parent.CommonMark)
 local _ = require(script.Parent.FormattingTag)
 local FormattingTagInlineParserModule = require(script.Parent.FormattingTagInlineParser)
 local FormattingTagPostProcessorModule = require(script.Parent.FormattingTagPostProcessor)
@@ -15,8 +19,6 @@ local function adaptFormattingTag(p1, p2)
 	-- upvalues: Frozen (copy)
 	if p1:getFirstChild() ~= nil then
 		p2:adaptInlinesOf(p1, (p2:append(p2.parent, "STYLED_TEXT", { style = Frozen[p1.tagName] })))
-		
-		return
 	end
 end
 

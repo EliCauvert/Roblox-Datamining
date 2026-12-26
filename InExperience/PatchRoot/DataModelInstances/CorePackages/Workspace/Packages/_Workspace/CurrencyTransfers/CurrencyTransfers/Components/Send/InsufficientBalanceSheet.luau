@@ -1,4 +1,7 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -53,12 +56,10 @@ return function(_)
 			title = PurchaseRobuxConstantsModule.PURCHASE_ROBUX_WEBVIEW_TITLE,
 			closeCallback = function()
 				-- upvalues: TransferOrigination (copy), TransferOriginationModule (upval), SetTransferPromptStateModule (upval), UseTransferStoreModuleResult (upval), PromptStateModule (upval), UseRefResult (upval), GetBalanceAfterPurchaseWebviewModule (upval)
-				local function _()
+				local function applyPromptAfterBalance()
 					-- upvalues: TransferOrigination (upval), TransferOriginationModule (upval), SetTransferPromptStateModule (upval), UseTransferStoreModuleResult (upval), PromptStateModule (upval)
 					if TransferOrigination == TransferOriginationModule.InExperience then
 						SetTransferPromptStateModule(UseTransferStoreModuleResult, PromptStateModule.TransferConfirm)
-						
-						return
 					else
 						SetTransferPromptStateModule(UseTransferStoreModuleResult, PromptStateModule.TransferInput)
 					end
@@ -74,8 +75,6 @@ return function(_)
 					
 					if TransferOrigination == TransferOriginationModule.InExperience then
 						SetTransferPromptStateModule(UseTransferStoreModuleResult, PromptStateModule.TransferConfirm)
-						
-						return
 					else
 						SetTransferPromptStateModule(UseTransferStoreModuleResult, PromptStateModule.TransferInput)
 					end
@@ -84,8 +83,6 @@ return function(_)
 					if UseRefResult.current ~= Current then return end
 					if TransferOrigination == TransferOriginationModule.InExperience then
 						SetTransferPromptStateModule(UseTransferStoreModuleResult, PromptStateModule.TransferConfirm)
-						
-						return
 					else
 						SetTransferPromptStateModule(UseTransferStoreModuleResult, PromptStateModule.TransferInput)
 					end
@@ -98,8 +95,6 @@ return function(_)
 		-- upvalues: UseTransferStoreModuleResult (copy), TransferOriginationModule (upval), SetTransferPromptStateModule (upval), PromptStateModule (upval)
 		if UseTransferStoreModuleResult.getTransferOrigination(false) == TransferOriginationModule.InExperience then
 			UseTransferStoreModuleResult.triggerOnClose()
-			
-			return
 		else
 			SetTransferPromptStateModule(UseTransferStoreModuleResult, PromptStateModule.TransferInput)
 		end

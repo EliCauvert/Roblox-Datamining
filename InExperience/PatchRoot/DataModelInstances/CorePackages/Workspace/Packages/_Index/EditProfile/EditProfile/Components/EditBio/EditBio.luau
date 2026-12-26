@@ -1,4 +1,7 @@
-﻿local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local EditProfile = script:FindFirstAncestor("EditProfile")
 local Parent = EditProfile.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -20,7 +23,7 @@ return function(p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(p1.bioText)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(string.len(p1.bioText) >= 1000)
 	
-	local function _(Text: string)
+	local function textChanged(Text: string) --[[ Line: 34 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), p1 (copy)
 		local Length = string.len(Text)
 		UseStateResult2(Text)
@@ -43,15 +46,9 @@ return function(p1)
 			numLines = 4,
 			text = UseStateResult,
 			width = UDim.new(1, 0),
-			onChanged = function(Text: string)
-				-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), p1 (copy)
-				local Length = string.len(Text)
-				UseStateResult2(Text)
-				UseStateResult2_1(Length > 1000)
-				
-				if p1.onDataChange then
-					p1.onDataChange((string.sub(Text, 1, 1000)))
-				end
+			onChanged = function(Str: string)
+				-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), p1 (copy), textChanged (copy)
+				textChanged(Str)
 			end,
 			hint = if p1.errorCode then PinLocked else string.format("%d/%d", string.len(UseStateResult), 1000),
 			placeholder = UseLocalizationResult.AboutPlaceholder,

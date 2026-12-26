@@ -1,6 +1,10 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.6ms ]]
+
+local Parent = script.Parent.Parent
 local Jsutils = Parent.jsutils
 local Error1 = Parent.error
+local Language = Parent.language
 local Type = Parent.type
 local Utilities = Parent.utilities
 local LuaUtils = Parent.luaUtils
@@ -30,7 +34,7 @@ local IsIteratableObjectFunction = require(Jsutils.isIteratableObject).isIterata
 local _ = require(Error1.formatError)
 local GraphQLError = require(Error1.GraphQLError).GraphQLError
 local LocatedErrorFunction = require(Error1.locatedError).locatedError
-local _ = require(Parent.language.ast)
+local _ = require(Language.ast)
 local Kind = require(Parent.language.kinds).Kind
 local _ = require(Type.schema)
 local DefinitionModule = require(Type.definition)
@@ -93,7 +97,11 @@ execute = function(p1)
 	Callback1(Schema, Document, VariableValues)
 	local CallbackResult = Callback2(Schema, Document, RootValue, ContextValue, VariableValues, OperationName, FieldResolver, TypeResolver)
 	
-	return if Array.isArray(CallbackResult) or not CallbackResult.schema then { errors = CallbackResult } else Callback3(CallbackResult, (Callback(CallbackResult, CallbackResult.operation, RootValue)))
+	if Array.isArray(CallbackResult) or not CallbackResult.schema then
+		return { errors = CallbackResult }
+	else
+		return Callback3(CallbackResult, (Callback(CallbackResult, CallbackResult.operation, RootValue)))
+	end
 end
 
 local function executeSync(p1)
@@ -108,10 +116,14 @@ end
 
 Callback3 = function(Errors, Data)
 	-- upvalues: IsPromiseFunction (copy), Callback3 (ref)
-	return if IsPromiseFunction(Data) then Data:andThen(function(Result)
-		-- upvalues: Callback3 (upval), Errors (copy)
-		return Callback3(Errors, Result)
-	end) elseif #Errors.errors == 0 then { data = Data } else { errors = Errors.errors, data = Data }
+	if IsPromiseFunction(Data) then
+		return Data:andThen(function(Result)
+			-- upvalues: Callback3 (upval), Errors (copy)
+			return Callback3(Errors, Result)
+		end)
+	else
+		return if #Errors.errors == 0 then { data = Data } else { errors = Errors.errors, data = Data }
+	end
 end
 
 Callback1 = function(Schema, Document, VariableValues)
@@ -126,11 +138,10 @@ Callback2 = function(Schema, Document, RootValue, ContextValue, VariableValues, 
 	local Operation = nil
 	local Fragments = {}
 	
-	for _, definition in ipairs(Document.definitions) do
-		if definition.kind ~= Kind.OPERATION_DEFINITION then
-			if definition.kind == Kind.FRAGMENT_DEFINITION then
-				Fragments[definition.name.value] = definition
-				continue
+	for _, Definition in ipairs(Document.definitions) do
+		if Definition.kind ~= Kind.OPERATION_DEFINITION then
+			if Definition.kind == Kind.FRAGMENT_DEFINITION then
+				Fragments[Definition.name.value] = Definition
 			end
 			continue
 		end
@@ -140,9 +151,9 @@ Callback2 = function(Schema, Document, RootValue, ContextValue, VariableValues, 
 					GraphQLError.new("Must provide operation name if query contains multiple operations.")
 				}
 			end
-			Operation = definition
-		elseif (definition.name and definition.name.value) == OperationName then
-			Operation = definition
+			Operation = Definition
+		elseif (Definition.name and Definition.name.value) == OperationName then
+			Operation = Definition
 		end
 	end
 	if Operation then
@@ -219,43 +230,47 @@ end
 
 ExecuteFields = function(p1, p2, p3, p4, p5)
 	-- upvalues: AddPathFunction (copy), Callback5 (ref), IsPromiseFunction (copy), PromiseForObjectFunction (copy)
-	local t = {}
+	local T = {}
 	local Flag = false
 	
-	for _, value in ipairs(p5:keys()) do
-		local CallbackResult = Callback5(p1, p2, p3, p5[value], (AddPathFunction(p4, value, p2.name)))
+	for _, Value in ipairs(p5:keys()) do
+		local CallbackResult = Callback5(p1, p2, p3, p5[Value], (AddPathFunction(p4, Value, p2.name)))
 		
 		if CallbackResult ~= nil then
-			t[value] = CallbackResult
+			T[Value] = CallbackResult
 			
 			if IsPromiseFunction(CallbackResult) then
 				Flag = true
 			end
 		end
 	end
-	return if Flag then PromiseForObjectFunction(t) else t
+	if Flag then
+		return PromiseForObjectFunction(T)
+	else
+		return T
+	end
 end
 
 Callback4 = function(p6, p7, SelectionSet, NewResult, p8)
 	-- upvalues: Kind (copy), Callback6 (ref), Callback7 (ref), Callback8 (ref), Callback4 (ref)
-	for _, selection in ipairs(SelectionSet.selections) do
-		if selection.kind == Kind.FIELD then
-			if Callback6(p6, selection) then
-				local CallbackResult = Callback7(selection)
+	for _, Selection in ipairs(SelectionSet.selections) do
+		if Selection.kind == Kind.FIELD then
+			if Callback6(p6, Selection) then
+				local CallbackResult = Callback7(Selection)
 				
 				if not NewResult[CallbackResult] then
 					NewResult[CallbackResult] = {}
 				end
-				table.insert(NewResult[CallbackResult], selection)
+				table.insert(NewResult[CallbackResult], Selection)
 			end
-		elseif selection.kind == Kind.INLINE_FRAGMENT then
-			if Callback6(p6, selection) and Callback8(p6, selection, p7) then
-				Callback4(p6, p7, selection.selectionSet, NewResult, p8)
+		elseif Selection.kind == Kind.INLINE_FRAGMENT then
+			if Callback6(p6, Selection) and Callback8(p6, Selection, p7) then
+				Callback4(p6, p7, Selection.selectionSet, NewResult, p8)
 			end
-		elseif selection.kind == Kind.FRAGMENT_SPREAD then
-			local Value = selection.name.value
+		elseif Selection.kind == Kind.FRAGMENT_SPREAD then
+			local Value = Selection.name.value
 			
-			if not p8[Value] and Callback6(p6, selection) then
+			if not p8[Value] and Callback6(p6, Selection) then
 				p8[Value] = true
 				local Fragment = p6.fragments[Value]
 				
@@ -285,12 +300,17 @@ Callback8 = function(p9, Fragment, p10)
 	-- upvalues: TypeFromASTFunction (copy), IsAbstractTypeFunction (copy)
 	local TypeCondition = Fragment.typeCondition
 	
-	if TypeCondition then
-		local TypeFromASTResult = TypeFromASTFunction(p9.schema, TypeCondition)
-		
-		return TypeFromASTResult == p10 or (if IsAbstractTypeFunction(TypeFromASTResult) then p9.schema:isSubType(TypeFromASTResult, p10) else false)
-	else
+	if not TypeCondition then
 		return true
+	end
+	local TypeFromASTResult = TypeFromASTFunction(p9.schema, TypeCondition)
+	
+	if TypeFromASTResult == p10 then
+		return true
+	elseif IsAbstractTypeFunction(TypeFromASTResult) then
+		return p9.schema:isSubType(TypeFromASTResult, p10)
+	else
+		return false
 	end
 end
 
@@ -314,13 +334,21 @@ Callback5 = function(ResolveInfo, ParentType, p9, Entry, Path)
 			return Callback12(ResolveInfo, Type, Entry, CallbackResult1, Path, Result)
 		end) else Callback12(ResolveInfo, Type, Entry, CallbackResult1, Path, ResolveResult)
 		
-		return if IsPromiseFunction(CallbackResult2) then CallbackResult2:andThen(nil, function(p10)
-			-- upvalues: LocatedErrorFunction (upval), Entry (upval), PathToArrayFunction (upval), Path (upval), Callback11 (upval), Type (upval), ResolveInfo (upval)
-			return Callback11(LocatedErrorFunction(p10, Entry, PathToArrayFunction(Path)), Type, ResolveInfo)
-		end) else CallbackResult2
+		if IsPromiseFunction(CallbackResult2) then
+			return CallbackResult2:andThen(nil, function(p10)
+				-- upvalues: LocatedErrorFunction (upval), Entry (upval), PathToArrayFunction (upval), Path (upval), Callback11 (upval), Type (upval), ResolveInfo (upval)
+				return Callback11(LocatedErrorFunction(p10, Entry, PathToArrayFunction(Path)), Type, ResolveInfo)
+			end)
+		else
+			return CallbackResult2
+		end
 	end)
 	
-	return if Success then Result else Callback11(LocatedErrorFunction(Result, Entry, PathToArrayFunction(Path)), Type, ResolveInfo)
+	if Success then
+		return Result
+	else
+		return Callback11(LocatedErrorFunction(Result, Entry, PathToArrayFunction(Path)), Type, ResolveInfo)
+	end
 end
 
 Callback10 = function(ResolveInfo, p9, FieldNodes, ParentType, Path)
@@ -381,8 +409,8 @@ Callback13 = function(p9, p10, p11, ResolveInfo, p12, List)
 	if InstanceofFunction(List, Set) then
 		local List1 = {}
 		
-		for _, value in List do
-			table.insert(List1, value)
+		for _, Value in List do
+			table.insert(List1, Value)
 		end
 		List = List1
 	end
@@ -416,7 +444,11 @@ Callback13 = function(p9, p10, p11, ResolveInfo, p12, List)
 			end
 		end)
 		
-		return if Success then Result else Callback11(LocatedErrorFunction(Result, p11, PathToArrayFunction(AddPathResult)), OfType, p9)
+		if Success then
+			return Result
+		else
+			return Callback11(LocatedErrorFunction(Result, p11, PathToArrayFunction(AddPathResult)), OfType, p9)
+		end
 	end)
 	
 	if Flag1 and Flag then
@@ -442,10 +474,14 @@ Callback15 = function(p13, p14, p15, p16, p17, p18)
 	-- upvalues: IsPromiseFunction (copy), Callback16 (ref), Callback18 (ref)
 	local Promise = (if p14.resolveType then p14.resolveType else p13.typeResolver)(p18, p13.contextValue, p16, p14)
 	
-	return if IsPromiseFunction(Promise) then Promise:andThen(function(Result)
-		-- upvalues: Callback16 (upval), p13 (copy), Callback18 (upval), p14 (copy), p15 (copy), p16 (copy), p18 (copy), p17 (copy)
-		return Callback16(p13, Callback18(Result, p13, p14, p15, p16, p18), p15, p16, p17, p18)
-	end) else Callback16(p13, Callback18(Promise, p13, p14, p15, p16, p18), p15, p16, p17, p18)
+	if IsPromiseFunction(Promise) then
+		return Promise:andThen(function(Result)
+			-- upvalues: Callback16 (upval), p13 (copy), Callback18 (upval), p14 (copy), p15 (copy), p16 (copy), p18 (copy), p17 (copy)
+			return Callback16(p13, Callback18(Result, p13, p14, p15, p16, p18), p15, p16, p17, p18)
+		end)
+	else
+		return Callback16(p13, Callback18(Promise, p13, p14, p15, p16, p18), p15, p16, p17, p18)
+	end
 end
 
 Callback18 = function(Promise, p13, p14, p15, ResolveInfo, p16)
@@ -507,11 +543,11 @@ end
 Callback20 = Memoize3Function(function(p13, p14, List)
 	-- upvalues: Map (copy), Callback4 (ref)
 	local NewMap = Map.new()
-	local t = {}
+	local T = {}
 	
-	for _, value in ipairs(List) do
-		if value.selectionSet then
-			NewMap = Callback4(p13, p14, value.selectionSet, NewMap, t)
+	for _, Value in ipairs(List) do
+		if Value.selectionSet then
+			NewMap = Callback4(p13, p14, Value.selectionSet, NewMap, T)
 		end
 	end
 	return NewMap
@@ -523,7 +559,7 @@ DefaultTypeResolver = function(p15, p16, p17, p18)
 		return p15.__typename
 	end
 	local PossibleTypes = p17.schema:getPossibleTypes(p18)
-	local t = {}
+	local T = {}
 	local PossibleType = nil
 	
 	for i = 1, #PossibleTypes do
@@ -533,37 +569,52 @@ DefaultTypeResolver = function(p15, p16, p17, p18)
 			local IsTypeOf = PossibleType:isTypeOf(p15, p16, p17)
 			
 			if IsPromiseFunction(IsTypeOf) then
-				t[i] = IsTypeOf
+				T[i] = IsTypeOf
 			elseif IsTypeOf then
 				return PossibleType.name
 			end
 		end
 	end
-	return if #t > 0 then PromiseModule.all(t):andThen(function(Result)
-		-- upvalues: PossibleTypes (copy)
-		for i = 1, #Result do
-			if Result[i] then
-				return PossibleTypes[i].name
+	if #T > 0 then
+		return PromiseModule.all(T):andThen(function(Result)
+			-- upvalues: PossibleTypes (copy)
+			for i = 1, #Result do
+				if Result[i] then
+					return PossibleTypes[i].name
+				end
 			end
-		end
-		return nil
-	end) else nil
-end
-
-DefaultFieldResolver = function(p19, p20, p21, p22)
-	-- upvalues: IsObjectLikeFunction (copy)
-	if IsObjectLikeFunction(p19) or typeof(p19) == "function" then
-		local v1 = p19[p22.fieldName]
-		
-		return if typeof(v1) == "function" then p19[p22.fieldName](p19, p20, p21, p22) else v1
+			return nil
+		end)
 	else
 		return nil
 	end
 end
 
+DefaultFieldResolver = function(p19, p20, p21, p22)
+	-- upvalues: IsObjectLikeFunction (copy)
+	if not IsObjectLikeFunction(p19) and typeof(p19) ~= "function" then
+		return nil
+	end
+	local v1 = p19[p22.fieldName]
+	
+	if typeof(v1) == "function" then
+		return p19[p22.fieldName](p19, p20, p21, p22)
+	else
+		return v1
+	end
+end
+
 Callback9 = function(Schema, QueryType, Name)
 	-- upvalues: SchemaMetaFieldDef (copy), TypeMetaFieldDef (copy), TypeNameMetaFieldDef (copy)
-	return if Name == SchemaMetaFieldDef.name and Schema:getQueryType() == QueryType then SchemaMetaFieldDef elseif Name == TypeMetaFieldDef.name and Schema:getQueryType() == QueryType then TypeMetaFieldDef elseif Name == TypeNameMetaFieldDef.name then TypeNameMetaFieldDef else QueryType:getFields():get(Name)
+	if Name == SchemaMetaFieldDef.name and Schema:getQueryType() == QueryType then
+		return SchemaMetaFieldDef
+	elseif Name == TypeMetaFieldDef.name and Schema:getQueryType() == QueryType then
+		return TypeMetaFieldDef
+	elseif Name == TypeNameMetaFieldDef.name then
+		return TypeNameMetaFieldDef
+	else
+		return QueryType:getFields():get(Name)
+	end
 end
 
 return {

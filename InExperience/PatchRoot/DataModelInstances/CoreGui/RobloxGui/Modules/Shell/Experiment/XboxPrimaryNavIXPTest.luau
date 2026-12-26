@@ -1,4 +1,7 @@
-﻿local AppUserLayers = require(game:GetService("CorePackages").Workspace.Packages.ExperimentLayers).AppUserLayers
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local AppUserLayers = require(game:GetService("CorePackages").Workspace.Packages.ExperimentLayers).AppUserLayers
 local XboxPrimaryNavABIXPEnabled = game:DefineFastFlag("XboxPrimaryNavABIXPEnabled", false)
 local XboxPrimaryNavABIXPEnrolledForAll = game:DefineFastFlag("XboxPrimaryNavABIXPEnrolledForAll", false)
 local XboxPrimaryNavABIXPVariable = game:DefineFastString("XboxPrimaryNavABIXPVariable", "tenFootPrimaryNavEnabled")

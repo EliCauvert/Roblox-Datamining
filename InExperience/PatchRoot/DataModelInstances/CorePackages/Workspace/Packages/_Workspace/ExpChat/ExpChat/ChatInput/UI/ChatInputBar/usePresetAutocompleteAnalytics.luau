@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local HttpService = game:GetService("HttpService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
@@ -8,13 +11,13 @@ local ConstantsModule = require(ExpChat.PresetChat.Constants)
 local PresetSearchModule = require(ExpChat.Autocomplete.PresetSearch)
 local GetEnableChatInputBarConfigurationAutocompleteEnabledModule = require(ExpChat.Flags.getEnableChatInputBarConfigurationAutocompleteEnabled)
 local ExtendedStandardizedFields = ConstantsModule.Analytics.ExtendedStandardizedFields
-local t = {}
+local T = {}
 
 return function(p1)
-	-- upvalues: t (copy), GetEnableChatInputBarConfigurationAutocompleteEnabledModule (copy), ReactModule (copy), ExpChatSharedModule (copy), ConstantsModule (copy), HttpService (copy), ExtendedStandardizedFields (copy), PresetSearchModule (copy), GetPresetChatStoreModule (copy)
+	-- upvalues: T (copy), GetEnableChatInputBarConfigurationAutocompleteEnabledModule (copy), ReactModule (copy), ExpChatSharedModule (copy), ConstantsModule (copy), HttpService (copy), ExtendedStandardizedFields (copy), PresetSearchModule (copy), GetPresetChatStoreModule (copy)
 	local AutocompleteDropdownReducer = p1.autocompleteDropdownReducer
-	local T = if AutocompleteDropdownReducer == nil then t else AutocompleteDropdownReducer.results
-	local EnableChatInputBarConfigurationAutocompleteEnabledModule = AutocompleteDropdownReducer ~= nil and (AutocompleteDropdownReducer.activated and (AutocompleteDropdownReducer.autocompleteType == "presets" and #T > 0 and (p1.isFocused and (p1.autocompleteEnabled == true and GetEnableChatInputBarConfigurationAutocompleteEnabledModule()))))
+	local T1 = if AutocompleteDropdownReducer == nil then T else AutocompleteDropdownReducer.results
+	local EnableChatInputBarConfigurationAutocompleteEnabledModule = AutocompleteDropdownReducer ~= nil and (AutocompleteDropdownReducer.activated and (AutocompleteDropdownReducer.autocompleteType == "presets" and #T1 > 0 and (p1.isFocused and (p1.autocompleteEnabled == true and GetEnableChatInputBarConfigurationAutocompleteEnabledModule()))))
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef({})
 	local UseRefResult2 = ReactModule.useRef({})
@@ -25,15 +28,15 @@ return function(p1)
 		local Current = UseRefResult.current
 		
 		if Current == nil then return end
-		local t = {}
+		local T = {}
 		
-		for i, value in UseRefResult3.current do
-			t[value] = i - 1
+		for i, Value in UseRefResult3.current do
+			T[Value] = i - 1
 		end
 		local List = {}
 		
 		for _, Preset_id in UseRefResult1.current do
-			local Entry = t[Preset_id]
+			local Entry = T[Preset_id]
 			table.insert(List, {
 				preset_id = Preset_id,
 				index = if Entry == nil then -1 else Entry,
@@ -59,33 +62,30 @@ return function(p1)
 		
 		if PresetIdForValue ~= nil then
 			UseRefResult4.current = PresetIdForValue
-			
-			return
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: EnableChatInputBarConfigurationAutocompleteEnabledModule (copy), GetPresetChatStoreModule (upval), T (copy), PresetSearchModule (upval), UseRefResult2 (copy), UseRefResult1 (copy), UseRefResult3 (copy)
+		-- upvalues: EnableChatInputBarConfigurationAutocompleteEnabledModule (copy), GetPresetChatStoreModule (upval), T1 (copy), PresetSearchModule (upval), UseRefResult2 (copy), UseRefResult1 (copy), UseRefResult3 (copy)
 		if not EnableChatInputBarConfigurationAutocompleteEnabledModule then return end
 		local PresetChatStoreModule = GetPresetChatStoreModule(false)
 		local Current = {}
 		
-		for _, value in T do
-			local PresetIdForValue = PresetSearchModule.getPresetIdForValue(PresetChatStoreModule, value)
-			local NoPresetIdForValue = PresetIdForValue == nil
+		for _, Value in T1 do
+			local PresetIdForValue = PresetSearchModule.getPresetIdForValue(PresetChatStoreModule, Value)
 			
-			if not NoPresetIdForValue then
+			if PresetIdForValue ~= nil then
 				table.insert(Current, PresetIdForValue)
-				NoPresetIdForValue = UseRefResult2.current[PresetIdForValue]
-			end
-			if not NoPresetIdForValue then
-				UseRefResult2.current[PresetIdForValue] = true
-				table.insert(UseRefResult1.current, PresetIdForValue)
+				
+				if not UseRefResult2.current[PresetIdForValue] then
+					UseRefResult2.current[PresetIdForValue] = true
+					table.insert(UseRefResult1.current, PresetIdForValue)
+				end
 			end
 		end
 		UseRefResult3.current = Current
 	end, {
 		EnableChatInputBarConfigurationAutocompleteEnabledModule,
-		T
+		T1
 	})
 	ReactModule.useEffect(function()
 		-- upvalues: EnableChatInputBarConfigurationAutocompleteEnabledModule (copy), UseResult (copy), UseRefResult (copy), HttpService (upval), ExpChatSharedModule (upval), ConstantsModule (upval), ExtendedStandardizedFields (upval)
@@ -102,8 +102,6 @@ return function(p1)
 				component = ConstantsModule.Analytics.Components.AutocompleteDropdown,
 				autocomplete_session_id = Guid
 			}, ExtendedStandardizedFields)
-			
-			return
 		end
 	end, {
 		EnableChatInputBarConfigurationAutocompleteEnabledModule,

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local ViewRecyclerModule = require(Parent.ViewRecycler)

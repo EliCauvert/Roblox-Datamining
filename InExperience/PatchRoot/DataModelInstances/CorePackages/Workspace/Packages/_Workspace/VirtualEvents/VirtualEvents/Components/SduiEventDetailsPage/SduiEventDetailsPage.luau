@@ -1,4 +1,7 @@
-﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local Parent = VirtualEvents.Parent
 local IXPService = game:GetService("IXPService")
 local FireEventDetailsPageVisitModule = require(VirtualEvents.Analytics.fireEventDetailsPageVisit)
@@ -29,25 +32,23 @@ local FStringLuaAppSduiEventDetailsIxpLayer = require(Parent.SharedFlags).FStrin
 local FFlagSduiPageEntryUseSharedHooks = require(Parent.SharedFlags).FFlagSduiPageEntryUseSharedHooks
 local FFlagLuaAppSduiEventDetailsSheetFocusNavigation = require(Parent.SharedFlags).FFlagLuaAppSduiEventDetailsSheetFocusNavigation
 
-local function _(p1, p2)
+local function getFromPropsOrNavigationParams(p1, p2) --[[ Line: 49 | Recovered 2 calls inlined by the compiler ]]
 	local ExtraPropsParam = p1.navigation and p1.navigation.getParam("extraProps")
 	
 	return p1[p2] or ExtraPropsParam and ExtraPropsParam[p2]
 end
 
-local _ = function(Text, Text1): string
+local function _(Text, Text1): string
 	return Text .. "_" .. Text1
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), GetEventDetailsPageKeyModule (copy), ReactModule (copy), SduiLoadTimer (copy), AppPage (copy), UseNavigationFunction (copy), UseRouteNameFunction (copy), UseNavigationFocusFunction (copy), FFlagLuaAppSduiEventDetailsCenterSheet (copy), UseDeviceTypeFunction (copy), DeviceType (copy), FFlagLuaAppSduiEventDetailsSheetFocusNavigation (copy), Parent (copy), FetchEventDetailsPageModule (copy), FFlagLuaAppSduiEventDetailsLogExposure (copy), IXPService (copy), FStringLuaAppSduiEventDetailsIxpLayer (copy), FireEventDetailsPageVisitModule (copy), FoundationModule (copy), SduiFeatureEntryPoint (copy), EventDetailsFullBleedSkeletonModule (copy), SduiPageEntryPoint (copy), FFlagSduiPageEntryUseSharedHooks (copy), EventDetailsFeedSkeletonModule (copy), FFlagLuaAppSduiEventDetailsActionBarInFeed (copy), EventDetailsActionBarSkeletonModule (copy)
+	-- upvalues: UseTokensFunction (copy), GetEventDetailsPageKeyModule (copy), ReactModule (copy), SduiLoadTimer (copy), AppPage (copy), UseNavigationFunction (copy), UseRouteNameFunction (copy), UseNavigationFocusFunction (copy), FFlagLuaAppSduiEventDetailsCenterSheet (copy), UseDeviceTypeFunction (copy), DeviceType (copy), FFlagLuaAppSduiEventDetailsSheetFocusNavigation (copy), Parent (copy), FetchEventDetailsPageModule (copy), FFlagLuaAppSduiEventDetailsLogExposure (copy), IXPService (copy), FStringLuaAppSduiEventDetailsIxpLayer (copy), FireEventDetailsPageVisitModule (copy), FoundationModule (copy), SduiFeatureEntryPoint (copy), EventDetailsFullBleedSkeletonModule (copy), SduiPageEntryPoint (copy), FFlagSduiPageEntryUseSharedHooks (copy), EventDetailsFeedSkeletonModule (copy), FFlagLuaAppSduiEventDetailsActionBarInFeed (copy), EventDetailsActionBarSkeletonModule (copy), getFromPropsOrNavigationParams (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ExtraPropsParam = p1.navigation and p1.navigation.getParam("extraProps")
 	local EventId = (if p1.eventId then p1.eventId else ExtraPropsParam and ExtraPropsParam.eventId) or p1.navigation and p1.navigation.getParam("detail")
-	local ExtraPropsParam1 = p1.navigation and p1.navigation.getParam("extraProps")
-	local UniverseId = p1.universeId or ExtraPropsParam1 and ExtraPropsParam1.universeId
-	local ExtraPropsParam2 = p1.navigation and p1.navigation.getParam("extraProps")
-	local ReferralSource = p1.referralSource or ExtraPropsParam2 and ExtraPropsParam2.referralSource
+	local UniverseId = getFromPropsOrNavigationParams(p1, "universeId")
+	local ReferralSource = getFromPropsOrNavigationParams(p1, "referralSource")
 	local EventDetailsPageKeyModule = GetEventDetailsPageKeyModule(EventId)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), SduiLoadTimer (upval), AppPage (upval)
@@ -74,19 +75,19 @@ return ReactModule.memo(function(p1)
 		UseRouteNameResult,
 		UseNavigationFocusResult
 	})
-	local v1 = false
+	local Enabled = false
 	local UseResult1 = UseResult
-	local v2 = nil
+	local v1 = nil
 	local UseComposedRefResult = nil
 	
 	if FFlagLuaAppSduiEventDetailsSheetFocusNavigation then
 		local UseStateResult2
-		v1, UseStateResult2 = ReactModule.useState(false)
+		Enabled, UseStateResult2 = ReactModule.useState(false)
 		local UseResult2 = ReactModule.useCallback(function()
 			-- upvalues: UseStateResult2 (copy)
 			UseStateResult2(true)
 		end, {})
-		v2 = UseResult2
+		v1 = UseResult2
 		ReactModule.useEffect(function()
 			-- upvalues: UseNavigationFocusResult (copy), UseStateResult2 (copy)
 			if not UseNavigationFocusResult then
@@ -98,8 +99,9 @@ return ReactModule.memo(function(p1)
 			UseStateResult2(false)
 			UseResult()
 		end, { UseResult })
+		local v2 = require(script.Parent.useEventDetailsSheetFocusNavigation)(UseResult2, UseNavigationFocusResult)
 		local UseRefResult = ReactModule.useRef(nil)
-		UseComposedRefResult = require(Parent.ReactUtils).useComposedRef(require(script.Parent.useEventDetailsSheetFocusNavigation)(UseResult2, UseNavigationFocusResult), (ReactModule.useCallback(function(Current)
+		local UseResult3 = ReactModule.useCallback(function(Current)
 			-- upvalues: UseRefResult (copy), UseStateResult2 (copy)
 			if Current and UseRefResult.current and Current ~= UseRefResult.current then
 				UseStateResult2(false)
@@ -107,7 +109,8 @@ return ReactModule.memo(function(p1)
 			if Current then
 				UseRefResult.current = Current
 			end
-		end, {})))
+		end, {})
+		UseComposedRefResult = require(Parent.ReactUtils).useComposedRef(v2, UseResult3)
 	end
 	ReactModule.useEffect(function()
 		-- upvalues: EventId (copy), FetchEventDetailsPageModule (upval), UseMemoResult (copy)
@@ -133,45 +136,49 @@ return ReactModule.memo(function(p1)
 	end, { EventId })
 	local UseRefResult1 = ReactModule.useRef(nil)
 	
-	return if EventId == nil then nil else ReactModule.createElement(FoundationModule.Sheet.Root, {
-		isOpen = if FFlagLuaAppSduiEventDetailsSheetFocusNavigation then UseNavigationFocusResult and not v1 else UseNavigationFocusResult,
-		snapPoints = { 1 },
-		displaySize = FoundationModule.Enums.DialogSize.Large,
-		preferCenterSheet = IsDesktopMatch,
-		centerSheetHeight = if FFlagLuaAppSduiEventDetailsCenterSheet then 1 else nil,
-		onClose = UseResult1,
-		ref = UseComposedRefResult
-	}, {
-		FullBleed = ReactModule.createElement(FoundationModule.Sheet.FullBleed, { aspectRatio = 1.7777777777777777 }, {
-			FullBleedContent = ReactModule.createElement(SduiFeatureEntryPoint, {
-				identifier = "event_details_sheet_full_bleed",
+	if EventId == nil then
+		return nil
+	else
+		return ReactModule.createElement(FoundationModule.Sheet.Root, {
+			isOpen = if FFlagLuaAppSduiEventDetailsSheetFocusNavigation then UseNavigationFocusResult and not Enabled else UseNavigationFocusResult,
+			snapPoints = { 1 },
+			displaySize = FoundationModule.Enums.DialogSize.Large,
+			preferCenterSheet = IsDesktopMatch,
+			centerSheetHeight = if FFlagLuaAppSduiEventDetailsCenterSheet then 1 else nil,
+			onClose = UseResult1,
+			ref = UseComposedRefResult
+		}, {
+			FullBleed = ReactModule.createElement(FoundationModule.Sheet.FullBleed, { aspectRatio = 1.7777777777777777 }, {
+				FullBleedContent = ReactModule.createElement(SduiFeatureEntryPoint, {
+					identifier = "event_details_sheet_full_bleed",
+					shouldDisplayError = false,
+					appPage = AppPage.EventDetails,
+					configKey = EventDetailsPageKeyModule,
+					loadingSlot = ReactModule.createElement(EventDetailsFullBleedSkeletonModule),
+					Size = UDim2.fromScale(1, 1),
+					AutomaticSize = Enum.AutomaticSize.None
+				})
+			}),
+			Content = ReactModule.createElement(FoundationModule.Sheet.Content, { scrollingFrameRef = UseRefResult1 }, ReactModule.createElement(SduiPageEntryPoint, {
+				includeNavigationHeaderBar = false,
+				disableRootPadding = true,
+				snackbarPortalLayoutOrder = 2147483647,
+				appPage = AppPage.EventDetails,
+				configKey = EventDetailsPageKeyModule,
+				identifier = if FFlagSduiPageEntryUseSharedHooks then "event_details_feed" else EventDetailsPageKeyModule .. "_" .. "event_details_feed",
+				onCloseActivated = if FFlagLuaAppSduiEventDetailsSheetFocusNavigation then v1 else nil,
+				pageTimer = UseMemoResult,
+				backgroundStyle = UseTokensResult.Color.None,
+				scrollingFrameRef = UseRefResult1,
+				loadingSlot = ReactModule.createElement(EventDetailsFeedSkeletonModule)
+			})),
+			Actions = if FFlagLuaAppSduiEventDetailsActionBarInFeed then nil else ReactModule.createElement(FoundationModule.Sheet.Actions, nil, ReactModule.createElement(SduiFeatureEntryPoint, {
+				identifier = "event_details_action_bar",
 				shouldDisplayError = false,
 				appPage = AppPage.EventDetails,
 				configKey = EventDetailsPageKeyModule,
-				loadingSlot = ReactModule.createElement(EventDetailsFullBleedSkeletonModule),
-				Size = UDim2.fromScale(1, 1),
-				AutomaticSize = Enum.AutomaticSize.None
-			})
-		}),
-		Content = ReactModule.createElement(FoundationModule.Sheet.Content, { scrollingFrameRef = UseRefResult1 }, ReactModule.createElement(SduiPageEntryPoint, {
-			includeNavigationHeaderBar = false,
-			disableRootPadding = true,
-			snackbarPortalLayoutOrder = 2147483647,
-			appPage = AppPage.EventDetails,
-			configKey = EventDetailsPageKeyModule,
-			identifier = if FFlagSduiPageEntryUseSharedHooks then "event_details_feed" else EventDetailsPageKeyModule .. "_" .. "event_details_feed",
-			onCloseActivated = if FFlagLuaAppSduiEventDetailsSheetFocusNavigation then v2 else nil,
-			pageTimer = UseMemoResult,
-			backgroundStyle = UseTokensResult.Color.None,
-			scrollingFrameRef = UseRefResult1,
-			loadingSlot = ReactModule.createElement(EventDetailsFeedSkeletonModule)
-		})),
-		Actions = if FFlagLuaAppSduiEventDetailsActionBarInFeed then nil else ReactModule.createElement(FoundationModule.Sheet.Actions, nil, ReactModule.createElement(SduiFeatureEntryPoint, {
-			identifier = "event_details_action_bar",
-			shouldDisplayError = false,
-			appPage = AppPage.EventDetails,
-			configKey = EventDetailsPageKeyModule,
-			loadingSlot = ReactModule.createElement(EventDetailsActionBarSkeletonModule)
-		}))
-	})
+				loadingSlot = ReactModule.createElement(EventDetailsActionBarSkeletonModule)
+			}))
+		})
+	end
 end)

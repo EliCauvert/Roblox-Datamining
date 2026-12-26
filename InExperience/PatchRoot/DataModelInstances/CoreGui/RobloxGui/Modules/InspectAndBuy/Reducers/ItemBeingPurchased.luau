@@ -1,8 +1,13 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local RoduxModule = require(game:GetService("CorePackages").Packages.Rodux)
+local Parent = script.Parent.Parent
+local SetItemBeingPurchasedModule = require(Parent.Actions.SetItemBeingPurchased)
 local FFlagAXIaBSinglePurchaseUnifiedEventsModule = require(Parent.Flags.FFlagAXIaBSinglePurchaseUnifiedEvents)
 
-return require(game:GetService("CorePackages").Packages.Rodux).createReducer({ itemType = nil, itemId = nil, resalePrice = nil }, {
-	[require(Parent.Actions.SetItemBeingPurchased).name] = function(_, p1)
+return RoduxModule.createReducer({ itemType = nil, itemId = nil, resalePrice = nil }, {
+	[SetItemBeingPurchasedModule.name] = function(_, p1)
 		-- upvalues: FFlagAXIaBSinglePurchaseUnifiedEventsModule (copy)
 		return {
 			itemType = p1.itemType,

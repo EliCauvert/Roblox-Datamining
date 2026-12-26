@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local Parent = AvatarExperienceCommon.Parent
 local ReactModule = require(Parent.React)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
@@ -13,13 +16,13 @@ local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local InputHandlersModule = require(Parent.InputHandlers)
 local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum
 local UseFocusOnMountEffectModule = require(AvatarExperienceCommon.Hooks.useFocusOnMountEffect)
-local config = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
 return function(p1)
-	-- upvalues: UseNavigationFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), ReactFocusNavigationModule (copy), config (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusOnMountEffectModule (copy), View (copy), Text (copy), AXPartialPageModalModule (copy), ButtonVariant (copy), InputSize (copy)
+	-- upvalues: UseNavigationFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), ReactFocusNavigationModule (copy), Map (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusOnMountEffectModule (copy), View (copy), Text (copy), AXPartialPageModalModule (copy), ButtonVariant (copy), InputSize (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		confirmButtonText = "Feature.Avatar.Action.GotIt",
@@ -42,6 +45,7 @@ return function(p1)
 	end, { OnConfirm, UseResult })
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseRefResult = ReactModule.useRef(nil)
+	local UseEventMapResult = ReactFocusNavigationModule.useEventMap(Map, UseRefResult)
 	ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
 		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseResult1 (copy)
 		return {
@@ -53,7 +57,7 @@ return function(p1)
 				end)
 			}
 		}
-	end, { UseResult1 }), (ReactFocusNavigationModule.useEventMap(config, UseRefResult)))
+	end, { UseResult1 }), UseEventMapResult)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(true)

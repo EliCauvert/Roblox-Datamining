@@ -1,25 +1,32 @@
-﻿local function _(Text: string): string
-	return if type(Text) == "string" then Text:gsub("^%l", string.upper) else tostring(Text)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local function toPascalCase(Text: string): string
+	if type(Text) == "string" then
+		return Text:gsub("^%l", string.upper)
+	else
+		return (tostring(Text))
+	end
 end
 
 local function convertToPascalCase(List)
 	-- upvalues: convertToPascalCase (copy)
-	local t = {}
+	local T = {}
 	
-	for Text, value in List do
+	for Text, Value in List do
 		if type(Text) ~= "string" then
-			t[Text] = value
+			T[Text] = Value
 			continue
 		end
 		local L = if type(Text) == "string" then Text:gsub("^%l", string.upper) else tostring(Text)
 		
-		if type(value) == "table" then
-			t[L] = convertToPascalCase(value)
+		if type(Value) == "table" then
+			T[L] = convertToPascalCase(Value)
 		else
-			t[L] = value
+			T[L] = Value
 		end
 	end
-	return t
+	return T
 end
 
 return convertToPascalCase

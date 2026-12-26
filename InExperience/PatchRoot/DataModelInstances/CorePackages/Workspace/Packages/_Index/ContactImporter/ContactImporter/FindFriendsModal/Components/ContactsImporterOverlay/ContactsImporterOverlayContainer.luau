@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local Parent = script.Parent.Parent.Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local _ = Parent.Parent
 local TextKeysModule = require(Parent.Common.TextKeys)
@@ -102,8 +105,6 @@ function ContactsImporterOverlayContainer.init(p1)
 		
 		if p1.checkDiscoverability(IsDiscoverabilityUnsetParam) then
 			p1.navigateToDiscoverabilityModal()
-			
-			return
 		else
 			p1.permissionsFlowToContactImporter()
 		end
@@ -150,7 +151,8 @@ function ContactsImporterOverlayContainer.render(p1)
 	-- upvalues: ConstantsModule (copy), Roact (copy), ContactsImporterOverlayModule (copy)
 	local Props = p1.props
 	local Navigation = Props.navigation
-	local Param = p1.props.navigation.getParam(ConstantsModule.IS_FROM_SIGNUP)
+	local Param = Navigation.getParam(ConstantsModule.IS_FROM_ADD_FRIENDS_PAGE, false)
+	local Param1 = p1.props.navigation.getParam(ConstantsModule.IS_FROM_SIGNUP)
 	
 	return Roact.createElement(ContactsImporterOverlayModule, {
 		screenSize = Props.screenSize,
@@ -158,8 +160,8 @@ function ContactsImporterOverlayContainer.render(p1)
 		onAddFriendsActivated = p1.onAddFriendsActivated,
 		onConnectContacts = p1.onConnectContacts,
 		onLearnMoreClick = p1.onLearnMoreClick,
-		isFromAddFriendsPage = Navigation.getParam(ConstantsModule.IS_FROM_ADD_FRIENDS_PAGE, false),
-		isFromSignup = if Navigation.getParam(ConstantsModule.IS_FROM_SOCIAL_ONBOARDING_BUTTONS) then true else Param
+		isFromAddFriendsPage = Param,
+		isFromSignup = if Navigation.getParam(ConstantsModule.IS_FROM_SOCIAL_ONBOARDING_BUTTONS) then true else Param1
 	})
 end
 

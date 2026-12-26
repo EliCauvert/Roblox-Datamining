@@ -1,4 +1,7 @@
-﻿local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
 local IsOfferExpiredModule = require(InExperienceOffers.Utils.isOfferExpired)
 local _ = require(InExperienceOffers.Types)
 
@@ -8,15 +11,15 @@ return function(List, p1)
 		return nil
 	end
 	local PresentationData = nil
-	for _, value in List do
-		PresentationData = value.presentationData
+	for _, Value in List do
+		PresentationData = Value.presentationData
 		
-		if value.offerStatus == "AVAILABLE" and PresentationData ~= nil and PresentationData[p1] ~= nil and not IsOfferExpiredModule(value) then
+		if Value.offerStatus == "AVAILABLE" and PresentationData ~= nil and PresentationData[p1] ~= nil and not IsOfferExpiredModule(Value) then
 			return {
-				offerId = value.offerId,
-				offerStatus = value.offerStatus,
-				featureKeys = value.featureKeys,
-				expirationTimeInUTC = value.expirationTimeInUTC,
+				offerId = Value.offerId,
+				offerStatus = Value.offerStatus,
+				featureKeys = Value.featureKeys,
+				expirationTimeInUTC = Value.expirationTimeInUTC,
 				presentationData = PresentationData
 			}
 		end

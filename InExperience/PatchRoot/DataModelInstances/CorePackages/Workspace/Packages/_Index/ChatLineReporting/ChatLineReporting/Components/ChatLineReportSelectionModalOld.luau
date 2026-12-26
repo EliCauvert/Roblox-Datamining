@@ -1,4 +1,7 @@
-﻿local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
 local Parent = ChatLineReporting.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -20,24 +23,24 @@ local ScrollBarVisibility = FoundationModule.Enums.ScrollBarVisibility
 local function createChildren(Messages, _, LocalizedText, ScrollViewSizeX)
 	-- upvalues: IsSystemMessageModule (copy), ReactModule (copy), RadioGroup (copy), ChatLineReportSelectableLineModule (copy)
 	local Elements = {}
-	local t = {}
+	local T = {}
 	local Count = -1
 	
-	for Value, message in pairs(Messages) do
-		if not IsSystemMessageModule(message) then
+	for Value, Message in pairs(Messages) do
+		if not IsSystemMessageModule(Message) then
 			Count += 1
-			t[Value] = Count
+			T[Value] = Count
 			table.insert(Elements, ReactModule.createElement(RadioGroup.Item, {
 				value = Value,
 				label = ReactModule.createElement(ChatLineReportSelectableLineModule, {
-					message = message,
+					message = Message,
 					localizedText = LocalizedText,
 					scrollViewSizeX = ScrollViewSizeX
 				})
 			}))
 		end
 	end
-	return Elements, t
+	return Elements, T
 end
 
 local function useAbsoluteSizeListener(Current, UseRefResult)
@@ -123,7 +126,7 @@ return function(p1)
 		infoView = ReactModule.createElement(ChatLineReportInfoModule, { visible = UseStateResult }),
 		messageView = if IsEmpty then ReactModule.createElement(Empty, {}) else ReactModule.createElement(ScrollView, {
 			LayoutOrder = 1,
-			Size = UDim2.new(1, 0, 0, (math.min(AbsoluteSize.Y - UseLayerCollectorResult.insets.top - ConstantsModule.SelectionModalScreenSizeOffset, UseStateResult1 + ConstantsModule.SelectionModalRadioGroupOffset, if p1.maxContentHeight then p1.maxContentHeight else 1e999))),
+			Size = UDim2.new(1, 0, 0, (math.min(AbsoluteSize.Y - UseLayerCollectorResult.insets.top - ConstantsModule.SelectionModalScreenSizeOffset, UseStateResult1 + ConstantsModule.SelectionModalRadioGroupOffset, if p1.maxContentHeight then p1.maxContentHeight else math.huge))),
 			scroll = {
 				AutomaticCanvasSize = Enum.AutomaticSize.Y,
 				CanvasSize = UDim2.new(1, 0, 0, 0),

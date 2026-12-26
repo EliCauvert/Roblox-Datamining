@@ -1,16 +1,19 @@
-﻿local SymbolsModule = require(script.Parent.symbols)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
+
+local SymbolsModule = require(script.Parent.symbols)
 local SpyModule = require(script.Parent.Spy)
 local SetReturnValueModule = require(script.Parent.setReturnValue)
 local SetSideEffectModule = require(script.Parent.setSideEffect)
 
-local function _(p1, p2)
+local function isKeyInSpec(p1, ReturnValue) --[[ Line: 8 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: SymbolsModule (copy)
 	local v1 = p1[SymbolsModule.Spec]
 	
 	if v1 then
 		local Success, Result = pcall(function()
-			-- upvalues: v1 (copy), p2 (copy)
-			return v1[p2]
+			-- upvalues: v1 (copy), ReturnValue (copy)
+			return v1[ReturnValue]
 		end)
 		
 		return Success and Result
@@ -19,16 +22,16 @@ local function _(p1, p2)
 	end
 end
 
-local MagicMockModule = { is = require(script.Parent.isAMagicMock) }
+local Module = { is = require(script.Parent.isAMagicMock) }
 
-local _ = function(p1): boolean?
-	-- upvalues: SymbolsModule (copy), MagicMockModule (copy)
+local function isTuple(p1): boolean?
+	-- upvalues: SymbolsModule (copy), Module (copy)
 	if type(p1) ~= "table" or not p1[SymbolsModule.isTuple] then return end
-	return not MagicMockModule.is(p1)
+	return not Module.is(p1)
 end
 
 local function getReturnValue(p1, ...)
-	-- upvalues: SymbolsModule (copy), SpyModule (copy), MagicMockModule (copy)
+	-- upvalues: SymbolsModule (copy), SpyModule (copy), Module (copy)
 	if p1[SymbolsModule.ReturnValue] then
 		return p1[SymbolsModule.ReturnValue]
 	end
@@ -43,7 +46,7 @@ local function getReturnValue(p1, ...)
 		if type(v1.value) == "table" then
 			local Calls = v1.calls
 			local Value = v1.value
-			local Inverted = if type(Value) == "table" and Value[SymbolsModule.isTuple] then not MagicMockModule.is(Value) else nil
+			local Inverted = if type(Value) == "table" and Value[SymbolsModule.isTuple] then not Module.is(Value) else nil
 			local Value1 = if Inverted then v1.value.values[Calls] else v1.value[Calls]
 			
 			if Value1 then
@@ -57,10 +60,10 @@ local function getReturnValue(p1, ...)
 	return nil
 end
 
-local _ = function(p1)
-	-- upvalues: SymbolsModule (copy), MagicMockModule (copy)
+local function operation(p1)
+	-- upvalues: SymbolsModule (copy), Module (copy)
 	return function(p2, p3)
-		-- upvalues: p1 (copy), SymbolsModule (upval), MagicMockModule (upval)
+		-- upvalues: p1 (copy), SymbolsModule (upval), Module (upval)
 		local Meta = nil
 		local Formatted = nil
 		if type(p2) == "string" or not getmetatable(p2) then
@@ -73,193 +76,193 @@ local _ = function(p1)
 		local Entry = Meta[SymbolsModule.Operations][Formatted]
 		
 		if Entry == nil then
-			local NewMagicMock = MagicMockModule.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
-			Meta[SymbolsModule.Operations][Formatted] = NewMagicMock
+			local NewModule = Module.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
+			Meta[SymbolsModule.Operations][Formatted] = NewModule
 			
-			return NewMagicMock
+			return NewModule
 		else
 			return Entry
 		end
 	end
 end
 
-local v1 = "add"
+local Str = "add"
 
 local function v9(p1, p2)
-	-- upvalues: v1 (copy), SymbolsModule (copy), MagicMockModule (copy)
+	-- upvalues: Str (copy), SymbolsModule (copy), Module (copy)
 	local Meta = nil
 	local Formatted = nil
 	if type(p1) == "string" or not getmetatable(p1) then
 		Meta = getmetatable(p2)
-		Formatted = string.format("__r_%s()", v1)
+		Formatted = string.format("__r_%s()", Str)
 	else
 		Meta = getmetatable(p1)
-		Formatted = string.format("__%s()", v1)
+		Formatted = string.format("__%s()", Str)
 	end
 	local Entry = Meta[SymbolsModule.Operations][Formatted]
 	
 	if Entry == nil then
-		local NewMagicMock = MagicMockModule.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
-		Meta[SymbolsModule.Operations][Formatted] = NewMagicMock
+		local NewModule = Module.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
+		Meta[SymbolsModule.Operations][Formatted] = NewModule
 		
-		return NewMagicMock
+		return NewModule
 	else
 		return Entry
 	end
 end
 
-local v2 = "sub"
+local Str1 = "sub"
 
 local function v11(p1, p2)
-	-- upvalues: v2 (copy), SymbolsModule (copy), MagicMockModule (copy)
+	-- upvalues: Str1 (copy), SymbolsModule (copy), Module (copy)
 	local Meta = nil
 	local Formatted = nil
 	if type(p1) == "string" or not getmetatable(p1) then
 		Meta = getmetatable(p2)
-		Formatted = string.format("__r_%s()", v2)
+		Formatted = string.format("__r_%s()", Str1)
 	else
 		Meta = getmetatable(p1)
-		Formatted = string.format("__%s()", v2)
+		Formatted = string.format("__%s()", Str1)
 	end
 	local Entry = Meta[SymbolsModule.Operations][Formatted]
 	
 	if Entry == nil then
-		local NewMagicMock = MagicMockModule.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
-		Meta[SymbolsModule.Operations][Formatted] = NewMagicMock
+		local NewModule = Module.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
+		Meta[SymbolsModule.Operations][Formatted] = NewModule
 		
-		return NewMagicMock
+		return NewModule
 	else
 		return Entry
 	end
 end
 
-local v3 = "div"
+local Str2 = "div"
 
 local function v13(p1, p2)
-	-- upvalues: v3 (copy), SymbolsModule (copy), MagicMockModule (copy)
+	-- upvalues: Str2 (copy), SymbolsModule (copy), Module (copy)
 	local Meta = nil
 	local Formatted = nil
 	if type(p1) == "string" or not getmetatable(p1) then
 		Meta = getmetatable(p2)
-		Formatted = string.format("__r_%s()", v3)
+		Formatted = string.format("__r_%s()", Str2)
 	else
 		Meta = getmetatable(p1)
-		Formatted = string.format("__%s()", v3)
+		Formatted = string.format("__%s()", Str2)
 	end
 	local Entry = Meta[SymbolsModule.Operations][Formatted]
 	
 	if Entry == nil then
-		local NewMagicMock = MagicMockModule.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
-		Meta[SymbolsModule.Operations][Formatted] = NewMagicMock
+		local NewModule = Module.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
+		Meta[SymbolsModule.Operations][Formatted] = NewModule
 		
-		return NewMagicMock
+		return NewModule
 	else
 		return Entry
 	end
 end
 
-local v4 = "mul"
+local Str3 = "mul"
 
 local function v15(p1, p2)
-	-- upvalues: v4 (copy), SymbolsModule (copy), MagicMockModule (copy)
+	-- upvalues: Str3 (copy), SymbolsModule (copy), Module (copy)
 	local Meta = nil
 	local Formatted = nil
 	if type(p1) == "string" or not getmetatable(p1) then
 		Meta = getmetatable(p2)
-		Formatted = string.format("__r_%s()", v4)
+		Formatted = string.format("__r_%s()", Str3)
 	else
 		Meta = getmetatable(p1)
-		Formatted = string.format("__%s()", v4)
+		Formatted = string.format("__%s()", Str3)
 	end
 	local Entry = Meta[SymbolsModule.Operations][Formatted]
 	
 	if Entry == nil then
-		local NewMagicMock = MagicMockModule.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
-		Meta[SymbolsModule.Operations][Formatted] = NewMagicMock
+		local NewModule = Module.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
+		Meta[SymbolsModule.Operations][Formatted] = NewModule
 		
-		return NewMagicMock
+		return NewModule
 	else
 		return Entry
 	end
 end
 
-local v5 = "mod"
+local Str4 = "mod"
 
 local function v17(p1, p2)
-	-- upvalues: v5 (copy), SymbolsModule (copy), MagicMockModule (copy)
+	-- upvalues: Str4 (copy), SymbolsModule (copy), Module (copy)
 	local Meta = nil
 	local Formatted = nil
 	if type(p1) == "string" or not getmetatable(p1) then
 		Meta = getmetatable(p2)
-		Formatted = string.format("__r_%s()", v5)
+		Formatted = string.format("__r_%s()", Str4)
 	else
 		Meta = getmetatable(p1)
-		Formatted = string.format("__%s()", v5)
+		Formatted = string.format("__%s()", Str4)
 	end
 	local Entry = Meta[SymbolsModule.Operations][Formatted]
 	
 	if Entry == nil then
-		local NewMagicMock = MagicMockModule.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
-		Meta[SymbolsModule.Operations][Formatted] = NewMagicMock
+		local NewModule = Module.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
+		Meta[SymbolsModule.Operations][Formatted] = NewModule
 		
-		return NewMagicMock
+		return NewModule
 	else
 		return Entry
 	end
 end
 
-local v6 = "pow"
+local Str5 = "pow"
 
 local function v19(p1, p2)
-	-- upvalues: v6 (copy), SymbolsModule (copy), MagicMockModule (copy)
+	-- upvalues: Str5 (copy), SymbolsModule (copy), Module (copy)
 	local Meta = nil
 	local Formatted = nil
 	if type(p1) == "string" or not getmetatable(p1) then
 		Meta = getmetatable(p2)
-		Formatted = string.format("__r_%s()", v6)
+		Formatted = string.format("__r_%s()", Str5)
 	else
 		Meta = getmetatable(p1)
-		Formatted = string.format("__%s()", v6)
+		Formatted = string.format("__%s()", Str5)
 	end
 	local Entry = Meta[SymbolsModule.Operations][Formatted]
 	
 	if Entry == nil then
-		local NewMagicMock = MagicMockModule.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
-		Meta[SymbolsModule.Operations][Formatted] = NewMagicMock
+		local NewModule = Module.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
+		Meta[SymbolsModule.Operations][Formatted] = NewModule
 		
-		return NewMagicMock
+		return NewModule
 	else
 		return Entry
 	end
 end
 
-local v7 = "neg"
+local Str6 = "neg"
 
 local function v21(p1, p2)
-	-- upvalues: v7 (copy), SymbolsModule (copy), MagicMockModule (copy)
+	-- upvalues: Str6 (copy), SymbolsModule (copy), Module (copy)
 	local Meta = nil
 	local Formatted = nil
 	if type(p1) == "string" or not getmetatable(p1) then
 		Meta = getmetatable(p2)
-		Formatted = string.format("__r_%s()", v7)
+		Formatted = string.format("__r_%s()", Str6)
 	else
 		Meta = getmetatable(p1)
-		Formatted = string.format("__%s()", v7)
+		Formatted = string.format("__%s()", Str6)
 	end
 	local Entry = Meta[SymbolsModule.Operations][Formatted]
 	
 	if Entry == nil then
-		local NewMagicMock = MagicMockModule.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
-		Meta[SymbolsModule.Operations][Formatted] = NewMagicMock
+		local NewModule = Module.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
+		Meta[SymbolsModule.Operations][Formatted] = NewModule
 		
-		return NewMagicMock
+		return NewModule
 	else
 		return Entry
 	end
 end
 
-local v8 = "concat"
-local config = {
+local Str7 = "concat"
+local Metatable = {
 	__tostring = function(p1): string
 		-- upvalues: SymbolsModule (copy)
 		local Meta = getmetatable(p1)
@@ -272,50 +275,28 @@ local config = {
 		return "<MagicMock " .. table.concat(List, " ") .. ">"
 	end,
 	__index = function(p1, p2)
-		-- upvalues: SymbolsModule (copy), MagicMockModule (copy)
+		-- upvalues: SymbolsModule (copy), Module (copy), isKeyInSpec (copy)
 		local Meta = getmetatable(p1)
-		local Entry = Meta[SymbolsModule.Spec]
-		local Result1 = nil
-		
-		if Entry then
-			local Success, Result = pcall(function()
-				-- upvalues: Entry (copy), p2 (copy)
-				return Entry[p2]
-			end)
-			Result1 = Success and Result
-		else
-			Result1 = true
-		end
-		if not Result1 then
+		local IsKeyInSpec = isKeyInSpec(Meta, p2)
+		if not IsKeyInSpec then
 			error(string.format("MagicMock Error: Cannot index key %q since it is out of spec.", (tostring(p2))))
 		end
-		local Entry1 = Meta[SymbolsModule.Children][p2]
+		local Entry = Meta[SymbolsModule.Children][p2]
 		
-		if Entry1 == nil then
-			Entry1 = MagicMockModule.new({ name = Meta[SymbolsModule.Name] .. "." .. tostring(p2) })
-			Meta[SymbolsModule.Children][p2] = Entry1
+		if Entry == nil then
+			Entry = Module.new({ name = Meta[SymbolsModule.Name] .. "." .. tostring(p2) })
+			Meta[SymbolsModule.Children][p2] = Entry
 			
-			return Entry1
+			return Entry
 		else
-			return if Entry1 == SymbolsModule.None then nil else Entry1
+			return if Entry == SymbolsModule.None then nil else Entry
 		end
 	end,
 	__newindex = function(p1, ReturnValue, NoneFunction)
-		-- upvalues: SymbolsModule (copy), SpyModule (copy)
+		-- upvalues: SymbolsModule (copy), SpyModule (copy), isKeyInSpec (copy)
 		local Meta = getmetatable(p1)
-		local Entry = Meta[SymbolsModule.Spec]
-		local Result1 = nil
-		
-		if Entry then
-			local Success, Result = pcall(function()
-				-- upvalues: Entry (copy), ReturnValue (copy)
-				return Entry[ReturnValue]
-			end)
-			Result1 = Success and Result
-		else
-			Result1 = true
-		end
-		if not Result1 then
+		local IsKeyInSpec = isKeyInSpec(Meta, ReturnValue)
+		if not IsKeyInSpec then
 			error(string.format("MagicMock Error: Cannot write key %q since it is out of spec", (tostring(ReturnValue))))
 		end
 		if type(NoneFunction) == "function" then
@@ -326,38 +307,36 @@ local config = {
 		end
 		if ReturnValue == SymbolsModule.ReturnValue then
 			Meta[SymbolsModule.ReturnValue] = { NoneFunction, n = 1 }
-			
-			return
 		else
 			Meta[SymbolsModule.Children][ReturnValue] = NoneFunction
 		end
 	end,
 	__call = function(p1, ...)
-		-- upvalues: getReturnValue (copy), MagicMockModule (copy), SymbolsModule (copy)
+		-- upvalues: getReturnValue (copy), Module (copy), SymbolsModule (copy)
 		local Meta = getmetatable(p1)
-		local config = {
+		local Data = {
 			args = table.pack(...),
 			result = getReturnValue(Meta, ...)
 		}
 		
-		if config.result == nil then
-			config.result = {
-				MagicMockModule.new({ name = Meta[SymbolsModule.Name] .. "()" }),
+		if Data.result == nil then
+			Data.result = {
+				Module.new({ name = Meta[SymbolsModule.Name] .. "()" }),
 				n = 1
 			}
-			Meta[SymbolsModule.ReturnValue] = config.result
-		elseif config.result == SymbolsModule.None then
-			config.result = { n = 1 }
+			Meta[SymbolsModule.ReturnValue] = Data.result
+		elseif Data.result == SymbolsModule.None then
+			Data.result = { n = 1 }
 		else
-			local Entry = config.result[1]
+			local Entry = Data.result[1]
 			
-			if if type(Entry) == "table" and Entry[SymbolsModule.isTuple] then not MagicMockModule.is(Entry) else nil then
-				config.result = config.result[1].values
+			if if type(Entry) == "table" and Entry[SymbolsModule.isTuple] then not Module.is(Entry) else nil then
+				Data.result = Data.result[1].values
 			end
 		end
-		table.insert(Meta[SymbolsModule.Calls], config)
+		table.insert(Meta[SymbolsModule.Calls], Data)
 		
-		return table.unpack(config.result)
+		return table.unpack(Data.result)
 	end,
 	__add = v9,
 	__sub = v11,
@@ -367,43 +346,43 @@ local config = {
 	__pow = v19,
 	__unm = v21,
 	__concat = function(p1, p2)
-		-- upvalues: v8 (copy), SymbolsModule (copy), MagicMockModule (copy)
+		-- upvalues: Str7 (copy), SymbolsModule (copy), Module (copy)
 		local Meta = nil
 		local Formatted = nil
 		if type(p1) == "string" or not getmetatable(p1) then
 			Meta = getmetatable(p2)
-			Formatted = string.format("__r_%s()", v8)
+			Formatted = string.format("__r_%s()", Str7)
 		else
 			Meta = getmetatable(p1)
-			Formatted = string.format("__%s()", v8)
+			Formatted = string.format("__%s()", Str7)
 		end
 		local Entry = Meta[SymbolsModule.Operations][Formatted]
 		
 		if Entry == nil then
-			local NewMagicMock = MagicMockModule.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
-			Meta[SymbolsModule.Operations][Formatted] = NewMagicMock
+			local NewModule = Module.new({ name = Meta[SymbolsModule.Name] .. "." .. Formatted })
+			Meta[SymbolsModule.Operations][Formatted] = NewModule
 			
-			return NewMagicMock
+			return NewModule
 		else
 			return Entry
 		end
 	end
 }
 
-function MagicMockModule.new(None)
-	-- upvalues: SymbolsModule (copy), config (copy), SetReturnValueModule (copy), SetSideEffectModule (copy)
+function Module.new(None)
+	-- upvalues: SymbolsModule (copy), Metatable (copy), SetReturnValueModule (copy), SetSideEffectModule (copy)
 	local None1 = None or {}
 	
-	local function _()
+	local function getName() --[[ Line: 179 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: None1 (ref)
 		return if None1.name then None1.name elseif None1.spec then tostring(None1.spec) else "mock"
 	end
 	
-	local t = {}
-	local config1 = {
+	local T = {}
+	local Map = {
 		[SymbolsModule.isMagicMock] = true,
-		[SymbolsModule.Address] = tostring(t),
-		[SymbolsModule.Name] = if None1.name then None1.name elseif None1.spec then tostring(None1.spec) else "mock",
+		[SymbolsModule.Address] = tostring(T),
+		[SymbolsModule.Name] = getName(),
 		[SymbolsModule.Operations] = {},
 		[SymbolsModule.Calls] = {},
 		[SymbolsModule.Children] = {},
@@ -412,25 +391,25 @@ function MagicMockModule.new(None)
 		[SymbolsModule.SideEffect] = nil
 	}
 	
-	for i, value in pairs(config) do
-		config1[i] = value
+	for i, Value in pairs(Metatable) do
+		Map[i] = Value
 	end
-	local self = setmetatable(t, config1)
+	local Meta = setmetatable(T, Map)
 	
 	if None1.returnValue then
-		SetReturnValueModule(self, None1.returnValue)
+		SetReturnValueModule(Meta, None1.returnValue)
 	end
 	if None1.sideEffect then
-		SetSideEffectModule(self, None1.sideEffect)
+		SetSideEffectModule(Meta, None1.sideEffect)
 	end
-	return self
+	return Meta
 end
 
-function MagicMockModule.is(p1): boolean
+function Module.is(p1): boolean
 	-- upvalues: SymbolsModule (copy)
 	local Meta = getmetatable(p1)
 	
 	return if Meta then Meta[SymbolsModule.isMagicMock] ~= nil else false
 end
 
-return MagicMockModule
+return Module

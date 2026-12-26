@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -11,27 +14,32 @@ local SystemMessageModule = require(AppChat.Components.ChatConversation.SystemMe
 local SystemMessageContainerModule = require(AppChat.Components.ChatConversation.SystemMessageContainer)
 local GetFFlagEnableSocialCardsFunction = require(Parent.SharedFlags).GetFFlagEnableSocialCards
 
-local function _(Custom, System): boolean
+local function isValidMessageAndSenderType(MessageType, SenderType): boolean --[[ Line: 22 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: MessageModelModule (copy), EnumMessageTypesModule (copy)
-	return if System == MessageModelModule.SenderTypes.System then Custom == EnumMessageTypesModule.System elseif System == MessageModelModule.SenderTypes.User then Custom == EnumMessageTypesModule.PlainText or Custom == EnumMessageTypesModule.Link else Custom == EnumMessageTypesModule.Custom
+	return if SenderType == MessageModelModule.SenderTypes.System then MessageType == EnumMessageTypesModule.System elseif SenderType == MessageModelModule.SenderTypes.User then MessageType == EnumMessageTypesModule.PlainText or MessageType == EnumMessageTypesModule.Link else MessageType == EnumMessageTypesModule.Custom
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), MessageListContextModule (copy), MessageModelModule (copy), EnumMessageTypesModule (copy), SystemMessageModule (copy), CustomMessageEntryContainerModule (copy), SystemMessageContainerModule (copy), GetFFlagEnableSocialCardsFunction (copy), CryoModule (copy), ChatMessageModule (copy)
+	-- upvalues: ReactModule (copy), MessageListContextModule (copy), MessageModelModule (copy), EnumMessageTypesModule (copy), SystemMessageModule (copy), CustomMessageEntryContainerModule (copy), SystemMessageContainerModule (copy), GetFFlagEnableSocialCardsFunction (copy), CryoModule (copy), ChatMessageModule (copy), isValidMessageAndSenderType (copy)
 	local UseContextResult = ReactModule.useContext(MessageListContextModule)
 	assert(UseContextResult ~= nil, "MessageRow must be rendered inside a MessageListContext provider")
 	local Item = p1.item
 	local MessageType = Item.messageType
 	local SenderType = Item.senderType
 	
-	if if SenderType == MessageModelModule.SenderTypes.System then MessageType == EnumMessageTypesModule.System elseif SenderType == MessageModelModule.SenderTypes.User then MessageType == EnumMessageTypesModule.PlainText or MessageType == EnumMessageTypesModule.Link else MessageType == EnumMessageTypesModule.Custom then
-		local StringValue = if UseContextResult.isDebugEnabled then ReactModule.createElement("StringValue", { Value = tostring(Item.messageId) }) else nil
-		
-		return if Item.messageType == EnumMessageTypesModule.Custom then ReactModule.createElement(CustomMessageEntryContainerModule, {
+	if not isValidMessageAndSenderType(MessageType, SenderType) then
+		return ReactModule.createElement(SystemMessageModule, { Text = UseContextResult.invalidMessageTypeText })
+	end
+	local StringValue = if UseContextResult.isDebugEnabled then ReactModule.createElement("StringValue", { Value = tostring(Item.messageId) }) else nil
+	
+	if Item.messageType == EnumMessageTypesModule.Custom then
+		return ReactModule.createElement(CustomMessageEntryContainerModule, {
 			openViewProfile = UseContextResult.openViewProfile,
 			customEntryType = Item.customEntryType,
 			conversationId = UseContextResult.conversationId
-		}) elseif Item.messageType == EnumMessageTypesModule.System then ReactModule.createElement(SystemMessageContainerModule, {
+		})
+	elseif Item.messageType == EnumMessageTypesModule.System then
+		return ReactModule.createElement(SystemMessageContainerModule, {
 			cards = if GetFFlagEnableSocialCardsFunction() then Item.cards else nil,
 			text = Item.content,
 			parentWidth = UseContextResult.width,
@@ -41,7 +49,9 @@ return function(p1)
 			senderTargetId = if GetFFlagEnableSocialCardsFunction() then Item.senderTargetId else nil,
 			conversationId = UseContextResult.conversationId,
 			debugElement = StringValue
-		}) else ReactModule.createElement(ChatMessageModule, {
+		})
+	else
+		return ReactModule.createElement(ChatMessageModule, {
 			additionalProps = CryoModule.Dictionary.join(Item.additionalProps or {}, {
 				onDetailsOpened = if Item.additionalProps == nil then nil else UseContextResult.onDetailsOpened,
 				openGameDetailsPage = UseContextResult.openGameDetailsPage,
@@ -82,7 +92,5 @@ return function(p1)
 			repliesTo = Item.repliesTo,
 			visibility = Item.visibility
 		})
-	else
-		return ReactModule.createElement(SystemMessageModule, { Text = UseContextResult.invalidMessageTypeText })
 	end
 end

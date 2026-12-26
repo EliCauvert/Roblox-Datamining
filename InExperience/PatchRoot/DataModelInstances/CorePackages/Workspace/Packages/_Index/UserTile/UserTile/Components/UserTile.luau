@@ -1,4 +1,7 @@
-﻿local UserTile = script:FindFirstAncestor("UserTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local UserTile = script:FindFirstAncestor("UserTile")
 local Parent = UserTile.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)

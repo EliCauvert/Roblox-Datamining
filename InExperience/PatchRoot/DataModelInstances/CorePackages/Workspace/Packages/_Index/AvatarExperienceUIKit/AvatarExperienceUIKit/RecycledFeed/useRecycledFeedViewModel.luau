@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local ViewRecyclerModule = require(Parent.ViewRecycler)
 local _ = require(script.Parent.RecycledFeedTypes)
@@ -6,10 +9,10 @@ local RecycledFeedRowModule = require(script.Parent.RecycledFeedRow)
 local _ = require(script.Parent.RecycledFeedRowContext)
 local UseInitialScrollOffsetModule = require(script.Parent.useInitialScrollOffset)
 local UseRecycledFeedHandleModule = require(script.Parent.useRecycledFeedHandle)
-local config = {
+local Data = {
 	readiness = ViewRecyclerModule.RecyclableViewReadiness.ReadyOnCommit
 }
-local config1 = {
+local Methods = {
 	recordMeasurementAndShouldUpdateEstimates = function(_): boolean
 		return false
 	end
@@ -22,11 +25,11 @@ end
 local RecyclableViews = {}
 
 local function getItemType(p1)
-	-- upvalues: RecyclableViews (copy), ViewRecyclerModule (copy), RecycledFeedRowModule (copy), config (copy)
+	-- upvalues: RecyclableViews (copy), ViewRecyclerModule (copy), RecycledFeedRowModule (copy), Data (copy)
 	local RecyclableView = RecyclableViews[p1.kind]
 	
 	if RecyclableView == nil then
-		RecyclableView = ViewRecyclerModule.createRecyclableView(RecycledFeedRowModule, config)
+		RecyclableView = ViewRecyclerModule.createRecyclableView(RecycledFeedRowModule, Data)
 		RecyclableViews[p1.kind] = RecyclableView
 	end
 	return RecyclableView
@@ -38,20 +41,21 @@ local function buildRows(Items, Rows)
 	local ItemsByKey = {}
 	local DuplicateKeys = {}
 	local HasRows = Rows ~= nil
-	for _, item in Items do
-		if ItemsByKey[item.key] ~= nil then
-			table.insert(DuplicateKeys, item.key)
+	
+	for _, Item in Items do
+		if ItemsByKey[Item.key] ~= nil then
+			table.insert(DuplicateKeys, Item.key)
 			continue
 		end
-		local RowItemsByKeyEntry = if Rows then Rows.rowItemsByKey[item.key] else nil
-		local Frozen = if RowItemsByKeyEntry == nil or RowItemsByKeyEntry.kind ~= item.kind then table.freeze({ key = item.key, kind = item.kind }) else RowItemsByKeyEntry
+		local RowItemsByKeyEntry = if Rows then Rows.rowItemsByKey[Item.key] else nil
+		local Frozen = if RowItemsByKeyEntry == nil or RowItemsByKeyEntry.kind ~= Item.kind then table.freeze({ key = Item.key, kind = Item.kind }) else RowItemsByKeyEntry
 		table.insert(Buffer, Frozen)
 		
 		if HasRows and Rows.rowItems[#Buffer] ~= Frozen then
 			HasRows = false
 		end
-		RowItemsByKey[item.key] = Frozen
-		ItemsByKey[item.key] = item
+		RowItemsByKey[Item.key] = Frozen
+		ItemsByKey[Item.key] = Item
 	end
 	if HasRows and #Rows.rowItems ~= #Buffer then
 		HasRows = false
@@ -64,7 +68,7 @@ local function buildRows(Items, Rows)
 	}
 end
 
-local function _(Tbl, p1)
+local function reportMeasurements(Tbl, p1)
 	local Copy = table.clone(Tbl)
 	
 	function Copy.updateItemMeasurement(p2)
@@ -81,7 +85,7 @@ local function _(Tbl, p1)
 end
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), buildRows (copy), UseInitialScrollOffsetModule (copy), ViewRecyclerModule (copy), config1 (copy), getItemKey (copy), UseRecycledFeedHandleModule (copy), getItemType (copy)
+	-- upvalues: ReactModule (copy), buildRows (copy), UseInitialScrollOffsetModule (copy), ViewRecyclerModule (copy), Methods (copy), getItemKey (copy), UseRecycledFeedHandleModule (copy), getItemType (copy)
 	local UseRefResult = ReactModule.useRef(true)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy)
@@ -101,8 +105,8 @@ return function(Frame)
 	end, { UseMemoResult })
 	ReactModule.useEffect(function()
 		-- upvalues: UseMemoResult (copy)
-		for _, duplicateKey in UseMemoResult.duplicateKeys do
-			warn(`RecycledFeed: dropped an item with duplicate key "{duplicateKey}"`)
+		for _, DuplicateKey in UseMemoResult.duplicateKeys do
+			warn(`RecycledFeed: dropped an item with duplicate key "{DuplicateKey}"`)
 		end
 	end, { UseMemoResult.duplicateKeys })
 	local RowItems = UseMemoResult.rowItems
@@ -132,13 +136,13 @@ return function(Frame)
 	end, { Current })
 	local IsPropagateEstimates = Frame.propagateEstimates ~= false
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: Current (copy), ViewRecyclerModule (upval), IsPropagateEstimates (copy), config1 (upval), UseResult (copy)
+		-- upvalues: Current (copy), ViewRecyclerModule (upval), IsPropagateEstimates (copy), Methods (upval), UseResult (copy)
 		if Current == nil then
 			return nil
 		else
 			local MeasuredResult = ViewRecyclerModule.Layout.measured({
 				estimatedItemLength = Current,
-				estimationPolicy = if IsPropagateEstimates then nil else config1
+				estimationPolicy = if IsPropagateEstimates then nil else Methods
 			})
 			local Copy = table.clone(MeasuredResult)
 			
@@ -200,8 +204,6 @@ return function(Frame)
 					RequestImpressionsSignal:fire()
 				end
 			end)
-			
-			return
 		end
 	end, { RequestImpressionsSignal })
 	local OnVisibleRangeChangedFunction = UseInitialScrollOffsetModuleResult.onVisibleRangeChanged

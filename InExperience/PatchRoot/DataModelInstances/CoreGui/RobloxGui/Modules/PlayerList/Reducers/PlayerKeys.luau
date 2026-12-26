@@ -1,4 +1,7 @@
-﻿local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
 local Actions = script.Parent.Parent.Actions
 local AddPlayerModule = require(Actions.AddPlayer)
 local RemovePlayerModule = require(Actions.RemovePlayer)
@@ -28,8 +31,8 @@ return function(p1, p2, p3)
 	end
 	local Keys = {}
 	
-	for _, player in pairs(p3.players) do
-		Keys[player] = createKey(player, Name, p3.playerStats)
+	for _, Player in pairs(p3.players) do
+		Keys[Player] = createKey(Player, Name, p3.playerStats)
 	end
 	return { primaryStat = Name, keys = Keys }
 end

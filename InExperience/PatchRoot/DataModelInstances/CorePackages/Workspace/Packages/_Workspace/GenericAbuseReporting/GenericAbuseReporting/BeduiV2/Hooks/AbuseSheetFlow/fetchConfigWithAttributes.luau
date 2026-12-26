@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local HttpService = game:GetService("HttpService")
 local LocalizationService = game:GetService("LocalizationService")
@@ -14,6 +17,9 @@ return function(Callback, Input, Input1)
 	-- upvalues: ArgCheckModule (copy), LocalizationService (copy), HttpService (copy), Url (copy), Version (copy)
 	ArgCheckModule.assert(Input, "abuseVector is required")
 	ArgCheckModule.isType(Input, "string", "fetchConfigWithAttributes expects abuseVector as a string")
+	local RobloxLocaleId = LocalizationService.RobloxLocaleId
+	local AttributesName: string = if Input1 and next(Input1) ~= nil then `&attributes={HttpService:UrlEncode((HttpService:JSONEncode(Input1)))}` else ""
+	local v1 = HttpService:UrlEncode(Input)
 	
-	return Callback(`{Url.APIS_URL}abuse-reporting/v1/dynamic-config?abuseVector={HttpService:UrlEncode(Input)}&locale={HttpService:UrlEncode(LocalizationService.RobloxLocaleId)}&entryPoint=ua{if Input1 and next(Input1) ~= nil then `&attributes={HttpService:UrlEncode((HttpService:JSONEncode(Input1)))}` else ""}{Version}`, "GET")
+	return Callback(`{Url.APIS_URL}abuse-reporting/v1/dynamic-config?abuseVector={v1}&locale={HttpService:UrlEncode(RobloxLocaleId)}&entryPoint=ua{AttributesName}{Version}`, "GET")
 end

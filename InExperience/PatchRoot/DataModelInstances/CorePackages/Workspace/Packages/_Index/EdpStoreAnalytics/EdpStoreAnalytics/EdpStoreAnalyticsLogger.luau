@@ -1,4 +1,7 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local IXPService = game:GetService("IXPService")
 local EdpStoreAnalytics = script:FindFirstAncestor("EdpStoreAnalytics")
 local AppUserLayers = require(EdpStoreAnalytics.Parent.ExperimentLayers).AppUserLayers
@@ -53,8 +56,8 @@ return {
 			
 			return
 		end
-		for _, value in string.split(FStringEdpStorePreviewIXPLayersCommaSeparatedModule, ",") do
-			local Match: string? = string.match(value, "^%s*(.-)%s*$")
+		for _, Value in string.split(FStringEdpStorePreviewIXPLayersCommaSeparatedModule, ",") do
+			local Match: string? = string.match(Value, "^%s*(.-)%s*$")
 			
 			if Match ~= nil and Match ~= "" then
 				IXPService:LogUserLayerExposure(Match)

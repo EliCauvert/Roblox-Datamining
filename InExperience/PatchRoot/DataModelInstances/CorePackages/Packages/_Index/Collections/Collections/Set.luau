@@ -1,11 +1,15 @@
-﻿local DEV = _G.__DEV__
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local Dev = _G.__DEV__
 local Parent = script.Parent
+local Parent1 = Parent.Parent
 local InspectModule = require(Parent.inspect)
 local IsArrayModule = require(Parent.Array.isArray)
 local ForEachModule = require(Parent.Array.forEach)
 local FromStringModule = require(Parent.Array.from.fromString)
-local _ = require(Parent.Parent.ES7Types)
-local SetModule = {
+local _ = require(Parent1.ES7Types)
+local Module = {
 	__iter = function(p1)
 		return next, p1._array
 	end,
@@ -19,10 +23,10 @@ local SetModule = {
 		return Text .. InspectModule(p1._array)
 	end
 }
-SetModule.__index = SetModule
+Module.__index = Module
 
-function SetModule.new(Tbl)
-	-- upvalues: IsArrayModule (copy), DEV (copy), FromStringModule (copy), SetModule (copy)
+function Module.new(Tbl)
+	-- upvalues: IsArrayModule (copy), Dev (copy), FromStringModule (copy), Module (copy)
 	local _map = {}
 	local _array = nil
 	
@@ -39,7 +43,7 @@ function SetModule.new(Tbl)
 				
 				if Meta and rawget(Meta, "__iter") then
 					v1 = Tbl
-				elseif DEV then
+				elseif Dev then
 					error("cannot create array from an object-like table")
 				end
 			end
@@ -51,20 +55,20 @@ function SetModule.new(Tbl)
 		if v1 then
 			_array = table.create(#v1)
 			
-			for _, value in v1 do
-				if not _map[value] then
-					_map[value] = true
-					table.insert(_array, value)
+			for _, Value in v1 do
+				if not _map[Value] then
+					_map[Value] = true
+					table.insert(_array, Value)
 				end
 			end
 		else
 			_array = {}
 		end
 	end
-	return (setmetatable({ size = #_array, _map = _map, _array = _array }, SetModule))
+	return (setmetatable({ size = #_array, _map = _map, _array = _array }, Module))
 end
 
-function SetModule:add(p1)
+function Module:add(p1)
 	if not self._map[p1] then
 		self.size += 1
 		self._map[p1] = true
@@ -73,13 +77,13 @@ function SetModule:add(p1)
 	return self
 end
 
-function SetModule:clear()
+function Module:clear()
 	self.size = 0
 	table.clear(self._map)
 	table.clear(self._array)
 end
 
-function SetModule:delete(Value): boolean
+function Module:delete(Value): boolean
 	if not self._map[Value] then
 		return false
 	end
@@ -93,7 +97,7 @@ function SetModule:delete(Value): boolean
 	return true
 end
 
-function SetModule:forEach(Callback, p1)
+function Module:forEach(Callback, p1)
 	-- upvalues: ForEachModule (copy)
 	if typeof(Callback) ~= "function" then
 		error("callback is not a function")
@@ -102,24 +106,22 @@ function SetModule:forEach(Callback, p1)
 		-- upvalues: p1 (copy), Callback (copy), self (copy)
 		if p1 == nil then
 			Callback(p2, p2, self)
-			
-			return
 		else
 			Callback(p1, p2, p2, self)
 		end
 	end)
 end
 
-function SetModule:has(p1): boolean
+function Module:has(p1): boolean
 	return self._map[p1] ~= nil
 end
 
-function SetModule:ipairs()
-	-- upvalues: DEV (copy)
-	if DEV then
+function Module:ipairs()
+	-- upvalues: Dev (copy)
+	if Dev then
 		warn(debug.traceback("`for _,_ in mySet:ipairs() do` is deprecated and will be removed in a future release, please use `for _,_ in mySet do` instead\n", 2))
 	end
 	return ipairs(self._array)
 end
 
-return SetModule
+return Module

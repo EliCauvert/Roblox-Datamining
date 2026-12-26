@@ -1,21 +1,24 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
-local HttpService = game:GetService("HttpService")
-local AppStorageJsonCacheUtils = {}
-AppStorageJsonCacheUtils.__index = AppStorageJsonCacheUtils
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
 
-function AppStorageJsonCacheUtils.new(p1)
-	-- upvalues: AppStorageService (copy), HttpService (copy), AppStorageJsonCacheUtils (copy)
-	local config = {
+local AppStorageService = game:GetService("AppStorageService")
+local HttpService = game:GetService("HttpService")
+local Module = {}
+Module.__index = Module
+
+function Module.new(p1)
+	-- upvalues: AppStorageService (copy), HttpService (copy), Module (copy)
+	local Data = {
 		_appStorageService = p1 or AppStorageService,
 		_httpService = HttpService,
 		_jsonDecodeCache = {}
 	}
-	setmetatable(config, AppStorageJsonCacheUtils)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function AppStorageJsonCacheUtils:getCachedJsonForKey(p1, p2)
+function Module:getCachedJsonForKey(p1, p2)
 	local DecodeInternalResult = nil
 	if self._jsonDecodeCache[p1] == nil or p2 then
 		DecodeInternalResult = self:decodeInternal(p1)
@@ -26,7 +29,7 @@ function AppStorageJsonCacheUtils:getCachedJsonForKey(p1, p2)
 	return DecodeInternalResult.result
 end
 
-function AppStorageJsonCacheUtils.decodeInternal(p1, p2)
+function Module.decodeInternal(p1, p2)
 	local Success, Result = pcall(function()
 		-- upvalues: p1 (copy), p2 (copy)
 		return p1._appStorageService:GetItem(p2)
@@ -44,6 +47,6 @@ function AppStorageJsonCacheUtils.decodeInternal(p1, p2)
 	end
 end
 
-AppStorageJsonCacheUtils.default = AppStorageJsonCacheUtils.new(nil)
+Module.default = Module.new(nil)
 
-return AppStorageJsonCacheUtils
+return Module

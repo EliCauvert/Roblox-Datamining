@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("StreamNotifications").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("StreamNotifications").Parent
 local PromiseModule = require(Parent.Promise)
 local HttpService = game:GetService("HttpService")
 local NewResult = require(Parent.UrlBuilder).UrlBuilder.new({
@@ -8,13 +11,21 @@ local NewResult = require(Parent.UrlBuilder).UrlBuilder.new({
 
 return function(Callback, NotificationId)
 	-- upvalues: PromiseModule (copy), NewResult (copy), HttpService (copy)
-	return if NotificationId == nil or NotificationId == "" then PromiseModule.reject() else Callback(NewResult(), "POST", {
-		postBody = HttpService:JSONEncode({ notificationId = NotificationId })
-	}):andThen(function(Result)
-		-- upvalues: PromiseModule (upval)
-		return if Result.responseCode == 200 then PromiseModule.resolve() else PromiseModule.reject()
-	end, function(_)
-		-- upvalues: PromiseModule (upval)
+	if NotificationId == nil or NotificationId == "" then
 		return PromiseModule.reject()
-	end)
+	else
+		return Callback(NewResult(), "POST", {
+			postBody = HttpService:JSONEncode({ notificationId = NotificationId })
+		}):andThen(function(Result)
+			-- upvalues: PromiseModule (upval)
+			if Result.responseCode == 200 then
+				return PromiseModule.resolve()
+			else
+				return PromiseModule.reject()
+			end
+		end, function(_)
+			-- upvalues: PromiseModule (upval)
+			return PromiseModule.reject()
+		end)
+	end
 end

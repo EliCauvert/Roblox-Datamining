@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local FFlagEnablePlatformProfileContextualMenuOption = require(ProfilePlatform.Parent.SharedFlags).FFlagEnablePlatformProfileContextualMenuOption
 local GetPlatformFriendsServiceModule = require(ProfilePlatform.Utils.getPlatformFriendsService)
 local EnumsModule = require(ProfilePlatform.Common.Enums)

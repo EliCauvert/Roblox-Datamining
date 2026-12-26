@@ -1,4 +1,7 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -46,8 +49,33 @@ return ReactModule.memo(function(p1)
 			fontStyle = p1.metadataFontStyle
 		})
 	end
-	if UseSignalStateResult then
-		return if FFlagSduiActiveFriendsFooterTreatment and p1.activeFriendsFooterComponent then p1.activeFriendsFooterComponent else ReactModule.createElement(SduiGameTileActiveFriendsFooterModule, {
+	if not UseSignalStateResult then
+		if FFlagSduiGameTileUseFooterComponentAsDefault and p1.useFooterComponentAsDefault or (not p1.ratingText or p1.ratingText == "") then
+			return p1.footerComponent
+		end
+		local SduiContext = p1.sduiContext
+		local RatingText = p1.ratingText
+		local IconsStatusGamesRatingSmall = if p1.ratingText then Images["icons/status/games/rating_small"] else nil
+		local IconsStatusGamesPeoplePlayingSmall = nil
+		local RightText = nil
+		
+		if p1.playerCount ~= nil then
+			RightText = if p1.playerCount == -1 then "--" else AbbreviateCountFunction(p1.playerCount, SduiContext.dependencies.localization:GetLocale())
+			IconsStatusGamesPeoplePlayingSmall = Images["icons/status/games/people-playing_small"]
+		end
+		return ReactModule.createElement(SduiTileFooterModule, {
+			testId = "--sdui-game-tile-footer-rating",
+			sduiContext = p1.sduiContext,
+			leftText = RatingText,
+			leftIcon = IconsStatusGamesRatingSmall,
+			rightText = RightText,
+			rightIcon = IconsStatusGamesPeoplePlayingSmall,
+			fontStyle = p1.metadataFontStyle
+		})
+	elseif FFlagSduiActiveFriendsFooterTreatment and p1.activeFriendsFooterComponent then
+		return p1.activeFriendsFooterComponent
+	else
+		return ReactModule.createElement(SduiGameTileActiveFriendsFooterModule, {
 			testId = "--sdui-game-tile-footer-active-friends",
 			hideBorder = true,
 			placeId = p1.placeId,
@@ -56,26 +84,4 @@ return ReactModule.memo(function(p1)
 			analyticsContext = p1.analyticsContext
 		})
 	end
-	if FFlagSduiGameTileUseFooterComponentAsDefault and p1.useFooterComponentAsDefault or (not p1.ratingText or p1.ratingText == "") then
-		return p1.footerComponent
-	end
-	local SduiContext = p1.sduiContext
-	local RatingText = p1.ratingText
-	local IconsStatusGamesRatingSmall = if p1.ratingText then Images["icons/status/games/rating_small"] else nil
-	local IconsStatusGamesPeoplePlayingSmall = nil
-	local RightText = nil
-	
-	if p1.playerCount ~= nil then
-		RightText = if p1.playerCount == -1 then "--" else AbbreviateCountFunction(p1.playerCount, SduiContext.dependencies.localization:GetLocale())
-		IconsStatusGamesPeoplePlayingSmall = Images["icons/status/games/people-playing_small"]
-	end
-	return ReactModule.createElement(SduiTileFooterModule, {
-		testId = "--sdui-game-tile-footer-rating",
-		sduiContext = p1.sduiContext,
-		leftText = RatingText,
-		leftIcon = IconsStatusGamesRatingSmall,
-		rightText = RightText,
-		rightIcon = IconsStatusGamesPeoplePlayingSmall,
-		fontStyle = p1.metadataFontStyle
-	})
 end)

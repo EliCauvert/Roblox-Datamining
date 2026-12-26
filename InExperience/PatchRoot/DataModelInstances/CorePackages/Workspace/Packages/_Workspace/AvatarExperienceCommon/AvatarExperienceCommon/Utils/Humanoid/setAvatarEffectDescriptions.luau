@@ -1,17 +1,19 @@
-﻿local SPAWNEFFECTASSETTYPEIDSTRING = require(script:FindFirstAncestor("AvatarExperienceCommon").Constants).SPAWN_EFFECT_ASSET_TYPE_ID_STRING
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local SpawnEffectAssetTypeIdString = require(script:FindFirstAncestor("AvatarExperienceCommon").Constants).SPAWN_EFFECT_ASSET_TYPE_ID_STRING
 
 return function(Parent, p1)
-	-- upvalues: SPAWNEFFECTASSETTYPEIDSTRING (copy)
+	-- upvalues: SpawnEffectAssetTypeIdString (copy)
 	for _, AvatarEffectDescription in Parent:GetChildren() do
 		if AvatarEffectDescription:IsA("AvatarEffectDescription") then
 			AvatarEffectDescription:Destroy()
 		end
 	end
-	local v1 = p1[SPAWNEFFECTASSETTYPEIDSTRING] or {}
-	for i in v1 do
-		local AvatarEffectDescription1 = Instance.new("AvatarEffectDescription")
-		AvatarEffectDescription1.AssetId = tonumber(i)
-		AvatarEffectDescription1.EffectType = Enum.AvatarEffectType.Spawn
-		AvatarEffectDescription1.Parent = Parent
+	for i in p1[SpawnEffectAssetTypeIdString] or {} do
+		local AvatarEffectDescription = Instance.new("AvatarEffectDescription")
+		AvatarEffectDescription.AssetId = tonumber(i)
+		AvatarEffectDescription.EffectType = Enum.AvatarEffectType.Spawn
+		AvatarEffectDescription.Parent = Parent
 	end
 end

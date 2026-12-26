@@ -1,4 +1,7 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.6ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.parser.block.BlockParser)
 local _ = require(CommonMark.parser.block.BlockParserFactory)
 local BlockQuoteParserModule = require(CommonMark.internal.BlockQuoteParser)
@@ -46,42 +49,46 @@ local Frozen = table.freeze({
 	ListBlock = ListBlockParserModule.Factory.new(),
 	IndentedCodeBlock = IndentedCodeBlockParserModule.Factory.new()
 })
-local Module = {}
-Module.__index = Module
-
-function Module.new(_matchedBlockParser)
-	-- upvalues: Module (copy)
-	return (setmetatable({ _matchedBlockParser = _matchedBlockParser }, Module))
-end
-
-function Module:getMatchedBlockParser()
-	return self._matchedBlockParser
-end
-
-local function _(p1): boolean
-	-- upvalues: ParagraphParserModule (copy)
-	return getmetatable(p1) == ParagraphParserModule
-end
-
-function Module.getParagraphLines(p1)
-	-- upvalues: ParagraphParserModule (copy), SourceLinesModule (copy)
-	return if getmetatable(p1._matchedBlockParser) == ParagraphParserModule then p1._matchedBlockParser:getParagraphLines() else SourceLinesModule.empty()
-end
-
 local Module1 = {}
 Module1.__index = Module1
 
-function Module1.new(_blockParser, Index)
+function Module1.new(_matchedBlockParser)
 	-- upvalues: Module1 (copy)
-	return (setmetatable({ _blockParser = _blockParser, _sourceIndex = Index }, Module1))
+	return (setmetatable({ _matchedBlockParser = _matchedBlockParser }, Module1))
 end
 
-local DocumentParserModule = {}
-DocumentParserModule.__index = DocumentParserModule
+function Module1:getMatchedBlockParser()
+	return self._matchedBlockParser
+end
 
-function DocumentParserModule.new(_blockParserFactories, _inlineParserFactory, _inlineContentParserFactories, _delimiterProcessors, _linkProcessors, _linkMarkers, _includeSourceSpans, _maxOpenBlockParsers, _maxInlineNesting, _enabledInlineTypes, Enabled)
-	-- upvalues: DocumentBlockParserModule (copy), DefinitionsModule (copy), DocumentParserModule (copy), Module1 (copy)
-	local self = setmetatable({
+local function isParagraphParser(ActiveBlockParser): boolean --[[ Line: 106 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: ParagraphParserModule (copy)
+	return getmetatable(ActiveBlockParser) == ParagraphParserModule
+end
+
+function Module1:getParagraphLines()
+	-- upvalues: ParagraphParserModule (copy), SourceLinesModule (copy), isParagraphParser (copy)
+	if isParagraphParser(self._matchedBlockParser) then
+		return self._matchedBlockParser:getParagraphLines()
+	else
+		return SourceLinesModule.empty()
+	end
+end
+
+local Module2 = {}
+Module2.__index = Module2
+
+function Module2.new(_blockParser, Index)
+	-- upvalues: Module2 (copy)
+	return (setmetatable({ _blockParser = _blockParser, _sourceIndex = Index }, Module2))
+end
+
+local Module = {}
+Module.__index = Module
+
+function Module.new(_blockParserFactories, _inlineParserFactory, _inlineContentParserFactories, _delimiterProcessors, _linkProcessors, _linkMarkers, _includeSourceSpans, _maxOpenBlockParsers, _maxInlineNesting, _enabledInlineTypes, Enabled)
+	-- upvalues: DocumentBlockParserModule (copy), DefinitionsModule (copy), Module (copy), Module2 (copy)
+	local Meta = setmetatable({
 		_line = nil,
 		_lineIndex = -1,
 		_index = 0,
@@ -106,52 +113,52 @@ function DocumentParserModule.new(_blockParserFactories, _inlineParserFactory, _
 		_definitions = DefinitionsModule.new(),
 		_openBlockParsers = {},
 		_allBlockParsers = {}
-	}, DocumentParserModule)
-	self:activateBlockParser(Module1.new(self._documentBlockParser, 0))
+	}, Module)
+	Meta:activateBlockParser(Module2.new(Meta._documentBlockParser, 0))
 	
-	return self
+	return Meta
 end
 
-function DocumentParserModule.getDefaultBlockParserTypes()
+function Module.getDefaultBlockParserTypes()
 	-- upvalues: List (copy)
 	return List
 end
 
-function DocumentParserModule.calculateBlockParserFactories(Tbl, List)
+function Module.calculateBlockParserFactories(Tbl, List)
 	-- upvalues: Frozen (copy)
 	local Copy = table.clone(Tbl)
 	
-	for _, value in ipairs(List) do
-		table.insert(Copy, Frozen[value])
+	for _, Value in ipairs(List) do
+		table.insert(Copy, Frozen[Value])
 	end
 	return Copy
 end
 
-function DocumentParserModule.checkEnabledBlockTypes(List1)
+function Module.checkEnabledBlockTypes(List1)
 	-- upvalues: Frozen (copy), List (copy)
-	for _, value in ipairs(List1) do
-		if Frozen[value] == nil then
-			error(`Can't enable block type {value}, possible options are: [{table.concat(List, ", ")}]`)
+	for _, Value in ipairs(List1) do
+		if Frozen[Value] == nil then
+			error(`Can't enable block type {Value}, possible options are: [{table.concat(List, ", ")}]`)
 		end
 	end
 end
 
-function DocumentParserModule:parse(p1)
+function Module:parse(p1)
 	-- upvalues: CharactersModule (copy), SubFunction (copy), ByteFunction (copy)
-	local v1 = 0
-	local LineBreak = CharactersModule.findLineBreak(p1, v1)
+	local A = 0
+	local LineBreak = CharactersModule.findLineBreak(p1, A)
 	while LineBreak ~= -1 do
-		self:parseLine(SubFunction(p1, v1 + 1, LineBreak), v1)
-		v1 = if LineBreak + 1 < #p1 and ByteFunction(p1, LineBreak + 1) == 13 and ByteFunction(p1, LineBreak + 1 + 1) == 10 then LineBreak + 2 else LineBreak + 1
-		LineBreak = CharactersModule.findLineBreak(p1, v1)
+		self:parseLine(SubFunction(p1, A + 1, LineBreak), A)
+		A = if LineBreak + 1 < #p1 and ByteFunction(p1, LineBreak + 1) == 13 and ByteFunction(p1, LineBreak + 1 + 1) == 10 then LineBreak + 2 else LineBreak + 1
+		LineBreak = CharactersModule.findLineBreak(p1, A)
 	end
-	if p1 ~= "" and (v1 == 0 or v1 < #p1) then
-		self:parseLine(SubFunction(p1, v1 + 1), v1)
+	if p1 ~= "" and (A == 0 or A < #p1) then
+		self:parseLine(SubFunction(p1, A + 1), A)
 	end
 	return self:finalizeAndProcess()
 end
 
-function DocumentParserModule:parseReader(p2)
+function Module:parseReader(p2)
 	-- upvalues: LineReaderModule (copy)
 	local NewLineReader = LineReaderModule.new(p2)
 	local Total = 0
@@ -169,38 +176,38 @@ function DocumentParserModule:parseReader(p2)
 	return self:finalizeAndProcess()
 end
 
-function DocumentParserModule:getLine()
+function Module:getLine()
 	return self._line
 end
 
-function DocumentParserModule:getIndex()
+function Module:getIndex()
 	return self._index
 end
 
-function DocumentParserModule:getNextNonSpaceIndex()
+function Module:getNextNonSpaceIndex()
 	return self._nextNonSpace
 end
 
-function DocumentParserModule:getColumn()
+function Module:getColumn()
 	return self._column
 end
 
-function DocumentParserModule:getIndent()
+function Module:getIndent()
 	return self._indent
 end
 
-function DocumentParserModule:isBlank()
+function Module:isBlank()
 	return self._blank
 end
 
-function DocumentParserModule:getActiveBlockParser()
+function Module:getActiveBlockParser()
 	local OpenBlockParsers = self._openBlockParsers
 	
 	return OpenBlockParsers[#OpenBlockParsers - 1 + 1]._blockParser
 end
 
-function DocumentParserModule:parseLine(Line, Total)
-	-- upvalues: ParsingModule (copy), CharactersModule (copy), ParagraphParserModule (copy), IntegerModule (copy), Module1 (copy)
+function Module:parseLine(Line, Total)
+	-- upvalues: ParsingModule (copy), CharactersModule (copy), ParagraphParserModule (copy), IntegerModule (copy), Module2 (copy), isParagraphParser (copy)
 	self:setLine(Line, Total)
 	local OpenBlockParsers = self._openBlockParsers
 	local Count = 1
@@ -229,7 +236,7 @@ function DocumentParserModule:parseLine(Line, Total)
 		end
 		Count += 1
 	end
-	local v2 = #OpenBlockParsers - Count
+	local A = #OpenBlockParsers - Count
 	local BlockParser = OpenBlockParsers[Count - 1 + 1]._blockParser
 	local Flag = false
 	local Index = self._index
@@ -251,9 +258,9 @@ function DocumentParserModule:parseLine(Line, Total)
 		Flag = true
 		local Index1 = self:getIndex()
 		
-		if v2 > 0 then
-			self:closeBlockParsers(v2)
-			v2 = 0
+		if A > 0 then
+			self:closeBlockParsers(A)
+			A = 0
 		end
 		if BlockStart:getNewIndex() == -1 then
 			if BlockStart:getNewColumn() ~= -1 then
@@ -267,20 +274,20 @@ function DocumentParserModule:parseLine(Line, Total)
 		if BlockStart:getReplaceParagraphLines() >= 1 or BlockStart:isReplaceActiveBlockParser() then
 			local ActiveBlockParser = self:getActiveBlockParser()
 			
-			if getmetatable(ActiveBlockParser) == ParagraphParserModule then
+			if isParagraphParser(ActiveBlockParser) then
 				PrepareActiveBlockParserForReplacementResult = self:replaceParagraphLines(if BlockStart:isReplaceActiveBlockParser() then IntegerModule.MAX_VALUE else BlockStart:getReplaceParagraphLines(), ActiveBlockParser)
 			elseif BlockStart:isReplaceActiveBlockParser() then
 				PrepareActiveBlockParserForReplacementResult = self:prepareActiveBlockParserForReplacement(ActiveBlockParser)
 			end
 		end
-		for _, blockParser in ipairs(BlockStart:getBlockParsers()) do
-			self:addChild(Module1.new(blockParser, Index1))
+		for _, BlockParser1 in ipairs(BlockStart:getBlockParsers()) do
+			self:addChild(Module2.new(BlockParser1, Index1))
 			
 			if PrepareActiveBlockParserForReplacementResult ~= nil then
-				blockParser:getBlock():setSourceSpans(PrepareActiveBlockParserForReplacementResult)
+				BlockParser1:getBlock():setSourceSpans(PrepareActiveBlockParserForReplacementResult)
 			end
-			BlockParser = blockParser
-			IsParagraph = blockParser:isContainer()
+			BlockParser = BlockParser1
+			IsParagraph = BlockParser1:isContainer()
 		end
 	end
 	if not Flag and not self:isBlank() and self:getActiveBlockParser():canHaveLazyContinuationLines() then
@@ -289,8 +296,8 @@ function DocumentParserModule:parseLine(Line, Total)
 		
 		return
 	end
-	if v2 > 0 then
-		self:closeBlockParsers(v2)
+	if A > 0 then
+		self:closeBlockParsers(A)
 	end
 	if not BlockParser:isContainer() then
 		self:addLine()
@@ -299,30 +306,29 @@ function DocumentParserModule:parseLine(Line, Total)
 	end
 	if self:isBlank() then
 		self:addSourceSpans()
-		
-		return
 	else
-		self:addChild(Module1.new(ParagraphParserModule.new(self._linkReferenceDefinitions), Index))
+		self:addChild(Module2.new(ParagraphParserModule.new(self._linkReferenceDefinitions), Index))
 		self:addLine()
 	end
 end
 
-local _ = function(p3)
+local function prepareLine(p3) --[[ Line: 502 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FindFunction (copy), GsubFunction (copy)
-	return if FindFunction(p3, "\0", 1, true) == nil then p3 else GsubFunction(p3, "%z", "�")
+	return if FindFunction(p3, "\0", 1, true) == nil then p3 else GsubFunction(p3, "%z", "\239\191\189")
 end
 
-function DocumentParserModule:setLine(p3, p4)
-	-- upvalues: FindFunction (copy), GsubFunction (copy), IncludeSourceSpansModule (copy), SourceSpanModule (copy), SourceLineModule (copy)
+function Module:setLine(p3, p4)
+	-- upvalues: FindFunction (copy), GsubFunction (copy), IncludeSourceSpansModule (copy), SourceSpanModule (copy), SourceLineModule (copy), prepareLine (copy)
 	self._lineIndex += 1
 	self._index = 0
 	self._column = 0
 	self._columnIsInTab = false
-	local Z = if FindFunction(p3, "\0", 1, true) == nil then p3 else GsubFunction(p3, "%z", "�")
-	self._line = SourceLineModule.of(Z, if self._includeSourceSpans == IncludeSourceSpansModule.NONE then nil else SourceSpanModule.of(self._lineIndex, 0, p4, #Z))
+	local PrepareLineResult = prepareLine(p3)
+	local OfResult = if self._includeSourceSpans == IncludeSourceSpansModule.NONE then nil else SourceSpanModule.of(self._lineIndex, 0, p4, #PrepareLineResult)
+	self._line = SourceLineModule.of(PrepareLineResult, OfResult)
 end
 
-function DocumentParserModule:findNextNonSpace()
+function Module:findNextNonSpace()
 	-- upvalues: ByteFunction (copy)
 	local Index = self._index
 	local Column = self._column
@@ -338,7 +344,11 @@ function DocumentParserModule:findNextNonSpace()
 		else
 			if ByteResult ~= 9 then
 				self._blank = false
-				break
+				self._nextNonSpace = Index
+				self._nextNonSpaceColumn = Column
+				self._indent = self._nextNonSpaceColumn - self._column
+				
+				return
 			end
 			Index += 1
 			Column += 4 - Column % 4
@@ -349,7 +359,7 @@ function DocumentParserModule:findNextNonSpace()
 	self._indent = self._nextNonSpaceColumn - self._column
 end
 
-function DocumentParserModule:setNewIndex(NewIndex)
+function Module:setNewIndex(NewIndex)
 	if self._nextNonSpace <= NewIndex then
 		self._index = self._nextNonSpace
 		self._column = self._nextNonSpaceColumn
@@ -361,7 +371,7 @@ function DocumentParserModule:setNewIndex(NewIndex)
 	self._columnIsInTab = false
 end
 
-function DocumentParserModule:setNewColumn(NewColumn)
+function Module:setNewColumn(NewColumn)
 	if self._nextNonSpaceColumn <= NewColumn then
 		self._index = self._nextNonSpace
 		self._column = self._nextNonSpaceColumn
@@ -374,32 +384,35 @@ function DocumentParserModule:setNewColumn(NewColumn)
 		self._index -= 1
 		self._column = NewColumn
 		self._columnIsInTab = true
-		
-		return
 	else
 		self._columnIsInTab = false
 	end
 end
 
-function DocumentParserModule:advance()
+function Module:advance()
 	-- upvalues: ByteFunction (copy), ParsingModule (copy)
 	local ByteResult = ByteFunction(self._line:getContent(), self._index + 1)
 	self._index += 1
 	
 	if ByteResult == 9 then
 		self._column += ParsingModule.columnsToNextTabStop(self._column)
-		
-		return
 	else
 		self._column += 1
 	end
 end
 
-function DocumentParserModule:addLine()
+function Module:addLine()
 	-- upvalues: SubFunction (copy), ParsingModule (copy), RepFunction (copy), IncludeSourceSpansModule (copy), SourceLineModule (copy)
 	local Line = self._line
 	local Index: number = self._index
-	local Text = if self._columnIsInTab then RepFunction(" ", (ParsingModule.columnsToNextTabStop(self._column))) .. SubFunction(Line:getContent(), Index + 1 + 1, #Line:getContent()) elseif Index == 0 then Line:getContent() else SubFunction(Line:getContent(), Index + 1, #Line:getContent())
+	local Text = nil
+	
+	if self._columnIsInTab then
+		local SubResult = SubFunction(Line:getContent(), Index + 1 + 1, #Line:getContent())
+		Text = RepFunction(" ", (ParsingModule.columnsToNextTabStop(self._column))) .. SubResult
+	else
+		Text = if Index == 0 then Line:getContent() else SubFunction(Line:getContent(), Index + 1, #Line:getContent())
+	end
 	local SubSpanResult = nil
 	
 	if self._includeSourceSpans == IncludeSourceSpansModule.BLOCKS_AND_INLINES then
@@ -413,7 +426,7 @@ function DocumentParserModule:addLine()
 	self:addSourceSpans()
 end
 
-function DocumentParserModule:addSourceSpans()
+function Module:addSourceSpans()
 	-- upvalues: IncludeSourceSpansModule (copy)
 	if self._includeSourceSpans ~= IncludeSourceSpansModule.NONE then
 		local OpenBlockParsers = self._openBlockParsers
@@ -430,16 +443,16 @@ function DocumentParserModule:addSourceSpans()
 	end
 end
 
-function DocumentParserModule:findBlockStart(BlockParser)
-	-- upvalues: Module (copy)
+function Module:findBlockStart(BlockParser)
+	-- upvalues: Module1 (copy)
 	if self._maxOpenBlockParsers < #self._openBlockParsers then
 		return nil
 	end
-	local NewModule = Module.new(BlockParser)
+	local NewModule = Module1.new(BlockParser)
 	local TryStartResult = nil
 	
-	for _, blockParserFactory in ipairs(self._blockParserFactories) do
-		TryStartResult = blockParserFactory:tryStart(self, NewModule)
+	for _, BlockParserFactory in ipairs(self._blockParserFactories) do
+		TryStartResult = BlockParserFactory:tryStart(self, NewModule)
 		
 		if TryStartResult ~= nil then
 			return TryStartResult
@@ -448,16 +461,16 @@ function DocumentParserModule:findBlockStart(BlockParser)
 	return nil
 end
 
-function DocumentParserModule:processInlines()
+function Module:processInlines()
 	-- upvalues: InlineParserContextImplModule (copy)
 	local CreateResult = self._inlineParserFactory:create((InlineParserContextImplModule.new(self._inlineContentParserFactories, self._delimiterProcessors, self._linkProcessors, self._linkMarkers, self._maxInlineNesting, self._definitions, self._enabledInlineTypes)))
 	
-	for _, allBlockParser in ipairs(self._allBlockParsers) do
-		allBlockParser:parseInlines(CreateResult)
+	for _, AllBlockParser in ipairs(self._allBlockParsers) do
+		AllBlockParser:parseInlines(CreateResult)
 	end
 end
 
-function DocumentParserModule:addChild(NewResult)
+function Module:addChild(NewResult)
 	while not self:getActiveBlockParser():canContain(NewResult._blockParser:getBlock()) do
 		self:closeBlockParsers(1)
 	end
@@ -465,22 +478,22 @@ function DocumentParserModule:addChild(NewResult)
 	self:activateBlockParser(NewResult)
 end
 
-function DocumentParserModule:activateBlockParser(NewResult)
+function Module:activateBlockParser(NewResult)
 	table.insert(self._openBlockParsers, NewResult)
 end
 
-function DocumentParserModule:deactivateBlockParser()
+function Module:deactivateBlockParser()
 	return (table.remove(self._openBlockParsers))
 end
 
-function DocumentParserModule:replaceParagraphLines(MAXVALUE, ActiveBlockParser)
-	local RemoveLinesResult = ActiveBlockParser:removeLines(MAXVALUE)
+function Module:replaceParagraphLines(MaxValue, ActiveBlockParser)
+	local RemoveLinesResult = ActiveBlockParser:removeLines(MaxValue)
 	self:closeBlockParsers(1)
 	
 	return RemoveLinesResult
 end
 
-function DocumentParserModule:prepareActiveBlockParserForReplacement(ActiveBlockParser)
+function Module:prepareActiveBlockParserForReplacement(ActiveBlockParser)
 	self:deactivateBlockParser()
 	ActiveBlockParser:closeBlock()
 	ActiveBlockParser:getBlock():unlink()
@@ -488,14 +501,14 @@ function DocumentParserModule:prepareActiveBlockParserForReplacement(ActiveBlock
 	return ActiveBlockParser:getBlock():getSourceSpans()
 end
 
-function DocumentParserModule:finalizeAndProcess()
+function Module:finalizeAndProcess()
 	self:closeBlockParsers(#self._openBlockParsers)
 	self:processInlines()
 	
 	return self._documentBlockParser:getBlock()
 end
 
-function DocumentParserModule:closeBlockParsers(CountOpenBlockParsers: number)
+function Module:closeBlockParsers(CountOpenBlockParsers: number)
 	for _ = 0, CountOpenBlockParsers - 1 do
 		local BlockParser = self:deactivateBlockParser()._blockParser
 		self:finalize(BlockParser)
@@ -503,15 +516,15 @@ function DocumentParserModule:closeBlockParsers(CountOpenBlockParsers: number)
 	end
 end
 
-function DocumentParserModule:finalize(BlockParser)
+function Module:finalize(BlockParser)
 	self:addDefinitionsFrom(BlockParser)
 	BlockParser:closeBlock()
 end
 
-function DocumentParserModule:addDefinitionsFrom(p3)
-	for _, definition in ipairs(p3:getDefinitions()) do
-		self._definitions:addDefinitions(definition)
+function Module:addDefinitionsFrom(p3)
+	for _, Definition in ipairs(p3:getDefinitions()) do
+		self._definitions:addDefinitions(Definition)
 	end
 end
 
-return DocumentParserModule
+return Module

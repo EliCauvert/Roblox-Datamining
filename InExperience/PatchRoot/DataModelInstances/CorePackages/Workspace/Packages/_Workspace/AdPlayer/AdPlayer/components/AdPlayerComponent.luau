@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local RunService = game:GetService("RunService")
 local AdPlayer = script:FindFirstAncestor("AdPlayer")
 local Parent = AdPlayer.Parent
 local ReactModule = require(Parent.React)
@@ -23,16 +26,15 @@ return function(p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	
-	local function dismissParentModals()
+	local function dismissParentModals() --[[ Line: 43 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: UseStateResult2_1 (copy), UseStateResult2_2 (copy)
 		UseStateResult2_1(false)
 		UseStateResult2_2(false)
 	end
 	
-	local function _()
-		-- upvalues: UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseRefResult (copy)
-		UseStateResult2_1(false)
-		UseStateResult2_2(false)
+	local function dismissModals() --[[ Line: 48 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseRefResult (copy), dismissParentModals (copy)
+		dismissParentModals()
 		local Value = UseRefResult:getValue()
 		
 		if Value then
@@ -65,6 +67,7 @@ return function(p1)
 	end, {})
 	local UseStateResult1_1 = UseStateResult1 or UseStateResult3
 	local NoUseStateResult1_1: boolean = UseStateResult4 == Frozen.Playing and not UseStateResult1_1
+	local Element = if RunService:IsStudio() then ReactModule.createElement(require(Components.TestAdDisclaimerComponent), { isEligible = p1.isEligible }) else nil
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full",
@@ -86,7 +89,7 @@ return function(p1)
 				AspectRatio = 1.7777777777777777,
 				AspectType = Enum.AspectType.FitWithinMaxSize
 			}),
-			testAdDisclaimer = if RunService:IsStudio() then ReactModule.createElement(require(Components.TestAdDisclaimerComponent), { isEligible = p1.isEligible }) else nil,
+			testAdDisclaimer = Element,
 			confirmExitModal = ReactModule.createElement(ExitConfirmationModalComponentModule, {
 				Enabled = UseStateResult1,
 				onCancel = function()
@@ -126,14 +129,8 @@ return function(p1)
 					UseStateResult2_2(true)
 				end,
 				showExitConfirmationModal = function()
-					-- upvalues: UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseRefResult (copy)
-					UseStateResult2_1(false)
-					UseStateResult2_2(false)
-					local Value = UseRefResult:getValue()
-					
-					if Value then
-						Value.dismissModals()
-					end
+					-- upvalues: UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseRefResult (copy), dismissParentModals (copy), dismissModals (copy)
+					dismissModals()
 					UseStateResult2_1(true)
 				end
 			})

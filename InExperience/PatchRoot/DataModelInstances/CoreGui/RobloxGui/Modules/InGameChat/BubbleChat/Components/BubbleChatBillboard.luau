@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -33,7 +36,7 @@ local EasierUnmutingDisplayDistance = game:DefineFastInt("EasierUnmutingDisplayD
 local EasierUnmutingIXPLayerName = game:DefineFastString("EasierUnmutingIXPLayerName", "Voice.UserAgency")
 local EasierUnmutingIXPLayerValue = game:DefineFastString("EasierUnmutingIXPLayerValue", "VoiceUserAgencyEnabled")
 local BubbleChatBillboard = RoactModule.PureComponent:extend("BubbleChatBillboard")
-local config = { dampingRatio = 1, frequency = 4 }
+local Config = { dampingRatio = 1, frequency = 4 }
 BubbleChatBillboard.validateProps = TModule.strictInterface({
 	userId = TModule.string,
 	onFadeOut = TModule.optional(TModule.callback),
@@ -76,7 +79,9 @@ function BubbleChatBillboard.init(p1)
 		haveLoggedUserExposure = not EasierUnmuting3 and nil
 	})
 	p1.isMounted = false
-	p1.offset, p1.updateOffset = RoactModule.createBinding((Vector3.new()))
+	local Binding, Binding2 = RoactModule.createBinding((Vector3.new()))
+	p1.offset = Binding
+	p1.updateOffset = Binding2
 	p1.offsetMotor = OtterModule.createSingleMotor(0)
 	p1.offsetMotor:onStep(function(Y)
 		-- upvalues: p1 (copy)
@@ -113,8 +118,6 @@ function BubbleChatBillboard.init(p1)
 			end
 			if GetFFlagMicConnectingToastModule() and p1.props.voiceState == ConstantsModule.VOICE_STATE.CONNECTING then
 				Default:ShowVoiceChatLoadingMessage()
-				
-				return
 			else
 				Default:ToggleMic("LegacyBubbleChat")
 			end
@@ -215,7 +218,7 @@ function BubbleChatBillboard.checkCounterForTimeoutWithEasierUnmuting(p1, p2)
 end
 
 function BubbleChatBillboard.didMount(p1)
-	-- upvalues: OtterModule (copy), Players (copy), RunService (copy), EasierUnmuting3 (copy), EasierUnmutingDisplayDistance (copy), ConstantsModule (copy), config (copy)
+	-- upvalues: OtterModule (copy), Players (copy), RunService (copy), EasierUnmuting3 (copy), EasierUnmutingDisplayDistance (copy), ConstantsModule (copy), Config (copy)
 	p1.isMounted = true
 	local Adornee = p1.props.lastMessage and p1.props.lastMessage.adornee
 	p1:setState({ adornee = Adornee })
@@ -242,7 +245,7 @@ function BubbleChatBillboard.didMount(p1)
 		end)
 	end
 	p1.heartbeatConn = RunService.Heartbeat:Connect(function()
-		-- upvalues: p1 (copy), EasierUnmuting3 (upval), EasierUnmutingDisplayDistance (upval), ConstantsModule (upval), OtterModule (upval), config (upval)
+		-- upvalues: p1 (copy), EasierUnmuting3 (upval), EasierUnmutingDisplayDistance (upval), ConstantsModule (upval), OtterModule (upval), Config (upval)
 		local AdorneeInstance = p1:getAdorneeInstance(p1.state.adornee)
 		
 		if workspace.CurrentCamera and AdorneeInstance then
@@ -271,7 +274,7 @@ function BubbleChatBillboard.didMount(p1)
 		
 		if ConstantsModule.BILLBOARD_OFFSET_EPSILON < math.abs(VerticalOffset - p1.offsetGoal) then
 			p1.offsetGoal = VerticalOffset
-			p1.offsetMotor:setGoal(OtterModule.spring(VerticalOffset, config))
+			p1.offsetMotor:setGoal(OtterModule.spring(VerticalOffset, Config))
 		end
 	end)
 	
@@ -330,9 +333,9 @@ local function waitForFirst(...)
 end
 
 local function findFirstChildByNameAndClass(Object, Name, ClassName)
-	for _, child in ipairs(Object:GetChildren()) do
-		if child.Name == Name and child:IsA(ClassName) then
-			return child
+	for _, Child in ipairs(Object:GetChildren()) do
+		if Child.Name == Name and Child:IsA(ClassName) then
+			return Child
 		end
 	end
 end
@@ -437,14 +440,11 @@ function BubbleChatBillboard.render(p2)
 		
 		return
 	end
-	local t = {}
-	local NoVoiceTimedOut: boolean = p2.props.voiceEnabled and not p2.state.voiceTimedOut
+	local T = {}
+	local NoVoiceTimedOut: boolean = (not VRService.VREnabled and not EnabledFunction() or not IsUserIdMatch) and (p2.props.voiceEnabled and not p2.state.voiceTimedOut)
 	
-	if (VRService.VREnabled or EnabledFunction()) and IsUserIdMatch then
-		NoVoiceTimedOut = false
-	end
 	if NoVoiceTimedOut and (not p2.props.bubbleChatEnabled or not p2.props.messageIds or #p2.props.messageIds == 0) then
-		t.VoiceBubble = RoactModule.createElement(VoiceBubbleModule, {
+		T.VoiceBubble = RoactModule.createElement(VoiceBubbleModule, {
 			chatSettings = SavedChatSettings,
 			renderInsert = p2.renderInsert,
 			insertSize = p2.insertSize,
@@ -453,7 +453,7 @@ function BubbleChatBillboard.render(p2)
 	end
 	if p2.state.hasMessage then
 		if p2.state.isInsideMaximizeDistance then
-			t.BubbleChatList = RoactModule.createElement(BubbleChatListModule, {
+			T.BubbleChatList = RoactModule.createElement(BubbleChatListModule, {
 				userId = p2.props.userId,
 				isVisible = p2.state.isInsideMaximizeDistance,
 				onLastBubbleFadeOut = p2.onLastBubbleFadeOut,
@@ -463,7 +463,7 @@ function BubbleChatBillboard.render(p2)
 				showCarat = p2:shouldRenderCarat()
 			})
 		else
-			t.DistantBubble = RoactModule.createElement(ChatBubbleDistantModule, {
+			T.DistantBubble = RoactModule.createElement(ChatBubbleDistantModule, {
 				fadingOut = not p2.props.messageIds or #p2.props.messageIds == 0,
 				onFadeOut = p2.onLastBubbleFadeOut,
 				chatSettings = SavedChatSettings,
@@ -478,9 +478,9 @@ function BubbleChatBillboard.render(p2)
 		Active = NoVoiceTimedOut,
 		Size = UDim2.fromOffset(500, 200),
 		SizeOffset = Vector2.new(0, 0.5),
-		StudsOffset = (IsUserIdMatch and SavedChatSettings.LocalPlayerStudsOffset or vector.create(0, 1, 0.10000000149011612)) + Vector3.new(0, SavedChatSettings.VerticalStudsOffset, 0),
+		StudsOffset = (IsUserIdMatch and SavedChatSettings.LocalPlayerStudsOffset or Vector3.new(0, 1, 0.10000000149011612)) + Vector3.new(0, SavedChatSettings.VerticalStudsOffset, 0),
 		StudsOffsetWorldSpace = p2.offset
-	}, t)
+	}, T)
 end
 
 function BubbleChatBillboard.didUpdate(p2, _, p3)
@@ -506,7 +506,7 @@ end
 
 function BubbleChatBillboard.getDerivedStateFromProps(p2, DerivedStateFromProps)
 	local Text = "..." .. string.sub(tostring(p2.userId), -4)
-	local v2: boolean = not DerivedStateFromProps.hasMessage and (p2.messageIds and #p2.messageIds > 0)
+	local Enabled: boolean = not DerivedStateFromProps.hasMessage and (p2.messageIds and #p2.messageIds > 0)
 	local VoiceState = nil
 	local VoiceStateCounter: number? = nil
 	local VoiceTimedOut: boolean? = nil
@@ -517,7 +517,7 @@ function BubbleChatBillboard.getDerivedStateFromProps(p2, DerivedStateFromProps)
 		VoiceState = p2.voiceState
 	end
 	return {
-		hasMessage = v2 or nil,
+		hasMessage = Enabled or nil,
 		savedChatSettings = p2.lastMessage and p2.chatSettings,
 		shortId = Text,
 		voiceStateCounter = VoiceStateCounter,

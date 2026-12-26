@@ -1,4 +1,7 @@
-﻿local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
 local ExpChatPresetChatAutocompleteExperimentLayer = game:DefineFastString("ExpChatPresetChatAutocompleteExperimentLayer", "UniverseChat.PresetChatAutocomplete")
 local ExpChatPresetChatAutocompleteVariable = game:DefineFastString("ExpChatPresetChatAutocompleteVariable", "AutocompleteEnabled")
 local ExpChatPresetChatAutocompleteSearchModeVariable = game:DefineFastString("ExpChatPresetChatAutocompleteSearchModeVariable", "AutocompleteSearchMode")
@@ -8,7 +11,7 @@ local ExpChatPresetAutocompleteSearchModeOverride = game:DefineFastInt("ExpChatP
 local ExpChatPresetAutocompleteMinQueryLengthOverride = game:DefineFastInt("ExpChatPresetAutocompleteMinQueryLengthOverride", 0)
 local Flag = false
 
-local function _()
+local function getAutocompleteAssignment() --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: ExperimentCacheManager (copy), ExpChatPresetChatAutocompleteExperimentLayer (copy), ExpChatPresetChatAutocompleteVariable (copy)
 	local LayerVariables = ExperimentCacheManager.default:getLayerVariables(ExpChatPresetChatAutocompleteExperimentLayer)
 	
@@ -17,16 +20,15 @@ end
 
 return {
 	isEnabled = function(): boolean
-		-- upvalues: ExpChatPresetAutocompleteRegularIxpOverride (copy), ExperimentCacheManager (copy), ExpChatPresetChatAutocompleteExperimentLayer (copy), ExpChatPresetChatAutocompleteVariable (copy)
+		-- upvalues: ExpChatPresetAutocompleteRegularIxpOverride (copy), ExperimentCacheManager (copy), ExpChatPresetChatAutocompleteExperimentLayer (copy), ExpChatPresetChatAutocompleteVariable (copy), getAutocompleteAssignment (copy)
 		if ExpChatPresetAutocompleteRegularIxpOverride == 1 then
 			return true
 		elseif ExpChatPresetAutocompleteRegularIxpOverride == 2 then
 			return false
 		else
-			local LayerVariables = ExperimentCacheManager.default:getLayerVariables(ExpChatPresetChatAutocompleteExperimentLayer)
-			local LayerVariable = if LayerVariables and LayerVariables[ExpChatPresetChatAutocompleteVariable] ~= nil then LayerVariables[ExpChatPresetChatAutocompleteVariable] else nil
+			local AutocompleteAssignment = getAutocompleteAssignment()
 			
-			return LayerVariable == true or LayerVariable == 1
+			return AutocompleteAssignment == true or AutocompleteAssignment == 1
 		end
 	end,
 	getSearchVariant = function()
@@ -44,18 +46,14 @@ return {
 		}
 	end,
 	logExposure = function()
-		-- upvalues: Flag (ref), ExperimentCacheManager (copy), ExpChatPresetChatAutocompleteExperimentLayer (copy), ExpChatPresetChatAutocompleteVariable (copy)
+		-- upvalues: Flag (ref), ExperimentCacheManager (copy), ExpChatPresetChatAutocompleteExperimentLayer (copy), ExpChatPresetChatAutocompleteVariable (copy), getAutocompleteAssignment (copy)
 		if not Flag then
-			local LayerVariables = ExperimentCacheManager.default:getLayerVariables(ExpChatPresetChatAutocompleteExperimentLayer)
-			
-			if (if LayerVariables and LayerVariables[ExpChatPresetChatAutocompleteVariable] ~= nil then LayerVariables[ExpChatPresetChatAutocompleteVariable] else nil) ~= nil then
+			if getAutocompleteAssignment() ~= nil then
 				Flag = true
 				pcall(function()
 					-- upvalues: ExperimentCacheManager (upval), ExpChatPresetChatAutocompleteExperimentLayer (upval)
 					ExperimentCacheManager.default:logLayerExposure(ExpChatPresetChatAutocompleteExperimentLayer)
 				end)
-				
-				return
 			end
 		end
 	end

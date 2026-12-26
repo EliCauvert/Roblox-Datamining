@@ -1,7 +1,11 @@
-﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+local Parent = SocialCarousel.Parent
 local FFlagSocialCarouselUpdateVerticalSpacingModule = require(SocialCarousel.Flags.FFlagSocialCarouselUpdateVerticalSpacing)
-local FFlagSocialCarouselShareQREnabled = require(SocialCarousel.Parent.SharedFlags).FFlagSocialCarouselShareQREnabled
-local v1: number = if FFlagSocialCarouselUpdateVerticalSpacingModule then 38 else 45
+local FFlagSocialCarouselShareQREnabled = require(Parent.SharedFlags).FFlagSocialCarouselShareQREnabled
+local A: number = if FFlagSocialCarouselUpdateVerticalSpacingModule then 38 else 45
 
 return {
 	TILE_ICON_SCALE = 0.5,
@@ -55,7 +59,7 @@ return {
 			SHARE_QR = "ShareQRBtn"
 		}
 	},
-	TILE_TEXT_HEIGHT = v1,
-	XSMALL_TILE_TEXT_HEIGHT = v1 - 4,
+	TILE_TEXT_HEIGHT = A,
+	XSMALL_TILE_TEXT_HEIGHT = A - 4,
 	TILE_TEXT_WIDTH = if FFlagSocialCarouselShareQREnabled then 30 else 125
 }

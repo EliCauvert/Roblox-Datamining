@@ -1,4 +1,7 @@
-﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -45,8 +48,8 @@ return ReactModule.memo(function(Frame)
 		end
 		local Count = 0
 		
-		for _, value in Frame.getUniversesExposedTo(ConstantsModule.PEOPLEPAGE.CARD_TOOLTIP.UNIVERSES_EXPOSED_TO_CARD_TOOLTIP) do
-			if value == game.GameId then
+		for _, Value in Frame.getUniversesExposedTo(ConstantsModule.PEOPLEPAGE.CARD_TOOLTIP.UNIVERSES_EXPOSED_TO_CARD_TOOLTIP) do
+			if Value == game.GameId then
 				return false
 			end
 			Count += 1
@@ -97,17 +100,21 @@ return ReactModule.memo(function(Frame)
 			ResolveMinimumCardWidthModuleResult,
 			Medium
 		} else { ResolveMinimumCardWidthModuleResult, Medium }),
-		getElement = ReactModule.useCallback(function(p1: number)
+		getElement = ReactModule.useCallback(function(A: number)
 			-- upvalues: UseSignalStateResult (copy), ReactModule (upval), PersonCardModule (upval), UseCardLayoutValuesModuleResult (copy), UseMemoResult (copy), UseResult (copy), IsCompactCardLayout (ref)
-			local UseSignalStateResultEntry = if p1 > 0 and p1 <= #UseSignalStateResult then UseSignalStateResult[p1] else nil
+			local UseSignalStateResultEntry = if A > 0 and A <= #UseSignalStateResult then UseSignalStateResult[A] else nil
 			
-			return if UseSignalStateResultEntry then ReactModule.createElement(PersonCardModule, {
-				width = UseCardLayoutValuesModuleResult,
-				person = UseSignalStateResultEntry,
-				showTooltip = UseMemoResult,
-				onDismissTooltip = UseResult,
-				isCompactCardLayout = IsCompactCardLayout
-			}) else nil
+			if UseSignalStateResultEntry then
+				return ReactModule.createElement(PersonCardModule, {
+					width = UseCardLayoutValuesModuleResult,
+					person = UseSignalStateResultEntry,
+					showTooltip = UseMemoResult,
+					onDismissTooltip = UseResult,
+					isCompactCardLayout = IsCompactCardLayout
+				})
+			else
+				return nil
+			end
 		end, {
 			UseSignalStateResult,
 			UseMemoResult,

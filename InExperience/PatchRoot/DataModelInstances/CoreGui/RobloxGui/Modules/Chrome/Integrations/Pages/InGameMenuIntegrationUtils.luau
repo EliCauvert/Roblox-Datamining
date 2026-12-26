@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local GameInviteAnalyticsManager = require(CorePackages.Workspace.Packages.GameInvite).GameInviteAnalyticsManager
 local GameInviteModalManager = require(CorePackages.Workspace.Packages.GameInvite).GameInviteModalManager
@@ -43,17 +46,11 @@ return {
 		if p2 then
 			if Inverted then
 				InExperienceSideSheetModule.registerInGameMenuPeoplePageActions.closeMenuShownBesideSideSheet()
-				
-				return
 			else
 				SettingsHubModule:SetVisibility(false)
-				
-				return
 			end
 		elseif Inverted then
 			SettingsHubModule:SwitchToPage(SettingsHubModuleInstanceEntry, true, nil, true)
-			
-			return
 		else
 			SettingsHubModule:SwitchToPage(SettingsHubModuleInstanceEntry, true)
 		end
@@ -62,8 +59,6 @@ return {
 		-- upvalues: GameInviteModalManager (copy), RobloxGui (copy), GameInviteAnalyticsManager (copy)
 		if GameInviteModalManager:isGameModalOpen() then
 			GameInviteModalManager:closeModal()
-			
-			return
 		else
 			local SettingsHubModule = require(RobloxGui.Modules.Settings.SettingsHub)
 			GameInviteAnalyticsManager:withButtonName(GameInviteAnalyticsManager.ButtonName.SettingsHub)

@@ -1,16 +1,19 @@
-﻿local ReportToDiagByCountryCodeModule = require(script.Parent.ReportToDiagByCountryCode)
-local RequestTimeDiagModule = {}
-RequestTimeDiagModule.__index = RequestTimeDiagModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
 
-function RequestTimeDiagModule.new(p1, MetricName)
+local ReportToDiagByCountryCodeModule = require(script.Parent.ReportToDiagByCountryCode)
+local Module = {}
+Module.__index = Module
+
+function Module.new(p1, MetricName)
 	assert(MetricName, "metricName is required")
 	
 	return (setmetatable({ metricName = MetricName, startTime = tick() }, p1))
 end
 
-function RequestTimeDiagModule:report()
+function Module:report()
 	-- upvalues: ReportToDiagByCountryCodeModule (copy)
 	ReportToDiagByCountryCodeModule(self.metricName, "RoundTripTime", tick() - self.startTime, 100)
 end
 
-return RequestTimeDiagModule
+return Module

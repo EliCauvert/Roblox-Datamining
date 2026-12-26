@@ -1,15 +1,19 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
+local DataHydrationModule = require(Parent.DataHydration)
 local PresenceType = require(AppChat.Http.RoduxPresence).Enums.PresenceType
 local ComponentAssetsCircle25 = require(Parent.UIBlox).App.ImageSet.Images["component_assets/circle_25"]
-local PresenceType1 = require(Parent.DataHydration).Presence.PresenceEnums.PresenceType
-local UserPresenceText = {
+local PresenceType1 = DataHydrationModule.Presence.PresenceEnums.PresenceType
+local Map = {
 	[PresenceType.Offline] = "Common.Presence.Label.Offline",
 	[PresenceType.Online] = "Common.Presence.Label.Online",
 	[PresenceType.InGame] = "",
 	[PresenceType.InStudio] = ""
 }
-local UserPresenceImage = {
+local Map1 = {
 	[PresenceType.Offline] = "",
 	[PresenceType.Online] = ComponentAssetsCircle25,
 	[PresenceType.InGame] = ComponentAssetsCircle25,
@@ -55,8 +59,8 @@ return {
 		
 		return if UserPresenceType == PresenceType1.Offline then StorePresenceText[PresenceType1.Offline] elseif UserPresenceType == PresenceType1.Online then StorePresenceText[PresenceType1.Online] elseif UserPresenceType == PresenceType1.InGame or UserPresenceType == PresenceType1.InStudio then if LastLocation and LastLocation ~= "" then tostring(LastLocation) else StorePresenceText[PresenceType1.Online] else ""
 	end,
-	userPresenceImage = UserPresenceImage,
-	userPresenceText = UserPresenceText,
+	userPresenceImage = Map1,
+	userPresenceText = Map,
 	storePresenceImage = StorePresenceImage,
 	storePresenceText = StorePresenceText
 }

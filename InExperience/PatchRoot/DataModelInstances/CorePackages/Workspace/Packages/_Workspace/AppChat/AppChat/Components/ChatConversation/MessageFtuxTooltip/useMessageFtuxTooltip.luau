@@ -1,4 +1,7 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 local HttpService = game:GetService("HttpService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
@@ -11,7 +14,7 @@ local MessageFtuxTooltipDismissSignalModule = require(script.Parent.MessageFtuxT
 local UseMessageFtuxTooltipConfigModule = require(script.Parent.useMessageFtuxTooltipConfig)
 local ChatConversationTelemetryEventsModule = require(AppChat.Components.ChatConversation.ChatConversationTelemetryEvents)
 local ChatConversationTelemetryLayerModule = require(AppChat.Telemetry.Layers.ChatConversationTelemetryLayer)
-local config = {
+local Methods = {
 	GetItem = function(_, Key)
 		-- upvalues: AppStorageService (copy)
 		return AppStorageService:GetItem(Key)
@@ -27,8 +30,8 @@ local config = {
 }
 
 return function(TooltipVariant, p1)
-	-- upvalues: config (copy), UseMessageFtuxTooltipConfigModule (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), ReactModule (copy), UseLocalUserIdFunction (copy), ChatConversationTelemetryEventsModule (copy), HttpService (copy), MessageFtuxTooltipDismissSignalModule (copy), UseLocalizationFunction (copy)
-	local P6 = p1 or config
+	-- upvalues: Methods (copy), UseMessageFtuxTooltipConfigModule (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), ReactModule (copy), UseLocalUserIdFunction (copy), ChatConversationTelemetryEventsModule (copy), HttpService (copy), MessageFtuxTooltipDismissSignalModule (copy), UseLocalizationFunction (copy)
+	local p2 = p1 or Methods
 	local UseMessageFtuxTooltipConfigModuleResult = UseMessageFtuxTooltipConfigModule(TooltipVariant)
 	local UseTelemetryModuleResult = UseTelemetryModule(ChatConversationTelemetryLayerModule.Context)
 	local UseRefResult = ReactModule.useRef(UseTelemetryModuleResult)
@@ -45,29 +48,27 @@ return function(TooltipVariant, p1)
 		UseRefResult.current.emit(ChatConversationTelemetryEventsModule.ConversationMessageFtuxTooltipDismissed, { tooltipVariant = TooltipVariant })
 	end, { TooltipVariant })
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult (copy), UseResult1 (copy), UseRefResult1 (copy), UseLocalUserIdResult (copy), UseMessageFtuxTooltipConfigModuleResult (copy), P6 (copy), HttpService (upval), UseStateResult2 (copy)
+		-- upvalues: UseStateResult (copy), UseResult1 (copy), UseRefResult1 (copy), UseLocalUserIdResult (copy), UseMessageFtuxTooltipConfigModuleResult (copy), p2 (copy), HttpService (upval), UseStateResult2 (copy)
 		if not UseStateResult then
 			UseResult1()
 			UseRefResult1.current[UseLocalUserIdResult] = UseMessageFtuxTooltipConfigModuleResult.textKey
 			local Success, _ = pcall(function()
-				-- upvalues: P6 (upval), UseMessageFtuxTooltipConfigModuleResult (upval), HttpService (upval), UseRefResult1 (upval)
-				P6:SetItem(UseMessageFtuxTooltipConfigModuleResult.storageKey, HttpService:JSONEncode(UseRefResult1.current))
-				P6:Flush()
+				-- upvalues: p2 (upval), UseMessageFtuxTooltipConfigModuleResult (upval), HttpService (upval), UseRefResult1 (upval)
+				p2:SetItem(UseMessageFtuxTooltipConfigModuleResult.storageKey, HttpService:JSONEncode(UseRefResult1.current))
+				p2:Flush()
 			end)
 			UseStateResult2(Success)
-			
-			return
 		end
 	end, {
 		UseMessageFtuxTooltipConfigModuleResult.storageKey,
 		UseMessageFtuxTooltipConfigModuleResult.textKey, UseLocalUserIdResult,
-		UseStateResult, P6, UseResult1
+		UseStateResult, p2, UseResult1
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: P6 (copy), UseMessageFtuxTooltipConfigModuleResult (copy), HttpService (upval), UseRefResult1 (copy), UseLocalUserIdResult (copy), UseStateResult2 (copy), UseResult (copy)
+		-- upvalues: p2 (copy), UseMessageFtuxTooltipConfigModuleResult (copy), HttpService (upval), UseRefResult1 (copy), UseLocalUserIdResult (copy), UseStateResult2 (copy), UseResult (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: P6 (upval), UseMessageFtuxTooltipConfigModuleResult (upval), HttpService (upval)
-			return HttpService:JSONDecode((P6:GetItem(UseMessageFtuxTooltipConfigModuleResult.storageKey)))
+			-- upvalues: p2 (upval), UseMessageFtuxTooltipConfigModuleResult (upval), HttpService (upval)
+			return HttpService:JSONDecode((p2:GetItem(UseMessageFtuxTooltipConfigModuleResult.storageKey)))
 		end)
 		UseRefResult1.current = if Success then Result else {}
 		local IsCurrentEntryMatch = UseRefResult1.current[UseLocalUserIdResult] == UseMessageFtuxTooltipConfigModuleResult.textKey
@@ -80,7 +81,7 @@ return function(TooltipVariant, p1)
 		UseMessageFtuxTooltipConfigModuleResult.storageKey,
 		UseMessageFtuxTooltipConfigModuleResult.textKey,
 		UseLocalUserIdResult,
-		P6,
+		p2,
 		UseResult
 	})
 	ReactModule.useEffect(function()

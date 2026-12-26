@@ -1,4 +1,7 @@
-﻿local function isOnScreen(Object): boolean
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local function isOnScreen(Object): boolean
 	if not Object:IsDescendantOf(game) then
 		return false
 	end
@@ -17,7 +20,7 @@ end
 
 return function(p1, Callback)
 	-- upvalues: isOnScreen (copy)
-	local Tbl = {}
+	local Connections = {}
 	local v1 = nil
 	local Flag = false
 	
@@ -32,26 +35,23 @@ return function(p1, Callback)
 		end
 	end
 	
-	local function _()
-		-- upvalues: Tbl (copy)
-		for _, Connection in Tbl do
+	local function disconnectAncestors() --[[ Line: 34 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: Connections (copy)
+		for _, Connection in Connections do
 			Connection:Disconnect()
 		end
-		table.clear(Tbl)
+		table.clear(Connections)
 	end
 	
 	local function rewire()
-		-- upvalues: Tbl (copy), p1 (copy), evaluate (copy), Flag (ref), isOnScreen (upval), v1 (ref), Callback (copy)
-		for _, Connection in Tbl do
-			Connection:Disconnect()
-		end
-		table.clear(Tbl)
+		-- upvalues: Connections (copy), p1 (copy), evaluate (copy), Flag (ref), isOnScreen (upval), v1 (ref), Callback (copy), disconnectAncestors (copy)
+		disconnectAncestors()
 		local Object = p1
 		while Object ~= nil do
 			if Object:IsA("GuiObject") then
-				table.insert(Tbl, Object:GetPropertyChangedSignal("Visible"):Connect(evaluate))
+				table.insert(Connections, Object:GetPropertyChangedSignal("Visible"):Connect(evaluate))
 			elseif Object:IsA("LayerCollector") then
-				table.insert(Tbl, Object:GetPropertyChangedSignal("Enabled"):Connect(evaluate))
+				table.insert(Connections, Object:GetPropertyChangedSignal("Enabled"):Connect(evaluate))
 			end
 			Object = Object.Parent
 		end
@@ -68,13 +68,9 @@ return function(p1, Callback)
 	rewire()
 	
 	return function()
-		-- upvalues: Flag (ref), AncestryChangedConnection (copy), Tbl (copy)
+		-- upvalues: Flag (ref), AncestryChangedConnection (copy), Connections (copy), disconnectAncestors (copy)
 		Flag = true
 		AncestryChangedConnection:Disconnect()
-		
-		for _, Connection in Tbl do
-			Connection:Disconnect()
-		end
-		table.clear(Tbl)
+		disconnectAncestors()
 	end
 end

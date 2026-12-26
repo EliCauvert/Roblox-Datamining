@@ -1,4 +1,7 @@
-﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local RobloxSubscriptionStoreModule = require(RobloxSubscriptionPurchaseApp.Store.RobloxSubscriptionStore)
 local PromptStateModule = require(RobloxSubscriptionPurchaseApp.Enums.PromptState)
 local RobloxSubscriptionFlowCompleteReasonModule = require(RobloxSubscriptionPurchaseApp.Enums.RobloxSubscriptionFlowCompleteReason)
@@ -9,9 +12,9 @@ local RobloxSubscriptionUpsellTelemetryModule = require(RobloxSubscriptionPurcha
 local FFlagEnableSubscriptionPurchaseFlowEventIngestModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagEnableSubscriptionPurchaseFlowEventIngest)
 local FFlagBustAvatarCacheAfterSubscriptionPurchaseModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagBustAvatarCacheAfterSubscriptionPurchase)
 
-local function _(p1, p2, p3, p4)
+local function v10(DidTryPurchasing, p1, IsNativePurchase, SkipWaitingForPurchaseResult) --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: RobloxSubscriptionFlowCompleteReasonModule (copy)
-	return if p1 then if p2 then RobloxSubscriptionFlowCompleteReasonModule.UpsellPurchaseSucceeded elseif p3 and not p4 then RobloxSubscriptionFlowCompleteReasonModule.UpsellPurchaseFailed else RobloxSubscriptionFlowCompleteReasonModule.UpsellPurchaseAttempted else RobloxSubscriptionFlowCompleteReasonModule.UpsellDismissed
+	return if DidTryPurchasing then if p1 then RobloxSubscriptionFlowCompleteReasonModule.UpsellPurchaseSucceeded elseif IsNativePurchase and not SkipWaitingForPurchaseResult then RobloxSubscriptionFlowCompleteReasonModule.UpsellPurchaseFailed else RobloxSubscriptionFlowCompleteReasonModule.UpsellPurchaseAttempted else RobloxSubscriptionFlowCompleteReasonModule.UpsellDismissed
 end
 
 local function emitCompletionTelemetry(UpsellPurchaseSucceeded)
@@ -38,11 +41,12 @@ local function emitCompletionTelemetry(UpsellPurchaseSucceeded)
 end
 
 return function(p1)
-	-- upvalues: RobloxSubscriptionStoreModule (copy), RobloxSubscriptionFlowCompleteReasonModule (copy), PromptStateModule (copy), emitCompletionTelemetry (copy), FFlagBustAvatarCacheAfterSubscriptionPurchaseModule (copy), CleanupSubscriptionFlowModule (copy)
+	-- upvalues: RobloxSubscriptionStoreModule (copy), RobloxSubscriptionFlowCompleteReasonModule (copy), PromptStateModule (copy), emitCompletionTelemetry (copy), FFlagBustAvatarCacheAfterSubscriptionPurchaseModule (copy), CleanupSubscriptionFlowModule (copy), v10 (copy)
 	local GetResult = RobloxSubscriptionStoreModule.get()
+	local DidTryPurchasing = GetResult.getDidTryPurchasing()
 	local IsNativePurchase = GetResult.getIsNativePurchase()
 	local SkipWaitingForPurchaseResult = GetResult.getPurchaseFlowOptions().skipWaitingForPurchaseResult or false
-	local UpsellPurchaseSucceeded = if GetResult.getDidTryPurchasing() then if p1 then RobloxSubscriptionFlowCompleteReasonModule.UpsellPurchaseSucceeded elseif IsNativePurchase and not SkipWaitingForPurchaseResult then RobloxSubscriptionFlowCompleteReasonModule.UpsellPurchaseFailed else RobloxSubscriptionFlowCompleteReasonModule.UpsellPurchaseAttempted else RobloxSubscriptionFlowCompleteReasonModule.UpsellDismissed
+	local UpsellPurchaseSucceeded = v10(DidTryPurchasing, p1, IsNativePurchase, SkipWaitingForPurchaseResult)
 	GetResult.setPromptState(PromptStateModule.SubscriptionPurchaseCompleted)
 	emitCompletionTelemetry(UpsellPurchaseSucceeded)
 	

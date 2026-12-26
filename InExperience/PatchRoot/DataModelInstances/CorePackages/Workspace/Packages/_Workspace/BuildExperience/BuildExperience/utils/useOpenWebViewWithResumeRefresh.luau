@@ -1,4 +1,7 @@
-﻿local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
 local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local ReactModule = require(Parent.React)
 local UseOpenWebViewFunction = require(Parent.WebViewUtils).useOpenWebView

@@ -1,4 +1,7 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local MomentsLocalStorageModule = require(MomentsCommon.Storage.MomentsLocalStorage)
 local MomentsLocalStorageKeysModule = require(MomentsCommon.Storage.MomentsLocalStorageKeys)
 local Players = game:GetService("Players")
@@ -11,14 +14,14 @@ return function(p1)
 	local PlayersService = p1.PlayersService or Players
 	local LocalStorage = p1.localStorage or MomentsLocalStorageModule
 	
-	local function _()
+	local function getLocalUserId() --[[ Line: 61 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: PlayersService (copy)
 		local LocalPlayer = PlayersService.LocalPlayer
 		
 		return if LocalPlayer and LocalPlayer.UserId and LocalPlayer.UserId > 0 then tostring(LocalPlayer.UserId) else nil
 	end
 	
-	local _ = function()
+	local function getStoredObject() --[[ Line: 69 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: LocalStorage (copy), CoachmarkImpressions (upval)
 		local Field = LocalStorage.getField(CoachmarkImpressions)
 		
@@ -26,48 +29,42 @@ return function(p1)
 	end
 	
 	local function setValue(DismissedValue)
-		-- upvalues: PlayersService (copy), LocalStorage (copy), CoachmarkImpressions (upval), CoachmarkId (copy)
-		local LocalPlayer = PlayersService.LocalPlayer
-		local Text = if LocalPlayer and LocalPlayer.UserId and LocalPlayer.UserId > 0 then tostring(LocalPlayer.UserId) else nil
+		-- upvalues: PlayersService (copy), LocalStorage (copy), CoachmarkImpressions (upval), CoachmarkId (copy), getLocalUserId (copy), getStoredObject (copy)
+		local LocalUserId = getLocalUserId()
 		
-		if not Text then return end
-		local Field = LocalStorage.getField(CoachmarkImpressions)
-		local Field1 = if type(Field) == "table" then Field else {}
-		local FieldEntry = Field1[Text]
+		if not LocalUserId then return end
+		local StoredObject = getStoredObject()
+		local StoredObjectEntry = StoredObject[LocalUserId]
 		
-		if type(FieldEntry) ~= "table" then
-			FieldEntry = {}
-			Field1[Text] = FieldEntry
+		if type(StoredObjectEntry) ~= "table" then
+			StoredObjectEntry = {}
+			StoredObject[LocalUserId] = StoredObjectEntry
 		end
-		FieldEntry[CoachmarkId] = DismissedValue
-		LocalStorage.setField(CoachmarkImpressions, Field1)
+		StoredObjectEntry[CoachmarkId] = DismissedValue
+		LocalStorage.setField(CoachmarkImpressions, StoredObject)
 	end
 	
 	return {
 		getValue = function()
-			-- upvalues: PlayersService (copy), DismissedValue (copy), LocalStorage (copy), CoachmarkImpressions (upval), CoachmarkId (copy)
-			local LocalPlayer = PlayersService.LocalPlayer
-			local Text = if LocalPlayer and LocalPlayer.UserId and LocalPlayer.UserId > 0 then tostring(LocalPlayer.UserId) else nil
+			-- upvalues: PlayersService (copy), DismissedValue (copy), LocalStorage (copy), CoachmarkImpressions (upval), CoachmarkId (copy), getLocalUserId (copy), getStoredObject (copy)
+			local LocalUserId = getLocalUserId()
 			
-			if Text then
-				local Field = LocalStorage.getField(CoachmarkImpressions)
-				local FieldEntry = (if type(Field) == "table" then Field else {})[Text]
+			if LocalUserId then
+				local StoredObjectEntry = getStoredObject()[LocalUserId]
 				
-				return type(FieldEntry) == "table" and tonumber(FieldEntry[CoachmarkId]) or 0
+				return type(StoredObjectEntry) == "table" and tonumber(StoredObjectEntry[CoachmarkId]) or 0
 			else
 				return DismissedValue
 			end
 		end,
 		incrementValue = function()
-			-- upvalues: setValue (copy), PlayersService (copy), DismissedValue (copy), LocalStorage (copy), CoachmarkImpressions (upval), CoachmarkId (copy)
-			local LocalPlayer = PlayersService.LocalPlayer
-			local Text = if LocalPlayer and LocalPlayer.UserId and LocalPlayer.UserId > 0 then tostring(LocalPlayer.UserId) else nil
+			-- upvalues: setValue (copy), PlayersService (copy), DismissedValue (copy), LocalStorage (copy), CoachmarkImpressions (upval), CoachmarkId (copy), getLocalUserId (copy), getStoredObject (copy)
+			local LocalUserId = getLocalUserId()
 			local Number = nil
 			
-			if Text then
-				local Field = LocalStorage.getField(CoachmarkImpressions)
-				local FieldEntry = (if type(Field) == "table" then Field else {})[Text]
-				Number = type(FieldEntry) == "table" and tonumber(FieldEntry[CoachmarkId]) or 0
+			if LocalUserId then
+				local StoredObjectEntry = getStoredObject()[LocalUserId]
+				Number = type(StoredObjectEntry) == "table" and tonumber(StoredObjectEntry[CoachmarkId]) or 0
 			else
 				Number = DismissedValue
 			end

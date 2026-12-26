@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.DwellTracker)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local _ = require(script.Parent.DwellTracker)
 local _ = require(script.Parent.GameDwellItem)
 
 local function viewArrays()
@@ -35,8 +38,8 @@ end
 local function join(Tbl, List)
 	local Copy = table.clone(Tbl)
 	
-	for i, value in List do
-		Copy[i] = table.concat(value, ",")
+	for i, Value in List do
+		Copy[i] = table.concat(Value, ",")
 	end
 	return Copy
 end
@@ -46,8 +49,8 @@ return {
 		-- upvalues: viewArrays (copy), appendView (copy), join (copy)
 		local ViewArraysResult = viewArrays()
 		
-		for _, value in List do
-			appendView(ViewArraysResult, value)
+		for _, Value in List do
+			appendView(ViewArraysResult, Value)
 		end
 		return (join(p1, ViewArraysResult))
 	end,
@@ -61,15 +64,15 @@ return {
 		ViewArraysResult.maxObservationGapsMs = {}
 		ViewArraysResult.endReasons = {}
 		
-		for _, value in List do
-			local View = value.view
+		for _, Value in List do
+			local View = Value.view
 			appendView(ViewArraysResult, View)
-			table.insert(ViewArraysResult.sampledEndTimestampsMs, (tostring(value.timestamp)))
-			table.insert(ViewArraysResult.dwellTimesMs, (tostring(value.duration)))
+			table.insert(ViewArraysResult.sampledEndTimestampsMs, (tostring(Value.timestamp)))
+			table.insert(ViewArraysResult.dwellTimesMs, (tostring(Value.duration)))
 			table.insert(ViewArraysResult.lastPresentOffsetsMs, (tostring(View.lastPresent - View.start)))
 			table.insert(ViewArraysResult.visibleSampleCounts, (tostring(View.count)))
 			table.insert(ViewArraysResult.maxObservationGapsMs, (tostring(View.maxGap)))
-			table.insert(ViewArraysResult.endReasons, value.reason)
+			table.insert(ViewArraysResult.endReasons, Value.reason)
 		end
 		return (join(p2, ViewArraysResult))
 	end

@@ -1,8 +1,12 @@
-﻿local Parent = script:FindFirstAncestor("VirtualEvents").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script:FindFirstAncestor("VirtualEvents").Parent
 local ReactModule = require(Parent.React)
+local StyleModule = require(Parent.Style)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FoundationModule = require(Parent.Foundation)
-local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
+local UseDesignTokensFunction = StyleModule.useDesignTokens
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local FooterCornerButtonStyle = require(Parent.GameTile).FooterCornerButtonStyle

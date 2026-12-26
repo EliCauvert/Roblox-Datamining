@@ -1,4 +1,7 @@
-﻿local FFlagBuildExperienceWorldJoystick = require(script:FindFirstAncestor("BuildExperience").Parent.SharedFlags).FFlagBuildExperienceWorldJoystick
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local FFlagBuildExperienceWorldJoystick = require(script:FindFirstAncestor("BuildExperience").Parent.SharedFlags).FFlagBuildExperienceWorldJoystick
 
 local function toScreenPoint(Input): Vector2
 	return Vector2.new(Input.Position.X, Input.Position.Y)
@@ -6,11 +9,11 @@ end
 
 local function raycast(Camera: Camera, World, Vector)
 	local v1 = Camera:ScreenPointToRay(Vector.X, Vector.Y)
-	local List = {}
+	local FilterDescendantsInstances = {}
 	local Terrain = World:FindFirstChildWhichIsA("Terrain")
 	
 	if Terrain ~= nil then
-		table.insert(List, Terrain)
+		table.insert(FilterDescendantsInstances, Terrain)
 	end
 	local RaycastParams1 = RaycastParams.new()
 	RaycastParams1.FilterType = Enum.RaycastFilterType.Exclude
@@ -18,7 +21,7 @@ local function raycast(Camera: Camera, World, Vector)
 	local Hit = nil
 	
 	for _ = 1, 50 do
-		RaycastParams1.FilterDescendantsInstances = List
+		RaycastParams1.FilterDescendantsInstances = FilterDescendantsInstances
 		local RaycastResult = World:Raycast(v1.Origin, v1.Direction * 1000, RaycastParams1)
 		
 		if RaycastResult == nil then
@@ -29,7 +32,7 @@ local function raycast(Camera: Camera, World, Vector)
 		if Hit:IsA("BasePart") and Hit.Transparency < 1 then
 			return Hit
 		end
-		table.insert(List, Hit)
+		table.insert(FilterDescendantsInstances, Hit)
 	end
 	return nil
 end
@@ -38,7 +41,7 @@ return function(p1)
 	-- upvalues: raycast (copy), toScreenPoint (copy), FFlagBuildExperienceWorldJoystick (copy)
 	local Tbl = {}
 	
-	local function _(p2)
+	local function pick(p2)
 		-- upvalues: raycast (upval), p1 (copy), toScreenPoint (upval)
 		local RaycastResult = raycast(p1.camera, p1.world, toScreenPoint(p2))
 		
@@ -59,8 +62,9 @@ return function(p1)
 				if Input.UserInputType == Enum.UserInputType.Touch then
 					if FFlagBuildExperienceWorldJoystick and GameProcessed then return end
 					local GameProcessed1 = GameProcessed or (p1.isBlocked() or next(Tbl) ~= nil)
-					for _, value in Tbl do
-						value.isGesture = true
+					
+					for _, Value in Tbl do
+						Value.isGesture = true
 					end
 					Tbl[Input] = {
 						start = Vector2.new(Input.Position.X, Input.Position.Y),
@@ -77,8 +81,6 @@ return function(p1)
 				end
 				if p1.onMiss ~= nil then
 					p1.onMiss()
-					
-					return
 				end
 			end
 		end),
@@ -113,8 +115,8 @@ return function(p1)
 	
 	return function()
 		-- upvalues: Connections (copy), Tbl (copy)
-		for _, connection in Connections do
-			connection:Disconnect()
+		for _, Connection in Connections do
+			Connection:Disconnect()
 		end
 		table.clear(Tbl)
 	end

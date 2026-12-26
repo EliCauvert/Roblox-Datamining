@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local ReactModule = require(Parent.React)
 local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
@@ -24,8 +27,6 @@ return function(p1)
 					status = AbuseReportBeduiContextStatus.Success,
 					beduiData = Result.responseBody
 				})
-				
-				return
 			else
 				warn("Invalid Bedui data:", ValidateBeduiDataModuleResult2)
 				FetchBeduiDataModule(UseRoactServiceResult, AbuseVectorModule.Common):andThen(function(Result)
@@ -37,8 +38,6 @@ return function(p1)
 							status = AbuseReportBeduiContextStatus.Success,
 							beduiData = Result.responseBody
 						})
-						
-						return
 					else
 						warn("Invalid Bedui common data:", ValidateBeduiDataModuleResult2)
 						UseStateResult2({

@@ -1,4 +1,7 @@
-﻿local _ = game:GetService("LogService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local _ = game:GetService("LogService")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local GameSettings = UserSettings().GameSettings
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
@@ -100,6 +103,8 @@ function MainViewProfiler.render(p1)
 		return p1:renderNewLayout()
 	else
 		local Size = p1.props.size
+		local FormFactor = p1.props.formFactor
+		local TabList = p1.props.tabList
 		local UtilTabHeight = p1.state.utilTabHeight
 		local _ = p1.state.frameRate
 		local _ = p1.state.timeFrame
@@ -122,8 +127,8 @@ function MainViewProfiler.render(p1)
 			UtilAndTab = RoactModule.createElement(UtilAndTabModule, {
 				layoutOrder = 1,
 				windowWidth = Size.X.Offset,
-				formFactor = p1.props.formFactor,
-				tabList = p1.props.tabList,
+				formFactor = FormFactor,
+				tabList = TabList,
 				refForParent = p1.utilRef,
 				onHeightChanged = p1.onUtilTabHeightChanged
 			}),

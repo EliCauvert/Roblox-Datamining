@@ -1,7 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local CryoModule = require(Parent.Cryo)
 local CreateProxyFunction = require(Parent.SignalsExperimental).createProxy
-local config = {
+local Config = {
 	oldestConversationIsFetched = false,
 	isFetchingConversations = false,
 	isFetchingNextPage = false,
@@ -10,14 +13,14 @@ local config = {
 	nextCursor = nil,
 	error = nil
 }
-local list = {
+local List = {
 	"oldestConversationIsFetched", "isFetchingConversations", "isFetchingNextPage",
 	"hasFetchedInitialPage", "isExhausted", "nextCursor", "error"
 }
-local t = {}
+local T = {}
 
-for _, value in list do
-	t[value] = true
+for _, Value in List do
+	T[Value] = true
 end
 local function normalizeConversation(p1)
 	return if p1 == nil or p1.id == nil then nil else {
@@ -51,38 +54,42 @@ local function normalizeConversation(p1)
 	}
 end
 
-local function _(p1, p2)
+local function mergePreservedLocalFields(p1, p2)
 	-- upvalues: CryoModule (copy)
-	return if p1 == nil then p2 else CryoModule.Dictionary.join(p2, {
-		usersTyping = p1.usersTyping,
-		isUserLeaving = p1.isUserLeaving,
-		pinnedGame = p1.pinnedGame
-	})
+	if p1 == nil then
+		return p2
+	else
+		return CryoModule.Dictionary.join(p2, {
+			usersTyping = p1.usersTyping,
+			isUserLeaving = p1.isUserLeaving,
+			pinnedGame = p1.pinnedGame
+		})
+	end
 end
 
-local _ = function(Callback, p1)
-	-- upvalues: list (copy)
-	local t = {}
+local function copyListStatus(Callback, p1) --[[ Line: 146 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: List (copy)
+	local T = {}
 	local CallbackResult = Callback(p1)
 	
-	for _, value in list do
-		t[value] = CallbackResult[value]
+	for _, Value in List do
+		T[Value] = CallbackResult[Value]
 	end
-	return t
+	return T
 end
 
-local _ = function(List)
-	for i in List do
-		List[i] = nil
+local function clearProxy(JoinResults) --[[ Line: 155 | Recovered 3 calls inlined by the compiler ]]
+	for JoinResult in JoinResults do
+		JoinResults[JoinResult] = nil
 	end
 end
 
 return function()
-	-- upvalues: CreateProxyFunction (copy), config (copy), list (copy), normalizeConversation (copy), CryoModule (copy), t (copy)
+	-- upvalues: CreateProxyFunction (copy), Config (copy), List (copy), normalizeConversation (copy), CryoModule (copy), T (copy), copyListStatus (copy), clearProxy (copy)
 	local Proxy = CreateProxyFunction({})
 	local Proxy1 = CreateProxyFunction({})
-	local Proxy2 = CreateProxyFunction(table.clone(config))
-	local List = {}
+	local Proxy2 = CreateProxyFunction(table.clone(Config))
+	local List1 = {}
 	
 	return {
 		getConversation = function(p2, p3)
@@ -93,9 +100,9 @@ return function()
 			-- upvalues: Proxy (copy)
 			local List = {}
 			
-			for _, value in Proxy(p2) do
-				if value ~= nil then
-					table.insert(List, value)
+			for _, Value in Proxy(p2) do
+				if Value ~= nil then
+					table.insert(List, Value)
 				end
 			end
 			return List
@@ -105,23 +112,17 @@ return function()
 			return Proxy1(p4)[p3]
 		end,
 		getListStatus = function(p3)
-			-- upvalues: Proxy2 (copy), list (upval)
-			local t = {}
-			local ProxyResult = Proxy2(p3)
-			
-			for _, value in list do
-				t[value] = ProxyResult[value]
-			end
-			return t
+			-- upvalues: Proxy2 (copy), List (upval), copyListStatus (upval)
+			return copyListStatus(Proxy2, p3)
 		end,
 		listStatus = Proxy2,
-		addClearListener = function(p4)
-			-- upvalues: List (copy)
-			table.insert(List, p4)
+		addClearListener = function(p3)
+			-- upvalues: List1 (copy)
+			table.insert(List1, p3)
 		end,
-		upsertConversation = function(p4, Enabled)
+		upsertConversation = function(p3, Enabled)
 			-- upvalues: normalizeConversation (upval), Proxy (copy), CryoModule (upval)
-			local NormalizeConversationResult = normalizeConversation(p4)
+			local NormalizeConversationResult = normalizeConversation(p3)
 			
 			if NormalizeConversationResult == nil then return end
 			local Id = NormalizeConversationResult.id
@@ -144,9 +145,9 @@ return function()
 			Proxy[Key] = nil
 			Proxy1[Key] = nil
 		end,
-		setParticipantMetadata = function(Key, p4)
+		setParticipantMetadata = function(Key, p3)
 			-- upvalues: Proxy1 (copy)
-			Proxy1[Key] = p4
+			Proxy1[Key] = p3
 		end,
 		setUsersTyping = function(Key, UsersTyping)
 			-- upvalues: Proxy (copy), CryoModule (upval)
@@ -154,36 +155,28 @@ return function()
 			
 			if ProxyEntry ~= nil then
 				Proxy[Key] = CryoModule.Dictionary.join(ProxyEntry, { usersTyping = UsersTyping })
-				
-				return
 			end
 		end,
 		setListStatus = function(List)
-			-- upvalues: t (upval), Proxy2 (copy), CryoModule (upval)
-			for i, value in List do
-				if t[i] == true then
-					Proxy2[i] = if value == CryoModule.None then nil else value
+			-- upvalues: T (upval), Proxy2 (copy), CryoModule (upval)
+			for i, Value in List do
+				if T[i] == true then
+					Proxy2[i] = if Value == CryoModule.None then nil else Value
 				end
 			end
 		end,
 		clear = function()
-			-- upvalues: Proxy (copy), Proxy1 (copy), Proxy2 (copy), config (upval), t (upval), CryoModule (upval), List (copy)
-			for i in Proxy do
-				Proxy[i] = nil
-			end
-			for i1 in Proxy1 do
-				Proxy1[i1] = nil
-			end
-			for i2 in Proxy2 do
-				Proxy2[i2] = nil
-			end
-			for i3, value in config do
-				if t[i3] == true then
-					Proxy2[i3] = if value == CryoModule.None then nil else value
+			-- upvalues: Proxy (copy), Proxy1 (copy), Proxy2 (copy), Config (upval), T (upval), CryoModule (upval), List1 (copy), clearProxy (upval)
+			clearProxy(Proxy)
+			clearProxy(Proxy1)
+			clearProxy(Proxy2)
+			for i, Value in Config do
+				if T[i] == true then
+					Proxy2[i] = if Value == CryoModule.None then nil else Value
 				end
 			end
-			for _, value1 in List do
-				value1()
+			for _, Value in List1 do
+				Value()
 			end
 		end
 	}

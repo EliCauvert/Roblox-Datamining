@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local HttpService = game:GetService("HttpService")
 local LocalizationService = game:GetService("LocalizationService")
@@ -13,7 +16,7 @@ local FFlagBuildExperienceAdsAndRobuxTelemetryModule = require(BuildExperience.F
 local GetBuildCreatorCreditRefreshStoreModule = require(BuildExperience.Stores.GetBuildCreatorCreditRefreshStore)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 
-local function _(Value: number)
+local function formatBalance(Value: number)
 	-- upvalues: NumberLocalization (copy), LocalizationService (copy)
 	return NumberLocalization.localize(string.format("%.0f", (math.floor(Value))), LocalizationService.RobloxLocaleId)
 end
@@ -29,8 +32,6 @@ return function()
 		-- upvalues: FFlagBuildExperienceModelPickerModule (upval), GetBuildCreatorCreditRefreshStoreModule (upval), CreatorCreditStore (copy)
 		if FFlagBuildExperienceModelPickerModule then
 			GetBuildCreatorCreditRefreshStoreModule(false).refresh()
-			
-			return
 		else
 			CreatorCreditStore.refreshQuotaSummary():catch(function() end)
 		end

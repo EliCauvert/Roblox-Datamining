@@ -1,4 +1,7 @@
-﻿local PromiseModule = require(script.Parent.Parent.Parent.Promise)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local PromiseModule = require(script.Parent.Parent.Parent.Promise)
 
 function createFetch(Callback)
 	-- upvalues: PromiseModule (copy)

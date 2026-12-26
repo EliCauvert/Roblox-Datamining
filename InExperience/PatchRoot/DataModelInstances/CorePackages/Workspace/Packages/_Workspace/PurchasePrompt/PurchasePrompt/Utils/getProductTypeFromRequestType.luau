@@ -1,8 +1,11 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local _ = PurchasePrompt.Parent
 local RequestTypeModule = require(PurchasePrompt.Enums.RequestType)
 local ProductTypeEnum = require(PurchasePrompt.types).ProductTypeEnum
-local config = {
+local Map = {
 	[RequestTypeModule.Asset] = ProductTypeEnum.Asset,
 	[RequestTypeModule.Bundle] = ProductTypeEnum.Bundle,
 	[RequestTypeModule.GamePass] = ProductTypeEnum.Gamepass,
@@ -15,8 +18,8 @@ local config = {
 }
 
 function getProductTypeFromRequestType(p1)
-	-- upvalues: config (copy), ProductTypeEnum (copy)
-	return config[p1] or ProductTypeEnum.Unknown
+	-- upvalues: Map (copy), ProductTypeEnum (copy)
+	return Map[p1] or ProductTypeEnum.Unknown
 end
 
 return getProductTypeFromRequestType

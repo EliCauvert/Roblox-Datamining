@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -51,6 +54,7 @@ function TileThumbnail.render(p1)
 	return WithStyleModule(function(p2)
 		-- upvalues: p1 (copy), RoactModule (upval), ImageSetComponentModule (upval), BackgroundImage (copy), IsTable (copy), Image (copy), ImageColor (copy), ImageTransparency (copy), ImageSize (copy), ScaleType (copy), HasRoundedCorners (copy), CornerRadius (copy), LoadableImageModule (upval), OverlayComponents (copy), IsSelected (copy), TileSelectionOverlayModule (upval), MultiSelect (copy), TileUnselectedOverlayModule (upval)
 		local Theme = p2.Theme
+		local HasSurfaceOverrides = p1.props.hasSurfaceOverrides
 		
 		return RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
 			ImageContainer = RoactModule.createElement("Frame", {
@@ -65,7 +69,7 @@ function TileThumbnail.render(p1)
 					BorderSizePixel = 0,
 					ZIndex = 0,
 					Image = BackgroundImage,
-					ImageColor3 = if p1.props.hasSurfaceOverrides then Theme.BackgroundUIDefault.Color:Lerp(Theme.PlayerBackgroundDefault.Color, Theme.Overlay.Transparency) else nil,
+					ImageColor3 = if HasSurfaceOverrides then Theme.BackgroundUIDefault.Color:Lerp(Theme.PlayerBackgroundDefault.Color, Theme.Overlay.Transparency) else nil,
 					AnchorPoint = Vector2.new(0.5, 0.5),
 					Position = UDim2.fromScale(0.5, 0.5),
 					Size = UDim2.fromScale(1, 1)

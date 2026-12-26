@@ -1,21 +1,25 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
+local FFlagMomentsTextOverlayV2RedesignModule = require(MomentsCommon.Flags.FFlagMomentsTextOverlayV2Redesign)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
 local View = FoundationModule.View
 local Icon = FoundationModule.Icon
-local BuilderIconsModule = if require(MomentsCommon.Flags.FFlagMomentsTextOverlayV2Redesign) then require(Parent.BuilderIcons) else nil
+local BuilderIconsModule = if FFlagMomentsTextOverlayV2RedesignModule then require(Parent.BuilderIcons) else nil
 local UseTextOverlayPreviewGesturesModule = require(MomentsCommon.Hooks.useTextOverlayPreviewGestures)
 local _Color3 = Color3.fromHex("FFFFFF")
 local _Color3_1 = Color3.fromHex("121215")
-local Style = { Transparency = 0, Color3 = Color3.fromHex("FFFFFF") }
+local Properties = { Transparency = 0, Color3 = Color3.fromHex("FFFFFF") }
 local _UDim = UDim.new(1, 0)
 
-local function createBorderCornerHandle(p1, OnResizeHandleInputBegan, IsPointerMatch)
+local function createBorderCornerHandle(Str, OnResizeHandleInputBegan, IsPointerMatch)
 	-- upvalues: ReactModule (copy), _Color3 (copy), _UDim (copy)
-	local IsTL: boolean = p1 == "TL" or p1 == "BL"
-	local IsTL1: boolean = p1 == "TL" or p1 == "TR"
+	local IsTl: boolean = Str == "TL" or Str == "BL"
+	local IsTl1: boolean = Str == "TL" or Str == "TR"
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -28,7 +32,7 @@ local function createBorderCornerHandle(p1, OnResizeHandleInputBegan, IsPointerM
 		Horizontal = ReactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			ZIndex = 10,
-			AnchorPoint = Vector2.new(if IsTL then 0 else 1, 0.5),
+			AnchorPoint = Vector2.new(if IsTl then 0 else 1, 0.5),
 			BackgroundColor3 = _Color3,
 			Position = UDim2.fromScale(0.5, 0.5),
 			Size = UDim2.fromOffset(14, 3)
@@ -38,7 +42,7 @@ local function createBorderCornerHandle(p1, OnResizeHandleInputBegan, IsPointerM
 		Vertical = ReactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			ZIndex = 10,
-			AnchorPoint = Vector2.new(0.5, if IsTL1 then 0 else 1),
+			AnchorPoint = Vector2.new(0.5, if IsTl1 then 0 else 1),
 			BackgroundColor3 = _Color3,
 			Position = UDim2.fromScale(0.5, 0.5),
 			Size = UDim2.fromOffset(3, 14)
@@ -56,17 +60,17 @@ local function createBorderCornerHandle(p1, OnResizeHandleInputBegan, IsPointerM
 	})
 end
 
-local function createZeroSizeCornerChrome(p1, Handle, Visible)
+local function createZeroSizeCornerChrome(Str, Handle, Visible)
 	-- upvalues: ReactModule (copy)
 	local _Vector2 = nil
 	local _UDim2 = nil
-	if p1 == "TL" then
+	if Str == "TL" then
 		_Vector2 = Vector2.new(0, 0)
 		_UDim2 = UDim2.fromScale(0, 0)
-	elseif p1 == "TR" then
+	elseif Str == "TR" then
 		_Vector2 = Vector2.new(1, 0)
 		_UDim2 = UDim2.fromScale(1, 0)
-	elseif p1 == "BL" then
+	elseif Str == "BL" then
 		_Vector2 = Vector2.new(0, 1)
 		_UDim2 = UDim2.fromScale(0, 1)
 	else
@@ -85,7 +89,7 @@ local function createZeroSizeCornerChrome(p1, Handle, Visible)
 end
 
 return function(p1)
-	-- upvalues: ResponsiveModule (copy), UseTextOverlayPreviewGesturesModule (copy), createZeroSizeCornerChrome (copy), createBorderCornerHandle (copy), ReactModule (copy), View (copy), _Color3_1 (copy), FoundationModule (copy), Icon (copy), BuilderIconsModule (copy), Style (copy)
+	-- upvalues: ResponsiveModule (copy), UseTextOverlayPreviewGesturesModule (copy), createZeroSizeCornerChrome (copy), createBorderCornerHandle (copy), ReactModule (copy), View (copy), _Color3_1 (copy), FoundationModule (copy), Icon (copy), BuilderIconsModule (copy), Properties (copy)
 	local UsePreferredInputResult = ResponsiveModule.usePreferredInput()
 	local UseTextOverlayPreviewGesturesModuleResult = UseTextOverlayPreviewGesturesModule({
 		enabled = true,
@@ -98,7 +102,7 @@ return function(p1)
 		onRotationChanged = p1.onRotationChanged
 	})
 	local IsUsePreferredInputResultMatch = UsePreferredInputResult == ResponsiveModule.Input.Pointer
-	local config = {
+	local HandleInfo = {
 		HandleTL = createZeroSizeCornerChrome("TL", createBorderCornerHandle("TL", UseTextOverlayPreviewGesturesModuleResult.onResizeHandleInputBegan, IsUsePreferredInputResultMatch), p1.visible),
 		HandleTR = createZeroSizeCornerChrome("TR", createBorderCornerHandle("TR", UseTextOverlayPreviewGesturesModuleResult.onResizeHandleInputBegan, IsUsePreferredInputResultMatch), p1.visible),
 		HandleBL = createZeroSizeCornerChrome("BL", createBorderCornerHandle("BL", UseTextOverlayPreviewGesturesModuleResult.onResizeHandleInputBegan, IsUsePreferredInputResultMatch), p1.visible),
@@ -106,7 +110,7 @@ return function(p1)
 	}
 	
 	if IsUsePreferredInputResultMatch and p1.onRotationChanged ~= nil then
-		config.RotateChrome = ReactModule.createElement("Frame", {
+		HandleInfo.RotateChrome = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			ZIndex = 10,
@@ -131,7 +135,7 @@ return function(p1)
 					Position = UDim2.fromScale(0.5, 0.5),
 					name = BuilderIconsModule.Icon.ArrowSpinClockwise,
 					size = FoundationModule.Enums.IconSize.Small,
-					style = Style
+					style = Properties
 				}),
 				HitArea = ReactModule.createElement("ImageButton", {
 					Active = true,
@@ -144,5 +148,5 @@ return function(p1)
 			})
 		})
 	end
-	return ReactModule.createElement(ReactModule.Fragment, nil, config)
+	return ReactModule.createElement(ReactModule.Fragment, nil, HandleInfo)
 end

@@ -1,10 +1,14 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local OtterModule = require(Parent.Otter)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 local ControlStateModule = require(Foundation.Enums.ControlState)
 local FlagsModule = require(Foundation.Utility.Flags)
+local InputSizeModule = require(Foundation.Enums.InputSize)
 local ScrimModule = require(script.Parent.Scrim)
 local ScrollViewModule = require(Foundation.Components.ScrollView)
 local StateLayerAffordanceModule = require(Foundation.Enums.StateLayerAffordance)
@@ -16,15 +20,15 @@ local UsePreferredInputModule = require(Foundation.Utility.usePreferredInput)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local config = {
+local Data = {
 	scrimBottomInset = 0,
 	testId = "--foundation-overflow-scroll-container",
-	size = require(Foundation.Enums.InputSize).Medium
+	size = InputSizeModule.Medium
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), UsePreferredInputModule (copy), UseClippingRectModule (copy), ReactOtterModule (copy), OtterModule (copy), ControlStateModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ScrollViewModule (copy), StateLayerAffordanceModule (copy), VisibilityModule (copy), FlagsModule (copy), ScrimModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), ReactModule (copy), UsePreferredInputModule (copy), UseClippingRectModule (copy), ReactOtterModule (copy), OtterModule (copy), ControlStateModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ScrollViewModule (copy), StateLayerAffordanceModule (copy), VisibilityModule (copy), FlagsModule (copy), ScrimModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
@@ -43,8 +47,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		
 		if Current then
 			Current.CanvasPosition = Vector2.new(X, 0)
-			
-			return
 		end
 	end)
 	local UseResult = ReactModule.useCallback(function(ScrollFrame)
@@ -54,22 +56,20 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		if ScrollFrame.AbsoluteWindowSize.X ~= 0 then
 			UseStateResult2_1(ScrollFrame.CanvasPosition.X > 0)
 			UseStateResult2(ScrollFrame.AbsoluteWindowSize.X + ScrollFrame.CanvasPosition.X < ScrollFrame.AbsoluteCanvasSize.X - 1)
-			
-			return
 		end
 	end, {})
-	local UseResult1 = ReactModule.useCallback(function(p2: number)
+	local UseResult1 = ReactModule.useCallback(function(A: number)
 		-- upvalues: UseRefResult (copy), UseMotorResult (copy), OtterModule (upval), UseTokensModuleResult (copy)
 		local Current = UseRefResult.current
 		
 		if not Current then return end
 		local Largest = math.max(Current.AbsoluteCanvasSize.X - Current.AbsoluteWindowSize.X, 0)
 		local ScaledX = Current.AbsoluteWindowSize.X * 0.19999999999999996
-		local NewX = Current.CanvasPosition.X + p2 * (Current.AbsoluteWindowSize.X * 0.8)
+		local NewX = Current.CanvasPosition.X + A * (Current.AbsoluteWindowSize.X * 0.8)
 		
-		if p2 > 0 and Largest - NewX <= ScaledX then
+		if A > 0 and Largest - NewX <= ScaledX then
 			NewX = Largest
-		elseif p2 < 0 and NewX <= ScaledX then
+		elseif A < 0 and NewX <= ScaledX then
 			NewX = 0
 		end
 		UseMotorResult(OtterModule.ease(math.clamp(NewX, 0, Largest), {

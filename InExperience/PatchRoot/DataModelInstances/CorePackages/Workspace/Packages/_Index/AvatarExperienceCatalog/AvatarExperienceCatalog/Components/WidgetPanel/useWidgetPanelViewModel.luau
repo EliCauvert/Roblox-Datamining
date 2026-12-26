@@ -1,4 +1,7 @@
-﻿local CollectionService = game:GetService("CollectionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local CollectionService = game:GetService("CollectionService")
 local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
@@ -82,18 +85,15 @@ return function(Frame)
 		local Current = UseRefResult3.current
 		local Current1 = UseRefResult4.current
 		
-		for _, value in List do
-			local CurrentEntry = Current[value.Name]
-			local CurrentEntry1 = nil
-			
-			if not CurrentEntry then
-				local Attribute = value:GetAttribute(Constants.ItemIndex)
-				CurrentEntry1 = if typeof(Attribute) == "number" then Current1[Attribute] else nil
-				CurrentEntry = CurrentEntry1 == nil
-			end
-			if not CurrentEntry then
-				CatalogAnalytics.widgetInteractionV2(CurrentEntry1, WidgetConstantsModule.ActionType.IMPRESSION)
-				Current[value.Name] = true
+		for _, Value in List do
+			if not Current[Value.Name] then
+				local Attribute = Value:GetAttribute(Constants.ItemIndex)
+				local CurrentEntry = if typeof(Attribute) == "number" then Current1[Attribute] else nil
+				
+				if CurrentEntry ~= nil then
+					CatalogAnalytics.widgetInteractionV2(CurrentEntry, WidgetConstantsModule.ActionType.IMPRESSION)
+					Current[Value.Name] = true
+				end
 			end
 		end
 	end, { CatalogAnalytics })
@@ -106,9 +106,9 @@ return function(Frame)
 		end
 		local List = {}
 		
-		for _, value in Tagged do
-			if value:IsDescendantOf(Ancestor) then
-				table.insert(List, value)
+		for _, Value in Tagged do
+			if Value:IsDescendantOf(Ancestor) then
+				table.insert(List, Value)
 			end
 		end
 		return List
@@ -123,11 +123,11 @@ return function(Frame)
 	local Children = {}
 	local Current = {}
 	
-	for LayoutOrder, value in OrderedWidgetsModule do
-		local Widget = value.widget
-		local Position: number = value.position
+	for LayoutOrder, Value in OrderedWidgetsModule do
+		local Widget = Value.widget
+		local Position: number = Value.position
 		local Largest = math.max(Widget.template.previewColumns or 1, 1)
-		local WidgetAnalyticsInfo = {
+		local WidgetInfo = {
 			requestId = Widget.requestId,
 			widgetPosition = Position,
 			widgetId = Widget.id,
@@ -135,7 +135,7 @@ return function(Frame)
 			widgetAbsPosition = (Position - 1) * Largest,
 			widgetItemIds = GetWidgetItemIdsFromWidgetInfoModule(Widget, Largest)
 		}
-		Current[Position] = WidgetAnalyticsInfo
+		Current[Position] = WidgetInfo
 		Children[Widget.id] = ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = LayoutOrder }, {
 			Widget = ReactModule.createElement(CatalogGridWidget, {
 				widgetRow = Position,
@@ -144,7 +144,7 @@ return function(Frame)
 				rowCount = Widget.template.previewRows,
 				rowHeight = SmallMetrics.itemWidth,
 				itemSize = Vector2.new(SmallMetrics.itemWidth, SmallMetrics.itemWidth),
-				widgetAnalyticsInfo = WidgetAnalyticsInfo,
+				widgetAnalyticsInfo = WidgetInfo,
 				itemDetailsPeekViewRefs = Frame.itemDetailsPeekViewRefs,
 				rowWidth = if UseStateResult1 > 0 then UseStateResult1 else nil
 			})

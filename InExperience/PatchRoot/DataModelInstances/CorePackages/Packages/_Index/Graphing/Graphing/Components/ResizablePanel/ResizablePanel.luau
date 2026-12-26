@@ -1,4 +1,7 @@
-﻿local Graphing = script:FindFirstAncestor("Graphing")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local Graphing = script:FindFirstAncestor("Graphing")
 local Parent = Graphing.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -41,8 +44,6 @@ function ResizablePanel(p1)
 		if p1.SetRect then
 			assert(p1.SetRect, "props.SetRect was nil")
 			p1.SetRect(Rect.new(Vector.X, Vector.Y, Vector.X + p1.Rect.Width, Vector.Y + p1.Rect.Height))
-			
-			return
 		end
 	end, { p1.Rect, p1.SetRect })
 	local UseResult1 = ReactModule.useCallback(function(Vector)

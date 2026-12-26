@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 20.1ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local DependenciesModule = require(Squads.dependencies)
 local Parent = Squads.Parent
 local CrossExperienceVoiceModule = require(Parent.CrossExperienceVoice)
@@ -77,27 +80,27 @@ return function(p1)
 	local IsNumberMatch = Number == p1.user.userId
 	local v1 = false
 	local v2 = false
-	local v3 = false
-	local v4 = false
-	local v5 = false
-	local v6 = false
+	local Enabled = false
+	local Enabled1 = false
+	local Enabled2 = false
+	local Enabled3 = false
 	local IsVoiceChangerActive = false
 	
 	if GetFFlagEnableCrossExpVoiceFunction() then
 		local UseIsVoiceConnectedResult = UseIsVoiceConnectedFunction()
 		local UseIsMicPermissionsErrorResult = UseIsMicPermissionsErrorFunction()
 		local UseParticipantResult = UseParticipantFunction(p1.user.userId)
-		v5 = UseIsVoiceConnectingFunction() and IsNumberMatch
+		Enabled2 = UseIsVoiceConnectingFunction() and IsNumberMatch
 		v1 = UseIsActiveParticipantFunction(p1.user.userId)
 		local UseIsLocalPlayerPartyVoiceEligibleResult = UseIsLocalPlayerPartyVoiceEligibleFunction()
 		local UseIsUserPartyVoiceEligibleResult = UseIsUserPartyVoiceEligibleFunction(p1.user.userId)
 		local IsUseIsCurrentSquadPartyVoiceEligibleResult = UseIsCurrentSquadPartyVoiceEligibleFunction() == true
 		local IsUseIsParticipantMutedLocallyResult = UseIsParticipantMutedLocallyFunction(p1.user.userId) == true
-		v6 = UseIsUserPartyVoiceEligibleResult and (IsUseIsCurrentSquadPartyVoiceEligibleResult and (not IsNumberMatch and IsUseIsParticipantMutedLocallyResult))
-		v4 = UseIsParticipantMutedFunction(p1.user.userId) and not v6
+		Enabled3 = UseIsUserPartyVoiceEligibleResult and (IsUseIsCurrentSquadPartyVoiceEligibleResult and (not IsNumberMatch and IsUseIsParticipantMutedLocallyResult))
+		Enabled1 = UseIsParticipantMutedFunction(p1.user.userId) and not Enabled3
 		local IsUseIsParticipantInOtherAudioContextResult = UseIsParticipantInOtherAudioContextFunction(Number, p1.user.userId) == true
 		v2 = IsUseIsCurrentSquadPartyVoiceEligibleResult and (UseIsLocalPlayerPartyVoiceEligibleResult and (UseIsUserPartyVoiceEligibleResult and (not UseIsVoiceConnectedResult or (not UseParticipantResult or (IsUseIsParticipantInOtherAudioContextResult or UseIsMicPermissionsErrorResult)))))
-		v3 = IsUseIsCurrentSquadPartyVoiceEligibleResult and (UseIsLocalPlayerPartyVoiceEligibleResult and not UseIsUserPartyVoiceEligibleResult)
+		Enabled = IsUseIsCurrentSquadPartyVoiceEligibleResult and (UseIsLocalPlayerPartyVoiceEligibleResult and not UseIsUserPartyVoiceEligibleResult)
 		IsVoiceChangerActive = if FFlagEnablePartyVoiceChangersInLua and UseParticipantResult then UseParticipantResult.isVoiceChangerActive else false
 	end
 	local UseMemoResult = React.useMemo(function()
@@ -113,53 +116,61 @@ return function(p1)
 			if v1 then
 				UseMemoResult.cancel()
 				UseAnimatedTransparencyResult2(0)
-				
-				return
 			else
 				UseMemoResult.call(1)
 			end
 		end
 	end, { v1 })
 	local UseMemoResult1 = React.useMemo(function()
-		-- upvalues: p1 (copy), SquadUserPartyStatusModule (upval), UseLocalizationResult (copy), IsConnecting (copy), v5 (ref), LastLocation1 (ref)
-		return if p1.user.partyStatus == SquadUserPartyStatusModule.NoResponse then UseLocalizationResult.noResponseText elseif p1.user.partyStatus == SquadUserPartyStatusModule.Invited then UseLocalizationResult.invitedText elseif IsConnecting or v5 then UseLocalizationResult.connectingText else LastLocation1
+		-- upvalues: p1 (copy), SquadUserPartyStatusModule (upval), UseLocalizationResult (copy), IsConnecting (copy), Enabled2 (ref), LastLocation1 (ref)
+		return if p1.user.partyStatus == SquadUserPartyStatusModule.NoResponse then UseLocalizationResult.noResponseText elseif p1.user.partyStatus == SquadUserPartyStatusModule.Invited then UseLocalizationResult.invitedText elseif IsConnecting or Enabled2 then UseLocalizationResult.connectingText else LastLocation1
 	end, {
-		p1.user and p1.user.partyStatus, LastLocation1, IsConnecting, v5,
+		p1.user and p1.user.partyStatus, LastLocation1, IsConnecting, Enabled2,
 		UseLocalizationResult.noResponse, UseLocalizationResult.invitedText,
 		UseLocalizationResult.connectingText
 	})
 	local UseMemoResult2 = React.useMemo(function()
-		-- upvalues: p1 (copy), SquadUserPartyStatusModule (upval), React (upval), Foundation (upval), IconSize (upval), UseTokensResult (copy), FFlagSquadsEnableFoundationTestIdsModule (upval), SocialName (copy), IsConnecting (copy), v5 (ref), IsUserPresenceTypeMatch (copy)
-		return if p1.user.partyStatus == SquadUserPartyStatusModule.Invited then React.createElement(Foundation.View, { tag = "auto-xy" }, {
-			LoadingIcon = React.createElement(Foundation.Loading, {
-				LayoutOrder = 1,
-				size = IconSize.Small,
-				Padding = UseTokensResult.Padding.XSmall,
-				testId = if FFlagSquadsEnableFoundationTestIdsModule then `{SocialName}--loading` else nil
+		-- upvalues: p1 (copy), SquadUserPartyStatusModule (upval), React (upval), Foundation (upval), IconSize (upval), UseTokensResult (copy), FFlagSquadsEnableFoundationTestIdsModule (upval), SocialName (copy), IsConnecting (copy), Enabled2 (ref), IsUserPresenceTypeMatch (copy)
+		if p1.user.partyStatus == SquadUserPartyStatusModule.Invited then
+			return React.createElement(Foundation.View, { tag = "auto-xy" }, {
+				LoadingIcon = React.createElement(Foundation.Loading, {
+					LayoutOrder = 1,
+					size = IconSize.Small,
+					Padding = UseTokensResult.Padding.XSmall,
+					testId = if FFlagSquadsEnableFoundationTestIdsModule then `{SocialName}--loading` else nil
+				})
 			})
-		}) elseif p1.user.partyStatus == SquadUserPartyStatusModule.NoResponse then nil elseif IsConnecting or v5 then React.createElement(Foundation.View, { tag = "auto-xy" }, {
-			LoadingIcon = React.createElement(Foundation.Loading, {
-				LayoutOrder = 1,
-				size = IconSize.Small,
-				Padding = UseTokensResult.Padding.XSmall,
-				testId = if FFlagSquadsEnableFoundationTestIdsModule then `{SocialName}--loading` else nil
+		elseif p1.user.partyStatus == SquadUserPartyStatusModule.NoResponse then
+			return nil
+		elseif IsConnecting or Enabled2 then
+			return React.createElement(Foundation.View, { tag = "auto-xy" }, {
+				LoadingIcon = React.createElement(Foundation.Loading, {
+					LayoutOrder = 1,
+					size = IconSize.Small,
+					Padding = UseTokensResult.Padding.XSmall,
+					testId = if FFlagSquadsEnableFoundationTestIdsModule then `{SocialName}--loading` else nil
+				})
 			})
-		}) elseif IsUserPresenceTypeMatch then React.createElement(Foundation.Icon, {
-			LayoutOrder = 1,
-			name = "icons/common/play",
-			size = IconSize.Small,
-			style = UseTokensResult.Color.Content.Emphasis,
-			testId = if FFlagSquadsEnableFoundationTestIdsModule then `{SocialName}--in-game-icon` else nil
-		}) else nil
+		elseif IsUserPresenceTypeMatch then
+			return React.createElement(Foundation.Icon, {
+				LayoutOrder = 1,
+				name = "icons/common/play",
+				size = IconSize.Small,
+				style = UseTokensResult.Color.Content.Emphasis,
+				testId = if FFlagSquadsEnableFoundationTestIdsModule then `{SocialName}--in-game-icon` else nil
+			})
+		else
+			return nil
+		end
 	end, {
 		p1.user and p1.user.partyStatus,
 		IsConnecting,
-		v5,
+		Enabled2,
 		IsUserPresenceTypeMatch,
 		SocialName
 	})
 	local UseMemoResult3 = React.useMemo(function()
-		-- upvalues: CombinedNameFromId (ref), React (upval), UseTokensResult (copy), p1 (copy), Foundation (upval), IconSize (upval), FFlagSquadsEnableFoundationTestIdsModule (upval), SocialName (copy), v6 (ref), v4 (ref), v2 (ref), v3 (ref), FFlagEnablePartyVoiceChangersInLua (upval), IsVoiceChangerActive (ref), BuilderIconsModule (upval), FFlagEnableBlackbirdCheck (upval), UseIsRobloxSubscriberResult (copy)
+		-- upvalues: CombinedNameFromId (ref), React (upval), UseTokensResult (copy), p1 (copy), Foundation (upval), IconSize (upval), FFlagSquadsEnableFoundationTestIdsModule (upval), SocialName (copy), Enabled3 (ref), Enabled1 (ref), v2 (ref), Enabled (ref), FFlagEnablePartyVoiceChangersInLua (upval), IsVoiceChangerActive (ref), BuilderIconsModule (upval), FFlagEnableBlackbirdCheck (upval), UseIsRobloxSubscriberResult (copy)
 		return if CombinedNameFromId == "" then nil else React.createElement("Frame", {
 			BackgroundTransparency = 1,
 			LayoutOrder = 1,
@@ -179,14 +190,14 @@ return function(p1)
 				style = UseTokensResult.Color.Extended.Red.Red_800,
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then `{SocialName}--blocked-icon` else nil
 			}) else nil,
-			MutedLocallyIcon = if v6 then React.createElement(Foundation.Icon, {
+			MutedLocallyIcon = if Enabled3 then React.createElement(Foundation.Icon, {
 				LayoutOrder = 2,
 				name = "icons/controls/voice/microphone_off_small_dark",
 				size = IconSize.Small,
 				style = UseTokensResult.Color.Extended.Red.Red_800,
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then `{SocialName}--muted-locally-icon` else nil
 			}) else nil,
-			MutedIcon = if v4 then React.createElement(Foundation.Icon, {
+			MutedIcon = if Enabled1 then React.createElement(Foundation.Icon, {
 				LayoutOrder = 3,
 				name = "icons/controls/microphoneMute_small",
 				size = IconSize.Small,
@@ -200,7 +211,7 @@ return function(p1)
 				style = UseTokensResult.Color.Content.Emphasis,
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then `{SocialName}--not-voice-participant-icon` else nil
 			}) else nil,
-			NotEligibleVoiceParticipant = if v3 then React.createElement(Foundation.Icon, {
+			NotEligibleVoiceParticipant = if Enabled then React.createElement(Foundation.Icon, {
 				LayoutOrder = 5,
 				name = "icons/controls/headphoneDeafen_small",
 				size = IconSize.Small,
@@ -267,7 +278,8 @@ return function(p1)
 			}) else nil
 		})
 	end, {
-		CombinedNameFromId, v4, v6, p1.isBlocked, UseTokensResult, v2, v3,
+		CombinedNameFromId, Enabled1, Enabled3, p1.isBlocked, UseTokensResult, v2,
+		Enabled,
 		if FFlagEnablePartyVoiceChangersInLua then IsVoiceChangerActive else nil,
 		if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberResult else nil,
 		SocialName
@@ -304,12 +316,12 @@ return function(p1)
 			})
 		})
 	end, {
-		IsConnecting, v5, IsUserPresenceTypeMatch,
+		IsConnecting, Enabled2, IsUserPresenceTypeMatch,
 		UseLocalizationResult.connectingText, LastLocation1, UseTokensResult,
 		UseMemoResult2, UseMemoResult1, SocialName
 	})
 	local UseSquadUserDropdownMenuButtonsModuleResult = UseSquadUserDropdownMenuButtonsModule(p1.user.userId, p1.isInExperience)
-	local Inverted: boolean = not IsNumberMatch and not (#UseSquadUserDropdownMenuButtonsModuleResult < 1)
+	local Inverted: boolean = not IsNumberMatch and #UseSquadUserDropdownMenuButtonsModuleResult >= 1
 	local HasFoundIndex = false
 	
 	if FFlagSquadMemberJoinDialogAndOverflowMenuModule then
@@ -317,7 +329,7 @@ return function(p1)
 		HasFoundIndex = table.find(UseSquadUserDropdownMenuButtonsModuleResult, "JoinButton") ~= nil
 	end
 	local OpenSquadVoiceAbuseReport = p1.openSquadVoiceAbuseReport
-	local IsConnecting1 = IsConnecting or (v5 or (p1.user.partyStatus == SquadUserPartyStatusModule.Invited or p1.user.partyStatus == SquadUserPartyStatusModule.NoResponse))
+	local IsConnecting1 = IsConnecting or (Enabled2 or (p1.user.partyStatus == SquadUserPartyStatusModule.Invited or p1.user.partyStatus == SquadUserPartyStatusModule.NoResponse))
 	local UseResult = React.useCallback(function()
 		-- upvalues: FFlagSquadMemberJoinDialogAndOverflowMenuModule (upval), HasFoundIndex (ref), p1 (copy)
 		if FFlagSquadMemberJoinDialogAndOverflowMenuModule and not HasFoundIndex then return end
@@ -366,7 +378,7 @@ return function(p1)
 				})
 			}, {})
 		}),
-		InactiveOverlay = if IsConnecting or (v2 or v5 or p1.user.partyStatus == SquadUserPartyStatusModule.Invited or p1.user.partyStatus == SquadUserPartyStatusModule.NoResponse) then React.createElement(Foundation.View, {
+		InactiveOverlay = if IsConnecting or (v2 or Enabled2 or p1.user.partyStatus == SquadUserPartyStatusModule.Invited or p1.user.partyStatus == SquadUserPartyStatusModule.NoResponse) then React.createElement(Foundation.View, {
 			tag = "size-full radius-medium",
 			backgroundStyle = {
 				Transparency = 0.25,
@@ -430,9 +442,9 @@ return function(p1)
 			UIStroke = React.createElement("UIStroke", {
 				Thickness = 1,
 				Color = UseTokensResult.Color.Stroke.Default.Color3,
-				Transparency = UseAnimatedTransparencyResult:map(function(p2: number)
+				Transparency = UseAnimatedTransparencyResult:map(function(A: number)
 					-- upvalues: UseTokensResult (copy)
-					return if p2 < 0.9 then 1 else UseTokensResult.Color.Stroke.Default.Transparency
+					return if A < 0.9 then 1 else UseTokensResult.Color.Stroke.Default.Transparency
 				end)
 			})
 		})

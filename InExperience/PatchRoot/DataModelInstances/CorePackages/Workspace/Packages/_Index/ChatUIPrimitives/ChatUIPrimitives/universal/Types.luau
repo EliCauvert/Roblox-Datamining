@@ -1,4 +1,7 @@
-﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local TModule = require(Parent.t)
 local FFlagExpChatIdentityDisplayColorModule = require(ChatUIPrimitives.Flags.FFlagExpChatIdentityDisplayColor)
@@ -33,8 +36,8 @@ local InterfaceResult2 = TModule.interface({
 			return false, ArrayResultResult2
 		end
 		if #List > 1 then
-			for _, value in List do
-				if value.system ~= nil then
+			for _, Value in List do
+				if Value.system ~= nil then
 					return false, "a system content must be the message's only content"
 				end
 			end
@@ -51,6 +54,16 @@ local InterfaceResult2 = TModule.interface({
 	})))
 })
 local StrictInterfaceResult = TModule.strictInterface({
+	state = TModule.literal("sending"),
+	attemptedAtUnixMilliseconds = TModule.number,
+	resolvedAtUnixMilliseconds = TModule.optional(TModule.number)
+})
+local StrictInterfaceResult1 = TModule.strictInterface({
+	state = TModule.literal("failed"),
+	attemptedAtUnixMilliseconds = TModule.number,
+	resolvedAtUnixMilliseconds = TModule.optional(TModule.number)
+})
+local StrictInterfaceResult2 = TModule.strictInterface({
 	kind = TModule.literal("draft"),
 	draft = InterfaceResult1,
 	author = TModule.optional(InterfaceResult)
@@ -65,21 +78,13 @@ local UnionResult = TModule.union(TModule.strictInterface({
 }), TModule.strictInterface({
 	direction = TModule.literal("outgoing"),
 	stableId = TModule.string,
-	payload = StrictInterfaceResult,
-	delivery = TModule.strictInterface({
-		state = TModule.literal("sending"),
-		attemptedAtUnixMilliseconds = TModule.number,
-		resolvedAtUnixMilliseconds = TModule.optional(TModule.number)
-	})
+	payload = StrictInterfaceResult2,
+	delivery = StrictInterfaceResult
 }), TModule.strictInterface({
 	direction = TModule.literal("outgoing"),
 	stableId = TModule.string,
-	payload = StrictInterfaceResult,
-	delivery = TModule.strictInterface({
-		state = TModule.literal("failed"),
-		attemptedAtUnixMilliseconds = TModule.number,
-		resolvedAtUnixMilliseconds = TModule.optional(TModule.number)
-	})
+	payload = StrictInterfaceResult2,
+	delivery = StrictInterfaceResult1
 }), TModule.strictInterface({
 	direction = TModule.literal("outgoing"),
 	stableId = TModule.string,

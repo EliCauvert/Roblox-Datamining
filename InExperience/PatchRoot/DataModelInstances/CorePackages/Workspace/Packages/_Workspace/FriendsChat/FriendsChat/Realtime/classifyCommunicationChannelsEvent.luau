@@ -1,6 +1,9 @@
-﻿local CommunicationChannelsTypesModule = require(script:FindFirstAncestor("FriendsChat").Parent.AppChat.CommunicationChannelsTypes)
-local config = { kind = "ignore", channelId = nil }
-local config1 = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local CommunicationChannelsTypesModule = require(script:FindFirstAncestor("FriendsChat").Parent.AppChat.CommunicationChannelsTypes)
+local IgnoreInfo = { kind = "ignore", channelId = nil }
+local Config = {
 	MessageCreated = "fetchMessage",
 	SystemMessageCreated = "fetchMessage",
 	ChannelDeleted = "removeConversation",
@@ -17,22 +20,22 @@ local config1 = {
 }
 
 return function(p1)
-	-- upvalues: config (copy), CommunicationChannelsTypesModule (copy), config1 (copy)
+	-- upvalues: IgnoreInfo (copy), CommunicationChannelsTypesModule (copy), Config (copy)
 	if p1 == nil then
-		return config
+		return IgnoreInfo
 	elseif p1.ChannelVertical ~= "PlatformChat" then
-		return config
+		return IgnoreInfo
 	elseif table.find(CommunicationChannelsTypesModule.ChannelTypeAllowlist, p1.ChannelType) == nil then
-		return config
+		return IgnoreInfo
 	else
-		local Entry = config1[p1.Type]
+		local Setting = Config[p1.Type]
 		
-		if Entry == nil then
-			return config
+		if Setting == nil then
+			return IgnoreInfo
 		else
 			local ChannelId = p1.ChannelId
 			
-			return if ChannelId == nil or ChannelId == "" then config else { kind = Entry, channelId = ChannelId }
+			return if ChannelId == nil or ChannelId == "" then IgnoreInfo else { kind = Setting, channelId = ChannelId }
 		end
 	end
 end

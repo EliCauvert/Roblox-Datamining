@@ -1,8 +1,11 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
+
+local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Object = require(Parent.LuauPolyfill).Object
-local DEV = ReactGlobalsModule.__DEV__
-local YOLO = ReactGlobalsModule.__YOLO__
+local Dev = ReactGlobalsModule.__DEV__
+local Yolo = ReactGlobalsModule.__YOLO__
 local Console = require(Parent.Shared).console
 local _ = require(script.Parent.ReactInternalTypes)
 local ReactFiberLaneModule = require(script.Parent.ReactFiberLane)
@@ -12,7 +15,7 @@ local IsSubsetOfLanesFunction = ReactFiberLaneModule.isSubsetOfLanes
 local MergeLanesFunction = ReactFiberLaneModule.mergeLanes
 local ReactFiberNewContextNewModule = nil
 
-local function _()
+local function enterDisallowedContextReadInDEV() --[[ Line: 115 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: ReactFiberNewContextNewModule (ref)
 	if not ReactFiberNewContextNewModule then
 		ReactFiberNewContextNewModule = require(script.Parent["ReactFiberNewContext.new"])
@@ -20,7 +23,7 @@ local function _()
 	ReactFiberNewContextNewModule.enterDisallowedContextReadInDEV()
 end
 
-local _ = function()
+local function exitDisallowedContextReadInDEV() --[[ Line: 121 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: ReactFiberNewContextNewModule (ref)
 	if not ReactFiberNewContextNewModule then
 		ReactFiberNewContextNewModule = require(script.Parent["ReactFiberNewContext.new"])
@@ -41,7 +44,7 @@ local DescribeError = require(Parent.Shared).describeError
 local ConsolePatchingDev = require(Parent.Shared).ConsolePatchingDev
 local DisableLogsFunction = ConsolePatchingDev.disableLogs
 local ReenableLogsFunction = ConsolePatchingDev.reenableLogs
-local ReactUpdateQueueModule = {
+local Module = {
 	UpdateState = 0,
 	ReplaceState = 1,
 	ForceUpdate = 2,
@@ -51,17 +54,17 @@ local Flag = false
 local Flag1: boolean? = nil
 local Shared = nil
 
-if DEV then
+if Dev then
 	Flag1 = false
 	Shared = nil
 	
-	function ReactUpdateQueueModule.resetCurrentlyProcessingQueue()
+	function Module.resetCurrentlyProcessingQueue()
 		-- upvalues: Shared (ref)
 		Shared = nil
 	end
 end
 local Buffer = table.create(210)
-local Count = 210
+local Index = 210
 
 for i = 1, 210 do
 	Buffer[i] = {
@@ -73,7 +76,7 @@ for i = 1, 210 do
 		next = nil
 	}
 end
-function ReactUpdateQueueModule.initializeUpdateQueue(p1)
+function Module.initializeUpdateQueue(p1)
 	p1.updateQueue = {
 		firstBaseUpdate = nil,
 		lastBaseUpdate = nil,
@@ -83,7 +86,7 @@ function ReactUpdateQueueModule.initializeUpdateQueue(p1)
 	}
 end
 
-function ReactUpdateQueueModule.cloneUpdateQueue(p1, p2)
+function Module.cloneUpdateQueue(p1, p2)
 	local UpdateQueue = p1.updateQueue
 	
 	if p2.updateQueue == UpdateQueue then
@@ -91,12 +94,12 @@ function ReactUpdateQueueModule.cloneUpdateQueue(p1, p2)
 	end
 end
 
-function ReactUpdateQueueModule.createUpdate(EventTime, Lane, Payload, Callback)
-	-- upvalues: Count (ref), Buffer (copy)
-	if Count > 0 then
-		local BufferEntry = Buffer[Count]
-		Buffer[Count] = nil
-		Count -= 1
+function Module.createUpdate(EventTime, Lane, Payload, Callback)
+	-- upvalues: Index (ref), Buffer (copy)
+	if Index > 0 then
+		local BufferEntry = Buffer[Index]
+		Buffer[Index] = nil
+		Index -= 1
 		BufferEntry.eventTime = EventTime
 		BufferEntry.lane = Lane
 		BufferEntry.tag = 0
@@ -116,8 +119,8 @@ function ReactUpdateQueueModule.createUpdate(EventTime, Lane, Payload, Callback)
 	end
 end
 
-function ReactUpdateQueueModule.enqueueUpdate(p1, Pending)
-	-- upvalues: DEV (copy), Shared (ref), Flag1 (ref), Console (copy)
+function Module.enqueueUpdate(p1, Pending)
+	-- upvalues: Dev (copy), Shared (ref), Flag1 (ref), Console (copy)
 	local UpdateQueue = p1.updateQueue
 	
 	if UpdateQueue == nil then return end
@@ -132,13 +135,13 @@ function ReactUpdateQueueModule.enqueueUpdate(p1, Pending)
 	end
 	Shared1.pending = Pending
 	
-	if DEV and Shared == Shared1 and not Flag1 then
+	if Dev and Shared == Shared1 and not Flag1 then
 		Console.error("An update (setState, replaceState, or forceUpdate) was scheduled from inside an update function. Update functions should be pure, with zero side-effects. Consider using componentDidUpdate or a callback.")
 		Flag1 = true
 	end
 end
 
-function ReactUpdateQueueModule.enqueueCapturedUpdate(p1, LastBaseUpdate)
+function Module.enqueueCapturedUpdate(p1, LastBaseUpdate)
 	local UpdateQueue = p1.updateQueue
 	local Alternate = p1.alternate
 	
@@ -157,7 +160,7 @@ function ReactUpdateQueueModule.enqueueCapturedUpdate(p1, LastBaseUpdate)
 			else
 				local Next = FirstBaseUpdate1
 				repeat
-					local config = {
+					local Data = {
 						next = nil,
 						eventTime = Next.eventTime,
 						lane = Next.lane,
@@ -166,11 +169,11 @@ function ReactUpdateQueueModule.enqueueCapturedUpdate(p1, LastBaseUpdate)
 						callback = Next.callback
 					}
 					if v1 == nil then
-						v1 = config
-						FirstBaseUpdate = config
+						v1 = Data
+						FirstBaseUpdate = Data
 					else
-						v1.next = config
-						v1 = config
+						v1.next = Data
+						v1 = Data
 					end
 					Next = Next.next
 				until Next == nil
@@ -205,7 +208,7 @@ function ReactUpdateQueueModule.enqueueCapturedUpdate(p1, LastBaseUpdate)
 end
 
 local function getStateFromUpdate(p1, _, Update, Tbl, p2, _)
-	-- upvalues: DEV (copy), ReactFiberNewContextNewModule (ref), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), YOLO (copy), DescribeError (copy), ReenableLogsFunction (copy), ShouldCapture (copy), DidCapture (copy), EnableAllocationTrims (copy), Object (copy), Flag (ref)
+	-- upvalues: Dev (copy), ReactFiberNewContextNewModule (ref), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), Yolo (copy), DescribeError (copy), ReenableLogsFunction (copy), ShouldCapture (copy), DidCapture (copy), EnableAllocationTrims (copy), Object (copy), Flag (ref), enterDisallowedContextReadInDEV (copy), exitDisallowedContextReadInDEV (copy)
 	local Tag = Update.tag
 	
 	if Tag == 1 then
@@ -214,21 +217,18 @@ local function getStateFromUpdate(p1, _, Update, Tbl, p2, _)
 		if type(PayloadFunction1) ~= "function" then
 			return PayloadFunction1
 		end
-		if DEV then
-			if not ReactFiberNewContextNewModule then
-				ReactFiberNewContextNewModule = require(script.Parent["ReactFiberNewContext.new"])
-			end
-			ReactFiberNewContextNewModule.enterDisallowedContextReadInDEV()
+		if Dev then
+			enterDisallowedContextReadInDEV()
 		end
 		local PayloadResult = PayloadFunction1(Tbl, p2)
 		
-		if DEV then
+		if Dev then
 			if DebugRenderPhaseSideEffectsForStrictMode and bit32.band(p1.mode, StrictMode) ~= 0 then
 				DisableLogsFunction()
 				local v1 = nil
 				local Success = nil
 				
-				if YOLO then
+				if Yolo then
 					Success = true
 					PayloadFunction1(Tbl, p2)
 				else
@@ -240,10 +240,7 @@ local function getStateFromUpdate(p1, _, Update, Tbl, p2, _)
 					error(v1)
 				end
 			end
-			if not ReactFiberNewContextNewModule then
-				ReactFiberNewContextNewModule = require(script.Parent["ReactFiberNewContext.new"])
-			end
-			ReactFiberNewContextNewModule.exitDisallowedContextReadInDEV()
+			exitDisallowedContextReadInDEV()
 		end
 		return PayloadResult
 	elseif Tag == 3 or Tag == 0 then
@@ -254,21 +251,18 @@ local function getStateFromUpdate(p1, _, Update, Tbl, p2, _)
 		local Payload = nil
 		
 		if type(PayloadFunction) == "function" then
-			if DEV then
-				if not ReactFiberNewContextNewModule then
-					ReactFiberNewContextNewModule = require(script.Parent["ReactFiberNewContext.new"])
-				end
-				ReactFiberNewContextNewModule.enterDisallowedContextReadInDEV()
+			if Dev then
+				enterDisallowedContextReadInDEV()
 			end
 			Payload = PayloadFunction(Tbl, p2)
 			
-			if DEV then
+			if Dev then
 				if DebugRenderPhaseSideEffectsForStrictMode and bit32.band(p1.mode, StrictMode) ~= 0 then
 					DisableLogsFunction()
 					local v2 = nil
 					local Success1 = nil
 					
-					if YOLO then
+					if Yolo then
 						Success1 = true
 						PayloadFunction(Tbl, p2)
 					else
@@ -280,15 +274,20 @@ local function getStateFromUpdate(p1, _, Update, Tbl, p2, _)
 						error(v2)
 					end
 				end
-				if not ReactFiberNewContextNewModule then
-					ReactFiberNewContextNewModule = require(script.Parent["ReactFiberNewContext.new"])
-				end
-				ReactFiberNewContextNewModule.exitDisallowedContextReadInDEV()
+				exitDisallowedContextReadInDEV()
 			end
 		else
 			Payload = PayloadFunction
 		end
-		return if Payload == nil then Tbl elseif EnableAllocationTrims then Object.assign(if type(Tbl) == "table" and getmetatable(Tbl) == nil then table.clone(Tbl) else Object.assign({}, Tbl), Payload) else Object.assign({}, Tbl, Payload)
+		if Payload == nil then
+			return Tbl
+		elseif EnableAllocationTrims then
+			local Copy = if type(Tbl) == "table" and getmetatable(Tbl) == nil then table.clone(Tbl) else Object.assign({}, Tbl)
+			
+			return Object.assign(Copy, Payload)
+		else
+			return Object.assign({}, Tbl, Payload)
+		end
 	elseif Tag == 2 then
 		Flag = true
 		
@@ -298,14 +297,14 @@ local function getStateFromUpdate(p1, _, Update, Tbl, p2, _)
 	end
 end
 
-ReactUpdateQueueModule.getStateFromUpdate = getStateFromUpdate
+Module.getStateFromUpdate = getStateFromUpdate
 
-function ReactUpdateQueueModule.processUpdateQueue(p1, p2, p3, p4)
-	-- upvalues: Flag (ref), DEV (copy), Shared (ref), NoLanes (copy), IsSubsetOfLanesFunction (copy), MergeLanesFunction (copy), NoLane (copy), getStateFromUpdate (copy), Callback (copy), MarkSkippedUpdateLanesFunction (copy)
+function Module.processUpdateQueue(p1, p2, p3, p4)
+	-- upvalues: Flag (ref), Dev (copy), Shared (ref), NoLanes (copy), IsSubsetOfLanesFunction (copy), MergeLanesFunction (copy), NoLane (copy), getStateFromUpdate (copy), Callback (copy), MarkSkippedUpdateLanesFunction (copy)
 	local UpdateQueue = p1.updateQueue
 	Flag = false
 	
-	if DEV then
+	if Dev then
 		Shared = UpdateQueue.shared
 	end
 	local FirstBaseUpdate = UpdateQueue.firstBaseUpdate
@@ -351,7 +350,7 @@ function ReactUpdateQueueModule.processUpdateQueue(p1, p2, p3, p4)
 			local EventTime = Next.eventTime
 			if IsSubsetOfLanesFunction(p4, Lane) then
 				if LastBaseUpdate2 ~= nil then
-					local config = {
+					local Data = {
 						next = nil,
 						eventTime = EventTime,
 						lane = NoLane,
@@ -359,8 +358,8 @@ function ReactUpdateQueueModule.processUpdateQueue(p1, p2, p3, p4)
 						payload = Next.payload,
 						callback = Next.callback
 					}
-					LastBaseUpdate2.next = config
-					LastBaseUpdate2 = config
+					LastBaseUpdate2.next = Data
+					LastBaseUpdate2 = Data
 				end
 				BaseState = getStateFromUpdate(p1, UpdateQueue, Next, BaseState, p2, p3)
 				
@@ -375,7 +374,7 @@ function ReactUpdateQueueModule.processUpdateQueue(p1, p2, p3, p4)
 					end
 				end
 			else
-				local config = {
+				local Data = {
 					next = nil,
 					eventTime = EventTime,
 					lane = Lane,
@@ -385,12 +384,12 @@ function ReactUpdateQueueModule.processUpdateQueue(p1, p2, p3, p4)
 				}
 				
 				if LastBaseUpdate2 == nil then
-					FirstBaseUpdate1 = config
-					LastBaseUpdate2 = config
+					FirstBaseUpdate1 = Data
+					LastBaseUpdate2 = Data
 					BaseState1 = BaseState
 				else
-					LastBaseUpdate2.next = config
-					LastBaseUpdate2 = config
+					LastBaseUpdate2.next = Data
+					LastBaseUpdate2 = Data
 				end
 				Lanes = MergeLanesFunction(Lanes, Lane)
 			end
@@ -400,8 +399,9 @@ function ReactUpdateQueueModule.processUpdateQueue(p1, p2, p3, p4)
 			local Pending1 = UpdateQueue.shared.pending
 			
 			if Pending1 == nil then break end
+			local Next1 = Pending1.next
 			Pending1.next = nil
-			Next = Pending1.next
+			Next = Next1
 			UpdateQueue.lastBaseUpdate = Pending1
 			UpdateQueue.shared.pending = nil
 		end
@@ -415,48 +415,45 @@ function ReactUpdateQueueModule.processUpdateQueue(p1, p2, p3, p4)
 		p1.lanes = Lanes
 		p1.memoizedState = BaseState
 	until true
-	if DEV then
+	if Dev then
 		Shared = nil
 	end
 end
 
-local _ = function(Callback: (any) -> (), p1)
+local function callCallback(Callback: (any) -> (), p1) --[[ Line: 706 | Recovered 1 call inlined by the compiler ]]
 	if type(Callback) ~= "function" then
 		error(string.format("Invalid argument passed as callback. Expected a function. Instead received: %s", (tostring(Callback))))
 	end
 	Callback(p1)
 end
 
-function ReactUpdateQueueModule.resetHasForceUpdateBeforeProcessing()
+function Module.resetHasForceUpdateBeforeProcessing()
 	-- upvalues: Flag (ref)
 	Flag = false
 end
 
-function ReactUpdateQueueModule.checkHasForceUpdateAfterProcessing()
+function Module.checkHasForceUpdateAfterProcessing()
 	-- upvalues: Flag (ref)
 	return Flag
 end
 
-function ReactUpdateQueueModule:commitUpdateQueue(p1, p2)
-	-- upvalues: Buffer (copy), Count (ref)
+function Module:commitUpdateQueue(p1, p2)
+	-- upvalues: Buffer (copy), Index (ref), callCallback (copy)
 	local Effects = p1.effects
 	p1.effects = nil
 	
 	if Effects ~= nil then
-		for _, effect in Effects do
-			local CallbackFunction: (any) -> () = effect.callback
+		for _, Effect in Effects do
+			local Callback: (any) -> () = Effect.callback
 			
-			if CallbackFunction ~= nil then
-				if type(CallbackFunction) ~= "function" then
-					error(string.format("Invalid argument passed as callback. Expected a function. Instead received: %s", (tostring(CallbackFunction))))
-				end
-				CallbackFunction(p2)
+			if Callback ~= nil then
+				callCallback(Callback, p2)
 			end
-			table.clear(effect)
-			table.insert(Buffer, effect)
-			Count += 1
+			table.clear(Effect)
+			table.insert(Buffer, Effect)
+			Index += 1
 		end
 	end
 end
 
-return ReactUpdateQueueModule
+return Module

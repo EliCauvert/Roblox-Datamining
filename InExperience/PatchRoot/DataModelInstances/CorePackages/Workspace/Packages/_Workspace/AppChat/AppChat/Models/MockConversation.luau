@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local GenerateStringIdFunction = require(Parent.AppCommonLib).GenerateStringId
 local OrderedMap = require(Parent.AppCommonLib).OrderedMap
@@ -18,10 +21,10 @@ local function sendingMessageSortPredicate(p1, p2): boolean
 	return p1.order < p2.order
 end
 
-local MockConversationModule = {}
-MockConversationModule.__index = MockConversationModule
+local Module = {}
+Module.__index = Module
 
-function MockConversationModule.mock(List)
+function Module.mock(List)
 	-- upvalues: ConversationModule (copy), OrderedMap (copy), getMessageId (copy), messageSortPredicate (copy), sendingMessageSortPredicate (copy), GenerateStringIdFunction (copy), ConstantsModule (copy), _DateTime (copy)
 	local NewConversation = ConversationModule.new()
 	NewConversation.messages = OrderedMap.new(getMessageId, messageSortPredicate)
@@ -46,8 +49,8 @@ function MockConversationModule.mock(List)
 	NewConversation.isDefaultTitle = true
 	
 	if List ~= nil then
-		for i, value in pairs(List) do
-			NewConversation[i] = value
+		for i, Value in pairs(List) do
+			NewConversation[i] = Value
 		end
 	end
 	setmetatable(NewConversation, { __index = ConversationModule })
@@ -55,4 +58,4 @@ function MockConversationModule.mock(List)
 	return NewConversation
 end
 
-return MockConversationModule
+return Module

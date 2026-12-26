@@ -1,4 +1,7 @@
-﻿local DiscoveryAvailability = script:FindFirstAncestor("DiscoveryAvailability")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local DiscoveryAvailability = script:FindFirstAncestor("DiscoveryAvailability")
 local Parent = DiscoveryAvailability.Parent
 local ReactModule = require(Parent.React)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
@@ -13,12 +16,13 @@ local FFlagLuaAppEnableSduiHomePage = SharedFlagsModule.FFlagLuaAppEnableSduiHom
 local GetStartupStore = if FFlagUseSignalsForStartup then require(Parent.StartupStore).GetStartupStore else nil
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local RetrievalStatus = require(Parent.Http).Enum.RetrievalStatus
+local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local _ = require(Parent.LuauPolyfill)
 local PromiseModule = require(Parent.Promise)
 local SignalsReactModule = require(Parent.SignalsReact)
 local SignalsModule = require(Parent.Signals)
 local SignalsModule1 = require(DiscoveryAvailability.Signals)
-local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
+local UseRoactServiceFunction = RobloxAppHooksModule.useRoactService
 local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
 local AppOmniRecommendationsRequest = require(Parent.RoactServiceTags).AppOmniRecommendationsRequest
 local AppLogging = require(Parent.RoactServiceTags).AppLogging
@@ -70,22 +74,26 @@ return function(Callback, Callback1)
 				DiscoveryEventErrorLogger.reportError("ClientCacheFallbackBannerRefreshError", "Current page is not the home page")
 				
 				return PromiseModule.reject()
-			elseif FFlagLuaAppEnableSduiHomePage then
-				local CallbackResult = Callback1()
-				
-				return if CallbackResult then CallbackResult:catch(function(Err)
-					-- upvalues: DiscoveryEventErrorLogger (upval), PromiseModule (upval)
-					DiscoveryEventErrorLogger.reportError("ClientCacheFallbackBannerRefreshError", "Error refreshing SDUI home page")
-					
-					return PromiseModule.reject(Err)
-				end) else PromiseModule.resolve()
-			else
+			elseif not FFlagLuaAppEnableSduiHomePage then
 				return UseDispatchResult(Callback(UseRoactServiceResult, UseRoactServiceResult1, AppPage.Home, nil, nil, OmniFeedConstants.OmniRecommendationsRequestIntent.ManualRefresh, UseRoactServiceResult2)):catch(function(Err)
 					-- upvalues: DiscoveryEventErrorLogger (upval), PromiseModule (upval)
 					DiscoveryEventErrorLogger.reportError("ClientCacheFallbackBannerRefreshError", "Error refreshing omni recommendations")
 					
 					return PromiseModule.reject(Err)
 				end)
+			else
+				local CallbackResult = Callback1()
+				
+				if CallbackResult then
+					return CallbackResult:catch(function(Err)
+						-- upvalues: DiscoveryEventErrorLogger (upval), PromiseModule (upval)
+						DiscoveryEventErrorLogger.reportError("ClientCacheFallbackBannerRefreshError", "Error refreshing SDUI home page")
+						
+						return PromiseModule.reject(Err)
+					end)
+				else
+					return PromiseModule.resolve()
+				end
 			end
 		end, {
 			UseDispatchResult, UseRoactServiceResult, UseRoactServiceResult1,

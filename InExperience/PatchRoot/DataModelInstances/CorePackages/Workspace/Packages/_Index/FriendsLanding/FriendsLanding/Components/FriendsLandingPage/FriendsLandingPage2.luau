@@ -1,4 +1,7 @@
-﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 22.5ms ]]
+
+local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local DependenciesModule = require(FriendsLanding.dependencies)
 local Parent = FriendsLanding.Parent
 local ReactModule = require(Parent.React)
@@ -62,7 +65,7 @@ local UseThemeBackgroundFunction = require(Parent.ThemeBackground).useThemeBackg
 local FFlagFixFriendsListGapInConnectionsHubModule = require(FriendsLanding.Flags.FFlagFixFriendsListGapInConnectionsHub)
 local FFlagFriendsPageAlwaysOpenPPV = require(Parent.SharedFlags).FFlagFriendsPageAlwaysOpenPPV
 local FFlagFriendsPageUserListEnabled = require(Parent.SharedFlags).FFlagFriendsPageUserListEnabled
-local Config = if require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled then { showInsignia = true } else nil
+local Flags = if require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled then { showInsignia = true } else nil
 local FFlagExtendScrollingFramesBySafeInsets = require(Parent.SharedFlags).FFlagExtendScrollingFramesBySafeInsets
 local FStringIsUserInTcEligibleCountryAmpFeature = require(Parent.SharedFlags).FStringIsUserInTcEligibleCountryAmpFeature
 local FStringCanAccessTrustedContactsAmpNameSpace = require(Parent.SharedFlags).FStringCanAccessTrustedContactsAmpNameSpace
@@ -73,10 +76,10 @@ local FFlagFriendsDeepLinkScrollToCandidates = require(Parent.SharedFlags).FFlag
 local PageSectionsModule = require(FriendsLanding.Friends.pageSections)
 local UseScrollToTargetOnceFunction = require(Parent.RobloxAppHooks).useScrollToTargetOnce
 local ResponsiveModule = require(Parent.Responsive)
-local config = { dampingRatio = 1, frequency = 2 }
+local Config = { dampingRatio = 1, frequency = 2 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), FriendsLandingContextModule (copy), FriendsLandingAnalyticsModule (copy), UseNavigationFunction (copy), UseDesignTokensFunction (copy), UseUiModeInfoFunction (copy), FFlagFixScalingOnFriendsLandingModule (copy), UseTokensFunction (copy), UseFocusGuiObjectFunction (copy), GetPageMarginFunction (copy), UseScreenSizeFunction (copy), UiMode (copy), FocusNavigationUtilsModule (copy), InputHandlersModule (copy), AppPage (copy), ReactFocusNavigationModule (copy), FocusNavigationEventNameEnum (copy), UseTextSizeOffsetFunction (copy), FFlagConnectionManagementChips (copy), AmpApiProvider (copy), FStringIsUserInTcEligibleCountryAmpFeature (copy), FStringCanAccessTrustedContactsAmpNameSpace (copy), AccessResponseEnum (copy), FFlagFriendsPageAlwaysOpenPPV (copy), ConvertUserPresenceTypeToStringFunction (copy), EnumScreensModule (copy), ButtonClickEventsModule (copy), ConstantsModule (copy), FriendTileModule (copy), DependencyArrayFunction (copy), OnFewestInteractionsSelection (copy), FFlagLogFriendsFilterPillTypeModule (copy), FFlagTrustedFriendCandidatesSection (copy), FFlagTrustedFriendCandidatesSectionIxpEnabledModule (copy), FilterStatesModule (copy), TrustedFriendCandidatesHostModule (copy), FFlagFriendsLandingRefreshKeepsFilter (copy), AppCommonLibModule (copy), GridMetrics (copy), FFlagFriendsDeepLinkScrollToCandidates (copy), UseAnimatedScrollToSelectionFunction (copy), config (copy), ResponsiveModule (copy), UseScrollToTargetOnceFunction (copy), FFlagExtendScrollingFramesBySafeInsets (copy), UseSignalStateFunction (copy), DisplayModule (copy), IsFromConnectionsHubModule (copy), UseThemeBackgroundFunction (copy), FFlagFixFriendsListGapInConnectionsHubModule (copy), UseFocusOnMountFunction (copy), FFlagFriendsPageUserListEnabled (copy), RoactModule (copy), HorizontalPageMargin (copy), RefreshScrollingFrame (copy), FilterByButtonModule (copy), EmptyResultsViewModule (copy), NoFriendsViewModule (copy), UserListLayoutAdaptor (copy), LayoutMode (copy), FFlagFriendsPageUserListCtaEnabledModule (copy), FriendsLandingCtaConfigModule (ref), Config (copy), CollectionGrid (copy), PageSectionsModule (copy), Button (copy), ButtonType (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), FriendsLandingContextModule (copy), FriendsLandingAnalyticsModule (copy), UseNavigationFunction (copy), UseDesignTokensFunction (copy), UseUiModeInfoFunction (copy), FFlagFixScalingOnFriendsLandingModule (copy), UseTokensFunction (copy), UseFocusGuiObjectFunction (copy), GetPageMarginFunction (copy), UseScreenSizeFunction (copy), UiMode (copy), FocusNavigationUtilsModule (copy), InputHandlersModule (copy), AppPage (copy), ReactFocusNavigationModule (copy), FocusNavigationEventNameEnum (copy), UseTextSizeOffsetFunction (copy), FFlagConnectionManagementChips (copy), AmpApiProvider (copy), FStringIsUserInTcEligibleCountryAmpFeature (copy), FStringCanAccessTrustedContactsAmpNameSpace (copy), AccessResponseEnum (copy), FFlagFriendsPageAlwaysOpenPPV (copy), ConvertUserPresenceTypeToStringFunction (copy), EnumScreensModule (copy), ButtonClickEventsModule (copy), ConstantsModule (copy), FriendTileModule (copy), DependencyArrayFunction (copy), OnFewestInteractionsSelection (copy), FFlagLogFriendsFilterPillTypeModule (copy), FFlagTrustedFriendCandidatesSection (copy), FFlagTrustedFriendCandidatesSectionIxpEnabledModule (copy), FilterStatesModule (copy), TrustedFriendCandidatesHostModule (copy), FFlagFriendsLandingRefreshKeepsFilter (copy), AppCommonLibModule (copy), GridMetrics (copy), FFlagFriendsDeepLinkScrollToCandidates (copy), UseAnimatedScrollToSelectionFunction (copy), Config (copy), ResponsiveModule (copy), UseScrollToTargetOnceFunction (copy), FFlagExtendScrollingFramesBySafeInsets (copy), UseSignalStateFunction (copy), DisplayModule (copy), IsFromConnectionsHubModule (copy), UseThemeBackgroundFunction (copy), FFlagFixFriendsListGapInConnectionsHubModule (copy), UseFocusOnMountFunction (copy), FFlagFriendsPageUserListEnabled (copy), RoactModule (copy), HorizontalPageMargin (copy), RefreshScrollingFrame (copy), FilterByButtonModule (copy), EmptyResultsViewModule (copy), NoFriendsViewModule (copy), UserListLayoutAdaptor (copy), LayoutMode (copy), FFlagFriendsPageUserListCtaEnabledModule (copy), FriendsLandingCtaConfigModule (ref), Flags (copy), CollectionGrid (copy), PageSectionsModule (copy), Button (copy), ButtonType (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		pageError = "CommonUI.Messages.Response.PageError",
 		successText = "Feature.Friends.Action.FriendRemoved",
@@ -94,13 +97,17 @@ return function(p1)
 	local PageMargin = GetPageMarginFunction(UseScreenSizeFunction().X)
 	local IsUiModeMatch = UseUiModeInfoResult.uiMode == UiMode.TenFoot
 	local IsCursor = FocusNavigationUtilsModule.useLastInputMode() == "Cursor"
-	local UseEventResult = ReactFocusNavigationModule.useEventHandler(FocusNavigationEventNameEnum.Search, (InputHandlersModule.onRelease(function(p2)
+	local UseEventHandlerFunction = ReactFocusNavigationModule.useEventHandler
+	local Search = FocusNavigationEventNameEnum.Search
+	local OnReleaseResult = InputHandlersModule.onRelease(function(p2)
 		-- upvalues: UseNavigationResult (copy), AppPage (upval)
 		p2:cancel()
 		UseNavigationResult.navigate(AppPage.UserSearch, { shouldShowUserSearchLandingPage = true })
-	end)))
+	end)
+	local UseEventHandlerResult = UseEventHandlerFunction(Search, OnReleaseResult)
+	local Size1600 = if IsUiModeMatch then UseDesignTokensResult.Size.Size_1600 else UseDesignTokensResult.Size.Size_2000
 	local UseTextSizeOffsetResult: number = UseTextSizeOffsetFunction()
-	local NewUseTextSizeOffsetResult = (if IsUiModeMatch then UseDesignTokensResult.Size.Size_1600 else UseDesignTokensResult.Size.Size_2000) + UseTextSizeOffsetResult * 3
+	local NewSize = Size1600 + UseTextSizeOffsetResult * 3
 	local Enabled = nil
 	local Callback = nil
 	
@@ -144,8 +151,6 @@ return function(p1)
 				position = p2 - 1
 			})
 			UseContextResult.openProfilePeekView(FriendId, { source = ConstantsModule.FriendsLandingPageSourceName })
-			
-			return
 		else
 			return UseResult(p3)()
 		end
@@ -174,9 +179,9 @@ return function(p1)
 		}), "FriendTile"
 	end, { p1.selectedItemIndex, IsUiModeMatch, UseResult1 })
 	local UseResult3 = ReactModule.useCallback(function(p2)
-		-- upvalues: NewUseTextSizeOffsetResult (ref)
-		return p2 + NewUseTextSizeOffsetResult
-	end, DependencyArrayFunction(NewUseTextSizeOffsetResult, UseTextSizeOffsetResult))
+		-- upvalues: NewSize (ref)
+		return p2 + NewSize
+	end, DependencyArrayFunction(NewSize, UseTextSizeOffsetResult))
 	local UseResult4 = ReactModule.useCallback(function()
 		-- upvalues: UseContextResult1 (copy), ButtonClickEventsModule (upval), UseNavigationResult (copy), EnumScreensModule (upval), OnFewestInteractionsSelection (upval), p1 (copy)
 		UseContextResult1:buttonClick(ButtonClickEventsModule.FriendFilterPill)
@@ -274,28 +279,29 @@ return function(p1)
 	local UseRefResult1 = if FFlagFriendsDeepLinkScrollToCandidates then ReactModule.useRef(nil) else nil
 	
 	if FFlagFriendsDeepLinkScrollToCandidates then
+		local UseResult10 = ReactModule.useCallback(function(p2, p3)
+			-- upvalues: UseAnimatedScrollToSelectionResult3 (copy), Config (upval)
+			if UseAnimatedScrollToSelectionResult3 then
+				UseAnimatedScrollToSelectionResult3(p2, p3, Config)
+			end
+		end, { UseAnimatedScrollToSelectionResult3 })
 		local IsUsePreferredInputResultMatch = ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Directional
 		UseScrollToTargetOnceFunction({
 			enabled = UseContextResult.initialSection ~= nil and not IsUsePreferredInputResultMatch,
 			ready = p1.initialFriendsLoading ~= true,
 			scrollingFrameRef = UseRefResult,
 			targetRef = UseRefResult1,
-			scrollTo = ReactModule.useCallback(function(p2, p3)
-				-- upvalues: UseAnimatedScrollToSelectionResult3 (copy), config (upval)
-				if UseAnimatedScrollToSelectionResult3 then
-					UseAnimatedScrollToSelectionResult3(p2, p3, config)
-				end
-			end, { UseAnimatedScrollToSelectionResult3 })
+			scrollTo = UseResult10
 		})
 	end
-	local v1: number = if IsUiModeMatch then if IsTotalFriendCountMatch or IsTotalFriendCountAbove or IsCursor then 8 else 1000 else 8
+	local A: number = if IsUiModeMatch then if IsTotalFriendCountMatch or IsTotalFriendCountAbove or IsCursor then 8 else 1000 else 8
 	local UseSignalStateResult = if FFlagExtendScrollingFramesBySafeInsets then UseSignalStateFunction(DisplayModule.GetDisplayStore().getDeviceSafePadding) else nil
-	local YOffset1 = v1 + (if FFlagExtendScrollingFramesBySafeInsets then UseSignalStateResult.bottom else 0)
+	local YOffset1 = A + (if FFlagExtendScrollingFramesBySafeInsets then UseSignalStateResult.bottom else 0)
 	local IsFromConnectionsHubModule1 = IsFromConnectionsHubModule(UseNavigationResult)
 	local HasUseThemeBackgroundResult = UseThemeBackgroundFunction() ~= nil
 	local YOffset = -(if FFlagFixFriendsListGapInConnectionsHubModule then 0 else ConstantsModule.TOP_BAR_HEIGHT) + (if FFlagExtendScrollingFramesBySafeInsets then UseSignalStateResult.bottom else 0)
 	local UseFocusOnMountResult = UseFocusOnMountFunction()
-	local UseResult10 = if FFlagFriendsPageUserListEnabled then ReactModule.useCallback(function(CreateRow, User, Index)
+	local UseResult11 = if FFlagFriendsPageUserListEnabled then ReactModule.useCallback(function(CreateRow, User, Index)
 		-- upvalues: ReactModule (upval), FriendTileModule (upval), UseResult1 (copy), PageLoadingTimeReport (copy)
 		return ReactModule.createElement(FriendTileModule, {
 			user = User,
@@ -307,7 +313,7 @@ return function(p1)
 	end, { PageLoadingTimeReport, UseResult1 }) else nil
 	
 	return ReactModule.createElement("Frame", {
-		[RoactModule.Ref] = UseEventResult,
+		[RoactModule.Ref] = UseEventHandlerResult,
 		Size = UDim2.new(1, 0, 1, 0),
 		BackgroundColor3 = if IsFromConnectionsHubModule1 then nil else UseDesignTokensResult.LuaApps.App.Page.BackgroundColor,
 		BackgroundTransparency = if IsFromConnectionsHubModule1 or HasUseThemeBackgroundResult then 1 else UseDesignTokensResult.LuaApps.App.Page.BackgroundTransparency
@@ -333,7 +339,7 @@ return function(p1)
 				refresh = UseResult6,
 				usesBuilderIcon = true
 			}, {
-				UISizeConstraint = if FFlagFriendsPageUserListEnabled then ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(640, 1e999) }) else nil,
+				UISizeConstraint = if FFlagFriendsPageUserListEnabled then ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(640, math.huge) }) else nil,
 				layout = ReactModule.createElement("UIListLayout", {
 					SortOrder = Enum.SortOrder.LayoutOrder,
 					FillDirection = Enum.FillDirection.Vertical
@@ -365,9 +371,9 @@ return function(p1)
 					layoutMode = LayoutMode.Vertical,
 					header = { title = UseLocalizationResult.peopleYouMayKnow },
 					entities = p1.friends,
-					renderRow = UseResult10,
+					renderRow = UseResult11,
 					ctaConfig = if FFlagFriendsPageUserListCtaEnabledModule then FriendsLandingCtaConfigModule else nil,
-					configs = Config,
+					configs = Flags,
 					hasMore = NoFilter,
 					onLoadMore = UseResult8
 				}) else nil,

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local ChatTypesModule = require(BuildExperience.Chat.chatTypes)
 local PastedTextAttachmentModule = require(BuildExperience.Chat.pastedTextAttachment)
@@ -7,32 +10,32 @@ local FFlagBuildChatPasteAsAttachmentModule = require(BuildExperience.Flags.FFla
 local _ = require(script.Parent.PromptQueueSenderTypes)
 local _ = require(script.Parent.PromptQueueTypes)
 
-local function _(Text: string): string
+local function trimMessage(Text: string): string --[[ Line: 67 | Recovered 2 calls inlined by the compiler ]]
 	return (string.gsub(Text, "^%s*(.-)%s*$", "%1"))
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagBuildChatAttachTextFilesModule (copy), ChatTypesModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), PastedTextAttachmentModule (copy)
+	-- upvalues: ReactModule (copy), FFlagBuildChatAttachTextFilesModule (copy), ChatTypesModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), PastedTextAttachmentModule (copy), trimMessage (copy)
 	local SetComposerTextFunction = p1.setComposerText
-	local IsNotReplacedMatch = (if p1.hasComposerText == nil then string.gsub(p1.composerText:getValue(), "^%s*(.-)%s*$", "%1") ~= "" else p1.hasComposerText) or (#p1.composerImages > 0 or #p1.composerResourceAttachments > 0)
+	local IsNotTrimMessageResultMatch = (if p1.hasComposerText == nil then trimMessage(p1.composerText:getValue()) ~= "" else p1.hasComposerText) or (#p1.composerImages > 0 or #p1.composerResourceAttachments > 0)
 	local UseRefResult = ReactModule.useRef(p1.composerImages)
 	UseRefResult.current = p1.composerImages
 	
 	return {
-		isComposerFilled = IsNotReplacedMatch,
+		isComposerFilled = IsNotTrimMessageResultMatch,
 		readPrompt = ReactModule.useCallback(function(Text)
 			-- upvalues: p1 (copy), FFlagBuildChatAttachTextFilesModule (upval), ChatTypesModule (upval), FFlagBuildChatPasteAsAttachmentModule (upval), PastedTextAttachmentModule (upval)
 			local Images = {}
 			
-			for _, composerImage in p1.composerImages do
-				if composerImage.uri == nil or composerImage.uploadStatus == "uploading" or composerImage.uploadStatus == "failed" then
+			for _, ComposerImage in p1.composerImages do
+				if ComposerImage.uri == nil or ComposerImage.uploadStatus == "uploading" or ComposerImage.uploadStatus == "failed" then
 					return nil
 				end
 				table.insert(Images, {
-					uri = composerImage.uri,
-					capture = composerImage.capture,
-					previewContent = composerImage.previewContent,
-					aspectRatio = composerImage.aspectRatio
+					uri = ComposerImage.uri,
+					capture = ComposerImage.capture,
+					previewContent = ComposerImage.previewContent,
+					aspectRatio = ComposerImage.aspectRatio
 				})
 			end
 			local Copy = table.clone(p1.composerResourceAttachments)
@@ -61,41 +64,41 @@ return function(p1)
 			p1.clearComposerResourceAttachments
 		}),
 		putBackInComposer = ReactModule.useCallback(function(List)
-			-- upvalues: p1 (copy), SetComposerTextFunction (copy), UseRefResult (copy)
+			-- upvalues: p1 (copy), SetComposerTextFunction (copy), UseRefResult (copy), trimMessage (upval)
 			local List1 = {}
 			local List2 = {}
 			local List3 = {}
 			
-			for _, value in List do
-				if string.match(value.text, "^%s*$") == nil then
-					table.insert(List1, value.text)
+			for _, Value in List do
+				if string.match(Value.text, "^%s*$") == nil then
+					table.insert(List1, Value.text)
 				end
-				if value.images ~= nil then
-					for _, image in value.images do
+				if Value.images ~= nil then
+					for _, Image in Value.images do
 						table.insert(List2, {
 							uploadStatus = "uploaded",
-							capture = image.capture,
-							uri = image.uri
+							capture = Image.capture,
+							uri = Image.uri
 						})
 					end
 				end
-				if value.resourceAttachments ~= nil then
-					for _, resourceAttachment in value.resourceAttachments do
-						table.insert(List3, resourceAttachment)
+				if Value.resourceAttachments ~= nil then
+					for _, ResourceAttachment in Value.resourceAttachments do
+						table.insert(List3, ResourceAttachment)
 					end
 				end
 			end
 			if #List1 > 0 then
 				local Value: string = p1.composerText:getValue()
 				local Joined = table.concat(List1, "\n")
-				SetComposerTextFunction(if string.gsub(Value, "^%s*(.-)%s*$", "%1") == "" then Joined else `{Joined}\n\n{Value}`)
+				SetComposerTextFunction(if trimMessage(Value) == "" then Joined else `{Joined}\n\n{Value}`)
 			end
 			if #List2 > 0 and p1.setComposerImages ~= nil then
 				local Current = {}
 				table.move(List2, 1, #List2, 1, Current)
 				
-				for _, value1 in UseRefResult.current do
-					table.insert(Current, value1)
+				for _, Value in UseRefResult.current do
+					table.insert(Current, Value)
 				end
 				UseRefResult.current = Current
 				p1.setComposerImages(Current)
@@ -103,12 +106,12 @@ return function(p1)
 			local AddComposerResourceAttachmentFunction: (any) -> () = p1.addComposerResourceAttachment
 			
 			if AddComposerResourceAttachmentFunction ~= nil then
-				for _, value2 in List3 do
-					local Uri = if value2.type == "resource_link" then value2.uri elseif value2.resource == nil then nil else value2.resource.uri
+				for _, Value1 in List3 do
+					local Uri = if Value1.type == "resource_link" then Value1.uri elseif Value1.resource == nil then nil else Value1.resource.uri
 					local FindComposerResourceAttachmentIndexByUriFunction = p1.findComposerResourceAttachmentIndexByUri
 					
 					if Uri == nil or FindComposerResourceAttachmentIndexByUriFunction == nil or FindComposerResourceAttachmentIndexByUriFunction(Uri) == nil then
-						AddComposerResourceAttachmentFunction(value2)
+						AddComposerResourceAttachmentFunction(Value1)
 					end
 				end
 			end

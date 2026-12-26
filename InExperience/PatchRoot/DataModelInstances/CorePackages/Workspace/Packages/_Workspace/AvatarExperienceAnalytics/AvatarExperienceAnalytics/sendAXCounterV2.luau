@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local RunService = game:GetService("RunService")
 local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
 local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
@@ -9,11 +12,16 @@ local FFlagAXUnifiedEventCounters = require(Parent.AvatarExperienceFlags).FFlagA
 
 local function getAXCounterV2Metadata(p1)
 	-- upvalues: UserInputService (copy), IsSpatialFunction (copy), RunService (copy), HttpService (copy), DashModule (copy)
+	local Platform = UserInputService:GetPlatform()
+	
+	if IsSpatialFunction() then
+		Platform = "VR"
+	end
 	local AssignResult = {
 		AppVersion = RunService:GetRobloxVersion(),
 		UserAgent = HttpService:GetUserAgent(),
 		CoreScriptVersion = RunService:GetCoreScriptVersion(),
-		Platform = if IsSpatialFunction() then "VR" else UserInputService:GetPlatform()
+		Platform = Platform
 	}
 	
 	if p1 and next(p1) ~= nil then

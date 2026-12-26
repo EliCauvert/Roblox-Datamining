@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local Parent = script:FindFirstAncestor("AppBlox").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
@@ -18,7 +21,7 @@ local FFlagLuaAppEdpConsoleMediaGalleryVideo = SharedFlagsModule.FFlagLuaAppEdpC
 local FFlagLuaAppEdpConsoleMediaGalleryVideoPlayIcon = SharedFlagsModule.FFlagLuaAppEdpConsoleMediaGalleryVideoPlayIcon
 local ConstantsModule = require(script.Parent.Constants)
 local _ = require(script.Parent.MediaGalleryTypes)
-local config = {
+local Data = {
 	titleText = "Media",
 	numItemsShown = 4,
 	itemAspectRatio = 1.7777777777777777,
@@ -29,8 +32,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), FFlagLuaAppEdpConsoleMediaGalleryVideoPlayIcon (copy), UseTokensFunction (copy), ConstantsModule (copy), ReactOtterModule (copy), ReactModule (copy), UseCursorFunction (copy), UseSelectionCursorFunction (copy), CursorKind (copy), View (copy), Icon (copy), IconSize (copy), FFlagLuaAppEdpConsoleMediaGalleryVideo (copy), StyledTextLabel (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Data (copy), UseStyleFunction (copy), FFlagLuaAppEdpConsoleMediaGalleryVideoPlayIcon (copy), UseTokensFunction (copy), ConstantsModule (copy), ReactOtterModule (copy), ReactModule (copy), UseCursorFunction (copy), UseSelectionCursorFunction (copy), CursorKind (copy), View (copy), Icon (copy), IconSize (copy), FFlagLuaAppEdpConsoleMediaGalleryVideo (copy), StyledTextLabel (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	local UseStyleResult = UseStyleFunction()
 	local UseTokensResult = if FFlagLuaAppEdpConsoleMediaGalleryVideoPlayIcon then UseTokensFunction() else nil
 	local JoinResult1 = CryoModule.Dictionary.join(ConstantsModule.getDefaultStyleProps(UseStyleResult), JoinResult.styleProps or {})
@@ -68,7 +71,7 @@ return function(p1)
 		if not IsDescendantOf1_1 then
 			return nil
 		end
-		if Frame1 == nil or Frame1.AbsolutePosition.Y <= Frame.AbsolutePosition.Y then
+		if not (Frame1 ~= nil and Frame1.AbsolutePosition.Y > Frame.AbsolutePosition.Y) then
 			UseAnimatedBindingResult2(ReactOtterModule.spring(0, JoinResult.animationConfig))
 		end
 		JoinResult.exitFullscreen()
@@ -84,6 +87,50 @@ return function(p1)
 	local UseCursorResult = UseCursorFunction(BorderRadius)
 	local UseSelectionCursorResult = UseSelectionCursorFunction(CursorKind.Invisible)
 	local UseCursorResult1 = if JoinResult.showCursor then UseCursorResult else UseSelectionCursorResult
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: JoinResult (copy), ReactModule (upval), UseStateResult (copy), UseCursorResult1 (copy), BorderRadius (copy), FFlagLuaAppEdpConsoleMediaGalleryVideoPlayIcon (upval), View (upval), Icon (upval), IconSize (upval), UseTokensResult (copy)
+		local ImageButtons = {}
+		
+		for LayoutOrder, Item in JoinResult.items do
+			ImageButtons["Item" .. LayoutOrder] = ReactModule.createElement("ImageButton", {
+				LayoutOrder = LayoutOrder,
+				Size = UDim2.fromOffset(UseStateResult.X, UseStateResult.Y),
+				Image = Item.imageId,
+				ScaleType = Enum.ScaleType.Crop,
+				BackgroundTransparency = 1,
+				AutoButtonColor = false,
+				SelectionImageObject = UseCursorResult1,
+				[ReactModule.Event.Activated] = function()
+					-- upvalues: JoinResult (upval), LayoutOrder (copy)
+					JoinResult.onActivated(LayoutOrder)
+				end,
+				[ReactModule.Event.SelectionGained] = function()
+					-- upvalues: JoinResult (upval), LayoutOrder (copy)
+					JoinResult.onSelectionGained(LayoutOrder)
+				end
+			}, {
+				Corner = ReactModule.createElement("UICorner", { CornerRadius = BorderRadius }),
+				PlayIcon = if FFlagLuaAppEdpConsoleMediaGalleryVideoPlayIcon and Item.videoId then ReactModule.createElement(View, {
+					tag = "auto-xy padding-medium radius-circle bg-over-media-100",
+					ZIndex = 2,
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.fromScale(0.5, 0.5),
+					selection = { Selectable = false }
+				}, {
+					Icon = ReactModule.createElement(Icon, {
+						name = "play-large",
+						size = IconSize.Medium,
+						style = UseTokensResult.Color.Content.Emphasis
+					})
+				}) else nil
+			})
+		end
+		return ImageButtons
+	end, {
+		UseStateResult, JoinResult.items, JoinResult.onActivated,
+		JoinResult.onSelectionGained, UseCursorResult1, BorderRadius,
+		if FFlagLuaAppEdpConsoleMediaGalleryVideoPlayIcon then UseTokensResult else nil
+	})
 	
 	return ReactModule.createElement("CanvasGroup", {
 		BackgroundTransparency = 1,
@@ -129,50 +176,7 @@ return function(p1)
 				FillDirection = Enum.FillDirection.Horizontal,
 				Padding = UDim.new(0, Gutter)
 			}),
-			Items = ReactModule.createElement(ReactModule.Fragment, {}, (ReactModule.useMemo(function()
-				-- upvalues: JoinResult (copy), ReactModule (upval), UseStateResult (copy), UseCursorResult1 (copy), BorderRadius (copy), FFlagLuaAppEdpConsoleMediaGalleryVideoPlayIcon (upval), View (upval), Icon (upval), IconSize (upval), UseTokensResult (copy)
-				local ImageButtons = {}
-				
-				for LayoutOrder, item in JoinResult.items do
-					ImageButtons["Item" .. LayoutOrder] = ReactModule.createElement("ImageButton", {
-						LayoutOrder = LayoutOrder,
-						Size = UDim2.fromOffset(UseStateResult.X, UseStateResult.Y),
-						Image = item.imageId,
-						ScaleType = Enum.ScaleType.Crop,
-						BackgroundTransparency = 1,
-						AutoButtonColor = false,
-						SelectionImageObject = UseCursorResult1,
-						[ReactModule.Event.Activated] = function()
-							-- upvalues: JoinResult (upval), LayoutOrder (copy)
-							JoinResult.onActivated(LayoutOrder)
-						end,
-						[ReactModule.Event.SelectionGained] = function()
-							-- upvalues: JoinResult (upval), LayoutOrder (copy)
-							JoinResult.onSelectionGained(LayoutOrder)
-						end
-					}, {
-						Corner = ReactModule.createElement("UICorner", { CornerRadius = BorderRadius }),
-						PlayIcon = if FFlagLuaAppEdpConsoleMediaGalleryVideoPlayIcon and item.videoId then ReactModule.createElement(View, {
-							tag = "auto-xy padding-medium radius-circle bg-over-media-100",
-							ZIndex = 2,
-							AnchorPoint = Vector2.new(0.5, 0.5),
-							Position = UDim2.fromScale(0.5, 0.5),
-							selection = { Selectable = false }
-						}, {
-							Icon = ReactModule.createElement(Icon, {
-								name = "play-large",
-								size = IconSize.Medium,
-								style = UseTokensResult.Color.Content.Emphasis
-							})
-						}) else nil
-					})
-				end
-				return ImageButtons
-			end, {
-				UseStateResult, JoinResult.items, JoinResult.onActivated,
-				JoinResult.onSelectionGained, UseCursorResult1, BorderRadius,
-				if FFlagLuaAppEdpConsoleMediaGalleryVideoPlayIcon then UseTokensResult else nil
-			})))
+			Items = ReactModule.createElement(ReactModule.Fragment, {}, UseMemoResult)
 		})
 	})
 end

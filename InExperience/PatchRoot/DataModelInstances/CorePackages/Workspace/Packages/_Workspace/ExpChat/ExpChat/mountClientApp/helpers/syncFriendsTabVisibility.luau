@@ -1,12 +1,16 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local SignalsModule = require(Parent.Signals)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FriendsChatChannelAddedModule = require(ExpChat.Actions.FriendsChatChannelAdded)
 local FriendsChatChannelRemovedModule = require(ExpChat.Actions.FriendsChatChannelRemoved)
 local GetChannelTabsStoreModule = require(ExpChat.Stores.GetChannelTabsStore)
 local GetFriendsTabVisibilityStoreModule = require(Parent.FriendsChat.GetFriendsTabVisibilityStore)
 local FriendsChatTabNameModule = require(Parent.FriendsChat.FriendsChatTabName)
-local FFlagExpChatUseChannelTabsStore = require(Parent.SharedFlags).FFlagExpChatUseChannelTabsStore
+local FFlagExpChatUseChannelTabsStore = SharedFlagsModule.FFlagExpChatUseChannelTabsStore
 
 return function(p1)
 	-- upvalues: GetFriendsTabVisibilityStoreModule (copy), FFlagExpChatUseChannelTabsStore (copy), GetChannelTabsStoreModule (copy), SignalsModule (copy), FriendsChatTabNameModule (copy), FriendsChatChannelAddedModule (copy), FriendsChatChannelRemovedModule (copy)
@@ -18,17 +22,11 @@ return function(p1)
 		if FriendsTabVisibilityStoreModule.getIsFriendsTabVisible(p2) then
 			if ChannelTabsStoreModule then
 				ChannelTabsStoreModule.addChannelTab({ type = "FriendsChat", name = FriendsChatTabNameModule }, nil)
-				
-				return
 			else
 				p1:dispatch(FriendsChatChannelAddedModule(FriendsChatTabNameModule))
-				
-				return
 			end
 		elseif ChannelTabsStoreModule then
 			ChannelTabsStoreModule.handleChannelRemoved(FriendsChatTabNameModule)
-			
-			return
 		else
 			p1:dispatch(FriendsChatChannelRemovedModule(FriendsChatTabNameModule))
 		end

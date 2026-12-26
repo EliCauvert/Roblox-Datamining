@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -44,21 +47,25 @@ return function(p1)
 		}
 	end, { UseResult, UseResult1 })
 	
-	return if p1.isOpen == false then nil else ReactModule.createElement(Dialog.Root, {
-		disablePortal = p1.disablePortal == true,
-		hasBackdrop = p1.hasBackdrop == nil or p1.hasBackdrop,
-		size = DialogSize.Small,
-		testId = TestId
-	}, {
-		Title = ReactModule.createElement(Dialog.Title, {
-			LayoutOrder = 1,
-			text = p1.title or UseLocalizationResult.title
-		}),
-		Content = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
-			Description = ReactModule.createElement(Dialog.Text, {
-				Text = p1.description or UseLocalizationResult.description
-			})
-		}),
-		Actions = ReactModule.createElement(Dialog.Actions, UseMemoResult)
-	})
+	if p1.isOpen == false then
+		return nil
+	else
+		return ReactModule.createElement(Dialog.Root, {
+			disablePortal = p1.disablePortal == true,
+			hasBackdrop = p1.hasBackdrop == nil or p1.hasBackdrop,
+			size = DialogSize.Small,
+			testId = TestId
+		}, {
+			Title = ReactModule.createElement(Dialog.Title, {
+				LayoutOrder = 1,
+				text = p1.title or UseLocalizationResult.title
+			}),
+			Content = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
+				Description = ReactModule.createElement(Dialog.Text, {
+					Text = p1.description or UseLocalizationResult.description
+				})
+			}),
+			Actions = ReactModule.createElement(Dialog.Actions, UseMemoResult)
+		})
+	end
 end

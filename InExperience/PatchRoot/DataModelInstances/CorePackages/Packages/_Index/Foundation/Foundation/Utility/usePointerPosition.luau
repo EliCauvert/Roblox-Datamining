@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local WrappersModule = require(Foundation.Utility.Wrappers)
 local Signal = WrappersModule.Signal
@@ -17,16 +20,16 @@ return function(p1)
 			end
 		end
 		
-		local list = {
+		local List = {
 			Signal.Connect(p1.InputBegan, setPositionFromInput),
 			Signal.Connect(p1.InputChanged, setPositionFromInput),
 			Signal.Connect(p1.InputEnded, setPositionFromInput)
 		}
 		
 		return function()
-			-- upvalues: list (copy), Connection (upval)
-			for _, value in list do
-				Connection.Disconnect(value)
+			-- upvalues: List (copy), Connection (upval)
+			for _, Value in List do
+				Connection.Disconnect(Value)
 			end
 		end
 	end, { p1 })

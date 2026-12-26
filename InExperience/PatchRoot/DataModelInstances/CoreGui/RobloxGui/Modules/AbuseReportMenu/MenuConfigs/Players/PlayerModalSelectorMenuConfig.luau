@@ -1,4 +1,7 @@
-﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local VerifiedBadgesModule = require(CorePackages.Workspace.Packages.VerifiedBadges)
@@ -18,8 +21,10 @@ return {
 		-- upvalues: CryoModule (copy), UserLibModule (copy), VerifiedBadgesModule (copy), InExperienceCapabilities (copy)
 		return (CryoModule.List.map(p1.playerObjects, function(Player)
 			-- upvalues: UserLibModule (upval), VerifiedBadgesModule (upval), InExperienceCapabilities (upval)
+			local Verified = if UserLibModule.Utils.isPlayerVerified(Player) then VerifiedBadgesModule.emoji.verified else ""
+			
 			return {
-				label = Player.DisplayName .. (if UserLibModule.Utils.isPlayerVerified(Player) then VerifiedBadgesModule.emoji.verified else ""),
+				label = Player.DisplayName .. Verified,
 				subLabel = if InExperienceCapabilities.canDisplayPeoplesUsernames then "[@" .. Player.Name .. "]" else nil,
 				identifier = Player.Name
 			}
@@ -42,16 +47,16 @@ return {
 		if p1.identifier then
 			local Identifier = p1.identifier
 			
-			for _, playerObject in p2.playerObjects do
-				if Identifier == playerObject.Name then
-					local UserId = playerObject.UserId
+			for _, PlayerObject in p2.playerObjects do
+				if Identifier == PlayerObject.Name then
+					local UserId = PlayerObject.UserId
 					p3.analyticsDispatch({
 						type = ConstantsModule.AnalyticsActions.IncrementPersonChanged
 					})
 					Callback({
 						type = ConstantsModule.PlayerMenuActions.UpdateAbuser,
 						abuseId = UserId,
-						abuser = playerObject
+						abuser = PlayerObject
 					})
 				end
 			end

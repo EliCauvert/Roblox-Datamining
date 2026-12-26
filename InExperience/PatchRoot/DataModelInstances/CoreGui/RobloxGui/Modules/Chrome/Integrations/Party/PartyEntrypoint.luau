@@ -1,20 +1,24 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Chrome = script:FindFirstAncestor("Chrome")
 local InExperienceAppChatModalModule = require(CorePackages.Workspace.Packages.AppChat.InExperienceAppChatModal)
+local PolicyProviderModule = require(CorePackages.Packages.PolicyProvider)
 local UniversalAppPolicyModule = require(CorePackages.Workspace.Packages.UniversalAppPolicy)
 local RegisterPartyIntegrationModule = require(script.Parent.registerPartyIntegration)
 local ServiceModule = require(Chrome.Service)
 local IsConnectUnibarEnabledModule = require(Chrome.Integrations.Connect.isConnectUnibarEnabled)
 local IsConnectDropdownEnabledModule = require(Chrome.Integrations.Connect.isConnectDropdownEnabled)
 local GetFFlagIsSquadEnabledFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagIsSquadEnabled
-local AppPolicy = require(CorePackages.Packages.PolicyProvider).GetPolicyImplementations.MemStorageService("app-policy")
+local AppPolicy = PolicyProviderModule.GetPolicyImplementations.MemStorageService("app-policy")
 
-local function _()
+local function canAccessParty()
 	-- upvalues: UniversalAppPolicyModule (copy)
 	return UniversalAppPolicyModule.getAppFeaturePolicies().getCanAccessParty()
 end
 
-local _ = function()
+local function shouldEnableIntegrationForParty() --[[ Line: 22 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: GetFFlagIsSquadEnabledFunction (copy), UniversalAppPolicyModule (copy), IsConnectDropdownEnabledModule (copy)
 	return GetFFlagIsSquadEnabledFunction() and (UniversalAppPolicyModule.getAppFeaturePolicies().getCanAccessParty() and IsConnectDropdownEnabledModule())
 end
@@ -36,8 +40,6 @@ local function updatePartyIntegration(p1)
 				-- upvalues: PartyEntrypoint (upval)
 				if p2 == "" then
 					PartyEntrypoint.availability:unavailable()
-					
-					return
 				else
 					PartyEntrypoint.availability:pinned()
 				end
@@ -54,19 +56,17 @@ local function updatePartyIntegration(p1)
 		if Callback then
 			Callback()
 			Callback = nil
-			
-			return
 		end
 	end
 end
 
-local function handlePolicyUpdate()
-	-- upvalues: updatePartyIntegration (copy), GetFFlagIsSquadEnabledFunction (copy), UniversalAppPolicyModule (copy), IsConnectDropdownEnabledModule (copy)
-	updatePartyIntegration(GetFFlagIsSquadEnabledFunction() and (UniversalAppPolicyModule.getAppFeaturePolicies().getCanAccessParty() and IsConnectDropdownEnabledModule()))
+local function handlePolicyUpdate() --[[ Line: 69 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: updatePartyIntegration (copy), GetFFlagIsSquadEnabledFunction (copy), UniversalAppPolicyModule (copy), IsConnectDropdownEnabledModule (copy), shouldEnableIntegrationForParty (copy)
+	updatePartyIntegration(shouldEnableIntegrationForParty())
 end
 
 if IsConnectUnibarEnabledModule() then
-	updatePartyIntegration(GetFFlagIsSquadEnabledFunction() and (UniversalAppPolicyModule.getAppFeaturePolicies().getCanAccessParty() and IsConnectDropdownEnabledModule()))
+	handlePolicyUpdate()
 	AppPolicy.onPolicyChanged(handlePolicyUpdate)
 end
 return PartyEntrypoint

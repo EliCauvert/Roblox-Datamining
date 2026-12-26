@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local _ = require(Parent.MomentsCommon)
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
@@ -25,28 +28,33 @@ return function(p1, p2)
 	-- upvalues: CreateSignalFunction (copy), GetReactionsStoreModule (copy), GetShareCountsStoreModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), MomentsGetMomentsCommentsStoreModule (copy), CreateComputedFunction (copy), FFlagMomentsCommentsListCountRefresh (copy), Signal (copy), FFlagMomentsHideZeroCommentCountModule (copy), FFlagMomentsOptimisticProfilePending (copy), FFlagMomentsReactToFeedItemV2Module (copy), ReactionActionModule (copy)
 	local Signal1 = CreateSignalFunction(p1)
 	local MomentId = p1.momentId
-	local P1 = p2 or {}
-	local ReactionsStoreModule = if P1.reactionsStore == nil then GetReactionsStoreModule(false) else P1.reactionsStore
-	local ShareCountsStoreModule = if P1.shareCountsStore == nil then GetShareCountsStoreModule(false) else P1.shareCountsStore
+	local p3 = p2 or {}
+	local ReactionsStoreModule = if p3.reactionsStore == nil then GetReactionsStoreModule(false) else p3.reactionsStore
+	local ShareCountsStoreModule = if p3.shareCountsStore == nil then GetShareCountsStoreModule(false) else p3.shareCountsStore
 	local IsExperience: boolean = p1.kind == "experience" or FFlagMomentsRenderAvatarPostsInFeed and p1.kind == "avatar"
 	local Signal2, Signal2_1 = CreateSignalFunction(if p1.kind == "experience" then p1.commentCount elseif FFlagMomentsRenderAvatarPostsInFeed and p1.kind == "avatar" then p1.commentCount else nil)
 	local GetCommentCountIsCapped = nil
-	local MomentsGetMomentsCommentsStoreModuleResult = if P1.commentsStore == nil then if MomentsGetMomentsCommentsStoreModule == nil then nil else MomentsGetMomentsCommentsStoreModule(false) else P1.commentsStore
+	local MomentsGetMomentsCommentsStoreModuleResult = if p3.commentsStore == nil then if MomentsGetMomentsCommentsStoreModule == nil then nil else MomentsGetMomentsCommentsStoreModule(false) else p3.commentsStore
 	local FeedItemId = p1.feedItemId
 	
 	if MomentsGetMomentsCommentsStoreModuleResult ~= nil and IsExperience and FeedItemId ~= nil and FeedItemId ~= "" then
+		local Callback = Signal2
 		local DataFunction = MomentsGetMomentsCommentsStoreModuleResult.getCachedMomentComments(FeedItemId).data
-		Signal2 = CreateComputedFunction(function(p3)
-			-- upvalues: DataFunction (copy), Signal2 (copy)
-			local DataResult = DataFunction(p3)
+		Signal2 = CreateComputedFunction(function(p4)
+			-- upvalues: DataFunction (copy), Callback (copy)
+			local DataResult = DataFunction(p4)
 			
-			return if DataResult == nil or DataResult.count == nil then Signal2(p3) else DataResult.count
+			if DataResult == nil or DataResult.count == nil then
+				return Callback(p4)
+			else
+				return DataResult.count
+			end
 		end)
 		
 		if FFlagMomentsCommentsListCountRefresh then
-			GetCommentCountIsCapped = CreateComputedFunction(function(p3)
+			GetCommentCountIsCapped = CreateComputedFunction(function(p4)
 				-- upvalues: DataFunction (copy)
-				local DataResult = DataFunction(p3)
+				local DataResult = DataFunction(p4)
 				
 				return if DataResult == nil or DataResult.count == nil then nil else DataResult.countIsCapped == true
 			end)
@@ -56,38 +64,39 @@ return function(p1, p2)
 		GetCommentCountIsCapped = Signal
 	end
 	if FFlagMomentsHideZeroCommentCountModule then
-		Signal2 = CreateComputedFunction(function(p3)
-			-- upvalues: Signal2 (copy)
-			local SignalResult: number = Signal2(p3)
+		local Callback1 = Signal2
+		Signal2 = CreateComputedFunction(function(p4)
+			-- upvalues: Callback1 (copy)
+			local CallbackResult: number = Callback1(p4)
 			
-			return if SignalResult == nil or SignalResult <= 0 then nil else SignalResult
+			return if CallbackResult == nil or not (CallbackResult > 0) then nil else CallbackResult
 		end)
 	end
 	local Signal3, Signal2_2 = CreateSignalFunction(p1.isModerated == true)
 	local UserReactionForMoment = ReactionsStoreModule.getUserReactionForMoment(MomentId)
-	local Computed = CreateComputedFunction(function(p3): boolean
+	local Computed = CreateComputedFunction(function(p4): boolean
 		-- upvalues: UserReactionForMoment (copy)
-		return UserReactionForMoment(p3) ~= nil
+		return UserReactionForMoment(p4) ~= nil
 	end)
 	local TotalReactionCountForMoment = ReactionsStoreModule.getTotalReactionCountForMoment(MomentId)
-	local Computed1 = CreateComputedFunction(function(p3)
+	local Computed1 = CreateComputedFunction(function(p4)
 		-- upvalues: TotalReactionCountForMoment (copy)
-		local TalReactionCountForMoment: number = TotalReactionCountForMoment(p3)
+		local TalReactionCountForMoment: number = TotalReactionCountForMoment(p4)
 		
 		return if TalReactionCountForMoment > 0 then TalReactionCountForMoment else nil
 	end)
 	local IndividualReactionCountsForMoment = ReactionsStoreModule.getIndividualReactionCountsForMoment(MomentId)
 	local ShareInfo = ShareCountsStoreModule.getShareInfo(MomentId)
-	local Computed2 = CreateComputedFunction(function(p3)
+	local Computed2 = CreateComputedFunction(function(p4)
 		-- upvalues: ShareInfo (copy)
-		local ShareCount: number = ShareInfo(p3).shareCount
+		local ShareCount: number = ShareInfo(p4).shareCount
 		
 		return if ShareCount > 0 then ShareCount else nil
 	end)
 	
-	local function setShareCount(p3)
+	local function setShareCount(p4)
 		-- upvalues: ShareInfo (copy), ShareCountsStoreModule (copy), MomentId (copy)
-		ShareCountsStoreModule.setShareCount(MomentId, p3 or 0, ShareInfo(false).hasShared)
+		ShareCountsStoreModule.setShareCount(MomentId, p4 or 0, ShareInfo(false).hasShared)
 	end
 	
 	local function commitReaction(ReactionType)
@@ -134,9 +143,9 @@ return function(p1, p2)
 	end
 	
 	local Signal4, Signal2_3 = CreateSignalFunction(nil)
-	local Computed3 = CreateComputedFunction(function(p3): boolean
+	local Computed3 = CreateComputedFunction(function(p4): boolean
 		-- upvalues: Signal4 (copy)
-		return Signal4(p3) ~= nil
+		return Signal4(p4) ~= nil
 	end)
 	local Signal5, Signal2_4 = CreateSignalFunction(false)
 	

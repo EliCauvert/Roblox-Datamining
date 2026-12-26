@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local AppCompositionModule = require(Parent.AppComposition)
 local FoundationModule = require(Parent.Foundation)
@@ -45,8 +48,12 @@ return function(p1)
 		IsUseMomentOverlayInsetResultAbove = UseMomentOverlayInsetResult > 0
 	end
 	local Largest = math.max(UseTokensResult.Padding.XLarge, if UseDeviceInsetsResult1 == nil then 0 else UseDeviceInsetsResult1.bottom)
-	local _UDim = if UseMomentOverlayInsetRatioResult == nil or UseMomentOverlayInsetResult <= 0 then UDim.new(0, if IsUseMomentOverlayInsetResultAbove then UseTokensResult.Padding.Medium + UseMomentOverlayInsetResult1 else Largest + UseMomentOverlayInsetResult1) else MomentOverlayInsetContextModule.mapSlidingInsetPadding(UseMomentOverlayInsetRatioResult, UseMomentOverlayInsetResult, UseTokensResult.Padding.Medium)
-	local config = {
+	local _UDim = UDim.new(0, if IsUseMomentOverlayInsetResultAbove then UseTokensResult.Padding.Medium + UseMomentOverlayInsetResult1 else Largest + UseMomentOverlayInsetResult1)
+	
+	if UseMomentOverlayInsetRatioResult ~= nil and UseMomentOverlayInsetResult > 0 then
+		_UDim = MomentOverlayInsetContextModule.mapSlidingInsetPadding(UseMomentOverlayInsetRatioResult, UseMomentOverlayInsetResult, UseTokensResult.Padding.Medium)
+	end
+	local Data = {
 		CreatorRow = ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = "row align-x-left align-y-center gap-small auto-xy"
@@ -73,7 +80,32 @@ return function(p1)
 			Size = UDim2.fromOffset(UseTokensResult.Size.Size_1000, UseTokensResult.Size.Size_1000)
 		})
 	}
-	local BOTTOMUIMAXSIZE = MomentLayoutModule.BOTTOM_UI_MAX_SIZE
+	local BottomUiMaxSize = MomentLayoutModule.BOTTOM_UI_MAX_SIZE
+	local Element = if UseDeviceInsetsResult1 == nil then ReactModule.createElement(View, {
+		tag = "col align-x-left align-y-bottom gap-medium position-bottom-center anchor-bottom-center size-full-0 auto-y",
+		testId = "--moments-moment-item-skeleton-info-frame",
+		ZIndex = 2,
+		padding = {
+			top = UDim.new(0, UseTokensResult.Padding.XLarge),
+			left = UDim.new(0, Margin),
+			right = UDim.new(0, Margin),
+			bottom = _UDim
+		},
+		sizeConstraint = { MaxSize = BottomUiMaxSize },
+		onAbsoluteSizeChanged = UseResult
+	}, Data) else ReactModule.createElement(View, {
+		tag = "col align-x-left align-y-bottom gap-medium position-bottom-center anchor-bottom-center size-full-0 auto-y",
+		testId = "--moments-moment-item-skeleton-info-frame",
+		ZIndex = 2,
+		padding = {
+			top = UDim.new(0, UseTokensResult.Padding.XLarge),
+			left = UDim.new(0, (math.max(Margin, UseDeviceInsetsResult1.left))),
+			right = UDim.new(0, (math.max(Margin, UseDeviceInsetsResult1.right))),
+			bottom = _UDim
+		},
+		sizeConstraint = { MaxSize = BottomUiMaxSize },
+		onAbsoluteSizeChanged = UseResult
+	}, Data)
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full clip bg-surface-0",
@@ -91,31 +123,7 @@ return function(p1)
 				color3 = UseTokensResult.Color.Common.Scrim.Color3,
 				size = UseBindingResult
 			}),
-			InfoFrame = if UseDeviceInsetsResult1 == nil then ReactModule.createElement(View, {
-				tag = "col align-x-left align-y-bottom gap-medium position-bottom-center anchor-bottom-center size-full-0 auto-y",
-				testId = "--moments-moment-item-skeleton-info-frame",
-				ZIndex = 2,
-				padding = {
-					top = UDim.new(0, UseTokensResult.Padding.XLarge),
-					left = UDim.new(0, Margin),
-					right = UDim.new(0, Margin),
-					bottom = _UDim
-				},
-				sizeConstraint = { MaxSize = BOTTOMUIMAXSIZE },
-				onAbsoluteSizeChanged = UseResult
-			}, config) else ReactModule.createElement(View, {
-				tag = "col align-x-left align-y-bottom gap-medium position-bottom-center anchor-bottom-center size-full-0 auto-y",
-				testId = "--moments-moment-item-skeleton-info-frame",
-				ZIndex = 2,
-				padding = {
-					top = UDim.new(0, UseTokensResult.Padding.XLarge),
-					left = UDim.new(0, (math.max(Margin, UseDeviceInsetsResult1.left))),
-					right = UDim.new(0, (math.max(Margin, UseDeviceInsetsResult1.right))),
-					bottom = _UDim
-				},
-				sizeConstraint = { MaxSize = BOTTOMUIMAXSIZE },
-				onAbsoluteSizeChanged = UseResult
-			}, config)
+			InfoFrame = Element
 		})
 	})
 end

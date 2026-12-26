@@ -1,4 +1,7 @@
-﻿local function pack(...)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
+
+local function pack(...)
 	return select("#", ...), { ... }
 end
 
@@ -13,7 +16,7 @@ local function wpcallPacked(Callback, ...)
 	return PackResult1, PackResult2_1
 end
 
-local function _(p1, p2, p3)
+local function createAdvancer(p1, p2, p3)
 	-- upvalues: wpcallPacked (copy)
 	return function(...)
 		-- upvalues: wpcallPacked (upval), p1 (copy), p2 (copy), p3 (copy)
@@ -21,118 +24,116 @@ local function _(p1, p2, p3)
 		
 		if v2[1] then
 			p2(unpack(v2, 2, v1))
-			
-			return
 		else
 			p3(unpack(v2, 2, v1))
 		end
 	end
 end
 
-local _ = function(p1): boolean
-	return next(p1) == nil
+local function isEmpty(QueuedReject): boolean --[[ Line: 61 | Recovered 1 call inlined by the compiler ]]
+	return next(QueuedReject) == nil
 end
 
-local PromiseModule = {}
-PromiseModule.__index = PromiseModule
-PromiseModule.Status = {
+local Module = {}
+Module.__index = Module
+Module.Status = {
 	Started = "Started",
 	Resolved = "Resolved",
 	Rejected = "Rejected"
 }
 
-function PromiseModule.new(p1)
-	-- upvalues: PromiseModule (copy), wpcallPacked (copy)
-	local config = {
+function Module.new(p1)
+	-- upvalues: Module (copy), wpcallPacked (copy)
+	local Data = {
 		_type = "Promise",
 		_values = nil,
 		_valuesLength = -1,
 		_unhandledRejection = false,
 		_source = debug.traceback(),
-		_status = PromiseModule.Status.Started,
+		_status = Module.Status.Started,
 		_queuedResolve = {},
 		_queuedReject = {}
 	}
-	setmetatable(config, PromiseModule)
+	setmetatable(Data, Module)
 	
 	local function reject(...)
-		-- upvalues: config (copy)
-		config:_reject(...)
+		-- upvalues: Data (copy)
+		Data:_reject(...)
 	end
 	
 	local _, WpcallPackedResult2 = wpcallPacked(p1, function(...)
-		-- upvalues: config (copy)
-		config:_resolve(...)
+		-- upvalues: Data (copy)
+		Data:_resolve(...)
 	end, reject)
 	local WpcallPackedResultEntry = WpcallPackedResult2[2]
 	
-	if not WpcallPackedResult2[1] and config._status == PromiseModule.Status.Started then
+	if not WpcallPackedResult2[1] and Data._status == Module.Status.Started then
 		reject(WpcallPackedResultEntry)
 	end
-	return config
+	return Data
 end
 
-function PromiseModule.resolve(p1)
-	-- upvalues: PromiseModule (copy)
-	return PromiseModule.new(function(Callback: (any) -> ())
+function Module.resolve(p1)
+	-- upvalues: Module (copy)
+	return Module.new(function(Callback: (any) -> ())
 		-- upvalues: p1 (copy)
 		Callback(p1)
 	end)
 end
 
-function PromiseModule.reject(p1)
-	-- upvalues: PromiseModule (copy)
-	return PromiseModule.new(function(_, Callback: (any) -> ())
+function Module.reject(p1)
+	-- upvalues: Module (copy)
+	return Module.new(function(_, Callback: (any) -> ())
 		-- upvalues: p1 (copy)
 		Callback(p1)
 	end)
 end
 
-function PromiseModule.all(...)
-	-- upvalues: PromiseModule (copy)
+function Module.all(...)
+	-- upvalues: Module (copy)
 	local Promises = { ... }
 	
 	if type(Promises[1]) == "table" and Promises[1]._type ~= "Promise" then
 		Promises = Promises[1]
 	end
-	return PromiseModule.new(function(Callback: (any) -> (), Callback1)
-		-- upvalues: Promises (ref), PromiseModule (upval)
+	return Module.new(function(Callback: (any) -> (), Callback1)
+		-- upvalues: Promises (ref), Module (upval)
 		local Flag = false
-		local t = {}
+		local T = {}
 		local Count = 0
 		local Count1 = 0
 		
 		for _ in pairs(Promises) do
 			Count1 += 1
 		end
-		local function _(Key, p1)
-			-- upvalues: Flag (ref), t (copy), Count (ref), Count1 (ref), Callback (copy)
+		local function promiseCompleted(Key, p1) --[[ Line: 184 | Recovered 1 call inlined by the compiler ]]
+			-- upvalues: Flag (ref), T (copy), Count (ref), Count1 (ref), Callback (copy)
 			if Flag then return end
-			t[Key] = p1
+			T[Key] = p1
 			Count += 1
 			
 			if Count == Count1 then
-				Callback(t)
+				Callback(T)
 				Flag = true
 			end
 		end
 		
 		if Count1 == 0 then
-			Callback(t)
+			Callback(T)
 			Flag = true
 			
 			return
 		end
-		for i, promis in pairs(Promises) do
-			if promis._status == PromiseModule.Status.Started then
-				promis:andThen(function(Result)
-					-- upvalues: i (copy), Flag (ref), t (copy), Count (ref), Count1 (ref), Callback (copy)
+		for i, Promis in pairs(Promises) do
+			if Promis._status == Module.Status.Started then
+				Promis:andThen(function(Result)
+					-- upvalues: i (copy), Flag (ref), T (copy), Count (ref), Count1 (ref), Callback (copy)
 					if Flag then return end
-					t[i] = Result
+					T[i] = Result
 					Count += 1
 					
 					if Count == Count1 then
-						Callback(t)
+						Callback(T)
 						Flag = true
 					end
 				end):catch(function(Err)
@@ -140,50 +141,39 @@ function PromiseModule.all(...)
 					Flag = true
 					Callback1(Err)
 				end)
-			elseif promis._status == PromiseModule.Status.Resolved then
-				local Unpacked = unpack(promis._values)
-				
-				if not Flag then
-					t[i] = Unpacked
-					Count += 1
-					
-					if Count == Count1 then
-						Callback(t)
-						Flag = true
-					end
-				end
+			elseif Promis._status == Module.Status.Resolved then
+				local Unpacked = unpack(Promis._values)
+				promiseCompleted(i, Unpacked)
 			else
-				promis:catch(function(_)
-					-- upvalues: Flag (ref), Callback1 (copy), promis (copy)
+				Promis:catch(function(_)
+					-- upvalues: Flag (ref), Callback1 (copy), Promis (copy)
 					Flag = true
-					Callback1(unpack(promis._values))
+					Callback1(unpack(Promis._values))
 				end)
 			end
 		end
 	end)
 end
 
-function PromiseModule:is(): boolean
+function Module:is(): boolean
 	return type(self) == "table" and self._type == "Promise"
 end
 
-function PromiseModule.promisify(p1)
-	-- upvalues: PromiseModule (copy)
+function Module.promisify(p1)
+	-- upvalues: Module (copy)
 	return function(...)
-		-- upvalues: PromiseModule (upval), p1 (copy)
-		local list = { ... }
+		-- upvalues: Module (upval), p1 (copy)
+		local List = { ... }
 		local Selected = select("#", ...)
 		
-		return PromiseModule.new(function(Callback, Callback1)
-			-- upvalues: p1 (upval), list (copy), Selected (copy)
+		return Module.new(function(Callback, Callback1)
+			-- upvalues: p1 (upval), List (copy), Selected (copy)
 			spawn(function()
-				-- upvalues: p1 (upval), list (upval), Selected (upval), Callback (copy), Callback1 (copy)
-				local Success, Result = pcall(p1, unpack(list, 1, Selected))
+				-- upvalues: p1 (upval), List (upval), Selected (upval), Callback (copy), Callback1 (copy)
+				local Success, Result = pcall(p1, unpack(List, 1, Selected))
 				
 				if Success then
 					Callback(Result)
-					
-					return
 				else
 					Callback1(Result)
 				end
@@ -192,24 +182,22 @@ function PromiseModule.promisify(p1)
 	end
 end
 
-function PromiseModule:getStatus()
+function Module:getStatus()
 	return self._status
 end
 
-function PromiseModule:andThen(p1, p2)
-	-- upvalues: PromiseModule (copy), wpcallPacked (copy)
+function Module:andThen(p1, p2)
+	-- upvalues: Module (copy), wpcallPacked (copy)
 	self._unhandledRejection = false
 	
-	return PromiseModule.new(function(Callback2, Callback3)
-		-- upvalues: p1 (copy), wpcallPacked (upval), p2 (copy), self (copy), PromiseModule (upval)
+	return Module.new(function(Callback2, Callback3)
+		-- upvalues: p1 (copy), wpcallPacked (upval), p2 (copy), self (copy), Module (upval)
 		local Callback: (any) -> () = if p1 then function(...)
 			-- upvalues: wpcallPacked (upval), p1 (copy), Callback2 (copy), Callback3 (copy)
 			local v1, v2 = wpcallPacked(p1, ...)
 			
 			if v2[1] then
 				Callback2(unpack(v2, 2, v1))
-				
-				return
 			else
 				Callback3(unpack(v2, 2, v1))
 			end
@@ -220,39 +208,37 @@ function PromiseModule:andThen(p1, p2)
 			
 			if v2[1] then
 				Callback2(unpack(v2, 2, v1))
-				
-				return
 			else
 				Callback3(unpack(v2, 2, v1))
 			end
 		end else Callback3
 		
-		if self._status == PromiseModule.Status.Started then
+		if self._status == Module.Status.Started then
 			table.insert(self._queuedResolve, Callback)
 			table.insert(self._queuedReject, Callback1)
 			
 			return
 		end
-		if self._status == PromiseModule.Status.Resolved then
+		if self._status == Module.Status.Resolved then
 			Callback(unpack(self._values, 1, self._valuesLength))
 			
 			return
 		end
-		if self._status == PromiseModule.Status.Rejected then
+		if self._status == Module.Status.Rejected then
 			Callback1(unpack(self._values, 1, self._valuesLength))
 		end
 	end)
 end
 
-function PromiseModule:catch(p1)
+function Module:catch(p1)
 	return self:andThen(nil, p1)
 end
 
-function PromiseModule:await()
-	-- upvalues: PromiseModule (copy)
+function Module:await()
+	-- upvalues: Module (copy)
 	self._unhandledRejection = false
 	
-	if self._status == PromiseModule.Status.Started then
+	if self._status == Module.Status.Started then
 		local List = nil
 		local Selected = nil
 		local BindableEvent = Instance.new("BindableEvent")
@@ -271,36 +257,20 @@ function PromiseModule:await()
 		BindableEvent:Destroy()
 		
 		return WaitResult, unpack(List, 1, Selected)
+	elseif self._status == Module.Status.Resolved then
+		return true, unpack(self._values, 1, self._valuesLength)
+	elseif self._status ~= Module.Status.Rejected then
+		return
 	end
-	local List = self._status
-	local Selected = PromiseModule
-	Selected = Selected.Status
-	Selected = Selected.Resolved
-	
-	if List == Selected then
-		List = true
-		Selected = unpack
-		
-		return List, Selected(self._values, 1, self._valuesLength)
-	end
-	List = self._status
-	Selected = PromiseModule
-	Selected = Selected.Status
-	Selected = Selected.Rejected
-	
-	if List ~= Selected then return end
-	List = false
-	Selected = unpack
-	
-	return List, Selected(self._values, 1, self._valuesLength)
+	return false, unpack(self._values, 1, self._valuesLength)
 end
 
-function PromiseModule:_resolve(...)
-	-- upvalues: PromiseModule (copy)
-	if self._status ~= PromiseModule.Status.Started then return end
+function Module:_resolve(...)
+	-- upvalues: Module (copy)
+	if self._status ~= Module.Status.Started then return end
 	local Selected: number = select("#", ...)
 	
-	if PromiseModule.is((...)) then
+	if Module.is((...)) then
 		if Selected > 1 then
 			warn((("When returning a Promise from andThen, extra arguments are discarded! See:\n\n%s"):format(self._source)))
 		end;
@@ -311,43 +281,39 @@ function PromiseModule:_resolve(...)
 			-- upvalues: self (copy)
 			self:_reject(...)
 		end)
-		
-		return
 	else
-		self._status = PromiseModule.Status.Resolved
+		self._status = Module.Status.Resolved
 		self._values = { ... }
 		self._valuesLength = Selected
 		
-		for _, value in ipairs(self._queuedResolve) do
-			value(...)
+		for _, Value in ipairs(self._queuedResolve) do
+			Value(...)
 		end
 	end
 end
 
-function PromiseModule:_reject(...)
-	-- upvalues: PromiseModule (copy)
-	if self._status ~= PromiseModule.Status.Started then return end
-	self._status = PromiseModule.Status.Rejected
+function Module:_reject(...)
+	-- upvalues: Module (copy), isEmpty (copy)
+	if self._status ~= Module.Status.Started then return end
+	self._status = Module.Status.Rejected
 	self._values = { ... }
 	self._valuesLength = select("#", ...)
 	
-	if next(self._queuedReject) == nil then
+	if isEmpty(self._queuedReject) then
 		self._unhandledRejection = true
 		local Text = tostring((...))
 		spawn(function()
 			-- upvalues: self (copy), Text (copy)
 			if self._unhandledRejection then
 				warn((("Unhandled promise rejection:\n\n%s\n\n%s"):format(Text, self._source)))
-				
-				return
 			end
 		end)
 		
 		return
 	end
-	for _, value in ipairs(self._queuedReject) do
-		value(...)
+	for _, Value in ipairs(self._queuedReject) do
+		Value(...)
 	end
 end
 
-return PromiseModule
+return Module

@@ -1,4 +1,7 @@
-﻿local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
 local Parent = CoreScriptsPlayerFeedback.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -12,7 +15,11 @@ local FFlagEnablePlayerSupportPromptModule = GetFFlagEnablePlayerSupportPromptMo
 local Result1 = nil
 local Success, Result = pcall(function()
 	-- upvalues: RobloxGui (copy)
-	return if RobloxGui then require(RobloxGui.Modules.Common.renderWithCoreScriptsStyleProvider) else nil
+	if RobloxGui then
+		return require(RobloxGui.Modules.Common.renderWithCoreScriptsStyleProvider)
+	else
+		return nil
+	end
 end)
 Result1 = if Success and Result then Result else function(p1)
 	return p1.App

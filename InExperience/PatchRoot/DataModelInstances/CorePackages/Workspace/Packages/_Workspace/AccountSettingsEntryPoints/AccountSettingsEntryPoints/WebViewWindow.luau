@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local HttpService = game:GetService("HttpService")
 local GetFFlagEnableUnifiedWebViews = require(script.Parent.Parent.SharedFlags).GetFFlagEnableUnifiedWebViews
 
 local function createWebViewWindow(p1)
@@ -7,7 +10,7 @@ local function createWebViewWindow(p1)
 	local OnClosed = nil
 	local BrowserWindowClosedConnection = nil
 	
-	local function handleClosed()
+	local function handleClosed() --[[ Line: 45 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Flag (ref), OnClosed (ref)
 		if not Flag then return end
 		Flag = false
@@ -37,8 +40,6 @@ local function createWebViewWindow(p1)
 					Callback()
 				end
 			end)
-			
-			return
 		else
 			BrowserWindowClosedConnection = p1.browserService.BrowserWindowClosed:Connect(handleClosed)
 		end
@@ -46,18 +47,9 @@ local function createWebViewWindow(p1)
 	
 	return {
 		open = function(Url, Title, p2)
-			-- upvalues: ensureConnected (copy), Flag (ref), OnClosed (ref), p1 (copy), HttpService (upval)
+			-- upvalues: ensureConnected (copy), Flag (ref), OnClosed (ref), p1 (copy), HttpService (upval), handleClosed (copy)
 			ensureConnected()
-			
-			if Flag then
-				Flag = false
-				local Callback: () -> () = OnClosed
-				OnClosed = nil
-				
-				if Callback then
-					Callback()
-				end
-			end
+			handleClosed()
 			Flag = true
 			OnClosed = p2 and p2.onClosed
 			local WindowType = p2 and p2.windowType
@@ -76,8 +68,6 @@ local function createWebViewWindow(p1)
 			end
 			if WindowType == "Dialog" then
 				p1.webViewService:OpenWindow(Url, Title, true, nil, WindowType)
-				
-				return
 			else
 				p1.webViewService:OpenWindow(Url, Title, true)
 			end

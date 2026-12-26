@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("ExpChat").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("ExpChat").Parent.React)
 local _ = require(script.Parent.DictationMode)
 local DictationAnalyticsModule = require(script.Parent.DictationAnalytics)
 
@@ -24,8 +27,6 @@ return function(p1)
 				outcome = DictationAnalyticsModule.Outcomes.Full,
 				textStt = Current
 			}
-			
-			return
 		end
 	end, { Enabled })
 	local UseResult1 = ReactModule.useCallback(function(TextSent)

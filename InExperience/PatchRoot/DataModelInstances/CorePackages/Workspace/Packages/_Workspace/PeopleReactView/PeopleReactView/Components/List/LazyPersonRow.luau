@@ -1,4 +1,7 @@
-﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
@@ -24,17 +27,21 @@ end)
 
 return ReactModule.memo(function(p1)
 	-- upvalues: UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), ReactModule (copy), PeoplePageLayoutContextModule (copy), FFlagPeopleListButtonOverflowModule (copy), PersonRowModule (copy), MemoResult (copy), LazyScrollingComponentModule (copy)
+	local IsUseDeviceOrientationResultMatch = UseDeviceOrientationFunction() == RobloxAppEnumsModule.DeviceOrientationMode.Portrait
 	local UseContextResult = ReactModule.useContext(PeoplePageLayoutContextModule)
+	local IsUseDeviceOrientationResultMatch1 = IsUseDeviceOrientationResultMatch or FFlagPeopleListButtonOverflowModule and UseContextResult.isCompact
 	local Element = ReactModule.createElement(PersonRowModule, { person = p1.person, layoutOrder = p1.layoutOrder })
-	local Element1 = ReactModule.createElement(MemoResult, {
-		isPortrait = UseDeviceOrientationFunction() == RobloxAppEnumsModule.DeviceOrientationMode.Portrait or FFlagPeopleListButtonOverflowModule and UseContextResult.isCompact
-	})
+	local Element1 = ReactModule.createElement(MemoResult, { isPortrait = IsUseDeviceOrientationResultMatch1 })
 	
-	return if p1.scrollingFrameStore then ReactModule.createElement(LazyScrollingComponentModule, {
-		scrollingFrameAbsolutePositionY = p1.scrollingFrameStore.getAbsolutePositionY,
-		scrollingFrameAbsoluteSizeY = p1.scrollingFrameStore.getAbsoluteSizeY,
-		scrollingFrameCanvasPositionY = p1.scrollingFrameStore.getCanvasPositionY,
-		placeholder = Element1,
-		placeholderLayoutOrder = p1.layoutOrder
-	}, { PersonRow = Element }) else Element
+	if p1.scrollingFrameStore then
+		return ReactModule.createElement(LazyScrollingComponentModule, {
+			scrollingFrameAbsolutePositionY = p1.scrollingFrameStore.getAbsolutePositionY,
+			scrollingFrameAbsoluteSizeY = p1.scrollingFrameStore.getAbsoluteSizeY,
+			scrollingFrameCanvasPositionY = p1.scrollingFrameStore.getCanvasPositionY,
+			placeholder = Element1,
+			placeholderLayoutOrder = p1.layoutOrder
+		}, { PersonRow = Element })
+	else
+		return Element
+	end
 end)

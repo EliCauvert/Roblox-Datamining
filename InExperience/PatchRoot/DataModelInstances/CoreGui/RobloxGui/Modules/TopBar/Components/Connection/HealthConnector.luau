@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -34,17 +37,17 @@ end
 
 function HealthConnector.render(p1)
 	-- upvalues: RoactModule (copy), EventConnectionModule (copy), LocalPlayer (ref)
-	local t = {}
+	local T = {}
 	
 	if p1.state.humanoid then
-		t.HealthChangedConnection = RoactModule.createElement(EventConnectionModule, {
+		T.HealthChangedConnection = RoactModule.createElement(EventConnectionModule, {
 			event = p1.state.humanoid.HealthChanged,
 			callback = function(_)
 				-- upvalues: p1 (copy)
 				p1.props.updateHealth(p1.state.humanoid.Health, p1.state.humanoid.MaxHealth)
 			end
 		})
-		t.HumanoidDiedConnection = RoactModule.createElement(EventConnectionModule, {
+		T.HumanoidDiedConnection = RoactModule.createElement(EventConnectionModule, {
 			event = p1.state.humanoid.Died,
 			callback = function()
 				-- upvalues: p1 (copy)
@@ -52,7 +55,7 @@ function HealthConnector.render(p1)
 			end
 		})
 	elseif p1.state.character then
-		t.ChildAddedConnection = RoactModule.createElement(EventConnectionModule, {
+		T.ChildAddedConnection = RoactModule.createElement(EventConnectionModule, {
 			event = p1.state.character.ChildAdded,
 			callback = function(Humanoid: Humanoid)
 				-- upvalues: p1 (copy)
@@ -62,7 +65,7 @@ function HealthConnector.render(p1)
 			end
 		})
 	end
-	t.CharacterAddedConnection = RoactModule.createElement(EventConnectionModule, {
+	T.CharacterAddedConnection = RoactModule.createElement(EventConnectionModule, {
 		event = LocalPlayer.CharacterAdded,
 		callback = function(Character)
 			-- upvalues: p1 (copy), RoactModule (upval)
@@ -73,7 +76,7 @@ function HealthConnector.render(p1)
 			p1.props.setIsDead(false)
 		end
 	})
-	t.CharacterRemovingConnection = RoactModule.createElement(EventConnectionModule, {
+	T.CharacterRemovingConnection = RoactModule.createElement(EventConnectionModule, {
 		event = LocalPlayer.CharacterRemoving,
 		callback = function()
 			-- upvalues: p1 (copy), RoactModule (upval)
@@ -84,7 +87,7 @@ function HealthConnector.render(p1)
 		end
 	})
 	
-	return RoactModule.createFragment(t)
+	return RoactModule.createFragment(T)
 end
 
 function HealthConnector.didUpdate(p1, _, p2)

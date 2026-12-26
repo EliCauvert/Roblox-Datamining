@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
 local VideoPlaybackCoordinator = require(Parent.VideoUtils).VideoPlaybackCoordinator
 local GetSduiComponentWrapperFunction = require(Parent.SduiCoreSystem).getSduiComponentWrapper
@@ -18,6 +21,7 @@ local FFlagLuaAppEdpMomentVideo = require(Parent.SharedFlags).FFlagLuaAppEdpMome
 return ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), VideoPlaybackCoordinator (copy), FFlagLuaAppEdpMomentVideo (copy), GetSduiComponentWrapperFunction (copy), UseFilteredMediaItemsFunction (copy), UseMediaGalleryVideoAnalyticsFunction (copy), OpenYouTubeVideoWithAgeCheckFunction (copy), OpenYouTubeVideoEventFunction (copy), SendMediaGalleryMediaChangedFunction (copy), IsYouTubeVideoFunction (copy), UseMediaGalleryFullscreenModule (copy), IsValidIdentifierFunction (copy), MediaGalleryCarousel (copy)
 	local EventIngest = p1.sduiContext.dependencies.eventIngest
+	local AppPage = p1.sduiContext.appPage
 	local UniverseId = p1.universeId or ""
 	local PlaceId = p1.placeId
 	local MediaGalleryAnalyticsContext = p1.mediaGalleryAnalyticsContext or "ExperienceDetailsPage"
@@ -29,13 +33,13 @@ return ReactModule.memo(function(p1)
 		-- upvalues: p1 (copy), ReactModule (upval), GetSduiComponentWrapperFunction (upval)
 		local Buffer = table.create(#p1.items)
 		
-		for i, item in p1.items do
-			local AttributionComponentConfig = item.attributionComponentConfig
+		for i, Item in p1.items do
+			local AttributionComponentConfig = Item.attributionComponentConfig
 			
 			if AttributionComponentConfig == nil then
-				Buffer[i] = item
+				Buffer[i] = Item
 			else
-				local Copy = table.clone(item)
+				local Copy = table.clone(Item)
 				Copy.attributionComponent = ReactModule.createElement(GetSduiComponentWrapperFunction(AttributionComponentConfig), {
 					debugName = "SduiMediaGallery.AttributionComponent",
 					componentConfig = AttributionComponentConfig,
@@ -46,7 +50,7 @@ return ReactModule.memo(function(p1)
 		end
 		return Buffer
 	end, { p1.items, p1.sduiContext }) else nil
-	local UseFilteredMediaItemsResult = UseFilteredMediaItemsFunction(if FFlagLuaAppEdpMomentVideo then UseMemoResult1 else p1.items, UniverseId, p1.sduiContext.appPage)
+	local UseFilteredMediaItemsResult = UseFilteredMediaItemsFunction(if FFlagLuaAppEdpMomentVideo then UseMemoResult1 else p1.items, UniverseId, AppPage)
 	local UseMediaGalleryVideoAnalyticsResult = UseMediaGalleryVideoAnalyticsFunction(UniverseId, PlaceId or "", UseFilteredMediaItemsResult)
 	local Dispatch = p1.sduiContext.dependencies.dispatch
 	local UseResult = ReactModule.useCallback(function(p2)
@@ -62,8 +66,6 @@ return ReactModule.memo(function(p1)
 		
 		if UseFilteredMediaItemsResultEntry then
 			SendMediaGalleryMediaChangedFunction(EventIngest, MediaGalleryAnalyticsContext, UseFilteredMediaItemsResultEntry, UniverseId, p3, IsYouTubeVideoFunction(UseFilteredMediaItemsResultEntry.assetTypeId), PlaceId)
-			
-			return
 		end
 	end, {
 		UseFilteredMediaItemsResult,
@@ -86,8 +88,6 @@ return ReactModule.memo(function(p1)
 			
 			if UseFilteredMediaItemsResultEntry then
 				SendMediaGalleryMediaChangedFunction(EventIngest, "MediaGallerySnappingFull", UseFilteredMediaItemsResultEntry, UniverseId, p3, nil, PlaceId)
-				
-				return
 			end
 		end, {
 			UseFilteredMediaItemsResult,
@@ -114,14 +114,14 @@ return ReactModule.memo(function(p1)
 	end, { UseFilteredMediaItemsResult, p1.fallbackImageId, PlaceId })
 	ReactModule.useEffect(function()
 		-- upvalues: UseFilteredMediaItemsResult (copy), IsYouTubeVideoFunction (upval), OpenYouTubeVideoEventFunction (upval), EventIngest (copy), UniverseId (copy)
-		for _, value in UseFilteredMediaItemsResult do
-			if IsYouTubeVideoFunction(value.assetTypeId) and value.videoHash then
-				OpenYouTubeVideoEventFunction(EventIngest, "gameDetailsAccordianImage", value.videoTitle, value.videoHash, UniverseId, "view")
+		for _, Value in UseFilteredMediaItemsResult do
+			if IsYouTubeVideoFunction(Value.assetTypeId) and Value.videoHash then
+				OpenYouTubeVideoEventFunction(EventIngest, "gameDetailsAccordianImage", Value.videoTitle, Value.videoHash, UniverseId, "view")
 				break
 			end
 		end
 	end, { EventIngest, UseFilteredMediaItemsResult, UniverseId })
-	local v1 = #UseMemoResult2 == 0
+	local Enabled = #UseMemoResult2 == 0
 	local UseRefResult = ReactModule.useRef(false)
 	local UseResult2 = ReactModule.useCallback(function(MediaFound)
 		-- upvalues: UseRefResult (copy), p1 (copy)
@@ -131,50 +131,54 @@ return ReactModule.memo(function(p1)
 		end
 	end, { p1.onFirstMediaResolved })
 	ReactModule.useEffect(function()
-		-- upvalues: v1 (copy), UseRefResult (copy), p1 (copy), UseResult2 (copy)
-		if v1 and not UseRefResult.current and p1.onFirstMediaResolved then
+		-- upvalues: Enabled (copy), UseRefResult (copy), p1 (copy), UseResult2 (copy)
+		if Enabled and not UseRefResult.current and p1.onFirstMediaResolved then
 			UseResult2(false)
 		end
-	end, { v1, UseResult2, p1.onFirstMediaResolved })
+	end, { Enabled, UseResult2, p1.onFirstMediaResolved })
 	
-	return if v1 then nil else ReactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		BorderSizePixel = 0,
-		AnchorPoint = p1.anchorPoint,
-		Position = p1.position,
-		LayoutOrder = p1.layoutOrder,
-		Size = UDim2.fromScale(1, 0),
-		AutomaticSize = Enum.AutomaticSize.Y
-	}, {
-		MediaGallery = ReactModule.createElement(MediaGalleryCarousel, {
-			items = UseMemoResult2,
-			startIndex = UseMediaGalleryFullscreenModuleResult.previewStartIndex,
-			analyticsSourceId = UniverseId,
-			itemPadding = p1.itemPadding,
-			aspectRatio = p1.aspectRatio,
-			autoAdvanceEnabled = p1.autoAdvanceEnabled ~= false and not UseMediaGalleryFullscreenModuleResult.isFullscreen,
-			autoAdvanceIntervalSeconds = p1.autoAdvanceIntervalSeconds,
-			showPageIndicators = p1.showPageIndicators,
-			isMediaGalleryOccluded = UseMediaGalleryFullscreenModuleResult.isFullscreen,
-			autoplay = p1.autoplay,
-			muted = p1.muted,
-			looped = p1.looped,
-			showPlayButton = p1.showPlayButton,
-			showProgressBar = p1.showProgressBar,
-			showGradient = p1.showGradient,
-			gradientOverlayHeight = p1.gradientOverlayHeight,
-			onYouTubeVideoPlay = UseResult,
-			onFullscreenToggle = UseMediaGalleryFullscreenModuleResult.onFullscreenToggle,
-			onMediaChanged = UseResult1,
-			onMediaResolved = UseResult2,
-			videoPlaybackCoordinator = UseMemoResult,
-			videoAnalytics = UseMediaGalleryVideoAnalyticsResult,
-			cornerRadius = p1.cornerRadius,
-			fullscreenEnabled = p1.fullscreenEnabled,
-			overlay = p1.overlay,
-			Size = UDim2.fromScale(1, 0),
+	if Enabled then
+		return nil
+	else
+		return ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
 			AnchorPoint = p1.anchorPoint,
-			Position = p1.position
+			Position = p1.position,
+			LayoutOrder = p1.layoutOrder,
+			Size = UDim2.fromScale(1, 0),
+			AutomaticSize = Enum.AutomaticSize.Y
+		}, {
+			MediaGallery = ReactModule.createElement(MediaGalleryCarousel, {
+				items = UseMemoResult2,
+				startIndex = UseMediaGalleryFullscreenModuleResult.previewStartIndex,
+				analyticsSourceId = UniverseId,
+				itemPadding = p1.itemPadding,
+				aspectRatio = p1.aspectRatio,
+				autoAdvanceEnabled = p1.autoAdvanceEnabled ~= false and not UseMediaGalleryFullscreenModuleResult.isFullscreen,
+				autoAdvanceIntervalSeconds = p1.autoAdvanceIntervalSeconds,
+				showPageIndicators = p1.showPageIndicators,
+				isMediaGalleryOccluded = UseMediaGalleryFullscreenModuleResult.isFullscreen,
+				autoplay = p1.autoplay,
+				muted = p1.muted,
+				looped = p1.looped,
+				showPlayButton = p1.showPlayButton,
+				showProgressBar = p1.showProgressBar,
+				showGradient = p1.showGradient,
+				gradientOverlayHeight = p1.gradientOverlayHeight,
+				onYouTubeVideoPlay = UseResult,
+				onFullscreenToggle = UseMediaGalleryFullscreenModuleResult.onFullscreenToggle,
+				onMediaChanged = UseResult1,
+				onMediaResolved = UseResult2,
+				videoPlaybackCoordinator = UseMemoResult,
+				videoAnalytics = UseMediaGalleryVideoAnalyticsResult,
+				cornerRadius = p1.cornerRadius,
+				fullscreenEnabled = p1.fullscreenEnabled,
+				overlay = p1.overlay,
+				Size = UDim2.fromScale(1, 0),
+				AnchorPoint = p1.anchorPoint,
+				Position = p1.position
+			})
 		})
-	})
+	end
 end)

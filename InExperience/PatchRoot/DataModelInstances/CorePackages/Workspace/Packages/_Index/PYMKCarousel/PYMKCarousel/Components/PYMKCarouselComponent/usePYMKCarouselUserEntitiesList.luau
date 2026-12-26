@@ -1,9 +1,13 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script.Parent.Parent.Parent
+local DependenciesModule = require(Parent.dependencies)
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local DashModule = require(Parent1.Dash)
 local EntityType = require(Parent1.UserList).Enums.EntityType
-local RecommendationContextType = require(Parent.dependencies).RoduxFriends.Enums.RecommendationContextType
+local RecommendationContextType = DependenciesModule.RoduxFriends.Enums.RecommendationContextType
 local _ = require(Parent.Common.DirectRecommendationTypes)
 
 return function(p1)

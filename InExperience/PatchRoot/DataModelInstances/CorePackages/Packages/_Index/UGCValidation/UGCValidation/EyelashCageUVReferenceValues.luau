@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+return {
 	Vector2.new(3.4079, 0.422), Vector2.new(3.4214, 0.4103),
 	Vector2.new(3.4343, 0.4103), Vector2.new(3.4472, 0.4103),
 	Vector2.new(3.4629, 0.4216), Vector2.new(3.4472, 0.4278),

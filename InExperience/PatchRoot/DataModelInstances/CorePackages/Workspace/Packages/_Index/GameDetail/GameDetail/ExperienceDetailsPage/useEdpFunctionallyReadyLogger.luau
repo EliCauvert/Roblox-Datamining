@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GameDetail").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("GameDetail").Parent
 local ReactModule = require(Parent.React)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local FetchGamePlayButtonData = require(Parent.GamePlayButton).FetchGamePlayButtonData
@@ -11,7 +14,11 @@ return function(p1, p2)
 	-- upvalues: UseSelectorFunction (copy), FetchGamePlayButtonData (copy), PageGateModule (copy), ReactModule (copy), Milestone (copy), FFlagEDPTTIParityDefinitions (copy)
 	local UseSelectorResult = UseSelectorFunction(function(p3)
 		-- upvalues: p2 (copy), FetchGamePlayButtonData (upval)
-		return not p2 or FetchGamePlayButtonData.IsLoading(p3, p2)
+		if p2 then
+			return FetchGamePlayButtonData.IsLoading(p3, p2)
+		else
+			return true
+		end
 	end)
 	local UseRefResult = if PageGateModule.FFlagEnablePLTPrefetchCallbacks then ReactModule.useRef(false) else nil
 	ReactModule.useEffect(function()

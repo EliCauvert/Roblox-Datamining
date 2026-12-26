@@ -1,4 +1,7 @@
-﻿local StarterGui = game:GetService("StarterGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local StarterGui = game:GetService("StarterGui")
 local Theme = {
 	BackgroundImage = "rbxasset://textures/blackBkg_round.png",
 	BackgroundImageTransparency = 0,
@@ -40,13 +43,13 @@ function Module:UpdateTheme(p1)
 	-- upvalues: Theme (copy)
 	local Theme1 = {}
 	
-	for i, value in pairs(Theme) do
-		if typeof(p1[i]) == typeof(value) then
+	for i, Value in pairs(Theme) do
+		if typeof(p1[i]) == typeof(Value) then
 			Theme1[i] = p1[i]
 		elseif p1[i] == nil then
-			Theme1[i] = value
+			Theme1[i] = Value
 		else
-			error(string.format("AvatarContextMenuTheme wrong type for key %s: %s. Expected type %s", i, typeof(p1[i]), (typeof(value))), 2)
+			error(string.format("AvatarContextMenuTheme wrong type for key %s: %s. Expected type %s", i, typeof(p1[i]), (typeof(Value))), 2)
 		end
 	end
 	self.Theme = Theme1
@@ -76,11 +79,11 @@ end
 
 function Module.new()
 	-- upvalues: Module (copy), Theme (copy)
-	local self = setmetatable({}, Module)
-	self.Theme = Theme
-	self:RegisterCoreMethods()
+	local Meta = setmetatable({}, Module)
+	Meta.Theme = Theme
+	Meta:RegisterCoreMethods()
 	
-	return self
+	return Meta
 end
 
 return Module.new()

@@ -1,4 +1,7 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local ReactModule = require(CurrencyTransfers.Parent.React)
 local TransferFAEBlockSheetModule = require(CurrencyTransfers.Components.Generic.TransferFAEBlockSheet)
 local VPCBlockContainerModule = require(CurrencyTransfers.Components.Generic.VPCBlockContainer)
@@ -16,21 +19,27 @@ return function(_)
 	local Flag1 = false
 	
 	if AmpRecourseActions then
-		for _, ampRecourseAction in ipairs(AmpRecourseActions) do
-			if ampRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_ID_VERIFICATION or ampRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_AGE_ESTIMATION then
+		for _, AmpRecourseAction in ipairs(AmpRecourseActions) do
+			if AmpRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_ID_VERIFICATION or AmpRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_AGE_ESTIMATION then
 				Flag = true
-			elseif ampRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_PARENT_LINK or ampRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_PARENT_CONSENT then
+			elseif AmpRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_PARENT_LINK or AmpRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_PARENT_CONSENT then
 				Flag1 = true
 			end
 		end
 	end
-	return if Flag and Direction then ReactModule.createElement(TransferFAEBlockSheetModule, {
-		direction = Direction,
-		ampRecourseActions = AmpRecourseActions,
-		ampFeatureCheck = AmpFeatureCheck
-	}) elseif Flag1 and Direction then ReactModule.createElement(VPCBlockContainerModule, {
-		direction = Direction,
-		ampRecourseActions = AmpRecourseActions,
-		ampFeatureCheck = AmpFeatureCheck
-	}) else ReactModule.createElement(ReactModule.Fragment)
+	if Flag and Direction then
+		return ReactModule.createElement(TransferFAEBlockSheetModule, {
+			direction = Direction,
+			ampRecourseActions = AmpRecourseActions,
+			ampFeatureCheck = AmpFeatureCheck
+		})
+	elseif Flag1 and Direction then
+		return ReactModule.createElement(VPCBlockContainerModule, {
+			direction = Direction,
+			ampRecourseActions = AmpRecourseActions,
+			ampFeatureCheck = AmpFeatureCheck
+		})
+	else
+		return ReactModule.createElement(ReactModule.Fragment)
+	end
 end

@@ -1,9 +1,14 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local View = require(Parent.Foundation).View
+local View = FoundationModule.View
+local AbuseReportBeduiTypesModule = require(GenericAbuseReporting.Bedui.Provider.AbuseReportBeduiTypes)
 local BeduiAnalyticsModule = require(GenericAbuseReporting.Bedui.Utils.BeduiAnalytics)
-local ComponentType = require(GenericAbuseReporting.Bedui.Provider.AbuseReportBeduiTypes).ComponentType
+local ComponentType = AbuseReportBeduiTypesModule.ComponentType
 local DropdownModule = require(GenericAbuseReporting.Bedui.Components.Dropdown)
 local FreeCommentModule = require(GenericAbuseReporting.Bedui.Components.FreeComment)
 local ParagraphModule = require(GenericAbuseReporting.Bedui.Components.Paragraph)
@@ -17,8 +22,7 @@ local FFlagAddThumbnailSelectorReport = require(Parent.SharedFlags).FFlagAddThum
 return ReactModule.memo(function(p1)
 	-- upvalues: UseAnalyticsContextModule (copy), ReactModule (copy), ComponentType (copy), DropdownModule (copy), FreeCommentModule (copy), ParagraphModule (copy), WebViewLinkModule (copy), FFlagAddThumbnailSelectorReport (copy), SelectorModule (copy), SendAnalyticsEventFunction (copy), TelemetryEventType (copy), View (copy)
 	local UseAnalyticsContextModuleResult = UseAnalyticsContextModule()
-	
-	return ReactModule.createElement(View, { tag = "size-full-0 auto-y col gap-xxlarge" }, (ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), ComponentType (upval), ReactModule (upval), DropdownModule (upval), FreeCommentModule (upval), ParagraphModule (upval), WebViewLinkModule (upval), FFlagAddThumbnailSelectorReport (upval), SelectorModule (upval), UseAnalyticsContextModuleResult (copy), SendAnalyticsEventFunction (upval), TelemetryEventType (upval)
 		if p1.contentConfig == nil then
 			return {}
@@ -28,28 +32,28 @@ return ReactModule.memo(function(p1)
 		if p1.contentConfig.type ~= "configurableComponentList" then
 			return {}
 		end
-		for LayoutOrder, component in ipairs(p1.contentConfig.configurableComponentList.components) do
-			if component.componentType == ComponentType.Dropdown then
-				Elements[`{component.componentType}{LayoutOrder}`] = ReactModule.createElement(DropdownModule, {
-					component = component,
-					isErrorState = component.formDataKey ~= nil and table.find(p1.formDataKeysWithError, component.formDataKey) ~= nil,
+		for LayoutOrder, Component in ipairs(p1.contentConfig.configurableComponentList.components) do
+			if Component.componentType == ComponentType.Dropdown then
+				Elements[`{Component.componentType}{LayoutOrder}`] = ReactModule.createElement(DropdownModule, {
+					component = Component,
+					isErrorState = Component.formDataKey ~= nil and table.find(p1.formDataKeysWithError, Component.formDataKey) ~= nil,
 					layoutOrder = LayoutOrder
 				})
-			elseif component.componentType == ComponentType.FreeComment then
-				Elements[`{component.componentType}{LayoutOrder}`] = ReactModule.createElement(FreeCommentModule, {
-					component = component,
-					isErrorState = component.formDataKey ~= nil and table.find(p1.formDataKeysWithError, component.formDataKey) ~= nil,
+			elseif Component.componentType == ComponentType.FreeComment then
+				Elements[`{Component.componentType}{LayoutOrder}`] = ReactModule.createElement(FreeCommentModule, {
+					component = Component,
+					isErrorState = Component.formDataKey ~= nil and table.find(p1.formDataKeysWithError, Component.formDataKey) ~= nil,
 					layoutOrder = LayoutOrder
 				})
-			elseif component.componentType == ComponentType.Paragraph then
-				Elements[`{component.componentType}{LayoutOrder}`] = ReactModule.createElement(ParagraphModule, { component = component, layoutOrder = LayoutOrder })
-			elseif component.componentType == ComponentType.WebViewLink then
-				Elements[`{component.componentType}{LayoutOrder}`] = ReactModule.createElement(WebViewLinkModule, { component = component, layoutOrder = LayoutOrder })
-			elseif FFlagAddThumbnailSelectorReport and component.componentType == ComponentType.Selector then
-				Elements[`{component.componentType}{LayoutOrder}`] = ReactModule.createElement(SelectorModule, {
+			elseif Component.componentType == ComponentType.Paragraph then
+				Elements[`{Component.componentType}{LayoutOrder}`] = ReactModule.createElement(ParagraphModule, { component = Component, layoutOrder = LayoutOrder })
+			elseif Component.componentType == ComponentType.WebViewLink then
+				Elements[`{Component.componentType}{LayoutOrder}`] = ReactModule.createElement(WebViewLinkModule, { component = Component, layoutOrder = LayoutOrder })
+			elseif FFlagAddThumbnailSelectorReport and Component.componentType == ComponentType.Selector then
+				Elements[`{Component.componentType}{LayoutOrder}`] = ReactModule.createElement(SelectorModule, {
 					abuseVector = UseAnalyticsContextModuleResult.abuseVector,
-					component = component,
-					isErrorState = component.formDataKey ~= nil and table.find(p1.formDataKeysWithError, component.formDataKey) ~= nil,
+					component = Component,
+					isErrorState = Component.formDataKey ~= nil and table.find(p1.formDataKeysWithError, Component.formDataKey) ~= nil,
 					layoutOrder = LayoutOrder
 				})
 			else
@@ -57,7 +61,7 @@ return ReactModule.memo(function(p1)
 					eventType = TelemetryEventType.Error,
 					context = UseAnalyticsContextModuleResult,
 					meta = {
-						error = `SingleStepInnerContentRenderer - Unsupported component type: {component.componentType}`
+						error = `SingleStepInnerContentRenderer - Unsupported component type: {Component.componentType}`
 					}
 				})
 			end
@@ -68,5 +72,7 @@ return ReactModule.memo(function(p1)
 		p1.formDataKeysWithError,
 		SendAnalyticsEventFunction,
 		UseAnalyticsContextModuleResult
-	})))
+	})
+	
+	return ReactModule.createElement(View, { tag = "size-full-0 auto-y col gap-xxlarge" }, UseMemoResult)
 end)

@@ -1,10 +1,14 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FFlagAppChatUseProfileFrameThumbnailModule = require(AppChat.Flags.FFlagAppChatUseProfileFrameThumbnail)
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
+local SignalsReactModule = require(Parent.SignalsReact)
 local GetTextSizeFunction = require(Parent.Style).GetTextSize
-local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
+local UseSignalStateFunction = SignalsReactModule.useSignalState
 local GetSelectedUsersStoreModule = require(AppChat.Stores.GetSelectedUsersStore)
 local UseUserDataModule = require(AppChat.Hooks.useUserData)
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck

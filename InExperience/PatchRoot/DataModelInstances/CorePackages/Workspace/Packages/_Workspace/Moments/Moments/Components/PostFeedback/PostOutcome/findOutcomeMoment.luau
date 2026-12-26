@@ -1,7 +1,11 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
+local MomentsTypesModule = require(Moments.Parent.MomentsTypes)
 local FetchMomentsByIdsModule = require(Moments.Stores.GetMomentsStore.fetchMomentsByIds)
 local ShouldShowMomentInFeedModule = require(Moments.Stores.GetMomentsStore.shouldShowMomentInFeed)
-local ShareLinkTargetIdType = require(Moments.Parent.MomentsTypes).Enums.ShareLinkTargetIdType
+local ShareLinkTargetIdType = MomentsTypesModule.Enums.ShareLinkTargetIdType
 
 local function fetchOnce(Text: string, CreatorId)
 	-- upvalues: FetchMomentsByIdsModule (copy), ShareLinkTargetIdType (copy), ShouldShowMomentInFeedModule (copy)
@@ -15,11 +19,11 @@ local function fetchOnce(Text: string, CreatorId)
 	end
 	local Lowered = string.lower(Text)
 	
-	for _, moment in Result.moments do
-		local RecommendationMetadata = moment.recommendationMetadata
+	for _, Moment in Result.moments do
+		local RecommendationMetadata = Moment.recommendationMetadata
 		
-		if RecommendationMetadata ~= nil and type(RecommendationMetadata.feedItemId) == "string" and string.lower(RecommendationMetadata.feedItemId) == Lowered and moment.creatorId == CreatorId and ShouldShowMomentInFeedModule(moment) then
-			return moment
+		if RecommendationMetadata ~= nil and type(RecommendationMetadata.feedItemId) == "string" and string.lower(RecommendationMetadata.feedItemId) == Lowered and Moment.creatorId == CreatorId and ShouldShowMomentInFeedModule(Moment) then
+			return Moment
 		end
 	end
 	return nil

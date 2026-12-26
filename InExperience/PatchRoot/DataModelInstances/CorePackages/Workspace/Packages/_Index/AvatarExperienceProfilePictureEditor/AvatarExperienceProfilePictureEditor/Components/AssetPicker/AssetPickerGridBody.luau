@@ -1,4 +1,7 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -26,10 +29,11 @@ return function(p1)
 		return ReactModule.createElement(AssetPickerErrorBodyModule, { onRetry = p1.onRetry })
 	else
 		local IsLoading = p1.status == "loading"
+		local LoadingItems = if IsLoading then buildLoadingItems(p1.shimmerTileCount) else p1.items
 		
 		return ReactModule.createElement(Grid, {
 			itemsPerRow = p1.itemsPerRow,
-			items = if IsLoading then buildLoadingItems(p1.shimmerTileCount) else p1.items,
+			items = LoadingItems,
 			gapVertical = p1.gap,
 			gapHorizontal = p1.gap,
 			getItemId = function(p2)

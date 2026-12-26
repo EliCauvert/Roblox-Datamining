@@ -1,4 +1,7 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -13,29 +16,29 @@ return ReactModule.memo(function(p1)
 	local GetInGameFriendsByGameFunction = p1.sduiContext.dataStore.social.getInGameFriendsByGame
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: CheckPresenceConditionsModule (upval), AllConditionalProps (copy), SetFailedPresencePropIndexesFunction (copy), GetInGameFriendsByGameFunction (copy), SignalsModule (upval)
-		local t = {}
+		local T = {}
 		
 		local function checkConditions(p2)
-			-- upvalues: CheckPresenceConditionsModule (upval), AllConditionalProps (upval), t (ref), SetFailedPresencePropIndexesFunction (upval)
+			-- upvalues: CheckPresenceConditionsModule (upval), AllConditionalProps (upval), T (ref), SetFailedPresencePropIndexesFunction (upval)
 			local CheckPresenceConditionsModuleResult = CheckPresenceConditionsModule(AllConditionalProps, p2)
 			local Flag: boolean? = nil
 			
-			for i, value in CheckPresenceConditionsModuleResult do
-				if not not t[i] ~= not not value then
+			for i, Value in CheckPresenceConditionsModuleResult do
+				if not not T[i] ~= not not Value then
 					Flag = true
 					break
 				end
 			end
 			if not Flag then
-				for i1, value1 in t do
-					if not not CheckPresenceConditionsModuleResult[i1] ~= not not value1 then
+				for i1, Value1 in T do
+					if not not CheckPresenceConditionsModuleResult[i1] ~= not not Value1 then
 						Flag = true
 						break
 					end
 				end
 			end
 			if Flag then
-				t = CheckPresenceConditionsModuleResult
+				T = CheckPresenceConditionsModuleResult
 				SetFailedPresencePropIndexesFunction(CheckPresenceConditionsModuleResult)
 			end
 		end

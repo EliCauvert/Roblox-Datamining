@@ -1,18 +1,23 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.3ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 local _ = require(Parent.ReactFocusNavigation)
 local SignalsReactModule = require(Parent.SignalsReact)
+local MomentsCommonModule = require(Parent.MomentsCommon)
+local LocalizationModule = require(Parent.Localization)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local InputHandlersModule = require(Parent.InputHandlers)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagSocialFollowAttribution = SharedFlagsModule.FFlagSocialFollowAttribution
 local FollowAttributionModule = if FFlagSocialFollowAttribution then require(Parent.SocialCommon.FollowAttribution) else nil
-local Analytics = require(Parent.MomentsCommon).Analytics
+local Analytics = MomentsCommonModule.Analytics
 local FireAnalyticsEventFunction = Analytics.fireAnalyticsEvent
 local EventNames = Analytics.EventNames
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local MakeFeedActionFieldsModule = require(Moments.Analytics.makeFeedActionFields)
 local FoundationModule = require(Parent.Foundation)
 local Dialog = FoundationModule.Dialog
@@ -55,13 +60,13 @@ local _ = require(script.Parent.Parent.Parent.createMomentStore)
 local GetColorStyleWithTransparencyModule = require(Moments.Utils.getColorStyleWithTransparency)
 local GetLocalUserIdModule = require(Moments.Utils.getLocalUserId)
 local _Vector2 = Vector2.new(120, 16)
-local config = { Transparency = 0, Color3 = Color3.new(1, 1, 1) }
+local Properties = { Transparency = 0, Color3 = Color3.new(1, 1, 1) }
 local Character = utf8.char(57344)
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
-local config1 = {
+local Config = {
 	cancel = "Feature.Groups.Action.Cancel",
 	follow = "Feature.Groups.Action.Follow",
 	followed = "Feature.Friends.Label.Followed",
@@ -72,14 +77,14 @@ local config1 = {
 	userNotPassedCaptchaError = "Feature.Friends.Error.UserNotPassedCaptcha"
 }
 
-local function _(Title)
+local function showFollowToast(Title) --[[ Line: 109 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: GetToastStoreModule (copy)
 	GetToastStoreModule(false).triggerToast({ text = "", title = Title })
 end
 
 local MomentsCreatorFollow = nil
 
-local _ = function()
+local function getCreatorFollowLogger() --[[ Line: 117 | Recovered 11 calls inlined by the compiler ]]
 	-- upvalues: MomentsCreatorFollow (ref), Parent (copy)
 	if MomentsCreatorFollow == nil then
 		MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
@@ -87,44 +92,37 @@ local _ = function()
 	return MomentsCreatorFollow
 end
 
-local _ = function(p1)
-	-- upvalues: Parent (copy), MomentsCreatorFollow (ref)
+local function createLoggedChallengeNetwork(p1)
+	-- upvalues: Parent (copy), MomentsCreatorFollow (ref), getCreatorFollowLogger (copy)
 	local Middleware = require(Parent.GenericChallenges).Middleware
 	
 	return Middleware.createChallengeNetwork(function(p2)
-		-- upvalues: MomentsCreatorFollow (upval), Parent (upval), p1 (copy), Middleware (copy)
-		if MomentsCreatorFollow == nil then
-			MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-		end
-		MomentsCreatorFollow:debug("captcha required creatorId={}", p1)
+		-- upvalues: MomentsCreatorFollow (upval), Parent (upval), p1 (copy), Middleware (copy), getCreatorFollowLogger (upval)
+		getCreatorFollowLogger():debug("captcha required creatorId={}", p1)
 		local InterceptChallengeResult = Middleware.InterceptChallenge(p2)
-		
-		if MomentsCreatorFollow == nil then
-			MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-		end
-		MomentsCreatorFollow:debug("captcha opened creatorId={}", p1)
+		getCreatorFollowLogger():debug("captcha opened creatorId={}", p1)
 		
 		return InterceptChallengeResult:andThen(function(Result)
-			-- upvalues: MomentsCreatorFollow (upval), Parent (upval), p1 (upval)
-			if MomentsCreatorFollow == nil then
-				MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-			end
-			MomentsCreatorFollow:debug("captcha completed creatorId={}", p1)
+			-- upvalues: MomentsCreatorFollow (upval), Parent (upval), p1 (upval), getCreatorFollowLogger (upval)
+			getCreatorFollowLogger():debug("captcha completed creatorId={}", p1)
 			
 			return Result
 		end, function(p3)
-			-- upvalues: MomentsCreatorFollow (upval), Parent (upval), p1 (upval)
-			if MomentsCreatorFollow == nil then
-				MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-			end
-			MomentsCreatorFollow:warning("captcha failed creatorId={} error={}", p1, (tostring(p3)))
+			-- upvalues: MomentsCreatorFollow (upval), Parent (upval), p1 (upval), getCreatorFollowLogger (upval)
+			getCreatorFollowLogger():warning("captcha failed creatorId={} error={}", p1, (tostring(p3)))
 			error(p3)
 		end)
 	end)
 end
 
 local function UnfollowConfirmationDialog(p1)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), Dialog (copy), FoundationModule (copy), ButtonVariant (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), Dialog (copy), FoundationModule (copy), ButtonVariant (copy)
+	local UseLocalizationResult = UseLocalizationFunction({
+		title = {
+			"Feature.Moments.Title.UnfollowConfirmationDialog",
+			username = p1.creatorUsername
+		}
+	})
 	local OnCancelFunction = p1.onCancel
 	
 	return ReactModule.createElement(Dialog.Root, {
@@ -134,7 +132,7 @@ local function UnfollowConfirmationDialog(p1)
 		ref = UseFocusRootFunction({
 			isAutoFocusRoot = true,
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-			eventMap = EventMap,
+			eventMap = Map,
 			eventHandlers = ReactModule.useMemo(function()
 				-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnCancelFunction (copy)
 				return {
@@ -150,15 +148,7 @@ local function UnfollowConfirmationDialog(p1)
 		}),
 		size = FoundationModule.Enums.DialogSize.Medium
 	}, {
-		DialogTitle = ReactModule.createElement(Dialog.Title, {
-			LayoutOrder = 1,
-			text = UseLocalizationFunction({
-				title = {
-					"Feature.Moments.Title.UnfollowConfirmationDialog",
-					username = p1.creatorUsername
-				}
-			}).title
-		}),
+		DialogTitle = ReactModule.createElement(Dialog.Title, { LayoutOrder = 1, text = UseLocalizationResult.title }),
 		DialogActions = ReactModule.createElement(Dialog.Actions, {
 			LayoutOrder = 2,
 			actions = {
@@ -180,7 +170,7 @@ local function UnfollowConfirmationDialog(p1)
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), MomentContextModule (copy), FFlagMomentsCreatorFollow (copy), UseLocalizationFunction (copy), config1 (copy), ReactModule (copy), FollowingStore (copy), SignalsReactModule (copy), ReactOtterModule (copy), UseUsernameModule (copy), UseCreatorVerifiedModule (copy), UseMomentsHostFunction (copy), FFlagMomentsFlushDwellBeforeNavigationModule (copy), FeedContextModule (copy), MakeFeedActionFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), Character (copy), MomentsCreatorFollow (ref), Parent (copy), GetToastStoreModule (copy), FFlagSocialFollowAttribution (copy), FollowAttributionModule (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), SignalPreferenceTypeModule (copy), SignalActionTypeModule (copy), FFlagMomentsHideFollowSuccessToastModule (copy), FollowingUpdateErrorTypeEnum (copy), View (copy), FFlagLuaAppAddTestIdsForArrow (copy), StateLayerAffordance (copy), ControlState (copy), ImageWithSkeletonModule (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), Radius (copy), GetColorStyleWithTransparencyModule (copy), config (copy), Text (copy), Skeleton (copy), _Vector2 (copy), GetLocalUserIdModule (copy), Loading (copy), IconSize (copy), UnfollowConfirmationDialog (copy)
+	-- upvalues: UseTokensFunction (copy), MomentContextModule (copy), FFlagMomentsCreatorFollow (copy), UseLocalizationFunction (copy), Config (copy), ReactModule (copy), FollowingStore (copy), SignalsReactModule (copy), ReactOtterModule (copy), UseUsernameModule (copy), UseCreatorVerifiedModule (copy), UseMomentsHostFunction (copy), FFlagMomentsFlushDwellBeforeNavigationModule (copy), FeedContextModule (copy), MakeFeedActionFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), Character (copy), MomentsCreatorFollow (ref), Parent (copy), GetToastStoreModule (copy), FFlagSocialFollowAttribution (copy), FollowAttributionModule (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), SignalPreferenceTypeModule (copy), SignalActionTypeModule (copy), FFlagMomentsHideFollowSuccessToastModule (copy), FollowingUpdateErrorTypeEnum (copy), View (copy), FFlagLuaAppAddTestIdsForArrow (copy), StateLayerAffordance (copy), ControlState (copy), ImageWithSkeletonModule (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), Radius (copy), GetColorStyleWithTransparencyModule (copy), Properties (copy), Text (copy), Skeleton (copy), _Vector2 (copy), GetLocalUserIdModule (copy), Loading (copy), IconSize (copy), UnfollowConfirmationDialog (copy), getCreatorFollowLogger (copy), showFollowToast (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseMomentResult = MomentContextModule.useMoment()
 	local Data = UseMomentResult.store.getData(false)
@@ -196,7 +186,7 @@ return ReactModule.memo(function(Frame)
 	local UseRefResult = nil
 	
 	if FFlagMomentsCreatorFollow then
-		v1 = UseLocalizationFunction(config1)
+		v1 = UseLocalizationFunction(Config)
 		local UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: FollowingStore (upval), Data (copy)
 			return FollowingStore.get().GetIsFollowing((tostring(Data.creatorId)))
@@ -250,70 +240,45 @@ return ReactModule.memo(function(Frame)
 	local Size800 = UseTokensResult.Size.Size_800
 	local Text1 = if UseUsernameModuleResult and UseCreatorVerifiedModuleResult then `{UseUsernameModuleResult} {Character}` else UseUsernameModuleResult
 	local UseResult1 = if FFlagMomentsCreatorFollow then ReactModule.useCallback(function(p1)
-		-- upvalues: UseRefResult (ref), v1 (ref), Callback (ref), Callback1 (ref), MomentsCreatorFollow (upval), Parent (upval), Data (copy), FollowingStore (upval), GetToastStoreModule (upval), FFlagSocialFollowAttribution (upval), FollowAttributionModule (upval), UseFeedOptionalResult (ref), FFlagMomentsCreatorFollowPreferenceModule (upval), SignalPreferenceTypeModule (upval), SignalActionTypeModule (upval), FFlagMomentsHideFollowSuccessToastModule (upval), FollowingUpdateErrorTypeEnum (upval)
+		-- upvalues: UseRefResult (ref), v1 (ref), Callback (ref), Callback1 (ref), MomentsCreatorFollow (upval), Parent (upval), Data (copy), FollowingStore (upval), GetToastStoreModule (upval), FFlagSocialFollowAttribution (upval), FollowAttributionModule (upval), UseFeedOptionalResult (ref), FFlagMomentsCreatorFollowPreferenceModule (upval), SignalPreferenceTypeModule (upval), SignalActionTypeModule (upval), FFlagMomentsHideFollowSuccessToastModule (upval), FollowingUpdateErrorTypeEnum (upval), getCreatorFollowLogger (upval), showFollowToast (upval)
 		if UseRefResult.current then return end
 		local v5 = v1
 		UseRefResult.current = true
 		Callback(p1)
 		Callback1(true)
-		
-		if MomentsCreatorFollow == nil then
-			MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-		end
-		MomentsCreatorFollow:debug("request started creatorId={}", Data.creatorId)
+		getCreatorFollowLogger():debug("request started creatorId={}", Data.creatorId)
 		local Success, Result = pcall(function()
-			-- upvalues: Data (upval), Parent (upval), MomentsCreatorFollow (upval), FollowingStore (upval), p1 (copy)
+			-- upvalues: Data (upval), Parent (upval), MomentsCreatorFollow (upval), FollowingStore (upval), p1 (copy), getCreatorFollowLogger (upval)
 			local CreatorId = Data.creatorId
 			local Middleware = require(Parent.GenericChallenges).Middleware
 			local ChallengeNetwork = Middleware.createChallengeNetwork(function(p2)
 				-- upvalues: MomentsCreatorFollow (upval), Parent (upval), CreatorId (copy), Middleware (copy)
-				if MomentsCreatorFollow == nil then
-					MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-				end
-				MomentsCreatorFollow:debug("captcha required creatorId={}", CreatorId)
+				getCreatorFollowLogger():debug("captcha required creatorId={}", CreatorId)
 				local InterceptChallengeResult = Middleware.InterceptChallenge(p2)
-				
-				if MomentsCreatorFollow == nil then
-					MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-				end
-				MomentsCreatorFollow:debug("captcha opened creatorId={}", CreatorId)
+				getCreatorFollowLogger():debug("captcha opened creatorId={}", CreatorId)
 				
 				return InterceptChallengeResult:andThen(function(Result)
-					-- upvalues: MomentsCreatorFollow (upval), Parent (upval), CreatorId (upval)
-					if MomentsCreatorFollow == nil then
-						MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-					end
-					MomentsCreatorFollow:debug("captcha completed creatorId={}", CreatorId)
+					-- upvalues: MomentsCreatorFollow (upval), Parent (upval), CreatorId (upval), getCreatorFollowLogger (upval)
+					getCreatorFollowLogger():debug("captcha completed creatorId={}", CreatorId)
 					
 					return Result
 				end, function(p3)
-					-- upvalues: MomentsCreatorFollow (upval), Parent (upval), CreatorId (upval)
-					if MomentsCreatorFollow == nil then
-						MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-					end
-					MomentsCreatorFollow:warning("captcha failed creatorId={} error={}", CreatorId, (tostring(p3)))
+					-- upvalues: MomentsCreatorFollow (upval), Parent (upval), CreatorId (upval), getCreatorFollowLogger (upval)
+					getCreatorFollowLogger():warning("captcha failed creatorId={} error={}", CreatorId, (tostring(p3)))
 					error(p3)
 				end)
 			end)
-			
-			if MomentsCreatorFollow == nil then
-				MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-			end
-			MomentsCreatorFollow:debug("challenge network ready creatorId={}", Data.creatorId)
+			getCreatorFollowLogger():debug("challenge network ready creatorId={}", Data.creatorId)
 			local GetResult = FollowingStore.get()
 			local FollowResult = if p1 then GetResult.Follow(tostring(Data.creatorId), ChallengeNetwork) else GetResult.Unfollow(tostring(Data.creatorId), ChallengeNetwork)
-			
-			if MomentsCreatorFollow == nil then
-				MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-			end
-			MomentsCreatorFollow:debug("request dispatched creatorId={}", Data.creatorId)
+			getCreatorFollowLogger():debug("request dispatched creatorId={}", Data.creatorId)
 			
 			return FollowResult
 		end)
 		
 		if Success then
 			return Result:andThen(function()
-				-- upvalues: UseRefResult (upval), Callback (upval), Callback1 (upval), FFlagSocialFollowAttribution (upval), p1 (copy), FollowAttributionModule (upval), Data (upval), UseFeedOptionalResult (upval), FFlagMomentsCreatorFollowPreferenceModule (upval), SignalPreferenceTypeModule (upval), SignalActionTypeModule (upval), MomentsCreatorFollow (upval), Parent (upval), FFlagMomentsHideFollowSuccessToastModule (upval), v5 (copy), GetToastStoreModule (upval)
+				-- upvalues: UseRefResult (upval), Callback (upval), Callback1 (upval), FFlagSocialFollowAttribution (upval), p1 (copy), FollowAttributionModule (upval), Data (upval), UseFeedOptionalResult (upval), FFlagMomentsCreatorFollowPreferenceModule (upval), SignalPreferenceTypeModule (upval), SignalActionTypeModule (upval), MomentsCreatorFollow (upval), Parent (upval), FFlagMomentsHideFollowSuccessToastModule (upval), v5 (copy), GetToastStoreModule (upval), getCreatorFollowLogger (upval), showFollowToast (upval)
 				UseRefResult.current = false
 				Callback(nil)
 				Callback1(false)
@@ -337,58 +302,36 @@ return ReactModule.memo(function(Frame)
 								itemId = if FeedItemId == nil or FeedItemId == "" then nil else FeedItemId,
 								tracingId = Data.feedSessionId
 							})
-							
-							return
 						elseif FeedItemId ~= nil and FeedItemId ~= "" then
 							UseFeedOptionalResult.logAction(if p1 then SignalActionTypeModule.AddFollow else SignalActionTypeModule.RemoveFollow, { itemId = FeedItemId, tracingId = Data.feedSessionId }, {})
 						end
 					end)
 					
 					if not Success then
-						if MomentsCreatorFollow == nil then
-							MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-						end
-						MomentsCreatorFollow:warning("preference signal failed creatorId={} error={}", Data.creatorId, (tostring(Result)))
+						getCreatorFollowLogger():warning("preference signal failed creatorId={} error={}", Data.creatorId, (tostring(Result)))
 					end
 				end
-				if MomentsCreatorFollow == nil then
-					MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-				end
-				MomentsCreatorFollow:debug("request succeeded creatorId={}", Data.creatorId)
+				getCreatorFollowLogger():debug("request succeeded creatorId={}", Data.creatorId)
 				
 				if not FFlagMomentsHideFollowSuccessToastModule then
-					GetToastStoreModule(false).triggerToast({
-						text = "",
-						title = if p1 then v5.followed else v5.unfollowed
-					})
+					showFollowToast(if p1 then v5.followed else v5.unfollowed)
 				end
 			end, function(p2)
-				-- upvalues: UseRefResult (upval), Callback (upval), Callback1 (upval), MomentsCreatorFollow (upval), Parent (upval), Data (upval), FollowingUpdateErrorTypeEnum (upval), v5 (copy), GetToastStoreModule (upval)
+				-- upvalues: UseRefResult (upval), Callback (upval), Callback1 (upval), MomentsCreatorFollow (upval), Parent (upval), Data (upval), FollowingUpdateErrorTypeEnum (upval), v5 (copy), GetToastStoreModule (upval), getCreatorFollowLogger (upval), showFollowToast (upval)
 				UseRefResult.current = false
 				Callback(nil)
 				Callback1(false)
 				local Text: string = if type(p2) == "table" and p2.errorType ~= nil then tostring(p2.errorType) else "Unknown"
 				local Text1: string = if type(p2) == "table" and p2.responseCode ~= nil then tostring(p2.responseCode) else "Unknown"
-				
-				if MomentsCreatorFollow == nil then
-					MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-				end
-				MomentsCreatorFollow:warning("request failed creatorId={} errorType={} responseCode={}", Data.creatorId, Text, Text1)
-				GetToastStoreModule(false).triggerToast({
-					text = "",
-					title = if Text == FollowingUpdateErrorTypeEnum.Captcha then v5.userNotPassedCaptchaError else v5.somethingIsWrong
-				})
+				getCreatorFollowLogger():warning("request failed creatorId={} errorType={} responseCode={}", Data.creatorId, Text, Text1)
+				showFollowToast(if Text == FollowingUpdateErrorTypeEnum.Captcha then v5.userNotPassedCaptchaError else v5.somethingIsWrong)
 			end)
 		end
 		UseRefResult.current = false
 		Callback(nil)
 		Callback1(false)
-		
-		if MomentsCreatorFollow == nil then
-			MomentsCreatorFollow = require(Parent.Loggers).Logger:new("Moments.CreatorFollow")
-		end
-		MomentsCreatorFollow:warning("request setup failed creatorId={} error={}", Data.creatorId, (tostring(Result)))
-		GetToastStoreModule(false).triggerToast({ text = "", title = v5.somethingIsWrong })
+		getCreatorFollowLogger():warning("request setup failed creatorId={} error={}", Data.creatorId, (tostring(Result)))
+		showFollowToast(v5.somethingIsWrong)
 	end, {
 		Data.creatorId,
 		Data.feedItemId,
@@ -400,8 +343,6 @@ return ReactModule.memo(function(Frame)
 		-- upvalues: IsUseSignalStateResult (ref), Callback2 (ref), UseResult1 (copy)
 		if IsUseSignalStateResult then
 			Callback2(true)
-			
-			return
 		else
 			return UseResult1(true)
 		end
@@ -436,8 +377,8 @@ return ReactModule.memo(function(Frame)
 				return GetColorStyleWithTransparencyModule(UseTokensResult.Color.Shift.Shift_300, p1)
 			end),
 			imageStyle = MapResult:map(function(p1)
-				-- upvalues: GetColorStyleWithTransparencyModule (upval), config (upval)
-				return GetColorStyleWithTransparencyModule(config, p1)
+				-- upvalues: GetColorStyleWithTransparencyModule (upval), Properties (upval)
+				return GetColorStyleWithTransparencyModule(Properties, p1)
 			end)
 		}),
 		Username = if Text1 then ReactModule.createElement(Text, {

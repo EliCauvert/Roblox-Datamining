@@ -1,36 +1,39 @@
-﻿local TModule = require(script:FindFirstAncestor("RoduxSquads").Parent.t)
-local SquadSelfPermissionsModelModule = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
 
-function SquadSelfPermissionsModelModule.new(p1)
-	-- upvalues: SquadSelfPermissionsModelModule (copy)
-	assert(SquadSelfPermissionsModelModule.isValid(p1))
-	SquadSelfPermissionsModelModule.__index = SquadSelfPermissionsModelModule
-	setmetatable(p1, SquadSelfPermissionsModelModule)
+local TModule = require(script:FindFirstAncestor("RoduxSquads").Parent.t)
+local Module = {}
+
+function Module.new(p1)
+	-- upvalues: Module (copy)
+	assert(Module.isValid(p1))
+	Module.__index = Module
+	setmetatable(p1, Module)
 	
 	return p1
 end
 
-function SquadSelfPermissionsModelModule.mock(p1)
-	-- upvalues: SquadSelfPermissionsModelModule (copy)
-	local P1 = p1 or {}
+function Module.mock(p1)
+	-- upvalues: Module (copy)
+	local p2 = p1 or {}
 	
-	return (SquadSelfPermissionsModelModule.new({
-		canSeeRegroupPromptToast = P1.canSeeRegroupPromptToast or false,
-		canSeeRegroupJoinButton = P1.canSeeRegroupJoinButton or false
+	return (Module.new({
+		canSeeRegroupPromptToast = p2.canSeeRegroupPromptToast or false,
+		canSeeRegroupJoinButton = p2.canSeeRegroupJoinButton or false
 	}))
 end
 
-function SquadSelfPermissionsModelModule.format(p1)
-	-- upvalues: SquadSelfPermissionsModelModule (copy)
-	return (SquadSelfPermissionsModelModule.new({
+function Module.format(p1)
+	-- upvalues: Module (copy)
+	return (Module.new({
 		canSeeRegroupPromptToast = p1.canSeeRegroupPromptToast,
 		canSeeRegroupJoinButton = p1.canSeeRegroupJoinButton
 	}))
 end
 
-SquadSelfPermissionsModelModule.isValid = TModule.interface({
+Module.isValid = TModule.interface({
 	canSeeRegroupPromptToast = TModule.boolean,
 	canSeeRegroupJoinButton = TModule.boolean
 })
 
-return SquadSelfPermissionsModelModule
+return Module

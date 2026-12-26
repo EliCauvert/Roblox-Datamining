@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ChatBubbleContainerModule = require(script.Parent.Bubble.ChatBubbleContainer)
 local ReactModule = require(Parent.React)
@@ -13,7 +16,7 @@ local View = FoundationModule.View
 local Text = FoundationModule.Text
 local Divider = FoundationModule.Divider
 local DividerVariant = FoundationModule.Enums.DividerVariant
-local config = {
+local Map = {
 	text = "",
 	maxWidth = 0,
 	innerPadding = 0,
@@ -29,8 +32,8 @@ local config = {
 }
 
 function PlainText(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseStyleFunction (copy), GetTextSizeFunction (copy), FFlagAppChatEnableAutotranslationModule (copy), ReactModule (copy), NormalizeFontFaceFunction (copy), ChatBubbleContainerModule (copy), View (copy), Text (copy), Divider (copy), DividerVariant (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Map (copy), UseTokensFunction (copy), UseStyleFunction (copy), GetTextSizeFunction (copy), FFlagAppChatEnableAutotranslationModule (copy), ReactModule (copy), NormalizeFontFaceFunction (copy), ChatBubbleContainerModule (copy), View (copy), Text (copy), Divider (copy), DividerVariant (copy)
+	local JoinResult = CryoModule.Dictionary.join(Map, p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseStyleResult = UseStyleFunction()
 	local MaxWidth: number = JoinResult.maxWidth
@@ -41,25 +44,25 @@ function PlainText(p1)
 	local Text1 = JoinResult.text
 	local _Font = JoinResult.font or Body.Font
 	local IsRepliedTo = JoinResult.isRepliedTo
-	local TextSize1 = GetTextSizeFunction(Text1, TextSize, _Font, Vector2.new(Largest, if IsRepliedTo then TextSize * 3 else 1e999), { addTemporaryPadding = false })
+	local TextSize1 = GetTextSizeFunction(Text1, TextSize, _Font, Vector2.new(Largest, if IsRepliedTo then TextSize * 3 else math.huge), { addTemporaryPadding = false })
 	local Color = if JoinResult.isRepliedTo then UseStyleResult.Theme.TextDefault.Color elseif JoinResult.isIncoming then UseTokensResult.Color.Content.Emphasis.Color3 else Color3.new(1, 1, 1)
 	local UseMemoResult = if FFlagAppChatEnableAutotranslationModule then ReactModule.useMemo(function()
 		-- upvalues: IsRepliedTo (copy), TextSize (copy)
 		return {
 			MinSize = Vector2.new(0, 0),
-			MaxSize = Vector2.new(1e999, if IsRepliedTo then TextSize * 3 else 1e999)
+			MaxSize = Vector2.new(math.huge, if IsRepliedTo then TextSize * 3 else math.huge)
 		}
 	end, { IsRepliedTo, JoinResult.textSize }) else nil
 	local UseMemoResult1 = if FFlagAppChatEnableAutotranslationModule then ReactModule.useMemo(function()
 		-- upvalues: Largest (copy), MaxWidth (copy)
 		return {
 			MinSize = Vector2.new(0, 0),
-			MaxSize = Vector2.new(Largest or MaxWidth, 1e999)
+			MaxSize = Vector2.new(Largest or MaxWidth, math.huge)
 		}
 	end, { Largest, MaxWidth }) else nil
 	
 	if FFlagAppChatEnableAutotranslationModule and JoinResult.translatedText then
-		local config1 = {
+		local Properties = {
 			TextColor3 = Color,
 			FontFace = NormalizeFontFaceFunction(_Font),
 			TextSize = TextSize,
@@ -88,7 +91,7 @@ function PlainText(p1)
 				tag = "auto-xy col gap-xsmall",
 				sizeConstraint = UseMemoResult1
 			}, {
-				textContent = ReactModule.createElement(Text, CryoModule.Dictionary.union(config1, {
+				textContent = ReactModule.createElement(Text, CryoModule.Dictionary.union(Properties, {
 					LayoutOrder = 1,
 					Text = Text1,
 					tag = {
@@ -98,7 +101,7 @@ function PlainText(p1)
 					}
 				})),
 				Divider = ReactModule.createElement(View, { tag = "size-0 self-stretch auto-y", LayoutOrder = 2 }, ReactModule.createElement(Divider, { variant = DividerVariant.Default })),
-				translatedTextContent = ReactModule.createElement(Text, CryoModule.Dictionary.union(config1, {
+				translatedTextContent = ReactModule.createElement(Text, CryoModule.Dictionary.union(Properties, {
 					LayoutOrder = 3,
 					Text = JoinResult.translatedText,
 					tag = {
@@ -142,7 +145,7 @@ function PlainText(p1)
 				TextTruncate = if IsRepliedTo then Enum.TextTruncate.AtEnd else nil
 			}, {
 				SizeConstraint = ReactModule.createElement("UISizeConstraint", {
-					MaxSize = Vector2.new(Largest or MaxWidth, if IsRepliedTo then TextSize * 3 else 1e999)
+					MaxSize = Vector2.new(Largest or MaxWidth, if IsRepliedTo then TextSize * 3 else math.huge)
 				})
 			})
 		})

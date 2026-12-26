@@ -1,7 +1,12 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Parent = script.Parent.Parent
+local Parent1 = Parent.Parent
 local ReactModule = require(CorePackages.Packages.React)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
+local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local _ = require(CorePackages.Workspace.Packages.LeaderboardStore)
 local EnabledFunction = require(CorePackages.Workspace.Packages.Chrome).Enabled
@@ -9,9 +14,9 @@ local FoundationModule = require(CorePackages.Packages.Foundation)
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
-local UseStyleFunction = require(CorePackages.Packages.UIBlox).Core.Style.useStyle
+local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local EntryFrameView = PlayerListModule.Presentation.EntryFrameView
-local StatEntryContainerModule = require(Parent.Parent.Components.Container.StatEntryContainer)
+local StatEntryContainerModule = require(Parent1.Components.Container.StatEntryContainer)
 local FFlagFontFacePlayerList = require(CorePackages.Workspace.Packages.SharedFlags).FFlagFontFacePlayerList
 local FFlagPlayerListContrastingTeamText = PlayerListModule.Flags.FFlagPlayerListContrastingTeamText
 local GetContrastingContentStyleFunction = PlayerListModule.Common.getContrastingContentStyle
@@ -34,9 +39,12 @@ return ReactModule.memo(function(p1)
 		NormalizeFontFaceResult = if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesResult.TeamEntryFont) else UseLayoutValuesResult.TeamEntryFont
 	end
 	if FFlagPlayerListContrastingTeamText then
-		local ContrastingContentStyle = GetContrastingContentStyleFunction(p1.teamColor, if IsSmallTouchDevice then 0.5 elseif IsDirectionalPreferred then if UseLayoutValuesResult.BackgroundStyle then UseLayoutValuesResult.BackgroundStyle.Default.Transparency else 0 else UseLayoutValuesResult.TeamEntryBackgroundTransparency, {
-			Color3 = if EnabledFunction() then UseStyleResult.Theme.BackgroundUIContrast.Color else UseStyleResult.Theme.BackgroundContrast.Color,
-			Transparency = (UseLayoutValuesResult.OverrideBackgroundTransparency or 0) * UseStyleResult.Settings.PreferredTransparency
+		local Settings = UseStyleResult.Settings
+		local Transparency = if IsSmallTouchDevice then 0.5 elseif IsDirectionalPreferred then if UseLayoutValuesResult.BackgroundStyle then UseLayoutValuesResult.BackgroundStyle.Default.Transparency else 0 else UseLayoutValuesResult.TeamEntryBackgroundTransparency
+		local Color = if EnabledFunction() then UseStyleResult.Theme.BackgroundUIContrast.Color else UseStyleResult.Theme.BackgroundContrast.Color
+		local ContrastingContentStyle = GetContrastingContentStyleFunction(p1.teamColor, Transparency, {
+			Color3 = Color,
+			Transparency = (UseLayoutValuesResult.OverrideBackgroundTransparency or 0) * Settings.PreferredTransparency
 		}, UseTokensResult.DarkMode.Content.Emphasis, UseTokensResult.LightMode.Content.Emphasis)
 		TextEmphasis = {
 			Color = ContrastingContentStyle.Color3,
@@ -70,12 +78,12 @@ return ReactModule.memo(function(p1)
 		UseStyleResult,
 		UseLayoutValuesResult
 	})
-	local OverlayStyle = { Transparency = 1, Color = Color3.new(1, 1, 1) }
+	local Properties = { Transparency = 1, Color = Color3.new(1, 1, 1) }
 	local MaxLeaderstats = UseLayoutValuesResult.MaxLeaderstats
 	local UseSignalStateResult = SignalsReactModule.useSignalState(p1.gameStats.getAllData)
 	
 	if IsSmallTouchDevice then
-		local config = {
+		local Data = {
 			UIListLayout = ReactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				FillDirection = Enum.FillDirection.Horizontal,
@@ -101,16 +109,15 @@ return ReactModule.memo(function(p1)
 			})
 		}
 		
-		for StatName, value in UseSignalStateResult do
-			if MaxLeaderstats >= value.order(false) then
-				config["GameStat_" .. StatName] = ReactModule.createElement(StatEntryContainerModule, {
-					isTeamEntry = true,
-					showStatTitle = false,
-					statName = StatName,
-					stat = p1.teamStats.getData(StatName, false),
-					textStyle = TextEmphasis
-				})
-			end
+		for StatName, Value in UseSignalStateResult do
+			if MaxLeaderstats < Value.order(false) then continue end
+			Data["GameStat_" .. StatName] = ReactModule.createElement(StatEntryContainerModule, {
+				isTeamEntry = true,
+				showStatTitle = false,
+				statName = StatName,
+				stat = p1.teamStats.getData(StatName, false),
+				textStyle = TextEmphasis
+			})
 		end
 		return ReactModule.createElement("Frame", {
 			BorderSizePixel = 0,
@@ -119,9 +126,9 @@ return ReactModule.memo(function(p1)
 			Size = p1.size,
 			BackgroundColor3 = UseMemoResult.Color,
 			BackgroundTransparency = UseMemoResult.Transparency
-		}, config)
+		}, Data)
 	else
-		local config1 = {
+		local Data1 = {
 			UIListLayout = ReactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				FillDirection = Enum.FillDirection.Horizontal,
@@ -147,7 +154,7 @@ return ReactModule.memo(function(p1)
 					doubleOverlay = false,
 					size = UDim2.new(0, p1.entrySizeX, 0, UseLayoutValuesResult.TeamEntrySizeY),
 					backgroundStyle = UseMemoResult,
-					overlayStyle = OverlayStyle
+					overlayStyle = Properties
 				}, {
 					TeamName = ReactModule.createElement("TextLabel", {
 						BackgroundTransparency = 1,
@@ -171,27 +178,26 @@ return ReactModule.memo(function(p1)
 			})
 		}
 		
-		for StatName1, value1 in UseSignalStateResult do
-			if MaxLeaderstats >= value1.order(false) then
-				config1["GameStat_" .. StatName1] = ReactModule.createElement(StatEntryContainerModule, {
-					isTeamEntry = true,
-					showStatTitle = false,
-					doubleOverlay = false,
-					statName = StatName1,
-					stat = p1.teamStats.getData(StatName1, false),
-					backgroundStyle = UseMemoResult,
-					overlayStyle = OverlayStyle,
-					textStyle = TextEmphasis
-				})
-			end
+		for StatName, Value1 in UseSignalStateResult do
+			if MaxLeaderstats < Value1.order(false) then continue end
+			Data1["GameStat_" .. StatName] = ReactModule.createElement(StatEntryContainerModule, {
+				isTeamEntry = true,
+				showStatTitle = false,
+				doubleOverlay = false,
+				statName = StatName,
+				stat = p1.teamStats.getData(StatName, false),
+				backgroundStyle = UseMemoResult,
+				overlayStyle = Properties,
+				textStyle = TextEmphasis
+			})
 		end
 		if not IsDirectionalPreferred then
-			config1.BackgroundExtender = ReactModule.createElement(CellExtenderModule, {
+			Data1.BackgroundExtender = ReactModule.createElement(CellExtenderModule, {
 				layoutOrder = 100,
 				doubleOverlay = false,
 				size = UDim2.new(0, UseLayoutValuesResult.ExtraContainerPadding, 1, 0),
 				backgroundStyle = UseMemoResult,
-				overlayStyle = OverlayStyle
+				overlayStyle = Properties
 			})
 		end
 		return ReactModule.createElement("Frame", {
@@ -201,6 +207,6 @@ return ReactModule.memo(function(p1)
 			Size = p1.size,
 			BackgroundColor3 = Color3.new(1, 1, 1),
 			LayoutOrder = p1.layoutOrder
-		}, config1)
+		}, Data1)
 	end
 end)

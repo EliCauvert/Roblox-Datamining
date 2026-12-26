@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local HttpService = game:GetService("HttpService")
 local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local CryoModule = require(Parent.Cryo)
@@ -15,13 +18,13 @@ local function encodeFilters(Filters)
 	-- upvalues: CryoModule (copy)
 	local List = {}
 	
-	for _, value in CryoModule.List.sort(Filters, function(p1, p2): boolean
+	for _, Value in CryoModule.List.sort(Filters, function(p1, p2): boolean
 		return if p1.dimension == p2.dimension then p1.operation < p2.operation else p1.dimension < p2.dimension
 	end) do
 		table.insert(List, {
-			value.dimension,
-			CryoModule.List.sort(value.values),
-			value.operation
+			Value.dimension,
+			CryoModule.List.sort(Value.values),
+			Value.operation
 		})
 	end
 	return List
@@ -30,11 +33,11 @@ end
 local function decodeFilters(List)
 	local List1 = {}
 	
-	for _, value in List do
+	for _, Value in List do
 		table.insert(List1, {
-			dimension = value[1],
-			values = value[2],
-			operation = value[3]
+			dimension = Value[1],
+			values = Value[2],
+			operation = Value[3]
 		})
 	end
 	return List1
@@ -43,8 +46,8 @@ end
 local function encodeBreakdowns(Breakdowns)
 	local List = {}
 	
-	for _, breakdown in Breakdowns do
-		table.insert(List, { breakdown.dimensions })
+	for _, Breakdown in Breakdowns do
+		table.insert(List, { Breakdown.dimensions })
 	end
 	return List
 end
@@ -52,8 +55,8 @@ end
 local function decodeBreakdowns(List)
 	local List1 = {}
 	
-	for _, value in List do
-		table.insert(List1, { dimensions = value[1] })
+	for _, Value in List do
+		table.insert(List1, { dimensions = Value[1] })
 	end
 	return List1
 end
@@ -130,15 +133,15 @@ end
 
 return function(p1)
 	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), paramsFromKey (copy), FetchResourceMetricModule (copy), paramsKey (copy), toCachedResourceMetricParams (copy), toCachedUniverseMetricParams (copy), FetchMetricMetadataModule (copy), HttpService (copy), metricsKey (copy)
-	local P10 = p1 or {}
-	local t = {}
+	local p2 = p1 or {}
+	local T = {}
 	
-	local function _(Promise)
-		-- upvalues: t (ref)
-		t[Promise] = true
+	local function trackPoll(Promise)
+		-- upvalues: T (ref)
+		T[Promise] = true
 		Promise:finally(function()
-			-- upvalues: t (upval), Promise (copy)
-			t[Promise] = nil
+			-- upvalues: T (upval), Promise (copy)
+			T[Promise] = nil
 		end)
 		
 		return Promise
@@ -146,61 +149,61 @@ return function(p1)
 	
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
-		cache = CreateDataCacheModule(P10.seriesTtlSeconds or 86400, P10.failedTtlSeconds),
-		fetchFn = function(p2, _)
-			-- upvalues: paramsFromKey (upval), FetchResourceMetricModule (upval), P10 (copy), t (ref)
-			local ParamsFromKeyResult = paramsFromKey(p2)
+		cache = CreateDataCacheModule(p2.seriesTtlSeconds or 86400, p2.failedTtlSeconds),
+		fetchFn = function(p3, _)
+			-- upvalues: paramsFromKey (upval), FetchResourceMetricModule (upval), p2 (copy), T (ref)
+			local ParamsFromKeyResult = paramsFromKey(p3)
 			local ResourceMetricModule = FetchResourceMetricModule(ParamsFromKeyResult, {
-				network = P10.network,
-				baseUrl = P10.baseUrl,
-				delay = P10.delay,
+				network = p2.network,
+				baseUrl = p2.baseUrl,
+				delay = p2.delay,
 				includeAdvancedFields = ParamsFromKeyResult.includeAdvancedFields,
 				analyticsKey = ParamsFromKeyResult.analyticsKey
 			})
-			t[ResourceMetricModule] = true
+			T[ResourceMetricModule] = true
 			ResourceMetricModule:finally(function()
-				-- upvalues: t (upval), ResourceMetricModule (copy)
-				t[ResourceMetricModule] = nil
+				-- upvalues: T (upval), ResourceMetricModule (copy)
+				T[ResourceMetricModule] = nil
 			end)
 			
 			return ResourceMetricModule
 		end
 	})
 	
-	local function getAndFetchResourceMetric(p2)
+	local function getAndFetchResourceMetric(p3)
 		-- upvalues: DataResolverModule (copy), paramsKey (upval), toCachedResourceMetricParams (upval)
-		return (DataResolverModule.getAndFetchItem(paramsKey((toCachedResourceMetricParams(p2)))))
+		return (DataResolverModule.getAndFetchItem(paramsKey((toCachedResourceMetricParams(p3)))))
 	end
 	
-	local function getAndFetchMetric(p2)
+	local function getAndFetchMetric(p3)
 		-- upvalues: DataResolverModule (copy), paramsKey (upval), toCachedUniverseMetricParams (upval)
-		return (DataResolverModule.getAndFetchItem(paramsKey((toCachedUniverseMetricParams(p2)))))
+		return (DataResolverModule.getAndFetchItem(paramsKey((toCachedUniverseMetricParams(p3)))))
 	end
 	
-	local function refetchResourceMetric(p2)
+	local function refetchResourceMetric(p3)
 		-- upvalues: DataResolverModule (copy), paramsKey (upval), toCachedResourceMetricParams (upval)
-		DataResolverModule.fetchItem(paramsKey((toCachedResourceMetricParams(p2))))
+		DataResolverModule.fetchItem(paramsKey((toCachedResourceMetricParams(p3))))
 	end
 	
-	local function refetchMetric(p2)
+	local function refetchMetric(p3)
 		-- upvalues: DataResolverModule (copy), paramsKey (upval), toCachedUniverseMetricParams (upval)
-		DataResolverModule.fetchItem(paramsKey((toCachedUniverseMetricParams(p2))))
+		DataResolverModule.fetchItem(paramsKey((toCachedUniverseMetricParams(p3))))
 	end
 	
 	local DataResolverModule1 = CreateDataResolverModule({
 		supportsMultiGet = false,
-		cache = CreateDataCacheModule(P10.metadataTtlSeconds or 600, P10.failedTtlSeconds),
+		cache = CreateDataCacheModule(p2.metadataTtlSeconds or 600, p2.failedTtlSeconds),
 		fetchFn = function(Input, _)
-			-- upvalues: FetchMetricMetadataModule (upval), HttpService (upval), P10 (copy), t (ref)
+			-- upvalues: FetchMetricMetadataModule (upval), HttpService (upval), p2 (copy), T (ref)
 			local MetricMetadataModule = FetchMetricMetadataModule(HttpService:JSONDecode(Input), {
-				network = P10.network,
-				baseUrl = P10.baseUrl,
-				delay = P10.delay
+				network = p2.network,
+				baseUrl = p2.baseUrl,
+				delay = p2.delay
 			})
-			t[MetricMetadataModule] = true
+			T[MetricMetadataModule] = true
 			MetricMetadataModule:finally(function()
-				-- upvalues: t (upval), MetricMetadataModule (copy)
-				t[MetricMetadataModule] = nil
+				-- upvalues: T (upval), MetricMetadataModule (copy)
+				T[MetricMetadataModule] = nil
 			end)
 			
 			return MetricMetadataModule
@@ -212,21 +215,21 @@ return function(p1)
 		refetchResourceMetric = refetchResourceMetric,
 		getAndFetchMetric = getAndFetchMetric,
 		refetchMetric = refetchMetric,
-		getAndFetchMetricMetadata = function(p2)
+		getAndFetchMetricMetadata = function(p3)
 			-- upvalues: DataResolverModule1 (copy), metricsKey (upval)
-			return (DataResolverModule1.getAndFetchItem(metricsKey(p2)))
+			return (DataResolverModule1.getAndFetchItem(metricsKey(p3)))
 		end,
 		dispose = function()
-			-- upvalues: t (ref), DataResolverModule (copy), DataResolverModule1 (copy)
+			-- upvalues: T (ref), DataResolverModule (copy), DataResolverModule1 (copy)
 			local List = {}
 			
-			for i in t do
+			for i in T do
 				table.insert(List, i)
 			end
-			t = {}
+			T = {}
 			
-			for _, value in List do
-				value:cancel()
+			for _, Value in List do
+				Value:cancel()
 			end
 			DataResolverModule.dispose()
 			DataResolverModule1.dispose()

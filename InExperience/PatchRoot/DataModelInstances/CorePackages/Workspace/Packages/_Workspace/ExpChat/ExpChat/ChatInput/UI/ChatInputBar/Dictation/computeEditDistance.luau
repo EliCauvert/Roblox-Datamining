@@ -1,4 +1,7 @@
-﻿return function(Text: string, Text1: string)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+return function(Text: string, Text1: string)
 	if Text == Text1 then
 		return 0
 	end
@@ -12,12 +15,12 @@
 		return CountText
 	end
 	if CountText < CountText1 then
-		local Text2: string = Text1
+		local Temp: string = Text1
 		Text1 = Text
-		Text = Text2
-		local Count: number = CountText1
+		Text = Temp
+		local Temp1: number = CountText1
 		CountText1 = CountText
-		CountText = Count
+		CountText = Temp1
 	end
 	local Buffer = table.create(CountText1 + 1)
 	local Buffer1 = table.create(CountText1 + 1)
@@ -25,14 +28,14 @@
 	for i = 0, CountText1 do
 		Buffer[i + 1] = i
 	end
-	for i1 = 1, CountText do
-		Buffer1[1] = i1
-		local ByteValue = string.byte(Text, i1)
+	for i = 1, CountText do
+		Buffer1[1] = i
+		local ByteValue = string.byte(Text, i)
 		
-		for i2 = 1, CountText1 do
-			local NewBufferEntry = Buffer1[i2] + 1
-			local NewBufferEntry1 = Buffer[i2] + (if ByteValue == string.byte(Text1, i2) then 0 else 1)
-			local NewBufferEntry2 = Buffer[i2 + 1] + 1
+		for i1 = 1, CountText1 do
+			local NewBufferEntry = Buffer1[i1] + 1
+			local NewBufferEntry1 = Buffer[i1] + (if ByteValue == string.byte(Text1, i1) then 0 else 1)
+			local NewBufferEntry2 = Buffer[i1 + 1] + 1
 			
 			if NewBufferEntry < NewBufferEntry2 then
 				NewBufferEntry2 = NewBufferEntry
@@ -40,11 +43,11 @@
 			if NewBufferEntry1 < NewBufferEntry2 then
 				NewBufferEntry2 = NewBufferEntry1
 			end
-			Buffer1[i2 + 1] = NewBufferEntry2
+			Buffer1[i1 + 1] = NewBufferEntry2
 		end
-		local Buffer2 = Buffer1
+		local Temp2 = Buffer1
 		Buffer1 = Buffer
-		Buffer = Buffer2
+		Buffer = Temp2
 	end
 	return Buffer[CountText1 + 1]
 end

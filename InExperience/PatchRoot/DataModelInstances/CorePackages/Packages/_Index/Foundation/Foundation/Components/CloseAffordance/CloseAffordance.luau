@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local IconModule = require(Foundation.Components.Icon)
@@ -16,7 +19,7 @@ local ConstantsModule = require(Foundation.Constants)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local UseCloseAffordanceVariantsModule = require(script.Parent.useCloseAffordanceVariants)
-local config = {
+local Data = {
 	isDisabled = false,
 	isCircular = false,
 	hasPadding = true,
@@ -26,8 +29,8 @@ local config = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), UseCloseAffordanceVariantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), IconModule (copy), BuilderIconsModule (copy), IconVariant (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), UseCloseAffordanceVariantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), IconModule (copy), BuilderIconsModule (copy), IconVariant (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseCloseAffordanceVariantsModuleResult = UseCloseAffordanceVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant, UsePresentationContextFunction().colorNamespace, WithDefaultsModuleResult.hasPadding, WithDefaultsModuleResult.isCircular)
 	local _UDim = UDim.new(0, UseCloseAffordanceVariantsModuleResult.container.radius)

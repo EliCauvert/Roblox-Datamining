@@ -1,14 +1,17 @@
-﻿local Parent = script.Parent.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local Parent = script.Parent.Parent.Parent.Parent
 local Object = require(Parent.LuauPolyfill).Object
 local ReactModule = require(Parent.React)
-local ScrollViewContextModule = {}
+local Module = {}
 local Context = ReactModule.createContext(nil)
 
 if _G.__DEV__ then
 	Context.displayName = "ScrollViewContext"
 end
-ScrollViewContextModule.default = Context
-ScrollViewContextModule.HORIZONTAL = Object.freeze({ horizontal = true })
-ScrollViewContextModule.VERTICAL = Object.freeze({ horizontal = false })
+Module.default = Context
+Module.HORIZONTAL = Object.freeze({ horizontal = true })
+Module.VERTICAL = Object.freeze({ horizontal = false })
 
-return ScrollViewContextModule
+return Module

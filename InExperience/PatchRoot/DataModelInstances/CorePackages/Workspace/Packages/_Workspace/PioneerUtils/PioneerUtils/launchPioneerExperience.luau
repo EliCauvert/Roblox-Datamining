@@ -1,10 +1,13 @@
-﻿local Parent = script:FindFirstAncestor("PioneerUtils").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("PioneerUtils").Parent
 local Logger = require(Parent.Loggers).Logger
 local ExperienceService = require(Parent.ExperienceService).ExperienceService
 local GameParams = require(Parent.ExperienceService).GameParams
 local PioneerInfoModule = require(script.Parent.PioneerInfo)
 
-local function _(Number): boolean
+local function pendingJoinTargetsPlace(PioneerRootPlaceId): boolean --[[ Line: 11 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ExperienceService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: ExperienceService (upval)
@@ -12,16 +15,16 @@ local function _(Number): boolean
 	end)
 	
 	if Success and type(Result) == "table" then
-		local Number1: number? = tonumber(Result.placeId)
+		local Number: number? = tonumber(Result.placeId)
 		
-		return Number1 ~= nil and Number1 == Number
+		return Number ~= nil and Number == PioneerRootPlaceId
 	else
 		return false
 	end
 end
 
 return function()
-	-- upvalues: PioneerInfoModule (copy), Logger (copy), ExperienceService (copy), GameParams (copy)
+	-- upvalues: PioneerInfoModule (copy), Logger (copy), ExperienceService (copy), GameParams (copy), pendingJoinTargetsPlace (copy)
 	local PioneerRootPlaceId = PioneerInfoModule.getPioneerRootPlaceId()
 	
 	if not PioneerRootPlaceId then
@@ -29,21 +32,8 @@ return function()
 		
 		return
 	end
-	local Success, Result = pcall(function()
-		-- upvalues: ExperienceService (upval)
-		return ExperienceService:GetPendingJoinAttempt()
-	end)
-	local v1 = nil
-	
-	if Success and type(Result) == "table" then
-		local Number: number? = tonumber(Result.placeId)
-		v1 = Number ~= nil and Number == PioneerRootPlaceId
-	else
-		v1 = false
-	end
-	if not v1 then
+	local PendingJoinTargetsPlaceResult: boolean = pendingJoinTargetsPlace(PioneerRootPlaceId)
+	if not PendingJoinTargetsPlaceResult then
 		ExperienceService:LaunchExperience(GameParams.fromPlaceId(PioneerRootPlaceId), "PioneerLaunch")
-		
-		return
 	end
 end

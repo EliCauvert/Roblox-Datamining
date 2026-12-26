@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SocialServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("SocialServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -28,8 +31,6 @@ return function(p1, _, p2, _)
 			propName = "promptType",
 			name = SduiActionType.HideProfileCompletion
 		}, p2.appPage)
-		
-		return
 	else
 		ReportPromptImpressionFunction(PromptType, ActionParams.promptId):andThen(function()
 			-- upvalues: FetchPromptsFunction (upval), CreateProfileCompletionPromptsConfigFunction (upval)

@@ -1,4 +1,7 @@
-﻿local Graphing = script:FindFirstAncestor("Graphing")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local Graphing = script:FindFirstAncestor("Graphing")
 local Parent = Graphing.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -8,19 +11,19 @@ local ScaleTickModule = require(Graphing.Components.ScaleTick)
 local GridUtilModule = require(Graphing.Util.GridUtil)
 local StyleUtilModule = require(Graphing.Util.StyleUtil)
 
-local function _(SIDEBOTTOM): boolean
+local function isX(Side): boolean --[[ Line: 44 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: TypesModule (copy)
-	return SIDEBOTTOM == TypesModule.SIDE_TOP or SIDEBOTTOM == TypesModule.SIDE_BOTTOM
+	return Side == TypesModule.SIDE_TOP or Side == TypesModule.SIDE_BOTTOM
 end
 
 function Scale(Frame: Frame)
-	-- upvalues: StyleUtilModule (copy), ReactModule (copy), CanvasContextModule (copy), SignalsReactModule (copy), TypesModule (copy), GridUtilModule (copy), ScaleTickModule (copy)
+	-- upvalues: StyleUtilModule (copy), ReactModule (copy), CanvasContextModule (copy), SignalsReactModule (copy), TypesModule (copy), GridUtilModule (copy), ScaleTickModule (copy), isX (copy)
 	local Size = Frame.Size or StyleUtilModule.SCALE_SIZE
 	local UseContextResult = ReactModule.useContext(CanvasContextModule)
 	SignalsReactModule.useSignalState(UseContextResult.viewportRectGetter)
 	local Side = Frame.Side
-	local IsSideMatch: boolean = Side == TypesModule.SIDE_TOP or Side == TypesModule.SIDE_BOTTOM
-	local AXISX = if IsSideMatch then TypesModule.AXIS_X else TypesModule.AXIS_Y
+	local IsX: boolean = isX(Side)
+	local AxisX = if IsX then TypesModule.AXIS_X else TypesModule.AXIS_Y
 	local _UDim2 = UDim2.fromScale(0, 0)
 	
 	if Frame.Side == TypesModule.SIDE_LEFT then
@@ -35,19 +38,19 @@ function Scale(Frame: Frame)
 		assert(false, `Invalid side {Frame.Side}`)
 	end
 	local Side1 = Frame.Side
-	local IsSideMatch1: boolean = Side1 == TypesModule.SIDE_TOP or Side1 == TypesModule.SIDE_BOTTOM
-	local _UDim2_1: UDim2 = if IsSideMatch1 then UDim2.new(UDim.new(1, 0), Size) else UDim2.new(Size, UDim.new(1, 0))
-	local Values = GridUtilModule.getValues(AXISX, Frame.Schema, UseContextResult)
-	local Values1 = if Frame.SchemaMinor then GridUtilModule.getValues(AXISX, Frame.SchemaMinor, UseContextResult, Values) else {}
+	local IsX1: boolean = isX(Side1)
+	local _UDim2_1: UDim2 = if IsX1 then UDim2.new(UDim.new(1, 0), Size) else UDim2.new(Size, UDim.new(1, 0))
+	local Values = GridUtilModule.getValues(AxisX, Frame.Schema, UseContextResult)
+	local Values1 = if Frame.SchemaMinor then GridUtilModule.getValues(AxisX, Frame.SchemaMinor, UseContextResult, Values) else {}
 	local Formatter = Frame.Formatter or GridUtilModule.trimRoundingError
 	local TickLength = Frame.TickLength or StyleUtilModule.SCALE_TICK_LENGTH
 	local TickLengthMinor = Frame.TickLengthMinor or StyleUtilModule.SCALE_TICK_LENGTH_MINOR
 	local Elements = {}
 	
-	for _, value in Values do
-		Elements[`Tick{value}`] = ReactModule.createElement(ScaleTickModule, {
+	for _, Value in Values do
+		Elements[`Tick{Value}`] = ReactModule.createElement(ScaleTickModule, {
 			Side = Frame.Side,
-			Position = value,
+			Position = Value,
 			Length = TickLength,
 			Thickness = Frame.TickThickness,
 			TextPadding = Frame.TickTextPadding,

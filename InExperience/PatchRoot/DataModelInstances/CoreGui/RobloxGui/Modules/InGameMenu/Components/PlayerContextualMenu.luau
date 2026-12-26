@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
@@ -45,8 +48,6 @@ function PlayerContextualMenu.renderContextualMenuFocusHandler(p1, p2, p3)
 			
 			if GetFFlagIGMGamepadSelectionHistoryModule() then
 				GuiService.SelectedCoreObject = p4 or p1.firstOptionRef:getValue()
-				
-				return
 			else
 				GuiService.SelectedCoreObject = p1.firstOptionRef:getValue()
 			end

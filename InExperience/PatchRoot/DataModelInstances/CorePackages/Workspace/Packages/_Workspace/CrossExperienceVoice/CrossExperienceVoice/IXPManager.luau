@@ -1,26 +1,29 @@
-﻿local DependenciesModule = require(script:FindFirstAncestor("CrossExperienceVoice").dependencies)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local DependenciesModule = require(script:FindFirstAncestor("CrossExperienceVoice").dependencies)
 local ExperimentCacheManager = DependenciesModule.ExperimentCacheManager.ExperimentCacheManager
 local GetFFlagEnableCrossExpVoiceFunction = DependenciesModule.SharedFlags.GetFFlagEnableCrossExpVoice
 local CrossExpVoiceIXPLayer = game:DefineFastString("CrossExpVoiceIXPLayer", "Social.PartyVoice")
 local DebugCrossExpVoiceIXPLayer = game:DefineFastString("DebugCrossExpVoiceIXPLayer", "")
 local PartyVoiceVolumeEngineFeature = game:GetEngineFeature("PartyVoiceVolume")
-local IXPManager = {}
-IXPManager.__index = IXPManager
-local config = {
+local Module = {}
+Module.__index = Module
+local Config = {
 	CrossExpVoiceDebugVariant_0 = { partyVoiceExp = false },
 	CrossExpVoiceDebugVariant_1 = { partyVoiceExp = true }
 }
 
-function IXPManager.new()
-	-- upvalues: IXPManager (copy)
-	local config = { initialized = false, variant = {} }
-	setmetatable(config, IXPManager)
+function Module.new()
+	-- upvalues: Module (copy)
+	local Config = { initialized = false, variant = {} }
+	setmetatable(Config, Module)
 	
-	return config
+	return Config
 end
 
-function IXPManager:initialize()
-	-- upvalues: ExperimentCacheManager (copy), CrossExpVoiceIXPLayer (copy), DebugCrossExpVoiceIXPLayer (copy), config (copy)
+function Module:initialize()
+	-- upvalues: ExperimentCacheManager (copy), CrossExpVoiceIXPLayer (copy), DebugCrossExpVoiceIXPLayer (copy), Config (copy)
 	local LayerVariables = ExperimentCacheManager.default:getLayerVariables(CrossExpVoiceIXPLayer)
 	
 	if LayerVariables ~= nil then
@@ -29,20 +32,20 @@ function IXPManager:initialize()
 	end
 	if DebugCrossExpVoiceIXPLayer ~= "None" then
 		self.initialized = true
-		self.variant = config[DebugCrossExpVoiceIXPLayer] or self.variant
+		self.variant = Config[DebugCrossExpVoiceIXPLayer] or self.variant
 	end
 end
 
-function IXPManager:logLayerExposure()
+function Module:logLayerExposure()
 	-- upvalues: ExperimentCacheManager (copy), CrossExpVoiceIXPLayer (copy)
 	ExperimentCacheManager.default:logLayerExposure(CrossExpVoiceIXPLayer)
 end
 
-function IXPManager.getHasPartyVoiceVolume()
-	-- upvalues: PartyVoiceVolumeEngineFeature (copy), IXPManager (copy)
-	return PartyVoiceVolumeEngineFeature and IXPManager.default.variant.partyVoiceExp
+function Module.getHasPartyVoiceVolume()
+	-- upvalues: PartyVoiceVolumeEngineFeature (copy), Module (copy)
+	return PartyVoiceVolumeEngineFeature and Module.default.variant.partyVoiceExp
 end
 
-IXPManager.default = if GetFFlagEnableCrossExpVoiceFunction() then IXPManager.new() else nil
+Module.default = if GetFFlagEnableCrossExpVoiceFunction() then Module.new() else nil
 
-return IXPManager
+return Module

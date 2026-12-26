@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoduxModule = require(CorePackages.Packages.Rodux)
 local Actions = script.Parent.Parent.Actions
@@ -6,9 +9,9 @@ local Actions = script.Parent.Parent.Actions
 local function createCurrentEmotes(Emotes, EquippedEmotes)
 	local Names = {}
 	
-	for _, equippedEmote in ipairs(EquippedEmotes) do
-		local Slot = equippedEmote.Slot
-		local Name = equippedEmote.Name
+	for _, EquippedEmote in ipairs(EquippedEmotes) do
+		local Slot = EquippedEmote.Slot
+		local Name = EquippedEmote.Name
 		
 		if Slot and Name and Emotes[Name] then
 			Names[Slot] = Name

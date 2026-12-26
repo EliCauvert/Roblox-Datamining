@@ -1,52 +1,55 @@
-﻿local CurveUtil = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
 
-function CurveUtil:Expt(p1, p2, p3, p4)
-	-- upvalues: CurveUtil (copy)
-	return if math.abs(p2 - p1) < 0.01 then p2 else p1 + (p2 - p1) * CurveUtil:Expty(p1, p2, p3, p4)
+local Module = {}
+
+function Module:Expt(p1, p2, p3, p4)
+	-- upvalues: Module (copy)
+	return if math.abs(p2 - p1) < 0.01 then p2 else p1 + (p2 - p1) * Module:Expty(p1, p2, p3, p4)
 end
 
-function CurveUtil:Expty(_, _, p1: number, p2): number
-	return 1 - math.exp(-(-math.log(1 - p1)) * p2)
+function Module:Expty(_, _, A: number, Scale): number
+	return 1 - math.exp(-(-math.log(1 - A)) * Scale)
 end
 
-function CurveUtil:Sign(p1: number): number
-	return if p1 > 0 then 1 elseif p1 < 0 then -1 else 0
+function Module:Sign(A: number): number
+	return if A > 0 then 1 elseif A < 0 then -1 else 0
 end
 
-function CurveUtil:BezierValForT(p1, p2, p3, p4, p5: number)
-	return (1 - p5) * (1 - p5) * (1 - p5) * p1 + 3 * p5 * (1 - p5) * (1 - p5) * p2 + 3 * p5 * p5 * (1 - p5) * p3 + p5 * p5 * p5 * p4
+function Module:BezierValForT(Scale, Scale1, Scale2, Scale3, A: number)
+	return (1 - A) * (1 - A) * (1 - A) * Scale + 3 * A * (1 - A) * (1 - A) * Scale1 + 3 * A * A * (1 - A) * Scale2 + A * A * A * Scale3
 end
 
-CurveUtil._BezierPt2ForT = { x = 0, y = 0 }
+Module._BezierPt2ForT = { x = 0, y = 0 }
 
-function CurveUtil:BezierPt2ForT(p1, p2, p3, p4, p5, p6, p7, p8, p9)
-	-- upvalues: CurveUtil (copy)
-	CurveUtil._BezierPt2ForT.x = CurveUtil:BezierValForT(p1, p3, p5, p7, p9)
-	CurveUtil._BezierPt2ForT.y = CurveUtil:BezierValForT(p2, p4, p6, p8, p9)
+function Module:BezierPt2ForT(p1, p2, p3, p4, p5, p6, p7, p8, p9)
+	-- upvalues: Module (copy)
+	Module._BezierPt2ForT.x = Module:BezierValForT(p1, p3, p5, p7, p9)
+	Module._BezierPt2ForT.y = Module:BezierValForT(p2, p4, p6, p8, p9)
 	
-	return CurveUtil._BezierPt2ForT
+	return Module._BezierPt2ForT
 end
 
-function CurveUtil:YForPointOf2PtLine(Vector, _BezierPt2ForT, p1)
+function Module:YForPointOf2PtLine(Vector, _BezierPt2ForT, Scale)
 	local YRatio = (Vector.y - _BezierPt2ForT.y) / (Vector.x - _BezierPt2ForT.x)
 	
-	return YRatio * p1 + (Vector.y - YRatio * Vector.x)
+	return YRatio * Scale + (Vector.y - YRatio * Vector.x)
 end
 
-function CurveUtil:DeltaTimeToTimescale(p1: number): number
-	return p1 / 0.016666666666666666
+function Module:DeltaTimeToTimescale(A: number): number
+	return A / 1 / 60
 end
 
-function CurveUtil:SecondsToTick(p1: number): number
-	return 0.016666666666666666 / p1
+function Module:SecondsToTick(A: number): number
+	return 1 / 60 / A
 end
 
-function CurveUtil:ExptValueInSeconds(p1, p2, p3: number): number
-	return 1 - math.pow(p1 / p2, 1 / (60 * p3))
+function Module:ExptValueInSeconds(p1, p2, Scale: number): number
+	return 1 - math.pow(p1 / p2, 1 / (60 * Scale))
 end
 
-function CurveUtil.NormalizedDefaultExptValueInSeconds(p1, p2)
+function Module.NormalizedDefaultExptValueInSeconds(p1, p2)
 	return p1:ExptValueInSeconds(0.01, 1, p2)
 end
 
-return CurveUtil
+return Module

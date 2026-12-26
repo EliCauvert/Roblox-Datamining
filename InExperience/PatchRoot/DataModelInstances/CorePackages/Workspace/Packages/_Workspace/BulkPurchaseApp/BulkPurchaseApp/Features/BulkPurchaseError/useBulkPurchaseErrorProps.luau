@@ -1,4 +1,7 @@
-﻿local MarketplaceService = game:GetService("MarketplaceService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local MarketplaceService = game:GetService("MarketplaceService")
 local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local Parent = BulkPurchaseApp.Parent
 local ReactModule = require(Parent.React)

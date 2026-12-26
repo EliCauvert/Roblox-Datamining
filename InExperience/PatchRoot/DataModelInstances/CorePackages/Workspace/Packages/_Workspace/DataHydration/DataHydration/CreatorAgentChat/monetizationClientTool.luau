@@ -1,11 +1,15 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+
+local HttpService = game:GetService("HttpService")
 local _ = require(script.Parent.types)
 
-local function _(Text: string, Lowered): boolean
+local function valueIs(Text: string, Lowered): boolean --[[ Line: 12 | Recovered 2 calls inlined by the compiler ]]
 	return typeof(Text) == "string" and string.lower(Text) == Lowered
 end
 
 local function toolCallLooksLikeRequest(ToolCall, Lowered): boolean
+	-- upvalues: valueIs (copy)
 	local Kind: string = ToolCall.kind
 	
 	if typeof(Kind) ~= "string" or string.lower(Kind) ~= Lowered then
@@ -18,13 +22,13 @@ local function toolCallLooksLikeRequest(ToolCall, Lowered): boolean
 				return false
 			end
 			local Name: string = RawInput.name
-			local IsLoweredMatch: boolean = typeof(Name) == "string" and string.lower(Name) == Lowered
+			local ValueIsResult: boolean = valueIs(Name, Lowered)
 			
-			if not IsLoweredMatch then
+			if not ValueIsResult then
 				local ToolName: string = RawInput.toolName
-				IsLoweredMatch = typeof(ToolName) == "string" and string.lower(ToolName) == Lowered
+				ValueIsResult = valueIs(ToolName, Lowered)
 			end
-			return IsLoweredMatch
+			return ValueIsResult
 		end
 	end
 	return true
@@ -35,10 +39,10 @@ local function hasPersistedToolResult(ToolCall): boolean
 	if ToolCall.content == nil then
 		return false
 	end
-	for _, value in ToolCall.content do
-		local Content = value.content
+	for _, Value in ToolCall.content do
+		local Content = Value.content
 		
-		if value.type == "content" and Content ~= nil and Content.type == "text" and typeof(Content.text) == "string" then
+		if Value.type == "content" and Content ~= nil and Content.type == "text" and typeof(Content.text) == "string" then
 			local Success, Result = pcall(HttpService.JSONDecode, HttpService, Content.text)
 			
 			if Success and typeof(Result) == "table" and typeof(Result.text) == "string" and Result.text ~= "" then
@@ -53,25 +57,25 @@ local function findRequestInTurnState(p1, Lowered, p2)
 	-- upvalues: hasPersistedToolResult (copy), toolCallLooksLikeRequest (copy)
 	local List = {}
 	
-	for toolCall in p1.toolCalls do
-		table.insert(List, toolCall)
+	for ToolCall in p1.toolCalls do
+		table.insert(List, ToolCall)
 	end
 	table.sort(List)
-	local ToolCall = nil
+	local ToolCall1 = nil
 	
-	for _, value in List do
-		if not p2 or not p2[value] then
-			ToolCall = p1.toolCalls[value]
+	for _, Value in List do
+		if not p2 or not p2[Value] then
+			ToolCall1 = p1.toolCalls[Value]
 			
-			if (ToolCall.status == nil or ToolCall.status == "pending" or ToolCall.status == "in_progress") and not hasPersistedToolResult(ToolCall) and toolCallLooksLikeRequest(ToolCall, Lowered) then
-				return value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
+			if (ToolCall1.status == nil or ToolCall1.status == "pending" or ToolCall1.status == "in_progress") and not hasPersistedToolResult(ToolCall1) and toolCallLooksLikeRequest(ToolCall1, Lowered) then
+				return Value, ToolCall1.rawInput, ToolCall1.turnId, ToolCall1.referenceId
 			end
 		end
 	end
 	return nil, nil, nil, nil
 end
 
-local _ = function(p3)
+local function parseInteger(p3) --[[ Line: 73 | Recovered 2 calls inlined by the compiler ]]
 	local Number: number? = tonumber(p3)
 	
 	return if Number == nil or Number % 1 ~= 0 then nil else Number
@@ -82,22 +86,22 @@ return {
 	toolCallLooksLikeRequest = toolCallLooksLikeRequest,
 	findRequestInTurnState = findRequestInTurnState,
 	parsePositiveSafeInteger = function(p3)
-		local Number: number? = tonumber(p3)
-		local Number1 = if Number == nil or Number % 1 ~= 0 then nil else Number
+		-- upvalues: parseInteger (copy)
+		local ParseIntegerResult = parseInteger(p3)
 		
-		return if Number1 == nil or Number1 < 1 or Number1 > 9007199254740991 then nil else Number1
+		return if ParseIntegerResult == nil or ParseIntegerResult < 1 or ParseIntegerResult > 9007199254740991 then nil else ParseIntegerResult
 	end,
 	parsePrice = function(p3, p4, p5)
+		-- upvalues: parseInteger (copy)
 		if p3 == nil then
 			return nil, nil
 		end
-		local Number: number? = tonumber(p3)
-		local Number1 = if Number == nil or Number % 1 ~= 0 then nil else Number
+		local ParseIntegerResult = parseInteger(p3)
 		
-		if Number1 == nil or Number1 < p4 or p5 < Number1 then
+		if ParseIntegerResult == nil or ParseIntegerResult < p4 or p5 < ParseIntegerResult then
 			return nil, ("priceInRobux must be a whole number from %.0f through %.0f."):format(p4, p5)
 		else
-			return Number1, nil
+			return ParseIntegerResult, nil
 		end
 	end,
 	parseCreateAndGoLive = function(p3, p4)
@@ -115,17 +119,17 @@ return {
 		end
 		local Lowered = string.lower(p3.action)
 		
-		for _, value in List do
-			if string.lower(value) == Lowered then
-				return value, nil
+		for _, Value in List do
+			if string.lower(Value) == Lowered then
+				return Value, nil
 			end
 		end
 		return nil, ("Unsupported action '%s'."):format(p3.action)
 	end,
 	checkStringFields = function(p4, List): string?
-		for _, value in List do
-			if p4[value] ~= nil and typeof(p4[value]) ~= "string" then
-				return ("%s must be a string."):format(value)
+		for _, Value in List do
+			if p4[Value] ~= nil and typeof(p4[Value]) ~= "string" then
+				return ("%s must be a string."):format(Value)
 			end
 		end
 		return nil

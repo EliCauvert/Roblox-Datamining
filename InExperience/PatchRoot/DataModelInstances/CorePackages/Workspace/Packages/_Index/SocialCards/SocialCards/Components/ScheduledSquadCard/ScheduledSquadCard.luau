@@ -1,8 +1,12 @@
-﻿local LocalizationService = game:GetService("LocalizationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local LocalizationService = game:GetService("LocalizationService")
 local Parent = script:FindFirstAncestor("SocialCards").Parent
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local SquadExternalContractProviderModule = require(Parent.SquadsCore.SquadExternalContractProvider)
 local _ = require(Parent.SquadsCore.Types)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
@@ -18,7 +22,7 @@ local SquadButtonSourceEnum = require(Parent.Squads.Enums).SquadButtonSourceEnum
 local SquadComponentAccessWrapper = require(Parent.Squads.Components).SquadComponentAccessWrapper
 local SquadJoinButton = require(Parent.Squads.Components).SquadJoinButton
 local GetScheduledSquadsStoreFunction = require(Parent.SquadsCore.Stores).GetScheduledSquadsStore
-local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
+local SquadExternalContractContext = SquadExternalContractProviderModule.SquadExternalContractContext
 local EventNamesModule = require(Parent.SquadsCore.EventNames)
 local UseCurrentSquadIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadId
 local UseScheduledSquadFunction = require(Parent.SquadsCore.Hooks).useScheduledSquad
@@ -59,8 +63,6 @@ return function(p1)
 		-- upvalues: NoStartTime (copy), UseMemoResult1 (copy), GetScheduledSquadsStoreFunction (upval), p1 (copy), UseStateResult2_2 (copy)
 		if NoStartTime or UseMemoResult1 then
 			UseStateResult2_2(false)
-			
-			return
 		else
 			GetScheduledSquadsStoreFunction(false).fetchAndCacheScheduledSquadStatus(p1.scheduledGroupUpId, function()
 				-- upvalues: UseStateResult2_2 (upval)
@@ -72,8 +74,6 @@ return function(p1)
 		-- upvalues: NoStartTime (copy), UseMemoResult1 (copy), UseStateResult2_1 (copy), UserProfileStore (upval), UseScheduledSquadResult (copy), p1 (copy), UseStateResult2_3 (copy)
 		if NoStartTime or UseMemoResult1 then
 			UseStateResult2_1(false)
-			
-			return
 		else
 			UserProfileStore.get().fetchNamesByUserIds({
 				(tostring(if UseScheduledSquadResult then UseScheduledSquadResult.initiatorId else p1.initiatorId))
@@ -143,68 +143,72 @@ return function(p1)
 		p1.scheduledGroupUpId
 	})
 	
-	return if UseStateResult1_1 then ReactModule.createElement(FoundationModule.View, { tag = "size-full-800" }, {
-		Skeleton = ReactModule.createElement(FoundationModule.Skeleton, {
-			Size = UDim2.new(0, 280, 0, UseTokensResult.Size.Size_2500),
-			radius = FoundationModule.Enums.Radius.Large
+	if UseStateResult1_1 then
+		return ReactModule.createElement(FoundationModule.View, { tag = "size-full-800" }, {
+			Skeleton = ReactModule.createElement(FoundationModule.Skeleton, {
+				Size = UDim2.new(0, 280, 0, UseTokensResult.Size.Size_2500),
+				radius = FoundationModule.Enums.Radius.Large
+			})
 		})
-	}) else ReactModule.createElement(FoundationModule.View, {
-		tag = "auto-y bg-shift-200 radius-large col padding-y-medium padding-x-large align-x-center gap-medium flex-fill",
-		onActivated = UseResult,
-		Size = UDim2.new(0, 280, 0, 0)
-	}, {
-		TextContainer = ReactModule.createElement(FoundationModule.View, {
-			LayoutOrder = 1,
-			tag = "auto-y size-full-0 col gap-xsmall"
+	else
+		return ReactModule.createElement(FoundationModule.View, {
+			tag = "auto-y bg-shift-200 radius-large col padding-y-medium padding-x-large align-x-center gap-medium flex-fill",
+			onActivated = UseResult,
+			Size = UDim2.new(0, 280, 0, 0)
 		}, {
-			Title = ReactModule.createElement(FoundationModule.Text, {
+			TextContainer = ReactModule.createElement(FoundationModule.View, {
 				LayoutOrder = 1,
-				tag = "auto-y size-full-0 text-title-large text-align-x-left content-emphasis text-wrap",
-				Text = if NoStartTime then UseLocalizationResult.deletedScheduledPartyText elseif UseMemoResult1 then UseLocalizationResult.partyText else UseLocalizationResult.usersPartyText
+				tag = "auto-y size-full-0 col gap-xsmall"
+			}, {
+				Title = ReactModule.createElement(FoundationModule.Text, {
+					LayoutOrder = 1,
+					tag = "auto-y size-full-0 text-title-large text-align-x-left content-emphasis text-wrap",
+					Text = if NoStartTime then UseLocalizationResult.deletedScheduledPartyText elseif UseMemoResult1 then UseLocalizationResult.partyText else UseLocalizationResult.usersPartyText
+				}),
+				Date = if NoStartTime then nil else ReactModule.createElement(FoundationModule.Text, {
+					LayoutOrder = 2,
+					tag = "auto-y size-full-0 text-body-medium text-align-x-left content-default text-wrap",
+					Text = Llll
+				})
 			}),
-			Date = if NoStartTime then nil else ReactModule.createElement(FoundationModule.Text, {
+			Interested = if NoStartTime then nil else ReactModule.createElement(FoundationModule.View, {
 				LayoutOrder = 2,
-				tag = "auto-y size-full-0 text-body-medium text-align-x-left content-default text-wrap",
-				Text = Llll
-			})
-		}),
-		Interested = if NoStartTime then nil else ReactModule.createElement(FoundationModule.View, {
-			LayoutOrder = 2,
-			tag = "row size-full-0 auto-y gap-small align-x-left align-y-center"
-		}, {
-			AvatarGroup = ReactModule.createElement(AvatarGroup, {
-				LayoutOrder = 1,
-				max = 4,
-				avatars = UseMemoResult3,
-				backplateStyle = {
-					Color3 = UseTokensResult.Color.Shift.Shift_200.Color3,
-					Transparency = UseTokensResult.Color.Shift.Shift_200.Transparency
-				},
-				size = InputSize.XSmall,
-				type = AvatarGroupType.Stacked
+				tag = "row size-full-0 auto-y gap-small align-x-left align-y-center"
+			}, {
+				AvatarGroup = ReactModule.createElement(AvatarGroup, {
+					LayoutOrder = 1,
+					max = 4,
+					avatars = UseMemoResult3,
+					backplateStyle = {
+						Color3 = UseTokensResult.Color.Shift.Shift_200.Color3,
+						Transparency = UseTokensResult.Color.Shift.Shift_200.Transparency
+					},
+					size = InputSize.XSmall,
+					type = AvatarGroupType.Stacked
+				}),
+				InterestedCount = ReactModule.createElement(FoundationModule.Text, {
+					LayoutOrder = 2,
+					tag = "auto-xy text-body-medium content-default",
+					Text = `{UseLocalizationResult.goingText}`
+				})
 			}),
-			InterestedCount = ReactModule.createElement(FoundationModule.Text, {
-				LayoutOrder = 2,
-				tag = "auto-xy text-body-medium content-default",
-				Text = `{UseLocalizationResult.goingText}`
+			JoinButton = if UseMemoResult2 then ReactModule.createElement(SquadComponentAccessWrapper, { parentChannelId = p1.parentChannelId }, {
+				ReactModule.createElement(SquadJoinButton, {
+					isFullWidth = true,
+					isInCard = true,
+					layoutOrder = 3,
+					shouldAnimate = false,
+					conversationId = p1.parentChannelId,
+					onActivated = UseResult2,
+					squadButtonSource = SquadButtonSourceEnum.ScheduledSquadCard,
+					squadLocation = UseContextResult.squadLocation
+				})
+			}) else nil,
+			Sheet = if NoStartTime then nil else ReactModule.createElement(ScheduledSquadsMoreInfoSheet, {
+				isOpen = UseStateResult,
+				onClose = UseResult1,
+				scheduledSquad = UseScheduledSquadResult or p1
 			})
-		}),
-		JoinButton = if UseMemoResult2 then ReactModule.createElement(SquadComponentAccessWrapper, { parentChannelId = p1.parentChannelId }, {
-			ReactModule.createElement(SquadJoinButton, {
-				isFullWidth = true,
-				isInCard = true,
-				layoutOrder = 3,
-				shouldAnimate = false,
-				conversationId = p1.parentChannelId,
-				onActivated = UseResult2,
-				squadButtonSource = SquadButtonSourceEnum.ScheduledSquadCard,
-				squadLocation = UseContextResult.squadLocation
-			})
-		}) else nil,
-		Sheet = if NoStartTime then nil else ReactModule.createElement(ScheduledSquadsMoreInfoSheet, {
-			isOpen = UseStateResult,
-			onClose = UseResult1,
-			scheduledSquad = UseScheduledSquadResult or p1
 		})
-	})
+	end
 end

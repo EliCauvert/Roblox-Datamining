@@ -1,12 +1,17 @@
-﻿local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.4ms ]]
+
+local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
+local Components = StreamNotifications.components
 local Parent = StreamNotifications.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local ConstantsModule = require(StreamNotifications.constants)
 local ReactOtterModule = require(Parent.ReactOtter)
-local StreamNotificationAnimationWrapperModule = require(StreamNotifications.components.StreamNotificationAnimationWrapper)
+local NotificationsCommonModule = require(Parent.NotificationsCommon)
+local StreamNotificationAnimationWrapperModule = require(Components.StreamNotificationAnimationWrapper)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local NotificationHelper = require(Parent.NotificationsCommon).NotificationHelper
+local NotificationHelper = NotificationsCommonModule.NotificationHelper
 local UIBloxModule = require(Parent.UIBlox)
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -21,10 +26,10 @@ local ScaledDefaultPadding = ConstantsModule.DefaultPadding * 4
 local _UDim2 = UDim2.fromOffset(24, 24)
 local EventStream = require(StreamNotifications.analytics.analyticsService).EventStream
 local AnalyticsConstantsModule = require(StreamNotifications.analytics.analyticsConstants)
-local config = { stiffness = 207, damping = 24, mass = 1 }
+local Config = { stiffness = 207, damping = 24, mass = 1 }
 
 return function(p1)
-	-- upvalues: UseStyleFunction (copy), UseTokensFunction (copy), NormalizeFontFaceFunction (copy), ReactModule (copy), ReactOtterModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), NotificationHelper (copy), EventStream (copy), AnalyticsConstantsModule (copy), config (copy), StreamNotificationAnimationWrapperModule (copy), _UDim (copy), _UDim1 (copy), ImageSetLabel (copy), _UDim2 (copy), IconsActionsTruncationCollapse (copy), ScaledDefaultPadding (copy), IconsActionsTruncationExpand (copy)
+	-- upvalues: UseStyleFunction (copy), UseTokensFunction (copy), NormalizeFontFaceFunction (copy), ReactModule (copy), ReactOtterModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), NotificationHelper (copy), EventStream (copy), AnalyticsConstantsModule (copy), Config (copy), StreamNotificationAnimationWrapperModule (copy), _UDim (copy), _UDim1 (copy), ImageSetLabel (copy), _UDim2 (copy), IconsActionsTruncationCollapse (copy), ScaledDefaultPadding (copy), IconsActionsTruncationExpand (copy)
 	local UseStyleResult = UseStyleFunction()
 	local UseTokensResult = UseTokensFunction()
 	local NormalizeFontFaceResult = NormalizeFontFaceFunction(UseTokensResult.Typography.TitleMedium.Font)
@@ -44,35 +49,35 @@ return function(p1)
 		end
 	end)
 	
-	local function v34(Notifications)
+	local function v36(Notifications)
 		local Ids = {}
 		
-		for _, notification in Notifications do
-			if notification.id then
-				table.insert(Ids, notification.id)
+		for _, Notification in Notifications do
+			if Notification.id then
+				table.insert(Ids, Notification.id)
 			end
 		end
 		return Ids
 	end
 	
-	local function v35()
-		-- upvalues: UseStateResult2 (copy), NotificationHelper (upval), EventStream (upval), AnalyticsConstantsModule (upval), p1 (copy), v34 (copy)
+	local function v37()
+		-- upvalues: UseStateResult2 (copy), NotificationHelper (upval), EventStream (upval), AnalyticsConstantsModule (upval), p1 (copy), v36 (copy)
 		UseStateResult2(function(p2): boolean
-			-- upvalues: NotificationHelper (upval), EventStream (upval), AnalyticsConstantsModule (upval), p1 (upval), v34 (upval)
+			-- upvalues: NotificationHelper (upval), EventStream (upval), AnalyticsConstantsModule (upval), p1 (upval), v36 (upval)
 			NotificationHelper.fireEvent(EventStream, AnalyticsConstantsModule.Context.click, if p2 then AnalyticsConstantsModule.EventNames.bundleOpened else AnalyticsConstantsModule.EventNames.bundleClosed, {
 				bundleKey = p1.notifications[1].content.bundleKey or nil,
 				totalNotifications = #p1.notifications or nil,
-				notificationIds = v34(p1.notifications) or nil
+				notificationIds = v36(p1.notifications) or nil
 			})
 			
 			if p2 then
-				for BundlePosition, notification in p1.notifications do
+				for BundlePosition, Notification in p1.notifications do
 					NotificationHelper.fireEvent(EventStream, AnalyticsConstantsModule.Context.seen, AnalyticsConstantsModule.EventNames.notificationViewed, {
-						notificationId = notification.id or nil,
-						notificationType = notification.content.notificationType or nil,
+						notificationId = Notification.id or nil,
+						notificationType = Notification.content.notificationType or nil,
 						bundlePosition = BundlePosition,
-						bundleKey = notification.content.bundleKey or nil,
-						clientEventsPayload = notification.content.clientEventsPayload or nil
+						bundleKey = Notification.content.bundleKey or nil,
+						clientEventsPayload = Notification.content.clientEventsPayload or nil
 					})
 				end
 			end
@@ -81,10 +86,10 @@ return function(p1)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseStateResult (copy), config (upval)
+		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseStateResult (copy), Config (upval)
 		UseAnimatedBindingResult2({
-			shadowHeight = ReactOtterModule.spring(if UseStateResult then 0 else 1, config),
-			shadowWidth = ReactOtterModule.spring(if UseStateResult then 1 else 0, config)
+			shadowHeight = ReactOtterModule.spring(if UseStateResult then 0 else 1, Config),
+			shadowWidth = ReactOtterModule.spring(if UseStateResult then 1 else 0, Config)
 		})
 	end, { UseStateResult })
 	ReactModule.useEffect(function()
@@ -93,19 +98,19 @@ return function(p1)
 	end, { p1.notifications })
 	
 	return (ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), UseStateResult (copy), UseStateResult3 (copy), ReactModule (upval), StreamNotificationAnimationWrapperModule (upval), UseResult (copy), UseAnimatedBindingResult (copy), UseStateResult1 (copy), ConstantsModule (upval), UseStyleResult (copy), _UDim (upval), NormalizeFontFaceResult (copy), FontSize (copy), v35 (copy), _UDim1 (upval), UseLocalizationResult (copy), ImageSetLabel (upval), _UDim2 (upval), IconsActionsTruncationCollapse (upval), ScaledDefaultPadding (upval), IconsActionsTruncationExpand (upval)
+		-- upvalues: p1 (copy), UseStateResult (copy), UseStateResult3 (copy), ReactModule (upval), StreamNotificationAnimationWrapperModule (upval), UseResult (copy), UseAnimatedBindingResult (copy), UseStateResult1 (copy), ConstantsModule (upval), UseStyleResult (copy), _UDim (upval), NormalizeFontFaceResult (copy), FontSize (copy), v37 (copy), _UDim1 (upval), UseLocalizationResult (copy), ImageSetLabel (upval), _UDim2 (upval), IconsActionsTruncationCollapse (upval), ScaledDefaultPadding (upval), IconsActionsTruncationExpand (upval)
 		local Elements = {}
 		
-		for LayoutOrder, notification in ipairs(p1.notifications) do
+		for LayoutOrder, Notification in ipairs(p1.notifications) do
 			local Collapsed = false
-			local ImpressionMetadataByNotificationIdEntry = if p1.impressionMetadataByNotificationId then p1.impressionMetadataByNotificationId[notification.id] else nil
+			local ImpressionMetadataByNotificationIdEntry = if p1.impressionMetadataByNotificationId then p1.impressionMetadataByNotificationId[Notification.id] else nil
 			
 			if UseStateResult and UseStateResult3 then
 				Collapsed = true
 			end
-			Elements[notification.id] = ReactModule.createElement(StreamNotificationAnimationWrapperModule, {
+			Elements[Notification.id] = ReactModule.createElement(StreamNotificationAnimationWrapperModule, {
 				layoutOrder = LayoutOrder,
-				notification = notification,
+				notification = Notification,
 				finishDismissNotification = p1.finishDismissNotification,
 				handleActions = p1.handleActions,
 				openMetaActions = p1.openMetaActions,
@@ -187,7 +192,7 @@ return function(p1)
 				Text = "",
 				FontFace = NormalizeFontFaceResult,
 				TextSize = FontSize,
-				[ReactModule.Event.Activated] = v35,
+				[ReactModule.Event.Activated] = v37,
 				BackgroundTransparency = 1,
 				BackgroundColor3 = UseStyleResult.Theme.BackgroundMuted.Color,
 				AutoButtonColor = false,
@@ -250,7 +255,7 @@ return function(p1)
 				Size = UDim2.new(1, 0, 0, if UseStateResult and UseStateResult3 then UseStateResult1 + ConstantsModule.DefaultPadding * 2 else 0),
 				BackgroundTransparency = 1,
 				Text = "",
-				[ReactModule.Event.Activated] = v35,
+				[ReactModule.Event.Activated] = v37,
 				ZIndex = 5,
 				BorderSizePixel = 0,
 				AutoButtonColor = false

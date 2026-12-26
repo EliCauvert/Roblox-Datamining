@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local AnalyticsMetricChartModule = require(Parent.AnalyticsMetricChart)
 local ReactModule = require(Parent.React)
@@ -8,5 +11,9 @@ local FFlagBuildAnalyticsSharedMetricChartModule = require(BuildExperience.Flags
 
 return function(p1)
 	-- upvalues: FFlagBuildAnalyticsSharedMetricChartModule (copy), UseMetricChartContentModule (copy), ReactModule (copy), AnalyticsMetricChartModule (copy), UseMetricChartViewModelModule (copy)
-	return if FFlagBuildAnalyticsSharedMetricChartModule then ReactModule.createElement(AnalyticsMetricChartModule.MetricChart, (UseMetricChartContentModule(p1))) else ReactModule.createElement(AnalyticsMetricChartModule.MetricChartView, (UseMetricChartViewModelModule(p1)))
+	if FFlagBuildAnalyticsSharedMetricChartModule then
+		return ReactModule.createElement(AnalyticsMetricChartModule.MetricChart, (UseMetricChartContentModule(p1)))
+	else
+		return ReactModule.createElement(AnalyticsMetricChartModule.MetricChartView, (UseMetricChartViewModelModule(p1)))
+	end
 end

@@ -1,6 +1,10 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
+local Parent = AppChat.Parent
 local ConversationModule = require(AppChat.Models.Conversation)
-local Immutable = require(AppChat.Parent.AppCommonLib).Immutable
+local Immutable = require(Parent.AppCommonLib).Immutable
 
 return function(p1, p2)
 	-- upvalues: ConversationModule (copy), Immutable (copy)
@@ -11,5 +15,9 @@ return function(p1, p2)
 			p1 = Immutable.Set(p1, IdForFakeOneOnOneResult, nil)
 		end
 	end
-	return if p1[p2.id] then p1 else Immutable.Set(p1, p2.id, p2)
+	if p1[p2.id] then
+		return p1
+	else
+		return Immutable.Set(p1, p2.id, p2)
+	end
 end

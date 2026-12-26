@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
@@ -11,10 +14,12 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local FillBehavior = FoundationModule.Enums.FillBehavior
 local Toggle = FoundationModule.Toggle
 local View = FoundationModule.View
+local AbuseReportAnalyticsContextModule = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext)
 local _ = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.AbuseSheetFlowTypes)
 local AnalyticsServiceModule = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService)
 local EyebrowModule = require(GenericAbuseReporting.BeduiV2.Components.Eyebrow)
 local FooterModule = require(GenericAbuseReporting.BeduiV2.Components.Footer)
+local LayoutSlotsModule = require(GenericAbuseReporting.BeduiV2.Components.LayoutSlots)
 local TextWithTranslationModule = require(GenericAbuseReporting.BeduiV2.Utils.Translate.TextWithTranslation)
 local _ = require(GenericAbuseReporting.BeduiV2.Utils.Translate.translate)
 local UseArTranslationFunction = require(GenericAbuseReporting.BeduiV2.Utils.Translate.arTranslation).useArTranslation
@@ -25,8 +30,8 @@ local FormatErrorDetailForAnalyticsFunction = AnalyticsServiceModule.formatError
 local IsBlockedUserFunction = UserBlockModule.isBlockedUser
 local TelemetryEventType = AnalyticsServiceModule.TelemetryEventType
 local UnblockUserFunction = UserBlockModule.unblockUser
-local UseAbuseReportAnalyticsFunction = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).useAbuseReportAnalytics
-local UseLayoutSlotsFunction = require(GenericAbuseReporting.BeduiV2.Components.LayoutSlots).useLayoutSlots
+local UseAbuseReportAnalyticsFunction = AbuseReportAnalyticsContextModule.useAbuseReportAnalytics
+local UseLayoutSlotsFunction = LayoutSlotsModule.useLayoutSlots
 local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 local FFlagAbuseReportOptimisticBlockToggleModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportOptimisticBlockToggle)
 local FFlagSupportSubmissionOnAllReportNodes = SharedFlagsModule.FFlagSupportSubmissionOnAllReportNodes
@@ -60,8 +65,6 @@ local function useBlockToggle(BlockToggle)
 				})
 			end)
 			SendEventFunction({ sub_event_type = TelemetryEventType.IsUserBlockAvailable })
-			
-			return
 		else
 			UseStateResult2("Hidden")
 		end
@@ -185,87 +188,89 @@ return ReactModule.memo(function(p1)
 		p1.helpline and p1.helpline.heading,
 		SendEventFunction
 	})
+	local Data = {
+		Eyebrow = ReactModule.createElement(EyebrowModule, { layoutOrder = 0, eyebrow = p1.eyebrow }),
+		Title = ReactModule.createElement(Title, {
+			layoutOrder = 1,
+			input = p1.title,
+			subtitle = p1.subtitle
+		}),
+		Message = ReactModule.createElement(TextWithTranslationModule, {
+			tag = "size-full-0 auto-y text-body-small",
+			layoutOrder = 2,
+			input = p1.message
+		}),
+		ToggleContainer = if p1.blockToggle and BlockToggleState == "Visible" then ReactModule.createElement(View, {
+			tag = "col gap-xsmall size-full-0 auto-y padding-large radius-medium bg-action-standard",
+			LayoutOrder = 3,
+			testId = "ConfirmationNode.BlockToggleContainer",
+			onActivated = HandleBlockToggleChange
+		}, {
+			TextContainer = ReactModule.createElement(View, {
+				tag = "row flex-x-between gap-small size-full-0 auto-y",
+				LayoutOrder = 1
+			}, {
+				Label = ReactModule.createElement(TextWithTranslationModule, {
+					tag = "auto-xy text-title-large content-emphasis",
+					layoutOrder = 1,
+					input = p1.blockToggle.label or ""
+				}),
+				Toggle = ReactModule.createElement(Toggle, {
+					label = "",
+					Selectable = false,
+					LayoutOrder = 2,
+					testId = "ConfirmationNode.BlockToggle",
+					isChecked = IsBlocked,
+					isDisabled = IsBlockRequestInFlight,
+					onActivated = HandleBlockToggleChange
+				})
+			}),
+			Description = if p1.blockToggle.description then ReactModule.createElement(TextWithTranslationModule, {
+				tag = "auto-xy text-body-small text-wrap",
+				layoutOrder = 2,
+				input = p1.blockToggle.description or ""
+			}) else nil
+		}) else nil,
+		Error = if BlockToggleState == "Error" and p1.blockToggle then ReactModule.createElement(TextWithTranslationModule, {
+			tag = "align-x-left size-full-0 auto-y padding-bottom-medium text-body-small content-system-alert",
+			layoutOrder = 3,
+			input = p1.blockToggle.errorLabel or ""
+		}) else nil,
+		InformationContainer = if p1.helpline and p1.helpline.heading and BlockToggleState ~= "Loading" then ReactModule.createElement(View, {
+			tag = "col gap-medium size-full-0 auto-y",
+			LayoutOrder = 4
+		}, {
+			InformationHeader = ReactModule.createElement(TextWithTranslationModule, {
+				tag = "auto-xy text-title-small content-emphasis",
+				layoutOrder = 1,
+				input = p1.helpline.heading
+			}),
+			ViewInformationButton = if p1.helpline and p1.helpline.href then ReactModule.createElement(Button, {
+				icon = "icons/navigation/externallink",
+				LayoutOrder = 2,
+				text = TranslateIntoStringFunction(p1.helpline.buttonText),
+				variant = ButtonVariant.Standard,
+				width = UDim.new(1, 0),
+				onActivated = UseResult1
+			}) else nil
+		}) else nil,
+		Footer = if p1.footerItems then ReactModule.createElement(FooterModule, {
+			additionalTag = "padding-top-medium",
+			layoutOrder = 5,
+			footerItems = p1.footerItems
+		}) else nil
+	}
+	local Element = if p1.onNext then ReactModule.createElement(Button, {
+		text = TranslateIntoStringFunction(p1.nextButtonText),
+		variant = ButtonVariant.Emphasis,
+		fillBehavior = FillBehavior.Fill,
+		isLoading = if FFlagSupportSubmissionOnAllReportNodes then p1.isSubmitting else false,
+		isDisabled = if FFlagSupportSubmissionOnAllReportNodes then p1.isSubmitting else false,
+		onActivated = UseResult
+	}) else nil
 	
 	return ReactModule.createElement(Layout, {
-		body = ReactModule.createElement(ReactModule.Fragment, nil, {
-			Eyebrow = ReactModule.createElement(EyebrowModule, { layoutOrder = 0, eyebrow = p1.eyebrow }),
-			Title = ReactModule.createElement(Title, {
-				layoutOrder = 1,
-				input = p1.title,
-				subtitle = p1.subtitle
-			}),
-			Message = ReactModule.createElement(TextWithTranslationModule, {
-				tag = "size-full-0 auto-y text-body-small",
-				layoutOrder = 2,
-				input = p1.message
-			}),
-			ToggleContainer = if p1.blockToggle and BlockToggleState == "Visible" then ReactModule.createElement(View, {
-				tag = "col gap-xsmall size-full-0 auto-y padding-large radius-medium bg-action-standard",
-				LayoutOrder = 3,
-				testId = "ConfirmationNode.BlockToggleContainer",
-				onActivated = HandleBlockToggleChange
-			}, {
-				TextContainer = ReactModule.createElement(View, {
-					tag = "row flex-x-between gap-small size-full-0 auto-y",
-					LayoutOrder = 1
-				}, {
-					Label = ReactModule.createElement(TextWithTranslationModule, {
-						tag = "auto-xy text-title-large content-emphasis",
-						layoutOrder = 1,
-						input = p1.blockToggle.label or ""
-					}),
-					Toggle = ReactModule.createElement(Toggle, {
-						label = "",
-						Selectable = false,
-						LayoutOrder = 2,
-						testId = "ConfirmationNode.BlockToggle",
-						isChecked = IsBlocked,
-						isDisabled = IsBlockRequestInFlight,
-						onActivated = HandleBlockToggleChange
-					})
-				}),
-				Description = if p1.blockToggle.description then ReactModule.createElement(TextWithTranslationModule, {
-					tag = "auto-xy text-body-small text-wrap",
-					layoutOrder = 2,
-					input = p1.blockToggle.description or ""
-				}) else nil
-			}) else nil,
-			Error = if BlockToggleState == "Error" and p1.blockToggle then ReactModule.createElement(TextWithTranslationModule, {
-				tag = "align-x-left size-full-0 auto-y padding-bottom-medium text-body-small content-system-alert",
-				layoutOrder = 3,
-				input = p1.blockToggle.errorLabel or ""
-			}) else nil,
-			InformationContainer = if p1.helpline and p1.helpline.heading and BlockToggleState ~= "Loading" then ReactModule.createElement(View, {
-				tag = "col gap-medium size-full-0 auto-y",
-				LayoutOrder = 4
-			}, {
-				InformationHeader = ReactModule.createElement(TextWithTranslationModule, {
-					tag = "auto-xy text-title-small content-emphasis",
-					layoutOrder = 1,
-					input = p1.helpline.heading
-				}),
-				ViewInformationButton = if p1.helpline and p1.helpline.href then ReactModule.createElement(Button, {
-					icon = "icons/navigation/externallink",
-					LayoutOrder = 2,
-					text = TranslateIntoStringFunction(p1.helpline.buttonText),
-					variant = ButtonVariant.Standard,
-					width = UDim.new(1, 0),
-					onActivated = UseResult1
-				}) else nil
-			}) else nil,
-			Footer = if p1.footerItems then ReactModule.createElement(FooterModule, {
-				additionalTag = "padding-top-medium",
-				layoutOrder = 5,
-				footerItems = p1.footerItems
-			}) else nil
-		}),
-		actions = if p1.onNext then ReactModule.createElement(Button, {
-			text = TranslateIntoStringFunction(p1.nextButtonText),
-			variant = ButtonVariant.Emphasis,
-			fillBehavior = FillBehavior.Fill,
-			isLoading = if FFlagSupportSubmissionOnAllReportNodes then p1.isSubmitting else false,
-			isDisabled = if FFlagSupportSubmissionOnAllReportNodes then p1.isSubmitting else false,
-			onActivated = UseResult
-		}) else nil
+		body = ReactModule.createElement(ReactModule.Fragment, nil, Data),
+		actions = Element
 	})
 end)

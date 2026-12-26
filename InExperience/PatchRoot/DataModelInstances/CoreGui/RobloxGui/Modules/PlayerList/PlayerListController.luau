@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 22.5ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
 local StarterGui = game:GetService("StarterGui")
@@ -13,12 +16,13 @@ local CachedPolicyServiceModule = require(CorePackages.Workspace.Packages.Cached
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoduxModule = require(CorePackages.Packages.Rodux)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
+local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local FoundationProvider = FoundationModule.FoundationProvider
 local ColorMode = FoundationModule.Enums.ColorMode
 local ReactModule = require(CorePackages.Packages.React)
 local UseEventConnectionFunction = require(CorePackages.Packages.ReactUtils).useEventConnection
-local Constants = require(CorePackages.Packages.UIBlox).App.Style.Constants
+local Constants = UIBloxModule.App.Style.Constants
 local ApolloClientModule = require(CoreGui.RobloxGui.Modules.ApolloClient)
 local ApolloProvider = require(CorePackages.Packages.ApolloClient).ApolloProvider
 local Parent = script.Parent
@@ -67,16 +71,16 @@ local PlayerContextualMenuStore = PlayerListModule.PlayerContextualMenuStore
 local PlayerIconInfoStore = PlayerIconInfoStoreModule.PlayerIconInfoStore
 local FFlagTopBarSignalizeSetCores = InExperienceTopBarModule.Flags.FFlagTopBarSignalizeSetCores
 
-local function _(): boolean
+local function isUnderTestEZ(): boolean --[[ Line: 90 | Recovered 1 call inlined by the compiler ]]
 	return _G.__TESTEZ_RUNNING_TEST__ == true
 end
 
-local _ = function(PreferredInput): boolean
+local function isTouchOrGamepadInput(PreferredInput): boolean --[[ Line: 96 | Recovered 13 calls inlined by the compiler ]]
 	-- upvalues: FFlagLuaSupportMicroGamepadPreferredInput (copy)
 	return PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad)
 end
 
-local _ = function(PreferredInput)
+local function isCurrentReskinConsoleMobileRoute(PreferredInput)
 	-- upvalues: IsReskinConsoleMobileRouteFunction (copy), GuiService (copy)
 	return IsReskinConsoleMobileRouteFunction({
 		displaySize = GuiService.ViewportDisplaySize,
@@ -84,16 +88,16 @@ local _ = function(PreferredInput)
 	})
 end
 
-local _ = function(PreferredInput)
-	-- upvalues: IsReskinConsoleMobileRouteFunction (copy), GuiService (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy)
+local function isLargeConsoleLayout(PreferredInput) --[[ Line: 115 | Recovered 3 calls inlined by the compiler ]]
+	-- upvalues: IsReskinConsoleMobileRouteFunction (copy), GuiService (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), isTouchOrGamepadInput (copy)
 	return IsReskinConsoleMobileRouteFunction({
 		displaySize = GuiService.ViewportDisplaySize,
 		preferredInput = PreferredInput
-	}) or GuiService.ViewportDisplaySize == Enum.DisplaySize.Large and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad))
+	}) or GuiService.ViewportDisplaySize == Enum.DisplaySize.Large and isTouchOrGamepadInput(PreferredInput)
 end
 
-local _ = function(PreferredInput)
-	-- upvalues: GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FStringPlayerListOverrideTypeModule (copy)
+local function isSmallTouchScreen(PreferredInput) --[[ Line: 120 | Recovered 3 calls inlined by the compiler ]]
+	-- upvalues: GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FStringPlayerListOverrideTypeModule (copy), isTouchOrGamepadInput (copy)
 	local IsViewportDisplaySizeMatch = GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
 	
 	return UtilityModule:IsSmallTouchScreen() or ((if IsReskinConsoleMobileRouteFunction({
@@ -102,12 +106,12 @@ local _ = function(PreferredInput)
 	}) then IsReskinConsoleMobileRouteFunction({
 		displaySize = GuiService.ViewportDisplaySize,
 		preferredInput = PreferredInput
-	}) else GuiService.ViewportDisplaySize == Enum.DisplaySize.Large and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad))) or (IsViewportDisplaySizeMatch and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad)) or FStringPlayerListOverrideTypeModule == "mobile"))
+	}) else GuiService.ViewportDisplaySize == Enum.DisplaySize.Large and isTouchOrGamepadInput(PreferredInput)) or (IsViewportDisplaySizeMatch and isTouchOrGamepadInput(PreferredInput) or FStringPlayerListOverrideTypeModule == "mobile"))
 end
 
 local function setupSettings(Store)
 	-- upvalues: SetSettingsModule (copy), UserGameSettings (copy)
-	local function _()
+	local function updateSettings() --[[ Line: 129 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: Store (copy), SetSettingsModule (upval), UserGameSettings (upval)
 		Store:dispatch(SetSettingsModule({
 			reducedMotion = UserGameSettings.ReducedMotion,
@@ -115,35 +119,26 @@ local function setupSettings(Store)
 		}))
 	end
 	
-	Store:dispatch(SetSettingsModule({
-		reducedMotion = UserGameSettings.ReducedMotion,
-		preferredTransparency = UserGameSettings.PreferredTransparency
-	}))
+	updateSettings()
 	UserGameSettings:GetPropertyChangedSignal("PreferredTransparency"):Connect(function()
-		-- upvalues: Store (copy), SetSettingsModule (upval), UserGameSettings (upval)
-		Store:dispatch(SetSettingsModule({
-			reducedMotion = UserGameSettings.ReducedMotion,
-			preferredTransparency = UserGameSettings.PreferredTransparency
-		}))
+		-- upvalues: Store (copy), SetSettingsModule (upval), UserGameSettings (upval), updateSettings (copy)
+		updateSettings()
 	end)
 	UserGameSettings:GetPropertyChangedSignal("ReducedMotion"):Connect(function()
-		-- upvalues: Store (copy), SetSettingsModule (upval), UserGameSettings (upval)
-		Store:dispatch(SetSettingsModule({
-			reducedMotion = UserGameSettings.ReducedMotion,
-			preferredTransparency = UserGameSettings.PreferredTransparency
-		}))
+		-- upvalues: Store (copy), SetSettingsModule (upval), UserGameSettings (upval), updateSettings (copy)
+		updateSettings()
 	end)
 end
 
-local PlayerListController = {}
-PlayerListController.__index = PlayerListController
+local Module = {}
+Module.__index = Module
 
-function PlayerListController.new()
-	-- upvalues: PlayerListController (copy), FFlagPlayerListReskin (copy), GlobalConfigModule (copy), RoactModule (copy), RoduxModule (copy), ReducerModule (copy), setupSettings (copy), StarterGui (copy), SetPlayerListEnabledModule (copy), SetSmallTouchDeviceModule (copy), UserInputService (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FStringPlayerListOverrideTypeModule (copy), SetTenFootInterfaceModule (copy), SetSubjectToChinaPoliciesModule (copy), CachedPolicyServiceModule (copy), ColorMode (copy), Constants (copy), RoactRoduxModule (copy), PlayerListSwitcherModule (copy), ApolloProvider (copy), ApolloClientModule (copy), SetIsUsingGamepadModule (copy), LeaderboardStoreInstanceManager (copy), FFlagReplacePlayerIconRoduxWithSignal (copy), PlayerIconInfoStore (copy), PlayerListContainer (copy), RobloxGui (copy), CoreGui (copy), FFlagTopBarSignalizeSetCores (copy), SignalsModule (copy), InExperienceTopBarModule (copy)
-	local self = setmetatable({}, PlayerListController)
+function Module.new()
+	-- upvalues: Module (copy), FFlagPlayerListReskin (copy), GlobalConfigModule (copy), RoactModule (copy), RoduxModule (copy), ReducerModule (copy), setupSettings (copy), StarterGui (copy), SetPlayerListEnabledModule (copy), SetSmallTouchDeviceModule (copy), UserInputService (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FStringPlayerListOverrideTypeModule (copy), SetTenFootInterfaceModule (copy), SetSubjectToChinaPoliciesModule (copy), CachedPolicyServiceModule (copy), ColorMode (copy), Constants (copy), RoactRoduxModule (copy), PlayerListSwitcherModule (copy), ApolloProvider (copy), ApolloClientModule (copy), SetIsUsingGamepadModule (copy), LeaderboardStoreInstanceManager (copy), FFlagReplacePlayerIconRoduxWithSignal (copy), PlayerIconInfoStore (copy), PlayerListContainer (copy), RobloxGui (copy), CoreGui (copy), FFlagTopBarSignalizeSetCores (copy), SignalsModule (copy), InExperienceTopBarModule (copy), isTouchOrGamepadInput (copy), isSmallTouchScreen (copy)
+	local Meta = setmetatable({}, Module)
 	
 	if FFlagPlayerListReskin then
-		return self:_setupReskin()
+		return Meta:_setupReskin()
 	end
 	if GlobalConfigModule.propValidation then
 		RoactModule.setGlobalConfig({ propValidation = true })
@@ -151,114 +146,106 @@ function PlayerListController.new()
 	if GlobalConfigModule.elementTracing then
 		RoactModule.setGlobalConfig({ elementTracing = true })
 	end
-	self.layerCollectorRef = RoactModule.createRef()
-	self.store = RoduxModule.Store.new(ReducerModule, nil, { RoduxModule.thunkMiddleware })
-	setupSettings(self.store)
+	Meta.layerCollectorRef = RoactModule.createRef()
+	Meta.store = RoduxModule.Store.new(ReducerModule, nil, { RoduxModule.thunkMiddleware })
+	setupSettings(Meta.store)
 	
 	if not StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList) then
-		self.store:dispatch(SetPlayerListEnabledModule(false))
+		Meta.store:dispatch(SetPlayerListEnabledModule(false))
 	end
 	coroutine.wrap(function()
-		-- upvalues: self (copy), SetSmallTouchDeviceModule (upval), UserInputService (upval), GuiService (upval), UtilityModule (upval), IsReskinConsoleMobileRouteFunction (upval), FFlagLuaSupportMicroGamepadPreferredInput (upval), FStringPlayerListOverrideTypeModule (upval)
+		-- upvalues: Meta (copy), SetSmallTouchDeviceModule (upval), UserInputService (upval), GuiService (upval), UtilityModule (upval), IsReskinConsoleMobileRouteFunction (upval), FFlagLuaSupportMicroGamepadPreferredInput (upval), FStringPlayerListOverrideTypeModule (upval), isTouchOrGamepadInput (upval), isSmallTouchScreen (upval)
 		local PreferredInput = UserInputService.PreferredInput
-		local IsViewportDisplaySizeMatch = GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
-		self.store:dispatch(SetSmallTouchDeviceModule(UtilityModule:IsSmallTouchScreen() or ((if IsReskinConsoleMobileRouteFunction({
-			displaySize = GuiService.ViewportDisplaySize,
-			preferredInput = PreferredInput
-		}) then IsReskinConsoleMobileRouteFunction({
-			displaySize = GuiService.ViewportDisplaySize,
-			preferredInput = PreferredInput
-		}) else GuiService.ViewportDisplaySize == Enum.DisplaySize.Large and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad))) or (IsViewportDisplaySizeMatch and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad)) or FStringPlayerListOverrideTypeModule == "mobile"))))
+		Meta.store:dispatch(SetSmallTouchDeviceModule(isSmallTouchScreen(PreferredInput)))
 	end)()
-	self.store:dispatch(SetTenFootInterfaceModule(false))
+	Meta.store:dispatch(SetTenFootInterfaceModule(false))
 	coroutine.wrap(function()
-		-- upvalues: self (copy), SetSubjectToChinaPoliciesModule (upval), CachedPolicyServiceModule (upval)
-		self.store:dispatch(SetSubjectToChinaPoliciesModule(CachedPolicyServiceModule:IsSubjectToChinaPolicies()))
+		-- upvalues: Meta (copy), SetSubjectToChinaPoliciesModule (upval), CachedPolicyServiceModule (upval)
+		Meta.store:dispatch(SetSubjectToChinaPoliciesModule(CachedPolicyServiceModule:IsSubjectToChinaPolicies()))
 	end)()
-	self:_trackEnabled()
-	self.root = RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = self.store }, {
+	Meta:_trackEnabled()
+	Meta.root = RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = Meta.store }, {
 		Switcher = RoactModule.createElement(PlayerListSwitcherModule, {
 			appStyleForUiModeStyleProvider = {
 				themeName = ColorMode.Dark,
 				fontName = Constants.FontName.Gotham
 			},
 			setLayerCollectorEnabled = function(Enabled)
-				-- upvalues: self (copy)
-				if self.layerCollectorRef.current then
-					self.layerCollectorRef.current.Enabled = Enabled
-					
-					return
+				-- upvalues: Meta (copy)
+				if Meta.layerCollectorRef.current then
+					Meta.layerCollectorRef.current.Enabled = Enabled
 				end
 			end
 		})
 	})
-	self.root = RoactModule.createElement(ApolloProvider, { client = ApolloClientModule }, { StoreProvider = self.root })
+	Meta.root = RoactModule.createElement(ApolloProvider, { client = ApolloClientModule }, { StoreProvider = Meta.root })
 	
-	function self._setIsUsingGamepad()
-		-- upvalues: UserInputService (upval), self (copy), SetIsUsingGamepadModule (upval)
+	function Meta._setIsUsingGamepad()
+		-- upvalues: UserInputService (upval), Meta (copy), SetIsUsingGamepadModule (upval)
 		local LastInputType = UserInputService:GetLastInputType()
-		self.store:dispatch(SetIsUsingGamepadModule((LastInputType and LastInputType.Name:find("Gamepad")) ~= nil))
+		local Gamepad = LastInputType and LastInputType.Name:find("Gamepad")
+		Meta.store:dispatch(SetIsUsingGamepadModule(Gamepad ~= nil))
 	end
 	
-	function self._mountLeaderboardStore()
+	function Meta._mountLeaderboardStore()
 		-- upvalues: LeaderboardStoreInstanceManager (upval)
 		LeaderboardStoreInstanceManager.createLeaderboardStoreInstance()
 	end
 	
-	function self._unmountLeaderboardStore()
+	function Meta._unmountLeaderboardStore()
 		-- upvalues: LeaderboardStoreInstanceManager (upval)
 		LeaderboardStoreInstanceManager.cleanUpInstance()
 	end
 	
-	self._unmountPlayerIconInfoStore = if FFlagReplacePlayerIconRoduxWithSignal then function()
+	Meta._unmountPlayerIconInfoStore = if FFlagReplacePlayerIconRoduxWithSignal then function()
 		-- upvalues: PlayerIconInfoStore (upval)
 		PlayerIconInfoStore.cleanUp()
 	end else nil
-	self._mountLeaderboardStore()
-	self._setIsUsingGamepad()
-	self.root = RoactModule.createElement(PlayerListContainer, {
+	Meta._mountLeaderboardStore()
+	Meta._setIsUsingGamepad()
+	Meta.root = RoactModule.createElement(PlayerListContainer, {
 		leaderboardStore = LeaderboardStoreInstanceManager.getLeaderboardStoreInstance,
 		TopBarConstants = require(RobloxGui.Modules.TopBar.Constants)
-	}, { PlayerListRoot = self.root })
-	self.root = RoactModule.createElement("ScreenGui", {
+	}, { PlayerListRoot = Meta.root })
+	Meta.root = RoactModule.createElement("ScreenGui", {
 		AutoLocalize = false,
 		IgnoreGuiInset = true,
 		DisplayOrder = 1,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
-		[RoactModule.Ref] = self.layerCollectorRef
-	}, { PlayerListRoot = self.root })
-	self.element = RoactModule.mount(self.root, CoreGui, "PlayerList")
-	self.topBarEnabled = true
-	self.mounted = true
-	self.coreGuiEnabled = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList)
-	self:_updateMounted()
-	self.SetVisibleChangedEvent = Instance.new("BindableEvent")
-	self.VisibilityChangedEvent = Instance.new("BindableEvent")
+		[RoactModule.Ref] = Meta.layerCollectorRef
+	}, { PlayerListRoot = Meta.root })
+	Meta.element = RoactModule.mount(Meta.root, CoreGui, "PlayerList")
+	Meta.topBarEnabled = true
+	Meta.mounted = true
+	Meta.coreGuiEnabled = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList)
+	Meta:_updateMounted()
+	Meta.SetVisibleChangedEvent = Instance.new("BindableEvent")
+	Meta.VisibilityChangedEvent = Instance.new("BindableEvent")
 	
 	if FFlagTopBarSignalizeSetCores then
-		self.disposeEffect = SignalsModule.createEffect(function(p1)
-			-- upvalues: InExperienceTopBarModule (upval), self (copy)
+		Meta.disposeEffect = SignalsModule.createEffect(function(p1)
+			-- upvalues: InExperienceTopBarModule (upval), Meta (copy)
 			local GetTopBarStoreFunction = InExperienceTopBarModule.Stores.GetTopBarStore
 			
 			if GetTopBarStoreFunction then
-				self:SetTopBarEnabled(GetTopBarStoreFunction(p1).getTopBarCoreGuiEnabled(p1))
+				Meta:SetTopBarEnabled(GetTopBarStoreFunction(p1).getTopBarCoreGuiEnabled(p1))
 			end
 		end)
 	end
-	self.store.changed:connect(function(Value, p1)
-		-- upvalues: self (copy)
+	Meta.store.changed:connect(function(Value, p1)
+		-- upvalues: Meta (copy)
 		if Value.displayOptions.setVisible ~= p1.displayOptions.setVisible then
-			self.SetVisibleChangedEvent:Fire(Value.displayOptions.setVisible)
+			Meta.SetVisibleChangedEvent:Fire(Value.displayOptions.setVisible)
 		end
 		if Value.displayOptions.isVisible ~= p1.displayOptions.isVisible then
-			self.VisibilityChangedEvent:Fire(Value.displayOptions.isVisible)
+			Meta.VisibilityChangedEvent:Fire(Value.displayOptions.isVisible)
 		end
 	end)
 	
-	return self
+	return Meta
 end
 
-function PlayerListController:_updateMounted()
+function Module:_updateMounted()
 	-- upvalues: RoactModule (copy), CoreGui (copy)
 	local TopBarEnabled = self.coreGuiEnabled and self.topBarEnabled
 	
@@ -286,7 +273,7 @@ function PlayerListController:_updateMounted()
 	end
 end
 
-function PlayerListController._trackEnabled(p1)
+function Module._trackEnabled(p1)
 	-- upvalues: StarterGui (copy), SetPlayerListEnabledModule (copy), GuiService (copy), Constants1 (copy)
 	StarterGui.CoreGuiChangedSignal:Connect(function(CoreGuiType, CoreGuiEnabled)
 		-- upvalues: p1 (copy), SetPlayerListEnabledModule (upval), GuiService (upval), Constants1 (upval)
@@ -302,19 +289,12 @@ function PlayerListController._trackEnabled(p1)
 	end)
 end
 
-function PlayerListController:GetIsModal()
-	-- upvalues: FFlagPlayerListReskin (copy), UserInputService (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FStringPlayerListOverrideTypeModule (copy)
+function Module:GetIsModal()
+	-- upvalues: FFlagPlayerListReskin (copy), UserInputService (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FStringPlayerListOverrideTypeModule (copy), isTouchOrGamepadInput (copy), isSmallTouchScreen (copy)
 	if FFlagPlayerListReskin then
 		local PreferredInput = UserInputService.PreferredInput
-		local IsViewportDisplaySizeMatch = GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
 		
-		return UtilityModule:IsSmallTouchScreen() or ((if IsReskinConsoleMobileRouteFunction({
-			displaySize = GuiService.ViewportDisplaySize,
-			preferredInput = PreferredInput
-		}) then IsReskinConsoleMobileRouteFunction({
-			displaySize = GuiService.ViewportDisplaySize,
-			preferredInput = PreferredInput
-		}) else GuiService.ViewportDisplaySize == Enum.DisplaySize.Large and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad))) or (IsViewportDisplaySizeMatch and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad)) or FStringPlayerListOverrideTypeModule == "mobile"))
+		return isSmallTouchScreen(PreferredInput)
 	else
 		return self.store:getState().displayOptions.isSmallTouchDevice
 	end
@@ -352,13 +332,13 @@ local function ReskinElement(p1)
 	})
 end
 
-local _ = function(p1)
+local function createReskinElement(p1)
 	-- upvalues: ReactModule (copy), ReskinElement (copy)
 	return ReactModule.createElement(ReskinElement, p1)
 end
 
-function PlayerListController:_setupReskin()
-	-- upvalues: CorePackages (copy), RobloxGui (copy), Parent (copy), UserInputService (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FStringPlayerListOverrideTypeModule (copy), PlayerContextualMenuStore (copy), PlayerListVisibilityStore (copy), FFlagPlatformLeaderboardPersistStoreOnRemount (copy), PlatformLeaderboardsClientModule (copy), FFlagPlayerListPersistVisibilityModule (copy), SignalsModule (copy), Constants1 (copy), UserGameSettings (copy), LeaderboardScrim (copy), PlayerListContainer (copy), LeaderboardStoreInstanceManager (copy), PlayerListPanel (copy), PlayerContextualMenuView (copy), Players (copy), PlayerRelationshipStore (copy), MakePlayerInfoRequestsModule (copy), PlayerIconInfoStore (copy), BlockingUtilityModule (copy), FFlagBadgeVisibilitySettingEnabled (copy), RobloxReplicatedStorage (copy), CoreGui (copy), FFlagPlayerListContrastingTeamText (copy), ReactModule (copy), ReskinElement (copy), StarterGui (copy), FFlagEnableMobilePlayerListOnGamepad (copy), ContextActionService (copy), FFlagTopBarSignalizeSetCores (copy), InExperienceTopBarModule (copy)
+function Module:_setupReskin()
+	-- upvalues: CorePackages (copy), RobloxGui (copy), Parent (copy), UserInputService (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FStringPlayerListOverrideTypeModule (copy), PlayerContextualMenuStore (copy), PlayerListVisibilityStore (copy), FFlagPlatformLeaderboardPersistStoreOnRemount (copy), PlatformLeaderboardsClientModule (copy), FFlagPlayerListPersistVisibilityModule (copy), SignalsModule (copy), Constants1 (copy), UserGameSettings (copy), LeaderboardScrim (copy), PlayerListContainer (copy), LeaderboardStoreInstanceManager (copy), PlayerListPanel (copy), PlayerContextualMenuView (copy), Players (copy), PlayerRelationshipStore (copy), MakePlayerInfoRequestsModule (copy), PlayerIconInfoStore (copy), BlockingUtilityModule (copy), FFlagBadgeVisibilitySettingEnabled (copy), RobloxReplicatedStorage (copy), CoreGui (copy), FFlagPlayerListContrastingTeamText (copy), ReactModule (copy), ReskinElement (copy), StarterGui (copy), FFlagEnableMobilePlayerListOnGamepad (copy), ContextActionService (copy), FFlagTopBarSignalizeSetCores (copy), InExperienceTopBarModule (copy), isTouchOrGamepadInput (copy), isSmallTouchScreen (copy), isLargeConsoleLayout (copy), isUnderTestEZ (copy)
 	local ReactModule1 = require(CorePackages.Packages.React)
 	local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
 	local ConstantsModule = require(RobloxGui.Modules.TopBar.Constants)
@@ -369,7 +349,7 @@ function PlayerListController:_setupReskin()
 	local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 	local ContextMenuControllerModule = require(Parent.ContextMenuController)
 	
-	local function _(p1, p2)
+	local function translate(p1, p2)
 		-- upvalues: RobloxTranslatorModule (copy)
 		local Success, Result = pcall(function()
 			-- upvalues: RobloxTranslatorModule (upval), p1 (copy)
@@ -379,33 +359,21 @@ function PlayerListController:_setupReskin()
 		return if Success and Result and Result ~= "" then Result else p2
 	end
 	
-	local v1 = "InGame.PlayerList.Leaderboard"
+	local Str = "InGame.PlayerList.Leaderboard"
 	local Success, Result = pcall(function()
-		-- upvalues: RobloxTranslatorModule (copy), v1 (copy)
-		return RobloxTranslatorModule:FormatByKey(v1)
+		-- upvalues: RobloxTranslatorModule (copy), Str (copy)
+		return RobloxTranslatorModule:FormatByKey(Str)
 	end)
 	local Result1 = if Success and Result and Result ~= "" then Result else "Leaderboard"
 	local PreferredInput = UserInputService.PreferredInput
-	local IsViewportDisplaySizeMatch = GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
-	local IsSmallTouchScreen = UtilityModule:IsSmallTouchScreen() or ((if IsReskinConsoleMobileRouteFunction({
-		displaySize = GuiService.ViewportDisplaySize,
-		preferredInput = PreferredInput
-	}) then IsReskinConsoleMobileRouteFunction({
-		displaySize = GuiService.ViewportDisplaySize,
-		preferredInput = PreferredInput
-	}) else GuiService.ViewportDisplaySize == Enum.DisplaySize.Large and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad))) or (IsViewportDisplaySizeMatch and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad)) or FStringPlayerListOverrideTypeModule == "mobile"))
-	local IsReskinConsoleMobileRoute = IsReskinConsoleMobileRouteFunction({
-		displaySize = GuiService.ViewportDisplaySize,
-		preferredInput = PreferredInput
-	}) or GuiService.ViewportDisplaySize == Enum.DisplaySize.Large and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad))
-	local Console = if IsReskinConsoleMobileRoute then Device.Console else Device.Unknown
+	local IsSmallTouchScreen = isSmallTouchScreen(PreferredInput)
+	local IsLargeConsoleLayout = isLargeConsoleLayout(PreferredInput)
+	local Console = if IsLargeConsoleLayout then Device.Console else Device.Unknown
 	
 	local function restoreVisibilityOnDismiss()
 		-- upvalues: PlayerContextualMenuStore (upval), PlayerListVisibilityStore (upval)
 		if not PlayerContextualMenuStore.takeSuppressNextDismissRestore() then
 			PlayerListVisibilityStore.setVisible(true)
-			
-			return
 		end
 	end
 	
@@ -421,8 +389,6 @@ function PlayerListController:_setupReskin()
 			if p1.Parent ~= nil then
 				MenuData.anchorPosition = AnchorPosition
 				PlayerContextualMenuStore.setMenuDataIfCurrent(MenuData, p2)
-				
-				return
 			end
 		end)
 	end)
@@ -432,12 +398,12 @@ function PlayerListController:_setupReskin()
 	if FFlagPlatformLeaderboardPersistStoreOnRemount then
 		PlatformLeaderboardsClientModule.reset()
 	end
-	local _ = function()
+	local function setStorePersistVisibility() --[[ Line: 444 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: PlayerListVisibilityStore (upval), FFlagPlayerListPersistVisibilityModule (upval), IsSmallTouchScreen (ref)
 		PlayerListVisibilityStore.setShouldPersistVisibility(FFlagPlayerListPersistVisibilityModule and not IsSmallTouchScreen)
 	end
 	
-	PlayerListVisibilityStore.setShouldPersistVisibility(FFlagPlayerListPersistVisibilityModule and not IsSmallTouchScreen)
+	setStorePersistVisibility()
 	PlayerListVisibilityStore.setVisible(PlayerListInitialVisibleStateModule())
 	self.SetVisibleChangedEvent = Instance.new("BindableEvent")
 	self.VisibilityChangedEvent = Instance.new("BindableEvent")
@@ -451,8 +417,6 @@ function PlayerListController:_setupReskin()
 			
 			if Flag then
 				self.SetVisibleChangedEvent:Fire(Visible)
-				
-				return
 			else
 				Flag = true
 			end
@@ -464,8 +428,6 @@ function PlayerListController:_setupReskin()
 			
 			if Flag1 then
 				self.VisibilityChangedEvent:Fire(EffectiveVisible)
-				
-				return
 			else
 				Flag1 = true
 			end
@@ -474,18 +436,16 @@ function PlayerListController:_setupReskin()
 	
 	local TopBarHeight = ConstantsModule.TopBarHeight
 	
-	local _ = function(): number
+	local function computeMobileTopInset(): number --[[ Line: 480 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Constants1 (upval), ConstantsModule (copy)
-		local MOBILEEDGEGAP: number = Constants1.MOBILE_EDGE_GAP
+		local MobileEdgeGap: number = Constants1.MOBILE_EDGE_GAP
 		
-		return (math.max(MOBILEEDGEGAP, ConstantsModule.ApplyDisplayScale(MOBILEEDGEGAP)))
+		return (math.max(MobileEdgeGap, ConstantsModule.ApplyDisplayScale(MobileEdgeGap)))
 	end
 	
 	local function computeMobilePosition(): UDim2
-		-- upvalues: TopBarHeight (copy), Constants1 (upval), ConstantsModule (copy)
-		local MOBILEEDGEGAP: number = Constants1.MOBILE_EDGE_GAP
-		
-		return UDim2.new(0.5, 0, 0, TopBarHeight + math.max(MOBILEEDGEGAP, ConstantsModule.ApplyDisplayScale(MOBILEEDGEGAP)))
+		-- upvalues: TopBarHeight (copy), Constants1 (upval), ConstantsModule (copy), computeMobileTopInset (copy)
+		return UDim2.new(0.5, 0, 0, TopBarHeight + computeMobileTopInset())
 	end
 	
 	local Binding, Binding2 = ReactModule1.createBinding(computeMobilePosition())
@@ -535,7 +495,7 @@ function PlayerListController:_setupReskin()
 	
 	local function setupPlayerInfoRequests()
 		-- upvalues: Players (upval), PlayerRelationshipStore (upval), MakePlayerInfoRequestsModule (upval), self (copy), PlayerIconInfoStore (upval), PlayerContextualMenuStore (upval), BlockingUtilityModule (upval), FFlagBadgeVisibilitySettingEnabled (upval), RobloxReplicatedStorage (upval)
-		local config = {
+		local Methods = {
 			getState = function()
 				-- upvalues: Players (upval)
 				return { players = Players:GetPlayers() }
@@ -554,13 +514,13 @@ function PlayerListController:_setupReskin()
 			end
 		}
 		
-		local function request(Player)
-			-- upvalues: MakePlayerInfoRequestsModule (upval), config (copy)
-			MakePlayerInfoRequestsModule(Player)(config)
+		local function request(Player) --[[ Line: 562 | Recovered 2 calls inlined by the compiler ]]
+			-- upvalues: MakePlayerInfoRequestsModule (upval), Methods (copy)
+			MakePlayerInfoRequestsModule(Player)(Methods)
 		end
 		
-		for _, player in ipairs(Players:GetPlayers()) do
-			MakePlayerInfoRequestsModule(player)(config)
+		for _, Player in ipairs(Players:GetPlayers()) do
+			request(Player)
 		end
 		self._reskinPlayerAddedConn = Players.PlayerAdded:Connect(request)
 		self._reskinPlayerRemovingConn = Players.PlayerRemoving:Connect(function(Player: Player)
@@ -569,12 +529,12 @@ function PlayerListController:_setupReskin()
 			PlayerRelationshipStore.removePlayer(Player.UserId)
 		end)
 		
-		local function _(Player, p1)
+		local function refreshOpenMenuForPlayer(Player, FriendStatus) --[[ Line: 573 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: PlayerContextualMenuStore (upval)
 			local MenuData = PlayerContextualMenuStore.getMenuData(false)
 			
 			if MenuData ~= nil and MenuData.player == Player then
-				PlayerContextualMenuStore.openContextMenu(Player, MenuData.anchorPosition, p1)
+				PlayerContextualMenuStore.openContextMenu(Player, MenuData.anchorPosition, FriendStatus)
 			end
 		end
 		
@@ -586,25 +546,21 @@ function PlayerListController:_setupReskin()
 				PlayerRelationshipStore.patchPlayerRelationship(Number, { isBlocked = IsBlocked })
 			end
 		end)
-		self._reskinFriendStatusConn = Players.LocalPlayer.FriendStatusChanged:Connect(function(Player: Player, FriendStatus)
-			-- upvalues: PlayerRelationshipStore (upval), PlayerContextualMenuStore (upval)
+		self._reskinFriendStatusConn = Players.LocalPlayer.FriendStatusChanged:Connect(function(Player, FriendStatus)
+			-- upvalues: PlayerRelationshipStore (upval), PlayerContextualMenuStore (upval), refreshOpenMenuForPlayer (copy)
 			PlayerRelationshipStore.patchPlayerRelationship(Player.UserId, { friendStatus = FriendStatus })
-			local MenuData = PlayerContextualMenuStore.getMenuData(false)
-			
-			if MenuData ~= nil and MenuData.player == Player then
-				PlayerContextualMenuStore.openContextMenu(Player, MenuData.anchorPosition, FriendStatus)
-			end
+			refreshOpenMenuForPlayer(Player, FriendStatus)
 		end)
 		
 		if FFlagBadgeVisibilitySettingEnabled then
 			task.spawn(function()
-				-- upvalues: RobloxReplicatedStorage (upval), self (upval), Players (upval), MakePlayerInfoRequestsModule (upval), config (copy)
-				self._reskinProfileSettingsConn = RobloxReplicatedStorage:WaitForChild("SendPlayerProfileSettings", 1e999).OnClientEvent:Connect(function(p1)
-					-- upvalues: Players (upval), MakePlayerInfoRequestsModule (upval), config (upval)
+				-- upvalues: RobloxReplicatedStorage (upval), self (upval), Players (upval), MakePlayerInfoRequestsModule (upval), Methods (copy), request (copy)
+				self._reskinProfileSettingsConn = RobloxReplicatedStorage:WaitForChild("SendPlayerProfileSettings", math.huge).OnClientEvent:Connect(function(p1)
+					-- upvalues: Players (upval), MakePlayerInfoRequestsModule (upval), Methods (upval), request (upval)
 					local Player = Players:GetPlayerByUserId((tonumber(p1)))
 					
 					if Player then
-						MakePlayerInfoRequestsModule(Player)(config)
+						request(Player)
 					end
 				end)
 			end)
@@ -637,14 +593,14 @@ function PlayerListController:_setupReskin()
 	end
 	
 	local function mountReskin()
-		-- upvalues: PlayerListVisibilityStore (upval), FFlagPlayerListPersistVisibilityModule (upval), IsSmallTouchScreen (ref), CoreGui (upval), ReactRobloxModule (copy), FFlagPlayerListContrastingTeamText (upval), Console (ref), Result1 (copy), ConstantsModule (copy), resolveContainerProps (copy), ReactModule (upval), ReskinElement (upval), buildReskinElement (copy), self (copy), Binding2 (copy), computeMobilePosition (copy), setupPlayerInfoRequests (copy)
-		PlayerListVisibilityStore.setShouldPersistVisibility(FFlagPlayerListPersistVisibilityModule and not IsSmallTouchScreen)
+		-- upvalues: PlayerListVisibilityStore (upval), FFlagPlayerListPersistVisibilityModule (upval), IsSmallTouchScreen (ref), CoreGui (upval), ReactRobloxModule (copy), FFlagPlayerListContrastingTeamText (upval), Console (ref), Result1 (copy), ConstantsModule (copy), resolveContainerProps (copy), ReactModule (upval), ReskinElement (upval), buildReskinElement (copy), self (copy), Binding2 (copy), computeMobilePosition (copy), setupPlayerInfoRequests (copy), setStorePersistVisibility (copy), isUnderTestEZ (upval)
+		setStorePersistVisibility()
 		local PlayerListReskin = Instance.new("ScreenGui")
 		PlayerListReskin.Name = "PlayerListReskin"
 		PlayerListReskin.AutoLocalize = false
 		PlayerListReskin.IgnoreGuiInset = true
-		local IsTESTEZRUNNINGTEST = _G.__TESTEZ_RUNNING_TEST__ == true
-		PlayerListReskin.DisplayOrder = if IsTESTEZRUNNINGTEST then -1 else 1
+		local IsUnderTestEZ: boolean = isUnderTestEZ()
+		PlayerListReskin.DisplayOrder = if IsUnderTestEZ then -1 else 1
 		PlayerListReskin.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 		PlayerListReskin.Parent = CoreGui
 		local Root = ReactRobloxModule.createRoot(PlayerListReskin)
@@ -732,23 +688,17 @@ function PlayerListController:_setupReskin()
 	end
 	if FFlagEnableMobilePlayerListOnGamepad then
 		local function onPreferredInputChanged(PreferredInput)
-			-- upvalues: GuiService (upval), UtilityModule (upval), IsReskinConsoleMobileRouteFunction (upval), FFlagLuaSupportMicroGamepadPreferredInput (upval), FStringPlayerListOverrideTypeModule (upval), IsSmallTouchScreen (ref), PlayerContextualMenuStore (upval), Console (ref), Device (copy), restoreVisibilityOnDismiss (copy), self (copy), unmountReskin (copy), setupVisibilityEffect (copy), mountReskin (copy), PlayerListVisibilityStore (upval), FFlagPlayerListPersistVisibilityModule (upval), PlayerListInitialVisibleStateModule (copy)
+			-- upvalues: GuiService (upval), UtilityModule (upval), IsReskinConsoleMobileRouteFunction (upval), FFlagLuaSupportMicroGamepadPreferredInput (upval), FStringPlayerListOverrideTypeModule (upval), IsSmallTouchScreen (ref), PlayerContextualMenuStore (upval), Console (ref), Device (copy), restoreVisibilityOnDismiss (copy), self (copy), unmountReskin (copy), setupVisibilityEffect (copy), mountReskin (copy), PlayerListVisibilityStore (upval), FFlagPlayerListPersistVisibilityModule (upval), PlayerListInitialVisibleStateModule (copy), setStorePersistVisibility (copy), isTouchOrGamepadInput (upval), isLargeConsoleLayout (upval)
 			local IsViewportDisplaySizeMatch = GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
-			local IsSmallTouchScreen1 = UtilityModule:IsSmallTouchScreen() or (IsReskinConsoleMobileRouteFunction({
-				displaySize = GuiService.ViewportDisplaySize,
-				preferredInput = PreferredInput
-			}) or GuiService.ViewportDisplaySize == Enum.DisplaySize.Large and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad)) or (IsViewportDisplaySizeMatch and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad)) or FStringPlayerListOverrideTypeModule == "mobile"))
+			local IsSmallTouchScreen1 = UtilityModule:IsSmallTouchScreen() or (isLargeConsoleLayout(PreferredInput) or (IsViewportDisplaySizeMatch and isTouchOrGamepadInput(PreferredInput) or FStringPlayerListOverrideTypeModule == "mobile"))
 			
 			if IsSmallTouchScreen1 == IsSmallTouchScreen then return end
 			if PlayerContextualMenuStore.getMenuData(false) ~= nil then
 				PlayerContextualMenuStore.closeContextMenu()
 			end
 			IsSmallTouchScreen = IsSmallTouchScreen1
-			local IsReskinConsoleMobileRoute = IsReskinConsoleMobileRouteFunction({
-				displaySize = GuiService.ViewportDisplaySize,
-				preferredInput = PreferredInput
-			}) or GuiService.ViewportDisplaySize == Enum.DisplaySize.Large and (PreferredInput == Enum.PreferredInput.Touch or (PreferredInput == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and PreferredInput == Enum.PreferredInput.MicroGamepad))
-			Console = if IsReskinConsoleMobileRoute then Device.Console else Device.Unknown
+			local IsLargeConsoleLayout = isLargeConsoleLayout(PreferredInput)
+			Console = if IsLargeConsoleLayout then Device.Console else Device.Unknown
 			PlayerContextualMenuStore.setOnDismiss(if IsSmallTouchScreen then restoreVisibilityOnDismiss else nil)
 			
 			if self.mounted then
@@ -756,7 +706,7 @@ function PlayerListController:_setupReskin()
 				setupVisibilityEffect()
 				mountReskin()
 			end
-			PlayerListVisibilityStore.setShouldPersistVisibility(FFlagPlayerListPersistVisibilityModule and not IsSmallTouchScreen)
+			setStorePersistVisibility()
 			local PlayerListInitialVisibleStateModuleResult = PlayerListInitialVisibleStateModule(PreferredInput)
 			PlayerListVisibilityStore.setVisible(PlayerListInitialVisibleStateModuleResult)
 			PlayerListVisibilityStore.setTempHideSnapshot(PlayerListInitialVisibleStateModuleResult)
@@ -805,25 +755,33 @@ function PlayerListController:_setupReskin()
 	return self
 end
 
-function PlayerListController.GetVisibility(p1)
+function Module:GetVisibility()
 	-- upvalues: FFlagPlayerListReskin (copy), PlayerListVisibilityStore (copy)
-	return if FFlagPlayerListReskin then PlayerListVisibilityStore.getEffectiveVisible(false) else p1.store:getState().displayOptions.isVisible
+	if FFlagPlayerListReskin then
+		return PlayerListVisibilityStore.getEffectiveVisible(false)
+	else
+		return self.store:getState().displayOptions.isVisible
+	end
 end
 
-function PlayerListController:GetVisibilityChangedEvent()
+function Module:GetVisibilityChangedEvent()
 	return self.VisibilityChangedEvent
 end
 
-function PlayerListController.GetSetVisible(p1)
+function Module:GetSetVisible()
 	-- upvalues: FFlagPlayerListReskin (copy), PlayerListVisibilityStore (copy)
-	return if FFlagPlayerListReskin then PlayerListVisibilityStore.getVisible(false) else p1.store:getState().displayOptions.setVisible
+	if FFlagPlayerListReskin then
+		return PlayerListVisibilityStore.getVisible(false)
+	else
+		return self.store:getState().displayOptions.setVisible
+	end
 end
 
-function PlayerListController:GetSetVisibleChangedEvent()
+function Module:GetSetVisibleChangedEvent()
 	return self.SetVisibleChangedEvent
 end
 
-function PlayerListController:SetVisibility(p1)
+function Module:SetVisibility(p1)
 	-- upvalues: FFlagPlayerListReskin (copy), PlayerContextualMenuStore (copy), PlayerListVisibilityStore (copy), SetPlayerListVisibilityModule (copy)
 	if not FFlagPlayerListReskin then
 		self.store:dispatch(SetPlayerListVisibilityModule(p1))
@@ -836,15 +794,13 @@ function PlayerListController:SetVisibility(p1)
 	PlayerListVisibilityStore.setVisible(p1)
 end
 
-function PlayerListController:HideTemp(p1, Enabled)
+function Module:HideTemp(p1, Enabled)
 	-- upvalues: FFlagPlayerListReskin (copy), PlayerContextualMenuStore (copy), PlayerListVisibilityStore (copy), SetTempHideKeyModule (copy)
 	if FFlagPlayerListReskin then
 		if Enabled and PlayerContextualMenuStore.getMenuData(false) ~= nil then
 			PlayerContextualMenuStore.closeContextMenu()
 		end
 		PlayerListVisibilityStore.setTempHide(p1, Enabled)
-		
-		return
 	else
 		if Enabled == false then
 			Enabled = nil
@@ -853,7 +809,7 @@ function PlayerListController:HideTemp(p1, Enabled)
 	end
 end
 
-function PlayerListController:SetTopBarEnabled(TopBarEnabled)
+function Module:SetTopBarEnabled(TopBarEnabled)
 	-- upvalues: FFlagPlayerListReskin (copy), LeaderboardStoreInstanceManager (copy)
 	if not FFlagPlayerListReskin then
 		self.topBarEnabled = TopBarEnabled
@@ -879,13 +835,11 @@ function PlayerListController:SetTopBarEnabled(TopBarEnabled)
 	end
 end
 
-function PlayerListController:SetMinimized(p1)
+function Module:SetMinimized(p1)
 	-- upvalues: FFlagPlayerListReskin (copy), SetMinimizedModule (copy)
 	if not FFlagPlayerListReskin then
 		self.store:dispatch(SetMinimizedModule(p1))
-		
-		return
 	end
 end
 
-return PlayerListController
+return Module

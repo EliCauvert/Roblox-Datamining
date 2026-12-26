@@ -1,4 +1,7 @@
-﻿local ContextActionService = game:GetService("ContextActionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.0ms ]]
+
+local ContextActionService = game:GetService("ContextActionService")
 local UserInputService = game:GetService("UserInputService")
 local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
@@ -10,7 +13,7 @@ local FFlagExpChatAutocompleteLazyBuildModule = require(ChatUIPrimitives.Flags.F
 local FFlagExpChatMemoizeAutocompleteCallbackModule = require(ChatUIPrimitives.Flags.FFlagExpChatMemoizeAutocompleteCallback)
 local FFlagExpChatAutocompleteResyncKeyboardOnPickModule = require(ChatUIPrimitives.Flags.FFlagExpChatAutocompleteResyncKeyboardOnPick)
 local FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule = require(ChatUIPrimitives.Flags.FFlagExpChatLegacyAutocompleteReportFocusAfterPick)
-local config = {
+local Config = {
 	activated = false,
 	selectedIndex = 0,
 	keyboardIndex = 0,
@@ -18,16 +21,16 @@ local config = {
 	results = {}
 }
 
-local function _(p1, p2: number, p3: number, Text): number
-	local Text1: string = p1.Text
-	p1.Text = string.sub(Text1, 1, p2 - 1) .. Text .. string.sub(Text1, p3 + 1)
-	local CursorPosition = p2 + #Text
-	p1.CursorPosition = CursorPosition
+local function spliceInto(Current, ReplaceStart: number, ReplaceFinish: number, FormatReplacementResult): number --[[ Line: 51 | Recovered 2 calls inlined by the compiler ]]
+	local Text: string = Current.Text
+	Current.Text = string.sub(Text, 1, ReplaceStart - 1) .. FormatReplacementResult .. string.sub(Text, ReplaceFinish + 1)
+	local NewReplaceStart = ReplaceStart + #FormatReplacementResult
+	Current.CursorPosition = NewReplaceStart
 	
-	return CursorPosition
+	return NewReplaceStart
 end
 
-local _ = function(TextBox): boolean
+local function releaseForWrite(TextBox): boolean --[[ Line: 60 | Recovered 2 calls inlined by the compiler ]]
 	if TextBox == nil or not TextBox:IsFocused() then
 		return false
 	else
@@ -38,17 +41,23 @@ local _ = function(TextBox): boolean
 end
 
 return function(p1, p2, Current)
-	-- upvalues: ReactModule (copy), FFlagExpChatAutocompleteOptimization (copy), FFlagExpChatAutocompleteLazyBuildModule (copy), InternalProvidersModule (copy), config (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (copy), FFlagExpChatMemoizeAutocompleteCallbackModule (copy), UserInputService (copy), ContextActionService (copy), CryoModule (copy)
+	-- upvalues: ReactModule (copy), FFlagExpChatAutocompleteOptimization (copy), FFlagExpChatAutocompleteLazyBuildModule (copy), InternalProvidersModule (copy), Config (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (copy), FFlagExpChatMemoizeAutocompleteCallbackModule (copy), UserInputService (copy), ContextActionService (copy), CryoModule (copy), spliceInto (copy), releaseForWrite (copy)
 	local Commands = if p2 then p2.commands else nil
 	local Current1: boolean = if p2 and p2.emojis then true else false
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Commands (copy), Current1 (copy), FFlagExpChatAutocompleteOptimization (upval), FFlagExpChatAutocompleteLazyBuildModule (upval), InternalProvidersModule (upval)
-		return if Commands or Current1 then if FFlagExpChatAutocompleteOptimization then {
-			emoji = if Current1 and not FFlagExpChatAutocompleteLazyBuildModule then InternalProvidersModule.getEmojiStructure() else nil,
-			command = if Commands then InternalProvidersModule.buildCommandTrie(Commands) else nil
-		} else InternalProvidersModule.buildTrie(Commands, Current1) else nil
+		if not Commands and not Current1 then
+			return nil
+		elseif FFlagExpChatAutocompleteOptimization then
+			return {
+				emoji = if Current1 and not FFlagExpChatAutocompleteLazyBuildModule then InternalProvidersModule.getEmojiStructure() else nil,
+				command = if Commands then InternalProvidersModule.buildCommandTrie(Commands) else nil
+			}
+		else
+			return InternalProvidersModule.buildTrie(Commands, Current1)
+		end
 	end, { Commands or false, Current1 })
-	local UseStateResult, UseStateResult2 = ReactModule.useState(config)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(Config)
 	local UseRefResult = ReactModule.useRef(0)
 	local UseRefResult1 = ReactModule.useRef(false)
 	local UseRefResult2 = ReactModule.useRef(UseStateResult)
@@ -62,7 +71,7 @@ return function(p1, p2, Current)
 	if UseRefResult5 ~= nil then
 		UseRefResult5.current = Current
 	end
-	local function _(TextBox)
+	local function reportRefocus(TextBox) --[[ Line: 118 | Recovered 7 calls inlined by the compiler ]]
 		-- upvalues: UseRefResult5 (copy)
 		local Current: () -> () = if UseRefResult5 == nil then nil else UseRefResult5.current
 		
@@ -71,19 +80,15 @@ return function(p1, p2, Current)
 		end
 	end
 	
-	local _ = function(TextBox, p3, CursorPosition)
-		-- upvalues: FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (copy)
+	local function recaptureAfterWrite(TextBox, p3, CursorPosition) --[[ Line: 126 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (copy), reportRefocus (copy)
 		TextBox:CaptureFocus()
 		
 		if p3 and CursorPosition ~= nil then
 			TextBox.CursorPosition = CursorPosition
 		end
 		if p3 or FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule then
-			local Current: () -> () = if UseRefResult5 == nil then nil else UseRefResult5.current
-			
-			if Current ~= nil and TextBox:IsFocused() then
-				Current()
-			end
+			reportRefocus(TextBox)
 		end
 	end
 	
@@ -109,7 +114,7 @@ return function(p1, p2, Current)
 	end, { p1.current, p2 })
 	
 	local function spliceResultImpl(p3): number?
-		-- upvalues: UseRefResult2 (copy), p1 (copy), InternalProvidersModule (upval), UseStateResult2 (copy), config (upval)
+		-- upvalues: UseRefResult2 (copy), p1 (copy), InternalProvidersModule (upval), UseStateResult2 (copy), Config (upval), spliceInto (upval)
 		local Current = UseRefResult2.current
 		local Result = Current.results[p3]
 		local Current1 = p1.current
@@ -117,14 +122,12 @@ return function(p1, p2, Current)
 		
 		if Result and Current1 and CurrentMatch then
 			local ReplaceStart: number = CurrentMatch.replaceStart
+			local ReplaceFinish: number = CurrentMatch.replaceFinish
 			local FormatReplacementResult = InternalProvidersModule.formatReplacement(Result)
-			local Text: string = Current1.Text
-			Current1.Text = string.sub(Text, 1, ReplaceStart - 1) .. FormatReplacementResult .. string.sub(Text, CurrentMatch.replaceFinish + 1)
-			local NewReplaceStart = ReplaceStart + #FormatReplacementResult
-			Current1.CursorPosition = NewReplaceStart
-			UseStateResult2(config)
+			local SpliceIntoResult: number = spliceInto(Current1, ReplaceStart, ReplaceFinish, FormatReplacementResult)
+			UseStateResult2(Config)
 			
-			return NewReplaceStart
+			return SpliceIntoResult
 		else
 			return nil
 		end
@@ -133,13 +136,13 @@ return function(p1, p2, Current)
 	local UseResult = if FFlagExpChatMemoizeAutocompleteCallbackModule then ReactModule.useCallback(spliceResultImpl, { p1 }) else spliceResultImpl
 	
 	local function commitSelectionImpl(p3)
-		-- upvalues: UseRefResult1 (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), p1 (copy), UseResult (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (copy)
+		-- upvalues: UseRefResult1 (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), p1 (copy), UseResult (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (copy), reportRefocus (copy), recaptureAfterWrite (copy), releaseForWrite (upval)
 		UseRefResult1.current = true
 		
 		if not FFlagExpChatAutocompleteResyncKeyboardOnPickModule then
 			UseResult(p3)
 			task.defer(function()
-				-- upvalues: UseRefResult1 (upval), p1 (upval), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval)
+				-- upvalues: UseRefResult1 (upval), p1 (upval), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval), reportRefocus (upval)
 				UseRefResult1.current = false
 				local Current = p1.current
 				
@@ -147,11 +150,7 @@ return function(p1, p2, Current)
 					Current:CaptureFocus()
 					
 					if FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule then
-						local Current1: () -> () = if UseRefResult5 == nil then nil else UseRefResult5.current
-						
-						if Current1 ~= nil and Current:IsFocused() then
-							Current1()
-						end
+						reportRefocus(Current)
 					end
 				end
 			end)
@@ -159,43 +158,25 @@ return function(p1, p2, Current)
 			return
 		end
 		local Current = p1.current
-		local Flag = nil
-		
-		if Current == nil or not Current:IsFocused() then
-			Flag = false
-		else
-			Current:ReleaseFocus()
-			Flag = true
-		end
+		local ReleaseForWriteResult: boolean = releaseForWrite(Current)
 		local UseResultResult = UseResult(p3)
 		task.defer(function()
-			-- upvalues: UseRefResult1 (upval), p1 (upval), Flag (copy), UseResultResult (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval)
+			-- upvalues: UseRefResult1 (upval), p1 (upval), ReleaseForWriteResult (copy), UseResultResult (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval), reportRefocus (upval), recaptureAfterWrite (upval)
 			UseRefResult1.current = false
 			local Current = p1.current
 			
 			if Current then
-				Current:CaptureFocus()
-				
-				if Flag and UseResultResult ~= nil then
-					Current.CursorPosition = UseResultResult
-				end
-				if Flag or FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule then
-					local Current1: () -> () = if UseRefResult5 == nil then nil else UseRefResult5.current
-					
-					if Current1 ~= nil and Current:IsFocused() then
-						Current1()
-					end
-				end
+				recaptureAfterWrite(Current, ReleaseForWriteResult, UseResultResult)
 			end
 		end)
 	end
 	
 	local UseResult1 = if FFlagExpChatMemoizeAutocompleteCallbackModule then ReactModule.useCallback(commitSelectionImpl, { UseResult, p1 }) else commitSelectionImpl
 	ReactModule.useEffect(function()
-		-- upvalues: p2 (copy), UserInputService (upval), UseRefResult2 (copy), UseStateResult2 (copy), config (upval), p1 (copy), UseRefResult (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (copy)
+		-- upvalues: p2 (copy), UserInputService (upval), UseRefResult2 (copy), UseStateResult2 (copy), Config (upval), p1 (copy), UseRefResult (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (copy), reportRefocus (copy)
 		if not p2 then return end
 		local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input)
-			-- upvalues: UseRefResult2 (upval), UseStateResult2 (upval), config (upval), p1 (upval), UseRefResult (upval), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval)
+			-- upvalues: UseRefResult2 (upval), UseStateResult2 (upval), Config (upval), p1 (upval), UseRefResult (upval), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval), reportRefocus (upval)
 			local Current = UseRefResult2.current
 			
 			if not Current.activated or #Current.results == 0 then return end
@@ -233,20 +214,16 @@ return function(p1, p2, Current)
 				return
 			end
 			if Input.KeyCode == Enum.KeyCode.Escape then
-				UseStateResult2(config)
+				UseStateResult2(Config)
 				local Current1 = p1.current
 				task.defer(function()
-					-- upvalues: Current1 (copy), UseRefResult (upval), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval)
+					-- upvalues: Current1 (copy), UseRefResult (upval), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval), reportRefocus (upval)
 					if Current1 then
 						Current1:CaptureFocus()
 						Current1.CursorPosition = UseRefResult.current
 						
 						if FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule then
-							local Current1: () -> () = if UseRefResult5 == nil then nil else UseRefResult5.current
-							
-							if Current1 ~= nil and Current1:IsFocused() then
-								Current1()
-							end
+							reportRefocus(Current1)
 						end
 					end
 				end)
@@ -278,7 +255,7 @@ return function(p1, p2, Current)
 		keyboardIndex = UseStateResult.keyboardIndex,
 		renderEntry = InternalProvidersModule.renderEntry,
 		onTextChanged = ReactModule.useCallback(function(p3)
-			-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), p1 (copy), UseRefResult (copy), UseRefResult4 (copy), InternalProvidersModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (copy), UseRefResult2 (copy), UseStateResult2 (copy), config (upval), FFlagExpChatAutocompleteOptimization (upval), FFlagExpChatAutocompleteLazyBuildModule (upval), CryoModule (upval)
+			-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), p1 (copy), UseRefResult (copy), UseRefResult4 (copy), InternalProvidersModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (copy), UseRefResult2 (copy), UseStateResult2 (copy), Config (upval), FFlagExpChatAutocompleteOptimization (upval), FFlagExpChatAutocompleteLazyBuildModule (upval), CryoModule (upval), reportRefocus (copy), recaptureAfterWrite (copy), releaseForWrite (upval), spliceInto (upval)
 			if UseRefResult1.current then return end
 			local Current = UseRefResult3.current
 			
@@ -291,43 +268,22 @@ return function(p1, p2, Current)
 				
 				if MatchColonCompletionResult and FFlagExpChatAutocompleteResyncKeyboardOnPickModule then
 					UseRefResult1.current = true
-					local Flag = nil
-					
-					if Current1 == nil or not Current1:IsFocused() then
-						Flag = false
-					else
-						Current1:ReleaseFocus()
-						Flag = true
-					end
+					local ReleaseForWriteResult: boolean = releaseForWrite(Current1)
 					local ReplaceStart: number = MatchColonCompletionResult.replaceStart
 					local Replacement = MatchColonCompletionResult.replacement
-					local Text: string = Current1.Text
-					Current1.Text = string.sub(Text, 1, ReplaceStart - 1) .. Replacement .. string.sub(Text, MatchColonCompletionResult.replaceFinish + 1)
-					local NewReplaceStart = ReplaceStart + #Replacement
-					Current1.CursorPosition = NewReplaceStart
+					local SpliceIntoResult: number = spliceInto(Current1, ReplaceStart, MatchColonCompletionResult.replaceFinish, Replacement)
 					task.defer(function()
-						-- upvalues: UseRefResult1 (upval), p1 (upval), Flag (copy), NewReplaceStart (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval)
+						-- upvalues: UseRefResult1 (upval), p1 (upval), ReleaseForWriteResult (copy), SpliceIntoResult (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval), reportRefocus (upval), recaptureAfterWrite (upval)
 						UseRefResult1.current = false
 						local Current = p1.current
 						
 						if Current then
-							Current:CaptureFocus()
-							
-							if Flag and NewReplaceStart ~= nil then
-								Current.CursorPosition = NewReplaceStart
-							end
-							if Flag or FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule then
-								local Current1: () -> () = if UseRefResult5 == nil then nil else UseRefResult5.current
-								
-								if Current1 ~= nil and Current:IsFocused() then
-									Current1()
-								end
-							end
+							recaptureAfterWrite(Current, ReleaseForWriteResult, SpliceIntoResult)
 						end
 					end)
 					
 					if UseRefResult2.current.activated then
-						UseStateResult2(config)
+						UseStateResult2(Config)
 					end
 					return
 				elseif MatchColonCompletionResult then
@@ -338,7 +294,7 @@ return function(p1, p2, Current)
 					Current1.Text = string.sub(Text, 1, ReplaceStart - 1) .. Replacement .. string.sub(Text, MatchColonCompletionResult.replaceFinish + 1)
 					Current1.CursorPosition = ReplaceStart + #Replacement
 					task.defer(function()
-						-- upvalues: UseRefResult1 (upval), p1 (upval), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval)
+						-- upvalues: UseRefResult1 (upval), p1 (upval), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval), reportRefocus (upval)
 						UseRefResult1.current = false
 						local Current = p1.current
 						
@@ -346,17 +302,13 @@ return function(p1, p2, Current)
 							Current:CaptureFocus()
 							
 							if FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule then
-								local Current1: () -> () = if UseRefResult5 == nil then nil else UseRefResult5.current
-								
-								if Current1 ~= nil and Current:IsFocused() then
-									Current1()
-								end
+								reportRefocus(Current)
 							end
 						end
 					end)
 					
 					if UseRefResult2.current.activated then
-						UseStateResult2(config)
+						UseStateResult2(Config)
 					end
 					return
 				end
@@ -379,10 +331,8 @@ return function(p1, p2, Current)
 					results = SearchStructuresResult,
 					currentMatch = MatchTriggerResult
 				})
-				
-				return
 			elseif UseRefResult2.current.activated then
-				UseStateResult2(config)
+				UseStateResult2(Config)
 			end
 		end, {}),
 		setSelectedIndex = ReactModule.useCallback(function(Value)
@@ -400,7 +350,7 @@ return function(p1, p2, Current)
 		end, {}),
 		commitSelection = UseResult1,
 		interceptSend = ReactModule.useCallback(function(TextBox, p3): boolean
-			-- upvalues: UseRefResult2 (copy), UseRefResult1 (copy), UseResult (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (copy)
+			-- upvalues: UseRefResult2 (copy), UseRefResult1 (copy), UseResult (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (copy), reportRefocus (copy)
 			if not p3 then
 				return false
 			end
@@ -414,18 +364,14 @@ return function(p1, p2, Current)
 				UseRefResult1.current = true
 				UseResult(Current.selectedIndex)
 				task.defer(function()
-					-- upvalues: UseRefResult1 (upval), TextBox (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval)
+					-- upvalues: UseRefResult1 (upval), TextBox (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (upval), reportRefocus (upval)
 					UseRefResult1.current = false
 					
 					if TextBox then
 						TextBox:CaptureFocus()
 						
 						if FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule then
-							local Current: () -> () = if UseRefResult5 == nil then nil else UseRefResult5.current
-							
-							if Current ~= nil and TextBox:IsFocused() then
-								Current()
-							end
+							reportRefocus(TextBox)
 						end
 					end
 				end)
@@ -436,8 +382,8 @@ return function(p1, p2, Current)
 			if FFlagExpChatMemoizeAutocompleteCallbackModule then UseResult else nil
 		}),
 		dismiss = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2 (copy), config (upval)
-			UseStateResult2(config)
+			-- upvalues: UseStateResult2 (copy), Config (upval)
+			UseStateResult2(Config)
 		end, {})
 	}
 end

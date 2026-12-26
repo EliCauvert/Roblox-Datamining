@@ -1,4 +1,7 @@
-﻿local FFlagLuaAppGamepadSelectionRespectsInteractable = require(script.Parent.Parent.SharedFlags).FFlagLuaAppGamepadSelectionRespectsInteractable
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local FFlagLuaAppGamepadSelectionRespectsInteractable = require(script.Parent.Parent.SharedFlags).FFlagLuaAppGamepadSelectionRespectsInteractable
 
 return function(Frame): boolean
 	-- upvalues: FFlagLuaAppGamepadSelectionRespectsInteractable (copy)
@@ -20,7 +23,9 @@ return function(Frame): boolean
 				if not Parent.Interactable then
 					return false
 				end
-			elseif not Parent:IsA("Folder") then break end
+			elseif not Parent:IsA("Folder") then
+				break
+			end
 			Parent = Parent.Parent
 		end
 	until true

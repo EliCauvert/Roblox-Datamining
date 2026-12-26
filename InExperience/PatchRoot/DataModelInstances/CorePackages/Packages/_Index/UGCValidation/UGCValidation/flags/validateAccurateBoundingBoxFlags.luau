@@ -1,4 +1,7 @@
-﻿game:DefineFastString("UGCValidationAccurateBoundingBoxTargetPercentage", "98.0")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+game:DefineFastString("UGCValidationAccurateBoundingBoxTargetPercentage", "98.0")
 game:DefineFastString("UGCValidationAccurateBoundingBoxPercentageWeight", "0.05")
 game:DefineFastInt("UGCValidationAccurateBoundingBoxMaxIterations", 500)
 game:DefineFastString("UGCValidationAccurateBoundingBoxConvergedLength", "0.001")
@@ -6,7 +9,7 @@ game:DefineFastString("UGCValidateAccurateBoundingBoxInflationThreshold", "0.334
 game:DefineFastFlag("UGCValidateAccurateBoundingBoxRasterMethod", false)
 game:DefineFastFlag("UGCValidateAccurateBoundingBoxRasterMethodNeckAttachmentCrop", false)
 game:DefineFastString("UGCValidateAccurateBoundingBoxRasterMethodNeckAttachmentCropMargin", "0.05")
-local ValidateAccurateBoundingBoxFlagsModule = {
+local Module = {
 	targetPercentage = function(): number
 		return (tonumber(game:GetFastString("UGCValidationAccurateBoundingBoxTargetPercentage")))
 	end,
@@ -41,17 +44,17 @@ game:DefineFastString("UGCValidationInflationThresholdArmsZ", "1.0")
 game:DefineFastString("UGCValidationInflationThresholdLegsX", "0.7")
 game:DefineFastString("UGCValidationInflationThresholdLegsY", "0.334")
 game:DefineFastString("UGCValidationInflationThresholdLegsZ", "0.7")
-local config = {
+local Data = {
 	X = tonumber(game:GetFastString("UGCValidationInflationThresholdArmsX")),
 	Y = tonumber(game:GetFastString("UGCValidationInflationThresholdArmsY")),
 	Z = tonumber(game:GetFastString("UGCValidationInflationThresholdArmsZ"))
 }
-local config1 = {
+local Data1 = {
 	X = tonumber(game:GetFastString("UGCValidationInflationThresholdLegsX")),
 	Y = tonumber(game:GetFastString("UGCValidationInflationThresholdLegsY")),
 	Z = tonumber(game:GetFastString("UGCValidationInflationThresholdLegsZ"))
 }
-ValidateAccurateBoundingBoxFlagsModule.AssetTypeToAxisThresholds = {
+Module.AssetTypeToAxisThresholds = {
 	[Enum.AssetType.DynamicHead] = {
 		X = tonumber(game:GetFastString("UGCValidationInflationThresholdDynamicHeadX")),
 		Y = tonumber(game:GetFastString("UGCValidationInflationThresholdDynamicHeadY")),
@@ -62,10 +65,10 @@ ValidateAccurateBoundingBoxFlagsModule.AssetTypeToAxisThresholds = {
 		Y = tonumber(game:GetFastString("UGCValidationInflationThresholdTorsoY")),
 		Z = tonumber(game:GetFastString("UGCValidationInflationThresholdTorsoZ"))
 	},
-	[Enum.AssetType.LeftArm] = config,
-	[Enum.AssetType.RightArm] = config,
-	[Enum.AssetType.LeftLeg] = config1,
-	[Enum.AssetType.RightLeg] = config1
+	[Enum.AssetType.LeftArm] = Data,
+	[Enum.AssetType.RightArm] = Data,
+	[Enum.AssetType.LeftLeg] = Data1,
+	[Enum.AssetType.RightLeg] = Data1
 }
 
-return ValidateAccurateBoundingBoxFlagsModule
+return Module

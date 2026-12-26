@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local _ = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 

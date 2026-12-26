@@ -1,10 +1,14 @@
-﻿local VrCommon = script:FindFirstAncestor("VrCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.1ms ]]
+
+local VrCommon = script:FindFirstAncestor("VrCommon")
+local Parent = VrCommon.Parent
 local CoreGui = game:GetService("CoreGui")
 local ContextActionService = game:GetService("ContextActionService")
 local Players = game:GetService("Players")
 local GuiService = game:GetService("GuiService")
 local VRService = game:GetService("VRService")
-local CreateFunction = require(VrCommon.Parent.AppCommonLib).Create
+local CreateFunction = require(Parent.AppCommonLib).Create
 local VRUtilModule = require(VrCommon.VRUtil)
 require(VrCommon.Panel3D)
 local EnableUserInputCFrameLogging = game:DefineFastFlag("EnableUserInputCFrameLogging", false)
@@ -14,7 +18,7 @@ while not LocalPlayer do
 	Players.Changed:wait()
 	LocalPlayer = Players.LocalPlayer
 end
-local function _(p1): Color3
+local function fromLinearRGB(p1): Color3
 	return Color3.new(p1.r ^ 2.2, p1.g ^ 2.2, p1.b ^ 2.2)
 end
 
@@ -28,27 +32,27 @@ local function addPartsToGame(...)
 			-- upvalues: GuiService (upval), Parts (copy), CoreEffectFolder (copy)
 			while GuiService.Changed:wait() ~= "CoreEffectFolder" and GuiService.CoreEffectFolder == nil do
 			end
-			for _, part in pairs(Parts) do
-				part.Parent = CoreEffectFolder
-				part.CanTouch = false
-				part.CanCollide = false
-				part.CanQuery = false
+			for _, Part in pairs(Parts) do
+				Part.Parent = CoreEffectFolder
+				Part.CanTouch = false
+				Part.CanCollide = false
+				Part.CanQuery = false
 			end
 		end)()
 		
 		return
 	end
-	for _, part in pairs(Parts) do
-		part.Parent = CoreEffectFolder
-		part.CanTouch = false
-		part.CanCollide = false
-		part.CanQuery = false
+	for _, Part in pairs(Parts) do
+		Part.Parent = CoreEffectFolder
+		Part.CanTouch = false
+		Part.CanCollide = false
+		Part.CanQuery = false
 	end
 end
 
 local function removePartsFromGame(...)
-	for _, value in pairs({ ... }) do
-		value.Parent = nil
+	for _, Value in pairs({ ... }) do
+		Value.Parent = nil
 	end
 end
 
@@ -64,11 +68,11 @@ local function getLocalHumanoid()
 	end
 end
 
-local _ = function(Value: number, p1: number): number
-	local ValuePower = Value ^ p1
+local function applyExpCurve(Value: number, BallWaveExp: number): number --[[ Line: 85 | Recovered 2 calls inlined by the compiler ]]
+	local ValuePower = Value ^ BallWaveExp
 	
 	if ValuePower ~= ValuePower then
-		ValuePower = math.abs(Value) ^ p1
+		ValuePower = math.abs(Value) ^ BallWaveExp
 	end
 	return ValuePower
 end
@@ -83,7 +87,7 @@ local Mode = {
 local _Color3 = Color3.fromRGB(0, 162, 255)
 local _Color3_1 = Color3.new(_Color3.r ^ 2.2, _Color3.g ^ 2.2, _Color3.b ^ 2.2)
 local _Color31 = Color3.fromRGB(253, 68, 72)
-local config = {
+local Data = {
 	MODE_ENABLED = true,
 	ARC_THICKNESS = 0.0125,
 	PLOP_GOOD = "rbxasset://textures/ui/VR/VRPointerDiscBlue.png",
@@ -116,16 +120,18 @@ local config = {
 	PLOP_BALL_COLOR_GOOD = BrickColor.new("Bright green"),
 	PLOP_BALL_COLOR_BAD = BrickColor.new("Bright red")
 }
+local ArcColorGood = Data.ARC_COLOR_GOOD
+local ArcColorBad = Data.ARC_COLOR_BAD
 local _Color32 = Color3.fromRGB(0, 255, 162)
-local config1 = {
+local Data1 = {
 	MODE_ENABLED = true,
 	ARC_THICKNESS = 0.01,
 	MAX_DISTANCE = 50,
 	G = 0,
 	SWITCH_AIM_THRESHOLD = 0.2617993877991494,
 	TRANSITION_DURATION = 0.075,
-	ARC_COLOR_GOOD = config.ARC_COLOR_GOOD,
-	ARC_COLOR_BAD = config.ARC_COLOR_BAD,
+	ARC_COLOR_GOOD = ArcColorGood,
+	ARC_COLOR_BAD = ArcColorBad,
 	ARC_COLOR_HIT = Color3.new(_Color32.r ^ 2.2, _Color32.g ^ 2.2, _Color32.b ^ 2.2)
 }
 local _Vector2 = Vector2.new(0, 0)
@@ -135,25 +141,25 @@ Module.__index = Module
 Module.Mode = Mode
 
 function Module:new()
-	-- upvalues: Module (copy), VRService (copy), CreateFunction (copy), CoreGui (copy), config (copy), _Vector2_1 (copy), _Vector2 (copy), RenderCaptureAlwaysOnTopGuiEngineFeature (copy), GuiService (copy)
-	local self = setmetatable({}, Module)
-	self.laserMaxDistance = VRService.LaserDistance
-	self.laserHand = 0
-	self.inputUserCFrame = Enum.UserCFrame.RightHand
-	self.equippedTool = false
-	self.lastLaserModeHit = tick()
-	self.guiMenuIsOpen = false
-	self.externalForcePointer = false
-	self.forceDotActive = true
-	self.navHitPoint = vector.create(0, 0, 0)
-	self.navHitNormal = vector.create(0, 1, 0)
-	self.navHitPart = nil
-	self.navigationIsValid = false
-	self.lastNavigationValidityChangeTime = tick()
-	self.plopBallBounceStart = tick()
-	self.buttonPressStart = 0
-	self.showPlopBallOnPointer = false
-	self.parabola = CreateFunction("ParabolaAdornment")({
+	-- upvalues: Module (copy), VRService (copy), CreateFunction (copy), CoreGui (copy), Data (copy), _Vector2_1 (copy), _Vector2 (copy), RenderCaptureAlwaysOnTopGuiEngineFeature (copy), GuiService (copy)
+	local Meta = setmetatable({}, Module)
+	Meta.laserMaxDistance = VRService.LaserDistance
+	Meta.laserHand = 0
+	Meta.inputUserCFrame = Enum.UserCFrame.RightHand
+	Meta.equippedTool = false
+	Meta.lastLaserModeHit = tick()
+	Meta.guiMenuIsOpen = false
+	Meta.externalForcePointer = false
+	Meta.forceDotActive = true
+	Meta.navHitPoint = Vector3.new(0, 0, 0)
+	Meta.navHitNormal = Vector3.new(0, 1, 0)
+	Meta.navHitPart = nil
+	Meta.navigationIsValid = false
+	Meta.lastNavigationValidityChangeTime = tick()
+	Meta.plopBallBounceStart = tick()
+	Meta.buttonPressStart = 0
+	Meta.showPlopBallOnPointer = false
+	Meta.parabola = CreateFunction("ParabolaAdornment")({
 		Name = "LaserPointerParabola",
 		A = -1,
 		B = 2,
@@ -161,20 +167,20 @@ function Module:new()
 		Color3 = nil,
 		Visible = false,
 		Parent = CoreGui,
-		Thickness = config.ARC_THICKNESS
+		Thickness = Data.ARC_THICKNESS
 	})
-	self.originPart = CreateFunction("Part")({
+	Meta.originPart = CreateFunction("Part")({
 		Name = "LaserPointerOrigin",
 		Anchored = true,
 		CanCollide = false,
-		Size = vector.create(0.20000000298023224, 0.20000000298023224, 0.20000000298023224),
+		Size = Vector3.new(0.20000000298023224, 0.20000000298023224, 0.20000000298023224),
 		Transparency = 1,
 		TopSurface = Enum.SurfaceType.SmoothNoOutlines,
 		BottomSurface = Enum.SurfaceType.SmoothNoOutlines,
 		Material = Enum.Material.SmoothPlastic
 	})
-	self.parabola.Adornee = self.originPart
-	self.parabolaOffhand = CreateFunction("ParabolaAdornment")({
+	Meta.parabola.Adornee = Meta.originPart
+	Meta.parabolaOffhand = CreateFunction("ParabolaAdornment")({
 		Name = "LaserPointerparabolaOffhand",
 		A = 0,
 		B = 0.000001,
@@ -183,53 +189,53 @@ function Module:new()
 		Visible = false,
 		Parent = CoreGui,
 		Color3 = Color3.new(1, 1, 1),
-		Thickness = config.ARC_THICKNESS
+		Thickness = Data.ARC_THICKNESS
 	})
-	self.originPartOffhand = CreateFunction("Part")({
+	Meta.originPartOffhand = CreateFunction("Part")({
 		Name = "LaserPointerOriginOffhand",
 		Anchored = true,
 		CanCollide = false,
-		Size = vector.create(0.20000000298023224, 0.20000000298023224, 0.20000000298023224),
+		Size = Vector3.new(0.20000000298023224, 0.20000000298023224, 0.20000000298023224),
 		Transparency = 1,
 		TopSurface = Enum.SurfaceType.SmoothNoOutlines,
 		BottomSurface = Enum.SurfaceType.SmoothNoOutlines,
 		Material = Enum.Material.SmoothPlastic
 	})
-	self.parabolaOffhand.Adornee = self.originPartOffhand
-	self.plopPart = CreateFunction("Part")({
+	Meta.parabolaOffhand.Adornee = Meta.originPartOffhand
+	Meta.plopPart = CreateFunction("Part")({
 		Name = "LaserPointerTeleportPlop",
 		Anchored = true,
 		CanCollide = false,
-		Size = vector.create(0.20000000298023224, 0.20000000298023224, 0.20000000298023224),
+		Size = Vector3.new(0.20000000298023224, 0.20000000298023224, 0.20000000298023224),
 		Transparency = 1
 	})
-	self.plopBall = CreateFunction("Part")({
+	Meta.plopBall = CreateFunction("Part")({
 		Name = "LaserPointerTeleportPlopBall",
 		Anchored = true,
 		CanCollide = false,
 		TopSurface = Enum.SurfaceType.SmoothNoOutlines,
 		BottomSurface = Enum.SurfaceType.SmoothNoOutlines,
 		Material = Enum.Material.Neon,
-		BrickColor = config.PLOP_BALL_COLOR_GOOD,
+		BrickColor = Data.PLOP_BALL_COLOR_GOOD,
 		Shape = Enum.PartType.Ball,
-		Size = vector.create(1, 1, 1) * config.PLOP_BALL_SIZE
+		Size = Vector3.new(1, 1, 1) * Data.PLOP_BALL_SIZE
 	})
-	self.plopAdorn = CreateFunction("ImageHandleAdornment")({
+	Meta.plopAdorn = CreateFunction("ImageHandleAdornment")({
 		Name = "LaserPointerTeleportPlopAdorn",
-		Parent = self.plopPart,
-		Adornee = self.plopPart,
-		Size = _Vector2_1 * config.PLOP_SIZE,
-		Image = config.PLOP_GOOD
+		Parent = Meta.plopPart,
+		Adornee = Meta.plopPart,
+		Size = _Vector2_1 * Data.PLOP_SIZE,
+		Image = Data.PLOP_GOOD
 	})
-	self.plopAdornPulse = CreateFunction("ImageHandleAdornment")({
+	Meta.plopAdornPulse = CreateFunction("ImageHandleAdornment")({
 		Name = "LaserPointerTeleportPlopAdornPulse",
 		Transparency = 0.5,
-		Parent = self.plopPart,
-		Adornee = self.plopPart,
+		Parent = Meta.plopPart,
+		Adornee = Meta.plopPart,
 		Size = _Vector2,
-		Image = config.PLOP_GOOD
+		Image = Data.PLOP_GOOD
 	})
-	self.cursorPart = CreateFunction("Part")({
+	Meta.cursorPart = CreateFunction("Part")({
 		Name = "Cursor",
 		CanCollide = false,
 		CanQuery = false,
@@ -237,76 +243,76 @@ function Module:new()
 		Anchored = true,
 		Transparency = 1
 	})
-	self.cursorSurfaceGui = CreateFunction("SurfaceGui")({
+	Meta.cursorSurfaceGui = CreateFunction("SurfaceGui")({
 		Name = "CursorSurfaceGui",
 		Active = false,
 		AlwaysOnTop = true,
 		Enabled = false,
 		ZOffset = 10,
-		Adornee = if RenderCaptureAlwaysOnTopGuiEngineFeature then self.cursorPart else nil,
-		Parent = if RenderCaptureAlwaysOnTopGuiEngineFeature then CoreGui else self.cursorPart
+		Adornee = if RenderCaptureAlwaysOnTopGuiEngineFeature then Meta.cursorPart else nil,
+		Parent = if RenderCaptureAlwaysOnTopGuiEngineFeature then CoreGui else Meta.cursorPart
 	})
-	self.cursorImage = CreateFunction("ImageLabel")({
+	Meta.cursorImage = CreateFunction("ImageLabel")({
 		Image = "rbxasset://textures/Cursors/Gamepad/Pointer.png",
 		BackgroundTransparency = 1,
 		ImageColor3 = Color3.new(0, 1, 0),
-		Parent = self.cursorSurfaceGui,
+		Parent = Meta.cursorSurfaceGui,
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(0.5, 0, 0.5, 0),
 		Size = UDim2.new(1, 0, 1, 0)
 	})
-	self.connections = {}
-	table.insert(self.connections, VRService:GetPropertyChangedSignal("LaserPointer"):Connect(function()
-		-- upvalues: self (copy)
-		self:onModeChanged()
+	Meta.connections = {}
+	table.insert(Meta.connections, VRService:GetPropertyChangedSignal("LaserPointer"):Connect(function()
+		-- upvalues: Meta (copy)
+		Meta:onModeChanged()
 	end))
-	self:onModeChanged()
+	Meta:onModeChanged()
 	GuiService.MenuOpened:connect(function()
-		-- upvalues: self (copy)
-		self.guiMenuIsOpen = true
+		-- upvalues: Meta (copy)
+		Meta.guiMenuIsOpen = true
 	end)
 	GuiService.MenuClosed:connect(function()
-		-- upvalues: self (copy)
-		self.guiMenuIsOpen = false
+		-- upvalues: Meta (copy)
+		Meta.guiMenuIsOpen = false
 	end)
-	self.inputUserCFrame = VRService.GuiInputUserCFrame
+	Meta.inputUserCFrame = VRService.GuiInputUserCFrame
 	VRService.Changed:connect(function(p1)
-		-- upvalues: self (copy), VRService (upval)
+		-- upvalues: Meta (copy), VRService (upval)
 		if p1 == "GuiInputUserCFrame" then
-			self.inputUserCFrame = VRService.GuiInputUserCFrame
+			Meta.inputUserCFrame = VRService.GuiInputUserCFrame
 			
 			return
 		end
 		if p1 == "PointerHitCFrame" or p1 == "DidPointerHit" then
-			self:cursorInputsChanged()
+			Meta:cursorInputsChanged()
 			
 			return
 		end
 		if p1 == "VRSessionState" and VRService.VRSessionState == Enum.VRSessionState.Focused then
-			self:updateInputUserCFrame()
+			Meta:updateInputUserCFrame()
 		end
 	end)
 	VRService.LaserPointerTriggered:connect(function(Input)
-		-- upvalues: self (copy)
+		-- upvalues: Meta (copy)
 		if game:GetEngineFeature("ImprovedTriggerFire") and Input.UserInputState ~= Enum.UserInputState.End then return end
-		if (Input.KeyCode == Enum.KeyCode.ButtonR1 or Input.KeyCode == Enum.KeyCode.ButtonR2 or Input.KeyCode == Enum.KeyCode.ButtonR3 or Input.KeyCode == Enum.KeyCode.ButtonA or Input.KeyCode == Enum.KeyCode.ButtonB) and self.laserHand ~= 0 then
-			self.laserHand = 0
-			self:updateInputUserCFrame()
+		if (Input.KeyCode == Enum.KeyCode.ButtonR1 or Input.KeyCode == Enum.KeyCode.ButtonR2 or Input.KeyCode == Enum.KeyCode.ButtonR3 or Input.KeyCode == Enum.KeyCode.ButtonA or Input.KeyCode == Enum.KeyCode.ButtonB) and Meta.laserHand ~= 0 then
+			Meta.laserHand = 0
+			Meta:updateInputUserCFrame()
 			
 			return
 		end
-		if (Input.KeyCode == Enum.KeyCode.ButtonL1 or Input.KeyCode == Enum.KeyCode.ButtonL2 or Input.KeyCode == Enum.KeyCode.ButtonL3 or Input.KeyCode == Enum.KeyCode.ButtonX or Input.KeyCode == Enum.KeyCode.ButtonY) and self.laserHand ~= 1 then
-			self.laserHand = 1
-			self:updateInputUserCFrame()
+		if (Input.KeyCode == Enum.KeyCode.ButtonL1 or Input.KeyCode == Enum.KeyCode.ButtonL2 or Input.KeyCode == Enum.KeyCode.ButtonL3 or Input.KeyCode == Enum.KeyCode.ButtonX or Input.KeyCode == Enum.KeyCode.ButtonY) and Meta.laserHand ~= 1 then
+			Meta.laserHand = 1
+			Meta:updateInputUserCFrame()
 		end
 	end)
 	VRService.UserCFrameEnabled:Connect(function(_, _)
-		-- upvalues: self (copy)
-		self:updateInputUserCFrame()
+		-- upvalues: Meta (copy)
+		Meta:updateInputUserCFrame()
 	end)
-	self:updateInputUserCFrame()
+	Meta:updateInputUserCFrame()
 	
-	return self
+	return Meta
 end
 
 function Module.hasAnyHandController()
@@ -316,8 +322,8 @@ end
 
 function Module.getModeName(p1)
 	-- upvalues: Mode (copy)
-	for i, value in pairs(Mode) do
-		if p1 == value then
+	for i, Value in pairs(Mode) do
+		if p1 == Value then
 			return i
 		end
 	end
@@ -397,8 +403,8 @@ end
 
 function Module:setEnableAmbidexterousPointer(_) end
 
-function Module:calculateLaunchVelocity(p2: number, p3: number, p4: number)
-	return -(math.sqrt(p2 / 0.7071067811865476) * p3) / math.sqrt(2 * p4 * 0.7071067811865476 + 2 * p3 * 0.7071067811865475)
+function Module:calculateLaunchVelocity(A: number, Scale: number, Scale1: number)
+	return -(math.sqrt(A / math.sqrt(2) / 2) * Scale) / math.sqrt(2 * Scale1 * math.sqrt(2) / 2 + 2 * Scale * 0.7071067811865475)
 end
 
 function Module:isHeadMounted(): boolean
@@ -432,16 +438,16 @@ function Module:horzDistanceFromCharacter(p2)
 	if Character then
 		local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
 		
-		return if HumanoidRootPart then ((HumanoidRootPart:GetRenderCFrame().p - p2) * vector.create(1, 0, 1)).magnitude else 1e999
+		return if HumanoidRootPart then ((HumanoidRootPart:GetRenderCFrame().p - p2) * Vector3.new(1, 0, 1)).magnitude else math.huge
 	else
-		return 1e999
+		return math.huge
 	end
 end
 
 function Module:onNavigateAction(_, UserInputState, _)
 	-- upvalues: VRService (copy)
 	if UserInputState == Enum.UserInputState.Begin then
-		VRService:RequestNavigation(CFrame.new(self.navHitPoint, self.navHitPoint + self.navHitNormal) * CFrame.Angles(1.5707963267948966, 0, 0), self.inputUserCFrame)
+		VRService:RequestNavigation(CFrame.new(self.navHitPoint, self.navHitPoint + self.navHitNormal) * CFrame.Angles(math.pi / 2, 0, 0), self.inputUserCFrame)
 	end
 end
 
@@ -452,32 +458,30 @@ function Module.setNavigationActionEnabled(p2, p3)
 			-- upvalues: p2 (copy)
 			p2:onNavigateAction(...)
 		end, false, Enum.KeyCode.ButtonA)
-		
-		return
 	else
 		ContextActionService:UnbindCoreAction("LaserPointerNavigate")
 	end
 end
 
-function Module:setArcLaunchParams(Angle: number, p2, p3: number, p4: number)
-	local ScaledCosine = math.cos(Angle) * p2
-	local ScaledSine = math.sin(Angle) * p2
+function Module:setArcLaunchParams(Angle: number, Scale, Scale1: number, Scale2: number)
+	local ScaledCosine = math.cos(Angle) * Scale
+	local ScaledSine = math.sin(Angle) * Scale
 	
 	if ScaledCosine == 0 then
 		ScaledCosine = 0.000001
 	end
-	self.parabola.A = -(0.5 * p3) * (1 / ScaledCosine ^ 2)
+	self.parabola.A = -(0.5 * Scale1) * (1 / ScaledCosine ^ 2)
 	self.parabola.B = ScaledSine / ScaledCosine
 	self.parabola.C = 0
-	self.parabola.Range = p4 * 1.5
+	self.parabola.Range = Scale2 * 1.5
 end
 
-function Module:renderAsParabola(X, p2)
-	self.originPart.CFrame = CFrame.new(X, X + p2 * vector.create(1, 0, 1)) * CFrame.Angles(0, 1.5707963267948966, 0)
+function Module:renderAsParabola(X, Scale)
+	self.originPart.CFrame = CFrame.new(X, X + Scale * Vector3.new(1, 0, 1)) * CFrame.Angles(0, math.pi / 2, 0)
 end
 
 function Module:renderAsLaser(X, Y)
-	self.originPart.CFrame = CFrame.new(X, Y) * CFrame.Angles(0, 1.5707963267948966, 0)
+	self.originPart.CFrame = CFrame.new(X, Y) * CFrame.Angles(0, math.pi / 2, 0)
 	self.parabola.A = 0
 	self.parabola.B = 0.000001
 	self.parabola.C = 0
@@ -485,7 +489,7 @@ function Module:renderAsLaser(X, Y)
 end
 
 function Module:renderOffhandLaser(X, Y)
-	self.originPartOffhand.CFrame = CFrame.new(X, Y) * CFrame.Angles(0, 1.5707963267948966, 0)
+	self.originPartOffhand.CFrame = CFrame.new(X, Y) * CFrame.Angles(0, math.pi / 2, 0)
 	self.parabolaOffhand.Range = (Y - X).magnitude
 end
 
@@ -493,7 +497,7 @@ function Module:canNavigateTo(NavHitPart, _, NavHitNormal): boolean
 	-- upvalues: LocalPlayer (ref)
 	local Character = LocalPlayer.Character
 	
-	return if Character and (Character:FindFirstChild("HumanoidRootPart") and NavHitPart) then NavHitNormal.Y >= -0.000001 else false
+	return if Character and (Character:FindFirstChild("HumanoidRootPart") and NavHitPart) then not (NavHitNormal.Y < -0.000001) else false
 end
 
 function Module:checkHeadMountedMode(Object)
@@ -507,80 +511,64 @@ function Module:checkHeadMountedMode(Object)
 	
 	if Object and Object:IsDescendantOf(CoreGuiFolder) then
 		self:setMode(Mode.Pointer)
-		
-		return
 	else
 		self:setMode(Mode.Navigation)
 	end
 end
 
 function Module:setNavigationValidState(NavigationIsValid)
-	-- upvalues: config (copy)
+	-- upvalues: Data (copy)
 	if NavigationIsValid == self.navigationIsValid then return end
 	self.navigationIsValid = NavigationIsValid
 	self.lastNavigationValidityChangeTime = tick()
 	
 	if NavigationIsValid then
 		self.plopBallBounceStart = tick()
-		self.parabola.Color3 = config.ARC_COLOR_GOOD
+		self.parabola.Color3 = Data.ARC_COLOR_GOOD
 		self.plopAdorn.Visible = true
-		self.plopAdorn.Image = config.PLOP_GOOD
+		self.plopAdorn.Image = Data.PLOP_GOOD
 		self.plopAdornPulse.Visible = true
-		self.plopAdornPulse.Image = config.PLOP_GOOD
-		self.plopBall.BrickColor = config.PLOP_BALL_COLOR_GOOD
-		
-		return
+		self.plopAdornPulse.Image = Data.PLOP_GOOD
+		self.plopBall.BrickColor = Data.PLOP_BALL_COLOR_GOOD
 	else
-		self.parabola.Color3 = config.ARC_COLOR_BAD
+		self.parabola.Color3 = Data.ARC_COLOR_BAD
 		self.plopAdorn.Visible = false
-		self.plopAdorn.Image = config.PLOP_BAD
+		self.plopAdorn.Image = Data.PLOP_BAD
 		self.plopAdornPulse.Visible = false
-		self.plopAdornPulse.Image = config.PLOP_BAD
-		self.plopBall.BrickColor = config.PLOP_BALL_COLOR_BAD
+		self.plopAdornPulse.Image = Data.PLOP_BAD
+		self.plopBall.BrickColor = Data.PLOP_BALL_COLOR_BAD
 	end
 end
 
 function Module:updateNavPlop(X, NavHitNormal)
-	-- upvalues: config (copy), _Vector2_1 (copy), _Vector2 (copy)
+	-- upvalues: Data (copy), _Vector2_1 (copy), _Vector2 (copy), applyExpCurve (copy)
 	local Elapsed = tick() - self.plopBallBounceStart
 	local _CFrame = CFrame.new(X, X + NavHitNormal)
-	local NewBALLWAVESTART = 0
+	local NewBallWaveStart = 0
 	
 	if self.navigationIsValid then
-		local Sine = math.sin(Elapsed * 2 * 3.141592653589793 / config.BALL_WAVE_PERIOD)
-		local BALLWAVEEXP: number = config.BALL_WAVE_EXP
-		local SinePower = Sine ^ BALLWAVEEXP
-		
-		if SinePower ~= SinePower then
-			SinePower = math.abs(Sine) ^ BALLWAVEEXP
-		end
-		NewBALLWAVESTART = config.BALL_WAVE_START + SinePower * config.BALL_WAVE_AMPLITUDE
+		local Sine = math.sin(Elapsed * 2 * math.pi / Data.BALL_WAVE_PERIOD)
+		local BallWaveExp: number = Data.BALL_WAVE_EXP
+		NewBallWaveStart = Data.BALL_WAVE_START + applyExpCurve(Sine, BallWaveExp) * Data.BALL_WAVE_AMPLITUDE
 	end
 	self.plopPart.CFrame = _CFrame
-	self.plopBall.CFrame = _CFrame * CFrame.new(0, 0, -NewBALLWAVESTART)
-	local ElapsedRemainder = Elapsed % config.PULSE_PERIOD
+	self.plopBall.CFrame = _CFrame * CFrame.new(0, 0, -NewBallWaveStart)
+	local ElapsedRemainder = Elapsed % Data.PULSE_PERIOD
 	
 	if ElapsedRemainder > 0 then
-		local Value = ElapsedRemainder / config.PULSE_DURATION
+		local ElapsedRemainderRatio = ElapsedRemainder / Data.PULSE_DURATION
 		
-		if Value < 1 then
+		if ElapsedRemainderRatio < 1 then
 			self.plopAdornPulse.Visible = true
 			local PlopAdornPulse = self.plopAdornPulse
-			local PULSESIZE0 = config.PULSE_SIZE_0
-			local PULSEEXP: number = config.PULSE_EXP
-			local ValuePower = Value ^ PULSEEXP
-			
-			if ValuePower ~= ValuePower then
-				ValuePower = math.abs(Value) ^ PULSEEXP
-			end
-			PlopAdornPulse.Size = _Vector2_1 * (PULSESIZE0 + ValuePower * (config.PULSE_SIZE_1 - config.PULSE_SIZE_0))
-			self.plopAdornPulse.Transparency = 0.5 + Value * 0.5
-			
-			return
+			local PulseSize0 = Data.PULSE_SIZE_0
+			local PulseExp: number = Data.PULSE_EXP
+			PlopAdornPulse.Size = _Vector2_1 * (PulseSize0 + applyExpCurve(ElapsedRemainderRatio, PulseExp) * (Data.PULSE_SIZE_1 - Data.PULSE_SIZE_0))
+			self.plopAdornPulse.Transparency = 0.5 + ElapsedRemainderRatio * 0.5
 		else
 			self.plopAdornPulse.Visible = false
 			self.plopAdornPulse.Size = _Vector2
-			self.pulseStartTime = tick() + config.PULSE_PERIOD
+			self.pulseStartTime = tick() + Data.PULSE_PERIOD
 		end
 	end
 end
@@ -599,8 +587,6 @@ function Module:showHitBallOnLaserPointer(p2)
 		if not self.showPlopBallOnPointer then
 			self.showPlopBallOnPointer = true
 			addPartsToGame(self.plopBall)
-			
-			return
 		end
 	elseif self.showPlopBallOnPointer then
 		removePartsFromGame(self.plopBall)
@@ -632,7 +618,11 @@ function Module:updateCursor_DEPRECATED()
 	-- upvalues: VRService (copy), VRUtilModule (copy)
 	if VRService.DidPointerHit then
 		local PointerHitCFrame = VRService.PointerHitCFrame
-		local UserCFrameWorldSpace = if self:isHeadMounted() then VRUtilModule.GetUserCFrameWorldSpace(Enum.UserCFrame.Head) else VRUtilModule.GetUserCFrameWorldSpace(self.inputUserCFrame)
+		local UserCFrameWorldSpace = VRUtilModule.GetUserCFrameWorldSpace(self.inputUserCFrame)
+		
+		if self:isHeadMounted() then
+			UserCFrameWorldSpace = VRUtilModule.GetUserCFrameWorldSpace(Enum.UserCFrame.Head)
+		end
 		local P = UserCFrameWorldSpace.p
 		local LookVector = UserCFrameWorldSpace.lookVector
 		local Position = PointerHitCFrame.Position
@@ -640,7 +630,8 @@ function Module:updateCursor_DEPRECATED()
 		local DotProduct: number = LookVector1:Dot(LookVector)
 		
 		if math.abs(DotProduct) > 0.001 then
-			PointerHitCFrame = PointerHitCFrame.Rotation + (P + (Position - P):Dot(LookVector1) / DotProduct * LookVector)
+			local NewP = P + (Position - P):Dot(LookVector1) / DotProduct * LookVector
+			PointerHitCFrame = PointerHitCFrame.Rotation + NewP
 		end
 		local XScale = 1
 		local X = (workspace.CurrentCamera.CFrame.Position - PointerHitCFrame.Position).magnitude * 0.01
@@ -665,22 +656,22 @@ function Module:disableComponent()
 	end
 	self:setNavigationActionEnabled(false)
 	
-	for _, connection in pairs(self.connections) do
-		connection:Disconnect()
+	for _, Connection in pairs(self.connections) do
+		Connection:Disconnect()
 	end
 	self.connections = {}
 end
 
 function Module:update(_)
-	-- upvalues: VRService (copy), config1 (copy), LocalPlayer (ref), VRUtilModule (copy)
+	-- upvalues: VRService (copy), Data1 (copy), LocalPlayer (ref), VRUtilModule (copy)
 	if VRService.LaserPointer == Enum.VRLaserPointerMode.Disabled then return end
-	self.parabola.Thickness = config1.ARC_THICKNESS * workspace.CurrentCamera.HeadScale
-	self.parabolaOffhand.Thickness = config1.ARC_THICKNESS * workspace.CurrentCamera.HeadScale
+	self.parabola.Thickness = Data1.ARC_THICKNESS * workspace.CurrentCamera.HeadScale
+	self.parabolaOffhand.Thickness = Data1.ARC_THICKNESS * workspace.CurrentCamera.HeadScale
 	
 	if LocalPlayer and LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Tool") then
-		self.parabola.Color3 = config1.ARC_COLOR_BAD
+		self.parabola.Color3 = Data1.ARC_COLOR_BAD
 	else
-		self.parabola.Color3 = VRService.DidPointerHit and config1.ARC_COLOR_HIT or config1.ARC_COLOR_GOOD
+		self.parabola.Color3 = VRService.DidPointerHit and Data1.ARC_COLOR_HIT or Data1.ARC_COLOR_GOOD
 	end
 	local UserCFrameWorldSpace = VRUtilModule.GetUserCFrameWorldSpace(self.inputUserCFrame)
 	local P = UserCFrameWorldSpace.p

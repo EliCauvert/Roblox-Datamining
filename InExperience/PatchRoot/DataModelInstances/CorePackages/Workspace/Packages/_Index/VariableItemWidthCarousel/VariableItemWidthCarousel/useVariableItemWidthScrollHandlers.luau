@@ -1,4 +1,7 @@
-﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local TweenService = game:GetService("TweenService")
 local ReactModule = require(script:FindFirstAncestor("VariableItemWidthCarousel").Parent.React)
 
@@ -16,12 +19,12 @@ function useVariableItemWidthScrollHandlers(p1, p2, Callback, p3, p4)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(Vector2.zero)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), Callback (copy)
-		local config = { [0] = 0 }
+		local Map = { [0] = 0 }
 		
 		for i, _ in ipairs(p1) do
-			config[i] = Callback(i)
+			Map[i] = Callback(i)
 		end
-		return config
+		return Map
 	end, { p1, Callback })
 	ReactModule.useEffect(function()
 		-- upvalues: p3 (copy), UseStateResult2_2 (copy)
@@ -51,8 +54,6 @@ function useVariableItemWidthScrollHandlers(p1, p2, Callback, p3, p4)
 		
 		if UserGameSettings.ReducedMotion then
 			Target.CanvasPosition = CanvasPosition
-			
-			return
 		else
 			UseRefResult.current = TweenService:Create(Target, TweenInfo.new(p4 or 0.75, Enum.EasingStyle.Cubic, Enum.EasingDirection.InOut), { CanvasPosition = CanvasPosition }):Play()
 		end
@@ -64,8 +65,6 @@ function useVariableItemWidthScrollHandlers(p1, p2, Callback, p3, p4)
 		if Current then
 			UseStateResult2(UseRefResult1.current > 0)
 			UseStateResult2_1(UseRefResult1.current < Current.AbsoluteCanvasSize.X - UseStateResult3.X)
-			
-			return
 		else
 			UseStateResult2(false)
 			UseStateResult2_1(false)
@@ -85,7 +84,7 @@ function useVariableItemWidthScrollHandlers(p1, p2, Callback, p3, p4)
 		end
 		return 1
 	end, { p1, UseMemoResult, p2, UseStateResult3 })
-	local UseResult3 = ReactModule.useCallback(function(Frame, p5)
+	local UseResult3 = ReactModule.useCallback(function(Frame, Scale)
 		-- upvalues: UseStateResult3 (copy), UseRefResult2 (copy), p1 (copy), UseMemoResult (copy), p2 (copy), UseResult2 (copy)
 		local X = UseStateResult3.X
 		local Value = 0
@@ -100,13 +99,13 @@ function useVariableItemWidthScrollHandlers(p1, p2, Callback, p3, p4)
 			if X <= Total then break end
 			Count += 1
 		end
-		local ClampedValue = math.clamp(math.max(1, Count) * p5, -#p1, #p1)
+		local ClampedScale = math.clamp(math.max(1, Count) * Scale, -#p1, #p1)
 		
-		for i1 = 0, math.clamp(Current + ClampedValue, 0, #p1) do
+		for i1 = 0, math.clamp(Current + ClampedScale, 0, #p1) do
 			local UseMemoResultEntry: number = UseMemoResult[i1]
 			Value += UseMemoResultEntry + (UseMemoResultEntry > 0 and p2 or 0)
 		end
-		return Vector2.new(math.round((math.clamp(Value, 0, Frame.AbsoluteCanvasSize.X - Frame.AbsoluteSize.X))), 0), (math.clamp(Current + ClampedValue, 0, UseResult2(Frame)))
+		return Vector2.new(math.round((math.clamp(Value, 0, Frame.AbsoluteCanvasSize.X - Frame.AbsoluteSize.X))), 0), (math.clamp(Current + ClampedScale, 0, UseResult2(Frame)))
 	end, {
 		p1, UseMemoResult, p2, clampTargetCanvasPosition, UseResult2, UseStateResult3
 	})

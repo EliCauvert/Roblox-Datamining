@@ -1,4 +1,8 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
+local AbstractBlockParserModule = require(CommonMark.parser.block.AbstractBlockParser)
 local BlockContinueModule = require(CommonMark.parser.block.BlockContinue)
 local DefinitionMapModule = require(CommonMark.node.DefinitionMap)
 local _ = require(CommonMark.parser.InlineParser)
@@ -9,64 +13,64 @@ local _ = require(CommonMark.parser.block.ParserState)
 local _ = require(CommonMark.parser.SourceLine)
 local _ = require(CommonMark.parser.SourceLines)
 local _ = require(CommonMark.node.SourceSpan)
-local self = setmetatable({}, {
-	__index = require(CommonMark.parser.block.AbstractBlockParser)
-})
-self.__index = self
+local Meta = setmetatable({}, { __index = AbstractBlockParserModule })
+Meta.__index = Meta
 
-function self.new(p1)
-	-- upvalues: NodesModule (copy), LinkReferenceDefinitionParserModule (copy), self (copy)
+function Meta.new(p1)
+	-- upvalues: NodesModule (copy), LinkReferenceDefinitionParserModule (copy), Meta (copy)
 	return (setmetatable({
 		_block = NodesModule.Paragraph(),
 		_linkReferenceDefinitionParser = LinkReferenceDefinitionParserModule.new(p1)
-	}, self))
+	}, Meta))
 end
 
-function self:canHaveLazyContinuationLines(): boolean
+function Meta:canHaveLazyContinuationLines(): boolean
 	return true
 end
 
-function self:getBlock()
+function Meta:getBlock()
 	return self._block
 end
 
-function self:tryContinue(p1)
+function Meta:tryContinue(p1)
 	-- upvalues: BlockContinueModule (copy)
-	return if p1:isBlank() then BlockContinueModule.none() else BlockContinueModule.atIndex(p1:getIndex())
+	if p1:isBlank() then
+		return BlockContinueModule.none()
+	else
+		return BlockContinueModule.atIndex(p1:getIndex())
+	end
 end
 
-function self:addLine(p1)
+function Meta:addLine(p1)
 	self._linkReferenceDefinitionParser:parse(p1)
 end
 
-function self:addSourceSpan(p1)
+function Meta:addSourceSpan(p1)
 	self._linkReferenceDefinitionParser:addSourceSpan(p1)
 end
 
-function self.getDefinitions(p1)
+function Meta.getDefinitions(p1)
 	-- upvalues: DefinitionMapModule (copy)
 	local LinkReferenceDefinition = DefinitionMapModule.new("LinkReferenceDefinition")
 	
-	for _, definition in ipairs(p1._linkReferenceDefinitionParser:getDefinitions()) do
-		LinkReferenceDefinition:putIfAbsent(definition.label, definition)
+	for _, Definition in ipairs(p1._linkReferenceDefinitionParser:getDefinitions()) do
+		LinkReferenceDefinition:putIfAbsent(Definition.label, Definition)
 	end
 	return table.freeze({ LinkReferenceDefinition })
 end
 
-function self:closeBlock()
-	for _, definition in ipairs(self._linkReferenceDefinitionParser:getDefinitions()) do
-		self._block:insertBefore(definition)
+function Meta:closeBlock()
+	for _, Definition in ipairs(self._linkReferenceDefinitionParser:getDefinitions()) do
+		self._block:insertBefore(Definition)
 	end
 	if self._linkReferenceDefinitionParser:getParagraphLines():isEmpty() then
 		self._block:unlink()
-		
-		return
 	else
 		self._block:setSourceSpans(self._linkReferenceDefinitionParser:getParagraphSourceSpans())
 	end
 end
 
-function self:parseInlines(p2)
+function Meta:parseInlines(p2)
 	local ParagraphLines = self._linkReferenceDefinitionParser:getParagraphLines()
 	
 	if not ParagraphLines:isEmpty() then
@@ -74,12 +78,12 @@ function self:parseInlines(p2)
 	end
 end
 
-function self:getParagraphLines()
+function Meta:getParagraphLines()
 	return self._linkReferenceDefinitionParser:getParagraphLines()
 end
 
-function self:removeLines(p2)
+function Meta:removeLines(p2)
 	return self._linkReferenceDefinitionParser:removeLines(p2)
 end
 
-return self
+return Meta

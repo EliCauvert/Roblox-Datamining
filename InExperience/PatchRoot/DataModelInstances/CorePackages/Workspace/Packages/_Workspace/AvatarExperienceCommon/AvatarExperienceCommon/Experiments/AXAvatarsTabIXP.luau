@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
 local AppUserLayers = require(Parent.ExperimentLayers).AppUserLayers
 local IXPUtilsModule = require(Parent.IXPUtils)
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)

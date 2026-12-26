@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -15,12 +18,12 @@ local PublishLatestPreviewCardModule = require(BuildExperience.Components.GameCo
 local PublishPreviewCardModule = require(BuildExperience.Components.GameConfigurations.PublishPreviewCard.PublishPreviewCard)
 local PublishStatusModule = require(BuildExperience.Chat.PublishStatus)
 local View = FoundationModule.View
-local config = {
+local Config = {
 	publish = "LuaApp_Build_Publish_Scroll",
 	settings = "LuaApp_Build_Settings_Scroll"
 }
 
-local function _(p1)
+local function getPublishPreview(p1)
 	-- upvalues: PublishLatestPreviewCardModule (copy), PublishPreviewCardModule (copy)
 	return if p1 then PublishLatestPreviewCardModule else PublishPreviewCardModule
 end
@@ -44,7 +47,7 @@ local function PublishPreview(p1)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), PublishPreview (copy), PublishConfigurationContentContainerModule (copy), FFlagBuildExperienceConfigurationRowTelemetryModule (copy), FFlagBuildCheckGamePermissionsModule (copy), GameConfigurationContentModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), View (copy), OverflowMenuPageShellModule (copy), config (copy), PublishFooterModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), PublishPreview (copy), PublishConfigurationContentContainerModule (copy), FFlagBuildExperienceConfigurationRowTelemetryModule (copy), FFlagBuildCheckGamePermissionsModule (copy), GameConfigurationContentModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), View (copy), OverflowMenuPageShellModule (copy), Config (copy), PublishFooterModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		loading = LocalizationStringsModule.BUILD_MENU_LOADING,
 		publish = LocalizationStringsModule.BUILD_MENU_PUBLISH,
@@ -85,7 +88,7 @@ return function(p1)
 			LeadingContent = Element,
 			GameConfigurationContent = Element1
 		}) else Element1,
-		scrollPerformanceIntervalName = config[p1.page],
+		scrollPerformanceIntervalName = Config[p1.page],
 		footer = if p1.page == "publish" then ReactModule.createElement(PublishFooterModule, {
 			target = {
 				universeId = p1.target.universeId,

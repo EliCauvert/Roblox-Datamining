@@ -1,8 +1,12 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
+local MemoFunction = ReactModule.memo
 local UseCallbackFunction = ReactModule.useCallback
 local UseEffectFunction = ReactModule.useEffect
 local UseRefFunction = ReactModule.useRef
@@ -11,7 +15,7 @@ local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
 local ConversationExitTypeModule = require(AppChat.Analytics.Enums.ConversationExitType)
 local PendingStateIndicatorModule = require(script.Parent.PendingStateIndicator)
 local PendingStateModalContainerModule = require(script.Parent.PendingStateModalContainer)
-local config = {
+local Data = {
 	topBarHeight = 0,
 	networkErrorText = "PLACEHOLDER There was a network error, please try again later",
 	shouldShowPhoneVerificationUpsell = false,
@@ -21,9 +25,9 @@ local config = {
 	navigateBack = function() end
 }
 
-return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseStateFunction (copy), UseCallbackFunction (copy), UseRefFunction (copy), ConversationExitTypeModule (copy), UseEffectFunction (copy), ReactModule (copy), PendingStateIndicatorModule (copy), PendingStateModalContainerModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+return MemoFunction(function(p1)
+	-- upvalues: CryoModule (copy), Data (copy), UseStyleFunction (copy), UseStateFunction (copy), UseCallbackFunction (copy), UseRefFunction (copy), ConversationExitTypeModule (copy), UseEffectFunction (copy), ReactModule (copy), PendingStateIndicatorModule (copy), PendingStateModalContainerModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	local UseStyleResult = UseStyleFunction()
 	local Style = JoinResult.style or UseStyleResult
 	local UseStateResult, UseStateResult2 = UseStateFunction(0)

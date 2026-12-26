@@ -1,23 +1,32 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+local Rodux = require(PurchasePrompt.Parent.PurchasePromptDeps).Rodux
+local SetPromptStateModule = require(PurchasePrompt.Actions.SetPromptState)
+local CompleteRequestModule = require(PurchasePrompt.Actions.CompleteRequest)
+local ErrorOccurredModule = require(PurchasePrompt.Actions.ErrorOccurred)
+local StartPurchaseModule = require(PurchasePrompt.Actions.StartPurchase)
+local PromptNativeUpsellSuggestionsModule = require(PurchasePrompt.Actions.PromptNativeUpsellSuggestions)
 local PromptStateModule = require(PurchasePrompt.Enums.PromptState)
 
-return (require(PurchasePrompt.Parent.PurchasePromptDeps).Rodux.createReducer(PromptStateModule.None, {
-	[require(PurchasePrompt.Actions.SetPromptState).name] = function(_, p1)
+return (Rodux.createReducer(PromptStateModule.None, {
+	[SetPromptStateModule.name] = function(_, p1)
 		return p1.promptState
 	end,
-	[require(PurchasePrompt.Actions.CompleteRequest).name] = function(_, _)
+	[CompleteRequestModule.name] = function(_, _)
 		-- upvalues: PromptStateModule (copy)
 		return PromptStateModule.None
 	end,
-	[require(PurchasePrompt.Actions.ErrorOccurred).name] = function(_, _)
+	[ErrorOccurredModule.name] = function(_, _)
 		-- upvalues: PromptStateModule (copy)
 		return PromptStateModule.Error
 	end,
-	[require(PurchasePrompt.Actions.StartPurchase).name] = function(_, _)
+	[StartPurchaseModule.name] = function(_, _)
 		-- upvalues: PromptStateModule (copy)
 		return PromptStateModule.PurchaseInProgress
 	end,
-	[require(PurchasePrompt.Actions.PromptNativeUpsellSuggestions).name] = function(_, _)
+	[PromptNativeUpsellSuggestionsModule.name] = function(_, _)
 		-- upvalues: PromptStateModule (copy)
 		return PromptStateModule.RobuxUpsell
 	end

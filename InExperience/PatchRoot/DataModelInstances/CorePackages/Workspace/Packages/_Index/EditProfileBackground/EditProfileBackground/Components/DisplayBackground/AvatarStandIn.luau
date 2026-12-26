@@ -1,4 +1,7 @@
-﻿local EditProfileBackground = script:FindFirstAncestor("EditProfileBackground")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local EditProfileBackground = script:FindFirstAncestor("EditProfileBackground")
 local Parent = EditProfileBackground.Parent
 local ReactModule = require(Parent.React)
 local AvatarModelPrefetchModule = require(EditProfileBackground.Common.AvatarModelPrefetch)
@@ -7,11 +10,15 @@ local StandInAvatarModule = require(EditProfileBackground.Common.StandInAvatar)
 local UseStandInSwapModule = require(script.Parent.useStandInSwap)
 local FFlagProfileAvatarStandInBodyShape = require(Parent.SharedFlags).FFlagProfileAvatarStandInBodyShape
 
-local function _(p1)
+local function getStandInClone(p1)
 	-- upvalues: FFlagProfileAvatarStandInBodyShape (copy), StandInAvatarModule (copy), AvatarModelPrefetchModule (copy)
-	return if FFlagProfileAvatarStandInBodyShape and p1 ~= nil then AvatarModelPrefetchModule.getBodyShapeStandIn(p1):andThen(function(Result)
-		return if Result then Result:Clone() else nil
-	end) else StandInAvatarModule.get()
+	if FFlagProfileAvatarStandInBodyShape and p1 ~= nil then
+		return AvatarModelPrefetchModule.getBodyShapeStandIn(p1):andThen(function(Result)
+			return if Result then Result:Clone() else nil
+		end)
+	else
+		return StandInAvatarModule.get()
+	end
 end
 
 local function StandInScene(p1)
@@ -47,7 +54,6 @@ local function StandInScene(p1)
 				if p1.onPlaced then
 					p1.onPlaced()
 				end
-				return
 			elseif p1.onMissing then
 				p1.onMissing()
 			end

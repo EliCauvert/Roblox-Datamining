@@ -1,4 +1,7 @@
-﻿return function(p1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+return function(p1)
 	return {
 		profile = p1.fromString("www:users/{userId}/profile?friendshipSourceType={sourceType|}"),
 		group = p1.fromString("www:communities/{groupId}/{groupName|}#!/about"),

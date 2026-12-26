@@ -1,6 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
+local DataHydrationModule = require(Parent.DataHydration)
 local FoundationModule = require(Parent.Foundation)
+local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local VirtualEventsModule = require(Parent.VirtualEvents)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local CentralOverlayType = require(Parent.RobloxAppEnums).CentralOverlayType
@@ -10,12 +15,12 @@ local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local ExecuteActionFunction = SduiCoreSystemModule.executeAction
 local GetActionTelemetryFieldValueFunction = SduiCoreSystemModule.getActionTelemetryFieldValue
 local GetSduiActionHandlerRegistryFunction = SduiCoreSystemModule.getSduiActionHandlerRegistry
-local GetExperienceEventInfoStoreFunction = require(Parent.DataHydration).ExperienceEvents.getExperienceEventInfoStore
-local GetSduiPageEntrySnackbarStoreFunction = require(Parent.SduiSharedUtilities).getSduiPageEntrySnackbarStore
+local GetExperienceEventInfoStoreFunction = DataHydrationModule.ExperienceEvents.getExperienceEventInfoStore
+local GetSduiPageEntrySnackbarStoreFunction = SduiSharedUtilitiesModule.getSduiPageEntrySnackbarStore
 local FFlagEventRsvpPushUpsellEnabled = require(Parent.SharedFlags).FFlagEventRsvpPushUpsellEnabled
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local EventRsvpPushUpsellDelayMs = game:DefineFastInt("EventRsvpPushUpsellDelayMs", 1500)
-local config = {
+local Set = {
 	[AppPage.ExperienceDetail] = true,
 	[AppPage.GameDetail] = true,
 	[AppPage.EventDetails] = true
@@ -54,7 +59,7 @@ end
 
 local function ignoreSettled(_) end
 
-local function _(p1)
+local function getCurrentPage(p1)
 	-- upvalues: Parent (copy), FFlagSignalsNavP3Dispatch (copy)
 	local NavigationRoduxModule = require(Parent.NavigationRodux)
 	local CurrentPage = nil
@@ -92,7 +97,7 @@ local function handleGoingWithPushUpsell(p1, EventId, EntryPointKey, IsShouldSee
 	local NotificationsModalIdentifier = (p3 and p3.actionParams or {}).notificationsModalIdentifier
 	local Text = tostring(GetActionTelemetryFieldValueFunction(p3, p4, "universeId", ""))
 	
-	local function _()
+	local function openEventNotificationsModal() --[[ Line: 139 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: p5 (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), NotificationsModalIdentifier (copy)
 		p5.dependencies.dispatch(SetCentralOverlayFunction(CentralOverlayType.SduiOverlay, {
 			configKey = p5.configKey,
@@ -101,7 +106,7 @@ local function handleGoingWithPushUpsell(p1, EventId, EntryPointKey, IsShouldSee
 		}))
 	end
 	
-	local _ = function()
+	local function getEventInfo() --[[ Line: 147 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: p1 (copy), EventId (copy)
 		local ExperienceEventInfo = p1.getExperienceEventInfo(EventId)
 		
@@ -109,51 +114,38 @@ local function handleGoingWithPushUpsell(p1, EventId, EntryPointKey, IsShouldSee
 	end
 	
 	if not IsShouldSeeNotificationsUpsellModal or not NotificationsModalIdentifier then
-		local ExperienceEventInfo = p1.getExperienceEventInfo(EventId)
-		local DataResult = ExperienceEventInfo and (ExperienceEventInfo.data and ExperienceEventInfo.data(false))
+		local EventInfo = getEventInfo()
 		
-		if not DataResult then return end
-		local Title = DataResult.title
-		local FormattedStartDate = p1.calculateDerivedField("formattedStartDate", DataResult, false, p5.dependencies.localization)
+		if not EventInfo then return end
+		local Title = EventInfo.title
+		local FormattedStartDate = p1.calculateDerivedField("formattedStartDate", EventInfo, false, p5.dependencies.localization)
 		
-		if Title and FormattedStartDate and DataResult.userRsvp then
+		if Title and FormattedStartDate and EventInfo.userRsvp then
 			showRsvpSuccessToast(p5, EntryPointKey, Title, FormattedStartDate)
 			task.delay(EventRsvpPushUpsellDelayMs / 1000, function()
-				-- upvalues: p1 (copy), EventId (copy), isStillOnRsvpPage (upval), p5 (copy), p2 (copy), requestPushUpsell (upval), p4 (copy), Text (copy), ignoreSettled (upval)
-				local ExperienceEventInfo = p1.getExperienceEventInfo(EventId)
-				local DataResult = ExperienceEventInfo and (ExperienceEventInfo.data and ExperienceEventInfo.data(false))
+				-- upvalues: p1 (copy), EventId (copy), isStillOnRsvpPage (upval), p5 (copy), p2 (copy), requestPushUpsell (upval), p4 (copy), Text (copy), ignoreSettled (upval), getEventInfo (copy)
+				local EventInfo = getEventInfo()
 				
-				if not DataResult or not DataResult.userRsvp then return end
+				if not EventInfo or not EventInfo.userRsvp then return end
 				if isStillOnRsvpPage(p5, p2, (tostring(EventId))) then
 					requestPushUpsell(p4, p5, tostring(EventId), Text, ignoreSettled)
-					
-					return
 				end
 			end)
 			
 			return
 		end
-		return
 	elseif not pcall(requestPushUpsell, p4, p5, tostring(EventId), Text, function(p6)
-		-- upvalues: p5 (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), NotificationsModalIdentifier (copy)
+		-- upvalues: p5 (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), NotificationsModalIdentifier (copy), openEventNotificationsModal (copy)
 		if not p6 then
-			p5.dependencies.dispatch(SetCentralOverlayFunction(CentralOverlayType.SduiOverlay, {
-				configKey = p5.configKey,
-				identifier = NotificationsModalIdentifier,
-				appPage = p5.appPage
-			}))
+			openEventNotificationsModal()
 		end
 	end) then
-		p5.dependencies.dispatch(SetCentralOverlayFunction(CentralOverlayType.SduiOverlay, {
-			configKey = p5.configKey,
-			identifier = NotificationsModalIdentifier,
-			appPage = p5.appPage
-		}))
+		openEventNotificationsModal()
 	end
 end
 
 return function(p1, p2, p3, _)
-	-- upvalues: SduiErrorType (copy), VirtualEventsModule (copy), GetActionTelemetryFieldValueFunction (copy), FFlagEventRsvpPushUpsellEnabled (copy), config (copy), Parent (copy), FFlagSignalsNavP3Dispatch (copy), GetExperienceEventInfoStoreFunction (copy), handleGoingWithPushUpsell (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), showRsvpSuccessToast (copy)
+	-- upvalues: SduiErrorType (copy), VirtualEventsModule (copy), GetActionTelemetryFieldValueFunction (copy), FFlagEventRsvpPushUpsellEnabled (copy), Set (copy), Parent (copy), FFlagSignalsNavP3Dispatch (copy), GetExperienceEventInfoStoreFunction (copy), handleGoingWithPushUpsell (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), showRsvpSuccessToast (copy)
 	local ActionParams = p1 and p1.actionParams or nil
 	
 	if ActionParams == nil then
@@ -182,7 +174,7 @@ return function(p1, p2, p3, _)
 	})
 	local v1 = nil
 	
-	if FFlagEventRsvpPushUpsellEnabled and UserRsvp == true and config[p3.appPage] then
+	if FFlagEventRsvpPushUpsellEnabled and UserRsvp == true and Set[p3.appPage] then
 		local NavigationRoduxModule = require(Parent.NavigationRodux)
 		local CurrentPage = nil
 		p3.dependencies.dispatch(function(p4)
@@ -199,11 +191,11 @@ return function(p1, p2, p3, _)
 	if PatchRsvpStatusResult then
 		local EntryPointKey = ActionParams.entryPointKey or p3.configKey
 		PatchRsvpStatusResult:andThen(function(Result)
-			-- upvalues: UserRsvp (copy), EntryPointKey (copy), FFlagEventRsvpPushUpsellEnabled (upval), config (upval), p3 (copy), handleGoingWithPushUpsell (upval), ExperienceEventInfoStore (copy), EventId (copy), v1 (copy), p1 (copy), p2 (copy), ActionParams (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), showRsvpSuccessToast (upval)
+			-- upvalues: UserRsvp (copy), EntryPointKey (copy), FFlagEventRsvpPushUpsellEnabled (upval), Set (upval), p3 (copy), handleGoingWithPushUpsell (upval), ExperienceEventInfoStore (copy), EventId (copy), v1 (copy), p1 (copy), p2 (copy), ActionParams (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), showRsvpSuccessToast (upval)
 			if UserRsvp ~= true or not EntryPointKey then return end
 			local IsShouldSeeNotificationsUpsellModal: boolean = Result and Result.shouldSeeNotificationsUpsellModal == true
 			
-			if FFlagEventRsvpPushUpsellEnabled and config[p3.appPage] then
+			if FFlagEventRsvpPushUpsellEnabled and Set[p3.appPage] then
 				handleGoingWithPushUpsell(ExperienceEventInfoStore, EventId, EntryPointKey, IsShouldSeeNotificationsUpsellModal, v1, p1, p2, p3)
 				
 				return

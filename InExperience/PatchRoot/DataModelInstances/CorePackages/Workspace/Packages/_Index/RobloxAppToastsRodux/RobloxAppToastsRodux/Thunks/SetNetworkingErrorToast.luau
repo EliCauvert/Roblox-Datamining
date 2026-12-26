@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local HttpService = game:GetService("HttpService")
 local GetLocalizedToastStringFromHttpErrorModule = require(script.Parent.getLocalizedToastStringFromHttpError)
 local Parent = script:FindFirstAncestor("RobloxAppToastsRodux").Parent
 local MutedErrorFunction = require(Parent.Loggers).mutedError
@@ -19,8 +22,8 @@ local function getUserFacingMessage(p1)
 	
 	if Errors then
 		local UserFacingMessage = nil
-		for _, _error in ipairs(Errors) do
-			UserFacingMessage = _error.userFacingMessage
+		for _, Error in ipairs(Errors) do
+			UserFacingMessage = Error.userFacingMessage
 			
 			if UserFacingMessage ~= nil then
 				return UserFacingMessage
@@ -34,15 +37,15 @@ end
 
 return function(p2)
 	-- upvalues: getUserFacingMessage (copy), SetCurrentToastMessageFunction (copy), ToastType (copy), GetLocalizedToastStringFromHttpErrorModule (copy)
-	local P1 = p2 or {}
-	assert(P1, "not nil")
+	local p3 = p2 or {}
+	assert(p3, "not nil")
 	
-	return function(p3)
-		-- upvalues: getUserFacingMessage (upval), P1 (ref), SetCurrentToastMessageFunction (upval), ToastType (upval), GetLocalizedToastStringFromHttpErrorModule (upval)
-		local UserFacingMessage = getUserFacingMessage(P1)
+	return function(p4)
+		-- upvalues: getUserFacingMessage (upval), p3 (ref), SetCurrentToastMessageFunction (upval), ToastType (upval), GetLocalizedToastStringFromHttpErrorModule (upval)
+		local UserFacingMessage = getUserFacingMessage(p3)
 		
 		if UserFacingMessage then
-			p3:dispatch(SetCurrentToastMessageFunction({
+			p4:dispatch(SetCurrentToastMessageFunction({
 				isLocalized = true,
 				toastType = ToastType.InformationMessage,
 				toastMessage = UserFacingMessage
@@ -50,10 +53,10 @@ return function(p2)
 			
 			return
 		end
-		local LocalizedToastStringFromHttpErrorModule = GetLocalizedToastStringFromHttpErrorModule(P1.HttpError, P1.StatusCode)
+		local LocalizedToastStringFromHttpErrorModule = GetLocalizedToastStringFromHttpErrorModule(p3.HttpError, p3.StatusCode)
 		
 		if LocalizedToastStringFromHttpErrorModule ~= nil then
-			p3:dispatch(SetCurrentToastMessageFunction({
+			p4:dispatch(SetCurrentToastMessageFunction({
 				toastType = ToastType.NetworkingError,
 				toastMessage = LocalizedToastStringFromHttpErrorModule
 			}))

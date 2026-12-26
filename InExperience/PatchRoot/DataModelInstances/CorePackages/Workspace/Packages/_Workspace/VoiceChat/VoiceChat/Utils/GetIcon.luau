@@ -1,4 +1,7 @@
-﻿function getIconSrc(Text, Text1): string
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+function getIconSrc(Text, Text1): string
 	return "rbxasset://textures/ui/VoiceChat/" .. (Text1 and Text1 .. "/" or "") .. Text .. ".png"
 end
 

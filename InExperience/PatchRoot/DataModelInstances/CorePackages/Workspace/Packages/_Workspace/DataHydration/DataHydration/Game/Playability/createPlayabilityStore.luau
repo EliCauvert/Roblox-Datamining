@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local DashModule = require(Parent.Dash)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
@@ -24,8 +27,6 @@ return function()
 				end
 				if p1.errorType and p1.errorMessage then
 					DiscoveryEventErrorLogger.reportError(p1.errorType, p1.errorMessage, p1.customFields)
-					
-					return
 				end
 			else
 				DiscoveryEventErrorLogger.reportError("FetchPlayabilityError", (tostring(p1)))
@@ -55,15 +56,15 @@ return function()
 						customFields = { universeIds = KeysResult }
 					})
 				end
-				local t = {}
+				local T = {}
 				
-				for _, value in Result.responseBody do
-					t[tostring(value.universeId)] = {
-						isPlayable = value.isPlayable,
-						playabilityStatus = value.playabilityStatus
+				for _, Value in Result.responseBody do
+					T[tostring(Value.universeId)] = {
+						isPlayable = Value.isPlayable,
+						playabilityStatus = Value.playabilityStatus
 					}
 				end
-				return t
+				return T
 			end):catch(function(Err)
 				error(Err)
 			end)

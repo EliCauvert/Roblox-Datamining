@@ -1,14 +1,19 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ControlState = FoundationModule.Enums.ControlState
 local Text = FoundationModule.Text
+local AbuseReportAnalyticsContextModule = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext)
+local AnalyticsServiceModule = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService)
 local UseOpenLinkModule = require(GenericAbuseReporting.BeduiV2.Hooks.useOpenLink)
 local _ = require(GenericAbuseReporting.BeduiV2.Utils.Translate.translate)
 local UseArTranslationFunction = require(GenericAbuseReporting.BeduiV2.Utils.Translate.arTranslation).useArTranslation
-local TelemetryEventType = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService).TelemetryEventType
-local UseOptionalAbuseReportAnalyticsFunction = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).useOptionalAbuseReportAnalytics
+local TelemetryEventType = AnalyticsServiceModule.TelemetryEventType
+local UseOptionalAbuseReportAnalyticsFunction = AbuseReportAnalyticsContextModule.useOptionalAbuseReportAnalytics
 local FFlagAbuseReportTranslateColorWrapperModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportTranslateColorWrapper)
 local AddFontStyleToTextWithTranslation = game:DefineFastFlag("AddFontStyleToTextWithTranslation", false)
 
@@ -48,8 +53,6 @@ return ReactModule.memo(function(p1)
 		-- upvalues: ControlState (upval), UseStateResult2 (copy)
 		if Hover == ControlState.Hover then
 			UseStateResult2(true)
-			
-			return
 		else
 			UseStateResult2(false)
 		end

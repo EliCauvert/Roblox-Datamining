@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local FFlagUserProfilePlatformProfile = require(Parent1.SharedFlags).FFlagUserProfilePlatformProfile
 local SocialStopwatchModule = require(Parent1.SocialStopwatch)
@@ -84,7 +87,6 @@ return function(p1)
 					if UseAnalyticsResult then
 						UseAnalyticsResult.fireAnalyticsEvent(EventNames.CustomizeNameSaveAttemptInvalidInput, { alias = Alias })
 					end
-					return
 				else
 					if UseAnalyticsResult then
 						UseAnalyticsResult.fireAnalyticsEvent(EventNames.CustomizeNameSaved, { alias = Alias })

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local FormatNumberModule = require(Parent.Utility.formatNumber)
 local ReactModule = require(Parent1.React)
@@ -27,14 +30,14 @@ local IapProductDetailsIcon = if FFlagLuaAppAddTestIdsForArrow then "--iap-produ
 local Default = require(Parent1.LoggingProtocol).default
 local VirtualItemBadgeShownCounter = require(Parent.Generic.Events.VirtualItemBadgeCounter).VirtualItemBadgeShownCounter
 
-local function _(Text: string): string
+local function withMaxLength(Text: string): string --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
 	return if #Text > 50 then Text:sub(1, 50) .. "..." else Text
 end
 
 local _ = require(Parent.ProductPurchase.PricingTypes)
 
 return function(p1)
-	-- upvalues: GetFFlagDiscountInfoForSubscriptionPurchaseModalLuaFunction (copy), UseLocalizationFunction (copy), UseTokensFunction (copy), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (copy), UseRobuxTextModule (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), ReactModule (copy), ModelViewportModule (copy), FFlagUnifiedPurchaseAddSkeleton (copy), Skeleton (copy), Radius (copy), Image (copy), IapProductDetailsIcon (copy), VirtualItemBadgeTypeModule (copy), YellowBadgeModule (copy), Default (copy), VirtualItemBadgeShownCounter (copy), View (copy), Text (copy), IapProductDetailsName (copy), IapProductDetailsPrice (copy), FormatNumberModule (copy), LocalizationService (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy)
+	-- upvalues: GetFFlagDiscountInfoForSubscriptionPurchaseModalLuaFunction (copy), UseLocalizationFunction (copy), UseTokensFunction (copy), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (copy), UseRobuxTextModule (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), ReactModule (copy), ModelViewportModule (copy), FFlagUnifiedPurchaseAddSkeleton (copy), Skeleton (copy), Radius (copy), Image (copy), IapProductDetailsIcon (copy), VirtualItemBadgeTypeModule (copy), YellowBadgeModule (copy), Default (copy), VirtualItemBadgeShownCounter (copy), View (copy), Text (copy), IapProductDetailsName (copy), IapProductDetailsPrice (copy), FormatNumberModule (copy), LocalizationService (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), withMaxLength (copy)
 	local FFlagDiscountInfoForSubscriptionPurchaseModalLua = GetFFlagDiscountInfoForSubscriptionPurchaseModalLuaFunction()
 	local ItemPrice = p1.itemPrice
 	local PriceInRobux = if ItemPrice then ItemPrice.priceInRobux else p1.itemRobuxCost
@@ -78,26 +81,24 @@ return function(p1)
 		-- upvalues: Element1 (copy), Default (upval), VirtualItemBadgeShownCounter (upval), p1 (copy)
 		if Element1 then
 			Default:logRobloxTelemetryCounter(VirtualItemBadgeShownCounter, 1, { badgeType = p1.badgeType })
-			
-			return
 		end
 	end, {})
 	local AutoXyTextAlignXLeftTextWrapTextTitleSmallContentEmphasis: string = if p1.isCompact then "auto-xy text-align-x-left text-wrap text-title-small content-emphasis" else "auto-xy text-align-x-left text-wrap text-title-medium content-emphasis"
 	local AutoXyTextAlignXLeftTextWrapTextTitleSmallContentEmphasis1: string = if p1.isCompact then "auto-xy text-align-x-left text-wrap text-title-small content-emphasis" else "auto-xy text-align-x-left text-wrap text-title-medium content-emphasis"
 	local CreateElementFunction1 = ReactModule.createElement
-	local config = {
+	local Data = {
 		tag = "auto-y row gap-small align-y-center align-x-left",
 		LayoutOrder = p1.layoutOrder,
 		Size = UDim2.new(1, 0, 0, 0)
 	}
-	local config1 = { ItemIcon = Element }
+	local Data1 = { ItemIcon = Element }
 	local CreateElementFunction = ReactModule.createElement
-	local config2 = {
+	local Data2 = {
 		LayoutOrder = 2,
 		tag = "col auto-y gap-small",
 		Size = UDim2.new(1, -XOffset - 6, 0, 0)
 	}
-	local t = {}
+	local T = {}
 	local Element2 = nil
 	
 	if FFlagUnifiedPurchaseAddSkeleton and p1.isLoading and p1.itemName == nil then
@@ -112,14 +113,14 @@ return function(p1)
 		Element2 = ReactModule.createElement(Text, {
 			LayoutOrder = 1,
 			Size = UDim2.new(1, 0, 0, 0),
-			Text = if #ItemName > 50 then ItemName:sub(1, 50) .. "..." else ItemName,
+			Text = withMaxLength(ItemName),
 			tag = AutoXyTextAlignXLeftTextWrapTextTitleSmallContentEmphasis,
 			testId = IapProductDetailsName
 		})
 	end
-	t.ItemName = Element2
-	t.ItemSubtitle = p1.subtitleView
-	t.ItemDetails = if FFlagUnifiedPurchaseAddSkeleton and p1.isLoading and PriceInRobux == nil then ReactModule.createElement(Skeleton, {
+	T.ItemName = Element2
+	T.ItemSubtitle = p1.subtitleView
+	T.ItemDetails = if FFlagUnifiedPurchaseAddSkeleton and p1.isLoading and PriceInRobux == nil then ReactModule.createElement(Skeleton, {
 		LayoutOrder = if p1.subtitleView then 3 else 2,
 		Size = UDim2.fromScale(0.4, 0.3),
 		radius = Radius.Circle
@@ -158,7 +159,7 @@ return function(p1)
 		}) else nil,
 		ItemBadge = Element1
 	})
-	config1.ItemDetailsFrame = CreateElementFunction(View, config2, t)
+	Data1.ItemDetailsFrame = CreateElementFunction(View, Data2, T)
 	
-	return CreateElementFunction1(View, config, config1)
+	return CreateElementFunction1(View, Data, Data1)
 end

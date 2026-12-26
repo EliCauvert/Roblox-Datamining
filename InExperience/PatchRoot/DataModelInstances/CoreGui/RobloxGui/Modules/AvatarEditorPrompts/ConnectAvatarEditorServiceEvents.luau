@@ -1,4 +1,7 @@
-﻿local AvatarEditorService = game:GetService("AvatarEditorService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local AvatarEditorService = game:GetService("AvatarEditorService")
 local CorePackages = game:GetService("CorePackages")
 local Parent = script.Parent
 local OpenPromptModule = require(Parent.Actions.OpenPrompt)
@@ -26,8 +29,6 @@ return function(p1)
 			end
 			if FFlagAXUseUFRForTimeoutPromptInExperience then
 				ShowSaveAvatarTimeoutFeatureRestrictionModule()
-				
-				return
 			else
 				p1:dispatch(OpenPromptModule(PromptTypeModule.SaveAvatarTimeout, {}))
 			end

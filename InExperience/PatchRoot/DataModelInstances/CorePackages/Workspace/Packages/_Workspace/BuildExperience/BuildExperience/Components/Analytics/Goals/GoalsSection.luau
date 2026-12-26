@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.DataHydration.CreatorAnalytics)
@@ -14,21 +17,21 @@ local UseGoalsSectionViewModelModule = require(script.Parent.useGoalsSectionView
 local _ = require(BuildExperience.Analytics.Goals.GoalTypes)
 local FFlagBuildAnalyticsFunnelTrackingCTAModule = require(BuildExperience.Flags.FFlagBuildAnalyticsFunnelTrackingCTA)
 local MetricDetailSheetModule = require(BuildExperience.Components.Analytics.MetricDetailSheet.MetricDetailSheet)
-local t = {}
+local T = {}
 local List = {}
 
-for _, goal in GoalsModule.Goals do
-	for _, metricSummary in goal.metricSummaries do
-		if not t[metricSummary.source.query.metric] then
-			t[metricSummary.source.query.metric] = true
-			table.insert(List, metricSummary.source.query.metric)
+for _, Goal in GoalsModule.Goals do
+	for _, MetricSummary in Goal.metricSummaries do
+		if not T[MetricSummary.source.query.metric] then
+			T[MetricSummary.source.query.metric] = true
+			table.insert(List, MetricSummary.source.query.metric)
 		end
 	end
-	if goal.charts ~= nil then
-		for _, chart in goal.charts do
-			if not t[chart.id] then
-				t[chart.id] = true
-				table.insert(List, chart.id)
+	if Goal.charts ~= nil then
+		for _, Chart in Goal.charts do
+			if not T[Chart.id] then
+				T[Chart.id] = true
+				table.insert(List, Chart.id)
 			end
 		end
 	end
@@ -57,19 +60,19 @@ return function(p1)
 	})
 	local UseGoalLockedActionsModuleResult = UseGoalLockedActionsModule(p1.universeId)
 	local Overlays = {}
-	local v1 = false
+	local Enabled = false
 	
-	for i, action in UseGoalLockedActionsModuleResult.actions do
-		Overlays[i] = action.overlay
-		v1 = v1 or action.isLoading == true
+	for i, Action in UseGoalLockedActionsModuleResult.actions do
+		Overlays[i] = Action.overlay
+		Enabled = Enabled or Action.isLoading == true
 	end
-	local NoV31: boolean = UseGoalMilestonesModuleResult2 and not v1
-	UseGoalsSectionTelemetryModule(UniverseId, Id, NoV31, UseGoalsSectionViewModelModuleResult)
+	local Inverted: boolean = UseGoalMilestonesModuleResult2 and not Enabled
+	UseGoalsSectionTelemetryModule(UniverseId, Id, Inverted, UseGoalsSectionViewModelModuleResult)
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Goals = ReactModule.createElement(GoalsSectionViewModule, {
 			onOpenChat = if FFlagBuildAnalyticsFunnelTrackingCTAModule then p1.onOpenFunnelChat else nil,
-			entries = if NoV31 then UseGoalsSectionViewModelModuleResult else {},
+			entries = if Inverted then UseGoalsSectionViewModelModuleResult else {},
 			universeId = p1.universeId,
 			window = p1.window,
 			latestByMetric = UseMetricMetadataModuleResult.latestByMetric,

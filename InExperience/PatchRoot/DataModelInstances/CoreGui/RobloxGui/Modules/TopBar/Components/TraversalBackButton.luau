@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local TeleportService = game:GetService("TeleportService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local FoundationModule = require(CorePackages.Packages.Foundation)
@@ -102,8 +105,6 @@ return ReactModule.memo(function(_)
 				end
 				if p1 == 0 then
 					UseRefResult4.current = 0
-					
-					return
 				end
 			else
 				UseRefResult4.current = nil
@@ -133,11 +134,11 @@ return ReactModule.memo(function(_)
 				UseRefResult1.current = UseSignalStateResult
 			end
 		end, { UseStateResult, UseMemoResult, UseSignalStateResult })
-		UseResult = ReactModule.useCallback(function(p1): UDim2
+		UseResult = ReactModule.useCallback(function(Scale): UDim2
 			-- upvalues: FixTraversalBackButtonAnimation (upval), UseRefResult2 (ref), UseStateResult (copy), UseRefResult (copy), UseRefResult3 (ref), UseRefResult4 (ref), ScaledSize (copy)
 			if FixTraversalBackButtonAnimation then
 				if UseRefResult2.current then
-					return UDim2.new(0, p1 * UseRefResult2.current, 0, 0)
+					return UDim2.new(0, Scale * UseRefResult2.current, 0, 0)
 				end
 				local XOffset = nil
 				if UseStateResult and UseRefResult.current then
@@ -152,9 +153,9 @@ return ReactModule.memo(function(_)
 					if UseRefResult3.current and UseRefResult3.current ~= X then
 						UseRefResult4.current = X
 					end
-					XOffset = p1 * ScaledSize
+					XOffset = Scale * ScaledSize
 				else
-					XOffset = p1 * (UseRefResult4.current or ScaledSize)
+					XOffset = Scale * (UseRefResult4.current or ScaledSize)
 				end
 				return UDim2.new(0, XOffset, 0, 0)
 			else
@@ -171,30 +172,34 @@ return ReactModule.memo(function(_)
 						UseRefResult4.current = X
 					end
 				end
-				return UDim2.new(0, p1 * ScaledSize, 0, 0)
+				return UDim2.new(0, Scale * ScaledSize, 0, 0)
 			end
 		end, { UseStateResult })
-		UseResult1 = ReactModule.useCallback(function(p1: number)
+		UseResult1 = ReactModule.useCallback(function(A: number)
 			-- upvalues: UseStateResult (copy)
-			return p1 > 0 or UseStateResult
+			return A > 0 or UseStateResult
 		end, { UseStateResult })
 	end
-	return if FFlagAddTraversalBackButtonAnimation and not UserGameSettings.ReducedMotion then ReactModule.createElement(View, {
-		tag = "auto-y",
-		ZIndex = -1,
-		Visible = v1:map(UseResult1),
-		Size = v1:map(UseResult)
-	}, {
-		TraversalBackButton = ReactModule.createElement(TeleportBackButton, {
-			text = UseSignalStateResult,
-			textLimitWidth = ScaledSize,
-			ref = UseRefResult
+	if FFlagAddTraversalBackButtonAnimation and not UserGameSettings.ReducedMotion then
+		return ReactModule.createElement(View, {
+			tag = "auto-y",
+			ZIndex = -1,
+			Visible = v1:map(UseResult1),
+			Size = v1:map(UseResult)
+		}, {
+			TraversalBackButton = ReactModule.createElement(TeleportBackButton, {
+				text = UseSignalStateResult,
+				textLimitWidth = ScaledSize,
+				ref = UseRefResult
+			})
 		})
-	}) else UseStateResult and ReactModule.createElement(View, { tag = "auto-xy shrink" }, {
-		TraversalBackButton = ReactModule.createElement(TeleportBackButton, {
-			text = UseSignalStateResult,
-			textLimitWidth = ScaledSize,
-			ref = UseRefResult
+	else
+		return UseStateResult and ReactModule.createElement(View, { tag = "auto-xy shrink" }, {
+			TraversalBackButton = ReactModule.createElement(TeleportBackButton, {
+				text = UseSignalStateResult,
+				textLimitWidth = ScaledSize,
+				ref = UseRefResult
+			})
 		})
-	})
+	end
 end)

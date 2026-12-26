@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.5ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Core = Parent.Core
 local RoactModule = require(Parent1.Roact)
@@ -12,15 +15,17 @@ local ControlStateModule = require(Core.Control.Enum.ControlState)
 local SegmentedControlTabNameModule = require(script.Parent.SegmentedControlTabName)
 local ImageSetComponentModule = require(Core.ImageSet.ImageSetComponent)
 local GetContentStyleModule = require(Core.Button.getContentStyle)
+local GetIconSizeModule = require(Parent.App.ImageSet.getIconSize)
+local IconSizeModule = require(Parent.App.ImageSet.Enum.IconSize)
 local GetTextSizeModule = require(Parent.Core.Text.GetTextSize)
 local GetFontFromFontStyleModule = require(Parent.Core.Text.GetFontFromFontStyle)
-local v1 = require(Parent.App.ImageSet.getIconSize)(require(Parent.App.ImageSet.Enum.IconSize).Medium)
-local config = { frequency = 10, dampingRatio = 1 }
+local IconSizeModule1 = GetIconSizeModule(IconSizeModule.Medium)
+local Config = { frequency = 10, dampingRatio = 1 }
 local ComponentAssetsCircle17 = ImagesModule["component_assets/circle_17"]
-local config1 = { [ControlStateModule.Default] = "BackgroundUIDefault" }
-local config2 = { [ControlStateModule.Default] = "Divider" }
-local config3 = { [ControlStateModule.Default] = "UIEmphasis" }
-local IconStateColorMap = {
+local Map = { [ControlStateModule.Default] = "BackgroundUIDefault" }
+local Map1 = { [ControlStateModule.Default] = "Divider" }
+local Map2 = { [ControlStateModule.Default] = "UIEmphasis" }
+local Map3 = {
 	[ControlStateModule.Default] = "SecondaryDefault",
 	[ControlStateModule.Hover] = "SecondaryOnHover"
 }
@@ -28,26 +33,26 @@ local SegmentedControl = RoactModule.Component:extend("SegmentedControl")
 SegmentedControl.validateProps = TModule.strictInterface({
 	tabs = function(p1)
 		-- upvalues: TModule (copy)
-		local v2, v3 = TModule.array(TModule.strictInterface({
+		local v1, v2 = TModule.array(TModule.strictInterface({
 			tabName = TModule.string,
 			isDisabled = TModule.optional(TModule.boolean),
 			icon = TModule.optional(TModule.table)
 		}))(p1)
 		
-		if not v2 then
-			return v2, v3
+		if not v1 then
+			return v1, v2
 		end
-		local v4, v5 = TModule.numberMin(2)(#p1)
+		local v3, v4 = TModule.numberMin(2)(#p1)
 		
-		if not v4 then
-			return v4, v5
+		if not v3 then
+			return v3, v4
 		end
-		local v6, v7 = TModule.numberMax(4)(#p1)
+		local v5, v6 = TModule.numberMax(4)(#p1)
 		
-		if v6 then
+		if v5 then
 			return true
 		else
-			return v6, v7
+			return v5, v6
 		end
 	end,
 	width = TModule.UDim,
@@ -64,10 +69,12 @@ SegmentedControl.validateProps = TModule.strictInterface({
 SegmentedControl.defaultProps = { height = 44 }
 
 function SegmentedControl.init(p1)
-	-- upvalues: RoactModule (copy), RoactGamepadModule (copy), OtterModule (copy), config (copy)
+	-- upvalues: RoactModule (copy), RoactGamepadModule (copy), OtterModule (copy), Config (copy)
 	p1.rootRef = RoactModule.createRef()
 	p1.tabRefs = RoactGamepadModule.createRefCache()
-	p1.selectedBackgroundPositionX, p1.setSelectedBackgroundPositionX = RoactModule.createBinding(0)
+	local Binding, Binding2 = RoactModule.createBinding(0)
+	p1.selectedBackgroundPositionX = Binding
+	p1.setSelectedBackgroundPositionX = Binding2
 	p1.selectedBackgroundMotor = OtterModule.createSingleMotor(4)
 	p1.selectedBackgroundMotor:onStep(function(p2)
 		-- upvalues: p1 (copy)
@@ -81,25 +88,25 @@ function SegmentedControl.init(p1)
 	end
 	
 	function p1.setSize(Frame)
-		-- upvalues: p1 (copy), OtterModule (upval), config (upval)
-		local Floored = math.floor((math.max(Frame.AbsoluteSize.X, p1.state.computedMinFrameWidth) - 8) / #p1.props.tabs)
-		p1.selectedBackgroundMotor:setGoal(OtterModule.spring(4 + Floored * (p1.props.selectedTabIndex - 1), config))
-		p1:setState({ tabWidth = Floored })
+		-- upvalues: p1 (copy), OtterModule (upval), Config (upval)
+		local FlooredTabs = math.floor((math.max(Frame.AbsoluteSize.X, p1.state.computedMinFrameWidth) - 8) / #p1.props.tabs)
+		p1.selectedBackgroundMotor:setGoal(OtterModule.spring(4 + FlooredTabs * (p1.props.selectedTabIndex - 1), Config))
+		p1:setState({ tabWidth = FlooredTabs })
 	end
 end
 
 function SegmentedControl.render(p1)
-	-- upvalues: WithStyleModule (copy), ControlStateModule (copy), GetContentStyleModule (copy), config1 (copy), config2 (copy), config3 (copy), v1 (copy), GetTextSizeModule (copy), GetFontFromFontStyleModule (copy), RoactModule (copy), RoactGamepadModule (copy), CryoModule (copy), SegmentedControlTabNameModule (copy), IconStateColorMap (copy), ImageSetComponentModule (copy), ComponentAssetsCircle17 (copy)
+	-- upvalues: WithStyleModule (copy), ControlStateModule (copy), GetContentStyleModule (copy), Map (copy), Map1 (copy), Map2 (copy), IconSizeModule1 (copy), GetTextSizeModule (copy), GetFontFromFontStyleModule (copy), RoactModule (copy), RoactGamepadModule (copy), CryoModule (copy), SegmentedControlTabNameModule (copy), Map3 (copy), ImageSetComponentModule (copy), ComponentAssetsCircle17 (copy)
 	return WithStyleModule(function(p2)
-		-- upvalues: p1 (copy), ControlStateModule (upval), GetContentStyleModule (upval), config1 (upval), config2 (upval), config3 (upval), v1 (upval), GetTextSizeModule (upval), GetFontFromFontStyleModule (upval), RoactModule (upval), RoactGamepadModule (upval), CryoModule (upval), SegmentedControlTabNameModule (upval), IconStateColorMap (upval), ImageSetComponentModule (upval), ComponentAssetsCircle17 (upval)
+		-- upvalues: p1 (copy), ControlStateModule (upval), GetContentStyleModule (upval), Map (upval), Map1 (upval), Map2 (upval), IconSizeModule1 (upval), GetTextSizeModule (upval), GetFontFromFontStyleModule (upval), RoactModule (upval), RoactGamepadModule (upval), CryoModule (upval), SegmentedControlTabNameModule (upval), Map3 (upval), ImageSetComponentModule (upval), ComponentAssetsCircle17 (upval)
 		local ControlState = p1.state.controlState
 		local CountTabs = #p1.props.tabs
 		local Disabled = p1.props.tabs[p1.props.selectedTabIndex].isDisabled and ControlStateModule.Disabled or ControlState
-		local ContentStyleModule = GetContentStyleModule(config1, ControlState, p2)
-		local ContentStyleModule1 = GetContentStyleModule(config2, ControlState, p2)
-		local ContentStyleModule2 = GetContentStyleModule(config3, Disabled, p2)
+		local ContentStyleModule = GetContentStyleModule(Map, ControlState, p2)
+		local ContentStyleModule1 = GetContentStyleModule(Map1, ControlState, p2)
+		local ContentStyleModule2 = GetContentStyleModule(Map2, Disabled, p2)
 		local TabWidth = p1.state.tabWidth
-		local v2 = if p1.props.icon then v1 else 0
+		local IconSizeModule = if p1.props.icon then IconSizeModule1 else 0
 		local Height: number = p1.props.height
 		local HeightDelta = p1.props.height - 12
 		local HeightDelta1 = p1.props.height - 16
@@ -109,13 +116,13 @@ function SegmentedControl.render(p1)
 			local Largest = 0
 			
 			for i = 1, CountTabs do
-				Largest = math.max(Largest, GetTextSizeModule(p1.props.tabs[i].tabName, ScaledRelativeSize, GetFontFromFontStyleModule(p2.Font.Header2), Vector2.new(1e999, 1e999)).X)
+				Largest = math.max(Largest, GetTextSizeModule(p1.props.tabs[i].tabName, ScaledRelativeSize, GetFontFromFontStyleModule(p2.Font.Header2), Vector2.new(math.huge, math.huge)).X)
 			end
 			local NewLargest = Largest + 8
-			local NewCountTabs = (v2 + 80) * CountTabs + 8
-			local NewNewLargest = (v2 + NewLargest) * CountTabs + 8
+			local NewIconSizeModule = (IconSizeModule + 80) * CountTabs + 8
+			local NewIconSizeModule1 = (IconSizeModule + NewLargest) * CountTabs + 8
 			p1:setState({
-				computedMinFrameWidth = if p1.props.maxWidth then math.min(NewNewLargest, p1.props.maxWidth) else math.max(NewNewLargest, NewCountTabs)
+				computedMinFrameWidth = if p1.props.maxWidth then math.min(NewIconSizeModule1, p1.props.maxWidth) else math.max(NewIconSizeModule1, NewIconSizeModule)
 			})
 		end
 		local Frames = {}
@@ -131,25 +138,79 @@ function SegmentedControl.render(p1)
 			end
 		end
 		return RoactGamepadModule.withFocusController(function(p3)
-			-- upvalues: p1 (upval), CountTabs (copy), CryoModule (upval), RoactModule (upval), RoactGamepadModule (upval), TabWidth (copy), Height (copy), SegmentedControlTabNameModule (upval), IconStateColorMap (upval), ImageSetComponentModule (upval), HeightDelta (copy), ComponentAssetsCircle17 (upval), ContentStyleModule (copy), Frames (copy), HeightDelta1 (copy), ContentStyleModule2 (copy)
-			local function _(p4: number)
+			-- upvalues: p1 (upval), CountTabs (copy), CryoModule (upval), RoactModule (upval), RoactGamepadModule (upval), TabWidth (copy), Height (copy), SegmentedControlTabNameModule (upval), Map3 (upval), ImageSetComponentModule (upval), HeightDelta (copy), ComponentAssetsCircle17 (upval), ContentStyleModule (copy), Frames (copy), HeightDelta1 (copy), ContentStyleModule2 (copy)
+			local function v52(LayoutOrder: number) --[[ Line: 211 | Recovered 3 calls inlined by the compiler ]]
 				-- upvalues: p3 (copy), p1 (upval)
-				if p4 > 1 then
-					p3.moveFocusTo(p1.tabRefs[p4 - 1])
+				if LayoutOrder > 1 then
+					p3.moveFocusTo(p1.tabRefs[LayoutOrder - 1])
 				end
 			end
 			
-			local _ = function(p4: number)
+			local function v53(LayoutOrder: number) --[[ Line: 216 | Recovered 3 calls inlined by the compiler ]]
 				-- upvalues: CountTabs (upval), p3 (copy), p1 (upval)
-				if p4 < CountTabs then
-					p3.moveFocusTo(p1.tabRefs[p4 + 1])
+				if LayoutOrder < CountTabs then
+					p3.moveFocusTo(p1.tabRefs[LayoutOrder + 1])
 				end
 			end
 			
-			local function v50()
+			local function v54()
 				-- upvalues: p3 (copy), p1 (upval)
 				p3.moveFocusTo(p1.rootRef)
 			end
+			
+			local MapResult = CryoModule.List.map(p1.props.tabs, function(p4, LayoutOrder: number)
+				-- upvalues: RoactModule (upval), RoactGamepadModule (upval), TabWidth (upval), Height (upval), p1 (upval), CountTabs (upval), v54 (copy), p3 (copy), SegmentedControlTabNameModule (upval), Map3 (upval), v53 (copy), v52 (copy)
+				return RoactModule.createElement(RoactGamepadModule.Focusable.Frame, {
+					key = p4.tabName,
+					LayoutOrder = LayoutOrder,
+					Size = UDim2.fromOffset(TabWidth, Height),
+					BackgroundTransparency = 1,
+					[RoactModule.Ref] = p1.tabRefs[LayoutOrder],
+					NextSelectionLeft = LayoutOrder > 1 and p1.tabRefs[LayoutOrder - 1] or nil,
+					NextSelectionRight = LayoutOrder < CountTabs and p1.tabRefs[LayoutOrder + 1] or nil,
+					inputBindings = {
+						LeaveA = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonA, v54),
+						LeaveB = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonB, v54),
+						SelectNext1 = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonR1, function()
+							-- upvalues: LayoutOrder (copy), CountTabs (upval), p3 (upval), p1 (upval), v53 (upval)
+							v53(LayoutOrder)
+						end),
+						SelectPre1 = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonL1, function()
+							-- upvalues: LayoutOrder (copy), p3 (upval), p1 (upval), v52 (upval)
+							v52(LayoutOrder)
+						end),
+						SelectNext2 = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonR2, function()
+							-- upvalues: LayoutOrder (copy), CountTabs (upval), p3 (upval), p1 (upval), v53 (upval)
+							v53(LayoutOrder)
+						end),
+						SelectPre2 = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonL2, function()
+							-- upvalues: LayoutOrder (copy), p3 (upval), p1 (upval), v52 (upval)
+							v52(LayoutOrder)
+						end),
+						SelectNext3 = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonR3, function()
+							-- upvalues: LayoutOrder (copy), CountTabs (upval), p3 (upval), p1 (upval), v53 (upval)
+							v53(LayoutOrder)
+						end),
+						SelectPre3 = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonL3, function()
+							-- upvalues: LayoutOrder (copy), p3 (upval), p1 (upval), v52 (upval)
+							v52(LayoutOrder)
+						end)
+					}
+				}, {
+					Tab = RoactModule.createElement(SegmentedControlTabNameModule, {
+						text = p4.tabName,
+						onActivated = function()
+							-- upvalues: p1 (upval), LayoutOrder (copy)
+							p1.onTabActivated(LayoutOrder)
+						end,
+						Size = UDim2.fromScale(1, 1),
+						isDisabled = p4.isDisabled,
+						isSelectedStyle = p1.props.selectedTabIndex == LayoutOrder,
+						icon = p4.icon,
+						iconStateColorMap = Map3
+					})
+				})
+			end)
 			
 			return RoactModule.createElement("Frame", {
 				Size = UDim2.new(p1.props.width.Scale, p1.props.width.Offset, 0, Height),
@@ -218,71 +279,7 @@ function SegmentedControl.render(p1)
 						HorizontalAlignment = Enum.HorizontalAlignment.Center,
 						SortOrder = Enum.SortOrder.LayoutOrder
 					}),
-					RoactModule.createFragment((CryoModule.List.map(p1.props.tabs, function(p4, LayoutOrder: number)
-						-- upvalues: RoactModule (upval), RoactGamepadModule (upval), TabWidth (upval), Height (upval), p1 (upval), CountTabs (upval), v50 (copy), p3 (copy), SegmentedControlTabNameModule (upval), IconStateColorMap (upval)
-						return RoactModule.createElement(RoactGamepadModule.Focusable.Frame, {
-							key = p4.tabName,
-							LayoutOrder = LayoutOrder,
-							Size = UDim2.fromOffset(TabWidth, Height),
-							BackgroundTransparency = 1,
-							[RoactModule.Ref] = p1.tabRefs[LayoutOrder],
-							NextSelectionLeft = LayoutOrder > 1 and p1.tabRefs[LayoutOrder - 1] or nil,
-							NextSelectionRight = LayoutOrder < CountTabs and p1.tabRefs[LayoutOrder + 1] or nil,
-							inputBindings = {
-								LeaveA = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonA, v50),
-								LeaveB = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonB, v50),
-								SelectNext1 = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonR1, function()
-									-- upvalues: LayoutOrder (copy), CountTabs (upval), p3 (upval), p1 (upval)
-									if LayoutOrder < CountTabs then
-										p3.moveFocusTo(p1.tabRefs[LayoutOrder + 1])
-									end
-								end),
-								SelectPre1 = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonL1, function()
-									-- upvalues: LayoutOrder (copy), p3 (upval), p1 (upval)
-									if LayoutOrder > 1 then
-										p3.moveFocusTo(p1.tabRefs[LayoutOrder - 1])
-									end
-								end),
-								SelectNext2 = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonR2, function()
-									-- upvalues: LayoutOrder (copy), CountTabs (upval), p3 (upval), p1 (upval)
-									if LayoutOrder < CountTabs then
-										p3.moveFocusTo(p1.tabRefs[LayoutOrder + 1])
-									end
-								end),
-								SelectPre2 = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonL2, function()
-									-- upvalues: LayoutOrder (copy), p3 (upval), p1 (upval)
-									if LayoutOrder > 1 then
-										p3.moveFocusTo(p1.tabRefs[LayoutOrder - 1])
-									end
-								end),
-								SelectNext3 = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonR3, function()
-									-- upvalues: LayoutOrder (copy), CountTabs (upval), p3 (upval), p1 (upval)
-									if LayoutOrder < CountTabs then
-										p3.moveFocusTo(p1.tabRefs[LayoutOrder + 1])
-									end
-								end),
-								SelectPre3 = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonL3, function()
-									-- upvalues: LayoutOrder (copy), p3 (upval), p1 (upval)
-									if LayoutOrder > 1 then
-										p3.moveFocusTo(p1.tabRefs[LayoutOrder - 1])
-									end
-								end)
-							}
-						}, {
-							Tab = RoactModule.createElement(SegmentedControlTabNameModule, {
-								text = p4.tabName,
-								onActivated = function()
-									-- upvalues: p1 (upval), LayoutOrder (copy)
-									p1.onTabActivated(LayoutOrder)
-								end,
-								Size = UDim2.fromScale(1, 1),
-								isDisabled = p4.isDisabled,
-								isSelectedStyle = p1.props.selectedTabIndex == LayoutOrder,
-								icon = p4.icon,
-								iconStateColorMap = IconStateColorMap
-							})
-						})
-					end)))
+					RoactModule.createFragment(MapResult)
 				})
 			})
 		end)
@@ -290,9 +287,9 @@ function SegmentedControl.render(p1)
 end
 
 function SegmentedControl.didUpdate(p3, p4)
-	-- upvalues: OtterModule (copy), config (copy)
+	-- upvalues: OtterModule (copy), Config (copy)
 	if p4.selectedTabIndex ~= p3.props.selectedTabIndex then
-		p3.selectedBackgroundMotor:setGoal(OtterModule.spring(4 + p3.state.tabWidth * (p3.props.selectedTabIndex - 1), config))
+		p3.selectedBackgroundMotor:setGoal(OtterModule.spring(4 + p3.state.tabWidth * (p3.props.selectedTabIndex - 1), Config))
 	end
 end
 

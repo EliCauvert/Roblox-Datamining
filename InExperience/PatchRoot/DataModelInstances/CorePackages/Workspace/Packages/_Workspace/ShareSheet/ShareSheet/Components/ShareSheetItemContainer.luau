@@ -1,4 +1,7 @@
-﻿local ShareSheet = script:FindFirstAncestor("ShareSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local Parent = ShareSheet.Parent
 local FoundationModule = require(Parent.Foundation)
 local FriendsCommonModule = require(Parent.FriendsCommon)
@@ -12,6 +15,7 @@ local ConvertToFoundationPresenceEnumFunction = SocialCommonModule.Utils.convert
 return function(Frame)
 	-- upvalues: UseGetPresenceByUserIdFunction (copy), ConvertToFoundationPresenceEnumFunction (copy), FoundationModule (copy), ReactModule (copy), ShareSheetItemViewModule (copy), FFlagShareSheetDesktopReadinessModule (copy)
 	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(Frame.primaryUserId)
+	local ConvertToFoundationPresenceEnumResult = if UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.userPresenceType then ConvertToFoundationPresenceEnumFunction(UseGetPresenceByUserIdResult.userPresenceType) else FoundationModule.Enums.UserPresence.None
 	
 	return ReactModule.createElement(ShareSheetItemViewModule, {
 		icon = Frame.icon,
@@ -21,7 +25,7 @@ return function(Frame)
 		label = Frame.label,
 		onActivated = Frame.onActivated,
 		shouldAnimate = Frame.shouldAnimate,
-		userPresence = if UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.userPresenceType then ConvertToFoundationPresenceEnumFunction(UseGetPresenceByUserIdResult.userPresenceType) else FoundationModule.Enums.UserPresence.None,
+		userPresence = ConvertToFoundationPresenceEnumResult,
 		width = if FFlagShareSheetDesktopReadinessModule then Frame.width else nil,
 		LayoutOrder = Frame.LayoutOrder
 	})

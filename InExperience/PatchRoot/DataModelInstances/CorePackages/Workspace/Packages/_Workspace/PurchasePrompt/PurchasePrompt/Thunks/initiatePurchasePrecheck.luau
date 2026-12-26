@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Parent = script.Parent.Parent
 local _ = game:GetService("UserInputService")
 local SetButtonStateModule = require(Parent.Actions.SetButtonState)
 local PurchaseWarningModule = require(Parent.Enums.PurchaseWarning)
@@ -14,11 +17,11 @@ local SelectedRobuxPackageModule = require(Parent.Utils.SelectedRobuxPackage)
 local ResolvePurchasePrecheckModule = require(script.Parent.resolvePurchasePrecheck)
 local _ = require(Parent.Actions.SetPromptState)
 local _ = require(Parent.Enums.PromptState)
-local list = { AnalyticsModule, NetworkModule, ExternalSettingsModule }
+local List = { AnalyticsModule, NetworkModule, ExternalSettingsModule }
 
 return function()
-	-- upvalues: ThunkModule (copy), list (copy), AnalyticsModule (copy), NetworkModule (copy), ExternalSettingsModule (copy), ResolvePurchasePrecheckModule (copy), PurchaseWarningModule (copy), GetUpsellFlowModule (copy), SelectedRobuxPackageModule (copy), UpsellFlowModule (copy), SetButtonStateModule (copy), ButtonStateModule (copy), GetPurchaseWarningModule (copy)
-	return ThunkModule.new(script.Name, list, function(p1, p2)
+	-- upvalues: ThunkModule (copy), List (copy), AnalyticsModule (copy), NetworkModule (copy), ExternalSettingsModule (copy), ResolvePurchasePrecheckModule (copy), PurchaseWarningModule (copy), GetUpsellFlowModule (copy), SelectedRobuxPackageModule (copy), UpsellFlowModule (copy), SetButtonStateModule (copy), ButtonStateModule (copy), GetPurchaseWarningModule (copy)
+	return ThunkModule.new(script.Name, List, function(p1, p2)
 		-- upvalues: AnalyticsModule (upval), NetworkModule (upval), ExternalSettingsModule (upval), ResolvePurchasePrecheckModule (upval), PurchaseWarningModule (upval), GetUpsellFlowModule (upval), SelectedRobuxPackageModule (upval), UpsellFlowModule (upval), SetButtonStateModule (upval), ButtonStateModule (upval), GetPurchaseWarningModule (upval)
 		local State = p1:getState()
 		local v1 = p2[AnalyticsModule]

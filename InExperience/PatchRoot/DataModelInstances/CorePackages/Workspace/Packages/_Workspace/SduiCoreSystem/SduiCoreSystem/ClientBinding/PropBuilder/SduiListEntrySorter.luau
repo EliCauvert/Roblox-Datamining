@@ -1,13 +1,17 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local _ = require(SduiCoreSystem.Parent.Signals)
 local BuildDataBindingSourcesForTemplateModule = require(SduiCoreSystem.ClientBinding.buildDataBindingSourcesForTemplate)
 local _ = require(SduiCoreSystem.SduiBuilderTypes)
+local SduiClientBindingTypesModule = require(SduiCoreSystem.ClientBinding.SduiClientBindingTypes)
 local SduiClientBindingBuilderModule = require(SduiCoreSystem.ClientBinding.SduiClientBindingBuilder)
 local _ = require(SduiCoreSystem.ClientBinding.PropBuilder.SduiListEntryNormalizer)
-local PropResultCategory = require(SduiCoreSystem.ClientBinding.SduiClientBindingTypes).PropResultCategory
-local t = {}
+local PropResultCategory = SduiClientBindingTypesModule.PropResultCategory
+local T = {}
 
-local function resolvePropToValue(p1, p2, p3, p4, p5, p6)
+local function resolvePropToValue(p1, p2, p3, p4, p5, p6) --[[ Line: 39 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: SduiClientBindingBuilderModule (copy), PropResultCategory (copy)
 	if p1 == nil or p1.kind == nil then
 		return nil
@@ -23,7 +27,7 @@ local function resolvePropToValue(p1, p2, p3, p4, p5, p6)
 	end
 end
 
-local function _(p1, p2, p3, p4, p5, p6)
+local function resolveOrderedIdentifiers(p1, p2, p3, p4, p5, p6)
 	-- upvalues: SduiClientBindingBuilderModule (copy), PropResultCategory (copy)
 	if p1 == nil or p1.kind == nil then
 		return nil
@@ -45,15 +49,15 @@ local function _(p1, p2, p3, p4, p5, p6)
 end
 
 local function resolveItemSortRank(SortRankProp, Item, Template, p1, p2, p3)
-	-- upvalues: t (copy), BuildDataBindingSourcesForTemplateModule (copy), resolvePropToValue (copy)
+	-- upvalues: T (copy), BuildDataBindingSourcesForTemplateModule (copy), resolvePropToValue (copy)
 	if SortRankProp == nil or SortRankProp.kind == nil then
 		return nil
 	else
 		local Kind = Template and Template.kind
 		local Value = Kind and Kind.value
 		local Data = Value and (Value.shared and Value.shared.data)
-		local Item1 = if typeof(Item) == "table" then Item else t
-		local DataBindingSourcesForTemplateModule = BuildDataBindingSourcesForTemplateModule(Item1, Data or t)
+		local Item1 = if typeof(Item) == "table" then Item else T
+		local DataBindingSourcesForTemplateModule = BuildDataBindingSourcesForTemplateModule(Item1, Data or T)
 		local Success, Result = pcall(resolvePropToValue, SortRankProp, function()
 			-- upvalues: DataBindingSourcesForTemplateModule (copy)
 			return DataBindingSourcesForTemplateModule
@@ -72,41 +76,29 @@ end
 
 return {
 	applyOrder = function(List, p1, p2, p3, p4, p5, p6)
-		-- upvalues: SduiClientBindingBuilderModule (copy), PropResultCategory (copy), resolveItemSortRank (copy), compareEntryRank (copy)
-		local v1 = nil
-		if p1 == nil or p1.kind == nil then
-			v1 = nil
-		else
-			local Prop, Prop2 = SduiClientBindingBuilderModule.buildProp(p1, p3, p4, p5, p6)
+		-- upvalues: SduiClientBindingBuilderModule (copy), PropResultCategory (copy), resolveItemSortRank (copy), compareEntryRank (copy), resolvePropToValue (copy)
+		local ResolvePropToValueResult = resolvePropToValue(p1, p3, p4, p5, p6, p2)
+		if ResolvePropToValueResult then
+			local T = {}
 			
-			if Prop2 == PropResultCategory.PropSignal and Prop ~= nil then
-				local PropResult = Prop(p2)
-				v1 = PropResult and PropResult.data
-			else
-				v1 = Prop
-			end
-		end
-		if v1 then
-			local t = {}
-			
-			for _, value in List do
-				if value.identifier then
-					t[value.identifier] = value
+			for _, Value in List do
+				if Value.identifier then
+					T[Value.identifier] = Value
 				end
 			end
 			local List1 = {}
 			
-			for _, value1 in v1 do
-				if t[value1] then
-					table.insert(List1, t[value1])
+			for _, Value in ResolvePropToValueResult do
+				if T[Value] then
+					table.insert(List1, T[Value])
 				end
 			end
 			List = List1
 		end
 		local Flag = false
 		
-		for i, value2 in List do
-			if value2.sortRankProp ~= nil then
+		for i, Value in List do
+			if Value.sortRankProp ~= nil then
 				Flag = true
 				break
 			end
@@ -114,11 +106,11 @@ return {
 		if not Flag then
 			return List
 		end
-		local t = {}
+		local T = {}
 		
-		for i, value3 in List do
-			if value3.template then
-				t[i] = resolveItemSortRank(value3.sortRankProp, value3.item, value3.template, p5, p6, p2)
+		for i, Value1 in List do
+			if Value1.template then
+				T[i] = resolveItemSortRank(Value1.sortRankProp, Value1.item, Value1.template, p5, p6, p2)
 			end
 		end
 		local List2 = {}
@@ -126,15 +118,15 @@ return {
 		for OriginalIndex, Entry in List do
 			table.insert(List2, {
 				entry = Entry,
-				rank = t[OriginalIndex],
+				rank = T[OriginalIndex],
 				originalIndex = OriginalIndex
 			})
 		end
 		table.sort(List2, compareEntryRank)
 		local List3 = {}
 		
-		for _, value4 in List2 do
-			table.insert(List3, value4.entry)
+		for _, Value2 in List2 do
+			table.insert(List3, Value2.entry)
 		end
 		return List3
 	end

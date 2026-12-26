@@ -1,4 +1,7 @@
-﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
+
+local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -14,8 +17,8 @@ local _ = require(ChatUIPrimitives.Hooks.useLayoutMode)
 local GetDefaultCooldownKeyModule = require(ChatUIPrimitives.getDefaultCooldownKey)
 local CreateNextOrderFunction = require(Parent.ReactUtils).createNextOrder
 
-local function _(p1)
-	return if p1.kind == "plain-text" then p1.text else (if p1.kind == "preset" then p1.text else p1.kind == "emoji" and (p1.unicode or p1.name) or p1.altText) or ""
+local function expressionText(Content) --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
+	return if Content.kind == "plain-text" then Content.text else (if Content.kind == "preset" then Content.text else Content.kind == "emoji" and (Content.unicode or Content.name) or Content.altText) or ""
 end
 
 local function buildEntryButton(p1, ButtonRef)
@@ -29,21 +32,21 @@ local function buildEntryButton(p1, ButtonRef)
 end
 
 local function buildContent(p1, DefaultFocusRef)
-	-- upvalues: CreateNextOrderFunction (copy), GetDefaultCooldownKeyModule (copy), ExpressionKeyFunction (copy), ReactModule (copy), ExpressionPillViewModule (copy), FoundationModule (copy), ExpressionTabBarModule (copy)
+	-- upvalues: CreateNextOrderFunction (copy), GetDefaultCooldownKeyModule (copy), ExpressionKeyFunction (copy), ReactModule (copy), ExpressionPillViewModule (copy), FoundationModule (copy), ExpressionTabBarModule (copy), expressionText (copy)
 	local v1 = nil
 	
-	for _, categoryGroup in p1.categoryGroups do
-		if categoryGroup.categoryGroupId == p1.activeGroupId then
-			v1 = categoryGroup
+	for _, CategoryGroup in p1.categoryGroups do
+		if CategoryGroup.categoryGroupId == p1.activeGroupId then
+			v1 = CategoryGroup
 			break
 		end
 	end
 	local Tabs = {}
 	
-	for _, categoryGroup1 in p1.categoryGroups do
+	for _, CategoryGroup in p1.categoryGroups do
 		table.insert(Tabs, {
-			id = categoryGroup1.categoryGroupId,
-			text = categoryGroup1.name or categoryGroup1.categoryGroupId
+			id = CategoryGroup.categoryGroupId,
+			text = CategoryGroup.name or CategoryGroup.categoryGroupId
 		})
 	end
 	local NextOrder = CreateNextOrderFunction()
@@ -51,11 +54,11 @@ local function buildContent(p1, DefaultFocusRef)
 	local Flag = false
 	
 	if v1 then
-		for _, category in v1.categories do
+		for _, Category in v1.categories do
 			local Elements1 = {}
 			
-			for LayoutOrder, item in category.items do
-				local Content = item.content
+			for LayoutOrder, Item in Category.items do
+				local Content = Item.content
 				local DefaultCooldownKeyModule = GetDefaultCooldownKeyModule(Content)
 				local CooldownEndsAtByKeyEntry = if DefaultCooldownKeyModule == nil or p1.cooldownEndsAtByKey == nil then nil else p1.cooldownEndsAtByKey[DefaultCooldownKeyModule]
 				local NoFlag: boolean = DefaultFocusRef ~= nil and not Flag
@@ -64,7 +67,7 @@ local function buildContent(p1, DefaultFocusRef)
 					Flag = true
 				end
 				Elements1[ExpressionKeyFunction(Content)] = ReactModule.createElement(ExpressionPillViewModule, {
-					text = if Content.kind == "plain-text" then Content.text else (if Content.kind == "preset" then Content.text else Content.kind == "emoji" and (Content.unicode or Content.name) or Content.altText) or "",
+					text = expressionText(Content),
 					content = Content,
 					layoutOrder = LayoutOrder,
 					cooldownDurationSeconds = p1.cooldownDurationSeconds,
@@ -74,14 +77,14 @@ local function buildContent(p1, DefaultFocusRef)
 				})
 			end
 			local NextOrder1 = CreateNextOrderFunction()
-			Elements["Category_" .. category.categoryId] = ReactModule.createElement(FoundationModule.View, {
+			Elements["Category_" .. Category.categoryId] = ReactModule.createElement(FoundationModule.View, {
 				tag = "col gap-small size-full-0 auto-y",
 				LayoutOrder = NextOrder()
 			}, {
 				Header = ReactModule.createElement(FoundationModule.Text, {
 					tag = "size-full-0 auto-y text-label-medium text-align-x-left content-default",
 					LayoutOrder = NextOrder1(),
-					Text = category.name or category.categoryId
+					Text = Category.name or Category.categoryId
 				}),
 				Messages = ReactModule.createElement(FoundationModule.View, {
 					tag = "size-full-0 auto-y",
@@ -154,22 +157,31 @@ end
 
 return ReactModule.memo(function(p2)
 	-- upvalues: buildEntryButton (copy), ReactModule (copy), ExpressionSheetViewModule (copy), buildContent (copy), ExpressionTrayFocusRootModule (copy), buildFlyOut (copy)
-	if p2.isVisible then
-		local LayoutMode = p2.layoutMode or "FlyOut"
-		local Variant = p2.variant or "entry"
-		
-		return if Variant == "overlay" and LayoutMode ~= "Tray" then nil elseif Variant == "entry" and LayoutMode == "Tray" then buildEntryButton(p2, nil) elseif Variant == "overlay" then ReactModule.createElement(ExpressionSheetViewModule, {
+	if not p2.isVisible then
+		return nil
+	end
+	local LayoutMode = p2.layoutMode or "FlyOut"
+	local Variant = p2.variant or "entry"
+	
+	if Variant == "overlay" and LayoutMode ~= "Tray" then
+		return nil
+	elseif Variant == "entry" and LayoutMode == "Tray" then
+		return buildEntryButton(p2, nil)
+	elseif Variant == "overlay" then
+		return ReactModule.createElement(ExpressionSheetViewModule, {
 			isOpen = p2.isOpen,
 			onPressedOutside = p2.onPressedOutside,
 			content = buildContent(p2, nil)
-		}) elseif p2.focusNavEnabled == true then ReactModule.createElement(ExpressionTrayFocusRootModule, {
+		})
+	elseif p2.focusNavEnabled == true then
+		return ReactModule.createElement(ExpressionTrayFocusRootModule, {
 			isOpen = p2.isOpen,
 			render = function(p3)
 				-- upvalues: buildFlyOut (upval), p2 (copy)
 				return buildFlyOut(p2, p3)
 			end
-		}) else buildFlyOut(p2, nil)
+		})
 	else
-		return nil
+		return buildFlyOut(p2, nil)
 	end
 end)

@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ShouldShowVoiceDebugRoleViewsModule = require(script.Parent.Parent.ShouldShowVoiceDebugRoleViews)
 local CellLabelModule = require(script.Parent.Parent.Parent.Components.CellLabel)
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
@@ -11,21 +14,21 @@ local ConnectionState = VoiceDebugRoleConstantsModule.ConnectionState
 local Text = VoiceDebugRoleConstantsModule.Text
 local _UDim = UDim.new(VoiceDebugRoleConstantsModule.LABEL_COL_SCALE, 0)
 local _UDim1 = UDim.new(VoiceDebugRoleConstantsModule.LEG_COL_SCALE, 0)
-local config = {
+local Map = {
 	[ConnectionState.Connected] = ConstantsModule.Color.HoverGreen,
 	[ConnectionState.Connecting] = ConstantsModule.Color.WarningYellow,
 	[ConnectionState.Reconnecting] = ConstantsModule.Color.WarningYellow,
 	[ConnectionState.Disconnected] = ConstantsModule.Color.ErrorRed
 }
 
-local function _(p1)
+local function orUnknown(ConnectionStateFromIceResult) --[[ Line: 30 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: Text (copy)
-	return if p1 == nil or p1 == "" then Text.Unknown else p1
+	return if ConnectionStateFromIceResult == nil or ConnectionStateFromIceResult == "" then Text.Unknown else ConnectionStateFromIceResult
 end
 
 local function StatusCell(p1)
 	-- upvalues: VoiceDebugRoleConstantsModule (copy), RoactModule (copy), ConstantsModule (copy), CellLabelModule (copy)
-	local NewSTATUSDOTSIZE = VoiceDebugRoleConstantsModule.STATUS_DOT_SIZE + VoiceDebugRoleConstantsModule.STATUS_DOT_GAP
+	local NewStatusDotSize = VoiceDebugRoleConstantsModule.STATUS_DOT_SIZE + VoiceDebugRoleConstantsModule.STATUS_DOT_GAP
 	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -43,36 +46,39 @@ local function StatusCell(p1)
 		}),
 		Value = RoactModule.createElement(CellLabelModule, {
 			text = p1.text,
-			size = UDim2.new(1, -NewSTATUSDOTSIZE, 1, 0),
-			pos = UDim2.new(0, NewSTATUSDOTSIZE, 0, 0)
+			size = UDim2.new(1, -NewStatusDotSize, 1, 0),
+			pos = UDim2.new(0, NewStatusDotSize, 0, 0)
 		})
 	})
 end
 
 local function LegRow(p1)
-	-- upvalues: RoactModule (copy), VoiceDebugRoleConstantsModule (copy), CellLabelModule (copy), _UDim (copy), Text (copy), _UDim1 (copy)
+	-- upvalues: RoactModule (copy), VoiceDebugRoleConstantsModule (copy), CellLabelModule (copy), _UDim (copy), Text (copy), _UDim1 (copy), orUnknown (copy)
+	local CreateElementFunction1 = RoactModule.createElement
+	local Properties = {
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, 0, 0, VoiceDebugRoleConstantsModule.ROW_HEIGHT),
+		LayoutOrder = p1.layoutOrder
+	}
+	local CreateElementFunction = RoactModule.createElement
 	local Publish = p1.publish
-	local config = {
-		text = if Publish == nil or Publish == "" then Text.Unknown else Publish,
+	local Data = {
+		text = orUnknown(Publish),
 		size = UDim2.new(_UDim1, UDim.new(1, 0)),
 		pos = UDim2.new(_UDim, UDim.new(0, 0))
 	}
 	local Subscribe = p1.subscribe
 	
-	return RoactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, VoiceDebugRoleConstantsModule.ROW_HEIGHT),
-		LayoutOrder = p1.layoutOrder
-	}, {
+	return CreateElementFunction1("Frame", Properties, {
 		Label = RoactModule.createElement(CellLabelModule, {
 			text = p1.label,
 			size = UDim2.new(_UDim, UDim.new(1, 0)),
 			pos = UDim2.new(0, 0, 0, 0),
 			textTruncate = Enum.TextTruncate.AtEnd
 		}),
-		Publish = RoactModule.createElement(CellLabelModule, config),
+		Publish = CreateElementFunction(CellLabelModule, Data),
 		Subscribe = RoactModule.createElement(CellLabelModule, {
-			text = if Subscribe == nil or Subscribe == "" then Text.Unknown else Subscribe,
+			text = orUnknown(Subscribe),
 			size = UDim2.new(_UDim1, UDim.new(1, 0)),
 			pos = UDim2.new(_UDim + _UDim1, UDim.new(0, 0))
 		})
@@ -137,7 +143,7 @@ local function TransportTable(p1)
 end
 
 return function(p1)
-	-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), VoiceDebugRoleDerivedModule (copy), RoactModule (copy), CollapsibleSectionModule (copy), Text (copy), VoiceDebugRoleConstantsModule (copy), CellLabelModule (copy), _UDim (copy), StatusCell (copy), config (copy), VoiceDebugViewerRoleModule (copy), TransportTable (copy)
+	-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), VoiceDebugRoleDerivedModule (copy), RoactModule (copy), CollapsibleSectionModule (copy), Text (copy), VoiceDebugRoleConstantsModule (copy), CellLabelModule (copy), _UDim (copy), StatusCell (copy), Map (copy), VoiceDebugViewerRoleModule (copy), TransportTable (copy), orUnknown (copy)
 	if ShouldShowVoiceDebugRoleViewsModule() then
 		local Connectivity = p1.connectivity or {}
 		local ViewerRole = p1.viewerRole
@@ -158,8 +164,8 @@ return function(p1)
 					pos = UDim2.new(0, 0, 0, 0)
 				}),
 				State = RoactModule.createElement(StatusCell, {
-					text = if ConnectionStateFromIceResult == nil or ConnectionStateFromIceResult == "" then Text.Unknown else ConnectionStateFromIceResult,
-					color = ConnectionStateFromIceResult and config[ConnectionStateFromIceResult],
+					text = orUnknown(ConnectionStateFromIceResult),
+					color = ConnectionStateFromIceResult and Map[ConnectionStateFromIceResult],
 					size = UDim2.new(UDim.new(1, 0) - _UDim, UDim.new(1, 0)),
 					pos = UDim2.new(_UDim, UDim.new(0, 0))
 				})

@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local RoduxModule = require(ProfilePlatform.Parent.Rodux)
 local GamesModule = require(ProfilePlatform.Rodux.Games)
 local ItemDetailsModule = require(ProfilePlatform.Rodux.ItemDetails)

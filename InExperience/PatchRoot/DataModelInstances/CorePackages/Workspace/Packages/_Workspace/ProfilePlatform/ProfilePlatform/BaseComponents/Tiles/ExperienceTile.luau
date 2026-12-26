@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -13,10 +16,10 @@ local GetDeepValueFunction = require(Parent.LuaSocialLibrariesDeps).SocialLibrar
 local _ = require(ProfilePlatform.Common.Types)
 local UseSetupImpressionsTileTaggingModule = require(ProfilePlatform.Hooks.useSetupImpressionsTileTagging)
 local GetRbxthumbWithTypeSizeAndOptionsFunction = UserLibModule.Utils.getRbxthumbWithTypeSizeAndOptions
-local t = {}
+local T = {}
 
 return function(p1)
-	-- upvalues: UseStyleFunction (copy), ReactModule (copy), UseSetupImpressionsTileTaggingModule (copy), Constants (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), FFlagProfilePlatformEnableExperiencesFooterModule (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), t (copy), ExperienceTileV3 (copy), GameStats (copy)
+	-- upvalues: UseStyleFunction (copy), ReactModule (copy), UseSetupImpressionsTileTaggingModule (copy), Constants (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), FFlagProfilePlatformEnableExperiencesFooterModule (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), T (copy), ExperienceTileV3 (copy), GameStats (copy)
 	local UseStyleResult = UseStyleFunction()
 	local UseRefResult = ReactModule.useRef(nil)
 	UseSetupImpressionsTileTaggingModule(UseRefResult, p1.impressionsTag, p1.index)
@@ -26,8 +29,8 @@ return function(p1)
 	
 	if FFlagProfilePlatformEnableExperiencesFooterModule1 then
 		v1 = UseSelectorFunction(function(p2)
-			-- upvalues: GetDeepValueFunction (upval), t (upval)
-			return GetDeepValueFunction(p2, "GameVotes") or t
+			-- upvalues: GetDeepValueFunction (upval), T (upval)
+			return GetDeepValueFunction(p2, "GameVotes") or T
 		end)[p1.item.experienceId]
 	end
 	return ReactModule.createElement("Frame", {

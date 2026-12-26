@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local _ = require(DataHydration.DataHydrationTypes)
 local _ = require(script.Parent.SduiFriendRecommendationTypes)
@@ -36,8 +39,8 @@ return function()
 			DataCacheModule.replaceItems(List)
 			T = {}
 			
-			for i1 in List do
-				T[i1] = true
+			for i in List do
+				T[i] = true
 			end
 		end,
 		dispose = function()

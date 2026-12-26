@@ -1,4 +1,7 @@
-﻿local DefaultBodyColorRangesModule = require(script:FindFirstAncestor("AvatarWorkshop").Constants.DefaultBodyColorRanges)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local DefaultBodyColorRangesModule = require(script:FindFirstAncestor("AvatarWorkshop").Constants.DefaultBodyColorRanges)
 local v1 = nil
 
 local function getDistanceAndScaleBetweenColors(p1, p2, p3)
@@ -22,23 +25,23 @@ end
 
 local function getDistanceAndScaleForRange(Range, p1)
 	-- upvalues: getDistanceAndScaleBetweenColors (copy)
-	local v2 = 10
-	local v3 = 0
+	local A = 10
+	local BestI = 0
 	
 	for i = 1, #Range - 1 do
 		local DistanceAndScaleBetweenColors, DistanceAndScaleBetweenColors2 = getDistanceAndScaleBetweenColors(Range[i], Range[i + 1], p1)
 		
-		if DistanceAndScaleBetweenColors < v2 then
-			v2 = DistanceAndScaleBetweenColors
-			v3 = (i - 1 + DistanceAndScaleBetweenColors2) / (#Range - 1)
+		if DistanceAndScaleBetweenColors < A then
+			A = DistanceAndScaleBetweenColors
+			BestI = (i - 1 + DistanceAndScaleBetweenColors2) / (#Range - 1)
 		end
 	end
-	return v2, v3
+	return A, BestI
 end
 
-local SkinColorSliderUtils = {
-	colorAt = function(RangeToColorSequenceResult, Value: number)
-		local Keypoints = RangeToColorSequenceResult.Keypoints
+local Module = {
+	colorAt = function(Sequence, Value: number)
+		local Keypoints = Sequence.Keypoints
 		local ClampedValue = math.clamp(Value, 0, 1)
 		
 		if ClampedValue <= Keypoints[1].Time then
@@ -76,10 +79,10 @@ local SkinColorSliderUtils = {
 	end
 }
 
-function SkinColorSliderUtils.getDefaultRangeStructs()
-	-- upvalues: v1 (ref), SkinColorSliderUtils (copy), DefaultBodyColorRangesModule (copy)
+function Module.getDefaultRangeStructs()
+	-- upvalues: v1 (ref), Module (copy), DefaultBodyColorRangesModule (copy)
 	if v1 == nil then
-		local ConvertDefaultBodyColorRangesResult = SkinColorSliderUtils.convertDefaultBodyColorRanges(DefaultBodyColorRangesModule)
+		local ConvertDefaultBodyColorRangesResult = Module.convertDefaultBodyColorRanges(DefaultBodyColorRangesModule)
 		v1 = ConvertDefaultBodyColorRangesResult
 		
 		return ConvertDefaultBodyColorRangesResult
@@ -88,42 +91,47 @@ function SkinColorSliderUtils.getDefaultRangeStructs()
 	end
 end
 
-function SkinColorSliderUtils.getRangeById(RangeId, List)
-	for _, value in List do
-		if value.rangeId == RangeId then
-			return value.range
+function Module.getRangeById(RangeId, List)
+	for _, Value in List do
+		if Value.rangeId == RangeId then
+			return Value.range
 		end
 	end
 	return nil
 end
 
-function SkinColorSliderUtils.rangeToColorSequence(Entry): ColorSequence
+function Module.rangeToColorSequence(Entry): ColorSequence
 	if #Entry == 1 then
 		return ColorSequence.new(Entry[1])
 	end
 	local Buffer = table.create(#Entry)
 	
-	for i, value in Entry do
-		Buffer[i] = ColorSequenceKeypoint.new((i - 1) / (#Entry - 1), value)
+	for i, Value in Entry do
+		Buffer[i] = ColorSequenceKeypoint.new((i - 1) / (#Entry - 1), Value)
 	end
 	return ColorSequence.new(Buffer)
 end
 
-function SkinColorSliderUtils.getColorAtValueInRange(RangeById, p2)
-	-- upvalues: SkinColorSliderUtils (copy)
-	return SkinColorSliderUtils.colorAt(SkinColorSliderUtils.rangeToColorSequence(RangeById), p2)
+function Module.getColorAtValueInRange(RangeById, p2)
+	-- upvalues: Module (copy)
+	return Module.colorAt(Module.rangeToColorSequence(RangeById), p2)
 end
 
-function SkinColorSliderUtils.getSwatchDisplayColorForRangeId(p2, p3)
-	-- upvalues: SkinColorSliderUtils (copy)
-	local RangeById = SkinColorSliderUtils.getRangeById(p2, p3 or SkinColorSliderUtils.getDefaultRangeStructs())
+function Module.getSwatchDisplayColorForRangeId(p2, p3)
+	-- upvalues: Module (copy)
+	local p4 = p3 or Module.getDefaultRangeStructs()
+	local RangeById = Module.getRangeById(p2, p4)
 	
-	return if RangeById == nil then nil else SkinColorSliderUtils.getColorAtValueInRange(RangeById, 0.5)
+	if RangeById == nil then
+		return nil
+	else
+		return Module.getColorAtValueInRange(RangeById, 0.5)
+	end
 end
 
-function SkinColorSliderUtils.getFallbackSkinColorSelection(p2)
-	-- upvalues: SkinColorSliderUtils (copy)
-	local Entry = (p2 or SkinColorSliderUtils.getDefaultRangeStructs())[9]
+function Module.getFallbackSkinColorSelection(p2)
+	-- upvalues: Module (copy)
+	local Entry = (p2 or Module.getDefaultRangeStructs())[9]
 	
 	if Entry == nil then
 		return nil, 0.5
@@ -132,22 +140,22 @@ function SkinColorSliderUtils.getFallbackSkinColorSelection(p2)
 	end
 end
 
-function SkinColorSliderUtils.findRangeAndSliderValueForColor3(p2, List)
+function Module.findRangeAndSliderValueForColor3(p2, List)
 	-- upvalues: getDistanceAndScaleForRange (copy)
-	local v4 = 10
-	local v5 = 0
+	local A = 10
+	local BestMatch = 0
 	local RangeId = nil
 	
-	for _, value in List do
-		local DistanceAndScaleForRange, DistanceAndScaleForRange2 = getDistanceAndScaleForRange(value.range, p2)
+	for _, Value in List do
+		local DistanceAndScaleForRange, DistanceAndScaleForRange2 = getDistanceAndScaleForRange(Value.range, p2)
 		
-		if DistanceAndScaleForRange < v4 then
-			v4 = DistanceAndScaleForRange
-			v5 = DistanceAndScaleForRange2
-			RangeId = value.rangeId
+		if DistanceAndScaleForRange < A then
+			A = DistanceAndScaleForRange
+			BestMatch = DistanceAndScaleForRange2
+			RangeId = Value.rangeId
 		end
 	end
-	return RangeId, v5
+	return RangeId, BestMatch
 end
 
-return SkinColorSliderUtils
+return Module

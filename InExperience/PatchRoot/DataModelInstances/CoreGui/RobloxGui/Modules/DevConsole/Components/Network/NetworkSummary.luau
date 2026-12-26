@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local SummaryHeaderNames = ConstantsModule.NetworkFormatting.SummaryHeaderNames
 local SummaryCellWidths = ConstantsModule.NetworkFormatting.SummaryCellWidths
@@ -12,8 +15,8 @@ local CellLabelModule = require(script.Parent.Parent.Parent.Components.CellLabel
 local HeaderButtonModule = require(script.Parent.Parent.Parent.Components.HeaderButton)
 local Total = 0
 
-for _, summaryCellWidth in pairs(SummaryCellWidths) do
-	Total += summaryCellWidth
+for _, SummaryCellWidth in pairs(SummaryCellWidths) do
+	Total += SummaryCellWidth
 end
 local Negated = -Total
 local List = {}
@@ -23,25 +26,25 @@ table.insert(List, UDim2.new(0, CellPadding, 0, 0))
 table.insert(List1, UDim2.new(1, -Total - CellPadding, 0, HeaderFrameHeight))
 table.insert(List2, UDim2.new(1, -Total - CellPadding, 0, EntryFrameHeight))
 
-for _, summaryCellWidth1 in ipairs(SummaryCellWidths) do
+for _, SummaryCellWidth1 in ipairs(SummaryCellWidths) do
 	table.insert(List, UDim2.new(1, Negated + CellPadding, 0, 0))
-	table.insert(List1, UDim2.new(0, summaryCellWidth1 - CellPadding, 0, HeaderFrameHeight))
-	table.insert(List2, UDim2.new(0, summaryCellWidth1 - CellPadding, 0, EntryFrameHeight))
-	Negated += summaryCellWidth1
+	table.insert(List1, UDim2.new(0, SummaryCellWidth1 - CellPadding, 0, HeaderFrameHeight))
+	table.insert(List2, UDim2.new(0, SummaryCellWidth1 - CellPadding, 0, EntryFrameHeight))
+	Negated += SummaryCellWidth1
 end
-local t = {}
+local T = {}
 
 for i, Vector in ipairs(List) do
-	t[i] = UDim2.new(Vector.X.Scale, Vector.X.Offset - CellPadding, Vector.Y.Scale, Vector.Y.Offset)
+	T[i] = UDim2.new(Vector.X.Scale, Vector.X.Offset - CellPadding, Vector.Y.Scale, Vector.Y.Offset)
 end
 local NetworkSummary = RoactModule.Component:extend("NetworkSummary")
 
 function NetworkSummary.render(p1)
-	-- upvalues: RoactModule (copy), LineWidth (copy), LineColor (copy), t (copy), HeaderFrameHeight (copy), SummaryHeaderNames (copy), HeaderButtonModule (copy), List1 (copy), List (copy), CellLabelModule (copy), EntryFrameHeight (copy), Text (copy)
+	-- upvalues: RoactModule (copy), LineWidth (copy), LineColor (copy), T (copy), HeaderFrameHeight (copy), SummaryHeaderNames (copy), HeaderButtonModule (copy), List1 (copy), List (copy), CellLabelModule (copy), EntryFrameHeight (copy), Text (copy)
 	local Width = p1.props.width
 	local HttpSummaryTable = p1.props.httpSummaryTable or {}
 	local LayoutOrder = p1.props.layoutOrder
-	local config = {
+	local Data = {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
@@ -49,7 +52,7 @@ function NetworkSummary.render(p1)
 			SortOrder = Enum.SortOrder.LayoutOrder
 		})
 	}
-	local config1 = {
+	local Data1 = {
 		UpperHorizontalLine = RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			Size = UDim2.new(1, 0, 0, LineWidth),
@@ -63,31 +66,27 @@ function NetworkSummary.render(p1)
 		})
 	}
 	
-	for i = 2, #t do
-		config1[string.format("VerticalLine_%d", i)] = RoactModule.createElement("Frame", {
+	for i = 2, #T do
+		Data1[string.format("VerticalLine_%d", i)] = RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			Size = UDim2.new(0, LineWidth, 0, HeaderFrameHeight),
-			Position = t[i],
+			Position = T[i],
 			BackgroundColor3 = LineColor
 		})
 	end
-	for i2, summaryHeaderName in ipairs(SummaryHeaderNames) do
-		config1[summaryHeaderName] = RoactModule.createElement(HeaderButtonModule, {
-			text = summaryHeaderName,
-			size = List1[i2],
-			pos = List[i2]
-		})
+	for i, SummaryHeaderName in ipairs(SummaryHeaderNames) do
+		Data1[SummaryHeaderName] = RoactModule.createElement(HeaderButtonModule, { text = SummaryHeaderName, size = List1[i], pos = List[i] })
 	end
-	config.Header = RoactModule.createElement("Frame", {
+	Data.Header = RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		LayoutOrder = 1,
 		Size = UDim2.new(0, Width, 0, HeaderFrameHeight)
-	}, config1)
-	local v1 = 0
+	}, Data1)
+	local A = 0
 	
 	for _, Frames in pairs(HttpSummaryTable) do
-		v1 += 1
-		local config2 = {
+		A += 1
+		local Data2 = {
 			RequestType = RoactModule.createElement(CellLabelModule, {
 				text = Frames.RequestType,
 				size = List1[1],
@@ -126,37 +125,37 @@ function NetworkSummary.render(p1)
 			})
 		}
 		
-		for i1 = 2, #t do
-			config2[string.format("VerticalLine_%d", i1)] = RoactModule.createElement("Frame", {
+		for i1 = 2, #T do
+			Data2[string.format("VerticalLine_%d", i1)] = RoactModule.createElement("Frame", {
 				BorderSizePixel = 0,
 				Size = UDim2.new(0, LineWidth, 1, 0),
-				Position = t[i1],
+				Position = T[i1],
 				BackgroundColor3 = LineColor
 			})
 		end
-		config[Frames.RequestType] = RoactModule.createElement("Frame", {
+		Data[Frames.RequestType] = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.new(0, Width, 0, EntryFrameHeight),
-			LayoutOrder = v1 + 1
-		}, config2)
+			LayoutOrder = A + 1
+		}, Data2)
 	end
-	if v1 == 0 then
-		config.Padding = RoactModule.createElement("TextLabel", {
+	if A == 0 then
+		Data.Padding = RoactModule.createElement("TextLabel", {
 			Text = "No Summary Data Found",
 			BackgroundTransparency = 1,
 			LayoutOrder = 2,
 			Size = UDim2.new(0, Width, 0, EntryFrameHeight),
 			TextColor3 = Text
 		})
-		v1 = 1
+		A = 1
 	end
 	return RoactModule.createElement("ScrollingFrame", {
 		ScrollingEnabled = false,
 		ScrollBarThickness = 0,
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, v1 * EntryFrameHeight + HeaderFrameHeight),
+		Size = UDim2.new(1, 0, 0, A * EntryFrameHeight + HeaderFrameHeight),
 		LayoutOrder = LayoutOrder
-	}, config)
+	}, Data)
 end
 
 return NetworkSummary

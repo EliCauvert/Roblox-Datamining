@@ -1,4 +1,7 @@
-﻿local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local _ = require(BulkPurchaseApp.Store.Types)
 local PurchasableStateEnumModule = require(BulkPurchaseApp.Enums.PurchasableStateEnum)
 local CreatePurchasableItemModule = require(script.Parent.createPurchasableItem)
@@ -14,15 +17,15 @@ return function(p1)
 	local UnpurchasableItems = {}
 	
 	if p1.itemData then
-		for _, value in p1.itemData do
-			if value.purchasableState == PurchasableStateEnumModule.Purchasable then
-				table.insert(Items, CreatePurchasableItemModule(value))
+		for _, Value in p1.itemData do
+			if Value.purchasableState == PurchasableStateEnumModule.Purchasable then
+				table.insert(Items, CreatePurchasableItemModule(Value))
 				
-				if value.ownedCount and value.ownedCount > 0 then
-					table.insert(OwnedItems, CreateOwnedItemModule(value))
+				if Value.ownedCount and Value.ownedCount > 0 then
+					table.insert(OwnedItems, CreateOwnedItemModule(Value))
 				end
 			else
-				table.insert(UnpurchasableItems, CreateUnpurchasableItemModule(value))
+				table.insert(UnpurchasableItems, CreateUnpurchasableItemModule(Value))
 			end
 		end
 	end

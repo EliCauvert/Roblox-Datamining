@@ -1,11 +1,14 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local ConstantsInterfaceModule = require(Parent.ConstantsInterface)
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 local FetchAllDesiredDataModule = require(Parent.validationSystem.dataFetchModules.FetchAllDesiredData)
-local config = {
+local Data = {
 	ColorMap = game:DefineFastInt("AccessoryColorMapMaxSize", 1024),
 	MetalnessMap = game:DefineFastInt("AccessoryMetalnessMapMaxSize", 256),
 	NormalMap = game:DefineFastInt("AccessoryNormalMapMaxSize", 256),
@@ -22,7 +25,7 @@ return {
 	conditionalData = { ValidationEnumsModule.SharedDataMember.meshTextures },
 	expectedFailures = {},
 	run = function(p1, p2)
-		-- upvalues: FetchAllDesiredDataModule (copy), ValidationEnumsModule (copy), ConstantsInterfaceModule (copy), config (copy), UGCValidationService (copy), ErrorSourceStringsModule (copy)
+		-- upvalues: FetchAllDesiredDataModule (copy), ValidationEnumsModule (copy), ConstantsInterfaceModule (copy), Data (copy), UGCValidationService (copy), ErrorSourceStringsModule (copy)
 		local RootInstance = p2.rootInstance
 		local AssetType = p2.uploadEnum.assetType
 		local MeshTextures = p2.meshTextures
@@ -55,7 +58,7 @@ return {
 							local MeshTextureEntry = MeshTexture[FieldName]
 							
 							if MeshTextureEntry and MeshTextureEntry.editable then
-								local TextureLimit = if AssetType then ConstantsInterfaceModule.getTextureLimit(AssetType, SurfaceAppearance, FieldName) else config[FieldName]
+								local TextureLimit = if AssetType then ConstantsInterfaceModule.getTextureLimit(AssetType, SurfaceAppearance, FieldName) else Data[FieldName]
 								local Success, Result = pcall(function()
 									-- upvalues: UGCValidationService (upval), MeshTextureEntry (copy)
 									return UGCValidationService:GetEditableImageSize(MeshTextureEntry.editable)

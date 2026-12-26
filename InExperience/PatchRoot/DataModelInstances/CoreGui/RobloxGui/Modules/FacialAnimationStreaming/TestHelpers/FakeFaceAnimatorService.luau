@@ -1,17 +1,20 @@
-﻿local CreateFakeSignalModule = require(script.Parent.createFakeSignal)
-local FakeFaceAnimatorService = {}
-FakeFaceAnimatorService.__index = FakeFaceAnimatorService
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
 
-function FakeFaceAnimatorService.new()
-	-- upvalues: FakeFaceAnimatorService (copy)
+local CreateFakeSignalModule = require(script.Parent.createFakeSignal)
+local Module = {}
+Module.__index = Module
+
+function Module.new()
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		VideoAnimationEnabled = false,
 		AudioAnimationEnabled = false,
 		_signals = {}
-	}, FakeFaceAnimatorService))
+	}, Module))
 end
 
-function FakeFaceAnimatorService:GetPropertyChangedSignal(p1)
+function Module:GetPropertyChangedSignal(p1)
 	-- upvalues: CreateFakeSignalModule (copy)
 	if not self._signals[p1] then
 		self._signals[p1] = CreateFakeSignalModule()
@@ -19,7 +22,7 @@ function FakeFaceAnimatorService:GetPropertyChangedSignal(p1)
 	return self._signals[p1]
 end
 
-function FakeFaceAnimatorService:set(Key, p1)
+function Module:set(Key, p1)
 	if self[Key] == p1 then return end
 	self[Key] = p1
 	local Signal = self._signals[Key]
@@ -29,10 +32,10 @@ function FakeFaceAnimatorService:set(Key, p1)
 	end
 end
 
-function FakeFaceAnimatorService:getListenerCount(p1)
+function Module:getListenerCount(p1)
 	local Signal = self._signals[p1]
 	
 	return if Signal then Signal:getListenerCount() else 0
 end
 
-return FakeFaceAnimatorService
+return Module

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -14,25 +17,28 @@ end
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoduxModule = require(CorePackages.Packages.Rodux)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
+local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local SignalsModule = require(CorePackages.Packages.Signals)
 local InExperienceTopBarModule = require(CorePackages.Workspace.Packages.InExperienceTopBar)
 local ColorMode = require(CorePackages.Packages.Foundation).Enums.ColorMode
 local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Actions = Parent.Actions
+local Components = Parent.Components
 local Reducers = Parent.Reducers
 local Thunks = Parent.Thunks
+local Utility = Parent.Utility
 local FFlagEnableNewBackpack = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableNewBackpack
 local Features = if FFlagEnableNewBackpack then require(CorePackages.Workspace.Packages.System).Features else nil
 local BackpackScriptModule = if FFlagEnableNewBackpack then nil else require(Parent1.BackpackScript)
 local TenFootInterfaceModule = require(Parent1.TenFootInterface)
 local ConstantsModule = require(Parent1.TopBar.Constants)
 local FFlagTopBarSignalizeSetCores = InExperienceTopBarModule.Flags.FFlagTopBarSignalizeSetCores
-local Constants = require(CorePackages.Packages.UIBlox).App.Style.Constants
+local Constants = UIBloxModule.App.Style.Constants
 local UiModeStyleProvider = require(CorePackages.Workspace.Packages.Style).UiModeStyleProvider
-local CanPlayEmotesModule = require(Parent.Utility.CanPlayEmotes)
+local CanPlayEmotesModule = require(Utility.CanPlayEmotes)
 local ConstantsModule1 = require(Parent.Constants)
-local EmotesMenuModule = require(Parent.Components.EmotesMenu)
+local EmotesMenuModule = require(Components.EmotesMenu)
 local EmotesMenuReducerModule = require(Reducers.EmotesMenuReducer)
 local OpenMenuModule = require(Thunks.OpenMenu)
 local HideMenuModule = require(Actions.HideMenu)
@@ -45,7 +51,7 @@ local SetLocaleModule = require(Actions.SetLocale)
 local Module = {}
 Module.__index = Module
 
-local function _(): boolean
+local function isClient(): boolean
 	-- upvalues: RunService (copy)
 	return RunService:IsClient() and (not RunService:IsEdit() and not RunService:IsRunMode())
 end
@@ -75,8 +81,6 @@ function Module:setTopBarEnabled(TopBarEnabled)
 	
 	if TopBarEnabled and CoreGuiEnabled and self.canPlayEmotes then
 		self:_mount()
-		
-		return
 	else
 		self:_unmount()
 	end
@@ -92,8 +96,6 @@ function Module._connectCoreGuiListeners(p1)
 				p1:close()
 			end
 		end)
-		
-		return
 	else
 		BackpackScriptModule.StateChanged.Event:Connect(function(p2)
 			-- upvalues: p1 (copy)
@@ -125,8 +127,6 @@ function Module._connectApiListeners(p1)
 		if IsOpen then
 			if not p1:isOpen() then
 				p1:open()
-				
-				return
 			end
 		elseif p1:isOpen() then
 			p1:close()
@@ -189,8 +189,6 @@ function Module:_onHumanoidDescriptionChanged(HumanoidDescription)
 				self:_onHumanoidDescriptionChanged(nil)
 			end
 		end)
-		
-		return
 	else
 		self:_onEquippedEmotesChanged({})
 		self:_onEmotesChanged({})
@@ -272,8 +270,6 @@ function Module:_connectListeners()
 		
 		if CanPlayEmotes and self.topBarEnabled and CoreGuiEnabled then
 			self:_mount()
-			
-			return
 		else
 			self:_unmount()
 		end
@@ -307,9 +303,10 @@ function Module:_mount()
 	}
 	
 	if not self.instance then
-		self.instance = RoactModule.mount(RoactModule.createElement("Folder", { Name = "EmotesMenu" }, (RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = self.store }, {
+		local Element = RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = self.store }, {
 			StyleProvider = RoactModule.createElement(UiModeStyleProvider, { style = Style }, { EmotesMenu = RoactModule.createElement(EmotesMenuModule) })
-		}))), RobloxGui, "EmotesMenu")
+		})
+		self.instance = RoactModule.mount(RoactModule.createElement("Folder", { Name = "EmotesMenu" }, Element), RobloxGui, "EmotesMenu")
 		self.MenuIsVisible = true
 		self.MenuVisibilityChanged:Fire(true)
 	end
@@ -327,36 +324,36 @@ end
 
 function Module.new()
 	-- upvalues: Module (copy), CanPlayEmotesModule (copy), RoduxModule (copy), EmotesMenuReducerModule (copy), RunService (copy), SetLocaleModule (copy), LocalizationService (copy), TenFootInterfaceModule (copy), SetLayoutModule (copy), ConstantsModule1 (copy), ConstantsModule (copy), RobloxGui (copy), SetGuiInsetModule (copy)
-	local self = setmetatable({}, Module)
-	self.canPlayEmotes = CanPlayEmotesModule.Value
-	self.topBarEnabled = true
-	self.EmotesMenuToggled = Instance.new("BindableEvent")
-	self.MenuIsVisible = false
-	self.MenuVisibilityChanged = Instance.new("BindableEvent")
-	self.EmotesLoaded = Instance.new("BindableEvent")
-	self.store = RoduxModule.Store.new(EmotesMenuReducerModule, {}, { RoduxModule.thunkMiddleware })
+	local Meta = setmetatable({}, Module)
+	Meta.canPlayEmotes = CanPlayEmotesModule.Value
+	Meta.topBarEnabled = true
+	Meta.EmotesMenuToggled = Instance.new("BindableEvent")
+	Meta.MenuIsVisible = false
+	Meta.MenuVisibilityChanged = Instance.new("BindableEvent")
+	Meta.EmotesLoaded = Instance.new("BindableEvent")
+	Meta.store = RoduxModule.Store.new(EmotesMenuReducerModule, {}, { RoduxModule.thunkMiddleware })
 	
 	if not RunService:IsClient() or (RunService:IsEdit() or RunService:IsRunMode()) then
-		return self
+		return Meta
 	end
-	self.store.changed:connect(function(Value, p1)
-		-- upvalues: self (copy)
-		self:_onStateChanged(Value, p1)
+	Meta.store.changed:connect(function(Value, p1)
+		-- upvalues: Meta (copy)
+		Meta:_onStateChanged(Value, p1)
 	end)
-	self.store:dispatch(SetLocaleModule(LocalizationService.RobloxLocaleId))
+	Meta.store:dispatch(SetLocaleModule(LocalizationService.RobloxLocaleId))
 	
 	if TenFootInterfaceModule:IsEnabled() then
-		self.store:dispatch(SetLayoutModule(ConstantsModule1.Layout.TenFoot))
+		Meta.store:dispatch(SetLayoutModule(ConstantsModule1.Layout.TenFoot))
 	end
 	local ApplyDisplayScaleResult = ConstantsModule.ApplyDisplayScale(ConstantsModule.TopBarHeight)
 	
 	if not RobloxGui.IgnoreGuiInset then
-		self.store:dispatch(SetGuiInsetModule(ApplyDisplayScaleResult))
+		Meta.store:dispatch(SetGuiInsetModule(ApplyDisplayScaleResult))
 	end
-	self:_mount()
-	self:_connectListeners()
+	Meta:_mount()
+	Meta:_connectListeners()
 	
-	return self
+	return Meta
 end
 
 return Module.new()

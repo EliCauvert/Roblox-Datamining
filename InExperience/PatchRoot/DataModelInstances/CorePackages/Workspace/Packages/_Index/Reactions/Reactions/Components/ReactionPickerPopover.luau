@@ -1,4 +1,7 @@
-﻿local Reactions = script:FindFirstAncestor("Reactions")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Reactions = script:FindFirstAncestor("Reactions")
 local Parent = Reactions.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
@@ -17,13 +20,13 @@ local Radius = FoundationModule.Enums.Radius
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = "NavigateBack",
 	[Enum.KeyCode.Escape] = "NavigateBack"
 }
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseReactionDragSelectModule (copy), UsePressGesturesModule (copy), ToGuiSpaceModule (copy), ReactModule (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), Popover (copy), PopoverSide (copy), Radius (copy), ReactionPickerModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseReactionDragSelectModule (copy), UsePressGesturesModule (copy), ToGuiSpaceModule (copy), ReactModule (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), Popover (copy), PopoverSide (copy), Radius (copy), ReactionPickerModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseReactionDragSelectModuleResult = UseReactionDragSelectModule(p1.onReactionSelected)
 	local OnOpenFunction = p1.onOpen
@@ -60,7 +63,7 @@ return function(p1)
 				isAutoFocusRoot = true,
 				surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.ContextualMenu,
 				isFocusable = p1.isOpen,
-				eventMap = EventMap,
+				eventMap = Map,
 				eventHandlers = ReactModule.useMemo(function()
 					-- upvalues: InputHandlersModule (upval), OnDismissFunction (copy)
 					return {

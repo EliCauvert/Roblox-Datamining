@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local UIBloxModule = require(Parent1.UIBlox)
@@ -24,10 +27,9 @@ return function(p1)
 	local PaddingTop = p1.paddingTop
 	local PaddingBottom = p1.paddingBottom
 	local OnMedia = p1.onMedia
-	
-	return ReactModule.createElement(AppHeaderBarComponentModule, (CryoModule.Dictionary.join(p1, (ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseBreakpointXOrLargerResult1 (copy), IsUsePreferredInputResultMatch (copy), CryoModule (upval), ShouldRenderCenter (copy), PaddingTop (copy), Tokens (copy), PaddingBottom (copy), OnMedia (copy), ShouldRenderTitle (copy), UseBreakpointXOrLargerResult (copy), IsTitleCentered (copy), TitleFontStyle (copy), UtilitiesGap (copy)
-		local config = {
+		local Data = {
 			title = if UseBreakpointXOrLargerResult1 and IsUsePreferredInputResultMatch then CryoModule.None else nil,
 			renderCenter = if UseBreakpointXOrLargerResult1 and not IsUsePreferredInputResultMatch then nil elseif ShouldRenderCenter then nil else CryoModule.None,
 			renderUserInfo = if UseBreakpointXOrLargerResult1 then nil else CryoModule.None,
@@ -39,17 +41,19 @@ return function(p1)
 		}
 		
 		if ShouldRenderTitle then
-			config.title = nil
+			Data.title = nil
 		end
 		local HeadingLarge = if UseBreakpointXOrLargerResult and not IsTitleCentered then Tokens.Typography.HeadingLarge else Tokens.Typography.HeadingSmall
-		config.titleFontStyle = if TitleFontStyle then nil else HeadingLarge
+		Data.titleFontStyle = if TitleFontStyle then nil else HeadingLarge
 		local _UDim: UDim = if UseBreakpointXOrLargerResult then UDim.new(0, Tokens.Size.Size_600) else UDim.new(0, Tokens.Size.Size_400)
-		config.utilitiesGap = if UtilitiesGap then nil else _UDim
+		Data.utilitiesGap = if UtilitiesGap then nil else _UDim
 		
-		return config
+		return Data
 	end, {
 		UseBreakpointXOrLargerResult, UseBreakpointXOrLargerResult1,
 		IsUsePreferredInputResultMatch, Tokens, TitleFontStyle, ShouldRenderCenter,
 		IsTitleCentered, UtilitiesGap, PaddingTop, PaddingBottom, OnMedia
-	})))))
+	})
+	
+	return ReactModule.createElement(AppHeaderBarComponentModule, (CryoModule.Dictionary.join(p1, UseMemoResult)))
 end

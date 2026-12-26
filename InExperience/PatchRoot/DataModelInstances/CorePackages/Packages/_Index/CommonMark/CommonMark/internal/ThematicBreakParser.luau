@@ -1,4 +1,8 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
+local AbstractBlockParserModule = require(CommonMark.parser.block.AbstractBlockParser)
 local BlockContinueModule = require(CommonMark.parser.block.BlockContinue)
 local _ = require(CommonMark.parser.block.BlockParserFactory)
 local BlockStartModule = require(CommonMark.parser.block.BlockStart)
@@ -7,24 +11,22 @@ local NodesModule = require(CommonMark.node.Nodes)
 local _ = require(CommonMark.parser.block.ParserState)
 local ByteFunction = string.byte
 local SubFunction = string.sub
-local self = setmetatable({}, {
-	__index = require(CommonMark.parser.block.AbstractBlockParser)
-})
-self.__index = self
+local Meta = setmetatable({}, { __index = AbstractBlockParserModule })
+Meta.__index = Meta
 
-function self.new(Literal)
-	-- upvalues: NodesModule (copy), self (copy)
+function Meta.new(Literal)
+	-- upvalues: NodesModule (copy), Meta (copy)
 	local ThematicBreakResult = NodesModule.ThematicBreak()
 	ThematicBreakResult.literal = Literal
 	
-	return (setmetatable({ _block = ThematicBreakResult }, self))
+	return (setmetatable({ _block = ThematicBreakResult }, Meta))
 end
 
-function self:getBlock()
+function Meta:getBlock()
 	return self._block
 end
 
-function self:tryContinue(_)
+function Meta:tryContinue(_)
 	-- upvalues: BlockContinueModule (copy)
 	return BlockContinueModule.none()
 end
@@ -60,16 +62,20 @@ function Module.new()
 end
 
 function Module:tryStart(p1, _)
-	-- upvalues: BlockStartModule (copy), isThematicBreak (copy), SubFunction (copy), self (copy)
+	-- upvalues: BlockStartModule (copy), isThematicBreak (copy), SubFunction (copy), Meta (copy)
 	if p1:getIndent() >= 4 then
 		return BlockStartModule.none()
+	end
+	local NextNonSpaceIndex = p1:getNextNonSpaceIndex()
+	local Content = p1:getLine():getContent()
+	
+	if isThematicBreak(Content, NextNonSpaceIndex) then
+		return BlockStartModule.of(Meta.new((SubFunction(Content, p1:getIndex() + 1, #Content)))):atIndex(#Content)
 	else
-		local Content = p1:getLine():getContent()
-		
-		return if isThematicBreak(Content, (p1:getNextNonSpaceIndex())) then BlockStartModule.of(self.new((SubFunction(Content, p1:getIndex() + 1, #Content)))):atIndex(#Content) else BlockStartModule.none()
+		return BlockStartModule.none()
 	end
 end
 
-self.Factory = Module
+Meta.Factory = Module
 
-return self
+return Meta

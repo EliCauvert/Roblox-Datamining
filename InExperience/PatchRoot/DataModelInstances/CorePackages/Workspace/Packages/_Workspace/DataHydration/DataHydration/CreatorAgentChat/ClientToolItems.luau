@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local _ = require(script.Parent.types)
 local StudioAskUserToolModule = require(script.Parent.StudioAskUserTool)
 local StudioProposePlanToolModule = require(script.Parent.StudioProposePlanTool)
 local SubagentTasksModule = require(script.Parent.SubagentTasks)
@@ -15,8 +18,8 @@ return {
 	end,
 	getSubagentTasksCallOrder = function(p1)
 		-- upvalues: SubagentTasksModule (copy)
-		for i, activityItem in p1.activityItems do
-			if activityItem.kind == "tool_call" and activityItem.title == SubagentTasksModule.TOOL_NAME then
+		for i, ActivityItem in p1.activityItems do
+			if ActivityItem.kind == "tool_call" and ActivityItem.title == SubagentTasksModule.TOOL_NAME then
 				return i
 			end
 		end
@@ -51,12 +54,12 @@ return {
 			onPlanAccepted = if IsActive then p2 else nil
 		}
 	end,
-	makeSubagentTasksItem = function(SubagentTaskState, p2: number, IsActive)
+	makeSubagentTasksItem = function(SubagentTaskState, Scale: number, IsActive)
 		return {
 			kind = "subagent_tasks",
 			toolCallId = nil,
 			key = "subagent-tasks",
-			callOrder = p2 * 1000,
+			callOrder = Scale * 1000,
 			isActive = IsActive,
 			subagentTaskState = SubagentTaskState
 		}
@@ -90,11 +93,11 @@ return {
 		local FromTurnStateResult = SubagentTasksModule.fromTurnState(p2)
 		
 		if FromTurnStateResult ~= nil then
-			local v1 = 0
+			local A = 0
 			
-			for i1, activityItem in p2.activityItems do
-				if activityItem.kind == "tool_call" and activityItem.title == SubagentTasksModule.TOOL_NAME then
-					v1 = i1
+			for i1, ActivityItem in p2.activityItems do
+				if ActivityItem.kind == "tool_call" and ActivityItem.title == SubagentTasksModule.TOOL_NAME then
+					A = i1
 					break
 				end
 			end
@@ -103,7 +106,7 @@ return {
 				toolCallId = nil,
 				isActive = false,
 				key = "subagent-tasks",
-				callOrder = v1 * 1000,
+				callOrder = A * 1000,
 				subagentTaskState = FromTurnStateResult
 			})
 		end

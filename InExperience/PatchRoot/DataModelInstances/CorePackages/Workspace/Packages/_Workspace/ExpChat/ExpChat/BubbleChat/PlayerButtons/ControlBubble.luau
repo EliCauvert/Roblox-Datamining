@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
@@ -10,14 +13,14 @@ local UIBloxModule = require(Parent.UIBlox)
 local Images = UIBloxModule.App.ImageSet.Images
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local Image = require(Parent.Foundation).Image
-local v1 = 0.6
+local A = 0.6
 local _Vector2 = Vector2.new(-1, 0)
 local EnableChatMicPerfBinding = game:DefineFastFlag("EnableChatMicPerfBinding", false)
 local FFlagExpChatMicBubbleSingleImageModule = require(ExpChat.Flags.FFlagExpChatMicBubbleSingleImage)
 local ExpChatMicActivityHeartbeatIncrement = game:DefineFastInt("ExpChatMicActivityHeartbeatIncrement", 3)
 
 if game:DefineFastFlag("EnableDarkerShimmerTransparency", false) then
-	v1 = 0.4
+	A = 0.4
 end
 local GetFFlagExpChatEnableVoiceReverseNudgeModule = require(ExpChat.Flags.GetFFlagExpChatEnableVoiceReverseNudge)
 local GetFFlagExpChatUseVoiceParticipantsStoreFunction = SharedFlagsModule.GetFFlagExpChatUseVoiceParticipantsStore
@@ -29,7 +32,7 @@ local function createTweenShimmeringEffect(UseRefResult)
 end
 
 local function ControlBubble(Frame)
-	-- upvalues: FFlagExpChatMicBubbleSingleImageModule (copy), ReactModule (copy), GetVoiceIndicatorAssetNameModule (copy), Image (copy), EnableChatMicPerfBinding (copy), ImageSetLabel (copy), RunService (copy), ExpChatMicActivityHeartbeatIncrement (copy), createTweenShimmeringEffect (copy), _Vector2 (copy), GetFFlagExpChatUseVoiceParticipantsStoreFunction (copy), GetFFlagExpChatEnableVoiceReverseNudgeModule (copy), Images (copy), IsTenFootInterfaceFunction (copy), v1 (ref)
+	-- upvalues: FFlagExpChatMicBubbleSingleImageModule (copy), ReactModule (copy), GetVoiceIndicatorAssetNameModule (copy), Image (copy), EnableChatMicPerfBinding (copy), ImageSetLabel (copy), RunService (copy), ExpChatMicActivityHeartbeatIncrement (copy), createTweenShimmeringEffect (copy), _Vector2 (copy), GetFFlagExpChatUseVoiceParticipantsStoreFunction (copy), GetFFlagExpChatEnableVoiceReverseNudgeModule (copy), Images (copy), IsTenFootInterfaceFunction (copy), A (ref)
 	local UseBindingResult2 = nil
 	local IconAssetName = nil
 	local UseBindingResult = nil
@@ -125,7 +128,12 @@ local function ControlBubble(Frame)
 		end, { Frame.onActivated })
 	end
 	if not EnableChatMicPerfBinding and not FFlagExpChatMicBubbleSingleImageModule then
-		IconAssetName = Images[if GetFFlagExpChatEnableVoiceReverseNudgeModule() then Frame.iconAssetName or GetVoiceIndicatorAssetNameModule(Frame.voiceState, UseBindingResult, Frame.iconStyle, Frame.isUserToxic) else Frame.iconAssetName or GetVoiceIndicatorAssetNameModule(Frame.voiceState, UseBindingResult, Frame.iconStyle, false)]
+		local IconAssetName1 = Frame.iconAssetName or GetVoiceIndicatorAssetNameModule(Frame.voiceState, UseBindingResult, Frame.iconStyle, false)
+		
+		if GetFFlagExpChatEnableVoiceReverseNudgeModule() then
+			IconAssetName1 = Frame.iconAssetName or GetVoiceIndicatorAssetNameModule(Frame.voiceState, UseBindingResult, Frame.iconStyle, Frame.isUserToxic)
+		end
+		IconAssetName = Images[IconAssetName1]
 	end
 	return ReactModule.createElement("ImageButton", {
 		AnchorPoint = Vector2.new(0.5, 1),
@@ -159,20 +167,20 @@ local function ControlBubble(Frame)
 				ShimmerGradient = ReactModule.createElement("UIGradient", {
 					Rotation = -45,
 					Color = ColorSequence.new({
-						ColorSequenceKeypoint.new(0, Color3.new(v1, v1, v1)),
+						ColorSequenceKeypoint.new(0, Color3.new(A, A, A)),
 						ColorSequenceKeypoint.new(0.5, Color3.new(0.8, 0.8, 0.8)),
-						ColorSequenceKeypoint.new(1, Color3.new(v1, v1, v1))
+						ColorSequenceKeypoint.new(1, Color3.new(A, A, A))
 					}),
 					Enabled = Frame.voiceState == "Connecting",
 					Offset = _Vector2
 				}),
 				ActivityGradient = FFlagExpChatMicBubbleSingleImageModule and ReactModule.createElement("UIGradient", {
 					Rotation = 0,
-					Color = UseBindingResult:map(function(p1: number): ColorSequence
+					Color = UseBindingResult:map(function(Scale: number): ColorSequence
 						return ColorSequence.new({
 							ColorSequenceKeypoint.new(0, Color3.new(1, 1, 1)),
-							ColorSequenceKeypoint.new(p1 * 0.5, Color3.new(1, 1, 1)),
-							ColorSequenceKeypoint.new(p1 * 0.5 + 0.000001, Color3.new(0, 0, 0)),
+							ColorSequenceKeypoint.new(Scale * 0.5, Color3.new(1, 1, 1)),
+							ColorSequenceKeypoint.new(Scale * 0.5 + 0.000001, Color3.new(0, 0, 0)),
 							ColorSequenceKeypoint.new(1, Color3.new(0, 0, 0))
 						})
 					end),
@@ -184,4 +192,8 @@ local function ControlBubble(Frame)
 	})
 end
 
-return if GetFFlagExpChatUseVoiceParticipantsStoreFunction() then ReactModule.memo(WithSignalsDataModule(ControlBubble)) else ReactModule.memo(ControlBubble)
+if GetFFlagExpChatUseVoiceParticipantsStoreFunction() then
+	return ReactModule.memo(WithSignalsDataModule(ControlBubble))
+else
+	return ReactModule.memo(ControlBubble)
+end

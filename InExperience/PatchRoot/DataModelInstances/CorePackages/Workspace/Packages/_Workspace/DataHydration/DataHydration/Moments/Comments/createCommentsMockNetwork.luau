@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.5ms ]]
+
+local HttpService = game:GetService("HttpService")
 local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpClientModule = require(Parent.HttpClient)
@@ -9,36 +12,36 @@ local CommentFixturesModule = require(script.Parent.CommentFixtures)
 local MockCommentsPagesModule = require(script.Parent.MockCommentsPages)
 
 local function parseQuery(Text: string)
-	local t = {}
+	local T = {}
 	local FoundAt: number? = string.find(Text, "?", 1, true)
 	
 	if FoundAt == nil then
-		return t
+		return T
 	end
 	for i in string.gmatch(string.sub(Text, FoundAt + 1), "[^&]+") do
 		local Match, Match2 = string.match(i, "([^=]+)=?(.*)")
 		
 		if Match ~= nil then
-			t[Match] = Match2 or ""
+			T[Match] = Match2 or ""
 		end
 	end
-	return t
+	return T
 end
 
-local function _(Text: string): string
+local function feedItemIdFromCommentsUrl(Text: string): string --[[ Line: 54 | Recovered 3 calls inlined by the compiler ]]
 	return string.match(Text, "/moments/([^/]+)/comments") or "feed-1"
 end
 
-local _ = function(Text: string): string
+local function commentIdFromDeleteUrl(Text: string): string
 	return string.match(Text, "/comments/([^/?]+)$")
 end
 
-local _ = function(Text: string): string
+local function reactionIdsFromUrl(Text: string): string
 	return string.match(Text, "/moments/([^/]+)/comments/([^/]+)/reactions$")
 end
 
-local _ = function(p1, p2): string
-	return `{p1}:{p2}`
+local function commentKey(FeedItemId, CommentId): string --[[ Line: 67 | Recovered 9 calls inlined by the compiler ]]
+	return `{FeedItemId}:{CommentId}`
 end
 
 local function decodeBody(Body)
@@ -52,7 +55,7 @@ local function decodeBody(Body)
 	end
 end
 
-local _ = function(StatusCode, Input, Headers)
+local function json(StatusCode, Input, Headers)
 	-- upvalues: HttpService (copy)
 	return {
 		statusCode = StatusCode,
@@ -77,8 +80,8 @@ end
 local function cloneReactions(p1)
 	local Buffer = table.create(#p1.counts)
 	
-	for _, count in p1.counts do
-		table.insert(Buffer, table.clone(count))
+	for _, Count in p1.counts do
+		table.insert(Buffer, table.clone(Count))
 	end
 	return {
 		counts = Buffer,
@@ -98,109 +101,96 @@ local function scheduleDelay(Delay, p2)
 end
 
 return function(p2)
-	-- upvalues: CommentFixturesModule (copy), MockCommentsPagesModule (copy), toApiComment (copy), cloneReactions (copy), HttpClientModule (copy), decodeBody (copy), IsCanonicalNonzeroUuidModule (copy), HttpService (copy), parseQuery (copy), scheduleDelay (copy)
-	local P9 = p2 or {}
+	-- upvalues: CommentFixturesModule (copy), MockCommentsPagesModule (copy), toApiComment (copy), cloneReactions (copy), HttpClientModule (copy), decodeBody (copy), IsCanonicalNonzeroUuidModule (copy), HttpService (copy), parseQuery (copy), scheduleDelay (copy), commentKey (copy), feedItemIdFromCommentsUrl (copy)
+	local p3 = p2 or {}
 	local UnixTimestamp = DateTime.now().UnixTimestamp
 	local Comments = {}
-	local t = {}
-	local t1 = {}
-	local t2 = {}
-	local t3 = {}
+	local T = {}
+	local T1 = {}
+	local T2 = {}
+	local T3 = {}
 	
-	local function _(ApiComment)
-		-- upvalues: t2 (copy)
-		local Entry = t2[ApiComment.feedItemId]
+	local function indexVisibleComment(ApiComment) --[[ Line: 132 | Recovered 4 calls inlined by the compiler ]]
+		-- upvalues: T2 (copy)
+		local Entry = T2[ApiComment.feedItemId]
 		
 		if Entry == nil then
 			Entry = {}
-			t2[ApiComment.feedItemId] = Entry
+			T2[ApiComment.feedItemId] = Entry
 		end
 		Entry[ApiComment.commentId] = ApiComment
 	end
 	
-	local _ = function(p3, p4)
-		-- upvalues: t2 (copy), t1 (copy)
-		local Entry = t2[p3]
+	local function visibleComment(p4, CommentId) --[[ Line: 141 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: T2 (copy), T1 (copy), commentKey (upval)
+		local Entry = T2[p4]
 		
-		return if Entry == nil or t1[`{p3}:{p4}`] then nil else Entry[p4]
+		return if Entry == nil or T1[commentKey(p4, CommentId)] then nil else Entry[CommentId]
 	end
 	
-	for _, value in {
+	for _, Value in {
 		CommentFixturesModule.REACTION_IDS.feedItemId,
 		CommentFixturesModule.REACTION_IDS.otherFeedItemId
 	} do
-		for _, comment in MockCommentsPagesModule.reactionPage(value, UnixTimestamp).comments do
-			local Entry = t2[comment.feedItemId]
-			
-			if Entry == nil then
-				Entry = {}
-				t2[comment.feedItemId] = Entry
-			end
-			Entry[comment.commentId] = comment
+		for _, Comment in MockCommentsPagesModule.reactionPage(Value, UnixTimestamp).comments do
+			indexVisibleComment(Comment)
 		end
 	end
-	local function findComment(Match, Match1)
-		-- upvalues: t1 (copy), t2 (copy), MockCommentsPagesModule (upval), UnixTimestamp (copy)
-		if t1[`{Match}:{Match1}`] then
+	local function findComment(Str, Match)
+		-- upvalues: T1 (copy), T2 (copy), MockCommentsPagesModule (upval), UnixTimestamp (copy), visibleComment (copy), commentKey (upval)
+		if T1[commentKey(Str, Match)] then
 			return nil
 		end
-		local Entry = t2[Match]
-		local Entry1 = if Entry == nil or t1[`{Match}:{Match1}`] then nil else Entry[Match1]
+		local VisibleCommentResult = visibleComment(Str, Match)
 		
-		if Entry1 ~= nil then
-			return Entry1
+		if VisibleCommentResult ~= nil then
+			return VisibleCommentResult
 		end
-		for _, value in {
+		for _, Value in {
 			"",
 			MockCommentsPagesModule.EMPTY_HAS_MORE_CURSOR,
 			MockCommentsPagesModule.PAGE_3_CURSOR
 		} do
-			for _, comment in MockCommentsPagesModule.pageForCursor(Match, value, UnixTimestamp).comments do
-				if comment.commentId == Match1 then
-					return comment
+			for _, Comment in MockCommentsPagesModule.pageForCursor(Str, Value, UnixTimestamp).comments do
+				if Comment.commentId == Match then
+					return Comment
 				end
 			end
 		end
 		return nil
 	end
 	
-	local function pageWithMutations(Match, Cursor, PageForCursorResult)
-		-- upvalues: t (copy), t1 (copy), t2 (copy), toApiComment (upval), t3 (copy), P9 (copy), cloneReactions (upval)
+	local function pageWithMutations(Str, Cursor, PageForCursorResult)
+		-- upvalues: T (copy), T1 (copy), T2 (copy), toApiComment (upval), T3 (copy), p3 (copy), cloneReactions (upval), indexVisibleComment (copy), commentKey (upval)
 		local List = {}
 		
 		if Cursor == nil or Cursor == "" then
-			local Entry = t[Match]
+			local Entry = T[Str]
 			
 			if Entry ~= nil then
 				for _, ApiComment in Entry do
-					if not t1[`{ApiComment.feedItemId}:{ApiComment.commentId}`] then
+					if not T1[commentKey(ApiComment.feedItemId, ApiComment.commentId)] then
 						table.insert(List, ApiComment)
 					end
 				end
 			end
 		end
-		for _, comment in PageForCursorResult.comments do
-			if not t1[`{comment.feedItemId}:{comment.commentId}`] then
-				table.insert(List, comment)
+		for _, Comment in PageForCursorResult.comments do
+			if not T1[commentKey(Comment.feedItemId, Comment.commentId)] then
+				table.insert(List, Comment)
 			end
 		end
 		local Comments = {}
 		
-		for _, ApiComment1 in List do
-			local Entry = t2[ApiComment1.feedItemId]
+		for _, ApiComment in List do
+			indexVisibleComment(ApiComment)
+			local ApiComment1 = toApiComment(ApiComment)
+			local Entry = T3[commentKey(ApiComment.feedItemId, ApiComment.commentId)] or (p3.reactionProjectionsByCommentId or {})[ApiComment.commentId]
 			
-			if Entry == nil then
-				Entry = {}
-				t2[ApiComment1.feedItemId] = Entry
+			if Entry ~= nil then
+				ApiComment1.reactions = cloneReactions(Entry)
 			end
-			Entry[ApiComment1.commentId] = ApiComment1
-			local ApiComment2 = toApiComment(ApiComment1)
-			local Entry1 = t3[`{ApiComment1.feedItemId}:{ApiComment1.commentId}`] or (P9.reactionProjectionsByCommentId or {})[ApiComment1.commentId]
-			
-			if Entry1 ~= nil then
-				ApiComment2.reactions = cloneReactions(Entry1)
-			end
-			table.insert(Comments, ApiComment2)
+			table.insert(Comments, ApiComment1)
 		end
 		return {
 			comments = Comments,
@@ -213,13 +203,13 @@ return function(p2)
 		routes = {
 			{
 				pattern = "/reactions",
-				respond = function(p3)
-					-- upvalues: decodeBody (upval), IsCanonicalNonzeroUuidModule (upval), HttpService (upval), t2 (copy), t1 (copy), P9 (copy), CommentFixturesModule (upval), t3 (copy), cloneReactions (upval)
-					local Match, Match2 = string.match(p3.url, "/moments/([^/]+)/comments/([^/]+)/reactions$")
-					local DecodeBodyResult = decodeBody(p3.body)
+				respond = function(p4)
+					-- upvalues: decodeBody (upval), IsCanonicalNonzeroUuidModule (upval), HttpService (upval), T2 (copy), T1 (copy), p3 (copy), CommentFixturesModule (upval), T3 (copy), cloneReactions (upval), visibleComment (copy), commentKey (upval)
+					local Match, Match2 = string.match(p4.url, "/moments/([^/]+)/comments/([^/]+)/reactions$")
+					local DecodeBodyResult = decodeBody(p4.body)
 					
 					if Match == nil or Match2 == nil or not IsCanonicalNonzeroUuidModule(Match) or not IsCanonicalNonzeroUuidModule(Match2) or DecodeBodyResult.reactionType ~= "thumbsup" or not IsCanonicalNonzeroUuidModule(DecodeBodyResult.emoteId) then
-						local config = {
+						local Config = {
 							errorCode = "InvalidRequest",
 							message = "invalid reaction request"
 						}
@@ -227,14 +217,13 @@ return function(p2)
 						return {
 							statusCode = 400,
 							headers = nil,
-							responseBody = if config == nil then nil else HttpService:JSONEncode(config)
+							responseBody = if Config == nil then nil else HttpService:JSONEncode(Config)
 						}
 					end
-					local Entry = t2[Match]
-					local Entry1 = if Entry == nil or t1[`{Match}:{Match2}`] then nil else Entry[Match2]
+					local VisibleCommentResult = visibleComment(Match, Match2)
 					
-					if Entry1 == nil then
-						local config = {
+					if VisibleCommentResult == nil then
+						local Config = {
 							errorCode = "CommentNotFound",
 							message = "comment was not found for the requested moment"
 						}
@@ -242,10 +231,10 @@ return function(p2)
 						return {
 							statusCode = 404,
 							headers = nil,
-							responseBody = if config == nil then nil else HttpService:JSONEncode(config)
+							responseBody = if Config == nil then nil else HttpService:JSONEncode(Config)
 						}
 					end
-					local ReactionOutcome = P9.reactionOutcome or "success"
+					local ReactionOutcome = p3.reactionOutcome or "success"
 					
 					if ReactionOutcome == "timeout" then
 						error("createCommentsMockNetwork: simulated reaction timeout")
@@ -264,17 +253,17 @@ return function(p2)
 						
 						return {
 							statusCode = 429,
-							headers = { ["retry-after"] = P9.reactionRetryAfter or "10" },
+							headers = { ["retry-after"] = p3.reactionRetryAfter or "10" },
 							responseBody = if RateLimited == nil then nil else HttpService:JSONEncode(RateLimited)
 						}
 					end
-					local Text: string = `{Match}:{Match2}`
-					local CloneReactionsResult = cloneReactions(t3[Text] or ((P9.reactionProjectionsByCommentId or {})[Match2] or (Entry1.reactions or { counts = {} })))
+					local CommentKeyResult: string = commentKey(Match, Match2)
+					local CloneReactionsResult = cloneReactions(T3[CommentKeyResult] or ((p3.reactionProjectionsByCommentId or {})[Match2] or (VisibleCommentResult.reactions or { counts = {} })))
 					local EmoteId = if CloneReactionsResult.userReaction == nil then nil else CloneReactionsResult.userReaction.emoteId
 					
-					if p3.method == "PUT" then
+					if p4.method == "PUT" then
 						if EmoteId ~= nil and EmoteId ~= DecodeBodyResult.emoteId then
-							local config = {
+							local Config = {
 								errorCode = "ReactionTypeConflict",
 								message = "a different reaction is selected"
 							}
@@ -282,15 +271,15 @@ return function(p2)
 							return {
 								statusCode = 409,
 								headers = nil,
-								responseBody = if config == nil then nil else HttpService:JSONEncode(config)
+								responseBody = if Config == nil then nil else HttpService:JSONEncode(Config)
 							}
 						end
 						if EmoteId == nil then
 							local Flag = false
 							
-							for _, count1 in CloneReactionsResult.counts do
-								if count1.emoteId == DecodeBodyResult.emoteId then
-									count1.count += 1
+							for _, Count1 in CloneReactionsResult.counts do
+								if Count1.emoteId == DecodeBodyResult.emoteId then
+									Count1.count += 1
 									Flag = true
 								end
 							end
@@ -300,45 +289,45 @@ return function(p2)
 							CloneReactionsResult.userReaction = { emoteId = DecodeBodyResult.emoteId }
 						end
 					else
-						if p3.method ~= "DELETE" then
-							local config = {
+						if p4.method ~= "DELETE" then
+							local Data = {
 								errorCode = "CommentsUnavailable",
-								message = `unsupported reaction method {p3.method}`
+								message = `unsupported reaction method {p4.method}`
 							}
 							
 							return {
 								statusCode = 405,
 								headers = nil,
-								responseBody = if config == nil then nil else HttpService:JSONEncode(config)
+								responseBody = if Data == nil then nil else HttpService:JSONEncode(Data)
 							}
 						end
 						if EmoteId == DecodeBodyResult.emoteId then
-							for _, count in CloneReactionsResult.counts do
-								if count.emoteId == DecodeBodyResult.emoteId then
-									count.count = math.max(0, count.count - 1)
+							for _, Count in CloneReactionsResult.counts do
+								if Count.emoteId == DecodeBodyResult.emoteId then
+									Count.count = math.max(0, Count.count - 1)
 								end
 							end
 							CloneReactionsResult.userReaction = nil
 						end
 					end
-					t3[Text] = CloneReactionsResult
+					T3[CommentKeyResult] = CloneReactionsResult
 					
 					return { statusCode = 204, responseBody = nil }
 				end
 			},
 			{
 				pattern = "/comments",
-				respond = function(p4)
-					-- upvalues: findComment (copy), HttpService (upval), t2 (copy), toApiComment (upval), t3 (copy), P9 (copy), cloneReactions (upval), parseQuery (upval), MockCommentsPagesModule (upval), UnixTimestamp (copy), pageWithMutations (copy), decodeBody (upval), CommentFixturesModule (upval), Comments (copy), t (copy), t1 (copy)
-					local Method = p4.method
+				respond = function(p5)
+					-- upvalues: findComment (copy), HttpService (upval), T2 (copy), toApiComment (upval), T3 (copy), p3 (copy), cloneReactions (upval), parseQuery (upval), MockCommentsPagesModule (upval), UnixTimestamp (copy), pageWithMutations (copy), decodeBody (upval), CommentFixturesModule (upval), Comments (copy), T (copy), T1 (copy), indexVisibleComment (copy), feedItemIdFromCommentsUrl (upval), commentKey (upval)
+					local Method = p5.method
 					
 					if Method == "GET" then
-						local Match: string = string.match(p4.url, "/moments/([^/]+)/comments") or "feed-1"
-						local Match1: string? = string.match(p4.url, "/comments/([^/?]+)$")
+						local FeedItemIdFromCommentsUrlResult: string = feedItemIdFromCommentsUrl(p5.url)
+						local Match: string? = string.match(p5.url, "/comments/([^/?]+)$")
 						
-						if Match1 == nil then
-							local ParseQueryResult = parseQuery(p4.url)
-							local PageWithMutationsResult = pageWithMutations(Match, ParseQueryResult.cursor, (MockCommentsPagesModule.pageForCursor(Match, ParseQueryResult.cursor, UnixTimestamp)))
+						if Match == nil then
+							local ParseQueryResult = parseQuery(p5.url)
+							local PageWithMutationsResult = pageWithMutations(FeedItemIdFromCommentsUrlResult, ParseQueryResult.cursor, (MockCommentsPagesModule.pageForCursor(FeedItemIdFromCommentsUrlResult, ParseQueryResult.cursor, UnixTimestamp)))
 							
 							return {
 								statusCode = 200,
@@ -346,10 +335,10 @@ return function(p2)
 								responseBody = if PageWithMutationsResult == nil then nil else HttpService:JSONEncode(PageWithMutationsResult)
 							}
 						end
-						local Comment = findComment(Match, Match1)
+						local Comment = findComment(FeedItemIdFromCommentsUrlResult, Match)
 						
 						if Comment == nil then
-							local config = {
+							local Config = {
 								errorCode = "CommentNotFound",
 								message = "comment was not found for the requested moment"
 							}
@@ -357,21 +346,15 @@ return function(p2)
 							return {
 								statusCode = 404,
 								headers = nil,
-								responseBody = if config == nil then nil else HttpService:JSONEncode(config)
+								responseBody = if Config == nil then nil else HttpService:JSONEncode(Config)
 							}
 						end
-						local Entry1 = t2[Comment.feedItemId]
-						
-						if Entry1 == nil then
-							Entry1 = {}
-							t2[Comment.feedItemId] = Entry1
-						end
-						Entry1[Comment.commentId] = Comment
+						indexVisibleComment(Comment)
 						local ApiComment = toApiComment(Comment)
-						local Entry2 = t3[`{Match}:{Match1}`] or (P9.reactionProjectionsByCommentId or {})[Match1]
+						local Entry1 = T3[commentKey(FeedItemIdFromCommentsUrlResult, Match)] or (p3.reactionProjectionsByCommentId or {})[Match]
 						
-						if Entry2 ~= nil then
-							ApiComment.reactions = cloneReactions(Entry2)
+						if Entry1 ~= nil then
+							ApiComment.reactions = cloneReactions(Entry1)
 						end
 						return {
 							statusCode = 200,
@@ -379,11 +362,11 @@ return function(p2)
 							responseBody = if ApiComment == nil then nil else HttpService:JSONEncode(ApiComment)
 						}
 					elseif Method == "POST" then
-						local DecodeBodyResult = decodeBody(p4.body)
+						local DecodeBodyResult = decodeBody(p5.body)
 						local ClientRequestId = DecodeBodyResult.clientRequestId
-						local Match: string = string.match(p4.url, "/moments/([^/]+)/comments") or "feed-1"
-						local Text = if type(ClientRequestId) == "string" then `{Match}:{ClientRequestId}` else nil
-						local PostOutcome = P9.postOutcome or "success"
+						local FeedItemIdFromCommentsUrlResult: string = feedItemIdFromCommentsUrl(p5.url)
+						local CommentKeyResult = if type(ClientRequestId) == "string" then commentKey(FeedItemIdFromCommentsUrlResult, ClientRequestId) else nil
+						local PostOutcome = p3.postOutcome or "success"
 						
 						if PostOutcome == "timeout" then
 							error("createCommentsMockNetwork: simulated timeout")
@@ -406,8 +389,8 @@ return function(p2)
 								responseBody = if RateLimited == nil then nil else HttpService:JSONEncode(RateLimited)
 							}
 						end
-						if Text ~= nil and Comments[Text] ~= nil then
-							local ApiComment = toApiComment(Comments[Text])
+						if CommentKeyResult ~= nil and Comments[CommentKeyResult] ~= nil then
+							local ApiComment = toApiComment(Comments[CommentKeyResult])
 							
 							return {
 								statusCode = 200,
@@ -416,30 +399,23 @@ return function(p2)
 							}
 						end
 						local Copy = table.clone(CommentFixturesModule.AUTHORS.roblox)
-						Copy.userId = P9.postAuthorUserId or Copy.userId
+						Copy.userId = p3.postAuthorUserId or Copy.userId
 						local Comment = CommentFixturesModule.makeComment({
 							isAuthoredByViewer = true,
-							commentId = `posted-{Match}-{ClientRequestId or HttpService:GenerateGUID(false)}`,
-							feedItemId = Match,
+							commentId = `posted-{FeedItemIdFromCommentsUrlResult}-{ClientRequestId or HttpService:GenerateGUID(false)}`,
+							feedItemId = FeedItemIdFromCommentsUrlResult,
 							text = if type(DecodeBodyResult.text) == "string" then DecodeBodyResult.text else "",
 							createdAt = DateTime.now():ToIsoDate(),
 							author = Copy
 						})
 						
-						if Text ~= nil then
-							Comments[Text] = Comment
+						if CommentKeyResult ~= nil then
+							Comments[CommentKeyResult] = Comment
 						end
-						local Entry = t[Match] or {}
+						local Entry = T[FeedItemIdFromCommentsUrlResult] or {}
 						table.insert(Entry, 1, Comment)
-						t[Match] = Entry
-						local Comments1 = t2[Comment.feedItemId]
-						
-						if Comments1 == nil then
-							Comments1 = {}
-							t2[Comment.feedItemId] = Comments1
-						end
-						Comments1[Comment.commentId] = Comment
-						
+						T[FeedItemIdFromCommentsUrlResult] = Entry
+						indexVisibleComment(Comment)
 						if PostOutcome == "replay" then
 							local ApiComment = toApiComment(Comment)
 							
@@ -459,7 +435,7 @@ return function(p2)
 						end
 					else
 						if Method ~= "DELETE" then
-							local config = {
+							local Data = {
 								errorCode = "CommentsUnavailable",
 								message = `unsupported method {Method}`
 							}
@@ -467,14 +443,14 @@ return function(p2)
 							return {
 								statusCode = 405,
 								headers = nil,
-								responseBody = if config == nil then nil else HttpService:JSONEncode(config)
+								responseBody = if Data == nil then nil else HttpService:JSONEncode(Data)
 							}
 						end
-						local Match2: string = string.match(p4.url, "/moments/([^/]+)/comments") or "feed-1"
-						local Match3: string? = string.match(p4.url, "/comments/([^/?]+)$")
+						local FeedItemIdFromCommentsUrlResult1: string = feedItemIdFromCommentsUrl(p5.url)
+						local Match1: string? = string.match(p5.url, "/comments/([^/?]+)$")
 						
-						if Match3 == nil then
-							local config = {
+						if Match1 == nil then
+							local Config = {
 								errorCode = "CommentsUnavailable",
 								message = "invalid author-comment DELETE path"
 							}
@@ -482,14 +458,14 @@ return function(p2)
 							return {
 								statusCode = 405,
 								headers = nil,
-								responseBody = if config == nil then nil else HttpService:JSONEncode(config)
+								responseBody = if Config == nil then nil else HttpService:JSONEncode(Config)
 							}
 						end
-						t1[`{Match2}:{Match3}`] = true
-						local Entry = t2[Match2]
+						T1[commentKey(FeedItemIdFromCommentsUrlResult1, Match1)] = true
+						local Entry = T2[FeedItemIdFromCommentsUrlResult1]
 						
 						if Entry ~= nil then
-							Entry[Match3] = nil
+							Entry[Match1] = nil
 						end
 						return { statusCode = 204, responseBody = nil }
 					end
@@ -498,34 +474,30 @@ return function(p2)
 		}
 	})
 	
-	local _ = function(p4)
-		-- upvalues: P9 (copy)
-		if string.find(p4.url, "/reactions", 1, true) then
-			return P9.reactionLatencySeconds or P9.latencySeconds
+	local function latencyForRequest(p5) --[[ Line: 414 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: p3 (copy)
+		if string.find(p5.url, "/reactions", 1, true) then
+			return p3.reactionLatencySeconds or p3.latencySeconds
 		else
-			local Method = p4.method
+			local Method = p5.method
 			
-			return (if Method == "GET" then P9.fetchLatencySeconds else Method == "POST" and P9.postLatencySeconds) or P9.latencySeconds
+			return (if Method == "GET" then p3.fetchLatencySeconds else Method == "POST" and p3.postLatencySeconds) or p3.latencySeconds
 		end
 	end
 	
 	return {
-		request = function(p4, p5)
-			-- upvalues: P9 (copy), MockNetwork (copy), scheduleDelay (upval)
-			local ReactionLatencySeconds = nil
-			if string.find(p4.url, "/reactions", 1, true) then
-				ReactionLatencySeconds = P9.reactionLatencySeconds or P9.latencySeconds
+		request = function(p5, p6)
+			-- upvalues: p3 (copy), MockNetwork (copy), scheduleDelay (upval), latencyForRequest (copy)
+			local LatencyForRequestResult = latencyForRequest(p5)
+			if type(LatencyForRequestResult) ~= "number" or LatencyForRequestResult <= 0 then
+				return MockNetwork.request(p5, p6)
 			else
-				local Method = p4.method
-				ReactionLatencySeconds = (if Method == "GET" then P9.fetchLatencySeconds else Method == "POST" and P9.postLatencySeconds) or P9.latencySeconds
-			end
-			if type(ReactionLatencySeconds) == "number" and ReactionLatencySeconds > 0 then
 				local Flag = false
 				local RequestResult = nil
-				local Callback = (P9.schedule or scheduleDelay)(ReactionLatencySeconds, function()
-					-- upvalues: Flag (ref), RequestResult (ref), MockNetwork (upval), p4 (copy), p5 (copy)
+				local Callback = (p3.schedule or scheduleDelay)(LatencyForRequestResult, function()
+					-- upvalues: Flag (ref), RequestResult (ref), MockNetwork (upval), p5 (copy), p6 (copy)
 					if not Flag then
-						RequestResult = MockNetwork.request(p4, p5)
+						RequestResult = MockNetwork.request(p5, p6)
 					end
 				end)
 				
@@ -539,8 +511,6 @@ return function(p2)
 						RequestResult()
 					end
 				end
-			else
-				return MockNetwork.request(p4, p5)
 			end
 		end
 	}

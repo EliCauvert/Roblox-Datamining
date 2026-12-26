@@ -1,4 +1,7 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local ReactModule = require(Parent.React)
 local UseRealtimeEventFunction = require(Parent.RealtimeDelivery).useRealtimeEvent
@@ -18,9 +21,9 @@ return function(p1)
 		-- upvalues: RecommendedEmotes (copy), UseOwnedEmotesModuleResult (copy)
 		local Label = nil
 		
-		for _, recommendedEmote in RecommendedEmotes do
-			if recommendedEmote.id == Id then
-				Label = recommendedEmote.label
+		for _, RecommendedEmote in RecommendedEmotes do
+			if RecommendedEmote.id == Id then
+				Label = RecommendedEmote.label
 				break
 			end
 		end
@@ -37,21 +40,21 @@ return function(p1)
 	end, { UseResult })
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: EmoteItems (copy)
-		local t = {}
+		local T = {}
 		
-		for _, emoteItem in EmoteItems do
-			t[emoteItem.id] = true
+		for _, EmoteItem in EmoteItems do
+			T[EmoteItem.id] = true
 		end
-		return t
+		return T
 	end, { EmoteItems })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: RecommendedEmotes (copy)
-		local t = {}
+		local T = {}
 		
-		for _, recommendedEmote in RecommendedEmotes do
-			t[recommendedEmote.id] = true
+		for _, RecommendedEmote in RecommendedEmotes do
+			T[RecommendedEmote.id] = true
 		end
-		return t
+		return T
 	end, { RecommendedEmotes })
 	local SelectedEmoteId = p1.selectedEmoteId
 	local IsUseMemoResultEntry: boolean = if SelectedEmoteId then UseMemoResult[SelectedEmoteId] ~= true and UseMemoResult1[SelectedEmoteId] == true else false

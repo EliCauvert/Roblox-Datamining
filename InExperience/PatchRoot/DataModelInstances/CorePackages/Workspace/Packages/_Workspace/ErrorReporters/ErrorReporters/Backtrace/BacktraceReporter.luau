@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ErrorReporters").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local Parent = script:FindFirstAncestor("ErrorReporters").Parent
 local RunService = game:GetService("RunService")
 local CryoModule = require(Parent.Cryo)
 local TModule = require(Parent.t)
@@ -7,8 +10,8 @@ local ErrorQueueModule = require(script.Parent.Parent.ErrorQueue)
 local FFlagLuaAppEnableBacktraceSessionInfoModule = require(script.Parent.Flags.FFlagLuaAppEnableBacktraceSessionInfo)
 local IsStudio = RunService:IsStudio()
 local FIntOldestUAVersionToReportErrorsModule = require(script.Parent.Parent.FIntOldestUAVersionToReportErrors)
-local BacktraceReporterModule = {}
-BacktraceReporterModule.__index = BacktraceReporterModule
+local Module = {}
+Module.__index = Module
 local StrictInterfaceResult = TModule.strictInterface({
 	httpService = TModule.some(TModule.instanceOf("HttpService"), TModule.interface({
 		JSONEncode = TModule.callback,
@@ -22,13 +25,13 @@ local StrictInterfaceResult = TModule.strictInterface({
 	logIntervalInSeconds = TModule.optional(TModule.numberPositive)
 })
 
-function BacktraceReporterModule.new(p1)
-	-- upvalues: StrictInterfaceResult (copy), IsStudio (copy), BacktraceReporterModule (copy), ErrorQueueModule (copy)
+function Module.new(p1)
+	-- upvalues: StrictInterfaceResult (copy), IsStudio (copy), Module (copy), ErrorQueueModule (copy)
 	local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(p1)
-	local Config = nil
+	local v1 = nil
 	
 	if StrictInterfaceResultResult then
-		Config = {
+		v1 = {
 			_isEnabled = true,
 			_errorQueue = nil,
 			_lastLogTime = 0,
@@ -43,28 +46,28 @@ function BacktraceReporterModule.new(p1)
 	elseif IsStudio or _G.__DEV__ then
 		error("invalid arguments for BacktraceReporter: " .. StrictInterfaceResultResult2)
 	else
-		Config = { _isEnabled = false }
+		v1 = { _isEnabled = false }
 	end
-	setmetatable(Config, BacktraceReporterModule)
+	setmetatable(v1, Module)
 	
-	if Config._isEnabled then
-		Config._errorQueue = ErrorQueueModule.new(function(...)
-			-- upvalues: Config (ref)
-			Config:_reportErrorFromErrorQueue(...)
+	if v1._isEnabled then
+		v1._errorQueue = ErrorQueueModule.new(function(...)
+			-- upvalues: v1 (ref)
+			v1:_reportErrorFromErrorQueue(...)
 		end, p1.queueOptions)
-		Config._errorQueue:startTimer()
+		v1._errorQueue:startTimer()
 	end
-	return Config
+	return v1
 end
 
-function BacktraceReporterModule:isTooOldToReportErrors(): boolean
+function Module:isTooOldToReportErrors(): boolean
 	-- upvalues: RunService (copy), FIntOldestUAVersionToReportErrorsModule (copy)
 	local Number: number? = tonumber(string.match(RunService:GetRobloxVersion(), ".(%d+)."))
 	
 	return Number and Number < FIntOldestUAVersionToReportErrorsModule or false
 end
 
-function BacktraceReporterModule:sendErrorReport(BacktraceReport, Log)
+function Module:sendErrorReport(BacktraceReport, Log)
 	-- upvalues: IsStudio (copy)
 	if not self._isEnabled then return end
 	if self:isTooOldToReportErrors() then return end
@@ -98,14 +101,12 @@ function BacktraceReporterModule:sendErrorReport(BacktraceReport, Log)
 				end
 			end)
 		end)
-		
-		return
 	else
 		warn("Cannot convert report to Json")
 	end
 end
 
-function BacktraceReporterModule._sendLogToReport(p1, Rxid, Body)
+function Module._sendLogToReport(p1, Rxid, Body)
 	if type(Body) == "string" and #Body ~= 0 then
 		pcall(function()
 			-- upvalues: p1 (copy), Rxid (copy), Body (copy)
@@ -116,12 +117,10 @@ function BacktraceReporterModule._sendLogToReport(p1, Rxid, Body)
 				Body = Body
 			}):Start(function(_, _) end)
 		end)
-		
-		return
 	end
 end
 
-function BacktraceReporterModule:_generateLog()
+function Module:_generateLog()
 	if self._generateLogMethod ~= nil and self._logIntervalInSeconds < tick() - self._lastLogTime then
 		self._lastLogTime = tick()
 		local Success, Result = pcall(function()
@@ -136,7 +135,7 @@ function BacktraceReporterModule:_generateLog()
 	return nil
 end
 
-function BacktraceReporterModule:_generateErrorReport(p1, p2, StackDetails, p3)
+function Module:_generateErrorReport(p1, p2, StackDetails, p3)
 	-- upvalues: BacktraceReportModule (copy), FFlagLuaAppEnableBacktraceSessionInfoModule (copy)
 	local FromDetailsResult = if type(StackDetails) == "table" then BacktraceReportModule.fromDetails(StackDetails) else BacktraceReportModule.fromMessageAndStack(p1, p2)
 	
@@ -152,7 +151,7 @@ function BacktraceReporterModule:_generateErrorReport(p1, p2, StackDetails, p3)
 	return FromDetailsResult
 end
 
-function BacktraceReporterModule:reportErrorImmediately(p1, p2, StackDetails, p3)
+function Module:reportErrorImmediately(p1, p2, StackDetails, p3)
 	if not self._isEnabled then return end
 	local ErrorReport = self:_generateErrorReport(p1, p2, StackDetails, p3)
 	
@@ -162,10 +161,10 @@ function BacktraceReporterModule:reportErrorImmediately(p1, p2, StackDetails, p3
 	self:sendErrorReport(ErrorReport, (self:_generateLog()))
 end
 
-function BacktraceReporterModule:reportErrorDeferred(p1, p2, StackDetails, p3)
+function Module:reportErrorDeferred(p1, p2, StackDetails, p3)
 	if not self._isEnabled then return end
 	local Formatted = string.format("%s | %s", p1, p2)
-	local t = {}
+	local T = {}
 	
 	if not self._errorQueue:hasError(Formatted) then
 		local ErrorReport = self:_generateErrorReport(p1, p2, StackDetails, p3)
@@ -173,12 +172,12 @@ function BacktraceReporterModule:reportErrorDeferred(p1, p2, StackDetails, p3)
 		if self._processErrorReportMethod ~= nil then
 			ErrorReport = self._processErrorReportMethod(ErrorReport)
 		end
-		t = { backtraceReport = ErrorReport, log = self:_generateLog() }
+		T = { backtraceReport = ErrorReport, log = self:_generateLog() }
 	end
-	self._errorQueue:addError(Formatted, t)
+	self._errorQueue:addError(Formatted, T)
 end
 
-function BacktraceReporterModule:_reportErrorFromErrorQueue(_, p1, ErrorCount)
+function Module:_reportErrorFromErrorQueue(_, p1, ErrorCount)
 	local BacktraceReport = p1.backtraceReport
 	local Log = p1.log
 	BacktraceReport:addAttributes({ ErrorCount = ErrorCount })
@@ -187,7 +186,7 @@ end
 
 local IAttributesFunction = BacktraceReportModule.IAttributes
 
-function BacktraceReporterModule:updateSharedAttributes(p1)
+function Module:updateSharedAttributes(p1)
 	-- upvalues: CryoModule (copy), IAttributesFunction (copy), IsStudio (copy)
 	local JoinResult = CryoModule.Dictionary.join(self._sharedAttributes, p1)
 	local IAttributesResult, IAttributesResult2 = IAttributesFunction(JoinResult)
@@ -201,7 +200,7 @@ end
 
 local IAnnotationsFunction = BacktraceReportModule.IAnnotations
 
-function BacktraceReporterModule:updateSharedAnnotations(p1)
+function Module:updateSharedAnnotations(p1)
 	-- upvalues: CryoModule (copy), IAnnotationsFunction (copy), IsStudio (copy)
 	local JoinResult = CryoModule.Dictionary.join(self._sharedAnnotations, p1)
 	local IAnnotationsResult, IAnnotationsResult2 = IAnnotationsFunction(JoinResult)
@@ -213,13 +212,13 @@ function BacktraceReporterModule:updateSharedAnnotations(p1)
 	self._sharedAnnotations = JoinResult
 end
 
-function BacktraceReporterModule:reportAllErrors()
+function Module:reportAllErrors()
 	if self._errorQueue ~= nil then
 		self._errorQueue:reportAllErrors()
 	end
 end
 
-function BacktraceReporterModule:stop()
+function Module:stop()
 	self._isEnabled = false
 	
 	if self._errorQueue ~= nil then
@@ -228,4 +227,4 @@ function BacktraceReporterModule:stop()
 	end
 end
 
-return BacktraceReporterModule
+return Module

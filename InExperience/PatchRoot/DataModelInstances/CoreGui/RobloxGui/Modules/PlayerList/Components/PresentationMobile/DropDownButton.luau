@@ -1,15 +1,19 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.3ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TModule = require(CorePackages.Packages.t)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
+local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local IconName = FoundationModule.Enums.IconName
 local IconVariant = FoundationModule.Enums.IconVariant
 local IconSize = FoundationModule.Enums.IconSize
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
-local UseLayoutValuesFunction = require(CorePackages.Workspace.Packages.PlayerList).Common.useLayoutValues
+local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
 local WithStyleFunction = UIBloxModule.Style.withStyle
 local Parent = script.Parent.Parent
 local WithLayoutValuesFunction = require(Parent.Connection.LayoutValues).WithLayoutValues
@@ -18,9 +22,9 @@ local Colors = require(CorePackages.Workspace.Packages.Style).Colors
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local Images = UIBloxModule.App.ImageSet.Images
 
-local function _(p1): boolean
+local function isFoundationIconName(Icon): boolean --[[ Line: 33 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: IconName (copy)
-	return IconName[p1] ~= nil
+	return IconName[Icon] ~= nil
 end
 
 local DropDownButton = RoactModule.PureComponent:extend("DropDownButton")
@@ -74,13 +78,19 @@ function DropDownButton.getColorBackgroundAnimation(p1, p2)
 end
 
 function DropDownButton.render(p1)
-	-- upvalues: WithLayoutValuesFunction (copy), WithStyleFunction (copy), Colors (copy), IconName (copy), RoactModule (copy), FoundationModule (copy), IconVariant (copy), IconSize (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy), IconButtonModule (copy), Images (copy)
+	-- upvalues: WithLayoutValuesFunction (copy), WithStyleFunction (copy), Colors (copy), IconName (copy), RoactModule (copy), FoundationModule (copy), IconVariant (copy), IconSize (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy), IconButtonModule (copy), Images (copy), isFoundationIconName (copy)
 	return WithLayoutValuesFunction(function(p2)
-		-- upvalues: WithStyleFunction (upval), p1 (copy), Colors (upval), IconName (upval), RoactModule (upval), FoundationModule (upval), IconVariant (upval), IconSize (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval), IconButtonModule (upval), Images (upval)
+		-- upvalues: WithStyleFunction (upval), p1 (copy), Colors (upval), IconName (upval), RoactModule (upval), FoundationModule (upval), IconVariant (upval), IconSize (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval), IconButtonModule (upval), Images (upval), isFoundationIconName (upval)
 		return WithStyleFunction(function(p3)
-			-- upvalues: p2 (ref), p1 (upval), Colors (upval), IconName (upval), RoactModule (upval), FoundationModule (upval), IconVariant (upval), IconSize (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval), IconButtonModule (upval), Images (upval)
+			-- upvalues: p2 (ref), p1 (upval), Colors (upval), IconName (upval), RoactModule (upval), FoundationModule (upval), IconVariant (upval), IconSize (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval), IconButtonModule (upval), Images (upval), isFoundationIconName (upval)
 			p2 = p1.props.layoutValues
-			local BackgroundOnPress = if p1.state.isPressed then p3.Theme.BackgroundOnPress elseif p1.state.isHovered then p3.Theme.BackgroundOnHover else { Transparency = 1, Color = Color3.new(1, 1, 1) }
+			local Properties = { Transparency = 1, Color = Color3.new(1, 1, 1) }
+			
+			if p1.state.isPressed then
+				Properties = p3.Theme.BackgroundOnPress
+			elseif p1.state.isHovered then
+				Properties = p3.Theme.BackgroundOnHover
+			end
 			local BottomRoundedRect8pxPng: string = if p1.props.lastButton then "rbxasset://textures/ui/BottomRoundedRect8px.png" else ""
 			local HasOnActivated = p1.props.onActivated ~= nil or p1.props.animatingAccept
 			local HasOnDecline = p1.props.onDecline ~= nil or p1.props.animatingDecline
@@ -94,7 +104,30 @@ function DropDownButton.render(p1)
 				NewDropDownPadding += ScaledDropDownRightOptionSize
 			end
 			local Icon = p1.props.icon
-			local HasIconNameEntry = IconName[Icon] ~= nil
+			local IsFoundationIconName: boolean = isFoundationIconName(Icon)
+			local Frame = if IsFoundationIconName then RoactModule.createElement("Frame", {
+				LayoutOrder = 1,
+				BackgroundTransparency = 1,
+				Size = UDim2.new(0, p2.DropDownIconSize, 0, p2.DropDownIconSize)
+			}, {
+				Icon = RoactModule.createElement(FoundationModule.Icon, {
+					name = IconName[Icon],
+					variant = IconVariant.Regular,
+					size = IconSize.Large,
+					style = {
+						Color3 = p3.Theme.IconEmphasis.Color,
+						Transparency = p3.Theme.IconEmphasis.Transparency
+					},
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.new(0.5, 0, 0.5, 0)
+				})
+			}) else RoactModule.createElement(ImageSetLabel, {
+				LayoutOrder = 1,
+				BackgroundTransparency = 1,
+				Size = UDim2.new(0, p2.DropDownIconSize, 0, p2.DropDownIconSize),
+				ImageColor3 = p3.Theme.IconEmphasis.Color,
+				Image = p1.props.icon
+			})
 			
 			return RoactModule.createElement("ImageButton", {
 				LayoutOrder = p1.props.layoutOrder,
@@ -167,10 +200,10 @@ function DropDownButton.render(p1)
 					Image = BottomRoundedRect8pxPng,
 					ScaleType = Enum.ScaleType.Slice,
 					SliceCenter = Rect.new(8, 8, 24, 16),
-					ImageTransparency = p1.props.lastButton and BackgroundOnPress.Transparency or 1,
-					ImageColor3 = BackgroundOnPress.Color,
-					BackgroundTransparency = if p1.props.lastButton then 1 else BackgroundOnPress.Transparency,
-					BackgroundColor3 = BackgroundOnPress.Color
+					ImageTransparency = p1.props.lastButton and Properties.Transparency or 1,
+					ImageColor3 = Properties.Color,
+					BackgroundTransparency = if p1.props.lastButton then 1 else Properties.Transparency,
+					BackgroundColor3 = Properties.Color
 				}, {
 					InitalPadding = RoactModule.createElement("UIPadding", { PaddingLeft = UDim.new(0, p2.DropDownPadding) }),
 					ListLayout = RoactModule.createElement("UIListLayout", {
@@ -179,29 +212,7 @@ function DropDownButton.render(p1)
 						VerticalAlignment = Enum.VerticalAlignment.Center,
 						Padding = UDim.new(0, p2.DropDownPadding)
 					}),
-					Icon = if HasIconNameEntry then RoactModule.createElement("Frame", {
-						LayoutOrder = 1,
-						BackgroundTransparency = 1,
-						Size = UDim2.new(0, p2.DropDownIconSize, 0, p2.DropDownIconSize)
-					}, {
-						Icon = RoactModule.createElement(FoundationModule.Icon, {
-							name = IconName[Icon],
-							variant = IconVariant.Regular,
-							size = IconSize.Large,
-							style = {
-								Color3 = p3.Theme.IconEmphasis.Color,
-								Transparency = p3.Theme.IconEmphasis.Transparency
-							},
-							AnchorPoint = Vector2.new(0.5, 0.5),
-							Position = UDim2.new(0.5, 0, 0.5, 0)
-						})
-					}) else RoactModule.createElement(ImageSetLabel, {
-						LayoutOrder = 1,
-						BackgroundTransparency = 1,
-						Size = UDim2.new(0, p2.DropDownIconSize, 0, p2.DropDownIconSize),
-						ImageColor3 = p3.Theme.IconEmphasis.Color,
-						Image = p1.props.icon
-					}),
+					Icon = Frame,
 					Text = RoactModule.createElement("TextLabel", {
 						LayoutOrder = 2,
 						BackgroundTransparency = 1,

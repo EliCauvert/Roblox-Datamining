@@ -1,4 +1,7 @@
-﻿local _ = require(script:FindFirstAncestor("GenericAbuseReporting").BeduiV2.Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local _ = require(script:FindFirstAncestor("GenericAbuseReporting").BeduiV2.Types)
 
 local function transformJsonLeafFirst(List, Callback)
 	-- upvalues: transformJsonLeafFirst (copy)
@@ -8,19 +11,18 @@ local function transformJsonLeafFirst(List, Callback)
 	local Flag = false
 	
 	for i, _ in pairs(List) do
-		if type(i) ~= "number" then
+		if type(i) == "number" then
+			Flag = true
+		else
 			Flag = false
 			break
-		else
-			Flag = true
-			continue
 		end
 	end
 	if Flag then
 		local List1 = {}
 		
-		for _, value in ipairs(List) do
-			local TransformJsonLeafFirstResult = transformJsonLeafFirst(value, Callback)
+		for _, Value in ipairs(List) do
+			local TransformJsonLeafFirstResult = transformJsonLeafFirst(Value, Callback)
 			
 			if TransformJsonLeafFirstResult ~= nil then
 				table.insert(List1, TransformJsonLeafFirstResult)
@@ -28,12 +30,12 @@ local function transformJsonLeafFirst(List, Callback)
 		end
 		return Callback(List1)
 	else
-		local t = {}
+		local T = {}
 		
-		for i1, value1 in pairs(List) do
-			t[i1] = transformJsonLeafFirst(value1, Callback)
+		for i1, Value1 in pairs(List) do
+			T[i1] = transformJsonLeafFirst(Value1, Callback)
 		end
-		return Callback(t)
+		return Callback(T)
 	end
 end
 

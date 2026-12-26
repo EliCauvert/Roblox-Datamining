@@ -1,22 +1,26 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script.Parent
+local GetDeprecatedIconImageSetDataModule = require(Parent.Deprecated.GetDeprecatedIconImageSetData)
 local StaticFallbackImagesModule = require(Parent.Deprecated.StaticFallbackImages)
-local v1 = require(Parent.Deprecated.GetDeprecatedIconImageSetData)((require(Parent.getResolutionScale)()))
+local DeprecatedIconImageSetDataModule = GetDeprecatedIconImageSetDataModule((require(Parent.getResolutionScale)()))
 local Uiblox = require(Parent.Parent.BuilderIcons).Migration.uiblox
 local WhitelistedIconAssetsModule = require(Parent.whitelistedIconAssets)
-local DeprecatedIconImagesModule = {}
+local Module = {}
 
-for i, value in v1 do
+for i, Value in DeprecatedIconImageSetDataModule do
 	if Uiblox[i] and WhitelistedIconAssetsModule[i] == nil then
-		local t = {}
+		local T = {}
 		
-		for i1, value1 in value do
+		for i1, Value1 in Value do
 			if i1 == "ImageSet" then
-				t.Image = StaticFallbackImagesModule[value1]
+				T.Image = StaticFallbackImagesModule[Value1]
 			else
-				t[i1] = value1
+				T[i1] = Value1
 			end
 		end
-		DeprecatedIconImagesModule[i] = t
+		Module[i] = T
 	end
 end
-return DeprecatedIconImagesModule
+return Module

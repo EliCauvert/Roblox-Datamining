@@ -1,13 +1,17 @@
-﻿local function _(Vector): boolean
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local function isLandscape(Vector): boolean --[[ Line: 14 | Recovered 2 calls inlined by the compiler ]]
 	return Vector.Y < Vector.X
 end
 
-return function(Vector, Vector1, p1, p2)
-	if Vector1 == nil or Vector.X == 0 or Vector.Y == 0 then
+return function(Vector, p1, p2, p3)
+	-- upvalues: isLandscape (copy)
+	if p1 == nil or Vector.X == 0 or Vector.Y == 0 then
 		return 0
 	else
-		local IsYBelow = Vector1.Y < Vector1.X
+		local IsLandscape: boolean = isLandscape(p1)
 		
-		return if IsYBelow == (Vector.X > Vector.Y) then if IsYBelow and not p2 then 0 else p1 else 0
+		return if IsLandscape == isLandscape(Vector) then if IsLandscape and not p3 then 0 else p2 else 0
 	end
 end

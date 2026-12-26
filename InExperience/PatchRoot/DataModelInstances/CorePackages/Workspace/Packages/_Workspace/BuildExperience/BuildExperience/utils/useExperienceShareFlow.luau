@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -23,6 +26,11 @@ return function(UniverseId, p1)
 	local None, None2 = ReactModule.useState("none")
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy), None2 (copy)
+		UseStateResult2(false)
+		None2("none")
+	end, {})
+	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), UseSharePublishedExperienceResult (copy)
 		if p1 ~= nil then
 			UseSharePublishedExperienceResult(p1)
@@ -35,40 +43,32 @@ return function(UniverseId, p1)
 	
 	return {
 		onShare = ReactModule.useCallback(function()
-			-- upvalues: UseMemoResult (copy), PrivacyType (upval), FFlagBuildExperiencePrivateInvitesModule (upval), None2 (copy), UniverseId (copy), SendBuildExperienceEventModule (upval), UseResult (copy)
+			-- upvalues: UseMemoResult (copy), PrivacyType (upval), FFlagBuildExperiencePrivateInvitesModule (upval), None2 (copy), UniverseId (copy), SendBuildExperienceEventModule (upval), UseResult1 (copy)
 			if UseMemoResult == PrivacyType.Private then
 				if FFlagBuildExperiencePrivateInvitesModule then
 					None2("playtesters")
 					
 					if UniverseId ~= nil then
 						SendBuildExperienceEventModule("PLAYTEST_SHARE_DIALOG_IMPRESSION", { universeId = UniverseId })
-						
-						return
 					end
 				end
 			elseif UseMemoResult == PrivacyType.FriendsOnly then
 				None2("friends")
-				
-				return
 			else
 				if UseMemoResult == PrivacyType.Public then
-					UseResult()
+					UseResult1()
 				end
 			end
-		end, { UseMemoResult, UseResult, UniverseId }),
+		end, { UseMemoResult, UseResult1, UniverseId }),
 		audience = UseMemoResult,
 		activeDialog = None,
 		hasShareError = UseStateResult,
-		onCancelDialog = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2 (copy), None2 (copy)
-			UseStateResult2(false)
-			None2("none")
-		end, {}),
+		onCancelDialog = UseResult,
 		onConfirmFriends = ReactModule.useCallback(function()
-			-- upvalues: None2 (copy), UseResult (copy)
+			-- upvalues: None2 (copy), UseResult1 (copy)
 			None2("none")
-			UseResult()
-		end, { UseResult }),
+			UseResult1()
+		end, { UseResult1 }),
 		onConfirmPlaytesters = ReactModule.useCallback(function()
 			-- upvalues: UniverseId (copy), SendBuildExperienceEventModule (upval), UseStateResult2 (copy), SharePrivateExperienceModule (upval), None2 (copy), Logger (upval)
 			if UniverseId ~= nil then
@@ -82,8 +82,6 @@ return function(UniverseId, p1)
 					Logger:warning("useExperienceShareFlow: private share failed for universe {}: {}", UniverseId, Err)
 					UseStateResult2(true)
 				end)
-				
-				return
 			end
 		end, { UniverseId })
 	}

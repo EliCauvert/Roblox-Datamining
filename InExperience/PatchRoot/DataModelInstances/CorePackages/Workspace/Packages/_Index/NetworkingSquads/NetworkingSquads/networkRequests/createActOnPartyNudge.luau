@@ -1,11 +1,14 @@
-﻿local SQUADURLModule = require(script.Parent.Parent.SQUAD_URL)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local SquadUrlModule = require(script.Parent.Parent.SQUAD_URL)
 local _ = require(script.Parent.Parent.networkingSquadTypes)
 
 return function(p1)
-	-- upvalues: SQUADURLModule (copy)
+	-- upvalues: SquadUrlModule (copy)
 	return (p1.roduxNetworking.POST("ActOnPartyNudge", function(Callback, p2)
-		-- upvalues: SQUADURLModule (upval)
-		return Callback(SQUADURLModule):path("group-up"):path("v1"):path("act-on-party-nudge"):body({
+		-- upvalues: SquadUrlModule (upval)
+		return Callback(SquadUrlModule):path("group-up"):path("v1"):path("act-on-party-nudge"):body({
 			action = p2.action,
 			nudgeId = p2.nudgeId,
 			squadId = p2.squadId,

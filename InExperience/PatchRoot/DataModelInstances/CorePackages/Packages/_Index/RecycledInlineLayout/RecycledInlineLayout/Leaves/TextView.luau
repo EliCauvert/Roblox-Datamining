@@ -1,4 +1,7 @@
-﻿local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
 local Parent = RecycledInlineLayout.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -16,7 +19,11 @@ return ReactModule.memo(function(p1)
 	local JoinBindingsResult = ReactModule.joinBindings({ text = p1.Text, tags = p1.EngineTags, markup = p1.Markup })
 	FoundationPropsResult.Text = JoinBindingsResult:map(function(p2)
 		-- upvalues: RichTextModule (upval)
-		return if p2.markup == nil then RichTextModule.format(p2.text or "", p2.tags) else p2.markup
+		if p2.markup == nil then
+			return RichTextModule.format(p2.text or "", p2.tags)
+		else
+			return p2.markup
+		end
 	end)
 	FoundationPropsResult.RichText = JoinBindingsResult:map(function(p2)
 		-- upvalues: RichTextModule (upval)

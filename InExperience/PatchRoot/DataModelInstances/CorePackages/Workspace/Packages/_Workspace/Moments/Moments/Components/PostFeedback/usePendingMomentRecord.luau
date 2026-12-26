@@ -1,15 +1,18 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local SignalsReactModule = require(Parent.SignalsReact)
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
 local MomentsGetMomentsUserStoreModule = require(Parent.DataHydration.MomentsGetMomentsUserStore)
 
 return function(MomentId)
 	-- upvalues: SignalsReactModule (copy), MomentsGetMomentsUserStoreModule (copy)
-	for _, value in SignalsReactModule.useSignalState(MomentsGetMomentsUserStoreModule(false).getPendingUserMoments) do
-		if value ~= nil then
-			for _, value1 in value do
-				if value1.moment.momentId == MomentId then
-					return if value1.publishedMoment == nil then value1 else nil
+	for _, Value in SignalsReactModule.useSignalState(MomentsGetMomentsUserStoreModule(false).getPendingUserMoments) do
+		if Value ~= nil then
+			for _, Value1 in Value do
+				if Value1.moment.momentId == MomentId then
+					return if Value1.publishedMoment == nil then Value1 else nil
 				end
 			end
 		end

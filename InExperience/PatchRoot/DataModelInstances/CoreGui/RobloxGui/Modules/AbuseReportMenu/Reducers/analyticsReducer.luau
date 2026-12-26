@@ -1,15 +1,18 @@
-﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local _ = require(AbuseReportMenu.Components.Types)
 local ConstantsModule = require(AbuseReportMenu.Components.Constants)
 local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
 local AnalyticsActions = ConstantsModule.AnalyticsActions
-local config = {
+local Data = {
 	typeofabuseSelection = CryoModule.None,
 	reasonSelection = CryoModule.None
 }
 
 return function(Tbl, p1)
-	-- upvalues: AnalyticsActions (copy), ConstantsModule (copy), CryoModule (copy), config (copy)
+	-- upvalues: AnalyticsActions (copy), ConstantsModule (copy), CryoModule (copy), Data (copy)
 	local Copy = table.clone(Tbl)
 	local Type = p1.type
 	
@@ -89,12 +92,12 @@ return function(Tbl, p1)
 		return Copy
 	end
 	if Type == AnalyticsActions.SwitchToExperienceInitialSelections then
-		Copy = CryoModule.Dictionary.join(Copy, config, ConstantsModule.AnalyticsExpeirenceInitialSelections)
+		Copy = CryoModule.Dictionary.join(Copy, Data, ConstantsModule.AnalyticsExpeirenceInitialSelections)
 		
 		return Copy
 	end
 	if Type == AnalyticsActions.SwitchToPersonInitialSelections then
-		Copy = CryoModule.Dictionary.join(Copy, config, ConstantsModule.AnalyticsPersonInitialSelections)
+		Copy = CryoModule.Dictionary.join(Copy, Data, ConstantsModule.AnalyticsPersonInitialSelections)
 	end
 	return Copy
 end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AuthSignup").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.0ms ]]
+
+local Parent = script:FindFirstAncestor("AuthSignup").Parent
 local LocalizationService = game:GetService("LocalizationService")
 local CryoModule = require(Parent.Cryo)
 local RoactModule = require(Parent.Roact)
@@ -21,7 +24,7 @@ local List = {}
 for i = 1, 31 do
 	table.insert(List, i)
 end
-local config = {
+local Map = {
 	[Enum.KeyCode.ButtonA] = FocusNavigationEventNameEnum.Confirm,
 	[Enum.KeyCode.Return] = FocusNavigationEventNameEnum.Confirm
 }
@@ -41,9 +44,13 @@ local function renderWheelContainer(p1, ShouldExpandTapTarget, FocusNavigationRe
 	}, p1)
 end
 
-local function _(p1, p2, p3)
+local function buildEntries(p1, p2, p3)
 	-- upvalues: CryoModule (copy)
-	return if p2 then CryoModule.List.join({ p3 }, p1) else p1
+	if p2 then
+		return CryoModule.List.join({ p3 }, p1)
+	else
+		return p1
+	end
 end
 
 local BirthdayPicker = RoactModule.PureComponent:extend("BirthdayPicker")
@@ -62,7 +69,9 @@ BirthdayPicker.defaultProps = {
 }
 
 local function useFocusNavigationBindings(p1)
-	-- upvalues: ReactFocusNavigationModule (copy), config (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy)
+	-- upvalues: ReactFocusNavigationModule (copy), Map (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy)
+	local UseEventMapResult = ReactFocusNavigationModule.useEventMap(Map, p1)
+	
 	return ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
 		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval)
 		return {
@@ -70,7 +79,7 @@ local function useFocusNavigationBindings(p1)
 				handler = InputHandlersModule.onRelease(function() end)
 			}
 		}
-	end, {}), (ReactFocusNavigationModule.useEventMap(config, p1)))
+	end, {}), UseEventMapResult)
 end
 
 function BirthdayPicker.init(p1)
@@ -104,17 +113,17 @@ function BirthdayPicker.init(p1)
 	local InitialDay = p1.props.initialDay
 	local InitialYear: number = p1.props.initialYear
 	local NoFFlagSignUpBirthdayPickerRequireManualSelection: boolean = not FFlagSignUpBirthdayPickerRequireManualSelection or InitialMonth ~= nil and (InitialDay ~= nil and InitialYear ~= nil)
-	local v1: number = if FFlagSignUpBirthdayPickerRequireManualSelection then 2 else #p1.dummyYears + -1
+	local A: number = if FFlagSignUpBirthdayPickerRequireManualSelection then 2 else #p1.dummyYears + -1
 	local NewPlaceholderOffset: number = if NoFFlagSignUpBirthdayPickerRequireManualSelection then 1 + p1.placeholderOffset else 1
 	local NewPlaceholderOffset1: number = if NoFFlagSignUpBirthdayPickerRequireManualSelection then 1 + p1.placeholderOffset else 1
-	local NewPlaceholderOffset2: number = if NoFFlagSignUpBirthdayPickerRequireManualSelection then v1 + p1.placeholderOffset else 1
+	local NewPlaceholderOffset2: number = if NoFFlagSignUpBirthdayPickerRequireManualSelection then A + p1.placeholderOffset else 1
 	local NewInitialMonth = if InitialMonth then InitialMonth + p1.placeholderOffset else nil
 	local NewInitialDay = if InitialDay then InitialDay + p1.placeholderOffset else nil
 	local NewPlaceholderOffset3 = nil
 	
 	if InitialYear then
-		local ClampedValue = math.clamp(InitialYear, MinValue, MaxValue)
-		NewPlaceholderOffset3 = (if FFlagSignUpBirthdayPickerRequireManualSelection then MaxValue - ClampedValue + 1 else ClampedValue - MinValue + 1) + p1.placeholderOffset
+		local ClampedInitialYear = math.clamp(InitialYear, MinValue, MaxValue)
+		NewPlaceholderOffset3 = (if FFlagSignUpBirthdayPickerRequireManualSelection then MaxValue - ClampedInitialYear + 1 else ClampedInitialYear - MinValue + 1) + p1.placeholderOffset
 	end
 	p1.state = {
 		selectedMonthIndex = NewInitialMonth or NewPlaceholderOffset,
@@ -179,7 +188,7 @@ function BirthdayPicker.init(p1)
 			return renderWheelContainer(p2, p1.shouldExpandTapTarget, p1.props.focusNavigationRef)
 		end
 	end
-	local function _(p2, p3)
+	local function makeChangeHandler(p2, p3)
 		-- upvalues: p1 (copy)
 		return function(StateEntry, p4)
 			-- upvalues: p1 (upval), p2 (copy), p3 (copy)
@@ -201,93 +210,85 @@ function BirthdayPicker.init(p1)
 						p1:setState(StateEntries)
 					end
 				end)
-				
-				return
 			end
 		end
 	end
 	
-	local v2 = "selectedMonthIndex"
-	local v3 = "hasUserPickedMonth"
+	local Str = "selectedMonthIndex"
+	local Str1 = "hasUserPickedMonth"
 	
 	function p1.onSelectedIndexChangedForMonth(StateEntry, p2)
-		-- upvalues: p1 (copy), v2 (copy), v3 (copy)
-		local IsStateEntryAbove: boolean = p2 and (not p1.state[v3] and StateEntry > p1.placeholderOffset)
+		-- upvalues: p1 (copy), Str (copy), Str1 (copy)
+		local IsStateEntryAbove: boolean = p2 and (not p1.state[Str1] and StateEntry > p1.placeholderOffset)
 		
-		if p1.state[v2] ~= StateEntry or IsStateEntryAbove then
+		if p1.state[Str] ~= StateEntry or IsStateEntryAbove then
 			spawn(function()
-				-- upvalues: p1 (upval), v2 (upval), StateEntry (copy), p2 (copy), v3 (upval)
+				-- upvalues: p1 (upval), Str (upval), StateEntry (copy), p2 (copy), Str1 (upval)
 				if not p1.isMounted then return end
 				local StateEntries = {}
 				
-				if p1.state[v2] ~= StateEntry then
-					StateEntries[v2] = StateEntry
+				if p1.state[Str] ~= StateEntry then
+					StateEntries[Str] = StateEntry
 				end
-				if p2 and not p1.state[v3] and p1.placeholderOffset < StateEntry then
-					StateEntries[v3] = true
+				if p2 and not p1.state[Str1] and p1.placeholderOffset < StateEntry then
+					StateEntries[Str1] = true
 				end
 				if next(StateEntries) ~= nil then
 					p1:setState(StateEntries)
 				end
 			end)
-			
-			return
 		end
 	end
 	
-	local v4 = "selectedDayIndex"
-	local v5 = "hasUserPickedDay"
+	local Str2 = "selectedDayIndex"
+	local Str3 = "hasUserPickedDay"
 	
 	function p1.onSelectedIndexChangedForDay(StateEntry, p2)
-		-- upvalues: p1 (copy), v4 (copy), v5 (copy)
-		local IsStateEntryAbove: boolean = p2 and (not p1.state[v5] and StateEntry > p1.placeholderOffset)
+		-- upvalues: p1 (copy), Str2 (copy), Str3 (copy)
+		local IsStateEntryAbove: boolean = p2 and (not p1.state[Str3] and StateEntry > p1.placeholderOffset)
 		
-		if p1.state[v4] ~= StateEntry or IsStateEntryAbove then
+		if p1.state[Str2] ~= StateEntry or IsStateEntryAbove then
 			spawn(function()
-				-- upvalues: p1 (upval), v4 (upval), StateEntry (copy), p2 (copy), v5 (upval)
+				-- upvalues: p1 (upval), Str2 (upval), StateEntry (copy), p2 (copy), Str3 (upval)
 				if not p1.isMounted then return end
 				local StateEntries = {}
 				
-				if p1.state[v4] ~= StateEntry then
-					StateEntries[v4] = StateEntry
+				if p1.state[Str2] ~= StateEntry then
+					StateEntries[Str2] = StateEntry
 				end
-				if p2 and not p1.state[v5] and p1.placeholderOffset < StateEntry then
-					StateEntries[v5] = true
+				if p2 and not p1.state[Str3] and p1.placeholderOffset < StateEntry then
+					StateEntries[Str3] = true
 				end
 				if next(StateEntries) ~= nil then
 					p1:setState(StateEntries)
 				end
 			end)
-			
-			return
 		end
 	end
 	
-	local v6 = "selectedYearIndex"
-	local v7 = "hasUserPickedYear"
+	local Str4 = "selectedYearIndex"
+	local Str5 = "hasUserPickedYear"
 	
 	function p1.onSelectedIndexChangedForYear(StateEntry, p2)
-		-- upvalues: p1 (copy), v6 (copy), v7 (copy)
-		local IsStateEntryAbove: boolean = p2 and (not p1.state[v7] and StateEntry > p1.placeholderOffset)
+		-- upvalues: p1 (copy), Str4 (copy), Str5 (copy)
+		local IsStateEntryAbove: boolean = p2 and (not p1.state[Str5] and StateEntry > p1.placeholderOffset)
 		
-		if p1.state[v6] ~= StateEntry or IsStateEntryAbove then
+		if p1.state[Str4] ~= StateEntry or IsStateEntryAbove then
 			spawn(function()
-				-- upvalues: p1 (upval), v6 (upval), StateEntry (copy), p2 (copy), v7 (upval)
+				-- upvalues: p1 (upval), Str4 (upval), StateEntry (copy), p2 (copy), Str5 (upval)
 				if not p1.isMounted then return end
 				local StateEntries = {}
 				
-				if p1.state[v6] ~= StateEntry then
-					StateEntries[v6] = StateEntry
+				if p1.state[Str4] ~= StateEntry then
+					StateEntries[Str4] = StateEntry
 				end
-				if p2 and not p1.state[v7] and p1.placeholderOffset < StateEntry then
-					StateEntries[v7] = true
+				if p2 and not p1.state[Str5] and p1.placeholderOffset < StateEntry then
+					StateEntries[Str5] = true
 				end
 				if next(StateEntries) ~= nil then
 					p1:setState(StateEntries)
 				end
 			end)
-			
-			return
 		end
 	end
 	
@@ -356,23 +357,23 @@ function BirthdayPicker.updatePickerState(p2)
 	local HasActualYear: boolean = ActualMonth ~= nil and (ActualDay ~= nil and ActualYear ~= nil)
 	local Flag = false
 	local NewLastDayOfTheMonthInYear = nil
-	local v8 = false
+	local Enabled = false
 	
 	if HasActualYear then
 		local IsValidDate2
-		v8, IsValidDate2 = DateHelper:isValidDate(ActualMonth, ActualDay, ActualYear)
+		Enabled, IsValidDate2 = DateHelper:isValidDate(ActualMonth, ActualDay, ActualYear)
 		
-		if not v8 and IsValidDate2 == ReasonDateInvalid.IsInvalidDayOfMonth then
+		if not Enabled and IsValidDate2 == ReasonDateInvalid.IsInvalidDayOfMonth then
 			Flag = true
 			NewLastDayOfTheMonthInYear = DateHelper:getLastDayOfTheMonthInYear(ActualMonth, ActualYear) + p2.placeholderOffset
 		end
 	end
 	spawn(function()
-		-- upvalues: p2 (copy), Flag (ref), NewLastDayOfTheMonthInYear (ref), HasActualYear (copy), v8 (ref)
+		-- upvalues: p2 (copy), Flag (ref), NewLastDayOfTheMonthInYear (ref), HasActualYear (copy), Enabled (ref)
 		if p2.isMounted then
 			p2:setState({
 				selectedDayIndex = Flag and NewLastDayOfTheMonthInYear or nil,
-				continueButtonEnabled = HasActualYear and v8
+				continueButtonEnabled = HasActualYear and Enabled
 			})
 		end
 	end)
@@ -496,13 +497,19 @@ function BirthdayPicker.render(p2)
 								size = UDim2.new(0.45, 0, 0, 200),
 								renderEntry = function(MonthText)
 									-- upvalues: PlaceholderTextMonth (upval), HasUserPickedMonth (upval), p2 (upval), WithStyleFunction (upval), WithLocalizationFunction (upval), JoinResult (upval), SelectedMonthIndex (upval)
-									return if MonthText == PlaceholderTextMonth then if HasUserPickedMonth then p2.renderEntryTextfunction("", "Default") else p2.renderEntryTextfunction(PlaceholderTextMonth, "Muted") else WithStyleFunction(function(_)
-										-- upvalues: WithLocalizationFunction (upval), MonthText (copy), JoinResult (upval), SelectedMonthIndex (upval), HasUserPickedMonth (upval), p2 (upval)
-										return WithLocalizationFunction({ monthText = MonthText })(function(p3)
-											-- upvalues: JoinResult (upval), SelectedMonthIndex (upval), MonthText (upval), HasUserPickedMonth (upval), p2 (upval)
-											return p2.renderEntryTextfunction(p3.monthText, if MonthText == JoinResult[SelectedMonthIndex] and HasUserPickedMonth then "Emphasized" else "Default")
+									if MonthText ~= PlaceholderTextMonth then
+										return WithStyleFunction(function(_)
+											-- upvalues: WithLocalizationFunction (upval), MonthText (copy), JoinResult (upval), SelectedMonthIndex (upval), HasUserPickedMonth (upval), p2 (upval)
+											return WithLocalizationFunction({ monthText = MonthText })(function(p3)
+												-- upvalues: JoinResult (upval), SelectedMonthIndex (upval), MonthText (upval), HasUserPickedMonth (upval), p2 (upval)
+												return p2.renderEntryTextfunction(p3.monthText, if MonthText == JoinResult[SelectedMonthIndex] and HasUserPickedMonth then "Emphasized" else "Default")
+											end)
 										end)
-									end)
+									elseif HasUserPickedMonth then
+										return p2.renderEntryTextfunction("", "Default")
+									else
+										return p2.renderEntryTextfunction(PlaceholderTextMonth, "Muted")
+									end
 								end,
 								getEntryWrapperProps = function(p3)
 									-- upvalues: JoinResult (upval), SelectedMonthIndex (upval), RoactModule (upval), p2 (upval)
@@ -524,12 +531,20 @@ function BirthdayPicker.render(p2)
 								size = UDim2.new(0.2, 0, 0, 200),
 								renderEntry = function(p3)
 									-- upvalues: HasUserPickedDay (upval), p2 (upval), PlaceholderTextDay (upval), WithLocalizationFunction (upval), DateHelper (upval), JoinResult1 (upval), SelectedDayIndex (upval), RobloxLocaleId (upval), ActualMonth (upval), ActualYear (upval)
-									return if type(p3) == "number" then WithLocalizationFunction({ dayAffix = DateHelper.DayAffixLocalizationKey })(function(p4)
-										-- upvalues: JoinResult1 (upval), SelectedDayIndex (upval), p3 (copy), DateHelper (upval), RobloxLocaleId (upval), ActualMonth (upval), ActualYear (upval), HasUserPickedDay (upval), p2 (upval)
-										local IsJoinResultEntryMatch = p3 == JoinResult1[SelectedDayIndex]
-										
-										return p2.renderEntryTextfunction(DateHelper:GetFormattedDayString(p3, p4.dayAffix, RobloxLocaleId), if ActualMonth and ActualYear and DateHelper:isInvalidDayOfTheMonth(ActualMonth, p3, ActualYear) then "Muted" elseif IsJoinResultEntryMatch and HasUserPickedDay then "Emphasized" else "Default")
-									end) elseif HasUserPickedDay then p2.renderEntryTextfunction("", "Default") else p2.renderEntryTextfunction(PlaceholderTextDay, "Muted")
+									if type(p3) == "number" then
+										return WithLocalizationFunction({ dayAffix = DateHelper.DayAffixLocalizationKey })(function(p4)
+											-- upvalues: JoinResult1 (upval), SelectedDayIndex (upval), p3 (copy), DateHelper (upval), RobloxLocaleId (upval), ActualMonth (upval), ActualYear (upval), HasUserPickedDay (upval), p2 (upval)
+											local IsJoinResultEntryMatch = p3 == JoinResult1[SelectedDayIndex]
+											local FormattedDayString = DateHelper:GetFormattedDayString(p3, p4.dayAffix, RobloxLocaleId)
+											local Muted: string = if ActualMonth and ActualYear and DateHelper:isInvalidDayOfTheMonth(ActualMonth, p3, ActualYear) then "Muted" elseif IsJoinResultEntryMatch and HasUserPickedDay then "Emphasized" else "Default"
+											
+											return p2.renderEntryTextfunction(FormattedDayString, Muted)
+										end)
+									elseif HasUserPickedDay then
+										return p2.renderEntryTextfunction("", "Default")
+									else
+										return p2.renderEntryTextfunction(PlaceholderTextDay, "Muted")
+									end
 								end,
 								entries = JoinResult1,
 								onSelectedIndexChanged = p2.onSelectedIndexChangedForDay,
@@ -545,10 +560,19 @@ function BirthdayPicker.render(p2)
 								size = UDim2.new(0.35, 0, 0, 200),
 								renderEntry = function(p3)
 									-- upvalues: HasUserPickedYear (upval), p2 (upval), PlaceholderTextYear (upval), WithLocalizationFunction (upval), DateHelper (upval), JoinResult2 (upval), SelectedYearIndex (upval), RobloxLocaleId (upval)
-									return if type(p3) == "number" then WithLocalizationFunction({ yearAffix = DateHelper.YearAffixLocalizationKey })(function(p4)
-										-- upvalues: JoinResult2 (upval), SelectedYearIndex (upval), p3 (copy), DateHelper (upval), RobloxLocaleId (upval), HasUserPickedYear (upval), p2 (upval)
-										return p2.renderEntryTextfunction(DateHelper:GetFormattedYearString(p3, p4.yearAffix, RobloxLocaleId), if p3 == JoinResult2[SelectedYearIndex] and HasUserPickedYear then "Emphasized" else "Default")
-									end) elseif HasUserPickedYear then p2.renderEntryTextfunction("", "Default") else p2.renderEntryTextfunction(PlaceholderTextYear, "Muted")
+									if type(p3) == "number" then
+										return WithLocalizationFunction({ yearAffix = DateHelper.YearAffixLocalizationKey })(function(p4)
+											-- upvalues: JoinResult2 (upval), SelectedYearIndex (upval), p3 (copy), DateHelper (upval), RobloxLocaleId (upval), HasUserPickedYear (upval), p2 (upval)
+											local IsJoinResultEntryMatch = p3 == JoinResult2[SelectedYearIndex]
+											local FormattedYearString = DateHelper:GetFormattedYearString(p3, p4.yearAffix, RobloxLocaleId)
+											
+											return p2.renderEntryTextfunction(FormattedYearString, if IsJoinResultEntryMatch and HasUserPickedYear then "Emphasized" else "Default")
+										end)
+									elseif HasUserPickedYear then
+										return p2.renderEntryTextfunction("", "Default")
+									else
+										return p2.renderEntryTextfunction(PlaceholderTextYear, "Muted")
+									end
 								end,
 								entries = JoinResult2,
 								onSelectedIndexChanged = p2.onSelectedIndexChangedForYear,

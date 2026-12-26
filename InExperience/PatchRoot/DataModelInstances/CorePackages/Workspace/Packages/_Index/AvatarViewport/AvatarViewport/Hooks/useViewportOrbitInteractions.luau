@@ -1,4 +1,7 @@
-﻿local AvatarViewport = script:FindFirstAncestor("AvatarViewport")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
+
+local AvatarViewport = script:FindFirstAncestor("AvatarViewport")
 local ReactModule = require(AvatarViewport.Parent.React)
 local CameraMathModule = require(AvatarViewport.CameraMath)
 local GetFIntAvatarViewportDegreesPerPixelModule = require(AvatarViewport.Flags.GetFIntAvatarViewportDegreesPerPixel)
@@ -90,8 +93,6 @@ return function(p1)
 			local XDelta = p2.Position.X - Current.X
 			UseRefResult3.current = p2.Position
 			UseResult(CameraMathModule.clampYRotDeg(UseRefResult.current - XDelta * DegreesPerPixel), { syncReactState = false, notifyParent = false })
-			
-			return
 		else
 			UseRefResult3.current = p2.Position
 		end
@@ -100,16 +101,12 @@ return function(p1)
 		-- upvalues: NoEnabled (copy), CameraMathModule (upval), UseRefResult (copy), UseResult (copy)
 		if NoEnabled then
 			UseResult(CameraMathModule.clampYRotDeg(UseRefResult.current + p2), { syncReactState = false, notifyParent = false })
-			
-			return
 		end
 	end, { NoEnabled, UseResult })
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult1 (copy), UseResult2 (copy), ClampYRotDegResult (copy)
 		if not UseRefResult1.current then
 			UseResult2(ClampYRotDegResult)
-			
-			return
 		end
 	end, { ClampYRotDegResult, UseResult2 })
 	ReactModule.useEffect(function()
@@ -120,7 +117,6 @@ return function(p1)
 				if ViewportInputTypesModule.isMouseMovement(Current) then
 					UseResult4(Current)
 				end
-				return
 			elseif UseRefResult1.current and UseRefResult4.current == 1 and ViewportInputTypesModule.isTouch(Current) and Current == UseRefResult6.current then
 				UseResult4(Current)
 			end
@@ -136,7 +132,6 @@ return function(p1)
 				if UseRefResult13.current then
 					UseRefResult13.current()
 				end
-				return
 			elseif ViewportInputTypesModule.isTouch(p2) then
 				if not UseRefResult5.current[p2] then return end
 				UseRefResult5.current[p2] = nil
@@ -149,8 +144,6 @@ return function(p1)
 					
 					if UseRefResult13.current then
 						UseRefResult13.current()
-						
-						return
 					end
 				elseif UseRefResult4.current > 1 then
 					UseRefResult1.current = false
@@ -201,8 +194,6 @@ return function(p1)
 					UseRefResult1.current = false
 					UseRefResult6.current = nil
 					UseRefResult3.current = nil
-					
-					return
 				else
 					UseRefResult1.current = true
 					UseRefResult6.current = Current
@@ -217,10 +208,8 @@ return function(p1)
 					return
 				end
 				if UseRefResult2.current then return end
-				if not UseRefResult1.current or UseRefResult4.current < 1 or not ViewportInputTypesModule.isTouch(p2) then
+				if not (UseRefResult1.current and UseRefResult4.current >= 1 and ViewportInputTypesModule.isTouch(p2)) then
 					UseResult4(p2)
-					
-					return
 				end
 			end, { UseResult4, UseResult3 }),
 			onInputEnded = ReactModule.useCallback(function(_, p2)
@@ -243,12 +232,11 @@ return function(p1)
 					UseRefResult1.current = false
 					UseRefResult6.current = nil
 					UseRefResult3.current = nil
-					
-					return
 				else
 					local Distance = (Entry[1] - Entry[2]).Magnitude
+					local DistanceDelta = Distance - UseRefResult7.current
 					UseRefResult7.current = Distance
-					UseResult3((Distance - UseRefResult7.current) * PinchDeltaToZoomDelta)
+					UseResult3(DistanceDelta * PinchDeltaToZoomDelta)
 				end
 			end, { NoEnabled, UseResult3, PinchDeltaToZoomDelta })
 		}

@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
@@ -10,7 +13,7 @@ local LeaveRobloxDialogModule = require(Parent.LeaveRobloxDialog)
 local Provider = FocusNavigationUtilsModule.FocusNavigableSurfaceRegistry.Provider
 local v1 = nil
 
-local function _(p1): boolean
+local function unmount(p1): boolean --[[ Line: 27 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: v1 (ref)
 	if v1 == p1 then
 		v1 = nil
@@ -24,19 +27,12 @@ end
 
 return {
 	show = function(p1, Callback)
-		-- upvalues: v1 (ref), CoreGui (copy), ReactRobloxModule (copy), ReactFocusNavigationModule (copy), ReactModule (copy), FoundationModule (copy), Provider (copy), LeaveRobloxDialogModule (copy)
+		-- upvalues: v1 (ref), CoreGui (copy), ReactRobloxModule (copy), ReactFocusNavigationModule (copy), ReactModule (copy), FoundationModule (copy), Provider (copy), LeaveRobloxDialogModule (copy), unmount (copy)
 		local v2 = v1
 		
 		if v2 then
-			local Flag = nil
-			if v1 == v2 then
-				v1 = nil
-				v2.dispose()
-				Flag = true
-			else
-				Flag = false
-			end
-			if Flag then
+			local UnmountResult: boolean = unmount(v2)
+			if UnmountResult then
 				v2.onCancel()
 			end
 		end
@@ -45,7 +41,7 @@ return {
 		AccountSettingsLeaveRoblox.Parent = CoreGui
 		local Root = ReactRobloxModule.createRoot(AccountSettingsLeaveRoblox)
 		local NewResult = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
-		local config = {
+		local Data = {
 			dispose = function()
 				-- upvalues: Root (copy), NewResult (copy), AccountSettingsLeaveRoblox (copy)
 				Root:unmount()
@@ -54,21 +50,14 @@ return {
 			end,
 			onCancel = Callback
 		}
-		v1 = config
+		v1 = Data
 		
-		local function _(p2)
-			-- upvalues: config (copy), v1 (upval)
+		local function answer(p2)
+			-- upvalues: Data (copy), v1 (upval), unmount (upval)
 			task.defer(function()
-				-- upvalues: config (upval), v1 (upval), p2 (copy)
-				local Flag = nil
-				if v1 == config then
-					v1 = nil
-					config.dispose()
-					Flag = true
-				else
-					Flag = false
-				end
-				if Flag then
+				-- upvalues: Data (upval), v1 (upval), p2 (copy), unmount (upval)
+				local Enabled: boolean = unmount(Data)
+				if Enabled then
 					p2()
 				end
 			end)
@@ -79,35 +68,21 @@ return {
 				FocusNavigationRegistryProvider = ReactModule.createElement(Provider, nil, {
 					LeaveRobloxDialog = ReactModule.createElement(LeaveRobloxDialogModule, {
 						onContinue = function()
-							-- upvalues: p1 (copy), config (copy), v1 (upval)
+							-- upvalues: p1 (copy), Data (copy), v1 (upval)
 							task.defer(function()
-								-- upvalues: config (upval), v1 (upval), p1 (copy)
-								local Flag = nil
-								if v1 == config then
-									v1 = nil
-									config.dispose()
-									Flag = true
-								else
-									Flag = false
-								end
-								if Flag then
+								-- upvalues: Data (upval), v1 (upval), p1 (copy)
+								local Enabled: boolean = unmount(Data)
+								if Enabled then
 									p1()
 								end
 							end)
 						end,
 						onCancel = function()
-							-- upvalues: Callback (copy), config (copy), v1 (upval)
+							-- upvalues: Callback (copy), Data (copy), v1 (upval)
 							task.defer(function()
-								-- upvalues: config (upval), v1 (upval), Callback (copy)
-								local Flag = nil
-								if v1 == config then
-									v1 = nil
-									config.dispose()
-									Flag = true
-								else
-									Flag = false
-								end
-								if Flag then
+								-- upvalues: Data (upval), v1 (upval), Callback (copy)
+								local Enabled: boolean = unmount(Data)
+								if Enabled then
 									Callback()
 								end
 							end)
@@ -118,19 +93,12 @@ return {
 		}))
 	end,
 	hide = function()
-		-- upvalues: v1 (ref)
+		-- upvalues: v1 (ref), unmount (copy)
 		local v2 = v1
 		
 		if v2 then
-			local Flag = nil
-			if v1 == v2 then
-				v1 = nil
-				v2.dispose()
-				Flag = true
-			else
-				Flag = false
-			end
-			if Flag then
+			local UnmountResult: boolean = unmount(v2)
+			if UnmountResult then
 				v2.onCancel()
 			end
 		end

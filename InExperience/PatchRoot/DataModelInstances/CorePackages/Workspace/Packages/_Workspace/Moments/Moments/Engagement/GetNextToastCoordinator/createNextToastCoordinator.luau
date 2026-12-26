@@ -1,11 +1,14 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.3ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local _ = require(Parent.HttpClient)
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
 local _ = require(Parent.MomentsTypes)
 local SignalsModule = require(Parent.Signals)
 local FFlagMomentsEngagementToastAnalyticsModule = require(Moments.Flags.FFlagMomentsEngagementToastAnalytics)
-local list = { "comments", "reactionMilestone", "likes", "rollup" }
+local List = { "comments", "reactionMilestone", "likes", "rollup" }
 local Signal = SignalsModule.createSignal(false)
 
 local function defaultSchedule(p1: number, p2)
@@ -22,7 +25,7 @@ local function observeRequest(PostNextToastResult, Callback: (any) -> ())
 	local Flag = false
 	local Callback1: () -> () = nil
 	
-	local function stop()
+	local function stop() --[[ Line: 111 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: Flag (ref), Callback1 (ref), PostNextToastResult (copy)
 		if Flag then return end
 		Flag = true
@@ -34,18 +37,10 @@ local function observeRequest(PostNextToastResult, Callback: (any) -> ())
 		PostNextToastResult.dispose()
 	end
 	
-	local function _(p1)
-		-- upvalues: Flag (ref), Callback1 (ref), PostNextToastResult (copy), Callback (copy)
+	local function settle(p1)
+		-- upvalues: Flag (ref), Callback1 (ref), PostNextToastResult (copy), Callback (copy), stop (copy)
 		if Flag or p1.status == "pending" then return end
-		if not Flag then
-			Flag = true
-			
-			if Callback1 ~= nil then
-				Callback1()
-				Callback1 = nil
-			end
-			PostNextToastResult.dispose()
-		end
+		stop()
 		Callback(p1)
 	end
 	
@@ -53,20 +48,12 @@ local function observeRequest(PostNextToastResult, Callback: (any) -> ())
 	
 	if StateResult.status == "pending" then
 		Callback1 = SignalsModule.createEffect(function(p1)
-			-- upvalues: PostNextToastResult (copy), Flag (ref), Callback1 (ref), Callback (copy)
+			-- upvalues: PostNextToastResult (copy), Flag (ref), Callback1 (ref), Callback (copy), stop (copy)
 			local StateResult = PostNextToastResult.state(p1)
 			
 			if not Flag then
 				if StateResult.status == "pending" then return end
-				if not Flag then
-					Flag = true
-					
-					if Callback1 ~= nil then
-						Callback1()
-						Callback1 = nil
-					end
-					PostNextToastResult.dispose()
-				end
+				stop()
 				Callback(StateResult)
 			end
 		end)
@@ -78,15 +65,7 @@ local function observeRequest(PostNextToastResult, Callback: (any) -> ())
 		return stop
 	else
 		if not Flag and StateResult.status ~= "pending" then
-			if not Flag then
-				Flag = true
-				
-				if Callback1 ~= nil then
-					Callback1()
-					Callback1 = nil
-				end
-				PostNextToastResult.dispose()
-			end
+			stop()
 			Callback(StateResult)
 		end
 		return stop
@@ -94,7 +73,7 @@ local function observeRequest(PostNextToastResult, Callback: (any) -> ())
 end
 
 return function(p1)
-	-- upvalues: defaultSchedule (copy), SignalsModule (copy), list (copy), FFlagMomentsEngagementToastAnalyticsModule (copy), observeRequest (copy), Signal (copy)
+	-- upvalues: defaultSchedule (copy), SignalsModule (copy), List (copy), FFlagMomentsEngagementToastAnalyticsModule (copy), observeRequest (copy), Signal (copy)
 	local Schedule = p1.schedule or defaultSchedule
 	local Signal1, Signal2 = SignalsModule.createSignal(nil)
 	local Trigger = nil
@@ -104,27 +83,27 @@ return function(p1)
 	local Signal5, Signal2_3 = SignalsModule.createSignal({})
 	local Count1 = 0
 	local Computed = SignalsModule.createComputed(function(p2)
-		-- upvalues: Signal5 (copy), list (upval)
-		local t = {}
+		-- upvalues: Signal5 (copy), List (upval)
+		local T = {}
 		
-		for _, value in Signal5(p2) do
-			for _, value1 in value do
-				t[value1] = true
+		for _, Value in Signal5(p2) do
+			for _, Value1 in Value do
+				T[Value1] = true
 			end
 		end
-		local List = {}
+		local List1 = {}
 		
-		for _, value2 in list do
-			if t[value2] then
-				table.insert(List, value2)
+		for _, Value2 in List do
+			if T[Value2] then
+				table.insert(List1, Value2)
 			end
 		end
-		return List
+		return List1
 	end)
 	local Computed1 = SignalsModule.createComputed(function(p3): boolean
 		-- upvalues: Signal3 (copy)
-		for _, value in Signal3(p3) do
-			if not value(p3) then
+		for _, Value in Signal3(p3) do
+			if not Value(p3) then
 				return true
 			end
 		end
@@ -134,13 +113,13 @@ return function(p1)
 		-- upvalues: Computed1 (copy), Signal4 (copy), Signal1 (copy), p1 (copy), Computed (copy)
 		return Computed1(p4) and (Signal4(p4) and (Signal1(p4) == nil and (not p1.getHasOtherToast(p4) and (not p1.getIsUploading(p4) and (not p1.getIsCoveringSheetOpen(p4) and #Computed(p4) > 0)))))
 	end)
-	local Config = nil
+	local Data = nil
 	local Callback2 = nil
 	local Callback: (() -> ())? = nil
 	local Flag = false
 	local Flag1 = false
 	
-	local function _()
+	local function clearTimer() --[[ Line: 208 | Recovered 5 calls inlined by the compiler ]]
 		-- upvalues: Callback (ref), Flag (ref)
 		if Callback ~= nil then
 			Callback()
@@ -151,105 +130,51 @@ return function(p1)
 	
 	local Callback1 = nil
 	
-	local _ = function(p4, p5)
-		-- upvalues: Flag1 (ref), Config (ref), Callback1 (ref)
+	local function enqueue(p4, p5)
+		-- upvalues: Flag1 (ref), Data (ref), Callback1 (ref)
 		if not Flag1 then
-			local Config1 = Config
-			Config = {
-				trigger = if p4 == "open" or Config1 ~= nil and Config1.trigger == "open" then "open" else "live",
-				fromPing = p5 or Config1 ~= nil and Config1.fromPing
+			local Data1 = Data
+			Data = {
+				trigger = if p4 == "open" or Data1 ~= nil and Data1.trigger == "open" then "open" else "live",
+				fromPing = p5 or Data1 ~= nil and Data1.fromPing
 			}
 			Callback1()
-			
-			return
 		end
 	end
 	
-	local _ = function(p4, p5)
-		-- upvalues: Callback (ref), Flag (ref), Schedule (copy), Flag1 (ref), Config (ref), Callback1 (ref)
-		if Callback ~= nil then
-			Callback()
-			Callback = nil
-		end
-		Flag = false
-		Flag = p5
-		Callback = Schedule(p4, function()
-			-- upvalues: Callback (upval), Flag (upval), Flag1 (upval), Config (upval), Callback1 (upval)
+	local function retryLater(ScaledClampedRetryAfter, Enabled) --[[ Line: 232 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: Callback (ref), Flag (ref), Schedule (copy), Flag1 (ref), Data (ref), Callback1 (ref), clearTimer (copy)
+		clearTimer()
+		Flag = Enabled
+		Callback = Schedule(ScaledClampedRetryAfter, function()
+			-- upvalues: Callback (upval), Flag (upval), Flag1 (upval), Data (upval), Callback1 (upval)
 			Callback = nil
 			Flag = false
 			
 			if not Flag1 then
-				local v1 = Config
-				Config = {
-					trigger = if v1 == nil or v1.trigger ~= "open" then "live" else "open",
-					fromPing = v1 ~= nil and v1.fromPing
+				local Data1 = Data
+				Data = {
+					trigger = if Data1 == nil or Data1.trigger ~= "open" then "live" else "open",
+					fromPing = Data1 ~= nil and Data1.fromPing
 				}
 				Callback1()
-				
-				return
 			end
 		end)
 	end
 	
 	local function settle(p4, p5)
-		-- upvalues: FFlagMomentsEngagementToastAnalyticsModule (upval), Trigger (ref), Signal2 (copy), Callback (ref), Flag (ref), Schedule (copy), Flag1 (ref), Config (ref), Callback1 (ref)
+		-- upvalues: FFlagMomentsEngagementToastAnalyticsModule (upval), Trigger (ref), Signal2 (copy), Callback (ref), Flag (ref), Schedule (copy), Flag1 (ref), Data (ref), Callback1 (ref), clearTimer (copy), retryLater (copy)
 		if p5.status ~= "succeeded" or p5.result == nil then return end
 		local Result = p5.result
 		
 		if Result.toast == nil then
 			if Result.retryAfter == nil then
 				if p4.fromPing then
-					if Callback ~= nil then
-						Callback()
-						Callback = nil
-					end
-					Flag = false
-					Flag = true
-					Callback = Schedule(2000, function()
-						-- upvalues: Callback (upval), Flag (upval), Flag1 (upval), Config (upval), Callback1 (upval)
-						Callback = nil
-						Flag = false
-						
-						if not Flag1 then
-							local v1 = Config
-							Config = {
-								trigger = if v1 == nil or v1.trigger ~= "open" then "live" else "open",
-								fromPing = v1 ~= nil and v1.fromPing
-							}
-							Callback1()
-							
-							return
-						end
-					end)
+					retryLater(2000, true)
 				end
-				return
 			else
-				local ScaledClampedValue = math.clamp(Result.retryAfter, 1, 1800) * 1000
-				
-				if Callback ~= nil then
-					Callback()
-					Callback = nil
-				end
-				Flag = false
-				Flag = false
-				Callback = Schedule(ScaledClampedValue, function()
-					-- upvalues: Callback (upval), Flag (upval), Flag1 (upval), Config (upval), Callback1 (upval)
-					Callback = nil
-					Flag = false
-					
-					if not Flag1 then
-						local v1 = Config
-						Config = {
-							trigger = if v1 == nil or v1.trigger ~= "open" then "live" else "open",
-							fromPing = v1 ~= nil and v1.fromPing
-						}
-						Callback1()
-						
-						return
-					end
-				end)
-				
-				return
+				local ScaledClampedRetryAfter = math.clamp(Result.retryAfter, 1, 1800) * 1000
+				retryLater(ScaledClampedRetryAfter, false)
 			end
 		else
 			if FFlagMomentsEngagementToastAnalyticsModule then
@@ -260,30 +185,26 @@ return function(p1)
 	end
 	
 	Callback1 = function()
-		-- upvalues: Config (ref), Flag1 (ref), Callback2 (ref), Computed2 (copy), Flag (ref), Callback (ref), observeRequest (upval), p1 (copy), Computed (copy), settle (copy), Callback1 (ref)
-		local Config1 = Config
+		-- upvalues: Data (ref), Flag1 (ref), Callback2 (ref), Computed2 (copy), Flag (ref), Callback (ref), observeRequest (upval), p1 (copy), Computed (copy), settle (copy), Callback1 (ref), clearTimer (copy)
+		local Data1 = Data
 		
-		if Flag1 or Callback2 ~= nil or Config1 == nil or not Computed2(false) then return end
-		Config = nil
+		if Flag1 or Callback2 ~= nil or Data1 == nil or not Computed2(false) then return end
+		Data = nil
 		
 		if Flag then
-			Config1 = { fromPing = true, trigger = Config1.trigger }
+			Data1 = { fromPing = true, trigger = Data1.trigger }
 		end
-		if Callback ~= nil then
-			Callback()
-			Callback = nil
-		end
-		Flag = false
+		clearTimer()
 		local Flag2 = false
 		local ObserveRequestResult = observeRequest(p1.postNextToast({
 			surface = "moments",
 			kinds = Computed(false),
-			trigger = Config1.trigger
+			trigger = Data1.trigger
 		}, p1.network), function(p4)
-			-- upvalues: Flag2 (ref), Callback2 (upval), settle (upval), Config1 (ref), Callback1 (upval)
+			-- upvalues: Flag2 (ref), Callback2 (upval), settle (upval), Data1 (ref), Callback1 (upval)
 			Flag2 = true
 			Callback2 = nil
-			settle(Config1, p4)
+			settle(Data1, p4)
 			Callback1()
 		end)
 		
@@ -292,27 +213,26 @@ return function(p1)
 		end
 	end
 	
-	local v1 = false
+	local Enabled = false
 	local Tbl = {
 		SignalsModule.createEffect(function(p4)
-			-- upvalues: Signal3 (copy), Computed2 (copy), v1 (ref), Flag1 (ref), Config (ref), Callback1 (ref)
+			-- upvalues: Signal3 (copy), Computed2 (copy), Enabled (ref), Flag1 (ref), Data (ref), Callback1 (ref)
 			local HasNextEntry = next(Signal3(p4)) ~= nil
 			local ComputedResult = Computed2(p4)
-			local NoV39: boolean = HasNextEntry and not v1
-			v1 = HasNextEntry
+			local Inverted: boolean = HasNextEntry and not Enabled
+			Enabled = HasNextEntry
 			
-			if NoV39 then
+			if Inverted then
 				if not Flag1 then
-					local Config1 = Config
-					Config = {
+					local Data1 = Data
+					Data = {
 						trigger = "open",
-						fromPing = Config1 ~= nil and Config1.fromPing
+						fromPing = Data1 ~= nil and Data1.fromPing
 					}
 					Callback1()
 					
 					return
 				end
-				return
 			elseif ComputedResult then
 				Callback1()
 			end
@@ -320,30 +240,26 @@ return function(p1)
 	}
 	
 	local function ping()
-		-- upvalues: Flag1 (ref), Config (ref), Callback1 (ref)
+		-- upvalues: Flag1 (ref), Data (ref), Callback1 (ref)
 		if not Flag1 then
-			local Config1 = Config
-			Config = {
+			local Data1 = Data
+			Data = {
 				fromPing = true,
-				trigger = if Config1 == nil or Config1.trigger ~= "open" then "live" else "open"
+				trigger = if Data1 == nil or Data1.trigger ~= "open" then "live" else "open"
 			}
 			Callback1()
-			
-			return
 		end
 	end
 	
 	local function request(p4)
-		-- upvalues: Flag1 (ref), Config (ref), Callback1 (ref)
+		-- upvalues: Flag1 (ref), Data (ref), Callback1 (ref)
 		if not Flag1 then
-			local Config1 = Config
-			Config = {
-				trigger = if p4 == "open" or Config1 ~= nil and Config1.trigger == "open" then "open" else "live",
-				fromPing = Config1 ~= nil and Config1.fromPing
+			local Data1 = Data
+			Data = {
+				trigger = if p4 == "open" or Data1 ~= nil and Data1.trigger == "open" then "open" else "live",
+				fromPing = Data1 ~= nil and Data1.fromPing
 			}
 			Callback1()
-			
-			return
 		end
 	end
 	
@@ -376,12 +292,12 @@ return function(p1)
 	end
 	
 	local function setForegrounded(p4)
-		-- upvalues: Signal4 (copy), Flag1 (ref), Config (ref), Callback1 (ref), Signal2_2 (copy)
+		-- upvalues: Signal4 (copy), Flag1 (ref), Data (ref), Callback1 (ref), Signal2_2 (copy)
 		if p4 and not Signal4(false) and not Flag1 then
-			local Config1 = Config
-			Config = {
+			local Data1 = Data
+			Data = {
 				trigger = "open",
-				fromPing = Config1 ~= nil and Config1.fromPing
+				fromPing = Data1 ~= nil and Data1.fromPing
 			}
 			Callback1()
 		end
@@ -416,20 +332,20 @@ return function(p1)
 		end
 	end
 	
-	local List = {}
+	local List1 = {}
 	
 	if p1.onAppHidden ~= nil and p1.onAppShown ~= nil then
-		table.insert(List, p1.onAppHidden:Connect(function()
+		table.insert(List1, p1.onAppHidden:Connect(function()
 			-- upvalues: Signal2_2 (copy)
 			Signal2_2(false)
 		end))
-		table.insert(List, p1.onAppShown:Connect(function()
-			-- upvalues: Signal4 (copy), Flag1 (ref), Config (ref), Callback1 (ref), Signal2_2 (copy)
+		table.insert(List1, p1.onAppShown:Connect(function()
+			-- upvalues: Signal4 (copy), Flag1 (ref), Data (ref), Callback1 (ref), Signal2_2 (copy)
 			if not Signal4(false) and not Flag1 then
-				local Config1 = Config
-				Config = {
+				local Data1 = Data
+				Data = {
 					trigger = "open",
-					fromPing = Config1 ~= nil and Config1.fromPing
+					fromPing = Data1 ~= nil and Data1.fromPing
 				}
 				Callback1()
 			end
@@ -448,13 +364,13 @@ return function(p1)
 		setForegrounded = setForegrounded,
 		registerKinds = registerKinds,
 		toastClosed = function()
-			-- upvalues: Signal1 (copy), Flag1 (ref), Config (ref), Callback1 (ref), FFlagMomentsEngagementToastAnalyticsModule (upval), Trigger (ref), Signal2 (copy)
+			-- upvalues: Signal1 (copy), Flag1 (ref), Data (ref), Callback1 (ref), FFlagMomentsEngagementToastAnalyticsModule (upval), Trigger (ref), Signal2 (copy)
 			if Signal1(false) == nil then return end
 			if not Flag1 then
-				local Config1 = Config
-				Config = {
-					trigger = if Config1 == nil or Config1.trigger ~= "open" then "live" else "open",
-					fromPing = Config1 ~= nil and Config1.fromPing
+				local Data1 = Data
+				Data = {
+					trigger = if Data1 == nil or Data1.trigger ~= "open" then "live" else "open",
+					fromPing = Data1 ~= nil and Data1.fromPing
 				}
 				Callback1()
 			end
@@ -464,29 +380,23 @@ return function(p1)
 			Signal2(nil)
 		end,
 		dispose = function()
-			-- upvalues: Flag1 (ref), Config (ref), Callback (ref), Flag (ref), Callback2 (ref), Tbl (copy), List (copy)
+			-- upvalues: Flag1 (ref), Data (ref), Callback (ref), Flag (ref), Callback2 (ref), Tbl (copy), List1 (copy), clearTimer (copy)
 			Flag1 = true
-			Config = nil
-			
-			if Callback ~= nil then
-				Callback()
-				Callback = nil
-			end
-			Flag = false
-			
+			Data = nil
+			clearTimer()
 			if Callback2 ~= nil then
 				Callback2()
 				Callback2 = nil
 			end
-			for _, value in Tbl do
-				value()
+			for _, Value in Tbl do
+				Value()
 			end
 			table.clear(Tbl)
 			
-			for _, Connection in List do
+			for _, Connection in List1 do
 				Connection:Disconnect()
 			end
-			table.clear(List)
+			table.clear(List1)
 		end
 	}
 end

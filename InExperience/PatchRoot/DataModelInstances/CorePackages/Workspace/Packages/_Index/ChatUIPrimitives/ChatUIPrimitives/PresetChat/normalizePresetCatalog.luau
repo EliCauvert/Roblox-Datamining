@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
 local TModule = require(Parent.t)
 local EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint = require(Parent.SharedFlags).EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint
 local _ = require(script.Parent.Types)
@@ -30,9 +33,9 @@ return function(p1)
 	local CategoryGroups = {}
 	
 	if type(p1.categoryGroups) == "table" then
-		for _, categoryGroup in p1.categoryGroups do
-			if InterfaceResult(categoryGroup) then
-				table.insert(CategoryGroups, categoryGroup)
+		for _, CategoryGroup in p1.categoryGroups do
+			if InterfaceResult(CategoryGroup) then
+				table.insert(CategoryGroups, CategoryGroup)
 			end
 		end
 	end

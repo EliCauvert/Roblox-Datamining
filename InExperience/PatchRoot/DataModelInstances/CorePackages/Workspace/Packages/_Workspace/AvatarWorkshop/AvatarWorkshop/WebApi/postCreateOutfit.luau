@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local HttpModule = require(Parent.Http)
 local HttpClientModule = require(Parent.HttpClient)
@@ -6,13 +9,14 @@ local FFlagAXAvatarWorkshopDecodeStringOutfitIdModule = require(AvatarWorkshop.F
 local _ = require(AvatarWorkshop.Utils.createOutfitRequestFromAvatarState)
 local OutfitsName: string = `{HttpModule.Url.AVATAR_URL}v4/outfits/create`
 
-local function decodeOutfitId(p1)
+local function decodeOutfitId(p1) --[[ Line: 20 | Recovered 1 call inlined by the compiler ]]
 	local Id = if p1 then p1.id else nil
 	
 	return if typeof(Id) == "number" then Id else nil
 end
 
 local function decodeOutfitIdFromString(p1)
+	-- upvalues: decodeOutfitId (copy)
 	if typeof(p1) ~= "table" then
 		return nil
 	end
@@ -23,9 +27,7 @@ local function decodeOutfitIdFromString(p1)
 		
 		return if Number and Number < 9007199254740992 then Number else nil
 	else
-		local Id1 = if p1 then p1.id else nil
-		
-		return if typeof(Id1) == "number" then Id1 else nil
+		return decodeOutfitId(p1)
 	end
 end
 

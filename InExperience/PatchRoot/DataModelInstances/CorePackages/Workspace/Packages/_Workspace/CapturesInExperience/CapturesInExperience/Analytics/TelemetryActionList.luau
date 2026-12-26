@@ -1,4 +1,7 @@
-﻿local SocialLuaAnalyticsModule = require(script.Parent.Parent.Parent.SocialLuaAnalytics)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
+
+local SocialLuaAnalyticsModule = require(script.Parent.Parent.Parent.SocialLuaAnalytics)
 local SupportedTelemetryBackends = SocialLuaAnalyticsModule.Analytics.Enums.SupportedTelemetryBackends
 local EventTypes = SocialLuaAnalyticsModule.Analytics.Enums.EventTypes
 local Contexts = SocialLuaAnalyticsModule.Analytics.Enums.Contexts

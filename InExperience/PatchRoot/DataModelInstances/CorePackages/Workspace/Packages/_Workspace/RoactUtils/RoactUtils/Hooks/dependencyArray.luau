@@ -1,8 +1,11 @@
-﻿local NilDependency = require(script:FindFirstAncestor("RoactUtils").Parent.AppCommonLib).Symbol.named("NilDependency")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local NilDependency = require(script:FindFirstAncestor("RoactUtils").Parent.AppCommonLib).Symbol.named("NilDependency")
 
 return function(...)
 	-- upvalues: NilDependency (copy)
-	local t = {}
+	local T = {}
 	
 	for i = 1, select("#", ...) do
 		local Selected = select(i, ...)
@@ -10,7 +13,7 @@ return function(...)
 		if Selected == nil then
 			Selected = NilDependency
 		end
-		t[i] = Selected
+		T[i] = Selected
 	end
-	return t
+	return T
 end

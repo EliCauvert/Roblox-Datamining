@@ -1,4 +1,7 @@
-﻿local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local CorePackages = game:GetService("CorePackages")
@@ -7,7 +10,7 @@ local Panel3D = require(CorePackages.Workspace.Packages.VrCommon).Panel3D
 local _ = Color3.new(0.2, 0.2, 0.2)
 local _ = Enum.FontSize.Size36
 local _ = Color3.new(1, 1, 1)
-local LocalCF = CFrame.new(0, 0, -7) * CFrame.Angles(0, 3.141592653589793, 0)
+local LocalCF = CFrame.new(0, 0, -7) * CFrame.Angles(0, math.pi, 0)
 local _ = CreateFunction("ImageLabel")({
 	Name = "EmptySelectionImage",
 	Image = "",
@@ -21,20 +24,20 @@ Dialog:SetCanFade(true)
 local v1 = 0
 local T = {}
 local Flag = false
-local v2 = 0
+local A = 0
 
-local function _(p1)
+local function positionDialogPanel(p1)
 	-- upvalues: v1 (ref), UserInputService (copy), Dialog (copy), LocalCF (copy)
 	v1 = p1
 	Dialog.localCF = CFrame.new(UserInputService:GetUserCFrame(Enum.UserCFrame.Head).p) * CFrame.Angles(0, p1, 0) * LocalCF
 end
 
 function Dialog:CalculateTransparency(): number
-	-- upvalues: UserInputService (copy), v2 (ref), v1 (ref), Flag (ref)
+	-- upvalues: UserInputService (copy), A (ref), v1 (ref), Flag (ref)
 	local UserCFrame = UserInputService:GetUserCFrame(Enum.UserCFrame.Head)
-	local ScaledLookVector = UserCFrame.lookVector * vector.create(1, 0, 1)
+	local ScaledLookVector = UserCFrame.lookVector * Vector3.new(1, 0, 1)
 	local AsinResult = math.asin(UserCFrame.lookVector.Y)
-	local _Vector3 = Vector3.new(math.cos(v2 + v1 + 1.5707963267948966), 0, -math.sin(v2 + v1 + 1.5707963267948966))
+	local _Vector3 = Vector3.new(math.cos(A + v1 + math.pi / 2), 0, -math.sin(A + v1 + math.pi / 2))
 	
 	if math.abs(AsinResult) > 0.767944870877505 then
 		Flag = true
@@ -43,17 +46,17 @@ function Dialog:CalculateTransparency(): number
 end
 
 local function updatePanelPosition()
-	-- upvalues: UserInputService (copy), v2 (ref), Flag (ref), v1 (ref), Dialog (copy), LocalCF (copy)
-	local ScaledLookVector = UserInputService:GetUserCFrame(Enum.UserCFrame.Head).lookVector * vector.create(1, 0, 1)
-	local AngleRemainder = (math.atan2(-ScaledLookVector.Z, ScaledLookVector.X) - 1.5707963267948966) % 6.283185307179586
-	local NewFloored = v2 + math.floor(AngleRemainder / 1.5707963267948966 + 0.5) * 1.5707963267948966
+	-- upvalues: UserInputService (copy), A (ref), Flag (ref), v1 (ref), Dialog (copy), LocalCF (copy)
+	local ScaledLookVector = UserInputService:GetUserCFrame(Enum.UserCFrame.Head).lookVector * Vector3.new(1, 0, 1)
+	local AngleRemainder = (math.atan2(-ScaledLookVector.Z, ScaledLookVector.X) - math.pi / 2) % math.tau
+	local NewFlooredAngleRemainder = A + math.floor(AngleRemainder / math.pi / 2 + 0.5) * math.pi / 2
 	
 	if Flag then
 		Flag = false
-		v2 = AngleRemainder
+		A = AngleRemainder
 	end
-	v1 = NewFloored
-	Dialog.localCF = CFrame.new(UserInputService:GetUserCFrame(Enum.UserCFrame.Head).p) * CFrame.Angles(0, NewFloored, 0) * LocalCF
+	v1 = NewFlooredAngleRemainder
+	Dialog.localCF = CFrame.new(UserInputService:GetUserCFrame(Enum.UserCFrame.Head).p) * CFrame.Angles(0, NewFlooredAngleRemainder, 0) * LocalCF
 end
 
 function dialogPanelRenderUpdate()
@@ -61,10 +64,10 @@ function dialogPanelRenderUpdate()
 	if Dialog.transparency == 1 or Flag then
 		updatePanelPosition()
 	end
-	local v3 = 1 - Dialog.transparency
+	local A = 1 - Dialog.transparency
 	
-	for Object, value in pairs(T) do
-		local BackgroundTransparency = 1 - value * v3
+	for Object, Value in pairs(T) do
+		local BackgroundTransparency = 1 - Value * A
 		
 		if Object:IsA("TextLabel") or Object:IsA("TextButton") then
 			Object.TextTransparency = BackgroundTransparency
@@ -78,19 +81,19 @@ end
 
 local List = {}
 local DescendantAddedConnection = nil
-local v4 = nil
+local v2 = nil
 
 local function updatePanel()
-	-- upvalues: List (copy), v4 (ref), Dialog (copy), T (ref), DescendantAddedConnection (ref), Flag (ref), updatePanelPosition (copy)
-	local Entry = List[1]
+	-- upvalues: List (copy), v2 (ref), Dialog (copy), T (ref), DescendantAddedConnection (ref), Flag (ref), updatePanelPosition (copy)
+	local Item = List[1]
 	
-	if v4 and v4.content then
-		v4.content.Parent = nil
+	if v2 and v2.content then
+		v2.content.Parent = nil
 	end
-	if Entry and Entry.content then
-		Entry.content.Parent = Dialog:GetGUI()
-		v4 = Entry
-		local AbsoluteSize = Entry.content.AbsoluteSize
+	if Item and Item.content then
+		Item.content.Parent = Dialog:GetGUI()
+		v2 = Item
+		local AbsoluteSize = Item.content.AbsoluteSize
 		Dialog:ResizePixels(AbsoluteSize.X, AbsoluteSize.Y, 100)
 		Flag = true
 		updatePanelPosition()
@@ -106,8 +109,8 @@ local function updatePanel()
 			elseif Object:IsA("Frame") then
 				T[Object] = 1 - Object.BackgroundTransparency
 			end
-			for _, child in pairs(Object:GetChildren()) do
-				search(child)
+			for _, Child in pairs(Object:GetChildren()) do
+				search(Child)
 			end
 		end
 		
@@ -128,24 +131,22 @@ local function updatePanel()
 		if DescendantAddedConnection then
 			DescendantAddedConnection:disconnect()
 			DescendantAddedConnection = nil
-			
-			return
 		end
 	end
 end
 
-local DialogModule = {}
-DialogModule.__index = DialogModule
+local Module = {}
+Module.__index = Module
 
-function DialogModule.new(Content)
-	-- upvalues: DialogModule (copy)
-	local self = setmetatable({}, DialogModule)
-	self.content = Content
+function Module.new(Content)
+	-- upvalues: Module (copy)
+	local Meta = setmetatable({}, Module)
+	Meta.content = Content
 	
-	return self
+	return Meta
 end
 
-function DialogModule:SetContent(Content)
+function Module:SetContent(Content)
 	if not Content and self.content then
 		self.content.Parent = nil
 	end
@@ -154,7 +155,7 @@ end
 
 local Flag1 = false
 
-function DialogModule.Show(p1, p2)
+function Module.Show(p1, p2)
 	-- upvalues: Flag1 (ref), RunService (copy), List (copy), updatePanel (copy)
 	if not Flag1 then
 		Flag1 = true
@@ -168,10 +169,10 @@ function DialogModule.Show(p1, p2)
 	updatePanel()
 end
 
-function DialogModule.Close(p1)
+function Module.Close(p1)
 	-- upvalues: List (copy), Flag1 (ref), RunService (copy), updatePanel (copy)
-	for i, value in pairs(List) do
-		if value == p1 then
+	for i, Value in pairs(List) do
+		if Value == p1 then
 			table.remove(List, i)
 			break
 		end
@@ -183,4 +184,4 @@ function DialogModule.Close(p1)
 	updatePanel()
 end
 
-return DialogModule
+return Module

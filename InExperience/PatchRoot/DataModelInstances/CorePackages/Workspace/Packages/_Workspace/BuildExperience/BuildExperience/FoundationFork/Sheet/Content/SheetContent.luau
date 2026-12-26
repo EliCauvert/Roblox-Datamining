@@ -1,4 +1,7 @@
-﻿local Foundation = game:GetService("CorePackages").Packages._Index.Foundation.Foundation
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Foundation = game:GetService("CorePackages").Packages._Index.Foundation.Foundation
 local ReactModule = require(Foundation.Parent.React)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local ConstantsModule = require(Foundation.Constants)
@@ -35,6 +38,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(Gui, Ref)
 		UseBindingResult2(IsScrollingFrameOverflowingYModule1)
 	end, { SetHasActionsDividerFunction, SetInnerScrollYFunction })
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(0)
+	local UseResult1 = ReactModule.useCallback(function(Frame)
+		-- upvalues: UseBindingResult2_1 (copy)
+		UseBindingResult2_1(Frame.AbsoluteSize.Y)
+	end, {})
 	local IsSheetTypeMatch = SheetType == SheetTypeModule.Bottom
 	local NoSelectable = Gui.Selectable == nil or Gui.Selectable
 	
@@ -84,14 +91,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(Gui, Ref)
 		ref = Ref
 	}, ReactModule.createElement(ViewModule, {
 		tag = "col align-x-center gap-medium size-full-0 auto-y padding-x-medium",
-		onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-			-- upvalues: UseBindingResult2_1 (copy)
-			UseBindingResult2_1(Frame.AbsoluteSize.Y)
-		end, {})
+		onAbsoluteSizeChanged = UseResult1
 	}, {
 		FullBleedSpacer = if HasFullBleed and FullBleedHeight then ReactModule.createElement(ViewModule, {
-			Size = FullBleedHeight:map(function(p1: number): UDim2
-				return UDim2.new(1, 0, 0, (math.max(0, p1)))
+			Size = FullBleedHeight:map(function(A: number): UDim2
+				return UDim2.new(1, 0, 0, (math.max(0, A)))
 			end),
 			LayoutOrder = ConstantsModule.MIN_LAYOUT_ORDER,
 			testId = `{TestId}--content--full-bleed-spacer`

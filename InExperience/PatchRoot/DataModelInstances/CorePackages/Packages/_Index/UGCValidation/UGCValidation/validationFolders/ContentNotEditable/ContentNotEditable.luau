@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -18,14 +21,14 @@ return {
 		local Descendants = p2.rootInstance:GetDescendants()
 		table.insert(Descendants, p2.rootInstance)
 		
-		for _, descendant in Descendants do
-			local CONTENTTYPEDPROPERTIESBYCLASSEntry = ConstantsModule.CONTENT_TYPED_PROPERTIES_BY_CLASS[descendant.ClassName]
+		for _, Descendant in Descendants do
+			local ContentTypedPropertiesByClassEntry = ConstantsModule.CONTENT_TYPED_PROPERTIES_BY_CLASS[Descendant.ClassName]
 			
-			if CONTENTTYPEDPROPERTIESBYCLASSEntry then
-				for _, FieldName in CONTENTTYPEDPROPERTIESBYCLASSEntry do
-					if descendant[FieldName].Object ~= nil then
+			if ContentTypedPropertiesByClassEntry then
+				for _, FieldName in ContentTypedPropertiesByClassEntry do
+					if Descendant[FieldName].Object ~= nil then
 						p1:fail(ErrorSourceStringsModule.Keys.ContentNotEditable, {
-							InstanceFullName = descendant:GetFullName(),
+							InstanceFullName = Descendant:GetFullName(),
 							FieldName = FieldName
 						})
 					end

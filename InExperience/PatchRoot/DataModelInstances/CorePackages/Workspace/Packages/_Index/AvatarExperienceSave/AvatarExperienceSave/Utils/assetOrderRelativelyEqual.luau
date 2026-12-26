@@ -1,4 +1,7 @@
-﻿local _ = require(script:FindFirstAncestor("AvatarExperienceSave").Context.AvatarSaveContext)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local _ = require(script:FindFirstAncestor("AvatarExperienceSave").Context.AvatarSaveContext)
 
 return function(p1, p2, p3): boolean
 	local List = {}
@@ -11,26 +14,25 @@ return function(p1, p2, p3): boolean
 	if EquippedAssets == nil or EquippedAssets1 == nil then
 		return false
 	end
-	for AssetTypeId, equippedAsset in EquippedAssets do
+	for AssetTypeId, EquippedAsset in EquippedAssets do
 		if p3[AssetTypeId] ~= nil then
-			for ItemId, value in equippedAsset do
-				if value.order ~= nil then
+			for ItemId, Value in EquippedAsset do
+				if Value.order ~= nil then
 					table.insert(List, {
 						itemId = ItemId,
 						assetTypeId = AssetTypeId,
-						order = value.order
+						order = Value.order
 					})
 				end
 			end
 		end
 	end
-	local TryOnItems = p1.tryOn.OutfitTryOn.TryOnItems or {}
-	for _, tryOnItem in TryOnItems do
-		if p3[tryOnItem.itemSubType] ~= nil and tryOnItem.order ~= nil then
+	for _, Value in p1.tryOn.OutfitTryOn.TryOnItems or {} do
+		if p3[Value.itemSubType] ~= nil and Value.order ~= nil then
 			table.insert(List, {
-				itemId = tryOnItem.itemId,
-				assetTypeId = tryOnItem.itemSubType,
-				order = tryOnItem.order
+				itemId = Value.itemId,
+				assetTypeId = Value.itemSubType,
+				order = Value.order
 			})
 		end
 	end
@@ -40,29 +42,28 @@ return function(p1, p2, p3): boolean
 	local Order = nil
 	local Flag = nil
 	
-	for _, value1 in List do
+	for _, Value in List do
 		if Order == nil then
-			Order = value1.order
+			Order = Value.order
 		end
-		if EquippedAssets1[value1.assetTypeId] == nil or EquippedAssets1[value1.assetTypeId][value1.itemId] == nil then
+		if EquippedAssets1[Value.assetTypeId] == nil or EquippedAssets1[Value.assetTypeId][Value.itemId] == nil then
 			Flag = false
-			local TryOnItems1 = p2.tryOn.OutfitTryOn.TryOnItems or {}
-			for _, tryOnItem1 in TryOnItems1 do
-				if value1.itemId == tryOnItem1.itemId then
-					if tryOnItem1.order == nil or tryOnItem1.order < Order then
+			
+			for _, Value1 in p2.tryOn.OutfitTryOn.TryOnItems or {} do
+				if Value.itemId == Value1.itemId then
+					if Value1.order == nil or Value1.order < Order then
 						return false
 					end
 					Flag = true
-					Order = tryOnItem1.order
+					Order = Value1.order
 					break
 				end
 			end
 			if not Flag then
 				return false
 			end
-		elseif EquippedAssets1[value1.assetTypeId][value1.itemId].order ~= nil and EquippedAssets1[value1.assetTypeId][value1.itemId].order >= Order then
-			Order = EquippedAssets1[value1.assetTypeId][value1.itemId].order
-			continue
+		elseif not (EquippedAssets1[Value.assetTypeId][Value.itemId].order == nil or EquippedAssets1[Value.assetTypeId][Value.itemId].order < Order) then
+			Order = EquippedAssets1[Value.assetTypeId][Value.itemId].order
 		else
 			return false
 		end

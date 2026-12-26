@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ElevationModule = require(script.Parent.elevation)
 local ElevationLayerModule = require(Foundation.Enums.ElevationLayer)
@@ -23,25 +26,25 @@ return {
 				return {
 					acquire = function(Layer, p2)
 						-- upvalues: ElevationModule (upval), UseRefResult (upval)
-						local ELEVATIONLAYER = ElevationModule.ELEVATION_LAYERS[Layer]
+						local ElevationLayer = ElevationModule.ELEVATION_LAYERS[Layer]
 						local Index = -1
 						local IsZIndexBelow = true
 						local NewZIndex = nil
 						
 						if p2.owner then
 							NewZIndex = p2.owner.zIndex + 1
-							IsZIndexBelow = p2.owner.zIndex <= ELEVATIONLAYER.finish
+							IsZIndexBelow = p2.owner.zIndex <= ElevationLayer.finish
 						elseif p2.reserve then
 							local CurrentEntry = UseRefResult.current[Layer] or 0
-							NewZIndex = ELEVATIONLAYER.start + (CurrentEntry + 1) * ELEVATIONLAYER.step
+							NewZIndex = ElevationLayer.start + (CurrentEntry + 1) * ElevationLayer.step
 							UseRefResult.current[Layer] = CurrentEntry + 1
 							Index = CurrentEntry
 						else
-							NewZIndex = ELEVATIONLAYER.start
+							NewZIndex = ElevationLayer.start
 						end
-						if IsZIndexBelow and ELEVATIONLAYER.finish < NewZIndex then
-							warn(string.format("Layer '%s' capacity exceeded (%d/%d). Capping zIndex at %d.", tostring(Layer), NewZIndex, ELEVATIONLAYER.finish, ELEVATIONLAYER.finish))
-							NewZIndex = ELEVATIONLAYER.finish
+						if IsZIndexBelow and ElevationLayer.finish < NewZIndex then
+							warn(string.format("Layer '%s' capacity exceeded (%d/%d). Capping zIndex at %d.", tostring(Layer), NewZIndex, ElevationLayer.finish, ElevationLayer.finish))
+							NewZIndex = ElevationLayer.finish
 						end
 						return { layer = Layer, index = Index, zIndex = NewZIndex }
 					end,

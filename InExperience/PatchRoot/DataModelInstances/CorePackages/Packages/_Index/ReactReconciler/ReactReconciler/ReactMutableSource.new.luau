@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Console = require(Parent.Shared).console
 local _ = require(Parent.Shared)
@@ -14,11 +17,11 @@ return {
 	end,
 	resetWorkInProgressVersions = function()
 		-- upvalues: List (copy), IsPrimaryRenderer (copy)
-		for _, value in List do
+		for _, Value in List do
 			if IsPrimaryRenderer then
-				value._workInProgressVersionPrimary = nil
+				Value._workInProgressVersionPrimary = nil
 			else
-				value._workInProgressVersionSecondary = nil
+				Value._workInProgressVersionSecondary = nil
 			end
 		end
 		table.clear(List)
@@ -47,13 +50,9 @@ return {
 				end
 				if p1._currentPrimaryRenderer ~= T then
 					Console.error("Detected multiple renderers concurrently rendering the same mutable source. This is currently unsupported.")
-					
-					return
 				end
 			elseif p1._currentSecondaryRenderer == nil then
 				p1._currentSecondaryRenderer = T
-				
-				return
 			else
 				if p1._currentSecondaryRenderer ~= T then
 					Console.error("Detected multiple renderers concurrently rendering the same mutable source. This is currently unsupported.")
@@ -66,8 +65,6 @@ return {
 		
 		if p1.mutableSourceEagerHydrationData == nil then
 			p1.mutableSourceEagerHydrationData = { p2, Version }
-			
-			return
 		end
 	end
 }

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -16,7 +19,7 @@ local _ = require(script.Parent.InstantStatCard)
 local InstantStatsRowModule = require(script.Parent.InstantStatsRow)
 local WindowSegmentedControlModule = require(script.Parent.WindowSegmentedControl)
 
-local function _(Text1, TestId)
+local function sectionHeading(Text1, TestId)
 	-- upvalues: ReactModule (copy), Text (copy)
 	return ReactModule.createElement(Text, {
 		LayoutOrder = 1,

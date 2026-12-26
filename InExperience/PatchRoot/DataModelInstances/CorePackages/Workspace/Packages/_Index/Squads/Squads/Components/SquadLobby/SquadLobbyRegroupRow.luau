@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local LoggerModule = require(Squads.Logger)
 local DependenciesModule = require(Squads.dependencies)
@@ -93,8 +96,6 @@ return function(p1)
 				-- upvalues: RootPlaceId (copy), LoggerModule (upval), UseDispatchResult (copy), CreateExperienceInviteModule (upval), UseContextResult (copy), SquadExperienceInviteSource (upval), EventNamesModule (upval), UseCurrentSquadIdResult (copy), p1 (copy), UseGetPresenceByUserIdResult (copy), RbxAnalyticsService (upval), SquadToastActionsAndStates (upval), SquadRegroupEntryPoint (upval)
 				if RootPlaceId == nil then
 					LoggerModule:warning("SquadRegroupEventReceiver: Join clicked but rootPlaceId is missing from local presence")
-					
-					return
 				else
 					UseDispatchResult(CreateExperienceInviteModule(tostring(RootPlaceId), UseContextResult, SquadExperienceInviteSource.Regroup)):andThen(function(Result)
 						-- upvalues: UseContextResult (upval), EventNamesModule (upval), UseCurrentSquadIdResult (upval), p1 (upval), UseGetPresenceByUserIdResult (upval), RbxAnalyticsService (upval), SquadToastActionsAndStates (upval), SquadRegroupEntryPoint (upval)

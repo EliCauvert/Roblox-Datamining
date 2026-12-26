@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local _ = require(Parent.LuauPolyfill)
 local PromiseModule = require(Parent.Promise)
@@ -54,8 +57,6 @@ return {
 				-- upvalues: Flag (upval), Callback (copy), ResponseBody (upval)
 				if Flag then
 					Callback(nil)
-					
-					return
 				else
 					Callback({ responseBody = ResponseBody })
 				end

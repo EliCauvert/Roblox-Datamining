@@ -1,42 +1,43 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local HttpService = game:GetService("HttpService")
 local SduiPageAnalytics = require(script:FindFirstAncestor("SduiSharedContent").Parent.SduiSharedUtilities).SduiPageAnalytics
 local SduiImageShareFunnelHundredthsPercent = game:DefineFastInt("SduiImageShareFunnelHundredthsPercent", 10000)
 local _Random = Random.new()
 
-local function _(p1, p2): number
+local function toElapsedMs(p1, p2): number --[[ Line: 48 | Recovered 2 calls inlined by the compiler ]]
 	return (math.max(math.floor((p2 - p1) * 1000 + 0.5), 0))
 end
 
 return function(p1)
-	-- upvalues: _Random (copy), SduiImageShareFunnelHundredthsPercent (copy), HttpService (copy), SduiPageAnalytics (copy)
+	-- upvalues: _Random (copy), SduiImageShareFunnelHundredthsPercent (copy), HttpService (copy), SduiPageAnalytics (copy), toElapsedMs (copy)
 	local IsSduiImageShareFunnelHundredthsPercentAbove = (if p1.rollSample then p1.rollSample() else _Random:NextInteger(1, 10000)) <= SduiImageShareFunnelHundredthsPercent
 	local Clock = p1.clock or os.clock
 	local ClockResult = Clock()
 	local Guid = HttpService:GenerateGUID(false)
 	local LinkStatus = "Pending"
-	local Largest = nil
+	local LinkElapsedMs = nil
 	local Flag = false
 	
 	local function send(Step, p2)
-		-- upvalues: Flag (ref), IsSduiImageShareFunnelHundredthsPercentAbove (copy), SduiPageAnalytics (upval), Guid (copy), ClockResult (copy), Clock (copy), p1 (copy)
+		-- upvalues: Flag (ref), IsSduiImageShareFunnelHundredthsPercentAbove (copy), SduiPageAnalytics (upval), Guid (copy), ClockResult (copy), Clock (copy), p1 (copy), toElapsedMs (upval)
 		if not Flag and IsSduiImageShareFunnelHundredthsPercentAbove then
-			local P4 = p2 or {}
+			local p3 = p2 or {}
 			pcall(SduiPageAnalytics.sendImageShareFunnelEvent, {
 				shareFlowId = Guid,
 				step = Step,
-				elapsedMs = math.max(math.floor((Clock() - ClockResult) * 1000 + 0.5), 0),
+				elapsedMs = toElapsedMs(ClockResult, Clock()),
 				configKey = p1.configKey,
 				template = p1.template,
 				linkType = p1.linkType,
-				imagesLoaded = P4.imagesLoaded,
-				shareType = P4.shareType,
-				hasLink = P4.hasLink,
-				linkStatus = P4.linkStatus,
-				linkElapsedMs = P4.linkElapsedMs,
-				failureReason = P4.failureReason
+				imagesLoaded = p3.imagesLoaded,
+				shareType = p3.shareType,
+				hasLink = p3.hasLink,
+				linkStatus = p3.linkStatus,
+				linkElapsedMs = p3.linkElapsedMs,
+				failureReason = p3.failureReason
 			})
-			
-			return
 		end
 	end
 	
@@ -53,30 +54,28 @@ return function(p1)
 			send("ScreenshotCaptured")
 		end,
 		linkSettled = function(p2)
-			-- upvalues: LinkStatus (ref), Largest (ref), ClockResult (copy), Clock (copy)
+			-- upvalues: LinkStatus (ref), LinkElapsedMs (ref), ClockResult (copy), Clock (copy), toElapsedMs (upval)
 			if LinkStatus == "Pending" then
 				LinkStatus = p2
-				Largest = math.max(math.floor((Clock() - ClockResult) * 1000 + 0.5), 0)
-				
-				return
+				LinkElapsedMs = toElapsedMs(ClockResult, Clock())
 			end
 		end,
 		shareSheetRequested = function(ShareType, HasLink, FailureReason)
-			-- upvalues: send (copy), LinkStatus (ref), Largest (ref), Flag (ref)
+			-- upvalues: send (copy), LinkStatus (ref), LinkElapsedMs (ref), Flag (ref)
 			send("ShareSheetRequested", {
 				shareType = ShareType,
 				hasLink = HasLink,
 				linkStatus = LinkStatus,
-				linkElapsedMs = Largest,
+				linkElapsedMs = LinkElapsedMs,
 				failureReason = FailureReason
 			})
 			Flag = true
 		end,
 		aborted = function(FailureReason)
-			-- upvalues: send (copy), LinkStatus (ref), Largest (ref), Flag (ref)
+			-- upvalues: send (copy), LinkStatus (ref), LinkElapsedMs (ref), Flag (ref)
 			send("Aborted", {
 				linkStatus = LinkStatus,
-				linkElapsedMs = Largest,
+				linkElapsedMs = LinkElapsedMs,
 				failureReason = FailureReason
 			})
 			Flag = true

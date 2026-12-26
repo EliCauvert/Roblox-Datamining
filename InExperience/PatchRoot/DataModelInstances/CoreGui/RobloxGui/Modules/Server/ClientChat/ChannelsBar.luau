@@ -1,7 +1,11 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.9ms ]]
+
+local ClientChatModules = game:GetService("Chat"):WaitForChild("ClientChatModules")
+local Parent = script.Parent
 local ChannelsTabModule = require(Parent:WaitForChild("ChannelsTab"))
 local MessageSenderModule = require(Parent:WaitForChild("MessageSender"))
-local ChatSettingsModule = require(game:GetService("Chat"):WaitForChild("ClientChatModules"):WaitForChild("ChatSettings"))
+local ChatSettingsModule = require(ClientChatModules:WaitForChild("ChatSettings"))
 local CurveUtilModule = require(Parent:WaitForChild("CurveUtil"))
 local Module = {}
 Module.__index = Module
@@ -157,8 +161,6 @@ function Module.UpdateMessagePostedInChannel(p1, Text)
 	
 	if ChannelTab then
 		ChannelTab:UpdateMessagePostedInChannel()
-		
-		return
 	else
 		warn("ChannelsTab '" .. Text .. "' does not exist!")
 	end
@@ -207,21 +209,21 @@ function Module.OrganizeChannelTabs(p1)
 	table.insert(List, p1:GetChannelTab(ChatSettingsModule.GeneralChannelName))
 	table.insert(List, p1:GetChannelTab("System"))
 	
-	for _, channelTab in pairs(p1.ChannelTabs) do
-		if channelTab.ChannelName ~= ChatSettingsModule.GeneralChannelName and channelTab.ChannelName ~= "System" then
-			table.insert(List, channelTab)
+	for _, ChannelTab in pairs(p1.ChannelTabs) do
+		if ChannelTab.ChannelName ~= ChatSettingsModule.GeneralChannelName and ChannelTab.ChannelName ~= "System" then
+			table.insert(List, ChannelTab)
 		end
 	end
-	for i, value in pairs(List) do
-		value.GuiObject.Position = UDim2.new(i - 1, 0, 0, 0)
+	for i, Value in pairs(List) do
+		Value.GuiObject.Position = UDim2.new(i - 1, 0, 0, 0)
 	end
 	p1.GuiObjects.ScrollerSizer.Size = UDim2.new(1 / math.max(1, (math.min(ChatSettingsModule.ChannelsBarFullTabSize, p1.NumTabs))), 0, 1, 0)
 	p1:ScrollChannelsFrame(0)
 end
 
 function Module.ResizeChannelTabText(p2, p3)
-	for _, channelTab in pairs(p2.ChannelTabs) do
-		channelTab:SetTextSize(p3)
+	for _, ChannelTab in pairs(p2.ChannelTabs) do
+		ChannelTab:SetTextSize(p3)
 	end
 end
 
@@ -244,8 +246,6 @@ function Module.ScrollChannelsFrame(p4, p5)
 	
 	if p5 == 0 then
 		p4.ScrollChannelsFrameLock = false
-		
-		return
 	else
 		local function UnlockFunc()
 			-- upvalues: p4 (copy)
@@ -259,8 +259,8 @@ end
 
 function Module.FadeOutBackground(p4, p5)
 	-- upvalues: CurveUtilModule (copy)
-	for _, channelTab in pairs(p4.ChannelTabs) do
-		channelTab:FadeOutBackground(p5)
+	for _, ChannelTab in pairs(p4.ChannelTabs) do
+		ChannelTab:FadeOutBackground(p5)
 	end
 	p4.AnimParams.Background_TargetTransparency = 1
 	p4.AnimParams.Background_NormalizedExptValue = CurveUtilModule:NormalizedDefaultExptValueInSeconds(p5)
@@ -268,22 +268,22 @@ end
 
 function Module.FadeInBackground(p6, p7)
 	-- upvalues: CurveUtilModule (copy)
-	for _, channelTab in pairs(p6.ChannelTabs) do
-		channelTab:FadeInBackground(p7)
+	for _, ChannelTab in pairs(p6.ChannelTabs) do
+		ChannelTab:FadeInBackground(p7)
 	end
 	p6.AnimParams.Background_TargetTransparency = 0.6
 	p6.AnimParams.Background_NormalizedExptValue = CurveUtilModule:NormalizedDefaultExptValueInSeconds(p7)
 end
 
 function Module.FadeOutText(p8, p9)
-	for _, channelTab in pairs(p8.ChannelTabs) do
-		channelTab:FadeOutText(p9)
+	for _, ChannelTab in pairs(p8.ChannelTabs) do
+		ChannelTab:FadeOutText(p9)
 	end
 end
 
 function Module.FadeInText(p10, p11)
-	for _, channelTab in pairs(p10.ChannelTabs) do
-		channelTab:FadeInText(p11)
+	for _, ChannelTab in pairs(p10.ChannelTabs) do
+		ChannelTab:FadeInText(p11)
 	end
 end
 
@@ -303,8 +303,8 @@ end
 
 function Module.Update(p12, p13)
 	-- upvalues: CurveUtilModule (copy)
-	for _, channelTab in pairs(p12.ChannelTabs) do
-		channelTab:Update(p13)
+	for _, ChannelTab in pairs(p12.ChannelTabs) do
+		ChannelTab:Update(p13)
 	end
 	p12.AnimParams.Background_CurrentTransparency = CurveUtilModule:Expt(p12.AnimParams.Background_CurrentTransparency, p12.AnimParams.Background_TargetTransparency, p12.AnimParams.Background_NormalizedExptValue, p13)
 	p12:AnimGuiObjects()
@@ -319,22 +319,22 @@ end
 return {
 	new = function()
 		-- upvalues: Module (copy), ChatSettingsModule (copy)
-		local self = setmetatable({}, Module)
-		self.GuiObject = nil
-		self.GuiObjects = {}
-		self.ChannelTabs = {}
-		self.NumTabs = 0
-		self.CurPageNum = 0
-		self.ScrollChannelsFrameLock = false
-		self.AnimParams = {}
-		self:InitializeAnimParams()
+		local Meta = setmetatable({}, Module)
+		Meta.GuiObject = nil
+		Meta.GuiObjects = {}
+		Meta.ChannelTabs = {}
+		Meta.NumTabs = 0
+		Meta.CurPageNum = 0
+		Meta.ScrollChannelsFrameLock = false
+		Meta.AnimParams = {}
+		Meta:InitializeAnimParams()
 		ChatSettingsModule.SettingsChanged:connect(function(p15, p16)
-			-- upvalues: self (copy)
+			-- upvalues: Meta (copy)
 			if p15 == "ChatChannelsTabTextSize" then
-				self:ResizeChannelTabText(p16)
+				Meta:ResizeChannelTabText(p16)
 			end
 		end)
 		
-		return self
+		return Meta
 	end
 }

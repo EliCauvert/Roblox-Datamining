@@ -1,11 +1,15 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
+local CoreScriptsCommonModule = require(CorePackages.Workspace.Packages.CoreScriptsCommon)
 local InExperienceMenuReactModule = require(script.Parent.Parent.InExperienceMenuReact)
 local MoreSettingsBannerModule = require(script.Parent.MoreSettingsBanner)
 local CreateFunction = require(CorePackages.Workspace.Packages.AppCommonLib).Create
 local IsPioneerLaunch = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
-local SettingsShowSignal = require(CorePackages.Workspace.Packages.CoreScriptsCommon).SettingsShowSignal
+local SettingsShowSignal = CoreScriptsCommonModule.SettingsShowSignal
 
 return function(p1)
 	-- upvalues: IsPioneerLaunch (copy), CreateFunction (copy), SettingsShowSignal (copy), ReactRobloxModule (copy), ReactModule (copy), InExperienceMenuReactModule (copy), MoreSettingsBannerModule (copy)

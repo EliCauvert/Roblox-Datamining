@@ -1,8 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Parent = script:FindFirstAncestor("AppBlox").Parent
 local DetailsPageTemplateModule = require(script.Parent.DetailsPageTemplate)
 local DeviceType = require(Parent.RobloxAppEnums).DeviceType
 local ReactModule = require(Parent.React)
-local config = {
+local Map = {
 	[DeviceType.Console] = require(script.Parent.DetailsPageTenfootTemplate),
 	[DeviceType.Phone] = DetailsPageTemplateModule,
 	[DeviceType.Desktop] = DetailsPageTemplateModule,
@@ -12,6 +15,6 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: config (copy), DetailsPageTemplateModule (copy), ReactModule (copy)
-	return ReactModule.createElement(config[p1.deviceType] or DetailsPageTemplateModule, p1.detailsPageProps)
+	-- upvalues: Map (copy), DetailsPageTemplateModule (copy), ReactModule (copy)
+	return ReactModule.createElement(Map[p1.deviceType] or DetailsPageTemplateModule, p1.detailsPageProps)
 end

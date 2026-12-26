@@ -1,14 +1,17 @@
-﻿local SduiCoreSystemModule = require(script:FindFirstAncestor("ServerDrivenUi").Parent.SduiCoreSystem)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local SduiCoreSystemModule = require(script:FindFirstAncestor("ServerDrivenUi").Parent.SduiCoreSystem)
 local SduiBuilder = SduiCoreSystemModule.SduiBuilder
 local SduiErrors = SduiCoreSystemModule.SduiErrors
-local t = {}
+local T = {}
 
 for i in game:DefineFastString("SduiEagerProcessCollectionIds", "400000000"):gmatch("(%w+)") do
-	t[i] = true
+	T[i] = true
 end
 return function(p1, p2, p3)
-	-- upvalues: t (copy), SduiBuilder (copy), SduiErrors (copy)
-	if not p2 or not t[tostring(p2)] then
+	-- upvalues: T (copy), SduiBuilder (copy), SduiErrors (copy)
+	if not p2 or not T[tostring(p2)] then
 		return p1
 	end
 	local Text: string = `{p3.appPage}-{p2}`

@@ -1,10 +1,14 @@
-﻿local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
 local Parent = InExperienceSideSheet.Parent
 local _ = require(Parent.Chrome)
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
-local View = require(Parent.Foundation).View
+local View = FoundationModule.View
 local FFlagKeepSideSheetOpenBesideMenu = require(InExperienceSideSheet.Flags).FFlagKeepSideSheetOpenBesideMenu
 
 return ReactModule.memo(function(p1)
@@ -16,11 +20,11 @@ return ReactModule.memo(function(p1)
 	end
 	local Elements = {}
 	
-	for LayoutOrder, value in UseSignalStateResult do
-		Elements[value.id] = ReactModule.createElement(value.component, {
+	for LayoutOrder, Value in UseSignalStateResult do
+		Elements[Value.id] = ReactModule.createElement(Value.component, {
 			layoutOrder = LayoutOrder,
 			placement = p1.placement,
-			sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then value.integration.sideSheetOpenBehavior else nil,
+			sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then Value.integration.sideSheetOpenBehavior else nil,
 			firstIntegrationToFocusCallback = if LayoutOrder == 1 then p1.firstIntegrationToFocusCallback else nil
 		})
 	end

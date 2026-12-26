@@ -1,8 +1,12 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local ReactModule = require(Parent.React)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local _ = require(Parent.AvatarExperienceRodux)
 local Logging = require(Parent.AppCommonLib).Logging
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local FFlagAXSduiSeeAllPageRequestId = require(Parent.AvatarExperienceFlags).FFlagAXSduiSeeAllPageRequestId
 local BuildFocusedSortWidgetInfoModule = require(script.Parent.buildFocusedSortWidgetInfo)
 local HydrateCatalogSortByIdModule = require(script.Parent.hydrateCatalogSortById)
@@ -11,23 +15,23 @@ local function buildAlreadyHydratedSet(HydratedWidgetData)
 	if not HydratedWidgetData then
 		return nil
 	end
-	local t = {}
+	local T = {}
 	
-	for i, value in HydratedWidgetData do
-		if typeof(value) == "table" then
-			local t1 = {}
+	for i, Value in HydratedWidgetData do
+		if typeof(Value) == "table" then
+			local T1 = {}
 			
-			for i1, value1 in value do
-				if typeof(value1) == "table" and value1.failedToHydrate ~= true then
-					t1[tostring(i1)] = true
+			for i1, Value1 in Value do
+				if typeof(Value1) == "table" and Value1.failedToHydrate ~= true then
+					T1[tostring(i1)] = true
 				end
 			end
-			if next(t1) ~= nil then
-				t[tostring(i)] = t1
+			if next(T1) ~= nil then
+				T[tostring(i)] = T1
 			end
 		end
 	end
-	return if next(t) == nil then nil else t
+	return if next(T) == nil then nil else T
 end
 
 return function(p1)
@@ -41,16 +45,23 @@ return function(p1)
 			
 			return false
 		end
-		local config = {
+		local Data = {
 			title = p2.title,
 			description = p2.description,
 			tooltipText = p2.tooltipText
 		}
-		local FocusedSortWidgetInfoModule = if FFlagAXSduiSeeAllPageRequestId then BuildFocusedSortWidgetInfoModule(p2.sortId, p3, config, if p1.getPageRequestId then p1.getPageRequestId() else nil) else BuildFocusedSortWidgetInfoModule(p2.sortId, p3, config)
+		local FocusedSortWidgetInfoModule = nil
 		
+		if FFlagAXSduiSeeAllPageRequestId then
+			local PageRequestId = if p1.getPageRequestId then p1.getPageRequestId() else nil
+			FocusedSortWidgetInfoModule = BuildFocusedSortWidgetInfoModule(p2.sortId, p3, Data, PageRequestId)
+		else
+			FocusedSortWidgetInfoModule = BuildFocusedSortWidgetInfoModule(p2.sortId, p3, Data)
+		end
 		if FocusedSortWidgetInfoModule then
 			UseDispatchResult(p1.SetWidgetInfo(FocusedSortWidgetInfoModule.widgetInfo, FocusedSortWidgetInfoModule.requestId, nil, p3))
-			HydrateCatalogSortByIdModule(UseDispatchResult, p4, p1.SetHydratedWidgetData, p1.CatalogWebApi, p2.sortId, if p1.getHydratedWidgetData then buildAlreadyHydratedSet(p1.getHydratedWidgetData()) else nil)
+			local AlreadyHydratedSet = if p1.getHydratedWidgetData then buildAlreadyHydratedSet(p1.getHydratedWidgetData()) else nil
+			HydrateCatalogSortByIdModule(UseDispatchResult, p4, p1.SetHydratedWidgetData, p1.CatalogWebApi, p2.sortId, AlreadyHydratedSet)
 			
 			return true
 		else

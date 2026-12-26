@@ -1,4 +1,7 @@
-﻿local ChatConstantsModule = require(script.Parent.chatConstants)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local ChatConstantsModule = require(script.Parent.chatConstants)
 local BuildHistoryLoadTriggerViewportHeightPercent = game:DefineFastInt("BuildHistoryLoadTriggerViewportHeightPercent", 100)
 
 return {
@@ -25,16 +28,14 @@ return {
 	scrollToBottom = function(ScrollFrame)
 		ScrollFrame.CanvasPosition = Vector2.new(0, (math.max(0, ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y)))
 	end,
-	syncScrollFromBottom = function(ScrollFrame, p1: number)
+	syncScrollFromBottom = function(ScrollFrame, A: number)
 		-- upvalues: ChatConstantsModule (copy)
 		local Largest = math.max(0, ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y)
 		
-		if p1 <= ChatConstantsModule.BOTTOM_SCROLL_THRESHOLD then
+		if A <= ChatConstantsModule.BOTTOM_SCROLL_THRESHOLD then
 			ScrollFrame.CanvasPosition = Vector2.new(0, Largest)
-			
-			return
 		else
-			ScrollFrame.CanvasPosition = Vector2.new(0, (math.max(0, Largest - p1)))
+			ScrollFrame.CanvasPosition = Vector2.new(0, (math.max(0, Largest - A)))
 		end
 	end
 }

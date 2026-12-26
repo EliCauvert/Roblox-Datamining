@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local VirtualEventsModule = require(Parent.VirtualEvents)
 local EventsListCarousel = VirtualEventsModule.EventsListCarousel
@@ -46,15 +49,13 @@ return function(p1)
 		if UseSignalStateResult == nil then
 			return List
 		end
-		local t = {}
+		local T = {}
 		
-		for _, value in ipairs(UseSignalStateResult) do
-			t[value.id] = value
+		for _, Value in ipairs(UseSignalStateResult) do
+			T[Value.id] = Value
 		end
-		local Iterator = ipairs
-		local Events = if UseProfileJsonComponentModuleResult then UseProfileJsonComponentModuleResult.events else {}
-		for _, value1 in Iterator(Events) do
-			local Entry = t[value1.id]
+		for _, Value1 in ipairs(if UseProfileJsonComponentModuleResult then UseProfileJsonComponentModuleResult.events else {}) do
+			local Entry = T[Value1.id]
 			
 			if Entry ~= nil then
 				table.insert(List, Entry)
@@ -96,8 +97,6 @@ return function(p1)
 		
 		if FFlagLuaAppSduiEventDetailsEnabled then
 			NavigateToEventDetailsFunction(UseNavigationResult, p2.id, (tostring(p2.universeId)))
-			
-			return
 		else
 			UseNavigationResult.navigate(AppPage.EventDetails, {
 				extraProps = { currentTime = DateTime.now(), virtualEventId = p2.id }

@@ -1,4 +1,7 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local ReactModule = require(Parent.React)
 local RetrievalStatus = require(Parent.Http).Enum.RetrievalStatus
@@ -35,6 +38,34 @@ return function(p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseRefResult = if FFlagLuaAppSuppressVideoDetectorDuringScroll then ReactModule.useRef(false) else nil
 	local UseCanDevicePlayVideoPreviewResult = UseCanDevicePlayVideoPreviewFunction(TileVideoBlockingConfigModule, p1.universeId, p1.pageContext)
+	local UseStateResult1 = UseIsVideoEligibleModuleResult and UseStateResult
+	local UseResult = ReactModule.useCallback(function(p2)
+		-- upvalues: FFlagLuaAppSuppressVideoDetectorDuringScroll (upval), UseIsVideoEligibleModuleResult (copy), UseRefResult (ref), p1 (copy), UseSelectorResult (copy), RetrievalStatus (upval), VideoEndReason (upval)
+		if FFlagLuaAppSuppressVideoDetectorDuringScroll and UseIsVideoEligibleModuleResult and UseRefResult.current then return end
+		if p1.videoAnalytics and UseSelectorResult == RetrievalStatus.Done then
+			p1.videoAnalytics.reportVideoEnd(p1.itemIndex, VideoEndReason.PlayabilityCheckFailed, p2, -1)
+		end
+	end, {
+		p1.videoAnalytics,
+		UseSelectorResult,
+		if FFlagLuaAppSuppressVideoDetectorDuringScroll then UseIsVideoEligibleModuleResult else nil
+	})
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseSelectorResult (copy), RetrievalStatus (upval), FFlagLuaAppUsePrevalidatedVideoGamePlayability (upval), p1 (copy), UseDispatchResult (copy), FetchGamePlayabilityAndProductInfo (upval), UseRoactServiceResult (copy), UseCanDevicePlayVideoPreviewResult (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (upval), UseRefResult (ref), UseStateResult2 (copy)
+		if (UseSelectorResult == RetrievalStatus.NotStarted or UseSelectorResult == RetrievalStatus.Failed) and (not FFlagLuaAppUsePrevalidatedVideoGamePlayability or not p1.hasPrevalidatedVideoGamePlayability) then
+			UseDispatchResult(FetchGamePlayabilityAndProductInfo.Fetch(UseRoactServiceResult, p1.universeId))
+		end
+		local UseCanDevicePlayVideoPreviewResultResult = UseCanDevicePlayVideoPreviewResult()
+		
+		if FFlagLuaAppSuppressVideoDetectorDuringScroll then
+			UseRefResult.current = UseCanDevicePlayVideoPreviewResultResult
+		end
+		UseStateResult2(UseCanDevicePlayVideoPreviewResultResult)
+	end, {
+		p1.universeId, UseSelectorResult, UseDispatchResult, UseRoactServiceResult,
+		UseCanDevicePlayVideoPreviewResult,
+		if FFlagLuaAppUsePrevalidatedVideoGamePlayability then p1.hasPrevalidatedVideoGamePlayability else nil
+	})
 	local PlaybackDetectionMethod = if FFlagLuaAppGameTileSelectionVideoPlayback or FFlagLuaAppOneByTwoHoverIdleAutoplay then GetPlaybackDetectionMethodFunction(UsePreferredInputFunction(), p1.isHoverSupported) else nil
 	
 	return ReactModule.createElement(VideoPlaybackDetector, {
@@ -52,34 +83,9 @@ return function(p1)
 		videoAnalytics = p1.videoAnalytics,
 		videoDwellTimeInSec = p1.videoDwellTimeInSec,
 		videoVisiblePercent = p1.videoVisiblePercent,
-		isVideoEligible = UseIsVideoEligibleModuleResult and UseStateResult,
-		onVideoIneligible = ReactModule.useCallback(function(p2)
-			-- upvalues: FFlagLuaAppSuppressVideoDetectorDuringScroll (upval), UseIsVideoEligibleModuleResult (copy), UseRefResult (ref), p1 (copy), UseSelectorResult (copy), RetrievalStatus (upval), VideoEndReason (upval)
-			if FFlagLuaAppSuppressVideoDetectorDuringScroll and UseIsVideoEligibleModuleResult and UseRefResult.current then return end
-			if p1.videoAnalytics and UseSelectorResult == RetrievalStatus.Done then
-				p1.videoAnalytics.reportVideoEnd(p1.itemIndex, VideoEndReason.PlayabilityCheckFailed, p2, -1)
-			end
-		end, {
-			p1.videoAnalytics,
-			UseSelectorResult,
-			if FFlagLuaAppSuppressVideoDetectorDuringScroll then UseIsVideoEligibleModuleResult else nil
-		}),
-		onPlaybackCandidate = ReactModule.useCallback(function()
-			-- upvalues: UseSelectorResult (copy), RetrievalStatus (upval), FFlagLuaAppUsePrevalidatedVideoGamePlayability (upval), p1 (copy), UseDispatchResult (copy), FetchGamePlayabilityAndProductInfo (upval), UseRoactServiceResult (copy), UseCanDevicePlayVideoPreviewResult (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (upval), UseRefResult (ref), UseStateResult2 (copy)
-			if (UseSelectorResult == RetrievalStatus.NotStarted or UseSelectorResult == RetrievalStatus.Failed) and (not FFlagLuaAppUsePrevalidatedVideoGamePlayability or not p1.hasPrevalidatedVideoGamePlayability) then
-				UseDispatchResult(FetchGamePlayabilityAndProductInfo.Fetch(UseRoactServiceResult, p1.universeId))
-			end
-			local UseCanDevicePlayVideoPreviewResultResult = UseCanDevicePlayVideoPreviewResult()
-			
-			if FFlagLuaAppSuppressVideoDetectorDuringScroll then
-				UseRefResult.current = UseCanDevicePlayVideoPreviewResultResult
-			end
-			UseStateResult2(UseCanDevicePlayVideoPreviewResultResult)
-		end, {
-			p1.universeId, UseSelectorResult, UseDispatchResult, UseRoactServiceResult,
-			UseCanDevicePlayVideoPreviewResult,
-			if FFlagLuaAppUsePrevalidatedVideoGamePlayability then p1.hasPrevalidatedVideoGamePlayability else nil
-		}),
+		isVideoEligible = UseStateResult1,
+		onVideoIneligible = UseResult,
+		onPlaybackCandidate = UseResult1,
 		viewportVideoAutoplayController = if p1.videoPlaybackContext then p1.videoPlaybackContext.viewportVideoAutoplayController else nil
 	})
 end

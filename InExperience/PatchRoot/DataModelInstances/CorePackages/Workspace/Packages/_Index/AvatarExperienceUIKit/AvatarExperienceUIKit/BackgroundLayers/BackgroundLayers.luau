@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local BackgroundGradientModule = require(script.Parent.BackgroundGradient)
 local BackgroundImageModule = require(script.Parent.BackgroundImage)
@@ -8,29 +11,29 @@ return function(p1)
 	-- upvalues: ReactModule (copy), BackgroundGradientModule (copy), BackgroundImageModule (copy), FFlagAXBackgroundImageOnLoaded (copy)
 	local Elements = {}
 	
-	for i, backgroundLayer in p1.backgroundLayers do
+	for i, BackgroundLayer in p1.backgroundLayers do
 		local ZIndex = (p1.ZIndex or 0) - (#p1.backgroundLayers - i)
 		
-		if backgroundLayer.type == "GradientBackground" then
+		if BackgroundLayer.type == "GradientBackground" then
 			Elements[`GradientBackground_{i}`] = ReactModule.createElement(BackgroundGradientModule, {
-				colorSequence = backgroundLayer.colorSequence,
+				colorSequence = BackgroundLayer.colorSequence,
 				cornerRadius = p1.cornerRadius,
-				offset = backgroundLayer.offset,
-				rotation = backgroundLayer.rotation,
-				transparency = backgroundLayer.transparency,
+				offset = BackgroundLayer.offset,
+				rotation = BackgroundLayer.rotation,
+				transparency = BackgroundLayer.transparency,
 				ZIndex = ZIndex,
-				tag = backgroundLayer.tag
+				tag = BackgroundLayer.tag
 			})
-		elseif backgroundLayer.type == "ImageBackground" then
+		elseif BackgroundLayer.type == "ImageBackground" then
 			Elements[`ImageBackground_{i}`] = ReactModule.createElement(BackgroundImageModule, {
-				anchorPoint = backgroundLayer.anchorPoint,
-				color = backgroundLayer.color,
+				anchorPoint = BackgroundLayer.anchorPoint,
+				color = BackgroundLayer.color,
 				cornerRadius = p1.cornerRadius,
-				position = backgroundLayer.position,
-				resourceIdentifier = backgroundLayer.resourceIdentifier,
-				transparency = backgroundLayer.transparency,
+				position = BackgroundLayer.position,
+				resourceIdentifier = BackgroundLayer.resourceIdentifier,
+				transparency = BackgroundLayer.transparency,
 				ZIndex = ZIndex,
-				tag = backgroundLayer.tag,
+				tag = BackgroundLayer.tag,
 				scaleType = p1.imageScaleType,
 				onLoaded = if FFlagAXBackgroundImageOnLoaded then p1.onImageLoaded else nil
 			})

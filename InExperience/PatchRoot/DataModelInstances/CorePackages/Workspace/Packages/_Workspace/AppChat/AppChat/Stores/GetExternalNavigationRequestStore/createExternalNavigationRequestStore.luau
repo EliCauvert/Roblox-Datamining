@@ -1,7 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local _ = require(Parent.Signals)
 local CreateSessionScopedSignalFunction = require(Parent.SignalsUtils).createSessionScopedSignal
-local config = {
+local Config = {
 	screen = nil,
 	params = nil,
 	requestId = 0,
@@ -9,8 +12,8 @@ local config = {
 }
 
 return function()
-	-- upvalues: CreateSessionScopedSignalFunction (copy), config (copy)
-	local SessionScopedSignal, SessionScopedSignal2 = CreateSessionScopedSignalFunction(config)
+	-- upvalues: CreateSessionScopedSignalFunction (copy), Config (copy)
+	local SessionScopedSignal, SessionScopedSignal2 = CreateSessionScopedSignalFunction(Config)
 	
 	return {
 		getRequest = SessionScopedSignal,
@@ -35,8 +38,8 @@ return function()
 			})
 		end,
 		reset = function()
-			-- upvalues: SessionScopedSignal2 (copy), config (upval)
-			SessionScopedSignal2(config)
+			-- upvalues: SessionScopedSignal2 (copy), Config (upval)
+			SessionScopedSignal2(Config)
 		end
 	}
 end

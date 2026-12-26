@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -10,12 +13,12 @@ local Foundation = DependenciesModule.Foundation
 local Roact = DependenciesModule.Roact
 local AppStyleProvider = UIBloxModule.App.Style.AppStyleProvider
 Roact.setGlobalConfig({ propValidation = true, elementTracing = true })
-local config = {
+local Config = {
 	Default = { themeName = "Light", fontName = "Gotham" },
 	Light = { themeName = "Light", fontName = "Gotham" },
 	Dark = { themeName = "Dark", fontName = "Gotham" }
 }
-local config1 = { language = "en-us" }
+local Config1 = { language = "en-us" }
 
 local function useCreateOverlay(p1)
 	-- upvalues: ReactModule (copy)
@@ -43,16 +46,17 @@ return {
 	storyRoot = Squads,
 	roact = Roact,
 	mapDefinition = function(p1)
-		-- upvalues: Cryo (copy), config1 (copy)
+		-- upvalues: Cryo (copy), Config1 (copy)
 		return Cryo.Dictionary.join(p1, {
-			controls = Cryo.Dictionary.join(config1, p1.controls or {})
+			controls = Cryo.Dictionary.join(Config1, p1.controls or {})
 		})
 	end,
 	mapStory = function(p1)
-		-- upvalues: useCreateOverlay (copy), config (copy), Roact (copy), Foundation (copy), AppStyleProvider (copy), MockLocaleFunction (copy)
+		-- upvalues: useCreateOverlay (copy), Config (copy), Roact (copy), Foundation (copy), AppStyleProvider (copy), MockLocaleFunction (copy)
 		return function(p2)
-			-- upvalues: useCreateOverlay (upval), config (upval), Roact (upval), Foundation (upval), AppStyleProvider (upval), MockLocaleFunction (upval), p1 (copy)
-			local Entry = p2 and config[p2.theme] or config.Default
+			-- upvalues: useCreateOverlay (upval), Config (upval), Roact (upval), Foundation (upval), AppStyleProvider (upval), MockLocaleFunction (upval), p1 (copy)
+			local UseCreateOverlayResult = useCreateOverlay(p2)
+			local Setting = p2 and Config[p2.theme] or Config.Default
 			
 			return Roact.createElement("Frame", {
 				BackgroundTransparency = 1,
@@ -61,10 +65,10 @@ return {
 			}, {
 				Roact.createElement(Foundation.FoundationProvider, {
 					device = "Desktop",
-					colorMode = Entry.themeName,
-					overlayGui = useCreateOverlay(p2)
+					colorMode = Setting.themeName,
+					overlayGui = UseCreateOverlayResult
 				}, {
-					Roact.createElement(AppStyleProvider, { style = Entry }, { Child = MockLocaleFunction(p1, p2) })
+					Roact.createElement(AppStyleProvider, { style = Setting }, { Child = MockLocaleFunction(p1, p2) })
 				})
 			})
 		end

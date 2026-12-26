@@ -1,68 +1,64 @@
-﻿local _ = require(script:FindFirstAncestor("SduiSharedContent").Parent.SduiCoreSystem)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
 
-local function _(p1): boolean
+local _ = require(script:FindFirstAncestor("SduiSharedContent").Parent.SduiCoreSystem)
+
+local function isScalar(p1): boolean --[[ Line: 11 | Recovered 4 calls inlined by the compiler ]]
 	local ValueType = typeof(p1)
 	
 	return ValueType == "string" or (ValueType == "number" or ValueType == "boolean")
 end
 
 local function mergeScalars(p1, ActionParams, p2)
+	-- upvalues: isScalar (copy)
 	if ActionParams == nil then return end
-	for i, actionParam in ActionParams do
+	for i, ActionParam in ActionParams do
 		if not p2 or not p2[i] then
-			local ValueType = typeof(actionParam)
-			
-			if ValueType == "string" or (ValueType == "number" or ValueType == "boolean") then
-				p1[i] = actionParam
+			if isScalar(ActionParam) then
+				p1[i] = ActionParam
 			end
 		end
 	end
 end
 
-local config = { eventName = true, eventFields = true }
+local Set = { eventName = true, eventFields = true }
 
 return function(p3, p4, p5)
-	-- upvalues: mergeScalars (copy), config (copy)
+	-- upvalues: mergeScalars (copy), Set (copy), isScalar (copy)
 	local ActionParams = p3 and p3.actionParams or nil
 	
 	if ActionParams == nil then return end
 	local EventName = ActionParams.eventName
 	
 	if typeof(EventName) ~= "string" or EventName == "" then return end
-	local t = {}
+	local T = {}
 	local AncestorAnalyticsData = p4.ancestorAnalyticsData
 	
 	if AncestorAnalyticsData ~= nil then
-		for i, value in AncestorAnalyticsData do
-			local ValueType = typeof(value)
-			
-			if ValueType == "string" or (ValueType == "number" or ValueType == "boolean") then
-				t[i] = value
+		for i, Value in AncestorAnalyticsData do
+			if isScalar(Value) then
+				T[i] = Value
 			end
 		end
 	end
 	local AnalyticsData = p4.analyticsData
 	
 	if AnalyticsData ~= nil then
-		for i1, value1 in AnalyticsData do
-			local ValueType = typeof(value1)
-			
-			if ValueType == "string" or (ValueType == "number" or ValueType == "boolean") then
-				t[i1] = value1
+		for i, Value in AnalyticsData do
+			if isScalar(Value) then
+				T[i] = Value
 			end
 		end
 	end
-	mergeScalars(t, ActionParams, config)
+	mergeScalars(T, ActionParams, Set)
 	local EventFields = ActionParams.eventFields
 	
 	if typeof(EventFields) == "table" and EventFields ~= nil then
-		for i2, eventField in EventFields do
-			local ValueType = typeof(eventField)
-			
-			if ValueType == "string" or (ValueType == "number" or ValueType == "boolean") then
-				t[i2] = eventField
+		for i, EventField in EventFields do
+			if isScalar(EventField) then
+				T[i] = EventField
 			end
 		end
 	end
-	p5.dependencies.eventIngest:sendEventDeferred(p5.appPage, EventName, t)
+	p5.dependencies.eventIngest:sendEventDeferred(p5.appPage, EventName, T)
 end

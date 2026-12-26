@@ -1,4 +1,7 @@
-﻿local FFlagEnableMemoryShellModule = require(script.Flags.FFlagEnableMemoryShell)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local FFlagEnableMemoryShellModule = require(script.Flags.FFlagEnableMemoryShell)
 local v1 = require(script.createShell)({
 	host = game:DefineFastString("DevShellHost", "ws://localhost:5013"),
 	enabled = require(script.Flags.FFlagEnableDevShell) or FFlagEnableMemoryShellModule

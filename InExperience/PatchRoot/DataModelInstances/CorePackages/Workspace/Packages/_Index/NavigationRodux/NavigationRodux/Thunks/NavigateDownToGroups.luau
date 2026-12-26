@@ -1,10 +1,14 @@
-﻿local NavigationRodux = script:FindFirstAncestor("NavigationRodux")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local NavigationRodux = script:FindFirstAncestor("NavigationRodux")
 local Parent = NavigationRodux.Parent
 local GetFFlagUseCommunitiesTranslationFunction = require(Parent.SharedFlags).GetFFlagUseCommunitiesTranslation
 local NavigateDownModule = require(NavigationRodux.Thunks.NavigateDown)
+local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local UrlBuilderModule = require(Parent.UrlBuilder)
 local TModule = require(Parent.t)
-local AppPage = require(Parent.RobloxAppEnums).AppPage
+local AppPage = RobloxAppEnumsModule.AppPage
 local UrlBuilder = UrlBuilderModule.UrlBuilder
 
 return function(OnClose)

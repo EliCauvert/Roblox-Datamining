@@ -1,9 +1,12 @@
-﻿local Parent = script:FindFirstAncestor("AuthCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local Parent = script:FindFirstAncestor("AuthCommon").Parent
 local CryoModule = require(Parent.Cryo)
 local RoactModule = require(Parent.Roact)
 local Immutable = require(Parent.AppCommonLib).Immutable
 local Symbol = require(Parent.AppCommonLib).Symbol
-local FitChildrenModule = {
+local Module = {
 	FitAxis = {
 		Width = Symbol.named("Width"),
 		Height = Symbol.named("Height"),
@@ -11,20 +14,20 @@ local FitChildrenModule = {
 	}
 }
 
-function FitChildrenModule.wrap(p1)
-	-- upvalues: RoactModule (copy), FitChildrenModule (copy), Immutable (copy), CryoModule (copy)
+function Module.wrap(p1)
+	-- upvalues: RoactModule (copy), Module (copy), Immutable (copy), CryoModule (copy)
 	local ExtendResult = RoactModule.PureComponent:extend(("FitChildren(%s)"):format((tostring(p1))))
 	
 	function ExtendResult.disconnectSignals(p2)
-		for _, signal in ipairs(p2.signals) do
-			signal:Disconnect()
+		for _, Signal in ipairs(p2.signals) do
+			Signal:Disconnect()
 		end
 	end
 	
 	function ExtendResult.resize(p3)
-		-- upvalues: FitChildrenModule (upval)
+		-- upvalues: Module (upval)
 		local Props = p3.props
-		local FitFields = Props.fitFields or (if Props.fitAxis then { Size = Props.fitAxis } else { Size = FitChildrenModule.FitAxis.Both })
+		local FitFields = Props.fitFields or (if Props.fitAxis then { Size = Props.fitAxis } else { Size = Module.FitAxis.Both })
 		p3:disconnectSignals()
 		p3.signals = {}
 		local Current = p3.ref.current
@@ -79,27 +82,27 @@ function FitChildrenModule.wrap(p1)
 	end
 	
 	function ExtendResult.applyFit(p5, FitFields, X, Y)
-		-- upvalues: FitChildrenModule (upval)
+		-- upvalues: Module (upval)
 		local Props = p5.props
 		local Current = p5.ref.current
 		
 		if Current == nil then return end
 		local UIPadding = Current:FindFirstChildOfClass("UIPadding")
 		local Size = Props.Size or UDim2.new(0, 0, 0, 0)
-		local Width = FitChildrenModule.FitAxis.Width
-		local Height = FitChildrenModule.FitAxis.Height
+		local Width = Module.FitAxis.Width
+		local Height = Module.FitAxis.Height
 		
 		local function calculateAxis(Both, Height, p6, X, p7, p8)
-			-- upvalues: FitChildrenModule (upval), UIPadding (copy)
+			-- upvalues: Module (upval), UIPadding (copy)
 			local v1 = nil
 			
-			if Both ~= Height and Both ~= FitChildrenModule.FitAxis.Both then
+			if Both ~= Height and Both ~= Module.FitAxis.Both then
 				return X.Scale, X.Offset
 			end
-			local v2 = 0
+			local A = 0
 			
 			if not UIPadding then
-				return v2, p6
+				return A, p6
 			end
 			local NewScale = UIPadding[p7].Scale + UIPadding[p8].Scale
 			local NewOffset = UIPadding[p7].Offset + UIPadding[p8].Offset
@@ -107,15 +110,15 @@ function FitChildrenModule.wrap(p1)
 			if NewScale == 1 then
 				error("Can not apply FitChildren to a component with 100% padding width")
 				
-				return v2, v1
+				return A, v1
 			else
-				return v2, (p6 + NewOffset) / (1 - NewScale)
+				return A, (p6 + NewOffset) / (1 - NewScale)
 			end
 		end
 		
-		for i, fitField in pairs(FitFields) do
-			local PaddingLeft, PaddingLeft2 = calculateAxis(fitField, Width, X, Size.X, "PaddingLeft", "PaddingRight")
-			local PaddingTop, PaddingTop2 = calculateAxis(fitField, Height, Y, Size.Y, "PaddingTop", "PaddingBottom")
+		for i, FitField in pairs(FitFields) do
+			local PaddingLeft, PaddingLeft2 = calculateAxis(FitField, Width, X, Size.X, "PaddingLeft", "PaddingRight")
+			local PaddingTop, PaddingTop2 = calculateAxis(FitField, Height, Y, Size.Y, "PaddingTop", "PaddingBottom")
 			Current[i] = UDim2.new(PaddingLeft, PaddingLeft2, PaddingTop, PaddingTop2)
 		end
 	end
@@ -154,8 +157,8 @@ function FitChildrenModule.wrap(p1)
 	end)
 end
 
-FitChildrenModule.FitFrame = FitChildrenModule.wrap("Frame")
-FitChildrenModule.FitScrollingFrame = FitChildrenModule.wrap("ScrollingFrame")
-FitChildrenModule.FitTextButton = FitChildrenModule.wrap("TextButton")
+Module.FitFrame = Module.wrap("Frame")
+Module.FitScrollingFrame = Module.wrap("ScrollingFrame")
+Module.FitTextButton = Module.wrap("TextButton")
 
-return FitChildrenModule
+return Module

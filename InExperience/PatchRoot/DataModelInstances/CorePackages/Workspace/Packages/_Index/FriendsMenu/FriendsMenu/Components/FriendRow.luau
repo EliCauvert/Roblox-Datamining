@@ -1,7 +1,11 @@
-﻿local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
 local Components = FriendsMenu.Components
 local Parent = FriendsMenu.Parent
 local Context = FriendsMenu.Context
+local Enums = FriendsMenu.Enums
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local CryoModule = require(Parent.Cryo)
@@ -17,23 +21,23 @@ local FriendInfoModule = require(Components.FriendInfo)
 local FriendsMenuCheckboxModule = require(Components.FriendsMenuCheckbox)
 local InviteCallbackContextModule = if GetFFlagEnableCommonFriendsMenuFunction() then require(Context.InviteCallbackContext) else require(Context.InviteFriendContext)
 local SelectedUsersContextModule = require(Context.SelectedUsersContext)
-local FriendMenuTypeModule = require(FriendsMenu.Enums.FriendMenuType)
+local FriendMenuTypeModule = require(Enums.FriendMenuType)
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local _ = require(FriendsMenu.friendsMenuModalType)
 local _UDim2 = UDim2.new(1, 0, 0.5, 0)
 local _Vector2 = Vector2.new(1, 0.5)
 
-local function v20() end
+local function v21() end
 
-local config = {
+local Config = {
 	sidePadding = 24,
 	isFullRowActivatable = false,
 	backgroundTransparency = nil
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), UseStyleFunction (copy), InviteCallbackContextModule (copy), SelectedUsersContextModule (copy), UseCursorFunction (copy), FoundationModule (copy), GetFFlagFriendsMenuDummyLoadingFriendsFixFunction (copy), FriendMenuTypeModule (copy), v20 (copy), FriendThumbnailModule (copy), FFlagGameInviteLegacyListJoin (copy), FriendInfoModule (copy), FriendsMenuCheckboxModule (copy), _UDim2 (copy), _Vector2 (copy), FriendsMenuButtonModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Config (copy), ReactModule (copy), UseStyleFunction (copy), InviteCallbackContextModule (copy), SelectedUsersContextModule (copy), UseCursorFunction (copy), FoundationModule (copy), GetFFlagFriendsMenuDummyLoadingFriendsFixFunction (copy), FriendMenuTypeModule (copy), v21 (copy), FriendThumbnailModule (copy), FFlagGameInviteLegacyListJoin (copy), FriendInfoModule (copy), FriendsMenuCheckboxModule (copy), _UDim2 (copy), _Vector2 (copy), FriendsMenuButtonModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Config, p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local Theme = UseStyleFunction().Theme
 	local Friend = JoinResult.friend
@@ -59,8 +63,6 @@ return function(p1)
 		-- upvalues: UseContextResult1 (copy), JoinResult (copy)
 		if UseContextResult1.isFriendSelected(JoinResult.friend.id) then
 			UseContextResult1.removeFriend(JoinResult.friend.id, JoinResult.friend.displayName)
-			
-			return
 		else
 			UseContextResult1.addFriend(JoinResult.friend.id, JoinResult.friend.displayName)
 		end
@@ -75,8 +77,6 @@ return function(p1)
 		if not NoIsFetchingFriends or GetFFlagFriendsMenuDummyLoadingFriendsFixFunction() and Friend.isLoadingPlaceholder then return end
 		if JoinResult.menuType == FriendMenuTypeModule.MultiSelect then
 			UseResult1()
-			
-			return
 		else
 			UseResult()
 		end
@@ -106,7 +106,7 @@ return function(p1)
 			-- upvalues: UseStateResult2 (copy)
 			UseStateResult2(false)
 		end,
-		[ReactModule.Event.Activated] = if GetFFlagFriendsMenuDummyLoadingFriendsFixFunction() and Friend.isLoadingPlaceholder then v20 elseif NoIsFetchingFriends then UseResult2 else v20,
+		[ReactModule.Event.Activated] = if GetFFlagFriendsMenuDummyLoadingFriendsFixFunction() and Friend.isLoadingPlaceholder then v21 elseif NoIsFetchingFriends then UseResult2 else v21,
 		AutoButtonColor = NoIsFetchingFriends
 	}, {
 		UIListLayout = ReactModule.createElement("UIListLayout", {

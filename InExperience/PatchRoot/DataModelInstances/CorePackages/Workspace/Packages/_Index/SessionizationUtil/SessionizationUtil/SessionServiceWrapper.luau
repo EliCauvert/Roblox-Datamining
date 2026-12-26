@@ -1,7 +1,11 @@
-﻿local SessionService = game:GetService("SessionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("SessionizationUtil").Parent
+local SessionService = game:GetService("SessionService")
 
 return {
-	SessionChangedSignal = require(script:FindFirstAncestor("SessionizationUtil").Parent.AppCommonLib).Signal.new(),
+	SessionChangedSignal = require(Parent.AppCommonLib).Signal.new(),
 	GetRootSID = function(_)
 		-- upvalues: SessionService (copy)
 		return SessionService:GetRootSID()

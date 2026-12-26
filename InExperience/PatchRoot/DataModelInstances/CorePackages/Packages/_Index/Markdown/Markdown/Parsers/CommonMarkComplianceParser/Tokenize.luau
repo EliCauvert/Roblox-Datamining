@@ -1,11 +1,14 @@
-﻿local Markdown = script:FindFirstAncestor("Markdown")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.0ms ]]
+
+local Markdown = script:FindFirstAncestor("Markdown")
 local _ = require(Markdown.Types)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local PostProcessTokensModule = require(script.Parent.PostProcessTokens)
 local UtilsModule = require(script.Parent.Utils)
 local Flags = require(Markdown.Parent.MarkdownCore).Flags
 local InsertFunction = table.insert
-local config = {
+local Set = {
 	ACTION = true,
 	OPEN = true,
 	CLOSE = true,
@@ -19,7 +22,7 @@ local function createInlineCodeTracker(Text)
 	local v2 = -1
 	local Flag = nil
 	
-	local function _()
+	local function finishRun() --[[ Line: 32 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Count1 (ref), Count (ref), Flag (ref)
 		if Count1 == 0 then return end
 		if Count == nil then
@@ -31,7 +34,7 @@ local function createInlineCodeTracker(Text)
 		Flag = nil
 	end
 	
-	local _ = function(p1)
+	local function startLine(p1) --[[ Line: 47 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: v1 (ref), Count (ref), Count1 (ref), v2 (ref), Flag (ref)
 		if p1 ~= v1 then
 			v1 = p1
@@ -44,14 +47,8 @@ local function createInlineCodeTracker(Text)
 	
 	return {
 		addBacktick = function(p1, StartIndex)
-			-- upvalues: v1 (ref), Count (ref), Count1 (ref), v2 (ref), Flag (ref)
-			if p1 ~= v1 then
-				v1 = p1
-				Count = nil
-				Count1 = 0
-				v2 = -1
-				Flag = nil
-			end
+			-- upvalues: v1 (ref), Count (ref), Count1 (ref), v2 (ref), Flag (ref), startLine (copy)
+			startLine(p1)
 			if StartIndex ~= v2 + 1 and Count1 ~= 0 then
 				if Count == nil then
 					Count = Count1
@@ -65,50 +62,22 @@ local function createInlineCodeTracker(Text)
 			v2 = StartIndex
 		end,
 		isInside = function(p1): boolean
-			-- upvalues: v1 (ref), Count (ref), Count1 (ref), v2 (ref), Flag (ref)
-			if p1 ~= v1 then
-				v1 = p1
-				Count = nil
-				Count1 = 0
-				v2 = -1
-				Flag = nil
-			end
-			if Count1 ~= 0 then
-				if Count == nil then
-					Count = Count1
-				elseif Count == Count1 then
-					Count = nil
-				end
-				Count1 = 0
-				Flag = nil
-			end
+			-- upvalues: v1 (ref), Count (ref), Count1 (ref), v2 (ref), Flag (ref), finishRun (copy), startLine (copy)
+			startLine(p1)
+			finishRun()
 			return Count ~= nil
 		end,
-		isInsideClosed = function(p1, Init: number): boolean
-			-- upvalues: v1 (ref), Count (ref), Count1 (ref), v2 (ref), Flag (ref), Text (copy)
-			if p1 ~= v1 then
-				v1 = p1
-				Count = nil
-				Count1 = 0
-				v2 = -1
-				Flag = nil
-			end
-			if Count1 ~= 0 then
-				if Count == nil then
-					Count = Count1
-				elseif Count == Count1 then
-					Count = nil
-				end
-				Count1 = 0
-				Flag = nil
-			end
+		isInsideClosed = function(p1, StartIndex: number): boolean
+			-- upvalues: v1 (ref), Count (ref), Count1 (ref), v2 (ref), Flag (ref), Text (copy), finishRun (copy), startLine (copy)
+			startLine(p1)
+			finishRun()
 			if Count == nil then
 				return false
 			end
 			if Flag == nil then
 				Flag = false
-				local FoundAt: number = string.find(Text, "\n", Init, true) or #Text + 1
-				for i in string.gmatch(string.sub(Text, Init, FoundAt - 1), "`+") do
+				
+				for i in string.gmatch(string.sub(Text, StartIndex, (string.find(Text, "\n", StartIndex, true) or #Text + 1) - 1), "`+") do
 					if #i == Count then
 						Flag = true
 						break
@@ -120,16 +89,16 @@ local function createInlineCodeTracker(Text)
 	}
 end
 
-local list = { { "TABLE_ROW", "^[ \t]*|?" } }
+local List = { { "TABLE_ROW", "^[ \t]*|?" } }
 
 local function getTableRowCells(Text: string)
 	-- upvalues: InsertFunction (copy)
-	local t = {}
+	local T = {}
 	
 	for i in string.gmatch(string.gsub(string.gsub(string.gsub(string.match(Text, "^%s*(.-)%s*$") or "", "^|", ""), "|$", ""), "\\|", "") .. "|", "([^|]*)|") do
-		InsertFunction(t, i)
+		InsertFunction(T, i)
 	end
-	return t
+	return T
 end
 
 local function isDelimiterRow(Text: string): boolean
@@ -137,8 +106,8 @@ local function isDelimiterRow(Text: string): boolean
 	if not string.find(Text, "|", 1, true) then
 		return false
 	end
-	for _, value in getTableRowCells(Text) do
-		if not string.match(value, "^%s*:?%-+:?%s*$") then
+	for _, Value in getTableRowCells(Text) do
+		if not string.match(Value, "^%s*:?%-+:?%s*$") then
 			return false
 		end
 	end
@@ -153,27 +122,27 @@ local Patterns = {
 	"^%s*>", "^%s*[0-9]+%.[ \t]", "^%s*[A-Za-z]%.[ \t]"
 }
 
-local function _(Text: string): boolean
+local function startsOtherBlock(Text: string): boolean
 	-- upvalues: Patterns (copy)
-	for _, pattern in Patterns do
-		if string.find(Text, pattern) then
+	for _, Pattern in Patterns do
+		if string.find(Text, Pattern) then
 			return true
 		end
 	end
 	return false
 end
 
-local _ = function(Text: string, p1): boolean
+local function couldBecomeDelimiterRow(Text: string, Count): boolean --[[ Line: 154 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: getTableRowCells (copy)
-	return string.find(Text, "^[%s|:%-]*$") ~= nil and #getTableRowCells(Text) <= p1
+	return string.find(Text, "^[%s|:%-]*$") ~= nil and #getTableRowCells(Text) <= Count
 end
 
-local function isTableRow(Text: string, Init: number, IsTABLEROW, p1)
-	-- upvalues: isDelimiterRow (copy), Patterns (copy), getTableRowCells (copy)
+local function isTableRow(Text: string, Init: number, IsTableRow, Enabled)
+	-- upvalues: isDelimiterRow (copy), Patterns (copy), getTableRowCells (copy), couldBecomeDelimiterRow (copy)
 	local FoundAt: number? = string.find(Text, "\n", Init, true)
 	local Segment = string.sub(Text, Init, if FoundAt then FoundAt - 1 else #Text)
 	
-	if IsTABLEROW then
+	if IsTableRow then
 		local v3 = false
 		
 		if string.find(Segment, "%S") ~= nil then
@@ -182,8 +151,8 @@ local function isTableRow(Text: string, Init: number, IsTABLEROW, p1)
 			if not v3 then
 				local Flag = false
 				
-				for _, pattern in Patterns do
-					if string.find(Segment, pattern) then
+				for _, Pattern in Patterns do
+					if string.find(Segment, Pattern) then
 						Flag = true
 						break
 					end
@@ -196,21 +165,21 @@ local function isTableRow(Text: string, Init: number, IsTABLEROW, p1)
 		if string.find(Segment, "|", 1, true) then
 			local Flag = false
 			
-			for _, pattern1 in Patterns do
-				if string.find(Segment, pattern1) then
+			for _, Pattern1 in Patterns do
+				if string.find(Segment, Pattern1) then
 					Flag = true
 					break
 				end
 			end
 			if not Flag then
-				local IsSegmentMatch: boolean = p1 and string.sub(Segment, 1, 1) == "|"
+				local IsSegmentMatch: boolean = Enabled and string.sub(Segment, 1, 1) == "|"
 				
 				if FoundAt then
 					local FoundAt1: number? = string.find(Text, "\n", FoundAt + 1, true)
 					local Segment1 = string.sub(Text, FoundAt + 1, if FoundAt1 then FoundAt1 - 1 else #Text)
 					local Count = #getTableRowCells(Segment)
 					
-					return isDelimiterRow(Segment1) and #getTableRowCells(Segment1) == Count or IsSegmentMatch and (not FoundAt1 and (string.find(Segment1, "^[%s|:%-]*$") ~= nil and #getTableRowCells(Segment1) <= Count))
+					return isDelimiterRow(Segment1) and #getTableRowCells(Segment1) == Count or IsSegmentMatch and (not FoundAt1 and couldBecomeDelimiterRow(Segment1, Count))
 				else
 					return IsSegmentMatch
 				end
@@ -220,27 +189,27 @@ local function isTableRow(Text: string, Init: number, IsTABLEROW, p1)
 	end
 end
 
-local list1 = { { "BREAK", "^\\\n" }, { "ESCAPE", "^\\(%p)" } }
-local list2 = { { "IMAGE", "^!%[([^%]]+)%]%(([^%)]+)%)" } }
-local list3 = {
+local List1 = { { "BREAK", "^\\\n" }, { "ESCAPE", "^\\(%p)" } }
+local List2 = { { "IMAGE", "^!%[([^%]]+)%]%(([^%)]+)%)" } }
+local List3 = {
 	{ "OPEN_CLOSE", "^<([%w-]+)%s?([^>]*)/>" },
 	{ "CLOSE", "^</([%w-]+)%s?([^>]*)>" },
 	{ "OPEN", "^<([%w-]+)%s?([^>]*)>" }
 }
-local list4 = { { "BOLD_2", "^%*%*" }, { "BOLD", "^%*" } }
-local list5 = { { "ITALIC_2", "^__" }, { "ITALIC", "^_" } }
-local list6 = { { "STRIKE", "^~" } }
-local list7 = { { "INLINE_CODE", "^`" } }
-local config1 = {
-	["\\"] = list1,
-	["!"] = list2,
-	["<"] = list3,
-	["*"] = list4,
-	_ = list5,
-	["~"] = list6,
-	["`"] = list7
+local List4 = { { "BOLD_2", "^%*%*" }, { "BOLD", "^%*" } }
+local List5 = { { "ITALIC_2", "^__" }, { "ITALIC", "^_" } }
+local List6 = { { "STRIKE", "^~" } }
+local List7 = { { "INLINE_CODE", "^`" } }
+local Map = {
+	["\\"] = List1,
+	["!"] = List2,
+	["<"] = List3,
+	["*"] = List4,
+	_ = List5,
+	["~"] = List6,
+	["`"] = List7
 }
-local config2 = {
+local Map1 = {
 	["\n"] = {
 		{ "LINE_BREAK", "^\n", 1 },
 		{ "HEADING", "^ ? ? ?(##?#?#?#?#?)[ \t]+", 1 },
@@ -267,15 +236,15 @@ local config2 = {
 		{ "ORDERED_LIST_ITEM", "^(%s*)([A-Za-z])%.[ \t]+" },
 		{ "TABLE_ROW", "^|" }
 	},
-	["\\"] = list1,
+	["\\"] = List1,
 	["-"] = { { "TABLE_HEADER", "^[-]+" } },
 	["="] = { { "TABLE_HEADER_2", "^[=]+" } },
-	["!"] = list2,
+	["!"] = List2,
 	["|"] = { { "TABLE_DIVIDER", "^|" } },
-	["<"] = list3,
-	["*"] = list4,
-	_ = list5,
-	["~"] = list6,
+	["<"] = List3,
+	["*"] = List4,
+	_ = List5,
+	["~"] = List6,
 	["["] = {
 		{
 			"LINK",
@@ -295,124 +264,124 @@ local config2 = {
 		{ "LINK", "^%[([^%]]*)%]%([ \t]*([^\n\t ]+)[ \t]*%)" },
 		{ "ACTION", "^%[%[([^%]]+)%]%]" }
 	},
-	["`"] = list7
+	["`"] = List7
 }
-local list8 = { { "LINE_BREAK", "^[ \t\r]+\n", 1 } }
-table.move(config2["\n"], 1, #config2["\n"], #list8 + 1, list8)
+local List8 = { { "LINE_BREAK", "^[ \t\r]+\n", 1 } }
+table.move(Map1["\n"], 1, #Map1["\n"], #List8 + 1, List8)
 
 local function withoutTableRow(List)
 	-- upvalues: InsertFunction (copy)
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
-		if value[1] ~= "TABLE_ROW" then
-			InsertFunction(t, value)
+	for _, Value in List do
+		if Value[1] ~= "TABLE_ROW" then
+			InsertFunction(T, Value)
 		end
 	end
-	return t
+	return T
 end
 
-local WithoutTableRowResult = withoutTableRow(config2["\n"])
-local WithoutTableRowResult1 = withoutTableRow(list8)
-local config3 = {
+local WithoutTableRowResult = withoutTableRow(Map1["\n"])
+local WithoutTableRowResult1 = withoutTableRow(List8)
+local Data = {
 	LINK = {
 		startToken = "LINK_START",
 		endToken = "LINK_END",
 		textStartOffset = 1,
-		mapToText = function(p2)
-			return p2.capture and p2.capture[1] or ""
+		mapToText = function(p1)
+			return p1.capture and p1.capture[1] or ""
 		end
 	}
 }
-local list9 = { { "HEADING", "^  ? ?(#+)%s*\n", 1 } }
+local List9 = { { "HEADING", "^  ? ?(#+)%s*\n", 1 } }
 
-local function tokenizeTextSpan(Text: string, NewOffset: number, p2, p3)
-	-- upvalues: Flags (copy), createInlineCodeTracker (copy), isTableRow (copy), config1 (copy), WithoutTableRowResult1 (copy), list8 (copy), list (copy), WithoutTableRowResult (copy), config2 (copy), list9 (copy), UtilsModule (copy), config (copy), ConstantsModule (copy), InsertFunction (copy), PostProcessTokensModule (copy)
+local function tokenizeTextSpan(Text: string, NewOffset: number, p1, p2)
+	-- upvalues: Flags (copy), createInlineCodeTracker (copy), isTableRow (copy), Map (copy), WithoutTableRowResult1 (copy), List8 (copy), List (copy), WithoutTableRowResult (copy), Map1 (copy), List9 (copy), UtilsModule (copy), Set (copy), ConstantsModule (copy), InsertFunction (copy), PostProcessTokensModule (copy)
 	local StartIndex = 0
 	local StartIndex1 = 0
-	local v4 = 0
-	local t = {}
-	local v5 = nil
-	local IsTABLEROW = false
-	local IsIsStreaming: boolean = Flags.FFlagMarkdownTables and p3.isStreaming == true
+	local A = 0
+	local T = {}
+	local v4 = nil
+	local IsTableRow = false
+	local IsIsStreaming: boolean = Flags.FFlagMarkdownTables and p2.isStreaming == true
 	local InlineCodeTracker = if Flags.FFlagMarkdownTagFallbacks then createInlineCodeTracker(Text) else nil
-	local v6 = nil
-	local v7 = nil
+	local B = nil
 	local Segment = nil
 	local Flag = nil
+	local List1 = nil
+	local Entry = nil
+	local CharacterContext = nil
+	local Segment1 = nil
+	local C = nil
+	local v5 = nil
 	while StartIndex <= #Text do
-		Segment = if StartIndex == 0 and not p2 then "\n" else string.sub(Text, StartIndex, StartIndex)
-		local NoP11: boolean = Segment == "\n" and not p2
-		local IsTableRow = Flags.FFlagMarkdownTables and (NoP11 and isTableRow(Text, StartIndex + 1, IsTABLEROW, IsIsStreaming and (StartIndex <= 1 or string.sub(Text, StartIndex - 1, StartIndex - 1) == "\n")))
-		local NoIsTableRow: boolean = Flags.FFlagMarkdownTables and (NoP11 and not IsTableRow)
-		local Entry = if p2 then config1[Segment] or {} elseif Segment == "\n" and v5 == "QUOTE" then if NoIsTableRow then WithoutTableRowResult1 else list8 elseif IsTableRow then list elseif NoIsTableRow then WithoutTableRowResult else config2[Segment] or list9
+		Segment = if StartIndex == 0 and not p1 then "\n" else string.sub(Text, StartIndex, StartIndex)
+		local NoP11: boolean = Segment == "\n" and not p1
+		local IsTableRow1 = Flags.FFlagMarkdownTables and (NoP11 and isTableRow(Text, StartIndex + 1, IsTableRow, IsIsStreaming and (StartIndex <= 1 or string.sub(Text, StartIndex - 1, StartIndex - 1) == "\n")))
+		local NoIsTableRow1: boolean = Flags.FFlagMarkdownTables and (NoP11 and not IsTableRow1)
+		local Entry1 = if p1 then Map[Segment] or {} elseif Segment == "\n" and v4 == "QUOTE" then if NoIsTableRow1 then WithoutTableRowResult1 else List8 elseif IsTableRow1 then List elseif NoIsTableRow1 then WithoutTableRowResult else Map1[Segment] or List9
 		Flag = false
-		v6 = nil
-		v7 = 0
+		v5 = nil
+		B = 0
 		
-		if Segment == "\n" and not p2 then
-			v7 = 1
-			v4 = StartIndex
+		if Segment == "\n" and not p1 then
+			B = 1
+			A = StartIndex
 		end
-		local Entry1 = nil
-		local list1 = nil
-		local CharacterContext = nil
-		local Segment1 = nil
-		local v8 = nil
-		for _, value in Entry do
-			local Pattern = value[2]
-			local StartIndex2, EndIndex = string.find(Text, Pattern, StartIndex + v7)
+		for _, Value in Entry1 do
+			local Pattern = Value[2]
+			local StartIndex2, EndIndex = string.find(Text, Pattern, StartIndex + B)
 			
 			if StartIndex2 and EndIndex then
 				Segment1 = string.sub(Text, StartIndex2, EndIndex)
-				Entry1 = value[1]
-				v8 = #Segment1 - (value[3] or 0)
+				Entry = Value[1]
+				C = #Segment1 - (Value[3] or 0)
 				CharacterContext = nil
 				
-				if not p2 then
+				if not p1 then
 					local _, EndIndex1 = string.find(Segment1, "\n[^\n]*$")
 					
 					if EndIndex1 then
-						v4 = EndIndex1 + StartIndex2
+						A = EndIndex1 + StartIndex2
 					end
 				end
-				local IsSegmentMatch: boolean = Flags.FFlagMarkdownTables and (v5 == "TABLE_ROW" and Segment1 == "\\|")
+				local IsSegmentMatch: boolean = Flags.FFlagMarkdownTables and (v4 == "TABLE_ROW" and Segment1 == "\\|")
 				
-				if (Entry1 ~= "ESCAPE" or IsSegmentMatch or not (if InlineCodeTracker then InlineCodeTracker.isInside(v4) else UtilsModule.isInsideInlineCode(t, v4))) and (not InlineCodeTracker or not config[Entry1] or not InlineCodeTracker.isInsideClosed(v4, StartIndex)) then
-					if ConstantsModule.STYLED_TEXT[Entry1] then
-						CharacterContext = UtilsModule.getCharacterContext(Text, StartIndex, v7 + v8)
+				if (Entry ~= "ESCAPE" or IsSegmentMatch or not (if InlineCodeTracker then InlineCodeTracker.isInside(A) else UtilsModule.isInsideInlineCode(T, A))) and (not InlineCodeTracker or not Set[Entry] or not InlineCodeTracker.isInsideClosed(A, StartIndex)) then
+					if ConstantsModule.STYLED_TEXT[Entry] then
+						CharacterContext = UtilsModule.getCharacterContext(Text, StartIndex, B + C)
 					end
-					list1 = { string.match(Text, Pattern, StartIndex + v7) }
+					List1 = { string.match(Text, Pattern, StartIndex + B) }
 					
-					if not p2 or Segment ~= "<" or #list1 <= 0 or p3.inlineTags[list1[1]] then
+					if not p1 or Segment ~= "<" or #List1 <= 0 or p2.inlineTags[List1[1]] then
 						if StartIndex ~= StartIndex1 then
-							InsertFunction(t, {
+							InsertFunction(T, {
 								name = "TEXT",
 								text = string.sub(Text, StartIndex1, StartIndex - 1),
 								offset = StartIndex1 + NewOffset
 							})
 						end
-						local IsSegmentMatch1: boolean = not p2 and Segment == "\n"
+						local IsSegmentMatch1: boolean = not p1 and Segment == "\n"
 						
 						if IsSegmentMatch1 then
-							v5 = Entry1
+							v4 = Entry
 						end
-						InsertFunction(t, {
-							name = Entry1,
+						InsertFunction(T, {
+							name = Entry,
 							text = Segment1,
-							capture = if #list1 > 0 then list1 else nil,
+							capture = if #List1 > 0 then List1 else nil,
 							isBlock = IsSegmentMatch1,
 							offset = StartIndex + NewOffset,
 							context = CharacterContext
 						})
 						
-						if InlineCodeTracker and Entry1 == "INLINE_CODE" then
-							InlineCodeTracker.addBacktick(v4, StartIndex)
+						if InlineCodeTracker and Entry == "INLINE_CODE" then
+							InlineCodeTracker.addBacktick(A, StartIndex)
 						end
-						StartIndex += v7 + v8
+						StartIndex += B + C
 						StartIndex1 = StartIndex
 						Flag = true
-						v6 = Entry1
+						v5 = Entry
 						break
 					end
 				end
@@ -422,48 +391,48 @@ local function tokenizeTextSpan(Text: string, NewOffset: number, p2, p3)
 			StartIndex += 1
 		end
 		if Flags.FFlagMarkdownTables and NoP11 then
-			IsTABLEROW = v6 == "TABLE_ROW"
+			IsTableRow = v5 == "TABLE_ROW"
 		end
 	end
 	if StartIndex ~= StartIndex1 then
-		InsertFunction(t, {
+		InsertFunction(T, {
 			name = "TEXT",
 			text = string.sub(Text, StartIndex1, StartIndex - 1),
 			offset = StartIndex1 + NewOffset
 		})
 	end
-	return PostProcessTokensModule(t)
+	return PostProcessTokensModule(T)
 end
 
-return function(Text: string, p4)
-	-- upvalues: tokenizeTextSpan (copy), config3 (copy), InsertFunction (copy)
-	local t = {}
+return function(Text: string, p3)
+	-- upvalues: tokenizeTextSpan (copy), Data (copy), InsertFunction (copy)
+	local T = {}
 	
-	for _, value in tokenizeTextSpan(Text, 0, false, p4) do
-		local Entry = config3[value.name]
+	for _, Value in tokenizeTextSpan(Text, 0, false, p3) do
+		local Entry = Data[Value.name]
 		
 		if Entry then
-			local list = {
+			local List = {
 				{
 					name = Entry.startToken,
-					offset = value.offset,
-					text = string.sub(Text, value.offset, value.offset + Entry.textStartOffset - 1),
-					capture = value.capture
+					offset = Value.offset,
+					text = string.sub(Text, Value.offset, Value.offset + Entry.textStartOffset - 1),
+					capture = Value.capture
 				}
 			}
-			local MapToTextResult = Entry.mapToText(value)
-			local KenizeTextSpan = tokenizeTextSpan(MapToTextResult, value.offset + Entry.textStartOffset, true, p4)
-			table.move(KenizeTextSpan, 1, #KenizeTextSpan, 2, list)
-			local NewOffset = value.offset + Entry.textStartOffset + #MapToTextResult
-			InsertFunction(list, {
+			local MapToTextResult = Entry.mapToText(Value)
+			local KenizeTextSpan = tokenizeTextSpan(MapToTextResult, Value.offset + Entry.textStartOffset, true, p3)
+			table.move(KenizeTextSpan, 1, #KenizeTextSpan, 2, List)
+			local NewOffset = Value.offset + Entry.textStartOffset + #MapToTextResult
+			InsertFunction(List, {
 				name = Entry.endToken,
 				offset = NewOffset,
-				text = string.sub(Text, NewOffset, value.offset + #value.text - 1)
+				text = string.sub(Text, NewOffset, Value.offset + #Value.text - 1)
 			})
-			table.move(list, 1, #list, #t + 1, t)
+			table.move(List, 1, #List, #T + 1, T)
 		else
-			InsertFunction(t, value)
+			InsertFunction(T, Value)
 		end
 	end
-	return t
+	return T
 end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GameDetail").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("GameDetail").Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local SduiResponseType = SduiSharedUtilitiesModule.SduiResponseType
@@ -15,16 +18,16 @@ local TimeToInteractiveTracker = require(Parent.TimeToInteractiveTracker).TimeTo
 local EDPTTIConstants = require(Parent.GameDetailTelemetry).EDPTTIConstants
 local BuildExperienceDetailsPageRequestModule = require(script.Parent.buildExperienceDetailsPageRequest)
 local ExperienceDetailsPrefetchModule = require(script.Parent.ExperienceDetailsPrefetch)
-local self = if FFlagLuaAppEdpPrefetch then setmetatable({}, { __mode = "k" }) else nil
+local Meta = if FFlagLuaAppEdpPrefetch then setmetatable({}, { __mode = "k" }) else nil
 
 local function fetchWithPrefetchStatus(p1, LoadTimer, p2)
-	-- upvalues: BuildExperienceDetailsPageRequestModule (copy), ExperienceDetailsPrefetchModule (copy), GetSduiApiStoreFunction (copy), self (copy), TimeToInteractiveTracker (copy), EDPTTIConstants (copy)
+	-- upvalues: BuildExperienceDetailsPageRequestModule (copy), ExperienceDetailsPrefetchModule (copy), GetSduiApiStoreFunction (copy), Meta (copy), TimeToInteractiveTracker (copy), EDPTTIConstants (copy)
 	local ExperienceDetailsPageRequestModule = BuildExperienceDetailsPageRequestModule(p1, LoadTimer)
 	local TakePrefetchStatusResult = ExperienceDetailsPrefetchModule.takePrefetchStatus(ExperienceDetailsPageRequestModule.configKey)
 	local IfNeeded = GetSduiApiStoreFunction().fetchIfNeeded(ExperienceDetailsPageRequestModule, TakePrefetchStatusResult == "failed" or p2)
 	
-	if not self[LoadTimer] then
-		self[LoadTimer] = true
+	if not Meta[LoadTimer] then
+		Meta[LoadTimer] = true
 		TimeToInteractiveTracker.updateMetadata(EDPTTIConstants.EDP_TTI_EVENT_NAME, { prefetch = TakePrefetchStatusResult })
 	end
 	return IfNeeded
@@ -35,8 +38,9 @@ return function(p1, LoadTimer, p2)
 	if FFlagLuaAppEdpPrefetch then
 		return (fetchWithPrefetchStatus(p1, LoadTimer, p2))
 	else
+		local ExperienceDetailsUrlModule = GetExperienceDetailsUrlModule(p1)
 		local ExperienceDetailsPage = require(Parent.ServiceContractsProto).apppageplatform.experiencedetails.experience_details_page
-		local Config = if FFlagSduiEdpClientTemplateCache then {
+		local Data = if FFlagSduiEdpClientTemplateCache then {
 			contentType = SduiApiStorePostConfigContentType.Proto,
 			protoMessage = ExperienceDetailsPage.ExperienceDetailsPageRequest,
 			body = {
@@ -46,12 +50,12 @@ return function(p1, LoadTimer, p2)
 		} else nil
 		GetSduiApiStoreFunction().fetchIfNeeded({
 			responseType = SduiResponseType.Protobuf,
-			url = GetExperienceDetailsUrlModule(p1),
+			url = ExperienceDetailsUrlModule,
 			surfaceKey = AppPage.ExperienceDetail,
 			configKey = GetExperienceDetailsPageKeyModule(p1),
 			loadTimer = LoadTimer,
 			apiProto = ExperienceDetailsPage.ExperienceDetailsPageResponse,
-			postConfig = if FFlagSduiEdpClientTemplateCache then Config else nil,
+			postConfig = if FFlagSduiEdpClientTemplateCache then Data else nil,
 			enableTemplateCache = if FFlagSduiEdpClientTemplateCache then true else nil
 		}, p2)
 		

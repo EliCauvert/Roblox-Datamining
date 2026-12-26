@@ -1,8 +1,11 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local PromiseModule = require(CorePackages.Packages.Promise)
 local PlayabilityStatusEnum = require(CorePackages.Workspace.Packages.DiscoveryTypes).PlayabilityStatusEnum
-local config = {
+local Map = {
 	[1] = {
 		id = 100425207,
 		name = "Reinforced Wizard",
@@ -19,7 +22,7 @@ local config = {
 		assetType = { id = 17, name = "Head" }
 	}
 }
-local config1 = {
+local Data = {
 	data = {
 		[1] = {
 			id = 451,
@@ -55,8 +58,8 @@ HumanoidDescription.GraphicTShirt = 4
 local HumanoidDescription1 = Instance.new("HumanoidDescription")
 HumanoidDescription1:SetEmotes({ Wave = { 1 }, Laugh = { 2 }, Cheer = { 3 } })
 local HumanoidDescription2 = Instance.new("HumanoidDescription")
-local config2 = { assetId = 123, userId = 401784814, created = "" }
-local config3 = {
+local Config = { assetId = 123, userId = 401784814, created = "" }
+local TestNameInfo = {
 	Name = "test name",
 	Description = "test description",
 	PriceInRobux = 100,
@@ -65,77 +68,77 @@ local config3 = {
 	ProductId = 18929548,
 	Creator = { Id = 1, Name = "TEST CREATOR" }
 }
-local config4 = {
+local Config1 = {
 	Owned = true,
 	IsPurchasable = false,
 	Id = 100425207,
 	ItemType = "Asset"
 }
-local config5 = {
+local Config2 = {
 	purchasable = false,
 	reason = "InsufficientFunds",
 	price = 200,
 	assetId = 10
 }
-local config6 = {
+local Data1 = {
 	universeId = 13,
 	isPlayable = true,
 	playabilityStatus = PlayabilityStatusEnum.Playable
 }
-local config7 = { name = "fakename", id = 13, rootPlaceId = 17 }
+local FakenameInfo = { name = "fakename", id = 13, rootPlaceId = 17 }
 
 local function getRobloxProductInfo(AssetId)
-	-- upvalues: CryoModule (copy), config3 (copy), PromiseModule (copy)
-	return PromiseModule.resolve((CryoModule.Dictionary.join(config3, { AssetId = AssetId })))
+	-- upvalues: CryoModule (copy), TestNameInfo (copy), PromiseModule (copy)
+	return PromiseModule.resolve((CryoModule.Dictionary.join(TestNameInfo, { AssetId = AssetId })))
 end
 
 local function getProductInfo(AssetId)
-	-- upvalues: CryoModule (copy), config3 (copy), PromiseModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config3, { AssetId = AssetId })
+	-- upvalues: CryoModule (copy), TestNameInfo (copy), PromiseModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(TestNameInfo, { AssetId = AssetId })
 	JoinResult.Creator.Id = 2
 	
 	return PromiseModule.resolve(JoinResult)
 end
 
 local function getItemDetails(Id, ItemType)
-	-- upvalues: CryoModule (copy), config4 (copy), PromiseModule (copy)
-	return PromiseModule.resolve((CryoModule.Dictionary.join(config4, { Id = Id, ItemType = ItemType })))
+	-- upvalues: CryoModule (copy), Config1 (copy), PromiseModule (copy)
+	return PromiseModule.resolve((CryoModule.Dictionary.join(Config1, { Id = Id, ItemType = ItemType })))
 end
 
 local function getBatchItemDetails(Ids)
-	-- upvalues: CryoModule (copy), config4 (copy), PromiseModule (copy)
+	-- upvalues: CryoModule (copy), Config1 (copy), PromiseModule (copy)
 	local JoinResults = {}
 	
-	for _, id in ipairs(Ids) do
-		table.insert(JoinResults, CryoModule.Dictionary.join(config4, { Id = id }))
+	for _, Id in ipairs(Ids) do
+		table.insert(JoinResults, CryoModule.Dictionary.join(Config1, { Id = Id }))
 	end
 	return PromiseModule.resolve(JoinResults)
 end
 
-local config8 = { data = { { assetId = 17, creatingUniverseId = 13 } } }
+local Config3 = { data = { { assetId = 17, creatingUniverseId = 13 } } }
 
 local function getVersionInfo(AssetId)
-	-- upvalues: CryoModule (copy), config8 (copy), PromiseModule (copy)
-	return PromiseModule.resolve((CryoModule.Dictionary.join(config8, { AssetId = AssetId })))
+	-- upvalues: CryoModule (copy), Config3 (copy), PromiseModule (copy)
+	return PromiseModule.resolve((CryoModule.Dictionary.join(Config3, { AssetId = AssetId })))
 end
 
 local function getExperiencePlayability(UniverseId)
-	-- upvalues: CryoModule (copy), config6 (copy), PromiseModule (copy)
+	-- upvalues: CryoModule (copy), Data1 (copy), PromiseModule (copy)
 	return PromiseModule.resolve({
-		(CryoModule.Dictionary.join(config6, { universeId = UniverseId }))
+		(CryoModule.Dictionary.join(Data1, { universeId = UniverseId }))
 	})
 end
 
 local function getExperienceInfo(Id)
-	-- upvalues: CryoModule (copy), config7 (copy), PromiseModule (copy)
+	-- upvalues: CryoModule (copy), FakenameInfo (copy), PromiseModule (copy)
 	return PromiseModule.resolve({
-		data = { (CryoModule.Dictionary.join(config7, { id = Id })) }
+		data = { (CryoModule.Dictionary.join(FakenameInfo, { id = Id })) }
 	})
 end
 
 local function getAssetBundles(_)
-	-- upvalues: PromiseModule (copy), config1 (copy)
-	return PromiseModule.resolve(config1)
+	-- upvalues: PromiseModule (copy), Data (copy)
+	return PromiseModule.resolve(Data)
 end
 
 local function getPlayerName(_)
@@ -174,18 +177,26 @@ local function getBundleFavoriteCount(_)
 end
 
 local function getFavoriteForAsset(p1)
-	-- upvalues: PromiseModule (copy), config2 (copy)
-	return if p1 == "GetFavoriteModel" then PromiseModule.resolve(config2) else PromiseModule.resolve("null")
+	-- upvalues: PromiseModule (copy), Config (copy)
+	if p1 == "GetFavoriteModel" then
+		return PromiseModule.resolve(Config)
+	else
+		return PromiseModule.resolve("null")
+	end
 end
 
 local function getFavoriteForBundle(p1)
-	-- upvalues: PromiseModule (copy), config2 (copy)
-	return if p1 == "GetFavoriteModel" then PromiseModule.resolve(config2) else PromiseModule.resolve("null")
+	-- upvalues: PromiseModule (copy), Config (copy)
+	if p1 == "GetFavoriteModel" then
+		return PromiseModule.resolve(Config)
+	else
+		return PromiseModule.resolve("null")
+	end
 end
 
 local function getEconomyProductInfo(_)
-	-- upvalues: PromiseModule (copy), config5 (copy)
-	return PromiseModule.resolve(config5)
+	-- upvalues: PromiseModule (copy), Config2 (copy)
+	return PromiseModule.resolve(Config2)
 end
 
 local function getModelFromUserId(_)
@@ -198,12 +209,12 @@ local function networkFailure(_, _)
 	return PromiseModule.reject("Failed to access network service")
 end
 
-local MockNetworkModule = {}
-MockNetworkModule.__index = MockNetworkModule
+local Module = {}
+Module.__index = Module
 
-function MockNetworkModule.new(p1, p2)
+function Module.new(p1, p2)
 	-- upvalues: networkFailure (copy), getProductInfo (copy), getRobloxProductInfo (copy), getPlayerName (copy), getAssetBundles (copy), createFavoriteForAsset (copy), createFavoriteForBundle (copy), deleteFavoriteForAsset (copy), deleteFavoriteForBundle (copy), getAssetFavoriteCount (copy), getBundleFavoriteCount (copy), getFavoriteForAsset (copy), getFavoriteForBundle (copy), getEconomyProductInfo (copy), getModelFromUserId (copy), getVersionInfo (copy), getExperiencePlayability (copy), getExperienceInfo (copy), getItemDetails (copy), getBatchItemDetails (copy)
-	local Config = if p1 then {
+	local Data = if p1 then {
 		getProductInfo = networkFailure,
 		getPlayerName = networkFailure,
 		getAssetBundles = networkFailure,
@@ -242,75 +253,75 @@ function MockNetworkModule.new(p1, p2)
 		getItemDetails = getItemDetails,
 		getBatchItemDetails = getBatchItemDetails
 	}
-	setmetatable(Config, {
+	setmetatable(Data, {
 		__tostring = function(): string
 			return "MockService(Network)"
 		end
 	})
 	
-	return Config
+	return Data
 end
 
-function MockNetworkModule.GetMockAssetData()
-	-- upvalues: config (copy)
-	return config
+function Module.GetMockAssetData()
+	-- upvalues: Map (copy)
+	return Map
 end
 
-function MockNetworkModule.GetMockHumanoidDescription()
+function Module.GetMockHumanoidDescription()
 	-- upvalues: HumanoidDescription (copy)
 	return HumanoidDescription
 end
 
-function MockNetworkModule.GetMockHumanoidDescriptionEmpty()
+function Module.GetMockHumanoidDescriptionEmpty()
 	-- upvalues: HumanoidDescription2 (copy)
 	return HumanoidDescription2
 end
 
-function MockNetworkModule.GetMockPlayerName(): string
+function Module.GetMockPlayerName(): string
 	return "TEST"
 end
 
-function MockNetworkModule.GetMockAssetBundlesData()
-	-- upvalues: config1 (copy)
-	return config1
+function Module.GetMockAssetBundlesData()
+	-- upvalues: Data (copy)
+	return Data
 end
 
-function MockNetworkModule.GetMockFavoriteCount(): number
+function Module.GetMockFavoriteCount(): number
 	return 120
 end
 
-function MockNetworkModule.GetFavoriteModelId(): string
+function Module.GetFavoriteModelId(): string
 	return "GetFavoriteModel"
 end
 
-function MockNetworkModule.GetProductInfo()
-	-- upvalues: config3 (copy)
-	return config3
+function Module.GetProductInfo()
+	-- upvalues: TestNameInfo (copy)
+	return TestNameInfo
 end
 
-function MockNetworkModule.GetEconomyProductInfo()
-	-- upvalues: config5 (copy)
-	return config5
+function Module.GetEconomyProductInfo()
+	-- upvalues: Config2 (copy)
+	return Config2
 end
 
-function MockNetworkModule.GetMockHumanoidDescriptionEmotes()
+function Module.GetMockHumanoidDescriptionEmotes()
 	-- upvalues: HumanoidDescription1 (copy)
 	return HumanoidDescription1
 end
 
-function MockNetworkModule.GetVersionInfo()
-	-- upvalues: config8 (copy)
-	return config8
+function Module.GetVersionInfo()
+	-- upvalues: Config3 (copy)
+	return Config3
 end
 
-function MockNetworkModule.GetExperiencePlayability()
-	-- upvalues: config6 (copy)
-	return { config6 }
+function Module.GetExperiencePlayability()
+	-- upvalues: Data1 (copy)
+	return { Data1 }
 end
 
-function MockNetworkModule.GetExperienceInfo()
-	-- upvalues: config7 (copy)
-	return { data = { config7 } }
+function Module.GetExperienceInfo()
+	-- upvalues: FakenameInfo (copy)
+	return { data = { FakenameInfo } }
 end
 
-return MockNetworkModule
+return Module

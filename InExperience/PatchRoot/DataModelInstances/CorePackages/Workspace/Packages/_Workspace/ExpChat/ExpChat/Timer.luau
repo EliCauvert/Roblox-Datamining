@@ -1,13 +1,16 @@
-﻿local PromiseModule = require(script:FindFirstAncestor("ExpChat").Parent.Promise)
-local TimerModule = {}
-TimerModule.__index = TimerModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
 
-function TimerModule.new(GoalTime)
-	-- upvalues: TimerModule (copy)
-	return (setmetatable({ goalTime = GoalTime }, TimerModule))
+local PromiseModule = require(script:FindFirstAncestor("ExpChat").Parent.Promise)
+local Module = {}
+Module.__index = Module
+
+function Module.new(GoalTime)
+	-- upvalues: Module (copy)
+	return (setmetatable({ goalTime = GoalTime }, Module))
 end
 
-function TimerModule:start()
+function Module:start()
 	-- upvalues: PromiseModule (copy)
 	self:stop()
 	self.promise = PromiseModule.delay(self.goalTime)
@@ -15,10 +18,10 @@ function TimerModule:start()
 	return self.promise
 end
 
-function TimerModule:stop()
+function Module:stop()
 	if self.promise then
 		self.promise:cancel()
 	end
 end
 
-return TimerModule
+return Module

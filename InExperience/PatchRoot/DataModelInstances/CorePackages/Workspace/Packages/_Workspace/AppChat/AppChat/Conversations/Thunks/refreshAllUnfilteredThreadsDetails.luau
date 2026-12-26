@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local PromiseModule = require(Parent.Promise)
@@ -13,7 +16,8 @@ return function(p1, p2)
 	-- upvalues: GetDeepValueModule (copy), CryoModule (copy), PromiseModule (copy), FIntUnfilteredThreadsPvDelayMsModule (copy), MultiGetConversationDetailsModule (copy), NewResult (copy), AppChatNetworkingModule (copy), RefreshConversationUnfilteredThreadsDetailsModule (copy)
 	return function(p3)
 		-- upvalues: GetDeepValueModule (upval), CryoModule (upval), PromiseModule (upval), FIntUnfilteredThreadsPvDelayMsModule (upval), MultiGetConversationDetailsModule (upval), NewResult (upval), AppChatNetworkingModule (upval), p2 (copy), p1 (copy), RefreshConversationUnfilteredThreadsDetailsModule (upval)
-		local FilterMapResult = CryoModule.List.filterMap(CryoModule.Dictionary.values(GetDeepValueModule(p3:getState(), "ChatAppReducer.Conversations") or {}), function(p4)
+		local ChatAppReducerConversations = GetDeepValueModule(p3:getState(), "ChatAppReducer.Conversations") or {}
+		local FilterMapResult = CryoModule.List.filterMap(CryoModule.Dictionary.values(ChatAppReducerConversations), function(p4)
 			return if p4 and p4.id and p4.source ~= "friends" then p4.id else nil
 		end)
 		

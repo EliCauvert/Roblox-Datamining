@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local RunService = game:GetService("RunService")
 local TelemetryService = game:GetService("TelemetryService")
 local GameSettings = UserSettings().GameSettings
 local BoxButtonModule = require(script.Parent.Parent.BoxButton)
@@ -8,7 +11,7 @@ local MicroProfilerPanelModule = require(script.Parent.MicroProfilerPanel)
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local LocalActionsView = RoactModule.Component:extend("LocalActionsView")
 local DevConsoleMpEnableOpenDumpsFolderButton = game:DefineFastFlag("DevConsoleMpEnableOpenDumpsFolderButton", false)
-local config = {
+local Config = {
 	eventName = "DevConsoleMpToggleOnScreenMpCounter",
 	description = "\t\tCounter to track toggling the on-screen MicroProfiler on or off via the Developer Console.\n\t",
 	backends = { "RobloxTelemetryCounter" },
@@ -38,9 +41,9 @@ function LocalActionsView.willUnmount(p1)
 end
 
 function LocalActionsView:toggleOnScreenMicroProfiler(OnScreenProfilerEnabled)
-	-- upvalues: GameSettings (copy), TelemetryService (copy), config (copy)
+	-- upvalues: GameSettings (copy), TelemetryService (copy), Config (copy)
 	GameSettings.OnScreenProfilerEnabled = OnScreenProfilerEnabled
-	TelemetryService:LogCounter(config, { customFields = { visible = `{OnScreenProfilerEnabled}` } }, 1)
+	TelemetryService:LogCounter(Config, { customFields = { visible = `{OnScreenProfilerEnabled}` } }, 1)
 end
 
 function LocalActionsView.render(p1)

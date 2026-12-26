@@ -1,4 +1,7 @@
-﻿local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local EditProfile = script:FindFirstAncestor("EditProfile")
 local Parent = EditProfile.Parent
 local ReactModule = require(Parent.React)
 local EnumsModule = require(EditProfile.Common.Enums)
@@ -10,7 +13,7 @@ local UseRealNamesInDisplayNamesEnabledModule = require(EditProfile.Hooks.useRea
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local PromiseModule = require(Parent.Promise)
 local ProfileRefreshSignal = require(Parent.ProfilePlatformCommon).Signals.ProfileRefreshSignal
-local config = {
+local Map = {
 	[EnumsModule.Screens.EditDisplayName] = {
 		component = EditDisplayNameModule,
 		titleKey = TextKeysModule.EditDisplayName
@@ -22,14 +25,18 @@ local config = {
 }
 
 return function(EditDisplayName)
-	-- upvalues: config (copy), UseNavigationFunction (copy), UseRealNamesInDisplayNamesEnabledModule (copy), ReactModule (copy), ProfileRefreshSignal (copy), PromiseModule (copy), EnumsModule (copy), TextKeysModule (copy)
-	local Entry = config[EditDisplayName]
+	-- upvalues: Map (copy), UseNavigationFunction (copy), UseRealNamesInDisplayNamesEnabledModule (copy), ReactModule (copy), ProfileRefreshSignal (copy), PromiseModule (copy), EnumsModule (copy), TextKeysModule (copy)
+	local Entry = Map[EditDisplayName]
 	local UseNavigationResult = UseNavigationFunction()
 	local UseRealNamesInDisplayNamesEnabledModuleResult = UseRealNamesInDisplayNamesEnabledModule()
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
-	local UseResult = ReactModule.useCallback(function()
+	local UseResult = ReactModule.useCallback(function(p1)
+		-- upvalues: UseStateResult2_1 (copy)
+		UseStateResult2_1(p1)
+	end, {})
+	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: ProfileRefreshSignal (upval), UseNavigationResult (copy)
 		ProfileRefreshSignal.notifyProfileRefresh()
 		UseNavigationResult.goBack()
@@ -39,15 +46,15 @@ return function(EditDisplayName)
 		component = Entry.component,
 		titleKey = if EditDisplayName == EnumsModule.Screens.EditDisplayName then if UseRealNamesInDisplayNamesEnabledModuleResult then TextKeysModule.EditAgedUpDisplayName else TextKeysModule.EditDisplayName else Entry.titleKey,
 		saveKey = TextKeysModule.SaveButtonText,
-		onClose = UseResult,
+		onClose = UseResult1,
 		onSave = ReactModule.useCallback(function()
-			-- upvalues: UseRefResult (copy), UseStateResult1 (copy), UseStateResult2 (copy), PromiseModule (upval), UseResult (copy)
+			-- upvalues: UseRefResult (copy), UseStateResult1 (copy), UseStateResult2 (copy), PromiseModule (upval), UseResult1 (copy)
 			if UseRefResult.current and not UseStateResult1 then
 				UseStateResult2(true)
 				PromiseModule.resolve(UseRefResult.current()):andThen(function()
-					-- upvalues: UseStateResult2 (upval), UseResult (upval)
+					-- upvalues: UseStateResult2 (upval), UseResult1 (upval)
 					UseStateResult2(false)
-					UseResult()
+					UseResult1()
 				end):catch(function(_)
 					-- upvalues: UseStateResult2 (upval)
 					UseStateResult2(false)
@@ -59,10 +66,7 @@ return function(EditDisplayName)
 			-- upvalues: UseRefResult (copy)
 			UseRefResult.current = Current
 		end, {}),
-		updateErrorState = ReactModule.useCallback(function(p1)
-			-- upvalues: UseStateResult2_1 (copy)
-			UseStateResult2_1(p1)
-		end, {}),
+		updateErrorState = UseResult,
 		hasError = UseStateResult1
 	}
 end

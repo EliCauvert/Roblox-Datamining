@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local _ = require(script.Parent.Types)
 local PlainTextContentModelModule = require(script.Parent.ContentKinds.PlainText.PlainTextContentModel)
 local PlainTextTypesModule = require(script.Parent.ContentKinds.PlainText.PlainTextTypes)
 local PresetContentModelModule = require(script.Parent.ContentKinds.Preset.PresetContentModel)
@@ -6,7 +9,7 @@ local PresetTypesModule = require(script.Parent.ContentKinds.Preset.PresetTypes)
 local EmojiTypesModule = require(script.Parent.ContentKinds.Emoji.EmojiTypes)
 local EmojiContentModelModule = require(script.Parent.ContentKinds.Emoji.EmojiContentModel)
 
-local function _(p1)
+local function singleContentItem(p1) --[[ Line: 31 | Recovered 3 calls inlined by the compiler ]]
 	if typeof(p1) ~= "table" then
 		return nil
 	end
@@ -21,10 +24,10 @@ local function _(p1)
 	end
 end
 
-local _ = function(List, p1)
-	local Entry = List[p1]
+local function onlyField(List, p1)
+	local Item = List[p1]
 	
-	if Entry == nil then
+	if Item == nil then
 		return nil
 	end
 	for i in List do
@@ -32,20 +35,20 @@ local _ = function(List, p1)
 			return nil
 		end
 	end
-	return Entry
+	return Item
 end
 
-local _ = function(p2): boolean
+local function isValidPlainTextPayload(p2): boolean --[[ Line: 60 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: PlainTextTypesModule (copy)
 	return PlainTextTypesModule.isValidDraft(p2) == true
 end
 
-local _ = function(p2): boolean
+local function isValidPresetPayload(p2): boolean --[[ Line: 65 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: PresetTypesModule (copy)
 	return PresetTypesModule.isValidDraft(p2) == true
 end
 
-local _ = function(p2): boolean
+local function isValidEmojiPayload(p2): boolean --[[ Line: 70 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: EmojiTypesModule (copy)
 	return EmojiTypesModule.isValidDraft(p2) == true
 end
@@ -64,74 +67,48 @@ return {
 		}
 	end,
 	toPlainText = function(p2)
-		-- upvalues: PlainTextTypesModule (copy)
-		local v1 = nil
-		if typeof(p2) == "table" then
-			local Contents = p2.contents
-			
-			if typeof(Contents) == "table" and #Contents == 1 then
-				local Content = Contents[1]
-				v1 = if typeof(Content) == "table" then Content else nil
-			else
-				v1 = nil
-			end
-		else
-			v1 = nil
-		end
-		if v1 == nil then
+		-- upvalues: PlainTextTypesModule (copy), singleContentItem (copy), isValidPlainTextPayload (copy)
+		local SingleContentItemResult = singleContentItem(p2)
+		if SingleContentItemResult == nil then
 			return nil
 		end
-		local PlainText = v1.plainText
-		local v2 = nil
+		local PlainText = SingleContentItemResult.plainText
+		local v1 = nil
 		
 		if PlainText == nil then
-			v2 = nil
+			v1 = nil
 		else
-			for i in v1 do
+			for i in SingleContentItemResult do
 				if i ~= "plainText" then
-					v2 = nil
-				else
-					continue
+					v1 = nil
+					return if isValidPlainTextPayload(v1) then v1.text else nil
 				end
 			end
-			v2 = PlainText
+			v1 = PlainText
 		end
-		return if PlainTextTypesModule.isValidDraft(v2) == true then v2.text else nil
+		return if isValidPlainTextPayload(v1) then v1.text else nil
 	end,
 	toPreset = function(p3)
-		-- upvalues: PresetTypesModule (copy)
-		local v3 = nil
-		if typeof(p3) == "table" then
-			local Contents = p3.contents
-			
-			if typeof(Contents) == "table" and #Contents == 1 then
-				local Content = Contents[1]
-				v3 = if typeof(Content) == "table" then Content else nil
-			else
-				v3 = nil
-			end
-		else
-			v3 = nil
-		end
-		if v3 == nil then
+		-- upvalues: PresetTypesModule (copy), singleContentItem (copy), isValidPresetPayload (copy)
+		local SingleContentItemResult = singleContentItem(p3)
+		if SingleContentItemResult == nil then
 			return nil
 		end
-		local Preset = v3.preset
-		local v4 = nil
+		local Preset = SingleContentItemResult.preset
+		local v2 = nil
 		
 		if Preset == nil then
-			v4 = nil
+			v2 = nil
 		else
-			for i in v3 do
+			for i in SingleContentItemResult do
 				if i ~= "preset" then
-					v4 = nil
-				else
-					continue
+					v2 = nil
+					return if isValidPresetPayload(v2) then v2 else nil
 				end
 			end
-			v4 = Preset
+			v2 = Preset
 		end
-		return if PresetTypesModule.isValidDraft(v4) == true then v4 else nil
+		return if isValidPresetPayload(v2) then v2 else nil
 	end,
 	fromEmoji = function(p4, p5)
 		-- upvalues: EmojiContentModelModule (copy)
@@ -140,38 +117,25 @@ return {
 		}
 	end,
 	toEmoji = function(p4)
-		-- upvalues: EmojiTypesModule (copy)
-		local v5 = nil
-		if typeof(p4) == "table" then
-			local Contents = p4.contents
-			
-			if typeof(Contents) == "table" and #Contents == 1 then
-				local Content = Contents[1]
-				v5 = if typeof(Content) == "table" then Content else nil
-			else
-				v5 = nil
-			end
-		else
-			v5 = nil
-		end
-		if v5 == nil then
+		-- upvalues: EmojiTypesModule (copy), singleContentItem (copy), isValidEmojiPayload (copy)
+		local SingleContentItemResult = singleContentItem(p4)
+		if SingleContentItemResult == nil then
 			return nil
 		end
-		local Emoji = v5.emoji
-		local v6 = nil
+		local Emoji = SingleContentItemResult.emoji
+		local v3 = nil
 		
 		if Emoji == nil then
-			v6 = nil
+			v3 = nil
 		else
-			for i in v5 do
+			for i in SingleContentItemResult do
 				if i ~= "emoji" then
-					v6 = nil
-				else
-					continue
+					v3 = nil
+					return if isValidEmojiPayload(v3) then v3 else nil
 				end
 			end
-			v6 = Emoji
+			v3 = Emoji
 		end
-		return if EmojiTypesModule.isValidDraft(v6) == true then v6 else nil
+		return if isValidEmojiPayload(v3) then v3 else nil
 	end
 }

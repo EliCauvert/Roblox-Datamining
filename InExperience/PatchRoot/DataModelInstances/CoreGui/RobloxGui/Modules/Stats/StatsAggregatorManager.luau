@@ -1,17 +1,20 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local StatsUtilsModule = require(CoreGui.RobloxGui.Modules.Stats.StatsUtils)
 local StatsAggregatorModule = require(CoreGui.RobloxGui.Modules.Stats.StatsAggregator)
 local GetFFlagLazyPerfStatsInitModule = require(CoreGui.RobloxGui.Modules.Flags.GetFFlagLazyPerfStatsInit)
-local StatsAggregatorManager = {}
-StatsAggregatorManager.__index = StatsAggregatorManager
-StatsAggregatorManager.SecondsBetweenUpdate = 1
-StatsAggregatorManager.NumSamplesToKeep = 20
+local Module = {}
+Module.__index = Module
+Module.SecondsBetweenUpdate = 1
+Module.NumSamplesToKeep = 20
 local NewResult = nil
 
-function StatsAggregatorManager.getSingleton()
-	-- upvalues: NewResult (ref), StatsAggregatorManager (copy), GetFFlagLazyPerfStatsInitModule (copy)
+function Module.getSingleton()
+	-- upvalues: NewResult (ref), Module (copy), GetFFlagLazyPerfStatsInitModule (copy)
 	if NewResult == nil then
-		NewResult = StatsAggregatorManager.__new()
+		NewResult = Module.__new()
 		
 		if not GetFFlagLazyPerfStatsInitModule() then
 			NewResult:StartListening()
@@ -20,32 +23,32 @@ function StatsAggregatorManager.getSingleton()
 	return NewResult
 end
 
-function StatsAggregatorManager.__new()
-	-- upvalues: StatsAggregatorManager (copy), StatsUtilsModule (copy), StatsAggregatorModule (copy)
-	local t = {}
-	setmetatable(t, StatsAggregatorManager)
-	t._statsAggregators = {}
+function Module.__new()
+	-- upvalues: Module (copy), StatsUtilsModule (copy), StatsAggregatorModule (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T._statsAggregators = {}
 	
-	for _, allStatType in ipairs(StatsUtilsModule.AllStatTypes) do
-		t._statsAggregators[allStatType] = StatsAggregatorModule.new(allStatType, StatsAggregatorManager.NumSamplesToKeep, StatsAggregatorManager.SecondsBetweenUpdate)
+	for _, AllStatType in ipairs(StatsUtilsModule.AllStatTypes) do
+		T._statsAggregators[AllStatType] = StatsAggregatorModule.new(AllStatType, Module.NumSamplesToKeep, Module.SecondsBetweenUpdate)
 	end
-	return t
+	return T
 end
 
-function StatsAggregatorManager.StartListening(p1)
-	for _, statsAggregator in pairs(p1._statsAggregators) do
-		statsAggregator:StartListening()
-	end
-end
-
-function StatsAggregatorManager.StopListening(p2)
-	for _, statsAggregator in pairs(p2._statsAggregators) do
-		statsAggregator:StopListening()
+function Module.StartListening(p1)
+	for _, StatsAggregator in pairs(p1._statsAggregators) do
+		StatsAggregator:StartListening()
 	end
 end
 
-function StatsAggregatorManager.GetAggregator(p3, p4)
+function Module.StopListening(p2)
+	for _, StatsAggregator in pairs(p2._statsAggregators) do
+		StatsAggregator:StopListening()
+	end
+end
+
+function Module.GetAggregator(p3, p4)
 	return p3._statsAggregators[p4]
 end
 
-return StatsAggregatorManager
+return Module

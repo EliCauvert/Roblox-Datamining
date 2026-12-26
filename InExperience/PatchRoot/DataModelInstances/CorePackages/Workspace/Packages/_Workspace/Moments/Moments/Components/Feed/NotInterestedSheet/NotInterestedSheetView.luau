@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
 local InputHandlersModule = require(Parent.InputHandlers)
@@ -15,18 +18,18 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local FillBehavior = FoundationModule.Enums.FillBehavior
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
-local list = {
+local List = {
 	"irrelevant",
 	"boring",
 	"offensive",
 	"misleading",
 	"other"
 }
-local config = {
+local Config = {
 	title = "Feature.Moments.Title.NotInterested",
 	irrelevant = "Feature.Moments.Label.NotInterested.Irrelevant",
 	boring = "Feature.Moments.Label.NotInterested.Boring",
@@ -65,14 +68,14 @@ local function FeedbackInput(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusNavigationUtilsModule (copy), EventMap (copy), list (copy), View (copy), Text (copy), Sheet (copy), FeedbackInput (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusNavigationUtilsModule (copy), Map (copy), List (copy), View (copy), Text (copy), Sheet (copy), FeedbackInput (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local ShowOtherFeedback = p1.showOtherFeedback
 	local OnCloseFunction = p1.onClose
 	local UseFocusRootResult = FocusNavigationUtilsModule.useFocusRoot({
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.PopUp,
-		eventMap = EventMap,
+		eventMap = Map,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnCloseFunction (copy)
 			return {
@@ -89,20 +92,20 @@ return ReactModule.memo(function(p1)
 	local Elements = {}
 	
 	if not ShowOtherFeedback then
-		for i = 1, #list do
-			local Entry = list[i]
-			Elements[Entry] = ReactModule.createElement(View, {
+		for i = 1, #List do
+			local Item = List[i]
+			Elements[Item] = ReactModule.createElement(View, {
 				tag = "row align-y-center size-full-0 auto-y padding-medium radius-medium",
 				LayoutOrder = i,
 				onActivated = function()
-					-- upvalues: p1 (copy), Entry (copy)
-					p1.onSelectOption(Entry)
+					-- upvalues: p1 (copy), Item (copy)
+					p1.onSelectOption(Item)
 				end,
-				testId = `moments-not-interested-option-{Entry}`
+				testId = `moments-not-interested-option-{Item}`
 			}, {
 				Label = ReactModule.createElement(Text, {
 					tag = "auto-xy text-body-large content-emphasis",
-					Text = UseLocalizationResult[Entry]
+					Text = UseLocalizationResult[Item]
 				})
 			})
 		end

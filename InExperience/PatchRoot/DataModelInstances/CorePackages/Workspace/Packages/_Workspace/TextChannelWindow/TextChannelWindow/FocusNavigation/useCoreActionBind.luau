@@ -1,4 +1,7 @@
-﻿local ContextActionService = game:GetService("ContextActionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local ContextActionService = game:GetService("ContextActionService")
 local ReactModule = require(script:FindFirstAncestor("TextChannelWindow").Parent.React)
 local _ = require(script.Parent.SelectionInputs)
 local Current = 0
@@ -30,22 +33,17 @@ return function(p1)
 		local Connection = nil
 		
 		if ShouldBindFunction then
-			local function refresh()
+			local function refresh() --[[ Line: 64 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: ShouldBindFunction (upval), ContextActionService1 (upval), Text (upval), handler (copy), Inputs (upval)
 				if ShouldBindFunction() then
 					ContextActionService1:BindCoreAction(Text, handler, false, table.unpack(Inputs))
-					
-					return
 				else
 					ContextActionService1:UnbindCoreAction(Text)
 				end
 			end
 			
-			if ShouldBindFunction() then
-				ContextActionService1:BindCoreAction(Text, handler, false, table.unpack(Inputs))
-			else
-				ContextActionService1:UnbindCoreAction(Text)
-			end
+			
+			refresh()
 			if RebindSignal then
 				Connection = RebindSignal:Connect(refresh)
 			end

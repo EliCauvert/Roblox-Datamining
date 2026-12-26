@@ -1,4 +1,7 @@
-﻿local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local String1 = LuauPolyfillModule.String
 local Callback = nil
@@ -70,7 +73,7 @@ return {
 	getBlockStringIndentation = Callback,
 	dedentBlockStringValue = dedentBlockStringValue,
 	printBlockString = function(Text: string, p2, p3): string
-		local P1 = p2 or ""
+		local p4 = p2 or ""
 		local NoFoundAt = string.find(Text, "\n") == nil
 		local IsSegmentMatch: boolean = string.sub(Text, 1, 1) == " " or string.sub(Text, 1, 1) == "\t"
 		local IsSegmentMatch1 = string.sub(Text, #Text, #Text) == "\""
@@ -79,9 +82,9 @@ return {
 		local Text1 = ""
 		
 		if IsNotNoFoundAt and (NoFoundAt and IsSegmentMatch) ~= true then
-			Text1 ..= "\n" .. P1
+			Text1 ..= "\n" .. p4
 		end
-		local Text2 = Text1 .. (if P1 == "" then Text else string.gsub(Text, "\n", "\n" .. P1) or Text)
+		local Text2 = Text1 .. (if p4 == "" then Text else string.gsub(Text, "\n", "\n" .. p4) or Text)
 		
 		if IsNotNoFoundAt then
 			Text2 ..= "\n"

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
 local InputHandlersModule = require(Parent.InputHandlers)
@@ -10,11 +13,11 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
-local config = {
+local Config = {
 	["continue"] = "Feature.Moments.Action.Continue",
 	cancel = "Feature.Moments.Action.Cancel",
 	dialogTitle = "Feature.Moments.Title.EDPMomentIPReportInstructions",
@@ -22,8 +25,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), Dialog (copy), FoundationModule (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), Dialog (copy), FoundationModule (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local OnCancelFunction = p1.onCancel
 	
 	return ReactModule.createElement(Dialog.Root, {
@@ -33,7 +36,7 @@ return function(p1)
 		ref = UseFocusRootFunction({
 			isAutoFocusRoot = true,
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-			eventMap = EventMap,
+			eventMap = Map,
 			eventHandlers = ReactModule.useMemo(function()
 				-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnCancelFunction (copy)
 				return {

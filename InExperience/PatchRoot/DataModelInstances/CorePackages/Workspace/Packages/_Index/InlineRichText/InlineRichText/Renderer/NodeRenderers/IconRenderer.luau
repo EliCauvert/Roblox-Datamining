@@ -1,6 +1,10 @@
-﻿local InlineRichText = script:FindFirstAncestor("InlineRichText")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local InlineRichText = script:FindFirstAncestor("InlineRichText")
+local FoundationModule = require(InlineRichText.Parent.Foundation)
 local NewResult = require(InlineRichText.Logger):new(script.Name)
-local IsBuilderIconFunction = require(InlineRichText.Parent.Foundation).Utility.isBuilderIcon
+local IsBuilderIconFunction = FoundationModule.Utility.isBuilderIcon
 local IconElementModule = require(InlineRichText.Renderer.InlineElements.IconElement)
 local _ = require(InlineRichText.Types)
 

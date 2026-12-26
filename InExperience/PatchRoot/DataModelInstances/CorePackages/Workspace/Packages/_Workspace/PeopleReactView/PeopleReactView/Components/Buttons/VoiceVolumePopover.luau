@@ -1,4 +1,7 @@
-﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.7ms ]]
+
+local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -24,12 +27,12 @@ local UsePopoverSideToFitScrollingViewportModule = require(PeopleReactView.Hooks
 local FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry = PeopleServiceModule.getService("Flags").FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local RbxAnalyticsServiceExposePlaySessionIdEngineFeature = game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
-local VOICEVOLUME = PeopleServiceModule.getService("Constants").VOICE_CHAT.VOICE_VOLUME
-local ENTRYPOINT = PeopleServiceModule.getService("Constants").ANALYTICS.ENTRY_POINT
+local VoiceVolume = PeopleServiceModule.getService("Constants").VOICE_CHAT.VOICE_VOLUME
+local EntryPoint = PeopleServiceModule.getService("Constants").ANALYTICS.ENTRY_POINT
 local Signal = SignalsModule.createSignal(false)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), PeopleServiceModule (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), ENTRYPOINT (copy), FFlagVoiceChatVolumePerUserDisableInteractionWhenMutedModule (copy), UseSignalStateFunction (copy), Signal (copy), UseScaledValueFunction (copy), FFlagPeoplePageFlipVolumePopoverToFitViewport (copy), VOICEVOLUME (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), FFlagVoiceChatVolumePerUserMuteVolumeSyncModule (copy), FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView (copy), UseDismissWhenOutOfViewModule (copy), UsePopoverSideToFitScrollingViewportModule (copy), PopoverSide (copy), Popover (copy), View (copy), PopoverAlign (copy), Radius (copy), Text (copy), FoundationModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), PeopleServiceModule (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), EntryPoint (copy), FFlagVoiceChatVolumePerUserDisableInteractionWhenMutedModule (copy), UseSignalStateFunction (copy), Signal (copy), UseScaledValueFunction (copy), FFlagPeoplePageFlipVolumePopoverToFitViewport (copy), VoiceVolume (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), FFlagVoiceChatVolumePerUserMuteVolumeSyncModule (copy), FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView (copy), UseDismissWhenOutOfViewModule (copy), UsePopoverSideToFitScrollingViewportModule (copy), PopoverSide (copy), Popover (copy), View (copy), PopoverAlign (copy), Radius (copy), Text (copy), FoundationModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		voiceChatVolume = "CoreScripts.InGameMenu.VoiceChatVolumeLower"
@@ -39,7 +42,7 @@ return function(p1)
 		return PeopleServiceModule.getService("PeopleVoiceChatStore")
 	end, {})
 	local UseMemoResult1 = nil
-	local EntryPoint = nil
+	local EntryPoint1 = nil
 	local Callback = nil
 	local UseRefResult = nil
 	
@@ -48,11 +51,15 @@ return function(p1)
 			-- upvalues: PeopleServiceModule (upval)
 			return PeopleServiceModule.getService("PeopleAnalyticsManager")
 		end, {})
-		EntryPoint = p1.entryPoint or ENTRYPOINT.PEOPLE_LIST
+		EntryPoint1 = p1.entryPoint or EntryPoint.PEOPLE_LIST
 		local GetPlayerIsLocalMutedFunction = UseMemoResult.getPlayerIsLocalMuted
 		Callback = ReactModule.useCallback(function()
 			-- upvalues: p1 (copy), GetPlayerIsLocalMutedFunction (copy)
-			return if p1.userId and GetPlayerIsLocalMutedFunction then GetPlayerIsLocalMutedFunction(p1.userId)(false) else false
+			if p1.userId and GetPlayerIsLocalMutedFunction then
+				return GetPlayerIsLocalMutedFunction(p1.userId)(false)
+			else
+				return false
+			end
 		end, { p1.userId, GetPlayerIsLocalMutedFunction })
 		UseRefResult = ReactModule.useRef(nil)
 	end
@@ -62,8 +69,12 @@ return function(p1)
 	local Size2800 = if FFlagPeoplePageFlipVolumePopoverToFitViewport then UseTokensResult.Size.Size_2800 else nil
 	local UseRefResult1 = ReactModule.useRef(false)
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), UseMemoResult (copy), VOICEVOLUME (upval)
-		return if p1.userId and UseMemoResult.getPlayerVoiceVolume then UseMemoResult.getPlayerVoiceVolume(p1.userId) else VOICEVOLUME.DEFAULT
+		-- upvalues: p1 (copy), UseMemoResult (copy), VoiceVolume (upval)
+		if p1.userId and UseMemoResult.getPlayerVoiceVolume then
+			return UseMemoResult.getPlayerVoiceVolume(p1.userId)
+		else
+			return VoiceVolume.DEFAULT
+		end
 	end, { p1.userId, UseMemoResult })
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UseResult())
 	ReactModule.useEffect(function()
@@ -95,38 +106,38 @@ return function(p1)
 		end
 	end, { p1.userId, UseMemoResult })
 	local UseResult2 = if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then ReactModule.useCallback(function()
-		-- upvalues: UseRefResult1 (copy), UseMemoResult1 (ref), UseRefResult (ref), Callback (ref), EntryPoint (ref), UseResult (copy)
+		-- upvalues: UseRefResult1 (copy), UseMemoResult1 (ref), UseRefResult (ref), Callback (ref), EntryPoint1 (ref), UseResult (copy)
 		UseRefResult1.current = true
 		
-		if UseMemoResult1 and UseRefResult and Callback and EntryPoint then
+		if UseMemoResult1 and UseRefResult and Callback and EntryPoint1 then
 			UseRefResult.current = {
 				oldVolume = UseResult(),
 				wasMutedAtStart = Callback(),
 				startTimestampMs = DateTime.now().UnixTimestampMillis
 			}
-			UseMemoResult1:trackPerUserVoiceVolumeSliderTouch(EntryPoint)
+			UseMemoResult1:trackPerUserVoiceVolumeSliderTouch(EntryPoint1)
 		end
 	end, {
 		UseResult,
 		Callback,
 		UseMemoResult1,
-		EntryPoint,
+		EntryPoint1,
 		UseRefResult
 	}) else ReactModule.useCallback(function()
 		-- upvalues: UseRefResult1 (copy)
 		UseRefResult1.current = true
 	end, {})
 	local UseResult3 = if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then ReactModule.useCallback(function()
-		-- upvalues: UseRefResult1 (copy), UseMemoResult1 (ref), p1 (copy), UseRefResult (ref), EntryPoint (ref), UseResult (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (upval), RbxAnalyticsService (upval), UseMemoResult (copy), FFlagVoiceChatVolumePerUserMuteVolumeSyncModule (upval), UseBindingResult2 (copy)
+		-- upvalues: UseRefResult1 (copy), UseMemoResult1 (ref), p1 (copy), UseRefResult (ref), EntryPoint1 (ref), UseResult (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (upval), RbxAnalyticsService (upval), UseMemoResult (copy), FFlagVoiceChatVolumePerUserMuteVolumeSyncModule (upval), UseBindingResult2 (copy)
 		UseRefResult1.current = false
 		
-		if UseMemoResult1 and p1.userId and UseRefResult and EntryPoint then
+		if UseMemoResult1 and p1.userId and UseRefResult and EntryPoint1 then
 			local Current = UseRefResult.current
 			UseRefResult.current = nil
 			
 			if Current then
 				UseMemoResult1:trackPerUserVoiceVolumeChanged({
-					entryPoint = EntryPoint,
+					entryPoint = EntryPoint1,
 					targetUserId = p1.userId,
 					oldVolume = Current.oldVolume,
 					newVolume = UseResult(),
@@ -139,19 +150,15 @@ return function(p1)
 		end
 		if not FFlagVoiceChatVolumePerUserMuteVolumeSyncModule then
 			UseBindingResult2(UseResult())
-			
-			return
 		end
 	end, {
-		UseResult, UseMemoResult1, p1.userId, EntryPoint, UseRefResult, UseMemoResult
+		UseResult, UseMemoResult1, p1.userId, EntryPoint1, UseRefResult, UseMemoResult
 	}) else ReactModule.useCallback(function()
 		-- upvalues: UseRefResult1 (copy), FFlagVoiceChatVolumePerUserMuteVolumeSyncModule (upval), UseBindingResult2 (copy), UseResult (copy)
 		UseRefResult1.current = false
 		
 		if not FFlagVoiceChatVolumePerUserMuteVolumeSyncModule then
 			UseBindingResult2(UseResult())
-			
-			return
 		end
 	end, { UseResult })
 	local UseResult4 = ReactModule.useCallback(function()
@@ -186,8 +193,6 @@ return function(p1)
 			
 			if Frame == nil then
 				Callback(0)
-				
-				return
 			else
 				Callback(Frame.AbsoluteSize.Y)
 				UseRefResult.current = Frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
@@ -256,7 +261,7 @@ return function(p1)
 						step = 0.1,
 						key = if FFlagVoiceChatVolumePerUserDisableInteractionWhenMutedModule then if UseSignalStateResult1 then "disabled" else "enabled" else nil,
 						value = UseBindingResult,
-						range = NumberRange.new(VOICEVOLUME.MIN, VOICEVOLUME.MAX),
+						range = NumberRange.new(VoiceVolume.MIN, VoiceVolume.MAX),
 						knobVisibility = FoundationModule.Enums.Visibility.Always,
 						isDisabled = UseSignalStateResult1,
 						onValueChanged = UseResult1,

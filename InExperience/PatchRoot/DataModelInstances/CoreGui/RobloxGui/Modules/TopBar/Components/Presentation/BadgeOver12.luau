@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
 local AppFonts = require(CorePackages.Workspace.Packages.Style).AppFonts
@@ -30,25 +33,29 @@ return function()
 		end
 	end, { Text })))
 	
-	return if UseSignalStateResult == nil then nil else ReactModule.createElement("TextLabel", {
-		TextSize = 12,
-		BackgroundTransparency = 0,
-		LineHeight = 1.25,
-		ZIndex = 2,
-		AnchorPoint = Vector2.new(0.5, 0),
-		Position = _UDim2,
-		Text = UseSignalStateResult or "12+",
-		Font = AppFonts.default:getBold(),
-		TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
-		BackgroundColor3 = UseStyleResult.Theme.BackgroundUIContrast.Color,
-		AutomaticSize = Enum.AutomaticSize.XY
-	}, {
-		Padding = ReactModule.createElement("UIPadding", {
-			PaddingTop = UDim.new(0, 2),
-			PaddingBottom = UDim.new(0, 2),
-			PaddingLeft = UDim.new(0, 6),
-			PaddingRight = UDim.new(0, 6)
-		}),
-		Shape = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 8) })
-	})
+	if UseSignalStateResult == nil then
+		return nil
+	else
+		return ReactModule.createElement("TextLabel", {
+			TextSize = 12,
+			BackgroundTransparency = 0,
+			LineHeight = 1.25,
+			ZIndex = 2,
+			AnchorPoint = Vector2.new(0.5, 0),
+			Position = _UDim2,
+			Text = UseSignalStateResult or "12+",
+			Font = AppFonts.default:getBold(),
+			TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
+			BackgroundColor3 = UseStyleResult.Theme.BackgroundUIContrast.Color,
+			AutomaticSize = Enum.AutomaticSize.XY
+		}, {
+			Padding = ReactModule.createElement("UIPadding", {
+				PaddingTop = UDim.new(0, 2),
+				PaddingBottom = UDim.new(0, 2),
+				PaddingLeft = UDim.new(0, 6),
+				PaddingRight = UDim.new(0, 6)
+			}),
+			Shape = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 8) })
+		})
+	end
 end

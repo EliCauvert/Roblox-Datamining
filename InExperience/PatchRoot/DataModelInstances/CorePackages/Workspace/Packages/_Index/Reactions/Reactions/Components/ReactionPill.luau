@@ -1,4 +1,7 @@
-﻿local TweenService = game:GetService("TweenService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local TweenService = game:GetService("TweenService")
 local Reactions = script:FindFirstAncestor("Reactions")
 local Parent = Reactions.Parent
 local FoundationModule = require(Parent.Foundation)
@@ -19,18 +22,18 @@ local function easeOut(Alpha)
 	return TweenService:GetValue(Alpha, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 end
 
-local function getPopScale(p1: number): number
+local function getPopScale(A: number): number
 	-- upvalues: easeOut (copy)
-	return if p1 < 0.6 then math.lerp(0.88, 1.08, easeOut(p1 / 0.6)) else math.lerp(1.08, 1, easeOut((p1 - 0.6) / 0.4))
+	return if A < 0.6 then math.lerp(0.88, 1.08, easeOut(A / 0.6)) else math.lerp(1.08, 1, easeOut((A - 0.6) / 0.4))
 end
 
-local function _(p1: number): number
+local function getPopOpacity(A: number): number --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: easeOut (copy)
-	return if p1 < 0.6 then math.lerp(0.55, 1, easeOut(p1 / 0.6)) else 1
+	return if A < 0.6 then math.lerp(0.55, 1, easeOut(A / 0.6)) else 1
 end
 
 local function CountText(p1)
-	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), Text (copy), getPopScale (copy), easeOut (copy)
+	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), Text (copy), getPopScale (copy), easeOut (copy), getPopOpacity (copy)
 	local Default = UseTokensFunction().Color.Content.Default
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if p1.isAnimated then 0 else 1)
 	ReactModule.useLayoutEffect(function()
@@ -45,11 +48,11 @@ local function CountText(p1)
 		LayoutOrder = 2,
 		Text = p1.text,
 		scale = if p1.isAnimated then UseAnimatedBindingResult:map(getPopScale) else nil,
-		textStyle = if p1.isAnimated then UseAnimatedBindingResult:map(function(p2: number)
-			-- upvalues: Default (copy), easeOut (upval)
+		textStyle = if p1.isAnimated then UseAnimatedBindingResult:map(function(A: number)
+			-- upvalues: Default (copy), easeOut (upval), getPopOpacity (upval)
 			return {
 				Color3 = Default.Color3,
-				Transparency = 1 - (1 - (Default.Transparency or 0)) * (if p2 < 0.6 then math.lerp(0.55, 1, easeOut(p2 / 0.6)) else 1)
+				Transparency = 1 - (1 - (Default.Transparency or 0)) * getPopOpacity(A)
 			}
 		end) else nil,
 		testId = p1.testId
@@ -65,8 +68,8 @@ local function PoppingCount(p1)
 		-- upvalues: UseRefResult (copy), p1 (copy), UseStateResult2 (copy)
 		if UseRefResult.current ~= p1.count then
 			UseRefResult.current = p1.count
-			UseStateResult2(function(p2: number): number
-				return p2 + 1
+			UseStateResult2(function(A: number): number
+				return A + 1
 			end)
 		end
 	end, { p1.count })

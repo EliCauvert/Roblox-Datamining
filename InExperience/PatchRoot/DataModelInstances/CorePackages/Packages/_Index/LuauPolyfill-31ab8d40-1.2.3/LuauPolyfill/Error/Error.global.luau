@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.Parent.Parent.ES7Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local _ = require(script.Parent.Parent.Parent.ES7Types)
 local Module = {}
 Module.__index = Module
 
@@ -7,20 +10,17 @@ function Module.__tostring(p1)
 	return getmetatable(Module).__tostring(p1)
 end
 
-local function _(p1)
+local function __createError(p1) --[[ Line: 35 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: Module (copy)
-	local self = setmetatable({ name = "Error", message = p1 or "" }, Module)
-	Module.__captureStackTrace(self, 4)
+	local Meta = setmetatable({ name = "Error", message = p1 or "" }, Module)
+	Module.__captureStackTrace(Meta, 4)
 	
-	return self
+	return Meta
 end
 
 function Module.new(p1)
-	-- upvalues: Module (copy)
-	local self = setmetatable({ name = "Error", message = p1 or "" }, Module)
-	Module.__captureStackTrace(self, 4)
-	
-	return self
+	-- upvalues: Module (copy), __createError (copy)
+	return __createError(p1)
 end
 
 function Module.captureStackTrace(p1, p2)
@@ -37,7 +37,7 @@ function Module:__captureStackTrace(p1, p2)
 		
 		if FoundAt ~= nil then
 			local _
-			_, v7 = string.find(Traceback, "\n", FoundAt + 1)
+			_, v6 = string.find(Traceback, "\n", FoundAt + 1)
 		end
 		if v1 ~= nil then
 			Traceback = string.sub(Traceback, v1 + 1)
@@ -56,13 +56,16 @@ end
 
 return (setmetatable(Module, {
 	__call = function(_, ...)
-		-- upvalues: Module (copy)
-		local self = setmetatable({ name = "Error", message = (...) or "" }, Module)
-		Module.__captureStackTrace(self, 4)
-		
-		return self
+		-- upvalues: Module (copy), __createError (copy)
+		return __createError((...))
 	end,
 	__tostring = function(p1): string
-		return if p1.name == nil then tostring("Error") elseif p1.message and p1.message ~= "" then string.format("%s: %s", tostring(p1.name), (tostring(p1.message))) else tostring(p1.name)
+		if p1.name == nil then
+			return (tostring("Error"))
+		elseif p1.message and p1.message ~= "" then
+			return string.format("%s: %s", tostring(p1.name), (tostring(p1.message)))
+		else
+			return (tostring(p1.name))
+		end
 	end
 }))

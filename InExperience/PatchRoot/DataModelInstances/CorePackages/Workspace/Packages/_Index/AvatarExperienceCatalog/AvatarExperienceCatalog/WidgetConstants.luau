@@ -1,6 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
+local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
-local WidgetConstantsModule = {
+local FFlagAXTallTilesForAdvancedBodiesWidget = AvatarExperienceFlagsModule.FFlagAXTallTilesForAdvancedBodiesWidget
+local Module = {
 	Templates = {
 		ItemGroup = "ItemGroup",
 		Carousel = "Carousel",
@@ -21,7 +26,7 @@ local WidgetConstantsModule = {
 		OrganicContent = "OrganicContent",
 		MakeupLooksWidget = "MakeupTabWidget",
 		SearchLandingPageRecentlyViewedWidget = "SearchLandingPageRecentlyViewedWidget",
-		AdvancedBodiesWidget = if require(Parent.AvatarExperienceFlags).FFlagAXTallTilesForAdvancedBodiesWidget then "AdvancedBodiesWidget" else nil
+		AdvancedBodiesWidget = if FFlagAXTallTilesForAdvancedBodiesWidget then "AdvancedBodiesWidget" else nil
 	},
 	ActionType = {
 		IMPRESSION = 0,
@@ -38,8 +43,8 @@ local WidgetConstantsModule = {
 		Look = "Look"
 	}
 }
-WidgetConstantsModule.TypeToImageInfo = {
-	[WidgetConstantsModule.Types.ProfilePictureEditorWidget] = {
+Module.TypeToImageInfo = {
+	[Module.Types.ProfilePictureEditorWidget] = {
 		backgroundImageDark = "rbxasset://textures/AvatarEditorImages/AvatarEditor.png",
 		backgroundImageLight = "rbxasset://textures/AvatarEditorImages/AvatarEditor_LightTheme.png",
 		contentImageDark = "rbxasset://textures/ui/AvatarExperience/Profile_Picture_Group.png",
@@ -48,7 +53,7 @@ WidgetConstantsModule.TypeToImageInfo = {
 		widthHeightRatio = 1.91
 	}
 }
-WidgetConstantsModule.ContextWidgets = {
+Module.ContextWidgets = {
 	MySharedAvatars = {
 		Title = "Feature.Avatar.Heading.MySharedAvatarsTitle",
 		RequestId = "4e42a6c6-84d9-4a0c-863d-8c1c12158645",
@@ -62,6 +67,6 @@ WidgetConstantsModule.ContextWidgets = {
 		Context = "SearchLandingPageRecentlyViewedWidget"
 	}
 }
-WidgetConstantsModule.WidgetExposureMetadata = AvatarExperienceCommonModule.Constants.IXP_WIDGET_LAYER_EXPOSURE
+Module.WidgetExposureMetadata = AvatarExperienceCommonModule.Constants.IXP_WIDGET_LAYER_EXPOSURE
 
-return WidgetConstantsModule
+return Module

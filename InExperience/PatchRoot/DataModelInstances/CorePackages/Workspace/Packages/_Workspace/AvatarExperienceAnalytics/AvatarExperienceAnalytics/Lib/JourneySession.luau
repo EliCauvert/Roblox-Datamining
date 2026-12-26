@@ -1,6 +1,9 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
-local config = {
+local Data = {
 	now = os.time,
 	getUserId = function()
 		-- upvalues: Players (copy)
@@ -11,27 +14,27 @@ local config = {
 	timeoutSeconds = game:DefineFastInt("AXJourneySessionTimeoutMinutes", 30) * 60
 }
 local Guid = ""
-local v1 = 0
-local v2 = 0
+local A = 0
+local B = 0
 
 return {
 	createJourneySession = function(p1)
 		-- upvalues: HttpService (copy)
 		local Guid = ""
 		local UserId = 0
-		local v3 = 0
+		local v1 = 0
 		
 		return {
 			get = function()
-				-- upvalues: p1 (copy), Guid (ref), UserId (ref), v3 (ref), HttpService (upval)
+				-- upvalues: p1 (copy), Guid (ref), UserId (ref), v1 (ref), HttpService (upval)
 				local NowResult = p1.now()
 				local UserId1 = p1.getUserId()
 				
-				if Guid == "" or UserId1 ~= UserId or p1.timeoutSeconds < NowResult - v3 then
+				if Guid == "" or UserId1 ~= UserId or p1.timeoutSeconds < NowResult - v1 then
 					Guid = HttpService:GenerateGUID(false)
 					UserId = UserId1
 				end
-				v3 = NowResult
+				v1 = NowResult
 				
 				return Guid
 			end
@@ -39,15 +42,15 @@ return {
 	end,
 	get = ({
 		get = function()
-			-- upvalues: config (copy), Guid (ref), v1 (ref), v2 (ref), HttpService (copy)
-			local NowResult = config.now()
-			local UserId1 = config.getUserId()
+			-- upvalues: Data (copy), Guid (ref), A (ref), B (ref), HttpService (copy)
+			local NowResult = Data.now()
+			local UserId1 = Data.getUserId()
 			
-			if Guid == "" or UserId1 ~= v1 or config.timeoutSeconds < NowResult - v2 then
+			if Guid == "" or UserId1 ~= A or Data.timeoutSeconds < NowResult - B then
 				Guid = HttpService:GenerateGUID(false)
-				v1 = UserId1
+				A = UserId1
 			end
-			v2 = NowResult
+			B = NowResult
 			
 			return Guid
 		end

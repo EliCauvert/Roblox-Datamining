@@ -1,4 +1,7 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
@@ -24,8 +27,6 @@ return RoactNavigationModule.withNavigationFocus(function(p1)
 			-- upvalues: FFlagNavigationCallbackParam (upval), LeaveEditProfileImageModule (upval), p1 (copy), CloseProfilePictureEditorModule (upval)
 			if FFlagNavigationCallbackParam then
 				LeaveEditProfileImageModule(p1.navigation, p1.onReturn)
-				
-				return
 			else
 				CloseProfilePictureEditorModule(p1.navigation)
 			end
@@ -36,8 +37,6 @@ return RoactNavigationModule.withNavigationFocus(function(p1)
 			
 			if FFlagNavigationCallbackParam then
 				LeaveEditProfileImageModule(p1.navigation, p1.onReturn)
-				
-				return
 			else
 				CloseProfilePictureEditorModule(p1.navigation)
 			end

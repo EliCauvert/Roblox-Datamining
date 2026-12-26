@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+return {
 	TAG_NAME = "AX_UNIFIED_EVENT_TARGET",
 	HAS_DEFERRED_ACTION = "AX_UNIFIED_EVENT_HAS_DEFERRED_ACTION",
 	IS_SELECTED = "AX_UNIFIED_EVENT_IS_SELECTED",

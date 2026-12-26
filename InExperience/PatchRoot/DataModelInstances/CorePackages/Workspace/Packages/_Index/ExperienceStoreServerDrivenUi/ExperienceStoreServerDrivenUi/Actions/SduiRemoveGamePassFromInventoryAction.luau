@@ -1,4 +1,7 @@
-﻿local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
 local Parent = ExperienceStoreServerDrivenUi.Parent
 local CentralOverlayModule = require(Parent.CentralOverlay)
 local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
@@ -18,14 +21,14 @@ local Effects = {}
 local function showSnackbarIfRevokeFails(p1, p2)
 	-- upvalues: DataHydrationModule (copy), Effects (copy), SignalsModule (copy), GetSduiPageEntrySnackbarStoreFunction (copy), FFlagGameItemDetailsHideErrorSnackbarIconModule (copy), FoundationModule (copy), SduiErrorType (copy), SduiActionType (copy)
 	local RevokeOwnershipResult = DataHydrationModule.Game.getGamePassStore(false).revokeOwnership(p1)
-	local t = {}
+	local T = {}
 	local Flag = false
 	
-	local function _()
-		-- upvalues: Flag (ref), Effects (upval), t (copy)
+	local function stopWatching() --[[ Line: 35 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: Flag (ref), Effects (upval), T (copy)
 		Flag = true
-		local Effect: () -> () = Effects[t]
-		Effects[t] = nil
+		local Effect: () -> () = Effects[T]
+		Effects[T] = nil
 		
 		if Effect then
 			Effect()
@@ -33,17 +36,11 @@ local function showSnackbarIfRevokeFails(p1, p2)
 	end
 	
 	local Effect: () -> () = SignalsModule.createEffect(function(p3)
-		-- upvalues: RevokeOwnershipResult (copy), Flag (ref), Effects (upval), t (copy), p2 (copy), GetSduiPageEntrySnackbarStoreFunction (upval), FFlagGameItemDetailsHideErrorSnackbarIconModule (upval), FoundationModule (upval), SduiErrorType (upval), SduiActionType (upval)
+		-- upvalues: RevokeOwnershipResult (copy), Flag (ref), Effects (upval), T (copy), p2 (copy), GetSduiPageEntrySnackbarStoreFunction (upval), FFlagGameItemDetailsHideErrorSnackbarIconModule (upval), FoundationModule (upval), SduiErrorType (upval), SduiActionType (upval), stopWatching (copy)
 		local RevokeOwnershipResultResult = RevokeOwnershipResult(p3)
 		
 		if RevokeOwnershipResultResult == nil then return end
-		Flag = true
-		local Effect: () -> () = Effects[t]
-		Effects[t] = nil
-		
-		if Effect then
-			Effect()
-		end
+		stopWatching()
 		local ConfigKey = p2.configKey
 		
 		if RevokeOwnershipResultResult.type == "error" and ConfigKey then
@@ -67,7 +64,7 @@ local function showSnackbarIfRevokeFails(p1, p2)
 	if Flag then
 		Effect()
 	else
-		Effects[t] = Effect
+		Effects[T] = Effect
 	end
 end
 
@@ -90,8 +87,6 @@ return function(p1, _, p2)
 			message = "Missing gamePassId",
 			name = SduiActionType.RemoveGamePassFromInventory
 		}, p2.appPage)
-		
-		return
 	else
 		local LocalizeStringsResult = LocalizeStringsFunction(p2.dependencies.localization, {
 			title = "Feature.Item.Label.DeleteThisItem",

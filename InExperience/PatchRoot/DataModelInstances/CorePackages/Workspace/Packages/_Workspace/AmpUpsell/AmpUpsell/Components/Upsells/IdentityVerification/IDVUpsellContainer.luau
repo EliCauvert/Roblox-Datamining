@@ -1,4 +1,7 @@
-﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.9ms ]]
+
+local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local ReactModule = require(Parent.React)
 local PromiseModule = require(Parent.Promise)
@@ -40,18 +43,18 @@ local AuthFormInteractionFunction = AuthAnalyticsModule.Events.authFormInteracti
 local FIntIDVPollDelay = GetFIntIDVPollDelayFunction()
 local FIntIDVMaxRetries = GetFIntIDVMaxRetriesFunction()
 
-local function _(Expired): boolean
+local function isFailure(SessionStatus): boolean --[[ Line: 65 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: IDVSessionStatusEnum (copy)
-	return Expired == IDVSessionStatusEnum.Failure or (Expired == IDVSessionStatusEnum.RequiresManualReview or (Expired == IDVSessionStatusEnum.RequiresRetry or Expired == IDVSessionStatusEnum.Expired))
+	return SessionStatus == IDVSessionStatusEnum.Failure or (SessionStatus == IDVSessionStatusEnum.RequiresManualReview or (SessionStatus == IDVSessionStatusEnum.RequiresRetry or SessionStatus == IDVSessionStatusEnum.Expired))
 end
 
-local _ = function(Expired, p1)
+local function getErrorDescription(SessionStatus, p1) --[[ Line: 72 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: IDVSessionStatusEnum (copy)
-	return if Expired == IDVSessionStatusEnum.Failure or Expired == IDVSessionStatusEnum.RequiresManualReview then p1.declined elseif Expired == IDVSessionStatusEnum.RequiresRetry then p1.retry elseif Expired == IDVSessionStatusEnum.Expired then p1.timeout else p1.retry
+	return if SessionStatus == IDVSessionStatusEnum.Failure or SessionStatus == IDVSessionStatusEnum.RequiresManualReview then p1.declined elseif SessionStatus == IDVSessionStatusEnum.RequiresRetry then p1.retry elseif SessionStatus == IDVSessionStatusEnum.Expired then p1.timeout else p1.retry
 end
 
 return function(p1)
-	-- upvalues: IDVApiProvider (copy), UseDeviceTypeFunction (copy), UseNavigationFunction (copy), UseLocalizationFunction (copy), IdvErrorScreenStrings (copy), IdvWithQRCodeUpsellStrings (copy), ReactModule (copy), ActionStatusEnum (copy), GetFFlagEnableNativePersonaInquiryForAmpIDVUpsellModule (copy), FacialAgeEstimationServiceWrapperModule (copy), GetFFlagEnableDirectLinkForTabletsModule (copy), DeviceType (copy), UseRoactServiceFunction (copy), AppLinking (copy), RoactNetworking (copy), AppScreensModule (copy), GetFStringBiometricPrivacyPolicyLinkModule (copy), IDVSessionStatusEnum (copy), IDVStep (copy), GetFFlagEnableAmpIDVUpsellAnalyticsModule (copy), AuthModalShownFunction (copy), AuthMsgShownFunction (copy), FIntIDVPollDelay (copy), FIntIDVMaxRetries (copy), PromiseModule (copy), GetFFlagEnableRoactNetworkingForChallengeInteceptionModule (copy), AuthFormInteractionFunction (copy), IDVErrorScreenModule (copy), Loading (copy), IconSize (copy), IDVDirectLinkUpsellModule (copy), IDVWithQRCodeUpsellModule (copy)
+	-- upvalues: IDVApiProvider (copy), UseDeviceTypeFunction (copy), UseNavigationFunction (copy), UseLocalizationFunction (copy), IdvErrorScreenStrings (copy), IdvWithQRCodeUpsellStrings (copy), ReactModule (copy), ActionStatusEnum (copy), GetFFlagEnableNativePersonaInquiryForAmpIDVUpsellModule (copy), FacialAgeEstimationServiceWrapperModule (copy), GetFFlagEnableDirectLinkForTabletsModule (copy), DeviceType (copy), UseRoactServiceFunction (copy), AppLinking (copy), RoactNetworking (copy), AppScreensModule (copy), GetFStringBiometricPrivacyPolicyLinkModule (copy), IDVSessionStatusEnum (copy), IDVStep (copy), GetFFlagEnableAmpIDVUpsellAnalyticsModule (copy), AuthModalShownFunction (copy), AuthMsgShownFunction (copy), FIntIDVPollDelay (copy), FIntIDVMaxRetries (copy), PromiseModule (copy), GetFFlagEnableRoactNetworkingForChallengeInteceptionModule (copy), AuthFormInteractionFunction (copy), IDVErrorScreenModule (copy), Loading (copy), IconSize (copy), IDVDirectLinkUpsellModule (copy), IDVWithQRCodeUpsellModule (copy), isFailure (copy), getErrorDescription (copy)
 	local FeatureName = p1.featureName
 	local OnSuccessFunction = p1.onSuccess
 	local OnFailureFunction = p1.onFailure
@@ -118,7 +121,7 @@ return function(p1)
 		end
 	end
 	
-	local function _(p2)
+	local function reportErrorShown(p2) --[[ Line: 146 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: GetFFlagEnableAmpIDVUpsellAnalyticsModule (upval), AuthModalShownFunction (upval), EntryPointEventCtx (copy)
 		if GetFFlagEnableAmpIDVUpsellAnalyticsModule() then
 			AuthModalShownFunction(EntryPointEventCtx, p2, "idvFailed")
@@ -126,19 +129,17 @@ return function(p1)
 	end
 	
 	local function pollIDVStatus(SessionIdentifier, p2, SessionId)
-		-- upvalues: UseStateResult2_2 (copy), UseStateResult2_3 (copy), UseLocalizationResult (copy), GetFFlagEnableAmpIDVUpsellAnalyticsModule (upval), AuthModalShownFunction (upval), EntryPointEventCtx (copy), IdvApiProvider (copy), updateChecklist (copy), IDVSessionStatusEnum (upval), AuthMsgShownFunction (upval), UseStateResult2_1 (copy), ActionStatusEnum (upval), SchedulePoll (copy), UseRefResult (copy), pollIDVStatus (copy), FIntIDVPollDelay (upval)
+		-- upvalues: UseStateResult2_2 (copy), UseStateResult2_3 (copy), UseLocalizationResult (copy), GetFFlagEnableAmpIDVUpsellAnalyticsModule (upval), AuthModalShownFunction (upval), EntryPointEventCtx (copy), IdvApiProvider (copy), updateChecklist (copy), IDVSessionStatusEnum (upval), AuthMsgShownFunction (upval), UseStateResult2_1 (copy), ActionStatusEnum (upval), SchedulePoll (copy), UseRefResult (copy), pollIDVStatus (copy), FIntIDVPollDelay (upval), reportErrorShown (copy), isFailure (upval), getErrorDescription (upval)
 		if p2 == 0 then
 			UseStateResult2_2(true)
 			UseStateResult2_3(UseLocalizationResult.timeout)
 			
 			if GetFFlagEnableAmpIDVUpsellAnalyticsModule() then
 				AuthModalShownFunction(EntryPointEventCtx, SessionId, "idvFailed")
-				
-				return
 			end
 		else
 			IdvApiProvider.getVerifiedStatus(SessionIdentifier):andThen(function(Result)
-				-- upvalues: updateChecklist (upval), IDVSessionStatusEnum (upval), GetFFlagEnableAmpIDVUpsellAnalyticsModule (upval), AuthMsgShownFunction (upval), EntryPointEventCtx (upval), SessionId (copy), UseStateResult2_1 (upval), ActionStatusEnum (upval), UseStateResult2_2 (upval), UseStateResult2_3 (upval), UseLocalizationResult (upval), AuthModalShownFunction (upval), SchedulePoll (upval), UseRefResult (upval), pollIDVStatus (upval), SessionIdentifier (copy), p2 (copy), FIntIDVPollDelay (upval)
+				-- upvalues: updateChecklist (upval), IDVSessionStatusEnum (upval), GetFFlagEnableAmpIDVUpsellAnalyticsModule (upval), AuthMsgShownFunction (upval), EntryPointEventCtx (upval), SessionId (copy), UseStateResult2_1 (upval), ActionStatusEnum (upval), UseStateResult2_2 (upval), UseStateResult2_3 (upval), UseLocalizationResult (upval), AuthModalShownFunction (upval), SchedulePoll (upval), UseRefResult (upval), pollIDVStatus (upval), SessionIdentifier (copy), p2 (copy), FIntIDVPollDelay (upval), isFailure (upval), getErrorDescription (upval)
 				local IsVerified = Result.isVerified
 				local SessionStatus = Result.sessionStatus
 				updateChecklist(SessionStatus)
@@ -148,17 +149,13 @@ return function(p1)
 						AuthMsgShownFunction(EntryPointEventCtx, SessionId, "idvSuccess")
 					end
 					UseStateResult2_1(ActionStatusEnum.Success)
-					
-					return
-				elseif SessionStatus == IDVSessionStatusEnum.Failure or (SessionStatus == IDVSessionStatusEnum.RequiresManualReview or (SessionStatus == IDVSessionStatusEnum.RequiresRetry or SessionStatus == IDVSessionStatusEnum.Expired)) then
+				elseif isFailure(SessionStatus) then
 					UseStateResult2_2(true)
 					UseStateResult2_1(ActionStatusEnum.Failure)
-					UseStateResult2_3(if SessionStatus == IDVSessionStatusEnum.Failure or SessionStatus == IDVSessionStatusEnum.RequiresManualReview then UseLocalizationResult.declined elseif SessionStatus == IDVSessionStatusEnum.RequiresRetry then UseLocalizationResult.retry elseif SessionStatus == IDVSessionStatusEnum.Expired then UseLocalizationResult.timeout else UseLocalizationResult.retry)
+					UseStateResult2_3(getErrorDescription(SessionStatus, UseLocalizationResult))
 					
 					if GetFFlagEnableAmpIDVUpsellAnalyticsModule() then
 						AuthModalShownFunction(EntryPointEventCtx, SessionId, "idvFailed")
-						
-						return
 					end
 				else
 					SchedulePoll(function()
@@ -169,13 +166,10 @@ return function(p1)
 					end, FIntIDVPollDelay)
 				end
 			end):catch(function(_)
-				-- upvalues: UseStateResult2_2 (upval), UseStateResult2_3 (upval), UseLocalizationResult (upval), SessionId (copy), GetFFlagEnableAmpIDVUpsellAnalyticsModule (upval), AuthModalShownFunction (upval), EntryPointEventCtx (upval)
+				-- upvalues: UseStateResult2_2 (upval), UseStateResult2_3 (upval), UseLocalizationResult (upval), SessionId (copy), GetFFlagEnableAmpIDVUpsellAnalyticsModule (upval), AuthModalShownFunction (upval), EntryPointEventCtx (upval), reportErrorShown (upval)
 				UseStateResult2_2(true)
 				UseStateResult2_3(UseLocalizationResult.retry)
-				
-				if GetFFlagEnableAmpIDVUpsellAnalyticsModule() then
-					AuthModalShownFunction(EntryPointEventCtx, SessionId, "idvFailed")
-				end
+				reportErrorShown(SessionId)
 			end)
 		end
 	end
@@ -217,8 +211,6 @@ return function(p1)
 					AuthFormInteractionFunction(EntryPointEventCtx, Text, "idvCancelled")
 				end
 				UseStateResult2_1(ActionStatusEnum.Cancelled)
-				
-				return
 			else
 				UseStateResult2_2(true)
 				UseStateResult2_3(UseLocalizationResult.retry)
@@ -246,42 +238,52 @@ return function(p1)
 		end
 	end, { UseStateResult1 })
 	
-	return if UseStateResult3 then ReactModule.createElement(IDVErrorScreenModule, {
-		errorTitle = UseLocalizationResult.title,
-		errorDescription = UseStateResult4,
-		buttonText = UseLocalizationResult.close,
-		onClose = function()
-			-- upvalues: OnFailureFunction (copy)
-			OnFailureFunction()
-		end
-	}) elseif IsAvailable and UseStateResult1 == ActionStatusEnum.Cancelled then nil elseif IsAvailable and not UseStateResult3 and (UseStateResult1 == ActionStatusEnum.Unknown or UseStateResult1 == ActionStatusEnum.Success) then ReactModule.createElement(Loading, {
-		size = IconSize.Large,
-		Position = UDim2.fromScale(0.5, 0.5),
-		AnchorPoint = Vector2.new(0.5, 0.5)
-	}) elseif IsDeviceTypeMatch then ReactModule.createElement(IDVDirectLinkUpsellModule, {
-		featureName = FeatureName,
-		idvLink = UseStateResult,
-		openIdvLink = OpenIdvLink,
-		onClose = function()
-			-- upvalues: GetFFlagEnableAmpIDVUpsellAnalyticsModule (upval), AuthFormInteractionFunction (upval), EntryPointEventCtx (copy), SessionId (copy), UseStateResult2_1 (copy), ActionStatusEnum (upval)
-			if GetFFlagEnableAmpIDVUpsellAnalyticsModule() then
-				AuthFormInteractionFunction(EntryPointEventCtx, SessionId, "idvCancelled")
+	if UseStateResult3 then
+		return ReactModule.createElement(IDVErrorScreenModule, {
+			errorTitle = UseLocalizationResult.title,
+			errorDescription = UseStateResult4,
+			buttonText = UseLocalizationResult.close,
+			onClose = function()
+				-- upvalues: OnFailureFunction (copy)
+				OnFailureFunction()
 			end
-			UseStateResult2_1(ActionStatusEnum.Cancelled)
-		end,
-		openPrivacyPolicyLink = OpenPrivacyPolicyLink,
-		latestStepCompleted = UseStateResult5
-	}) else ReactModule.createElement(IDVWithQRCodeUpsellModule, {
-		qrCodeLink = UseStateResult,
-		featureName = FeatureName,
-		openPrivacyPolicyLink = OpenPrivacyPolicyLink,
-		latestStepCompleted = UseStateResult5,
-		onClose = function()
-			-- upvalues: GetFFlagEnableAmpIDVUpsellAnalyticsModule (upval), AuthFormInteractionFunction (upval), EntryPointEventCtx (copy), SessionId (copy), UseStateResult2_1 (copy), ActionStatusEnum (upval)
-			if GetFFlagEnableAmpIDVUpsellAnalyticsModule() then
-				AuthFormInteractionFunction(EntryPointEventCtx, SessionId, "idvCancelled")
+		})
+	elseif IsAvailable and UseStateResult1 == ActionStatusEnum.Cancelled then
+		return nil
+	elseif IsAvailable and not UseStateResult3 and (UseStateResult1 == ActionStatusEnum.Unknown or UseStateResult1 == ActionStatusEnum.Success) then
+		return ReactModule.createElement(Loading, {
+			size = IconSize.Large,
+			Position = UDim2.fromScale(0.5, 0.5),
+			AnchorPoint = Vector2.new(0.5, 0.5)
+		})
+	elseif IsDeviceTypeMatch then
+		return ReactModule.createElement(IDVDirectLinkUpsellModule, {
+			featureName = FeatureName,
+			idvLink = UseStateResult,
+			openIdvLink = OpenIdvLink,
+			onClose = function()
+				-- upvalues: GetFFlagEnableAmpIDVUpsellAnalyticsModule (upval), AuthFormInteractionFunction (upval), EntryPointEventCtx (copy), SessionId (copy), UseStateResult2_1 (copy), ActionStatusEnum (upval)
+				if GetFFlagEnableAmpIDVUpsellAnalyticsModule() then
+					AuthFormInteractionFunction(EntryPointEventCtx, SessionId, "idvCancelled")
+				end
+				UseStateResult2_1(ActionStatusEnum.Cancelled)
+			end,
+			openPrivacyPolicyLink = OpenPrivacyPolicyLink,
+			latestStepCompleted = UseStateResult5
+		})
+	else
+		return ReactModule.createElement(IDVWithQRCodeUpsellModule, {
+			qrCodeLink = UseStateResult,
+			featureName = FeatureName,
+			openPrivacyPolicyLink = OpenPrivacyPolicyLink,
+			latestStepCompleted = UseStateResult5,
+			onClose = function()
+				-- upvalues: GetFFlagEnableAmpIDVUpsellAnalyticsModule (upval), AuthFormInteractionFunction (upval), EntryPointEventCtx (copy), SessionId (copy), UseStateResult2_1 (copy), ActionStatusEnum (upval)
+				if GetFFlagEnableAmpIDVUpsellAnalyticsModule() then
+					AuthFormInteractionFunction(EntryPointEventCtx, SessionId, "idvCancelled")
+				end
+				UseStateResult2_1(ActionStatusEnum.Cancelled)
 			end
-			UseStateResult2_1(ActionStatusEnum.Cancelled)
-		end
-	})
+		})
+	end
 end

@@ -1,20 +1,24 @@
-﻿local LocalizationService = game:GetService("LocalizationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local LocalizationService = game:GetService("LocalizationService")
 local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local ReactModule = require(Parent.React)
 local OtterModule = require(Parent.Otter)
 local FoundationModule = require(Parent.Foundation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local AuthSignupModule = require(Parent.AuthSignup)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local UseRequireManualSelectionModule = require(AccountUpgrade.Hooks.useRequireManualSelection)
 local _ = require(script.Parent.BirthdaySheetView)
 local DateHelper = require(Parent.Time).DateHelper
-local UseValidatedBirthdayFunction = require(Parent.AuthSignup).Hooks.useValidatedBirthday
+local UseValidatedBirthdayFunction = AuthSignupModule.Hooks.useValidatedBirthday
 local FIntSinglePageSignupMinimumAge = SharedFlagsModule.FIntSinglePageSignupMinimumAge
-local config = { frequency = 3 }
+local Config = { frequency = 3 }
 
 local function useSlide(Current)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), OtterModule (copy), config (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), OtterModule (copy), Config (copy)
 	local ReducedMotion = FoundationModule.Hooks.usePreferences().reducedMotion
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(if ReducedMotion then 1 else 0)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -25,12 +29,12 @@ local function useSlide(Current)
 	local UseRefResult1 = ReactModule.useRef(Current)
 	UseRefResult1.current = Current
 	ReactModule.useEffect(function()
-		-- upvalues: UseMemoResult (copy), UseBindingResult2 (copy), UseRefResult (copy), UseRefResult1 (copy), ReducedMotion (copy), OtterModule (upval), config (upval)
-		local OnStepResult = UseMemoResult:onStep(function(p1: number)
+		-- upvalues: UseMemoResult (copy), UseBindingResult2 (copy), UseRefResult (copy), UseRefResult1 (copy), ReducedMotion (copy), OtterModule (upval), Config (upval)
+		local OnStepResult = UseMemoResult:onStep(function(A: number)
 			-- upvalues: UseBindingResult2 (upval), UseRefResult (upval), UseMemoResult (upval), UseRefResult1 (upval)
-			UseBindingResult2(p1)
+			UseBindingResult2(A)
 			
-			if UseRefResult.current and p1 <= 0.1 then
+			if UseRefResult.current and A <= 0.1 then
 				UseRefResult.current = false
 				UseMemoResult:stop()
 				UseRefResult1.current()
@@ -38,7 +42,7 @@ local function useSlide(Current)
 		end)
 		
 		if not ReducedMotion then
-			UseMemoResult:setGoal(OtterModule.spring(1, config))
+			UseMemoResult:setGoal(OtterModule.spring(1, Config))
 		end
 		return function()
 			-- upvalues: OnStepResult (copy), UseMemoResult (upval)
@@ -48,7 +52,7 @@ local function useSlide(Current)
 	end, { UseMemoResult, ReducedMotion })
 	
 	return UseBindingResult, (ReactModule.useCallback(function()
-		-- upvalues: ReducedMotion (copy), UseRefResult1 (copy), UseRefResult (copy), UseMemoResult (copy), OtterModule (upval), config (upval)
+		-- upvalues: ReducedMotion (copy), UseRefResult1 (copy), UseRefResult (copy), UseMemoResult (copy), OtterModule (upval), Config (upval)
 		if ReducedMotion then
 			UseRefResult1.current()
 			
@@ -56,9 +60,7 @@ local function useSlide(Current)
 		end
 		if not UseRefResult.current then
 			UseRefResult.current = true
-			UseMemoResult:setGoal(OtterModule.spring(0, config))
-			
-			return
+			UseMemoResult:setGoal(OtterModule.spring(0, Config))
 		end
 	end, { UseMemoResult, ReducedMotion }))
 end
@@ -105,7 +107,7 @@ return function(p1)
 		yearAffix = DateHelper.YearAffixLocalizationKey
 	})
 	local Date = if UseValidatedBirthdayResult1 and UseLocalizationResult.monthText then DateHelper:GetFormattedFullString(UseLocalizationResult.monthText, UseValidatedBirthdayResult1.Day, UseLocalizationResult.dayAffix, UseValidatedBirthdayResult1.Year, UseLocalizationResult.yearAffix, " ", LocalizationService.RobloxLocaleId) else nil
-	local config = {
+	local Data = {
 		ageSummaryText = if Date then {
 			"Authentication.SignUp.Label.BirthdayPickerWithDateAndAge",
 			date = Date,
@@ -117,7 +119,7 @@ return function(p1)
 	return {
 		titleText = UseLocalizationResult.titleText,
 		confirmText = UseLocalizationResult.confirmText,
-		ageSummaryText = UseLocalizationFunction(config).ageSummaryText,
+		ageSummaryText = UseLocalizationFunction(Data).ageSummaryText,
 		isCentered = p1.isCentered == true,
 		slideProgress = UseSlideResult,
 		minAgeAllowed = FIntSinglePageSignupMinimumAge,

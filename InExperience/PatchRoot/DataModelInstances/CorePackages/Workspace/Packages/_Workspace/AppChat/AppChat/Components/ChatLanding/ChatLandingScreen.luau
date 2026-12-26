@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local EnumScreensModule = require(AppChat.EnumScreens)
 local TopBarProviderModule = require(AppChat.TopBarProvider)
@@ -34,7 +37,7 @@ function ChatLandingScreen.navigationOptions(p1)
 	local Navigation = p1.navigation
 	local NavigateToRootStackScreenProps = Navigation.getScreenProps("navigateToRootStack", nil)
 	local IsInExperienceScreenProps = Navigation.getScreenProps("isInExperience", false)
-	local v1: boolean = if NavigateToRootStackScreenProps then true else false
+	local Enabled: boolean = if NavigateToRootStackScreenProps then true else false
 	local IsInExperienceScreenProps1 = GetFFlagEnableAppChatInExperienceFunction() and IsInExperienceScreenProps
 	local AppChatInnerPaddingScreenProps = if Navigation.getScreenProps("wideMode", false) then Navigation.getScreenProps("appChatInnerPadding", 12) else Navigation.getScreenProps("appChatOuterPadding", 12)
 	
@@ -53,7 +56,7 @@ function ChatLandingScreen.navigationOptions(p1)
 			raw = "Feature.Squads.Label.Party",
 			shouldLocalize = true
 		},
-		closeButtonEnabled = IsInExperienceScreenProps1 and v1,
+		closeButtonEnabled = IsInExperienceScreenProps1 and Enabled,
 		tabBarVisible = not NavigateToRootStackScreenProps or nil,
 		leftPaddingOverride = Navigation.getScreenProps("appChatOuterPadding", 12),
 		rightPaddingOverride = AppChatInnerPaddingScreenProps
@@ -96,8 +99,6 @@ function ChatLandingScreen.init(p1)
 		if NavigateToLuaAppPagesScreenProp then
 			LoggerModule:info("Navigate To PrivacySettings from {screen}")
 			NavigateToLuaAppPagesScreenProp()
-			
-			return
 		else
 			LoggerModule:warning("PrivacySettings page was not set in navigateToLuaAppPages screenProps")
 		end
@@ -115,8 +116,6 @@ function ChatLandingScreen.init(p1)
 		end
 		if FFlagEnablePartyQuickStartButton then
 			ResetForSquadLobbyForCompactModeModule(p1.props.navigation, ConversationId)
-			
-			return
 		else
 			p1.props.navigation.reset({
 				RoactNavigationModule.Actions.navigate({ routeName = EnumScreensModule.ChatLanding }),
@@ -204,10 +203,14 @@ function ChatLandingScreen.render(p1)
 					})
 				end
 			end
-			return if GetFFlagEnablePushNotificationsUpsellModalChatFunction() and not FFlagChatPushUpsellPromptsEnabled then RoactModule.createFragment({
-				Element,
-				CheckAndOpenChatPushUpsell = RoactModule.createElement(CheckAndOpenChatPushUpsellModule)
-			}) else Element
+			if GetFFlagEnablePushNotificationsUpsellModalChatFunction() and not FFlagChatPushUpsellPromptsEnabled then
+				return RoactModule.createFragment({
+					Element,
+					CheckAndOpenChatPushUpsell = RoactModule.createElement(CheckAndOpenChatPushUpsellModule)
+				})
+			else
+				return Element
+			end
 		end
 	})
 end
@@ -216,14 +219,22 @@ function ChatLandingScreen.didMount(p1)
 	-- upvalues: LoggerModule (copy), GetFFlagEnableAppChatInExperienceFunction (copy), SharedFlagsModule (copy), UniversalAppPolicyModule (copy)
 	LoggerModule:info("{screen} mounted")
 	local Navigation = p1.props.navigation
+	local NavigateToRootStackScreenProps = Navigation.getScreenProps("navigateToRootStack", nil)
 	local IsInExperienceScreenProps = Navigation.getScreenProps("isInExperience", false)
-	local v1: boolean = if Navigation.getScreenProps("navigateToRootStack", nil) then true else false
+	local Enabled: boolean = if NavigateToRootStackScreenProps then true else false
 	local IsInExperienceScreenProps1 = GetFFlagEnableAppChatInExperienceFunction() and IsInExperienceScreenProps
 	local AppChatInnerPaddingScreenProps = if Navigation.getScreenProps("wideMode", false) then Navigation.getScreenProps("appChatInnerPadding", 12) else Navigation.getScreenProps("appChatOuterPadding", 12)
 	
 	if SharedFlagsModule.FFlagEnableHeaderBarButtonsUpdate then
 		AppChatInnerPaddingScreenProps -= Navigation.getScreenProps("topBarUtilityIconSideMargin", 0)
 	end
+	local Config = if UniversalAppPolicyModule.getAppFeaturePolicies().getCanSeeChatTerminology() then {
+		raw = "CommonUI.Features.Label.Chat",
+		shouldLocalize = true
+	} else {
+		raw = "Feature.Squads.Label.Party",
+		shouldLocalize = true
+	}
 	p1.setScreenTopBar({
 		shouldRenderCenter = false,
 		filterText = "",
@@ -231,14 +242,8 @@ function ChatLandingScreen.didMount(p1)
 		isRoot = true,
 		isTitleLeftAligned = true,
 		shouldBoldHeader = true,
-		headerText = if UniversalAppPolicyModule.getAppFeaturePolicies().getCanSeeChatTerminology() then {
-			raw = "CommonUI.Features.Label.Chat",
-			shouldLocalize = true
-		} else {
-			raw = "Feature.Squads.Label.Party",
-			shouldLocalize = true
-		},
-		closeButtonEnabled = IsInExperienceScreenProps1 and v1,
+		headerText = Config,
+		closeButtonEnabled = IsInExperienceScreenProps1 and Enabled,
 		leftPaddingOverride = Navigation.getScreenProps("appChatOuterPadding", 12),
 		rightPaddingOverride = AppChatInnerPaddingScreenProps
 	})

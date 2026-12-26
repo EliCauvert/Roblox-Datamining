@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.calculateIntersectionRatio)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 57.4ms ]]
+
+local _ = require(script.Parent.calculateIntersectionRatio)
 local _ = require(script.Parent.sponsoredAdViewabilityTypes)
 local HighestProgresses = {
 	0,
@@ -7,7 +10,7 @@ local HighestProgresses = {
 	75,
 	100
 }
-local MilestoneLabels = {
+local IabConfig = {
 	IabDisplayStandard = "IabDisplayStandard",
 	IabDisplayLarge = "IabDisplayLarge",
 	FullView = "FullView",
@@ -31,78 +34,54 @@ local function newBand(Threshold, CurrentContinuousMs)
 	}
 end
 
-local function _(p1, MaxContinuousMs)
-	p1.cumulativeMs += MaxContinuousMs
+local function recordClosedWindow(Band, CurrentContinuousMs) --[[ Line: 143 | Recovered 96 calls inlined by the compiler ]]
+	Band.cumulativeMs += CurrentContinuousMs
 	
-	if p1.maxContinuousMs < MaxContinuousMs then
-		p1.maxContinuousMs = MaxContinuousMs
+	if Band.maxContinuousMs < CurrentContinuousMs then
+		Band.maxContinuousMs = CurrentContinuousMs
 	end
-	p1.enteredAtMs = nil
+	Band.enteredAtMs = nil
 end
 
-local _ = function(p1, p2)
+local function closeWindow(p1, p2)
+	-- upvalues: recordClosedWindow (copy)
 	local EnteredAtMs = p1.enteredAtMs
 	local CurrentContinuousMs = p1.currentContinuousMs
 	
 	if CurrentContinuousMs == nil then
 		if EnteredAtMs == nil then return end
 		local ImageBandRequiresAnEndTimestampDelta = assert(p2, "image band requires an end timestamp") - EnteredAtMs
-		p1.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-		
-		if p1.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-			p1.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-		end
-		p1.enteredAtMs = nil
-		
-		return
+		recordClosedWindow(p1, ImageBandRequiresAnEndTimestampDelta)
 	else
 		if EnteredAtMs == nil and not p1.pendingContinuity then return end
-		p1.cumulativeMs += CurrentContinuousMs
-		
-		if p1.maxContinuousMs < CurrentContinuousMs then
-			p1.maxContinuousMs = CurrentContinuousMs
-		end
-		p1.enteredAtMs = nil
+		recordClosedWindow(p1, CurrentContinuousMs)
 		p1.currentContinuousMs = 0
 		p1.pendingContinuity = false
 	end
 end
 
-local _ = function(p1, p2, EnteredAtMs)
-	if p1.threshold > p2 then
+local function updateBandTimer(p1, p2, EnteredAtMs)
+	-- upvalues: recordClosedWindow (copy)
+	if not (p1.threshold <= p2) then
 		local EnteredAtMs1 = p1.enteredAtMs
 		local CurrentContinuousMs = p1.currentContinuousMs
 		
 		if CurrentContinuousMs == nil then
 			if EnteredAtMs1 == nil then return end
 			local ImageBandRequiresAnEndTimestampDelta = assert(EnteredAtMs, "image band requires an end timestamp") - EnteredAtMs1
-			p1.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-			
-			if p1.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-				p1.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-			end
-			p1.enteredAtMs = nil
+			recordClosedWindow(p1, ImageBandRequiresAnEndTimestampDelta)
 		else
 			if EnteredAtMs1 == nil and not p1.pendingContinuity then return end
-			p1.cumulativeMs += CurrentContinuousMs
-			
-			if p1.maxContinuousMs < CurrentContinuousMs then
-				p1.maxContinuousMs = CurrentContinuousMs
-			end
-			p1.enteredAtMs = nil
+			recordClosedWindow(p1, CurrentContinuousMs)
 			p1.currentContinuousMs = 0
 			p1.pendingContinuity = false
-			
-			return
 		end
 	elseif p1.enteredAtMs == nil then
 		p1.enteredAtMs = EnteredAtMs
-		
-		return
 	end
 end
 
-local _ = function(p1, p2)
+local function durationAsOf(p1, p2)
 	local CumulativeMs = p1.cumulativeMs
 	local MaxContinuousMs = p1.maxContinuousMs
 	local EnteredAtMs = p1.enteredAtMs
@@ -126,14 +105,14 @@ local _ = function(p1, p2)
 	return CumulativeMs, MaxContinuousMs
 end
 
-local _ = function(p1)
+local function continuousVideoDurationAsOf(p1) --[[ Line: 205 | Recovered 1 call inlined by the compiler ]]
 	return if p1.enteredAtMs == nil then 0 else p1.currentContinuousMs or 0
 end
 
-local _ = function(p1)
-	if p1.enteredAtMs ~= nil then
-		p1.enteredAtMs = nil
-		p1.pendingContinuity = true
+local function preserveVideoBandAcrossSourceChange(FullscreenBand) --[[ Line: 212 | Recovered 2 calls inlined by the compiler ]]
+	if FullscreenBand.enteredAtMs ~= nil then
+		FullscreenBand.enteredAtMs = nil
+		FullscreenBand.pendingContinuity = true
 	end
 end
 
@@ -147,12 +126,12 @@ local function copyGeometry(LatchedGeometry)
 	}
 end
 
-local _ = function(p1): boolean
-	return p1 ~= nil and (p1.isPlaying and p1.audioLevel > 0)
+local function audioOn(LastSnapshot): boolean --[[ Line: 229 | Recovered 3 calls inlined by the compiler ]]
+	return LastSnapshot ~= nil and (LastSnapshot.isPlaying and LastSnapshot.audioLevel > 0)
 end
 
-local _ = function(p1: number): boolean
-	return typeof(p1) == "number" and p1 >= 0 and p1 % 1 == 0
+local function isNonnegativeInteger(A: number): boolean
+	return typeof(A) == "number" and A >= 0 and A % 1 == 0
 end
 
 local function isValidVideoPlaybackSnapshot(LastSnapshot): boolean
@@ -165,22 +144,22 @@ local function isValidVideoPlaybackSnapshot(LastSnapshot): boolean
 	return typeof(LastSnapshot.isPlaying) == "boolean" and (typeof(PlaybackPositionMs) == "number" and PlaybackPositionMs >= 0) and (typeof(LoopCount) == "number" and (LoopCount >= 0 and LoopCount % 1 == 0 and (if EndedCount == nil then typeof(AudioLevel) == "number" and (AudioLevel >= 0 and AudioLevel <= 1) and (VideoLengthMs == nil or typeof(VideoLengthMs) == "number" and VideoLengthMs > 0) else typeof(EndedCount) == "number" and (EndedCount >= 0 and EndedCount % 1 == 0) and (typeof(AudioLevel) == "number" and (AudioLevel >= 0 and AudioLevel <= 1) and (VideoLengthMs == nil or typeof(VideoLengthMs) == "number" and VideoLengthMs > 0)))))
 end
 
-local _ = function(p1, p2)
-	if p2 == nil then
+local function realEstateOf(_lastRatio, p1) --[[ Line: 254 | Recovered 1 call inlined by the compiler ]]
+	if p1 == nil then
 		return 0
 	else
-		local ViewportBounds = p2.viewportBounds
+		local ViewportBounds = p1.viewportBounds
 		local ScaledX = (ViewportBounds.max.X - ViewportBounds.min.X) * (ViewportBounds.max.Y - ViewportBounds.min.Y)
 		
-		return if ScaledX <= 0 then 0 else p1 * p2.adSize.X * p2.adSize.Y / ScaledX
+		return if ScaledX <= 0 then 0 else _lastRatio * p1.adSize.X * p1.adSize.Y / ScaledX
 	end
 end
 
-local SponsoredAdViewabilityStateModule = {}
-SponsoredAdViewabilityStateModule.__index = SponsoredAdViewabilityStateModule
+local Module = {}
+Module.__index = Module
 
-function SponsoredAdViewabilityStateModule.new(StartTimestampMs, Enabled)
-	-- upvalues: newBand (copy), SponsoredAdViewabilityStateModule (copy)
+function Module.new(StartTimestampMs, Enabled)
+	-- upvalues: newBand (copy), Module (copy)
 	local IsEnabled = Enabled == true
 	
 	return (setmetatable({
@@ -231,23 +210,21 @@ function SponsoredAdViewabilityStateModule.new(StartTimestampMs, Enabled)
 			maxAudioLevel = 0,
 			audioOnAtEvent = false
 		} else nil
-	}, SponsoredAdViewabilityStateModule))
+	}, Module))
 end
 
-function SponsoredAdViewabilityStateModule:_classifyDisplayOnce(AdSize)
-	-- upvalues: MilestoneLabels (copy)
+function Module:_classifyDisplayOnce(AdSize)
+	-- upvalues: IabConfig (copy)
 	if self._displayLabel ~= nil then return end
 	local ScaledX = AdSize.X * AdSize.Y
 	
-	if ScaledX > 0 then
-		self._displayLabel = if ScaledX > 242500 then MilestoneLabels.IabDisplayLarge else MilestoneLabels.IabDisplayStandard
-		
-		return
+	if not (ScaledX <= 0) then
+		self._displayLabel = if ScaledX > 242500 then IabConfig.IabDisplayLarge else IabConfig.IabDisplayStandard
 	end
 end
 
-function SponsoredAdViewabilityStateModule:_tryFire(Band, MilestoneLabel, EnteredAtMs, _latchedGeometry, List, p1)
-	-- upvalues: copyGeometry (copy)
+function Module:_tryFire(Band, MilestoneLabel, EnteredAtMs, _latchedGeometry, List, p1)
+	-- upvalues: copyGeometry (copy), continuousVideoDurationAsOf (copy)
 	if self._achieved[MilestoneLabel] then return end
 	local Video = self._video
 	local IsEnteredAtMsAbove = nil
@@ -256,7 +233,7 @@ function SponsoredAdViewabilityStateModule:_tryFire(Band, MilestoneLabel, Entere
 		local EnteredAtMs1 = Band.enteredAtMs
 		IsEnteredAtMsAbove = EnteredAtMs1 ~= nil and EnteredAtMs - EnteredAtMs1 >= 1000
 	else
-		IsEnteredAtMsAbove = (if Band.enteredAtMs == nil then 0 else Band.currentContinuousMs or 0) >= (p1 or 1000)
+		IsEnteredAtMsAbove = continuousVideoDurationAsOf(Band) >= (p1 or 1000)
 	end
 	if not IsEnteredAtMsAbove then return end
 	local Band30 = self._band30
@@ -326,7 +303,7 @@ function SponsoredAdViewabilityStateModule:_tryFire(Band, MilestoneLabel, Entere
 			MaxContinuousMs2 = ImageBandRequiresTheCurrentTimestampDelta2
 		end
 	end
-	local config = {
+	local Data = {
 		milestoneLabel = MilestoneLabel,
 		geometry = copyGeometry(_latchedGeometry),
 		viewabilitySessionStartTimestampMs = self.startTimestampMs,
@@ -343,11 +320,11 @@ function SponsoredAdViewabilityStateModule:_tryFire(Band, MilestoneLabel, Entere
 		local FullscreenBand50 = self._fullscreenBand50
 		
 		if InGridBand50 == nil or FullscreenBand50 == nil then return end
-		config.isFullScreen = Video.isFullscreen
-		config.videoLengthMs = Video.lengthMs
-		config.maxAudioLevel = Video.maxAudioLevel
+		Data.isFullScreen = Video.isFullscreen
+		Data.videoLengthMs = Video.lengthMs
+		Data.maxAudioLevel = Video.maxAudioLevel
 		local CumulativeMs3 = InGridBand50.cumulativeMs
-		local MaxContinuousMs3 = InGridBand50.maxContinuousMs
+		local _ = InGridBand50.maxContinuousMs
 		local EnteredAtMs5 = InGridBand50.enteredAtMs
 		local CurrentContinuousMs3 = InGridBand50.currentContinuousMs
 		local ImageBandRequiresTheCurrentTimestampDelta3 = nil
@@ -361,11 +338,10 @@ function SponsoredAdViewabilityStateModule:_tryFire(Band, MilestoneLabel, Entere
 		end
 		if ImageBandRequiresTheCurrentTimestampDelta3 ~= nil then
 			CumulativeMs3 += ImageBandRequiresTheCurrentTimestampDelta3
-			
 		end
-		config.cumulativeInGridViewDurationMs = CumulativeMs3
+		Data.cumulativeInGridViewDurationMs = CumulativeMs3
 		local NewImageBandRequiresTheCurrentTimestampDelta = FullscreenBand50.cumulativeMs
-		local MaxContinuousMs4 = FullscreenBand50.maxContinuousMs
+		local _ = FullscreenBand50.maxContinuousMs
 		local EnteredAtMs6 = FullscreenBand50.enteredAtMs
 		local CurrentContinuousMs4 = FullscreenBand50.currentContinuousMs
 		local ImageBandRequiresTheCurrentTimestampDelta21 = nil
@@ -379,15 +355,15 @@ function SponsoredAdViewabilityStateModule:_tryFire(Band, MilestoneLabel, Entere
 		end
 		if ImageBandRequiresTheCurrentTimestampDelta21 ~= nil then
 			NewImageBandRequiresTheCurrentTimestampDelta += ImageBandRequiresTheCurrentTimestampDelta21
-			
 		end
-		config.cumulativeFullScreenViewDurationMs = NewImageBandRequiresTheCurrentTimestampDelta
+		Data.cumulativeFullScreenViewDurationMs = NewImageBandRequiresTheCurrentTimestampDelta
 	end
 	self._achieved[MilestoneLabel] = true
-	table.insert(List, config)
+	table.insert(List, Data)
 end
 
-function SponsoredAdViewabilityStateModule:_accumulate(EnteredAtMs, LastRatio: number, LatchedGeometry)
+function Module:_accumulate(EnteredAtMs, LastRatio: number, LatchedGeometry)
+	-- upvalues: realEstateOf (copy)
 	local LastSampleMs = self._lastSampleMs
 	
 	if LastSampleMs ~= nil and self._lastRatio > 0 then
@@ -401,16 +377,8 @@ function SponsoredAdViewabilityStateModule:_accumulate(EnteredAtMs, LastRatio: n
 	end
 	self._lastSampleMs = EnteredAtMs
 	self._lastRatio = LastRatio
-	local XRatio = nil
-	
-	if LatchedGeometry == nil then
-		XRatio = 0
-	else
-		local ViewportBounds = LatchedGeometry.viewportBounds
-		local ScaledX = (ViewportBounds.max.X - ViewportBounds.min.X) * (ViewportBounds.max.Y - ViewportBounds.min.Y)
-		XRatio = if ScaledX <= 0 then 0 else LastRatio * LatchedGeometry.adSize.X * LatchedGeometry.adSize.Y / ScaledX
-	end
-	self._lastRealEstate = XRatio
+	local RealEstateOfResult = realEstateOf(LastRatio, LatchedGeometry)
+	self._lastRealEstate = RealEstateOfResult
 	
 	if LastRatio > 0 then
 		if self._minPercentSeen == nil or LastRatio < self._minPercentSeen then
@@ -422,170 +390,126 @@ function SponsoredAdViewabilityStateModule:_accumulate(EnteredAtMs, LastRatio: n
 	end
 end
 
-local function updateVideoBand(FullscreenBand, p1, p2, p3, p4, Smallest, EnteredAtMs)
-	if FullscreenBand.pendingContinuity then
-		if p2 and FullscreenBand.threshold <= p4 then
-			FullscreenBand.pendingContinuity = false
-			FullscreenBand.enteredAtMs = EnteredAtMs
-			local CurrentContinuousMs1 = FullscreenBand.currentContinuousMs
+local function updateVideoBand(p1, p2, p3, p4, p5, Smallest, EnteredAtMs)
+	-- upvalues: recordClosedWindow (copy)
+	if p1.pendingContinuity then
+		if p3 and p1.threshold <= p5 then
+			p1.pendingContinuity = false
+			p1.enteredAtMs = EnteredAtMs
+			local CurrentContinuousMs1 = p1.currentContinuousMs
 			
-			if p1 and CurrentContinuousMs1 ~= nil then
-				FullscreenBand.currentContinuousMs = CurrentContinuousMs1 + Smallest
+			if p2 and CurrentContinuousMs1 ~= nil then
+				p1.currentContinuousMs = CurrentContinuousMs1 + Smallest
 				
 				return
 			end
 		else
-			local EnteredAtMs1 = FullscreenBand.enteredAtMs
-			local CurrentContinuousMs = FullscreenBand.currentContinuousMs
+			local EnteredAtMs1 = p1.enteredAtMs
+			local CurrentContinuousMs = p1.currentContinuousMs
 			
 			if CurrentContinuousMs == nil then
 				if EnteredAtMs1 == nil then return end
 				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs1
-				FullscreenBand.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if FullscreenBand.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					FullscreenBand.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				FullscreenBand.enteredAtMs = nil
+				recordClosedWindow(p1, ImageBandRequiresAnEndTimestampDelta)
 			else
-				if EnteredAtMs1 == nil and not FullscreenBand.pendingContinuity then return end
-				FullscreenBand.cumulativeMs += CurrentContinuousMs
-				
-				if FullscreenBand.maxContinuousMs < CurrentContinuousMs then
-					FullscreenBand.maxContinuousMs = CurrentContinuousMs
-				end
-				FullscreenBand.enteredAtMs = nil
-				FullscreenBand.currentContinuousMs = 0
-				FullscreenBand.pendingContinuity = false
+				if EnteredAtMs1 == nil and not p1.pendingContinuity then return end
+				recordClosedWindow(p1, CurrentContinuousMs)
+				p1.currentContinuousMs = 0
+				p1.pendingContinuity = false
 				
 				return
 			end
 		end
-		return
-	elseif p1 and FullscreenBand.threshold <= p4 then
-		if p3 < FullscreenBand.threshold then
-			local EnteredAtMs3 = FullscreenBand.enteredAtMs
-			local CurrentContinuousMs2 = FullscreenBand.currentContinuousMs
+	elseif p2 and p1.threshold <= p5 then
+		if p4 < p1.threshold then
+			local EnteredAtMs3 = p1.enteredAtMs
+			local CurrentContinuousMs2 = p1.currentContinuousMs
 			
 			if CurrentContinuousMs2 == nil then
 				if EnteredAtMs3 ~= nil then
 					local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs3
-					FullscreenBand.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-					
-					if FullscreenBand.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-						FullscreenBand.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-					end
-					FullscreenBand.enteredAtMs = nil
+					recordClosedWindow(p1, ImageBandRequiresAnEndTimestampDelta)
 				end
-			elseif EnteredAtMs3 ~= nil or FullscreenBand.pendingContinuity then
-				FullscreenBand.cumulativeMs += CurrentContinuousMs2
-				
-				if FullscreenBand.maxContinuousMs < CurrentContinuousMs2 then
-					FullscreenBand.maxContinuousMs = CurrentContinuousMs2
-				end
-				FullscreenBand.enteredAtMs = nil
-				FullscreenBand.currentContinuousMs = 0
-				FullscreenBand.pendingContinuity = false
+			elseif EnteredAtMs3 ~= nil or p1.pendingContinuity then
+				recordClosedWindow(p1, CurrentContinuousMs2)
+				p1.currentContinuousMs = 0
+				p1.pendingContinuity = false
 			end
-			if p2 then
-				FullscreenBand.enteredAtMs = EnteredAtMs
+			if p3 then
+				p1.enteredAtMs = EnteredAtMs
 			end
-			return
 		else
-			if FullscreenBand.enteredAtMs == nil then
-				FullscreenBand.enteredAtMs = EnteredAtMs
+			if p1.enteredAtMs == nil then
+				p1.enteredAtMs = EnteredAtMs
 			end
-			local CurrentContinuousMs3 = FullscreenBand.currentContinuousMs
+			local CurrentContinuousMs3 = p1.currentContinuousMs
 			
 			if CurrentContinuousMs3 == nil then
-				FullscreenBand.enteredAtMs = nil
-				FullscreenBand.pendingContinuity = false
+				p1.enteredAtMs = nil
+				p1.pendingContinuity = false
 				
 				return
 			end
-			FullscreenBand.currentContinuousMs = CurrentContinuousMs3 + Smallest
+			p1.currentContinuousMs = CurrentContinuousMs3 + Smallest
 			
-			if not p2 then
-				local EnteredAtMs4 = FullscreenBand.enteredAtMs
-				local CurrentContinuousMs4 = FullscreenBand.currentContinuousMs
+			if not p3 then
+				local EnteredAtMs4 = p1.enteredAtMs
+				local CurrentContinuousMs4 = p1.currentContinuousMs
 				
 				if CurrentContinuousMs4 == nil then
 					if EnteredAtMs4 == nil then return end
 					local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs4
-					FullscreenBand.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-					
-					if FullscreenBand.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-						FullscreenBand.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-					end
-					FullscreenBand.enteredAtMs = nil
+					recordClosedWindow(p1, ImageBandRequiresAnEndTimestampDelta)
 				else
-					if EnteredAtMs4 == nil and not FullscreenBand.pendingContinuity then return end
-					FullscreenBand.cumulativeMs += CurrentContinuousMs4
-					
-					if FullscreenBand.maxContinuousMs < CurrentContinuousMs4 then
-						FullscreenBand.maxContinuousMs = CurrentContinuousMs4
-					end
-					FullscreenBand.enteredAtMs = nil
-					FullscreenBand.currentContinuousMs = 0
-					FullscreenBand.pendingContinuity = false
+					if EnteredAtMs4 == nil and not p1.pendingContinuity then return end
+					recordClosedWindow(p1, CurrentContinuousMs4)
+					p1.currentContinuousMs = 0
+					p1.pendingContinuity = false
 					
 					return
 				end
 			end
-			return
 		end
 	else
-		local EnteredAtMs2 = FullscreenBand.enteredAtMs
-		local CurrentContinuousMs = FullscreenBand.currentContinuousMs
+		local EnteredAtMs2 = p1.enteredAtMs
+		local CurrentContinuousMs = p1.currentContinuousMs
 		
 		if CurrentContinuousMs == nil then
 			if EnteredAtMs2 == nil then return end
 			local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs2
-			FullscreenBand.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-			
-			if FullscreenBand.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-				FullscreenBand.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-			end
-			FullscreenBand.enteredAtMs = nil
-			
-			return
+			recordClosedWindow(p1, ImageBandRequiresAnEndTimestampDelta)
 		else
-			if EnteredAtMs2 == nil and not FullscreenBand.pendingContinuity then return end
-			FullscreenBand.cumulativeMs += CurrentContinuousMs
-			
-			if FullscreenBand.maxContinuousMs < CurrentContinuousMs then
-				FullscreenBand.maxContinuousMs = CurrentContinuousMs
-			end
-			FullscreenBand.enteredAtMs = nil
-			FullscreenBand.currentContinuousMs = 0
-			FullscreenBand.pendingContinuity = false
+			if EnteredAtMs2 == nil and not p1.pendingContinuity then return end
+			recordClosedWindow(p1, CurrentContinuousMs)
+			p1.currentContinuousMs = 0
+			p1.pendingContinuity = false
 		end
 	end
 end
 
-local _ = function(p1, p2, p3, p4, p5, p6, p7, EnteredAtMs)
+local function updateModeBand(FullscreenBand, IsFullscreen, p1, p2, p3, p4, Smallest, LastSampleMs) --[[ Line: 500 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: updateVideoBand (copy)
-	local P40 = p2 or p1.pendingContinuity == true
-	updateVideoBand(p1, p3 and P40, p4 and P40, p5, p6, p7, EnteredAtMs)
+	local IsFullscreen1 = IsFullscreen or FullscreenBand.pendingContinuity == true
+	updateVideoBand(FullscreenBand, p1 and IsFullscreen1, p2 and IsFullscreen1, p3, p4, Smallest, LastSampleMs)
 end
 
-local _ = function(p1, p2, p3, p4, p5: number): number
-	if p1 == nil or p2 == nil or p3 == nil or p4 == nil then
+local function observedVideoMovementMs(PlaybackPositionMs, PlaybackPositionMs1, LoopCount, LoopCount1, LengthMs: number): number --[[ Line: 522 | Recovered 1 call inlined by the compiler ]]
+	if PlaybackPositionMs == nil or PlaybackPositionMs1 == nil or LoopCount == nil or LoopCount1 == nil then
 		return 0
-	elseif p4 < p3 then
+	elseif LoopCount1 < LoopCount then
 		return 0
 	else
-		local v1 = p4 - p3
+		local LoopCountDelta = LoopCount1 - LoopCount
 		
-		return if v1 == 0 then math.max(0, p2 - p1) elseif p5 == nil or p5 <= 0 then 0 else math.max(0, v1 * p5 + p2 - p1)
+		return if LoopCountDelta == 0 then math.max(0, PlaybackPositionMs1 - PlaybackPositionMs) elseif LengthMs == nil or LengthMs <= 0 then 0 else math.max(0, LoopCountDelta * LengthMs + PlaybackPositionMs1 - PlaybackPositionMs)
 	end
 end
 
-local _ = function(p1, p2: number, p3): number
-	return if p1 then 100 elseif p2 == nil or p2 <= 0 then 0 else math.clamp(p3 / p2 * 100, 0, 100)
+local function videoProgressPercent(Enabled, LengthMs: number, PlaybackPositionMs): number --[[ Line: 553 | Recovered 1 call inlined by the compiler ]]
+	return if Enabled then 100 elseif LengthMs == nil or LengthMs <= 0 then 0 else math.clamp(PlaybackPositionMs / LengthMs * 100, 0, 100)
 end
 
-function SponsoredAdViewabilityStateModule:_buildVideoProgressMilestone(VideoProgress, p1)
+function Module:_buildVideoProgressMilestone(VideoProgress, p1)
 	-- upvalues: copyGeometry (copy)
 	local Video = self._video
 	local InGridBand50 = self._inGridBand50
@@ -664,7 +588,7 @@ function SponsoredAdViewabilityStateModule:_buildVideoProgressMilestone(VideoPro
 	local Cumulative100PercentInViewDurationMs = CumulativeMs2
 	local MaxContinuous100PercentInViewDurationMs = MaxContinuousMs2
 	local CumulativeMs3 = InGridBand50.cumulativeMs
-	local MaxContinuousMs3 = InGridBand50.maxContinuousMs
+	local _ = InGridBand50.maxContinuousMs
 	local EnteredAtMs3 = InGridBand50.enteredAtMs
 	local CurrentContinuousMs3 = InGridBand50.currentContinuousMs
 	local ImageBandRequiresTheCurrentTimestampDelta21 = nil
@@ -678,11 +602,10 @@ function SponsoredAdViewabilityStateModule:_buildVideoProgressMilestone(VideoPro
 	end
 	if ImageBandRequiresTheCurrentTimestampDelta21 ~= nil then
 		CumulativeMs3 += ImageBandRequiresTheCurrentTimestampDelta21
-		
 	end
 	local CumulativeInGridViewDurationMs = CumulativeMs3
 	local CumulativeMs4 = FullscreenBand50.cumulativeMs
-	local MaxContinuousMs4 = FullscreenBand50.maxContinuousMs
+	local _ = FullscreenBand50.maxContinuousMs
 	local EnteredAtMs4 = FullscreenBand50.enteredAtMs
 	local CurrentContinuousMs4 = FullscreenBand50.currentContinuousMs
 	local ImageBandRequiresTheCurrentTimestampDelta3 = nil
@@ -696,7 +619,6 @@ function SponsoredAdViewabilityStateModule:_buildVideoProgressMilestone(VideoPro
 	end
 	if ImageBandRequiresTheCurrentTimestampDelta3 ~= nil then
 		CumulativeMs4 += ImageBandRequiresTheCurrentTimestampDelta3
-		
 	end
 	return {
 		geometry = copyGeometry(p1),
@@ -720,145 +642,95 @@ function SponsoredAdViewabilityStateModule:_buildVideoProgressMilestone(VideoPro
 	}
 end
 
-function SponsoredAdViewabilityStateModule:_advanceVideo(EnteredAtMs, LastRatio: number, LastRatio1: number, _latchedGeometry, LastSnapshot, IsFullscreen)
-	-- upvalues: isValidVideoPlaybackSnapshot (copy), updateVideoBand (copy), HighestProgresses (copy)
-	local List = {}
+function Module:_advanceVideo(LastSampleMs, LastRatio: number, LastRatio1: number, _latchedGeometry, LastSnapshot, IsFullscreen)
+	-- upvalues: isValidVideoPlaybackSnapshot (copy), updateVideoBand (copy), HighestProgresses (copy), recordClosedWindow (copy), observedVideoMovementMs (copy), updateModeBand (copy), audioOn (copy), videoProgressPercent (copy)
+	local VideoProgressMilestones = {}
 	
 	if self._video == nil or self._inGridBand50 == nil or self._fullscreenBand50 == nil then
 		local Band30 = self._band30
-		local EnteredAtMs1 = Band30.enteredAtMs
+		local EnteredAtMs = Band30.enteredAtMs
 		local CurrentContinuousMs = Band30.currentContinuousMs
 		
 		if CurrentContinuousMs == nil then
-			if EnteredAtMs1 ~= nil then
-				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs1
-				Band30.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band30.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band30.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band30.enteredAtMs = nil
+			if EnteredAtMs ~= nil then
+				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs
+				recordClosedWindow(Band30, ImageBandRequiresAnEndTimestampDelta)
 			end
-		elseif EnteredAtMs1 ~= nil or Band30.pendingContinuity then
-			Band30.cumulativeMs += CurrentContinuousMs
-			
-			if Band30.maxContinuousMs < CurrentContinuousMs then
-				Band30.maxContinuousMs = CurrentContinuousMs
-			end
-			Band30.enteredAtMs = nil
+		elseif EnteredAtMs ~= nil or Band30.pendingContinuity then
+			recordClosedWindow(Band30, CurrentContinuousMs)
 			Band30.currentContinuousMs = 0
 			Band30.pendingContinuity = false
 		end
 		local Band50 = self._band50
-		local EnteredAtMs2 = Band50.enteredAtMs
+		local EnteredAtMs1 = Band50.enteredAtMs
 		local CurrentContinuousMs1 = Band50.currentContinuousMs
 		
 		if CurrentContinuousMs1 == nil then
-			if EnteredAtMs2 ~= nil then
-				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs2
-				Band50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band50.enteredAtMs = nil
+			if EnteredAtMs1 ~= nil then
+				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs1
+				recordClosedWindow(Band50, ImageBandRequiresAnEndTimestampDelta)
 			end
-		elseif EnteredAtMs2 ~= nil or Band50.pendingContinuity then
-			Band50.cumulativeMs += CurrentContinuousMs1
-			
-			if Band50.maxContinuousMs < CurrentContinuousMs1 then
-				Band50.maxContinuousMs = CurrentContinuousMs1
-			end
-			Band50.enteredAtMs = nil
+		elseif EnteredAtMs1 ~= nil or Band50.pendingContinuity then
+			recordClosedWindow(Band50, CurrentContinuousMs1)
 			Band50.currentContinuousMs = 0
 			Band50.pendingContinuity = false
 		end
 		local Band100 = self._band100
-		local EnteredAtMs3 = Band100.enteredAtMs
+		local EnteredAtMs2 = Band100.enteredAtMs
 		local CurrentContinuousMs2 = Band100.currentContinuousMs
 		
 		if CurrentContinuousMs2 == nil then
-			if EnteredAtMs3 ~= nil then
-				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs3
-				Band100.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band100.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band100.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band100.enteredAtMs = nil
+			if EnteredAtMs2 ~= nil then
+				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs2
+				recordClosedWindow(Band100, ImageBandRequiresAnEndTimestampDelta)
 			end
-		elseif EnteredAtMs3 ~= nil or Band100.pendingContinuity then
-			Band100.cumulativeMs += CurrentContinuousMs2
-			
-			if Band100.maxContinuousMs < CurrentContinuousMs2 then
-				Band100.maxContinuousMs = CurrentContinuousMs2
-			end
-			Band100.enteredAtMs = nil
+		elseif EnteredAtMs2 ~= nil or Band100.pendingContinuity then
+			recordClosedWindow(Band100, CurrentContinuousMs2)
 			Band100.currentContinuousMs = 0
 			Band100.pendingContinuity = false
 		end
-		return List, false, false
+		return VideoProgressMilestones, false, false
 	else
 		local Video = self._video
 		local InGridBand50 = self._inGridBand50
 		local FullscreenBand50 = self._fullscreenBand50
-		local LastSampleMs = Video.lastSampleMs
+		local LastSampleMs1 = Video.lastSampleMs
 		local LastSnapshot1 = Video.lastSnapshot
 		
 		if LastSnapshot ~= nil and not isValidVideoPlaybackSnapshot(LastSnapshot) then
 			LastSnapshot = nil
 		end
 		Video.isFullscreen = IsFullscreen
-		Video.audioOnAtEvent = LastSnapshot ~= nil and (LastSnapshot.isPlaying and LastSnapshot.audioLevel > 0)
+		Video.audioOnAtEvent = audioOn(LastSnapshot)
 		
 		if LastSnapshot == nil then
 			local Band30 = self._band30
 			
 			if Band30.pendingContinuity then
-				local EnteredAtMs4 = Band30.enteredAtMs
+				local EnteredAtMs = Band30.enteredAtMs
 				local CurrentContinuousMs = Band30.currentContinuousMs
 				
 				if CurrentContinuousMs == nil then
-					if EnteredAtMs4 ~= nil then
-						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs4
-						Band30.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-						
-						if Band30.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-							Band30.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-						end
-						Band30.enteredAtMs = nil
+					if EnteredAtMs ~= nil then
+						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs
+						recordClosedWindow(Band30, ImageBandRequiresAnEndTimestampDelta)
 					end
-				elseif EnteredAtMs4 ~= nil or Band30.pendingContinuity then
-					Band30.cumulativeMs += CurrentContinuousMs
-					
-					if Band30.maxContinuousMs < CurrentContinuousMs then
-						Band30.maxContinuousMs = CurrentContinuousMs
-					end
-					Band30.enteredAtMs = nil
+				elseif EnteredAtMs ~= nil or Band30.pendingContinuity then
+					recordClosedWindow(Band30, CurrentContinuousMs)
 					Band30.currentContinuousMs = 0
 					Band30.pendingContinuity = false
 				end
 			else
-				local EnteredAtMs5 = Band30.enteredAtMs
-				local CurrentContinuousMs2 = Band30.currentContinuousMs
+				local EnteredAtMs2 = Band30.enteredAtMs
+				local CurrentContinuousMs1 = Band30.currentContinuousMs
 				
-				if CurrentContinuousMs2 == nil then
-					if EnteredAtMs5 ~= nil then
-						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs5
-						Band30.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-						
-						if Band30.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-							Band30.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-						end
-						Band30.enteredAtMs = nil
+				if CurrentContinuousMs1 == nil then
+					if EnteredAtMs2 ~= nil then
+						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs2
+						recordClosedWindow(Band30, ImageBandRequiresAnEndTimestampDelta)
 					end
-				elseif EnteredAtMs5 ~= nil or Band30.pendingContinuity then
-					Band30.cumulativeMs += CurrentContinuousMs2
-					
-					if Band30.maxContinuousMs < CurrentContinuousMs2 then
-						Band30.maxContinuousMs = CurrentContinuousMs2
-					end
-					Band30.enteredAtMs = nil
+				elseif EnteredAtMs2 ~= nil or Band30.pendingContinuity then
+					recordClosedWindow(Band30, CurrentContinuousMs1)
 					Band30.currentContinuousMs = 0
 					Band30.pendingContinuity = false
 				end
@@ -866,50 +738,30 @@ function SponsoredAdViewabilityStateModule:_advanceVideo(EnteredAtMs, LastRatio:
 			local Band50 = self._band50
 			
 			if Band50.pendingContinuity then
-				local EnteredAtMs6 = Band50.enteredAtMs
+				local EnteredAtMs = Band50.enteredAtMs
 				local CurrentContinuousMs = Band50.currentContinuousMs
 				
 				if CurrentContinuousMs == nil then
-					if EnteredAtMs6 ~= nil then
-						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs6
-						Band50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-						
-						if Band50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-							Band50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-						end
-						Band50.enteredAtMs = nil
+					if EnteredAtMs ~= nil then
+						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs
+						recordClosedWindow(Band50, ImageBandRequiresAnEndTimestampDelta)
 					end
-				elseif EnteredAtMs6 ~= nil or Band50.pendingContinuity then
-					Band50.cumulativeMs += CurrentContinuousMs
-					
-					if Band50.maxContinuousMs < CurrentContinuousMs then
-						Band50.maxContinuousMs = CurrentContinuousMs
-					end
-					Band50.enteredAtMs = nil
+				elseif EnteredAtMs ~= nil or Band50.pendingContinuity then
+					recordClosedWindow(Band50, CurrentContinuousMs)
 					Band50.currentContinuousMs = 0
 					Band50.pendingContinuity = false
 				end
 			else
-				local EnteredAtMs7 = Band50.enteredAtMs
-				local CurrentContinuousMs3 = Band50.currentContinuousMs
+				local EnteredAtMs3 = Band50.enteredAtMs
+				local CurrentContinuousMs2 = Band50.currentContinuousMs
 				
-				if CurrentContinuousMs3 == nil then
-					if EnteredAtMs7 ~= nil then
-						local ImageBandRequiresAnEndTimestampDelta1 = assert(nil, "image band requires an end timestamp") - EnteredAtMs7
-						Band50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta1
-						
-						if Band50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta1 then
-							Band50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta1
-						end
-						Band50.enteredAtMs = nil
+				if CurrentContinuousMs2 == nil then
+					if EnteredAtMs3 ~= nil then
+						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs3
+						recordClosedWindow(Band50, ImageBandRequiresAnEndTimestampDelta)
 					end
-				elseif EnteredAtMs7 ~= nil or Band50.pendingContinuity then
-					Band50.cumulativeMs += CurrentContinuousMs3
-					
-					if Band50.maxContinuousMs < CurrentContinuousMs3 then
-						Band50.maxContinuousMs = CurrentContinuousMs3
-					end
-					Band50.enteredAtMs = nil
+				elseif EnteredAtMs3 ~= nil or Band50.pendingContinuity then
+					recordClosedWindow(Band50, CurrentContinuousMs2)
 					Band50.currentContinuousMs = 0
 					Band50.pendingContinuity = false
 				end
@@ -917,156 +769,96 @@ function SponsoredAdViewabilityStateModule:_advanceVideo(EnteredAtMs, LastRatio:
 			local Band100 = self._band100
 			
 			if Band100.pendingContinuity then
-				local EnteredAtMs8 = Band100.enteredAtMs
+				local EnteredAtMs = Band100.enteredAtMs
 				local CurrentContinuousMs = Band100.currentContinuousMs
 				
 				if CurrentContinuousMs == nil then
-					if EnteredAtMs8 ~= nil then
-						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs8
-						Band100.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-						
-						if Band100.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-							Band100.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-						end
-						Band100.enteredAtMs = nil
+					if EnteredAtMs ~= nil then
+						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs
+						recordClosedWindow(Band100, ImageBandRequiresAnEndTimestampDelta)
 					end
-				elseif EnteredAtMs8 ~= nil or Band100.pendingContinuity then
-					Band100.cumulativeMs += CurrentContinuousMs
-					
-					if Band100.maxContinuousMs < CurrentContinuousMs then
-						Band100.maxContinuousMs = CurrentContinuousMs
-					end
-					Band100.enteredAtMs = nil
+				elseif EnteredAtMs ~= nil or Band100.pendingContinuity then
+					recordClosedWindow(Band100, CurrentContinuousMs)
 					Band100.currentContinuousMs = 0
 					Band100.pendingContinuity = false
 				end
 			else
-				local EnteredAtMs9 = Band100.enteredAtMs
-				local CurrentContinuousMs4 = Band100.currentContinuousMs
+				local EnteredAtMs4 = Band100.enteredAtMs
+				local CurrentContinuousMs3 = Band100.currentContinuousMs
 				
-				if CurrentContinuousMs4 == nil then
-					if EnteredAtMs9 ~= nil then
-						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs9
-						Band100.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-						
-						if Band100.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-							Band100.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-						end
-						Band100.enteredAtMs = nil
+				if CurrentContinuousMs3 == nil then
+					if EnteredAtMs4 ~= nil then
+						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs4
+						recordClosedWindow(Band100, ImageBandRequiresAnEndTimestampDelta)
 					end
-				elseif EnteredAtMs9 ~= nil or Band100.pendingContinuity then
-					Band100.cumulativeMs += CurrentContinuousMs4
-					
-					if Band100.maxContinuousMs < CurrentContinuousMs4 then
-						Band100.maxContinuousMs = CurrentContinuousMs4
-					end
-					Band100.enteredAtMs = nil
+				elseif EnteredAtMs4 ~= nil or Band100.pendingContinuity then
+					recordClosedWindow(Band100, CurrentContinuousMs3)
 					Band100.currentContinuousMs = 0
 					Band100.pendingContinuity = false
 				end
 			end
 			if InGridBand50.pendingContinuity then
-				local EnteredAtMs10 = InGridBand50.enteredAtMs
+				local EnteredAtMs = InGridBand50.enteredAtMs
 				local CurrentContinuousMs = InGridBand50.currentContinuousMs
 				
 				if CurrentContinuousMs == nil then
-					if EnteredAtMs10 ~= nil then
-						local ImageBandRequiresAnEndTimestampDelta2 = assert(nil, "image band requires an end timestamp") - EnteredAtMs10
-						InGridBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta2
-						
-						if InGridBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta2 then
-							InGridBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta2
-						end
-						InGridBand50.enteredAtMs = nil
+					if EnteredAtMs ~= nil then
+						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs
+						recordClosedWindow(InGridBand50, ImageBandRequiresAnEndTimestampDelta)
 					end
-				elseif EnteredAtMs10 ~= nil or InGridBand50.pendingContinuity then
-					InGridBand50.cumulativeMs += CurrentContinuousMs
-					
-					if InGridBand50.maxContinuousMs < CurrentContinuousMs then
-						InGridBand50.maxContinuousMs = CurrentContinuousMs
-					end
-					InGridBand50.enteredAtMs = nil
+				elseif EnteredAtMs ~= nil or InGridBand50.pendingContinuity then
+					recordClosedWindow(InGridBand50, CurrentContinuousMs)
 					InGridBand50.currentContinuousMs = 0
 					InGridBand50.pendingContinuity = false
 				end
 			else
-				local EnteredAtMs11 = InGridBand50.enteredAtMs
-				local CurrentContinuousMs5 = InGridBand50.currentContinuousMs
+				local EnteredAtMs5 = InGridBand50.enteredAtMs
+				local CurrentContinuousMs4 = InGridBand50.currentContinuousMs
 				
-				if CurrentContinuousMs5 == nil then
-					if EnteredAtMs11 ~= nil then
-						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs11
-						InGridBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-						
-						if InGridBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-							InGridBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-						end
-						InGridBand50.enteredAtMs = nil
+				if CurrentContinuousMs4 == nil then
+					if EnteredAtMs5 ~= nil then
+						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs5
+						recordClosedWindow(InGridBand50, ImageBandRequiresAnEndTimestampDelta)
 					end
-				elseif EnteredAtMs11 ~= nil or InGridBand50.pendingContinuity then
-					InGridBand50.cumulativeMs += CurrentContinuousMs5
-					
-					if InGridBand50.maxContinuousMs < CurrentContinuousMs5 then
-						InGridBand50.maxContinuousMs = CurrentContinuousMs5
-					end
-					InGridBand50.enteredAtMs = nil
+				elseif EnteredAtMs5 ~= nil or InGridBand50.pendingContinuity then
+					recordClosedWindow(InGridBand50, CurrentContinuousMs4)
 					InGridBand50.currentContinuousMs = 0
 					InGridBand50.pendingContinuity = false
 				end
 			end
 			if FullscreenBand50.pendingContinuity then
-				local EnteredAtMs12 = FullscreenBand50.enteredAtMs
+				local EnteredAtMs = FullscreenBand50.enteredAtMs
 				local CurrentContinuousMs = FullscreenBand50.currentContinuousMs
 				
 				if CurrentContinuousMs == nil then
-					if EnteredAtMs12 ~= nil then
-						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs12
-						FullscreenBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-						
-						if FullscreenBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-							FullscreenBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-						end
-						FullscreenBand50.enteredAtMs = nil
+					if EnteredAtMs ~= nil then
+						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs
+						recordClosedWindow(FullscreenBand50, ImageBandRequiresAnEndTimestampDelta)
 					end
-				elseif EnteredAtMs12 ~= nil or FullscreenBand50.pendingContinuity then
-					FullscreenBand50.cumulativeMs += CurrentContinuousMs
-					
-					if FullscreenBand50.maxContinuousMs < CurrentContinuousMs then
-						FullscreenBand50.maxContinuousMs = CurrentContinuousMs
-					end
-					FullscreenBand50.enteredAtMs = nil
+				elseif EnteredAtMs ~= nil or FullscreenBand50.pendingContinuity then
+					recordClosedWindow(FullscreenBand50, CurrentContinuousMs)
 					FullscreenBand50.currentContinuousMs = 0
 					FullscreenBand50.pendingContinuity = false
 				end
 			else
-				local EnteredAtMs13 = FullscreenBand50.enteredAtMs
-				local CurrentContinuousMs6 = FullscreenBand50.currentContinuousMs
+				local EnteredAtMs6 = FullscreenBand50.enteredAtMs
+				local CurrentContinuousMs5 = FullscreenBand50.currentContinuousMs
 				
-				if CurrentContinuousMs6 == nil then
-					if EnteredAtMs13 ~= nil then
-						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs13
-						FullscreenBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-						
-						if FullscreenBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-							FullscreenBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-						end
-						FullscreenBand50.enteredAtMs = nil
+				if CurrentContinuousMs5 == nil then
+					if EnteredAtMs6 ~= nil then
+						local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs6
+						recordClosedWindow(FullscreenBand50, ImageBandRequiresAnEndTimestampDelta)
 					end
-				elseif EnteredAtMs13 ~= nil or FullscreenBand50.pendingContinuity then
-					FullscreenBand50.cumulativeMs += CurrentContinuousMs6
-					
-					if FullscreenBand50.maxContinuousMs < CurrentContinuousMs6 then
-						FullscreenBand50.maxContinuousMs = CurrentContinuousMs6
-					end
-					FullscreenBand50.enteredAtMs = nil
+				elseif EnteredAtMs6 ~= nil or FullscreenBand50.pendingContinuity then
+					recordClosedWindow(FullscreenBand50, CurrentContinuousMs5)
 					FullscreenBand50.currentContinuousMs = 0
 					FullscreenBand50.pendingContinuity = false
 				end
 			end
-			Video.lastSampleMs = EnteredAtMs
+			Video.lastSampleMs = LastSampleMs
 			Video.lastSnapshot = nil
 			
-			return List, false, false
+			return VideoProgressMilestones, false, false
 		else
 			if LastSnapshot.videoLengthMs ~= nil then
 				Video.lengthMs = LastSnapshot.videoLengthMs
@@ -1078,40 +870,29 @@ function SponsoredAdViewabilityStateModule:_advanceVideo(EnteredAtMs, LastRatio:
 			local PlaybackPositionMs1 = if LastSnapshot1 then LastSnapshot1.playbackPositionMs else nil
 			local LoopCount1 = if LastSnapshot1 then LastSnapshot1.loopCount else nil
 			local LengthMs: number = Video.lengthMs
-			local Largest = nil
-			
-			if PlaybackPositionMs1 == nil or PlaybackPositionMs == nil or LoopCount1 == nil or LoopCount == nil then
-				Largest = 0
-			elseif LoopCount < LoopCount1 then
-				Largest = 0
-			else
-				local LoopCountDelta = LoopCount - LoopCount1
-				Largest = if LoopCountDelta == 0 then math.max(0, PlaybackPositionMs - PlaybackPositionMs1) elseif LengthMs == nil or LengthMs <= 0 then 0 else math.max(0, LoopCountDelta * LengthMs + PlaybackPositionMs - PlaybackPositionMs1)
-			end
+			local ObservedVideoMovementMsResult: number = observedVideoMovementMs(PlaybackPositionMs1, PlaybackPositionMs, LoopCount1, LoopCount, LengthMs)
 			local IsLoopCountBelow: boolean = LastSnapshot1 ~= nil and LastSnapshot1.loopCount < LoopCount
 			local IsEndedCountBelow: boolean = EndedCount1 ~= nil and EndedCount < EndedCount1
 			local IsEndedCountBelow1: boolean = EndedCount1 ~= nil and (not IsEndedCountBelow and EndedCount1 < EndedCount)
 			local IsLoopCountBelow1: boolean = IsLoopCountBelow or IsEndedCountBelow1
 			local IsPlaying = LastSnapshot.isPlaying
-			local IsPlaying1 = LastSnapshot1 ~= nil and LastSnapshot1.isPlaying and (Largest > 0 and (not IsEndedCountBelow and (IsPlaying or IsEndedCountBelow1)))
+			local IsPlaying1 = LastSnapshot1 ~= nil and LastSnapshot1.isPlaying and (ObservedVideoMovementMsResult > 0 and (not IsEndedCountBelow and (IsPlaying or IsEndedCountBelow1)))
 			local NoIsEndedCountBelow1: boolean = IsPlaying1 and (IsPlaying and not IsEndedCountBelow1)
-			local EnteredAtMsDelta = if LastSampleMs == nil then 0 else EnteredAtMs - LastSampleMs
-			local Smallest: number = if IsPlaying1 then math.min(EnteredAtMsDelta, Largest) else 0
+			local LastSampleMsDelta = if LastSampleMs1 == nil then 0 else LastSampleMs - LastSampleMs1
+			local Smallest: number = if IsPlaying1 then math.min(LastSampleMsDelta, ObservedVideoMovementMsResult) else 0
 			local HasLatchedGeometry: boolean = IsEndedCountBelow1 and (IsPlaying1 and _latchedGeometry ~= nil)
 			local IsPlaying2 = IsPlaying or HasLatchedGeometry
 			
-			for _, value in { self._band30, self._band50, self._band100 } do
-				updateVideoBand(value, IsPlaying1, IsPlaying2, LastRatio, LastRatio1, Smallest, EnteredAtMs)
+			for _, Value in { self._band30, self._band50, self._band100 } do
+				updateVideoBand(Value, IsPlaying1, IsPlaying2, LastRatio, LastRatio1, Smallest, LastSampleMs)
 			end
-			local NoIsFullscreen: boolean = not IsFullscreen or InGridBand50.pendingContinuity == true
-			updateVideoBand(InGridBand50, IsPlaying1 and NoIsFullscreen, IsPlaying2 and NoIsFullscreen, LastRatio, LastRatio1, Smallest, EnteredAtMs)
-			local IsFullscreen1 = IsFullscreen or FullscreenBand50.pendingContinuity == true
-			updateVideoBand(FullscreenBand50, IsPlaying1 and IsFullscreen1, IsPlaying2 and IsFullscreen1, LastRatio, LastRatio1, Smallest, EnteredAtMs)
+			updateModeBand(InGridBand50, not IsFullscreen, IsPlaying1, IsPlaying2, LastRatio, LastRatio1, Smallest, LastSampleMs)
+			updateModeBand(FullscreenBand50, IsFullscreen, IsPlaying1, IsPlaying2, LastRatio, LastRatio1, Smallest, LastSampleMs)
 			
 			if IsPlaying1 then
 				Video.cumulativePlaytimeMs += Smallest
 				
-				if LastSnapshot1 ~= nil and (LastSnapshot1 ~= nil and (LastSnapshot1.isPlaying and LastSnapshot1.audioLevel > 0)) and (LastSnapshot ~= nil and (LastSnapshot.isPlaying and LastSnapshot.audioLevel > 0) or IsEndedCountBelow1) then
+				if LastSnapshot1 ~= nil and audioOn(LastSnapshot1) and (audioOn(LastSnapshot) or IsEndedCountBelow1) then
 					Video.cumulativeAudioPlaybackMs += Smallest
 					Video.maxAudioLevel = math.max(Video.maxAudioLevel, LastSnapshot1.audioLevel, LastSnapshot.audioLevel)
 					
@@ -1122,27 +903,29 @@ function SponsoredAdViewabilityStateModule:_advanceVideo(EnteredAtMs, LastRatio:
 			end
 			if (IsPlaying1 or IsLoopCountBelow1) and _latchedGeometry ~= nil then
 				local LengthMs1: number = Video.lengthMs
-				local ClampedValue: number = if IsLoopCountBelow1 then 100 elseif LengthMs1 == nil or LengthMs1 <= 0 then 0 else math.clamp(PlaybackPositionMs / LengthMs1 * 100, 0, 100)
-				for _, highestProgress in HighestProgresses do
-					if (Video.highestProgress == nil or Video.highestProgress < highestProgress) and highestProgress <= ClampedValue then
-						local VideoProgressMilestone = self:_buildVideoProgressMilestone(highestProgress, _latchedGeometry)
+				local VideoProgressPercentResult: number = videoProgressPercent(IsLoopCountBelow1, LengthMs1, PlaybackPositionMs)
+				
+				for _, HighestProgress in HighestProgresses do
+					if (Video.highestProgress == nil or Video.highestProgress < HighestProgress) and HighestProgress <= VideoProgressPercentResult then
+						local VideoProgressMilestone = self:_buildVideoProgressMilestone(HighestProgress, _latchedGeometry)
 						
 						if VideoProgressMilestone ~= nil then
-							Video.highestProgress = highestProgress
-							table.insert(List, VideoProgressMilestone)
+							Video.highestProgress = HighestProgress
+							table.insert(VideoProgressMilestones, VideoProgressMilestone)
 						end
 					end
 				end
 			end
-			Video.lastSampleMs = EnteredAtMs
+			Video.lastSampleMs = LastSampleMs
 			Video.lastSnapshot = LastSnapshot
 			
-			return List, NoIsEndedCountBelow1, HasLatchedGeometry
+			return VideoProgressMilestones, NoIsEndedCountBelow1, HasLatchedGeometry
 		end
 	end
 end
 
-function SponsoredAdViewabilityStateModule:transitionVideoSource(p1: number, p2)
+function Module:transitionVideoSource(p1: number, p2)
+	-- upvalues: recordClosedWindow (copy), preserveVideoBandAcrossSourceChange (copy)
 	local Video = self._video
 	local InGridBand50 = self._inGridBand50
 	local FullscreenBand50 = self._fullscreenBand50
@@ -1151,10 +934,10 @@ function SponsoredAdViewabilityStateModule:transitionVideoSource(p1: number, p2)
 	local Largest = math.max(p1, Video.lastSampleMs or self.startTimestampMs)
 	
 	if p2 then
-		for _, value in { self._band30, self._band50, self._band100 } do
-			if value.enteredAtMs ~= nil then
-				value.enteredAtMs = nil
-				value.pendingContinuity = true
+		for _, Value in { self._band30, self._band50, self._band100 } do
+			if Value.enteredAtMs ~= nil then
+				Value.enteredAtMs = nil
+				Value.pendingContinuity = true
 			end
 		end
 		if Video.isFullscreen then
@@ -1164,125 +947,69 @@ function SponsoredAdViewabilityStateModule:transitionVideoSource(p1: number, p2)
 			if CurrentContinuousMs == nil then
 				if EnteredAtMs ~= nil then
 					local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs
-					InGridBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-					
-					if InGridBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-						InGridBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-					end
-					InGridBand50.enteredAtMs = nil
+					recordClosedWindow(InGridBand50, ImageBandRequiresAnEndTimestampDelta)
 				end
 			elseif EnteredAtMs ~= nil or InGridBand50.pendingContinuity then
-				InGridBand50.cumulativeMs += CurrentContinuousMs
-				
-				if InGridBand50.maxContinuousMs < CurrentContinuousMs then
-					InGridBand50.maxContinuousMs = CurrentContinuousMs
-				end
-				InGridBand50.enteredAtMs = nil
+				recordClosedWindow(InGridBand50, CurrentContinuousMs)
 				InGridBand50.currentContinuousMs = 0
 				InGridBand50.pendingContinuity = false
 			end
-			if FullscreenBand50.enteredAtMs ~= nil then
-				FullscreenBand50.enteredAtMs = nil
-				FullscreenBand50.pendingContinuity = true
-			end
+			preserveVideoBandAcrossSourceChange(FullscreenBand50)
 		else
-			if InGridBand50.enteredAtMs ~= nil then
-				InGridBand50.enteredAtMs = nil
-				InGridBand50.pendingContinuity = true
-			end
+			preserveVideoBandAcrossSourceChange(InGridBand50)
 			local EnteredAtMs = FullscreenBand50.enteredAtMs
 			local CurrentContinuousMs = FullscreenBand50.currentContinuousMs
 			
 			if CurrentContinuousMs == nil then
 				if EnteredAtMs ~= nil then
 					local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs
-					FullscreenBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-					
-					if FullscreenBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-						FullscreenBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-					end
-					FullscreenBand50.enteredAtMs = nil
+					recordClosedWindow(FullscreenBand50, ImageBandRequiresAnEndTimestampDelta)
 				end
 			elseif EnteredAtMs ~= nil or FullscreenBand50.pendingContinuity then
-				FullscreenBand50.cumulativeMs += CurrentContinuousMs
-				
-				if FullscreenBand50.maxContinuousMs < CurrentContinuousMs then
-					FullscreenBand50.maxContinuousMs = CurrentContinuousMs
-				end
-				FullscreenBand50.enteredAtMs = nil
+				recordClosedWindow(FullscreenBand50, CurrentContinuousMs)
 				FullscreenBand50.currentContinuousMs = 0
 				FullscreenBand50.pendingContinuity = false
 			end
 		end
 	else
-		for _, value1 in { self._band30, self._band50, self._band100 } do
-			local EnteredAtMs1 = value1.enteredAtMs
-			local CurrentContinuousMs1 = value1.currentContinuousMs
+		for _, Value in { self._band30, self._band50, self._band100 } do
+			local EnteredAtMs1 = Value.enteredAtMs
+			local CurrentContinuousMs1 = Value.currentContinuousMs
 			
 			if CurrentContinuousMs1 == nil then
 				if EnteredAtMs1 ~= nil then
 					local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs1
-					value1.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-					
-					if value1.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-						value1.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-					end
-					value1.enteredAtMs = nil
+					recordClosedWindow(Value, ImageBandRequiresAnEndTimestampDelta)
 				end
-			elseif EnteredAtMs1 ~= nil or value1.pendingContinuity then
-				value1.cumulativeMs += CurrentContinuousMs1
-				
-				if value1.maxContinuousMs < CurrentContinuousMs1 then
-					value1.maxContinuousMs = CurrentContinuousMs1
-				end
-				value1.enteredAtMs = nil
-				value1.currentContinuousMs = 0
-				value1.pendingContinuity = false
+			elseif EnteredAtMs1 ~= nil or Value.pendingContinuity then
+				recordClosedWindow(Value, CurrentContinuousMs1)
+				Value.currentContinuousMs = 0
+				Value.pendingContinuity = false
 			end
 		end
 		local EnteredAtMs2 = InGridBand50.enteredAtMs
-		local CurrentContinuousMs2 = InGridBand50.currentContinuousMs
+		local CurrentContinuousMs = InGridBand50.currentContinuousMs
 		
-		if CurrentContinuousMs2 == nil then
+		if CurrentContinuousMs == nil then
 			if EnteredAtMs2 ~= nil then
 				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs2
-				InGridBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if InGridBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					InGridBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				InGridBand50.enteredAtMs = nil
+				recordClosedWindow(InGridBand50, ImageBandRequiresAnEndTimestampDelta)
 			end
 		elseif EnteredAtMs2 ~= nil or InGridBand50.pendingContinuity then
-			InGridBand50.cumulativeMs += CurrentContinuousMs2
-			
-			if InGridBand50.maxContinuousMs < CurrentContinuousMs2 then
-				InGridBand50.maxContinuousMs = CurrentContinuousMs2
-			end
-			InGridBand50.enteredAtMs = nil
+			recordClosedWindow(InGridBand50, CurrentContinuousMs)
 			InGridBand50.currentContinuousMs = 0
 			InGridBand50.pendingContinuity = false
 		end
 		local EnteredAtMs = FullscreenBand50.enteredAtMs
-		local CurrentContinuousMs = FullscreenBand50.currentContinuousMs
+		local CurrentContinuousMs2 = FullscreenBand50.currentContinuousMs
 		
-		if CurrentContinuousMs == nil then
+		if CurrentContinuousMs2 == nil then
 			if EnteredAtMs ~= nil then
 				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs
-				FullscreenBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if FullscreenBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					FullscreenBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				FullscreenBand50.enteredAtMs = nil
+				recordClosedWindow(FullscreenBand50, ImageBandRequiresAnEndTimestampDelta)
 			end
 		elseif EnteredAtMs ~= nil or FullscreenBand50.pendingContinuity then
-			FullscreenBand50.cumulativeMs += CurrentContinuousMs
-			
-			if FullscreenBand50.maxContinuousMs < CurrentContinuousMs then
-				FullscreenBand50.maxContinuousMs = CurrentContinuousMs
-			end
-			FullscreenBand50.enteredAtMs = nil
+			recordClosedWindow(FullscreenBand50, CurrentContinuousMs2)
 			FullscreenBand50.currentContinuousMs = 0
 			FullscreenBand50.pendingContinuity = false
 		end
@@ -1297,7 +1024,8 @@ function SponsoredAdViewabilityStateModule:transitionVideoSource(p1: number, p2)
 	self._lastRealEstate = 0
 end
 
-function SponsoredAdViewabilityStateModule:pause(_pausedAtMs: number)
+function Module:pause(_pausedAtMs: number)
+	-- upvalues: recordClosedWindow (copy)
 	local HasVideo = self._video ~= nil
 	
 	if HasVideo then
@@ -1319,68 +1047,38 @@ function SponsoredAdViewabilityStateModule:pause(_pausedAtMs: number)
 		if CurrentContinuousMs == nil then
 			if EnteredAtMs ~= nil then
 				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs
-				Band30.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band30.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band30.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band30.enteredAtMs = nil
+				recordClosedWindow(Band30, ImageBandRequiresAnEndTimestampDelta)
 			end
 		elseif EnteredAtMs ~= nil or Band30.pendingContinuity then
-			Band30.cumulativeMs += CurrentContinuousMs
-			
-			if Band30.maxContinuousMs < CurrentContinuousMs then
-				Band30.maxContinuousMs = CurrentContinuousMs
-			end
-			Band30.enteredAtMs = nil
+			recordClosedWindow(Band30, CurrentContinuousMs)
 			Band30.currentContinuousMs = 0
 			Band30.pendingContinuity = false
 		end
 		local Band50 = self._band50
 		local EnteredAtMs2 = Band50.enteredAtMs
-		local CurrentContinuousMs2 = Band50.currentContinuousMs
+		local CurrentContinuousMs1 = Band50.currentContinuousMs
 		
-		if CurrentContinuousMs2 == nil then
+		if CurrentContinuousMs1 == nil then
 			if EnteredAtMs2 ~= nil then
 				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs2
-				Band50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band50.enteredAtMs = nil
+				recordClosedWindow(Band50, ImageBandRequiresAnEndTimestampDelta)
 			end
 		elseif EnteredAtMs2 ~= nil or Band50.pendingContinuity then
-			Band50.cumulativeMs += CurrentContinuousMs2
-			
-			if Band50.maxContinuousMs < CurrentContinuousMs2 then
-				Band50.maxContinuousMs = CurrentContinuousMs2
-			end
-			Band50.enteredAtMs = nil
+			recordClosedWindow(Band50, CurrentContinuousMs1)
 			Band50.currentContinuousMs = 0
 			Band50.pendingContinuity = false
 		end
 		local Band100 = self._band100
 		local EnteredAtMs1 = Band100.enteredAtMs
-		local CurrentContinuousMs1 = Band100.currentContinuousMs
+		local CurrentContinuousMs2 = Band100.currentContinuousMs
 		
-		if CurrentContinuousMs1 == nil then
+		if CurrentContinuousMs2 == nil then
 			if EnteredAtMs1 ~= nil then
 				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs1
-				Band100.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band100.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band100.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band100.enteredAtMs = nil
+				recordClosedWindow(Band100, ImageBandRequiresAnEndTimestampDelta)
 			end
 		elseif EnteredAtMs1 ~= nil or Band100.pendingContinuity then
-			Band100.cumulativeMs += CurrentContinuousMs1
-			
-			if Band100.maxContinuousMs < CurrentContinuousMs1 then
-				Band100.maxContinuousMs = CurrentContinuousMs1
-			end
-			Band100.enteredAtMs = nil
+			recordClosedWindow(Band100, CurrentContinuousMs2)
 			Band100.currentContinuousMs = 0
 			Band100.pendingContinuity = false
 		end
@@ -1394,20 +1092,10 @@ function SponsoredAdViewabilityStateModule:pause(_pausedAtMs: number)
 			if CurrentContinuousMs3 == nil then
 				if EnteredAtMs3 ~= nil then
 					local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs3
-					InGridBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-					
-					if InGridBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-						InGridBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-					end
-					InGridBand50.enteredAtMs = nil
+					recordClosedWindow(InGridBand50, ImageBandRequiresAnEndTimestampDelta)
 				end
 			elseif EnteredAtMs3 ~= nil or InGridBand50.pendingContinuity then
-				InGridBand50.cumulativeMs += CurrentContinuousMs3
-				
-				if InGridBand50.maxContinuousMs < CurrentContinuousMs3 then
-					InGridBand50.maxContinuousMs = CurrentContinuousMs3
-				end
-				InGridBand50.enteredAtMs = nil
+				recordClosedWindow(InGridBand50, CurrentContinuousMs3)
 				InGridBand50.currentContinuousMs = 0
 				InGridBand50.pendingContinuity = false
 			end
@@ -1419,20 +1107,10 @@ function SponsoredAdViewabilityStateModule:pause(_pausedAtMs: number)
 			if CurrentContinuousMs4 == nil then
 				if EnteredAtMs4 ~= nil then
 					local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs4
-					FullscreenBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-					
-					if FullscreenBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-						FullscreenBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-					end
-					FullscreenBand50.enteredAtMs = nil
+					recordClosedWindow(FullscreenBand50, ImageBandRequiresAnEndTimestampDelta)
 				end
 			elseif EnteredAtMs4 ~= nil or FullscreenBand50.pendingContinuity then
-				FullscreenBand50.cumulativeMs += CurrentContinuousMs4
-				
-				if FullscreenBand50.maxContinuousMs < CurrentContinuousMs4 then
-					FullscreenBand50.maxContinuousMs = CurrentContinuousMs4
-				end
-				FullscreenBand50.enteredAtMs = nil
+				recordClosedWindow(FullscreenBand50, CurrentContinuousMs4)
 				FullscreenBand50.currentContinuousMs = 0
 				FullscreenBand50.pendingContinuity = false
 			end
@@ -1448,20 +1126,10 @@ function SponsoredAdViewabilityStateModule:pause(_pausedAtMs: number)
 		if CurrentContinuousMs1 == nil then
 			if EnteredAtMs1 ~= nil then
 				local ImageBandRequiresAnEndTimestampDelta = assert(_pausedAtMs, "image band requires an end timestamp") - EnteredAtMs1
-				Band30_1.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band30_1.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band30_1.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band30_1.enteredAtMs = nil
+				recordClosedWindow(Band30_1, ImageBandRequiresAnEndTimestampDelta)
 			end
 		elseif EnteredAtMs1 ~= nil or Band30_1.pendingContinuity then
-			Band30_1.cumulativeMs += CurrentContinuousMs1
-			
-			if Band30_1.maxContinuousMs < CurrentContinuousMs1 then
-				Band30_1.maxContinuousMs = CurrentContinuousMs1
-			end
-			Band30_1.enteredAtMs = nil
+			recordClosedWindow(Band30_1, CurrentContinuousMs1)
 			Band30_1.currentContinuousMs = 0
 			Band30_1.pendingContinuity = false
 		end
@@ -1472,44 +1140,24 @@ function SponsoredAdViewabilityStateModule:pause(_pausedAtMs: number)
 		if CurrentContinuousMs == nil then
 			if EnteredAtMs ~= nil then
 				local ImageBandRequiresAnEndTimestampDelta = assert(_pausedAtMs, "image band requires an end timestamp") - EnteredAtMs
-				Band50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band50.enteredAtMs = nil
+				recordClosedWindow(Band50, ImageBandRequiresAnEndTimestampDelta)
 			end
 		elseif EnteredAtMs ~= nil or Band50.pendingContinuity then
-			Band50.cumulativeMs += CurrentContinuousMs
-			
-			if Band50.maxContinuousMs < CurrentContinuousMs then
-				Band50.maxContinuousMs = CurrentContinuousMs
-			end
-			Band50.enteredAtMs = nil
+			recordClosedWindow(Band50, CurrentContinuousMs)
 			Band50.currentContinuousMs = 0
 			Band50.pendingContinuity = false
 		end
 		local Band100 = self._band100
 		local EnteredAtMs3 = Band100.enteredAtMs
-		local CurrentContinuousMs3 = Band100.currentContinuousMs
+		local CurrentContinuousMs5 = Band100.currentContinuousMs
 		
-		if CurrentContinuousMs3 == nil then
+		if CurrentContinuousMs5 == nil then
 			if EnteredAtMs3 ~= nil then
 				local ImageBandRequiresAnEndTimestampDelta = assert(_pausedAtMs, "image band requires an end timestamp") - EnteredAtMs3
-				Band100.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band100.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band100.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band100.enteredAtMs = nil
+				recordClosedWindow(Band100, ImageBandRequiresAnEndTimestampDelta)
 			end
 		elseif EnteredAtMs3 ~= nil or Band100.pendingContinuity then
-			Band100.cumulativeMs += CurrentContinuousMs3
-			
-			if Band100.maxContinuousMs < CurrentContinuousMs3 then
-				Band100.maxContinuousMs = CurrentContinuousMs3
-			end
-			Band100.enteredAtMs = nil
+			recordClosedWindow(Band100, CurrentContinuousMs5)
 			Band100.currentContinuousMs = 0
 			Band100.pendingContinuity = false
 		end
@@ -1517,7 +1165,7 @@ function SponsoredAdViewabilityStateModule:pause(_pausedAtMs: number)
 	self._pausedAtMs = _pausedAtMs
 end
 
-function SponsoredAdViewabilityStateModule:resume(_lastSampleMs: number)
+function Module:resume(_lastSampleMs: number)
 	local PausedAtMs: number = self._pausedAtMs
 	
 	if self._video ~= nil then
@@ -1535,11 +1183,11 @@ function SponsoredAdViewabilityStateModule:resume(_lastSampleMs: number)
 	self._lastRealEstate = 0
 end
 
-function SponsoredAdViewabilityStateModule:_advance_deprecated(EnteredAtMs, LastRatio, _latchedGeometry)
-	-- upvalues: MilestoneLabels (copy)
+function Module:_advance_deprecated(EnteredAtMs, LastRatio, _latchedGeometry)
+	-- upvalues: IabConfig (copy), recordClosedWindow (copy)
 	assert(not self._finalized, "advance called after finalize")
 	assert(self._pausedAtMs == nil, "advance called while paused")
-	local t = {}
+	local T = {}
 	
 	if _latchedGeometry ~= nil then
 		self:_classifyDisplayOnce(_latchedGeometry.adSize)
@@ -1559,20 +1207,10 @@ function SponsoredAdViewabilityStateModule:_advance_deprecated(EnteredAtMs, Last
 		if CurrentContinuousMs == nil then
 			if EnteredAtMs1 ~= nil then
 				local ImageBandRequiresAnEndTimestampDelta = assert(EnteredAtMs, "image band requires an end timestamp") - EnteredAtMs1
-				Band30.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band30.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band30.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band30.enteredAtMs = nil
+				recordClosedWindow(Band30, ImageBandRequiresAnEndTimestampDelta)
 			end
 		elseif EnteredAtMs1 ~= nil or Band30.pendingContinuity then
-			Band30.cumulativeMs += CurrentContinuousMs
-			
-			if Band30.maxContinuousMs < CurrentContinuousMs then
-				Band30.maxContinuousMs = CurrentContinuousMs
-			end
-			Band30.enteredAtMs = nil
+			recordClosedWindow(Band30, CurrentContinuousMs)
 			Band30.currentContinuousMs = 0
 			Band30.pendingContinuity = false
 		end
@@ -1590,20 +1228,10 @@ function SponsoredAdViewabilityStateModule:_advance_deprecated(EnteredAtMs, Last
 		if CurrentContinuousMs == nil then
 			if EnteredAtMs2 ~= nil then
 				local ImageBandRequiresAnEndTimestampDelta = assert(EnteredAtMs, "image band requires an end timestamp") - EnteredAtMs2
-				Band50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band50.enteredAtMs = nil
+				recordClosedWindow(Band50, ImageBandRequiresAnEndTimestampDelta)
 			end
 		elseif EnteredAtMs2 ~= nil or Band50.pendingContinuity then
-			Band50.cumulativeMs += CurrentContinuousMs
-			
-			if Band50.maxContinuousMs < CurrentContinuousMs then
-				Band50.maxContinuousMs = CurrentContinuousMs
-			end
-			Band50.enteredAtMs = nil
+			recordClosedWindow(Band50, CurrentContinuousMs)
 			Band50.currentContinuousMs = 0
 			Band50.pendingContinuity = false
 		end
@@ -1621,131 +1249,91 @@ function SponsoredAdViewabilityStateModule:_advance_deprecated(EnteredAtMs, Last
 		if CurrentContinuousMs == nil then
 			if EnteredAtMs3 ~= nil then
 				local ImageBandRequiresAnEndTimestampDelta = assert(EnteredAtMs, "image band requires an end timestamp") - EnteredAtMs3
-				Band100.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band100.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band100.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band100.enteredAtMs = nil
+				recordClosedWindow(Band100, ImageBandRequiresAnEndTimestampDelta)
 			end
 		elseif EnteredAtMs3 ~= nil or Band100.pendingContinuity then
-			Band100.cumulativeMs += CurrentContinuousMs
-			
-			if Band100.maxContinuousMs < CurrentContinuousMs then
-				Band100.maxContinuousMs = CurrentContinuousMs
-			end
-			Band100.enteredAtMs = nil
+			recordClosedWindow(Band100, CurrentContinuousMs)
 			Band100.currentContinuousMs = 0
 			Band100.pendingContinuity = false
 		end
 	end
 	if _latchedGeometry == nil then
-		return t
+		return T
 	end
 	local DisplayLabel = self._displayLabel
 	
 	if DisplayLabel ~= nil then
-		self:_tryFire(if DisplayLabel == MilestoneLabels.IabDisplayLarge then self._band30 else self._band50, DisplayLabel, EnteredAtMs, _latchedGeometry, t)
+		self:_tryFire(if DisplayLabel == IabConfig.IabDisplayLarge then self._band30 else self._band50, DisplayLabel, EnteredAtMs, _latchedGeometry, T)
 	end
-	self:_tryFire(self._band100, MilestoneLabels.FullView, EnteredAtMs, _latchedGeometry, t)
+	self:_tryFire(self._band100, IabConfig.FullView, EnteredAtMs, _latchedGeometry, T)
 	
-	return t
+	return T
 end
 
-function SponsoredAdViewabilityStateModule:advance(EnteredAtMs, LastRatio, _latchedGeometry, LastSnapshot, Enabled)
-	-- upvalues: MilestoneLabels (copy)
+function Module:advance(LastSampleMs, LastRatio, _latchedGeometry, LastSnapshot, Enabled)
+	-- upvalues: IabConfig (copy), recordClosedWindow (copy)
 	if self._video == nil then
-		return self:_advance_deprecated(EnteredAtMs, LastRatio, _latchedGeometry)
+		return self:_advance_deprecated(LastSampleMs, LastRatio, _latchedGeometry)
 	end
-	local t = {}
+	local T = {}
 	
-	if self._finalized or self._pausedAtMs ~= nil or EnteredAtMs < (self._lastSampleMs or self.startTimestampMs) then
-		return t, {}
+	if self._finalized or self._pausedAtMs ~= nil or LastSampleMs < (self._lastSampleMs or self.startTimestampMs) then
+		return T, {}
 	end
 	if _latchedGeometry ~= nil then
 		self._latchedGeometry = _latchedGeometry
 	end
 	local LastRatio1 = self._lastRatio
-	self:_accumulate(EnteredAtMs, LastRatio, _latchedGeometry)
-	local AdvanceVideoResult, AdvanceVideoResult2, AdvanceVideoResult3 = self:_advanceVideo(EnteredAtMs, LastRatio1, LastRatio, _latchedGeometry, LastSnapshot, Enabled == true)
+	self:_accumulate(LastSampleMs, LastRatio, _latchedGeometry)
+	local AdvanceVideoResult, AdvanceVideoResult2, AdvanceVideoResult3 = self:_advanceVideo(LastSampleMs, LastRatio1, LastRatio, _latchedGeometry, LastSnapshot, Enabled == true)
 	
 	if _latchedGeometry == nil then
-		return t, AdvanceVideoResult
+		return T, AdvanceVideoResult
 	end
 	if AdvanceVideoResult2 or AdvanceVideoResult3 then
-		self:_tryFire(self._band50, MilestoneLabels.IabVideoStandard, EnteredAtMs, _latchedGeometry, t, 2000)
-		self:_tryFire(self._band100, MilestoneLabels.FullViewVideo, EnteredAtMs, _latchedGeometry, t, 1000)
+		self:_tryFire(self._band50, IabConfig.IabVideoStandard, LastSampleMs, _latchedGeometry, T, 2000)
+		self:_tryFire(self._band100, IabConfig.FullViewVideo, LastSampleMs, _latchedGeometry, T, 1000)
 	end
 	if AdvanceVideoResult3 then
 		local Band30 = self._band30
-		local EnteredAtMs1 = Band30.enteredAtMs
+		local EnteredAtMs = Band30.enteredAtMs
 		local CurrentContinuousMs = Band30.currentContinuousMs
 		
 		if CurrentContinuousMs == nil then
-			if EnteredAtMs1 ~= nil then
-				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs1
-				Band30.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band30.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band30.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band30.enteredAtMs = nil
+			if EnteredAtMs ~= nil then
+				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs
+				recordClosedWindow(Band30, ImageBandRequiresAnEndTimestampDelta)
 			end
-		elseif EnteredAtMs1 ~= nil or Band30.pendingContinuity then
-			Band30.cumulativeMs += CurrentContinuousMs
-			
-			if Band30.maxContinuousMs < CurrentContinuousMs then
-				Band30.maxContinuousMs = CurrentContinuousMs
-			end
-			Band30.enteredAtMs = nil
+		elseif EnteredAtMs ~= nil or Band30.pendingContinuity then
+			recordClosedWindow(Band30, CurrentContinuousMs)
 			Band30.currentContinuousMs = 0
 			Band30.pendingContinuity = false
 		end
 		local Band50 = self._band50
-		local EnteredAtMs2 = Band50.enteredAtMs
+		local EnteredAtMs1 = Band50.enteredAtMs
 		local CurrentContinuousMs1 = Band50.currentContinuousMs
 		
 		if CurrentContinuousMs1 == nil then
-			if EnteredAtMs2 ~= nil then
-				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs2
-				Band50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-				
-				if Band50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-					Band50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-				end
-				Band50.enteredAtMs = nil
+			if EnteredAtMs1 ~= nil then
+				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs1
+				recordClosedWindow(Band50, ImageBandRequiresAnEndTimestampDelta)
 			end
-		elseif EnteredAtMs2 ~= nil or Band50.pendingContinuity then
-			Band50.cumulativeMs += CurrentContinuousMs1
-			
-			if Band50.maxContinuousMs < CurrentContinuousMs1 then
-				Band50.maxContinuousMs = CurrentContinuousMs1
-			end
-			Band50.enteredAtMs = nil
+		elseif EnteredAtMs1 ~= nil or Band50.pendingContinuity then
+			recordClosedWindow(Band50, CurrentContinuousMs1)
 			Band50.currentContinuousMs = 0
 			Band50.pendingContinuity = false
 		end
 		local Band100 = self._band100
-		local EnteredAtMs3 = Band100.enteredAtMs
+		local EnteredAtMs2 = Band100.enteredAtMs
 		local CurrentContinuousMs2 = Band100.currentContinuousMs
 		
 		if CurrentContinuousMs2 == nil then
-			if EnteredAtMs3 ~= nil then
-				local ImageBandRequiresAnEndTimestampDelta2 = assert(nil, "image band requires an end timestamp") - EnteredAtMs3
-				Band100.cumulativeMs += ImageBandRequiresAnEndTimestampDelta2
-				
-				if Band100.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta2 then
-					Band100.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta2
-				end
-				Band100.enteredAtMs = nil
+			if EnteredAtMs2 ~= nil then
+				local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs2
+				recordClosedWindow(Band100, ImageBandRequiresAnEndTimestampDelta)
 			end
-		elseif EnteredAtMs3 ~= nil or Band100.pendingContinuity then
-			Band100.cumulativeMs += CurrentContinuousMs2
-			
-			if Band100.maxContinuousMs < CurrentContinuousMs2 then
-				Band100.maxContinuousMs = CurrentContinuousMs2
-			end
-			Band100.enteredAtMs = nil
+		elseif EnteredAtMs2 ~= nil or Band100.pendingContinuity then
+			recordClosedWindow(Band100, CurrentContinuousMs2)
 			Band100.currentContinuousMs = 0
 			Band100.pendingContinuity = false
 		end
@@ -1753,60 +1341,41 @@ function SponsoredAdViewabilityStateModule:advance(EnteredAtMs, LastRatio, _latc
 		local FullscreenBand50 = self._fullscreenBand50
 		
 		if InGridBand50 ~= nil then
-			local EnteredAtMs4 = InGridBand50.enteredAtMs
+			local EnteredAtMs3 = InGridBand50.enteredAtMs
 			local CurrentContinuousMs3 = InGridBand50.currentContinuousMs
 			
 			if CurrentContinuousMs3 == nil then
-				if EnteredAtMs4 ~= nil then
-					local ImageBandRequiresAnEndTimestampDelta1 = assert(nil, "image band requires an end timestamp") - EnteredAtMs4
-					InGridBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta1
-					
-					if InGridBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta1 then
-						InGridBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta1
-					end
-					InGridBand50.enteredAtMs = nil
+				if EnteredAtMs3 ~= nil then
+					local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs3
+					recordClosedWindow(InGridBand50, ImageBandRequiresAnEndTimestampDelta)
 				end
-			elseif EnteredAtMs4 ~= nil or InGridBand50.pendingContinuity then
-				InGridBand50.cumulativeMs += CurrentContinuousMs3
-				
-				if InGridBand50.maxContinuousMs < CurrentContinuousMs3 then
-					InGridBand50.maxContinuousMs = CurrentContinuousMs3
-				end
-				InGridBand50.enteredAtMs = nil
+			elseif EnteredAtMs3 ~= nil or InGridBand50.pendingContinuity then
+				recordClosedWindow(InGridBand50, CurrentContinuousMs3)
 				InGridBand50.currentContinuousMs = 0
 				InGridBand50.pendingContinuity = false
 			end
 		end
 		if FullscreenBand50 ~= nil then
-			local EnteredAtMs5 = FullscreenBand50.enteredAtMs
+			local EnteredAtMs4 = FullscreenBand50.enteredAtMs
 			local CurrentContinuousMs4 = FullscreenBand50.currentContinuousMs
 			
 			if CurrentContinuousMs4 == nil then
-				if EnteredAtMs5 ~= nil then
-					local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs5
-					FullscreenBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-					
-					if FullscreenBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-						FullscreenBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-					end
-					FullscreenBand50.enteredAtMs = nil
+				if EnteredAtMs4 ~= nil then
+					local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs4
+					recordClosedWindow(FullscreenBand50, ImageBandRequiresAnEndTimestampDelta)
 				end
-			elseif EnteredAtMs5 ~= nil or FullscreenBand50.pendingContinuity then
-				FullscreenBand50.cumulativeMs += CurrentContinuousMs4
-				
-				if FullscreenBand50.maxContinuousMs < CurrentContinuousMs4 then
-					FullscreenBand50.maxContinuousMs = CurrentContinuousMs4
-				end
-				FullscreenBand50.enteredAtMs = nil
+			elseif EnteredAtMs4 ~= nil or FullscreenBand50.pendingContinuity then
+				recordClosedWindow(FullscreenBand50, CurrentContinuousMs4)
 				FullscreenBand50.currentContinuousMs = 0
 				FullscreenBand50.pendingContinuity = false
 			end
 		end
 	end
-	return t, AdvanceVideoResult
+	return T, AdvanceVideoResult
 end
 
-function SponsoredAdViewabilityStateModule:_finalize_deprecated(ViewabilitySessionEndTimestampMs)
+function Module:_finalize_deprecated(ViewabilitySessionEndTimestampMs)
+	-- upvalues: recordClosedWindow (copy)
 	assert(not self._finalized, "finalize called more than once on the same session")
 	self._finalized = true
 	self:_accumulate(ViewabilitySessionEndTimestampMs, self._lastRatio, self._latchedGeometry)
@@ -1817,20 +1386,10 @@ function SponsoredAdViewabilityStateModule:_finalize_deprecated(ViewabilitySessi
 	if CurrentContinuousMs == nil then
 		if EnteredAtMs ~= nil then
 			local ImageBandRequiresAnEndTimestampDelta = assert(ViewabilitySessionEndTimestampMs, "image band requires an end timestamp") - EnteredAtMs
-			Band30.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-			
-			if Band30.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-				Band30.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-			end
-			Band30.enteredAtMs = nil
+			recordClosedWindow(Band30, ImageBandRequiresAnEndTimestampDelta)
 		end
 	elseif EnteredAtMs ~= nil or Band30.pendingContinuity then
-		Band30.cumulativeMs += CurrentContinuousMs
-		
-		if Band30.maxContinuousMs < CurrentContinuousMs then
-			Band30.maxContinuousMs = CurrentContinuousMs
-		end
-		Band30.enteredAtMs = nil
+		recordClosedWindow(Band30, CurrentContinuousMs)
 		Band30.currentContinuousMs = 0
 		Band30.pendingContinuity = false
 	end
@@ -1841,20 +1400,10 @@ function SponsoredAdViewabilityStateModule:_finalize_deprecated(ViewabilitySessi
 	if CurrentContinuousMs1 == nil then
 		if EnteredAtMs1 ~= nil then
 			local ImageBandRequiresAnEndTimestampDelta = assert(ViewabilitySessionEndTimestampMs, "image band requires an end timestamp") - EnteredAtMs1
-			Band50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-			
-			if Band50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-				Band50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-			end
-			Band50.enteredAtMs = nil
+			recordClosedWindow(Band50, ImageBandRequiresAnEndTimestampDelta)
 		end
 	elseif EnteredAtMs1 ~= nil or Band50.pendingContinuity then
-		Band50.cumulativeMs += CurrentContinuousMs1
-		
-		if Band50.maxContinuousMs < CurrentContinuousMs1 then
-			Band50.maxContinuousMs = CurrentContinuousMs1
-		end
-		Band50.enteredAtMs = nil
+		recordClosedWindow(Band50, CurrentContinuousMs1)
 		Band50.currentContinuousMs = 0
 		Band50.pendingContinuity = false
 	end
@@ -1865,20 +1414,10 @@ function SponsoredAdViewabilityStateModule:_finalize_deprecated(ViewabilitySessi
 	if CurrentContinuousMs2 == nil then
 		if EnteredAtMs2 ~= nil then
 			local ImageBandRequiresAnEndTimestampDelta = assert(ViewabilitySessionEndTimestampMs, "image band requires an end timestamp") - EnteredAtMs2
-			Band100.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-			
-			if Band100.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-				Band100.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-			end
-			Band100.enteredAtMs = nil
+			recordClosedWindow(Band100, ImageBandRequiresAnEndTimestampDelta)
 		end
 	elseif EnteredAtMs2 ~= nil or Band100.pendingContinuity then
-		Band100.cumulativeMs += CurrentContinuousMs2
-		
-		if Band100.maxContinuousMs < CurrentContinuousMs2 then
-			Band100.maxContinuousMs = CurrentContinuousMs2
-		end
-		Band100.enteredAtMs = nil
+		recordClosedWindow(Band100, CurrentContinuousMs2)
 		Band100.currentContinuousMs = 0
 		Band100.pendingContinuity = false
 	end
@@ -1918,8 +1457,8 @@ function SponsoredAdViewabilityStateModule:_finalize_deprecated(ViewabilitySessi
 	}
 end
 
-function SponsoredAdViewabilityStateModule:finalize(ViewabilitySessionEndTimestampMs: number)
-	-- upvalues: copyGeometry (copy)
+function Module:finalize(ViewabilitySessionEndTimestampMs: number)
+	-- upvalues: copyGeometry (copy), recordClosedWindow (copy)
 	if self._video == nil then
 		return self:_finalize_deprecated(ViewabilitySessionEndTimestampMs)
 	end
@@ -1946,20 +1485,10 @@ function SponsoredAdViewabilityStateModule:finalize(ViewabilitySessionEndTimesta
 	if CurrentContinuousMs == nil then
 		if EnteredAtMs ~= nil then
 			local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs
-			Band30.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-			
-			if Band30.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-				Band30.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-			end
-			Band30.enteredAtMs = nil
+			recordClosedWindow(Band30, ImageBandRequiresAnEndTimestampDelta)
 		end
 	elseif EnteredAtMs ~= nil or Band30.pendingContinuity then
-		Band30.cumulativeMs += CurrentContinuousMs
-		
-		if Band30.maxContinuousMs < CurrentContinuousMs then
-			Band30.maxContinuousMs = CurrentContinuousMs
-		end
-		Band30.enteredAtMs = nil
+		recordClosedWindow(Band30, CurrentContinuousMs)
 		Band30.currentContinuousMs = 0
 		Band30.pendingContinuity = false
 	end
@@ -1970,20 +1499,10 @@ function SponsoredAdViewabilityStateModule:finalize(ViewabilitySessionEndTimesta
 	if CurrentContinuousMs1 == nil then
 		if EnteredAtMs1 ~= nil then
 			local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs1
-			Band50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-			
-			if Band50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-				Band50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-			end
-			Band50.enteredAtMs = nil
+			recordClosedWindow(Band50, ImageBandRequiresAnEndTimestampDelta)
 		end
 	elseif EnteredAtMs1 ~= nil or Band50.pendingContinuity then
-		Band50.cumulativeMs += CurrentContinuousMs1
-		
-		if Band50.maxContinuousMs < CurrentContinuousMs1 then
-			Band50.maxContinuousMs = CurrentContinuousMs1
-		end
-		Band50.enteredAtMs = nil
+		recordClosedWindow(Band50, CurrentContinuousMs1)
 		Band50.currentContinuousMs = 0
 		Band50.pendingContinuity = false
 	end
@@ -1994,66 +1513,36 @@ function SponsoredAdViewabilityStateModule:finalize(ViewabilitySessionEndTimesta
 	if CurrentContinuousMs2 == nil then
 		if EnteredAtMs2 ~= nil then
 			local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs2
-			Band100.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-			
-			if Band100.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-				Band100.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-			end
-			Band100.enteredAtMs = nil
+			recordClosedWindow(Band100, ImageBandRequiresAnEndTimestampDelta)
 		end
 	elseif EnteredAtMs2 ~= nil or Band100.pendingContinuity then
-		Band100.cumulativeMs += CurrentContinuousMs2
-		
-		if Band100.maxContinuousMs < CurrentContinuousMs2 then
-			Band100.maxContinuousMs = CurrentContinuousMs2
-		end
-		Band100.enteredAtMs = nil
+		recordClosedWindow(Band100, CurrentContinuousMs2)
 		Band100.currentContinuousMs = 0
 		Band100.pendingContinuity = false
 	end
 	local EnteredAtMs21 = InGridBand50.enteredAtMs
-	local CurrentContinuousMs21 = InGridBand50.currentContinuousMs
+	local CurrentContinuousMs3 = InGridBand50.currentContinuousMs
 	
-	if CurrentContinuousMs21 == nil then
+	if CurrentContinuousMs3 == nil then
 		if EnteredAtMs21 ~= nil then
 			local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs21
-			InGridBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-			
-			if InGridBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-				InGridBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-			end
-			InGridBand50.enteredAtMs = nil
+			recordClosedWindow(InGridBand50, ImageBandRequiresAnEndTimestampDelta)
 		end
 	elseif EnteredAtMs21 ~= nil or InGridBand50.pendingContinuity then
-		InGridBand50.cumulativeMs += CurrentContinuousMs21
-		
-		if InGridBand50.maxContinuousMs < CurrentContinuousMs21 then
-			InGridBand50.maxContinuousMs = CurrentContinuousMs21
-		end
-		InGridBand50.enteredAtMs = nil
+		recordClosedWindow(InGridBand50, CurrentContinuousMs3)
 		InGridBand50.currentContinuousMs = 0
 		InGridBand50.pendingContinuity = false
 	end
 	local EnteredAtMs3 = FullscreenBand50.enteredAtMs
-	local CurrentContinuousMs3 = FullscreenBand50.currentContinuousMs
+	local CurrentContinuousMs4 = FullscreenBand50.currentContinuousMs
 	
-	if CurrentContinuousMs3 == nil then
+	if CurrentContinuousMs4 == nil then
 		if EnteredAtMs3 ~= nil then
 			local ImageBandRequiresAnEndTimestampDelta = assert(nil, "image band requires an end timestamp") - EnteredAtMs3
-			FullscreenBand50.cumulativeMs += ImageBandRequiresAnEndTimestampDelta
-			
-			if FullscreenBand50.maxContinuousMs < ImageBandRequiresAnEndTimestampDelta then
-				FullscreenBand50.maxContinuousMs = ImageBandRequiresAnEndTimestampDelta
-			end
-			FullscreenBand50.enteredAtMs = nil
+			recordClosedWindow(FullscreenBand50, ImageBandRequiresAnEndTimestampDelta)
 		end
 	elseif EnteredAtMs3 ~= nil or FullscreenBand50.pendingContinuity then
-		FullscreenBand50.cumulativeMs += CurrentContinuousMs3
-		
-		if FullscreenBand50.maxContinuousMs < CurrentContinuousMs3 then
-			FullscreenBand50.maxContinuousMs = CurrentContinuousMs3
-		end
-		FullscreenBand50.enteredAtMs = nil
+		recordClosedWindow(FullscreenBand50, CurrentContinuousMs4)
 		FullscreenBand50.currentContinuousMs = 0
 		FullscreenBand50.pendingContinuity = false
 	end
@@ -2065,7 +1554,7 @@ function SponsoredAdViewabilityStateModule:finalize(ViewabilitySessionEndTimesta
 	if PausedAtMs ~= nil then
 		PausedDurationMs += Largest - PausedAtMs
 	end
-	local config = {
+	local Data = {
 		geometry = if LatchedGeometry == nil then {
 			adSize = Vector2.zero,
 			viewportBounds = { min = Vector2.zero, max = Vector2.zero }
@@ -2094,12 +1583,12 @@ function SponsoredAdViewabilityStateModule:finalize(ViewabilitySessionEndTimesta
 		cumulativeInGridViewDurationMs = InGridBand50.cumulativeMs,
 		cumulativeFullScreenViewDurationMs = FullscreenBand50.cumulativeMs
 	}
-	self._terminalSnapshot = config
+	self._terminalSnapshot = Data
 	
-	return config
+	return Data
 end
 
-SponsoredAdViewabilityStateModule.MilestoneLabels = MilestoneLabels
-SponsoredAdViewabilityStateModule.MilestoneDurationMs = 1000
+Module.MilestoneLabels = IabConfig
+Module.MilestoneDurationMs = 1000
 
-return SponsoredAdViewabilityStateModule
+return Module

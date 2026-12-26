@@ -1,6 +1,9 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Success, Result = pcall(GuiService.GetNotificationTypeList, GuiService)
-local config = {
+local Config = {
 	VIEW_PROFILE = 0,
 	REPORT_ABUSE = 1,
 	VIEW_GAME_DETAILS = 2,
@@ -43,4 +46,4 @@ local config = {
 	POST_PURCHASE = 44
 }
 
-return Success and Result or config
+return Success and Result or Config

@@ -1,4 +1,7 @@
-﻿local list = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local List = {
 	"ChinRaiser", "ChinRaiserUpperLip", "Corrugator", "EyesLookDown",
 	"EyesLookLeft", "EyesLookRight", "EyesLookUp", "FlatPucker", "Funneler",
 	"JawDrop", "JawLeft", "JawRight", "LeftBrowLowerer", "LeftCheekPuff",
@@ -15,10 +18,10 @@
 }
 
 local function storeFaceControls(FaceControls)
-	-- upvalues: list (copy)
-	for _, value in list do
-		local FaceControl = FaceControls[value]
-		FaceControls:SetAttribute("Scene3DFace_" .. value, if type(FaceControl) == "number" and FaceControl ~= 0 then FaceControl else nil)
+	-- upvalues: List (copy)
+	for _, Value in List do
+		local FaceControl = FaceControls[Value]
+		FaceControls:SetAttribute("Scene3DFace_" .. Value, if type(FaceControl) == "number" and FaceControl ~= 0 then FaceControl else nil)
 	end
 end
 
@@ -35,5 +38,5 @@ return {
 			end
 		end
 	end,
-	FACS_PROPERTIES = list
+	FACS_PROPERTIES = List
 }

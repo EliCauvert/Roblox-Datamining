@@ -1,9 +1,13 @@
-﻿local ContextActionService = game:GetService("ContextActionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local SwitchServer = script:FindFirstAncestor("SwitchServer")
 local Parent = SwitchServer.Parent
 local RunService = game:GetService("RunService")
 local FoundationModule = require(Parent.Foundation)
+local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local InputHandlersModule = require(Parent.InputHandlers)
@@ -13,11 +17,11 @@ local Dialog = FoundationModule.Dialog
 local DialogSize = FoundationModule.Enums.DialogSize
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local Orientation = FoundationModule.Enums.Orientation
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack
 }
 local LaunchGameFunction = require(Parent.GameLaunch).LaunchGame
@@ -28,7 +32,7 @@ local SwitchServerTelemetryModule = require(SwitchServer.Telemetry.SwitchServerT
 local FFlagUseTeleportForLuaSwitchServerImplModule = require(SwitchServer.Flags.FFlagUseTeleportForLuaSwitchServerImpl)
 local FFlagUseMultipleServerIdsForSwitchServerModule = require(SwitchServer.Flags.FFlagUseMultipleServerIdsForSwitchServer)
 
-local function _()
+local function simpleLeaveGame() --[[ Line: 54 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: GuiService (copy), RunService (copy)
 	GuiService.SelectedCoreObject = nil
 	RunService.RenderStepped:Wait()
@@ -37,7 +41,7 @@ local function _()
 end
 
 local function SwitchServerConfirmationDialog(p1)
-	-- upvalues: UseLocalizationFunction (copy), ConstantsModule (copy), ReactModule (copy), SwitchServerTelemetryModule (copy), FFlagUseTeleportForLuaSwitchServerImplModule (copy), FFlagUseMultipleServerIdsForSwitchServerModule (copy), CallTeleportSwitchServerModule (copy), RecentServerHistoryModule (copy), LaunchGameFunction (copy), Default (copy), GuiService (copy), RunService (copy), ContextActionService (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), Dialog (copy), DialogSize (copy), Orientation (copy), ButtonVariant (copy)
+	-- upvalues: UseLocalizationFunction (copy), ConstantsModule (copy), ReactModule (copy), SwitchServerTelemetryModule (copy), FFlagUseTeleportForLuaSwitchServerImplModule (copy), FFlagUseMultipleServerIdsForSwitchServerModule (copy), CallTeleportSwitchServerModule (copy), RecentServerHistoryModule (copy), LaunchGameFunction (copy), Default (copy), GuiService (copy), RunService (copy), ContextActionService (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), Dialog (copy), DialogSize (copy), Orientation (copy), ButtonVariant (copy), simpleLeaveGame (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		title = ConstantsModule.CONFIRMATION.TITLE,
 		body = ConstantsModule.CONFIRMATION.BODY,
@@ -45,22 +49,15 @@ local function SwitchServerConfirmationDialog(p1)
 		cancel = ConstantsModule.CONFIRMATION.CANCEL
 	})
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: SwitchServerTelemetryModule (upval), p1 (copy), FFlagUseTeleportForLuaSwitchServerImplModule (upval), FFlagUseMultipleServerIdsForSwitchServerModule (upval), CallTeleportSwitchServerModule (upval), RecentServerHistoryModule (upval), LaunchGameFunction (upval), ConstantsModule (upval), Default (upval), GuiService (upval), RunService (upval)
+		-- upvalues: SwitchServerTelemetryModule (upval), p1 (copy), FFlagUseTeleportForLuaSwitchServerImplModule (upval), FFlagUseMultipleServerIdsForSwitchServerModule (upval), CallTeleportSwitchServerModule (upval), RecentServerHistoryModule (upval), LaunchGameFunction (upval), ConstantsModule (upval), Default (upval), GuiService (upval), RunService (upval), simpleLeaveGame (upval)
 		SwitchServerTelemetryModule.sendSwitchServerConfirmationActions({ event_type = "confirm" })
 		p1.setSwitchServerConfirmationOpen(false)
 		
 		if not FFlagUseTeleportForLuaSwitchServerImplModule or not game:GetEngineFeature("SwitchServerAvailable") then
 			LaunchGameFunction(tostring(game.PlaceId), ConstantsModule.REFERRAL_PAGE, { gameIdToExclude = tostring(game.JobId) }, Default, ConstantsModule.SOURCE)
-			GuiService.SelectedCoreObject = nil
-			RunService.RenderStepped:Wait()
-			RunService.RenderStepped:Wait()
-			game:Shutdown()
-			
-			return
+			simpleLeaveGame()
 		elseif FFlagUseMultipleServerIdsForSwitchServerModule then
 			CallTeleportSwitchServerModule(RecentServerHistoryModule.default:getRecentServerIds())
-			
-			return
 		else
 			CallTeleportSwitchServerModule()
 		end
@@ -76,8 +73,6 @@ local function SwitchServerConfirmationDialog(p1)
 			UseRefResult.current = true
 			SwitchServerTelemetryModule.sendSwitchServerConfirmationActions({ event_type = "cancel" })
 			p1.setSwitchServerConfirmationOpen(false)
-			
-			return
 		end
 	end, { p1.setSwitchServerConfirmationOpen })
 	ReactModule.useEffect(function()
@@ -111,7 +106,7 @@ local function SwitchServerConfirmationDialog(p1)
 		ref = UseFocusRootFunction({
 			isAutoFocusRoot = true,
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-			eventMap = EventMap,
+			eventMap = Map,
 			eventHandlers = ReactModule.useMemo(function()
 				-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseResult1 (copy)
 				return {

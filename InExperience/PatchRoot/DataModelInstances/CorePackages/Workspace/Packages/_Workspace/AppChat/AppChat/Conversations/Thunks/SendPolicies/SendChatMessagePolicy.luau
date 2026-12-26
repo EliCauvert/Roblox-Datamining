@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local Immutable = require(Parent.AppCommonLib).Immutable
 local MessageModelModule = require(AppChat.Models.MessageModel)
@@ -20,20 +23,20 @@ local FFlagAppChatCoalesceSendMessageWritesModule = require(AppChat.Flags.FFlagA
 local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local FFlagAppChatMessageTTIMilestonesModule = require(AppChat.Flags.FFlagAppChatMessageTTIMilestones)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
-local Count = 0
+local Order = 0
 local NewResult = require(AppChat.Logger):new(script.Name)
 
-local function _(): number
-	-- upvalues: Count (ref)
-	Count += 1
+local function getAscendingNumber(): number
+	-- upvalues: Order (ref)
+	Order += 1
 	
-	return Count
+	return Order
 end
 
-local self = setmetatable({}, (require(script.Parent.SendMessagePolicy)))
-self.__index = self
+local Meta = setmetatable({}, (require(script.Parent.SendMessagePolicy)))
+Meta.__index = Meta
 
-function self.new(p1, ConversationId, ReplyingToMessage)
+function Meta.new(p1, ConversationId, ReplyingToMessage)
 	-- upvalues: MessageModelModule (copy)
 	return (setmetatable({
 		messageSendingId = MessageModelModule.newSendingId(),
@@ -42,14 +45,14 @@ function self.new(p1, ConversationId, ReplyingToMessage)
 	}, p1))
 end
 
-function self:onBeforeSendingMessage(p1)
-	-- upvalues: NewResult (copy), GetDeepValue2Module (copy), MessageModelModule (copy), Immutable (copy), Count (ref), _DateTime (copy), SendingMessageModule (copy)
+function Meta:onBeforeSendingMessage(p1)
+	-- upvalues: NewResult (copy), GetDeepValue2Module (copy), MessageModelModule (copy), Immutable (copy), Order (ref), _DateTime (copy), SendingMessageModule (copy)
 	NewResult:trace("onBeforeSendingMessage conversationId: {} messageSendingId: {}, replyingToId: {}", self.conversationId, self.messageSendingId, if self.replyingToMessage then self.replyingToMessage.id else nil)
 	local DeepValue2Module = GetDeepValue2Module(p1:getState(), `ChatAppReducer.Conversations.{self.conversationId}`)
-	Count += 1
+	Order += 1
 	local Sending = MessageModelModule.newSending(Immutable.JoinDictionaries({
 		id = self.messageSendingId,
-		order = Count,
+		order = Order,
 		conversationId = self.conversationId,
 		repliesTo = self.replyingToMessage,
 		sent = _DateTime.now(),
@@ -60,19 +63,19 @@ function self:onBeforeSendingMessage(p1)
 	p1:dispatch(SendingMessageModule(self.conversationId, Sending))
 end
 
-function self:sendingMessagePayload()
+function Meta:sendingMessagePayload()
 	error("Override me")
 end
 
-function self:onSuccess(p1, p2)
+function Meta:onSuccess(p1, p2)
 	-- upvalues: NewResult (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), FFlagAppChatCoalesceSendMessageWritesModule (copy), GetConversationMessageListStoreModule (copy), SentMessageModule (copy), ReceivedChatResponseModule (copy)
 	NewResult:debug("Message sent successfully. conversationId: {} messageSendingId: {} replyingToId: {}", self.conversationId, self.messageSendingId, if self.replyingToMessage then self.replyingToMessage.id else nil)
 	
 	if FFlagAppChatPerfTrackingModule then
 		if FFlagAppChatMessageTTIMilestonesModule then
-			local config = { conversationId = self.conversationId }
-			AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, config)
-			AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Subphase.ResponseReceived, config)
+			local Data = { conversationId = self.conversationId }
+			AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, Data)
+			AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Subphase.ResponseReceived, Data)
 		else
 			AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageSendResponseToFinalRender, { conversationId = self.conversationId })
 		end
@@ -93,15 +96,15 @@ function self:onSuccess(p1, p2)
 	end
 end
 
-function self:onFailure(p1, p2)
+function Meta:onFailure(p1, p2)
 	-- upvalues: NewResult (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), StatusCodes (copy), ReceivedChannelsMigrationConflictModule (copy), NavigateIntoChatModule (copy), EnumScreensModule (copy), MessageFailedToSendModule (copy), ResponseStatus (copy), MessageModeratedModule (copy)
 	NewResult:error("Failed to send message. conversationId: {}, messageSendingId: {}, responseCode: {}", self.conversationId, self.messageSendingId, p2.responseCode)
 	
 	if FFlagAppChatPerfTrackingModule then
 		if FFlagAppChatMessageTTIMilestonesModule then
-			local config = { conversationId = self.conversationId }
-			AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, config)
-			AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Subphase.ResponseReceived, config)
+			local Data = { conversationId = self.conversationId }
+			AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, Data)
+			AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Subphase.ResponseReceived, Data)
 		else
 			AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageSendResponseToFinalRender, { conversationId = self.conversationId })
 		end
@@ -135,4 +138,4 @@ function self:onFailure(p1, p2)
 	end
 end
 
-return self
+return Meta

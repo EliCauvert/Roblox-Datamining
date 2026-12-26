@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -48,20 +51,20 @@ return ReactModule.memo(function(Frame)
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseEasedProgressModuleResult (copy)
-		return UseEasedProgressModuleResult:map(function(p1: number): number
-			return p1 * -180
+		return UseEasedProgressModuleResult:map(function(Scale: number): number
+			return Scale * -180
 		end)
 	end, { UseEasedProgressModuleResult })
 	local Elements = {}
 	
-	for LayoutOrder, item in Group.items do
-		Elements[tostring(item.id)] = ReactModule.createElement(PaneItemModule, {
-			depth = item.depth or (if HasText then 1 else 0),
-			isActive = item.id == Frame.activeItemId,
-			item = item,
+	for LayoutOrder, Item in Group.items do
+		Elements[tostring(Item.id)] = ReactModule.createElement(PaneItemModule, {
+			depth = Item.depth or (if HasText then 1 else 0),
+			isActive = Item.id == Frame.activeItemId,
+			item = Item,
 			LayoutOrder = LayoutOrder,
-			onActivated = if item.onActivated == nil and not Frame.hasPaneAction then nil else Frame.onItemActivated,
-			testId = item.testId or `{Frame.railTestId}--pane-item-{item.id}`
+			onActivated = if Item.onActivated == nil and not Frame.hasPaneAction then nil else Frame.onItemActivated,
+			testId = Item.testId or `{Frame.railTestId}--pane-item-{Item.id}`
 		})
 	end
 	return ReactModule.createElement(ViewModule, {

@@ -1,4 +1,7 @@
-﻿local CorescriptMemoryPeriodSeconds = game:DefineFastInt("CorescriptMemoryPeriodSeconds", 30)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local CorescriptMemoryPeriodSeconds = game:DefineFastInt("CorescriptMemoryPeriodSeconds", 30)
 local FFlagEnableCorescriptMemoryTrackerModule = require(script.Parent.Parent.Flags.FFlagEnableCorescriptMemoryTracker)
 local EnableMemorySnapshotCategories = game:DefineFastFlag("EnableMemorySnapshotCategories", false)
 local StatsService = game:GetService("Stats")
@@ -6,18 +9,18 @@ local TelemetryService = game:GetService("TelemetryService")
 local DeviceTier = require(script:FindFirstAncestor("Memory").Parent.Devices).DeviceTier
 local MemoryScopeModule = require(script.Parent.MemoryScope)
 
-local function _()
+local function GetMemoryPerformanceStatsItem() --[[ Line: 20 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: StatsService (copy)
 	local PerformanceStats = StatsService and StatsService:FindFirstChild("PerformanceStats")
 	
 	return if PerformanceStats then PerformanceStats:FindFirstChild("Memory") else nil
 end
 
-local function GetChildValue(Memory, Text: string): string
+local function GetChildValue(p1, Text: string): string
 	if Text == nil then
-		return (tostring(Memory:GetValue()))
+		return (tostring(p1:GetValue()))
 	end
-	local Object = Memory
+	local Object = p1
 	
 	for _, ChildName in ipairs(string.split(Text, "#")) do
 		local Child = Object:FindFirstChild(ChildName)
@@ -30,19 +33,22 @@ local function GetChildValue(Memory, Text: string): string
 	return (tostring(Object:GetValue()))
 end
 
-local _ = function(): string
+local function GetLuaHeapMb(): string
 	local Success, Result = pcall(gcinfo)
 	
-	return if Success and Result then string.format("%.2f", Result / 1024) else "-1"
+	if Success and Result then
+		return string.format("%.2f", Result / 1024)
+	else
+		return "-1"
+	end
 end
 
 local function GetCorescriptMemory()
-	-- upvalues: StatsService (copy)
-	local PerformanceStats = StatsService and StatsService:FindFirstChild("PerformanceStats")
-	local Memory = if PerformanceStats then PerformanceStats:FindFirstChild("Memory") else nil
+	-- upvalues: StatsService (copy), GetMemoryPerformanceStatsItem (copy)
+	local MemoryPerformanceStatsItem = GetMemoryPerformanceStatsItem()
 	
-	if Memory then
-		for _, StatsItem in Memory:GetChildren() do
+	if MemoryPerformanceStatsItem then
+		for _, StatsItem in MemoryPerformanceStatsItem:GetChildren() do
 			if StatsItem:IsA("StatsItem") and StatsItem.DisplayName == "CoreScriptMemory" then
 				return StatsItem:GetValue()
 			end
@@ -51,7 +57,7 @@ local function GetCorescriptMemory()
 	return nil
 end
 
-local config = {
+local Config = {
 	eventName = "CorescriptMemory",
 	throttlingPercentage = 10000,
 	description = "Memory consumption for corescript, in MB",
@@ -59,7 +65,7 @@ local config = {
 	backends = { "RobloxTelemetryStat" },
 	lastUpdated = { 2025, 7, 16 }
 }
-local config1 = {
+local Config1 = {
 	eventName = "CorescriptSessionMaxMemory",
 	throttlingPercentage = 10000,
 	description = "Maximum memory consumption for corescript in the session, in MB",
@@ -67,7 +73,7 @@ local config1 = {
 	backends = { "RobloxTelemetryStat" },
 	lastUpdated = { 2025, 7, 16 }
 }
-local config2 = {
+local Config2 = {
 	eventName = "CorescriptSessionAvgMemory",
 	throttlingPercentage = 10000,
 	description = "Average memory consumption for corescript in the session, in MB",
@@ -150,34 +156,29 @@ function Module:_buildCustomFields(Context)
 end
 
 function Module:report(Context, Value)
-	-- upvalues: TelemetryService (copy), config (copy)
-	TelemetryService:LogStat(config, { customFields = self:_buildCustomFields(Context) }, Value)
+	-- upvalues: TelemetryService (copy), Config (copy)
+	TelemetryService:LogStat(Config, { customFields = self:_buildCustomFields(Context) }, Value)
 end
 
 function Module:reportMaxMemoryUsed(Context, MaxMemoryMb)
-	-- upvalues: MemoryScopeModule (copy), TelemetryService (copy), config1 (copy)
+	-- upvalues: MemoryScopeModule (copy), TelemetryService (copy), Config1 (copy)
 	if self.memoryScope ~= MemoryScopeModule.UniversalApp then
-		TelemetryService:LogStat(config1, { customFields = self:_buildCustomFields(Context) }, MaxMemoryMb)
-		
-		return
+		TelemetryService:LogStat(Config1, { customFields = self:_buildCustomFields(Context) }, MaxMemoryMb)
 	end
 end
 
 function Module:reportAvgMemoryUsed(Context, AvgMemoryMb)
-	-- upvalues: MemoryScopeModule (copy), TelemetryService (copy), config2 (copy)
+	-- upvalues: MemoryScopeModule (copy), TelemetryService (copy), Config2 (copy)
 	if self.memoryScope ~= MemoryScopeModule.UniversalApp then
-		TelemetryService:LogStat(config2, { customFields = self:_buildCustomFields(Context) }, AvgMemoryMb)
-		
-		return
+		TelemetryService:LogStat(Config2, { customFields = self:_buildCustomFields(Context) }, AvgMemoryMb)
 	end
 end
 
 function Module.getSnapshot()
-	-- upvalues: StatsService (copy), GetChildValue (copy), EnableMemorySnapshotCategories (copy)
-	local PerformanceStats = StatsService and StatsService:FindFirstChild("PerformanceStats")
-	local Memory = if PerformanceStats then PerformanceStats:FindFirstChild("Memory") else nil
+	-- upvalues: StatsService (copy), GetChildValue (copy), EnableMemorySnapshotCategories (copy), GetMemoryPerformanceStatsItem (copy)
+	local MemoryPerformanceStatsItem = GetMemoryPerformanceStatsItem()
 	
-	if not Memory then
+	if not MemoryPerformanceStatsItem then
 		local Success, Result = pcall(gcinfo)
 		
 		return {
@@ -185,45 +186,45 @@ function Module.getSnapshot()
 		}
 	end
 	local Success1, Result1 = pcall(gcinfo)
-	local config = {
+	local Data = {
 		luaHeapMb = if Success1 and Result1 then string.format("%.2f", Result1 / 1024) else "-1",
-		totalMemory = tostring(Memory:GetValue()),
-		coreMemory = GetChildValue(Memory, "CoreMemory"),
-		placeMemory = GetChildValue(Memory, "PlaceMemory"),
-		placeLuaHeap = GetChildValue(Memory, "PlaceMemory#LuaHeap"),
-		coreScriptMemory = GetChildValue(Memory, "CoreScriptMemory"),
-		untrackedMemory = GetChildValue(Memory, "UntrackedMemory")
+		totalMemory = tostring(MemoryPerformanceStatsItem:GetValue()),
+		coreMemory = GetChildValue(MemoryPerformanceStatsItem, "CoreMemory"),
+		placeMemory = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory"),
+		placeLuaHeap = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#LuaHeap"),
+		coreScriptMemory = GetChildValue(MemoryPerformanceStatsItem, "CoreScriptMemory"),
+		untrackedMemory = GetChildValue(MemoryPerformanceStatsItem, "UntrackedMemory")
 	}
 	
 	if EnableMemorySnapshotCategories then
-		config.placeInstances = GetChildValue(Memory, "PlaceMemory#Instances")
-		config.placeSignals = GetChildValue(Memory, "PlaceMemory#Signals")
-		config.placeScript = GetChildValue(Memory, "PlaceMemory#Script")
-		config.placePhysicsCollision = GetChildValue(Memory, "PlaceMemory#PhysicsCollision")
-		config.placeGraphicsSolidModels = GetChildValue(Memory, "PlaceMemory#GraphicsSolidModels")
-		config.placeGraphicsMeshParts = GetChildValue(Memory, "PlaceMemory#GraphicsMeshParts")
-		config.placeGraphicsParticles = GetChildValue(Memory, "PlaceMemory#GraphicsParticles")
-		config.placeGraphicsTerrain = GetChildValue(Memory, "PlaceMemory#GraphicsTerrain")
-		config.placeGraphicsTexture = GetChildValue(Memory, "PlaceMemory#GraphicsTexture")
-		config.placeGraphicsTextureCharacter = GetChildValue(Memory, "PlaceMemory#GraphicsTextureCharacter")
-		config.placeSounds = GetChildValue(Memory, "PlaceMemory#Sounds")
-		config.placeTerrainVoxels = GetChildValue(Memory, "PlaceMemory#TerrainVoxels")
-		config.placeGui = GetChildValue(Memory, "PlaceMemory#Gui")
-		config.placeAnimation = GetChildValue(Memory, "PlaceMemory#Animation")
-		config.placeNavigation = GetChildValue(Memory, "PlaceMemory#Navigation")
-		config.coreRenderTarget = GetChildValue(Memory, "CoreMemory#render/target")
-		config.coreRenderGpuGeomMgr = GetChildValue(Memory, "CoreMemory#render/gpu_geom_mgr")
-		config.coreRenderTextureLocal = GetChildValue(Memory, "CoreMemory#render/texture/local")
-		config.coreRenderFonts = GetChildValue(Memory, "CoreMemory#render/fonts")
-		config.coreRenderLightgrid = GetChildValue(Memory, "CoreMemory#render/lightgrid")
-		config.coreGuiFontData = GetChildValue(Memory, "CoreMemory#gui/FontData")
-		config.coreRenderEnvmap = GetChildValue(Memory, "CoreMemory#render/envmap")
-		config.coreRenderShader = GetChildValue(Memory, "CoreMemory#render/shader")
-		config.coreRenderSystem = GetChildValue(Memory, "CoreMemory#render/system")
-		config.coreDynamicTexture = GetChildValue(Memory, "CoreMemory#dynamic/texture")
-		config.coreDynamicMesh = GetChildValue(Memory, "CoreMemory#dynamic/mesh")
+		Data.placeInstances = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#Instances")
+		Data.placeSignals = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#Signals")
+		Data.placeScript = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#Script")
+		Data.placePhysicsCollision = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#PhysicsCollision")
+		Data.placeGraphicsSolidModels = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#GraphicsSolidModels")
+		Data.placeGraphicsMeshParts = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#GraphicsMeshParts")
+		Data.placeGraphicsParticles = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#GraphicsParticles")
+		Data.placeGraphicsTerrain = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#GraphicsTerrain")
+		Data.placeGraphicsTexture = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#GraphicsTexture")
+		Data.placeGraphicsTextureCharacter = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#GraphicsTextureCharacter")
+		Data.placeSounds = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#Sounds")
+		Data.placeTerrainVoxels = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#TerrainVoxels")
+		Data.placeGui = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#Gui")
+		Data.placeAnimation = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#Animation")
+		Data.placeNavigation = GetChildValue(MemoryPerformanceStatsItem, "PlaceMemory#Navigation")
+		Data.coreRenderTarget = GetChildValue(MemoryPerformanceStatsItem, "CoreMemory#render/target")
+		Data.coreRenderGpuGeomMgr = GetChildValue(MemoryPerformanceStatsItem, "CoreMemory#render/gpu_geom_mgr")
+		Data.coreRenderTextureLocal = GetChildValue(MemoryPerformanceStatsItem, "CoreMemory#render/texture/local")
+		Data.coreRenderFonts = GetChildValue(MemoryPerformanceStatsItem, "CoreMemory#render/fonts")
+		Data.coreRenderLightgrid = GetChildValue(MemoryPerformanceStatsItem, "CoreMemory#render/lightgrid")
+		Data.coreGuiFontData = GetChildValue(MemoryPerformanceStatsItem, "CoreMemory#gui/FontData")
+		Data.coreRenderEnvmap = GetChildValue(MemoryPerformanceStatsItem, "CoreMemory#render/envmap")
+		Data.coreRenderShader = GetChildValue(MemoryPerformanceStatsItem, "CoreMemory#render/shader")
+		Data.coreRenderSystem = GetChildValue(MemoryPerformanceStatsItem, "CoreMemory#render/system")
+		Data.coreDynamicTexture = GetChildValue(MemoryPerformanceStatsItem, "CoreMemory#dynamic/texture")
+		Data.coreDynamicMesh = GetChildValue(MemoryPerformanceStatsItem, "CoreMemory#dynamic/mesh")
 	end
-	return config
+	return Data
 end
 
 function Module.getLuaHeapOnly()

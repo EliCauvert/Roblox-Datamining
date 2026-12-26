@@ -1,4 +1,7 @@
-﻿local SocialLuaAnalytics = script:FindFirstAncestor("SocialLuaAnalytics")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local SocialLuaAnalytics = script:FindFirstAncestor("SocialLuaAnalytics")
 local CryoModule = require(SocialLuaAnalytics.Parent.Cryo)
 local _ = require(SocialLuaAnalytics.Analytics.Enums.SupportedTelemetryBackends)
 local FormatEventStreamFieldsModule = require(SocialLuaAnalytics.Telemetry.formatEventStreamFields)
@@ -13,12 +16,16 @@ return function(p1)
 		lastUpdated = p1.lastUpdated,
 		backendsList = CryoModule.List.map(p1.backendsList, function(p2)
 			-- upvalues: FormatEventStreamFieldsModule (upval), CryoModule (upval)
-			return if p2.type == "EventIngest" then CryoModule.Dictionary.join(p2, {
-				format = function(...)
-					-- upvalues: p2 (copy), FormatEventStreamFieldsModule (upval)
-					return FormatEventStreamFieldsModule((p2.format(...)))
-				end
-			}) else p2
+			if p2.type == "EventIngest" then
+				return CryoModule.Dictionary.join(p2, {
+					format = function(...)
+						-- upvalues: p2 (copy), FormatEventStreamFieldsModule (upval)
+						return FormatEventStreamFieldsModule((p2.format(...)))
+					end
+				})
+			else
+				return p2
+			end
 		end),
 		throttlingThousandths = p1.throttlingThousandths
 	}

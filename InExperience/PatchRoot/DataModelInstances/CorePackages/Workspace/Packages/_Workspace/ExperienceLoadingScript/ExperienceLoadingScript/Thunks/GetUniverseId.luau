@@ -1,10 +1,14 @@
-﻿local ExperienceLoadingScript = script:FindFirstAncestor("ExperienceLoadingScript")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local ExperienceLoadingScript = script:FindFirstAncestor("ExperienceLoadingScript")
+local Parent = ExperienceLoadingScript.Parent
 local SetUniverseIdModule = require(ExperienceLoadingScript.Actions.SetUniverseId)
-local Url = require(ExperienceLoadingScript.Parent.Http).Url
+local Url = require(Parent.Http).Url
 
 return function(Callback, PlaceId)
 	-- upvalues: SetUniverseIdModule (copy), Url (copy)
-	local function v3(p1)
+	local function v4(p1)
 		-- upvalues: SetUniverseIdModule (upval)
 		local PlaceId = game.PlaceId
 		local GameId = game.GameId
@@ -17,14 +21,14 @@ return function(Callback, PlaceId)
 	end
 	
 	return function(p2)
-		-- upvalues: PlaceId (copy), Url (upval), Callback (copy), SetUniverseIdModule (upval), v3 (copy)
+		-- upvalues: PlaceId (copy), Url (upval), Callback (copy), SetUniverseIdModule (upval), v4 (copy)
 		coroutine.wrap(function()
-			-- upvalues: PlaceId (upval), Url (upval), Callback (upval), p2 (copy), SetUniverseIdModule (upval), v3 (upval)
+			-- upvalues: PlaceId (upval), Url (upval), Callback (upval), p2 (copy), SetUniverseIdModule (upval), v4 (upval)
 			local GameId: number = game.GameId
 			
 			if PlaceId > 0 and GameId <= 0 then
 				Callback(string.format("%suniverses/v1/places/%d/universe", Url.APIS_URL, PlaceId), "GET"):andThen(function(Result)
-					-- upvalues: GameId (ref), p2 (upval), SetUniverseIdModule (upval), PlaceId (copy), v3 (upval)
+					-- upvalues: GameId (ref), p2 (upval), SetUniverseIdModule (upval), PlaceId (copy), v4 (upval)
 					if Result and Result.responseBody then
 						GameId = Result.responseBody.universeId
 						
@@ -34,13 +38,13 @@ return function(Callback, PlaceId)
 							return
 						end
 					end
-					v3(p2)
+					v4(p2)
 				end, function(_)
-					-- upvalues: v3 (upval), p2 (upval)
-					v3(p2)
+					-- upvalues: v4 (upval), p2 (upval)
+					v4(p2)
 				end)
 			else
-				v3(p2)
+				v4(p2)
 			end
 		end)()
 	end

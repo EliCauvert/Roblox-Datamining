@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -14,5 +17,9 @@ return function()
 	end
 	local UsePostStatusCardViewModelModuleResult = UsePostStatusCardViewModelModule()
 	
-	return if UsePostStatusCardViewModelModuleResult == nil then nil else ReactModule.createElement(PostStatusCardViewModule, UsePostStatusCardViewModelModuleResult)
+	if UsePostStatusCardViewModelModuleResult == nil then
+		return nil
+	else
+		return ReactModule.createElement(PostStatusCardViewModule, UsePostStatusCardViewModelModuleResult)
+	end
 end

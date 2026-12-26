@@ -1,10 +1,14 @@
-﻿local Charts = script:FindFirstAncestor("Charts")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Charts = script:FindFirstAncestor("Charts")
 local Parent = Charts.Parent
 local _ = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
+local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local CompositionTags = require(Parent.AppComposition).CompositionTags
-local AppPage = require(Parent.RobloxAppEnums).AppPage
+local AppPage = RobloxAppEnumsModule.AppPage
 local FFlagSduiChartsSeeAllLogExposureModule = require(Charts.Flags.FFlagSduiChartsSeeAllLogExposure)
 local SduiPageEntryPoint = SduiSharedUtilitiesModule.SduiPageEntryPoint
 local SduiSurfaceLoadTimeTracker = SduiSharedUtilitiesModule.SduiSurfaceLoadTimeTracker
@@ -18,18 +22,18 @@ local FetchChartsSortDetailModule = require(Charts.ChartsSortDetailPage.fetchCha
 local GetChartsSortDetailPageKeyModule = require(Charts.ChartsSortDetailPage.getChartsSortDetailPageKey)
 local LogChartsSeeAllExposureModule = if FFlagSduiChartsSeeAllLogExposureModule then require(Charts.ChartsSortDetailPage.logChartsSeeAllExposure) else nil
 
-local function _(p1, p2)
+local function getFromPropsOrNavigationParams(p1, p2) --[[ Line: 39 | Recovered 2 calls inlined by the compiler ]]
 	return p1[p2] or p1.navigation and p1.navigation.getParam(p2)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), GetSduiClientPageScopeFunction (copy), ChartsConstantsModule (copy), ChartsPageScopeFieldsModule (copy), GetChartsSortDetailPageKeyModule (copy), UsePageScopeRefFunction (copy), ChartsSortDetailScopeFieldsModule (copy), SduiSurfaceLoadTimeTracker (copy), ChartsSortDetailConstantsModule (copy), FetchChartsSortDetailModule (copy), FFlagSduiChartsSeeAllLogExposureModule (copy), LogChartsSeeAllExposureModule (copy), SduiPageEntryPoint (copy), AppPage (copy), CompositionTags (copy)
-	local SortId = p1.sortId or p1.navigation and p1.navigation.getParam("sortId")
+	-- upvalues: ReactModule (copy), GetSduiClientPageScopeFunction (copy), ChartsConstantsModule (copy), ChartsPageScopeFieldsModule (copy), GetChartsSortDetailPageKeyModule (copy), UsePageScopeRefFunction (copy), ChartsSortDetailScopeFieldsModule (copy), SduiSurfaceLoadTimeTracker (copy), ChartsSortDetailConstantsModule (copy), FetchChartsSortDetailModule (copy), FFlagSduiChartsSeeAllLogExposureModule (copy), LogChartsSeeAllExposureModule (copy), SduiPageEntryPoint (copy), AppPage (copy), CompositionTags (copy), getFromPropsOrNavigationParams (copy)
+	local SortId = getFromPropsOrNavigationParams(p1, "sortId")
 	local ChartsSortDetailPageKeyModule = GetChartsSortDetailPageKeyModule(SortId, nil, (ReactModule.useMemo(function()
 		-- upvalues: GetSduiClientPageScopeFunction (upval), ChartsConstantsModule (upval), ChartsPageScopeFieldsModule (upval)
 		return GetSduiClientPageScopeFunction(ChartsConstantsModule.ConfigKey).get(ChartsPageScopeFieldsModule.FilterSelections)
 	end, {})))
-	local PageTimer = p1.pageTimer or p1.navigation and p1.navigation.getParam("pageTimer")
+	local PageTimer = getFromPropsOrNavigationParams(p1, "pageTimer")
 	UsePageScopeRefFunction(ChartsSortDetailPageKeyModule)
 	ReactModule.useMemo(function()
 		-- upvalues: GetSduiClientPageScopeFunction (upval), ChartsSortDetailPageKeyModule (copy), ChartsSortDetailScopeFieldsModule (upval), SortId (copy)
@@ -76,18 +80,22 @@ return ReactModule.memo(function(p1)
 		return if p1.pageContext then { pageContext = p1.pageContext } else nil
 	end, { p1.pageContext })
 	
-	return if SortId == nil then nil else ReactModule.createElement(SduiPageEntryPoint, {
-		includeNavigationHeaderBar = false,
-		appPage = p1.pageContext or AppPage.Games,
-		routeName = AppPage.GamesList,
-		configKey = ChartsSortDetailPageKeyModule,
-		pageTimer = UseMemoResult,
-		refresh = UseResult,
-		contentTag = CompositionTags.ContentRegion.Body,
-		stickyContentTag = CompositionTags.ContentRegion.Header,
-		additionalAnalyticsData = UseMemoResult1,
-		pageTopPadding = p1.pageTopPadding,
-		backgroundStyle = p1.backgroundStyle,
-		feedBackgroundStyle = p1.backgroundStyle
-	})
+	if SortId == nil then
+		return nil
+	else
+		return ReactModule.createElement(SduiPageEntryPoint, {
+			includeNavigationHeaderBar = false,
+			appPage = p1.pageContext or AppPage.Games,
+			routeName = AppPage.GamesList,
+			configKey = ChartsSortDetailPageKeyModule,
+			pageTimer = UseMemoResult,
+			refresh = UseResult,
+			contentTag = CompositionTags.ContentRegion.Body,
+			stickyContentTag = CompositionTags.ContentRegion.Header,
+			additionalAnalyticsData = UseMemoResult1,
+			pageTopPadding = p1.pageTopPadding,
+			backgroundStyle = p1.backgroundStyle,
+			feedBackgroundStyle = p1.backgroundStyle
+		})
+	end
 end)

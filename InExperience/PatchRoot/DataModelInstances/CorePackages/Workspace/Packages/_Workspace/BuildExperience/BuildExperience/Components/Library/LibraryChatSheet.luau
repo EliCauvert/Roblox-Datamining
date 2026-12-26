@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -12,7 +15,7 @@ local FFlagBuildExperienceLibraryAppTheme = require(Parent.SharedFlags).FFlagBui
 local GetLaunchFoundationThemeModule = if FFlagBuildExperienceLibraryAppTheme then require(script.Parent.getLaunchFoundationTheme) else nil
 local LibraryChatSheetOverlayModule = require(script.Parent.LibraryChatSheetOverlay)
 local UseLibraryChatSheetViewModelModule = require(script.Parent.useLibraryChatSheetViewModel)
-local TokenOverrides = { ["Color.Common.Backdrop"] = "Color.None" }
+local Map = { ["Color.Common.Backdrop"] = "Color.None" }
 
 local function onBoundsChanged(p1, p2)
 	-- upvalues: GetLibraryStoreModule (copy)
@@ -30,14 +33,15 @@ end)
 
 local function ViewportTopOverlay(Tbl)
 	-- upvalues: SignalsReactModule (copy), Computed (copy), ReactModule (copy), LibraryChatSheetOverlayModule (copy)
+	local UseSignalStateResult = SignalsReactModule.useSignalState(Computed)
 	local Copy = table.clone(Tbl)
-	Copy.top = SignalsReactModule.useSignalState(Computed)
+	Copy.top = UseSignalStateResult
 	
 	return ReactModule.createElement(LibraryChatSheetOverlayModule, Copy)
 end
 
 return function(p1)
-	-- upvalues: RoactUtilsModule (copy), FoundationModule (copy), UseLibraryChatSheetViewModelModule (copy), FFlagBuildExperienceLibraryAppTheme (copy), GetLaunchFoundationThemeModule (copy), ReactModule (copy), TokenOverrides (copy), ViewportTopOverlay (copy), onBoundsChanged (copy), ChatSheetViewModule (copy)
+	-- upvalues: RoactUtilsModule (copy), FoundationModule (copy), UseLibraryChatSheetViewModelModule (copy), FFlagBuildExperienceLibraryAppTheme (copy), GetLaunchFoundationThemeModule (copy), ReactModule (copy), Map (copy), ViewportTopOverlay (copy), onBoundsChanged (copy), ChatSheetViewModule (copy)
 	local UseSelectedThemeResult = RoactUtilsModule.Hooks.useSelectedTheme()
 	local UseOverlayResult = FoundationModule.Hooks.useOverlay()
 	local ScreenGui = if UseOverlayResult == nil then nil else UseOverlayResult:FindFirstAncestorWhichIsA("ScreenGui")
@@ -50,7 +54,7 @@ return function(p1)
 		overlayGui = {
 			DisplayOrder = if ScreenGui == nil then nil else ScreenGui.DisplayOrder
 		},
-		tokenOverrides = TokenOverrides
+		tokenOverrides = Map
 	}, {
 		Overlay = ReactModule.createElement(ViewportTopOverlay, {
 			isOpen = UseLibraryChatSheetViewModelModuleResult.isOpen,

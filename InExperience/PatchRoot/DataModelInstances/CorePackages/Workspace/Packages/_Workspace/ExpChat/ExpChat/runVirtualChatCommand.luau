@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ExpChatSharedModule = require(Parent.ExpChatShared)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -17,15 +20,15 @@ return function(Text: string, p1, List, p2): boolean
 		
 		return false
 	end
-	for _, value in ipairs(List) do
-		for _, alia in ipairs(value.alias) do
-			if Text == alia or string.find(Text, "^" .. alia .. "%s") ~= nil then
+	for _, Value in ipairs(List) do
+		for _, Alia in ipairs(Value.alias) do
+			if Text == Alia or string.find(Text, "^" .. Alia .. "%s") ~= nil then
 				if FFlagExpChatReportVirtualCommandTelemetry then
-					Analytics:reportTextChatCommandClientSent(value.name)
+					Analytics:reportTextChatCommandClientSent(Value.name)
 				end
 				task.spawn(function()
-					-- upvalues: value (copy), Context (upval), p1 (copy), Text (copy), GetMessagesStoreModule (upval), p2 (copy), FFlagExpChatUseChannelTabsStore (upval), GetChannelTabsStoreModule (upval)
-					local ClientRunResult = value.clientRun(Context.store, p1, Text, Context)
+					-- upvalues: Value (copy), Context (upval), p1 (copy), Text (copy), GetMessagesStoreModule (upval), p2 (copy), FFlagExpChatUseChannelTabsStore (upval), GetChannelTabsStoreModule (upval)
+					local ClientRunResult = Value.clientRun(Context.store, p1, Text, Context)
 					
 					if ClientRunResult ~= nil then
 						local Key = ClientRunResult.key
@@ -36,8 +39,8 @@ return function(Text: string, p1, List, p2): boolean
 						elseif type(Key) == "table" and #Key > 0 then
 							local List = {}
 							
-							for _, value1 in Key do
-								table.insert(List, Context.translator:FormatByKey(value1, ClientRunResult.args))
+							for _, Value1 in Key do
+								table.insert(List, Context.translator:FormatByKey(Value1, ClientRunResult.args))
 							end
 							FormatByKeyResult = table.concat(List, "\n")
 						end

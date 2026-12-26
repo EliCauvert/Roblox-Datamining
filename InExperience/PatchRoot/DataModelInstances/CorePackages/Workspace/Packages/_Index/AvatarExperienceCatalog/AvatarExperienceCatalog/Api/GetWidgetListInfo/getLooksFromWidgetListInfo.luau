@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local Url = require(Parent.Http).Url
 local _ = require(Parent.LuauPolyfill)
@@ -11,14 +14,15 @@ local FFlagAXAvatarTabLooksYouMayAlsoLike = require(Parent.AvatarExperienceFlags
 
 return function(Callback, RequestId, Query, p1, p2)
 	-- upvalues: FFlagAXAvatarTabLooksYouMayAlsoLike (copy), Url (copy), MakeAXResponseHandlerModule (copy), NormalizeWidgetListInfoResponseToWidgetListInfoModule (copy), ConstantsModule (copy)
-	local GET, GET2 = Callback(`{Url.APIS_URL}marketplace-widgets/v1/widgets?{Url:makeQueryString({
+	local QueryString = Url:makeQueryString({
 		query = Query,
 		context = if p1 and p1.LooksWidgetContextForOrganicContent then if FFlagAXAvatarTabLooksYouMayAlsoLike and p2 then p2 else p1.LooksWidgetContextForOrganicContent elseif FFlagAXAvatarTabLooksYouMayAlsoLike and p2 then p2 else "avatarTab",
 		requestId = RequestId
-	})}`, "GET")
+	})
+	local Get, Get2 = Callback(`{Url.APIS_URL}marketplace-widgets/v1/widgets?{QueryString}`, "GET")
 	
-	return MakeAXResponseHandlerModule(GET, NormalizeWidgetListInfoResponseToWidgetListInfoModule, {
+	return MakeAXResponseHandlerModule(Get, NormalizeWidgetListInfoResponseToWidgetListInfoModule, {
 		modelMismatchCounter = ConstantsModule.FETCH_WIDGET_INFO_MODEL_MISMATCH_COUNTER_NAME,
 		latencyCounter = ConstantsModule.FETCH_WIDGET_INFO_LATENCY_COUNTER_NAME
-	}), GET2
+	}), Get2
 end

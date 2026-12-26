@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("InterventionShared").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("InterventionShared").Parent
 local ReactModule = require(Parent.React)
 local UseEffectFunction = ReactModule.useEffect
 local UseCallbackFunction = ReactModule.useCallback
@@ -28,8 +31,6 @@ return function(Url, Title)
 				UseCallbackResult()
 			end)
 			WebViewService:OpenWindow(Url, Title, true)
-			
-			return
 		else
 			BrowserService:SendCommand(HttpService:JSONEncode({
 				command = "open",

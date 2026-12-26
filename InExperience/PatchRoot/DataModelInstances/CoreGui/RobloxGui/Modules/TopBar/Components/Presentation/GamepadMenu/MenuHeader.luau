@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
@@ -23,6 +26,30 @@ function MenuHeader.render(p1)
 		-- upvalues: RoactModule (upval), ImageSetLabel (upval), ComponentAssetsCircle17 (upval), _Rect (upval), IconsImageUnavailable (upval), p1 (copy), NormalizeFontFaceFunction (upval)
 		local Theme = p2.Theme
 		local _Font = p2.Font
+		local Element = if game.GameId == 0 then RoactModule.createElement(ImageSetLabel, {
+			BackgroundTransparency = 1,
+			Image = ComponentAssetsCircle17,
+			SliceCenter = _Rect,
+			ScaleType = Enum.ScaleType.Slice,
+			Size = UDim2.fromOffset(80, 80),
+			ImageColor3 = p2.Theme.PlaceHolder.Color,
+			ImageTransparency = p2.Theme.PlaceHolder.Transparency
+		}, {
+			PlaceholderIcon = RoactModule.createElement(ImageSetLabel, {
+				BackgroundTransparency = 1,
+				Size = UDim2.fromOffset(44, 44),
+				Position = UDim2.fromScale(0.5, 0.5),
+				Image = IconsImageUnavailable,
+				ImageColor3 = p2.Theme.UIDefault.Color,
+				ImageTransparency = p2.Theme.UIDefault.Transparency,
+				AnchorPoint = Vector2.new(0.5, 0.5)
+			})
+		}) else RoactModule.createElement("ImageLabel", {
+			LayoutOrder = 1,
+			BackgroundTransparency = 1,
+			Size = UDim2.fromOffset(80, 80),
+			Image = ("rbxthumb://type=GameIcon&id=%d&w=%d&h=%d"):format(game.GameId, 128, 128)
+		})
 		
 		return RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
@@ -41,30 +68,7 @@ function MenuHeader.render(p1)
 					PaddingLeft = UDim.new(0, 20),
 					PaddingRight = UDim.new(0, 20)
 				}),
-				GameIcon = if game.GameId == 0 then RoactModule.createElement(ImageSetLabel, {
-					BackgroundTransparency = 1,
-					Image = ComponentAssetsCircle17,
-					SliceCenter = _Rect,
-					ScaleType = Enum.ScaleType.Slice,
-					Size = UDim2.fromOffset(80, 80),
-					ImageColor3 = p2.Theme.PlaceHolder.Color,
-					ImageTransparency = p2.Theme.PlaceHolder.Transparency
-				}, {
-					PlaceholderIcon = RoactModule.createElement(ImageSetLabel, {
-						BackgroundTransparency = 1,
-						Size = UDim2.fromOffset(44, 44),
-						Position = UDim2.fromScale(0.5, 0.5),
-						Image = IconsImageUnavailable,
-						ImageColor3 = p2.Theme.UIDefault.Color,
-						ImageTransparency = p2.Theme.UIDefault.Transparency,
-						AnchorPoint = Vector2.new(0.5, 0.5)
-					})
-				}) else RoactModule.createElement("ImageLabel", {
-					LayoutOrder = 1,
-					BackgroundTransparency = 1,
-					Size = UDim2.fromOffset(80, 80),
-					Image = ("rbxthumb://type=GameIcon&id=%d&w=%d&h=%d"):format(game.GameId, 128, 128)
-				}),
+				GameIcon = Element,
 				TextFrame = RoactModule.createElement("Frame", {
 					LayoutOrder = 2,
 					BackgroundTransparency = 1,

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local UseDispatchFunction = require(Parent1.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -47,8 +50,6 @@ return function()
 					if p2.outcome == "ODP" or p2.outcome == "Remote" then
 						if PrologueOptions.onConfirm then
 							PrologueOptions.onConfirm()
-							
-							return
 						end
 					elseif p2.outcome == "Cancel" and PrologueOptions.onCancel then
 						PrologueOptions.onCancel()
@@ -91,8 +92,6 @@ return function()
 			
 			if p1.legacyUseStandalone then
 				require(Parent.Components.InExpAmpWizardController).OpenAmpWizardContainerInExp(Legacy.featureName, onLegacyComplete, Legacy.recourseData, Legacy.entryPointEventCtx, Legacy.extraParameters, Legacy.nameSpace, nil, nil, nil, Legacy.usePrologue, Legacy.prologueOptions)
-				
-				return
 			else
 				UseDispatchResult(require(Parent.Common.OpenAmpWizardContainer)(Legacy.featureName, onLegacyComplete, Legacy.recourseData, Legacy.entryPointEventCtx, Legacy.extraParameters, Legacy.nameSpace, nil, nil, nil, Legacy.usePrologue, Legacy.prologueOptions))
 			end

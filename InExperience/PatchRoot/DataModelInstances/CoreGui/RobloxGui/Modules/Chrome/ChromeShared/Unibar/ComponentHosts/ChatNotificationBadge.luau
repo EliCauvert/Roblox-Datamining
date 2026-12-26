@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local TextChatService = game:GetService("TextChatService")
 local ReactModule = require(CorePackages.Packages.React)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
@@ -25,7 +28,7 @@ return function(p1)
 	local NoChatWindowConfiguration1_1_1 = nil
 	local ChatTooltipStore = nil
 	local UseSignalStateResult = nil
-	local v1 = false
+	local Enabled = false
 	
 	if FFlagExpChatUseUnifiedTooltipStore then
 		ChatTooltipStore = GetChatTooltipStoreFunction(false)
@@ -35,21 +38,21 @@ return function(p1)
 		local UseSignalStateResult3 = SignalsReactModule.useSignalState(ChatTooltipStore.getIsScreenWideEnough)
 		local NoChatWindowConfiguration1: boolean = IsChat and (UseSignalStateResult3 and NoChatWindowConfiguration)
 		local NoChatWindowConfiguration1_1: boolean = UseSignalStateResult1 == "GlobalChatTooltip" and NoChatWindowConfiguration1
-		v1 = FFlagExpChatPresetChatEnabled and (UseSignalStateResult1 == "PresetChatTooltip" and NoChatWindowConfiguration1)
+		Enabled = FFlagExpChatPresetChatEnabled and (UseSignalStateResult1 == "PresetChatTooltip" and NoChatWindowConfiguration1)
 		ReactModule.useEffect(function()
-			-- upvalues: IsChat (copy), ExpChatShowPresetTooltipToNonAgeChecked2 (upval), v1 (ref), UseSignalStateResult2 (copy), UseSignalStateResult (ref), ChatTooltipStore (ref), NoChatWindowConfiguration1_1 (copy), FFlagExpChatPresetChatEnabled (upval)
+			-- upvalues: IsChat (copy), ExpChatShowPresetTooltipToNonAgeChecked2 (upval), Enabled (ref), UseSignalStateResult2 (copy), UseSignalStateResult (ref), ChatTooltipStore (ref), NoChatWindowConfiguration1_1 (copy), FFlagExpChatPresetChatEnabled (upval)
 			if not IsChat then return end
-			local UseSignalStateResult2_1 = if ExpChatShowPresetTooltipToNonAgeChecked2 then v1 and (UseSignalStateResult2 or UseSignalStateResult) else v1 and UseSignalStateResult2
+			local UseSignalStateResult2_1 = if ExpChatShowPresetTooltipToNonAgeChecked2 then Enabled and (UseSignalStateResult2 or UseSignalStateResult) else Enabled and UseSignalStateResult2
 			ChatTooltipStore.setShouldShow("GlobalChatTooltip", NoChatWindowConfiguration1_1 and UseSignalStateResult)
 			
 			if FFlagExpChatPresetChatEnabled then
 				ChatTooltipStore.setShouldShow("PresetChatTooltip", UseSignalStateResult2_1)
 			end
 		end, {
-			IsChat, NoChatWindowConfiguration1_1, v1, UseSignalStateResult2,
+			IsChat, NoChatWindowConfiguration1_1, Enabled, UseSignalStateResult2,
 			UseSignalStateResult, ChatTooltipStore.setShouldShow
 		})
-		NoChatWindowConfiguration1_1_1 = NoChatWindowConfiguration1_1 or v1
+		NoChatWindowConfiguration1_1_1 = NoChatWindowConfiguration1_1 or Enabled
 	else
 		ChatTooltipStore = GetGlobalChatTooltipStoreFunction(false)
 		local ChatStatusStore = GetChatStatusStoreFunction(false)
@@ -101,19 +104,17 @@ return function(p1)
 	local NoUseStateResult1: boolean = NoChatWindowConfiguration1_1_1 and not UseStateResult1
 	
 	if FFlagExpChatPresetChatBadgeExperimentCleanup then
-		local NoUseSignalStateResult: boolean = NoUseStateResult1 and (v1 and not UseSignalStateResult)
+		local NoUseSignalStateResult: boolean = NoUseStateResult1 and (Enabled and not UseSignalStateResult)
 		ReactModule.useEffect(function()
 			-- upvalues: NoUseSignalStateResult (copy), ExpChatPresetChatBadgeFTUXExperimentation (upval)
 			if NoUseSignalStateResult and ExpChatPresetChatBadgeFTUXExperimentation.isExperimentEnabled then
 				ExpChatPresetChatBadgeFTUXExperimentation.logExposure()
-				
-				return
 			end
 		end, { NoUseSignalStateResult })
 	end
 	local Copy = table.clone(IconHostProps)
 	
-	if NoUseStateResult1 and (not v1 or ExpChatPresetChatBadgeFTUXExperimentation.getShouldShowPresetChatIconBadge()) then
+	if NoUseStateResult1 and (not Enabled or ExpChatPresetChatBadgeFTUXExperimentation.getShouldShowPresetChatIconBadge()) then
 		Copy.minBadgeCount = 1
 	end
 	return ReactModule.createElement(p1.NotificationBadge, Copy)

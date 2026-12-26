@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(Parent.DataHydration.CreatorAgentChat)
 local ReactModule = require(Parent.React)
@@ -37,8 +40,6 @@ return function(p1)
 				if Current ~= nil and Current.requestId == p2.id then
 					UseRefResult1.current = nil
 					Callback()
-					
-					return
 				end
 			end, function()
 				-- upvalues: UseRefResult1 (upval), p2 (copy), Callback1 (copy)
@@ -47,8 +48,6 @@ return function(p1)
 				if Current ~= nil and Current.requestId == p2.id then
 					UseRefResult1.current = nil
 					Callback1()
-					
-					return
 				end
 			end)
 			
@@ -59,8 +58,6 @@ return function(p1)
 		-- upvalues: p1 (copy), AgentRollbackRequestStoreModule (copy), UseRefResult (copy), UseResult1 (copy)
 		if p1.session == nil or p1.placeId == nil then
 			AgentRollbackRequestStoreModule.unregisterTurnStarter(UseRefResult.current)
-			
-			return
 		else
 			AgentRollbackRequestStoreModule.registerTurnStarter({ universeId = p1.universeId, placeId = p1.placeId }, UseRefResult.current, UseResult1)
 		end

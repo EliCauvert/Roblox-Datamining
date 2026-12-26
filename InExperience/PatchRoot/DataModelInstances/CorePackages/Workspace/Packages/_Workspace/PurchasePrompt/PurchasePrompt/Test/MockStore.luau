@@ -1,4 +1,7 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Rodux = require(PurchasePrompt.Parent.PurchasePromptDeps).Rodux
 local ReducerModule = require(PurchasePrompt.Reducers.Reducer)
 local ABTestModule = require(PurchasePrompt.Services.ABTest)

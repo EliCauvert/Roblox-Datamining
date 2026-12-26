@@ -1,4 +1,7 @@
-﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 17.1ms ]]
+
+local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local AppStorageService = game:GetService("AppStorageService")
 local HttpService = game:GetService("HttpService")
@@ -53,7 +56,11 @@ local ToastNotificationsMessageId = MessageBusService:GetMessageId("ToastNotific
 
 local function _(Input)
 	-- upvalues: FFlagDebugSquadLogsEnabled (copy), HttpService (copy)
-	return if FFlagDebugSquadLogsEnabled then HttpService:JSONEncode(Input) elseif Input.StatusCode then Input.StatusCode else -1
+	if FFlagDebugSquadLogsEnabled then
+		return HttpService:JSONEncode(Input)
+	else
+		return if Input.StatusCode then Input.StatusCode else -1
+	end
 end
 
 return function(p1)
@@ -101,9 +108,9 @@ return function(p1)
 	local UseMemoResult, UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult (copy), ExperienceInviteVoteType (upval), Number (copy), UseStateResult (copy)
 		if UseSignalStateResult and UseSignalStateResult.model then
-			for _, vote in ipairs(UseSignalStateResult.model.votes) do
-				if vote.userId == Number then
-					return vote.voteType, if vote.voteIdentifier and vote.voteIdentifier ~= "" then vote.voteIdentifier ~= UseStateResult else false
+			for _, Vote in ipairs(UseSignalStateResult.model.votes) do
+				if Vote.userId == Number then
+					return Vote.voteType, if Vote.voteIdentifier and Vote.voteIdentifier ~= "" then Vote.voteIdentifier ~= UseStateResult else false
 				end
 			end
 			return ExperienceInviteVoteType.NoVote, false
@@ -137,7 +144,7 @@ return function(p1)
 	end, { UseDispatchResult })
 	local UseResult2 = ReactModule.useCallback(function(ExperienceInviteId, VoteType, MembershipEntityId)
 		-- upvalues: UseCurrentSquadParentChannelIdModuleResult (copy), UseDispatchResult (copy), NetworkingSquadsModule (upval), UseStateResult (copy), UseContextResult (copy), EventNamesModule (upval), CryoModule (upval), HttpService (upval), LoggerModule (upval), FFlagDebugSquadLogsEnabled (upval)
-		local config = {
+		local Data = {
 			parentChannelId = UseCurrentSquadParentChannelIdModuleResult,
 			experienceInviteId = ExperienceInviteId,
 			voteType = VoteType
@@ -149,16 +156,16 @@ return function(p1)
 			voteIdentifier = UseStateResult,
 			voteType = VoteType
 		})):andThen(function()
-			-- upvalues: UseContextResult (upval), EventNamesModule (upval), CryoModule (upval), config (copy)
-			UseContextResult.fireSquadAnalytics(EventNamesModule.SquadVoteApiCall, CryoModule.Dictionary.union(config, { isSuccess = true }))
+			-- upvalues: UseContextResult (upval), EventNamesModule (upval), CryoModule (upval), Data (copy)
+			UseContextResult.fireSquadAnalytics(EventNamesModule.SquadVoteApiCall, CryoModule.Dictionary.union(Data, { isSuccess = true }))
 		end):catch(function(Err)
-			-- upvalues: HttpService (upval), UseContextResult (upval), EventNamesModule (upval), CryoModule (upval), config (copy), LoggerModule (upval), FFlagDebugSquadLogsEnabled (upval), ExperienceInviteId (copy), MembershipEntityId (copy), VoteType (copy)
+			-- upvalues: HttpService (upval), UseContextResult (upval), EventNamesModule (upval), CryoModule (upval), Data (copy), LoggerModule (upval), FFlagDebugSquadLogsEnabled (upval), ExperienceInviteId (copy), MembershipEntityId (copy), VoteType (copy)
 			local Body = Err.Body
 			local Success, Result = pcall(function()
 				-- upvalues: HttpService (upval), Body (copy)
 				return HttpService:JSONDecode(Body)
 			end)
-			UseContextResult.fireSquadAnalytics(EventNamesModule.SquadVoteApiCall, CryoModule.Dictionary.union(config, {
+			UseContextResult.fireSquadAnalytics(EventNamesModule.SquadVoteApiCall, CryoModule.Dictionary.union(Data, {
 				isSuccess = false,
 				errorMessage = if Success then Result.errorType else nil,
 				errorType = if Err.StatusCode then tostring(Err.StatusCode) else nil
@@ -282,8 +289,6 @@ return function(p1)
 				UseResult3()
 			elseif ExperienceInviteState[State] ~= ExperienceInviteState.ReservationSuccessful then
 				UseResult3()
-				
-				return
 			end
 		end
 	end, { State, UseResult3 })
@@ -298,28 +303,20 @@ return function(p1)
 			if State == ExperienceInviteState.Active then
 				if UseSignalStateResult.model.spotsTaken > 1 then
 					Default:updateNotification(NotificationId, UseSignalStateResult.model.spotsTaken .. "SpotsFilled")
-					
-					return
 				end
 			elseif State == ExperienceInviteState.Reserving or State == ExperienceInviteState.ReservationSuccessful then
 				Default:updateNotification(NotificationId, "launching")
-				
-				return
 			else
 				UseResult1(NotificationId, true)
 				
 				if State ~= ExperienceInviteState.Cancelled and State ~= ExperienceInviteState.ReservationFailed then
 					LoggerModule:warning("Invitee unexpected squad experience invite state: {}", State)
-					
-					return
 				end
 			end
 		elseif FFlagPioneerHideOtherGameInvites and IsActive and UseMemoResult ~= ExperienceInviteVoteType.Accept and not PioneerInviteFilterModule.isForCurrentGame({
 			placeId = UseSignalStateResult.model.experienceDetail.placeId
 		}) then
 			UseResult1(NotificationId, true)
-			
-			return
 		else
 			if State == ExperienceInviteState.Active then
 				if UseMemoResult == ExperienceInviteVoteType.Invalid or UseMemoResult == ExperienceInviteVoteType.NoVote then
@@ -331,18 +328,12 @@ return function(p1)
 							toastType = SquadToastTypeModule.ExperienceInvite
 						})
 						Default:updateNotification(NotificationId, "slotsFull")
-						
-						return
 					end
 				elseif UseMemoResult == ExperienceInviteVoteType.Accept then
 					Default:updateNotification(NotificationId, "waiting")
-					
-					return
 				else
 					if UseMemoResult == ExperienceInviteVoteType.Decline or UseMemoResult == ExperienceInviteVoteType.Dismiss then
 						UseResult1(NotificationId, true)
-						
-						return
 					end
 				end
 			elseif State == ExperienceInviteState.Reserving or State == ExperienceInviteState.ReservationSuccessful then
@@ -364,13 +355,9 @@ return function(p1)
 				end
 				if UseMemoResult == ExperienceInviteVoteType.Decline or UseMemoResult == ExperienceInviteVoteType.Dismiss then
 					UseResult1(NotificationId, true)
-					
-					return
 				end
 			elseif State == ExperienceInviteState.Cancelled then
 				Default:updateNotification(NotificationId, "cancelled")
-				
-				return
 			else
 				UseResult1(NotificationId, true)
 				
@@ -390,8 +377,6 @@ return function(p1)
 		
 		if FFlagUseSignalsForSquadExperienceInvite then
 			GetSquadExperienceInviteStoreModule(false).currentExperienceInviteUpdated(p2)
-			
-			return
 		else
 			UseDispatchResult(RoduxSquadsModule.Actions.CurrentExperienceInviteUpdated(p2))
 		end
@@ -480,8 +465,6 @@ return function(p1)
 						-- upvalues: Default (upval), p2 (copy)
 						Default:updateNotification(p2.notificationId, "expired")
 					end)
-					
-					return
 				end
 			end
 		end, false, true)
@@ -499,7 +482,7 @@ return function(p1)
 			-- upvalues: HttpService (upval), UseCurrentSquadParentChannelIdModuleResult (upval), SquadToastTypeModule (upval), UseSignalStateResult (upval), FFlagUseSignalsForSquadExperienceInvite (upval), GetSquadExperienceInviteStoreModule (upval), UseDispatchResult (upval), RoduxSquadsModule (upval), UseContextResult (upval), EventNamesModule (upval), CryoModule (upval), SquadToastActionsAndStatesModule (upval), UseResult2 (upval), ExperienceInviteVoteType (upval)
 			if p2 and p2.userActionType == "click" and p2.visualItem and p2.visualItem.actionEventParams then
 				local Data = HttpService:JSONDecode(p2.visualItem.actionEventParams)
-				local config = {
+				local Data1 = {
 					parentChannelId = UseCurrentSquadParentChannelIdModuleResult,
 					experienceInviteId = Data.experienceInviteId,
 					toastType = SquadToastTypeModule.ExperienceInvite
@@ -513,7 +496,7 @@ return function(p1)
 					end
 				end
 				if p2.visualItem.eventName == "GroupUpSquadExperience" then
-					UseContextResult.fireSquadAnalytics(EventNamesModule.SquadToastActions, CryoModule.Dictionary.union(config, {
+					UseContextResult.fireSquadAnalytics(EventNamesModule.SquadToastActions, CryoModule.Dictionary.union(Data1, {
 						toastAction = SquadToastActionsAndStatesModule.ExpInvAccept
 					}))
 					UseResult2(Data.experienceInviteId, ExperienceInviteVoteType.Accept, Data.membershipEntityId)
@@ -521,7 +504,7 @@ return function(p1)
 					return
 				end
 				if p2.visualItem.eventName == "DismissSquadExperienceInvited" then
-					UseContextResult.fireSquadAnalytics(EventNamesModule.SquadToastActions, CryoModule.Dictionary.union(config, {
+					UseContextResult.fireSquadAnalytics(EventNamesModule.SquadToastActions, CryoModule.Dictionary.union(Data1, {
 						toastAction = SquadToastActionsAndStatesModule.ExpInvDecline
 					}))
 					UseResult2(Data.experienceInviteId, ExperienceInviteVoteType.Decline, Data.membershipEntityId)
@@ -529,7 +512,7 @@ return function(p1)
 					return
 				end
 				if p2.visualItem.eventName == "CancelSquadExperienceSpotsFilled" then
-					UseContextResult.fireSquadAnalytics(EventNamesModule.SquadToastActions, CryoModule.Dictionary.union(config, {
+					UseContextResult.fireSquadAnalytics(EventNamesModule.SquadToastActions, CryoModule.Dictionary.union(Data1, {
 						toastAction = SquadToastActionsAndStatesModule.ExpInvCancel
 					}))
 					UseResult2(Data.experienceInviteId, ExperienceInviteVoteType.Cancel, Data.membershipEntityId)

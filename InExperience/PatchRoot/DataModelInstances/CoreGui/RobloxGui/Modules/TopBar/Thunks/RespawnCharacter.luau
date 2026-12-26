@@ -1,4 +1,7 @@
-﻿local AvatarEditorService = game:GetService("AvatarEditorService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local AvatarEditorService = game:GetService("AvatarEditorService")
 local Players = game:GetService("Players")
 
 return if require(script.Parent.Parent.Flags.FFlagTopBarDeprecateRespawnRodux) then nil else function(p1)

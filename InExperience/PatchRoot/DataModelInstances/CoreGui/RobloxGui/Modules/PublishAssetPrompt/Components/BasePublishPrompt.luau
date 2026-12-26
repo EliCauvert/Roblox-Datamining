@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
 local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
 local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
@@ -37,9 +40,9 @@ local PublishAssetAnalytics = require(CorePackages.Workspace.Packages.PurchasePr
 local BasePublishPrompt = RoactModule.PureComponent:extend("BasePublishPrompt")
 local _UDim = UDim.new(1.5, 0)
 
-local function _(p1): boolean
+local function isGamepadInput(LastInputType): boolean --[[ Line: 74 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: GetInputGroupFunction (copy), InputTypeModule (copy)
-	return GetInputGroupFunction(p1) == InputTypeModule.InputTypeConstants.Gamepad
+	return GetInputGroupFunction(LastInputType) == InputTypeModule.InputTypeConstants.Gamepad
 end
 
 BasePublishPrompt.validateProps = TModule.strictInterface({
@@ -69,7 +72,7 @@ BasePublishPrompt.validateProps = TModule.strictInterface({
 })
 
 function BasePublishPrompt.init(p1)
-	-- upvalues: RoactModule (copy), SignalsModule (copy), DisplayModule (copy), UserInputService (copy), GetInputGroupFunction (copy), InputTypeModule (copy), PublishAssetAnalytics (copy), ExperienceAuthService (copy)
+	-- upvalues: RoactModule (copy), SignalsModule (copy), DisplayModule (copy), UserInputService (copy), GetInputGroupFunction (copy), InputTypeModule (copy), PublishAssetAnalytics (copy), ExperienceAuthService (copy), isGamepadInput (copy)
 	p1.swipeScrollingFrameRef = RoactModule.createRef()
 	p1.inputState = nil
 	p1.inputObject = nil
@@ -91,7 +94,7 @@ function BasePublishPrompt.init(p1)
 	
 	p1:setState({
 		showUnsavedDataWarning = false,
-		isGamepad = GetInputGroupFunction((UserInputService:GetLastInputType())) == InputTypeModule.InputTypeConstants.Gamepad
+		isGamepad = isGamepadInput(UserInputService:GetLastInputType())
 	})
 	
 	function p1.closePrompt()
@@ -269,24 +272,22 @@ function BasePublishPrompt.renderMiddle(p1, p2)
 end
 
 function BasePublishPrompt.renderAlertLocalized(p1, p2)
-	-- upvalues: GuiService (copy), ConstantsModule1 (copy), WithStyleFunction (copy), RoactModule (copy), ExternalEventConnection (copy), UserInputService (copy), GetInputGroupFunction (copy), InputTypeModule (copy), Overlay (copy), FullPageModal (copy), ButtonType (copy), LeaveCreationAlertModule (copy), ValidationErrorModalModule (copy), PreviewViewportModule (copy)
+	-- upvalues: GuiService (copy), ConstantsModule1 (copy), WithStyleFunction (copy), RoactModule (copy), ExternalEventConnection (copy), UserInputService (copy), GetInputGroupFunction (copy), InputTypeModule (copy), Overlay (copy), FullPageModal (copy), ButtonType (copy), LeaveCreationAlertModule (copy), ValidationErrorModalModule (copy), PreviewViewportModule (copy), isGamepadInput (copy)
 	local GuiInset, _ = GuiService:GetGuiInset()
 	local _UDim2 = UDim2.new(0, 0, 0, -GuiInset.Y)
 	local _UDim2_1 = UDim2.new(1, 0, 1, GuiInset.Y)
 	local ScaledTopBarHeight = ConstantsModule1.TopBarHeight * p1.state.UiScale
 	
 	return WithStyleFunction(function(p3)
-		-- upvalues: p1 (copy), p2 (copy), RoactModule (upval), ExternalEventConnection (upval), UserInputService (upval), GetInputGroupFunction (upval), InputTypeModule (upval), _UDim2 (copy), _UDim2_1 (copy), Overlay (upval), ScaledTopBarHeight (copy), FullPageModal (upval), ButtonType (upval), LeaveCreationAlertModule (upval), ValidationErrorModalModule (upval), PreviewViewportModule (upval)
+		-- upvalues: p1 (copy), p2 (copy), RoactModule (upval), ExternalEventConnection (upval), UserInputService (upval), GetInputGroupFunction (upval), InputTypeModule (upval), _UDim2 (copy), _UDim2_1 (copy), Overlay (upval), ScaledTopBarHeight (copy), FullPageModal (upval), ButtonType (upval), LeaveCreationAlertModule (upval), ValidationErrorModalModule (upval), PreviewViewportModule (upval), isGamepadInput (upval)
 		local Theme = p3.Theme
 		
 		return RoactModule.createFragment({
 			LastInputTypeConnection = RoactModule.createElement(ExternalEventConnection, {
 				event = UserInputService.LastInputTypeChanged,
 				callback = function(p4)
-					-- upvalues: p1 (upval), GetInputGroupFunction (upval), InputTypeModule (upval)
-					p1:setState({
-						isGamepad = GetInputGroupFunction(p4) == InputTypeModule.InputTypeConstants.Gamepad
-					})
+					-- upvalues: p1 (upval), GetInputGroupFunction (upval), InputTypeModule (upval), isGamepadInput (upval)
+					p1:setState({ isGamepad = isGamepadInput(p4) })
 				end
 			}),
 			BottomScrim = RoactModule.createElement("Frame", {
@@ -373,7 +374,7 @@ function BasePublishPrompt.renderAlertLocalized(p1, p2)
 	end)
 end
 
-local _ = function()
+local function GetLocalizedStrings()
 	-- upvalues: RobloxTranslatorModule (copy)
 	return {
 		submit = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.Submit"),

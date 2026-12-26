@@ -1,4 +1,7 @@
-﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local SessionService = game:GetService("SessionService")
 local LoggerModule = require(SquadsCore.Logger)
@@ -15,9 +18,10 @@ return {
 	Provider = function(p1)
 		-- upvalues: ReactModule (copy), SquadExternalContractContextModule (copy), SquadLocationEnumModule (copy), SessionType (copy), SquadViewFlagsModule (copy), SquadRootViewTypeModule (copy), SessionService (copy), LoggerModule (copy), Context (copy)
 		local UseContextResult = ReactModule.useContext(SquadExternalContractContextModule)
+		local UseSquadViewFlagsResult: number = UseContextResult.useSquadViewFlags()
 		local UseSquadRootViewResult = UseContextResult.useSquadRootView()
 		local SquadLobbyPageInExpSessionInfo = if UseContextResult.squadLocation == SquadLocationEnumModule.InExperience then SessionType.StructuralIdentifier.SquadLobbyPageInExpSessionInfo else SessionType.StructuralIdentifier.SquadLobbyPageUASessionInfo
-		local IsNotUseSquadRootViewResultMatch: boolean = bit32.band(UseContextResult.useSquadViewFlags(), SquadViewFlagsModule.SquadLobby) ~= 0 and UseSquadRootViewResult ~= SquadRootViewTypeModule.None
+		local IsNotUseSquadRootViewResultMatch: boolean = bit32.band(UseSquadViewFlagsResult, SquadViewFlagsModule.SquadLobby) ~= 0 and UseSquadRootViewResult ~= SquadRootViewTypeModule.None
 		local UseResult = ReactModule.useCallback(function()
 			-- upvalues: SessionType (upval), SessionService (upval), SquadLobbyPageInExpSessionInfo (copy)
 			local Level1 = SessionType.StructuralIdentifier.Level1
@@ -39,8 +43,6 @@ return {
 			-- upvalues: SessionService (upval), SquadLobbyPageInExpSessionInfo (copy), LoggerModule (upval)
 			if SessionService:SessionExists(SquadLobbyPageInExpSessionInfo) then
 				SessionService:SetMetadata(SquadLobbyPageInExpSessionInfo, Key, Value)
-				
-				return
 			else
 				LoggerModule:warning("Squad {} session does not exist, cannot update metadata with key {}, value {}", SquadLobbyPageInExpSessionInfo, Key, Value)
 			end

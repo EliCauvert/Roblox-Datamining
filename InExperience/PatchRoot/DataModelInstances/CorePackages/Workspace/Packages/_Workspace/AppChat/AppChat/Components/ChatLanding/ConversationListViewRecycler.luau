@@ -1,4 +1,7 @@
-﻿local IXPService = game:GetService("IXPService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 17.2ms ]]
+
+local IXPService = game:GetService("IXPService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppChatPerfExperimentation = require(Parent.SocialExperiments).AppChatPerfExperimentation
@@ -12,6 +15,7 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local Signal = require(Parent.AppCommonLib).Signal
 local SignalsModule = require(Parent.Signals)
 local SocialCarouselModule = require(Parent.SocialCarousel)
+local SocialExperimentsModule = require(Parent.SocialExperiments)
 local FoundationModule = require(Parent.Foundation)
 local ViewRecyclerModule = require(Parent.ViewRecycler)
 local View = FoundationModule.View
@@ -23,7 +27,7 @@ local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local CreateScrollIntervalTrackerModule = require(AppChat.Telemetry.createScrollIntervalTracker)
 local Constants = SocialCarouselModule.Constants
 local Enums = SocialCarouselModule.Enums
-local SquadQuickStartExperimentation = require(Parent.SocialExperiments).SquadQuickStartExperimentation
+local SquadQuickStartExperimentation = SocialExperimentsModule.SquadQuickStartExperimentation
 local ConversationListItemKindModule = require(script.Parent.ConversationListItemKind)
 local ConversationListViewRecyclerItemsModule = require(script.Parent.ConversationListViewRecyclerItems)
 local _ = require(script.Parent.ConversationListTrailingItems)
@@ -41,7 +45,7 @@ local AppChatPerfChatLandingPaginationOnEndReachedUnits = game:DefineFastInt("Ap
 local PartyPageCarouselExperimentation = require(Parent.SocialExperiments).PartyPageCarouselExperimentation
 local NewResult = require(script.Parent.Logger):new(script.Name)
 local AppChatConversationListScrollBarIdleHideMsRatio = game:DefineFastInt("AppChatConversationListScrollBarIdleHideMs", 1500) / 1000
-local config = {
+local Config = {
 	dampingRatio = 1,
 	frequency = 2,
 	restingVelocityLimit = 0.1,
@@ -50,7 +54,7 @@ local config = {
 
 local function noop() end
 
-local config1 = {
+local Data = {
 	entryHeight = 64,
 	LayoutOrder = 1,
 	showHeaderEntries = true,
@@ -65,7 +69,7 @@ local config1 = {
 	rowProps = {}
 }
 
-local function _(Entry): string
+local function getAutoLoadNextRequestKey(Entry): string --[[ Line: 89 | Recovered 1 call inlined by the compiler ]]
 	return `{#Entry}:{tostring(if Entry[1] == nil then nil else Entry[1].id)}:{tostring(if Entry[#Entry] == nil then nil else Entry[#Entry].id)}`
 end
 
@@ -73,8 +77,8 @@ local function buildConversationItems(ItemList, p1)
 	-- upvalues: ConversationListViewRecyclerItemsModule (copy)
 	local Buffer = table.create(#ItemList)
 	
-	for i, value in ItemList do
-		Buffer[i] = ConversationListViewRecyclerItemsModule.conversation(value.id, p1)
+	for i, Value in ItemList do
+		Buffer[i] = ConversationListViewRecyclerItemsModule.conversation(Value.id, p1)
 	end
 	return Buffer
 end
@@ -83,13 +87,13 @@ local function buildTrailingItems(TrailingItems, p2)
 	-- upvalues: ConversationListItemKindModule (copy), ConversationListViewRecyclerItemsModule (copy)
 	local Buffer = table.create(#TrailingItems)
 	
-	for i, trailingItem in TrailingItems do
-		Buffer[i] = if trailingItem.kind == ConversationListItemKindModule.SuggestedUser or trailingItem.kind == ConversationListItemKindModule.SuggestedUserPlaceholder then ConversationListViewRecyclerItemsModule.suggestedUser(trailingItem, p2) else trailingItem
+	for i, TrailingItem in TrailingItems do
+		Buffer[i] = if TrailingItem.kind == ConversationListItemKindModule.SuggestedUser or TrailingItem.kind == ConversationListItemKindModule.SuggestedUserPlaceholder then ConversationListViewRecyclerItemsModule.suggestedUser(TrailingItem, p2) else TrailingItem
 	end
 	return Buffer
 end
 
-local _ = function(Tbl)
+local function hideLastConversationDivider(Tbl) --[[ Line: 119 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ConversationListViewRecyclerItemsModule (copy)
 	local CountTbl = #Tbl
 	
@@ -128,7 +132,7 @@ local function usePresentationSignal(UseMemoResult)
 	return UseStateResult.get
 end
 
-local _ = function(p3, p4)
+local function useListHandle(p3, p4)
 	-- upvalues: ReactModule (copy), ConversationRowLookupModule (copy)
 	ReactModule.useEffect(function()
 		-- upvalues: p3 (copy), p4 (copy), ConversationRowLookupModule (upval)
@@ -138,11 +142,19 @@ local _ = function(p3, p4)
 			p3.current = {
 				findRow = function(p5)
 					-- upvalues: p4 (upval), ConversationRowLookupModule (upval)
-					return if p4 == nil then nil else ConversationRowLookupModule.findVisibleRow(p4, p5)
+					if p4 == nil then
+						return nil
+					else
+						return ConversationRowLookupModule.findVisibleRow(p4, p5)
+					end
 				end,
 				getConversationId = function(Object)
 					-- upvalues: p4 (upval), ConversationRowLookupModule (upval)
-					return if p4 == nil or not Object:IsDescendantOf(p4) then nil else ConversationRowLookupModule.getConversationId(Object)
+					if p4 == nil or not Object:IsDescendantOf(p4) then
+						return nil
+					else
+						return ConversationRowLookupModule.getConversationId(Object)
+					end
 				end,
 				onRowReused = ConversationRowLookupModule.onConversationChanged
 			}
@@ -155,15 +167,15 @@ local _ = function(p3, p4)
 	end, { p3, p4 })
 end
 
-local function usePagination(JoinResult, Entry)
-	-- upvalues: ReactModule (copy), AppChatChatLandingInitialFetchLimit (copy), AppChatChatLandingInitialFetchMinimumConversations (copy), NewResult (copy)
+local function usePagination(JoinResult, ItemList)
+	-- upvalues: ReactModule (copy), AppChatChatLandingInitialFetchLimit (copy), AppChatChatLandingInitialFetchMinimumConversations (copy), NewResult (copy), getAutoLoadNextRequestKey (copy)
 	local UseRefResult = ReactModule.useRef(0)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(false)
 	local UseMemoResult = ReactModule.useMemo(function(): string
-		-- upvalues: Entry (copy)
-		return `{#Entry}:{tostring(if Entry[1] == nil then nil else Entry[1].id)}:{tostring(if Entry[#Entry] == nil then nil else Entry[#Entry].id)}`
-	end, { Entry })
+		-- upvalues: ItemList (copy), getAutoLoadNextRequestKey (upval)
+		return getAutoLoadNextRequestKey(ItemList)
+	end, { ItemList })
 	local NoOldestConversationIsFetched: boolean = JoinResult.loadNext ~= nil and (not JoinResult.isLoadingNext and not JoinResult.oldestConversationIsFetched)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult2 (copy), JoinResult (copy), UseRefResult1 (copy)
@@ -188,16 +200,22 @@ local function usePagination(JoinResult, Entry)
 		JoinResult.loadNext
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: NoOldestConversationIsFetched (copy), UseRefResult (copy), AppChatChatLandingInitialFetchLimit (upval), Entry (copy), AppChatChatLandingInitialFetchMinimumConversations (upval), UseResult (copy), NewResult (upval)
-		if NoOldestConversationIsFetched and UseRefResult.current < AppChatChatLandingInitialFetchLimit and #Entry < AppChatChatLandingInitialFetchMinimumConversations then
+		-- upvalues: NoOldestConversationIsFetched (copy), UseRefResult (copy), AppChatChatLandingInitialFetchLimit (upval), ItemList (copy), AppChatChatLandingInitialFetchMinimumConversations (upval), UseResult (copy), NewResult (upval)
+		if NoOldestConversationIsFetched and UseRefResult.current < AppChatChatLandingInitialFetchLimit and #ItemList < AppChatChatLandingInitialFetchMinimumConversations then
 			local NewCurrent = UseRefResult.current + 1
 			
 			if UseResult() then
 				UseRefResult.current = NewCurrent
-				NewResult:info("Loading more conversations because the list (count: {} out of {}) is not enough (attempt {} out of {})", #Entry, AppChatChatLandingInitialFetchMinimumConversations, UseRefResult.current, AppChatChatLandingInitialFetchLimit)
+				NewResult:info("Loading more conversations because the list (count: {} out of {}) is not enough (attempt {} out of {})", #ItemList, AppChatChatLandingInitialFetchMinimumConversations, UseRefResult.current, AppChatChatLandingInitialFetchLimit)
 			end
 		end
-	end, { Entry, NoOldestConversationIsFetched, UseResult })
+	end, { ItemList, NoOldestConversationIsFetched, UseResult })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseResult (copy), NewResult (upval)
+		if UseResult() then
+			NewResult:debug("ViewRecycler onEndReached - Loading more conversations")
+		end
+	end, { UseResult })
 	
 	return NoOldestConversationIsFetched, UseResult, ReactModule.useCallback(function()
 		-- upvalues: JoinResult (copy), NewResult (upval)
@@ -205,12 +223,7 @@ local function usePagination(JoinResult, Entry)
 			NewResult:debug("ViewRecycler onStartReached - Loading previous conversations")
 			JoinResult.loadPrevious()
 		end
-	end, { JoinResult.loadPrevious, JoinResult.isLoadingPrevious }), (ReactModule.useCallback(function()
-		-- upvalues: UseResult (copy), NewResult (upval)
-		if UseResult() then
-			NewResult:debug("ViewRecycler onEndReached - Loading more conversations")
-		end
-	end, { UseResult }))
+	end, { JoinResult.loadPrevious, JoinResult.isLoadingPrevious }), UseResult1
 end
 
 local function useUnderfillPagination(Callback)
@@ -310,11 +323,11 @@ local function useMeasuredLayout(EstimatedItemLength, HasRenderSuggestedUser)
 end
 
 local function useConversationListScrollbar(IsShowScrollbarOnScroll, ScrollbarThickness, EmphasisColor)
-	-- upvalues: ReactModule (copy), ReactOtterModule (copy), AppChatConversationListScrollBarIdleHideMsRatio (copy), config (copy)
+	-- upvalues: ReactModule (copy), ReactOtterModule (copy), AppChatConversationListScrollBarIdleHideMsRatio (copy), Config (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(1)
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: IsShowScrollbarOnScroll (copy), UseRefResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), AppChatConversationListScrollBarIdleHideMsRatio (upval), config (upval)
+		-- upvalues: IsShowScrollbarOnScroll (copy), UseRefResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), AppChatConversationListScrollBarIdleHideMsRatio (upval), Config (upval)
 		if not IsShowScrollbarOnScroll then return end
 		if UseRefResult.current ~= nil then
 			pcall(task.cancel, UseRefResult.current)
@@ -322,9 +335,9 @@ local function useConversationListScrollbar(IsShowScrollbarOnScroll, ScrollbarTh
 		end
 		UseAnimatedBindingResult2(ReactOtterModule.instant(0))
 		UseRefResult.current = task.delay(AppChatConversationListScrollBarIdleHideMsRatio, function()
-			-- upvalues: UseRefResult (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), config (upval)
+			-- upvalues: UseRefResult (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), Config (upval)
 			UseRefResult.current = nil
-			UseAnimatedBindingResult2(ReactOtterModule.spring(1, config))
+			UseAnimatedBindingResult2(ReactOtterModule.spring(1, Config))
 		end)
 	end, { IsShowScrollbarOnScroll, UseAnimatedBindingResult2 })
 	ReactModule.useEffect(function()
@@ -361,7 +374,7 @@ local function useListData(UseMemoResult, UseMemoResult1)
 	end, { UseMemoResult2 }), UseMemoResult2
 end
 
-local _ = function(p3, p4, p5)
+local function useCanvasBottomPadding(p3, p4, p5)
 	-- upvalues: ReactModule (copy), concatItems (copy), ConversationListViewRecyclerItemsModule (copy)
 	return ReactModule.useMemo(function()
 		-- upvalues: p4 (copy), p3 (copy), concatItems (upval), ConversationListViewRecyclerItemsModule (upval), p5 (copy)
@@ -371,24 +384,24 @@ local _ = function(p3, p4, p5)
 	end, { p3, p4, p5 })
 end
 
-local function useLegacyListRef(ListRef, p3, Callback)
+local function useLegacyListRef(ListRef, Enabled, Callback)
 	-- upvalues: ReactModule (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p3 (copy)
-		return if p3 then { current = nil } else nil
-	end, { p3 })
+		-- upvalues: Enabled (copy)
+		return if Enabled then { current = nil } else nil
+	end, { Enabled })
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: ListRef (copy), UseMemoResult (copy)
 		if ListRef == nil then
 			return nil
 		else
-			local Config = if UseMemoResult == nil then nil else { _nativeRef = UseMemoResult }
+			local Data = if UseMemoResult == nil then nil else { _nativeRef = UseMemoResult }
 			ListRef.current = {
 				_listRef = {
 					_scrollRef = {
 						getNativeScrollRef = function()
-							-- upvalues: Config (copy)
-							return Config
+							-- upvalues: Data (copy)
+							return Data
 						end
 					}
 				}
@@ -411,8 +424,8 @@ local function useLegacyListRef(ListRef, p3, Callback)
 end
 
 return ReactModule.memo(function(p3)
-	-- upvalues: CryoModule (copy), config1 (copy), UseTokensFunction (copy), usePagination (copy), useUnderfillPagination (copy), useConversationListScrollbar (copy), useScrollTracking (copy), ReactModule (copy), ConversationRowLookupModule (copy), FFlagFriendsChatUseViewRecyclerConversationListModule (copy), AppChatPerfExperimentation (copy), PartyPageCarouselExperimentation (copy), SquadQuickStartExperimentation (copy), FFlagAppChatRemoveConversationListDividerIxpEnabledModule (copy), IXPService (copy), FStringAppChatRemoveConversationListDividerIxpLayerModule (copy), FFlagAppChatReactionsIxpEnabledModule (copy), LogReactionsIxpExposureModule (copy), FocusNavigationService (copy), CoreGui (copy), AppPage (copy), Constants (copy), Enums (copy), usePresentationSignal (copy), FFlagAppIaScrollAway (copy), ConversationListViewRecyclerItemsModule (copy), buildConversationItems (copy), buildTrailingItems (copy), FFlagFriendsChatSuggestedUsers (copy), concatItems (copy), FFlagAppChatConversationListViewRecyclerConsolePropsModule (copy), useListData (copy), useLegacyListRef (copy), useMeasuredLayout (copy), View (copy), ViewRecyclerModule (copy), AppChatPerfChatLandingPaginationOnStartReachedUnits (copy), AppChatPerfChatLandingPaginationOnEndReachedUnits (copy)
-	local JoinResult = CryoModule.Dictionary.join(config1, p3)
+	-- upvalues: CryoModule (copy), Data (copy), UseTokensFunction (copy), usePagination (copy), useUnderfillPagination (copy), useConversationListScrollbar (copy), useScrollTracking (copy), ReactModule (copy), ConversationRowLookupModule (copy), FFlagFriendsChatUseViewRecyclerConversationListModule (copy), AppChatPerfExperimentation (copy), PartyPageCarouselExperimentation (copy), SquadQuickStartExperimentation (copy), FFlagAppChatRemoveConversationListDividerIxpEnabledModule (copy), IXPService (copy), FStringAppChatRemoveConversationListDividerIxpLayerModule (copy), FFlagAppChatReactionsIxpEnabledModule (copy), LogReactionsIxpExposureModule (copy), FocusNavigationService (copy), CoreGui (copy), AppPage (copy), Constants (copy), Enums (copy), usePresentationSignal (copy), FFlagAppIaScrollAway (copy), ConversationListViewRecyclerItemsModule (copy), buildConversationItems (copy), buildTrailingItems (copy), FFlagFriendsChatSuggestedUsers (copy), concatItems (copy), FFlagAppChatConversationListViewRecyclerConsolePropsModule (copy), useListData (copy), useLegacyListRef (copy), useMeasuredLayout (copy), View (copy), ViewRecyclerModule (copy), AppChatPerfChatLandingPaginationOnStartReachedUnits (copy), AppChatPerfChatLandingPaginationOnEndReachedUnits (copy), hideLastConversationDivider (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p3)
 	local EntryHeight = JoinResult.entryHeight
 	local ItemList = JoinResult.itemList
 	local Size = JoinResult.Size
@@ -439,11 +452,19 @@ return ReactModule.memo(function(p3)
 			HandleRef.current = {
 				findRow = function(p4)
 					-- upvalues: UseScrollTrackingResult4 (upval), ConversationRowLookupModule (upval)
-					return if UseScrollTrackingResult4 == nil then nil else ConversationRowLookupModule.findVisibleRow(UseScrollTrackingResult4, p4)
+					if UseScrollTrackingResult4 == nil then
+						return nil
+					else
+						return ConversationRowLookupModule.findVisibleRow(UseScrollTrackingResult4, p4)
+					end
 				end,
 				getConversationId = function(Object)
 					-- upvalues: UseScrollTrackingResult4 (upval), ConversationRowLookupModule (upval)
-					return if UseScrollTrackingResult4 == nil or not Object:IsDescendantOf(UseScrollTrackingResult4) then nil else ConversationRowLookupModule.getConversationId(Object)
+					if UseScrollTrackingResult4 == nil or not Object:IsDescendantOf(UseScrollTrackingResult4) then
+						return nil
+					else
+						return ConversationRowLookupModule.getConversationId(Object)
+					end
 				end,
 				onRowReused = ConversationRowLookupModule.onConversationChanged
 			}
@@ -575,25 +596,15 @@ return ReactModule.memo(function(p3)
 		return if TrailingItems == nil or #TrailingItems == 0 then nil else buildTrailingItems(TrailingItems, UsePresentationSignalResult1)
 	end, { TrailingItems, UsePresentationSignalResult1 })
 	local UseMemoResult5 = ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult4 (copy), UseMemoResult3 (copy), FFlagFriendsChatSuggestedUsers (upval), concatItems (upval), ConversationListViewRecyclerItemsModule (upval)
+		-- upvalues: UseMemoResult4 (copy), UseMemoResult3 (copy), FFlagFriendsChatSuggestedUsers (upval), concatItems (upval), ConversationListViewRecyclerItemsModule (upval), hideLastConversationDivider (upval)
 		if UseMemoResult4 == nil then
 			return UseMemoResult3
 		end
 		if not FFlagFriendsChatSuggestedUsers then
 			return (concatItems(UseMemoResult3, UseMemoResult4))
 		end
-		local CountUseMemoResult3 = #UseMemoResult3
-		local UseMemoResult = nil
-		
-		if CountUseMemoResult3 == 0 then
-			UseMemoResult = UseMemoResult3
-		else
-			local Copy = table.clone(UseMemoResult3)
-			local Entry = Copy[CountUseMemoResult3]
-			Copy[CountUseMemoResult3] = ConversationListViewRecyclerItemsModule.conversation(Entry.id, Entry.presentationSignal, true)
-			UseMemoResult = Copy
-		end
-		return (concatItems(UseMemoResult, UseMemoResult4))
+		local HideLastConversationDividerResult = hideLastConversationDivider(UseMemoResult3)
+		return (concatItems(HideLastConversationDividerResult, UseMemoResult4))
 	end, { UseMemoResult3, UseMemoResult4 })
 	local UseMemoResult6 = UseMemoResult5
 	
@@ -611,42 +622,46 @@ return ReactModule.memo(function(p3)
 	local UseLegacyListRefResult = if FFlagAppChatConversationListViewRecyclerConsolePropsModule then useLegacyListRef(JoinResult.listRef, #UseListDataResult2 > 0, UseScrollTrackingResult2) else UseScrollTrackingResult2
 	local UseMeasuredLayoutResult = useMeasuredLayout(EntryHeight, JoinResult.renderSuggestedUser ~= nil)
 	
-	return if #UseListDataResult2 == 0 then ReactModule.createElement(View, {
-		BorderSizePixel = 0,
-		Size = Size,
-		backgroundStyle = UseTokensResult.Color.None,
-		LayoutOrder = LayoutOrder
-	}) else ReactModule.createElement(View, {
-		BorderSizePixel = 0,
-		Size = Size,
-		backgroundStyle = UseTokensResult.Color.None,
-		LayoutOrder = LayoutOrder
-	}, {
-		List = ReactModule.createElement(ViewRecyclerModule.VirtualList, {
-			overscan = 2,
-			autoScrollThreshold = 33,
-			data = UseListDataResult,
-			layout = UseMeasuredLayoutResult,
-			axis = ViewRecyclerModule.Axis.Y,
-			itemType = ConversationListViewRecyclerItemsModule.getItemType,
-			scrollingFrameRef = UseLegacyListRefResult,
-			onViewportChanged = UseUnderfillPaginationResult,
-			onContentLengthChanged = UseUnderfillPaginationResult2,
-			onScrollOffsetChanged = UseScrollTrackingResult3,
-			onStartReached = if JoinResult.loadPrevious == nil or JoinResult.isLoadingPrevious then nil else UsePaginationResult3,
-			onEndReached = if UsePaginationResult then UsePaginationResult4 else nil,
-			startReachedThreshold = EntryHeight * AppChatPerfChatLandingPaginationOnStartReachedUnits,
-			endReachedThreshold = EntryHeight * AppChatPerfChatLandingPaginationOnEndReachedUnits,
-			autoScrollOnChange = if JoinResult.holdScrollPositionOnChange then nil else ViewRecyclerModule.AutoScrollPolicy.WhenAtStart,
-			scrollingFrameProps = {
-				Name = "RCTScrollView",
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				ScrollBarThickness = UseConversationListScrollbarResult.ScrollBarThickness,
-				ScrollBarImageColor3 = UseConversationListScrollbarResult.ScrollBarImageColor3,
-				ScrollBarImageTransparency = UseConversationListScrollbarResult.ScrollBarImageTransparency,
-				ScrollingEnabled = if FFlagAppChatConversationListViewRecyclerConsolePropsModule then JoinResult.scrollEnabled ~= false else nil
-			}
+	if #UseListDataResult2 == 0 then
+		return ReactModule.createElement(View, {
+			BorderSizePixel = 0,
+			Size = Size,
+			backgroundStyle = UseTokensResult.Color.None,
+			LayoutOrder = LayoutOrder
 		})
-	})
+	else
+		return ReactModule.createElement(View, {
+			BorderSizePixel = 0,
+			Size = Size,
+			backgroundStyle = UseTokensResult.Color.None,
+			LayoutOrder = LayoutOrder
+		}, {
+			List = ReactModule.createElement(ViewRecyclerModule.VirtualList, {
+				overscan = 2,
+				autoScrollThreshold = 33,
+				data = UseListDataResult,
+				layout = UseMeasuredLayoutResult,
+				axis = ViewRecyclerModule.Axis.Y,
+				itemType = ConversationListViewRecyclerItemsModule.getItemType,
+				scrollingFrameRef = UseLegacyListRefResult,
+				onViewportChanged = UseUnderfillPaginationResult,
+				onContentLengthChanged = UseUnderfillPaginationResult2,
+				onScrollOffsetChanged = UseScrollTrackingResult3,
+				onStartReached = if JoinResult.loadPrevious == nil or JoinResult.isLoadingPrevious then nil else UsePaginationResult3,
+				onEndReached = if UsePaginationResult then UsePaginationResult4 else nil,
+				startReachedThreshold = EntryHeight * AppChatPerfChatLandingPaginationOnStartReachedUnits,
+				endReachedThreshold = EntryHeight * AppChatPerfChatLandingPaginationOnEndReachedUnits,
+				autoScrollOnChange = if JoinResult.holdScrollPositionOnChange then nil else ViewRecyclerModule.AutoScrollPolicy.WhenAtStart,
+				scrollingFrameProps = {
+					Name = "RCTScrollView",
+					BackgroundTransparency = 1,
+					BorderSizePixel = 0,
+					ScrollBarThickness = UseConversationListScrollbarResult.ScrollBarThickness,
+					ScrollBarImageColor3 = UseConversationListScrollbarResult.ScrollBarImageColor3,
+					ScrollBarImageTransparency = UseConversationListScrollbarResult.ScrollBarImageTransparency,
+					ScrollingEnabled = if FFlagAppChatConversationListViewRecyclerConsolePropsModule then JoinResult.scrollEnabled ~= false else nil
+				}
+			})
+		})
+	end
 end)

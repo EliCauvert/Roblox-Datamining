@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -30,7 +33,7 @@ return function(p1)
 		-- upvalues: SelectHydratedWidgetDataModule (upval), UseStoreResult (copy), ItemTypeEnum (upval), Content (copy), FFlagAXDeferLookImpressionsForHydration (upval), SendAXCounterV2Function (upval), ConstantsModule (upval), WidgetRow (copy), Id (copy), ItemsPerRow (copy), UiTreatmentType (copy), CatalogAnalytics (copy), CryoModule (upval), WidgetAnalyticsInfo (copy), ImpressionEnums (upval)
 		local v1 = nil
 		
-		local function _()
+		local function getHydratedLooks() --[[ Line: 86 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: v1 (ref), SelectHydratedWidgetDataModule (upval), UseStoreResult (upval), ItemTypeEnum (upval)
 			if v1 == nil then
 				local SelectHydratedWidgetDataModuleResult = SelectHydratedWidgetDataModule(UseStoreResult:getState())
@@ -42,23 +45,16 @@ return function(p1)
 			end
 		end
 		
-		for _, itemPosition in ItemPositions do
-			local ContentEntry = Content and Content[itemPosition] or {}
+		for _, ItemPosition in ItemPositions do
+			local ContentEntry = Content and Content[ItemPosition] or {}
 			local Text = if ContentEntry.id == nil then nil else tostring(ContentEntry.id)
 			local IsTypeMatch = ContentEntry.type == ItemTypeEnum.Look
 			local LookType = nil
 			
 			if IsTypeMatch then
-				local v2 = nil
-				if v1 == nil then
-					local SelectHydratedWidgetDataModuleResult = SelectHydratedWidgetDataModule(UseStoreResult:getState())
-					v1 = SelectHydratedWidgetDataModuleResult and SelectHydratedWidgetDataModuleResult[ItemTypeEnum.Look] or false
-					v2 = v1
-				else
-					v2 = v1
-				end
-				local v3 = v2 and v2[Text]
-				LookType = if v3 and v3.lookType then v3.lookType else nil
+				local HydratedLooks = getHydratedLooks()
+				local HydratedLook = HydratedLooks and HydratedLooks[Text]
+				LookType = if HydratedLook and HydratedLook.lookType then HydratedLook.lookType else nil
 			end
 			if FFlagAXDeferLookImpressionsForHydration and IsTypeMatch and LookType == nil then
 				SendAXCounterV2Function(ConstantsModule.COUNTERS.LookImpressionMissingLookType)
@@ -66,7 +62,7 @@ return function(p1)
 			CatalogAnalytics.widgetInteractionV2(CryoModule.Dictionary.join(WidgetAnalyticsInfo, {
 				widgetPosition = WidgetRow,
 				widgetId = Id,
-				itemPosition = itemPosition,
+				itemPosition = ItemPosition,
 				itemId = Text,
 				itemType = ContentEntry.type,
 				lookType = LookType,

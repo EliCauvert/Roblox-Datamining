@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local CollectionLayoutStoreProvider = require(Parent.CollectionViews).CollectionLayoutStoreProvider
 local FoundationModule = require(Parent.Foundation)
@@ -61,26 +64,30 @@ return ReactModule.memo(function(p1)
 		UseProfileAnalyticsContextModuleResult.scrollViewPositionChangedSignal
 	})
 	
-	return if UseMemoResult and UseSectionTemplateModuleResult then ReactModule.createElement(View, {
-		tag = "size-full-0 auto-y",
-		LayoutOrder = p1.layoutOrder,
-		padding = {
-			left = UDim.new(0, UseDynamicSizeMarginModuleResult),
-			right = UDim.new(0, UseDynamicSizeMarginModuleResult)
-		},
-		onAbsoluteSizeChanged = UseDynamicSizeMarginModuleResult2
-	}, {
-		Content = ReactModule.createElement(View, { tag = "size-full-0 auto-y", ref = UseStateResult2 }, {
-			CollectionLayoutStoreProvider = ReactModule.createElement(CollectionLayoutStoreProvider, { container = UseStateResult }, {
-				SduiFeatureEntryPoint = ReactModule.createElement(SduiFeatureEntryPoint, {
-					shouldDisplayLoading = false,
-					shouldDisplayError = false,
-					appPage = AppPage.ProfilePlatform,
-					configKey = UseSectionTemplateModuleResult2,
-					additionalAnalyticsData = UseMemoResult1,
-					extraLocalProps = UseMemoResult2
+	if UseMemoResult and UseSectionTemplateModuleResult then
+		return ReactModule.createElement(View, {
+			tag = "size-full-0 auto-y",
+			LayoutOrder = p1.layoutOrder,
+			padding = {
+				left = UDim.new(0, UseDynamicSizeMarginModuleResult),
+				right = UDim.new(0, UseDynamicSizeMarginModuleResult)
+			},
+			onAbsoluteSizeChanged = UseDynamicSizeMarginModuleResult2
+		}, {
+			Content = ReactModule.createElement(View, { tag = "size-full-0 auto-y", ref = UseStateResult2 }, {
+				CollectionLayoutStoreProvider = ReactModule.createElement(CollectionLayoutStoreProvider, { container = UseStateResult }, {
+					SduiFeatureEntryPoint = ReactModule.createElement(SduiFeatureEntryPoint, {
+						shouldDisplayLoading = false,
+						shouldDisplayError = false,
+						appPage = AppPage.ProfilePlatform,
+						configKey = UseSectionTemplateModuleResult2,
+						additionalAnalyticsData = UseMemoResult1,
+						extraLocalProps = UseMemoResult2
+					})
 				})
 			})
 		})
-	}) else nil
+	else
+		return nil
+	end
 end)

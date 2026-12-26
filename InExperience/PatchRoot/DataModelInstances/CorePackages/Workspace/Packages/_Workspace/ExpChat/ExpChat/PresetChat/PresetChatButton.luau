@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local HttpService = game:GetService("HttpService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local FoundationModule = require(Parent.Foundation)
@@ -63,10 +66,7 @@ return ReactModule.memo(function(p1)
 			}) else nil
 		}, ExpChatSharedModule.Analytics.DefaultStandardizedFields)
 	end, { PresetChatStoreModule })
-	local Element = ReactModule.createElement(PresetChatTooltipModule, {
-		targetTextChannel = p1.targetTextChannel,
-		anchorRef = if FFlagExpChatPresetFullWidthButtonFixesModule then UseRefResult3 else nil
-	}, if p1.fullWidth then ReactModule.createElement(FoundationModule.Button, {
+	local Element = if p1.fullWidth then ReactModule.createElement(FoundationModule.Button, {
 		testId = "--social-exp-chat-button-send-quick-words",
 		fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
 		onActivated = UseResult,
@@ -86,16 +86,24 @@ return ReactModule.memo(function(p1)
 		isCircular = p1.isCircular == nil or p1.isCircular,
 		onActivated = UseResult,
 		ref = if FFlagExpChatPresetFullWidthButtonFixesModule then UseRefResult3 else nil
-	}))
+	})
+	local Element1 = ReactModule.createElement(PresetChatTooltipModule, {
+		targetTextChannel = p1.targetTextChannel,
+		anchorRef = if FFlagExpChatPresetFullWidthButtonFixesModule then UseRefResult3 else nil
+	}, Element)
 	
-	return if FFlagExpChatCenterMobilePresetButtonModule and p1.addTopPadding ~= nil then ReactModule.createElement(FoundationModule.View, {
-		tag = {
-			["size-full-0 auto-y"] = FFlagExpChatPresetFullWidthButtonFixesModule and p1.fullWidth == true,
-			["auto-xy"] = not (FFlagExpChatPresetFullWidthButtonFixesModule and p1.fullWidth == true)
-		},
-		padding = {
-			top = UDim.new(0, if p1.addTopPadding then 8 else 0),
-			bottom = UDim.new(0, 1)
-		}
-	}, Element) else Element
+	if FFlagExpChatCenterMobilePresetButtonModule and p1.addTopPadding ~= nil then
+		return ReactModule.createElement(FoundationModule.View, {
+			tag = {
+				["size-full-0 auto-y"] = FFlagExpChatPresetFullWidthButtonFixesModule and p1.fullWidth == true,
+				["auto-xy"] = not (FFlagExpChatPresetFullWidthButtonFixesModule and p1.fullWidth == true)
+			},
+			padding = {
+				top = UDim.new(0, if p1.addTopPadding then 8 else 0),
+				bottom = UDim.new(0, 1)
+			}
+		}, Element1)
+	else
+		return Element1
+	end
 end)

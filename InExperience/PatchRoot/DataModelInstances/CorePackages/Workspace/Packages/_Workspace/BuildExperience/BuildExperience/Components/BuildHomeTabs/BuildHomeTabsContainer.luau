@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -14,6 +17,7 @@ local FFlagBuildInspirationTabModule = require(BuildExperience.Flags.FFlagBuildI
 local FFlagBuildUpdatedSearchUXForGAModule = require(BuildExperience.Flags.FFlagBuildUpdatedSearchUXForGA)
 local BuildHomeTabsViewModule = require(script.Parent.BuildHomeTabsView)
 local _ = require(BuildExperience.Chat.chatTypes)
+local CreateBuildHomeTabStoreModule = require(BuildExperience.Stores.GetBuildHomeTabStore.createBuildHomeTabStore)
 local _ = require(BuildExperience.Stores.GetSearchQueryStore.createSearchQueryStore)
 local GamesFilterModule = require(BuildExperience.Stores.GetMyCreationsFilterStore.GamesFilter)
 local GetPreviewsFilterStoreModule = require(BuildExperience.Stores.GetPreviewsFilterStore)
@@ -25,7 +29,7 @@ local UsePreviewResultsModule = require(BuildExperience.Components.PreviewsTab.u
 local UsePreviewsTabViewModelModule = require(BuildExperience.Components.PreviewsTab.usePreviewsTabViewModel)
 local UnreadDotTelemetryModule = if FFlagBuildExperienceUnreadMetricsModule then require(BuildExperience.Telemetry.unreadDotTelemetry) else nil
 local BuildInspirationTabModule = if FFlagBuildInspirationTabModule then require(BuildExperience.Inspiration.BuildInspirationTab) else nil
-local BUILDHOMETAB = require(BuildExperience.Stores.GetBuildHomeTabStore.createBuildHomeTabStore).BUILD_HOME_TAB
+local BuildHomeTab = CreateBuildHomeTabStoreModule.BUILD_HOME_TAB
 local Options = {
 	GamesFilterModule.All,
 	GamesFilterModule.GroupGames,
@@ -34,7 +38,7 @@ local Options = {
 local DefaultFilter = { games = GamesFilterModule.SharedGames }
 
 return function(Frame)
-	-- upvalues: GetPreviewsFilterStoreModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), CreatorAgentChatModule (copy), SignalsReactModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), FFlagBuildExperienceUnreadMetricsModule (copy), ReactModule (copy), UseBuildHomeTabsViewModelModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), UsePreviewResultsModule (copy), BUILDHOMETAB (copy), FFlagBuildExperienceFoundationTabsModule (copy), UseBuildHomeTabsFillBehaviorModule (copy), UsePreviewsTabViewModelModule (copy), FFlagBuildExperienceUnreadDotPolishModule (copy), UnreadDotTelemetryModule (copy), FFlagBuildInspirationTabModule (copy), BuildInspirationTabModule (copy), BuildHomeTabsViewModule (copy), PreviewsTabViewModule (copy), MyCreationsFilterContainerModule (copy), DefaultFilter (copy), Options (copy)
+	-- upvalues: GetPreviewsFilterStoreModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), CreatorAgentChatModule (copy), SignalsReactModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), FFlagBuildExperienceUnreadMetricsModule (copy), ReactModule (copy), UseBuildHomeTabsViewModelModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), UsePreviewResultsModule (copy), BuildHomeTab (copy), FFlagBuildExperienceFoundationTabsModule (copy), UseBuildHomeTabsFillBehaviorModule (copy), UsePreviewsTabViewModelModule (copy), FFlagBuildExperienceUnreadDotPolishModule (copy), UnreadDotTelemetryModule (copy), FFlagBuildInspirationTabModule (copy), BuildInspirationTabModule (copy), BuildHomeTabsViewModule (copy), PreviewsTabViewModule (copy), MyCreationsFilterContainerModule (copy), DefaultFilter (copy), Options (copy)
 	local CreatorGroupsStore = Frame.creatorGroupsStore
 	local PreviewsFilterStore = Frame.previewsFilterStore or GetPreviewsFilterStoreModule()
 	local UseFilterResult = PreviewsFilterStore.useFilter()
@@ -42,7 +46,7 @@ return function(Frame)
 	local Entries = nil
 	local UseResult = nil
 	local v1 = nil
-	local v2 = false
+	local Enabled = false
 	
 	if FFlagBuildExperienceUnreadServiceModule then
 		local UnreadStore = Frame.unreadStore or CreatorAgentChatModule.getUnreadStore(false)
@@ -64,7 +68,7 @@ return function(Frame)
 			Tbl.hasUnreadGames = UseSignalStateResult31 == "Ready" and (UseSignalStateResult3 ~= nil and CreatorAgentChatModule.unreadGameDots.anyShowsDot(UseSignalStateResult3.entries, nil, false))
 		end
 		if FFlagBuildExperienceUnreadMetricsModule then
-			v2 = UseSignalStateResult1 == "Ready" and (not HasReasons or UseSignalStateResult31 == "Ready")
+			Enabled = UseSignalStateResult1 == "Ready" and (not HasReasons or UseSignalStateResult31 == "Ready")
 		end
 		UseResult = ReactModule.useCallback(function()
 			-- upvalues: UnreadStore (copy)
@@ -94,7 +98,7 @@ return function(Frame)
 		creatorGroupsStore = CreatorGroupsStore,
 		filter = UseFilterResult,
 		searchQueryStore = if FFlagBuildUpdatedSearchUXForGAModule then Frame.searchQueryStore else nil,
-		isActiveTab = if FFlagBuildUpdatedSearchUXForGAModule then UseBuildHomeTabsViewModelModuleResult.activeTab == BUILDHOMETAB.Previews else nil,
+		isActiveTab = if FFlagBuildUpdatedSearchUXForGAModule then UseBuildHomeTabsViewModelModuleResult.activeTab == BuildHomeTab.Previews else nil,
 		isFocused = Frame.isFocused
 	})
 	local UseBuildHomeTabsFillBehaviorModuleResult = if FFlagBuildExperienceFoundationTabsModule then UseBuildHomeTabsFillBehaviorModule() else nil
@@ -104,10 +108,11 @@ return function(Frame)
 		refreshUnread = UseResult,
 		unreadStore = if FFlagBuildExperienceUnreadDotPolishModule then v1 else nil
 	})
-	local v3: ((any) -> ())? = nil
+	local v2: ((any) -> ())? = nil
 	
 	if FFlagBuildExperienceUnreadMetricsModule then
 		local ActiveTab = UseBuildHomeTabsViewModelModuleResult.activeTab
+		local Entries1 = Entries
 		local Rows = UsePreviewsTabViewModelModuleResult.rows
 		local IsIsFocused1 = Frame.isFocused ~= false
 		local HasUnreadGames = Tbl ~= nil and Tbl.hasUnreadGames
@@ -115,12 +120,12 @@ return function(Frame)
 		local HasTbl = Tbl ~= nil
 		local OnTabActivatedFunction = UseBuildHomeTabsViewModelModuleResult.onTabActivated
 		
-		v3 = function(ActiveTab1)
-			-- upvalues: ActiveTab (copy), BUILDHOMETAB (upval), HasUnreadGames (copy), UnreadDotTelemetryModule (upval), HasUnreadPlaytests (copy), OnTabActivatedFunction (copy)
+		v2 = function(ActiveTab1)
+			-- upvalues: ActiveTab (copy), BuildHomeTab (upval), HasUnreadGames (copy), UnreadDotTelemetryModule (upval), HasUnreadPlaytests (copy), OnTabActivatedFunction (copy)
 			if ActiveTab1 ~= ActiveTab then
-				if ActiveTab1 == BUILDHOMETAB.Games and HasUnreadGames then
+				if ActiveTab1 == BuildHomeTab.Games and HasUnreadGames then
 					UnreadDotTelemetryModule.reportUnreadDotOpened("GamesTab")
-				elseif ActiveTab1 == BUILDHOMETAB.Previews and HasUnreadPlaytests then
+				elseif ActiveTab1 == BuildHomeTab.Previews and HasUnreadPlaytests then
 					UnreadDotTelemetryModule.reportUnreadDotOpened("PlaytestsTab")
 				end
 			end
@@ -128,11 +133,11 @@ return function(Frame)
 		end
 		
 		ReactModule.useEffect(function()
-			-- upvalues: IsIsFocused1 (copy), HasUnreadGames (copy), UnreadDotTelemetryModule (upval), v2 (ref), HasUnreadPlaytests (copy), HasTbl (copy)
+			-- upvalues: IsIsFocused1 (copy), HasUnreadGames (copy), UnreadDotTelemetryModule (upval), Enabled (ref), HasUnreadPlaytests (copy), HasTbl (copy)
 			if not IsIsFocused1 then return end
 			if HasUnreadGames then
 				UnreadDotTelemetryModule.reportUnreadDotShown("GamesTab", "Game", nil, nil)
-			elseif v2 then
+			elseif Enabled then
 				UnreadDotTelemetryModule.forgetDot("GamesTab")
 			end
 			if HasUnreadPlaytests then
@@ -147,41 +152,43 @@ return function(Frame)
 			IsIsFocused1,
 			HasUnreadGames,
 			HasUnreadPlaytests,
-			v2,
+			Enabled,
 			HasTbl
 		})
-		local IsActiveTabMatch: boolean = IsIsFocused1 and (Entries ~= nil and ActiveTab == BUILDHOMETAB.Previews)
+		local IsActiveTabMatch: boolean = IsIsFocused1 and (Entries1 ~= nil and ActiveTab == BuildHomeTab.Previews)
 		ReactModule.useEffect(function()
-			-- upvalues: IsActiveTabMatch (copy), UnreadDotTelemetryModule (upval), Entries (copy), Rows (copy)
+			-- upvalues: IsActiveTabMatch (copy), UnreadDotTelemetryModule (upval), Entries1 (copy), Rows (copy)
 			if not IsActiveTabMatch then return end
-			local ReasonsByUniverseIdResult = UnreadDotTelemetryModule.reasonsByUniverseId(Entries)
+			local ReasonsByUniverseIdResult = UnreadDotTelemetryModule.reasonsByUniverseId(Entries1)
 			
-			for _, row in Rows do
-				local Text = tostring(row.universeId)
+			for _, Row in Rows do
+				local Text = tostring(Row.universeId)
 				
-				if row.hasUnseenAttention == true then
+				if Row.hasUnseenAttention == true then
 					UnreadDotTelemetryModule.reportUnreadDotShown("PlaytestRow", "Playtest", Text, ReasonsByUniverseIdResult[Text])
 				else
 					UnreadDotTelemetryModule.forgetDot("PlaytestRow", Text)
 				end
 			end
-		end, { Entries, Rows, IsActiveTabMatch })
+		end, { Entries1, Rows, IsActiveTabMatch })
 	end
+	local Element = if FFlagBuildInspirationTabModule then ReactModule.createElement(BuildInspirationTabModule, {
+		isActive = UseBuildHomeTabsViewModelModuleResult.activeTab == BuildHomeTab.Inspiration,
+		onOpenChat = Frame.onOpenChat,
+		onOpenSeeMore = Frame.onOpenInspirationSeeMore
+	}) else nil
+	
 	return ReactModule.createElement(BuildHomeTabsViewModule, {
 		LayoutOrder = Frame.LayoutOrder,
 		showTabs = if FFlagBuildUpdatedSearchUXForGAModule then nil else UseBuildHomeTabsViewModelModuleResult.showTabs,
 		activeTab = UseBuildHomeTabsViewModelModuleResult.activeTab,
 		tabs = UseBuildHomeTabsViewModelModuleResult.tabs,
-		onTabActivated = if FFlagBuildExperienceUnreadMetricsModule then v3 else UseBuildHomeTabsViewModelModuleResult.onTabActivated,
+		onTabActivated = if FFlagBuildExperienceUnreadMetricsModule then v2 else UseBuildHomeTabsViewModelModuleResult.onTabActivated,
 		pageOffset = UseBuildHomeTabsViewModelModuleResult.pageOffset,
 		tabOrder = UseBuildHomeTabsViewModelModuleResult.tabOrder,
 		tabsFillBehavior = UseBuildHomeTabsFillBehaviorModuleResult,
 		gamesContent = Frame.gamesContent,
-		inspirationContent = if FFlagBuildInspirationTabModule then ReactModule.createElement(BuildInspirationTabModule, {
-			isActive = UseBuildHomeTabsViewModelModuleResult.activeTab == BUILDHOMETAB.Inspiration,
-			onOpenChat = Frame.onOpenChat,
-			onOpenSeeMore = Frame.onOpenInspirationSeeMore
-		}) else nil,
+		inspirationContent = Element,
 		previewsContent = ReactModule.createElement(PreviewsTabViewModule, {
 			rows = UsePreviewsTabViewModelModuleResult.rows,
 			listStatus = UsePreviewsTabViewModelModuleResult.listStatus,

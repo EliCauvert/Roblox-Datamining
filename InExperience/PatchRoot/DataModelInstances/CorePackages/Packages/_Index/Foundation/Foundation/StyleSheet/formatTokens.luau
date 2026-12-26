@@ -1,4 +1,7 @@
-﻿local ColorScopeKeepPrefixModule = require(script.Parent.colorScopeKeepPrefix)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local ColorScopeKeepPrefixModule = require(script.Parent.colorScopeKeepPrefix)
 local _ = require(script:FindFirstAncestor("Foundation").Providers.Style.Tokens)
 local _ = require(script.Parent.Rules.Types)
 
@@ -18,44 +21,44 @@ return function(p1)
 	local Colors = {}
 	local Variants = {}
 	local List = {}
+	local Gaps = {}
 	local List1 = {}
 	local List2 = {}
-	local List3 = {}
 	local Typography = {}
+	local List3 = {}
 	local List4 = {}
-	local List5 = {}
-	local List6 = {}
-	local config = {
+	local Gutters = {}
+	local Data = {
 		colors = Colors,
 		variants = Variants,
 		strokes = List,
-		gaps = List1,
-		radii = List2,
-		sizes = List3,
+		gaps = Gaps,
+		radii = List1,
+		sizes = List2,
 		typography = Typography,
-		paddings = List4,
-		margins = List5,
-		gutters = List6
+		paddings = List3,
+		margins = List4,
+		gutters = Gutters
 	}
 	
 	if p1 == nil or next(p1) == nil then
-		return config
+		return Data
 	end
-	for i1, value1 in pairs(p1.Color) do
-		if value1.Background then
-			Variants[pascalToKebab(i1)] = value1
+	for i1, Value1 in pairs(p1.Color) do
+		if Value1.Background then
+			Variants[pascalToKebab(i1)] = Value1
 			continue
 		end
 		Colors[i1] = {}
 		
-		for i2, value2 in value1 do
-			Colors[i1][pascalToKebab(if ColorScopeKeepPrefixModule[i1] then i1 .. i2 else i2)] = value2
+		for i2, Value2 in Value1 do
+			Colors[i1][pascalToKebab(if ColorScopeKeepPrefixModule[i1] then i1 .. i2 else i2)] = Value2
 		end
 	end
-	for i3, value3 in pairs(p1.Inverse) do
+	for i3, Value3 in pairs(p1.Inverse) do
 		if i3 == "Content" then
-			for i4, value4 in value3 do
-				Colors[i3][`inverse-{pascalToKebab(if ColorScopeKeepPrefixModule[i3] then i3 .. i4 else i4)}`] = value4
+			for i4, Value4 in Value3 do
+				Colors[i3][`inverse-{pascalToKebab(if ColorScopeKeepPrefixModule[i3] then i3 .. i4 else i4)}`] = Value4
 			end
 		end
 	end
@@ -67,58 +70,58 @@ return function(p1)
 		return A.size < B.size
 	end)
 	
-	for i6, value5 in pairs(p1.Gap) do
-		table.insert(List1, { name = string.lower(i6), size = UDim.new(0, value5) })
+	for i6, Value5 in pairs(p1.Gap) do
+		table.insert(Gaps, { name = string.lower(i6), size = UDim.new(0, Value5) })
+	end
+	table.sort(Gaps, function(A, B): boolean
+		return A.size.Offset < B.size.Offset
+	end)
+	
+	for i8, Value7 in pairs(p1.Radius) do
+		table.insert(List1, { name = string.lower(i8), size = UDim.new(0, Value7) })
 	end
 	table.sort(List1, function(A, B): boolean
 		return A.size.Offset < B.size.Offset
 	end)
 	
-	for i8, value7 in pairs(p1.Radius) do
-		table.insert(List2, { name = string.lower(i8), size = UDim.new(0, value7) })
+	for i9, Value8 in pairs(p1.Size) do
+		table.insert(List2, {
+			name = pascalToKebab(string.split(i9, "_")[2]),
+			size = UDim.new(0, Value8)
+		})
 	end
+	table.insert(List2, { name = "full", size = UDim.new(1, 0) })
 	table.sort(List2, function(A, B): boolean
 		return A.size.Offset < B.size.Offset
 	end)
 	
-	for i9, value8 in pairs(p1.Size) do
-		table.insert(List3, {
-			name = pascalToKebab(string.split(i9, "_")[2]),
-			size = UDim.new(0, value8)
-		})
+	for i7, Value6 in pairs(p1.Typography) do
+		Typography[pascalToKebab(i7)] = {
+			Font = Value6.Font,
+			TextSize = Value6.FontSize,
+			LineHeight = Value6.LineHeight
+		}
 	end
-	table.insert(List3, { name = "full", size = UDim.new(1, 0) })
+	for i11, Value10 in pairs(p1.Padding) do
+		table.insert(List3, { name = string.lower(i11), size = UDim.new(0, Value10) })
+	end
 	table.sort(List3, function(A, B): boolean
 		return A.size.Offset < B.size.Offset
 	end)
 	
-	for i7, value6 in pairs(p1.Typography) do
-		Typography[pascalToKebab(i7)] = {
-			Font = value6.Font,
-			TextSize = value6.FontSize,
-			LineHeight = value6.LineHeight
-		}
-	end
-	for i11, value10 in pairs(p1.Padding) do
-		table.insert(List4, { name = string.lower(i11), size = UDim.new(0, value10) })
+	for i10, Value9 in pairs(p1.Margin) do
+		table.insert(List4, { name = string.lower(i10), size = UDim.new(0, Value9) })
 	end
 	table.sort(List4, function(A, B): boolean
 		return A.size.Offset < B.size.Offset
 	end)
 	
-	for i10, value9 in pairs(p1.Margin) do
-		table.insert(List5, { name = string.lower(i10), size = UDim.new(0, value9) })
+	for i, Value in pairs(p1.Gutter) do
+		table.insert(Gutters, { name = string.lower(i), size = UDim.new(0, Value) })
 	end
-	table.sort(List5, function(A, B): boolean
+	table.sort(Gutters, function(A, B): boolean
 		return A.size.Offset < B.size.Offset
 	end)
 	
-	for i, value in pairs(p1.Gutter) do
-		table.insert(List6, { name = string.lower(i), size = UDim.new(0, value) })
-	end
-	table.sort(List6, function(A, B): boolean
-		return A.size.Offset < B.size.Offset
-	end)
-	
-	return config
+	return Data
 end

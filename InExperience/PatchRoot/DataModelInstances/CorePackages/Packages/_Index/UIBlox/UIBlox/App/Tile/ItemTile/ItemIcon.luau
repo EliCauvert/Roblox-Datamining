@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -8,15 +11,15 @@ local ImagesModule = require(Parent1.App.ImageSet.Images)
 local ImageSetComponentModule = require(Parent1.Core.ImageSet.ImageSetComponent)
 local ItemTileEnumsModule = require(Parent.Enum.ItemTileEnums)
 local ItemIcon = RoactModule.PureComponent:extend("ItemIcon")
-local config = {
+local Map = {
 	[ItemTileEnumsModule.ItemIconType.AnimationBundle] = ImagesModule["icons/status/item/bundle"],
 	[ItemTileEnumsModule.ItemIconType.Bundle] = ImagesModule["icons/status/item/bundle"],
 	[ItemTileEnumsModule.ItemIconType.DynamicHead] = ImagesModule["icons/status/dynamicHead_small"]
 }
 ItemIcon.validateProps = TModule.strictInterface({
 	itemIconType = TModule.intersection(ItemTileEnumsModule.ItemIconType.isEnumValue, function(Text)
-		-- upvalues: config (copy)
-		if config[Text] then
+		-- upvalues: Map (copy)
+		if Map[Text] then
 			return true
 		else
 			return false, "Unknown ItemType " .. Text
@@ -25,8 +28,8 @@ ItemIcon.validateProps = TModule.strictInterface({
 })
 
 function ItemIcon.render(p1)
-	-- upvalues: config (copy), ImagesModule (copy), WithStyleModule (copy), RoactModule (copy), ImageSetComponentModule (copy)
-	local Entry = config[p1.props.itemIconType]
+	-- upvalues: Map (copy), ImagesModule (copy), WithStyleModule (copy), RoactModule (copy), ImageSetComponentModule (copy)
+	local Entry = Map[p1.props.itemIconType]
 	local ImageRectSizeRatio = Entry.ImageRectSize / ImagesModule.ImagesResolutionScale
 	
 	return WithStyleModule(function(p2)

@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local NewResult = require(AppChat.Logger):new(script.Name)
 local CreateConversationModule = require(script.Parent.createConversation)
 local GetOtherParticipantsModule = require(AppChat.Conversations.getOtherParticipants)
@@ -21,8 +24,6 @@ return function(OldFriendConversationId, p1)
 		
 		if #OtherParticipantsModule > 1 then
 			NewResult:error("friendConversationId {} has more than 2 participants. Unable to create one-to-one conversation.", OldFriendConversationId)
-			
-			return
 		else
 			return p2:dispatch(CreateConversationModule("one_to_one", { (tostring(OtherParticipantsModule[1])) }, p1, "userSentMessageToFriendPlaceholder")):tap(function(p3)
 				-- upvalues: p2 (copy), FriendConversationCreatedModule (upval), OldFriendConversationId (upval)

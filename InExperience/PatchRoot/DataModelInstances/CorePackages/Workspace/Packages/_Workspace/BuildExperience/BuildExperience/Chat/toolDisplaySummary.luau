@@ -1,6 +1,9 @@
-﻿local config = { execute_luau = true, verify_luau = true }
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
 
-local function _(Text: string)
+local Set = { execute_luau = true, verify_luau = true }
+
+local function cleanSummary(Text: string) --[[ Line: 7 | Recovered 1 call inlined by the compiler ]]
 	if typeof(Text) == "string" then
 		local Match: string? = string.match(Text, "^%s*(.-)%s*$")
 		
@@ -38,19 +41,12 @@ end
 
 return {
 	getToolDisplaySummary = function(p1, p2)
-		-- upvalues: config (copy), getLeadingComment (copy)
+		-- upvalues: Set (copy), getLeadingComment (copy), cleanSummary (copy)
 		if typeof(p2) ~= "table" then
 			return nil
 		end
 		local DisplaySummary: string = p2._display_summary
-		local Segment = nil
-		
-		if typeof(DisplaySummary) == "string" then
-			local Match: string? = string.match(DisplaySummary, "^%s*(.-)%s*$")
-			Segment = if Match == "" then nil else string.sub(Match, 1, (utf8.offset(Match, 121) or #Match + 1) - 1)
-		else
-			Segment = nil
-		end
-		return if Segment == nil then if p1 == nil or not config[p1] then nil else getLeadingComment(p2.code) else Segment
+		local CleanSummaryResult = cleanSummary(DisplaySummary)
+		return if CleanSummaryResult == nil then if p1 == nil or not Set[p1] then nil else getLeadingComment(p2.code) else CleanSummaryResult
 	end
 }

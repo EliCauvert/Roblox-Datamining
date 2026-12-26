@@ -1,28 +1,31 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local HttpService = game:GetService("HttpService")
 local PromiseModule = require(script.Parent.Parent.Utility.Promise)
 local Extreme = Enum.ThrottlingPriority.Extreme
 local ApplicationJson = Enum.HttpContentType.ApplicationJson
 
 return function(HttpRbxApiService)
 	-- upvalues: ApplicationJson (copy), Extreme (copy), PromiseModule (copy), HttpService (copy)
-	local function _(p1, p2)
+	local function doHttpPost(ApiUrl, p1) --[[ Line: 11 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: ApplicationJson (upval), Extreme (upval), HttpRbxApiService (copy)
-		assert(p2.postBody, "Expected a postBody to be specified with this request")
-		assert(type(p2.postBody) == "string", "Expected postBody to be a string")
+		assert(p1.postBody, "Expected a postBody to be specified with this request")
+		assert(type(p1.postBody) == "string", "Expected postBody to be a string")
 		
-		if not p2.contentType then
-			p2.contentType = ApplicationJson
+		if not p1.contentType then
+			p1.contentType = ApplicationJson
 		end
-		if not p2.throttlingPriority then
-			p2.throttlingPriority = Extreme
+		if not p1.throttlingPriority then
+			p1.throttlingPriority = Extreme
 		end
 		return function()
-			-- upvalues: HttpRbxApiService (upval), p1 (copy), p2 (copy)
-			return HttpRbxApiService:PostAsyncFullUrl(p1, p2.postBody, p2.throttlingPriority, p2.contentType)
+			-- upvalues: HttpRbxApiService (upval), ApiUrl (copy), p1 (copy)
+			return HttpRbxApiService:PostAsyncFullUrl(ApiUrl, p1.postBody, p1.throttlingPriority, p1.contentType)
 		end
 	end
 	
-	local _ = function(p1)
+	local function doHttpGet(p1)
 		-- upvalues: HttpRbxApiService (copy), Extreme (upval)
 		return function()
 			-- upvalues: HttpRbxApiService (upval), p1 (copy), Extreme (upval)
@@ -31,7 +34,7 @@ return function(HttpRbxApiService)
 	end
 	
 	return function(ApiUrl, Text: string, p1)
-		-- upvalues: ApplicationJson (upval), Extreme (upval), HttpRbxApiService (copy), PromiseModule (upval), HttpService (upval)
+		-- upvalues: ApplicationJson (upval), Extreme (upval), HttpRbxApiService (copy), PromiseModule (upval), HttpService (upval), doHttpPost (copy)
 		assert(type(ApiUrl) == "string", "Expected url to be a string")
 		assert(type(Text) == "string", "Expected requestMethod to be a string")
 		assert(not p1 or type(p1) == "table", "Expected options to be a table")
@@ -39,19 +42,7 @@ return function(HttpRbxApiService)
 		local v1: (() -> any)? = nil
 		
 		if Uppered == "POST" then
-			assert(p1.postBody, "Expected a postBody to be specified with this request")
-			assert(type(p1.postBody) == "string", "Expected postBody to be a string")
-			
-			if not p1.contentType then
-				p1.contentType = ApplicationJson
-			end
-			if not p1.throttlingPriority then
-				p1.throttlingPriority = Extreme
-			end
-			v1 = function()
-				-- upvalues: HttpRbxApiService (upval), ApiUrl (copy), p1 (copy)
-				return HttpRbxApiService:PostAsyncFullUrl(ApiUrl, p1.postBody, p1.throttlingPriority, p1.contentType)
-			end
+			v1 = doHttpPost(ApiUrl, p1)
 		elseif Uppered == "GET" then
 			v1 = function()
 				-- upvalues: HttpRbxApiService (upval), ApiUrl (copy), Extreme (upval)
@@ -79,14 +70,10 @@ return function(HttpRbxApiService)
 					
 					if Success1 then
 						Callback1({ responseBody = Result1 })
-						
-						return
 					else
 						Callback(Result1)
 					end
 				end)()
-				
-				return
 			else
 				Callback()
 			end

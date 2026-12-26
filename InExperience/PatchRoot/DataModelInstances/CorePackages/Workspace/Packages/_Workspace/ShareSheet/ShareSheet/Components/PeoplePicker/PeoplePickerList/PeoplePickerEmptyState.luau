@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ShareSheet").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("ShareSheet").Parent
 local FoundationModule = require(Parent.Foundation)
 local FoundationCloudAssetsModule = require(Parent.FoundationCloudAssets)
 local ReactModule = require(Parent.React)

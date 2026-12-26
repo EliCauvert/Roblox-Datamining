@@ -1,4 +1,7 @@
-﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -27,6 +30,16 @@ return ReactModule.memo(function(p1)
 	})
 	local UseSignalStateResult = SignalsReactModule.useSignalState(FriendStatusStore.getFriendStatus(p1.person.UserId))
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(FriendStatusStore.getIsFriendButtonGrayedOut(p1.person.UserId))
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: UseSignalStateResult (copy), IconName (upval), IconVariant (upval), UseSignalStateResult1 (copy)
+		return if UseSignalStateResult then {
+			name = IconName.PersonCheck,
+			variant = IconVariant.Filled
+		} elseif UseSignalStateResult1 then { name = IconName.Clock, variant = IconVariant.Filled } else {
+			name = IconName.PersonPlus,
+			variant = IconVariant.Regular
+		}
+	end, { UseSignalStateResult, UseSignalStateResult1 })
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState(FriendStatusStore.getIsFriendButtonDisabled(p1.person.UserId))
 	
 	return ReactModule.createElement(View, {
@@ -36,16 +49,7 @@ return ReactModule.memo(function(p1)
 		onStateChanged = p1.onStateChanged
 	}, {
 		ConnectButton = ReactModule.createElement(IconButton, {
-			icon = ReactModule.useMemo(function()
-				-- upvalues: UseSignalStateResult (copy), IconName (upval), IconVariant (upval), UseSignalStateResult1 (copy)
-				return if UseSignalStateResult then {
-					name = IconName.PersonCheck,
-					variant = IconVariant.Filled
-				} elseif UseSignalStateResult1 then { name = IconName.Clock, variant = IconVariant.Filled } else {
-					name = IconName.PersonPlus,
-					variant = IconVariant.Regular
-				}
-			end, { UseSignalStateResult, UseSignalStateResult1 }),
+			icon = UseMemoResult1,
 			variant = if UseSignalStateResult2 then ButtonVariant.Utility else ButtonVariant.Standard,
 			size = p1.size or InputSize.Medium,
 			isDisabled = UseSignalStateResult2,

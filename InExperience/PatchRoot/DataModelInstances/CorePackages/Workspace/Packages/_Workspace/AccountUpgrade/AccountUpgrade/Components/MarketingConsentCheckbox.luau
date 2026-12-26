@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AccountUpgrade").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script:FindFirstAncestor("AccountUpgrade").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -13,6 +16,16 @@ return function(Frame)
 	local IsSmallGap = Frame.smallGap == true
 	local OnToggledFunction = Frame.onToggled
 	local IsDisabled = Frame.isDisabled
+	local UseResult = ReactModule.useCallback(function(_)
+		-- upvalues: OnToggledFunction (copy)
+		OnToggledFunction()
+	end, { OnToggledFunction })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: IsDisabled (copy), OnToggledFunction (copy)
+		if not IsDisabled then
+			OnToggledFunction()
+		end
+	end, { OnToggledFunction, IsDisabled })
 	
 	return ReactModule.createElement(View, {
 		testId = "AccountUpgradeMarketingConsent",
@@ -29,10 +42,7 @@ return function(Frame)
 			testId = "AccountUpgradeMarketingConsentBox",
 			isChecked = Frame.isChecked,
 			isDisabled = IsDisabled,
-			onActivated = ReactModule.useCallback(function(_)
-				-- upvalues: OnToggledFunction (copy)
-				OnToggledFunction()
-			end, { OnToggledFunction }),
+			onActivated = UseResult,
 			size = Frame.size
 		}),
 		Text = ReactModule.createElement(View, {
@@ -51,12 +61,7 @@ return function(Frame)
 					["text-body-small"] = IsSizeMatch,
 					["text-body-medium"] = not IsSizeMatch
 				},
-				onActivated = ReactModule.useCallback(function()
-					-- upvalues: IsDisabled (copy), OnToggledFunction (copy)
-					if not IsDisabled then
-						OnToggledFunction()
-					end
-				end, { OnToggledFunction, IsDisabled }),
+				onActivated = UseResult1,
 				isDisabled = IsDisabled,
 				stateLayer = { affordance = StateLayerAffordance.None },
 				selection = { Selectable = false }

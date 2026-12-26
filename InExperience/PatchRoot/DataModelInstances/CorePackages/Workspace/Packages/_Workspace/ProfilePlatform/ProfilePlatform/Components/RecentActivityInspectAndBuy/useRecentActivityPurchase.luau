@@ -1,8 +1,12 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local GetIsInsufficientRobuxErrorFunction = require(Parent.AvatarExperienceCommon).Utils.getIsInsufficientRobuxError
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
@@ -65,12 +69,10 @@ return function(p1)
 		onBuyAll = ReactModule.useCallback(function()
 			-- upvalues: PurchaseData (copy), LocalUserId (copy), UseLocalRobuxBalanceResult (copy), UseStateResult2_2 (copy), UseStateResult2_1 (copy)
 			if #PurchaseData.lineItems == 0 or not LocalUserId then return end
-			if UseLocalRobuxBalanceResult == nil or UseLocalRobuxBalanceResult >= PurchaseData.totalPrice then
-				UseStateResult2_1(true)
-				
-				return
-			else
+			if UseLocalRobuxBalanceResult ~= nil and UseLocalRobuxBalanceResult < PurchaseData.totalPrice then
 				UseStateResult2_2(true)
+			else
+				UseStateResult2_1(true)
 			end
 		end, { PurchaseData, LocalUserId, UseLocalRobuxBalanceResult }),
 		onConfirmPurchase = ReactModule.useCallback(function()
@@ -98,8 +100,6 @@ return function(p1)
 				
 				if GetIsInsufficientRobuxErrorFunction(Err) then
 					UseStateResult2_2(true)
-					
-					return
 				else
 					UseDispatchResult(SetCurrentToastMessageFunction({
 						isLocalized = true,

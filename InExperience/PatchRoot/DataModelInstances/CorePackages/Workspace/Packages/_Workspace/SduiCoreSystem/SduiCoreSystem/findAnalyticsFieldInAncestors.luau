@@ -1,4 +1,7 @@
-﻿local _ = require(script:FindFirstAncestor("SduiCoreSystem").SduiBuilderTypes)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local _ = require(script:FindFirstAncestor("SduiCoreSystem").SduiBuilderTypes)
 
 return function(p1, p2, p3)
 	if p2 then

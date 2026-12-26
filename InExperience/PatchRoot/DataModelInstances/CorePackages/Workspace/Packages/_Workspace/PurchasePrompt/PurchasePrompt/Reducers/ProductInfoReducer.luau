@@ -1,5 +1,12 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+local Rodux = require(PurchasePrompt.Parent.PurchasePromptDeps).Rodux
 local ConstantsModule = require(PurchasePrompt.Misc.Constants)
+local CompleteRequestModule = require(PurchasePrompt.Actions.CompleteRequest)
+local ProductInfoReceivedModule = require(PurchasePrompt.Actions.ProductInfoReceived)
+local BundleProductInfoReceivedModule = require(PurchasePrompt.Actions.BundleProductInfoReceived)
 local ItemTypeModule = require(PurchasePrompt.Enums.ItemType)
 local GetPreviewImageUrlModule = require(PurchasePrompt.getPreviewImageUrl)
 local FFlagEnableUnifiedPurchaseFlowForDevSubs = require(PurchasePrompt.Parent.SharedFlags).FFlagEnableUnifiedPurchaseFlowForDevSubs
@@ -11,8 +18,8 @@ local NormalizePriceDiscountDetailsModule = require(PurchasePrompt.Utils.normali
 local FFlagPurchasePromptFetchCartPricingForLooks = require(PurchasePrompt.Parent.SharedFlags).FFlagPurchasePromptFetchCartPricingForLooks
 local FFlagLuaAppsEnablePromptVIPServerPurchase = require(PurchasePrompt.Parent.SharedFlags).FFlagLuaAppsEnablePromptVIPServerPurchase
 
-return (require(PurchasePrompt.Parent.PurchasePromptDeps).Rodux.createReducer({}, {
-	[require(PurchasePrompt.Actions.ProductInfoReceived).name] = function(_, p1)
+return (Rodux.createReducer({}, {
+	[ProductInfoReceivedModule.name] = function(_, p1)
 		-- upvalues: FFlagUnifiedPurchaseOptimizeTTIMarketplace (copy), ConstantsModule (copy), NormalizePriceDiscountDetailsModule (copy), GetPreviewImageUrlModule (copy), GetFFlagEnableCreatorStorePurchasingCutoverModule (copy), FFlagPurchasePromptFetchCartPricingForLooks (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), ProductTypeEnum (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy)
 		local ProductInfo = p1.productInfo
 		local CollectibleItemId = ""
@@ -48,14 +55,14 @@ return (require(PurchasePrompt.Parent.PurchasePromptDeps).Rodux.createReducer({}
 			isMonthlyPrice = if FFlagLuaAppsEnablePromptVIPServerPurchase then ProductInfo.IsMonthlyPrice else nil
 		}
 	end,
-	[require(PurchasePrompt.Actions.BundleProductInfoReceived).name] = function(_, p1)
+	[BundleProductInfoReceivedModule.name] = function(_, p1)
 		-- upvalues: GetFFlagFixBundlePromptThumbnailModule (copy), ItemTypeModule (copy), FFlagUnifiedPurchaseOptimizeTTIMarketplace (copy), NormalizePriceDiscountDetailsModule (copy), GetPreviewImageUrlModule (copy)
 		local BundleProductInfo = p1.bundleProductInfo
 		local Id = nil
 		
-		for _, item in ipairs(BundleProductInfo.items) do
-			if item.type == "UserOutfit" then
-				Id = item.id
+		for _, Item in ipairs(BundleProductInfo.items) do
+			if Item.type == "UserOutfit" then
+				Id = Item.id
 				
 				if GetFFlagFixBundlePromptThumbnailModule() then break end
 			end
@@ -75,7 +82,7 @@ return (require(PurchasePrompt.Parent.PurchasePromptDeps).Rodux.createReducer({}
 			itemType = BundleProductInfo.itemType
 		}
 	end,
-	[require(PurchasePrompt.Actions.CompleteRequest).name] = function(_, _)
+	[CompleteRequestModule.name] = function(_, _)
 		return {}
 	end
 }))

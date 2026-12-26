@@ -1,4 +1,7 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local FindAnalyticsFieldInAncestorsModule = require(SduiCoreSystem.findAnalyticsFieldInAncestors)
 local _ = require(SduiCoreSystem.SduiBuilderTypes)
 local _ = require(SduiCoreSystem.SduiConfigTypes)

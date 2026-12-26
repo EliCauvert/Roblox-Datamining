@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local UserModel = require(Parent.UserLib).Models.UserModel
 local AddUsersFunction = require(Parent.UserLib).Actions.AddUsers
 
@@ -7,15 +10,15 @@ local function extractConversationsAndUsers(List, Users)
 	local Ids = {}
 	local FromDataTableResults = {}
 	
-	for _, value in List do
-		table.insert(Ids, value.id)
+	for _, Value in List do
+		table.insert(Ids, Value.id)
 		
-		if value.participant_user_ids then
-			for _, participantUserId in value.participant_user_ids do
-				local Text = tostring(participantUserId)
+		if Value.participant_user_ids then
+			for _, ParticipantUserId in Value.participant_user_ids do
+				local Text = tostring(ParticipantUserId)
 				
 				if not FromDataTableResults[Text] then
-					local UserData = value.user_data
+					local UserData = Value.user_data
 					
 					if UserData then
 						local User = UserData[Text]
@@ -34,13 +37,13 @@ local function extractConversationsAndUsers(List, Users)
 				end
 			end
 		else
-			for _, participant in ipairs(value.participants) do
-				if not FromDataTableResults[tostring(participant.targetId)] then
-					local User = Users[tostring(participant.targetId)] or UserModel.fromDataTable({
+			for _, Participant in ipairs(Value.participants) do
+				if not FromDataTableResults[tostring(Participant.targetId)] then
+					local User = Users[tostring(Participant.targetId)] or UserModel.fromDataTable({
 						isFriend = false,
-						id = participant.targetId,
-						name = participant.name,
-						displayName = participant.displayName
+						id = Participant.targetId,
+						name = Participant.name,
+						displayName = Participant.displayName
 					})
 					FromDataTableResults[User.id] = User
 				end
@@ -57,8 +60,6 @@ return function(p1)
 		if p1 then
 			local _, ExtractConversationsAndUsersResult2 = extractConversationsAndUsers(p1, p2:getState().Users or {})
 			p2:dispatch(AddUsersFunction(ExtractConversationsAndUsersResult2))
-			
-			return
 		end
 	end
 end

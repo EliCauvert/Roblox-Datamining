@@ -1,6 +1,9 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local EnableAppAgeSignalsErrorTelemetry = game:DefineFastFlag("EnableAppAgeSignalsErrorTelemetry", false)
-local config = {
+local Config = {
 	ErrorCounter = {
 		eventName = "AppAgeSignalsErrorCounter",
 		description = "Error counter for app age signals collection flow",
@@ -18,20 +21,18 @@ local config = {
 
 return {
 	reportError = function(p1)
-		-- upvalues: EnableAppAgeSignalsErrorTelemetry (copy), TelemetryService (copy), config (copy)
+		-- upvalues: EnableAppAgeSignalsErrorTelemetry (copy), TelemetryService (copy), Config (copy)
 		if EnableAppAgeSignalsErrorTelemetry then
-			TelemetryService:LogCounter(config.ErrorCounter, {
+			TelemetryService:LogCounter(Config.ErrorCounter, {
 				customFields = { error = p1.error, signalSource = p1.signalSource }
 			}, 1)
-			TelemetryService:LogEvent(config.ErrorEvent, {
+			TelemetryService:LogEvent(Config.ErrorEvent, {
 				standardizedFields = {
 					Enum.TelemetryStandardizedField.AddSessionInfo,
 					Enum.TelemetryStandardizedField.AddOsInfo
 				},
 				customFields = { error = p1.error, signalSource = p1.signalSource }
 			})
-			
-			return
 		end
 	end
 }

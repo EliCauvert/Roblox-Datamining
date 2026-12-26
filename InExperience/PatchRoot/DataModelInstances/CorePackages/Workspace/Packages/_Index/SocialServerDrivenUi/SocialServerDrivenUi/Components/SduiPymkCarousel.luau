@@ -1,4 +1,7 @@
-﻿local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
 local Parent = SocialServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -14,24 +17,24 @@ local NormalizeDirectRecommendationsModule = require(SocialServerDrivenUi.Common
 local FFlagLuaAppEnableSduiHomePage = SharedFlagsModule.FFlagLuaAppEnableSduiHomePage
 local FFlagPymkCarouselExtendProps = SharedFlagsModule.FFlagPymkCarouselExtendProps
 local FFlagProfilePlatformSeededPymk = SharedFlagsModule.FFlagProfilePlatformSeededPymk
-local t = {}
+local T = {}
 
 local function readRecommendationHydration(Items, Store, p1)
 	local DataResults = {}
 	
-	for _, item in Items do
-		local DataResult = Store.getFriendRecommendation(item.id).data(p1)
+	for _, Item in Items do
+		local DataResult = Store.getFriendRecommendation(Item.id).data(p1)
 		
 		if DataResult then
-			DataResults[item.id] = DataResult
+			DataResults[Item.id] = DataResult
 		end
 	end
 	return DataResults
 end
 
 return function(p2)
-	-- upvalues: t (copy), SduiCoreSystemModule (copy), FFlagPymkCarouselExtendProps (copy), FriendRecommendations (copy), ReactModule (copy), SignalsModule (copy), NormalizeDirectRecommendationsModule (copy), readRecommendationHydration (copy), SignalsReactModule (copy), PymkNavigationBridgeModule (copy), SetCurrentToastMessageFunction (copy), AppPage (copy), PYMKCarouselModule (copy), FFlagLuaAppEnableSduiHomePage (copy), FFlagProfilePlatformSeededPymk (copy)
-	local Items = p2.items or t
+	-- upvalues: T (copy), SduiCoreSystemModule (copy), FFlagPymkCarouselExtendProps (copy), FriendRecommendations (copy), ReactModule (copy), SignalsModule (copy), NormalizeDirectRecommendationsModule (copy), readRecommendationHydration (copy), SignalsReactModule (copy), PymkNavigationBridgeModule (copy), SetCurrentToastMessageFunction (copy), AppPage (copy), PYMKCarouselModule (copy), FFlagLuaAppEnableSduiHomePage (copy), FFlagProfilePlatformSeededPymk (copy)
+	local Items = p2.items or T
 	local Dependencies = p2.sduiContext.dependencies
 	local Number: number = tonumber(SduiCoreSystemModule.findAnalyticsField("collectionPosition", p2.analyticsContext.analyticsData or {}, -1)) or -1
 	local StartRow = p2.startRow or -1

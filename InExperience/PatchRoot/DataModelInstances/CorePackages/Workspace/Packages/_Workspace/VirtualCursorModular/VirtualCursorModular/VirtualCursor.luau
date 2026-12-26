@@ -1,10 +1,14 @@
-﻿local VirtualCursorModular = script:FindFirstAncestor("VirtualCursorModular")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local VirtualCursorModular = script:FindFirstAncestor("VirtualCursorModular")
+local Parent = VirtualCursorModular.Parent
 local _ = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local GamepadService = game:GetService("GamepadService")
-local SharedFlagsModule = require(VirtualCursorModular.Parent.SharedFlags)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagEnableVirtualCursorMoveAssist = SharedFlagsModule.FFlagEnableVirtualCursorMoveAssist
 local FFlagVCWasDisabledFromMenuOpen = SharedFlagsModule.FFlagVCWasDisabledFromMenuOpen
 local FFlagEnableVirtualCursorDebugging = SharedFlagsModule.FFlagEnableVirtualCursorDebugging
@@ -21,7 +25,7 @@ function Module.new()
 	local NewCursorController = CursorControllerModule.new()
 	local NewInputController = InputControllerModule.new(NewCursorController)
 	local NewMoveAssistController = if FFlagEnableVirtualCursorMoveAssist then MoveAssistControllerModule.new() else nil
-	local self = setmetatable({
+	local Meta = setmetatable({
 		_selectedObject = nil,
 		_previouslySelectedObject = nil,
 		_wasDisabledFromOtherInput = false,
@@ -37,9 +41,9 @@ function Module.new()
 		_moveAssistController = NewMoveAssistController,
 		_moveAssistDebugView = if FFlagEnableVirtualCursorDebugging and NewMoveAssistController then require(VirtualCursorModular.Controllers.MoveAssistDebugView).new() else nil
 	}, Module)
-	self:initialize()
+	Meta:initialize()
 	
-	return self
+	return Meta
 end
 
 function Module:Destroy()
@@ -82,8 +86,6 @@ function Module:UpdateGamepadCursor()
 	-- upvalues: GamepadService (copy), UserInputService (copy)
 	if GamepadService.GamepadCursorEnabled then
 		self:EnableVirtualCursor((UserInputService:GetMouseLocation()))
-		
-		return
 	else
 		self:EnableSelectionPreview()
 	end

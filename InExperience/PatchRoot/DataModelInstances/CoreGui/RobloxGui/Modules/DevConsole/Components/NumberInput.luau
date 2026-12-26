@@ -1,4 +1,7 @@
-﻿local ConstantsModule = require(script.Parent.Parent.Constants)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local ConstantsModule = require(script.Parent.Parent.Constants)
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local NumberInput = RoactModule.Component:extend("NumberInput")
 
@@ -33,12 +36,12 @@ function NumberInput.render(p1)
 			if Props.IntegerOnly then
 				Number = math.floor(Number)
 			end
-			local ClampedValue = math.clamp(Number, Props.Range.Min, Props.Range.Max)
-			p1:setState({ Value = ClampedValue })
-			p2.Text = `{ClampedValue}`
+			local ClampedNumber = math.clamp(Number, Props.Range.Min, Props.Range.Max)
+			p1:setState({ Value = ClampedNumber })
+			p2.Text = `{ClampedNumber}`
 			
 			if Props.OnNumberInputChanged then
-				Props.OnNumberInputChanged(ClampedValue)
+				Props.OnNumberInputChanged(ClampedNumber)
 			end
 		end
 	})

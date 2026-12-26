@@ -1,4 +1,7 @@
-﻿local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
 
 return require(SocialTabsPage.Parent.FriendsNetworking).config({
 	roduxNetworking = require(SocialTabsPage.Networking.myRoduxNetworking)

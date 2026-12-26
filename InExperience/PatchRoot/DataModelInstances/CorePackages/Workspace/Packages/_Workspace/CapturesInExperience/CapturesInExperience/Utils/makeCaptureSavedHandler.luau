@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local SocialStopwatchModule = require(Parent1.SocialStopwatch)
 local CapturesPolicyModule = require(Parent.App.CapturesPolicy)
@@ -127,19 +130,19 @@ return function(p1, _, Callback)
 		local ReadResult = CapturesPolicyModule.PolicyImplementation.read()
 		local EnableShareCaptureCTAResult = if ReadResult then CapturesPolicyModule.Mapper(ReadResult).enableShareCaptureCTA() else false
 		local CaptureObjectModule2 = GetCaptureObjectModule(CaptureInfo)
-		local v1 = false
+		local Enabled = false
 		local GameId = if FFlagCreateMomentsToastModule then game.GameId else nil
 		local CanCreateMoments = GetMomentsCapabilitiesFunction(false).getCanCreateMoments(false)
 		
 		if FFlagCreateMomentsToastModule and CaptureServiceEnableXExperiencePostingApisEngineFeature and CanCreateMoments then
 			local IsCaptureTypeMatch1: boolean = CaptureObjectModule2 ~= nil and CaptureObjectModule2.CaptureType == Enum.CaptureType.Video
 			local TimeLength = if IsCaptureTypeMatch1 then CaptureObjectModule2.TimeLength else nil
-			v1 = CaptureObjectModule2 ~= nil and (not IsCaptureTypeMatch1 or type(TimeLength) == "number" and FIntMomentsInExperienceMinCaptureSecondsModule <= TimeLength)
+			Enabled = CaptureObjectModule2 ~= nil and (not IsCaptureTypeMatch1 or type(TimeLength) == "number" and FIntMomentsInExperienceMinCaptureSecondsModule <= TimeLength)
 		end
 		if FFlagMomentsCaptureEndIxpEnabledModule and (FFlagCapturesInExpMomentsEligibilityRetryModule and not FFlagCreateMomentsToastModule and not FFlagCapturesInExpLazyMomentsEligibilityModule) then
 			p1:dispatch((CheckMomentsEligibilityModule(game.GameId)))
 		end
-		if not v1 or GameId == nil then
+		if not Enabled or GameId == nil then
 			triggerDefaultToast(p1, EnableShareCaptureCTAResult, CaptureInfo, IsCaptureTypeMatch, Callback)
 			
 			return
@@ -157,12 +160,9 @@ return function(p1, _, Callback)
 			p1:dispatch((CheckMomentsEligibilityModule(GameId)))
 		end
 		if p1:getState()[ConstantsModule.RoduxKey].MomentsEligibility.byUniverseId[GameId] == true then
-			p1:dispatch(ToastTriggeredModule(CapturesToastTypeModule.CaptureTakenWithMomentsCTA, {
-				captureInfo = FFlagCreateMomentsToastModule and CaptureObjectModule2 and FindMatchingCaptureModule(FetchCapturesFromGalleryModule(), CaptureObjectModule2) or CaptureObjectModule2
-			}))
+			local MatchingCaptureModule = FFlagCreateMomentsToastModule and CaptureObjectModule2 and FindMatchingCaptureModule(FetchCapturesFromGalleryModule(), CaptureObjectModule2) or CaptureObjectModule2
+			p1:dispatch(ToastTriggeredModule(CapturesToastTypeModule.CaptureTakenWithMomentsCTA, { captureInfo = MatchingCaptureModule }))
 			Callback(EventNamesModule.CapturesCreateMomentToastViewed)
-			
-			return
 		else
 			triggerDefaultToast(p1, EnableShareCaptureCTAResult, CaptureInfo, IsCaptureTypeMatch, Callback)
 		end

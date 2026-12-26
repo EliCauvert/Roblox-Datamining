@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -26,20 +29,20 @@ return ReactModule.memo(function(Frame)
 	local IsExperience: boolean = Kind == "experience" or FFlagMomentsRenderAvatarPostsInFeed and Kind == "avatar"
 	local IsEdpVideo = if FFlagMomentsServeEDPVideos then Frame.moment ~= nil and Frame.moment.entityType == "edpVideo" else nil
 	local UseSignalStateResult = UseSignalStateFunction(GetMomentsCapabilitiesFunction(false).getIsEngagementMetricsEnabled)
-	local t = {}
+	local T = {}
 	
 	if not UseSignalStateFunction(UseMomentsSessionFunction().getHideDetails) then
-		t.DebugInfo = ReactModule.createElement(DebugInfoModule, { LayoutOrder = 0 })
-		t.CreatorAttribution = if IsExperience and (not FFlagMomentsServeEDPVideos or not IsEdpVideo) then ReactModule.createElement(CreatorAttributionModule, { LayoutOrder = 1 }) else nil
-		t.Description = ReactModule.createElement(DescriptionModule, { LayoutOrder = 2 })
-		t.Reactions = if IsExperience and UseSignalStateResult then ReactModule.createElement(ReactionsModule, {
+		T.DebugInfo = ReactModule.createElement(DebugInfoModule, { LayoutOrder = 0 })
+		T.CreatorAttribution = if IsExperience and (not FFlagMomentsServeEDPVideos or not IsEdpVideo) then ReactModule.createElement(CreatorAttributionModule, { LayoutOrder = 1 }) else nil
+		T.Description = ReactModule.createElement(DescriptionModule, { LayoutOrder = 2 })
+		T.Reactions = if IsExperience and UseSignalStateResult then ReactModule.createElement(ReactionsModule, {
 			LayoutOrder = 3,
 			moment = if FFlagMomentsReactionCountOpensPostInsightsModule or FFlagMomentsReactionCountAnalyticsModule then Frame.moment else nil
 		}) else nil
-		t.StatusChip = ReactModule.createElement(StatusChipModule, { LayoutOrder = 4 })
+		T.StatusChip = ReactModule.createElement(StatusChipModule, { LayoutOrder = 4 })
 	end
 	return ReactModule.createElement(View, {
 		tag = "col align-x-left align-y-bottom grow gap-small auto-y",
 		LayoutOrder = Frame.LayoutOrder
-	}, t)
+	}, T)
 end)

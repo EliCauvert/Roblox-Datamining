@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local Parent = script.Parent.Parent
 local SignalsModule = require(Parent.Signals)
 local CreateSignalMapFunction = require(Parent.CoreScriptsRoactCommon).Utilities.createSignalMap
 local CreateRBXEventSignalModule = require(script.Parent.createRBXEventSignal)
@@ -6,31 +9,31 @@ local IsValidStatModule = require(script.Parent.isValidStat)
 local GetScoreValueModule = require(script.Parent.getScoreValue)
 local _ = require(script.Parent.LeaderboardStoreTypes)
 
-return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callback4)
+return function(Object, Callback, Callback3, Callback1, Callback2, Callback4)
 	-- upvalues: SignalsModule (copy), CreateSignalMapFunction (copy), CreateRBXEventSignalModule (copy), GetScoreValueModule (copy), IsValidStatModule (copy)
 	local Connections = {}
-	local t = {}
+	local T = {}
 	local Signal, Signal2 = SignalsModule.createSignal(0)
 	local SignalMap = CreateSignalMapFunction()
 	local Team = "Neutral"
-	local config = { order = Signal, stats = SignalMap }
+	local Data = { order = Signal, stats = SignalMap }
 	
-	local function _()
-		-- upvalues: Player (copy)
-		return Player.Team or "Neutral"
+	local function getPlayerTeam() --[[ Line: 72 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: Object (copy)
+		return Object.Team or "Neutral"
 	end
 	
-	local _ = function(Key, p1, p2)
-		-- upvalues: t (ref)
-		if t[Key] == nil then
-			t[Key] = {}
+	local function addStatConnection(Name, Str, ChildAddedConnection) --[[ Line: 77 | Recovered 3 calls inlined by the compiler ]]
+		-- upvalues: T (ref)
+		if T[Name] == nil then
+			T[Name] = {}
 		end
-		t[Key][p1] = p2
+		T[Name][Str] = ChildAddedConnection
 	end
 	
-	local _ = function(p1, Key)
-		-- upvalues: t (ref)
-		local Entry = t[p1]
+	local function _removeStatConnection(p1, Key)
+		-- upvalues: T (ref)
+		local Entry = T[p1]
 		
 		if Entry == nil then return end
 		local Entry1 = Entry[Key]
@@ -44,7 +47,7 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 	end
 	
 	local function onStatAdded(p1)
-		-- upvalues: CreateRBXEventSignalModule (upval), SignalsModule (upval), GetScoreValueModule (upval), Callback (copy), SignalMap (copy), Callback1 (copy), Team (ref), Callback2 (copy), t (ref)
+		-- upvalues: CreateRBXEventSignalModule (upval), SignalsModule (upval), GetScoreValueModule (upval), Callback (copy), SignalMap (copy), Callback1 (copy), Team (ref), Callback2 (copy), T (ref), addStatConnection (copy)
 		local RBXEventSignalModule, RBXEventSignalModule2 = CreateRBXEventSignalModule(p1.Changed, p1.Value)
 		local Computed = SignalsModule.createComputed(function(p2)
 			-- upvalues: GetScoreValueModule (upval), RBXEventSignalModule (copy)
@@ -59,43 +62,31 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 			Callback2(Team, p1.Name)
 		end)
 		local Name = p1.Name
-		local StatChanged = {
+		local Methods = {
 			Disconnect = function()
 				-- upvalues: Effect (copy), RBXEventSignalModule2 (copy)
 				Effect()
 				RBXEventSignalModule2:Disconnect()
 			end
 		}
-		
-		if t[Name] == nil then
-			t[Name] = {}
-		end
-		t[Name].StatChanged = StatChanged
+		addStatConnection(Name, "StatChanged", Methods)
 		local ChildAddedConnection = p1.ChildAdded:Connect(function()
 			-- upvalues: Callback (upval), p1 (copy)
 			Callback(p1)
 		end)
 		local Name1 = p1.Name
-		
-		if t[Name1] == nil then
-			t[Name1] = {}
-		end
-		t[Name1].StatChildAdded = ChildAddedConnection
+		addStatConnection(Name1, "StatChildAdded", ChildAddedConnection)
 		local ChildRemovedConnection = p1.ChildRemoved:Connect(function()
 			-- upvalues: Callback (upval), p1 (copy)
 			Callback(p1)
 		end)
 		local Name2 = p1.Name
-		
-		if t[Name2] == nil then
-			t[Name2] = {}
-		end
-		t[Name2].StatChildRemoved = ChildRemovedConnection
+		addStatConnection(Name2, "StatChildRemoved", ChildRemovedConnection)
 	end
 	
 	local function onStatRemoved(p1)
-		-- upvalues: t (ref), SignalMap (copy), Callback3 (copy)
-		local Entry = t[p1.Name]
+		-- upvalues: T (ref), SignalMap (copy), Callback3 (copy)
+		local Entry = T[p1.Name]
 		
 		if Entry == nil then return end
 		for _, Connection in pairs(Entry) do
@@ -103,7 +94,7 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 				Connection:Disconnect()
 			end
 		end
-		t[p1.Name] = nil
+		T[p1.Name] = nil
 		SignalMap.removeData(p1.Name, false)
 		Callback3(p1)
 	end
@@ -123,18 +114,19 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 			end
 		end)
 		
-		for _, child in ipairs((Leaderstats:GetChildren())) do
-			if IsValidStatModule(child) then
-				onStatAdded(child)
+		for _, Child in ipairs((Leaderstats:GetChildren())) do
+			if IsValidStatModule(Child) then
+				onStatAdded(Child)
 			end
 		end
 	end
 	
 	local function onPlayerChildAdded(Object)
 		-- upvalues: leaderstatsAdded (copy), Connections (ref)
+		local IsLeaderstats = Object.Name == "leaderstats"
 		local IsValueBase = Object:IsA("ValueBase") or (Object:IsA("Folder") or Object:IsA("Model"))
 		
-		if Object.Name ~= "leaderstats" and not IsValueBase then return end
+		if not IsLeaderstats and not IsValueBase then return end
 		Connections.LeaderstatNameChanged = Object.Changed:Connect(function(p2)
 			-- upvalues: Object (copy), leaderstatsAdded (upval)
 			if p2 == "Name" and Object.Name == "leaderstats" then
@@ -150,9 +142,9 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 	local function onPlayerChildRemoved(Object)
 		-- upvalues: IsValidStatModule (upval), onStatRemoved (copy), Callback4 (copy), Callback2 (copy), Team (ref)
 		if Object.Name == "leaderstats" then
-			for _, child in ipairs((Object:GetChildren())) do
-				if IsValidStatModule(child) then
-					onStatRemoved(child)
+			for _, Child in ipairs((Object:GetChildren())) do
+				if IsValidStatModule(Child) then
+					onStatRemoved(Child)
 				end
 			end
 			Callback4()
@@ -160,43 +152,49 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 		Callback2(Team)
 	end
 	
-	Team = Player.Team or "Neutral";
-	(function()
-		-- upvalues: Player (copy), onPlayerChildAdded (copy), Connections (ref), onPlayerChildRemoved (copy), leaderstatsAdded (copy)
-		Connections.PlayerChildAdded = Player.ChildAdded:Connect(function(Child)
+	Team = getPlayerTeam()
+	local function connectPlayerEvents()
+		-- upvalues: Object (copy), onPlayerChildAdded (copy), Connections (ref), onPlayerChildRemoved (copy), leaderstatsAdded (copy)
+		Connections.PlayerChildAdded = Object.ChildAdded:Connect(function(Child)
 			-- upvalues: onPlayerChildAdded (upval)
 			onPlayerChildAdded(Child)
 		end)
-		Connections.PlayerChildRemoved = Player.ChildRemoved:Connect(function(Child)
+		Connections.PlayerChildRemoved = Object.ChildRemoved:Connect(function(Child)
 			-- upvalues: onPlayerChildRemoved (upval)
 			onPlayerChildRemoved(Child)
 		end)
-		local Leaderstats = Player:FindFirstChild("leaderstats")
+		local Leaderstats = Object:FindFirstChild("leaderstats")
 		
 		if Leaderstats then
 			leaderstatsAdded(Leaderstats)
 			
 			return
 		end
-		for _, child in ipairs(Player:GetChildren()) do
-			onPlayerChildAdded(child)
+		for _, Child in ipairs(Object:GetChildren()) do
+			onPlayerChildAdded(Child)
 		end
-	end)()
+	end
+	
+	connectPlayerEvents()
 	
 	return {
 		getPlayer = function()
-			-- upvalues: Player (copy)
-			return Player
+			-- upvalues: Object (copy)
+			return Object
 		end,
 		getPlayerEntry = function()
-			-- upvalues: config (copy)
-			return config
+			-- upvalues: Data (copy)
+			return Data
 		end,
 		getStatValue = function(p2, p3)
 			-- upvalues: SignalMap (copy)
 			local Data = SignalMap.getData(p2, false)
 			
-			return if Data then Data(p3) else nil
+			if Data then
+				return Data(p3)
+			else
+				return nil
+			end
 		end,
 		getTeam = function()
 			-- upvalues: Team (ref)
@@ -211,19 +209,19 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 			Team = Value
 		end,
 		destroy = function()
-			-- upvalues: t (ref), Connections (ref)
-			for _, value in pairs(t) do
-				for _, Connection in pairs(value) do
+			-- upvalues: T (ref), Connections (ref)
+			for _, Value in pairs(T) do
+				for _, Connection in pairs(Value) do
 					if Connection.Disconnect then
 						Connection:Disconnect()
 					end
 				end
 			end
-			t = {}
+			T = {}
 			
-			for _, connection in pairs(Connections) do
-				if connection.Disconnect then
-					connection:Disconnect()
+			for _, Connection in pairs(Connections) do
+				if Connection.Disconnect then
+					Connection:Disconnect()
 				end
 			end
 			Connections = {}

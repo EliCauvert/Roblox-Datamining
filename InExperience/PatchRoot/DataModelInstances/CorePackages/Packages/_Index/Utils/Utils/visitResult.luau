@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
+
+local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -19,7 +22,7 @@ local CollectFieldsFunction = CollectFieldsModule.collectFields
 local CollectSubFieldsFunction = CollectFieldsModule.collectSubFields
 local _ = require(script.Parent.Interfaces)
 local _ = require(script.Parent.types)
-local NULL = GraphQLModule.NULL
+local Null = GraphQLModule.NULL
 local Callback1 = nil
 local Callback = nil
 local Callback2 = nil
@@ -49,7 +52,7 @@ local function visitData(p1, Callback, Callback1)
 	return if Callback1 == nil then CallbackResult else Callback1(CallbackResult)
 end
 
-local VisitResultModule = {
+local Module = {
 	visitData = visitData,
 	visitErrors = function(p2, Callback)
 		-- upvalues: Array (copy)
@@ -68,17 +71,17 @@ local VisitResultModule = {
 			return p7
 		end, {})
 		local Variables = if Boolean.toJSBoolean(p3.variables) then p3.variables else {}
-		local config = { segmentInfoMap = Map.new(), unpathedErrors = Set.new() }
+		local Config = { segmentInfoMap = Map.new(), unpathedErrors = Set.new() }
 		local Data = p2.data
 		local Errors = p2.errors
-		local v1: boolean = Errors ~= nil and p6 ~= nil
+		local Enabled: boolean = Errors ~= nil and p6 ~= nil
 		local OperationASTFromRequest = GetOperationASTFromRequestFunction(p3)
 		
 		if Data ~= nil and OperationASTFromRequest ~= nil then
-			p2.data = Callback1(Data, OperationASTFromRequest, p4, ReduceResult, Variables, p5, if Boolean.toJSBoolean(v1) then Errors else nil, config)
+			p2.data = Callback1(Data, OperationASTFromRequest, p4, ReduceResult, Variables, p5, if Boolean.toJSBoolean(Enabled) then Errors else nil, Config)
 		end
 		if Boolean.toJSBoolean(Errors ~= nil and p6) then
-			p2.errors = Callback(Errors, p6, config)
+			p2.errors = Callback(Errors, p6, Config)
 		end
 		return p2
 	end
@@ -106,14 +109,26 @@ Callback = function(Errors, p2, p3)
 			end
 		end, p4)
 		
-		return if Boolean.toJSBoolean(if Boolean.toJSBoolean(UnpathedFunction) then UnpathedErrors:has(p4) else UnpathedFunction) then UnpathedFunction(ReduceResult) else ReduceResult
+		if Boolean.toJSBoolean(if Boolean.toJSBoolean(UnpathedFunction) then UnpathedErrors:has(p4) else UnpathedFunction) then
+			return UnpathedFunction(ReduceResult)
+		else
+			return ReduceResult
+		end
 	end)
 end
 
-local function _(p2, p3)
+local function getOperationRootType(p2, p3)
 	local Operation = p3.operation
 	
-	return if Operation == "query" then p2:getQueryType() elseif Operation == "mutation" then p2:getMutationType() elseif Operation == "subscription" then p2:getSubscriptionType() else nil
+	if Operation == "query" then
+		return p2:getQueryType()
+	elseif Operation == "mutation" then
+		return p2:getMutationType()
+	elseif Operation == "subscription" then
+		return p2:getSubscriptionType()
+	else
+		return nil
+	end
 end
 
 Callback1 = function(p2, p3, p4, ReduceResult, Variables, p5, p6, p7)
@@ -124,24 +139,24 @@ Callback1 = function(p2, p3, p4, ReduceResult, Variables, p5, p6, p7)
 	return Callback2(p2, QueryType, CollectFieldsFunction(p4, ReduceResult, Variables, QueryType, p3.selectionSet, Map.new(), Set.new()), p4, ReduceResult, Variables, p5, 1, p6, p7)
 end
 
-Callback2 = function(NULL, QueryType, List, p2, p3, p4, p5, p6: number, p7, p8)
+Callback2 = function(Null, QueryType, List, p2, p3, p4, p5, p6: number, p7, p8)
 	-- upvalues: Callback3 (ref), TypeNameMetaFieldDef (copy), SchemaMetaFieldDef (copy), Callback6 (ref), Callback5 (ref), Callback4 (ref)
 	local Fields = QueryType:getFields()
 	local v1 = if typeof(p5) == "table" then p5[QueryType.name] else nil
 	local Enter = if typeof(v1) == "table" then v1.__enter else nil
-	local NULL1 = if Enter == nil then NULL else Enter(NULL)
+	local Null1 = if Enter == nil then Null else Enter(Null)
 	local ErrorMap = nil
 	
 	if p7 ~= nil then
 		local CallbackResult = Callback3(p7, p6)
 		ErrorMap = CallbackResult.errorMap
 		
-		for _, unpathedError in CallbackResult.unpathedErrors do
-			p8.unpathedErrors:add(unpathedError)
+		for _, UnpathedError in CallbackResult.unpathedErrors do
+			p8.unpathedErrors:add(UnpathedError)
 		end
 	end
-	for _, value in List do
-		local Unpacked, Unpacked2 = table.unpack(value, 1, 2)
+	for _, Value1 in List do
+		local Unpacked, Unpacked2 = table.unpack(Value1, 1, 2)
 		local Value = Unpacked2[1].name.value
 		local Type = if typeof(Fields:get(Value)) == "table" then Fields:get(Value).type else nil
 		
@@ -163,23 +178,23 @@ Callback2 = function(NULL, QueryType, List, p2, p3, p4, p5, p6: number, p7, p8)
 			end
 			Callback6(QueryType, Value, PathIndex, v2, p8)
 		end
-		Callback4(NULL1, Unpacked, Callback5(NULL[tostring(Unpacked)], Type, Unpacked2, p2, p3, p4, p5, PathIndex, v2, p8), v1, Value)
+		Callback4(Null1, Unpacked, Callback5(Null[tostring(Unpacked)], Type, Unpacked2, p2, p3, p4, p5, PathIndex, v2, p8), v1, Value)
 	end
-	local Typename = NULL1.__typename
+	local Typename = Null1.__typename
 	
 	if Typename ~= nil then
-		Callback4(NULL1, "__typename", Typename, v1, "__typename")
+		Callback4(Null1, "__typename", Typename, v1, "__typename")
 	end
 	if ErrorMap then
 		for i in ErrorMap do
-			for _, value1 in ErrorMap[i] do
-				p8.unpathedErrors:add(value1)
+			for _, Value in ErrorMap[i] do
+				p8.unpathedErrors:add(Value)
 			end
 		end
 	end
 	local Leave = if typeof(v1) == "table" then v1.__leave else nil
 	
-	return if Leave == nil then NULL1 else Leave(NULL1)
+	return if Leave == nil then Null1 else Leave(Null1)
 end
 
 Callback4 = function(p9, p10, Typename, p11, p12)
@@ -199,47 +214,45 @@ Callback4 = function(p9, p10, Typename, p11, p12)
 	
 	if CallbackResult == nil then
 		p9[tostring(p10)] = nil
-		
-		return
 	else
 		p9[tostring(p10)] = CallbackResult
 	end
 end
 
-local function visitListValue(NULL, OfType, p9, p10, p11, p12, p13, p14, p15, p16)
+local function visitListValue(Null, OfType, p9, p10, p11, p12, p13, p14, p15, p16)
 	-- upvalues: Array (copy), Callback5 (ref)
-	return Array.map(NULL, function(p17)
+	return Array.map(Null, function(p17)
 		-- upvalues: Callback5 (upval), OfType (copy), p9 (copy), p10 (copy), p11 (copy), p12 (copy), p13 (copy), p14 (copy), p15 (copy), p16 (copy)
 		return Callback5(p17, OfType, p9, p10, p11, p12, p13, p14 + 1, p15, p16)
 	end)
 end
 
-Callback5 = function(NULL1, Type, p9, p10, p11, p12, p13, p14, p15, p16)
-	-- upvalues: NULL (copy), GetNullableTypeFunction (copy), Boolean (copy), IsListTypeFunction (copy), visitListValue (copy), IsAbstractTypeFunction (copy), CollectSubFieldsFunction (copy), Callback2 (ref), IsObjectTypeFunction (copy)
+Callback5 = function(Null1, Type, p9, p10, p11, p12, p13, p14, p15, p16)
+	-- upvalues: Null (copy), GetNullableTypeFunction (copy), Boolean (copy), IsListTypeFunction (copy), visitListValue (copy), IsAbstractTypeFunction (copy), CollectSubFieldsFunction (copy), Callback2 (ref), IsObjectTypeFunction (copy)
 	local T = if p15 == nil then {} else p15
 	
-	if NULL1 == nil or NULL1 == NULL then
-		return NULL1
+	if Null1 == nil or Null1 == Null then
+		return Null1
 	end
 	local NullableType = GetNullableTypeFunction(Type)
 	
 	if Boolean.toJSBoolean(IsListTypeFunction(NullableType)) then
-		return visitListValue(NULL1, NullableType.ofType, p9, p10, p11, p12, p13, p14, T, p16)
+		return visitListValue(Null1, NullableType.ofType, p9, p10, p11, p12, p13, p14, T, p16)
 	elseif Boolean.toJSBoolean(IsAbstractTypeFunction(NullableType)) then
-		local Type1 = p10:getType(NULL1.__typename)
+		local Type1 = p10:getType(Null1.__typename)
 		
-		return Callback2(NULL1, Type1, CollectSubFieldsFunction(p10, p11, p12, Type1, p9), p10, p11, p12, p13, p14, T, p16)
+		return Callback2(Null1, Type1, CollectSubFieldsFunction(p10, p11, p12, Type1, p9), p10, p11, p12, p13, p14, T, p16)
 	elseif Boolean.toJSBoolean(IsObjectTypeFunction(NullableType)) then
-		return Callback2(NULL1, NullableType, CollectSubFieldsFunction(p10, p11, p12, NullableType, p9), p10, p11, p12, p13, p14, T, p16)
+		return Callback2(Null1, NullableType, CollectSubFieldsFunction(p10, p11, p12, NullableType, p9), p10, p11, p12, p13, p14, T, p16)
 	else
 		local Callback = if typeof(p13) == "table" then p13[NullableType.name] else nil
 		
 		if Callback == nil then
-			return NULL1
+			return Null1
 		else
-			local CallbackResult = Callback(NULL1)
+			local CallbackResult = Callback(Null1)
 			
-			return if CallbackResult == nil then NULL1 else CallbackResult
+			return if CallbackResult == nil then Null1 else CallbackResult
 		end
 	end
 end
@@ -249,32 +262,31 @@ Callback3 = function(List, p9)
 	local ErrorMap = {}
 	local NewSet = Set.new()
 	
-	for _, value in List do
-		local PathEntry = if typeof(value.path) == "table" then value.path[p9] else nil
+	for _, Value in List do
+		local PathEntry = if typeof(Value.path) == "table" then Value.path[p9] else nil
 		
 		if PathEntry == nil then
-			NewSet:add(value)
+			NewSet:add(Value)
 		elseif Array.indexOf(Object.keys(ErrorMap), (tostring(PathEntry))) == -1 then
-			ErrorMap[tostring(PathEntry)] = { value }
+			ErrorMap[tostring(PathEntry)] = { Value }
 		else
-			table.insert(ErrorMap[tostring(PathEntry)], value)
+			table.insert(ErrorMap[tostring(PathEntry)], Value)
 		end
 	end
 	return { errorMap = ErrorMap, unpathedErrors = NewSet }
 end
 
 Callback6 = function(p10, FieldName, PathIndex, p11, p12)
-	local T = if p11 == nil then {} else p11
-	for _, value in T do
-		local config = { type = p10, fieldName = FieldName, pathIndex = PathIndex }
-		local GetResult = p12.segmentInfoMap:get(value)
+	for _, Value in if p11 == nil then {} else p11 do
+		local Data = { type = p10, fieldName = FieldName, pathIndex = PathIndex }
+		local GetResult = p12.segmentInfoMap:get(Value)
 		
 		if GetResult == nil then
-			p12.segmentInfoMap:set(value, { config })
+			p12.segmentInfoMap:set(Value, { Data })
 		else
-			table.insert(GetResult, config)
+			table.insert(GetResult, Data)
 		end
 	end
 end
 
-return VisitResultModule
+return Module

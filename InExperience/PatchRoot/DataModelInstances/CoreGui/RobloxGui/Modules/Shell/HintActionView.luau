@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Shell = game:GetService("CoreGui"):FindFirstChild("RobloxGui"):FindFirstChild("Modules"):FindFirstChild("Shell")
 local ContextActionService = game:GetService("ContextActionService")
 local TextService = game:GetService("TextService")
@@ -13,7 +16,7 @@ return function(Parent, ActionName: string, Vector: UDim2)
 	if Vector == nil then
 		Vector = UDim2.new(1, -1, 1, -1)
 	end
-	local t = {}
+	local T = {}
 	
 	if ActionName == nil or #ActionName == 0 then
 		ActionName = "DefaultHintAction"
@@ -53,65 +56,59 @@ return function(Parent, ActionName: string, Vector: UDim2)
 		Parent1.Position = UDim2.new(Vector.X.Scale, Vector.X.Offset * Parent1.Size.X.Offset, Vector.Y.Scale, Vector.Y.Offset * Parent1.Size.Y.Offset)
 	end
 	
-	function t:BindAction(FunctionToBind, p1)
+	function T:BindAction(FunctionToBind, p1)
 		-- upvalues: ContextActionService (upval), ActionName (ref), GetFFlagDebugLuaAppAlwaysUseGamepadFunction (upval), RoactGamepadModule (upval)
 		if not FunctionToBind then return end
 		ContextActionService:UnbindCoreAction(ActionName)
 		
 		if GetFFlagDebugLuaAppAlwaysUseGamepadFunction() and RoactGamepadModule.Config.DebugKeyboardBindings then
 			ContextActionService:BindCoreAction(ActionName, FunctionToBind, false, p1, table.unpack(RoactGamepadModule.Config.DebugKeyboardBindings[p1] or {}))
-			
-			return
 		else
 			ContextActionService:BindCoreAction(ActionName, FunctionToBind, false, p1)
 		end
 	end
 	
-	function t:UnbindAction()
+	function T:UnbindAction()
 		-- upvalues: ContextActionService (upval), ActionName (ref)
 		ContextActionService:UnbindCoreAction(ActionName)
 	end
 	
-	function t:SetParent(Parent)
+	function T:SetParent(Parent)
 		-- upvalues: Parent1 (copy)
 		Parent1.Parent = Parent
 	end
 	
-	function t:SetVisible(Visible)
+	function T:SetVisible(Visible)
 		-- upvalues: Parent1 (copy)
 		Parent1.Visible = Visible
 	end
 	
-	function t:SetTransparency(ImageTransparency)
+	function T:SetTransparency(ImageTransparency)
 		-- upvalues: Label (copy), Image (copy)
 		Label.TextTransparency = ImageTransparency
 		Image.ImageTransparency = ImageTransparency
 	end
 	
-	function t:SetVisibleWithTween(p1)
+	function T:SetVisibleWithTween(p1)
 		-- upvalues: UtilityModule (upval), Label (copy), Image (copy)
 		UtilityModule.PropertyTweener(Label, "TextTransparency", Label.TextTransparency, p1, 0.25, UtilityModule.EaseOutQuad, true)
 		UtilityModule.PropertyTweener(Image, "ImageTransparency", Image.ImageTransparency, p1, 0.25, UtilityModule.EaseOutQuad, true)
 	end
 	
-	function t:SetText(Text)
+	function T:SetText(Text)
 		-- upvalues: Label (copy), updateLayout (copy)
 		if Text ~= Label.Text then
 			Label.Text = Text
 			updateLayout()
-			
-			return
 		end
 	end
 	
-	function t:SetImage(Image1)
+	function T:SetImage(Image1)
 		-- upvalues: Image (copy)
 		if Image1 ~= Image.Image then
 			Image.Image = Image1
-			
-			return
 		end
 	end
 	
-	return t
+	return T
 end

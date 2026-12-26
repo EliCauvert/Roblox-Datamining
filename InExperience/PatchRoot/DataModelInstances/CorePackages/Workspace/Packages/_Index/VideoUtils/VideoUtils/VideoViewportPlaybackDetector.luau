@@ -1,8 +1,12 @@
-﻿local ExperienceService = game:GetService("ExperienceService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local ExperienceService = game:GetService("ExperienceService")
 local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
 local VideoUtils = script:FindFirstAncestor("VideoUtils")
 local Parent = VideoUtils.Parent
 local ReactModule = require(Parent.React)
+local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local UseNavigationFocusFunction = require(Parent.Navigation).useNavigationFocus
@@ -13,15 +17,16 @@ local UseTargetedWinnerModule = require(VideoUtils.useTargetedWinner)
 local FFlagLuaAppOneByTwoHoverIdleAutoplay = require(Parent.SharedFlags).FFlagLuaAppOneByTwoHoverIdleAutoplay
 local FFlagLuaAppEdpMediaGalleryFullScreen = require(Parent.SharedFlags).FFlagLuaAppEdpMediaGalleryFullScreen
 local FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback = require(Parent.SharedFlags).FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback
+local FIntVideoPlaybackDetectorScanDebounceInMilliseconds: number = require(Parent.SharedFlags).FIntVideoPlaybackDetectorScanDebounceInMilliseconds
 local FFlagEnableOnScreenAPIIntegration = require(Parent.SharedFlags).FFlagEnableOnScreenAPIIntegration
 local UseIsRouteOnScreen = if FFlagEnableOnScreenAPIIntegration then require(Parent.RobloxAppNavigation).useIsRouteOnScreen else nil
 local FFlagLuaAppVideoViewportTargetedWinnerSubscription = require(Parent.SharedFlags).FFlagLuaAppVideoViewportTargetedWinnerSubscription
-local Signal = require(Parent.Signals).createSignal({
+local Signal = SignalsModule.createSignal({
 	instance = nil,
 	shouldUseDwell = true,
 	isUserIntentWinner = not FFlagLuaAppOneByTwoHoverIdleAutoplay and nil
 })
-local FIntVideoPlaybackDetectorScanDebounceInMillisecondsRatio = require(Parent.SharedFlags).FIntVideoPlaybackDetectorScanDebounceInMilliseconds / 1000
+local FIntVideoPlaybackDetectorScanDebounceInMillisecondsRatio = FIntVideoPlaybackDetectorScanDebounceInMilliseconds / 1000
 
 return function(p1)
 	-- upvalues: FFlagEnableOnScreenAPIIntegration (copy), UseIsRouteOnScreen (copy), UseNavigationFocusFunction (copy), UseSelectorFunction (copy), ReactModule (copy), FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback (copy), FFlagLuaAppVideoViewportTargetedWinnerSubscription (copy), UseTargetedWinnerModule (copy), SignalsReactModule (copy), Signal (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), FFlagLuaAppEdpMediaGalleryFullScreen (copy), VideoEndReason (copy), AppLifecycleObserverService (copy), ExperienceService (copy), FIntVideoPlaybackDetectorScanDebounceInMillisecondsRatio (copy)
@@ -92,12 +97,8 @@ return function(p1)
 			end
 			if FFlagLuaAppOneByTwoHoverIdleAutoplay then
 				ViewportVideoAutoplayController:requestWinnerPlayback(Current, p1.requestVideoPlayback)
-				
-				return
 			else
 				p1.requestVideoPlayback(UseSignalStateResult.shouldUseDwell)
-				
-				return
 			end
 		elseif FFlagLuaAppOneByTwoHoverIdleAutoplay and ViewportVideoAutoplayController:isUserIntentWithSelectiveAutoplay() and p1.videoPlaybackCoordinator.playingVideoKey == p1.videoKey then
 			p1.cancelVideoPlayback(VideoEndReason.ExitViewport)
@@ -147,8 +148,6 @@ return function(p1)
 				
 				if p1.videoPlaybackCoordinator:isPlaybackCandidate(UseIsRouteOnScreenResult, if FFlagLuaAppEdpMediaGalleryFullScreen then p1.isItemOccluded else nil, p1.itemFrameRef, UseMemoResult, p1.videoVisiblePercent) then
 					p1.requestVideoPlayback(true)
-					
-					return
 				else
 					p1.cancelVideoPlayback(VideoEndReason.ExitViewport)
 				end
@@ -169,8 +168,6 @@ return function(p1)
 						v1 = nil
 						requestPlaybackIfEligible()
 					end)
-					
-					return
 				else
 					v1 = nil
 					requestPlaybackIfEligible()
@@ -178,6 +175,10 @@ return function(p1)
 			end
 			
 			requestPlaybackIfEligible()
+			local OnUnhideConnection = AppLifecycleObserverService.OnUnhide:Connect(function()
+				-- upvalues: requestPlaybackIfEligible (copy)
+				requestPlaybackIfEligible()
+			end)
 			local RegisterForExperienceLeaveResult = ExperienceService:RegisterForExperienceLeave(function()
 				-- upvalues: requestPlaybackIfEligible (copy)
 				requestPlaybackIfEligible()
@@ -186,10 +187,7 @@ return function(p1)
 				Current:GetPropertyChangedSignal("AbsolutePosition"):Connect(onItemFrameLayoutChange),
 				Current:GetPropertyChangedSignal("AbsoluteSize"):Connect(onItemFrameLayoutChange)
 			}
-			table.insert(List, (AppLifecycleObserverService.OnUnhide:Connect(function()
-				-- upvalues: requestPlaybackIfEligible (copy)
-				requestPlaybackIfEligible()
-			end)))
+			table.insert(List, OnUnhideConnection)
 			table.insert(List, RegisterForExperienceLeaveResult)
 		end
 		return function()

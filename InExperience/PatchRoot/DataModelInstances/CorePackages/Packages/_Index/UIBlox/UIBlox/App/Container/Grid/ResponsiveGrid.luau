@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local ReactUtilsModule = require(Parent1.ReactUtils)
@@ -36,6 +39,24 @@ return ReactModule.forwardRef(function(p1, p2)
 	-- upvalues: ReactModule (copy), _NumberRange1 (copy), useCellAbsoluteHeight (copy), UsePropertiesDeferred (copy), UseProperties (copy), ResponsiveRowModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(_NumberRange1)
 	local UseCellAbsoluteHeightResult = useCellAbsoluteHeight(p1.relativeHeight, p1.kind)
+	local UseResult = ReactModule.useCallback(function(p3, p4)
+		-- upvalues: p1 (copy), UseCellAbsoluteHeightResult (copy), UseStateResult2 (copy), _NumberRange1 (upval)
+		if p1.absoluteWindowTop and p1.absoluteWindowHeight then
+			local UseCellAbsoluteHeightResultResult: number = UseCellAbsoluteHeightResult(p4.X)
+			
+			if UseCellAbsoluteHeightResultResult and UseCellAbsoluteHeightResultResult > 0 then
+				local NewFloored = math.floor(math.max(p1.absoluteWindowTop - p3.Y, 0) / UseCellAbsoluteHeightResultResult) + 1
+				
+				return UseStateResult2(NumberRange.new(NewFloored, NewFloored + (math.ceil(math.max(p1.absoluteWindowHeight, 0) / UseCellAbsoluteHeightResultResult) + 1) - 1))
+			end
+		end
+		return UseStateResult2(_NumberRange1)
+	end, {
+		UseCellAbsoluteHeightResult,
+		p1.absoluteWindowTop,
+		p1.absoluteWindowHeight,
+		UseStateResult2
+	})
 	
 	return ReactModule.createElement(ResponsiveRowModule, {
 		scrollable = false,
@@ -52,23 +73,6 @@ return ReactModule.forwardRef(function(p1, p2)
 		getCellColspan = p1.getCellColspan,
 		getCellRowspan = p1.getCellRowspan,
 		getCellOrder = p1.getCellOrder,
-		ref = (if p1.enableDeferredRefPropEvents then UsePropertiesDeferred else UseProperties)(p2, ReactModule.useCallback(function(p3, p4)
-			-- upvalues: p1 (copy), UseCellAbsoluteHeightResult (copy), UseStateResult2 (copy), _NumberRange1 (upval)
-			if p1.absoluteWindowTop and p1.absoluteWindowHeight then
-				local UseCellAbsoluteHeightResultResult: number = UseCellAbsoluteHeightResult(p4.X)
-				
-				if UseCellAbsoluteHeightResultResult and UseCellAbsoluteHeightResultResult > 0 then
-					local NewFloored = math.floor(math.max(p1.absoluteWindowTop - p3.Y, 0) / UseCellAbsoluteHeightResultResult) + 1
-					
-					return UseStateResult2(NumberRange.new(NewFloored, NewFloored + (math.ceil(math.max(p1.absoluteWindowHeight, 0) / UseCellAbsoluteHeightResultResult) + 1) - 1))
-				end
-			end
-			return UseStateResult2(_NumberRange1)
-		end, {
-			UseCellAbsoluteHeightResult,
-			p1.absoluteWindowTop,
-			p1.absoluteWindowHeight,
-			UseStateResult2
-		}), { "AbsolutePosition", "AbsoluteSize" })
+		ref = (if p1.enableDeferredRefPropEvents then UsePropertiesDeferred else UseProperties)(p2, UseResult, { "AbsolutePosition", "AbsoluteSize" })
 	})
 end)

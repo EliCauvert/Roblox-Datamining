@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
@@ -7,9 +10,11 @@ local UseProfileJsonComponentModule = require(ProfilePlatform.Hooks.useProfileJs
 local ParseSectionsFromDataFunction = require(ProfilePlatform.Components.About).parseSectionsFromData
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local DescriptionModule = require(ProfilePlatform.Components.Description)
+local NavigationRoduxModule = require(Parent.NavigationRodux)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
-local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local NavigateDownFunction = NavigationRoduxModule.Thunks.NavigateDown
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 
@@ -32,17 +37,15 @@ return function(p1)
 		layoutOrder = p1.layoutOrder,
 		onActivateMoreButton = ReactModule.useCallback(function()
 			-- upvalues: AppPage (upval), UseMemoResult (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
-			local config = {
+			local Data = {
 				name = AppPage.AboutDetailsSheet,
 				extraProps = { sections = UseMemoResult }
 			}
 			
 			if FFlagSignalsNavP3Dispatch then
-				NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-				
-				return
+				NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 			else
-				UseDispatchResult(NavigateDownFunction(config))
+				UseDispatchResult(NavigateDownFunction(Data))
 			end
 		end, { UseDispatchResult, UseMemoResult })
 	})

@@ -1,20 +1,23 @@
-﻿local DependenciesModule = require(script:FindFirstAncestor("CrossExperience").dependencies)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local DependenciesModule = require(script:FindFirstAncestor("CrossExperience").dependencies)
 local FFlagEnablePartyVoiceChangersInLua = DependenciesModule.SharedFlags.FFlagEnablePartyVoiceChangersInLua
 local T = DependenciesModule.t
-local ParticipantModelModule = {}
+local Module = {}
 
-function ParticipantModelModule.new(p1)
-	-- upvalues: ParticipantModelModule (copy)
-	assert(ParticipantModelModule.isValid(p1))
-	ParticipantModelModule.__index = ParticipantModelModule
-	setmetatable(p1, ParticipantModelModule)
+function Module.new(p1)
+	-- upvalues: Module (copy)
+	assert(Module.isValid(p1))
+	Module.__index = Module
+	setmetatable(p1, Module)
 	
 	return p1
 end
 
-function ParticipantModelModule.format(p1)
-	-- upvalues: ParticipantModelModule (copy), FFlagEnablePartyVoiceChangersInLua (copy)
-	return (ParticipantModelModule.new({
+function Module.format(p1)
+	-- upvalues: Module (copy), FFlagEnablePartyVoiceChangersInLua (copy)
+	return (Module.new({
 		userId = p1.userId,
 		isLocalUser = p1.isLocalUser,
 		username = p1.username,
@@ -27,7 +30,7 @@ function ParticipantModelModule.format(p1)
 	}))
 end
 
-ParticipantModelModule.isValid = if FFlagEnablePartyVoiceChangersInLua then T.strictInterface({
+Module.isValid = if FFlagEnablePartyVoiceChangersInLua then T.strictInterface({
 	userId = T.number,
 	isLocalUser = T.boolean,
 	username = T.string,
@@ -46,4 +49,4 @@ ParticipantModelModule.isValid = if FFlagEnablePartyVoiceChangersInLua then T.st
 	isMutedLocally = T.boolean
 })
 
-return ParticipantModelModule
+return Module

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local DashModule = require(Parent1.Dash)
@@ -14,14 +17,14 @@ local FFlagPlayerContextualMenuFitToViewportModule = require(Parent.Flags.FFlagP
 
 local function noop() end
 
-local config = { width = UDim.new(1, 0) }
+local Config = { width = UDim.new(1, 0) }
 
 local function getCardLayout(JoinResult, UseMemoResult)
 	local ScaleReferenceRatio = if JoinResult.scaleReference > 0 then JoinResult.scaleReference / 100 else 1
 	local ContainerRatio = JoinResult.container / ScaleReferenceRatio
 	local ContentRatio = JoinResult.content / ScaleReferenceRatio
 	local NewMinScrollHeight = UseMemoResult.minScrollHeight + UseMemoResult.cornerRadius * 2
-	local Largest: number = if ContainerRatio > 0 then math.max(ContainerRatio - UseMemoResult.viewportMargin * 2, NewMinScrollHeight) else 1e999
+	local Largest: number = if ContainerRatio > 0 then math.max(ContainerRatio - UseMemoResult.viewportMargin * 2, NewMinScrollHeight) else math.huge
 	local IsLargestBelow = Largest < ContentRatio
 	
 	return {
@@ -50,6 +53,18 @@ local function useFitToViewport(ViewportMargin, CornerRadius, MinScrollHeight)
 		UseBindingResult2(JoinResult)
 		UseStateResult2(getCardLayout(JoinResult, UseMemoResult).isOverflowing)
 	end, { UseBindingResult, UseMemoResult })
+	local UseResult1 = ReactModule.useCallback(function(Frame)
+		-- upvalues: UseResult (copy)
+		UseResult({ container = Frame.AbsoluteSize.Y })
+	end, { UseResult })
+	local UseResult2 = ReactModule.useCallback(function(Frame)
+		-- upvalues: UseResult (copy)
+		UseResult({ content = Frame.AbsoluteSize.Y })
+	end, { UseResult })
+	local UseResult3 = ReactModule.useCallback(function(Frame)
+		-- upvalues: UseResult (copy)
+		UseResult({ scaleReference = Frame.AbsoluteSize.Y })
+	end, { UseResult })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseBindingResult (copy), getCardLayout (upval), UseMemoResult (copy)
 		return UseBindingResult:map(function(p1)
@@ -78,24 +93,15 @@ local function useFitToViewport(ViewportMargin, CornerRadius, MinScrollHeight)
 				return UDim.new(0, p1.inset)
 			end)
 		end, { UseMemoResult1 }),
-		onContainerAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-			-- upvalues: UseResult (copy)
-			UseResult({ container = Frame.AbsoluteSize.Y })
-		end, { UseResult }),
-		onContentAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-			-- upvalues: UseResult (copy)
-			UseResult({ content = Frame.AbsoluteSize.Y })
-		end, { UseResult }),
-		onScaleReferenceAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-			-- upvalues: UseResult (copy)
-			UseResult({ scaleReference = Frame.AbsoluteSize.Y })
-		end, { UseResult })
+		onContainerAbsoluteSizeChanged = UseResult1,
+		onContentAbsoluteSizeChanged = UseResult2,
+		onScaleReferenceAbsoluteSizeChanged = UseResult3
 	}
 end
 
 return function(p1)
-	-- upvalues: DashModule (copy), config (copy), UseCursorFunction (copy), UseDesignTokensFunction (copy), ReactModule (copy), FFlagPlayerContextualMenuFitToViewportModule (copy), useFitToViewport (copy), PlayerContextualMenuHeaderModule (copy), BaseMenu (copy), ScrollView (copy), View (copy), noop (copy)
-	local JoinResult = DashModule.join(config, p1)
+	-- upvalues: DashModule (copy), Config (copy), UseCursorFunction (copy), UseDesignTokensFunction (copy), ReactModule (copy), FFlagPlayerContextualMenuFitToViewportModule (copy), useFitToViewport (copy), PlayerContextualMenuHeaderModule (copy), BaseMenu (copy), ScrollView (copy), View (copy), noop (copy)
+	local JoinResult = DashModule.join(Config, p1)
 	local UseCursorResult = UseCursorFunction()
 	local UseDesignTokensResult = UseDesignTokensFunction(function(p2)
 		return {

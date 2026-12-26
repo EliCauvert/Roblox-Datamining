@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local _ = require(script.Parent.types)
 
 return function(p1)
 	if typeof(p1) ~= "table" or typeof(p1.errors) ~= "table" then
@@ -6,13 +9,13 @@ return function(p1)
 	end
 	local Errors = {}
 	
-	for _, _error in p1.errors do
-		if typeof(_error) == "table" and typeof(_error.code) == "number" and typeof(_error.message) == "string" then
+	for _, Error in p1.errors do
+		if typeof(Error) == "table" and typeof(Error.code) == "number" and typeof(Error.message) == "string" then
 			table.insert(Errors, {
-				code = _error.code,
-				message = _error.message,
-				userFacingMessage = _error.userFacingMessage,
-				field = _error.field
+				code = Error.code,
+				message = Error.message,
+				userFacingMessage = Error.userFacingMessage,
+				field = Error.field
 			})
 		end
 	end

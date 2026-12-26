@@ -1,16 +1,19 @@
-﻿local TrustAndSafetyIxp = script:FindFirstAncestor("TrustAndSafetyIxp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local TrustAndSafetyIxp = script:FindFirstAncestor("TrustAndSafetyIxp")
 local Parent = TrustAndSafetyIxp.Parent
 local GetFFlagReportAnythingAnnotationIXPFunction = require(Parent.SharedFlags).GetFFlagReportAnythingAnnotationIXP
 local GetFStringReportAnythingAnnotationIXPLayerNameFunction = require(Parent.SharedFlags).GetFStringReportAnythingAnnotationIXPLayerName
 local GetFFlagForceReportAnythingAnnotationEnabledModule = require(TrustAndSafetyIxp.Flags.GetFFlagForceReportAnythingAnnotationEnabled)
 local IXPServiceWrapper = require(Parent.IxpServiceWrapper).IXPServiceWrapper
 local NewResult = require(Parent.CoreScriptsInitializer).CoreLogger:new(script.Name)
-local TrustAndSafetyIXPManager = {}
-TrustAndSafetyIXPManager.__index = TrustAndSafetyIXPManager
+local Module = {}
+Module.__index = Module
 
-function TrustAndSafetyIXPManager.new(p1)
-	-- upvalues: IXPServiceWrapper (copy), TrustAndSafetyIXPManager (copy)
-	local config = {
+function Module.new(p1)
+	-- upvalues: IXPServiceWrapper (copy), Module (copy)
+	local Data = {
 		_initialized = false,
 		_ixpInitialized = false,
 		_optionalScreenshotEnabled = false,
@@ -19,40 +22,38 @@ function TrustAndSafetyIXPManager.new(p1)
 		_ixpServiceWrapper = p1 or IXPServiceWrapper,
 		_callbacks = {}
 	}
-	setmetatable(config, TrustAndSafetyIXPManager)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function TrustAndSafetyIXPManager.getReportAnythingExperienceEnabled(p1)
+function Module.getReportAnythingExperienceEnabled(p1)
 	-- upvalues: GetFFlagForceReportAnythingAnnotationEnabledModule (copy)
 	return if GetFFlagForceReportAnythingAnnotationEnabledModule() then true else p1._reportAnythingExperienceEnabled or p1._optionalScreenshotEnabled
 end
 
-function TrustAndSafetyIXPManager.getReportAnythingAvatarEnabled(p1)
+function Module.getReportAnythingAvatarEnabled(p1)
 	-- upvalues: GetFFlagForceReportAnythingAnnotationEnabledModule (copy)
 	return if GetFFlagForceReportAnythingAnnotationEnabledModule() then true else p1._reportAnythingAvatarEnabled or p1._optionalScreenshotEnabled
 end
 
-function TrustAndSafetyIXPManager:waitForInitialization(Callback: () -> ())
+function Module:waitForInitialization(Callback: () -> ())
 	if self._ixpInitialized then
 		Callback()
-		
-		return
 	else
 		table.insert(self._callbacks, Callback)
 	end
 end
 
-function TrustAndSafetyIXPManager:initialize()
+function Module:initialize()
 	-- upvalues: GetFFlagReportAnythingAnnotationIXPFunction (copy), GetFStringReportAnythingAnnotationIXPLayerNameFunction (copy), NewResult (copy)
 	if self._initialized then return end
 	self._initialized = true
 	
 	local function invokeCallbacks()
 		-- upvalues: self (copy)
-		for _, callback in ipairs(self._callbacks) do
-			callback()
+		for _, Callback in ipairs(self._callbacks) do
+			Callback()
 		end
 		self._callbacks = {}
 	end
@@ -72,14 +73,12 @@ function TrustAndSafetyIXPManager:initialize()
 			self._ixpInitialized = true
 			invokeCallbacks()
 		end)
-		
-		return
 	else
 		self._ixpInitialized = true
 		invokeCallbacks()
 	end
 end
 
-TrustAndSafetyIXPManager.default = TrustAndSafetyIXPManager.new()
+Module.default = Module.new()
 
-return TrustAndSafetyIXPManager
+return Module

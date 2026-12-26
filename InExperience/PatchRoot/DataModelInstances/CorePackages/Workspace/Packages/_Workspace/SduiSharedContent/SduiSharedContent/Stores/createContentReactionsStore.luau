@@ -1,7 +1,10 @@
-﻿local DataHydrationModule = require(script:FindFirstAncestor("SduiSharedContent").Parent.DataHydration)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local DataHydrationModule = require(script:FindFirstAncestor("SduiSharedContent").Parent.DataHydration)
 local _ = require(script.Parent.ContentReactionsStoreTypes)
 
-local function _(p1, p2): boolean
+local function areReactionsEqual(p1, p2): boolean
 	return p1.emoteId == p2.emoteId and (p1.reactionType == p2.reactionType and p1.reactionCount == p2.reactionCount) and p1.hasUserAppliedReaction == p2.hasUserAppliedReaction
 end
 
@@ -9,20 +12,20 @@ local function areReactionListsEqual(ServerReactions, ServerReactions1): boolean
 	if #ServerReactions ~= #ServerReactions1 then
 		return false
 	end
-	for i, serverReaction in ServerReactions do
-		local ServerReaction = ServerReactions1[i]
+	for i, ServerReaction in ServerReactions do
+		local ServerReaction1 = ServerReactions1[i]
 		
-		if serverReaction.emoteId ~= ServerReaction.emoteId or (serverReaction.reactionType ~= ServerReaction.reactionType or (serverReaction.reactionCount ~= ServerReaction.reactionCount or serverReaction.hasUserAppliedReaction ~= ServerReaction.hasUserAppliedReaction)) then
+		if ServerReaction.emoteId ~= ServerReaction1.emoteId or (ServerReaction.reactionType ~= ServerReaction1.reactionType or (ServerReaction.reactionCount ~= ServerReaction1.reactionCount or ServerReaction.hasUserAppliedReaction ~= ServerReaction1.hasUserAppliedReaction)) then
 			return false
 		end
 	end
 	return true
 end
 
-local _ = function(List, p1): boolean
-	for _, value in List do
-		if value.emoteId == p1.emoteId then
-			return value.hasUserAppliedReaction == p1.hasUserAppliedReaction
+local function isSettledOnServer(List, p1): boolean
+	for _, Value in List do
+		if Value.emoteId == p1.emoteId then
+			return Value.hasUserAppliedReaction == p1.hasUserAppliedReaction
 		end
 	end
 	return not p1.hasUserAppliedReaction
@@ -38,13 +41,13 @@ local function reconcile(DataResult, ServerReactions)
 	end
 	local Emotes = {}
 	
-	for i, emote in DataResult.emotes do
-		if emote.isPending then
+	for i, Emote in DataResult.emotes do
+		if Emote.isPending then
 			Emotes[i] = {
 				restore = nil,
 				isPending = true,
-				reaction = emote.reaction,
-				addedAt = emote.addedAt
+				reaction = Emote.reaction,
+				addedAt = Emote.addedAt
 			}
 		end
 	end
@@ -52,36 +55,36 @@ local function reconcile(DataResult, ServerReactions)
 end
 
 local function resolve(p2)
-	local List = {}
-	local t = {}
+	local Reactions = {}
+	local T = {}
 	
-	for _, serverReaction in p2.serverReactions do
-		t[serverReaction.emoteId] = true
-		local Emote = p2.emotes[serverReaction.emoteId]
-		table.insert(List, if Emote then Emote.reaction else serverReaction)
+	for _, ServerReaction in p2.serverReactions do
+		T[ServerReaction.emoteId] = true
+		local Emote = p2.emotes[ServerReaction.emoteId]
+		table.insert(Reactions, if Emote then Emote.reaction else ServerReaction)
 	end
-	local List1 = {}
+	local List = {}
 	
-	for i, emote in p2.emotes do
-		if not t[i] and emote.reaction.hasUserAppliedReaction then
-			table.insert(List1, emote)
+	for i, Emote in p2.emotes do
+		if not T[i] and Emote.reaction.hasUserAppliedReaction then
+			table.insert(List, Emote)
 		end
 	end
-	table.sort(List1, function(A, B): boolean
+	table.sort(List, function(A, B): boolean
 		return A.addedAt < B.addedAt
 	end)
 	
-	for _, value in List1 do
-		table.insert(List, value.reaction)
+	for _, Value in List do
+		table.insert(Reactions, Value.reaction)
 	end
-	return List
+	return Reactions
 end
 
-local _ = function(List): number
+local function getNextAddedAt(List): number
 	local Largest = 1
 	
-	for _, value in List do
-		Largest = math.max(Largest, value.addedAt + 1)
+	for _, Value in List do
+		Largest = math.max(Largest, Value.addedAt + 1)
 	end
 	return Largest
 end
@@ -90,7 +93,7 @@ local function applyReaction(p3, Restore, Reaction)
 	local EmoteId = Reaction.emoteId
 	local Emote = p3.emotes[EmoteId]
 	local Copy = table.clone(p3.emotes)
-	local config = { isPending = true, reaction = Reaction, restore = Restore }
+	local Data = { isPending = true, reaction = Reaction, restore = Restore }
 	local AddedAt = nil
 	
 	if Emote then
@@ -98,12 +101,12 @@ local function applyReaction(p3, Restore, Reaction)
 	else
 		AddedAt = 1
 		
-		for _, emote in p3.emotes do
-			AddedAt = math.max(AddedAt, emote.addedAt + 1)
+		for _, Emote1 in p3.emotes do
+			AddedAt = math.max(AddedAt, Emote1.addedAt + 1)
 		end
 	end
-	config.addedAt = AddedAt
-	Copy[EmoteId] = config
+	Data.addedAt = AddedAt
+	Copy[EmoteId] = Data
 	
 	return { serverReactions = p3.serverReactions, emotes = Copy }
 end
@@ -115,24 +118,42 @@ local function settleReaction(DataResult, Key, p4)
 		return DataResult
 	end
 	local Reaction = if p4 then Emote.reaction else Emote.restore
+	local Copy = nil
 	
 	if p4 and Emote.restore == nil then
 		local Reaction1 = Emote.reaction
 		local IsHasUserAppliedReactionMatch = nil
 		
-		for _, serverReaction in DataResult.serverReactions do
-			if serverReaction.emoteId == Reaction1.emoteId then
-				IsHasUserAppliedReactionMatch = serverReaction.hasUserAppliedReaction == Reaction1.hasUserAppliedReaction
+		for _, ServerReaction in DataResult.serverReactions do
+			if ServerReaction.emoteId == Reaction1.emoteId then
+				IsHasUserAppliedReactionMatch = ServerReaction.hasUserAppliedReaction == Reaction1.hasUserAppliedReaction
 				if IsHasUserAppliedReactionMatch then
 					Reaction = nil
 				end
-			else
-				continue
+				Copy = table.clone(DataResult.emotes)
+				
+				if Reaction then
+					Copy[Key] = {
+						restore = nil,
+						isPending = false,
+						reaction = Reaction,
+						addedAt = Emote.addedAt
+					}
+				else
+					Copy[Key] = nil
+				end
+				return {
+					serverReactions = DataResult.serverReactions,
+					emotes = Copy
+				}
 			end
 		end
 		IsHasUserAppliedReactionMatch = not Reaction1.hasUserAppliedReaction
+		if IsHasUserAppliedReactionMatch then
+			Reaction = nil
+		end
 	end
-	local Copy = table.clone(DataResult.emotes)
+	Copy = table.clone(DataResult.emotes)
 	
 	if Reaction then
 		Copy[Key] = {
@@ -154,17 +175,17 @@ return function()
 	-- upvalues: DataHydrationModule (copy), resolve (copy), reconcile (copy), settleReaction (copy), applyReaction (copy)
 	local DataCache = DataHydrationModule.createDataCache()
 	
-	local function _(p5)
+	local function getStoredReactions(p5)
 		-- upvalues: DataCache (copy)
 		return DataCache.getItem(p5).data(false)
 	end
 	
-	local _ = function(p5, Key, p6)
+	local function settle(p5, EmoteId, p6) --[[ Line: 177 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: DataCache (copy), settleReaction (upval)
 		local DataResult = DataCache.getItem(p5).data(false)
 		
 		if DataResult then
-			DataCache.replaceItem(p5, (settleReaction(DataResult, Key, p6)))
+			DataCache.replaceItem(p5, (settleReaction(DataResult, EmoteId, p6)))
 		end
 	end
 	
@@ -199,23 +220,15 @@ return function()
 			end
 		end,
 		updateReaction = function(p5, ServerReactions, Restore, Reaction, Promise)
-			-- upvalues: DataCache (copy), applyReaction (upval), reconcile (upval), settleReaction (upval)
+			-- upvalues: DataCache (copy), applyReaction (upval), reconcile (upval), settleReaction (upval), settle (copy)
 			local EmoteId = Reaction.emoteId
 			DataCache.replaceItem(p5, (applyReaction(reconcile(DataCache.getItem(p5).data(false), ServerReactions), Restore, Reaction)))
 			Promise:andThen(function()
-				-- upvalues: p5 (copy), EmoteId (copy), DataCache (upval), settleReaction (upval)
-				local DataResult = DataCache.getItem(p5).data(false)
-				
-				if DataResult then
-					DataCache.replaceItem(p5, (settleReaction(DataResult, EmoteId, true)))
-				end
+				-- upvalues: p5 (copy), EmoteId (copy), DataCache (upval), settleReaction (upval), settle (upval)
+				settle(p5, EmoteId, true)
 			end, function()
-				-- upvalues: p5 (copy), EmoteId (copy), DataCache (upval), settleReaction (upval)
-				local DataResult = DataCache.getItem(p5).data(false)
-				
-				if DataResult then
-					DataCache.replaceItem(p5, (settleReaction(DataResult, EmoteId, false)))
-				end
+				-- upvalues: p5 (copy), EmoteId (copy), DataCache (upval), settleReaction (upval), settle (upval)
+				settle(p5, EmoteId, false)
 			end)
 		end,
 		clear = DataCache.clear,

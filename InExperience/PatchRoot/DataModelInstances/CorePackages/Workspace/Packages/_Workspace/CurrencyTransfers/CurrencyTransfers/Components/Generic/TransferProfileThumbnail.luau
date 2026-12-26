@@ -1,4 +1,7 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local ReactModule = require(Parent.React)
 local GetFFlagCurrencyTransferFlowUIImprovementFixModule = require(CurrencyTransfers.Flags.GetFFlagCurrencyTransferFlowUIImprovementFix)
@@ -20,6 +23,8 @@ return function(p1)
 	if not p1.thumbnailSize then
 		p1.thumbnailSize = Size100x100
 	end
+	local RbxthumbWithTypeSizeAndOptions = GetRbxthumbWithTypeSizeAndOptionsFunction(p1.userId, Constants.RbxthumbTypes.AvatarHeadShot, if p1.thumbnailSize == Enum.ThumbnailSize.Size48x48 then 48 elseif p1.thumbnailSize == Enum.ThumbnailSize.Size60x60 then 60 else 150, true, nil, FFlagCurrencyTransferUseProfileFrameThumbnailModule)
+	
 	return ReactModule.createElement(View, {
 		tag = "col gap-xlarge auto-xy align-x-center align-y-center",
 		LayoutOrder = p1.layoutOrder
@@ -30,7 +35,7 @@ return function(p1)
 		}, {
 			AvatarImage = ReactModule.createElement(Image, {
 				tag = "size-full aspect-1-1 radius-circle align-x-center align-y-center",
-				Image = GetRbxthumbWithTypeSizeAndOptionsFunction(p1.userId, Constants.RbxthumbTypes.AvatarHeadShot, if p1.thumbnailSize == Enum.ThumbnailSize.Size48x48 then 48 elseif p1.thumbnailSize == Enum.ThumbnailSize.Size60x60 then 60 else 150, true, nil, FFlagCurrencyTransferUseProfileFrameThumbnailModule),
+				Image = RbxthumbWithTypeSizeAndOptions,
 				backgroundStyle = UseTokensResult.Color.Shift.Shift_300
 			})
 		}),

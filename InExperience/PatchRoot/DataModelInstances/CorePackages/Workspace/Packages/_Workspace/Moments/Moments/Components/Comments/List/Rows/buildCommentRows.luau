@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local _ = require(Parent.MomentsTypes)
 local ShallowEqualFunction = require(Parent.Dash).shallowEqual
@@ -8,21 +11,22 @@ local FFlagMomentsEngagementToastsModule = require(Moments.Flags.FFlagMomentsEng
 
 local function reusePreviousRows(PreviousRows, List)
 	-- upvalues: ShallowEqualFunction (copy)
-	local t = {}
+	local T = {}
 	
-	for _, previousRow in PreviousRows do
-		t[previousRow.key] = previousRow
+	for _, PreviousRow in PreviousRows do
+		T[PreviousRow.key] = PreviousRow
 	end
-	local v1 = #List == #PreviousRows
-	for i, value in List do
-		local Entry = t[value.key]
+	local Enabled = #List == #PreviousRows
+	
+	for i, Value in List do
+		local Entry = T[Value.key]
 		
-		if Entry ~= nil and ShallowEqualFunction(Entry, value) then
+		if Entry ~= nil and ShallowEqualFunction(Entry, Value) then
 			List[i] = Entry
 		end
-		v1 = v1 and List[i] == PreviousRows[i]
+		Enabled = Enabled and List[i] == PreviousRows[i]
 	end
-	return if v1 then PreviousRows else List
+	return if Enabled then PreviousRows else List
 end
 
 return function(p1)
@@ -43,15 +47,15 @@ return function(p1)
 			status = PendingSubmission.status
 		})
 	end
-	for _, orderedCommentId in State.orderedCommentIds do
-		if not CommentCollectionTypesModule.isPendingSentinel(orderedCommentId) then
-			local ResolveCommentResult = ResolveCommentFunction(orderedCommentId)
+	for _, OrderedCommentId in State.orderedCommentIds do
+		if not CommentCollectionTypesModule.isPendingSentinel(OrderedCommentId) then
+			local ResolveCommentResult = ResolveCommentFunction(OrderedCommentId)
 			local Text = if ResolveCommentResult == nil then "" else ResolveCommentResult.text or ""
 			local TranslatedText = if ResolveCommentResult == nil then nil else ResolveCommentResult.translatedText
 			local TranslationState: string? = nil
 			
 			if Translation ~= nil and TranslatedText ~= nil then
-				if Translation.toggledCommentIds[orderedCommentId] == true == Translation.showsTranslationByDefault then
+				if (Translation.toggledCommentIds[OrderedCommentId] == true) == Translation.showsTranslationByDefault then
 					TranslationState = "Original"
 				else
 					TranslationState = "Translated"
@@ -60,13 +64,13 @@ return function(p1)
 			end
 			table.insert(Buffer, {
 				type = "comment",
-				key = `comment:{orderedCommentId}`,
-				commentId = orderedCommentId,
+				key = `comment:{OrderedCommentId}`,
+				commentId = OrderedCommentId,
 				text = Text,
 				createdAt = if ResolveCommentResult == nil then "" else ResolveCommentResult.createdAt,
-				isExpanded = ExpandedCommentIds ~= nil and ExpandedCommentIds[orderedCommentId] == true,
+				isExpanded = ExpandedCommentIds ~= nil and ExpandedCommentIds[OrderedCommentId] == true,
 				translationState = TranslationState,
-				isPinned = FFlagMomentsEngagementToastsModule and State.pinnedCommentId == orderedCommentId or nil
+				isPinned = FFlagMomentsEngagementToastsModule and State.pinnedCommentId == OrderedCommentId or nil
 			})
 		end
 	end

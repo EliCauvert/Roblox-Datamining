@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local UrlBase = require(Parent.UrlBuilder).UrlBase
@@ -7,30 +10,30 @@ local _ = require(script.Parent.UniverseActivationStoreTypes)
 local FetchFunction = HttpClientModule.fetch
 local AsPromiseFunction = HttpClientModule.asPromise
 
-local function _(p1, p2): string
+local function eligibilityUrl(p1, p2): string
 	return ("%s/v1/universes/%d/activation-eligibility"):format(p1, p2)
 end
 
-local _ = function(p1, p2): string
+local function activateUrl(p1, p2): string
 	return ("%s/v1/universes/%d/activate"):format(p1, p2)
 end
 
-local _ = function(p1, p2): string
+local function deactivateUrl(p1, p2): string
 	return ("%s/v1/universes/%d/deactivate"):format(p1, p2)
 end
 
-local _ = function(p1, p2): string
+local function v2ConfigurationUrl(p1, p2): string
 	return ("%s/v2/universes/%d/configuration"):format(p1, p2)
 end
 
-local _ = function(p1)
+local function resolveBase(p1)
 	-- upvalues: UrlBase (copy)
-	local P8 = p1 or {}
+	local p2 = p1 or {}
 	
-	return P8.network, P8.baseUrl or UrlBase.new("develop")
+	return p2.network, p2.baseUrl or UrlBase.new("develop")
 end
 
-local _ = function(p1)
+local function resolveMutatingNetwork(p1) --[[ Line: 39 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy)
 	return (p1 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())
 end
@@ -38,24 +41,24 @@ end
 return {
 	fetchEligibility = function(p1, p2)
 		-- upvalues: UrlBase (copy), FetchFunction (copy), AsPromiseFunction (copy)
-		local P11 = p2 or {}
+		local p3 = p2 or {}
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "GET",
 			analyticsKey = "universe-activation.get-eligibility",
 			legacy = true,
-			network = P11.network,
-			url = ("%s/v1/universes/%d/activation-eligibility"):format(P11.baseUrl or UrlBase.new("develop"), p1),
-			decode = function(p3)
-				return p3
+			network = p3.network,
+			url = ("%s/v1/universes/%d/activation-eligibility"):format(p3.baseUrl or UrlBase.new("develop"), p1),
+			decode = function(p4)
+				return p4
 			end
 		})))
 	end,
 	activate = function(p1, p2, p3)
-		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy)
-		local P15 = p3 or {}
-		local _ = P15.network
-		local BaseUrl = P15.baseUrl or UrlBase.new("develop")
+		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy), resolveMutatingNetwork (copy)
+		local p4 = p3 or {}
+		local _ = p4.network
+		local BaseUrl = p4.baseUrl or UrlBase.new("develop")
 		local Body = {}
 		
 		if p2 and p2.versionId ~= nil then
@@ -65,7 +68,7 @@ return {
 			method = "POST",
 			analyticsKey = "universe-activation.activate",
 			legacy = true,
-			network = (p3 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()),
+			network = resolveMutatingNetwork(p3),
 			url = ("%s/v1/universes/%d/activate"):format(BaseUrl, p1),
 			body = Body,
 			decode = function(_)
@@ -74,16 +77,16 @@ return {
 		})))
 	end,
 	deactivate = function(p1, p2)
-		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy)
-		local P18 = p2 or {}
-		local _ = P18.network
+		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy), resolveMutatingNetwork (copy)
+		local p3 = p2 or {}
+		local _ = p3.network
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "POST",
 			analyticsKey = "universe-activation.deactivate",
 			legacy = true,
-			network = (p2 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()),
-			url = ("%s/v1/universes/%d/deactivate"):format(P18.baseUrl or UrlBase.new("develop"), p1),
+			network = resolveMutatingNetwork(p2),
+			url = ("%s/v1/universes/%d/deactivate"):format(p3.baseUrl or UrlBase.new("develop"), p1),
 			body = {},
 			decode = function(_)
 				return { isActive = false }
@@ -92,34 +95,34 @@ return {
 	end,
 	fetchAudiences = function(p1, p2)
 		-- upvalues: UrlBase (copy), FetchFunction (copy), AsPromiseFunction (copy)
-		local P21 = p2 or {}
+		local p3 = p2 or {}
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "GET",
 			analyticsKey = "universe-activation.get-audiences",
 			legacy = true,
-			network = P21.network,
-			url = ("%s/v2/universes/%d/configuration"):format(P21.baseUrl or UrlBase.new("develop"), p1),
-			decode = function(p3)
-				return p3
+			network = p3.network,
+			url = ("%s/v2/universes/%d/configuration"):format(p3.baseUrl or UrlBase.new("develop"), p1),
+			decode = function(p4)
+				return p4
 			end
 		})))
 	end,
 	setAudiences = function(Id, Audiences, p1)
-		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy)
-		local P25 = p1 or {}
-		local _ = P25.network
+		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy), resolveMutatingNetwork (copy)
+		local p2 = p1 or {}
+		local _ = p2.network
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "PATCH",
 			analyticsKey = "universe-activation.set-audiences",
 			legacy = true,
-			network = (p1 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()),
-			url = ("%s/v2/universes/%d/configuration"):format(P25.baseUrl or UrlBase.new("develop"), Id),
+			network = resolveMutatingNetwork(p1),
+			url = ("%s/v2/universes/%d/configuration"):format(p2.baseUrl or UrlBase.new("develop"), Id),
 			body = { audiences = Audiences },
-			decode = function(p2)
+			decode = function(p3)
 				-- upvalues: Id (copy), Audiences (copy)
-				return if p2 and typeof(p2) == "table" and p2.audiences ~= nil then p2 else { id = Id, audiences = Audiences }
+				return if p3 and typeof(p3) == "table" and p3.audiences ~= nil then p3 else { id = Id, audiences = Audiences }
 			end
 		})))
 	end

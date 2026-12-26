@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.4ms ]]
+
+local Parent = script.Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local UserAgreementUtilsModule = require(Parent.UserAgreementUtils)
 local Roact = DependenciesModule.Roact
@@ -69,18 +72,18 @@ function updateTable(Tbl, Key, p1)
 end
 
 function sortAgreementsByType(Tbl, p1)
-	local t = {}
+	local T = {}
 	
-	for i, value in ipairs(Tbl) do
-		t[value] = i
+	for i, Value in ipairs(Tbl) do
+		T[Value] = i
 	end
 	local Copy = table.clone(Tbl)
 	table.sort(Copy, function(A, B): boolean
-		-- upvalues: p1 (copy), t (copy)
-		local v1 = p1[A.agreementType] or 1e999
-		local v2 = p1[B.agreementType] or 1e999
+		-- upvalues: p1 (copy), T (copy)
+		local v1 = p1[A.agreementType] or math.huge
+		local v2 = p1[B.agreementType] or math.huge
 		
-		return if v1 == v2 then t[A] < t[B] else v1 < v2
+		return if v1 == v2 then T[A] < T[B] else v1 < v2
 	end)
 	
 	return Copy
@@ -122,8 +125,8 @@ function UserAgreementsList.getListItemsWithCheckBoxes(p2, _, TableCount, p3, To
 	if p2.props.agreementTypeOrder then
 		SortAgreementsByTypeResult = sortAgreementsByType(p2.props.agreements, p2.props.agreementTypeOrder)
 	else
-		for _, agreement in pairs(p2.props.agreements) do
-			table.insert(SortAgreementsByTypeResult, agreement)
+		for _, Agreement in pairs(p2.props.agreements) do
+			table.insert(SortAgreementsByTypeResult, Agreement)
 		end
 	end
 	local LayoutOrder: number = TableCount
@@ -135,25 +138,25 @@ function UserAgreementsList.getListItemsWithCheckBoxes(p2, _, TableCount, p3, To
 	local List = {}
 	local List1 = {}
 	
-	for _, value in ipairs(SortAgreementsByTypeResult) do
-		if UserAgreementUtilsModule.CheckAgreementTypeExists(value.agreementType) then
-			table.insert(List, value)
+	for _, Value in ipairs(SortAgreementsByTypeResult) do
+		if UserAgreementUtilsModule.CheckAgreementTypeExists(Value.agreementType) then
+			table.insert(List, Value)
 		else
-			table.insert(List1, value)
+			table.insert(List1, Value)
 		end
 	end
-	local list = { List, List1 }
-	local list1 = { true, false }
+	local List2 = { List, List1 }
+	local List3 = { true, false }
 	local Frames = {}
 	
-	for i, value1 in ipairs(list) do
-		for _, Agreement in ipairs(value1) do
-			local Entry = list1[i]
-			local CheckBoxState = CheckBoxStates[Agreement.id]
+	for i, Value in ipairs(List2) do
+		for _, Agreement1 in ipairs(Value) do
+			local Item = List3[i]
+			local CheckBoxState = CheckBoxStates[Agreement1.id]
 			
-			if shouldCreateRowsForAgreementType(Agreement, p3) then
+			if shouldCreateRowsForAgreementType(Agreement1, p3) then
 				LayoutOrder += 1
-				Frames["Item." .. Agreement.id] = Roact.createElement("Frame", {
+				Frames["Item." .. Agreement1.id] = Roact.createElement("Frame", {
 					BackgroundTransparency = 1,
 					AutomaticSize = Enum.AutomaticSize.Y,
 					Size = UDim2.new(1, 0, 0, 0),
@@ -174,17 +177,17 @@ function UserAgreementsList.getListItemsWithCheckBoxes(p2, _, TableCount, p3, To
 						}),
 						Layout = if p2.props.listItemHeight then Roact.createElement("UIListLayout", { VerticalAlignment = Enum.VerticalAlignment.Center }) else nil,
 						Checkbox = if p2.props.useContrastUncheckedCheckbox then createContrastStrokeCheckbox(Tokens, CheckBoxState, function()
-							-- upvalues: CheckBoxState (copy), CheckBoxStates (copy), Agreement (copy), Callback (copy)
+							-- upvalues: CheckBoxState (copy), CheckBoxStates (copy), Agreement1 (copy), Callback (copy)
 							local NoCheckBoxState = not CheckBoxState
-							Callback(updateTable(CheckBoxStates, Agreement.id, NoCheckBoxState), Agreement.id, NoCheckBoxState)
+							Callback(updateTable(CheckBoxStates, Agreement1.id, NoCheckBoxState), Agreement1.id, NoCheckBoxState)
 						end) else Roact.createElement(Checkbox, {
 							label = "",
 							Size = UDim2.new(1, 0, 1, 0),
 							isChecked = CheckBoxState,
 							onActivated = function()
-								-- upvalues: CheckBoxState (copy), CheckBoxStates (copy), Agreement (copy), Callback (copy)
+								-- upvalues: CheckBoxState (copy), CheckBoxStates (copy), Agreement1 (copy), Callback (copy)
 								local NoCheckBoxState = not CheckBoxState
-								Callback(updateTable(CheckBoxStates, Agreement.id, NoCheckBoxState), Agreement.id, NoCheckBoxState)
+								Callback(updateTable(CheckBoxStates, Agreement1.id, NoCheckBoxState), Agreement1.id, NoCheckBoxState)
 							end
 						})
 					}),
@@ -195,9 +198,9 @@ function UserAgreementsList.getListItemsWithCheckBoxes(p2, _, TableCount, p3, To
 						Size = if GetFFlagVngTOSRevisedEnabledFunction() then nil else UDim2.new(1, Negated, 0, ListItemHeight),
 						minHeight = if GetFFlagVngTOSRevisedEnabledFunction() then ListItemHeight else nil,
 						widthOffset = if GetFFlagVngTOSRevisedEnabledFunction() then Negated else nil,
-						agreement = Agreement,
-						agreementTitleKey = p2.props.agreementTitleKeys and p2.props.agreementTitleKeys[Agreement.agreementType],
-						agreementTypeExists = Entry,
+						agreement = Agreement1,
+						agreementTitleKey = p2.props.agreementTitleKeys and p2.props.agreementTitleKeys[Agreement1.agreementType],
+						agreementTypeExists = Item,
 						margin = FitFrame.Rect.quad(0, HorizontalPadding, 0, CheckboxLabelGap),
 						useMutedText = p2.props.useMutedCheckboxText,
 						useExternalLinkArrow = p2.props.useExternalLinkArrowForAgreementRows
@@ -218,62 +221,62 @@ function getTableCount(List): number
 	return Count
 end
 
-function setLayoutOrder(List, p4: number)
-	assert(type(p4) == "number", "Expected 'start' to be a number")
+function setLayoutOrder(List, A: number)
+	assert(type(A) == "number", "Expected 'start' to be a number")
 	local Count = 0
 	local List1 = {}
 	
-	for _, value in pairs(List) do
-		for prop in pairs(value.props) do
-			if prop == "LayoutOrder" then
+	for _, Value in pairs(List) do
+		for Prop in pairs(Value.props) do
+			if Prop == "LayoutOrder" then
 				Count += 1
-				value.props.LayoutOrder = p4 + Count
-				table.insert(List1, value)
+				Value.props.LayoutOrder = A + Count
+				table.insert(List1, Value)
 			end
 		end
 	end
 	return List1
 end
 
-local function setLayoutOrderPreservingExistingOrder(OPTIONALListItemsWithCheckBoxes, NewTableCount)
+local function setLayoutOrderPreservingExistingOrder(OptionalListItemsWithCheckBoxes, NewTableCount)
 	local List = {}
 	
-	for _, oPTIONALListItemsWithCheckBox in pairs(OPTIONALListItemsWithCheckBoxes) do
-		if oPTIONALListItemsWithCheckBox.props and oPTIONALListItemsWithCheckBox.props.LayoutOrder ~= nil then
-			table.insert(List, oPTIONALListItemsWithCheckBox)
+	for _, OptionalListItemsWithCheckBox in pairs(OptionalListItemsWithCheckBoxes) do
+		if OptionalListItemsWithCheckBox.props and OptionalListItemsWithCheckBox.props.LayoutOrder ~= nil then
+			table.insert(List, OptionalListItemsWithCheckBox)
 		end
 	end
 	table.sort(List, function(A, B): boolean
 		return A.props.LayoutOrder < B.props.LayoutOrder
 	end)
 	
-	for i, value in ipairs(List) do
-		value.props.LayoutOrder = NewTableCount + i
+	for i, Value in ipairs(List) do
+		Value.props.LayoutOrder = NewTableCount + i
 	end
-	return OPTIONALListItemsWithCheckBoxes
+	return OptionalListItemsWithCheckBoxes
 end
 
-function UserAgreementsList.getListItems(p5, _)
+function UserAgreementsList.getListItems(p4, _)
 	-- upvalues: UserAgreementUtilsModule (copy), AgreementItemsOrderFixEnabled (copy), Roact (copy), UserAgreementsListItemModule (copy), GetFFlagVngTOSRevisedEnabledFunction (copy), FitFrame (copy)
-	local Margin = p5.props.margin
+	local Margin = p4.props.margin
 	local List = {}
 	local List1 = {}
 	
-	for _, agreement in ipairs(p5.props.agreements) do
-		if UserAgreementUtilsModule.CheckAgreementTypeExists(agreement.agreementType) then
-			table.insert(List, agreement)
+	for _, Agreement in ipairs(p4.props.agreements) do
+		if UserAgreementUtilsModule.CheckAgreementTypeExists(Agreement.agreementType) then
+			table.insert(List, Agreement)
 		else
-			table.insert(List1, agreement)
+			table.insert(List1, Agreement)
 		end
 	end
-	local list = { List, List1 }
-	local list1 = { true, false }
+	local List2 = { List, List1 }
+	local List3 = { true, false }
 	local LayoutOrder = 0
 	local Elements = {}
 	
-	for i, value in ipairs(list) do
-		for _, Agreement in ipairs(value) do
-			local Entry = list1[i]
+	for i, Value in ipairs(List2) do
+		for _, Agreement in ipairs(Value) do
+			local Item = List3[i]
 			LayoutOrder += 1
 			
 			if AgreementItemsOrderFixEnabled then
@@ -282,10 +285,10 @@ function UserAgreementsList.getListItems(p5, _)
 					Size = if GetFFlagVngTOSRevisedEnabledFunction() then nil else UDim2.new(1, 0, 0, 55),
 					minHeight = if GetFFlagVngTOSRevisedEnabledFunction() then 55 else nil,
 					agreement = Agreement,
-					agreementTypeExists = Entry,
+					agreementTypeExists = Item,
 					margin = FitFrame.Rect.quad(0, Margin.right, 0, Margin.left),
-					useChevronArrow = p5.props.useChevronArrow,
-					useBoldTitle = p5.props.useBoldTitle
+					useChevronArrow = p4.props.useChevronArrow,
+					useBoldTitle = p4.props.useBoldTitle
 				})))
 			else
 				Elements["Item." .. Agreement.id] = Roact.createElement(UserAgreementsListItemModule, {
@@ -293,10 +296,10 @@ function UserAgreementsList.getListItems(p5, _)
 					Size = if GetFFlagVngTOSRevisedEnabledFunction() then nil else UDim2.new(1, 0, 0, 55),
 					minHeight = if GetFFlagVngTOSRevisedEnabledFunction() then 55 else nil,
 					agreement = Agreement,
-					agreementTypeExists = Entry,
+					agreementTypeExists = Item,
 					margin = FitFrame.Rect.quad(0, Margin.right, 0, Margin.left),
-					useChevronArrow = p5.props.useChevronArrow,
-					useBoldTitle = p5.props.useBoldTitle
+					useChevronArrow = p4.props.useChevronArrow,
+					useBoldTitle = p4.props.useBoldTitle
 				})
 			end
 		end
@@ -304,27 +307,27 @@ function UserAgreementsList.getListItems(p5, _)
 	return Elements
 end
 
-function UserAgreementsList.checkBoxPropsExist(p6): boolean
-	return p6.props.checkBoxStates ~= nil and (p6.props.setCheckBoxStates ~= nil and p6.props.isAgreeAllChecked ~= nil)
+function UserAgreementsList.checkBoxPropsExist(p5): boolean
+	return p5.props.checkBoxStates ~= nil and (p5.props.setCheckBoxStates ~= nil and p5.props.isAgreeAllChecked ~= nil)
 end
 
-function UserAgreementsList.shouldReturnScrollableFrame(p6)
+function UserAgreementsList.shouldReturnScrollableFrame(p5)
 	-- upvalues: FFlagEnableModularizedUserAgreementsList (copy)
-	local UseScrollableFrame = p6.props.useScrollableFrame or false
+	local UseScrollableFrame = p5.props.useScrollableFrame or false
 	
 	return FFlagEnableModularizedUserAgreementsList and UseScrollableFrame
 end
 
-function UserAgreementsList.render(p6)
+function UserAgreementsList.render(p5)
 	-- upvalues: WithStyleFunction (copy), Roact (copy), FitFrame (copy), setLayoutOrderPreservingExistingOrder (copy), WithLocalizationFunction (copy), Text (copy), NormalizeFontFaceFunction (copy)
-	return WithStyleFunction(function(p7)
-		-- upvalues: p6 (copy), Roact (upval), FitFrame (upval), setLayoutOrderPreservingExistingOrder (upval), WithLocalizationFunction (upval), Text (upval), NormalizeFontFaceFunction (upval)
-		local Theme = p7.Theme
-		local LayoutOrder = p6.props.LayoutOrder
-		local Margin = p6.props.margin
-		local ListItems = p6:getListItems(Theme)
+	return WithStyleFunction(function(p6)
+		-- upvalues: p5 (copy), Roact (upval), FitFrame (upval), setLayoutOrderPreservingExistingOrder (upval), WithLocalizationFunction (upval), Text (upval), NormalizeFontFaceFunction (upval)
+		local Theme = p6.Theme
+		local LayoutOrder = p5.props.LayoutOrder
+		local Margin = p5.props.margin
+		local ListItems = p5:getListItems(Theme)
 		
-		if not p6:shouldReturnScrollableFrame() then
+		if not p5:shouldReturnScrollableFrame() then
 			return Roact.createElement(FitFrame.FitFrameVertical, {
 				BackgroundTransparency = 1,
 				LayoutOrder = LayoutOrder,
@@ -335,33 +338,33 @@ function UserAgreementsList.render(p6)
 				margin = FitFrame.Rect.quad(Margin.top, 0, Margin.bottom, 0)
 			}, ListItems)
 		end
-		local SeparateRequiredOptional = p6.props.separateRequiredOptional or false
-		local VerticalSpaceOffset = p6.props.verticalSpaceOffset or 0
-		local Tokens = p7.Tokens
-		local config = {
+		local SeparateRequiredOptional = p5.props.separateRequiredOptional or false
+		local VerticalSpaceOffset = p5.props.verticalSpaceOffset or 0
+		local Tokens = p6.Tokens
+		local Config = {
 			required = "CommonUI.UserAgreements.Popup.Agreement.Required",
 			optional = "CommonUI.UserAgreements.Popup.Agreement.Optional"
 		}
 		local SetLayoutOrderPreservingExistingOrderResult = {}
 		local SetLayoutOrderPreservingExistingOrderResult1 = {}
-		local REQUIREDListItemsWithCheckBoxes = nil
+		local RequiredListItemsWithCheckBoxes = nil
 		
-		if p6:checkBoxPropsExist() then
-			REQUIREDListItemsWithCheckBoxes = p6:getListItemsWithCheckBoxes(Theme, 0, "REQUIRED", Tokens, p6.props.checkBoxStates, p6.props.setCheckBoxStates)
-			SetLayoutOrderPreservingExistingOrderResult1 = p6:getListItemsWithCheckBoxes(Theme, getTableCount(ListItems), "OPTIONAL", Tokens, p6.props.checkBoxStates, p6.props.setCheckBoxStates)
+		if p5:checkBoxPropsExist() then
+			RequiredListItemsWithCheckBoxes = p5:getListItemsWithCheckBoxes(Theme, 0, "REQUIRED", Tokens, p5.props.checkBoxStates, p5.props.setCheckBoxStates)
+			SetLayoutOrderPreservingExistingOrderResult1 = p5:getListItemsWithCheckBoxes(Theme, getTableCount(ListItems), "OPTIONAL", Tokens, p5.props.checkBoxStates, p5.props.setCheckBoxStates)
 		else
-			REQUIREDListItemsWithCheckBoxes = p6:getListItems(Theme)
+			RequiredListItemsWithCheckBoxes = p5:getListItems(Theme)
 		end
-		if p6.props.agreementTypeOrder then
-			SetLayoutOrderPreservingExistingOrderResult = setLayoutOrderPreservingExistingOrder(REQUIREDListItemsWithCheckBoxes, 1)
+		if p5.props.agreementTypeOrder then
+			SetLayoutOrderPreservingExistingOrderResult = setLayoutOrderPreservingExistingOrder(RequiredListItemsWithCheckBoxes, 1)
 			SetLayoutOrderPreservingExistingOrderResult1 = setLayoutOrderPreservingExistingOrder(SetLayoutOrderPreservingExistingOrderResult1, getTableCount(ListItems) + 4)
 		else
-			SetLayoutOrderPreservingExistingOrderResult = setLayoutOrder(REQUIREDListItemsWithCheckBoxes, 1)
+			SetLayoutOrderPreservingExistingOrderResult = setLayoutOrder(RequiredListItemsWithCheckBoxes, 1)
 			SetLayoutOrderPreservingExistingOrderResult1 = setLayoutOrder(SetLayoutOrderPreservingExistingOrderResult1, getTableCount(ListItems) + 4)
 		end
-		local DisableInnerScrolling = p6.props.disableInnerScrolling or false
+		local DisableInnerScrolling = p5.props.disableInnerScrolling or false
 		local Frame: string = if DisableInnerScrolling then "Frame" else "ScrollingFrame"
-		local config1 = {
+		local Data = {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			LayoutOrder = LayoutOrder,
@@ -373,9 +376,9 @@ function UserAgreementsList.render(p6)
 			ScrollBarThickness = if DisableInnerScrolling then nil else 2
 		}
 		
-		return WithLocalizationFunction(config)(function(p8)
-			-- upvalues: Roact (upval), Frame (copy), config1 (copy), SeparateRequiredOptional (copy), p6 (upval), Tokens (copy), DisableInnerScrolling (copy), Text (upval), p7 (copy), NormalizeFontFaceFunction (upval), SetLayoutOrderPreservingExistingOrderResult (ref), ListItems (copy), SetLayoutOrderPreservingExistingOrderResult1 (ref)
-			return Roact.createElement(Frame, config1, {
+		return WithLocalizationFunction(Config)(function(p7)
+			-- upvalues: Roact (upval), Frame (copy), Data (copy), SeparateRequiredOptional (copy), p5 (upval), Tokens (copy), DisableInnerScrolling (copy), Text (upval), p6 (copy), NormalizeFontFaceFunction (upval), SetLayoutOrderPreservingExistingOrderResult (ref), ListItems (copy), SetLayoutOrderPreservingExistingOrderResult1 (ref)
+			return Roact.createElement(Frame, Data, {
 				UIListLayout = Roact.createElement("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }),
 				RequiredTitleText = SeparateRequiredOptional and Roact.createElement("Frame", {
 					LayoutOrder = 0,
@@ -384,20 +387,20 @@ function UserAgreementsList.render(p6)
 					AutomaticSize = Enum.AutomaticSize.Y
 				}, {
 					Padding = Roact.createElement("UIPadding", {
-						PaddingLeft = UDim.new(0, p6.props.horizontalPadding or Tokens.Size.Size_600),
+						PaddingLeft = UDim.new(0, p5.props.horizontalPadding or Tokens.Size.Size_600),
 						PaddingTop = UDim.new(0, if DisableInnerScrolling then 0 else Tokens.Size.Size_200),
-						PaddingBottom = UDim.new(0, if p6.props.listItemHeight then Tokens.Size.Size_300 else Tokens.Size.Size_200)
+						PaddingBottom = UDim.new(0, if p5.props.listItemHeight then Tokens.Size.Size_300 else Tokens.Size.Size_200)
 					}),
-					TextLabel = if p6.props.useLabelMediumSectionTitles then Roact.createElement(Text, {
+					TextLabel = if p5.props.useLabelMediumSectionTitles then Roact.createElement(Text, {
 						tag = "size-full-0 auto-y text-title-medium text-wrap text-align-x-left content-emphasis",
-						Text = p8.required
+						Text = p7.required
 					}) else Roact.createElement("TextLabel", {
 						BackgroundTransparency = 1,
 						TextWrapped = true,
-						Text = p8.required,
+						Text = p7.required,
 						TextSize = Tokens.FontSize.FontSize_400,
 						TextColor3 = Tokens.Color.Content.Emphasis.Color3,
-						TextTransparency = p7.Theme.TextDefault.Transparency,
+						TextTransparency = p6.Theme.TextDefault.Transparency,
 						FontFace = NormalizeFontFaceFunction(Tokens.Typography.HeadingSmall.Font),
 						TextXAlignment = Enum.TextXAlignment.Left,
 						AutomaticSize = Enum.AutomaticSize.Y,
@@ -405,12 +408,12 @@ function UserAgreementsList.render(p6)
 					})
 				}),
 				ItemsRequired = Roact.createFragment(SetLayoutOrderPreservingExistingOrderResult),
-				RequiredSectionEnd = if p6.props.requiredSectionEndRef then Roact.createElement("Frame", {
+				RequiredSectionEnd = if p5.props.requiredSectionEndRef then Roact.createElement("Frame", {
 					LayoutOrder = getTableCount(ListItems) + 1,
 					Size = UDim2.new(1, 0, 0, 0),
 					BackgroundTransparency = 1,
 					BorderSizePixel = 0,
-					[Roact.Ref] = p6.props.requiredSectionEndRef
+					[Roact.Ref] = p5.props.requiredSectionEndRef
 				}) else nil,
 				OptionalTitleText = SeparateRequiredOptional and Roact.createElement("Frame", {
 					BackgroundTransparency = 1,
@@ -419,20 +422,20 @@ function UserAgreementsList.render(p6)
 					AutomaticSize = Enum.AutomaticSize.Y
 				}, {
 					Padding = Roact.createElement("UIPadding", {
-						PaddingLeft = UDim.new(0, p6.props.horizontalPadding or Tokens.Size.Size_600),
-						PaddingTop = UDim.new(0, if p6.props.listItemHeight then Tokens.Size.Size_500 else Tokens.Size.Size_200),
-						PaddingBottom = UDim.new(0, if p6.props.listItemHeight then Tokens.Size.Size_300 else Tokens.Size.Size_200)
+						PaddingLeft = UDim.new(0, p5.props.horizontalPadding or Tokens.Size.Size_600),
+						PaddingTop = UDim.new(0, if p5.props.listItemHeight then Tokens.Size.Size_500 else Tokens.Size.Size_200),
+						PaddingBottom = UDim.new(0, if p5.props.listItemHeight then Tokens.Size.Size_300 else Tokens.Size.Size_200)
 					}),
-					TextLabel = if p6.props.useLabelMediumSectionTitles then Roact.createElement(Text, {
+					TextLabel = if p5.props.useLabelMediumSectionTitles then Roact.createElement(Text, {
 						tag = "size-full-0 auto-y text-title-medium text-wrap text-align-x-left content-emphasis",
-						Text = p8.optional
+						Text = p7.optional
 					}) else Roact.createElement("TextLabel", {
 						BackgroundTransparency = 1,
 						TextWrapped = true,
-						Text = p8.optional,
+						Text = p7.optional,
 						TextSize = Tokens.FontSize.FontSize_400,
 						TextColor3 = Tokens.Color.Content.Emphasis.Color3,
-						TextTransparency = p7.Theme.TextDefault.Transparency,
+						TextTransparency = p6.Theme.TextDefault.Transparency,
 						FontFace = NormalizeFontFaceFunction(Tokens.Typography.HeadingSmall.Font),
 						TextXAlignment = Enum.TextXAlignment.Left,
 						AutomaticSize = Enum.AutomaticSize.Y,

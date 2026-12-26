@@ -1,4 +1,7 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local OpenAmpWizardContainerFunction = require(Parent.AmpUpsell).OpenAmpWizardContainer
 local OnAmpWizardCompletionModule = require(ServerDrivenUi.Actions.onAmpWizardCompletion)
@@ -30,8 +33,6 @@ return function(p1, _, p2, _)
 			propName = "featureName",
 			name = SduiActionType.OpenAmpWizard
 		}, p2.appPage)
-		
-		return
 	else
 		p2.dependencies.dispatch(OpenAmpWizardContainerFunction(FeatureName, if FFlagLuaAppDismissUnlockUpsell then OnAmpWizardCompletionModule else noopCompletion, nil, ActionParams.entryPointEventCtx, nil, ActionParams.nameSpace, ActionParams.skipFacialAgeEstimationWebLinkModal))
 	end

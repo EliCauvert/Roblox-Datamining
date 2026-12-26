@@ -1,13 +1,16 @@
-﻿local Nil = require(script.Parent.Parent.Parent.Parent.Shared).Symbol.named("Nil")
-local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Nil = require(script.Parent.Parent.Parent.Parent.Shared).Symbol.named("Nil")
+local T = {}
 
 local function tryPropertyName(p1, p2)
 	return p1[p2]
 end
 
 return function(Key, Key1)
-	-- upvalues: t (copy), Nil (copy), tryPropertyName (copy)
-	local Entry = t[Key]
+	-- upvalues: T (copy), Nil (copy), tryPropertyName (copy)
+	local Entry = T[Key]
 	
 	if Entry then
 		local Entry1 = Entry[Key1]
@@ -20,7 +23,7 @@ return function(Key, Key1)
 		end
 	else
 		Entry = {}
-		t[Key] = Entry
+		T[Key] = Entry
 	end
 	local NewInstance = Instance.new(Key)
 	local Success, Result = pcall(tryPropertyName, NewInstance, Key1)

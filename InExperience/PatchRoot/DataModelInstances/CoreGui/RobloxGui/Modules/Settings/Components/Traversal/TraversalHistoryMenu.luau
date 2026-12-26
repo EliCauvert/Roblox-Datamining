@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local FoundationModule = require(CorePackages.Packages.Foundation)
@@ -31,11 +34,11 @@ local function historyToMenuItems(List)
 	-- upvalues: GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy)
 	local List1 = {}
 	
-	for _, value in List do
+	for _, Value in List do
 		table.insert(List1, {
-			universeId = value.universeId,
-			text = value.name,
-			icon = GetRbxThumbFunction(ThumbnailType.GameIcon, value.universeId, ThumbnailSize.Small)
+			universeId = Value.universeId,
+			text = Value.name,
+			icon = GetRbxThumbFunction(ThumbnailType.GameIcon, Value.universeId, ThumbnailSize.Small)
 		})
 	end
 	return List1
@@ -43,21 +46,25 @@ end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, _)
 	-- upvalues: ReactModule (copy), FFlagAddTraversalHistoryReactMenuButtonsModule (copy), UseHistoryItemsFunction (copy), historyToMenuItems (copy), Constants (copy), UseTokensFunction (copy), SignalsReactModule (copy), ReactPageSignalModule (copy), SettingsShowSignal (copy), GuiService (copy), UserInputService (copy), GetInputModeStoreFunction (copy), Input (copy), UtilityModule (copy), EnumReactPageModule (copy), Default (copy), View (copy), HistoryMenu (copy), TraversalLeaveConfirmationModule (copy)
-	local AnchorRef = if FFlagAddTraversalHistoryReactMenuButtonsModule and p1.anchorRef then p1.anchorRef else ReactModule.useRef(p1.anchorParent)
+	local UseRefResult = ReactModule.useRef(p1.anchorParent)
+	
+	if FFlagAddTraversalHistoryReactMenuButtonsModule and p1.anchorRef then
+		UseRefResult = p1.anchorRef
+	end
 	local UseHistoryItemsResult = UseHistoryItemsFunction()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: historyToMenuItems (upval), UseHistoryItemsResult (copy)
 		return (historyToMenuItems(UseHistoryItemsResult))
 	end, { UseHistoryItemsResult })
-	local DEFAULTCHEVRONBUTTONSTATE = if p1.idleButtonStateIsDown == nil then Constants.DEFAULT_CHEVRON_BUTTON_STATE else p1.idleButtonStateIsDown
+	local DefaultChevronButtonState = if p1.idleButtonStateIsDown == nil then Constants.DEFAULT_CHEVRON_BUTTON_STATE else p1.idleButtonStateIsDown
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(Enum.SelectionBehavior.Stop)
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: DEFAULTCHEVRONBUTTONSTATE (copy), UseBindingResult (copy)
+		-- upvalues: DefaultChevronButtonState (copy), UseBindingResult (copy)
 		return {
-			SelectionBehaviorUp = if DEFAULTCHEVRONBUTTONSTATE then UseBindingResult else Enum.SelectionBehavior.Stop,
-			SelectionBehaviorDown = if DEFAULTCHEVRONBUTTONSTATE then Enum.SelectionBehavior.Stop else UseBindingResult
+			SelectionBehaviorUp = if DefaultChevronButtonState then UseBindingResult else Enum.SelectionBehavior.Stop,
+			SelectionBehaviorDown = if DefaultChevronButtonState then Enum.SelectionBehavior.Stop else UseBindingResult
 		}
-	end, { DEFAULTCHEVRONBUTTONSTATE })
+	end, { DefaultChevronButtonState })
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Constants.NO_UNIVERSE_ID)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(ReactPageSignalModule)
@@ -90,21 +97,19 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, _)
 		UseBindingResult2(Enum.SelectionBehavior.Stop)
 	end, { UseStateResult2 })
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy), Constants (upval), UserInputService (upval), GetInputModeStoreFunction (upval), Input (upval), AnchorRef (ref), GuiService (upval)
+		-- upvalues: UseStateResult2 (copy), Constants (upval), UserInputService (upval), GetInputModeStoreFunction (upval), Input (upval), UseRefResult (ref), GuiService (upval)
 		UseStateResult2(Constants.NO_UNIVERSE_ID)
 		local LastInputType = UserInputService:GetLastInputType()
 		local LastInputType1 = GetInputModeStoreFunction().getLastInputType()
 		
-		if (LastInputType1 == Input.Directional or LastInputType1 == Input.Pointer and LastInputType == Enum.UserInputType.Keyboard) and AnchorRef.current then
-			GuiService.SelectedCoreObject = AnchorRef.current
+		if (LastInputType1 == Input.Directional or LastInputType1 == Input.Pointer and LastInputType == Enum.UserInputType.Keyboard) and UseRefResult.current then
+			GuiService.SelectedCoreObject = UseRefResult.current
 		end
 	end, {})
 	local UseResult3 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseBindingResult2 (copy)
 		if p2 then
 			UseBindingResult2(Enum.SelectionBehavior.Escape)
-			
-			return
 		else
 			UseBindingResult2(Enum.SelectionBehavior.Stop)
 		end
@@ -136,7 +141,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, _)
 	end, {}) and ReactModule.createElement(View, {
 		tag = "auto-xy row align-y-center size-0-full",
 		selectionGroup = UseMemoResult1,
-		ref = if FFlagAddTraversalHistoryReactMenuButtonsModule and not p1.anchorRef and not p1.anchorParent then AnchorRef else nil
+		ref = if FFlagAddTraversalHistoryReactMenuButtonsModule and not p1.anchorRef and not p1.anchorParent then UseRefResult else nil
 	}, {
 		DividerLeft = ReactModule.createElement(View, {
 			Size = UDim2.new(0, UseTokensResult.Stroke.Thick, 1, 0),
@@ -150,7 +155,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, _)
 			onMenuToggled = UseResult3,
 			closeMenuConn = UseResult,
 			menuSide = p1.menuSide,
-			ref = AnchorRef
+			ref = UseRefResult
 		})
 	}, {
 		Dialog = ReactModule.createElement(TraversalLeaveConfirmationModule, {

@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -15,7 +18,7 @@ return ReactModule.memo(function(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseLocalizationFunction (copy), UserInputService (copy), WithSelectionCursorProviderFunction (copy), WithStyleFunction (copy), CursorKind (copy), FoundationModule (copy), NormalizeFontFaceFunction (copy), LoadableImage (copy)
 	local UseTokensResult = UseTokensFunction()
 	local IsIsRich = p1.isRich == true
-	local v1 = (p1.layoutOrder or 1) > 1
+	local Enabled = (p1.layoutOrder or 1) > 1
 	local Size1600 = if IsIsRich then UseTokensResult.Size.Size_1600 else UseTokensResult.Size.Size_1400
 	local Size1100 = UseTokensResult.Size.Size_1100
 	local Size900 = UseTokensResult.Size.Size_900
@@ -44,9 +47,9 @@ return ReactModule.memo(function(p1)
 	end
 	
 	return WithSelectionCursorProviderFunction(function(Callback)
-		-- upvalues: WithStyleFunction (upval), ReactModule (upval), UseStateResult (copy), Size1600 (copy), p1 (copy), CursorKind (upval), onInputBegan (copy), UseStateResult2 (copy), v1 (copy), UseTokensResult (copy), FoundationModule (upval), Size600 (copy), Size1100 (copy), NormalizeFontFaceFunction (upval), IsIsRich (copy), UseLocalizationResult (copy), Size900 (copy), LoadableImage (upval)
+		-- upvalues: WithStyleFunction (upval), ReactModule (upval), UseStateResult (copy), Size1600 (copy), p1 (copy), CursorKind (upval), onInputBegan (copy), UseStateResult2 (copy), Enabled (copy), UseTokensResult (copy), FoundationModule (upval), Size600 (copy), Size1100 (copy), NormalizeFontFaceFunction (upval), IsIsRich (copy), UseLocalizationResult (copy), Size900 (copy), LoadableImage (upval)
 		return WithStyleFunction(function(p2)
-			-- upvalues: ReactModule (upval), UseStateResult (upval), Size1600 (upval), p1 (upval), Callback (copy), CursorKind (upval), onInputBegan (upval), UseStateResult2 (upval), v1 (upval), UseTokensResult (upval), FoundationModule (upval), Size600 (upval), Size1100 (upval), NormalizeFontFaceFunction (upval), IsIsRich (upval), UseLocalizationResult (upval), Size900 (upval), LoadableImage (upval)
+			-- upvalues: ReactModule (upval), UseStateResult (upval), Size1600 (upval), p1 (upval), Callback (copy), CursorKind (upval), onInputBegan (upval), UseStateResult2 (upval), Enabled (upval), UseTokensResult (upval), FoundationModule (upval), Size600 (upval), Size1100 (upval), NormalizeFontFaceFunction (upval), IsIsRich (upval), UseLocalizationResult (upval), Size900 (upval), LoadableImage (upval)
 			return ReactModule.createElement("ImageButton", {
 				Image = "",
 				BackgroundColor3 = if UseStateResult then p2.Theme.BackgroundOnPress.Color else p2.Theme.BackgroundDefault.Color,
@@ -73,7 +76,7 @@ return ReactModule.memo(function(p1)
 				end,
 				[ReactModule.Tag] = "data-testid=--sdui-autocomplete-suggestion"
 			}, {
-				Divider = if v1 then ReactModule.createElement("Frame", {
+				Divider = if Enabled then ReactModule.createElement("Frame", {
 					BackgroundColor3 = p2.Theme.Divider.Color,
 					BackgroundTransparency = p2.Theme.Divider.Transparency,
 					BorderSizePixel = 0,
@@ -81,7 +84,7 @@ return ReactModule.memo(function(p1)
 					[ReactModule.Tag] = "data-testid=--sdui-autocomplete-divider"
 				}) else nil,
 				Container = ReactModule.createElement("Frame", {
-					Position = if v1 then UDim2.fromOffset(0, UseTokensResult.Stroke.Standard) else nil,
+					Position = if Enabled then UDim2.fromOffset(0, UseTokensResult.Stroke.Standard) else nil,
 					Size = UDim2.new(1, 0, 0, 0),
 					AutomaticSize = Enum.AutomaticSize.Y,
 					BackgroundTransparency = 1,

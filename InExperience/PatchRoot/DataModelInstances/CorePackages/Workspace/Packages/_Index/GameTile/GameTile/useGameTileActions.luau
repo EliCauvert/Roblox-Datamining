@@ -1,4 +1,7 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local CentralOverlayModule = require(Parent.CentralOverlay)
 local FoundationModule = require(Parent.Foundation)

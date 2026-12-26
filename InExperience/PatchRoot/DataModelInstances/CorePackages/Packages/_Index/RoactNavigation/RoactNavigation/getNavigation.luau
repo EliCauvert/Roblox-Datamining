@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent
 local Object = require(Parent.Parent.LuauPolyfill).Object
 local EventsModule = require(Parent.Events)
 local GetNavigationActionCreatorsModule = require(Parent.routers.getNavigationActionCreators)
@@ -8,7 +11,7 @@ local GetChildrenNavigationCacheModule = require(Parent.getChildrenNavigationCac
 return function(Router, State, Dispatch, p1, GetScreenProps, Callback)
 	-- upvalues: GetChildrenNavigationCacheModule (copy), GetChildNavigationModule (copy), EventsModule (copy), Object (copy), GetNavigationActionCreatorsModule (copy)
 	local ActionCreators = Router.getActionCreators(State, nil)
-	local config = {
+	local Data = {
 		actions = ActionCreators,
 		router = Router,
 		state = State,
@@ -23,12 +26,12 @@ return function(Router, State, Dispatch, p1, GetScreenProps, Callback)
 		_childrenNavigation = GetChildrenNavigationCacheModule(Callback())
 	}
 	
-	function config.getChildNavigation(p2)
-		-- upvalues: GetChildNavigationModule (upval), config (copy), Callback (copy)
-		return GetChildNavigationModule(config, p2, Callback)
+	function Data.getChildNavigation(p2)
+		-- upvalues: GetChildNavigationModule (upval), Data (copy), Callback (copy)
+		return GetChildNavigationModule(Data, p2, Callback)
 	end
 	
-	function config.isFocused(Key): boolean
+	function Data.isFocused(Key): boolean
 		-- upvalues: Callback (copy)
 		local State = Callback().state
 		local Routes = State.routes
@@ -37,7 +40,7 @@ return function(Router, State, Dispatch, p1, GetScreenProps, Callback)
 		return Key == nil or Routes[Index].key == Key
 	end
 	
-	function config.addListener(Action, Key)
+	function Data.addListener(Action, Key)
 		-- upvalues: EventsModule (upval), p1 (copy)
 		if Action == EventsModule.Action then
 			p1[Key] = true
@@ -53,13 +56,13 @@ return function(Router, State, Dispatch, p1, GetScreenProps, Callback)
 		end
 	end
 	
-	local AssignResult = Object.assign(GetNavigationActionCreatorsModule(config.state), ActionCreators)
+	local AssignResult = Object.assign(GetNavigationActionCreatorsModule(Data.state), ActionCreators)
 	
 	for i, _ in AssignResult do
-		config[i] = function(...)
-			-- upvalues: config (copy), AssignResult (copy), i (copy)
-			config.dispatch(AssignResult[i](...))
+		Data[i] = function(...)
+			-- upvalues: Data (copy), AssignResult (copy), i (copy)
+			Data.dispatch(AssignResult[i](...))
 		end
 	end
-	return config
+	return Data
 end

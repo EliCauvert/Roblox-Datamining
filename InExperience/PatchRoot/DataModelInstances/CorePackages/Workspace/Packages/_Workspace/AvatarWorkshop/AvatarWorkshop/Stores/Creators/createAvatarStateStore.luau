@@ -1,10 +1,14 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.4ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local Players = game:GetService("Players")
 local AvatarInventoryModule = require(Parent.DataHydration.AvatarInventory)
 local SignalsModule = require(Parent.Signals)
 local CreateComputedFunction = SignalsModule.createComputed
 local CreateSignalFunction = SignalsModule.createSignal
+local AvatarAssetTypeMappingsModule = require(AvatarWorkshop.Constants.AvatarAssetTypeMappings)
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 local BodyPartColorsModule = require(AvatarWorkshop.Utils.BodyPartColors)
 local HumanoidDescriptionAssetsModule = require(AvatarWorkshop.Utils.HumanoidDescriptionAssets)
@@ -17,7 +21,7 @@ local FFlagAvatarWorkshopTelemetryModule = require(AvatarWorkshop.Flags.FFlagAva
 local TelemetryModule = require(AvatarWorkshop.Constants.Telemetry)
 local SendCounterModule = if FFlagAvatarWorkshopTelemetryModule then require(AvatarWorkshop.Telemetry.sendCounter) else nil
 local SendStatModule = if FFlagAvatarWorkshopTelemetryModule then require(AvatarWorkshop.Telemetry.sendStat) else nil
-local AssetTypeFromId = require(AvatarWorkshop.Constants.AvatarAssetTypeMappings).assetTypeFromId
+local AssetTypeFromId = AvatarAssetTypeMappingsModule.assetTypeFromId
 
 return function()
 	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), AvatarInventoryModule (copy), CreateAvatarStateFromOutfitDetailModule (copy), HumanoidDescriptionAssetsModule (copy), BodyPartColorsModule (copy), AssetTypeFromId (copy), IsWearingOutfitModule (copy), EquipOutfitModule (copy), Players (copy), FFlagAvatarWorkshopTelemetryModule (copy), SendCounterModule (copy), TelemetryModule (copy), SaveAvatarModule (copy), SendStatModule (copy)
@@ -42,8 +46,6 @@ return function()
 				rigType = SignalResult.rigType,
 				gearId = SignalResult.gearId
 			}))
-			
-			return
 		end
 	end
 	
@@ -75,8 +77,6 @@ return function()
 					HumanoidDescriptionAssetsModule.setEquippedEmotes(AvatarStateFromOutfitDetailModule.humanoidDescription, Result.emotes)
 					load(AvatarStateFromOutfitDetailModule)
 					Signal2_1(Signal(false))
-					
-					return
 				end
 			end, function(p1)
 				-- upvalues: Flag (upval), Signal2_2 (upval)
@@ -85,14 +85,10 @@ return function()
 				
 				if typeof(p1) == "table" then
 					warn("AvatarWorkshop: couldn't load the current avatar:", p1.responseCode, p1.errorMessage)
-					
-					return
 				else
 					warn("AvatarWorkshop: couldn't load the current avatar:", p1)
 				end
 			end)
-			
-			return
 		end
 	end
 	
@@ -113,8 +109,6 @@ return function()
 				rigType = RigType,
 				gearId = SignalResult.gearId
 			}))
-			
-			return
 		end
 	end
 	
@@ -135,8 +129,6 @@ return function()
 				rigType = SignalResult.rigType,
 				gearId = GearId
 			}))
-			
-			return
 		end
 	end
 	
@@ -146,8 +138,8 @@ return function()
 			-- upvalues: p1 (copy), BodyPartColorsModule (upval), p2 (copy)
 			local SetColorResult = false
 			
-			for _, value in p1 do
-				SetColorResult = BodyPartColorsModule.setColor(p3, value, p2) or SetColorResult
+			for _, Value in p1 do
+				SetColorResult = BodyPartColorsModule.setColor(p3, Value, p2) or SetColorResult
 			end
 			return SetColorResult
 		end)
@@ -155,21 +147,21 @@ return function()
 	
 	local Computed3 = CreateComputedFunction(function(p3)
 		-- upvalues: Signal (copy), HumanoidDescriptionAssetsModule (upval)
-		local t = {}
+		local T = {}
 		local SignalResult = Signal(p3)
 		
 		if SignalResult then
-			for _, value in HumanoidDescriptionAssetsModule.getEquippedAssetIds(SignalResult.humanoidDescription) do
-				t[value] = true
+			for _, Value in HumanoidDescriptionAssetsModule.getEquippedAssetIds(SignalResult.humanoidDescription) do
+				T[Value] = true
 			end
 			if SignalResult.gearId then
-				t[SignalResult.gearId] = true
+				T[SignalResult.gearId] = true
 			end
-			for _, value1 in HumanoidDescriptionAssetsModule.getEquippedEmotes(SignalResult.humanoidDescription) do
-				t[value1] = true
+			for _, Value1 in HumanoidDescriptionAssetsModule.getEquippedEmotes(SignalResult.humanoidDescription) do
+				T[Value1] = true
 			end
 		end
-		return t
+		return T
 	end)
 	
 	local function toggleAsset(p4, Value, List)
@@ -186,17 +178,15 @@ return function()
 				-- upvalues: HumanoidDescriptionAssetsModule (upval), p4 (copy), Value (copy)
 				return HumanoidDescriptionAssetsModule.unequipAsset(p5, p4, Value)
 			end)
-			
-			return
 		else
 			editDescription(function(p5)
 				-- upvalues: List (copy), Value (copy), HumanoidDescriptionAssetsModule (upval), p4 (copy)
 				if List and table.find(List, Value) then
 					local AvatarAssetTypes = {}
 					
-					for _, value in List do
-						if value ~= Value then
-							table.insert(AvatarAssetTypes, value)
+					for _, Value1 in List do
+						if Value1 ~= Value then
+							table.insert(AvatarAssetTypes, Value1)
 						end
 					end
 					if #AvatarAssetTypes > 0 then
@@ -237,18 +227,18 @@ return function()
 			-- upvalues: p5 (copy), AssetTypeFromId (upval), HumanoidDescriptionAssetsModule (upval)
 			local Flag = false
 			
-			for _, asset in p5.assets do
-				local AssetTypeFromIdEntry = AssetTypeFromId[asset.assetType.id]
+			for _, Asset in p5.assets do
+				local AssetTypeFromIdEntry = AssetTypeFromId[Asset.assetType.id]
 				
-				if AssetTypeFromIdEntry and HumanoidDescriptionAssetsModule.unequipAsset(p6, asset.id, AssetTypeFromIdEntry) then
+				if AssetTypeFromIdEntry and HumanoidDescriptionAssetsModule.unequipAsset(p6, Asset.id, AssetTypeFromIdEntry) then
 					Flag = true
 				end
 			end
 			return Flag
 		end)
 		
-		for _, asset in p5.assets do
-			if asset.assetType.id == Enum.AvatarAssetType.Gear.Value and Computed2(false) == asset.id then
+		for _, Asset in p5.assets do
+			if Asset.assetType.id == Enum.AvatarAssetType.Gear.Value and Computed2(false) == Asset.id then
 				setGearId(nil)
 			end
 		end
@@ -265,8 +255,6 @@ return function()
 		end
 		if (p8 == "DynamicHead" or (p8 == "Shoes" or p8 == "Animations")) and IsWearingOutfitModule(CreateAvatarStateFromOutfitDetailModule(p7), p8, SignalResult) then
 			takeOffOutfit(p7)
-			
-			return
 		else
 			Signal2(table.freeze(EquipOutfitModule(SignalResult, p7, p8)))
 		end
@@ -287,21 +275,21 @@ return function()
 	end
 	local function getDroppedAssetIds(HumanoidDescription, p7)
 		-- upvalues: HumanoidDescriptionAssetsModule (upval)
-		local t = {}
+		local T = {}
 		
-		for _, value in HumanoidDescriptionAssetsModule.getEquippedAssetIds(p7) do
-			t[value] = true
+		for _, Value in HumanoidDescriptionAssetsModule.getEquippedAssetIds(p7) do
+			T[Value] = true
 		end
-		local t1 = {}
+		local T1 = {}
 		local Flag = false
 		
-		for _, value1 in HumanoidDescriptionAssetsModule.getEquippedAssetIds(HumanoidDescription) do
-			if not t[value1] then
-				t1[value1] = true
+		for _, Value1 in HumanoidDescriptionAssetsModule.getEquippedAssetIds(HumanoidDescription) do
+			if not T[Value1] then
+				T1[Value1] = true
 				Flag = true
 			end
 		end
-		return if Flag then t1 else nil
+		return if Flag then T1 else nil
 	end
 	
 	return {

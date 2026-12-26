@@ -1,4 +1,7 @@
-﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 34.5ms ]]
+
+local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local PromiseModule = require(Parent.Promise)
@@ -40,7 +43,7 @@ local UserGender = AuthCommonModule.Enums.UserGender
 local UsernameValidationContext = AuthCommonModule.Enums.UsernameValidationContext
 local IsStringEmailFunction = AuthCommonModule.Utils.isStringEmail
 local AccountUpgradeRequestFunction = AuthCommonModule.Http.Requests.AccountUpgradeRequest
-local config = {
+local Config = {
 	startTermsTag = "<a href=\"terms\">",
 	endTermsTag = "</a>",
 	startPrivacyTag = "<a href=\"privacy\">",
@@ -49,7 +52,7 @@ local config = {
 
 local function noop() end
 
-local config1 = {
+local Data = {
 	text = nil,
 	isChecked = false,
 	isDisabled = false,
@@ -57,24 +60,28 @@ local config1 = {
 	submit = noop
 }
 
-local function _(p1, Value): boolean
-	return table.find(p1.requiredFields, Value) ~= nil or table.find(p1.optionalFields, Value) ~= nil
+local function hasField(Spec, Value): boolean --[[ Line: 138 | Recovered 4 calls inlined by the compiler ]]
+	return table.find(Spec.requiredFields, Value) ~= nil or table.find(Spec.optionalFields, Value) ~= nil
 end
 
-local config2 = {
+local Map = {
 	[AccountUpgradeFieldModule.Birthday] = "Authentication.SignUp.Response.BirthdayMustBeSetFirst",
 	[AccountUpgradeFieldModule.Username] = "Authentication.SignUp.Response.UsernameMustBeSetFirst"
 }
 
-local _ = function(p1, p2)
-	-- upvalues: config2 (copy)
+local function getSummaryErrorTextKey(p1, p2)
+	-- upvalues: Map (copy)
 	local BlockingField = p1.blockingField
 	
-	return if BlockingField == nil then p2 else assert(config2[BlockingField], `Account upgrade field has no blocker error key: {BlockingField}`)
+	if BlockingField == nil then
+		return p2
+	else
+		return assert(Map[BlockingField], `Account upgrade field has no blocker error key: {BlockingField}`)
+	end
 end
 
 local function resolveLegalText(Spec, p1)
-	-- upvalues: AccountUpgradeFlowModule (copy), FFlagAccountUpgradeOAuthDialogFitsContentModule (copy), FFlagEnableDesktopSsoSignupDialogModule (copy), config (copy)
+	-- upvalues: AccountUpgradeFlowModule (copy), FFlagAccountUpgradeOAuthDialogFitsContentModule (copy), FFlagEnableDesktopSsoSignupDialogModule (copy), Config (copy)
 	if not (if p1.flow == AccountUpgradeFlowModule.OAuth then FFlagAccountUpgradeOAuthDialogFitsContentModule else FFlagEnableDesktopSsoSignupDialogModule) or p1.hidesLegalText == true then
 		return {}
 	end
@@ -89,7 +96,7 @@ local function resolveLegalText(Spec, p1)
 	local StandardKey = nil
 	
 	if Spec.legalTextKey then
-		local Copy = table.clone(config)
+		local Copy = table.clone(Config)
 		Copy[1] = Spec.legalTextKey
 		StandardKey = Copy
 	end
@@ -99,7 +106,7 @@ end
 local function reportEmail() end
 
 return function(p1)
-	-- upvalues: AccountUpgradeFlowModule (copy), GetFlowSpecFunction (copy), AccountUpgradeSurfaceModule (copy), FFlagAccountUpgradeOAuthTelemetryModule (copy), AccountUpgradeAnalyticsModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), FFlagEnableDesktopSsoSignupDialogModule (copy), FFlagAllowCurrentUsernameOnSignup (copy), ReactModule (copy), InputValidity (copy), UserGender (copy), UseTextFieldValueModule (copy), reportEmail (copy), IsStringEmailFunction (copy), DateHelper (copy), GetAccountUpgradeErrorTextKeyModule (copy), FFlagAccountUpgradeOAuthDialogFitsContentModule (copy), GetFFlagEnableAuditForSinglePageSignUpFunction (copy), resolveLegalText (copy), FFlagAccountUpgradeSendAgreementIdsModule (copy), UseSignupAgreementIdsModule (copy), UseLocalizationFunction (copy), AccountUpgradeFieldModule (copy), config (copy), LocalizationService (copy), ResolveFieldStatesModule (copy), UsernameValidationContext (copy), UsernameSuggestor (copy), ComputeIsAccountUpgradeButtonEnabledModule (copy), AuthButtonClickFunction (copy), EventStreamConstants (copy), config1 (copy), FFlagAccountUpgradeMarketingConsentModule (copy), UseMarketingConsentModule (copy), PromiseModule (copy), AccountUpgradeRequestFunction (copy), GetAccountUpgradeErrorCodeModule (copy), AuthClientErrorFunction (copy), config2 (copy)
+	-- upvalues: AccountUpgradeFlowModule (copy), GetFlowSpecFunction (copy), AccountUpgradeSurfaceModule (copy), FFlagAccountUpgradeOAuthTelemetryModule (copy), AccountUpgradeAnalyticsModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), FFlagEnableDesktopSsoSignupDialogModule (copy), FFlagAllowCurrentUsernameOnSignup (copy), ReactModule (copy), InputValidity (copy), UserGender (copy), UseTextFieldValueModule (copy), reportEmail (copy), IsStringEmailFunction (copy), DateHelper (copy), GetAccountUpgradeErrorTextKeyModule (copy), FFlagAccountUpgradeOAuthDialogFitsContentModule (copy), GetFFlagEnableAuditForSinglePageSignUpFunction (copy), resolveLegalText (copy), FFlagAccountUpgradeSendAgreementIdsModule (copy), UseSignupAgreementIdsModule (copy), UseLocalizationFunction (copy), AccountUpgradeFieldModule (copy), Config (copy), LocalizationService (copy), ResolveFieldStatesModule (copy), UsernameValidationContext (copy), UsernameSuggestor (copy), ComputeIsAccountUpgradeButtonEnabledModule (copy), AuthButtonClickFunction (copy), EventStreamConstants (copy), Data (copy), FFlagAccountUpgradeMarketingConsentModule (copy), UseMarketingConsentModule (copy), PromiseModule (copy), AccountUpgradeRequestFunction (copy), GetAccountUpgradeErrorCodeModule (copy), AuthClientErrorFunction (copy), Map (copy), hasField (copy)
 	local Flow = p1.flow or AccountUpgradeFlowModule.Pioneer
 	local FlowSpec = GetFlowSpecFunction(Flow)
 	assert(FlowSpec ~= nil, `Unsupported account upgrade flow: {Flow}`)
@@ -128,16 +135,17 @@ return function(p1)
 		end
 	end, { Flow, Surface })
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2_2 (copy), InputValidity (upval)
-		UseStateResult2_2(InputValidity.Unvalidated)
-	end, {})
-	local UseTextFieldValueModuleResult = UseTextFieldValueModule(CurrentUsername, (ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_1 (copy), InputValidity (upval), UseStateResult2_8 (copy)
 		UseStateResult2_1(InputValidity.Unvalidated)
 		UseStateResult2_8({})
-	end, {})))
+	end, {})
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2_2 (copy), InputValidity (upval)
+		UseStateResult2_2(InputValidity.Unvalidated)
+	end, {})
+	local UseTextFieldValueModuleResult = UseTextFieldValueModule(CurrentUsername, UseResult)
 	local UseRefResult1 = ReactModule.useRef(CurrentUsername)
-	local UseTextFieldValueModuleResult1 = UseTextFieldValueModule(nil, UseResult)
+	local UseTextFieldValueModuleResult1 = UseTextFieldValueModule(nil, UseResult1)
 	local UseTextFieldValueModuleResult2 = UseTextFieldValueModule(nil, reportEmail)
 	local IsIsHidden: boolean = FFlagEnableDesktopSsoSignupDialogModule and p1.isHidden == true
 	local OnChangedFunction = UseTextFieldValueModuleResult1.onChanged
@@ -166,7 +174,7 @@ return function(p1)
 		ErrorTextKey = UseStateResult11.errorTextKey or GetAccountUpgradeErrorTextKeyModule(ErrorCode)
 	end
 	local OnLegalLinkSelectedFunction = p1.onLegalLinkSelected
-	local UseResult1 = if FFlagEnableDesktopSsoSignupDialogModule or FFlagAccountUpgradeOAuthTelemetryModule or FFlagAccountUpgradeOAuthDialogFitsContentModule then ReactModule.useCallback(function(p2)
+	local UseResult2 = if FFlagEnableDesktopSsoSignupDialogModule or FFlagAccountUpgradeOAuthTelemetryModule or FFlagAccountUpgradeOAuthDialogFitsContentModule then ReactModule.useCallback(function(p2)
 		-- upvalues: FFlagAccountUpgradeOAuthTelemetryModule (upval), AccountUpgradeAnalyticsModule (upval), Flow (copy), Surface (copy), OnLegalLinkSelectedFunction (copy)
 		if p2 == "terms" then
 			if FFlagAccountUpgradeOAuthTelemetryModule then
@@ -174,8 +182,6 @@ return function(p1)
 			end
 			if OnLegalLinkSelectedFunction then
 				OnLegalLinkSelectedFunction("terms")
-				
-				return
 			end
 		elseif p2 == "privacy" then
 			if FFlagAccountUpgradeOAuthTelemetryModule then
@@ -224,13 +230,13 @@ return function(p1)
 		} else nil
 	}).legalText else nil
 	local UseMemoResult = if FFlagEnableDesktopSsoSignupDialogModule then ReactModule.useMemo(function()
-		-- upvalues: FFlagEnableAuditForSinglePageSignUp (copy), FlowSpec (copy), AccountUpgradeFieldModule (upval), UseLocalizationResult (copy), ActiveKey (copy), LinkedPlatformAccountName (copy), config (upval)
+		-- upvalues: FFlagEnableAuditForSinglePageSignUp (copy), FlowSpec (copy), AccountUpgradeFieldModule (upval), UseLocalizationResult (copy), ActiveKey (copy), LinkedPlatformAccountName (copy), Config (upval), hasField (upval)
 		if not FFlagEnableAuditForSinglePageSignUp then
 			return nil
 		end
 		local List = {}
 		
-		local function _(TranslationKey, TranslatedSourceString, Parameters)
+		local function add(TranslationKey, TranslatedSourceString, Parameters) --[[ Line: 409 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: List (copy)
 			if TranslatedSourceString ~= nil then
 				table.insert(List, {
@@ -243,7 +249,7 @@ return function(p1)
 		
 		local Birthday = AccountUpgradeFieldModule.Birthday
 		
-		if table.find(FlowSpec.requiredFields, Birthday) ~= nil or table.find(FlowSpec.optionalFields, Birthday) ~= nil then
+		if hasField(FlowSpec, Birthday) then
 			local BirthdayLabel = UseLocalizationResult.birthdayLabel
 			
 			if BirthdayLabel ~= nil then
@@ -265,7 +271,7 @@ return function(p1)
 		end
 		local Password = AccountUpgradeFieldModule.Password
 		
-		if table.find(FlowSpec.requiredFields, Password) ~= nil or table.find(FlowSpec.optionalFields, Password) ~= nil then
+		if hasField(FlowSpec, Password) then
 			local PasswordTitle = UseLocalizationResult.passwordTitle
 			
 			if PasswordTitle ~= nil then
@@ -278,7 +284,7 @@ return function(p1)
 		end
 		local Email = AccountUpgradeFieldModule.Email
 		
-		if table.find(FlowSpec.requiredFields, Email) ~= nil or table.find(FlowSpec.optionalFields, Email) ~= nil then
+		if hasField(FlowSpec, Email) then
 			local EmailLabel = UseLocalizationResult.emailLabel
 			
 			if EmailLabel ~= nil then
@@ -291,7 +297,7 @@ return function(p1)
 		end
 		local Gender = AccountUpgradeFieldModule.Gender
 		
-		if table.find(FlowSpec.requiredFields, Gender) ~= nil or table.find(FlowSpec.optionalFields, Gender) ~= nil then
+		if hasField(FlowSpec, Gender) then
 			local GenderLabel = UseLocalizationResult.genderLabel
 			
 			if GenderLabel ~= nil then
@@ -304,18 +310,11 @@ return function(p1)
 		end
 		if ActiveKey then
 			local LegalTextTemplate = UseLocalizationResult.legalTextTemplate
-			local Config = if LinkedPlatformAccountName then {
+			local Data = if LinkedPlatformAccountName then {
 				platform = LinkedPlatformAccountName,
 				ctaButton = UseLocalizationResult.saveText
-			} else config
-			
-			if LegalTextTemplate ~= nil then
-				table.insert(List, {
-					translationKey = ActiveKey,
-					translatedSourceString = LegalTextTemplate,
-					parameters = Config
-				})
-			end
+			} else Config
+			add(ActiveKey, LegalTextTemplate, Data)
 		end
 		return List
 	end, {
@@ -349,7 +348,7 @@ return function(p1)
 		-- upvalues: Value (copy)
 		return { username = Value }
 	end, { Value })
-	local UseResult11 = ReactModule.useCallback(function(Current, p2)
+	local UseResult21 = ReactModule.useCallback(function(Current, p2)
 		-- upvalues: UseStateResult2_1 (copy), UseStateResult (copy), UsernameSuggestor (upval), UseRoactServiceResult (copy), UsernameValidationContext (upval), UseTextFieldValueModuleResult (copy), UseStateResult2_8 (copy)
 		UseStateResult2_1(p2)
 		
@@ -360,20 +359,18 @@ return function(p1)
 					UseStateResult2_8(Result.suggestions or {})
 				end
 			end)
-			
-			return
 		end
 	end, {
 		UseRoactServiceResult,
 		UseStateResult,
 		UseTextFieldValueModuleResult.valueRef
 	})
-	local UseResult2 = ReactModule.useCallback(function(_, p2)
+	local UseResult3 = ReactModule.useCallback(function(_, p2)
 		-- upvalues: UseStateResult2_2 (copy)
 		UseStateResult2_2(p2)
 	end, {})
 	local OnFieldInteraction = if FFlagEnableDesktopSsoSignupDialogModule then p1.onFieldInteraction else nil
-	local UseResult3 = ReactModule.useCallback(function()
+	local UseResult4 = ReactModule.useCallback(function()
 		-- upvalues: FFlagAccountUpgradeOAuthTelemetryModule (upval), AccountUpgradeAnalyticsModule (upval), Flow (copy), Surface (copy), OnFieldInteraction (copy), UseStateResult2_4 (copy)
 		if FFlagAccountUpgradeOAuthTelemetryModule then
 			AccountUpgradeAnalyticsModule.reportBirthdayActivated(Flow, Surface)
@@ -383,18 +380,18 @@ return function(p1)
 		end
 		UseStateResult2_4(true)
 	end, { Flow, Surface, OnFieldInteraction })
-	local UseResult4 = ReactModule.useCallback(function()
+	local UseResult5 = ReactModule.useCallback(function()
 		-- upvalues: FFlagAccountUpgradeOAuthTelemetryModule (upval), AccountUpgradeAnalyticsModule (upval), Flow (copy), Surface (copy), UseStateResult2_4 (copy)
 		if FFlagAccountUpgradeOAuthTelemetryModule then
 			AccountUpgradeAnalyticsModule.reportBirthdayPickerClosed(Flow, Surface)
 		end
 		UseStateResult2_4(false)
 	end, { Flow, Surface })
-	local UseResult5 = if FFlagAccountUpgradeOAuthTelemetryModule then ReactModule.useCallback(function()
+	local UseResult6 = if FFlagAccountUpgradeOAuthTelemetryModule then ReactModule.useCallback(function()
 		-- upvalues: AccountUpgradeAnalyticsModule (upval), Flow (copy), Surface (copy)
 		AccountUpgradeAnalyticsModule.reportBirthdayPickerAllPicked(Flow, Surface)
 	end, { Flow, Surface }) else nil
-	local UseResult6 = ReactModule.useCallback(function(p2)
+	local UseResult7 = ReactModule.useCallback(function(p2)
 		-- upvalues: FFlagAccountUpgradeOAuthTelemetryModule (upval), AccountUpgradeAnalyticsModule (upval), Flow (copy), Surface (copy), OnFieldInteraction (copy), UseStateResult2 (copy), UseStateResult2_4 (copy)
 		if FFlagAccountUpgradeOAuthTelemetryModule then
 			AccountUpgradeAnalyticsModule.reportBirthdayConfirmed(Flow, Surface)
@@ -405,7 +402,7 @@ return function(p1)
 		UseStateResult2(p2)
 		UseStateResult2_4(false)
 	end, { Flow, Surface, OnFieldInteraction })
-	local UseResult7 = if FFlagEnableDesktopSsoSignupDialogModule or FFlagAccountUpgradeOAuthTelemetryModule then ReactModule.useCallback(function()
+	local UseResult8 = if FFlagEnableDesktopSsoSignupDialogModule or FFlagAccountUpgradeOAuthTelemetryModule then ReactModule.useCallback(function()
 		-- upvalues: FFlagAccountUpgradeOAuthTelemetryModule (upval), AccountUpgradeAnalyticsModule (upval), Flow (copy), Surface (copy), OnFieldInteraction (copy)
 		if FFlagAccountUpgradeOAuthTelemetryModule then
 			AccountUpgradeAnalyticsModule.reportUsernameFocused(Flow, Surface)
@@ -414,13 +411,13 @@ return function(p1)
 			OnFieldInteraction("UsernameFocused")
 		end
 	end, { Flow, Surface, OnFieldInteraction }) else nil
-	local UseResult8 = if FFlagEnableDesktopSsoSignupDialogModule then ReactModule.useCallback(function()
+	local UseResult9 = if FFlagEnableDesktopSsoSignupDialogModule then ReactModule.useCallback(function()
 		-- upvalues: OnFieldInteraction (copy)
 		if OnFieldInteraction then
 			OnFieldInteraction("PasswordFocused")
 		end
 	end, { OnFieldInteraction }) else nil
-	local UseResult9 = if FFlagEnableDesktopSsoSignupDialogModule or FFlagAccountUpgradeOAuthTelemetryModule then ReactModule.useCallback(function(Unknown)
+	local UseResult10 = if FFlagEnableDesktopSsoSignupDialogModule or FFlagAccountUpgradeOAuthTelemetryModule then ReactModule.useCallback(function(Unknown)
 		-- upvalues: UserGender (upval), UseStateResult4 (copy), FFlagAccountUpgradeOAuthTelemetryModule (upval), AccountUpgradeAnalyticsModule (upval), Flow (copy), Surface (copy), OnFieldInteraction (copy), UseStateResult2_3 (copy)
 		local UseStateResult = if Unknown == UserGender.Unknown then UseStateResult4 else Unknown
 		
@@ -432,14 +429,14 @@ return function(p1)
 		end
 		UseStateResult2_3(Unknown)
 	end, { Flow, Surface, UseStateResult4, OnFieldInteraction }) else nil
-	local UseResult10 = ReactModule.useCallback(function()
+	local UseResult11 = ReactModule.useCallback(function()
 		-- upvalues: FFlagAccountUpgradeOAuthTelemetryModule (upval), AccountUpgradeAnalyticsModule (upval), Flow (copy), Surface (copy), UseStateResult2_5 (copy)
 		if FFlagAccountUpgradeOAuthTelemetryModule then
 			AccountUpgradeAnalyticsModule.reportCloseButtonClicked(Flow, Surface)
 		end
 		UseStateResult2_5(true)
 	end, { Flow, Surface })
-	local UseResult111 = ReactModule.useCallback(function()
+	local UseResult12 = ReactModule.useCallback(function()
 		-- upvalues: FFlagAccountUpgradeOAuthTelemetryModule (upval), AccountUpgradeAnalyticsModule (upval), Flow (copy), Surface (copy), UseStateResult2_5 (copy)
 		if FFlagAccountUpgradeOAuthTelemetryModule then
 			AccountUpgradeAnalyticsModule.reportCloseWarningBack(Flow, Surface)
@@ -457,7 +454,7 @@ return function(p1)
 			OnSignOutFunction()
 		end
 	end, { Flow, Surface, OnSignOutFunction })
-	local UseResult12 = if FlowSpec.canDismiss then if FlowSpec.signsOutOnDismiss then if p1.onSignOut == nil or UseStateResult7 then nil else UseResult10 else p1.onClose else nil
+	local UseResult13 = if FlowSpec.canDismiss then if FlowSpec.signsOutOnDismiss then if p1.onSignOut == nil or UseStateResult7 then nil else UseResult11 else p1.onClose else nil
 	local IsAccountUpgradeButtonEnabledModule = ComputeIsAccountUpgradeButtonEnabledModule({
 		birthday = UseStateResult,
 		username = Value,
@@ -469,7 +466,7 @@ return function(p1)
 		isSubmitting = UseStateResult7,
 		requiredFields = FlowSpec.requiredFields
 	})
-	local UseResult13 = ReactModule.useCallback(function()
+	local UseResult14 = ReactModule.useCallback(function()
 		-- upvalues: OnFieldInteraction (copy), UseStateResult8 (copy), UseStateResult2_7 (copy)
 		if OnFieldInteraction then
 			OnFieldInteraction(if UseStateResult8 then "PasswordShown" else "PasswordHidden")
@@ -478,14 +475,33 @@ return function(p1)
 			return not p2
 		end)
 	end, { UseStateResult8, OnFieldInteraction })
+	local UseResult15 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseTextFieldValueModuleResult (copy), UseStateResult2_8 (copy), FFlagAccountUpgradeOAuthTelemetryModule (upval), Flow (copy), AccountUpgradeFlowModule (upval), AccountUpgradeAnalyticsModule (upval), Surface (copy), AuthButtonClickFunction (upval), EventStreamConstants (upval)
+		UseTextFieldValueModuleResult.onChanged(p2)
+		UseStateResult2_8({})
+		
+		if FFlagAccountUpgradeOAuthTelemetryModule and Flow == AccountUpgradeFlowModule.OAuth then
+			AccountUpgradeAnalyticsModule.reportUsernameSuggestionSelected(Flow, Surface, p2)
+		else
+			AuthButtonClickFunction(EventStreamConstants.Context.SinglePageSignUpScreen, EventStreamConstants.Button.UsernameSuggestion, p2)
+		end
+	end, { Flow, Surface, UseTextFieldValueModuleResult.onChanged })
+	local UseResult16 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2_9 (copy)
+		UseStateResult2_9(true)
+	end, {})
+	local UseResult17 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2_9 (copy)
+		UseStateResult2_9(false)
+	end, {})
 	local UseStateResult12 = if UseStateResult1 == InputValidity.Invalid and #UseStateResult9 > 0 then UseStateResult9 else {}
 	local UseMarketingConsentModuleResult = if FFlagAccountUpgradeMarketingConsentModule then UseMarketingConsentModule({
 		spec = FlowSpec,
 		flow = Flow,
 		surface = Surface,
 		birthday = UseStateResult
-	}) else config1
-	local UseResult14 = ReactModule.useCallback(function()
+	}) else Data
+	local UseResult18 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult7 (copy), IsHostReportsSubmit (copy), AuthButtonClickFunction (upval), EventStreamConstants (upval), FFlagAccountUpgradeOAuthTelemetryModule (upval), Flow (copy), EventOrigin (copy), UseStateResult2_6 (copy), UseStateResult2_10 (copy), Value (copy), Value1 (copy), UseStateResult (copy), Value2 (copy), UseStateResult4 (copy), Submit (copy), PromiseModule (upval), HasActiveKey (copy), UseSignupAgreementIdsModuleResult (copy), AccountUpgradeAnalyticsModule (upval), Surface (copy), AccountUpgradeRequestFunction (upval), UseRoactServiceResult (copy), FlowSpec (copy), UseMarketingConsentModuleResult (ref), p1 (copy), CurrentUsername (copy), GetAccountUpgradeErrorCodeModule (upval), AuthClientErrorFunction (upval), UseRefResult (copy)
 		if UseStateResult7 then return end
 		if not IsHostReportsSubmit then
@@ -493,7 +509,7 @@ return function(p1)
 		end
 		UseStateResult2_6(true)
 		UseStateResult2_10(nil)
-		local config = {
+		local Data = {
 			username = Value,
 			password = Value1,
 			birthday = if UseStateResult then UseStateResult:FormatForEndpoint() else "",
@@ -502,31 +518,35 @@ return function(p1)
 			gender = UseStateResult4
 		};
 		(if Submit then PromiseModule.try(function()
-			-- upvalues: Submit (upval), config (copy), PromiseModule (upval)
-			local SubmitResult = Submit(config)
+			-- upvalues: Submit (upval), Data (copy), PromiseModule (upval)
+			local SubmitResult = Submit(Data)
 			
-			return if PromiseModule.is(SubmitResult) then SubmitResult else PromiseModule.reject({})
+			if PromiseModule.is(SubmitResult) then
+				return SubmitResult
+			else
+				return PromiseModule.reject({})
+			end
 		end) elseif HasActiveKey and UseSignupAgreementIdsModuleResult then UseSignupAgreementIdsModuleResult():andThen(function(Result)
-			-- upvalues: AccountUpgradeAnalyticsModule (upval), Flow (upval), Surface (upval), AccountUpgradeRequestFunction (upval), UseRoactServiceResult (upval), FlowSpec (upval), config (copy)
+			-- upvalues: AccountUpgradeAnalyticsModule (upval), Flow (upval), Surface (upval), AccountUpgradeRequestFunction (upval), UseRoactServiceResult (upval), FlowSpec (upval), Data (copy)
 			if Result == nil then
 				AccountUpgradeAnalyticsModule.reportAgreementIdsMissing(Flow, Surface)
 			end
 			return AccountUpgradeRequestFunction(UseRoactServiceResult, {
 				upgradeType = FlowSpec.upgradeType,
-				username = config.username,
-				password = config.password,
-				birthday = config.birthday,
-				email = config.email,
-				gender = config.gender,
+				username = Data.username,
+				password = Data.password,
+				birthday = Data.birthday,
+				email = Data.email,
+				gender = Data.gender,
 				agreementIds = Result
 			})
 		end) else AccountUpgradeRequestFunction(UseRoactServiceResult, {
 			upgradeType = FlowSpec.upgradeType,
-			username = config.username,
-			password = config.password,
-			birthday = config.birthday,
-			email = config.email,
-			gender = config.gender
+			username = Data.username,
+			password = Data.password,
+			birthday = Data.birthday,
+			email = Data.email,
+			gender = Data.gender
 		})):andThen(function()
 			-- upvalues: FFlagAccountUpgradeOAuthTelemetryModule (upval), IsHostReportsSubmit (upval), AccountUpgradeAnalyticsModule (upval), Flow (upval), Surface (upval), UseMarketingConsentModuleResult (upval), p1 (upval), CurrentUsername (upval), Value (upval)
 			if FFlagAccountUpgradeOAuthTelemetryModule and not IsHostReportsSubmit then
@@ -540,10 +560,10 @@ return function(p1)
 			})
 		end, function(p2)
 			-- upvalues: Submit (upval), GetAccountUpgradeErrorCodeModule (upval), UseStateResult2_6 (upval), UseStateResult2_10 (upval), p1 (upval), IsHostReportsSubmit (upval), AuthClientErrorFunction (upval), EventStreamConstants (upval), EventOrigin (upval), FFlagAccountUpgradeOAuthTelemetryModule (upval), UseRefResult (upval), AccountUpgradeAnalyticsModule (upval), Flow (upval), Surface (upval)
-			local Config = if Submit == nil then { errorCode = GetAccountUpgradeErrorCodeModule(p2) } elseif type(p2) == "table" then p2 else {}
-			local ErrorCode = Config.errorCode
+			local Data = if Submit == nil then { errorCode = GetAccountUpgradeErrorCodeModule(p2) } elseif type(p2) == "table" then p2 else {}
+			local ErrorCode = Data.errorCode
 			UseStateResult2_6(false)
-			UseStateResult2_10(Config)
+			UseStateResult2_10(Data)
 			
 			if p1.onSignUpFailed then
 				p1.onSignUpFailed(ErrorCode)
@@ -565,7 +585,7 @@ return function(p1)
 		HasActiveKey, FlowSpec, Surface, Value
 	})
 	local BlockingField = ResolveFieldStatesModuleResultEntry.blockingField
-	local config3 = {
+	local Data1 = {
 		titleText = UseLocalizationResult.titleText,
 		subtitleText = UseLocalizationResult.subtitleText,
 		birthdayLabel = UseLocalizationResult.birthdayLabel,
@@ -573,7 +593,7 @@ return function(p1)
 		birthdayText = BirthdayText,
 		birthdayPlaceholder = UseLocalizationResult.birthdayPlaceholder,
 		usernameTitleTextKey = "Authentication.Login.Label.Username",
-		usernameSummaryErrorTextKey = if BlockingField == nil then "Authentication.SignUp.Label.ErrorsWithUsername" else assert(config2[BlockingField], `Account upgrade field has no blocker error key: {BlockingField}`),
+		usernameSummaryErrorTextKey = if BlockingField == nil then "Authentication.SignUp.Label.ErrorsWithUsername" else assert(Map[BlockingField], `Account upgrade field has no blocker error key: {BlockingField}`),
 		isUsernamePrerequisiteMet = ResolveFieldStatesModuleResultEntry.isUnlocked,
 		fieldStates = ResolveFieldStatesModuleResult,
 		usernameValidatorAdditionalProps = UseMemoResult1,
@@ -583,85 +603,67 @@ return function(p1)
 		usernameSuggestions = UseStateResult12,
 		usernameSuggestionPrompt = `{UseLocalizationResult.usernameSuggestionPrompt}:`,
 		usernameSuggestionEventContext = if FFlagAccountUpgradeOAuthTelemetryModule and Flow == AccountUpgradeFlowModule.OAuth then EventStreamConstants.Context.AccountUpgrade else nil,
-		onUsernameSuggestionSelected = ReactModule.useCallback(function(p2)
-			-- upvalues: UseTextFieldValueModuleResult (copy), UseStateResult2_8 (copy), FFlagAccountUpgradeOAuthTelemetryModule (upval), Flow (copy), AccountUpgradeFlowModule (upval), AccountUpgradeAnalyticsModule (upval), Surface (copy), AuthButtonClickFunction (upval), EventStreamConstants (upval)
-			UseTextFieldValueModuleResult.onChanged(p2)
-			UseStateResult2_8({})
-			
-			if FFlagAccountUpgradeOAuthTelemetryModule and Flow == AccountUpgradeFlowModule.OAuth then
-				AccountUpgradeAnalyticsModule.reportUsernameSuggestionSelected(Flow, Surface, p2)
-				
-				return
-			else
-				AuthButtonClickFunction(EventStreamConstants.Context.SinglePageSignUpScreen, EventStreamConstants.Button.UsernameSuggestion, p2)
-			end
-		end, { Flow, Surface, UseTextFieldValueModuleResult.onChanged }),
+		onUsernameSuggestionSelected = UseResult15,
 		pillClicked = UseStateResult10,
-		updatePillClicked = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2_9 (copy)
-			UseStateResult2_9(true)
-		end, {}),
-		resetPillClicked = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2_9 (copy)
-			UseStateResult2_9(false)
-		end, {}),
-		onUsernameValidated = UseResult11,
+		updatePillClicked = UseResult16,
+		resetPillClicked = UseResult17,
+		onUsernameValidated = UseResult21,
 		passwordTitleTextKey = "CommonUI.Messages.Label.Password"
 	}
 	local AuthenticationSignUpLabelErrorsWithPassword = nil
 	
 	if ResolveFieldStatesModuleResultEntry1 then
 		local BlockingField1 = ResolveFieldStatesModuleResultEntry1.blockingField
-		AuthenticationSignUpLabelErrorsWithPassword = if BlockingField1 == nil then "Authentication.SignUp.Label.ErrorsWithPassword" else assert(config2[BlockingField1], `Account upgrade field has no blocker error key: {BlockingField1}`)
+		AuthenticationSignUpLabelErrorsWithPassword = if BlockingField1 == nil then "Authentication.SignUp.Label.ErrorsWithPassword" else assert(Map[BlockingField1], `Account upgrade field has no blocker error key: {BlockingField1}`)
 	else
 		AuthenticationSignUpLabelErrorsWithPassword = "Authentication.SignUp.Label.ErrorsWithPassword"
 	end
-	config3.passwordSummaryErrorTextKey = AuthenticationSignUpLabelErrorsWithPassword
-	config3.isPasswordPrerequisiteMet = if ResolveFieldStatesModuleResultEntry1 then ResolveFieldStatesModuleResultEntry1.isUnlocked else false
-	config3.passwordValidatorAdditionalProps = UseMemoResult2
-	config3.passwordPlaceholder = UseLocalizationResult.passwordPlaceholder
-	config3.onPasswordValidated = UseResult2
-	config3.hidePassword = UseStateResult8
-	config3.emailLabel = UseLocalizationResult.emailLabel
-	config3.emailPlaceholder = UseLocalizationResult.emailPlaceholder
-	config3.email = Value2
-	config3.emailError = UseLocalizationResult.emailError
-	config3.genderLabel = UseLocalizationResult.genderLabel
-	config3.femaleText = UseLocalizationResult.femaleText
-	config3.maleText = UseLocalizationResult.maleText
-	config3.gender = UseStateResult4
-	config3.saveText = UseLocalizationResult.saveText
-	config3.isSaveEnabled = IsAccountUpgradeButtonEnabledModule
-	config3.isSubmitting = UseStateResult7
-	config3.submitError = UseLocalizationResult.submitError
-	config3.legalText = LegalText or UseLocalizationResult.legalText
-	config3.onLegalLinkActivated = UseResult1
-	config3.marketingConsentText = UseMarketingConsentModuleResult.text
-	config3.isMarketingConsentChecked = UseMarketingConsentModuleResult.isChecked
-	config3.isMarketingConsentDisabled = UseMarketingConsentModuleResult.isDisabled
-	config3.onMarketingConsentToggled = UseMarketingConsentModuleResult.onToggled
-	config3.boldFieldLabels = FFlagEnableDesktopSsoSignupDialogModule and FlowSpec.boldFieldLabels == true
-	config3.fitsDialogToContent = FFlagAccountUpgradeOAuthDialogFitsContentModule and FlowSpec.fitsDialogToContent == true
-	config3.auditContent = UseMemoResult
-	config3.isBirthdayPickerOpen = UseStateResult5
-	config3.hasBackdrop = p1.hasBackdrop
-	config3.onClose = UseResult12
-	config3.confirmsClose = UseResult12 ~= nil and FlowSpec.signsOutOnDismiss
-	config3.isCloseConfirmationOpen = UseStateResult6
-	config3.onCloseConfirmationBack = UseResult111
-	config3.onSignOut = UseMemoResult3
-	config3.onBirthdayActivated = UseResult3
-	config3.onBirthdayConfirmed = UseResult6
-	config3.onBirthdayPickerClosed = UseResult4
-	config3.onBirthdayPickerAllPicked = UseResult5
-	config3.onUsernameChanged = UseTextFieldValueModuleResult.onChanged
-	config3.onPasswordChanged = UseTextFieldValueModuleResult1.onChanged
-	config3.onEmailChanged = UseTextFieldValueModuleResult2.onChanged
-	config3.onGenderChanged = UseResult9 or UseStateResult2_3
-	config3.onUsernameFocused = UseResult7
-	config3.onPasswordFocused = UseResult8
-	config3.onPasswordVisibilityToggle = UseResult13
-	config3.onSaveActivated = UseResult14
+	Data1.passwordSummaryErrorTextKey = AuthenticationSignUpLabelErrorsWithPassword
+	Data1.isPasswordPrerequisiteMet = if ResolveFieldStatesModuleResultEntry1 then ResolveFieldStatesModuleResultEntry1.isUnlocked else false
+	Data1.passwordValidatorAdditionalProps = UseMemoResult2
+	Data1.passwordPlaceholder = UseLocalizationResult.passwordPlaceholder
+	Data1.onPasswordValidated = UseResult3
+	Data1.hidePassword = UseStateResult8
+	Data1.emailLabel = UseLocalizationResult.emailLabel
+	Data1.emailPlaceholder = UseLocalizationResult.emailPlaceholder
+	Data1.email = Value2
+	Data1.emailError = UseLocalizationResult.emailError
+	Data1.genderLabel = UseLocalizationResult.genderLabel
+	Data1.femaleText = UseLocalizationResult.femaleText
+	Data1.maleText = UseLocalizationResult.maleText
+	Data1.gender = UseStateResult4
+	Data1.saveText = UseLocalizationResult.saveText
+	Data1.isSaveEnabled = IsAccountUpgradeButtonEnabledModule
+	Data1.isSubmitting = UseStateResult7
+	Data1.submitError = UseLocalizationResult.submitError
+	Data1.legalText = LegalText or UseLocalizationResult.legalText
+	Data1.onLegalLinkActivated = UseResult2
+	Data1.marketingConsentText = UseMarketingConsentModuleResult.text
+	Data1.isMarketingConsentChecked = UseMarketingConsentModuleResult.isChecked
+	Data1.isMarketingConsentDisabled = UseMarketingConsentModuleResult.isDisabled
+	Data1.onMarketingConsentToggled = UseMarketingConsentModuleResult.onToggled
+	Data1.boldFieldLabels = FFlagEnableDesktopSsoSignupDialogModule and FlowSpec.boldFieldLabels == true
+	Data1.fitsDialogToContent = FFlagAccountUpgradeOAuthDialogFitsContentModule and FlowSpec.fitsDialogToContent == true
+	Data1.auditContent = UseMemoResult
+	Data1.isBirthdayPickerOpen = UseStateResult5
+	Data1.hasBackdrop = p1.hasBackdrop
+	Data1.onClose = UseResult13
+	Data1.confirmsClose = UseResult13 ~= nil and FlowSpec.signsOutOnDismiss
+	Data1.isCloseConfirmationOpen = UseStateResult6
+	Data1.onCloseConfirmationBack = UseResult12
+	Data1.onSignOut = UseMemoResult3
+	Data1.onBirthdayActivated = UseResult4
+	Data1.onBirthdayConfirmed = UseResult7
+	Data1.onBirthdayPickerClosed = UseResult5
+	Data1.onBirthdayPickerAllPicked = UseResult6
+	Data1.onUsernameChanged = UseTextFieldValueModuleResult.onChanged
+	Data1.onPasswordChanged = UseTextFieldValueModuleResult1.onChanged
+	Data1.onEmailChanged = UseTextFieldValueModuleResult2.onChanged
+	Data1.onGenderChanged = UseResult10 or UseStateResult2_3
+	Data1.onUsernameFocused = UseResult8
+	Data1.onPasswordFocused = UseResult9
+	Data1.onPasswordVisibilityToggle = UseResult14
+	Data1.onSaveActivated = UseResult18
 	
-	return config3
+	return Data1
 end

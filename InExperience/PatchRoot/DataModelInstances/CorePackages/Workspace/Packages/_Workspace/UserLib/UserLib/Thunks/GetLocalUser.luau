@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Players = game:GetService("Players")
 local UserLib = script:FindFirstAncestor("UserLib")
 local Parent = UserLib.Parent
 local MutedErrorFunction = require(Parent.Loggers).mutedError
@@ -55,8 +58,6 @@ return function()
 		end
 		if FFlagUseSignalsForIsLocalUserUnder13 then
 			GetIsLocalUserUnder13StoreModule(false).setIsLocalUserUnder13(LocalPlayer:GetUnder13())
-			
-			return
 		else
 			p1:dispatch(SetLocalUserUnder13Function(LocalPlayer:GetUnder13()))
 		end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -7,7 +10,7 @@ local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 return function(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), NormalizeFontFaceFunction (copy)
 	local UseTokensResult = UseTokensFunction()
-	local config = {
+	local Data = {
 		TabsLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
@@ -19,9 +22,9 @@ return function(p1)
 	}
 	local Text = nil
 	
-	for LayoutOrder, state in p1.states do
-		local Emphasis = if state.isSelected then UseTokensResult.Color.Stroke.Emphasis else UseTokensResult.Color.Stroke.Muted
-		config[`{LayoutOrder}-{state.text}`] = ReactModule.createElement("Frame", {
+	for LayoutOrder, State in p1.states do
+		local Emphasis = if State.isSelected then UseTokensResult.Color.Stroke.Emphasis else UseTokensResult.Color.Stroke.Muted
+		Data[`{LayoutOrder}-{State.text}`] = ReactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			BackgroundColor3 = Emphasis.Color3,
 			Transparency = Emphasis.Transparency,
@@ -29,8 +32,8 @@ return function(p1)
 			LayoutOrder = LayoutOrder
 		})
 		
-		if state.isSelected then
-			Text = state.text
+		if State.isSelected then
+			Text = State.text
 		end
 	end
 	return ReactModule.createElement("Frame", {
@@ -57,7 +60,7 @@ return function(p1)
 			LayoutOrder = 1,
 			Size = UDim2.new(1, 0, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y
-		}, config),
+		}, Data),
 		Label = if Text then ReactModule.createElement("TextLabel", {
 			BackgroundTransparency = 1,
 			TextWrapped = true,

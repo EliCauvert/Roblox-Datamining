@@ -1,4 +1,7 @@
-﻿local AuthSignup = script:FindFirstAncestor("AuthSignup")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local AuthSignup = script:FindFirstAncestor("AuthSignup")
 local Parent = AuthSignup.Parent
 local HttpService = game:GetService("HttpService")
 local PromiseModule = require(Parent.Promise)
@@ -15,7 +18,7 @@ local GetFFlagEnableAuditForSinglePageSignUpFunction = SharedFlagsModule.GetFFla
 local GetFFlagEnableAuditForSsoFunction = SharedFlagsModule.GetFFlagEnableAuditForSso
 local SignUpV2ErrorCodesModule = require(AuthSignup.Enums.SignUpV2ErrorCodes)
 local TModule = require(Parent.t)
-local UnionResult = TModule.union(TModule.interface({
+local InterfaceResult = TModule.interface({
 	username = TModule.string,
 	password = TModule.string,
 	gender = TModule.string,
@@ -23,11 +26,13 @@ local UnionResult = TModule.union(TModule.interface({
 	displayName = TModule.optional(TModule.string),
 	locale = TModule.optional(TModule.string),
 	email = TModule.optional(TModule.string)
-}), (TModule.interface({
+})
+local InterfaceResult1 = TModule.interface({
 	username = TModule.string,
 	isExpressSignup = TModule.literal(true)
-})))
-local InterfaceResult = TModule.interface({
+})
+local UnionResult = TModule.union(InterfaceResult, InterfaceResult1)
+local InterfaceResult2 = TModule.interface({
 	username = TModule.string,
 	password = TModule.string,
 	gender = TModule.string,
@@ -89,8 +94,8 @@ return {
 		})
 	end,
 	verifiedSignup = function(Callback, p1, p2)
-		-- upvalues: InterfaceResult (copy), Url (copy), HttpService (copy), FFlagEnableLuaAccountSwitch (copy), AppStorageUtilities (copy)
-		assert(InterfaceResult(p1))
+		-- upvalues: InterfaceResult2 (copy), Url (copy), HttpService (copy), FFlagEnableLuaAccountSwitch (copy), AppStorageUtilities (copy)
+		assert(InterfaceResult2(p1))
 		
 		return Callback(string.format("%sv1/verified-signup", Url.AUTH_URL), "POST", {
 			maxRetryCount = 0,
@@ -130,7 +135,11 @@ return {
 			} else nil
 		})
 		
-		return if SignupFunction then ConsoleAuthRequestWrapperFunction(p1, SignupFunction(), "POST", { maxRetryCount = 0, postBody = Json }) else PromiseModule.reject(SignUpV2ErrorCodesModule.TokenValidationFailed)
+		if SignupFunction then
+			return ConsoleAuthRequestWrapperFunction(p1, SignupFunction(), "POST", { maxRetryCount = 0, postBody = Json })
+		else
+			return PromiseModule.reject(SignUpV2ErrorCodesModule.TokenValidationFailed)
+		end
 	end,
 	expressLinkedSignup = function(p1, Locale, AgreementIds)
 		-- upvalues: GetSingleSignOnUrlsFunction (copy), PromiseModule (copy), SignUpV2ErrorCodesModule (copy), HttpService (copy), ConsoleAuthRequestWrapperFunction (copy)
@@ -138,14 +147,18 @@ return {
 		local SignupFunction = SingleSignOnUrls.signup
 		local LinkingPlatform = SingleSignOnUrls.linkingPlatform
 		
-		return if SignupFunction and LinkingPlatform ~= nil and type(Locale) == "string" then ConsoleAuthRequestWrapperFunction(p1, SignupFunction(), "POST", {
-			maxRetryCount = 0,
-			postBody = HttpService:JSONEncode({
-				signupType = "Express",
-				locale = Locale,
-				agreementIds = AgreementIds,
-				accountLinkParameters = { LinkingPlatform = LinkingPlatform }
-			})
-		}, true) else PromiseModule.reject(SignUpV2ErrorCodesModule.TokenValidationFailed)
+		if SignupFunction and LinkingPlatform ~= nil and type(Locale) == "string" then
+			return ConsoleAuthRequestWrapperFunction(p1, SignupFunction(), "POST", {
+				maxRetryCount = 0,
+				postBody = HttpService:JSONEncode({
+					signupType = "Express",
+					locale = Locale,
+					agreementIds = AgreementIds,
+					accountLinkParameters = { LinkingPlatform = LinkingPlatform }
+				})
+			}, true)
+		else
+			return PromiseModule.reject(SignUpV2ErrorCodesModule.TokenValidationFailed)
+		end
 	end
 }

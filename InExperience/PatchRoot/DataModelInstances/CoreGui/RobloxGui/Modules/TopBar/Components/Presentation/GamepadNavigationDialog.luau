@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local _ = game:GetService("AppStorageService")
 local _ = game:GetService("HttpService")
 local GuiService = game:GetService("GuiService")
@@ -7,8 +10,9 @@ local ReactModule = require(CorePackages.Packages.React)
 local _ = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local _ = require(CorePackages.Packages.t)
+local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local RoactAppExperimentModule = require(CorePackages.Packages.RoactAppExperiment)
-local _ = require(CorePackages.Packages.UIBlox).Core.Style.withStyle
+local _ = UIBloxModule.Core.Style.withStyle
 local GamepadNavigationDialogShowCounterModule = require(script.GamepadNavigationDialogShowCounter)
 local Parent = script.Parent.Parent.Parent
 local SetGamepadNavigationDialogOpenModule = require(script.Parent.Parent.Parent.Actions.SetGamepadNavigationDialogOpen)
@@ -23,7 +27,7 @@ local function GamepadNavigationDialogContainer(_)
 		-- upvalues: UserInputService (upval), UseStateResult2 (copy), GuiService (upval)
 		local Connection = nil
 		
-		local function disconnectGamepadConnected()
+		local function disconnectGamepadConnected() --[[ Line: 36 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Connection (ref)
 			if Connection then
 				Connection:Disconnect()
@@ -35,13 +39,9 @@ local function GamepadNavigationDialogContainer(_)
 			UseStateResult2(true)
 		else
 			Connection = UserInputService.GamepadConnected:Connect(function()
-				-- upvalues: UseStateResult2 (upval), Connection (ref)
+				-- upvalues: UseStateResult2 (upval), Connection (ref), disconnectGamepadConnected (copy)
 				UseStateResult2(true)
-				
-				if Connection then
-					Connection:Disconnect()
-					Connection = nil
-				end
+				disconnectGamepadConnected()
 			end)
 		end
 		GuiService:GetPropertyChangedSignal("MenuIsOpen"):Connect(disconnectGamepadConnected)
@@ -72,16 +72,20 @@ local v1 = RoactAppExperimentModule.connectUserLayer({ FStringGamepadNavigationD
 	}
 end)(GamepadNavigationDialogShowCounterModule)
 
-return if FFlagTopBarDeprecateGamepadNavigationDialogRoduxModule then GamepadNavigationDialogContainer else RoactRoduxModule.connect(function(p1)
-	return {
-		isGamepadNavigationDialogOpen = p1.displayOptions.isGamepadNavigationDialogOpen
-	}
-end, function(Callback)
-	-- upvalues: SetGamepadNavigationDialogOpenModule (copy)
-	return {
-		SetGamepadNavigationDialogOpen = function(p1)
-			-- upvalues: Callback (copy), SetGamepadNavigationDialogOpenModule (upval)
-			return Callback(SetGamepadNavigationDialogOpenModule(p1))
-		end
-	}
-end)(v1)
+if FFlagTopBarDeprecateGamepadNavigationDialogRoduxModule then
+	return GamepadNavigationDialogContainer
+else
+	return RoactRoduxModule.connect(function(p1)
+		return {
+			isGamepadNavigationDialogOpen = p1.displayOptions.isGamepadNavigationDialogOpen
+		}
+	end, function(Callback)
+		-- upvalues: SetGamepadNavigationDialogOpenModule (copy)
+		return {
+			SetGamepadNavigationDialogOpen = function(p1)
+				-- upvalues: Callback (copy), SetGamepadNavigationDialogOpenModule (upval)
+				return Callback(SetGamepadNavigationDialogOpenModule(p1))
+			end
+		}
+	end)(v1)
+end

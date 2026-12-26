@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local StructModule = require(script.Parent.Parent.Parent.Parent.Parent.google.protobuf.struct)
 local Module = {}
@@ -42,37 +45,37 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy), StructModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v17 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v17 = ProtoModule.readVarInt(Buf, v1)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.saved = StructModule.Struct.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.catalogs = StructModule.Struct.decode(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.capabilities = StructModule.Struct.decode(Buffer3)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v17 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v17 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -81,18 +84,18 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.saved ~= nil then
-		t.saved = self.saved:jsonEncode()
+		T.saved = self.saved:jsonEncode()
 	end
 	if self.catalogs ~= nil then
-		t.catalogs = self.catalogs:jsonEncode()
+		T.catalogs = self.catalogs:jsonEncode()
 	end
 	if self.capabilities ~= nil then
-		t.capabilities = self.capabilities:jsonEncode()
+		T.capabilities = self.capabilities:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -115,9 +118,9 @@ Module.descriptor = {
 	name = "ConfigDrivenFormInputData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ConfigDrivenFormInputData"
 }
-local config = { ConfigDrivenFormInputData = Module }
-TypeRegistryModule.default:register(config.ConfigDrivenFormInputData)
+local Data = { ConfigDrivenFormInputData = Module }
+TypeRegistryModule.default:register(Data.ConfigDrivenFormInputData)
 
 return {
-	ConfigDrivenFormInputData = config.ConfigDrivenFormInputData
+	ConfigDrivenFormInputData = Data.ConfigDrivenFormInputData
 }

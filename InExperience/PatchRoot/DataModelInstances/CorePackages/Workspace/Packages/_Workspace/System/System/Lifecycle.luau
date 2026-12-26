@@ -1,12 +1,15 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("System").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local SignalsModule = require(script:FindFirstAncestor("System").Parent.Signals)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateEffectFunction = SignalsModule.createEffect
-local LifecycleModule = {}
-LifecycleModule.__index = LifecycleModule
+local Module = {}
+Module.__index = Module
 
-function LifecycleModule.new(p1)
-	-- upvalues: LifecycleModule (copy), CreateSignalFunction (copy), CreateEffectFunction (copy)
-	local self = setmetatable({}, LifecycleModule)
+function Module.new(p1)
+	-- upvalues: Module (copy), CreateSignalFunction (copy), CreateEffectFunction (copy)
+	local Meta = setmetatable({}, Module)
 	local DefaultVisible = false
 	local DefaultEnabled = false
 	
@@ -16,20 +19,20 @@ function LifecycleModule.new(p1)
 	end
 	local Signal, Signal2 = CreateSignalFunction(DefaultVisible)
 	local Signal1, Signal2_1 = CreateSignalFunction(DefaultEnabled)
-	self.getVisible = Signal
-	self.setVisible = Signal2
-	self.getEnabled = Signal1
-	self.setEnabled = Signal2_1
+	Meta.getVisible = Signal
+	Meta.setVisible = Signal2
+	Meta.getEnabled = Signal1
+	Meta.setEnabled = Signal2_1
 	local List = {}
 	local List1 = {}
 	local Effect = CreateEffectFunction(function(p2)
-		-- upvalues: Signal (copy), self (copy), List (copy), Signal2 (copy)
+		-- upvalues: Signal (copy), Meta (copy), List (copy), Signal2 (copy)
 		local SignalResult = Signal(p2)
 		
-		if self.getEnabled(false) then
+		if Meta.getEnabled(false) then
 			local v1 = nil
-			for _, value in List do
-				v1 = value(SignalResult)
+			for _, Value in List do
+				v1 = Value(SignalResult)
 				
 				if type(v1) == "boolean" and v1 ~= SignalResult then
 					Signal2(v1)
@@ -42,18 +45,18 @@ function LifecycleModule.new(p1)
 		-- upvalues: Signal1 (copy), List1 (copy)
 		local SignalResult = Signal1(p3)
 		
-		for _, value in List1 do
-			value(SignalResult)
+		for _, Value in List1 do
+			Value(SignalResult)
 		end
 	end)
 	
-	function self:dispose()
+	function Meta:dispose()
 		-- upvalues: Effect (copy), Effect1 (copy)
 		Effect()
 		Effect1()
 	end
 	
-	function self:onVisibilityChanged(Value)
+	function Meta:onVisibilityChanged(Value)
 		-- upvalues: List (copy)
 		table.insert(List, Value)
 		
@@ -67,7 +70,7 @@ function LifecycleModule.new(p1)
 		end
 	end
 	
-	function self:onEnabledChanged(Callback: (any) -> ())
+	function Meta:onEnabledChanged(Callback: (any) -> ())
 		-- upvalues: List1 (copy), Signal1 (copy)
 		table.insert(List1, Callback)
 		Callback(Signal1(false))
@@ -82,7 +85,7 @@ function LifecycleModule.new(p1)
 		end
 	end
 	
-	return self
+	return Meta
 end
 
-return LifecycleModule
+return Module

@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local DisplayModule = require(Parent.Display)
 local SignalsModule = require(Parent.Signals)
@@ -9,15 +12,15 @@ local IsUserChatEnabledModule = require(ExpChat.isUserChatEnabled)
 local GetChatStatusStoreModule = require(script.Parent.Parent.GetChatStatusStore)
 local GetPresetChatStoreModule = require(script.Parent.Parent.GetPresetChatStore)
 local PromptsApiModule = require(script.Parent.promptsApi)
-local list = { "GlobalChatTooltip", "PresetChatTooltip" }
-local config = {
+local List = { "GlobalChatTooltip", "PresetChatTooltip" }
+local Flags = {
 	isEligible = false,
 	isDismissed = false,
 	shouldShow = false
 }
 
 return function()
-	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), DisplayModule (copy), GetChatStatusStoreModule (copy), GetPresetChatStoreModule (copy), IsUserChatEnabledModule (copy), config (copy), list (copy), CreateEffectFunction (copy), PromptsApiModule (copy)
+	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), DisplayModule (copy), GetChatStatusStoreModule (copy), GetPresetChatStoreModule (copy), IsUserChatEnabledModule (copy), Flags (copy), List (copy), CreateEffectFunction (copy), PromptsApiModule (copy)
 	local Signal, Signal2 = CreateSignalFunction(false)
 	local Signal1, Signal2_1 = CreateSignalFunction(false)
 	local Signal3, Signal2_2 = CreateSignalFunction(false)
@@ -27,7 +30,7 @@ return function()
 	end)
 	local ChatStatusStoreModule = GetChatStatusStoreModule(false)
 	local PresetChatStoreModule = GetPresetChatStoreModule(false)
-	local config1 = {
+	local Methods = {
 		GlobalChatTooltip = function(p1)
 			-- upvalues: IsUserChatEnabledModule (upval), ChatStatusStoreModule (copy), Signal3 (copy)
 			return IsUserChatEnabledModule(ChatStatusStoreModule.getChatStatus(p1)) and Signal3(p1)
@@ -37,17 +40,17 @@ return function()
 			return PresetChatStoreModule.getIsEnabled(p1) and PresetChatStoreModule.getAccessLevel(p1) == "Enabled"
 		end
 	}
-	local t = {}
+	local T = {}
 	
 	local function ensureTooltip(Key)
-		-- upvalues: t (copy), CreateSignalFunction (upval), config (upval), CreateComputedFunction (upval)
-		local Entry = t[Key]
+		-- upvalues: T (copy), CreateSignalFunction (upval), Flags (upval), CreateComputedFunction (upval)
+		local Entry = T[Key]
 		
 		if Entry then
 			return Entry
 		else
-			local Signal, Signal2 = CreateSignalFunction(config)
-			local config1 = {
+			local Signal, Signal2 = CreateSignalFunction(Flags)
+			local Data = {
 				getEntry = Signal,
 				setEntry = Signal2,
 				getIsEligible = CreateComputedFunction(function(p1)
@@ -63,16 +66,16 @@ return function()
 					return Signal(p1).shouldShow
 				end)
 			}
-			t[Key] = config1
+			T[Key] = Data
 			
-			return config1
+			return Data
 		end
 	end
 	
-	for _, value in list do
-		ensureTooltip(value)
+	for _, Value in List do
+		ensureTooltip(Value)
 	end
-	local function _(p1, p2, p3)
+	local function setField(p1, p2, p3)
 		-- upvalues: ensureTooltip (copy)
 		ensureTooltip(p1).setEntry(function(Tbl)
 			-- upvalues: p2 (copy), p3 (copy)
@@ -87,21 +90,21 @@ return function()
 		end)
 	end
 	
-	local _ = function(p1, p2): boolean
-		-- upvalues: config1 (copy), t (copy)
-		local Entry = config1[p2]
+	local function isTooltipValid(p1, p2): boolean
+		-- upvalues: Methods (copy), T (copy)
+		local Method = Methods[p2]
 		
-		if Entry ~= nil and not Entry(p1) then
+		if Method ~= nil and not Method(p1) then
 			return false
 		end
-		local Entry1 = t[p2]
+		local Entry = T[p2]
 		
-		if Entry1 == nil then
+		if Entry == nil then
 			return false
 		else
-			local Entry11 = Entry1.getEntry(p1)
+			local Entry1 = Entry.getEntry(p1)
 			
-			return Entry11.isEligible and not Entry11.isDismissed
+			return Entry1.isEligible and not Entry1.isDismissed
 		end
 	end
 	
@@ -121,14 +124,14 @@ return function()
 		end,
 		setIsEligible = function(p1, p2)
 			-- upvalues: ensureTooltip (copy)
-			local v1 = "isEligible"
+			local Str = "isEligible"
 			ensureTooltip(p1).setEntry(function(Tbl)
-				-- upvalues: v1 (copy), p2 (copy)
-				if Tbl[v1] == p2 then
+				-- upvalues: Str (copy), p2 (copy)
+				if Tbl[Str] == p2 then
 					return Tbl
 				else
 					local Copy = table.clone(Tbl)
-					Copy[v1] = p2
+					Copy[Str] = p2
 					
 					return Copy
 				end
@@ -140,14 +143,14 @@ return function()
 		end,
 		setIsDismissed = function(p1, p2)
 			-- upvalues: ensureTooltip (copy)
-			local v1 = "isDismissed"
+			local Str = "isDismissed"
 			ensureTooltip(p1).setEntry(function(Tbl)
-				-- upvalues: v1 (copy), p2 (copy)
-				if Tbl[v1] == p2 then
+				-- upvalues: Str (copy), p2 (copy)
+				if Tbl[Str] == p2 then
 					return Tbl
 				else
 					local Copy = table.clone(Tbl)
-					Copy[v1] = p2
+					Copy[Str] = p2
 					
 					return Copy
 				end
@@ -159,14 +162,14 @@ return function()
 		end,
 		setShouldShow = function(p1, p2)
 			-- upvalues: ensureTooltip (copy)
-			local v1 = "shouldShow"
+			local Str = "shouldShow"
 			ensureTooltip(p1).setEntry(function(Tbl)
-				-- upvalues: v1 (copy), p2 (copy)
-				if Tbl[v1] == p2 then
+				-- upvalues: Str (copy), p2 (copy)
+				if Tbl[Str] == p2 then
 					return Tbl
 				else
 					local Copy = table.clone(Tbl)
-					Copy[v1] = p2
+					Copy[Str] = p2
 					
 					return Copy
 				end
@@ -177,46 +180,46 @@ return function()
 			PromptsApiModule.reportImpression(p1)
 		end,
 		activeTooltipKeyEffect = CreateEffectFunction(function(p1)
-			-- upvalues: Signal4 (copy), config1 (copy), t (copy), list (upval), Signal2_3 (copy)
+			-- upvalues: Signal4 (copy), Methods (copy), T (copy), List (upval), Signal2_3 (copy)
 			local SignalResult = Signal4(false)
 			
 			if SignalResult ~= nil then
-				local Entry = config1[SignalResult]
+				local Method = Methods[SignalResult]
 				local NoIsDismissed = nil
 				
-				if Entry == nil or Entry(p1) then
-					local Entry1 = t[SignalResult]
+				if Method == nil or Method(p1) then
+					local Entry = T[SignalResult]
 					
-					if Entry1 == nil then
+					if Entry == nil then
 						NoIsDismissed = false
 					else
-						local Entry11 = Entry1.getEntry(p1)
-						NoIsDismissed = Entry11.isEligible and not Entry11.isDismissed
+						local Entry1 = Entry.getEntry(p1)
+						NoIsDismissed = Entry1.isEligible and not Entry1.isDismissed
 					end
 				else
 					NoIsDismissed = false
 				end
 				if NoIsDismissed then return end
 			end
-			for _, value in list do
-				local Entry = config1[value]
+			for _, Value in List do
+				local Method = Methods[Value]
 				local NoIsDismissed = nil
 				
-				if Entry == nil or Entry(p1) then
-					local Entry2 = t[value]
+				if Method == nil or Method(p1) then
+					local Entry = T[Value]
 					
-					if Entry2 == nil then
+					if Entry == nil then
 						NoIsDismissed = false
 					else
-						local Entry21 = Entry2.getEntry(p1)
-						NoIsDismissed = Entry21.isEligible and not Entry21.isDismissed
+						local Entry2 = Entry.getEntry(p1)
+						NoIsDismissed = Entry2.isEligible and not Entry2.isDismissed
 					end
 				else
 					NoIsDismissed = false
 				end
 				if NoIsDismissed then
-					if SignalResult ~= value then
-						Signal2_3(value)
+					if SignalResult ~= Value then
+						Signal2_3(Value)
 					end
 					return
 				end

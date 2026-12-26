@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GameTile").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script:FindFirstAncestor("GameTile").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
@@ -31,9 +34,9 @@ local function v8(Friends, p1)
 	end
 	local Count = 0
 	
-	for _, friend in pairs(Friends) do
+	for _, Friend in pairs(Friends) do
 		Count += 1
-		local Text = tostring(friend)
+		local Text = tostring(Friend)
 		
 		if Count <= 3 then
 			Elements["mini_avatar_" .. Text] = ReactModule.createElement(ImageSetLabel, {
@@ -81,6 +84,7 @@ return function(p2)
 	local UseStyleResult = UseStyleFunction()
 	local UseStyleResultFont = UseStyleResult.Font
 	local ActiveFriends, v1 = v8(p2.friends, UseStyleResult)
+	local UseLocalizationResult = UseLocalizationFunction({ friendsText = "CommonUI.Features.Label.Friends" })
 	
 	return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
 		UIListLayout = ReactModule.createElement("UIListLayout", {
@@ -104,7 +108,7 @@ return function(p2)
 			fontStyle = UseStyleResultFont.CaptionHeader,
 			textXAlignment = Enum.TextXAlignment.Left,
 			size = UDim2.new(1, -40, 0, UseStyleResultFont.BaseSize * UseStyleResultFont.CaptionHeader.RelativeSize),
-			text = UseLocalizationFunction({ friendsText = "CommonUI.Features.Label.Friends" }).friendsText,
+			text = UseLocalizationResult.friendsText,
 			textTruncate = Enum.TextTruncate.AtEnd
 		})
 	})

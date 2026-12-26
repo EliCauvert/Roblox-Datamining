@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local Components = script.Parent.Parent.Parent.Components
 local DataConsumerModule = require(Components.DataConsumer)
 local CellLabelModule = require(Components.CellLabel)
@@ -71,7 +74,7 @@ function DataStoresChart.render(p1)
 	local Size = p1.props.size
 	local LayoutOrder = p1.props.layoutOrder
 	local ExpandedEntry = p1.state.expandedEntry
-	local config = {
+	local Data = {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
@@ -85,13 +88,13 @@ function DataStoresChart.render(p1)
 	local LayoutOrder1 = 1
 	
 	if DataStoresData then
-		for Text, value in pairs(DataStoresData) do
+		for Text, Value in pairs(DataStoresData) do
 			Count += 1
 			
 			if not SearchTerm or string.find(Text:lower(), SearchTerm:lower()) ~= nil then
 				LayoutOrder1 += 1
 				local IsExpandedEntryMatch = ExpandedEntry == Text
-				config[Text] = RoactModule.createElement("Frame", {
+				Data[Text] = RoactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(1, 0, 0, IsExpandedEntryMatch and EntryFrameHeight + LineGraphHeight or EntryFrameHeight),
 					LayoutOrder = LayoutOrder1
@@ -108,7 +111,7 @@ function DataStoresChart.render(p1)
 							pos = UDim2.new(0, CellPadding + ExpandArrowPadding, 0, 0)
 						}),
 						Data = RoactModule.createElement(CellLabelModule, {
-							text = value.dataSet:back().value,
+							text = Value.dataSet:back().value,
 							size = UDim2.new(ValueCellWidth, -CellPadding, 1, 0),
 							pos = UDim2.new(1 - ValueCellWidth, CellPadding, 0, 0)
 						}),
@@ -129,9 +132,9 @@ function DataStoresChart.render(p1)
 						axisLabelX = "Timestamp",
 						pos = UDim2.new(0, 0, 0, EntryFrameHeight),
 						size = UDim2.new(1, 0, 1, -EntryFrameHeight),
-						graphData = value.dataSet,
-						maxY = value.max,
-						minY = value.min,
+						graphData = Value.dataSet,
+						maxY = Value.max,
+						minY = Value.min,
 						getX = getX,
 						getY = getY,
 						axisLabelY = Text,
@@ -153,7 +156,7 @@ function DataStoresChart.render(p1)
 				LayoutOrder = LayoutOrder
 			})
 		end
-		config.emptyResult = RoactModule.createElement("TextLabel", {
+		Data.emptyResult = RoactModule.createElement("TextLabel", {
 			BackgroundTransparency = 1,
 			Size = Size,
 			Text = string.format(NoResultSearchStr, SearchTerm),
@@ -204,7 +207,7 @@ function DataStoresChart.render(p1)
 			Position = UDim2.new(0, 0, 0, HeaderFrameHeight),
 			Size = UDim2.new(1, 0, 1, -HeaderFrameHeight),
 			CanvasSize = UDim2.new(1, 0, 0, YOffset)
-		}, config)
+		}, Data)
 	})
 end
 

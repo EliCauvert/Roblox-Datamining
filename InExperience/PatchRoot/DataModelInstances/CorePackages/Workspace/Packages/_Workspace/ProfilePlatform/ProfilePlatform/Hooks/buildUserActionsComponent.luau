@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local SocialCommonModule = require(Parent.SocialCommon)
 local CryoModule = require(Parent.Cryo)
@@ -9,7 +12,7 @@ local FFlagProfilePlatformEnableVRModule = require(ProfilePlatform.Flags.FFlagPr
 local FFlagProfilePlatformEnableCurrencyTransfer = require(Parent.SharedFlags).FFlagProfilePlatformEnableCurrencyTransfer
 local FFlagProfilePlatformEnableTradeItemsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableTradeItems)
 
-local function _(p1)
+local function filterSupportedActions(p1)
 	-- upvalues: GetSupportedActionsForProfileTypeModule (copy), EnumsModule (copy), CryoModule (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy)
 	return CryoModule.List.filter(GetSupportedActionsForProfileTypeModule(EnumsModule.ProfileTypes.User), function(Chat): boolean
 		-- upvalues: EnumsModule (upval), p1 (copy), FFlagProfilePlatformEnableCurrencyTransfer (upval), FFlagProfilePlatformEnableTradeItemsModule (upval)

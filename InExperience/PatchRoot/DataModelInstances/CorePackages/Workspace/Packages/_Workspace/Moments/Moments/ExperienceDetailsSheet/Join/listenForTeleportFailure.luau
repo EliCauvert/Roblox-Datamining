@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Players = game:GetService("Players")
 local TeleportService = game:GetService("TeleportService")
 
 return function(Callback)
@@ -6,7 +9,7 @@ return function(Callback)
 	local LocalPlayer = Players.LocalPlayer
 	local Connection = nil
 	
-	local function disconnect()
+	local function disconnect() --[[ Line: 18 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Connection (ref)
 		if Connection ~= nil then
 			Connection:Disconnect()
@@ -15,12 +18,9 @@ return function(Callback)
 	end
 	
 	Connection = TeleportService.TeleportInitFailed:Connect(function(Player)
-		-- upvalues: LocalPlayer (copy), Connection (ref), Callback (copy)
+		-- upvalues: LocalPlayer (copy), Connection (ref), Callback (copy), disconnect (copy)
 		if Player == LocalPlayer then
-			if Connection ~= nil then
-				Connection:Disconnect()
-				Connection = nil
-			end
+			disconnect()
 			Callback()
 		end
 	end)

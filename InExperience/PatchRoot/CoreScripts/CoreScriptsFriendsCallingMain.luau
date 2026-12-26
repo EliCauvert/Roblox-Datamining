@@ -1,8 +1,13 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
 local CallPipModule = require(CorePackages.Workspace.Packages.FriendsCalling.CallPip)
+local CallPipDisplayOrderModule = require(CorePackages.Workspace.Packages.FriendsCalling.CallPipDisplayOrder)
+local FFlagFriendsCallingCallPipModule = require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCallPip)
 local FriendsCallingExternalContextModule = require(CorePackages.Workspace.Packages.FriendsCalling.FriendsCallingExternalContext)
 local VoiceCallReceivedEventReceiverModule = require(CorePackages.Workspace.Packages.FriendsCalling.VoiceCallReceivedEventReceiver)
 local FriendsCalling = Instance.new("Folder")
@@ -11,11 +16,11 @@ FriendsCalling.Parent = CoreGui
 local Host = {
 	isInExperience = true,
 	followsAppColorMode = false,
-	displayOrder = require(CorePackages.Workspace.Packages.FriendsCalling.CallPipDisplayOrder).InExperience
+	displayOrder = CallPipDisplayOrderModule.InExperience
 }
 local Element = nil
 
-if require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCallPip) then
+if FFlagFriendsCallingCallPipModule then
 	local Default = require(CoreGui:WaitForChild("RobloxGui").Modules.VoiceChat.VoiceChatServiceManager).default
 	local OnOpenChat: ((any) -> ())? = nil
 	
@@ -35,14 +40,13 @@ if require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCal
 			local FriendsCallingUnmute = if p1 then "FriendsCallingUnmute" else nil
 			local MicManager = Default:GetMicManager()
 			
-			if not MicManager or MicManager:HasConsumer("voice_chat") or MicManager:GetConsumerCount() <= 0 then
+			if not (MicManager and not MicManager:HasConsumer("voice_chat") and MicManager:GetConsumerCount() > 0) then
 				if Default.service ~= nil and Default.localMuted == false then
 					Default:ToggleMic(FriendsCallingUnmute)
 				end
 				if MicManager and MicManager.localMuted ~= nil and MicManager:GetConsumerCount() > 1 then
 					MicManager:SetMicActiveForAllConsumers(false)
 				end
-				return
 			elseif MicManager.localMuted == false then
 				MicManager:SetMicActiveForAllConsumers(false, FriendsCallingUnmute)
 			end

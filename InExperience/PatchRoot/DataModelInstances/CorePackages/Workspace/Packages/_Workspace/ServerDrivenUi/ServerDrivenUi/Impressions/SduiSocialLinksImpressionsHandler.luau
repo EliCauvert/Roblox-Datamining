@@ -1,10 +1,13 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SendSocialLinksImpressionsEventFunction = require(Parent.DiscoveryAnalytics).Events.sendSocialLinksImpressionsEvent
 local SduiErrors = require(Parent.SduiCoreSystem).SduiErrors
-local t = {}
+local T = {}
 
 return function(p1, List, p2, p3, _)
-	-- upvalues: SduiErrors (copy), t (copy), SendSocialLinksImpressionsEventFunction (copy)
+	-- upvalues: SduiErrors (copy), T (copy), SendSocialLinksImpressionsEventFunction (copy)
 	if not p3 then
 		p1.dependencies.logger.reportError(SduiErrors.SduiErrorType.FailedToLogSocialLinksImpressions, {
 			name = "SduiSocialLinksImpressionsHandler",
@@ -13,10 +16,10 @@ return function(p1, List, p2, p3, _)
 		
 		return
 	end
-	if #List == 0 or #(p2 or t) == 0 then
+	if #List == 0 or #(p2 or T) == 0 then
 		p1.dependencies.logger.reportError(SduiErrors.SduiErrorType.FailedToLogSocialLinksImpressions, {
 			name = "SduiSocialLinksImpressionsHandler",
-			message = `No entries to log: impressionIndexes={#List}, itemAnalyticsDatas={#(p2 or t)}`
+			message = `No entries to log: impressionIndexes={#List}, itemAnalyticsDatas={#(p2 or T)}`
 		}, p1.appPage)
 		
 		return
@@ -25,11 +28,11 @@ return function(p1, List, p2, p3, _)
 	local List2 = {}
 	local List3 = {}
 	
-	for _, value in List do
-		local v1 = p2[value]
+	for _, Value in List do
+		local v1 = p2[Value]
 		
 		if v1 then
-			table.insert(List1, value)
+			table.insert(List1, Value)
 			table.insert(List2, v1.socialLinkUrl or "")
 			table.insert(List3, v1.socialLinkType or "")
 		end
@@ -39,8 +42,6 @@ return function(p1, List, p2, p3, _)
 			name = "SduiSocialLinksImpressionsHandler",
 			message = "No valid items found for impression indexes"
 		}, p1.appPage)
-		
-		return
 	else
 		SendSocialLinksImpressionsEventFunction({
 			item_positions = table.concat(List1, ","),

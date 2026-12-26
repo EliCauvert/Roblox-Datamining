@@ -1,3 +1,6 @@
-﻿return function(Text: string, StartIndex: number, p1: number): string
-	return if p1 and p1 <= 0 then "" else string.sub(Text, StartIndex, p1 and StartIndex + p1 - 1 or nil)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+return function(Text: string, StartIndex: number, A: number): string
+	return if A and A <= 0 then "" else string.sub(Text, StartIndex, A and StartIndex + A - 1 or nil)
 end

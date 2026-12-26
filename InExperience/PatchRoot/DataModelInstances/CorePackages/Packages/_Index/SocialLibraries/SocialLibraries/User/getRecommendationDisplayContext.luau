@@ -1,24 +1,27 @@
-﻿local RecommendationContextType = require(script:FindFirstAncestor("SocialLibraries").dependencies).RoduxFriends.Enums.RecommendationContextType
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
 
-local function _(p1)
+local RecommendationContextType = require(script:FindFirstAncestor("SocialLibraries").dependencies).RoduxFriends.Enums.RecommendationContextType
+
+local function v1(p1) --[[ Line: 49 | Recovered 1 call inlined by the compiler ]]
 	return if p1.mutualFriendsCount then p1.mutualFriendsCount else p1.mutualFriendsList and #p1.mutualFriendsList or 0
 end
 
 return function(p1)
-	-- upvalues: RecommendationContextType (copy)
+	-- upvalues: RecommendationContextType (copy), v1 (copy)
 	local Icon = nil
 	local FeatureFriendsLabelSingularMutualFriend: string? = nil
 	local Formatter: ((string) -> any)? = nil
 	local RawValueResult = p1.contextType and p1.contextType.rawValue() or nil
-	local MutualFriendsCount = if p1.mutualFriendsCount then p1.mutualFriendsCount else p1.mutualFriendsList and #p1.mutualFriendsList or 0
+	local v1 = v1(p1)
 	
-	if RawValueResult == RecommendationContextType.MutualFriends.rawValue() and MutualFriendsCount > 0 then
+	if RawValueResult == RecommendationContextType.MutualFriends.rawValue() and v1 > 0 then
 		Formatter = function(Text: string)
-			-- upvalues: MutualFriendsCount (copy)
-			return if Text then tostring(MutualFriendsCount) .. " " .. string.lower(Text) else nil
+			-- upvalues: v1 (copy)
+			return if Text then tostring(v1) .. " " .. string.lower(Text) else nil
 		end
 		
-		FeatureFriendsLabelSingularMutualFriend = if MutualFriendsCount == 1 then "Feature.Friends.Label.SingularMutualFriend" else "Feature.Friends.Label.MutualFriends"
+		FeatureFriendsLabelSingularMutualFriend = if v1 == 1 then "Feature.Friends.Label.SingularMutualFriend" else "Feature.Friends.Label.MutualFriends"
 		Icon = { path = "icons/status/player/friend" }
 	elseif RawValueResult == RecommendationContextType.Frequents.rawValue() then
 		FeatureFriendsLabelSingularMutualFriend = "Feature.Friends.Label.Frequent"

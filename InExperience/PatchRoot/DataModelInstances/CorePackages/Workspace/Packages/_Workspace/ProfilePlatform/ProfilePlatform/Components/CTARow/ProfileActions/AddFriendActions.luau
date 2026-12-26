@@ -1,10 +1,15 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local HttpService = game:GetService("HttpService")
+local FoundationModule = require(Parent.Foundation)
+local UIBloxModule = require(Parent.UIBlox)
 local PromiseModule = require(Parent.Promise)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
-local Images = require(Parent.UIBlox).App.ImageSet.Images
-local ButtonVariant = require(Parent.Foundation).Enums.ButtonVariant
+local Images = UIBloxModule.App.ImageSet.Images
+local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local RefreshProfilePlatformActionInfoModule = require(ProfilePlatform.Networking.refreshProfilePlatformActionInfo)
 local RefreshProfilePlatformModule = require(ProfilePlatform.Networking.refreshProfilePlatform)
@@ -17,8 +22,8 @@ local ProfileTypes = EnumsModule.ProfileTypes
 local FriendsStoreChallengeNetworkModule = require(ProfilePlatform.Networking.friendsStoreChallengeNetwork)
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
 local GetResult = require(Parent.DataHydration).Friends.FriendsStore.get()
-local USERFRIENDINGERRORS = ConstantsModule.USER_FRIENDING_ERRORS
-local STATUSCODES = ConstantsModule.STATUS_CODES
+local UserFriendingErrors = ConstantsModule.USER_FRIENDING_ERRORS
+local StatusCodes = ConstantsModule.STATUS_CODES
 
 local function loadSeededPymkRow(p1)
 	-- upvalues: EnumsModule (copy), PromiseModule (copy), SeededPymkModule (copy), AppPage (copy)
@@ -26,36 +31,34 @@ local function loadSeededPymkRow(p1)
 	
 	if p1.buttonSurface == EnumsModule.ButtonSurface.Actions and ProfileSessionId ~= nil then
 		PromiseModule.try(SeededPymkModule.fetchSeededPymkPage, ProfileSessionId, p1.profileId, AppPage.ProfilePlatform):catch(function() end)
-		
-		return
 	end
 end
 
 local function setErrorToast(p1, AddFriend, p2)
-	-- upvalues: EnumsModule (copy), STATUSCODES (copy), USERFRIENDINGERRORS (copy), HttpService (copy), SetCurrentToastMessageFunction (copy)
+	-- upvalues: EnumsModule (copy), StatusCodes (copy), UserFriendingErrors (copy), HttpService (copy), SetCurrentToastMessageFunction (copy)
 	local function getErrorToastMessage(StatusCode, Code)
-		-- upvalues: AddFriend (copy), EnumsModule (upval), STATUSCODES (upval), USERFRIENDINGERRORS (upval), p1 (copy)
+		-- upvalues: AddFriend (copy), EnumsModule (upval), StatusCodes (upval), UserFriendingErrors (upval), p1 (copy)
 		if AddFriend == EnumsModule.ProfileActions.AddFriend or AddFriend == EnumsModule.ProfileActions.AddFriendFromContacts then
-			if StatusCode == STATUSCODES.BAD_REQUEST then
+			if StatusCode == StatusCodes.BAD_REQUEST then
 				return ({
-					[USERFRIENDINGERRORS.INVALID_TARGET_USER_ERROR] = p1.localized.invalidTargetUserError,
-					[USERFRIENDINGERRORS.ALREADY_FRIEND_ERROR] = p1.localized.alreadyFriendError,
-					[USERFRIENDINGERRORS.MAX_FRIENDS_ERROR] = p1.localized.maxFriendsError,
-					[USERFRIENDINGERRORS.INVALID_NICKNAME_ERROR] = p1.localized.invalidNicknameError
+					[UserFriendingErrors.INVALID_TARGET_USER_ERROR] = p1.localized.invalidTargetUserError,
+					[UserFriendingErrors.ALREADY_FRIEND_ERROR] = p1.localized.alreadyFriendError,
+					[UserFriendingErrors.MAX_FRIENDS_ERROR] = p1.localized.maxFriendsError,
+					[UserFriendingErrors.INVALID_NICKNAME_ERROR] = p1.localized.invalidNicknameError
 				})[Code]
-			elseif StatusCode == STATUSCODES.UNAUTHORIZED then
+			elseif StatusCode == StatusCodes.UNAUTHORIZED then
 				return ({
-					[USERFRIENDINGERRORS.UNAUTHORIZED_ERROR] = p1.localized.unauthorizedError
+					[UserFriendingErrors.UNAUTHORIZED_ERROR] = p1.localized.unauthorizedError
 				})[Code]
-			elseif StatusCode == STATUSCODES.FORBIDDEN then
+			elseif StatusCode == StatusCodes.FORBIDDEN then
 				return ({
-					[USERFRIENDINGERRORS.USER_BANNED_ERROR] = p1.localized.userBannedError,
-					[USERFRIENDINGERRORS.USER_BLOCKED_ERROR] = p1.localized.userBlockedError,
-					[USERFRIENDINGERRORS.USER_NOT_PASSED_CAPTCHA_ERROR] = p1.localized.userNotPassedCaptchaError
+					[UserFriendingErrors.USER_BANNED_ERROR] = p1.localized.userBannedError,
+					[UserFriendingErrors.USER_BLOCKED_ERROR] = p1.localized.userBlockedError,
+					[UserFriendingErrors.USER_NOT_PASSED_CAPTCHA_ERROR] = p1.localized.userNotPassedCaptchaError
 				})[Code]
-			elseif StatusCode == STATUSCODES.TOO_MANY_REQUESTS then
+			elseif StatusCode == StatusCodes.TOO_MANY_REQUESTS then
 				return ({
-					[USERFRIENDINGERRORS.TOO_MANY_REQUESTS_ERROR] = p1.localized.tooManyRequestsError
+					[UserFriendingErrors.TOO_MANY_REQUESTS_ERROR] = p1.localized.tooManyRequestsError
 				})[Code]
 			end
 		end
@@ -67,14 +70,11 @@ local function setErrorToast(p1, AddFriend, p2)
 			isLocalized = true,
 			toastMessage = p1.localized.defaultFriendingError
 		}))
-		
-		return
 	else
+		local StatusCode = p2.StatusCode
 		local Data = if p2.Body then HttpService:JSONDecode(p2.Body) else nil
-		p1.dispatch(SetCurrentToastMessageFunction({
-			isLocalized = true,
-			toastMessage = getErrorToastMessage(p2.StatusCode, if Data and Data.errors and Data.errors[1] and Data.errors[1].code then Data.errors[1].code else nil) or p1.localized.defaultFriendingError
-		}))
+		local ErrorToastMessage = getErrorToastMessage(StatusCode, if Data and Data.errors and Data.errors[1] and Data.errors[1].code then Data.errors[1].code else nil) or p1.localized.defaultFriendingError
+		p1.dispatch(SetCurrentToastMessageFunction({ isLocalized = true, toastMessage = ErrorToastMessage }))
 	end
 end
 

@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local InputSizeModule = require(Foundation.Enums.InputSize)
 local KnobModule = require(Foundation.Components.Knob)
@@ -8,11 +11,11 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local _ = require(Foundation.Components.Types)
-local config = { showSelectionKnob = true }
+local Flags = { showSelectionKnob = true }
 
 return function(p1)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), ColorUtilsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), KnobModule (copy), InputSizeModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Flags (copy), UseTokensModule (copy), ReactModule (copy), ColorUtilsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), KnobModule (copy), InputSizeModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Flags)
 	local Hue = WithDefaultsModuleResult.hue
 	local Saturation = WithDefaultsModuleResult.saturation
 	local Value = WithDefaultsModuleResult.value
@@ -20,6 +23,9 @@ return function(p1)
 	local OnDragStartedFunction = WithDefaultsModuleResult.onDragStarted
 	local OnDragEnded = WithDefaultsModuleResult.onDragEnded
 	local UseTokensModuleResult = UseTokensModule()
+	local MapResult = Hue:map(function(Hue): Color3
+		return Color3.fromHSV(Hue, 1, 1)
+	end)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function(p2)
 		-- upvalues: UseRefResult (copy), ColorUtilsModule (upval), OnChangedFunction (copy)
@@ -28,10 +34,19 @@ return function(p1)
 		if Current then
 			local SVFromPosition, SVFromPosition2 = ColorUtilsModule.calculateSVFromPosition(p2, Current.AbsolutePosition, Current.AbsoluteSize)
 			OnChangedFunction(SVFromPosition, SVFromPosition2)
-			
-			return
 		end
 	end, { OnChangedFunction })
+	local UseResult1 = ReactModule.useCallback(function(_, p2)
+		-- upvalues: OnDragStartedFunction (copy), UseResult (copy)
+		if OnDragStartedFunction then
+			OnDragStartedFunction()
+		end
+		UseResult(p2)
+	end, { UseResult, OnDragStartedFunction })
+	local UseResult2 = ReactModule.useCallback(function(_, p2)
+		-- upvalues: UseResult (copy)
+		UseResult(p2)
+	end, { UseResult })
 	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		tag = "size-full radius-small",
@@ -40,17 +55,8 @@ return function(p1)
 	}), {
 		DragDetector = ReactModule.createElement("UIDragDetector", {
 			DragStyle = Enum.UIDragDetectorDragStyle.Scriptable,
-			[ReactModule.Event.DragStart] = ReactModule.useCallback(function(_, p2)
-				-- upvalues: OnDragStartedFunction (copy), UseResult (copy)
-				if OnDragStartedFunction then
-					OnDragStartedFunction()
-				end
-				UseResult(p2)
-			end, { UseResult, OnDragStartedFunction }),
-			[ReactModule.Event.DragContinue] = ReactModule.useCallback(function(_, p2)
-				-- upvalues: UseResult (copy)
-				UseResult(p2)
-			end, { UseResult }),
+			[ReactModule.Event.DragStart] = UseResult1,
+			[ReactModule.Event.DragContinue] = UseResult2,
 			[ReactModule.Event.DragEnd] = OnDragEnded
 		}),
 		Base = ReactModule.createElement("Frame", {
@@ -63,9 +69,7 @@ return function(p1)
 			ZIndex = 2,
 			BorderSizePixel = 0,
 			Size = UDim2.fromScale(1, 1),
-			BackgroundColor3 = Hue:map(function(Hue): Color3
-				return Color3.fromHSV(Hue, 1, 1)
-			end)
+			BackgroundColor3 = MapResult
 		}, {
 			Gradient = ReactModule.createElement("UIGradient", {
 				Transparency = NumberSequence.new({

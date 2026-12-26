@@ -1,6 +1,10 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
+local MomentsTypesModule = require(Parent.MomentsTypes)
 local PromiseModule = require(Parent.Promise)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local _ = require(Moments.Components.Feed)
@@ -24,7 +28,7 @@ local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagProfileRenderAvatarMoments = SharedFlagsModule.FFlagProfileRenderAvatarMoments
 local FFlagMomentsDeferAvatarPostsHydration = SharedFlagsModule.FFlagMomentsDeferAvatarPostsHydration
 local FFlagMomentsStatsDeepLink = SharedFlagsModule.FFlagMomentsStatsDeepLink
-local ShareLinkTargetIdType = require(Parent.MomentsTypes).Enums.ShareLinkTargetIdType
+local ShareLinkTargetIdType = MomentsTypesModule.Enums.ShareLinkTargetIdType
 local MomentsGetMomentsCommentsStoreModule = if FFlagMomentsComments then require(Parent.DataHydration.MomentsGetMomentsCommentsStore) else nil
 
 local function defaultFetchStatsMoment(p1)
@@ -49,86 +53,87 @@ local function loadStatsMoment(Callback, FeedItemId, StatsMomentFetchTimeoutSeco
 	return if v1 and type(v2) == "table" then v2 else nil
 end
 
-local function _(p1, List)
+local function mergeCommentsByFeedItemId(p1, List) --[[ Line: 104 | Recovered 1 call inlined by the compiler ]]
 	if List == nil then
 		return p1
 	end
-	local P3 = p1 or {}
-	for i, value in List do
-		P3[i] = value
+	local p2 = p1 or {}
+	
+	for i, Value in List do
+		p2[i] = Value
 	end
-	return P3
+	return p2
 end
 
 local function findMomentForFeedItem(List, FeedItemId)
-	for i, value in List do
-		if (value.kind == "moment" or value.kind == "avatarMoment") and value.moment.recommendationMetadata.feedItemId == FeedItemId then
-			return i, value.moment.momentId
+	for i, Value in List do
+		if (Value.kind == "moment" or Value.kind == "avatarMoment") and Value.moment.recommendationMetadata.feedItemId == FeedItemId then
+			return i, Value.moment.momentId
 		end
 	end
 	return nil, nil
 end
 
-return function(CreatorId, p2)
-	-- upvalues: MomentsGetMomentsUserStoreModule (copy), FFlagMomentsComments (copy), MomentsGetMomentsCommentsStoreModule (copy), FFlagProfileRenderAvatarMoments (copy), MomentsGetPostAssetStoreModule (copy), FFlagMomentsStatsDeepLink (copy), loadStatsMoment (copy), defaultFetchStatsMoment (copy), FFlagMomentsRemoveDeletedFromProfile (copy), FFlagMomentsOptimisticProfilePending (copy), GetDeletedMomentsStoreModule (copy), ShouldShowMomentInFeedModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), DeferAvatarMomentFeedItemsModule (copy), HydrateAvatarMomentFeedItemsModule (copy), GetReactionsStoreModule (copy), GetShareCountsStoreModule (copy), CreatePendingFeedGetterModule (copy), RecommendationSource (copy), Analytics (copy), ReportUnavailableFeedItemModule (copy), findMomentForFeedItem (copy)
-	local P8 = p2 or {}
-	local MomentsGetMomentsUserStoreModuleResult = if P8.userStore == nil then MomentsGetMomentsUserStoreModule(false) else P8.userStore
+return function(CreatorId, p3)
+	-- upvalues: MomentsGetMomentsUserStoreModule (copy), FFlagMomentsComments (copy), MomentsGetMomentsCommentsStoreModule (copy), FFlagProfileRenderAvatarMoments (copy), MomentsGetPostAssetStoreModule (copy), FFlagMomentsStatsDeepLink (copy), loadStatsMoment (copy), defaultFetchStatsMoment (copy), FFlagMomentsRemoveDeletedFromProfile (copy), FFlagMomentsOptimisticProfilePending (copy), GetDeletedMomentsStoreModule (copy), ShouldShowMomentInFeedModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), DeferAvatarMomentFeedItemsModule (copy), HydrateAvatarMomentFeedItemsModule (copy), GetReactionsStoreModule (copy), GetShareCountsStoreModule (copy), CreatePendingFeedGetterModule (copy), RecommendationSource (copy), Analytics (copy), ReportUnavailableFeedItemModule (copy), findMomentForFeedItem (copy), mergeCommentsByFeedItemId (copy)
+	local p4 = p3 or {}
+	local MomentsGetMomentsUserStoreModuleResult = if p4.userStore == nil then MomentsGetMomentsUserStoreModule(false) else p4.userStore
 	local CommentsStore = nil
 	
 	if FFlagMomentsComments then
-		CommentsStore = P8.commentsStore
+		CommentsStore = p4.commentsStore
 		
 		if CommentsStore == nil and MomentsGetMomentsCommentsStoreModule ~= nil then
 			CommentsStore = MomentsGetMomentsCommentsStoreModule(false)
 		end
 	end
-	local PostAssetStore = if FFlagProfileRenderAvatarMoments then P8.postAssetStore or MomentsGetPostAssetStoreModule(false) else nil
-	local InitialIndex = P8.initialIndex
-	local StatsFeedItemId = if FFlagMomentsStatsDeepLink then P8.statsFeedItemId else nil
+	local PostAssetStore = if FFlagProfileRenderAvatarMoments then p4.postAssetStore or MomentsGetPostAssetStoreModule(false) else nil
+	local InitialIndex = p4.initialIndex
+	local StatsFeedItemId = if FFlagMomentsStatsDeepLink then p4.statsFeedItemId else nil
 	local MomentId = nil
 	
 	local function loadStatsFeedItem(FeedItemId)
-		-- upvalues: loadStatsMoment (upval), P8 (copy), defaultFetchStatsMoment (upval), FFlagMomentsRemoveDeletedFromProfile (upval), FFlagMomentsOptimisticProfilePending (upval), GetDeletedMomentsStoreModule (upval), CreatorId (copy), ShouldShowMomentInFeedModule (upval), FFlagProfileRenderAvatarMoments (upval), PostAssetStore (copy), FFlagMomentsDeferAvatarPostsHydration (upval), DeferAvatarMomentFeedItemsModule (upval), HydrateAvatarMomentFeedItemsModule (upval), GetReactionsStoreModule (upval), GetShareCountsStoreModule (upval)
-		local StatsMoment = loadStatsMoment(P8.fetchStatsMoment or defaultFetchStatsMoment, FeedItemId, P8.statsMomentFetchTimeoutSeconds or 20)
+		-- upvalues: loadStatsMoment (upval), p4 (copy), defaultFetchStatsMoment (upval), FFlagMomentsRemoveDeletedFromProfile (upval), FFlagMomentsOptimisticProfilePending (upval), GetDeletedMomentsStoreModule (upval), CreatorId (copy), ShouldShowMomentInFeedModule (upval), FFlagProfileRenderAvatarMoments (upval), PostAssetStore (copy), FFlagMomentsDeferAvatarPostsHydration (upval), DeferAvatarMomentFeedItemsModule (upval), HydrateAvatarMomentFeedItemsModule (upval), GetReactionsStoreModule (upval), GetShareCountsStoreModule (upval)
+		local StatsMoment = loadStatsMoment(p4.fetchStatsMoment or defaultFetchStatsMoment, FeedItemId, p4.statsMomentFetchTimeoutSeconds or 20)
 		
 		if StatsMoment == nil then
 			return nil, nil
 		end
 		local DeletedIds = if FFlagMomentsRemoveDeletedFromProfile or FFlagMomentsOptimisticProfilePending then GetDeletedMomentsStoreModule(false).getDeletedIds(false) else nil
-		local List = {}
+		local MomentInfos = {}
 		
-		for _, moment in StatsMoment.moments do
-			if moment.recommendationMetadata.feedItemId == FeedItemId and moment.creatorId == CreatorId and ShouldShowMomentInFeedModule(moment) and (DeletedIds == nil or table.find(DeletedIds, moment.momentId) == nil) then
-				table.insert(List, { kind = "moment", moment = moment })
+		for _, Moment in StatsMoment.moments do
+			if Moment.recommendationMetadata.feedItemId == FeedItemId and Moment.creatorId == CreatorId and ShouldShowMomentInFeedModule(Moment) and (DeletedIds == nil or table.find(DeletedIds, Moment.momentId) == nil) then
+				table.insert(MomentInfos, { kind = "moment", moment = Moment })
 				break
 			end
 		end
 		if FFlagProfileRenderAvatarMoments and PostAssetStore ~= nil then
 			if FFlagMomentsDeferAvatarPostsHydration then
-				DeferAvatarMomentFeedItemsModule(List, PostAssetStore)
+				DeferAvatarMomentFeedItemsModule(MomentInfos, PostAssetStore)
 			else
-				List = HydrateAvatarMomentFeedItemsModule(List, PostAssetStore)
+				MomentInfos = HydrateAvatarMomentFeedItemsModule(MomentInfos, PostAssetStore)
 			end
 		end
-		local Entry = List[1]
+		local MomentInfo = MomentInfos[1]
 		
-		if Entry == nil then
+		if MomentInfo == nil then
 			return nil, nil
 		else
 			GetReactionsStoreModule(false).setBatchReactionCounts(StatsMoment.reactionsByMomentId or {})
 			GetShareCountsStoreModule(false).setBatchShareCounts(StatsMoment.shareInfoByMomentId or {})
 			
-			return Entry, StatsMoment.commentsByFeedItemId
+			return MomentInfo, StatsMoment.commentsByFeedItemId
 		end
 	end
 	
 	return {
 		id = `profile:{CreatorId}`,
-		initialMomentId = if FFlagMomentsOptimisticProfilePending then P8.initialMomentId else nil,
+		initialMomentId = if FFlagMomentsOptimisticProfilePending then p4.initialMomentId else nil,
 		getPendingItems = if FFlagMomentsOptimisticProfilePending then CreatePendingFeedGetterModule(CreatorId, MomentsGetMomentsUserStoreModuleResult) else nil,
 		recommendationSource = RecommendationSource.Profile,
 		fetchAsync = function(NextCursor)
-			-- upvalues: CommentsStore (ref), FFlagMomentsStatsDeepLink (upval), StatsFeedItemId (ref), MomentId (ref), MomentsGetMomentsUserStoreModuleResult (copy), CreatorId (copy), FFlagProfileRenderAvatarMoments (upval), GetReactionsStoreModule (upval), GetShareCountsStoreModule (upval), FFlagMomentsRemoveDeletedFromProfile (upval), FFlagMomentsOptimisticProfilePending (upval), GetDeletedMomentsStoreModule (upval), Analytics (upval), RecommendationSource (upval), ShouldShowMomentInFeedModule (upval), ReportUnavailableFeedItemModule (upval), FFlagMomentsDeferAvatarPostsHydration (upval), PostAssetStore (copy), DeferAvatarMomentFeedItemsModule (upval), HydrateAvatarMomentFeedItemsModule (upval), InitialIndex (copy), findMomentForFeedItem (upval), loadStatsFeedItem (copy), FFlagMomentsComments (upval), P8 (copy)
+			-- upvalues: CommentsStore (ref), FFlagMomentsStatsDeepLink (upval), StatsFeedItemId (ref), MomentId (ref), MomentsGetMomentsUserStoreModuleResult (copy), CreatorId (copy), FFlagProfileRenderAvatarMoments (upval), GetReactionsStoreModule (upval), GetShareCountsStoreModule (upval), FFlagMomentsRemoveDeletedFromProfile (upval), FFlagMomentsOptimisticProfilePending (upval), GetDeletedMomentsStoreModule (upval), Analytics (upval), RecommendationSource (upval), ShouldShowMomentInFeedModule (upval), ReportUnavailableFeedItemModule (upval), FFlagMomentsDeferAvatarPostsHydration (upval), PostAssetStore (copy), DeferAvatarMomentFeedItemsModule (upval), HydrateAvatarMomentFeedItemsModule (upval), InitialIndex (copy), findMomentForFeedItem (upval), loadStatsFeedItem (copy), FFlagMomentsComments (upval), p4 (copy), mergeCommentsByFeedItemId (upval)
 			local OwnerGeneration = if CommentsStore == nil then nil else CommentsStore.getOwnerGeneration(false)
 			local v1 = nil
 			local List = {}
@@ -150,26 +155,27 @@ return function(CreatorId, p2)
 				if v3.commentsByFeedItemId ~= nil then
 					v1 = v1 or {}
 					
-					for i, value in v3.commentsByFeedItemId do
-						v1[i] = value
+					for i, Value in v3.commentsByFeedItemId do
+						v1[i] = Value
 					end
 				end
 				GetReactionsStoreModule(false).setBatchReactionCounts(v3.reactionsByMomentId or {})
 				GetShareCountsStoreModule(false).setBatchShareCounts(v3.shareInfoByMomentId or {})
 				local DeletedIds = if FFlagMomentsRemoveDeletedFromProfile or FFlagMomentsOptimisticProfilePending then GetDeletedMomentsStoreModule(false).getDeletedIds(false) else nil
-				for _, moment in v3.moments do
+				
+				for _, Moment in v3.moments do
 					Analytics.reportMomentsFeedItemsReceived(RecommendationSource.Profile)
 					
-					if not FFlagMomentsStatsDeepLink or MomentId == nil or moment.momentId ~= MomentId then
-						local HasFoundIndex: boolean = DeletedIds ~= nil and table.find(DeletedIds, moment.momentId) ~= nil
-						local ShouldShowMomentInFeedModule1 = ShouldShowMomentInFeedModule(moment)
+					if not FFlagMomentsStatsDeepLink or MomentId == nil or Moment.momentId ~= MomentId then
+						local HasFoundIndex: boolean = DeletedIds ~= nil and table.find(DeletedIds, Moment.momentId) ~= nil
+						local ShouldShowMomentInFeedModule1 = ShouldShowMomentInFeedModule(Moment)
 						
 						if not HasFoundIndex and ShouldShowMomentInFeedModule1 then
-							table.insert(if T == nil then List else T, { kind = "moment", moment = moment })
+							table.insert(if T == nil then List else T, { kind = "moment", moment = Moment })
 						elseif HasFoundIndex then
 							Analytics.reportMomentsFeedItemFiltered("deleted", RecommendationSource.Profile)
 						else
-							ReportUnavailableFeedItemModule(moment, RecommendationSource.Profile)
+							ReportUnavailableFeedItemModule(Moment, RecommendationSource.Profile)
 						end
 					end
 				end
@@ -181,8 +187,8 @@ return function(CreatorId, p2)
 					elseif PostAssetStore ~= nil then
 						T = HydrateAvatarMomentFeedItemsModule(T, PostAssetStore)
 					end
-					for _, value1 in T do
-						table.insert(List, value1)
+					for _, Value1 in T do
+						table.insert(List, Value1)
 					end
 				end
 				NextCursor1 = v3.nextCursor
@@ -200,16 +206,7 @@ return function(CreatorId, p2)
 						local _
 						_, InitialMomentId = findMomentForFeedItem({ Removed }, StatsFeedItemId1)
 						local v4 = v1
-						
-						if StatsFeedItem2 == nil then
-							v1 = v4
-						else
-							local v5 = v4 or {}
-							for i1, value2 in StatsFeedItem2 do
-								v5[i1] = value2
-							end
-							v1 = v5
-						end
+						v1 = mergeCommentsByFeedItemId(v4, StatsFeedItem2)
 					end
 				else
 					Removed = table.remove(List, MomentForFeedItem)
@@ -220,20 +217,22 @@ return function(CreatorId, p2)
 				end
 				StatsFeedItemId = nil
 			end
-			local Callback: (() -> ())? = nil
+			local OnAccepted: (() -> ())? = nil
 			
 			if FFlagMomentsComments and CommentsStore ~= nil and OwnerGeneration ~= nil and v1 ~= nil then
 				local CommentsStore1 = CommentsStore
+				local v5 = v1
 				
-				Callback = function()
-					-- upvalues: CommentsStore1 (copy), v1 (copy), OwnerGeneration (copy)
-					CommentsStore1.upsertMomentComments(v1, OwnerGeneration)
+				OnAccepted = function()
+					-- upvalues: CommentsStore1 (copy), v5 (copy), OwnerGeneration (copy)
+					CommentsStore1.upsertMomentComments(v5, OwnerGeneration)
 				end
 			end
 			if FFlagMomentsStatsDeepLink and (StatsFeedItemId1 ~= nil and InitialMomentId == nil) then
-				local OnStatsTargetUnavailableFunction = P8.onStatsTargetUnavailable
+				local OnStatsTargetUnavailableFunction = p4.onStatsTargetUnavailable
+				local Callback = OnAccepted
 				
-				Callback = function()
+				OnAccepted = function()
 					-- upvalues: Callback (copy), OnStatsTargetUnavailableFunction (copy)
 					if Callback ~= nil then
 						Callback()
@@ -247,7 +246,7 @@ return function(CreatorId, p2)
 				items = List,
 				initialMomentId = InitialMomentId,
 				nextCursor = NextCursor1,
-				onAccepted = Callback
+				onAccepted = OnAccepted
 			}
 		end
 	}

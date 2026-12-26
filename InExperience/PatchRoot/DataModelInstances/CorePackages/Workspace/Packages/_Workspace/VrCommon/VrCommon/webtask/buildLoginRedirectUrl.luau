@@ -1,7 +1,10 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Url = require(script:FindFirstAncestor("VrCommon").Parent.Http).Url
 
-local function _(Text: string): boolean
+local function isSameSitePath(Text: string): boolean
 	return string.sub(Text, 1, 1) == "/" and string.find(string.sub(Text, 2, 2), "[/\\]") == nil and string.find(Text, "[%s%c]") == nil
 end
 

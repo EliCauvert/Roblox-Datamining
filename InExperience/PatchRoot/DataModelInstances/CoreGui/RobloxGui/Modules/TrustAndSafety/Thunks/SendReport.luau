@@ -1,4 +1,7 @@
-﻿local _ = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local _ = game:GetService("Players")
 local _ = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.VoiceChat.ReportAbuseLogic)
 local Parent = script.Parent.Parent
 local ConstantsModule = require(Parent.Resources.Constants)

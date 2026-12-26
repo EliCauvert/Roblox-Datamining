@@ -1,15 +1,18 @@
-﻿local ReactModule = require(script:FindFirstAncestor("SduiSharedContent").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("SduiSharedContent").Parent.React)
 
 return function(p1: number, p2, p3, p4)
 	-- upvalues: ReactModule (copy)
-	local v1 = p2 ~= nil
+	local Enabled = p2 ~= nil
 	local Largest = math.max(1, p3 or 1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function(): number
-		-- upvalues: v1 (copy), p1 (copy), p2 (copy)
-		return if v1 then math.min(math.max(0, p2), p1) else p1
+		-- upvalues: Enabled (copy), p1 (copy), p2 (copy)
+		return if Enabled then math.min(math.max(0, p2), p1) else p1
 	end)
-	local Smallest = if v1 then math.min(UseStateResult, p1) else p1
-	local IsSmallestBelow: boolean = v1 and Smallest < p1
+	local Smallest = if Enabled then math.min(UseStateResult, p1) else p1
+	local IsSmallestBelow: boolean = Enabled and Smallest < p1
 	ReactModule.useEffect(function()
 		-- upvalues: IsSmallestBelow (copy), UseStateResult2 (copy), Largest (copy), p4 (copy)
 		if not IsSmallestBelow then
@@ -24,8 +27,6 @@ return function(p1: number, p2, p3, p4)
 					-- upvalues: Largest (upval)
 					return p5 + Largest
 				end)
-				
-				return
 			end
 		end
 		

@@ -1,4 +1,7 @@
-﻿local TextChatService = game:GetService("TextChatService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local TextChatService = game:GetService("TextChatService")
 local GameSettings = UserSettings().GameSettings
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
@@ -12,7 +15,7 @@ local function getPresetsFromEngine()
 	return TextChatService:GetPresetsAsync()
 end
 
-local function _(p1, p2, p3)
+local function fetchPresets(p1, p2, p3)
 	-- upvalues: InitializePresetChat (copy), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (copy)
 	task.spawn(function()
 		-- upvalues: p3 (copy), p2 (copy), InitializePresetChat (upval), p1 (copy), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (upval)
@@ -52,8 +55,6 @@ local function _(p1, p2, p3)
 				end
 			end
 			p1.setIsLoading(false)
-			
-			return
 		elseif not Success then
 			InitializePresetChat:warning("GetPresetsAsync failed: {}", (tostring(Result)))
 		end
@@ -62,10 +63,10 @@ end
 
 return function(p1, p2, p3)
 	-- upvalues: getPresetsFromEngine (copy), InitializePresetChat (copy), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (copy), GameSettings (copy)
-	local P5 = p3 or getPresetsFromEngine
+	local p4 = p3 or getPresetsFromEngine
 	task.spawn(function()
-		-- upvalues: P5 (copy), p2 (copy), InitializePresetChat (upval), p1 (copy), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (upval)
-		local Success, Result = pcall(P5)
+		-- upvalues: p4 (copy), p2 (copy), InitializePresetChat (upval), p1 (copy), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (upval)
+		local Success, Result = pcall(p4)
 		
 		if not p2 then
 			if not Success then
@@ -101,20 +102,18 @@ return function(p1, p2, p3)
 				end
 			end
 			p1.setIsLoading(false)
-			
-			return
 		elseif not Success then
 			InitializePresetChat:warning("GetPresetsAsync failed: {}", (tostring(Result)))
 		end
 	end)
 	GameSettings:GetPropertyChangedSignal("ChatTranslationLocale"):Connect(function()
-		-- upvalues: p2 (copy), p1 (copy), P5 (copy), InitializePresetChat (upval), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (upval)
+		-- upvalues: p2 (copy), p1 (copy), p4 (copy), InitializePresetChat (upval), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (upval)
 		if not p2 then
 			p1.setIsLoading(true)
 		end
 		task.spawn(function()
-			-- upvalues: P5 (copy), p2 (copy), InitializePresetChat (upval), p1 (copy), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (upval)
-			local Success, Result = pcall(P5)
+			-- upvalues: p4 (copy), p2 (copy), InitializePresetChat (upval), p1 (copy), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (upval)
+			local Success, Result = pcall(p4)
 			
 			if not p2 then
 				if not Success then
@@ -150,21 +149,19 @@ return function(p1, p2, p3)
 					end
 				end
 				p1.setIsLoading(false)
-				
-				return
 			elseif not Success then
 				InitializePresetChat:warning("GetPresetsAsync failed: {}", (tostring(Result)))
 			end
 		end)
 	end)
 	GameSettings:GetPropertyChangedSignal("ChatTranslationEnabled"):Connect(function()
-		-- upvalues: p2 (copy), p1 (copy), P5 (copy), InitializePresetChat (upval), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (upval)
+		-- upvalues: p2 (copy), p1 (copy), p4 (copy), InitializePresetChat (upval), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (upval)
 		if not p2 then
 			p1.setIsLoading(true)
 		end
 		task.spawn(function()
-			-- upvalues: P5 (copy), p2 (copy), InitializePresetChat (upval), p1 (copy), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (upval)
-			local Success, Result = pcall(P5)
+			-- upvalues: p4 (copy), p2 (copy), InitializePresetChat (upval), p1 (copy), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (upval)
+			local Success, Result = pcall(p4)
 			
 			if not p2 then
 				if not Success then
@@ -200,8 +197,6 @@ return function(p1, p2, p3)
 					end
 				end
 				p1.setIsLoading(false)
-				
-				return
 			elseif not Success then
 				InitializePresetChat:warning("GetPresetsAsync failed: {}", (tostring(Result)))
 			end

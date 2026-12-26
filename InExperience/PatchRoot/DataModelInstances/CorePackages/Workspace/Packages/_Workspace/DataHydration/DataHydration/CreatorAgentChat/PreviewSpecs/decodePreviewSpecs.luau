@@ -1,16 +1,19 @@
-﻿local PreviewSpecsTypesModule = require(script.Parent.PreviewSpecsTypes)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
 
-local function _(p1)
-	return if typeof(p1) == "string" then p1 else nil
+local PreviewSpecsTypesModule = require(script.Parent.PreviewSpecsTypes)
+
+local function optionalString(Agent) --[[ Line: 9 | Recovered 6 calls inlined by the compiler ]]
+	return if typeof(Agent) == "string" then Agent else nil
 end
 
-local _ = function(Hash)
+local function decodePinned(Pinned) --[[ Line: 14 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: PreviewSpecsTypesModule (copy)
-	return if Hash == PreviewSpecsTypesModule.PreviewSpecPinned.Pr or Hash == PreviewSpecsTypesModule.PreviewSpecPinned.Hash then Hash else nil
+	return if Pinned == PreviewSpecsTypesModule.PreviewSpecPinned.Pr or Pinned == PreviewSpecsTypesModule.PreviewSpecPinned.Hash then Pinned else nil
 end
 
 local function decodeItem(p1)
-	-- upvalues: PreviewSpecsTypesModule (copy)
+	-- upvalues: PreviewSpecsTypesModule (copy), optionalString (copy), decodePinned (copy)
 	if typeof(p1) ~= "table" then
 		return nil
 	end
@@ -21,17 +24,17 @@ local function decodeItem(p1)
 		local Title = p1.title
 		local PublishedAt = p1.published_at
 		local Status = p1.status
-		local Status1 = (if typeof(Status) == "string" then Status else nil) or PreviewSpecsTypesModule.PreviewSpecStatus.Unverified
+		local OptionalStringResult = optionalString(Status) or PreviewSpecsTypesModule.PreviewSpecStatus.Unverified
 		local Pinned = p1.pinned
 		
 		return {
 			prNumber = PrNumber,
-			title = (if typeof(Title) == "string" then Title else nil) or "",
+			title = optionalString(Title) or "",
 			draft = p1.draft == true,
 			override = Override,
-			publishedAt = if typeof(PublishedAt) == "string" then PublishedAt else nil,
-			status = Status1,
-			pinned = if Pinned == PreviewSpecsTypesModule.PreviewSpecPinned.Pr or Pinned == PreviewSpecsTypesModule.PreviewSpecPinned.Hash then Pinned else nil
+			publishedAt = optionalString(PublishedAt),
+			status = OptionalStringResult,
+			pinned = decodePinned(Pinned)
 		}
 	else
 		return nil
@@ -39,7 +42,7 @@ local function decodeItem(p1)
 end
 
 return function(p1)
-	-- upvalues: decodeItem (copy)
+	-- upvalues: decodeItem (copy), optionalString (copy)
 	if typeof(p1) ~= "table" then
 		error("preview-specs: response is not an object")
 	end
@@ -51,23 +54,23 @@ return function(p1)
 	end
 	local Items = {}
 	
-	for _, item in ipairs(p1.items) do
-		local DecodeItemResult = decodeItem(item)
+	for _, Item in ipairs(p1.items) do
+		local DecodeItemResult = decodeItem(Item)
 		
 		if DecodeItemResult ~= nil then
 			table.insert(Items, DecodeItemResult)
 		end
 	end
 	local Environment = p1.environment
-	local Environment1 = if typeof(Environment) == "string" then Environment else nil
+	local OptionalStringResult = optionalString(Environment)
 	local Agent = p1.agent
-	local Agent1 = if typeof(Agent) == "string" then Agent else nil
+	local OptionalStringResult1 = optionalString(Agent)
 	local RefreshedAt = p1.refreshed_at
 	
 	return {
-		environment = Environment1,
-		agent = Agent1,
-		refreshedAt = if typeof(RefreshedAt) == "string" then RefreshedAt else nil,
+		environment = OptionalStringResult,
+		agent = OptionalStringResult1,
+		refreshedAt = optionalString(RefreshedAt),
 		items = Items
 	}
 end

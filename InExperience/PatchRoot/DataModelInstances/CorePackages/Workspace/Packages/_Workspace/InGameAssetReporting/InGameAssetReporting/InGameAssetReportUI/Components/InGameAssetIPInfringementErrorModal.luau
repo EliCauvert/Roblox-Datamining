@@ -1,4 +1,7 @@
-﻿local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
 local Parent = InGameAssetReporting.Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
@@ -8,25 +11,25 @@ local ConstantsModule = require(InGameAssetReporting.InGameAssetReportUI.Resourc
 local InteractiveAlert = UIBloxModule.App.Dialog.Alert.InteractiveAlert
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local IpErrorCodes = ConstantsModule.IpErrorCodes
-local config = {
+local Config = {
 	titleKey = "Feature.ReportAbuse.Heading.IpNoReportableContent",
 	descriptionKey = "Feature.ReportAbuse.Description.IpNoReportableContent",
 	showReportExperience = true
 }
-local config1 = {
+local Config1 = {
 	titleKey = "InGame.CommonUI.Title.Error",
 	descriptionKey = "Feature.ReportAbuse.Description.IpGenericError",
 	showReportExperience = false
 }
-local config2 = {
-	[IpErrorCodes.ClientNoAssetsExtracted] = config,
-	[IpErrorCodes.NoEligibleContents] = config,
-	[IpErrorCodes.Unknown] = config1
+local Map = {
+	[IpErrorCodes.ClientNoAssetsExtracted] = Config,
+	[IpErrorCodes.NoEligibleContents] = Config,
+	[IpErrorCodes.Unknown] = Config1
 }
-local config3 = { stiffness = 400, damping = 40, mass = 1 }
+local Config2 = { stiffness = 400, damping = 40, mass = 1 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), ReactOtterModule (copy), config3 (copy), config2 (copy), config1 (copy), WithLocalizationFunction (copy), ButtonType (copy), InteractiveAlert (copy)
+	-- upvalues: ReactModule (copy), ReactOtterModule (copy), Config2 (copy), Map (copy), Config1 (copy), WithLocalizationFunction (copy), ButtonType (copy), InteractiveAlert (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(true)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(1, function()
 		-- upvalues: UseStateResult (copy), p1 (copy)
@@ -39,14 +42,14 @@ return ReactModule.memo(function(p1)
 		return if UseStateResult then 0 else 1
 	end, { UseStateResult })
 	ReactModule.useEffect(function()
-		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseMemoResult (copy), config3 (upval)
-		UseAnimatedBindingResult2(ReactOtterModule.spring(UseMemoResult, config3))
+		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseMemoResult (copy), Config2 (upval)
+		UseAnimatedBindingResult2(ReactOtterModule.spring(UseMemoResult, Config2))
 	end, { UseMemoResult })
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(false)
 	end, { UseStateResult2 })
-	local Entry = if p1.errorCode and config2[p1.errorCode] then config2[p1.errorCode] else config1
+	local Entry = if p1.errorCode and Map[p1.errorCode] then Map[p1.errorCode] else Config1
 	
 	return WithLocalizationFunction({
 		errorBack = "Feature.ReportAbuse.Action.ErrorModalGoBack",
@@ -80,8 +83,8 @@ return ReactModule.memo(function(p1)
 		return ReactModule.createElement("TextButton", {
 			AutoButtonColor = false,
 			BorderSizePixel = 0,
-			BackgroundTransparency = UseAnimatedBindingResult:map(function(p3: number): number
-				return p3 + 0.3
+			BackgroundTransparency = UseAnimatedBindingResult:map(function(A: number): number
+				return A + 0.3
 			end),
 			BackgroundColor3 = Color3.fromHex("#000000"),
 			Size = UDim2.new(1, 0, 1, 0),

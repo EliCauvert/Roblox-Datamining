@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("Foundation").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("Foundation").Parent.React)
 local DateTimeCalendarDayAppearanceUtilitiesModule = require(script.Parent.Parent.Utilities.DateTimeCalendarDayAppearanceUtilities)
 local DateTimeCalendarViewUtilitiesModule = require(script.Parent.Parent.Utilities.DateTimeCalendarViewUtilities)
 local DateTimeParsingUtilitiesModule = require(script.Parent.Parent.Utilities.DateTimeParsingUtilities)
@@ -10,10 +13,14 @@ return function(p1)
 	local IsIsDateRange = p1.isDateRange == true
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), DateTimeRangeSelectionUtilitiesModule (upval), IsIsDateRange (copy)
-		return if p1.selectedDates then DateTimeRangeSelectionUtilitiesModule.normalizeDates({
-			acceptsDateRange = IsIsDateRange,
-			dates = p1.selectedDates
-		}) else {}
+		if p1.selectedDates then
+			return DateTimeRangeSelectionUtilitiesModule.normalizeDates({
+				acceptsDateRange = IsIsDateRange,
+				dates = p1.selectedDates
+			})
+		else
+			return {}
+		end
 	end, { p1.selectedDates, IsIsDateRange })
 	local UseStateResult, UseStateResult2 = ReactModule.useState(UseMemoResult)
 	ReactModule.useEffect(function()
@@ -24,8 +31,6 @@ return function(p1)
 		-- upvalues: p1 (copy), UseMemoResult (copy)
 		if not p1.selectedDates then
 			p1.onSelectedDateChanged(UseMemoResult)
-			
-			return
 		end
 	end, {
 		p1.selectedDates,
@@ -34,20 +39,18 @@ return function(p1)
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult (copy), DateTimeUtilitiesModule (upval)
-		local List = {}
+		local LocalTimes = {}
 		
-		for _, value in UseStateResult do
-			table.insert(List, DateTimeUtilitiesModule.toLocalTime(value))
+		for _, Value in UseStateResult do
+			table.insert(LocalTimes, DateTimeUtilitiesModule.toLocalTime(Value))
 		end
-		return List
+		return LocalTimes
 	end, { UseStateResult })
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(DateTimeCalendarViewUtilitiesModule.toViewDate(DateTimeCalendarViewUtilitiesModule.resolveAnchorDate(p1.selectedDates, p1.referenceDate)))
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseStateResult2_1 (copy), DateTimeCalendarViewUtilitiesModule (upval)
 		if p1.viewAnchorDate then
 			UseStateResult2_1(DateTimeCalendarViewUtilitiesModule.toViewDate(p1.viewAnchorDate))
-			
-			return
 		end
 	end, { p1.viewAnchorDate })
 	local UseResult = ReactModule.useCallback(function()
@@ -69,14 +72,16 @@ return function(p1)
 	end)
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: IsIsDateRange (copy), UseStateResult (copy), DateTimeCalendarDayAppearanceUtilitiesModule (upval), UseStateResult3 (copy)
-		return if IsIsDateRange then DateTimeCalendarDayAppearanceUtilitiesModule.resolveHighlightDates(UseStateResult, UseStateResult3) else UseStateResult
+		if IsIsDateRange then
+			return DateTimeCalendarDayAppearanceUtilitiesModule.resolveHighlightDates(UseStateResult, UseStateResult3)
+		else
+			return UseStateResult
+		end
 	end, { IsIsDateRange, UseStateResult, UseStateResult3 })
 	local UseResult3 = ReactModule.useCallback(function(p2)
 		-- upvalues: IsIsDateRange (copy), UseStateResult2_2 (copy)
 		if IsIsDateRange then
 			UseStateResult2_2(p2)
-			
-			return
 		end
 	end, { IsIsDateRange })
 	local UseResult4 = ReactModule.useCallback(function()

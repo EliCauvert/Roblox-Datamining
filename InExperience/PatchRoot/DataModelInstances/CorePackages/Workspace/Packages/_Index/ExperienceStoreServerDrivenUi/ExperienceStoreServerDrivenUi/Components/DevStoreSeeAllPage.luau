@@ -1,4 +1,7 @@
-﻿local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
 local Parent = ExperienceStoreServerDrivenUi.Parent
 local _ = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
@@ -17,20 +20,20 @@ local UseAppPolicy = if FFlagDevStoreSeeAllPersonalizedRecommendationsEntryPoint
 local PersonalizedRecommendationsHeaderMenuModule = if FFlagDevStoreSeeAllPersonalizedRecommendationsEntryPointModule then require(ExperienceStoreServerDrivenUi.Components.PersonalizedRecommendationsHeaderMenu) else nil
 local GetDevStoreSeeAllPageKeyModule = require(ExperienceStoreServerDrivenUi.Utils.getDevStoreSeeAllPageKey)
 
-local function _(p1, p2)
+local function getFromPropsOrNavigationParams(p1, p2) --[[ Line: 47 | Recovered 2 calls inlined by the compiler ]]
 	return p1[p2] or p1.navigation and p1.navigation.getParam(p2)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: GetDevStoreSeeAllPageKeyModule (copy), UseLocalizationFunction (copy), FFlagDevStoreSeeAllPersonalizedRecommendationsEntryPointModule (copy), UseAppPolicy (copy), FFlagSplitPaneDevStoreSeeAllSupportRegion (copy), ReactModule (copy), PaneHostContext (copy), SduiLoadTimer (copy), FFlagSduiErrorPaths (copy), GetSduiClientPageScopeFunction (copy), FetchDevStoreSeeAllPageIfNeededModule (copy), SduiPageEntryPoint (copy), PersonalizedRecommendationsHeaderMenuModule (copy), CompositionTags (copy)
-	local UniverseId = p1.universeId or p1.navigation and p1.navigation.getParam("universeId")
+	-- upvalues: GetDevStoreSeeAllPageKeyModule (copy), UseLocalizationFunction (copy), FFlagDevStoreSeeAllPersonalizedRecommendationsEntryPointModule (copy), UseAppPolicy (copy), FFlagSplitPaneDevStoreSeeAllSupportRegion (copy), ReactModule (copy), PaneHostContext (copy), SduiLoadTimer (copy), FFlagSduiErrorPaths (copy), GetSduiClientPageScopeFunction (copy), FetchDevStoreSeeAllPageIfNeededModule (copy), SduiPageEntryPoint (copy), PersonalizedRecommendationsHeaderMenuModule (copy), CompositionTags (copy), getFromPropsOrNavigationParams (copy)
+	local UniverseId = getFromPropsOrNavigationParams(p1, "universeId")
 	local DevStoreSeeAllPageKeyModule = GetDevStoreSeeAllPageKeyModule(UniverseId)
 	local UseLocalizationResult = UseLocalizationFunction({ pageTitle = "Feature.GameDetails.Label.Store" })
 	local UseAppPolicyResult = if FFlagDevStoreSeeAllPersonalizedRecommendationsEntryPointModule then UseAppPolicy(function(p2)
 		return p2.getShowInContextPersonalizedRecommendationsExperienceDetailsStore()
 	end) else false
 	local UseContextResult = if FFlagSplitPaneDevStoreSeeAllSupportRegion then ReactModule.useContext(PaneHostContext) else nil
-	local PageTimer = p1.pageTimer or p1.navigation and p1.navigation.getParam("pageTimer")
+	local PageTimer = getFromPropsOrNavigationParams(p1, "pageTimer")
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: PageTimer (copy), SduiLoadTimer (upval)
 		return PageTimer or SduiLoadTimer.createLoadTimer("DevStoreSeeAll")
@@ -64,19 +67,23 @@ return ReactModule.memo(function(p1)
 		end
 	end, { UniverseId })
 	
-	return if UniverseId == nil then nil else ReactModule.createElement(SduiPageEntryPoint, {
-		appPage = "DevStoreSeeAll",
-		includeNavigationHeaderBar = true,
-		configKey = DevStoreSeeAllPageKeyModule,
-		pageTimer = UseMemoResult,
-		navButtonType = if FFlagSplitPaneDevStoreSeeAllSupportRegion and UseContextResult ~= nil and UseContextResult.isHostCloseVisible then "none" else nil,
-		pageTitle = UseLocalizationResult.pageTitle,
-		refresh = UseResult,
-		renderUtilities = if FFlagDevStoreSeeAllPersonalizedRecommendationsEntryPointModule and UseAppPolicyResult then function()
-			-- upvalues: ReactModule (upval), PersonalizedRecommendationsHeaderMenuModule (upval)
-			return ReactModule.createElement(PersonalizedRecommendationsHeaderMenuModule)
-		end else nil,
-		contentTag = CompositionTags.ContentRegion.Body,
-		layoutTag = CompositionTags.Layout.Detail
-	})
+	if UniverseId == nil then
+		return nil
+	else
+		return ReactModule.createElement(SduiPageEntryPoint, {
+			appPage = "DevStoreSeeAll",
+			includeNavigationHeaderBar = true,
+			configKey = DevStoreSeeAllPageKeyModule,
+			pageTimer = UseMemoResult,
+			navButtonType = if FFlagSplitPaneDevStoreSeeAllSupportRegion and UseContextResult ~= nil and UseContextResult.isHostCloseVisible then "none" else nil,
+			pageTitle = UseLocalizationResult.pageTitle,
+			refresh = UseResult,
+			renderUtilities = if FFlagDevStoreSeeAllPersonalizedRecommendationsEntryPointModule and UseAppPolicyResult then function()
+				-- upvalues: ReactModule (upval), PersonalizedRecommendationsHeaderMenuModule (upval)
+				return ReactModule.createElement(PersonalizedRecommendationsHeaderMenuModule)
+			end else nil,
+			contentTag = CompositionTags.ContentRegion.Body,
+			layoutTag = CompositionTags.Layout.Detail
+		})
+	end
 end)

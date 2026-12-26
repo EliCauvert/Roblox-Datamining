@@ -1,15 +1,20 @@
-﻿local Parent = script:FindFirstAncestor("GameFilters").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("GameFilters").Parent
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local Button = UIBloxModule.App.Button.Button
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
+local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(Frame)
 	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), Button (copy), ButtonType (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Surface100 = UseTokensResult.Color.Surface.Surface_100
+	local UseLocalizationResult = UseLocalizationFunction({ apply = "CommonUI.Messages.Action.Apply" })
 	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
@@ -30,7 +35,7 @@ return function(Frame)
 		ApplyButton = ReactModule.createElement(Button, {
 			buttonType = ButtonType.PrimaryContextual,
 			size = UDim2.fromScale(1, 1),
-			text = UseLocalizationFunction({ apply = "CommonUI.Messages.Action.Apply" }).apply,
+			text = UseLocalizationResult.apply,
 			isDisabled = not Frame.applyEnabled,
 			onActivated = Frame.onApply
 		})

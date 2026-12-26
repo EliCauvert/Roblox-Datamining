@@ -1,35 +1,38 @@
-﻿local StarterGui = game:GetService("StarterGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local StarterGui = game:GetService("StarterGui")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local EventStream = require(game:GetService("CorePackages").Workspace.Packages.Analytics).AnalyticsReporters.EventStream
-local CoreGuiFinalStateAnalyticsModule = {}
-CoreGuiFinalStateAnalyticsModule.__index = CoreGuiFinalStateAnalyticsModule
+local Module = {}
+Module.__index = Module
 
-function CoreGuiFinalStateAnalyticsModule.new()
-	-- upvalues: EventStream (copy), RbxAnalyticsService (copy), CoreGuiFinalStateAnalyticsModule (copy)
-	local config = { evenStream = EventStream.new(RbxAnalyticsService) }
-	setmetatable(config, CoreGuiFinalStateAnalyticsModule)
+function Module.new()
+	-- upvalues: EventStream (copy), RbxAnalyticsService (copy), Module (copy)
+	local Data = { evenStream = EventStream.new(RbxAnalyticsService) }
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function CoreGuiFinalStateAnalyticsModule:sendCoreGuiFinalAnalytic()
+function Module:sendCoreGuiFinalAnalytic()
 	-- upvalues: RbxAnalyticsService (copy), StarterGui (copy)
-	local config = {
+	local Data = {
 		placeid = tostring(game.PlaceId),
 		universeid = tostring(game.GameId),
 		sessionid = RbxAnalyticsService:GetSessionId()
 	}
 	
-	for _, enumItem in Enum.CoreGuiType:GetEnumItems() do
-		config[enumItem.Name] = tostring(StarterGui:GetCoreGuiEnabled(enumItem))
+	for _, EnumItem in Enum.CoreGuiType:GetEnumItems() do
+		Data[EnumItem.Name] = tostring(StarterGui:GetCoreGuiEnabled(EnumItem))
 	end
 	local Text = ""
 	pcall(function()
 		-- upvalues: Text (ref), StarterGui (upval)
 		Text = tostring(StarterGui:GetCore("ResetButtonCallback"))
 	end)
-	config.ResetButtonCallback = Text
-	self.evenStream:sendEventDeferred("core_gui_final_state", "core_gui_final_state", config)
+	Data.ResetButtonCallback = Text
+	self.evenStream:sendEventDeferred("core_gui_final_state", "core_gui_final_state", Data)
 end
 
-return CoreGuiFinalStateAnalyticsModule
+return Module

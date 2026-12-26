@@ -1,4 +1,7 @@
-﻿local MusicPicker = script:FindFirstAncestor("MusicPicker")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local MusicPicker = script:FindFirstAncestor("MusicPicker")
 local Parent = MusicPicker.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -81,7 +84,7 @@ return function(Frame: Frame)
 			})
 		})
 	end
-	local Config = nil
+	local Data = nil
 	if Content.status == "loading" then
 		local Elements = {}
 		
@@ -92,9 +95,9 @@ return function(Frame: Frame)
 				Size = UDim2.new(1, 0, 0, 64)
 			})
 		end
-		Config = Elements
+		Data = Elements
 	elseif Content.status == "error" then
-		Config = {
+		Data = {
 			Error = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
 				tag = "size-full-0 auto-y padding-top-large text-body-medium text-align-x-center content-default",
@@ -109,7 +112,7 @@ return function(Frame: Frame)
 			})
 		}
 	elseif Content.status == "success" and #Content.items == 0 then
-		Config = {
+		Data = {
 			Empty = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
 				tag = "size-full-0 auto-y padding-top-large text-body-medium text-align-x-center content-default",
@@ -119,9 +122,9 @@ return function(Frame: Frame)
 	elseif #Content.items > 0 then
 		local Elements = {}
 		
-		for LayoutOrder, item in Content.items do
-			Elements[tostring(item.id)] = ReactModule.createElement(MusicPickerRowModule, {
-				item = item,
+		for LayoutOrder, Item in Content.items do
+			Elements[tostring(Item.id)] = ReactModule.createElement(MusicPickerRowModule, {
+				item = Item,
 				layoutOrder = LayoutOrder,
 				onSelect = Frame.onSelect
 			})
@@ -137,9 +140,9 @@ return function(Frame: Frame)
 				Size = UDim2.new(1, 0, 0, UseTokensResult.Padding.Large)
 			})
 		end
-		Config = Elements
+		Data = Elements
 	else
-		Config = nil
+		Data = nil
 	end
 	return ReactModule.createElement(ScrollView, {
 		tag = "col align-x-left align-y-top size-full",
@@ -162,5 +165,5 @@ return function(Frame: Frame)
 		onCanvasPositionChanged = if OnLoadMoreFunction == nil then nil else UseResult,
 		onAbsoluteCanvasSizeChanged = if OnLoadMoreFunction == nil then nil else UseResult,
 		onAbsoluteWindowSizeChanged = if OnLoadMoreFunction == nil then nil else UseResult
-	}, Config)
+	}, Data)
 end

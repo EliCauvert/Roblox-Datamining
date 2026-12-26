@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local HttpService = game:GetService("HttpService")
 local ServerTriggeredModals = script:FindFirstAncestor("ServerTriggeredModals")
 local Parent = ServerTriggeredModals.Parent
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
@@ -36,8 +39,6 @@ return function(Callback, ModalId, ModalType)
 			LogResponseStatusModule("modals-api/v1/impression", Err.StatusCode)
 			LoggerModule:error(`Report Impression request error: {Err}`)
 		end)
-		
-		return
 	else
 		LoggerModule:error(`Report impression request failed to start: {Result}`)
 	end

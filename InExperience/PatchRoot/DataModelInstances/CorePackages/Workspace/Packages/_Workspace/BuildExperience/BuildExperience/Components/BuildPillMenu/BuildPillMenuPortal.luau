@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.9ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local DisplayModule = require(Parent.Display)
 local FoundationModule = require(Parent.Foundation)
@@ -17,18 +20,19 @@ local UseOverlayFunction = FoundationModule.Hooks.useOverlay
 local UseStyleSheetFunction = FoundationModule.Hooks.useStyleSheet
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
-local function _(DisplaySize, Vector): boolean
-	return DisplaySize ~= Enum.DisplaySize.Small or Vector.Y < Vector.X
+local function isSideSheet(DisplaySize, UseSignalStateResult): boolean --[[ Line: 48 | Recovered 1 call inlined by the compiler ]]
+	return DisplaySize ~= Enum.DisplaySize.Small or UseSignalStateResult.Y < UseSignalStateResult.X
 end
 
-local _ = function(Frame, Frame1: Frame): UDim2
-	local AbsolutePositionDelta = Frame.AbsolutePosition - (if Frame1:IsA("GuiObject") then Frame1.AbsolutePosition else Vector2.zero)
+local function getOverlayPosition(Frame, Frame1: Frame): UDim2
+	local AbsolutePosition = if Frame1:IsA("GuiObject") then Frame1.AbsolutePosition else Vector2.zero
+	local AbsolutePositionDelta = Frame.AbsolutePosition - AbsolutePosition
 	
 	return UDim2.fromOffset(AbsolutePositionDelta.X, AbsolutePositionDelta.Y)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: GetBuildPillMenuPortalStoreModule (copy), SignalsReactModule (copy), UseOverlayFunction (copy), UseStyleSheetFunction (copy), UseTokensFunction (copy), DisplayModule (copy), ReactModule (copy), FFlagBuildPublishNavigationSheetModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), View (copy), BuildPillMenuModule (copy), ReactRobloxModule (copy), BuildPillMenuPageHostModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy)
+	-- upvalues: GetBuildPillMenuPortalStoreModule (copy), SignalsReactModule (copy), UseOverlayFunction (copy), UseStyleSheetFunction (copy), UseTokensFunction (copy), DisplayModule (copy), ReactModule (copy), FFlagBuildPublishNavigationSheetModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), View (copy), BuildPillMenuModule (copy), ReactRobloxModule (copy), BuildPillMenuPageHostModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), isSideSheet (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetBuildPillMenuPortalStoreModule().getPortalTarget)
 	local UseOverlayResult = UseOverlayFunction()
 	local UseStyleSheetResult = UseStyleSheetFunction()
@@ -39,20 +43,15 @@ return ReactModule.memo(function(p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
-	local Sheet = nil
-	
-	if p1.sheet ~= nil and (UseSignalStateResult1 ~= Enum.DisplaySize.Small or UseSignalStateResult2.X > UseSignalStateResult2.Y) then
-		Sheet = p1.sheet
-	end
+	local Sheet = if p1.sheet == nil or not isSideSheet(UseSignalStateResult1, UseSignalStateResult2) then nil else p1.sheet
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult (copy), UseSignalStateResult (copy), UseOverlayResult (copy)
 		local Current = UseRefResult.current
 		
 		if UseSignalStateResult ~= nil and UseOverlayResult ~= nil and Current ~= nil then
-			local AbsolutePositionDelta = UseSignalStateResult.AbsolutePosition - (if UseOverlayResult:IsA("GuiObject") then UseOverlayResult.AbsolutePosition else Vector2.zero)
+			local AbsolutePosition = if UseOverlayResult:IsA("GuiObject") then UseOverlayResult.AbsolutePosition else Vector2.zero
+			local AbsolutePositionDelta = UseSignalStateResult.AbsolutePosition - AbsolutePosition
 			Current.Position = UDim2.fromOffset(AbsolutePositionDelta.X, AbsolutePositionDelta.Y)
-			
-			return
 		end
 	end, { UseSignalStateResult, UseOverlayResult })
 	local UseResult1 = ReactModule.useCallback(function(Current)
@@ -64,8 +63,6 @@ return ReactModule.memo(function(p1)
 		-- upvalues: FFlagBuildPublishNavigationSheetModule (upval), UseStateResult2_1 (copy), UseStateResult2 (copy)
 		if FFlagBuildPublishNavigationSheetModule and Page == "publish" then
 			UseStateResult2_1(true)
-			
-			return
 		else
 			UseStateResult2({ type = "overflow", page = Page })
 		end
@@ -147,8 +144,10 @@ return ReactModule.memo(function(p1)
 		end
 	end, { Sheet, UseSignalStateResult, UseOverlayResult, UseResult })
 	
-	return if UseSignalStateResult == nil or UseOverlayResult == nil then nil else ReactModule.createElement(ReactModule.Fragment, nil, {
-		Pill = ReactRobloxModule.createPortal(ReactModule.createElement(ReactModule.Fragment, nil, {
+	if UseSignalStateResult == nil or UseOverlayResult == nil then
+		return nil
+	else
+		local Element = ReactModule.createElement(ReactModule.Fragment, nil, {
 			StyleLink = ReactModule.createElement("StyleLink", { StyleSheet = UseStyleSheetResult }),
 			Container = ReactModule.createElement(View, {
 				ZIndex = 999,
@@ -168,22 +167,26 @@ return ReactModule.memo(function(p1)
 					onOpenCreatorCreditPage = UseResult6
 				})
 			})
-		}), if Sheet == nil then UseOverlayResult else Sheet),
-		Page = ReactModule.createElement(BuildPillMenuPageHostModule, {
-			activePage = UseStateResult,
-			target = p1.target,
-			onClose = UseResult7,
-			onOpenChat = UseResult8,
-			onInvitesSent = UseResult5,
-			onOpenInvitePicker = UseResult4
-		}),
-		PublishSheet = if FFlagBuildPublishNavigationSheetModule then ReactModule.createElement(PublishSheetControllerModule, {
-			showPreviewButton = false,
-			isOpen = UseStateResult1,
-			target = p1.target,
-			onClose = UseResult9,
-			navigateToSubPage = UseResult10,
-			isCovered = if FFlagBuildPublishSheetReturnOnBackModule then UseStateResult ~= nil else nil
-		}) else nil
-	})
+		})
+		
+		return ReactModule.createElement(ReactModule.Fragment, nil, {
+			Pill = ReactRobloxModule.createPortal(Element, if Sheet == nil then UseOverlayResult else Sheet),
+			Page = ReactModule.createElement(BuildPillMenuPageHostModule, {
+				activePage = UseStateResult,
+				target = p1.target,
+				onClose = UseResult7,
+				onOpenChat = UseResult8,
+				onInvitesSent = UseResult5,
+				onOpenInvitePicker = UseResult4
+			}),
+			PublishSheet = if FFlagBuildPublishNavigationSheetModule then ReactModule.createElement(PublishSheetControllerModule, {
+				showPreviewButton = false,
+				isOpen = UseStateResult1,
+				target = p1.target,
+				onClose = UseResult9,
+				navigateToSubPage = UseResult10,
+				isCovered = if FFlagBuildPublishSheetReturnOnBackModule then UseStateResult ~= nil else nil
+			}) else nil
+		})
+	end
 end)

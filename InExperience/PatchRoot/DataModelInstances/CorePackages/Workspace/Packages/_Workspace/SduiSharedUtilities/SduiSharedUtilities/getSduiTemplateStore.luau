@@ -1,12 +1,15 @@
-﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local CryoModule = require(SduiSharedUtilities.Parent.Cryo)
 local _ = require(SduiSharedUtilities.SduiIntegrationTypes)
 
 local function createSduiTemplateStore()
 	-- upvalues: CryoModule (copy)
 	local JoinResult = {}
-	local t = {}
-	local t1 = {}
+	local T = {}
+	local T1 = {}
 	
 	return {
 		getTemplate = function(p1)
@@ -18,27 +21,27 @@ local function createSduiTemplateStore()
 			JoinResult = CryoModule.Dictionary.join(JoinResult, p1)
 		end,
 		recordSurfaceTemplates = function(Key, List)
-			-- upvalues: t (ref)
+			-- upvalues: T (ref)
 			if List == nil then return end
-			local Entry = t[Key]
+			local Entry = T[Key]
 			
 			if Entry == nil then
 				Entry = {}
-				t[Key] = Entry
+				T[Key] = Entry
 			end
-			for i, value in List do
-				Entry[i] = value
+			for i, Value in List do
+				Entry[i] = Value
 			end
 		end,
 		getCachedRobloxComponentToTemplateId = function(p1)
-			-- upvalues: t (ref)
-			local Entry = t[p1]
+			-- upvalues: T (ref)
+			local Entry = T[p1]
 			
 			return if Entry == nil then {} else Entry
 		end,
 		getTemplateForRobloxComponent = function(p1, p2)
-			-- upvalues: t (ref), JoinResult (ref)
-			local Entry = t[p1]
+			-- upvalues: T (ref), JoinResult (ref)
+			local Entry = T[p1]
 			
 			if Entry == nil then
 				return nil
@@ -49,42 +52,42 @@ local function createSduiTemplateStore()
 			end
 		end,
 		getSurfaceTemplateMaps = function(p1)
-			-- upvalues: t (ref), JoinResult (ref)
-			local t2 = {}
-			local t3 = {}
-			local Entry = t[p1]
+			-- upvalues: T (ref), JoinResult (ref)
+			local T1 = {}
+			local T2 = {}
+			local Entry = T[p1]
 			
 			if Entry == nil then
-				return t2, t3
+				return T1, T2
 			end
-			for i, value in Entry do
-				local JoinResultEntry = JoinResult[value]
+			for i, Value in Entry do
+				local JoinResultEntry = JoinResult[Value]
 				
 				if JoinResultEntry then
-					t3[i] = JoinResultEntry
-					t2[value] = JoinResultEntry
+					T2[i] = JoinResultEntry
+					T1[Value] = JoinResultEntry
 				end
 			end
-			return t2, t3
+			return T1, T2
 		end,
 		addLocalizedLiterals = function(List)
-			-- upvalues: t2 (ref)
-			t2 = t2 or {}
-			assert(t2, "localizedLiterals is nil")
+			-- upvalues: T1 (ref)
+			T1 = T1 or {}
+			assert(T1, "localizedLiterals is nil")
 			
-			for i, value in List do
-				t2[i] = value
+			for i, Value in List do
+				T1[i] = Value
 			end
 		end,
 		getLocalizedLiterals = function()
-			-- upvalues: t2 (ref)
-			return t2 or {}
+			-- upvalues: T1 (ref)
+			return T1 or {}
 		end,
 		clear = function()
-			-- upvalues: JoinResult (ref), t (ref), t2 (ref)
+			-- upvalues: JoinResult (ref), T (ref), T1 (ref)
 			JoinResult = {}
-			t = {}
-			t2 = {}
+			T = {}
+			T1 = {}
 		end
 	}
 end

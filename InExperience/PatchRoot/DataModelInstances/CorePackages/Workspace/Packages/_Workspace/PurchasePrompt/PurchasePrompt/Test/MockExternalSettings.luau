@@ -1,13 +1,16 @@
-﻿local _ = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local _ = script.Parent.Parent
 local Cryo = require(script:FindFirstAncestor("PurchasePrompt").Parent.PurchasePromptDeps).Cryo
-local config = { RestrictSales2 = false, Order66 = false }
+local Flags = { RestrictSales2 = false, Order66 = false }
 
 return {
 	new = function(p1, p2, p3, p4)
-		-- upvalues: Cryo (copy), config (copy)
-		local JoinResult = Cryo.Dictionary.join(config, p3 or {})
+		-- upvalues: Cryo (copy), Flags (copy)
+		local JoinResult = Cryo.Dictionary.join(Flags, p3 or {})
 		
-		local function _(p5, p6)
+		local function getMockFlag(p5, p6)
 			return if p5 == nil then p6 else p5
 		end
 		

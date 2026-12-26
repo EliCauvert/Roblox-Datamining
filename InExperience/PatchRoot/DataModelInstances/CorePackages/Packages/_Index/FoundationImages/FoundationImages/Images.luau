@@ -1,40 +1,49 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Parent = script.Parent
+local GetImageSetDataModule = require(Parent.Generated.GetImageSetData)
 local FallbackImagesModule = require(Parent.Generated.FallbackImages)
 local _ = require(Parent.ImagesTypes)
+local GetResolutionScaleModule = require(Parent.getResolutionScale)
 local CorePackages = game:GetService("CorePackages")
-local v1, v2 = require(Parent.Generated.GetImageSetData)((require(Parent.getResolutionScale)()))
+local ImageSetDataModule, ImageSetDataModule2 = GetImageSetDataModule((GetResolutionScaleModule()))
 local Uiblox = require(Parent.Parent.BuilderIcons).Migration.uiblox
 local WhitelistedIconAssetsModule = require(Parent.whitelistedIconAssets)
 
-local function _()
+local function getStaticLuaAppsPackageDir() --[[ Line: 19 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: CorePackages (copy)
 	return if CorePackages == nil then nil else "LuaPackages/Packages/_Index/FoundationImages/FoundationImages"
 end
 
-local _ = function(p1, p2)
+local function getImagePath(p1, p2)
 	-- upvalues: FallbackImagesModule (copy)
-	return if p1 == nil then FallbackImagesModule[p2] else string.format("rbxasset://%s/SpriteSheets/%s.png", p1, p2)
-end
-
-local FoundationImages = if CorePackages == nil then nil else "LuaPackages/Packages/_Index/FoundationImages/FoundationImages"
-local ImagesModule = {}
-
-for i, value in v1 do
-	if WhitelistedIconAssetsModule[i] ~= nil or not Uiblox[i] then
-		assert(typeof(value) == "table", "invalid sourceData from GetImageSetData for scale " .. tostring(v2))
-		local t = {}
-		
-		for i1, value1 in value do
-			if i1 == "ImageSet" then
-				t.Image = if FoundationImages == nil then FallbackImagesModule[value1] else string.format("rbxasset://%s/SpriteSheets/%s.png", FoundationImages, value1)
-			else
-				t[i1] = value1
-			end
-		end
-		ImagesModule[i] = t
+	if p1 == nil then
+		return FallbackImagesModule[p2]
+	else
+		return string.format("rbxasset://%s/SpriteSheets/%s.png", p1, p2)
 	end
 end
-setmetatable(ImagesModule, {
+
+local StaticLuaAppsPackageDir = getStaticLuaAppsPackageDir()
+local Module = {}
+
+for i, Value in ImageSetDataModule do
+	if WhitelistedIconAssetsModule[i] ~= nil or not Uiblox[i] then
+		assert(typeof(Value) == "table", "invalid sourceData from GetImageSetData for scale " .. tostring(ImageSetDataModule2))
+		local T = {}
+		
+		for i1, Value1 in Value do
+			if i1 == "ImageSet" then
+				T.Image = if StaticLuaAppsPackageDir == nil then FallbackImagesModule[Value1] else string.format("rbxasset://%s/SpriteSheets/%s.png", StaticLuaAppsPackageDir, Value1)
+			else
+				T[i1] = Value1
+			end
+		end
+		Module[i] = T
+	end
+end
+setmetatable(Module, {
 	__index = function(p1, Image)
 		-- upvalues: Uiblox (copy)
 		if not Uiblox[Image] then
@@ -42,15 +51,15 @@ setmetatable(ImagesModule, {
 			
 			return
 		end
-		local config = {
+		local Data = {
 			ImageRectOffset = Vector2.new(0, 0),
 			ImageRectSize = Vector2.new(0, 0),
 			Image = Image
 		}
-		p1[Image] = config
+		p1[Image] = Data
 		
-		return config
+		return Data
 	end
 })
 
-return ImagesModule
+return Module

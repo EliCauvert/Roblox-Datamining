@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local Parent = script.Parent.Parent
 local CryoModule = require(Parent.Cryo)
 local RegexModule = require(script.Parent.Regex)
 local RegExpModule = require(Parent.RegExp)
@@ -17,17 +20,17 @@ local function filterParams(p1, p2)
 	end)
 end
 
-local function _(p1)
+local function requiredParams(p1)
 	-- upvalues: filterParams (copy)
 	return filterParams(p1, false)
 end
 
-local _ = function(p1)
+local function optionalParams(p1)
 	-- upvalues: filterParams (copy)
 	return filterParams(p1, true)
 end
 
-local _ = function(p1)
+local function mapValidToArgName(p1)
 	-- upvalues: RegexModule (copy), FFlagAppChatEarlyTestingLinks (copy), RegExpModule (copy)
 	return function(p2)
 		-- upvalues: RegexModule (upval), p1 (copy), FFlagAppChatEarlyTestingLinks (upval), RegExpModule (upval)
@@ -41,27 +44,27 @@ end
 local function validateParams(MapResult, QueryParams)
 	-- upvalues: CryoModule (copy), RegexModule (copy), FFlagAppChatEarlyTestingLinks (copy), RegExpModule (copy)
 	local MapResult1 = MapResult or {}
-	local v1 = false
+	local Enabled = false
 	local FilterResult = CryoModule.List.filter(QueryParams, function(p1): boolean
-		-- upvalues: v1 (copy)
-		return p1.optional == v1 or not v1 and p1.optional == nil
+		-- upvalues: Enabled (copy)
+		return p1.optional == Enabled or not Enabled and p1.optional == nil
 	end)
 	
 	local function v19(p1)
 		-- upvalues: RegexModule (upval), MapResult1 (copy), FFlagAppChatEarlyTestingLinks (upval), RegExpModule (upval)
 		local MatchWholeResult = RegexModule.matchWhole(RegexModule.oneOrMore(p1.pattern))
-		local v2 = MapResult1[p1.name]
+		local v1 = MapResult1[p1.name]
 		
-		return if FFlagAppChatEarlyTestingLinks and type(v2) ~= "string" then nil elseif v2 == nil or not RegExpModule(MatchWholeResult):exec(v2) then nil else p1.name
+		return if FFlagAppChatEarlyTestingLinks and type(v1) ~= "string" then nil elseif v1 == nil or not RegExpModule(MatchWholeResult):exec(v1) then nil else p1.name
 	end
 	
 	local FilterMapResult = CryoModule.List.filterMap(FilterResult, v19)
 	
 	if #FilterMapResult == #FilterResult then
-		local v2 = true
+		local Enabled1 = true
 		local Set = CryoModule.List.toSet((CryoModule.List.join(FilterMapResult, (CryoModule.List.filterMap(CryoModule.List.filter(QueryParams, function(p1): boolean
-			-- upvalues: v2 (copy)
-			return p1.optional == v2 or not v2 and p1.optional == nil
+			-- upvalues: Enabled1 (copy)
+			return p1.optional == Enabled1 or not Enabled1 and p1.optional == nil
 		end), v19)))))
 		
 		return true, (CryoModule.Dictionary.filter(MapResult1, function(_, p1): boolean
@@ -116,12 +119,12 @@ return {
 		-- upvalues: RegExpModule (copy), validateUrlParams (copy)
 		local ValidateUrlParamsResult = nil
 		local ValidateUrlParamsResult2 = nil
-		for i, value in List do
+		for i, Value in List do
 			if RegExpModule(i, "i"):test(p1.matchedPath) then
-				ValidateUrlParamsResult, ValidateUrlParamsResult2 = validateUrlParams(p1.url, value)
+				ValidateUrlParamsResult, ValidateUrlParamsResult2 = validateUrlParams(p1.url, Value)
 				
 				if ValidateUrlParamsResult then
-					return ValidateUrlParamsResult, value.paramCallback(ValidateUrlParamsResult2)
+					return ValidateUrlParamsResult, Value.paramCallback(ValidateUrlParamsResult2)
 				end
 			end
 		end

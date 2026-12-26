@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local MessageBus = require(Parent1.MessageBus).MessageBus
 local TModule = require(Parent1.t)
@@ -17,7 +20,7 @@ local TelemetryBackends = {
 	Counter = "RobloxTelemetryCounter",
 	Stats = "RobloxTelemetryStat"
 }
-local config = {
+local Map = {
 	[Enum.TelemetryStandardizedField.AddPlaceId] = "addPlaceId",
 	[Enum.TelemetryStandardizedField.AddUniverseId] = "addUniverseId",
 	[Enum.TelemetryStandardizedField.AddPlaceInstanceId] = "addPlaceInstanceId",
@@ -27,14 +30,14 @@ local config = {
 }
 
 local function toWireNames(List)
-	-- upvalues: config (copy)
+	-- upvalues: Map (copy)
 	if List == nil then
 		return nil
 	end
 	local List1 = {}
 	
-	for _, value in List do
-		local Entry = if type(value) == "string" then value else config[value]
+	for _, Value in List do
+		local Entry = if type(Value) == "string" then Value else Map[Value]
 		
 		if Entry then
 			table.insert(List1, Entry)
@@ -43,7 +46,7 @@ local function toWireNames(List)
 	return List1
 end
 
-local LoggingProtocolModule = {
+local Module = {
 	TelemetryBackends = TelemetryBackends,
 	StandardizedFields = {
 		addPlaceId = Enum.TelemetryStandardizedField.AddPlaceId,
@@ -81,24 +84,24 @@ local LoggingProtocolModule = {
 		})
 	}
 }
-LoggingProtocolModule.__index = LoggingProtocolModule
+Module.__index = Module
 
-function LoggingProtocolModule.new(p1)
-	-- upvalues: MessageBus (copy), Signal (copy), LoggingProtocolModule (copy)
-	local config = {
+function Module.new(p1)
+	-- upvalues: MessageBus (copy), Signal (copy), Module (copy)
+	local Data = {
 		messageBus = p1 or MessageBus,
 		durationLoggerSignal = Signal.new()
 	}
-	setmetatable(config, LoggingProtocolModule)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function LoggingProtocolModule:setDurationLoggerListener(p1)
+function Module:setDurationLoggerListener(p1)
 	return self.durationLoggerSignal:connect(p1)
 end
 
-function LoggingProtocolModule:logEventWithTimestamp(EventName, Timestamp, Metadata)
+function Module:logEventWithTimestamp(EventName, Timestamp, Metadata)
 	-- upvalues: ArgCheckModule (copy)
 	ArgCheckModule.isType(EventName, "string", "eventName")
 	ArgCheckModule.isType(Timestamp, "number", "timestamp")
@@ -110,13 +113,13 @@ function LoggingProtocolModule:logEventWithTimestamp(EventName, Timestamp, Metad
 	self.durationLoggerSignal:fire(EventName)
 end
 
-function LoggingProtocolModule:logEvent(EventName, Metadata)
+function Module:logEvent(EventName, Metadata)
 	-- upvalues: ArgCheckModule (copy)
 	ArgCheckModule.isType(EventName, "string", "eventName")
 	self:logEventWithTimestamp(EventName, 0, Metadata)
 end
 
-function LoggingProtocolModule.logEventOnce(p1, p2, p3)
+function Module.logEventOnce(p1, p2, p3)
 	-- upvalues: ArgCheckModule (copy), CallOncePerDMModule (copy), CallOnceFunction (copy)
 	ArgCheckModule.isType(p2, "string", "eventName")
 	
@@ -125,8 +128,6 @@ function LoggingProtocolModule.logEventOnce(p1, p2, p3)
 			-- upvalues: p1 (copy), p2 (copy), p3 (copy)
 			p1:logEvent(p2, p3)
 		end)
-		
-		return
 	else
 		CallOnceFunction(string.format("logging_protocol_key-%s", p2), function()
 			-- upvalues: p1 (copy), p2 (copy), p3 (copy)
@@ -135,11 +136,11 @@ function LoggingProtocolModule.logEventOnce(p1, p2, p3)
 	end
 end
 
-function LoggingProtocolModule:getTimestamp()
+function Module:getTimestamp()
 	return self.messageBus.call(self.GET_TIMESTAMP_DESCRIPTOR, {})
 end
 
-function LoggingProtocolModule:logRobloxTelemetryCounter(Config, IncrementValue, CustomFields)
+function Module:logRobloxTelemetryCounter(Config, IncrementValue, CustomFields)
 	self.messageBus.call(self.LOG_EVENT_FROM_LUA_DESCRIPTOR, {
 		eventType = "RobloxTelemetryCounter",
 		config = Config,
@@ -150,7 +151,7 @@ function LoggingProtocolModule:logRobloxTelemetryCounter(Config, IncrementValue,
 	})
 end
 
-function LoggingProtocolModule:logRobloxTelemetryStat(Config, StatValue, CustomFields)
+function Module:logRobloxTelemetryStat(Config, StatValue, CustomFields)
 	self.messageBus.call(self.LOG_EVENT_FROM_LUA_DESCRIPTOR, {
 		eventType = "RobloxTelemetryStat",
 		config = Config,
@@ -158,7 +159,7 @@ function LoggingProtocolModule:logRobloxTelemetryStat(Config, StatValue, CustomF
 	})
 end
 
-function LoggingProtocolModule:logRobloxTelemetryEvent(Config, p1, CustomFields, EventContext)
+function Module:logRobloxTelemetryEvent(Config, p1, CustomFields, EventContext)
 	-- upvalues: toWireNames (copy)
 	self.messageBus.call(self.LOG_EVENT_FROM_LUA_DESCRIPTOR, {
 		eventType = "RobloxTelemetry",
@@ -171,7 +172,7 @@ function LoggingProtocolModule:logRobloxTelemetryEvent(Config, p1, CustomFields,
 	})
 end
 
-function LoggingProtocolModule:logEphemeralCounterEvent(Config, IncrementValue)
+function Module:logEphemeralCounterEvent(Config, IncrementValue)
 	self.messageBus.call(self.LOG_EVENT_FROM_LUA_DESCRIPTOR, {
 		eventType = "EphemeralCounter",
 		config = Config,
@@ -179,7 +180,7 @@ function LoggingProtocolModule:logEphemeralCounterEvent(Config, IncrementValue)
 	})
 end
 
-function LoggingProtocolModule:logEphemeralStatEvent(Config, StatValue)
+function Module:logEphemeralStatEvent(Config, StatValue)
 	self.messageBus.call(self.LOG_EVENT_FROM_LUA_DESCRIPTOR, {
 		eventType = "EphemeralStat",
 		config = Config,
@@ -187,6 +188,6 @@ function LoggingProtocolModule:logEphemeralStatEvent(Config, StatValue)
 	})
 end
 
-LoggingProtocolModule.default = LoggingProtocolModule.new()
+Module.default = Module.new()
 
-return LoggingProtocolModule
+return Module

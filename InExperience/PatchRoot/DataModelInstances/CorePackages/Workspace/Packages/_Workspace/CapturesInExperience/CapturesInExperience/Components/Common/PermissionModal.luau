@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LocalizationModule = require(Parent1.Localization)
 local Default = require(Parent1.PermissionsProtocol).PermissionsProtocol.default
@@ -26,6 +29,17 @@ return function(p1)
 		accessAllowedCTA = "Feature.Captures.Action.AllowPhotoAccessAccepted"
 	})
 	local Theme = UseStyleResult.Theme
+	local UseCallbackResult = UseCallbackFunction(function()
+		-- upvalues: Default (upval), UseAnalyticsModuleResult (copy), EventNamesModule (upval), p1 (copy)
+		Default:requestPermissions({ Default.Permissions.WRITE_MEDIA_STORAGE })
+		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesSavePermissionModalAllowPressed)
+		p1.closeModal()
+	end, { p1.closeModal })
+	local UseCallbackResult1 = UseCallbackFunction(function()
+		-- upvalues: UseAnalyticsModuleResult (copy), EventNamesModule (upval), p1 (copy)
+		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesSavePermissionModalCancelPressed)
+		p1.closeModal()
+	end, { p1.closeModal })
 	
 	return ReactModule.createElement("Frame", {
 		Active = true,
@@ -43,23 +57,14 @@ return function(p1)
 					{
 						buttonType = ButtonType.Secondary,
 						props = {
-							onActivated = UseCallbackFunction(function()
-								-- upvalues: UseAnalyticsModuleResult (copy), EventNamesModule (upval), p1 (copy)
-								UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesSavePermissionModalCancelPressed)
-								p1.closeModal()
-							end, { p1.closeModal }),
+							onActivated = UseCallbackResult1,
 							text = UseLocalizationResult.accessDeniedCTA
 						}
 					},
 					{
 						buttonType = ButtonType.PrimarySystem,
 						props = {
-							onActivated = UseCallbackFunction(function()
-								-- upvalues: Default (upval), UseAnalyticsModuleResult (copy), EventNamesModule (upval), p1 (copy)
-								Default:requestPermissions({ Default.Permissions.WRITE_MEDIA_STORAGE })
-								UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesSavePermissionModalAllowPressed)
-								p1.closeModal()
-							end, { p1.closeModal }),
+							onActivated = UseCallbackResult,
 							text = UseLocalizationResult.accessAllowedCTA
 						}
 					}

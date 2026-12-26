@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
@@ -137,14 +140,19 @@ function SearchBar.render(p1)
 			cancel = "CoreScripts.InGameMenu.Cancel"
 		})(function(p3)
 			-- upvalues: p2 (copy), p1 (upval), Roact (upval), UserInputService (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), Icon (upval), IconSize (upval), ImageSetLabel (upval), Images (upval), NormalizeFontFaceFunction (upval)
-			return Roact.createElement("CanvasGroup", {
+			local ScaledBaseSize = p2.Font.BaseSize * p2.Font.Body.RelativeSize
+			local ScaledBaseSize1 = p2.Font.BaseSize * p2.Font.Body.RelativeSize
+			local Map = {
 				BackgroundTransparency = 1,
 				GroupTransparency = 0.5,
 				Size = p1.props.size,
 				ZIndex = p1.props.zIndex,
 				Visible = p1.props.visible,
 				[Roact.Ref] = p1.props.forwardRef or Roact.createRef()
-			}, {
+			}
+			local PasswordShown = if UserInputService:GetPlatform() == Enum.Platform.Android then Enum.TextInputType.PasswordShown else Enum.TextInputType.NoSuggestions
+			
+			return Roact.createElement("CanvasGroup", Map, {
 				SearchPanelLayout = Roact.createElement("UIListLayout", {
 					FillDirection = Enum.FillDirection.Horizontal,
 					HorizontalAlignment = Enum.HorizontalAlignment.Left,
@@ -193,8 +201,8 @@ function SearchBar.render(p1)
 							Size = UDim2.new(1, -28, 0, 20),
 							FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography.BodyLarge.Font),
 							Text = p1.props.text or "",
-							TextInputType = if UserInputService:GetPlatform() == Enum.Platform.Android then Enum.TextInputType.PasswordShown else Enum.TextInputType.NoSuggestions,
-							TextSize = p2.Font.BaseSize * p2.Font.Body.RelativeSize,
+							TextInputType = PasswordShown,
+							TextSize = ScaledBaseSize1,
 							TextColor3 = p2.Theme.TextEmphasis.Color,
 							TextXAlignment = Enum.TextXAlignment.Left,
 							PlaceholderText = p3.search,
@@ -214,7 +222,7 @@ function SearchBar.render(p1)
 					BackgroundTransparency = 1,
 					Size = UDim2.fromOffset(57, 20),
 					FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography.BodyLarge.Font),
-					TextSize = p2.Font.BaseSize * p2.Font.Body.RelativeSize,
+					TextSize = ScaledBaseSize,
 					Text = p3.cancel,
 					TextColor3 = p2.Theme.TextEmphasis.Color,
 					[Roact.Event.Activated] = p1.searchCancel

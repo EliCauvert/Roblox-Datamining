@@ -1,31 +1,34 @@
-﻿local StatsUtilsModule = require(game:GetService("CoreGui").RobloxGui.Modules.Stats.StatsUtils)
-local BarGraphModule = {}
-BarGraphModule.__index = BarGraphModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
 
-function BarGraphModule.new(_showExtras)
-	-- upvalues: BarGraphModule (copy)
-	local t = {}
-	setmetatable(t, BarGraphModule)
-	t._barFrame = Instance.new("Frame")
-	t._barFrame.Name = "PS_BarFrame"
-	t._barFrame.BackgroundTransparency = 1
-	t._lineFrame = Instance.new("Frame")
-	t._lineFrame.Name = "PS_LineFrame"
-	t._lineFrame.BackgroundTransparency = 1
-	t._showExtras = _showExtras
-	t._values = {}
-	t._bars = {}
-	t._average = 0
-	t._target = 0
+local StatsUtilsModule = require(game:GetService("CoreGui").RobloxGui.Modules.Stats.StatsUtils)
+local Module = {}
+Module.__index = Module
+
+function Module.new(_showExtras)
+	-- upvalues: Module (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T._barFrame = Instance.new("Frame")
+	T._barFrame.Name = "PS_BarFrame"
+	T._barFrame.BackgroundTransparency = 1
+	T._lineFrame = Instance.new("Frame")
+	T._lineFrame.Name = "PS_LineFrame"
+	T._lineFrame.BackgroundTransparency = 1
+	T._showExtras = _showExtras
+	T._values = {}
+	T._bars = {}
+	T._average = 0
+	T._target = 0
 	
-	if t._showExtras then
-		t:_addGraphTarget()
-		t:_addGraphAverage()
+	if T._showExtras then
+		T:_addGraphTarget()
+		T:_addGraphAverage()
 	end
-	return t
+	return T
 end
 
-function BarGraphModule:SetZIndex(ZIndex: number)
+function Module:SetZIndex(ZIndex: number)
 	self._barFrame.ZIndex = ZIndex
 	self._lineFrame.ZIndex = ZIndex + 1
 	
@@ -35,7 +38,7 @@ function BarGraphModule:SetZIndex(ZIndex: number)
 	end
 end
 
-function BarGraphModule:PlaceInParent(Parent, Size, Position)
+function Module:PlaceInParent(Parent, Size, Position)
 	self._barFrame.Position = Position
 	self._barFrame.Size = Size
 	self._barFrame.Parent = Parent
@@ -44,24 +47,24 @@ function BarGraphModule:PlaceInParent(Parent, Size, Position)
 	self._lineFrame.Parent = Parent
 end
 
-function BarGraphModule:SetAxisMax(_axisMax)
+function Module:SetAxisMax(_axisMax)
 	self._axisMax = _axisMax
 end
 
-function BarGraphModule:SetValues(_values)
+function Module:SetValues(_values)
 	self._values = _values
 end
 
-function BarGraphModule:SetAverage(_average)
+function Module:SetAverage(_average)
 	self._average = _average
 end
 
-function BarGraphModule:SetTarget(_target)
+function Module:SetTarget(_target)
 	self._target = _target
 	self:_moveGraphTarget()
 end
 
-function BarGraphModule:_updateBarCount(CountValues)
+function Module:_updateBarCount(CountValues)
 	local List = {}
 	local CountBars = #self._bars
 	
@@ -78,19 +81,19 @@ function BarGraphModule:_updateBarCount(CountValues)
 	self._bars = List
 end
 
-function BarGraphModule:Render()
+function Module:Render()
 	local CountValues = #self._values
 	self:_updateBarCount(CountValues)
 	
-	for i, value in ipairs(self._values) do
-		self:_updateBar(i, value, CountValues)
+	for i, Value in ipairs(self._values) do
+		self:_updateBar(i, Value, CountValues)
 	end
 	if self._showExtras then
 		self:_moveGraphAverage()
 	end
 end
 
-function BarGraphModule:_addGraphTarget()
+function Module:_addGraphTarget()
 	-- upvalues: StatsUtilsModule (copy)
 	local TargetLine = Instance.new("ImageLabel")
 	TargetLine.Name = "TargetLine"
@@ -108,11 +111,11 @@ function BarGraphModule:_addGraphTarget()
 	self:_updateTargetLineImageSize()
 end
 
-function BarGraphModule:_updateTargetLineImageSize()
+function Module:_updateTargetLineImageSize()
 	self._targetLine.ImageRectSize = self._targetLine.AbsoluteSize
 end
 
-function BarGraphModule:_addGraphAverage()
+function Module:_addGraphAverage()
 	-- upvalues: StatsUtilsModule (copy)
 	local AverageLine = Instance.new("Frame")
 	AverageLine.Name = "AverageLine"
@@ -123,25 +126,21 @@ function BarGraphModule:_addGraphAverage()
 	self._averageLine = AverageLine
 end
 
-function BarGraphModule:_moveGraphTarget()
+function Module:_moveGraphTarget()
 	-- upvalues: StatsUtilsModule (copy)
 	if self._targetLine ~= nil then
 		self._targetLine.Position = UDim2.new(0, 0, (self._axisMax - self._target) / self._axisMax, -StatsUtilsModule.GraphTargetLineInnerThickness / 2)
-		
-		return
 	end
 end
 
-function BarGraphModule:_moveGraphAverage()
+function Module:_moveGraphAverage()
 	-- upvalues: StatsUtilsModule (copy)
 	if self._averageLine ~= nil then
 		self._averageLine.Position = UDim2.new(0, 0, (self._axisMax - math.min(self._average, self._axisMax)) / self._axisMax, -StatsUtilsModule.GraphAverageLineTotalThickness / 2)
-		
-		return
 	end
 end
 
-function BarGraphModule:_makeNthBar(p1: number)
+function Module:_makeNthBar(p1: number)
 	local Frame = Instance.new("Frame")
 	Frame.Name = string.format("Bar_%d", p1 - 1)
 	Frame.Parent = self._barFrame
@@ -151,7 +150,7 @@ function BarGraphModule:_makeNthBar(p1: number)
 	return Frame
 end
 
-function BarGraphModule:_updateBar(p1: number, p2: number, CountValues: number)
+function Module:_updateBar(p1: number, p2: number, CountValues: number)
 	-- upvalues: StatsUtilsModule (copy)
 	local Bar = self._bars[p1]
 	local Largest = math.max(0, (math.min(p2, self._axisMax)))
@@ -160,4 +159,4 @@ function BarGraphModule:_updateBar(p1: number, p2: number, CountValues: number)
 	Bar.BackgroundColor3 = StatsUtilsModule.GetColorForValue(p2, self._target)
 end
 
-return BarGraphModule
+return Module

@@ -1,32 +1,35 @@
-﻿local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.2ms ]]
+
+local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
 local ReactiveModule = require(RecycledInlineLayout.Utils.Reactive)
 local _ = require(RecycledInlineLayout.Types)
-local self = setmetatable({}, { __mode = "k" })
+local Meta = setmetatable({}, { __mode = "k" })
 
 local function styleNames(Definition)
-	-- upvalues: self (copy)
-	local SelfEntry = self[Definition]
+	-- upvalues: Meta (copy)
+	local Entry = Meta[Definition]
 	
-	if SelfEntry == nil then
-		SelfEntry = {}
+	if Entry == nil then
+		Entry = {}
 		
-		for i, prop in Definition.props do
-			if prop.layout == "none" and prop.delivery == "binding" then
-				table.insert(SelfEntry, i)
+		for i, Prop in Definition.props do
+			if Prop.layout == "none" and Prop.delivery == "binding" then
+				table.insert(Entry, i)
 			end
 		end
-		table.sort(SelfEntry)
-		self[Definition] = SelfEntry
+		table.sort(Entry)
+		Meta[Definition] = Entry
 	end
-	return SelfEntry
+	return Entry
 end
 
 local function runKind(p1)
 	-- upvalues: styleNames (copy), ReactiveModule (copy)
 	local v1 = nil
 	
-	for _, value in styleNames(p1.leaf.definition) do
-		local KindOfResult = ReactiveModule.kindOf(p1.props[value])
+	for _, Value in styleNames(p1.leaf.definition) do
+		local KindOfResult = ReactiveModule.kindOf(p1.props[Value])
 		
 		if KindOfResult ~= nil then
 			if v1 ~= nil and v1 ~= KindOfResult then
@@ -52,12 +55,12 @@ local function canJoin(p2, p3, Merge, LabelKeyResult, p4)
 		elseif p4 ~= nil and RunKindResult ~= nil and RunKindResult ~= p4 then
 			return false, p4
 		else
-			local v2 = true
+			local Enabled = true
 			
 			if p4 == nil then
-				return v2, RunKindResult
+				return Enabled, RunKindResult
 			else
-				return v2, p4
+				return Enabled, p4
 			end
 		end
 	end
@@ -67,17 +70,17 @@ local function allShare(Entry, SharedOnly): boolean
 	-- upvalues: ReactiveModule (copy)
 	local Props = Entry[1].leaf.definition.props
 	
-	for _, value in SharedOnly do
-		local Prop = Entry[1].props[value]
+	for _, Value in SharedOnly do
+		local Property = Entry[1].props[Value]
 		
 		for i = 2, #Entry do
-			local Prop1 = Entry[i].props[value]
+			local Property1 = Entry[i].props[Value]
 			
-			if ReactiveModule.kindOf(Prop) == nil and ReactiveModule.kindOf(Prop1) == nil then
-				if not Props[value].equals(Prop, Prop1) then
+			if ReactiveModule.kindOf(Property) == nil and ReactiveModule.kindOf(Property1) == nil then
+				if not Props[Value].equals(Property, Property1) then
 					return false
 				end
-			elseif not rawequal(Prop, Prop1) then
+			elseif not rawequal(Property, Property1) then
 				return false
 			end
 		end
@@ -85,95 +88,90 @@ local function allShare(Entry, SharedOnly): boolean
 	return true
 end
 
-local function _(Tbl, List)
+local function snapshot(Tbl, List) --[[ Line: 105 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ReactiveModule (copy)
 	local Copy = table.clone(Tbl)
 	
-	for _, value in List do
-		Copy[value] = ReactiveModule.peek(Copy[value])
+	for _, Value in List do
+		Copy[Value] = ReactiveModule.peek(Copy[Value])
 	end
 	return Copy
 end
 
 local function combine(Entry, Merge, p2, p3)
-	-- upvalues: styleNames (copy), ReactiveModule (copy), allShare (copy)
+	-- upvalues: styleNames (copy), ReactiveModule (copy), allShare (copy), snapshot (copy)
 	local Entry1 = Entry[1]
 	local StyleNamesResult = styleNames(Entry1.leaf.definition)
 	local Buffer = table.create(#Entry)
 	local NewX = 0
 	local Y = 0
 	
-	for i, value in Entry do
-		local Copy = table.clone(value.props)
-		
-		for _, value1 in StyleNamesResult do
-			Copy[value1] = ReactiveModule.peek(Copy[value1])
-		end
-		Buffer[i] = Copy
-		NewX += value.size.X
-		Y = math.max(Y, value.size.Y)
+	for i, Value in Entry do
+		Buffer[i] = snapshot(Value.props, StyleNamesResult)
+		NewX += Value.size.X
+		Y = math.max(Y, Value.size.Y)
 	end
 	local BaseResult = Merge.base(Buffer)
 	local SharedOnly = Merge.sharedOnly
-	local t = {}
+	local T = {}
 	
 	if SharedOnly ~= nil then
 		local AllShareResult = allShare(Entry, SharedOnly)
 		
-		for _, value2 in SharedOnly do
+		for _, Value in SharedOnly do
 			if AllShareResult then
-				t[value2] = true
+				T[Value] = true
 			else
-				BaseResult[value2] = nil
+				BaseResult[Value] = nil
 			end
 		end
 	end
 	local Copy = table.clone(BaseResult)
-	local t1 = {}
-	local Props = {}
+	local T1 = {}
+	local Properties = {}
 	local Flag = nil
 	
-	for _, value3 in StyleNamesResult do
-		local Prop = Entry1.props[value3]
+	for _, Value in StyleNamesResult do
+		local Property = Entry1.props[Value]
 		Flag = true
 		
-		for i1 = 2, #Entry do
-			if rawequal(Entry[i1].props[value3], Prop) then
+		for i = 2, #Entry do
+			if rawequal(Entry[i].props[Value], Property) then
 				continue
 			end
 			Flag = false
 			break
 		end
-		if t[value3] then
+		if T[Value] then
 			Flag = true
-		elseif SharedOnly ~= nil and table.find(SharedOnly, value3) ~= nil then
+		elseif SharedOnly ~= nil and table.find(SharedOnly, Value) ~= nil then
 			Flag = false
 		end
-		if not Flag or ReactiveModule.kindOf(Prop) ~= nil and Merge.label.props[value3] == nil then
-			for i2, value4 in Entry do
-				local Prop1 = value4.props[value3]
+		if not Flag or ReactiveModule.kindOf(Property) ~= nil and Merge.label.props[Value] == nil then
+			for i, Value1 in Entry do
+				local Property1 = Value1.props[Value]
 				
-				if ReactiveModule.kindOf(Prop1) ~= nil then
-					t1[i2] = t1[i2] or {}
-					t1[i2][value3] = true
-					Props[`{i2}.{value3}`] = Prop1
+				if ReactiveModule.kindOf(Property1) ~= nil then
+					T1[i] = T1[i] or {}
+					T1[i][Value] = true
+					Properties[`{i}.{Value}`] = Property1
 				end
 			end
-		elseif ReactiveModule.kindOf(Prop) ~= nil then
-			Copy[value3] = Prop
+		elseif ReactiveModule.kindOf(Property) ~= nil then
+			Copy[Value] = Property
 		end
 	end
 	local function build(p4): string
-		-- upvalues: Entry (copy), Buffer (copy), t1 (copy), Merge (copy), BaseResult (copy)
+		-- upvalues: Entry (copy), Buffer (copy), T1 (copy), Merge (copy), BaseResult (copy)
 		local Buffer1 = table.create(#Entry)
 		
-		for i, value in Buffer do
-			local v2 = value
+		for i, Value in Buffer do
+			local v2 = Value
 			
-			if p4 ~= nil and t1[i] ~= nil then
-				v2 = table.clone(value)
+			if p4 ~= nil and T1[i] ~= nil then
+				v2 = table.clone(Value)
 				
-				for i1 in t1[i] do
+				for i1 in T1[i] do
 					v2[i1] = p4[`{i}.{i1}`]
 				end
 			end
@@ -185,12 +183,12 @@ local function combine(Entry, Merge, p2, p3)
 	local Copy1 = table.clone(BaseResult)
 	local Buffer1 = table.create(#Entry)
 	
-	for i3, value5 in Buffer do
-		Buffer1[i3] = Merge.markup(value5, BaseResult)
+	for i, Value in Buffer do
+		Buffer1[i] = Merge.markup(Value, BaseResult)
 	end
 	Copy1.Markup = table.concat(Buffer1)
 	local MeasureResult = Merge.label.measure(Copy1, p2)
-	Copy.Markup = if next(Props) == nil then Copy1.Markup else ReactiveModule.combine(p3, Props, build)
+	Copy.Markup = if next(Properties) == nil then Copy1.Markup else ReactiveModule.combine(p3, Properties, build)
 	
 	return {
 		leaf = {
@@ -211,31 +209,31 @@ end
 return function(p5, p6)
 	-- upvalues: runKind (copy), canJoin (copy), combine (copy)
 	local List = {}
-	local v3 = 1
-	while v3 <= #p5 do
-		local v4 = p5[v3]
-		local Merge = v4.leaf.definition.merge
-		local Count: number = v3
-		local v5 = nil
-		local RunKindResult = Merge ~= nil and runKind(v4)
+	local A = 1
+	while A <= #p5 do
+		local v3 = p5[A]
+		local Merge = v3.leaf.definition.merge
+		local B: number = A
+		local v4 = nil
+		local RunKindResult = Merge ~= nil and runKind(v3)
 		
-		if Merge ~= nil and RunKindResult ~= false and v4.props.testId == nil and Merge.canMerge(v4.props) then
-			v5 = RunKindResult
-			local LabelKeyResult = Merge.labelKey(v4.props)
-			while Count < #p5 do
-				local CanJoin, CanJoin2 = canJoin(v4, p5[Count + 1], Merge, LabelKeyResult, v5)
+		if Merge ~= nil and RunKindResult ~= false and v3.props.testId == nil and Merge.canMerge(v3.props) then
+			v4 = RunKindResult
+			local LabelKeyResult = Merge.labelKey(v3.props)
+			while B < #p5 do
+				local CanJoin, CanJoin2 = canJoin(v3, p5[B + 1], Merge, LabelKeyResult, v4)
 				
 				if not CanJoin then break end
-				v5 = CanJoin2
-				Count += 1
+				v4 = CanJoin2
+				B += 1
 			end
 		end
-		if v3 < Count then
-			table.insert(List, (combine(table.move(p5, v3, Count, 1, {}), Merge, p6, v5)))
+		if A < B then
+			table.insert(List, (combine(table.move(p5, A, B, 1, {}), Merge, p6, v4)))
 		else
-			table.insert(List, v4)
+			table.insert(List, v3)
 		end
-		v3 = Count + 1
+		A = B + 1
 	end
 	return List
 end

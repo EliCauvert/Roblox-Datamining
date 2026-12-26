@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.2ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(Parent.React)
@@ -28,7 +31,7 @@ return function(p1)
 	local UseIsMeTabModuleResult = if FFlagAXEnableProfileTab then UseIsMeTabModule() else nil
 	local Offset: number = if IsFormFactorMatch then 36 else 16
 	local Offset1: number = if IsFormFactorMatch then 24 else 16
-	local X: number = if IsFormFactorMatch and (not FFlagAXEnableProfileTab or not UseIsMeTabModuleResult) then 1018 else 1e999
+	local X: number = if IsFormFactorMatch and (not FFlagAXEnableProfileTab or not UseIsMeTabModuleResult) then 1018 else math.huge
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(EnumsModule.Components.CoverPhoto) or {}
 	local Negated = if IsForceFullView then 0 elseif UseProfileJsonComponentModuleResult.coverPhotoId == nil then 56 else -ConstantsModule.PAGE_PADDING
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
@@ -106,6 +109,37 @@ return function(p1)
 			})
 		})
 	})
+	local Frame1 = ReactModule.createElement("Frame", {
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		Size = UDim2.fromScale(1, if IsFormFactorMatch then 0 else 1),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		Position = UDim2.new(0, 0, 0, Negated)
+	}, {
+		UIListLayout = if IsFormFactorMatch then ReactModule.createElement("UIListLayout", {
+			FillDirection = Enum.FillDirection.Vertical,
+			HorizontalAlignment = Enum.HorizontalAlignment.Center,
+			VerticalAlignment = Enum.VerticalAlignment.Top,
+			SortOrder = Enum.SortOrder.LayoutOrder,
+			Padding = UDim.new(0, 0)
+		}) else nil,
+		ConstrainedContent = ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			Size = UDim2.fromScale(1, if IsFormFactorMatch then 0 else 1),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			LayoutOrder = if IsFormFactorMatch then 1 else nil
+		}, {
+			UISizeConstraint = if IsFormFactorMatch then ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(X, math.huge) }) else nil,
+			UIPadding = ReactModule.createElement("UIPadding", {
+				PaddingLeft = if FFlagAXEnableProfileTab and UseIsMeTabModuleResult then nil elseif IsFormFactorMatch then UDim.new(0, Offset) else nil,
+				PaddingRight = if FFlagAXEnableProfileTab and UseIsMeTabModuleResult then nil elseif IsFormFactorMatch then UDim.new(0, Offset) else nil,
+				PaddingTop = if FFlagAXEnableProfileTab and UseIsMeTabModuleResult then UDim.new(0, 24) elseif IsFormFactorMatch then UDim.new(0, Offset1) else nil,
+				PaddingBottom = UDim.new(0, Offset1)
+			}),
+			Content = p1.renderContent()
+		})
+	})
 	
 	return ReactModule.createElement(FullscreenPageWithSafeArea, {
 		includeStatusBar = not FFlagAXEnableProfileTab or not IsForceFullView,
@@ -131,39 +165,7 @@ return function(p1)
 				Selectable = false,
 				ElasticBehavior = Enum.ElasticBehavior.Never,
 				[ReactModule.Change.CanvasPosition] = UseResult
-			}, {
-				ContentFrame = ReactModule.createElement("Frame", {
-					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-					Size = UDim2.fromScale(1, if IsFormFactorMatch then 0 else 1),
-					AutomaticSize = Enum.AutomaticSize.Y,
-					Position = UDim2.new(0, 0, 0, Negated)
-				}, {
-					UIListLayout = if IsFormFactorMatch then ReactModule.createElement("UIListLayout", {
-						FillDirection = Enum.FillDirection.Vertical,
-						HorizontalAlignment = Enum.HorizontalAlignment.Center,
-						VerticalAlignment = Enum.VerticalAlignment.Top,
-						SortOrder = Enum.SortOrder.LayoutOrder,
-						Padding = UDim.new(0, 0)
-					}) else nil,
-					ConstrainedContent = ReactModule.createElement("Frame", {
-						BackgroundTransparency = 1,
-						BorderSizePixel = 0,
-						Size = UDim2.fromScale(1, if IsFormFactorMatch then 0 else 1),
-						AutomaticSize = Enum.AutomaticSize.Y,
-						LayoutOrder = if IsFormFactorMatch then 1 else nil
-					}, {
-						UISizeConstraint = if IsFormFactorMatch then ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(X, 1e999) }) else nil,
-						UIPadding = ReactModule.createElement("UIPadding", {
-							PaddingLeft = if FFlagAXEnableProfileTab and UseIsMeTabModuleResult then nil elseif IsFormFactorMatch then UDim.new(0, Offset) else nil,
-							PaddingRight = if FFlagAXEnableProfileTab and UseIsMeTabModuleResult then nil elseif IsFormFactorMatch then UDim.new(0, Offset) else nil,
-							PaddingTop = if FFlagAXEnableProfileTab and UseIsMeTabModuleResult then UDim.new(0, 24) elseif IsFormFactorMatch then UDim.new(0, Offset1) else nil,
-							PaddingBottom = UDim.new(0, Offset1)
-						}),
-						Content = p1.renderContent()
-					})
-				})
-			})
+			}, { ContentFrame = Frame1 })
 		}),
 		StickyHeader = if FFlagAXEnableProfileTab and IsForceFullView then nil else Frame
 	})

@@ -1,4 +1,7 @@
-﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local Parent = ProgressLoading.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -38,12 +41,12 @@ return ReactModule.memo(function(p1)
 			["size-full"] = true,
 			["bg-surface-0"] = not FFlagTiltLoadingScreenNoRootCanvasGroup
 		},
-		backgroundStyle = if FFlagTiltLoadingScreenNoRootCanvasGroup then p1.chromeReveal:map(function(p2: number)
+		backgroundStyle = if FFlagTiltLoadingScreenNoRootCanvasGroup then p1.chromeReveal:map(function(A: number)
 			-- upvalues: Interpolated (copy)
-			return { Color3 = Interpolated, Transparency = 1 - p2 }
+			return { Color3 = Interpolated, Transparency = 1 - A }
 		end) else nil,
-		GroupTransparency = if FFlagTiltLoadingScreenNoRootCanvasGroup then nil else p1.chromeReveal:map(function(p2: number): number
-			return 1 - p2
+		GroupTransparency = if FFlagTiltLoadingScreenNoRootCanvasGroup then nil else p1.chromeReveal:map(function(A: number): number
+			return 1 - A
 		end)
 	}, {
 		Overlay = if FFlagTiltLoadingScreenNoRootCanvasGroup then nil else ReactModule.createElement(View, {
@@ -61,8 +64,8 @@ return ReactModule.memo(function(p1)
 				right = UDim.new(0, p1.safeAreaInsets.right),
 				bottom = UDim.new(0, p1.safeAreaInsets.bottom)
 			},
-			Visible = if FFlagTiltLoadingScreenNoRootCanvasGroup then p1.chromeReveal:map(function(p2: number): boolean
-				return p2 >= 1
+			Visible = if FFlagTiltLoadingScreenNoRootCanvasGroup then p1.chromeReveal:map(function(A: number): boolean
+				return A >= 1
 			end) else nil
 		}, {
 			CancelButton = if IsPioneerLaunchFunction() or p1.isDirectionalInput or FFlagTiltLoadingScreenDelayCancelButtonModule and not p1.showCancelButton then nil else ReactModule.createElement(View, {
@@ -118,8 +121,8 @@ return ReactModule.memo(function(p1)
 					AutoTranslate = if p1.isAutoTranslated then ReactModule.createElement(View, {
 						LayoutOrder = 2,
 						tag = "auto-xy",
-						GroupTransparency = p1.animation.creator.reveal:map(function(p2: number): number
-							return 1 - p2
+						GroupTransparency = p1.animation.creator.reveal:map(function(A: number): number
+							return 1 - A
 						end)
 					}, {
 						Badge = ReactModule.createElement(Badge, {

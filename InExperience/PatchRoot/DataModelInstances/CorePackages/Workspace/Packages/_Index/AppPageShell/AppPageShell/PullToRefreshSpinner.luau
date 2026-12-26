@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local AppPageShell = script:FindFirstAncestor("AppPageShell")
 local Parent = AppPageShell.Parent
@@ -39,8 +42,6 @@ return ReactModule.memo(function(Frame)
 				Idle1.current = "idle"
 				Idle2("idle")
 				UseBindingResult2_1(0)
-				
-				return
 			end
 		end)
 		
@@ -83,8 +84,6 @@ return ReactModule.memo(function(Frame)
 		end
 		if Result and typeof(Result) == "table" and Result.andThen then
 			Result:finally(onSettled)
-			
-			return
 		else
 			onSettled()
 		end
@@ -105,8 +104,6 @@ return ReactModule.memo(function(Frame)
 				end
 				if FFlagAppPageShellScrollToTopFocus then
 					ScrollToTopModule(Current)
-					
-					return
 				else
 					Current:ScrollToTop()
 				end
@@ -145,8 +142,6 @@ return ReactModule.memo(function(Frame)
 			-- upvalues: UseRefResult (upval)
 			if Input.UserInputType == Enum.UserInputType.Touch then
 				UseRefResult.current += 1
-				
-				return
 			end
 		end)
 		local InputEndedConnection = UserInputService.InputEnded:Connect(function(Input)
@@ -178,8 +173,6 @@ return ReactModule.memo(function(Frame)
 					local Y: number = Current.CanvasPosition.Y
 					UseRefResult1.current = Y
 					UseBindingResult2(if Y < 0 then Y else 0)
-					
-					return
 				end
 			end)
 			
@@ -217,20 +210,41 @@ return ReactModule.memo(function(Frame)
 			end
 		end
 	end, { Idle })
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: ReactModule (upval), UseBindingResult (copy), UseBindingResult1 (copy), Idle1 (copy), UseRefResult (copy)
+		return ReactModule.joinBindings({ UseBindingResult, UseBindingResult1 }):map(function(Entry): UDim2
+			-- upvalues: Idle1 (upval), UseRefResult (upval)
+			local Entry1: number = Entry[1]
+			local Entry2: number = Entry[2]
+			
+			if Idle1.current == "idle" then
+				if UseRefResult.current == 0 or Entry1 >= 0 then
+					return UDim2.new(1, 0, 0, 0)
+				else
+					return UDim2.new(1, 0, 0, (math.min(52, (math.abs(Entry1)))))
+				end
+			elseif Idle1.current == "refreshing" then
+				return UDim2.new(1, 0, 0, (math.max(Entry2, 0)))
+			else
+				return UDim2.new(1, 0, 0, Entry2)
+			end
+		end)
+	end, {})
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: ReactModule (upval), UseBindingResult (copy), UseBindingResult3 (copy), Idle1 (copy)
+		return ReactModule.joinBindings({ UseBindingResult, UseBindingResult3 }):map(function(Entry)
+			-- upvalues: Idle1 (upval)
+			local Entry1: number = Entry[1]
+			local Entry2 = Entry[2]
+			
+			return if Idle1.current == "idle" then if Entry1 >= 0 or Entry1 <= -52 then 0 else math.abs(Entry1) * 9.6 - 240 elseif Idle1.current == "refreshing" then Entry2 else 0
+		end)
+	end, {})
 	
 	return ReactModule.createElement(View, {
 		BackgroundTransparency = 1,
 		ZIndex = 2,
-		Size = ReactModule.useMemo(function()
-			-- upvalues: ReactModule (upval), UseBindingResult (copy), UseBindingResult1 (copy), Idle1 (copy), UseRefResult (copy)
-			return ReactModule.joinBindings({ UseBindingResult, UseBindingResult1 }):map(function(Entry): UDim2
-				-- upvalues: Idle1 (upval), UseRefResult (upval)
-				local Entry1: number = Entry[1]
-				local Entry2: number = Entry[2]
-				
-				return if Idle1.current == "idle" then if UseRefResult.current == 0 or Entry1 >= 0 then UDim2.new(1, 0, 0, 0) else UDim2.new(1, 0, 0, (math.min(52, (math.abs(Entry1))))) elseif Idle1.current == "refreshing" then UDim2.new(1, 0, 0, (math.max(Entry2, 0))) else UDim2.new(1, 0, 0, Entry2)
-			end)
-		end, {}),
+		Size = UseMemoResult,
 		GroupTransparency = ReactModule.useMemo(function()
 			-- upvalues: ReactModule (upval), UseBindingResult (copy), UseBindingResult1 (copy), UseBindingResult4 (copy), Idle1 (copy), UseRefResult (copy)
 			return ReactModule.joinBindings({ UseBindingResult, UseBindingResult1, UseBindingResult4 }):map(function(Entry): number
@@ -246,16 +260,7 @@ return ReactModule.memo(function(Frame)
 	}, {
 		Spinner = ReactModule.createElement(Icon, {
 			name = "two-arrows-spin-clockwise",
-			Rotation = ReactModule.useMemo(function()
-				-- upvalues: ReactModule (upval), UseBindingResult (copy), UseBindingResult3 (copy), Idle1 (copy)
-				return ReactModule.joinBindings({ UseBindingResult, UseBindingResult3 }):map(function(Entry)
-					-- upvalues: Idle1 (upval)
-					local Entry1: number = Entry[1]
-					local Entry2 = Entry[2]
-					
-					return if Idle1.current == "idle" then if Entry1 >= 0 or Entry1 <= -52 then 0 else math.abs(Entry1) * 9.6 - 240 elseif Idle1.current == "refreshing" then Entry2 else 0
-				end)
-			end, {}),
+			Rotation = UseMemoResult1,
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromScale(0.5, 0.5)
 		})

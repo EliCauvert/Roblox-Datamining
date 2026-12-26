@@ -1,6 +1,10 @@
-﻿local InterventionShared = script:FindFirstAncestor("InterventionShared")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local InterventionShared = script:FindFirstAncestor("InterventionShared")
+local Parent = InterventionShared.Parent
 local RunService = game:GetService("RunService")
-local ReactModule = require(InterventionShared.Parent.React)
+local ReactModule = require(Parent.React)
 local UseBindingFunction = ReactModule.useBinding
 local UseEffectFunction = ReactModule.useEffect
 local DetermineChatTimeoutInfoModule = require(InterventionShared.Utils.determineChatTimeoutInfo)
@@ -22,13 +26,13 @@ return function(p1, p2)
 		
 		if _DateTime == nil then return end
 		if _DateTime.UnixTimestamp - DateTime.now().UnixTimestamp <= 0 then return end
-		local v1 = 0
+		local A = 0
 		Connection = RunService.Heartbeat:Connect(function()
-			-- upvalues: v1 (ref), DetermineChatTimeoutInfoModule (upval), _DateTime (upval), p2 (upval), UseBindingResult2 (upval), UseBindingResult2_1 (upval), Connection (ref)
+			-- upvalues: A (ref), DetermineChatTimeoutInfoModule (upval), _DateTime (upval), p2 (upval), UseBindingResult2 (upval), UseBindingResult2_1 (upval), Connection (ref)
 			local ClockTime = os.clock()
 			
-			if ClockTime - v1 < 1 then return end
-			v1 = ClockTime
+			if ClockTime - A < 1 then return end
+			A = ClockTime
 			local DetermineChatTimeoutInfoModuleResult, DetermineChatTimeoutInfoModuleResult2, DetermineChatTimeoutInfoModuleResult3 = DetermineChatTimeoutInfoModule(_DateTime, p2)
 			UseBindingResult2(DetermineChatTimeoutInfoModuleResult2)
 			UseBindingResult2_1(DetermineChatTimeoutInfoModuleResult3)

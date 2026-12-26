@@ -1,8 +1,12 @@
-﻿local Songbird = script:FindFirstAncestor("Songbird")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Songbird = script:FindFirstAncestor("Songbird")
 local ReactModule = require(Songbird.Parent.React)
 local FoundationModule = require(Songbird.Parent.Foundation)
+local ReactUtilsModule = require(Songbird.Parent.ReactUtils)
 local ProgressCountdownModule = require(Songbird.Components.ProgressCountdown)
-local CreateNextOrderFunction = require(Songbird.Parent.ReactUtils).createNextOrder
+local CreateNextOrderFunction = ReactUtilsModule.createNextOrder
 
 return function(Frame)
 	-- upvalues: CreateNextOrderFunction (copy), ReactModule (copy), FoundationModule (copy), ProgressCountdownModule (copy)

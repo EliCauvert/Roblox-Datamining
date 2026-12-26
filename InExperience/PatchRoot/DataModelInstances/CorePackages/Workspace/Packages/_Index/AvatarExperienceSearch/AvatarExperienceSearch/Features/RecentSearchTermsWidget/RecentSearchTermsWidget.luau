@@ -1,4 +1,7 @@
-﻿local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
 local Parent = AvatarExperienceSearch.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -7,14 +10,14 @@ local AvatarExperienceUIKitModule = require(Parent.AvatarExperienceUIKit)
 local WidgetHeader = AvatarExperienceUIKitModule.WidgetComponents.WidgetHeader
 local WidgetLayout = AvatarExperienceUIKitModule.WidgetComponents.WidgetLayout
 local SuggestedItemListModule = require(AvatarExperienceSearch.Components.SuggestedItemList)
-local config = {
+local Config = {
 	widgetTitle = "Feature.Avatar.Label.SearchLandingPage.Title.RecentSearches"
 }
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), config (copy), ReactModule (copy), WidgetLayout (copy), WidgetHeader (copy), SuggestedItemListModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), Config (copy), ReactModule (copy), WidgetLayout (copy), WidgetHeader (copy), SuggestedItemListModule (copy)
 	local UseTokensResult = UseTokensFunction()
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	
 	return ReactModule.createElement(WidgetLayout, {
 		BorderSizePixel = 0,

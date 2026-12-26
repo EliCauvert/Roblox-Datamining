@@ -1,4 +1,7 @@
-﻿local ShareSheet = script:FindFirstAncestor("ShareSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local Parent = ShareSheet.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -76,15 +79,16 @@ end
 
 return function(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), getItemKey (copy), PeoplePickerListViewModule (copy), useMeasuredLayout (copy), ViewRecyclerModule (copy), getItemType (copy), ShareSheetConstantsModule (copy)
+	local UseTokensResult = UseTokensFunction()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
 		local CountItems = #p1.items
 		local Buffer = table.create(CountItems + p1.skeletonCount)
 		
-		for i, item in p1.items do
+		for i, Item in p1.items do
 			Buffer[i] = {
 				kind = "conversation",
-				item = item,
+				item = Item,
 				onConversationActivated = p1.onConversationActivated
 			}
 		end
@@ -97,7 +101,7 @@ return function(p1)
 		-- upvalues: UseMemoResult (copy), getItemKey (upval)
 		return { items = UseMemoResult, getItemKey = getItemKey }
 	end, { UseMemoResult })
-	local UseMeasuredLayoutResult = useMeasuredLayout(PeoplePickerListViewModule.getItemLayoutMetrics((UseTokensFunction())).estimatedRowHeight)
+	local UseMeasuredLayoutResult = useMeasuredLayout(PeoplePickerListViewModule.getItemLayoutMetrics(UseTokensResult).estimatedRowHeight)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(p1.scrollResetQuery)
 	ReactModule.useEffect(function()

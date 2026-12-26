@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 local AdGuiInteractivity = script:FindFirstAncestor("AdGuiInteractivity")
 local Parent = AdGuiInteractivity.Parent
@@ -12,11 +15,12 @@ local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
 local HttpModule = require(Parent.Http)
 local RoactServicesModule = require(Parent.RoactServices)
 local RoactServiceTagsModule = require(Parent.RoactServiceTags)
+local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local ScreenshotModule = require(Parent.Screenshot)
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local AdsInteractivityTelemetryModule = require(AdGuiInteractivity.AdsInteractivityTelemetry)
-local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
+local UseRoactServiceFunction = RobloxAppHooksModule.useRoactService
 local UseAppPolicyFunction = UniversalAppPolicyModule.useAppPolicy
 local AppStyleProvider = UIBloxModule.App.Style.AppStyleProvider
 local Constants = UIBloxModule.App.Style.Constants
@@ -44,25 +48,25 @@ local NewUrlBuilder2 = UrlBuilder.new({
 	path = "abuse-reporting/v1/abuse-report",
 	base = Url.APIS_URL
 })
-local config = {
+local Data = {
 	eventName = "ReportImmersiveBrandedAdTotalCounter",
 	description = "This event is fired when the user initiates submitting an immersive branded ad abuse report (before success or failure is known).",
 	backends = { LoggingProtocolModule.TelemetryBackends.Counter },
 	lastUpdated = { 26, 3, 11 }
 }
-local config1 = {
+local Data1 = {
 	eventName = "ReportImmersiveBrandedAdSuccessCounter",
 	description = "This event is fired when an immersive branded ad abuse report is successfully submitted to the server.",
 	backends = { LoggingProtocolModule.TelemetryBackends.Counter },
 	lastUpdated = { 26, 3, 11 }
 }
-local config2 = {
+local Data2 = {
 	eventName = "ReportImmersiveBrandedAdFailureCounter",
 	description = "This event is fired when submitting an immersive branded ad abuse report fails.",
 	backends = { LoggingProtocolModule.TelemetryBackends.Counter },
 	lastUpdated = { 26, 3, 11 }
 }
-local config3 = {
+local Data3 = {
 	eventName = "ReportImmersiveBrandedAdHttpFaulreEvent",
 	description = "This event is fired when the HTTP request to submit an immersive branded ad abuse report fails.",
 	backends = { LoggingProtocolModule.TelemetryBackends.Points },
@@ -70,41 +74,41 @@ local config3 = {
 	lastUpdated = { 26, 11, 3 }
 }
 
-local function _()
-	-- upvalues: Default1 (copy), config (copy)
-	Default1:logRobloxTelemetryCounter(config)
+local function logReportImmersiveBrandedAdTotalCounter() --[[ Line: 93 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Default1 (copy), Data (copy)
+	Default1:logRobloxTelemetryCounter(Data)
 end
 
-local _ = function()
-	-- upvalues: Default1 (copy), config1 (copy)
-	Default1:logRobloxTelemetryCounter(config1)
+local function logReportImmersiveBrandedAdSuccessCounter() --[[ Line: 97 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Default1 (copy), Data1 (copy)
+	Default1:logRobloxTelemetryCounter(Data1)
 end
 
-local _ = function(Reason)
-	-- upvalues: Default1 (copy), config2 (copy)
-	Default1:logRobloxTelemetryCounter(config2, 1, { reason = Reason })
+local function logReportImmersiveBrandedAdFailureCounter(Reason) --[[ Line: 101 | Recovered 4 calls inlined by the compiler ]]
+	-- upvalues: Default1 (copy), Data2 (copy)
+	Default1:logRobloxTelemetryCounter(Data2, 1, { reason = Reason })
 end
 
 local function logReportImmersiveBrandedAdHttpFailureEvent(Text: string)
-	-- upvalues: Default1 (copy), config3 (copy)
-	local t = {}
+	-- upvalues: Default1 (copy), Data3 (copy)
+	local T = {}
 	
 	if type(Text) == "string" then
-		t.error = Text:sub(1, 500)
+		T.error = Text:sub(1, 500)
 	elseif type(Text) == "table" then
 		if Text.Body and type(Text.Body) == "string" then
-			t.body = Text.Body:sub(1, 500)
+			T.body = Text.Body:sub(1, 500)
 		end
 		if Text.StatusCode and type(Text.StatusCode) == "number" then
-			t.statusCode = tostring(Text.StatusCode)
+			T.statusCode = tostring(Text.StatusCode)
 		end
 	end
-	Default1:logRobloxTelemetryEvent(config3, nil, t)
+	Default1:logRobloxTelemetryEvent(Data3, nil, T)
 end
 
 local function sendImmersiveBrandedAdAbuseReport(Callback, p1): boolean
-	-- upvalues: HttpService (copy), Default1 (copy), config2 (copy), NewUrlBuilder2 (copy), config1 (copy), logReportImmersiveBrandedAdHttpFailureEvent (copy)
-	local config = {
+	-- upvalues: HttpService (copy), Default1 (copy), Data2 (copy), NewUrlBuilder2 (copy), Data1 (copy), logReportImmersiveBrandedAdHttpFailureEvent (copy), logReportImmersiveBrandedAdFailureCounter (copy), logReportImmersiveBrandedAdSuccessCounter (copy)
+	local Data = {
 		abuseVector = "ad_v2",
 		targetType = "ad_v2",
 		category = p1.reason,
@@ -114,33 +118,33 @@ local function sendImmersiveBrandedAdAbuseReport(Callback, p1): boolean
 		targetIdStr = `immersiveBrandedAd/{p1.immersiveBrandedAdId}`
 	}
 	local Success, Result = pcall(function()
-		-- upvalues: HttpService (upval), config (copy)
-		return HttpService:JSONEncode(config)
+		-- upvalues: HttpService (upval), Data (copy)
+		return HttpService:JSONEncode(Data)
 	end)
 	
 	if Success then
 		task.spawn(function()
-			-- upvalues: NewUrlBuilder2 (upval), Callback (copy), Result (copy), Default1 (upval), config1 (upval), config2 (upval), logReportImmersiveBrandedAdHttpFailureEvent (upval)
+			-- upvalues: NewUrlBuilder2 (upval), Callback (copy), Result (copy), Default1 (upval), Data1 (upval), Data2 (upval), logReportImmersiveBrandedAdHttpFailureEvent (upval), logReportImmersiveBrandedAdSuccessCounter (upval), logReportImmersiveBrandedAdFailureCounter (upval)
 			Callback(NewUrlBuilder2(), "POST", { postBody = Result }):andThen(function(_)
-				-- upvalues: Default1 (upval), config1 (upval)
-				Default1:logRobloxTelemetryCounter(config1)
+				-- upvalues: Default1 (upval), Data1 (upval), logReportImmersiveBrandedAdSuccessCounter (upval)
+				logReportImmersiveBrandedAdSuccessCounter()
 			end, function(p2)
-				-- upvalues: Default1 (upval), config2 (upval), logReportImmersiveBrandedAdHttpFailureEvent (upval)
-				Default1:logRobloxTelemetryCounter(config2, 1, { reason = "http" })
+				-- upvalues: Default1 (upval), Data2 (upval), logReportImmersiveBrandedAdHttpFailureEvent (upval), logReportImmersiveBrandedAdFailureCounter (upval)
+				logReportImmersiveBrandedAdFailureCounter("http")
 				logReportImmersiveBrandedAdHttpFailureEvent(p2)
 			end)
 		end)
 		
 		return true
 	else
-		Default1:logRobloxTelemetryCounter(config2, 1, { reason = "jsonEncode" })
+		logReportImmersiveBrandedAdFailureCounter("jsonEncode")
 		
 		return false
 	end
 end
 
 local function ImmersiveBrandedAdReportAdDialog(p1)
-	-- upvalues: UseRoactServiceFunction (copy), RoactServiceTagsModule (copy), ReactModule (copy), UseLocalizationFunction (copy), UseAppPolicyFunction (copy), NewUrlBuilder1 (copy), UrlBuilder (copy), NewUrlBuilder (copy), Default (copy), AdsInteractivityTelemetryModule (copy), View (copy), Button (copy), ButtonVariant (copy), InputSize (copy), RunService (copy), Default1 (copy), config (copy), config2 (copy), sendImmersiveBrandedAdAbuseReport (copy), ScreenshotModule (copy), DefaultTwoStepReportFlowModule (copy), ReportCategories (copy)
+	-- upvalues: UseRoactServiceFunction (copy), RoactServiceTagsModule (copy), ReactModule (copy), UseLocalizationFunction (copy), UseAppPolicyFunction (copy), NewUrlBuilder1 (copy), UrlBuilder (copy), NewUrlBuilder (copy), Default (copy), AdsInteractivityTelemetryModule (copy), View (copy), Button (copy), ButtonVariant (copy), InputSize (copy), RunService (copy), Default1 (copy), Data (copy), Data2 (copy), sendImmersiveBrandedAdAbuseReport (copy), ScreenshotModule (copy), DefaultTwoStepReportFlowModule (copy), ReportCategories (copy), logReportImmersiveBrandedAdTotalCounter (copy), logReportImmersiveBrandedAdFailureCounter (copy)
 	local ImmersiveBrandedAdId = p1.immersiveBrandedAdId
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactServiceTagsModule.RoactNetworking)
 	local UseRefResult = ReactModule.useRef(nil)
@@ -176,15 +180,15 @@ local function ImmersiveBrandedAdReportAdDialog(p1)
 		})
 	end, { UseResult, UseLocalizationResult.LinkText })
 	local UseResult2 = ReactModule.useCallback(function(Reason, Comment)
-		-- upvalues: RunService (upval), Default1 (upval), config (upval), config2 (upval), UseRefResult (copy), sendImmersiveBrandedAdAbuseReport (upval), UseRoactServiceResult (copy), ImmersiveBrandedAdId (copy)
+		-- upvalues: RunService (upval), Default1 (upval), Data (upval), Data2 (upval), UseRefResult (copy), sendImmersiveBrandedAdAbuseReport (upval), UseRoactServiceResult (copy), ImmersiveBrandedAdId (copy), logReportImmersiveBrandedAdTotalCounter (upval), logReportImmersiveBrandedAdFailureCounter (upval)
 		if RunService:IsStudio() or _G.__TESTEZ_RUNNING_TEST__ or _G.__TEST_SUITE_PACKAGE__ then
 			return true
 		end
-		Default1:logRobloxTelemetryCounter(config)
+		logReportImmersiveBrandedAdTotalCounter()
 		local LocalPlayer = game:GetService("Players").LocalPlayer
 		
 		if not LocalPlayer then
-			Default1:logRobloxTelemetryCounter(config2, 1, { reason = "noPlayer" })
+			logReportImmersiveBrandedAdFailureCounter("noPlayer")
 			
 			return false
 		elseif UseRefResult.current then
@@ -197,7 +201,7 @@ local function ImmersiveBrandedAdReportAdDialog(p1)
 				placeId = game.PlaceId
 			}))
 		else
-			Default1:logRobloxTelemetryCounter(config2, 1, { reason = "noScreenshot" })
+			logReportImmersiveBrandedAdFailureCounter("noScreenshot")
 			
 			return false
 		end
@@ -216,29 +220,33 @@ local function ImmersiveBrandedAdReportAdDialog(p1)
 		end)
 	end, {})
 	
-	return if UseStateResult then ReactModule.createElement(ReactModule.Fragment, {}, {
-		modal = ReactModule.createElement("TextButton", {
-			Text = "",
-			BackgroundTransparency = 1,
-			Modal = true,
-			Size = UDim2.new(0, 0, 0, 0)
-		}),
-		abuseReportFlow = ReactModule.createElement(DefaultTwoStepReportFlowModule, {
-			analyticsContext = "Ad",
-			isReportCategoryReadonly = true,
-			onCloseProps = { hasPreviousSteps = false, onAbandon = p1.onDismiss },
-			onSubmitProps = { hasNextSteps = false, onSubmit = UseResult2 },
-			onComplete = p1.onDismiss,
-			reportCategories = ReportCategories,
-			reportCategoryDefaultKey = ReportCategories[1].value,
-			localizationKeys = {
-				formTitle = "CoreScripts.Ads.Label.ReportAd",
-				completeTitle = "Feature.ReportAbuse.Title.SelectInSceneThankYou",
-				completeDescription = "Feature.ReportAbuse.Label.SelectInSceneComplete"
-			},
-			footerContent = if UseAppPolicyResult then UseResult1 else nil
+	if UseStateResult then
+		return ReactModule.createElement(ReactModule.Fragment, {}, {
+			modal = ReactModule.createElement("TextButton", {
+				Text = "",
+				BackgroundTransparency = 1,
+				Modal = true,
+				Size = UDim2.new(0, 0, 0, 0)
+			}),
+			abuseReportFlow = ReactModule.createElement(DefaultTwoStepReportFlowModule, {
+				analyticsContext = "Ad",
+				isReportCategoryReadonly = true,
+				onCloseProps = { hasPreviousSteps = false, onAbandon = p1.onDismiss },
+				onSubmitProps = { hasNextSteps = false, onSubmit = UseResult2 },
+				onComplete = p1.onDismiss,
+				reportCategories = ReportCategories,
+				reportCategoryDefaultKey = ReportCategories[1].value,
+				localizationKeys = {
+					formTitle = "CoreScripts.Ads.Label.ReportAd",
+					completeTitle = "Feature.ReportAbuse.Title.SelectInSceneThankYou",
+					completeDescription = "Feature.ReportAbuse.Label.SelectInSceneComplete"
+				},
+				footerContent = if UseAppPolicyResult then UseResult1 else nil
+			})
 		})
-	}) else nil
+	else
+		return nil
+	end
 end
 
 return function(p1)

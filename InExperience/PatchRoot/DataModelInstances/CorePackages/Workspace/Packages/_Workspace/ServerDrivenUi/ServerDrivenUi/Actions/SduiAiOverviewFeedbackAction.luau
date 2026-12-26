@@ -1,11 +1,15 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local CentralOverlayModule = require(Parent.CentralOverlay)
 local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
+local FoundationModule = require(Parent.Foundation)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local UserSignalsModule = require(Parent.UserSignals)
-local ButtonVariant = require(Parent.Foundation).Enums.ButtonVariant
+local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local CentralOverlayType = RobloxAppEnumsModule.CentralOverlayType
 local SetCentralOverlayFunction = CentralOverlayModule.Actions.SetCentralOverlay
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -16,12 +20,12 @@ local UserSignalTypes = UserSignalsModule.UserSignalTypes
 local AiOverviewSentimentFunction = DiscoveryAnalyticsModule.Events.aiOverviewSentiment
 local AiOverviewExplicitFeedbackFunction = DiscoveryAnalyticsModule.Events.aiOverviewExplicitFeedback
 local AiOverviewSentiment = DiscoveryAnalyticsModule.Constants.AiOverviewSentiment
-local config = {
+local Set = {
 	[AiOverviewSentiment.ThumbsUp] = true,
 	[AiOverviewSentiment.ThumbsDown] = true
 }
 
-local function _(p1, Message, PropName)
+local function reportInvalidParam(p1, Message, PropName)
 	-- upvalues: SduiErrorType (copy), SduiActionType (copy)
 	p1.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 		name = SduiActionType.AiOverviewFeedback,
@@ -60,7 +64,7 @@ local function sendUserSignal(p1, Networking, SearchSessionId, Unknown, AiOvervi
 end
 
 return function(p1, p2, p3, _)
-	-- upvalues: SduiErrorType (copy), SduiActionType (copy), config (copy), FindAnalyticsFieldInAncestorsFunction (copy), sendUserSignal (copy), UserSignalTypes (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), ButtonVariant (copy), AiOverviewExplicitFeedbackFunction (copy), AiOverviewSentimentFunction (copy)
+	-- upvalues: SduiErrorType (copy), SduiActionType (copy), Set (copy), FindAnalyticsFieldInAncestorsFunction (copy), sendUserSignal (copy), UserSignalTypes (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), ButtonVariant (copy), AiOverviewExplicitFeedbackFunction (copy), AiOverviewSentimentFunction (copy)
 	local ActionParams = if p1 then p1.actionParams else nil
 	
 	if ActionParams == nil then
@@ -74,7 +78,7 @@ return function(p1, p2, p3, _)
 	end
 	local Sentiment = ActionParams.sentiment
 	
-	if typeof(Sentiment) == "string" and config[Sentiment] then
+	if typeof(Sentiment) == "string" and Set[Sentiment] then
 		local ProductSurface = ActionParams.productSurface
 		local ProductSurface1 = if typeof(ProductSurface) == "string" and ProductSurface ~= "" then ProductSurface else "Unknown"
 		local SearchSessionId = FindAnalyticsFieldInAncestorsFunction("searchSessionId", p2) or ""
@@ -122,8 +126,6 @@ return function(p1, p2, p3, _)
 						searchSessionId = SearchSessionId,
 						query = SearchQuery
 					}, AppPage)
-					
-					return
 				end
 			end
 		}))
@@ -133,8 +135,6 @@ return function(p1, p2, p3, _)
 			query = SearchQuery,
 			universeIds = UniverseIds
 		}, AppPage)
-		
-		return
 	else
 		p3.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			propName = "sentiment",

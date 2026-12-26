@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local FoundationModule = require(AvatarWorkshop.Parent.Foundation)
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 local InventoryPagesDataModule = require(AvatarWorkshop.Constants.InventoryPagesData)
@@ -17,29 +20,29 @@ local function getSlotAssetIds(p1, p2)
 	if EquippedAssetTypes == nil then
 		return {}
 	end
-	local List = {}
+	local Numbers = {}
 	
-	for _, value in GetEquippedAssetIdsOfTypesModule(p2, EquippedAssetTypes) do
-		local Number: number? = tonumber(value)
+	for _, Value in GetEquippedAssetIdsOfTypesModule(p2, EquippedAssetTypes) do
+		local Number: number? = tonumber(Value)
 		
 		if Number then
-			table.insert(List, Number)
+			table.insert(Numbers, Number)
 		end
 	end
-	return List
+	return Numbers
 end
 
 return function(p3, p4)
 	-- upvalues: InventorySlotsDataModule (copy), CirclePlus (copy), BodyPartColorsModule (copy), getSlotAssetIds (copy)
 	local InventorySlotsDataModuleEntry = InventorySlotsDataModule[p3]
 	local PlaceholderIcon = if InventorySlotsDataModuleEntry then InventorySlotsDataModuleEntry.placeholderIcon else CirclePlus
-	local config = {
+	local Data = {
 		slotType = "Asset",
 		content = { placeholderIcon = PlaceholderIcon }
 	}
 	
 	if p4 == nil then
-		return { config }
+		return { Data }
 	end
 	if InventorySlotsDataModuleEntry and InventorySlotsDataModuleEntry.showsBody then
 		local HumanoidDescription = p4.humanoidDescription
@@ -71,14 +74,14 @@ return function(p3, p4)
 	local SlotAssetIds = getSlotAssetIds(p3, p4)
 	
 	if #SlotAssetIds == 0 then
-		return { config }
+		return { Data }
 	end
 	local List = {}
 	
-	for _, slotAssetId in SlotAssetIds do
+	for _, SlotAssetId in SlotAssetIds do
 		table.insert(List, {
 			slotType = "Asset",
-			content = { assetId = slotAssetId, placeholderIcon = PlaceholderIcon }
+			content = { assetId = SlotAssetId, placeholderIcon = PlaceholderIcon }
 		})
 	end
 	return List

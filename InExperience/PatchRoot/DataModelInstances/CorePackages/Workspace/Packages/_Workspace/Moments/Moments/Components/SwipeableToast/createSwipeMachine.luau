@@ -1,21 +1,24 @@
-﻿local _ = require(script.Parent.swipeMath)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local _ = require(script.Parent.swipeMath)
 
 return function(ReducedMotion)
-	local v1 = "idle"
+	local Str = "idle"
 	local Flag = false
 	local Flag1 = false
 	local ReducedMotion1 = ReducedMotion
 	
 	local function arrive(List)
-		-- upvalues: v1 (ref)
-		if v1 == "entering" or v1 == "settling" then
-			v1 = "resting"
+		-- upvalues: Str (ref)
+		if Str == "entering" or Str == "settling" then
+			Str = "resting"
 			table.insert(List, { kind = "restartTimer" })
 			
 			return
 		end
-		if v1 == "leaving" then
-			v1 = "gone"
+		if Str == "leaving" then
+			Str = "gone"
 			table.insert(List, { kind = "exited" })
 		end
 	end
@@ -25,8 +28,6 @@ return function(ReducedMotion)
 		if ReducedMotion1 then
 			table.insert(List, { kind = "jump", target = Target })
 			arrive(List)
-			
-			return
 		else
 			table.insert(List, {
 				kind = "spring",
@@ -36,7 +37,7 @@ return function(ReducedMotion)
 		end
 	end
 	
-	local function _(List)
+	local function collapse(List) --[[ Line: 87 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Flag1 (ref)
 		if Flag1 then
 			Flag1 = false
@@ -46,8 +47,8 @@ return function(ReducedMotion)
 	
 	return {
 		getPhase = function()
-			-- upvalues: v1 (ref)
-			return v1
+			-- upvalues: Str (ref)
+			return Str
 		end,
 		isExpanded = function()
 			-- upvalues: Flag1 (ref)
@@ -58,41 +59,41 @@ return function(ReducedMotion)
 			ReducedMotion1 = Value
 		end,
 		start = function()
-			-- upvalues: v1 (ref), ReducedMotion1 (ref), moveTo (copy)
-			local List = {}
+			-- upvalues: Str (ref), ReducedMotion1 (ref), moveTo (copy)
+			local JumpInfos = {}
 			
-			if v1 ~= "idle" then
-				return List
+			if Str ~= "idle" then
+				return JumpInfos
 			end
-			v1 = "entering"
+			Str = "entering"
 			
 			if not ReducedMotion1 then
-				table.insert(List, { kind = "jump", target = "exit" })
+				table.insert(JumpInfos, { kind = "jump", target = "exit" })
 			end
-			moveTo(List, "rest", false)
+			moveTo(JumpInfos, "rest", false)
 			
-			return List
+			return JumpInfos
 		end,
 		press = function()
-			-- upvalues: Flag (ref), v1 (ref)
-			local List = {}
+			-- upvalues: Flag (ref), Str (ref)
+			local StopSpringInfos = {}
 			
-			if Flag or v1 == "idle" or v1 == "leaving" or v1 == "gone" then
-				return List
+			if Flag or Str == "idle" or Str == "leaving" or Str == "gone" then
+				return StopSpringInfos
 			end
 			Flag = true
 			
-			if v1 == "entering" or v1 == "settling" then
-				table.insert(List, { kind = "stopSpring" })
+			if Str == "entering" or Str == "settling" then
+				table.insert(StopSpringInfos, { kind = "stopSpring" })
 			end
-			return List
+			return StopSpringInfos
 		end,
 		scroll = function()
-			-- upvalues: Flag (ref), Flag1 (ref), v1 (ref)
+			-- upvalues: Flag (ref), Flag1 (ref), Str (ref)
 			local List = {}
 			
 			if Flag and not Flag1 then
-				v1 = "dragging"
+				Str = "dragging"
 				Flag1 = true
 				table.insert(List, { kind = "expand" })
 				table.insert(List, { kind = "pauseTimer" })
@@ -103,58 +104,51 @@ return function(ReducedMotion)
 			end
 		end,
 		release = function(p1)
-			-- upvalues: Flag (ref), v1 (ref), Flag1 (ref), moveTo (copy)
-			local List = {}
+			-- upvalues: Flag (ref), Str (ref), Flag1 (ref), moveTo (copy), collapse (copy)
+			local DismissInfos = {}
 			
 			if not Flag then
-				return List
+				return DismissInfos
 			end
 			Flag = false
 			
-			if v1 == "dragging" then
-				if Flag1 then
-					Flag1 = false
-					table.insert(List, { kind = "collapse" })
-				end
+			if Str == "dragging" then
+				collapse(DismissInfos)
 				if p1 == "dismiss" then
-					v1 = "leaving"
-					table.insert(List, { kind = "dismiss" })
-					moveTo(List, "exit", true)
+					Str = "leaving"
+					table.insert(DismissInfos, { kind = "dismiss" })
+					moveTo(DismissInfos, "exit", true)
 					
-					return List
+					return DismissInfos
 				else
-					v1 = "settling"
-					moveTo(List, "rest", true)
+					Str = "settling"
+					moveTo(DismissInfos, "rest", true)
 					
-					return List
+					return DismissInfos
 				end
 			else
-				if v1 == "entering" or v1 == "settling" then
-					moveTo(List, "rest", false)
+				if Str == "entering" or Str == "settling" then
+					moveTo(DismissInfos, "rest", false)
 				end
-				return List
+				return DismissInfos
 			end
 		end,
 		requestExit = function()
-			-- upvalues: v1 (ref), Flag (ref), Flag1 (ref), moveTo (copy)
+			-- upvalues: Str (ref), Flag (ref), Flag1 (ref), moveTo (copy), collapse (copy)
 			local List = {}
 			
-			if v1 == "leaving" or v1 == "gone" then
+			if Str == "leaving" or Str == "gone" then
 				return List
 			end
-			if v1 == "idle" then
-				v1 = "gone"
+			if Str == "idle" then
+				Str = "gone"
 				table.insert(List, { kind = "exited" })
 				
 				return List
 			end
 			Flag = false
-			
-			if Flag1 then
-				Flag1 = false
-				table.insert(List, { kind = "collapse" })
-			end
-			v1 = "leaving"
+			collapse(List)
+			Str = "leaving"
 			table.insert(List, { kind = "pauseTimer" })
 			moveTo(List, "exit", false)
 			
@@ -162,12 +156,12 @@ return function(ReducedMotion)
 		end,
 		settled = function()
 			-- upvalues: Flag (ref), arrive (copy)
-			local t = {}
+			local T = {}
 			
 			if not Flag then
-				arrive(t)
+				arrive(T)
 			end
-			return t
+			return T
 		end
 	}
 end

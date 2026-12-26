@@ -1,73 +1,68 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("UserProfiles").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local SignalsModule = require(script:FindFirstAncestor("UserProfiles").Parent.Signals)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
-local t = {}
+local T = {}
 local GetResult = require(script.Parent.UserProfileStore).get()
 
-local function _(Key)
-	-- upvalues: t (ref), CreateSignalFunction (copy)
-	if not t[Key] then
+local function getOrCreateUserSignal(Key) --[[ Line: 22 | Recovered 3 calls inlined by the compiler ]]
+	-- upvalues: T (ref), CreateSignalFunction (copy)
+	if not T[Key] then
 		local Signal, Signal2 = CreateSignalFunction(false)
-		t[Key] = { getter = Signal, setter = Signal2 }
+		T[Key] = { getter = Signal, setter = Signal2 }
 	end
-	return t[Key]
+	return T[Key]
 end
 
-local function hasUserVerifiedBadge(Key, p1)
+local function hasUserVerifiedBadge(p1, p2)
 	-- upvalues: GetResult (copy)
-	local Success, Result = pcall(GetResult.fetchNamesByUserIds({ (tostring(Key)) }), p1)
+	local Success, Result = pcall(GetResult.fetchNamesByUserIds({ (tostring(p1)) }), p2)
 	
 	if not Success then
 		Result = { status = "failed", data = {} }
 	end
-	return if Result.status == "success" and #Result.data > 0 and Result.data[1].getIsVerified then Result.data[1].getIsVerified(p1) else false
+	if Result.status == "success" and #Result.data > 0 and Result.data[1].getIsVerified then
+		return Result.data[1].getIsVerified(p2)
+	else
+		return false
+	end
 end
 
-local config = {
-	setBadgeVisibility = function(Key, p1)
-		-- upvalues: t (ref), CreateSignalFunction (copy)
-		if not t[Key] then
-			local Signal, Signal2 = CreateSignalFunction(false)
-			t[Key] = { getter = Signal, setter = Signal2 }
-		end
-		t[Key].setter(p1)
+local Methods = {
+	setBadgeVisibility = function(p1, p2)
+		-- upvalues: T (ref), CreateSignalFunction (copy), getOrCreateUserSignal (copy)
+		getOrCreateUserSignal(p1).setter(p2)
 	end,
-	getBadgeVisibilitySignal = function(Key)
-		-- upvalues: t (ref), CreateSignalFunction (copy), CreateComputedFunction (copy), hasUserVerifiedBadge (copy)
-		if not t[Key] then
-			local Signal, Signal2 = CreateSignalFunction(false)
-			t[Key] = { getter = Signal, setter = Signal2 }
-		end
-		local Entry = t[Key]
+	getBadgeVisibilitySignal = function(p1)
+		-- upvalues: T (ref), CreateSignalFunction (copy), CreateComputedFunction (copy), hasUserVerifiedBadge (copy), getOrCreateUserSignal (copy)
+		local OrCreateUserSignal = getOrCreateUserSignal(p1)
 		
-		return CreateComputedFunction(function(p1)
-			-- upvalues: hasUserVerifiedBadge (upval), Key (copy), Entry (copy)
-			local Ter = Entry.getter(p1)
+		return CreateComputedFunction(function(p2)
+			-- upvalues: hasUserVerifiedBadge (upval), p1 (copy), OrCreateUserSignal (copy)
+			local HasUserVerifiedBadge = hasUserVerifiedBadge(p1, p2)
+			local Ter = OrCreateUserSignal.getter(p2)
 			
-			return hasUserVerifiedBadge(Key, p1) and Ter
+			return HasUserVerifiedBadge and Ter
 		end)
 	end,
-	isBadgeVisible = function(Key)
-		-- upvalues: hasUserVerifiedBadge (copy), t (ref), CreateSignalFunction (copy)
-		local HasUserVerifiedBadge = hasUserVerifiedBadge(Key, false)
-		
-		if not t[Key] then
-			local Signal, Signal2 = CreateSignalFunction(false)
-			t[Key] = { getter = Signal, setter = Signal2 }
-		end
-		local Ter = t[Key].getter(false)
+	isBadgeVisible = function(p1)
+		-- upvalues: hasUserVerifiedBadge (copy), T (ref), CreateSignalFunction (copy), getOrCreateUserSignal (copy)
+		local HasUserVerifiedBadge = hasUserVerifiedBadge(p1, false)
+		local Ter = getOrCreateUserSignal(p1).getter(false)
 		
 		return HasUserVerifiedBadge and Ter
 	end,
 	reset = function()
-		-- upvalues: t (ref)
-		t = {}
+		-- upvalues: T (ref)
+		T = {}
 	end
 }
 
 return {
 	get = function()
-		-- upvalues: config (copy)
-		return config
+		-- upvalues: Methods (copy)
+		return Methods
 	end
 }

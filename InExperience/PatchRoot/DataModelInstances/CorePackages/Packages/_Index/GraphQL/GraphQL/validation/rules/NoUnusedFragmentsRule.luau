@@ -1,4 +1,7 @@
-﻿local GraphQLError = require(script.Parent.Parent.Parent.error.GraphQLError).GraphQLError
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local GraphQLError = require(script.Parent.Parent.Parent.error.GraphQLError).GraphQLError
 
 return {
 	NoUnusedFragmentsRule = function(p1)
@@ -22,18 +25,18 @@ return {
 			Document = {
 				leave = function()
 					-- upvalues: List (copy), p1 (copy), List1 (copy), GraphQLError (upval)
-					local t = {}
+					local T = {}
 					
-					for _, value in ipairs(List) do
-						for _, recursivelyReferencedFragment in ipairs(p1:getRecursivelyReferencedFragments(value)) do
-							t[recursivelyReferencedFragment.name.value] = true
+					for _, Value in ipairs(List) do
+						for _, RecursivelyReferencedFragment in ipairs(p1:getRecursivelyReferencedFragments(Value)) do
+							T[RecursivelyReferencedFragment.name.value] = true
 						end
 					end
-					for _, value1 in ipairs(List1) do
-						local Value = value1.name.value
+					for _, Value2 in ipairs(List1) do
+						local Value1 = Value2.name.value
 						
-						if t[Value] ~= true then
-							p1:reportError(GraphQLError.new(("Fragment \"%s\" is never used."):format(Value), value1))
+						if T[Value1] ~= true then
+							p1:reportError(GraphQLError.new(("Fragment \"%s\" is never used."):format(Value1), Value2))
 						end
 					end
 				end

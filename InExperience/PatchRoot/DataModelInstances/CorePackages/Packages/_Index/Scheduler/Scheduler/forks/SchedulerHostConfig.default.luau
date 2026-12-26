@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Object = LuauPolyfillModule.Object
@@ -8,7 +11,7 @@ local ErrorToStringFunction = SharedModule.errorToString
 local DescribeError = SharedModule.describeError
 local SafeFlagsModule = require(Parent.SafeFlags)
 
-local function GetCurrentTime(): number
+local function GetCurrentTime(): number --[[ Line: 22 | Recovered 7 calls inlined by the compiler ]]
 	return os.clock() * 1000
 end
 
@@ -26,16 +29,16 @@ local TargetMsByHeartbeatDelta = SafeFlagsModule.createGetFFlag("ReactSchedulerS
 local NumberOfLookbackFrames = SafeFlagsModule.createGetFInt("ReactSchedulerNumberOfLookbackFrames", 1)()
 local LookbackUseRingBuffer = SafeFlagsModule.createGetFFlag("ReactSchedulerLookbackUseRingBuffer")()
 local Flag1 = false
-local ScaledClockTime = 0
+local v1 = 0
 local MinValue = 1000 / DesiredFrameRate
 local MaxValue = 1000 / MinimumFrameRate
 local ClampedValue: number = MinValue
 local Value: number = ClampedValue
 local HeartbeatConnection = nil
 local Buffer = if LookbackUseRingBuffer then table.create(NumberOfLookbackFrames) else nil
-local v1 = 1
+local A = 1
 
-local function _()
+local function resetFrameBudgets()
 	-- upvalues: MinValue (ref), DesiredFrameRate (ref), MaxValue (ref), MinimumFrameRate (ref), ClampedValue (ref), Value (ref)
 	MinValue = 1000 / DesiredFrameRate
 	MaxValue = 1000 / MinimumFrameRate
@@ -43,109 +46,78 @@ local function _()
 	Value = ClampedValue
 end
 
-local _ = function()
-	-- upvalues: HeartbeatConnection (ref), NumberOfLookbackFrames (ref), LookbackUseRingBuffer (ref), Buffer (copy), v1 (ref), Value (ref), ClampedValue (ref), MinValue (ref), MaxValue (ref)
+local function createHeartbeatConnection() --[[ Line: 78 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: HeartbeatConnection (ref), NumberOfLookbackFrames (ref), LookbackUseRingBuffer (ref), Buffer (copy), A (ref), Value (ref), ClampedValue (ref), MinValue (ref), MaxValue (ref)
 	if HeartbeatConnection then
 		HeartbeatConnection:Disconnect()
 	end
 	HeartbeatConnection = game:GetService("RunService").Heartbeat:Connect(function(DeltaTime: number)
-		-- upvalues: NumberOfLookbackFrames (upval), LookbackUseRingBuffer (upval), Buffer (upval), v1 (upval), Value (upval), ClampedValue (upval), MinValue (upval), MaxValue (upval)
-		if NumberOfLookbackFrames <= 1 then
-			ClampedValue = math.clamp(DeltaTime * 1000, MinValue, MaxValue)
-			
-			return
-		end
-		if LookbackUseRingBuffer then
-			Buffer[v1] = DeltaTime * 1000
-			v1 = v1 % NumberOfLookbackFrames + 1
-			local Total = 0
-			local NumberOfLookbackFrames: number = NumberOfLookbackFrames
-			
-			for i = 1, NumberOfLookbackFrames do
-				if Buffer[i] == nil then
-					NumberOfLookbackFrames = i - 1
-					break
-				else
-					Total += Buffer[i]
+		-- upvalues: NumberOfLookbackFrames (upval), LookbackUseRingBuffer (upval), Buffer (upval), A (upval), Value (upval), ClampedValue (upval), MinValue (upval), MaxValue (upval)
+		if NumberOfLookbackFrames > 1 then
+			if LookbackUseRingBuffer then
+				Buffer[A] = DeltaTime * 1000
+				A = A % NumberOfLookbackFrames + 1
+				local Total = 0
+				local NumberOfLookbackFrames1: number = NumberOfLookbackFrames
+				
+				for i = 1, NumberOfLookbackFrames1 do
+					if Buffer[i] == nil then
+						NumberOfLookbackFrames1 = i - 1
+						break
+					else
+						Total += Buffer[i]
+					end
 				end
+				Value = Total / NumberOfLookbackFrames1
+			else
+				local NumberOfLookbackFrames2: number = NumberOfLookbackFrames
+				Value = (Value * (NumberOfLookbackFrames2 - 1) + DeltaTime * 1000) / NumberOfLookbackFrames2
 			end
-			Value = Total / NumberOfLookbackFrames
+			ClampedValue = math.clamp(Value, MinValue, MaxValue)
 		else
-			local NumberOfLookbackFrames1: number = NumberOfLookbackFrames
-			Value = (Value * (NumberOfLookbackFrames1 - 1) + DeltaTime * 1000) / NumberOfLookbackFrames1
+			ClampedValue = math.clamp(DeltaTime * 1000, MinValue, MaxValue)
 		end
-		ClampedValue = math.clamp(Value, MinValue, MaxValue)
 	end)
 end
 
 if TargetMsByHeartbeatDelta then
-	if HeartbeatConnection then
-		HeartbeatConnection:Disconnect()
-	end
-	HeartbeatConnection = game:GetService("RunService").Heartbeat:Connect(function(DeltaTime: number)
-		-- upvalues: NumberOfLookbackFrames (ref), LookbackUseRingBuffer (ref), Buffer (copy), v1 (ref), Value (ref), ClampedValue (ref), MinValue (ref), MaxValue (ref)
-		if NumberOfLookbackFrames <= 1 then
-			ClampedValue = math.clamp(DeltaTime * 1000, MinValue, MaxValue)
-			
-			return
-		end
-		if LookbackUseRingBuffer then
-			Buffer[v1] = DeltaTime * 1000
-			v1 = v1 % NumberOfLookbackFrames + 1
-			local Total = 0
-			local NumberOfLookbackFrames: number = NumberOfLookbackFrames
-			
-			for i = 1, NumberOfLookbackFrames do
-				if Buffer[i] == nil then
-					NumberOfLookbackFrames = i - 1
-					break
-				else
-					Total += Buffer[i]
-				end
-			end
-			Value = Total / NumberOfLookbackFrames
-		else
-			local NumberOfLookbackFrames1: number = NumberOfLookbackFrames
-			Value = (Value * (NumberOfLookbackFrames1 - 1) + DeltaTime * 1000) / NumberOfLookbackFrames1
-		end
-		ClampedValue = math.clamp(Value, MinValue, MaxValue)
-	end)
+	createHeartbeatConnection()
 end
 local function setFrameMarker()
-	-- upvalues: ScaledClockTime (ref)
-	ScaledClockTime = os.clock() * 1000
+	-- upvalues: v1 (ref), GetCurrentTime (copy)
+	v1 = GetCurrentTime()
 end
 
 local ReactSchedulerYieldIntervalResult = ReactSchedulerYieldInterval2()
 local v2 = 0
 
-local _ = function(): boolean
-	-- upvalues: ScaledClockTime (ref), ClampedValue (ref), ReactSchedulerYieldIntervalResult (ref)
-	return ReactSchedulerYieldIntervalResult < ClampedValue - (os.clock() * 1000 - ScaledClockTime)
+local function doesBudgetRemain(): boolean --[[ Line: 198 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: v1 (ref), ClampedValue (ref), ReactSchedulerYieldIntervalResult (ref), GetCurrentTime (copy)
+	return ReactSchedulerYieldIntervalResult < ClampedValue - (GetCurrentTime() - v1)
 end
 
 local function performWorkUntilDeadline()
-	-- upvalues: Callback (ref), v2 (ref), ReactSchedulerYieldIntervalResult (ref), DeferredWork (ref), HeartbeatFrameMarker (ref), Flag1 (ref), ScaledClockTime (ref), ClampedValue (ref), Flag (ref), performWorkUntilDeadline (ref), setFrameMarker (copy), ReactGlobalsModule (copy), DescribeError (copy), ErrorToStringFunction (copy)
+	-- upvalues: Callback (ref), v2 (ref), ReactSchedulerYieldIntervalResult (ref), DeferredWork (ref), HeartbeatFrameMarker (ref), Flag1 (ref), v1 (ref), ClampedValue (ref), Flag (ref), performWorkUntilDeadline (ref), setFrameMarker (copy), ReactGlobalsModule (copy), DescribeError (copy), ErrorToStringFunction (copy), GetCurrentTime (copy), doesBudgetRemain (copy)
 	if Callback == nil then
 		Flag = false
 		
 		return
 	end
-	local ScaledClockTime1 = os.clock() * 1000
-	v2 = ScaledClockTime1 + ReactSchedulerYieldIntervalResult
+	local CurrentTime = GetCurrentTime()
+	v2 = CurrentTime + ReactSchedulerYieldIntervalResult
 	local Flag2 = true
 	
 	if DeferredWork and not HeartbeatFrameMarker and not Flag1 then
-		ScaledClockTime = ScaledClockTime1
+		v1 = CurrentTime
 	end
-	if HeartbeatFrameMarker and Flag1 and ClampedValue - (os.clock() * 1000 - ScaledClockTime) <= ReactSchedulerYieldIntervalResult then
+	if HeartbeatFrameMarker and Flag1 and not doesBudgetRemain() then
 		Flag2 = false
 	end
 	local function doWork()
-		-- upvalues: Callback (upval), Flag2 (ref), ScaledClockTime1 (copy), Flag (upval), DeferredWork (upval), ScaledClockTime (upval), ClampedValue (upval), ReactSchedulerYieldIntervalResult (upval), Flag1 (upval), performWorkUntilDeadline (upval), HeartbeatFrameMarker (upval), setFrameMarker (upval)
-		if Callback(Flag2, ScaledClockTime1) then
+		-- upvalues: Callback (upval), Flag2 (ref), CurrentTime (copy), Flag (upval), DeferredWork (upval), v1 (upval), ClampedValue (upval), ReactSchedulerYieldIntervalResult (upval), Flag1 (upval), performWorkUntilDeadline (upval), HeartbeatFrameMarker (upval), setFrameMarker (upval), GetCurrentTime (upval), doesBudgetRemain (upval)
+		if Callback(Flag2, CurrentTime) then
 			if DeferredWork then
-				if ClampedValue - (os.clock() * 1000 - ScaledClockTime) > ReactSchedulerYieldIntervalResult then
+				if doesBudgetRemain() then
 					Flag1 = true
 					task.defer(performWorkUntilDeadline)
 				else
@@ -184,7 +156,7 @@ local function performWorkUntilDeadline()
 	end
 end
 
-local _ = function(Callback)
+local function wrapPerformWorkWithCoroutine(Callback)
 	local Thread = coroutine.create(function()
 		-- upvalues: Callback (copy)
 		while true do
@@ -206,8 +178,10 @@ end
 local PerformWorkUntilDeadline = performWorkUntilDeadline
 local Thread = coroutine.create(function()
 	-- upvalues: PerformWorkUntilDeadline (copy)
-	local Success, Result = pcall((coroutine.wrap(PerformWorkUntilDeadline)))
-	coroutine.yield(Success, Result)
+	while true do
+		local Success, Result = pcall((coroutine.wrap(PerformWorkUntilDeadline)))
+		coroutine.yield(Success, Result)
+	end
 end)
 
 performWorkUntilDeadline = function()
@@ -238,10 +212,10 @@ return {
 		Callback = nil
 	end,
 	requestHostTimeout = function(Callback, p1)
-		-- upvalues: None (ref), SetTimeoutFunction (copy)
+		-- upvalues: None (ref), SetTimeoutFunction (copy), GetCurrentTime (copy)
 		None = SetTimeoutFunction(function()
-			-- upvalues: Callback (copy)
-			Callback(os.clock() * 1000)
+			-- upvalues: Callback (copy), GetCurrentTime (upval)
+			Callback(GetCurrentTime())
 		end, p1)
 	end,
 	cancelHostTimeout = function()
@@ -250,28 +224,26 @@ return {
 		None = Object.None
 	end,
 	shouldYieldToHost = function(): boolean
-		-- upvalues: v2 (ref)
-		return v2 <= os.clock() * 1000
+		-- upvalues: v2 (ref), GetCurrentTime (copy)
+		return v2 <= GetCurrentTime()
 	end,
 	requestPaint = function() end,
 	getCurrentTime = GetCurrentTime,
-	forceFrameRate = function(p1: number)
+	forceFrameRate = function(A: number)
 		-- upvalues: Console (copy), ReactSchedulerYieldIntervalResult (ref)
-		if p1 < 0 or p1 > 125 then
+		if A < 0 or A > 125 then
 			Console.warn("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported")
 			
 			return
 		end
-		if p1 > 0 then
-			ReactSchedulerYieldIntervalResult = math.floor(1000 / p1)
-			
-			return
+		if A > 0 then
+			ReactSchedulerYieldIntervalResult = math.floor(1000 / A)
 		else
 			ReactSchedulerYieldIntervalResult = 5
 		end
 	end,
 	setSchedulerFlags = function(SchedulerFlags)
-		-- upvalues: ReactSchedulerYieldIntervalResult (ref), DesiredFrameRate (ref), MinValue (ref), MaxValue (ref), MinimumFrameRate (ref), ClampedValue (ref), Value (ref), DeferredWork (ref), HeartbeatFrameMarker (ref), TargetMsByHeartbeatDelta (ref), HeartbeatConnection (ref), NumberOfLookbackFrames (ref), LookbackUseRingBuffer (ref), Buffer (copy), v1 (ref)
+		-- upvalues: ReactSchedulerYieldIntervalResult (ref), DesiredFrameRate (ref), MinValue (ref), MaxValue (ref), MinimumFrameRate (ref), ClampedValue (ref), Value (ref), DeferredWork (ref), HeartbeatFrameMarker (ref), TargetMsByHeartbeatDelta (ref), HeartbeatConnection (ref), NumberOfLookbackFrames (ref), LookbackUseRingBuffer (ref), Buffer (copy), A (ref), createHeartbeatConnection (copy)
 		if SchedulerFlags.yieldInterval ~= nil then
 			ReactSchedulerYieldIntervalResult = SchedulerFlags.yieldInterval
 		end
@@ -299,37 +271,7 @@ return {
 			TargetMsByHeartbeatDelta = SchedulerFlags.targetMsByHeartbeatDelta
 			
 			if SchedulerFlags.targetMsByHeartbeatDelta then
-				if HeartbeatConnection then
-					HeartbeatConnection:Disconnect()
-				end
-				HeartbeatConnection = game:GetService("RunService").Heartbeat:Connect(function(DeltaTime: number)
-					-- upvalues: NumberOfLookbackFrames (upval), LookbackUseRingBuffer (upval), Buffer (upval), v1 (upval), Value (upval), ClampedValue (upval), MinValue (upval), MaxValue (upval)
-					if NumberOfLookbackFrames <= 1 then
-						ClampedValue = math.clamp(DeltaTime * 1000, MinValue, MaxValue)
-						
-						return
-					end
-					if LookbackUseRingBuffer then
-						Buffer[v1] = DeltaTime * 1000
-						v1 = v1 % NumberOfLookbackFrames + 1
-						local Total = 0
-						local NumberOfLookbackFrames: number = NumberOfLookbackFrames
-						
-						for i = 1, NumberOfLookbackFrames do
-							if Buffer[i] == nil then
-								NumberOfLookbackFrames = i - 1
-								break
-							else
-								Total += Buffer[i]
-							end
-						end
-						Value = Total / NumberOfLookbackFrames
-					else
-						local NumberOfLookbackFrames1: number = NumberOfLookbackFrames
-						Value = (Value * (NumberOfLookbackFrames1 - 1) + DeltaTime * 1000) / NumberOfLookbackFrames1
-					end
-					ClampedValue = math.clamp(Value, MinValue, MaxValue)
-				end)
+				createHeartbeatConnection()
 			elseif HeartbeatConnection then
 				HeartbeatConnection:Disconnect()
 				HeartbeatConnection = nil

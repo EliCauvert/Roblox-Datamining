@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.3ms ]]
+
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local VoiceChatService = game:GetService("VoiceChatService")
 local Parent = script.Parent.Parent
@@ -9,7 +12,7 @@ local VoiceChat = Modules:WaitForChild("VoiceChat")
 local Flags = Modules:WaitForChild("Flags")
 local Default = require(VoiceChat:WaitForChild("VoiceChatServiceManager")).default
 local ConstantsModule = require(VoiceChat:WaitForChild("Constants"))
-local VOICESTATE = ConstantsModule.VOICE_STATE
+local VoiceState = ConstantsModule.VOICE_STATE
 local VoiceStore = require(Parent1.ExpChat).Stores.GetVoiceStore(false)
 local NewResult = require(Parent1.CoreScriptsInitializer).CoreLogger:new(script.Name)
 local GetFFlagVoiceChatUILoggingModule = require(Flags:WaitForChild("GetFFlagVoiceChatUILogging"))
@@ -22,13 +25,13 @@ local VoiceVolumeControlsEligibility = require(Parent1.VoiceChatCore).VoiceVolum
 local LuaFlagVoiceChatDisableSubscribeRetryForMultistream = game:DefineFastFlag("LuaFlagVoiceChatDisableSubscribeRetryForMultistream", true)
 local VoiceChatMultistreamSubscriptionsEnabledEngineFeature = game:GetEngineFeature("VoiceChatMultistreamSubscriptionsEnabled")
 local ConstantsModule1 = require(Parent.Constants)
-local FRAMEBUFFER = ConstantsModule1.VOICE_CHAT.MIC_ANIMATION.FRAME_BUFFER
-local ICONS = ConstantsModule1.VOICE_CHAT.ICONS
-local VOICEVOLUME = ConstantsModule1.VOICE_CHAT.VOICE_VOLUME
+local FrameBuffer = ConstantsModule1.VOICE_CHAT.MIC_ANIMATION.FRAME_BUFFER
+local Icons = ConstantsModule1.VOICE_CHAT.ICONS
+local VoiceVolume = ConstantsModule1.VOICE_CHAT.VOICE_VOLUME
 local PlayerMuteStatusIcons = Default.PlayerMuteStatusIcons
 
-return ((function()
-	-- upvalues: SignalsModule (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (copy), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (copy), RunService (copy), FRAMEBUFFER (copy), PlayerMuteStatusIcons (copy), Default (copy), VoiceStore (copy), Players (copy), VOICESTATE (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy), ConstantsModule (copy), VOICEVOLUME (copy), LuaFlagVoiceChatDisableSubscribeRetryForMultistream (copy), VoiceChatMultistreamSubscriptionsEnabledEngineFeature (copy), ICONS (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), VoiceVolumeControlsEligibility (copy), VoiceChatService (copy), GetFFlagVoiceChatUILoggingModule (copy), NewResult (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), Parent (copy)
+local function createPeopleVoiceChatStore()
+	-- upvalues: SignalsModule (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (copy), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (copy), RunService (copy), FrameBuffer (copy), PlayerMuteStatusIcons (copy), Default (copy), VoiceStore (copy), Players (copy), VoiceState (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy), ConstantsModule (copy), VoiceVolume (copy), LuaFlagVoiceChatDisableSubscribeRetryForMultistream (copy), VoiceChatMultistreamSubscriptionsEnabledEngineFeature (copy), Icons (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), VoiceVolumeControlsEligibility (copy), VoiceChatService (copy), GetFFlagVoiceChatUILoggingModule (copy), NewResult (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), Parent (copy)
 	local Signal, Signal2 = SignalsModule.createSignal(false)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(false)
 	local Signal3, Signal2_2 = SignalsModule.createSignal(nil)
@@ -46,35 +49,31 @@ return ((function()
 	local Count = 0
 	local RenderSteppedConnection = nil
 	
-	local function _()
-		-- upvalues: RenderSteppedConnection (ref), RunService (upval), Signal4 (copy), Count (ref), FRAMEBUFFER (upval), Signal2_4 (copy), Signal2_5 (copy)
+	local function startMicAnimation() --[[ Line: 109 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: RenderSteppedConnection (ref), RunService (upval), Signal4 (copy), Count (ref), FrameBuffer (upval), Signal2_4 (copy), Signal2_5 (copy)
 		if not RenderSteppedConnection then
 			RenderSteppedConnection = RunService.RenderStepped:Connect(function()
-				-- upvalues: Signal4 (upval), Count (upval), FRAMEBUFFER (upval), Signal2_4 (upval), Signal2_5 (upval)
+				-- upvalues: Signal4 (upval), Count (upval), FrameBuffer (upval), Signal2_4 (upval), Signal2_5 (upval)
 				if Signal4(false) then
 					Count += 1
 					
-					if FRAMEBUFFER < Count then
+					if FrameBuffer < Count then
 						Signal2_4((math.random()))
 						Count = 0
-						
-						return
 					end
 				else
 					Count += 1
 					
-					if FRAMEBUFFER < Count then
+					if FrameBuffer < Count then
 						Signal2_5((math.random()))
 						Count = 0
 					end
 				end
 			end)
-			
-			return
 		end
 	end
 	
-	local _ = function()
+	local function stopMicAnimation() --[[ Line: 135 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: RenderSteppedConnection (ref)
 		if RenderSteppedConnection then
 			RenderSteppedConnection:Disconnect()
@@ -94,7 +93,7 @@ return ((function()
 	end
 	
 	local Computed = SignalsModule.createComputed(function(p1): boolean
-		-- upvalues: Signal (copy), Default (upval), VoiceStore (upval), Players (upval), VOICESTATE (upval)
+		-- upvalues: Signal (copy), Default (upval), VoiceStore (upval), Players (upval), VoiceState (upval)
 		if not Signal(p1) or not Default.voiceUIVisible then
 			return false
 		end
@@ -105,10 +104,10 @@ return ((function()
 		end
 		local Flag = true
 		
-		for i, voiceParticipant in pairs(VoiceParticipants) do
+		for i, VoiceParticipant in pairs(VoiceParticipants) do
 			local Number: number? = tonumber(i)
 			
-			if Number and Players.LocalPlayer and Number ~= Players.LocalPlayer.UserId and voiceParticipant ~= VOICESTATE.LOCAL_MUTED then
+			if Number and Players.LocalPlayer and Number ~= Players.LocalPlayer.UserId and VoiceParticipant ~= VoiceState.LOCAL_MUTED then
 				Flag = false
 				
 				return Flag
@@ -117,7 +116,7 @@ return ((function()
 		return Flag
 	end)
 	local Callback = if FFlagVoiceChatVolumePerUserMuteVolumeSync then function(p2, p3)
-		-- upvalues: Default (upval), Players (upval), ConstantsModule (upval), VOICEVOLUME (upval)
+		-- upvalues: Default (upval), Players (upval), ConstantsModule (upval), VoiceVolume (upval)
 		local Number: number? = tonumber(p2)
 		
 		if not Number then return end
@@ -129,16 +128,16 @@ return ((function()
 			if CoreVoiceManager.muteAllChanged then
 				CoreVoiceManager.muteAllChanged:Fire(false)
 			end
-			local List = {}
+			local UserIds = {}
 			local LocalPlayer = Players.LocalPlayer
 			
-			for _, player in Players:GetPlayers() do
-				if LocalPlayer and player.UserId ~= LocalPlayer.UserId and player.UserId ~= Number then
-					table.insert(List, player.UserId)
+			for _, Player in Players:GetPlayers() do
+				if LocalPlayer and Player.UserId ~= LocalPlayer.UserId and Player.UserId ~= Number then
+					table.insert(UserIds, Player.UserId)
 				end
 			end
-			if #List > 0 then
-				Default:ToggleMuteSome(List, true, ConstantsModule.VOICE_GROUP_TYPE.ALL, ConstantsModule.VOICE_CONTEXT_TYPE.IN_GAME_MENU)
+			if #UserIds > 0 then
+				Default:ToggleMuteSome(UserIds, true, ConstantsModule.VOICE_GROUP_TYPE.ALL, ConstantsModule.VOICE_CONTEXT_TYPE.IN_GAME_MENU)
 			end
 		end
 		Default:ToggleMuteSome({ Number }, p3, ConstantsModule.VOICE_GROUP_TYPE.ALL, ConstantsModule.VOICE_CONTEXT_TYPE.IN_GAME_MENU)
@@ -146,14 +145,14 @@ return ((function()
 		if not p3 then
 			local Player = Players:GetPlayerByUserId(Number)
 			
-			if Player and Player.VoiceChatVolume == VOICEVOLUME.MIN then
-				Player.VoiceChatVolume = VOICEVOLUME.DEFAULT
+			if Player and Player.VoiceChatVolume == VoiceVolume.MIN then
+				Player.VoiceChatVolume = VoiceVolume.DEFAULT
 			end
 		end
 	end else nil
 	
 	local function toggleMuteAll()
-		-- upvalues: Signal (copy), Computed (copy), Default (upval), ConstantsModule (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), Players (upval), VOICEVOLUME (upval)
+		-- upvalues: Signal (copy), Computed (copy), Default (upval), ConstantsModule (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), Players (upval), VoiceVolume (upval)
 		if not Signal(false) then return end
 		local Inverted = not Computed(false)
 		Default:MuteAll(Inverted, ConstantsModule.VOICE_CONTEXT_TYPE.IN_GAME_MENU)
@@ -161,9 +160,9 @@ return ((function()
 		if FFlagVoiceChatVolumePerUserMuteVolumeSync and not Inverted then
 			local LocalPlayer = Players.LocalPlayer
 			
-			for _, player in Players:GetPlayers() do
-				if LocalPlayer and player.UserId ~= LocalPlayer.UserId and player.VoiceChatVolume == VOICEVOLUME.MIN then
-					player.VoiceChatVolume = VOICEVOLUME.DEFAULT
+			for _, Player in Players:GetPlayers() do
+				if LocalPlayer and Player.UserId ~= LocalPlayer.UserId and Player.VoiceChatVolume == VoiceVolume.MIN then
+					Player.VoiceChatVolume = VoiceVolume.DEFAULT
 				end
 			end
 		end
@@ -173,8 +172,6 @@ return ((function()
 		-- upvalues: Signal (copy), Default (upval)
 		if Signal(false) then
 			Default:ToggleMic("InGameMenuPlayers")
-			
-			return
 		end
 	end
 	
@@ -182,36 +179,31 @@ return ((function()
 		-- upvalues: Signal (copy), Default (upval)
 		if Signal(false) then
 			Default:SubscribeRetry(UserId)
-			
-			return
 		end
 	end
 	
 	local function getPlayerMuteState(p4)
-		-- upvalues: SignalsModule (upval), VoiceStore (upval), VOICESTATE (upval)
+		-- upvalues: SignalsModule (upval), VoiceStore (upval), VoiceState (upval)
 		return SignalsModule.createComputed(function(p5): boolean
-			-- upvalues: VoiceStore (upval), p4 (copy), VOICESTATE (upval)
-			local LOCALMUTED = VoiceStore.getOrCreateVoiceState(p4)(p5)
+			-- upvalues: VoiceStore (upval), p4 (copy), VoiceState (upval)
+			local LocalMuted = VoiceStore.getOrCreateVoiceState(p4)(p5)
 			
-			return if LOCALMUTED then LOCALMUTED == VOICESTATE.LOCAL_MUTED or LOCALMUTED == VOICESTATE.MUTED else false
+			return if LocalMuted then LocalMuted == VoiceState.LOCAL_MUTED or LocalMuted == VoiceState.MUTED else false
 		end)
 	end
 	
 	local function togglePlayerMute(UserId)
-		-- upvalues: Signal (copy), Signal1 (copy), Default (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), Callback (ref), VoiceStore (upval), VOICESTATE (upval), ConstantsModule (upval), LuaFlagVoiceChatDisableSubscribeRetryForMultistream (upval), VoiceChatMultistreamSubscriptionsEnabledEngineFeature (upval)
+		-- upvalues: Signal (copy), Signal1 (copy), Default (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), Callback (ref), VoiceStore (upval), VoiceState (upval), ConstantsModule (upval), LuaFlagVoiceChatDisableSubscribeRetryForMultistream (upval), VoiceChatMultistreamSubscriptionsEnabledEngineFeature (upval)
 		if not Signal(false) then return end
 		if not Signal1(false) then return end
 		local Participant = Default.participants[tostring(UserId)]
 		
 		if Participant and Participant.subscriptionCompleted then
 			if FFlagVoiceChatVolumePerUserMuteVolumeSync and Callback then
-				Callback(UserId, not (VoiceStore.getOrCreateVoiceState(UserId)(false) == VOICESTATE.LOCAL_MUTED))
-				
-				return
+				local IsLocalMutedMatch = VoiceStore.getOrCreateVoiceState(UserId)(false) == VoiceState.LOCAL_MUTED
+				Callback(UserId, not IsLocalMutedMatch)
 			else
 				Default:ToggleMutePlayer(tonumber(UserId), ConstantsModule.VOICE_CONTEXT_TYPE.IN_GAME_MENU)
-				
-				return
 			end
 		elseif Participant and Participant.subscriptionFailed then
 			if not LuaFlagVoiceChatDisableSubscribeRetryForMultistream then
@@ -221,13 +213,10 @@ return ((function()
 			end
 			if not VoiceChatMultistreamSubscriptionsEnabledEngineFeature then
 				Default:SubscribeRetry(UserId)
-				
-				return
 			end
 		elseif FFlagVoiceChatVolumePerUserMuteVolumeSync and Callback then
-			Callback(UserId, not (VoiceStore.getOrCreateVoiceState(UserId)(false) == VOICESTATE.LOCAL_MUTED))
-			
-			return
+			local IsLocalMutedMatch = VoiceStore.getOrCreateVoiceState(UserId)(false) == VoiceState.LOCAL_MUTED
+			Callback(UserId, not IsLocalMutedMatch)
 		else
 			Default:ToggleMutePlayer(tonumber(UserId), ConstantsModule.VOICE_CONTEXT_TYPE.IN_GAME_MENU)
 		end
@@ -242,28 +231,36 @@ return ((function()
 	end
 	
 	local function getPlayerAnimatedIcon(p4)
-		-- upvalues: SignalsModule (upval), VoiceStore (upval), ICONS (upval), VOICESTATE (upval), Signal6 (copy)
+		-- upvalues: SignalsModule (upval), VoiceStore (upval), Icons (upval), VoiceState (upval), Signal6 (copy)
 		return SignalsModule.createComputed(function(p5)
-			-- upvalues: VoiceStore (upval), p4 (copy), ICONS (upval), VOICESTATE (upval), Signal6 (upval)
-			local LOCALMUTED = VoiceStore.getOrCreateVoiceState(p4)(p5)
+			-- upvalues: VoiceStore (upval), p4 (copy), Icons (upval), VoiceState (upval), Signal6 (upval)
+			local LocalMuted = VoiceStore.getOrCreateVoiceState(p4)(p5)
 			
-			return if LOCALMUTED then if LOCALMUTED == VOICESTATE.LOCAL_MUTED or LOCALMUTED == VOICESTATE.MUTED then ICONS.MUTED_SPEAKER elseif LOCALMUTED == VOICESTATE.TALKING then string.format(ICONS.ANIMATED_SPEAKER_FORMAT, math.floor(0.5 + 5 * Signal6(p5)) * 20) else ICONS.DEFAULT_SPEAKER else ICONS.DEFAULT_SPEAKER
+			if not LocalMuted then
+				return Icons.DEFAULT_SPEAKER
+			elseif LocalMuted == VoiceState.LOCAL_MUTED or LocalMuted == VoiceState.MUTED then
+				return Icons.MUTED_SPEAKER
+			elseif LocalMuted == VoiceState.TALKING then
+				return string.format(Icons.ANIMATED_SPEAKER_FORMAT, math.floor(0.5 + 5 * Signal6(p5)) * 20)
+			else
+				return Icons.DEFAULT_SPEAKER
+			end
 		end)
 	end
 	
 	local function getPlayerIsLocalMuted(UserId)
-		-- upvalues: SignalsModule (upval), VoiceStore (upval), VOICESTATE (upval)
+		-- upvalues: SignalsModule (upval), VoiceStore (upval), VoiceState (upval)
 		return SignalsModule.createComputed(function(p4): boolean
-			-- upvalues: UserId (copy), VoiceStore (upval), VOICESTATE (upval)
-			return if UserId then VoiceStore.getOrCreateVoiceState(UserId)(p4) == VOICESTATE.LOCAL_MUTED else false
+			-- upvalues: UserId (copy), VoiceStore (upval), VoiceState (upval)
+			return if UserId then VoiceStore.getOrCreateVoiceState(UserId)(p4) == VoiceState.LOCAL_MUTED else false
 		end)
 	end
 	
 	local v3 = if GetFFlagAddPeoplePageCardLayoutFunction() then function(p4)
-		-- upvalues: SignalsModule (upval), VoiceStore (upval), VOICESTATE (upval)
+		-- upvalues: SignalsModule (upval), VoiceStore (upval), VoiceState (upval)
 		return SignalsModule.createComputed(function(p5): boolean
-			-- upvalues: VoiceStore (upval), p4 (copy), VOICESTATE (upval)
-			return VoiceStore.getOrCreateVoiceState(p4)(p5) == VOICESTATE.TALKING
+			-- upvalues: VoiceStore (upval), p4 (copy), VoiceState (upval)
+			return VoiceStore.getOrCreateVoiceState(p4)(p5) == VoiceState.TALKING
 		end)
 	end else nil
 	
@@ -272,27 +269,25 @@ return ((function()
 		if game:IsLoaded() then
 			local Service = Default:getService()
 			Callback1(VoiceVolumeControlsEligibility.isVoiceChatVolumeSliderVisible((p4 or Service and Service.VoiceChatState) == Enum.VoiceChatState.Joined, VoiceChatService.UseNewAudioApi))
-			
-			return
 		else
 			Callback1(false)
 		end
 	end
 	
 	local function getPlayerVoiceVolume(UserId)
-		-- upvalues: FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VOICESTATE (upval), VOICEVOLUME (upval)
+		-- upvalues: FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VoiceState (upval), VoiceVolume (upval)
 		if FFlagVoiceVolumeControlsPerUserPlayerListButton or FFlagVoiceVolumeControlsPerUserPlayerGridMenu then
 			local Player = Players:GetPlayerByUserId(UserId)
 			
 			if Player then
-				return if FFlagVoiceChatVolumePerUserMuteVolumeSync and VoiceStore.getOrCreateVoiceState(UserId)(false) == VOICESTATE.LOCAL_MUTED then VOICEVOLUME.MIN else Player.VoiceChatVolume
+				return if FFlagVoiceChatVolumePerUserMuteVolumeSync and VoiceStore.getOrCreateVoiceState(UserId)(false) == VoiceState.LOCAL_MUTED then VoiceVolume.MIN else Player.VoiceChatVolume
 			end
 		end
-		return VOICEVOLUME.DEFAULT
+		return VoiceVolume.DEFAULT
 	end
 	
 	local function subscribePlayerVoiceVolume(UserId, Callback1)
-		-- upvalues: FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VOICESTATE (upval), VOICEVOLUME (upval), SignalsModule (upval)
+		-- upvalues: FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VoiceState (upval), VoiceVolume (upval), SignalsModule (upval)
 		if not FFlagVoiceVolumeControlsPerUserPlayerListButton and not FFlagVoiceVolumeControlsPerUserPlayerGridMenu then
 			return function() end
 		end
@@ -302,44 +297,54 @@ return ((function()
 			return function() end
 		end
 		local Connection = Player:GetPropertyChangedSignal("VoiceChatVolume"):Connect(function()
-			-- upvalues: Callback1 (copy), UserId (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VOICESTATE (upval), VOICEVOLUME (upval)
-			local DEFAULT = nil
-			repeat
-				if FFlagVoiceVolumeControlsPerUserPlayerListButton or FFlagVoiceVolumeControlsPerUserPlayerGridMenu then
-					local Player = Players:GetPlayerByUserId(UserId)
-					
-					if Player then
-						DEFAULT = if FFlagVoiceChatVolumePerUserMuteVolumeSync and VoiceStore.getOrCreateVoiceState(UserId)(false) == VOICESTATE.LOCAL_MUTED then VOICEVOLUME.MIN else Player.VoiceChatVolume
-						break
-					end
+			-- upvalues: Callback1 (copy), UserId (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VoiceState (upval), VoiceVolume (upval)
+			local Flag = false
+			local Default = nil
+			
+			if FFlagVoiceVolumeControlsPerUserPlayerListButton or FFlagVoiceVolumeControlsPerUserPlayerGridMenu then
+				local Player = Players:GetPlayerByUserId(UserId)
+				
+				if Player then
+					Default = if FFlagVoiceChatVolumePerUserMuteVolumeSync and VoiceStore.getOrCreateVoiceState(UserId)(false) == VoiceState.LOCAL_MUTED then VoiceVolume.MIN else Player.VoiceChatVolume
+				else
+					Flag = true
 				end
-				DEFAULT = VOICEVOLUME.DEFAULT
-			until true
-			Callback1(DEFAULT)
+			else
+				Flag = true
+			end
+			if Flag then
+				Default = VoiceVolume.DEFAULT
+			end
+			Callback1(Default)
 		end)
 		local Callback = nil
 		
 		if FFlagVoiceChatVolumePerUserMuteVolumeSync then
 			local Computed = SignalsModule.createComputed(function(p4): boolean
-				-- upvalues: UserId (copy), VoiceStore (upval), VOICESTATE (upval)
-				return if UserId then VoiceStore.getOrCreateVoiceState(UserId)(p4) == VOICESTATE.LOCAL_MUTED else false
+				-- upvalues: UserId (copy), VoiceStore (upval), VoiceState (upval)
+				return if UserId then VoiceStore.getOrCreateVoiceState(UserId)(p4) == VoiceState.LOCAL_MUTED else false
 			end)
 			Callback = SignalsModule.createEffect(function(p4)
-				-- upvalues: Computed (copy), Callback1 (copy), UserId (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VOICESTATE (upval), VOICEVOLUME (upval)
+				-- upvalues: Computed (copy), Callback1 (copy), UserId (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VoiceState (upval), VoiceVolume (upval)
 				Computed(p4)
-				local DEFAULT = nil
-				repeat
-					if FFlagVoiceVolumeControlsPerUserPlayerListButton or FFlagVoiceVolumeControlsPerUserPlayerGridMenu then
-						local Player = Players:GetPlayerByUserId(UserId)
-						
-						if Player then
-							DEFAULT = if FFlagVoiceChatVolumePerUserMuteVolumeSync and VoiceStore.getOrCreateVoiceState(UserId)(false) == VOICESTATE.LOCAL_MUTED then VOICEVOLUME.MIN else Player.VoiceChatVolume
-							break
-						end
+				local Flag = false
+				local Default = nil
+				
+				if FFlagVoiceVolumeControlsPerUserPlayerListButton or FFlagVoiceVolumeControlsPerUserPlayerGridMenu then
+					local Player = Players:GetPlayerByUserId(UserId)
+					
+					if Player then
+						Default = if FFlagVoiceChatVolumePerUserMuteVolumeSync and VoiceStore.getOrCreateVoiceState(UserId)(false) == VoiceState.LOCAL_MUTED then VoiceVolume.MIN else Player.VoiceChatVolume
+					else
+						Flag = true
 					end
-					DEFAULT = VOICEVOLUME.DEFAULT
-				until true
-				Callback1(DEFAULT)
+				else
+					Flag = true
+				end
+				if Flag then
+					Default = VoiceVolume.DEFAULT
+				end
+				Callback1(Default)
 			end)
 		end
 		return function()
@@ -353,34 +358,30 @@ return ((function()
 	end
 	
 	local function setPlayerVoiceVolume(UserId, Value: number)
-		-- upvalues: FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), Callback (ref), VoiceStore (upval), VOICESTATE (upval), VOICEVOLUME (upval)
+		-- upvalues: FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), Callback (ref), VoiceStore (upval), VoiceState (upval), VoiceVolume (upval)
 		if FFlagVoiceVolumeControlsPerUserPlayerListButton or FFlagVoiceVolumeControlsPerUserPlayerGridMenu then
 			local Player = Players:GetPlayerByUserId(UserId)
 			
 			if not Player then return end
 			if FFlagVoiceChatVolumePerUserMuteVolumeSync and Callback then
-				local IsLOCALMUTEDMatch = VoiceStore.getOrCreateVoiceState(UserId)(false) == VOICESTATE.LOCAL_MUTED
-				local ClampedValue = math.clamp(Value, VOICEVOLUME.MIN, VOICEVOLUME.MAX)
+				local IsLocalMutedMatch = VoiceStore.getOrCreateVoiceState(UserId)(false) == VoiceState.LOCAL_MUTED
+				local ClampedValue = math.clamp(Value, VoiceVolume.MIN, VoiceVolume.MAX)
 				
-				if ClampedValue == VOICEVOLUME.MIN then
-					Player.VoiceChatVolume = VOICEVOLUME.MIN
+				if ClampedValue == VoiceVolume.MIN then
+					Player.VoiceChatVolume = VoiceVolume.MIN
 					
-					if not IsLOCALMUTEDMatch then
+					if not IsLocalMutedMatch then
 						Callback(UserId, true)
-						
-						return
 					end
 				else
 					Player.VoiceChatVolume = ClampedValue
 					
-					if IsLOCALMUTEDMatch then
+					if IsLocalMutedMatch then
 						Callback(UserId, false)
-						
-						return
 					end
 				end
 			else
-				Player.VoiceChatVolume = math.clamp(Value, VOICEVOLUME.MIN, VOICEVOLUME.MAX)
+				Player.VoiceChatVolume = math.clamp(Value, VoiceVolume.MIN, VoiceVolume.MAX)
 			end
 		end
 	end
@@ -396,11 +397,8 @@ return ((function()
 	end
 	
 	local function cleanup()
-		-- upvalues: RenderSteppedConnection (ref), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), v2 (ref), Default (upval), T (copy)
-		if RenderSteppedConnection then
-			RenderSteppedConnection:Disconnect()
-			RenderSteppedConnection = nil
-		end
+		-- upvalues: RenderSteppedConnection (ref), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), v2 (ref), Default (upval), T (copy), stopMicAnimation (copy)
+		stopMicAnimation()
 		if FFlagVoiceVolumeControlsPerUserPlayerListButton or FFlagVoiceVolumeControlsPerUserPlayerGridMenu then
 			if v2 then
 				Default:unsubscribe("OnStateChanged", v2)
@@ -413,11 +411,11 @@ return ((function()
 		end
 	end
 	
-	;(function()
-		-- upvalues: Default (upval), Signal2 (copy), Players (upval), VoiceStore (upval), Signal2_2 (copy), Signal2_3 (copy), Signal2_1 (copy), RenderSteppedConnection (ref), RunService (upval), Signal4 (copy), Count (ref), FRAMEBUFFER (upval), Signal2_4 (copy), Signal2_5 (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), T (copy), v2 (ref), updateVolumeControlEligibility (copy), VoiceChatService (upval), GetFFlagVoiceChatUILoggingModule (upval), NewResult (upval)
+	local function initializeVoiceChat()
+		-- upvalues: Default (upval), Signal2 (copy), Players (upval), VoiceStore (upval), Signal2_2 (copy), Signal2_3 (copy), Signal2_1 (copy), RenderSteppedConnection (ref), RunService (upval), Signal4 (copy), Count (ref), FrameBuffer (upval), Signal2_4 (copy), Signal2_5 (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), T (copy), v2 (ref), updateVolumeControlEligibility (copy), VoiceChatService (upval), GetFFlagVoiceChatUILoggingModule (upval), NewResult (upval), startMicAnimation (copy), stopMicAnimation (copy)
 		if game:GetEngineFeature("VoiceChatSupported") then
 			Default:asyncInit():andThen(function()
-				-- upvalues: Signal2 (upval), Default (upval), Players (upval), VoiceStore (upval), Signal2_2 (upval), Signal2_3 (upval), Signal2_1 (upval), RenderSteppedConnection (upval), RunService (upval), Signal4 (upval), Count (upval), FRAMEBUFFER (upval), Signal2_4 (upval), Signal2_5 (upval), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), T (upval), v2 (upval), updateVolumeControlEligibility (upval), VoiceChatService (upval)
+				-- upvalues: Signal2 (upval), Default (upval), Players (upval), VoiceStore (upval), Signal2_2 (upval), Signal2_3 (upval), Signal2_1 (upval), RenderSteppedConnection (upval), RunService (upval), Signal4 (upval), Count (upval), FrameBuffer (upval), Signal2_4 (upval), Signal2_5 (upval), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), T (upval), v2 (upval), updateVolumeControlEligibility (upval), VoiceChatService (upval), startMicAnimation (upval), stopMicAnimation (upval)
 				Signal2(true)
 				Default:SetupParticipantListeners()
 				
@@ -454,69 +452,40 @@ return ((function()
 					VoiceStore.handleVoiceParticipantRemoved((tostring(p4)))
 				end)
 				Default.showVoiceUI.Event:Connect(function()
-					-- upvalues: Signal2_1 (upval), RenderSteppedConnection (upval), RunService (upval), Signal4 (upval), Count (upval), FRAMEBUFFER (upval), Signal2_4 (upval), Signal2_5 (upval)
+					-- upvalues: Signal2_1 (upval), RenderSteppedConnection (upval), RunService (upval), Signal4 (upval), Count (upval), FrameBuffer (upval), Signal2_4 (upval), Signal2_5 (upval)
 					Signal2_1(true)
 					
 					if not RenderSteppedConnection then
 						RenderSteppedConnection = RunService.RenderStepped:Connect(function()
-							-- upvalues: Signal4 (upval), Count (upval), FRAMEBUFFER (upval), Signal2_4 (upval), Signal2_5 (upval)
+							-- upvalues: Signal4 (upval), Count (upval), FrameBuffer (upval), Signal2_4 (upval), Signal2_5 (upval)
 							if Signal4(false) then
 								Count += 1
 								
-								if FRAMEBUFFER < Count then
+								if FrameBuffer < Count then
 									Signal2_4((math.random()))
 									Count = 0
-									
-									return
 								end
 							else
 								Count += 1
 								
-								if FRAMEBUFFER < Count then
+								if FrameBuffer < Count then
 									Signal2_5((math.random()))
 									Count = 0
 								end
 							end
 						end)
-						
-						return
 					end
 				end)
 				Default.hideVoiceUI.Event:Connect(function()
-					-- upvalues: Signal2_1 (upval), RenderSteppedConnection (upval)
+					-- upvalues: Signal2_1 (upval), RenderSteppedConnection (upval), stopMicAnimation (upval)
 					Signal2_1(false)
-					
-					if RenderSteppedConnection then
-						RenderSteppedConnection:Disconnect()
-						RenderSteppedConnection = nil
-					end
+					stopMicAnimation()
 				end)
 				
 				if Default.voiceUIVisible then
 					Signal2_1(true)
 				end
-				if not RenderSteppedConnection then
-					RenderSteppedConnection = RunService.RenderStepped:Connect(function()
-						-- upvalues: Signal4 (upval), Count (upval), FRAMEBUFFER (upval), Signal2_4 (upval), Signal2_5 (upval)
-						if Signal4(false) then
-							Count += 1
-							
-							if FRAMEBUFFER < Count then
-								Signal2_4((math.random()))
-								Count = 0
-								
-								return
-							end
-						else
-							Count += 1
-							
-							if FRAMEBUFFER < Count then
-								Signal2_5((math.random()))
-								Count = 0
-							end
-						end
-					end)
-				end
+				startMicAnimation()
 				if FFlagVoiceVolumeControlsPerUserPlayerListButton or FFlagVoiceVolumeControlsPerUserPlayerGridMenu then
 					v2 = function(_, p4)
 						-- upvalues: updateVolumeControlEligibility (upval)
@@ -525,7 +494,7 @@ return ((function()
 					
 					Default:subscribe("OnStateChanged", v2)
 					
-					local function _(PropertyName)
+					local function subscribeToEligibilityProperty(PropertyName) --[[ Line: 490 | Recovered 2 calls inlined by the compiler ]]
 						-- upvalues: VoiceChatService (upval), updateVolumeControlEligibility (upval), T (copy)
 						local Success, Result = pcall(function()
 							-- upvalues: VoiceChatService (upval), PropertyName (copy), updateVolumeControlEligibility (upval)
@@ -541,29 +510,9 @@ return ((function()
 					end
 					
 					local PropertyName = "UseNewAudioApi"
-					local Success, Result = pcall(function()
-						-- upvalues: VoiceChatService (upval), PropertyName (copy), updateVolumeControlEligibility (upval)
-						return VoiceChatService:GetPropertyChangedSignal(PropertyName):Connect(function()
-							-- upvalues: updateVolumeControlEligibility (upval)
-							updateVolumeControlEligibility()
-						end)
-					end)
-					
-					if Success then
-						table.insert(T, Result)
-					end
+					subscribeToEligibilityProperty(PropertyName)
 					local PropertyName1 = "EnableVoiceVolumeControls"
-					local Success1, Result1 = pcall(function()
-						-- upvalues: VoiceChatService (upval), PropertyName1 (copy), updateVolumeControlEligibility (upval)
-						return VoiceChatService:GetPropertyChangedSignal(PropertyName1):Connect(function()
-							-- upvalues: updateVolumeControlEligibility (upval)
-							updateVolumeControlEligibility()
-						end)
-					end)
-					
-					if Success1 then
-						table.insert(T, Result1)
-					end
+					subscribeToEligibilityProperty(PropertyName1)
 					if game:IsLoaded() then
 						updateVolumeControlEligibility()
 						
@@ -572,19 +521,16 @@ return ((function()
 					table.insert(T, game.Loaded:Connect(updateVolumeControlEligibility))
 				end
 			end):catch(function(_)
-				-- upvalues: GetFFlagVoiceChatUILoggingModule (upval), NewResult (upval), RenderSteppedConnection (upval)
+				-- upvalues: GetFFlagVoiceChatUILoggingModule (upval), NewResult (upval), RenderSteppedConnection (upval), stopMicAnimation (upval)
 				if GetFFlagVoiceChatUILoggingModule() then
 					NewResult:warning("Failed to init VoiceChatServiceManager")
 				end
-				if RenderSteppedConnection then
-					RenderSteppedConnection:Disconnect()
-					RenderSteppedConnection = nil
-				end
+				stopMicAnimation()
 			end)
-			
-			return
 		end
-	end)()
+	end
+	
+	initializeVoiceChat()
 	
 	if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then
 		require(Parent.Analytics.PerUserVoiceVolumeSessionLifecycle).ensureStarted()
@@ -613,4 +559,6 @@ return ((function()
 		getVoiceSessionId = if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry and (FFlagVoiceVolumeControlsPerUserPlayerListButton or FFlagVoiceVolumeControlsPerUserPlayerGridMenu) then getVoiceSessionId else nil,
 		cleanup = cleanup
 	}
-end)())
+end
+
+return (createPeopleVoiceChatStore())

@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(Parent.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
@@ -41,9 +44,9 @@ function SquadTopBanner(p1)
 	local UseMemoResult = React.useMemo(function()
 		-- upvalues: p1 (copy), ConstantsModule (upval), UseLocalUserIdResult (copy)
 		if p1.parentChannelType == ConstantsModule.CONVERSATION_CHANNEL_ONE_TO_ONE_TYPE and p1.parentChannelParticipants then
-			for _, parentChannelParticipant in ipairs(p1.parentChannelParticipants) do
-				if parentChannelParticipant ~= UseLocalUserIdResult then
-					return parentChannelParticipant
+			for _, ParentChannelParticipant in ipairs(p1.parentChannelParticipants) do
+				if ParentChannelParticipant ~= UseLocalUserIdResult then
+					return ParentChannelParticipant
 				end
 			end
 		end
@@ -74,7 +77,15 @@ function SquadTopBanner(p1)
 		})
 		UseMemoResult1 = React.useMemo(function()
 			-- upvalues: NoParentChannelType (ref), UseLocalizationResult (copy), p1 (copy), ConstantsModule (upval), CombinedNameFromId (ref)
-			return if NoParentChannelType then UseLocalizationResult.loading elseif p1.parentChannelType == ConstantsModule.CONVERSATION_CHANNEL_ONE_TO_ONE_TYPE and CombinedNameFromId and #p1.squadMemberList < 2 then UseLocalizationResult.waitingForCombinedName:gsub("{(.-)}", { combinedName = CombinedNameFromId }) elseif p1.parentChannelType == ConstantsModule.CONVERSATION_CHANNEL_GROUP_TYPE and #p1.squadMemberList < 2 then UseLocalizationResult.waitingForOthers else UseLocalizationResult.numberInTheParty:gsub("{(.-)}", { partyCount = tostring(#p1.squadMemberList) })
+			if NoParentChannelType then
+				return UseLocalizationResult.loading
+			elseif p1.parentChannelType == ConstantsModule.CONVERSATION_CHANNEL_ONE_TO_ONE_TYPE and CombinedNameFromId and #p1.squadMemberList < 2 then
+				return UseLocalizationResult.waitingForCombinedName:gsub("{(.-)}", { combinedName = CombinedNameFromId })
+			elseif p1.parentChannelType == ConstantsModule.CONVERSATION_CHANNEL_GROUP_TYPE and #p1.squadMemberList < 2 then
+				return UseLocalizationResult.waitingForOthers
+			else
+				return UseLocalizationResult.numberInTheParty:gsub("{(.-)}", { partyCount = tostring(#p1.squadMemberList) })
+			end
 		end, {
 			NoParentChannelType,
 			UseLocalizationResult,
@@ -89,9 +100,9 @@ function SquadTopBanner(p1)
 			if UseLocalUserIdResult == "-1" or not p1.squadMemberList then
 				return List
 			end
-			for _, value in ipairs(p1.squadMemberList) do
-				if tostring(value) ~= UseLocalUserIdResult then
-					table.insert(List, (tostring(value)))
+			for _, Value in ipairs(p1.squadMemberList) do
+				if tostring(Value) ~= UseLocalUserIdResult then
+					table.insert(List, (tostring(Value)))
 				end
 			end
 			table.insert(List, UseLocalUserIdResult)

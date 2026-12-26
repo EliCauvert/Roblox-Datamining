@@ -1,4 +1,7 @@
-﻿local AvatarEditorService = game:GetService("AvatarEditorService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local AvatarEditorService = game:GetService("AvatarEditorService")
 local Players = game:GetService("Players")
 local Parent = script.Parent.Parent
 local CloseMenuModule = require(Parent.Thunks.CloseMenu)

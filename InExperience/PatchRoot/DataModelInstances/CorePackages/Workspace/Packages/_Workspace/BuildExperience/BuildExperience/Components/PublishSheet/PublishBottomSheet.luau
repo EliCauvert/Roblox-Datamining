@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -20,9 +23,10 @@ local View = FoundationModule.View
 local function PublishPreview(p1)
 	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), PublishStatusModule (copy), PublishLatestPreviewCardModule (copy), PublishPreviewCardModule (copy), ReactModule (copy)
 	local Loading = UseLocalizationFunction({ loading = LocalizationStringsModule.BUILD_MENU_LOADING }).loading
+	local PublishLatestPreviewCardModule1 = if PublishStatusModule.usePublishStatus(p1.target).isPublishLatest then PublishLatestPreviewCardModule else PublishPreviewCardModule
 	local Target = p1.target
 	
-	return ReactModule.createElement(if PublishStatusModule.usePublishStatus(p1.target).isPublishLatest then PublishLatestPreviewCardModule else PublishPreviewCardModule, {
+	return ReactModule.createElement(PublishLatestPreviewCardModule1, {
 		layoutOrder = 1,
 		target = {
 			universeId = Target.universeId,
@@ -44,6 +48,7 @@ end
 
 return function(p1)
 	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), Sheet (copy), Text (copy), PublishSheetContent (copy), View (copy), PublishPreview (copy), PublishConfigurationContentContainerModule (copy), FFlagBuildExperienceConfigurationRowTelemetryModule (copy), FFlagBuildCheckGamePermissionsModule (copy), PublishFooterModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy)
+	local Publish = UseLocalizationFunction({ publish = LocalizationStringsModule.BUILD_MENU_PUBLISH }).publish
 	local TestId = p1.testId or "publish-bottom-sheet"
 	
 	return ReactModule.createElement(Sheet.Root, {
@@ -57,7 +62,7 @@ return function(p1)
 			Title = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
 				tag = "shrink auto-xy text-heading-small text-wrap text-align-x-left content-emphasis",
-				Text = UseLocalizationFunction({ publish = LocalizationStringsModule.BUILD_MENU_PUBLISH }).publish
+				Text = Publish
 			})
 		}),
 		Content = ReactModule.createElement(PublishSheetContent, { scrollingFrameRef = ReactModule.useRef(nil) }, {

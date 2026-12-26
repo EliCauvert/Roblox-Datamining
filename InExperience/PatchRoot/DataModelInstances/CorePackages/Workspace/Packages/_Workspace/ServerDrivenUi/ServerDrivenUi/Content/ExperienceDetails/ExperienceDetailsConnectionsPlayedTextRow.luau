@@ -1,17 +1,23 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local Players = game:GetService("Players")
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
+local LocalizationModule = require(Parent.Localization)
+local DataHydrationModule = require(Parent.DataHydration)
 local SignalsReactModule = require(Parent.SignalsReact)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local GameConnectionsPlayedChipClickedFunction = require(Parent.DiscoveryAnalytics).Events.gameConnectionsPlayedChipClicked
 local SduiTextAccessoryRow = require(Parent.SduiSharedContent).SduiTextAccessoryRow
 local AvatarGroupType = FoundationModule.Enums.AvatarGroupType
 local InputSize = FoundationModule.Enums.InputSize
 local AppPage = require(Parent.RobloxAppEnums).AppPage
-local Game1 = require(Parent.DataHydration).Game
+local Game1 = DataHydrationModule.Game
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseDeviceTypeFunction = require(Parent.RobloxAppHooks).useDeviceType
 local DeviceType = require(Parent.RobloxAppEnums).DeviceType
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
@@ -59,7 +65,7 @@ return ReactModule.memo(function(p1)
 				totalConnections = TotalCount
 			}, "ExperienceDetailsConnectionsPlayedChip")
 		end
-		local config = {
+		local Data = {
 			name = AppPage.SocialProofVerticalUserListSheet,
 			extraProps = {
 				userIds = UserIds,
@@ -68,11 +74,9 @@ return ReactModule.memo(function(p1)
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-			
-			return
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			UseDispatchResult(NavigateDownFunction(config))
+			UseDispatchResult(NavigateDownFunction(Data))
 		end
 	end, {
 		UseDispatchResult, UniverseId, RootPlaceId, UserIds, TotalCount,
@@ -99,13 +103,17 @@ return ReactModule.memo(function(p1)
 		return { FontSize = UseTokensResult.FontSize.FontSize_300 }
 	end, { UseTokensResult })
 	
-	return if TotalCount == 0 then nil else ReactModule.createElement(SduiTextAccessoryRow, {
-		testId = "--experience-details-connections-played-text-row",
-		text = PlayedByUser,
-		leading = UseMemoResult1,
-		gap = UseTokensResult.Gap.Small,
-		fontStyle = UseMemoResult2,
-		onActivated = UseResult,
-		layoutOrder = LayoutOrder
-	})
+	if TotalCount == 0 then
+		return nil
+	else
+		return ReactModule.createElement(SduiTextAccessoryRow, {
+			testId = "--experience-details-connections-played-text-row",
+			text = PlayedByUser,
+			leading = UseMemoResult1,
+			gap = UseTokensResult.Gap.Small,
+			fontStyle = UseMemoResult2,
+			onActivated = UseResult,
+			layoutOrder = LayoutOrder
+		})
+	end
 end)

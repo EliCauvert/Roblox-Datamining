@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ItemDetails").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local Parent = script:FindFirstAncestor("ItemDetails").Parent
 local ReactModule = require(Parent.React)
 local Focusable = require(Parent.RoactGamepad).Focusable
 local VerifiedBadgesModule = require(Parent.VerifiedBadges)
@@ -28,7 +31,7 @@ return (ReactModule.forwardRef(function(Label, Ref)
 	local UseSelectionCursorResult = UseSelectionCursorFunction(CursorKind.RoundedRect)
 	local Color = Theme.TextEmphasis.Color
 	local ScaledBaseSize = UseStyleResultFont.BaseSize * UseStyleResultFont.Body.RelativeSize
-	local v1 = -11 - _Vector2.X
+	local A = -11 - _Vector2.X
 	local HasRef = Ref ~= nil
 	
 	return ReactModule.createElement(if HasRef then Focusable.ImageButton else "ImageButton", {
@@ -64,7 +67,7 @@ return (ReactModule.forwardRef(function(Label, Ref)
 				emoji = VerifiedBadgesModule.emoji.verified,
 				font = if OnActivate then UseStyleResultFont.Header2.Font else UseStyleResultFont.Body.Font,
 				anchorPoint = Vector2.new(1, 0),
-				position = UDim2.new(1, if OnActivate then v1 else 0, 0, 0),
+				position = UDim2.new(1, if OnActivate then A else 0, 0, 0),
 				size = UDim2.new(0.5, 0, 1, 0),
 				automaticSize = Enum.AutomaticSize.None,
 				horizontalAlignment = Enum.HorizontalAlignment.Right,
@@ -86,7 +89,7 @@ return (ReactModule.forwardRef(function(Label, Ref)
 			InfoDataTextLabel = not IsLoading and not HasVerifiedBadge and ReactModule.createElement("TextLabel", {
 				BackgroundTransparency = 1,
 				AnchorPoint = Vector2.new(1, 0),
-				Position = UDim2.new(1, if OnActivate then v1 else 0, 0, 0),
+				Position = UDim2.new(1, if OnActivate then A else 0, 0, 0),
 				FontFace = NormalizeFontFaceFunction(if OnActivate then UseStyleResult.Tokens.Typography.TitleLarge.Font else UseStyleResult.Tokens.Typography.BodyLarge.Font),
 				Size = UDim2.new(0.5, 0, 1, 0),
 				Text = InfoData,

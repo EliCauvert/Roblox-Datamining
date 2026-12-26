@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local _ = require(AppChat.Telemetry.AppChatPerfEvent)
@@ -6,42 +9,44 @@ local ScrollIntervalTracker = require(AppChat.Logger):new("ScrollIntervalTracker
 local CryoModule = require(Parent.Cryo)
 local ScrollIntervalTrackerModule = require(Parent.ScrollIntervalTracker)
 local RunService = game:GetService("RunService")
-local config = {
+local Data = {
 	minDistancePx = game:DefineFastInt("AppChatScrollPerfMinDistancePx", 50),
 	stableFramesRequired = game:DefineFastInt("AppChatScrollPerfMinStableFrames", 5)
 }
 
 return if game:DefineFastFlag("AppChatMigrateScrollIntervalTracker2", false) then function(DebugName, p1, p2, p3)
-	-- upvalues: AppChatPerfTrackerModule (copy), CryoModule (copy), config (copy), ScrollIntervalTrackerModule (copy)
+	-- upvalues: AppChatPerfTrackerModule (copy), CryoModule (copy), Data (copy), ScrollIntervalTrackerModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, { debugName = DebugName }, p3 or {})
+	
 	return ScrollIntervalTrackerModule.createScrollIntervalTracker(function(p4)
 		-- upvalues: AppChatPerfTrackerModule (upval), DebugName (copy), p1 (copy)
 		return AppChatPerfTrackerModule.start(DebugName, p4, p1)
 	end, function(p4)
 		-- upvalues: AppChatPerfTrackerModule (upval), DebugName (copy)
 		AppChatPerfTrackerModule.finish(DebugName, p4)
-	end, p1, p2, (CryoModule.Dictionary.join(config, { debugName = DebugName }, p3 or {})))
+	end, p1, p2, JoinResult)
 end else function(p1, ScrollFrame, p2, p3)
-	-- upvalues: CryoModule (copy), config (copy), ScrollIntervalTracker (copy), AppChatPerfTrackerModule (copy), RunService (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p3 or {})
+	-- upvalues: CryoModule (copy), Data (copy), ScrollIntervalTracker (copy), AppChatPerfTrackerModule (copy), RunService (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p3 or {})
 	local Flag = false
 	local v1 = nil
 	local NewMagnitude = 0
 	local Count = 0
 	local v2 = nil
 	
-	local function _()
+	local function resetStopDetection()
 		-- upvalues: Count (ref), v2 (ref)
 		Count = 0
 		v2 = nil
 	end
 	
-	local _ = function()
+	local function resetStartDetection()
 		-- upvalues: v1 (ref), NewMagnitude (ref)
 		v1 = nil
 		NewMagnitude = 0
 	end
 	
-	local _ = function(p4)
+	local function stopInterval(p4)
 		-- upvalues: ScrollIntervalTracker (upval), p1 (copy), AppChatPerfTrackerModule (upval), p2 (copy), Flag (ref), Count (ref), v2 (ref), v1 (ref), NewMagnitude (ref)
 		ScrollIntervalTracker:debug("Scroll: {} stopping (reason={})", p1, p4)
 		AppChatPerfTrackerModule.finish(p1, p2)
@@ -52,23 +57,23 @@ end else function(p1, ScrollFrame, p2, p3)
 		NewMagnitude = 0
 	end
 	
-	local _ = function(p4)
+	local function recordCanvasPositionChanged(p4)
 		-- upvalues: Count (ref), v2 (ref)
 		Count = 0
 		v2 = p4
 	end
 	
-	local _ = function(p4): boolean
+	local function isPastMinScrollDistance(Y): boolean --[[ Line: 113 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: v1 (ref), NewMagnitude (ref), JoinResult (copy)
 		if v1 ~= nil then
-			NewMagnitude += math.abs(p4 - v1)
+			NewMagnitude += math.abs(Y - v1)
 		end
-		v1 = p4
+		v1 = Y
 		
 		return JoinResult.minDistancePx <= NewMagnitude
 	end
 	
-	local _ = function(p4)
+	local function tryStartInterval(p4)
 		-- upvalues: ScrollIntervalTracker (upval), p1 (copy), AppChatPerfTrackerModule (upval), p2 (copy), ScrollFrame (copy), Flag (ref), v1 (ref), NewMagnitude (ref), Count (ref), v2 (ref)
 		ScrollIntervalTracker:debug("Scroll: {} starting", p1)
 		
@@ -78,8 +83,6 @@ end else function(p1, ScrollFrame, p2, p3)
 			NewMagnitude = 0
 			Count = 0
 			v2 = p4
-			
-			return
 		end
 	end
 	
@@ -114,7 +117,7 @@ end else function(p1, ScrollFrame, p2, p3)
 	
 	return {
 		onScrollTick = function()
-			-- upvalues: ScrollFrame (copy), Flag (ref), v1 (ref), NewMagnitude (ref), JoinResult (copy), ScrollIntervalTracker (upval), p1 (copy), AppChatPerfTrackerModule (upval), p2 (copy), Count (ref), v2 (ref)
+			-- upvalues: ScrollFrame (copy), Flag (ref), v1 (ref), NewMagnitude (ref), JoinResult (copy), ScrollIntervalTracker (upval), p1 (copy), AppChatPerfTrackerModule (upval), p2 (copy), Count (ref), v2 (ref), isPastMinScrollDistance (copy)
 			local Y = ScrollFrame.CanvasPosition.Y
 			
 			if Flag then
@@ -123,22 +126,18 @@ end else function(p1, ScrollFrame, p2, p3)
 				
 				return
 			end
-			if v1 ~= nil then
-				NewMagnitude += math.abs(Y - v1)
-			end
-			v1 = Y
-			
-			if NewMagnitude < JoinResult.minDistancePx then return end
-			ScrollIntervalTracker:debug("Scroll: {} starting", p1)
-			
-			if AppChatPerfTrackerModule.start(p1, p2, ScrollFrame) then
-				Flag = true
-				v1 = nil
-				NewMagnitude = 0
-				Count = 0
-				v2 = Y
+			if isPastMinScrollDistance(Y) then
+				ScrollIntervalTracker:debug("Scroll: {} starting", p1)
 				
-				return
+				if AppChatPerfTrackerModule.start(p1, p2, ScrollFrame) then
+					Flag = true
+					v1 = nil
+					NewMagnitude = 0
+					Count = 0
+					v2 = Y
+					
+					return
+				end
 			end
 		end,
 		cleanup = function()

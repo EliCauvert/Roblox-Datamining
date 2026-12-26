@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local UseLocalizationFunction = require(CorePackages.Workspace.Packages.Localization).Hooks.useLocalization
@@ -10,11 +13,11 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local GetCloudClientServiceFunction = require(CorePackages.Workspace.Packages.InExperienceCloudPlay).getCloudClientService
 local FFlagLuaAppCloudClientRobloxRealityNameParamModule = require(CorePackages.Workspace.Packages.InExperienceCloudPlay.FFlagLuaAppCloudClientRobloxRealityNameParam)
 local FStringLuaAppCloudClientRobloxRealityNameModule = require(CorePackages.Workspace.Packages.InExperienceCloudPlay.FStringLuaAppCloudClientRobloxRealityName)
-local config = {
+local Config = {
 	title = "Feature.CloudClient.Heading.GalleryUnavailableCloudPlay",
 	body = "Feature.CloudClient.Description.GalleryUnavailableCloudPlay"
 }
-local Config = if FFlagLuaAppCloudClientRobloxRealityNameParamModule then {
+local Data = if FFlagLuaAppCloudClientRobloxRealityNameParamModule then {
 	title = {
 		"Feature.CloudClient.Heading.GalleryUnavailableRobloxRealityV2",
 		productName = FStringLuaAppCloudClientRobloxRealityNameModule
@@ -29,11 +32,11 @@ local Config = if FFlagLuaAppCloudClientRobloxRealityNameParamModule then {
 }
 
 return function()
-	-- upvalues: UseTokensFunction (copy), GetCloudClientServiceFunction (copy), Config (copy), config (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), Icon (copy), IconName (copy), Text (copy)
+	-- upvalues: UseTokensFunction (copy), GetCloudClientServiceFunction (copy), Data (copy), Config (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), Icon (copy), IconName (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	local CloudClientService = GetCloudClientServiceFunction()
-	local Config1 = if CloudClientService and CloudClientService.IsRobloxRealityEnvironment then Config else config
-	local UseLocalizationResult = UseLocalizationFunction({ title = Config1.title, body = Config1.body })
+	local Data1 = if CloudClientService and CloudClientService.IsRobloxRealityEnvironment then Data else Config
+	local UseLocalizationResult = UseLocalizationFunction({ title = Data1.title, body = Data1.body })
 	
 	return ReactModule.createElement(View, {
 		tag = "col align-x-center align-y-center size-full",

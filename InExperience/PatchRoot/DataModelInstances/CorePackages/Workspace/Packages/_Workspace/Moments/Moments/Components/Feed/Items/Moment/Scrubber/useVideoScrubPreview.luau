@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.MomentsCommon)
 local SampleWindowModule = require(script.Parent.sampleWindow)
@@ -50,7 +53,7 @@ return function(p1, p2, Callback)
 		return if p1 == nil or p1.region == nil then { min = 0, max = UseRefResult4.current } else { min = p1.region.startTime, max = p1.region.endTime }
 	end
 	
-	local function _()
+	local function ensureSampler() --[[ Line: 110 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseRefResult2 (copy), UseRefResult3 (copy), p1 (copy), UseRefResult7 (copy), VideoService (upval), UseRefResult4 (copy)
 		if UseRefResult2.current == nil and not UseRefResult3.current and p1 ~= nil then
 			UseRefResult3.current = true
@@ -69,38 +72,34 @@ return function(p1, p2, Callback)
 				if Success then
 					UseRefResult2.current = Result
 					UseRefResult4.current = Result.TimeLength or 0
-					
-					return
 				else
 					warn(`[moments] scrub preview sampler failed: {tostring(Result)}`)
 				end
 			end)
-			
-			return
 		end
 	end
 	
-	local _ = function(p3)
+	local function runFetch(p3)
 		-- upvalues: UseRefResult5 (copy), UseRefResult7 (copy), UseRefResult2 (copy), Current (copy), rebuildCache (copy)
 		UseRefResult5.current = true
 		local Current1 = UseRefResult7.current
 		task.spawn(function()
 			-- upvalues: UseRefResult2 (upval), p3 (copy), Current1 (copy), UseRefResult7 (upval), UseRefResult5 (upval), Current (upval), rebuildCache (upval)
-			local Current = UseRefResult2.current
+			local Current2 = UseRefResult2.current
 			local Success, Result = pcall(function()
-				-- upvalues: Current (copy), p3 (upval)
-				return Current:GetSamplesAtTimesAsync(p3)
+				-- upvalues: Current2 (copy), p3 (upval)
+				return Current2:GetSamplesAtTimesAsync(p3)
 			end)
 			
 			if Current1 ~= UseRefResult7.current then return end
 			UseRefResult5.current = false
 			
 			if not Success then return end
-			for i, value in p3 do
+			for i, Value in p3 do
 				local Entry = Result[i]
 				
 				if Entry ~= nil and Entry.Image ~= nil then
-					Current.byTime[value] = Entry.Image
+					Current.byTime[Value] = Entry.Image
 				end
 			end
 			rebuildCache()
@@ -122,11 +121,12 @@ return function(p1, p2, Callback)
 		while #Current1 > 1 and ClockTime - Current1[1].time > 0.12 do
 			table.remove(Current1, 1)
 		end
-		local DiffResult = SampleWindowModule.diff(SampleWindowModule.planTargets(NewMin, SampleWindowModule.estimateVelocity(Current1), Range, DefaultConfig), Current.set)
+		local EstimateVelocityResult = SampleWindowModule.estimateVelocity(Current1)
+		local DiffResult = SampleWindowModule.diff(SampleWindowModule.planTargets(NewMin, EstimateVelocityResult, Range, DefaultConfig), Current.set)
 		
 		if #DiffResult.evict > 0 then
-			for _, value in DiffResult.evict do
-				Current.byTime[value] = nil
+			for _, Value in DiffResult.evict do
+				Current.byTime[Value] = nil
 			end
 			rebuildCache()
 		end
@@ -136,21 +136,21 @@ return function(p1, p2, Callback)
 			local Current2 = UseRefResult7.current
 			task.spawn(function()
 				-- upvalues: UseRefResult2 (upval), Fetch (copy), Current2 (copy), UseRefResult7 (upval), UseRefResult5 (upval), Current (upval), rebuildCache (upval)
-				local Current = UseRefResult2.current
+				local Current21 = UseRefResult2.current
 				local Success, Result = pcall(function()
-					-- upvalues: Current (copy), Fetch (upval)
-					return Current:GetSamplesAtTimesAsync(Fetch)
+					-- upvalues: Current21 (copy), Fetch (upval)
+					return Current21:GetSamplesAtTimesAsync(Fetch)
 				end)
 				
 				if Current2 ~= UseRefResult7.current then return end
 				UseRefResult5.current = false
 				
 				if not Success then return end
-				for i, value in Fetch do
+				for i, Value in Fetch do
 					local Entry = Result[i]
 					
 					if Entry ~= nil and Entry.Image ~= nil then
-						Current.byTime[value] = Entry.Image
+						Current.byTime[Value] = Entry.Image
 					end
 				end
 				rebuildCache()
@@ -188,32 +188,9 @@ return function(p1, p2, Callback)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: p2 (copy), p1 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult7 (copy), VideoService (upval), UseRefResult4 (copy), UseRefResult11 (copy), RunService (upval), tick (copy)
+		-- upvalues: p2 (copy), p1 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult7 (copy), VideoService (upval), UseRefResult4 (copy), UseRefResult11 (copy), RunService (upval), tick (copy), ensureSampler (copy)
 		if not p2 or p1 == nil then return end
-		if UseRefResult2.current == nil and not UseRefResult3.current and p1 ~= nil then
-			UseRefResult3.current = true
-			local Current = UseRefResult7.current
-			local Content = p1.content
-			task.spawn(function()
-				-- upvalues: VideoService (upval), Content (copy), Current (copy), UseRefResult7 (upval), UseRefResult3 (upval), UseRefResult2 (upval), UseRefResult4 (upval)
-				local Success, Result = pcall(function()
-					-- upvalues: VideoService (upval), Content (upval)
-					return VideoService:CreateVideoSamplerAsync(Content, { Size = Enum.VideoSampleSize.Small })
-				end)
-				
-				if Current ~= UseRefResult7.current then return end
-				UseRefResult3.current = false
-				
-				if Success then
-					UseRefResult2.current = Result
-					UseRefResult4.current = Result.TimeLength or 0
-					
-					return
-				else
-					warn(`[moments] scrub preview sampler failed: {tostring(Result)}`)
-				end
-			end)
-		end
+		ensureSampler()
 		UseRefResult11.current = {}
 		local RenderSteppedConnection = RunService.RenderStepped:Connect(tick)
 		

@@ -1,4 +1,7 @@
-﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local AmpUpsellModule = require(AccountUpgrade.Parent.AmpUpsell)
 local AmpApiProvider = AmpUpsellModule.AmpApiProvider
 local AccessResponseEnum = AmpUpsellModule.AmpEnums.AccessResponseEnum
@@ -32,9 +35,9 @@ return function()
 	end
 	local Accesses = {}
 	
-	for _, value in Result.featureAccessList do
-		if type(value) == "table" and type(value.feature) == "string" then
-			Accesses[value.feature] = value.access
+	for _, Value in Result.featureAccessList do
+		if type(Value) == "table" and type(Value.feature) == "string" then
+			Accesses[Value.feature] = Value.access
 		end
 	end
 	if Accesses[FStringAccountUpgradeMarketingConsentGateAmpFeatureNameModule] == AccessResponseEnum.Granted then

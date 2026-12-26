@@ -1,15 +1,18 @@
-﻿local SharedSinkModule = {}
-SharedSinkModule.__index = SharedSinkModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
 
-function SharedSinkModule.new(Log)
-	-- upvalues: SharedSinkModule (copy)
-	local config = { lastContext = nil, log = Log }
-	setmetatable(config, SharedSinkModule)
+local Module = {}
+Module.__index = Module
+
+function Module.new(Log)
+	-- upvalues: Module (copy)
+	local Data = { lastContext = nil, log = Log }
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function SharedSinkModule.newSink(p1, MaxLevel)
+function Module.newSink(p1, MaxLevel)
 	return {
 		maxLevel = MaxLevel,
 		log = function(p2, p3, LastContext)
@@ -22,4 +25,4 @@ function SharedSinkModule.newSink(p1, MaxLevel)
 	}
 end
 
-return SharedSinkModule
+return Module

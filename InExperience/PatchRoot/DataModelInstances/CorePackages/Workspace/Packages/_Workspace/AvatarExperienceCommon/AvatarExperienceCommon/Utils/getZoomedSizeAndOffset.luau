@@ -1,4 +1,7 @@
-﻿return function(Vector, p1, Vector1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+return function(Vector, p1, Vector1)
 	local X = if p1 == 0 then Vector.X else Vector.X / p1
 	local Y = if p1 == 0 then Vector.Y else Vector.Y / p1
 	

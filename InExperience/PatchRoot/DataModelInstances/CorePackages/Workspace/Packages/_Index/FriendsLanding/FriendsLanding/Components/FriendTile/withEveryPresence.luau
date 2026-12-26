@@ -1,4 +1,7 @@
-﻿local DependenciesModule = require(script:FindFirstAncestor("FriendsLanding").dependencies)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local DependenciesModule = require(script:FindFirstAncestor("FriendsLanding").dependencies)
 local ParentModule = require(script.Parent)
 local Roact = DependenciesModule.Roact
 local Llama = DependenciesModule.llama

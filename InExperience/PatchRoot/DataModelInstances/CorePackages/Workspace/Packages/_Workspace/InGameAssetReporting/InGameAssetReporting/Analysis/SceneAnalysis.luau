@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.1ms ]]
+
+local Players = game:GetService("Players")
 local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
 local _ = require(InGameAssetReporting.Analysis.Types)
 local GetFIntIGARRaycastTargetCountModule = require(InGameAssetReporting.Flags.GetFIntIGARRaycastTargetCount)
@@ -6,28 +9,28 @@ local GetFIntIGARSubtreeDivergenceThresholdPerMilleModule = require(InGameAssetR
 local ExtractAssetIdsFromInstanceModule = require(InGameAssetReporting.Analysis.extractAssetIdsFromInstance)
 local _Random = Random.new()
 
-function getRandomSampleUniformDisk(Vector, p1, Vector1)
+function getRandomSampleUniformDisk(Vector, Scale, Vector1)
 	-- upvalues: _Random (ref)
 	local Count = 0
 	local NewX = nil
 	local NewY = nil
 	repeat
-		local ScaledNextNumberResult = _Random:NextNumber() * 2 * 3.141592653589793
-		local ScaledSquareRoot = math.sqrt((_Random:NextNumber())) * p1
+		local ScaledNextNumberResult = _Random:NextNumber() * 2 * math.pi
+		local ScaledSquareRoot = math.sqrt((_Random:NextNumber())) * Scale
 		NewX = Vector.X + math.cos(ScaledNextNumberResult) * ScaledSquareRoot
 		NewY = Vector.Y + math.sin(ScaledNextNumberResult) * ScaledSquareRoot
 		Count += 1
 		if Count > 6 then
 			return Vector
 		end
-		return Vector2.new(NewX, NewY)
 	until NewX >= 0 and NewX <= Vector1.X and NewY >= 0 and NewY <= Vector1.Y
+	return Vector2.new(NewX, NewY)
 end
 
-function interpretAnnotation(Vector, p1: number, Callback)
+function interpretAnnotation(Vector, A: number, Callback)
 	-- upvalues: GetFIntIGARRaycastTargetCountModule (copy), Players (copy)
 	local Flag = false
-	local config = {
+	local Data = {
 		errorReason = nil,
 		hitCountMap = {},
 		stats = {
@@ -45,38 +48,38 @@ function interpretAnnotation(Vector, p1: number, Callback)
 			Flag = true
 		end
 	}
-	config.raycastComputation = coroutine.create(function()
-		-- upvalues: Callback (copy), config (copy)
-		Callback(config)
+	Data.raycastComputation = coroutine.create(function()
+		-- upvalues: Callback (copy), Data (copy)
+		Callback(Data)
 	end)
 	local CurrentCamera = workspace.CurrentCamera
 	
 	if CurrentCamera == nil then
-		config.errorReason = "No camera"
+		Data.errorReason = "No camera"
 		
-		return config
+		return Data
 	end
 	local ViewportSize = CurrentCamera.ViewportSize
 	
 	if Vector.X < 0 or ViewportSize.X < Vector.X or Vector.Y < 0 or ViewportSize.Y < Vector.Y then
-		config.errorReason = "Coordinates out of bounds"
+		Data.errorReason = "Coordinates out of bounds"
 		
-		return config
-	elseif p1 <= 0 or math.max(ViewportSize.X, ViewportSize.Y) < p1 then
-		config.errorReason = "Invalid radius"
+		return Data
+	elseif A <= 0 or math.max(ViewportSize.X, ViewportSize.Y) < A then
+		Data.errorReason = "Invalid radius"
 		
-		return config
+		return Data
 	else
 		local LocalPlayer = Players.LocalPlayer
 		
 		if LocalPlayer == nil then
-			config.errorReason = "No local player"
+			Data.errorReason = "No local player"
 			
-			return config
+			return Data
 		else
 			local FilterDescendantsInstances = { LocalPlayer.Character }
-			config.raycastComputation = coroutine.create(function()
-				-- upvalues: FilterDescendantsInstances (copy), config (copy), Flag (ref), Vector (copy), p1 (copy), ViewportSize (copy), CurrentCamera (copy), Callback (copy)
+			Data.raycastComputation = coroutine.create(function()
+				-- upvalues: FilterDescendantsInstances (copy), Data (copy), Flag (ref), Vector (copy), A (copy), ViewportSize (copy), CurrentCamera (copy), Callback (copy)
 				local RaycastParams1 = RaycastParams.new()
 				RaycastParams1.FilterType = Enum.RaycastFilterType.Exclude
 				RaycastParams1.FilterDescendantsInstances = FilterDescendantsInstances
@@ -84,32 +87,29 @@ function interpretAnnotation(Vector, p1: number, Callback)
 				local ClockTime = os.clock()
 				local ClockTime1 = os.clock()
 				
-				for _ = 1, config.stats.targetCount do
+				for _ = 1, Data.stats.targetCount do
 					if Flag then break end
 					if ClockTime1 + 0.011111111111111112 < os.clock() then
-						local Stats = config.stats
+						local Stats = Data.stats
 						Stats.computeTime += os.clock() - ClockTime1
 						task.wait()
 						ClockTime1 = os.clock()
-						local Stats1 = config.stats
+						local Stats1 = Data.stats
 						Stats1.resumptionCount += 1
 						
 						if Flag then break end
 					end
-					local RandomSampleUniformDisk = getRandomSampleUniformDisk(Vector, p1, ViewportSize)
+					local RandomSampleUniformDisk = getRandomSampleUniformDisk(Vector, A, ViewportSize)
 					local v1 = CurrentCamera:ViewportPointToRay(RandomSampleUniformDisk.X, RandomSampleUniformDisk.Y)
 					local RaycastResult = nil
 					
 					for _ = 1, 5 do
 						RaycastResult = workspace:Raycast(v1.Origin, v1.Direction * 5000, RaycastParams1)
-						local NoRaycastResult = RaycastResult == nil
-						local Hit = nil
 						
-						if not NoRaycastResult then
-							Hit = RaycastResult.Instance
-							NoRaycastResult = (1 - Hit.Transparency) * (1 - Hit.LocalTransparencyModifier) > 0.05
-						end
-						if NoRaycastResult then break end
+						if RaycastResult == nil then break end
+						local Hit = RaycastResult.Instance
+						
+						if (1 - Hit.Transparency) * (1 - Hit.LocalTransparencyModifier) > 0.05 then break end
 						table.insert(FilterDescendantsInstances, Hit)
 						RaycastParams1.FilterDescendantsInstances = FilterDescendantsInstances
 						RaycastResult = nil
@@ -118,37 +118,37 @@ function interpretAnnotation(Vector, p1: number, Callback)
 						local Hit = RaycastResult.Instance
 						
 						if Hit ~= nil then
-							local Stats = config.stats
+							local Stats = Data.stats
 							Stats.hitCount += 1
 						end
 						local v2 = nil
 						while Hit ~= nil and (Hit:IsA("PVInstance") or Hit:IsA("Accessory")) and Hit ~= workspace do
-							if not config.hitCountMap[Hit] then
-								config.hitCountMap[Hit] = { raycastHits = 0, children = {} }
+							if not Data.hitCountMap[Hit] then
+								Data.hitCountMap[Hit] = { raycastHits = 0, children = {} }
 							end
-							local HitCount = config.hitCountMap[Hit]
+							local HitCount = Data.hitCountMap[Hit]
 							HitCount.raycastHits += 1
 							
 							if v2 then
-								config.hitCountMap[Hit].children[v2] = true
+								Data.hitCountMap[Hit].children[v2] = true
 							end
 							v2 = Hit
 							Hit = Hit.Parent
 						end
 						if v2 then
-							config.topLevelObjects[v2] = (config.topLevelObjects[v2] or 0) + 1
+							Data.topLevelObjects[v2] = (Data.topLevelObjects[v2] or 0) + 1
 						end
 					end
-					local Stats = config.stats
+					local Stats = Data.stats
 					Stats.completedCount += 1
 				end
-				config.stats.wallTime = os.clock() - ClockTime
-				local Stats = config.stats
+				Data.stats.wallTime = os.clock() - ClockTime
+				local Stats = Data.stats
 				Stats.computeTime += os.clock() - ClockTime1
-				Callback(config)
+				Callback(Data)
 			end)
 			
-			return config
+			return Data
 		end
 	end
 end
@@ -170,22 +170,22 @@ function descendingOrderBySecondElement(Entry1, Entry): boolean
 	return Entry[2] < Entry1[2]
 end
 
-function createTraversalTaskList(p2, List)
+function createTraversalTaskList(p1, List)
 	-- upvalues: Players (copy), GetFIntIGARSubtreeDivergenceThresholdPerMilleModule (copy)
 	local List1 = {}
 	local List2 = {}
 	local PlayerCharacterReferenceToPlayerMap = createPlayerCharacterReferenceToPlayerMap(Players:GetPlayers())
 	local List3 = {}
 	
-	for i, value in pairs(List) do
-		table.insert(List3, { i, value })
+	for i, Value in pairs(List) do
+		table.insert(List3, { i, Value })
 	end
 	table.sort(List3, descendingOrderBySecondElement)
 	local FIntIGARSubtreeDivergenceThresholdPerMilleModuleRatio = GetFIntIGARSubtreeDivergenceThresholdPerMilleModule() / 1000
 	
-	for _, value1 in ipairs(List3) do
-		local v1 = value1[1]
-		local Count = value1[2]
+	for _, Value1 in ipairs(List3) do
+		local v1 = Value1[1]
+		local Count = Value1[2]
 		
 		if PlayerCharacterReferenceToPlayerMap[v1] ~= nil then
 			table.insert(List2, {
@@ -196,14 +196,14 @@ function createTraversalTaskList(p2, List)
 		end
 		local Count1 = 0
 		local v2 = v1
-		while p2[v2] do
-			local v3 = p2[v2]
+		while p1[v2] do
+			local v3 = p1[v2]
 			local RaycastHits = v3.raycastHits
 			local Children = v3.children
 			local Count2 = 0
 			
 			for i1, _ in pairs(Children) do
-				if p2[i1] then
+				if p1[i1] then
 					Count2 += 1
 				end
 			end
@@ -211,8 +211,8 @@ function createTraversalTaskList(p2, List)
 			local Largest = 0
 			
 			for i2, _ in pairs(Children) do
-				if p2[i2] then
-					Largest = math.max(Largest, p2[i2].raycastHits)
+				if p1[i2] then
+					Largest = math.max(Largest, p1[i2].raycastHits)
 				end
 			end
 			if Largest / RaycastHits < FIntIGARSubtreeDivergenceThresholdPerMilleModuleRatio then break end
@@ -220,9 +220,9 @@ function createTraversalTaskList(p2, List)
 			local RaycastHits1 = 0
 			
 			for i3, _ in pairs(Children) do
-				if p2[i3] and RaycastHits1 < p2[i3].raycastHits then
+				if p1[i3] and RaycastHits1 < p1[i3].raycastHits then
 					v4 = i3
-					RaycastHits1 = p2[i3].raycastHits
+					RaycastHits1 = p1[i3].raycastHits
 				end
 			end
 			v2 = v4
@@ -237,49 +237,49 @@ function createTraversalTaskList(p2, List)
 	return List1, List2
 end
 
-function mutateMergeExtractedAssets(p3, p4, p5)
-	for _, value in ipairs(p5.Image) do
-		if not p3[value] then
-			p3[value] = true
-			table.insert(p4.Image, value)
+function mutateMergeExtractedAssets(p2, p3, p4)
+	for _, Value in ipairs(p4.Image) do
+		if not p2[Value] then
+			p2[Value] = true
+			table.insert(p3.Image, Value)
 		end
 	end
-	for _, value1 in ipairs(p5.Mesh) do
-		if not p3[value1] then
-			p3[value1] = true
-			table.insert(p4.Mesh, value1)
+	for _, Value in ipairs(p4.Mesh) do
+		if not p2[Value] then
+			p2[Value] = true
+			table.insert(p3.Mesh, Value)
 		end
 	end
-	for _, value2 in ipairs(p5.Video) do
-		if not p3[value2] then
-			p3[value2] = true
-			table.insert(p4.Video, value2)
+	for _, Value in ipairs(p4.Video) do
+		if not p2[Value] then
+			p2[Value] = true
+			table.insert(p3.Video, Value)
 		end
 	end
-	for _, value3 in ipairs(p5.Model) do
-		if not p3[value3] then
-			p3[value3] = true
-			table.insert(p4.Model, value3)
+	for _, Value in ipairs(p4.Model) do
+		if not p2[Value] then
+			p2[Value] = true
+			table.insert(p3.Model, Value)
 		end
 	end
-	for _, value4 in ipairs(p5.Package) do
-		if not p3[value4.id] then
-			p3[value4.id] = true
-			table.insert(p4.Package, value4)
+	for _, Value in ipairs(p4.Package) do
+		if not p2[Value.id] then
+			p2[Value.id] = true
+			table.insert(p3.Package, Value)
 		end
 	end
 	if game:GetEngineFeature("ExperienceStateCaptureExperienceChatSupport") then
-		for _, value5 in ipairs(p5.Text) do
-			if not p3[value5] then
-				p3[value5] = true
-				table.insert(p4.Text, value5)
+		for _, Value in ipairs(p4.Text) do
+			if not p2[Value] then
+				p2[Value] = true
+				table.insert(p3.Text, Value)
 			end
 		end
 	end
 end
 
 function interpretInstanceListForGUIObjects(List)
-	local config = {
+	local Data = {
 		errorReason = nil,
 		hitCountMap = {},
 		stats = {
@@ -295,31 +295,31 @@ function interpretInstanceListForGUIObjects(List)
 		cancel = function() end
 	}
 	
-	for _, value in ipairs(List) do
+	for _, Value in ipairs(List) do
 		local v5 = nil
-		while value ~= nil and value:IsA("GuiObject") do
-			if not config.hitCountMap[value] then
-				config.hitCountMap[value] = { raycastHits = 0, children = {} }
+		while Value ~= nil and Value:IsA("GuiObject") do
+			if not Data.hitCountMap[Value] then
+				Data.hitCountMap[Value] = { raycastHits = 0, children = {} }
 			end
-			local HitCount = config.hitCountMap[value]
+			local HitCount = Data.hitCountMap[Value]
 			HitCount.raycastHits += 1
 			
 			if v5 then
-				config.hitCountMap[value].children[v5] = true
+				Data.hitCountMap[Value].children[v5] = true
 			end
-			v5 = value
-			value = value.Parent
+			v5 = Value
+			Value = Value.Parent
 		end
 		if v5 then
-			config.topLevelObjects[v5] = (config.topLevelObjects[v5] or 0) + 1
+			Data.topLevelObjects[v5] = (Data.topLevelObjects[v5] or 0) + 1
 		end
 	end
-	return config
+	return Data
 end
 
 function interpretAndExtractItemsFromInstanceForPreciseSelection(Object)
 	-- upvalues: ExtractAssetIdsFromInstanceModule (copy), Players (copy)
-	local config = {
+	local Data = {
 		extractedAssets = {
 			Package = {},
 			Model = {},
@@ -349,18 +349,18 @@ function interpretAndExtractItemsFromInstanceForPreciseSelection(Object)
 	}
 	
 	if not Object then
-		return config
+		return Data
 	end
-	local t = {}
+	local T = {}
 	
-	local function _(p6)
-		-- upvalues: ExtractAssetIdsFromInstanceModule (upval), t (copy), config (copy)
-		local ExtractAssetIdsFromInstanceModuleResult = ExtractAssetIdsFromInstanceModule(p6)
+	local function v56(p5) --[[ Line: 476 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: ExtractAssetIdsFromInstanceModule (upval), T (copy), Data (copy)
+		local ExtractAssetIdsFromInstanceModuleResult = ExtractAssetIdsFromInstanceModule(p5)
 		
 		if ExtractAssetIdsFromInstanceModuleResult then
-			mutateMergeExtractedAssets(t, config.extractedAssets, ExtractAssetIdsFromInstanceModuleResult)
+			mutateMergeExtractedAssets(T, Data.extractedAssets, ExtractAssetIdsFromInstanceModuleResult)
 		end
-		local Stats = config.stats
+		local Stats = Data.stats
 		Stats.instancesTraversed += 1
 	end
 	
@@ -368,38 +368,26 @@ function interpretAndExtractItemsFromInstanceForPreciseSelection(Object)
 	local Object1 = Object
 	while Object1 ~= nil and (Object1:IsA("PVInstance") or Object1:IsA("Accessory") or Object1:IsA("GuiObject") or Object1:IsA("FaceInstance")) and Object1 ~= workspace do
 		if PlayerCharacterReferenceToPlayerMap[Object1] ~= nil then
-			table.insert(config.extractedPlayers, {
+			table.insert(Data.extractedPlayers, {
 				count = 1,
 				player = PlayerCharacterReferenceToPlayerMap[Object1]
 			})
 			
-			return config
+			return Data
 		end
-		local ExtractAssetIdsFromInstanceModuleResult = ExtractAssetIdsFromInstanceModule(Object1)
-		
-		if ExtractAssetIdsFromInstanceModuleResult then
-			mutateMergeExtractedAssets(t, config.extractedAssets, ExtractAssetIdsFromInstanceModuleResult)
-		end
-		local Stats = config.stats
-		Stats.instancesTraversed += 1
+		v56(Object1)
 		Object1 = Object1.Parent
 	end
-	for _, child in ipairs((Object:GetChildren())) do
-		local ExtractAssetIdsFromInstanceModuleResult = ExtractAssetIdsFromInstanceModule(child)
-		
-		if ExtractAssetIdsFromInstanceModuleResult then
-			mutateMergeExtractedAssets(t, config.extractedAssets, ExtractAssetIdsFromInstanceModuleResult)
-		end
-		local Stats = config.stats
-		Stats.instancesTraversed += 1
+	for _, Child in ipairs((Object:GetChildren())) do
+		v56(Child)
 	end
-	return config
+	return Data
 end
 
 function extractItemsFromInterpretations(List, Callback)
 	-- upvalues: ExtractAssetIdsFromInstanceModule (copy)
 	local Flag = false
-	local config = {
+	local Data = {
 		extractedAssets = {
 			Package = {},
 			Model = {},
@@ -429,128 +417,128 @@ function extractItemsFromInterpretations(List, Callback)
 			raycastComputeTime = 0
 		}
 	}
-	config.computation = coroutine.create(function()
-		-- upvalues: Callback (copy), config (copy)
-		Callback(config)
+	Data.computation = coroutine.create(function()
+		-- upvalues: Callback (copy), Data (copy)
+		Callback(Data)
 	end)
 	
-	for _, value in ipairs(List) do
-		value.cancel()
-		local Stats = config.stats
-		Stats.raycastTargetCount += value.stats.targetCount
-		local Stats1 = config.stats
-		Stats1.raycastCompletedCount += value.stats.completedCount
-		local Stats2 = config.stats
-		Stats2.raycastResumptionCount += value.stats.resumptionCount
-		local Stats3 = config.stats
-		Stats3.raycastComputeTime += value.stats.computeTime
+	for _, Value in ipairs(List) do
+		Value.cancel()
+		local Stats = Data.stats
+		Stats.raycastTargetCount += Value.stats.targetCount
+		local Stats1 = Data.stats
+		Stats1.raycastCompletedCount += Value.stats.completedCount
+		local Stats2 = Data.stats
+		Stats2.raycastResumptionCount += Value.stats.resumptionCount
+		local Stats3 = Data.stats
+		Stats3.raycastComputeTime += Value.stats.computeTime
 	end
 	local ClockTime = os.clock()
-	local t = {}
-	local t1 = {}
+	local T = {}
+	local T1 = {}
 	
-	for _, value1 in ipairs(List) do
-		for i, value2 in pairs(value1.hitCountMap) do
-			if not t[i] then
-				t[i] = { raycastHits = 0, children = {} }
-				local Stats = config.stats
+	for _, Value1 in ipairs(List) do
+		for i, Value2 in pairs(Value1.hitCountMap) do
+			if not T[i] then
+				T[i] = { raycastHits = 0, children = {} }
+				local Stats = Data.stats
 				Stats.hitCountMapSize += 1
 			end
-			local Entry = t[i]
-			Entry.raycastHits += value2.raycastHits
+			local Entry = T[i]
+			Entry.raycastHits += Value2.raycastHits
 			
-			for i1, _ in pairs(value2.children) do
-				t[i].children[i1] = true
+			for i1, _ in pairs(Value2.children) do
+				T[i].children[i1] = true
 			end
 		end
-		for i2, topLevelObject in pairs(value1.topLevelObjects) do
-			local Entry = t1[i2]
+		for i1, TopLevelObject in pairs(Value1.topLevelObjects) do
+			local Entry = T1[i1]
 			
 			if not Entry then
-				local Stats = config.stats
+				local Stats = Data.stats
 				Stats.topLevelObjectsSize += 1
 			end
-			t1[i2] = (Entry or 0) + topLevelObject
+			T1[i1] = (Entry or 0) + TopLevelObject
 		end
 	end
-	local TraversalTaskList, TraversalTaskList2 = createTraversalTaskList(t, t1)
-	config.extractedPlayers = TraversalTaskList2
-	config.stats.playersCount = #TraversalTaskList2
-	config.stats.wallTime = os.clock() - ClockTime
-	config.stats.traversalTaskListSize = #TraversalTaskList
-	config.computation = coroutine.create(function()
-		-- upvalues: config (copy), TraversalTaskList (copy), Flag (ref), Callback (copy), t (copy), ExtractAssetIdsFromInstanceModule (upval)
+	local TraversalTaskList, TraversalTaskList2 = createTraversalTaskList(T, T1)
+	Data.extractedPlayers = TraversalTaskList2
+	Data.stats.playersCount = #TraversalTaskList2
+	Data.stats.wallTime = os.clock() - ClockTime
+	Data.stats.traversalTaskListSize = #TraversalTaskList
+	Data.computation = coroutine.create(function()
+		-- upvalues: Data (copy), TraversalTaskList (copy), Flag (ref), Callback (copy), T (copy), ExtractAssetIdsFromInstanceModule (upval)
 		local ClockTime = os.clock()
 		local ClockTime1 = os.clock()
 		
-		local function _(): boolean
+		local function v78(): boolean --[[ Line: 602 | Recovered 2 calls inlined by the compiler ]]
 			-- upvalues: ClockTime1 (ref)
 			return ClockTime1 + 0.011111111111111112 < os.clock()
 		end
 		
-		local _ = function()
-			-- upvalues: config (upval), ClockTime1 (ref)
-			local Stats = config.stats
+		local function _()
+			-- upvalues: Data (upval), ClockTime1 (ref)
+			local Stats = Data.stats
 			Stats.computeTime += os.clock() - ClockTime1
 			task.wait()
 			ClockTime1 = os.clock()
-			local Stats1 = config.stats
+			local Stats1 = Data.stats
 			Stats1.resumptionCount += 1
 		end
 		
-		local t2 = {}
-		local t3 = {}
+		local T1 = {}
+		local T2 = {}
 		
-		for _, value in ipairs(TraversalTaskList) do
+		for _, Value in ipairs(TraversalTaskList) do
 			local List = {}
 			local List1 = {}
-			table.insert(List, value.instance)
+			table.insert(List, Value.instance)
 			while #List > 0 do
-				if ClockTime1 + 0.011111111111111112 < os.clock() then
-					local Stats = config.stats
+				if v78() then
+					local Stats = Data.stats
 					Stats.computeTime += os.clock() - ClockTime1
 					task.wait()
 					ClockTime1 = os.clock()
-					local Stats1 = config.stats
+					local Stats1 = Data.stats
 					Stats1.resumptionCount += 1
 					
 					if Flag then
-						local Stats2 = config.stats
+						local Stats2 = Data.stats
 						Stats2.wallTime += os.clock() - ClockTime
-						Callback(config)
+						Callback(Data)
 						
 						return
 					end
 				end
 				local Removed = table.remove(List)
 				
-				if t3[Removed] then continue end
+				if T2[Removed] then continue end
 				table.insert(List1, Removed)
 				local List2 = {}
 				
-				for _, child in pairs((Removed:GetChildren())) do
-					table.insert(List2, { child, if t[child] then t[child].raycastHits else 0 })
+				for _, Child in pairs((Removed:GetChildren())) do
+					table.insert(List2, { Child, if T[Child] then T[Child].raycastHits else 0 })
 				end
 				table.sort(List2, descendingOrderBySecondElement)
 				
-				for _, value1 in ipairs(List2) do
-					table.insert(List, value1[1])
+				for _, Value1 in ipairs(List2) do
+					table.insert(List, Value1[1])
 				end
-				t3[Removed] = true
+				T2[Removed] = true
 			end
 			while #List1 > 0 do
-				if ClockTime1 + 0.011111111111111112 < os.clock() then
-					local Stats = config.stats
+				if v78() then
+					local Stats = Data.stats
 					Stats.computeTime += os.clock() - ClockTime1
 					task.wait()
 					ClockTime1 = os.clock()
-					local Stats3 = config.stats
+					local Stats3 = Data.stats
 					Stats3.resumptionCount += 1
 					
 					if Flag then
-						local Stats4 = config.stats
+						local Stats4 = Data.stats
 						Stats4.wallTime += os.clock() - ClockTime
-						Callback(config)
+						Callback(Data)
 						
 						return
 					end
@@ -558,22 +546,22 @@ function extractItemsFromInterpretations(List, Callback)
 				local ExtractAssetIdsFromInstanceModuleResult = ExtractAssetIdsFromInstanceModule((table.remove(List1)))
 				
 				if ExtractAssetIdsFromInstanceModuleResult then
-					mutateMergeExtractedAssets(t2, config.extractedAssets, ExtractAssetIdsFromInstanceModuleResult)
+					mutateMergeExtractedAssets(T1, Data.extractedAssets, ExtractAssetIdsFromInstanceModuleResult)
 				end
-				local Stats = config.stats
+				local Stats = Data.stats
 				Stats.instancesTraversed += 1
 			end
-			local Stats = config.stats
+			local Stats = Data.stats
 			Stats.traversalTasksCompleted += 1
 		end
-		local Stats = config.stats
+		local Stats = Data.stats
 		Stats.wallTime += os.clock() - ClockTime
-		local Stats5 = config.stats
+		local Stats5 = Data.stats
 		Stats5.computeTime += os.clock() - ClockTime1
-		Callback(config)
+		Callback(Data)
 	end)
 	
-	return config
+	return Data
 end
 
 return {
@@ -581,8 +569,8 @@ return {
 	extractItemsFromInterpretations = extractItemsFromInterpretations,
 	interpretInstanceListForGUIObjects = interpretInstanceListForGUIObjects,
 	interpretAndExtractItemsFromInstanceForPreciseSelection = interpretAndExtractItemsFromInstanceForPreciseSelection,
-	__setRandomGenerator = function(p6)
+	__setRandomGenerator = function(p5)
 		-- upvalues: _Random (ref)
-		_Random = p6
+		_Random = p5
 	end
 }

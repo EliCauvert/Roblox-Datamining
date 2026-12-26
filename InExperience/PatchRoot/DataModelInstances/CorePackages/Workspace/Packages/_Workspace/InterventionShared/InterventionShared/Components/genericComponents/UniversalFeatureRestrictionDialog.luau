@@ -1,4 +1,7 @@
-﻿local InterventionShared = script:FindFirstAncestor("InterventionShared")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local InterventionShared = script:FindFirstAncestor("InterventionShared")
 local Parent = InterventionShared.Parent
 local IXPService = game:GetService("IXPService")
 local ReactModule = require(Parent.React)
@@ -65,6 +68,22 @@ return ReactModule.memo(function(p1)
 			end
 		end, { p1.onClosedCallback })
 	end
+	local UseCallbackResult = UseCallbackFunction(function()
+		-- upvalues: FFlagUFRRunUnlessFeatureRestrictedModule (upval), v1 (ref), p1 (copy)
+		if FFlagUFRRunUnlessFeatureRestrictedModule and v1 then
+			v1.current = true
+		end
+		p1.onDismiss()
+		
+		if p1.onDismissCallback then
+			p1.onDismissCallback()
+		end
+	end, {
+		p1.onDismiss,
+		p1.onDismissCallback,
+		if FFlagUFRRunUnlessFeatureRestrictedModule then v1 else nil
+	})
+	
 	return ReactModule.createElement(GenericInterventionDialogModule, {
 		useDetailedLayout = true,
 		titleText = p1.titleOverride or (ModerationDetail.title or ""),
@@ -73,21 +92,7 @@ return ReactModule.memo(function(p1)
 		isAppealable = DetermineAppealsStateModuleResult.isAppealable,
 		evidence = Joined,
 		violationReason = Joined1,
-		onDismiss = UseCallbackFunction(function()
-			-- upvalues: FFlagUFRRunUnlessFeatureRestrictedModule (upval), v1 (ref), p1 (copy)
-			if FFlagUFRRunUnlessFeatureRestrictedModule and v1 then
-				v1.current = true
-			end
-			p1.onDismiss()
-			
-			if p1.onDismissCallback then
-				p1.onDismissCallback()
-			end
-		end, {
-			p1.onDismiss,
-			p1.onDismissCallback,
-			if FFlagUFRRunUnlessFeatureRestrictedModule then v1 else nil
-		}),
+		onDismiss = UseCallbackResult,
 		dsaMessage = ConsequenceTransparencyMessage,
 		interventionId = InterventionId,
 		acknowledgeable = Acknowledgeable,

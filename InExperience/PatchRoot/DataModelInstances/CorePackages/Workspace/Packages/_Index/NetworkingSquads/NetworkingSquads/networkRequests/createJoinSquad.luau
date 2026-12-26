@@ -1,13 +1,16 @@
-﻿local SQUADURLModule = require(script.Parent.Parent.SQUAD_URL)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local SquadUrlModule = require(script.Parent.Parent.SQUAD_URL)
 local _ = require(script.Parent.Parent.networkingSquadTypes)
 
 return function(p1)
-	-- upvalues: SQUADURLModule (copy)
-	local Config = nil
+	-- upvalues: SquadUrlModule (copy)
+	local Data = nil
 	local JoinSquad = p1.roduxNetworking.POST("JoinSquad", function(Callback, p2)
-		-- upvalues: p1 (copy), Config (ref), SQUADURLModule (upval)
+		-- upvalues: p1 (copy), Data (ref), SquadUrlModule (upval)
 		if p1.useMockedResponse then
-			Config = {
+			Data = {
 				responseBody = {
 					groupUp = {
 						initiatorId = 3447631062,
@@ -27,7 +30,7 @@ return function(p1)
 				}
 			}
 		end
-		return Callback(SQUADURLModule):path("group-up"):path("v1"):path("join"):body({
+		return Callback(SquadUrlModule):path("group-up"):path("v1"):path("join"):body({
 			groupUpId = p2.squadId,
 			leaveExisting = p2.leaveExisting,
 			squadLocation = p2.squadLocation
@@ -37,8 +40,8 @@ return function(p1)
 	if p1.useMockedResponse then
 		JoinSquad.Mock.clear()
 		JoinSquad.Mock.reply(function()
-			-- upvalues: Config (ref)
-			return Config
+			-- upvalues: Data (ref)
+			return Data
 		end)
 	end
 	return JoinSquad

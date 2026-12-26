@@ -1,4 +1,7 @@
-﻿local TeleportService = game:GetService("TeleportService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local TeleportService = game:GetService("TeleportService")
 local CorePackages = game:GetService("CorePackages")
 local PromiseModule = require(CorePackages.Packages.Promise)
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -6,77 +9,79 @@ local v1 = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local GetGameNameAndDescriptionFunction = require(CorePackages.Workspace.Packages.GameDetailRodux).GetGameNameAndDescription
 local TeleportHistoryButtonsEngineFeature = game:GetEngineFeature("TeleportHistoryButtons")
-local v2 = 0
-local v3 = 0
+local A = 0
+local B = 0
 
 if TeleportHistoryButtonsEngineFeature then
 	local _
-	v3, _ = TeleportService:GetThirdPartyTeleportInfo(true)
+	B, _ = TeleportService:GetThirdPartyTeleportInfo(true)
 end
-if TeleportHistoryButtonsEngineFeature and v3 > 0 then
-	v2 = v3
+if TeleportHistoryButtonsEngineFeature and B > 0 then
+	A = B
 end
-local function _(Text: string, p1: number): string
-	return if p1 < #Text then string.sub(Text, 1, p1 - 3) .. "..." else Text
+local function truncateWithEllipsis(Text: string, A: number): string
+	return if A < #Text then string.sub(Text, 1, A - 3) .. "..." else Text
 end
 
 local PlaceName = nil
 local DeferResult = PromiseModule.defer(function(Callback: () -> ())
-	-- upvalues: v2 (ref), GetGameNameAndDescriptionFunction (copy), v1 (copy), PlaceName (ref)
-	if v2 > 0 then
-		GetGameNameAndDescriptionFunction(v1, v2):andThen(function(Result)
+	-- upvalues: A (ref), GetGameNameAndDescriptionFunction (copy), v1 (copy), PlaceName (ref)
+	if A > 0 then
+		GetGameNameAndDescriptionFunction(v1, A):andThen(function(Result)
 			-- upvalues: PlaceName (upval)
 			local Name: string = Result.Name
 			PlaceName = if #Name > 30 then string.sub(Name, 1, 27) .. "..." else Name
 		end):await()
 		Callback()
-		
-		return
 	else
 		Callback()
 	end
 end)
-local config = {
+local Methods = {
 	getTooltipText = function()
 		-- upvalues: PlaceName (ref), RobloxTranslatorModule (copy)
-		return if PlaceName == nil then RobloxTranslatorModule:FormatByKey("InGame.CommonUI.Label.ReturnFallback") else RobloxTranslatorModule:FormatByKey("InGame.CommonUI.Label.ReturnTo", { placeName = PlaceName })
+		if PlaceName == nil then
+			return RobloxTranslatorModule:FormatByKey("InGame.CommonUI.Label.ReturnFallback")
+		else
+			return RobloxTranslatorModule:FormatByKey("InGame.CommonUI.Label.ReturnTo", { placeName = PlaceName })
+		end
 	end
 }
 
-function config.getTooltipTextTimeout()
-	-- upvalues: PlaceName (ref), PromiseModule (copy), DeferResult (copy), config (copy)
+function Methods.getTooltipTextTimeout()
+	-- upvalues: PlaceName (ref), PromiseModule (copy), DeferResult (copy), Methods (copy)
 	if PlaceName == nil then
 		PromiseModule.any({ DeferResult, PromiseModule.delay(1) }):await()
 	end
-	return config.getTooltipText()
+	return Methods.getTooltipText()
 end
 
-function config.getMenuText()
-	-- upvalues: RoactModule (copy), config (copy), PlaceName (ref), DeferResult (copy)
-	local Binding, Binding2 = RoactModule.createBinding(config.getTooltipText())
+function Methods.getMenuText()
+	-- upvalues: RoactModule (copy), Methods (copy), PlaceName (ref), DeferResult (copy)
+	local Binding, Binding2 = RoactModule.createBinding(Methods.getTooltipText())
 	
 	if PlaceName == nil then
 		pcall(function()
-			-- upvalues: DeferResult (upval), Binding2 (copy), config (upval)
+			-- upvalues: DeferResult (upval), Binding2 (copy), Methods (upval)
 			DeferResult:andThen(function()
-				-- upvalues: Binding2 (upval), config (upval)
-				Binding2(config.getTooltipText())
+				-- upvalues: Binding2 (upval), Methods (upval)
+				Binding2(Methods.getTooltipText())
 			end)
 		end)
 	end
 	return Binding
 end
 
-function config.initiateFrontButtonTeleport()
+function Methods.initiateFrontButtonTeleport()
 	-- upvalues: TeleportHistoryButtonsEngineFeature (copy), TeleportService (copy)
 	if TeleportHistoryButtonsEngineFeature then
 		TeleportService:TeleportTrustedBackForth(true)
 	end
 end
 
-function config.hasReturnUniverse(): boolean
-	-- upvalues: v2 (ref)
-	return v2 > 0
+function Methods.hasReturnUniverse(): boolean
+	-- upvalues: A (ref)
+	return A > 0
 end
 
-return config
+return Methods

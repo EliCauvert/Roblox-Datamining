@@ -1,4 +1,7 @@
-﻿local Groups = script:FindFirstAncestor("Groups")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.4ms ]]
+
+local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
@@ -110,9 +113,9 @@ return function()
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult2 (copy)
 		local GroupIds = {}
-		local VisitingGroups = if UseSignalStateResult2 and UseSignalStateResult2.visiting_groups then UseSignalStateResult2.visiting_groups else {}
-		for _, visitingGroup in VisitingGroups do
-			table.insert(GroupIds, visitingGroup.group_id)
+		
+		for _, Value in if UseSignalStateResult2 and UseSignalStateResult2.visiting_groups then UseSignalStateResult2.visiting_groups else {} do
+			table.insert(GroupIds, Value.group_id)
 		end
 		return GroupIds
 	end, { UseSignalStateResult2 })
@@ -125,9 +128,8 @@ return function()
 		if table.find(UseMemoResult2, Value) then
 			return true
 		end
-		local Groups = if UseSignalStateResult2 then UseSignalStateResult2.groups else {}
-		for _, group in Groups do
-			if group.group_id == Value then
+		for _, Value1 in if UseSignalStateResult2 then UseSignalStateResult2.groups else {} do
+			if Value1.group_id == Value then
 				return true
 			end
 		end
@@ -167,8 +169,6 @@ return function()
 		if UseSignalStateResult2 and UseSignalStateResult1 and not isListed(UseSignalStateResult1) then
 			if UseSignalStateResult2 ~= UseRefResult.current then
 				UseContextResult.selectGroup(nil)
-				
-				return
 			end
 		elseif NoUseIsCompactTouchModuleResult and not UseSignalStateResult1 and isListed(GroupId) then
 			UseContextResult.selectGroup(GroupId)
@@ -185,8 +185,6 @@ return function()
 		-- upvalues: UseGroupsWrapperContextModuleResult (copy), UseNavigationResult (copy)
 		if UseGroupsWrapperContextModuleResult.navigateTo.previousView then
 			UseGroupsWrapperContextModuleResult.navigateTo.previousView()
-			
-			return
 		else
 			UseNavigationResult.goBack()
 		end
@@ -195,7 +193,7 @@ return function()
 		UseNavigationResult
 	})
 	local UseRefResult1 = if FFlagEnableGroupHeader then ReactModule.useRef(false) else nil
-	local UseEventResult = ReactUtilsModule.useEventCallback((ReactModule.useCallback(function(GroupId, Source, p1, p2)
+	local UseResult1 = ReactModule.useCallback(function(GroupId, Source, p1, p2)
 		-- upvalues: isListed (copy), UseGroupSidebarAnalyticsModuleResult (copy), UseGroupsWrapperContextModuleResult (copy), GetGroupPostsUrlModule (upval), UseContextResult (copy), GroupDestinationsModule (upval), FFlagEnableGroupSidebarSdui (upval), GetGroupTabUrlModule (upval), FFlagEnableGroupHeader (upval), UseRefResult1 (copy), UseIsCompactTouchModuleResult (copy), FFlagEnableGroupOverviewPane (upval), UseNavigationResult (copy), GroupsRoutesModule (upval)
 		if not GroupId or not isListed(GroupId) then return end
 		if p2 then
@@ -220,7 +218,6 @@ return function()
 			if GroupDestinationsModuleEntry.webTab or not FFlagEnableGroupSidebarSdui then
 				UseGroupsWrapperContextModuleResult.navigateTo.webView(GetGroupTabUrlModule(GroupId, GroupDestinationsModuleEntry.webTab))
 			end
-			return
 		else
 			if FFlagEnableGroupHeader and GroupId ~= UseGroupsWrapperContextModuleResult.groupId then
 				UseRefResult1.current = true
@@ -242,7 +239,8 @@ return function()
 		UseGroupsWrapperContextModuleResult.navigateTo.webView,
 		if FFlagEnableGroupHeader then UseGroupsWrapperContextModuleResult.groupId else nil,
 		UseSignalStateResult2, UseGroupSidebarAnalyticsModuleResult
-	})))
+	})
+	local UseEventResult = ReactUtilsModule.useEventCallback(UseResult1)
 	ReactModule.useEffect(function()
 		-- upvalues: GroupSidebarActionsModule (upval), UseMemoResult (copy), UseEventResult (copy)
 		return GroupSidebarActionsModule.register(UseMemoResult.configKey, UseEventResult)
@@ -258,7 +256,7 @@ return function()
 		return GroupSidebarActionsModule.registerExplore(UseMemoResult.configKey, UseEventResult1)
 	end, { UseMemoResult.configKey, UseEventResult1 })
 	local UseRefResult2 = ReactModule.useRef(nil)
-	local UseResult1 = ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: requestFor (upval), UseMemoResult (copy), UseContextResult (copy), SidebarChangeCountsModule (upval), UseRefResult2 (copy)
 		local Refresh, Refresh2 = SidebarChangeCountsModule.fetchRefresh((requestFor(UseMemoResult, UseContextResult, UseContextResult.selectedGroupId(false))))
 		Refresh:finally(function()
@@ -278,16 +276,16 @@ return function()
 		end)
 	end, { UseMemoResult, UseContextResult })
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult2 (copy), UseResult1 (copy)
-		UseRefResult2.current = UseResult1
+		-- upvalues: UseRefResult2 (copy), UseResult2 (copy)
+		UseRefResult2.current = UseResult2
 		
 		return function()
 			-- upvalues: UseRefResult2 (upval)
 			UseRefResult2.current = nil
 		end
-	end, { UseResult1 })
-	UseOnChangeModule(SignalsReactModule.useSignalState(UseGroupsWrapperContextModuleResult.getReturnCount or Signal), UseResult1)
-	UseOnChangeModule(SignalsReactModule.useSignalState(SidebarChangeCountsModule.readMembershipChangeCount), UseResult1)
+	end, { UseResult2 })
+	UseOnChangeModule(SignalsReactModule.useSignalState(UseGroupsWrapperContextModuleResult.getReturnCount or Signal), UseResult2)
+	UseOnChangeModule(SignalsReactModule.useSignalState(SidebarChangeCountsModule.readMembershipChangeCount), UseResult2)
 	local UseSignalStateResult3 = if isListed(UseSignalStateResult1) then UseSignalStateResult1 else SelectedGroupId
 	
 	if FFlagEnableGroupHeader and UseSignalStateResult3 == nil and UseSignalStateResult2 and GetGroupSduiPageConfigModule.isValidGroupId(UseGroupsWrapperContextModuleResult.groupId) and not UseGroupsWrapperContextModuleResult.expandedBranch and not UseSignalStateResult1 then
@@ -302,7 +300,7 @@ return function()
 		sidebarWidth = UseSignalStateResult,
 		selectedId = UseSignalStateResult3,
 		enterFrom = if FFlagEnableGroupHeader then if UseRefResult1.current or UseSignalStateResult3 ~= UseGroupsWrapperContextModuleResult.groupId or not UseGroupsWrapperContextModuleResult.groupOverviewPaneSource then "communitySidebar" else UseGroupsWrapperContextModuleResult.groupOverviewPaneSource else nil,
-		refresh = UseResult1,
+		refresh = UseResult2,
 		onClose = UseResult,
 		title = UseLocalizationResult.title,
 		createLabel = UseLocalizationResult.create,

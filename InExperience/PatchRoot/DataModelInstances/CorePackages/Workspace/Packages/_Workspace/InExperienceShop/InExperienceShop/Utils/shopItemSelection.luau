@@ -1,13 +1,16 @@
-﻿local _ = require(script:FindFirstAncestor("InExperienceShop").Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local _ = require(script:FindFirstAncestor("InExperienceShop").Types)
 
 local function findItemById(List, Id, ItemType)
 	if Id == nil or ItemType == nil then
 		return nil
 	end
-	for _, value in List do
-		for _, item in value.items do
-			if item.id == Id and item.itemType == ItemType then
-				return item
+	for _, Value in List do
+		for _, Item in Value.items do
+			if Item.id == Id and Item.itemType == ItemType then
+				return Item
 			end
 		end
 	end
@@ -20,22 +23,21 @@ local function findBonusItemById(List, Id, ItemType)
 	end
 	local BonusItemDetails = nil
 	local BonusItemDetails1 = nil
-	for _, value in List do
-		local FeaturedRobuxPackage = value.featuredRobuxPackage
-		local NoFeaturedRobuxPackage = FeaturedRobuxPackage == nil
+	for _, Value in List do
+		local FeaturedRobuxPackage = Value.featuredRobuxPackage
 		
-		if not NoFeaturedRobuxPackage then
+		if FeaturedRobuxPackage ~= nil then
 			BonusItemDetails = FeaturedRobuxPackage.bonusItemDetails
-			NoFeaturedRobuxPackage = BonusItemDetails == nil or BonusItemDetails.id ~= Id or BonusItemDetails.itemType ~= ItemType
+			
+			if BonusItemDetails ~= nil and BonusItemDetails.id == Id and BonusItemDetails.itemType == ItemType then
+				return BonusItemDetails
+			end
 		end
-		if not NoFeaturedRobuxPackage then
-			return BonusItemDetails
-		end
-		local RobuxPackages = value.robuxPackages
+		local RobuxPackages = Value.robuxPackages
 		
 		if RobuxPackages ~= nil then
-			for _, robuxPackage in RobuxPackages do
-				BonusItemDetails1 = robuxPackage.bonusItemDetails
+			for _, RobuxPackage in RobuxPackages do
+				BonusItemDetails1 = RobuxPackage.bonusItemDetails
 				
 				if BonusItemDetails1 ~= nil and BonusItemDetails1.id == Id and BonusItemDetails1.itemType == ItemType then
 					return BonusItemDetails1

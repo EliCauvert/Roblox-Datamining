@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local _ = game:GetService("CoreGui")
 local RunService = game:GetService("RunService")
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -39,24 +42,24 @@ end
 
 function WatermarkComponent.render(p1)
 	-- upvalues: RoactModule (copy)
-	local function _()
+	local function CalculateRotatedFrameWidth() --[[ Line: 49 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: p1 (copy)
 		return p1.state.absoluteSize.X * 0.9681476403781077 + p1.state.absoluteSize.Y * 0.25038000405444144
 	end
 	
-	local _ = function()
+	local function CalculateRotatedFrameHeight() --[[ Line: 54 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: p1 (copy)
 		return p1.state.absoluteSize.Y * 0.9681476403781077 + p1.state.absoluteSize.X * 0.25038000405444144
 	end
 	
 	local function CreateGridItems()
-		-- upvalues: p1 (copy), RoactModule (upval)
-		local Ceiled = math.ceil((p1.state.absoluteSize.X * 0.9681476403781077 + p1.state.absoluteSize.Y * 0.25038000405444144) / 450)
-		local List = {}
+		-- upvalues: p1 (copy), RoactModule (upval), CalculateRotatedFrameWidth (copy)
+		local Ceiled = math.ceil(CalculateRotatedFrameWidth() / 450)
+		local TextLabels = {}
 		
 		for i = 0, math.ceil((p1.state.absoluteSize.Y * 0.9681476403781077 + p1.state.absoluteSize.X * 0.25038000405444144) / 450) - 1 do
 			for i1 = 0, Ceiled - 1 do
-				table.insert(List, RoactModule.createElement("TextLabel", {
+				table.insert(TextLabels, RoactModule.createElement("TextLabel", {
 					BackgroundTransparency = 1,
 					TextTransparency = 0.75,
 					Text = "仅用于测试，\n非正式发表。",
@@ -65,7 +68,7 @@ function WatermarkComponent.render(p1)
 					Size = UDim2.new(0, 225, 0, 225),
 					Position = UDim2.new(0, i1 * 450, 0, i * 450)
 				}))
-				table.insert(List, RoactModule.createElement("TextLabel", {
+				table.insert(TextLabels, RoactModule.createElement("TextLabel", {
 					BackgroundTransparency = 1,
 					TextTransparency = 0.91,
 					Text = "仅用于测试，\n非正式发表。",
@@ -74,7 +77,7 @@ function WatermarkComponent.render(p1)
 					Size = UDim2.new(0, 225, 0, 225),
 					Position = UDim2.new(0, i1 * 450 + 1, 0, i * 450 + 1)
 				}))
-				table.insert(List, RoactModule.createElement("TextLabel", {
+				table.insert(TextLabels, RoactModule.createElement("TextLabel", {
 					BackgroundTransparency = 1,
 					TextTransparency = 0.75,
 					Text = "仅用于测试，\n非正式发表。",
@@ -83,7 +86,7 @@ function WatermarkComponent.render(p1)
 					Size = UDim2.new(0, 225, 0, 225),
 					Position = UDim2.new(0, i1 * 450 + 225, 0, i * 450 + 225)
 				}))
-				table.insert(List, RoactModule.createElement("TextLabel", {
+				table.insert(TextLabels, RoactModule.createElement("TextLabel", {
 					BackgroundTransparency = 1,
 					TextTransparency = 0.91,
 					Text = "仅用于测试，\n非正式发表。",
@@ -94,7 +97,7 @@ function WatermarkComponent.render(p1)
 				}))
 			end
 		end
-		return List
+		return TextLabels
 	end
 	
 	return p1.state.watermarkVisible and RoactModule.createElement("ScreenGui", {
@@ -107,8 +110,8 @@ function WatermarkComponent.render(p1)
 		FullScreenFrame = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Rotation = 14.5,
-			Size = UDim2.new(0, p1.state.absoluteSize.X * 0.9681476403781077 + p1.state.absoluteSize.Y * 0.25038000405444144, 0, p1.state.absoluteSize.Y * 0.9681476403781077 + p1.state.absoluteSize.X * 0.25038000405444144),
-			Position = UDim2.new(0, (p1.state.absoluteSize.X - (p1.state.absoluteSize.X * 0.9681476403781077 + p1.state.absoluteSize.Y * 0.25038000405444144)) * 0.5, 0, (p1.state.absoluteSize.Y - (p1.state.absoluteSize.Y * 0.9681476403781077 + p1.state.absoluteSize.X * 0.25038000405444144)) * 0.5)
+			Size = UDim2.new(0, CalculateRotatedFrameWidth(), 0, CalculateRotatedFrameHeight()),
+			Position = UDim2.new(0, (p1.state.absoluteSize.X - CalculateRotatedFrameWidth()) * 0.5, 0, (p1.state.absoluteSize.Y - CalculateRotatedFrameHeight()) * 0.5)
 		}, (CreateGridItems()))
 	}) or nil
 end

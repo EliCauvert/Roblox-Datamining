@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Components.Types)
 local AlertSeverityModule = require(Foundation.Enums.AlertSeverity)
 local AlertVariantModule = require(Foundation.Enums.AlertVariant)
@@ -19,15 +22,44 @@ end
 
 local function variantsFactory(p1)
 	-- upvalues: AlertSeverityModule (copy), createSeverityVariant (copy), AlertVariantModule (copy)
+	local Padding = { top = UDim.new(0, p1.Size.Size_150 + 1) }
+	local Padding1 = {
+		top = UDim.new(0, p1.Size.Size_150),
+		bottom = UDim.new(0, p1.Size.Size_150)
+	}
 	local Size500 = p1.Size.Size_500
 	local Link = {
 		tag = "text-body-medium text-wrap text-align-x-left content-emphasis",
-		padding = { top = UDim.new(0, p1.Size.Size_150 + 1) }
+		padding = Padding
 	}
-	local config = { container = { tag = "stroke-standard stroke-emphasis" } }
-	local Strokes = {
-		[AlertSeverityModule.Info] = config,
-		[AlertSeverityModule.Success] = config,
+	local Common = {
+		main = {
+			tag = "row align-y-top gap-medium size-full-0 auto-y padding-x-large padding-y-medium"
+		},
+		stack = { tag = "col fill gap-small auto-y" },
+		iconFrame = { Size = UDim2.fromOffset(Size500, Size500) },
+		message = Link,
+		link = Link,
+		border = { Size = UDim2.new(1, 0, 0, p1.Stroke.Standard) }
+	}
+	local Map = {
+		[AlertSeverityModule.Info] = createSeverityVariant(p1.Color.System.Neutral, 0.9, p1.Color.System.Emphasis, p1.Color.Stroke.Emphasis),
+		[AlertSeverityModule.Success] = createSeverityVariant(p1.Color.System.Success, 0.9, p1.Color.System.Success, p1.Color.Stroke.Emphasis),
+		[AlertSeverityModule.Warning] = createSeverityVariant(p1.Color.System.Warning, 0.84, p1.Color.System.Warning, p1.Color.System.Warning),
+		[AlertSeverityModule.Error] = createSeverityVariant(p1.Color.System.Alert, 0.84, p1.Color.System.Alert, p1.Color.System.Alert)
+	}
+	local Map1 = {
+		[AlertVariantModule.Feedback] = {
+			container = {
+				tag = "radius-medium row align-y-top gap-medium size-full-0 auto-y padding-x-large padding-y-medium"
+			}
+		},
+		[AlertVariantModule.System] = { container = { tag = "col size-full-0 auto-y" } }
+	}
+	local Config = { container = { tag = "stroke-standard stroke-emphasis" } }
+	local Map2 = {
+		[AlertSeverityModule.Info] = Config,
+		[AlertSeverityModule.Success] = Config,
 		[AlertSeverityModule.Warning] = {
 			container = { tag = "stroke-standard stroke-system-warning" }
 		},
@@ -44,31 +76,10 @@ local function variantsFactory(p1)
 	}
 	
 	return {
-		common = {
-			main = {
-				tag = "row align-y-top gap-medium size-full-0 auto-y padding-x-large padding-y-medium"
-			},
-			stack = { tag = "col fill gap-small auto-y" },
-			iconFrame = { Size = UDim2.fromOffset(Size500, Size500) },
-			message = Link,
-			link = Link,
-			border = { Size = UDim2.new(1, 0, 0, p1.Stroke.Standard) }
-		},
-		severity = {
-			[AlertSeverityModule.Info] = createSeverityVariant(p1.Color.System.Neutral, 0.9, p1.Color.System.Emphasis, p1.Color.Stroke.Emphasis),
-			[AlertSeverityModule.Success] = createSeverityVariant(p1.Color.System.Success, 0.9, p1.Color.System.Success, p1.Color.Stroke.Emphasis),
-			[AlertSeverityModule.Warning] = createSeverityVariant(p1.Color.System.Warning, 0.84, p1.Color.System.Warning, p1.Color.System.Warning),
-			[AlertSeverityModule.Error] = createSeverityVariant(p1.Color.System.Alert, 0.84, p1.Color.System.Alert, p1.Color.System.Alert)
-		},
-		variants = {
-			[AlertVariantModule.Feedback] = {
-				container = {
-					tag = "radius-medium row align-y-top gap-medium size-full-0 auto-y padding-x-large padding-y-medium"
-				}
-			},
-			[AlertVariantModule.System] = { container = { tag = "col size-full-0 auto-y" } }
-		},
-		strokes = Strokes,
+		common = Common,
+		severity = Map,
+		variants = Map1,
+		strokes = Map2,
 		backplates = {
 			[AlertSeverityModule.Info] = { iconBackplate = IconBackplate },
 			[AlertSeverityModule.Success] = { iconBackplate = IconBackplate },
@@ -83,13 +94,7 @@ local function variantsFactory(p1)
 			},
 			[true] = {
 				message = { tag = "size-full-0 auto-y" },
-				link = {
-					tag = "size-full-0 auto-y",
-					padding = {
-						top = UDim.new(0, p1.Size.Size_150),
-						bottom = UDim.new(0, p1.Size.Size_150)
-					}
-				},
+				link = { tag = "size-full-0 auto-y", padding = Padding1 },
 				linkContainer = { tag = "size-full-0 auto-y" }
 			}
 		}

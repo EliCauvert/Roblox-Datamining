@@ -1,4 +1,7 @@
-﻿local UserLib = script:FindFirstAncestor("UserLib")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local UserLib = script:FindFirstAncestor("UserLib")
 local Parent = UserLib.Parent
 local Immutable = require(Parent.AppCommonLib).Immutable
 local AddUser = require(UserLib.Actions).AddUser
@@ -14,60 +17,61 @@ local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbi
 
 return function(p1, p2)
 	-- upvalues: AddUser (copy), Immutable (copy), AddUsers (copy), SetUserIsFriend (copy), SetUserPresence (copy), ReceivedUserPresence (copy), SetUserMembershipType (copy), FFlagEnableBlackbirdCheck (copy), SetUserHasRobloxSubscription (copy), RemoveUser (copy), ReceivedDisplayName (copy)
-	local P0 = p1 or {}
-	assert(P0, "")
+	local p3 = p1 or {}
+	assert(p3, "")
 	
 	if p2.type == AddUser.name then
 		local User = p2.user
-		P0 = Immutable.Set(P0, User.id, User)
+		p3 = Immutable.Set(p3, User.id, User)
 		
-		return P0
+		return p3
 	end
 	if p2.type == AddUsers.name then
 		local JoinDictionariesResults = {}
 		
-		for i, user in pairs(p2.users) do
-			local Entry = P0[i]
+		for i, User in pairs(p2.users) do
+			local Entry = p3[i]
 			
 			if Entry then
-				JoinDictionariesResults[i] = Immutable.JoinDictionaries(Entry, user)
+				JoinDictionariesResults[i] = Immutable.JoinDictionaries(Entry, User)
 			else
-				JoinDictionariesResults[i] = user
+				JoinDictionariesResults[i] = User
 			end
 		end
-		P0 = Immutable.JoinDictionaries(P0, JoinDictionariesResults)
+		p3 = Immutable.JoinDictionaries(p3, JoinDictionariesResults)
 		
-		return P0
+		return p3
 	elseif p2.type == SetUserIsFriend.name then
-		local Entry = P0[p2.userId]
+		local Entry = p3[p2.userId]
 		
 		if Entry then
-			P0 = Immutable.Set(P0, Entry.id, (Immutable.Set(Entry, "isFriend", p2.isFriend)))
+			p3 = Immutable.Set(p3, Entry.id, (Immutable.Set(Entry, "isFriend", p2.isFriend)))
 			
-			return P0
+			return p3
 		else
 			warn("Setting isFriend on user", p2.userId, "who doesn't exist yet")
 			
-			return P0
+			return p3
 		end
 	elseif p2.type == SetUserPresence.name then
-		local Entry = P0[p2.userId]
+		local Entry = p3[p2.userId]
 		
 		if Entry then
-			P0 = Immutable.Set(P0, Entry.id, (Immutable.JoinDictionaries(Entry, { presence = p2.presence, lastLocation = p2.lastLocation })))
+			local JoinDictionariesResult = Immutable.JoinDictionaries(Entry, { presence = p2.presence, lastLocation = p2.lastLocation })
+			p3 = Immutable.Set(p3, Entry.id, JoinDictionariesResult)
 			
-			return P0
+			return p3
 		else
 			warn("Setting presence on user", p2.userId, "who doesn't exist yet")
 			
-			return P0
+			return p3
 		end
 	else
 		if p2.type == ReceivedUserPresence.name then
-			local Entry = P0[p2.userId]
+			local Entry = p3[p2.userId]
 			
 			if Entry then
-				P0 = Immutable.JoinDictionaries(P0, {
+				p3 = Immutable.JoinDictionaries(p3, {
 					[p2.userId] = Immutable.JoinDictionaries(Entry, {
 						presence = p2.presence,
 						lastLocation = p2.lastLocation,
@@ -79,43 +83,43 @@ return function(p1, p2)
 					})
 				})
 				
-				return P0
+				return p3
 			end
 		elseif p2.type == SetUserMembershipType.name then
-			local Entry = P0[p2.userId]
+			local Entry = p3[p2.userId]
 			
 			if Entry then
-				P0 = Immutable.JoinDictionaries(P0, {
+				p3 = Immutable.JoinDictionaries(p3, {
 					[p2.userId] = Immutable.JoinDictionaries(Entry, { membership = p2.membershipType })
 				})
 				
-				return P0
+				return p3
 			end
 		elseif FFlagEnableBlackbirdCheck and p2.type == SetUserHasRobloxSubscription.name then
-			local Entry = P0[p2.userId]
+			local Entry = p3[p2.userId]
 			
 			if Entry then
-				P0 = Immutable.JoinDictionaries(P0, {
+				p3 = Immutable.JoinDictionaries(p3, {
 					[p2.userId] = Immutable.JoinDictionaries(Entry, { hasRobloxSubscription = p2.hasRobloxSubscription })
 				})
 				
-				return P0
+				return p3
 			end
 		elseif p2.type ~= RemoveUser.name then
 			if p2.type == ReceivedDisplayName.name then
-				local Entry = P0[p2.userId]
+				local Entry = p3[p2.userId]
 				
 				if Entry then
-					P0 = Immutable.JoinDictionaries(P0, {
+					p3 = Immutable.JoinDictionaries(p3, {
 						[p2.userId] = Immutable.JoinDictionaries(Entry, { displayName = p2.displayName })
 					})
 				end
 			end
-		elseif P0[p2.userId] then
-			P0 = Immutable.RemoveFromDictionary(P0, p2.userId)
+		elseif p3[p2.userId] then
+			p3 = Immutable.RemoveFromDictionary(p3, p2.userId)
 			
-			return P0
+			return p3
 		end
-		return P0
+		return p3
 	end
 end

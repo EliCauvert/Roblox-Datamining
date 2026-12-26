@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -97,15 +100,15 @@ return function(p1)
 			ref = p1.buttonRef
 		})
 	}) else nil
-	local v1 = nil
-	local v2 = nil
+	local Str = nil
+	local Str1 = nil
 	
 	if p1.isDisabled then
-		v1 = "stroke-muted"
-		v2 = "content-inverse-default"
+		Str = "stroke-muted"
+		Str1 = "content-inverse-default"
 	else
-		v1 = "stroke-action-subtle"
-		v2 = "content-default"
+		Str = "stroke-action-subtle"
+		Str1 = "content-default"
 	end
 	return ReactModule.createElement(View, {
 		tag = "col align-x-center gap-xxlarge size-full-0 auto-xy",
@@ -128,7 +131,7 @@ return function(p1)
 			LayoutOrder = 2,
 			testId = "--auth-platform-account-switch-button",
 			Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_1200),
-			tag = "row gap-medium align-y-center align-x-center radius-medium " .. v1,
+			tag = "row gap-medium align-y-center align-x-center radius-medium " .. Str,
 			ref = p1.buttonRef,
 			selection = Selection,
 			isDisabled = p1.isDisabled,
@@ -138,12 +141,12 @@ return function(p1)
 				LayoutOrder = 0,
 				Image = "rbxasset://textures/ui/Shell/Icons/PlatformLogo.png",
 				Size = UDim2.fromOffset(UseTokensResult.Size.Size_400, UseTokensResult.Size.Size_400),
-				tag = "align-x-center align-x-left align-y-center " .. v2
+				tag = "align-x-center align-x-left align-y-center " .. Str1
 			}),
 			Text = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
 				Text = p1.thirdPartyUserName,
-				tag = "auto-xy " .. v2
+				tag = "auto-xy " .. Str1
 			})
 		})
 	})

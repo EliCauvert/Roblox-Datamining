@@ -1,8 +1,12 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
+local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
 local ItemTypeEnum = require(Parent.AvatarExperienceModel).Enums.ItemTypeEnum
-local UseNetworkingFunction = require(Parent.AvatarExperienceCommon).Hooks.useNetworking
+local UseNetworkingFunction = AvatarExperienceCommonModule.Hooks.useNetworking
 local FFlagAXMigrateAllTabToSduiDev = require(Parent.AvatarExperienceFlags).FFlagAXMigrateAllTabToSduiDev
 local UseStoreFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useStore
 local WidgetConstantsModule = require(AvatarExperienceCatalog.WidgetConstants)
@@ -19,16 +23,16 @@ local function getContentToHydrate(p1, p2, p3)
 	if not Content or #Content == 0 then
 		return List
 	end
-	local t = {}
+	local T = {}
 	
 	for i = 1, math.min(p3 or AXCarouselMaxItems, #Content) do
 		local ContentEntry = Content[i]
 		local Type = ContentEntry.type
-		local Entry = t[Type]
+		local Entry = T[Type]
 		
 		if Entry == nil then
 			Entry = p2 and p2[Type] or false
-			t[Type] = Entry
+			T[Type] = Entry
 		end
 		local Entry1 = Entry and Entry[ContentEntry.id]
 		
@@ -56,8 +60,6 @@ return function(p4, p5, p6)
 		if #ContentToHydrate ~= 0 then
 			UseRefResult.current = Id
 			FetchHydratedWidgetContentFunction(UseNetworkingResult, ContentToHydrate, Id)
-			
-			return
 		end
 	end, {
 		p4, p5, p6, UseNetworkingResult, FetchHydratedWidgetContentFunction,

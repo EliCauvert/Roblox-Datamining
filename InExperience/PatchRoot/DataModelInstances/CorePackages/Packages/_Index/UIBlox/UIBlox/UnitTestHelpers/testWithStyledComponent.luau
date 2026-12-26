@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local HttpService = game:GetService("HttpService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
@@ -8,10 +11,11 @@ local MockStyleComponentModule = require(Parent1.Utility.mockStyleComponent)
 
 return function(p1, p2, Callback)
 	-- upvalues: RoactModule (copy), MockStyleComponentModule (copy), HttpService (copy), CoreGui (copy), DumpInstanceTreeModule (copy)
-	local TestAppName: string = ("TestApp-%s"):format(HttpService:GenerateGUID())
-	local MountResult = RoactModule.mount(RoactModule.createElement("ScreenGui", { ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, {
+	local ScreenGui = RoactModule.createElement("ScreenGui", { ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, {
 		StyleProvider = MockStyleComponentModule({ TestComponent = RoactModule.createElement(p1, p2) })
-	}), CoreGui, TestAppName)
+	})
+	local TestAppName: string = ("TestApp-%s"):format(HttpService:GenerateGUID())
+	local MountResult = RoactModule.mount(ScreenGui, CoreGui, TestAppName)
 	local TestComponentName: string = ("game.CoreGui.%s.Children.TestComponent"):format(TestAppName)
 	local Success, Result = pcall(function()
 		-- upvalues: Callback (copy), TestComponentName (copy)

@@ -1,10 +1,13 @@
-﻿game:DefineFastFlag("InternationalNamesEnabledForAll", false)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+game:DefineFastFlag("InternationalNamesEnabledForAll", false)
 local InternationalNamesIXPLayer = game:DefineFastString("InternationalNamesIXPLayer", "Social.InternationalDisplayName")
 local InternationalNamesIXPExperimentDefinition = game:DefineFastString("InternationalNamesIXPExperimentDefinition", "enableInternationalNames")
 local IXPService = game:GetService("IXPService")
 local UseUserExperimentFunction = require(script:FindFirstAncestor("EditProfile").Parent.RoactAppExperiment).useUserExperiment
 
-local function _()
+local function internationalNamesEnabledForAll()
 	return game:GetFastFlag("InternationalNamesEnabledForAll")
 end
 

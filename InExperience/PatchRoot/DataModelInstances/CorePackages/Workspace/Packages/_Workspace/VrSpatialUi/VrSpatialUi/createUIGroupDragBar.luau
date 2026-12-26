@@ -1,4 +1,7 @@
-﻿local VrSpatialUi = script:FindFirstAncestor("VrSpatialUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local VrSpatialUi = script:FindFirstAncestor("VrSpatialUi")
 local DragBarModule = require(VrSpatialUi.DragBar)
 local ConstantsModule = require(VrSpatialUi.Constants)
 local CoreGui = game:GetService("CoreGui")
@@ -6,7 +9,7 @@ local CoreGui = game:GetService("CoreGui")
 return function(p1)
 	-- upvalues: CoreGui (copy), ConstantsModule (copy), DragBarModule (copy)
 	local Part = Instance.new("Part")
-	Part.Size = if p1.dragBarPartSize then Vector3.new(p1.dragBarPartSize.X, p1.dragBarPartSize.Y, 0.00001) else vector.create(0.6000000238418579, 0.11999999731779099, 9.999999747378752e-06)
+	Part.Size = if p1.dragBarPartSize then Vector3.new(p1.dragBarPartSize.X, p1.dragBarPartSize.Y, 0.00001) else Vector3.new(0.6000000238418579, 0.11999999731779099, 9.999999747378752e-06)
 	Part.Name = p1.name .. "_DragBar"
 	Part.Color = Color3.new(1, 1, 1)
 	Part.Parent = workspace.CurrentCamera

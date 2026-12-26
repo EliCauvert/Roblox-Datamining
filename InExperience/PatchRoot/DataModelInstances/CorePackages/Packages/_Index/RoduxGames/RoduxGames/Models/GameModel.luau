@@ -1,21 +1,24 @@
-﻿local TModule = require(script:FindFirstAncestor("RoduxGames").Parent.t)
-local CreatorModelModule = require(script.Parent.CreatorModel)
-local GameModelModule = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
 
-function GameModelModule.new(p1)
-	-- upvalues: GameModelModule (copy)
-	assert(GameModelModule.isValid(p1))
-	GameModelModule.__index = GameModelModule
-	setmetatable(p1, GameModelModule)
+local TModule = require(script:FindFirstAncestor("RoduxGames").Parent.t)
+local CreatorModelModule = require(script.Parent.CreatorModel)
+local Module = {}
+
+function Module.new(p1)
+	-- upvalues: Module (copy)
+	assert(Module.isValid(p1))
+	Module.__index = Module
+	setmetatable(p1, Module)
 	
 	return p1
 end
 
-function GameModelModule.mock(Creator)
-	-- upvalues: GameModelModule (copy), CreatorModelModule (copy)
+function Module.mock(Creator)
+	-- upvalues: Module (copy), CreatorModelModule (copy)
 	local Creator1 = Creator or {}
 	
-	return (GameModelModule.new({
+	return (Module.new({
 		experienceId = Creator1.experienceId or "experienceId",
 		name = Creator1.name or "name",
 		description = Creator1.description or "description",
@@ -27,9 +30,9 @@ function GameModelModule.mock(Creator)
 	}))
 end
 
-function GameModelModule.format(Creator)
-	-- upvalues: GameModelModule (copy), CreatorModelModule (copy)
-	return (GameModelModule.new({
+function Module.format(Creator)
+	-- upvalues: Module (copy), CreatorModelModule (copy)
+	return (Module.new({
 		experienceId = tostring(Creator.id),
 		name = Creator.name,
 		description = Creator.description or "",
@@ -41,7 +44,7 @@ function GameModelModule.format(Creator)
 	}))
 end
 
-GameModelModule.isValid = TModule.strictInterface({
+Module.isValid = TModule.strictInterface({
 	experienceId = TModule.string,
 	name = TModule.string,
 	description = TModule.string,
@@ -52,4 +55,4 @@ GameModelModule.isValid = TModule.strictInterface({
 	playing = TModule.number
 })
 
-return GameModelModule
+return Module

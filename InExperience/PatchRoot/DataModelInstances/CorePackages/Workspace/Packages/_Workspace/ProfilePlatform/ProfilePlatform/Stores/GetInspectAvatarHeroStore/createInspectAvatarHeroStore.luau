@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local _ = require(Parent.Signals)
 local CreateSessionScopedSignalFunction = require(Parent.SignalsUtils).createSessionScopedSignal
 local _ = require(Parent.React)
@@ -19,8 +22,6 @@ return function()
 				local Copy = table.clone(SessionScopedSignalResult)
 				Copy[Key] = p1
 				SessionScopedSignal2(Copy)
-				
-				return
 			end
 		end,
 		clearScene = function(Key, p1)
@@ -31,8 +32,6 @@ return function()
 				local Copy = table.clone(SessionScopedSignalResult)
 				Copy[Key] = nil
 				SessionScopedSignal2(Copy)
-				
-				return
 			end
 		end,
 		getChromeFades = SessionScopedSignal1,
@@ -44,8 +43,6 @@ return function()
 				local Copy = table.clone(SessionScopedSignalResult)
 				Copy[Key] = p1
 				SessionScopedSignal2_1(Copy)
-				
-				return
 			end
 		end,
 		reset = function()

@@ -1,4 +1,7 @@
-﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -22,7 +25,7 @@ local OdpAnalyticsModule = require(AmpV2Wizard.OdpAnalytics)
 local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 local PrepareRichTextCopyFunction = InlineRichTextModule.prepareRichTextCopy
 
-local function _(Text: string): string
+local function canonicalLegalUrl(Text: string): string
 	return string.lower((string.gsub(string.gsub(Text, "[?#].*$", ""), "^https?://[^/]+", "")))
 end
 
@@ -30,28 +33,36 @@ local function renderGlyph(Image1)
 	-- upvalues: IconName (copy), ReactModule (copy), Icon (copy), IconSize (copy), Image (copy)
 	local IconNameEntry = IconName[Image1]
 	
-	return if IconNameEntry == nil then ReactModule.createElement(Image, {
-		tag = "content-emphasis",
-		Image = Image1,
-		Size = UDim2.fromOffset(24, 24),
-		ScaleType = Enum.ScaleType.Fit
-	}) else ReactModule.createElement(Icon, {
-		tag = "content-emphasis",
-		name = IconNameEntry,
-		size = IconSize.Large
-	})
+	if IconNameEntry == nil then
+		return ReactModule.createElement(Image, {
+			tag = "content-emphasis",
+			Image = Image1,
+			Size = UDim2.fromOffset(24, 24),
+			ScaleType = Enum.ScaleType.Fit
+		})
+	else
+		return ReactModule.createElement(Icon, {
+			tag = "content-emphasis",
+			name = IconNameEntry,
+			size = IconSize.Large
+		})
+	end
 end
 
 local function renderBulletLeading(p1)
 	-- upvalues: ReactModule (copy), View (copy), renderGlyph (copy)
 	local Icon = p1.icon
 	
-	return if Icon == nil or Icon == "" then nil else ReactModule.createElement(View, {
-		tag = "col align-x-center align-y-center",
-		LayoutOrder = 1,
-		testId = "amp-v2-wizard-bullet-glyph",
-		Size = UDim2.fromOffset(40, 40)
-	}, { Glyph = renderGlyph(Icon) })
+	if Icon == nil or Icon == "" then
+		return nil
+	else
+		return ReactModule.createElement(View, {
+			tag = "col align-x-center align-y-center",
+			LayoutOrder = 1,
+			testId = "amp-v2-wizard-bullet-glyph",
+			Size = UDim2.fromOffset(40, 40)
+		}, { Glyph = renderGlyph(Icon) })
+	end
 end
 
 local function renderBullet(p1, LayoutOrder)
@@ -124,10 +135,10 @@ return function(p1)
 			onActivatedSubscriber = UseResult2
 		}
 	end, { UseResult2 })
-	local t = {}
+	local T = {}
 	
-	for i, value in Props.bullets or {} do
-		t[`Bullet_{i}`] = renderBullet(value, i)
+	for i, Value in Props.bullets or {} do
+		T[`Bullet_{i}`] = renderBullet(Value, i)
 	end
 	local LegalText = Props.legalText
 	local IsNotLegalTextMatch: boolean = LegalText ~= nil and LegalText ~= ""
@@ -135,66 +146,65 @@ return function(p1)
 		-- upvalues: IsNotLegalTextMatch (copy), PrepareRichTextCopyFunction (upval), LegalText (copy)
 		return if IsNotLegalTextMatch then PrepareRichTextCopyFunction(LegalText) else nil
 	end, { LegalText, IsNotLegalTextMatch })
-	
-	return ReactModule.createElement(FullPageChromeModule, { title = Props.headerTitle, onBack = UseResult1 }, {
-		Content = ReactModule.createElement(View, { tag = "col size-full" }, {
-			Body = ReactModule.createElement(ScrollView, {
-				LayoutOrder = 1,
-				flexItem = { FlexMode = Enum.UIFlexMode.Fill },
-				Size = UDim2.fromScale(1, 0),
-				scroll = {
-					ScrollingDirection = Enum.ScrollingDirection.Y,
-					AutomaticCanvasSize = Enum.AutomaticSize.Y,
-					CanvasSize = UDim2.fromScale(0, 1)
-				}
-			}, {
-				Content = ReactModule.createElement(View, { tag = "col gap-none size-full-0 auto-y" }, {
-					Copy = ReactModule.createElement(View, {
-						tag = "col gap-xlarge size-full-0 auto-y padding-x-xlarge padding-y-xlarge",
-						LayoutOrder = 1
-					}, {
-						Intro = ReactModule.createElement(View, { tag = "col gap-none size-full-0 auto-y", LayoutOrder = 1 }, {
-							Title = ReactModule.createElement(Text, {
-								tag = "size-full-0 auto-y text-heading-medium text-wrap text-align-x-left content-emphasis",
-								LayoutOrder = 1,
-								testId = if FFlagLuaAppAddTestIdsForArrow then "amp-v2-wizard-user-agreement-title" else nil,
-								Text = Props.title
-							}),
-							Description = if Props.description == nil or Props.description == "" then nil else ReactModule.createElement(Text, {
-								tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-left content-default",
-								LayoutOrder = 2,
-								testId = if FFlagLuaAppAddTestIdsForArrow then "amp-v2-wizard-user-agreement-description" else nil,
-								Text = Props.description
-							})
+	local Element = ReactModule.createElement(View, { tag = "col size-full" }, {
+		Body = ReactModule.createElement(ScrollView, {
+			LayoutOrder = 1,
+			flexItem = { FlexMode = Enum.UIFlexMode.Fill },
+			Size = UDim2.fromScale(1, 0),
+			scroll = {
+				ScrollingDirection = Enum.ScrollingDirection.Y,
+				AutomaticCanvasSize = Enum.AutomaticSize.Y,
+				CanvasSize = UDim2.fromScale(0, 1)
+			}
+		}, {
+			Content = ReactModule.createElement(View, { tag = "col gap-none size-full-0 auto-y" }, {
+				Copy = ReactModule.createElement(View, {
+					tag = "col gap-xlarge size-full-0 auto-y padding-x-xlarge padding-y-xlarge",
+					LayoutOrder = 1
+				}, {
+					Intro = ReactModule.createElement(View, { tag = "col gap-none size-full-0 auto-y", LayoutOrder = 1 }, {
+						Title = ReactModule.createElement(Text, {
+							tag = "size-full-0 auto-y text-heading-medium text-wrap text-align-x-left content-emphasis",
+							LayoutOrder = 1,
+							testId = if FFlagLuaAppAddTestIdsForArrow then "amp-v2-wizard-user-agreement-title" else nil,
+							Text = Props.title
 						}),
-						Bullets = if next(t) == nil then nil else ReactModule.createElement(View, {
-							tag = "col gap-xxlarge size-full-0 auto-y",
-							LayoutOrder = 2
-						}, t)
-					})
+						Description = if Props.description == nil or Props.description == "" then nil else ReactModule.createElement(Text, {
+							tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-left content-default",
+							LayoutOrder = 2,
+							testId = if FFlagLuaAppAddTestIdsForArrow then "amp-v2-wizard-user-agreement-description" else nil,
+							Text = Props.description
+						})
+					}),
+					Bullets = if next(T) == nil then nil else ReactModule.createElement(View, {
+						tag = "col gap-xxlarge size-full-0 auto-y",
+						LayoutOrder = 2
+					}, T)
 				})
-			}),
-			Footer = ReactModule.createElement(View, {
-				tag = "col gap-small size-full-0 auto-y padding-x-xlarge padding-bottom-large",
-				LayoutOrder = 2
-			}, {
-				Continue = ReactModule.createElement(Button, {
-					LayoutOrder = 1,
-					text = Props.continueLabel or "",
-					onActivated = UseResult,
-					variant = ButtonVariant.Emphasis,
-					size = InputSize.Medium,
-					width = UDim.new(1, 0)
-				}),
-				Legal = if IsNotLegalTextMatch then ReactModule.createElement(Renderer, {
-					text = UseMemoResult1,
-					textStyle = UseTokensResult.Color.Content.Default,
-					fontStyle = UseTokensResult.Typography.CaptionLarge,
-					linkerOptions = UseMemoResult,
-					wrapperProps = { tag = "size-full-0 auto-y", LayoutOrder = 2 },
-					nodeProps = { LINK = { showUnderline = true } }
-				}) else nil
 			})
+		}),
+		Footer = ReactModule.createElement(View, {
+			tag = "col gap-small size-full-0 auto-y padding-x-xlarge padding-bottom-large",
+			LayoutOrder = 2
+		}, {
+			Continue = ReactModule.createElement(Button, {
+				LayoutOrder = 1,
+				text = Props.continueLabel or "",
+				onActivated = UseResult,
+				variant = ButtonVariant.Emphasis,
+				size = InputSize.Medium,
+				width = UDim.new(1, 0)
+			}),
+			Legal = if IsNotLegalTextMatch then ReactModule.createElement(Renderer, {
+				text = UseMemoResult1,
+				textStyle = UseTokensResult.Color.Content.Default,
+				fontStyle = UseTokensResult.Typography.CaptionLarge,
+				linkerOptions = UseMemoResult,
+				wrapperProps = { tag = "size-full-0 auto-y", LayoutOrder = 2 },
+				nodeProps = { LINK = { showUnderline = true } }
+			}) else nil
 		})
 	})
+	
+	return ReactModule.createElement(FullPageChromeModule, { title = Props.headerTitle, onBack = UseResult1 }, { Content = Element })
 end

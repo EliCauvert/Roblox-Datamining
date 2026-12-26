@@ -1,5 +1,9 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
+local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local _ = require(script.Parent.ChatCaptureGalleryView)
@@ -7,27 +11,27 @@ local _ = require(script.Parent.ChatCaptureToolbarIllustration)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local FFlagBuildExperienceChatCaptureGalleryEmptyEducationEnabledModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCaptureGalleryEmptyEducationEnabled)
 local DisplayModule = if FFlagBuildExperienceChatCaptureGalleryEmptyEducationEnabledModule then require(Parent.Display) else nil
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
 local function cloneCaptures(Tbl)
 	return table.clone(Tbl)
 end
 
-local function _(DisplaySize, Vector): string
-	return if DisplaySize == nil or DisplaySize == Enum.DisplaySize.Small then if Vector.Y < Vector.X then "sideRail" else "bottomBar" else "floating"
+local function getToolbarLayout(DisplaySize, UseSignalStateResult): string --[[ Line: 34 | Recovered 1 call inlined by the compiler ]]
+	return if DisplaySize == nil or DisplaySize == Enum.DisplaySize.Small then if UseSignalStateResult.Y < UseSignalStateResult.X then "sideRail" else "bottomBar" else "floating"
 end
 
 return function(p1)
-	-- upvalues: SignalsReactModule (copy), ReactModule (copy), cloneCaptures (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceChatCaptureGalleryEmptyEducationEnabledModule (copy), DisplayModule (copy)
+	-- upvalues: SignalsReactModule (copy), ReactModule (copy), cloneCaptures (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceChatCaptureGalleryEmptyEducationEnabledModule (copy), DisplayModule (copy), getToolbarLayout (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(p1.captureSource.getCaptures)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(p1.captureSource.getIsFinished)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult (copy)
 		local List = {}
 		
-		for _, value in UseSignalStateResult do
-			if value.CaptureType == Enum.CaptureType.Screenshot then
-				table.insert(List, value)
+		for _, Value in UseSignalStateResult do
+			if Value.CaptureType == Enum.CaptureType.Screenshot then
+				table.insert(List, Value)
 			end
 		end
 		return List
@@ -106,7 +110,7 @@ return function(p1)
 				UseLocalizationResult1.step3
 			},
 			isShown = UseSignalStateResult1 and #UseMemoResult == 0,
-			toolbarLayout = if UseSignalStateResult2 == nil or UseSignalStateResult2 == Enum.DisplaySize.Small then if UseSignalStateResult3.Y < UseSignalStateResult3.X then "sideRail" else "bottomBar" else "floating"
+			toolbarLayout = getToolbarLayout(UseSignalStateResult2, UseSignalStateResult3)
 		}
 	end
 	return {

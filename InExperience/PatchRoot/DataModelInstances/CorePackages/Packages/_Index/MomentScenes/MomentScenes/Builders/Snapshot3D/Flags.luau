@@ -1,4 +1,7 @@
-﻿local function _(Name): boolean
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local function getEngineFeature(Name): boolean
 	local Success, Result = pcall(function()
 		-- upvalues: Name (copy)
 		return game:GetEngineFeature(Name)
@@ -7,28 +10,28 @@
 	return Success and Result == true
 end
 
-local FlagsModule = {
+local Module = {
 	MomentScenesSnapshot3D = require(script:FindFirstAncestor("MomentScenes").Parent.SafeFlags).createGetFFlag("MomentScenesSnapshot3D")()
 }
-local v1 = "CaptureServiceGetScreenshotCaptureObject"
+local Str = "CaptureServiceGetScreenshotCaptureObject"
 local Success, Result = pcall(function()
-	-- upvalues: v1 (copy)
-	return game:GetEngineFeature(v1)
+	-- upvalues: Str (copy)
+	return game:GetEngineFeature(Str)
 end)
 
 if Success then
 	Success = Result == true
 end
-FlagsModule.CaptureServiceGetScreenshotCaptureObject = Success
-local v2 = "CaptureServiceScene3DSnapshot"
+Module.CaptureServiceGetScreenshotCaptureObject = Success
+local Str1 = "CaptureServiceScene3DSnapshot"
 local Success1, Result1 = pcall(function()
-	-- upvalues: v2 (copy)
-	return game:GetEngineFeature(v2)
+	-- upvalues: Str1 (copy)
+	return game:GetEngineFeature(Str1)
 end)
 
 if Success1 then
 	Success1 = Result1 == true
 end
-FlagsModule.CaptureServiceScene3DSnapshot = Success1
+Module.CaptureServiceScene3DSnapshot = Success1
 
-return FlagsModule
+return Module

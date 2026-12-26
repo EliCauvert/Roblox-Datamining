@@ -1,32 +1,35 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local TModule = require(CurrencyTransfers.Parent.t)
 local FailureReasonModule = require(CurrencyTransfers.Enums.FailureReason)
 local GetFFlagEnableLimitHit2SVUpsellModule = require(CurrencyTransfers.Flags.GetFFlagEnableLimitHit2SVUpsell)
-local ErrorTransferModelModule = {}
+local Module = {}
 
-function ErrorTransferModelModule.new(p1)
-	-- upvalues: ErrorTransferModelModule (copy)
-	assert(ErrorTransferModelModule.isValid(p1))
-	ErrorTransferModelModule.__index = ErrorTransferModelModule
-	setmetatable(p1, ErrorTransferModelModule)
+function Module.new(p1)
+	-- upvalues: Module (copy)
+	assert(Module.isValid(p1))
+	Module.__index = Module
+	setmetatable(p1, Module)
 	
 	return p1
 end
 
-function ErrorTransferModelModule.mock(p1)
-	-- upvalues: ErrorTransferModelModule (copy)
-	local P1 = p1 or {}
+function Module.mock(p1)
+	-- upvalues: Module (copy)
+	local p2 = p1 or {}
 	
-	return (ErrorTransferModelModule.new({
-		failureReason = P1.failureReason,
-		errorMessage = P1.errorMessage or "",
-		ampRecourseActions = P1.ampRecourseActions,
-		ampFeatureCheck = P1.ampFeatureCheck
+	return (Module.new({
+		failureReason = p2.failureReason,
+		errorMessage = p2.errorMessage or "",
+		ampRecourseActions = p2.ampRecourseActions,
+		ampFeatureCheck = p2.ampFeatureCheck
 	}))
 end
 
-function ErrorTransferModelModule.format(p1)
-	-- upvalues: GetFFlagEnableLimitHit2SVUpsellModule (copy), FailureReasonModule (copy), ErrorTransferModelModule (copy)
+function Module.format(p1)
+	-- upvalues: GetFFlagEnableLimitHit2SVUpsellModule (copy), FailureReasonModule (copy), Module (copy)
 	local FailureReason = p1.FailureReason or p1.failureReason
 	local ErrorMessage = p1.ErrorMessage or (p1.errorMessage or "")
 	local AmpRecourseActions = p1.AmpRecourseActions or p1.ampRecourseActions
@@ -42,7 +45,7 @@ function ErrorTransferModelModule.format(p1)
 			IsEligibleForElevatedLimitUpsell = p1.IsEligibleForElevatedLimitUpsell
 		end
 	end
-	return (ErrorTransferModelModule.new({
+	return (Module.new({
 		failureReason = FailureReasonModule.fromValue(FailureReason),
 		errorMessage = ErrorMessage,
 		ampRecourseActions = AmpRecourseActions,
@@ -51,7 +54,7 @@ function ErrorTransferModelModule.format(p1)
 	}))
 end
 
-ErrorTransferModelModule.isValid = TModule.strictInterface({
+Module.isValid = TModule.strictInterface({
 	failureReason = TModule.optional(TModule.string),
 	errorMessage = TModule.string,
 	ampRecourseActions = TModule.optional(TModule.array(TModule.string)),
@@ -59,4 +62,4 @@ ErrorTransferModelModule.isValid = TModule.strictInterface({
 	isEligibleForElevatedLimitUpsell = TModule.optional(TModule.boolean)
 })
 
-return ErrorTransferModelModule
+return Module

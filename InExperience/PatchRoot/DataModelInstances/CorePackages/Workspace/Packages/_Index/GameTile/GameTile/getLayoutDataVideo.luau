@@ -1,21 +1,24 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local _ = require(GameTile.GameTileTypes)
 local FFlagLuaAppHomeMomentVideoPrecedence = require(Parent.SharedFlags).FFlagLuaAppHomeMomentVideoPrecedence
 local FFlagLuaAppDiscoveryMomentVideoTelemetry = require(Parent.SharedFlags).FFlagLuaAppDiscoveryMomentVideoTelemetry
 
-local function _(p1): boolean
-	return type(p1) == "string" and p1 ~= ""
+local function isNonEmptyString(MomentVideoAssetAccessContext): boolean --[[ Line: 17 | Recovered 6 calls inlined by the compiler ]]
+	return type(MomentVideoAssetAccessContext) == "string" and MomentVideoAssetAccessContext ~= ""
 end
 
-local _ = function(p1)
-	-- upvalues: FFlagLuaAppDiscoveryMomentVideoTelemetry (copy)
+local function getMomentVideo(p1)
+	-- upvalues: FFlagLuaAppDiscoveryMomentVideoTelemetry (copy), isNonEmptyString (copy)
 	local MomentVideoAssetId = p1.momentVideoAssetId
 	
-	if type(MomentVideoAssetId) == "string" and MomentVideoAssetId ~= "" then
+	if isNonEmptyString(MomentVideoAssetId) then
 		local MomentVideoAssetAccessContext = p1.momentVideoAssetAccessContext
 		
-		if type(MomentVideoAssetAccessContext) == "string" and MomentVideoAssetAccessContext ~= "" then
+		if isNonEmptyString(MomentVideoAssetAccessContext) then
 			return {
 				assetId = p1.momentVideoAssetId,
 				accessContext = p1.momentVideoAssetAccessContext,
@@ -27,32 +30,36 @@ local _ = function(p1)
 end
 
 return function(p1, AssetId)
-	-- upvalues: FFlagLuaAppHomeMomentVideoPrecedence (copy), FFlagLuaAppDiscoveryMomentVideoTelemetry (copy)
+	-- upvalues: FFlagLuaAppHomeMomentVideoPrecedence (copy), FFlagLuaAppDiscoveryMomentVideoTelemetry (copy), isNonEmptyString (copy)
 	local PrimaryMediaAsset = p1 and p1.primaryMediaAsset
-	local v1 = nil
 	
 	if FFlagLuaAppHomeMomentVideoPrecedence then
-		repeat
-			if PrimaryMediaAsset then
-				local MomentVideoAssetId = PrimaryMediaAsset.momentVideoAssetId
+		local v1 = nil
+		if PrimaryMediaAsset then
+			local MomentVideoAssetId = PrimaryMediaAsset.momentVideoAssetId
+			local Flag = false
+			
+			if isNonEmptyString(MomentVideoAssetId) then
+				local MomentVideoAssetAccessContext = PrimaryMediaAsset.momentVideoAssetAccessContext
 				
-				if type(MomentVideoAssetId) == "string" and MomentVideoAssetId ~= "" then
-					local MomentVideoAssetAccessContext = PrimaryMediaAsset.momentVideoAssetAccessContext
-					
-					if type(MomentVideoAssetAccessContext) == "string" and MomentVideoAssetAccessContext ~= "" then
-						v1 = {
-							assetId = PrimaryMediaAsset.momentVideoAssetId,
-							accessContext = PrimaryMediaAsset.momentVideoAssetAccessContext,
-							isMoment = if FFlagLuaAppDiscoveryMomentVideoTelemetry then true else nil
-						}
-						break
-					end
+				if isNonEmptyString(MomentVideoAssetAccessContext) then
+					v1 = {
+						assetId = PrimaryMediaAsset.momentVideoAssetId,
+						accessContext = PrimaryMediaAsset.momentVideoAssetAccessContext,
+						isMoment = if FFlagLuaAppDiscoveryMomentVideoTelemetry then true else nil
+					}
+				else
+					Flag = true
 				end
-				v1 = nil
-				break
+			else
+				Flag = true
 			end
+			if Flag then
+				v1 = nil
+			end
+		else
 			v1 = nil
-		until true
+		end
 		if v1 then
 			return v1
 		end
@@ -71,10 +78,10 @@ return function(p1, AssetId)
 	end
 	local MomentVideoAssetId = PrimaryMediaAsset.momentVideoAssetId
 	
-	if type(MomentVideoAssetId) == "string" and MomentVideoAssetId ~= "" then
+	if isNonEmptyString(MomentVideoAssetId) then
 		local MomentVideoAssetAccessContext = PrimaryMediaAsset.momentVideoAssetAccessContext
 		
-		if type(MomentVideoAssetAccessContext) == "string" and MomentVideoAssetAccessContext ~= "" then
+		if isNonEmptyString(MomentVideoAssetAccessContext) then
 			return {
 				assetId = PrimaryMediaAsset.momentVideoAssetId,
 				accessContext = PrimaryMediaAsset.momentVideoAssetAccessContext,

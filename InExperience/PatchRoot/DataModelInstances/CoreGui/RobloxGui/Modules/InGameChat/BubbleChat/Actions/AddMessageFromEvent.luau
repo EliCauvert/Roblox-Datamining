@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Players = game:GetService("Players")
 local ExpChatModule = require(game:GetService("CorePackages").Workspace.Packages.ExpChat)
 local TypesModule = require(script.Parent.Parent.Types)
 local MaybeAssertModule = require(script.Parent.Parent.Helpers.maybeAssert)
@@ -19,7 +22,7 @@ return function(p1)
 			local Character = Result.Character
 			
 			if Character then
-				local config = {
+				local Data = {
 					id = tostring(p1.ID),
 					userId = tostring(p1.SpeakerUserId),
 					name = p1.FromSpeaker,
@@ -27,9 +30,9 @@ return function(p1)
 					timestamp = p1.Time,
 					adornee = Character
 				}
-				ExpChatModule.Events.LegacyBubbleCreated(config)
+				ExpChatModule.Events.LegacyBubbleCreated(Data)
 				
-				return p2:dispatch(AddMessageWithTimeoutModule(config))
+				return p2:dispatch(AddMessageWithTimeoutModule(Data))
 			end
 		end
 	end

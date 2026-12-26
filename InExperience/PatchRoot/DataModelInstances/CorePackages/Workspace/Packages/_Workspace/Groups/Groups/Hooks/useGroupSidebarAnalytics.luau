@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Groups = script:FindFirstAncestor("Groups")
 local ReactModule = require(Groups.Parent.React)
 local GroupSidebarContextModule = require(Groups.Contexts.GroupSidebarContext)
@@ -8,7 +11,7 @@ local _ = require(Groups.Stores.createGroupSidebarState)
 
 local function createSidebarAnalytics(UseContextResult, Callback)
 	-- upvalues: EventNamesModule (copy), HttpService (copy)
-	local function _(p1, EntrypointImpressionId)
+	local function entrypoint(p1, EntrypointImpressionId)
 		-- upvalues: UseContextResult (copy)
 		return {
 			groupId = tonumber(p1),
@@ -17,10 +20,10 @@ local function createSidebarAnalytics(UseContextResult, Callback)
 		}
 	end
 	
-	local _ = function(p1, p2, ClickTargetId)
+	local function click(CommunitySidebarCategoryClicked, p1, ClickTargetId) --[[ Line: 18 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Callback (copy), UseContextResult (copy)
-		Callback(p1, {
-			groupId = tonumber(p2),
+		Callback(CommunitySidebarCategoryClicked, {
+			groupId = tonumber(p1),
 			clickTargetId = ClickTargetId,
 			sessionId = UseContextResult.sessionId()
 		})
@@ -71,27 +74,20 @@ local function createSidebarAnalytics(UseContextResult, Callback)
 		end,
 		communityClicked = function(p1)
 			-- upvalues: UseContextResult (copy), HttpService (upval), Callback (copy), EventNamesModule (upval)
+			local RowImpressionIdResult = UseContextResult.rowImpressionId(p1) or HttpService:GenerateGUID(false)
 			Callback(EventNamesModule.CommunitySidebarEntrypointClick, {
 				groupId = tonumber(p1),
-				entrypointImpressionId = UseContextResult.rowImpressionId(p1) or HttpService:GenerateGUID(false),
+				entrypointImpressionId = RowImpressionIdResult,
 				sessionId = UseContextResult.sessionId()
 			})
 		end,
 		sectionClicked = function(p1, ClickTargetId)
-			-- upvalues: EventNamesModule (upval), Callback (copy), UseContextResult (copy)
-			Callback(EventNamesModule.CommunitySidebarSectionClicked, {
-				groupId = tonumber(p1),
-				clickTargetId = ClickTargetId,
-				sessionId = UseContextResult.sessionId()
-			})
+			-- upvalues: EventNamesModule (upval), Callback (copy), UseContextResult (copy), click (copy)
+			click(EventNamesModule.CommunitySidebarSectionClicked, p1, ClickTargetId)
 		end,
 		categoryClicked = function(p1, ClickTargetId)
-			-- upvalues: EventNamesModule (upval), Callback (copy), UseContextResult (copy)
-			Callback(EventNamesModule.CommunitySidebarCategoryClicked, {
-				groupId = tonumber(p1),
-				clickTargetId = ClickTargetId,
-				sessionId = UseContextResult.sessionId()
-			})
+			-- upvalues: EventNamesModule (upval), Callback (copy), UseContextResult (copy), click (copy)
+			click(EventNamesModule.CommunitySidebarCategoryClicked, p1, ClickTargetId)
 		end,
 		sectionToggled = function(p1, Section, p2)
 			-- upvalues: Callback (copy), EventNamesModule (upval), UseContextResult (copy)

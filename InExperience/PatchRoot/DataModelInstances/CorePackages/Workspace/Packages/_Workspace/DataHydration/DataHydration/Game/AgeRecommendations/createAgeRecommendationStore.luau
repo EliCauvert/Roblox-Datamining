@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local DiscoveryUtilsModule = require(DataHydration.Parent.DiscoveryUtils)
 local LogResponseErrorFunction = DiscoveryUtilsModule.logResponseError
 local DiscoveryEventErrorLogger = DiscoveryUtilsModule.DiscoveryEventErrorLogger
@@ -22,8 +25,6 @@ return function()
 				end
 				if p1.errorType and p1.errorMessage then
 					DiscoveryEventErrorLogger.reportError(p1.errorType, p1.errorMessage, p1.customFields)
-					
-					return
 				end
 			else
 				DiscoveryEventErrorLogger.reportError("FetchAgeRecommendationError", (tostring(p1)))
@@ -60,11 +61,11 @@ return function()
 						customFields = { universeId = NextEntry }
 					})
 				end
-				local t = {}
+				local T = {}
 				local AgeRecommendation = Result.responseBody.ageRecommendationDetails.summary.ageRecommendation
 				
 				if AgeRecommendation then
-					t[NextEntry] = {
+					T[NextEntry] = {
 						displayName = AgeRecommendation.displayName,
 						displayNameWithHeaderShort = AgeRecommendation.displayNameWithHeaderShort,
 						minimumAgeDisplay = AgeRecommendation.minimumAgeDisplay,
@@ -72,11 +73,11 @@ return function()
 						igrsRatingDisplayMessage = AgeRecommendation.igrsRatingDisplayMessage
 					}
 					
-					return t
+					return T
 				else
-					t[NextEntry] = {}
+					T[NextEntry] = {}
 					
-					return t
+					return T
 				end
 			end):catch(function(Err)
 				error(Err)

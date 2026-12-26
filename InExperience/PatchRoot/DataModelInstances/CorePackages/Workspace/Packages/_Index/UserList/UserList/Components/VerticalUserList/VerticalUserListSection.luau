@@ -1,4 +1,7 @@
-﻿local UserList = script:FindFirstAncestor("UserList")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
 local ReactModule = require(Parent.React)
 local _ = require(UserList.Common.Enums)
@@ -26,37 +29,43 @@ return function(p1)
 		FooterContent = ReactModule.createElement(UserListFooterModule, { hasMore = p1.hasMore, onLoadMore = p1.onLoadMore })
 	}) else nil
 	
-	return if #p1.entities == 0 then nil elseif p1.isScrollEnabled then ReactModule.createElement(VerticalUserListModule, {
-		isScrollEnabled = true,
-		entities = p1.entities,
-		initialRowCount = p1.initialRowCount,
-		onRowSelected = p1.onRowSelectedOverride,
-		rowSelectionConfig = if FFlagUserListRowSelectionOriginSourceModule then p1.rowSelectionConfig else nil,
-		ListHeaderComponent = Element,
-		ListFooterComponent = Element1,
-		renderRow = p1.renderRow,
-		ctaConfig = if FFlagUserListCtaIntegrationEnabled then p1.ctaConfig else nil,
-		layoutOrder = p1.layoutOrder,
-		configs = p1.configs,
-		onEndReached = if FFlagUserListSurfaceExtensions then p1.onEndReached else nil,
-		firstRowRef = if FFlagUserListSurfaceExtensions then p1.firstRowRef else nil
-	}) else ReactModule.createElement(View, {
-		tag = "col size-full-0 auto-y",
-		LayoutOrder = p1.layoutOrder
-	}, {
-		Header = Element,
-		List = ReactModule.createElement(VerticalUserListModule, {
-			layoutOrder = 2,
-			isScrollEnabled = false,
+	if #p1.entities == 0 then
+		return nil
+	elseif p1.isScrollEnabled then
+		return ReactModule.createElement(VerticalUserListModule, {
+			isScrollEnabled = true,
 			entities = p1.entities,
 			initialRowCount = p1.initialRowCount,
 			onRowSelected = p1.onRowSelectedOverride,
 			rowSelectionConfig = if FFlagUserListRowSelectionOriginSourceModule then p1.rowSelectionConfig else nil,
+			ListHeaderComponent = Element,
+			ListFooterComponent = Element1,
 			renderRow = p1.renderRow,
 			ctaConfig = if FFlagUserListCtaIntegrationEnabled then p1.ctaConfig else nil,
+			layoutOrder = p1.layoutOrder,
 			configs = p1.configs,
+			onEndReached = if FFlagUserListSurfaceExtensions then p1.onEndReached else nil,
 			firstRowRef = if FFlagUserListSurfaceExtensions then p1.firstRowRef else nil
-		}),
-		Footer = Element1
-	})
+		})
+	else
+		return ReactModule.createElement(View, {
+			tag = "col size-full-0 auto-y",
+			LayoutOrder = p1.layoutOrder
+		}, {
+			Header = Element,
+			List = ReactModule.createElement(VerticalUserListModule, {
+				layoutOrder = 2,
+				isScrollEnabled = false,
+				entities = p1.entities,
+				initialRowCount = p1.initialRowCount,
+				onRowSelected = p1.onRowSelectedOverride,
+				rowSelectionConfig = if FFlagUserListRowSelectionOriginSourceModule then p1.rowSelectionConfig else nil,
+				renderRow = p1.renderRow,
+				ctaConfig = if FFlagUserListCtaIntegrationEnabled then p1.ctaConfig else nil,
+				configs = p1.configs,
+				firstRowRef = if FFlagUserListSurfaceExtensions then p1.firstRowRef else nil
+			}),
+			Footer = Element1
+		})
+	end
 end

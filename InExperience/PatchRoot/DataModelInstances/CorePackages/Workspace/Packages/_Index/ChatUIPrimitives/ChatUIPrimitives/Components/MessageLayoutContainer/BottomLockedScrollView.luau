@@ -1,10 +1,13 @@
-﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local _ = require(ChatUIPrimitives.Types)
 
-local function _(ScrollFrame): boolean
+local function isNearBottom(ScrollFrame): boolean --[[ Line: 12 | Recovered 1 call inlined by the compiler ]]
 	local Y = ScrollFrame.AbsoluteWindowSize.Y
 	local Y1 = ScrollFrame.AbsoluteCanvasSize.Y
 	
@@ -12,15 +15,13 @@ local function _(ScrollFrame): boolean
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), FoundationModule (copy)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), isNearBottom (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(true)
 	local OnScrollFunction = p1.onScroll
 	local UseResult = ReactModule.useCallback(function(ScrollFrame)
-		-- upvalues: UseRefResult1 (copy), OnScrollFunction (copy)
-		local Y = ScrollFrame.AbsoluteWindowSize.Y
-		local Y1 = ScrollFrame.AbsoluteCanvasSize.Y
-		UseRefResult1.current = Y1 <= Y or ScrollFrame.CanvasPosition.Y / (Y1 - Y) >= 0.9
+		-- upvalues: UseRefResult1 (copy), OnScrollFunction (copy), isNearBottom (upval)
+		UseRefResult1.current = isNearBottom(ScrollFrame)
 		
 		if OnScrollFunction and not UseRefResult1.current then
 			OnScrollFunction()

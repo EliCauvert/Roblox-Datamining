@@ -1,4 +1,7 @@
-﻿local CreatorAgentChatModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local CreatorAgentChatModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
 local _ = require(script.Parent.chatTypes)
 local LocalToolStepsModule = require(script.Parent.localToolSteps)
 local UnifiedMonetizationToolModule = require(script.Parent.unifiedMonetizationTool)
@@ -7,7 +10,7 @@ local StudioManageGamePassTool = CreatorAgentChatModule.StudioManageGamePassTool
 local StudioManageSubscriptionTool = CreatorAgentChatModule.StudioManageSubscriptionTool
 local StudioManageMonetizationTool = CreatorAgentChatModule.StudioManageMonetizationTool
 
-local function _(p1)
+local function fromDevProduct(p1)
 	return {
 		action = p1.action,
 		name = p1.name,
@@ -18,12 +21,13 @@ local function _(p1)
 	}
 end
 
-local _ = function(p1): boolean
+local function asksToGoLive(p1): boolean --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
 	return p1.createAndGoLive == true
 end
 
 local function fromGamePass(ParseInputResult)
-	return if ParseInputResult.createAndGoLive == true then nil else {
+	-- upvalues: asksToGoLive (copy)
+	return if asksToGoLive(ParseInputResult) then nil else {
 		itemKind = "gamePass",
 		action = ParseInputResult.action,
 		name = ParseInputResult.name,
@@ -35,7 +39,8 @@ local function fromGamePass(ParseInputResult)
 end
 
 local function fromSubscription(ParseInputResult)
-	return if ParseInputResult.createAndGoLive == true then nil else {
+	-- upvalues: asksToGoLive (copy)
+	return if asksToGoLive(ParseInputResult) then nil else {
 		itemKind = "subscription",
 		action = ParseInputResult.action,
 		name = ParseInputResult.name,

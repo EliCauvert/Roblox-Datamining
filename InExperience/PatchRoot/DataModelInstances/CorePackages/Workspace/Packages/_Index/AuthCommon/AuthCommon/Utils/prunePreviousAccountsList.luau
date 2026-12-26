@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local AppStorageUtilitiesModule = require(AuthCommon.Utils.AppStorageUtilities)
 local CryoModule = require(AuthCommon.Parent.Cryo)
 local DefaultMaxPruneAccounts = game:DefineFastInt("DefaultMaxPruneAccounts", 50)
@@ -17,24 +20,24 @@ return function(): boolean
 	if #FilterResult1 <= DefaultMaxPruneAccounts then
 		return true
 	end
-	local t = {}
+	local T = {}
 	local Count = 0
 	
-	for _, value in ipairs((CryoModule.List.sort(FilterResult1, function(p1, p2): boolean
+	for _, Value in ipairs((CryoModule.List.sort(FilterResult1, function(p1, p2): boolean
 		return p2.signOutTimestamp < p1.signOutTimestamp
 	end))) do
 		if DefaultMaxPruneAccounts <= Count then break end
-		if value.userId then
-			t[value.userId] = value
+		if Value.userId then
+			T[Value.userId] = Value
 		end
 		Count += 1
 	end
-	for _, value1 in ipairs(FilterResult) do
-		if value1.userId then
-			t[value1.userId] = value1
+	for _, Value in ipairs(FilterResult) do
+		if Value.userId then
+			T[Value.userId] = Value
 		end
 	end
-	AppStorageUtilitiesModule.setPreviousAccountsList(t)
+	AppStorageUtilitiesModule.setPreviousAccountsList(T)
 	
 	return true
 end

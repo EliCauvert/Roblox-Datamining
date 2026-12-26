@@ -1,4 +1,7 @@
-﻿local AppPageShell = script:FindFirstAncestor("AppPageShell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
+
+local AppPageShell = script:FindFirstAncestor("AppPageShell")
 local Parent = AppPageShell.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -42,7 +45,7 @@ local function SelectionScroll(p1)
 	return nil
 end
 
-local function _(Size)
+local function createSpacerRender(Size)
 	-- upvalues: ReactModule (copy)
 	return function()
 		-- upvalues: ReactModule (upval), Size (copy)
@@ -143,13 +146,13 @@ return ReactModule.memo(function(p1)
 				render = UseMemoResult
 			})
 		end
-		for i, item in Items do
+		for i, Item in Items do
 			table.insert(Buffer, {
-				itemKey = item.key,
-				render = item.render,
+				itemKey = Item.key,
+				render = Item.render,
 				tag = Tag,
-				paddingTop = item.spacingBefore or (if i > 1 then ItemSpacing else nil),
-				zIndex = item.zIndex
+				paddingTop = Item.spacingBefore or (if i > 1 then ItemSpacing else nil),
+				zIndex = Item.zIndex
 			})
 		end
 		if UseMemoResult1 ~= nil then
@@ -195,18 +198,18 @@ return ReactModule.memo(function(p1)
 		if UseSignalStateResult == nil then
 			return nil
 		else
-			local function syncCanvasPosition()
+			local function syncCanvasPosition() --[[ Line: 222 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: ScrollStore (upval), UseSignalStateResult (copy)
 				ScrollStore.setCanvasPositionFromScrollingFrame(UseSignalStateResult)
 			end
 			
-			local function syncExtents()
+			local function syncExtents() --[[ Line: 225 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: ScrollStore (upval), UseSignalStateResult (copy)
 				ScrollStore.setExtentsFromScrollingFrame(UseSignalStateResult)
 			end
 			
-			ScrollStore.setCanvasPositionFromScrollingFrame(UseSignalStateResult)
-			ScrollStore.setExtentsFromScrollingFrame(UseSignalStateResult)
+			syncCanvasPosition()
+			syncExtents()
 			local Connections = {
 				UseSignalStateResult:GetPropertyChangedSignal("CanvasPosition"):Connect(syncCanvasPosition),
 				UseSignalStateResult:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(syncExtents),
@@ -215,14 +218,28 @@ return ReactModule.memo(function(p1)
 			
 			return function()
 				-- upvalues: Connections (copy)
-				for _, connection in Connections do
-					connection:Disconnect()
+				for _, Connection in Connections do
+					Connection:Disconnect()
 				end
 			end
 		end
 	end, { UseSignalStateResult, ScrollStore })
 	local IsNotCursor = UseLastInputModeFunction() ~= "Cursor"
 	local UseTokensResult = UseTokensFunction()
+	local UseMemoResult3 = ReactModule.useMemo(function()
+		-- upvalues: IsNotCursor (copy), IsSubjectToDesktopPoliciesFunction (upval), UseTokensResult (copy)
+		return {
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			ClipsDescendants = true,
+			Selectable = false,
+			ScrollBarImageTransparency = 0,
+			ScrollingEnabled = not IsNotCursor,
+			ScrollBarThickness = if IsSubjectToDesktopPoliciesFunction() then 4 else 0,
+			ScrollBarImageColor3 = UseTokensResult.Color.Shift.Shift_400.Color3,
+			ElasticBehavior = Enum.ElasticBehavior.Always
+		}
+	end, { IsNotCursor, UseTokensResult })
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -245,20 +262,7 @@ return ReactModule.memo(function(p1)
 				listRef = UseRefResult,
 				onVisibleRangeChanged = UseResult,
 				scrollingFrameRef = UseResult1,
-				scrollingFrameProps = ReactModule.useMemo(function()
-					-- upvalues: IsNotCursor (copy), IsSubjectToDesktopPoliciesFunction (upval), UseTokensResult (copy)
-					return {
-						BackgroundTransparency = 1,
-						BorderSizePixel = 0,
-						ClipsDescendants = true,
-						Selectable = false,
-						ScrollBarImageTransparency = 0,
-						ScrollingEnabled = not IsNotCursor,
-						ScrollBarThickness = if IsSubjectToDesktopPoliciesFunction() then 4 else 0,
-						ScrollBarImageColor3 = UseTokensResult.Color.Shift.Shift_400.Color3,
-						ElasticBehavior = Enum.ElasticBehavior.Always
-					}
-				end, { IsNotCursor, UseTokensResult })
+				scrollingFrameProps = UseMemoResult3
 			})
 		})
 	})

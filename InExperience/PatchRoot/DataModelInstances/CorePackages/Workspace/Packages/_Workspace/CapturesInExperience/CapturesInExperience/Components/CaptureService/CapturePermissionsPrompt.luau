@@ -1,11 +1,15 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
+local FoundationModule = require(Parent1.Foundation)
 local LocalizationModule = require(Parent1.Localization)
 local ReactModule = require(Parent1.React)
 local RoactUtilsModule = require(Parent1.RoactUtils)
 local RobloxAppHooksModule = require(Parent1.RobloxAppHooks)
 local UIBloxModule = require(Parent1.UIBlox)
-local Text = require(Parent1.Foundation).Text
+local Text = FoundationModule.Text
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local InteractiveAlert = UIBloxModule.App.Dialog.Alert.InteractiveAlert
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
@@ -22,6 +26,7 @@ return function(p1)
 		allow = "Feature.Captures.Action.Allow",
 		dontAllow = "Feature.Captures.Action.DontAllow"
 	})
+	local UseScreenSizeResult = UseScreenSizeFunction()
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseDispatchResult (copy), PermissionPromptFinishedModule (upval), p1 (copy)
 		UseDispatchResult(PermissionPromptFinishedModule(p1.promptId, true))
@@ -63,7 +68,7 @@ return function(p1)
 			})
 		end, {}),
 		position = UDim2.fromScale(0.5, 0.5),
-		screenSize = UseScreenSizeFunction(),
+		screenSize = UseScreenSizeResult,
 		title = UseLocalizationResult.allowAccessToCapturesTitle
 	})
 end

@@ -1,9 +1,12 @@
-﻿local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local T = {}
 
 for i in game:DefineFastString("SduiNonGameTopicIds", "300000000, 600000000, 100000010"):gmatch("(%w+)") do
-	t[i] = true
+	T[i] = true
 end
 return function(p1, p2): boolean
-	-- upvalues: t (copy)
-	return p1 == "sdui" and (p2 ~= nil and not t[tostring(p2)])
+	-- upvalues: T (copy)
+	return p1 == "sdui" and (p2 ~= nil and not T[tostring(p2)])
 end

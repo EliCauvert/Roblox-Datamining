@@ -1,4 +1,7 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
@@ -23,8 +26,6 @@ return ReactModule.memo(function(p1)
 			-- upvalues: p1 (copy), SduiActionType (upval), SongId (copy), ExecuteActionFunction (upval)
 			if p1.onActivated then
 				p1.onActivated()
-				
-				return
 			else
 				ExecuteActionFunction({
 					actionType = SduiActionType.OpenSongDetail,
@@ -39,10 +40,14 @@ return ReactModule.memo(function(p1)
 		}),
 		footerComponent = ReactModule.useMemo(function()
 			-- upvalues: p1 (copy), ReactModule (upval), SduiTileFooterModule (upval)
-			return if p1.footerComponent then p1.footerComponent else ReactModule.createElement(SduiTileFooterModule, {
-				testId = "--sdui-song-tile-footer-artist",
-				leftText = p1.artistText
-			})
+			if p1.footerComponent then
+				return p1.footerComponent
+			else
+				return ReactModule.createElement(SduiTileFooterModule, {
+					testId = "--sdui-song-tile-footer-artist",
+					leftText = p1.artistText
+				})
+			end
 		end, { p1.footerComponent, p1.artistText, UseTokensResult })
 	}))
 end)

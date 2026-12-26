@@ -1,4 +1,7 @@
-﻿local Gifting = script:FindFirstAncestor("Gifting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Gifting = script:FindFirstAncestor("Gifting")
 local TModule = require(Gifting.Parent.t)
 local AmpRecourseActionModule = require(Gifting.Enums.AmpRecourseAction)
 local FailureReasonModule = require(Gifting.Enums.FailureReason)
@@ -12,11 +15,11 @@ local function formatInvalidItems(InvalidItems)
 	end
 	local List = {}
 	
-	for _, invalidItem in InvalidItems do
-		local FormatItemResult = if TModule.table(invalidItem) then GiftModelUtilsModule.formatItem(invalidItem.item) else nil
+	for _, InvalidItem in InvalidItems do
+		local FormatItemResult = if TModule.table(InvalidItem) then GiftModelUtilsModule.formatItem(InvalidItem.item) else nil
 		
 		if FormatItemResult ~= nil then
-			table.insert(List, { item = FormatItemResult, reason = invalidItem.reason })
+			table.insert(List, { item = FormatItemResult, reason = InvalidItem.reason })
 		end
 	end
 	return List

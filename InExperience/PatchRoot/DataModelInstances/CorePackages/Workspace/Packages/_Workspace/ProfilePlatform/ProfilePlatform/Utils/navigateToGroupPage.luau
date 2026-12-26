@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local NavigationRoduxModule = require(Parent.NavigationRodux)
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -28,8 +31,6 @@ return function(Params, Callback: (any) -> ())
 				return if p1.routeName == AppPage.Home then homeAction() else nil
 			end
 		})
-		
-		return
 	else
 		Callback(NavigationRoduxModule.Thunks.RNAdapterThunk.new("NavigateToCommunityPage", function(p1, Callback: (any) -> ())
 			-- upvalues: Params (copy), NavigationRoduxModule (upval), RoactNavigationModule (upval), homeAction (upval), AppPage (upval)
@@ -43,8 +44,6 @@ return function(Params, Callback: (any) -> ())
 						RoactNavigationModule.Actions.navigate({ routeName = AppPage.Groups, params = Params1 })
 					}
 				}))
-				
-				return
 			end
 		end))
 	end

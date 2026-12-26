@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpModule = require(Parent.Http)
 local HttpClientModule = require(Parent.HttpClient)
@@ -14,9 +17,9 @@ local FFlagMomentsResolvePublishedPostFeedItem = SharedFlagsModule.FFlagMomentsR
 
 local function collectExcludedMomentIds(p1)
 	local Copy = table.clone(p1.moderatedMomentIds or {})
-	local FailedMomentIds = p1.failedMomentIds or {}
-	for _, failedMomentId in FailedMomentIds do
-		table.insert(Copy, failedMomentId)
+	
+	for _, Value in p1.failedMomentIds or {} do
+		table.insert(Copy, Value)
 	end
 	return Copy
 end
@@ -38,11 +41,11 @@ return function(TargetUserId, PaginationContext, Network)
 		decode = function(p2)
 			-- upvalues: ConvertApiMomentsToMomentItemsModule (upval), PaginationContext (copy), ExtractReactionsByMomentIdModule (upval), ExtractShareInfoByMomentIdModule (upval), FFlagMomentsComments (upval), ExtractCommentsByFeedItemIdModule (upval), FFlagMomentsResolvePublishedPostFeedItem (upval), collectExcludedMomentIds (upval)
 			local Items = p2.items
-			local v1: boolean = Items ~= nil and #Items >= 18
+			local Enabled: boolean = Items ~= nil and #Items >= 18
 			
 			return {
 				moments = ConvertApiMomentsToMomentItemsModule(Items),
-				nextCursor = if v1 then p2.paginationContext or PaginationContext else nil,
+				nextCursor = if Enabled then p2.paginationContext or PaginationContext else nil,
 				reactionsByMomentId = ExtractReactionsByMomentIdModule(Items),
 				shareInfoByMomentId = ExtractShareInfoByMomentIdModule(Items),
 				commentsByFeedItemId = if FFlagMomentsComments then ExtractCommentsByFeedItemIdModule(Items) else nil,

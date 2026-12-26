@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local NavigateToEventDetailsFunction = require(Parent.VirtualEvents).navigateToEventDetails
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -37,8 +40,6 @@ return function(p1, p2, p3, _)
 	
 	if FFlagLuaAppSduiEventDetailsEnabled then
 		NavigateToEventDetailsFunction(Navigation, tostring(EventId), if UniverseId then tostring(UniverseId) else nil, if Channel == nil or Channel == "" then nil else tostring(Channel))
-		
-		return
 	else
 		Navigation.navigate(AppPage.EventDetails, {
 			extraProps = {

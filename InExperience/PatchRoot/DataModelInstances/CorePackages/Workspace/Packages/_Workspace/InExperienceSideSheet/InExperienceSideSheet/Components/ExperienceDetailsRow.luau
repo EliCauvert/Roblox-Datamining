@@ -1,4 +1,7 @@
-﻿local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
 local Parent = InExperienceSideSheet.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -33,6 +36,29 @@ return ReactModule.memo(function(p1)
 	})
 	local Name = if UseExperienceDetailsModuleResult2 then UseExperienceDetailsModuleResult2.name else nil
 	local IsHasVerifiedBadge: boolean = if UseExperienceDetailsModuleResult2 then UseExperienceDetailsModuleResult2.hasVerifiedBadge == true else false
+	local Element1 = if Name == nil or Name == "" then if UseExperienceDetailsModuleResult3 then ReactModule.createElement(View, {
+		LayoutOrder = 2,
+		tag = "size-full-0 auto-y padding-y-xxsmall"
+	}, {
+		Skeleton = ReactModule.createElement(Skeleton, {
+			testId = "experience-publisher-placeholder",
+			Size = UDim2.new(1, 0, 0, LineHeightDelta1),
+			radius = Radius.Small
+		})
+	}) else nil else ReactModule.createElement(View, {
+		LayoutOrder = 2,
+		tag = "row align-y-center gap-xsmall size-full-0 auto-y"
+	}, {
+		CreatorName = ReactModule.createElement(Text, {
+			LayoutOrder = 1,
+			tag = "shrink auto-xy text-body-medium text-align-x-left text-truncate-end content-default",
+			Text = Name
+		}),
+		VerifiedBadge = if IsHasVerifiedBadge then ReactModule.createElement(VerifiedBadgeModule, {
+			LayoutOrder = 2,
+			testId = "experience-creator-verified-badge"
+		}) else nil
+	})
 	
 	return ReactModule.createElement(View, {
 		tag = "row align-y-center gap-small size-full-0 auto-y padding-y-large",
@@ -56,29 +82,7 @@ return ReactModule.memo(function(p1)
 					Text = UseExperienceDetailsModuleResult
 				}),
 				ExperienceNameSkeleton = Element,
-				CreatorRow = if Name == nil or Name == "" then if UseExperienceDetailsModuleResult3 then ReactModule.createElement(View, {
-					LayoutOrder = 2,
-					tag = "size-full-0 auto-y padding-y-xxsmall"
-				}, {
-					Skeleton = ReactModule.createElement(Skeleton, {
-						testId = "experience-publisher-placeholder",
-						Size = UDim2.new(1, 0, 0, LineHeightDelta1),
-						radius = Radius.Small
-					})
-				}) else nil else ReactModule.createElement(View, {
-					LayoutOrder = 2,
-					tag = "row align-y-center gap-xsmall size-full-0 auto-y"
-				}, {
-					CreatorName = ReactModule.createElement(Text, {
-						LayoutOrder = 1,
-						tag = "shrink auto-xy text-body-medium text-align-x-left text-truncate-end content-default",
-						Text = Name
-					}),
-					VerifiedBadge = if IsHasVerifiedBadge then ReactModule.createElement(VerifiedBadgeModule, {
-						LayoutOrder = 2,
-						testId = "experience-creator-verified-badge"
-					}) else nil
-				})
+				CreatorRow = Element1
 			})
 		}),
 		UnibarList = ReactModule.createElement(UnibarListModule, { layoutOrder = 3 })

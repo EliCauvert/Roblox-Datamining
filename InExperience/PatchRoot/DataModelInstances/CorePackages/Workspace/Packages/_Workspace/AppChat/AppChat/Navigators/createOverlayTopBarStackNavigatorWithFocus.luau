@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FocusNavigableSurfaceIdentifierEnum = require(Parent.FocusNavigationUtils).FocusNavigableSurfaceIdentifierEnum
 local ReactModule = require(Parent.React)
@@ -32,12 +35,13 @@ local function getActiveRouteName(Navigation)
 	return nil
 end
 
-local function _(p1)
+local function wrapInOverlay(p1)
 	-- upvalues: ResponsiveModule (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), getActiveRouteName (copy), EnumScreensModule (copy), ReactModule (copy), SystemMenuTopBarModule (copy), ConfigureTopBarWithNavigationOptionsModule (copy), FoundationModule (copy)
 	return function(p2)
 		-- upvalues: ResponsiveModule (upval), FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), getActiveRouteName (upval), EnumScreensModule (upval), ReactModule (upval), SystemMenuTopBarModule (upval), ConfigureTopBarWithNavigationOptionsModule (upval), FoundationModule (upval), p1 (copy)
+		local UseBreakpointXOrSmallerResult = ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small)
 		local UseBreakpointYOrSmallerResult = ResponsiveModule.useBreakpointYOrSmaller(ResponsiveModule.Keys.Small)
-		local _UDim2 = UDim2.new(1, if ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small) then -24 else -360, 1, if UseBreakpointYOrSmallerResult then -24 else -72)
+		local _UDim2 = UDim2.new(1, if UseBreakpointXOrSmallerResult then -24 else -360, 1, if UseBreakpointYOrSmallerResult then -24 else -72)
 		local Element = nil
 		
 		if FFlagAppChatPerfTrackingModule then
@@ -77,8 +81,9 @@ return function(p1)
 	OverlayNavigatorConnector.router = RobloxStackNavigator.router
 	local IsolatedAutoFocusNavigationModuleResult = IsolatedAutoFocusNavigationModule(function(p2)
 		-- upvalues: ResponsiveModule (upval), FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), getActiveRouteName (upval), EnumScreensModule (upval), ReactModule (upval), SystemMenuTopBarModule (upval), ConfigureTopBarWithNavigationOptionsModule (upval), FoundationModule (upval), RobloxStackNavigator (copy)
+		local UseBreakpointXOrSmallerResult = ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small)
 		local UseBreakpointYOrSmallerResult = ResponsiveModule.useBreakpointYOrSmaller(ResponsiveModule.Keys.Small)
-		local _UDim2 = UDim2.new(1, if ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small) then -24 else -360, 1, if UseBreakpointYOrSmallerResult then -24 else -72)
+		local _UDim2 = UDim2.new(1, if UseBreakpointXOrSmallerResult then -24 else -360, 1, if UseBreakpointYOrSmallerResult then -24 else -72)
 		local Element = nil
 		
 		if FFlagAppChatPerfTrackingModule then

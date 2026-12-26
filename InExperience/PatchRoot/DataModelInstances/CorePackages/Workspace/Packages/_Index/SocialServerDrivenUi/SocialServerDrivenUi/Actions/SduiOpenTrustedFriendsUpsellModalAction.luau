@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SocialServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("SocialServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -32,7 +35,7 @@ return function(p1, _, p2)
 		return
 	end
 	local Source = ActionParams.source
-	local config = {
+	local Data = {
 		name = AppPage.TrustedContactsModal,
 		props = {
 			userId = TargetUserId,
@@ -41,10 +44,8 @@ return function(p1, _, p2)
 	}
 	
 	if FFlagSignalsNavP3Dispatch then
-		NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-		
-		return
+		NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 	else
-		p2.dependencies.dispatch(NavigateDownFunction(config))
+		p2.dependencies.dispatch(NavigateDownFunction(Data))
 	end
 end

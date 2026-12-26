@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local UIBlox = InGameMenuDependenciesModule.UIBlox
@@ -190,8 +193,11 @@ function ThemedButton.renderWithSelectionCursor(p1, Callback)
 		-- upvalues: HoverThemeKey (ref), DivideTransparencyModule (upval), p1 (copy), Props (copy), Roact (upval), ImageSetButton (upval), Callback (copy), CursorType (upval)
 		local ThemeEntry = p2.Theme[HoverThemeKey]
 		assert(ThemeEntry ~= nil, "theme key " .. HoverThemeKey .. " is nil")
-		local DivideTransparencyModuleResult = if Props.enabled then DivideTransparencyModule(ThemeEntry.Transparency, if p1.state.press then 2 else 1) else 0.5
+		local DivideTransparencyModuleResult = DivideTransparencyModule(ThemeEntry.Transparency, if p1.state.press then 2 else 1)
 		
+		if not Props.enabled then
+			DivideTransparencyModuleResult = 0.5
+		end
 		return Roact.createElement(ImageSetButton, {
 			Visible = Props.Visible,
 			BackgroundTransparency = 1,

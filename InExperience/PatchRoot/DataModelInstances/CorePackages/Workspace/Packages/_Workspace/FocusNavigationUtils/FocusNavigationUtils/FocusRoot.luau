@@ -1,4 +1,7 @@
-﻿local FocusNavigationUtils = script:FindFirstAncestor("FocusNavigationUtils")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local FocusNavigationUtils = script:FindFirstAncestor("FocusNavigationUtils")
 local Parent = FocusNavigationUtils.Parent
 local GuiService = game:GetService("GuiService")
 local ReactModule = require(Parent.React)
@@ -12,34 +15,34 @@ local UseFocusNavigableSurfaceRegistryConnectionModule = require(FocusNavigation
 local UseAutoFocusModule = require(FocusNavigationUtils.useAutoFocus)
 local UseDescendantHasFocusModule = require(FocusNavigationUtils.useDescendantHasFocus)
 local UseLastInputModeModule = require(FocusNavigationUtils.useLastInputMode)
-local config = {
+local Properties = {
 	BackgroundTransparency = 1,
 	SelectionGroup = true,
 	Size = UDim2.fromScale(1, 1)
 }
-local t = {}
-local config1 = {
+local T = {}
+local SelectionBehaviorInfo = {
 	SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorUp = Enum.SelectionBehavior.Stop
 }
 
-local function _(p1, p2, Ref)
-	-- upvalues: ReactModule (copy), t (copy), CryoModule (copy), config1 (copy), config (copy)
+local function useWrappedFrameProps(p1, p2, Ref)
+	-- upvalues: ReactModule (copy), T (copy), CryoModule (copy), SelectionBehaviorInfo (copy), Properties (copy)
 	return ReactModule.useMemo(function()
-		-- upvalues: p2 (copy), t (upval), p1 (copy), CryoModule (upval), config1 (upval), config (upval), Ref (copy)
-		local JoinResult = p2 or t
+		-- upvalues: p2 (copy), T (upval), p1 (copy), CryoModule (upval), SelectionBehaviorInfo (upval), Properties (upval), Ref (copy)
+		local JoinResult = p2 or T
 		
 		if p1 then
-			JoinResult = CryoModule.Dictionary.join(config1, JoinResult)
+			JoinResult = CryoModule.Dictionary.join(SelectionBehaviorInfo, JoinResult)
 		end
-		return CryoModule.Dictionary.join(config, JoinResult, { ref = Ref })
+		return CryoModule.Dictionary.join(Properties, JoinResult, { ref = Ref })
 	end, { p1, p2, Ref })
 end
 
 return function(p1)
-	-- upvalues: FFlagFocusRootUseHooksModule (copy), UseFocusRootModule (copy), ReactModule (copy), BaseFocusRootModule (copy), t (copy), ReactFocusNavigationModule (copy), UseFocusNavigableSurfaceRegistryConnectionModule (copy), UseDescendantHasFocusModule (copy), UseAutoFocusModule (copy), UseLastInputModeModule (copy), GuiService (copy), CryoModule (copy), config1 (copy), config (copy)
+	-- upvalues: FFlagFocusRootUseHooksModule (copy), UseFocusRootModule (copy), ReactModule (copy), BaseFocusRootModule (copy), T (copy), ReactFocusNavigationModule (copy), UseFocusNavigableSurfaceRegistryConnectionModule (copy), UseDescendantHasFocusModule (copy), UseAutoFocusModule (copy), UseLastInputModeModule (copy), GuiService (copy), CryoModule (copy), SelectionBehaviorInfo (copy), Properties (copy)
 	if FFlagFocusRootUseHooksModule then
 		return ReactModule.createElement(BaseFocusRootModule, {
 			ref = UseFocusRootModule(p1),
@@ -50,7 +53,8 @@ return function(p1)
 		local UseStateResult = nil
 		local UseStateResult2
 		UseStateResult, UseStateResult2 = ReactModule.useState(if p1.frameProps and p1.frameProps.ref then p1.frameProps.ref.current else nil)
-		local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(p1.eventHandlers or t, (ReactFocusNavigationModule.useEventMap(p1.eventMap or t, UseStateResult2)))
+		local UseEventMapResult = ReactFocusNavigationModule.useEventMap(p1.eventMap or T, UseStateResult2)
+		local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(p1.eventHandlers or T, UseEventMapResult)
 		local NoIsFocusable = p1.isFocusable == nil or p1.isFocusable
 		local NoShouldRestoreFocus = p1.shouldRestoreFocus == nil or p1.shouldRestoreFocus
 		local UseMostRecentFocusBehaviorResult = ReactFocusNavigationModule.useMostRecentFocusBehavior(UseEventHandlerMapResult)
@@ -96,19 +100,20 @@ return function(p1)
 		end, {})
 		local IsIsolated = p1.isIsolated
 		local FrameProps = p1.frameProps
-		
-		return ReactModule.createElement("Frame", ReactModule.useMemo(function()
-			-- upvalues: FrameProps (copy), t (upval), IsIsolated (copy), CryoModule (upval), config1 (upval), config (upval), UseMostRecentFocusBehaviorResult1 (copy)
-			local JoinResult = FrameProps or t
+		local UseMemoResult = ReactModule.useMemo(function()
+			-- upvalues: FrameProps (copy), T (upval), IsIsolated (copy), CryoModule (upval), SelectionBehaviorInfo (upval), Properties (upval), UseMostRecentFocusBehaviorResult1 (copy)
+			local JoinResult = FrameProps or T
 			
 			if IsIsolated then
-				JoinResult = CryoModule.Dictionary.join(config1, JoinResult)
+				JoinResult = CryoModule.Dictionary.join(SelectionBehaviorInfo, JoinResult)
 			end
-			return CryoModule.Dictionary.join(config, JoinResult, { ref = UseMostRecentFocusBehaviorResult1 })
+			return CryoModule.Dictionary.join(Properties, JoinResult, { ref = UseMostRecentFocusBehaviorResult1 })
 		end, {
 			IsIsolated,
 			FrameProps,
 			UseMostRecentFocusBehaviorResult1
-		}), p1.children)
+		})
+		
+		return ReactModule.createElement("Frame", UseMemoResult, p1.children)
 	end
 end

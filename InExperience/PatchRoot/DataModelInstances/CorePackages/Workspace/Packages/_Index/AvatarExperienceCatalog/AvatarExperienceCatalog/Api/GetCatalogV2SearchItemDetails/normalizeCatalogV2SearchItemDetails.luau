@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
 local Normalize = AvatarExperienceCommonModule.Utils.normalize
@@ -9,16 +12,16 @@ local MakeNormalizeTableFnFunction = Normalize.makeNormalizeTableFn
 local GetRawItemLicensingInfoFunction = AvatarExperienceCommonModule.Utils.getRawItemLicensingInfo
 local ConvertToPascalCaseModule = require(AvatarExperienceCatalog.Utils.convertToPascalCase)
 local FFlagAXMarketplaceLicensing = require(Parent.AvatarExperienceFlags).FFlagAXMarketplaceLicensing
-local ASSETTYPEIDSTRINGTONAME = require(Parent.AvatarExperienceCommon).Constants.ASSET_TYPE_ID_STRING_TO_NAME
+local AssetTypeIdStringToName = require(Parent.AvatarExperienceCommon).Constants.ASSET_TYPE_ID_STRING_TO_NAME
 local _ = require(AvatarExperienceCatalog.Models.CatalogV2SearchItemDetails)
-local config = {
+local Map = {
 	[1] = "BodyParts",
 	[2] = "Animations",
 	[3] = "Shoes",
 	[4] = "DynamicHead"
 }
 
-local function _(p1)
+local function normalizeBundledItem(p1)
 	-- upvalues: NormalizeNumberFunction (copy), NormalizeStringFunction (copy)
 	return {
 		Id = NormalizeNumberFunction(p1.id),
@@ -34,11 +37,11 @@ local function normalizeBundledItems(BundledItems)
 	end
 	local List = {}
 	
-	for _, bundledItem in BundledItems do
+	for _, BundledItem in BundledItems do
 		table.insert(List, {
-			Id = NormalizeNumberFunction(bundledItem.id),
-			Name = NormalizeStringFunction(bundledItem.name),
-			Type = NormalizeStringFunction(bundledItem.type)
+			Id = NormalizeNumberFunction(BundledItem.id),
+			Name = NormalizeStringFunction(BundledItem.name),
+			Type = NormalizeStringFunction(BundledItem.type)
 		})
 	end
 	return List
@@ -51,12 +54,12 @@ local function normalizeTimedOptions(p1)
 	if p1.timedOptions then
 		List = {}
 		
-		for _, timedOption in p1.timedOptions do
+		for _, TimedOption in p1.timedOptions do
 			table.insert(List, {
-				days = NormalizeNumberFunction(timedOption.days),
-				price = NormalizeNumberFunction(timedOption.price),
-				selected = if timedOption.selected then NormalizeBooleanFunction(timedOption.selected) else nil,
-				discountInformation = timedOption.discountInformation
+				days = NormalizeNumberFunction(TimedOption.days),
+				price = NormalizeNumberFunction(TimedOption.price),
+				selected = if TimedOption.selected then NormalizeBooleanFunction(TimedOption.selected) else nil,
+				discountInformation = TimedOption.discountInformation
 			})
 		end
 	end
@@ -64,13 +67,15 @@ local function normalizeTimedOptions(p1)
 end
 
 local function normalizeItem(p2)
-	-- upvalues: ASSETTYPEIDSTRINGTONAME (copy), config (copy), GetRawItemLicensingInfoFunction (copy), NormalizeStringFunction (copy), normalizeBundledItems (copy), NormalizeBooleanFunction (copy), NormalizeNumberFunction (copy), normalizeTimedOptions (copy), FFlagAXMarketplaceLicensing (copy), ConvertToPascalCaseModule (copy)
+	-- upvalues: AssetTypeIdStringToName (copy), Map (copy), GetRawItemLicensingInfoFunction (copy), NormalizeStringFunction (copy), normalizeBundledItems (copy), NormalizeBooleanFunction (copy), NormalizeNumberFunction (copy), normalizeTimedOptions (copy), FFlagAXMarketplaceLicensing (copy), ConvertToPascalCaseModule (copy)
 	if type(p2) == "table" then
+		local AssetTypeIdStringToNameEntry = if p2.assetType then AssetTypeIdStringToName[tostring(p2.assetType)] else nil
+		local Entry = if type(p2.bundleType) == "number" then Map[p2.bundleType] or tostring(p2.bundleType) else p2.bundleType
 		local RawItemLicensingInfo = GetRawItemLicensingInfoFunction(p2)
 		
 		return ConvertToPascalCaseModule({
-			assetType = NormalizeStringFunction(if p2.assetType then ASSETTYPEIDSTRINGTONAME[tostring(p2.assetType)] else nil),
-			bundleType = NormalizeStringFunction(if type(p2.bundleType) == "number" then config[p2.bundleType] or tostring(p2.bundleType) else p2.bundleType),
+			assetType = NormalizeStringFunction(AssetTypeIdStringToNameEntry),
+			bundleType = NormalizeStringFunction(Entry),
 			bundledItems = normalizeBundledItems(p2.bundledItems),
 			collectibleItemId = NormalizeStringFunction(p2.collectibleItemId),
 			creatorHasVerifiedBadge = NormalizeBooleanFunction(p2.creatorHasVerifiedBadge),
@@ -111,15 +116,15 @@ return (MakeNormalizeTableFnFunction({
 		if typeof(List) ~= "table" then
 			return nil, nil
 		end
-		local t = {}
+		local T = {}
 		local List1 = {}
 		
-		for i, value in List do
-			local NormalizeItemResult, NormalizeItemResult2 = normalizeItem(value)
+		for i, Value in List do
+			local NormalizeItemResult, NormalizeItemResult2 = normalizeItem(Value)
 			table.insert(List1, NormalizeItemResult2)
-			t[i] = NormalizeItemResult
+			T[i] = NormalizeItemResult
 		end
-		return t, if next(List1) then table.concat(List1, " ") else nil
+		return T, if next(List1) then table.concat(List1, " ") else nil
 	end,
 	nextPageCursor = NormalizeStringFunction
 }))

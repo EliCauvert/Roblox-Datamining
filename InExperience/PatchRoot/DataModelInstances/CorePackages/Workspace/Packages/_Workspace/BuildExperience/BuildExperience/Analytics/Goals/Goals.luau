@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local CreatorAnalyticsModule = require(Parent.DataHydration.CreatorAnalytics)
@@ -9,7 +12,7 @@ local GoalLockedActionIdModule = require(BuildExperience.Analytics.Goals.GoalLoc
 local GoalMetricSummarySourcesModule = require(BuildExperience.Analytics.Goals.GoalMetricSummarySources)
 local _ = require(BuildExperience.Analytics.Goals.GoalTypes)
 local MetricId = CreatorAnalyticsModule.MetricId
-local config = {
+local Data = {
 	Charts = AnalyticsKeysModule.ANALYTICS_ACQUISITION_SOURCE_CHARTS,
 	ContinueToPlay = AnalyticsKeysModule.ANALYTICS_ACQUISITION_SOURCE_CONTINUE_TO_PLAY,
 	CrossGame = AnalyticsKeysModule.ANALYTICS_ACQUISITION_SOURCE_CROSS_GAME,
@@ -62,8 +65,8 @@ return {
 					format = {
 						type = "translated",
 						translationKeyFor = function(_, p1)
-							-- upvalues: config (copy)
-							return config[p1.value]
+							-- upvalues: Data (copy)
+							return Data[p1.value]
 						end
 					}
 				}

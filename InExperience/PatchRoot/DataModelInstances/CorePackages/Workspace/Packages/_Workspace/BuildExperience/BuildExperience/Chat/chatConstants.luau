@@ -1,5 +1,9 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
+local FFlagBuildAdUpsellModule = require(BuildExperience.Flags.FFlagBuildAdUpsell)
 
 return {
 	CAS_RPC_TIMEOUT_SECONDS = 30,
@@ -13,6 +17,6 @@ return {
 	ASSISTANT_STATUS_SWAP_INTERVAL_SECONDS = game:DefineFastInt("BuildExperienceAssistantStatusSwapIntervalSeconds", 10),
 	ASSISTANT_THINKING_DURATION_SUFFIX_DELAY_SECONDS = game:DefineFastInt("BuildExperienceAssistantThinkingDurationSuffixDelaySeconds", 10),
 	PROMPT_STALL_SECONDS = game:DefineFastInt("BuildExperiencePromptStallSeconds", 20),
-	MESSAGE_LAYOUT_ORDER_STRIDE = if require(BuildExperience.Flags.FFlagBuildAdUpsell) then 10 else 1,
+	MESSAGE_LAYOUT_ORDER_STRIDE = if FFlagBuildAdUpsellModule then 10 else 1,
 	PUBLISH_PLACE_TOOL_IDENTIFIERS = { "studio_save_and_publish", "cas_save_and_publish" }
 }

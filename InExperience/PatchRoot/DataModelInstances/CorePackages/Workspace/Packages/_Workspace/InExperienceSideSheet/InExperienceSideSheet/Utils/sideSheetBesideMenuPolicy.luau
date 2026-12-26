@@ -1,16 +1,21 @@
-﻿local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
 local Parent = InExperienceSideSheet.Parent
+local ChromeModule = require(Parent.Chrome)
 local DisplayModule = require(Parent.Display)
 local InGameMenu = require(Parent.CoreScriptsCommon).Constants.InGameMenu
 local _ = require(Parent.InExperienceSideSheetStore.Types)
 local _ = require(Parent.Signals)
 local ConstantsModule = require(InExperienceSideSheet.Common.Constants)
+local FlagsModule = require(InExperienceSideSheet.Flags)
 local DoesMenuPageCloseSideSheetModule = require(InExperienceSideSheet.Utils.doesMenuPageCloseSideSheet)
 local GetHasRoomForPeoplePageModule = require(InExperienceSideSheet.Utils.getHasRoomForPeoplePage)
 local GetSideSheetDrawerWidthModule = require(InExperienceSideSheet.Utils.getSideSheetDrawerWidth)
 local GetSideSheetVisibilityModule = require(InExperienceSideSheet.Utils.getSideSheetVisibility)
-local FFlagKeepSideSheetOpenBesideMenu = require(InExperienceSideSheet.Flags).FFlagKeepSideSheetOpenBesideMenu
-local SideSheetOpenBehavior = require(Parent.Chrome).Enums.SideSheetOpenBehavior
+local FFlagKeepSideSheetOpenBesideMenu = FlagsModule.FFlagKeepSideSheetOpenBesideMenu
+local SideSheetOpenBehavior = ChromeModule.Enums.SideSheetOpenBehavior
 local _Vector2 = Vector2.new(InGameMenu.HubBarWidth + InGameMenu.HubPaddingX * 2, InGameMenu.PageMaxHeight + InGameMenu.HubBarHeight + InGameMenu.HubPaddingBottom)
 
 local function centerMenuInArea(p1, Vector)
@@ -37,11 +42,12 @@ local function getAreaBesideSideSheet(X: number, Y: number, p1)
 	end
 	local DeviceSafePadding = DisplayModule.GetDisplayStore(v1).getDeviceSafePadding(v1)
 	local NewSideSheetDrawerWidthModule = SideSheetDrawerWidthModule + math.max(0, ConstantsModule.MenuScreenMargin - DeviceSafePadding.left)
-	local Largest = math.max(0, ConstantsModule.MenuScreenMargin - DeviceSafePadding.top)
+	local Largest = math.max(0, ConstantsModule.MenuScreenMargin - DeviceSafePadding.right)
+	local Largest1 = math.max(0, ConstantsModule.MenuScreenMargin - DeviceSafePadding.top)
 	
 	return (centerMenuInArea({
-		position = Vector2.new(NewSideSheetDrawerWidthModule, Largest),
-		size = Vector2.new(math.max(0, X - NewSideSheetDrawerWidthModule - math.max(0, ConstantsModule.MenuScreenMargin - DeviceSafePadding.right)), (math.max(0, Y - Largest - math.max(0, ConstantsModule.MenuScreenMargin - DeviceSafePadding.bottom))))
+		position = Vector2.new(NewSideSheetDrawerWidthModule, Largest1),
+		size = Vector2.new(math.max(0, X - NewSideSheetDrawerWidthModule - Largest), (math.max(0, Y - Largest1 - math.max(0, ConstantsModule.MenuScreenMargin - DeviceSafePadding.bottom))))
 	}, _Vector2))
 end
 
@@ -65,12 +71,15 @@ return {
 	end,
 	getWindowPositionBesideSideSheet = function(WindowBesideSheet, p1, _, Vector)
 		-- upvalues: SideSheetOpenBehavior (copy), getAreaBesideSideSheet (copy)
-		if WindowBesideSheet == SideSheetOpenBehavior.WindowBesideSheet then
-			local AreaBesideSideSheet = getAreaBesideSideSheet(Vector.X, Vector.Y)
-			
-			return if AreaBesideSideSheet == nil then p1 else UDim2.fromOffset(AreaBesideSideSheet.position.X, AreaBesideSideSheet.position.Y)
-		else
+		if WindowBesideSheet ~= SideSheetOpenBehavior.WindowBesideSheet then
 			return p1
+		end
+		local AreaBesideSideSheet = getAreaBesideSideSheet(Vector.X, Vector.Y)
+		
+		if AreaBesideSideSheet == nil then
+			return p1
+		else
+			return UDim2.fromOffset(AreaBesideSideSheet.position.X, AreaBesideSideSheet.position.Y)
 		end
 	end,
 	isWindowBesideSideSheet = function(WindowBesideSheet): boolean

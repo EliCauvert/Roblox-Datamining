@@ -1,12 +1,16 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Parent = script.Parent.Parent.Parent
 local ReactModule = require(CorePackages.Packages.React)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
+local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local _ = require(CorePackages.Workspace.Packages.LeaderboardStore)
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local PlayerIconInfoStoreModule = require(CorePackages.Workspace.Packages.PlayerIconInfoStore)
-local UseLeaderboardStoreFunction = require(CorePackages.Workspace.Packages.PlayerList).Hooks.useLeaderboardStore
+local UseLeaderboardStoreFunction = PlayerListModule.Hooks.useLeaderboardStore
 local PlayerEntryViewModule = require(Parent.Components.PresentationCommon.PlayerEntryView)
 local ClosePlayerDropDownModule = require(Parent.Actions.ClosePlayerDropDown)
 local OpenPlayerDropDownModule = require(Parent.Actions.OpenPlayerDropDown)

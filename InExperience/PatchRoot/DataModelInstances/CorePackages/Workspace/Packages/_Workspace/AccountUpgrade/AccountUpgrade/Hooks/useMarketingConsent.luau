@@ -1,4 +1,7 @@
-﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local ReactModule = require(Parent.React)
 local PromiseModule = require(Parent.Promise)
@@ -72,8 +75,6 @@ return function(p1)
 				local NoUseStateResult1 = not UseStateResult1
 				UseStateResult2_1(NoUseStateResult1)
 				AccountUpgradeAnalyticsModule.reportMarketingConsentToggled(Flow, Surface, NoUseStateResult1)
-				
-				return
 			end
 		end, { NoIsAgeInYearsBelow1, UseStateResult1, Flow, Surface }),
 		submit = ReactModule.useCallback(function()

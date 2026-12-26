@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local Parent = script.Parent.Parent
 local ExperimentCacheManager = require(Parent.ExperimentCacheManager).ExperimentCacheManager
 local FlyoutTestVariantRollout12 = game:DefineFastInt("FlyoutTestVariantRollout12", -1)
 local EnableFlyoutIxp11 = game:DefineFastFlag("EnableFlyoutIxp11", false)
@@ -45,7 +48,7 @@ local function getIXPVariant()
 	return if v3 == nil then IxpFlyoutControl else tonumber(v3)
 end
 
-local function _()
+local function getVariant() --[[ Line: 57 | Recovered 11 calls inlined by the compiler ]]
 	-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy)
 	if v2 == nil then
 		v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
@@ -58,105 +61,57 @@ end
 
 return {
 	isFlyoutSidePanelEnabled = function(): boolean
-		-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy)
-		local IxpFlyoutControl1 = nil
-		if v2 == nil then
-			v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
-			IxpFlyoutControl1 = v2
-		else
-			IxpFlyoutControl1 = v2
-		end
-		return IxpFlyoutControl1 ~= IxpFlyoutControl
+		-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy), getVariant (copy)
+		local Variant = getVariant()
+		return Variant ~= IxpFlyoutControl
 	end,
 	isProfileEntryRemoved = function(): boolean
-		-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutVariantHamburger (copy), FlyoutFacepileEnableProfileEntry (copy), IxpFlyoutVariantAlternateEntry (copy), IxpFlyoutVariantNoSubTabs (copy), IxpFlyoutControl (copy)
-		local IxpFlyoutControl1 = nil
-		if v2 == nil then
-			v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
-			IxpFlyoutControl1 = v2
-		else
-			IxpFlyoutControl1 = v2
-		end
-		return IxpFlyoutControl1 ~= IxpFlyoutVariantHamburger and ((not FlyoutFacepileEnableProfileEntry or IxpFlyoutControl1 ~= IxpFlyoutVariantAlternateEntry and IxpFlyoutControl1 ~= IxpFlyoutVariantNoSubTabs) and IxpFlyoutControl1 ~= IxpFlyoutControl)
+		-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutVariantHamburger (copy), FlyoutFacepileEnableProfileEntry (copy), IxpFlyoutVariantAlternateEntry (copy), IxpFlyoutVariantNoSubTabs (copy), IxpFlyoutControl (copy), getVariant (copy)
+		local Variant = getVariant()
+		return Variant ~= IxpFlyoutVariantHamburger and ((not FlyoutFacepileEnableProfileEntry or Variant ~= IxpFlyoutVariantAlternateEntry and Variant ~= IxpFlyoutVariantNoSubTabs) and Variant ~= IxpFlyoutControl)
 	end,
 	isFriendsSortHeaderHiddenInFlyoutIxp = function(): boolean
-		-- upvalues: FFlagEnableSubTabOverride (copy), FlyoutShowFriendsSortForCurrentVariant (copy), FFlagEnableChartsInFlyout (copy), v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy), HiddenFriendsSortHeaderAddSubTabDependency (copy), FFlagAppIaHomeSubTab (copy)
+		-- upvalues: FFlagEnableSubTabOverride (copy), FlyoutShowFriendsSortForCurrentVariant (copy), FFlagEnableChartsInFlyout (copy), v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy), HiddenFriendsSortHeaderAddSubTabDependency (copy), FFlagAppIaHomeSubTab (copy), getVariant (copy)
 		if FFlagEnableSubTabOverride then
 			return not FlyoutShowFriendsSortForCurrentVariant
 		end
 		local FFlagEnableChartsInFlyout1: boolean = FFlagEnableChartsInFlyout
 		
 		if FFlagEnableChartsInFlyout1 then
-			local IxpFlyoutControl1 = nil
-			if v2 == nil then
-				v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
-				IxpFlyoutControl1 = v2
-			else
-				IxpFlyoutControl1 = v2
-			end
-			FFlagEnableChartsInFlyout1 = IxpFlyoutControl1 ~= IxpFlyoutControl
+			local Variant = getVariant()
+			FFlagEnableChartsInFlyout1 = Variant ~= IxpFlyoutControl
 		end
 		return not FFlagEnableChartsInFlyout1 and (if HiddenFriendsSortHeaderAddSubTabDependency then FFlagAppIaHomeSubTab and not FlyoutShowFriendsSortForCurrentVariant else not FlyoutShowFriendsSortForCurrentVariant)
 	end,
 	isAlternateEntryPointEnabled = function(): boolean
-		-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), FlyoutDisallowAlternativeEntryOnProfileEntryEnabled (copy), IxpFlyoutVariantHamburger (copy), FlyoutFacepileEnableProfileEntry (copy), IxpFlyoutVariantAlternateEntry (copy), IxpFlyoutVariantNoSubTabs (copy), IxpFlyoutControl (copy)
-		local IxpFlyoutVariantAlternateEntry1 = nil
-		if v2 == nil then
-			v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
-			IxpFlyoutVariantAlternateEntry1 = v2
-		else
-			IxpFlyoutVariantAlternateEntry1 = v2
-		end
+		-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), FlyoutDisallowAlternativeEntryOnProfileEntryEnabled (copy), IxpFlyoutVariantHamburger (copy), FlyoutFacepileEnableProfileEntry (copy), IxpFlyoutVariantAlternateEntry (copy), IxpFlyoutVariantNoSubTabs (copy), IxpFlyoutControl (copy), getVariant (copy)
+		local Variant = getVariant()
 		if not FlyoutDisallowAlternativeEntryOnProfileEntryEnabled then
-			return IxpFlyoutVariantAlternateEntry1 == IxpFlyoutVariantAlternateEntry or IxpFlyoutVariantAlternateEntry1 == IxpFlyoutVariantNoSubTabs
+			return Variant == IxpFlyoutVariantAlternateEntry or Variant == IxpFlyoutVariantNoSubTabs
 		end
-		local IxpFlyoutControl1 = nil
-		if v2 == nil then
-			v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
-			IxpFlyoutControl1 = v2
-		else
-			IxpFlyoutControl1 = v2
-		end
-		return IxpFlyoutControl1 ~= IxpFlyoutVariantHamburger and ((not FlyoutFacepileEnableProfileEntry or IxpFlyoutControl1 ~= IxpFlyoutVariantAlternateEntry and IxpFlyoutControl1 ~= IxpFlyoutVariantNoSubTabs) and IxpFlyoutControl1 ~= IxpFlyoutControl) and (IxpFlyoutVariantAlternateEntry1 == IxpFlyoutVariantAlternateEntry or IxpFlyoutVariantAlternateEntry1 == IxpFlyoutVariantNoSubTabs)
+		local Variant1 = getVariant()
+		return Variant1 ~= IxpFlyoutVariantHamburger and ((not FlyoutFacepileEnableProfileEntry or Variant1 ~= IxpFlyoutVariantAlternateEntry and Variant1 ~= IxpFlyoutVariantNoSubTabs) and Variant1 ~= IxpFlyoutControl) and (Variant == IxpFlyoutVariantAlternateEntry or Variant == IxpFlyoutVariantNoSubTabs)
 	end,
 	isRobuxIconRemoved = function(): boolean
-		-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutVariantRemovalRobuxIcon (copy)
-		local IxpFlyoutVariantRemovalRobuxIcon1 = nil
-		if v2 == nil then
-			v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
-			IxpFlyoutVariantRemovalRobuxIcon1 = v2
-		else
-			IxpFlyoutVariantRemovalRobuxIcon1 = v2
-		end
-		return IxpFlyoutVariantRemovalRobuxIcon1 == IxpFlyoutVariantRemovalRobuxIcon
+		-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutVariantRemovalRobuxIcon (copy), getVariant (copy)
+		local Variant = getVariant()
+		return Variant == IxpFlyoutVariantRemovalRobuxIcon
 	end,
 	isScrollAwayEnabled = function(): boolean
-		-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy)
-		local IxpFlyoutControl1 = nil
-		if v2 == nil then
-			v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
-			IxpFlyoutControl1 = v2
-		else
-			IxpFlyoutControl1 = v2
-		end
-		return IxpFlyoutControl1 ~= IxpFlyoutControl
+		-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy), getVariant (copy)
+		local Variant = getVariant()
+		return Variant ~= IxpFlyoutControl
 	end,
 	isHomeSubTabEnabled = function(): boolean
-		-- upvalues: FFlagEnableSubTabOverride (copy), FFlagEnableChartsInFlyout (copy), v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy), FFlagSubTabRemoveFlyoutDependency (copy), IxpFlyoutVariantAlternateEntry (copy), IxpFlyoutVariantHamburger (copy)
+		-- upvalues: FFlagEnableSubTabOverride (copy), FFlagEnableChartsInFlyout (copy), v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy), FFlagSubTabRemoveFlyoutDependency (copy), IxpFlyoutVariantAlternateEntry (copy), IxpFlyoutVariantHamburger (copy), getVariant (copy)
 		if FFlagEnableSubTabOverride then
 			return true
 		end
 		local FFlagEnableChartsInFlyout1: boolean = FFlagEnableChartsInFlyout
 		
 		if FFlagEnableChartsInFlyout1 then
-			local IxpFlyoutControl1 = nil
-			if v2 == nil then
-				v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
-				IxpFlyoutControl1 = v2
-			else
-				IxpFlyoutControl1 = v2
-			end
-			FFlagEnableChartsInFlyout1 = IxpFlyoutControl1 ~= IxpFlyoutControl
+			local Variant = getVariant()
+			FFlagEnableChartsInFlyout1 = Variant ~= IxpFlyoutControl
 		end
 		if FFlagEnableChartsInFlyout1 then
 			return false
@@ -164,48 +119,30 @@ return {
 		if FFlagSubTabRemoveFlyoutDependency then
 			return true
 		end
-		local IxpFlyoutVariantAlternateEntry1 = nil
-		if v2 == nil then
-			v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
-			IxpFlyoutVariantAlternateEntry1 = v2
-		else
-			IxpFlyoutVariantAlternateEntry1 = v2
-		end
-		return IxpFlyoutVariantAlternateEntry1 == IxpFlyoutVariantAlternateEntry or IxpFlyoutVariantAlternateEntry1 == IxpFlyoutVariantHamburger
+		local Variant = getVariant()
+		return Variant == IxpFlyoutVariantAlternateEntry or Variant == IxpFlyoutVariantHamburger
 	end,
 	isChartsInSubTab = function(): boolean
-		-- upvalues: FFlagSubTabHideChartsForNonArgo (copy), FFlagEnableChartsInFlyout (copy), v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy)
+		-- upvalues: FFlagSubTabHideChartsForNonArgo (copy), FFlagEnableChartsInFlyout (copy), v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy), getVariant (copy)
 		local FFlagSubTabHideChartsForNonArgo1: boolean = FFlagSubTabHideChartsForNonArgo
 		
 		if not FFlagSubTabHideChartsForNonArgo1 then
 			FFlagSubTabHideChartsForNonArgo1 = FFlagEnableChartsInFlyout
 			
 			if FFlagSubTabHideChartsForNonArgo1 then
-				local IxpFlyoutControl1 = nil
-				if v2 == nil then
-					v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
-					IxpFlyoutControl1 = v2
-				else
-					IxpFlyoutControl1 = v2
-				end
-				FFlagSubTabHideChartsForNonArgo1 = IxpFlyoutControl1 ~= IxpFlyoutControl
+				local Variant = getVariant()
+				FFlagSubTabHideChartsForNonArgo1 = Variant ~= IxpFlyoutControl
 			end
 		end
 		return not FFlagSubTabHideChartsForNonArgo1
 	end,
 	isChartsInFlyoutEnabled = function(): boolean
-		-- upvalues: FFlagEnableChartsInFlyout (copy), v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy)
+		-- upvalues: FFlagEnableChartsInFlyout (copy), v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy), getVariant (copy)
 		local FFlagEnableChartsInFlyout1: boolean = FFlagEnableChartsInFlyout
 		
 		if FFlagEnableChartsInFlyout1 then
-			local IxpFlyoutControl1 = nil
-			if v2 == nil then
-				v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
-				IxpFlyoutControl1 = v2
-			else
-				IxpFlyoutControl1 = v2
-			end
-			FFlagEnableChartsInFlyout1 = IxpFlyoutControl1 ~= IxpFlyoutControl
+			local Variant = getVariant()
+			FFlagEnableChartsInFlyout1 = Variant ~= IxpFlyoutControl
 		end
 		return FFlagEnableChartsInFlyout1
 	end

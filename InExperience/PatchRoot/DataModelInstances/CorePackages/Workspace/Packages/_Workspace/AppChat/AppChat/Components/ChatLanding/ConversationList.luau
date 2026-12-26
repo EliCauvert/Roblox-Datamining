@@ -1,4 +1,7 @@
-﻿local IXPService = game:GetService("IXPService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.2ms ]]
+
+local IXPService = game:GetService("IXPService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppChatPerfExperimentation = require(Parent.SocialExperiments).AppChatPerfExperimentation
@@ -15,13 +18,14 @@ local PromiseModule = require(Parent.Promise)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local Signal = require(Parent.AppCommonLib).Signal
 local SocialCarouselModule = require(Parent.SocialCarousel)
+local SocialExperimentsModule = require(Parent.SocialExperiments)
 local WithStyleFunction = require(Parent.UIBlox).Style.withStyle
 local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local CreateScrollIntervalTrackerModule = require(AppChat.Telemetry.createScrollIntervalTracker)
 local Constants = SocialCarouselModule.Constants
 local Enums = SocialCarouselModule.Enums
-local SquadQuickStartExperimentation = require(Parent.SocialExperiments).SquadQuickStartExperimentation
+local SquadQuickStartExperimentation = SocialExperimentsModule.SquadQuickStartExperimentation
 local ChatLandingModalContainerModule = require(script.Parent.ChatLandingModal.ChatLandingModalContainer)
 local ConversationRowModule = require(script.Parent.ConversationRow)
 local ConversationGroupsEntryContainerModule = require(script.Parent.ConversationGroupsEntryContainer)
@@ -69,12 +73,12 @@ ConversationList.defaultProps = {
 	fireConversationClickedEvent = function() end
 }
 
-local function _(p1): boolean
-	return p1.canAccessParty == true
+local function getIsSquadEnabledForRows(Props): boolean --[[ Line: 93 | Recovered 1 call inlined by the compiler ]]
+	return Props.canAccessParty == true
 end
 
 function ConversationList.init(p1)
-	-- upvalues: ConversationList (copy), FFlagAppChatPerfTrackingModule (copy), Signal (copy), AppPage (copy), Constants (copy), FFlagAppIaScrollAway (copy), FFlagEnableScrollAwayContentScrollableFix (copy), VisibilityControl (copy), PartyPageCarouselExperimentation (copy), MemoizeFunction (copy), Enums (copy), RoactModule (copy), ChatLandingModalContainerModule (copy), ConversationGroupsEntryContainerModule (copy), PartyQuickStartContainerModule (copy), ReactModule (copy), SocialCarouselModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), ConversationRowModule (copy), FocusNavigationService (copy), CoreGui (copy), AppChatPerfExperimentation (copy), SquadQuickStartExperimentation (copy), FFlagAppChatRemoveConversationListDividerIxpEnabledModule (copy), IXPService (copy), FStringAppChatRemoveConversationListDividerIxpLayerModule (copy), FFlagAppChatReactionsIxpEnabledModule (copy), LogReactionsIxpExposureModule (copy), FFlagAppChatTimestampInSubtitleIxpEnabledModule (copy), FStringAppChatTimestampInSubtitleIxpLayerModule (copy)
+	-- upvalues: ConversationList (copy), FFlagAppChatPerfTrackingModule (copy), Signal (copy), AppPage (copy), Constants (copy), FFlagAppIaScrollAway (copy), FFlagEnableScrollAwayContentScrollableFix (copy), VisibilityControl (copy), PartyPageCarouselExperimentation (copy), MemoizeFunction (copy), Enums (copy), RoactModule (copy), ChatLandingModalContainerModule (copy), ConversationGroupsEntryContainerModule (copy), PartyQuickStartContainerModule (copy), ReactModule (copy), SocialCarouselModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), ConversationRowModule (copy), FocusNavigationService (copy), CoreGui (copy), AppChatPerfExperimentation (copy), SquadQuickStartExperimentation (copy), FFlagAppChatRemoveConversationListDividerIxpEnabledModule (copy), IXPService (copy), FStringAppChatRemoveConversationListDividerIxpLayerModule (copy), FFlagAppChatReactionsIxpEnabledModule (copy), LogReactionsIxpExposureModule (copy), FFlagAppChatTimestampInSubtitleIxpEnabledModule (copy), FStringAppChatTimestampInSubtitleIxpLayerModule (copy), getIsSquadEnabledForRows (copy)
 	ConversationList.ENTRY_HEIGHT = p1.props.entryHeight
 	
 	if FFlagAppChatPerfTrackingModule then
@@ -139,34 +143,48 @@ function ConversationList.init(p1)
 	end
 	
 	function p1.renderItem(p2, _)
-		-- upvalues: RoactModule (upval), ChatLandingModalContainerModule (upval), ConversationGroupsEntryContainerModule (upval), p1 (copy), PartyQuickStartContainerModule (upval), PartyPageCarouselExperimentation (upval), ReactModule (upval), SocialCarouselModule (upval), MemoizeResult (copy), Constants (upval), FFlagAppIaScrollAway (upval), FFlagAppChatConsoleFocusFixesModule (upval), ConversationRowModule (upval)
+		-- upvalues: RoactModule (upval), ChatLandingModalContainerModule (upval), ConversationGroupsEntryContainerModule (upval), p1 (copy), PartyQuickStartContainerModule (upval), PartyPageCarouselExperimentation (upval), ReactModule (upval), SocialCarouselModule (upval), MemoizeResult (copy), Constants (upval), FFlagAppIaScrollAway (upval), FFlagAppChatConsoleFocusFixesModule (upval), ConversationRowModule (upval), getIsSquadEnabledForRows (upval)
 		local Item = p2.item
 		
-		return if Item.isChatLandingModal then RoactModule.createElement(ChatLandingModalContainerModule, {}) elseif Item.isGroupLink then RoactModule.createElement(ConversationGroupsEntryContainerModule, { entryHeight = p1.ENTRY_HEIGHT }) elseif p1.isPartyQuickStartEnabled() and Item.isQuickStartLink then RoactModule.createElement(PartyQuickStartContainerModule, { entryHeight = p1.ENTRY_HEIGHT }) elseif PartyPageCarouselExperimentation.getPartyPageCarouselEnabled() and Item.isSocialCarousel then ReactModule.createElement(SocialCarouselModule.Entry, {
-			roduxKey = "ChatAppReducer",
-			hideCarouselHeader = true,
-			customTileList = MemoizeResult(),
-			source = if p1.props.isInExperience then Constants.ANALYTICS.SRC.PARTY_PAGE_IN_EXP else Constants.ANALYTICS.SRC.PARTY_PAGE_UA,
-			unifiedLogging = p1.unifiedLogging
-		}) elseif FFlagAppIaScrollAway and Item.isCanvasTopPadding then RoactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, 0, Item.height)
-		}) elseif FFlagAppChatConsoleFocusFixesModule and Item.isCanvasBottomPadding then RoactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, 0, Item.height)
-		}) else ReactModule.createElement(ConversationRowModule, {
-			entryHeight = p1.ENTRY_HEIGHT,
-			conversationId = tostring(Item.id),
-			isSquadEnabled = p1.props.canAccessParty == true,
-			isWideMode = p1.props.isWideMode,
-			onActivated = p1.props.onActivated,
-			onSquadJoinButtonActivated = p1.props.navigateToSquadLobby,
-			key = "ConversationEntry" .. tostring(Item.id),
-			fireImpressionEvent = p1.props.fireConversationImpressionEvent,
-			fireClickEvent = p1.props.fireConversationClickedEvent,
-			localUserId = p1.props.localUserId,
-			debugCellValue = if p1.props.isDebugEnabled then tostring(Item.id) else nil
-		})
+		if Item.isChatLandingModal then
+			return RoactModule.createElement(ChatLandingModalContainerModule, {})
+		elseif Item.isGroupLink then
+			return RoactModule.createElement(ConversationGroupsEntryContainerModule, { entryHeight = p1.ENTRY_HEIGHT })
+		elseif p1.isPartyQuickStartEnabled() and Item.isQuickStartLink then
+			return RoactModule.createElement(PartyQuickStartContainerModule, { entryHeight = p1.ENTRY_HEIGHT })
+		elseif PartyPageCarouselExperimentation.getPartyPageCarouselEnabled() and Item.isSocialCarousel then
+			return ReactModule.createElement(SocialCarouselModule.Entry, {
+				roduxKey = "ChatAppReducer",
+				hideCarouselHeader = true,
+				customTileList = MemoizeResult(),
+				source = if p1.props.isInExperience then Constants.ANALYTICS.SRC.PARTY_PAGE_IN_EXP else Constants.ANALYTICS.SRC.PARTY_PAGE_UA,
+				unifiedLogging = p1.unifiedLogging
+			})
+		elseif FFlagAppIaScrollAway and Item.isCanvasTopPadding then
+			return RoactModule.createElement("Frame", {
+				BackgroundTransparency = 1,
+				Size = UDim2.new(1, 0, 0, Item.height)
+			})
+		elseif FFlagAppChatConsoleFocusFixesModule and Item.isCanvasBottomPadding then
+			return RoactModule.createElement("Frame", {
+				BackgroundTransparency = 1,
+				Size = UDim2.new(1, 0, 0, Item.height)
+			})
+		else
+			return ReactModule.createElement(ConversationRowModule, {
+				entryHeight = p1.ENTRY_HEIGHT,
+				conversationId = tostring(Item.id),
+				isSquadEnabled = getIsSquadEnabledForRows(p1.props),
+				isWideMode = p1.props.isWideMode,
+				onActivated = p1.props.onActivated,
+				onSquadJoinButtonActivated = p1.props.navigateToSquadLobby,
+				key = "ConversationEntry" .. tostring(Item.id),
+				fireImpressionEvent = p1.props.fireConversationImpressionEvent,
+				fireClickEvent = p1.props.fireConversationClickedEvent,
+				localUserId = p1.props.localUserId,
+				debugCellValue = if p1.props.isDebugEnabled then tostring(Item.id) else nil
+			})
+		end
 	end
 	
 	p1.ref = if FFlagAppChatConsoleFocusFixesModule and p1.props.listRef then p1.props.listRef else RoactModule.createRef()
@@ -291,23 +309,23 @@ function ConversationList.render(p1)
 	end
 	local v1 = if FFlagAppIaScrollAway then function(_, Index: number)
 		-- upvalues: p1 (copy)
-		local ENTRYHEIGHT = nil
-		local ScaledENTRYHEIGHT = nil
+		local EntryHeight = nil
+		local ScaledEntryHeight = nil
 		if p1.props.canvasTopPadding > 0 then
 			if Index == 1 then
-				ENTRYHEIGHT = p1.props.canvasTopPadding
-				ScaledENTRYHEIGHT = 0
+				EntryHeight = p1.props.canvasTopPadding
+				ScaledEntryHeight = 0
 			else
-				ENTRYHEIGHT = p1.ENTRY_HEIGHT
-				ScaledENTRYHEIGHT = p1.props.canvasTopPadding + p1.ENTRY_HEIGHT * (Index - 2)
+				EntryHeight = p1.ENTRY_HEIGHT
+				ScaledEntryHeight = p1.props.canvasTopPadding + p1.ENTRY_HEIGHT * (Index - 2)
 			end
 		else
-			ENTRYHEIGHT = p1.ENTRY_HEIGHT
-			ScaledENTRYHEIGHT = p1.ENTRY_HEIGHT * (Index - 1)
+			EntryHeight = p1.ENTRY_HEIGHT
+			ScaledEntryHeight = p1.ENTRY_HEIGHT * (Index - 1)
 		end
 		return {
-			length = ENTRYHEIGHT,
-			offset = ScaledENTRYHEIGHT,
+			length = EntryHeight,
+			offset = ScaledEntryHeight,
 			index = Index
 		}
 	end else nil
@@ -397,13 +415,17 @@ function ConversationList.render(p1)
 	
 	return WithStyleFunction(function(p2)
 		-- upvalues: ItemList (ref), RoactModule (upval), p1 (copy), renderScroller (copy)
-		return if #ItemList == 0 then RoactModule.createElement("Frame", {
-			BorderSizePixel = 0,
-			Size = p1.props.Size,
-			BackgroundColor3 = p2.Theme.BackgroundDefault.Color,
-			BackgroundTransparency = if p1.props.pageBackgroundTransparency == nil then p2.Tokens.Color.None.Transparency else p1.props.pageBackgroundTransparency,
-			LayoutOrder = p1.props.LayoutOrder
-		}) else renderScroller(p2)
+		if #ItemList == 0 then
+			return RoactModule.createElement("Frame", {
+				BorderSizePixel = 0,
+				Size = p1.props.Size,
+				BackgroundColor3 = p2.Theme.BackgroundDefault.Color,
+				BackgroundTransparency = if p1.props.pageBackgroundTransparency == nil then p2.Tokens.Color.None.Transparency else p1.props.pageBackgroundTransparency,
+				LayoutOrder = p1.props.LayoutOrder
+			})
+		else
+			return renderScroller(p2)
+		end
 	end)
 end
 

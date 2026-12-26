@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Players = game:GetService("Players")
 local ChatSettingsModule = require(game:GetService("Chat"):WaitForChild("ClientChatModules"):WaitForChild("ChatSettings"))
 local CommandErrorCodes = { ChattingToSelf = 1, NoMatches = 2, MultipleMatches = 3 }
 
@@ -11,9 +14,9 @@ return {
 		end
 		local Players1 = Players:GetPlayers()
 		
-		for _, value in pairs(Players1) do
-			if string.lower(value.Name) == string.lower(Text) then
-				return value.Name, nil
+		for _, Value in pairs(Players1) do
+			if string.lower(Value.Name) == string.lower(Text) then
+				return Value.Name, nil
 			end
 		end
 		local Count = 0
@@ -35,24 +38,25 @@ return {
 			else
 				return Text, CommandErrorCodes.NoMatches
 			end
-		elseif Count < 2 then return end
-		return Text, CommandErrorCodes.MultipleMatches
+		elseif Count >= 2 then
+			return Text, CommandErrorCodes.MultipleMatches
+		end
 	end,
 	getUsersWithDisplayNameString = function(Text: string, Name): string
 		-- upvalues: Players (copy)
-		local List = {}
+		local Names = {}
 		local Text1 = ""
 		
-		for _, player in pairs((Players:GetPlayers())) do
-			if player.Name ~= Name and string.lower(player.DisplayName) == string.lower(Text) then
-				table.insert(List, player.Name)
+		for _, Player in pairs((Players:GetPlayers())) do
+			if Player.Name ~= Name and string.lower(Player.DisplayName) == string.lower(Text) then
+				table.insert(Names, Player.Name)
 			end
 		end
-		for i, value in pairs(List) do
-			if i == #List then
-				Text1 ..= "@" .. value
+		for i, Name1 in pairs(Names) do
+			if i == #Names then
+				Text1 ..= "@" .. Name1
 			else
-				Text1 ..= "@" .. value .. ", "
+				Text1 ..= "@" .. Name1 .. ", "
 			end
 		end
 		return Text1

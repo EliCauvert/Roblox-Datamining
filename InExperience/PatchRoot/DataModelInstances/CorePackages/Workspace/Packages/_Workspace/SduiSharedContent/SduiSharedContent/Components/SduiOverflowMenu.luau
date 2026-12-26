@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
 local AppBloxModule = require(Parent.AppBlox)
 local OverflowMenu = AppBloxModule.OverflowMenu
@@ -13,26 +16,26 @@ local FFlagSduiOverflowMenuHideWhenEmpty = require(Parent.SharedFlags).FFlagSdui
 local function addMenuItemTelemetry(List)
 	local List1 = {}
 	
-	for _, value in List do
-		if typeof(value.id) == "string" and value.id ~= "" then
-			table.insert(List1, value.id)
+	for _, Value in List do
+		if typeof(Value.id) == "string" and Value.id ~= "" then
+			table.insert(List1, Value.id)
 		end
 	end
 	local Joined = table.concat(List1, ",")
 	local List2 = {}
 	
-	for _, value1 in List do
-		if value1.onActivated and typeof(value1.id) == "string" and value1.id ~= "" then
-			local Copy = table.clone(value1)
+	for _, Value in List do
+		if Value.onActivated and typeof(Value.id) == "string" and Value.id ~= "" then
+			local Copy = table.clone(Value)
 			
 			function Copy:onActivated(_, _)
-				-- upvalues: value1 (copy), Joined (copy)
-				value1.onActivated(nil, nil, { menuItemId = value1.id, availableMenuItemIds = Joined })
+				-- upvalues: Value (copy), Joined (copy)
+				Value.onActivated(nil, nil, { menuItemId = Value.id, availableMenuItemIds = Joined })
 			end
 			
 			table.insert(List2, Copy)
 		else
-			table.insert(List2, value1)
+			table.insert(List2, Value)
 		end
 	end
 	return List2
@@ -68,39 +71,42 @@ return ReactModule.memo(function(p1)
 	if Count ~= #UseMemoResult1 then
 		local List = {}
 		
-		for _, value in UseMemoResult1 do
-			table.insert(List, value)
+		for _, Value in UseMemoResult1 do
+			table.insert(List, Value)
 		end
 		UseMemoResult1 = List
 	end
 	if FFlagSduiOverflowMenuHideWhenEmpty and #UseMemoResult1 == 0 then
 		return nil
+	end
+	local HasLayoutOrder = p1.layoutOrder ~= nil
+	local Data = {
+		anchorPoint = if HasLayoutOrder then nil else AnchorPoint,
+		anchorPosition = if HasLayoutOrder then nil else Position,
+		menuItems = UseMemoResult1,
+		menuKey = MenuKey,
+		buttonVariant = p1.buttonVariant,
+		buttonIconSize = p1.buttonSize,
+		buttonIcon = p1.buttonIcon,
+		buttonIconBackgroundStyle = p1.buttonIconBackgroundStyle,
+		menuItemSize = p1.menuItemSize,
+		popoverAlign = p1.popoverAlign,
+		popoverSide = p1.popoverSide,
+		menuWidth = p1.menuWidth,
+		hasOverflowButton = not FFlagLuaAppSduiGameTileFeedback or NoHasOverflowButton,
+		shouldShowAnchor = not FFlagLuaAppSduiGameTileFeedback or NoShouldShowAnchor,
+		buttonIsCircular = p1.buttonIsCircular,
+		buttonTag = p1.buttonTag,
+		setFocusRef = if FFlagLuaAppSduiGameTileFeedback and p1.setFocusRef then p1.setFocusRef else UseBackButtonBindingResult,
+		onMenuOpenChanged = if FFlagLuaAppSduiGameTileFeedback then p1.onMenuOpenChanged else nil,
+		zIndex = if FFlagLuaAppSduiGameTileFeedback then p1.zIndex else nil
+	}
+	
+	if HasLayoutOrder then
+		return ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", LayoutOrder = p1.layoutOrder }, {
+			OverflowMenu = ReactModule.createElement(OverflowMenu, Data)
+		})
 	else
-		local HasLayoutOrder = p1.layoutOrder ~= nil
-		local config = {
-			anchorPoint = if HasLayoutOrder then nil else AnchorPoint,
-			anchorPosition = if HasLayoutOrder then nil else Position,
-			menuItems = UseMemoResult1,
-			menuKey = MenuKey,
-			buttonVariant = p1.buttonVariant,
-			buttonIconSize = p1.buttonSize,
-			buttonIcon = p1.buttonIcon,
-			buttonIconBackgroundStyle = p1.buttonIconBackgroundStyle,
-			menuItemSize = p1.menuItemSize,
-			popoverAlign = p1.popoverAlign,
-			popoverSide = p1.popoverSide,
-			menuWidth = p1.menuWidth,
-			hasOverflowButton = not FFlagLuaAppSduiGameTileFeedback or NoHasOverflowButton,
-			shouldShowAnchor = not FFlagLuaAppSduiGameTileFeedback or NoShouldShowAnchor,
-			buttonIsCircular = p1.buttonIsCircular,
-			buttonTag = p1.buttonTag,
-			setFocusRef = if FFlagLuaAppSduiGameTileFeedback and p1.setFocusRef then p1.setFocusRef else UseBackButtonBindingResult,
-			onMenuOpenChanged = if FFlagLuaAppSduiGameTileFeedback then p1.onMenuOpenChanged else nil,
-			zIndex = if FFlagLuaAppSduiGameTileFeedback then p1.zIndex else nil
-		}
-		
-		return if HasLayoutOrder then ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", LayoutOrder = p1.layoutOrder }, {
-			OverflowMenu = ReactModule.createElement(OverflowMenu, config)
-		}) else ReactModule.createElement(OverflowMenu, config)
+		return ReactModule.createElement(OverflowMenu, Data)
 	end
 end)

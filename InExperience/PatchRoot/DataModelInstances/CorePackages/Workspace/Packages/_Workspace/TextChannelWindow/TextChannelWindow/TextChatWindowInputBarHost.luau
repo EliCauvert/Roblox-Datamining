@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -84,8 +87,6 @@ return ReactModule.memo(function(p1)
 					-- upvalues: GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), TargetChannel (upval), Message (upval)
 					if GetFFlagExpChatProtectedChatInternalAPIsFunction() then
 						TargetChannel:SendInternalAsync(Message)
-						
-						return
 					else
 						TargetChannel:SendAsync(Message)
 					end
@@ -97,8 +98,6 @@ return ReactModule.memo(function(p1)
 						has_target = Name ~= nil,
 						target_text_channel_category = TextChannelWindowAnalyticsModule.getChannelCategory(Name)
 					})
-					
-					return
 				else
 					LoggerModule:warning("SendAsync failed: {}", Result)
 					TextChannelWindowAnalyticsModule.emit(TextChannelWindowAnalyticsModule.Counters.Send, {
@@ -126,7 +125,7 @@ return ReactModule.memo(function(p1)
 		return SendExpressionModule(p2, TargetChannel, NoCanLocalUserChat)
 	end, { TargetChannel, NoCanLocalUserChat })
 	local IsDirectChatChannelModule1 = FFlagExpChatTextChannelWindowQuickWordsNonDirectModule and (not FFlagExpChatTextChannelWindowExpressionTrayEmojiModule and (TargetChannel ~= nil and IsDirectChatChannelModule(TargetChannel)))
-	local Config = if FFlagExpChatTextChannelWindowExpressionTrayModule then {
+	local Data = if FFlagExpChatTextChannelWindowExpressionTrayModule then {
 		sendExpression = UseResult1,
 		canLocalUserChat = NoCanLocalUserChat,
 		canSend = UseCanSendToChannelResult and (TargetChannel ~= nil and not IsDirectChatChannelModule1),
@@ -136,11 +135,11 @@ return ReactModule.memo(function(p1)
 		onOpenChanged = p1.onExpressionTrayOpenChanged,
 		catalogResource = Static
 	} else nil
-	local Config1 = if Config then {
-		catalogResource = Config.catalogResource,
-		onKeyboardActivated = Config.onKeyboardActivated,
-		canSend = Config.canSend,
-		onOpenChanged = Config.onOpenChanged
+	local Data1 = if Data then {
+		catalogResource = Data.catalogResource,
+		onKeyboardActivated = Data.onKeyboardActivated,
+		canSend = Data.canSend,
+		onOpenChanged = Data.onOpenChanged
 	} else nil
 	local Element = if ChatUnavailable and ChatUnavailable ~= "" then ReactModule.createElement(FoundationModule.View, {
 		tag = "size-full-0 auto-y",
@@ -158,30 +157,36 @@ return ReactModule.memo(function(p1)
 		})
 	}) else nil
 	
-	return if FFlagExpChatTextChannelWindowMessageComposerModule then ReactModule.createElement(MessageComposerModule, (UseTextChannelWindowComposerViewModelModule({
-		canChat = UseCanSendToChannelResult1,
-		canChatFreely = NoCanLocalUserChat,
-		targetChannel = TargetChannel,
-		disabledOverlay = Element,
-		onSend = UseResult,
-		expressionTray = Config1,
-		windowName = p1.windowName,
-		placeholderText = UseMemoResult.placeholder,
-		textBoxRef = UseFocusInputBarResult.ref,
-		fontFace = p1.fontFace
-	}))) else ReactModule.createElement(ChatInputBarView, {
-		maximumCharacterLimit = 200,
-		themedColors = true,
-		onSend = UseResult,
-		canLocalUserChat = UseCanSendToChannelResult1,
-		textSize = UseTokensResult.Typography.CaptionMedium.FontSize,
-		fontFace = p1.fontFace,
-		placeholderText = UseMemoResult.placeholder,
-		disabledChatPlaceholderText = ChatUnavailable,
-		autocomplete = UseMemoResult1,
-		textBoxRef = UseFocusInputBarResult.ref,
-		expressionTray = Config,
-		composerLayout = FFlagExpChatComposerFigmaParity,
-		selectionImageObject = if FocusNavEnabled then p1.selectionCursor else nil
-	})
+	if FFlagExpChatTextChannelWindowMessageComposerModule then
+		local UseTextChannelWindowComposerViewModelModuleResult = UseTextChannelWindowComposerViewModelModule({
+			canChat = UseCanSendToChannelResult1,
+			canChatFreely = NoCanLocalUserChat,
+			targetChannel = TargetChannel,
+			disabledOverlay = Element,
+			onSend = UseResult,
+			expressionTray = Data1,
+			windowName = p1.windowName,
+			placeholderText = UseMemoResult.placeholder,
+			textBoxRef = UseFocusInputBarResult.ref,
+			fontFace = p1.fontFace
+		})
+		
+		return ReactModule.createElement(MessageComposerModule, UseTextChannelWindowComposerViewModelModuleResult)
+	else
+		return ReactModule.createElement(ChatInputBarView, {
+			maximumCharacterLimit = 200,
+			themedColors = true,
+			onSend = UseResult,
+			canLocalUserChat = UseCanSendToChannelResult1,
+			textSize = UseTokensResult.Typography.CaptionMedium.FontSize,
+			fontFace = p1.fontFace,
+			placeholderText = UseMemoResult.placeholder,
+			disabledChatPlaceholderText = ChatUnavailable,
+			autocomplete = UseMemoResult1,
+			textBoxRef = UseFocusInputBarResult.ref,
+			expressionTray = Data,
+			composerLayout = FFlagExpChatComposerFigmaParity,
+			selectionImageObject = if FocusNavEnabled then p1.selectionCursor else nil
+		})
+	end
 end)

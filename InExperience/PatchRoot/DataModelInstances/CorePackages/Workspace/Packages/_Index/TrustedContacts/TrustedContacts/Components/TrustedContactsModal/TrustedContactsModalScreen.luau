@@ -1,4 +1,7 @@
-﻿local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
 local Parent = TrustedContacts.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -12,16 +15,20 @@ return function(p1)
 	local ExternalNavigation = p1.screenProps.externalNavigation
 	local UseOverlayResult = UseOverlayFunction()
 	
-	return if UseOverlayResult then ReactRobloxModule.createPortal(ReactModule.createElement(TrustedFriendsCardWithActionsCheckModule, {
-		userId = ModalProps.userId,
-		onRequestAccepted = ModalProps.onRequestAccepted,
-		onRequestSent = ModalProps.onRequestSent,
-		source = ModalProps.source,
-		modalVariantOverride = ModalProps.modalVariantOverride,
-		sentFromQrCode = ModalProps.sentFromQrCode,
-		tokens = ModalProps.tokens,
-		isVerticallyConstrained = ModalProps.isVerticallyConstrained,
-		onAcknowledged = ModalProps.onAcknowledged,
-		externalNavigation = ExternalNavigation
-	}), UseOverlayResult) else nil
+	if UseOverlayResult then
+		return ReactRobloxModule.createPortal(ReactModule.createElement(TrustedFriendsCardWithActionsCheckModule, {
+			userId = ModalProps.userId,
+			onRequestAccepted = ModalProps.onRequestAccepted,
+			onRequestSent = ModalProps.onRequestSent,
+			source = ModalProps.source,
+			modalVariantOverride = ModalProps.modalVariantOverride,
+			sentFromQrCode = ModalProps.sentFromQrCode,
+			tokens = ModalProps.tokens,
+			isVerticallyConstrained = ModalProps.isVerticallyConstrained,
+			onAcknowledged = ModalProps.onAcknowledged,
+			externalNavigation = ExternalNavigation
+		}), UseOverlayResult)
+	else
+		return nil
+	end
 end

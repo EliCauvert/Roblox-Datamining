@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Parent = script.Parent.Parent
 local SetGameNameAndDescriptionModule = require(Parent.Actions.SetGameNameAndDescription)
 local v1 = require(Parent.Network.httpRequest)((game:GetService("HttpRbxApiService")))
 local GetGameNameAndDescriptionFunction = require(game:GetService("CorePackages").Workspace.Packages.GameDetailRodux).GetGameNameAndDescription
@@ -12,7 +15,5 @@ return function(p1)
 		end):catch(function()
 			warn("Unable to retrieve game name for in game menu")
 		end)
-		
-		return
 	end
 end

@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.7ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local FoundationModule = require(Parent.Foundation)
@@ -49,10 +52,11 @@ return function(Frame)
 	local ConversationId = Frame.conversationId
 	local IsFriendPlaceholder = ExpChatConversationListAdapterModule.isFriendPlaceholder(ConversationId)
 	local NoIsFriendPlaceholder: boolean = ConversationId ~= nil and (ConversationId ~= "" and not IsFriendPlaceholder)
-	local UseSignalStateResult = SignalsReactModule.useSignalState((UseChatTimeoutDetailsFromHydrationModule({
+	local UseChatTimeoutDetailsFromHydrationModuleResult = UseChatTimeoutDetailsFromHydrationModule({
 		conversationId = if NoIsFriendPlaceholder then ConversationId else nil,
 		conversationModerationType = Frame.conversationModerationType
-	})))
+	})
+	local UseSignalStateResult = SignalsReactModule.useSignalState(UseChatTimeoutDetailsFromHydrationModuleResult)
 	local IsTimedOut = UseSignalStateResult.isTimedOut
 	local UseChatWindowSettingsModuleResult = UseChatWindowSettingsModule()
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -178,8 +182,6 @@ return function(Frame)
 				end,
 				onFriendPlaceholderConversationCreated = Frame.onFriendPlaceholderConversationCreated
 			})
-			
-			return
 		end
 	end, {
 		ConversationId,
@@ -192,7 +194,7 @@ return function(Frame)
 		-- upvalues: Parent (upval), UseResult2 (copy), FFlagAppChatReactiveFeatureRestrictions (upval), InterventionSharedModule (upval)
 		local AbuseVectorModule = require(Parent.UniversalFeatureRestrictions.AbuseVector)
 		local ShowFeatureRestrictionModule: (any, any) -> () = require(Parent.UniversalFeatureRestrictions.showFeatureRestriction)
-		local config = {
+		local Data = {
 			onShown = UseResult2,
 			onAppeal = function() end
 		}
@@ -200,12 +202,12 @@ return function(Frame)
 		if FFlagAppChatReactiveFeatureRestrictions then
 			local PartyChatTimeoutReceivedSignal = InterventionSharedModule.Signals.partyChatTimeoutReceivedSignal
 			
-			function config.onAcknowledgementSuccess()
+			function Data.onAcknowledgementSuccess()
 				-- upvalues: PartyChatTimeoutReceivedSignal (copy)
 				PartyChatTimeoutReceivedSignal:fire(nil)
 			end
 		end
-		ShowFeatureRestrictionModule(AbuseVectorModule.PartyChat, config)
+		ShowFeatureRestrictionModule(AbuseVectorModule.PartyChat, Data)
 	end, { UseResult2 })
 	local FontSize = if FFlagFriendsChatMessageComposerModule then UseTokensResult.Typography.BodyMedium.FontSize else UseMemoResult1 or UseTokensResult.Typography.CaptionMedium.FontSize
 	local Largest = math.max(UseTokensResult.Typography.CaptionMedium.LineHeight, FontSize)
@@ -236,20 +238,24 @@ return function(Frame)
 			})
 		})
 	}) else nil
-	local Element1 = if FFlagFriendsChatMessageComposerModule then ReactModule.createElement(MessageComposerModule, (UseFriendsChatComposerViewModelModule({
-		canLocalUserChat = NoIsTimedOut,
-		timeoutOverlay = Element,
-		onSend = UseResult3,
-		onFocusGained = UseResult,
-		onFocusLost = UseResult1,
-		placeholderText = UseMemoResult2,
-		maximumCharacterLimit = if FFlagFriendsChatEnforceInputCharacterLimitModule then MessageCharacterLimitModule else nil,
-		textBoxRef = Ref,
-		navigationTargetRef = UseRefResult1,
-		transparency = Frame.transparencyValue,
-		onDictationActiveChanged = if FFlagFriendsChatDictationFadeHoldModule then UseChatInputBarOnDictationActiveChangedModule() else nil
-	}))) else nil
+	local Element1 = nil
 	
+	if FFlagFriendsChatMessageComposerModule then
+		local UseFriendsChatComposerViewModelModuleResult = UseFriendsChatComposerViewModelModule({
+			canLocalUserChat = NoIsTimedOut,
+			timeoutOverlay = Element,
+			onSend = UseResult3,
+			onFocusGained = UseResult,
+			onFocusLost = UseResult1,
+			placeholderText = UseMemoResult2,
+			maximumCharacterLimit = if FFlagFriendsChatEnforceInputCharacterLimitModule then MessageCharacterLimitModule else nil,
+			textBoxRef = Ref,
+			navigationTargetRef = UseRefResult1,
+			transparency = Frame.transparencyValue,
+			onDictationActiveChanged = if FFlagFriendsChatDictationFadeHoldModule then UseChatInputBarOnDictationActiveChangedModule() else nil
+		})
+		Element1 = ReactModule.createElement(MessageComposerModule, UseFriendsChatComposerViewModelModuleResult)
+	end
 	return ReactModule.createElement("Frame", {
 		Name = "friendsChatInput",
 		LayoutOrder = Frame.LayoutOrder,

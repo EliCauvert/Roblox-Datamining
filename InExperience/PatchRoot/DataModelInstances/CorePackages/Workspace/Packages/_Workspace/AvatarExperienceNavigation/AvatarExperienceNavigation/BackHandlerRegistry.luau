@@ -1,4 +1,7 @@
-﻿local List = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local List = {}
 
 return {
 	register = function(Value)
@@ -16,10 +19,10 @@ return {
 	end,
 	consume = function(): boolean
 		-- upvalues: List (copy)
-		local Entry: () -> () = List[#List]
+		local Item: () -> () = List[#List]
 		
-		if Entry then
-			Entry()
+		if Item then
+			Item()
 			
 			return true
 		else

@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -23,15 +26,15 @@ return function(p1)
 		onRequestImpressionsSignal = UseOnRequestImpressionsSignalModule(),
 		onImpressionsDetected = ReactModule.useCallback(function(ItemPositions)
 			-- upvalues: WidgetId (copy), SeenImpressionsStore (upval), Category (upval), Content (copy), BuildItemImpressionInfoFunction (copy), CryoModule (upval), WidgetAnalyticsInfo (copy), WidgetRow (copy), ItemsPerRow (copy), UiTreatmentType (copy), ReportItemImpressionFunction (copy)
-			for _, itemPosition in ItemPositions do
-				local Text = WidgetId .. "_" .. itemPosition
+			for _, ItemPosition in ItemPositions do
+				local Text = WidgetId .. "_" .. ItemPosition
 				
 				if not SeenImpressionsStore.hasSeen(Category.WidgetItems, Text) then
-					local ContentEntry = Content[itemPosition] or {}
-					ReportItemImpressionFunction(if BuildItemImpressionInfoFunction then BuildItemImpressionInfoFunction(ContentEntry, itemPosition) else CryoModule.Dictionary.join(WidgetAnalyticsInfo, {
+					local ContentEntry = Content[ItemPosition] or {}
+					ReportItemImpressionFunction(if BuildItemImpressionInfoFunction then BuildItemImpressionInfoFunction(ContentEntry, ItemPosition) else CryoModule.Dictionary.join(WidgetAnalyticsInfo, {
 						widgetPosition = WidgetRow,
 						widgetId = WidgetId,
-						itemPosition = itemPosition,
+						itemPosition = ItemPosition,
 						itemId = if ContentEntry.id == nil then nil else tostring(ContentEntry.id),
 						itemType = ContentEntry.type,
 						widgetAbsPosition = (WidgetRow - 1) * ItemsPerRow,

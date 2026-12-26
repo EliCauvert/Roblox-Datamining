@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
@@ -30,22 +33,23 @@ return (WithMappedNavigationParamsFunction(function(p1)
 		UseMultiItemShoppingFtuxModuleResult.incrementClearAllItemsPromptCount()
 	end, { p1.navigation })
 	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseResult (copy), p1 (copy), UseStateResult (copy)
+		UseResult()
+		p1.onConfirm(UseStateResult)
+	end, { p1.onConfirm, UseResult, UseStateResult })
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseResult (copy)
 		UseResult()
 	end, { UseResult })
 	
 	return ReactModule.createElement(AXPartialPageModal, {
-		onBackgroundPress = UseResult1,
+		onBackgroundPress = UseResult2,
 		buttonStackProps = {
 			rowLayout = false,
 			buttons = {
 				{
 					props = {
-						onActivated = ReactModule.useCallback(function()
-							-- upvalues: UseResult (copy), p1 (copy), UseStateResult (copy)
-							UseResult()
-							p1.onConfirm(UseStateResult)
-						end, { p1.onConfirm, UseResult, UseStateResult }),
+						onActivated = UseResult1,
 						text = UseLocalizationResult.confirmButtonText,
 						variant = ButtonVariant.Emphasis,
 						size = InputSize.Medium
@@ -53,7 +57,7 @@ return (WithMappedNavigationParamsFunction(function(p1)
 				},
 				{
 					props = {
-						onActivated = UseResult1,
+						onActivated = UseResult2,
 						text = UseLocalizationResult.cancelButtonText,
 						variant = ButtonVariant.Standard,
 						size = InputSize.Medium

@@ -1,6 +1,10 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+local Parent = AvatarExperienceProfilePictureEditor.Parent
 local _ = require(AvatarExperienceProfilePictureEditor.Components.AssetPicker.AssetPickerTile)
-local UserLibModule = require(AvatarExperienceProfilePictureEditor.Parent.UserLib)
+local UserLibModule = require(Parent.UserLib)
 local GetRbxthumbWithTypeSizeAndOptionsFunction = UserLibModule.Utils.getRbxthumbWithTypeSizeAndOptions
 local Constants = UserLibModule.Utils.Constants
 local _ = require(AvatarExperienceProfilePictureEditor.Hooks.useOwnedEmotes)
@@ -12,11 +16,11 @@ local function buildOwnedEmoteItems(OwnedEmotes)
 	-- upvalues: GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy)
 	local List = {}
 	
-	for _, ownedEmote in OwnedEmotes do
+	for _, OwnedEmote in OwnedEmotes do
 		table.insert(List, {
-			id = ownedEmote.id,
-			label = ownedEmote.label,
-			image = GetRbxthumbWithTypeSizeAndOptionsFunction(ownedEmote.id, Constants.RbxthumbTypes.Asset, 150)
+			id = OwnedEmote.id,
+			label = OwnedEmote.label,
+			image = GetRbxthumbWithTypeSizeAndOptionsFunction(OwnedEmote.id, Constants.RbxthumbTypes.Asset, 150)
 		})
 	end
 	return List
@@ -25,21 +29,21 @@ end
 local function buildRecommendedEmoteItems(OwnedEmotes, RecommendedEmotes, FreeLabel)
 	-- upvalues: GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), GetRecommendationPriceLineContentModule (copy)
 	local List = {}
-	local t = {}
+	local T = {}
 	
-	for _, ownedEmote in OwnedEmotes do
-		t[ownedEmote.id] = true
+	for _, OwnedEmote in OwnedEmotes do
+		T[OwnedEmote.id] = true
 	end
-	for _, recommendedEmote in RecommendedEmotes do
-		if not t[recommendedEmote.id] then
+	for _, RecommendedEmote in RecommendedEmotes do
+		if not T[RecommendedEmote.id] then
 			table.insert(List, {
-				id = recommendedEmote.id,
-				label = recommendedEmote.label,
-				image = GetRbxthumbWithTypeSizeAndOptionsFunction(recommendedEmote.id, Constants.RbxthumbTypes.Asset, 150),
+				id = RecommendedEmote.id,
+				label = RecommendedEmote.label,
+				image = GetRbxthumbWithTypeSizeAndOptionsFunction(RecommendedEmote.id, Constants.RbxthumbTypes.Asset, 150),
 				priceLineContent = GetRecommendationPriceLineContentModule({
-					priceInRobux = recommendedEmote.priceInRobux,
-					lowestPrice = recommendedEmote.lowestPrice,
-					priceStatus = recommendedEmote.priceStatus,
+					priceInRobux = RecommendedEmote.priceInRobux,
+					lowestPrice = RecommendedEmote.lowestPrice,
+					priceStatus = RecommendedEmote.priceStatus,
 					freeLabel = FreeLabel
 				})
 			})
@@ -48,11 +52,11 @@ local function buildRecommendedEmoteItems(OwnedEmotes, RecommendedEmotes, FreeLa
 	return List
 end
 
-local function _(Tbl, List)
+local function buildCombinedEmoteItems(Tbl, RecommendedEmoteItems) --[[ Line: 81 | Recovered 1 call inlined by the compiler ]]
 	local Copy = table.clone(Tbl)
 	
-	for _, value in List do
-		table.insert(Copy, value)
+	for _, RecommendedEmoteItem in RecommendedEmoteItems do
+		table.insert(Copy, RecommendedEmoteItem)
 	end
 	return Copy
 end
@@ -60,31 +64,26 @@ end
 local function buildFrameAssetItems(FrameItems)
 	local List = {}
 	
-	for _, frameItem in FrameItems do
+	for _, FrameItem in FrameItems do
 		table.insert(List, {
-			id = frameItem.id,
-			label = frameItem.label,
-			image = frameItem.image
+			id = FrameItem.id,
+			label = FrameItem.label,
+			image = FrameItem.image
 		})
 	end
 	return List
 end
 
 return function(p1)
-	-- upvalues: buildOwnedEmoteItems (copy), buildRecommendedEmoteItems (copy), buildFrameAssetItems (copy)
+	-- upvalues: buildOwnedEmoteItems (copy), buildRecommendedEmoteItems (copy), buildFrameAssetItems (copy), buildCombinedEmoteItems (copy)
 	local OwnedEmoteItems = buildOwnedEmoteItems(p1.ownedEmotes)
 	local RecommendedEmoteItems = buildRecommendedEmoteItems(p1.ownedEmotes, p1.recommendedEmotes, p1.freeLabel)
-	local config = {
+	local Data = {
 		ownedEmoteItems = OwnedEmoteItems,
 		recommendedEmoteItems = RecommendedEmoteItems
 	}
-	local Copy = table.clone(OwnedEmoteItems)
+	Data.combinedEmoteItems = buildCombinedEmoteItems(OwnedEmoteItems, RecommendedEmoteItems)
+	Data.frameAssetItems = buildFrameAssetItems(p1.frameItems)
 	
-	for _, recommendedEmoteItem in RecommendedEmoteItems do
-		table.insert(Copy, recommendedEmoteItem)
-	end
-	config.combinedEmoteItems = Copy
-	config.frameAssetItems = buildFrameAssetItems(p1.frameItems)
-	
-	return config
+	return Data
 end

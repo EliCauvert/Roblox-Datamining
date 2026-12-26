@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AuthCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script:FindFirstAncestor("AuthCommon").Parent
 local _ = require(Parent.LuauPolyfill)
 local PromiseModule = require(Parent.Promise)
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
@@ -36,7 +39,7 @@ return {
 				})
 			end
 			
-			local function settleAfterFailure()
+			local function settleAfterFailure() --[[ Line: 78 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: settle (copy), ClockTime (upval)
 				settle({
 					ready = false,
@@ -50,15 +53,8 @@ return {
 			
 			if Success then
 				Result:andThen(settle, settleAfterFailure)
-				
-				return
 			else
-				settle({
-					ready = false,
-					outcome = "waitFailed",
-					initialStatus = "Unknown",
-					elapsedMs = math.floor((os.clock() - ClockTime) * 1000)
-				})
+				settleAfterFailure()
 			end
 		end)
 	end,

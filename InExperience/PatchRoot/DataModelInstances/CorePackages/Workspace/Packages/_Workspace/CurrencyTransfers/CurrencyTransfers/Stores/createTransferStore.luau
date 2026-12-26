@@ -1,4 +1,7 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local SignalsModule = require(CurrencyTransfers.Parent.Signals)
 local PromptStateModule = require(CurrencyTransfers.Enums.PromptState)
 local _ = require(CurrencyTransfers.types)
@@ -119,8 +122,6 @@ return function()
 			if not Flag and Callback2 ~= nil then
 				Flag = true
 				Callback2()
-				
-				return
 			end
 		end,
 		getNetworkImpl = function()

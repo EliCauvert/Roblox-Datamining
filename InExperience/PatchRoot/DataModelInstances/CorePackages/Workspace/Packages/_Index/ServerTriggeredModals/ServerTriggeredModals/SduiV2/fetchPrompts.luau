@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local HttpService = game:GetService("HttpService")
 local ServerTriggeredModals = script:FindFirstAncestor("ServerTriggeredModals")
 local Parent = ServerTriggeredModals.Parent
 local PromptsEntryPointModule = require(script.Parent.PromptsEntryPoint)
@@ -38,52 +41,45 @@ local function getPromptsUrl(EntryPoint, ClientAttributes, List)
 	return if ClientAttributes == nil then v1 else `{v1}&clientAttributes={HttpService:UrlEncode(HttpService:JSONEncode(ClientAttributes))}`
 end
 
-local function _(p1): boolean
+local function isChatLandingRequest(p1): boolean --[[ Line: 76 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FFlagChatPushUpsellPromptsEnabled (copy), PromptsEntryPointModule (copy)
 	return FFlagChatPushUpsellPromptsEnabled and p1.entryPoint == PromptsEntryPointModule.ChatLandingOpen
 end
 
 local function getParsePageEntriesFromResponse(p1, Callback)
-	-- upvalues: FFlagEventRsvpPushUpsellEnabled (copy), PromptsEntryPointModule (copy), ParsePageEntriesFromResponseFunction (copy), FFlagChatPushUpsellPromptsEnabled (copy), ChatPushUpsellLegacyPrompt (copy), FFlagPushNotificationsUpsellHomePromptsExperiment (copy), NativePushNotificationPermissionPrompt (copy), FFlagSplitPaneEducationalTour (copy), FFlagPlusUpsellSheetHomePromptModule (copy), SplitPaneTourPromptModule (copy), PlusUpsellSheetPromptModule (copy)
-	if FFlagEventRsvpPushUpsellEnabled and p1.entryPoint == PromptsEntryPointModule.AppEventRsvpGoing and Callback ~= nil then
-		return function(p2)
-			-- upvalues: ParsePageEntriesFromResponseFunction (upval), Callback (copy)
-			local ParsePageEntriesFromResponseResult = ParsePageEntriesFromResponseFunction(p2)
-			Callback(ParsePageEntriesFromResponseResult)
-			
-			return ParsePageEntriesFromResponseResult
+	-- upvalues: FFlagEventRsvpPushUpsellEnabled (copy), PromptsEntryPointModule (copy), ParsePageEntriesFromResponseFunction (copy), FFlagChatPushUpsellPromptsEnabled (copy), ChatPushUpsellLegacyPrompt (copy), FFlagPushNotificationsUpsellHomePromptsExperiment (copy), NativePushNotificationPermissionPrompt (copy), FFlagSplitPaneEducationalTour (copy), FFlagPlusUpsellSheetHomePromptModule (copy), SplitPaneTourPromptModule (copy), PlusUpsellSheetPromptModule (copy), isChatLandingRequest (copy)
+	return if FFlagEventRsvpPushUpsellEnabled and p1.entryPoint == PromptsEntryPointModule.AppEventRsvpGoing and Callback ~= nil then function(p2)
+		-- upvalues: ParsePageEntriesFromResponseFunction (upval), Callback (copy)
+		local ParsePageEntriesFromResponseResult = ParsePageEntriesFromResponseFunction(p2)
+		Callback(ParsePageEntriesFromResponseResult)
+		
+		return ParsePageEntriesFromResponseResult
+	end elseif isChatLandingRequest(p1) then function(p2)
+		-- upvalues: ChatPushUpsellLegacyPrompt (upval), ParsePageEntriesFromResponseFunction (upval)
+		ChatPushUpsellLegacyPrompt.handlePromptsResponse(p2)
+		
+		return ParsePageEntriesFromResponseFunction(p2)
+	end elseif p1.entryPoint == PromptsEntryPointModule.HomepageLaunch and (FFlagPushNotificationsUpsellHomePromptsExperiment and NativePushNotificationPermissionPrompt.isEnabled() or (FFlagSplitPaneEducationalTour or FFlagPlusUpsellSheetHomePromptModule)) then function(p2)
+		-- upvalues: FFlagPushNotificationsUpsellHomePromptsExperiment (upval), NativePushNotificationPermissionPrompt (upval), FFlagSplitPaneEducationalTour (upval), SplitPaneTourPromptModule (upval), FFlagPlusUpsellSheetHomePromptModule (upval), PlusUpsellSheetPromptModule (upval), ParsePageEntriesFromResponseFunction (upval)
+		if FFlagPushNotificationsUpsellHomePromptsExperiment and NativePushNotificationPermissionPrompt.isEnabled() then
+			NativePushNotificationPermissionPrompt.handlePromptsResponse(p2)
 		end
-	elseif FFlagChatPushUpsellPromptsEnabled and p1.entryPoint == PromptsEntryPointModule.ChatLandingOpen then
-		return function(p2)
-			-- upvalues: ChatPushUpsellLegacyPrompt (upval), ParsePageEntriesFromResponseFunction (upval)
-			ChatPushUpsellLegacyPrompt.handlePromptsResponse(p2)
-			
-			return ParsePageEntriesFromResponseFunction(p2)
+		if FFlagSplitPaneEducationalTour then
+			SplitPaneTourPromptModule.handlePromptsResponse(p2)
 		end
-	elseif p1.entryPoint == PromptsEntryPointModule.HomepageLaunch and (FFlagPushNotificationsUpsellHomePromptsExperiment and NativePushNotificationPermissionPrompt.isEnabled() or (FFlagSplitPaneEducationalTour or FFlagPlusUpsellSheetHomePromptModule)) then
-		return function(p2)
-			-- upvalues: FFlagPushNotificationsUpsellHomePromptsExperiment (upval), NativePushNotificationPermissionPrompt (upval), FFlagSplitPaneEducationalTour (upval), SplitPaneTourPromptModule (upval), FFlagPlusUpsellSheetHomePromptModule (upval), PlusUpsellSheetPromptModule (upval), ParsePageEntriesFromResponseFunction (upval)
-			if FFlagPushNotificationsUpsellHomePromptsExperiment and NativePushNotificationPermissionPrompt.isEnabled() then
-				NativePushNotificationPermissionPrompt.handlePromptsResponse(p2)
-			end
-			if FFlagSplitPaneEducationalTour then
-				SplitPaneTourPromptModule.handlePromptsResponse(p2)
-			end
-			if FFlagPlusUpsellSheetHomePromptModule then
-				PlusUpsellSheetPromptModule.handlePromptsResponse(p2)
-			end
-			return ParsePageEntriesFromResponseFunction(p2)
+		if FFlagPlusUpsellSheetHomePromptModule then
+			PlusUpsellSheetPromptModule.handlePromptsResponse(p2)
 		end
-	else
-		return nil
-	end
+		return ParsePageEntriesFromResponseFunction(p2)
+	end else nil
 end
 
 return function(p1, p2, p3)
 	-- upvalues: Parent (copy), FFlagSduiExtendedCapabilitiesPrompts (copy), SduiSharedUtilitiesModule (copy), GetSduiApiStoreFunction (copy), SduiResponseType (copy), UrlBuilder (copy), UrlBase (copy), getPromptsUrl (copy), FFlagPromptsEdpOpenReplaceOnFetch (copy), FFlagSduiAllowNoConfigsBuilt (copy), getParsePageEntriesFromResponse (copy), FFlagEventRsvpPushUpsellEnabled (copy)
 	local ServiceContractsProtoModule = require(Parent.ServiceContractsProto)
+	local GetEligiblePromptsResponse = ServiceContractsProtoModule.apppageplatform.prompts.prompts.GetEligiblePromptsResponse
 	local GetEligiblePromptsRequest = ServiceContractsProtoModule.apppageplatform.prompts.prompts.GetEligiblePromptsRequest
-	local config = {
+	local Data = {
 		entry_points = { p1.entryPoint },
 		client_attributes = p1.clientAttributes,
 		client_capabilities = if FFlagSduiExtendedCapabilitiesPrompts then SduiSharedUtilitiesModule.SduiCapabilities.buildClientCapabilities() else nil,
@@ -98,12 +94,12 @@ return function(p1, p2, p3)
 		replaceOnFetch = if FFlagPromptsEdpOpenReplaceOnFetch then p1.replaceOnFetch else nil,
 		allowNoConfigsBuilt = if FFlagSduiAllowNoConfigsBuilt then p1.allowNoConfigsBuilt else nil,
 		loadTimer = p1.loadTimer,
-		apiProto = ServiceContractsProtoModule.apppageplatform.prompts.prompts.GetEligiblePromptsResponse,
+		apiProto = GetEligiblePromptsResponse,
 		parsePageEntriesFromResponse = getParsePageEntriesFromResponse(p1, p3),
 		postConfig = if FFlagSduiExtendedCapabilitiesPrompts then {
 			contentType = SduiSharedUtilitiesModule.SduiApiStorePostConfigContentType.Proto,
 			protoMessage = GetEligiblePromptsRequest,
-			body = GetEligiblePromptsRequest.new(config)
+			body = GetEligiblePromptsRequest.new(Data)
 		} else nil
 	}, p2)
 	

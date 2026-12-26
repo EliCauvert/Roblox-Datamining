@@ -1,26 +1,30 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local Parent = AvatarExperienceCommon.Parent
 local ReactModule = require(Parent.React)
+local NavigationModule = require(Parent.Navigation)
 local SafeAppStorageServiceModule = require(AvatarExperienceCommon.Lib.SafeAppStorageService)
 local AvatarExperienceNavigationModule = require(Parent.AvatarExperienceNavigation)
 local AvatarScreen = AvatarExperienceNavigationModule.Enums.AvatarScreen
 local UseAvatarRouteFunction = AvatarExperienceNavigationModule.AvatarRoute.Hooks.useAvatarRoute
-local UseNavigationFunction = require(Parent.Navigation).useNavigation
+local UseNavigationFunction = NavigationModule.useNavigation
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local UseIsSpatialFunction = require(Parent.Responsive).useIsSpatial
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagAXEnhancedAvatarHeadsFtuxUseMemStorage = AvatarExperienceFlagsModule.FFlagAXEnhancedAvatarHeadsFtuxUseMemStorage
 local FIntAXEnhancedAvatarHeadsFtuxDelay = AvatarExperienceFlagsModule.FIntAXEnhancedAvatarHeadsFtuxDelay
 
-local function v9(p1)
+local function getScreenSize(p1)
 	return p1.ScreenSize
 end
 
 return function()
-	-- upvalues: UseNavigationFunction (copy), UseAvatarRouteFunction (copy), UseSelectorFunction (copy), v9 (copy), ReactModule (copy), SafeAppStorageServiceModule (copy), FFlagAXEnhancedAvatarHeadsFtuxUseMemStorage (copy), UseIsSpatialFunction (copy), AvatarScreen (copy), FIntAXEnhancedAvatarHeadsFtuxDelay (copy)
+	-- upvalues: UseNavigationFunction (copy), UseAvatarRouteFunction (copy), UseSelectorFunction (copy), getScreenSize (copy), ReactModule (copy), SafeAppStorageServiceModule (copy), FFlagAXEnhancedAvatarHeadsFtuxUseMemStorage (copy), UseIsSpatialFunction (copy), AvatarScreen (copy), FIntAXEnhancedAvatarHeadsFtuxDelay (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseAvatarRouteResult = UseAvatarRouteFunction()
-	local UseSelectorResult = UseSelectorFunction(v9)
+	local UseSelectorResult = UseSelectorFunction(getScreenSize)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseAvatarRouteResult (copy)
 		return UseAvatarRouteResult and (UseAvatarRouteResult.opaque and UseAvatarRouteResult.opaque.name)

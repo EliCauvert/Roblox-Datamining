@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.AppCommonLib)
 local FoundationModule = require(Parent.Foundation)
@@ -34,6 +37,33 @@ return ReactModule.memo(function(p1)
 	local Margin = if p1.fullBleed and FFlagLuaAppCompositionAlways1 then UseCollectionLayoutResult.margin else 0
 	local CornerRadius = p1.cornerRadius or 0
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
+	local UseResult = ReactModule.useCallback(function(Frame)
+		-- upvalues: UseBindingResult2 (copy)
+		UseBindingResult2(Frame.AbsoluteSize.Y)
+	end, {})
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), ReactModule (upval), FFlagLuaAppCompositionAlways1 (copy)
+		if p1.content then
+			return ReactModule.cloneElement(p1.content, {
+				extraLocalProps = {
+					appCompositionEnabled = FFlagLuaAppCompositionAlways1,
+					scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
+					verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
+					startRow = p1.startRow,
+					numUpdatesToDelayImpressions = p1.numUpdatesToDelayImpressions,
+					index = p1.index,
+					selectionOrderBase = p1.selectionOrderBase,
+					pageSideMargin = p1.pageSideMargin
+				}
+			})
+		else
+			return nil
+		end
+	end, {
+		p1.content, FFlagLuaAppCompositionAlways1, p1.scrollViewPositionChangedSignal,
+		p1.verticalScrollingFrameRef, p1.startRow, p1.numUpdatesToDelayImpressions,
+		p1.index, p1.selectionOrderBase, p1.pageSideMargin
+	})
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
@@ -62,31 +92,8 @@ return ReactModule.memo(function(p1)
 					["padding-y-xxlarge"] = p1.backgroundMuralUrl ~= nil and not HasFoundAt,
 					[p1.contentTag or ""] = p1.contentTag ~= nil
 				},
-				onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-					-- upvalues: UseBindingResult2 (copy)
-					UseBindingResult2(Frame.AbsoluteSize.Y)
-				end, {})
-			}, {
-				Content = ReactModule.useMemo(function()
-					-- upvalues: p1 (copy), ReactModule (upval), FFlagLuaAppCompositionAlways1 (copy)
-					return if p1.content then ReactModule.cloneElement(p1.content, {
-						extraLocalProps = {
-							appCompositionEnabled = FFlagLuaAppCompositionAlways1,
-							scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
-							verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
-							startRow = p1.startRow,
-							numUpdatesToDelayImpressions = p1.numUpdatesToDelayImpressions,
-							index = p1.index,
-							selectionOrderBase = p1.selectionOrderBase,
-							pageSideMargin = p1.pageSideMargin
-						}
-					}) else nil
-				end, {
-					p1.content, FFlagLuaAppCompositionAlways1, p1.scrollViewPositionChangedSignal,
-					p1.verticalScrollingFrameRef, p1.startRow, p1.numUpdatesToDelayImpressions,
-					p1.index, p1.selectionOrderBase, p1.pageSideMargin
-				})
-			})
+				onAbsoluteSizeChanged = UseResult
+			}, { Content = UseMemoResult })
 		}), p1.colorMode == "Dark")
 	})
 end)

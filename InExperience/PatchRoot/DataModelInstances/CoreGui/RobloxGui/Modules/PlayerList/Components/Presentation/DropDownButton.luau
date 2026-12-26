@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TModule = require(CorePackages.Packages.t)
@@ -18,9 +21,9 @@ local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local Images = UIBloxModule.App.ImageSet.Images
 local EnabledFunction = require(CorePackages.Workspace.Packages.Chrome).Enabled
 
-local function _(p1): boolean
+local function isFoundationIconName(Icon): boolean --[[ Line: 32 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: IconName (copy)
-	return IconName[p1] ~= nil
+	return IconName[Icon] ~= nil
 end
 
 local DropDownButton = RoactModule.PureComponent:extend("DropDownButton")
@@ -71,58 +74,64 @@ function DropDownButton.getColorBackgroundAnimation(p1, p2)
 end
 
 function DropDownButton.render(p1)
-	-- upvalues: WithLayoutValuesFunction (copy), WithFoundationOrUIBloxStyleFunction (copy), EnabledFunction (copy), Colors (copy), IconName (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), IconSize (copy), RoactModule (copy), FoundationModule (copy), IconVariant (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy), IconButtonModule (copy), Images (copy)
+	-- upvalues: WithLayoutValuesFunction (copy), WithFoundationOrUIBloxStyleFunction (copy), EnabledFunction (copy), Colors (copy), IconName (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), IconSize (copy), RoactModule (copy), FoundationModule (copy), IconVariant (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy), IconButtonModule (copy), Images (copy), isFoundationIconName (copy)
 	return WithLayoutValuesFunction(function(p2)
-		-- upvalues: WithFoundationOrUIBloxStyleFunction (upval), EnabledFunction (upval), p1 (copy), Colors (upval), IconName (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), IconSize (upval), RoactModule (upval), FoundationModule (upval), IconVariant (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval), IconButtonModule (upval), Images (upval)
-		return WithFoundationOrUIBloxStyleFunction(function(Tokens, p3)
+		-- upvalues: WithFoundationOrUIBloxStyleFunction (upval), EnabledFunction (upval), p1 (copy), Colors (upval), IconName (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), IconSize (upval), RoactModule (upval), FoundationModule (upval), IconVariant (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval), IconButtonModule (upval), Images (upval), isFoundationIconName (upval)
+		return WithFoundationOrUIBloxStyleFunction(function(BackgroundOnHover, p3)
 			return {
-				Tokens = Tokens,
+				Tokens = BackgroundOnHover,
 				Theme = {
 					BackgroundContrast = {
-						Color = Tokens.Color.Surface.Surface_100.Color3,
-						Transparency = Tokens.Color.Surface.Surface_100.Transparency
+						Color = BackgroundOnHover.Color.Surface.Surface_100.Color3,
+						Transparency = BackgroundOnHover.Color.Surface.Surface_100.Transparency
 					},
 					BackgroundOnHover = {
-						Color = Tokens.Color.State.Hover.Color3,
-						Transparency = Tokens.Color.State.Hover.Transparency
+						Color = BackgroundOnHover.Color.State.Hover.Color3,
+						Transparency = BackgroundOnHover.Color.State.Hover.Transparency
 					},
 					BackgroundOnPress = {
-						Color = Tokens.Color.State.Press.Color3,
-						Transparency = Tokens.Color.State.Press.Transparency
+						Color = BackgroundOnHover.Color.State.Press.Color3,
+						Transparency = BackgroundOnHover.Color.State.Press.Transparency
 					},
 					BackgroundUIContrast = {
-						Color = Tokens.Color.OverMedia.OverMedia_0.Color3,
-						Transparency = Tokens.Color.OverMedia.OverMedia_0.Transparency
+						Color = BackgroundOnHover.Color.OverMedia.OverMedia_0.Color3,
+						Transparency = BackgroundOnHover.Color.OverMedia.OverMedia_0.Transparency
 					},
 					Divider = {
-						Color = Tokens.Color.Stroke.Emphasis.Color3,
-						Transparency = Tokens.Color.Stroke.Emphasis.Transparency
+						Color = BackgroundOnHover.Color.Stroke.Emphasis.Color3,
+						Transparency = BackgroundOnHover.Color.Stroke.Emphasis.Transparency
 					},
 					IconEmphasis = {
-						Color = Tokens.Color.Content.Emphasis.Color3,
-						Transparency = Tokens.Color.Content.Emphasis.Transparency
+						Color = BackgroundOnHover.Color.Content.Emphasis.Color3,
+						Transparency = BackgroundOnHover.Color.Content.Emphasis.Transparency
 					},
 					TextEmphasis = {
-						Color = Tokens.Color.Content.Emphasis.Color3,
-						Transparency = Tokens.Color.Content.Emphasis.Transparency
+						Color = BackgroundOnHover.Color.Content.Emphasis.Color3,
+						Transparency = BackgroundOnHover.Color.Content.Emphasis.Transparency
 					}
 				},
 				Font = {
 					BaseSize = 1,
 					Header2 = {
-						Font = Tokens.Typography.TitleLarge.Font,
-						RelativeSize = Tokens.Typography.TitleLarge.FontSize
+						Font = BackgroundOnHover.Typography.TitleLarge.Font,
+						RelativeSize = BackgroundOnHover.Typography.TitleLarge.FontSize
 					}
 				},
 				Settings = { PreferredTransparency = p3.preferredTransparency }
 			}
 		end, function(p3)
-			-- upvalues: EnabledFunction (upval), p2 (copy), p1 (upval), Colors (upval), IconName (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), IconSize (upval), RoactModule (upval), FoundationModule (upval), IconVariant (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval), IconButtonModule (upval), Images (upval)
-			local config = {
+			-- upvalues: EnabledFunction (upval), p2 (copy), p1 (upval), Colors (upval), IconName (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), IconSize (upval), RoactModule (upval), FoundationModule (upval), IconVariant (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval), IconButtonModule (upval), Images (upval), isFoundationIconName (upval)
+			local Properties = {
 				Color = if EnabledFunction() then p3.Theme.BackgroundUIContrast.Color else p3.Theme.BackgroundContrast.Color,
 				Transparency = p2.OverrideBackgroundTransparency * p3.Settings.PreferredTransparency
 			}
-			local BackgroundOnPress = if p1.state.isPressed then p3.Theme.BackgroundOnPress elseif p1.state.isHovered then p3.Theme.BackgroundOnHover else { Transparency = 1, Color = Color3.new(1, 1, 1) }
+			local Properties1 = { Transparency = 1, Color = Color3.new(1, 1, 1) }
+			
+			if p1.state.isPressed then
+				Properties1 = p3.Theme.BackgroundOnPress
+			elseif p1.state.isHovered then
+				Properties1 = p3.Theme.BackgroundOnHover
+			end
 			local BottomRoundedRect8pxPng: string = if p1.props.lastButton then "rbxasset://textures/ui/BottomRoundedRect8px.png" else ""
 			local HasOnActivated = p1.props.onActivated ~= nil or p1.props.animatingAccept
 			local HasOnDecline = p1.props.onDecline ~= nil or p1.props.animatingDecline
@@ -150,11 +159,11 @@ function DropDownButton.render(p1)
 			local Icon = p1.props.icon
 			local Element = nil
 			
-			if IconName[Icon] ~= nil or FFlagCoreUiMigrateUIBloxToFoundation then
+			if isFoundationIconName(Icon) or FFlagCoreUiMigrateUIBloxToFoundation then
 				local Name = nil
 				local Large = nil
 				
-				if IconName[Icon] ~= nil then
+				if isFoundationIconName(Icon) then
 					Name = IconName[Icon]
 					Large = IconSize.Large
 				elseif FFlagCoreUiMigrateUIBloxToFoundation then
@@ -203,11 +212,11 @@ function DropDownButton.render(p1)
 				ScaleType = Enum.ScaleType.Slice,
 				SliceCenter = Rect.new(8, 8, 24, 16),
 				SliceScale = 0.5,
-				ImageTransparency = p1.props.lastButton and config.Transparency or 1,
-				ImageColor3 = config.Color,
+				ImageTransparency = p1.props.lastButton and Properties.Transparency or 1,
+				ImageColor3 = Properties.Color,
 				Size = UDim2.new(1, 0, 0, p2.DropDownButtonSizeY),
-				BackgroundTransparency = if p1.props.lastButton then 1 else config.Transparency,
-				BackgroundColor3 = config.Color,
+				BackgroundTransparency = if p1.props.lastButton then 1 else Properties.Transparency,
+				BackgroundColor3 = Properties.Color,
 				AutoButtonColor = false,
 				BorderSizePixel = 0,
 				[RoactModule.Event.Activated] = if HasOnDecline1 then nil else p1.props.onActivated or nil,
@@ -258,10 +267,10 @@ function DropDownButton.render(p1)
 					Image = BottomRoundedRect8pxPng,
 					ScaleType = Enum.ScaleType.Slice,
 					SliceCenter = Rect.new(8, 8, 24, 16),
-					ImageTransparency = p1.props.lastButton and BackgroundOnPress.Transparency or 1,
-					ImageColor3 = BackgroundOnPress.Color,
-					BackgroundTransparency = if p1.props.lastButton then 1 else BackgroundOnPress.Transparency,
-					BackgroundColor3 = BackgroundOnPress.Color
+					ImageTransparency = p1.props.lastButton and Properties1.Transparency or 1,
+					ImageColor3 = Properties1.Color,
+					BackgroundTransparency = if p1.props.lastButton then 1 else Properties1.Transparency,
+					BackgroundColor3 = Properties1.Color
 				}, {
 					InitalPadding = RoactModule.createElement("UIPadding", { PaddingLeft = UDim.new(0, p2.DropDownPadding) }),
 					ListLayout = RoactModule.createElement("UIListLayout", {

@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Players = game:GetService("Players")
 local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local DependenciesModule = require(Squads.dependencies)
@@ -29,8 +32,8 @@ function useIsAnyOtherUserPartyVoiceEligible()
 	return React.useMemo(function(): boolean
 		-- upvalues: UserId (copy), UseMemoResult (copy)
 		if UserId ~= 0 then
-			for _, value in ipairs(UseMemoResult) do
-				if value.userId ~= UserId and (value.partyVoiceEligible or getIsUserWhitelisted(value.userId)) then
+			for _, Value in ipairs(UseMemoResult) do
+				if Value.userId ~= UserId and (Value.partyVoiceEligible or getIsUserWhitelisted(Value.userId)) then
 					return true
 				end
 			end

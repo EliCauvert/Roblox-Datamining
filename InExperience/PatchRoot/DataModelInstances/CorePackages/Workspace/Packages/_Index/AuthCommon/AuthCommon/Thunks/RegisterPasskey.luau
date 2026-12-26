@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
 local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
@@ -11,7 +14,7 @@ local PasskeyConstantsModule = require(AuthCommon.Common.PasskeyConstants)
 local FFlagEmitPasskeyRegistrationSourceOnFinish = require(Parent.SharedFlags).FFlagEmitPasskeyRegistrationSourceOnFinish
 local FFlagPasskeyRegistrationTimeoutGuardModule = require(AuthCommon.Flags.FFlagPasskeyRegistrationTimeoutGuard)
 
-local function _(): string
+local function getFinishRegistrationUrl(): string
 	-- upvalues: Url (copy)
 	return string.format("%sv1/passkey/FinishRegistration", Url.AUTH_URL)
 end
@@ -23,19 +26,25 @@ local function finishPasskeyRegistration(Callback, PostBody)
 		return PromiseModule.resolve(Result)
 	end, function(Input)
 		-- upvalues: HttpService (upval), PromiseModule (upval), PasskeyConstantsModule (upval)
+		local Json = if type(Input) == "table" then HttpService:JSONEncode(Input) else nil
+		
 		return PromiseModule.reject({
-			body = if type(Input) == "table" then HttpService:JSONEncode(Input) else nil,
+			body = Json,
 			name = PasskeyConstantsModule.BACKEND_CREATION_ERROR_NAME,
 			source = PasskeyConstantsModule.FINISH_STEP
 		})
 	end)
 end
 
-local _ = function(p1): string
+local function getStartRegistrationUrl(p1): string
 	-- upvalues: Url (copy)
 	local Formatted = string.format("%sv1/passkey/StartRegistration", Url.AUTH_URL)
 	
-	return if p1 then string.format("%s?flow=%s", Formatted, p1) else Formatted
+	if p1 then
+		return string.format("%s?flow=%s", Formatted, p1)
+	else
+		return Formatted
+	end
 end
 
 local function startPasskeyRegistration(Callback, p1, IsSilentUpgrade)
@@ -49,8 +58,10 @@ local function startPasskeyRegistration(Callback, p1, IsSilentUpgrade)
 		return PromiseModule.resolve(Entry[1])
 	end, function(Input)
 		-- upvalues: HttpService (upval), PromiseModule (upval), PasskeyConstantsModule (upval)
+		local Json = if type(Input) == "table" then HttpService:JSONEncode(Input) else nil
+		
 		return PromiseModule.reject({
-			body = if type(Input) == "table" then HttpService:JSONEncode(Input) else nil,
+			body = Json,
 			name = PasskeyConstantsModule.BACKEND_CREATION_ERROR_NAME,
 			source = PasskeyConstantsModule.START_STEP
 		})
@@ -120,10 +131,14 @@ return function(p1, p2, IsSilentPasskeyUpgrade, p3)
 		end)
 	end, function(Body)
 		-- upvalues: PromiseModule (upval), PasskeyConstantsModule (upval)
-		return if type(Body) == "table" and Body.name then PromiseModule.reject(Body) else PromiseModule.reject({
-			body = Body,
-			name = PasskeyConstantsModule.BACKEND_CREATION_ERROR_NAME,
-			source = PasskeyConstantsModule.UNKNOWN_BACKEND_ERROR
-		})
+		if type(Body) == "table" and Body.name then
+			return PromiseModule.reject(Body)
+		else
+			return PromiseModule.reject({
+				body = Body,
+				name = PasskeyConstantsModule.BACKEND_CREATION_ERROR_NAME,
+				source = PasskeyConstantsModule.UNKNOWN_BACKEND_ERROR
+			})
+		end
 	end)
 end

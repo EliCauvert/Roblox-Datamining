@@ -1,4 +1,7 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local ProtoVariableMapperModule = require(SduiCoreSystem.ClientBinding.ProtoVariableMapper)
 local _ = require(SduiCoreSystem.ClientBinding.SduiClientBindingTypes)
 local Frozen = table.freeze({})
@@ -11,7 +14,7 @@ local Frozen3 = table.freeze({
 	NestedComponentListProp = true,
 	LazyNestedComponentListProp = true
 })
-local self = setmetatable({}, { __mode = "k" })
+local Meta = setmetatable({}, { __mode = "k" })
 
 local function readClientHints(Key)
 	-- upvalues: Frozen (copy)
@@ -23,13 +26,13 @@ local function readClientHints(Key)
 	end
 	local Tbl = {}
 	
-	for _, entry in Data do
-		local ClientHints = if type(entry) == "table" then entry.client_hints else nil
+	for _, Entry in Data do
+		local ClientHints = if type(Entry) == "table" then Entry.client_hints else nil
 		
 		if type(ClientHints) == "table" then
-			for _, clientHint in ClientHints do
-				if type(clientHint) == "string" then
-					Tbl[clientHint] = true
+			for _, ClientHint in ClientHints do
+				if type(ClientHint) == "string" then
+					Tbl[ClientHint] = true
 				end
 			end
 		end
@@ -42,21 +45,21 @@ local function subtreeCanCarryHint(Kind): boolean
 	if type(Kind) ~= "table" then
 		return false
 	end
-	for i, value in Kind do
-		if i == "client_hints" and type(value) == "table" then
-			for _, value1 in value do
-				if type(value1) == "string" then
+	for i, Value in Kind do
+		if i == "client_hints" and type(Value) == "table" then
+			for _, Value1 in Value do
+				if type(Value1) == "string" then
 					return true
 				end
 			end
-		elseif i ~= "roblox_component" or type(value) ~= "string" or value == "" then
+		elseif i ~= "roblox_component" or type(Value) ~= "string" or Value == "" then
 			if i == "descriptor" then
-				local Name = if type(value) == "table" then value.name else nil
+				local Name = if type(Value) == "table" then Value.name else nil
 				
 				if type(Name) == "string" and Frozen3[Name] then
 					return true
 				end
-			elseif type(value) == "table" and subtreeCanCarryHint(value) then
+			elseif type(Value) == "table" and subtreeCanCarryHint(Value) then
 				return true
 			end
 		else
@@ -78,7 +81,7 @@ local function unwrapOneof(p1)
 	return v1
 end
 
-local function _(p2)
+local function isComponentPropToFollow(p2) --[[ Line: 115 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: Frozen3 (copy), Frozen2 (copy), subtreeCanCarryHint (copy)
 	local Descriptor = p2.descriptor
 	local Name = if type(Descriptor) == "table" then Descriptor.name else nil
@@ -87,7 +90,7 @@ local function _(p2)
 end
 
 local function readComponentPropNames(Key)
-	-- upvalues: Frozen1 (copy), unwrapOneof (copy), Frozen3 (copy), Frozen2 (copy), subtreeCanCarryHint (copy), ProtoVariableMapperModule (copy)
+	-- upvalues: Frozen1 (copy), unwrapOneof (copy), Frozen3 (copy), Frozen2 (copy), subtreeCanCarryHint (copy), ProtoVariableMapperModule (copy), isComponentPropToFollow (copy)
 	local Value = Key.kind and Key.kind.value
 	local Props = Value and Value.props
 	
@@ -96,14 +99,11 @@ local function readComponentPropNames(Key)
 	end
 	local List = {}
 	
-	for i, prop in Props do
-		local UnwrapOneofResult = unwrapOneof(prop)
+	for i, Prop in Props do
+		local UnwrapOneofResult = unwrapOneof(Prop)
 		
 		if type(UnwrapOneofResult) == "table" then
-			local Descriptor = UnwrapOneofResult.descriptor
-			local Name = if type(Descriptor) == "table" then Descriptor.name else nil
-			
-			if type(Name) == "string" and (if Frozen3[Name] then true else Frozen2[Name] == true and subtreeCanCarryHint(UnwrapOneofResult.kind)) then
+			if isComponentPropToFollow(UnwrapOneofResult) then
 				table.insert(List, (ProtoVariableMapperModule.mapPropName(i)))
 			end
 		end
@@ -119,17 +119,17 @@ end
 
 return {
 	stampTraits = function(p2, Key)
-		-- upvalues: self (copy), readClientHints (copy), readComponentPropNames (copy)
-		local SelfEntry = self[Key]
+		-- upvalues: Meta (copy), readClientHints (copy), readComponentPropNames (copy)
+		local Entry = Meta[Key]
 		
-		if SelfEntry == nil then
-			SelfEntry = {
+		if Entry == nil then
+			Entry = {
 				clientHints = readClientHints(Key),
 				componentPropNames = readComponentPropNames(Key)
 			}
-			self[Key] = SelfEntry
+			Meta[Key] = Entry
 		end
-		p2.clientHints = SelfEntry.clientHints
-		p2.componentPropNames = SelfEntry.componentPropNames
+		p2.clientHints = Entry.clientHints
+		p2.componentPropNames = Entry.componentPropNames
 	end
 }

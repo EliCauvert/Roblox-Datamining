@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local PromiseModule = require(Parent1.Promise)
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
@@ -17,17 +20,17 @@ local UseDeepMemoFunction = require(script.Parent.useDeepMemo).useDeepMemo
 local _ = require(script.Parent.Parent.Parent.Parent.core)
 local GetApolloContextFunction = require(script.Parent.Parent.Parent.context).getApolloContext
 local UseAfterFastRefreshFunction = require(script.Parent.useAfterFastRefresh).useAfterFastRefresh
-local config = { __value = "nil placeholder" }
+local Metatable = { __value = "nil placeholder" }
 
 return {
 	useBaseQuery = function(Query, p1, Lazy: boolean)
-		-- upvalues: UseContextFunction (copy), GetApolloContextFunction (copy), UseReducerFunction (copy), Boolean (copy), Object (copy), UseRefFunction (copy), QueryData (copy), PromiseModule (copy), UseDeepMemoFunction (copy), UseAfterFastRefreshFunction (copy), UseEffectFunction (copy), config (copy)
+		-- upvalues: UseContextFunction (copy), GetApolloContextFunction (copy), UseReducerFunction (copy), Boolean (copy), Object (copy), UseRefFunction (copy), QueryData (copy), PromiseModule (copy), UseDeepMemoFunction (copy), UseAfterFastRefreshFunction (copy), UseEffectFunction (copy), Metatable (copy)
 		if Lazy == nil then
 			Lazy = false
 		end
 		local UseContextResult = UseContextFunction(GetApolloContextFunction())
-		local UseReducerResult, UseReducerResult2 = UseReducerFunction(function(p2: number): number
-			return p2 + 1
+		local UseReducerResult, UseReducerResult2 = UseReducerFunction(function(A: number): number
+			return A + 1
 		end, 0)
 		local AssignResult = Boolean.toJSBoolean(p1) and Object.assign({}, p1, { query = Query }) or { query = Query }
 		local UseRefResult = UseRefFunction(nil)
@@ -42,8 +45,6 @@ return {
 					-- upvalues: Boolean (upval), v1 (ref), PromiseModule (upval), UseRefResult (copy), UseReducerResult2 (copy)
 					if Boolean.toJSBoolean(v1:ssrInitiated()) then
 						UseReducerResult2(nil)
-						
-						return
 					else
 						PromiseModule.delay(0):andThen(function()
 							-- upvalues: UseRefResult (upval), UseReducerResult2 (upval)
@@ -60,7 +61,11 @@ return {
 		v1.context = UseContextResult
 		local UseDeepMemoResult = UseDeepMemoFunction(function()
 			-- upvalues: Lazy (ref), v1 (ref)
-			return if Lazy then v1:executeLazy() else v1:execute()
+			if Lazy then
+				return v1:executeLazy()
+			else
+				return v1:execute()
+			end
 		end, {
 			options = Object.assign({}, AssignResult, { onError = Object.None, onCompleted = Object.None }),
 			context = UseContextResult,
@@ -83,10 +88,10 @@ return {
 			-- upvalues: v1 (ref), Lazy (ref)
 			return v1:afterExecute({ lazy = Lazy })
 		end, {
-			if UseDeepMemoResultEntry.loading == nil then config else UseDeepMemoResultEntry.loading or config,
-			if UseDeepMemoResultEntry.networkStatus == nil then config else UseDeepMemoResultEntry.networkStatus or config,
-			if UseDeepMemoResultEntry.error == nil then config else UseDeepMemoResultEntry.error or config,
-			if UseDeepMemoResultEntry.data == nil then config else UseDeepMemoResultEntry.data or config
+			if UseDeepMemoResultEntry.loading == nil then Metatable else UseDeepMemoResultEntry.loading or Metatable,
+			if UseDeepMemoResultEntry.networkStatus == nil then Metatable else UseDeepMemoResultEntry.networkStatus or Metatable,
+			if UseDeepMemoResultEntry.error == nil then Metatable else UseDeepMemoResultEntry.error or Metatable,
+			if UseDeepMemoResultEntry.data == nil then Metatable else UseDeepMemoResultEntry.data or Metatable
 		})
 		
 		return UseDeepMemoResult

@@ -1,26 +1,29 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local UserLibModule = require(AvatarExperienceProfilePictureEditor.Parent.UserLib)
 local _ = require(AvatarExperienceProfilePictureEditor.Api.profileFramesWidgetsApi)
 local GetRbxthumbWithTypeSizeAndOptionsFunction = UserLibModule.Utils.getRbxthumbWithTypeSizeAndOptions
 local Constants = UserLibModule.Utils.Constants
 
 local function buildHydratedAssetLookup(p1)
-	local t = {}
+	local T = {}
 	
 	if p1 == nil then
-		return t
+		return T
 	end
 	local HydratedContent = p1.hydratedContent
 	
 	if HydratedContent == nil then
-		return t
+		return T
 	end
-	for _, value in HydratedContent do
-		if value.type == "Asset" then
-			t[tostring(value.id)] = value
+	for _, Value in HydratedContent do
+		if Value.type == "Asset" then
+			T[tostring(Value.id)] = Value
 		end
 	end
-	return t
+	return T
 end
 
 return {
@@ -39,9 +42,9 @@ return {
 		local List1 = {}
 		local HydratedAssetLookup = buildHydratedAssetLookup(p2)
 		
-		for _, value in List do
-			if value.type == "Asset" then
-				local Text = tostring(value.id)
+		for _, Value in List do
+			if Value.type == "Asset" then
+				local Text = tostring(Value.id)
 				local HydratedAsset = HydratedAssetLookup[Text]
 				table.insert(List1, {
 					id = Text,

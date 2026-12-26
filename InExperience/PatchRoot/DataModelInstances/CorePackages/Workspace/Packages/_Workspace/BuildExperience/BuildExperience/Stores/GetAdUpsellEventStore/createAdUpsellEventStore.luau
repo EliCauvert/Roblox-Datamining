@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.1ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local SignalsModule = require(Parent.Signals)
@@ -50,14 +53,14 @@ local function defaultDependencies()
 	} else nil
 end
 
-local function _(p1): boolean
+local function hasSuccessfulPublish(TurnState): boolean --[[ Line: 135 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: CreatorAgentChatModule (copy)
-	return CreatorAgentChatModule.PublishToolUtils.getLatestSuccessfulResult(p1, { parseDirectText = true }) ~= nil
+	return CreatorAgentChatModule.PublishToolUtils.getLatestSuccessfulResult(TurnState, { parseDirectText = true }) ~= nil
 end
 
 return function(p1)
-	-- upvalues: defaultDependencies (copy), SignalsModule (copy), FFlagBuildAdUpsellPinnedModule (copy), ChatTypesModule (copy), CreatorAgentChatModule (copy), FFlagBuildAgentAdCampaignCardModule (copy)
-	local P6 = p1 or defaultDependencies()
+	-- upvalues: defaultDependencies (copy), SignalsModule (copy), FFlagBuildAdUpsellPinnedModule (copy), ChatTypesModule (copy), CreatorAgentChatModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), hasSuccessfulPublish (copy)
+	local p2 = p1 or defaultDependencies()
 	local Signal, Signal2 = SignalsModule.createSignal(0)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(0)
 	local Tbl = {}
@@ -69,62 +72,55 @@ return function(p1)
 	local Callback = nil
 	local _ = nil
 	
-	local function _()
+	local function bumpRevision()
 		-- upvalues: Signal2 (copy)
-		Signal2(function(p2: number): number
-			return p2 + 1
+		Signal2(function(A: number): number
+			return A + 1
 		end)
 	end
 	
-	local _ = function()
-		-- upvalues: P6 (copy)
-		return if P6 == nil then nil else P6.getAdCampaignCardStorage()
+	local function getCardStorage() --[[ Line: 161 | Recovered 7 calls inlined by the compiler ]]
+		-- upvalues: p2 (copy)
+		return if p2 == nil then nil else p2.getAdCampaignCardStorage()
 	end
 	
-	local _ = function()
+	local function bumpAdCampaignRevision()
 		-- upvalues: Signal2_1 (copy), Signal2 (copy)
-		Signal2_1(function(p2: number): number
-			return p2 + 1
+		Signal2_1(function(A: number): number
+			return A + 1
 		end)
-		Signal2(function(p2: number): number
-			return p2 + 1
+		Signal2(function(A: number): number
+			return A + 1
 		end)
 	end
 	
-	local function recordCardMutation(p2, p3, HasPendingWrites)
+	local function recordCardMutation(p3, p4, HasPendingWrites)
 		-- upvalues: Signal2_1 (copy), Signal2 (copy)
-		if p3 or p2 and HasPendingWrites then
-			Signal2_1(function(p4: number): number
-				return p4 + 1
+		if p4 or p3 and HasPendingWrites then
+			Signal2_1(function(A: number): number
+				return A + 1
 			end)
-			Signal2(function(p4: number): number
-				return p4 + 1
+			Signal2(function(A: number): number
+				return A + 1
 			end)
 		end
-		return p2, p3
+		return p3, p4
 	end
 	
-	local _ = function(Key)
+	local function disposeEligibilitySubscription(Id) --[[ Line: 183 | Recovered 5 calls inlined by the compiler ]]
 		-- upvalues: ObserveEligibilityResults (copy)
-		local ObserveEligibilityResult: () -> () = ObserveEligibilityResults[Key]
+		local ObserveEligibilityResult: () -> () = ObserveEligibilityResults[Id]
 		
 		if ObserveEligibilityResult ~= nil then
-			ObserveEligibilityResults[Key] = nil
+			ObserveEligibilityResults[Id] = nil
 			ObserveEligibilityResult()
-			
-			return
 		end
 	end
 	
-	local _ = function(Value)
-		-- upvalues: Tbl (copy), ObserveEligibilityResults (copy), List (copy)
+	local function removePending(Value)
+		-- upvalues: Tbl (copy), ObserveEligibilityResults (copy), List (copy), disposeEligibilitySubscription (copy)
 		if Tbl[Value] == nil then return end
-		local ObserveEligibilityResult: () -> () = ObserveEligibilityResults[Value]
-		
-		if ObserveEligibilityResult ~= nil then
-			ObserveEligibilityResults[Value] = nil
-			ObserveEligibilityResult()
-		end
+		disposeEligibilitySubscription(Value)
 		Tbl[Value] = nil
 		local FoundIndex: number? = table.find(List, Value)
 		
@@ -133,40 +129,35 @@ return function(p1)
 		end
 	end
 	
-	local function retainPending(p2)
-		-- upvalues: Tbl (copy), List (copy), ObserveEligibilityResults (copy)
-		local Entry = Tbl[p2.id]
+	local function retainPending(p3)
+		-- upvalues: Tbl (copy), List (copy), ObserveEligibilityResults (copy), disposeEligibilitySubscription (copy)
+		local Entry = Tbl[p3.id]
 		
 		if Entry ~= nil then
 			return Entry
 		end
-		Tbl[p2.id] = p2
-		table.insert(List, p2.id)
+		Tbl[p3.id] = p3
+		table.insert(List, p3.id)
 		while #List > 50 do
 			local Removed = table.remove(List, 1)
 			
 			if Removed == nil then continue end
-			local ObserveEligibilityResult: () -> () = ObserveEligibilityResults[Removed]
-			
-			if ObserveEligibilityResult ~= nil then
-				ObserveEligibilityResults[Removed] = nil
-				ObserveEligibilityResult()
-			end
+			disposeEligibilitySubscription(Removed)
 			Tbl[Removed] = nil
 		end
-		return p2
+		return p3
 	end
 	
-	local _ = function(p3): boolean
-		return not p3.isAwaitingEligibility and (if p3.requiresAudienceVerification and p3.isEligiblePublish == nil then not p3.isVerifyingAudience and p3.audienceVerificationAttempts < 3 else p3.storagePersistenceAttempts < 3)
+	local function canRetryAutomatically(p4): boolean --[[ Line: 224 | Recovered 4 calls inlined by the compiler ]]
+		return not p4.isAwaitingEligibility and (if p4.requiresAudienceVerification and p4.isEligiblePublish == nil then not p4.isVerifyingAudience and p4.audienceVerificationAttempts < 3 else p4.storagePersistenceAttempts < 3)
 	end
 	
-	local _ = function(): boolean
-		-- upvalues: List (copy), Tbl (copy)
-		for _, value in List do
-			local Entry = Tbl[value]
+	local function hasAutomaticallyRetryableEvent(): boolean
+		-- upvalues: List (copy), Tbl (copy), canRetryAutomatically (copy)
+		for _, Value in List do
+			local Entry = Tbl[Value]
 			
-			if Entry ~= nil and (not Entry.isAwaitingEligibility and (if Entry.requiresAudienceVerification and Entry.isEligiblePublish == nil then not Entry.isVerifyingAudience and Entry.audienceVerificationAttempts < 3 else Entry.storagePersistenceAttempts < 3)) then
+			if Entry ~= nil and canRetryAutomatically(Entry) then
 				return true
 			end
 		end
@@ -174,38 +165,38 @@ return function(p1)
 	end
 	
 	local function v38()
-		-- upvalues: P6 (copy), ScheduleRetryResult (ref), List (copy), Tbl (copy), Count (ref), Callback (ref), v38 (ref)
-		if P6 ~= nil and ScheduleRetryResult == nil then
+		-- upvalues: p2 (copy), ScheduleRetryResult (ref), List (copy), Tbl (copy), Count (ref), Callback (ref), v38 (ref), canRetryAutomatically (copy)
+		if p2 ~= nil and ScheduleRetryResult == nil then
 			local Flag = false
 			
-			for _, value in List do
-				local Entry = Tbl[value]
+			for _, Value in List do
+				local Entry = Tbl[Value]
 				
-				if Entry ~= nil and (not Entry.isAwaitingEligibility and (if Entry.requiresAudienceVerification and Entry.isEligiblePublish == nil then not Entry.isVerifyingAudience and Entry.audienceVerificationAttempts < 3 else Entry.storagePersistenceAttempts < 3)) then
+				if Entry ~= nil and canRetryAutomatically(Entry) then
 					Flag = true
 					break
 				end
 			end
 			if Flag then
 				local Count1 = Count
-				ScheduleRetryResult = P6.scheduleRetry(1, function()
-					-- upvalues: ScheduleRetryResult (upval), Count (upval), Count1 (copy), List (upval), Tbl (upval), Callback (upval), v38 (upval)
+				ScheduleRetryResult = p2.scheduleRetry(1, function()
+					-- upvalues: ScheduleRetryResult (upval), Count (upval), Count1 (copy), List (upval), Tbl (upval), Callback (upval), v38 (upval), canRetryAutomatically (upval)
 					ScheduleRetryResult = nil
 					
 					if Count ~= Count1 then return end
-					for _, value in table.clone(List) do
-						local Entry = Tbl[value]
+					for _, Value in table.clone(List) do
+						local Entry = Tbl[Value]
 						
-						if Entry ~= nil and (not Entry.isAwaitingEligibility and (if Entry.requiresAudienceVerification and Entry.isEligiblePublish == nil then not Entry.isVerifyingAudience and Entry.audienceVerificationAttempts < 3 else Entry.storagePersistenceAttempts < 3)) then
+						if Entry ~= nil and canRetryAutomatically(Entry) then
 							Callback(Entry)
 						end
 					end
 					local Flag = false
 					
-					for _, value1 in List do
-						local Entry = Tbl[value1]
+					for _, Value1 in List do
+						local Entry = Tbl[Value1]
 						
-						if Entry ~= nil and (not Entry.isAwaitingEligibility and (if Entry.requiresAudienceVerification and Entry.isEligiblePublish == nil then not Entry.isVerifyingAudience and Entry.audienceVerificationAttempts < 3 else Entry.storagePersistenceAttempts < 3)) then
+						if Entry ~= nil and canRetryAutomatically(Entry) then
 							Flag = true
 							break
 						end
@@ -214,345 +205,324 @@ return function(p1)
 						v38()
 					end
 				end)
-				
-				return
 			end
 		end
 	end
 	
-	local function persistEvent(p3)
-		-- upvalues: P6 (copy), FFlagBuildAdUpsellPinnedModule (upval), AfterMessageKeys (copy), Signal2 (copy), Tbl (copy), ObserveEligibilityResults (copy), List (copy), v38 (ref)
-		if P6 == nil then return end
-		local config = {
-			universeId = p3.universeId,
-			sessionId = p3.sessionId,
-			eventId = p3.id,
-			afterMessageKey = p3.afterMessageKey,
-			isEligiblePublish = p3.isEligiblePublish == true
+	local function persistEvent(p4)
+		-- upvalues: p2 (copy), FFlagBuildAdUpsellPinnedModule (upval), AfterMessageKeys (copy), Signal2 (copy), Tbl (copy), ObserveEligibilityResults (copy), List (copy), v38 (ref), disposeEligibilitySubscription (copy)
+		if p2 == nil then return end
+		local Data = {
+			universeId = p4.universeId,
+			sessionId = p4.sessionId,
+			eventId = p4.id,
+			afterMessageKey = p4.afterMessageKey,
+			isEligiblePublish = p4.isEligiblePublish == true
 		}
 		local RecordCompletedTurnResult = nil
 		local RecordCompletedTurnResult2 = nil
 		
-		if p3.isCompletedTurn then
-			RecordCompletedTurnResult, RecordCompletedTurnResult2 = P6.recordCompletedTurn(config)
+		if p4.isCompletedTurn then
+			RecordCompletedTurnResult, RecordCompletedTurnResult2 = p2.recordCompletedTurn(Data)
 		else
-			RecordCompletedTurnResult, RecordCompletedTurnResult2 = P6.recordPublish(config)
+			RecordCompletedTurnResult, RecordCompletedTurnResult2 = p2.recordPublish(Data)
 		end
 		if RecordCompletedTurnResult2 then
-			if FFlagBuildAdUpsellPinnedModule and p3.afterMessageKey ~= nil then
-				AfterMessageKeys[p3.id] = p3.afterMessageKey
+			if FFlagBuildAdUpsellPinnedModule and p4.afterMessageKey ~= nil then
+				AfterMessageKeys[p4.id] = p4.afterMessageKey
 			end
-			Signal2(function(p4: number): number
-				return p4 + 1
+			Signal2(function(A: number): number
+				return A + 1
 			end)
 		end
 		if RecordCompletedTurnResult or RecordCompletedTurnResult2 then
-			local Id = p3.id
+			local Id = p4.id
 			
 			if Tbl[Id] == nil then return end
-			local ObserveEligibilityResult: () -> () = ObserveEligibilityResults[Id]
-			
-			if ObserveEligibilityResult ~= nil then
-				ObserveEligibilityResults[Id] = nil
-				ObserveEligibilityResult()
-			end
+			disposeEligibilitySubscription(Id)
 			Tbl[Id] = nil
 			local FoundIndex: number? = table.find(List, Id)
 			
 			if FoundIndex ~= nil then
 				table.remove(List, FoundIndex)
-				
-				return
 			end
 		else
-			p3.storagePersistenceAttempts += 1
+			p4.storagePersistenceAttempts += 1
 			
-			if p3.storagePersistenceAttempts < 3 then
+			if p4.storagePersistenceAttempts < 3 then
 				v38()
 			end
 		end
 	end
 	
-	local _ = function(p3)
+	local function handleAudienceVerificationFailure(p4) --[[ Line: 304 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: v38 (ref)
-		p3.isVerifyingAudience = false
-		p3.audienceVerificationAttempts += 1
+		p4.isVerifyingAudience = false
+		p4.audienceVerificationAttempts += 1
 		
-		if p3.audienceVerificationAttempts < 3 then
+		if p4.audienceVerificationAttempts < 3 then
 			v38()
 		end
 	end
 	
-	local function awaitEligibility(p3, p4)
-		-- upvalues: P6 (copy), Count (ref), Tbl (copy), ObserveEligibilityResults (copy), persistEvent (copy)
-		if P6 == nil then return end
-		p3.isVerifyingAudience = false
+	local function awaitEligibility(p4, p5)
+		-- upvalues: p2 (copy), Count (ref), Tbl (copy), ObserveEligibilityResults (copy), persistEvent (copy), disposeEligibilitySubscription (copy)
+		if p2 == nil then return end
+		p4.isVerifyingAudience = false
 		
-		if p3.isAwaitingEligibility then return end
-		p3.isAwaitingEligibility = true
+		if p4.isAwaitingEligibility then return end
+		p4.isAwaitingEligibility = true
 		local Count1 = Count
 		local v1 = nil
 		local Flag = false
-		local ObserveEligibilityResult: () -> () = P6.observeEligibility(p3.universeId, function()
-			-- upvalues: Count (upval), Count1 (copy), Tbl (upval), p3 (copy), P6 (upval), v1 (ref), ObserveEligibilityResults (upval), Flag (ref), p4 (copy), persistEvent (upval)
-			if Count ~= Count1 or Tbl[p3.id] ~= p3 then return end
-			local Eligibility = P6.getEligibility(p3.universeId)
+		local ObserveEligibilityResult: () -> () = p2.observeEligibility(p4.universeId, function()
+			-- upvalues: Count (upval), Count1 (copy), Tbl (upval), p4 (copy), p2 (upval), v1 (ref), ObserveEligibilityResults (upval), Flag (ref), p5 (copy), persistEvent (upval), disposeEligibilitySubscription (upval)
+			if Count ~= Count1 or Tbl[p4.id] ~= p4 then return end
+			local Eligibility = p2.getEligibility(p4.universeId)
 			
 			if not Eligibility.isResolved then return end
-			p3.isAwaitingEligibility = false
+			p4.isAwaitingEligibility = false
 			
 			if v1 == nil then
 				Flag = true
 			else
-				local Id = p3.id
-				local ObserveEligibilityResult: () -> () = ObserveEligibilityResults[Id]
-				
-				if ObserveEligibilityResult ~= nil then
-					ObserveEligibilityResults[Id] = nil
-					ObserveEligibilityResult()
-				end
+				local Id = p4.id
+				disposeEligibilitySubscription(Id)
 			end
-			p3.isEligiblePublish = P6.getAudience(p4) == P6.publicAudience and (Eligibility.isEligible and Eligibility.freePromotionsRemaining > 0)
-			persistEvent(p3)
+			p4.isEligiblePublish = p2.getAudience(p5) == p2.publicAudience and (Eligibility.isEligible and Eligibility.freePromotionsRemaining > 0)
+			persistEvent(p4)
 		end)
 		v1 = ObserveEligibilityResult
 		
 		if Flag then
 			ObserveEligibilityResult()
-			
-			return
 		else
-			ObserveEligibilityResults[p3.id] = ObserveEligibilityResult
+			ObserveEligibilityResults[p4.id] = ObserveEligibilityResult
 		end
 	end
 	
-	Callback = function(p3)
-		-- upvalues: P6 (copy), Tbl (copy), persistEvent (copy), v38 (ref), Count (ref), awaitEligibility (copy)
-		if P6 == nil or Tbl[p3.id] ~= p3 then return end
-		if not p3.requiresAudienceVerification or p3.isEligiblePublish ~= nil then
-			persistEvent(p3)
+	Callback = function(p4)
+		-- upvalues: p2 (copy), Tbl (copy), persistEvent (copy), v38 (ref), Count (ref), awaitEligibility (copy), handleAudienceVerificationFailure (copy)
+		if p2 == nil or Tbl[p4.id] ~= p4 then return end
+		if not p4.requiresAudienceVerification or p4.isEligiblePublish ~= nil then
+			persistEvent(p4)
 			
 			return
 		end
-		if p3.isVerifyingAudience or p3.isAwaitingEligibility then return end
-		p3.isVerifyingAudience = true
-		local Success, Result = pcall(P6.refreshSummary, p3.universeId)
+		if p4.isVerifyingAudience or p4.isAwaitingEligibility then return end
+		p4.isVerifyingAudience = true
+		local Success, Result = pcall(p2.refreshSummary, p4.universeId)
 		
 		if Success and Result ~= nil then
 			local Count1 = Count
 			Result:andThen(function(Result)
-				-- upvalues: Count (upval), Count1 (copy), Tbl (upval), p3 (copy), P6 (upval), awaitEligibility (upval), persistEvent (upval)
-				if Count ~= Count1 or Tbl[p3.id] ~= p3 then return end
-				local Eligibility = P6.getEligibility(p3.universeId)
+				-- upvalues: Count (upval), Count1 (copy), Tbl (upval), p4 (copy), p2 (upval), awaitEligibility (upval), persistEvent (upval)
+				if Count ~= Count1 or Tbl[p4.id] ~= p4 then return end
+				local Eligibility = p2.getEligibility(p4.universeId)
 				
 				if Eligibility.isResolved then
-					p3.isVerifyingAudience = false
-					p3.isEligiblePublish = P6.getAudience(Result) == P6.publicAudience and (Eligibility.isEligible and Eligibility.freePromotionsRemaining > 0)
-					persistEvent(p3)
-					
-					return
+					p4.isVerifyingAudience = false
+					p4.isEligiblePublish = p2.getAudience(Result) == p2.publicAudience and (Eligibility.isEligible and Eligibility.freePromotionsRemaining > 0)
+					persistEvent(p4)
 				else
-					awaitEligibility(p3, Result)
+					awaitEligibility(p4, Result)
 				end
 			end, function()
-				-- upvalues: Count (upval), Count1 (copy), Tbl (upval), p3 (copy), v38 (upval)
-				if Count ~= Count1 or Tbl[p3.id] ~= p3 then return end
-				p3.isVerifyingAudience = false
-				p3.audienceVerificationAttempts += 1
-				
-				if p3.audienceVerificationAttempts < 3 then
-					v38()
-				end
+				-- upvalues: Count (upval), Count1 (copy), Tbl (upval), p4 (copy), v38 (upval), handleAudienceVerificationFailure (upval)
+				if Count ~= Count1 or Tbl[p4.id] ~= p4 then return end
+				handleAudienceVerificationFailure(p4)
 			end)
 			
 			return
 		end
-		p3.isVerifyingAudience = false
-		p3.audienceVerificationAttempts += 1
-		
-		if p3.audienceVerificationAttempts < 3 then
-			v38()
-		end
+		handleAudienceVerificationFailure(p4)
 	end
 	
 	local function disposeAllEligibilitySubscriptions()
 		-- upvalues: ObserveEligibilityResults (copy)
 		local List = {}
 		
-		for observeEligibilityResult in ObserveEligibilityResults do
-			table.insert(List, observeEligibilityResult)
+		for ObserveEligibilityResult in ObserveEligibilityResults do
+			table.insert(List, ObserveEligibilityResult)
 		end
-		for _, value in List do
-			local ObserveEligibilityResult: () -> () = ObserveEligibilityResults[value]
+		for _, Value in List do
+			local ObserveEligibilityResult1: () -> () = ObserveEligibilityResults[Value]
 			
-			if ObserveEligibilityResult ~= nil then
-				ObserveEligibilityResults[value] = nil
-				ObserveEligibilityResult()
+			if ObserveEligibilityResult1 ~= nil then
+				ObserveEligibilityResults[Value] = nil
+				ObserveEligibilityResult1()
 			end
 		end
 	end
 	
 	return {
-		recordAdCampaignAttempt = if FFlagBuildAgentAdCampaignCardModule then function(p3, p4): boolean
-			-- upvalues: P6 (copy), Signal2_1 (copy), Signal2 (copy)
-			local AdCampaignCardStorage = if P6 == nil then nil else P6.getAdCampaignCardStorage()
+		recordAdCampaignAttempt = if FFlagBuildAgentAdCampaignCardModule then function(p4, p5): boolean
+			-- upvalues: p2 (copy), Signal2_1 (copy), Signal2 (copy), getCardStorage (copy)
+			local CardStorage = getCardStorage()
 			
-			if AdCampaignCardStorage == nil or not AdCampaignCardStorage.saveAttempt(p3, p4) then
+			if CardStorage == nil or not CardStorage.saveAttempt(p4, p5) then
 				return false
 			else
-				Signal2_1(function(p5: number): number
-					return p5 + 1
+				Signal2_1(function(A: number): number
+					return A + 1
 				end)
-				Signal2(function(p5: number): number
-					return p5 + 1
+				Signal2(function(A: number): number
+					return A + 1
 				end)
 				
 				return true
 			end
 		end else nil,
-		getAdCampaignCard = if FFlagBuildAgentAdCampaignCardModule then function(p3, p4)
-			-- upvalues: P6 (copy)
-			local AdCampaignCardStorage = if P6 == nil then nil else P6.getAdCampaignCardStorage()
+		getAdCampaignCard = if FFlagBuildAgentAdCampaignCardModule then function(p4, p5)
+			-- upvalues: p2 (copy), getCardStorage (copy)
+			local CardStorage = getCardStorage()
 			
-			return if AdCampaignCardStorage == nil then { isAvailable = false, isPersisted = false } else AdCampaignCardStorage.get(p3, p4)
+			if CardStorage == nil then
+				return { isAvailable = false, isPersisted = false }
+			else
+				return CardStorage.get(p4, p5)
+			end
 		end else nil,
-		listAdCampaignCards = if FFlagBuildAgentAdCampaignCardModule then function(p3)
-			-- upvalues: P6 (copy)
-			local AdCampaignCardStorage = if P6 == nil then nil else P6.getAdCampaignCardStorage()
+		listAdCampaignCards = if FFlagBuildAgentAdCampaignCardModule then function(p4)
+			-- upvalues: p2 (copy), getCardStorage (copy)
+			local CardStorage = getCardStorage()
 			
-			return if AdCampaignCardStorage == nil then { isAvailable = false, records = {} } else AdCampaignCardStorage.list(p3)
+			if CardStorage == nil then
+				return { isAvailable = false, records = {} }
+			else
+				return CardStorage.list(p4)
+			end
 		end else nil,
-		recordAdCampaignCreatedReceipt = if FFlagBuildAgentAdCampaignCardModule then function(p3)
-			-- upvalues: P6 (copy), recordCardMutation (copy)
-			local AdCampaignCardStorage = if P6 == nil then nil else P6.getAdCampaignCardStorage()
+		recordAdCampaignCreatedReceipt = if FFlagBuildAgentAdCampaignCardModule then function(p4)
+			-- upvalues: p2 (copy), recordCardMutation (copy), getCardStorage (copy)
+			local CardStorage = getCardStorage()
 			
-			if AdCampaignCardStorage == nil then
+			if CardStorage == nil then
 				return false, false
 			else
-				local HasPendingWrites = AdCampaignCardStorage.hasPendingWrites()
-				local ConfirmResult, ConfirmResult2 = AdCampaignCardStorage.confirm(p3)
+				local HasPendingWrites = CardStorage.hasPendingWrites()
+				local ConfirmResult, ConfirmResult2 = CardStorage.confirm(p4)
 				
 				return recordCardMutation(ConfirmResult, ConfirmResult2, HasPendingWrites)
 			end
 		end else nil,
 		retryAdCampaignCardWrites = if FFlagBuildAgentAdCampaignCardModule then function(): boolean
-			-- upvalues: P6 (copy), Signal2_1 (copy), Signal2 (copy)
-			local AdCampaignCardStorage = if P6 == nil then nil else P6.getAdCampaignCardStorage()
+			-- upvalues: p2 (copy), Signal2_1 (copy), Signal2 (copy), getCardStorage (copy)
+			local CardStorage = getCardStorage()
 			
-			if AdCampaignCardStorage == nil then
+			if CardStorage == nil then
 				return false
 			end
-			local HasPendingWrites = AdCampaignCardStorage.hasPendingWrites()
+			local HasPendingWrites = CardStorage.hasPendingWrites()
 			
-			if not AdCampaignCardStorage.retryWrites() then
+			if not CardStorage.retryWrites() then
 				return false
 			end
 			if HasPendingWrites then
-				Signal2_1(function(p3: number): number
-					return p3 + 1
+				Signal2_1(function(A: number): number
+					return A + 1
 				end)
-				Signal2(function(p3: number): number
-					return p3 + 1
+				Signal2(function(A: number): number
+					return A + 1
 				end)
 			end
 			return true
 		end else nil,
-		pruneAdCampaignCards = if FFlagBuildAgentAdCampaignCardModule then function(p3)
-			-- upvalues: P6 (copy), Signal2_1 (copy), Signal2 (copy)
-			local AdCampaignCardStorage = if P6 == nil then nil else P6.getAdCampaignCardStorage()
+		pruneAdCampaignCards = if FFlagBuildAgentAdCampaignCardModule then function(p4)
+			-- upvalues: p2 (copy), Signal2_1 (copy), Signal2 (copy), getCardStorage (copy)
+			local CardStorage = getCardStorage()
 			
-			if AdCampaignCardStorage == nil then
+			if CardStorage == nil then
 				return false, false
 			end
-			local PruneResult, PruneResult2 = AdCampaignCardStorage.prune(p3)
+			local PruneResult, PruneResult2 = CardStorage.prune(p4)
 			
 			if PruneResult2 then
-				Signal2_1(function(p4: number): number
-					return p4 + 1
+				Signal2_1(function(A: number): number
+					return A + 1
 				end)
-				Signal2(function(p4: number): number
-					return p4 + 1
+				Signal2(function(A: number): number
+					return A + 1
 				end)
 			end
 			return PruneResult, PruneResult2
 		end else nil,
 		getRevision = Signal,
 		getAdCampaignRevision = Signal1,
-		reportAssistantTurnCompleted = function(p3)
-			-- upvalues: P6 (copy), ChatTypesModule (upval), CreatorAgentChatModule (upval), retainPending (copy), Callback (ref)
-			if P6 == nil or p3.universeId == 0 or P6.isDismissedPermanently(p3.universeId) then return end
-			local AssistantTurnAnchorKey = ChatTypesModule.makeAssistantTurnAnchorKey(p3.sessionId, p3.latestSequenceId)
+		reportAssistantTurnCompleted = function(p4)
+			-- upvalues: p2 (copy), ChatTypesModule (upval), CreatorAgentChatModule (upval), retainPending (copy), Callback (ref), hasSuccessfulPublish (upval)
+			if p2 == nil or p4.universeId == 0 or p2.isDismissedPermanently(p4.universeId) then return end
+			local AssistantTurnAnchorKey = ChatTypesModule.makeAssistantTurnAnchorKey(p4.sessionId, p4.latestSequenceId)
 			
 			if AssistantTurnAnchorKey ~= nil then
-				local HasLatestSuccessfulResult = CreatorAgentChatModule.PublishToolUtils.getLatestSuccessfulResult(p3.turnState, { parseDirectText = true }) ~= nil
-				Callback((retainPending({
+				local ChatName: string = `chat:{p4.universeId}:{AssistantTurnAnchorKey}`
+				local HasSuccessfulPublish: boolean = hasSuccessfulPublish(p4.turnState)
+				local RetainPendingResult = retainPending({
 					isCompletedTurn = true,
 					isVerifyingAudience = false,
 					isAwaitingEligibility = false,
 					audienceVerificationAttempts = 0,
 					storagePersistenceAttempts = 0,
-					id = `chat:{p3.universeId}:{AssistantTurnAnchorKey}`,
-					universeId = p3.universeId,
-					sessionId = if p3.sessionId == "" then nil else p3.sessionId,
+					id = ChatName,
+					universeId = p4.universeId,
+					sessionId = if p4.sessionId == "" then nil else p4.sessionId,
 					afterMessageKey = AssistantTurnAnchorKey,
-					isEligiblePublish = if HasLatestSuccessfulResult then nil else false,
-					requiresAudienceVerification = HasLatestSuccessfulResult
-				})))
-				
-				return
+					isEligiblePublish = if HasSuccessfulPublish then nil else false,
+					requiresAudienceVerification = HasSuccessfulPublish
+				})
+				Callback(RetainPendingResult)
 			end
 		end,
-		reportMenuPublish = function(UniverseId, p3, p4, p5)
-			-- upvalues: P6 (copy), retainPending (copy), Callback (ref)
-			if P6 ~= nil and UniverseId ~= 0 and p4 ~= "" and not P6.isDismissedPermanently(UniverseId) then
-				local Eligibility = P6.getEligibility(UniverseId)
-				local NoIsResolved: boolean = p5 and not Eligibility.isResolved
-				Callback((retainPending({
+		reportMenuPublish = function(UniverseId, p4, p5, p6)
+			-- upvalues: p2 (copy), retainPending (copy), Callback (ref)
+			if p2 ~= nil and UniverseId ~= 0 and p5 ~= "" and not p2.isDismissedPermanently(UniverseId) then
+				local Eligibility = p2.getEligibility(UniverseId)
+				local NoIsResolved: boolean = p6 and not Eligibility.isResolved
+				local RetainPendingResult = retainPending({
 					afterMessageKey = nil,
 					isCompletedTurn = false,
 					isVerifyingAudience = false,
 					isAwaitingEligibility = false,
 					audienceVerificationAttempts = 0,
 					storagePersistenceAttempts = 0,
-					id = `menu:{UniverseId}:{p4}`,
+					id = `menu:{UniverseId}:{p5}`,
 					universeId = UniverseId,
-					sessionId = if p3 == "" then nil else p3,
-					isEligiblePublish = if NoIsResolved then nil else p5 and (Eligibility.isEligible and Eligibility.freePromotionsRemaining > 0),
+					sessionId = if p4 == "" then nil else p4,
+					isEligiblePublish = if NoIsResolved then nil else p6 and (Eligibility.isEligible and Eligibility.freePromotionsRemaining > 0),
 					requiresAudienceVerification = NoIsResolved
-				})))
-				
-				return
+				})
+				Callback(RetainPendingResult)
 			end
 		end,
 		retryStorageRead = function()
-			-- upvalues: FFlagBuildAgentAdCampaignCardModule (upval), P6 (copy), Signal2_1 (copy), Signal2 (copy), List (copy), Tbl (copy), Callback (ref)
+			-- upvalues: FFlagBuildAgentAdCampaignCardModule (upval), p2 (copy), Signal2_1 (copy), Signal2 (copy), List (copy), Tbl (copy), Callback (ref), getCardStorage (copy)
 			if FFlagBuildAgentAdCampaignCardModule then
-				local AdCampaignCardStorage = if P6 == nil then nil else P6.getAdCampaignCardStorage()
+				local CardStorage = getCardStorage()
 				
-				if AdCampaignCardStorage ~= nil and AdCampaignCardStorage.hasPendingWrites() and AdCampaignCardStorage.retryWrites() then
-					Signal2_1(function(p3: number): number
-						return p3 + 1
+				if CardStorage ~= nil and CardStorage.hasPendingWrites() and CardStorage.retryWrites() then
+					Signal2_1(function(A: number): number
+						return A + 1
 					end)
-					Signal2(function(p3: number): number
-						return p3 + 1
+					Signal2(function(A: number): number
+						return A + 1
 					end)
 				end
 			end
-			if P6 ~= nil and P6.retryStorageRead() then
+			if p2 ~= nil and p2.retryStorageRead() then
 				if FFlagBuildAgentAdCampaignCardModule then
-					Signal2_1(function(p3: number): number
-						return p3 + 1
+					Signal2_1(function(A: number): number
+						return A + 1
 					end)
-					Signal2(function(p3: number): number
-						return p3 + 1
+					Signal2(function(A: number): number
+						return A + 1
 					end)
 				else
-					Signal2(function(p3: number): number
-						return p3 + 1
+					Signal2(function(A: number): number
+						return A + 1
 					end)
 				end
-				for _, value in table.clone(List) do
-					local Entry = Tbl[value]
+				for _, Value in table.clone(List) do
+					local Entry = Tbl[Value]
 					
 					if Entry ~= nil then
 						Entry.storagePersistenceAttempts = 0
@@ -561,80 +531,75 @@ return function(p1)
 				end
 			end
 		end,
-		attachPendingMilestones = function(p3, p4, p5)
-			-- upvalues: P6 (copy), Signal2 (copy)
-			if P6 ~= nil then
-				P6.attachPendingMilestones(p3, p4, p5)
-				Signal2(function(p6: number): number
-					return p6 + 1
+		attachPendingMilestones = function(p4, p5, p6)
+			-- upvalues: p2 (copy), Signal2 (copy)
+			if p2 ~= nil then
+				p2.attachPendingMilestones(p4, p5, p6)
+				Signal2(function(A: number): number
+					return A + 1
 				end)
 			end
 		end,
-		pruneAnchors = function(p3, p4, p5)
-			-- upvalues: FFlagBuildAdUpsellPinnedModule (upval), P6 (copy), Signal2 (copy)
-			if FFlagBuildAdUpsellPinnedModule or P6 == nil then
+		pruneAnchors = function(p4, p5, p6)
+			-- upvalues: FFlagBuildAdUpsellPinnedModule (upval), p2 (copy), Signal2 (copy)
+			if FFlagBuildAdUpsellPinnedModule or p2 == nil then
 				return false
 			end
-			local PruneAnchorsResult, PruneAnchorsResult2 = P6.pruneAnchors(p3, p4, p5)
+			local PruneAnchorsResult, PruneAnchorsResult2 = p2.pruneAnchors(p4, p5, p6)
 			
 			if PruneAnchorsResult2 then
-				Signal2(function(p6: number): number
-					return p6 + 1
+				Signal2(function(A: number): number
+					return A + 1
 				end)
 			end
 			return PruneAnchorsResult
 		end,
-		getTransientCongratsMessageKey = function(p3)
+		getTransientCongratsMessageKey = function(p4)
 			-- upvalues: FFlagBuildAdUpsellPinnedModule (upval), AfterMessageKeys (copy)
-			return if FFlagBuildAdUpsellPinnedModule then AfterMessageKeys[p3] else nil
+			return if FFlagBuildAdUpsellPinnedModule then AfterMessageKeys[p4] else nil
 		end,
-		markAnchorImpressed = function(p3, p4, p5)
-			-- upvalues: P6 (copy), Signal2 (copy)
-			if P6 == nil then
+		markAnchorImpressed = function(p4, p5, p6)
+			-- upvalues: p2 (copy), Signal2 (copy)
+			if p2 == nil then
 				return false
 			end
-			local MarkAnchorImpressedResult = P6.markAnchorImpressed(p3, p4, p5)
+			local MarkAnchorImpressedResult = p2.markAnchorImpressed(p4, p5, p6)
 			
 			if MarkAnchorImpressedResult then
-				Signal2(function(p6: number): number
-					return p6 + 1
+				Signal2(function(A: number): number
+					return A + 1
 				end)
 			end
 			return MarkAnchorImpressedResult
 		end,
 		dismissPermanently = function(UniverseId)
-			-- upvalues: P6 (copy), List (copy), Tbl (copy), ObserveEligibilityResults (copy), Signal2 (copy)
-			if P6 ~= nil then
-				for _, value in table.clone(List) do
-					local Entry = Tbl[value]
+			-- upvalues: p2 (copy), List (copy), Tbl (copy), ObserveEligibilityResults (copy), Signal2 (copy), disposeEligibilitySubscription (copy)
+			if p2 ~= nil then
+				for _, Value in table.clone(List) do
+					local Entry = Tbl[Value]
 					
-					if Entry ~= nil and Entry.universeId == UniverseId and Tbl[value] ~= nil then
-						local ObserveEligibilityResult: () -> () = ObserveEligibilityResults[value]
-						
-						if ObserveEligibilityResult ~= nil then
-							ObserveEligibilityResults[value] = nil
-							ObserveEligibilityResult()
-						end
-						Tbl[value] = nil
-						local FoundIndex: number? = table.find(List, value)
+					if Entry ~= nil and Entry.universeId == UniverseId and Tbl[Value] ~= nil then
+						disposeEligibilitySubscription(Value)
+						Tbl[Value] = nil
+						local FoundIndex: number? = table.find(List, Value)
 						
 						if FoundIndex ~= nil then
 							table.remove(List, FoundIndex)
 						end
 					end
 				end
-				P6.dismissPermanently(UniverseId)
-				Signal2(function(p3: number): number
-					return p3 + 1
+				p2.dismissPermanently(UniverseId)
+				Signal2(function(A: number): number
+					return A + 1
 				end)
 			end
 		end,
 		reset = function()
-			-- upvalues: Count (ref), P6 (copy), ScheduleRetryResult (ref), disposeAllEligibilitySubscriptions (copy), Tbl (copy), List (copy), FFlagBuildAdUpsellPinnedModule (upval), AfterMessageKeys (copy), Signal2 (copy), Signal2_1 (copy)
+			-- upvalues: Count (ref), p2 (copy), ScheduleRetryResult (ref), disposeAllEligibilitySubscriptions (copy), Tbl (copy), List (copy), FFlagBuildAdUpsellPinnedModule (upval), AfterMessageKeys (copy), Signal2 (copy), Signal2_1 (copy)
 			Count += 1
 			
-			if P6 ~= nil and ScheduleRetryResult ~= nil then
-				P6.cancelRetry(ScheduleRetryResult)
+			if p2 ~= nil and ScheduleRetryResult ~= nil then
+				p2.cancelRetry(ScheduleRetryResult)
 			end
 			ScheduleRetryResult = nil
 			disposeAllEligibilitySubscriptions()

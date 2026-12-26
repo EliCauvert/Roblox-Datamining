@@ -1,18 +1,21 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.5ms ]]
+
+local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 
 if not LocalPlayer then
 	Players:GetPropertyChangedSignal("LocalPlayer"):Wait()
 	LocalPlayer = Players.LocalPlayer
 end
-local CanPlayEmotesModule = {
+local Module = {
 	Value = false,
 	ChangedEvent = Instance.new("BindableEvent")
 }
 
-local function _(Object)
-	if Object then
-		local Animate = Object:FindFirstChild("Animate")
+local function getAnimateScript(Ancestor) --[[ Line: 15 | Recovered 22 calls inlined by the compiler ]]
+	if Ancestor then
+		local Animate = Ancestor:FindFirstChild("Animate")
 		
 		return if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
 	else
@@ -20,16 +23,11 @@ local function _(Object)
 	end
 end
 
-local _ = function(Object)
-	local Object1 = nil
-	if Object then
-		local Animate = Object:FindFirstChild("Animate")
-		Object1 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-	else
-		Object1 = nil
-	end
-	if Object1 then
-		local PlayEmote = Object1:FindFirstChild("PlayEmote")
+local function getPlayEmoteBindable(Ancestor) --[[ Line: 31 | Recovered 18 calls inlined by the compiler ]]
+	-- upvalues: getAnimateScript (copy)
+	local AnimateScript = getAnimateScript(Ancestor)
+	if AnimateScript then
+		local PlayEmote = AnimateScript:FindFirstChild("PlayEmote")
 		
 		return if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
 	else
@@ -37,29 +35,17 @@ local _ = function(Object)
 	end
 end
 
-local _ = function(Object): boolean
-	local Object1 = nil
-	if Object then
-		local Animate = Object:FindFirstChild("Animate")
-		Object1 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-	else
-		Object1 = nil
-	end
-	local v1 = nil
-	if Object1 then
-		local PlayEmote = Object1:FindFirstChild("PlayEmote")
-		v1 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-	else
-		v1 = nil
-	end
-	return v1 ~= nil
+local function getCanPlayEmotes(p1): boolean --[[ Line: 45 | Recovered 13 calls inlined by the compiler ]]
+	-- upvalues: getAnimateScript (copy), getPlayEmoteBindable (copy)
+	local PlayEmoteBindable = getPlayEmoteBindable(p1)
+	return PlayEmoteBindable ~= nil
 end
 
 local ChildAddedConnection = nil
 local ChildAddedConnection1 = nil
 local AncestryChangedConnection = nil
 
-local _ = function()
+local function disconnectListeners() --[[ Line: 52 | Recovered 4 calls inlined by the compiler ]]
 	-- upvalues: ChildAddedConnection (ref), ChildAddedConnection1 (ref), AncestryChangedConnection (ref)
 	if ChildAddedConnection then
 		ChildAddedConnection:Disconnect()
@@ -77,562 +63,127 @@ end
 
 local Callback = nil
 
-local _ = function(Object)
-	-- upvalues: CanPlayEmotesModule (copy), Callback (ref)
-	local Object1 = nil
-	if Object then
-		local Animate = Object:FindFirstChild("Animate")
-		Object1 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-	else
-		Object1 = nil
-	end
-	local v1 = nil
-	if Object1 then
-		local PlayEmote = Object1:FindFirstChild("PlayEmote")
-		v1 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-	else
-		v1 = nil
-	end
-	local Value = v1 ~= nil
+local function checkUpdate(Ancestor) --[[ Line: 71 | Recovered 12 calls inlined by the compiler ]]
+	-- upvalues: Module (copy), Callback (ref), getAnimateScript (copy), getPlayEmoteBindable (copy), getCanPlayEmotes (copy)
+	local CanPlayEmotes: boolean = getCanPlayEmotes(Ancestor)
 	
-	if CanPlayEmotesModule.Value ~= Value then
-		CanPlayEmotesModule.Value = Value
-		CanPlayEmotesModule.ChangedEvent:Fire(Value)
+	if Module.Value ~= CanPlayEmotes then
+		Module.Value = CanPlayEmotes
+		Module.ChangedEvent:Fire(CanPlayEmotes)
 	end
-	Callback(Value, Object)
+	Callback(CanPlayEmotes, Ancestor)
 end
 
-local _ = function(Object)
-	-- upvalues: CanPlayEmotesModule (copy), Callback (ref), ChildAddedConnection (ref)
-	local v1 = nil
-	if Object then
-		local Animate = Object:FindFirstChild("Animate")
-		v1 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-	else
-		v1 = nil
-	end
-	if not v1 then
-		ChildAddedConnection = Object.ChildAdded:Connect(function(Child)
-			-- upvalues: Object (copy), CanPlayEmotesModule (upval), Callback (upval)
+local function connectAnimateAddedListener(p1)
+	-- upvalues: Module (copy), Callback (ref), ChildAddedConnection (ref), getAnimateScript (copy), getPlayEmoteBindable (copy), getCanPlayEmotes (copy), checkUpdate (copy)
+	local AnimateScript = getAnimateScript(p1)
+	if not AnimateScript then
+		ChildAddedConnection = p1.ChildAdded:Connect(function(Child)
+			-- upvalues: p1 (copy), Module (upval), Callback (upval), getAnimateScript (upval), getPlayEmoteBindable (upval), getCanPlayEmotes (upval), checkUpdate (upval)
 			if (Child:IsA("LocalScript") or Child:IsA("Script") and Child.RunContext == Enum.RunContext.Client) and Child.Name == "Animate" then
-				local Object = nil
-				if Object then
-					local Animate = Object:FindFirstChild("Animate")
-					Object = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-				else
-					Object = nil
-				end
-				local v2 = nil
-				if Object then
-					local PlayEmote = Object:FindFirstChild("PlayEmote")
-					v2 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-				else
-					v2 = nil
-				end
-				local Value = v2 ~= nil
-				
-				if CanPlayEmotesModule.Value ~= Value then
-					CanPlayEmotesModule.Value = Value
-					CanPlayEmotesModule.ChangedEvent:Fire(Value)
-				end
-				Callback(Value, Object)
+				checkUpdate(p1)
 			end
 		end)
 		
 		return
 	end
-	local Object1 = nil
-	if Object then
-		local Animate = Object:FindFirstChild("Animate")
-		Object1 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-	else
-		Object1 = nil
-	end
-	local v2 = nil
-	if Object1 then
-		local PlayEmote = Object1:FindFirstChild("PlayEmote")
-		v2 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-	else
-		v2 = nil
-	end
-	local Value = v2 ~= nil
-	
-	if CanPlayEmotesModule.Value ~= Value then
-		CanPlayEmotesModule.Value = Value
-		CanPlayEmotesModule.ChangedEvent:Fire(Value)
-	end
-	Callback(Value, Object)
+	checkUpdate(p1)
 end
 
-local _ = function(Object, p1)
-	-- upvalues: CanPlayEmotesModule (copy), Callback (ref), ChildAddedConnection1 (ref)
-	local Object1 = nil
-	if Object then
-		local Animate = Object:FindFirstChild("Animate")
-		Object1 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-	else
-		Object1 = nil
-	end
-	local v1 = nil
-	if Object1 then
-		local PlayEmote = Object1:FindFirstChild("PlayEmote")
-		v1 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-	else
-		v1 = nil
-	end
-	if not v1 then
-		ChildAddedConnection1 = p1.ChildAdded:Connect(function(Child)
-			-- upvalues: Object (copy), CanPlayEmotesModule (upval), Callback (upval)
+local function connectPlayEmoteAddedListener(p1, p2)
+	-- upvalues: Module (copy), Callback (ref), ChildAddedConnection1 (ref), getAnimateScript (copy), getPlayEmoteBindable (copy), getCanPlayEmotes (copy), checkUpdate (copy)
+	local PlayEmoteBindable = getPlayEmoteBindable(p1)
+	if not PlayEmoteBindable then
+		ChildAddedConnection1 = p2.ChildAdded:Connect(function(Child)
+			-- upvalues: p1 (copy), Module (upval), Callback (upval), getAnimateScript (upval), getPlayEmoteBindable (upval), getCanPlayEmotes (upval), checkUpdate (upval)
 			if Child:IsA("BindableFunction") and Child.Name == "PlayEmote" then
-				local Object = nil
-				if Object then
-					local Animate = Object:FindFirstChild("Animate")
-					Object = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-				else
-					Object = nil
-				end
-				local v2 = nil
-				if Object then
-					local PlayEmote = Object:FindFirstChild("PlayEmote")
-					v2 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-				else
-					v2 = nil
-				end
-				local Value = v2 ~= nil
-				
-				if CanPlayEmotesModule.Value ~= Value then
-					CanPlayEmotesModule.Value = Value
-					CanPlayEmotesModule.ChangedEvent:Fire(Value)
-				end
-				Callback(Value, Object)
+				checkUpdate(p1)
 			end
 		end)
 		
 		return
 	end
-	local Object2 = nil
-	if Object then
-		local Animate = Object:FindFirstChild("Animate")
-		Object2 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-	else
-		Object2 = nil
-	end
-	local v2 = nil
-	if Object2 then
-		local PlayEmote = Object2:FindFirstChild("PlayEmote")
-		v2 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-	else
-		v2 = nil
-	end
-	local Value = v2 ~= nil
-	
-	if CanPlayEmotesModule.Value ~= Value then
-		CanPlayEmotesModule.Value = Value
-		CanPlayEmotesModule.ChangedEvent:Fire(Value)
-	end
-	Callback(Value, Object)
+	checkUpdate(p1)
 end
 
-local _ = function(Object)
-	-- upvalues: CanPlayEmotesModule (copy), Callback (ref), AncestryChangedConnection (ref)
-	local Object1 = nil
-	if Object then
-		local Animate = Object:FindFirstChild("Animate")
-		Object1 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-	else
-		Object1 = nil
-	end
-	local v1 = nil
-	if Object1 then
-		local PlayEmote = Object1:FindFirstChild("PlayEmote")
-		v1 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-	else
-		v1 = nil
-	end
-	if v1 then
-		AncestryChangedConnection = v1.AncestryChanged:Connect(function(_, NewParent)
-			-- upvalues: v1 (copy), Object (copy), CanPlayEmotesModule (upval), Callback (upval)
-			if not NewParent or not v1:IsDescendantOf(Object) then
-				local Object = nil
-				if Object then
-					local Animate = Object:FindFirstChild("Animate")
-					Object = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-				else
-					Object = nil
-				end
-				local v2 = nil
-				if Object then
-					local PlayEmote = Object:FindFirstChild("PlayEmote")
-					v2 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-				else
-					v2 = nil
-				end
-				local Value = v2 ~= nil
-				
-				if CanPlayEmotesModule.Value ~= Value then
-					CanPlayEmotesModule.Value = Value
-					CanPlayEmotesModule.ChangedEvent:Fire(Value)
-				end
-				Callback(Value, Object)
+local function connectPlayEmoteRemovedListener(p1)
+	-- upvalues: Module (copy), Callback (ref), AncestryChangedConnection (ref), getAnimateScript (copy), getPlayEmoteBindable (copy), getCanPlayEmotes (copy), checkUpdate (copy)
+	local PlayEmoteBindable = getPlayEmoteBindable(p1)
+	if PlayEmoteBindable then
+		AncestryChangedConnection = PlayEmoteBindable.AncestryChanged:Connect(function(_, NewParent)
+			-- upvalues: PlayEmoteBindable (copy), p1 (copy), Module (upval), Callback (upval), getAnimateScript (upval), getPlayEmoteBindable (upval), getCanPlayEmotes (upval), checkUpdate (upval)
+			if not NewParent or not PlayEmoteBindable:IsDescendantOf(p1) then
+				checkUpdate(p1)
 			end
 		end)
 		
 		return
 	end
-	local Object2 = nil
-	if Object then
-		local Animate = Object:FindFirstChild("Animate")
-		Object2 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-	else
-		Object2 = nil
-	end
-	local v2 = nil
-	if Object2 then
-		local PlayEmote = Object2:FindFirstChild("PlayEmote")
-		v2 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-	else
-		v2 = nil
-	end
-	local Value = v2 ~= nil
-	
-	if CanPlayEmotesModule.Value ~= Value then
-		CanPlayEmotesModule.Value = Value
-		CanPlayEmotesModule.ChangedEvent:Fire(Value)
-	end
-	Callback(Value, Object)
+	checkUpdate(p1)
 end
 
-Callback = function(p1, Object)
-	-- upvalues: ChildAddedConnection (ref), ChildAddedConnection1 (ref), AncestryChangedConnection (ref), CanPlayEmotesModule (copy), Callback (ref)
-	if ChildAddedConnection then
-		ChildAddedConnection:Disconnect()
-		ChildAddedConnection = nil
-	end
-	if ChildAddedConnection1 then
-		ChildAddedConnection1:Disconnect()
-		ChildAddedConnection1 = nil
-	end
-	if AncestryChangedConnection then
-		AncestryChangedConnection:Disconnect()
-		AncestryChangedConnection = nil
-	end
-	if not Object then return end
+Callback = function(p1, Ancestor)
+	-- upvalues: ChildAddedConnection (ref), ChildAddedConnection1 (ref), AncestryChangedConnection (ref), Module (copy), Callback (ref), getAnimateScript (copy), disconnectListeners (copy), getPlayEmoteBindable (copy), getCanPlayEmotes (copy), checkUpdate (copy)
+	disconnectListeners()
+	if not Ancestor then return end
 	if p1 then
-		local Object1 = nil
-		if Object then
-			local Animate = Object:FindFirstChild("Animate")
-			Object1 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-		else
-			Object1 = nil
-		end
-		local Object2 = nil
-		if Object1 then
-			local PlayEmote = Object1:FindFirstChild("PlayEmote")
-			Object2 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-		else
-			Object2 = nil
-		end
-		if Object2 then
-			AncestryChangedConnection = Object2.AncestryChanged:Connect(function(_, NewParent)
-				-- upvalues: Object2 (copy), Object (copy), CanPlayEmotesModule (upval), Callback (upval)
-				if not NewParent or not Object2:IsDescendantOf(Object) then
-					local Object = nil
-					if Object then
-						local Animate = Object:FindFirstChild("Animate")
-						Object = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-					else
-						Object = nil
-					end
-					local v1 = nil
-					if Object then
-						local PlayEmote = Object:FindFirstChild("PlayEmote")
-						v1 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-					else
-						v1 = nil
-					end
-					local Value = v1 ~= nil
-					
-					if CanPlayEmotesModule.Value ~= Value then
-						CanPlayEmotesModule.Value = Value
-						CanPlayEmotesModule.ChangedEvent:Fire(Value)
-					end
-					Callback(Value, Object)
+		local PlayEmoteBindable = getPlayEmoteBindable(Ancestor)
+		if PlayEmoteBindable then
+			AncestryChangedConnection = PlayEmoteBindable.AncestryChanged:Connect(function(_, NewParent)
+				-- upvalues: PlayEmoteBindable (copy), Ancestor (copy), Module (upval), Callback (upval)
+				if not NewParent or not PlayEmoteBindable:IsDescendantOf(Ancestor) then
+					checkUpdate(Ancestor)
 				end
 			end)
 			
 			return
 		end
-		local Object3 = nil
-		if Object then
-			local Animate = Object:FindFirstChild("Animate")
-			Object3 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-		else
-			Object3 = nil
-		end
-		local v1 = nil
-		if Object3 then
-			local PlayEmote = Object3:FindFirstChild("PlayEmote")
-			v1 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-		else
-			v1 = nil
-		end
-		local Value = v1 ~= nil
-		
-		if CanPlayEmotesModule.Value ~= Value then
-			CanPlayEmotesModule.Value = Value
-			CanPlayEmotesModule.ChangedEvent:Fire(Value)
-		end
-		Callback(Value, Object)
-		
-		return
+		checkUpdate(Ancestor)
 	else
-		local v2 = nil
-		if Object then
-			local Animate = Object:FindFirstChild("Animate")
-			v2 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-		else
-			v2 = nil
-		end
-		if v2 then
-			local Object4 = nil
-			if Object then
-				local Animate = Object:FindFirstChild("Animate")
-				Object4 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-			else
-				Object4 = nil
-			end
-			local v3 = nil
-			if Object4 then
-				local PlayEmote = Object4:FindFirstChild("PlayEmote")
-				v3 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-			else
-				v3 = nil
-			end
-			if not v3 then
-				ChildAddedConnection1 = v2.ChildAdded:Connect(function(Child)
-					-- upvalues: Object (copy), CanPlayEmotesModule (upval), Callback (upval)
+		local AnimateScript = getAnimateScript(Ancestor)
+		if AnimateScript then
+			local PlayEmoteBindable1 = getPlayEmoteBindable(Ancestor)
+			if not PlayEmoteBindable1 then
+				ChildAddedConnection1 = AnimateScript.ChildAdded:Connect(function(Child)
+					-- upvalues: Ancestor (copy), Module (upval), Callback (upval)
 					if Child:IsA("BindableFunction") and Child.Name == "PlayEmote" then
-						local Object = nil
-						if Object then
-							local Animate = Object:FindFirstChild("Animate")
-							Object = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-						else
-							Object = nil
-						end
-						local v4 = nil
-						if Object then
-							local PlayEmote = Object:FindFirstChild("PlayEmote")
-							v4 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-						else
-							v4 = nil
-						end
-						local Value = v4 ~= nil
-						
-						if CanPlayEmotesModule.Value ~= Value then
-							CanPlayEmotesModule.Value = Value
-							CanPlayEmotesModule.ChangedEvent:Fire(Value)
-						end
-						Callback(Value, Object)
+						checkUpdate(Ancestor)
 					end
 				end)
 				
 				return
 			end
-			local Animate1 = nil
-			if Object then
-				local Animate = Object:FindFirstChild("Animate")
-				Animate1 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-			else
-				Animate1 = nil
-			end
-			local v4 = nil
-			if Animate1 then
-				local PlayEmote = Animate1:FindFirstChild("PlayEmote")
-				v4 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-			else
-				v4 = nil
-			end
-			local Value = v4 ~= nil
-			
-			if CanPlayEmotesModule.Value ~= Value then
-				CanPlayEmotesModule.Value = Value
-				CanPlayEmotesModule.ChangedEvent:Fire(Value)
-			end
-			Callback(Value, Object)
-			
-			return
+			checkUpdate(Ancestor)
 		else
-			local v5 = nil
-			if Object then
-				local Animate = Object:FindFirstChild("Animate")
-				v5 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-			else
-				v5 = nil
-			end
-			if not v5 then
-				ChildAddedConnection = Object.ChildAdded:Connect(function(Child)
-					-- upvalues: Object (copy), CanPlayEmotesModule (upval), Callback (upval)
+			local AnimateScript1 = getAnimateScript(Ancestor)
+			if not AnimateScript1 then
+				ChildAddedConnection = Ancestor.ChildAdded:Connect(function(Child)
+					-- upvalues: Ancestor (copy), Module (upval), Callback (upval)
 					if (Child:IsA("LocalScript") or Child:IsA("Script") and Child.RunContext == Enum.RunContext.Client) and Child.Name == "Animate" then
-						local Object = nil
-						if Object then
-							local Animate = Object:FindFirstChild("Animate")
-							Object = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-						else
-							Object = nil
-						end
-						local v6 = nil
-						if Object then
-							local PlayEmote = Object:FindFirstChild("PlayEmote")
-							v6 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-						else
-							v6 = nil
-						end
-						local Value = v6 ~= nil
-						
-						if CanPlayEmotesModule.Value ~= Value then
-							CanPlayEmotesModule.Value = Value
-							CanPlayEmotesModule.ChangedEvent:Fire(Value)
-						end
-						Callback(Value, Object)
+						checkUpdate(Ancestor)
 					end
 				end)
 				
 				return
 			end
-			local Object5 = nil
-			if Object then
-				local Animate = Object:FindFirstChild("Animate")
-				Object5 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-			else
-				Object5 = nil
-			end
-			local v6 = nil
-			if Object5 then
-				local PlayEmote = Object5:FindFirstChild("PlayEmote")
-				v6 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-			else
-				v6 = nil
-			end
-			local Value = v6 ~= nil
-			
-			if CanPlayEmotesModule.Value ~= Value then
-				CanPlayEmotesModule.Value = Value
-				CanPlayEmotesModule.ChangedEvent:Fire(Value)
-			end
-			Callback(Value, Object)
+			checkUpdate(Ancestor)
 		end
 	end
 end
 
-local _ = function(Object)
-	-- upvalues: ChildAddedConnection (ref), ChildAddedConnection1 (ref), AncestryChangedConnection (ref), CanPlayEmotesModule (copy), Callback (ref)
-	if ChildAddedConnection then
-		ChildAddedConnection:Disconnect()
-		ChildAddedConnection = nil
-	end
-	if ChildAddedConnection1 then
-		ChildAddedConnection1:Disconnect()
-		ChildAddedConnection1 = nil
-	end
-	if AncestryChangedConnection then
-		AncestryChangedConnection:Disconnect()
-		AncestryChangedConnection = nil
-	end
-	local Object1 = nil
-	if Object then
-		local Animate = Object:FindFirstChild("Animate")
-		Object1 = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-	else
-		Object1 = nil
-	end
-	local v1 = nil
-	if Object1 then
-		local PlayEmote = Object1:FindFirstChild("PlayEmote")
-		v1 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-	else
-		v1 = nil
-	end
-	local Value = v1 ~= nil
-	
-	if CanPlayEmotesModule.Value ~= Value then
-		CanPlayEmotesModule.Value = Value
-		CanPlayEmotesModule.ChangedEvent:Fire(Value)
-	end
-	Callback(Value, Object)
+local function onCharacterChanged(p1)
+	-- upvalues: ChildAddedConnection (ref), ChildAddedConnection1 (ref), AncestryChangedConnection (ref), Module (copy), Callback (ref), getAnimateScript (copy), disconnectListeners (copy), getPlayEmoteBindable (copy), getCanPlayEmotes (copy), checkUpdate (copy)
+	disconnectListeners()
+	checkUpdate(p1)
 end
 
 LocalPlayer:GetPropertyChangedSignal("Character"):Connect(function()
-	-- upvalues: LocalPlayer (ref), ChildAddedConnection (ref), ChildAddedConnection1 (ref), AncestryChangedConnection (ref), CanPlayEmotesModule (copy), Callback (ref)
+	-- upvalues: LocalPlayer (ref), ChildAddedConnection (ref), ChildAddedConnection1 (ref), AncestryChangedConnection (ref), Module (copy), Callback (ref), getAnimateScript (copy), disconnectListeners (copy), getPlayEmoteBindable (copy), getCanPlayEmotes (copy), checkUpdate (copy)
 	local Character = LocalPlayer.Character
-	
-	if ChildAddedConnection then
-		ChildAddedConnection:Disconnect()
-		ChildAddedConnection = nil
-	end
-	if ChildAddedConnection1 then
-		ChildAddedConnection1:Disconnect()
-		ChildAddedConnection1 = nil
-	end
-	if AncestryChangedConnection then
-		AncestryChangedConnection:Disconnect()
-		AncestryChangedConnection = nil
-	end
-	local Object = nil
-	if Character then
-		local Animate = Character:FindFirstChild("Animate")
-		Object = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-	else
-		Object = nil
-	end
-	local v1 = nil
-	if Object then
-		local PlayEmote = Object:FindFirstChild("PlayEmote")
-		v1 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-	else
-		v1 = nil
-	end
-	local Value = v1 ~= nil
-	
-	if CanPlayEmotesModule.Value ~= Value then
-		CanPlayEmotesModule.Value = Value
-		CanPlayEmotesModule.ChangedEvent:Fire(Value)
-	end
-	Callback(Value, Character)
+	disconnectListeners()
+	checkUpdate(Character)
 end)
 local Character = LocalPlayer.Character
-
-if ChildAddedConnection then
-	ChildAddedConnection:Disconnect()
-	ChildAddedConnection = nil
-end
-if ChildAddedConnection1 then
-	ChildAddedConnection1:Disconnect()
-	ChildAddedConnection1 = nil
-end
-if AncestryChangedConnection then
-	AncestryChangedConnection:Disconnect()
-	AncestryChangedConnection = nil
-end
-local Object = nil
-if Character then
-	local Animate = Character:FindFirstChild("Animate")
-	Object = if Animate and Animate:IsA("LocalScript") then Animate elseif Animate and Animate:IsA("Script") and Animate.RunContext == Enum.RunContext.Client then Animate else nil
-else
-	Object = nil
-end
-local v1 = nil
-if Object then
-	local PlayEmote = Object:FindFirstChild("PlayEmote")
-	v1 = if PlayEmote and PlayEmote:IsA("BindableFunction") then PlayEmote else nil
-else
-	v1 = nil
-end
-local Value = v1 ~= nil
-
-if CanPlayEmotesModule.Value ~= Value then
-	CanPlayEmotesModule.Value = Value
-	CanPlayEmotesModule.ChangedEvent:Fire(Value)
-end
-Callback(Value, Character)
-
-return CanPlayEmotesModule
+disconnectListeners()
+checkUpdate(Character)
+return Module

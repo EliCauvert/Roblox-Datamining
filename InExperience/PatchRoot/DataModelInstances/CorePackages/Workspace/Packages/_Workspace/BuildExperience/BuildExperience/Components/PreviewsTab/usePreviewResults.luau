@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local Players = game:GetService("Players")
 local DataHydrationModule = require(Parent.DataHydration)
@@ -16,9 +19,9 @@ local UseActiveTabQueryModule = require(BuildExperience.utils.useActiveTabQuery)
 local UseCursorSearchPagesModule = require(BuildExperience.utils.useCursorSearchPages)
 local DataStatus = DataHydrationModule.DataStatus
 local UseSignalStateFunction = SignalsReactModule.useSignalState
-local config = { games = GamesFilterModule.All }
+local Data = { games = GamesFilterModule.All }
 local PreviewGroups = {}
-local t = {}
+local T = {}
 
 local function toPreviewItem(p1)
 	-- upvalues: ThumbForUniverseIdModule (copy)
@@ -35,8 +38,8 @@ local function createSource(Creators, p1)
 	-- upvalues: FFlagBuildUpdatedSearchUXForGAModule (copy)
 	local Buffer = table.create(#Creators)
 	
-	for i, creator in Creators do
-		Buffer[i] = `{creator.creatorType}:{creator.creatorTargetId}`
+	for i, Creator in Creators do
+		Buffer[i] = `{Creator.creatorType}:{Creator.creatorTargetId}`
 	end
 	local Joined = table.concat(Buffer, ",")
 	
@@ -77,19 +80,19 @@ local function usePreviewSources(CreatorGroupsStore, CreatorTargetId, Filter, p2
 			}
 		end
 		local PreviewGroups1 = if UseSignalStateResult == nil then PreviewGroups else UseSignalStateResult.groups
-		local v1 = false
+		local Enabled = false
 		
-		for _, value in PreviewGroups1 do
-			v1 = v1 or value.id == GroupId
+		for _, Value in PreviewGroups1 do
+			Enabled = Enabled or Value.id == GroupId
 		end
 		local List = {}
 		
 		if Games ~= GamesFilterModule.SharedGames then
 			local Creators = {}
 			
-			for _, value1 in PreviewGroups1 do
-				if not v1 or Games ~= GamesFilterModule.GroupGames or value1.id == GroupId then
-					table.insert(Creators, { creatorType = "Group", creatorTargetId = value1.id })
+			for _, Value1 in PreviewGroups1 do
+				if not Enabled or Games ~= GamesFilterModule.GroupGames or Value1.id == GroupId then
+					table.insert(Creators, { creatorType = "Group", creatorTargetId = Value1.id })
 				end
 			end
 			if #Creators > 0 then
@@ -113,13 +116,14 @@ local function usePreviewSources(CreatorGroupsStore, CreatorTargetId, Filter, p2
 end
 
 return function(p3)
-	-- upvalues: UniverseSearchModule (copy), CreatorGroupsModule (copy), Players (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), UseActiveTabQueryModule (copy), GetSearchQueryStoreModule (copy), config (copy), usePreviewSources (copy), UseCursorSearchPagesModule (copy), ReactModule (copy), GamesFilterModule (copy), ignorePromiseRejection (copy), t (copy), toPreviewItem (copy)
+	-- upvalues: UniverseSearchModule (copy), CreatorGroupsModule (copy), Players (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), UseActiveTabQueryModule (copy), GetSearchQueryStoreModule (copy), Data (copy), usePreviewSources (copy), UseCursorSearchPagesModule (copy), ReactModule (copy), GamesFilterModule (copy), ignorePromiseRejection (copy), T (copy), toPreviewItem (copy)
 	local SearchStore = p3.searchStore or UniverseSearchModule.getUniverseSearchStore()
 	local CreatorGroupsStore = p3.creatorGroupsStore or CreatorGroupsModule.getCreatorGroupsStore()
+	local UserId = p3.userId or (if Players.LocalPlayer then Players.LocalPlayer.UserId else 0)
 	local IsIsFocused = p3.isFocused ~= false
 	local UseActiveTabQueryModuleResult = if FFlagBuildUpdatedSearchUXForGAModule then UseActiveTabQueryModule(p3.searchQueryStore or GetSearchQueryStoreModule(), IsIsFocused and p3.isActiveTab ~= false) else nil
-	local Filter = p3.filter or config
-	local UsePreviewSourcesResult = usePreviewSources(CreatorGroupsStore, p3.userId or (if Players.LocalPlayer then Players.LocalPlayer.UserId else 0), Filter, if FFlagBuildUpdatedSearchUXForGAModule then UseActiveTabQueryModuleResult else nil)
+	local Filter = p3.filter or Data
+	local UsePreviewSourcesResult = usePreviewSources(CreatorGroupsStore, UserId, Filter, if FFlagBuildUpdatedSearchUXForGAModule then UseActiveTabQueryModuleResult else nil)
 	local UseCursorSearchPagesModuleResult = UseCursorSearchPagesModule({
 		searchStore = SearchStore,
 		sources = UsePreviewSourcesResult.sources
@@ -144,14 +148,14 @@ return function(p3)
 		end
 	end, { IsIsFocused, UseResult })
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseCursorSearchPagesModuleResult (copy), t (upval), toPreviewItem (upval)
+		-- upvalues: UseCursorSearchPagesModuleResult (copy), T (upval), toPreviewItem (upval)
 		if #UseCursorSearchPagesModuleResult.items == 0 then
-			return t
+			return T
 		end
 		local Buffer = table.create(#UseCursorSearchPagesModuleResult.items)
 		
-		for _, item in UseCursorSearchPagesModuleResult.items do
-			table.insert(Buffer, (toPreviewItem(item)))
+		for _, Item in UseCursorSearchPagesModuleResult.items do
+			table.insert(Buffer, (toPreviewItem(Item)))
 		end
 		return Buffer
 	end, { UseCursorSearchPagesModuleResult.items })

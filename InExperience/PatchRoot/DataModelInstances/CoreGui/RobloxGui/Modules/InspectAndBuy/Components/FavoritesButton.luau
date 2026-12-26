@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -47,8 +50,6 @@ function FavoritesButton.willUpdate(p1, p2)
 			-- upvalues: HasParentBundleId (copy), GetFavoriteForAssetFunction (copy), AssetInfo (copy), UtilityFunctionsModule (upval), GetFavoriteForBundleFunction (copy)
 			if HasParentBundleId then
 				GetFavoriteForBundleFunction((UtilityFunctionsModule.getBundleId(AssetInfo)))
-				
-				return
 			else
 				GetFavoriteForAssetFunction(AssetInfo.assetId)
 			end
@@ -69,17 +70,11 @@ function FavoritesButton.activateButton(p1)
 	if p1.props.isFavorited then
 		if IsDetailsItemPartOfBundleAndOffsale then
 			DeleteFavoriteForBundleFunction((UtilityFunctionsModule.getBundleId(AssetInfo)))
-			
-			return
 		else
 			DeleteFavoriteForAssetFunction(AssetInfo.assetId)
-			
-			return
 		end
 	elseif IsDetailsItemPartOfBundleAndOffsale then
 		CreateFavoriteForBundleFunction((UtilityFunctionsModule.getBundleId(AssetInfo)))
-		
-		return
 	else
 		CreateFavoriteForAssetFunction(AssetInfo.assetId)
 	end
@@ -92,6 +87,8 @@ end
 
 function FavoritesButton.render(p1)
 	-- upvalues: RoactModule (copy), ColorsModule (copy)
+	local IsFavorited = p1.props.isFavorited
+	
 	return RoactModule.createElement("ImageButton", {
 		AnchorPoint = Vector2.new(0.5, 0),
 		BackgroundTransparency = 1,
@@ -114,7 +111,7 @@ function FavoritesButton.render(p1)
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Size = UDim2.new(0, 26, 0, 26),
 			Position = UDim2.new(0, 22, 0, 22),
-			Image = if p1.props.isFavorited then "rbxasset://textures/ui/InspectMenu/ico_favorite.png" else "rbxasset://textures/ui/InspectMenu/ico_favorite_off.png",
+			Image = if IsFavorited then "rbxasset://textures/ui/InspectMenu/ico_favorite.png" else "rbxasset://textures/ui/InspectMenu/ico_favorite_off.png",
 			ImageColor3 = ColorsModule.White
 		})
 	})

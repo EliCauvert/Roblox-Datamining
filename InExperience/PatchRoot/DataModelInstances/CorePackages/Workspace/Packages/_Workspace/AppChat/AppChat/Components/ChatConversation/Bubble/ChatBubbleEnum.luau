@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+return {
 	BUBBLE = "rbxasset://textures/ui/LuaChat/9-slice/chat-bubble-self2.png",
 	RECEIVED_BUBBLE_WITH_TAIL = "rbxasset://textures/ui/LuaChat/9-slice/chat-bubble.png",
 	SENT_BUBBLE_WITH_TAIL = "rbxasset://textures/ui/LuaChat/9-slice/chat-bubble-self.png",

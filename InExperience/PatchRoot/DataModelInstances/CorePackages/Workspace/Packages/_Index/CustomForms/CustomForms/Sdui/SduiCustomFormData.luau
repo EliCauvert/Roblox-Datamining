@@ -1,11 +1,14 @@
-﻿local _ = require(script:FindFirstAncestor("CustomForms").Form.CustomFormSelection)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.3ms ]]
 
-local function _(p1): boolean
-	return type(p1) == "string" and #p1 > 0
+local _ = require(script:FindFirstAncestor("CustomForms").Form.CustomFormSelection)
+
+local function isId(FieldId): boolean --[[ Line: 19 | Recovered 7 calls inlined by the compiler ]]
+	return type(FieldId) == "string" and #FieldId > 0
 end
 
-local _ = function(p1): boolean
-	return p1 == nil or type(p1) == "string"
+local function isOptionalText(Description): boolean --[[ Line: 23 | Recovered 2 calls inlined by the compiler ]]
+	return Description == nil or type(Description) == "string"
 end
 
 local function isArray(Fields): boolean
@@ -14,8 +17,8 @@ local function isArray(Fields): boolean
 	end
 	local Count = 0
 	
-	for field in Fields do
-		if type(field) ~= "number" or field < 1 or field % 1 ~= 0 then
+	for Field in Fields do
+		if type(Field) ~= "number" or Field < 1 or Field % 1 ~= 0 then
 			return false
 		end
 		Count += 1
@@ -28,121 +31,125 @@ local function isArray(Fields): boolean
 	return true
 end
 
-local _ = function(p1)
-	return if p1 == nil then {} else p1
+local function listOrEmpty(Answers) --[[ Line: 47 | Recovered 4 calls inlined by the compiler ]]
+	return if Answers == nil then {} else Answers
 end
 
-local _ = function(p1)
-	return if p1 == 1 or p1 == "CUSTOM_FORM_FIELD_TYPE_RADIO" then "Radio" elseif p1 == 2 or p1 == "CUSTOM_FORM_FIELD_TYPE_CHECKBOX" then "Checkbox" else nil
+local function fieldType(FieldType) --[[ Line: 51 | Recovered 1 call inlined by the compiler ]]
+	return if FieldType == 1 or FieldType == "CUSTOM_FORM_FIELD_TYPE_RADIO" then "Radio" elseif FieldType == 2 or FieldType == "CUSTOM_FORM_FIELD_TYPE_CHECKBOX" then "Checkbox" else nil
 end
 
 local function indexFields(p1)
-	local t = {}
+	local T = {}
 	
-	for _, section in p1.sections do
-		for _, field in section.fields do
-			t[field.fieldId] = field
+	for _, Section in p1.sections do
+		for _, Field in Section.fields do
+			T[Field.fieldId] = Field
 		end
 	end
-	return t
+	return T
 end
 
-local _ = function(p2, OptionId): boolean
-	for _, option in p2.options do
-		if option.optionId == OptionId then
+local function hasOption(p2, OptionId): boolean
+	for _, Option in p2.options do
+		if Option.optionId == OptionId then
 			return true
 		end
 	end
 	return false
 end
 
-local function readCount(Text)
-	if type(Text) == "number" then
-		return if Text < 0 or Text > 9007199254740991 or Text % 1 ~= 0 then nil else string.format("%.0f", Text)
-	end
-	if type(Text) == "string" and string.match(Text, "^%d+$") then
-		local Replaced = string.gsub(Text, "^0+", "")
-		
-		if Replaced == "" then
-			Replaced = "0"
+local function readCount(Text): string?
+	if type(Text) ~= "number" then
+		if type(Text) == "string" and string.match(Text, "^%d+$") then
+			local Replaced = string.gsub(Text, "^0+", "")
+			
+			if Replaced == "" then
+				Replaced = "0"
+			end
+			if #Replaced < 19 or #Replaced == 19 and Replaced <= "9223372036854775807" then
+				return Replaced
+			end
 		end
-		if #Replaced < 19 or #Replaced == 19 and Replaced <= "9223372036854775807" then
-			return Replaced
-		end
+		return nil
+	elseif Text < 0 or Text > 9007199254740991 or Text % 1 ~= 0 then
+		return nil
+	else
+		return string.format("%.0f", Text)
 	end
-	return nil
 end
 
 return {
 	readDefinition = function(p3)
-		-- upvalues: isArray (copy)
+		-- upvalues: isArray (copy), isId (copy), isOptionalText (copy), fieldType (copy)
 		if type(p3) == "table" then
 			local FormId = p3.formId
 			
-			if type(FormId) == "string" and #FormId > 0 and isArray(p3.sections) then
+			if isId(FormId) and isArray(p3.sections) then
 				local Title = p3.title
 				
-				if Title == nil or type(Title) == "string" then
+				if isOptionalText(Title) then
 					local Description = p3.description
 					
-					if Description == nil or type(Description) == "string" then
+					if isOptionalText(Description) then
 						local Sections = {}
-						local t = {}
-						local t1 = {}
+						local T = {}
+						local T1 = {}
 						local Count = 0
 						
-						for _, section in p3.sections do
-							if type(section) == "table" then
-								local Id = section.id
+						for _, Section in p3.sections do
+							if type(Section) == "table" then
+								local Id = Section.id
 								
-								if type(Id) == "string" and #Id > 0 and not t[section.id] then
-									local Header = section.header
+								if isId(Id) and not T[Section.id] then
+									local Header = Section.header
 									
-									if Header ~= nil and type(Header) ~= "string" or not isArray(section.fields) then
+									if Header ~= nil and type(Header) ~= "string" or not isArray(Section.fields) then
 										return nil
 									end
-									t[section.id] = true
+									T[Section.id] = true
 									local Fields = {}
 									
-									for _, field in section.fields do
-										if type(field) == "table" then
-											local FieldId = field.fieldId
+									for _, Field in Section.fields do
+										if type(Field) == "table" then
+											local FieldId = Field.fieldId
 											
-											if type(FieldId) == "string" and #FieldId > 0 and not t1[field.fieldId] then
-												local FieldType = field.fieldType
-												local Radio = if FieldType == 1 or FieldType == "CUSTOM_FORM_FIELD_TYPE_RADIO" then "Radio" elseif FieldType == 2 or FieldType == "CUSTOM_FORM_FIELD_TYPE_CHECKBOX" then "Checkbox" else nil
+											if isId(FieldId) and not T1[Field.fieldId] then
+												local FieldType = Field.fieldType
+												local FieldTypeResult = fieldType(FieldType)
 												
-												if not Radio then
+												if not FieldTypeResult then
 													return nil, true
 												end
-												local Label = field.label
+												local Label = Field.label
 												
-												if Label ~= nil and type(Label) ~= "string" or not isArray(field.options) or #field.options == 0 then
+												if Label ~= nil and type(Label) ~= "string" or not isArray(Field.options) or #Field.options == 0 then
 													return nil
 												end
-												t1[field.fieldId] = true
+												T1[Field.fieldId] = true
 												Count += 1
 												local Options = {}
-												local t2 = {}
+												local T2 = {}
 												
-												for _, option in field.options do
-													if type(option) == "table" then
-														local OptionId = option.optionId
+												for _, Option in Field.options do
+													if type(Option) == "table" then
+														local OptionId = Option.optionId
 														
-														if type(OptionId) == "string" and #OptionId > 0 and not t2[option.optionId] then
-															if type(option.label) ~= "string" then
+														if isId(OptionId) and not T2[Option.optionId] then
+															if type(Option.label) ~= "string" then
 																return nil
 															end
-															t2[option.optionId] = true
-															table.insert(Options, { optionId = option.optionId, label = option.label })
+															T2[Option.optionId] = true
+															table.insert(Options, { optionId = Option.optionId, label = Option.label })
+															continue
 														end
 													end
 													return nil
 												end
 												table.insert(Fields, {
-													fieldId = field.fieldId,
-													fieldType = Radio,
-													label = field.label,
+													fieldId = Field.fieldId,
+													fieldType = FieldTypeResult,
+													label = Field.label,
 													options = Options
 												})
 												continue
@@ -151,8 +158,8 @@ return {
 										return nil
 									end
 									table.insert(Sections, {
-										id = section.id,
-										header = section.header,
+										id = Section.id,
+										header = Section.header,
 										fields = Fields
 									})
 									continue
@@ -174,69 +181,69 @@ return {
 		return nil
 	end,
 	readResponse = function(p4, p5)
-		-- upvalues: isArray (copy), indexFields (copy)
+		-- upvalues: isArray (copy), indexFields (copy), listOrEmpty (copy), isId (copy)
 		if type(p4) ~= "table" then
 			return nil
 		end
 		local Answers = p4.answers
-		local T = if Answers == nil then {} else Answers
+		local ListOrEmptyResult = listOrEmpty(Answers)
 		
-		if not isArray(T) then
+		if not isArray(ListOrEmptyResult) then
 			return nil
 		end
 		local IndexFieldsResult = indexFields(p5)
-		local t = {}
+		local T = {}
 		local Flag = nil
 		
-		for _, value in T do
-			if type(value) == "table" then
-				local FieldId = value.fieldId
+		for _, Value in ListOrEmptyResult do
+			if type(Value) == "table" then
+				local FieldId = Value.fieldId
 				
-				if type(FieldId) == "string" and #FieldId > 0 and not t[value.fieldId] then
-					local IndexFieldsResultEntry = IndexFieldsResult[value.fieldId]
+				if isId(FieldId) and not T[Value.fieldId] then
+					local IndexFieldsResultEntry = IndexFieldsResult[Value.fieldId]
 					
-					if not IndexFieldsResultEntry or not isArray(value.optionIds) or #value.optionIds == 0 then
+					if not IndexFieldsResultEntry or not isArray(Value.optionIds) or #Value.optionIds == 0 then
 						return nil
 					end
-					if IndexFieldsResultEntry.fieldType == "Radio" and #value.optionIds ~= 1 then
+					if IndexFieldsResultEntry.fieldType == "Radio" and #Value.optionIds ~= 1 then
 						return nil
 					end
-					local t3 = {}
+					local T1 = {}
 					
-					for _, optionId in value.optionIds do
-						if type(optionId) == "string" and #optionId > 0 then
-							Flag = false
-							
-							for _, option in IndexFieldsResultEntry.options do
-								if option.optionId == optionId then
-									Flag = true
-									break
-								end
-							end
-							if Flag and not t3[optionId] then
-								t3[optionId] = true
-								continue
+					for _, OptionId in Value.optionIds do
+						if type(OptionId) ~= "string" or #OptionId <= 0 then
+							return nil
+						end
+						Flag = false
+						
+						for _, Option in IndexFieldsResultEntry.options do
+							if Option.optionId == OptionId then
+								Flag = true
+								break
 							end
 						end
-						return nil
+						if not Flag or T1[OptionId] then
+							return nil
+						end
+						T1[OptionId] = true
 					end
-					t[value.fieldId] = t3
+					T[Value.fieldId] = T1
 					continue
 				end
 			end
 			return nil
 		end
-		return t
+		return T
 	end,
 	readResults = function(p6, p7)
-		-- upvalues: isArray (copy), readCount (copy), indexFields (copy)
+		-- upvalues: isArray (copy), readCount (copy), indexFields (copy), listOrEmpty (copy), isId (copy)
 		if type(p6) ~= "table" then
 			return nil
 		end
 		local FieldResults = p6.fieldResults
-		local T = if FieldResults == nil then {} else FieldResults
+		local ListOrEmptyResult = listOrEmpty(FieldResults)
 		
-		if not isArray(T) then
+		if not isArray(ListOrEmptyResult) then
 			return nil
 		end
 		local Count = readCount(if p6.totalResponses == nil then 0 else p6.totalResponses)
@@ -245,98 +252,100 @@ return {
 			return nil
 		end
 		local IndexFieldsResult = indexFields(p7)
-		local config = { totalResponses = Count, fields = {} }
+		local Data = { totalResponses = Count, fields = {} }
 		local Flag = nil
 		
-		for _, value in T do
-			if type(value) == "table" then
-				local FieldId = value.fieldId
+		for _, Value in ListOrEmptyResult do
+			if type(Value) == "table" then
+				local FieldId = Value.fieldId
 				
-				if type(FieldId) == "string" and #FieldId > 0 then
-					local IndexFieldsResultEntry = IndexFieldsResult[value.fieldId]
-					local OptionResults = value.optionResults
-					local T1 = if OptionResults == nil then {} else OptionResults
+				if isId(FieldId) then
+					local IndexFieldsResultEntry = IndexFieldsResult[Value.fieldId]
+					local OptionResults = Value.optionResults
+					local ListOrEmptyResult1 = listOrEmpty(OptionResults)
 					
-					if not IndexFieldsResultEntry or config.fields[value.fieldId] or not isArray(T1) then
+					if not IndexFieldsResultEntry or Data.fields[Value.fieldId] or not isArray(ListOrEmptyResult1) then
 						return nil
 					end
-					local t = {}
+					local T = {}
 					
-					for _, value1 in T1 do
-						if type(value1) == "table" then
-							local OptionId = value1.optionId
+					for _, Value1 in ListOrEmptyResult1 do
+						if type(Value1) == "table" then
+							local OptionId = Value1.optionId
 							
-							if type(OptionId) == "string" and #OptionId > 0 then
-								local OptionId1 = value1.optionId
+							if isId(OptionId) then
+								local OptionId1 = Value1.optionId
 								Flag = false
 								
-								for _, option in IndexFieldsResultEntry.options do
-									if option.optionId == OptionId1 then
+								for _, Option in IndexFieldsResultEntry.options do
+									if Option.optionId == OptionId1 then
 										Flag = true
 										break
 									end
 								end
 								if Flag then
-									local Count1 = readCount(if value1.voteCount == nil then 0 else value1.voteCount)
-									local Percentage = if value1.percentage == nil then 0 else value1.percentage
+									local Count1 = readCount(if Value1.voteCount == nil then 0 else Value1.voteCount)
+									local Percentage = if Value1.percentage == nil then 0 else Value1.percentage
 									
-									if not Count1 or t[value1.optionId] or type(Percentage) ~= "number" then
+									if not Count1 or T[Value1.optionId] or type(Percentage) ~= "number" then
 										return nil
 									end
 									if Percentage < 0 or Percentage > 100 or Percentage % 1 ~= 0 then
 										return nil
 									end
-									t[value1.optionId] = { voteCount = Count1, percentage = Percentage }
+									T[Value1.optionId] = { voteCount = Count1, percentage = Percentage }
+									continue
 								end
 							end
 						end
 						return nil
 					end
-					for _, option1 in IndexFieldsResultEntry.options do
-						if not t[option1.optionId] then
-							t[option1.optionId] = { voteCount = "0", percentage = 0 }
+					for _, Option1 in IndexFieldsResultEntry.options do
+						if not T[Option1.optionId] then
+							T[Option1.optionId] = { voteCount = "0", percentage = 0 }
 						end
 					end
-					config.fields[value.fieldId] = t
+					Data.fields[Value.fieldId] = T
+					continue
 				end
 			end
 			return nil
 		end
-		return config
+		return Data
 	end,
 	readErrors = function(p8, p9, p10)
-		-- upvalues: isArray (copy), indexFields (copy)
-		local config = { fields = {}, form = {} }
+		-- upvalues: isArray (copy), indexFields (copy), listOrEmpty (copy)
+		local Config = { fields = {}, form = {} }
 		
 		if p8 == nil then
-			return config
+			return Config
 		end
-		local T = nil
+		local ListOrEmptyResult = nil
 		if type(p8) == "table" then
 			local Errors = p8.errors
-			T = if Errors == nil then {} else Errors
+			ListOrEmptyResult = listOrEmpty(Errors)
 		else
-			T = nil
+			ListOrEmptyResult = nil
 		end
-		if not isArray(T) then
-			table.insert(config.form, p10)
+		if not isArray(ListOrEmptyResult) then
+			table.insert(Config.form, p10)
 			
-			return config
+			return Config
 		end
 		local IndexFieldsResult = indexFields(p9)
 		
-		for _, value in T do
-			local Message = if type(value) == "table" and type(value.message) == "string" and value.message ~= "" then value.message else p10
-			local FieldId = if type(value) == "table" then value.fieldId else nil
+		for _, Value in ListOrEmptyResult do
+			local Message = if type(Value) == "table" and type(Value.message) == "string" and Value.message ~= "" then Value.message else p10
+			local FieldId = if type(Value) == "table" then Value.fieldId else nil
 			
 			if type(FieldId) == "string" and IndexFieldsResult[FieldId] then
-				local Field = config.fields[FieldId] or {}
+				local Field = Config.fields[FieldId] or {}
 				table.insert(Field, Message)
-				config.fields[FieldId] = Field
+				Config.fields[FieldId] = Field
 			else
-				table.insert(config.form, Message)
+				table.insert(Config.form, Message)
 			end
 		end
-		return config
+		return Config
 	end
 }

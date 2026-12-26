@@ -1,16 +1,19 @@
-﻿local Frozen = table.freeze({ Word = "Word", Symbol = "Symbol" })
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
 
-local function _(p1): boolean
-	return p1:match("%s") ~= nil
+local Frozen = table.freeze({ Word = "Word", Symbol = "Symbol" })
+
+local function isWhitespace(Segment): boolean --[[ Line: 15 | Recovered 1 call inlined by the compiler ]]
+	return Segment:match("%s") ~= nil
 end
 
-local _ = function(p1, p2: number): number
-	local OffsetResult = utf8.offset(p1, p2 + 1)
+local function codepointEnd(p1, CodepointIndex: number): number --[[ Line: 19 | Recovered 1 call inlined by the compiler ]]
+	local OffsetResult = utf8.offset(p1, CodepointIndex + 1)
 	
 	return if OffsetResult == nil then #p1 else OffsetResult - 1
 end
 
-local _ = function(_text)
+local function newState(_text)
 	return {
 		_initialGuess = 1,
 		_index = 1,
@@ -21,11 +24,11 @@ local _ = function(_text)
 	}
 end
 
-local t = {}
+local T = {}
 
-function t.new(_text, p1, p2, p3)
-	-- upvalues: t (copy)
-	local config = {
+function T.new(_text, p1, p2, p3)
+	-- upvalues: T (copy)
+	local Data = {
 		_initialGuess = 1,
 		_index = 1,
 		_codepointIndex = 1,
@@ -33,21 +36,22 @@ function t.new(_text, p1, p2, p3)
 		direction = 1,
 		_text = _text
 	}
-	config._initialGuess = t._guessInitialBreak(config, p1, p2, p3)
-	config._index = config._initialGuess
-	t.setDirection(config, 1)
+	Data._initialGuess = T._guessInitialBreak(Data, p1, p2, p3)
+	Data._index = Data._initialGuess
+	T.setDirection(Data, 1)
 	
-	return config
+	return Data
 end
 
-function t._guessInitialBreak(p1, _, p2, p3): number
-	return (math.max(math.floor(#p1._text * p3 / p2), 1))
+function T._guessInitialBreak(p1, _, p2, Scale): number
+	return (math.max(math.floor(#p1._text * Scale / p2), 1))
 end
 
-function t.findPossibleBreak(State)
+function T.findPossibleBreak(State)
+	-- upvalues: isWhitespace (copy)
 	local Index = State._index
 	while State.direction == 1 and Index <= #State._text or State.direction == -1 and Index > 0 do
-		if State._text:sub(Index, Index):match("%s") ~= nil then
+		if isWhitespace(State._text:sub(Index, Index)) then
 			State._index = Index + State._step
 			
 			return Index - 1
@@ -57,7 +61,7 @@ function t.findPossibleBreak(State)
 	return Index
 end
 
-function t.setDirection(State, Direction)
+function T.setDirection(State, Direction)
 	State.direction = Direction
 	
 	if Direction ~= 1 then
@@ -66,11 +70,11 @@ function t.setDirection(State, Direction)
 	State._step = if Direction == 1 then 1 else -1
 end
 
-local t1 = {}
+local T1 = {}
 
-function t1.new(_text, p1, p2, p3)
-	-- upvalues: t1 (copy)
-	local config = {
+function T1.new(_text, p1, p2, p3)
+	-- upvalues: T1 (copy)
+	local Data = {
 		_initialGuess = 1,
 		_index = 1,
 		_codepointIndex = 1,
@@ -78,25 +82,25 @@ function t1.new(_text, p1, p2, p3)
 		direction = 1,
 		_text = _text
 	}
-	config._initialGuess = t1._guessInitialBreak(config, p1, p2, p3)
-	config._codepointIndex = config._initialGuess
+	Data._initialGuess = T1._guessInitialBreak(Data, p1, p2, p3)
+	Data._codepointIndex = Data._initialGuess
 	
-	return config
+	return Data
 end
 
-function t1:_guessInitialBreak(p1, p2, p3): number
-	return (math.max(math.floor(p1 * p3 / p2), 1))
+function T1:_guessInitialBreak(Scale, p1, Scale1): number
+	return (math.max(math.floor(Scale * Scale1 / p1), 1))
 end
 
-function t1.findPossibleBreak(State): number
+function T1.findPossibleBreak(State): number
+	-- upvalues: codepointEnd (copy)
 	State._codepointIndex += State._step
 	local Text = State._text
-	local OffsetResult = utf8.offset(Text, State._codepointIndex + 1)
 	
-	return if OffsetResult == nil then #Text else OffsetResult - 1
+	return codepointEnd(Text, State._codepointIndex)
 end
 
-function t1.setDirection(State, Direction)
+function T1.setDirection(State, Direction)
 	State.direction = Direction
 	State._step = if Direction == 1 then 1 else -1
 end
@@ -105,21 +109,21 @@ local function splitWith(p1, Callback, Text: string, Length, p2, p3)
 	local NewResult = p1.new(Text, Length, p2, p3)
 	local PossibleBreak = p1.findPossibleBreak(NewResult)
 	local Segment = Text:sub(1, PossibleBreak)
-	local v1: number = if p3 < Callback(Segment) then -1 else 1
+	local A: number = if p3 < Callback(Segment) then -1 else 1
 	local PossibleBreak1: number = PossibleBreak
-	p1.setDirection(NewResult, v1)
+	p1.setDirection(NewResult, A)
 	local Count = 0
 	while Count < Length do
 		PossibleBreak = p1.findPossibleBreak(NewResult)
 		Segment = Text:sub(1, PossibleBreak)
-		local v2: number = if p3 < Callback(Segment) then -1 else 1
+		local B: number = if p3 < Callback(Segment) then -1 else 1
 		
-		if v1 == v2 then
-			v1 = v2
+		if A == B then
+			A = B
 			PossibleBreak1 = PossibleBreak
 			Count += 1
 			continue
-		elseif v1 == 1 then
+		elseif A == 1 then
 			PossibleBreak = PossibleBreak1
 			Segment = Text:sub(1, PossibleBreak)
 			
@@ -133,7 +137,7 @@ end
 
 return {
 	split = function(Word, Callback, Text: string, p4)
-		-- upvalues: Frozen (copy), t (copy), t1 (copy), splitWith (copy)
+		-- upvalues: Frozen (copy), T (copy), T1 (copy), splitWith (copy)
 		local Length = utf8.len(Text)
 		
 		if Length == nil then
@@ -146,7 +150,7 @@ return {
 		if CallbackResult <= p4 then
 			return Text
 		end
-		local SplitWithResult, SplitWithResult2 = splitWith(if Word == Frozen.Word then t else t1, Callback, Text, Length, CallbackResult, p4)
+		local SplitWithResult, SplitWithResult2 = splitWith(if Word == Frozen.Word then T else T1, Callback, Text, Length, CallbackResult, p4)
 		
 		if SplitWithResult2 == 0 or SplitWithResult2 == #Text then
 			return Text

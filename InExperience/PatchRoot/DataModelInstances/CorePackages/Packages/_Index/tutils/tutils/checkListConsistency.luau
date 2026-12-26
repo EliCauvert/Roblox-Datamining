@@ -1,4 +1,7 @@
-﻿return function(List): boolean
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+return function(List): boolean
 	local Flag = false
 	local Flag1 = false
 	local Flag2 = true

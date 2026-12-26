@@ -1,7 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local _ = require(Parent.SduiCompat)
-local Banner = require(Parent.Foundation).Banner
+local Banner = FoundationModule.Banner
 
 local function getThumbnail(p1)
 	return if p1.thumbnailComponent then { type = "Slot", children = p1.thumbnailComponent } elseif p1.thumbnailIcon then { type = "Icon", icon = p1.thumbnailIcon } elseif p1.thumbnailImage then { type = "Image", image = p1.thumbnailImage } elseif p1.thumbnailUserId then {
@@ -11,7 +15,7 @@ local function getThumbnail(p1)
 	} else nil
 end
 
-local function _(p1, OnClose)
+local function withOnClose(p1, OnClose)
 	if OnClose then
 		p1.onClose = OnClose
 	end
@@ -22,7 +26,7 @@ return ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), Banner (copy), getThumbnail (copy)
 	if p1.size == "Small" then
 		local CreateElementFunction = ReactModule.createElement
-		local config = {
+		local Data = {
 			size = "Small",
 			density = p1.density,
 			title = p1.title,
@@ -39,12 +43,12 @@ return ReactModule.memo(function(p1)
 		local OnClose = p1.onClose
 		
 		if OnClose then
-			config.onClose = OnClose
+			Data.onClose = OnClose
 		end
-		return CreateElementFunction(Banner, config)
+		return CreateElementFunction(Banner, Data)
 	else
 		local CreateElementFunction1 = ReactModule.createElement
-		local config1 = {
+		local Data1 = {
 			size = p1.size,
 			density = p1.density,
 			title = p1.title,
@@ -67,8 +71,8 @@ return ReactModule.memo(function(p1)
 		local OnClose1 = p1.onClose
 		
 		if OnClose1 then
-			config1.onClose = OnClose1
+			Data1.onClose = OnClose1
 		end
-		return CreateElementFunction1(Banner, config1)
+		return CreateElementFunction1(Banner, Data1)
 	end
 end)

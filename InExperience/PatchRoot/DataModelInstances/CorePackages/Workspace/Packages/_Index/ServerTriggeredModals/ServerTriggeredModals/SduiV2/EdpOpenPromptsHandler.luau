@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ServerTriggeredModals").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Parent = script:FindFirstAncestor("ServerTriggeredModals").Parent
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local PromptsHandler = require(script.Parent.PromptsHandler).PromptsHandler
@@ -12,9 +15,13 @@ return function(p1)
 		return if p1.universeId == nil then nil else { universeId = p1.universeId }
 	end, { p1.universeId })
 	
-	return if UseMemoResult == nil then nil else ReactModule.createElement(PromptsHandler, {
-		entryPoint = PromptsEntryPointModule.ExperienceDetailsPageOpen,
-		clientAttributes = UseMemoResult,
-		replaceOnFetch = if FFlagPromptsEdpOpenReplaceOnFetch then true else nil
-	})
+	if UseMemoResult == nil then
+		return nil
+	else
+		return ReactModule.createElement(PromptsHandler, {
+			entryPoint = PromptsEntryPointModule.ExperienceDetailsPageOpen,
+			clientAttributes = UseMemoResult,
+			replaceOnFetch = if FFlagPromptsEdpOpenReplaceOnFetch then true else nil
+		})
+	end
 end

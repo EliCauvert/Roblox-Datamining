@@ -1,4 +1,7 @@
-﻿local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
 local FStringQueueExpLayer = game:DefineFastString("FStringQueueExpLayer", "Party.Coordination.ExperienceJoin")
 local QueueEnableAutoJoinNewServerVariant = game:DefineFastString("QueueEnableAutoJoinNewServerVariant", "enableAutoJoinNewServer")
 local QueueEnableJoinNewServerVariant = game:DefineFastString("QueueEnableJoinNewServerVariant", "enableJoinNewServerButton")
@@ -6,7 +9,7 @@ local ForceEnableQueueAutoJoinNewServer2 = game:DefineFastFlag("ForceEnableQueue
 local ForceEnableQueueJoinNewServerButton2 = game:DefineFastFlag("ForceEnableQueueJoinNewServerButton2", false)
 local PlaceJoinStateEnabledEngineFeature = game:DefineFastFlag("EnableQueueExperimentation2", false) and game:GetEngineFeature("PlaceJoinStateEnabled")
 
-local function _(p1)
+local function getIsUserInTreatment(p1)
 	-- upvalues: ExperimentCacheManager (copy), FStringQueueExpLayer (copy)
 	local LayerVariables = ExperimentCacheManager.default:getLayerVariables(FStringQueueExpLayer)
 	

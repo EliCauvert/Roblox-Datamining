@@ -1,4 +1,7 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("DataHydration").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
+
+local SignalsModule = require(script:FindFirstAncestor("DataHydration").Parent.Signals)
 
 local function makeRequestHandle()
 	-- upvalues: SignalsModule (copy)
@@ -41,9 +44,9 @@ local function makeTurnHandle(SessionId)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(false)
 	local Flag = false
 	local TurnId = nil
-	local t = {}
+	local T = {}
 	local Count = 0
-	local t1 = {}
+	local T1 = {}
 	local LatestProcessedSequenceNumber = nil
 	local LatestProcessedSequenceNumber1 = nil
 	local Total = 0
@@ -55,14 +58,14 @@ local function makeTurnHandle(SessionId)
 			return TurnId
 		end,
 		onNotification = function(p1)
-			-- upvalues: Count (ref), t (copy)
+			-- upvalues: Count (ref), T (copy)
 			Count += 1
 			local Count1: number = Count
-			t[Count1] = p1
+			T[Count1] = p1
 			
 			return function()
-				-- upvalues: t (upval), Count1 (copy)
-				t[Count1] = nil
+				-- upvalues: T (upval), Count1 (copy)
+				T[Count1] = nil
 			end
 		end,
 		getLatestProcessedSequenceNumber = function()
@@ -74,9 +77,9 @@ local function makeTurnHandle(SessionId)
 			return Total > 0
 		end,
 		noteProcessedSequenceNumber = function(SequenceId)
-			-- upvalues: t1 (copy), LatestProcessedSequenceNumber (ref), LatestProcessedSequenceNumber1 (ref), Total (ref)
-			if t1[SequenceId] == true then return end
-			t1[SequenceId] = true
+			-- upvalues: T1 (copy), LatestProcessedSequenceNumber (ref), LatestProcessedSequenceNumber1 (ref), Total (ref)
+			if T1[SequenceId] == true then return end
+			T1[SequenceId] = true
 			
 			if LatestProcessedSequenceNumber == nil then
 				LatestProcessedSequenceNumber = SequenceId
@@ -93,8 +96,6 @@ local function makeTurnHandle(SessionId)
 			if SequenceId < LatestProcessedSequenceNumber1 then
 				Total += LatestProcessedSequenceNumber1 - SequenceId - 1
 				LatestProcessedSequenceNumber1 = SequenceId
-				
-				return
 			else
 				Total -= 1
 			end
@@ -117,9 +118,9 @@ local function makeTurnHandle(SessionId)
 			TurnId = Value
 		end,
 		setLatestProcessedSequenceNumber = function(Value)
-			-- upvalues: t1 (copy), LatestProcessedSequenceNumber (ref), LatestProcessedSequenceNumber1 (ref), Total (ref)
-			if t1[Value] == true then return end
-			t1[Value] = true
+			-- upvalues: T1 (copy), LatestProcessedSequenceNumber (ref), LatestProcessedSequenceNumber1 (ref), Total (ref)
+			if T1[Value] == true then return end
+			T1[Value] = true
 			
 			if LatestProcessedSequenceNumber == nil then
 				LatestProcessedSequenceNumber = Value
@@ -136,16 +137,14 @@ local function makeTurnHandle(SessionId)
 			if Value < LatestProcessedSequenceNumber1 then
 				Total += LatestProcessedSequenceNumber1 - Value - 1
 				LatestProcessedSequenceNumber1 = Value
-				
-				return
 			else
 				Total -= 1
 			end
 		end,
 		emitNotification = function()
-			-- upvalues: t (copy)
-			for _, value in t do
-				value()
+			-- upvalues: T (copy)
+			for _, Value in T do
+				Value()
 			end
 		end,
 		markStreaming = function()
@@ -213,7 +212,7 @@ return {
 		local SessionPromptCalls = {}
 		local IngestSessionHistoryCalls = {}
 		local IngestSessionHistoryResults = {}
-		local t = {}
+		local T = {}
 		local TurnHandles = {}
 		local List = {}
 		
@@ -223,18 +222,18 @@ return {
 				initialize = function(_)
 					-- upvalues: InitializeCalls (copy), makeRequestHandle (upval)
 					table.insert(InitializeCalls, #InitializeCalls + 1)
-					local config = { protocolVersion = 2 }
+					local Config = { protocolVersion = 2 }
 					local RequestHandle, RequestHandle2 = makeRequestHandle()
-					RequestHandle2(config)
+					RequestHandle2(Config)
 					
 					return RequestHandle
 				end,
 				sessionNew = function(p1)
 					-- upvalues: SessionNewCalls (copy), makeRequestHandle (upval)
 					table.insert(SessionNewCalls, p1)
-					local config = { sessionId = "cas-session-1" }
+					local Config = { sessionId = "cas-session-1" }
 					local RequestHandle, RequestHandle2 = makeRequestHandle()
-					RequestHandle2(config)
+					RequestHandle2(Config)
 					
 					return RequestHandle
 				end,
@@ -244,9 +243,9 @@ return {
 					local SessionLoadResult = SessionLoadResults[#SessionLoadCalls] or {}
 					
 					if SessionLoadResult.history == nil and SessionLoadResult.nextHistoryPageToken == nil then
-						local config = { history = SessionLoadResult }
+						local Data = { history = SessionLoadResult }
 						local RequestHandle1, RequestHandle2_1 = makeRequestHandle()
-						RequestHandle2_1(config)
+						RequestHandle2_1(Data)
 						
 						return RequestHandle1
 					else
@@ -266,7 +265,7 @@ return {
 					return TurnHandle
 				end,
 				ingestSessionHistory = function(SessionId, History, AfterSequenceId)
-					-- upvalues: IngestSessionHistoryCalls (copy), IngestSessionHistoryResults (copy), t (copy), TurnHandles (copy)
+					-- upvalues: IngestSessionHistoryCalls (copy), IngestSessionHistoryResults (copy), T (copy), TurnHandles (copy)
 					table.insert(IngestSessionHistoryCalls, {
 						sessionId = SessionId,
 						history = History,
@@ -277,15 +276,15 @@ return {
 					if IngestSessionHistoryResult ~= nil then
 						return IngestSessionHistoryResult
 					end
-					local List = {}
+					local SequenceIds = {}
 					
-					for _, value in History do
-						local SequenceId = value.sequenceId
+					for _, Value in History do
+						local SequenceId = Value.sequenceId
 						
 						if typeof(SequenceId) == "number" and (AfterSequenceId == nil or AfterSequenceId < SequenceId) then
-							if t[SequenceId] ~= true then
-								t[SequenceId] = true
-								table.insert(List, SequenceId)
+							if T[SequenceId] ~= true then
+								T[SequenceId] = true
+								table.insert(SequenceIds, SequenceId)
 							end
 							local TurnHandle = TurnHandles[#TurnHandles]
 							
@@ -294,7 +293,7 @@ return {
 							end
 						end
 					end
-					return List
+					return SequenceIds
 				end,
 				submitToolResult = function(_)
 					-- upvalues: makeRequestHandle (upval)
@@ -319,23 +318,23 @@ return {
 			turnHandles = TurnHandles,
 			finishLastTurn = function(p1)
 				-- upvalues: List (copy)
-				local Entry: (any) -> () = List[#List]
+				local Item: (any) -> () = List[#List]
 				
-				if Entry ~= nil then
-					Entry(p1)
+				if Item ~= nil then
+					Item(p1)
 				end
 			end
 		}
 	end,
 	awaitTurnHandle = function(p1, p2)
 		local NewClockTime = os.clock() + (p2 or 3)
-		while p1.getTurnHandle(false) == nil and (p1.getSetupError(false) == nil and NewClockTime >= os.clock()) do
+		while p1.getTurnHandle(false) == nil and (p1.getSetupError(false) == nil and not (NewClockTime < os.clock())) do
 			task.wait()
 		end
 	end,
 	waitFor = function(p3, p4)
 		local NewClockTime = os.clock() + (p4 or 3)
-		while not p3() and NewClockTime >= os.clock() do
+		while not (p3() or NewClockTime < os.clock()) do
 			task.wait()
 		end
 	end

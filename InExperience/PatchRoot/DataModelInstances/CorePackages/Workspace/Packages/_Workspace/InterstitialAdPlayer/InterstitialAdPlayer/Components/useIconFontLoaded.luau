@@ -1,38 +1,41 @@
-﻿local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
 local Parent = InterstitialAdPlayer.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
 local FFlagLuaAppInterstitialAdBadgeAfterFontsModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdBadgeAfterFonts)
-local list = {
+local List = {
 	Enum.FontWeight.Regular,
 	Enum.FontWeight.Medium,
 	Enum.FontWeight.Bold
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), BuilderIconsModule (copy), FFlagLuaAppInterstitialAdBadgeAfterFontsModule (copy), list (copy)
+	-- upvalues: ReactModule (copy), BuilderIconsModule (copy), FFlagLuaAppInterstitialAdBadgeAfterFontsModule (copy), List (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	ReactModule.useEffect(function()
-		-- upvalues: BuilderIconsModule (upval), FFlagLuaAppInterstitialAdBadgeAfterFontsModule (upval), list (upval), UseStateResult2 (copy), p1 (copy)
-		local List = {}
+		-- upvalues: BuilderIconsModule (upval), FFlagLuaAppInterstitialAdBadgeAfterFontsModule (upval), List (upval), UseStateResult2 (copy), p1 (copy)
+		local Labels = {}
 		
-		for _, value in BuilderIconsModule.IconVariant do
+		for _, Value in BuilderIconsModule.IconVariant do
 			local Label = Instance.new("TextLabel")
-			Label.FontFace = BuilderIconsModule.Font[value]
+			Label.FontFace = BuilderIconsModule.Font[Value]
 			Label.Text = "x"
-			table.insert(List, Label)
+			table.insert(Labels, Label)
 		end
 		if FFlagLuaAppInterstitialAdBadgeAfterFontsModule then
-			for _, value1 in list do
+			for _, Value1 in List do
 				local Label = Instance.new("TextLabel")
-				Label.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", value1)
+				Label.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Value1)
 				Label.Text = "x"
-				table.insert(List, Label)
+				table.insert(Labels, Label)
 			end
 		end
 		local Flag = true
 		
-		local function stopWaiting()
+		local function stopWaiting() --[[ Line: 38 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Flag (ref), UseStateResult2 (upval)
 			if Flag then
 				UseStateResult2(true)
@@ -40,15 +43,13 @@ return function(p1)
 		end
 		
 		task.spawn(function()
-			-- upvalues: p1 (upval), List (copy), Flag (ref), UseStateResult2 (upval)
-			pcall(p1, List)
+			-- upvalues: p1 (upval), Labels (copy), Flag (ref), UseStateResult2 (upval), stopWaiting (copy)
+			pcall(p1, Labels)
 			
-			for _, value in List do
-				value:Destroy()
+			for _, Label in Labels do
+				Label:Destroy()
 			end
-			if Flag then
-				UseStateResult2(true)
-			end
+			stopWaiting()
 		end)
 		local DelayedThread = task.delay(2, stopWaiting)
 		

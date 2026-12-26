@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
+
+local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
 local ReactModule = require(Parent.React)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local ConstantsModule = require(script.Parent.Parent.Constants)
@@ -78,7 +81,7 @@ end
 
 return function()
 	-- upvalues: ConstantsModule (copy), UseSelectorFunction (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy), FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore (copy), UseFriendRequestsBadgeCountModule (copy), FFlagLuaAppEnableSduiHomePage (copy), UseHomeSortDropDownOptionsModule (copy), ReactModule (copy), UseAppPolicyFunction (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (copy), FFlagFlyoutSidePanelTradesEntryModule (copy), FFlagEnableBlackbirdCheck (copy), UseMomentsGatingFunction (copy), FFlagEnableRMOnMorePageGUAC (copy), FlyoutContentSettingsModule (copy), shouldSkipLibraryItem (copy), updateNotifications (copy), GetFFlagPlatformEventEnabledFunction (copy), GetFStringPlatformEventUrlFunction (copy), FFlagEnableArgus (copy), FFlagArgoEnableMoments (copy), FFlagEnableRMOnMorePageForAll (copy), CanRenderNativeMomentsFunction (copy), AppPage (copy)
-	local FLYOUTDEFAULTPOLICY = ConstantsModule.FLYOUT_DEFAULT_POLICY
+	local FlyoutDefaultPolicy = ConstantsModule.FLYOUT_DEFAULT_POLICY
 	local UseSelectorResult = UseSelectorFunction(function(p1)
 		return p1.NotificationBadgeCounts
 	end)
@@ -108,10 +111,10 @@ return function()
 			local Flag: boolean? = nil
 			local Flag1: boolean? = nil
 			
-			for _, value in UseHomeSortDropDownOptionsModuleResult do
-				if value.topicId == ConstantsModule.SORT_ID_CONTINUE_PLAYING then
+			for _, Value in UseHomeSortDropDownOptionsModuleResult do
+				if Value.topicId == ConstantsModule.SORT_ID_CONTINUE_PLAYING then
 					Flag = true
-				elseif value.topicId == ConstantsModule.SORT_ID_FAVORITES then
+				elseif Value.topicId == ConstantsModule.SORT_ID_FAVORITES then
 					Flag1 = true
 				end
 			end
@@ -127,10 +130,10 @@ return function()
 			local Flag: boolean? = nil
 			local Flag1: boolean? = nil
 			
-			for _, sort in pairs(Sorts) do
-				if sort.topicId == ConstantsModule.SORT_ID_CONTINUE_PLAYING then
+			for _, Sort in pairs(Sorts) do
+				if Sort.topicId == ConstantsModule.SORT_ID_CONTINUE_PLAYING then
 					Flag = true
-				elseif sort.topicId == ConstantsModule.SORT_ID_FAVORITES then
+				elseif Sort.topicId == ConstantsModule.SORT_ID_FAVORITES then
 					Flag1 = true
 				end
 			end
@@ -179,10 +182,10 @@ return function()
 	local NoUseAppPolicyResult2: boolean = not UseAppPolicyResult2 or UseAppPolicyResult2 == ""
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult2 (ref), UseMemoResult (ref), UseAppPolicyResult (copy), NoUseAppPolicyResult2 (copy), UseAppPolicyResult3 (copy), UseSelectorResult4 (copy), UseAppPolicyResult1 (copy), NoFFlagFlyoutFilterWebViewsAndBrowserLinks (copy), UseAppPolicyResult6 (copy), UseAppPolicyResult5 (copy), FLYOUTDEFAULTPOLICY (copy), FlyoutContentSettingsModule (upval), shouldSkipLibraryItem (upval), updateNotifications (upval), UseSelectorResult (copy), UseSelectorResult1 (copy), UseSelectorResult2 (copy), UseFriendRequestsBadgeCountModuleResult (copy), GetFFlagPlatformEventEnabledFunction (upval), GetFStringPlatformEventUrlFunction (upval), UseAppPolicyResult4 (copy), FFlagEnableArgus (upval), FFlagArgoEnableMoments (upval), UseMomentsGatingResult (copy), FFlagEnableRMOnMorePageForAll (upval), NoFFlagEnableRMOnMorePageGUAC (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (upval), CanRenderNativeMomentsFunction (upval), AppPage (upval)
+		-- upvalues: UseMemoResult2 (ref), UseMemoResult (ref), UseAppPolicyResult (copy), NoUseAppPolicyResult2 (copy), UseAppPolicyResult3 (copy), UseSelectorResult4 (copy), UseAppPolicyResult1 (copy), NoFFlagFlyoutFilterWebViewsAndBrowserLinks (copy), UseAppPolicyResult6 (copy), UseAppPolicyResult5 (copy), FlyoutDefaultPolicy (copy), FlyoutContentSettingsModule (upval), shouldSkipLibraryItem (upval), updateNotifications (upval), UseSelectorResult (copy), UseSelectorResult1 (copy), UseSelectorResult2 (copy), UseFriendRequestsBadgeCountModuleResult (copy), GetFFlagPlatformEventEnabledFunction (upval), GetFStringPlatformEventUrlFunction (upval), UseAppPolicyResult4 (copy), FFlagEnableArgus (upval), FFlagArgoEnableMoments (upval), UseMomentsGatingResult (copy), FFlagEnableRMOnMorePageForAll (upval), NoFFlagEnableRMOnMorePageGUAC (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (upval), CanRenderNativeMomentsFunction (upval), AppPage (upval)
 		local MyLibraryItems = {}
 		local AdditionalNavigationItems = {}
-		local config = {
+		local Data = {
 			hasFavoritesData = UseMemoResult2,
 			hasContinueData = UseMemoResult,
 			disablePremiumEntrypoint = UseAppPolicyResult,
@@ -195,16 +198,16 @@ return function()
 			supportsOverscan = UseAppPolicyResult5
 		}
 		
-		for _, value in FLYOUTDEFAULTPOLICY.MyLibrary do
-			local Item = FlyoutContentSettingsModule.ItemInfo[value]
+		for _, Value in FlyoutDefaultPolicy.MyLibrary do
+			local Item = FlyoutContentSettingsModule.ItemInfo[Value]
 			
-			if not shouldSkipLibraryItem(value, Item, config) then
+			if not shouldSkipLibraryItem(Value, Item, Data) then
 				local Copy = table.clone(Item)
 				updateNotifications(Copy, UseSelectorResult, UseSelectorResult1, UseSelectorResult2, UseFriendRequestsBadgeCountModuleResult)
 				table.insert(MyLibraryItems, Copy)
 			end
 		end
-		for _, Moments in FLYOUTDEFAULTPOLICY.AdditionalNavigation do
+		for _, Moments in FlyoutDefaultPolicy.AdditionalNavigation do
 			local Item = FlyoutContentSettingsModule.ItemInfo[Moments]
 			
 			if Item ~= nil then
@@ -238,7 +241,7 @@ return function()
 			additionalNavigationItems = AdditionalNavigationItems
 		}
 	end, {
-		UseMemoResult2, UseMemoResult, FLYOUTDEFAULTPOLICY, UseSelectorResult,
+		UseMemoResult2, UseMemoResult, FlyoutDefaultPolicy, UseSelectorResult,
 		UseAppPolicyResult, UseAppPolicyResult1, NoUseAppPolicyResult2,
 		if FFlagFlyoutFilterWebViewsAndBrowserLinks then NoFFlagFlyoutFilterWebViewsAndBrowserLinks else nil,
 		if FFlagFlyoutFilterWebViewsAndBrowserLinks then UseAppPolicyResult6 else nil,

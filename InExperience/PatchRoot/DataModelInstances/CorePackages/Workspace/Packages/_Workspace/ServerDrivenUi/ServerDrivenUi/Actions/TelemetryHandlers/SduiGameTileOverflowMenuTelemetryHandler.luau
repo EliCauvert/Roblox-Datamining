@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local OmniRecommendationsContentType = require(Parent.DiscoveryTypes).OmniRecommendationsContentType
@@ -27,7 +30,5 @@ return function(p1, p2, p3)
 			isDirectAction = if typeof(IsDirectAction) == "boolean" then IsDirectAction else nil,
 			contentType = if FFlagLuaAppEnableFlexibleFeatureTileVariants and typeof(ContentType) == "string" then ContentType else nil
 		}, p3.appPage or "Unknown")
-		
-		return
 	end
 end

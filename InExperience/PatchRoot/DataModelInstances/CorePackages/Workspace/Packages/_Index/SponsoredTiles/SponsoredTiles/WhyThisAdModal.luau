@@ -1,25 +1,37 @@
-﻿local SponsoredTiles = script:FindFirstAncestor("SponsoredTiles")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
+
+local SponsoredTiles = script:FindFirstAncestor("SponsoredTiles")
 local Parent = SponsoredTiles.Parent
+local CentralOverlayModule = require(Parent.CentralOverlay)
 local FoundationModule = require(Parent.Foundation)
+local GameDetailRoduxModule = require(Parent.GameDetailRodux)
+local HttpModule = require(Parent.Http)
+local LoggersModule = require(Parent.Loggers)
+local LocalizationModule = require(Parent.Localization)
+local NavigationRoduxModule = require(Parent.NavigationRodux)
 local ReactModule = require(Parent.React)
+local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
+local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
+local RoactServiceTagsModule = require(Parent.RoactServiceTags)
 local RoactUtilsModule = require(Parent.RoactUtils)
-local AppPage = require(Parent.RobloxAppEnums).AppPage
-local CloseCentralOverlayFunction = require(Parent.CentralOverlay).Thunks.CloseCentralOverlay
+local AppPage = RobloxAppEnumsModule.AppPage
+local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
 local Dialog = FoundationModule.Dialog
 local View = FoundationModule.View
 local Button = FoundationModule.Button
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
-local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
+local NavigateDownFunction = NavigationRoduxModule.Thunks.NavigateDown
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
-local FlaggedMutedErrorFunction = require(Parent.Loggers).flaggedMutedError
-local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
-local ApiFetchGameDetails = require(Parent.GameDetailRodux).GameDetails.ApiFetchGameDetails
-local RetrievalStatus = require(Parent.Http).Enum.RetrievalStatus
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseRoactServiceFunction = RobloxAppHooksModule.useRoactService
+local FlaggedMutedErrorFunction = LoggersModule.flaggedMutedError
+local RoactNetworking = RoactServiceTagsModule.RoactNetworking
+local ApiFetchGameDetails = GameDetailRoduxModule.GameDetails.ApiFetchGameDetails
+local RetrievalStatus = HttpModule.Enum.RetrievalStatus
 local SponsoredUserCohortModule = require(SponsoredTiles.Enums.SponsoredUserCohort)
 local OmniRecommendationsContentType = require(Parent.DiscoveryTypes).OmniRecommendationsContentType
 local FStringLuaAppAdPreferencesUrl = require(Parent.SharedFlags).FStringLuaAppAdPreferencesUrl
@@ -77,14 +89,14 @@ local function useCreatorName(UniverseId)
 	end
 end
 
-local function _(EighteenPlusNonPersonalized): string
+local function getSponsoredDisclosureTranslationKey(SponsoredUserCohort): string --[[ Line: 92 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: SponsoredUserCohortModule (copy)
-	return if EighteenPlusNonPersonalized == SponsoredUserCohortModule.UnderEighteen then "Feature.GameDetails.Message.SponsoredDisclosure.U18" elseif EighteenPlusNonPersonalized == SponsoredUserCohortModule.EighteenPlusPersonalized then "Feature.GameDetails.Message.SponsoredDisclosure.O18PersonalizedNoLink" elseif EighteenPlusNonPersonalized == SponsoredUserCohortModule.EighteenPlusNonPersonalized then "Feature.GameDetails.Message.SponsoredDisclosure.O18NonPersonalizedNoLink" else "Feature.GameDetails.Message.SponsoredDisclosure.U18"
+	return if SponsoredUserCohort == SponsoredUserCohortModule.UnderEighteen then "Feature.GameDetails.Message.SponsoredDisclosure.U18" elseif SponsoredUserCohort == SponsoredUserCohortModule.EighteenPlusPersonalized then "Feature.GameDetails.Message.SponsoredDisclosure.O18PersonalizedNoLink" elseif SponsoredUserCohort == SponsoredUserCohortModule.EighteenPlusNonPersonalized then "Feature.GameDetails.Message.SponsoredDisclosure.O18NonPersonalizedNoLink" else "Feature.GameDetails.Message.SponsoredDisclosure.U18"
 end
 
-local _ = function(EighteenPlusNonPersonalized): string
+local function getSponsoredDisclosureNoUniverseTranslationKey(SponsoredUserCohort): string --[[ Line: 104 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: SponsoredUserCohortModule (copy)
-	return if EighteenPlusNonPersonalized == SponsoredUserCohortModule.UnderEighteen then "Feature.GameDetails.Message.SponsoredDisclosureNoUniverse.U18" elseif EighteenPlusNonPersonalized == SponsoredUserCohortModule.EighteenPlusPersonalized then "Feature.GameDetails.Message.SponsoredDisclosureNoUniverse.O18PersonalizedNoLink" elseif EighteenPlusNonPersonalized == SponsoredUserCohortModule.EighteenPlusNonPersonalized then "Feature.GameDetails.Message.SponsoredDisclosureNoUniverse.O18NonPersonalNoLink" else "Feature.GameDetails.Message.SponsoredDisclosureNoUniverse.U18"
+	return if SponsoredUserCohort == SponsoredUserCohortModule.UnderEighteen then "Feature.GameDetails.Message.SponsoredDisclosureNoUniverse.U18" elseif SponsoredUserCohort == SponsoredUserCohortModule.EighteenPlusPersonalized then "Feature.GameDetails.Message.SponsoredDisclosureNoUniverse.O18PersonalizedNoLink" elseif SponsoredUserCohort == SponsoredUserCohortModule.EighteenPlusNonPersonalized then "Feature.GameDetails.Message.SponsoredDisclosureNoUniverse.O18NonPersonalNoLink" else "Feature.GameDetails.Message.SponsoredDisclosureNoUniverse.U18"
 end
 
 local function resolveSponsoredDisclosure(PayerName, IsContentTypeMatch, IsNotUniverseIdMatch, CreatorName, SponsoredUserCohort, p1)
@@ -115,16 +127,16 @@ local function resolveSponsoredDisclosure(PayerName, IsContentTypeMatch, IsNotUn
 end
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), useCreatorName (copy), UseLocalizationFunction (copy), SponsoredUserCohortModule (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), ReactModule (copy), CloseCentralOverlayFunction (copy), AppPage (copy), FStringLuaAppAdPreferencesUrl (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), RetrievalStatus (copy), OmniRecommendationsContentType (copy), resolveSponsoredDisclosure (copy), FlaggedMutedErrorFunction (copy), Dialog (copy), View (copy), Button (copy), ButtonVariant (copy)
+	-- upvalues: UseDispatchFunction (copy), useCreatorName (copy), UseLocalizationFunction (copy), SponsoredUserCohortModule (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), ReactModule (copy), CloseCentralOverlayFunction (copy), AppPage (copy), FStringLuaAppAdPreferencesUrl (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), RetrievalStatus (copy), OmniRecommendationsContentType (copy), resolveSponsoredDisclosure (copy), FlaggedMutedErrorFunction (copy), Dialog (copy), View (copy), Button (copy), ButtonVariant (copy), getSponsoredDisclosureTranslationKey (copy), getSponsoredDisclosureNoUniverseTranslationKey (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseCreatorNameResult, UseCreatorNameResult2 = useCreatorName(p1.universeId)
 	local SponsoredUserCohort = p1.sponsoredUserCohort
-	local config = {
+	local Data = {
 		sponsoredDisclosureError = "Feature.GameDetails.Message.SponsoredDisclosure.Error",
 		whyThisAd = "Feature.GameDetails.Label.WhyThisAd",
 		adPreferences = "Feature.GameDetails.Message.AdPreferences",
 		sponsoredDisclosure = {
-			if SponsoredUserCohort == SponsoredUserCohortModule.UnderEighteen then "Feature.GameDetails.Message.SponsoredDisclosure.U18" elseif SponsoredUserCohort == SponsoredUserCohortModule.EighteenPlusPersonalized then "Feature.GameDetails.Message.SponsoredDisclosure.O18PersonalizedNoLink" elseif SponsoredUserCohort == SponsoredUserCohortModule.EighteenPlusNonPersonalized then "Feature.GameDetails.Message.SponsoredDisclosure.O18NonPersonalizedNoLink" else "Feature.GameDetails.Message.SponsoredDisclosure.U18",
+			getSponsoredDisclosureTranslationKey(SponsoredUserCohort),
 			CreatorName = UseCreatorNameResult,
 			PayerName = p1.payerName
 		}
@@ -134,14 +146,14 @@ return function(p1)
 	if FFlagLuaAppEnableNxMRoduxApportioning then
 		local SponsoredUserCohort1 = p1.sponsoredUserCohort
 		SponsoredDisclosureNoUniverse = {
-			if SponsoredUserCohort1 == SponsoredUserCohortModule.UnderEighteen then "Feature.GameDetails.Message.SponsoredDisclosureNoUniverse.U18" elseif SponsoredUserCohort1 == SponsoredUserCohortModule.EighteenPlusPersonalized then "Feature.GameDetails.Message.SponsoredDisclosureNoUniverse.O18PersonalizedNoLink" elseif SponsoredUserCohort1 == SponsoredUserCohortModule.EighteenPlusNonPersonalized then "Feature.GameDetails.Message.SponsoredDisclosureNoUniverse.O18NonPersonalNoLink" else "Feature.GameDetails.Message.SponsoredDisclosureNoUniverse.U18",
+			getSponsoredDisclosureNoUniverseTranslationKey(SponsoredUserCohort1),
 			PayerName = p1.payerName
 		}
 	else
 		SponsoredDisclosureNoUniverse = nil
 	end
-	config.sponsoredDisclosureNoUniverse = SponsoredDisclosureNoUniverse
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	Data.sponsoredDisclosureNoUniverse = SponsoredDisclosureNoUniverse
+	local UseLocalizationResult = UseLocalizationFunction(Data)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseDispatchResult (copy), CloseCentralOverlayFunction (upval)
 		UseDispatchResult(CloseCentralOverlayFunction())
@@ -149,18 +161,16 @@ return function(p1)
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: UseDispatchResult (copy), CloseCentralOverlayFunction (upval), AppPage (upval), FStringLuaAppAdPreferencesUrl (upval), UseLocalizationResult (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), NavigateDownFunction (upval)
 		UseDispatchResult(CloseCentralOverlayFunction())
-		local config = {
+		local Data = {
 			name = AppPage.GenericWebPage,
 			detail = FStringLuaAppAdPreferencesUrl,
 			extraProps = { title = UseLocalizationResult.adPreferences }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-			
-			return
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			UseDispatchResult(NavigateDownFunction(config))
+			UseDispatchResult(NavigateDownFunction(Data))
 		end
 	end, { UseDispatchResult, UseLocalizationResult.adPreferences })
 	

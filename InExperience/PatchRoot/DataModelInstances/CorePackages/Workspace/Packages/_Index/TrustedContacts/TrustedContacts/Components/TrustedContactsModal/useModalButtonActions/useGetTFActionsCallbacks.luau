@@ -1,8 +1,12 @@
-﻿local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
+
+local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
 local Parent = TrustedContacts.Parent
 local ReactModule = require(Parent.React)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local AppPage = require(Parent.RobloxAppEnums).AppPage
+local DataHydrationModule = require(Parent.DataHydration)
 local Contexts = require(Parent.SocialLuaAnalytics).Analytics.Enums.Contexts
 local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
 local UserProfilesModule = require(Parent.UserProfiles)
@@ -12,11 +16,12 @@ local EventNames = require(TrustedContacts.Analytics).EventNames
 local FFlagTCUpdateProfileCTAButton = require(Parent.SharedFlags).FFlagTCUpdateProfileCTAButton
 local FFlagTrustedFriendsLinkVPCModule = require(TrustedContacts.Flags.FFlagTrustedFriendsLinkVPC)
 local FFlagTFUpdateAnalyticsModule = require(TrustedContacts.Flags.FFlagTFUpdateAnalytics)
+local FFlagEnableTrustedFriendsWizardVPCPrologueModule = require(TrustedContacts.Flags.FFlagEnableTrustedFriendsWizardVPCPrologue)
 local FFlagLuaAppTrustedContactsVpcUseUfoModule = require(TrustedContacts.Flags.FFlagLuaAppTrustedContactsVpcUseUfo)
-local FFlagEnableAmpWizardVPCNavigationFix = require(TrustedContacts.Flags.FFlagEnableTrustedFriendsWizardVPCPrologue) and (AmpUpsellModule.GetFFlagEnableAmpVPCPrologue() and (AmpUpsellModule.GetFFlagEnableReusableVPCPrologue() and AmpUpsellModule.GetFFlagEnableAmpWizardVPCNavigationFix()))
+local FFlagEnableAmpWizardVPCNavigationFix = FFlagEnableTrustedFriendsWizardVPCPrologueModule and (AmpUpsellModule.GetFFlagEnableAmpVPCPrologue() and (AmpUpsellModule.GetFFlagEnableReusableVPCPrologue() and AmpUpsellModule.GetFFlagEnableAmpWizardVPCNavigationFix()))
 local FStringConnectionGraphCoreAmpNameSpace = require(Parent.SharedFlags).FStringConnectionGraphCoreAmpNameSpace
 local _ = require(TrustedContacts.Common.Types)
-local GetResult = require(Parent.DataHydration).TrustedConnections.TrustedConnectionsStore.get()
+local GetResult = DataHydrationModule.TrustedConnections.TrustedConnectionsStore.get()
 
 return function(TargetUserId, p1)
 	-- upvalues: UseNavigationFunction (copy), UseAppPolicyFunction (copy), UserProfilesModule (copy), UseLocalizationFunction (copy), FFlagEnableAmpWizardVPCNavigationFix (copy), ReactModule (copy), EventNames (copy), FFlagTCUpdateProfileCTAButton (copy), Contexts (copy), FStringConnectionGraphCoreAmpNameSpace (copy), FFlagLuaAppTrustedContactsVpcUseUfoModule (copy), AppPage (copy), FFlagTFUpdateAnalyticsModule (copy), GetResult (copy), FFlagTrustedFriendsLinkVPCModule (copy)
@@ -46,6 +51,19 @@ return function(TargetUserId, p1)
 		vpcRequired = if FFlagEnableAmpWizardVPCNavigationFix then "Feature.Friends.Label.AddFriendVPC" else nil
 	})
 	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), p1 (copy)
+		FireAnalyticsEventFunction(EventNames.TrustedFriendsModalOkClicked)
+		
+		if p1.onAcknowledged then
+			p1.onAcknowledged()
+		end
+		p1.closeModal()
+	end, {
+		p1.closeModal,
+		p1.onAcknowledged,
+		FireAnalyticsEventFunction
+	})
+	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), FFlagTCUpdateProfileCTAButton (upval), p1 (copy), FFlagEnableAmpWizardVPCNavigationFix (upval), TargetUserId (copy), Contexts (upval), FStringConnectionGraphCoreAmpNameSpace (upval), UseLocalizationResult (copy), FFlagLuaAppTrustedContactsVpcUseUfoModule (upval), UseNavigationResult (copy), AppPage (upval)
 		FireAnalyticsEventFunction(EventNames.TrustedFriendsVPCPrologueOpened)
 		local OnRequestAcceptedFunction = nil
@@ -61,7 +79,7 @@ return function(TargetUserId, p1)
 		local OpenAmpWizardFunction: (any) -> () = p1.openAmpWizard
 		
 		if FFlagEnableAmpWizardVPCNavigationFix then
-			local config = {
+			local Data = {
 				featureName = "TriggerTrustedFriendVPCRecourse",
 				usePrologue = true,
 				completionCallback = function()
@@ -99,9 +117,9 @@ return function(TargetUserId, p1)
 			DismissModalFunction()
 			
 			if FFlagLuaAppTrustedContactsVpcUseUfoModule then
-				p1.openVpc(config)
+				p1.openVpc(Data)
 			else
-				OpenAmpWizardFunction(config)
+				OpenAmpWizardFunction(Data)
 			end
 		else
 			UseNavigationResult.replace(AppPage.TrustedFriendsVPCPrologue, {
@@ -118,7 +136,7 @@ return function(TargetUserId, p1)
 		if FFlagEnableAmpWizardVPCNavigationFix then UseLocalizationResult else nil,
 		if FFlagLuaAppTrustedContactsVpcUseUfoModule then p1.openVpc else nil
 	})
-	local UseResult1 = ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: FFlagTFUpdateAnalyticsModule (upval), FireAnalyticsEventFunction (copy), EventNames (upval), p1 (copy), UseLocalizationResult (copy)
 		if FFlagTFUpdateAnalyticsModule then
 			FireAnalyticsEventFunction(EventNames.TCUpsellIsATrustedConnectionNowToastShown)
@@ -131,14 +149,113 @@ return function(TargetUserId, p1)
 		FireAnalyticsEventFunction,
 		p1.showToast
 	})
-	local UseResult2 = if FFlagTrustedFriendsLinkVPCModule then ReactModule.useCallback(function()
-		-- upvalues: FFlagTFUpdateAnalyticsModule (upval), FireAnalyticsEventFunction (copy), EventNames (upval), GetResult (upval), TargetUserId (copy), p1 (copy), UseResult (copy)
+	local UseResult3 = ReactModule.useCallback(function()
+		-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), p1 (copy)
+		FireAnalyticsEventFunction(EventNames.TCUpsellCancelClicked)
+		p1.closeModal()
+	end, { p1.closeModal, FireAnalyticsEventFunction })
+	local UseResult4 = ReactModule.useCallback(function()
+		-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), GetResult (upval), TargetUserId (copy), p1 (copy), Contexts (upval), UseAppPolicyResult (copy), UseLocalizationResult (copy)
+		FireAnalyticsEventFunction(EventNames.TCUpsellAddViaLinkClicked)
+		GetResult.createTrustedFriendLink(TargetUserId):andThen(function(Result)
+			-- upvalues: p1 (upval), Contexts (upval)
+			p1.shareUrl({
+				url = Result.responseBody.link,
+				context = Contexts.TCUpsellModal
+			})
+		end):andThen(function()
+			-- upvalues: p1 (upval)
+			return p1.onRequestSent and p1.onRequestSent()
+		end):andThen(function()
+			-- upvalues: UseAppPolicyResult (upval), p1 (upval), UseLocalizationResult (upval)
+			if not UseAppPolicyResult then
+				p1.showToast(UseLocalizationResult.linkCopiedToast)
+			end
+			p1.closeModal()
+		end):catch(function()
+			-- upvalues: p1 (upval)
+			p1.showGenericErrorModal()
+			p1.closeModal()
+		end)
+	end, {
+		p1.closeModal, p1.showGenericErrorModal, p1.onRequestSent,
+		FireAnalyticsEventFunction, TargetUserId, UseLocalizationResult,
+		UseAppPolicyResult, p1.shareUrl, p1.showToast
+	})
+	local UseResult5 = ReactModule.useCallback(function()
+		-- upvalues: FFlagTFUpdateAnalyticsModule (upval), FireAnalyticsEventFunction (copy), EventNames (upval), GetResult (upval), TargetUserId (copy), UseResult2 (copy), p1 (copy)
+		if FFlagTFUpdateAnalyticsModule then
+			FireAnalyticsEventFunction(EventNames.TCUpsellAcceptTrustedConnectionClicked)
+		end
+		GetResult.acceptTrustedConnectionRequest(TargetUserId):andThen(function()
+			-- upvalues: UseResult2 (upval)
+			UseResult2()
+		end):andThen(function()
+			-- upvalues: p1 (upval)
+			return p1.onRequestAccepted and p1.onRequestAccepted()
+		end):andThen(function()
+			-- upvalues: p1 (upval)
+			p1.closeModal()
+		end):catch(function()
+			-- upvalues: p1 (upval)
+			p1.showGenericErrorModal()
+		end)
+	end, { p1, TargetUserId, UseResult2, FireAnalyticsEventFunction })
+	local UseResult6 = ReactModule.useCallback(function()
+		-- upvalues: FFlagTFUpdateAnalyticsModule (upval), FireAnalyticsEventFunction (copy), EventNames (upval), GetResult (upval), TargetUserId (copy), p1 (copy), UseResult2 (copy), FFlagTCUpdateProfileCTAButton (upval)
 		if FFlagTFUpdateAnalyticsModule then
 			FireAnalyticsEventFunction(EventNames.TCUpsellAcceptTrustedConnectionClicked)
 		end
 		GetResult.addTrustedFriendFromLink(TargetUserId, p1.tokens or {}):andThen(function()
-			-- upvalues: UseResult (upval)
-			UseResult()
+			-- upvalues: UseResult2 (upval)
+			UseResult2()
+		end):andThen(if FFlagTCUpdateProfileCTAButton then function()
+			-- upvalues: p1 (upval)
+			return p1.onRequestAccepted and p1.onRequestAccepted()
+		end else nil):andThen(function()
+			-- upvalues: p1 (upval)
+			p1.closeModal()
+		end):catch(function()
+			-- upvalues: p1 (upval)
+			p1.showGenericErrorModal()
+		end)
+	end, { p1, TargetUserId, UseResult2, FireAnalyticsEventFunction })
+	local UseResult7 = ReactModule.useCallback(function()
+		-- upvalues: FFlagTFUpdateAnalyticsModule (upval), FireAnalyticsEventFunction (copy), EventNames (upval), GetResult (upval), TargetUserId (copy), p1 (copy), UseLocalizationResult (copy)
+		if FFlagTFUpdateAnalyticsModule then
+			FireAnalyticsEventFunction(EventNames.TCUpsellAddTrustedConnectionClicked)
+		end
+		GetResult.sendTrustedConnectionRequest(TargetUserId, if p1.sentFromQrCode then "qr" else nil):andThen(function()
+			-- upvalues: FFlagTFUpdateAnalyticsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval), p1 (upval), UseLocalizationResult (upval)
+			if not FFlagTFUpdateAnalyticsModule then
+				FireAnalyticsEventFunction(EventNames.TCUpsellAddTrustedConnectionClicked)
+			end
+			p1.showToast(UseLocalizationResult.trustedConnectionRequestSentToast)
+		end):andThen(function()
+			-- upvalues: p1 (upval)
+			return p1.onRequestSent and p1.onRequestSent()
+		end):andThen(function()
+			-- upvalues: p1 (upval)
+			p1.closeModal()
+		end):catch(function()
+			-- upvalues: p1 (upval)
+			p1.showGenericErrorModal()
+		end)
+	end, {
+		p1,
+		TargetUserId,
+		UseLocalizationResult,
+		FireAnalyticsEventFunction,
+		p1.showToast
+	})
+	local UseResult8 = if FFlagTrustedFriendsLinkVPCModule then ReactModule.useCallback(function()
+		-- upvalues: FFlagTFUpdateAnalyticsModule (upval), FireAnalyticsEventFunction (copy), EventNames (upval), GetResult (upval), TargetUserId (copy), p1 (copy), UseResult1 (copy)
+		if FFlagTFUpdateAnalyticsModule then
+			FireAnalyticsEventFunction(EventNames.TCUpsellAcceptTrustedConnectionClicked)
+		end
+		GetResult.addTrustedFriendFromLink(TargetUserId, p1.tokens or {}):andThen(function()
+			-- upvalues: UseResult1 (upval)
+			UseResult1()
 		end):catch(function()
 			-- upvalues: p1 (upval)
 			p1.showGenericErrorModal()
@@ -146,125 +263,19 @@ return function(TargetUserId, p1)
 	end, {
 		TargetUserId,
 		p1.tokens,
-		UseResult,
+		UseResult1,
 		p1.showGenericErrorModal,
 		FireAnalyticsEventFunction
 	}) else nil
 	
 	return {
-		onOkButtonPress = ReactModule.useCallback(function()
-			-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), p1 (copy)
-			FireAnalyticsEventFunction(EventNames.TrustedFriendsModalOkClicked)
-			
-			if p1.onAcknowledged then
-				p1.onAcknowledged()
-			end
-			p1.closeModal()
-		end, {
-			p1.closeModal,
-			p1.onAcknowledged,
-			FireAnalyticsEventFunction
-		}),
-		onOpenVPCProloguePress = UseResult,
-		onCancelButtonPress = ReactModule.useCallback(function()
-			-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), p1 (copy)
-			FireAnalyticsEventFunction(EventNames.TCUpsellCancelClicked)
-			p1.closeModal()
-		end, { p1.closeModal, FireAnalyticsEventFunction }),
-		onAcceptRequestReceived = ReactModule.useCallback(function()
-			-- upvalues: FFlagTFUpdateAnalyticsModule (upval), FireAnalyticsEventFunction (copy), EventNames (upval), GetResult (upval), TargetUserId (copy), UseResult1 (copy), p1 (copy)
-			if FFlagTFUpdateAnalyticsModule then
-				FireAnalyticsEventFunction(EventNames.TCUpsellAcceptTrustedConnectionClicked)
-			end
-			GetResult.acceptTrustedConnectionRequest(TargetUserId):andThen(function()
-				-- upvalues: UseResult1 (upval)
-				UseResult1()
-			end):andThen(function()
-				-- upvalues: p1 (upval)
-				return p1.onRequestAccepted and p1.onRequestAccepted()
-			end):andThen(function()
-				-- upvalues: p1 (upval)
-				p1.closeModal()
-			end):catch(function()
-				-- upvalues: p1 (upval)
-				p1.showGenericErrorModal()
-			end)
-		end, { p1, TargetUserId, UseResult1, FireAnalyticsEventFunction }),
-		onAddTrustedFriendFromLink = ReactModule.useCallback(function()
-			-- upvalues: FFlagTFUpdateAnalyticsModule (upval), FireAnalyticsEventFunction (copy), EventNames (upval), GetResult (upval), TargetUserId (copy), p1 (copy), UseResult1 (copy), FFlagTCUpdateProfileCTAButton (upval)
-			if FFlagTFUpdateAnalyticsModule then
-				FireAnalyticsEventFunction(EventNames.TCUpsellAcceptTrustedConnectionClicked)
-			end
-			GetResult.addTrustedFriendFromLink(TargetUserId, p1.tokens or {}):andThen(function()
-				-- upvalues: UseResult1 (upval)
-				UseResult1()
-			end):andThen(if FFlagTCUpdateProfileCTAButton then function()
-				-- upvalues: p1 (upval)
-				return p1.onRequestAccepted and p1.onRequestAccepted()
-			end else nil):andThen(function()
-				-- upvalues: p1 (upval)
-				p1.closeModal()
-			end):catch(function()
-				-- upvalues: p1 (upval)
-				p1.showGenericErrorModal()
-			end)
-		end, { p1, TargetUserId, UseResult1, FireAnalyticsEventFunction }),
-		onSendTrustedConnectionRequest = ReactModule.useCallback(function()
-			-- upvalues: FFlagTFUpdateAnalyticsModule (upval), FireAnalyticsEventFunction (copy), EventNames (upval), GetResult (upval), TargetUserId (copy), p1 (copy), UseLocalizationResult (copy)
-			if FFlagTFUpdateAnalyticsModule then
-				FireAnalyticsEventFunction(EventNames.TCUpsellAddTrustedConnectionClicked)
-			end
-			GetResult.sendTrustedConnectionRequest(TargetUserId, if p1.sentFromQrCode then "qr" else nil):andThen(function()
-				-- upvalues: FFlagTFUpdateAnalyticsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval), p1 (upval), UseLocalizationResult (upval)
-				if not FFlagTFUpdateAnalyticsModule then
-					FireAnalyticsEventFunction(EventNames.TCUpsellAddTrustedConnectionClicked)
-				end
-				p1.showToast(UseLocalizationResult.trustedConnectionRequestSentToast)
-			end):andThen(function()
-				-- upvalues: p1 (upval)
-				return p1.onRequestSent and p1.onRequestSent()
-			end):andThen(function()
-				-- upvalues: p1 (upval)
-				p1.closeModal()
-			end):catch(function()
-				-- upvalues: p1 (upval)
-				p1.showGenericErrorModal()
-			end)
-		end, {
-			p1,
-			TargetUserId,
-			UseLocalizationResult,
-			FireAnalyticsEventFunction,
-			p1.showToast
-		}),
-		onAddViaLinkButtonPress = ReactModule.useCallback(function()
-			-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), GetResult (upval), TargetUserId (copy), p1 (copy), Contexts (upval), UseAppPolicyResult (copy), UseLocalizationResult (copy)
-			FireAnalyticsEventFunction(EventNames.TCUpsellAddViaLinkClicked)
-			GetResult.createTrustedFriendLink(TargetUserId):andThen(function(Result)
-				-- upvalues: p1 (upval), Contexts (upval)
-				p1.shareUrl({
-					url = Result.responseBody.link,
-					context = Contexts.TCUpsellModal
-				})
-			end):andThen(function()
-				-- upvalues: p1 (upval)
-				return p1.onRequestSent and p1.onRequestSent()
-			end):andThen(function()
-				-- upvalues: UseAppPolicyResult (upval), p1 (upval), UseLocalizationResult (upval)
-				if not UseAppPolicyResult then
-					p1.showToast(UseLocalizationResult.linkCopiedToast)
-				end
-				p1.closeModal()
-			end):catch(function()
-				-- upvalues: p1 (upval)
-				p1.showGenericErrorModal()
-				p1.closeModal()
-			end)
-		end, {
-			p1.closeModal, p1.showGenericErrorModal, p1.onRequestSent,
-			FireAnalyticsEventFunction, TargetUserId, UseLocalizationResult,
-			UseAppPolicyResult, p1.shareUrl, p1.showToast
-		}),
-		onAddTrustedFriendFromLinkWithVPC = if FFlagTrustedFriendsLinkVPCModule then UseResult2 else nil
+		onOkButtonPress = UseResult,
+		onOpenVPCProloguePress = UseResult1,
+		onCancelButtonPress = UseResult3,
+		onAcceptRequestReceived = UseResult5,
+		onAddTrustedFriendFromLink = UseResult6,
+		onSendTrustedConnectionRequest = UseResult7,
+		onAddViaLinkButtonPress = UseResult4,
+		onAddTrustedFriendFromLinkWithVPC = if FFlagTrustedFriendsLinkVPCModule then UseResult8 else nil
 	}
 end

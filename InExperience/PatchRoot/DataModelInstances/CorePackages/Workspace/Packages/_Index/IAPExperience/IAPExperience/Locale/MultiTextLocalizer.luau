@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local RoactModule = require(Parent.Roact)
 local TModule = require(Parent.t)
 local LocaleRoactContextModule = require(script.Parent.LocaleRoactContext)
@@ -12,8 +15,8 @@ return function(p1)
 	-- upvalues: StrictInterfaceResult (copy), StrictInterfaceResult1 (copy), RoactModule (copy), LocaleRoactContextModule (copy)
 	assert(StrictInterfaceResult(p1))
 	
-	for _, key in pairs(p1.keys) do
-		assert(StrictInterfaceResult1(key))
+	for _, Key in pairs(p1.keys) do
+		assert(StrictInterfaceResult1(Key))
 	end
 	local RenderFunction = p1.render
 	
@@ -22,8 +25,8 @@ return function(p1)
 			-- upvalues: p1 (copy), RenderFunction (copy)
 			local FormatResults = {}
 			
-			for i, key in pairs(p1.keys) do
-				FormatResults[i] = p2:Format(key.key, key.params)
+			for i, Key in pairs(p1.keys) do
+				FormatResults[i] = p2:Format(Key.key, Key.params)
 			end
 			return RenderFunction(FormatResults)
 		end

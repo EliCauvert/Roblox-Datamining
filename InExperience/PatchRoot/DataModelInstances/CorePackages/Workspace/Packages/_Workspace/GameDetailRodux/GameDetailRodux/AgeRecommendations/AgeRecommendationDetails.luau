@@ -1,8 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("GameDetailRodux").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script:FindFirstAncestor("GameDetailRodux").Parent
 local DashModule = require(Parent.Dash)
 local TModule = require(Parent.t)
 local ResultModule = require(Parent.Result)
-local AgeRecommendationDetailsModule = {
+local Module = {
 	new = function()
 		return {}
 	end,
@@ -36,14 +39,14 @@ local AgeRecommendationDetailsModule = {
 	})
 }
 
-function AgeRecommendationDetailsModule.mock(p1)
-	-- upvalues: AgeRecommendationDetailsModule (copy), DashModule (copy)
-	local P0 = p1 or {}
-	local NewAgeRecommendationDetails = AgeRecommendationDetailsModule.new()
-	NewAgeRecommendationDetails.summary = {
+function Module.mock(p1)
+	-- upvalues: Module (copy), DashModule (copy)
+	local p2 = p1 or {}
+	local NewModule = Module.new()
+	NewModule.summary = {
 		ageRecommendation = { displayName = "13+", minimumAge = 13 }
 	}
-	NewAgeRecommendationDetails.descriptorUsages = {
+	NewModule.descriptorUsages = {
 		[1] = {
 			name = "blood",
 			descriptor = {
@@ -77,14 +80,22 @@ function AgeRecommendationDetailsModule.mock(p1)
 			}
 		}
 	}
-	local JoinDeepResult = DashModule.joinDeep(NewAgeRecommendationDetails, P0)
+	local JoinDeepResult = DashModule.joinDeep(NewModule, p2)
 	
-	return if AgeRecommendationDetailsModule.validateModel(JoinDeepResult) then JoinDeepResult else error("AgeRecommendationDetails mockData is invalid")
+	if Module.validateModel(JoinDeepResult) then
+		return JoinDeepResult
+	else
+		return error("AgeRecommendationDetails mockData is invalid")
+	end
 end
 
-function AgeRecommendationDetailsModule.fromJsonData(p1)
-	-- upvalues: AgeRecommendationDetailsModule (copy), ResultModule (copy), DashModule (copy)
-	return if AgeRecommendationDetailsModule.validateModel(p1) then ResultModule.success((DashModule.joinDeep(AgeRecommendationDetailsModule.new(), p1))) else ResultModule.error("AgeRecommendationDetails.fromJsonData expects a valid moderation JSON response")
+function Module.fromJsonData(p1)
+	-- upvalues: Module (copy), ResultModule (copy), DashModule (copy)
+	if Module.validateModel(p1) then
+		return ResultModule.success((DashModule.joinDeep(Module.new(), p1)))
+	else
+		return ResultModule.error("AgeRecommendationDetails.fromJsonData expects a valid moderation JSON response")
+	end
 end
 
-return AgeRecommendationDetailsModule
+return Module

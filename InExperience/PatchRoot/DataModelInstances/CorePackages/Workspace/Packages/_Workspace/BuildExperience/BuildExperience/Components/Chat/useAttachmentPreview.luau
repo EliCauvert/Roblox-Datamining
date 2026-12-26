@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -17,7 +20,7 @@ local PickedTextFileAttachmentModule = require(BuildExperience.Chat.pickedTextFi
 local GetChatImageContentModule = require(BuildExperience.Chat.getChatImageContent)
 local ReleaseFocusedTextBoxModule = require(BuildExperience.utils.releaseFocusedTextBox)
 
-local function _(SheetId, Title, Text)
+local function createTextPreview(SheetId, Title, Text)
 	-- upvalues: ReactModule (copy), ChatTextAttachmentPreviewSheetModule (copy)
 	return {
 		sheetId = SheetId,
@@ -33,7 +36,7 @@ local function _(SheetId, Title, Text)
 	}
 end
 
-local _ = function(Image, AspectRatio)
+local function createImagePreview(Image, AspectRatio)
 	-- upvalues: ReactModule (copy), ChatImageAttachmentPreviewSheetModule (copy)
 	return {
 		sheetId = "ImagePreview",
@@ -49,7 +52,7 @@ local _ = function(Image, AspectRatio)
 	}
 end
 
-local _ = function(p1, p2, p3)
+local function createOpenPreview(p1, p2, p3)
 	-- upvalues: ReleaseFocusedTextBoxModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy)
 	return if p1 == nil then nil else function()
 		-- upvalues: ReleaseFocusedTextBoxModule (upval), p2 (copy), p1 (copy), FFlagBuildChatAttachmentTelemetryModule (upval), p3 (copy)
@@ -62,7 +65,7 @@ local _ = function(p1, p2, p3)
 	end
 end
 
-local _ = function(p1, p2, p3)
+local function logsPreviewOpen(p1, p2, p3)
 	-- upvalues: AttachmentTelemetryModule (copy)
 	return if p1 == nil then nil else function()
 		-- upvalues: AttachmentTelemetryModule (upval), p2 (copy), p3 (copy), p1 (copy)
@@ -83,14 +86,14 @@ return function(p1, p2)
 			-- upvalues: PastedTextAttachmentModule (upval), PickedTextFileAttachmentModule (upval), UseLocalizationResult (copy), ReactModule (upval), ChatTextAttachmentPreviewSheetModule (upval), FFlagBuildChatPreviewImagesModule (upval), UseStateResult2 (copy), FFlagBuildChatAttachmentTelemetryModule (upval), p2 (copy), UseContextResult (copy), GetAttachmentEventParametersModule (upval), AttachmentTelemetryModule (upval), ReleaseFocusedTextBoxModule (upval)
 			local PastedText = PastedTextAttachmentModule.getPastedText(p3)
 			local FileName = PickedTextFileAttachmentModule.getFileName(p3)
-			local config = nil
+			local Data = nil
 			
 			if PastedText == nil then
 				if FileName == nil or p3.type ~= "resource" then
-					config = nil
+					Data = nil
 				else
 					local Text = p3.resource.text
-					config = {
+					Data = {
 						sheetId = "PickedFilePreview",
 						renderSheet = function(OnClose, TestId)
 							-- upvalues: ReactModule (upval), ChatTextAttachmentPreviewSheetModule (upval), Text (copy), FileName (copy)
@@ -105,7 +108,7 @@ return function(p1, p2)
 				end
 			else
 				local PastedTextTitle = UseLocalizationResult.pastedTextTitle
-				config = {
+				Data = {
 					sheetId = "PastedTextPreview",
 					renderSheet = function(OnClose, TestId)
 						-- upvalues: ReactModule (upval), ChatTextAttachmentPreviewSheetModule (upval), PastedText (copy), PastedTextTitle (copy)
@@ -119,10 +122,10 @@ return function(p1, p2)
 				}
 			end
 			if not FFlagBuildChatPreviewImagesModule then
-				return if config == nil then nil else function()
-					-- upvalues: ReleaseFocusedTextBoxModule (upval), UseStateResult2 (upval), config (copy)
+				return if Data == nil then nil else function()
+					-- upvalues: ReleaseFocusedTextBoxModule (upval), UseStateResult2 (upval), Data (copy)
 					ReleaseFocusedTextBoxModule()
-					UseStateResult2(config)
+					UseStateResult2(Data)
 				end
 			end
 			local v1 = nil
@@ -139,10 +142,10 @@ return function(p1, p2)
 			else
 				v1 = nil
 			end
-			return if config == nil then nil else function()
-				-- upvalues: ReleaseFocusedTextBoxModule (upval), UseStateResult2 (copy), config (copy), FFlagBuildChatAttachmentTelemetryModule (upval), v1 (copy)
+			return if Data == nil then nil else function()
+				-- upvalues: ReleaseFocusedTextBoxModule (upval), UseStateResult2 (copy), Data (copy), FFlagBuildChatAttachmentTelemetryModule (upval), v1 (copy)
 				ReleaseFocusedTextBoxModule()
-				UseStateResult2(config)
+				UseStateResult2(Data)
 				
 				if FFlagBuildChatAttachmentTelemetryModule and v1 ~= nil then
 					v1()
@@ -152,13 +155,13 @@ return function(p1, p2)
 		getOpenImagePreview = if FFlagBuildChatPreviewImagesModule then function(p3)
 			-- upvalues: GetChatImageContentModule (upval), ReactModule (upval), ChatImageAttachmentPreviewSheetModule (upval), UseStateResult2 (copy), FFlagBuildChatAttachmentTelemetryModule (upval), p2 (copy), UseContextResult (copy), GetAttachmentEventParametersModule (upval), AttachmentTelemetryModule (upval), ReleaseFocusedTextBoxModule (upval)
 			local ChatImageContentModule = GetChatImageContentModule(p3)
-			local config = nil
+			local Data = nil
 			
 			if ChatImageContentModule == nil then
-				config = nil
+				Data = nil
 			else
 				local AspectRatio = p3.aspectRatio
-				config = {
+				Data = {
 					sheetId = "ImagePreview",
 					renderSheet = function(OnClose, TestId)
 						-- upvalues: ReactModule (upval), ChatImageAttachmentPreviewSheetModule (upval), ChatImageContentModule (copy), AspectRatio (copy)
@@ -185,10 +188,10 @@ return function(p1, p2)
 			else
 				Callback = nil
 			end
-			return if config == nil then nil else function()
-				-- upvalues: ReleaseFocusedTextBoxModule (upval), UseStateResult2 (copy), config (copy), FFlagBuildChatAttachmentTelemetryModule (upval), Callback (copy)
+			return if Data == nil then nil else function()
+				-- upvalues: ReleaseFocusedTextBoxModule (upval), UseStateResult2 (copy), Data (copy), FFlagBuildChatAttachmentTelemetryModule (upval), Callback (copy)
 				ReleaseFocusedTextBoxModule()
-				UseStateResult2(config)
+				UseStateResult2(Data)
 				
 				if FFlagBuildChatAttachmentTelemetryModule and Callback ~= nil then
 					Callback()

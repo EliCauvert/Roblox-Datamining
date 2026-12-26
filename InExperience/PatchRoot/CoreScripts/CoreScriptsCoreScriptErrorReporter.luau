@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local ScriptContext = game:GetService("ScriptContext")
 local CoreScriptErrorCounterIgnoreReporterSampling = game:DefineFastFlag("CoreScriptErrorCounterIgnoreReporterSampling", false)
@@ -19,16 +22,16 @@ game:DefineFastInt("CoreScriptBacktraceRepeatedErrorRateLimitCount", 5)
 game:DefineFastInt("CoreScriptBacktraceRepeatedErrorRateLimitPeriod", 60)
 game:DefineFastInt("CoreScriptBacktraceRepeatedErrorRateLimitProcessIntervalTenths", 10)
 local CoreScriptSentryDsn = game:DefineFastString("CoreScriptSentryDsn", "")
-local CoreScriptSentryRolloutPercentage: number = game:DefineFastInt("CoreScriptSentryRolloutPercentage", 0)
+local CoreScriptSentryRolloutPercentage = game:DefineFastInt("CoreScriptSentryRolloutPercentage", 0)
 
-local function _(): boolean
+local function CanReportCoreScriptSentry(): boolean --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: CoreScriptSentryRolloutPercentage (copy)
 	return math.random(1, 100) <= math.clamp(CoreScriptSentryRolloutPercentage, 0, 100)
 end
 
-local IsRandomValueBelow: boolean = CoreScriptSentryDsn ~= "" and math.random(1, 100) <= math.clamp(CoreScriptSentryRolloutPercentage, 0, 100)
+local Enabled: boolean = CoreScriptSentryDsn ~= "" and (if CanReportCoreScriptSentry() then true else false)
 
-if IsRandomValueBelow or CoreScriptErrorCounterIgnoreReporterSampling then
+if Enabled or CoreScriptErrorCounterIgnoreReporterSampling then
 	local CoreScriptReportProcessorModule, CoreScriptReportProcessorModule2 = CreateCoreScriptReportProcessorModule()
 	local NewPiiFilter = PiiFilterModule.new({
 		eraseTimeout = game:GetFastInt("CoreScriptBacktracePIIFilterEraseTimeoutSeconds")
@@ -49,7 +52,7 @@ if IsRandomValueBelow or CoreScriptErrorCounterIgnoreReporterSampling then
 	local NewSessionWithErrorReporter = SessionWithErrorReporter.new(LuaCoreScriptsSessionWithErrorConfigModule, 300, nil)
 	local Reporters = {}
 	
-	if IsRandomValueBelow then
+	if Enabled then
 		local CoreScriptSentryReporterModule = CreateCoreScriptSentryReporterModule({
 			dsn = CoreScriptSentryDsn,
 			processErrorReportMethod = CoreScriptReportProcessorModule
@@ -83,7 +86,7 @@ if IsRandomValueBelow or CoreScriptErrorCounterIgnoreReporterSampling then
 			end
 		end)
 	end
-	if IsRandomValueBelow then
-		CoreScriptReportProcessorModule2.ServerVersion = RobloxReplicatedStorage:WaitForChild("GetServerVersion", 1e999):InvokeServer()
+	if Enabled then
+		CoreScriptReportProcessorModule2.ServerVersion = RobloxReplicatedStorage:WaitForChild("GetServerVersion", math.huge):InvokeServer()
 	end
 end

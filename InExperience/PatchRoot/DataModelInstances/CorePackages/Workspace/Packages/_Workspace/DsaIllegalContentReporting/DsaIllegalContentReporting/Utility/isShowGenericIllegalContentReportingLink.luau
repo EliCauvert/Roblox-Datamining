@@ -1,4 +1,7 @@
-﻿local LocalizationService = game:GetService("LocalizationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local LocalizationService = game:GetService("LocalizationService")
 local Players = game:GetService("Players")
 local EnableGenericIllegalContentReporting3 = game:DefineFastFlag("EnableGenericIllegalContentReporting3", false)
 local CountriesWithGenericIllegalContentReporting2 = game:DefineFastString("CountriesWithGenericIllegalContentReporting2", "AT,BE,BG,CY,CZ,DE,DK,EE,ES,FI,FR,GR,HR,HU,IE,IT,LT,LU,LV,MT,NL,PL,PT,RO,SE,SI,SK,GB,AU")
@@ -15,8 +18,8 @@ if EnableGenericIllegalContentReporting3 then
 		local Success, Result = pcall(LocalizationService.GetCountryRegionForPlayerAsync, LocalizationService, LocalPlayer)
 		
 		if not Success then return end
-		for _, value in ipairs((CountriesWithGenericIllegalContentReporting2:split(","))) do
-			if Result == value then
+		for _, Value in ipairs((CountriesWithGenericIllegalContentReporting2:split(","))) do
+			if Result == Value then
 				Flag = true
 				break
 			end

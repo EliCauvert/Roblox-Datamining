@@ -1,4 +1,7 @@
-﻿local AvatarEditorService = game:GetService("AvatarEditorService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local AvatarEditorService = game:GetService("AvatarEditorService")
 local PromiseModule = require(game:GetService("CorePackages").Packages.Promise)
 
 return function(ItemIds)
@@ -17,8 +20,8 @@ return function(ItemIds)
 		end
 		local Names = {}
 		
-		for _, value in ipairs(Result) do
-			Names[value.Id] = value.Name
+		for _, Value in ipairs(Result) do
+			Names[Value.Id] = Value.Name
 		end
 		Callback1(Names)
 	end)

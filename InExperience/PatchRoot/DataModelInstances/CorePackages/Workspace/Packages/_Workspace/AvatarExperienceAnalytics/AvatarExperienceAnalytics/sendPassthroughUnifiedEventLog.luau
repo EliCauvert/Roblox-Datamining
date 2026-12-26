@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
 local CryoModule = require(Parent.Cryo)
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local UnifiedLoggingSurface = require(Parent.AvatarExperienceNavigation).Enums.UnifiedLoggingSurface
@@ -8,7 +11,7 @@ local SendUnifiedEventLogModule = require(script.Parent.sendUnifiedEventLog)
 local SendUnifiedEventLogForInstanceModule = require(script.Parent.sendUnifiedEventLogForInstance)
 local FFlagAXUnifiedEventStrictPayloads = require(Parent.AvatarExperienceFlags).FFlagAXUnifiedEventStrictPayloads
 
-local function _(p1)
+local function toUnifiedEventFields(p1)
 	return p1
 end
 

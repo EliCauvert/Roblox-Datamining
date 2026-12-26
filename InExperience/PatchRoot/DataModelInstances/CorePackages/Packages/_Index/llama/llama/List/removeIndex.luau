@@ -1,18 +1,21 @@
-﻿local ToSetModule = require(script.Parent.toSet)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local ToSetModule = require(script.Parent.toSet)
 
 return function(p1, ...)
 	-- upvalues: ToSetModule (copy)
 	local ValueType = type(p1)
 	assert(ValueType == "table", "expected a table for first argument, got " .. ValueType)
-	local t = {}
+	local T = {}
 	local SetModule = ToSetModule({ ... })
-	local Count = 1
+	local Index = 1
 	
 	for i = 1, #p1 do
 		if not SetModule[i] then
-			t[Count] = p1[i]
-			Count += 1
+			T[Index] = p1[i]
+			Index += 1
 		end
 	end
-	return t
+	return T
 end

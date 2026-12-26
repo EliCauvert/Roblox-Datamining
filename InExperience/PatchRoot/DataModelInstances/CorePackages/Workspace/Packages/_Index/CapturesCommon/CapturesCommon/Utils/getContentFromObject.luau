@@ -1,3 +1,10 @@
-﻿return function(p1)
-	return if typeof(p1) == "Object" then Content.fromObject(p1) else Content.none
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+return function(p1)
+	if typeof(p1) == "Object" then
+		return Content.fromObject(p1)
+	else
+		return Content.none
+	end
 end

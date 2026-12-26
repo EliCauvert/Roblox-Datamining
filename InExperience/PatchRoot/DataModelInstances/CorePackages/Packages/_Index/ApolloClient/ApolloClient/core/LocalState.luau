@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -6,11 +9,11 @@ local Object = LuauPolyfillModule.Object
 local Boolean = LuauPolyfillModule.Boolean
 local String = LuauPolyfillModule.String
 local PromiseModule = require(Parent1.Promise)
-local NULL = require(Parent.utilities.globals.null).NULL
-local LocalStateModule = {}
+local Null = require(Parent.utilities.globals.null).NULL
+local Module = {}
 local GraphQLModule = require(Parent1.GraphQL)
 local VisitFunction = GraphQLModule.visit
-local BREAK = GraphQLModule.BREAK
+local Break = GraphQLModule.BREAK
 local InvariantFunction = require(Parent.jsutils.invariant).invariant
 local _ = require(script.Parent.Parent.cache)
 local UtilitiesModule = require(script.Parent.Parent.utilities)
@@ -31,30 +34,30 @@ local _ = require(script.Parent.ApolloClient_types)
 local _ = require(script.Parent.types)
 local _ = require(script.Parent.Parent.link.core)
 local CacheSlot = require(script.Parent.Parent.cache).cacheSlot
-local Module = {}
-Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
-function Module.new(p1)
-	-- upvalues: Module (copy)
-	local self = setmetatable({}, Module)
+function Module1.new(p1)
+	-- upvalues: Module1 (copy)
+	local Meta = setmetatable({}, Module1)
 	local Client = p1.client
 	local Resolvers = p1.resolvers
 	local FragmentMatcher = p1.fragmentMatcher
-	self.cache = p1.cache
+	Meta.cache = p1.cache
 	
 	if Client ~= nil then
-		self.client = Client
+		Meta.client = Client
 	end
 	if Resolvers ~= nil then
-		self:addResolvers(Resolvers)
+		Meta:addResolvers(Resolvers)
 	end
 	if FragmentMatcher ~= nil then
-		self:setFragmentMatcher(FragmentMatcher)
+		Meta:setFragmentMatcher(FragmentMatcher)
 	end
-	return self
+	return Meta
 end
 
-function Module:addResolvers(Resolvers)
+function Module1:addResolvers(Resolvers)
 	-- upvalues: Boolean (copy), Array (copy), MergeDeepFunction (copy)
 	self.resolvers = Boolean.toJSBoolean(self.resolvers) and self.resolvers or {}
 	
@@ -63,56 +66,58 @@ function Module:addResolvers(Resolvers)
 			-- upvalues: self (copy), MergeDeepFunction (upval)
 			self.resolvers = MergeDeepFunction(self.resolvers, p1)
 		end)
-		
-		return
 	else
 		self.resolvers = MergeDeepFunction(self.resolvers, Resolvers)
 	end
 end
 
-function Module:setResolvers(p1)
+function Module1:setResolvers(p1)
 	self.resolvers = {}
 	self:addResolvers(p1)
 end
 
-function Module:getResolvers()
+function Module1:getResolvers()
 	-- upvalues: Boolean (copy)
 	return Boolean.toJSBoolean(self.resolvers) and self.resolvers or {}
 end
 
-function Module.runResolvers(p1, p2)
+function Module1:runResolvers(p1)
 	-- upvalues: Boolean (copy), Object (copy), PromiseModule (copy)
-	local Document = p2.document
-	local RemoteResult = p2.remoteResult
-	local Context = p2.context
-	local Variables = p2.variables
-	local OnlyRunForcedResolvers = p2.onlyRunForcedResolvers ~= nil and p2.onlyRunForcedResolvers
+	local Document = p1.document
+	local RemoteResult = p1.remoteResult
+	local Context = p1.context
+	local Variables = p1.variables
+	local OnlyRunForcedResolvers = p1.onlyRunForcedResolvers ~= nil and p1.onlyRunForcedResolvers
 	
-	return if Boolean.toJSBoolean(Document) then p1:resolveDocument(Document, RemoteResult.data, Context, Variables, p1.fragmentMatcher, OnlyRunForcedResolvers):andThen(function(Result)
-		-- upvalues: Object (upval), RemoteResult (copy)
-		return Object.assign({}, RemoteResult, { data = Result.result })
-	end) else PromiseModule.resolve(RemoteResult)
+	if Boolean.toJSBoolean(Document) then
+		return self:resolveDocument(Document, RemoteResult.data, Context, Variables, self.fragmentMatcher, OnlyRunForcedResolvers):andThen(function(Result)
+			-- upvalues: Object (upval), RemoteResult (copy)
+			return Object.assign({}, RemoteResult, { data = Result.result })
+		end)
+	else
+		return PromiseModule.resolve(RemoteResult)
+	end
 end
 
-function Module:setFragmentMatcher(FragmentMatcher)
+function Module1:setFragmentMatcher(FragmentMatcher)
 	self.fragmentMatcher = FragmentMatcher
 end
 
-function Module:getFragmentMatcher()
+function Module1:getFragmentMatcher()
 	return self.fragmentMatcher
 end
 
-function Module.clientQuery(p1, p2)
-	-- upvalues: HasDirectivesFunction (copy), Boolean (copy), NULL (copy)
-	return if HasDirectivesFunction({ "client" }, p2) and Boolean.toJSBoolean(p1.resolvers) then p2 else NULL
+function Module1.clientQuery(p1, p2)
+	-- upvalues: HasDirectivesFunction (copy), Boolean (copy), Null (copy)
+	return if HasDirectivesFunction({ "client" }, p2) and Boolean.toJSBoolean(p1.resolvers) then p2 else Null
 end
 
-function Module:serverQuery(p1)
+function Module1:serverQuery(p1)
 	-- upvalues: RemoveClientSetsFromDocumentFunction (copy)
 	return RemoveClientSetsFromDocumentFunction(p1)
 end
 
-function Module:prepareContext(p1)
+function Module1:prepareContext(p1)
 	-- upvalues: Object (copy)
 	local Cache = self.cache
 	
@@ -125,7 +130,7 @@ function Module:prepareContext(p1)
 	})
 end
 
-function Module:addExportedVariables(p1, Variables, p2)
+function Module1:addExportedVariables(p1, Variables, p2)
 	-- upvalues: Boolean (copy), Object (copy), PromiseModule (copy)
 	if Variables == nil then
 		Variables = {}
@@ -145,20 +150,20 @@ function Module:addExportedVariables(p1, Variables, p2)
 	end
 end
 
-function Module:shouldForceResolvers(Field): boolean
-	-- upvalues: VisitFunction (copy), Boolean (copy), Array (copy), BREAK (copy)
+function Module1:shouldForceResolvers(Field): boolean
+	-- upvalues: VisitFunction (copy), Boolean (copy), Array (copy), Break (copy)
 	local SomeResult = false
 	VisitFunction(Field, {
 		Directive = {
 			enter = function(_, p1)
-				-- upvalues: Boolean (upval), SomeResult (ref), Array (upval), BREAK (upval)
+				-- upvalues: Boolean (upval), SomeResult (ref), Array (upval), Break (upval)
 				if p1.name.value == "client" and Boolean.toJSBoolean(p1.arguments) then
 					SomeResult = Array.some(p1.arguments, function(p2): boolean
 						return p2.name.value == "always" and p2.value.kind == "BooleanValue" and p2.value.value == true
 					end)
 					
 					if SomeResult then
-						return BREAK
+						return Break
 					end
 				end
 				return nil
@@ -169,7 +174,7 @@ function Module:shouldForceResolvers(Field): boolean
 	return SomeResult
 end
 
-function Module:buildRootValueFromCache(p1, Variables)
+function Module1:buildRootValueFromCache(p1, Variables)
 	-- upvalues: BuildQueryFromSelectionSetFunction (copy)
 	return self.cache:diff({
 		returnPartialData = true,
@@ -179,7 +184,7 @@ function Module:buildRootValueFromCache(p1, Variables)
 	}).result
 end
 
-function Module:resolveDocument(Document, p1, Context, Variables, FragmentMatcher: () -> boolean, OnlyRunForcedResolvers: boolean)
+function Module1:resolveDocument(Document, p1, Context, Variables, FragmentMatcher: () -> boolean, OnlyRunForcedResolvers: boolean)
 	-- upvalues: GetMainDefinitionFunction (copy), GetFragmentDefinitionsFunction (copy), CreateFragmentMapFunction (copy), Boolean (copy), String (copy), Object (copy)
 	if Context == nil then
 		Context = {}
@@ -197,7 +202,7 @@ function Module:resolveDocument(Document, p1, Context, Variables, FragmentMatche
 	end
 	local MainDefinition = GetMainDefinitionFunction(Document)
 	local Operation: string = MainDefinition.operation
-	local config = {
+	local Data = {
 		fragmentMap = CreateFragmentMapFunction((GetFragmentDefinitionsFunction(Document))),
 		context = Object.assign({}, Context, { cache = self.cache, client = self.client }),
 		variables = Variables,
@@ -207,29 +212,29 @@ function Module:resolveDocument(Document, p1, Context, Variables, FragmentMatche
 		onlyRunForcedResolvers = OnlyRunForcedResolvers
 	}
 	
-	return self:resolveSelectionSet(MainDefinition.selectionSet, p1, config):andThen(function(Result)
-		-- upvalues: config (copy)
+	return self:resolveSelectionSet(MainDefinition.selectionSet, p1, Data):andThen(function(Result)
+		-- upvalues: Data (copy)
 		return {
 			result = Result,
-			exportedVariables = config.exportedVariables
+			exportedVariables = Data.exportedVariables
 		}
 	end)
 end
 
-function Module.resolveSelectionSet(p1, SelectionSet, NULL, p2)
+function Module1.resolveSelectionSet(p1, SelectionSet, Null, p2)
 	-- upvalues: Boolean (copy), ShouldIncludeFunction (copy), PromiseModule (copy), IsFieldFunction (copy), ResultKeyNameFromFieldFunction (copy), IsInlineFragmentFunction (copy), InvariantFunction (copy), Array (copy), MergeDeepArrayFunction (copy)
 	local FragmentMap = p2.fragmentMap
 	local Context = p2.context
 	local Variables = p2.variables
-	local List = { NULL }
+	local List = { Null }
 	
 	return PromiseModule.all(Array.map(SelectionSet.selections, function(Field)
-		-- upvalues: Boolean (upval), ShouldIncludeFunction (upval), Variables (copy), PromiseModule (upval), IsFieldFunction (upval), p1 (copy), NULL (copy), p2 (copy), List (copy), ResultKeyNameFromFieldFunction (upval), IsInlineFragmentFunction (upval), FragmentMap (copy), InvariantFunction (upval), Context (copy)
+		-- upvalues: Boolean (upval), ShouldIncludeFunction (upval), Variables (copy), PromiseModule (upval), IsFieldFunction (upval), p1 (copy), Null (copy), p2 (copy), List (copy), ResultKeyNameFromFieldFunction (upval), IsInlineFragmentFunction (upval), FragmentMap (copy), InvariantFunction (upval), Context (copy)
 		if not Boolean.toJSBoolean(ShouldIncludeFunction(Field, Variables)) then
 			return PromiseModule.resolve(nil)
 		end
 		if IsFieldFunction(Field) then
-			return p1:resolveField(Field, NULL, p2):andThen(function(Result)
+			return p1:resolveField(Field, Null, p2):andThen(function(Result)
 				-- upvalues: List (upval), ResultKeyNameFromFieldFunction (upval), Field (copy)
 				if typeof(Result) ~= "nil" then
 					table.insert(List, { [ResultKeyNameFromFieldFunction(Field)] = Result })
@@ -243,18 +248,22 @@ function Module.resolveSelectionSet(p1, SelectionSet, NULL, p2)
 			Field1 = FragmentMap[Field.name.value]
 			InvariantFunction(Field1, ("No fragment named %s"):format(Field.name.value))
 		end
-		return if Field1 and Field1.typeCondition ~= nil and Boolean.toJSBoolean(p2:fragmentMatcher(NULL, Field1.typeCondition.name.value, Context)) then p1:resolveSelectionSet(Field1.selectionSet, NULL, p2):andThen(function(Result)
-			-- upvalues: List (upval)
-			table.insert(List, Result)
-		end) else PromiseModule.resolve(nil)
+		if Field1 and Field1.typeCondition ~= nil and Boolean.toJSBoolean(p2:fragmentMatcher(Null, Field1.typeCondition.name.value, Context)) then
+			return p1:resolveSelectionSet(Field1.selectionSet, Null, p2):andThen(function(Result)
+				-- upvalues: List (upval)
+				table.insert(List, Result)
+			end)
+		else
+			return PromiseModule.resolve(nil)
+		end
 	end)):andThen(function()
 		-- upvalues: MergeDeepArrayFunction (upval), List (copy)
 		return MergeDeepArrayFunction(List)
 	end)
 end
 
-function Module:resolveField(Field, p1, p2)
-	-- upvalues: ResultKeyNameFromFieldFunction (copy), Boolean (copy), PromiseModule (copy), CacheSlot (copy), ArgumentsObjectFromFieldFunction (copy), Array (copy), NULL (copy)
+function Module1:resolveField(Field, p1, p2)
+	-- upvalues: ResultKeyNameFromFieldFunction (copy), Boolean (copy), PromiseModule (copy), CacheSlot (copy), ArgumentsObjectFromFieldFunction (copy), Array (copy), Null (copy)
 	local Variables = p2.variables
 	local Value = Field.name.value
 	local ResultKeyNameFromFieldResult = ResultKeyNameFromFieldFunction(Field)
@@ -280,7 +289,7 @@ function Module:resolveField(Field, p1, p2)
 		end
 	end
 	return ResolveResult:andThen(function(Result)
-		-- upvalues: v1 (copy), Field (copy), Array (upval), Boolean (upval), p2 (copy), NULL (upval), self (copy)
+		-- upvalues: v1 (copy), Field (copy), Array (upval), Boolean (upval), p2 (copy), Null (upval), self (copy)
 		if Result == nil then
 			Result = v1
 		end
@@ -297,18 +306,36 @@ function Module:resolveField(Field, p1, p2)
 				end
 			end)
 		end
-		return if Boolean.toJSBoolean(Field.selectionSet) then if Result == nil or Result == NULL then Result elseif Array.isArray(Result) then self:resolveSubSelectedArray(Field, Result, p2) elseif Boolean.toJSBoolean(Field.selectionSet) then self:resolveSelectionSet(Field.selectionSet, Result, p2) else nil else Result
+		if not Boolean.toJSBoolean(Field.selectionSet) then
+			return Result
+		elseif Result == nil or Result == Null then
+			return Result
+		elseif Array.isArray(Result) then
+			return self:resolveSubSelectedArray(Field, Result, p2)
+		elseif Boolean.toJSBoolean(Field.selectionSet) then
+			return self:resolveSelectionSet(Field.selectionSet, Result, p2)
+		else
+			return nil
+		end
 	end)
 end
 
-function Module.resolveSubSelectedArray(p3, Field, NULL1, p4)
-	-- upvalues: PromiseModule (copy), Array (copy), NULL (copy), Boolean (copy)
-	return PromiseModule.all(Array.map(NULL1, function(NULL1)
-		-- upvalues: NULL (upval), Array (upval), p3 (copy), Field (copy), p4 (copy), Boolean (upval)
-		return if NULL1 == NULL then NULL elseif Array.isArray(NULL1) then p3:resolveSubSelectedArray(Field, NULL1, p4) elseif Boolean.toJSBoolean(Field.selectionSet) then p3:resolveSelectionSet(Field.selectionSet, NULL1, p4) else nil
+function Module1.resolveSubSelectedArray(p3, Field, Null1, p4)
+	-- upvalues: PromiseModule (copy), Array (copy), Null (copy), Boolean (copy)
+	return PromiseModule.all(Array.map(Null1, function(Null1)
+		-- upvalues: Null (upval), Array (upval), p3 (copy), Field (copy), p4 (copy), Boolean (upval)
+		if Null1 == Null then
+			return Null
+		elseif Array.isArray(Null1) then
+			return p3:resolveSubSelectedArray(Field, Null1, p4)
+		elseif Boolean.toJSBoolean(Field.selectionSet) then
+			return p3:resolveSelectionSet(Field.selectionSet, Null1, p4)
+		else
+			return nil
+		end
 	end))
 end
 
-LocalStateModule.LocalState = Module
+Module.LocalState = Module1
 
-return LocalStateModule
+return Module

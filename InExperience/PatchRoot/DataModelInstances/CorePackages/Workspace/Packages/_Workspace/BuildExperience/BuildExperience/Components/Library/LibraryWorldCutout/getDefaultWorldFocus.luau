@@ -1,38 +1,36 @@
-﻿local FIntBuildExperienceLibraryWorldFocusRadiusModule = require(script:FindFirstAncestor("BuildExperience").Flags.FIntBuildExperienceLibraryWorldFocusRadius)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local FIntBuildExperienceLibraryWorldFocusRadiusModule = require(script:FindFirstAncestor("BuildExperience").Flags.FIntBuildExperienceLibraryWorldFocusRadius)
 local GetModelBoxModule = require(script.Parent.getModelBox)
 
-local function _(List)
+local function median(List) --[[ Line: 17 | Recovered 3 calls inlined by the compiler ]]
 	table.sort(List)
-	local v1 = #List // 2
+	local A = #List // 2
 	
-	return if #List % 2 == 1 then List[v1 + 1] else (List[v1] + List[v1 + 1]) / 2
+	return if #List % 2 == 1 then List[A + 1] else (List[A] + List[A + 1]) / 2
 end
 
-local _ = function(Object)
+local function getSpawnPosition(Object) --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
 	local SpawnLocation = if Object == nil then nil else Object:FindFirstChildWhichIsA("SpawnLocation", true)
 	
 	return if SpawnLocation == nil then nil else SpawnLocation.Position
 end
 
 local function getMiddleModelCenter(Entry)
+	-- upvalues: median (copy)
 	local List = {}
 	local List1 = {}
 	local List2 = {}
 	
-	for _, value in Entry do
-		table.insert(List, value.center.X)
-		table.insert(List1, value.center.Y)
-		table.insert(List2, value.center.Z)
+	for _, Value in Entry do
+		table.insert(List, Value.center.X)
+		table.insert(List1, Value.center.Y)
+		table.insert(List2, Value.center.Z)
 	end
-	table.sort(List)
-	local v1 = #List // 2
-	local X = if #List % 2 == 1 then List[v1 + 1] else (List[v1] + List[v1 + 1]) / 2
-	table.sort(List1)
-	local v2 = #List1 // 2
-	local Y = if #List1 % 2 == 1 then List1[v2 + 1] else (List1[v2] + List1[v2 + 1]) / 2
-	table.sort(List2)
-	local v3 = #List2 // 2
-	local _Vector3 = Vector3.new(X, Y, if #List2 % 2 == 1 then List2[v3 + 1] else (List2[v3] + List2[v3 + 1]) / 2)
+	local X = median(List)
+	local Y = median(List1)
+	local _Vector3 = Vector3.new(X, Y, median(List2))
 	local Center = Entry[1].center
 	
 	for i = 2, #Entry do
@@ -43,12 +41,12 @@ local function getMiddleModelCenter(Entry)
 	return Center
 end
 
-return function(List, Object)
-	-- upvalues: GetModelBoxModule (copy), getMiddleModelCenter (copy), FIntBuildExperienceLibraryWorldFocusRadiusModule (copy)
+return function(List, p1)
+	-- upvalues: GetModelBoxModule (copy), getMiddleModelCenter (copy), FIntBuildExperienceLibraryWorldFocusRadiusModule (copy), getSpawnPosition (copy)
 	local List1 = {}
 	
-	for _, value in List do
-		local ModelBoxModule = GetModelBoxModule(value)
+	for _, Value in List do
+		local ModelBoxModule = GetModelBoxModule(Value)
 		
 		if ModelBoxModule ~= nil then
 			table.insert(List1, ModelBoxModule)
@@ -57,12 +55,11 @@ return function(List, Object)
 	if #List1 == 0 then
 		return nil
 	end
-	local SpawnLocation = if Object == nil then nil else Object:FindFirstChildWhichIsA("SpawnLocation", true)
-	local Position = (if SpawnLocation == nil then nil else SpawnLocation.Position) or getMiddleModelCenter(List1)
+	local SpawnPosition = getSpawnPosition(p1) or getMiddleModelCenter(List1)
 	local Distances = {}
 	
-	for _, value1 in List1 do
-		Distances[value1] = (value1.center - Position).Magnitude
+	for _, Value1 in List1 do
+		Distances[Value1] = (Value1.center - SpawnPosition).Magnitude
 	end
 	table.sort(List1, function(A, B): boolean
 		-- upvalues: Distances (copy)
@@ -78,7 +75,7 @@ return function(List, Object)
 	local MagnitudeRatio = (Maximum - Minimum).Magnitude / 2
 	local Largest = math.max(1, FIntBuildExperienceLibraryWorldFocusRadiusModule)
 	
-	return if Largest < MagnitudeRatio then { position = Position, radius = Largest } else {
+	return if Largest < MagnitudeRatio then { position = SpawnPosition, radius = Largest } else {
 		position = (Minimum + Maximum) / 2,
 		radius = MagnitudeRatio
 	}

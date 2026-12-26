@@ -1,36 +1,43 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.DataHydration.CreatorAnalytics)
 local _ = require(BuildExperience.Analytics.Goals.GoalTypes)
 
-local function _(p1, p2)
+local function isReached(p1, p2) --[[ Line: 27 | Recovered 2 calls inlined by the compiler ]]
 	return p1.requiredMilestone == nil or p2[p1.requiredMilestone]
 end
 
 local function withReachedMilestoneItems(p1, Milestones)
-	-- upvalues: CryoModule (copy)
+	-- upvalues: CryoModule (copy), isReached (copy)
 	local FilterResult = CryoModule.List.filter(p1.metricSummaries, function(p2)
-		-- upvalues: Milestones (copy)
-		return p2.requiredMilestone == nil or Milestones[p2.requiredMilestone]
+		-- upvalues: Milestones (copy), isReached (upval)
+		return isReached(p2, Milestones)
 	end)
 	local Charts = p1.charts
 	local FilterResult1 = if Charts == nil then nil else CryoModule.List.filter(Charts, function(p2)
-		-- upvalues: Milestones (copy)
-		return p2.requiredMilestone == nil or Milestones[p2.requiredMilestone]
+		-- upvalues: Milestones (copy), isReached (upval)
+		return isReached(p2, Milestones)
 	end)
 	
-	return if #FilterResult == #p1.metricSummaries and (FilterResult1 == nil or Charts == nil or #FilterResult1 == #Charts) then p1 else CryoModule.Dictionary.join(p1, { metricSummaries = FilterResult, charts = FilterResult1 })
+	if #FilterResult == #p1.metricSummaries and (FilterResult1 == nil or Charts == nil or #FilterResult1 == #Charts) then
+		return p1
+	else
+		return CryoModule.Dictionary.join(p1, { metricSummaries = FilterResult, charts = FilterResult1 })
+	end
 end
 
 return function(p1)
 	-- upvalues: withReachedMilestoneItems (copy)
 	local List = {}
-	local v1 = false
+	local Enabled = false
 	
-	for LayoutOrder, goal in p1.goals do
-		local WithReachedMilestoneItemsResult = withReachedMilestoneItems(goal, p1.milestones)
-		local V11: boolean = v1 or not p1.milestones[WithReachedMilestoneItemsResult.unlockMilestone]
+	for LayoutOrder, Goal in p1.goals do
+		local WithReachedMilestoneItemsResult = withReachedMilestoneItems(Goal, p1.milestones)
+		local IsLocked: boolean = Enabled or not p1.milestones[WithReachedMilestoneItemsResult.unlockMilestone]
 		local OnActivated: (() -> ())? = nil
 		local OnGoalSelectedFunction = p1.onGoalSelected
 		
@@ -42,11 +49,11 @@ return function(p1)
 		end
 		table.insert(List, {
 			goal = WithReachedMilestoneItemsResult,
-			isLocked = V11,
+			isLocked = IsLocked,
 			layoutOrder = LayoutOrder,
 			onActivated = OnActivated
 		})
-		v1 = V11
+		Enabled = IsLocked
 	end
 	return List
 end

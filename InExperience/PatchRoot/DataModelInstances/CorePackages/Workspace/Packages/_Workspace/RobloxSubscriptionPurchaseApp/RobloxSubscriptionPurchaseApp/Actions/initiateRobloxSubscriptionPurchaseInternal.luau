@@ -1,4 +1,7 @@
-﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local PromiseModule = require(Parent.Promise)
 local RobloxSubscriptionStoreModule = require(RobloxSubscriptionPurchaseApp.Store.RobloxSubscriptionStore)
@@ -26,14 +29,15 @@ local ResetPerFlowStateModule = require(RobloxSubscriptionPurchaseApp.Actions.re
 local RobloxSubscriptionSignalsModule = require(RobloxSubscriptionPurchaseApp.Store.RobloxSubscriptionSignals)
 local FetchReferralEligibilityModule = require(RobloxSubscriptionPurchaseApp.Network.fetchReferralEligibility)
 local ErrorReasonModule = require(RobloxSubscriptionPurchaseApp.Enums.ErrorReason)
+local ReferralIneligibilityReasonModule = require(RobloxSubscriptionPurchaseApp.Enums.ReferralIneligibilityReason)
 local AmpAccessResponseModule = require(RobloxSubscriptionPurchaseApp.Enums.AmpAccessResponse)
 local GetAppFeaturePoliciesFunction = require(Parent.UniversalAppPolicy).getAppFeaturePolicies
-local config = {
-	[require(RobloxSubscriptionPurchaseApp.Enums.ReferralIneligibilityReason).RecipientSelfReferral] = ErrorReasonModule.ReferralSelfReferral
+local Map = {
+	[ReferralIneligibilityReasonModule.RecipientSelfReferral] = ErrorReasonModule.ReferralSelfReferral
 }
 
 function initiateRobloxSubscriptionPurchaseInternal(p1)
-	-- upvalues: LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), RobloxSubscriptionStoreModule (copy), FFlagPlusMembershipConfigChangeCheck (copy), ResetPerFlowStateModule (copy), GetAppFeaturePoliciesFunction (copy), TransitionToErrorModule (copy), ErrorReasonModule (copy), FFlagTTOnboardingSheetModule (copy), RobloxPlusSheetKindModule (copy), PromptStateModule (copy), FFlagEnableSubscriptionPurchaseFlowEventIngestModule (copy), LogSubscriptionPurchaseFlowEventModule (copy), CreatePaymentSessionModule (copy), FFlagEnablePlusReferralLandingSheet (copy), FFlagPlusSubscribeDeepLinkIncludeUpgrades (copy), FFlagRobloxSubscriptionProductsDirectFetchModule (copy), GetRobloxSubscriptionProductsDirectModule (copy), GetRobloxSubscriptionProductsModule (copy), FFlagRobloxPlusAmpSubscriptionCheckModule (copy), GetAmpFeatureAccessModule (copy), FetchReferralEligibilityModule (copy), RobloxSubscriptionSignalsModule (copy), GetRobloxSubscriptionMembershipConfigModule (copy), PromiseModule (copy), AmpAccessResponseModule (copy), config (copy)
+	-- upvalues: LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), RobloxSubscriptionStoreModule (copy), FFlagPlusMembershipConfigChangeCheck (copy), ResetPerFlowStateModule (copy), GetAppFeaturePoliciesFunction (copy), TransitionToErrorModule (copy), ErrorReasonModule (copy), FFlagTTOnboardingSheetModule (copy), RobloxPlusSheetKindModule (copy), PromptStateModule (copy), FFlagEnableSubscriptionPurchaseFlowEventIngestModule (copy), LogSubscriptionPurchaseFlowEventModule (copy), CreatePaymentSessionModule (copy), FFlagEnablePlusReferralLandingSheet (copy), FFlagPlusSubscribeDeepLinkIncludeUpgrades (copy), FFlagRobloxSubscriptionProductsDirectFetchModule (copy), GetRobloxSubscriptionProductsDirectModule (copy), GetRobloxSubscriptionProductsModule (copy), FFlagRobloxPlusAmpSubscriptionCheckModule (copy), GetAmpFeatureAccessModule (copy), FetchReferralEligibilityModule (copy), RobloxSubscriptionSignalsModule (copy), GetRobloxSubscriptionMembershipConfigModule (copy), PromiseModule (copy), AmpAccessResponseModule (copy), Map (copy)
 	LogRobloxSubscriptionUpsellCounterModule(RobloxSubscriptionUpsellTelemetryModule.RobloxSubscriptionUpsellModalInitiatedCounter)
 	local GetResult = RobloxSubscriptionStoreModule.get()
 	
@@ -41,8 +45,12 @@ function initiateRobloxSubscriptionPurchaseInternal(p1)
 		ResetPerFlowStateModule()
 	end
 	local PurchaseUIOptions = GetResult.getPurchaseUIOptions()
+	local DisableBlackbirdEntrypoints = GetAppFeaturePoliciesFunction().getDisableBlackbirdEntrypoints()
 	
-	if (PurchaseUIOptions == nil or not PurchaseUIOptions.skipGuacPolicy) and GetAppFeaturePoliciesFunction().getDisableBlackbirdEntrypoints() then
+	if PurchaseUIOptions ~= nil and PurchaseUIOptions.skipGuacPolicy then
+		DisableBlackbirdEntrypoints = false
+	end
+	if DisableBlackbirdEntrypoints then
 		TransitionToErrorModule(ErrorReasonModule.UnsupportedPlatform, "initiateRobloxSubscriptionPurchaseInternal")
 		
 		return
@@ -57,12 +65,13 @@ function initiateRobloxSubscriptionPurchaseInternal(p1)
 	if FFlagEnableSubscriptionPurchaseFlowEventIngestModule then
 		LogSubscriptionPurchaseFlowEventModule("SubscriptionUpsellModalOpen")
 	end
+	local PaymentSessionModule = CreatePaymentSessionModule(p1)
 	local ReferrerId = if FFlagEnablePlusReferralLandingSheet then GetResult.getReferrerId() else nil
 	local ReferrerId1 = if ReferrerId and ReferrerId > 0 then ReferrerId else nil
 	local IsIncludeUpgrades = if FFlagPlusSubscribeDeepLinkIncludeUpgrades and FFlagRobloxSubscriptionProductsDirectFetchModule then GetResult.getPurchaseFlowOptions().includeUpgrades == true else nil
 	local NoIsIncludeUpgrades: boolean = FFlagRobloxPlusAmpSubscriptionCheckModule and not IsIncludeUpgrades
 	local List = {
-		CreatePaymentSessionModule(p1),
+		PaymentSessionModule,
 		if FFlagRobloxSubscriptionProductsDirectFetchModule then GetRobloxSubscriptionProductsDirectModule(ReferrerId1, IsIncludeUpgrades) else GetRobloxSubscriptionProductsModule()
 	}
 	
@@ -79,7 +88,7 @@ function initiateRobloxSubscriptionPurchaseInternal(p1)
 		Count = #List
 	end
 	PromiseModule.all(List):andThen(function(Entry)
-		-- upvalues: NoIsIncludeUpgrades (copy), AmpAccessResponseModule (upval), TransitionToErrorModule (upval), ErrorReasonModule (upval), FFlagEnablePlusReferralLandingSheet (upval), ReferrerId1 (copy), config (upval), Count (ref), GetResult (copy), PromptStateModule (upval)
+		-- upvalues: NoIsIncludeUpgrades (copy), AmpAccessResponseModule (upval), TransitionToErrorModule (upval), ErrorReasonModule (upval), FFlagEnablePlusReferralLandingSheet (upval), ReferrerId1 (copy), Map (upval), Count (ref), GetResult (copy), PromptStateModule (upval)
 		local Entry1 = Entry[1]
 		local Entry2 = Entry[2]
 		
@@ -92,7 +101,7 @@ function initiateRobloxSubscriptionPurchaseInternal(p1)
 			local Entry3 = Entry[if NoIsIncludeUpgrades then 4 else 3]
 			
 			if not Entry3.eligible then
-				TransitionToErrorModule(config[Entry3.reason] or ErrorReasonModule.ReferralIneligible, "initiateRobloxSubscriptionPurchaseInternal")
+				TransitionToErrorModule(Map[Entry3.reason] or ErrorReasonModule.ReferralIneligible, "initiateRobloxSubscriptionPurchaseInternal")
 				
 				return
 			end

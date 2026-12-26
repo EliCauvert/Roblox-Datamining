@@ -1,6 +1,9 @@
-﻿local UnifiedEventTypesModule = require(script.Parent.Generated.UnifiedEventTypes)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
 
-local function _(p1, p2): boolean
+local UnifiedEventTypesModule = require(script.Parent.Generated.UnifiedEventTypes)
+
+local function hasValidValue(p1, p2): boolean --[[ Line: 21 | Recovered 1 call inlined by the compiler ]]
 	local ToEnumFunction = p1.toEnum
 	
 	if ToEnumFunction == nil then
@@ -13,21 +16,13 @@ local function _(p1, p2): boolean
 end
 
 local function hasValidValues(p1): boolean
-	-- upvalues: UnifiedEventTypesModule (copy)
-	for i, payloadKeyCheck in UnifiedEventTypesModule.PayloadKeyChecks do
+	-- upvalues: UnifiedEventTypesModule (copy), hasValidValue (copy)
+	for i, PayloadKeyCheck in UnifiedEventTypesModule.PayloadKeyChecks do
 		local v1 = p1[i]
 		
 		if v1 ~= nil then
-			local ToEnumFunction = payloadKeyCheck.toEnum
-			local HasToEnumResult = nil
-			
-			if ToEnumFunction == nil then
-				local LuauType = payloadKeyCheck.luauType
-				HasToEnumResult = LuauType == nil or type(v1) == LuauType
-			else
-				HasToEnumResult = type(v1) == "number" and ToEnumFunction(v1) ~= nil
-			end
-			if not HasToEnumResult then
+			local HasValidValue: boolean = hasValidValue(PayloadKeyCheck, v1)
+			if not HasValidValue then
 				return false
 			end
 		end
@@ -35,27 +30,27 @@ local function hasValidValues(p1): boolean
 	return true
 end
 
-local _ = function(p2, List): boolean
-	for _, value in List do
-		if p2[value] == nil then
+local function hasAll(p2, List): boolean
+	for _, Value in List do
+		if p2[Value] == nil then
 			return false
 		end
 	end
 	return true
 end
 
-local _ = function(p3, List): boolean
-	for _, value in List do
-		if p3[value] ~= nil then
+local function hasAny(p3, List): boolean
+	for _, Value in List do
+		if p3[Value] ~= nil then
 			return true
 		end
 	end
 	return false
 end
 
-local _ = function(p4, p5): boolean
-	for _, action in p4.actions do
-		if action == p5 then
+local function hasAction(p4, p5): boolean
+	for _, Action in p4.actions do
+		if Action == p5 then
 			return true
 		end
 	end
@@ -65,8 +60,8 @@ end
 local function matchesShape(p6, Action, p7): boolean
 	local Flag = false
 	
-	for _, action in p7.actions do
-		if action == Action then
+	for _, Action1 in p7.actions do
+		if Action1 == Action then
 			Flag = true
 			break
 		end
@@ -74,8 +69,8 @@ local function matchesShape(p6, Action, p7): boolean
 	if Flag then
 		local Flag1 = true
 		
-		for _, value in p7.required do
-			if p6[value] == nil then
+		for _, Value in p7.required do
+			if p6[Value] == nil then
 				Flag1 = false
 				break
 			end
@@ -83,8 +78,8 @@ local function matchesShape(p6, Action, p7): boolean
 		if Flag1 then
 			local Flag2 = false
 			
-			for _, value1 in p7.forbidden do
-				if p6[value1] ~= nil then
+			for _, Value1 in p7.forbidden do
+				if p6[Value1] ~= nil then
 					Flag2 = true
 					break
 				end
@@ -94,8 +89,8 @@ local function matchesShape(p6, Action, p7): boolean
 				local Flag3 = true
 				
 				if AnyOf ~= nil then
-					for _, value2 in AnyOf do
-						if p6[value2] ~= nil then
+					for _, Value2 in AnyOf do
+						if p6[Value2] ~= nil then
 							return true
 						end
 					end
@@ -113,8 +108,8 @@ return function(p8): boolean
 	if not hasValidValues(p8) then
 		return false
 	end
-	for _, payloadShape in UnifiedEventTypesModule.PayloadShapes do
-		if matchesShape(p8, p8.action, payloadShape) then
+	for _, PayloadShape in UnifiedEventTypesModule.PayloadShapes do
+		if matchesShape(p8, p8.action, PayloadShape) then
 			return true
 		end
 	end

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local PerfUtilsModule = require(CoreGui:WaitForChild("RobloxGui").Modules.Common.PerfUtils)
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -29,8 +32,6 @@ function MenuConnector.didMount(p1)
 		end
 		local RespawnBehaviour, RespawnBehaviour2 = InGameMenuInitModule.getRespawnBehaviour()
 		p1.props.setRespawnBehaviour(RespawnBehaviour, RespawnBehaviour2)
-		
-		return
 	else
 		local SettingsHubModule = require(RobloxGui.Modules.Settings.SettingsHub)
 		
@@ -47,6 +48,7 @@ function MenuConnector.render(p1)
 	if IsNewInGameMenuEnabledModule() then
 		local InGameMenuInitModule = require(RobloxGui.Modules.InGameMenuInit)
 		local OpenChangedEvent = InGameMenuInitModule.getOpenChangedEvent()
+		local RespawnBehaviourChangedEvent = InGameMenuInitModule.getRespawnBehaviourChangedEvent()
 		
 		return RoactModule.createFragment({
 			MenuOpenChangedConnection = if FFlagTopBarSignalizeMenuOpen then nil else RoactModule.createElement(EventConnectionModule, {
@@ -57,7 +59,7 @@ function MenuConnector.render(p1)
 				end
 			}),
 			RespawnBehaviourConnection = RoactModule.createElement(EventConnectionModule, {
-				event = InGameMenuInitModule.getRespawnBehaviourChangedEvent().Event,
+				event = RespawnBehaviourChangedEvent.Event,
 				callback = function(p2, p3)
 					-- upvalues: p1 (copy)
 					p1.props.setRespawnBehaviour(p2, p3)

@@ -1,15 +1,18 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local DashModule = require(Parent.Dash)
-local config = {
+local Config = {
 	rotation = 90,
 	offset = Vector2.new(),
 	transparency = NumberSequence.new(0)
 }
 
 return function(p1)
-	-- upvalues: DashModule (copy), config (copy), ReactModule (copy)
-	local JoinResult = DashModule.join(config, p1)
+	-- upvalues: DashModule (copy), Config (copy), ReactModule (copy)
+	local JoinResult = DashModule.join(Config, p1)
 	
 	return ReactModule.createElement("Frame", {
 		Size = UDim2.new(1, 0, 1, 0),

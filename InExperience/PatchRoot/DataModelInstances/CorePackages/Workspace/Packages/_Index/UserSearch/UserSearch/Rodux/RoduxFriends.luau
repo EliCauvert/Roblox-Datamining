@@ -1,4 +1,7 @@
-﻿local UserSearch = script:FindFirstAncestor("UserSearch")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+local UserSearch = script:FindFirstAncestor("UserSearch")
 
 return require(UserSearch.Parent.RoduxFriends).config({
 	keyPath = require(UserSearch.Common.Constants).RODUX_KEY .. ".Friends"

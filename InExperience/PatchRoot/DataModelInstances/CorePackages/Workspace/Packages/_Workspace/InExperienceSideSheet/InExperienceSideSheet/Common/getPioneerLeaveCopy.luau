@@ -1,6 +1,10 @@
-﻿local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
+local Parent = InExperienceSideSheet.Parent
 local ConstantsModule = require(InExperienceSideSheet.Common.Constants)
-local FFlagPioneerLeaveLogsOut = require(InExperienceSideSheet.Parent.SharedFlags).FFlagPioneerLeaveLogsOut
+local FFlagPioneerLeaveLogsOut = require(Parent.SharedFlags).FFlagPioneerLeaveLogsOut
 local FFlagPioneerLogoutButtonLabel = require(InExperienceSideSheet.Flags).FFlagPioneerLogoutButtonLabel
 
 return {

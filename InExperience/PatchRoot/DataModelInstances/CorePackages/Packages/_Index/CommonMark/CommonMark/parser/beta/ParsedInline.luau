@@ -1,24 +1,27 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.node.Node)
 local _ = require(CommonMark.parser.beta.Position)
-local ParsedInlineModule = {}
-ParsedInlineModule.__index = ParsedInlineModule
+local Module = {}
+Module.__index = Module
 
-function ParsedInlineModule.none()
+function Module.none()
 	return nil
 end
 
-function ParsedInlineModule.of(_node, _position)
-	-- upvalues: ParsedInlineModule (copy)
-	return (setmetatable({ _node = _node, _position = _position }, ParsedInlineModule))
+function Module.of(_node, _position)
+	-- upvalues: Module (copy)
+	return (setmetatable({ _node = _node, _position = _position }, Module))
 end
 
-function ParsedInlineModule.getNode(p1)
+function Module.getNode(p1)
 	return p1._node
 end
 
-function ParsedInlineModule.getPosition(p1)
+function Module.getPosition(p1)
 	return p1._position
 end
 
-return ParsedInlineModule
+return Module

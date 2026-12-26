@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 16.8ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local ReactModule = require(Parent.React)
@@ -18,7 +21,7 @@ local ItemFooters = {
 	{ contentType = "Price" },
 	{ contentType = "AgentName" }
 }
-local config = {
+local CarouselInfo = {
 	type = "Carousel",
 	numItemsToShow = 12,
 	itemFooters = ItemFooters,
@@ -31,7 +34,7 @@ local config = {
 		x2Large = 9
 	}
 }
-local config1 = {
+local ItemGroupInfo = {
 	type = "ItemGroup",
 	itemFooters = ItemFooters,
 	previewRows = { default = 1 },
@@ -43,7 +46,7 @@ local config1 = {
 		x2Large = 9
 	}
 }
-local config2 = {
+local HeroUnitInfo = {
 	type = "HeroUnit",
 	itemFooters = ItemFooters,
 	previewRows = { default = 1 },
@@ -55,7 +58,7 @@ local config2 = {
 		x2Large = 9
 	}
 }
-local config3 = {
+local Config = {
 	Default = "default",
 	XSmall = "xSmall",
 	Small = "small",
@@ -66,7 +69,7 @@ local config3 = {
 	Landscape = "landscape",
 	Portrait = "portrait"
 }
-local config4 = { Dark = "dark", Light = "light", Default = "default" }
+local Config1 = { Dark = "dark", Light = "light", Default = "default" }
 
 local function getQueryStringForSearchWidgets(SearchesParameter): string?
 	if not SearchesParameter or not SearchesParameter.searchKeyword then
@@ -75,40 +78,50 @@ local function getQueryStringForSearchWidgets(SearchesParameter): string?
 	local List = { SearchesParameter.searchKeyword }
 	
 	if SearchesParameter.sortAndFilters and SearchesParameter.sortAndFilters.SelectedTopics then
-		for _, selectedTopic in SearchesParameter.sortAndFilters.SelectedTopics do
-			table.insert(List, 1, selectedTopic)
+		for _, SelectedTopic in SearchesParameter.sortAndFilters.SelectedTopics do
+			table.insert(List, 1, SelectedTopic)
 		end
 	end
 	return table.concat(List, " ")
 end
 
-local function _(p1)
-	-- upvalues: CryoModule (copy), config1 (copy)
-	return if p1 and p1.defaultItemGroupTemplate then CryoModule.Dictionary.join(config1, p1.defaultItemGroupTemplate) elseif p1 and p1.defaultTemplate then CryoModule.Dictionary.join(config1, p1.defaultTemplate) else config1
+local function getDefaultItemGroupTemplate(p1)
+	-- upvalues: CryoModule (copy), ItemGroupInfo (copy)
+	if p1 and p1.defaultItemGroupTemplate then
+		return CryoModule.Dictionary.join(ItemGroupInfo, p1.defaultItemGroupTemplate)
+	elseif p1 and p1.defaultTemplate then
+		return CryoModule.Dictionary.join(ItemGroupInfo, p1.defaultTemplate)
+	else
+		return ItemGroupInfo
+	end
 end
 
-local _ = function(p1)
-	-- upvalues: CryoModule (copy), config (copy)
-	return if p1 and p1.defaultItemCarouselTemplate then CryoModule.Dictionary.join(config, p1.defaultItemCarouselTemplate) else config
+local function getDefaultCarouselTemplate(p1)
+	-- upvalues: CryoModule (copy), CarouselInfo (copy)
+	if p1 and p1.defaultItemCarouselTemplate then
+		return CryoModule.Dictionary.join(CarouselInfo, p1.defaultItemCarouselTemplate)
+	else
+		return CarouselInfo
+	end
 end
 
-local _ = function(p1, p2)
-	-- upvalues: config3 (copy)
-	if p1 then
-		local Entry = if p2 and config3[p2] then config3[p2] else "default"
+local function getResponsiveValue(PreviewColumns, p1) --[[ Line: 107 | Recovered 12 calls inlined by the compiler ]]
+	-- upvalues: Config (copy)
+	if PreviewColumns then
+		local Setting = if p1 and Config[p1] then Config[p1] else "default"
 		
-		return if p1[Entry] then p1[Entry] else p1.default
+		return if PreviewColumns[Setting] then PreviewColumns[Setting] else PreviewColumns.default
 	else
 		return nil
 	end
 end
 
-local _ = function(p1, p2)
-	-- upvalues: config4 (copy)
+local function getThemeValue(p1, p2) --[[ Line: 115 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config1 (copy)
 	if p1 then
-		local Entry = if p2 and config4[p2] then config4[p2] else "default"
+		local Setting = if p2 and Config1[p2] then Config1[p2] else "default"
 		
-		return if p1[Entry] then p1[Entry] else p1.default
+		return if p1[Setting] then p1[Setting] else p1.default
 	else
 		return nil
 	end
@@ -126,181 +139,137 @@ local function pointToUDim2(Vector): UDim2
 	return UDim2.fromOffset(Vector.x, Vector.y)
 end
 
-local _ = function(p1, p2)
-	-- upvalues: config3 (copy), pointToVector2 (copy)
-	local Default = nil
-	if p1 then
-		local Entry = if p2 and config3[p2] then config3[p2] else "default"
-		Default = if p1[Entry] then p1[Entry] else p1.default
-	else
-		Default = nil
-	end
-	return pointToVector2(if Default then Default else { x = 0, y = 0 })
+local function formatResponsivePointToVector(p1, p2)
+	-- upvalues: Config (copy), pointToVector2 (copy), getResponsiveValue (copy)
+	local ResponsiveValue = getResponsiveValue(p1, p2)
+	return pointToVector2(if ResponsiveValue then ResponsiveValue else { x = 0, y = 0 })
 end
 
-local _ = function(p1, p2)
-	-- upvalues: config3 (copy), pointToUDim2 (copy)
-	local Default = nil
-	if p1 then
-		local Entry = if p2 and config3[p2] then config3[p2] else "default"
-		Default = if p1[Entry] then p1[Entry] else p1.default
-	else
-		Default = nil
-	end
-	return pointToUDim2(if Default then Default else { x = 0, y = 0 })
+local function formatResponsivePointToUDim2(p1, p2)
+	-- upvalues: Config (copy), pointToUDim2 (copy), getResponsiveValue (copy)
+	local ResponsiveValue = getResponsiveValue(p1, p2)
+	return pointToUDim2(if ResponsiveValue then ResponsiveValue else { x = 0, y = 0 })
 end
 
 local function formatColorSequence(ColorSequence1): ColorSequence
 	-- upvalues: colorToColor3 (copy)
-	local ColorSequenceKeypoints = {}
+	local Keypoints = {}
 	
-	for _, value in ColorSequence1 do
-		table.insert(ColorSequenceKeypoints, ColorSequenceKeypoint.new(value.time, colorToColor3(value.color)))
+	for _, Value in ColorSequence1 do
+		table.insert(Keypoints, ColorSequenceKeypoint.new(Value.time, colorToColor3(Value.color)))
 	end
-	return ColorSequence.new(ColorSequenceKeypoints)
+	return ColorSequence.new(Keypoints)
 end
 
-local function formatNumberSequence(Transparency): NumberSequence?
-	if type(Transparency) == "number" then
-		return NumberSequence.new(Transparency)
+local function formatNumberSequence(Keypoints): NumberSequence?
+	if type(Keypoints) == "number" then
+		return NumberSequence.new(Keypoints)
 	end
-	if #Transparency == 0 then
+	if #Keypoints == 0 then
 		return nil
 	end
-	local List = {}
+	local Keypoints1 = {}
 	
-	for _, value in Transparency do
-		table.insert(List, NumberSequenceKeypoint.new(value.time, value.number))
+	for _, Keypoint in Keypoints do
+		table.insert(Keypoints1, NumberSequenceKeypoint.new(Keypoint.time, Keypoint.number))
 	end
-	return NumberSequence.new(List)
+	return NumberSequence.new(Keypoints1)
 end
 
-local function formatImageBackground(p1, p2)
-	-- upvalues: config3 (copy)
-	local AnchorPoint1 = nil
-	if p1.anchorPoint then
-		local AnchorPoint = p1.anchorPoint
-		local Default = nil
-		
-		if AnchorPoint then
-			local Entry = if p2 and config3[p2] then config3[p2] else "default"
-			Default = if AnchorPoint[Entry] then AnchorPoint[Entry] else AnchorPoint.default
-		else
-			Default = nil
-		end
-		local Default1 = if Default then Default else { x = 0, y = 0 }
-		AnchorPoint1 = Vector2.new(Default1.x, Default1.y)
+local function formatImageBackground(ImageBackgroundInfo, p1)
+	-- upvalues: Config (copy), getResponsiveValue (copy)
+	local AnchorPoint = nil
+	if ImageBackgroundInfo.anchorPoint then
+		local AnchorPoint1 = ImageBackgroundInfo.anchorPoint
+		local ResponsiveValue = getResponsiveValue(AnchorPoint1, p1)
+		local ResponsiveValue1 = if ResponsiveValue then ResponsiveValue else { x = 0, y = 0 }
+		AnchorPoint = Vector2.new(ResponsiveValue1.x, ResponsiveValue1.y)
 	else
-		AnchorPoint1 = nil
+		AnchorPoint = nil
 	end
-	local Position1 = nil
-	if p1.position then
-		local Position = p1.position
-		local Default = nil
-		
-		if Position then
-			local Entry = if p2 and config3[p2] then config3[p2] else "default"
-			Default = if Position[Entry] then Position[Entry] else Position.default
-		else
-			Default = nil
-		end
-		local Default2 = if Default then Default else { x = 0, y = 0 }
-		Position1 = UDim2.fromOffset(Default2.x, Default2.y)
+	local Position = nil
+	if ImageBackgroundInfo.position then
+		local Position1 = ImageBackgroundInfo.position
+		local ResponsiveValue = getResponsiveValue(Position1, p1)
+		local ResponsiveValue2 = if ResponsiveValue then ResponsiveValue else { x = 0, y = 0 }
+		Position = UDim2.fromOffset(ResponsiveValue2.x, ResponsiveValue2.y)
 	else
-		Position1 = nil
+		Position = nil
 	end
-	local config = { type = "ImageBackground" }
-	local Default = nil
+	local ImageBackgroundInfo1 = { type = "ImageBackground" }
+	local ResponsiveValue = nil
 	
-	if p1.resourceIdentifier then
-		local ResourceIdentifier = p1.resourceIdentifier
-		
-		if ResourceIdentifier then
-			local Entry = if p2 and config3[p2] then config3[p2] else "default"
-			Default = if ResourceIdentifier[Entry] then ResourceIdentifier[Entry] else ResourceIdentifier.default
-		else
-			Default = nil
-		end
+	if ImageBackgroundInfo.resourceIdentifier then
+		local ResourceIdentifier = ImageBackgroundInfo.resourceIdentifier
+		ResponsiveValue = getResponsiveValue(ResourceIdentifier, p1)
 	else
-		Default = nil
+		ResponsiveValue = nil
 	end
-	config.resourceIdentifier = Default
+	ImageBackgroundInfo1.resourceIdentifier = ResponsiveValue
 	local _Color3 = nil
 	
-	if p1.color then
-		local Color = p1.color
+	if ImageBackgroundInfo.color then
+		local Color = ImageBackgroundInfo.color
 		_Color3 = Color3.new(Color.r, Color.g, Color.b)
 	else
 		_Color3 = nil
 	end
-	config.color = _Color3
-	config.anchorPoint = AnchorPoint1
-	config.position = Position1
-	local Default3 = nil
+	ImageBackgroundInfo1.color = _Color3
+	ImageBackgroundInfo1.anchorPoint = AnchorPoint
+	ImageBackgroundInfo1.position = Position
+	local ResponsiveValue3 = nil
 	
-	if p1.transparency then
-		local Transparency = p1.transparency
-		
-		if Transparency then
-			local Entry = if p2 and config3[p2] then config3[p2] else "default"
-			Default3 = if Transparency[Entry] then Transparency[Entry] else Transparency.default
-		else
-			Default3 = nil
-		end
+	if ImageBackgroundInfo.transparency then
+		local Transparency = ImageBackgroundInfo.transparency
+		ResponsiveValue3 = getResponsiveValue(Transparency, p1)
 	else
-		Default3 = nil
+		ResponsiveValue3 = nil
 	end
-	config.transparency = Default3
+	ImageBackgroundInfo1.transparency = ResponsiveValue3
 	
-	return config
+	return ImageBackgroundInfo1
 end
 
-local function formatGradientBackground(p1)
+local function formatGradientBackground(GradientBackgroundInfo)
 	-- upvalues: formatColorSequence (copy), formatNumberSequence (copy)
-	local config = {
+	local GradientBackgroundInfo1 = {
 		type = "GradientBackground",
-		colorSequence = formatColorSequence(p1.colorSequence),
-		rotation = p1.rotation,
-		transparency = if p1.transparency then formatNumberSequence(p1.transparency) else nil
+		colorSequence = formatColorSequence(GradientBackgroundInfo.colorSequence),
+		rotation = GradientBackgroundInfo.rotation,
+		transparency = if GradientBackgroundInfo.transparency then formatNumberSequence(GradientBackgroundInfo.transparency) else nil
 	}
 	local _Vector2 = nil
 	
-	if p1.offset then
-		local Offset = p1.offset
+	if GradientBackgroundInfo.offset then
+		local Offset = GradientBackgroundInfo.offset
 		_Vector2 = Vector2.new(Offset.x, Offset.y)
 	else
 		_Vector2 = nil
 	end
-	config.offset = _Vector2
+	GradientBackgroundInfo1.offset = _Vector2
 	
-	return config
+	return GradientBackgroundInfo1
 end
 
 local function getFormattedBackgroundLayers(BackgroundLayers, p1, p2)
-	-- upvalues: config4 (copy), formatImageBackground (copy), formatGradientBackground (copy)
-	local Default = nil
-	if BackgroundLayers then
-		local Entry = if p2 and config4[p2] then config4[p2] else "default"
-		Default = if BackgroundLayers[Entry] then BackgroundLayers[Entry] else BackgroundLayers.default
-	else
-		Default = nil
-	end
-	if not Default then
-		Default = {}
+	-- upvalues: Config1 (copy), formatImageBackground (copy), formatGradientBackground (copy), getThemeValue (copy)
+	local ThemeValue = getThemeValue(BackgroundLayers, p2)
+	if not ThemeValue then
+		ThemeValue = {}
 	end
 	local List = {}
 	
-	for _, value in Default do
-		if value.type == "ImageBackground" then
-			table.insert(List, (formatImageBackground(value, p1)))
-		elseif value.type == "GradientBackground" then
-			table.insert(List, (formatGradientBackground(value)))
+	for _, Value in ThemeValue do
+		if Value.type == "ImageBackground" then
+			table.insert(List, (formatImageBackground(Value, p1)))
+		elseif Value.type == "GradientBackground" then
+			table.insert(List, (formatGradientBackground(Value)))
 		end
 	end
 	return List
 end
 
-local _ = function(CardStyle, p3, p4)
+local function formatCardStyle(CardStyle, p3, p4)
 	-- upvalues: getFormattedBackgroundLayers (copy)
 	return {
 		backgroundLayers = if CardStyle.backgroundLayers then getFormattedBackgroundLayers(CardStyle.backgroundLayers, p3, p4) else nil,
@@ -308,59 +277,45 @@ local _ = function(CardStyle, p3, p4)
 	}
 end
 
-local _ = function(p3, p4, p5)
+local function formatWidgetStyle(p3, p4, p5)
 	-- upvalues: getFormattedBackgroundLayers (copy)
 	return {
 		backgroundLayers = if p3.backgroundLayers then getFormattedBackgroundLayers(p3.backgroundLayers, p4, p5) else nil
 	}
 end
 
-local function formatWidgetTemplateAsItemGroup(JoinResult, p3, p4)
-	-- upvalues: config3 (copy), getFormattedBackgroundLayers (copy)
-	local PreviewColumns = JoinResult.previewColumns
-	local Default = nil
-	
-	if PreviewColumns then
-		local Entry = if p3 and config3[p3] then config3[p3] else "default"
-		Default = if PreviewColumns[Entry] then PreviewColumns[Entry] else PreviewColumns.default
-	else
-		Default = nil
-	end
-	local Default1 = Default or 1
-	local PreviewRows = JoinResult.previewRows
-	local Default2 = nil
-	
-	if PreviewRows then
-		local Entry = if p3 and config3[p3] then config3[p3] else "default"
-		Default2 = if PreviewRows[Entry] then PreviewRows[Entry] else PreviewRows.default
-	else
-		Default2 = nil
-	end
-	local Default21 = Default2 or 1
-	local config = {
+local function formatWidgetTemplateAsItemGroup(ItemGroupInfo, p3, p4)
+	-- upvalues: Config (copy), getFormattedBackgroundLayers (copy), getResponsiveValue (copy)
+	local PreviewColumns = ItemGroupInfo.previewColumns
+	local ResponsiveValue = getResponsiveValue(PreviewColumns, p3)
+	local ResponsiveValue1 = ResponsiveValue or 1
+	local PreviewRows = ItemGroupInfo.previewRows
+	local ResponsiveValue2 = getResponsiveValue(PreviewRows, p3)
+	local ResponsiveValue21 = ResponsiveValue2 or 1
+	local ItemGroupInfo1 = {
 		type = "ItemGroup",
-		seeAllButton = JoinResult.seeAllButton,
-		title = JoinResult.title,
-		localizedTitle = JoinResult.localizedTitle,
-		description = JoinResult.description,
-		localizedDescription = JoinResult.localizedDescription,
-		itemFooters = JoinResult.itemFooters
+		seeAllButton = ItemGroupInfo.seeAllButton,
+		title = ItemGroupInfo.title,
+		localizedTitle = ItemGroupInfo.localizedTitle,
+		description = ItemGroupInfo.description,
+		localizedDescription = ItemGroupInfo.localizedDescription,
+		itemFooters = ItemGroupInfo.itemFooters
 	}
 	local WidgetStyle1 = nil
 	
-	if JoinResult.widgetStyle then
-		local WidgetStyle = JoinResult.widgetStyle
+	if ItemGroupInfo.widgetStyle then
+		local WidgetStyle = ItemGroupInfo.widgetStyle
 		WidgetStyle1 = {
 			backgroundLayers = if WidgetStyle.backgroundLayers then getFormattedBackgroundLayers(WidgetStyle.backgroundLayers, p3, p4) else nil
 		}
 	else
 		WidgetStyle1 = nil
 	end
-	config.widgetStyle = WidgetStyle1
+	ItemGroupInfo1.widgetStyle = WidgetStyle1
 	local CardStyle1 = nil
 	
-	if JoinResult.cardStyle then
-		local CardStyle = JoinResult.cardStyle
+	if ItemGroupInfo.cardStyle then
+		local CardStyle = ItemGroupInfo.cardStyle
 		CardStyle1 = {
 			backgroundLayers = if CardStyle.backgroundLayers then getFormattedBackgroundLayers(CardStyle.backgroundLayers, p3, p4) else nil,
 			thumbnailAspectRatio = CardStyle.thumbnailAspectRatio
@@ -368,60 +323,46 @@ local function formatWidgetTemplateAsItemGroup(JoinResult, p3, p4)
 	else
 		CardStyle1 = nil
 	end
-	config.cardStyle = CardStyle1
-	config.previewRows = Default21
-	config.previewColumns = Default1
+	ItemGroupInfo1.cardStyle = CardStyle1
+	ItemGroupInfo1.previewRows = ResponsiveValue21
+	ItemGroupInfo1.previewColumns = ResponsiveValue1
 	
-	return config
+	return ItemGroupInfo1
 end
 
-local function formatWidgetTemplateAsCarousel(JoinResult, p3, p4)
-	-- upvalues: config3 (copy), getFormattedBackgroundLayers (copy)
-	local PreviewColumns = JoinResult.previewColumns
-	local Default = nil
-	
-	if PreviewColumns then
-		local Entry = if p3 and config3[p3] then config3[p3] else "default"
-		Default = if PreviewColumns[Entry] then PreviewColumns[Entry] else PreviewColumns.default
-	else
-		Default = nil
-	end
-	local Default1 = Default or 1
-	local PreviewRows = JoinResult.previewRows
-	local Default2 = nil
-	
-	if PreviewRows then
-		local Entry = if p3 and config3[p3] then config3[p3] else "default"
-		Default2 = if PreviewRows[Entry] then PreviewRows[Entry] else PreviewRows.default
-	else
-		Default2 = nil
-	end
-	local Default21 = Default2 or 1
-	local config = {
+local function formatWidgetTemplateAsCarousel(CarouselInfo, p3, p4)
+	-- upvalues: Config (copy), getFormattedBackgroundLayers (copy), getResponsiveValue (copy)
+	local PreviewColumns = CarouselInfo.previewColumns
+	local ResponsiveValue = getResponsiveValue(PreviewColumns, p3)
+	local ResponsiveValue1 = ResponsiveValue or 1
+	local PreviewRows = CarouselInfo.previewRows
+	local ResponsiveValue2 = getResponsiveValue(PreviewRows, p3)
+	local ResponsiveValue21 = ResponsiveValue2 or 1
+	local CarouselInfo1 = {
 		type = "Carousel",
-		numItemsToShow = JoinResult.numItemsToShow,
-		seeAllButton = JoinResult.seeAllButton,
-		title = JoinResult.title,
-		localizedTitle = JoinResult.localizedTitle,
-		description = JoinResult.description,
-		localizedDescription = JoinResult.localizedDescription,
-		itemFooters = JoinResult.itemFooters
+		numItemsToShow = CarouselInfo.numItemsToShow,
+		seeAllButton = CarouselInfo.seeAllButton,
+		title = CarouselInfo.title,
+		localizedTitle = CarouselInfo.localizedTitle,
+		description = CarouselInfo.description,
+		localizedDescription = CarouselInfo.localizedDescription,
+		itemFooters = CarouselInfo.itemFooters
 	}
 	local WidgetStyle1 = nil
 	
-	if JoinResult.widgetStyle then
-		local WidgetStyle = JoinResult.widgetStyle
+	if CarouselInfo.widgetStyle then
+		local WidgetStyle = CarouselInfo.widgetStyle
 		WidgetStyle1 = {
 			backgroundLayers = if WidgetStyle.backgroundLayers then getFormattedBackgroundLayers(WidgetStyle.backgroundLayers, p3, p4) else nil
 		}
 	else
 		WidgetStyle1 = nil
 	end
-	config.widgetStyle = WidgetStyle1
+	CarouselInfo1.widgetStyle = WidgetStyle1
 	local CardStyle1 = nil
 	
-	if JoinResult.cardStyle then
-		local CardStyle = JoinResult.cardStyle
+	if CarouselInfo.cardStyle then
+		local CardStyle = CarouselInfo.cardStyle
 		CardStyle1 = {
 			backgroundLayers = if CardStyle.backgroundLayers then getFormattedBackgroundLayers(CardStyle.backgroundLayers, p3, p4) else nil,
 			thumbnailAspectRatio = CardStyle.thumbnailAspectRatio
@@ -429,74 +370,60 @@ local function formatWidgetTemplateAsCarousel(JoinResult, p3, p4)
 	else
 		CardStyle1 = nil
 	end
-	config.cardStyle = CardStyle1
-	config.previewRows = Default21
-	config.previewColumns = Default1
+	CarouselInfo1.cardStyle = CardStyle1
+	CarouselInfo1.previewRows = ResponsiveValue21
+	CarouselInfo1.previewColumns = ResponsiveValue1
 	
-	return config
+	return CarouselInfo1
 end
 
-local function formatWidgetTemplateAsHeroUnit(p3, p4, p5)
-	-- upvalues: config3 (copy), getFormattedBackgroundLayers (copy), FFlagAXHeroUnitActionButton (copy)
-	local PreviewColumns = p3.previewColumns
-	local Default = nil
-	
-	if PreviewColumns then
-		local Entry = if p4 and config3[p4] then config3[p4] else "default"
-		Default = if PreviewColumns[Entry] then PreviewColumns[Entry] else PreviewColumns.default
-	else
-		Default = nil
-	end
-	local Default1 = Default or 1
-	local PreviewRows = p3.previewRows
-	local Default2 = nil
-	
-	if PreviewRows then
-		local Entry = if p4 and config3[p4] then config3[p4] else "default"
-		Default2 = if PreviewRows[Entry] then PreviewRows[Entry] else PreviewRows.default
-	else
-		Default2 = nil
-	end
-	local Default21 = Default2 or 1
-	local config = {
+local function formatWidgetTemplateAsHeroUnit(HeroUnitInfo, p3, p4)
+	-- upvalues: Config (copy), getFormattedBackgroundLayers (copy), FFlagAXHeroUnitActionButton (copy), getResponsiveValue (copy)
+	local PreviewColumns = HeroUnitInfo.previewColumns
+	local ResponsiveValue = getResponsiveValue(PreviewColumns, p3)
+	local ResponsiveValue1 = ResponsiveValue or 1
+	local PreviewRows = HeroUnitInfo.previewRows
+	local ResponsiveValue2 = getResponsiveValue(PreviewRows, p3)
+	local ResponsiveValue21 = ResponsiveValue2 or 1
+	local HeroUnitInfo1 = {
 		type = "HeroUnit",
-		numItemsToShow = p3.numItemsToShow,
-		seeAllButton = p3.seeAllButton,
-		title = p3.title,
-		localizedTitle = p3.localizedTitle,
-		description = p3.description,
-		localizedDescription = p3.localizedDescription,
-		itemFooters = p3.itemFooters
+		numItemsToShow = HeroUnitInfo.numItemsToShow,
+		seeAllButton = HeroUnitInfo.seeAllButton,
+		title = HeroUnitInfo.title,
+		localizedTitle = HeroUnitInfo.localizedTitle,
+		description = HeroUnitInfo.description,
+		localizedDescription = HeroUnitInfo.localizedDescription,
+		itemFooters = HeroUnitInfo.itemFooters
 	}
 	local WidgetStyle1 = nil
 	
-	if p3.widgetStyle then
-		local WidgetStyle = p3.widgetStyle
+	if HeroUnitInfo.widgetStyle then
+		local WidgetStyle = HeroUnitInfo.widgetStyle
 		WidgetStyle1 = {
-			backgroundLayers = if WidgetStyle.backgroundLayers then getFormattedBackgroundLayers(WidgetStyle.backgroundLayers, p4, p5) else nil
+			backgroundLayers = if WidgetStyle.backgroundLayers then getFormattedBackgroundLayers(WidgetStyle.backgroundLayers, p3, p4) else nil
 		}
 	else
 		WidgetStyle1 = nil
 	end
-	config.widgetStyle = WidgetStyle1
+	HeroUnitInfo1.widgetStyle = WidgetStyle1
 	local CardStyle1 = nil
 	
-	if p3.cardStyle then
-		local CardStyle = p3.cardStyle
+	if HeroUnitInfo.cardStyle then
+		local CardStyle = HeroUnitInfo.cardStyle
 		CardStyle1 = {
-			backgroundLayers = if CardStyle.backgroundLayers then getFormattedBackgroundLayers(CardStyle.backgroundLayers, p4, p5) else nil,
+			backgroundLayers = if CardStyle.backgroundLayers then getFormattedBackgroundLayers(CardStyle.backgroundLayers, p3, p4) else nil,
 			thumbnailAspectRatio = CardStyle.thumbnailAspectRatio
 		}
 	else
 		CardStyle1 = nil
 	end
-	config.cardStyle = CardStyle1
-	config.previewRows = Default21
-	config.previewColumns = Default1
-	config.availableUntil = p3.availableUntil
-	config.button = if FFlagAXHeroUnitActionButton then p3.button else nil
+	HeroUnitInfo1.cardStyle = CardStyle1
+	HeroUnitInfo1.previewRows = ResponsiveValue21
+	HeroUnitInfo1.previewColumns = ResponsiveValue1
+	HeroUnitInfo1.availableUntil = HeroUnitInfo.availableUntil
+	HeroUnitInfo1.button = if FFlagAXHeroUnitActionButton then HeroUnitInfo.button else nil
 	
-	return config
+	return HeroUnitInfo1
 end
 
 local function mergeCardStyle(CardStyle, CardStyle1)
@@ -521,62 +448,62 @@ local function mergeWidgetStyle(WidgetStyle, WidgetStyle1)
 	} else nil
 end
 
-local function mergeItemGroupTemplates(JoinResult, Template)
+local function mergeItemGroupTemplates(ItemGroupInfo, ItemGroupInfo1)
 	-- upvalues: mergeWidgetStyle (copy), mergeCardStyle (copy), CryoModule (copy)
 	return {
 		type = "ItemGroup",
-		seeAllButton = if Template.seeAllButton == nil then JoinResult.seeAllButton else Template.seeAllButton,
-		title = if Template.title == nil then JoinResult.title else Template.title,
-		localizedTitle = if Template.localizedTitle == nil then JoinResult.localizedTitle else Template.localizedTitle,
-		description = if Template.description == nil then JoinResult.description else Template.description,
-		localizedDescription = if Template.localizedDescription == nil then JoinResult.localizedDescription else Template.localizedDescription,
-		itemFooters = if Template.itemFooters == nil then JoinResult.itemFooters else Template.itemFooters,
-		widgetStyle = mergeWidgetStyle(JoinResult.widgetStyle, Template.widgetStyle),
-		cardStyle = mergeCardStyle(JoinResult.cardStyle, Template.cardStyle),
-		previewRows = CryoModule.Dictionary.join(JoinResult.previewRows or {}, Template.previewRows or {}),
-		previewColumns = CryoModule.Dictionary.join(JoinResult.previewColumns or {}, Template.previewColumns or {})
+		seeAllButton = if ItemGroupInfo1.seeAllButton == nil then ItemGroupInfo.seeAllButton else ItemGroupInfo1.seeAllButton,
+		title = if ItemGroupInfo1.title == nil then ItemGroupInfo.title else ItemGroupInfo1.title,
+		localizedTitle = if ItemGroupInfo1.localizedTitle == nil then ItemGroupInfo.localizedTitle else ItemGroupInfo1.localizedTitle,
+		description = if ItemGroupInfo1.description == nil then ItemGroupInfo.description else ItemGroupInfo1.description,
+		localizedDescription = if ItemGroupInfo1.localizedDescription == nil then ItemGroupInfo.localizedDescription else ItemGroupInfo1.localizedDescription,
+		itemFooters = if ItemGroupInfo1.itemFooters == nil then ItemGroupInfo.itemFooters else ItemGroupInfo1.itemFooters,
+		widgetStyle = mergeWidgetStyle(ItemGroupInfo.widgetStyle, ItemGroupInfo1.widgetStyle),
+		cardStyle = mergeCardStyle(ItemGroupInfo.cardStyle, ItemGroupInfo1.cardStyle),
+		previewRows = CryoModule.Dictionary.join(ItemGroupInfo.previewRows or {}, ItemGroupInfo1.previewRows or {}),
+		previewColumns = CryoModule.Dictionary.join(ItemGroupInfo.previewColumns or {}, ItemGroupInfo1.previewColumns or {})
 	}
 end
 
-local function mergeCarouselTemplates(JoinResult, Template)
+local function mergeCarouselTemplates(CarouselInfo, CarouselInfo1)
 	-- upvalues: mergeWidgetStyle (copy), mergeCardStyle (copy), CryoModule (copy)
 	return {
 		type = "Carousel",
-		numItemsToShow = if Template.numItemsToShow == nil then JoinResult.numItemsToShow else Template.numItemsToShow,
-		seeAllButton = if Template.seeAllButton == nil then JoinResult.seeAllButton else Template.seeAllButton,
-		title = if Template.title == nil then JoinResult.title else Template.title,
-		localizedTitle = if Template.localizedTitle == nil then JoinResult.localizedTitle else Template.localizedTitle,
-		description = if Template.description == nil then JoinResult.description else Template.description,
-		localizedDescription = if Template.localizedDescription == nil then JoinResult.localizedDescription else Template.localizedDescription,
-		itemFooters = if Template.itemFooters == nil then JoinResult.itemFooters else Template.itemFooters,
-		widgetStyle = mergeWidgetStyle(JoinResult.widgetStyle, Template.widgetStyle),
-		cardStyle = mergeCardStyle(JoinResult.cardStyle, Template.cardStyle),
-		previewRows = CryoModule.Dictionary.join(JoinResult.previewRows or {}, Template.previewRows or {}),
-		previewColumns = CryoModule.Dictionary.join(JoinResult.previewColumns or {}, Template.previewColumns or {})
+		numItemsToShow = if CarouselInfo1.numItemsToShow == nil then CarouselInfo.numItemsToShow else CarouselInfo1.numItemsToShow,
+		seeAllButton = if CarouselInfo1.seeAllButton == nil then CarouselInfo.seeAllButton else CarouselInfo1.seeAllButton,
+		title = if CarouselInfo1.title == nil then CarouselInfo.title else CarouselInfo1.title,
+		localizedTitle = if CarouselInfo1.localizedTitle == nil then CarouselInfo.localizedTitle else CarouselInfo1.localizedTitle,
+		description = if CarouselInfo1.description == nil then CarouselInfo.description else CarouselInfo1.description,
+		localizedDescription = if CarouselInfo1.localizedDescription == nil then CarouselInfo.localizedDescription else CarouselInfo1.localizedDescription,
+		itemFooters = if CarouselInfo1.itemFooters == nil then CarouselInfo.itemFooters else CarouselInfo1.itemFooters,
+		widgetStyle = mergeWidgetStyle(CarouselInfo.widgetStyle, CarouselInfo1.widgetStyle),
+		cardStyle = mergeCardStyle(CarouselInfo.cardStyle, CarouselInfo1.cardStyle),
+		previewRows = CryoModule.Dictionary.join(CarouselInfo.previewRows or {}, CarouselInfo1.previewRows or {}),
+		previewColumns = CryoModule.Dictionary.join(CarouselInfo.previewColumns or {}, CarouselInfo1.previewColumns or {})
 	}
 end
 
-local function mergeHeroUnitTemplates(p3, Template)
+local function mergeHeroUnitTemplates(HeroUnitInfo, HeroUnitInfo1)
 	-- upvalues: mergeWidgetStyle (copy), mergeCardStyle (copy), CryoModule (copy), FFlagAXHeroUnitActionButton (copy)
 	return {
 		type = "HeroUnit",
-		numItemsToShow = if Template.numItemsToShow == nil then p3.numItemsToShow else Template.numItemsToShow,
-		seeAllButton = if Template.seeAllButton == nil then p3.seeAllButton else Template.seeAllButton,
-		title = if Template.title == nil then p3.title else Template.title,
-		localizedTitle = if Template.localizedTitle == nil then p3.localizedTitle else Template.localizedTitle,
-		description = if Template.description == nil then p3.description else Template.description,
-		localizedDescription = if Template.localizedDescription == nil then p3.localizedDescription else Template.localizedDescription,
-		itemFooters = if Template.itemFooters == nil then p3.itemFooters else Template.itemFooters,
-		widgetStyle = mergeWidgetStyle(p3.widgetStyle, Template.widgetStyle),
-		cardStyle = mergeCardStyle(p3.cardStyle, Template.cardStyle),
-		previewRows = CryoModule.Dictionary.join(p3.previewRows or {}, Template.previewRows or {}),
-		previewColumns = CryoModule.Dictionary.join(p3.previewColumns or {}, Template.previewColumns or {}),
-		availableUntil = if Template.availableUntil == nil then p3.availableUntil else Template.availableUntil,
-		button = if FFlagAXHeroUnitActionButton then if Template.button == nil then p3.button else Template.button else nil
+		numItemsToShow = if HeroUnitInfo1.numItemsToShow == nil then HeroUnitInfo.numItemsToShow else HeroUnitInfo1.numItemsToShow,
+		seeAllButton = if HeroUnitInfo1.seeAllButton == nil then HeroUnitInfo.seeAllButton else HeroUnitInfo1.seeAllButton,
+		title = if HeroUnitInfo1.title == nil then HeroUnitInfo.title else HeroUnitInfo1.title,
+		localizedTitle = if HeroUnitInfo1.localizedTitle == nil then HeroUnitInfo.localizedTitle else HeroUnitInfo1.localizedTitle,
+		description = if HeroUnitInfo1.description == nil then HeroUnitInfo.description else HeroUnitInfo1.description,
+		localizedDescription = if HeroUnitInfo1.localizedDescription == nil then HeroUnitInfo.localizedDescription else HeroUnitInfo1.localizedDescription,
+		itemFooters = if HeroUnitInfo1.itemFooters == nil then HeroUnitInfo.itemFooters else HeroUnitInfo1.itemFooters,
+		widgetStyle = mergeWidgetStyle(HeroUnitInfo.widgetStyle, HeroUnitInfo1.widgetStyle),
+		cardStyle = mergeCardStyle(HeroUnitInfo.cardStyle, HeroUnitInfo1.cardStyle),
+		previewRows = CryoModule.Dictionary.join(HeroUnitInfo.previewRows or {}, HeroUnitInfo1.previewRows or {}),
+		previewColumns = CryoModule.Dictionary.join(HeroUnitInfo.previewColumns or {}, HeroUnitInfo1.previewColumns or {}),
+		availableUntil = if HeroUnitInfo1.availableUntil == nil then HeroUnitInfo.availableUntil else HeroUnitInfo1.availableUntil,
+		button = if FFlagAXHeroUnitActionButton then if HeroUnitInfo1.button == nil then HeroUnitInfo.button else HeroUnitInfo1.button else nil
 	}
 end
 
-local _ = function(Tbl)
+local function convertCarouselTemplateToItemGroupTemplate(Tbl) --[[ Line: 415 | Recovered 1 call inlined by the compiler ]]
 	local Copy = table.clone(Tbl)
 	Copy.type = "ItemGroup"
 	Copy.numItemsToShow = nil
@@ -585,48 +512,46 @@ local _ = function(Tbl)
 end
 
 local function formatWidgetListStateToWidgetListInfoViewModel(p3, Default, Name, Directional)
-	-- upvalues: FFlagAXNoCarouselsOnCatalogWithGamepadModule (copy), ResponsiveModule (copy), CryoModule (copy), config (copy), config1 (copy), formatWidgetTemplateAsHeroUnit (copy), mergeHeroUnitTemplates (copy), config2 (copy), formatWidgetTemplateAsCarousel (copy), mergeCarouselTemplates (copy), formatWidgetTemplateAsItemGroup (copy), mergeItemGroupTemplates (copy)
-	local config3 = { configuration = {}, widgets = {} }
+	-- upvalues: FFlagAXNoCarouselsOnCatalogWithGamepadModule (copy), ResponsiveModule (copy), CryoModule (copy), CarouselInfo (copy), ItemGroupInfo (copy), formatWidgetTemplateAsHeroUnit (copy), mergeHeroUnitTemplates (copy), HeroUnitInfo (copy), formatWidgetTemplateAsCarousel (copy), mergeCarouselTemplates (copy), formatWidgetTemplateAsItemGroup (copy), mergeItemGroupTemplates (copy), convertCarouselTemplateToItemGroupTemplate (copy)
+	local Config = { configuration = {}, widgets = {} }
 	local Configuration = if p3 then p3.Configuration else nil
 	local IsNotDirectionalMatch = if FFlagAXNoCarouselsOnCatalogWithGamepadModule then Directional ~= ResponsiveModule.Input.Directional else nil
-	local JoinResult = if Configuration and Configuration.defaultItemCarouselTemplate then CryoModule.Dictionary.join(config, Configuration.defaultItemCarouselTemplate) else config
-	local JoinResult1 = if Configuration and Configuration.defaultItemGroupTemplate then CryoModule.Dictionary.join(config1, Configuration.defaultItemGroupTemplate) elseif Configuration and Configuration.defaultTemplate then CryoModule.Dictionary.join(config1, Configuration.defaultTemplate) else config1
+	local JoinResult = if Configuration and Configuration.defaultItemCarouselTemplate then CryoModule.Dictionary.join(CarouselInfo, Configuration.defaultItemCarouselTemplate) else CarouselInfo
+	local JoinResult1 = if Configuration and Configuration.defaultItemGroupTemplate then CryoModule.Dictionary.join(ItemGroupInfo, Configuration.defaultItemGroupTemplate) elseif Configuration and Configuration.defaultTemplate then CryoModule.Dictionary.join(ItemGroupInfo, Configuration.defaultTemplate) else ItemGroupInfo
 	
 	if p3 and p3.Details then
-		for i, detail in p3.Details do
+		for i, Detail in p3.Details do
 			local Template = nil
 			if FFlagAXNoCarouselsOnCatalogWithGamepadModule then
-				if detail.template.type == "Carousel" and not IsNotDirectionalMatch then
-					Template = table.clone(detail.template)
-					Template.type = "ItemGroup"
-					Template.numItemsToShow = nil
+				if Detail.template.type == "Carousel" and not IsNotDirectionalMatch then
+					Template = convertCarouselTemplateToItemGroupTemplate(Detail.template)
 				else
-					Template = detail.template
+					Template = Detail.template
 				end
 			else
 				Template = nil
 			end
-			local Template1 = if FFlagAXNoCarouselsOnCatalogWithGamepadModule then Template else detail.template
+			local Template1 = if FFlagAXNoCarouselsOnCatalogWithGamepadModule then Template else Detail.template
 			local Type = Template1.type
 			local IsCarousel = Type == "Carousel"
 			local IsHeroUnit = Type == "HeroUnit"
-			config3.widgets[i] = {
-				id = detail.id,
-				type = detail.type,
-				content = detail.content,
-				tagId = detail.tagId,
-				template = if IsHeroUnit then formatWidgetTemplateAsHeroUnit(mergeHeroUnitTemplates(config2, Template1), Default, Name) elseif IsCarousel then formatWidgetTemplateAsCarousel(mergeCarouselTemplates(JoinResult, Template1), Default, Name) else formatWidgetTemplateAsItemGroup(mergeItemGroupTemplates(JoinResult1, Template1), Default, Name),
+			Config.widgets[i] = {
+				id = Detail.id,
+				type = Detail.type,
+				content = Detail.content,
+				tagId = Detail.tagId,
+				template = if IsHeroUnit then formatWidgetTemplateAsHeroUnit(mergeHeroUnitTemplates(HeroUnitInfo, Template1), Default, Name) elseif IsCarousel then formatWidgetTemplateAsCarousel(mergeCarouselTemplates(JoinResult, Template1), Default, Name) else formatWidgetTemplateAsItemGroup(mergeItemGroupTemplates(JoinResult1, Template1), Default, Name),
 				requestId = p3.RequestId
 			}
 		end
 	end
 	if Configuration then
-		config3.configuration.customizedDataMap = Configuration.customizedDataMap
+		Config.configuration.customizedDataMap = Configuration.customizedDataMap
 	end
-	config3.configuration.defaultItemGroupTemplate = formatWidgetTemplateAsItemGroup(JoinResult1, Default, Name)
-	config3.configuration.defaultItemCarouselTemplate = formatWidgetTemplateAsCarousel(JoinResult, Default, Name)
+	Config.configuration.defaultItemGroupTemplate = formatWidgetTemplateAsItemGroup(JoinResult1, Default, Name)
+	Config.configuration.defaultItemCarouselTemplate = formatWidgetTemplateAsCarousel(JoinResult, Default, Name)
 	
-	return config3
+	return Config
 end
 
 return function(p4, p5, p6)

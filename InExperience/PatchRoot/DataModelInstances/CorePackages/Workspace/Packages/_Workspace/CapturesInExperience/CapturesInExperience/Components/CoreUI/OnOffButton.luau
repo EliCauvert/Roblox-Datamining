@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LocalizationModule = require(Parent1.Localization)
 local ReactModule = require(Parent1.React)
@@ -28,6 +31,10 @@ return function(p1)
 		offText = "Feature.Captures.Control.Off",
 		onText = "Feature.Captures.Control.On"
 	})
+	local UseResult = ReactModule.useCallback(function(p2)
+		-- upvalues: OnToggleActivationModule (upval), UseSelectorResult1 (copy), UseAnalyticsModuleResult (copy), UseDispatchResult (copy), EventNamesModule (upval)
+		OnToggleActivationModule(UseSelectorResult1, p2, UseAnalyticsModuleResult.fireEvent, UseDispatchResult, EventNamesModule.CapturesActivatedInGameMenu, EventNamesModule.CapturesDeactivatedInGameMenu)
+	end, { UseSelectorResult1 })
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -37,10 +44,7 @@ return function(p1)
 	}, {
 		Control = ReactModule.createElement(SegmentedControl, {
 			height = p1.height,
-			onTabActivated = ReactModule.useCallback(function(p2)
-				-- upvalues: OnToggleActivationModule (upval), UseSelectorResult1 (copy), UseAnalyticsModuleResult (copy), UseDispatchResult (copy), EventNamesModule (upval)
-				OnToggleActivationModule(UseSelectorResult1, p2, UseAnalyticsModuleResult.fireEvent, UseDispatchResult, EventNamesModule.CapturesActivatedInGameMenu, EventNamesModule.CapturesDeactivatedInGameMenu)
-			end, { UseSelectorResult1 }),
+			onTabActivated = UseResult,
 			selectedTabIndex = if UseSelectorResult1 then 1 else 2,
 			tabs = {
 				{

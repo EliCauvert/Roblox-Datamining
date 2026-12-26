@@ -1,4 +1,7 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -20,5 +23,29 @@ return function(_)
 	-- upvalues: UseTransferStoreModule (copy), SignalsReactModule (copy), PromptStateModule (copy), ReactModule (copy), TransferRobuxInputSheetModule (copy), InsufficientBalanceSheetModule (copy), TransferRobuxConfirmSheetModule (copy), GetFFlagCurrencyTransferSuccessModalModule (copy), TransferRobuxSuccessModalModule (copy), TransferRobuxSuccessToastModule (copy), TransferRobuxErrorSheetModule (copy), TransferBlockSheetModule (copy), ReceiveRobuxSuccessToastModule (copy), ReceiveBlockSheetModule (copy), ReceiveErrorSheetModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(UseTransferStoreModule().getPromptState)
 	
-	return if UseSignalStateResult == PromptStateModule.TransferInput then ReactModule.createElement(TransferRobuxInputSheetModule, {}) elseif UseSignalStateResult == PromptStateModule.TransferInsufficientBalance then ReactModule.createElement(InsufficientBalanceSheetModule, {}) elseif UseSignalStateResult == PromptStateModule.TransferConfirm then ReactModule.createElement(TransferRobuxConfirmSheetModule, {}) elseif UseSignalStateResult == PromptStateModule.TransferSuccess then if GetFFlagCurrencyTransferSuccessModalModule() then ReactModule.createElement(TransferRobuxSuccessModalModule, {}) else ReactModule.createElement(TransferRobuxSuccessToastModule, {}) elseif UseSignalStateResult == PromptStateModule.TransferError then ReactModule.createElement(TransferRobuxErrorSheetModule, {}) elseif UseSignalStateResult == PromptStateModule.TransferBlocked then ReactModule.createElement(TransferBlockSheetModule) elseif UseSignalStateResult == PromptStateModule.ReceiveSuccess then ReactModule.createElement(ReceiveRobuxSuccessToastModule, {}) elseif UseSignalStateResult == PromptStateModule.ReceiveBlocked then ReactModule.createElement(ReceiveBlockSheetModule) elseif UseSignalStateResult == PromptStateModule.ReceiveError then ReactModule.createElement(ReceiveErrorSheetModule, {}) else nil
+	if UseSignalStateResult == PromptStateModule.TransferInput then
+		return ReactModule.createElement(TransferRobuxInputSheetModule, {})
+	elseif UseSignalStateResult == PromptStateModule.TransferInsufficientBalance then
+		return ReactModule.createElement(InsufficientBalanceSheetModule, {})
+	elseif UseSignalStateResult == PromptStateModule.TransferConfirm then
+		return ReactModule.createElement(TransferRobuxConfirmSheetModule, {})
+	elseif UseSignalStateResult == PromptStateModule.TransferSuccess then
+		if GetFFlagCurrencyTransferSuccessModalModule() then
+			return ReactModule.createElement(TransferRobuxSuccessModalModule, {})
+		else
+			return ReactModule.createElement(TransferRobuxSuccessToastModule, {})
+		end
+	elseif UseSignalStateResult == PromptStateModule.TransferError then
+		return ReactModule.createElement(TransferRobuxErrorSheetModule, {})
+	elseif UseSignalStateResult == PromptStateModule.TransferBlocked then
+		return ReactModule.createElement(TransferBlockSheetModule)
+	elseif UseSignalStateResult == PromptStateModule.ReceiveSuccess then
+		return ReactModule.createElement(ReceiveRobuxSuccessToastModule, {})
+	elseif UseSignalStateResult == PromptStateModule.ReceiveBlocked then
+		return ReactModule.createElement(ReceiveBlockSheetModule)
+	elseif UseSignalStateResult == PromptStateModule.ReceiveError then
+		return ReactModule.createElement(ReceiveErrorSheetModule, {})
+	else
+		return nil
+	end
 end

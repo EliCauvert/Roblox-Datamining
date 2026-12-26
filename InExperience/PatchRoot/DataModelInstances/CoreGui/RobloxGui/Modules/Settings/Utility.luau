@@ -1,9 +1,12 @@
-﻿local ThemeModule = require(script.Parent.Theme)
-local SELECTEDCOLOR = ThemeModule.color("SELECTED_COLOR", Color3.fromRGB(0, 162, 255))
-local NONSELECTEDCOLOR = ThemeModule.color("NON_SELECTED_COLOR", Color3.fromRGB(78, 84, 96))
-local ARROWCOLOR = ThemeModule.color("ARROW_COLOR", Color3.fromRGB(204, 204, 204))
-local ARROWCOLORHOVER = ThemeModule.color("ARROW_COLOR_HOVER", Color3.fromRGB(255, 255, 255))
-local ARROWCOLORINACTIVE = ThemeModule.color("ARROW_COLOR_INACTIVE", Color3.fromRGB(150, 150, 150))
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 84.0ms ]]
+
+local ThemeModule = require(script.Parent.Theme)
+local SelectedColor = ThemeModule.color("SELECTED_COLOR", Color3.fromRGB(0, 162, 255))
+local NonSelectedColor = ThemeModule.color("NON_SELECTED_COLOR", Color3.fromRGB(78, 84, 96))
+local ArrowColor = ThemeModule.color("ARROW_COLOR", Color3.fromRGB(204, 204, 204))
+local ArrowColorHover = ThemeModule.color("ARROW_COLOR_HOVER", Color3.fromRGB(255, 255, 255))
+local ArrowColorInactive = ThemeModule.color("ARROW_COLOR_INACTIVE", Color3.fromRGB(150, 150, 150))
 local _UDim = UDim.new(0, 14)
 local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
@@ -47,12 +50,12 @@ local Computed1 = SignalsModule.createComputed(function(p1): boolean
 	-- upvalues: ResponsiveModule (copy)
 	return ResponsiveModule.GetInputModeStore(p1).getLastInputType(p1) == ResponsiveModule.Input.Pointer
 end)
-local t = {}
-setmetatable(t, { __mode = "k" })
+local T = {}
+setmetatable(T, { __mode = "k" })
 local SelectionImageObject = CreateFunction("ImageLabel")({ Image = "", BackgroundTransparency = 1 })
 
-function clamp(p1: number, p2: number, p3: number): number
-	return (math.max(p1, (math.min(p2, p3))))
+function clamp(A: number, B: number, C: number): number
+	return (math.max(A, (math.min(B, C))))
 end
 
 local function Linear(p1, p2, p3, p4)
@@ -63,9 +66,9 @@ local function EaseOutQuad(p1, p2, p3, p4)
 	if p4 <= p1 then
 		return p2 + p3
 	else
-		local v1 = p1 / p4
+		local A = p1 / p4
 		
-		return p2 - p3 * v1 * (v1 - 2)
+		return p2 - p3 * A * (A - 2)
 	end
 end
 
@@ -73,21 +76,21 @@ local function EaseInOutQuad(p1, p2: number, p3: number, p4): number
 	if p4 <= p1 then
 		return p2 + p3
 	else
-		local v1 = p1 / p4
+		local A = p1 / p4
 		
-		return if v1 < 0.5 then 2 * p3 * v1 * v1 + p2 else p2 + p3 * (2 * (2 - v1) * v1 - 1)
+		return if A < 0.5 then 2 * p3 * A * A + p2 else p2 + p3 * (2 * (2 - A) * A - 1)
 	end
 end
 
 function PropertyTweener(p1, Key, p2, p3, p4, Callback, Callback1)
 	-- upvalues: RunService (copy)
-	local config = { StartTime = tick() }
-	config.EndTime = config.StartTime + p4
-	config.Cancelled = false
+	local Data = { StartTime = tick() }
+	Data.EndTime = Data.StartTime + p4
+	Data.Cancelled = false
 	local Flag = false
 	local ClampResult = 0
 	
-	local function _()
+	local function finalize() --[[ Line: 156 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: p1 (copy), Key (copy), Callback (copy), p2 (copy), p3 (copy), Flag (ref), ClampResult (ref), Callback1 (copy)
 		if p1 then
 			p1[Key] = Callback(1, p2, p3 - p2, 1)
@@ -102,69 +105,52 @@ function PropertyTweener(p1, Key, p2, p3, p4, Callback, Callback1)
 	
 	p1[Key] = Callback(0, p2, p3 - p2, p4)
 	coroutine.wrap(function()
-		-- upvalues: config (copy), p1 (copy), Key (copy), Callback (copy), p2 (copy), p3 (copy), p4 (copy), ClampResult (ref), RunService (upval), Flag (ref), Callback1 (copy)
+		-- upvalues: Data (copy), p1 (copy), Key (copy), Callback (copy), p2 (copy), p3 (copy), p4 (copy), ClampResult (ref), RunService (upval), Flag (ref), Callback1 (copy), finalize (copy)
 		local CurrentTime = tick()
-		while CurrentTime < config.EndTime and p1 do
-			if config.Cancelled then return end
-			p1[Key] = Callback(CurrentTime - config.StartTime, p2, p3 - p2, p4)
-			ClampResult = clamp(0, 1, (CurrentTime - config.StartTime) / p4)
+		while CurrentTime < Data.EndTime and p1 do
+			if Data.Cancelled then return end
+			p1[Key] = Callback(CurrentTime - Data.StartTime, p2, p3 - p2, p4)
+			ClampResult = clamp(0, 1, (CurrentTime - Data.StartTime) / p4)
 			RunService.RenderStepped:Wait()
 			CurrentTime = tick()
 		end
-		if config.Cancelled == false and p1 then
-			if p1 then
-				p1[Key] = Callback(1, p2, p3 - p2, 1)
-			end
-			Flag = true
-			ClampResult = 1
-			
-			if Callback1 then
-				Callback1()
-			end
+		if Data.Cancelled == false and p1 then
+			finalize()
 		end
 	end)()
 	
-	function config:GetFinal()
+	function Data:GetFinal()
 		-- upvalues: p3 (copy)
 		return p3
 	end
 	
-	function config:GetPercentComplete()
+	function Data:GetPercentComplete()
 		-- upvalues: ClampResult (ref)
 		return ClampResult
 	end
 	
-	function config:IsFinished()
+	function Data:IsFinished()
 		-- upvalues: Flag (ref)
 		return Flag
 	end
 	
-	function config.Finish(p5)
-		-- upvalues: Flag (ref), p1 (copy), Key (copy), Callback (copy), p2 (copy), p3 (copy), ClampResult (ref), Callback1 (copy)
+	function Data.Finish(p5)
+		-- upvalues: Flag (ref), p1 (copy), Key (copy), Callback (copy), p2 (copy), p3 (copy), ClampResult (ref), Callback1 (copy), finalize (copy)
 		if not Flag then
 			p5:Cancel()
-			
-			if p1 then
-				p1[Key] = Callback(1, p2, p3 - p2, 1)
-			end
-			Flag = true
-			ClampResult = 1
-			
-			if Callback1 then
-				Callback1()
-			end
+			finalize()
 		end
 	end
 	
-	function config:Cancel()
-		-- upvalues: config (copy)
-		config.Cancelled = true
+	function Data:Cancel()
+		-- upvalues: Data (copy)
+		Data.Cancelled = true
 	end
 	
-	return config
+	return Data
 end
 
-local function _(): boolean
+local function isTouchInput(): boolean --[[ Line: 211 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: UserInputService (copy)
 	return UserInputService.PreferredInput == Enum.PreferredInput.Touch
 end
@@ -203,31 +189,35 @@ local function CreateSignal()
 	}
 end
 
-local _ = function()
+local function getViewportSize()
 	-- upvalues: GuiService (copy)
-	return if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
+	if _G.__TESTEZ_RUNNING_TEST__ then
+		return Vector2.new(1024, 1024)
+	else
+		return GuiService:GetHardwareSafeViewport()
+	end
 end
 
-local _ = function(): boolean
+local function isSmallTouchScreen(): boolean --[[ Line: 260 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: GuiService (copy), UserInputService (copy)
 	local _Vector2 = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
 	
 	return UserInputService.TouchEnabled and (_Vector2.Y < 500 or _Vector2.X < 700)
 end
 
-local _ = function(): boolean
+local function isPortrait(): boolean --[[ Line: 265 | Recovered 6 calls inlined by the compiler ]]
 	-- upvalues: GuiService (copy)
 	local _Vector2 = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
 	
 	return _Vector2.X < _Vector2.Y
 end
 
-local _ = function()
+local function isTenFootInterface()
 	-- upvalues: NoFFlagResponsiveUnitsDeprecateTenFoot (copy)
 	return NoFFlagResponsiveUnitsDeprecateTenFoot
 end
 
-local _ = function()
+local function usesSelectedObject() --[[ Line: 274 | Recovered 22 calls inlined by the compiler ]]
 	-- upvalues: VRService (copy), UserInputService (copy)
 	return not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled)
 end
@@ -255,13 +245,13 @@ local function addHoverState(Parent: Frame, Image, Callback: (any) -> (), Callba
 end
 
 local function addOnResizedCallback(Key, Callback: (any, any) -> ())
-	-- upvalues: t (copy), GuiService (copy)
-	t[Key] = Callback
+	-- upvalues: T (copy), GuiService (copy), isPortrait (copy)
+	T[Key] = Callback
 	local _Vector2 = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
-	Callback(if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport(), _Vector2.X < _Vector2.Y)
+	Callback(_Vector2, isPortrait())
 end
 
-local config = {
+local Set = {
 	[Enum.UserInputType.Gamepad1] = true,
 	[Enum.UserInputType.Gamepad2] = true,
 	[Enum.UserInputType.Gamepad3] = true,
@@ -273,25 +263,25 @@ local config = {
 }
 
 local function MakeDefaultButton(Text, Size, Callback, p5, HubRef, p6)
-	-- upvalues: CreateFunction (copy), ThemeModule (copy), config (copy), UserInputService (copy), GuiService (copy), VRService (copy)
+	-- upvalues: CreateFunction (copy), ThemeModule (copy), Set (copy), UserInputService (copy), GuiService (copy), VRService (copy), isTouchInput (copy)
 	local SelectionImageObject = CreateFunction("ImageLabel")({ Image = "", BackgroundTransparency = 1 })
 	local Parent = nil
-	local v1 = "DefaultButtonStroke"
-	local v2 = "DefaultButton"
+	local Str = "DefaultButtonStroke"
+	local Str1 = "DefaultButton"
 	
 	if Text == "DropDownFrame" then
-		v1 = "ControlInputStroke"
-		v2 = "ControlInputBackground"
+		Str = "ControlInputStroke"
+		Str1 = "ControlInputBackground"
 	end
 	if p6 == "ImageButton" then
-		v2 = "ImageButton"
+		Str1 = "ImageButton"
 	end
 	Parent = CreateFunction("ImageButton")({
 		AutoButtonColor = false,
 		ZIndex = 2,
 		Name = Text .. "Button",
-		BackgroundColor3 = ThemeModule.color(v2),
-		BackgroundTransparency = ThemeModule.transparency(v2),
+		BackgroundColor3 = ThemeModule.color(Str1),
+		BackgroundTransparency = ThemeModule.transparency(Str1),
 		Size = Size,
 		SelectionImageObject = SelectionImageObject
 	})
@@ -299,10 +289,10 @@ local function MakeDefaultButton(Text, Size, Callback, p5, HubRef, p6)
 		CornerRadius = ThemeModule.DefaultCornerRadius,
 		Parent = Parent
 	})
-	local v3 = CreateFunction("UIStroke")({
+	local v1 = CreateFunction("UIStroke")({
 		Name = "Border",
-		Color = ThemeModule.color(v1),
-		Transparency = ThemeModule.transparency(v1),
+		Color = ThemeModule.color(Str),
+		Transparency = ThemeModule.transparency(Str),
 		Thickness = ThemeModule.DefaultStokeThickness,
 		Parent = Parent
 	})
@@ -310,16 +300,16 @@ local function MakeDefaultButton(Text, Size, Callback, p5, HubRef, p6)
 	
 	if Callback then
 		Parent.MouseButton1Click:Connect(function()
-			-- upvalues: Callback (copy), config (upval), UserInputService (upval)
-			Callback(config[UserInputService:GetLastInputType()] or false)
+			-- upvalues: Callback (copy), Set (upval), UserInputService (upval)
+			Callback(Set[UserInputService:GetLastInputType()] or false)
 		end)
 	else
-		if v3 then
-			v3.Enabled = false
+		if v1 then
+			v1.Enabled = false
 		end
 		Parent.Selectable = false
 	end
-	local function _(Input): boolean
+	local function isPointerInput(Input): boolean --[[ Line: 380 | Recovered 2 calls inlined by the compiler ]]
 		return Input.UserInputType == Enum.UserInputType.MouseMovement or Input.UserInputType == Enum.UserInputType.Touch
 	end
 	
@@ -348,23 +338,22 @@ local function MakeDefaultButton(Text, Size, Callback, p5, HubRef, p6)
 		end
 	end
 	
-	local _ = function()
-		-- upvalues: Parent (ref), ThemeModule (upval), v2 (ref)
-		Parent.BackgroundColor3 = ThemeModule.color(v2)
-		Parent.BackgroundTransparency = ThemeModule.transparency(v2)
+	local function deselectButton() --[[ Line: 412 | Recovered 3 calls inlined by the compiler ]]
+		-- upvalues: Parent (ref), ThemeModule (upval), Str1 (ref)
+		Parent.BackgroundColor3 = ThemeModule.color(Str1)
+		Parent.BackgroundTransparency = ThemeModule.transparency(Str1)
 	end
 	
 	Parent.InputBegan:Connect(function(Input)
-		-- upvalues: Parent (ref), selectButton (copy)
-		if Parent.Selectable and (Input.UserInputType == Enum.UserInputType.MouseMovement or Input.UserInputType == Enum.UserInputType.Touch) then
+		-- upvalues: Parent (ref), selectButton (copy), isPointerInput (copy)
+		if Parent.Selectable and isPointerInput(Input) then
 			selectButton()
 		end
 	end)
 	Parent.InputEnded:Connect(function(Input)
-		-- upvalues: Parent (ref), GuiService (upval), ThemeModule (upval), v2 (ref)
-		if Parent.Selectable and GuiService.SelectedCoreObject ~= Parent and (Input.UserInputType == Enum.UserInputType.MouseMovement or Input.UserInputType == Enum.UserInputType.Touch) then
-			Parent.BackgroundColor3 = ThemeModule.color(v2)
-			Parent.BackgroundTransparency = ThemeModule.transparency(v2)
+		-- upvalues: Parent (ref), GuiService (upval), ThemeModule (upval), Str1 (ref), deselectButton (copy), isPointerInput (copy)
+		if Parent.Selectable and GuiService.SelectedCoreObject ~= Parent and isPointerInput(Input) then
+			deselectButton()
 		end
 	end)
 	Parent.SelectionGained:Connect(function()
@@ -372,17 +361,15 @@ local function MakeDefaultButton(Text, Size, Callback, p5, HubRef, p6)
 		selectButton()
 	end)
 	Parent.SelectionLost:Connect(function()
-		-- upvalues: Parent (ref), ThemeModule (upval), v2 (ref)
-		Parent.BackgroundColor3 = ThemeModule.color(v2)
-		Parent.BackgroundTransparency = ThemeModule.transparency(v2)
+		-- upvalues: Parent (ref), ThemeModule (upval), Str1 (ref), deselectButton (copy)
+		deselectButton()
 	end)
 	local _ = GuiService.Changed:Connect(function(p7)
-		-- upvalues: VRService (upval), UserInputService (upval), GuiService (upval), Parent (ref), ThemeModule (upval), v2 (ref), selectButton (copy)
+		-- upvalues: VRService (upval), UserInputService (upval), GuiService (upval), Parent (ref), ThemeModule (upval), Str1 (ref), selectButton (copy), deselectButton (copy), isTouchInput (upval)
 		if p7 ~= "SelectedCoreObject" then return end
-		if VRService.VREnabled or UserInputService.PreferredInput == Enum.PreferredInput.Touch and not UserInputService.GamepadEnabled then return end
+		if VRService.VREnabled or isTouchInput() and not UserInputService.GamepadEnabled then return end
 		if GuiService.SelectedCoreObject == nil or GuiService.SelectedCoreObject ~= Parent then
-			Parent.BackgroundColor3 = ThemeModule.color(v2)
-			Parent.BackgroundTransparency = ThemeModule.transparency(v2)
+			deselectButton()
 			
 			return
 		end
@@ -395,7 +382,7 @@ local function MakeDefaultButton(Text, Size, Callback, p5, HubRef, p6)
 end
 
 local function MakeButton(Text, Text1, Size, FunctionToBind, p5, PluginToolbarButton)
-	-- upvalues: MakeDefaultButton (copy), CreateFunction (copy), ThemeModule (copy), GuiService (copy), UserInputService (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), EnablePreferredTextSizeAccessGuiServiceEngineFeature (copy)
+	-- upvalues: MakeDefaultButton (copy), CreateFunction (copy), ThemeModule (copy), GuiService (copy), UserInputService (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), EnablePreferredTextSizeAccessGuiServiceEngineFeature (copy), isSmallTouchScreen (copy)
 	local DefaultButton, DefaultButton2 = MakeDefaultButton(Text, Size, FunctionToBind, p5, PluginToolbarButton)
 	local Label = CreateFunction("TextLabel")({
 		BackgroundTransparency = 1,
@@ -415,9 +402,8 @@ local function MakeButton(Text, Text1, Size, FunctionToBind, p5, PluginToolbarBu
 		Parent = DefaultButton
 	})
 	local UITextSizeConstraint = Instance.new("UITextSizeConstraint", Label)
-	local _Vector2 = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
 	
-	if UserInputService.TouchEnabled and (_Vector2.Y < 500 or _Vector2.X < 700) then
+	if isSmallTouchScreen() then
 		Label.TextSize = ThemeModule.textSize(18)
 	elseif NoFFlagResponsiveUnitsDeprecateTenFoot and (Text ~= "FriendStatus" and Text ~= "BlockButton") then
 		Label.TextSize = ThemeModule.textSize(36)
@@ -460,7 +446,7 @@ local function MakeImageButton(Text1, Text, Size, Size1, p5, p6, p7, p8: string)
 		ZIndex = 2,
 		Name = Text1 .. "TextLabel",
 		Size = Size1,
-		TextSize = if IncreaseLegacyPeopleRowButtonSize then Size1.Y.Offset * 0.8571428571428571 else Size1.Y.Offset * 0.6666666666666666,
+		TextSize = if IncreaseLegacyPeopleRowButtonSize then Size1.Y.Offset * 0.8571428571428571 else Size1.Y.Offset * 2 / 3,
 		Position = UDim2.new(0.5, 0, 0.5, 0),
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		TextColor3 = Color3.new(1, 1, 1),
@@ -550,12 +536,12 @@ local function MakeRoundedRectFocusState(p5, ActionName)
 end
 
 local function CreateDropDown(p5, CurrentIndex, HubRef)
-	-- upvalues: ThemeModule (copy), HttpService (copy), GuiService (copy), CreateFunction (copy), RepositionDropDownScrim (copy), CoreGui (copy), VRService (copy), IsInExperienceUIVREnabled (copy), CorePackages1 (copy), UserInputService (copy), ContextActionService (copy), FFlagHideShortcutsWhileIemDropdownActive (copy), ServiceModule (copy), RobloxTranslatorModule (copy), MakeButton (copy)
-	local SELECTIONTEXTCOLORNORMAL = ThemeModule.color("SELECTION_TEXT_COLOR_NORMAL", Color3.fromRGB(178, 178, 178))
+	-- upvalues: ThemeModule (copy), HttpService (copy), GuiService (copy), CreateFunction (copy), RepositionDropDownScrim (copy), CoreGui (copy), VRService (copy), IsInExperienceUIVREnabled (copy), CorePackages1 (copy), UserInputService (copy), ContextActionService (copy), FFlagHideShortcutsWhileIemDropdownActive (copy), ServiceModule (copy), RobloxTranslatorModule (copy), MakeButton (copy), usesSelectedObject (copy)
+	local SelectionTextColorNormal = ThemeModule.color("SELECTION_TEXT_COLOR_NORMAL", Color3.fromRGB(178, 178, 178))
 	local _Color3 = Color3.fromRGB(229, 229, 229)
-	local SELECTIONTEXTCOLORHIGHLIGHTED = ThemeModule.color("SELECTION_TEXT_COLOR_HIGHLIGHTED", Color3.fromRGB(255, 255, 255))
+	local SelectionTextColorHighlighted = ThemeModule.color("SELECTION_TEXT_COLOR_HIGHLIGHTED", Color3.fromRGB(255, 255, 255))
 	local DropDownFrame = nil
-	local config = {
+	local Config = {
 		CurrentIndex = nil,
 		UpdateDropDownList = nil,
 		DropDownFrame = nil,
@@ -587,7 +573,7 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 		})
 		
 		local function onVREnabled(p6)
-			-- upvalues: VRService (upval), IsInExperienceUIVREnabled (upval), CorePackages1 (upval), Button (copy), CoreGui (upval), config (copy), v1 (ref)
+			-- upvalues: VRService (upval), IsInExperienceUIVREnabled (upval), CorePackages1 (upval), Button (copy), CoreGui (upval), Config (copy), v1 (ref)
 			if p6 ~= "VREnabled" then return end
 			if VRService.VREnabled then
 				if IsInExperienceUIVREnabled then
@@ -602,8 +588,8 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 				Button.Parent = CoreGui.RobloxGui
 				Button.BackgroundTransparency = 0.2
 			end
-			if config.UpdateDropDownList then
-				config:UpdateDropDownList(v1)
+			if Config.UpdateDropDownList then
+				Config:UpdateDropDownList(v1)
 			end
 		end
 		
@@ -641,12 +627,12 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 		local Flag = false
 		
 		local function Callback(p6, UserInputState)
-			-- upvalues: config (copy), Interactable (ref), HubRef (copy), Button (copy), VRService (upval), UserInputService (upval), GuiService (upval), DropDownFrame (ref), Connection (ref), ContextActionService (upval), Guid (copy), Enabled (ref), Flag (ref), IsInExperienceUIVREnabled (upval), CorePackages1 (upval)
+			-- upvalues: Config (copy), Interactable (ref), HubRef (copy), Button (copy), VRService (upval), UserInputService (upval), GuiService (upval), DropDownFrame (ref), Connection (ref), ContextActionService (upval), Guid (copy), Enabled (ref), Flag (ref), IsInExperienceUIVREnabled (upval), CorePackages1 (upval), usesSelectedObject (upval)
 			if p6 ~= nil and UserInputState ~= Enum.UserInputState.Begin then return end
-			config.DropDownFrame.Selectable = Interactable
+			Config.DropDownFrame.Selectable = Interactable
 			HubRef:SetActive(true)
 			
-			if Button.Visible and (not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled)) then
+			if Button.Visible and usesSelectedObject() then
 				GuiService.SelectedCoreObject = DropDownFrame
 			end
 			Button.Visible = false
@@ -667,30 +653,30 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 		local function FunctionToBind() end
 		
 		local FeatureSettingsHubLabelChooseOne = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Label.ChooseOne")
-		config.DropDownFrame = MakeButton("DropDownFrame", FeatureSettingsHubLabelChooseOne, UDim2.new(0.6, 0, 0, 40), function()
-			-- upvalues: Interactable (ref), config (copy), Flag (ref), Button (copy), VRService (upval), IsInExperienceUIVREnabled (upval), CorePackages1 (upval), DropDownFrame (ref), GuiService (upval), Connection (ref), SELECTIONTEXTCOLORHIGHLIGHTED (copy), _Color3 (copy), SELECTIONTEXTCOLORNORMAL (copy), Callback (copy), FFlagHideShortcutsWhileIemDropdownActive (upval), ServiceModule (upval), ContextActionService (upval), Guid (copy), FunctionToBind (copy), HubRef (copy), Enabled (ref)
+		Config.DropDownFrame = MakeButton("DropDownFrame", FeatureSettingsHubLabelChooseOne, UDim2.new(0.6, 0, 0, 40), function()
+			-- upvalues: Interactable (ref), Config (copy), Flag (ref), Button (copy), VRService (upval), IsInExperienceUIVREnabled (upval), CorePackages1 (upval), DropDownFrame (ref), GuiService (upval), Connection (ref), SelectionTextColorHighlighted (copy), _Color3 (copy), SelectionTextColorNormal (copy), Callback (copy), FFlagHideShortcutsWhileIemDropdownActive (upval), ServiceModule (upval), ContextActionService (upval), Guid (copy), FunctionToBind (copy), HubRef (copy), Enabled (ref)
 			if not Interactable then return end
-			config.DropDownFrame.Selectable = false
+			Config.DropDownFrame.Selectable = false
 			Flag = true
 			Button.Visible = true
 			
 			if VRService.VREnabled and not IsInExperienceUIVREnabled then
 				require(CorePackages1.Workspace.Packages.VrCommon).Panel3D.Get("SettingsMenu"):SetSubpanelDepth(Button, 0.5)
 			end
-			DropDownFrame = config.DropDownFrame
+			DropDownFrame = Config.DropDownFrame
 			
-			if config.CurrentIndex and config.CurrentIndex > 0 then
-				GuiService.SelectedCoreObject = config.Selections[config.CurrentIndex]
-			elseif #config.Selections > 0 then
-				GuiService.SelectedCoreObject = config.Selections[1]
+			if Config.CurrentIndex and Config.CurrentIndex > 0 then
+				GuiService.SelectedCoreObject = Config.Selections[Config.CurrentIndex]
+			elseif #Config.Selections > 0 then
+				GuiService.SelectedCoreObject = Config.Selections[1]
 			end
 			Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
-				-- upvalues: config (upval), GuiService (upval), SELECTIONTEXTCOLORHIGHLIGHTED (upval), VRService (upval), _Color3 (upval), SELECTIONTEXTCOLORNORMAL (upval)
-				for i = 1, #config.Selections do
-					if GuiService.SelectedCoreObject == config.Selections[i] then
-						config.Selections[i].TextColor3 = SELECTIONTEXTCOLORHIGHLIGHTED
+				-- upvalues: Config (upval), GuiService (upval), SelectionTextColorHighlighted (upval), VRService (upval), _Color3 (upval), SelectionTextColorNormal (upval)
+				for i = 1, #Config.Selections do
+					if GuiService.SelectedCoreObject == Config.Selections[i] then
+						Config.Selections[i].TextColor3 = SelectionTextColorHighlighted
 					else
-						config.Selections[i].TextColor3 = VRService.VREnabled and _Color3 or SELECTIONTEXTCOLORNORMAL
+						Config.Selections[i].TextColor3 = VRService.VREnabled and _Color3 or SelectionTextColorNormal
 					end
 				end
 			end)
@@ -710,10 +696,10 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 			HubRef:SetActive(false)
 			Enabled.Value = false
 		end, nil, HubRef)
-		config.DropDownFrame.Position = UDim2.new(1, 0, 0.5, 0)
-		config.DropDownFrame.AnchorPoint = Vector2.new(1, 0.5)
-		Enabled = config.DropDownFrame.Enabled
-		local DropDownFrameTextLabel = config.DropDownFrame.DropDownFrameTextLabel
+		Config.DropDownFrame.Position = UDim2.new(1, 0, 0.5, 0)
+		Config.DropDownFrame.AnchorPoint = Vector2.new(1, 0.5)
+		Enabled = Config.DropDownFrame.Enabled
+		local DropDownFrameTextLabel = Config.DropDownFrame.DropDownFrameTextLabel
 		DropDownFrameTextLabel.Position = UDim2.new(0, 15, 0, 0)
 		DropDownFrameTextLabel.Size = UDim2.new(1, -50, 1, 0)
 		DropDownFrameTextLabel.ClipsDescendants = true
@@ -726,18 +712,18 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 			AnchorPoint = Vector2.new(1, 0.5),
 			Size = UDim2.new(0, 15, 0, 10),
 			Position = UDim2.new(1, -12, 0.5, 0),
-			Parent = config.DropDownFrame
+			Parent = Config.DropDownFrame
 		})
-		config.DropDownImage = DropDownImage
+		Config.DropDownImage = DropDownImage
 		
 		local function setSelection(CurrentIndex)
-			-- upvalues: config (copy), DropDownFrameTextLabel (copy), IndexChanged (copy)
+			-- upvalues: Config (copy), DropDownFrameTextLabel (copy), IndexChanged (copy)
 			local Flag = false
 			
-			for CurrentIndex1, selection in pairs(config.Selections) do
+			for CurrentIndex1, Selection in pairs(Config.Selections) do
 				if CurrentIndex1 == CurrentIndex then
-					DropDownFrameTextLabel.Text = selection.Text
-					config.CurrentIndex = CurrentIndex1
+					DropDownFrameTextLabel.Text = Selection.Text
+					Config.CurrentIndex = CurrentIndex1
 					Flag = true
 				end
 			end
@@ -747,132 +733,119 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 		end
 		
 		local function setSelectionByValue(p6): boolean
-			-- upvalues: config (copy), DropDownFrameTextLabel (copy), IndexChanged (copy)
+			-- upvalues: Config (copy), DropDownFrameTextLabel (copy), IndexChanged (copy)
 			local Flag = false
 			
-			for CurrentIndex, selection in pairs(config.Selections) do
-				if selection.Text == p6 then
-					DropDownFrameTextLabel.Text = selection.Text
-					config.CurrentIndex = CurrentIndex
+			for CurrentIndex, Selection in pairs(Config.Selections) do
+				if Selection.Text == p6 then
+					DropDownFrameTextLabel.Text = Selection.Text
+					Config.CurrentIndex = CurrentIndex
 					Flag = true
 				end
 			end
 			if Flag then
-				IndexChanged:Fire(config.CurrentIndex)
+				IndexChanged:Fire(Config.CurrentIndex)
 			end
 			return Flag
 		end
 		
-		local function _(p7)
-			-- upvalues: config (copy)
-			if p7 then
-				config.DropDownFrame.DropDownFrameTextLabel.TextTransparency = 0.5
-				config.DropDownFrame.ImageTransparency = 0.5
-				config.DropDownImage.ImageTransparency = 0.5
-				
-				return
+		local function setIsFaded(VREnabled) --[[ Line: 905 | Recovered 1 call inlined by the compiler ]]
+			-- upvalues: Config (copy)
+			if VREnabled then
+				Config.DropDownFrame.DropDownFrameTextLabel.TextTransparency = 0.5
+				Config.DropDownFrame.ImageTransparency = 0.5
+				Config.DropDownImage.ImageTransparency = 0.5
 			else
-				config.DropDownFrame.DropDownFrameTextLabel.TextTransparency = 0
-				config.DropDownFrame.ImageTransparency = 0
-				config.DropDownImage.ImageTransparency = 0
+				Config.DropDownFrame.DropDownFrameTextLabel.TextTransparency = 0
+				Config.DropDownFrame.ImageTransparency = 0
+				Config.DropDownImage.ImageTransparency = 0
 			end
 		end
 		
-		config.IndexChanged = IndexChanged.Event
+		Config.IndexChanged = IndexChanged.Event
 		
-		function config:SetSelectionIndex(p7)
+		function Config:SetSelectionIndex(p7)
 			-- upvalues: setSelection (copy)
 			setSelection(p7)
 		end
 		
-		function config:SetSelectionByValue(p7)
+		function Config:SetSelectionByValue(p7)
 			-- upvalues: setSelectionByValue (copy)
 			return (setSelectionByValue(p7))
 		end
 		
-		function config:ResetSelectionIndex()
-			-- upvalues: config (copy), DropDownFrameTextLabel (copy), FeatureSettingsHubLabelChooseOne (copy), Callback (copy)
-			config.CurrentIndex = nil
+		function Config:ResetSelectionIndex()
+			-- upvalues: Config (copy), DropDownFrameTextLabel (copy), FeatureSettingsHubLabelChooseOne (copy), Callback (copy)
+			Config.CurrentIndex = nil
 			DropDownFrameTextLabel.Text = FeatureSettingsHubLabelChooseOne
 			Callback()
 		end
 		
-		function config:GetSelectedIndex()
-			-- upvalues: config (copy)
-			return config.CurrentIndex
+		function Config:GetSelectedIndex()
+			-- upvalues: Config (copy)
+			return Config.CurrentIndex
 		end
 		
-		function config:SetZIndex(ZIndex)
-			-- upvalues: config (copy), DropDownImage (copy), DropDownFrameTextLabel (copy)
-			config.DropDownFrame.ZIndex = ZIndex
+		function Config:SetZIndex(ZIndex)
+			-- upvalues: Config (copy), DropDownImage (copy), DropDownFrameTextLabel (copy)
+			Config.DropDownFrame.ZIndex = ZIndex
 			DropDownImage.ZIndex = ZIndex
 			DropDownFrameTextLabel.ZIndex = ZIndex
 		end
 		
-		function config:SetInteractable(Value)
-			-- upvalues: Interactable (ref), config (copy), Callback (copy), VRService (upval), Enabled (ref), Flag (ref)
+		function Config:SetInteractable(Value)
+			-- upvalues: Interactable (ref), Config (copy), Callback (copy), VRService (upval), Enabled (ref), Flag (ref), setIsFaded (copy)
 			Interactable = Value
-			config.DropDownFrame.Selectable = Interactable
+			Config.DropDownFrame.Selectable = Interactable
 			
 			if Interactable then
-				config.DropDownFrame.DropDownFrameTextLabel.TextTransparency = 0
-				config.DropDownFrame.ImageTransparency = 0
-				config.DropDownImage.ImageTransparency = 0
+				Config.DropDownFrame.DropDownFrameTextLabel.TextTransparency = 0
+				Config.DropDownFrame.ImageTransparency = 0
+				Config.DropDownImage.ImageTransparency = 0
 				
 				if not VRService.VREnabled then
-					config:SetZIndex(2)
+					Config:SetZIndex(2)
 				end
 			else
 				Callback()
-				
-				if VRService.VREnabled then
-					config.DropDownFrame.DropDownFrameTextLabel.TextTransparency = 0.5
-					config.DropDownFrame.ImageTransparency = 0.5
-					config.DropDownImage.ImageTransparency = 0.5
-				else
-					config.DropDownFrame.DropDownFrameTextLabel.TextTransparency = 0
-					config.DropDownFrame.ImageTransparency = 0
-					config.DropDownImage.ImageTransparency = 0
-				end
+				setIsFaded(VRService.VREnabled)
 				if not VRService.VREnabled then
-					config:SetZIndex(1)
+					Config:SetZIndex(1)
 				end
 			end
 			Enabled.Value = Value and not Flag
-			config.DropDownImage.Visible = Value
+			Config.DropDownImage.Visible = Value
 			
 			if Value then
-				config.DropDownFrame.ImageTransparency = 0
-				
-				return
+				Config.DropDownFrame.ImageTransparency = 0
 			else
-				config.DropDownFrame.ImageTransparency = 0.5
+				Config.DropDownFrame.ImageTransparency = 0.5
 			end
 		end
 		
-		function config:SetAutoLocalize(AutoLocalize)
+		function Config:SetAutoLocalize(AutoLocalize)
 			-- upvalues: Button (copy)
 			Button.AutoLocalize = AutoLocalize
 		end
 		
-		function config:UpdateDropDownList(List)
-			-- upvalues: v1 (ref), config (copy), VRService (upval), ThemeModule (upval), CreateFunction (upval), _Color3 (copy), SELECTIONTEXTCOLORNORMAL (copy), ScrollFrame (copy), CurrentIndex (copy), DropDownFrameTextLabel (copy), SELECTIONTEXTCOLORHIGHLIGHTED (copy), Callback (copy), IndexChanged (copy), UserInputService (upval), GuiService (upval), Guid (copy), Button (copy), Parent (copy)
+		function Config:UpdateDropDownList(List)
+			-- upvalues: v1 (ref), Config (copy), VRService (upval), ThemeModule (upval), CreateFunction (upval), _Color3 (copy), SelectionTextColorNormal (copy), ScrollFrame (copy), CurrentIndex (copy), DropDownFrameTextLabel (copy), SelectionTextColorHighlighted (copy), Callback (copy), IndexChanged (copy), UserInputService (upval), GuiService (upval), Guid (copy), Button (copy), Parent (copy), usesSelectedObject (upval)
 			v1 = List
 			
-			if config.Selections then
-				for i = 1, #config.Selections do
-					config.Selections[i]:Destroy()
+			if Config.Selections then
+				for i = 1, #Config.Selections do
+					Config.Selections[i]:Destroy()
 				end
 			end
-			config.Selections = {}
-			config.SelectionInfo = {}
+			Config.Selections = {}
+			Config.SelectionInfo = {}
 			local VREnabled = VRService.VREnabled
 			local Bold = VREnabled and ThemeModule.font(Enum.Font.SourceSansBold, "Bold") or ThemeModule.font(Enum.Font.SourceSans, "UtilityText")
 			local TextSizeResult = VREnabled and ThemeModule.textSize(36) or ThemeModule.textSize(24, "UtilityText")
 			local YOffset: number = if VREnabled then 70 else 50
 			local NewYOffset = YOffset + 1
 			local XOffset: number = if VREnabled then 600 else 400
-			local Count = 0
+			local A = 0
 			
 			for CurrentIndex1, Text1 in pairs(List) do
 				local SelectionImageObject = CreateFunction("Frame")({
@@ -891,7 +864,7 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 				if IsTable then
 					Text = Text1.title
 					Subtitle = Text1.subtitle
-					Count += 10
+					A += 10
 				end
 				local Label = nil
 				
@@ -905,7 +878,7 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 						TextYAlignment = Enum.TextYAlignment.Top,
 						Size = UDim2.new(1, -28, 0, YOffset + 10),
 						Position = UDim2.new(0, 14, 0, (CurrentIndex1 - 1) * (NewYOffset + 10)),
-						TextColor3 = VRService.VREnabled and _Color3 or SELECTIONTEXTCOLORNORMAL,
+						TextColor3 = VRService.VREnabled and _Color3 or SelectionTextColorNormal,
 						Font = Bold,
 						TextSize = TextSizeResult,
 						Text = Text,
@@ -919,7 +892,7 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 						Name = "Subtitle" .. tostring(CurrentIndex1),
 						Size = UDim2.new(1, -28, 0, YOffset * 0.8),
 						Position = UDim2.new(0, 14, 0, 15),
-						TextColor3 = VRService.VREnabled and _Color3 or SELECTIONTEXTCOLORNORMAL,
+						TextColor3 = VRService.VREnabled and _Color3 or SelectionTextColorNormal,
 						Font = Bold,
 						TextSize = TextSizeResult * 0.8,
 						Text = Subtitle,
@@ -934,7 +907,7 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 						Name = "Selection" .. tostring(CurrentIndex1),
 						Size = UDim2.new(1, -28, 0, YOffset),
 						Position = UDim2.new(0, 14, 0, (CurrentIndex1 - 1) * NewYOffset),
-						TextColor3 = VRService.VREnabled and _Color3 or SELECTIONTEXTCOLORNORMAL,
+						TextColor3 = VRService.VREnabled and _Color3 or SelectionTextColorNormal,
 						Font = Bold,
 						TextSize = TextSizeResult,
 						Text = Text1,
@@ -943,40 +916,38 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 					})
 				end
 				if CurrentIndex1 == CurrentIndex then
-					config.CurrentIndex = CurrentIndex1
+					Config.CurrentIndex = CurrentIndex1
 					DropDownFrameTextLabel.Text = Text
-					Label.TextColor3 = SELECTIONTEXTCOLORHIGHLIGHTED
+					Label.TextColor3 = SelectionTextColorHighlighted
 				elseif not CurrentIndex and CurrentIndex1 == 1 then
-					Label.TextColor3 = SELECTIONTEXTCOLORHIGHLIGHTED
+					Label.TextColor3 = SelectionTextColorHighlighted
 				end
 				local function Callback1()
-					-- upvalues: DropDownFrameTextLabel (upval), Label (ref), Callback (upval), config (upval), CurrentIndex1 (copy), IndexChanged (upval)
+					-- upvalues: DropDownFrameTextLabel (upval), Label (ref), Callback (upval), Config (upval), CurrentIndex1 (copy), IndexChanged (upval)
 					DropDownFrameTextLabel.Text = Label.Text
 					Callback()
-					config.CurrentIndex = CurrentIndex1
+					Config.CurrentIndex = CurrentIndex1
 					IndexChanged:Fire(CurrentIndex1)
 				end
 				
 				Label.MouseButton1Click:Connect(Callback1)
 				Label.MouseEnter:Connect(function()
-					-- upvalues: VRService (upval), UserInputService (upval), GuiService (upval), Label (ref)
-					if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
+					-- upvalues: VRService (upval), UserInputService (upval), GuiService (upval), Label (ref), usesSelectedObject (upval)
+					if usesSelectedObject() then
 						GuiService.SelectedCoreObject = Label
 					end
 				end)
-				config.Selections[CurrentIndex1] = Label
-				config.SelectionInfo[Label] = { Clicked = Callback1 }
+				Config.Selections[CurrentIndex1] = Label
+				Config.SelectionInfo[Label] = { Clicked = Callback1 }
 			end
 			GuiService:RemoveSelectionGroup(Guid)
-			GuiService:AddSelectionTuple(Guid, unpack(config.Selections))
-			ScrollFrame.CanvasSize = UDim2.new(1, -20, 0, #List * NewYOffset + Count)
+			GuiService:AddSelectionTuple(Guid, unpack(Config.Selections))
+			ScrollFrame.CanvasSize = UDim2.new(1, -20, 0, #List * NewYOffset + A)
 			
 			local function updateDropDownSize()
 				-- upvalues: ScrollFrame (upval), Button (upval), Parent (upval), XOffset (copy)
 				if ScrollFrame.CanvasSize.Y.Offset < Button.AbsoluteSize.Y - 10 then
 					Parent.Size = UDim2.new(0, XOffset, 0, ScrollFrame.CanvasSize.Y.Offset + 25)
-					
-					return
 				else
 					Parent.Size = UDim2.new(0, XOffset, 0.9, 0)
 				end
@@ -986,14 +957,12 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 				-- upvalues: updateDropDownSize (copy)
 				if p7 == "AbsoluteSize" then
 					updateDropDownSize()
-					
-					return
 				end
 			end)
 			updateDropDownSize()
 		end
 		
-		config:UpdateDropDownList(p5)
+		Config:UpdateDropDownList(p5)
 		Button.MouseButton1Click:Connect(Callback)
 		HubRef.PoppedMenu:Connect(function(Button1)
 			-- upvalues: Button (copy), Callback (copy)
@@ -1002,36 +971,36 @@ local function CreateDropDown(p5, CurrentIndex, HubRef)
 			end
 		end)
 		
-		return config
+		return Config
 	else
 		error("CreateDropDown dropDownStringTable (first arg) is not a table", 2)
 		
-		return config
+		return Config
 	end
 end
 
 local function CreateSelector(p7, CurrentIndex)
-	-- upvalues: CreateFunction (copy), SelectionImageObject (copy), ThemeModule (copy), ARROWCOLOR (copy), UserInputService (copy), ARROWCOLORHOVER (copy), addHoverState (copy), FFlagAddFromUserToIndexChangedModule (copy), VRService (copy), GuiService (copy), EaseOutQuad (copy), ARROWCOLORINACTIVE (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), ShouldSelectorArrowStepModule (copy), Computed (copy), Computed1 (copy), t (copy)
-	local v2 = 0
-	local config = { HubRef = nil, SetSelectionIndex = nil }
+	-- upvalues: CreateFunction (copy), SelectionImageObject (copy), ThemeModule (copy), ArrowColor (copy), UserInputService (copy), ArrowColorHover (copy), addHoverState (copy), FFlagAddFromUserToIndexChangedModule (copy), VRService (copy), GuiService (copy), EaseOutQuad (copy), ArrowColorInactive (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), ShouldSelectorArrowStepModule (copy), Computed (copy), Computed1 (copy), T (copy), isPortrait (copy), usesSelectedObject (copy)
+	local A = 0
+	local Config = { HubRef = nil, SetSelectionIndex = nil }
 	
 	if type(p7) ~= "table" then
 		error("CreateSelector selectionStringTable (first arg) is not a table", 2)
 		
-		return config
+		return Config
 	end
 	local IndexChanged = Instance.new("BindableEvent")
 	IndexChanged.Name = "IndexChanged"
 	local Interactable = true
-	config.CurrentIndex = 0
-	config.SelectorFrame = CreateFunction("ImageButton")({
+	Config.CurrentIndex = 0
+	Config.SelectorFrame = CreateFunction("ImageButton")({
 		Name = "Selector",
 		Image = "",
 		AutoButtonColor = false,
 		BackgroundTransparency = 1,
 		ZIndex = 2,
-		NextSelectionLeft = config.SelectorFrame,
-		NextSelectionRight = config.SelectorFrame,
+		NextSelectionLeft = Config.SelectorFrame,
+		NextSelectionRight = Config.SelectorFrame,
 		Size = UDim2.new(0.6, 0, 0, 50),
 		Position = UDim2.new(1, 0, 0.5, 0),
 		AnchorPoint = Vector2.new(1, 0.5),
@@ -1047,7 +1016,7 @@ local function CreateSelector(p7, CurrentIndex)
 		Position = UDim2.new(0, 0, 0.5, 0),
 		Size = UDim2.new(0, ThemeModule.SelectorArrowButtonWidth, 0, 50),
 		SelectionImageObject = SelectionImageObject,
-		Parent = config.SelectorFrame
+		Parent = Config.SelectorFrame
 	})
 	local Parent1 = CreateFunction("ImageButton")({
 		Name = "RightButton",
@@ -1059,7 +1028,7 @@ local function CreateSelector(p7, CurrentIndex)
 		Position = UDim2.new(1, 0, 0.5, 0),
 		Size = UDim2.new(0, ThemeModule.SelectorArrowButtonWidth, 0, 50),
 		SelectionImageObject = SelectionImageObject,
-		Parent = config.SelectorFrame
+		Parent = Config.SelectorFrame
 	})
 	local Image = CreateFunction("ImageLabel")({
 		Name = "LeftButton",
@@ -1069,7 +1038,7 @@ local function CreateSelector(p7, CurrentIndex)
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(0.5, 0, 0.5, 0),
 		Size = UDim2.new(0, 18, 0, 30),
-		ImageColor3 = ARROWCOLOR,
+		ImageColor3 = ArrowColor,
 		Parent = Parent
 	})
 	local Image1 = CreateFunction("ImageLabel")({
@@ -1080,27 +1049,27 @@ local function CreateSelector(p7, CurrentIndex)
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(0.5, 0, 0.5, 0),
 		Size = UDim2.new(0, 18, 0, 30),
-		ImageColor3 = ARROWCOLOR,
+		ImageColor3 = ArrowColor,
 		Parent = Parent1
 	})
 	
 	if UserInputService.PreferredInput ~= Enum.PreferredInput.Touch then
+		local function v175(Image)
+			-- upvalues: ArrowColor (upval)
+			Image.ImageColor3 = ArrowColor
+		end
+		
 		local function v176(Image)
-			-- upvalues: ARROWCOLOR (upval)
-			Image.ImageColor3 = ARROWCOLOR
+			-- upvalues: ArrowColorHover (upval)
+			Image.ImageColor3 = ArrowColorHover
 		end
 		
-		local function v177(Image)
-			-- upvalues: ARROWCOLORHOVER (upval)
-			Image.ImageColor3 = ARROWCOLORHOVER
-		end
-		
-		addHoverState(Parent, Image, v176, v177)
-		addHoverState(Parent1, Image1, v176, v177)
+		addHoverState(Parent, Image, v175, v176)
+		addHoverState(Parent1, Image1, v175, v176)
 	end
-	config.Selections = {}
-	local t1 = {}
-	local t2 = {}
+	Config.Selections = {}
+	local T1 = {}
+	local T2 = {}
 	local Callback = nil
 	local Button = CreateFunction("ImageButton")({
 		Name = "AutoSelectButton",
@@ -1109,168 +1078,163 @@ local function CreateSelector(p7, CurrentIndex)
 		ZIndex = 2,
 		Position = UDim2.new(0, Parent.Size.X.Offset, 0, 0),
 		Size = UDim2.new(1, Parent.Size.X.Offset * -2, 1, 0),
-		Parent = config.SelectorFrame,
+		Parent = Config.SelectorFrame,
 		SelectionImageObject = SelectionImageObject
 	})
 	Button.MouseButton1Click:Connect(function()
-		-- upvalues: Interactable (ref), config (copy), FFlagAddFromUserToIndexChangedModule (upval), Callback (ref), VRService (upval), UserInputService (upval), GuiService (upval)
+		-- upvalues: Interactable (ref), Config (copy), FFlagAddFromUserToIndexChangedModule (upval), Callback (ref), VRService (upval), UserInputService (upval), GuiService (upval), usesSelectedObject (upval)
 		if not Interactable then return end
-		if #config.Selections <= 1 then return end
-		local NewCurrentIndex = config.CurrentIndex + 1
+		if #Config.Selections <= 1 then return end
+		local NewCurrentIndex = Config.CurrentIndex + 1
 		
-		if #config.Selections < NewCurrentIndex then
+		if #Config.Selections < NewCurrentIndex then
 			NewCurrentIndex = 1
 		end
 		if FFlagAddFromUserToIndexChangedModule then
 			Callback(NewCurrentIndex, 1, true)
 		else
-			config:SetSelectionIndex(NewCurrentIndex)
+			Config:SetSelectionIndex(NewCurrentIndex)
 		end
-		if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
-			GuiService.SelectedCoreObject = config.SelectorFrame
+		if usesSelectedObject() then
+			GuiService.SelectedCoreObject = Config.SelectorFrame
 		end
 	end)
-	t2[Button] = true
+	T2[Button] = true
 	
 	Callback = function(NewCurrentIndex, p8, Enabled)
-		-- upvalues: config (copy), Parent (copy), t1 (ref), EaseOutQuad (upval), FFlagAddFromUserToIndexChangedModule (upval), IndexChanged (copy)
-		for CurrentIndex, selection in pairs(config.Selections) do
+		-- upvalues: Config (copy), Parent (copy), T1 (ref), EaseOutQuad (upval), FFlagAddFromUserToIndexChangedModule (upval), IndexChanged (copy)
+		for CurrentIndex, Selection in pairs(Config.Selections) do
 			local IsNewCurrentIndexMatch = CurrentIndex == NewCurrentIndex
 			local _UDim2 = UDim2.new(0, Parent.Size.X.Offset, 0, 0)
-			local _UDim2_1: UDim2 = if t1[selection] then UDim2.new(0, Parent.Size.X.Offset * -p8 * 3, 0, 0) else UDim2.new(0, Parent.Size.X.Offset * p8 * 3, 0, 0)
+			local _UDim2_1 = UDim2.new(0, Parent.Size.X.Offset * p8 * 3, 0, 0)
 			
+			if T1[Selection] then
+				_UDim2_1 = UDim2.new(0, Parent.Size.X.Offset * -p8 * 3, 0, 0)
+			end
 			if _UDim2_1.X.Offset < 0 then
-				_UDim2_1 = UDim2.new(0, _UDim2_1.X.Offset + selection.AbsoluteSize.X / 4, 0, 0)
+				_UDim2_1 = UDim2.new(0, _UDim2_1.X.Offset + Selection.AbsoluteSize.X / 4, 0, 0)
 			end
-			if not IsNewCurrentIndexMatch then
-				if t1[selection] then
-					t1[selection] = false
-					PropertyTweener(selection, "TextTransparency", 0, 1, 0.165, EaseOutQuad)
-					
-					if not selection:IsDescendantOf(game) then
-						selection.Position = _UDim2_1
-						continue
-					else
-						selection:TweenPositionInternal(_UDim2_1, Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.135, true)
-						continue
-					end
+			if IsNewCurrentIndexMatch then
+				T1[Selection] = true
+				Selection.Position = _UDim2_1
+				Selection.Visible = true
+				PropertyTweener(Selection, "TextTransparency", 1, 0, 0.165, EaseOutQuad)
+				
+				if Selection:IsDescendantOf(game) then
+					Selection:TweenPositionInternal(_UDim2, Enum.EasingDirection.In, Enum.EasingStyle.Quad, 0.15, true)
+				else
+					Selection.Position = _UDim2
 				end
-				continue
-			end
-			t1[selection] = true
-			selection.Position = _UDim2_1
-			selection.Visible = true
-			PropertyTweener(selection, "TextTransparency", 1, 0, 0.165, EaseOutQuad)
-			
-			if selection:IsDescendantOf(game) then
-				selection:TweenPositionInternal(_UDim2, Enum.EasingDirection.In, Enum.EasingStyle.Quad, 0.15, true)
-			else
-				selection.Position = _UDim2
-			end
-			config.CurrentIndex = CurrentIndex
-			
-			if FFlagAddFromUserToIndexChangedModule then
-				IndexChanged:Fire(NewCurrentIndex, Enabled == true)
-			else
-				IndexChanged:Fire(NewCurrentIndex)
+				Config.CurrentIndex = CurrentIndex
+				
+				if FFlagAddFromUserToIndexChangedModule then
+					IndexChanged:Fire(NewCurrentIndex, Enabled == true)
+				else
+					IndexChanged:Fire(NewCurrentIndex)
+				end
+			elseif T1[Selection] then
+				T1[Selection] = false
+				PropertyTweener(Selection, "TextTransparency", 0, 1, 0.165, EaseOutQuad)
+				
+				if Selection:IsDescendantOf(game) then
+					Selection:TweenPositionInternal(_UDim2_1, Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.135, true)
+				else
+					Selection.Position = _UDim2_1
+				end
 			end
 		end
 	end
 	
-	local function stepFunc(Input, p9)
-		-- upvalues: Interactable (ref), VRService (upval), UserInputService (upval), GuiService (upval), config (copy), FFlagAddFromUserToIndexChangedModule (upval), Callback (ref)
+	local function stepFunc(Input, A)
+		-- upvalues: Interactable (ref), VRService (upval), UserInputService (upval), GuiService (upval), Config (copy), FFlagAddFromUserToIndexChangedModule (upval), Callback (ref), usesSelectedObject (upval)
 		if not Interactable then return end
 		if Input ~= nil and Input.UserInputType ~= Enum.UserInputType.MouseButton1 and Input.UserInputType ~= Enum.UserInputType.Gamepad1 and Input.UserInputType ~= Enum.UserInputType.Gamepad2 and Input.UserInputType ~= Enum.UserInputType.Gamepad3 and Input.UserInputType ~= Enum.UserInputType.Gamepad4 and Input.UserInputType ~= Enum.UserInputType.Keyboard then return end
-		if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
-			GuiService.SelectedCoreObject = config.SelectorFrame
+		if usesSelectedObject() then
+			GuiService.SelectedCoreObject = Config.SelectorFrame
 		end
-		local NewCurrentIndex = p9 + config.CurrentIndex
-		local v3: number = if NewCurrentIndex > config.CurrentIndex then 1 else -1
+		local NewCurrentIndex = A + Config.CurrentIndex
+		local B: number = if NewCurrentIndex > Config.CurrentIndex then 1 else -1
 		
-		if #config.Selections < NewCurrentIndex then
+		if #Config.Selections < NewCurrentIndex then
 			NewCurrentIndex = 1
 		elseif NewCurrentIndex < 1 then
-			NewCurrentIndex = #config.Selections
+			NewCurrentIndex = #Config.Selections
 		end
 		if FFlagAddFromUserToIndexChangedModule then
-			Callback(NewCurrentIndex, v3, true)
-			
-			return
+			Callback(NewCurrentIndex, B, true)
 		else
-			Callback(NewCurrentIndex, v3)
+			Callback(NewCurrentIndex, B)
 		end
 	end
 	
 	local Connection = nil
 	
-	local function _()
-		-- upvalues: Connection (ref), GuiService (upval), config (copy), t2 (copy), VRService (upval)
+	local function connectToGuiService()
+		-- upvalues: Connection (ref), GuiService (upval), Config (copy), T2 (copy), VRService (upval)
 		Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
-			-- upvalues: config (upval), GuiService (upval), t2 (upval), VRService (upval)
-			if #config.Selections <= 0 then return end
-			if GuiService.SelectedCoreObject ~= nil and t2[GuiService.SelectedCoreObject] and not VRService.VREnabled then
-				GuiService.SelectedCoreObject = config.SelectorFrame
+			-- upvalues: Config (upval), GuiService (upval), T2 (upval), VRService (upval)
+			if #Config.Selections <= 0 then return end
+			if GuiService.SelectedCoreObject ~= nil and T2[GuiService.SelectedCoreObject] and not VRService.VREnabled then
+				GuiService.SelectedCoreObject = Config.SelectorFrame
 			end
 		end)
 	end
 	
-	config.IndexChanged = IndexChanged.Event
+	Config.IndexChanged = IndexChanged.Event
 	
-	function config:SetSelectionIndex(NewCurrentIndex)
+	function Config:SetSelectionIndex(NewCurrentIndex)
 		-- upvalues: Callback (ref)
 		Callback(NewCurrentIndex, 1)
 	end
 	
-	function config:GetSelectedIndex()
-		-- upvalues: config (copy)
-		return config.CurrentIndex
+	function Config:GetSelectedIndex()
+		-- upvalues: Config (copy)
+		return Config.CurrentIndex
 	end
 	
-	function config:SetZIndex(ZIndex)
-		-- upvalues: Parent (copy), Parent1 (copy), Image (copy), Image1 (copy), config (copy)
+	function Config:SetZIndex(ZIndex)
+		-- upvalues: Parent (copy), Parent1 (copy), Image (copy), Image1 (copy), Config (copy)
 		Parent.ZIndex = ZIndex
 		Parent1.ZIndex = ZIndex
 		Image.ZIndex = ZIndex
 		Image1.ZIndex = ZIndex
 		
-		for i = 1, #config.Selections do
-			config.Selections[i].ZIndex = ZIndex
+		for i = 1, #Config.Selections do
+			Config.Selections[i].ZIndex = ZIndex
 		end
 	end
 	
-	function config:SetInteractable(Value)
-		-- upvalues: Interactable (ref), config (copy), Parent (copy), Parent1 (copy), ThemeModule (upval), Image (copy), ARROWCOLORINACTIVE (upval), Image1 (copy), ARROWCOLOR (upval)
+	function Config:SetInteractable(Value)
+		-- upvalues: Interactable (ref), Config (copy), Parent (copy), Parent1 (copy), ThemeModule (upval), Image (copy), ArrowColorInactive (upval), Image1 (copy), ArrowColor (upval)
 		Interactable = Value
-		config.SelectorFrame.Selectable = Interactable
+		Config.SelectorFrame.Selectable = Interactable
 		Parent.Active = Interactable
 		Parent1.Active = Interactable
 		Parent.Visible = Interactable
 		Parent1.Visible = Interactable
 		
 		if Interactable then
-			for _, selection1 in pairs(config.Selections) do
-				selection1.TextColor3 = Color3.fromRGB(255, 255, 255)
+			for _, Selection1 in pairs(Config.Selections) do
+				Selection1.TextColor3 = Color3.fromRGB(255, 255, 255)
 			end
-			Image.ImageColor3 = ARROWCOLOR
-			Image1.ImageColor3 = ARROWCOLOR
-			
-			return
+			Image.ImageColor3 = ArrowColor
+			Image1.ImageColor3 = ArrowColor
 		else
-			for _, selection in pairs(config.Selections) do
-				selection.TextColor3 = ThemeModule.color("NotInteractableSelection", Color3.fromRGB(255, 255, 255))
+			for _, Selection in pairs(Config.Selections) do
+				Selection.TextColor3 = ThemeModule.color("NotInteractableSelection", Color3.fromRGB(255, 255, 255))
 			end
-			Image.ImageColor3 = ARROWCOLORINACTIVE
-			Image1.ImageColor3 = ARROWCOLORINACTIVE
+			Image.ImageColor3 = ArrowColorInactive
+			Image1.ImageColor3 = ArrowColorInactive
 		end
 	end
 	
-	function config:UpdateOptions(List)
-		-- upvalues: config (copy), t1 (ref), CreateFunction (upval), Parent (copy), ThemeModule (upval), NoFFlagResponsiveUnitsDeprecateTenFoot (upval), CurrentIndex (copy), Parent1 (copy)
-		for _, selection in pairs(config.Selections) do
-			selection:Destroy()
+	function Config:UpdateOptions(List)
+		-- upvalues: Config (copy), T1 (ref), CreateFunction (upval), Parent (copy), ThemeModule (upval), NoFFlagResponsiveUnitsDeprecateTenFoot (upval), CurrentIndex (copy), Parent1 (copy)
+		for _, Selection in pairs(Config.Selections) do
+			Selection:Destroy()
 		end
-		t1 = {}
-		config.Selections = {}
+		T1 = {}
+		Config.Selections = {}
 		
 		for CurrentIndex1, Text in pairs(List) do
 			local Label = CreateFunction("TextLabel")({
@@ -1287,23 +1251,23 @@ local function CreateSelector(p7, CurrentIndex)
 				Font = ThemeModule.font(Enum.Font.SourceSans, "UtilityText"),
 				TextSize = ThemeModule.textSize(24, "UtilityText"),
 				Text = Text,
-				Parent = config.SelectorFrame
+				Parent = Config.SelectorFrame
 			})
 			
 			if NoFFlagResponsiveUnitsDeprecateTenFoot then
 				Label.TextSize = ThemeModule.textSize(36)
 			end
 			if CurrentIndex1 == CurrentIndex then
-				config.CurrentIndex = CurrentIndex1
+				Config.CurrentIndex = CurrentIndex1
 				Label.Position = UDim2.new(0, Parent.Size.X.Offset, 0, 0)
 				Label.Visible = true
-				t1[Label] = true
+				T1[Label] = true
 			else
-				t1[Label] = false
+				T1[Label] = false
 			end
-			config.Selections[CurrentIndex1] = Label
+			Config.Selections[CurrentIndex1] = Label
 		end
-		local Visible = #config.Selections > 1
+		local Visible = #Config.Selections > 1
 		Parent.Visible = Visible
 		Parent1.Visible = Visible
 	end
@@ -1315,8 +1279,6 @@ local function CreateSelector(p7, CurrentIndex)
 			Parent.Selectable = VREnabled
 			Parent1.Selectable = VREnabled
 			Button.Selectable = VREnabled
-			
-			return
 		end
 	end)
 	local VREnabled = VRService.VREnabled
@@ -1324,178 +1286,173 @@ local function CreateSelector(p7, CurrentIndex)
 	Parent1.Selectable = VREnabled
 	Button.Selectable = VREnabled
 	Parent.InputBegan:Connect(function(Input)
-		-- upvalues: ShouldSelectorArrowStepModule (upval), Computed (upval), Computed1 (upval), Interactable (ref), VRService (upval), UserInputService (upval), GuiService (upval), config (copy), FFlagAddFromUserToIndexChangedModule (upval), Callback (ref)
+		-- upvalues: ShouldSelectorArrowStepModule (upval), Computed (upval), Computed1 (upval), Interactable (ref), VRService (upval), UserInputService (upval), GuiService (upval), Config (copy), FFlagAddFromUserToIndexChangedModule (upval), Callback (ref), usesSelectedObject (upval)
 		if ShouldSelectorArrowStepModule(Input.UserInputType, Computed(false), Computed1(false)) then
 			if not Interactable then return end
-			if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
-				GuiService.SelectedCoreObject = config.SelectorFrame
+			if usesSelectedObject() then
+				GuiService.SelectedCoreObject = Config.SelectorFrame
 			end
-			local NewCurrentIndex = -1 + config.CurrentIndex
-			local v3: number = if NewCurrentIndex > config.CurrentIndex then 1 else -1
+			local NewCurrentIndex = -1 + Config.CurrentIndex
+			local A: number = if NewCurrentIndex > Config.CurrentIndex then 1 else -1
 			
-			if #config.Selections < NewCurrentIndex then
+			if #Config.Selections < NewCurrentIndex then
 				NewCurrentIndex = 1
 			elseif NewCurrentIndex < 1 then
-				NewCurrentIndex = #config.Selections
+				NewCurrentIndex = #Config.Selections
 			end
 			if FFlagAddFromUserToIndexChangedModule then
-				Callback(NewCurrentIndex, v3, true)
+				Callback(NewCurrentIndex, A, true)
 				
 				return
 			end
-			Callback(NewCurrentIndex, v3)
+			Callback(NewCurrentIndex, A)
 		end
 	end)
 	Parent1.InputBegan:Connect(function(Input)
-		-- upvalues: ShouldSelectorArrowStepModule (upval), Computed (upval), Computed1 (upval), Interactable (ref), VRService (upval), UserInputService (upval), GuiService (upval), config (copy), FFlagAddFromUserToIndexChangedModule (upval), Callback (ref)
+		-- upvalues: ShouldSelectorArrowStepModule (upval), Computed (upval), Computed1 (upval), Interactable (ref), VRService (upval), UserInputService (upval), GuiService (upval), Config (copy), FFlagAddFromUserToIndexChangedModule (upval), Callback (ref), usesSelectedObject (upval)
 		if ShouldSelectorArrowStepModule(Input.UserInputType, Computed(false), Computed1(false)) then
 			if not Interactable then return end
-			if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
-				GuiService.SelectedCoreObject = config.SelectorFrame
+			if usesSelectedObject() then
+				GuiService.SelectedCoreObject = Config.SelectorFrame
 			end
-			local NewCurrentIndex = 1 + config.CurrentIndex
-			local v3: number = if NewCurrentIndex > config.CurrentIndex then 1 else -1
+			local NewCurrentIndex = 1 + Config.CurrentIndex
+			local A: number = if NewCurrentIndex > Config.CurrentIndex then 1 else -1
 			
-			if #config.Selections < NewCurrentIndex then
+			if #Config.Selections < NewCurrentIndex then
 				NewCurrentIndex = 1
 			elseif NewCurrentIndex < 1 then
-				NewCurrentIndex = #config.Selections
+				NewCurrentIndex = #Config.Selections
 			end
 			if FFlagAddFromUserToIndexChangedModule then
-				Callback(NewCurrentIndex, v3, true)
+				Callback(NewCurrentIndex, A, true)
 				
 				return
 			end
-			Callback(NewCurrentIndex, v3)
+			Callback(NewCurrentIndex, A)
 		end
 	end)
-	local v3 = true
-	config:UpdateOptions(p7)
+	local v2 = true
+	Config:UpdateOptions(p7)
 	UserInputService.InputBegan:Connect(function(Input)
-		-- upvalues: Interactable (ref), v3 (ref), GuiService (upval), config (copy), VRService (upval), UserInputService (upval), FFlagAddFromUserToIndexChangedModule (upval), Callback (ref)
+		-- upvalues: Interactable (ref), v2 (ref), GuiService (upval), Config (copy), VRService (upval), UserInputService (upval), FFlagAddFromUserToIndexChangedModule (upval), Callback (ref), usesSelectedObject (upval)
 		if not Interactable then return end
-		if not v3 then return end
+		if not v2 then return end
 		if Input.UserInputType ~= Enum.UserInputType.Gamepad1 and Input.UserInputType ~= Enum.UserInputType.Keyboard then return end
-		if GuiService.SelectedCoreObject ~= config.SelectorFrame then return end
+		if GuiService.SelectedCoreObject ~= Config.SelectorFrame then return end
 		if Input.KeyCode == Enum.KeyCode.DPadLeft or Input.KeyCode == Enum.KeyCode.Left or Input.KeyCode == Enum.KeyCode.A then
 			if not Interactable then return end
 			if Input ~= nil and Input.UserInputType ~= Enum.UserInputType.MouseButton1 and Input.UserInputType ~= Enum.UserInputType.Gamepad1 and Input.UserInputType ~= Enum.UserInputType.Gamepad2 and Input.UserInputType ~= Enum.UserInputType.Gamepad3 and Input.UserInputType ~= Enum.UserInputType.Gamepad4 and Input.UserInputType ~= Enum.UserInputType.Keyboard then return end
-			if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
-				GuiService.SelectedCoreObject = config.SelectorFrame
+			if usesSelectedObject() then
+				GuiService.SelectedCoreObject = Config.SelectorFrame
 			end
-			local NewCurrentIndex = -1 + config.CurrentIndex
-			local v4: number = if NewCurrentIndex > config.CurrentIndex then 1 else -1
+			local NewCurrentIndex = -1 + Config.CurrentIndex
+			local A: number = if NewCurrentIndex > Config.CurrentIndex then 1 else -1
 			
-			if #config.Selections < NewCurrentIndex then
+			if #Config.Selections < NewCurrentIndex then
 				NewCurrentIndex = 1
 			elseif NewCurrentIndex < 1 then
-				NewCurrentIndex = #config.Selections
+				NewCurrentIndex = #Config.Selections
 			end
 			if FFlagAddFromUserToIndexChangedModule then
-				Callback(NewCurrentIndex, v4, true)
-				
-				return
+				Callback(NewCurrentIndex, A, true)
 			else
-				Callback(NewCurrentIndex, v4)
-				
-				return
+				Callback(NewCurrentIndex, A)
 			end
 		else
 			if Input.KeyCode == Enum.KeyCode.DPadRight or Input.KeyCode == Enum.KeyCode.Right or Input.KeyCode == Enum.KeyCode.D then
 				if not Interactable then return end
 				if Input ~= nil and Input.UserInputType ~= Enum.UserInputType.MouseButton1 and Input.UserInputType ~= Enum.UserInputType.Gamepad1 and Input.UserInputType ~= Enum.UserInputType.Gamepad2 and Input.UserInputType ~= Enum.UserInputType.Gamepad3 and Input.UserInputType ~= Enum.UserInputType.Gamepad4 and Input.UserInputType ~= Enum.UserInputType.Keyboard then return end
-				if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
-					GuiService.SelectedCoreObject = config.SelectorFrame
+				if usesSelectedObject() then
+					GuiService.SelectedCoreObject = Config.SelectorFrame
 				end
-				local CountSelections = 1 + config.CurrentIndex
-				local v5: number = if CountSelections > config.CurrentIndex then 1 else -1
+				local CountSelections = 1 + Config.CurrentIndex
+				local B: number = if CountSelections > Config.CurrentIndex then 1 else -1
 				
-				if #config.Selections < CountSelections then
+				if #Config.Selections < CountSelections then
 					CountSelections = 1
 				elseif CountSelections < 1 then
-					CountSelections = #config.Selections
+					CountSelections = #Config.Selections
 				end
 				if FFlagAddFromUserToIndexChangedModule then
-					Callback(CountSelections, v5, true)
+					Callback(CountSelections, B, true)
 					
 					return
 				end
-				Callback(CountSelections, v5)
+				Callback(CountSelections, B)
 			end
 		end
 	end)
 	UserInputService.InputChanged:Connect(function(Input)
-		-- upvalues: Interactable (ref), v3 (ref), v2 (ref), GuiService (upval), config (copy), stepFunc (copy)
+		-- upvalues: Interactable (ref), v2 (ref), A (ref), GuiService (upval), Config (copy), stepFunc (copy)
 		if not Interactable then return end
-		if not v3 then
-			v2 = 0
+		if not v2 then
+			A = 0
 			
 			return
 		end
 		if Input.UserInputType ~= Enum.UserInputType.Gamepad1 then return end
 		local SelectedCoreObject = GuiService.SelectedCoreObject
 		
-		if not SelectedCoreObject or not SelectedCoreObject:IsDescendantOf(config.SelectorFrame.Parent) then return end
+		if not SelectedCoreObject or not SelectedCoreObject:IsDescendantOf(Config.SelectorFrame.Parent) then return end
 		if Input.KeyCode ~= Enum.KeyCode.Thumbstick1 then return end
-		if Input.Position.X > 0.8 and Input.Delta.X > 0 and v2 ~= 1 then
-			v2 = 1
-			stepFunc(Input, v2)
+		if Input.Position.X > 0.8 and Input.Delta.X > 0 and A ~= 1 then
+			A = 1
+			stepFunc(Input, A)
 			
 			return
 		end
-		if Input.Position.X < -0.8 and Input.Delta.X < 0 and v2 ~= -1 then
-			v2 = -1
-			stepFunc(Input, v2)
+		if Input.Position.X < -0.8 and Input.Delta.X < 0 and A ~= -1 then
+			A = -1
+			stepFunc(Input, A)
 			
 			return
 		end
 		if math.abs(Input.Position.X) < 0.8 then
-			v2 = 0
+			A = 0
 		end
 	end)
-	config.SelectorFrame.AncestryChanged:Connect(function(_, NewParent)
-		-- upvalues: v3 (ref), Connection (ref), GuiService (upval), config (copy), t2 (copy), VRService (upval)
-		v3 = NewParent
+	Config.SelectorFrame.AncestryChanged:Connect(function(_, NewParent)
+		-- upvalues: v2 (ref), Connection (ref), GuiService (upval), Config (copy), T2 (copy), VRService (upval)
+		v2 = NewParent
 		
-		if v3 then
+		if v2 then
 			Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
-				-- upvalues: config (upval), GuiService (upval), t2 (upval), VRService (upval)
-				if #config.Selections <= 0 then return end
-				if GuiService.SelectedCoreObject ~= nil and t2[GuiService.SelectedCoreObject] and not VRService.VREnabled then
-					GuiService.SelectedCoreObject = config.SelectorFrame
+				-- upvalues: Config (upval), GuiService (upval), T2 (upval), VRService (upval)
+				if #Config.Selections <= 0 then return end
+				if GuiService.SelectedCoreObject ~= nil and T2[GuiService.SelectedCoreObject] and not VRService.VREnabled then
+					GuiService.SelectedCoreObject = Config.SelectorFrame
 				end
 			end)
 		elseif Connection then
 			Connection:Disconnect()
-			
-			return
 		end
 	end)
 	
-	local function onResized(_, IsXBelow)
-		-- upvalues: ThemeModule (upval), NoFFlagResponsiveUnitsDeprecateTenFoot (upval), config (copy)
-		local TextSizeResult = if IsXBelow then ThemeModule.textSize(16) else NoFFlagResponsiveUnitsDeprecateTenFoot and ThemeModule.textSize(36) or ThemeModule.textSize(24, "UtilityText")
-		for _, selection in pairs(config.Selections) do
-			selection.TextSize = TextSizeResult
+	local function onResized(_, p9)
+		-- upvalues: ThemeModule (upval), NoFFlagResponsiveUnitsDeprecateTenFoot (upval), Config (copy)
+		local TextSizeResult = if p9 then ThemeModule.textSize(16) else NoFFlagResponsiveUnitsDeprecateTenFoot and ThemeModule.textSize(36) or ThemeModule.textSize(24, "UtilityText")
+		
+		for _, Selection in pairs(Config.Selections) do
+			Selection.TextSize = TextSizeResult
 		end
 	end
 	
-	t[config.SelectorFrame] = onResized
+	T[Config.SelectorFrame] = onResized
 	local _Vector2 = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
-	onResized(if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport(), _Vector2.X < _Vector2.Y)
+	onResized(_Vector2, isPortrait())
 	Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
-		-- upvalues: config (copy), GuiService (upval), t2 (copy), VRService (upval)
-		if #config.Selections <= 0 then return end
-		if GuiService.SelectedCoreObject ~= nil and t2[GuiService.SelectedCoreObject] and not VRService.VREnabled then
-			GuiService.SelectedCoreObject = config.SelectorFrame
+		-- upvalues: Config (copy), GuiService (upval), T2 (copy), VRService (upval)
+		if #Config.Selections <= 0 then return end
+		if GuiService.SelectedCoreObject ~= nil and T2[GuiService.SelectedCoreObject] and not VRService.VREnabled then
+			GuiService.SelectedCoreObject = Config.SelectorFrame
 		end
 	end)
 	
-	return config
+	return Config
 end
 
 local function ShowAlert(Text, p9, p10, Callback, p11)
-	-- upvalues: CoreGui (copy), VRService (copy), IsInExperienceUIVREnabled (copy), CorePackages1 (copy), CreateFunction (copy), ThemeModule (copy), HttpService (copy), ContextActionService (copy), GuiService (copy), MakeButton (copy), UserInputService (copy)
+	-- upvalues: CoreGui (copy), VRService (copy), IsInExperienceUIVREnabled (copy), CorePackages1 (copy), CreateFunction (copy), ThemeModule (copy), HttpService (copy), ContextActionService (copy), GuiService (copy), MakeButton (copy), UserInputService (copy), usesSelectedObject (copy)
 	local RobloxGui = CoreGui.RobloxGui
 	
 	if RobloxGui:FindFirstChild("AlertViewFullScreen") then return end
@@ -1618,7 +1575,7 @@ local function ShowAlert(Text, p9, p10, Callback, p11)
 	AlertViewButton2.ZIndex = AlertViewButton.ZIndex
 	AlertViewButton.Parent = Parent
 	
-	if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
+	if usesSelectedObject() then
 		GuiService.SelectedCoreObject = AlertViewButton
 	end
 	GuiService.SelectedCoreObject = AlertViewButton
@@ -1631,17 +1588,17 @@ local function ShowAlert(Text, p9, p10, Callback, p11)
 end
 
 local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
-	-- upvalues: HttpService (copy), Signal (copy), CreateFunction (copy), SelectionImageObject (copy), RobloxGui (copy), ThemeModule (copy), UserInputService (copy), ARROWCOLORHOVER (copy), ARROWCOLOR (copy), ARROWCOLORHOVER (copy), addHoverState (copy), SELECTEDCOLOR (copy), NONSELECTEDCOLOR (copy), FFlagUIScaleEngineOptions (copy), FFlagUIScaleSliderImprovementsModule (copy), VRService (copy), GuiService (copy), RunService (copy)
-	local t = {}
+	-- upvalues: HttpService (copy), Signal (copy), CreateFunction (copy), SelectionImageObject (copy), RobloxGui (copy), ThemeModule (copy), UserInputService (copy), ArrowColorHover (copy), ArrowColor (copy), ArrowColorHover (copy), addHoverState (copy), SelectedColor (copy), NonSelectedColor (copy), FFlagUIScaleEngineOptions (copy), FFlagUIScaleSliderImprovementsModule (copy), VRService (copy), GuiService (copy), RunService (copy), isTouchInput (copy), usesSelectedObject (copy)
+	local T = {}
 	local Number: number? = tonumber(p9)
 	local CurrentStep1 = CurrentStep
-	local v4 = 0
+	local v3 = 0
 	local CurrentTime = nil
 	local Selectable = true
 	local EnabledSteps = nil
 	local NoVREnabled = false
 	local Flag = false
-	local Input = nil
+	local v4 = nil
 	local Guid = HttpService:GenerateGUID(false)
 	
 	if Number <= 0 then
@@ -1653,14 +1610,14 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 	local ValueChanged = Instance.new("BindableEvent")
 	ValueChanged.Name = "ValueChanged"
 	local NewSignal = Signal.new()
-	t.SliderFrame = CreateFunction("ImageButton")({
+	T.SliderFrame = CreateFunction("ImageButton")({
 		Name = "Slider",
 		Image = "",
 		AutoButtonColor = false,
 		BackgroundTransparency = 1,
 		ZIndex = 2,
-		NextSelectionLeft = t.SliderFrame,
-		NextSelectionRight = t.SliderFrame,
+		NextSelectionLeft = T.SliderFrame,
+		NextSelectionRight = T.SliderFrame,
 		Size = UDim2.new(0.6, 0, 0, 50),
 		AutomaticSize = if Text2 then Enum.AutomaticSize.Y else nil,
 		Position = UDim2.new(1, 0, 0.5, 0),
@@ -1675,13 +1632,13 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 			BackgroundTransparency = 1,
 			LayoutOrder = 1,
 			Size = UDim2.new(1, 0, 0, 50),
-			Parent = t.SliderFrame
+			Parent = T.SliderFrame
 		})
 		CreateFunction("UIListLayout")({
 			Name = "UIListLayout",
 			VerticalAlignment = Enum.VerticalAlignment.Center,
 			SortOrder = Enum.SortOrder.LayoutOrder,
-			Parent = t.SliderFrame
+			Parent = T.SliderFrame
 		})
 		local Parent = CreateFunction("Frame")({
 			Name = "SliderLabels",
@@ -1689,7 +1646,7 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 			LayoutOrder = 2,
 			Size = UDim2.new(1, 0, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
-			Parent = t.SliderFrame
+			Parent = T.SliderFrame
 		})
 		CreateFunction("UIPadding")({
 			Name = "UIPadding",
@@ -1698,13 +1655,13 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 			Parent = Parent
 		})
 		
-		local function _(): boolean
+		local function isWideEnough(): boolean --[[ Line: 1890 | Recovered 4 calls inlined by the compiler ]]
 			-- upvalues: RobloxGui (upval)
 			return RobloxGui.AbsoluteSize.X > 460
 		end
 		
 		if Text then
-			t.LeftLabel = CreateFunction("TextLabel")({
+			T.LeftLabel = CreateFunction("TextLabel")({
 				Name = "LeftLabel",
 				TextTransparency = 0.25,
 				TextWrapped = true,
@@ -1717,11 +1674,11 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 				Size = UDim2.fromScale(1, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				Parent = Parent,
-				Visible = RobloxGui.AbsoluteSize.X > 460
+				Visible = if isWideEnough() then true else false
 			})
 		end
 		if Text1 then
-			t.RightLabel = CreateFunction("TextLabel")({
+			T.RightLabel = CreateFunction("TextLabel")({
 				Name = "RightLabel",
 				TextTransparency = 0.25,
 				TextWrapped = true,
@@ -1734,26 +1691,26 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 				Size = UDim2.fromScale(1, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				Parent = Parent,
-				Visible = RobloxGui.AbsoluteSize.X > 460
+				Visible = if isWideEnough() then true else false
 			})
 		end
 		RobloxGui:GetPropertyChangedSignal("AbsoluteSize"):connect(function()
-			-- upvalues: t (copy), RobloxGui (upval)
-			if t.LeftLabel then
-				t.LeftLabel.Visible = RobloxGui.AbsoluteSize.X > 460
+			-- upvalues: T (copy), RobloxGui (upval), isWideEnough (copy)
+			if T.LeftLabel then
+				T.LeftLabel.Visible = isWideEnough()
 			end
-			if t.RightLabel then
-				t.RightLabel.Visible = RobloxGui.AbsoluteSize.X > 460
+			if T.RightLabel then
+				T.RightLabel.Visible = isWideEnough()
 			end
 		end)
 	end
-	t.StepsContainer = CreateFunction("Frame")({
+	T.StepsContainer = CreateFunction("Frame")({
 		Name = "StepsContainer",
 		BackgroundTransparency = 1,
 		Position = UDim2.new(0.5, 0, 0.5, 0),
 		Size = UDim2.new(1, -100, 1, 0),
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Parent = if Text2 then v5 else t.SliderFrame
+		Parent = if Text2 then v5 else T.SliderFrame
 	})
 	local Parent1 = CreateFunction("ImageButton")({
 		Name = "LeftButton",
@@ -1766,7 +1723,7 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 		Position = UDim2.new(0, 0, 0.5, 0),
 		Size = UDim2.new(0, ThemeModule.SelectorArrowButtonWidth, 0, 50),
 		SelectionImageObject = SelectionImageObject,
-		Parent = if Text2 then v5 else t.SliderFrame
+		Parent = if Text2 then v5 else T.SliderFrame
 	})
 	local Parent2 = CreateFunction("ImageButton")({
 		Name = "RightButton",
@@ -1779,7 +1736,7 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 		Position = UDim2.new(1, 0, 0.5, 0),
 		Size = UDim2.new(0, ThemeModule.SelectorArrowButtonWidth, 0, 50),
 		SelectionImageObject = SelectionImageObject,
-		Parent = if Text2 then v5 else t.SliderFrame
+		Parent = if Text2 then v5 else T.SliderFrame
 	})
 	local v6 = CreateFunction("ImageLabel")({
 		Name = "LeftButton",
@@ -1790,7 +1747,7 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 		Position = UDim2.new(0.5, 0, 0.5, 0),
 		Size = UDim2.new(0, 30, 0, 30),
 		Parent = Parent1,
-		ImageColor3 = UserInputService.PreferredInput == Enum.PreferredInput.Touch and ARROWCOLORHOVER or ARROWCOLOR
+		ImageColor3 = isTouchInput() and ArrowColorHover or ArrowColor
 	})
 	local v7 = CreateFunction("ImageLabel")({
 		Name = "RightButton",
@@ -1801,24 +1758,24 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 		Position = UDim2.new(0.5, 0, 0.5, 0),
 		Size = UDim2.new(0, 30, 0, 30),
 		Parent = Parent2,
-		ImageColor3 = UserInputService.PreferredInput == Enum.PreferredInput.Touch and ARROWCOLORHOVER or ARROWCOLOR
+		ImageColor3 = isTouchInput() and ArrowColorHover or ArrowColor
 	})
 	
 	if UserInputService.PreferredInput ~= Enum.PreferredInput.Touch then
+		local function v241(Image)
+			-- upvalues: ArrowColor (upval)
+			Image.ImageColor3 = ArrowColor
+		end
+		
 		local function v242(Image)
-			-- upvalues: ARROWCOLOR (upval)
-			Image.ImageColor3 = ARROWCOLOR
+			-- upvalues: ArrowColorHover (upval)
+			Image.ImageColor3 = ArrowColorHover
 		end
 		
-		local function v243(Image)
-			-- upvalues: ARROWCOLORHOVER (upval)
-			Image.ImageColor3 = ARROWCOLORHOVER
-		end
-		
-		addHoverState(Parent1, v6, v242, v243)
-		addHoverState(Parent2, v7, v242, v243)
+		addHoverState(Parent1, v6, v241, v242)
+		addHoverState(Parent2, v7, v241, v242)
 	end
-	t.Steps = {}
+	T.Steps = {}
 	local XScale = 1 / Number
 	
 	for i = 1, Number do
@@ -1832,16 +1789,16 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 			Selectable = false,
 			ImageTransparency = 0.36,
 			Name = "Step" .. tostring(i),
-			BackgroundColor3 = SELECTEDCOLOR,
+			BackgroundColor3 = SelectedColor,
 			AnchorPoint = Vector2.new(0, 0.5),
 			Position = UDim2.new((i - 1) * XScale, 2, 0.5, 0),
 			Size = UDim2.new(XScale, -4, 0, 24),
-			Parent = t.StepsContainer,
+			Parent = T.StepsContainer,
 			SelectionImageObject = SelectionImageObject
 		})
 		
 		if CurrentStep1 < i then
-			Parent.BackgroundColor3 = NONSELECTEDCOLOR
+			Parent.BackgroundColor3 = NonSelectedColor
 		end
 		if i == 1 or i == Number then
 			CreateFunction("UICorner")({
@@ -1857,62 +1814,62 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 				Position = if i == 1 then UDim2.new(0.75, 0, 0, 0) else UDim2.new(0, 0, 0, 0)
 			})
 		end
-		t.Steps[#t.Steps + 1] = Parent
+		T.Steps[#T.Steps + 1] = Parent
 	end
 	local function hideSelection()
-		-- upvalues: Number (copy), t (copy), NONSELECTEDCOLOR (upval), FFlagUIScaleEngineOptions (upval), EnabledSteps (ref)
+		-- upvalues: Number (copy), T (copy), NonSelectedColor (upval), FFlagUIScaleEngineOptions (upval), EnabledSteps (ref)
 		for i = 1, Number do
-			t.Steps[i].BackgroundColor3 = NONSELECTEDCOLOR
+			T.Steps[i].BackgroundColor3 = NonSelectedColor
 			
 			if FFlagUIScaleEngineOptions and EnabledSteps then
-				t.Steps[i].BackgroundTransparency = if EnabledSteps[i] then 0 else 0.8
+				T.Steps[i].BackgroundTransparency = if EnabledSteps[i] then 0 else 0.8
 			elseif i == 1 or i == Number then
-				t.Steps[i].Filler.BackgroundColor3 = NONSELECTEDCOLOR
+				T.Steps[i].Filler.BackgroundColor3 = NonSelectedColor
 			end
 		end
 	end
 	
 	local function showSelection()
-		-- upvalues: Number (copy), CurrentStep1 (ref), FFlagUIScaleEngineOptions (upval), EnabledSteps (ref), FFlagUIScaleSliderImprovementsModule (upval), t (copy), SELECTEDCOLOR (upval)
+		-- upvalues: Number (copy), CurrentStep1 (ref), FFlagUIScaleEngineOptions (upval), EnabledSteps (ref), FFlagUIScaleSliderImprovementsModule (upval), T (copy), SelectedColor (upval)
 		for i = 1, Number do
 			if CurrentStep1 < i then break end
 			if FFlagUIScaleEngineOptions and EnabledSteps then
 				if EnabledSteps[i] or i == CurrentStep1 and not FFlagUIScaleSliderImprovementsModule then
-					t.Steps[i].BackgroundTransparency = 0
-					t.Steps[i].BackgroundColor3 = SELECTEDCOLOR
+					T.Steps[i].BackgroundTransparency = 0
+					T.Steps[i].BackgroundColor3 = SelectedColor
 				end
 			else
-				t.Steps[i].BackgroundColor3 = SELECTEDCOLOR
+				T.Steps[i].BackgroundColor3 = SelectedColor
 				
 				if i == 1 or i == Number then
-					t.Steps[i].Filler.BackgroundColor3 = SELECTEDCOLOR
+					T.Steps[i].Filler.BackgroundColor3 = SelectedColor
 				end
 			end
 		end
 	end
 	
-	local _ = function()
+	local function updateEnabledArrows() --[[ Line: 2086 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: EnabledSteps (ref), CurrentStep1 (ref), Parent1 (copy), Selectable (ref), Parent2 (copy)
-		local v8 = false
-		local v9 = false
+		local Enabled = false
+		local Enabled1 = false
 		
-		for i, enabledStep in EnabledSteps do
-			if enabledStep then
-				v8 = v8 or i < CurrentStep1
-				v9 = v9 or CurrentStep1 < i
+		for i, EnabledStep in EnabledSteps do
+			if EnabledStep then
+				Enabled = Enabled or i < CurrentStep1
+				Enabled1 = Enabled1 or CurrentStep1 < i
 			end
 		end
-		Parent1.Visible = Selectable and v8
-		Parent2.Visible = Selectable and v9
+		Parent1.Visible = Selectable and Enabled
+		Parent2.Visible = Selectable and Enabled1
 	end
 	
 	local function setCurrentStep(Value: number, p10)
-		-- upvalues: FFlagUIScaleEngineOptions (upval), EnabledSteps (ref), CurrentStep1 (ref), Number (copy), MinStep (ref), Parent1 (copy), Parent2 (copy), Selectable (ref), hideSelection (copy), showSelection (copy), CurrentTime (ref), FFlagUIScaleSliderImprovementsModule (upval), NoVREnabled (ref), Flag (ref), NewSignal (copy), ValueChanged (copy)
+		-- upvalues: FFlagUIScaleEngineOptions (upval), EnabledSteps (ref), CurrentStep1 (ref), Number (copy), MinStep (ref), Parent1 (copy), Parent2 (copy), Selectable (ref), hideSelection (copy), showSelection (copy), CurrentTime (ref), FFlagUIScaleSliderImprovementsModule (upval), NoVREnabled (ref), Flag (ref), NewSignal (copy), ValueChanged (copy), updateEnabledArrows (copy)
 		if FFlagUIScaleEngineOptions and EnabledSteps and not p10 and Value ~= CurrentStep1 then
 			Value = math.clamp(Value, 1, Number)
-			local Amount: number = if Value < CurrentStep1 then -1 else 1
+			local A: number = if Value < CurrentStep1 then -1 else 1
 			while not EnabledSteps[Value] do
-				Value += Amount
+				Value += A
 				
 				if Value < 1 or Number < Value then return end
 			end
@@ -1933,34 +1890,13 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 		end
 		if CurrentStep1 == Value then
 			if FFlagUIScaleEngineOptions and EnabledSteps then
-				local v10 = false
-				local v11 = false
-				
-				for i, enabledStep in EnabledSteps do
-					if enabledStep then
-						v10 = v10 or i < CurrentStep1
-						v11 = v11 or CurrentStep1 < i
-					end
-				end
-				Parent1.Visible = Selectable and v10
-				Parent2.Visible = Selectable and v11
+				updateEnabledArrows()
 			end
-			return
 		else
 			CurrentStep1 = Value
 			
 			if FFlagUIScaleEngineOptions and EnabledSteps then
-				local v12 = false
-				local v13 = false
-				
-				for i1, enabledStep1 in EnabledSteps do
-					if enabledStep1 then
-						v12 = v12 or i1 < CurrentStep1
-						v13 = v13 or CurrentStep1 < i1
-					end
-				end
-				Parent1.Visible = Selectable and v12
-				Parent2.Visible = Selectable and v13
+				updateEnabledArrows()
 			end
 			hideSelection()
 			showSelection()
@@ -1973,76 +1909,61 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 			end
 			if NewSignal then
 				NewSignal:fire(CurrentStep1)
-				
-				return
 			else
 				ValueChanged:Fire(CurrentStep1)
 			end
 		end
 	end
 	
-	local _ = function()
-		-- upvalues: NoVREnabled (ref), Input (ref), Flag (ref), NewSignal (copy), CurrentStep1 (ref), ValueChanged (copy)
+	local function endDeferredValueChanged() --[[ Line: 2153 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: NoVREnabled (ref), v4 (ref), Flag (ref), NewSignal (copy), CurrentStep1 (ref), ValueChanged (copy)
 		NoVREnabled = false
-		Input = nil
+		v4 = nil
 		
 		if not Flag then return end
 		Flag = false
 		
 		if NewSignal then
 			NewSignal:fire(CurrentStep1)
-			
-			return
 		else
 			ValueChanged:Fire(CurrentStep1)
 		end
 	end
 	
-	local _ = function(Input): boolean
+	local function isActivateEvent(Input): boolean --[[ Line: 2167 | Recovered 7 calls inlined by the compiler ]]
 		return if Input then Input.UserInputType == Enum.UserInputType.MouseButton1 or (Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.Gamepad1 and Input.KeyCode == Enum.KeyCode.ButtonA) else false
 	end
 	
-	local function mouseDownFunc(Input1, CurrentStep, p11)
-		-- upvalues: Selectable (ref), FFlagUIScaleEngineOptions (upval), EnabledSteps (ref), VRService (upval), UserInputService (upval), GuiService (upval), t (copy), FFlagUIScaleSliderImprovementsModule (upval), Input (ref), NoVREnabled (ref), Flag (ref), NewSignal (copy), CurrentStep1 (ref), ValueChanged (copy), v4 (ref), Number (copy), setCurrentStep (copy)
+	local function mouseDownFunc(Input, CurrentStep, p11)
+		-- upvalues: Selectable (ref), FFlagUIScaleEngineOptions (upval), EnabledSteps (ref), VRService (upval), UserInputService (upval), GuiService (upval), T (copy), FFlagUIScaleSliderImprovementsModule (upval), v4 (ref), NoVREnabled (ref), Flag (ref), NewSignal (copy), CurrentStep1 (ref), ValueChanged (copy), v3 (ref), Number (copy), setCurrentStep (copy), endDeferredValueChanged (copy), isActivateEvent (copy), usesSelectedObject (upval)
 		if not Selectable then return end
 		if FFlagUIScaleEngineOptions and EnabledSteps and not p11 and not EnabledSteps[CurrentStep] then return end
-		if Input1 == nil then return end
-		if not (if Input1 then Input1.UserInputType == Enum.UserInputType.MouseButton1 or (Input1.UserInputType == Enum.UserInputType.Touch or Input1.UserInputType == Enum.UserInputType.Gamepad1 and Input1.KeyCode == Enum.KeyCode.ButtonA) else false) then return end
-		if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) and not VRService.VREnabled then
-			GuiService.SelectedCoreObject = t.SliderFrame
+		if Input == nil then return end
+		if not isActivateEvent(Input) then return end
+		if usesSelectedObject() and not VRService.VREnabled then
+			GuiService.SelectedCoreObject = T.SliderFrame
 		end
-		if FFlagUIScaleSliderImprovementsModule and Input1 ~= Input then
-			NoVREnabled = false
-			Input = nil
-			
-			if Flag then
-				Flag = false
-				
-				if NewSignal then
-					NewSignal:fire(CurrentStep1)
-				else
-					ValueChanged:Fire(CurrentStep1)
-				end
-			end
+		if FFlagUIScaleSliderImprovementsModule and Input ~= v4 then
+			endDeferredValueChanged()
 			NoVREnabled = FFlagUIScaleEngineOptions and (EnabledSteps ~= nil and (not p11 and not VRService.VREnabled))
-			Input = if NoVREnabled then Input1 else nil
+			v4 = if NoVREnabled then Input else nil
 		end
 		if VRService.VREnabled then
-			v4 = 0
+			v3 = 0
 		elseif p11 then
-			v4 = CurrentStep - CurrentStep1
+			v3 = CurrentStep - CurrentStep1
 		else
-			v4 = 0
+			v3 = 0
 			local InputChangedConnection = nil
 			local Connection = nil
 			InputChangedConnection = UserInputService.InputChanged:Connect(function(Input)
-				-- upvalues: Number (upval), t (upval), setCurrentStep (upval)
+				-- upvalues: Number (upval), T (upval), setCurrentStep (upval)
 				if Input.UserInputType ~= Enum.UserInputType.MouseMovement then return end
 				local X = Input.Position.X
 				
 				for i = 1, Number do
-					local X1 = t.Steps[i].AbsolutePosition.X
-					local X2 = t.Steps[i].AbsoluteSize.X
+					local X1 = T.Steps[i].AbsolutePosition.X
+					local X2 = T.Steps[i].AbsoluteSize.X
 					
 					if X1 <= X and X <= X1 + X2 then
 						setCurrentStep(i)
@@ -2058,16 +1979,16 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 					end
 				end
 			end)
-			Connection = UserInputService.InputEnded:Connect(function(Input1)
-				-- upvalues: v4 (upval), Connection (ref), InputChangedConnection (ref), FFlagUIScaleSliderImprovementsModule (upval), NoVREnabled (upval), Input (upval), Flag (upval), NewSignal (upval), CurrentStep1 (upval), ValueChanged (upval)
-				if not (if Input1 then Input1.UserInputType == Enum.UserInputType.MouseButton1 or (Input1.UserInputType == Enum.UserInputType.Touch or Input1.UserInputType == Enum.UserInputType.Gamepad1 and Input1.KeyCode == Enum.KeyCode.ButtonA) else false) then return end
-				v4 = 0
+			Connection = UserInputService.InputEnded:Connect(function(Input)
+				-- upvalues: v3 (upval), Connection (ref), InputChangedConnection (ref), FFlagUIScaleSliderImprovementsModule (upval), NoVREnabled (upval), v4 (upval), Flag (upval), NewSignal (upval), CurrentStep1 (upval), ValueChanged (upval), isActivateEvent (upval)
+				if not isActivateEvent(Input) then return end
+				v3 = 0
 				Connection:Disconnect()
 				InputChangedConnection:Disconnect()
 				
 				if FFlagUIScaleSliderImprovementsModule and NoVREnabled then
 					NoVREnabled = false
-					Input = nil
+					v4 = nil
 					
 					if not Flag then return end
 					Flag = false
@@ -2084,47 +2005,43 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 		setCurrentStep(CurrentStep)
 	end
 	
-	local _ = function(Input)
-		-- upvalues: Selectable (ref), v4 (ref)
+	local function mouseUpFunc(Input)
+		-- upvalues: Selectable (ref), v3 (ref), isActivateEvent (copy)
 		if not Selectable then return end
-		if if Input then Input.UserInputType == Enum.UserInputType.MouseButton1 or (Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.Gamepad1 and Input.KeyCode == Enum.KeyCode.ButtonA) else false then
-			v4 = 0
-			
-			return
+		if isActivateEvent(Input) then
+			v3 = 0
 		end
 	end
 	
-	t.ValueChanged = ValueChanged.Event
+	T.ValueChanged = ValueChanged.Event
 	
 	if NewSignal then
-		t.ValueChanged = NewSignal
+		T.ValueChanged = NewSignal
 	end
-	function t:SetValue(p12)
+	function T:SetValue(p12)
 		-- upvalues: FFlagUIScaleEngineOptions (upval), setCurrentStep (copy), EnabledSteps (ref)
 		if FFlagUIScaleEngineOptions then
 			setCurrentStep(p12, EnabledSteps ~= nil)
-			
-			return
 		else
 			setCurrentStep(p12)
 		end
 	end
 	
-	function t:GetValue()
+	function T:GetValue()
 		-- upvalues: CurrentStep1 (ref)
 		return CurrentStep1
 	end
 	
-	function t:SetEnabledSteps(Value)
-		-- upvalues: FFlagUIScaleEngineOptions (upval), EnabledSteps (ref), t (copy), ThemeModule (upval), Number (copy), Selectable (ref), CurrentStep1 (ref), VRService (upval), hideSelection (copy), showSelection (copy), Parent1 (copy), Parent2 (copy)
+	function T:SetEnabledSteps(Value)
+		-- upvalues: FFlagUIScaleEngineOptions (upval), EnabledSteps (ref), T (copy), ThemeModule (upval), Number (copy), Selectable (ref), CurrentStep1 (ref), VRService (upval), hideSelection (copy), showSelection (copy), Parent1 (copy), Parent2 (copy), updateEnabledArrows (copy)
 		if not FFlagUIScaleEngineOptions then return end
 		EnabledSteps = Value
 		
-		for i, step in t.Steps do
-			local Filler = step:FindFirstChild("Filler")
+		for i, Step in T.Steps do
+			local Filler = Step:FindFirstChild("Filler")
 			
 			if Filler then
-				local UICorner = step:FindFirstChildOfClass("UICorner")
+				local UICorner = Step:FindFirstChildOfClass("UICorner")
 				UICorner.TopLeftRadius = if i == 1 then ThemeModule.DefaultCornerRadius else UDim.new(0, 0)
 				UICorner.BottomLeftRadius = UICorner.TopLeftRadius
 				UICorner.TopRightRadius = if i == Number then ThemeModule.DefaultCornerRadius else UDim.new(0, 0)
@@ -2132,53 +2049,41 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 				Filler:Destroy()
 			end
 			local Entry = Selectable and Value[i]
-			step.BackgroundTransparency = if Value[i] or i == CurrentStep1 then 0 else 0.8
-			step.Active = VRService.VREnabled and Entry
-			step.Selectable = VRService.VREnabled and Entry
+			Step.BackgroundTransparency = if Value[i] or i == CurrentStep1 then 0 else 0.8
+			Step.Active = VRService.VREnabled and Entry
+			Step.Selectable = VRService.VREnabled and Entry
 		end
 		hideSelection()
 		showSelection()
-		local v14 = false
-		local v15 = false
-		
-		for i1, enabledStep in EnabledSteps do
-			if enabledStep then
-				v14 = v14 or i1 < CurrentStep1
-				v15 = v15 or CurrentStep1 < i1
-			end
-		end
-		Parent1.Visible = Selectable and v14
-		Parent2.Visible = Selectable and v15
+		updateEnabledArrows()
 	end
 	
-	function t:SetInteractable(Value)
-		-- upvalues: v4 (ref), Selectable (ref), t (copy), hideSelection (copy), showSelection (copy)
-		v4 = 0
+	function T:SetInteractable(Value)
+		-- upvalues: v3 (ref), Selectable (ref), T (copy), hideSelection (copy), showSelection (copy)
+		v3 = 0
 		Selectable = Value
-		t.SliderFrame.Selectable = Value
+		T.SliderFrame.Selectable = Value
 		
 		if Selectable then
 			showSelection()
-			
-			return
 		else
 			hideSelection()
 		end
 	end
 	
-	function t:SetZIndex(ZIndex)
-		-- upvalues: Parent1 (copy), Parent2 (copy), v6 (copy), v7 (copy), t (copy)
+	function T:SetZIndex(ZIndex)
+		-- upvalues: Parent1 (copy), Parent2 (copy), v6 (copy), v7 (copy), T (copy)
 		Parent1.ZIndex = ZIndex
 		Parent2.ZIndex = ZIndex
 		v6.ZIndex = ZIndex
 		v7.ZIndex = ZIndex
 		
-		for i = 1, #t.Steps do
-			t.Steps[i].ZIndex = ZIndex
+		for i = 1, #T.Steps do
+			T.Steps[i].ZIndex = ZIndex
 		end
 	end
 	
-	function t:SetMinStep(Value: number)
+	function T:SetMinStep(Value: number)
 		-- upvalues: Number (copy), MinStep (ref), CurrentStep1 (ref), Parent1 (copy), Parent2 (copy)
 		if Value >= 0 and Value <= Number then
 			MinStep = Value
@@ -2198,12 +2103,10 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 		mouseDownFunc(Input, CurrentStep1 - 1, true)
 	end)
 	Parent1.InputEnded:Connect(function(Input)
-		-- upvalues: Selectable (ref), v4 (ref)
+		-- upvalues: Selectable (ref), v3 (ref), isActivateEvent (copy)
 		if not Selectable then return end
-		if if Input then Input.UserInputType == Enum.UserInputType.MouseButton1 or (Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.Gamepad1 and Input.KeyCode == Enum.KeyCode.ButtonA) else false then
-			v4 = 0
-			
-			return
+		if isActivateEvent(Input) then
+			v3 = 0
 		end
 	end)
 	Parent2.InputBegan:Connect(function(Input)
@@ -2211,42 +2114,39 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 		mouseDownFunc(Input, CurrentStep1 + 1, true)
 	end)
 	Parent2.InputEnded:Connect(function(Input)
-		-- upvalues: Selectable (ref), v4 (ref)
+		-- upvalues: Selectable (ref), v3 (ref), isActivateEvent (copy)
 		if not Selectable then return end
-		if if Input then Input.UserInputType == Enum.UserInputType.MouseButton1 or (Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.Gamepad1 and Input.KeyCode == Enum.KeyCode.ButtonA) else false then
-			v4 = 0
-			
-			return
+		if isActivateEvent(Input) then
+			v3 = 0
 		end
 	end)
 	
 	local function onVREnabled(p12)
-		-- upvalues: VRService (upval), Parent1 (copy), Selectable (ref), Parent2 (copy), t (copy), Number (copy), FFlagUIScaleEngineOptions (upval), EnabledSteps (ref)
+		-- upvalues: VRService (upval), Parent1 (copy), Selectable (ref), Parent2 (copy), T (copy), Number (copy), FFlagUIScaleEngineOptions (upval), EnabledSteps (ref)
 		if p12 ~= "VREnabled" then return end
 		if VRService.VREnabled then
 			Parent1.Selectable = Selectable
 			Parent2.Selectable = Selectable
-			t.SliderFrame.Selectable = Selectable
+			T.SliderFrame.Selectable = Selectable
 			
 			for i = 1, Number do
 				if FFlagUIScaleEngineOptions and EnabledSteps then
 					local EnabledStep = Selectable and EnabledSteps[i]
-					t.Steps[i].Selectable = EnabledStep
-					t.Steps[i].Active = EnabledStep
+					T.Steps[i].Selectable = EnabledStep
+					T.Steps[i].Active = EnabledStep
 				else
-					t.Steps[i].Selectable = Selectable
-					t.Steps[i].Active = Selectable
+					T.Steps[i].Selectable = Selectable
+					T.Steps[i].Active = Selectable
 				end
 			end
-			return
 		else
 			Parent1.Selectable = false
 			Parent2.Selectable = false
-			t.SliderFrame.Selectable = Selectable
+			T.SliderFrame.Selectable = Selectable
 			
 			for i1 = 1, Number do
-				t.Steps[i1].Selectable = false
-				t.Steps[i1].Active = false
+				T.Steps[i1].Selectable = false
+				T.Steps[i1].Active = false
 			end
 		end
 	end
@@ -2254,55 +2154,51 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 	VRService.Changed:Connect(onVREnabled)
 	onVREnabled("VREnabled")
 	
-	for i1 = 1, Number do
-		t.Steps[i1].InputBegan:Connect(function(Input)
-			-- upvalues: mouseDownFunc (copy), i1 (copy)
-			mouseDownFunc(Input, i1)
+	for i = 1, Number do
+		T.Steps[i].InputBegan:Connect(function(Input)
+			-- upvalues: mouseDownFunc (copy), i (copy)
+			mouseDownFunc(Input, i)
 		end)
-		t.Steps[i1].InputEnded:Connect(function(Input)
-			-- upvalues: Selectable (ref), v4 (ref)
+		T.Steps[i].InputEnded:Connect(function(Input)
+			-- upvalues: Selectable (ref), v3 (ref), isActivateEvent (copy)
 			if not Selectable then return end
-			if if Input then Input.UserInputType == Enum.UserInputType.MouseButton1 or (Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.Gamepad1 and Input.KeyCode == Enum.KeyCode.ButtonA) else false then
-				v4 = 0
-				
-				return
+			if isActivateEvent(Input) then
+				v3 = 0
 			end
 		end)
 	end
-	t.SliderFrame.InputBegan:Connect(function(Input)
-		-- upvalues: VRService (upval), GuiService (upval), t (copy), mouseDownFunc (copy), CurrentStep1 (ref)
+	T.SliderFrame.InputBegan:Connect(function(Input)
+		-- upvalues: VRService (upval), GuiService (upval), T (copy), mouseDownFunc (copy), CurrentStep1 (ref)
 		if VRService.VREnabled then
 			local SelectedCoreObject = GuiService.SelectedCoreObject
 			
-			if not SelectedCoreObject or not SelectedCoreObject:IsDescendantOf(t.SliderFrame.Parent) then return end
+			if not SelectedCoreObject or not SelectedCoreObject:IsDescendantOf(T.SliderFrame.Parent) then return end
 		end
 		mouseDownFunc(Input, CurrentStep1)
 	end)
-	t.SliderFrame.InputEnded:Connect(function(Input)
-		-- upvalues: VRService (upval), GuiService (upval), t (copy), Selectable (ref), v4 (ref)
+	T.SliderFrame.InputEnded:Connect(function(Input)
+		-- upvalues: VRService (upval), GuiService (upval), T (copy), Selectable (ref), v3 (ref), isActivateEvent (copy)
 		if VRService.VREnabled then
 			local SelectedCoreObject = GuiService.SelectedCoreObject
 			
-			if not SelectedCoreObject or not SelectedCoreObject:IsDescendantOf(t.SliderFrame.Parent) then return end
+			if not SelectedCoreObject or not SelectedCoreObject:IsDescendantOf(T.SliderFrame.Parent) then return end
 		end
 		if not Selectable then return end
-		if if Input then Input.UserInputType == Enum.UserInputType.MouseButton1 or (Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.Gamepad1 and Input.KeyCode == Enum.KeyCode.ButtonA) else false then
-			v4 = 0
-			
-			return
+		if isActivateEvent(Input) then
+			v3 = 0
 		end
 	end)
 	
-	local function v254()
-		-- upvalues: CurrentTime (ref), setCurrentStep (copy), CurrentStep1 (ref), v4 (ref)
+	local function v253()
+		-- upvalues: CurrentTime (ref), setCurrentStep (copy), CurrentStep1 (ref), v3 (ref)
 		if CurrentTime == nil then return end
 		if tick() - CurrentTime >= 0.2 then
-			setCurrentStep(CurrentStep1 + v4)
+			setCurrentStep(CurrentStep1 + v3)
 		end
 	end
 	
-	local v16 = true
-	local config = {
+	local v8 = true
+	local Map = {
 		[Enum.KeyCode.Thumbstick1] = true,
 		[Enum.KeyCode.DPadLeft] = -1,
 		[Enum.KeyCode.DPadRight] = 1,
@@ -2312,116 +2208,103 @@ local function CreateNewSlider(p9, CurrentStep, MinStep, Text, Text1)
 		[Enum.KeyCode.D] = 1,
 		[Enum.KeyCode.ButtonA] = true
 	}
-	UserInputService.InputBegan:Connect(function(Input1)
-		-- upvalues: Selectable (ref), v16 (ref), GuiService (upval), t (copy), FFlagUIScaleSliderImprovementsModule (upval), NoVREnabled (ref), config (copy), Input (ref), Flag (ref), NewSignal (copy), CurrentStep1 (ref), ValueChanged (copy), v4 (ref), setCurrentStep (copy)
+	UserInputService.InputBegan:Connect(function(Input)
+		-- upvalues: Selectable (ref), v8 (ref), GuiService (upval), T (copy), FFlagUIScaleSliderImprovementsModule (upval), NoVREnabled (ref), Map (copy), v4 (ref), Flag (ref), NewSignal (copy), CurrentStep1 (ref), ValueChanged (copy), v3 (ref), setCurrentStep (copy), endDeferredValueChanged (copy)
 		if not Selectable then return end
-		if not v16 then return end
-		if Input1.UserInputType ~= Enum.UserInputType.Gamepad1 and Input1.UserInputType ~= Enum.UserInputType.Keyboard then return end
+		if not v8 then return end
+		if Input.UserInputType ~= Enum.UserInputType.Gamepad1 and Input.UserInputType ~= Enum.UserInputType.Keyboard then return end
 		local SelectedCoreObject = GuiService.SelectedCoreObject
 		
-		if not SelectedCoreObject or not SelectedCoreObject:IsDescendantOf(t.SliderFrame.Parent) then return end
-		if FFlagUIScaleSliderImprovementsModule and NoVREnabled and config[Input1.KeyCode] then
-			NoVREnabled = false
-			Input = nil
-			
-			if Flag then
-				Flag = false
-				
-				if NewSignal then
-					NewSignal:fire(CurrentStep1)
-				else
-					ValueChanged:Fire(CurrentStep1)
-				end
-			end
+		if not SelectedCoreObject or not SelectedCoreObject:IsDescendantOf(T.SliderFrame.Parent) then return end
+		if FFlagUIScaleSliderImprovementsModule and NoVREnabled and Map[Input.KeyCode] then
+			endDeferredValueChanged()
 		end
-		if config[Input1.KeyCode] == -1 then
-			v4 = -1
+		if Map[Input.KeyCode] == -1 then
+			v3 = -1
 			setCurrentStep(CurrentStep1 - 1)
 			
 			return
 		end
-		if config[Input1.KeyCode] == 1 then
-			v4 = 1
+		if Map[Input.KeyCode] == 1 then
+			v3 = 1
 			setCurrentStep(CurrentStep1 + 1)
 		end
 	end)
 	UserInputService.InputEnded:Connect(function(Input)
-		-- upvalues: Selectable (ref), GuiService (upval), t (copy), config (copy), v4 (ref)
+		-- upvalues: Selectable (ref), GuiService (upval), T (copy), Map (copy), v3 (ref)
 		if not Selectable then return end
 		if Input.UserInputType ~= Enum.UserInputType.Gamepad1 and Input.UserInputType ~= Enum.UserInputType.Keyboard then return end
 		local SelectedCoreObject = GuiService.SelectedCoreObject
 		
-		if not SelectedCoreObject or not SelectedCoreObject:IsDescendantOf(t.SliderFrame.Parent) then return end
-		if config[Input.KeyCode] then
-			v4 = 0
+		if not SelectedCoreObject or not SelectedCoreObject:IsDescendantOf(T.SliderFrame.Parent) then return end
+		if Map[Input.KeyCode] then
+			v3 = 0
 		end
 	end)
 	UserInputService.InputChanged:Connect(function(Input)
-		-- upvalues: Selectable (ref), v4 (ref), v16 (ref), GuiService (upval), t (copy), setCurrentStep (copy), CurrentStep1 (ref)
+		-- upvalues: Selectable (ref), v3 (ref), v8 (ref), GuiService (upval), T (copy), setCurrentStep (copy), CurrentStep1 (ref)
 		if not Selectable then
-			v4 = 0
+			v3 = 0
 			
 			return
 		end
-		if not v16 then
-			v4 = 0
+		if not v8 then
+			v3 = 0
 			
 			return
 		end
 		if Input.UserInputType ~= Enum.UserInputType.Gamepad1 then return end
 		local SelectedCoreObject = GuiService.SelectedCoreObject
 		
-		if not SelectedCoreObject or not SelectedCoreObject:IsDescendantOf(t.SliderFrame.Parent) then return end
+		if not SelectedCoreObject or not SelectedCoreObject:IsDescendantOf(T.SliderFrame.Parent) then return end
 		if Input.KeyCode ~= Enum.KeyCode.Thumbstick1 then return end
-		if Input.Position.X > 0.8 and Input.Delta.X > 0 and v4 ~= 1 then
-			v4 = 1
+		if Input.Position.X > 0.8 and Input.Delta.X > 0 and v3 ~= 1 then
+			v3 = 1
 			setCurrentStep(CurrentStep1 + 1)
 			
 			return
 		end
-		if Input.Position.X < -0.8 and Input.Delta.X < 0 and v4 ~= -1 then
-			v4 = -1
+		if Input.Position.X < -0.8 and Input.Delta.X < 0 and v3 ~= -1 then
+			v3 = -1
 			setCurrentStep(CurrentStep1 - 1)
 			
 			return
 		end
 		if math.abs(Input.Position.X) < 0.8 then
-			v4 = 0
+			v3 = 0
 		end
 	end)
 	local Flag1 = false
 	GuiService.Changed:Connect(function(p13)
-		-- upvalues: GuiService (upval), t (copy), Flag1 (ref), CurrentTime (ref), RunService (upval), Guid (copy), v254 (copy)
+		-- upvalues: GuiService (upval), T (copy), Flag1 (ref), CurrentTime (ref), RunService (upval), Guid (copy), v253 (copy)
 		if p13 ~= "SelectedCoreObject" then return end
 		local SelectedCoreObject = GuiService.SelectedCoreObject
 		
-		if SelectedCoreObject and SelectedCoreObject:IsDescendantOf(t.SliderFrame.Parent) then
+		if SelectedCoreObject and SelectedCoreObject:IsDescendantOf(T.SliderFrame.Parent) then
 			if not Flag1 then
 				Flag1 = true
 				CurrentTime = tick()
-				RunService:BindToRenderStep(Guid, Enum.RenderPriority.Input.Value + 1, v254)
-				
-				return
+				RunService:BindToRenderStep(Guid, Enum.RenderPriority.Input.Value + 1, v253)
 			end
 		elseif Flag1 then
 			Flag1 = false
 			RunService:UnbindFromRenderStep(Guid)
 		end
 	end)
-	t.SliderFrame.AncestryChanged:Connect(function(_, NewParent)
-		-- upvalues: v16 (ref)
-		v16 = NewParent
+	T.SliderFrame.AncestryChanged:Connect(function(_, NewParent)
+		-- upvalues: v8 (ref)
+		v8 = NewParent
 	end)
 	setCurrentStep(CurrentStep1)
 	
-	return t
+	return T
 end
 
 local YOffset: number = if NoFFlagResponsiveUnitsDeprecateTenFoot then 90 else 50
 local Totals = {}
 
-local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p17, Interactable)
-	-- upvalues: Totals (copy), CreateFunction (copy), YOffset (ref), SelectionImageObject (copy), ThemeModule (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), GuiService (copy), t (copy), CreateNewSlider (copy), CreateSelector (copy), CreateDropDown (copy), VRService (copy), UserInputService (copy), CoreGui (copy)
+local function AddNewRow(Key, Text, p13, p14, p15, p16: number, Text1, p17, p18, Interactable)
+	-- upvalues: Totals (copy), CreateFunction (copy), YOffset (ref), SelectionImageObject (copy), ThemeModule (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), GuiService (copy), T (copy), CreateNewSlider (copy), CreateSelector (copy), CreateDropDown (copy), VRService (copy), UserInputService (copy), CoreGui (copy), isPortrait (copy), usesSelectedObject (copy)
 	local YOffset1 = 0
 	local IsNotTextBox = p13 ~= "TextBox"
 	
@@ -2442,7 +2325,7 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 		ScaleType = Enum.ScaleType.Slice,
 		SliceCenter = Rect.new(2, 2, 18, 18),
 		Size = UDim2.new(1, 0, 0, YOffset),
-		AutomaticSize = if Text1 or p16 or p17 then Enum.AutomaticSize.Y else nil,
+		AutomaticSize = if Text1 or p17 or p18 then Enum.AutomaticSize.Y else nil,
 		Position = UDim2.new(0, 0, 0, YOffset1),
 		SelectionImageObject = SelectionImageObject,
 		Parent = Key.Page
@@ -2454,8 +2337,8 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 		Parent = Parent
 	})
 	
-	if Parent and Amount then
-		Parent.Position = UDim2.new(Parent.Position.X.Scale, Parent.Position.X.Offset, Parent.Position.Y.Scale, Parent.Position.Y.Offset + Amount)
+	if Parent and p16 then
+		Parent.Position = UDim2.new(Parent.Position.X.Scale, Parent.Position.X.Offset, Parent.Position.Y.Scale, Parent.Position.Y.Offset + p16)
 	end
 	local Label = nil
 	
@@ -2538,39 +2421,25 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 	if not IsNotTextBox then
 		Label.Text = ""
 	end
-	local function onResized(_, p18)
+	local function onResized(_, p19) --[[ Line: 2729 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Label (ref), ThemeModule (upval), NoFFlagResponsiveUnitsDeprecateTenFoot (upval)
-		if p18 then
+		if p19 then
 			Label.TextSize = ThemeModule.textSize(16, "UtilityRow")
-			
-			return
 		else
 			Label.TextSize = NoFFlagResponsiveUnitsDeprecateTenFoot and ThemeModule.textSize(36) or ThemeModule.textSize(24, "UtilityText")
 		end
 	end
 	
 	local _ = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
-	local _Vector2 = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
-	
-	if _Vector2.Y > _Vector2.X then
-		Label.TextSize = ThemeModule.textSize(16, "UtilityRow")
-	else
-		Label.TextSize = NoFFlagResponsiveUnitsDeprecateTenFoot and ThemeModule.textSize(36) or ThemeModule.textSize(24, "UtilityText")
-	end
-	t[Parent] = onResized
+	onResized(nil, isPortrait())
+	T[Parent] = onResized
 	local _ = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
-	local _Vector21 = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
-	
-	if _Vector21.Y > _Vector21.X then
-		Label.TextSize = ThemeModule.textSize(16, "UtilityRow")
-	else
-		Label.TextSize = NoFFlagResponsiveUnitsDeprecateTenFoot and ThemeModule.textSize(36) or ThemeModule.textSize(24, "UtilityText")
-	end
+	onResized(nil, isPortrait())
 	local DropDownFrame = nil
 	local Config = nil
 	
 	if p13 == "Slider" then
-		Config = CreateNewSlider(p14, p15, nil, p16, p17)
+		Config = CreateNewSlider(p14, p15, nil, p17, p18)
 		Config.SliderFrame.Parent = Parent
 		DropDownFrame = Config.SliderFrame
 	elseif p13 == "Selector" then
@@ -2605,8 +2474,8 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 		})
 		DropDownFrame = TextBox
 		TextBox.Focused:Connect(function()
-			-- upvalues: VRService (upval), UserInputService (upval), GuiService (upval), TextBox (copy), Text (copy)
-			if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
+			-- upvalues: VRService (upval), UserInputService (upval), GuiService (upval), TextBox (copy), Text (copy), usesSelectedObject (upval)
+			if usesSelectedObject() then
 				GuiService.SelectedCoreObject = TextBox
 			end
 			if TextBox.Text == Text then
@@ -2614,12 +2483,12 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 			end
 		end)
 		
-		if Amount then
-			TextBox.Position = UDim2.new(TextBox.Position.X.Scale, TextBox.Position.X.Offset, TextBox.Position.Y.Scale, TextBox.Position.Y.Offset + Amount)
+		if p16 then
+			TextBox.Position = UDim2.new(TextBox.Position.X.Scale, TextBox.Position.X.Offset, TextBox.Position.Y.Scale, TextBox.Position.Y.Offset + p16)
 		end
 		DropDownFrame.SelectionGained:Connect(function()
-			-- upvalues: VRService (upval), UserInputService (upval), TextBox (copy), ThemeModule (upval), Config (ref), DropDownFrame (ref)
-			if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
+			-- upvalues: VRService (upval), UserInputService (upval), TextBox (copy), ThemeModule (upval), Config (ref), DropDownFrame (ref), usesSelectedObject (upval)
+			if usesSelectedObject() then
 				TextBox.BackgroundTransparency = ThemeModule.transparency("ControlInputBackground", 0.1)
 				
 				if Config.HubRef then
@@ -2628,8 +2497,8 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 			end
 		end)
 		DropDownFrame.SelectionLost:Connect(function()
-			-- upvalues: VRService (upval), UserInputService (upval), TextBox (copy), ThemeModule (upval)
-			if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
+			-- upvalues: VRService (upval), UserInputService (upval), TextBox (copy), ThemeModule (upval), usesSelectedObject (upval)
+			if usesSelectedObject() then
 				TextBox.BackgroundTransparency = ThemeModule.transparency("ControlInputBackground", 0.5)
 			end
 		end)
@@ -2642,13 +2511,13 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 		end
 		
 		TextBox.MouseEnter:Connect(function()
-			-- upvalues: CoreGui (upval), DropDownFrame (ref), VRService (upval), UserInputService (upval), Key (copy), GuiService (upval)
+			-- upvalues: CoreGui (upval), DropDownFrame (ref), VRService (upval), UserInputService (upval), Key (copy), GuiService (upval), usesSelectedObject (upval)
 			local DropDownFullscreenFrame = CoreGui.RobloxGui:FindFirstChild("DropDownFullscreenFrame")
 			
 			if DropDownFullscreenFrame and DropDownFullscreenFrame.Visible then return end
 			local SelectedCoreObject = DropDownFrame
 			
-			if SelectedCoreObject and SelectedCoreObject.Visible and SelectedCoreObject.ZIndex > 1 and (not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) and Key.Active) then
+			if SelectedCoreObject and SelectedCoreObject.Visible and SelectedCoreObject.ZIndex > 1 and (usesSelectedObject() and Key.Active) then
 				GuiService.SelectedCoreObject = SelectedCoreObject
 			end
 		end)
@@ -2676,8 +2545,8 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 		})
 		DropDownFrame = TextBox1
 		TextBox1.Focused:Connect(function()
-			-- upvalues: VRService (upval), UserInputService (upval), GuiService (upval), TextBox1 (copy), Text (copy)
-			if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
+			-- upvalues: VRService (upval), UserInputService (upval), GuiService (upval), TextBox1 (copy), Text (copy), usesSelectedObject (upval)
+			if usesSelectedObject() then
 				GuiService.SelectedCoreObject = TextBox1
 			end
 			if TextBox1.Text == Text then
@@ -2685,12 +2554,12 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 			end
 		end)
 		
-		if Amount then
-			TextBox1.Position = UDim2.new(TextBox1.Position.X.Scale, TextBox1.Position.X.Offset, TextBox1.Position.Y.Scale, TextBox1.Position.Y.Offset + Amount)
+		if p16 then
+			TextBox1.Position = UDim2.new(TextBox1.Position.X.Scale, TextBox1.Position.X.Offset, TextBox1.Position.Y.Scale, TextBox1.Position.Y.Offset + p16)
 		end
 		DropDownFrame.SelectionGained:Connect(function()
-			-- upvalues: VRService (upval), UserInputService (upval), TextBox1 (copy), Config (ref), DropDownFrame (ref)
-			if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
+			-- upvalues: VRService (upval), UserInputService (upval), TextBox1 (copy), Config (ref), DropDownFrame (ref), usesSelectedObject (upval)
+			if usesSelectedObject() then
 				TextBox1.BackgroundTransparency = 0.8
 				
 				if Config.HubRef then
@@ -2699,8 +2568,8 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 			end
 		end)
 		DropDownFrame.SelectionLost:Connect(function()
-			-- upvalues: VRService (upval), UserInputService (upval), TextBox1 (copy)
-			if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
+			-- upvalues: VRService (upval), UserInputService (upval), TextBox1 (copy), usesSelectedObject (upval)
+			if usesSelectedObject() then
 				TextBox1.BackgroundTransparency = 1
 			end
 		end)
@@ -2713,13 +2582,13 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 		end
 		
 		Parent.MouseEnter:Connect(function()
-			-- upvalues: CoreGui (upval), DropDownFrame (ref), VRService (upval), UserInputService (upval), Key (copy), GuiService (upval)
+			-- upvalues: CoreGui (upval), DropDownFrame (ref), VRService (upval), UserInputService (upval), Key (copy), GuiService (upval), usesSelectedObject (upval)
 			local DropDownFullscreenFrame = CoreGui.RobloxGui:FindFirstChild("DropDownFullscreenFrame")
 			
 			if DropDownFullscreenFrame and DropDownFullscreenFrame.Visible then return end
 			local SelectedCoreObject = DropDownFrame
 			
-			if SelectedCoreObject and SelectedCoreObject.Visible and SelectedCoreObject.ZIndex > 1 and (not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) and Key.Active) then
+			if SelectedCoreObject and SelectedCoreObject.Visible and SelectedCoreObject.ZIndex > 1 and (usesSelectedObject() and Key.Active) then
 				GuiService.SelectedCoreObject = SelectedCoreObject
 			end
 		end)
@@ -2736,8 +2605,6 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 			if Selectable then
 				TextBox1.TextColor3 = Color3.fromRGB(178, 178, 178)
 				TextBox1.ZIndex = 2
-				
-				return
 			else
 				TextBox1.TextColor3 = Color3.fromRGB(49, 49, 49)
 				TextBox1.ZIndex = 1
@@ -2761,44 +2628,44 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 	Config.Name = Text .. "ValueChanger"
 	local SetAutoLocalizeFunction = Config.SetAutoLocalize
 	
-	function Config.SetAutoLocalize(p18, AutoLocalize)
+	function Config.SetAutoLocalize(p19, AutoLocalize)
 		-- upvalues: Parent (ref), SetAutoLocalizeFunction (copy)
 		Parent.AutoLocalize = AutoLocalize
 		
 		if SetAutoLocalizeFunction then
-			SetAutoLocalizeFunction(p18, AutoLocalize)
+			SetAutoLocalizeFunction(p19, AutoLocalize)
 		end
 	end
 	
 	local NewYOffset = YOffset1 + YOffset
 	
-	if Amount then
-		NewYOffset += Amount
+	if p16 then
+		NewYOffset += p16
 	end
 	Totals[Key] = NewYOffset
 	
 	if IsNotTextBox then
 		Parent.MouseEnter:Connect(function()
-			-- upvalues: CoreGui (upval), Config (ref), VRService (upval), UserInputService (upval), Key (copy), GuiService (upval)
+			-- upvalues: CoreGui (upval), Config (ref), VRService (upval), UserInputService (upval), Key (copy), GuiService (upval), usesSelectedObject (upval)
 			local DropDownFullscreenFrame = CoreGui.RobloxGui:FindFirstChild("DropDownFullscreenFrame")
 			
 			if DropDownFullscreenFrame and DropDownFullscreenFrame.Visible then return end
 			local SliderFrame = Config.SliderFrame or Config.SliderFrame or Config.DropDownFrame or Config.SelectorFrame
 			
-			if SliderFrame and SliderFrame.Visible and SliderFrame.ZIndex > 1 and (not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) and Key.Active) then
+			if SliderFrame and SliderFrame.Visible and SliderFrame.ZIndex > 1 and (usesSelectedObject() and Key.Active) then
 				GuiService.SelectedCoreObject = SliderFrame
 			end
 		end)
-		VRService.Changed:Connect(function(p18)
+		VRService.Changed:Connect(function(p19)
 			-- upvalues: VRService (upval), Parent (ref), DropDownFrame (ref), GuiService (upval), ThemeModule (upval)
-			if p18 == "VREnabled" then
+			if p19 == "VREnabled" then
 				if VRService.VREnabled then
 					Parent.Selectable = true
 					Parent.Active = true
 					DropDownFrame.Active = true
-					GuiService.Changed:Connect(function(p19)
+					GuiService.Changed:Connect(function(p20)
 						-- upvalues: GuiService (upval), Parent (upval), ThemeModule (upval)
-						if p19 == "SelectedCoreObject" then
+						if p20 == "SelectedCoreObject" then
 							local SelectedCoreObject = GuiService.SelectedCoreObject
 							
 							if SelectedCoreObject and (SelectedCoreObject == Parent or SelectedCoreObject:IsDescendantOf(Parent)) then
@@ -2811,8 +2678,6 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 							Parent.BackgroundTransparency = 1
 						end
 					end)
-					
-					return
 				else
 					Parent.Selectable = false
 					Parent.Active = false
@@ -2824,9 +2689,9 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 			Parent.Selectable = true
 			Parent.Active = true
 			DropDownFrame.Active = true
-			GuiService.Changed:Connect(function(p18)
+			GuiService.Changed:Connect(function(p19)
 				-- upvalues: GuiService (upval), Parent (ref), ThemeModule (upval)
-				if p18 == "SelectedCoreObject" then
+				if p19 == "SelectedCoreObject" then
 					local SelectedCoreObject = GuiService.SelectedCoreObject
 					
 					if SelectedCoreObject and (SelectedCoreObject == Parent or SelectedCoreObject:IsDescendantOf(Parent)) then
@@ -2844,8 +2709,8 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 			Parent.Active = false
 		end
 		DropDownFrame.SelectionGained:Connect(function()
-			-- upvalues: VRService (upval), UserInputService (upval), Parent (ref), ThemeModule (upval), Config (ref)
-			if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
+			-- upvalues: VRService (upval), UserInputService (upval), Parent (ref), ThemeModule (upval), Config (ref), usesSelectedObject (upval)
+			if usesSelectedObject() then
 				if VRService.VREnabled then
 					Parent.ImageTransparency = 0.5
 					Parent.BackgroundTransparency = 1
@@ -2859,21 +2724,21 @@ local function AddNewRow(Key, Text, p13, p14, p15, Amount: number, Text1, p16, p
 			end
 		end)
 		DropDownFrame.SelectionLost:Connect(function()
-			-- upvalues: VRService (upval), UserInputService (upval), Parent (ref)
-			if not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled) then
+			-- upvalues: VRService (upval), UserInputService (upval), Parent (ref), usesSelectedObject (upval)
+			if usesSelectedObject() then
 				Parent.ImageTransparency = 1
 				Parent.BackgroundTransparency = 1
 			end
 		end)
 	end
-	Key:AddRow(Parent, Label, Config, Amount, false)
+	Key:AddRow(Parent, Label, Config, p16, false)
 	Config.Selection = DropDownFrame
 	
 	return Parent, Label, Config
 end
 
-local function AddNewRowObject(Key, Text, Gui, Amount, p13, Text1)
-	-- upvalues: Totals (copy), CreateFunction (copy), YOffset (ref), SelectionImageObject (copy), ThemeModule (copy), FFlagEnablePioneerIGMAccountSectionModule (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), t (copy), GuiService (copy), VRService (copy)
+local function AddNewRowObject(Key, Text, Gui, p13, p14, Text1)
+	-- upvalues: Totals (copy), CreateFunction (copy), YOffset (ref), SelectionImageObject (copy), ThemeModule (copy), FFlagEnablePioneerIGMAccountSectionModule (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), T (copy), GuiService (copy), VRService (copy), isPortrait (copy)
 	local Total = if Totals[Key] then Totals[Key] else 0
 	local Image = CreateFunction("ImageButton")({
 		BackgroundTransparency = 1,
@@ -2985,31 +2850,29 @@ local function AddNewRowObject(Key, Text, Gui, Amount, p13, Text1)
 			Parent = Label
 		})
 	end
-	local function onResized(_, IsXBelow)
-		-- upvalues: p13 (copy), Label (ref), ThemeModule (upval), NoFFlagResponsiveUnitsDeprecateTenFoot (upval)
-		if p13 then
+	local function onResized(_, p15)
+		-- upvalues: p14 (copy), Label (ref), ThemeModule (upval), NoFFlagResponsiveUnitsDeprecateTenFoot (upval)
+		if p14 then
 			UDim2.new(0, 200, 1, 0)
 		end
-		if IsXBelow then
+		if p15 then
 			Label.TextSize = ThemeModule.textSize(16, "UtilityRow")
-			
-			return
 		else
 			Label.TextSize = NoFFlagResponsiveUnitsDeprecateTenFoot and ThemeModule.textSize(36) or ThemeModule.textSize(24, "UtilityText")
 		end
 	end
 	
-	t[Image] = onResized
+	T[Image] = onResized
 	local _Vector2 = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
-	onResized(if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport(), _Vector2.X < _Vector2.Y)
+	onResized(_Vector2, isPortrait())
 	
-	if Amount then
-		Image.Position = UDim2.new(Image.Position.X.Scale, Image.Position.X.Offset, Image.Position.Y.Scale, Image.Position.Y.Offset + Amount)
+	if p13 then
+		Image.Position = UDim2.new(Image.Position.X.Scale, Image.Position.X.Offset, Image.Position.Y.Scale, Image.Position.Y.Offset + p13)
 	end
 	local NewTotal = Total + YOffset
 	
-	if Amount then
-		NewTotal += Amount
+	if p13 then
+		NewTotal += p13
 	end
 	Totals[Key] = NewTotal
 	Image.MouseEnter:Connect(function()
@@ -3024,8 +2887,6 @@ local function AddNewRowObject(Key, Text, Gui, Amount, p13, Text1)
 		if VRService.VREnabled then
 			Image.ImageTransparency = ThemeModule.transparency("RowFrameBackground", 0.5)
 			Image.BackgroundTransparency = 1
-			
-			return
 		else
 			Image.ImageTransparency = 1
 			Image.BackgroundTransparency = ThemeModule.transparency("RowFrameBackground", 0.5)
@@ -3037,17 +2898,17 @@ local function AddNewRowObject(Key, Text, Gui, Amount, p13, Text1)
 		Image.BackgroundTransparency = 1
 	end)
 	Gui.Parent = Image
-	Key:AddRow(Image, Label, Gui, Amount, true)
+	Key:AddRow(Image, Label, Gui, p13, true)
 	
 	return Image
 end
 
-local _ = function()
-	-- upvalues: config (copy), UserInputService (copy)
-	return config[UserInputService:GetLastInputType()] or false
+local function isUsingGamepad() --[[ Line: 3335 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Set (copy), UserInputService (copy)
+	return Set[UserInputService:GetLastInputType()] or false
 end
 
-local UtilityModule = {
+local Module = {
 	GetEaseLinear = function(_)
 		-- upvalues: Linear (copy)
 		return Linear
@@ -3085,20 +2946,16 @@ local UtilityModule = {
 		ShowAlert(p13, p14, p15, p16, p17)
 	end,
 	IsSmallTouchScreen = function(_): boolean
-		-- upvalues: GuiService (copy), UserInputService (copy)
-		local _Vector2 = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
-		
-		return UserInputService.TouchEnabled and (_Vector2.Y < 500 or _Vector2.X < 700)
+		-- upvalues: GuiService (copy), UserInputService (copy), isSmallTouchScreen (copy)
+		return isSmallTouchScreen()
 	end,
 	IsPortrait = function(_): boolean
-		-- upvalues: GuiService (copy)
-		local _Vector2 = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
-		
-		return _Vector2.X < _Vector2.Y
+		-- upvalues: GuiService (copy), isPortrait (copy)
+		return isPortrait()
 	end,
 	IsUsingGamepad = function(_)
-		-- upvalues: config (copy), UserInputService (copy)
-		return config[UserInputService:GetLastInputType()] or false
+		-- upvalues: Set (copy), UserInputService (copy), isUsingGamepad (copy)
+		return isUsingGamepad()
 	end,
 	MakeStyledButton = function(_, p13, p14, p15, p16, p17, p18)
 		-- upvalues: MakeButton (copy)
@@ -3121,8 +2978,8 @@ local UtilityModule = {
 		return (CreateSignal())
 	end,
 	UsesSelectedObject = function(_)
-		-- upvalues: VRService (copy), UserInputService (copy)
-		return not VRService.VREnabled and (UserInputService.PreferredInput ~= Enum.PreferredInput.Touch or UserInputService.GamepadEnabled)
+		-- upvalues: VRService (copy), UserInputService (copy), usesSelectedObject (copy)
+		return usesSelectedObject()
 	end,
 	TweenProperty = function(_, p13, p14, p15, p16, p17, p18, p19)
 		return PropertyTweener(p13, p14, p15, p16, p17, p18, p19)
@@ -3133,27 +2990,34 @@ local UtilityModule = {
 	end
 }
 
-function UtilityModule:FireOnResized()
-	-- upvalues: GuiService (copy), UtilityModule (copy), t (copy)
+function Module:FireOnResized()
+	-- upvalues: GuiService (copy), Module (copy), T (copy)
 	local _Vector2 = if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) else GuiService:GetHardwareSafeViewport()
-	local IsPortrait = UtilityModule:IsPortrait()
+	local IsPortrait = Module:IsPortrait()
 	
-	for _, value in pairs(t) do
-		value(_Vector2, IsPortrait)
+	for _, Value in pairs(T) do
+		Value(_Vector2, IsPortrait)
 	end
 end
 
-function UtilityModule:Lerp(p13: number, p14, p15)
-	return (1 - p13) * p14 + p13 * p15
+function Module:Lerp(A: number, Scale, Scale1)
+	return (1 - A) * Scale + A * Scale1
 end
 
-function UtilityModule:Round(Value: number): number
+function Module:Round(Value: number): number
 	return Value % 1 >= 0.5 and math.ceil(Value) or math.floor(Value)
 end
 
-function UtilityModule:IsExperienceOlderThanOneWeek(p13): boolean
+function Module:IsExperienceOlderThanOneWeek(p13): boolean
 	-- upvalues: Workspace (copy)
-	return p13 ~= nil and p13.Created ~= nil and Workspace:GetServerTimeNow() * 1000 - DateTime.fromIsoDate(p13.Created).UnixTimestampMillis > 604800000
+	if p13 ~= nil and p13.Created ~= nil then
+		local UnixTimestampMillis = DateTime.fromIsoDate(p13.Created).UnixTimestampMillis
+		
+		if Workspace:GetServerTimeNow() * 1000 - UnixTimestampMillis > 604800000 then
+			return true
+		end
+	end
+	return false
 end
 
-return UtilityModule
+return Module

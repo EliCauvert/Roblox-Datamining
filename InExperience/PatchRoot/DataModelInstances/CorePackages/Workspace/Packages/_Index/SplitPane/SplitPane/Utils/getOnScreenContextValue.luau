@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script:FindFirstAncestor("SplitPane").Parent
 local AppSplitViewModule = require(Parent.AppSplitView)
 local NavigationModule = require(Parent.Navigation)
 local Constants = require(Parent.NavigationRodux).Constants
@@ -6,9 +9,9 @@ local _ = require(script.Parent.Parent.Hooks.useSplitLayoutStatus)
 local GetCurrentNavigationStateFunction = NavigationModule.getCurrentNavigationState
 local SupportPaneMode = AppSplitViewModule.Enums.SupportPaneMode
 local TempRnSwitchNavigatorName = Constants.TempRnSwitchNavigatorName
-local config = { isOnScreen = false }
+local Flags = { isOnScreen = false }
 
-local function _(p1)
+local function onScreenRouteKeyForScreen(p1) --[[ Line: 20 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: TempRnSwitchNavigatorName (copy), GetCurrentNavigationStateFunction (copy)
 	local Descriptor = p1.descriptor
 	local State = Descriptor.state
@@ -23,8 +26,8 @@ local function _(p1)
 end
 
 return function(p1, ContentTopCandidate, p2)
-	-- upvalues: SupportPaneMode (copy), config (copy), TempRnSwitchNavigatorName (copy), GetCurrentNavigationStateFunction (copy)
-	local v1 = false
+	-- upvalues: SupportPaneMode (copy), Flags (copy), TempRnSwitchNavigatorName (copy), GetCurrentNavigationStateFunction (copy), onScreenRouteKeyForScreen (copy)
+	local Enabled = false
 	local ContentTopCandidate1 = nil
 	local PaneIndice = nil
 	local SupportPaneMode1 = nil
@@ -38,27 +41,18 @@ return function(p1, ContentTopCandidate, p2)
 			if p1.isRouteActiveOnPane then
 				PaneIndice = p1.paneIndices[#p1.paneIndices]
 			end
-			v1 = ContentTopCandidate1 ~= nil or PaneIndice ~= nil
+			Enabled = ContentTopCandidate1 ~= nil or PaneIndice ~= nil
 		end
 	end
-	if not v1 then
+	if not Enabled then
 		return nil
 	end
 	if ContentTopCandidate ~= PaneIndice and (ContentTopCandidate ~= ContentTopCandidate1 or SupportPaneMode1 == SupportPaneMode.Expanded) then
-		return config
+		return Flags
 	end
-	local config1 = { isOnScreen = true }
-	local Descriptor = p2.descriptor
-	local State = Descriptor.state
-	local Key = nil
+	local Flags1 = { isOnScreen = true }
+	local OnScreenRouteKeyForScreenResult = onScreenRouteKeyForScreen(p2)
+	Flags1.currentRouteKey = OnScreenRouteKeyForScreenResult
 	
-	if State == nil or State.routeName ~= TempRnSwitchNavigatorName then
-		Key = Descriptor.key
-	else
-		local CurrentNavigationState = GetCurrentNavigationStateFunction(State)
-		Key = if CurrentNavigationState == nil or CurrentNavigationState.key == nil then Descriptor.key else CurrentNavigationState.key
-	end
-	config1.currentRouteKey = Key
-	
-	return config1
+	return Flags1
 end

@@ -1,4 +1,7 @@
-﻿local HoldToPlay = script:FindFirstAncestor("HoldToPlay")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local HoldToPlay = script:FindFirstAncestor("HoldToPlay")
 local Parent = HoldToPlay.Parent
 local ReactModule = require(Parent.React)
 local UseSelectedFunction = require(Parent.GuiObjectUtils).useSelected
@@ -58,7 +61,6 @@ local function HoldDetectorForSelectedObject(p1)
 					UseRefResult1.current = false
 				end
 			end
-			return
 		else
 			UseRefResult.current = true
 			
@@ -91,15 +93,17 @@ local function HoldDetectorForSelectedObject(p1)
 		p1.setDisabledForHold,
 		IsDisableRegularActionOnHoldIntent
 	})
-	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: UseStateResult3 (copy), UseStateResult1_1 (copy)
+		return if UseStateResult3 and UseStateResult1_1 then { [UseStateResult3] = UseStateResult1_1 } else {}
+	end, { UseStateResult3, UseStateResult1_1 })
+	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult1_1 (copy), UseButtonHoldResult (copy)
 		return if UseStateResult1_1 then {
 			[UseStateResult1_1] = { handler = UseButtonHoldResult.eventHandler }
 		} else {}
-	end, { UseButtonHoldResult.eventHandler, UseStateResult1_1 }), (ReactFocusNavigationModule.useEventMap((ReactModule.useMemo(function()
-		-- upvalues: UseStateResult3 (copy), UseStateResult1_1 (copy)
-		return if UseStateResult3 and UseStateResult1_1 then { [UseStateResult3] = UseStateResult1_1 } else {}
-	end, { UseStateResult3, UseStateResult1_1 })))))
+	end, { UseButtonHoldResult.eventHandler, UseStateResult1_1 })
+	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(UseMemoResult1, (ReactFocusNavigationModule.useEventMap(UseMemoResult)))
 	ReactModule.useEffect(function()
 		-- upvalues: UseEventHandlerMapResult (copy), p1 (copy)
 		if UseEventHandlerMapResult then
@@ -116,5 +120,9 @@ end
 
 return ReactModule.memo(function(p1)
 	-- upvalues: UseSelectedFunction (copy), ReactModule (copy), HoldDetectorForSelectedObject (copy)
-	return if UseSelectedFunction({ current = p1.guiObject }) then ReactModule.createElement(HoldDetectorForSelectedObject, p1) else nil
+	if UseSelectedFunction({ current = p1.guiObject }) then
+		return ReactModule.createElement(HoldDetectorForSelectedObject, p1)
+	else
+		return nil
+	end
 end)

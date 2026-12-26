@@ -1,5 +1,8 @@
-﻿local ReactionTypeModule = require(script.Parent.Enums.ReactionType)
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local ReactionTypeModule = require(script.Parent.Enums.ReactionType)
+local Map = {
 	[ReactionTypeModule.ThumbsUp] = "reactions/thumbsUp",
 	[ReactionTypeModule.Heart] = "reactions/heart",
 	[ReactionTypeModule.LaughJoy] = "reactions/laughJoy",
@@ -8,7 +11,7 @@ local config = {
 	[ReactionTypeModule.Fire] = "reactions/fire",
 	[ReactionTypeModule.Skull] = "reactions/skull"
 }
-local config1 = {
+local Map1 = {
 	[ReactionTypeModule.ThumbsUp] = "rbxassetid://102151092753275",
 	[ReactionTypeModule.Heart] = "rbxassetid://105415768176243",
 	[ReactionTypeModule.LaughJoy] = "rbxassetid://121361760010558",
@@ -26,7 +29,7 @@ return {
 		ReactionTypeModule.LaughJoy, ReactionTypeModule.Wow, ReactionTypeModule.Cry,
 		ReactionTypeModule.Skull
 	},
-	ReactionIconMappings = if HasFoundIndex then config1 else config,
+	ReactionIconMappings = if HasFoundIndex then Map1 else Map,
 	EaseInOut = { 0.19, 1, 0.22, 1 },
 	EaseInCubic = { 0.3, 0, 0.7, 0 }
 }

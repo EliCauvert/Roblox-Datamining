@@ -1,6 +1,9 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.8ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
-local ObservableQueryModule = {}
+local Module = {}
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local Object = LuauPolyfillModule.Object
@@ -29,22 +32,22 @@ local _ = require(script.Parent.QueryInfo)
 local _ = require(script.Parent.ObservableQuery_types)
 local DefaultSubscriptionObserverErrorCallback = nil
 local Flag = false
-local self = setmetatable({}, { __index = Observable })
+local Meta = setmetatable({}, { __index = Observable })
 
-function self.__index(p1, p2)
-	-- upvalues: self (copy)
-	return if p2 == "variables" then p1.options.variables elseif rawget(p1, p2) then rawget(p1, p2) elseif rawget(self, p2) then rawget(self, p2) else getmetatable(self).__index[p2]
+function Meta.__index(p1, p2)
+	-- upvalues: Meta (copy)
+	return if p2 == "variables" then p1.options.variables elseif rawget(p1, p2) then rawget(p1, p2) elseif rawget(Meta, p2) then rawget(Meta, p2) else getmetatable(Meta).__index[p2]
 end
 
-function self.__newindex(p1, p2, p3)
+function Meta.__newindex(p1, p2, p3)
 	if p2 == "variables" then
 		error("setting getter-only property 'variables'")
 	end
 	rawset(p1, p2, p3)
 end
 
-function self.new(p1)
-	-- upvalues: Observable (copy), Boolean (copy), DefaultSubscriptionObserverErrorCallback (ref), self (copy), Set (copy), IterateObserversSafelyFunction (copy), Object (copy), NetworkStatus (copy), GetOperationDefinitionFunction (copy)
+function Meta.new(p1)
+	-- upvalues: Observable (copy), Boolean (copy), DefaultSubscriptionObserverErrorCallback (ref), Meta (copy), Set (copy), IterateObserversSafelyFunction (copy), Object (copy), NetworkStatus (copy), GetOperationDefinitionFunction (copy)
 	local QueryManager = p1.queryManager
 	local QueryInfo = p1.queryInfo
 	local Options = p1.options
@@ -78,7 +81,7 @@ function self.new(p1)
 				v1:tearDownQuery()
 			end
 		end
-	end), self)
+	end), Meta)
 	v1.observers = Set.new()
 	v1.subscriptions = Set.new()
 	v1.observer = {
@@ -122,7 +125,7 @@ function self.new(p1)
 	return v1
 end
 
-function self.result(p1)
+function Meta.result(p1)
 	-- upvalues: PromiseModule (copy), Boolean (copy), SetTimeoutFunction (copy)
 	return PromiseModule.new(function(Callback, Callback1)
 		-- upvalues: p1 (copy), Boolean (upval), SetTimeoutFunction (upval)
@@ -151,7 +154,7 @@ function self.result(p1)
 	end)
 end
 
-function self:getCurrentResult(p1: boolean)
+function Meta:getCurrentResult(p1: boolean)
 	-- upvalues: Boolean (copy), NetworkStatus (copy), Object (copy), IsNetworkRequestInFlightFunction (copy), ApolloError (copy)
 	if p1 == nil then
 		p1 = true
@@ -191,50 +194,50 @@ function self:getCurrentResult(p1: boolean)
 	return AssignResult
 end
 
-function self:isDifferentFromLastResult(p1): boolean
+function Meta:isDifferentFromLastResult(p1): boolean
 	-- upvalues: EqualModule (copy)
 	return not EqualModule(self.lastResultSnapshot, p1)
 end
 
-function self:getLastResult()
+function Meta:getLastResult()
 	return self.lastResult
 end
 
-function self:getLastError()
+function Meta:getLastError()
 	return self.lastError
 end
 
-function self:resetLastResults()
+function Meta:resetLastResults()
 	self.lastResult = nil
 	self.lastResultSnapshot = nil
 	self.lastError = nil
 	self.isTornDown = false
 end
 
-function self:resetQueryStoreErrors()
+function Meta:resetQueryStoreErrors()
 	self.queryManager:resetErrors(self.queryId)
 end
 
-function self:refetch(p1)
+function Meta:refetch(p1)
 	-- upvalues: Boolean (copy), EqualModule (copy), Object (copy), NetworkStatus (copy)
-	local config = { pollInterval = 0 }
+	local Config = { pollInterval = 0 }
 	local FetchPolicy = self.options.fetchPolicy
 	
 	if FetchPolicy == "no-cache" then
-		config.fetchPolicy = "no-cache"
+		Config.fetchPolicy = "no-cache"
 	elseif FetchPolicy ~= "cache-and-network" then
-		config.fetchPolicy = "network-only"
+		Config.fetchPolicy = "network-only"
 	end
 	if Boolean.toJSBoolean(p1) and not EqualModule(self.options.variables, p1) then
 		self.options.variables = Object.assign({}, self.options.variables, p1)
-		config.variables = self.options.variables
+		Config.variables = self.options.variables
 	end
 	self.queryInfo:resetLastWrite()
 	
-	return self:reobserve(config, NetworkStatus.refetch)
+	return self:reobserve(Config, NetworkStatus.refetch)
 end
 
-function self:fetchMore(p1)
+function Meta:fetchMore(p1)
 	-- upvalues: Object (copy), Boolean (copy), NetworkStatus (copy), Flag (ref), InvariantFunction (copy)
 	local AssignResult = Object.assign({}, if Boolean.toJSBoolean(p1.query) then p1 else Object.assign({}, self.options, p1, {
 		variables = Object.assign({}, self.options.variables, p1.variables)
@@ -287,7 +290,7 @@ function self:fetchMore(p1)
 	end)
 end
 
-function self:subscribeToMore(p1)
+function Meta:subscribeToMore(p1)
 	-- upvalues: Boolean (copy), InvariantFunction (copy)
 	local SubscribeResult = self.queryManager:startGraphQLSubscription({
 		query = p1.document,
@@ -312,8 +315,6 @@ function self:subscribeToMore(p1)
 			-- upvalues: Boolean (upval), p1 (copy), InvariantFunction (upval)
 			if Boolean.toJSBoolean(p1.onError) then
 				p1:onError(p2)
-				
-				return
 			else
 				InvariantFunction.error("Unhandled GraphQL subscription error", p2)
 			end
@@ -329,25 +330,31 @@ function self:subscribeToMore(p1)
 	end
 end
 
-function self:setOptions(p1)
+function Meta:setOptions(p1)
 	return self:reobserve(p1)
 end
 
-function self:setVariables(Variables)
+function Meta:setVariables(Variables)
 	-- upvalues: EqualModule (copy), Boolean (copy), PromiseModule (copy), NetworkStatus (copy)
-	if EqualModule(self.variables, Variables) then
-		return if Boolean.toJSBoolean(self.observers.size) then self:result() else PromiseModule.resolve()
-	else
+	if not EqualModule(self.variables, Variables) then
 		self.options.variables = Variables
 		
-		return if Boolean.toJSBoolean(self.observers.size) then self:reobserve({
-			fetchPolicy = self.initialFetchPolicy,
-			variables = Variables
-		}, NetworkStatus.setVariables) else PromiseModule.resolve()
+		if Boolean.toJSBoolean(self.observers.size) then
+			return self:reobserve({
+				fetchPolicy = self.initialFetchPolicy,
+				variables = Variables
+			}, NetworkStatus.setVariables)
+		else
+			return PromiseModule.resolve()
+		end
+	elseif Boolean.toJSBoolean(self.observers.size) then
+		return self:result()
+	else
+		return PromiseModule.resolve()
 	end
 end
 
-function self:updateQuery(Callback)
+function Meta:updateQuery(Callback)
 	-- upvalues: Boolean (copy)
 	local QueryManager = self.queryManager
 	local CallbackResult = Callback(QueryManager.cache:diff({
@@ -368,23 +375,23 @@ function self:updateQuery(Callback)
 	end
 end
 
-function self:startPolling(PollInterval)
+function Meta:startPolling(PollInterval)
 	self.options.pollInterval = PollInterval
 	self:updatePolling()
 end
 
-function self:stopPolling()
+function Meta:stopPolling()
 	self.options.pollInterval = 0
 	self:updatePolling()
 end
 
-function self:fetch(AssignResult, SetVariables)
+function Meta:fetch(AssignResult, SetVariables)
 	self.queryManager:setObservableQuery(self)
 	
 	return self.queryManager:fetchQueryObservable(self.queryId, AssignResult, SetVariables)
 end
 
-function self:updatePolling()
+function Meta:updatePolling()
 	-- upvalues: Boolean (copy), ClearTimeoutFunction (copy), InvariantFunction (copy), IsNetworkRequestInFlightFunction (copy), NetworkStatus (copy), SetTimeoutFunction (copy)
 	local Callback = nil
 	
@@ -395,16 +402,12 @@ function self:updatePolling()
 	if Boolean.toJSBoolean(PollInterval) then
 		if Boolean.toJSBoolean(PollingInfo) and PollingInfo.interval == PollInterval then return end
 		InvariantFunction(PollInterval, "Attempted to start a polling query without a polling interval.")
-		local PollingInfo1 = nil
-		repeat
-			if Boolean.toJSBoolean(PollingInfo) then
-				PollingInfo1 = PollingInfo
-				
-				if PollingInfo1 then break end
-			end
+		local PollingInfo1 = if Boolean.toJSBoolean(PollingInfo) then PollingInfo else nil
+		
+		if not PollingInfo1 then
 			self.pollingInfo = {}
 			PollingInfo1 = self.pollingInfo
-		until true
+		end
 		PollingInfo1.interval = PollInterval
 		
 		local function maybeFetch()
@@ -432,15 +435,13 @@ function self:updatePolling()
 		end
 		
 		Callback()
-		
-		return
 	elseif Boolean.toJSBoolean(PollingInfo) then
 		ClearTimeoutFunction(PollingInfo.timeout)
 		self.pollingInfo = nil
 	end
 end
 
-function self:updateLastResult(LastResult)
+function Meta:updateLastResult(LastResult)
 	-- upvalues: Boolean (copy), CloneDeepFunction (copy), IsNonEmptyArrayFunction (copy)
 	local LastResult1 = self.lastResult
 	self.lastResult = LastResult
@@ -456,7 +457,7 @@ function self:updateLastResult(LastResult)
 	return LastResult1
 end
 
-function self:reobserve(p1, Poll)
+function Meta:reobserve(p1, Poll)
 	-- upvalues: NetworkStatus (copy), CompactFunction (copy), Object (copy), Boolean (copy), EqualModule (copy)
 	self.isTornDown = false
 	local IsPollMatch: boolean = Poll == NetworkStatus.refetch or (Poll == NetworkStatus.fetchMore or Poll == NetworkStatus.poll)
@@ -487,15 +488,15 @@ function self:reobserve(p1, Poll)
 	return FetchResult.promise
 end
 
-function self:observe()
+function Meta:observe()
 	self.observer:next(self:getCurrentResult(false))
 end
 
-function self:hasObservers(): boolean
+function Meta:hasObservers(): boolean
 	return self.observers.size > 0
 end
 
-function self:tearDownQuery()
+function Meta:tearDownQuery()
 	-- upvalues: Boolean (copy)
 	if Boolean.toJSBoolean(self.isTornDown) then return end
 	if Boolean.toJSBoolean(self.concast) then
@@ -512,15 +513,15 @@ function self:tearDownQuery()
 	self.isTornDown = true
 end
 
-FixObservableSubclassFunction(self)
-ObservableQueryModule.ObservableQuery = self
+FixObservableSubclassFunction(Meta)
+Module.ObservableQuery = Meta
 
 DefaultSubscriptionObserverErrorCallback = function(_, p1)
 	-- upvalues: InvariantFunction (copy)
 	InvariantFunction.error("Unhandled error", p1.message, p1.stack)
 end
 
-function ObservableQueryModule.applyNextFetchPolicy(p1)
+function Module.applyNextFetchPolicy(p1)
 	-- upvalues: Boolean (copy), IsCallableModule (copy)
 	local CacheFirst = if p1.fetchPolicy == nil then "cache-first" else p1.fetchPolicy
 	local NextFetchPolicyFunction = p1.nextFetchPolicy
@@ -535,4 +536,4 @@ function ObservableQueryModule.applyNextFetchPolicy(p1)
 	end
 end
 
-return ObservableQueryModule
+return Module

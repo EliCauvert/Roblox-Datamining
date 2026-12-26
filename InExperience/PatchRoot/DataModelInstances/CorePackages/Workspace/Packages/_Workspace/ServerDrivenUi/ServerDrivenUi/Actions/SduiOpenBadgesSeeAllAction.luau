@@ -1,4 +1,7 @@
-﻿local IXPService = game:GetService("IXPService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local IXPService = game:GetService("IXPService")
 local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local NavigateToBadgesSeeAllFunction = require(Parent.Badges).navigateToBadgesSeeAll
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)

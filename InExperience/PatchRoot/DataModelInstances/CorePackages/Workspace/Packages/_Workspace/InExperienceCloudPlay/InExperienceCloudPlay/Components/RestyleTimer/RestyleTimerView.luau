@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("InExperienceCloudPlay").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script:FindFirstAncestor("InExperienceCloudPlay").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local InputSize = FoundationModule.Enums.InputSize
@@ -14,6 +17,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 return function(p1)
 	-- upvalues: UseTokensFunction (copy), UseScaledValueFunction (copy), ReactModule (copy), Popover (copy), View (copy), Text (copy), PopoverSide (copy), PopoverAlign (copy), Toggle (copy), InputSize (copy)
 	local UseTokensResult = UseTokensFunction()
+	local UseScaledValueResult = UseScaledValueFunction(233)
 	
 	return ReactModule.createElement(Popover.Root, {
 		testId = "restyle-timer-popover",
@@ -63,7 +67,7 @@ return function(p1)
 		}, {
 			Body = ReactModule.createElement(View, {
 				tag = "col gap-small auto-y padding-medium stroke-standard stroke-default radius-medium",
-				Size = UDim2.fromOffset(UseScaledValueFunction(233), 0)
+				Size = UDim2.fromOffset(UseScaledValueResult, 0)
 			}, {
 				Description = ReactModule.createElement(Text, {
 					tag = "size-full-0 auto-y text-caption-small text-wrap text-align-x-left content-muted",

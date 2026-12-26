@@ -1,4 +1,7 @@
-﻿local SupportedTelemetryBackends = require(script:FindFirstAncestor("CrossExperienceVoice").Parent.SocialLuaAnalytics).Analytics.Enums.SupportedTelemetryBackends
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local SupportedTelemetryBackends = require(script:FindFirstAncestor("CrossExperienceVoice").Parent.SocialLuaAnalytics).Analytics.Enums.SupportedTelemetryBackends
 local EventNamesModule = require(script.Parent.EventNames)
 
 return {

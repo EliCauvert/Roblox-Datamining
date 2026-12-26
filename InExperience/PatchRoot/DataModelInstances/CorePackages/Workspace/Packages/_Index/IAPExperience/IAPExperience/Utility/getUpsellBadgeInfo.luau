@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script.Parent.Parent
 local Enums = require(Parent.Parent.Foundation).Enums
 local BadgeTypeModule = require(Parent.Enums.BadgeType)
 local GetFFlagIAPExperienceEnableBestValueBadgeModule = require(Parent.Flags.GetFFlagIAPExperienceEnableBestValueBadge)

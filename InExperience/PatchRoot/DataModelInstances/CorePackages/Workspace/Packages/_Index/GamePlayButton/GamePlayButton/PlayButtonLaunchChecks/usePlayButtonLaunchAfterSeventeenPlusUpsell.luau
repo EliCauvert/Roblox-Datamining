@@ -1,4 +1,7 @@
-﻿local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
 local _ = require(GamePlayButton.PlayButtonTypes)
 local GetFFlagLuaAppFetchPlayabilityKillSwitchModule = require(GamePlayButton.Flags.GetFFlagLuaAppFetchPlayabilityKillSwitch)
 local FetchGamePlayButtonDataModule = require(GamePlayButton.FetchGamePlayButtonData)
@@ -68,17 +71,11 @@ return function(p1, UniverseId, Callback, PageName)
 						UseDispatchResult(OpenAgeVerificationModalFunction(UniverseId))
 					end
 					UseResult(if FFlagLuaAppPlayButtonAmpAgeCheckFlow then "AgeCheckRequired" else "AgeVerificationUnverifiedSeventeenPlusUser")
-					
-					return
 				elseif Result == PlayabilityStatusEnum.ContextualPlayabilityAgeRecommendationParentalControls then
 					UseContextualParentalControlsUpsellModuleResult()
-					
-					return
 				else
 					if FFlagLuaAppParentApprovedExperiences and Result == PlayabilityStatusEnum.ContextualPlayabilityRequireParentApproval then
 						Callback1(p2, p3)
-						
-						return
 					else
 						Callback(p2, p3)
 						UseResult("GameLaunch")
@@ -89,8 +86,6 @@ return function(p1, UniverseId, Callback, PageName)
 				Callback(p2, p3)
 				UseResult("GameLaunch")
 			end)
-			
-			return
 		else
 			Callback(p2, p3)
 		end

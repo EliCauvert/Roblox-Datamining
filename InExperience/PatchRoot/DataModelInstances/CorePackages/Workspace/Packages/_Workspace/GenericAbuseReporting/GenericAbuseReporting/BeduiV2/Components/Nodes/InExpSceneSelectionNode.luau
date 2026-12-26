@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local ReactModule = require(GenericAbuseReporting.Parent.React)
 local AbuseReportAnalyticsContextModule = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext)
 local AnalyticsServiceModule = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService)
@@ -42,8 +45,6 @@ return ReactModule.memo(function(Current)
 					end
 					if Current.onNext then
 						Current.onNext()
-						
-						return
 					end
 				elseif Current.goBack then
 					Current.goBack()
@@ -84,8 +85,6 @@ return ReactModule.memo(function(Current)
 			
 			if Current.onFailure then
 				Current.onFailure()
-				
-				return
 			else
 				UseStateResult2(Current.errorText)
 			end

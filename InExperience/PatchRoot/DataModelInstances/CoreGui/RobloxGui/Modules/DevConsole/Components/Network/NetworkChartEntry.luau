@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local EntryFrameHeight = ConstantsModule.NetworkFormatting.EntryFrameHeight
 local LineWidth = ConstantsModule.GeneralFormatting.LineWidth
@@ -23,7 +26,7 @@ return function(p1)
 	local ShowResponse = p1.showResponse
 	local ResponseBodyHeight = p1.responseBodyHeight
 	local OnButtonPress = p1.onButtonPress
-	local config = {
+	local Data = {
 		Num = RoactModule.createElement(CellLabelModule, {
 			text = Entry.Num,
 			size = EntryCellSize[1],
@@ -62,7 +65,7 @@ return function(p1)
 	}
 	
 	for i = 2, #VerticalOffsets do
-		config[string.format("VerticalLine_%d", i)] = RoactModule.createElement("Frame", {
+		Data[string.format("VerticalLine_%d", i)] = RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			Size = UDim2.new(0, LineWidth, 0, EntryFrameHeight),
 			Position = VerticalOffsets[i],
@@ -79,7 +82,7 @@ return function(p1)
 			pos = UDim2.new(),
 			isExpanded = ShowResponse,
 			onButtonPress = OnButtonPress
-		}, config),
+		}, Data),
 		Response = ShowResponse and RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 0, ResponseBodyHeight),

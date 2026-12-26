@@ -1,4 +1,7 @@
-﻿local BadgeService = game:GetService("BadgeService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 29.6ms ]]
+
+local BadgeService = game:GetService("BadgeService")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local PointsService = game:GetService("PointsService")
@@ -28,7 +31,7 @@ local ShouldSaveScreenshotToAlbumModule = require(RobloxGui.Modules.shouldSaveSc
 local FixOnBadgeAwardedError = game:DefineFastFlag("FixOnBadgeAwardedError", false)
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 
-local function _(p1, Text)
+local function LocalizedGetString(p1, Text)
 	-- upvalues: RobloxTranslatorModule (copy)
 	pcall(function()
 		-- upvalues: Text (ref), RobloxTranslatorModule (upval), p1 (copy)
@@ -46,8 +49,8 @@ LocalPlayer = Players.LocalPlayer
 local Parent = script.Parent
 local List = {}
 local List1 = {}
-local t = {}
-local t1 = {}
+local T = {}
+local T1 = {}
 local Value = GameSettings.SavedQualityLevel.Value
 local SendNotificationInfo = Instance.new("BindableEvent")
 SendNotificationInfo.Name = "SendNotificationInfo"
@@ -64,11 +67,11 @@ local YOffset1: number = if IsEnabled then 145 else 64
 local XOffset: number = if IsEnabled then 450 else 200
 local XOffsetRatio = XOffset1 / 6
 local YOffset2: number = if IsEnabled then 42 else 18
-local v3: number = if IsEnabled then 84 else 36
+local A: number = if IsEnabled then 84 else 36
 local Negated = -YOffset2
 local Size42 = IsEnabled and Enum.FontSize.Size42 or Enum.FontSize.Size18
 local YOffset3: number = if IsEnabled then 72 else 28
-local v4: number = if IsEnabled then 144 else 56
+local B: number = if IsEnabled then 144 else 56
 local Size36 = IsEnabled and Enum.FontSize.Size36 or Enum.FontSize.Size14
 local YOffset = YOffset1 / 2
 local Offset = XOffsetRatio / 2
@@ -77,7 +80,7 @@ local MaxTextSize: number = if IsEnabled then 42 else 18
 local MinTextSize: number = if IsEnabled then 30 else 14
 local InOut = Enum.EasingDirection.InOut
 local Sine = Enum.EasingStyle.Sine
-local v5 = 5
+local C = 5
 
 local function translateString(Text, p1)
 	-- upvalues: LocalizationService (copy), Localization (copy), Logging (copy)
@@ -103,7 +106,7 @@ local Success, Result = pcall(function(): number
 end)
 
 if Success and Result ~= nil then
-	v5 = Result
+	C = Result
 end
 StarterGui:RegisterSetCore("PointsNotificationsActive", function(p1)
 	-- upvalues: v1 (ref)
@@ -126,7 +129,7 @@ StarterGui:RegisterGetCore("BadgesNotificationsActive", function()
 	return v2
 end)
 
-local _ = function(Name, Size, Position, BackgroundTransparency)
+local function createFrame(Name, Size, Position, BackgroundTransparency) --[[ Line: 166 | Recovered 3 calls inlined by the compiler ]]
 	local Frame = Instance.new("Frame")
 	Frame.Name = Name
 	Frame.Size = Size
@@ -165,11 +168,7 @@ local function createTextButton(Name, Position)
 end
 
 local _UDim2 = UDim2.new(1, -XOffset - 4, 0.5, 0)
-local NotificationFrame = Instance.new("Frame")
-NotificationFrame.Name = "NotificationFrame"
-NotificationFrame.Size = UDim2.new(0, XOffset, 0.42, 0)
-NotificationFrame.Position = _UDim2
-NotificationFrame.BackgroundTransparency = 1
+local NotificationFrame = createFrame("NotificationFrame", UDim2.new(0, XOffset, 0.42, 0), _UDim2, 1)
 
 if FFlagCoreScriptShowTeleportPromptModule then
 	NotificationFrame.ZIndex = 3
@@ -177,20 +176,18 @@ else
 	NotificationFrame.ZIndex = 2
 end
 NotificationFrame.Parent = Parent
-local Object = (function()
-	-- upvalues: YOffset1 (copy), ScaledPreferredTransparency (ref)
+local function createDefaultNotification()
+	-- upvalues: YOffset1 (copy), ScaledPreferredTransparency (ref), createFrame (copy)
 	local _UDim2 = UDim2.new(0, 0, 0, 0)
 	local BackgroundTransparency = ScaledPreferredTransparency
-	local Notification = Instance.new("Frame")
-	Notification.Name = "Notification"
-	Notification.Size = UDim2.new(1, 0, 0, YOffset1)
-	Notification.Position = _UDim2
-	Notification.BackgroundTransparency = BackgroundTransparency
+	local Notification = createFrame("Notification", UDim2.new(1, 0, 0, YOffset1), _UDim2, BackgroundTransparency)
 	Notification.BackgroundColor3 = Color3.new(0, 0, 0)
 	Notification.BorderSizePixel = 0
 	
 	return Notification
-end)()
+end
+
+local Object = createDefaultNotification()
 local NotificationTitle = Instance.new("TextLabel")
 NotificationTitle.Name = "NotificationTitle"
 NotificationTitle.Size = UDim2.new(1, -XOffsetRatio * 2, 0, YOffset2)
@@ -216,11 +213,7 @@ NotificationImage.Position = UDim2.new(0, XOffsetRatio, 0, 0.5 * (YOffset1 - XOf
 NotificationImage.BackgroundTransparency = 1
 NotificationImage.Image = ""
 local _UDim21 = UDim2.new(0.5, -180, 0.5, -50)
-local PopupFrame = Instance.new("Frame")
-PopupFrame.Name = "PopupFrame"
-PopupFrame.Size = UDim2.new(0, 360, 0, 160)
-PopupFrame.Position = _UDim21
-PopupFrame.BackgroundTransparency = 0
+local PopupFrame = createFrame("PopupFrame", UDim2.new(0, 360, 0, 160), _UDim21, 0)
 PopupFrame.Style = Enum.FrameStyle.DropShadow
 PopupFrame.ZIndex = 4
 PopupFrame.Visible = false
@@ -260,16 +253,16 @@ PopupText.ZIndex = 5
 PopupText.TextYAlignment = Enum.TextYAlignment.Top
 PopupText.Text = "This is a popup"
 PopupText.Parent = PopupFrame
-local v6 = nil
+local v3 = nil
 local Callback = nil
 
-local _ = function(p1)
+local function getFriendImage(p1)
 	-- upvalues: SocialUtilModule (copy)
 	return SocialUtilModule.GetPlayerImage(p1, Enum.ThumbnailSize.Size48x48, Enum.ThumbnailType.HeadShot, 5)
 end
 
 local function createNotification(Text, Text1, Image)
-	-- upvalues: Object (copy), YOffset1 (copy), NotificationTitle (copy), NotificationText (copy), TextService (copy), v3 (copy), NotificationFrame (copy), v4 (copy), XOffset1 (copy), XOffsetRatio (copy), NotificationImage (copy), GuiService (copy), HttpService (copy)
+	-- upvalues: Object (copy), YOffset1 (copy), NotificationTitle (copy), NotificationText (copy), TextService (copy), A (copy), NotificationFrame (copy), B (copy), XOffset1 (copy), XOffsetRatio (copy), NotificationImage (copy), GuiService (copy), HttpService (copy)
 	local ObjectClone = Object:Clone()
 	ObjectClone.Position = UDim2.new(1, 4, 1, -YOffset1 - 4)
 	local NotificationTitleClone = NotificationTitle:Clone()
@@ -281,11 +274,11 @@ local function createNotification(Text, Text1, Image)
 	local Flag = false
 	
 	local function updateNotificationForMultiLineTitle()
-		-- upvalues: Flag (ref), NotificationTitleClone (copy), TextService (upval), v3 (upval), NotificationTextClone (copy), ObjectClone (copy)
+		-- upvalues: Flag (ref), NotificationTitleClone (copy), TextService (upval), A (upval), NotificationTextClone (copy), ObjectClone (copy)
 		Flag = true
 		NotificationTitleClone.TextWrapped = true
 		NotificationTitleClone.TextTruncate = Enum.TextTruncate.AtEnd
-		local Smallest = math.min(TextService:GetTextSize(NotificationTitleClone.Text, NotificationTitleClone.TextSize, NotificationTitleClone.Font, Vector2.new(NotificationTitleClone.AbsoluteSize.X, 1000)).Y - NotificationTitleClone.Size.Y.Offset, v3 - NotificationTitleClone.Size.Y.Offset)
+		local Smallest = math.min(TextService:GetTextSize(NotificationTitleClone.Text, NotificationTitleClone.TextSize, NotificationTitleClone.Font, Vector2.new(NotificationTitleClone.AbsoluteSize.X, 1000)).Y - NotificationTitleClone.Size.Y.Offset, A - NotificationTitleClone.Size.Y.Offset)
 		NotificationTitleClone.Size += UDim2.new(0, 0, 0, Smallest)
 		NotificationTitleClone.Position -= UDim2.new(0, 0, 0, Smallest / 2)
 		NotificationTextClone.Position += UDim2.new(0, 0, 0, Smallest / 2)
@@ -300,7 +293,7 @@ local function createNotification(Text, Text1, Image)
 				updateNotificationForMultiLineTitle()
 			end
 			if NotificationTextClone.TextFits then break end
-			local Smallest = math.min(TextService:GetTextSize(NotificationTextClone.Text, NotificationTextClone.TextSize, NotificationTextClone.Font, Vector2.new(NotificationTextClone.AbsoluteSize.X, 1000)).Y - NotificationTextClone.Size.Y.Offset, v4 - NotificationTextClone.Size.Y.Offset)
+			local Smallest = math.min(TextService:GetTextSize(NotificationTextClone.Text, NotificationTextClone.TextSize, NotificationTextClone.Font, Vector2.new(NotificationTextClone.AbsoluteSize.X, 1000)).Y - NotificationTextClone.Size.Y.Offset, B - NotificationTextClone.Size.Y.Offset)
 			NotificationTextClone.Size += UDim2.new(0, 0, 0, Smallest)
 			NotificationTitleClone.Position -= UDim2.new(0, 0, 0, Smallest / 2)
 			NotificationTextClone.Position -= UDim2.new(0, 0, 0, Smallest / 2)
@@ -347,7 +340,7 @@ local function createNotification(Text, Text1, Image)
 			ExtraText.Name = "ExtraText"
 			ExtraText.TextTruncate = Enum.TextTruncate.AtEnd
 			ExtraText.Parent = ObjectClone
-			local Smallest = math.min(TextService:GetTextSize(Segment, ExtraText.TextSize, ExtraText.Font, Vector2.new(ExtraText.AbsoluteSize.X, 1000)).Y, v4 - NotificationTextClone.Size.Y.Offset)
+			local Smallest = math.min(TextService:GetTextSize(Segment, ExtraText.TextSize, ExtraText.Font, Vector2.new(ExtraText.AbsoluteSize.X, 1000)).Y, B - NotificationTextClone.Size.Y.Offset)
 			ExtraText.Size = UDim2.new(ExtraText.Size.X.Scale, ExtraText.Size.X.Offset, 0, Smallest)
 			NotificationTitleClone.Position -= UDim2.new(0, 0, 0, Smallest / 2)
 			NotificationTextClone.Position -= UDim2.new(0, 0, 0, Smallest / 2)
@@ -375,7 +368,7 @@ local function createNotification(Text, Text1, Image)
 	return ObjectClone
 end
 
-local _ = function(p1): number?
+local function findNotification(p1): number?
 	-- upvalues: List (copy)
 	for i = 1, #List do
 		if List[i] == p1 then
@@ -390,17 +383,17 @@ local function updateNotifications()
 	local Total = 0
 	
 	for i = #List, 1, -1 do
-		local Entry = List[i]
+		local Item = List[i]
 		
-		if Entry then
-			local Frame = Entry.Frame
+		if Item then
+			local Frame = Item.Frame
 			
-			if Frame and Frame.Parent and (Entry.IsFriend and (YOffset1 + 2) * 1.5 or true) then
-				Total += Entry.IsFriend and Frame.Size.Y.Offset + (YOffset1 + 2) * 0.5 or Frame.Size.Y.Offset
+			if Frame and Frame.Parent then
+				Total += Item.IsFriend and Frame.Size.Y.Offset + (YOffset1 + 2) * 0.5 or Frame.Size.Y.Offset
 				Frame:TweenPositionInternal(UDim2.new(0, 0, 1, -Total - Count * 4), InOut, Sine, 0.35, true, function()
-					-- upvalues: Entry (copy)
-					if Entry.TweenOutCallback then
-						Entry.TweenOutCallback()
+					-- upvalues: Item (copy)
+					if Item.TweenOutCallback then
+						Item.TweenOutCallback()
 					end
 				end)
 				Count += 1
@@ -411,7 +404,7 @@ end
 
 local CurrentTime = 0
 
-v6 = function(p2)
+v3 = function(p2)
 	-- upvalues: List (copy), List1 (copy), NotificationFrame (copy), Callback (ref), CurrentTime (ref), updateNotifications (copy)
 	spawn(function()
 		-- upvalues: p2 (copy), List (upval), List1 (upval), NotificationFrame (upval), Callback (upval), CurrentTime (upval), updateNotifications (upval)
@@ -444,13 +437,13 @@ v6 = function(p2)
 end
 
 Callback = function(p3)
-	-- upvalues: List (copy), InOut (copy), Sine (copy), List1 (copy), v6 (ref), updateNotifications (copy)
+	-- upvalues: List (copy), InOut (copy), Sine (copy), List1 (copy), v3 (ref), updateNotifications (copy)
 	if not p3 then return end
-	local v7 = p3
+	local v4 = p3
 	local Index: number? = nil
 	
 	for i = 1, #List do
-		if List[i] ~= v7 then
+		if List[i] ~= v4 then
 			continue
 		end
 		Index = i
@@ -465,11 +458,15 @@ Callback = function(p3)
 			-- upvalues: Frame (copy), InOut (upval), Sine (upval), p3 (ref)
 			local function doTweenOut()
 				-- upvalues: Frame (upval), InOut (upval), Sine (upval), p3 (upval)
-				return if Frame:IsDescendantOf(game) then Frame:TweenPositionInternal(UDim2.new(1, 0, 1, Frame.Position.Y.Offset), InOut, Sine, 0.35, false, function()
-					-- upvalues: Frame (upval), p3 (upval)
-					Frame:Destroy()
-					p3 = nil
-				end) else false
+				if Frame:IsDescendantOf(game) then
+					return Frame:TweenPositionInternal(UDim2.new(1, 0, 1, Frame.Position.Y.Offset), InOut, Sine, 0.35, false, function()
+						-- upvalues: Frame (upval), p3 (upval)
+						Frame:Destroy()
+						p3 = nil
+					end)
+				else
+					return false
+				end
 			end
 			
 			if not doTweenOut() then
@@ -478,9 +475,9 @@ Callback = function(p3)
 		end)
 	end
 	if #List1 > 0 then
-		local Entry = List1[1]
+		local Item = List1[1]
 		table.remove(List1, 1)
-		v6(Entry)
+		v3(Item)
 		
 		if #List1 > 0 and List[1] then
 			List[1].Duration = 0
@@ -490,13 +487,13 @@ Callback = function(p3)
 	end
 end
 
-local _ = function(p4)
+local function sendNotificationInfo(GraphicsQualityInfo) --[[ Line: 617 | Recovered 10 calls inlined by the compiler ]]
 	-- upvalues: SendNotificationInfo (copy)
-	p4.Duration = p4.Duration or 5
-	SendNotificationInfo:Fire(p4)
+	GraphicsQualityInfo.Duration = GraphicsQualityInfo.Duration or 5
+	SendNotificationInfo:Fire(GraphicsQualityInfo)
 end
 
-local _ = function(Text, ButtonType, Callback)
+local function createNotificationButtonDetails(Text, ButtonType, Callback)
 	return {
 		Text = Text,
 		ButtonType = ButtonType,
@@ -517,21 +514,29 @@ local _ = function(Text, ButtonType, Callback)
 	}
 end
 
-SendNotificationInfo.Event:connect(function(p4)
-	-- upvalues: VRService (copy), createNotification (copy), GameTranslatorModule (copy), CoreGui (copy), createTextButton (copy), Callback (ref), YOffset (copy), v6 (ref)
+SendNotificationInfo.Event:connect(function(GraphicsQualityInfo)
+	-- upvalues: VRService (copy), createNotification (copy), GameTranslatorModule (copy), CoreGui (copy), createTextButton (copy), Callback (ref), YOffset (copy), v3 (ref)
 	if VRService.VREnabled then return end
-	local CallbackFunction = p4.Callback
-	local Button1Text = p4.Button1Text
-	local Button2Text = p4.Button2Text
-	local t = {}
-	local Notification = if p4.AutoLocalize then createNotification(GameTranslatorModule:TranslateGameText(CoreGui, p4.Title), GameTranslatorModule:TranslateGameText(CoreGui, p4.Text), p4.Image) else createNotification(p4.Title, p4.Text, p4.Image)
+	local CallbackFunction = GraphicsQualityInfo.Callback
+	local Button1Text = GraphicsQualityInfo.Button1Text
+	local Button2Text = GraphicsQualityInfo.Button2Text
+	local T = {}
+	local Notification = nil
+	
+	if GraphicsQualityInfo.AutoLocalize then
+		local TranslateGameTextResult = GameTranslatorModule:TranslateGameText(CoreGui, GraphicsQualityInfo.Title)
+		local TranslateGameTextResult1 = GameTranslatorModule:TranslateGameText(CoreGui, GraphicsQualityInfo.Text)
+		Notification = createNotification(TranslateGameTextResult, TranslateGameTextResult1, GraphicsQualityInfo.Image)
+	else
+		Notification = createNotification(GraphicsQualityInfo.Title, GraphicsQualityInfo.Text, GraphicsQualityInfo.Image)
+	end
 	local Button1 = nil
 	
 	if Button1Text and Button1Text ~= "" then
-		t.IsFriend = true
+		T.IsFriend = true
 		Button1 = createTextButton("Button1", UDim2.new(0, 0, 1, 2))
 		
-		if p4.AutoLocalize then
+		if GraphicsQualityInfo.AutoLocalize then
 			GameTranslatorModule:TranslateAndRegister(Button1, CoreGui, Button1Text)
 		else
 			Button1.Text = Button1Text
@@ -539,11 +544,11 @@ SendNotificationInfo.Event:connect(function(p4)
 		Button1.Parent = Notification
 		local MouseButton1ClickConnection = nil
 		MouseButton1ClickConnection = Button1.MouseButton1Click:connect(function()
-			-- upvalues: MouseButton1ClickConnection (ref), Callback (upval), t (copy), CallbackFunction (copy), Button1Text (copy)
+			-- upvalues: MouseButton1ClickConnection (ref), Callback (upval), T (copy), CallbackFunction (copy), Button1Text (copy)
 			if MouseButton1ClickConnection then
 				MouseButton1ClickConnection:disconnect()
 				MouseButton1ClickConnection = nil
-				Callback(t)
+				Callback(T)
 				
 				if CallbackFunction and type(CallbackFunction) ~= "function" then
 					pcall(function()
@@ -560,10 +565,10 @@ SendNotificationInfo.Event:connect(function(p4)
 		end)
 	end
 	if Button2Text and Button2Text ~= "" then
-		t.IsFriend = true
+		T.IsFriend = true
 		local Button2 = createTextButton("Button2", UDim2.new(0.5, 1, 1, 2))
 		
-		if p4.AutoLocalize then
+		if GraphicsQualityInfo.AutoLocalize then
 			GameTranslatorModule:TranslateAndRegister(Button2, CoreGui, Button2Text)
 		else
 			Button2.Text = Button2Text
@@ -571,11 +576,11 @@ SendNotificationInfo.Event:connect(function(p4)
 		Button2.Parent = Notification
 		local MouseButton1ClickConnection1 = nil
 		MouseButton1ClickConnection1 = Button2.MouseButton1Click:connect(function()
-			-- upvalues: MouseButton1ClickConnection1 (ref), Callback (upval), t (copy), CallbackFunction (copy), Button2Text (copy), p4 (copy)
+			-- upvalues: MouseButton1ClickConnection1 (ref), Callback (upval), T (copy), CallbackFunction (copy), Button2Text (copy), GraphicsQualityInfo (copy)
 			if MouseButton1ClickConnection1 then
 				MouseButton1ClickConnection1:disconnect()
 				MouseButton1ClickConnection1 = nil
-				Callback(t)
+				Callback(T)
 				
 				if CallbackFunction and type(CallbackFunction) ~= "function" then
 					pcall(function()
@@ -586,21 +591,21 @@ SendNotificationInfo.Event:connect(function(p4)
 					return
 				end
 				if type(CallbackFunction) == "function" then
-					CallbackFunction(p4.Button2Text)
+					CallbackFunction(GraphicsQualityInfo.Button2Text)
 				end
 			end
 		end)
 	elseif Button1 then
 		Button1.Size = UDim2.new(1, 0, 0, YOffset)
 	end
-	t.Frame = Notification
-	t.Duration = p4.Duration
-	v6(t)
+	T.Frame = Notification
+	T.Duration = GraphicsQualityInfo.Duration
+	v3(T)
 end)
 StarterGui:RegisterSetCore("SendNotification", function(p4)
-	-- upvalues: SendNotificationInfo (copy)
+	-- upvalues: SendNotificationInfo (copy), sendNotificationInfo (copy)
 	if type(p4) == "table" and type(p4.Title) == "string" and type(p4.Text) == "string" then
-		local config = {
+		local Data = {
 			GroupName = "Developer",
 			Title = p4.Title,
 			Text = p4.Text,
@@ -611,31 +616,30 @@ StarterGui:RegisterSetCore("SendNotification", function(p4)
 			Button2Text = type(p4.Button2) == "string" and p4.Button2 or "",
 			AutoLocalize = p4.AutoLocalize == nil or p4.AutoLocalize == true
 		}
-		config.Duration = config.Duration or 5
-		SendNotificationInfo:Fire(config)
+		sendNotificationInfo(Data)
 	end
 end)
-local v8 = nil
+local v5 = nil
 local NewCurrentTimes = {}
 
-v8 = function(Player): boolean
-	-- upvalues: NewCurrentTimes (copy), v5 (ref)
+v5 = function(Player): boolean
+	-- upvalues: NewCurrentTimes (copy), C (ref)
 	local NewCurrentTime = NewCurrentTimes[Player]
 	
 	if NewCurrentTime and tick() < NewCurrentTime then
 		return true
 	else
-		NewCurrentTimes[Player] = tick() + v5
+		NewCurrentTimes[Player] = tick() + C
 		
 		return false
 	end
 end
 
 local function sendFriendNotification(Player: Player)
-	-- upvalues: v8 (ref), NotificationsRenameFriendRequestToConnection (copy), UniversalAppPolicyModule (copy), translateString (copy), SocialUtilModule (copy), RbxAnalyticsService (copy), LocalPlayer (ref), t (copy), SendNotificationInfo (copy)
-	if not v8(Player) then
+	-- upvalues: v5 (ref), NotificationsRenameFriendRequestToConnection (copy), UniversalAppPolicyModule (copy), translateString (copy), SocialUtilModule (copy), RbxAnalyticsService (copy), LocalPlayer (ref), T (copy), SendNotificationInfo (copy), sendNotificationInfo (copy)
+	if not v5(Player) then
 		local RenameFriendsToConnections = NotificationsRenameFriendRequestToConnection and UniversalAppPolicyModule.getAppFeaturePolicies().getRenameFriendsToConnections()
-		local config = {
+		local Data = {
 			GroupName = "Friends",
 			Duration = 8,
 			Button1Text = "Accept",
@@ -645,20 +649,18 @@ local function sendFriendNotification(Player: Player)
 			DetailText = Player.DisplayName,
 			Image = SocialUtilModule.GetPlayerImage(Player.UserId, Enum.ThumbnailSize.Size48x48, Enum.ThumbnailType.HeadShot, 5),
 			Callback = function(Value)
-				-- upvalues: RbxAnalyticsService (upval), LocalPlayer (upval), Player (copy), t (upval)
+				-- upvalues: RbxAnalyticsService (upval), LocalPlayer (upval), Player (copy), T (upval)
 				if Value == "Accept" then
 					RbxAnalyticsService:ReportCounter("NotificationScript-RequestFriendship")
 					RbxAnalyticsService:TrackEvent("Game", "RequestFriendship", "NotificationScript")
 					RbxAnalyticsService:ReportCounter("NotificationScript-AcceptFriendship")
 					RbxAnalyticsService:TrackEvent("Game", "AcceptFriendship", "NotificationScript")
 					LocalPlayer:RequestFriendship(Player)
-					
-					return
 				else
 					RbxAnalyticsService:ReportCounter("NotificationScript-RevokeFriendship")
 					RbxAnalyticsService:TrackEvent("Game", "RevokeFriendship", "NotificationScript")
 					LocalPlayer:RevokeFriendship(Player)
-					t[Player] = true
+					T[Player] = true
 				end
 			end,
 			OnDisplay = function()
@@ -672,15 +674,12 @@ local function sendFriendNotification(Player: Player)
 				RbxAnalyticsService:TrackEvent("Game", "FriendshipNotificationDismissed", "NotificationScript")
 			end
 		}
-		config.Duration = config.Duration or 5
-		SendNotificationInfo:Fire(config)
-		
-		return
+		sendNotificationInfo(Data)
 	end
 end
 
 local function onFriendRequestEvent(Player: Player, Player1: Player, FriendRequestEvent)
-	-- upvalues: LocalPlayer (ref), NotificationsRenameFriendRequestToConnection (copy), UniversalAppPolicyModule (copy), translateString (copy), FriendingUtilityModule (copy), GetFFlagFriendshipNotifsUseSendrModule (copy), RobloxTranslatorModule (copy), SocialUtilModule (copy), SendNotificationInfo (copy), t (copy), sendFriendNotification (copy)
+	-- upvalues: LocalPlayer (ref), NotificationsRenameFriendRequestToConnection (copy), UniversalAppPolicyModule (copy), translateString (copy), FriendingUtilityModule (copy), GetFFlagFriendshipNotifsUseSendrModule (copy), RobloxTranslatorModule (copy), SocialUtilModule (copy), SendNotificationInfo (copy), T (copy), sendFriendNotification (copy), sendNotificationInfo (copy)
 	if Player ~= LocalPlayer and Player1 ~= LocalPlayer then return end
 	local RenameFriendsToConnections = NotificationsRenameFriendRequestToConnection and UniversalAppPolicyModule.getAppFeaturePolicies().getRenameFriendsToConnections()
 	local InGameNotificationScript2MessageFriendRequestEventAccepted = if RenameFriendsToConnections then translateString("InGame.NotificationScript2.Message.FriendRequestEvent.Accepted") else "New Friend"
@@ -690,7 +689,7 @@ local function onFriendRequestEvent(Player: Player, Player1: Player, FriendReque
 	
 	if Player == LocalPlayer then
 		if FriendRequestEvent == Enum.FriendRequestEvent.Accept and not GetFFlagFriendshipNotifsUseSendrModule() then
-			local config = {
+			local Data = {
 				GroupName = "Friends",
 				Duration = 5,
 				Title = InGameNotificationScript2MessageFriendRequestEventAccepted,
@@ -698,22 +697,18 @@ local function onFriendRequestEvent(Player: Player, Player1: Player, FriendReque
 				DetailText = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.FriendRequestEvent.Accept", { RBX_NAME = Player1.Name }),
 				Image = SocialUtilModule.GetPlayerImage(Player1.UserId, Enum.ThumbnailSize.Size48x48, Enum.ThumbnailType.HeadShot, 5)
 			}
-			config.Duration = config.Duration or 5
-			SendNotificationInfo:Fire(config)
-			
-			return
+			sendNotificationInfo(Data)
 		end
 	elseif Player1 == LocalPlayer then
 		if FriendRequestEvent == Enum.FriendRequestEvent.Issue and not GetFFlagFriendshipNotifsUseSendrModule() then
-			if t[Player] then return end
+			if T[Player] then return end
 			if not RequiresOSAFriendingEducation or not IsFriendCountAsyncMatch then
 				sendFriendNotification(Player)
 				
 				return
 			end
-			return
 		elseif FriendRequestEvent == Enum.FriendRequestEvent.Accept then
-			local config = {
+			local Data = {
 				GroupName = "Friends",
 				Duration = 5,
 				Title = InGameNotificationScript2MessageFriendRequestEventAccepted,
@@ -721,14 +716,13 @@ local function onFriendRequestEvent(Player: Player, Player1: Player, FriendReque
 				DetailText = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.FriendRequestEvent.Accept", { RBX_NAME = Player.Name }),
 				Image = SocialUtilModule.GetPlayerImage(Player.UserId, Enum.ThumbnailSize.Size48x48, Enum.ThumbnailType.HeadShot, 5)
 			}
-			config.Duration = config.Duration or 5
-			SendNotificationInfo:Fire(config)
+			sendNotificationInfo(Data)
 		end
 	end
 end
 
 local function onPointsAwarded(UserId, PointsAwarded: number, _, _)
-	-- upvalues: v1 (ref), LocalPlayer (ref), RobloxTranslatorModule (copy), SendNotificationInfo (copy)
+	-- upvalues: v1 (ref), LocalPlayer (ref), RobloxTranslatorModule (copy), SendNotificationInfo (copy), sendNotificationInfo (copy)
 	if v1 and UserId == LocalPlayer.UserId then
 		local Title: string? = nil
 		local InGameNotificationScript2OnPointsAwardedMultiple = nil
@@ -739,12 +733,13 @@ local function onPointsAwarded(UserId, PointsAwarded: number, _, _)
 		elseif PointsAwarded > 0 then
 			Title = "Points Awarded"
 			InGameNotificationScript2OnPointsAwardedMultiple = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.onPointsAwarded.multiple", { RBX_NUMBER = tostring(PointsAwarded) })
-		else
-			if PointsAwarded >= 0 then return end
+		elseif PointsAwarded < 0 then
 			Title = "Points Lost"
 			InGameNotificationScript2OnPointsAwardedMultiple = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.onPointsAwarded.negative", { RBX_NUMBER = tostring(PointsAwarded) })
+		else
+			return
 		end
-		local config = {
+		local Data = {
 			GroupName = "PlayerPoints",
 			Image = "https://www.roblox.com/asset?id=206410433",
 			Duration = 5,
@@ -752,15 +747,14 @@ local function onPointsAwarded(UserId, PointsAwarded: number, _, _)
 			Text = InGameNotificationScript2OnPointsAwardedMultiple,
 			DetailText = InGameNotificationScript2OnPointsAwardedMultiple
 		}
-		config.Duration = config.Duration or 5
-		SendNotificationInfo:Fire(config)
+		sendNotificationInfo(Data)
 	end
 end
 
 local function onBadgeAwarded(UserId, CreatorId, BadgeId)
-	-- upvalues: t1 (copy), v2 (ref), LocalPlayer (ref), GroupService (copy), Players (copy), BadgeService (copy), FixOnBadgeAwardedError (copy), RobloxTranslatorModule (copy), RbxAnalyticsService (copy), SendNotificationInfo (copy)
-	if not t1[BadgeId] and v2 and UserId == LocalPlayer.UserId then
-		t1[BadgeId] = true
+	-- upvalues: T1 (copy), v2 (ref), LocalPlayer (ref), GroupService (copy), Players (copy), BadgeService (copy), FixOnBadgeAwardedError (copy), RobloxTranslatorModule (copy), RbxAnalyticsService (copy), SendNotificationInfo (copy), sendNotificationInfo (copy)
+	if not T1[BadgeId] and v2 and UserId == LocalPlayer.UserId then
+		T1[BadgeId] = true
 		local Name = ""
 		
 		if game.CreatorType == Enum.CreatorType.Group then
@@ -801,12 +795,12 @@ local function onBadgeAwarded(UserId, CreatorId, BadgeId)
 			BADGE_NAME = Result1.DisplayName
 		})
 		local FormatByKeyResult = nil
-		local v9 = "InGame.NotificationScript2.onBadgeAwardedTitle"
+		local Str = "InGame.NotificationScript2.onBadgeAwardedTitle"
 		pcall(function()
-			-- upvalues: FormatByKeyResult (ref), RobloxTranslatorModule (upval), v9 (copy)
-			FormatByKeyResult = RobloxTranslatorModule:FormatByKey(v9)
+			-- upvalues: FormatByKeyResult (ref), RobloxTranslatorModule (upval), Str (copy)
+			FormatByKeyResult = RobloxTranslatorModule:FormatByKey(Str)
 		end)
-		local config = {
+		local Data = {
 			GroupName = "BadgeAwards",
 			Image = "https://www.roblox.com/asset?id=206410289",
 			Duration = 5,
@@ -824,13 +818,12 @@ local function onBadgeAwarded(UserId, CreatorId, BadgeId)
 				RbxAnalyticsService:TrackEvent("Game", "BadgeAwardNotificationDismissed", "NotificationScript")
 			end
 		}
-		config.Duration = config.Duration or 5
-		SendNotificationInfo:Fire(config)
+		sendNotificationInfo(Data)
 	end
 end
 
 function onGameSettingsChanged(p4, p5)
-	-- upvalues: GameSettings (copy), Value (ref), RobloxTranslatorModule (copy), SendNotificationInfo (copy)
+	-- upvalues: GameSettings (copy), Value (ref), RobloxTranslatorModule (copy), SendNotificationInfo (copy), sendNotificationInfo (copy)
 	if p4 == "SavedQualityLevel" then
 		local NewValue = GameSettings.SavedQualityLevel.Value + p5
 		
@@ -842,7 +835,7 @@ function onGameSettingsChanged(p4, p5)
 		if NewValue > 0 and NewValue ~= Value and GameSettings.SavedQualityLevel ~= Enum.SavedQualitySetting.Automatic then
 			local _: string = ("%s to (%d)"):format(if Value < NewValue then "Increased" else "Decreased", NewValue)
 			local InGameNotificationScrip2OnCurrentGraphicsQualityLevelChangedIncreased = if Value < NewValue then RobloxTranslatorModule:FormatByKey("InGame.NotificationScrip2.onCurrentGraphicsQualityLevelChanged.Increased", { RBX_NUMBER = tostring(NewValue) }) else RobloxTranslatorModule:FormatByKey("InGame.NotificationScrip2.onCurrentGraphicsQualityLevelChanged.Decreased", { RBX_NUMBER = tostring(NewValue) })
-			local config = {
+			local GraphicsQualityInfo = {
 				GroupName = "Graphics",
 				Title = "Graphics Quality",
 				Image = "",
@@ -850,8 +843,7 @@ function onGameSettingsChanged(p4, p5)
 				Text = InGameNotificationScrip2OnCurrentGraphicsQualityLevelChangedIncreased,
 				DetailText = InGameNotificationScrip2OnCurrentGraphicsQualityLevelChangedIncreased
 			}
-			config.Duration = config.Duration or 5
-			SendNotificationInfo:Fire(config)
+			sendNotificationInfo(GraphicsQualityInfo)
 			Value = NewValue
 		end
 	end
@@ -870,12 +862,14 @@ end
 if not CachedPolicyServiceModule:IsSubjectToChinaPolicies() then
 	if not ShouldSaveScreenshotToAlbumModule() then
 		game.ScreenshotReady:Connect(function(_)
-			-- upvalues: RobloxTranslatorModule (copy), SendNotificationInfo (copy)
+			-- upvalues: RobloxTranslatorModule (copy), SendNotificationInfo (copy), sendNotificationInfo (copy)
+			local InGameNotificationScript2ScreenshotTitle = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Screenshot.Title")
+			local InGameNotificationScript2ScreenshotDescription = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Screenshot.Description")
 			local InGameNotificationScript2ScreenshotButtonText = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Screenshot.ButtonText")
-			local config = {
+			local Data = {
 				Duration = 3,
-				Title = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Screenshot.Title"),
-				Text = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Screenshot.Description"),
+				Title = InGameNotificationScript2ScreenshotTitle,
+				Text = InGameNotificationScript2ScreenshotDescription,
 				Button1Text = InGameNotificationScript2ScreenshotButtonText,
 				Callback = function(Value)
 					-- upvalues: InGameNotificationScript2ScreenshotButtonText (copy)
@@ -884,18 +878,19 @@ if not CachedPolicyServiceModule:IsSubjectToChinaPolicies() then
 					end
 				end
 			}
-			config.Duration = config.Duration or 5
-			SendNotificationInfo:Fire(config)
+			sendNotificationInfo(Data)
 		end)
 	end
 	settings():GetService("GameSettings").VideoRecordingChangeRequest:Connect(function(Recording)
-		-- upvalues: RobloxTranslatorModule (copy), SendNotificationInfo (copy)
+		-- upvalues: RobloxTranslatorModule (copy), SendNotificationInfo (copy), sendNotificationInfo (copy)
 		if not Recording then
+			local InGameNotificationScript2VideoTitle = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Video.Title")
+			local InGameNotificationScript2VideoDescription = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Video.Description")
 			local InGameNotificationScript2VideoButtonText = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Video.ButtonText")
-			local config = {
+			local Data = {
 				Duration = 3,
-				Title = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Video.Title"),
-				Text = RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Video.Description"),
+				Title = InGameNotificationScript2VideoTitle,
+				Text = InGameNotificationScript2VideoDescription,
 				Button1Text = InGameNotificationScript2VideoButtonText,
 				Callback = function(Value)
 					-- upvalues: InGameNotificationScript2VideoButtonText (copy)
@@ -904,8 +899,7 @@ if not CachedPolicyServiceModule:IsSubjectToChinaPolicies() then
 					end
 				end
 			}
-			config.Duration = config.Duration or 5
-			SendNotificationInfo:Fire(config)
+			sendNotificationInfo(Data)
 		end
 	end)
 end
@@ -932,7 +926,7 @@ MarketplaceService.ClientLuaDialogRequested:connect(function(Text, Text1, Text2)
 	local MouseButton1ClickConnection = nil
 	local MouseButton1ClickConnection1 = nil
 	
-	local function _()
+	local function disconnectCns() --[[ Line: 1122 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: MouseButton1ClickConnection (ref), MouseButton1ClickConnection1 (ref), GuiService (upval), PopupFrame (upval)
 		if MouseButton1ClickConnection then
 			MouseButton1ClickConnection:disconnect()
@@ -945,27 +939,13 @@ MarketplaceService.ClientLuaDialogRequested:connect(function(Text, Text1, Text2)
 	end
 	
 	MouseButton1ClickConnection = PopupAcceptButton.MouseButton1Click:connect(function()
-		-- upvalues: MouseButton1ClickConnection (ref), MouseButton1ClickConnection1 (ref), GuiService (upval), PopupFrame (upval), MarketplaceService (upval)
-		if MouseButton1ClickConnection then
-			MouseButton1ClickConnection:disconnect()
-		end
-		if MouseButton1ClickConnection1 then
-			MouseButton1ClickConnection1:disconnect()
-		end
-		GuiService:RemoveCenterDialog(PopupFrame)
-		PopupFrame.Visible = false
+		-- upvalues: MouseButton1ClickConnection (ref), MouseButton1ClickConnection1 (ref), GuiService (upval), PopupFrame (upval), MarketplaceService (upval), disconnectCns (copy)
+		disconnectCns()
 		MarketplaceService:SignalServerLuaDialogClosed(true)
 	end)
 	MouseButton1ClickConnection1 = PopupDeclineButton.MouseButton1Click:connect(function()
-		-- upvalues: MouseButton1ClickConnection (ref), MouseButton1ClickConnection1 (ref), GuiService (upval), PopupFrame (upval), MarketplaceService (upval)
-		if MouseButton1ClickConnection then
-			MouseButton1ClickConnection:disconnect()
-		end
-		if MouseButton1ClickConnection1 then
-			MouseButton1ClickConnection1:disconnect()
-		end
-		GuiService:RemoveCenterDialog(PopupFrame)
-		PopupFrame.Visible = false
+		-- upvalues: MouseButton1ClickConnection (ref), MouseButton1ClickConnection1 (ref), GuiService (upval), PopupFrame (upval), MarketplaceService (upval), disconnectCns (copy)
+		disconnectCns()
 		MarketplaceService:SignalServerLuaDialogClosed(false)
 	end)
 	
@@ -1002,21 +982,21 @@ end)
 
 if FFlagCoreScriptShowTeleportPromptModule then
 	local function onMenuTeleportAttemptNotification()
-		-- upvalues: RobloxTranslatorModule (copy), Negated (copy), SendNotificationInfo (copy)
+		-- upvalues: RobloxTranslatorModule (copy), Negated (copy), SendNotificationInfo (copy), sendNotificationInfo (copy)
 		local FormatByKeyResult = "Teleporting Paused"
-		local v9 = "Feature.SettingsHub.Prompt.TeleportBlock.Title"
+		local Str = "Feature.SettingsHub.Prompt.TeleportBlock.Title"
 		pcall(function()
-			-- upvalues: FormatByKeyResult (ref), RobloxTranslatorModule (upval), v9 (copy)
-			FormatByKeyResult = RobloxTranslatorModule:FormatByKey(v9)
+			-- upvalues: FormatByKeyResult (ref), RobloxTranslatorModule (upval), Str (copy)
+			FormatByKeyResult = RobloxTranslatorModule:FormatByKey(Str)
 		end)
 		local Title: string = FormatByKeyResult
 		local FormatByKeyResult1 = "Teleporting will resume upon menu close."
-		local v10 = "Feature.SettingsHub.Prompt.TeleportBlock.Subtitle"
+		local Str1 = "Feature.SettingsHub.Prompt.TeleportBlock.Subtitle"
 		pcall(function()
-			-- upvalues: FormatByKeyResult1 (ref), RobloxTranslatorModule (upval), v10 (copy)
-			FormatByKeyResult1 = RobloxTranslatorModule:FormatByKey(v10)
+			-- upvalues: FormatByKeyResult1 (ref), RobloxTranslatorModule (upval), Str1 (copy)
+			FormatByKeyResult1 = RobloxTranslatorModule:FormatByKey(Str1)
 		end)
-		local config = {
+		local Data = {
 			GroupName = "Teleport",
 			Image = "http://www.roblox.com/asset/?id=10961494062",
 			Duration = 5,
@@ -1024,11 +1004,10 @@ if FFlagCoreScriptShowTeleportPromptModule then
 			Text = FormatByKeyResult1,
 			BottomPadding = Negated
 		}
-		config.Duration = config.Duration or 5
-		SendNotificationInfo:Fire(config)
+		sendNotificationInfo(Data)
 	end
 	
-	local _ = function()
+	local function connectMenuTeleportAttemptEvent()
 		-- upvalues: TeleportService (copy), onMenuTeleportAttemptNotification (copy)
 		TeleportService.MenuTeleportAttempt:Connect(function()
 			-- upvalues: onMenuTeleportAttemptNotification (upval)

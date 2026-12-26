@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local SurfacingModule = require(script.Parent.surfacing)
 local Module = {}
@@ -50,45 +53,45 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy), SurfacingModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v19 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v19 = ProtoModule.readVarInt(Buf, v1)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.roblox_component = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.identifier = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.title = buffer.tostring(Buffer3)
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.category = buffer.tostring(Buffer4)
 			elseif Tag == 5 then
 				local Buffer5
-				Buffer5, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.surfacing = SurfacingModule.Surfacing.decode(Buffer5)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v19 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v19 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -97,24 +100,24 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.roblox_component ~= nil and self.roblox_component ~= "" then
-		t.robloxComponent = self.roblox_component
+		T.robloxComponent = self.roblox_component
 	end
 	if self.identifier ~= nil and self.identifier ~= "" then
-		t.identifier = self.identifier
+		T.identifier = self.identifier
 	end
 	if self.title ~= nil and self.title ~= "" then
-		t.title = self.title
+		T.title = self.title
 	end
 	if self.category ~= nil and self.category ~= "" then
-		t.category = self.category
+		T.category = self.category
 	end
 	if self.surfacing ~= nil then
-		t.surfacing = self.surfacing:jsonEncode()
+		T.surfacing = self.surfacing:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -146,7 +149,7 @@ Module.descriptor = {
 	name = "PageEntry",
 	fullName = "roblox.apppageplatform.shared.v1beta1.PageEntry"
 }
-local config = { PageEntry = Module }
-TypeRegistryModule.default:register(config.PageEntry)
+local Data = { PageEntry = Module }
+TypeRegistryModule.default:register(Data.PageEntry)
 
-return { PageEntry = config.PageEntry }
+return { PageEntry = Data.PageEntry }

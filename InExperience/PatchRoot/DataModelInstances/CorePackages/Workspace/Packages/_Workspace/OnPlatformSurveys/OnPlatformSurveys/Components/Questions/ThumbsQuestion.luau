@@ -1,4 +1,7 @@
-﻿local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
 local Parent = OnPlatformSurveys.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -8,25 +11,24 @@ local Text = FoundationModule.Text
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local View = FoundationModule.View
 local _ = require(OnPlatformSurveys.Types.InlineSurveyTypes)
-local t = {}
-local list = {
+local T = {}
+local List = {
 	{ id = "1", icon = "thumb-down" },
 	{ id = "2", icon = "thumb-up" }
 }
 
-local function _(p1, Id)
-	-- upvalues: t (copy)
-	local Choices = p1.choices or t
-	for _, choice in Choices do
-		if choice.id == Id then
-			return choice
+local function findChoice(p1, Id)
+	-- upvalues: T (copy)
+	for _, Value in p1.choices or T do
+		if Value.id == Id then
+			return Value
 		end
 	end
 	return nil
 end
 
 return ReactModule.memo(function(p2)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), list (copy), t (copy), View (copy), Icon (copy), IconVariant (copy), Text (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), List (copy), T (copy), View (copy), Icon (copy), IconVariant (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Question = p2.question
 	local Answer = p2.answer
@@ -37,21 +39,20 @@ return ReactModule.memo(function(p2)
 	local Elements = {}
 	local v1 = nil
 	
-	for LayoutOrder, value in list do
-		local Id = value.id
-		local Choices = Question.choices or t
+	for LayoutOrder, Value in List do
+		local Id = Value.id
 		v1 = nil
 		
-		for _, choice in Choices do
-			if choice.id == Id then
-				v1 = choice
+		for _, Value1 in Question.choices or T do
+			if Value1.id == Id then
+				v1 = Value1
 				break
 			end
 		end
 		if v1 ~= nil then
-			local IsChoiceIdMatch = ChoiceId == value.id
-			local IsUseStateResultMatch = UseStateResult == value.id
-			Elements["Cell_" .. value.id] = ReactModule.createElement(View, {
+			local IsChoiceIdMatch = ChoiceId == Value.id
+			local IsUseStateResultMatch = UseStateResult == Value.id
+			Elements["Cell_" .. Value.id] = ReactModule.createElement(View, {
 				tag = "col align-x-center gap-small auto-xy",
 				LayoutOrder = LayoutOrder
 			}, {
@@ -63,24 +64,22 @@ return ReactModule.memo(function(p2)
 					Active = not IsIsDisabled,
 					Selectable = not IsIsDisabled,
 					LayoutOrder = 1,
-					[ReactModule.Tag] = "data-testid=thumb-" .. value.id,
+					[ReactModule.Tag] = "data-testid=thumb-" .. Value.id,
 					[ReactModule.Event.Activated] = function()
-						-- upvalues: IsIsDisabled (copy), p2 (copy), IsChoiceIdMatch (copy), value (copy)
+						-- upvalues: IsIsDisabled (copy), p2 (copy), IsChoiceIdMatch (copy), Value (copy)
 						if not IsIsDisabled then
-							p2.onAnswerChanged({ choiceIds = if IsChoiceIdMatch then {} else { value.id } })
-							
-							return
+							p2.onAnswerChanged({ choiceIds = if IsChoiceIdMatch then {} else { Value.id } })
 						end
 					end,
 					[ReactModule.Event.MouseEnter] = function()
-						-- upvalues: UseStateResult2 (copy), value (copy)
-						UseStateResult2(value.id)
+						-- upvalues: UseStateResult2 (copy), Value (copy)
+						UseStateResult2(Value.id)
 					end,
 					[ReactModule.Event.MouseLeave] = function()
-						-- upvalues: UseStateResult2 (copy), value (copy)
+						-- upvalues: UseStateResult2 (copy), Value (copy)
 						UseStateResult2(function(Id)
-							-- upvalues: value (upval)
-							return if Id == value.id then nil else Id
+							-- upvalues: Value (upval)
+							return if Id == Value.id then nil else Id
 						end)
 					end
 				}, {
@@ -95,7 +94,7 @@ return ReactModule.memo(function(p2)
 					Icon = ReactModule.createElement(Icon, {
 						size = 40,
 						ZIndex = 2,
-						name = value.icon,
+						name = Value.icon,
 						variant = if IsChoiceIdMatch then IconVariant.Filled else IconVariant.Regular,
 						AnchorPoint = Vector2.new(0.5, 0.5),
 						Position = UDim2.fromScale(0.5, 0.5)

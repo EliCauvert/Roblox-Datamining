@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Default = require(Parent1.VoiceChatCore).CoreVoiceManager.default
 local Default1 = require(Parent1.VoiceChat).GlobalVoiceManager.default
@@ -11,11 +14,11 @@ local ConstantsModule = require(Parent.Constants)
 local GetFFlagEnableVoiceChatMuteForVideoCaptures = require(Parent1.SharedFlags).GetFFlagEnableVoiceChatMuteForVideoCaptures
 local GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction = require(Parent1.SharedFlags).GetFFlagEnableCrossExperienceVoiceCaptureMute
 
-local function maybeMuteVoiceChat(p1)
+local function maybeMuteVoiceChat(Enabled)
 	-- upvalues: GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction (copy), Default1 (copy), Default (copy), GetFFlagEnableVoiceChatMuteForVideoCaptures (copy)
 	if game:GetEngineFeature("ReenableMomentsVoice") then return end
 	if GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction() then
-		if p1 then
+		if Enabled then
 			Default1:MuteAll("Capture")
 		else
 			Default1:UnmuteAll("Capture")
@@ -23,10 +26,10 @@ local function maybeMuteVoiceChat(p1)
 	end
 	if Default:UserVoiceEnabled() and Default:IsInitialized() then
 		if not GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction() then
-			Default:MuteAll(p1, "Capture")
+			Default:MuteAll(Enabled, "Capture")
 		end
 		if GetFFlagEnableVoiceChatMuteForVideoCaptures then
-			if p1 then
+			if Enabled then
 				Default:RequestHidePublicVoiceUI()
 				
 				return
@@ -52,8 +55,6 @@ return function(p1, _, Callback)
 				Callback(EventNamesModule.CapturesVideoCaptureDevApiStarted)
 			end
 			Callback(EventNamesModule.CapturesVideoCaptureStarted, { triggerType = DeveloperCapture })
-			
-			return
 		else
 			if not p2 and Status then
 				p1:dispatch(VideoCaptureStoppedModule(DeveloperCapture))

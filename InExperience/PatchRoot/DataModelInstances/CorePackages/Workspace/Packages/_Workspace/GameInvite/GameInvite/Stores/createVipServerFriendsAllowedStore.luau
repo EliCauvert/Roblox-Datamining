@@ -1,10 +1,13 @@
-﻿local Parent = script:FindFirstAncestor("GameInvite").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script:FindFirstAncestor("GameInvite").Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local HttpClientModule = require(Parent.HttpClient)
 local PromiseModule = require(Parent.Promise)
 local Url = require(Parent.Http).Url
 
-local function _(p1): string
+local function membersUrl(p1): string --[[ Line: 37 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: Url (copy)
 	return `{Url.APIS_URL}private-servers-api-v2/v2/private-servers/{p1}/members`
 end
@@ -35,15 +38,15 @@ local function decodePermissions(p1)
 	}
 end
 
-local _ = function(p1)
+local function decodeAddOutcome(p1)
 	return function(p2)
 		-- upvalues: p1 (copy)
 		local Add = if type(p2) == "table" then p2.add else nil
 		
 		if type(Add) == "table" then
-			for _, value in Add do
-				if value.userId == p1 and type(value.outcome) == "string" then
-					return value.outcome
+			for _, Value in Add do
+				if Value.userId == p1 and type(Value.outcome) == "string" then
+					return Value.outcome
 				end
 			end
 		end
@@ -52,24 +55,24 @@ local _ = function(p1)
 end
 
 return function(p3)
-	-- upvalues: DataHydrationModule (copy), HttpClientModule (copy), Url (copy), decodePermissions (copy), decodeFriendsAllowed (copy), PromiseModule (copy)
+	-- upvalues: DataHydrationModule (copy), HttpClientModule (copy), Url (copy), decodePermissions (copy), decodeFriendsAllowed (copy), PromiseModule (copy), membersUrl (copy)
 	local Network = if p3 then p3.network else nil
 	local DataResolver = DataHydrationModule.createDataResolver({
 		supportsMultiGet = false,
 		supportsMutations = true,
 		cache = DataHydrationModule.createDataCache(),
 		fetchFn = function(p4, _)
-			-- upvalues: HttpClientModule (upval), Url (upval), Network (copy), decodePermissions (upval)
+			-- upvalues: HttpClientModule (upval), Url (upval), Network (copy), decodePermissions (upval), membersUrl (upval)
 			return HttpClientModule.asPromise(HttpClientModule.fetch({
 				method = "GET",
 				analyticsKey = "private-servers-api-v2.members.get",
-				url = `{Url.APIS_URL}private-servers-api-v2/v2/private-servers/{p4}/members`,
+				url = membersUrl(p4),
 				network = Network,
 				decode = decodePermissions
 			}))
 		end
 	})
-	local t = {}
+	local T = {}
 	
 	return {
 		getAndFetchFriendsAllowed = function(p4)
@@ -79,14 +82,14 @@ return function(p3)
 			end))
 		end,
 		setFriendsAllowed = function(p4, FriendsAllowed)
-			-- upvalues: DataResolver (copy), HttpClientModule (upval), Url (upval), Network (copy), decodeFriendsAllowed (upval), PromiseModule (upval)
+			-- upvalues: DataResolver (copy), HttpClientModule (upval), Url (upval), Network (copy), decodeFriendsAllowed (upval), PromiseModule (upval), membersUrl (upval)
 			local Text = tostring(p4)
 			DataResolver.setMutation(Text, { friendsAllowed = FriendsAllowed })
 			
 			return HttpClientModule.asPromise(HttpClientModule.fetch({
 				method = "PATCH",
 				analyticsKey = "private-servers-api-v2.members.patch",
-				url = `{Url.APIS_URL}private-servers-api-v2/v2/private-servers/{p4}/members`,
+				url = membersUrl(p4),
 				body = { friendsAllowed = FriendsAllowed },
 				network = Network,
 				decode = decodeFriendsAllowed
@@ -104,19 +107,19 @@ return function(p3)
 			end)
 		end,
 		needsMemberAdd = function(p4, Value): boolean
-			-- upvalues: DataResolver (copy), t (copy)
+			-- upvalues: DataResolver (copy), T (copy)
 			local Text = tostring(p4)
 			local DataResult = DataResolver.getOptimisticCachedItem(Text).data(false)
-			local Entry = t[Text]
+			local Entry = T[Text]
 			
 			return DataResult ~= nil and not DataResult.friendsAllowed and DataResult.memberUserIds ~= nil and (not Entry or not Entry[Value]) and table.find(DataResult.memberUserIds, Value) == nil
 		end,
 		addMember = function(p4, UserId)
-			-- upvalues: HttpClientModule (upval), Url (upval), Network (copy), PromiseModule (upval), t (copy)
+			-- upvalues: HttpClientModule (upval), Url (upval), Network (copy), PromiseModule (upval), T (copy), membersUrl (upval)
 			return HttpClientModule.asPromise(HttpClientModule.fetch({
 				method = "PATCH",
 				analyticsKey = "private-servers-api-v2.members.patch",
-				url = `{Url.APIS_URL}private-servers-api-v2/v2/private-servers/{p4}/members`,
+				url = membersUrl(p4),
 				body = { add = { UserId } },
 				network = Network,
 				decode = function(p5)
@@ -124,20 +127,20 @@ return function(p3)
 					local Add = if type(p5) == "table" then p5.add else nil
 					
 					if type(Add) == "table" then
-						for _, value in Add do
-							if value.userId == UserId and type(value.outcome) == "string" then
-								return value.outcome
+						for _, Value in Add do
+							if Value.userId == UserId and type(Value.outcome) == "string" then
+								return Value.outcome
 							end
 						end
 					end
 					error(`VIP server member add has no outcome for {UserId}`, 0)
 				end
 			})):andThen(function(Result)
-				-- upvalues: PromiseModule (upval), p4 (copy), t (upval), UserId (copy)
+				-- upvalues: PromiseModule (upval), p4 (copy), T (upval), UserId (copy)
 				if Result == "Added" or Result == "AlreadyMember" then
 					local Text = tostring(p4)
-					t[Text] = t[Text] or {}
-					t[Text][UserId] = true
+					T[Text] = T[Text] or {}
+					T[Text][UserId] = true
 					
 					return nil
 				else

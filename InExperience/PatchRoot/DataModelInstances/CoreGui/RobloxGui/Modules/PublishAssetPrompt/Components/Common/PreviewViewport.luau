@@ -1,4 +1,7 @@
-﻿local AnimationClipProvider = game:GetService("AnimationClipProvider")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.2ms ]]
+
+local AnimationClipProvider = game:GetService("AnimationClipProvider")
 local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
@@ -32,17 +35,17 @@ PreviewViewport.validateProps = TModule.strictInterface({
 	isMakeupPreview = TModule.optional(TModule.boolean)
 })
 
-local function _(p1): boolean
+local function isGamepadInput(LastInputType): boolean --[[ Line: 72 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: GetInputGroupFunction (copy), InputTypeConstants (copy)
-	return GetInputGroupFunction(p1) == InputTypeConstants.Gamepad
+	return GetInputGroupFunction(LastInputType) == InputTypeConstants.Gamepad
 end
 
 function PreviewViewport.init(p1)
-	-- upvalues: UserInputService (copy), GetInputGroupFunction (copy), InputTypeConstants (copy), RoactModule (copy)
+	-- upvalues: UserInputService (copy), GetInputGroupFunction (copy), InputTypeConstants (copy), RoactModule (copy), isGamepadInput (copy)
 	p1:setState({
 		loadingState = "loading",
 		cameraMoved = false,
-		isGamepad = GetInputGroupFunction((UserInputService:GetLastInputType())) == InputTypeConstants.Gamepad
+		isGamepad = isGamepadInput(UserInputService:GetLastInputType())
 	})
 	p1.ref = RoactModule.createRef()
 	p1.zoomFactor = 0.8
@@ -50,8 +53,12 @@ function PreviewViewport.init(p1)
 	p1.cameraPanInPixels = Vector2.new(0, 0)
 	p1.cameraRef = RoactModule.createRef()
 	p1.worldModelRef = RoactModule.createRef()
-	p1.cameraCFrameBinding, p1.updateCameraCFrameBinding = RoactModule.createBinding(CFrame.new())
-	p1.cameraFocusBinding, p1.updateCameraFocusBinding = RoactModule.createBinding(CFrame.new())
+	local Binding, Binding2 = RoactModule.createBinding(CFrame.new())
+	p1.cameraCFrameBinding = Binding
+	p1.updateCameraCFrameBinding = Binding2
+	local Binding1, Binding2_1 = RoactModule.createBinding(CFrame.new())
+	p1.cameraFocusBinding = Binding1
+	p1.updateCameraFocusBinding = Binding2_1
 	
 	function p1.panByPixels(p2)
 		-- upvalues: p1 (copy)
@@ -86,7 +93,7 @@ function PreviewViewport.init(p1)
 	function p1.rotateByRadians(p2)
 		-- upvalues: p1 (copy)
 		if not p1.model:FindFirstChild("HumanoidRootPart") then return end
-		p1.cameraDegreesAngle = Vector2.new(p1.cameraDegreesAngle.X % 360, (p1.cameraDegreesAngle.Y + -p2 * 180 / 3.141592653589793) % 360)
+		p1.cameraDegreesAngle = Vector2.new(p1.cameraDegreesAngle.X % 360, (p1.cameraDegreesAngle.Y + -p2 * 180 / math.pi) % 360)
 		p1:updateCameraPosition()
 		
 		if not p1.state.cameraMoved then
@@ -98,15 +105,15 @@ function PreviewViewport.init(p1)
 	
 	function p1.zoomToPoint(p2: number, p3)
 		-- upvalues: p1 (copy)
-		local v1 = 0.9 ^ p2
-		local ScaledZoomFactor = p1.zoomFactor * v1
+		local A = 0.9 ^ p2
+		local ScaledZoomFactor = p1.zoomFactor * A
 		
 		if ScaledZoomFactor ~= math.clamp(ScaledZoomFactor, 0.3, 10) then return end
 		p1.zoomFactor = ScaledZoomFactor
 		
 		if p3 then
 			local ScaledAbsolutePosition = (p3 - (p1.absolutePosition + p1.absoluteSize / 2)) * Vector2.new(1, -1) * -1
-			p1.cameraPanInPixels = ScaledAbsolutePosition - (ScaledAbsolutePosition - p1.cameraPanInPixels) * v1
+			p1.cameraPanInPixels = ScaledAbsolutePosition - (ScaledAbsolutePosition - p1.cameraPanInPixels) * A
 		end
 		p1:clampOffsets()
 		p1:updateCameraPosition()
@@ -133,14 +140,18 @@ end
 
 function PreviewViewport.clampOffsets(p1)
 	p1.zoomFactor = math.clamp(p1.zoomFactor, 0.3, 10)
-	p1.cameraDegreesAngle = Vector2.new(math.clamp(p1.cameraDegreesAngle.X, if p1.props.asset and p1.props.asset:IsA("AnimationClip") then p1:angleToMakeBasePlateParallel() else -80, 80), p1.cameraDegreesAngle.Y)
+	local AngleToMakeBasePlateParallelResult = if p1.props.asset and p1.props.asset:IsA("AnimationClip") then p1:angleToMakeBasePlateParallel() else -80
+	p1.cameraDegreesAngle = Vector2.new(math.clamp(p1.cameraDegreesAngle.X, AngleToMakeBasePlateParallelResult, 80), p1.cameraDegreesAngle.Y)
 	local Largest = math.max(p1.zoomFactor * p1.modelExtentsSize.X / 2 / p1:pointsToPixelsFactor(), p1.absoluteSize.X / 2)
 	local Largest1 = math.max(p1.zoomFactor * p1.modelExtentsSize.Y / 2 / p1:pointsToPixelsFactor(), p1.absoluteSize.Y / 2)
 	p1.cameraPanInPixels = Vector2.new(math.clamp(p1.cameraPanInPixels.X, -Largest, Largest), (math.clamp(p1.cameraPanInPixels.Y, -Largest1, Largest1)))
 end
 
 function PreviewViewport.angleToMakeBasePlateParallel(p1)
-	return -math.deg((math.asin((math.clamp((p1.modelExtentsSize.Y / 2 + p1:pointsToPixelsFactor() / p1.zoomFactor * p1.cameraPanInPixels.Y) / (p1.cameraDistance / p1.zoomFactor), -0.99, 0.99)))))
+	local CameraDistanceRatio = p1.cameraDistance / p1.zoomFactor
+	local ScaledPointsToPixelsFactorResult = p1:pointsToPixelsFactor() / p1.zoomFactor * p1.cameraPanInPixels.Y
+	
+	return -math.deg((math.asin((math.clamp((p1.modelExtentsSize.Y / 2 + ScaledPointsToPixelsFactorResult) / CameraDistanceRatio, -0.99, 0.99)))))
 end
 
 function PreviewViewport.processAsset(p1)
@@ -201,19 +212,19 @@ function PreviewViewport.addModelToViewportIfNeeded(p1)
 		
 		if p1.props.asset and p1.props.asset:IsA("AnimationClip") then
 			p1.baseplate = Instance.new("Part")
-			p1.baseplate.Size = vector.create(8, 0.5, 8)
+			p1.baseplate.Size = Vector3.new(8, 0.5, 8)
 			p1.baseplate.Transparency = 0.6
 			p1.baseplate.Parent = p1.worldModelRef:getValue()
-			p1.baseplate.Position = p1.modelCFrame.Position + Vector3.new(0, -p1.modelExtentsSize.Y / 2, 0) + vector.create(0, -0.25, 0)
+			p1.baseplate.Position = p1.modelCFrame.Position + Vector3.new(0, -p1.modelExtentsSize.Y / 2, 0) + Vector3.new(0, -0.25, 0)
 		end
 	end
 end
 
-local _ = function(Degrees: number, Vector): number
+local function getCameraDistance(Degrees: number, Vector): number
 	return math.max(Vector.X, Vector.Y) / 2 * (1 / math.tan(math.rad(Degrees) / 2)) + Vector.Z / 2
 end
 
-local _ = function(p1, Angle, Axis)
+local function rotateVectorAround(p1, Angle, Axis)
 	return CFrame.fromAxisAngle(Axis, Angle):VectorToWorldSpace(p1)
 end
 
@@ -224,7 +235,7 @@ function PreviewViewport.resetCameraPosition(p1)
 	local v2 = nil
 	
 	if p1.props.isMakeupPreview then
-		v1, v44 = MakeupPreviewUtilsModule.getHeadPreviewCameraData(p1.model)
+		v1, v51 = MakeupPreviewUtilsModule.getHeadPreviewCameraData(p1.model)
 	end
 	p1.modelCFrame = v1 or p1.model:GetModelCFrame()
 	p1.initialLookVector = p1.modelCFrame.lookVector
@@ -258,22 +269,20 @@ end
 
 function PreviewViewport.updateCameraPosition(p1)
 	if p1.absoluteSize ~= nil and p1.cameraDistance ~= nil then
-		local _CFrame = CFrame.new(p1.modelCFrame.p + CFrame.fromAxisAngle(vector.create(0, 1, 0), (math.rad(p1.cameraDegreesAngle.Y))):VectorToWorldSpace((CFrame.fromAxisAngle(vector.create(1, 0, 0), (math.rad(p1.cameraDegreesAngle.X))):VectorToWorldSpace(p1.initialLookVector))) * (p1.cameraDistance / p1.zoomFactor), p1.modelCFrame.p)
+		local _CFrame = CFrame.new(p1.modelCFrame.p + CFrame.fromAxisAngle(Vector3.new(0, 1, 0), (math.rad(p1.cameraDegreesAngle.Y))):VectorToWorldSpace((CFrame.fromAxisAngle(Vector3.new(1, 0, 0), (math.rad(p1.cameraDegreesAngle.X))):VectorToWorldSpace(p1.initialLookVector))) * (p1.cameraDistance / p1.zoomFactor), p1.modelCFrame.p)
 		local PointsToPixelsFactorResultRatio = p1:pointsToPixelsFactor() / p1.zoomFactor
 		p1.updateCameraCFrameBinding(_CFrame + _CFrame.UpVector * PointsToPixelsFactorResultRatio * p1.cameraPanInPixels.Y + _CFrame.RightVector * PointsToPixelsFactorResultRatio * p1.cameraPanInPixels.X)
 		p1.updateCameraFocusBinding(p1.modelCFrame)
-		
-		return
 	end
 end
 
-local config = {
+local Data = {
 	resetViewButtonText = RobloxTranslatorModule:FormatByKey("CoreScripts.AssetPreviewView.Action.ResetView"),
 	loadingFailedText = RobloxTranslatorModule:FormatByKey("CoreScripts.AssetPreviewView.Label.LoadingFailed")
 }
 
 function PreviewViewport.render(p1)
-	-- upvalues: InputType (copy), Images (copy), RobloxTranslatorModule (copy), RoactModule (copy), GuiService (copy), ExternalEventConnection (copy), UserInputService (copy), GetInputGroupFunction (copy), InputTypeConstants (copy), Button (copy), ButtonType (copy), IconsActionsReset (copy), IconsActionsPreviewShrink (copy), ShortcutBar (copy), Skeleton (copy), EmptyState (copy), config (copy), InteractionFrameModule (copy), ConstantsModule (copy)
+	-- upvalues: InputType (copy), Images (copy), RobloxTranslatorModule (copy), RoactModule (copy), GuiService (copy), ExternalEventConnection (copy), UserInputService (copy), GetInputGroupFunction (copy), InputTypeConstants (copy), Button (copy), ButtonType (copy), IconsActionsReset (copy), IconsActionsPreviewShrink (copy), ShortcutBar (copy), Skeleton (copy), EmptyState (copy), Data (copy), InteractionFrameModule (copy), ConstantsModule (copy), isGamepadInput (copy)
 	local LoadingState = p1.state.loadingState
 	local Items = {
 		{
@@ -324,16 +333,15 @@ function PreviewViewport.render(p1)
 		end,
 		[RoactModule.Change.AbsolutePosition] = function(p2)
 			-- upvalues: GuiService (upval), p1 (copy)
-			p1.absolutePosition = p2.absolutePosition + GuiService:GetGuiInset()
+			local GuiInset = GuiService:GetGuiInset()
+			p1.absolutePosition = p2.absolutePosition + GuiInset
 		end
 	}, {
 		LastInputTypeConnection = RoactModule.createElement(ExternalEventConnection, {
 			event = UserInputService.LastInputTypeChanged,
 			callback = function(p2)
-				-- upvalues: p1 (copy), GetInputGroupFunction (upval), InputTypeConstants (upval)
-				p1:setState({
-					isGamepad = GetInputGroupFunction(p2) == InputTypeConstants.Gamepad
-				})
+				-- upvalues: p1 (copy), GetInputGroupFunction (upval), InputTypeConstants (upval), isGamepadInput (upval)
+				p1:setState({ isGamepad = isGamepadInput(p2) })
 			end
 		}) or nil,
 		ButtonFrame = RoactModule.createElement("Frame", {
@@ -375,7 +383,7 @@ function PreviewViewport.render(p1)
 			AnchorPoint = Vector2.new(0.5, 0.5)
 		}),
 		LoadingFailed = LoadingState == "failedToLoad" and RoactModule.createElement(EmptyState, {
-			text = config.loadingFailedText,
+			text = Data.loadingFailedText,
 			size = UDim2.fromScale(1, 1),
 			onActivated = p1.onRetryLoading
 		}),
@@ -434,8 +442,9 @@ end
 
 function PreviewViewport.didMount(p1)
 	-- upvalues: GuiService (copy)
+	local GuiInset = GuiService:GetGuiInset()
 	p1.isMounted = true
-	p1.absolutePosition = p1.ref.current.AbsolutePosition + GuiService:GetGuiInset()
+	p1.absolutePosition = p1.ref.current.AbsolutePosition + GuiInset
 	p1:processAsset()
 	p1:setUpGamepad()
 end

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local Parent = script.Parent.Parent
 local Lib = Parent.lib
 local Src = Parent.src
 local Parent1 = Parent.Parent
@@ -11,69 +14,69 @@ local CookiesModule = require(Src.cookies)
 local RatelimitModule = require(Src.ratelimit)
 local UtilModule = require(Src.util)
 local CacheModule = require(Src.cache)
-local RequestModule = {}
-RequestModule.__index = RequestModule
+local Module = {}
+Module.__index = Module
 
-function RequestModule.new(Text: string, Input_url, Elapsed)
-	-- upvalues: RequestModule (copy), UrlModule (copy), RatelimitModule (copy), CookiesModule (copy)
-	local self = setmetatable({}, RequestModule)
+function Module.new(Text: string, Input_url, Elapsed)
+	-- upvalues: Module (copy), UrlModule (copy), RatelimitModule (copy), CookiesModule (copy)
+	local Meta = setmetatable({}, Module)
 	local Elapsed1 = Elapsed or {}
 	local ParseResult = UrlModule.parse(Input_url)
 	local Headers = Elapsed1.headers or {}
-	self.method = Text:upper()
-	self.url = ParseResult
-	self.input_url = Input_url
-	self.headers = Headers
-	self.query = {}
-	self.data = nil
-	self._ratelimits = { RatelimitModule.get("http", 250, 30) }
-	self.ignore_ratelimit = Elapsed1.ignore_ratelimit or false
+	Meta.method = Text:upper()
+	Meta.url = ParseResult
+	Meta.input_url = Input_url
+	Meta.headers = Headers
+	Meta.query = {}
+	Meta.data = nil
+	Meta._ratelimits = { RatelimitModule.get("http", 250, 30) }
+	Meta.ignore_ratelimit = Elapsed1.ignore_ratelimit or false
 	
 	if Elapsed1.data then
-		self:set_data(Elapsed1.data)
+		Meta:set_data(Elapsed1.data)
 	end
-	self:set_query(Elapsed1.query or {})
+	Meta:set_query(Elapsed1.query or {})
 	local Cookies = Elapsed1.cookies or {}
 	
 	if not Cookies.__cookiejar then
 		local NewCookies = CookiesModule.new()
 		
 		if Cookies then
-			for i, cooky in pairs(Cookies) do
-				NewCookies:insert(i, cooky)
+			for i, Cooky in pairs(Cookies) do
+				NewCookies:insert(i, Cooky)
 			end
 		end
 		Cookies = NewCookies
 	end
-	self.cookies = Cookies
-	self.headers.Cookie = Cookies:string(Input_url)
-	self._callback = nil
-	self._log = Elapsed1.log == nil or Elapsed1.log
+	Meta.cookies = Cookies
+	Meta.headers.Cookie = Cookies:string(Input_url)
+	Meta._callback = nil
+	Meta._log = Elapsed1.log == nil or Elapsed1.log
 	
-	return self
+	return Meta
 end
 
-function RequestModule:set_headers(List)
-	for i, value in pairs(List) do
-		self.headers[i] = value
+function Module:set_headers(List)
+	for i, Value in pairs(List) do
+		self.headers[i] = Value
 	end
 	return self
 end
 
-RequestModule.update_headers = UtilModule.deprecate(RequestModule.set_headers, "0.5", "update_headers")
+Module.update_headers = UtilModule.deprecate(Module.set_headers, "0.5", "update_headers")
 
-function RequestModule:set_query(Query)
-	for i, value in pairs(Query) do
-		self.query[i] = value
+function Module:set_query(Query)
+	for i, Value in pairs(Query) do
+		self.query[i] = Value
 	end
 	self.url:setQuery(self.query)
 	
 	return self
 end
 
-RequestModule.update_query = UtilModule.deprecate(RequestModule.set_headers, "0.5", "update_query")
+Module.update_query = UtilModule.deprecate(Module.set_headers, "0.5", "update_query")
 
-function RequestModule:set_data(EncResult)
+function Module:set_data(EncResult)
 	-- upvalues: JsonModule (copy)
 	if type(EncResult) == "table" then
 		if EncResult.__FormData then
@@ -89,33 +92,34 @@ function RequestModule:set_data(EncResult)
 	return self
 end
 
-function RequestModule._ratelimit(p1): boolean
-	for _, ratelimit in ipairs(p1._ratelimits) do
-		if not ratelimit:request() then
+function Module._ratelimit(p1): boolean
+	for _, Ratelimit in ipairs(p1._ratelimits) do
+		if not Ratelimit:request() then
 			return false
 		end
 	end
 	return true
 end
 
-function RequestModule:_send()
+function Module:_send()
 	-- upvalues: CacheModule (copy), ResponseModule (copy), HttpService (copy)
-	local config = {
+	local Data = {
 		Url = self.url:build(),
 		Method = self.method,
 		Headers = self.headers
 	}
 	
 	if self.data ~= nil then
-		config.Body = self.data
+		Data.Body = self.data
 	end
-	local RequestName: string = ("Request_%s_%s_%s"):format(self.method, config.Url:sub(-1, -1) == "/" and config.Url:sub(1, -2) or config.Url, config.Body or "")
+	local Segment = Data.Url:sub(-1, -1) == "/" and Data.Url:sub(1, -2) or Data.Url
+	local RequestName: string = ("Request_%s_%s_%s"):format(self.method, Segment, Data.Body or "")
 	
-	if self.method:upper() == "GET" and CacheModule.is_cached(config.Url, RequestName) then
+	if self.method:upper() == "GET" and CacheModule.is_cached(Data.Url, RequestName) then
 		local CurrentTime = tick()
-		local Cached, Cached2 = CacheModule.get_cached(config.Url, RequestName)
+		local Cached, Cached2 = CacheModule.get_cached(Data.Url, RequestName)
 		
-		if CurrentTime - Cached.timestamp <= CacheModule.get_expire(config.Url) then
+		if CurrentTime - Cached.timestamp <= CacheModule.get_expire(Data.Url) then
 			local NewResponse = ResponseModule.new(self, Cached, tick() - CurrentTime)
 			NewResponse.from_cache = true
 			print("[http]", Cached2:upper(), "CACHE |", NewResponse.method, NewResponse.url)
@@ -135,7 +139,7 @@ function RequestModule:_send()
 			continue
 		end
 		local CurrentTime = tick()
-		Input_url = HttpService:RequestAsync(config)
+		Input_url = HttpService:RequestAsync(Data)
 		NewResult = ResponseModule.new(self, Input_url, tick() - CurrentTime)
 		self.timestamp = CurrentTime
 		Flag = true
@@ -150,35 +154,37 @@ function RequestModule:_send()
 	if self._callback then
 		self._callback(NewResult)
 	end
-	if self.method:upper() == "GET" and NewResult.ok and CacheModule.should_cache(config.Url) then
-		CacheModule.update_cache(config.Url, RequestName, Input_url)
+	if self.method:upper() == "GET" and NewResult.ok and CacheModule.should_cache(Data.Url) then
+		CacheModule.update_cache(Data.Url, RequestName, Input_url)
 	end
 	return NewResult
 end
 
-function RequestModule.send(p2, p3)
+function Module:send(p2)
 	-- upvalues: PromiseModule (copy)
-	return if p3 then PromiseModule.new(function(Callback: (any) -> (), Callback1: (any) -> ())
-		-- upvalues: p2 (copy)
-		local Success, Result = pcall(p2._send, p2)
-		
-		if Success and Result.ok then
-			Callback(Result)
+	if p2 then
+		return PromiseModule.new(function(Callback: (any) -> (), Callback1: (any) -> ())
+			-- upvalues: self (copy)
+			local Success, Result = pcall(self._send, self)
 			
-			return
-		end
-		if Success then
-			Callback1({ request_sent = true, response = Result })
-			
-			return
-		else
-			Callback1({ request_sent = false, error = Result })
-		end
-	end) else p2:_send()
+			if Success and Result.ok then
+				Callback(Result)
+				
+				return
+			end
+			if Success then
+				Callback1({ request_sent = true, response = Result })
+			else
+				Callback1({ request_sent = false, error = Result })
+			end
+		end)
+	else
+		return self:_send()
+	end
 end
 
-function RequestModule:promise()
+function Module:promise()
 	return self:send(true)
 end
 
-return RequestModule
+return Module

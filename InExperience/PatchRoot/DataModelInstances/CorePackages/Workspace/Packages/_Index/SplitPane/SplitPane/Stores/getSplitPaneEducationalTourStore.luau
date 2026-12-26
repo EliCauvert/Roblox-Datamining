@@ -1,4 +1,7 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("SplitPane").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local SignalsModule = require(script:FindFirstAncestor("SplitPane").Parent.Signals)
 local FFlagSplitPaneEducationalTourSkipOnDeepLinkModule = require(script.Parent.Parent.Flags.FFlagSplitPaneEducationalTourSkipOnDeepLink)
 
 return SignalsModule.createComputed(function()
@@ -6,7 +9,7 @@ return SignalsModule.createComputed(function()
 	local Signal, Signal2 = SignalsModule.createSignal(0)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(false)
 	local Signal3, Signal2_2 = SignalsModule.createSignal(nil)
-	local t = {}
+	local T = {}
 	local TourVisibleCallback = nil
 	local Signal4, Signal2_3 = SignalsModule.createSignal(false)
 	
@@ -30,12 +33,12 @@ return SignalsModule.createComputed(function()
 		getPendingUserId = Signal3,
 		setPendingUserId = Signal2_2,
 		hasHandledCustomPromptForUser = function(p1): boolean
-			-- upvalues: t (copy)
-			return t[p1] == true
+			-- upvalues: T (copy)
+			return T[p1] == true
 		end,
 		setHasHandledCustomPromptForUser = function(Key, p1)
-			-- upvalues: t (copy)
-			t[Key] = p1
+			-- upvalues: T (copy)
+			T[Key] = p1
 		end,
 		setOnTourVisible = setTourVisibleCallback,
 		notifyTourVisible = function()

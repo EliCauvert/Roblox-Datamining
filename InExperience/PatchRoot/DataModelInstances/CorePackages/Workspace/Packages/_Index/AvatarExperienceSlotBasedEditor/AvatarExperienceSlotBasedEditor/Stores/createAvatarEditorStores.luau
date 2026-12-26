@@ -1,4 +1,7 @@
-﻿local FFlagAXEnableInventorySearch = require(script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent.AvatarExperienceFlags).FFlagAXEnableInventorySearch
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local FFlagAXEnableInventorySearch = require(script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent.AvatarExperienceFlags).FFlagAXEnableInventorySearch
 local _ = require(script.Parent.Parent.Stores.createCategoryInventoryStore)
 local CreateInventorySearchStoreModule = require(script.Parent.Parent.Stores.createInventorySearchStore)
 local CreateSortAndFiltersStoreModule = require(script.Parent.Parent.Stores.createSortAndFiltersStore)
@@ -13,8 +16,8 @@ return function()
 		local SearchInventoryStores = v1.searchInventoryStores
 		
 		if not SearchInventoryStores then return end
-		for _, searchInventoryStore in SearchInventoryStores do
-			searchInventoryStore.startNewSearch()
+		for _, SearchInventoryStore in SearchInventoryStores do
+			SearchInventoryStore.startNewSearch()
 		end
 	end
 	

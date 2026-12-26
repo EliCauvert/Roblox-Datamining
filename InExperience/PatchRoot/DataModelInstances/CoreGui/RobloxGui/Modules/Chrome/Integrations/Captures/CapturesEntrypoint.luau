@@ -1,4 +1,7 @@
-﻿local Chrome = script:FindFirstAncestor("Chrome")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local StarterGui = game:GetService("StarterGui")
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
@@ -7,6 +10,7 @@ local CapturesPolicy = require(CorePackages.Workspace.Packages.CapturesInExperie
 local ServiceModule = require(Chrome.Service)
 local ChromeUtilsModule = require(Chrome.ChromeShared.Service.ChromeUtils)
 local CommonIconModule = require(Chrome.Integrations.CommonIcon)
+local MappedSignal = ChromeUtilsModule.MappedSignal
 local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpControls
 local FFlagUseUIOverlayForCloudPlay = SharedFlagsModule.FFlagUseUIOverlayForCloudPlay
 local FFlagAllowGrayUnsupportedFeatures = SharedFlagsModule.FFlagAllowGrayUnsupportedFeatures
@@ -26,7 +30,7 @@ local function showUnsupportedSnackbar()
 	InExperienceCloudPlayModule.showUnsupportedFeatureSnackbar("Captures")
 end
 
-local NewResult = ChromeUtilsModule.MappedSignal.new(CapturesAppModule.onIsActiveChanged, function()
+local NewMappedSignal = MappedSignal.new(CapturesAppModule.onIsActiveChanged, function()
 	-- upvalues: CapturesAppModule (copy)
 	return CapturesAppModule.getIsActive()
 end)
@@ -41,12 +45,12 @@ local RegisterResult = ServiceModule:register({
 		CapturesAppModule.onToggleActivationFromChrome()
 	end,
 	disabledActivated = if IsCloudClient then showUnsupportedSnackbar else nil,
-	isActivated = NewResult,
+	isActivated = NewMappedSignal,
 	isDisabled = if IsCloudClient then true else nil,
 	components = {
 		Icon = function(_)
-			-- upvalues: CommonIconModule (copy), NewResult (copy)
-			return CommonIconModule("icons/controls/cameraOff", "icons/controls/cameraOn", NewResult)
+			-- upvalues: CommonIconModule (copy), NewMappedSignal (copy)
+			return CommonIconModule("icons/controls/cameraOff", "icons/controls/cameraOn", NewMappedSignal)
 		end
 	}
 })
@@ -71,12 +75,12 @@ if FFlagUnibarCapturesToggleModule then
 			CapturesAppModule.onToggleActivationFromChrome()
 		end,
 		disabledActivated = if IsCloudClient then showUnsupportedSnackbar else nil,
-		isActivated = NewResult,
+		isActivated = NewMappedSignal,
 		isDisabled = if IsCloudClient then true else nil,
 		components = {
 			Icon = function(_)
-				-- upvalues: CommonIconModule (copy), NewResult (copy)
-				return CommonIconModule("PhotoCamera", nil, NewResult)
+				-- upvalues: CommonIconModule (copy), NewMappedSignal (copy)
+				return CommonIconModule("PhotoCamera", nil, NewMappedSignal)
 			end
 		}
 	})

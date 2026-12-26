@@ -1,5 +1,9 @@
-﻿local HttpService = game:GetService("HttpService")
-local DiscoveryAnalyticsModule = require(script:FindFirstAncestor("GameJoinCard").Parent.DiscoveryAnalytics)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("GameJoinCard").Parent
+local HttpService = game:GetService("HttpService")
+local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
 local GamePlayIntentFunction = DiscoveryAnalyticsModule.Events.gamePlayIntent
 local PeopleListInHomePage = DiscoveryAnalyticsModule.Constants.Context.PeopleListInHomePage
 local _ = require(script.Parent.Types)
@@ -22,7 +26,5 @@ return function(p1)
 			friendId = UserId,
 			joinAttemptId = HttpService:GenerateGUID(false)
 		})
-		
-		return
 	end
 end

@@ -1,7 +1,10 @@
-﻿local Logger = require(script.Parent.Parent.Parent.Loggers).Logger
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Logger = require(script.Parent.Parent.Parent.Loggers).Logger
 local HttpService = game:GetService("HttpService")
 
-local function _(p1)
+local function attachPackageName(p1)
 	if not p1 then
 		p1 = {}
 	end
@@ -13,26 +16,26 @@ end
 return {
 	debug = function(p1)
 		-- upvalues: Logger (copy), HttpService (copy)
-		local P1 = p1 or {}
-		P1.packageName = "IAPExperience"
-		Logger:debug(HttpService:JSONEncode(P1))
+		local p2 = p1 or {}
+		p2.packageName = "IAPExperience"
+		Logger:debug(HttpService:JSONEncode(p2))
 	end,
 	info = function(p1)
 		-- upvalues: Logger (copy), HttpService (copy)
-		local P2 = p1 or {}
-		P2.packageName = "IAPExperience"
-		Logger:info(HttpService:JSONEncode(P2))
+		local p2 = p1 or {}
+		p2.packageName = "IAPExperience"
+		Logger:info(HttpService:JSONEncode(p2))
 	end,
 	warn = function(p1)
 		-- upvalues: Logger (copy), HttpService (copy)
-		local P3 = p1 or {}
-		P3.packageName = "IAPExperience"
-		Logger:warn(HttpService:JSONEncode(P3))
+		local p2 = p1 or {}
+		p2.packageName = "IAPExperience"
+		Logger:warn(HttpService:JSONEncode(p2))
 	end,
 	error = function(p1)
 		-- upvalues: Logger (copy), HttpService (copy)
-		local P4 = p1 or {}
-		P4.packageName = "IAPExperience"
-		Logger:error(HttpService:JSONEncode(P4))
+		local p2 = p1 or {}
+		p2.packageName = "IAPExperience"
+		Logger:error(HttpService:JSONEncode(p2))
 	end
 }

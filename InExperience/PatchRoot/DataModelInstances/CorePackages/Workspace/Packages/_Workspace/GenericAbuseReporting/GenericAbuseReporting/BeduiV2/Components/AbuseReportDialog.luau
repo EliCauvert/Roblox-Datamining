@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
@@ -29,8 +32,6 @@ return ReactModule.memo(function(p1)
 		-- upvalues: UseStateResult (copy), p1 (copy)
 		if UseStateResult then
 			p1.takeoverFocus(true)
-			
-			return
 		else
 			p1.takeoverFocus(false)
 		end

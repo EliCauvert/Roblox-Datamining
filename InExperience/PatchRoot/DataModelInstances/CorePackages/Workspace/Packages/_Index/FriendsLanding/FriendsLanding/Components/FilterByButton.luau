@@ -1,4 +1,7 @@
-﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
+
+local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local Parent = FriendsLanding.Parent
 local DependenciesModule = require(FriendsLanding.dependencies)
 local RoactRoduxModule = require(Parent.RoactRodux)
@@ -120,7 +123,7 @@ function FilterByButton.render(p1)
 	return WithStyleFunction(function(_)
 		-- upvalues: FFlagFixScalingOnFriendsLandingModule (upval), Images (upval), FFlagConnectionManagementChips (upval), WithLocalizationFunction (upval), p1 (copy), TooltipOrientation (upval), CoreGui (upval), Roact (upval), WithStyleFunction (upval), WithTooltipFunction (upval), GetIconSizeFunction (upval), IconSize (upval), TextService (upval), PillWithAlertModule (upval), Pill (upval), View (upval), FFlagFriendsPageUserListEnabled (upval), ChipFilterGroupModule (upval), FilterStatesModule (upval), Text (upval), Chip (upval), Enums (upval)
 		local FilterSmall = if FFlagFixScalingOnFriendsLandingModule then "icons/actions/filter_small" else Images["icons/actions/filter"]
-		local config = {
+		local Config = {
 			all = "Feature.Friends.Label.All",
 			inactive = "Feature.Friends.Label.FewestInteractions",
 			inExperience = "Feature.Friends.Label.InGame",
@@ -131,12 +134,12 @@ function FilterByButton.render(p1)
 		}
 		
 		if FFlagConnectionManagementChips then
-			config.trusted = "Feature.Friends.TrustedConnection.Label.Trusted"
-			config.learnMore = "Feature.Chat.Action.LearnMore"
-			config.doMoreWithTrustedFriends = "Feature.Friends.Description.DoMoreWithTrustedFriends"
-			config.trustedFriendsUnavailable = "Feature.Friends.Description.TrustedFriendsUnavailable"
+			Config.trusted = "Feature.Friends.TrustedConnection.Label.Trusted"
+			Config.learnMore = "Feature.Chat.Action.LearnMore"
+			Config.doMoreWithTrustedFriends = "Feature.Friends.Description.DoMoreWithTrustedFriends"
+			Config.trustedFriendsUnavailable = "Feature.Friends.Description.TrustedFriendsUnavailable"
 		end
-		return WithLocalizationFunction(config)(function(p2)
+		return WithLocalizationFunction(Config)(function(p2)
 			-- upvalues: p1 (upval), FFlagConnectionManagementChips (upval), TooltipOrientation (upval), CoreGui (upval), Roact (upval), WithStyleFunction (upval), WithTooltipFunction (upval), GetIconSizeFunction (upval), IconSize (upval), TextService (upval), PillWithAlertModule (upval), FilterSmall (copy), Pill (upval), View (upval), FFlagFriendsPageUserListEnabled (upval), ChipFilterGroupModule (upval), FilterStatesModule (upval), Text (upval), FFlagFixScalingOnFriendsLandingModule (upval), Chip (upval), Enums (upval)
 			local Filter = p1.props.filter
 			local IsDisabled = p1.props.isDisabled
@@ -149,11 +152,11 @@ function FilterByButton.render(p1)
 				X = p1.props.maxWidth
 				WebViewSupported = p1.props.webViewSupported
 			end
-			local config = {
+			local Data = {
 				headerText = p2.tooltipHeader,
 				bodyText = p2.tooltipBody
 			}
-			local config1 = {
+			local Data1 = {
 				active = true,
 				DisplayOrder = 2,
 				preferredOrientation = TooltipOrientation.Bottom,
@@ -167,13 +170,14 @@ function FilterByButton.render(p1)
 				LayoutOrder = p1.props.layoutOrder
 			}, {
 				Button = if p1.state.showFriendPruningTooltip then WithStyleFunction(function(p3)
-					-- upvalues: WithTooltipFunction (upval), config (copy), config1 (copy), GetIconSizeFunction (upval), IconSize (upval), TextService (upval), FilterText (copy), Roact (upval), p1 (upval), CoreGui (upval), PillWithAlertModule (upval), FilterSmall (upval), IsDisabled (copy), Filter (copy), OnActivated (copy), Pill (upval)
-					return WithTooltipFunction(config, config1, function(p4)
+					-- upvalues: WithTooltipFunction (upval), Data (copy), Data1 (copy), GetIconSizeFunction (upval), IconSize (upval), TextService (upval), FilterText (copy), Roact (upval), p1 (upval), CoreGui (upval), PillWithAlertModule (upval), FilterSmall (upval), IsDisabled (copy), Filter (copy), OnActivated (copy), Pill (upval)
+					return WithTooltipFunction(Data, Data1, function(p4)
 						-- upvalues: p3 (copy), GetIconSizeFunction (upval), IconSize (upval), TextService (upval), FilterText (upval), Roact (upval), p1 (upval), CoreGui (upval), PillWithAlertModule (upval), FilterSmall (upval), IsDisabled (upval), Filter (upval), OnActivated (upval), Pill (upval)
 						local _Font = p3.Font
+						local IconSize1 = GetIconSizeFunction(IconSize.Small)
 						
 						return Roact.createElement("Frame", {
-							Size = UDim2.fromOffset(TextService:GetTextSize(FilterText, _Font.CaptionHeader.RelativeSize * _Font.BaseSize, _Font.CaptionHeader.Font, Vector2.new(10000, 10000)).X + 24 + 4 + GetIconSizeFunction(IconSize.Small), 28),
+							Size = UDim2.fromOffset(TextService:GetTextSize(FilterText, _Font.CaptionHeader.RelativeSize * _Font.BaseSize, _Font.CaptionHeader.Font, Vector2.new(10000, 10000)).X + 24 + 4 + IconSize1, 28),
 							LayoutOrder = p1.props.layoutOrder,
 							BackgroundTransparency = 1,
 							[Roact.Change.AbsoluteSize] = p4,
@@ -220,7 +224,7 @@ function FilterByButton.render(p1)
 				}) elseif FFlagConnectionManagementChips then Roact.createElement(View, {
 					tag = if FFlagFriendsPageUserListEnabled then "auto-y size-full-0 flex-between gap-large padding-top-large" else "auto-y size-full-0 flex-between gap-large padding-top-large padding-bottom-large"
 				}, {
-					UISizeConstraint = if X then Roact.createElement("UISizeConstraint", { MaxSize = Vector2.new(X, 1e999) }) else nil,
+					UISizeConstraint = if X then Roact.createElement("UISizeConstraint", { MaxSize = Vector2.new(X, math.huge) }) else nil,
 					Layout = Roact.createElement("UIListLayout", {
 						FillDirection = Enum.FillDirection.Vertical,
 						SortOrder = Enum.SortOrder.LayoutOrder
@@ -283,7 +287,11 @@ if FFlagConnectionManagementChips then
 		return {
 			navigateDown = function(p1)
 				-- upvalues: FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), Callback (copy), NavigateDownFunction (upval)
-				return if FFlagSignalsNavP3Dispatch then NavigationCommands.down(NavigationCommands.fromLegacyPage(p1)) else Callback(NavigateDownFunction(p1))
+				if FFlagSignalsNavP3Dispatch then
+					return NavigationCommands.down(NavigationCommands.fromLegacyPage(p1))
+				else
+					return Callback(NavigateDownFunction(p1))
+				end
 			end
 		}
 	end)(FilterByButton)

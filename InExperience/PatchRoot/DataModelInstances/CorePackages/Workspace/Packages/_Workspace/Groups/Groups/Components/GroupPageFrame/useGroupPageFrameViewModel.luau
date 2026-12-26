@@ -1,4 +1,7 @@
-﻿local Groups = script:FindFirstAncestor("Groups")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local DisplayModule = require(Parent.Display)
@@ -53,23 +56,33 @@ return function(p1)
 		if not UseMemoResult or not UseMemoResult1 then return end
 		if FFlagDataHydrationStaleTime then
 			FetchSduiPageOnMountModule(UseMemoResult, UseMemoResult1, ConstantsModule.HEADER_STALE_TIME_SEC)
-			
-			return
 		else
 			RefreshSduiPageModule(UseMemoResult, false, UseMemoResult1)
 		end
 	end, { UseMemoResult, UseMemoResult1 })
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseMemoResult (copy), PromiseModule (upval), RefreshSduiPageModule (upval)
-		return if UseMemoResult then RefreshSduiPageModule(UseMemoResult, true) else PromiseModule.resolve()
+		if UseMemoResult then
+			return RefreshSduiPageModule(UseMemoResult, true)
+		else
+			return PromiseModule.resolve()
+		end
 	end, { UseMemoResult })
 	ReactModule.useEffect(function()
 		-- upvalues: UseMemoResult (copy), SidebarChangeCountsModule (upval), UseResult (copy)
-		return if UseMemoResult then SidebarChangeCountsModule.answerMembershipChanges(UseMemoResult.configKey, UseResult) else nil
+		if UseMemoResult then
+			return SidebarChangeCountsModule.answerMembershipChanges(UseMemoResult.configKey, UseResult)
+		else
+			return nil
+		end
 	end, { UseMemoResult, UseResult })
 	local UseResult1 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseMemoResult (copy), PromiseModule (upval), SidebarChangeCountsModule (upval), UseResult (copy)
-		return if UseMemoResult then SidebarChangeCountsModule.waitForMembershipRefresh(UseMemoResult.configKey, p2, UseResult) else PromiseModule.resolve()
+		if UseMemoResult then
+			return SidebarChangeCountsModule.waitForMembershipRefresh(UseMemoResult.configKey, p2, UseResult)
+		else
+			return PromiseModule.resolve()
+		end
 	end, { UseMemoResult, UseResult })
 	local GetReturnCountFunction = UseGroupsWrapperContextModuleResult.getReturnCount
 	ReactModule.useEffect(function()

@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local HttpService = game:GetService("HttpService")
 local NotificationsOrchestrator = script:FindFirstAncestor("NotificationsOrchestrator")
 local Parent = NotificationsOrchestrator.Parent
 local AvatarExperienceAnalyticsModule = require(Parent.AvatarExperienceAnalytics)
@@ -7,7 +10,7 @@ local SendPassthroughUnifiedEventLogFunction = AvatarExperienceAnalyticsModule.s
 local SendUnifiedEventLogFunction = AvatarExperienceAnalyticsModule.sendUnifiedEventLog
 local UnifiedLoggingSurface = require(Parent.AvatarExperienceNavigation).Enums.UnifiedLoggingSurface
 local _ = require(NotificationsOrchestrator.Types)
-local config = {
+local Set = {
 	suppressed = true,
 	submitDropped = true,
 	capReached = true,
@@ -15,45 +18,45 @@ local config = {
 	revoked = true
 }
 
-local function _(p1)
-	return if p1 == nil then nil else tostring(p1)
+local function metadataString(ActionId) --[[ Line: 59 | Recovered 5 calls inlined by the compiler ]]
+	return if ActionId == nil then nil else tostring(ActionId)
 end
 
-local _ = function(p1)
-	-- upvalues: MarketplaceUnifiedAction (copy), config (copy)
-	return if p1.eventType == "mounted" then nil elseif p1.eventType == "viewed" then MarketplaceUnifiedAction.UI_ELEMENT_IMPRESSION elseif p1.eventType == "activated" or p1.eventType == "dismissed" then MarketplaceUnifiedAction.UI_ELEMENT_CLICK elseif p1.eventType == "queued" then 12 elseif config[p1.eventType] then 13 else nil
+local function actionFor(p1) --[[ Line: 66 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: MarketplaceUnifiedAction (copy), Set (copy)
+	return if p1.eventType == "mounted" then nil elseif p1.eventType == "viewed" then MarketplaceUnifiedAction.UI_ELEMENT_IMPRESSION elseif p1.eventType == "activated" or p1.eventType == "dismissed" then MarketplaceUnifiedAction.UI_ELEMENT_CLICK elseif p1.eventType == "queued" then 12 elseif Set[p1.eventType] then 13 else nil
 end
 
 local function metadataFor(p1)
-	-- upvalues: HttpService (copy)
+	-- upvalues: HttpService (copy), metadataString (copy)
 	local Reason = p1.reason
-	local Text = if Reason == nil then nil else tostring(Reason)
+	local MetadataStringResult = metadataString(Reason)
 	local ActionId = p1.actionId
-	local Text1 = if ActionId == nil then nil else tostring(ActionId)
+	local MetadataStringResult1 = metadataString(ActionId)
 	local Handle = p1.handle
-	local Text2 = if Handle == nil then nil else tostring(Handle)
+	local MetadataStringResult2 = metadataString(Handle)
 	local LifecycleKey = p1.lifecycleKey
-	local Text3 = if LifecycleKey == nil then nil else tostring(LifecycleKey)
+	local MetadataStringResult3 = metadataString(LifecycleKey)
 	local Source = p1.source
 	
 	return HttpService:JSONEncode({
 		eventType = tostring(p1.eventType),
-		reason = Text,
-		actionId = Text1,
-		handle = Text2,
-		lifecycleKey = Text3,
-		source = if Source == nil then nil else tostring(Source)
+		reason = MetadataStringResult,
+		actionId = MetadataStringResult1,
+		handle = MetadataStringResult2,
+		lifecycleKey = MetadataStringResult3,
+		source = metadataString(Source)
 	})
 end
 
 return {
 	send = function(p1)
-		-- upvalues: MarketplaceUnifiedAction (copy), config (copy), UnifiedLoggingSurface (copy), metadataFor (copy), AvatarExperienceAnalyticsModule (copy), SendPassthroughUnifiedEventLogFunction (copy), SendUnifiedEventLogFunction (copy)
-		local UIELEMENTIMPRESSION = if p1.eventType == "mounted" then nil elseif p1.eventType == "viewed" then MarketplaceUnifiedAction.UI_ELEMENT_IMPRESSION elseif p1.eventType == "activated" or p1.eventType == "dismissed" then MarketplaceUnifiedAction.UI_ELEMENT_CLICK elseif p1.eventType == "queued" then 12 elseif config[p1.eventType] then 13 else nil
+		-- upvalues: MarketplaceUnifiedAction (copy), Set (copy), UnifiedLoggingSurface (copy), metadataFor (copy), AvatarExperienceAnalyticsModule (copy), SendPassthroughUnifiedEventLogFunction (copy), SendUnifiedEventLogFunction (copy), actionFor (copy)
+		local ActionForResult = actionFor(p1)
 		
-		if UIELEMENTIMPRESSION == nil then return end
-		local config1 = {
-			action = UIELEMENTIMPRESSION,
+		if ActionForResult == nil then return end
+		local Data = {
+			action = ActionForResult,
 			surface = UnifiedLoggingSurface.IN_EXPERIENCE_NOTIFICATIONS,
 			elementName = p1.slot,
 			elementMetadata = metadataFor(p1),
@@ -63,11 +66,9 @@ return {
 		}
 		
 		if AvatarExperienceAnalyticsModule.Flags.FFlagAXUnifiedEventStrictPayloads then
-			SendPassthroughUnifiedEventLogFunction(config1)
-			
-			return
+			SendPassthroughUnifiedEventLogFunction(Data)
 		else
-			SendUnifiedEventLogFunction(config1)
+			SendUnifiedEventLogFunction(Data)
 		end
 	end
 }

@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.Parent.Parent.ES7Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local _ = require(script.Parent.Parent.Parent.ES7Types)
 
 return function(p1, p2, p3)
 	if typeof(p1) ~= "table" then
@@ -11,7 +14,7 @@ return function(p1, p2, p3)
 	if CountP0 + 1 < Value then
 		return {}
 	end
-	local t = {}
+	local T = {}
 	
 	if Value < 1 then
 		Value = math.max(CountP0 - math.abs(Value), 1)
@@ -19,12 +22,12 @@ return function(p1, p2, p3)
 	if Value1 < 1 then
 		Value1 = math.max(CountP0 - math.abs(Value1), 1)
 	end
-	local Count: number = Value
-	local Count1 = 1
-	while Count < Value1 do
-		t[Count1] = p1[Count]
-		Count += 1
-		Count1 += 1
+	local Largest: number = Value
+	local Index = 1
+	while Largest < Value1 do
+		T[Index] = p1[Largest]
+		Largest += 1
+		Index += 1
 	end
-	return t
+	return T
 end

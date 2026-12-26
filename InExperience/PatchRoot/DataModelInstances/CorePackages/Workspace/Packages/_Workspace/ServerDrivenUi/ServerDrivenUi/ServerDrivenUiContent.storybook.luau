@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local RoduxModule = require(Parent.Rodux)
 local FoundationModule = require(Parent.Foundation)
@@ -7,7 +10,7 @@ local ColorMode = FoundationModule.Enums.ColorMode
 local Device = FoundationModule.Enums.Device
 local ReactRobloxModule = require(Parent.Dev.ReactRoblox)
 local RoactRoduxModule = require(Parent.Dev.RoactRodux)
-local config = { Light = ColorMode.Light, Dark = ColorMode.Dark }
+local Data = { Light = ColorMode.Light, Dark = ColorMode.Dark }
 local NewResult = RoduxModule.Store.new(function(p1)
 	return p1
 end, {
@@ -30,9 +33,9 @@ return {
 	roact = ReactModule,
 	reactRoblox = ReactRobloxModule,
 	mapStory = function(p1)
-		-- upvalues: ReactModule (copy), RoactRoduxModule (copy), NewResult (copy), FoundationProvider (copy), config (copy), Device (copy)
+		-- upvalues: ReactModule (copy), RoactRoduxModule (copy), NewResult (copy), FoundationProvider (copy), Data (copy), Device (copy)
 		return function(p2)
-			-- upvalues: ReactModule (upval), RoactRoduxModule (upval), NewResult (upval), FoundationProvider (upval), config (upval), Device (upval), p1 (copy)
+			-- upvalues: ReactModule (upval), RoactRoduxModule (upval), NewResult (upval), FoundationProvider (upval), Data (upval), Device (upval), p1 (copy)
 			return ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				AutomaticSize = Enum.AutomaticSize.Y,
@@ -46,7 +49,7 @@ return {
 				}),
 				StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = NewResult }, {
 					FoundationContext = ReactModule.createElement(FoundationProvider, {
-						colorMode = config[p2.theme],
+						colorMode = Data[p2.theme],
 						device = Device[p2.platform],
 						preferences = p2.settings,
 						scale = p2.settings and p2.settings.scale

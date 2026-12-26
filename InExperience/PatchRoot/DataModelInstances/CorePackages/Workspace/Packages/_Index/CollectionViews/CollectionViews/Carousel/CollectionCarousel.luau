@@ -1,4 +1,7 @@
-﻿local CollectionViews = script:FindFirstAncestor("CollectionViews")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.7ms ]]
+
+local CollectionViews = script:FindFirstAncestor("CollectionViews")
 local Parent = CollectionViews.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -67,26 +70,26 @@ local StrictInterfaceResult = TModule.strictInterface({
 	enableHoverOverflow = TModule.optional(TModule.boolean),
 	hideSubtitleChevron = TModule.optional(TModule.boolean)
 })
-local config = {
+local Config = {
 	numColumns = 0,
 	fractionalItemAmount = 0,
 	columnGap = 0,
 	sideMargin = 0
 }
 
-local function _(p1, _)
-	return p1 == nil or p1
+local function isScrollingEnabled(ScrollingEnabledOverride, _) --[[ Line: 224 | Recovered 1 call inlined by the compiler ]]
+	return ScrollingEnabledOverride == nil or ScrollingEnabledOverride
 end
 
-local _ = function(Pointer, _, p1, p2, p3)
+local function areScrollButtonsEnabled(Pointer, _, ScrollingEnabled, ShouldShowScrollButtonsOverride, p1) --[[ Line: 233 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ResponsiveModule (copy)
-	return if p1 then if p2 == nil then Pointer == ResponsiveModule.Input.Pointer or p3 else p2 else false
+	return if ScrollingEnabled then if ShouldShowScrollButtonsOverride == nil then Pointer == ResponsiveModule.Input.Pointer or p1 else ShouldShowScrollButtonsOverride else false
 end
 
 return (ReactModule.memo(function(p1)
-	-- upvalues: ValidatePropsFunction (copy), StrictInterfaceResult (copy), CryoModule (copy), config (copy), UseCollectionLayoutModule (copy), ArgCheckModule (copy), ReactModule (copy), UseLastInputFunction (copy), UsePreferredInputFunction (copy), UseIsSpatialFunction (copy), ResponsiveModule (copy), UseCollectionSizeBindingsModule (copy), UseScrollButtonHandlersModule (copy), UseCarouselScrollingBindingModule (copy), FFlagSduiComponentsUseFoundationTokens (copy), UseTokensFunction (copy), UseDesignTokensFunction (copy), ScrollingRowOfCollectionItemsModule (copy), CollectionBackgroundMuralModule (copy), MaybeForceDarkThemeModule (copy), CollectionHeaderModule (copy), FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint (copy), CompositionTags (copy), CarouselScrollButtonsModule (copy)
+	-- upvalues: ValidatePropsFunction (copy), StrictInterfaceResult (copy), CryoModule (copy), Config (copy), UseCollectionLayoutModule (copy), ArgCheckModule (copy), ReactModule (copy), UseLastInputFunction (copy), UsePreferredInputFunction (copy), UseIsSpatialFunction (copy), ResponsiveModule (copy), UseCollectionSizeBindingsModule (copy), UseScrollButtonHandlersModule (copy), UseCarouselScrollingBindingModule (copy), FFlagSduiComponentsUseFoundationTokens (copy), UseTokensFunction (copy), UseDesignTokensFunction (copy), ScrollingRowOfCollectionItemsModule (copy), CollectionBackgroundMuralModule (copy), MaybeForceDarkThemeModule (copy), CollectionHeaderModule (copy), FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint (copy), CompositionTags (copy), CarouselScrollButtonsModule (copy), isScrollingEnabled (copy), areScrollButtonsEnabled (copy)
 	ValidatePropsFunction(StrictInterfaceResult, p1)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	local JoinResult = CryoModule.Dictionary.join(Config, p1)
 	local SideMargin: number = JoinResult.sideMargin
 	local UseCollectionLayoutModuleResult = UseCollectionLayoutModule(p1.collectionItemSize)
 	local NumColumns = p1.numColumns or UseCollectionLayoutModuleResult.itemsPerRow
@@ -116,19 +119,53 @@ return (ReactModule.memo(function(p1)
 	local UseIsSpatialResult = UseIsSpatialFunction()
 	local HideHeaderButton = JoinResult.hideHeaderButton or UsePreferredInputResult == ResponsiveModule.Input.Directional
 	local ScrollingEnabledOverride = JoinResult.scrollingEnabledOverride
-	local NoScrollingEnabledOverride = ScrollingEnabledOverride == nil or ScrollingEnabledOverride
+	local IsScrollingEnabled = isScrollingEnabled(ScrollingEnabledOverride)
 	local Smallest = math.min(JoinResult.maxItemsToShow or #JoinResult.items, #JoinResult.items)
 	
-	if not NoScrollingEnabledOverride then
+	if not IsScrollingEnabled then
 		Smallest = math.min(NumColumns, Smallest)
 	end
 	ArgCheckModule.assert(Smallest >= 0)
-	local UseCollectionSizeBindingsModuleResult, UseCollectionSizeBindingsModuleResult2, UseCollectionSizeBindingsModuleResult3, UseCollectionSizeBindingsModuleResult4 = UseCollectionSizeBindingsModule(NumColumns, ColumnGap, SideMargin, if NoScrollingEnabledOverride and NumColumns < Smallest then JoinResult.fractionalItemAmount else 0, JoinResult.getItemHeight, JoinResult.onContainerSizeChanged, CarouselPeek)
+	local UseCollectionSizeBindingsModuleResult, UseCollectionSizeBindingsModuleResult2, UseCollectionSizeBindingsModuleResult3, UseCollectionSizeBindingsModuleResult4 = UseCollectionSizeBindingsModule(NumColumns, ColumnGap, SideMargin, if IsScrollingEnabled and NumColumns < Smallest then JoinResult.fractionalItemAmount else 0, JoinResult.getItemHeight, JoinResult.onContainerSizeChanged, CarouselPeek)
 	local ShouldShowScrollButtonsOverride = JoinResult.shouldShowScrollButtonsOverride
-	local IsUseLastInputResultMatch = if NoScrollingEnabledOverride then if ShouldShowScrollButtonsOverride == nil then UseLastInputResult == ResponsiveModule.Input.Pointer or UseIsSpatialResult else ShouldShowScrollButtonsOverride else false
-	local UseScrollButtonHandlersModuleResult, UseScrollButtonHandlersModuleResult2, UseScrollButtonHandlersModuleResult3, UseScrollButtonHandlersModuleResult4 = UseScrollButtonHandlersModule(UseRefResult, Smallest, IsUseLastInputResultMatch, NumColumns, UseCollectionSizeBindingsModuleResult, ColumnGap, nil)
+	local AreScrollButtonsEnabledResult = areScrollButtonsEnabled(UseLastInputResult, nil, IsScrollingEnabled, ShouldShowScrollButtonsOverride, UseIsSpatialResult)
+	local UseScrollButtonHandlersModuleResult, UseScrollButtonHandlersModuleResult2, UseScrollButtonHandlersModuleResult3, UseScrollButtonHandlersModuleResult4 = UseScrollButtonHandlersModule(UseRefResult, Smallest, AreScrollButtonsEnabledResult, NumColumns, UseCollectionSizeBindingsModuleResult, ColumnGap, nil)
 	local UseCarouselScrollingBindingModuleResult = UseCarouselScrollingBindingModule(UseRefResult, JoinResult.enableHoverOverflow == true)
 	local ScaledColumnGap = ColumnGap * 0.5
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: JoinResult (copy), ReactModule (upval), UseCollectionSizeBindingsModuleResult (copy), UseCarouselScrollingBindingModuleResult (copy), ScaledColumnGap (copy)
+		if JoinResult.enableHoverOverflow then
+			return ReactModule.joinBindings({
+				UseCollectionSizeBindingsModuleResult,
+				UseCarouselScrollingBindingModuleResult
+			}):map(function(Entry): UDim2
+				-- upvalues: ScaledColumnGap (upval)
+				return UDim2.new(1, if Entry[2] then 0 else -ScaledColumnGap * 2, 0, Entry[1].Y)
+			end)
+		else
+			return nil
+		end
+	end, {
+		UseCollectionSizeBindingsModuleResult,
+		UseCarouselScrollingBindingModuleResult,
+		ScaledColumnGap,
+		JoinResult.enableHoverOverflow
+	})
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: JoinResult (copy), UseCarouselScrollingBindingModuleResult (copy), ScaledColumnGap (copy)
+		if JoinResult.enableHoverOverflow then
+			return UseCarouselScrollingBindingModuleResult:map(function(p2): UDim2
+				-- upvalues: ScaledColumnGap (upval)
+				return UDim2.new(0, if p2 then 0 else ScaledColumnGap, 0, 500)
+			end)
+		else
+			return nil
+		end
+	end, {
+		UseCarouselScrollingBindingModuleResult,
+		ScaledColumnGap,
+		JoinResult.enableHoverOverflow
+	})
 	local UseTokensResult = if FFlagSduiComponentsUseFoundationTokens then UseTokensFunction() else UseDesignTokensFunction()
 	local Size400 = UseTokensResult.Size.Size_400
 	local Size500 = UseTokensResult.Size.Size_500
@@ -136,33 +173,9 @@ return (ReactModule.memo(function(p1)
 	local HasBackgroundMuralUrl = JoinResult.backgroundMuralUrl ~= nil
 	local IsNotTitleMatch: boolean = JoinResult.title and JoinResult.title ~= ""
 	local Element = ReactModule.createElement(ScrollingRowOfCollectionItemsModule, {
-		Position = ReactModule.useMemo(function()
-			-- upvalues: JoinResult (copy), UseCarouselScrollingBindingModuleResult (copy), ScaledColumnGap (copy)
-			return if JoinResult.enableHoverOverflow then UseCarouselScrollingBindingModuleResult:map(function(p2): UDim2
-				-- upvalues: ScaledColumnGap (upval)
-				return UDim2.new(0, if p2 then 0 else ScaledColumnGap, 0, 500)
-			end) else nil
-		end, {
-			UseCarouselScrollingBindingModuleResult,
-			ScaledColumnGap,
-			JoinResult.enableHoverOverflow
-		}),
-		Size = ReactModule.useMemo(function()
-			-- upvalues: JoinResult (copy), ReactModule (upval), UseCollectionSizeBindingsModuleResult (copy), UseCarouselScrollingBindingModuleResult (copy), ScaledColumnGap (copy)
-			return if JoinResult.enableHoverOverflow then ReactModule.joinBindings({
-				UseCollectionSizeBindingsModuleResult,
-				UseCarouselScrollingBindingModuleResult
-			}):map(function(Entry): UDim2
-				-- upvalues: ScaledColumnGap (upval)
-				return UDim2.new(1, if Entry[2] then 0 else -ScaledColumnGap * 2, 0, Entry[1].Y)
-			end) else nil
-		end, {
-			UseCollectionSizeBindingsModuleResult,
-			UseCarouselScrollingBindingModuleResult,
-			ScaledColumnGap,
-			JoinResult.enableHoverOverflow
-		}),
-		ScrollingEnabled = NoScrollingEnabledOverride,
+		Position = UseMemoResult1,
+		Size = UseMemoResult,
+		ScrollingEnabled = IsScrollingEnabled,
 		onChangeCanvasPosition = JoinResult.onChangeCanvasPosition,
 		onScrollingFrameRefCallback = UseResult,
 		itemSizeBinding = UseCollectionSizeBindingsModuleResult,
@@ -253,7 +266,7 @@ return (ReactModule.memo(function(p1)
 					[ReactModule.Tag] = if JoinResult.collectionItemSize then CompositionTags.Utility.ClipAtMaxWidth else nil
 				}, { ScrollingItems = Element }) else nil,
 				ScrollingItems = if JoinResult.enableHoverOverflow then nil else Element,
-				ScrollButtons = if IsUseLastInputResultMatch then ReactModule.createElement(CarouselScrollButtonsModule, {
+				ScrollButtons = if AreScrollButtonsEnabledResult then ReactModule.createElement(CarouselScrollButtonsModule, {
 					ZIndex = 10,
 					handleScrollLeft = UseScrollButtonHandlersModuleResult,
 					handleScrollRight = UseScrollButtonHandlersModuleResult2,

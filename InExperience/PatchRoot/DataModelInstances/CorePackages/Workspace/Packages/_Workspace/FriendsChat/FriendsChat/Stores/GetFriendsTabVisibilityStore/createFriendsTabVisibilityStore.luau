@@ -1,4 +1,7 @@
-﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local SignalsModule = require(Parent.Signals)
@@ -16,7 +19,7 @@ local TextChatService = game:GetService("TextChatService")
 local GetAppPolicyStoreFunction = require(Parent.UniversalAppPolicy).GetAppPolicyStore
 local GetResult = if FFlagFriendsChatHasFriendsGate then require(Parent.DataHydration).Friends.FriendsStore.get() else nil
 
-local function _(p1, p2)
+local function getLocalUserFriendsCount(p1, p2) --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: GetLocalUserIdModule (copy)
 	if p1 == nil then
 		return nil
@@ -33,7 +36,7 @@ local function _(p1, p2)
 end
 
 return function()
-	-- upvalues: GetFriendsChatSettingsStoreModule (copy), TextChatService (copy), FFlagExpChatFriendsRespectWindowEnabledModule (copy), SignalsModule (copy), GetAppPolicyStoreFunction (copy), FFlagFriendsChatHasFriendsGate (copy), FFlagExpChatCanShowFriendsTab (copy), GetLocalUserIdModule (copy), GetResult (ref), FFlagFriendsChatSuggestedUsersModule (copy), FFlagExpChatFriendsTabRequireDefaultChannels (copy), FFlagExpChatFriendsTabFewFriendsUserExposure (copy), DataHydrationModule (copy), FIntFriendsChatSuggestedUsersFriendCountThresholdModule (copy)
+	-- upvalues: GetFriendsChatSettingsStoreModule (copy), TextChatService (copy), FFlagExpChatFriendsRespectWindowEnabledModule (copy), SignalsModule (copy), GetAppPolicyStoreFunction (copy), FFlagFriendsChatHasFriendsGate (copy), FFlagExpChatCanShowFriendsTab (copy), GetLocalUserIdModule (copy), GetResult (ref), FFlagFriendsChatSuggestedUsersModule (copy), FFlagExpChatFriendsTabRequireDefaultChannels (copy), FFlagExpChatFriendsTabFewFriendsUserExposure (copy), DataHydrationModule (copy), FIntFriendsChatSuggestedUsersFriendCountThresholdModule (copy), getLocalUserFriendsCount (copy)
 	local FriendsChatSettingsStoreModule = GetFriendsChatSettingsStoreModule(false)
 	local CreateDefaultTextChannels = TextChatService.CreateDefaultTextChannels
 	local Callback = nil
@@ -73,7 +76,7 @@ return function()
 	end)
 	
 	local function isFriendsTabEligible(p1, GetResult, Callback1)
-		-- upvalues: FFlagExpChatFriendsRespectWindowEnabledModule (upval), Callback (ref), GetAppPolicyStoreFunction (upval), GetLocalUserIdModule (upval), FFlagExpChatCanShowFriendsTab (upval), FriendsChatSettingsStoreModule (copy), FFlagExpChatFriendsTabRequireDefaultChannels (upval), CreateDefaultTextChannels (copy)
+		-- upvalues: FFlagExpChatFriendsRespectWindowEnabledModule (upval), Callback (ref), GetAppPolicyStoreFunction (upval), GetLocalUserIdModule (upval), FFlagExpChatCanShowFriendsTab (upval), FriendsChatSettingsStoreModule (copy), FFlagExpChatFriendsTabRequireDefaultChannels (upval), CreateDefaultTextChannels (copy), getLocalUserFriendsCount (upval)
 		if FFlagExpChatFriendsRespectWindowEnabledModule and not Callback(p1) then
 			return false
 		end
@@ -81,20 +84,8 @@ return function()
 		local v1 = true
 		
 		if Callback1 ~= nil then
-			local DataResult = nil
-			if GetResult == nil then
-				DataResult = nil
-			else
-				local LocalUserIdModule = GetLocalUserIdModule()
-				
-				if LocalUserIdModule == nil then
-					DataResult = nil
-				else
-					local FriendsCountByUserId = GetResult.GetFriendsCountByUserId((tostring(LocalUserIdModule)))
-					DataResult = if FriendsCountByUserId then FriendsCountByUserId.data(p1) else nil
-				end
-			end
-			v1 = Callback1(DataResult)
+			local LocalUserFriendsCount = getLocalUserFriendsCount(GetResult, p1)
+			v1 = Callback1(LocalUserFriendsCount)
 		end
 		return FFlagExpChatCanShowFriendsTab and (CanSeeFriendsTab and (v1 and (FriendsChatSettingsStoreModule.getChatEnabled(p1) and (FriendsChatSettingsStoreModule.getChatUserMessagesEnabled(p1) ~= false and (not FFlagExpChatFriendsTabRequireDefaultChannels or CreateDefaultTextChannels)))))
 	end
@@ -102,9 +93,9 @@ return function()
 	if FFlagExpChatFriendsTabFewFriendsUserExposure then
 		Computed = SignalsModule.createComputed(function(p1)
 			-- upvalues: isFriendsTabEligible (copy), GetResult (upval), FFlagFriendsChatHasFriendsGate (upval), FFlagExpChatCanShowFriendsTab (upval), FFlagFriendsChatSuggestedUsersModule (upval)
-			return (isFriendsTabEligible(p1, GetResult, if FFlagFriendsChatHasFriendsGate and FFlagExpChatCanShowFriendsTab then function(p2: number)
+			return (isFriendsTabEligible(p1, GetResult, if FFlagFriendsChatHasFriendsGate and FFlagExpChatCanShowFriendsTab then function(A: number)
 				-- upvalues: FFlagFriendsChatSuggestedUsersModule (upval)
-				return p2 ~= nil and (FFlagFriendsChatSuggestedUsersModule or p2 > 0)
+				return A ~= nil and (FFlagFriendsChatSuggestedUsersModule or A > 0)
 			end else nil))
 		end)
 	end

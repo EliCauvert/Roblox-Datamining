@@ -1,19 +1,22 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local HttpService = game:GetService("HttpService")
 
 return function(p1, Number)
 	-- upvalues: HttpService (copy)
-	local List = {}
-	local P0 = p1 or {}
-	for _, value in P0 do
-		local Number1: number? = tonumber(if typeof(value) == "table" then value.id else value)
+	local Numbers = {}
+	
+	for _, Value in p1 or {} do
+		local Number1: number? = tonumber(if typeof(Value) == "table" then Value.id else Value)
 		
 		if Number1 ~= nil and Number1 ~= Number then
-			table.insert(List, Number1)
+			table.insert(Numbers, Number1)
 		end
 	end
 	local Success, Result = pcall(function()
-		-- upvalues: HttpService (upval), List (copy)
-		return HttpService:JSONEncode(List)
+		-- upvalues: HttpService (upval), Numbers (copy)
+		return HttpService:JSONEncode(Numbers)
 	end)
 	
 	return if Success then Result else "[]"

@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local RunService = game:GetService("RunService")
 local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
@@ -86,7 +89,7 @@ function ConfirmationDialog.render(p1)
 	end, function(p2)
 		-- upvalues: Props (copy), GetTextSizeFunction (upval), Roact (upval), CoreGui (upval), ConstantsModule (upval), ImageSetLabel (upval), AssetsModule (upval), ThemedTextLabelModule (upval), p1 (copy), Button (upval), ButtonType (upval), FFlagIGMDialogButtonsUseUIBloxButtonModule (upval), FocusHandlerModule (upval), GuiService (upval)
 		local ScaledRelativeSize = p2.Font.Body.RelativeSize * p2.Font.BaseSize
-		local NewLargest = math.max(GetTextSizeFunction(Props.bodyText, ScaledRelativeSize, p2.Tokens.Typography.BodyLarge.Font, Vector2.new(295, 1e999), { addTemporaryPadding = false }).Y, ScaledRelativeSize * 2) + 20 + 20
+		local NewLargest = math.max(GetTextSizeFunction(Props.bodyText, ScaledRelativeSize, p2.Tokens.Typography.BodyLarge.Font, Vector2.new(295, math.huge), { addTemporaryPadding = false }).Y, ScaledRelativeSize * 2) + 20 + 20
 		
 		return Roact.createElement(Roact.Portal, { target = CoreGui }, {
 			InGameMenuConfirmationDialog = Roact.createElement("ScreenGui", {
@@ -241,8 +244,6 @@ function ConfirmationDialog.didUpdate(p1)
 	
 	if p1.props.visible then
 		p1:bindActions()
-		
-		return
 	else
 		p1:unbindActions()
 	end

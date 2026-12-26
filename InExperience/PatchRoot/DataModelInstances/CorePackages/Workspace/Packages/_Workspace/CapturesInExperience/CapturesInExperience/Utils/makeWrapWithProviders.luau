@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local FoundationModule = require(Parent1.Foundation)
 local Localization = require(Parent1.RobloxAppLocales).Localization
@@ -18,7 +21,11 @@ return function(Store, p1)
 	-- upvalues: ReactModule (copy), FoundationProvider (copy), FoundationModule (copy), RoactModule (copy), RoactRoduxModule (copy), CapturesPolicyModule (copy), StyleProviderWithDefaultTheme (copy), LocalizationProvider (copy), Localization (copy), CapturesContextModule (copy), ConstantsModule (copy)
 	local function v15(Name, p2)
 		-- upvalues: ReactModule (upval)
-		return if Name then ReactModule.createElement("Folder", { Name = Name }, p2) else p2
+		if Name then
+			return ReactModule.createElement("Folder", { Name = Name }, p2)
+		else
+			return p2
+		end
 	end
 	
 	return function(Target, Value, p2, Name, p3)

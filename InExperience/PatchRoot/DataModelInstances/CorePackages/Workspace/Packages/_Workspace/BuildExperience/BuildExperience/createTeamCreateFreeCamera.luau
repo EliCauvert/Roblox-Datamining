@@ -1,10 +1,13 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 21.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local FFlagBuildExperienceWorldJoystick = require(BuildExperience.Parent.SharedFlags).FFlagBuildExperienceWorldJoystick
 local _ = require(BuildExperience.WorldTouchControls.createWorldTouchInput)
 local JoystickMathModule = require(BuildExperience.WorldTouchControls.joystickMath)
 local ViewerCameraMathModule = require(BuildExperience.ViewerCamera.viewerCameraMath)
 local ViewerWorldRaycastModule = require(BuildExperience.ViewerCamera.viewerWorldRaycast)
-local config = {
+local Methods = {
 	pick = function(p1, p2)
 		-- upvalues: ViewerWorldRaycastModule (copy)
 		local ViewerWorldRaycastModuleResult = ViewerWorldRaycastModule(p1, workspace, p2)
@@ -25,15 +28,15 @@ local function createInputAction(Parent, Name, Type, Inputs)
 	InputAction.Name = Name
 	InputAction.Type = Type
 	
-	for _, input in Inputs do
+	for _, Input in Inputs do
 		local InputBinding = Instance.new("InputBinding")
-		InputBinding.KeyCode = input.KeyCode or Enum.KeyCode.None
-		InputBinding.PrimaryModifier = input.PrimaryModifier or Enum.KeyCode.None
-		InputBinding.Up = input.Up or Enum.KeyCode.None
-		InputBinding.Down = input.Down or Enum.KeyCode.None
-		InputBinding.Left = input.Left or Enum.KeyCode.None
-		InputBinding.Right = input.Right or Enum.KeyCode.None
-		InputBinding.Vector2Scale = input.Vector2Scale or Vector2.one
+		InputBinding.KeyCode = Input.KeyCode or Enum.KeyCode.None
+		InputBinding.PrimaryModifier = Input.PrimaryModifier or Enum.KeyCode.None
+		InputBinding.Up = Input.Up or Enum.KeyCode.None
+		InputBinding.Down = Input.Down or Enum.KeyCode.None
+		InputBinding.Left = Input.Left or Enum.KeyCode.None
+		InputBinding.Right = Input.Right or Enum.KeyCode.None
+		InputBinding.Vector2Scale = Input.Vector2Scale or Vector2.one
 		InputBinding.Parent = InputAction
 	end
 	InputAction.Parent = Parent
@@ -42,7 +45,7 @@ local function createInputAction(Parent, Name, Type, Inputs)
 end
 
 local function getFocusCFrame(Target, Radius: number, p1, Vector, Degrees: number, Model: Model, p2): CFrame?
-	local Rotation = CFrame.lookAt(vector.create(0.5, 0.5, 1), vector.create(0, 0, 0)).Rotation
+	local Rotation = CFrame.lookAt(Vector3.new(0.5, 0.5, 1), Vector3.new(0, 0, 0)).Rotation
 	
 	if p1 == nil or Vector.X <= 1 or Vector.Y <= 1 then
 		local Z = math.max(10, Radius * 2.5)
@@ -97,8 +100,8 @@ local function getRecenteredCFrame(Position, CF, WorldViewportRect, Vector, Degr
 end
 
 return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, p6, p7)
-	-- upvalues: createInputAction (copy), config (copy), FFlagBuildExperienceWorldJoystick (copy), ViewerCameraMathModule (copy), getRecenteredCFrame (copy), getFocusCFrame (copy), JoystickMathModule (copy)
-	local P20 = p4 or game:GetService("GuiService")
+	-- upvalues: createInputAction (copy), Methods (copy), FFlagBuildExperienceWorldJoystick (copy), ViewerCameraMathModule (copy), getRecenteredCFrame (copy), getFocusCFrame (copy), JoystickMathModule (copy)
+	local p8 = p4 or game:GetService("GuiService")
 	local Callback = p5 or createInputAction
 	Camera.CameraType = Enum.CameraType.Scriptable
 	Camera.CFrame = CFrame.new(0, 150, 300) * CFrame.Angles(-0.2617993877991494, 0, 0)
@@ -109,13 +112,13 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 	local Model = nil
 	local Flag = false
 	local Flag1 = false
-	local Config = nil
+	local Data = nil
 	local WorldViewportRect = nil
 	local ViewportSize = Camera.ViewportSize
 	local FieldOfView = Camera.FieldOfView
 	local Total = 0
 	local Flag2 = false
-	local Config1 = nil
+	local Data1 = nil
 	local v1 = nil
 	local Tbl = {}
 	local Key = nil
@@ -127,67 +130,67 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 	local Flag3 = false
 	
 	local function rotateBy(Offset)
-		-- upvalues: Flag (ref), Config (ref), Ry (ref), Rx (ref), Camera (copy)
+		-- upvalues: Flag (ref), Data (ref), Ry (ref), Rx (ref), Camera (copy)
 		if Offset.Magnitude > 0 then
 			Flag = false
-			Config = nil
+			Data = nil
 		end
 		Ry -= Offset.X * 0.003
 		Rx = math.clamp(Rx - Offset.Y * 0.003, -1.5676547341413067, 1.5676547341413067)
 		Camera.CFrame = CFrame.new(Camera.CFrame.Position) * CFrame.fromEulerAnglesYXZ(Rx, Ry, 0)
 	end
 	
-	local function _()
-		-- upvalues: p7 (copy), config (upval)
-		return p7 or config
+	local function getWorldPick()
+		-- upvalues: p7 (copy), Methods (upval)
+		return p7 or Methods
 	end
 	
-	local function startLook(Key1, p8)
-		-- upvalues: Key (ref), _Vector2 (ref), p3 (copy), p7 (copy), config (upval), Camera (copy), v2 (ref)
+	local function startLook(Key1, Enabled)
+		-- upvalues: Key (ref), _Vector2 (ref), p3 (copy), p7 (copy), Methods (upval), Camera (copy), v2 (ref)
 		Key = Key1
 		local _Vector2_1 = Vector2.new(Key1.Position.X, Key1.Position.Y)
 		_Vector2 = _Vector2_1
 		local IsWorldItemFunction = p3.isWorldItem
-		local PickResult = if p8 and IsWorldItemFunction ~= nil then (p7 or config).pick(Camera, _Vector2_1) else nil
+		local PickResult = if Enabled and IsWorldItemFunction ~= nil then (p7 or Methods).pick(Camera, _Vector2_1) else nil
 		v2 = if PickResult == nil or IsWorldItemFunction == nil or not IsWorldItemFunction(PickResult.part) then nil else PickResult
 	end
 	
-	local _ = function()
+	local function endLook()
 		-- upvalues: Key (ref), _Vector2 (ref), v2 (ref)
 		Key = nil
 		_Vector2 = nil
 		v2 = nil
 	end
 	
-	local _ = function(Input): boolean
+	local function isTouchOver(Input): boolean --[[ Line: 267 | Recovered 2 calls inlined by the compiler ]]
 		return Input.UserInputState == Enum.UserInputState.End or Input.UserInputState == Enum.UserInputState.Cancel
 	end
 	
-	local _ = function(): number
+	local function countFreeTouches(): number --[[ Line: 271 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Tbl (copy)
 		local Count = 0
 		
-		for _, value in Tbl do
-			if not value then
+		for _, Value in Tbl do
+			if not Value then
 				Count += 1
 			end
 		end
 		return Count
 	end
 	
-	local _ = function()
+	local function isInputBlocked() --[[ Line: 281 | Recovered 5 calls inlined by the compiler ]]
 		-- upvalues: p3 (copy), UserInputService (copy)
 		return p3.getIsOpen() or UserInputService:GetFocusedTextBox() ~= nil
 	end
 	
 	local function isChatUsingInput(): boolean
-		-- upvalues: p3 (copy), P20 (copy), UserInputService (copy)
+		-- upvalues: p3 (copy), p8 (copy), UserInputService (copy)
 		if not p3.getIsChatOpen() then
 			return false
-		elseif P20.SelectedObject == nil then
+		elseif p8.SelectedObject == nil then
 			local WorldChatTop = p3.getWorldChatTop()
 			local WorldChatLeft = p3.getWorldChatLeft()
-			local GuiInset = P20:GetGuiInset()
+			local GuiInset = p8:GetGuiInset()
 			local MouseLocation = UserInputService:GetMouseLocation()
 			
 			return if WorldChatTop == nil then WorldChatLeft ~= nil and WorldChatLeft + GuiInset.X <= MouseLocation.X else WorldChatTop + GuiInset.Y <= MouseLocation.Y or WorldChatLeft ~= nil and WorldChatLeft + GuiInset.X <= MouseLocation.X
@@ -200,7 +203,7 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 	TeamCreateFreeCamera.Name = "TeamCreateFreeCamera"
 	TeamCreateFreeCamera.Priority = 1000
 	TeamCreateFreeCamera.Sink = true
-	TeamCreateFreeCamera.Enabled = not (p3.getIsOpen() or UserInputService:GetFocusedTextBox() ~= nil)
+	TeamCreateFreeCamera.Enabled = not isInputBlocked()
 	TeamCreateFreeCamera.Parent = game:GetService("CoreGui")
 	local Move = Callback(TeamCreateFreeCamera, "Move", Enum.InputActionType.Direction2D, {
 		{
@@ -242,40 +245,40 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 		}
 	})
 	
-	local _ = function(p8)
+	local function isTouchGestureBlocked(p9)
 		-- upvalues: Tbl (copy)
-		for _, value in Tbl do
-			if value then
+		for _, Value in Tbl do
+			if Value then
 				return true
 			end
 		end
-		return p8
+		return p9
 	end
 	
 	local TouchStartedConnection = UserInputService.TouchStarted:Connect(function(Touch, GameProcessedEvent)
-		-- upvalues: Flag3 (ref), FFlagBuildExperienceWorldJoystick (upval), p6 (copy), Tbl (copy), Key (ref), _Vector2 (ref), v2 (ref), p3 (copy), UserInputService (copy), v1 (ref), Config1 (ref), startLook (copy)
+		-- upvalues: Flag3 (ref), FFlagBuildExperienceWorldJoystick (upval), p6 (copy), Tbl (copy), Key (ref), _Vector2 (ref), v2 (ref), p3 (copy), UserInputService (copy), v1 (ref), Data1 (ref), startLook (copy), isInputBlocked (copy), isTouchOver (copy)
 		if Flag3 then return end
 		if FFlagBuildExperienceWorldJoystick and p6 ~= nil then
-			for Input in Tbl do
-				if Input.UserInputState == Enum.UserInputState.End or Input.UserInputState == Enum.UserInputState.Cancel then
-					Tbl[Input] = nil
+			for i in Tbl do
+				if isTouchOver(i) then
+					Tbl[i] = nil
 				end
 			end
 			if Key ~= nil then
-				local Input1 = Key
+				local Input = Key
 				
-				if Input1.UserInputState == Enum.UserInputState.End or Input1.UserInputState == Enum.UserInputState.Cancel then
+				if isTouchOver(Input) then
 					Key = nil
 					_Vector2 = nil
 					v2 = nil
 				end
 			end
 		end
-		Tbl[Touch] = GameProcessedEvent or (p3.getIsOpen() or UserInputService:GetFocusedTextBox() ~= nil)
+		Tbl[Touch] = GameProcessedEvent or isInputBlocked()
 		
 		if Tbl[Touch] then
 			v1 = nil
-			Config1 = nil
+			Data1 = nil
 		end
 		if FFlagBuildExperienceWorldJoystick and p6 ~= nil and not Tbl[Touch] and Key == nil then
 			startLook(Touch, true)
@@ -290,8 +293,8 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 			_Vector2 = nil
 			v2 = nil
 			
-			for Input, value in Tbl do
-				if not value and (Input.UserInputState ~= Enum.UserInputState.End and Input.UserInputState ~= Enum.UserInputState.Cancel) then
+			for Input, Value in Tbl do
+				if not Value and (Input.UserInputState ~= Enum.UserInputState.End and Input.UserInputState ~= Enum.UserInputState.Cancel) then
 					Key = Input
 					_Vector2 = Vector2.new(Input.Position.X, Input.Position.Y)
 					local _ = p3.isWorldItem
@@ -309,21 +312,14 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 		v2 = nil
 	end) else nil
 	local InputChangedConnection = if FFlagBuildExperienceWorldJoystick and p6 ~= nil then UserInputService.InputChanged:Connect(function(Input)
-		-- upvalues: Flag3 (ref), Key (ref), _Vector2 (ref), Config1 (ref), p3 (copy), UserInputService (copy), Tbl (copy), v2 (ref), rotateBy (copy), ViewerCameraMathModule (upval), Camera (copy), p7 (copy), config (upval), Flag (ref), Config (ref)
+		-- upvalues: Flag3 (ref), Key (ref), _Vector2 (ref), Data1 (ref), p3 (copy), UserInputService (copy), Tbl (copy), v2 (ref), rotateBy (copy), ViewerCameraMathModule (upval), Camera (copy), p7 (copy), Methods (upval), Flag (ref), Data (ref), countFreeTouches (copy)
 		if Flag3 or Input ~= Key or _Vector2 == nil then return end
 		local _Vector2_1 = Vector2.new(Input.Position.X, Input.Position.Y)
 		local VectorDelta: Vector2 = _Vector2_1 - _Vector2
 		_Vector2 = _Vector2_1
 		
-		if Config1 == nil and (not p3.getIsOpen() and UserInputService:GetFocusedTextBox() == nil) then
-			local Count = 0
-			
-			for _, value in Tbl do
-				if not value then
-					Count += 1
-				end
-			end
-			if Count == 1 then
+		if Data1 == nil and (not p3.getIsOpen() and UserInputService:GetFocusedTextBox() == nil) then
+			if countFreeTouches() == 1 then
 				local v4 = v2
 				
 				if v4 == nil then
@@ -331,11 +327,11 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 					
 					return
 				end
-				local GrabResult = ViewerCameraMathModule.grab(Camera.CFrame, v4.position, v4.normal, (p7 or config).getRayDirection(Camera, _Vector2_1))
+				local GrabResult = ViewerCameraMathModule.grab(Camera.CFrame, v4.position, v4.normal, (p7 or Methods).getRayDirection(Camera, _Vector2_1))
 				
 				if GrabResult ~= nil then
 					Flag = false
-					Config = nil
+					Data = nil
 					Camera.CFrame = GrabResult
 				end
 				return
@@ -343,54 +339,80 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 		end
 		v2 = nil
 	end) else nil
-	local TouchPanConnection = UserInputService.TouchPan:Connect(function(TouchPositions, TotalTranslation, _, UserInputState, p9)
-		-- upvalues: FFlagBuildExperienceWorldJoystick (upval), p6 (copy), Flag3 (ref), Tbl (copy), p3 (copy), UserInputService (copy), Config1 (ref), v1 (ref), Flag (ref), Config (ref), Ry (ref), Rx (ref), Camera (copy)
+	local TouchPanConnection = UserInputService.TouchPan:Connect(function(TouchPositions, TotalTranslation, _, UserInputState, p10)
+		-- upvalues: FFlagBuildExperienceWorldJoystick (upval), p6 (copy), Flag3 (ref), Tbl (copy), p3 (copy), UserInputService (copy), Data1 (ref), v1 (ref), Flag (ref), Data (ref), Ry (ref), Rx (ref), Camera (copy), isInputBlocked (copy)
 		if FFlagBuildExperienceWorldJoystick and p6 ~= nil then return end
 		if not Flag3 then
-			local v5 = nil
-			for _, value in Tbl do
-				if value then
-					v5 = true
-					if not v5 and (not p3.getIsOpen() and UserInputService:GetFocusedTextBox() == nil and #TouchPositions == 1 and Config1 == nil and UserInputState ~= Enum.UserInputState.End and UserInputState ~= Enum.UserInputState.Cancel) then
-						if UserInputState == Enum.UserInputState.Begin then
-							v1 = TotalTranslation
-							
-							return
-						end
-						if UserInputState == Enum.UserInputState.Change and v1 ~= nil then
-							local TotalTranslationDelta = TotalTranslation - v1
-							v1 = TotalTranslation
-							
-							if TotalTranslationDelta.Magnitude > 0 then
-								Flag = false
-								Config = nil
-							end
-							Ry -= TotalTranslationDelta.X * 0.003
-							Rx = math.clamp(Rx - TotalTranslationDelta.Y * 0.003, -1.5676547341413067, 1.5676547341413067)
-							Camera.CFrame = CFrame.new(Camera.CFrame.Position) * CFrame.fromEulerAnglesYXZ(Rx, Ry, 0)
-						end
+			local Enabled = nil
+			local TotalTranslationDelta = nil
+			for _, Value in Tbl do
+				if Value then
+					Enabled = true
+					if Enabled or (isInputBlocked() or #TouchPositions ~= 1 or Data1 ~= nil or UserInputState == Enum.UserInputState.End or UserInputState == Enum.UserInputState.Cancel) then
+						v1 = nil
+						
 						return
 					end
-				else
-					continue
+					if UserInputState == Enum.UserInputState.Begin then
+						v1 = TotalTranslation
+						
+						return
+					end
+					if UserInputState == Enum.UserInputState.Change and v1 ~= nil then
+						TotalTranslationDelta = TotalTranslation - v1
+						v1 = TotalTranslation
+						
+						if TotalTranslationDelta.Magnitude > 0 then
+							Flag = false
+							Data = nil
+						end
+						Ry -= TotalTranslationDelta.X * 0.003
+						Rx = math.clamp(Rx - TotalTranslationDelta.Y * 0.003, -1.5676547341413067, 1.5676547341413067)
+						Camera.CFrame = CFrame.new(Camera.CFrame.Position) * CFrame.fromEulerAnglesYXZ(Rx, Ry, 0)
+					end
+					return
 				end
 			end
-			v5 = p9
+			Enabled = p10
+			if not Enabled and (not p3.getIsOpen() and UserInputService:GetFocusedTextBox() == nil and #TouchPositions == 1 and Data1 == nil and UserInputState ~= Enum.UserInputState.End and UserInputState ~= Enum.UserInputState.Cancel) then
+				if UserInputState == Enum.UserInputState.Begin then
+					v1 = TotalTranslation
+					
+					return
+				end
+				if UserInputState == Enum.UserInputState.Change and v1 ~= nil then
+					TotalTranslationDelta = TotalTranslation - v1
+					v1 = TotalTranslation
+					
+					if TotalTranslationDelta.Magnitude > 0 then
+						Flag = false
+						Data = nil
+					end
+					Ry -= TotalTranslationDelta.X * 0.003
+					Rx = math.clamp(Rx - TotalTranslationDelta.Y * 0.003, -1.5676547341413067, 1.5676547341413067)
+					Camera.CFrame = CFrame.new(Camera.CFrame.Position) * CFrame.fromEulerAnglesYXZ(Rx, Ry, 0)
+				end
+				return
+			end
 		end
 		v1 = nil
 	end)
-	local TouchPinchConnection = UserInputService.TouchPinch:Connect(function(_, Scale: number, _, UserInputState, p10)
-		-- upvalues: Flag3 (ref), Tbl (copy), p3 (copy), UserInputService (copy), Config1 (ref), v1 (ref), Camera (copy), Position (ref), Flag (ref), Config (ref)
+	local TouchPinchConnection = UserInputService.TouchPinch:Connect(function(_, Scale: number, _, UserInputState, p11)
+		-- upvalues: Flag3 (ref), Tbl (copy), p3 (copy), UserInputService (copy), Data1 (ref), v1 (ref), Camera (copy), Position (ref), Flag (ref), Data (ref), isInputBlocked (copy)
 		if not Flag3 then
-			local v6 = nil
-			for _, value in Tbl do
-				if value then
-					v6 = true
-					if not v6 and (not p3.getIsOpen() and UserInputService:GetFocusedTextBox() == nil and UserInputState ~= Enum.UserInputState.End and UserInputState ~= Enum.UserInputState.Cancel) then
-						if Scale <= 0 or Scale >= 1e999 then return end
+			local Enabled = nil
+			for _, Value in Tbl do
+				if Value then
+					Enabled = true
+					if Enabled or (isInputBlocked() or UserInputState == Enum.UserInputState.End or UserInputState == Enum.UserInputState.Cancel) then
+						Data1 = nil
+						
+						return
+					end
+					if Scale > 0 and Scale < math.huge then
 						if UserInputState == Enum.UserInputState.Begin then
 							v1 = nil
-							Config1 = {
+							Data1 = {
 								cframe = Camera.CFrame,
 								distance = if Position == nil then 300 else math.max(1, (Camera.CFrame.Position - Position).Magnitude),
 								scale = Scale
@@ -398,32 +420,54 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 							
 							return
 						end
-						if UserInputState == Enum.UserInputState.Change and Config1 ~= nil then
-							if Scale ~= Config1.scale then
+						if UserInputState == Enum.UserInputState.Change and Data1 ~= nil then
+							if Scale ~= Data1.scale then
 								Flag = false
-								Config = nil
+								Data = nil
 							end
-							Camera.CFrame = CFrame.new(Config1.cframe.Position + Config1.cframe.LookVector * (Config1.distance - math.clamp(Config1.distance * (Config1.scale / Scale) ^ 0.35, 1, 100000))) * Config1.cframe.Rotation
+							Camera.CFrame = CFrame.new(Data1.cframe.Position + Data1.cframe.LookVector * (Data1.distance - math.clamp(Data1.distance * (Data1.scale / Scale) ^ 0.35, 1, 100000))) * Data1.cframe.Rotation
 						end
 						return
 					end
-				else
-					continue
+					return
 				end
 			end
-			v6 = p10
+			Enabled = p11
+			if not Enabled and (not p3.getIsOpen() and UserInputService:GetFocusedTextBox() == nil and UserInputState ~= Enum.UserInputState.End and UserInputState ~= Enum.UserInputState.Cancel) then
+				if Scale > 0 and Scale < math.huge then
+					if UserInputState == Enum.UserInputState.Begin then
+						v1 = nil
+						Data1 = {
+							cframe = Camera.CFrame,
+							distance = if Position == nil then 300 else math.max(1, (Camera.CFrame.Position - Position).Magnitude),
+							scale = Scale
+						}
+						
+						return
+					end
+					if UserInputState == Enum.UserInputState.Change and Data1 ~= nil then
+						if Scale ~= Data1.scale then
+							Flag = false
+							Data = nil
+						end
+						Camera.CFrame = CFrame.new(Data1.cframe.Position + Data1.cframe.LookVector * (Data1.distance - math.clamp(Data1.distance * (Data1.scale / Scale) ^ 0.35, 1, 100000))) * Data1.cframe.Rotation
+					end
+					return
+				end
+				return
+			end
 		end
-		Config1 = nil
+		Data1 = nil
 	end)
 	
 	local function reportSettling(Callback: (any) -> ())
-		-- upvalues: Token (ref), Token1 (ref), p3 (copy), Inverted (ref), Position (ref), Flag (ref), Flag2 (ref), Config (ref), v3 (ref)
+		-- upvalues: Token (ref), Token1 (ref), p3 (copy), Inverted (ref), Position (ref), Flag (ref), Flag2 (ref), Data (ref), v3 (ref)
 		if Token ~= Token1 then
 			Token1 = Token
 			local FocusRequest = p3.getFocusRequest()
 			Inverted = Position ~= nil and not (FocusRequest ~= nil and FocusRequest.isInWorld == true)
 		end
-		if not Flag or not Flag2 and Config == nil then
+		if not Flag or not Flag2 and Data == nil then
 			Inverted = false
 		end
 		if v3 ~= Inverted then
@@ -433,17 +477,17 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 	end
 	
 	return {
-		step = function(Amount: number)
-			-- upvalues: Flag3 (ref), p3 (copy), Camera (copy), P20 (copy), UserInputService (copy), WorldViewportRect (ref), ViewportSize (ref), FieldOfView (ref), Total (ref), Flag2 (ref), Position (ref), Model (ref), Flag (ref), Config (ref), Token (ref), Radius (ref), Flag1 (ref), Config1 (ref), v1 (ref), getRecenteredCFrame (upval), getFocusCFrame (upval), Rx (ref), Ry (ref), FFlagBuildExperienceWorldJoystick (upval), p6 (copy), reportSettling (copy), TeamCreateFreeCamera (copy), isChatUsingInput (copy), Look (copy), Pan (copy), Sprint (copy), Move (copy), Elevate (copy), JoystickMathModule (upval)
+		step = function(A: number)
+			-- upvalues: Flag3 (ref), p3 (copy), Camera (copy), p8 (copy), UserInputService (copy), WorldViewportRect (ref), ViewportSize (ref), FieldOfView (ref), Total (ref), Flag2 (ref), Position (ref), Model (ref), Flag (ref), Data (ref), Token (ref), Radius (ref), Flag1 (ref), Data1 (ref), v1 (ref), getRecenteredCFrame (upval), getFocusCFrame (upval), Rx (ref), Ry (ref), FFlagBuildExperienceWorldJoystick (upval), p6 (copy), reportSettling (copy), TeamCreateFreeCamera (copy), isChatUsingInput (copy), Look (copy), Pan (copy), Sprint (copy), Move (copy), Elevate (copy), JoystickMathModule (upval), isInputBlocked (copy)
 			if Flag3 then return end
 			local WorldViewportRect1 = p3.getWorldViewportRect()
 			local WorldChatTop = p3.getWorldChatTop()
 			local WorldChatLeft = p3.getWorldChatLeft()
 			local ViewportSize1 = Camera.ViewportSize
-			local v7: Rect? = nil
+			local v4: Rect? = nil
 			
 			if WorldViewportRect1 ~= nil then
-				local GuiInset = P20:GetGuiInset()
+				local GuiInset = p8:GetGuiInset()
 				local _Rect = Rect.new(WorldViewportRect1.Min + GuiInset, WorldViewportRect1.Max + GuiInset)
 				
 				if WorldChatTop ~= nil then
@@ -453,14 +497,14 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 					WorldChatLeft += GuiInset.X
 				end
 				local _Vector2 = Vector2.new(math.clamp(_Rect.Min.X, 0, ViewportSize1.X), (math.clamp(_Rect.Min.Y, 0, ViewportSize1.Y)))
-				local Largest = math.max(_Vector2.X, (math.min(ViewportSize1.X, _Rect.Max.X, WorldChatLeft or 1e999)))
+				local Largest = math.max(_Vector2.X, (math.min(ViewportSize1.X, _Rect.Max.X, WorldChatLeft or math.huge)))
 				local Smallest = math.min(ViewportSize1.Y, _Rect.Max.Y)
-				WorldViewportRect1 = Rect.new(_Vector2, Vector2.new(Largest, (math.max(_Vector2.Y, (math.min(Smallest, WorldChatTop or 1e999))))))
+				WorldViewportRect1 = Rect.new(_Vector2, Vector2.new(Largest, (math.max(_Vector2.Y, (math.min(Smallest, WorldChatTop or math.huge))))))
 				local Y = if UserInputService.OnScreenKeyboardVisible then UserInputService.OnScreenKeyboardSize.Y else 0
-				v7 = Rect.new(_Vector2, Vector2.new(Largest, (math.max(math.min(Smallest, if WorldChatTop == nil then 1e999 else WorldChatTop + Y), (math.min(Smallest, _Vector2.Y + (Smallest - _Vector2.Y) * 0.3))))))
+				v4 = Rect.new(_Vector2, Vector2.new(Largest, (math.max(math.min(Smallest, if WorldChatTop == nil then math.huge else WorldChatTop + Y), (math.min(Smallest, _Vector2.Y + (Smallest - _Vector2.Y) * 0.3))))))
 			end
 			if WorldViewportRect1 == WorldViewportRect and ViewportSize1 == ViewportSize and Camera.FieldOfView == FieldOfView then
-				Total += Amount
+				Total += A
 			else
 				WorldViewportRect = WorldViewportRect1
 				ViewportSize = ViewportSize1
@@ -474,18 +518,18 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 				Position = nil
 				Model = nil
 				Flag = false
-				Config = nil
+				Data = nil
 			end
 			if FocusRequest ~= nil and FocusRequest.token ~= Token and FocusRequest ~= nil then
 				Token = FocusRequest.token
-				Config = nil
+				Data = nil
 				Position = FocusRequest.position
 				Radius = FocusRequest.radius
 				Model = FocusRequest.model
 				Flag = true
 				Flag1 = false
 				Flag2 = true
-				Config1 = nil
+				Data1 = nil
 				v1 = nil
 				Total = 0
 			end
@@ -493,29 +537,29 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 			
 			if Position ~= nil and Inverted and Flag and Flag2 and Total >= 0.1 then
 				Flag2 = false
-				Config1 = nil
+				Data1 = nil
 				v1 = nil
-				local RecenteredCFrame = if Flag1 then getRecenteredCFrame(Position, if Config == nil then Camera.CFrame else Config.target, WorldViewportRect1, ViewportSize1, Camera.FieldOfView) else getFocusCFrame(Position, Radius, v7, ViewportSize1, Camera.FieldOfView, Model, WorldChatTop ~= nil or WorldChatLeft ~= nil)
+				local RecenteredCFrame = if Flag1 then getRecenteredCFrame(Position, if Data == nil then Camera.CFrame else Data.target, WorldViewportRect1, ViewportSize1, Camera.FieldOfView) else getFocusCFrame(Position, Radius, v4, ViewportSize1, Camera.FieldOfView, Model, WorldChatTop ~= nil or WorldChatLeft ~= nil)
 				
 				if RecenteredCFrame ~= nil then
 					Flag1 = true
-					Config = {
+					Data = {
 						elapsed = 0,
 						start = Camera.CFrame,
 						target = RecenteredCFrame
 					}
 				end
 			end
-			if Config ~= nil then
-				local Config2 = Config
-				Config2.elapsed += Amount
-				local ClampedValue = math.clamp(Config.elapsed / 0.25, 0, 1)
-				local ScaledClampedValue = ClampedValue * ClampedValue * (3 - ClampedValue * 2)
-				Camera.CFrame = if ClampedValue == 1 then Config.target else Config.start:Lerp(Config.target, ScaledClampedValue)
+			if Data ~= nil then
+				local Data2 = Data
+				Data2.elapsed += A
+				local ClampedElapsed = math.clamp(Data.elapsed / 0.25, 0, 1)
+				local ScaledClampedElapsed = ClampedElapsed * ClampedElapsed * (3 - ClampedElapsed * 2)
+				Camera.CFrame = if ClampedElapsed == 1 then Data.target else Data.start:Lerp(Data.target, ScaledClampedElapsed)
 				Rx, Ry = Camera.CFrame:ToEulerAnglesYXZ()
 				
-				if ClampedValue == 1 then
-					Config = nil
+				if ClampedElapsed == 1 then
+					Data = nil
 				end
 			end
 			local SetWorldCameraSettling = p3.setWorldCameraSettling
@@ -523,49 +567,47 @@ return function(Camera: Camera, UserInputService: UserInputService, p3, p4, p5, 
 			if FFlagBuildExperienceWorldJoystick and p6 ~= nil and SetWorldCameraSettling ~= nil then
 				reportSettling(SetWorldCameraSettling)
 			end
-			local IsOpen = p3.getIsOpen() or UserInputService:GetFocusedTextBox() ~= nil
-			TeamCreateFreeCamera.Enabled = not IsOpen and not isChatUsingInput()
+			local IsInputBlocked = isInputBlocked()
+			TeamCreateFreeCamera.Enabled = not IsInputBlocked and not isChatUsingInput()
 			
 			if TeamCreateFreeCamera.Enabled then
 				UserInputService.MouseBehavior = if Look:GetState() then Enum.MouseBehavior.LockCurrentPosition else Enum.MouseBehavior.Default
-				local ScaledState = Pan:GetState() * Amount
+				local ScaledState = Pan:GetState() * A
 				
 				if ScaledState.Magnitude > 0 then
 					Flag = false
-					Config = nil
+					Data = nil
 				end
 				Ry += ScaledState.X
 				Rx = math.clamp(Rx + ScaledState.Y, -1.5676547341413067, 1.5676547341413067)
 				local _CFrame = CFrame.fromEulerAnglesYXZ(Rx, Ry, 0)
-				local ScaledAmount = Amount * 50 * (if Sprint:GetState() then 5 else 1)
+				local B = A * 50 * (if Sprint:GetState() then 5 else 1)
 				local State = Move:GetState()
-				local NewPosition = Camera.CFrame.Position + (_CFrame.RightVector * State.X + _CFrame.LookVector * State.Y + vector.create(0, 1, 0) * Elevate:GetState()) * ScaledAmount
+				local NewPosition = Camera.CFrame.Position + (_CFrame.RightVector * State.X + _CFrame.LookVector * State.Y + Vector3.new(0, 1, 0) * Elevate:GetState()) * B
 				
 				if FFlagBuildExperienceWorldJoystick and p6 ~= nil then
 					local CombineMoveResult = JoystickMathModule.combineMove(State, p6.getMove())
-					NewPosition = Camera.CFrame.Position + (_CFrame.RightVector * CombineMoveResult.X + _CFrame.LookVector * CombineMoveResult.Y + vector.create(0, 1, 0) * math.clamp(Elevate:GetState() + p6.getElevate(), -1, 1)) * ScaledAmount
+					NewPosition = Camera.CFrame.Position + (_CFrame.RightVector * CombineMoveResult.X + _CFrame.LookVector * CombineMoveResult.Y + Vector3.new(0, 1, 0) * math.clamp(Elevate:GetState() + p6.getElevate(), -1, 1)) * B
 				end
 				if NewPosition ~= Camera.CFrame.Position then
 					Flag = false
-					Config = nil
+					Data = nil
 				end
 				Camera.CFrame = CFrame.new(NewPosition) * _CFrame
-				
-				return
 			else
-				if IsOpen then
-					Config1 = nil
+				if IsInputBlocked then
+					Data1 = nil
 					v1 = nil
 				end
 				UserInputService.MouseBehavior = Enum.MouseBehavior.Default
 			end
 		end,
 		destroy = function()
-			-- upvalues: Flag3 (ref), TeamCreateFreeCamera (copy), Config (ref), Config1 (ref), v1 (ref), Tbl (copy), FFlagBuildExperienceWorldJoystick (upval), InputChangedConnection (copy), Key (ref), _Vector2 (ref), v2 (ref), WindowFocusReleasedConnection (copy), TouchStartedConnection (copy), TouchEndedConnection (copy), TouchPanConnection (copy), TouchPinchConnection (copy), UserInputService (copy)
+			-- upvalues: Flag3 (ref), TeamCreateFreeCamera (copy), Data (ref), Data1 (ref), v1 (ref), Tbl (copy), FFlagBuildExperienceWorldJoystick (upval), InputChangedConnection (copy), Key (ref), _Vector2 (ref), v2 (ref), WindowFocusReleasedConnection (copy), TouchStartedConnection (copy), TouchEndedConnection (copy), TouchPanConnection (copy), TouchPinchConnection (copy), UserInputService (copy)
 			Flag3 = true
 			TeamCreateFreeCamera:Destroy()
-			Config = nil
-			Config1 = nil
+			Data = nil
+			Data1 = nil
 			v1 = nil
 			table.clear(Tbl)
 			

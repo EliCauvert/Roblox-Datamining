@@ -1,17 +1,21 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local Parent = script.Parent.Parent
 local Actions = Parent.Actions
 local Thunks = Parent.Thunks
+local Utility = Parent.Utility
 local ConstantsModule = require(Parent.Constants)
-local GetSegmentFromPositionModule = require(Parent.Utility.GetSegmentFromPosition)
+local GetSegmentFromPositionModule = require(Utility.GetSegmentFromPosition)
 local FocusSegmentModule = require(Actions.FocusSegment)
 local HideMenuModule = require(Actions.HideMenu)
 local PlayEmoteModule = require(Thunks.PlayEmote)
 local EmotesButtons = RoactModule.PureComponent:extend("EmotesButtons")
 
-local function _(Frame, Offset): boolean
+local function positionInsideOuterCircle(Frame, Offset): boolean --[[ Line: 24 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ConstantsModule (copy)
 	local XRatio = Frame.AbsoluteSize.X / 2
 	
@@ -19,21 +23,23 @@ local function _(Frame, Offset): boolean
 end
 
 local function getSegmentFromInput(Frame: Frame, Input)
-	-- upvalues: ConstantsModule (copy), GetSegmentFromPositionModule (copy)
+	-- upvalues: ConstantsModule (copy), GetSegmentFromPositionModule (copy), positionInsideOuterCircle (copy)
 	local VectorDelta = Vector2.new(Input.Position.X, Input.Position.Y) - Frame.AbsolutePosition - Frame.AbsoluteSize / 2
 	local _Vector2 = Vector2.new(VectorDelta.X, -VectorDelta.Y)
-	local XRatio = Frame.AbsoluteSize.X / 2
-	local IsXRatioAbove: boolean = XRatio * ConstantsModule.InnerCircleSizeRatio < _Vector2.Magnitude and XRatio > _Vector2.Magnitude
 	
-	return if IsXRatioAbove then GetSegmentFromPositionModule(_Vector2) else 0
+	if positionInsideOuterCircle(Frame, _Vector2) then
+		return GetSegmentFromPositionModule(_Vector2)
+	else
+		return 0
+	end
 end
 
-local _ = function(p1)
+local function getRandomAssetId(p1)
 	if #p1 == 0 then return end
 	return p1[math.random(1, #p1)]
 end
 
-local _ = function(p1)
+local function getEmoteImage(p1)
 	-- upvalues: ConstantsModule (copy)
 	return ConstantsModule.EmotesImage:format(p1)
 end
@@ -43,8 +49,8 @@ function EmotesButtons.render(p1)
 	local EmotesInfo = p1.props.emotesPage.emotesInfo
 	local ImageLabels = {}
 	
-	for i, currentEmote in pairs(p1.props.emotesPage.currentEmotes) do
-		local Emotes = EmotesInfo[currentEmote]
+	for i, CurrentEmote in pairs(p1.props.emotesPage.currentEmotes) do
+		local Emotes = EmotesInfo[CurrentEmote]
 		
 		if ConstantsModule.EmotesPerPage < i then
 			warn("EmotesMenu: Number of emotes in page exceeds max emotes per page")
@@ -66,7 +72,6 @@ function EmotesButtons.render(p1)
 			}, {
 				AsspectRatioConstraint = RoactModule.createElement("UIAspectRatioConstraint", { AspectRatio = 1 })
 			})
-			continue
 		end
 	end
 	return RoactModule.createElement("TextButton", {
@@ -107,8 +112,6 @@ function EmotesButtons.render(p1)
 			
 			if Emotes then
 				p1.props.playEmote(CurrentEmote, SegmentFromInput, if #Emotes == 0 then nil else Emotes[math.random(1, #Emotes)])
-				
-				return
 			end
 		end,
 		[RoactModule.Event.MouseLeave] = function()

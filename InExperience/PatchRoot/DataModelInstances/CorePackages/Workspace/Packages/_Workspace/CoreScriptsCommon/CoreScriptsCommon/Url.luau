@@ -1,6 +1,9 @@
-﻿local UrlModule = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
 
-local function _(Text: string): string
+local Module = {}
+
+local function getBaseDomain(Text: string): string
 	local _, EndIndex = Text:find("%.")
 	local Segment: string = Text:sub(EndIndex + 1)
 	
@@ -17,7 +20,7 @@ local Segment: string = BaseUrl:sub(EndIndex + 1)
 if Segment:sub(-1) ~= "/" then
 	Segment ..= "/"
 end
-local config = {
+local Data = {
 	GAME_URL = string.format("https://games.%s", Segment),
 	RCS_URL = string.format("https://apis.rcs.%s", Segment),
 	APIS_URL = string.format("https://apis.%s", Segment),
@@ -29,12 +32,12 @@ local config = {
 	CREATE_URL = string.format("https://create.%s", Segment),
 	DEVELOP_URL = string.format("https://develop.%s", Segment)
 }
-setmetatable(UrlModule, {
+setmetatable(Module, {
 	__newindex = function(_, _, _) end,
 	__index = function(_, p1)
-		-- upvalues: config (copy)
-		return config[p1]
+		-- upvalues: Data (copy)
+		return Data[p1]
 	end
 })
 
-return UrlModule
+return Module

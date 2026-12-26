@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GraphQLServer").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script:FindFirstAncestor("GraphQLServer").Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -9,7 +12,7 @@ local Kind = GraphQLModule.Kind
 local PrintFunction = GraphQLModule.print
 local ParseLiteral = nil
 
-local function _(p1, p2): number
+local function parseFloat(p1, p2): number --[[ Line: 32 | Recovered 1 call inlined by the compiler ]]
 	return (tonumber(p1, p2))
 end
 
@@ -25,33 +28,33 @@ local function ensureObject(p1)
 	return p1
 end
 
-local _ = function(p1, p2, p3)
+local function parseObject(p1, p2, p3)
 	-- upvalues: Array (copy), ParseLiteral (ref)
-	local t = {}
+	local T = {}
 	Array.forEach(p2.fields, function(p4)
-		-- upvalues: t (copy), ParseLiteral (upval), p1 (copy), p3 (copy)
-		t[p4.name.value] = ParseLiteral(p1, p4.value, p3)
+		-- upvalues: T (copy), ParseLiteral (upval), p1 (copy), p3 (copy)
+		T[p4.name.value] = ParseLiteral(p1, p4.value, p3)
 	end)
 	
-	return t
+	return T
 end
 
 ParseLiteral = function(p1, p2, p3)
-	-- upvalues: Kind (copy), Array (copy), ParseLiteral (ref), Boolean (copy), Error1 (copy), PrintFunction (copy)
+	-- upvalues: Kind (copy), Array (copy), ParseLiteral (ref), Boolean (copy), Error1 (copy), PrintFunction (copy), parseFloat (copy)
 	local Kind1 = p2.kind
 	
 	if Kind1 == Kind.STRING or Kind1 == Kind.BOOLEAN then
 		return p2.value
 	elseif Kind1 == Kind.INT or Kind1 == Kind.FLOAT then
-		return (tonumber(p2.value, nil))
+		return parseFloat(p2.value, nil)
 	elseif Kind1 == Kind.OBJECT then
-		local t = {}
+		local T = {}
 		Array.forEach(p2.fields, function(p4)
-			-- upvalues: t (copy), ParseLiteral (upval), p1 (copy), p3 (copy)
-			t[p4.name.value] = ParseLiteral(p1, p4.value, p3)
+			-- upvalues: T (copy), ParseLiteral (upval), p1 (copy), p3 (copy)
+			T[p4.name.value] = ParseLiteral(p1, p4.value, p3)
 		end)
 		
-		return t
+		return T
 	elseif Kind1 == Kind.LIST then
 		return Array.map(p2.values, function(p4)
 			-- upvalues: ParseLiteral (upval), p1 (copy), p3 (copy)
@@ -68,7 +71,7 @@ ParseLiteral = function(p1, p2, p3)
 	end
 end
 
-local JSON = GraphQLScalarType.new({
+local Json = GraphQLScalarType.new({
 	name = "JSON",
 	description = "The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).",
 	specifiedByUrl = "http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf",
@@ -81,8 +84,8 @@ local JSON = GraphQLScalarType.new({
 })
 
 return {
-	GraphQLJSON = JSON,
-	default = JSON,
+	GraphQLJSON = Json,
+	default = Json,
 	GraphQLJSONObject = GraphQLScalarType.new({
 		name = "JSONObject",
 		description = "The `JSONObject` scalar type represents JSON objects as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).",
@@ -94,14 +97,14 @@ return {
 			if p1.kind ~= Kind.OBJECT then
 				error(Error1.new(("JSONObject cannot represent non-object value: %s"):format(PrintFunction(p1))))
 			end
-			local t = {}
-			local v1 = "JSONObject"
+			local T = {}
+			local Str = "JSONObject"
 			Array.forEach(p1.fields, function(p3)
-				-- upvalues: t (copy), ParseLiteral (upval), v1 (copy), p2 (copy)
-				t[p3.name.value] = ParseLiteral(v1, p3.value, p2)
+				-- upvalues: T (copy), ParseLiteral (upval), Str (copy), p2 (copy)
+				T[p3.name.value] = ParseLiteral(Str, p3.value, p2)
 			end)
 			
-			return t
+			return T
 		end
 	})
 }

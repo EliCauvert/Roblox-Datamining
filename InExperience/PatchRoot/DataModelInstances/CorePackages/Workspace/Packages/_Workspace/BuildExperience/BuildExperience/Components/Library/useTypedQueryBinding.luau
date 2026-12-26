@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
 
 return function(p1)
 	-- upvalues: ReactModule (copy)
@@ -6,17 +9,16 @@ return function(p1)
 	local UseRefResult = ReactModule.useRef({})
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseRefResult (copy), UseBindingResult (copy), UseBindingResult2 (copy)
-		local P0 = p1 or ""
+		local p2 = p1 or ""
 		local Current = UseRefResult.current
-		local FoundIndex: number? = table.find(Current, P0)
+		local FoundIndex: number? = table.find(Current, p2)
 		
 		if FoundIndex == nil then
 			table.clear(Current)
 			
-			if UseBindingResult:getValue() ~= P0 then
-				UseBindingResult2(P0)
+			if UseBindingResult:getValue() ~= p2 then
+				UseBindingResult2(p2)
 			end
-			return
 		else
 			for _ = 1, FoundIndex do
 				table.remove(Current, 1)
@@ -24,9 +26,9 @@ return function(p1)
 		end
 	end, { p1 })
 	
-	return UseBindingResult, (ReactModule.useCallback(function(p2)
+	return UseBindingResult, (ReactModule.useCallback(function(p3)
 		-- upvalues: UseRefResult (copy), UseBindingResult2 (copy)
-		table.insert(UseRefResult.current, p2)
-		UseBindingResult2(p2)
+		table.insert(UseRefResult.current, p3)
+		UseBindingResult2(p3)
 	end, { UseBindingResult2 }))
 end

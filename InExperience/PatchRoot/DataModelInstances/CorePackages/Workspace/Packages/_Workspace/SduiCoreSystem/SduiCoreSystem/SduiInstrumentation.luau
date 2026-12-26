@@ -1,14 +1,18 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local DiscoveryAppLaunchTracker = require(SduiCoreSystem.Parent.AppLaunchTracker).DiscoveryAppLaunchTracker
 local _ = require(SduiCoreSystem.SduiBuilderTypes)
 local SduiErrorsModule = require(SduiCoreSystem.SduiErrors)
-local IsRandomValueBelow = math.random(10000) <= game:DefineFastInt("DiscoverySduiInstrumentationHundredthsPercent", 0)
-local SduiInstrumentationModule = {}
-SduiInstrumentationModule.__index = SduiInstrumentationModule
+local DiscoverySduiInstrumentationHundredthsPercent = game:DefineFastInt("DiscoverySduiInstrumentationHundredthsPercent", 0)
+local IsRandomValueBelow = math.random(10000) <= DiscoverySduiInstrumentationHundredthsPercent
+local Module = {}
+Module.__index = Module
 
-function SduiInstrumentationModule.new(p1, p2)
-	-- upvalues: IsRandomValueBelow (copy), SduiInstrumentationModule (copy)
-	local config = {
+function Module.new(p1, p2)
+	-- upvalues: IsRandomValueBelow (copy), Module (copy)
+	local Data = {
 		startTime = 0,
 		openTimerCount = 0,
 		isFlushScheduled = false,
@@ -17,12 +21,12 @@ function SduiInstrumentationModule.new(p1, p2)
 		flushDelay = p1 or 0.1,
 		enabled = p2 or IsRandomValueBelow
 	}
-	setmetatable(config, SduiInstrumentationModule)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function SduiInstrumentationModule:startTimerFlow(p1)
+function Module:startTimerFlow(p1)
 	if not self.enabled then return end
 	local ScaledClockTime = 1000 * os.clock()
 	
@@ -49,7 +53,7 @@ function SduiInstrumentationModule:startTimerFlow(p1)
 	OpenTimer.openCount += 1
 end
 
-function SduiInstrumentationModule:stopTimerFlow(Name, p1, p2)
+function Module:stopTimerFlow(Name, p1, p2)
 	-- upvalues: SduiErrorsModule (copy), DiscoveryAppLaunchTracker (copy)
 	if not self.enabled then return end
 	self.openTimerCount -= 1
@@ -79,8 +83,6 @@ function SduiInstrumentationModule:stopTimerFlow(Name, p1, p2)
 			
 			if DiscoveryAppLaunchTracker.isEnabled() and DiscoveryAppLaunchTracker.default then
 				DiscoveryAppLaunchTracker.default:trackSduiDuration(ScaledClockTimeDelta)
-				
-				return
 			end
 		elseif self.openTimerCount < 1 then
 			p1.dependencies.logger.reportError(SduiErrorsModule.SduiErrorType.ImbalancedStartStopTimer, {
@@ -91,21 +93,19 @@ function SduiInstrumentationModule:stopTimerFlow(Name, p1, p2)
 	end
 end
 
-function SduiInstrumentationModule:aggregateClosedTimer(Name, Count, Failed, DurationMs)
+function Module:aggregateClosedTimer(Name, Count, Failed, DurationMs)
 	local ClosedTimer = self.closedTimers[Name]
 	
 	if ClosedTimer then
 		ClosedTimer.failed += Failed
 		ClosedTimer.count += Count
 		ClosedTimer.durationMs += DurationMs
-		
-		return
 	else
 		self.closedTimers[Name] = { failed = Failed, count = Count, durationMs = DurationMs }
 	end
 end
 
-function SduiInstrumentationModule:scheduleFlush(p1)
+function Module:scheduleFlush(p1)
 	if self.enabled and not self.isFlushScheduled then
 		task.delay(self.flushDelay, function()
 			-- upvalues: self (copy), p1 (copy)
@@ -116,11 +116,11 @@ function SduiInstrumentationModule:scheduleFlush(p1)
 	end
 end
 
-function SduiInstrumentationModule:reportTimers(p1)
+function Module:reportTimers(p1)
 	if self.enabled then
 		p1.dependencies.logger.reportTimers(self.closedTimers, p1.appPage)
 		self.closedTimers = {}
 	end
 end
 
-return SduiInstrumentationModule
+return Module

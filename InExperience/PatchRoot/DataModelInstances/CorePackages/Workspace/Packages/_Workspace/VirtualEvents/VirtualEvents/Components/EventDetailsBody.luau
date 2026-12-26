@@ -1,4 +1,7 @@
-﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local ReactModule = require(VirtualEvents.Parent.React)
 local FoundationModule = require(VirtualEvents.Parent.Foundation)
 local _ = require(VirtualEvents.Parent.GraphQLServer)
@@ -20,7 +23,11 @@ return function(p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), Text (upval)
-		return if p1.virtualEvent.description == nil then nil else Text.Trim(p1.virtualEvent.description)
+		if p1.virtualEvent.description == nil then
+			return nil
+		else
+			return Text.Trim(p1.virtualEvent.description)
+		end
 	end, { p1.virtualEvent.description })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: GetEventCategoryModule (upval), p1 (copy)

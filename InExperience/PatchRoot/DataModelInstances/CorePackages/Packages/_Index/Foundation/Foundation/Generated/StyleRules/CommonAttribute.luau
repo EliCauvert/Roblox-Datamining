@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+return {
 	["shrink-3"] = {
 		pseudo = "UIFlexItem",
 		properties = { ShrinkRatio = 3, FlexMode = Enum.UIFlexMode.Custom }

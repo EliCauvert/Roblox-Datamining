@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local RoactAnalyticsCommonGameEvents = require(Parent.RoactServiceTags).RoactAnalyticsCommonGameEvents
@@ -26,14 +29,14 @@ local ConvertPresenceEnumModule = require(ProfilePlatform.Utils.convertPresenceE
 local FFlagProfilePlatformImproveGameDetailsAnalytics = require(Parent.SharedFlags).FFlagProfilePlatformImproveGameDetailsAnalytics
 local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
 local GetResult = require(Parent.DataHydration).Presence.PresenceStore.get()
-local config = {
+local Data = {
 	lastLocation = "",
 	universeId = "",
 	placeId = "",
 	userPresenceType = PresenceType.Offline
 }
-local config1 = { skipFetch = true }
-local config2 = {
+local Flags = { skipFetch = true }
+local Map = {
 	[EnumsModule.PresenceTypes.Offline] = Images["component_assets/circle_26_stroke_3"],
 	[EnumsModule.PresenceTypes.Online] = Images["component_assets/circle_16"],
 	[EnumsModule.PresenceTypes.InGame] = Images["icons/menu/games_small"],
@@ -41,7 +44,7 @@ local config2 = {
 }
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), UseStyleFunction (copy), UseProfileAnalyticsContextModule (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), ReactModule (copy), UseProfileWrapperContextModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserIdFunction (copy), config1 (copy), config (copy), ConvertPresenceEnumModule (copy), EventNamesModule (copy), AppPage (copy), OpenGameDetailsFunction (copy), UseLocalizationFunction (copy), EnumsModule (copy), TextKeysModule (copy), config2 (copy), GetIconSizeFunction (copy), IconSize (copy), PlayerContext (copy)
+	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), UseStyleFunction (copy), UseProfileAnalyticsContextModule (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), ReactModule (copy), UseProfileWrapperContextModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserIdFunction (copy), Flags (copy), Data (copy), ConvertPresenceEnumModule (copy), EventNamesModule (copy), AppPage (copy), OpenGameDetailsFunction (copy), UseLocalizationFunction (copy), EnumsModule (copy), TextKeysModule (copy), Map (copy), GetIconSizeFunction (copy), IconSize (copy), PlayerContext (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
 	local UseStyleResult = UseStyleFunction()
@@ -54,8 +57,8 @@ return function(p1)
 		-- upvalues: GetResult (upval), ProfileId (copy)
 		GetResult.RefreshPresenceByUserId((tostring(ProfileId)))
 	end)
-	local UseGetPresenceByUserIdResult, UseGetPresenceByUserIdResult2 = UseGetPresenceByUserIdFunction(ProfileId, config1)
-	UseGetPresenceByUserIdResult1 = if UseGetPresenceByUserIdResult then UseGetPresenceByUserIdResult else p1.presenceInfoOverride or config
+	local UseGetPresenceByUserIdResult, UseGetPresenceByUserIdResult2 = UseGetPresenceByUserIdFunction(ProfileId, Flags)
+	UseGetPresenceByUserIdResult1 = if UseGetPresenceByUserIdResult then UseGetPresenceByUserIdResult else p1.presenceInfoOverride or Data
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy), UseGetPresenceByUserIdResult2 (copy), ConvertPresenceEnumModule (upval), UseGetPresenceByUserIdResult1 (ref), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval)
 		if UseRefResult.current then return end
@@ -65,8 +68,6 @@ return function(p1)
 				presenceType = ConvertPresenceEnumModule(UseGetPresenceByUserIdResult1.userPresenceType, if UseGetPresenceByUserIdResult1.universeId then tonumber(UseGetPresenceByUserIdResult1.universeId) else nil),
 				universeId = UseGetPresenceByUserIdResult1.universeId
 			})
-			
-			return
 		end
 	end, {
 		UseGetPresenceByUserIdResult1,
@@ -104,14 +105,14 @@ return function(p1)
 	
 	if UseGetPresenceByUserIdResult1 then
 		if ConvertPresenceEnumModuleResult == EnumsModule.PresenceTypes.Online then
-			Icon = config2[EnumsModule.PresenceTypes.Online]
+			Icon = Map[EnumsModule.PresenceTypes.Online]
 			Color = UseStyleResult.Theme.OnlineStatus.Color
 			Transparency = UseStyleResult.Theme.OnlineStatus.Transparency
 			InStudio = UseLocalizationResult.Online
 			TextMuted = UseStyleResult.Theme.TextMuted
 			XOffset = 12
 		elseif ConvertPresenceEnumModuleResult == EnumsModule.PresenceTypes.InGame then
-			Icon = config2[EnumsModule.PresenceTypes.InGame]
+			Icon = Map[EnumsModule.PresenceTypes.InGame]
 			Color = UseStyleResult.Theme.IconEmphasis.Color
 			Transparency = UseStyleResult.Theme.IconEmphasis.Transparency
 			InStudio = LastLocation
@@ -119,14 +120,14 @@ return function(p1)
 			XOffset = GetIconSizeFunction(IconSize.Small)
 			OnActivated = UseResult
 		elseif ConvertPresenceEnumModuleResult == EnumsModule.PresenceTypes.InStudio then
-			Icon = config2[EnumsModule.PresenceTypes.InStudio]
+			Icon = Map[EnumsModule.PresenceTypes.InStudio]
 			Color = UseStyleResult.Theme.TextDefault.Color
 			Transparency = UseStyleResult.Theme.TextDefault.Transparency
 			InStudio = UseLocalizationResult.InStudio
 			TextMuted = UseStyleResult.Theme.TextMuted
 			XOffset = GetIconSizeFunction(IconSize.Small)
 		else
-			Icon = config2[EnumsModule.PresenceTypes.Offline]
+			Icon = Map[EnumsModule.PresenceTypes.Offline]
 			Color = UseStyleResult.Theme.OfflineStatus.Color
 			Transparency = UseStyleResult.Theme.OfflineStatus.Transparency
 			XOffset = 12

@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local UrlBase = require(Parent.UrlBuilder).UrlBase
@@ -7,12 +10,12 @@ local _ = require(script.Parent.PlaceVersionHistoryStoreTypes)
 local FetchFunction = HttpClientModule.fetch
 local AsPromiseFunction = HttpClientModule.asPromise
 
-local function _(p1)
-	print(`[PlaceVersionHistoryRestoreDebug] {p1}`)
+local function debugRestore(Message) --[[ Line: 21 | Recovered 2 calls inlined by the compiler ]]
+	print(`[PlaceVersionHistoryRestoreDebug] {Message}`)
 end
 
-local _ = function(p1)
-	print(`[PlaceVersionHistoryNoteDebug] {p1}`)
+local function debugNote(Message) --[[ Line: 25 | Recovered 2 calls inlined by the compiler ]]
+	print(`[PlaceVersionHistoryNoteDebug] {Message}`)
 end
 
 local function bodyPreview(Buf): string
@@ -29,10 +32,10 @@ local function appendQuery(Text: string, List): string
 	local Flag = false
 	local List1 = {}
 	
-	for i, value in List do
-		if value ~= nil then
+	for i, Value in List do
+		if Value ~= nil then
 			Flag = true
-			table.insert(List1, ("%s=%s"):format(i, (tostring(value))))
+			table.insert(List1, ("%s=%s"):format(i, (tostring(Value))))
 		end
 	end
 	return if Flag then Text .. (if string.find(Text, "?", 1, true) == nil then "?" else "&") .. table.concat(List1, "&") else Text
@@ -49,63 +52,63 @@ local function historyUrl(BaseUrl, p1, p2)
 	})
 end
 
-local _ = function(p1, p2, p3): string
+local function notesUrl(p1, p2, p3): string
 	return ("%s/place-version-history-api/v1/%d/version/%s/notes"):format(p1, p2, p3)
 end
 
-local _ = function(p1, p2, p3): string
+local function revertUrl(p1, p2, p3): string
 	return ("%s/v1/assets/%d/revert-version?assetVersionNumber=%d"):format(p1, p2, p3)
 end
 
-local _ = function(p1, p2): string
+local function rollbackUrl(p1, p2): string
 	return ("%s/universes/v1/places/%d/rollback"):format(p1, p2)
 end
 
-local _ = function(p1)
+local function resolveBase(p1)
 	-- upvalues: UrlBase (copy)
-	local P14 = p1 or {}
+	local p2 = p1 or {}
 	
-	return P14.network, P14.baseUrl or UrlBase.APIS
+	return p2.network, p2.baseUrl or UrlBase.APIS
 end
 
-local _ = function(p1)
+local function resolveDevelopBase(p1) --[[ Line: 89 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: UrlBase (copy)
 	return (p1 or {}).developBaseUrl or UrlBase.new("develop")
 end
 
-local _ = function(p1)
+local function resolveMutatingNetwork(p1) --[[ Line: 94 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy)
 	return (p1 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())
 end
 
-local _ = function(p1)
-	return if type(p1) == "number" then p1 elseif type(p1) == "string" then tonumber(p1) else nil
+local function toNumber(NewVersionNumber) --[[ Line: 99 | Recovered 1 call inlined by the compiler ]]
+	return if type(NewVersionNumber) == "number" then NewVersionNumber elseif type(NewVersionNumber) == "string" then tonumber(NewVersionNumber) else nil
 end
 
 return {
 	DEFAULT_HISTORY_PAGE_SIZE = 100,
 	fetchHistory = function(p1, p2, p3)
 		-- upvalues: UrlBase (copy), historyUrl (copy), FetchFunction (copy), AsPromiseFunction (copy)
-		local P19 = p2 or {}
+		local p4 = p2 or {}
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "GET",
 			analyticsKey = "place-version-history.get-history",
-			network = P19.network,
-			url = historyUrl(P19.baseUrl or UrlBase.APIS, p1, p3),
-			decode = function(p4)
-				return p4
+			network = p4.network,
+			url = historyUrl(p4.baseUrl or UrlBase.APIS, p1, p3),
+			decode = function(p5)
+				return p5
 			end
 		})))
 	end,
 	revertVersion = function(AssetId, AssetVersionNumber, p1)
-		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy)
+		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy), resolveMutatingNetwork (copy), resolveDevelopBase (copy)
 		return AsPromiseFunction((FetchFunction({
 			method = "POST",
 			analyticsKey = "place-version-history.revert-version",
 			legacy = true,
-			network = (p1 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()),
-			url = ("%s/v1/assets/%d/revert-version?assetVersionNumber=%d"):format((p1 or {}).developBaseUrl or UrlBase.new("develop"), AssetId, AssetVersionNumber),
+			network = resolveMutatingNetwork(p1),
+			url = ("%s/v1/assets/%d/revert-version?assetVersionNumber=%d"):format(resolveDevelopBase(p1), AssetId, AssetVersionNumber),
 			body = {},
 			decode = function(_)
 				-- upvalues: AssetId (copy), AssetVersionNumber (copy)
@@ -117,81 +120,73 @@ return {
 		})))
 	end,
 	rollbackPlace = function(PlaceId, VersionToRollback, Message, Published, p1)
-		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), bodyPreview (copy), AsPromiseFunction (copy)
-		local P30 = p1 or {}
-		local _ = P30.network
+		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), bodyPreview (copy), AsPromiseFunction (copy), resolveMutatingNetwork (copy), debugRestore (copy), toNumber (copy)
+		local p2 = p1 or {}
+		local _ = p2.network
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "POST",
 			analyticsKey = "place-version-history.rollback-place",
-			network = (p1 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()),
-			url = ("%s/universes/v1/places/%d/rollback"):format(P30.baseUrl or UrlBase.APIS, PlaceId),
+			network = resolveMutatingNetwork(p1),
+			url = ("%s/universes/v1/places/%d/rollback"):format(p2.baseUrl or UrlBase.APIS, PlaceId),
 			body = {
 				versionToRollback = VersionToRollback,
 				message = Message,
 				published = Published
 			},
-			analytics = function(_, p2, p3, p4, Value: number, p5)
-				-- upvalues: bodyPreview (upval)
-				if p4 == nil then
-					if p5 ~= "succeeded" then
-						print(`[PlaceVersionHistoryRestoreDebug] {`request failed method={p2} url={p3} status={p5} durationMs={math.floor(Value)} response=nil`}`)
+			analytics = function(_, p3, p4, p5, Value: number, p6)
+				-- upvalues: bodyPreview (upval), debugRestore (upval)
+				if p5 == nil then
+					if p6 ~= "succeeded" then
+						debugRestore(`request failed method={p3} url={p4} status={p6} durationMs={math.floor(Value)} response=nil`)
 					end
-					return
-				elseif p5 ~= "succeeded" or p4.statusCode < 200 or p4.statusCode >= 300 then
-					print(`[PlaceVersionHistoryRestoreDebug] {`request failed method={p2} url={p3} status={p5} httpStatus={p4.statusCode} httpError={tostring(p4.httpError)} durationMs={math.floor(Value)} body="{bodyPreview(p34.responseBody)}"`}`)
-					
-					return
-				else
+				elseif not (p6 == "succeeded" and p5.statusCode >= 200 and p5.statusCode < 300) then
+					debugRestore(`request failed method={p3} url={p4} status={p6} httpStatus={p5.statusCode} httpError={tostring(p5.httpError)} durationMs={math.floor(Value)} body="{bodyPreview(p34.responseBody)}"`)
 				end
 			end,
-			decode = function(p2)
-				-- upvalues: PlaceId (copy), VersionToRollback (copy), Message (copy)
-				local NewVersionNumber = p2.newVersionNumber
+			decode = function(p3)
+				-- upvalues: PlaceId (copy), VersionToRollback (copy), Message (copy), toNumber (upval)
+				local NewVersionNumber = p3.newVersionNumber
 				
 				return {
 					placeId = PlaceId,
 					versionToRollback = VersionToRollback,
-					newVersionNumber = if type(NewVersionNumber) == "number" then NewVersionNumber elseif type(NewVersionNumber) == "string" then tonumber(NewVersionNumber) else nil,
+					newVersionNumber = toNumber(NewVersionNumber),
 					message = Message
 				}
 			end
 		})))
 	end,
 	addVersionNote = function(PlaceId, Version, Body, p1)
-		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), bodyPreview (copy), AsPromiseFunction (copy)
-		local P40 = p1 or {}
-		local _ = P40.network
-		local BaseUrl = P40.baseUrl or UrlBase.APIS
+		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), bodyPreview (copy), AsPromiseFunction (copy), resolveMutatingNetwork (copy), debugNote (copy)
+		local p2 = p1 or {}
+		local _ = p2.network
+		local BaseUrl = p2.baseUrl or UrlBase.APIS
 		local Nil: string = if Body.title == nil then "nil" else tostring(#Body.title)
 		local Nil1: string = if Body.description == nil then "nil" else tostring(#Body.description)
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "POST",
 			analyticsKey = "place-version-history.add-note",
-			network = (p1 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()),
+			network = resolveMutatingNetwork(p1),
 			url = ("%s/place-version-history-api/v1/%d/version/%s/notes"):format(BaseUrl, PlaceId, Version),
 			body = Body,
-			analytics = function(_, p2, p3, p4, Value: number, p5)
-				-- upvalues: Nil (copy), Nil1 (copy), bodyPreview (upval)
-				if p4 == nil then
-					if p5 ~= "succeeded" then
-						print(`[PlaceVersionHistoryNoteDebug] {`request failed method={p2} url={p3} status={p5} durationMs={math.floor(Value)} titleLength={Nil} descriptionLength={Nil1} response=nil`}`)
+			analytics = function(_, p3, p4, p5, Value: number, p6)
+				-- upvalues: Nil (copy), Nil1 (copy), bodyPreview (upval), debugNote (upval)
+				if p5 == nil then
+					if p6 ~= "succeeded" then
+						debugNote(`request failed method={p3} url={p4} status={p6} durationMs={math.floor(Value)} titleLength={Nil} descriptionLength={Nil1} response=nil`)
 					end
-					return
-				elseif p5 ~= "succeeded" or p4.statusCode < 200 or p4.statusCode >= 300 then
-					print(`[PlaceVersionHistoryNoteDebug] {`request failed method={p2} url={p3} status={p5} httpStatus={p4.statusCode} httpError={tostring(p4.httpError)} durationMs={math.floor(Value)} titleLength={Nil} descriptionLength={Nil1} body="{bodyPreview(p44.responseBody)}"`}`)
-					
-					return
-				else
+				elseif not (p6 == "succeeded" and p5.statusCode >= 200 and p5.statusCode < 300) then
+					debugNote(`request failed method={p3} url={p4} status={p6} httpStatus={p5.statusCode} httpError={tostring(p5.httpError)} durationMs={math.floor(Value)} titleLength={Nil} descriptionLength={Nil1} body="{bodyPreview(p44.responseBody)}"`)
 				end
 			end,
-			decode = function(p2)
+			decode = function(p3)
 				-- upvalues: PlaceId (copy), Version (copy)
 				return {
 					placeId = PlaceId,
 					version = Version,
-					placeVersion = p2.placeVersion
+					placeVersion = p3.placeVersion
 				}
 			end
 		})))

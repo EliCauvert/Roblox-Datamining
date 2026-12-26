@@ -1,4 +1,7 @@
-﻿local Array = require(script:FindFirstAncestor("GraphQLServer").Parent.LuauPolyfill).Array
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local Array = require(script:FindFirstAncestor("GraphQLServer").Parent.LuauPolyfill).Array
 local OmniFeedConnectorModule = require(script.Parent.Parent.Parent.connectors.OmniFeed.OmniFeedConnector)
 local FindOmniFeedBySessionIdFunction = OmniFeedConnectorModule.findOmniFeedBySessionId
 local FetchMoreOmniRecommendationMetadataFunction = OmniFeedConnectorModule.fetchMoreOmniRecommendationMetadata
@@ -14,10 +17,10 @@ return {
 				local Game = p1.metadata.Game
 				local List = {}
 				
-				for _, recommendation in p1.recommendations do
-					if recommendation.contentId then
-						local GameEntry = Game[tostring(recommendation.contentId)]
-						local ContentMetadata = recommendation.contentMetadata
+				for _, Recommendation in p1.recommendations do
+					if Recommendation.contentId then
+						local GameEntry = Game[tostring(Recommendation.contentId)]
+						local ContentMetadata = Recommendation.contentMetadata
 						local EncryptedAdTrackingData = if ContentMetadata and ContentMetadata.EncryptedAdTrackingData then ContentMetadata.EncryptedAdTrackingData else nil
 						
 						if GameEntry and GameEntry.universeId then

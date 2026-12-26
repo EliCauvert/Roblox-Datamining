@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local Parent = script.Parent.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local Set = LuauPolyfillModule.Set
@@ -10,16 +13,16 @@ local Observable = require(script.Parent.Observable).Observable
 local IterateObserversSafelyFunction = require(script.Parent.iteration).iterateObserversSafely
 local FixObservableSubclassFunction: (any) -> () = require(script.Parent.subclassing).fixObservableSubclass
 
-local function _(p1): boolean
+local function isPromiseLike(Promise): boolean --[[ Line: 50 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: Boolean (copy)
-	return Boolean.toJSBoolean(p1) and typeof(p1.andThen) == "function"
+	return Boolean.toJSBoolean(Promise) and typeof(Promise.andThen) == "function"
 end
 
-local self = setmetatable({}, { __index = Observable })
-self.__index = self
+local Meta = setmetatable({}, { __index = Observable })
+Meta.__index = Meta
 
-function self.new(Promise)
-	-- upvalues: Observable (copy), self (copy), Set (copy), Sub (copy), PromiseModule (copy), IterateObserversSafelyFunction (copy), Boolean (copy)
+function Meta.new(Promise)
+	-- upvalues: Observable (copy), Meta (copy), Set (copy), Sub (copy), PromiseModule (copy), IterateObserversSafelyFunction (copy), Boolean (copy), isPromiseLike (copy)
 	local v1 = nil
 	v1 = setmetatable(Observable.new(function(p1)
 		-- upvalues: v1 (ref)
@@ -29,7 +32,7 @@ function self.new(Promise)
 			-- upvalues: v1 (upval), p1 (copy)
 			return v1:removeObserver(p1)
 		end
-	end), self)
+	end), Meta)
 	v1.observers = Set.new()
 	v1.sub = Sub
 	v1.source = {}
@@ -73,7 +76,7 @@ function self.new(Promise)
 			end
 		end,
 		complete = function(_)
-			-- upvalues: v1 (ref), Boolean (upval), IterateObserversSafelyFunction (upval)
+			-- upvalues: v1 (ref), Boolean (upval), IterateObserversSafelyFunction (upval), isPromiseLike (upval)
 			if v1.sub ~= nil then
 				local Removed = table.remove(v1.sources, 1)
 				
@@ -86,15 +89,11 @@ function self.new(Promise)
 						v1:resolve(v1.latest[2])
 					end
 					IterateObserversSafelyFunction(v1.observers, "complete")
-					
-					return
-				elseif Boolean.toJSBoolean(Removed) and typeof(Removed.andThen) == "function" then
+				elseif isPromiseLike(Removed) then
 					Removed:andThen(function(Result)
 						-- upvalues: v1 (upval)
 						v1.sub = Result:subscribe(v1.handlers)
 					end)
-					
-					return
 				else
 					v1.sub = Removed:subscribe(v1.handlers)
 				end
@@ -114,7 +113,7 @@ function self.new(Promise)
 	if typeof(Promise) == "function" then
 		Promise = { Observable.new(Promise) }
 	end
-	if Boolean.toJSBoolean(Promise) and typeof(Promise.andThen) == "function" then
+	if isPromiseLike(Promise) then
 		Promise:andThen(function(Result)
 			-- upvalues: v1 (ref)
 			v1:start(Result)
@@ -128,17 +127,15 @@ function self.new(Promise)
 	return v1
 end
 
-function self:start(Promise)
+function Meta:start(Promise)
 	-- upvalues: Sub (copy), Array (copy)
 	if self.sub == Sub then
 		self.sources = Array.from(Promise)
 		self.handlers:complete()
-		
-		return
 	end
 end
 
-function self:deliverLastMessage(p1)
+function Meta:deliverLastMessage(p1)
 	-- upvalues: Boolean (copy)
 	if Boolean.toJSBoolean(self.latest) then
 		local LatestEntry = self.latest[1]
@@ -153,7 +150,7 @@ function self:deliverLastMessage(p1)
 	end
 end
 
-function self:addObserver(p1)
+function Meta:addObserver(p1)
 	if not self.observers:has(p1) then
 		self:deliverLastMessage(p1)
 		self.observers:add(p1)
@@ -161,7 +158,7 @@ function self:addObserver(p1)
 	end
 end
 
-function self:removeObserver(p1, p2)
+function Meta:removeObserver(p1, p2)
 	-- upvalues: Error (copy)
 	if self.observers:delete(p1) then
 		self.addCount -= 1
@@ -172,7 +169,7 @@ function self:removeObserver(p1, p2)
 	end
 end
 
-function self:cleanup(Callback)
+function Meta:cleanup(Callback)
 	local Flag = false
 	local v1 = nil
 	
@@ -191,17 +188,17 @@ function self:cleanup(Callback)
 	self.addCount = AddCount
 end
 
-function self.of(...)
-	-- upvalues: Observable (copy), self (copy)
-	return Observable.of(self, ...)
+function Meta.of(...)
+	-- upvalues: Observable (copy), Meta (copy)
+	return Observable.of(Meta, ...)
 end
 
-function self.from(...)
-	-- upvalues: Observable (copy), self (copy)
-	return Observable.from(self, ...)
+function Meta.from(...)
+	-- upvalues: Observable (copy), Meta (copy)
+	return Observable.from(Meta, ...)
 end
 
-local ConcastModule = { Concast = self }
-FixObservableSubclassFunction(self)
+local Module = { Concast = Meta }
+FixObservableSubclassFunction(Meta)
 
-return ConcastModule
+return Module

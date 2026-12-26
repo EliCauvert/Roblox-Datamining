@@ -1,27 +1,30 @@
-﻿local _ = require(script:FindFirstAncestor("CommonMark").renderer.html.UrlSanitizer)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local _ = require(script:FindFirstAncestor("CommonMark").renderer.html.UrlSanitizer)
 local ByteFunction = string.byte
 local GsubFunction = string.gsub
 local LowerFunction = string.lower
 local SubFunction = string.sub
-local DefaultUrlSanitizerModule = {}
-DefaultUrlSanitizerModule.__index = DefaultUrlSanitizerModule
+local Module = {}
+Module.__index = Module
 
-function DefaultUrlSanitizerModule.new()
-	-- upvalues: DefaultUrlSanitizerModule (copy)
-	return DefaultUrlSanitizerModule.newCollection({ "http", "https", "mailto", "data" })
+function Module.new()
+	-- upvalues: Module (copy)
+	return Module.newCollection({ "http", "https", "mailto", "data" })
 end
 
-function DefaultUrlSanitizerModule.newCollection(List)
-	-- upvalues: DefaultUrlSanitizerModule (copy)
+function Module.newCollection(List)
+	-- upvalues: Module (copy)
 	local _protocols = {}
 	
-	for _, value in ipairs(List) do
-		_protocols[value] = true
+	for _, Value in ipairs(List) do
+		_protocols[Value] = true
 	end
-	return (setmetatable({ _protocols = _protocols }, DefaultUrlSanitizerModule))
+	return (setmetatable({ _protocols = _protocols }, Module))
 end
 
-function DefaultUrlSanitizerModule:sanitizeLinkUrl(p1)
+function Module:sanitizeLinkUrl(p1)
 	-- upvalues: ByteFunction (copy), GsubFunction (copy), LowerFunction (copy), SubFunction (copy)
 	local StripHtmlSpacesResult = self:stripHtmlSpaces(p1)
 	
@@ -34,20 +37,20 @@ function DefaultUrlSanitizerModule:sanitizeLinkUrl(p1)
 		end
 		if ByteResult ~= 58 then
 			continue
-		elseif self._protocols[GsubFunction(LowerFunction((SubFunction(StripHtmlSpacesResult, 1, i))), "K", "k")] then
-			break
-		else
-			return ""
 		end
+		local v1 = GsubFunction(LowerFunction((SubFunction(StripHtmlSpacesResult, 1, i))), "K", "k")
+		
+		if self._protocols[v1] then break end
+		return ""
 	end
 	return StripHtmlSpacesResult
 end
 
-function DefaultUrlSanitizerModule:sanitizeImageUrl(p2)
+function Module:sanitizeImageUrl(p2)
 	return self:sanitizeLinkUrl(p2)
 end
 
-function DefaultUrlSanitizerModule.stripHtmlSpaces(p2, p3)
+function Module.stripHtmlSpaces(p2, p3)
 	-- upvalues: ByteFunction (copy), SubFunction (copy)
 	local Count = 0
 	local CountP6 = #p3
@@ -60,8 +63,8 @@ function DefaultUrlSanitizerModule.stripHtmlSpaces(p2, p3)
 	return if Count == 0 and CountP6 == #p3 then p3 else SubFunction(p3, Count + 1, CountP6)
 end
 
-function DefaultUrlSanitizerModule:isHtmlSpace(p4): boolean
+function Module:isHtmlSpace(p4): boolean
 	return p4 == 32 or (p4 == 9 or (p4 == 10 or (p4 == 12 or p4 == 13)))
 end
 
-return DefaultUrlSanitizerModule
+return Module

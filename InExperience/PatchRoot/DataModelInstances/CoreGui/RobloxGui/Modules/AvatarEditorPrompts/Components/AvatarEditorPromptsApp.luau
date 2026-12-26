@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
@@ -22,7 +25,7 @@ local LocalPlayer = game:GetService("Players").LocalPlayer
 local Parent = script.Parent.Parent
 local PromptTypeModule = require(Parent.PromptType)
 local ScreenSizeUpdatedModule = require(Parent.Actions.ScreenSizeUpdated)
-local config = {
+local Set = {
 	[Enum.UserInputType.Gamepad1] = true,
 	[Enum.UserInputType.Gamepad2] = true,
 	[Enum.UserInputType.Gamepad3] = true,
@@ -32,7 +35,7 @@ local config = {
 	[Enum.UserInputType.Gamepad7] = true,
 	[Enum.UserInputType.Gamepad8] = true
 }
-local config1 = {
+local Map = {
 	[PromptTypeModule.AllowInventoryReadAccess] = AllowInventoryReadAccessPromptModule,
 	[PromptTypeModule.SaveAvatar] = SaveAvatarPromptModule,
 	[PromptTypeModule.CreateOutfit] = CreateOutfitPromptModule,
@@ -50,9 +53,9 @@ AvatarEditorPromptsApp.validateProps = TModule.strictInterface({
 })
 
 function AvatarEditorPromptsApp.init(p1)
-	-- upvalues: config (copy), UserInputService (copy), RoactGamepadModule (copy)
+	-- upvalues: Set (copy), UserInputService (copy), RoactGamepadModule (copy)
 	p1:setState({
-		isGamepad = config[UserInputService:GetLastInputType()] or false
+		isGamepad = Set[UserInputService:GetLastInputType()] or false
 	})
 	
 	function p1.absoluteSizeChanged(Frame)
@@ -66,11 +69,11 @@ function AvatarEditorPromptsApp.init(p1)
 end
 
 function AvatarEditorPromptsApp.render(p1)
-	-- upvalues: config1 (copy), RoactModule (copy), ConnectionModule (copy), ExternalEventConnection (copy), UserInputService (copy), config (copy), RoactGamepadModule (copy)
+	-- upvalues: Map (copy), RoactModule (copy), ConnectionModule (copy), ExternalEventConnection (copy), UserInputService (copy), Set (copy), RoactGamepadModule (copy)
 	local Element = nil
 	
 	if p1.props.promptType then
-		local Entry = config1[p1.props.promptType]
+		local Entry = Map[p1.props.promptType]
 		
 		if Entry then
 			Element = RoactModule.createElement(Entry)
@@ -89,8 +92,8 @@ function AvatarEditorPromptsApp.render(p1)
 		LastInputTypeConnection = RoactModule.createElement(ExternalEventConnection, {
 			event = UserInputService.LastInputTypeChanged,
 			callback = function(p2)
-				-- upvalues: p1 (copy), config (upval)
-				p1:setState({ isGamepad = config[p2] or false })
+				-- upvalues: p1 (copy), Set (upval)
+				p1:setState({ isGamepad = Set[p2] or false })
 			end
 		}) or nil,
 		PromptFrame = RoactModule.createElement(RoactGamepadModule.Focusable.Frame, {
@@ -127,8 +130,6 @@ function AvatarEditorPromptsApp.didUpdate(p1, p2, p3)
 			p1.selectedGuiObject = GuiService.SelectedObject
 			GuiService.SelectedObject = nil
 			p1.focusController.captureFocus()
-			
-			return
 		else
 			p1.focusController.releaseFocus()
 			

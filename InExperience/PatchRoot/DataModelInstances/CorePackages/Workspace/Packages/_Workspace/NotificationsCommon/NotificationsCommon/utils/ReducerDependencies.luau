@@ -1,8 +1,15 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local LuaSocialLibrariesDepsModule = require(Parent.LuaSocialLibrariesDeps)
+local LumberyakModule = require(Parent.Lumberyak)
+local ShareLinksNetworkingModule = require(Parent.ShareLinksNetworking)
+local ShareLinksRoduxModule = require(Parent.ShareLinksRodux)
+local RoduxNetworking = LuaSocialLibrariesDepsModule.RoduxNetworking
 local HttpRequest = LuaSocialLibrariesDepsModule.httpRequest
-local ShareGameNetworking = require(Parent.Lumberyak).Logger.new(nil, "ShareGame"):new("ShareGame Networking")
-local ConfigResult = LuaSocialLibrariesDepsModule.RoduxNetworking.config({
+local ShareGameNetworking = LumberyakModule.Logger.new(nil, "ShareGame"):new("ShareGame Networking")
+local ConfigResult = RoduxNetworking.config({
 	keyPath = "NetworkStatus",
 	networkImpl = HttpRequest.config({
 		requestFunction = function(p1, p2, p3)
@@ -20,7 +27,7 @@ local ConfigResult = LuaSocialLibrariesDepsModule.RoduxNetworking.config({
 })
 
 return {
-	ShareLinksRodux = require(Parent.ShareLinksRodux).config({ keyPath = "ShareGame.ShareLinks" }),
+	ShareLinksRodux = ShareLinksRoduxModule.config({ keyPath = "ShareGame.ShareLinks" }),
 	RoduxNetworking = ConfigResult,
-	ShareLinksNetworking = require(Parent.ShareLinksNetworking).config({ roduxNetworking = ConfigResult })
+	ShareLinksNetworking = ShareLinksNetworkingModule.config({ roduxNetworking = ConfigResult })
 }

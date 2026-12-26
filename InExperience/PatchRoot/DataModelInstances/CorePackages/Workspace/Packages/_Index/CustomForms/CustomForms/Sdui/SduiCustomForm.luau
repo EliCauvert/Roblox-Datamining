@@ -1,4 +1,7 @@
-﻿local CustomForms = script:FindFirstAncestor("CustomForms")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local CustomForms = script:FindFirstAncestor("CustomForms")
 local Parent = CustomForms.Parent
 local Players = game:GetService("Players")
 local ReactModule = require(Parent.React)
@@ -9,7 +12,7 @@ local CustomFormSelectionModule = require(CustomForms.Form.CustomFormSelection)
 local SduiCustomFormDataModule = require(script.Parent.SduiCustomFormData)
 local _ = require(script.Parent.getSduiCustomFormVerticalRegistry)
 
-local function _()
+local function getViewerUserId() --[[ Line: 42 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: Players (copy)
 	local LocalPlayer = Players.LocalPlayer
 	local UserId = if LocalPlayer then LocalPlayer.UserId else nil
@@ -44,8 +47,6 @@ local function useResultsRefresh(DraftKeyResult, Callback, Delay, Current)
 						componentType = SduiCoreSystemModule.SduiComponentType.CustomForm,
 						message = tostring(Promise)
 					}, Current.appPage)
-					
-					return
 				end
 			end
 			
@@ -135,7 +136,7 @@ local function errorText(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: SduiCustomFormDataModule (copy), useResultsRefresh (copy), CustomFormSelectionModule (copy), errorText (copy), SduiCoreSystemModule (copy), ReactModule (copy), CustomFormContainerModule (copy), Players (copy)
+	-- upvalues: SduiCustomFormDataModule (copy), useResultsRefresh (copy), CustomFormSelectionModule (copy), errorText (copy), SduiCoreSystemModule (copy), ReactModule (copy), CustomFormContainerModule (copy), Players (copy), getViewerUserId (copy)
 	local Definition, Definition2 = SduiCustomFormDataModule.readDefinition(p1.formDefinition)
 	local HasViewerResponse = p1.viewerResponse ~= nil
 	useResultsRefresh(if Definition and HasViewerResponse then CustomFormSelectionModule.draftKey(Definition) else nil, p1.onRefreshResults, p1.resultsRefreshIntervalSeconds, p1.sduiContext)
@@ -147,8 +148,6 @@ return ReactModule.memo(function(p1)
 		local Results = if p1.results == nil then nil else SduiCustomFormDataModule.readResults(p1.results, Definition)
 		local OnSubmitFunction = p1.onSubmit
 		local SduiContext = p1.sduiContext
-		local LocalPlayer = Players.LocalPlayer
-		local UserId = if LocalPlayer then LocalPlayer.UserId else nil
 		
 		return ReactModule.createElement(CustomFormContainerModule, {
 			definition = Definition,
@@ -163,23 +162,23 @@ return ReactModule.memo(function(p1)
 			resultsSummary = p1.resultsSummary,
 			requiredErrorMessage = p1.requiredErrorMessage,
 			submissionErrorMessage = p1.submissionErrorMessage,
-			viewerUserId = if UserId and UserId > 0 then UserId else nil,
+			viewerUserId = getViewerUserId(),
 			onSubmit = if type(OnSubmitFunction) == "function" then function(p2, p3)
 				-- upvalues: Definition (copy), OnSubmitFunction (copy), SduiContext (copy), SduiCoreSystemModule (upval)
 				local FieldTypes = {}
 				
-				for _, section in Definition.sections do
-					for _, field in section.fields do
-						FieldTypes[field.fieldId] = field.fieldType
+				for _, Section in Definition.sections do
+					for _, Field in Section.fields do
+						FieldTypes[Field.fieldId] = Field.fieldType
 					end
 				end
 				local Answers = {}
 				
-				for _, answer in p2.answers do
+				for _, Answer in p2.answers do
 					table.insert(Answers, {
-						fieldId = answer.fieldId,
-						fieldType = FieldTypes[answer.fieldId],
-						optionIds = answer.optionIds
+						fieldId = Answer.fieldId,
+						fieldType = FieldTypes[Answer.fieldId],
+						optionIds = Answer.optionIds
 					})
 				end
 				local Success, Result = pcall(OnSubmitFunction, nil, p3, { response = { answers = Answers } })

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local SignalsModule = require(Parent1.Signals)
@@ -39,29 +42,29 @@ return ReactModule.memo(function(p1)
 	if Players then
 		local OrderResult = TeamEntry.order(false)
 		local UserId = nil
-		local v1 = 1e999
+		local A = math.huge
 		
 		for Player in pairs(UseSignalStateResult) do
 			local PlayerEntry = p1.leaderboardStore.getPlayerEntry(Player, false)
 			local OrderResult1 = if PlayerEntry then PlayerEntry.order(false) else 0
-			local IsUserIdAbove: boolean = OrderResult1 == v1 and (UserId ~= nil and UserId > Player.UserId)
+			local IsUserIdAbove: boolean = OrderResult1 == A and (UserId ~= nil and UserId > Player.UserId)
 			
-			if OrderResult1 < v1 or IsUserIdAbove then
-				v1 = OrderResult1
+			if OrderResult1 < A or IsUserIdAbove then
+				A = OrderResult1
 				UserId = Player.UserId
 			end
 		end
-		for Player1 in pairs(UseSignalStateResult) do
-			Elements[`Player_{Player1.UserId}`] = ReactModule.createElement(EntryViewModule, {
-				player = Player1,
+		for Player in pairs(UseSignalStateResult) do
+			Elements[`Player_{Player.UserId}`] = ReactModule.createElement(EntryViewModule, {
+				player = Player,
 				leaderboardStore = p1.leaderboardStore,
 				statColumns = p1.statColumns,
 				statWidth = p1.statWidth,
 				teamOrder = OrderResult,
 				onActivated = p1.onActivated,
 				rowHeight = p1.rowHeight,
-				isCurrentUser = p1.localPlayer ~= nil and Player1 == p1.localPlayer,
-				rowRefForward = if Player1.UserId == UserId then p1.firstRowRefForward else nil
+				isCurrentUser = p1.localPlayer ~= nil and Player == p1.localPlayer,
+				rowRefForward = if Player.UserId == UserId then p1.firstRowRefForward else nil
 			})
 		end
 	end

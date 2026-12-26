@@ -1,10 +1,14 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local DashModule = require(Parent1.Dash)
 local ReactModule = require(Parent1.React)
+local RoactUtilsModule = require(Parent1.RoactUtils)
 local RobloxAppHooksModule = require(Parent1.RobloxAppHooks)
 local UIBloxModule = require(Parent1.UIBlox)
-local UseEffectOnceFunction = require(Parent1.RoactUtils).Hooks.useEffectOnce
+local UseEffectOnceFunction = RoactUtilsModule.Hooks.useEffectOnce
 local UseScreenSizeFunction = RobloxAppHooksModule.useScreenSize
 local GridView = UIBloxModule.App.Grid.GridView
 local GalleryActionContainerModule = require(Parent.Components.CapturesGallery.GalleryActionContainer)
@@ -12,28 +16,30 @@ local GalleryItemModule = require(Parent.Components.CapturesGallery.GalleryItem)
 local ShowMoreButtonModule = require(Parent.Components.Common.ShowMoreButton)
 local _ = require(Parent.Types)
 
-local function _(p1: number): number
-	return (math.clamp(math.floor(p1 / 120), 1, 4))
+local function getItemsPerRow(X: number): number --[[ Line: 40 | Recovered 6 calls inlined by the compiler ]]
+	return (math.clamp(math.floor(X / 120), 1, 4))
 end
 
-local _ = function(p1, p2: number): Vector2
-	local ClampedValue = math.clamp(math.floor(p2 / 120), 1, 4)
-	local v1 = p2 - 4 * (ClampedValue - 1)
-	local Smallest = math.min(v1 / ClampedValue, v1)
+local function getGalleryItemSize(Scale, A: number): Vector2
+	-- upvalues: getItemsPerRow (copy)
+	local ItemsPerRow: number = getItemsPerRow(A)
+	local B = A - 4 * (ItemsPerRow - 1)
+	local Smallest = math.min(B / ItemsPerRow, B)
 	
-	return Vector2.new(math.floor(Smallest), (math.floor(Smallest * p1)))
+	return Vector2.new(math.floor(Smallest), (math.floor(Smallest * Scale)))
 end
 
-local _ = function(p1: number, p2: number, Vector): number
-	if p1 <= 0 then
+local function getItemsPerPage(YDelta: number, X: number, ItemSize): number --[[ Line: 54 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: getItemsPerRow (copy)
+	if YDelta <= 0 then
 		return 0
 	end
-	local Floored = math.floor(p1 / Vector.Y)
+	local FlooredYDelta = math.floor(YDelta / ItemSize.Y)
 	
-	if p1 < Vector.Y * Floored + (Floored - 1) * 4 then
-		Floored -= 1
+	if YDelta < ItemSize.Y * FlooredYDelta + (FlooredYDelta - 1) * 4 then
+		FlooredYDelta -= 1
 	end
-	return (math.max(Floored * math.clamp(math.floor(p2 / 120), 1, 4), 8))
+	return (math.max(FlooredYDelta * getItemsPerRow(X), 8))
 end
 
 local function renderGalleryItem(Capture, CaptureIndex)
@@ -42,7 +48,7 @@ local function renderGalleryItem(Capture, CaptureIndex)
 end
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), UseScreenSizeFunction (copy), UseEffectOnceFunction (copy), DashModule (copy), GalleryActionContainerModule (copy), GridView (copy), renderGalleryItem (copy), ShowMoreButtonModule (copy)
+	-- upvalues: ReactModule (copy), UseScreenSizeFunction (copy), UseEffectOnceFunction (copy), DashModule (copy), GalleryActionContainerModule (copy), GridView (copy), renderGalleryItem (copy), ShowMoreButtonModule (copy), getItemsPerRow (copy), getItemsPerPage (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.new(0, 0))
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
 	local UseScreenSizeResult = UseScreenSizeFunction()
@@ -52,59 +58,37 @@ return function(Frame)
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(Frame.AbsoluteSize)
 	end, {})
-	local ClampedValue = math.clamp(UseScreenSizeResult.Y / UseScreenSizeResult.X, 0.42857142857142855, 1)
+	local ClampedY = math.clamp(UseScreenSizeResult.Y / UseScreenSizeResult.X, 0.42857142857142855, 1)
 	local YDelta = UseStateResult.Y - 12 - 40 - 36
 	local X: number = UseStateResult.X
-	local ClampedValue1 = math.clamp(math.floor(X / 120), 1, 4)
-	local XDelta = X - 4 * (ClampedValue1 - 1)
-	local Smallest = math.min(XDelta / ClampedValue1, XDelta)
-	local _Vector2 = Vector2.new(math.floor(Smallest), (math.floor(Smallest * ClampedValue)))
-	local Largest = nil
-	
-	if YDelta <= 0 then
-		Largest = 0
-	else
-		local Floored = math.floor(YDelta / _Vector2.Y)
-		
-		if YDelta < _Vector2.Y * Floored + (Floored - 1) * 4 then
-			Floored -= 1
-		end
-		Largest = math.max(Floored * math.clamp(math.floor(X / 120), 1, 4), 8)
-	end
-	if UseStateResult1 > Largest then
+	local ItemsPerRow: number = getItemsPerRow(X)
+	local XDelta = X - 4 * (ItemsPerRow - 1)
+	local Smallest = math.min(XDelta / ItemsPerRow, XDelta)
+	local _Vector2 = Vector2.new(math.floor(Smallest), (math.floor(Smallest * ClampedY)))
+	local ItemsPerPage: number = getItemsPerPage(YDelta, X, _Vector2)
+	if UseStateResult1 > ItemsPerPage then
 		local XDelta1 = X - 9
-		local ClampedValue2 = math.clamp(math.floor(XDelta1 / 120), 1, 4)
-		local XDeltaDelta = XDelta1 - 4 * (ClampedValue2 - 1)
-		local Smallest1 = math.min(XDeltaDelta / ClampedValue2, XDeltaDelta)
-		_Vector2 = Vector2.new(math.floor(Smallest1), (math.floor(Smallest1 * ClampedValue)))
-		local Largest1 = nil
-		
-		if YDelta <= 0 then
-			Largest1 = 0
-		else
-			local Floored = math.floor(YDelta / _Vector2.Y)
-			
-			if YDelta < _Vector2.Y * Floored + (Floored - 1) * 4 then
-				Floored -= 1
-			end
-			Largest1 = math.max(Floored * math.clamp(math.floor(XDelta1 / 120), 1, 4), 8)
-		end
-		Largest = Largest1
+		local ItemsPerRow1: number = getItemsPerRow(XDelta1)
+		local XDeltaDelta = XDelta1 - 4 * (ItemsPerRow1 - 1)
+		local Smallest1 = math.min(XDeltaDelta / ItemsPerRow1, XDeltaDelta)
+		_Vector2 = Vector2.new(math.floor(Smallest1), (math.floor(Smallest1 * ClampedY)))
+		local ItemsPerPage1: number = getItemsPerPage(YDelta, XDelta1, _Vector2)
+		ItemsPerPage = ItemsPerPage1
 	end
 	UseEffectOnceFunction(function()
-		-- upvalues: UseStateResult2_1 (copy), Largest (ref)
-		UseStateResult2_1(Largest)
-	end, Largest ~= 0)
+		-- upvalues: UseStateResult2_1 (copy), ItemsPerPage (ref)
+		UseStateResult2_1(ItemsPerPage)
+	end, ItemsPerPage ~= 0)
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult1 (copy), Largest (ref), UseStateResult2_1 (copy)
-		if UseStateResult1 < Largest then
-			UseStateResult2_1(Largest)
+		-- upvalues: UseStateResult1 (copy), ItemsPerPage (ref), UseStateResult2_1 (copy)
+		if UseStateResult1 < ItemsPerPage then
+			UseStateResult2_1(ItemsPerPage)
 		end
 	end, { UseStateResult })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2_1 (copy), UseStateResult1 (copy), Largest (ref)
-		UseStateResult2_1(UseStateResult1 + Largest)
-	end, { UseStateResult1, Largest })
+		-- upvalues: UseStateResult2_1 (copy), UseStateResult1 (copy), ItemsPerPage (ref)
+		UseStateResult2_1(UseStateResult1 + ItemsPerPage)
+	end, { UseStateResult1, ItemsPerPage })
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Frame (copy), UseStateResult1 (copy), DashModule (upval)
 		return DashModule.slice(Frame.captures, 1, (math.min(#Frame.captures, UseStateResult1)))

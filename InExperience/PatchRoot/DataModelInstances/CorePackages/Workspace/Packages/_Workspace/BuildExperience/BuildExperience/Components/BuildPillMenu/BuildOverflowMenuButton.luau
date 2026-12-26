@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 21.5ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local UserInputService = game:GetService("UserInputService")
 local FoundationModule = require(Parent.Foundation)
@@ -42,32 +45,32 @@ local _ = require(BuildExperience.Stores.GetBuildOverflowMenuStore.createBuildOv
 local ReleaseAnyFocusModule = require(Parent.BuildExperiencePlaytestLaunch.releaseAnyFocus)
 local BuildOverflowMenuWidth = game:DefineFastInt("BuildOverflowMenuWidth", 172)
 
-local function _(p1, p2)
+local function isItemPermitted(p1, p2) --[[ Line: 68 | Recovered 1 call inlined by the compiler ]]
 	return p2 == nil or p1.requiredPermission == nil or p2[p1.requiredPermission]
 end
 
-local _ = function(p1, p2)
-	return if p1.getText == nil then p1.text else p1.getText(p2)
+local function getSourceText(p1, UseMemoResult) --[[ Line: 109 | Recovered 1 call inlined by the compiler ]]
+	return if p1.getText == nil then p1.text else p1.getText(UseMemoResult)
 end
 
-local function sendOverflowMenuEvent(p1, Target, Item)
+local function sendOverflowMenuEvent(Str, Target, Item)
 	-- upvalues: SendBuildExperienceEventModule (copy)
-	local config = {
+	local Data = {
 		isInExperience = if game.GameId == 0 then "false" else "true"
 	}
 	
 	if Item ~= nil then
-		config.item = Item
+		Data.item = Item
 	end
-	SendBuildExperienceEventModule(p1, {
+	SendBuildExperienceEventModule(Str, {
 		universeId = Target.universeId,
 		placeId = Target.placeId,
 		conversationId = Target.sessionId
-	}, config)
+	}, Data)
 end
 
 return function(p1)
-	-- upvalues: UseScaledValueFunction (copy), BuildOverflowMenuWidth (copy), UseOpenWebViewFunction (copy), ReactModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseExperienceShareFlowModule (copy), UseSharePublishedExperienceFunction (copy), FFlagEnableBuildAdPromotionModule (copy), UseGetAdCampaignEligibilityModule (copy), AdCampaignEligibilityUtilsModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), UseLocalizationFunction (copy), UseCreatorCreditMenuItemFunction (copy), BadgeVariant (copy), StatusIndicatorVariant (copy), UserInputService (copy), FFlagBuildExperienceOverflowMenuTelemetryModule (copy), sendOverflowMenuEvent (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), DeveloperProducts (copy), LocalizationStringsModule (copy), ReleaseAnyFocusModule (copy), FFlagBuildExperiencePrivateInvitesModule (copy), LeaveExperienceModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), VersionHistoryContainerModule (copy), IconButton (copy), ButtonVariant (copy), InputSize (copy), Menu (copy), PopoverSide (copy), PopoverAlign (copy), View (copy), StatusIndicator (copy), ExperienceShareOverlaysModule (copy), FriendsOnlyShareDialogModule (copy)
+	-- upvalues: UseScaledValueFunction (copy), BuildOverflowMenuWidth (copy), UseOpenWebViewFunction (copy), ReactModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseExperienceShareFlowModule (copy), UseSharePublishedExperienceFunction (copy), FFlagEnableBuildAdPromotionModule (copy), UseGetAdCampaignEligibilityModule (copy), AdCampaignEligibilityUtilsModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), UseLocalizationFunction (copy), UseCreatorCreditMenuItemFunction (copy), BadgeVariant (copy), StatusIndicatorVariant (copy), UserInputService (copy), FFlagBuildExperienceOverflowMenuTelemetryModule (copy), sendOverflowMenuEvent (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), DeveloperProducts (copy), LocalizationStringsModule (copy), ReleaseAnyFocusModule (copy), FFlagBuildExperiencePrivateInvitesModule (copy), LeaveExperienceModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), VersionHistoryContainerModule (copy), IconButton (copy), ButtonVariant (copy), InputSize (copy), Menu (copy), PopoverSide (copy), PopoverAlign (copy), View (copy), StatusIndicator (copy), ExperienceShareOverlaysModule (copy), FriendsOnlyShareDialogModule (copy), getSourceText (copy), isItemPermitted (copy)
 	local UseScaledValueResult = UseScaledValueFunction(BuildOverflowMenuWidth)
 	local UseOpenWebViewResult = UseOpenWebViewFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -119,13 +122,13 @@ return function(p1)
 	local TrailingTexts = {}
 	
 	if UseMemoResult ~= nil then
-		for _, value in UseItemsResult do
-			for _, item in value.items do
-				TrailingTexts[item.id] = if item.getText == nil then item.text else item.getText(UseMemoResult)
-				local TrailingText = if item.getTrailingText == nil then nil else item.getTrailingText(UseMemoResult)
+		for _, Value in UseItemsResult do
+			for _, Item in Value.items do
+				TrailingTexts[Item.id] = getSourceText(Item, UseMemoResult)
+				local TrailingText = if Item.getTrailingText == nil then nil else Item.getTrailingText(UseMemoResult)
 				
 				if TrailingText ~= nil then
-					TrailingTexts[item.id .. ":trailing"] = TrailingText
+					TrailingTexts[Item.id .. ":trailing"] = TrailingText
 				end
 			end
 		end
@@ -133,12 +136,12 @@ return function(p1)
 	local UseLocalizationResult = UseLocalizationFunction(TrailingTexts)
 	local UseCreatorCreditMenuItemResult = UseCreatorCreditMenuItemFunction({ onOpenCreatorCreditPage = p1.onOpenCreatorCreditPage })
 	
-	local function _(p2)
+	local function getItemText(p2) --[[ Line: 234 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseLocalizationResult (copy)
 		return UseLocalizationResult[p2.id]
 	end
 	
-	local _ = function(p2)
+	local function getItemTrailing(p2) --[[ Line: 240 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseMemoResult (copy), UseLocalizationResult (copy), BadgeVariant (upval)
 		return if p2.getTrailingText == nil then nil elseif p2.getTrailingText(UseMemoResult) == nil then nil else {
 			type = "Badge",
@@ -147,11 +150,141 @@ return function(p1)
 		}
 	end
 	
+	local function buildMenuItems()
+		-- upvalues: IsIsDisabled (copy), UseMemoResult (copy), UseItemsResult (copy), UseGamePermissionsModuleResult (ref), UseLocalizationResult (copy), FFlagBuildExperienceSuggestedContentRatingModule (upval), NoUseGamePermissionsModuleResult (copy), StatusIndicatorVariant (upval), BadgeVariant (upval), HasOnOpenCreatorCreditPage (copy), UseCreatorCreditMenuItemResult (copy), getItemText (copy), getItemTrailing (copy), isItemPermitted (upval)
+		local List = {}
+		
+		if not IsIsDisabled then
+			if UseMemoResult ~= nil then
+				for _, Value in UseItemsResult do
+					local Config = { items = {} }
+					
+					for _, Item in Value.items do
+						local UseGamePermissionsModuleResult1 = UseGamePermissionsModuleResult
+						table.insert(Config.items, {
+							id = Item.id,
+							text = getItemText(Item),
+							icon = Item.icon,
+							isDisabled = not isItemPermitted(Item, UseGamePermissionsModuleResult1) or (if Item.isDisabled == nil then nil else Item.isDisabled(UseMemoResult)),
+							trailing = if FFlagBuildExperienceSuggestedContentRatingModule and NoUseGamePermissionsModuleResult and Item.id == "publish" then {
+								type = "StatusIndicator",
+								variant = StatusIndicatorVariant.Emphasis
+							} else getItemTrailing(Item)
+						})
+					end
+					table.insert(List, Config)
+				end
+			end
+			if HasOnOpenCreatorCreditPage then
+				table.insert(List, { items = { UseCreatorCreditMenuItemResult.item } })
+			end
+		end
+		return List
+	end
+	
+	local Items = buildMenuItems()
 	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: IsIsDisabled (copy), UserInputService (upval), FFlagBuildExperienceOverflowMenuTelemetryModule (upval), UseStateResult (copy), sendOverflowMenuEvent (upval), p1 (copy), UseStateResult2 (copy)
+		if IsIsDisabled then return end
+		local FocusedTextBox = UserInputService:GetFocusedTextBox()
+		
+		if FocusedTextBox then
+			FocusedTextBox:ReleaseFocus()
+		end
+		if FFlagBuildExperienceOverflowMenuTelemetryModule and not UseStateResult then
+			sendOverflowMenuEvent("OVERFLOW_MENU_OPEN", p1.target)
+		end
+		UseStateResult2(function(p2): boolean
+			return not p2
+		end)
+		
+		if p1.onActivated then
+			p1.onActivated()
+		end
+	end, {
+		IsIsDisabled,
+		p1.onActivated,
+		if FFlagBuildExperienceOverflowMenuTelemetryModule then UseStateResult else nil,
+		if FFlagBuildExperienceOverflowMenuTelemetryModule then p1.target else nil
+	})
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy)
+		UseStateResult2(false)
+	end, {})
+	local UseResult2 = ReactModule.useCallback(function(Id)
+		-- upvalues: UserInputService (upval), FFlagBuildExperienceOverflowMenuTelemetryModule (upval), sendOverflowMenuEvent (upval), p1 (copy), HasOnOpenCreatorCreditPage (copy), UseCreatorCreditMenuItemResult (copy), UseStateResult2 (copy), UseMemoResult (copy), UseItemsResult (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), UseOpenWebViewResult (copy), DeveloperProducts (upval), LocalizationStringsModule (upval), ReleaseAnyFocusModule (upval), UseStateResult2_1 (copy), FFlagBuildExperiencePrivateInvitesModule (upval), OnShareFunction (copy), UseSharePublishedExperienceResult (copy), UseStateResult2_2 (copy), LeaveExperienceModule (upval)
+		local FocusedTextBox = UserInputService:GetFocusedTextBox()
+		
+		if FocusedTextBox then
+			FocusedTextBox:ReleaseFocus()
+		end
+		if FFlagBuildExperienceOverflowMenuTelemetryModule then
+			sendOverflowMenuEvent("OVERFLOW_MENU_ITEM_CLICK", p1.target, (tostring(Id)))
+		end
+		if HasOnOpenCreatorCreditPage and UseCreatorCreditMenuItemResult ~= nil and Id == UseCreatorCreditMenuItemResult.item.id then
+			UseCreatorCreditMenuItemResult.activate()
+			UseStateResult2(false)
+			
+			return
+		end
+		if UseMemoResult == nil then return end
+		for _, Value in UseItemsResult do
+			for _, Item in Value.items do
+				if Item.id == Id then
+					local OnActivatedResult = if Item.onActivated then Item.onActivated(UseMemoResult) else nil
+					
+					if OnActivatedResult ~= nil then
+						if OnActivatedResult.type == "openPage" then
+							if OnActivatedResult.page == "monetization" and not FFlagBuildExperienceMonetizationNativeUIModule then
+								UseOpenWebViewResult(DeveloperProducts({ universeId = UseMemoResult.universeId }), LocalizationStringsModule.GAME_CONFIGURATION_CREATOR_HUB)
+							elseif p1.onAction then
+								p1.onAction(OnActivatedResult)
+							end
+						elseif OnActivatedResult.type == "openInvitePicker" then
+							if p1.onAction then
+								p1.onAction(OnActivatedResult)
+							end
+						elseif OnActivatedResult.type == "openInviteManagement" then
+							if p1.onAction then
+								p1.onAction(OnActivatedResult)
+							end
+						elseif OnActivatedResult.type == "openGetUsers" then
+							if p1.onOpenGetUsersPage then
+								p1.onOpenGetUsersPage()
+							end
+						elseif OnActivatedResult.type == "openVersionHistory" then
+							ReleaseAnyFocusModule()
+							UseStateResult2_1(true)
+						elseif OnActivatedResult.type == "share" then
+							if FFlagBuildExperiencePrivateInvitesModule then
+								OnShareFunction()
+							elseif OnActivatedResult.placeId ~= nil then
+								UseSharePublishedExperienceResult(OnActivatedResult.placeId)
+							end
+						elseif OnActivatedResult.type == "confirmFriendsShare" then
+							UseStateResult2_2(OnActivatedResult.placeId)
+						elseif OnActivatedResult.type == "leaveExperience" then
+							UseStateResult2(false)
+							LeaveExperienceModule()
+							break
+						end
+					end
+					UseStateResult2(false)
+					break
+				end
+			end
+		end
+	end, {
+		UseItemsResult, UseMemoResult, UseOpenWebViewResult, p1.onAction,
+		p1.onOpenGetUsersPage, OnShareFunction, UseSharePublishedExperienceResult,
+		HasOnOpenCreatorCreditPage, UseCreatorCreditMenuItemResult,
+		if FFlagBuildExperienceOverflowMenuTelemetryModule then p1.target else nil
+	})
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_1 (copy)
 		UseStateResult2_1(false)
 	end, {})
-	local UseResult1 = if FFlagBuildPublishSheetReturnOnBackModule then ReactModule.useCallback(function()
+	local UseResult4 = if FFlagBuildPublishSheetReturnOnBackModule then ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_1 (copy), p1 (copy)
 		UseStateResult2_1(false)
 		
@@ -166,7 +299,7 @@ return function(p1)
 			})
 		end
 	end, { p1.onAction }) else nil
-	local UseResult2 = ReactModule.useCallback(function()
+	local UseResult5 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult3 (copy), UseStateResult2_2 (copy), UseSharePublishedExperienceResult (copy)
 		UseStateResult2_2(nil)
 		
@@ -174,7 +307,7 @@ return function(p1)
 			UseSharePublishedExperienceResult(UseStateResult3)
 		end
 	end, { UseStateResult3, UseSharePublishedExperienceResult })
-	local UseResult3 = ReactModule.useCallback(function()
+	local UseResult6 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_2 (copy)
 		UseStateResult2_2(nil)
 	end, {})
@@ -184,9 +317,9 @@ return function(p1)
 		universeId = p1.target.universeId,
 		placeId = p1.target.placeId,
 		sessionId = p1.target.sessionId,
-		onClose = UseResult,
-		onAgentRollbackStarted = UseResult,
-		onOpenPublish = if FFlagBuildPublishSheetReturnOnBackModule and p1.onAction ~= nil then UseResult1 else nil
+		onClose = UseResult3,
+		onAgentRollbackStarted = UseResult3,
+		onOpenPublish = if FFlagBuildPublishSheetReturnOnBackModule and p1.onAction ~= nil then UseResult4 else nil
 	}) else nil
 	local Element1 = ReactModule.createElement(IconButton, {
 		isCircular = true,
@@ -195,146 +328,18 @@ return function(p1)
 		variant = ButtonVariant.Utility,
 		size = InputSize.Medium,
 		isDisabled = IsIsDisabled,
-		onActivated = ReactModule.useCallback(function()
-			-- upvalues: IsIsDisabled (copy), UserInputService (upval), FFlagBuildExperienceOverflowMenuTelemetryModule (upval), UseStateResult (copy), sendOverflowMenuEvent (upval), p1 (copy), UseStateResult2 (copy)
-			if IsIsDisabled then return end
-			local FocusedTextBox = UserInputService:GetFocusedTextBox()
-			
-			if FocusedTextBox then
-				FocusedTextBox:ReleaseFocus()
-			end
-			if FFlagBuildExperienceOverflowMenuTelemetryModule and not UseStateResult then
-				sendOverflowMenuEvent("OVERFLOW_MENU_OPEN", p1.target)
-			end
-			UseStateResult2(function(p2): boolean
-				return not p2
-			end)
-			
-			if p1.onActivated then
-				p1.onActivated()
-			end
-		end, {
-			IsIsDisabled,
-			p1.onActivated,
-			if FFlagBuildExperienceOverflowMenuTelemetryModule then UseStateResult else nil,
-			if FFlagBuildExperienceOverflowMenuTelemetryModule then p1.target else nil
-		})
+		onActivated = UseResult
 	})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Menu = ReactModule.createElement(Menu, {
 			isOpen = UseStateResult and not IsIsDisabled,
-			items = (function()
-				-- upvalues: IsIsDisabled (copy), UseMemoResult (copy), UseItemsResult (copy), UseGamePermissionsModuleResult (ref), UseLocalizationResult (copy), FFlagBuildExperienceSuggestedContentRatingModule (upval), NoUseGamePermissionsModuleResult (copy), StatusIndicatorVariant (upval), BadgeVariant (upval), HasOnOpenCreatorCreditPage (copy), UseCreatorCreditMenuItemResult (copy)
-				local List = {}
-				
-				if not IsIsDisabled then
-					if UseMemoResult ~= nil then
-						for _, value in UseItemsResult do
-							local config = { items = {} }
-							
-							for _, item in value.items do
-								local UseGamePermissionsModuleResult1 = UseGamePermissionsModuleResult
-								table.insert(config.items, {
-									id = item.id,
-									text = UseLocalizationResult[item.id],
-									icon = item.icon,
-									isDisabled = not (UseGamePermissionsModuleResult1 == nil or item.requiredPermission == nil or UseGamePermissionsModuleResult1[item.requiredPermission]) or (if item.isDisabled == nil then nil else item.isDisabled(UseMemoResult)),
-									trailing = if FFlagBuildExperienceSuggestedContentRatingModule and NoUseGamePermissionsModuleResult and item.id == "publish" then {
-										type = "StatusIndicator",
-										variant = StatusIndicatorVariant.Emphasis
-									} elseif item.getTrailingText == nil then nil elseif item.getTrailingText(UseMemoResult) == nil then nil else {
-										type = "Badge",
-										text = UseLocalizationResult[item.id .. ":trailing"],
-										variant = BadgeVariant.Standard
-									}
-								})
-							end
-							table.insert(List, config)
-						end
-					end
-					if HasOnOpenCreatorCreditPage then
-						table.insert(List, { items = { UseCreatorCreditMenuItemResult.item } })
-					end
-				end
-				return List
-			end)(),
+			items = Items,
 			side = PopoverSide.Bottom,
 			size = InputSize.Large,
 			align = PopoverAlign.End,
-			onPressedOutside = ReactModule.useCallback(function()
-				-- upvalues: UseStateResult2 (copy)
-				UseStateResult2(false)
-			end, {}),
-			onActivated = ReactModule.useCallback(function(Id)
-				-- upvalues: UserInputService (upval), FFlagBuildExperienceOverflowMenuTelemetryModule (upval), sendOverflowMenuEvent (upval), p1 (copy), HasOnOpenCreatorCreditPage (copy), UseCreatorCreditMenuItemResult (copy), UseStateResult2 (copy), UseMemoResult (copy), UseItemsResult (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), UseOpenWebViewResult (copy), DeveloperProducts (upval), LocalizationStringsModule (upval), ReleaseAnyFocusModule (upval), UseStateResult2_1 (copy), FFlagBuildExperiencePrivateInvitesModule (upval), OnShareFunction (copy), UseSharePublishedExperienceResult (copy), UseStateResult2_2 (copy), LeaveExperienceModule (upval)
-				local FocusedTextBox = UserInputService:GetFocusedTextBox()
-				
-				if FocusedTextBox then
-					FocusedTextBox:ReleaseFocus()
-				end
-				if FFlagBuildExperienceOverflowMenuTelemetryModule then
-					sendOverflowMenuEvent("OVERFLOW_MENU_ITEM_CLICK", p1.target, (tostring(Id)))
-				end
-				if HasOnOpenCreatorCreditPage and UseCreatorCreditMenuItemResult ~= nil and Id == UseCreatorCreditMenuItemResult.item.id then
-					UseCreatorCreditMenuItemResult.activate()
-					UseStateResult2(false)
-					
-					return
-				end
-				if UseMemoResult == nil then return end
-				for _, value in UseItemsResult do
-					for _, item in value.items do
-						if item.id == Id then
-							local OnActivatedResult = if item.onActivated then item.onActivated(UseMemoResult) else nil
-							
-							if OnActivatedResult ~= nil then
-								if OnActivatedResult.type == "openPage" then
-									if OnActivatedResult.page == "monetization" and not FFlagBuildExperienceMonetizationNativeUIModule then
-										UseOpenWebViewResult(DeveloperProducts({ universeId = UseMemoResult.universeId }), LocalizationStringsModule.GAME_CONFIGURATION_CREATOR_HUB)
-									elseif p1.onAction then
-										p1.onAction(OnActivatedResult)
-									end
-								elseif OnActivatedResult.type == "openInvitePicker" then
-									if p1.onAction then
-										p1.onAction(OnActivatedResult)
-									end
-								elseif OnActivatedResult.type == "openInviteManagement" then
-									if p1.onAction then
-										p1.onAction(OnActivatedResult)
-									end
-								elseif OnActivatedResult.type == "openGetUsers" then
-									if p1.onOpenGetUsersPage then
-										p1.onOpenGetUsersPage()
-									end
-								elseif OnActivatedResult.type == "openVersionHistory" then
-									ReleaseAnyFocusModule()
-									UseStateResult2_1(true)
-								elseif OnActivatedResult.type == "share" then
-									if FFlagBuildExperiencePrivateInvitesModule then
-										OnShareFunction()
-									elseif OnActivatedResult.placeId ~= nil then
-										UseSharePublishedExperienceResult(OnActivatedResult.placeId)
-									end
-								elseif OnActivatedResult.type == "confirmFriendsShare" then
-									UseStateResult2_2(OnActivatedResult.placeId)
-								elseif OnActivatedResult.type == "leaveExperience" then
-									UseStateResult2(false)
-									LeaveExperienceModule()
-									break
-								end
-							end
-							UseStateResult2(false)
-							break
-						end
-					end
-				end
-			end, {
-				UseItemsResult, UseMemoResult, UseOpenWebViewResult, p1.onAction,
-				p1.onOpenGetUsersPage, OnShareFunction, UseSharePublishedExperienceResult,
-				HasOnOpenCreatorCreditPage, UseCreatorCreditMenuItemResult,
-				if FFlagBuildExperienceOverflowMenuTelemetryModule then p1.target else nil
-			}),
+			onPressedOutside = UseResult1,
+			onActivated = UseResult2,
 			LayoutOrder = p1.layoutOrder,
 			width = UDim.new(0, UseScaledValueResult)
 		}, if FFlagBuildExperienceSuggestedContentRatingModule then ReactModule.createElement(View, { tag = "auto-xy" }, {
@@ -354,7 +359,7 @@ return function(p1)
 			onConfirmFriends = UseExperienceShareFlowModuleResult.onConfirmFriends,
 			onConfirmPlaytesters = UseExperienceShareFlowModuleResult.onConfirmPlaytesters
 		}) else nil,
-		FriendsOnlyShareDialog = if FFlagBuildExperiencePrivateInvitesModule or UseStateResult3 == nil then nil else ReactModule.createElement(FriendsOnlyShareDialogModule, { onCancel = UseResult3, onShare = UseResult2 }),
+		FriendsOnlyShareDialog = if FFlagBuildExperiencePrivateInvitesModule or UseStateResult3 == nil then nil else ReactModule.createElement(FriendsOnlyShareDialogModule, { onCancel = UseResult6, onShare = UseResult5 }),
 		VersionHistory = Element
 	})
 end

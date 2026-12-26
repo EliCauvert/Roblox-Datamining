@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local Parent = script.Parent.Parent
 local LuaUtils = Parent.luaUtils
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -12,8 +15,9 @@ local DevAssertFunction = require(Parent.jsutils.devAssert).devAssert
 local KeyValMapFunction = require(Parent.jsutils.keyValMap).keyValMap
 local IsObjectLikeFunction = require(Parent.jsutils.isObjectLike).isObjectLike
 local ParseValueFunction = require(Parent.language.parser).parseValue
+local SchemaModule = require(Parent.type.schema)
 local DefinitionModule = require(Parent.type.definition)
-local GraphQLSchema = require(Parent.type.schema).GraphQLSchema
+local GraphQLSchema = SchemaModule.GraphQLSchema
 local GraphQLDirective = require(Parent.type.directives).GraphQLDirective
 local SpecifiedScalarTypes = require(Parent.type.scalars).specifiedScalarTypes
 local IntrospectionModule = require(Parent.type.introspection)
@@ -300,9 +304,9 @@ return {
 			return buildType(p3)
 		end)
 		
-		for _, value in ipairs(Array.concat(SpecifiedScalarTypes, IntrospectionTypes)) do
-			if v1:get(value.name) then
-				v1:set(value.name, value)
+		for _, Value in ipairs(Array.concat(SpecifiedScalarTypes, IntrospectionTypes)) do
+			if v1:get(Value.name) then
+				v1:set(Value.name, Value)
 			end
 		end
 		return GraphQLSchema.new({

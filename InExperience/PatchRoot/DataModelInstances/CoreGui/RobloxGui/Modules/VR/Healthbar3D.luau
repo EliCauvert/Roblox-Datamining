@@ -1,4 +1,7 @@
-﻿local _Color3 = Color3.new(0.8941176470588236, 0.9254901960784314, 0.9647058823529412)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.3ms ]]
+
+local _Color3 = Color3.new(0.8941176470588236, 0.9254901960784314, 0.9647058823529412)
 local _Color3_1 = Color3.new(1, 0.10980392156862745, 0)
 local _Color3_2 = Color3.new(0.9803921568627451, 0.9215686274509803, 0)
 local _Color3_3 = Color3.new(0.10588235294117647, 0.9882352941176471, 0.4196078431372549)
@@ -42,51 +45,51 @@ PlayerName.TextXAlignment = Enum.TextXAlignment.Left
 PlayerName.Size = UDim2.new(1, 0, 0, 14)
 PlayerName.Parent = HealthbarContainer
 
-local function _(p1): Vector3
-	return (Vector3.new(p1.r, p1.g, p1.b))
+local function Color3ToVec3(ImageColor): Vector3 --[[ Line: 67 | Recovered 3 calls inlined by the compiler ]]
+	return (Vector3.new(ImageColor.r, ImageColor.g, ImageColor.b))
 end
 
 local function FindChildOfType(Character, ClassName)
-	for _, child in pairs(Character:GetChildren()) do
-		if child:IsA(ClassName) then
-			return child
+	for _, Child in pairs(Character:GetChildren()) do
+		if Child:IsA(ClassName) then
+			return Child
 		end
 	end
 end
 
-local config = {
-	[Vector3.new(_Color3_1.r, _Color3_1.g, _Color3_1.b)] = 0.1,
-	[Vector3.new(_Color3_2.r, _Color3_2.g, _Color3_2.b)] = 0.5,
-	[Vector3.new(_Color3_3.r, _Color3_3.g, _Color3_3.b)] = 0.8
+local Map = {
+	[Color3ToVec3(_Color3_1)] = 0.1,
+	[Color3ToVec3(_Color3_2)] = 0.5,
+	[Color3ToVec3(_Color3_3)] = 0.8
 }
 
 local function HealthbarColorTransferFunction(HealthRatio: number)
-	-- upvalues: _Color3_1 (copy), _Color3_3 (copy), config (copy)
+	-- upvalues: _Color3_1 (copy), _Color3_3 (copy), Map (copy)
 	if HealthRatio <= 0.1 then
 		return _Color3_1
 	end
 	if HealthRatio >= 0.8 then
 		return _Color3_3
 	end
-	local Total: vector = vector.create(0, 0, 0)
+	local Total: vector = Vector3.new(0, 0, 0)
 	local Total1 = 0
 	
-	for i, value in pairs(config) do
-		local HealthRatioDelta = HealthRatio - value
+	for i, Value in pairs(Map) do
+		local HealthRatioDelta = HealthRatio - Value
 		
 		if HealthRatioDelta == 0 then
 			return Color3.new(i.x, i.y, i.z)
 		end
-		local Amount = 1 / (HealthRatioDelta * HealthRatioDelta)
-		Total += Amount * i
-		Total1 += Amount
+		local A = 1 / (HealthRatioDelta * HealthRatioDelta)
+		Total += A * i
+		Total1 += A
 	end
 	local TotalRatio: vector = Total / Total1
 	
 	return Color3.new(TotalRatio.x, TotalRatio.y, TotalRatio.z)
 end
 
-local _ = function(Humanoid: Humanoid)
+local function UpdateHealth(Humanoid: Humanoid) --[[ Line: 113 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: HealthbarFill (copy), HealthbarColorTransferFunction (copy)
 	local HealthRatio = Humanoid.Health / Humanoid.MaxHealth
 	
@@ -101,7 +104,7 @@ local HealthChangedConnection = nil
 local AncestryChangedConnection = nil
 
 local function RegisterHumanoid(Humanoid: Humanoid)
-	-- upvalues: AncestryChangedConnection (ref), HealthChangedConnection (ref), Players (copy), RegisterHumanoid (copy), HealthbarFill (copy), HealthbarColorTransferFunction (copy)
+	-- upvalues: AncestryChangedConnection (ref), HealthChangedConnection (ref), Players (copy), RegisterHumanoid (copy), HealthbarFill (copy), HealthbarColorTransferFunction (copy), UpdateHealth (copy)
 	if AncestryChangedConnection then
 		AncestryChangedConnection:disconnect()
 		AncestryChangedConnection = nil
@@ -120,22 +123,10 @@ local function RegisterHumanoid(Humanoid: Humanoid)
 			end
 		end)
 		HealthChangedConnection = Humanoid.HealthChanged:connect(function()
-			-- upvalues: Humanoid (copy), HealthbarFill (upval), HealthbarColorTransferFunction (upval)
-			local HealthRatio = Humanoid.Health / Humanoid.MaxHealth
-			
-			if HealthRatio ~= HealthRatio then
-				HealthRatio = 1
-			end
-			HealthbarFill.ImageColor3 = HealthbarColorTransferFunction(HealthRatio)
-			HealthbarFill.Size = UDim2.new(HealthRatio, 0, 1, 0)
+			-- upvalues: Humanoid (copy), HealthbarFill (upval), HealthbarColorTransferFunction (upval), UpdateHealth (upval)
+			UpdateHealth(Humanoid)
 		end)
-		local HealthRatio = Humanoid.Health / Humanoid.MaxHealth
-		
-		if HealthRatio ~= HealthRatio then
-			HealthRatio = 1
-		end
-		HealthbarFill.ImageColor3 = HealthbarColorTransferFunction(HealthRatio)
-		HealthbarFill.Size = UDim2.new(HealthRatio, 0, 1, 0)
+		UpdateHealth(Humanoid)
 	end
 end
 
@@ -150,7 +141,7 @@ end
 
 local ChildAddedConnection = nil
 
-local function OnCharacterAdded(Character)
+local function OnCharacterAdded(Character) --[[ Line: 154 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: FindChildOfType (copy), RegisterHumanoid (copy), ChildAddedConnection (ref), OnCharacterChildAdded (copy)
 	local Humanoid = FindChildOfType(Character, "Humanoid")
 	
@@ -164,23 +155,14 @@ local function OnCharacterAdded(Character)
 	ChildAddedConnection = Character.ChildAdded:connect(OnCharacterChildAdded)
 end
 
-local _ = function(Player: Player)
+local function OnPlayerAdded(Player: Player)
 	-- upvalues: PlayerName (copy), OnCharacterAdded (copy), FindChildOfType (copy), RegisterHumanoid (copy), ChildAddedConnection (ref), OnCharacterChildAdded (copy)
 	PlayerName.Text = Player.Name
 	Player.CharacterAdded:connect(OnCharacterAdded)
 	
 	if Player.Character then
 		local Character = Player.Character
-		local Humanoid = FindChildOfType(Character, "Humanoid")
-		
-		if Humanoid then
-			RegisterHumanoid(Humanoid)
-		end
-		if ChildAddedConnection then
-			ChildAddedConnection:disconnect()
-			ChildAddedConnection = nil
-		end
-		ChildAddedConnection = Character.ChildAdded:connect(OnCharacterChildAdded)
+		OnCharacterAdded(Character)
 	end
 end
 
@@ -191,16 +173,7 @@ if Players.LocalPlayer then
 	
 	if LocalPlayer.Character then
 		local Character = LocalPlayer.Character
-		local Humanoid = FindChildOfType(Character, "Humanoid")
-		
-		if Humanoid then
-			RegisterHumanoid(Humanoid)
-		end
-		if ChildAddedConnection then
-			ChildAddedConnection:disconnect()
-			ChildAddedConnection = nil
-		end
-		ChildAddedConnection = Character.ChildAdded:connect(OnCharacterChildAdded)
+		OnCharacterAdded(Character)
 	end
 else
 	spawn(function()
@@ -227,7 +200,7 @@ else
 		end
 	end)
 end
-local Healthbar3DModule = {
+local Module = {
 	ModuleName = "Healthbar",
 	KeepVRTopbarOpen = false,
 	VRIsExclusive = false,
@@ -238,7 +211,7 @@ local EventConnection = nil
 local EventConnection1 = nil
 
 local function OnVREnabled(Property)
-	-- upvalues: UserInputService (copy), CorePackages (copy), HealthbarBack (copy), HealthbarFill (copy), PlayerName (copy), StarterGui (copy), CoreGuiChangedSignalConnection (ref), EventConnection (ref), EventConnection1 (ref), HealthbarContainer (copy), Healthbar3DModule (copy)
+	-- upvalues: UserInputService (copy), CorePackages (copy), HealthbarBack (copy), HealthbarFill (copy), PlayerName (copy), StarterGui (copy), CoreGuiChangedSignalConnection (ref), EventConnection (ref), EventConnection1 (ref), HealthbarContainer (copy), Module (copy)
 	if Property == "VREnabled" then
 		if UserInputService.VREnabled then
 			local VRHub = require(CorePackages.Workspace.Packages.VrCommon).VRHub
@@ -272,10 +245,10 @@ local function OnVREnabled(Property)
 			
 			local Flag = false
 			
-			local function _()
+			local function UpdateExclusivePanelOpen()
 				-- upvalues: VRHub (copy), Flag (ref)
-				for _, openedModule in pairs(VRHub:GetOpenedModules()) do
-					if openedModule.VRIsExclusive then
+				for _, OpenedModule in pairs(VRHub:GetOpenedModules()) do
+					if OpenedModule.VRIsExclusive then
 						Flag = true
 						
 						return
@@ -284,52 +257,50 @@ local function OnVREnabled(Property)
 				Flag = false
 			end
 			
-			local _ = function(): boolean
+			local function CalculateVisibility(): boolean --[[ Line: 242 | Recovered 4 calls inlined by the compiler ]]
 				-- upvalues: StarterGui (upval), Flag (ref)
 				return StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Health) and not Flag
 			end
 			
 			CoreGuiChangedSignalConnection = StarterGui.CoreGuiChangedSignal:connect(function()
-				-- upvalues: Healthbar (copy), StarterGui (upval), Flag (ref)
-				Healthbar:SetVisible(StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Health) and not Flag)
+				-- upvalues: Healthbar (copy), StarterGui (upval), Flag (ref), CalculateVisibility (copy)
+				Healthbar:SetVisible(CalculateVisibility())
 			end)
 			EventConnection = VRHub.ModuleOpened.Event:connect(function(_)
-				-- upvalues: VRHub (copy), Flag (ref), Healthbar (copy), StarterGui (upval)
+				-- upvalues: VRHub (copy), Flag (ref), Healthbar (copy), StarterGui (upval), CalculateVisibility (copy)
 				Flag = false
 				
-				for _, openedModule in pairs(VRHub:GetOpenedModules()) do
-					if openedModule.VRIsExclusive then
+				for _, OpenedModule in pairs(VRHub:GetOpenedModules()) do
+					if OpenedModule.VRIsExclusive then
 						Flag = true
 						break
 					end
 				end
-				Healthbar:SetVisible(StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Health) and not Flag)
+				Healthbar:SetVisible(CalculateVisibility())
 			end)
 			EventConnection1 = VRHub.ModuleClosed.Event:connect(function(_)
-				-- upvalues: VRHub (copy), Flag (ref), Healthbar (copy), StarterGui (upval)
+				-- upvalues: VRHub (copy), Flag (ref), Healthbar (copy), StarterGui (upval), CalculateVisibility (copy)
 				Flag = false
 				
-				for _, openedModule in pairs(VRHub:GetOpenedModules()) do
-					if openedModule.VRIsExclusive then
+				for _, OpenedModule in pairs(VRHub:GetOpenedModules()) do
+					if OpenedModule.VRIsExclusive then
 						Flag = true
 						break
 					end
 				end
-				Healthbar:SetVisible(StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Health) and not Flag)
+				Healthbar:SetVisible(CalculateVisibility())
 			end)
 			Flag = false
 			
-			for _, openedModule in pairs(VRHub:GetOpenedModules()) do
-				if openedModule.VRIsExclusive then
+			for _, OpenedModule in pairs(VRHub:GetOpenedModules()) do
+				if OpenedModule.VRIsExclusive then
 					Flag = true
 					break
 				end
 			end
-			Healthbar:SetVisible(StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Health) and not Flag)
+			Healthbar:SetVisible(CalculateVisibility())
 			HealthbarContainer.Parent = Healthbar:GetGUI()
-			VRHub:RegisterModule(Healthbar3DModule)
-			
-			return
+			VRHub:RegisterModule(Module)
 		else
 			if CoreGuiChangedSignalConnection then
 				CoreGuiChangedSignalConnection:disconnect()
@@ -353,4 +324,4 @@ UserInputService.Changed:connect(OnVREnabled)
 if UserInputService.VREnabled then
 	OnVREnabled("VREnabled")
 end
-return Healthbar3DModule
+return Module

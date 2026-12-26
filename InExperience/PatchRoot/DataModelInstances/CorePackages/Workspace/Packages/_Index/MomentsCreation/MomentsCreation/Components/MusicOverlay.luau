@@ -1,5 +1,9 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
+local BuilderIconsModule = require(Parent.BuilderIcons)
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -12,7 +16,7 @@ local ScrollView = FoundationModule.ScrollView
 local Text = FoundationModule.Text
 local TextInput = FoundationModule.TextInput
 local View = FoundationModule.View
-local MagnifyingGlass = require(Parent.BuilderIcons).Icon.MagnifyingGlass
+local MagnifyingGlass = BuilderIconsModule.Icon.MagnifyingGlass
 local UseAudioPlaybackModule = require(MomentsCreation.Hooks.useAudioPlayback)
 local MusicEditorModule = require(MomentsCreation.Components.MusicEditor)
 local MusicPreviewItemModule = require(MomentsCreation.Components.MusicPreviewItem)
@@ -91,15 +95,15 @@ return function(p1)
 		end
 		UseStateResult2_1(nil)
 		UseStateResult2_2(true)
-		local config = { musicAssetId = tostring(AssetId) }
+		local Data = { musicAssetId = tostring(AssetId) }
 		
-		for i, value in MakeCreationEventFieldsModule.makeToolFieldFromKind("music") do
-			config[i] = value
+		for i, Value in MakeCreationEventFieldsModule.makeToolFieldFromKind("music") do
+			Data[i] = Value
 		end
-		for i1, value1 in MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))) do
-			config[i1] = value1
+		for i1, Value1 in MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))) do
+			Data[i1] = Value1
 		end
-		FireAnalyticsEventModule(EventNames.EditingFlowMusicSelected, config)
+		FireAnalyticsEventModule(EventNames.EditingFlowMusicSelected, Data)
 	end, { Controller })
 	local UseCallbackResult2 = UseCallbackFunction(function()
 		-- upvalues: Controller (copy), UseStateResult2_2 (copy), Playback (copy)
@@ -131,8 +135,6 @@ return function(p1)
 		-- upvalues: UseStateResult1 (copy), UseStateResult2_1 (copy), UseAudioPlaybackModuleResult (copy)
 		if UseStateResult1 == p2 then
 			UseStateResult2_1(nil)
-			
-			return
 		else
 			UseStateResult2_1(p2)
 			UseAudioPlaybackModuleResult.playback.play()
@@ -162,12 +164,46 @@ return function(p1)
 		local Duration: number = UseAudioPlaybackModuleResult.timeline.duration
 		local ElapsedRatio = if Duration > 0 then UseAudioPlaybackModuleResult.timeline.elapsed / Duration else 0
 		local FFlagMomentsCreationMusicSearchStateFixModule = GetFFlagMomentsCreationMusicSearchStateFixModule()
+		local MapResult = if #UseStateResult5 > 0 then DashModule.map(UseStateResult5, function(p2, LayoutOrder)
+			-- upvalues: ReactModule (upval), MusicPreviewItemModule (upval), UseCallbackResult1 (copy), UseCallbackResult5 (copy), UseStateResult1 (copy), ElapsedRatio (copy)
+			return ReactModule.createElement(MusicPreviewItemModule, {
+				key = p2.AssetId,
+				layoutOrder = LayoutOrder,
+				musicAssetId = p2.AssetId,
+				onMusicSelected = UseCallbackResult1,
+				togglePreviewMusic = UseCallbackResult5,
+				progress = if UseStateResult1 == p2.AssetId then ElapsedRatio else nil,
+				isPreviewing = UseStateResult1 == p2.AssetId
+			})
+		end) elseif FFlagMomentsCreationMusicSearchStateFixModule and UseStateResult6 == "loading" then nil elseif FFlagMomentsCreationMusicSearchStateFixModule and UseStateResult6 == "error" then {
+			SearchError = ReactModule.createElement(Text, {
+				LayoutOrder = 1,
+				tag = "auto-y text-body-medium text-align-x-center content-action-emphasis",
+				Text = UseCreationFlowStringsModuleResult.MusicSearchError
+			}),
+			Retry = ReactModule.createElement(Button, {
+				LayoutOrder = 2,
+				onActivated = UseCallbackResult7,
+				size = FoundationModule.Enums.InputSize.Small,
+				text = UseCreationFlowStringsModuleResult.GeneralCtaRetry,
+				variant = FoundationModule.Enums.ButtonVariant.Standard
+			})
+		} else {
+			NoResults = ReactModule.createElement(Text, {
+				LayoutOrder = if FFlagMomentsCreationMusicSearchStateFixModule then 1 else nil,
+				Text = UseCreationFlowStringsModuleResult.MusicNoResults,
+				tag = {
+					["auto-y padding-top-large text-body-medium text-align-x-center content-action-emphasis"] = FFlagMomentsCreationMusicSearchStateFixModule,
+					["text-body-medium text-align-x-center content-action-emphasis"] = not FFlagMomentsCreationMusicSearchStateFixModule
+				}
+			})
+		}
 		
 		return ReactModule.createElement(View, {
 			tag = "col align-x-center align-y-top gap-small position-bottom-center anchor-bottom-center size-full-0 radius-medium bg-surface-100",
 			ZIndex = 5,
 			onActivated = function() end,
-			Size = UDim2.fromScale(1, 0.6666666666666666),
+			Size = UDim2.fromScale(1, 2 / 3),
 			stateLayer = {
 				affordance = FoundationModule.Enums.StateLayerAffordance.None
 			},
@@ -226,40 +262,7 @@ return function(p1)
 					scrollBarVisibility = ScrollBarVisibility.None,
 					ScrollingDirection = Enum.ScrollingDirection.Y
 				}
-			}, if #UseStateResult5 > 0 then DashModule.map(UseStateResult5, function(p2, LayoutOrder)
-				-- upvalues: ReactModule (upval), MusicPreviewItemModule (upval), UseCallbackResult1 (copy), UseCallbackResult5 (copy), UseStateResult1 (copy), ElapsedRatio (copy)
-				return ReactModule.createElement(MusicPreviewItemModule, {
-					key = p2.AssetId,
-					layoutOrder = LayoutOrder,
-					musicAssetId = p2.AssetId,
-					onMusicSelected = UseCallbackResult1,
-					togglePreviewMusic = UseCallbackResult5,
-					progress = if UseStateResult1 == p2.AssetId then ElapsedRatio else nil,
-					isPreviewing = UseStateResult1 == p2.AssetId
-				})
-			end) elseif FFlagMomentsCreationMusicSearchStateFixModule and UseStateResult6 == "loading" then nil elseif FFlagMomentsCreationMusicSearchStateFixModule and UseStateResult6 == "error" then {
-				SearchError = ReactModule.createElement(Text, {
-					LayoutOrder = 1,
-					tag = "auto-y text-body-medium text-align-x-center content-action-emphasis",
-					Text = UseCreationFlowStringsModuleResult.MusicSearchError
-				}),
-				Retry = ReactModule.createElement(Button, {
-					LayoutOrder = 2,
-					onActivated = UseCallbackResult7,
-					size = FoundationModule.Enums.InputSize.Small,
-					text = UseCreationFlowStringsModuleResult.GeneralCtaRetry,
-					variant = FoundationModule.Enums.ButtonVariant.Standard
-				})
-			} else {
-				NoResults = ReactModule.createElement(Text, {
-					LayoutOrder = if FFlagMomentsCreationMusicSearchStateFixModule then 1 else nil,
-					Text = UseCreationFlowStringsModuleResult.MusicNoResults,
-					tag = {
-						["auto-y padding-top-large text-body-medium text-align-x-center content-action-emphasis"] = FFlagMomentsCreationMusicSearchStateFixModule,
-						["text-body-medium text-align-x-center content-action-emphasis"] = not FFlagMomentsCreationMusicSearchStateFixModule
-					}
-				})
-			})
+			}, MapResult)
 		})
 	end
 end

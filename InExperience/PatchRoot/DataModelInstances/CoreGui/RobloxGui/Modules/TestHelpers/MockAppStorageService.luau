@@ -1,22 +1,25 @@
-﻿local MockAppStorageService = {}
-MockAppStorageService.__index = MockAppStorageService
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
 
-function MockAppStorageService.new(p1)
-	-- upvalues: MockAppStorageService (copy)
-	local P0 = p1 or {}
-	setmetatable(P0, { __index = MockAppStorageService })
+local Module = {}
+Module.__index = Module
+
+function Module.new(p1)
+	-- upvalues: Module (copy)
+	local p2 = p1 or {}
+	setmetatable(p2, { __index = Module })
 	
-	return P0
+	return p2
 end
 
-function MockAppStorageService:GetItem(p1)
+function Module:GetItem(p1)
 	return self[p1]
 end
 
-function MockAppStorageService:SetItem(Key, p1)
+function Module:SetItem(Key, p1)
 	self[Key] = tostring(p1)
 end
 
-function MockAppStorageService:flush() end
+function Module:flush() end
 
-return MockAppStorageService
+return Module

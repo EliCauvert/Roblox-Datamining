@@ -1,1 +1,4 @@
-﻿return (require(script.Parent._Index["t-31ab8d40-3.0.0"].t))
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+return (require(script.Parent._Index["t-31ab8d40-3.0.0"].t))

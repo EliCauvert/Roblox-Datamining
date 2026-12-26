@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProfilePlatformCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script:FindFirstAncestor("ProfilePlatformCommon").Parent
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local FormFactor = require(Parent.FormFactor).Enums.FormFactor
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState

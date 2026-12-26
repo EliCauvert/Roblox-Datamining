@@ -1,30 +1,33 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent
 local Signal = require(Parent.Parent.AppCommonLib).Signal
 local _ = require(Parent.Types)
-local ValueChangedSignalModule = {}
-ValueChangedSignalModule.__index = ValueChangedSignalModule
+local Module = {}
+Module.__index = Module
 
-function ValueChangedSignalModule.new(_value)
-	-- upvalues: Signal (copy), ValueChangedSignalModule (copy)
-	return (setmetatable({ _value = _value, _changeSignal = Signal.new() }, ValueChangedSignalModule))
+function Module.new(_value)
+	-- upvalues: Signal (copy), Module (copy)
+	return (setmetatable({ _value = _value, _changeSignal = Signal.new() }, Module))
 end
 
-function ValueChangedSignalModule:get()
+function Module:get()
 	return self._value
 end
 
-function ValueChangedSignalModule:set(_value)
+function Module:set(_value)
 	if self._value ~= _value then
 		self._value = _value
 		self._changeSignal:fire(_value)
 	end
 end
 
-function ValueChangedSignalModule:signal()
+function Module:signal()
 	return self._changeSignal
 end
 
-function ValueChangedSignalModule:connect(Callback: (any) -> (), Enabled)
+function Module:connect(Callback: (any) -> (), Enabled)
 	local ChangeSignalConnection = self._changeSignal:connect(Callback)
 	
 	if Enabled == true then
@@ -33,4 +36,4 @@ function ValueChangedSignalModule:connect(Callback: (any) -> (), Enabled)
 	return ChangeSignalConnection
 end
 
-return ValueChangedSignalModule
+return Module

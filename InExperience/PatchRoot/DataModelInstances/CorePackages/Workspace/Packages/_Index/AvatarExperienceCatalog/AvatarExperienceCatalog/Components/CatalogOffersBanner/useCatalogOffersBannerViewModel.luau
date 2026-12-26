@@ -1,7 +1,12 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local HttpService = game:GetService("HttpService")
 local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
+local SignalsReactModule = require(Parent.SignalsReact)
+local FoundationModule = require(Parent.Foundation)
 local UseNetworkingFunction = require(Parent.AvatarExperienceCommon).Hooks.useNetworking
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local AvatarExperienceAnalyticsModule = require(Parent.AvatarExperienceAnalytics)
@@ -21,16 +26,16 @@ local _ = require(script.Parent.CatalogOffersBannerView)
 local CatalogOffersBannerOfferModalsModule = require(script.Parent.CatalogOffersBannerOfferModals)
 local GetMarketplaceOffersBannerOfferDisplayIdFunction = MarketplaceOffersBannerDisplayModule.getMarketplaceOffersBannerOfferDisplayId
 local GetMarketplaceOffersBannerOfferDisplayTitleFunction = MarketplaceOffersBannerDisplayModule.getMarketplaceOffersBannerOfferDisplayTitle
-local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
-local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
+local UseTokensFunction = FoundationModule.Hooks.useTokens
+local UseSignalStateFunction = SignalsReactModule.useSignalState
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagAXCatalogOffersAutoOpenFTUXSheet = AvatarExperienceFlagsModule.FFlagAXCatalogOffersAutoOpenFTUXSheet
 local FFlagAXUpdateOffersEndsUIWithBadge = AvatarExperienceFlagsModule.FFlagAXUpdateOffersEndsUIWithBadge
 
 local function blendShiftFillForOpaqueGuiObject(Shift, SurfaceColor): Color3
-	local v1 = 1 - math.clamp(Shift.Transparency, 0, 1)
+	local A = 1 - math.clamp(Shift.Transparency, 0, 1)
 	
-	return Color3.new(Shift.Color3.R * v1 + SurfaceColor.R * (1 - v1), Shift.Color3.G * v1 + SurfaceColor.G * (1 - v1), Shift.Color3.B * v1 + SurfaceColor.B * (1 - v1))
+	return Color3.new(Shift.Color3.R * A + SurfaceColor.R * (1 - A), Shift.Color3.G * A + SurfaceColor.G * (1 - A), Shift.Color3.B * A + SurfaceColor.B * (1 - A))
 end
 
 return function(p1)
@@ -71,6 +76,7 @@ return function(p1)
 		-- upvalues: UseSignalStateResult (copy), CatalogOffersBannerAppStorageModule (upval), UseStateResult2 (copy)
 		UseStateResult2(if UseSignalStateResult == nil then nil else CatalogOffersBannerAppStorageModule.resolveVisibleOffer(UseSignalStateResult))
 	end, { UseSignalStateResult })
+	local MarketplaceOffersBannerOfferDisplayId = if UseStateResult then GetMarketplaceOffersBannerOfferDisplayIdFunction(UseStateResult) else nil
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult (copy), UseStateResult1 (copy), GetMarketplaceOffersBannerOfferDisplayIdFunction (upval), FFlagAXCatalogOffersAutoOpenFTUXSheet (upval), CatalogOffersBannerAppStorageModule (upval), UseStateResult2_1 (copy), UseStateResult2_2 (copy)
 		if UseStateResult == nil or UseStateResult.modal == nil then return end
@@ -85,7 +91,7 @@ return function(p1)
 	end, {
 		UseStateResult1,
 		UseStateResult,
-		if UseStateResult then GetMarketplaceOffersBannerOfferDisplayIdFunction(UseStateResult) else nil
+		MarketplaceOffersBannerOfferDisplayId
 	})
 	UseCatalogOffersBannerDismissHydrationModule(CatalogOffersBannerStore, UseSignalStateResult)
 	UseCatalogOffersBannerOffersFetchModule(CatalogOffersBannerStore, UseNetworkingResult)
@@ -132,7 +138,19 @@ return function(p1)
 			onOpenTermsModal = UseResult2,
 			onCloseTermsModal = UseResult3
 		}) else nil
-		local Config = if FFlagAXUpdateOffersEndsUIWithBadge then {
+		
+		local function OnCloseActivated()
+			-- upvalues: CatalogOffersBannerAppStorageModule (upval), GetMarketplaceOffersBannerOfferDisplayIdFunction (upval), UseStateResult (copy), UseSignalStateResult (copy), UseStateResult2 (copy), CatalogOffersBannerStore (copy)
+			CatalogOffersBannerAppStorageModule.writeDismissedForCurrentOffer(GetMarketplaceOffersBannerOfferDisplayIdFunction(UseStateResult))
+			local ResolveVisibleOfferResult = CatalogOffersBannerAppStorageModule.resolveVisibleOffer(UseSignalStateResult)
+			UseStateResult2(ResolveVisibleOfferResult)
+			
+			if ResolveVisibleOfferResult == nil then
+				CatalogOffersBannerStore.setDismissed(true)
+			end
+		end
+		
+		local Properties = if FFlagAXUpdateOffersEndsUIWithBadge then {
 			Transparency = 0,
 			Color3 = blendShiftFillForOpaqueGuiObject(UseTokensResult.Color.Shift.Shift_200, UseTokensResult.Color.Surface.Surface_0.Color3)
 		} else nil
@@ -141,7 +159,7 @@ return function(p1)
 			status = "visible",
 			viewProps = {
 				rootTags = if FFlagAXUpdateOffersEndsUIWithBadge then "col auto-y size-full-0" else "col auto-y size-full-0 bg-shift-200",
-				backgroundStyle = if FFlagAXUpdateOffersEndsUIWithBadge then Config else nil,
+				backgroundStyle = if FFlagAXUpdateOffersEndsUIWithBadge then Properties else nil,
 				Size = p1.Size,
 				Position = p1.Position,
 				iconName = UseStateResult.icon,
@@ -149,16 +167,7 @@ return function(p1)
 				iconEmphasisStyle = UseTokensResult.Color.System.Emphasis,
 				titleContentEmphasisStyle = UseTokensResult.Color.Content.Emphasis,
 				titleText = MarketplaceOffersBannerOfferDisplayTitle,
-				onCloseActivated = function()
-					-- upvalues: CatalogOffersBannerAppStorageModule (upval), GetMarketplaceOffersBannerOfferDisplayIdFunction (upval), UseStateResult (copy), UseSignalStateResult (copy), UseStateResult2 (copy), CatalogOffersBannerStore (copy)
-					CatalogOffersBannerAppStorageModule.writeDismissedForCurrentOffer(GetMarketplaceOffersBannerOfferDisplayIdFunction(UseStateResult))
-					local ResolveVisibleOfferResult = CatalogOffersBannerAppStorageModule.resolveVisibleOffer(UseSignalStateResult)
-					UseStateResult2(ResolveVisibleOfferResult)
-					
-					if ResolveVisibleOfferResult == nil then
-						CatalogOffersBannerStore.setDismissed(true)
-					end
-				end,
+				onCloseActivated = OnCloseActivated,
 				offerModalTapAreaEnabled = HasModal,
 				onOfferBannerActivated = if HasModal then UseResult1 else nil
 			},

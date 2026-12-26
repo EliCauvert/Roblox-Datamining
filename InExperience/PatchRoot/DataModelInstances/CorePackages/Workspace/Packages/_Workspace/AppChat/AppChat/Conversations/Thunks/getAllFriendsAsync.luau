@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Players = game:GetService("Players")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local NetworkingFriendsModule = require(AppChat.Http.NetworkingFriends)
@@ -16,30 +19,35 @@ return function()
 		assert(LocalPlayer, "Local Player not found")
 		local UserId = LocalPlayer.UserId
 		
-		return if NetworkingFriendsModule.GetFriendsFromUserId.getStatus(p1:getState(), UserId) == RoduxNetworkingModule.Enum.NetworkStatus.Fetching then PromiseModule.resolve({}) else p1:dispatch(NetworkingFriendsModule.GetFriendsFromUserId.API(UserId)):andThen(function(Result)
-			-- upvalues: p1 (copy), UserModel (upval), SetUserIsFriendFunction (upval), AddUsersFunction (upval)
-			local Users = p1:getState().Users or {}
-			local FromDataTableResults = {}
-			
-			for _, entry in ipairs(Result.responseBody.data) do
-				local Text = tostring(entry.id)
+		if NetworkingFriendsModule.GetFriendsFromUserId.getStatus(p1:getState(), UserId) == RoduxNetworkingModule.Enum.NetworkStatus.Fetching then
+			return PromiseModule.resolve({})
+		else
+			return p1:dispatch(NetworkingFriendsModule.GetFriendsFromUserId.API(UserId)):andThen(function(Result)
+				-- upvalues: p1 (copy), UserModel (upval), SetUserIsFriendFunction (upval), AddUsersFunction (upval)
+				local Data = Result.responseBody.data
+				local Users = p1:getState().Users or {}
+				local FromDataTableResults = {}
 				
-				if Users[Text] == nil then
-					FromDataTableResults[Text] = UserModel.fromDataTable({
-						isFriend = true,
-						id = entry.id,
-						name = entry.name,
-						displayName = entry.displayName
-					})
-				else
-					p1:dispatch(SetUserIsFriendFunction(Text, true))
+				for _, Entry in ipairs(Data) do
+					local Text = tostring(Entry.id)
+					
+					if Users[Text] == nil then
+						FromDataTableResults[Text] = UserModel.fromDataTable({
+							isFriend = true,
+							id = Entry.id,
+							name = Entry.name,
+							displayName = Entry.displayName
+						})
+					else
+						p1:dispatch(SetUserIsFriendFunction(Text, true))
+					end
 				end
-			end
-			p1:dispatch(AddUsersFunction(FromDataTableResults))
-			
-			return Result
-		end):catch(function(Err)
-			warn("NetworkingFriends failure in getAllFriendsAsync, Status: " .. tostring(Err))
-		end)
+				p1:dispatch(AddUsersFunction(FromDataTableResults))
+				
+				return Result
+			end):catch(function(Err)
+				warn("NetworkingFriends failure in getAllFriendsAsync, Status: " .. tostring(Err))
+			end)
+		end
 	end
 end

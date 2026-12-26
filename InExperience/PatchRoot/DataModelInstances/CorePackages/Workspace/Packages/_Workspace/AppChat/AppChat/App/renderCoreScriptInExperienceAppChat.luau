@@ -1,11 +1,15 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
+local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local RoduxModule = require(Parent.Rodux)
-local Provider = require(Parent.FocusNavigationUtils).FocusNavigableSurfaceRegistry.Provider
+local Provider = FocusNavigationUtilsModule.FocusNavigableSurfaceRegistry.Provider
 local AppChatReducerModule = require(AppChat.App.AppChatReducer)
 local InExperienceAppChatModule = require(AppChat.App.InExperienceAppChat)
 local InExperienceAppChatProvidersModule = require(AppChat.App.InExperienceAppChatProviders)
@@ -46,7 +50,7 @@ return function(ApolloClient, ParentContainerContext, UpdateAppChatUnreadMessage
 	table.insert(List, SignalsMiddlewareModule.createSignalsMiddleware(CreateResult))
 	local NewResult = RoduxModule.Store.new(AppChatReducerModule, nil, List)
 	local NewResult1 = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
-	Root:render(((function()
+	local function AppChatMainWithFocusRoot()
 		-- upvalues: ReactModule (upval), ReactFocusNavigationModule (upval), NewResult1 (copy), Provider (upval), InExperienceAppChatProvidersModule (upval), NewResult (copy), UpdateAppChatUnreadMessagesCount (copy), ParentContainerContext (copy), ApolloClient (copy), InExperienceAppChatModule (upval)
 		return ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult1 }, {
 			FocusNavigationRegistryProvider = ReactModule.createElement(Provider, nil, {
@@ -60,7 +64,9 @@ return function(ApolloClient, ParentContainerContext, UpdateAppChatUnreadMessage
 				})
 			})
 		})
-	end)()))
+	end
+	
+	Root:render((AppChatMainWithFocusRoot()))
 	
 	return Root
 end

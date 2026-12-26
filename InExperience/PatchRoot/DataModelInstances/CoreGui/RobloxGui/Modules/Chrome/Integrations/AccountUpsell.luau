@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local AccountUpgradeModule = require(CorePackages.Workspace.Packages.AccountUpgrade)
 local ChromeModule = require(CorePackages.Workspace.Packages.Chrome)
 local ServiceModule = require(script:FindFirstAncestor("Chrome").Service)
@@ -32,7 +35,7 @@ local function AccountUpsellIntegration(p1)
 	})
 end
 
-local Config = if IsPioneerLaunchFunction() then {
+local Data = if IsPioneerLaunchFunction() then {
 	id = "AccountUpsell",
 	label = "CoreScripts.InGameMenu.UnlockMore.Title",
 	activated = function() end,
@@ -40,9 +43,9 @@ local Config = if IsPioneerLaunchFunction() then {
 	components = { Widget = AccountUpsellIntegration }
 } else nil
 
-if Config then
-	Config.initialAvailability = ServiceModule.AvailabilitySignal.Unavailable
-	local RegisterResult = ServiceModule:register(Config)
+if Data then
+	Data.initialAvailability = ServiceModule.AvailabilitySignal.Unavailable
+	local RegisterResult = ServiceModule:register(Data)
 	v1 = RegisterResult
 	task.spawn(function()
 		-- upvalues: AccountUpgradeModule (copy), Pioneer (copy), RegisterResult (copy)

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -25,40 +28,42 @@ local function renderScrollView(p1)
 	})
 end
 
-local function _(ScrollFrame): boolean
+local function hasVerticalScrollOverflow(ScrollFrame): boolean --[[ Line: 55 | Recovered 1 call inlined by the compiler ]]
 	return ScrollFrame.AbsoluteWindowSize.Y + 1 < ScrollFrame.AbsoluteCanvasSize.Y
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), Divider (copy), View (copy), renderScrollView (copy)
+	-- upvalues: ReactModule (copy), Divider (copy), View (copy), renderScrollView (copy), hasVerticalScrollOverflow (copy)
 	local PinHeader = p1.pinHeader
 	local UseInternalScroll = p1.useInternalScroll
 	local Children = p1.children
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseResult = ReactModule.useCallback(function(ScrollFrame)
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(ScrollFrame.AbsoluteWindowSize.Y + 1 < ScrollFrame.AbsoluteCanvasSize.Y)
+		-- upvalues: UseStateResult2 (copy), hasVerticalScrollOverflow (upval)
+		UseStateResult2(hasVerticalScrollOverflow(ScrollFrame))
 	end, {})
+	local UseResult1 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseResult (copy)
+		UseResult(p2)
+	end, { UseResult })
+	local UseResult2 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseResult (copy)
+		UseResult(p2)
+	end, { UseResult })
 	local Element = if UseStateResult then ReactModule.createElement(Divider, { LayoutOrder = 2, Size = UDim2.new(1, 0, 0, 1) }) else nil
 	local Element1 = if p1.header then ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = 1 }, p1.header) else nil
-	local config = {
-		onAbsoluteCanvasSizeChanged = ReactModule.useCallback(function(p2)
-			-- upvalues: UseResult (copy)
-			UseResult(p2)
-		end, { UseResult }),
-		onAbsoluteWindowSizeChanged = ReactModule.useCallback(function(p2)
-			-- upvalues: UseResult (copy)
-			UseResult(p2)
-		end, { UseResult })
+	local Data = {
+		onAbsoluteCanvasSizeChanged = UseResult1,
+		onAbsoluteWindowSizeChanged = UseResult2
 	}
 	local HasElement: boolean = PinHeader and Element1 ~= nil
-	local Config = if UseInternalScroll then if HasElement then {
+	local Data1 = if UseInternalScroll then if HasElement then {
 		Header = Element1,
 		ScrollContent = renderScrollView({
 			scrollLayoutOrder = 2,
 			contentChildren = Children or {},
-			onAbsoluteCanvasSizeChanged = config.onAbsoluteCanvasSizeChanged,
-			onAbsoluteWindowSizeChanged = config.onAbsoluteWindowSizeChanged
+			onAbsoluteCanvasSizeChanged = Data.onAbsoluteCanvasSizeChanged,
+			onAbsoluteWindowSizeChanged = Data.onAbsoluteWindowSizeChanged
 		})
 	} else {
 		ScrollContent = renderScrollView({
@@ -67,8 +72,8 @@ return function(p1)
 				Header = Element1,
 				Body = if Children then ReactModule.createElement(ReactModule.Fragment, nil, Children) else nil
 			},
-			onAbsoluteCanvasSizeChanged = config.onAbsoluteCanvasSizeChanged,
-			onAbsoluteWindowSizeChanged = config.onAbsoluteWindowSizeChanged
+			onAbsoluteCanvasSizeChanged = Data.onAbsoluteCanvasSizeChanged,
+			onAbsoluteWindowSizeChanged = Data.onAbsoluteWindowSizeChanged
 		})
 	} else {
 		StaticContent = ReactModule.createElement(View, {
@@ -95,7 +100,7 @@ return function(p1)
 				grow = UseInternalScroll,
 				["auto-y"] = not UseInternalScroll
 			}
-		}, if UseInternalScroll or not HasElement then Config else { Header = Element1, StaticContent = Config.StaticContent }),
+		}, if UseInternalScroll or not HasElement then Data1 else { Header = Element1, StaticContent = Data1.StaticContent }),
 		ScrollAffordanceDivider = if UseInternalScroll then Element else nil
 	})
 end

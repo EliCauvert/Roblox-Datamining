@@ -1,7 +1,10 @@
-﻿local NodeModule = require(script:FindFirstAncestor("CommonMark").node.Node)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
 
-local function _(p1, p2)
-	if p1 ~= nil and p2 ~= nil and p2 < p1 then
+local NodeModule = require(script:FindFirstAncestor("CommonMark").node.Node)
+
+local function checkFenceLengths(OpeningFenceLength, ClosingFenceLength) --[[ Line: 28 | Recovered 2 calls inlined by the compiler ]]
+	if OpeningFenceLength ~= nil and ClosingFenceLength ~= nil and ClosingFenceLength < OpeningFenceLength then
 		error("fence lengths required to be: closingFenceLength >= openingFenceLength")
 	end
 end
@@ -11,14 +14,12 @@ local function getOpeningFenceLength(p1)
 end
 
 local function setOpeningFenceLength(p1, _openingFenceLength: number)
+	-- upvalues: checkFenceLengths (copy)
 	if _openingFenceLength ~= nil and _openingFenceLength < 3 then
 		error("openingFenceLength needs to be >= 3")
 	end
 	local ClosingFenceLength = p1._closingFenceLength
-	
-	if _openingFenceLength ~= nil and ClosingFenceLength ~= nil and ClosingFenceLength < _openingFenceLength then
-		error("fence lengths required to be: closingFenceLength >= openingFenceLength")
-	end
+	checkFenceLengths(_openingFenceLength, ClosingFenceLength)
 	p1._openingFenceLength = _openingFenceLength
 end
 
@@ -27,14 +28,12 @@ local function getClosingFenceLength(p1)
 end
 
 local function setClosingFenceLength(p1, _closingFenceLength: number)
+	-- upvalues: checkFenceLengths (copy)
 	if _closingFenceLength ~= nil and _closingFenceLength < 3 then
 		error("closingFenceLength needs to be >= 3")
 	end
 	local OpeningFenceLength = p1._openingFenceLength
-	
-	if OpeningFenceLength ~= nil and _closingFenceLength ~= nil and _closingFenceLength < OpeningFenceLength then
-		error("fence lengths required to be: closingFenceLength >= openingFenceLength")
-	end
+	checkFenceLengths(OpeningFenceLength, _closingFenceLength)
 	p1._closingFenceLength = _closingFenceLength
 end
 

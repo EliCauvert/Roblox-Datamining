@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 18.0ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local Parent = AvatarExperienceCommon.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -37,32 +40,32 @@ return function(Frame: Frame)
 		
 		if Frame.priceLineContent and #Frame.priceLineContent > 0 then
 			local Price1 = nil
-			for LayoutOrder, value in Frame.priceLineContent do
-				local OmitResult = CryoModule.Dictionary.omit(value, { "strikethrough" })
+			for LayoutOrder, Value in Frame.priceLineContent do
+				local OmitResult = CryoModule.Dictionary.omit(Value, { "strikethrough" })
 				
-				if (FFlagAXDurablesForMIS or FFlagAXEnableTimedOptionsForCatalogRowCard) and (Price and value.type == "price") then
-					if value.isOriginalPrice and Frame.timedOptions then
+				if (FFlagAXDurablesForMIS or FFlagAXEnableTimedOptionsForCatalogRowCard) and (Price and Value.type == "price") then
+					if Value.isOriginalPrice and Frame.timedOptions then
 						Price1 = Price
 						
-						for _, timedOption in Frame.timedOptions do
-							if timedOption.price == Price and timedOption.discountInformation then
-								Price1 = timedOption.discountInformation.originalPrice
+						for _, TimedOption in Frame.timedOptions do
+							if TimedOption.price == Price and TimedOption.discountInformation then
+								Price1 = TimedOption.discountInformation.originalPrice
 								break
 							end
 						end
 						OmitResult = CryoModule.Dictionary.join(OmitResult, { price = Price1 })
 						
-						if Price1 == Price and (not FFlagAXMISWithOffers or FFlagAXMISWithOffers and not value.shouldShowOriginalPrice) then
+						if Price1 == Price and (not FFlagAXMISWithOffers or FFlagAXMISWithOffers and not Value.shouldShowOriginalPrice) then
 							continue
 						end
 					else
 						OmitResult = CryoModule.Dictionary.join(OmitResult, { price = Price })
 					end
 				end
-				if FFlagAXMISWithOffers and value.priceInRobuxDiscountedByOffers then
-					OmitResult = CryoModule.Dictionary.join(OmitResult, { price = value.priceInRobuxDiscountedByOffers })
+				if FFlagAXMISWithOffers and Value.priceInRobuxDiscountedByOffers then
+					OmitResult = CryoModule.Dictionary.join(OmitResult, { price = Value.priceInRobuxDiscountedByOffers })
 				end
-				if (FFlagAXDurablesForMIS or FFlagAXEnableTimedOptionsForCatalogRowCard) and value.strikethrough then
+				if (FFlagAXDurablesForMIS or FFlagAXEnableTimedOptionsForCatalogRowCard) and Value.strikethrough then
 					OmitResult = CryoModule.Dictionary.join(OmitResult, {
 						colorStyle = UseTokensResult.Color.Content.Muted,
 						iconSize = IconSize.XSmall,
@@ -71,7 +74,7 @@ return function(Frame: Frame)
 				end
 				Elements[`PriceLine{LayoutOrder}`] = ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", LayoutOrder = LayoutOrder }, {
 					ItemCardPriceLine = ReactModule.createElement(ItemCardPriceLine, { content = OmitResult }),
-					Strikethrough = if value.strikethrough then ReactModule.createElement(FoundationModule.View, {
+					Strikethrough = if Value.strikethrough then ReactModule.createElement(FoundationModule.View, {
 						tag = "bg-system-neutral anchor-center-center position-center-center size-full-50",
 						Size = if FFlagAXMISSmallUIChanges then UDim2.new(1, 0, 0, 1) else nil
 					}) else nil

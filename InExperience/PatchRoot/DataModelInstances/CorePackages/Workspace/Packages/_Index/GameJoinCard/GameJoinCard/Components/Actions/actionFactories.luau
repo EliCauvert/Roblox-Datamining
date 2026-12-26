@@ -1,16 +1,19 @@
-﻿local _ = require(script.Parent.Types)
-local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
 
-for _, value in {
+local _ = require(script.Parent.Types)
+local T = {}
+
+for _, Value in {
 	require(script.Parent.JoinExperienceAction),
 	require(script.Parent.PlayExperienceAction),
 	require(script.Parent.ChatAction),
 	require(script.Parent.ViewProfileAction),
 	(require(script.Parent.UnlockExperienceAction))
 } do
-	for i, value1 in value do
-		assert(t[i] == nil, "Duplicate GameJoinCard action key: " .. tostring(i))
-		t[i] = value1
+	for i, Value1 in Value do
+		assert(T[i] == nil, "Duplicate GameJoinCard action key: " .. tostring(i))
+		T[i] = Value1
 	end
 end
-return t
+return T

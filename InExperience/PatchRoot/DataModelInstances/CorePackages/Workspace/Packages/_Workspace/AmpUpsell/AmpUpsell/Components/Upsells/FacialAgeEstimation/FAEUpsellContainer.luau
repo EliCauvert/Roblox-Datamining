@@ -1,4 +1,7 @@
-﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
+
+local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local Players = game:GetService("Players")
 local AppLinking = require(Parent.RoactServiceTags).AppLinking
@@ -99,7 +102,7 @@ return function()
 			
 			return
 		end
-		local config = {
+		local Data = {
 			name = AppPage.GenericWebPage,
 			detail = Detail,
 			extraProps = {
@@ -112,11 +115,9 @@ return function()
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-			
-			return
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			UseDispatchResult(NavigateDownFunction(config))
+			UseDispatchResult(NavigateDownFunction(Data))
 		end
 	end, {
 		GetFFlagMoveAmpUpsellOffNavigateDownFunction() and UseNavigationResult or UseDispatchResult
@@ -230,8 +231,6 @@ return function()
 				
 				if EnableFAECancellationAnalytics and Err and Err.resultType == Enum.FacialAgeEstimationResultType.Cancel then
 					UseResult1(Text)
-					
-					return
 				else
 					UseResult(Text)
 				end
@@ -263,8 +262,6 @@ return function()
 				-- upvalues: EnableFAECancellationAnalytics (upval), UseResult1 (upval), Text (ref), UseResult (upval)
 				if EnableFAECancellationAnalytics and Err and Err.resultType == Enum.FacialAgeEstimationResultType.Cancel then
 					UseResult1(Text)
-					
-					return
 				else
 					UseResult(Text)
 				end
@@ -277,28 +274,38 @@ return function()
 		end
 	end, {})
 	
-	return if UseStateResult then ReactModule.createElement(FAEFailedModalModule, {
-		sessionId = UseStateResult6,
-		entryPointEventCtx = EntryPointEventCtx,
-		onClose = OnFailure,
-		onRetry = OnRetry
-	}) elseif UseStateResult3 then ReactModule.createElement(FAEWithQRCodeUpsellModule, {
-		appsFlyerLink = UseStateResult3,
-		sessionId = UseStateResult6,
-		entryPointEventCtx = EntryPointEventCtx,
-		onCancel = OnCancelFunction
-	}) elseif UseStateResult1 then ReactModule.createElement(FAEDirectLinkUpsellModule, {
-		sessionId = UseStateResult6,
-		entryPointEventCtx = EntryPointEventCtx,
-		webLink = UseStateResult1,
-		onCancel = OnCancelFunction
-	}) elseif GetFFlagShowFAELoadingModalModule() and (UseStateResult5 and not UseStateResult4) then ReactModule.createElement(FAELoadingModalModule, {
-		sessionId = UseStateResult6,
-		entryPointEventCtx = EntryPointEventCtx,
-		onCancel = OnCancelFunction
-	}) else ReactModule.createElement(Loading, {
-		size = IconSize.Medium,
-		Position = UDim2.fromScale(0.5, 0.5),
-		AnchorPoint = Vector2.new(0.5, 0.5)
-	})
+	if UseStateResult then
+		return ReactModule.createElement(FAEFailedModalModule, {
+			sessionId = UseStateResult6,
+			entryPointEventCtx = EntryPointEventCtx,
+			onClose = OnFailure,
+			onRetry = OnRetry
+		})
+	elseif UseStateResult3 then
+		return ReactModule.createElement(FAEWithQRCodeUpsellModule, {
+			appsFlyerLink = UseStateResult3,
+			sessionId = UseStateResult6,
+			entryPointEventCtx = EntryPointEventCtx,
+			onCancel = OnCancelFunction
+		})
+	elseif UseStateResult1 then
+		return ReactModule.createElement(FAEDirectLinkUpsellModule, {
+			sessionId = UseStateResult6,
+			entryPointEventCtx = EntryPointEventCtx,
+			webLink = UseStateResult1,
+			onCancel = OnCancelFunction
+		})
+	elseif GetFFlagShowFAELoadingModalModule() and (UseStateResult5 and not UseStateResult4) then
+		return ReactModule.createElement(FAELoadingModalModule, {
+			sessionId = UseStateResult6,
+			entryPointEventCtx = EntryPointEventCtx,
+			onCancel = OnCancelFunction
+		})
+	else
+		return ReactModule.createElement(Loading, {
+			size = IconSize.Medium,
+			Position = UDim2.fromScale(0.5, 0.5),
+			AnchorPoint = Vector2.new(0.5, 0.5)
+		})
+	end
 end

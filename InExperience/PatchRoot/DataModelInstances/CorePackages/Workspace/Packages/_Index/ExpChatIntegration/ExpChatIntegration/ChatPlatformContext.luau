@@ -1,3 +1,7 @@
-﻿local _ = require(script.Parent.ChatPlatformTypes)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
 
-return require(script:FindFirstAncestor("ExpChatIntegration").Parent.React).createContext(require(script.Parent.createDefaultChatPlatformValue)())
+local ReactModule = require(script:FindFirstAncestor("ExpChatIntegration").Parent.React)
+local _ = require(script.Parent.ChatPlatformTypes)
+
+return ReactModule.createContext(require(script.Parent.createDefaultChatPlatformValue)())

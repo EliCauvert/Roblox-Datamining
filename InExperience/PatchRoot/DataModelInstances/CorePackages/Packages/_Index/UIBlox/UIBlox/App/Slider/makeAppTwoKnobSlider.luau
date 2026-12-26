@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -15,7 +18,9 @@ local function wrapStyleAndRef(ExtendResult)
 		-- upvalues: WithStyleModule (upval), CryoModule (upval), RoactModule (upval), ExtendResult (copy)
 		return WithStyleModule(function(Style)
 			-- upvalues: CryoModule (upval), p1 (copy), ForwardedRef (copy), RoactModule (upval), ExtendResult (upval)
-			return RoactModule.createElement(ExtendResult, (CryoModule.Dictionary.join(p1, { style = Style, forwardedRef = ForwardedRef })))
+			local JoinResult = CryoModule.Dictionary.join(p1, { style = Style, forwardedRef = ForwardedRef })
+			
+			return RoactModule.createElement(ExtendResult, JoinResult)
 		end)
 	end)
 end
@@ -24,7 +29,7 @@ return function(Text)
 	-- upvalues: RoactModule (copy), MakeAppSliderModule (copy), TModule (copy), ValidateStyleModule (copy), wrapStyleAndRef (copy)
 	local ExtendResult = RoactModule.PureComponent:extend("TwoKnobAppSliderFor" .. Text)
 	local AppSliderModule = MakeAppSliderModule(Text, true)
-	ExtendResult.validateProps = TModule.intersection(TModule.strictInterface({
+	local StrictInterfaceResult = TModule.strictInterface({
 		lowerValue = TModule.number,
 		upperValue = TModule.number,
 		min = TModule.number,
@@ -44,7 +49,8 @@ return function(Text)
 		NextSelectionDown = TModule.optional(TModule.table),
 		focusController = TModule.optional(TModule.table),
 		style = ValidateStyleModule
-	}), function(p1)
+	})
+	ExtendResult.validateProps = TModule.intersection(StrictInterfaceResult, function(p1)
 		if p1.upperValue < p1.lowerValue then
 			return false, "The upper value must be greater than or equal to the lower"
 		else

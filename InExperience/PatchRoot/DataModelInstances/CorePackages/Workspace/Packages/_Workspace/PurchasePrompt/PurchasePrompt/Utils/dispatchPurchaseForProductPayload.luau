@@ -1,4 +1,7 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local SharedFlagsModule = require(PurchasePrompt.Parent.SharedFlags)
 local ProductTypeEnum = require(PurchasePrompt.types).ProductTypeEnum
 local InitiatePurchaseModule = require(PurchasePrompt.Thunks.initiatePurchase)

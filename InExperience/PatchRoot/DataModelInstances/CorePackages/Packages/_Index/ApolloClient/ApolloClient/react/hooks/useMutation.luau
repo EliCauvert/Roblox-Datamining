@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Object = require(Parent1.LuauPolyfill).Object
 local _ = require(script.Parent.Parent.Parent.core)
@@ -20,7 +23,7 @@ return {
 		local UseStateResult, UseStateResult2 = UseStateFunction({ called = false, loading = false })
 		local AssignResult = if p1 then Object.assign({}, p1, { mutation = Mutation }) else { mutation = Mutation }
 		local UseRefResult = UseRefFunction(nil)
-		local v1 = (function()
+		local function getMutationDataRef()
 			-- upvalues: UseRefResult (copy), MutationData (upval), AssignResult (copy), UseContextResult (copy), UseStateResult (copy), UseStateResult2 (copy)
 			if not UseRefResult.current then
 				UseRefResult.current = MutationData.new({
@@ -36,7 +39,9 @@ return {
 				})
 			end
 			return UseRefResult.current
-		end)()
+		end
+		
+		local v1 = getMutationDataRef()
 		v1:setOptions(AssignResult)
 		v1.context = UseContextResult
 		UseEffectFunction(function()

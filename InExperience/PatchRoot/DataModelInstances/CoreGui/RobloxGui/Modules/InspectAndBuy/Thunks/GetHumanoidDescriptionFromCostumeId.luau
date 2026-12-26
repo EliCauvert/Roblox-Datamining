@@ -1,16 +1,19 @@
-﻿local PerformFetch = require(game:GetService("CorePackages").Workspace.Packages.Http).PerformFetch
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local PerformFetch = require(game:GetService("CorePackages").Workspace.Packages.Http).PerformFetch
 local Parent = script.Parent.Parent
 local ThunkModule = require(Parent.Thunk)
 local NetworkModule = require(Parent.Services.Network)
 local CreateInspectAndBuyKeyMapperModule = require(Parent.createInspectAndBuyKeyMapper)
 local SendCounterModule = require(Parent.Thunks.SendCounter)
 local ConstantsModule = require(Parent.Constants)
-local list = { NetworkModule }
+local List = { NetworkModule }
 local GetHumanoidDescriptionFromCostumeId = CreateInspectAndBuyKeyMapperModule("getHumanoidDescriptionFromCostumeId")
 
 return function(p1, Callback)
-	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), GetHumanoidDescriptionFromCostumeId (copy), PerformFetch (copy), SendCounterModule (copy), ConstantsModule (copy)
-	return ThunkModule.new(script.Name, list, function(p2, p3)
+	-- upvalues: ThunkModule (copy), List (copy), NetworkModule (copy), GetHumanoidDescriptionFromCostumeId (copy), PerformFetch (copy), SendCounterModule (copy), ConstantsModule (copy)
+	return ThunkModule.new(script.Name, List, function(p2, p3)
 		-- upvalues: NetworkModule (upval), GetHumanoidDescriptionFromCostumeId (upval), p1 (copy), PerformFetch (upval), Callback (copy), SendCounterModule (upval), ConstantsModule (upval)
 		local v1 = p3[NetworkModule]
 		

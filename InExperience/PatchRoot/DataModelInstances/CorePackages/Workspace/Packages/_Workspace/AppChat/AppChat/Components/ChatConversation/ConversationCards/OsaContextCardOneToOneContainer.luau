@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -15,7 +18,7 @@ local UseProfileNameModule = require(AppChat.Hooks.useProfileName)
 local DataStatus = require(Parent.DataHydration).DataStatus
 local GetCombinedNameFromIdFunction = UserProfilesModule.Selectors.getCombinedNameFromId
 local GetUsernameFromIdFunction = UserProfilesModule.Selectors.getUsernameFromId
-local APIFunction = AppChatNetworkingModule.rodux.GetConversationDetails.API
+local ApiFunction = AppChatNetworkingModule.rodux.GetConversationDetails.API
 local UseGetOneToOneFriendIdFromConversationIdModule = require(AppChat.Hooks.useGetOneToOneFriendIdFromConversationId)
 local UseIsGuiInChatVisibleModule = require(AppChat.Hooks.useIsGuiInChatVisible)
 local UseGetConversationFromIdModule = require(AppChat.Hooks.useGetConversationFromId)
@@ -27,7 +30,7 @@ local FFlagAppChatUseUserProfileHydrationModule = require(AppChat.Flags.FFlagApp
 local UseIsRobloxSubscriberFunction = UserProfilesModule.Hooks.useIsRobloxSubscriber
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), UseChatPagePaddingModule (copy), ReactModule (copy), UseIsChatUserMessagesEnabledModule (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNameModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), UseRecordModalSequenceResponseForConversationModule (copy), UseGetConversationFromIdModule (copy), AppChatNetworkingModule (copy), UseIsGuiInChatVisibleModule (copy), UseSelectorFunction (copy), RoduxNetworkingModule (copy), APIFunction (copy), NewResult (copy), GetUsernameFromIdFunction (copy), GetCombinedNameFromIdFunction (copy), GetThumbnailsForUserIdsModule (copy), FoundationModule (copy), OsaContextCardOneToOneModule (copy), DataStatus (copy)
+	-- upvalues: UseDispatchFunction (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), UseChatPagePaddingModule (copy), ReactModule (copy), UseIsChatUserMessagesEnabledModule (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNameModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), UseRecordModalSequenceResponseForConversationModule (copy), UseGetConversationFromIdModule (copy), AppChatNetworkingModule (copy), UseIsGuiInChatVisibleModule (copy), UseSelectorFunction (copy), RoduxNetworkingModule (copy), ApiFunction (copy), NewResult (copy), GetUsernameFromIdFunction (copy), GetCombinedNameFromIdFunction (copy), GetThumbnailsForUserIdsModule (copy), FoundationModule (copy), OsaContextCardOneToOneModule (copy), DataStatus (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseGetOneToOneFriendIdFromConversationIdModuleResult = UseGetOneToOneFriendIdFromConversationIdModule(p1.conversationId) or ""
 	local UseChatPagePaddingModuleResult = UseChatPagePaddingModule()
@@ -75,14 +78,14 @@ return ReactModule.memo(function(p1)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: IsOsaAcknowledgementStatusMatch (copy), UseIsGuiInChatVisibleModuleResult1 (copy), UseSelectorResult (copy), RoduxNetworkingModule (upval), UseStateResult (copy), UseRecordModalSequenceResponseForConversationModuleResult (copy), UseStateResult2 (copy), UseGetConversationFromIdModuleResult (copy), UseDispatchResult (copy), APIFunction (upval), p1 (copy), NewResult (upval)
+		-- upvalues: IsOsaAcknowledgementStatusMatch (copy), UseIsGuiInChatVisibleModuleResult1 (copy), UseSelectorResult (copy), RoduxNetworkingModule (upval), UseStateResult (copy), UseRecordModalSequenceResponseForConversationModuleResult (copy), UseStateResult2 (copy), UseGetConversationFromIdModuleResult (copy), UseDispatchResult (copy), ApiFunction (upval), p1 (copy), NewResult (upval)
 		if IsOsaAcknowledgementStatusMatch and UseIsGuiInChatVisibleModuleResult1 and UseSelectorResult ~= RoduxNetworkingModule.Enum.NetworkStatus.Fetching and not UseStateResult and UseRecordModalSequenceResponseForConversationModuleResult then
 			UseRecordModalSequenceResponseForConversationModuleResult("record_has_seen", "conversation_inline_top_modal", nil, "OsaContextCard"):andThen(function()
-				-- upvalues: UseStateResult2 (upval), UseGetConversationFromIdModuleResult (upval), UseDispatchResult (upval), APIFunction (upval), p1 (upval)
+				-- upvalues: UseStateResult2 (upval), UseGetConversationFromIdModuleResult (upval), UseDispatchResult (upval), ApiFunction (upval), p1 (upval)
 				UseStateResult2(true)
 				
 				if UseGetConversationFromIdModuleResult and UseGetConversationFromIdModuleResult.source ~= "friends" then
-					UseDispatchResult(APIFunction(p1.conversationId))
+					UseDispatchResult(ApiFunction(p1.conversationId))
 				end
 			end):catch(function(Err)
 				-- upvalues: NewResult (upval)

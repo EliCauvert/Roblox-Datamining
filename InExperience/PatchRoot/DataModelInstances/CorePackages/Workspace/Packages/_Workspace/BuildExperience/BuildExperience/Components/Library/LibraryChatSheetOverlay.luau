@@ -1,16 +1,19 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local GuiService = game:GetService("GuiService")
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
-local function _(List, p1): boolean
+local function sameSnapPoints(List, p1): boolean
 	if #List ~= #p1 then
 		return false
 	end
-	for i, value in List do
-		if p1[i] ~= value then
+	for i, Value in List do
+		if p1[i] ~= Value then
 			return false
 		end
 	end
@@ -40,8 +43,6 @@ local function useSheetBounds(p2, Frame: Frame, Frame1: Frame, Frame2: Frame, p3
 					rect = Rect.new(AbsolutePositionDelta, AbsolutePositionDelta + Frame1.AbsoluteSize),
 					areaSize = Frame.AbsoluteSize
 				})
-				
-				return
 			else
 				local IsYAbove = Frame2.AbsoluteSize.Y > 0
 				OnBoundsChangedFunction(if IsYAbove then Frame2.AbsolutePosition.Y - UseTokensResult.Padding.Medium else nil, nil)
@@ -54,15 +55,15 @@ local function useSheetBounds(p2, Frame: Frame, Frame1: Frame, Frame2: Frame, p3
 		end
 		
 		updateBounds()
-		local List = {}
+		local Connections = {}
 		
 		for _, Object in { Frame1, Frame2, Frame } do
-			table.insert(List, Object:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateBounds))
-			table.insert(List, Object:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateBounds))
+			table.insert(Connections, Object:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateBounds))
+			table.insert(Connections, Object:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateBounds))
 		end
 		return function()
-			-- upvalues: List (copy), OnBoundsChangedFunction (upval), Callback (upval)
-			for _, Connection in List do
+			-- upvalues: Connections (copy), OnBoundsChangedFunction (upval), Callback (upval)
+			for _, Connection in Connections do
 				Connection:Disconnect()
 			end
 			OnBoundsChangedFunction(nil, nil)
@@ -107,8 +108,8 @@ return function(p4)
 			
 			return function()
 				-- upvalues: Connections (copy)
-				for _, connection in Connections do
-					connection:Disconnect()
+				for _, Connection in Connections do
+					Connection:Disconnect()
 				end
 			end
 		end
@@ -128,8 +129,8 @@ return function(p4)
 	if ScreenHeight > 0 then
 		SnapPoints = {}
 		
-		for _, snapPoint in p4.snapPoints do
-			table.insert(SnapPoints, (math.max(2, (math.min(snapPoint * ScreenHeight, AvailableHeight - Largest)))))
+		for _, SnapPoint in p4.snapPoints do
+			table.insert(SnapPoints, (math.max(2, (math.min(SnapPoint * ScreenHeight, AvailableHeight - Largest)))))
 		end
 	end
 	local UseRefResult = ReactModule.useRef(SnapPoints)
@@ -139,8 +140,8 @@ return function(p4)
 	if #Current == #SnapPoints then
 		Flag = true
 		
-		for i, value in Current do
-			if SnapPoints[i] ~= value then
+		for i, Value in Current do
+			if SnapPoints[i] ~= Value then
 				Flag = false
 				break
 			end

@@ -1,11 +1,14 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local SignalsModule = require(Parent.Signals)
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local UniverseConfigurationModule = require(Parent.DataHydration.UniverseConfiguration)
 local _ = require(BuildExperience.Chat.chatTypes)
 
-local function _(p1)
+local function resolveUniverseIdFromSessionLoad(p1) --[[ Line: 36 | Recovered 1 call inlined by the compiler ]]
 	if p1 == nil then
 		return nil
 	else
@@ -17,7 +20,7 @@ local function _(p1)
 	end
 end
 
-local _ = function(p1): string
+local function gameIconForUniverseId(p1): string
 	return string.format("rbxthumb://type=GameIcon&id=%d&w=150&h=150", p1)
 end
 
@@ -34,7 +37,7 @@ local function makeTarget(UniverseId, SessionId, DataResult, FallbackExperienceN
 end
 
 return function(p1)
-	-- upvalues: CreatorAgentChatModule (copy), UniverseConfigurationModule (copy), SignalsModule (copy), makeTarget (copy)
+	-- upvalues: CreatorAgentChatModule (copy), UniverseConfigurationModule (copy), SignalsModule (copy), makeTarget (copy), resolveUniverseIdFromSessionLoad (copy)
 	local SessionId = p1.sessionId
 	local IsNotSessionIdMatch: boolean = typeof(SessionId) == "string" and SessionId ~= ""
 	local IsNotUniverseIdMatch: boolean = p1.universeId ~= nil and p1.universeId ~= 0
@@ -44,7 +47,7 @@ return function(p1)
 		local SessionLoadResult = if IsNotUniverseIdMatch or not IsNotSessionIdMatch then nil else (p1.creatorAgentChatStore or CreatorAgentChatModule.getCreatorAgentChatStore()).sessionLoad(SessionId)
 		local ConfigurationStore = p1.configurationStore
 		
-		local function _()
+		local function getConfigurationStore()
 			-- upvalues: ConfigurationStore (ref), UniverseConfigurationModule (upval)
 			local ConfigurationStore1 = ConfigurationStore or UniverseConfigurationModule.getUniverseConfigurationStore()
 			ConfigurationStore = ConfigurationStore1
@@ -55,7 +58,7 @@ return function(p1)
 		local Flag = false
 		
 		return SignalsModule.createEffect(function(p2)
-			-- upvalues: Flag (ref), IsNotUniverseIdMatch (copy), p1 (copy), SessionLoadResult (ref), SessionId (copy), FallbackExperienceName (copy), ConfigurationStore (ref), UniverseConfigurationModule (upval), makeTarget (upval)
+			-- upvalues: Flag (ref), IsNotUniverseIdMatch (copy), p1 (copy), SessionLoadResult (ref), SessionId (copy), FallbackExperienceName (copy), ConfigurationStore (ref), UniverseConfigurationModule (upval), makeTarget (upval), resolveUniverseIdFromSessionLoad (upval)
 			if Flag then return end
 			local UniverseId = nil
 			if IsNotUniverseIdMatch then
@@ -68,15 +71,7 @@ return function(p1)
 				if StateResult.status == "pending" then return end
 				if StateResult.status == "succeeded" then
 					local Result = StateResult.result
-					
-					if Result == nil then
-						UniverseId = nil
-					else
-						local Meta = Result._meta
-						local Roblox = if Meta == nil then nil else Meta._roblox
-						local UniverseId1 = if Roblox == nil then nil else Roblox.universeId
-						UniverseId = if typeof(UniverseId1) == "number" and UniverseId1 ~= 0 then UniverseId1 else nil
-					end
+					UniverseId = resolveUniverseIdFromSessionLoad(Result)
 				else
 					UniverseId = nil
 				end
@@ -100,8 +95,6 @@ return function(p1)
 			if AndFetchSummary.status(p2) ~= "NotReady" then
 				Flag = true
 				p1.onOpenChat((makeTarget(UniverseId, SessionId, AndFetchSummary.data(p2), FallbackExperienceName)))
-				
-				return
 			end
 		end)
 	else

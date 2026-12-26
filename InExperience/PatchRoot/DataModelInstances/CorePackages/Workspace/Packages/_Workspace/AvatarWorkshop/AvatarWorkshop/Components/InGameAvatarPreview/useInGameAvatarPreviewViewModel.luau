@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local ReactModule = require(Parent.React)
@@ -33,10 +36,14 @@ return function(Frame: Frame)
 	local UseSignalStateResult2 = UseSignalStateFunction(Support.data)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FFlagAvatarWorkshopCompatibilityWarningsModule (upval), GetAppliedExperienceAvatarSupportModule (upval), UseSignalStateResult2 (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (upval)
-		return if FFlagAvatarWorkshopCompatibilityWarningsModule then GetAppliedExperienceAvatarSupportModule(UseSignalStateResult2) elseif UseSignalStateResult2 and FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule then {
-			supportType = UseSignalStateResult2.supportType,
-			forcedRigType = UseSignalStateResult2.forcedRigType
-		} else UseSignalStateResult2
+		if FFlagAvatarWorkshopCompatibilityWarningsModule then
+			return GetAppliedExperienceAvatarSupportModule(UseSignalStateResult2)
+		else
+			return if UseSignalStateResult2 and FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule then {
+				supportType = UseSignalStateResult2.supportType,
+				forcedRigType = UseSignalStateResult2.forcedRigType
+			} else UseSignalStateResult2
+		end
 	end, { UseSignalStateResult2 })
 	ReactModule.useEffect(function()
 		-- upvalues: UseSignalStateResult (copy)

@@ -1,5 +1,8 @@
-﻿local v1 = nil
-local PendingActivationOnFocusModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local v1 = nil
+local Module = {
 	get = function()
 		-- upvalues: v1 (ref)
 		return v1
@@ -15,23 +18,21 @@ local PendingActivationOnFocusModule = {
 		if v2 ~= nil then
 			v1 = nil
 			pcall(task.cancel, v2.thread)
-			
-			return
 		end
 	end
 }
 
-function PendingActivationOnFocusModule.flush()
-	-- upvalues: v1 (ref), PendingActivationOnFocusModule (copy)
+function Module.flush()
+	-- upvalues: v1 (ref), Module (copy)
 	local v2 = v1
 	
 	if v2 == nil then
 		return nil
 	else
-		PendingActivationOnFocusModule.cancel()
+		Module.cancel()
 		
 		return v2.activate()
 	end
 end
 
-return PendingActivationOnFocusModule
+return Module

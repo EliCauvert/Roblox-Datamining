@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -48,7 +51,42 @@ return function(p1)
 	end, { Playback })))
 	local UseSignalStateResult = UseSignalStateFunction(Playback.getIsPlaying)
 	local UseSignalStateResult1 = UseSignalStateFunction(Playback.getIsMuted)
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: Playback (copy), UseRefResult (copy)
+		if Playback.getIsPlaying(false) then
+			UseRefResult.current = true
+			Playback.toggle()
+		end
+	end, { Playback })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseRefResult (copy), Playback (copy)
+		if UseRefResult.current and not Playback.getIsPlaying(false) then
+			Playback.toggle()
+		end
+		UseRefResult.current = false
+	end, { Playback })
 	local OnSeekFunction = p1.onSeek
+	local UseResult2 = ReactModule.useCallback(function(Scale)
+		-- upvalues: Playback (copy), OnSeekFunction (copy)
+		local ScaledScale = Scale * Playback.getDuration(false)
+		Playback.seek(ScaledScale)
+		
+		if OnSeekFunction then
+			OnSeekFunction(ScaledScale)
+		end
+	end, { Playback, OnSeekFunction })
+	local UseResult3 = ReactModule.useCallback(function(Frame)
+		-- upvalues: UseBindingResult2 (copy)
+		UseBindingResult2(UDim2.new(0, Frame.AbsoluteSize.X, 1, 0))
+	end, {})
+	local UseResult4 = ReactModule.useCallback(function()
+		-- upvalues: Playback (copy)
+		Playback.toggle()
+	end, { Playback })
+	local UseResult5 = ReactModule.useCallback(function()
+		-- upvalues: Playback (copy)
+		Playback.toggleMute()
+	end, { Playback })
 	
 	return ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = p1.layoutOrder }, {
 		GradientBackdrop = ReactModule.createElement(GradientBackdrop, {
@@ -59,10 +97,7 @@ return function(p1)
 		Controls = ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = "col gap-xxsmall size-full-0 auto-y",
-			onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-				-- upvalues: UseBindingResult2 (copy)
-				UseBindingResult2(UDim2.new(0, Frame.AbsoluteSize.X, 1, 0))
-			end, {}),
+			onAbsoluteSizeChanged = UseResult3,
 			padding = {
 				bottom = UDim.new(0, UseTokensResult.Padding.Medium),
 				left = UDim.new(0, (math.max(UseDeviceInsetsResult.left, UseTokensResult.Padding.Large))),
@@ -75,29 +110,9 @@ return function(p1)
 				size = FoundationModule.Enums.InputSize.XSmall,
 				knobVisibility = FoundationModule.Enums.Visibility.None,
 				variant = FoundationModule.Enums.SliderVariant.Standard,
-				onValueChanged = ReactModule.useCallback(function(p2)
-					-- upvalues: Playback (copy), OnSeekFunction (copy)
-					local ScaledDuration = p2 * Playback.getDuration(false)
-					Playback.seek(ScaledDuration)
-					
-					if OnSeekFunction then
-						OnSeekFunction(ScaledDuration)
-					end
-				end, { Playback, OnSeekFunction }),
-				onDragStarted = ReactModule.useCallback(function()
-					-- upvalues: Playback (copy), UseRefResult (copy)
-					if Playback.getIsPlaying(false) then
-						UseRefResult.current = true
-						Playback.toggle()
-					end
-				end, { Playback }),
-				onDragEnded = ReactModule.useCallback(function()
-					-- upvalues: UseRefResult (copy), Playback (copy)
-					if UseRefResult.current and not Playback.getIsPlaying(false) then
-						Playback.toggle()
-					end
-					UseRefResult.current = false
-				end, { Playback })
+				onValueChanged = UseResult2,
+				onDragStarted = UseResult,
+				onDragEnded = UseResult1
 			}),
 			ControlBar = ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = 2 }, {
 				LeftControlButtons = ReactModule.createElement(View, {
@@ -107,19 +122,13 @@ return function(p1)
 					PlaybackToggle = ReactModule.createElement(IconButton, {
 						LayoutOrder = 1,
 						icon = if UseSignalStateResult then PauseLarge else PlayLarge,
-						onActivated = ReactModule.useCallback(function()
-							-- upvalues: Playback (copy)
-							Playback.toggle()
-						end, { Playback }),
+						onActivated = UseResult4,
 						size = FoundationModule.Enums.InputSize.Small
 					}),
 					MuteToggle = ReactModule.createElement(IconButton, {
 						LayoutOrder = 2,
 						icon = if UseSignalStateResult1 then SpeakerSlash else Speaker,
-						onActivated = ReactModule.useCallback(function()
-							-- upvalues: Playback (copy)
-							Playback.toggleMute()
-						end, { Playback }),
+						onActivated = UseResult5,
 						size = FoundationModule.Enums.InputSize.Small
 					})
 				}),

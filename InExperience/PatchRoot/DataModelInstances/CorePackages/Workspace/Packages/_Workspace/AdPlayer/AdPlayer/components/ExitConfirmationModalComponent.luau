@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AdPlayer").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("AdPlayer").Parent
 local AdsDisplayOrder = require(Parent.AdGuiInteractivity).AdsDisplayOrder
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local ReactModule = require(Parent.React)
@@ -9,12 +12,12 @@ local Button = FoundationModule.Button
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local FillBehavior = FoundationModule.Enums.FillBehavior
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
-local config = {
+local Config = {
 	confirmationText = "CoreScripts.Ads.Label.RewardedVideoExitConfirmation"
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), AdsDisplayOrder (copy), View (copy), StateLayerAffordance (copy), Text (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy), AdsDisplayOrder (copy), View (copy), StateLayerAffordance (copy), Text (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy)
 	return ReactModule.createElement("ScreenGui", {
 		IgnoreGuiInset = true,
 		DisplayOrder = AdsDisplayOrder.Modal,
@@ -29,7 +32,7 @@ return function(p1)
 			ReactModule.createElement(Text, {
 				tag = "size-full-1100 position-top-center anchor-top-center text-align-x-left",
 				TextScaled = true,
-				Text = UseLocalizationFunction(config).confirmationText
+				Text = UseLocalizationFunction(Config).confirmationText
 			}),
 			buttonContainer = ReactModule.createElement(View, {
 				tag = "size-full-1200 anchor-bottom-center position-bottom-center row gap-medium flex-fill"

@@ -1,11 +1,15 @@
-﻿local FaceAnimatorService = game:GetService("FaceAnimatorService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.9ms ]]
+
+local FaceAnimatorService = game:GetService("FaceAnimatorService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local RoactModule = require(Parent.Roact)
 local RoactRoduxModule = require(Parent.RoactRodux)
+local ReactUtilsModule = require(Parent.ReactUtils)
 local Dictionary = require(Parent.llama).Dictionary
 local SharedFlagsModule = require(Parent.SharedFlags)
-local EventConnection = require(Parent.ReactUtils).EventConnection
+local EventConnection = ReactUtilsModule.EventConnection
 local ConfigModule = require(ExpChat.Config)
 local AvatarChatUISettings = ConfigModule.AvatarChatUISettings
 local Permissions = ConfigModule.Permissions
@@ -29,8 +33,6 @@ function PlayerButtons.init(p1)
 		-- upvalues: PreventMicToggleIfGameConsumedEvent (upval), p1 (copy), GetFFlagExpChatUseVoiceParticipantsStoreFunction (upval)
 		if not PreventMicToggleIfGameConsumedEvent or not p2 then
 			p1.props.onClickedVoiceIndicator(p1.props.userId, if GetFFlagExpChatUseVoiceParticipantsStoreFunction() then p3 else p1.props.voiceState)
-			
-			return
 		end
 	end
 	
@@ -39,15 +41,13 @@ function PlayerButtons.init(p1)
 		if p1.props.hasCameraPermissions then
 			p1:toggleVideo()
 		else
-			local function v19(p2, _)
+			local function v20(p2, _)
 				-- upvalues: p1 (upval)
 				if p2 then
 					p1:toggleVideo()
 					
 					if p1.props.setCameraPermissionStateFromControl then
 						p1.props.setCameraPermissionStateFromControl(p2)
-						
-						return
 					end
 				elseif p1.props.displayCameraDeniedToast then
 					p1.props.displayCameraDeniedToast()
@@ -55,9 +55,7 @@ function PlayerButtons.init(p1)
 			end
 			
 			if p1.props.getPermissions then
-				p1.props.getPermissions(v19, Permissions.CAMERA_ACCESS)
-				
-				return
+				p1.props.getPermissions(v20, Permissions.CAMERA_ACCESS)
 			end
 		end
 	end
@@ -91,7 +89,13 @@ function PlayerButtons.shouldShowMicOffIndicator(p1): boolean
 end
 
 function PlayerButtons.getCameraButtonVisibleAtMount(p1)
-	return (not p1.props.isCameraOnlyUser or not p1.props.isCameraOnlyUser()) and (if p1.props.isCamEnabledForUserAndPlace then p1.props.isCamEnabledForUserAndPlace() else false)
+	if p1.props.isCameraOnlyUser and p1.props.isCameraOnlyUser() then
+		return false
+	elseif p1.props.isCamEnabledForUserAndPlace then
+		return p1.props.isCamEnabledForUserAndPlace()
+	else
+		return false
+	end
 end
 
 function PlayerButtons.render(p1)
@@ -203,4 +207,8 @@ local function mapStateToProps(p1, p2)
 	}
 end
 
-return if GetFFlagExpChatUseVoiceParticipantsStoreFunction() then PlayerButtons else RoactRoduxModule.connect(mapStateToProps)(PlayerButtons)
+if GetFFlagExpChatUseVoiceParticipantsStoreFunction() then
+	return PlayerButtons
+else
+	return RoactRoduxModule.connect(mapStateToProps)(PlayerButtons)
+end

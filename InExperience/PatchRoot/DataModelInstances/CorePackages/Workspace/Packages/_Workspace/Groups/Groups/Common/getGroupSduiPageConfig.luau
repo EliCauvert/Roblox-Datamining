@@ -1,11 +1,14 @@
-﻿local Parent = script:FindFirstAncestor("Groups").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local Parent = script:FindFirstAncestor("Groups").Parent
 local HttpModule = require(Parent.Http)
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local FFlagEnableGroupSidebarSdui = require(Parent.SharedFlags).FFlagEnableGroupSidebarSdui
 local FFlagEnableGroupHeader = require(Parent.SharedFlags).FFlagEnableGroupHeader
 local FFlagSduiAlwaysCacheWithIdentifier = require(Parent.SharedFlags).FFlagSduiAlwaysCacheWithIdentifier
 
-local function _(Path)
+local function groupsApi(Path)
 	-- upvalues: UrlBuilder (copy), HttpModule (copy)
 	return UrlBuilder.new({ base = HttpModule.Url.GROUPS_URL, path = Path })
 end
@@ -99,25 +102,25 @@ return table.freeze({
 			return nil
 		end
 		local Text1 = if p2 == nil then nil else tostring(p2)
-		local P5 = if FrozenEntry.hasPresentation then p3 or "expanded" else nil
-		local config = {
+		local p5 = if FrozenEntry.hasPresentation then p3 or "expanded" else nil
+		local Data = {
 			viewer = if p1 == "" then "unknown" else p1,
 			groupId = Text1 or "primary"
 		}
 		
-		if P5 then
-			config.presentation = P5
+		if p5 then
+			Data.presentation = p5
 		end
 		if FrozenEntry.pagesMembers then
-			config.role = Text or "default"
+			Data.role = Text or "default"
 		end
 		return {
 			page = Page,
 			surfaceKey = FrozenEntry.surfaceKey,
-			configKey = string.gsub(FrozenEntry.configKey, "{(%a+)}", config),
+			configKey = string.gsub(FrozenEntry.configKey, "{(%a+)}", Data),
 			url = FrozenEntry.buildUrl({ groupId = Text1 }),
 			groupId = Text1,
-			presentation = P5,
+			presentation = p5,
 			roleSetId = Text
 		}
 	end,

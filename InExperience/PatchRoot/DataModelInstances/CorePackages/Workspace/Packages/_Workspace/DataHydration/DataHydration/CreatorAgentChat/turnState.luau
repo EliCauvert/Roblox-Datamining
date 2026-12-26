@@ -1,33 +1,36 @@
-﻿local _ = require(script.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 18.0ms ]]
+
+local _ = require(script.Parent.types)
 local FFlagBuildExperienceThoughtStatusModule = require(script.Parent.FFlagBuildExperienceThoughtStatus)
 
-local function _(p1)
+local function getSequenceIndex(p1) --[[ Line: 43 | Recovered 6 calls inlined by the compiler ]]
 	local SequenceNumber = if p1 == nil then nil else p1.sequenceNumber
 	
-	return if typeof(SequenceNumber) == "number" and SequenceNumber >= 0 then SequenceNumber + 1 else nil
+	return if typeof(SequenceNumber) == "number" and not (SequenceNumber < 0) then SequenceNumber + 1 else nil
 end
 
-local _ = function(p1)
+local function getMessageId(p1) --[[ Line: 51 | Recovered 3 calls inlined by the compiler ]]
 	local MessageId = p1.messageId
 	
 	return if typeof(MessageId) == "string" and MessageId ~= "" then MessageId else nil
 end
 
-local _ = function(List)
-	local List1 = {}
+local function cloneArray(Content) --[[ Line: 56 | Recovered 2 calls inlined by the compiler ]]
+	local List = {}
 	
-	for _, value in List do
-		table.insert(List1, value)
+	for _, Value in Content do
+		table.insert(List, Value)
 	end
-	return List1
+	return List
 end
 
 local function contentBlocksToText(PendingAgentMessageContent): string
 	local List = {}
 	
-	for _, value in PendingAgentMessageContent do
-		if value.type == "text" and typeof(value.text) == "string" then
-			table.insert(List, value.text)
+	for _, Value in PendingAgentMessageContent do
+		if Value.type == "text" and typeof(Value.text) == "string" then
+			table.insert(List, Value.text)
 		end
 	end
 	return table.concat(List)
@@ -37,8 +40,8 @@ local function messageMapToText(AssistantMessages, AssistantMessageOrder): strin
 	-- upvalues: contentBlocksToText (copy)
 	local List = {}
 	
-	for _, value in AssistantMessageOrder do
-		local AssistantMessage = AssistantMessages[value]
+	for _, Value in AssistantMessageOrder do
+		local AssistantMessage = AssistantMessages[Value]
 		
 		if AssistantMessage ~= nil then
 			table.insert(List, contentBlocksToText(AssistantMessage))
@@ -47,47 +50,43 @@ local function messageMapToText(AssistantMessages, AssistantMessageOrder): strin
 	return table.concat(List)
 end
 
-local _ = function(List, p1)
-	for _, value in List do
-		if value == p1 then
+local function ensureMessageOrder(List, p1)
+	for _, Value in List do
+		if Value == p1 then
 			return List
 		end
 	end
 	local List1 = {}
 	
-	for _, value1 in List do
-		table.insert(List1, value1)
+	for _, Value1 in List do
+		table.insert(List1, Value1)
 	end
 	table.insert(List1, p1)
 	
 	return List1
 end
 
-local _ = function(Tbl, List, Key, List1)
+local function replaceMessageContent(Tbl, List, Key, p2)
+	-- upvalues: cloneArray (copy)
 	local Copy = table.clone(Tbl)
-	local List2 = {}
+	Copy[Key] = cloneArray(p2)
 	
-	for _, value in List1 do
-		table.insert(List2, value)
-	end
-	Copy[Key] = List2
-	
-	for _, value1 in List do
-		if value1 == Key then
+	for _, Value in List do
+		if Value == Key then
 			return Copy, List
 		end
 	end
-	local List3 = {}
+	local List1 = {}
 	
-	for _, value2 in List do
-		table.insert(List3, value2)
+	for _, Value1 in List do
+		table.insert(List1, Value1)
 	end
-	table.insert(List3, Key)
+	table.insert(List1, Key)
 	
-	return Copy, List3
+	return Copy, List1
 end
 
-local function appendMessageContent(Tbl, List, Key, p2)
+local function appendMessageContent(Tbl, List, Key, p3)
 	local Copy = table.clone(Tbl)
 	local Entry = Copy[Key]
 	local List1 = nil
@@ -97,22 +96,22 @@ local function appendMessageContent(Tbl, List, Key, p2)
 	else
 		List1 = {}
 		
-		for _, value in Entry do
-			table.insert(List1, value)
+		for _, Value in Entry do
+			table.insert(List1, Value)
 		end
 	end
-	table.insert(List1, p2)
+	table.insert(List1, p3)
 	Copy[Key] = List1
 	
-	for _, value1 in List do
-		if value1 == Key then
+	for _, Value1 in List do
+		if Value1 == Key then
 			return Copy, List
 		end
 	end
 	local List2 = {}
 	
-	for _, value2 in List do
-		table.insert(List2, value2)
+	for _, Value2 in List do
+		table.insert(List2, Value2)
 	end
 	table.insert(List2, Key)
 	
@@ -124,23 +123,23 @@ local function buildActivityItems(ActivitySlots, ToolCalls)
 	local List = {}
 	local List1 = {}
 	
-	for activitySlot in ActivitySlots do
-		table.insert(List1, activitySlot)
+	for ActivitySlot in ActivitySlots do
+		table.insert(List1, ActivitySlot)
 	end
 	table.sort(List1)
 	
-	for _, value in List1 do
-		local ActivitySlot = ActivitySlots[value]
+	for _, Value in List1 do
+		local ActivitySlot1 = ActivitySlots[Value]
 		
-		if ActivitySlot.kind == "agent_message" then
-			table.insert(List, { kind = "agent_message", text = ActivitySlot.text })
-		elseif FFlagBuildExperienceThoughtStatusModule and ActivitySlot.kind == "thought" then
-			table.insert(List, { kind = "thought", text = ActivitySlot.text })
-		elseif ActivitySlot.kind == "tool_call" then
-			local ToolCall = ToolCalls[ActivitySlot.toolCallId]
+		if ActivitySlot1.kind == "agent_message" then
+			table.insert(List, { kind = "agent_message", text = ActivitySlot1.text })
+		elseif FFlagBuildExperienceThoughtStatusModule and ActivitySlot1.kind == "thought" then
+			table.insert(List, { kind = "thought", text = ActivitySlot1.text })
+		elseif ActivitySlot1.kind == "tool_call" then
+			local ToolCall = ToolCalls[ActivitySlot1.toolCallId]
 			table.insert(List, {
 				kind = "tool_call",
-				toolCallId = ActivitySlot.toolCallId,
+				toolCallId = ActivitySlot1.toolCallId,
 				title = if ToolCall then ToolCall.title else nil,
 				status = if ToolCall then ToolCall.status else nil
 			})
@@ -149,73 +148,65 @@ local function buildActivityItems(ActivitySlots, ToolCalls)
 	return List
 end
 
-local _ = function(EmptyTurnState)
+local function refreshActivityItems(EmptyTurnState) --[[ Line: 159 | Recovered 10 calls inlined by the compiler ]]
 	-- upvalues: buildActivityItems (copy)
 	EmptyTurnState.activityItems = buildActivityItems(EmptyTurnState.activitySlots, EmptyTurnState.toolCalls)
 end
 
-local _ = function(EmptyTurnState, Key: number, p3)
-	-- upvalues: buildActivityItems (copy)
-	if Key > 0 then
-		local Copy = table.clone(EmptyTurnState.activitySlots)
-		Copy[Key] = p3
-		EmptyTurnState.activitySlots = Copy
-		EmptyTurnState.activityItems = buildActivityItems(EmptyTurnState.activitySlots, EmptyTurnState.toolCalls)
-		
-		return
+local function recordActivitySlotAtIndex(p4, PendingAgentMessageSequenceIndex: number, AgentMessageInfo) --[[ Line: 163 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: buildActivityItems (copy), refreshActivityItems (copy)
+	if not (PendingAgentMessageSequenceIndex <= 0) then
+		local Copy = table.clone(p4.activitySlots)
+		Copy[PendingAgentMessageSequenceIndex] = AgentMessageInfo
+		p4.activitySlots = Copy
+		refreshActivityItems(p4)
 	end
 end
 
-local _ = function(EmptyTurnState, p3, p4)
-	-- upvalues: buildActivityItems (copy)
-	local SequenceNumber = if p3 == nil then nil else p3.sequenceNumber
-	local NewSequenceNumber = if typeof(SequenceNumber) == "number" and SequenceNumber >= 0 then SequenceNumber + 1 else nil
+local function recordActivitySlot(p4, p5, p6)
+	-- upvalues: buildActivityItems (copy), getSequenceIndex (copy), refreshActivityItems (copy)
+	local SequenceIndex = getSequenceIndex(p5)
 	
-	if NewSequenceNumber == nil then return end
-	if NewSequenceNumber > 0 then
-		local Copy = table.clone(EmptyTurnState.activitySlots)
-		Copy[NewSequenceNumber] = p4
-		EmptyTurnState.activitySlots = Copy
-		EmptyTurnState.activityItems = buildActivityItems(EmptyTurnState.activitySlots, EmptyTurnState.toolCalls)
-		
-		return
+	if SequenceIndex == nil then return end
+	if not (SequenceIndex <= 0) then
+		local Copy = table.clone(p4.activitySlots)
+		Copy[SequenceIndex] = p6
+		p4.activitySlots = Copy
+		refreshActivityItems(p4)
 	end
 end
 
-local _ = function(EmptyTurnState, p3, ToolCallId)
-	-- upvalues: buildActivityItems (copy)
-	local config = { kind = "tool_call", toolCallId = ToolCallId }
-	local SequenceNumber = if p3 == nil then nil else p3.sequenceNumber
-	local NewSequenceNumber = if typeof(SequenceNumber) == "number" and SequenceNumber >= 0 then SequenceNumber + 1 else nil
+local function recordToolCallSequenceSlot(p4, p5, ToolCallId)
+	-- upvalues: buildActivityItems (copy), getSequenceIndex (copy), refreshActivityItems (copy)
+	local ToolCallInfo = { kind = "tool_call", toolCallId = ToolCallId }
+	local SequenceIndex = getSequenceIndex(p5)
 	
-	if NewSequenceNumber == nil then return end
-	if NewSequenceNumber > 0 then
-		local Copy = table.clone(EmptyTurnState.activitySlots)
-		Copy[NewSequenceNumber] = config
-		EmptyTurnState.activitySlots = Copy
-		EmptyTurnState.activityItems = buildActivityItems(EmptyTurnState.activitySlots, EmptyTurnState.toolCalls)
-		
-		return
+	if SequenceIndex == nil then return end
+	if not (SequenceIndex <= 0) then
+		local Copy = table.clone(p4.activitySlots)
+		Copy[SequenceIndex] = ToolCallInfo
+		p4.activitySlots = Copy
+		refreshActivityItems(p4)
 	end
 end
 
-local _ = function(p3, ToolCallId): boolean
-	for _, activitySlot in p3.activitySlots do
-		if activitySlot.kind == "tool_call" and activitySlot.toolCallId == ToolCallId then
+local function hasToolCallActivitySlot(p4, ToolCallId): boolean
+	for _, ActivitySlot in p4.activitySlots do
+		if ActivitySlot.kind == "tool_call" and ActivitySlot.toolCallId == ToolCallId then
 			return true
 		end
 	end
 	return false
 end
 
-local _ = function(EmptyTurnState)
+local function clearPendingAgentMessage(EmptyTurnState) --[[ Line: 196 | Recovered 4 calls inlined by the compiler ]]
 	EmptyTurnState.pendingAgentMessageId = nil
 	EmptyTurnState.pendingAgentMessageContent = {}
 	EmptyTurnState.pendingAgentMessageSequenceIndex = nil
 end
 
-local function appendPendingAgentMessage(EmptyTurnState, PendingAgentMessageId, Content, p4)
-	-- upvalues: contentBlocksToText (copy), buildActivityItems (copy)
+local function appendPendingAgentMessage(EmptyTurnState, PendingAgentMessageId, Content, p5)
+	-- upvalues: contentBlocksToText (copy), buildActivityItems (copy), clearPendingAgentMessage (copy), refreshActivityItems (copy), getSequenceIndex (copy), recordActivitySlotAtIndex (copy)
 	if EmptyTurnState.pendingAgentMessageId ~= nil and EmptyTurnState.pendingAgentMessageId ~= PendingAgentMessageId then
 		local ContentBlocksToTextResult = contentBlocksToText(EmptyTurnState.pendingAgentMessageContent)
 		
@@ -223,104 +214,83 @@ local function appendPendingAgentMessage(EmptyTurnState, PendingAgentMessageId, 
 			local PendingAgentMessageSequenceIndex: number = EmptyTurnState.pendingAgentMessageSequenceIndex
 			
 			if PendingAgentMessageSequenceIndex ~= nil then
-				local config = { kind = "agent_message", text = ContentBlocksToTextResult }
-				
-				if PendingAgentMessageSequenceIndex > 0 then
-					local Copy = table.clone(EmptyTurnState.activitySlots)
-					Copy[PendingAgentMessageSequenceIndex] = config
-					EmptyTurnState.activitySlots = Copy
-					EmptyTurnState.activityItems = buildActivityItems(EmptyTurnState.activitySlots, EmptyTurnState.toolCalls)
-				end
+				local AgentMessageInfo = { kind = "agent_message", text = ContentBlocksToTextResult }
+				recordActivitySlotAtIndex(EmptyTurnState, PendingAgentMessageSequenceIndex, AgentMessageInfo)
 			end
 		end
-		EmptyTurnState.pendingAgentMessageId = nil
-		EmptyTurnState.pendingAgentMessageContent = {}
-		EmptyTurnState.pendingAgentMessageSequenceIndex = nil
+		clearPendingAgentMessage(EmptyTurnState)
 	end
 	local List = {}
 	
-	for _, value in EmptyTurnState.pendingAgentMessageContent do
-		table.insert(List, value)
+	for _, Value in EmptyTurnState.pendingAgentMessageContent do
+		table.insert(List, Value)
 	end
 	table.insert(List, Content)
 	EmptyTurnState.pendingAgentMessageId = PendingAgentMessageId
 	EmptyTurnState.pendingAgentMessageContent = List
 	
 	if EmptyTurnState.pendingAgentMessageSequenceIndex == nil then
-		local SequenceNumber = if p4 == nil then nil else p4.sequenceNumber
-		EmptyTurnState.pendingAgentMessageSequenceIndex = if typeof(SequenceNumber) == "number" and SequenceNumber >= 0 then SequenceNumber + 1 else nil
+		EmptyTurnState.pendingAgentMessageSequenceIndex = getSequenceIndex(p5)
 	end
 end
 
 local function flushPendingAgentMessageToActivity(EmptyTurnState)
-	-- upvalues: contentBlocksToText (copy), buildActivityItems (copy)
+	-- upvalues: contentBlocksToText (copy), buildActivityItems (copy), clearPendingAgentMessage (copy), refreshActivityItems (copy), recordActivitySlotAtIndex (copy)
 	local ContentBlocksToTextResult = contentBlocksToText(EmptyTurnState.pendingAgentMessageContent)
 	
 	if ContentBlocksToTextResult ~= "" then
 		local PendingAgentMessageSequenceIndex: number = EmptyTurnState.pendingAgentMessageSequenceIndex
 		
 		if PendingAgentMessageSequenceIndex ~= nil then
-			local config = { kind = "agent_message", text = ContentBlocksToTextResult }
-			
-			if PendingAgentMessageSequenceIndex > 0 then
-				local Copy = table.clone(EmptyTurnState.activitySlots)
-				Copy[PendingAgentMessageSequenceIndex] = config
-				EmptyTurnState.activitySlots = Copy
-				EmptyTurnState.activityItems = buildActivityItems(EmptyTurnState.activitySlots, EmptyTurnState.toolCalls)
-			end
+			local AgentMessageInfo = { kind = "agent_message", text = ContentBlocksToTextResult }
+			recordActivitySlotAtIndex(EmptyTurnState, PendingAgentMessageSequenceIndex, AgentMessageInfo)
 		end
 	end
-	EmptyTurnState.pendingAgentMessageId = nil
-	EmptyTurnState.pendingAgentMessageContent = {}
-	EmptyTurnState.pendingAgentMessageSequenceIndex = nil
+	clearPendingAgentMessage(EmptyTurnState)
 end
 
 local function flushPendingAgentMessageToAssistant(EmptyTurnState)
-	-- upvalues: appendMessageContent (copy), messageMapToText (copy)
+	-- upvalues: appendMessageContent (copy), messageMapToText (copy), clearPendingAgentMessage (copy)
 	local PendingAgentMessageId = EmptyTurnState.pendingAgentMessageId
 	
 	if PendingAgentMessageId == nil then
-		EmptyTurnState.pendingAgentMessageId = nil
-		EmptyTurnState.pendingAgentMessageContent = {}
-		EmptyTurnState.pendingAgentMessageSequenceIndex = nil
+		clearPendingAgentMessage(EmptyTurnState)
 		
 		return
 	end
 	local AssistantMessages = EmptyTurnState.assistantMessages
 	local AssistantMessageOrder = EmptyTurnState.assistantMessageOrder
 	
-	for _, value in EmptyTurnState.pendingAgentMessageContent do
-		AssistantMessages, AssistantMessageOrder = appendMessageContent(AssistantMessages, AssistantMessageOrder, PendingAgentMessageId, value)
+	for _, Value in EmptyTurnState.pendingAgentMessageContent do
+		AssistantMessages, AssistantMessageOrder = appendMessageContent(AssistantMessages, AssistantMessageOrder, PendingAgentMessageId, Value)
 	end
 	EmptyTurnState.assistantMessages = AssistantMessages
 	EmptyTurnState.assistantMessageOrder = AssistantMessageOrder
 	EmptyTurnState.assistantText = messageMapToText(AssistantMessages, AssistantMessageOrder)
-	EmptyTurnState.pendingAgentMessageId = nil
-	EmptyTurnState.pendingAgentMessageContent = {}
-	EmptyTurnState.pendingAgentMessageSequenceIndex = nil
+	clearPendingAgentMessage(EmptyTurnState)
 end
 
-local _ = function(p5)
-	local Roblox = p5._meta and p5._meta._roblox
+local function extractRobloxMeta(p6) --[[ Line: 257 | Recovered 5 calls inlined by the compiler ]]
+	local Roblox = p6._meta and p6._meta._roblox
 	
 	return if typeof(Roblox) == "table" then Roblox else nil
 end
 
-local function recordEventMeta(p5, SequenceNumber: number, p6)
+local function recordEventMeta(p6, SequenceNumber: number, p7)
+	-- upvalues: extractRobloxMeta (copy)
 	if typeof(SequenceNumber) ~= "number" or SequenceNumber < 0 then return end
-	local Roblox = p6._meta and p6._meta._roblox
-	local Roblox1 = if typeof(Roblox) == "table" then Roblox else nil
+	local ExtractRobloxMetaResult = extractRobloxMeta(p7)
 	
-	if Roblox1 == nil then return end
-	local TurnId: number = Roblox1.turnId
-	local EmittedTime = Roblox1.emittedTime
-	local ReferenceId = Roblox1.referenceId
+	if ExtractRobloxMetaResult == nil then return end
+	local TurnId: number = ExtractRobloxMetaResult.turnId
+	local EmittedTime = ExtractRobloxMetaResult.emittedTime
+	local ReferenceId = ExtractRobloxMetaResult.referenceId
 	local IsTurnIdAbove: boolean = typeof(TurnId) == "number" and TurnId > 0
 	local IsNotEmittedTimeMatch: boolean = typeof(EmittedTime) == "string" and EmittedTime ~= ""
 	local IsNotReferenceIdMatch: boolean = typeof(ReferenceId) == "string" and ReferenceId ~= ""
 	
 	if not IsTurnIdAbove and not IsNotEmittedTimeMatch and not IsNotReferenceIdMatch then return end
-	local T = if p5.eventMetaBySequenceId == nil then {} else table.clone(p5.eventMetaBySequenceId)
+	local T = if p6.eventMetaBySequenceId == nil then {} else table.clone(p6.eventMetaBySequenceId)
 	local T1 = if T[SequenceNumber] == nil then {} else table.clone(T[SequenceNumber])
 	
 	if IsTurnIdAbove then
@@ -333,62 +303,60 @@ local function recordEventMeta(p5, SequenceNumber: number, p6)
 		T1.referenceId = ReferenceId
 	end
 	T[SequenceNumber] = T1
-	p5.eventMetaBySequenceId = T
+	p6.eventMetaBySequenceId = T
 end
 
-local _ = function(p5)
-	local Roblox = p5._meta and p5._meta._roblox
-	local Roblox1 = if typeof(Roblox) == "table" then Roblox else nil
-	local ReferenceId = if typeof(Roblox1) == "table" then Roblox1.referenceId else nil
+local function extractReferenceId(p6)
+	-- upvalues: extractRobloxMeta (copy)
+	local ExtractRobloxMetaResult = extractRobloxMeta(p6)
+	local ReferenceId = if typeof(ExtractRobloxMetaResult) == "table" then ExtractRobloxMetaResult.referenceId else nil
 	
 	return if typeof(ReferenceId) == "string" and ReferenceId ~= "" then ReferenceId else nil
 end
 
-local function applyToolCallUpdate(EmptyTurnState, p5, p6)
-	-- upvalues: buildActivityItems (copy)
-	local ToolCallId = p5.toolCallId
+local function applyToolCallUpdate(EmptyTurnState, p6, p7)
+	-- upvalues: buildActivityItems (copy), extractRobloxMeta (copy), getSequenceIndex (copy), refreshActivityItems (copy)
+	local ToolCallId = p6.toolCallId
 	
 	if typeof(ToolCallId) ~= "string" or ToolCallId == "" then return end
 	local ToolCall = EmptyTurnState.toolCalls[ToolCallId]
 	local NoToolCall = ToolCall == nil
-	local Config = if ToolCall == nil then { toolCallId = ToolCallId } else table.clone(ToolCall)
+	local Data = if ToolCall == nil then { toolCallId = ToolCallId } else table.clone(ToolCall)
 	
-	if p5.title ~= nil then
-		Config.title = p5.title
+	if p6.title ~= nil then
+		Data.title = p6.title
 	end
-	if p5.kind ~= nil then
-		Config.kind = p5.kind
+	if p6.kind ~= nil then
+		Data.kind = p6.kind
 	end
-	if p5.status ~= nil then
-		Config.status = p5.status
+	if p6.status ~= nil then
+		Data.status = p6.status
 	end
-	if p5.rawInput ~= nil then
-		Config.rawInput = p5.rawInput
+	if p6.rawInput ~= nil then
+		Data.rawInput = p6.rawInput
 	end
-	if p5.rawOutput ~= nil then
-		Config.rawOutput = p5.rawOutput
+	if p6.rawOutput ~= nil then
+		Data.rawOutput = p6.rawOutput
 	end
-	if p5.content ~= nil then
-		Config.content = p5.content
+	if p6.content ~= nil then
+		Data.content = p6.content
 	end
-	local Roblox = p5._meta and p5._meta._roblox
-	local Roblox1 = if typeof(Roblox) == "table" then Roblox else nil
-	local TurnId = if typeof(Roblox1) == "table" then Roblox1.turnId else nil
+	local ExtractRobloxMetaResult = extractRobloxMeta(p6)
+	local TurnId = if typeof(ExtractRobloxMetaResult) == "table" then ExtractRobloxMetaResult.turnId else nil
 	local TurnId1 = if typeof(TurnId) == "number" and TurnId > 0 then TurnId else nil
 	
 	if TurnId1 ~= nil then
-		Config.turnId = TurnId1
+		Data.turnId = TurnId1
 	end
-	local Roblox2 = p5._meta and p5._meta._roblox
-	local Roblox21 = if typeof(Roblox2) == "table" then Roblox2 else nil
-	local ReferenceId = if typeof(Roblox21) == "table" then Roblox21.referenceId else nil
+	local ExtractRobloxMetaResult1 = extractRobloxMeta(p6)
+	local ReferenceId = if typeof(ExtractRobloxMetaResult1) == "table" then ExtractRobloxMetaResult1.referenceId else nil
 	local ReferenceId1 = if typeof(ReferenceId) == "string" and ReferenceId ~= "" then ReferenceId else nil
 	
 	if ReferenceId1 ~= nil then
-		Config.referenceId = ReferenceId1
+		Data.referenceId = ReferenceId1
 	end
 	local Copy = table.clone(EmptyTurnState.toolCalls)
-	Copy[ToolCallId] = Config
+	Copy[ToolCallId] = Data
 	EmptyTurnState.toolCalls = Copy
 	
 	if NoToolCall then
@@ -397,58 +365,55 @@ local function applyToolCallUpdate(EmptyTurnState, p5, p6)
 	if not NoToolCall then
 		local Flag = false
 		
-		for _, activitySlot in EmptyTurnState.activitySlots do
-			if activitySlot.kind == "tool_call" and activitySlot.toolCallId == ToolCallId then
+		for _, ActivitySlot in EmptyTurnState.activitySlots do
+			if ActivitySlot.kind == "tool_call" and ActivitySlot.toolCallId == ToolCallId then
 				Flag = true
 				break
 			end
 		end
 		if Flag then
-			EmptyTurnState.activityItems = buildActivityItems(EmptyTurnState.activitySlots, EmptyTurnState.toolCalls)
+			refreshActivityItems(EmptyTurnState)
 			
 			return
 		end
 	end
-	local config = { kind = "tool_call", toolCallId = ToolCallId }
-	local SequenceNumber = if p6 == nil then nil else p6.sequenceNumber
-	local NewSequenceNumber = if typeof(SequenceNumber) == "number" and SequenceNumber >= 0 then SequenceNumber + 1 else nil
+	local ToolCallInfo = { kind = "tool_call", toolCallId = ToolCallId }
+	local SequenceIndex = getSequenceIndex(p7)
 	
-	if NewSequenceNumber == nil then return end
-	if NewSequenceNumber > 0 then
+	if SequenceIndex == nil then return end
+	if not (SequenceIndex <= 0) then
 		local Copy1 = table.clone(EmptyTurnState.activitySlots)
-		Copy1[NewSequenceNumber] = config
+		Copy1[SequenceIndex] = ToolCallInfo
 		EmptyTurnState.activitySlots = Copy1
-		EmptyTurnState.activityItems = buildActivityItems(EmptyTurnState.activitySlots, EmptyTurnState.toolCalls)
-		
-		return
+		refreshActivityItems(EmptyTurnState)
 	end
 end
 
-local function applyToolCallContentChunk(EmptyTurnState, p7, p8)
-	-- upvalues: buildActivityItems (copy)
-	local ToolCallId = p7.toolCallId
-	local Content = p7.content
+local function applyToolCallContentChunk(EmptyTurnState, p8, p9)
+	-- upvalues: buildActivityItems (copy), getSequenceIndex (copy), refreshActivityItems (copy)
+	local ToolCallId = p8.toolCallId
+	local Content = p8.content
 	
 	if typeof(ToolCallId) ~= "string" or ToolCallId == "" or typeof(Content) ~= "table" then return end
 	local ToolCall = EmptyTurnState.toolCalls[ToolCallId]
 	local NoToolCall = ToolCall == nil
-	local Config = if ToolCall == nil then { toolCallId = ToolCallId } else table.clone(ToolCall)
-	local Content1 = Config.content
-	local List = nil
+	local Data = if ToolCall == nil then { toolCallId = ToolCallId } else table.clone(ToolCall)
+	local Content1 = Data.content
+	local Content2 = nil
 	
 	if Content1 == nil then
-		List = {}
+		Content2 = {}
 	else
-		List = {}
+		Content2 = {}
 		
-		for _, value in Content1 do
-			table.insert(List, value)
+		for _, Value in Content1 do
+			table.insert(Content2, Value)
 		end
 	end
-	table.insert(List, Content)
-	Config.content = List
+	table.insert(Content2, Content)
+	Data.content = Content2
 	local Copy = table.clone(EmptyTurnState.toolCalls)
-	Copy[ToolCallId] = Config
+	Copy[ToolCallId] = Data
 	EmptyTurnState.toolCalls = Copy
 	
 	if NoToolCall then
@@ -457,68 +422,59 @@ local function applyToolCallContentChunk(EmptyTurnState, p7, p8)
 	if not NoToolCall then
 		local Flag = false
 		
-		for _, activitySlot in EmptyTurnState.activitySlots do
-			if activitySlot.kind == "tool_call" and activitySlot.toolCallId == ToolCallId then
+		for _, ActivitySlot in EmptyTurnState.activitySlots do
+			if ActivitySlot.kind == "tool_call" and ActivitySlot.toolCallId == ToolCallId then
 				Flag = true
 				break
 			end
 		end
 		if Flag then
-			EmptyTurnState.activityItems = buildActivityItems(EmptyTurnState.activitySlots, EmptyTurnState.toolCalls)
+			refreshActivityItems(EmptyTurnState)
 			
 			return
 		end
 	end
-	local config = { kind = "tool_call", toolCallId = ToolCallId }
-	local SequenceNumber = if p8 == nil then nil else p8.sequenceNumber
-	local NewSequenceNumber = if typeof(SequenceNumber) == "number" and SequenceNumber >= 0 then SequenceNumber + 1 else nil
+	local ToolCallInfo = { kind = "tool_call", toolCallId = ToolCallId }
+	local SequenceIndex = getSequenceIndex(p9)
 	
-	if NewSequenceNumber == nil then return end
-	if NewSequenceNumber > 0 then
+	if SequenceIndex == nil then return end
+	if not (SequenceIndex <= 0) then
 		local Copy1 = table.clone(EmptyTurnState.activitySlots)
-		Copy1[NewSequenceNumber] = config
+		Copy1[SequenceIndex] = ToolCallInfo
 		EmptyTurnState.activitySlots = Copy1
-		EmptyTurnState.activityItems = buildActivityItems(EmptyTurnState.activitySlots, EmptyTurnState.toolCalls)
-		
-		return
+		refreshActivityItems(EmptyTurnState)
 	end
 end
 
 return {
-	applySessionUpdate = function(Tbl, p9, p10)
-		-- upvalues: recordEventMeta (copy), FFlagBuildExperienceThoughtStatusModule (copy), flushPendingAgentMessageToAssistant (copy), flushPendingAgentMessageToActivity (copy), messageMapToText (copy), appendPendingAgentMessage (copy), applyToolCallUpdate (copy), applyToolCallContentChunk (copy), buildActivityItems (copy)
-		local SessionUpdate = p9.sessionUpdate
+	applySessionUpdate = function(Tbl, p10, p11)
+		-- upvalues: recordEventMeta (copy), FFlagBuildExperienceThoughtStatusModule (copy), flushPendingAgentMessageToAssistant (copy), flushPendingAgentMessageToActivity (copy), messageMapToText (copy), appendPendingAgentMessage (copy), applyToolCallUpdate (copy), applyToolCallContentChunk (copy), buildActivityItems (copy), cloneArray (copy), getMessageId (copy), getSequenceIndex (copy), refreshActivityItems (copy)
+		local SessionUpdate = p10.sessionUpdate
 		local Copy = table.clone(Tbl)
-		recordEventMeta(Copy, if p10 == nil then nil else p10.sequenceNumber, p9)
+		recordEventMeta(Copy, if p11 == nil then nil else p11.sequenceNumber, p10)
 		
 		if Copy.status == "queued" then
 			Copy.status = "streaming"
 		end
 		if SessionUpdate ~= "agent_message_chunk" and (not FFlagBuildExperienceThoughtStatusModule or SessionUpdate ~= "agent_thought_chunk") then
-			if SessionUpdate == "state_change" and p9.state == "idle" then
+			if SessionUpdate == "state_change" and p10.state == "idle" then
 				flushPendingAgentMessageToAssistant(Copy)
 			else
 				flushPendingAgentMessageToActivity(Copy)
 			end
 		end
 		if SessionUpdate == "agent_message" then
-			local MessageId = p9.messageId
-			local MessageId1 = if typeof(MessageId) == "string" and MessageId ~= "" then MessageId else nil
-			local Content = p9.content
+			local MessageId = getMessageId(p10)
+			local Content = p10.content
 			
-			if MessageId1 ~= nil and typeof(Content) == "table" then
+			if MessageId ~= nil and typeof(Content) == "table" then
 				local AssistantMessageOrder = Copy.assistantMessageOrder
 				local Copy1 = table.clone(Copy.assistantMessages)
-				local List = {}
-				
-				for _, value in Content do
-					table.insert(List, value)
-				end
-				Copy1[MessageId1] = List
+				Copy1[MessageId] = cloneArray(Content)
 				local AssistantMessageOrder1 = nil
 				
-				for _, value1 in AssistantMessageOrder do
-					if value1 == MessageId1 then
+				for _, Value in AssistantMessageOrder do
+					if Value == MessageId then
 						AssistantMessageOrder1 = AssistantMessageOrder
 						Copy.assistantMessages = Copy1
 						Copy.assistantMessageOrder = AssistantMessageOrder1
@@ -527,43 +483,47 @@ return {
 						return Copy
 					end
 				end
-				local List1 = {}
+				local List = {}
 				
-				for _, value2 in AssistantMessageOrder do
-					table.insert(List1, value2)
+				for _, Value1 in AssistantMessageOrder do
+					table.insert(List, Value1)
 				end
-				table.insert(List1, MessageId1)
-				AssistantMessageOrder1 = List1
+				table.insert(List, MessageId)
+				AssistantMessageOrder1 = List
+				Copy.assistantMessages = Copy1
+				Copy.assistantMessageOrder = AssistantMessageOrder1
+				Copy.assistantText = messageMapToText(Copy.assistantMessages, Copy.assistantMessageOrder)
+				
+				return Copy
 			end
 		elseif SessionUpdate == "agent_message_chunk" then
-			local MessageId = p9.messageId
-			local MessageId2 = if typeof(MessageId) == "string" and MessageId ~= "" then MessageId else nil
-			local Content = p9.content
+			local MessageId = getMessageId(p10)
+			local Content = p10.content
 			
-			if MessageId2 ~= nil and typeof(Content) == "table" then
-				appendPendingAgentMessage(Copy, MessageId2, Content, p10)
+			if MessageId ~= nil and typeof(Content) == "table" then
+				appendPendingAgentMessage(Copy, MessageId, Content, p11)
 				
 				return Copy
 			end
 		else
 			if SessionUpdate == "tool_call_update" then
-				applyToolCallUpdate(Copy, p9, p10)
+				applyToolCallUpdate(Copy, p10, p11)
 				
 				return Copy
 			end
 			if SessionUpdate == "tool_call_content_chunk" then
-				applyToolCallContentChunk(Copy, p9, p10)
+				applyToolCallContentChunk(Copy, p10, p11)
 				
 				return Copy
 			end
 			if SessionUpdate == "state_change" then
-				if p9.state == "running" or p9.state == "requires_action" then
+				if p10.state == "running" or p10.state == "requires_action" then
 					Copy.status = "streaming"
 					
 					return Copy
 				end
-				if p9.state == "idle" then
-					local StopReason = p9.stop_reason
+				if p10.state == "idle" then
+					local StopReason = p10.stop_reason
 					
 					if typeof(StopReason) == "string" then
 						Copy.stopReason = StopReason
@@ -576,33 +536,28 @@ return {
 					return Copy
 				end
 			elseif SessionUpdate == "agent_thought_chunk" then
-				local Content = p9.content
+				local Content = p10.content
 				
 				if FFlagBuildExperienceThoughtStatusModule and typeof(Content) == "table" and typeof(Content.text) == "string" and Content.text ~= "" then
-					local MessageId = p9.messageId
-					Copy.latestThought = {
-						messageId = if typeof(MessageId) == "string" and MessageId ~= "" then MessageId else nil,
-						text = Content.text
-					}
-					local config = { kind = "thought", text = Content.text }
-					local SequenceNumber = if p10 == nil then nil else p10.sequenceNumber
-					local NewSequenceNumber = if typeof(SequenceNumber) == "number" and SequenceNumber >= 0 then SequenceNumber + 1 else nil
+					Copy.latestThought = { messageId = getMessageId(p10), text = Content.text }
+					local ThoughtInfo = { kind = "thought", text = Content.text }
+					local SequenceIndex = getSequenceIndex(p11)
 					
-					if NewSequenceNumber == nil then
+					if SequenceIndex == nil then
 						return Copy
-					elseif NewSequenceNumber <= 0 then
+					elseif SequenceIndex <= 0 then
 						return Copy
 					else
 						local Copy2 = table.clone(Copy.activitySlots)
-						Copy2[NewSequenceNumber] = config
+						Copy2[SequenceIndex] = ThoughtInfo
 						Copy.activitySlots = Copy2
-						Copy.activityItems = buildActivityItems(Copy.activitySlots, Copy.toolCalls)
+						refreshActivityItems(Copy)
 						
 						return Copy
 					end
 				end
 			elseif SessionUpdate == "session_info_update" then
-				Copy.infoUpdate = { title = p9.title }
+				Copy.infoUpdate = { title = p10.title }
 			end
 		end
 		return Copy
@@ -630,10 +585,10 @@ return {
 			eventMetaBySequenceId = {}
 		}
 	end,
-	extractTurnId = function(p11)
-		local Roblox = p11._meta and p11._meta._roblox
-		local Roblox1 = if typeof(Roblox) == "table" then Roblox else nil
-		local TurnId = if typeof(Roblox1) == "table" then Roblox1.turnId else nil
+	extractTurnId = function(p12)
+		-- upvalues: extractRobloxMeta (copy)
+		local ExtractRobloxMetaResult = extractRobloxMeta(p12)
+		local TurnId = if typeof(ExtractRobloxMetaResult) == "table" then ExtractRobloxMetaResult.turnId else nil
 		
 		return if typeof(TurnId) == "number" and TurnId > 0 then TurnId else nil
 	end

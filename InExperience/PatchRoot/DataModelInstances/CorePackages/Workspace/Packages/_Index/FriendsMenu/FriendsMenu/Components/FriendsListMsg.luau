@@ -1,8 +1,12 @@
-﻿local Parent = script:FindFirstAncestor("FriendsMenu").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsMenu").Parent
 local ReactModule = require(Parent.React)
+local UIBloxModule = require(Parent.UIBlox)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
 local LocalizationHelper = require(Parent.NotificationsCommon).LocalizationHelper
-local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
+local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local GetLocalizedStringsFunction = LocalizationHelper.getLocalizedStrings
 
 return function(p1)

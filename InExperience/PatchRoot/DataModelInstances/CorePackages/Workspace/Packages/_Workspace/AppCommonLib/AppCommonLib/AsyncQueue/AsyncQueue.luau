@@ -1,17 +1,20 @@
-﻿local PromiseModule = require(script:FindFirstAncestor("AppCommonLib").Parent.Promise)
-local _ = require(script.Parent.AsyncQueueTypes)
-local AsyncQueueModule = {}
-AsyncQueueModule.__index = AsyncQueueModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
 
-function AsyncQueueModule.new()
-	-- upvalues: PromiseModule (copy), AsyncQueueModule (copy)
-	local config = { head = PromiseModule.resolve() }
-	setmetatable(config, AsyncQueueModule)
+local PromiseModule = require(script:FindFirstAncestor("AppCommonLib").Parent.Promise)
+local _ = require(script.Parent.AsyncQueueTypes)
+local Module = {}
+Module.__index = Module
+
+function Module.new()
+	-- upvalues: PromiseModule (copy), Module (copy)
+	local Config = { head = PromiseModule.resolve() }
+	setmetatable(Config, Module)
 	
-	return config
+	return Config
 end
 
-function AsyncQueueModule:request(p1)
+function Module:request(p1)
 	-- upvalues: PromiseModule (copy)
 	local BindableEvent = Instance.new("BindableEvent")
 	local Flag = false
@@ -36,12 +39,10 @@ function AsyncQueueModule:request(p1)
 		-- upvalues: Flag1 (ref), BindableEvent (copy), Flag (ref)
 		if Flag1 then
 			BindableEvent:Fire()
-			
-			return
 		else
 			Flag = true
 		end
 	end
 end
 
-return AsyncQueueModule
+return Module

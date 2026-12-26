@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Gifting = script:FindFirstAncestor("Gifting")
 local Parent = Gifting.Parent
 local HttpClientModule = require(Parent.HttpClient)
@@ -7,7 +10,7 @@ local GiftErrorModelModule = require(Gifting.Models.GiftErrorModel)
 local _ = require(Gifting.Types)
 local FetchFunction = HttpClientModule.fetch
 local AsPromiseFunction = HttpClientModule.asPromise
-local list = { 400, 403, 404, 503 }
+local List = { 400, 403, 404, 503 }
 
 local function decodeErrorBody(p1)
 	-- upvalues: HttpService (copy)
@@ -24,7 +27,7 @@ local function decodeErrorBody(p1)
 end
 
 return function(p1)
-	-- upvalues: GiftErrorModelModule (copy), decodeErrorBody (copy), list (copy), FetchFunction (copy), AsPromiseFunction (copy), PromiseModule (copy)
+	-- upvalues: GiftErrorModelModule (copy), decodeErrorBody (copy), List (copy), FetchFunction (copy), AsPromiseFunction (copy), PromiseModule (copy)
 	local FormatResult = nil
 	
 	local function captureGiftError(p2)
@@ -34,8 +37,8 @@ return function(p1)
 	
 	local StatusCodeActions = {}
 	
-	for _, value in list do
-		StatusCodeActions[value] = { captureGiftError }
+	for _, Value in List do
+		StatusCodeActions[Value] = { captureGiftError }
 	end
 	return AsPromiseFunction((FetchFunction({
 		retry = false,

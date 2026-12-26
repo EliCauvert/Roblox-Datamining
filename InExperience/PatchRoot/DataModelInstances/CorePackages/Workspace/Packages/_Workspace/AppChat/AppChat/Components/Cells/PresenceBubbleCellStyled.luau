@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -8,7 +11,7 @@ local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
 local FFlagAppChatRemoveConversationListDividerModule = require(AppChat.Flags.FFlagAppChatRemoveConversationListDivider)
 local PresenceBubbleCellModule = require(script.Parent.PresenceBubbleCell)
-local config = {
+local Data = {
 	avatarCirclePresenceImage = nil,
 	subTitleText = nil,
 	subTitleIcon = nil,
@@ -28,9 +31,9 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), CryoModule (copy), config (copy), ReactModule (copy), PresenceBubbleCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy)
+	-- upvalues: UseTokensFunction (copy), CryoModule (copy), Data (copy), ReactModule (copy), PresenceBubbleCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy)
 	local UseTokensResult = UseTokensFunction()
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	local Style = JoinResult.style
 	local Theme = Style.Theme
 	local StyleFont = Style.Font

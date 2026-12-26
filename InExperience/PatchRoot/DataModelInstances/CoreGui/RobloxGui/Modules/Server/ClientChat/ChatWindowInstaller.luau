@@ -1,4 +1,7 @@
-﻿local Chat = game:GetService("Chat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.4ms ]]
+
+local Chat = game:GetService("Chat")
 local Players = game:GetService("Players")
 local StarterPlayerScripts = game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -11,7 +14,7 @@ local Success, Result = pcall(function()
 end)
 Result1 = Success and Result
 
-local function _(Object, ChildName, Parent)
+local function LoadLocalScript(Object, ChildName, Parent)
 	-- upvalues: ChatWindowInstallerCheckClassName (copy), ServerUtilModule (copy)
 	local ChildName1 = Object:WaitForChild(ChildName)
 	
@@ -27,7 +30,7 @@ local function _(Object, ChildName, Parent)
 	end
 end
 
-local _ = function(Object, ChildName, Parent)
+local function LoadModule(Object, ChildName, Parent)
 	-- upvalues: ChatWindowInstallerCheckClassName (copy), ServerUtilModule (copy)
 	local ChildName1 = Object:WaitForChild(ChildName)
 	
@@ -43,20 +46,20 @@ local _ = function(Object, ChildName, Parent)
 	end
 end
 
-local _ = function(Object, ChildName, p1)
-	local ChildName1 = Object:FindFirstChild(ChildName)
+local function GetBoolValue(CommandModules, ChildName, Enabled) --[[ Line: 52 | Recovered 2 calls inlined by the compiler ]]
+	local ChildName1 = CommandModules:FindFirstChild(ChildName)
 	
-	return if ChildName1 and ChildName1:IsA("BoolValue") then ChildName1.Value else p1
+	return if ChildName1 and ChildName1:IsA("BoolValue") then ChildName1.Value else Enabled
 end
 
 return function()
-	-- upvalues: Chat (copy), ChatWindowInstallerCheckClassName (copy), ServerUtilModule (copy), Result1 (ref), StarterPlayerScripts (copy), Players (copy), SendChatAnalyticsModule (copy)
-	local t = {}
+	-- upvalues: Chat (copy), ChatWindowInstallerCheckClassName (copy), ServerUtilModule (copy), Result1 (ref), StarterPlayerScripts (copy), Players (copy), SendChatAnalyticsModule (copy), GetBoolValue (copy)
+	local T = {}
 	local Archivable = true
 	local ChatScript = Chat:FindFirstChild("ChatScript")
 	
 	if ChatScript then
-		t.ChatScript = "True"
+		T.ChatScript = "True"
 	else
 		Archivable = false
 		local ChatScript1 = script.Parent:WaitForChild("ChatScript")
@@ -203,7 +206,7 @@ return function()
 	local LocalScript1 = Chat:FindFirstChild("BubbleChat")
 	
 	if LocalScript1 then
-		t.BubbleChat = "True"
+		T.BubbleChat = "True"
 	else
 		Archivable1 = false
 		local BubbleChat = script.Parent.BubbleChat:WaitForChild("BubbleChat")
@@ -221,7 +224,7 @@ return function()
 	local ClientChatModules = Chat:FindFirstChild("ClientChatModules")
 	
 	if ClientChatModules then
-		t.ClientChatModules = "True"
+		T.ClientChatModules = "True"
 	else
 		ClientChatModules = Instance.new("Folder")
 		ClientChatModules.Name = "ClientChatModules"
@@ -229,7 +232,7 @@ return function()
 		ClientChatModules.Parent = Chat
 	end
 	if ClientChatModules:FindFirstChild("ChatSettings") then
-		t.ChatSettings = "True"
+		T.ChatSettings = "True"
 	else
 		local ChatSettings = script.Parent.DefaultClientChatModules:WaitForChild("ChatSettings")
 		
@@ -243,7 +246,7 @@ return function()
 		end
 	end
 	if ClientChatModules:FindFirstChild("ChatConstants") then
-		t.ChatConstants = "True"
+		T.ChatConstants = "True"
 	else
 		local ChatConstants = script.Parent.DefaultClientChatModules:WaitForChild("ChatConstants")
 		
@@ -257,7 +260,7 @@ return function()
 		end
 	end
 	if ClientChatModules:FindFirstChild("ChatLocalization") then
-		t.ChatLocalization = "True"
+		T.ChatLocalization = "True"
 	else
 		local ChatLocalization = script.Parent.DefaultClientChatModules:WaitForChild("ChatLocalization")
 		
@@ -282,14 +285,12 @@ return function()
 		InsertDefaultModules.Parent = MessageCreatorModules
 		MessageCreatorModules.Parent = ClientChatModules
 	end
-	local InsertDefaultModules = MessageCreatorModules:FindFirstChild("InsertDefaultModules")
-	
-	if if InsertDefaultModules and InsertDefaultModules:IsA("BoolValue") then InsertDefaultModules.Value else false then
+	if GetBoolValue(MessageCreatorModules, "InsertDefaultModules", false) then
 		local Children = script.Parent.DefaultClientChatModules.MessageCreatorModules:GetChildren()
 		
 		for i = 1, #Children do
 			if MessageCreatorModules:FindFirstChild(Children[i].Name) then
-				t[Children[i].Name] = "True"
+				T[Children[i].Name] = "True"
 			else
 				local Name = Children[i].Name
 				local Name1 = script.Parent.DefaultClientChatModules.MessageCreatorModules:WaitForChild(Name)
@@ -311,22 +312,20 @@ return function()
 		CommandModules = Instance.new("Folder")
 		CommandModules.Name = "CommandModules"
 		CommandModules.Archivable = false
-		local InsertDefaultModules1 = Instance.new("BoolValue")
-		InsertDefaultModules1.Name = "InsertDefaultModules"
-		InsertDefaultModules1.Value = true
-		InsertDefaultModules1.Parent = CommandModules
+		local InsertDefaultModules = Instance.new("BoolValue")
+		InsertDefaultModules.Name = "InsertDefaultModules"
+		InsertDefaultModules.Value = true
+		InsertDefaultModules.Parent = CommandModules
 		CommandModules.Parent = ClientChatModules
 	end
-	local InsertDefaultModules2 = CommandModules:FindFirstChild("InsertDefaultModules")
-	
-	if if InsertDefaultModules2 and InsertDefaultModules2:IsA("BoolValue") then InsertDefaultModules2.Value else false then
+	if GetBoolValue(CommandModules, "InsertDefaultModules", false) then
 		local Children = script.Parent.DefaultClientChatModules.CommandModules:GetChildren()
 		
-		for i1 = 1, #Children do
-			if CommandModules:FindFirstChild(Children[i1].Name) then
-				t[Children[i1].Name] = "True"
+		for i = 1, #Children do
+			if CommandModules:FindFirstChild(Children[i].Name) then
+				T[Children[i].Name] = "True"
 			else
-				local Name = Children[i1].Name
+				local Name = Children[i].Name
 				local Name2 = script.Parent.DefaultClientChatModules.CommandModules:WaitForChild(Name)
 				
 				if ChatWindowInstallerCheckClassName and Name2.ClassName ~= "ModuleScript" then
@@ -345,9 +344,9 @@ return function()
 		ChatScriptClone.Parent = StarterPlayerScripts
 		ChatScriptClone.Archivable = false
 		
-		for _, player1 in pairs((Players:GetPlayers())) do
-			if player1:FindFirstChildOfClass("PlayerGui") then
-				local PlayerGui = player1.PlayerGui
+		for _, Player1 in pairs((Players:GetPlayers())) do
+			if Player1:FindFirstChildOfClass("PlayerGui") then
+				local PlayerGui = Player1.PlayerGui
 				local ChatInstallVerifier = script.Parent:WaitForChild("ChatInstallVerifier")
 				local Copy = nil
 				
@@ -374,9 +373,9 @@ return function()
 		LocalScriptClone.Parent = StarterPlayerScripts
 		LocalScriptClone.Archivable = false
 		
-		for _, player in pairs((Players:GetPlayers())) do
-			if player:FindFirstChildOfClass("PlayerGui") then
-				local PlayerGui1 = player.PlayerGui
+		for _, Player in pairs((Players:GetPlayers())) do
+			if Player:FindFirstChildOfClass("PlayerGui") then
+				local PlayerGui1 = Player.PlayerGui
 				local ChatInstallVerifier = script.Parent:WaitForChild("ChatInstallVerifier")
 				local LocalScript = nil
 				
@@ -397,5 +396,5 @@ return function()
 		end
 	end
 	LocalScript1.Archivable = Archivable1
-	SendChatAnalyticsModule("LoadClientDefaultChatForkedModules", t)
+	SendChatAnalyticsModule("LoadClientDefaultChatForkedModules", T)
 end

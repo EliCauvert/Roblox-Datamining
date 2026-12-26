@@ -1,4 +1,7 @@
-﻿local FFlagLuaAppUserSeenCollectionUnifiedFields = require(script:FindFirstAncestor("SocialLuaAnalytics").Parent.SharedFlags).FFlagLuaAppUserSeenCollectionUnifiedFields
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local FFlagLuaAppUserSeenCollectionUnifiedFields = require(script:FindFirstAncestor("SocialLuaAnalytics").Parent.SharedFlags).FFlagLuaAppUserSeenCollectionUnifiedFields
 
 return function(List, SessionEventCount)
 	-- upvalues: FFlagLuaAppUserSeenCollectionUnifiedFields (copy)
@@ -11,15 +14,15 @@ return function(List, SessionEventCount)
 	local List7 = {}
 	local List8 = {}
 	
-	for _, value in List do
-		table.insert(List1, (tostring(value.userId)))
-		table.insert(List2, (tostring(value.index)))
-		table.insert(List3, (tostring(value.presence)))
-		table.insert(List4, (tostring(value.recommendationRank)))
-		table.insert(List5, (tostring(value.friendStatus)))
-		table.insert(List6, (tostring(value.recommendationContextType)))
-		table.insert(List7, (tostring(value.isRecommendation)))
-		table.insert(List8, (tostring(value.universeId)))
+	for _, Value in List do
+		table.insert(List1, (tostring(Value.userId)))
+		table.insert(List2, (tostring(Value.index)))
+		table.insert(List3, (tostring(Value.presence)))
+		table.insert(List4, (tostring(Value.recommendationRank)))
+		table.insert(List5, (tostring(Value.friendStatus)))
+		table.insert(List6, (tostring(Value.recommendationContextType)))
+		table.insert(List7, (tostring(Value.isRecommendation)))
+		table.insert(List8, (tostring(Value.universeId)))
 	end
 	return {
 		userIds = table.concat(List1, ","),

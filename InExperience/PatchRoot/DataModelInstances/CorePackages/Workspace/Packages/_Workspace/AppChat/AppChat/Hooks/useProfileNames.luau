@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local CryoModule = require(Parent.Cryo)
 local DataHydrationModule = require(Parent.DataHydration)
 local ReactModule = require(Parent.React)
@@ -8,56 +11,56 @@ local GetAndFetchUserNamesFunction = DataHydrationModule.UserProfile.getAndFetch
 local GetAndFetchUserNamesByUserIdsFunction = DataHydrationModule.UserProfile.getAndFetchUserNamesByUserIds
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local FFlagHomeFriendNamesUseUserProfileHydration = require(Parent.SharedFlags).FFlagHomeFriendNamesUseUserProfileHydration
-local config = { status = DataStatus.Ready, namesByUserId = {} }
+local Data = { status = DataStatus.Ready, namesByUserId = {} }
 
-local function _(p1)
-	return if p1 == "" then nil else p1
+local function nonEmpty(CombinedName) --[[ Line: 37 | Recovered 2 calls inlined by the compiler ]]
+	return if CombinedName == "" then nil else CombinedName
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), ReactModule (copy), FFlagHomeFriendNamesUseUserProfileHydration (copy), GetAndFetchUserNamesByUserIdsFunction (copy), SignalsModule (copy), config (copy), GetAndFetchUserNamesFunction (copy), DataStatus (copy), UseSignalStateFunction (copy)
+	-- upvalues: CryoModule (copy), ReactModule (copy), FFlagHomeFriendNamesUseUserProfileHydration (copy), GetAndFetchUserNamesByUserIdsFunction (copy), SignalsModule (copy), Data (copy), GetAndFetchUserNamesFunction (copy), DataStatus (copy), UseSignalStateFunction (copy), nonEmpty (copy)
 	local Joined = table.concat(CryoModule.List.filter(p1, function(p2): boolean
 		return tonumber(p2) ~= nil
 	end), ",")
 	
 	return UseSignalStateFunction((ReactModule.useMemo(function()
-		-- upvalues: FFlagHomeFriendNamesUseUserProfileHydration (upval), GetAndFetchUserNamesByUserIdsFunction (upval), Joined (copy), SignalsModule (upval), config (upval), GetAndFetchUserNamesFunction (upval), DataStatus (upval)
+		-- upvalues: FFlagHomeFriendNamesUseUserProfileHydration (upval), GetAndFetchUserNamesByUserIdsFunction (upval), Joined (copy), SignalsModule (upval), Data (upval), GetAndFetchUserNamesFunction (upval), DataStatus (upval), nonEmpty (upval)
 		if FFlagHomeFriendNamesUseUserProfileHydration then
 			return GetAndFetchUserNamesByUserIdsFunction(string.split(Joined, ","))
 		end
 		if Joined == "" then
 			return SignalsModule.createComputed(function()
-				-- upvalues: config (upval)
-				return config
+				-- upvalues: Data (upval)
+				return Data
 			end)
 		end
-		local t = {}
+		local T = {}
 		
-		for _, value in string.split(Joined, ",") do
-			t[value] = GetAndFetchUserNamesFunction(value)
+		for _, Value in string.split(Joined, ",") do
+			T[Value] = GetAndFetchUserNamesFunction(Value)
 		end
 		return SignalsModule.createComputed(function(p2)
-			-- upvalues: DataStatus (upval), t (copy)
+			-- upvalues: DataStatus (upval), T (copy), nonEmpty (upval)
 			local Ready = DataStatus.Ready
 			local NamesByUserId = {}
 			
-			for i, value in t do
-				local StatusResult = value.status(p2)
+			for i, Value in T do
+				local StatusResult = Value.status(p2)
 				
 				if StatusResult == DataStatus.NotReady then
 					Ready = DataStatus.NotReady
 				elseif StatusResult == DataStatus.Failed and Ready == DataStatus.Ready then
 					Ready = DataStatus.Failed
 				end
-				local NamesResult = value.names(p2)
+				local NamesResult = Value.names(p2)
 				
 				if NamesResult then
 					local CombinedName = NamesResult.combinedName
-					local CombinedName1 = if CombinedName == "" then nil else CombinedName
+					local NonEmptyResult = nonEmpty(CombinedName)
 					local Username = NamesResult.username
 					NamesByUserId[i] = {
-						combinedName = CombinedName1,
-						username = if Username == "" then nil else Username
+						combinedName = NonEmptyResult,
+						username = nonEmpty(Username)
 					}
 				end
 			end

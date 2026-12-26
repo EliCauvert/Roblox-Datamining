@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local ExternalEventConnection = require(CorePackages.Workspace.Packages.RoactUtils).ExternalEventConnection
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -88,7 +91,13 @@ function CaptureNotification.init(p1)
 	
 	function p1.getPermissionAlertBodyText()
 		-- upvalues: UserInputService (upval), RobloxTranslatorModule (upval)
-		return if UserInputService:GetPlatform() == Enum.Platform.IOS then RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Capture.Permission.AlertTextIOS") elseif UserInputService:GetPlatform() == Enum.Platform.Android then RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Capture.Permission.AlertTextAndroid") else RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Capture.Permission.AlertText")
+		if UserInputService:GetPlatform() == Enum.Platform.IOS then
+			return RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Capture.Permission.AlertTextIOS")
+		elseif UserInputService:GetPlatform() == Enum.Platform.Android then
+			return RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Capture.Permission.AlertTextAndroid")
+		else
+			return RobloxTranslatorModule:FormatByKey("InGame.NotificationScript2.Capture.Permission.AlertText")
+		end
 	end
 end
 

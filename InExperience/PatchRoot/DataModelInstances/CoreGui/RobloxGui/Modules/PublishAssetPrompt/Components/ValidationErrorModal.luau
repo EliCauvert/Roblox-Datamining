@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local InteractiveAlert = UIBloxModule.App.Dialog.Alert.InteractiveAlert
@@ -43,8 +46,6 @@ return function(p1)
 									-- upvalues: FFlagUseSignalsForPublishAssetPromptModule (upval), GetIECPublishPromptStoreModule (upval), UseDispatchResult (ref), CloseOpenPromptModule (upval)
 									if FFlagUseSignalsForPublishAssetPromptModule then
 										GetIECPublishPromptStoreModule(false).closeOpenPrompt()
-										
-										return
 									else
 										UseDispatchResult(CloseOpenPromptModule())
 									end

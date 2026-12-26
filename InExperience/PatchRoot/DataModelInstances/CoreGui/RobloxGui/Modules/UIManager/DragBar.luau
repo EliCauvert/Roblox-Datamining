@@ -1,16 +1,19 @@
-﻿local UtilsModule = require(script.Parent.Utils)
-local DragBarModule = {}
-DragBarModule.__index = DragBarModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
 
-function DragBarModule:getCFrame()
+local UtilsModule = require(script.Parent.Utils)
+local Module = {}
+Module.__index = Module
+
+function Module:getCFrame()
 	return self.part.CFrame
 end
 
-function DragBarModule:setCFrame(p1)
+function Module:setCFrame(p1)
 	self.part.CFrame = p1
 end
 
-function DragBarModule:updateTransparency()
+function Module:updateTransparency()
 	if self.dragBarState == "Hovering" then
 		self.dragBarImage.ImageTransparency = 0.2
 		
@@ -18,14 +21,12 @@ function DragBarModule:updateTransparency()
 	end
 	if self.dragBarState == "Dragging" then
 		self.dragBarImage.ImageTransparency = 0
-		
-		return
 	else
 		self.dragBarImage.ImageTransparency = 0.6
 	end
 end
 
-function DragBarModule:updateState()
+function Module:updateState()
 	if self.dragging then
 		self.dragBarState = "Dragging"
 	elseif self.hovering and not self.dragging then
@@ -36,36 +37,36 @@ function DragBarModule:updateState()
 	self:updateTransparency()
 end
 
-function DragBarModule:startDrag(UiGroupOffSet)
+function Module:startDrag(UiGroupOffSet)
 	self.dragging = true
 	self.uiGroupOffSet = UiGroupOffSet
 	self:updateState()
 end
 
-function DragBarModule:dragEnd()
+function Module:dragEnd()
 	self.dragging = false
 	self:updateState()
 end
 
-function DragBarModule:startHover()
+function Module:startHover()
 	self.hovering = true
 	self:updateState()
 end
 
-function DragBarModule:hoverEnd()
+function Module:hoverEnd()
 	self.hovering = false
 	self:updateState()
 end
 
-function DragBarModule:show()
+function Module:show()
 	self.part.Parent = self.partsParent
 end
 
-function DragBarModule:hide()
+function Module:hide()
 	self.part.Parent = nil
 end
 
-function DragBarModule:rescale(p1)
+function Module:rescale(p1)
 	-- upvalues: UtilsModule (copy)
 	self.part.Size *= p1
 	
@@ -74,9 +75,9 @@ function DragBarModule:rescale(p1)
 	end
 end
 
-function DragBarModule.new(Part, DragBarImage)
-	-- upvalues: DragBarModule (copy)
-	local config = {
+function Module.new(Part, DragBarImage)
+	-- upvalues: Module (copy)
+	local Data = {
 		hovering = false,
 		dragging = false,
 		dragBarState = "Idle",
@@ -85,10 +86,10 @@ function DragBarModule.new(Part, DragBarImage)
 		dragBarImage = DragBarImage,
 		partsParent = Part.Parent
 	}
-	setmetatable(config, DragBarModule)
-	config.dragBarImage.ImageTransparency = 0.6
+	setmetatable(Data, Module)
+	Data.dragBarImage.ImageTransparency = 0.6
 	
-	return config
+	return Data
 end
 
-return DragBarModule
+return Module

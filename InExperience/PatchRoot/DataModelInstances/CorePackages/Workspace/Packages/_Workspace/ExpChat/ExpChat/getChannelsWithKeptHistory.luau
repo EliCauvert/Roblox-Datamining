@@ -1,15 +1,18 @@
-﻿return function(List, p1: number)
-	local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+return function(List, A: number)
+	local T = {}
 	
-	if p1 <= 0 then
-		return t
+	if A <= 0 then
+		return T
 	end
-	for _, value in List do
-		local TextChannel = value.TextChannel
+	for _, Value in List do
+		local TextChannel = Value.TextChannel
 		
 		if TextChannel then
-			t[TextChannel.Name] = value
+			T[TextChannel.Name] = Value
 		end
 	end
-	return t
+	return T
 end

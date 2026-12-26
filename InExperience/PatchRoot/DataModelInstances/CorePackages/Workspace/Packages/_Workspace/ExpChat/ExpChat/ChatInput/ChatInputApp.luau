@@ -1,10 +1,14 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
+
+local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local GetTransparencyStoreModule = require(ExpChat.Stores.GetTransparencyStore)
 local LocalizationModule = require(ExpChat.Localization)
 local LocalizationService = game:GetService("LocalizationService")
 local Parent = ExpChat.Parent
+local ExpChatSharedModule = require(Parent.ExpChatShared)
 local RoactModule = require(Parent.Roact)
 local ReactModule = require(Parent.React)
 local RoactRoduxModule = require(Parent.RoactRodux)
@@ -25,16 +29,16 @@ local MemoizeChatInputApp = game:DefineFastFlag("MemoizeChatInputApp", false)
 local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpControls
 local FFlagLuaSupportMicroGamepadPreferredInput = SharedFlagsModule.FFlagLuaSupportMicroGamepadPreferredInput
 local FFlagExpChatUseChannelTabsStore = SharedFlagsModule.FFlagExpChatUseChannelTabsStore
-local GetFFlagTextChatEnableUniverseChatTabsFunction = require(Parent.ExpChatShared).Flags.GetFFlagTextChatEnableUniverseChatTabs
+local GetFFlagTextChatEnableUniverseChatTabsFunction = ExpChatSharedModule.Flags.GetFFlagTextChatEnableUniverseChatTabs
 local GetChannelTabsStoreModule = if FFlagExpChatUseChannelTabsStore then require(ExpChat.Stores.GetChannelTabsStore) else nil
 local Flags = ExpChat.Flags
 local GetFFlagUnreduxLastInputTypeChangedModule = require(Flags.getFFlagUnreduxLastInputTypeChanged)
 local FFlagExpChatDictationFadeOverrideModule = require(Flags.FFlagExpChatDictationFadeOverride)
 local FFlagExpChatContinuousDictationIdleFadeModule = require(Flags.FFlagExpChatContinuousDictationIdleFade)
 local SelectSelectedTabNameModule = require(ExpChat.selectSelectedTabName)
-local UI = script.Parent.UI
-local ChatInputBarModule = require(UI.ChatInputBar)
-local DictationStateModule = require(UI.ChatInputBar.Dictation.DictationState)
+local Ui = script.Parent.UI
+local ChatInputBarModule = require(Ui.ChatInputBar)
+local DictationStateModule = require(Ui.ChatInputBar.Dictation.DictationState)
 local Localization = require(Parent.InExperienceLocales).Localization
 local CryoModule = require(Parent.Cryo)
 local ChatInputBarApp = (if GetFFlagUnreduxLastInputTypeChangedModule() then RoactModule.PureComponent else RoactModule.Component):extend("ChatInputBarApp")
@@ -162,8 +166,6 @@ end, function(Callback)
 		-- upvalues: TransparencyStoreModule (copy)
 		if p1 then
 			TransparencyStoreModule.setDictationActive()
-			
-			return
 		else
 			TransparencyStoreModule.clearDictationActive()
 		end
@@ -195,8 +197,6 @@ end, function(Callback)
 			-- upvalues: DictationStateModule (upval), TransparencyStoreModule (copy)
 			if Recording == DictationStateModule.Recording or Recording == DictationStateModule.Transcribing then
 				TransparencyStoreModule.setDictationActive()
-				
-				return
 			else
 				TransparencyStoreModule.clearDictationActive()
 			end
@@ -254,17 +254,18 @@ end
 
 local ResultComponentWithSignals1 = if FFlagExpChatUseChannelTabsStore then ResultComponentWithSignals else v1
 
-local function v41(p1)
+local function v42(p1)
 	-- upvalues: Localization (copy), LocalizationService (copy), FFlagEnableConsoleExpControls (copy), CryoModule (copy), ReactModule (copy), ResultComponentWithSignals1 (copy)
 	local NewResult = Localization.new(LocalizationService.RobloxLocaleId)
+	local CoreScriptsTextChatInputBarHintGamepadConnected = if FFlagEnableConsoleExpControls then NewResult:Format("CoreScripts.TextChat.InputBar.Hint.GamepadConnected", {
+		CONFIRM_KEY = NewResult:Format("CoreScripts.TextChat.InputBar.Hint.GamepadConnectedConfirm")
+	}) else NewResult:Format("CoreScripts.TextChat.InputBar.Hint.Gamepad", {
+		CHAT_BUTTON = NewResult:Format("CoreScripts.TopBar.Chat")
+	})
 	
 	return ReactModule.createElement(ResultComponentWithSignals1, (CryoModule.Dictionary.join(p1, {
-		placeholderGamepadText = if FFlagEnableConsoleExpControls then NewResult:Format("CoreScripts.TextChat.InputBar.Hint.GamepadConnected", {
-			CONFIRM_KEY = NewResult:Format("CoreScripts.TextChat.InputBar.Hint.GamepadConnectedConfirm")
-		}) else NewResult:Format("CoreScripts.TextChat.InputBar.Hint.Gamepad", {
-			CHAT_BUTTON = NewResult:Format("CoreScripts.TopBar.Chat")
-		})
+		placeholderGamepadText = CoreScriptsTextChatInputBarHintGamepadConnected
 	})))
 end
 
-return if MemoizeChatInputApp then ReactModule.memo(v41) else v41
+return if MemoizeChatInputApp then ReactModule.memo(v42) else v42

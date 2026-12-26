@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local ReactModule = require(ProfilePlatform.Parent.React)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local _ = require(ProfilePlatform.Common.Types)
@@ -12,9 +15,9 @@ return function(p1)
 		-- upvalues: AssetIds (copy), EnumsModule (upval)
 		local List = {}
 		
-		for _, assetId in AssetIds do
+		for _, AssetId in AssetIds do
 			table.insert(List, {
-				assetId = assetId,
+				assetId = AssetId,
 				itemType = EnumsModule.ItemTypes.Asset
 			})
 		end

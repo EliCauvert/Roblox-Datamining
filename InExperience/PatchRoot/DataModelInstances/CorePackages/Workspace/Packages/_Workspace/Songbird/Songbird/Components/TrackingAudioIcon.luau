@@ -1,14 +1,17 @@
-﻿local Songbird = script:FindFirstAncestor("Songbird")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Songbird = script:FindFirstAncestor("Songbird")
 local CryoModule = require(Songbird.Parent.Cryo)
 local FoundationModule = require(Songbird.Parent.Foundation)
 local ReactModule = require(Songbird.Parent.React)
 local CreateNextOrderFunction = require(Songbird.Parent.ReactUtils).createNextOrder
 local MusicPlayingIconModule = require(Songbird.Components.MusicPlayingIcon)
-local config = { isMoving = true }
+local Flags = { isMoving = true }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), CreateNextOrderFunction (copy), FoundationModule (copy), ReactModule (copy), MusicPlayingIconModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Flags (copy), CreateNextOrderFunction (copy), FoundationModule (copy), ReactModule (copy), MusicPlayingIconModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Flags, p1)
 	local NextOrder = CreateNextOrderFunction()
 	local Size900: number = FoundationModule.Hooks.useTokens().Size.Size_900
 	

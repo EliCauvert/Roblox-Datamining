@@ -1,8 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 local Sine = Enum.EasingStyle.Sine
-local config = {
+local Set = {
 	isPlaceholder = true,
 	real = true,
 	placeholder = true,
@@ -21,21 +24,21 @@ local function PlaceholderHost(p1)
 	local FadeOut = p1.fadeOut
 	local DurationSeconds = p1.durationSeconds
 	local OnFadeCompleteFunction = p1.onFadeComplete
-	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if FadeOut then 1 else 0, (ReactModule.useCallback(function(p2: number)
+	local UseResult = ReactModule.useCallback(function(A: number)
 		-- upvalues: OnFadeCompleteFunction (copy)
-		if p2 >= 1 then
+		if A >= 1 then
 			OnFadeCompleteFunction()
 		end
-	end, { OnFadeCompleteFunction })))
+	end, { OnFadeCompleteFunction })
+	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if FadeOut then 1 else 0, UseResult)
 	local UseRefResult = ReactModule.useRef(FadeOut)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy), FadeOut (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), DurationSeconds (copy), Sine (upval)
+		local Current = UseRefResult.current
 		UseRefResult.current = FadeOut
 		
-		if UseRefResult.current ~= FadeOut then
+		if Current ~= FadeOut then
 			UseAnimatedBindingResult2((ReactOtterModule.ease(if FadeOut then 1 else 0, { duration = DurationSeconds, easingStyle = Sine })))
-			
-			return
 		end
 	end, { FadeOut, DurationSeconds, UseAnimatedBindingResult2 })
 	
@@ -46,7 +49,7 @@ local function PlaceholderHost(p1)
 end
 
 return ReactModule.memo(function(List)
-	-- upvalues: ReactModule (copy), config (copy), PlaceholderHost (copy)
+	-- upvalues: ReactModule (copy), Set (copy), PlaceholderHost (copy)
 	local IsIsPlaceholder = List.isPlaceholder == true
 	local TransitionDurationSeconds = List.transitionDurationSeconds or 0.15
 	local UseStateResult, UseStateResult2 = ReactModule.useState(IsIsPlaceholder)
@@ -67,16 +70,24 @@ return ReactModule.memo(function(List)
 	if NoUseStateResult and List.real then
 		local v1 = nil
 		
-		for i, value in List do
-			if not config[i] then
+		for i, Value in List do
+			if not Set[i] then
 				if v1 == nil then
 					v1 = {}
 				end
-				v1[i] = value
+				v1[i] = Value
 			end
 		end
 		CloneElementResult = if v1 then ReactModule.cloneElement(List.real, v1) else List.real
 	end
+	local Element = if UseStateResult and List.placeholder then ReactModule.createElement(PlaceholderHost, {
+		zIndex = math.huge,
+		placeholder = List.placeholder,
+		fadeOut = not IsIsPlaceholder,
+		durationSeconds = TransitionDurationSeconds,
+		onFadeComplete = UseResult
+	}) else nil
+	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
@@ -84,14 +95,5 @@ return ReactModule.memo(function(List)
 		LayoutOrder = List.layoutOrder,
 		Size = UDim2.fromScale(1, 0),
 		ZIndex = List.zIndex
-	}, {
-		Real = CloneElementResult,
-		Placeholder = if UseStateResult and List.placeholder then ReactModule.createElement(PlaceholderHost, {
-			zIndex = 1e999,
-			placeholder = List.placeholder,
-			fadeOut = not IsIsPlaceholder,
-			durationSeconds = TransitionDurationSeconds,
-			onFadeComplete = UseResult
-		}) else nil
-	})
+	}, { Real = CloneElementResult, Placeholder = Element })
 end)

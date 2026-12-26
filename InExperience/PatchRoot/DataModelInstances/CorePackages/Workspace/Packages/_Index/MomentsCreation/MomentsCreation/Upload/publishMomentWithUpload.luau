@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local _ = require(MomentsCreation.Parent.MomentsTypes)
 local MakeMomentMetadataModule = require(MomentsCreation.Utils.makeMomentMetadata)
 local MakeRegistrationInfoModule = require(MomentsCreation.Utils.makeRegistrationInfo)

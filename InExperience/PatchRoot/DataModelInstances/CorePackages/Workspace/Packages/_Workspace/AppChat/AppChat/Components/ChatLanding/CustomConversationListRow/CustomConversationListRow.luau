@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -16,7 +19,8 @@ return ReactModule.memo(function(p1)
 	})
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ShowBackground = UseCustomConversationListRowPresentationModuleResult.showBackground
-	local _UDim = UDim.new(0, UseCustomConversationListRowPresentationModuleResult.pagePaddingRight)
+	local _UDim = UDim.new(0, UseCustomConversationListRowPresentationModuleResult.pagePaddingLeft)
+	local _UDim1 = UDim.new(0, UseCustomConversationListRowPresentationModuleResult.pagePaddingRight)
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		BorderSizePixel = 0,
@@ -39,8 +43,8 @@ return ReactModule.memo(function(p1)
 				tag = "row align-y-center gap-small size-full",
 				Size = if FFlagAppChatExtendConversationListRowDividersModule then nil else UDim2.fromScale(1, 1),
 				padding = {
-					left = UDim.new(0, UseCustomConversationListRowPresentationModuleResult.pagePaddingLeft),
-					right = if FFlagAppChatExtendConversationListRowDividersModule then nil else _UDim
+					left = _UDim,
+					right = if FFlagAppChatExtendConversationListRowDividersModule then nil else _UDim1
 				}
 			}, {
 				icon = ReactModule.createElement(FoundationModule.View, {
@@ -66,7 +70,7 @@ return ReactModule.memo(function(p1)
 						tag = "row align-y-center fill gap-small size-full-0 clip",
 						Name = "mainContent",
 						LayoutOrder = 1,
-						padding = if FFlagAppChatExtendConversationListRowDividersModule then { right = _UDim } else nil
+						padding = if FFlagAppChatExtendConversationListRowDividersModule then { right = _UDim1 } else nil
 					}, {
 						info = ReactModule.createElement(FoundationModule.View, {
 							tag = "col align-y-center fill gap-xxsmall size-0-full clip",

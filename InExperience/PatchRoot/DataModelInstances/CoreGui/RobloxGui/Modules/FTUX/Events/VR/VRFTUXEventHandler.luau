@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local FirstPersonToggleEventModule = require(Parent.Events.VR.FirstPersonToggleEvent)
 local HapticFeedbackEventModule = require(Parent.Events.VR.HapticFeedbackEvent)
 local HapticFeedbackTwiceEventModule = require(Parent.Events.VR.HapticFeedbackTwiceEvent)
@@ -59,8 +62,6 @@ return {
 		end
 		if FirstPersonToggleEvent == FTUXEventTypesModuleEntry.LeaveGameIconHighlightEvent then
 			task.spawn(LeaveGameIconHighlightEventModule.StartEvent)
-			
-			return
 		else
 			warn("Unmapped VRFTUX event type: " .. tostring(FirstPersonToggleEvent))
 		end
@@ -101,8 +102,6 @@ return {
 		if FirstPersonToggleEvent == FTUXEventTypesModuleEntry.HapticFeedbackEvent then return end
 		if FirstPersonToggleEvent ~= FTUXEventTypesModuleEntry.SoundFeedbackEvent then
 			warn("Unmapped VRFTUX event type: " .. tostring(FirstPersonToggleEvent))
-			
-			return
 		end
 	end
 }

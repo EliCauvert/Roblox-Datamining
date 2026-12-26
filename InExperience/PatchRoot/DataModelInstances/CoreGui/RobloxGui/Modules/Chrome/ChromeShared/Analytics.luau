@@ -1,4 +1,7 @@
-﻿local ChromeShared = script:FindFirstAncestor("ChromeShared")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local ChromeShared = script:FindFirstAncestor("ChromeShared")
 local CorePackages = game:GetService("CorePackages")
 local ViewportUtilModule = require(ChromeShared.Service.ViewportUtil)
 local UseObservableValueModule = require(ChromeShared.Hooks.useObservableValue)
@@ -11,5 +14,9 @@ return function(_)
 	-- upvalues: ChromeAnalyticsModule (copy), UseObservableValueModule (copy), ViewportUtilModule (copy), FFlagUnibarLuaOcclusionMetrics (copy), ReactModule (copy), OcclusionMetricsManagerModule (copy)
 	ChromeAnalyticsModule.default:setScreenSize((UseObservableValueModule(ViewportUtilModule.screenSize)))
 	
-	return if FFlagUnibarLuaOcclusionMetrics then ReactModule.createElement(OcclusionMetricsManagerModule) else nil
+	if FFlagUnibarLuaOcclusionMetrics then
+		return ReactModule.createElement(OcclusionMetricsManagerModule)
+	else
+		return nil
+	end
 end

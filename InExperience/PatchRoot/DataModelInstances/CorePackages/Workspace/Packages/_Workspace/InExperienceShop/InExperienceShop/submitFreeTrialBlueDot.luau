@@ -1,10 +1,19 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local SignalsModule = require(Parent.Signals)
 local NotificationsOrchestratorModule = require(Parent.NotificationsOrchestrator)
 local InExperienceOffersModule = require(Parent.InExperienceOffers)
 local GetInExperienceShopStoreModule = require(InExperienceShop.Stores.getInExperienceShopStore)
 local GetShopGlobalIconStoreModule = require(InExperienceShop.Stores.GetShopGlobalIconStore)
+local FIntMaxTrialBlueDotImpressionsModule = require(InExperienceShop.Flags.FIntMaxTrialBlueDotImpressions)
+local FIntMaxRedeemedTrialBlueDotImpressionsModule = require(InExperienceShop.Flags.FIntMaxRedeemedTrialBlueDotImpressions)
+local FStringAvailableTrialBlueDotLifecycleKeyModule = require(InExperienceShop.Flags.FStringAvailableTrialBlueDotLifecycleKey)
+local FStringRedeemedTrialBlueDotLifecycleKeyModule = require(InExperienceShop.Flags.FStringRedeemedTrialBlueDotLifecycleKey)
+local FIntTrialBlueDotCooldownSecondsModule = require(InExperienceShop.Flags.FIntTrialBlueDotCooldownSeconds)
+local FIntRedeemedTrialBlueDotCooldownSecondsModule = require(InExperienceShop.Flags.FIntRedeemedTrialBlueDotCooldownSeconds)
 local FFlagEnableExperienceShopGlobalIconModule = require(InExperienceShop.Flags.FFlagEnableExperienceShopGlobalIcon)
 local FFlagTrialNotificationBlueDotOnStudioModule = require(InExperienceShop.Flags.FFlagTrialNotificationBlueDotOnStudio)
 local FFlagEnableActiveFreeTrialBlueDotModule = require(InExperienceShop.Flags.FFlagEnableActiveFreeTrialBlueDot)
@@ -12,25 +21,25 @@ local FFlagEnableRedeemedFreeTrialBlueDotModule = require(InExperienceShop.Flags
 local HasRedeemedTrialWithinWindowModule = require(InExperienceShop.Utils.hasRedeemedTrialWithinWindow)
 local _ = require(InExperienceShop.Types)
 local Active = {
-	lifecycleKey = require(InExperienceShop.Flags.FStringRedeemedTrialBlueDotLifecycleKey),
-	maxImpressions = require(InExperienceShop.Flags.FIntMaxRedeemedTrialBlueDotImpressions),
-	cooldownSeconds = require(InExperienceShop.Flags.FIntRedeemedTrialBlueDotCooldownSeconds)
+	lifecycleKey = FStringRedeemedTrialBlueDotLifecycleKeyModule,
+	maxImpressions = FIntMaxRedeemedTrialBlueDotImpressionsModule,
+	cooldownSeconds = FIntRedeemedTrialBlueDotCooldownSecondsModule
 }
-local config = {
+local Data = {
 	available = {
-		lifecycleKey = require(InExperienceShop.Flags.FStringAvailableTrialBlueDotLifecycleKey),
-		maxImpressions = require(InExperienceShop.Flags.FIntMaxTrialBlueDotImpressions),
-		cooldownSeconds = require(InExperienceShop.Flags.FIntTrialBlueDotCooldownSeconds)
+		lifecycleKey = FStringAvailableTrialBlueDotLifecycleKeyModule,
+		maxImpressions = FIntMaxTrialBlueDotImpressionsModule,
+		cooldownSeconds = FIntTrialBlueDotCooldownSecondsModule
 	},
 	active = Active,
 	redeemed = Active
 }
 
-local function _(p1)
+local function asBlueDotSlot(p1)
 	return p1
 end
 
-local _ = function(p1)
+local function asTrialKind(p1)
 	return p1
 end
 
@@ -40,7 +49,7 @@ local Signal, Signal2 = SignalsModule.createSignal(nil)
 local Handle = nil
 local Handle1 = nil
 
-local _ = function(p1)
+local function trialKind(p1) --[[ Line: 76 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FFlagEnableActiveFreeTrialBlueDotModule (copy), FFlagEnableRedeemedFreeTrialBlueDotModule (copy), HasRedeemedTrialWithinWindowModule (copy)
 	return if FFlagEnableActiveFreeTrialBlueDotModule and next(p1.active) ~= nil then "active" elseif FFlagEnableRedeemedFreeTrialBlueDotModule and HasRedeemedTrialWithinWindowModule(p1.redeemed) then "redeemed" elseif next(p1.available) == nil then nil else "available"
 end
@@ -60,10 +69,10 @@ local function chooseSlot(p1)
 	end
 end
 
-local function submitBlueDot(SlotId, Active)
-	-- upvalues: NotificationsOrchestratorModule (copy), config (copy), FFlagTrialNotificationBlueDotOnStudioModule (copy)
+local function submitBlueDot(SlotId, p1)
+	-- upvalues: NotificationsOrchestratorModule (copy), Data (copy), FFlagTrialNotificationBlueDotOnStudioModule (copy)
 	local Lifecycle = NotificationsOrchestratorModule.getSlotConfig(SlotId).lifecycle
-	local Entry = config[Active]
+	local Entry = Data[p1]
 	
 	return NotificationsOrchestratorModule.submit({
 		priority = 0,
@@ -83,24 +92,22 @@ local function submitBlueDot(SlotId, Active)
 	})
 end
 
-local _ = function(Slot, p1): boolean
+local function isActiveNotification(SlotId, p1): boolean --[[ Line: 140 | Recovered 6 calls inlined by the compiler ]]
 	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy)
 	local SignalResult = Signal(p1)
-	local v2 = NotificationsOrchestratorModule.getActiveForSlot(Slot)(p1)
+	local v2 = NotificationsOrchestratorModule.getActiveForSlot(SlotId)(p1)
 	
-	return SignalResult ~= nil and (SignalResult.slotId == Slot and (v2 ~= nil and (v2.payload.slot == Slot and v2.handle == SignalResult.handle)))
+	return SignalResult ~= nil and (SignalResult.slotId == SlotId and (v2 ~= nil and (v2.payload.slot == SlotId and v2.handle == SignalResult.handle)))
 end
 
-local _ = function()
-	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy)
+local function activeHandle()
+	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), isActiveNotification (copy)
 	local SignalResult = Signal(false)
 	
 	if SignalResult ~= nil then
 		local SlotId = SignalResult.slotId
-		local SignalResult1 = Signal(false)
-		local v2 = NotificationsOrchestratorModule.getActiveForSlot(SlotId)(false)
 		
-		if SignalResult1 ~= nil and (SignalResult1.slotId == SlotId and (v2 ~= nil and (v2.payload.slot == SlotId and v2.handle == SignalResult1.handle))) then
+		if isActiveNotification(SlotId, false) then
 			return SignalResult.handle
 		end
 	end
@@ -108,82 +115,77 @@ local _ = function()
 end
 
 local function isTrialBlueDotShowing(p1): boolean
-	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy)
+	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), isActiveNotification (copy)
 	local SignalResult = Signal(p1)
 	
 	if SignalResult == nil then
 		return false
 	else
 		local SlotId = SignalResult.slotId
-		local SignalResult1 = Signal(p1)
-		local v2 = NotificationsOrchestratorModule.getActiveForSlot(SlotId)(p1)
 		
-		return SignalResult1 ~= nil and (SignalResult1.slotId == SlotId and (v2 ~= nil and (v2.payload.slot == SlotId and v2.handle == SignalResult1.handle)))
+		return isActiveNotification(SlotId, p1)
 	end
 end
 
-local _ = function(Slot, p1): boolean
-	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy)
-	local SignalResult = Signal(p1)
-	local v2 = NotificationsOrchestratorModule.getActiveForSlot(Slot)(p1)
-	
-	return SignalResult ~= nil and (SignalResult.slotId == Slot and (v2 ~= nil and (v2.payload.slot == Slot and v2.handle == SignalResult.handle)))
+local function isShowingOnSlot(p1, p2): boolean
+	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), isActiveNotification (copy)
+	return isActiveNotification(p1, p2)
 end
 
-local function report(p1)
-	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), Handle (ref), Handle1 (ref)
+local function report(ActivatedInfo)
+	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), Handle (ref), Handle1 (ref), isActiveNotification (copy)
 	local SignalResult = Signal(false)
 	local SignalResult1 = Signal(false)
+	local Flag = false
 	local Handle2 = nil
-	repeat
-		if SignalResult1 ~= nil then
-			local SlotId = SignalResult1.slotId
-			local SignalResult2 = Signal(false)
-			local v2 = NotificationsOrchestratorModule.getActiveForSlot(SlotId)(false)
-			
-			if SignalResult2 ~= nil and (SignalResult2.slotId == SlotId and (v2 ~= nil and (v2.payload.slot == SlotId and v2.handle == SignalResult2.handle))) then
-				Handle2 = SignalResult1.handle
-				continue
-			end
+	
+	if SignalResult1 == nil then
+		Flag = true
+	else
+		local SlotId = SignalResult1.slotId
+		
+		if isActiveNotification(SlotId, false) then
+			Handle2 = SignalResult1.handle
+		else
+			Flag = true
 		end
+	end
+	if Flag then
 		Handle2 = nil
-		break
-	until true
+	end
 	if SignalResult == nil or Handle2 == nil then return end
-	if p1.type == "mounted" then
+	if ActivatedInfo.type == "mounted" then
 		if Handle == Handle2 then return end
 		Handle = Handle2
-	elseif p1.type == "viewed" then
+	elseif ActivatedInfo.type == "viewed" then
 		if Handle1 == Handle2 then return end
 		Handle1 = Handle2
 	end
-	NotificationsOrchestratorModule.report(SignalResult.slotId, Handle2, p1)
+	NotificationsOrchestratorModule.report(SignalResult.slotId, Handle2, ActivatedInfo)
 end
 
 local Flag = false
 
-local _ = function()
-	-- upvalues: v1 (ref), GetInExperienceShopStoreModule (copy), Effect (ref), SignalsModule (copy), Flag (ref), FFlagEnableActiveFreeTrialBlueDotModule (copy), FFlagEnableRedeemedFreeTrialBlueDotModule (copy), HasRedeemedTrialWithinWindowModule (copy), chooseSlot (copy), Signal2 (copy), submitBlueDot (copy), isTrialBlueDotShowing (copy)
+local function submitFreeTrialBlueDot()
+	-- upvalues: v1 (ref), GetInExperienceShopStoreModule (copy), Effect (ref), SignalsModule (copy), Flag (ref), FFlagEnableActiveFreeTrialBlueDotModule (copy), FFlagEnableRedeemedFreeTrialBlueDotModule (copy), HasRedeemedTrialWithinWindowModule (copy), chooseSlot (copy), Signal2 (copy), submitBlueDot (copy), isTrialBlueDotShowing (copy), trialKind (copy)
 	local v2 = v1
 	
 	if v2 == nil then
-		local v3 = false
+		local Enabled = false
 		local InExperienceShopStoreModule = GetInExperienceShopStoreModule(false)
 		Effect = SignalsModule.createEffect(function(p1)
-			-- upvalues: InExperienceShopStoreModule (copy), Flag (upval), v3 (ref), FFlagEnableActiveFreeTrialBlueDotModule (upval), FFlagEnableRedeemedFreeTrialBlueDotModule (upval), HasRedeemedTrialWithinWindowModule (upval), chooseSlot (upval), Signal2 (upval), submitBlueDot (upval)
+			-- upvalues: InExperienceShopStoreModule (copy), Flag (upval), Enabled (ref), FFlagEnableActiveFreeTrialBlueDotModule (upval), FFlagEnableRedeemedFreeTrialBlueDotModule (upval), HasRedeemedTrialWithinWindowModule (upval), chooseSlot (upval), Signal2 (upval), submitBlueDot (upval), trialKind (upval)
 			local TrialAvailabilities = InExperienceShopStoreModule.getTrialAvailabilities(p1)
 			
-			if Flag or v3 then return end
-			local Active = if FFlagEnableActiveFreeTrialBlueDotModule and next(TrialAvailabilities.active) ~= nil then "active" elseif FFlagEnableRedeemedFreeTrialBlueDotModule and HasRedeemedTrialWithinWindowModule(TrialAvailabilities.redeemed) then "redeemed" elseif next(TrialAvailabilities.available) == nil then nil else "available"
+			if Flag or Enabled then return end
+			local v3 = trialKind(TrialAvailabilities)
 			
-			if Active == nil then return end
+			if v3 == nil then return end
 			local SlotId = chooseSlot(p1)
 			
 			if SlotId ~= nil then
-				v3 = true
-				Signal2({ slotId = SlotId, handle = submitBlueDot(SlotId, Active) })
-				
-				return
+				Enabled = true
+				Signal2({ slotId = SlotId, handle = submitBlueDot(SlotId, v3) })
 			end
 		end)
 		v1 = isTrialBlueDotShowing
@@ -207,8 +209,6 @@ return (setmetatable({
 		-- upvalues: NotificationsOrchestratorModule (copy), report (copy)
 		if NotificationsOrchestratorModule.Flags.FFlagEnableNotificationsOrchestratorUnifiedLogging then
 			report({ type = "activated" })
-			
-			return
 		end
 	end,
 	dismiss = function()
@@ -217,18 +217,12 @@ return (setmetatable({
 		report({ type = "dismissed", reason = "activated" })
 	end,
 	isHamburgerBlueDotShowing = function(p1): boolean
-		-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy)
-		local SignalResult = Signal(p1)
-		local v2 = NotificationsOrchestratorModule.getActiveForSlot("HamburgerBlueDot")(p1)
-		
-		return SignalResult ~= nil and (SignalResult.slotId == "HamburgerBlueDot" and (v2 ~= nil and (v2.payload.slot == "HamburgerBlueDot" and v2.handle == SignalResult.handle)))
+		-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), isActiveNotification (copy)
+		return isActiveNotification("HamburgerBlueDot", p1)
 	end,
 	isShopIconBlueDotShowing = function(p1): boolean
-		-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy)
-		local SignalResult = Signal(p1)
-		local v2 = NotificationsOrchestratorModule.getActiveForSlot("ShopIconBlueDot")(p1)
-		
-		return SignalResult ~= nil and (SignalResult.slotId == "ShopIconBlueDot" and (v2 ~= nil and (v2.payload.slot == "ShopIconBlueDot" and v2.handle == SignalResult.handle)))
+		-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), isActiveNotification (copy)
+		return isActiveNotification("ShopIconBlueDot", p1)
 	end
 }, {
 	__call = function(_)
@@ -236,23 +230,21 @@ return (setmetatable({
 		local v2 = v1
 		
 		if v2 == nil then
-			local v3 = false
+			local Enabled = false
 			local InExperienceShopStoreModule = GetInExperienceShopStoreModule(false)
 			Effect = SignalsModule.createEffect(function(p1)
-				-- upvalues: InExperienceShopStoreModule (copy), Flag (upval), v3 (ref), FFlagEnableActiveFreeTrialBlueDotModule (upval), FFlagEnableRedeemedFreeTrialBlueDotModule (upval), HasRedeemedTrialWithinWindowModule (upval), chooseSlot (upval), Signal2 (upval), submitBlueDot (upval)
+				-- upvalues: InExperienceShopStoreModule (copy), Flag (upval), Enabled (ref), FFlagEnableActiveFreeTrialBlueDotModule (upval), FFlagEnableRedeemedFreeTrialBlueDotModule (upval), HasRedeemedTrialWithinWindowModule (upval), chooseSlot (upval), Signal2 (upval), submitBlueDot (upval)
 				local TrialAvailabilities = InExperienceShopStoreModule.getTrialAvailabilities(p1)
 				
-				if Flag or v3 then return end
-				local Active = if FFlagEnableActiveFreeTrialBlueDotModule and next(TrialAvailabilities.active) ~= nil then "active" elseif FFlagEnableRedeemedFreeTrialBlueDotModule and HasRedeemedTrialWithinWindowModule(TrialAvailabilities.redeemed) then "redeemed" elseif next(TrialAvailabilities.available) == nil then nil else "available"
+				if Flag or Enabled then return end
+				local v3 = trialKind(TrialAvailabilities)
 				
-				if Active == nil then return end
+				if v3 == nil then return end
 				local SlotId = chooseSlot(p1)
 				
 				if SlotId ~= nil then
-					v3 = true
-					Signal2({ slotId = SlotId, handle = submitBlueDot(SlotId, Active) })
-					
-					return
+					Enabled = true
+					Signal2({ slotId = SlotId, handle = submitBlueDot(SlotId, v3) })
 				end
 			end)
 			v1 = isTrialBlueDotShowing

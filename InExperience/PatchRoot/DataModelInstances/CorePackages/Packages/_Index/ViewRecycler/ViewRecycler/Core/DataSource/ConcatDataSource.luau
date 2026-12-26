@@ -1,4 +1,7 @@
-﻿local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local DataSourceChangeTypeModule = require(ViewRecycler.Core.Enums.DataSourceChangeType)
 local _ = require(ViewRecycler.Core.Types)
 local KeyUtilsModule = require(script.Parent.KeyUtils)
@@ -6,25 +9,25 @@ local TranslatedDataSourceModule = require(script.Parent.TranslatedDataSource)
 
 return function(...)
 	-- upvalues: TranslatedDataSourceModule (copy), KeyUtilsModule (copy), DataSourceChangeTypeModule (copy)
-	local list = { ... }
+	local List = { ... }
 	
 	local function resolve(p1)
-		-- upvalues: list (copy)
-		for _, value in list do
-			if p1 <= value.getItemCount() then
-				return value, p1
+		-- upvalues: List (copy)
+		for _, Value in List do
+			if p1 <= Value.getItemCount() then
+				return Value, p1
 			end
-			p1 -= value.getItemCount()
+			p1 -= Value.getItemCount()
 		end
 		error("DataSource.concat: index out of range")
 	end
 	
 	local TranslatedDataSourceModuleResult = TranslatedDataSourceModule(function(): number
-		-- upvalues: list (copy)
+		-- upvalues: List (copy)
 		local NewItemCount = 0
 		
-		for _, value in list do
-			NewItemCount += value.getItemCount()
+		for _, Value in List do
+			NewItemCount += Value.getItemCount()
 		end
 		return NewItemCount
 	end, function(p2)
@@ -38,97 +41,95 @@ return function(...)
 		
 		return ResolveResult.getItemKey(ResolveResult2)
 	end, function(Callback)
-		-- upvalues: list (copy), KeyUtilsModule (upval), DataSourceChangeTypeModule (upval)
-		local t = {}
+		-- upvalues: List (copy), KeyUtilsModule (upval), DataSourceChangeTypeModule (upval)
+		local T = {}
 		
-		for i1, value in list do
-			local Buffer = table.create(value.getItemCount())
+		for i1, Value in List do
+			local Buffer = table.create(Value.getItemCount())
 			
-			for i = 1, value.getItemCount() do
-				Buffer[i] = value.getItemKey(i)
+			for i = 1, Value.getItemCount() do
+				Buffer[i] = Value.getItemKey(i)
 			end
-			t[i1] = Buffer
+			T[i1] = Buffer
 		end
 		local function collectAllKeys()
-			-- upvalues: t (copy)
+			-- upvalues: T (copy)
 			local List = {}
 			
-			for _, value in t do
-				for _, value1 in value do
-					table.insert(List, value1)
+			for _, Value in T do
+				for _, Value1 in Value do
+					table.insert(List, Value1)
 				end
 			end
 			return List
 		end
 		
-		local function _()
+		local function validateCurrentKeys() --[[ Line: 63 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: KeyUtilsModule (upval), collectAllKeys (copy)
 			KeyUtilsModule.validateUnique(collectAllKeys(), "DataSource.concat")
 		end
 		
-		local List = {}
+		local SubscribeResults = {}
 		
-		for i2, value1 in list do
-			table.insert(List, value1.subscribe(function(p2)
-				-- upvalues: i2 (copy), t (copy), DataSourceChangeTypeModule (upval), collectAllKeys (copy), KeyUtilsModule (upval), Callback (copy)
+		for i, Value in List do
+			table.insert(SubscribeResults, Value.subscribe(function(p2)
+				-- upvalues: i (copy), T (copy), DataSourceChangeTypeModule (upval), collectAllKeys (copy), KeyUtilsModule (upval), Callback (copy), validateCurrentKeys (copy)
 				local Total = 0
 				
-				for i = 1, i2 - 1 do
-					Total += #t[i]
+				for i1 = 1, i - 1 do
+					Total += #T[i1]
 				end
 				local PreviousItemCount = 0
 				
-				for _, value in t do
-					PreviousItemCount += #value
+				for _, Value in T do
+					PreviousItemCount += #Value
 				end
-				local Entry = t[i2]
+				local Entry = T[i]
 				local List = {}
 				
-				for _, change in p2.changes do
-					if change.type == DataSourceChangeTypeModule.Insert then
-						for i1, key in change.keys do
-							table.insert(Entry, change.index + i1 - 1, key)
+				for _, Change in p2.changes do
+					if Change.type == DataSourceChangeTypeModule.Insert then
+						for i2, Key in Change.keys do
+							table.insert(Entry, Change.index + i2 - 1, Key)
 						end
 						table.insert(List, {
 							type = DataSourceChangeTypeModule.Insert,
-							index = Total + change.index,
-							keys = table.clone(change.keys)
+							index = Total + Change.index,
+							keys = table.clone(Change.keys)
 						})
-						continue
+					elseif Change.type == DataSourceChangeTypeModule.Remove then
+						for _ = 1, #Change.keys do
+							table.remove(Entry, Change.index)
+						end
+						table.insert(List, {
+							type = DataSourceChangeTypeModule.Remove,
+							index = Total + Change.index,
+							keys = table.clone(Change.keys)
+						})
 					else
-						if change.type == DataSourceChangeTypeModule.Remove then
-							for _ = 1, #change.keys do
-								table.remove(Entry, change.index)
-							end
-							table.insert(List, {
-								type = DataSourceChangeTypeModule.Remove,
-								index = Total + change.index,
-								keys = table.clone(change.keys)
-							})
-							continue
-						elseif change.type == DataSourceChangeTypeModule.Update then
+						if Change.type == DataSourceChangeTypeModule.Update then
 							table.insert(List, {
 								type = DataSourceChangeTypeModule.Update,
-								keys = table.clone(change.keys)
+								keys = table.clone(Change.keys)
 							})
-						elseif change.type == DataSourceChangeTypeModule.Move then
-							table.insert(Entry, change.toIndex, (table.remove(Entry, change.fromIndex)))
+						elseif Change.type == DataSourceChangeTypeModule.Move then
+							table.insert(Entry, Change.toIndex, (table.remove(Entry, Change.fromIndex)))
 							table.insert(List, {
 								type = DataSourceChangeTypeModule.Move,
-								fromIndex = Total + change.fromIndex,
-								toIndex = Total + change.toIndex,
-								key = change.key
+								fromIndex = Total + Change.fromIndex,
+								toIndex = Total + Change.toIndex,
+								key = Change.key
 							})
-						elseif change.type == DataSourceChangeTypeModule.Reorder then
-							t[i2] = table.clone(change.keys)
-							Entry = t[i2]
+						elseif Change.type == DataSourceChangeTypeModule.Reorder then
+							T[i] = table.clone(Change.keys)
+							Entry = T[i]
 							table.insert(List, {
 								type = DataSourceChangeTypeModule.Reorder,
 								keys = collectAllKeys()
 							})
-						elseif change.type == DataSourceChangeTypeModule.Reset then
-							t[i2] = table.clone(change.keys)
-							Entry = t[i2]
+						elseif Change.type == DataSourceChangeTypeModule.Reset then
+							T[i] = table.clone(Change.keys)
+							Entry = T[i]
 							table.insert(List, {
 								type = DataSourceChangeTypeModule.Reset,
 								keys = collectAllKeys()
@@ -136,7 +137,7 @@ return function(...)
 						end
 					end
 				end
-				KeyUtilsModule.validateUnique(collectAllKeys(), "DataSource.concat")
+				validateCurrentKeys()
 				Callback({
 					changes = List,
 					previousItemCount = PreviousItemCount,
@@ -145,9 +146,9 @@ return function(...)
 			end))
 		end
 		return function()
-			-- upvalues: List (copy)
-			for _, value in List do
-				value()
+			-- upvalues: SubscribeResults (copy)
+			for _, SubscribeResult in SubscribeResults do
+				SubscribeResult()
 			end
 		end
 	end)

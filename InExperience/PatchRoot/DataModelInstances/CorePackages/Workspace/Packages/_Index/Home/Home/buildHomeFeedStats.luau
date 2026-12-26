@@ -1,56 +1,58 @@
-﻿local function _(p1)
-	local Kind = if p1 == nil then nil else p1.kind
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local function readInputValue(InputData) --[[ Line: 7 | Recovered 2 calls inlined by the compiler ]]
+	local Kind = if InputData == nil then nil else InputData.kind
 	
 	return if Kind == nil then nil else Kind.value
 end
 
-local _ = function(p1): boolean
+local function isFeed(p1): boolean --[[ Line: 12 | Recovered 1 call inlined by the compiler ]]
 	return type(p1) == "table" and type(p1.entry_map) == "table"
 end
 
-local list = {
+local List = {
 	"universe_items", "game_items", "song_items", "event_items", "user_items",
 	"items", "cards"
 }
 
-local _ = function(p1): boolean
-	-- upvalues: list (copy)
-	for _, value in list do
-		if type(p1[value]) == "table" then
+local function hasItemList(p1): boolean
+	-- upvalues: List (copy)
+	for _, Value in List do
+		if type(p1[Value]) == "table" then
 			return true
 		end
 	end
 	return false
 end
 
-local _ = function(p2): boolean
+local function hasSortId(p2): boolean --[[ Line: 29 | Recovered 1 call inlined by the compiler ]]
 	local SortId = p2.sort_id
 	
 	return SortId ~= nil and SortId ~= ""
 end
 
-local _ = function(p2)
+local function readPoolId(p2) --[[ Line: 34 | Recovered 2 calls inlined by the compiler ]]
 	local PoolId = p2.pool_id
 	
 	return if type(PoolId) == "string" and PoolId ~= "" then PoolId else nil
 end
 
-local _ = function(p2, p3)
+local function readSortId(p2, p3) --[[ Line: 39 | Recovered 1 call inlined by the compiler ]]
 	local SortId = p3.sort_id
 	
 	return if SortId == nil or SortId == "" then p2 else tostring(SortId)
 end
 
 local function countSortItems(p2, p3, p4, p5): number
-	-- upvalues: list (copy)
-	local PoolId = p2.pool_id
-	local PoolId1 = if type(PoolId) == "string" and PoolId ~= "" then PoolId else nil
+	-- upvalues: List (copy), readPoolId (copy)
+	local PoolId = readPoolId(p2)
 	
-	if PoolId1 == nil then
+	if PoolId == nil then
 		local Total = 0
 		
-		for _, value in list do
-			local v1 = p2[value]
+		for _, Value in List do
+			local v1 = p2[Value]
 			
 			if type(v1) == "table" then
 				Total += #v1
@@ -58,14 +60,14 @@ local function countSortItems(p2, p3, p4, p5): number
 		end
 		return Total
 	else
-		local Text: string = `{p5}/{PoolId1}`
+		local Text: string = `{p5}/{PoolId}`
 		
 		if p4[Text] then
 			return 0
 		else
 			p4[Text] = true
 			local ContentPools = p3.content_pools
-			local ContentPool = if type(ContentPools) == "table" then ContentPools[PoolId1] else nil
+			local ContentPool = if type(ContentPools) == "table" then ContentPools[PoolId] else nil
 			local Items = if type(ContentPool) == "table" then ContentPool.items else nil
 			
 			return if type(Items) == "table" then #Items else 0
@@ -74,39 +76,35 @@ local function countSortItems(p2, p3, p4, p5): number
 end
 
 return function(p6)
-	-- upvalues: list (copy), countSortItems (copy)
-	local t = {}
+	-- upvalues: List (copy), countSortItems (copy), readInputValue (copy), readPoolId (copy), hasSortId (copy), readSortId (copy), isFeed (copy)
+	local T = {}
 	
 	if type(p6) ~= "table" then
-		return t
+		return T
 	end
-	local t1 = {}
-	local PageEntries = p6.page_entries or {}
+	local T1 = {}
 	local Flag = nil
-	for _, pageEntry in PageEntries do
-		local InputData = pageEntry.input_data
-		local Kind = if InputData == nil then nil else InputData.kind
-		local Value = if Kind == nil then nil else Kind.value
+	
+	for _, Value in p6.page_entries or {} do
+		local InputData = Value.input_data
+		local InputValue = readInputValue(InputData)
 		
-		if type(Value) == "table" and type(Value.entry_map) == "table" then
-			local EntryOrder = Value.entry_order or {}
-			for Position, value in EntryOrder do
-				local Entry = Value.entry_map[value]
+		if isFeed(InputValue) then
+			for Position, Value1 in InputValue.entry_order or {} do
+				local Entry = InputValue.entry_map[Value1]
 				
 				if Entry ~= nil then
 					local InputData1 = Entry.input_data
-					local Kind1 = if InputData1 == nil then nil else InputData1.kind
-					local Value1 = if Kind1 == nil then nil else Kind1.value
+					local InputValue1 = readInputValue(InputData1)
 					
-					if type(Value1) == "table" then
+					if type(InputValue1) == "table" then
 						Flag = true
-						local PoolId = Value1.pool_id
 						
-						if (if type(PoolId) == "string" and PoolId ~= "" then PoolId else nil) == nil then
+						if readPoolId(InputValue1) == nil then
 							Flag = false
 							
-							for _, value1 in list do
-								if type(Value1[value1]) == "table" then
+							for _, Value2 in List do
+								if type(InputValue1[Value2]) == "table" then
 									Flag = true
 									break
 								end
@@ -115,17 +113,15 @@ return function(p6)
 						local Flag1: boolean = Flag
 						
 						if not Flag1 then
-							local SortId = Value1.sort_id
-							Flag1 = SortId ~= nil and SortId ~= ""
+							Flag1 = hasSortId(InputValue1)
 						end
 						if Flag1 then
-							local SortId = Value1.sort_id
-							local Value2 = if SortId == nil or SortId == "" then value else tostring(SortId)
-							local CountSortItemsResult = if Flag then countSortItems(Value1, Value, t1, Value2) else nil
-							local Entry1 = t[Value2]
+							local SortId = readSortId(Value1, InputValue1)
+							local CountSortItemsResult = if Flag then countSortItems(InputValue1, InputValue, T1, SortId) else nil
+							local Entry1 = T[SortId]
 							
 							if Entry1 == nil then
-								t[Value2] = { itemCount = CountSortItemsResult, position = Position }
+								T[SortId] = { itemCount = CountSortItemsResult, position = Position }
 							elseif CountSortItemsResult ~= nil then
 								Entry1.itemCount = (Entry1.itemCount or 0) + CountSortItemsResult
 							end
@@ -135,5 +131,5 @@ return function(p6)
 			end
 		end
 	end
-	return t
+	return T
 end

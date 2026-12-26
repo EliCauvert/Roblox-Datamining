@@ -1,11 +1,14 @@
-﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local ReactModule = require(game:GetService("CorePackages").Packages.React)
 local ConstantsModule = require(AbuseReportMenu.Components.Constants)
 local _ = require(AbuseReportMenu.Components.Types)
 local TnSIXPWrapperModule = require(AbuseReportMenu.IXP.TnSIXPWrapper)
 local RunScreenshotCaptureSequenceModule = require(script.Parent.runScreenshotCaptureSequence)
 
-local function _()
+local function emptySnapshot()
 	-- upvalues: ConstantsModule (copy)
 	return {
 		screenshotId = "",
@@ -56,8 +59,6 @@ return function()
 						Idle.current = "done"
 					end
 				})
-				
-				return
 			end
 		end, {}),
 		reset = ReactModule.useCallback(function()

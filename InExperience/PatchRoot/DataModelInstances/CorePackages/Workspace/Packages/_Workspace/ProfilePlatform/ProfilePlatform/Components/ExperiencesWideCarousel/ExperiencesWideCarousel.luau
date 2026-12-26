@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.7ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local IXPService = game:GetService("IXPService")
@@ -37,37 +40,37 @@ local UseTextSizeOffsetFunction = require(Parent.UIBlox).Core.Style.useTextSizeO
 local ContentType = require(Parent.UnifiedLogging).ContentType
 local ExperiencesOnProfileIxpEnabled = game:DefineFastFlag("ExperiencesOnProfileIxpEnabled", false)
 local ExperiencesOnProfileIxpLayer = game:DefineFastString("ExperiencesOnProfileIxpLayer", "")
-local t = {}
+local T = {}
 
-local function chunkList(p1, Amount: number)
+local function chunkList(p1, p2: number)
 	local List = {}
 	local Total = 1
 	while Total <= #p1 do
 		local List1 = {}
 		
-		for i = Total, math.min(Total + Amount - 1, #p1) do
+		for i = Total, math.min(Total + p2 - 1, #p1) do
 			table.insert(List1, p1[i])
 		end
 		table.insert(List, List1)
-		Total += Amount
+		Total += p2
 	end
 	return List
 end
 
-local function _(p2, p3)
-	local Largest = math.max(0, p2 or 0)
-	local NewLargest = Largest + math.max(0, p3 or 0)
+local function formatVotePercent(UpVotes, DownVotes) --[[ Line: 81 | Recovered 1 call inlined by the compiler ]]
+	local Largest = math.max(0, UpVotes or 0)
+	local NewLargest = Largest + math.max(0, DownVotes or 0)
 	
 	return if NewLargest == 0 then nil else tostring((math.floor(Largest / NewLargest * 100 + 0.5))) .. "%"
 end
 
-local _ = function(Callback, p2)
+local function getGameVotes(Callback, p3)
 	-- upvalues: Url (copy)
-	return Callback(string.format("%sv1/games/%s/votes", Url.GAME_URL, p2), "GET")
+	return Callback(string.format("%sv1/games/%s/votes", Url.GAME_URL, p3), "GET")
 end
 
-return ReactModule.memo(function(p2)
-	-- upvalues: UseDynamicSizeMarginModule (copy), UseDesignTokensFunction (copy), UseTextSizeOffsetFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), UseDispatchFunction (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), ProfilePlatform (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), UseNavigationFunction (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), t (copy), chunkList (copy), NetworkingGamesModule (copy), MyRoduxNetworkingImplModule (copy), Url (copy), SetGameVotesFunction (copy), FormatExperienceDetailsForImpressionsModule (copy), UseSendItemImpressionsModule (copy), ContentType (copy), FormatExperienceThumbnailFunction (copy), GameStats (copy), GameTileView (copy), GameTileViewConfig (copy), AppPage (copy), OpenGameDetailsFunction (copy), ExperiencesOnProfileIxpEnabled (copy), IXPService (copy), ExperiencesOnProfileIxpLayer (copy), CollectionHeader (copy), CollectionCarousel (copy)
+return ReactModule.memo(function(p3)
+	-- upvalues: UseDynamicSizeMarginModule (copy), UseDesignTokensFunction (copy), UseTextSizeOffsetFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), UseDispatchFunction (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), ProfilePlatform (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), UseNavigationFunction (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), T (copy), chunkList (copy), NetworkingGamesModule (copy), MyRoduxNetworkingImplModule (copy), Url (copy), SetGameVotesFunction (copy), FormatExperienceDetailsForImpressionsModule (copy), UseSendItemImpressionsModule (copy), ContentType (copy), FormatExperienceThumbnailFunction (copy), GameStats (copy), GameTileView (copy), GameTileViewConfig (copy), AppPage (copy), OpenGameDetailsFunction (copy), ExperiencesOnProfileIxpEnabled (copy), IXPService (copy), ExperiencesOnProfileIxpLayer (copy), CollectionHeader (copy), CollectionCarousel (copy), formatVotePercent (copy)
 	local UseDynamicSizeMarginModuleResult, UseDynamicSizeMarginModuleResult2 = UseDynamicSizeMarginModule()
 	local UseDesignTokensResult = UseDesignTokensFunction()
 	local UseTextSizeOffsetResult = UseTextSizeOffsetFunction()
@@ -82,18 +85,18 @@ return ReactModule.memo(function(p2)
 	local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactAnalyticsCommonGameEvents)
 	local UseNavigationResult = UseNavigationFunction()
-	local UseSelectorResult = UseSelectorFunction(function(p3)
+	local UseSelectorResult = UseSelectorFunction(function(p4)
 		-- upvalues: GetDeepValueModule (upval)
-		return GetDeepValueModule(p3, "GameVotes") or {}
+		return GetDeepValueModule(p4, "GameVotes") or {}
 	end)
 	local Experiences = (UseProfileJsonComponentModule(EnumsModule.Components.Experiences) or {}).experiences or {}
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Experiences (copy)
 		local List = {}
 		
-		for _, experience in ipairs(Experiences) do
-			if experience.universeId ~= nil then
-				table.insert(List, (tostring(experience.universeId)))
+		for _, Experience in ipairs(Experiences) do
+			if Experience.universeId ~= nil then
+				table.insert(List, (tostring(Experience.universeId)))
 			end
 		end
 		return List
@@ -102,13 +105,13 @@ return ReactModule.memo(function(p2)
 		-- upvalues: UseMemoResult (copy)
 		if #UseMemoResult == 0 then return end
 	end, { UseMemoResult })
-	local UseSelectorResult1 = UseSelectorFunction(function(p3)
+	local UseSelectorResult1 = UseSelectorFunction(function(p4)
 		-- upvalues: GetDeepValueModule (upval)
-		return GetDeepValueModule(p3, "ProfilePlatform.Games.byGameId") or {}
+		return GetDeepValueModule(p4, "ProfilePlatform.Games.byGameId") or {}
 	end)
 	local UseRefResult = ReactModule.useRef({ key = "", at = 0 })
 	ReactModule.useEffect(function()
-		-- upvalues: UseMemoResult (copy), UseRefResult (copy), t (upval), UseSelectorResult1 (copy), chunkList (upval), UseDispatchResult (copy), NetworkingGamesModule (upval), UseSelectorResult (copy), MyRoduxNetworkingImplModule (upval), Url (upval), SetGameVotesFunction (upval)
+		-- upvalues: UseMemoResult (copy), UseRefResult (copy), T (upval), UseSelectorResult1 (copy), chunkList (upval), UseDispatchResult (copy), NetworkingGamesModule (upval), UseSelectorResult (copy), MyRoduxNetworkingImplModule (upval), Url (upval), SetGameVotesFunction (upval)
 		if #UseMemoResult == 0 then return end
 		local ClockTime = os.clock()
 		local Joined = table.concat(UseMemoResult, ",")
@@ -118,16 +121,16 @@ return ReactModule.memo(function(p2)
 		UseRefResult.current = { key = Joined, at = ClockTime }
 		local List = {}
 		
-		for _, value in UseMemoResult do
-			if not t[value] and UseSelectorResult1[value] == nil then
-				table.insert(List, value)
+		for _, Value in UseMemoResult do
+			if not T[Value] and UseSelectorResult1[Value] == nil then
+				table.insert(List, Value)
 			end
 		end
-		for _, value1 in chunkList(List, 10) do
-			UseDispatchResult(NetworkingGamesModule.GetExperiencesDetails.API(value1)):catch(function()
-				-- upvalues: value1 (copy), t (upval)
-				for _, value in value1 do
-					t[value] = true
+		for _, Value in chunkList(List, 10) do
+			UseDispatchResult(NetworkingGamesModule.GetExperiencesDetails.API(Value)):catch(function()
+				-- upvalues: Value (copy), T (upval)
+				for _, Value1 in Value do
+					T[Value1] = true
 				end
 			end)
 		end
@@ -150,8 +153,8 @@ return ReactModule.memo(function(p2)
 		-- upvalues: UseMemoResult (copy), UseSelectorResult1 (copy)
 		local List = {}
 		
-		for _, value in UseMemoResult do
-			local UseSelectorResultEntry = UseSelectorResult1[value]
+		for _, Value in UseMemoResult do
+			local UseSelectorResultEntry = UseSelectorResult1[Value]
 			
 			if UseSelectorResultEntry then
 				table.insert(List, UseSelectorResultEntry)
@@ -163,7 +166,7 @@ return ReactModule.memo(function(p2)
 		-- upvalues: FormatExperienceDetailsForImpressionsModule (upval), UseMemoResult1 (copy)
 		return FormatExperienceDetailsForImpressionsModule(UseMemoResult1)
 	end, { UseMemoResult1 }), 2, ContentType.Game, 1, "ExperiencesWideCarousel")
-	local UseResult = ReactModule.useCallback(function(ExperienceId, Position, p3, VotePercentage, p4, p5, p6)
+	local UseResult = ReactModule.useCallback(function(ExperienceId, Position, p4, VotePercentage, p5, p6, p7)
 		-- upvalues: UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (copy), ProfileId (copy)
 		UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.ExperienceOpened, {
 			row = 1,
@@ -172,15 +175,26 @@ return ReactModule.memo(function(p2)
 			profileUserId = ProfileId,
 			experienceId = ExperienceId,
 			position = Position,
-			ccu = p3 or 0,
+			ccu = p4 or 0,
 			votePercentage = VotePercentage,
-			upVotes = p4 or 0,
-			downVotes = p5 or 0,
-			visits = p6 or 0
+			upVotes = p5 or 0,
+			downVotes = p6 or 0,
+			visits = p7 or 0
 		})
 	end, { UseProfileAnalyticsContextModuleResult, ProfileId })
-	local UseResult1 = ReactModule.useCallback(function(p3, LayoutOrder, Size)
-		-- upvalues: FormatExperienceThumbnailFunction (upval), ReactModule (upval), GameStats (upval), UseSelectorResult (copy), GameTileView (upval), GameTileViewConfig (upval), UseResult (copy), UseMemoResult1 (copy), UseRoactServiceResult (copy), AppPage (upval), p2 (copy), UseDispatchResult (copy), OpenGameDetailsFunction (upval), UseNavigationResult (copy)
+	local UseResult1 = ReactModule.useCallback(function(p4, LayoutOrder, Size)
+		-- upvalues: FormatExperienceThumbnailFunction (upval), ReactModule (upval), GameStats (upval), UseSelectorResult (copy), GameTileView (upval), GameTileViewConfig (upval), UseResult (copy), UseMemoResult1 (copy), UseRoactServiceResult (copy), AppPage (upval), p3 (copy), UseDispatchResult (copy), OpenGameDetailsFunction (upval), UseNavigationResult (copy), formatVotePercent (upval)
+		local FormatExperienceThumbnailResult = FormatExperienceThumbnailFunction(nil, p4.rootPlaceId)
+		local Element = ReactModule.createElement(GameStats, {
+			isGridTile = true,
+			gameTileLayoutType = "Wide",
+			stats = {
+				playerCount = p4.playing or 0,
+				totalUpVotes = UseSelectorResult[p4.experienceId] and UseSelectorResult[p4.experienceId].upVotes or 0,
+				totalDownVotes = UseSelectorResult[p4.experienceId] and UseSelectorResult[p4.experienceId].downVotes or 0
+			}
+		})
+		
 		return ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Size = Size,
@@ -191,62 +205,51 @@ return ReactModule.memo(function(p2)
 				hidePlayButton = true,
 				isContained = false,
 				Size = UDim2.fromScale(1, 1),
-				image = FormatExperienceThumbnailFunction(nil, p3.rootPlaceId),
-				title = p3.name,
+				image = FormatExperienceThumbnailResult,
+				title = p4.name,
 				imageAspectRatio = GameTileViewConfig.getImageAspectRatio("Wide"),
-				footerMetadata = ReactModule.createElement(GameStats, {
-					isGridTile = true,
-					gameTileLayoutType = "Wide",
-					stats = {
-						playerCount = p3.playing or 0,
-						totalUpVotes = UseSelectorResult[p3.experienceId] and UseSelectorResult[p3.experienceId].upVotes or 0,
-						totalDownVotes = UseSelectorResult[p3.experienceId] and UseSelectorResult[p3.experienceId].downVotes or 0
-					}
-				}),
+				footerMetadata = Element,
 				onActivated = function()
-					-- upvalues: UseSelectorResult (upval), p3 (copy), UseResult (upval), LayoutOrder (copy), UseMemoResult1 (upval), UseRoactServiceResult (upval), AppPage (upval), p2 (upval), UseDispatchResult (upval), OpenGameDetailsFunction (upval), UseNavigationResult (upval)
-					local UseSelectorResultEntry = UseSelectorResult[p3.experienceId]
-					local Text = nil
+					-- upvalues: UseSelectorResult (upval), p4 (copy), UseResult (upval), LayoutOrder (copy), UseMemoResult1 (upval), UseRoactServiceResult (upval), AppPage (upval), p3 (upval), UseDispatchResult (upval), OpenGameDetailsFunction (upval), UseNavigationResult (upval), formatVotePercent (upval)
+					local UseSelectorResultEntry = UseSelectorResult[p4.experienceId]
+					local FormatVotePercentResult = nil
 					
 					if UseSelectorResultEntry then
-						local Largest = math.max(0, UseSelectorResultEntry.upVotes or 0)
-						local NewLargest = Largest + math.max(0, UseSelectorResultEntry.downVotes or 0)
-						Text = (if NewLargest == 0 then nil else tostring((math.floor(Largest / NewLargest * 100 + 0.5))) .. "%") or nil
+						local DownVotes = UseSelectorResultEntry.downVotes
+						FormatVotePercentResult = formatVotePercent(UseSelectorResultEntry.upVotes, DownVotes) or nil
 					else
-						Text = nil
+						FormatVotePercentResult = nil
 					end
-					UseResult(p3.experienceId, LayoutOrder, p3.playing, Text, UseSelectorResultEntry and UseSelectorResultEntry.upVotes or 0, UseSelectorResultEntry and UseSelectorResultEntry.downVotes or 0, 0)
-					UseRoactServiceResult.reportOpenGameDetailFromProfile(p3.rootPlaceId, LayoutOrder, #UseMemoResult1, p3.experienceId, AppPage.ProfilePlatform, p2.layoutOrder, 1, nil)
-					UseDispatchResult(OpenGameDetailsFunction(p3.experienceId, UseNavigationResult, { mountAsFullView = false, showBackButton = true }))
+					UseResult(p4.experienceId, LayoutOrder, p4.playing, FormatVotePercentResult, UseSelectorResultEntry and UseSelectorResultEntry.upVotes or 0, UseSelectorResultEntry and UseSelectorResultEntry.downVotes or 0, 0)
+					UseRoactServiceResult.reportOpenGameDetailFromProfile(p4.rootPlaceId, LayoutOrder, #UseMemoResult1, p4.experienceId, AppPage.ProfilePlatform, p3.layoutOrder, 1, nil)
+					UseDispatchResult(OpenGameDetailsFunction(p4.experienceId, UseNavigationResult, { mountAsFullView = false, showBackButton = true }))
 				end
 			})
 		}), "EXP_Tile"
 	end, {
 		UseResult, UseStateResult, UseDynamicSizeMarginModuleResult, UseDispatchResult,
-		UseNavigationResult, UseRoactServiceResult, p2.layoutOrder, UseMemoResult1,
+		UseNavigationResult, UseRoactServiceResult, p3.layoutOrder, UseMemoResult1,
 		UseSelectorResult
 	})
-	local UseResult2 = ReactModule.useCallback(function(p3)
+	local UseResult2 = ReactModule.useCallback(function(p4)
 		-- upvalues: UseStateResult3 (copy), UseStateResult2_2 (copy), GameTileViewConfig (upval), UseDesignTokensResult (copy), UseTextSizeOffsetResult (copy)
-		if UseStateResult3 ~= p3 then
-			UseStateResult2_2(p3)
+		if UseStateResult3 ~= p4 then
+			UseStateResult2_2(p4)
 		end
-		return (GameTileViewConfig.getTileHeight(UseDesignTokensResult, p3, "Wide", false, false, false, UseTextSizeOffsetResult, nil, nil, nil, nil, nil))
+		return (GameTileViewConfig.getTileHeight(UseDesignTokensResult, p4, "Wide", false, false, false, UseTextSizeOffsetResult, nil, nil, nil, nil, nil))
 	end, {
 		UseDesignTokensResult,
 		UseTextSizeOffsetResult,
 		UseStateResult3
 	})
-	local UseResult3 = ReactModule.useCallback(function(p3, p4: number): number
-		return (math.max(1, (math.max(0, p3 - p4 * 2) - 12) / 2))
+	local UseResult3 = ReactModule.useCallback(function(p4, Scale: number): number
+		return (math.max(1, (math.max(0, p4 - Scale * 2) - 12) / 2))
 	end, {})
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult (copy), UseResult3 (copy), UseDynamicSizeMarginModuleResult (copy), UseMemoResult1 (copy), UseStateResult2_1 (copy)
-		if UseStateResult > 0 then
+		if not (UseStateResult <= 0) then
 			local UseResultResult: number = UseResult3(UseStateResult, UseDynamicSizeMarginModuleResult)
 			UseStateResult2_1(if #UseMemoResult1 > 2 then math.clamp(60 / (UseResultResult + 12), 0, 0.5) else 0)
-			
-			return
 		end
 	end, {
 		UseStateResult,
@@ -272,49 +275,53 @@ return ReactModule.memo(function(p2)
 		end
 	end, { UseMemoResult1 })
 	
-	return if #UseMemoResult1 == 0 then nil else ReactModule.createElement("Frame", {
-		Size = UDim2.new(1, 0, 0, 0),
-		AutomaticSize = Enum.AutomaticSize.Y,
-		BackgroundTransparency = 1,
-		LayoutOrder = p2.layoutOrder,
-		[ReactModule.Change.AbsoluteSize] = function(Frame)
-			-- upvalues: UseDynamicSizeMarginModuleResult2 (copy), UseStateResult2 (copy)
-			UseDynamicSizeMarginModuleResult2(Frame)
-			UseStateResult2(Frame.AbsoluteSize.X)
-		end
-	}, {
-		UIListLayout = ReactModule.createElement("UIListLayout", {
-			FillDirection = Enum.FillDirection.Vertical,
-			HorizontalAlignment = Enum.HorizontalAlignment.Left,
-			SortOrder = Enum.SortOrder.LayoutOrder,
-			Padding = UDim.new(0, 16)
-		}),
-		Header = ReactModule.createElement("Frame", {
-			LayoutOrder = 1,
-			BackgroundTransparency = 1,
+	if #UseMemoResult1 == 0 then
+		return nil
+	else
+		return ReactModule.createElement("Frame", {
 			Size = UDim2.new(1, 0, 0, 0),
-			AutomaticSize = Enum.AutomaticSize.Y
+			AutomaticSize = Enum.AutomaticSize.Y,
+			BackgroundTransparency = 1,
+			LayoutOrder = p3.layoutOrder,
+			[ReactModule.Change.AbsoluteSize] = function(Frame)
+				-- upvalues: UseDynamicSizeMarginModuleResult2 (copy), UseStateResult2 (copy)
+				UseDynamicSizeMarginModuleResult2(Frame)
+				UseStateResult2(Frame.AbsoluteSize.X)
+			end
 		}, {
-			UIPadding = ReactModule.createElement("UIPadding", {
-				PaddingLeft = UDim.new(0, UseDynamicSizeMarginModuleResult),
-				PaddingRight = UDim.new(0, UseDynamicSizeMarginModuleResult)
+			UIListLayout = ReactModule.createElement("UIListLayout", {
+				FillDirection = Enum.FillDirection.Vertical,
+				HorizontalAlignment = Enum.HorizontalAlignment.Left,
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				Padding = UDim.new(0, 16)
 			}),
-			Content = ReactModule.createElement(CollectionHeader, {
+			Header = ReactModule.createElement("Frame", {
 				LayoutOrder = 1,
-				hideButton = true,
-				title = UseLocalizationResult.title
+				BackgroundTransparency = 1,
+				Size = UDim2.new(1, 0, 0, 0),
+				AutomaticSize = Enum.AutomaticSize.Y
+			}, {
+				UIPadding = ReactModule.createElement("UIPadding", {
+					PaddingLeft = UDim.new(0, UseDynamicSizeMarginModuleResult),
+					PaddingRight = UDim.new(0, UseDynamicSizeMarginModuleResult)
+				}),
+				Content = ReactModule.createElement(CollectionHeader, {
+					LayoutOrder = 1,
+					hideButton = true,
+					title = UseLocalizationResult.title
+				})
+			}),
+			CollectionCarousel = ReactModule.createElement(CollectionCarousel, {
+				LayoutOrder = 2,
+				title = nil,
+				numColumns = 2,
+				columnGap = 12,
+				items = UseMemoResult1,
+				renderItem = UseResult1,
+				getItemHeight = UseResult2,
+				fractionalItemAmount = #UseMemoResult1 > 2 and UseStateResult1 or 0,
+				sideMargin = UseDynamicSizeMarginModuleResult
 			})
-		}),
-		CollectionCarousel = ReactModule.createElement(CollectionCarousel, {
-			LayoutOrder = 2,
-			title = nil,
-			numColumns = 2,
-			columnGap = 12,
-			items = UseMemoResult1,
-			renderItem = UseResult1,
-			getItemHeight = UseResult2,
-			fractionalItemAmount = #UseMemoResult1 > 2 and UseStateResult1 or 0,
-			sideMargin = UseDynamicSizeMarginModuleResult
 		})
-	})
+	end
 end)

@@ -1,4 +1,8 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
+local AsciiMatcherModule = require(CommonMark.text.AsciiMatcher)
 local _ = require(CommonMark.text.CharMatcher)
 local _ = require(CommonMark.parser.beta.InlineContentParser)
 local _ = require(CommonMark.parser.beta.InlineContentParserFactory)
@@ -8,56 +12,56 @@ local ParsedInlineModule = require(CommonMark.parser.beta.ParsedInline)
 local _ = string.byte
 local FindFunction = string.find
 local SubFunction = string.sub
-local AutolinkInlineParserModule = {}
-AutolinkInlineParserModule.__index = AutolinkInlineParserModule
-local BuildResult = require(CommonMark.text.AsciiMatcher).builder():c(60):c(62):build()
+local Module = {}
+Module.__index = Module
+local BuildResult = AsciiMatcherModule.builder():c(60):c(62):build()
 
-local function isUri(p1): boolean
+local function isUri(Content): boolean --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FindFunction (copy)
-	local _, AZaZAZaZ092 = FindFunction(p1, "^[A-Za-z][A-Za-z0-9.+%-]*:")
+	local _, AZaZAZaZ092 = FindFunction(Content, "^[A-Za-z][A-Za-z0-9.+%-]*:")
 	
 	if AZaZAZaZ092 == nil then
 		return false
 	else
 		local AZaZAZaZDelta = AZaZAZaZ092 - 1
 		
-		return AZaZAZaZDelta >= 2 and AZaZAZaZDelta <= 32 and FindFunction(p1, "[%z\1- <>]", AZaZAZaZ092 + 1) == nil
+		return not (AZaZAZaZDelta < 2 or AZaZAZaZDelta > 32) and FindFunction(Content, "[%z\1- <>]", AZaZAZaZ092 + 1) == nil
 	end
 end
 
-local function _(p1): boolean
+local function isDomainLabel(p1): boolean
 	-- upvalues: FindFunction (copy)
 	return #p1 <= 63 and (FindFunction(p1, "^[A-Za-z0-9]$") ~= nil or FindFunction(p1, "^[A-Za-z0-9][A-Za-z0-9%-]*[A-Za-z0-9]$") ~= nil)
 end
 
 local function isEmail(Content): boolean
 	-- upvalues: FindFunction (copy), SubFunction (copy)
-	local _, v1 = FindFunction(Content, "^[A-Za-z0-9.!#$%%&'*+/=?^_`{|}~%-]+@")
+	local _, A = FindFunction(Content, "^[A-Za-z0-9.!#$%%&'*+/=?^_`{|}~%-]+@")
 	
-	if v1 == nil then
+	if A == nil then
 		return false
 	end
-	local v2 = v1 + 1
+	local B = A + 1
 	while true do
-		local v3: number = FindFunction(Content, ".", v2, true)
-		local SubResult = SubFunction(Content, v2, if v3 == nil then #Content else v3 - 1)
+		local C: number = FindFunction(Content, ".", B, true)
+		local SubResult = SubFunction(Content, B, if C == nil then #Content else C - 1)
 		if #SubResult > 63 or FindFunction(SubResult, "^[A-Za-z0-9]$") == nil and FindFunction(SubResult, "^[A-Za-z0-9][A-Za-z0-9%-]*[A-Za-z0-9]$") == nil then
 			return false
-		elseif v3 ~= nil then
-			v2 = v3 + 1
+		elseif C ~= nil then
+			B = C + 1
 		else
 			return true
 		end
 	end
 end
 
-function AutolinkInlineParserModule.new()
-	-- upvalues: AutolinkInlineParserModule (copy)
-	return (setmetatable({}, AutolinkInlineParserModule))
+function Module.new()
+	-- upvalues: Module (copy)
+	return (setmetatable({}, Module))
 end
 
-function AutolinkInlineParserModule:tryParse(p1)
-	-- upvalues: BuildResult (copy), ParsedInlineModule (copy), FindFunction (copy), isEmail (copy), NodesModule (copy)
+function Module:tryParse(p1)
+	-- upvalues: BuildResult (copy), ParsedInlineModule (copy), FindFunction (copy), isEmail (copy), NodesModule (copy), isUri (copy)
 	local ScannerResult = p1:scanner()
 	ScannerResult:next()
 	local PositionResult = ScannerResult:position()
@@ -69,23 +73,15 @@ function AutolinkInlineParserModule:tryParse(p1)
 		local Source = ScannerResult:getSource(PositionResult, ScannerResult:position())
 		local Content = Source:getContent()
 		ScannerResult:next()
-		local v4: string? = nil
-		local _, AZaZAZaZ092 = FindFunction(Content, "^[A-Za-z][A-Za-z0-9.+%-]*:")
-		local NoZ = nil
-		
-		if AZaZAZaZ092 == nil then
-			NoZ = false
-		else
-			local AZaZAZaZDelta = AZaZAZaZ092 - 1
-			NoZ = AZaZAZaZDelta >= 2 and AZaZAZaZDelta <= 32 and FindFunction(Content, "[%z\1- <>]", AZaZAZaZ092 + 1) == nil
-		end
-		if NoZ then
-			v4 = Content
+		local v1: string? = nil
+		local IsUri: boolean = isUri(Content)
+		if IsUri then
+			v1 = Content
 		elseif isEmail(Content) then
-			v4 = "mailto:" .. Content
+			v1 = "mailto:" .. Content
 		end
-		if v4 ~= nil then
-			local LinkResult = NodesModule.Link(v4, nil)
+		if v1 ~= nil then
+			local LinkResult = NodesModule.Link(v1, nil)
 			local TextResult = NodesModule.Text(Content)
 			TextResult:setSourceSpans(Source:getSourceSpans())
 			LinkResult:appendChild(TextResult)
@@ -96,25 +92,25 @@ function AutolinkInlineParserModule:tryParse(p1)
 	return ParsedInlineModule.none()
 end
 
-local Module = {}
-Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({}, Module))
+function Module1.new()
+	-- upvalues: Module1 (copy)
+	return (setmetatable({}, Module1))
 end
 
-function Module:getTriggerCharacters()
+function Module1:getTriggerCharacters()
 	return { [60] = true }
 end
 
-function Module:create()
-	-- upvalues: AutolinkInlineParserModule (copy)
-	return AutolinkInlineParserModule.new()
+function Module1:create()
+	-- upvalues: Module (copy)
+	return Module.new()
 end
 
-AutolinkInlineParserModule.Factory = Module
-AutolinkInlineParserModule._isUri = isUri
-AutolinkInlineParserModule._isEmail = isEmail
+Module.Factory = Module1
+Module._isUri = isUri
+Module._isEmail = isEmail
 
-return AutolinkInlineParserModule
+return Module

@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.3ms ]]
+
+local GuiService = game:GetService("GuiService")
 local HttpService = game:GetService("HttpService")
 local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
@@ -31,8 +34,8 @@ local FFlagSquadsEnableFoundationTestIdsModule = require(Squads.Flags.FFlagSquad
 local UseIsAnyOtherUserPartyVoiceEligibleModule = require(Squads.Hooks.useIsAnyOtherUserPartyVoiceEligible)
 local UseIsLocalPlayerPartyVoiceEligibleFunction = require(Parent.SquadsCore.Hooks).useIsLocalPlayerPartyVoiceEligible
 local UseIsCurrentSquadPartyVoiceEligibleFunction = require(Parent.SquadsCore.Hooks).useIsCurrentSquadPartyVoiceEligible
-local SQUADVOICEEUMODALCONSENTGIVENKEY = require(Parent.SquadsCore.Constants).SQUAD_VOICE_EU_MODAL_CONSENT_GIVEN_KEY
-local SQUADVOICEEUMODALSEENKEY = require(Parent.SquadsCore.Constants).SQUAD_VOICE_EU_MODAL_SEEN_KEY
+local SquadVoiceEuModalConsentGivenKey = require(Parent.SquadsCore.Constants).SQUAD_VOICE_EU_MODAL_CONSENT_GIVEN_KEY
+local SquadVoiceEuModalSeenKey = require(Parent.SquadsCore.Constants).SQUAD_VOICE_EU_MODAL_SEEN_KEY
 local GetTableAppStorageKeyFunction = require(Parent.SquadsCore.appStorageAccess).getTableAppStorageKey
 local DisplayEuConsentPromptModule = require(Parent.SquadsCore.displayEuConsentPrompt)
 local PartyVoiceBannerErrorUserNotEligibleURL = game:DefineFastString("PartyVoiceBannerErrorUserNotEligibleURL", "")
@@ -53,6 +56,46 @@ local function v24(Frame)
 	-- upvalues: UseTokensFunction (copy), DisallowSquadLobbyBannersInlineButtons (copy), React (copy), Foundation (copy), FFlagSquadsEnableFoundationTestIdsModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local NoDisallowSquadLobbyBannersInlineButtons: boolean = Frame.isButtonInline and not DisallowSquadLobbyBannersInlineButtons
+	local UseMemoResult = React.useMemo(function()
+		-- upvalues: React (upval), Foundation (upval), UseTokensResult (copy), Frame (copy), FFlagSquadsEnableFoundationTestIdsModule (upval)
+		local Elements = {
+			React.createElement(Foundation.Text, {
+				LayoutOrder = 1,
+				TextWrapped = true,
+				AutomaticSize = Enum.AutomaticSize.XY,
+				backgroundStyle = UseTokensResult.Color.None,
+				colorstyle = UseTokensResult.Color.Content.Emphasis,
+				fontStyle = UseTokensResult.Typography.BodySmall,
+				Text = Frame.label,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextYAlignment = Enum.TextYAlignment.Center,
+				TextTruncate = Enum.TextTruncate.None,
+				testId = if FFlagSquadsEnableFoundationTestIdsModule then `{Frame.testId}--label` else nil
+			})
+		}
+		
+		if Frame.sublabels then
+			for i, Sublabel in ipairs(Frame.sublabels) do
+				if Sublabel and Sublabel ~= "" then
+					table.insert(Elements, React.createElement(Foundation.Text, {
+						TextWrapped = true,
+						RichText = true,
+						AutomaticSize = Enum.AutomaticSize.XY,
+						backgroundStyle = UseTokensResult.Color.None,
+						colorstyle = UseTokensResult.Color.Content.Emphasis,
+						fontStyle = UseTokensResult.Typography.BodySmall,
+						LayoutOrder = i + 1,
+						Text = Sublabel,
+						TextXAlignment = Enum.TextXAlignment.Left,
+						TextYAlignment = Enum.TextYAlignment.Center,
+						TextTruncate = Enum.TextTruncate.None,
+						testId = if FFlagSquadsEnableFoundationTestIdsModule then `{Frame.testId}--sublabel-{i}` else nil
+					}))
+				end
+			end
+		end
+		return Elements
+	end, { Frame.label, Frame.sublabels, Frame.testId })
 	
 	return React.createElement("Frame", {
 		AutomaticSize = Enum.AutomaticSize.Y,
@@ -81,46 +124,7 @@ local function v24(Frame)
 			tag = "col auto-xy gap-small wrap",
 			LayoutOrder = 1,
 			testId = Frame.testId
-		}, (React.useMemo(function()
-			-- upvalues: React (upval), Foundation (upval), UseTokensResult (copy), Frame (copy), FFlagSquadsEnableFoundationTestIdsModule (upval)
-			local Elements = {
-				React.createElement(Foundation.Text, {
-					LayoutOrder = 1,
-					TextWrapped = true,
-					AutomaticSize = Enum.AutomaticSize.XY,
-					backgroundStyle = UseTokensResult.Color.None,
-					colorstyle = UseTokensResult.Color.Content.Emphasis,
-					fontStyle = UseTokensResult.Typography.BodySmall,
-					Text = Frame.label,
-					TextXAlignment = Enum.TextXAlignment.Left,
-					TextYAlignment = Enum.TextYAlignment.Center,
-					TextTruncate = Enum.TextTruncate.None,
-					testId = if FFlagSquadsEnableFoundationTestIdsModule then `{Frame.testId}--label` else nil
-				})
-			}
-			
-			if Frame.sublabels then
-				for i, sublabel in ipairs(Frame.sublabels) do
-					if sublabel and sublabel ~= "" then
-						table.insert(Elements, React.createElement(Foundation.Text, {
-							TextWrapped = true,
-							RichText = true,
-							AutomaticSize = Enum.AutomaticSize.XY,
-							backgroundStyle = UseTokensResult.Color.None,
-							colorstyle = UseTokensResult.Color.Content.Emphasis,
-							fontStyle = UseTokensResult.Typography.BodySmall,
-							LayoutOrder = i + 1,
-							Text = sublabel,
-							TextXAlignment = Enum.TextXAlignment.Left,
-							TextYAlignment = Enum.TextYAlignment.Center,
-							TextTruncate = Enum.TextTruncate.None,
-							testId = if FFlagSquadsEnableFoundationTestIdsModule then `{Frame.testId}--sublabel-{i}` else nil
-						}))
-					end
-				end
-			end
-			return Elements
-		end, { Frame.label, Frame.sublabels, Frame.testId }))),
+		}, UseMemoResult),
 		InlineButton = if Frame.onActivated and NoDisallowSquadLobbyBannersInlineButtons then React.createElement(Foundation.Button, {
 			LayoutOrder = 2,
 			AutomaticSize = Enum.AutomaticSize.Y,
@@ -142,13 +146,13 @@ local function v24(Frame)
 end
 
 local function v25(Frame)
-	-- upvalues: UseLocalUserIdFunction (copy), UseDispatchFunction (copy), React (copy), SquadExternalContractContext (copy), GetTableAppStorageKeyFunction (copy), SQUADVOICEEUMODALSEENKEY (copy), SQUADVOICEEUMODALCONSENTGIVENKEY (copy), HttpService (copy), Default (copy), v24 (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), DisplayEuConsentPromptModule (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), UseDispatchFunction (copy), React (copy), SquadExternalContractContext (copy), GetTableAppStorageKeyFunction (copy), SquadVoiceEuModalSeenKey (copy), SquadVoiceEuModalConsentGivenKey (copy), HttpService (copy), Default (copy), v24 (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), DisplayEuConsentPromptModule (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseContextResult = React.useContext(SquadExternalContractContext)
 	local UseStateResult, UseStateResult2 = React.useState(false)
-	local TableAppStorageKey = GetTableAppStorageKeyFunction(SQUADVOICEEUMODALSEENKEY)
-	local TableAppStorageKey1 = GetTableAppStorageKeyFunction(SQUADVOICEEUMODALCONSENTGIVENKEY)
+	local TableAppStorageKey = GetTableAppStorageKeyFunction(SquadVoiceEuModalSeenKey)
+	local TableAppStorageKey1 = GetTableAppStorageKeyFunction(SquadVoiceEuModalConsentGivenKey)
 	React.useEffect(function()
 		-- upvalues: TableAppStorageKey (copy), UseLocalUserIdResult (copy), TableAppStorageKey1 (copy), UseStateResult2 (copy)
 		if TableAppStorageKey[tostring(UseLocalUserIdResult)] and not TableAppStorageKey1[tostring(UseLocalUserIdResult)] then
@@ -204,7 +208,7 @@ local function v26(Frame)
 	})
 	local UseResult = React.useCallback(function()
 		-- upvalues: UseDispatchResult (copy), VoiceStatusChangedFunction (upval), CrossExperienceModule (upval), Default (upval), UseCurrentSquadIdResult (copy), GetFFlagEnableCrossExpVoiceMemoryCheckFunction (upval), IsUseVoiceStatusResultMatch (copy), UseContextResult (copy), UseStoreResult (copy), SquadPromptType (upval), VoiceStatus (upval), UseVoiceStatusResult (copy)
-		local function v52(ShouldIgnoreMemoryWarning)
+		local function v53(ShouldIgnoreMemoryWarning)
 			-- upvalues: UseDispatchResult (upval), VoiceStatusChangedFunction (upval), CrossExperienceModule (upval), Default (upval), UseCurrentSquadIdResult (upval)
 			UseDispatchResult(VoiceStatusChangedFunction({
 				status = CrossExperienceModule.Constants.VOICE_STATUS.RCC_CONNECTING
@@ -218,34 +222,26 @@ local function v26(Frame)
 		
 		if GetFFlagEnableCrossExpVoiceMemoryCheckFunction() and IsUseVoiceStatusResultMatch then
 			if Default:performJoinFeasibilityCheck() then
-				v52()
-				
-				return
+				v53()
 			else
 				UseContextResult.setSquadPrompt(UseStoreResult, {
 					hideCancelButton = false,
 					promptType = SquadPromptType.ConnectVoiceWithLowMemory,
 					onConfirm = function() end,
 					onCancel = function()
-						-- upvalues: v52 (copy)
-						v52(true)
+						-- upvalues: v53 (copy)
+						v53(true)
 					end
 				})
-				
-				return
 			end
 		elseif VoiceStatus.isVoiceRetriableErrorByGameJoin(UseVoiceStatusResult) then
 			if GetFFlagEnableCrossExpVoiceMemoryCheckFunction() then
-				v52()
-				
-				return
+				v53()
 			else
 				UseDispatchResult(VoiceStatusChangedFunction({
 					status = CrossExperienceModule.Constants.VOICE_STATUS.RCC_CONNECTING
 				}))
 				Default:join({ force = true, partyId = UseCurrentSquadIdResult })
-				
-				return
 			end
 		elseif VoiceStatus.isVoiceRetriableErrorByVoiceJoin(UseVoiceStatusResult) then
 			Default:rejoinVoice()
@@ -287,14 +283,18 @@ local function v27(Frame)
 		end
 	end, { UseLocalizationResult.errorButton })
 	
-	return if UseIsAnyOtherUserPartyVoiceEligibleModuleResult1 then React.createElement(v24, {
-		isButtonInline = false,
-		LayoutOrder = Frame.LayoutOrder,
-		label = UseLocalizationResult.errorText,
-		buttonLabel = UseLocalizationResult.errorButton,
-		onActivated = if UseAppPolicyResult and PartyVoiceBannerErrorUserNotEligibleURL ~= "" then UseResult else nil,
-		testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lobby-banner-user-voice-ineligible" else nil
-	}) else nil
+	if UseIsAnyOtherUserPartyVoiceEligibleModuleResult1 then
+		return React.createElement(v24, {
+			isButtonInline = false,
+			LayoutOrder = Frame.LayoutOrder,
+			label = UseLocalizationResult.errorText,
+			buttonLabel = UseLocalizationResult.errorButton,
+			onActivated = if UseAppPolicyResult and PartyVoiceBannerErrorUserNotEligibleURL ~= "" then UseResult else nil,
+			testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lobby-banner-user-voice-ineligible" else nil
+		})
+	else
+		return nil
+	end
 end
 
 local function v28(Frame)
@@ -320,6 +320,7 @@ local function v28(Frame)
 			return if UseAppPolicyResult.getRequiresAppRestartOnMicAccessChange() then "Feature.SettingsHub.Prompt.RestartOnMicAccessChange" else nil
 		end, { UseAppPolicyResult, UseMemoResult })
 	})
+	local IsMicPermissionsError = VoiceStatus.isMicPermissionsError(UseVoiceStatusResult)
 	local UseResult = React.useCallback(function()
 		-- upvalues: VoiceChatModule (upval)
 		pcall(function()
@@ -328,7 +329,7 @@ local function v28(Frame)
 		end)
 	end, {})
 	
-	return if VoiceStatus.isMicPermissionsError(UseVoiceStatusResult) then React.createElement(v24, {
+	return if IsMicPermissionsError then React.createElement(v24, {
 		isButtonInline = true,
 		LayoutOrder = Frame.LayoutOrder,
 		label = UseLocalizationResult.errorText,
@@ -366,30 +367,35 @@ local function v29(Frame)
 		UseNavigationResult
 	})
 	
-	return if UseIsLocalPlayerPartyVoiceEligibleResult1 then React.createElement(v24, {
-		isButtonInline = false,
-		LayoutOrder = Frame.LayoutOrder,
-		label = UseLocalizationResult.errorText,
-		buttonLabel = UseLocalizationResult.errorButton,
-		onActivated = UseResult,
-		testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lobby-banner-party-voice-ineligible" else nil
-	}) else nil
+	if UseIsLocalPlayerPartyVoiceEligibleResult1 then
+		return React.createElement(v24, {
+			isButtonInline = false,
+			LayoutOrder = Frame.LayoutOrder,
+			label = UseLocalizationResult.errorText,
+			buttonLabel = UseLocalizationResult.errorButton,
+			onActivated = UseResult,
+			testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lobby-banner-party-voice-ineligible" else nil
+		})
+	else
+		return nil
+	end
 end
 
 return function(p1)
 	-- upvalues: UseTokensFunction (copy), React (copy), GetFFlagEnableCrossExpVoiceFunction (copy), v26 (copy), DisablePartyVoiceEligibilityBanner (copy), v29 (copy), v27 (copy), v28 (copy), FFlagEnableVoiceEuConsentPrompt (copy), v25 (copy)
 	local UseTokensResult = UseTokensFunction()
+	local UseResult = React.useCallback(function(Frame)
+		-- upvalues: p1 (copy)
+		if Frame then
+			p1.onAbsoluteSizeChanged(Frame.AbsoluteSize)
+		end
+	end, { p1.onAbsoluteSizeChanged })
 	
 	return React.createElement("Frame", {
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Size = UDim2.fromScale(1, 0),
 		BackgroundTransparency = 1,
-		[React.Change.AbsoluteSize] = React.useCallback(function(Frame)
-			-- upvalues: p1 (copy)
-			if Frame then
-				p1.onAbsoluteSizeChanged(Frame.AbsoluteSize)
-			end
-		end, { p1.onAbsoluteSizeChanged })
+		[React.Change.AbsoluteSize] = UseResult
 	}, {
 		UIPadding = React.createElement("UIPadding", {
 			PaddingLeft = UDim.new(0, UseTokensResult.Padding.XLarge),

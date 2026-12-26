@@ -1,6 +1,10 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+local Parent = script.Parent.Parent
+local RoduxModule = require(Parent.Parent.Rodux)
 local _ = require(Parent.Types)
 
-return require(Parent.Parent.Rodux).makeActionCreator(script.Name, function(Capture, SessionId)
+return RoduxModule.makeActionCreator(script.Name, function(Capture, SessionId)
 	return { capture = Capture, sessionId = SessionId }
 end)

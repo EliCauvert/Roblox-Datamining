@@ -1,14 +1,17 @@
-﻿local Parent = script:FindFirstAncestor("GameDetailRodux").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("GameDetailRodux").Parent
 local PromiseModule = require(Parent.Promise)
 local Url = require(Parent.Http).Url
-local t = {}
+local T = {}
 
 return function(Callback, Key)
-	-- upvalues: t (copy), Url (copy), PromiseModule (copy)
-	if t[Key] then
-		return t[Key]
+	-- upvalues: T (copy), Url (copy), PromiseModule (copy)
+	if T[Key] then
+		return T[Key]
 	else
-		t[Key] = Callback(string.format("%sv1/games?universeIds=%s", Url.GAME_URL, (tostring(Key))), "GET"):andThen(function(Result)
+		T[Key] = Callback(string.format("%sv1/games?universeIds=%s", Url.GAME_URL, (tostring(Key))), "GET"):andThen(function(Result)
 			-- upvalues: PromiseModule (upval)
 			if not Result.responseBody or not Result.responseBody.data then
 				PromiseModule.reject("Unexpected response when fetching game name")
@@ -28,6 +31,6 @@ return function(Callback, Key)
 			return PromiseModule.reject(p1)
 		end)
 		
-		return t[Key]
+		return T[Key]
 	end
 end

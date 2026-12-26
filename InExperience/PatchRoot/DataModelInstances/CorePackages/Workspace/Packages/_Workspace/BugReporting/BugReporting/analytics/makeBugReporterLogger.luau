@@ -1,10 +1,13 @@
-﻿local Parent = script:FindFirstAncestor("BugReporting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script:FindFirstAncestor("BugReporting").Parent
 local DashModule = require(Parent.Dash)
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local TutilsModule = require(Parent.tutils)
 local _ = require(script.Parent.Parent.BugReporterTypes)
-local config = {
+local Data = {
 	eventName = "BugReporter_MilestoneDetails",
 	description = "Milestone events related to in-app bug reporting",
 	links = "",
@@ -15,7 +18,7 @@ local config = {
 	throttlingPercentage = game:DefineFastInt("BugReporterMilestoneHundredthsPercent", 0),
 	lastUpdated = { 25, 2, 18 }
 }
-local config1 = {
+local Data1 = {
 	eventName = "BugReporter_ErrorDetails",
 	description = "Error details related to in-app bug reporting",
 	links = "",
@@ -26,14 +29,14 @@ local config1 = {
 	throttlingPercentage = game:DefineFastInt("BugReporterErrorHundredthsPercent", 0),
 	lastUpdated = { 25, 2, 18 }
 }
-local config2 = {
+local Data2 = {
 	eventName = "BugReporter_ErrorCounter",
 	throttlingPercentage = 0,
 	description = "Error related to in-app bug reporting",
 	backends = { LoggingProtocolModule.TelemetryBackends.Counter },
 	lastUpdated = { 25, 2, 18 }
 }
-local config3 = {
+local ReportInfo = {
 	ReportInitiated = {
 		eventName = "BugReporter_Counter_ReportInitiated",
 		throttlingPercentage = 0,
@@ -86,15 +89,15 @@ local config3 = {
 }
 
 return function(p1, Trigger)
-	-- upvalues: config2 (copy), config1 (copy), DashModule (copy), TutilsModule (copy), config (copy), config3 (copy), MutedErrorFunction (copy)
+	-- upvalues: Data2 (copy), Data1 (copy), DashModule (copy), TutilsModule (copy), Data (copy), ReportInfo (copy), MutedErrorFunction (copy)
 	assert(p1, "loggingProtocol must exist")
 	assert(Trigger, "trigger must exist")
 	
 	return {
 		reportError = function(ErrorType, p2)
-			-- upvalues: p1 (copy), config2 (upval), Trigger (copy), config1 (upval), DashModule (upval), TutilsModule (upval)
-			p1:logRobloxTelemetryCounter(config2, 1, { errorType = ErrorType, trigger = Trigger })
-			p1:logRobloxTelemetryEvent(config1, {
+			-- upvalues: p1 (copy), Data2 (upval), Trigger (copy), Data1 (upval), DashModule (upval), TutilsModule (upval)
+			p1:logRobloxTelemetryCounter(Data2, 1, { errorType = ErrorType, trigger = Trigger })
+			p1:logRobloxTelemetryEvent(Data1, {
 				Enum.TelemetryStandardizedField.AddOsInfo,
 				Enum.TelemetryStandardizedField.AddSessionInfo
 			}, DashModule.assign({ errorType = ErrorType, trigger = Trigger }, p2 or {}))
@@ -104,22 +107,20 @@ return function(p1, Trigger)
 			end
 		end,
 		reportMilestone = function(Milestone, p2)
-			-- upvalues: p1 (copy), config (upval), DashModule (upval), Trigger (copy)
-			p1:logRobloxTelemetryEvent(config, {
+			-- upvalues: p1 (copy), Data (upval), DashModule (upval), Trigger (copy)
+			p1:logRobloxTelemetryEvent(Data, {
 				Enum.TelemetryStandardizedField.AddOsInfo,
 				Enum.TelemetryStandardizedField.AddSessionInfo
 			}, DashModule.assign({ trigger = Trigger, milestone = Milestone }, p2 or {}))
 		end,
 		reportCounter = function(p2, p3)
-			-- upvalues: config3 (upval), MutedErrorFunction (upval), p1 (copy), DashModule (upval), Trigger (copy)
-			local Entry = config3[p2]
+			-- upvalues: ReportInfo (upval), MutedErrorFunction (upval), p1 (copy), DashModule (upval), Trigger (copy)
+			local Report = ReportInfo[p2]
 			
-			if Entry == nil then
+			if Report == nil then
 				MutedErrorFunction(`Bug reporter logging error: No counter config found for {p2}`)
-				
-				return
 			else
-				p1:logRobloxTelemetryCounter(Entry, 1, DashModule.assign({ trigger = Trigger }, p3 or {}))
+				p1:logRobloxTelemetryCounter(Report, 1, DashModule.assign({ trigger = Trigger }, p3 or {}))
 			end
 		end
 	}

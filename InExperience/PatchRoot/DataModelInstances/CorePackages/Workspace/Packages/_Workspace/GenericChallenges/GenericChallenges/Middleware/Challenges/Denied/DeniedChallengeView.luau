@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GenericChallenges").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
+
+local Parent = script:FindFirstAncestor("GenericChallenges").Parent
 local LocalizationService = game:GetService("LocalizationService")
 local TextService = game:GetService("TextService")
 local ReactModule = require(Parent.React)
@@ -14,7 +17,7 @@ local FocusNavigableSurfaceRegistry = FocusNavigationUtilsModule.FocusNavigableS
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local DeniedPrompt = require(script.Parent.DeniedMetadata).DeniedPrompt
-local config = {
+local Map = {
 	[DeniedPrompt.WasmGameJoinRedirect] = {
 		title = "Feature.Denied.Denied.Wasm.GameJoin.Header",
 		body = "Feature.Denied.Denied.Wasm.GameJoin.Body"
@@ -26,8 +29,8 @@ local config = {
 }
 
 local function getCopy(Prompt, UseMemoResult)
-	-- upvalues: config (copy)
-	local Entry = if Prompt then config[Prompt] else nil
+	-- upvalues: Map (copy)
+	local Entry = if Prompt then Map[Prompt] else nil
 	
 	return if Entry then {
 		title = UseMemoResult:Format(Entry.title),
@@ -72,14 +75,14 @@ local function DialogContent(p1)
 		-- upvalues: UseStateResult2_1 (copy), UseMemoResult1 (copy), HeadingMedium (copy), Title (copy), UseMemoResult11 (copy), BodyMedium (copy), Body (copy), UseMemoResult2 (copy), LabelMedium (copy), FeatureDeniedDeniedAction (copy), TextService (upval)
 		local Flag = false
 		
-		local function markReady()
+		local function markReady() --[[ Line: 114 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Flag (ref), UseStateResult2_1 (upval)
 			if not Flag then
 				UseStateResult2_1(true)
 			end
 		end
 		
-		local list = {
+		local List = {
 			{
 				font = UseMemoResult1,
 				size = HeadingMedium.FontSize,
@@ -97,24 +100,21 @@ local function DialogContent(p1)
 			}
 		}
 		task.spawn(function()
-			-- upvalues: list (copy), TextService (upval), Flag (ref), UseStateResult2_1 (upval)
+			-- upvalues: List (copy), TextService (upval), Flag (ref), UseStateResult2_1 (upval), markReady (copy)
 			pcall(function()
-				-- upvalues: list (upval), TextService (upval)
-				for _, value in list do
-					if typeof(value.font) == "Font" then
+				-- upvalues: List (upval), TextService (upval)
+				for _, Value in List do
+					if typeof(Value.font) == "Font" then
 						local GetTextBoundsParams = Instance.new("GetTextBoundsParams")
-						GetTextBoundsParams.Text = value.text
-						GetTextBoundsParams.Font = value.font
-						GetTextBoundsParams.Size = value.size
+						GetTextBoundsParams.Text = Value.text
+						GetTextBoundsParams.Font = Value.font
+						GetTextBoundsParams.Size = Value.size
 						GetTextBoundsParams.Width = 480
 						TextService:GetTextBoundsAsync(GetTextBoundsParams)
 					end
 				end
 			end)
-			
-			if not Flag then
-				UseStateResult2_1(true)
-			end
+			markReady()
 		end)
 		task.delay(1.5, markReady)
 		
@@ -129,6 +129,29 @@ local function DialogContent(p1)
 	})
 	local Surface100 = UseTokensResult.Color.Surface.Surface_100
 	local ActionEmphasis = UseTokensResult.Color.ActionEmphasis
+	local Frame = ReactModule.createElement("Frame", {
+		BackgroundTransparency = 1,
+		LayoutOrder = 3,
+		Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_1000)
+	}, {
+		OkButton = ReactModule.createElement("TextButton", {
+			Size = UDim2.fromScale(1, 1),
+			BackgroundColor3 = ActionEmphasis.Background.Color3,
+			BackgroundTransparency = if UseStateResult1 then ActionEmphasis.Background.Transparency else 1,
+			AutoButtonColor = true,
+			Text = FeatureDeniedDeniedAction,
+			TextColor3 = ActionEmphasis.Foreground.Color3,
+			TextTransparency = if UseStateResult1 then 0 else 1,
+			TextSize = LabelMedium.FontSize,
+			FontFace = UseMemoResult2,
+			BorderSizePixel = 0,
+			[ReactModule.Event.Activated] = p1.onAcknowledge
+		}, {
+			Corner = ReactModule.createElement("UICorner", {
+				CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
+			})
+		})
+	})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Backdrop = ReactModule.createElement("Frame", {
@@ -196,29 +219,7 @@ local function DialogContent(p1)
 				FontFace = UseMemoResult11,
 				TextXAlignment = Enum.TextXAlignment.Left
 			}),
-			Footer = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				LayoutOrder = 3,
-				Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_1000)
-			}, {
-				OkButton = ReactModule.createElement("TextButton", {
-					Size = UDim2.fromScale(1, 1),
-					BackgroundColor3 = ActionEmphasis.Background.Color3,
-					BackgroundTransparency = if UseStateResult1 then ActionEmphasis.Background.Transparency else 1,
-					AutoButtonColor = true,
-					Text = FeatureDeniedDeniedAction,
-					TextColor3 = ActionEmphasis.Foreground.Color3,
-					TextTransparency = if UseStateResult1 then 0 else 1,
-					TextSize = LabelMedium.FontSize,
-					FontFace = UseMemoResult2,
-					BorderSizePixel = 0,
-					[ReactModule.Event.Activated] = p1.onAcknowledge
-				}, {
-					Corner = ReactModule.createElement("UICorner", {
-						CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
-					})
-				})
-			})
+			Footer = Frame
 		})
 	})
 end

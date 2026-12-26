@@ -1,17 +1,21 @@
-﻿local _ = require(script.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
 
-local function _(p1: number): number
-	return if p1 < 0.36363636363636365 then p1 * 7.5625 * p1 elseif p1 < 0.7272727272727273 then (p1 - 0.5454545454545454) * 7.5625 * (p1 - 0.5454545454545454) + 0.75 elseif p1 < 0.9090909090909091 then (p1 - 0.8181818181818182) * 7.5625 * (p1 - 0.8181818181818182) + 0.9375 else (p1 - 0.9545454545454546) * 7.5625 * (p1 - 0.9545454545454546) + 0.984375
+local _ = require(script.Parent.types)
+
+local function easeOutBounce(A: number): number --[[ Line: 62 | Recovered 1 call inlined by the compiler ]]
+	return if A < 0.36363636363636365 then A * 7.5625 * A elseif A < 0.7272727272727273 then (A - 0.5454545454545454) * 7.5625 * (A - 0.5454545454545454) + 0.75 elseif A < 0.9090909090909091 then (A - 0.8181818181818182) * 7.5625 * (A - 0.8181818181818182) + 0.9375 else (A - 0.9545454545454546) * 7.5625 * (A - 0.9545454545454546) + 0.984375
 end
 
-local _ = function(p1: number, p2, p3): number
-	local v1 = 1 - p1
-	local v2 = p1 * p1
+local function evaluateBezier(A: number, Scale, Scale1): number --[[ Line: 86 | Recovered 3 calls inlined by the compiler ]]
+	local B = 1 - A
+	local C = A * A
 	
-	return v1 * v1 * 3 * p1 * p2 + v1 * 3 * v2 * p3 + p1 * v2
+	return B * B * 3 * A * Scale + B * 3 * C * Scale1 + A * C
 end
 
 local function cubicBezier(p1: number, p2): number
+	-- upvalues: evaluateBezier (copy)
 	assert(typeof(p2) == "table", "Expected values to be a table")
 	assert(#p2 == 4, "Expected values to have 4 elements")
 	local Unpacked, Unpacked2, Unpacked3, Unpacked4 = table.unpack(p2)
@@ -24,84 +28,78 @@ local function cubicBezier(p1: number, p2): number
 	if p1 >= 1 then
 		return 1
 	end
-	local v1 = 0
-	local v2 = 1
+	local A = 0
+	local B = 1
 	local Count = 0
-	local v3 = nil
+	local C = nil
 	
 	for _ = 1, 10 do
 		Count += 1
-		v3 = (v1 + v2) / 2
-		local v4 = 1 - v3
-		local v5 = v3 * v3
-		local NewUnpacked = v4 * v4 * 3 * v3 * Unpacked + v4 * 3 * v5 * Unpacked3 + v3 * v5
+		C = (A + B) / 2
+		local EvaluateBezierResult: number = evaluateBezier(C, Unpacked, Unpacked3)
 		
-		if math.abs(NewUnpacked - p1) < 0.0001 then
-			local v6 = 1 - v3
-			local v7 = v3 * v3
-			
-			return v6 * v6 * 3 * v3 * Unpacked2 + v6 * 3 * v7 * Unpacked4 + v3 * v7
+		if math.abs(EvaluateBezierResult - p1) < 0.0001 then
+			return evaluateBezier(C, Unpacked2, Unpacked4)
 		end
-		if NewUnpacked < p1 then
-			v1 = v3
+		if EvaluateBezierResult < p1 then
+			A = C
 		else
-			v2 = v3
+			B = C
 		end
 	end
-	local v8 = (v1 + v2) / 2
-	local v9 = 1 - v8
-	local v10 = v8 * v8
+	local D = (A + B) / 2
 	
-	return v9 * v9 * 3 * v8 * Unpacked2 + v9 * 3 * v10 * Unpacked4 + v8 * v10
+	return evaluateBezier(D, Unpacked2, Unpacked4)
 end
 
-local config = {
+local Methods = {
 	[Enum.EasingStyle.Linear] = function(p3, _)
 		return p3
 	end,
-	[Enum.EasingStyle.Quad] = function(p3, _)
-		return p3 * p3
+	[Enum.EasingStyle.Quad] = function(Scale, _)
+		return Scale * Scale
 	end,
-	[Enum.EasingStyle.Cubic] = function(p3, _)
-		return p3 * p3 * p3
+	[Enum.EasingStyle.Cubic] = function(Scale, _)
+		return Scale * Scale * Scale
 	end,
-	[Enum.EasingStyle.Quart] = function(p3, _)
-		return p3 * p3 * p3 * p3
+	[Enum.EasingStyle.Quart] = function(Scale, _)
+		return Scale * Scale * Scale * Scale
 	end,
-	[Enum.EasingStyle.Quint] = function(p3, _)
-		return p3 * p3 * p3 * p3 * p3
+	[Enum.EasingStyle.Quint] = function(Scale, _)
+		return Scale * Scale * Scale * Scale * Scale
 	end,
-	[Enum.EasingStyle.Exponential] = function(p3: number, _): number
-		return if p3 == 0 then 0 else math.pow(2, (p3 - 1) * 10)
+	[Enum.EasingStyle.Exponential] = function(A: number, _): number
+		return if A == 0 then 0 else math.pow(2, (A - 1) * 10)
 	end,
-	[Enum.EasingStyle.Sine] = function(p3: number, _): number
-		return 1 - math.cos(p3 * 3.141592653589793 / 2)
+	[Enum.EasingStyle.Sine] = function(Scale: number, _): number
+		return 1 - math.cos(Scale * math.pi / 2)
 	end,
-	[Enum.EasingStyle.Back] = function(p3: number, _): number
-		return p3 * 2.70158 * p3 * p3 - p3 * 1.70158 * p3
+	[Enum.EasingStyle.Back] = function(Scale: number, _): number
+		return Scale * 2.70158 * Scale * Scale - Scale * 1.70158 * Scale
 	end,
-	[Enum.EasingStyle.Bounce] = function(p3: number, _): number
-		local v11 = 1 - p3
+	[Enum.EasingStyle.Bounce] = function(A: number, _): number
+		-- upvalues: easeOutBounce (copy)
+		local B = 1 - A
 		
-		return 1 - (if v11 < 0.36363636363636365 then v11 * 7.5625 * v11 elseif v11 < 0.7272727272727273 then (v11 - 0.5454545454545454) * 7.5625 * (v11 - 0.5454545454545454) + 0.75 elseif v11 < 0.9090909090909091 then (v11 - 0.8181818181818182) * 7.5625 * (v11 - 0.8181818181818182) + 0.9375 else (v11 - 0.9545454545454546) * 7.5625 * (v11 - 0.9545454545454546) + 0.984375)
+		return 1 - easeOutBounce(B)
 	end,
-	[Enum.EasingStyle.Elastic] = function(p3: number, _)
-		return if p3 == 0 then 0 elseif p3 == 1 then 1 else -math.pow(2, p3 * 10 - 10) * math.sin((p3 * 10 - 10.75) * 2.0943951023931953)
+	[Enum.EasingStyle.Elastic] = function(A: number, _)
+		return if A == 0 then 0 elseif A == 1 then 1 else -math.pow(2, A * 10 - 10) * math.sin((A * 10 - 10.75) * math.pi * 2 / 3)
 	end,
-	[Enum.EasingStyle.Circular] = function(p3, _)
-		return -(math.sqrt(1 - p3 * p3) - 1)
+	[Enum.EasingStyle.Circular] = function(Scale, _)
+		return -(math.sqrt(1 - Scale * Scale) - 1)
 	end
 }
 
 return function(Goal, p3)
-	-- upvalues: config (copy), cubicBezier (copy)
+	-- upvalues: Methods (copy), cubicBezier (copy)
 	local Duration = if p3 and p3.duration then p3.duration else 1
 	local EasingStyle = if p3 and p3.easingStyle then p3.easingStyle else Enum.EasingStyle.Linear
-	local Entry = if typeof(EasingStyle) == "EnumItem" or typeof(EasingStyle) == "string" then config[EasingStyle] else cubicBezier
+	local Method = if typeof(EasingStyle) == "EnumItem" or typeof(EasingStyle) == "string" then Methods[EasingStyle] else cubicBezier
 	
 	return {
 		step = function(p4, p5)
-			-- upvalues: Goal (copy), Duration (copy), Entry (copy), EasingStyle (copy)
+			-- upvalues: Goal (copy), Duration (copy), Method (copy), EasingStyle (copy)
 			local Value = if p4.initialValue == nil then p4.value or 0 else p4.initialValue
 			local Elapsed = (p4.elapsed or 0) + p5
 			
@@ -109,7 +107,7 @@ return function(Goal, p3)
 				Value = p4.value
 				Elapsed = 0
 			end
-			local NewValue = Value + (Goal - Value) * Entry(math.min(Elapsed / Duration, 1), EasingStyle)
+			local NewValue = Value + (Goal - Value) * Method(math.min(Elapsed / Duration, 1), EasingStyle)
 			local IsDurationBelow: boolean = Duration <= Elapsed or Value == Goal
 			
 			if IsDurationBelow then

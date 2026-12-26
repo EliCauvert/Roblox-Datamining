@@ -1,6 +1,9 @@
-﻿local NewResult = require(game:GetService("CorePackages").Workspace.Packages.CoreScriptsInitializer).CoreLogger:new(script.Name)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local NewResult = require(game:GetService("CorePackages").Workspace.Packages.CoreScriptsInitializer).CoreLogger:new(script.Name)
 local FFlagEmoteHelperInjectableWaitModule = require(script.Parent.Flags.FFlagEmoteHelperInjectableWait)
-local EmoteHelper = {
+local Module = {
 	EMOTE_LOOP_TRANSITION_WAIT_TIME = 0.3,
 	EMOTE_LOOP_WAIT_TIMEOUT = 5,
 	wait = if FFlagEmoteHelperInjectableWaitModule then wait else nil,
@@ -15,14 +18,14 @@ local EmoteHelper = {
 	}
 }
 
-local function _(Connection)
+local function clearConnection(Connection) --[[ Line: 27 | Recovered 2 calls inlined by the compiler ]]
 	if Connection then
 		Connection:Disconnect()
 	end
 end
 
-function EmoteHelper.getAnyActiveDefaultChatTriggeredEmoteTrack(Player: Player)
-	-- upvalues: EmoteHelper (copy)
+function Module.getAnyActiveDefaultChatTriggeredEmoteTrack(Player: Player)
+	-- upvalues: Module (copy)
 	if not Player.Character then
 		return nil
 	end
@@ -36,21 +39,21 @@ function EmoteHelper.getAnyActiveDefaultChatTriggeredEmoteTrack(Player: Player)
 	if not Animator then
 		return nil
 	end
-	for _, playingAnimationTrack in pairs((Animator:GetPlayingAnimationTracks())) do
-		if playingAnimationTrack.Animation and playingAnimationTrack.Animation.Parent and playingAnimationTrack:IsA("AnimationTrack") and EmoteHelper.LegacyDefaultEmotes[playingAnimationTrack.Animation.Parent.Name] and playingAnimationTrack.IsPlaying then
-			return playingAnimationTrack
+	for _, PlayingAnimationTrack in pairs((Animator:GetPlayingAnimationTracks())) do
+		if PlayingAnimationTrack.Animation and PlayingAnimationTrack.Animation.Parent and PlayingAnimationTrack:IsA("AnimationTrack") and Module.LegacyDefaultEmotes[PlayingAnimationTrack.Animation.Parent.Name] and PlayingAnimationTrack.IsPlaying then
+			return PlayingAnimationTrack
 		end
 	end
 	return nil
 end
 
 local function waitForEmoteEventInternal(Player, AnimationTrack, p1, Callback: () -> ())
-	-- upvalues: NewResult (copy), EmoteHelper (copy), FFlagEmoteHelperInjectableWaitModule (copy), waitForEmoteEventInternal (copy)
+	-- upvalues: NewResult (copy), Module (copy), FFlagEmoteHelperInjectableWaitModule (copy), waitForEmoteEventInternal (copy), clearConnection (copy)
 	local BindableEvent = Instance.new("BindableEvent")
 	local ClockTime = os.clock()
 	local Flag = true
 	
-	local function _()
+	local function v9() --[[ Line: 78 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Flag (ref), BindableEvent (copy)
 		if Flag and BindableEvent then
 			Flag = false
@@ -59,13 +62,9 @@ local function waitForEmoteEventInternal(Player, AnimationTrack, p1, Callback: (
 	end
 	
 	local StoppedConnection = AnimationTrack.Stopped:Connect(function()
-		-- upvalues: NewResult (upval), Flag (ref), BindableEvent (copy)
+		-- upvalues: NewResult (upval), Flag (ref), BindableEvent (copy), v9 (copy)
 		NewResult:trace("EmoteHelper.waitForEmoteEventInternal: Stopped")
-		
-		if Flag and BindableEvent then
-			Flag = false
-			BindableEvent:Fire()
-		end
+		v9()
 	end)
 	local KeyframeReachedConnection = AnimationTrack.KeyframeReached:Connect(function(KeyframeName)
 		-- upvalues: AnimationTrack (copy), p1 (copy), NewResult (upval), Flag (ref), BindableEvent (copy), ClockTime (ref)
@@ -75,49 +74,38 @@ local function waitForEmoteEventInternal(Player, AnimationTrack, p1, Callback: (
 			if Flag and BindableEvent then
 				Flag = false
 				BindableEvent:Fire()
-				
-				return
 			end
 		else
 			ClockTime = os.clock()
 		end
 	end)
 	task.spawn(function()
-		-- upvalues: ClockTime (ref), Flag (ref), EmoteHelper (upval), FFlagEmoteHelperInjectableWaitModule (upval), NewResult (upval), BindableEvent (copy)
+		-- upvalues: ClockTime (ref), Flag (ref), Module (upval), FFlagEmoteHelperInjectableWaitModule (upval), NewResult (upval), BindableEvent (copy), v9 (copy)
 		local Elapsed = os.clock() - ClockTime
-		while Flag and Elapsed < EmoteHelper.EMOTE_LOOP_WAIT_TIMEOUT do
+		while Flag and Elapsed < Module.EMOTE_LOOP_WAIT_TIMEOUT do
 			if FFlagEmoteHelperInjectableWaitModule then
-				EmoteHelper.wait(EmoteHelper.EMOTE_LOOP_WAIT_TIMEOUT - Elapsed)
+				Module.wait(Module.EMOTE_LOOP_WAIT_TIMEOUT - Elapsed)
 			else
-				wait(EmoteHelper.EMOTE_LOOP_WAIT_TIMEOUT - Elapsed)
+				wait(Module.EMOTE_LOOP_WAIT_TIMEOUT - Elapsed)
 			end
 			Elapsed = os.clock() - ClockTime
 		end
 		if Flag then
 			NewResult:trace("EmoteHelper.waitForEmoteEventInternal: Timeout!")
-			
-			if Flag and BindableEvent then
-				Flag = false
-				BindableEvent:Fire()
-			end
+			v9()
 		end
 	end)
 	BindableEvent.Event:Wait()
 	BindableEvent:Destroy()
-	
-	if StoppedConnection then
-		StoppedConnection:Disconnect()
-	end
-	if KeyframeReachedConnection then
-		KeyframeReachedConnection:Disconnect()
-	end
+	clearConnection(StoppedConnection)
+	clearConnection(KeyframeReachedConnection)
 	if p1 then
 		if FFlagEmoteHelperInjectableWaitModule then
-			EmoteHelper.wait(EmoteHelper.EMOTE_LOOP_TRANSITION_WAIT_TIME)
+			Module.wait(Module.EMOTE_LOOP_TRANSITION_WAIT_TIME)
 		else
-			wait(EmoteHelper.EMOTE_LOOP_TRANSITION_WAIT_TIME)
+			wait(Module.EMOTE_LOOP_TRANSITION_WAIT_TIME)
 		end
-		local AnyActiveDefaultChatTriggeredEmoteTrack = EmoteHelper.getAnyActiveDefaultChatTriggeredEmoteTrack(Player)
+		local AnyActiveDefaultChatTriggeredEmoteTrack = Module.getAnyActiveDefaultChatTriggeredEmoteTrack(Player)
 		
 		if AnyActiveDefaultChatTriggeredEmoteTrack then
 			waitForEmoteEventInternal(Player, AnyActiveDefaultChatTriggeredEmoteTrack, p1, Callback)
@@ -129,7 +117,7 @@ local function waitForEmoteEventInternal(Player, AnimationTrack, p1, Callback: (
 	end
 end
 
-function EmoteHelper.createEmoteFinishEvent(p2, p3, p4)
+function Module.createEmoteFinishEvent(p2, p3, p4)
 	-- upvalues: waitForEmoteEventInternal (copy)
 	local BindableEvent = Instance.new("BindableEvent")
 	task.spawn(waitForEmoteEventInternal, p2, p3, p4, function()
@@ -141,4 +129,4 @@ function EmoteHelper.createEmoteFinishEvent(p2, p3, p4)
 	return BindableEvent.Event
 end
 
-return EmoteHelper
+return Module

@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -17,7 +20,7 @@ return function(p1)
 	local BottomInset = p1.bottomInset or 0
 	local UseMomentsHostResult = if FFlagProfileRenderAvatarMoments then MomentsHostContextModule.useMomentsHost() else nil
 	local NoUseMomentsHostResult: boolean = UseMomentsHostResult == nil or UseMomentsHostResult.isTopShell ~= false
-	local Config = if FFlagMomentsRenderAvatarPostsInFeed then { Transparency = 1 } else nil
+	local Properties = if FFlagMomentsRenderAvatarPostsInFeed then { Transparency = 1 } else nil
 	local Element = ReactModule.createElement(Feed, {
 		source = p1.source,
 		active = (not FFlagProfileRenderAvatarMoments or NoUseMomentsHostResult) and p1.active,
@@ -32,24 +35,22 @@ return function(p1)
 		appNavBarHideAfterSwipes = p1.appNavBarHideAfterSwipes
 	})
 	local RenderFeedContainerFunction = p1.renderFeedContainer
+	local Element1 = if RenderFeedContainerFunction == nil then ReactModule.createElement(View, {
+		tag = "size-full",
+		backgroundStyle = Properties,
+		padding = if BottomInset > 0 then { bottom = UDim.new(0, BottomInset) } else nil,
+		ZIndex = ConstantsModule.DisplayOrder.Feed
+	}, { Feed = Element }) else RenderFeedContainerFunction(Element)
 	
 	return ReactModule.createElement(View, {
-		backgroundStyle = Config,
+		backgroundStyle = Properties,
 		tag = {
 			["size-full"] = FFlagMomentsRenderAvatarPostsInFeed,
 			["size-full bg-surface-0"] = not FFlagMomentsRenderAvatarPostsInFeed
 		}
 	}, {
-		FoundationContainer = ReactModule.createElement(View, { tag = "size-full", backgroundStyle = Config }, {
-			OnVideoUI = ReactModule.createElement(FoundationProvider, { colorMode = ColorMode.Dark }, {
-				FeedContainer = if RenderFeedContainerFunction == nil then ReactModule.createElement(View, {
-					tag = "size-full",
-					backgroundStyle = Config,
-					padding = if BottomInset > 0 then { bottom = UDim.new(0, BottomInset) } else nil,
-					ZIndex = ConstantsModule.DisplayOrder.Feed
-				}, { Feed = Element }) else RenderFeedContainerFunction(Element),
-				Header = p1.header
-			})
+		FoundationContainer = ReactModule.createElement(View, { tag = "size-full", backgroundStyle = Properties }, {
+			OnVideoUI = ReactModule.createElement(FoundationProvider, { colorMode = ColorMode.Dark }, { FeedContainer = Element1, Header = p1.header })
 		})
 	})
 end

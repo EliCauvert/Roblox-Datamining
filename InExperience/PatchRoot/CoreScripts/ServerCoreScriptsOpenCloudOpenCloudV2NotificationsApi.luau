@@ -1,4 +1,7 @@
-﻿local OpenCloudNotificationScheduledTimeEnabled = game:DefineFastFlag("OpenCloudNotificationScheduledTimeEnabled", false)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local OpenCloudNotificationScheduledTimeEnabled = game:DefineFastFlag("OpenCloudNotificationScheduledTimeEnabled", false)
 local ContentProvider = game:GetService("ContentProvider")
 local HttpService = game:GetService("HttpService")
 local OpenCloudService = game:GetService("OpenCloudService")
@@ -127,28 +130,26 @@ end
 function verifyParameters(List)
 	local VerifyNumberResult = nil
 	local VerifyStringResult = nil
-	for _, value in pairs(List) do
+	for _, Value in pairs(List) do
 		local Count = 0
-		local NoStringValue = value.stringValue == nil
 		
-		if not NoStringValue then
+		if Value.stringValue ~= nil then
 			Count += 1
-			VerifyStringResult = verifyString(value.stringValue)
-			NoStringValue = VerifyStringResult == nil
+			VerifyStringResult = verifyString(Value.stringValue)
+			
+			if VerifyStringResult ~= nil then
+				return VerifyStringResult
+			end
 		end
-		if not NoStringValue then
-			return VerifyStringResult
-		end
-		local NoInt64Value = value.int64Value == nil
-		
-		if not NoInt64Value then
+		if Value.int64Value ~= nil then
 			Count += 1
-			VerifyNumberResult = verifyNumber(value.int64Value)
-			NoInt64Value = VerifyNumberResult == nil
+			VerifyNumberResult = verifyNumber(Value.int64Value)
+			
+			if VerifyNumberResult ~= nil then
+				return VerifyNumberResult
+			end
 		end
-		if not NoInt64Value then
-			return VerifyNumberResult
-		elseif Count > 1 then
+		if Count > 1 then
 			return returnInvalidArgumentError("Too many parameters provided for oneOf object!")
 		end
 	end
@@ -156,11 +157,19 @@ function verifyParameters(List)
 end
 
 function verifyNumber(p1)
-	return if typeof(p1) == "number" then nil else returnInvalidArgumentError("Argument not a number.")
+	if typeof(p1) == "number" then
+		return nil
+	else
+		return returnInvalidArgumentError("Argument not a number.")
+	end
 end
 
 function verifyString(p1)
-	return if typeof(p1) == "string" then nil else returnInvalidArgumentError("Argument not a string.")
+	if typeof(p1) == "string" then
+		return nil
+	else
+		return returnInvalidArgumentError("Argument not a string.")
+	end
 end
 
 function getUrlPrefix(): string

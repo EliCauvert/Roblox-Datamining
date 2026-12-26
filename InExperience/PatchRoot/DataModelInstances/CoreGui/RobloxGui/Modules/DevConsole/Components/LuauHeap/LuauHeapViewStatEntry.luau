@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local Components = script.Parent.Parent.Parent.Components
 local CellLabelModule = require(Components.CellLabel)
 local BannerButtonModule = require(Components.BannerButton)
@@ -41,9 +44,9 @@ function LuauHeapViewStatEntry:renderValues(List)
 	local _UDim2 = UDim2.new(ValueCellWidth, -ValuePadding, 0, StatEntryFrameHeight)
 	local _UDim2_1 = UDim2.new(1 - ValueCellWidth * #List, ValuePadding, 0, 0)
 	
-	for i, value in List do
+	for i, Value in List do
 		Elements[tostring(i)] = RoactModule.createElement(BorderedCellLabel, {
-			text = tostring(value),
+			text = tostring(Value),
 			size = _UDim2,
 			pos = _UDim2_1 + UDim2.fromScale(ValueCellWidth * (i - 1), 0)
 		})
@@ -84,7 +87,7 @@ function LuauHeapViewStatEntry.render(p1)
 			Formatted1 = string.format("%d <font color=\"#%s\">(%s%d)</font>", Data.Count, if Data.Count < Compare.Count then "0f0" else "f00", if Data.Count < Compare.Count then "" else "+", Data.Count - Compare.Count)
 		end
 	end
-	local list = { Formatted, Formatted1 }
+	local List = { Formatted, Formatted1 }
 	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -106,10 +109,10 @@ function LuauHeapViewStatEntry.render(p1)
 		}, {
 			name = RoactModule.createElement(CellLabelModule, {
 				text = Data.Name,
-				size = UDim2.new(UDim.new(1 - ValueCellWidth * #list, 0), UDim.new(1, 0)),
+				size = UDim2.new(UDim.new(1 - ValueCellWidth * #List, 0), UDim.new(1, 0)),
 				pos = UDim2.new(0, CellPadding, 0, 0)
 			}),
-			values = RoactModule.createFragment(p1:renderValues(list))
+			values = RoactModule.createFragment(p1:renderValues(List))
 		})
 	})
 end

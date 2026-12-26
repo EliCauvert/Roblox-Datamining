@@ -1,4 +1,7 @@
-﻿local UrlBuilderModule = require(script:FindFirstAncestor("Gifting").Parent.UrlBuilder)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local UrlBuilderModule = require(script:FindFirstAncestor("Gifting").Parent.UrlBuilder)
 local UrlBuilder = UrlBuilderModule.UrlBuilder
 local Economy = UrlBuilderModule.UrlBase.new("economy")
 

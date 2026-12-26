@@ -1,4 +1,7 @@
-﻿local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.6ms ]]
+
+local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local Parent = script.Parent.Parent
 local SignalsModule = require(Parent.Signals)
 local CoreScriptsRoactCommonModule = require(Parent.CoreScriptsRoactCommon)
@@ -7,43 +10,43 @@ local SortTableByValueFunction = CoreScriptsRoactCommonModule.Utilities.sortTabl
 local CreatePlayerStoreModule = require(script.Parent.createPlayerStore)
 local CreateTeamStoreModule = require(script.Parent.createTeamStore)
 local _ = require(script.Parent.LeaderboardStoreTypes)
-local LeaderboardStore = {}
-LeaderboardStore.__index = LeaderboardStore
+local Module = {}
+Module.__index = Module
 
-function LeaderboardStore.new(_teamsService, _playersService)
-	-- upvalues: LeaderboardStore (copy), SignalsModule (copy), CreateSignalMapFunction (copy), CreateTeamStoreModule (copy)
-	local self = setmetatable({ _leaderboardConnections = {} }, LeaderboardStore)
-	self._teamStores = {}
-	self._playerStores = {}
-	self._teamsService = _teamsService
-	self._playersService = _playersService
-	self._getServerAddOrder, self._setServerAddOrder = SignalsModule.createSignal({})
-	self._serverAddOrderConnection = {}
-	self._serverInstanceAddedConnection = nil
-	self._serverAddOrderEffectCleanup = nil
-	self._gameStatMetadata = {}
-	self._topGameStatsOrder = CreateSignalMapFunction()
-	self._topGameStatsOrderSetter = {}
-	self._topGameStatSortOrder = {}
-	self._gameStatsUsage = {}
-	self._virtualTeamList = CreateSignalMapFunction()
-	self._teamStores.Neutral = CreateTeamStoreModule("Neutral", _teamsService)
-	local Neutral = self._teamStores.Neutral
-	self._virtualTeamList.setData("Neutral", {
+function Module.new(_teamsService, _playersService)
+	-- upvalues: Module (copy), SignalsModule (copy), CreateSignalMapFunction (copy), CreateTeamStoreModule (copy)
+	local Meta = setmetatable({ _leaderboardConnections = {} }, Module)
+	Meta._teamStores = {}
+	Meta._playerStores = {}
+	Meta._teamsService = _teamsService
+	Meta._playersService = _playersService
+	Meta._getServerAddOrder, Meta._setServerAddOrder = SignalsModule.createSignal({})
+	Meta._serverAddOrderConnection = {}
+	Meta._serverInstanceAddedConnection = nil
+	Meta._serverAddOrderEffectCleanup = nil
+	Meta._gameStatMetadata = {}
+	Meta._topGameStatsOrder = CreateSignalMapFunction()
+	Meta._topGameStatsOrderSetter = {}
+	Meta._topGameStatSortOrder = {}
+	Meta._gameStatsUsage = {}
+	Meta._virtualTeamList = CreateSignalMapFunction()
+	Meta._teamStores.Neutral = CreateTeamStoreModule("Neutral", _teamsService)
+	local Neutral = Meta._teamStores.Neutral
+	Meta._virtualTeamList.setData("Neutral", {
 		name = Neutral.getName,
 		color = Neutral.getColor,
 		order = Neutral.getOrder,
 		stats = Neutral.getStats,
 		players = Neutral.getPlayers
 	}, false)
-	self:_connectPlayers()
-	self:_connectTeams()
-	self:_updateServerAddOrder()
+	Meta:_connectPlayers()
+	Meta:_connectTeams()
+	Meta:_updateServerAddOrder()
 	
-	return self
+	return Meta
 end
 
-function LeaderboardStore:destroy()
+function Module:destroy()
 	for _, Connection in pairs(self._serverAddOrderConnection) do
 		if Connection.Disconnect then
 			Connection:Disconnect()
@@ -59,46 +62,54 @@ function LeaderboardStore:destroy()
 	end
 	self._serverInstanceAddedConnection = nil
 	
-	for _, leaderboardConnection in pairs(self._leaderboardConnections) do
-		if leaderboardConnection.Disconnect then
-			leaderboardConnection:Disconnect()
+	for _, LeaderboardConnection in pairs(self._leaderboardConnections) do
+		if LeaderboardConnection.Disconnect then
+			LeaderboardConnection:Disconnect()
 		end
 	end
 	self._leaderboardConnections = {}
 	
-	for _, teamStore in pairs(self._teamStores) do
-		teamStore.destroy()
+	for _, TeamStore in pairs(self._teamStores) do
+		TeamStore.destroy()
 	end
 	self._teamStores = {}
 	
-	for _, playerStore in pairs(self._playerStores) do
-		playerStore.destroy()
+	for _, PlayerStore in pairs(self._playerStores) do
+		PlayerStore.destroy()
 	end
 	self._playerStores = {}
 end
 
-function LeaderboardStore:getGameStatsList()
+function Module:getGameStatsList()
 	return self._topGameStatsOrder
 end
 
-function LeaderboardStore:getTeamList()
+function Module:getTeamList()
 	return self._virtualTeamList
 end
 
-function LeaderboardStore:getTeamPlayerList(p1, _)
+function Module:getTeamPlayerList(p1, _)
 	-- upvalues: CreateSignalMapFunction (copy)
 	local TeamStore = self._teamStores[p1]
 	
-	return if TeamStore then TeamStore.getPlayers else CreateSignalMapFunction()
+	if TeamStore then
+		return TeamStore.getPlayers
+	else
+		return CreateSignalMapFunction()
+	end
 end
 
-function LeaderboardStore:getPlayerEntry(p1, _)
+function Module:getPlayerEntry(p1, _)
 	local PlayerStore = self._playerStores[p1]
 	
-	return if PlayerStore then PlayerStore.getPlayerEntry() else nil
+	if PlayerStore then
+		return PlayerStore.getPlayerEntry()
+	else
+		return nil
+	end
 end
 
-function LeaderboardStore:_updateTeamStats(p1, p2)
+function Module:_updateTeamStats(p1, p2)
 	local TeamStore = self._teamStores[p1]
 	
 	if TeamStore then
@@ -106,12 +117,16 @@ function LeaderboardStore:_updateTeamStats(p1, p2)
 			-- upvalues: self (copy)
 			local PlayerStore = self._playerStores[p3]
 			
-			return if PlayerStore then PlayerStore.getStatValue(p4, p5) else nil
+			if PlayerStore then
+				return PlayerStore.getStatValue(p4, p5)
+			else
+				return nil
+			end
 		end)
 	end
 end
 
-function LeaderboardStore:_removeTeamStats(p1, p2)
+function Module:_removeTeamStats(p1, p2)
 	local TeamStore = self._teamStores[p1]
 	
 	if TeamStore then
@@ -119,24 +134,24 @@ function LeaderboardStore:_removeTeamStats(p1, p2)
 	end
 end
 
-function LeaderboardStore:_updateAllTeamStats(Name)
+function Module:_updateAllTeamStats(Name)
 	for i, _ in pairs(self._teamStores) do
 		self:_updateTeamStats(i, Name)
 	end
 end
 
-function LeaderboardStore:_removeAllTeamStats(p1)
+function Module:_removeAllTeamStats(p1)
 	for i, _ in pairs(self._teamStores) do
 		self:_removeTeamStats(i, p1)
 	end
 end
 
-function LeaderboardStore:_shouldSortPlayers(_, TopGameStatSortOrderEntry): boolean
+function Module:_shouldSortPlayers(_, TopGameStatSortOrderEntry): boolean
 	if not TopGameStatSortOrderEntry then
 		return true
 	elseif TopGameStatSortOrderEntry == self._topGameStatSortOrder[1] and self._gameStatMetadata[TopGameStatSortOrderEntry] and self._gameStatMetadata[TopGameStatSortOrderEntry].isNumber then
 		return true
-	elseif self._gameStatMetadata[TopGameStatSortOrderEntry] and self._gameStatMetadata[TopGameStatSortOrderEntry].priority == 1e999 then
+	elseif self._gameStatMetadata[TopGameStatSortOrderEntry] and self._gameStatMetadata[TopGameStatSortOrderEntry].priority == math.huge then
 		return true
 	elseif self._topGameStatSortOrder[1] or not self._gameStatMetadata[TopGameStatSortOrderEntry] or not self._gameStatMetadata[TopGameStatSortOrderEntry].isNumber then
 		return false
@@ -145,14 +160,14 @@ function LeaderboardStore:_shouldSortPlayers(_, TopGameStatSortOrderEntry): bool
 	end
 end
 
-function LeaderboardStore:_sortPlayers(Team, p2)
+function Module:_sortPlayers(Team, p2)
 	-- upvalues: SortTableByValueFunction (copy)
 	if not self:_shouldSortPlayers(Team, p2) then return end
 	local TeamStore = self._teamStores[Team]
 	
 	if not TeamStore then return end
-	for i, value in ipairs((SortTableByValueFunction(TeamStore.getPlayers.getAllData(false), self:_compareStatsValue(self._topGameStatSortOrder)))) do
-		local PlayerStore = self._playerStores[value.key]
+	for i, Value in ipairs((SortTableByValueFunction(TeamStore.getPlayers.getAllData(false), self:_compareStatsValue(self._topGameStatSortOrder)))) do
+		local PlayerStore = self._playerStores[Value.key]
 		
 		if PlayerStore then
 			PlayerStore.setOrder(i)
@@ -160,7 +175,7 @@ function LeaderboardStore:_sortPlayers(Team, p2)
 	end
 end
 
-function LeaderboardStore._compareStatsValue(p3, Entry)
+function Module._compareStatsValue(p3, Entry)
 	return function(p4, p5)
 		-- upvalues: Entry (copy), p3 (copy)
 		local Entry1 = Entry[1]
@@ -196,11 +211,11 @@ function LeaderboardStore._compareStatsValue(p3, Entry)
 	end
 end
 
-function LeaderboardStore:_compareRawStatsValue(p3, p4): boolean
+function Module:_compareRawStatsValue(p3, p4): boolean
 	return if p3 == nil or p4 == nil then p4 ~= nil else p4 < p3
 end
 
-local function _(Object)
+local function isGameStatValidNumber(Object) --[[ Line: 303 | Recovered 1 call inlined by the compiler ]]
 	return Object:IsA("NumberValue") or (Object:IsA("IntValue") or (Object:IsA("DoubleConstrainedValue") or Object:IsA("IntConstrainedValue")))
 end
 
@@ -208,18 +223,18 @@ local function compareGameStats(p3, p4): boolean
 	return p3.value.priority == nil and p4.value.priority == nil or (if p3.value.priority == nil then p4.value.priority < 0 elseif p4.value.priority == nil then p3.value.priority > 0 else p4.value.priority < p3.value.priority)
 end
 
-function LeaderboardStore:_updateGameStatsToShow()
+function Module:_updateGameStatsToShow()
 	-- upvalues: SortTableByValueFunction (copy), compareGameStats (copy), SignalsModule (copy)
-	local t = {}
+	local T = {}
 	local SortTableByValueResult = SortTableByValueFunction(self._gameStatMetadata, compareGameStats)
 	self._topGameStatSortOrder = {}
 	local Count = 0
 	
-	for i, value in ipairs(SortTableByValueResult) do
+	for i, Value in ipairs(SortTableByValueResult) do
 		if Count >= 4 then break end
-		if self._gameStatMetadata[value.key].isUsed then
-			local Key = value.key
-			t[Key] = i
+		if self._gameStatMetadata[Value.key].isUsed then
+			local Key = Value.key
+			T[Key] = i
 			
 			if self._topGameStatsOrder.getData(Key, false) == nil then
 				local Signal, Signal2 = SignalsModule.createSignal(i)
@@ -232,17 +247,17 @@ function LeaderboardStore:_updateGameStatsToShow()
 			Count += 1
 		end
 	end
-	for i1, _ in pairs(self._topGameStatsOrder.getAllData(false)) do
-		if not t[i1] then
-			self._topGameStatsOrder.removeData(i1, false)
-			self._topGameStatsOrderSetter[i1] = nil
+	for i, _ in pairs(self._topGameStatsOrder.getAllData(false)) do
+		if not T[i] then
+			self._topGameStatsOrder.removeData(i, false)
+			self._topGameStatsOrderSetter[i] = nil
 		end
 	end
 end
 
-function LeaderboardStore:_updateGameStatOrder(p3, p4)
+function Module:_updateGameStatOrder(p3, p4)
 	local GameStatMeta = self._gameStatMetadata[p3.Name]
-	local P42 = p4 or 0
+	local p5 = p4 or 0
 	
 	if GameStatMeta then
 		if p4 == nil then
@@ -251,13 +266,13 @@ function LeaderboardStore:_updateGameStatOrder(p3, p4)
 			self._gameStatMetadata[p3.Name].hasPriority = true
 		end
 	end
-	if GameStatMeta.priority ~= P42 then
-		self._gameStatMetadata[p3.Name].priority = P42
+	if GameStatMeta.priority ~= p5 then
+		self._gameStatMetadata[p3.Name].priority = p5
 		self:_updateGameStatsToShow()
 	end
 end
 
-function LeaderboardStore:_updateServerAddOrder()
+function Module:_updateServerAddOrder()
 	-- upvalues: RobloxReplicatedStorage (copy), SignalsModule (copy)
 	local LeaderstatsOrderAttribute = {}
 	LeaderstatsOrderAttribute = RobloxReplicatedStorage:GetAttribute("LeaderstatsOrder") or {}
@@ -273,7 +288,7 @@ function LeaderboardStore:_updateServerAddOrder()
 		return HttpService:JSONDecode(Input)
 	end
 	
-	local function _(p3)
+	local function decodeAddOrder(p3)
 		-- upvalues: decodeJSON (copy)
 		local Success, Result = pcall(decodeJSON, p3)
 		
@@ -300,16 +315,16 @@ function LeaderboardStore:_updateServerAddOrder()
 	
 	self._serverInstanceAddedConnection = RobloxReplicatedStorage.ChildAdded:Connect(childAdded)
 	
-	for _, child in ipairs(RobloxReplicatedStorage:GetChildren()) do
-		childAdded(child)
+	for _, Child in ipairs(RobloxReplicatedStorage:GetChildren()) do
+		childAdded(Child)
 	end
 	self._serverAddOrderEffectCleanup = SignalsModule.createEffect(function(p3)
 		-- upvalues: self (copy)
 		local Flag = false
 		
-		for i, value in pairs((self._getServerAddOrder(p3))) do
+		for i, Value in pairs((self._getServerAddOrder(p3))) do
 			if self._gameStatMetadata[i] and self._gameStatMetadata[i].hasPriority ~= true then
-				self._gameStatMetadata[i].priority = value * -1
+				self._gameStatMetadata[i].priority = Value * -1
 				Flag = true
 			end
 		end
@@ -319,7 +334,7 @@ function LeaderboardStore:_updateServerAddOrder()
 	end)
 end
 
-function LeaderboardStore:_updateGameStatPriority(Object)
+function Module:_updateGameStatPriority(Object)
 	local v1 = nil
 	local Priority = Object:FindFirstChild("Priority")
 	
@@ -331,31 +346,32 @@ function LeaderboardStore:_updateGameStatPriority(Object)
 	if IsPrimary then
 		if IsPrimary:IsA("BoolValue") then
 			if IsPrimary.Value then
-				v1 = 1e999
+				v1 = math.huge
 			end
 		else
-			v1 = 1e999
+			v1 = math.huge
 		end
 	end
 	self:_updateGameStatOrder(Object, v1)
 end
 
-function LeaderboardStore:_addGameStat(Object)
-	if self._gameStatMetadata[Object.Name] == nil then
-		self._gameStatMetadata[Object.Name] = {}
+function Module:_addGameStat(p3)
+	-- upvalues: isGameStatValidNumber (copy)
+	if self._gameStatMetadata[p3.Name] == nil then
+		self._gameStatMetadata[p3.Name] = {}
 	end
-	self._gameStatMetadata[Object.Name].isNumber = Object:IsA("NumberValue") or (Object:IsA("IntValue") or (Object:IsA("DoubleConstrainedValue") or Object:IsA("IntConstrainedValue")))
-	self:_updateGameStatPriority(Object)
+	self._gameStatMetadata[p3.Name].isNumber = isGameStatValidNumber(p3)
+	self:_updateGameStatPriority(p3)
 	
-	if not self._gameStatMetadata[Object.Name].isUsed then
-		self._gameStatMetadata[Object.Name].isUsed = true
+	if not self._gameStatMetadata[p3.Name].isUsed then
+		self._gameStatMetadata[p3.Name].isUsed = true
 		self:_updateGameStatsToShow()
 	end
-	self._gameStatsUsage[Object.Name] = if self._gameStatsUsage[Object.Name] then self._gameStatsUsage[Object.Name] + 1 else 1
-	self:_updateAllTeamStats(Object.Name)
+	self._gameStatsUsage[p3.Name] = if self._gameStatsUsage[p3.Name] then self._gameStatsUsage[p3.Name] + 1 else 1
+	self:_updateAllTeamStats(p3.Name)
 end
 
-function LeaderboardStore:_removeGameStat(p3)
+function Module:_removeGameStat(p3)
 	self._gameStatsUsage[p3.Name] = if self._gameStatsUsage[p3.Name] then self._gameStatsUsage[p3.Name] - 1 else 0
 	
 	if self._gameStatsUsage[p3.Name] <= 0 then
@@ -365,32 +381,30 @@ function LeaderboardStore:_removeGameStat(p3)
 		self._gameStatMetadata[p3.Name] = nil
 		self:_updateGameStatsToShow()
 		self:_updateAllTeamStats(p3.Name)
-		
-		return
 	else
 		self:_updateGameStatPriority(p3)
 	end
 end
 
-function LeaderboardStore:_checkGameStatsExist()
-	local t = {}
+function Module:_checkGameStatsExist()
+	local T = {}
 	
 	for i, _ in self._gameStatMetadata do
-		t[i] = false
+		T[i] = false
 	end
 	for i1, _ in self._playerStores do
 		local Leaderstats = i1:FindFirstChild("leaderstats")
 		
 		if Leaderstats then
-			for ChildName, _ in t do
+			for ChildName, _ in T do
 				if Leaderstats:FindFirstChild(ChildName) then
-					t[ChildName] = true
+					T[ChildName] = true
 				end
 			end
 		end
 	end
-	for i2, value in t do
-		if not value then
+	for i2, Value in T do
+		if not Value then
 			self._gameStatsUsage[i2] = nil
 			self._topGameStatsOrder.removeData(i2, false)
 			self._topGameStatsOrderSetter[i2] = nil
@@ -401,7 +415,7 @@ function LeaderboardStore:_checkGameStatsExist()
 	end
 end
 
-function LeaderboardStore._createPlayerStore(p3, Player)
+function Module._createPlayerStore(p3, Player)
 	-- upvalues: CreatePlayerStoreModule (copy)
 	return CreatePlayerStoreModule(Player, function(p4)
 		-- upvalues: p3 (copy)
@@ -421,12 +435,12 @@ function LeaderboardStore._createPlayerStore(p3, Player)
 	end)
 end
 
-function LeaderboardStore:_createTeamStore(p3)
+function Module:_createTeamStore(p3)
 	-- upvalues: CreateTeamStoreModule (copy)
 	return CreateTeamStoreModule(p3, self._teamsService)
 end
 
-function LeaderboardStore:_getOrCreateTeamStore(Team)
+function Module:_getOrCreateTeamStore(Team)
 	local TeamStore = self._teamStores[Team]
 	
 	if not TeamStore then
@@ -446,19 +460,17 @@ function LeaderboardStore:_getOrCreateTeamStore(Team)
 	return TeamStore
 end
 
-function LeaderboardStore:_addPlayerStore(Player: Player)
+function Module:_addPlayerStore(Player: Player)
 	if not self._playerStores[Player] then
 		local Team = if Player.Team then Player.Team else "Neutral"
 		self:_getOrCreateTeamStore(Team).addPlayer(Player)
 		self._playerStores[Player] = self:_createPlayerStore(Player)
 		self:_connectPlayerTeamChange(Player)
 		self:_sortPlayers(Team)
-		
-		return
 	end
 end
 
-function LeaderboardStore:_removePlayerStore(p3)
+function Module:_removePlayerStore(p3)
 	local PlayerStore = self._playerStores[p3]
 	
 	if not PlayerStore then return end
@@ -480,7 +492,7 @@ function LeaderboardStore:_removePlayerStore(p3)
 	self:_sortPlayers(Team)
 end
 
-function LeaderboardStore:_connectPlayerTeamChange(Player: Player)
+function Module:_connectPlayerTeamChange(Player: Player)
 	self._leaderboardConnections["PlayerTeamChanged_" .. Player.Name] = Player.Changed:Connect(function(p3)
 		-- upvalues: self (copy), Player (copy)
 		if p3 == "Team" then
@@ -502,7 +514,7 @@ function LeaderboardStore:_connectPlayerTeamChange(Player: Player)
 	end)
 end
 
-function LeaderboardStore:_addTeamStore(Team)
+function Module:_addTeamStore(Team)
 	if not self._teamStores[Team] then
 		local TeamStore = self:_createTeamStore(Team)
 		self._teamStores[Team] = TeamStore
@@ -513,12 +525,10 @@ function LeaderboardStore:_addTeamStore(Team)
 			stats = TeamStore.getStats,
 			players = TeamStore.getPlayers
 		}, false)
-		
-		return
 	end
 end
 
-function LeaderboardStore:_removeTeamStore(Team)
+function Module:_removeTeamStore(Team)
 	local TeamStore = self._teamStores[Team]
 	
 	if not TeamStore then return end
@@ -538,7 +548,7 @@ function LeaderboardStore:_removeTeamStore(Team)
 	self._virtualTeamList.removeData(Team, false)
 end
 
-function LeaderboardStore:_connectTeams()
+function Module:_connectTeams()
 	self._leaderboardConnections.TeamAdded = self._teamsService.ChildAdded:Connect(function(Child)
 		-- upvalues: self (copy)
 		if Child:IsA("Team") then
@@ -552,12 +562,12 @@ function LeaderboardStore:_connectTeams()
 		end
 	end)
 	
-	for _, team in pairs(self._teamsService:GetTeams()) do
-		self:_addTeamStore(team)
+	for _, Team in pairs(self._teamsService:GetTeams()) do
+		self:_addTeamStore(Team)
 	end
 end
 
-function LeaderboardStore:_connectPlayers()
+function Module:_connectPlayers()
 	self._leaderboardConnections.PlayerAdded = self._playersService.PlayerAdded:Connect(function(Player)
 		-- upvalues: self (copy)
 		self:_addPlayerStore(Player)
@@ -567,9 +577,9 @@ function LeaderboardStore:_connectPlayers()
 		self:_removePlayerStore(Player)
 	end)
 	
-	for _, player in pairs(self._playersService:GetPlayers()) do
-		self:_addPlayerStore(player)
+	for _, Player in pairs(self._playersService:GetPlayers()) do
+		self:_addPlayerStore(Player)
 	end
 end
 
-return LeaderboardStore
+return Module

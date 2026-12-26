@@ -1,4 +1,7 @@
-﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.5ms ]]
+
+local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
 local Parent = SocialCarousel.Parent
 local ReactModule = require(Parent.React)
 local CollectionViewsModule = require(Parent.CollectionViews)
@@ -13,40 +16,40 @@ local GetMarqueeSessionStoreFunction = require(SocialCarousel.Stores.MarqueeSess
 local _ = require(SocialCarousel.Stores.MarqueeSession.MarqueeScrollContext)
 local Tile = require(SocialCarousel.Common.Enums).Tile
 local FFlagSocialCarouselInGameTitleMarquee = require(Parent.SharedFlags).FFlagSocialCarouselInGameTitleMarquee
-local t = {}
+local T = {}
 
-local function _(Enabled, p1): boolean
-	return Enabled ~= true or p1 ~= nil
+local function isHomeBlurredOrJoinCardOpen(Enabled, JoinPopoverUserId): boolean --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
+	return Enabled ~= true or JoinPopoverUserId ~= nil
 end
 
-local _ = function(Phone): boolean
+local function isIdleMarqueeEnabled(UseDeviceTypeResult): boolean --[[ Line: 58 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: RobloxAppEnumsModule (copy)
-	return Phone == RobloxAppEnumsModule.DeviceType.Phone or Phone == RobloxAppEnumsModule.DeviceType.Tablet
+	return UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Phone or UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Tablet
 end
 
-local _ = function(Desktop, Enabled, p1): boolean
+local function isDesktopHoverEnabled(UseDeviceTypeResult, Enabled, JoinPopoverUserId): boolean --[[ Line: 63 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: RobloxAppEnumsModule (copy)
-	return Desktop == RobloxAppEnumsModule.DeviceType.Desktop and Enabled == true and p1 == nil
+	return UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Desktop and Enabled == true and JoinPopoverUserId == nil
 end
 
-local _ = function(Console, Enabled, p1): boolean
+local function isConsoleFocusEnabled(UseDeviceTypeResult, Enabled, JoinPopoverUserId): boolean --[[ Line: 68 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: RobloxAppEnumsModule (copy)
-	return Console == RobloxAppEnumsModule.DeviceType.Console and Enabled == true and p1 == nil
+	return UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Console and Enabled == true and JoinPopoverUserId == nil
 end
 
 return {
 	useCarouselMarquee = function(p1, p2, JoinPopoverUserId, p3, JoinPopoverUserIdRef, JoinSheetUserIdRef, p4, Enabled)
-		-- upvalues: RobloxAppHooksModule (copy), FoundationModule (copy), UseNavigationFocusFunction (copy), RobloxAppEnumsModule (copy), ReactModule (copy), CreateMarqueeSessionStoreModule (copy), GetMarqueeSessionStoreFunction (copy), FFlagSocialCarouselInGameTitleMarquee (copy), Tile (copy), MarqueeTextMotionModule (copy), CollectionViewsModule (copy), UseMarqueeActiveTilesFunction (copy), t (copy)
+		-- upvalues: RobloxAppHooksModule (copy), FoundationModule (copy), UseNavigationFocusFunction (copy), RobloxAppEnumsModule (copy), ReactModule (copy), CreateMarqueeSessionStoreModule (copy), GetMarqueeSessionStoreFunction (copy), FFlagSocialCarouselInGameTitleMarquee (copy), Tile (copy), MarqueeTextMotionModule (copy), CollectionViewsModule (copy), UseMarqueeActiveTilesFunction (copy), T (copy), isHomeBlurredOrJoinCardOpen (copy), isIdleMarqueeEnabled (copy), isDesktopHoverEnabled (copy), isConsoleFocusEnabled (copy)
 		local UseDeviceTypeResult = RobloxAppHooksModule.useDeviceType()
 		local ReducedMotion = FoundationModule.Hooks.usePreferences().reducedMotion
 		local UseNavigationFocusResult = UseNavigationFocusFunction()
-		local IsNotUseNavigationFocusResult: boolean = UseNavigationFocusResult ~= true or JoinPopoverUserId ~= nil
+		local IsHomeBlurredOrJoinCardOpen: boolean = isHomeBlurredOrJoinCardOpen(UseNavigationFocusResult, JoinPopoverUserId)
 		local IsEnabled = Enabled == true
-		local IsUseDeviceTypeResultMatch: boolean = IsEnabled and (UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Phone or UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Tablet)
-		local NoJoinPopoverUserId: boolean = IsEnabled and (UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Desktop and UseNavigationFocusResult == true and JoinPopoverUserId == nil)
-		local NoJoinPopoverUserId1: boolean = IsEnabled and (UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Console and UseNavigationFocusResult == true and JoinPopoverUserId == nil)
-		local NoJoinPopoverUserId2: boolean = NoJoinPopoverUserId or NoJoinPopoverUserId1
-		local IsUseDeviceTypeResultMatch1: boolean = IsEnabled and (UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Phone or UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Tablet)
+		local IsIdleMarqueeEnabled: boolean = IsEnabled and isIdleMarqueeEnabled(UseDeviceTypeResult)
+		local IsDesktopHoverEnabled: boolean = IsEnabled and isDesktopHoverEnabled(UseDeviceTypeResult, UseNavigationFocusResult, JoinPopoverUserId)
+		local IsConsoleFocusEnabled: boolean = IsEnabled and isConsoleFocusEnabled(UseDeviceTypeResult, UseNavigationFocusResult, JoinPopoverUserId)
+		local IsDesktopHoverEnabled1: boolean = IsDesktopHoverEnabled or IsConsoleFocusEnabled
+		local IsIdleMarqueeEnabled1: boolean = IsEnabled and isIdleMarqueeEnabled(UseDeviceTypeResult)
 		local UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: CreateMarqueeSessionStoreModule (upval)
 			return CreateMarqueeSessionStoreModule()
@@ -64,7 +67,7 @@ return {
 				local CurrentScroll = MarqueeSessionStore.getCurrentScroll()
 				local HeldScroll = MarqueeSessionStore.getHeldScroll()
 				
-				if IsNotUseNavigationFocusResult and CurrentScroll ~= nil then
+				if IsHomeBlurredOrJoinCardOpen and CurrentScroll ~= nil then
 					UseRefResult.current = CurrentScroll
 					MarqueeSessionStore.holdCurrentScroll()
 				elseif HeldScroll ~= nil then
@@ -75,8 +78,8 @@ return {
 		end
 		local UseRefResult3 = ReactModule.useRef(MarqueeSessionStore)
 		UseRefResult3.current = MarqueeSessionStore
-		local UseRefResult4 = ReactModule.useRef(IsNotUseNavigationFocusResult)
-		UseRefResult4.current = IsNotUseNavigationFocusResult
+		local UseRefResult4 = ReactModule.useRef(IsHomeBlurredOrJoinCardOpen)
+		UseRefResult4.current = IsHomeBlurredOrJoinCardOpen
 		local UseRefResult5 = ReactModule.useRef(IsEnabled)
 		UseRefResult5.current = IsEnabled
 		ReactModule.useEffect(function()
@@ -93,9 +96,9 @@ return {
 			if FFlagSocialCarouselInGameTitleMarquee then JoinSheetUserIdRef else nil
 		})
 		ReactModule.useEffect(function()
-			-- upvalues: IsEnabled (copy), IsNotUseNavigationFocusResult (copy), MarqueeSessionStore (copy), UseRefResult2 (copy)
+			-- upvalues: IsEnabled (copy), IsHomeBlurredOrJoinCardOpen (copy), MarqueeSessionStore (copy), UseRefResult2 (copy)
 			if not IsEnabled then return end
-			if IsNotUseNavigationFocusResult then
+			if IsHomeBlurredOrJoinCardOpen then
 				MarqueeSessionStore.holdCurrentScroll()
 				
 				return
@@ -104,7 +107,7 @@ return {
 				MarqueeSessionStore.discardHeldScroll()
 			end
 		end, {
-			IsNotUseNavigationFocusResult,
+			IsHomeBlurredOrJoinCardOpen,
 			MarqueeSessionStore,
 			IsEnabled,
 			UseRefResult2
@@ -143,6 +146,28 @@ return {
 				end
 			} else nil
 		end, { IsEnabled, UseRefResult, UseRefResult3 })
+		local UseMemoResult11 = ReactModule.useMemo(function()
+			-- upvalues: p2 (copy), Tile (upval)
+			local List = {}
+			
+			if p2 == nil then
+				return List
+			end
+			for _, Value in ipairs(p2) do
+				local Presence = Value.presence
+				table.insert(List, {
+					id = if Value.id == nil then "" else Value.id,
+					tileType = Value.tileType,
+					subtitle = if Value.tileType == Tile.Friend and Presence ~= nil and Presence.userPresenceType == "InGame" then Presence.lastLocation else nil,
+					presence = if Presence == nil then nil else {
+						userPresenceType = Presence.userPresenceType,
+						lastLocation = Presence.lastLocation
+					}
+				})
+			end
+			return List
+		end, { p2 })
+		local TextDirectionFromLocaleResult = MarqueeTextMotionModule.textDirectionFromLocale(game:GetService("LocalizationService").RobloxLocaleId)
 		local X = if p3.containerFrame then p3.containerFrame.AbsoluteSize.X else 0
 		local Gutter = if p3.appCompositionEnabled then p3.gutter else p3.columnGap
 		local SideMargin = if p3.appCompositionEnabled then 0 else p3.sideMargin
@@ -156,32 +181,12 @@ return {
 			containerWidth = math.max(0, X - 2 * (SideMargin or 0)),
 			tileWidth = if p3.itemsPerRow > 0 and X > 0 then CollectionViewsModule.calculateItemWidth(p3.itemsPerRow, Gutter or 0, SideMargin or 0, X, FractionalItemAmount1 or 0, CarouselPeek or 0) else 0,
 			columnGap = Gutter or 0,
-			tiles = ReactModule.useMemo(function()
-				-- upvalues: p2 (copy), Tile (upval)
-				local List = {}
-				
-				if p2 == nil then
-					return List
-				end
-				for _, value in ipairs(p2) do
-					local Presence = value.presence
-					table.insert(List, {
-						id = if value.id == nil then "" else value.id,
-						tileType = value.tileType,
-						subtitle = if value.tileType == Tile.Friend and Presence ~= nil and Presence.userPresenceType == "InGame" then Presence.lastLocation else nil,
-						presence = if Presence == nil then nil else {
-							userPresenceType = Presence.userPresenceType,
-							lastLocation = Presence.lastLocation
-						}
-					})
-				end
-				return List
-			end, { p2 }),
-			direction = MarqueeTextMotionModule.textDirectionFromLocale(game:GetService("LocalizationService").RobloxLocaleId),
+			tiles = UseMemoResult11,
+			direction = TextDirectionFromLocaleResult,
 			reducedMotion = ReducedMotion,
-			idleSequenceEnabled = IsUseDeviceTypeResultMatch,
-			manualMarqueeEnabled = NoJoinPopoverUserId2,
-			homeBlurredOrJoinCardOpen = IsNotUseNavigationFocusResult,
+			idleSequenceEnabled = IsIdleMarqueeEnabled,
+			manualMarqueeEnabled = IsDesktopHoverEnabled1,
+			homeBlurredOrJoinCardOpen = IsHomeBlurredOrJoinCardOpen,
 			joinPopoverUserId = JoinPopoverUserId,
 			joinPopoverUserIdRef = JoinPopoverUserIdRef,
 			joinSheetUserIdRef = JoinSheetUserIdRef,
@@ -192,16 +197,16 @@ return {
 		})
 		
 		return {
-			activeByIndex = if IsEnabled then UseMarqueeActiveTilesResult.activeByIndex else t,
-			isPaused = UseMarqueeActiveTilesResult.isPaused or IsNotUseNavigationFocusResult,
+			activeByIndex = if IsEnabled then UseMarqueeActiveTilesResult.activeByIndex else T,
+			isPaused = UseMarqueeActiveTilesResult.isPaused or IsHomeBlurredOrJoinCardOpen,
 			onMarqueeFinished = if IsEnabled then UseMarqueeActiveTilesResult.onMarqueeFinished else nil,
 			onManualMarqueeStart = if IsEnabled then UseMarqueeActiveTilesResult.onManualMarqueeStart else nil,
 			onManualMarqueeEnd = if IsEnabled then UseMarqueeActiveTilesResult.onManualMarqueeEnd else nil,
 			marqueeRunId = if IsEnabled then UseMarqueeActiveTilesResult.marqueeRunId else nil,
-			handsOff = IsUseDeviceTypeResultMatch,
-			desktopEnabled = NoJoinPopoverUserId,
-			consoleEnabled = NoJoinPopoverUserId1,
-			marqueeShortTitlesEnabled = IsUseDeviceTypeResultMatch1,
+			handsOff = IsIdleMarqueeEnabled,
+			desktopEnabled = IsDesktopHoverEnabled,
+			consoleEnabled = IsConsoleFocusEnabled,
+			marqueeShortTitlesEnabled = IsIdleMarqueeEnabled1,
 			scrollContext = UseMemoResult1
 		}
 	end

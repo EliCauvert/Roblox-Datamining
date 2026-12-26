@@ -1,4 +1,7 @@
-﻿local CollectionService = game:GetService("CollectionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local CollectionService = game:GetService("CollectionService")
 local Parent = script:FindFirstAncestor("SponsoredTiles").Parent
 local ReactModule = require(Parent.React)
 local VideoEndReason = require(Parent.VideoUtils).AnalyticsEnums.VideoEndReason

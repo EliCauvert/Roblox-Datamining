@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script.Parent.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local _ = require(Parent.Signals)
@@ -35,30 +38,40 @@ return ReactModule.memo(function(p1)
 		UseTokensResult.Size.Size_1400
 	})
 	
-	return if p1.channelState == "no-channel" then ReactModule.createElement(FoundationModule.Empty, {
-		icon = { name = "icons/status/oof_xlarge" },
-		text = UseInExperienceLocalizationResult("CoreScripts.TextChat.Error.NoChannelSelected")
-	}) elseif p1.channelState == "not-member" then ReactModule.createElement(FoundationModule.Empty, {
-		icon = { name = "icons/status/oof_xlarge" },
-		text = UseInExperienceLocalizationResult("CoreScripts.TextChat.Error.NoChannelAccess")
-	}) elseif p1.channelState == "member" then if MessageListContainerModule then ReactModule.createElement(MessageListContainerModule, {
-		messagesSignal = p1.messagesSignal,
-		onScroll = UseMemoResult,
-		contentPadding = UseMemoResult1,
-		showAvatars = if FFlagExpChatMessageListInlineMetrics then p1.showAvatars else nil
-	}) else ReactModule.createElement(MessageLayoutContainer, {
-		layoutStyle = "textLine",
-		messagesSignal = p1.messagesSignal,
-		fontFace = p1.fontFace,
-		Size = UDim2.fromScale(1, 1),
-		contentPadding = UseMemoResult1,
-		onScroll = UseMemoResult,
-		selectableRows = p1.selectableRows,
-		selectionCursor = p1.selectionCursor,
-		isTranslationSettingEnabled = UseTranslationToggleAvailableModuleResult,
-		onLatestUsernameChanged = p1.onLatestUsernameChanged
-	}) else ReactModule.createElement(FoundationModule.Empty, {
-		icon = { name = "icons/status/oof_xlarge" },
-		text = UseInExperienceLocalizationResult("CoreScripts.TextChat.InputBar.Hint.ChatUnavailable")
-	})
+	if p1.channelState == "no-channel" then
+		return ReactModule.createElement(FoundationModule.Empty, {
+			icon = { name = "icons/status/oof_xlarge" },
+			text = UseInExperienceLocalizationResult("CoreScripts.TextChat.Error.NoChannelSelected")
+		})
+	elseif p1.channelState == "not-member" then
+		return ReactModule.createElement(FoundationModule.Empty, {
+			icon = { name = "icons/status/oof_xlarge" },
+			text = UseInExperienceLocalizationResult("CoreScripts.TextChat.Error.NoChannelAccess")
+		})
+	elseif p1.channelState ~= "member" then
+		return ReactModule.createElement(FoundationModule.Empty, {
+			icon = { name = "icons/status/oof_xlarge" },
+			text = UseInExperienceLocalizationResult("CoreScripts.TextChat.InputBar.Hint.ChatUnavailable")
+		})
+	elseif MessageListContainerModule then
+		return ReactModule.createElement(MessageListContainerModule, {
+			messagesSignal = p1.messagesSignal,
+			onScroll = UseMemoResult,
+			contentPadding = UseMemoResult1,
+			showAvatars = if FFlagExpChatMessageListInlineMetrics then p1.showAvatars else nil
+		})
+	else
+		return ReactModule.createElement(MessageLayoutContainer, {
+			layoutStyle = "textLine",
+			messagesSignal = p1.messagesSignal,
+			fontFace = p1.fontFace,
+			Size = UDim2.fromScale(1, 1),
+			contentPadding = UseMemoResult1,
+			onScroll = UseMemoResult,
+			selectableRows = p1.selectableRows,
+			selectionCursor = p1.selectionCursor,
+			isTranslationSettingEnabled = UseTranslationToggleAvailableModuleResult,
+			onLatestUsernameChanged = p1.onLatestUsernameChanged
+		})
+	end
 end)

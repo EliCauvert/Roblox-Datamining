@@ -1,4 +1,7 @@
-﻿local TextChatService = game:GetService("TextChatService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 19.1ms ]]
+
+local TextChatService = game:GetService("TextChatService")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
@@ -8,9 +11,10 @@ local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local SignalsReactModule = require(Parent.SignalsReact)
 local CreateEffectFunction = require(Parent.Signals).createEffect
+local ExpChatSharedModule = require(Parent.ExpChatShared)
 local CryoModule = require(Parent.Cryo)
 local UIBloxModule = require(Parent.UIBlox)
-local Analytics = require(Parent.ExpChatShared).Analytics
+local Analytics = ExpChatSharedModule.Analytics
 local CursorKind = UIBloxModule.App.SelectionImage.CursorKind
 local Images = UIBloxModule.App.ImageSet.Images
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
@@ -21,20 +25,21 @@ local FFlagExpChatUseChannelTabsStore = require(Parent.SharedFlags).FFlagExpChat
 local FFlagExpChatTabShortcutNav = require(Parent.SharedFlags).FFlagExpChatTabShortcutNav
 local ExpChatPerfTracker = require(Parent.ChatUIPrimitives).Telemetry.ExpChatPerfTracker
 local FFlagExpChatPerfTrackerTabName = require(Parent.ChatUIPrimitives).Flags.FFlagExpChatPerfTrackerTabName
+local FFlagGlobalTextChatAddPlaySessionFieldModule = require(ExpChat.Flags.FFlagGlobalTextChatAddPlaySessionField)
 local FFlagExpChatStickyTabs = require(Parent.SharedFlags).FFlagExpChatStickyTabs
 local FFlagExpChatStickyTabsLogExposureModule = require(ExpChat.Flags.FFlagExpChatStickyTabsLogExposure)
 local GetChatLayoutStoreModule = require(ExpChat.Stores.GetChatLayoutStore)
 local FFlagExpChatMemoizeChannelBarModule = require(ExpChat.Flags.FFlagExpChatMemoizeChannelBar)
 local ChannelTabModule = require(script.Parent.Parent.ChannelTab)
 local LogStickyTabsExposureModule = require(ExpChat.StickyTabs.logStickyTabsExposure)
-local JoinResult = CryoModule.List.join(Analytics.DefaultStandardizedFields, { Enum.TelemetryStandardizedField.AddPlaceInstanceId }, if require(ExpChat.Flags.FFlagGlobalTextChatAddPlaySessionField) then { Enum.TelemetryStandardizedField.AddPlaySessionId } else {})
+local JoinResult = CryoModule.List.join(Analytics.DefaultStandardizedFields, { Enum.TelemetryStandardizedField.AddPlaceInstanceId }, if FFlagGlobalTextChatAddPlaySessionFieldModule then { Enum.TelemetryStandardizedField.AddPlaySessionId } else {})
 local IconsNavigationCycleDown = Images["icons/navigation/cycleDown"]
 local _Color3 = Color3.fromRGB(255, 255, 255)
 local _Color3_1 = Color3.fromRGB(100, 100, 100)
 local ExpChatTabNavFocusPollDelayFrames = game:DefineFastInt("ExpChatTabNavFocusPollDelayFrames", 3)
 local ExpChatTabNavFocusPollFrames = game:DefineFastInt("ExpChatTabNavFocusPollFrames", 4)
 
-local function _(List): number
+local function countAllChannelTabs(List): number
 	local Count = 0
 	
 	for _ in pairs(List) do
@@ -44,9 +49,9 @@ local function _(List): number
 end
 
 local function setTransparency(p1, TransparencyValue)
-	return TransparencyValue:map(function(p2): number
+	return TransparencyValue:map(function(Alpha): number
 		-- upvalues: p1 (copy)
-		return if p1 == nil then 1 else p1 + p2 * (1 - p1)
+		return if p1 == nil then 1 else p1 + Alpha * (1 - p1)
 	end)
 end
 
@@ -74,7 +79,7 @@ return function(p1)
 	local v3 = nil
 	
 	if FFlagExpChatTabShortcutNav then
-		v2, v54 = ReactModule.useState(nil)
+		v2, v56 = ReactModule.useState(nil)
 	end
 	local UseRefResult1 = if FFlagExpChatTabShortcutNav then ReactModule.useRef({}) else nil
 	local v4 = nil
@@ -85,9 +90,9 @@ return function(p1)
 	end
 	local UseSignalStateResult2 = UseSignalStateResult or UseStateResult3
 	local IsUseSignalStateResultBelow = UseSignalStateResult2 < Count * ConfigModule.ChannelTabsSettings.MinTabWidth
-	local Floored: number = if IsUseSignalStateResultBelow then math.floor((UseSignalStateResult2 - ConfigModule.ChannelTabsSettings.DropdownIconContainerWidth) / ConfigModule.ChannelTabsSettings.MinTabWidth) else Count or math.floor((UseSignalStateResult2 - ConfigModule.ChannelTabsSettings.DropdownIconContainerWidth) / ConfigModule.ChannelTabsSettings.MinTabWidth)
-	local XOffset = (UseSignalStateResult2 - (IsUseSignalStateResultBelow and ConfigModule.ChannelTabsSettings.DropdownIconContainerWidth or 0)) / Floored
-	local YOffset = (Count - Floored) * 40
+	local FlooredUseSignalStateResult2: number = if IsUseSignalStateResultBelow then math.floor((UseSignalStateResult2 - ConfigModule.ChannelTabsSettings.DropdownIconContainerWidth) / ConfigModule.ChannelTabsSettings.MinTabWidth) else Count or math.floor((UseSignalStateResult2 - ConfigModule.ChannelTabsSettings.DropdownIconContainerWidth) / ConfigModule.ChannelTabsSettings.MinTabWidth)
+	local XOffset = (UseSignalStateResult2 - (IsUseSignalStateResultBelow and ConfigModule.ChannelTabsSettings.DropdownIconContainerWidth or 0)) / FlooredUseSignalStateResult2
+	local YOffset = (Count - FlooredUseSignalStateResult2) * 40
 	local UseResult = if FFlagExpChatMemoizeChannelBarModule then ReactModule.useCallback(function(p2)
 		-- upvalues: setTransparency (upval), p1 (copy)
 		return setTransparency(p2, p1.transparencyValue)
@@ -113,17 +118,17 @@ return function(p1)
 		end
 	end, { v2 })
 	
-	local function _(): boolean
+	local function somethingElseHoldsFocus(): boolean --[[ Line: 184 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: v1 (upval), UserInputService (upval)
 		return v1.getIsChatFocused() and not v1.getIsTabBarFocused() or UserInputService:GetFocusedTextBox() ~= nil
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagExpChatTabShortcutNav (upval), CreateEffectFunction (upval), v1 (upval), p1 (copy), FFlagExpChatUseChannelTabsStore (upval), UseStateResult2_1 (copy), Floored (copy), ExpChatTabNavFocusPollDelayFrames (upval), RunService (upval), ExpChatTabNavFocusPollFrames (upval), UserInputService (upval), Callback (ref)
+		-- upvalues: FFlagExpChatTabShortcutNav (upval), CreateEffectFunction (upval), v1 (upval), p1 (copy), FFlagExpChatUseChannelTabsStore (upval), UseStateResult2_1 (copy), FlooredUseSignalStateResult2 (copy), ExpChatTabNavFocusPollDelayFrames (upval), RunService (upval), ExpChatTabNavFocusPollFrames (upval), UserInputService (upval), Callback (ref)
 		if not FFlagExpChatTabShortcutNav then return end
 		local Flag = false
 		local Effect = CreateEffectFunction(function(p2)
-			-- upvalues: v1 (upval), p1 (upval), FFlagExpChatUseChannelTabsStore (upval), UseStateResult2_1 (upval), Floored (upval), Flag (ref), ExpChatTabNavFocusPollDelayFrames (upval), RunService (upval), ExpChatTabNavFocusPollFrames (upval), UserInputService (upval), Callback (upval)
+			-- upvalues: v1 (upval), p1 (upval), FFlagExpChatUseChannelTabsStore (upval), UseStateResult2_1 (upval), FlooredUseSignalStateResult2 (upval), Flag (ref), ExpChatTabNavFocusPollDelayFrames (upval), RunService (upval), ExpChatTabNavFocusPollFrames (upval), UserInputService (upval), Callback (upval)
 			local TabNavFocusRequestTime = v1.getTabNavFocusRequestTime(p2)
 			local TabNavFocusTabName = v1.getTabNavFocusTabName(p2)
 			
@@ -132,28 +137,26 @@ return function(p1)
 			
 			if AllChannelTab == nil then
 				v1.clearTabNavFocusRequest()
-				
-				return
 			else
-				UseStateResult2_1(Floored < (if FFlagExpChatUseChannelTabsStore then AllChannelTab.tabIndex else AllChannelTab.TabIndex))
+				UseStateResult2_1(FlooredUseSignalStateResult2 < (if FFlagExpChatUseChannelTabsStore then AllChannelTab.tabIndex else AllChannelTab.TabIndex))
 				
-				local function _()
+				local function superseded() --[[ Line: 222 | Recovered 2 calls inlined by the compiler ]]
 					-- upvalues: Flag (upval), v1 (upval), TabNavFocusRequestTime (copy)
 					return Flag or v1.getTabNavFocusRequestTime(false) ~= TabNavFocusRequestTime
 				end
 				
 				task.spawn(function()
-					-- upvalues: ExpChatTabNavFocusPollDelayFrames (upval), RunService (upval), Flag (upval), v1 (upval), TabNavFocusRequestTime (copy), ExpChatTabNavFocusPollFrames (upval), UserInputService (upval), Callback (upval), TabNavFocusTabName (copy)
+					-- upvalues: ExpChatTabNavFocusPollDelayFrames (upval), RunService (upval), Flag (upval), v1 (upval), TabNavFocusRequestTime (copy), ExpChatTabNavFocusPollFrames (upval), UserInputService (upval), Callback (upval), TabNavFocusTabName (copy), superseded (copy)
 					for _ = 1, ExpChatTabNavFocusPollDelayFrames do
 						RunService.Heartbeat:Wait()
 						
-						if Flag or v1.getTabNavFocusRequestTime(false) ~= TabNavFocusRequestTime then return end
+						if superseded() then return end
 					end
 					for i = 1, ExpChatTabNavFocusPollFrames do
 						if i > 1 then
 							RunService.Heartbeat:Wait()
 						end
-						if Flag or v1.getTabNavFocusRequestTime(false) ~= TabNavFocusRequestTime then return end
+						if superseded() then return end
 						if (not v1.getIsChatFocused() or v1.getIsTabBarFocused()) and UserInputService:GetFocusedTextBox() == nil then
 							Callback(TabNavFocusTabName)
 							v1.clearTabNavFocusRequest()
@@ -173,11 +176,11 @@ return function(p1)
 			Flag = true
 			Effect()
 		end
-	end, { Floored, p1.allChannelTabs })
+	end, { FlooredUseSignalStateResult2, p1.allChannelTabs })
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagExpChatTabShortcutNav (upval), v4 (ref), v1 (upval), UserInputService (upval), Callback (ref), UseRefResult1 (copy), UseFocusGuiObjectResult (copy), p1 (copy)
+		-- upvalues: FFlagExpChatTabShortcutNav (upval), v4 (ref), v1 (upval), UserInputService (upval), Callback (ref), UseRefResult1 (copy), UseFocusGuiObjectResult (copy), p1 (copy), somethingElseHoldsFocus (copy)
 		if not FFlagExpChatTabShortcutNav or v4 == nil then return end
-		if v1.getIsChatFocused() and not v1.getIsTabBarFocused() or UserInputService:GetFocusedTextBox() ~= nil then
+		if somethingElseHoldsFocus() then
 			Callback(nil)
 			
 			return
@@ -200,22 +203,22 @@ return function(p1)
 		UseFocusGuiObjectResult
 	})
 	local UseMemoResult = ReactModule.useMemo(function(): boolean
-		-- upvalues: p1 (copy), FFlagExpChatUseChannelTabsStore (upval), Floored (copy)
-		for _, allChannelTab in pairs(p1.allChannelTabs) do
-			if Floored < (if FFlagExpChatUseChannelTabsStore then allChannelTab.tabIndex else allChannelTab.TabIndex) and allChannelTab.HasUnreadMessages then
+		-- upvalues: p1 (copy), FFlagExpChatUseChannelTabsStore (upval), FlooredUseSignalStateResult2 (copy)
+		for _, AllChannelTab in pairs(p1.allChannelTabs) do
+			if FlooredUseSignalStateResult2 < (if FFlagExpChatUseChannelTabsStore then AllChannelTab.tabIndex else AllChannelTab.TabIndex) and AllChannelTab.HasUnreadMessages then
 				return true
 			end
 		end
 		return false
-	end, { Floored, p1.allChannelTabs })
+	end, { FlooredUseSignalStateResult2, p1.allChannelTabs })
 	
 	local function handleTabSelected(Name)
-		-- upvalues: p1 (copy), FFlagExpChatUseChannelTabsStore (upval), Floored (copy), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), UseSignalStateResult1 (copy), UseRefResult (copy), UseFocusGuiObjectResult (copy), Analytics (upval), JoinResult (upval), FFlagExpChatStickyTabs (upval), FFlagExpChatStickyTabsLogExposureModule (upval), LogStickyTabsExposureModule (upval), UseStateResult2_1 (copy)
+		-- upvalues: p1 (copy), FFlagExpChatUseChannelTabsStore (upval), FlooredUseSignalStateResult2 (copy), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), UseSignalStateResult1 (copy), UseRefResult (copy), UseFocusGuiObjectResult (copy), Analytics (upval), JoinResult (upval), FFlagExpChatStickyTabs (upval), FFlagExpChatStickyTabsLogExposureModule (upval), LogStickyTabsExposureModule (upval), UseStateResult2_1 (copy)
 		local AllChannelTab = p1.allChannelTabs[Name]
 		
 		if AllChannelTab == nil then return end
 		local TabIndex = if FFlagExpChatUseChannelTabsStore then AllChannelTab.tabIndex else AllChannelTab.TabIndex
-		local IsTabIndexBelow = TabIndex <= Floored
+		local IsTabIndexBelow = TabIndex <= FlooredUseSignalStateResult2
 		local Type = if FFlagExpChatUseChannelTabsStore then AllChannelTab.type else AllChannelTab.Type
 		ExpChatPerfTracker.cancelAll()
 		ExpChatPerfTracker.start(ExpChatPerfTracker.Events.ChatWindowTabSwitchTTI, { tabId = Name }, if FFlagExpChatPerfTrackerTabName then { tabName = Name } else nil)
@@ -253,29 +256,29 @@ return function(p1)
 		-- upvalues: UseRefResult1 (copy)
 		UseRefResult1.current[p4] = p3
 	end, {}) else nil
-	local config = {
+	local Map = {
 		["$layout"] = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			FillDirection = Enum.FillDirection.Horizontal
 		})
 	}
-	local config1 = {
+	local Map1 = {
 		["$layout"] = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			FillDirection = Enum.FillDirection.Vertical
 		})
 	}
 	
-	for ChannelName, allChannelTab in pairs(p1.allChannelTabs) do
-		local TabIndex = if FFlagExpChatUseChannelTabsStore then allChannelTab.tabIndex else allChannelTab.TabIndex
-		local IsTabIndexBelow = TabIndex <= Floored
+	for ChannelName, AllChannelTab in pairs(p1.allChannelTabs) do
+		local TabIndex = if FFlagExpChatUseChannelTabsStore then AllChannelTab.tabIndex else AllChannelTab.TabIndex
+		local IsTabIndexBelow = TabIndex <= FlooredUseSignalStateResult2
 		local Element = ReactModule.createElement(ChannelTabModule, {
 			channelTabsSettings = p1.channelTabsSettings,
 			channelName = ChannelName,
 			textChannel = p1.allTextChannels[ChannelName],
-			tabType = if FFlagExpChatUseChannelTabsStore then allChannelTab.type else allChannelTab.Type,
-			hasUnreadMessages = allChannelTab.HasUnreadMessages,
-			isDividerVisible = if TabIndex < Floored then TabIndex < Count else IsUseSignalStateResultBelow and TabIndex < Count,
+			tabType = if FFlagExpChatUseChannelTabsStore then AllChannelTab.type else AllChannelTab.Type,
+			hasUnreadMessages = AllChannelTab.HasUnreadMessages,
+			isDividerVisible = if TabIndex < FlooredUseSignalStateResult2 then TabIndex < Count else IsUseSignalStateResultBelow and TabIndex < Count,
 			isTabCollapsed = not IsTabIndexBelow,
 			isTabSelected = p1.selectedTabName and p1.selectedTabName == ChannelName,
 			tabIndex = TabIndex,
@@ -296,14 +299,14 @@ return function(p1)
 		})
 		
 		if IsTabIndexBelow then
-			config[TabIndex] = ReactModule.createElement("Frame", {
+			Map[TabIndex] = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(0, XOffset, 1, 0),
 				LayoutOrder = TabIndex
 			}, { ChannelTab = Element })
 		else
-			local TabIndexDelta = TabIndex - Floored
-			config1[TabIndexDelta] = ReactModule.createElement("Frame", {
+			local TabIndexDelta = TabIndex - FlooredUseSignalStateResult2
+			Map1[TabIndexDelta] = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, 40),
 				LayoutOrder = TabIndexDelta
@@ -315,9 +318,9 @@ return function(p1)
 	local UseInterpolatedClientSettingsModuleResult = UseInterpolatedClientSettingsModule(ChannelTabsSettings)
 	local BackgroundTransparency = UseInterpolatedClientSettingsModuleResult.BackgroundTransparency
 	local BackgroundColor3 = (if FFlagExpChatMemoizeChannelBarModule then UseInterpolatedClientSettingsModuleResult else UseInterpolatedClientSettingsModule(ChannelTabsSettings)).BackgroundColor3
-	local CreateElementFunction1 = ReactModule.createElement
-	local v5 = "Frame"
-	local config2 = {
+	local CreateElementFunction4 = ReactModule.createElement
+	local Str = "Frame"
+	local Map2 = {
 		Size = UDim2.new(1, 0, 0, ConfigModule.ChannelTabsSettings.HorizontalBarHeight),
 		BackgroundTransparency = 1,
 		Visible = p1.visible,
@@ -343,7 +346,7 @@ return function(p1)
 		end
 	}
 	local BorderTransparency = ConfigModule.ChannelTabsSettings.BorderTransparency
-	local config3 = {
+	local Data = {
 		HorizontalBar = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
@@ -354,16 +357,16 @@ return function(p1)
 				BorderSizePixel = 0,
 				ClipsDescendants = true,
 				Size = UDim2.fromScale(1, 1)
-			}, config),
+			}, Map),
 			TopCorner = ReactModule.createElement("ImageLabel", {
 				BackgroundTransparency = 1,
 				Image = "rbxasset://textures/ui/TopRoundedRect8px.png",
 				BorderSizePixel = 0,
 				Selectable = true,
 				ImageColor3 = BackgroundColor3,
-				ImageTransparency = p1.transparencyValue:map(function(p3): number
+				ImageTransparency = p1.transparencyValue:map(function(Alpha): number
 					-- upvalues: BackgroundTransparency (copy)
-					return if BackgroundTransparency == nil then 1 else BackgroundTransparency + p3 * (1 - BackgroundTransparency)
+					return if BackgroundTransparency == nil then 1 else BackgroundTransparency + Alpha * (1 - BackgroundTransparency)
 				end),
 				ScaleType = Enum.ScaleType.Slice,
 				Size = UDim2.new(1, 0, 0, 8),
@@ -376,9 +379,9 @@ return function(p1)
 				Size = UDim2.new(1, 0, 0, 1),
 				Position = UDim2.new(0, 0, 1, -1),
 				BackgroundColor3 = ConfigModule.ChannelTabsSettings.BorderColor3,
-				BackgroundTransparency = p1.transparencyValue:map(function(p3): number
+				BackgroundTransparency = p1.transparencyValue:map(function(Alpha): number
 					-- upvalues: BorderTransparency (copy)
-					return if BorderTransparency == nil then 1 else BorderTransparency + p3 * (1 - BorderTransparency)
+					return if BorderTransparency == nil then 1 else BorderTransparency + Alpha * (1 - BorderTransparency)
 				end)
 			}),
 			Background = ReactModule.createElement("Frame", {
@@ -386,9 +389,9 @@ return function(p1)
 				Size = UDim2.new(1, 0, 0, ConfigModule.ChannelTabsSettings.HorizontalBarHeight - 8 - 1),
 				Position = UDim2.new(0, 0, 0, 8),
 				BackgroundColor3 = BackgroundColor3,
-				BackgroundTransparency = p1.transparencyValue:map(function(p3): number
+				BackgroundTransparency = p1.transparencyValue:map(function(Alpha): number
 					-- upvalues: BackgroundTransparency (copy)
-					return if BackgroundTransparency == nil then 1 else BackgroundTransparency + p3 * (1 - BackgroundTransparency)
+					return if BackgroundTransparency == nil then 1 else BackgroundTransparency + Alpha * (1 - BackgroundTransparency)
 				end)
 			})
 		})
@@ -397,8 +400,8 @@ return function(p1)
 	
 	if DropdownButton then
 		local CreateElementFunction = ReactModule.createElement
-		local v6 = "Frame"
-		local config4 = {
+		local Str1 = "Frame"
+		local Properties = {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			AnchorPoint = Vector2.new(1, 0),
@@ -406,16 +409,16 @@ return function(p1)
 			Size = UDim2.new(0, ConfigModule.ChannelTabsSettings.DropdownIconContainerWidth, 1, -9),
 			BackgroundColor3 = Color3.fromRGB(255, 0, 0)
 		}
-		local v7: number = if UseStateResult then 0.3 else 1
-		local v8 = 0
-		local config41 = {
+		local A: number = if UseStateResult then 0.3 else 1
+		local B = 0
+		local Data1 = {
 			TextButton = ReactModule.createElement("TextButton", {
 				AnchorPoint = Vector2.new(1, 0.5),
 				Position = UDim2.new(1, -ConfigModule.ChannelTabsSettings.DropdownIconPadding / 2, 0.5, -4),
 				Size = UDim2.new(0, 27, 0, 27),
-				BackgroundTransparency = p1.transparencyValue:map(function(p3): number
-					-- upvalues: v7 (copy)
-					return if v7 == nil then 1 else v7 + p3 * (1 - v7)
+				BackgroundTransparency = p1.transparencyValue:map(function(Alpha): number
+					-- upvalues: A (copy)
+					return if A == nil then 1 else A + Alpha * (1 - A)
 				end),
 				BackgroundColor3 = _Color3_1,
 				Text = "",
@@ -445,9 +448,9 @@ return function(p1)
 					Size = UDim2.fromScale(0.6, 0.6),
 					Image = IconsNavigationCycleDown,
 					ImageColor3 = _Color3,
-					ImageTransparency = p1.transparencyValue:map(function(p3): number
-						-- upvalues: v8 (copy)
-						return if v8 == nil then 1 else v8 + p3 * (1 - v8)
+					ImageTransparency = p1.transparencyValue:map(function(Alpha): number
+						-- upvalues: B (copy)
+						return if B == nil then 1 else B + Alpha * (1 - B)
 					end),
 					ScaleType = Enum.ScaleType.Stretch
 				})
@@ -456,52 +459,58 @@ return function(p1)
 		local Frame = UseMemoResult
 		
 		if Frame then
-			local v9 = 0
+			local C = 0
 			Frame = ReactModule.createElement("Frame", {
 				BorderSizePixel = 0,
 				Size = UDim2.new(0, 8, 0, 8),
 				Position = UDim2.new(0, 18, 0.5, -4),
 				AnchorPoint = Vector2.new(1, 0.5),
 				BackgroundColor3 = ConfigModule.ChannelTabsSettings.UnreadDotColor3,
-				BackgroundTransparency = p1.transparencyValue:map(function(p3): number
-					-- upvalues: v9 (copy)
-					return if v9 == nil then 1 else v9 + p3 * (1 - v9)
+				BackgroundTransparency = p1.transparencyValue:map(function(Alpha): number
+					-- upvalues: C (copy)
+					return if C == nil then 1 else C + Alpha * (1 - C)
 				end)
 			}, {
 				UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(1, 0) })
 			})
 		end
-		config41.UnreadDot = Frame
-		DropdownButton = CreateElementFunction(v6, config4, config41)
+		Data1.UnreadDot = Frame
+		DropdownButton = CreateElementFunction(Str1, Properties, Data1)
 	end
-	config3.DropdownButton = DropdownButton
+	Data.DropdownButton = DropdownButton
 	local Frame1 = IsUseSignalStateResultBelow
 	
 	if Frame1 then
-		local BorderTransparency1 = ConfigModule.ChannelTabsSettings.BorderTransparency
-		local v10 = 0
-		local MapResult = p1.transparencyValue:map(function(p3): number
-			-- upvalues: v10 (copy)
-			return if v10 == nil then 1 else v10 + p3 * (1 - v10)
-		end)
-		local v11 = 0
-		Frame1 = ReactModule.createElement("Frame", {
+		local CreateElementFunction1 = ReactModule.createElement
+		local Properties = {
 			BackgroundTransparency = 1,
 			AnchorPoint = Vector2.new(1, 0),
 			Position = UDim2.new(1, -1, 0, ConfigModule.ChannelTabsSettings.HorizontalBarHeight + 1),
 			Size = UDim2.new(0, 150, 0, YOffset),
 			Visible = UseStateResult1
-		}, {
-			UISizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(150, ScaledScale) }),
-			Border = ReactModule.createElement("UIStroke", {
-				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-				Color = ConfigModule.ChannelTabsSettings.BorderColor3,
-				Transparency = p1.transparencyValue:map(function(p3): number
-					-- upvalues: BorderTransparency1 (copy)
-					return if BorderTransparency1 == nil then 1 else BorderTransparency1 + p3 * (1 - BorderTransparency1)
-				end)
-			}),
-			ScrollView = ReactModule.createElement("ScrollingFrame", {
+		}
+		local UISizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(150, ScaledScale) })
+		local CreateElementFunction2 = ReactModule.createElement
+		local BorderTransparency1 = ConfigModule.ChannelTabsSettings.BorderTransparency
+		local Properties1 = {
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+			Color = ConfigModule.ChannelTabsSettings.BorderColor3,
+			Transparency = p1.transparencyValue:map(function(Alpha): number
+				-- upvalues: BorderTransparency1 (copy)
+				return if BorderTransparency1 == nil then 1 else BorderTransparency1 + Alpha * (1 - BorderTransparency1)
+			end)
+		}
+		local CreateElementFunction3 = ReactModule.createElement
+		local D = 0
+		local MapResult = p1.transparencyValue:map(function(Alpha): number
+			-- upvalues: D (copy)
+			return if D == nil then 1 else D + Alpha * (1 - D)
+		end)
+		local E = 0
+		Frame1 = CreateElementFunction1("Frame", Properties, {
+			UISizeConstraint = UISizeConstraint,
+			Border = CreateElementFunction2("UIStroke", Properties1),
+			ScrollView = CreateElementFunction3("ScrollingFrame", {
 				ScrollBarThickness = 4,
 				ClipsDescendants = true,
 				Selectable = false,
@@ -509,16 +518,16 @@ return function(p1)
 				Size = UDim2.fromScale(1, 1),
 				CanvasSize = UDim2.new(0, 150, 0, YOffset),
 				BackgroundTransparency = MapResult,
-				ScrollBarImageTransparency = p1.transparencyValue:map(function(p3): number
-					-- upvalues: v11 (copy)
-					return if v11 == nil then 1 else v11 + p3 * (1 - v11)
+				ScrollBarImageTransparency = p1.transparencyValue:map(function(Alpha): number
+					-- upvalues: E (copy)
+					return if E == nil then 1 else E + Alpha * (1 - E)
 				end),
 				ScrollingDirection = Enum.ScrollingDirection.Y,
 				ElasticBehavior = Enum.ElasticBehavior.Always
-			}, config1)
+			}, Map1)
 		})
 	end
-	config3.DropdownMenu = Frame1
+	Data.DropdownMenu = Frame1
 	
-	return CreateElementFunction1(v5, config2, config3)
+	return CreateElementFunction4(Str, Map2, Data)
 end

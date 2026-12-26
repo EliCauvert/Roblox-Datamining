@@ -1,44 +1,47 @@
-﻿local RoduxPresence = script:FindFirstAncestor("RoduxPresence")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local RoduxPresence = script:FindFirstAncestor("RoduxPresence")
 local Parent = RoduxPresence.Parent
 local CryoModule = require(Parent.Cryo)
 local TModule = require(Parent.t)
 local EnumsModule = require(RoduxPresence.Enums)
-local PresenceModelModule = {}
+local Module = {}
 
-function PresenceModelModule.new(p1)
-	-- upvalues: PresenceModelModule (copy)
-	assert(PresenceModelModule.isValid(p1))
-	PresenceModelModule.__index = PresenceModelModule
-	setmetatable(p1, PresenceModelModule)
+function Module.new(p1)
+	-- upvalues: Module (copy)
+	assert(Module.isValid(p1))
+	Module.__index = Module
+	setmetatable(p1, Module)
 	
 	return p1
 end
 
-function PresenceModelModule.mock(p1)
-	-- upvalues: PresenceModelModule (copy)
-	local P1 = p1 or {}
+function Module.mock(p1)
+	-- upvalues: Module (copy)
+	local p2 = p1 or {}
 	
-	return (PresenceModelModule.new({
-		gameId = P1.gameId or "Game-OoooOO-Id",
-		invisibleModeExpiry = P1.invisibleModeExpiry or "2061-01-01T00:00:00Z",
-		lastLocation = P1.lastLocation or "LastLocation",
-		lastOnline = P1.lastOnline or "LastOnline-OOOoOO",
-		placeId = P1.placeId or 123,
-		rootPlaceId = P1.rootPlaceId or 234,
-		universeId = P1.universeId or 345,
-		userId = P1.userId or 456,
-		userPresenceType = P1.userPresenceType or 0
+	return (Module.new({
+		gameId = p2.gameId or "Game-OoooOO-Id",
+		invisibleModeExpiry = p2.invisibleModeExpiry or "2061-01-01T00:00:00Z",
+		lastLocation = p2.lastLocation or "LastLocation",
+		lastOnline = p2.lastOnline or "LastOnline-OOOoOO",
+		placeId = p2.placeId or 123,
+		rootPlaceId = p2.rootPlaceId or 234,
+		universeId = p2.universeId or 345,
+		userId = p2.userId or 456,
+		userPresenceType = p2.userPresenceType or 0
 	}))
 end
 
-function PresenceModelModule.format(p1)
+function Module.format(p1)
 	-- upvalues: CryoModule (copy), EnumsModule (copy)
 	return CryoModule.Dictionary.join(p1, {
 		userPresenceType = EnumsModule.PresenceType.fromRawValue(p1.userPresenceType)
 	})
 end
 
-PresenceModelModule.isValid = TModule.interface({
+Module.isValid = TModule.interface({
 	gameId = TModule.optional(TModule.string),
 	invisibleModeExpiry = TModule.optional(TModule.string),
 	lastLocation = TModule.string,
@@ -53,4 +56,4 @@ PresenceModelModule.isValid = TModule.interface({
 	end
 })
 
-return PresenceModelModule
+return Module

@@ -1,28 +1,31 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local OutfitTypesModule = require(AvatarExperienceCommon.Enums.OutfitTypes)
 local _ = require(AvatarExperienceCommon.Types.CategoryTypes.CategoryTypes)
-local NONEDITABLEMAKEUPGRANTKEY = require(AvatarExperienceCommon.Constants).NON_EDITABLE_MAKEUP_GRANT_KEY
+local NonEditableMakeupGrantKey = require(AvatarExperienceCommon.Constants).NON_EDITABLE_MAKEUP_GRANT_KEY
 
 return function(p1, Avatar, p2)
-	-- upvalues: OutfitTypesModule (copy), NONEDITABLEMAKEUPGRANTKEY (copy)
+	-- upvalues: OutfitTypesModule (copy), NonEditableMakeupGrantKey (copy)
 	if not p1 then
 		return {}
 	end
 	local List = {}
-	local t = {}
+	local T = {}
 	
-	for _, value in if Avatar == OutfitTypesModule.Avatar then if p2 == nil then {
+	for _, Value in if Avatar == OutfitTypesModule.Avatar then if p2 == nil then {
 		OutfitTypesModule.EditableAvatar,
 		OutfitTypesModule.Avatar
-	} elseif p2 then { OutfitTypesModule.EditableAvatar } else { OutfitTypesModule.Avatar } elseif Avatar == OutfitTypesModule.Makeup then if p2 == nil then { OutfitTypesModule.Makeup, NONEDITABLEMAKEUPGRANTKEY } elseif p2 then { OutfitTypesModule.Makeup } else { NONEDITABLEMAKEUPGRANTKEY } else { Avatar } do
-		local GrantedOutfitsByTypeEntry = p1.grantedOutfitsByType[value]
+	} elseif p2 then { OutfitTypesModule.EditableAvatar } else { OutfitTypesModule.Avatar } elseif Avatar == OutfitTypesModule.Makeup then if p2 == nil then { OutfitTypesModule.Makeup, NonEditableMakeupGrantKey } elseif p2 then { OutfitTypesModule.Makeup } else { NonEditableMakeupGrantKey } else { Avatar } do
+		local GrantedOutfitsByTypeEntry = p1.grantedOutfitsByType[Value]
 		
 		if GrantedOutfitsByTypeEntry then
-			for _, value1 in GrantedOutfitsByTypeEntry do
-				local Text = tostring(value1)
+			for _, Value1 in GrantedOutfitsByTypeEntry do
+				local Text = tostring(Value1)
 				
-				if not t[Text] then
-					t[Text] = true
+				if not T[Text] then
+					T[Text] = true
 					table.insert(List, Text)
 				end
 			end

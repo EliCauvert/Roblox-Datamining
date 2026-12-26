@@ -1,4 +1,7 @@
-﻿local ShareSheet = script:FindFirstAncestor("ShareSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local Parent = ShareSheet.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.AppChat.GetExternalChatMessageSenderStore)
@@ -15,9 +18,9 @@ local function formatLocalizedSnackbarTitle(UseContextResult, p1, Count, p2, Cal
 		return UseContextResult:Format(if Count == 1 then "Feature.UniversalShareSheet.Response.SharedMessage" else "Feature.UniversalShareSheet.Response.SharedMultipleMessages")
 	else
 		local CallbackResult = Callback(p2)
-		local v1 = #p2 - 1
+		local A = #p2 - 1
 		
-		return if v1 <= 0 then CallbackResult else UseContextResult:Format(if v1 == 1 then "Feature.UniversalShareSheet.Response.SharedCustomMessage" else "Feature.UniversalShareSheet.SharedCustomMultipleMessages", { CUSTOM_MESSAGE = CallbackResult, N = v1 })
+		return if A <= 0 then CallbackResult else UseContextResult:Format(if A == 1 then "Feature.UniversalShareSheet.Response.SharedCustomMessage" else "Feature.UniversalShareSheet.SharedCustomMultipleMessages", { CUSTOM_MESSAGE = CallbackResult, N = A })
 	end
 end
 
@@ -45,9 +48,9 @@ return function(p1)
 			local List = {}
 			
 			if p1.chatShare ~= nil then
-				for _, recipient in p1.recipients do
-					if p1.selectedConversationIds[recipient.id] and RecipientModule.canSend(p1.chatShare, recipient) then
-						table.insert(List, recipient)
+				for _, Recipient in p1.recipients do
+					if p1.selectedConversationIds[Recipient.id] and RecipientModule.canSend(p1.chatShare, Recipient) then
+						table.insert(List, Recipient)
 					end
 				end
 			end
@@ -104,26 +107,26 @@ return function(p1)
 			
 			local function send(p2)
 				-- upvalues: List (copy), ShareSheetTelemetryModule (upval), p1 (upval), HasFoundAt (copy), RecipientModule (upval), ChatShare (copy), Url (copy), Flag2 (ref), List1 (copy), Flag1 (ref), Flag (ref)
-				local Entry = List[p2]
+				local Item = List[p2]
 				local StartMessageSendResultResult = ShareSheetTelemetryModule.startMessageSendResult({
 					context = p1.context,
 					recipientSource = p1.recipientSource,
 					telemetryId = p1.telemetryId or "",
-					requestedConversationId = Entry.id,
+					requestedConversationId = Item.id,
 					hasCustomMessage = HasFoundAt
 				})
 				
-				return RecipientModule.send(ChatShare, Entry, Url):catch(function()
+				return RecipientModule.send(ChatShare, Item, Url):catch(function()
 					return { status = "failure" }
 				end):andThen(function(Result)
-					-- upvalues: StartMessageSendResultResult (copy), Flag2 (upval), List1 (upval), RecipientModule (upval), Entry (copy), Flag1 (upval), Flag (upval)
+					-- upvalues: StartMessageSendResultResult (copy), Flag2 (upval), List1 (upval), RecipientModule (upval), Item (copy), Flag1 (upval), Flag (upval)
 					StartMessageSendResultResult(Result)
 					
 					if Result.status == "success" and Result.conversationId then
 						Flag2 = true
 						table.insert(List1, {
 							conversationId = Result.conversationId,
-							displayName = RecipientModule.getName(Entry, false)
+							displayName = RecipientModule.getName(Item, false)
 						})
 						
 						return

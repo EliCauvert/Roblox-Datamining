@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local UserInputService = game:GetService("UserInputService")
 local LocalUserIdStore = require(Parent.LocalUserIdStore).LocalUserIdStore
@@ -76,9 +79,13 @@ return ReactModule.memo(function()
 	-- upvalues: SignalsReactModule (copy), GetMessageReactionsSheetStoreModule (copy), ReactModule (copy), OpenSheet (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetMessageReactionsSheetStoreModule(false).getOpenSheet)
 	
-	return if UseSignalStateResult == nil then nil else ReactModule.createElement(OpenSheet, {
-		key = UseSignalStateResult.messageId,
-		conversationId = UseSignalStateResult.conversationId,
-		messageId = UseSignalStateResult.messageId
-	})
+	if UseSignalStateResult == nil then
+		return nil
+	else
+		return ReactModule.createElement(OpenSheet, {
+			key = UseSignalStateResult.messageId,
+			conversationId = UseSignalStateResult.conversationId,
+			messageId = UseSignalStateResult.messageId
+		})
+	end
 end)

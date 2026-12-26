@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.3ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -16,7 +19,7 @@ local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebu
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagAppChatFixPlusBadgeAlignmentModule = require(AppChat.Flags.FFlagAppChatFixPlusBadgeAlignment)
 local FFlagAppChatTimestampInSubtitleModule = require(AppChat.Flags.FFlagAppChatTimestampInSubtitle)
-local config = {
+local Data = {
 	BackgroundColor3 = Color3.new(1, 1, 1),
 	BackgroundTransparency = 0,
 	onPressedBackgroundColor3 = Color3.new(0, 0.2, 0.3),
@@ -62,8 +65,8 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseTextSizeOffsetFunction (copy), FFlagAppChatTimestampInSubtitleModule (copy), ReactModule (copy), BaseCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), ConversationFacePileModule (copy), AvatarCircleModule (copy), Skeleton (copy), Radius (copy), FFlagAppChatFixPlusBadgeAlignmentModule (copy), NormalizeFontFaceFunction (copy), FoundationModule (copy), FFlagEnableBlackbirdCheck (copy), ImageSetLabel (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Data (copy), UseTextSizeOffsetFunction (copy), FFlagAppChatTimestampInSubtitleModule (copy), ReactModule (copy), BaseCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), ConversationFacePileModule (copy), AvatarCircleModule (copy), Skeleton (copy), Radius (copy), FFlagAppChatFixPlusBadgeAlignmentModule (copy), NormalizeFontFaceFunction (copy), FoundationModule (copy), FFlagEnableBlackbirdCheck (copy), ImageSetLabel (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	local UseTextSizeOffsetResult = UseTextSizeOffsetFunction()
 	local NewSubTitleTextSize = JoinResult.subTitleTextSize + UseTextSizeOffsetResult
 	local NewTitleTextSize = JoinResult.titleTextSize + UseTextSizeOffsetResult
@@ -75,26 +78,38 @@ return ReactModule.memo(function(p1)
 	
 	if FFlagAppChatTimestampInSubtitleModule then
 		local UseBindingResult
-		UseBindingResult, Callback = ReactModule.useBinding(1e999)
+		UseBindingResult, Callback = ReactModule.useBinding(math.huge)
 		local UseBindingResult1
 		UseBindingResult1, Callback1 = ReactModule.useBinding(0)
 		MapResult = ReactModule.joinBindings({ UseBindingResult, UseBindingResult1 }):map(function(Entry): Vector2
-			return Vector2.new(math.max(0, Entry[1] - Entry[2]), 1e999)
+			return Vector2.new(math.max(0, Entry[1] - Entry[2]), math.huge)
 		end)
 		UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: JoinResult (copy)
-			if JoinResult.subTitleTimestamp then
-				local SubTitleText = JoinResult.subTitleText
-				
-				return if SubTitleText and SubTitleText ~= "" then JoinResult.subTitleTimestamp:map(function(Text): string
-					return if Text == "" then "" else " · " .. Text
-				end) else JoinResult.subTitleTimestamp
-			else
+			if not JoinResult.subTitleTimestamp then
 				return nil
+			end
+			local SubTitleText = JoinResult.subTitleText
+			
+			if SubTitleText and SubTitleText ~= "" then
+				return JoinResult.subTitleTimestamp:map(function(Text): string
+					return if Text == "" then "" else " · " .. Text
+				end)
+			else
+				return JoinResult.subTitleTimestamp
 			end
 		end, { JoinResult.subTitleTimestamp, JoinResult.subTitleText })
 	end
 	local HasConversationId = JoinResult.conversationId ~= nil
+	local Negated = -(JoinResult.paddingLeft + JoinResult.paddingRight + JoinResult.childWidth)
+	local JoinResult1 = CryoModule.Dictionary.join({
+		layout = ReactModule.createElement("UIListLayout", {
+			VerticalAlignment = Enum.VerticalAlignment.Center,
+			HorizontalAlignment = Enum.HorizontalAlignment.Right,
+			FillDirection = Enum.FillDirection.Horizontal,
+			SortOrder = Enum.SortOrder.LayoutOrder
+		})
+	}, JoinResult.children or {})
 	
 	return ReactModule.createElement(BaseCellModule, {
 		BorderSizePixel = 0,
@@ -114,7 +129,7 @@ return ReactModule.memo(function(p1)
 	}, {
 		leftAlign = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
-			Size = UDim2.new(1, -(JoinResult.paddingLeft + JoinResult.paddingRight + JoinResult.childWidth), 1, 0)
+			Size = UDim2.new(1, Negated, 1, 0)
 		}, {
 			uiPadding = ReactModule.createElement("UIPadding", { PaddingLeft = UDim.new(0, JoinResult.paddingLeft) }),
 			layout = ReactModule.createElement("UIListLayout", {
@@ -322,13 +337,6 @@ return ReactModule.memo(function(p1)
 				FillDirection = Enum.FillDirection.Horizontal,
 				SortOrder = Enum.SortOrder.LayoutOrder
 			})
-		}, (CryoModule.Dictionary.join({
-			layout = ReactModule.createElement("UIListLayout", {
-				VerticalAlignment = Enum.VerticalAlignment.Center,
-				HorizontalAlignment = Enum.HorizontalAlignment.Right,
-				FillDirection = Enum.FillDirection.Horizontal,
-				SortOrder = Enum.SortOrder.LayoutOrder
-			})
-		}, JoinResult.children or {}))))
+		}, JoinResult1))
 	})
 end)

@@ -1,4 +1,7 @@
-﻿local AuthSignup = script:FindFirstAncestor("AuthSignup")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local AuthSignup = script:FindFirstAncestor("AuthSignup")
 local Parent = AuthSignup.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -30,11 +33,11 @@ local function v16(p1)
 	return List
 end
 
-local config = { minAgeAllowed = 0, maxAgeAllowed = 99 }
+local Config = { minAgeAllowed = 0, maxAgeAllowed = 99 }
 
 return ReactModule.memo(function(p2)
-	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), DateHelper (copy), UseStateFunction (copy), UseRefFunction (copy), TimeUnit (copy), ReactModule (copy), v16 (copy), UseEffectFunction (copy), Birthday (copy), ValidateBirthdayModule (copy), EventStreamConstants (copy), AuthFormInteractionFunction (copy), View (copy), DropdownWithPopover (copy), Text (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p2)
+	-- upvalues: CryoModule (copy), Config (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), DateHelper (copy), UseStateFunction (copy), UseRefFunction (copy), TimeUnit (copy), ReactModule (copy), v16 (copy), UseEffectFunction (copy), Birthday (copy), ValidateBirthdayModule (copy), EventStreamConstants (copy), AuthFormInteractionFunction (copy), View (copy), DropdownWithPopover (copy), Text (copy)
+	local JoinResult = CryoModule.Dictionary.join(Config, p2)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		errorText = "Authentication.SignUp.Response.InvalidBirthday",
@@ -89,8 +92,6 @@ return ReactModule.memo(function(p2)
 			
 			if not Current then
 				AuthFormInteractionFunction(JoinResult.analyticsEventContext, EventStreamConstants.Field.BirthdayDropdown, EventStreamConstants.State.BirthdayDropdownBirthdaySelected .. "," .. NewBirthday:ToString(","))
-				
-				return
 			end
 		else
 			JoinResult.onBirthdaySelected(NewBirthday, NewBirthday:GetAgeInYears(), false)

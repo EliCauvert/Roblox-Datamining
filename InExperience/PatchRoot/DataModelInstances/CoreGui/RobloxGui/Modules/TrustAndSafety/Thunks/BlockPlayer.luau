@@ -1,4 +1,7 @@
-﻿local BlockingUtilityModule = require(game:GetService("CorePackages").Workspace.Packages.BlockingUtility)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local BlockingUtilityModule = require(game:GetService("CorePackages").Workspace.Packages.BlockingUtility)
 local ShowToastModule = require(script.Parent.Parent.Actions.ShowToast)
 
 return function(p1, p2, p3)

@@ -1,4 +1,7 @@
-﻿local CollectionViews = script:FindFirstAncestor("CollectionViews")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local CollectionViews = script:FindFirstAncestor("CollectionViews")
 local Parent = CollectionViews.Parent
 local SignalsModule = require(Parent.Signals)
 local DisplayModule = require(Parent.Display)
@@ -18,7 +21,11 @@ return function(Callback, p1)
 		-- upvalues: Callback (copy), p1 (copy)
 		local CallbackResult: number = Callback(p2)
 		
-		return if CallbackResult > 0 then CallbackResult else p1.getContainerWidth(p2)
+		if CallbackResult > 0 then
+			return CallbackResult
+		else
+			return p1.getContainerWidth(p2)
+		end
 	end) else Callback
 	local Computed2 = SignalsModule.createComputed(function(p2)
 		-- upvalues: Computed1 (copy), GetPlatformScaleFunction (copy)
@@ -30,16 +37,16 @@ return function(Callback, p1)
 	end)
 	local GetItemsPerRow = {}
 	
-	for _, value in {
+	for _, Value in {
 		CollectionItemSize.XSmall,
 		CollectionItemSize.Small,
 		CollectionItemSize.Medium,
 		CollectionItemSize.Large,
 		CollectionItemSize.XLarge
 	} do
-		GetItemsPerRow[value] = SignalsModule.createComputed(function(p2)
-			-- upvalues: GetItemsPerRowFunction (upval), Computed3 (copy), value (copy)
-			return GetItemsPerRowFunction(Computed3(p2), value)
+		GetItemsPerRow[Value] = SignalsModule.createComputed(function(p2)
+			-- upvalues: GetItemsPerRowFunction (upval), Computed3 (copy), Value (copy)
+			return GetItemsPerRowFunction(Computed3(p2), Value)
 		end)
 	end
 	return {
@@ -48,12 +55,12 @@ return function(Callback, p1)
 		getItemsPerRow = GetItemsPerRow,
 		getNumItemsForAllCategories = SignalsModule.createComputed(function(p2)
 			-- upvalues: GetItemsPerRow (copy)
-			local t = {}
+			local T = {}
 			
-			for i, value in GetItemsPerRow do
-				t[i] = value(p2)
+			for i, Value in GetItemsPerRow do
+				T[i] = Value(p2)
 			end
-			return t
+			return T
 		end),
 		getIsContainerMeasured = Computed
 	}

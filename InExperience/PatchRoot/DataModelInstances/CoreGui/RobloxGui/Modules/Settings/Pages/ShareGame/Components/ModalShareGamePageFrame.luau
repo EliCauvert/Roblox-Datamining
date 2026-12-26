@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local Modules = CoreGui.RobloxGui.Modules
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -66,15 +69,16 @@ function ModalShareGamePageFrame.render(p1)
 	local IsVisible = p1.props.isVisible
 	local FFlagEnableNewInviteMenuModule = GetFFlagEnableNewInviteMenuModule()
 	local _UDim3 = if FFlagEnableNewInviteMenuModule then _UDim2 else _UDim
+	local IsDeviceLayoutMatch: boolean = FFlagEnableNewInviteMenuModule and (p1.props.deviceInfo and p1.props.deviceInfo.DeviceLayout == ConstantsModule.DeviceLayout.PHONE_LANDSCAPE)
 	local _Vector2 = Vector2.new(0.5, 0.5)
 	local _UDim2_1 = UDim2.new(_UDim3.Scale, 0, _UDim1.Scale, 0)
 	local _Vector2_1 = Vector2.new(_UDim3.Offset, _UDim1.Offset)
 	local _UDim2_2 = UDim2.new(0.5, 0, 0.425, 0)
 	
-	if FFlagEnableNewInviteMenuModule and (p1.props.deviceInfo and p1.props.deviceInfo.DeviceLayout == ConstantsModule.DeviceLayout.PHONE_LANDSCAPE) then
+	if IsDeviceLayoutMatch then
 		_Vector2 = Vector2.new(0.5, 1)
 		_UDim2_1 = UDim2.new(_UDim3.Scale, 0, 1, 0)
-		_Vector2_1 = Vector2.new(_UDim3.Offset, 1e999)
+		_Vector2_1 = Vector2.new(_UDim3.Offset, math.huge)
 		_UDim2_2 = UDim2.new(0.5, 0, 1, 4)
 	end
 	local PromptMessage = p1.props.promptMessage

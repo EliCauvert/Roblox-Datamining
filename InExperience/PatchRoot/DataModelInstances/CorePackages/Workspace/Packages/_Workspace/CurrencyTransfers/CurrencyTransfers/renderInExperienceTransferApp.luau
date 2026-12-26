@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
@@ -20,7 +23,7 @@ local InExperienceTransferAppModule = require(CurrencyTransfers.Components.InExp
 local NetworkContext = require(Parent.EconomyCommonCoreScriptHooks).NetworkContext
 local Style = { themeName = "dark", fontName = "gotham" }
 
-local function _()
+local function createFocusNavigationService()
 	-- upvalues: ReactFocusNavigationModule (copy)
 	return ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
 end
@@ -42,23 +45,21 @@ return function()
 	local InExperienceTransferApp = Instance.new("Folder")
 	InExperienceTransferApp.Name = "InExperienceTransferApp"
 	InExperienceTransferApp.Parent = CoreGui
-	local Root = ReactRobloxModule.createRoot(InExperienceTransferApp)
-	Root:render((ReactModule.createElement(LocalizationProvider, {
+	local NetworkImpl = createNetworkImpl()
+	local NewResult = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
+	local NewResult1 = RoduxModule.Store.new(function(p1)
+		return p1 or {}
+	end)
+	local Element = ReactModule.createElement(LocalizationProvider, {
 		localization = Localization.new(LocalizationService.RobloxLocaleId)
 	}, {
 		StyleProvider = ReactModule.createElement(AppStyleProvider, { style = Style }, {
-			NetworkProvider = ReactModule.createElement(NetworkContext.Provider, { value = createNetworkImpl() }, {
-				StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, {
-					store = RoduxModule.Store.new(function(p1)
-						return p1 or {}
-					end)
-				}, {
+			NetworkProvider = ReactModule.createElement(NetworkContext.Provider, { value = NetworkImpl }, {
+				StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = NewResult1 }, {
 					DesignTokenProvider = ReactModule.createElement(DesignTokenProvider, { tokenMappers = {} }, {
 						CursorProvider = ReactModule.createElement(SelectionCursorProvider, {}, {
 							NewCursorProvider = ReactModule.createElement(CursorProvider, {}, {
-								FocusNavigationProvider = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, {
-									value = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
-								}, {
+								FocusNavigationProvider = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
 									FocusNavigationRegistryProvider = ReactModule.createElement(Provider, nil, {
 										InExperienceTransferApp = ReactModule.createElement(InExperienceTransferAppModule)
 									})
@@ -69,7 +70,9 @@ return function()
 				})
 			})
 		})
-	})))
+	})
+	local Root = ReactRobloxModule.createRoot(InExperienceTransferApp)
+	Root:render(Element)
 	
 	return Root
 end

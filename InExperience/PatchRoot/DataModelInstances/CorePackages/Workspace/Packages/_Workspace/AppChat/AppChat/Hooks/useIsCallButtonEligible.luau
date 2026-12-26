@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -8,12 +11,12 @@ local GetConversationStoreModule = require(AppChat.Stores.GetConversationStore)
 local FetchConversationDetailsToSignalsModule = require(AppChat.Stores.Networking.fetchConversationDetailsToSignals)
 local ConversationRoduxSeedModule = require(AppChat.Utils.ConversationRoduxSeed)
 local LoggerModule = require(AppChat.Logger)
-local FFlagFriendsCallingClientGateDEV = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
+local FFlagFriendsCallingClientGateDev = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
 
 return function(Id)
-	-- upvalues: FFlagFriendsCallingClientGateDEV (copy), ReactModule (copy), SignalsModule (copy), GetConversationStoreModule (copy), ConversationChannelsModule (copy), ConversationRoduxSeedModule (copy), SignalsReactModule (copy), FetchConversationDetailsToSignalsModule (copy), LoggerModule (copy)
-	if FFlagFriendsCallingClientGateDEV then
-		local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+	-- upvalues: FFlagFriendsCallingClientGateDev (copy), ReactModule (copy), SignalsModule (copy), GetConversationStoreModule (copy), ConversationChannelsModule (copy), ConversationRoduxSeedModule (copy), SignalsReactModule (copy), FetchConversationDetailsToSignalsModule (copy), LoggerModule (copy)
+	if FFlagFriendsCallingClientGateDev then
+		local UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: SignalsModule (upval), Id (copy), GetConversationStoreModule (upval), ConversationChannelsModule (upval)
 			return SignalsModule.createComputed(function(p1): boolean
 				-- upvalues: Id (upval), GetConversationStoreModule (upval), ConversationChannelsModule (upval)
@@ -26,8 +29,8 @@ return function(Id)
 					return Conversation1 ~= nil and Conversation1.callButtonEligibility == ConversationChannelsModule.CallButtonEligibility.Eligible
 				end
 			end)
-		end, { Id or false })))
-		local UseSignalStateResult1 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		end, { Id or false })
+		local UseMemoResult1 = ReactModule.useMemo(function()
 			-- upvalues: SignalsModule (upval), Id (copy), GetConversationStoreModule (upval), ConversationRoduxSeedModule (upval)
 			return SignalsModule.createComputed(function(p1): boolean
 				-- upvalues: Id (upval), GetConversationStoreModule (upval), ConversationRoduxSeedModule (upval)
@@ -40,7 +43,9 @@ return function(Id)
 					return not ConversationRoduxSeedModule.isFriendsPlaceholderConversation(Id, Conversation1) and Conversation1 == nil
 				end
 			end)
-		end, { Id or false })))
+		end, { Id or false })
+		local UseSignalStateResult = SignalsReactModule.useSignalState(UseMemoResult)
+		local UseSignalStateResult1 = SignalsReactModule.useSignalState(UseMemoResult1)
 		ReactModule.useEffect(function()
 			-- upvalues: UseSignalStateResult1 (copy), Id (copy), FetchConversationDetailsToSignalsModule (upval), LoggerModule (upval)
 			if UseSignalStateResult1 and Id then

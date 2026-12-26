@@ -1,4 +1,7 @@
-﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local AvatarChatService = game:GetService("AvatarChatService")
 local MicrophoneDevicePermissionsLoggingEventName = game:DefineFastString("MicrophoneDevicePermissionsLoggingEventName", "microphoneDevicePermissionPrompted")
 
@@ -42,8 +45,6 @@ return {
 		-- upvalues: AvatarChatService (copy)
 		if AvatarChatService.ClientFeaturesInitialized then
 			p1:_init(AvatarChatService.ClientFeatures, DidAuthorize)
-			
-			return
 		else
 			local Connection = nil
 			Connection = AvatarChatService:GetPropertyChangedSignal("ClientFeatures"):Connect(function()
@@ -57,31 +58,23 @@ return {
 		-- upvalues: RbxAnalyticsService (copy), MicrophoneDevicePermissionsLoggingEventName (copy)
 		if p1:_isReady() then
 			RbxAnalyticsService:SendEventDeferred("client", "voice", MicrophoneDevicePermissionsLoggingEventName, p1:_getEventPayload(p1.UIType.EXPERIENCE_JOIN, p2))
-			
-			return
 		end
 	end,
 	logPromptImpression = function(p1, p2)
 		-- upvalues: RbxAnalyticsService (copy), MicrophoneDevicePermissionsLoggingEventName (copy)
 		if p1:_isReady() then
 			RbxAnalyticsService:SendEventDeferred("client", "voice", MicrophoneDevicePermissionsLoggingEventName, p1:_getEventPayload(p1.UIType.PROMPT_IMPRESSION, p2))
-			
-			return
 		end
 	end,
 	logPromptInteraction = function(p1, p2)
 		-- upvalues: RbxAnalyticsService (copy), MicrophoneDevicePermissionsLoggingEventName (copy)
 		if p1:_isReady() then
 			RbxAnalyticsService:SendEventDeferred("client", "voice", MicrophoneDevicePermissionsLoggingEventName, p1:_getEventPayload(p1.UIType.PROMPT_INTERACTION, p2))
-			
-			return
 		end
 	end,
 	setClientSessionId = function(p1, ClientSessionId)
 		if p1:_isReady() and p1.clientSessionId ~= ClientSessionId then
 			p1.clientSessionId = ClientSessionId
-			
-			return
 		end
 	end
 }

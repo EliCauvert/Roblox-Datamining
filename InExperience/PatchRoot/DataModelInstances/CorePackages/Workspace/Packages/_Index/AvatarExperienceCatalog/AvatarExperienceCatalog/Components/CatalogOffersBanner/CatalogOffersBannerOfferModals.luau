@@ -1,12 +1,16 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
+local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local _ = require(AvatarExperienceCatalog.Api.GetMarketplaceOffersBanner.MarketplaceOffersBannerTypes)
 local GetFoundationIconNameModule = require(script.Parent.getFoundationIconName)
-local AXPartialPageModal = require(Parent.AvatarExperienceCommon).Components.AXPartialPageModal
+local AXPartialPageModal = AvatarExperienceCommonModule.Components.AXPartialPageModal
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local IconName = FoundationModule.Enums.IconName
 local IconVariant = FoundationModule.Enums.IconVariant
@@ -20,7 +24,7 @@ local function selectScreenSize(p1)
 	return p1.ScreenSize
 end
 
-local function _(Vector): number
+local function getTermsScrollHeight(Vector): number --[[ Line: 54 | Recovered 1 call inlined by the compiler ]]
 	local IsXBelow = Vector.X < 540
 	
 	return (math.clamp(math.floor(Vector.Y * (if IsXBelow then 0.35 else 0.5)), 180, if IsXBelow then 280 else 230))
@@ -63,7 +67,7 @@ local function HeroFrame(p1)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), UseSelectorFunction (copy), selectScreenSize (copy), ReactModule (copy), FoundationModule (copy), RichTextBlock (copy), AXPartialPageModal (copy), FFlagAXPartialPageModalBackgroundShim (copy), ButtonVariant (copy), InputSize (copy), HeroFrame (copy), _UDim2 (copy), IconName (copy), _UDim2_1 (copy), GetFoundationIconNameModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), UseSelectorFunction (copy), selectScreenSize (copy), ReactModule (copy), FoundationModule (copy), RichTextBlock (copy), AXPartialPageModal (copy), FFlagAXPartialPageModalBackgroundShim (copy), ButtonVariant (copy), InputSize (copy), HeroFrame (copy), _UDim2 (copy), IconName (copy), _UDim2_1 (copy), GetFoundationIconNameModule (copy), getTermsScrollHeight (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({ viewTermsButtonText = "Feature.Catalog.Action.ViewTerms" })
 	local Modal = p1.modal
@@ -72,8 +76,7 @@ return function(p1)
 	local IsNotTermsBodyMatch: boolean = TermsBody ~= nil and TermsBody ~= ""
 	local Text = if IsNotTermsBodyMatch then Modal.offerBodyLinkText .. " " else Modal.offerBodyLinkText
 	local UseSelectorResult = UseSelectorFunction(selectScreenSize)
-	local IsXBelow = UseSelectorResult.X < 540
-	local ClampedValue = math.clamp(math.floor(UseSelectorResult.Y * (if IsXBelow then 0.35 else 0.5)), 180, if IsXBelow then 280 else 230)
+	local TermsScrollHeight: number = getTermsScrollHeight(UseSelectorResult)
 	local Element = ReactModule.createElement(FoundationModule.View, {
 		tag = "row wrap align-x-left align-y-top gap-xsmall size-full-0 auto-y"
 	}, {
@@ -90,122 +93,121 @@ return function(p1)
 			onActivated = OnOpenTermsModal
 		}) else nil
 	})
-	
-	return ReactModule.createElement(ReactModule.Fragment, nil, {
-		OffersModal = if p1.offersModalOpen then ReactModule.createElement(AXPartialPageModal, {
-			visible = true,
-			onBackgroundPress = p1.onCloseOffersModal,
-			hasBackgroundShim = if FFlagAXPartialPageModalBackgroundShim then true else nil,
-			buttonStackProps = {
-				rowLayout = false,
-				buttons = {
-					{
-						props = {
-							text = p1.okButtonText,
-							variant = ButtonVariant.Emphasis,
-							size = InputSize.Medium,
-							onActivated = p1.onCloseOffersModal
-						}
+	local Element1 = if p1.offersModalOpen then ReactModule.createElement(AXPartialPageModal, {
+		visible = true,
+		onBackgroundPress = p1.onCloseOffersModal,
+		hasBackgroundShim = if FFlagAXPartialPageModalBackgroundShim then true else nil,
+		buttonStackProps = {
+			rowLayout = false,
+			buttons = {
+				{
+					props = {
+						text = p1.okButtonText,
+						variant = ButtonVariant.Emphasis,
+						size = InputSize.Medium,
+						onActivated = p1.onCloseOffersModal
 					}
 				}
 			}
+		}
+	}, {
+		ViewFrame = ReactModule.createElement(FoundationModule.View, {
+			tag = "col align-x-left align-y-top size-full-0 auto-y padding-bottom-xxlarge"
 		}, {
-			ViewFrame = ReactModule.createElement(FoundationModule.View, {
-				tag = "col align-x-left align-y-top size-full-0 auto-y padding-bottom-xxlarge"
-			}, {
-				Contents = ReactModule.createElement(FoundationModule.View, { tag = "col align-x-left gap-medium size-full-0 auto-y" }, {
-					HeroIcon = ReactModule.createElement(FoundationModule.View, {
-						tag = "row align-x-center align-y-center auto-y padding-bottom-xxlarge",
-						LayoutOrder = 0,
-						Size = UDim2.new(1, 0, 0, 136)
-					}, {
-						HeroIconSlot = ReactModule.createElement(FoundationModule.View, {
-							BackgroundTransparency = 1,
-							Size = UDim2.fromOffset(136, 136)
-						}, {
-							HeroFrameLeft = ReactModule.createElement(HeroFrame, {
-								framePx = 74,
-								rotation = 15,
-								zIndex = 1,
-								testId = "CatalogOffersModalHeroFrameLeft",
-								position = _UDim2,
-								iconName = IconName.Shirt,
-								iconSize = UseTokensResult.Size.Size_1200
-							}),
-							HeroFrameRight = ReactModule.createElement(HeroFrame, {
-								framePx = 84,
-								rotation = 15,
-								zIndex = 1,
-								testId = "CatalogOffersModalHeroFrameRight",
-								position = _UDim2_1,
-								iconName = IconName.Shoe,
-								iconSize = UseTokensResult.Size.Size_1200
-							}),
-							HeroFrame = ReactModule.createElement(HeroFrame, {
-								rotation = -15,
-								zIndex = 2,
-								testId = "CatalogOffersModalHeroFrame",
-								framePx = UseTokensResult.Size.Size_2600,
-								position = UDim2.fromScale(0.5, 0.5),
-								iconName = GetFoundationIconNameModule(Modal.modalHeroIcon),
-								iconSize = UseTokensResult.Size.Size_1600
-							})
-						})
-					}),
-					ModalTitle = ReactModule.createElement(FoundationModule.Text, {
-						tag = "size-full-0 auto-xy padding-bottom-small text-heading-small text-wrap text-align-x-left",
-						LayoutOrder = 1,
-						Text = Modal.modalTitle
-					}),
-					ModalBody = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", LayoutOrder = 2 }, { Body = Element })
-				})
-			})
-		}) else nil,
-		TermsModal = if p1.termsModalOpen and IsNotTermsBodyMatch then ReactModule.createElement(AXPartialPageModal, {
-			visible = true,
-			onBackgroundPress = p1.onCloseTermsModal,
-			hasBackgroundShim = if FFlagAXPartialPageModalBackgroundShim then true else nil,
-			buttonStackProps = {
-				rowLayout = false,
-				buttons = {
-					{
-						props = {
-							text = p1.okButtonText,
-							variant = ButtonVariant.Standard,
-							size = InputSize.Medium,
-							onActivated = p1.onCloseTermsModal
-						}
-					}
-				}
-			}
-		}, {
-			ViewFrame = ReactModule.createElement(FoundationModule.View, {
-				tag = "col align-x-left gap-medium size-full-0 auto-y padding-bottom-large"
-			}, {
-				TermsTitle = if Modal.termsModalTitle then ReactModule.createElement(FoundationModule.Text, {
-					tag = "size-full-0 auto-xy text-heading-small text-wrap text-align-x-left",
-					LayoutOrder = 1,
-					Text = Modal.termsModalTitle
-				}) else nil,
-				TermsScroll = ReactModule.createElement(FoundationModule.ScrollView, {
-					LayoutOrder = 2,
-					Size = UDim2.new(1, 0, 0, ClampedValue),
-					scroll = {
-						scrollBarVisibility = FoundationModule.Enums.Visibility.None,
-						ScrollingDirection = Enum.ScrollingDirection.Y,
-						AutomaticCanvasSize = Enum.AutomaticSize.Y,
-						CanvasSize = UDim2.fromScale(0, 1)
-					},
-					selection = { Selectable = false }
+			Contents = ReactModule.createElement(FoundationModule.View, { tag = "col align-x-left gap-medium size-full-0 auto-y" }, {
+				HeroIcon = ReactModule.createElement(FoundationModule.View, {
+					tag = "row align-x-center align-y-center auto-y padding-bottom-xxlarge",
+					LayoutOrder = 0,
+					Size = UDim2.new(1, 0, 0, 136)
 				}, {
-					TermsBody = ReactModule.createElement(FoundationModule.Text, {
-						tag = "size-full-0 auto-xy padding-bottom-large text-body-medium text-wrap text-align-x-left",
-						RichText = true,
-						Text = TermsBody or "",
-						selection = { Selectable = false }
+					HeroIconSlot = ReactModule.createElement(FoundationModule.View, {
+						BackgroundTransparency = 1,
+						Size = UDim2.fromOffset(136, 136)
+					}, {
+						HeroFrameLeft = ReactModule.createElement(HeroFrame, {
+							framePx = 74,
+							rotation = 15,
+							zIndex = 1,
+							testId = "CatalogOffersModalHeroFrameLeft",
+							position = _UDim2,
+							iconName = IconName.Shirt,
+							iconSize = UseTokensResult.Size.Size_1200
+						}),
+						HeroFrameRight = ReactModule.createElement(HeroFrame, {
+							framePx = 84,
+							rotation = 15,
+							zIndex = 1,
+							testId = "CatalogOffersModalHeroFrameRight",
+							position = _UDim2_1,
+							iconName = IconName.Shoe,
+							iconSize = UseTokensResult.Size.Size_1200
+						}),
+						HeroFrame = ReactModule.createElement(HeroFrame, {
+							rotation = -15,
+							zIndex = 2,
+							testId = "CatalogOffersModalHeroFrame",
+							framePx = UseTokensResult.Size.Size_2600,
+							position = UDim2.fromScale(0.5, 0.5),
+							iconName = GetFoundationIconNameModule(Modal.modalHeroIcon),
+							iconSize = UseTokensResult.Size.Size_1600
+						})
 					})
+				}),
+				ModalTitle = ReactModule.createElement(FoundationModule.Text, {
+					tag = "size-full-0 auto-xy padding-bottom-small text-heading-small text-wrap text-align-x-left",
+					LayoutOrder = 1,
+					Text = Modal.modalTitle
+				}),
+				ModalBody = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", LayoutOrder = 2 }, { Body = Element })
+			})
+		})
+	}) else nil
+	local Element2 = if p1.termsModalOpen and IsNotTermsBodyMatch then ReactModule.createElement(AXPartialPageModal, {
+		visible = true,
+		onBackgroundPress = p1.onCloseTermsModal,
+		hasBackgroundShim = if FFlagAXPartialPageModalBackgroundShim then true else nil,
+		buttonStackProps = {
+			rowLayout = false,
+			buttons = {
+				{
+					props = {
+						text = p1.okButtonText,
+						variant = ButtonVariant.Standard,
+						size = InputSize.Medium,
+						onActivated = p1.onCloseTermsModal
+					}
+				}
+			}
+		}
+	}, {
+		ViewFrame = ReactModule.createElement(FoundationModule.View, {
+			tag = "col align-x-left gap-medium size-full-0 auto-y padding-bottom-large"
+		}, {
+			TermsTitle = if Modal.termsModalTitle then ReactModule.createElement(FoundationModule.Text, {
+				tag = "size-full-0 auto-xy text-heading-small text-wrap text-align-x-left",
+				LayoutOrder = 1,
+				Text = Modal.termsModalTitle
+			}) else nil,
+			TermsScroll = ReactModule.createElement(FoundationModule.ScrollView, {
+				LayoutOrder = 2,
+				Size = UDim2.new(1, 0, 0, TermsScrollHeight),
+				scroll = {
+					scrollBarVisibility = FoundationModule.Enums.Visibility.None,
+					ScrollingDirection = Enum.ScrollingDirection.Y,
+					AutomaticCanvasSize = Enum.AutomaticSize.Y,
+					CanvasSize = UDim2.fromScale(0, 1)
+				},
+				selection = { Selectable = false }
+			}, {
+				TermsBody = ReactModule.createElement(FoundationModule.Text, {
+					tag = "size-full-0 auto-xy padding-bottom-large text-body-medium text-wrap text-align-x-left",
+					RichText = true,
+					Text = TermsBody or "",
+					selection = { Selectable = false }
 				})
 			})
-		}) else nil
-	})
+		})
+	}) else nil
+	
+	return ReactModule.createElement(ReactModule.Fragment, nil, { OffersModal = Element1, TermsModal = Element2 })
 end

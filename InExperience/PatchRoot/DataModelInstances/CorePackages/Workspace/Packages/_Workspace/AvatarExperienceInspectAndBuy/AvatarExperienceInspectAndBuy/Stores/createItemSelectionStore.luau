@@ -1,23 +1,26 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceInspectAndBuy").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceInspectAndBuy").Parent
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.AXCommon)
 
 return function()
 	-- upvalues: SignalsModule (copy)
 	local Signal, Signal2 = SignalsModule.createSignal({})
-	local t = {}
+	local T = {}
 	
 	return {
 		getItemDataMap = Signal,
 		getItemData = function(Key)
-			-- upvalues: t (copy), SignalsModule (upval), Signal (copy)
-			if t[Key] == nil then
-				t[Key] = SignalsModule.createComputed(function(p1)
+			-- upvalues: T (copy), SignalsModule (upval), Signal (copy)
+			if T[Key] == nil then
+				T[Key] = SignalsModule.createComputed(function(p1)
 					-- upvalues: Signal (upval), Key (copy)
 					return Signal(p1)[Key]
 				end)
 			end
-			return t[Key]
+			return T[Key]
 		end,
 		setItemData = function(Key, p1)
 			-- upvalues: Signal (copy), Signal2 (copy)

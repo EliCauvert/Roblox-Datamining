@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+return {
 	TopBannerSize = 48,
 	IconButtonSize = 48,
 	IconButtonPositionXOffset = -48,
@@ -18,7 +21,7 @@
 	SelectionModalScreenSizeOffset = 100,
 	SelectionModalRadioGroupOffset = 24,
 	SelectionModalPositionOffset = 4,
-	SelectionModalCanvasPositionTopPadding = 9223372036854775808,
+	SelectionModalCanvasPositionTopPadding = 9.223372036854776e+18,
 	SuccessfulMuteKey = "CoreScripts.TextChat.Mute.Success",
 	ErrorSelfMuteKey = "CoreScripts.TextChat.Mute.Error.CannotMuteSelf",
 	ErrorDoesNotExistKey = "CoreScripts.TextChat.Mute.Error.TargetDoesNotExist",

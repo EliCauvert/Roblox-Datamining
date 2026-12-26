@@ -1,4 +1,7 @@
-﻿local UserList = script:FindFirstAncestor("UserList")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local UserList = script:FindFirstAncestor("UserList")
 local _ = require(UserList.Parent.Foundation)
 local ConstantsModule = require(UserList.Common.Constants)
 local EnumsModule = require(UserList.Common.Enums)
@@ -14,7 +17,7 @@ local function small(p1, p2)
 	}
 end
 
-local config = {
+local Map = {
 	[EnumsModule.RowSize.Medium] = function()
 		-- upvalues: ConstantsModule (copy)
 		return {
@@ -37,7 +40,7 @@ local config = {
 	end
 }
 
-local function _(p1)
+local function compact(p1)
 	return {
 		tileHeight = nil,
 		useSmallSubtitle = false,
@@ -58,13 +61,17 @@ local Frozen = table.freeze({
 })
 
 return function(p1, Compact, p2, p3)
-	-- upvalues: EnumsModule (copy), config (copy), Frozen (copy)
-	return if Compact == EnumsModule.RowLayoutMode.Wide then config[p2 or EnumsModule.RowSize.Medium](p1, p3) elseif Compact == EnumsModule.RowLayoutMode.Compact then {
-		tileHeight = nil,
-		useSmallSubtitle = false,
-		rowPadding = nil,
-		hideAvatar = false,
-		iconOnlyPrimaryCta = false,
-		avatarSize = UDim2.fromOffset(p1.Size.Size_1400, p1.Size.Size_1400)
-	} else Frozen
+	-- upvalues: EnumsModule (copy), Map (copy), Frozen (copy)
+	if Compact == EnumsModule.RowLayoutMode.Wide then
+		return Map[p2 or EnumsModule.RowSize.Medium](p1, p3)
+	else
+		return if Compact == EnumsModule.RowLayoutMode.Compact then {
+			tileHeight = nil,
+			useSmallSubtitle = false,
+			rowPadding = nil,
+			hideAvatar = false,
+			iconOnlyPrimaryCta = false,
+			avatarSize = UDim2.fromOffset(p1.Size.Size_1400, p1.Size.Size_1400)
+		} else Frozen
+	end
 end

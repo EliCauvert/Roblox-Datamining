@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local _ = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(script.Parent.SearchBarView)
@@ -29,8 +32,6 @@ return function(Frame)
 				
 				if not UseRefResult1.current and OnDismissFunction then
 					OnDismissFunction()
-					
-					return
 				end
 			else
 				SetQueryFunction(p1)

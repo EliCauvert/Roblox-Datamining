@@ -1,19 +1,23 @@
-﻿local function _(p1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local function nonEmpty(p1) --[[ Line: 1 | Recovered 2 calls inlined by the compiler ]]
 	return if p1 == nil or p1 == "" then nil else p1
 end
 
 return function(p1, p2, p3)
-	local v1 = if p1 == nil or p1 == "" then nil else p1
+	-- upvalues: nonEmpty (copy)
+	local NonEmptyResult = nonEmpty(p1)
 	
-	if not v1 then
-		v1 = if p2 == nil or p2 == "" then nil else p2
+	if not NonEmptyResult then
+		NonEmptyResult = nonEmpty(p2)
 		
-		if not v1 then
+		if not NonEmptyResult then
 			if p3 ~= nil and p3 ~= "" then
 				return p3
 			end
-			v1 = nil
+			NonEmptyResult = nil
 		end
 	end
-	return v1
+	return NonEmptyResult
 end

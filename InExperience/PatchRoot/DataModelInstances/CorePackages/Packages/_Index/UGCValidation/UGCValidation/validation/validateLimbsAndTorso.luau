@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local Parent = script.Parent.Parent
 local AnalyticsModule = require(Parent.Analytics)
 local ConstantsModule = require(Parent.Constants)
 local ValidateMeshPartBodyPartModule = require(Parent.validation.validateMeshPartBodyPart)
@@ -7,10 +10,10 @@ local FailureReasonsAccumulatorModule = require(Parent.util.FailureReasonsAccumu
 local CreateLimbsAndTorsoSchemaModule = require(Parent.util.createLimbsAndTorsoSchema)
 local _ = require(Parent.util.Types)
 
-local function _(List, Name)
-	for _, value in pairs(List) do
-		if value.Name == Name then
-			return value
+local function getInstance(List, Name)
+	for _, Value in pairs(List) do
+		if Value.Name == Name then
+			return Value
 		end
 	end
 	return nil
@@ -21,12 +24,12 @@ local function areTopLevelFoldersCorrect(Instances, List): boolean
 		return false
 	end
 	local Folder = nil
-	for _, value in List do
+	for _, Value in List do
 		Folder = nil
 		
-		for _, instance in pairs(Instances) do
-			if instance.Name == value then
-				Folder = instance
+		for _, _Instance in pairs(Instances) do
+			if _Instance.Name == Value then
+				Folder = _Instance
 				break
 			end
 		end
@@ -37,7 +40,7 @@ local function areTopLevelFoldersCorrect(Instances, List): boolean
 	return true
 end
 
-local _ = function(Object, Text): string
+local function getFullNameWithoutRootFolder(Object, Text): string
 	local FullName: string = Object:GetFullName()
 	local StartIndex, EndIndex = string.find(FullName, Text .. "%.")
 	assert(StartIndex and EndIndex)
@@ -49,8 +52,8 @@ local function compareFolderInfo(List, p1, p2)
 	-- upvalues: FailureReasonsAccumulatorModule (copy), AnalyticsModule (copy)
 	local NewFailureReasonsAccumulator = FailureReasonsAccumulatorModule.new()
 	
-	for i, value in List do
-		if p1[i] == nil or p1[i] ~= value then
+	for i, Value in List do
+		if p1[i] == nil or p1[i] ~= Value then
 			AnalyticsModule.reportFailure(AnalyticsModule.ErrorType.validateLimbsAndTorso_FolderInfoMismatch, nil, p2)
 			NewFailureReasonsAccumulator:updateReasons(false, {
 				`Attribute {i} has different values in different children folders. You need to use the same value in all folders.`
@@ -69,36 +72,36 @@ local function validateFolderAssetIdsMatch(Instances, List, p3)
 	local NewFailureReasonsAccumulator = FailureReasonsAccumulatorModule.new()
 	local Object = nil
 	
-	for _, value in List do
-		if value ~= ConstantsModule.FOLDER_NAMES.R6 then
+	for _, Value in List do
+		if Value ~= ConstantsModule.FOLDER_NAMES.R6 then
 			Object = nil
 			
-			for _, instance in pairs(Instances) do
-				if instance.Name == value then
-					Object = instance
+			for _, _Instance in pairs(Instances) do
+				if _Instance.Name == Value then
+					Object = _Instance
 					break
 				end
 			end
 			assert(Object)
-			local t = {}
+			local T = {}
 			
-			for _, descendant in Object:GetDescendants() do
-				local CONTENTIDFIELD = ConstantsModule.CONTENT_ID_FIELDS[descendant.ClassName]
+			for _, Descendant in Object:GetDescendants() do
+				local ContentIdField = ConstantsModule.CONTENT_ID_FIELDS[Descendant.ClassName]
 				
-				if CONTENTIDFIELD then
-					for _, value1 in CONTENTIDFIELD do
-						local FullName: string = descendant:GetFullName()
-						local StartIndex, EndIndex = string.find(FullName, value .. "%.")
+				if ContentIdField then
+					for _, Value1 in ContentIdField do
+						local FullName: string = Descendant:GetFullName()
+						local StartIndex, EndIndex = string.find(FullName, Value .. "%.")
 						assert(StartIndex and EndIndex)
-						t[string.sub(FullName, EndIndex + 1, #FullName) .. "." .. value1] = descendant[value1]
+						T[string.sub(FullName, EndIndex + 1, #FullName) .. "." .. Value1] = Descendant[Value1]
 					end
 				end
 			end
 			if v1 then
-				NewFailureReasonsAccumulator:updateReasons(compareFolderInfo(v1, t, p3))
-				NewFailureReasonsAccumulator:updateReasons(compareFolderInfo(t, v1, p3))
+				NewFailureReasonsAccumulator:updateReasons(compareFolderInfo(v1, T, p3))
+				NewFailureReasonsAccumulator:updateReasons(compareFolderInfo(T, v1, p3))
 			else
-				v1 = t
+				v1 = T
 			end
 		end
 	end
@@ -142,19 +145,19 @@ return function(p4)
 	local ValidateR6FolderResult = nil
 	local ValidateR6FolderResult2 = nil
 	local v2 = nil
-	for _, value in List do
+	for _, Value in List do
 		v2 = nil
 		
-		for _, instance in pairs(Instances) do
-			if instance.Name == value then
-				v2 = instance
+		for _, _Instance in pairs(Instances) do
+			if _Instance.Name == Value then
+				v2 = _Instance
 				break
 			end
 		end
-		if value == ConstantsModule.FOLDER_NAMES.R6 then
+		if Value == ConstantsModule.FOLDER_NAMES.R6 then
 			ValidateR6FolderResult, ValidateR6FolderResult2 = validateR6Folder(v2, AssetTypeEnum, p4)
 		else
-			ValidateR6FolderResult, ValidateR6FolderResult2 = ValidateMeshPartBodyPartModule(v2, CreateLimbsAndTorsoSchemaModule(AssetTypeEnum, value, p4), p4)
+			ValidateR6FolderResult, ValidateR6FolderResult2 = ValidateMeshPartBodyPartModule(v2, CreateLimbsAndTorsoSchemaModule(AssetTypeEnum, Value, p4), p4)
 		end
 		if not ValidateR6FolderResult then
 			return ValidateR6FolderResult, ValidateR6FolderResult2

@@ -1,5 +1,9 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
+local SignalsModule = require(Parent.Signals)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsCommentsIxpEnabled = SharedFlagsModule.FFlagMomentsCommentsIxpEnabled
@@ -7,14 +11,14 @@ local FFlagAXAvatarMomentsCreation = SharedFlagsModule.FFlagAXAvatarMomentsCreat
 local FFlagDebugForceEnableMomentsModule = require(MomentsCommon.Flags.FFlagDebugForceEnableMoments)
 local FFlagMomentsParentTimeLimitModule = require(MomentsCommon.Flags.FFlagMomentsParentTimeLimit)
 local GetFIntMomentsNonInfiniteScrollLimitModule = require(MomentsCommon.Flags.GetFIntMomentsNonInfiniteScrollLimit)
-local CreateComputedFunction = require(Parent.Signals).createComputed
+local CreateComputedFunction = SignalsModule.createComputed
 local GetAppPolicyStoreFunction = require(Parent.UniversalAppPolicy).GetAppPolicyStore
 
 return function()
 	-- upvalues: GetFIntMomentsNonInfiniteScrollLimitModule (copy), CreateComputedFunction (copy), FFlagDebugForceEnableMomentsModule (copy), GetAppPolicyStoreFunction (copy), FFlagAXAvatarMomentsCreation (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsIxpEnabled (copy), FFlagMomentsParentTimeLimitModule (copy), MomentsCommon (copy)
 	local Largest = math.max(1, GetFIntMomentsNonInfiniteScrollLimitModule())
 	
-	local function _(Value)
+	local function policyCapability(Value)
 		-- upvalues: CreateComputedFunction (upval), FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval)
 		return CreateComputedFunction(function(p1): boolean
 			-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval), Value (copy)

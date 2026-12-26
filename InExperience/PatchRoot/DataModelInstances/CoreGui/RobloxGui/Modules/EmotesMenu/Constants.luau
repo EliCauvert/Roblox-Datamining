@@ -1,8 +1,12 @@
-﻿local Layouts = script.Parent.Layouts
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local EnumerateModule = require(game:GetService("CorePackages").Packages.enumerate)
+local Layouts = script.Parent.Layouts
 local SmallModule = require(Layouts.Small)
 local LargeModule = require(Layouts.Large)
 local TenFootModule = require(Layouts.TenFoot)
-local ConstantsModule = {
+local Module = {
 	EmotesPerPage = 8,
 	ErrorDisplayTimeSeconds = 5,
 	FallbackLocale = "en-us",
@@ -85,12 +89,12 @@ local ConstantsModule = {
 	SmallScreenMaxSize = Vector2.new(700, 500),
 	Layout = { Small = 0, Large = 1, TenFoot = 2 },
 	Colors = { White = Color3.new(1, 1, 1), Black = Color3.new(0, 0, 0) },
-	OffScreen = require(game:GetService("CorePackages").Packages.enumerate)("OffScreen", { "Top", "Bottom" })
+	OffScreen = EnumerateModule("OffScreen", { "Top", "Bottom" })
 }
-ConstantsModule.Layouts = {
-	[ConstantsModule.Layout.Small] = SmallModule,
-	[ConstantsModule.Layout.Large] = LargeModule,
-	[ConstantsModule.Layout.TenFoot] = TenFootModule
+Module.Layouts = {
+	[Module.Layout.Small] = SmallModule,
+	[Module.Layout.Large] = LargeModule,
+	[Module.Layout.TenFoot] = TenFootModule
 }
 
 local function makeTableConstant(p1, p2)
@@ -103,18 +107,18 @@ local function makeTableConstant(p1, p2)
 	})
 end
 
-for i, value in pairs({
-	Constants = ConstantsModule,
-	["Constants.Colors"] = ConstantsModule.Colors,
-	["Constants.Layout"] = ConstantsModule.Layout,
-	["Constants.LeaveMenuNoSinkInputs"] = ConstantsModule.LeaveMenuNoSinkInputs,
-	["Constants.LocalizationKeys"] = ConstantsModule.LocalizationKeys,
-	["Constants.LocalizationKeys.ErrorMessages"] = ConstantsModule.LocalizationKeys.ErrorMessages,
-	["Constants.Layouts"] = ConstantsModule.Layouts,
-	["Constants.Layouts.Small"] = ConstantsModule.Layouts[ConstantsModule.Layout.Small],
-	["Constants.Layouts.Large"] = ConstantsModule.Layouts[ConstantsModule.Layout.Large],
-	["Constants.Layouts.TenFoot"] = ConstantsModule.Layouts[ConstantsModule.Layout.TenFoot]
+for i, Value in pairs({
+	Constants = Module,
+	["Constants.Colors"] = Module.Colors,
+	["Constants.Layout"] = Module.Layout,
+	["Constants.LeaveMenuNoSinkInputs"] = Module.LeaveMenuNoSinkInputs,
+	["Constants.LocalizationKeys"] = Module.LocalizationKeys,
+	["Constants.LocalizationKeys.ErrorMessages"] = Module.LocalizationKeys.ErrorMessages,
+	["Constants.Layouts"] = Module.Layouts,
+	["Constants.Layouts.Small"] = Module.Layouts[Module.Layout.Small],
+	["Constants.Layouts.Large"] = Module.Layouts[Module.Layout.Large],
+	["Constants.Layouts.TenFoot"] = Module.Layouts[Module.Layout.TenFoot]
 }) do
-	makeTableConstant(i, value)
+	makeTableConstant(i, Value)
 end
-return ConstantsModule
+return Module

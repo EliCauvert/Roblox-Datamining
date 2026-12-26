@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local InExperienceShopModule = require(CorePackages.Workspace.Packages.InExperienceShop)
 local FreeTrialTopBarSlot = if InExperienceShopModule.FFlagEnableFreeTrialTopBarChip then InExperienceShopModule.FreeTrialTopBarSlot else nil
@@ -11,10 +14,9 @@ local function openInExperienceShop()
 	if not EnabledFunction() then return end
 	if InExperienceShopModule.FFlagCenterInExperienceShopWindow then
 		require(Chrome.Integrations.InExperienceShop.ShopWindowLayout).toggleInExperienceShopWindow()
-		
-		return
 	else
-		require(Chrome.Service):toggleWindow(require(Chrome.ChromeShared.Unibar.Constants).IN_EXPERIENCE_SHOP_ID)
+		local ConstantsModule = require(Chrome.ChromeShared.Unibar.Constants)
+		require(Chrome.Service):toggleWindow(ConstantsModule.IN_EXPERIENCE_SHOP_ID)
 	end
 end
 

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
 local WithStyleFunction = require(CorePackages.Packages.UIBlox).Style.withStyle
@@ -52,8 +55,9 @@ end
 
 function AvatarPartViewport.addAccessoryToViewport(p1)
 	-- upvalues: CameraUtility (copy)
+	local Asset = p1.props.asset
 	local Model = Instance.new("Model")
-	p1.props.asset.Parent = Model
+	Asset.Parent = Model
 	Model.Parent = p1.modelRef:getValue()
 	local ViewportCamera = p1:createViewportCamera()
 	CameraUtility.SetupAccessoryCamera(Model, ViewportCamera)
@@ -89,8 +93,6 @@ function AvatarPartViewport.didMount(p1)
 	end
 	if Asset:IsA("Decal") or p1.props.assetType and MakeupPreviewUtilsModule.isMakeupAssetType(p1.props.assetType) then
 		p1:addMakeupDecalToViewport()
-		
-		return
 	else
 		p1:addAccessoryToViewport()
 	end

@@ -1,5 +1,9 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local HttpService = game:GetService("HttpService")
 local MemStorageService = game:GetService("MemStorageService")
+local LoggingProtocolModule = require(script:FindFirstAncestor("AuthAnalytics").Parent.LoggingProtocol)
 local TelemetryConfigsModule = require(script.Parent.TelemetryConfigs)
 
 local function getWallClockMillis()
@@ -9,19 +13,19 @@ end
 local function createTimeToLoginTracker(Default, p1, p2, p3)
 	-- upvalues: getWallClockMillis (copy), MemStorageService (copy), HttpService (copy), TelemetryConfigsModule (copy)
 	local Callback = p1 or getWallClockMillis
-	local P2 = p2 or MemStorageService
-	local P3 = p3 or HttpService
+	local p4 = p2 or MemStorageService
+	local p5 = p3 or HttpService
 	
 	local function readPendingAttempt()
-		-- upvalues: P2 (copy), P3 (copy)
-		local TimeToLoginPendingItem = P2:GetItem("TimeToLoginPending")
+		-- upvalues: p4 (copy), p5 (copy)
+		local TimeToLoginPendingItem = p4:GetItem("TimeToLoginPending")
 		
 		if TimeToLoginPendingItem == nil or TimeToLoginPendingItem == "" then
 			return nil
 		end
 		local Success, Result = pcall(function()
-			-- upvalues: P3 (upval), TimeToLoginPendingItem (copy)
-			return P3:JSONDecode(TimeToLoginPendingItem)
+			-- upvalues: p5 (upval), TimeToLoginPendingItem (copy)
+			return p5:JSONDecode(TimeToLoginPendingItem)
 		end)
 		
 		if Success and type(Result) == "table" then
@@ -40,75 +44,61 @@ local function createTimeToLoginTracker(Default, p1, p2, p3)
 		end
 	end
 	
-	local function _(p4)
-		-- upvalues: P2 (copy), P3 (copy)
-		P2:SetItem("TimeToLoginPending", P3:JSONEncode({
-			loginType = p4.loginType,
-			identifierType = p4.identifierType,
-			startTimeMillis = p4.startTimeMillis,
-			twoStepVerification = p4.twoStepVerification
+	local function writePendingAttempt(p6) --[[ Line: 94 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: p4 (copy), p5 (copy)
+		p4:SetItem("TimeToLoginPending", p5:JSONEncode({
+			loginType = p6.loginType,
+			identifierType = p6.identifierType,
+			startTimeMillis = p6.startTimeMillis,
+			twoStepVerification = p6.twoStepVerification
 		}))
 	end
 	
-	local _ = function(p4)
+	local function pendingAgeMillis(p6) --[[ Line: 113 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Callback (copy)
-		return Callback() - p4.startTimeMillis
+		return Callback() - p6.startTimeMillis
 	end
 	
-	local _ = function(p4, Reason)
+	local function reportInvalidDuration(p6, Reason)
 		-- upvalues: Default (copy), TelemetryConfigsModule (upval)
-		Default:logRobloxTelemetryCounter(TelemetryConfigsModule.TimeToLoginInvalidDurationConfig, 1, { loginType = p4.loginType, reason = Reason })
+		Default:logRobloxTelemetryCounter(TelemetryConfigsModule.TimeToLoginInvalidDurationConfig, 1, { loginType = p6.loginType, reason = Reason })
 	end
 	
 	return {
-		start = function(LoginType, p4)
-			-- upvalues: Callback (copy), P2 (copy), P3 (copy)
+		start = function(LoginType, p6)
+			-- upvalues: Callback (copy), p4 (copy), p5 (copy), writePendingAttempt (copy)
 			if LoginType ~= nil and LoginType ~= "" then
-				local config = {
+				local Data = {
 					twoStepVerification = false,
 					loginType = LoginType,
-					identifierType = p4 or "Unknown",
+					identifierType = p6 or "Unknown",
 					startTimeMillis = Callback()
 				}
-				P2:SetItem("TimeToLoginPending", P3:JSONEncode({
-					loginType = config.loginType,
-					identifierType = config.identifierType,
-					startTimeMillis = config.startTimeMillis,
-					twoStepVerification = config.twoStepVerification
-				}))
-				
-				return
+				writePendingAttempt(Data)
 			end
 		end,
 		markTwoStepVerification = function()
-			-- upvalues: readPendingAttempt (copy), P2 (copy), P3 (copy)
+			-- upvalues: readPendingAttempt (copy), p4 (copy), p5 (copy), writePendingAttempt (copy)
 			local PendingAttempt = readPendingAttempt()
 			
 			if PendingAttempt ~= nil and not PendingAttempt.twoStepVerification then
 				PendingAttempt.twoStepVerification = true
-				P2:SetItem("TimeToLoginPending", P3:JSONEncode({
-					loginType = PendingAttempt.loginType,
-					identifierType = PendingAttempt.identifierType,
-					startTimeMillis = PendingAttempt.startTimeMillis,
-					twoStepVerification = PendingAttempt.twoStepVerification
-				}))
-				
-				return
+				writePendingAttempt(PendingAttempt)
 			end
 		end,
 		cancel = function()
-			-- upvalues: P2 (copy)
-			P2:SetItem("TimeToLoginPending", "")
+			-- upvalues: p4 (copy)
+			p4:SetItem("TimeToLoginPending", "")
 		end,
 		finish = function()
-			-- upvalues: readPendingAttempt (copy), P2 (copy), Callback (copy), Default (copy), TelemetryConfigsModule (upval)
+			-- upvalues: readPendingAttempt (copy), p4 (copy), Callback (copy), Default (copy), TelemetryConfigsModule (upval), pendingAgeMillis (copy)
 			local PendingAttempt = readPendingAttempt()
 			
 			if PendingAttempt == nil then return end
-			P2:SetItem("TimeToLoginPending", "")
-			local CallbackResultDelta = Callback() - PendingAttempt.startTimeMillis
+			p4:SetItem("TimeToLoginPending", "")
+			local PendingAgeMillisResult: number = pendingAgeMillis(PendingAttempt)
 			
-			if CallbackResultDelta < 0 then
+			if PendingAgeMillisResult < 0 then
 				Default:logRobloxTelemetryCounter(TelemetryConfigsModule.TimeToLoginInvalidDurationConfig, 1, {
 					reason = "negative",
 					loginType = PendingAttempt.loginType
@@ -116,12 +106,10 @@ local function createTimeToLoginTracker(Default, p1, p2, p3)
 				
 				return
 			end
-			if CallbackResultDelta > 600000 then
+			if PendingAgeMillisResult > 600000 then
 				Default:logRobloxTelemetryCounter(TelemetryConfigsModule.TimeToLoginInvalidDurationConfig, 1, { reason = "stale", loginType = PendingAttempt.loginType })
-				
-				return
 			else
-				Default:logRobloxTelemetryStat(TelemetryConfigsModule.TimeToLoginStatConfig, math.floor(CallbackResultDelta), {
+				Default:logRobloxTelemetryStat(TelemetryConfigsModule.TimeToLoginStatConfig, math.floor(PendingAgeMillisResult), {
 					loginType = PendingAttempt.loginType,
 					identifierType = PendingAttempt.identifierType,
 					twoStepVerification = tostring(PendingAttempt.twoStepVerification)
@@ -133,5 +121,5 @@ end
 
 return {
 	create = createTimeToLoginTracker,
-	default = createTimeToLoginTracker(require(script:FindFirstAncestor("AuthAnalytics").Parent.LoggingProtocol).default)
+	default = createTimeToLoginTracker(LoggingProtocolModule.default)
 }

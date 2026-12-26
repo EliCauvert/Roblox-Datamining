@@ -1,8 +1,11 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.2ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local _ = require(MomentsCreation.Parent.MomentsTypes)
 local FFlagMomentsTTSDraftRestoreModule = require(MomentsCreation.Flags.FFlagMomentsTTSDraftRestore)
 
-local function _(Vector)
+local function encodeUDim2(Vector)
 	return {
 		xScale = Vector.X.Scale,
 		xOffset = Vector.X.Offset,
@@ -11,7 +14,7 @@ local function _(Vector)
 	}
 end
 
-local _ = function(p1)
+local function encodeColor3(p1)
 	return { r = p1.R, g = p1.G, b = p1.B }
 end
 
@@ -40,7 +43,7 @@ local function encodeTextOverlay(p1)
 	}
 end
 
-local _ = function(p1)
+local function encodeStickerOverlay(p1) --[[ Line: 121 | Recovered 1 call inlined by the compiler ]]
 	local Position = p1.position
 	
 	return {
@@ -58,7 +61,7 @@ local _ = function(p1)
 	}
 end
 
-local _ = function(Voice)
+local function encodeVoice(Voice)
 	return {
 		text = Voice.text,
 		voiceId = Voice.voiceId,
@@ -66,19 +69,31 @@ local _ = function(Voice)
 	}
 end
 
-local function decodeUDim2(Position)
-	return if type(Position) == "table" and (type(Position.xScale) == "number" and type(Position.xOffset) == "number" and type(Position.yScale) == "number" and type(Position.yOffset) == "number") then UDim2.new(Position.xScale, Position.xOffset, Position.yScale, Position.yOffset) else nil
+local function decodeUDim2(Position): UDim2?
+	if type(Position) ~= "table" then
+		return nil
+	elseif type(Position.xScale) == "number" and type(Position.xOffset) == "number" and type(Position.yScale) == "number" and type(Position.yOffset) == "number" then
+		return UDim2.new(Position.xScale, Position.xOffset, Position.yScale, Position.yOffset)
+	else
+		return nil
+	end
 end
 
-local _ = function(p1)
-	return if type(p1) == "table" and (type(p1.r) == "number" and type(p1.g) == "number" and type(p1.b) == "number") then Color3.new(p1.r, p1.g, p1.b) else nil
+local function decodeColor3(p1): Color3?
+	if type(p1) ~= "table" then
+		return nil
+	elseif type(p1.r) == "number" and type(p1.g) == "number" and type(p1.b) == "number" then
+		return Color3.new(p1.r, p1.g, p1.b)
+	else
+		return nil
+	end
 end
 
-local _ = function(p1, p2)
-	if type(p2) == "string" then
+local function safeDecodeEnum(CaptureType, CaptureType1) --[[ Line: 213 | Recovered 3 calls inlined by the compiler ]]
+	if type(CaptureType1) == "string" then
 		local Success, Result = pcall(function()
-			-- upvalues: p1 (copy), p2 (copy)
-			return p1[p2]
+			-- upvalues: CaptureType (copy), CaptureType1 (copy)
+			return CaptureType[CaptureType1]
 		end)
 		
 		return if Success then Result else nil
@@ -88,7 +103,7 @@ local _ = function(p1, p2)
 end
 
 local function decodeTextOverlay(p1)
-	-- upvalues: decodeUDim2 (copy)
+	-- upvalues: decodeUDim2 (copy), safeDecodeEnum (copy)
 	if type(p1) ~= "table" or type(p1.textOverlayStyle) ~= "table" then
 		return nil
 	end
@@ -96,43 +111,23 @@ local function decodeTextOverlay(p1)
 	local DecodeUDimResult = decodeUDim2(p1.position)
 	local _Font = Enum.Font
 	local TextOverlayStyleFont = TextOverlayStyle.font
-	local v1 = nil
-	
-	if type(TextOverlayStyleFont) == "string" then
-		local Success, Result = pcall(function()
-			-- upvalues: _Font (copy), TextOverlayStyleFont (copy)
-			return _Font[TextOverlayStyleFont]
-		end)
-		v1 = if Success then Result else nil
-	else
-		v1 = nil
-	end
+	local SafeDecodeEnumResult = safeDecodeEnum(_Font, TextOverlayStyleFont)
 	local FontColor = TextOverlayStyle.fontColor
 	local _Color3 = if type(FontColor) == "table" and (type(FontColor.r) == "number" and type(FontColor.g) == "number" and type(FontColor.b) == "number") then Color3.new(FontColor.r, FontColor.g, FontColor.b) else nil
 	local TextXAlignment = Enum.TextXAlignment
 	local TextXAlignment1 = TextOverlayStyle.textXAlignment
-	local TextXAlignment2 = nil
-	
-	if type(TextXAlignment1) == "string" then
-		local Success1, Result1 = pcall(function()
-			-- upvalues: TextXAlignment (copy), TextXAlignment1 (copy)
-			return TextXAlignment[TextXAlignment1]
-		end)
-		TextXAlignment2 = if Success1 then Result1 else nil
-	else
-		TextXAlignment2 = nil
-	end
-	return if DecodeUDimResult == nil or v1 == nil or _Color3 == nil or TextXAlignment2 == nil then nil elseif type(p1.rotation) == "number" and type(p1.scale) == "number" and type(p1.text) == "string" and type(p1.zIndex) == "number" and type(TextOverlayStyle.fontSize) == "number" then {
+	local SafeDecodeEnumResult1 = safeDecodeEnum(TextXAlignment, TextXAlignment1)
+	return if DecodeUDimResult == nil or SafeDecodeEnumResult == nil or _Color3 == nil or SafeDecodeEnumResult1 == nil then nil elseif type(p1.rotation) == "number" and type(p1.scale) == "number" and type(p1.text) == "string" and type(p1.zIndex) == "number" and type(TextOverlayStyle.fontSize) == "number" then {
 		position = DecodeUDimResult,
 		rotation = p1.rotation,
 		scale = p1.scale,
 		text = p1.text,
 		zIndex = p1.zIndex,
 		textOverlayStyle = {
-			font = v1,
+			font = SafeDecodeEnumResult,
 			fontColor = _Color3,
 			fontSize = TextOverlayStyle.fontSize,
-			textXAlignment = TextXAlignment2
+			textXAlignment = SafeDecodeEnumResult1
 		}
 	} else nil
 end
@@ -173,36 +168,23 @@ end
 
 return {
 	serialize = function(p1)
-		-- upvalues: encodeTextOverlay (copy), FFlagMomentsTTSDraftRestoreModule (copy)
+		-- upvalues: encodeTextOverlay (copy), FFlagMomentsTTSDraftRestoreModule (copy), encodeStickerOverlay (copy)
 		local Edits = p1.edits
 		local Edits1 = { trim = Edits.trim, music = Edits.music }
 		
 		if Edits.text then
 			local Text = {}
 			
-			for _, value in Edits.text do
-				table.insert(Text, (encodeTextOverlay(value)))
+			for _, Value in Edits.text do
+				table.insert(Text, (encodeTextOverlay(Value)))
 			end
 			Edits1.text = Text
 		end
 		if Edits.sticker then
 			local Sticker = {}
 			
-			for _, value1 in Edits.sticker do
-				local Position = value1.position
-				table.insert(Sticker, {
-					stickerURI = value1.stickerURI,
-					position = {
-						xScale = Position.X.Scale,
-						xOffset = Position.X.Offset,
-						yScale = Position.Y.Scale,
-						yOffset = Position.Y.Offset
-					},
-					stickerSize = value1.stickerSize,
-					rotation = value1.rotation,
-					scale = value1.scale,
-					zIndex = value1.zIndex
-				})
+			for _, Value1 in Edits.sticker do
+				table.insert(Sticker, encodeStickerOverlay(Value1))
 			end
 			Edits1.sticker = Sticker
 		end
@@ -227,7 +209,7 @@ return {
 		}
 	end,
 	deserialize = function(p2)
-		-- upvalues: decodeTrim (copy), decodeMusic (copy), decodeTextOverlay (copy), decodeStickerOverlay (copy), FFlagMomentsTTSDraftRestoreModule (copy), decodeVoice (copy)
+		-- upvalues: decodeTrim (copy), decodeMusic (copy), decodeTextOverlay (copy), decodeStickerOverlay (copy), FFlagMomentsTTSDraftRestoreModule (copy), decodeVoice (copy), safeDecodeEnum (copy)
 		if type(p2) ~= "table" then
 			return nil
 		end
@@ -238,18 +220,8 @@ return {
 		end
 		local CaptureType = Enum.CaptureType
 		local CaptureType1 = CaptureRef.captureType
-		local CaptureType2 = nil
-		
-		if type(CaptureType1) == "string" then
-			local Success, Result = pcall(function()
-				-- upvalues: CaptureType (copy), CaptureType1 (copy)
-				return CaptureType[CaptureType1]
-			end)
-			CaptureType2 = if Success then Result else nil
-		else
-			CaptureType2 = nil
-		end
-		if CaptureType2 == nil then
+		local SafeDecodeEnumResult = safeDecodeEnum(CaptureType, CaptureType1)
+		if SafeDecodeEnumResult == nil then
 			return nil
 		end
 		local Edits = p2.edits
@@ -281,8 +253,8 @@ return {
 			end
 			local Text = {}
 			
-			for _, value in Edits.text do
-				local DecodeTextOverlayResult = decodeTextOverlay(value)
+			for _, Value in Edits.text do
+				local DecodeTextOverlayResult = decodeTextOverlay(Value)
 				
 				if DecodeTextOverlayResult == nil then
 					return nil
@@ -297,8 +269,8 @@ return {
 			end
 			local Sticker = {}
 			
-			for _, value1 in Edits.sticker do
-				local DecodeStickerOverlayResult = decodeStickerOverlay(value1)
+			for _, Value1 in Edits.sticker do
+				local DecodeStickerOverlayResult = decodeStickerOverlay(Value1)
 				
 				if DecodeStickerOverlayResult == nil then
 					return nil
@@ -312,7 +284,10 @@ return {
 		end
 		return if type(p2.userId) == "string" and ((p2.description == nil or type(p2.description) == "string") and ((p2.commentsEnabled == nil or type(p2.commentsEnabled) == "boolean") and type(p2.lastSaveTime) == "number")) then {
 			userId = p2.userId,
-			captureRef = { localId = CaptureRef.localId, captureType = CaptureType2 },
+			captureRef = {
+				localId = CaptureRef.localId,
+				captureType = SafeDecodeEnumResult
+			},
 			description = p2.description,
 			commentsEnabled = p2.commentsEnabled,
 			edits = Edits1,

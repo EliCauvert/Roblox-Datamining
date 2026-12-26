@@ -1,6 +1,11 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
+local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
+local Categories = { ValidationEnumsModule.UploadCategory.LAYERED_CLOTHING }
 
 local function collectViolationDetails(p1)
 	local List = {}
@@ -28,9 +33,7 @@ local function collectViolationDetails(p1)
 end
 
 return {
-	categories = {
-		require(Parent.validationSystem.ValidationEnums).UploadCategory.LAYERED_CLOTHING
-	},
+	categories = Categories,
 	fflag = require(Parent.flags.getFFlagUGCValidateAQCagePartPlacement),
 	run = function(p2, p3)
 		-- upvalues: ErrorSourceStringsModule (copy), collectViolationDetails (copy)
@@ -41,26 +44,26 @@ return {
 			
 			return
 		end
-		for CageName, value in MeasureCagePartPlacement do
+		for CageName, Value in MeasureCagePartPlacement do
 			if CageName ~= "measurement_score" then
-				if value == nil or value.score == nil then
+				if Value == nil or Value.score == nil then
 					p2:warn(ErrorSourceStringsModule.Keys.AQSWarn_MissingData, { measureName = "Measure_Cage_Part_Placement" })
 					break
 				end
-				if tonumber(value.score) ~= 100 then
-					for _, value1 in collectViolationDetails(value) do
-						if value1.violationType == "part_vertex_count_mismatch" then
+				if tonumber(Value.score) ~= 100 then
+					for _, Value1 in collectViolationDetails(Value) do
+						if Value1.violationType == "part_vertex_count_mismatch" then
 							p2:fail(ErrorSourceStringsModule.Keys.AQSFail_CagePartVertexCount, {
 								cageName = CageName,
-								partName = value1.partName,
-								expectedCount = value1.expectedCount,
-								actualCount = value1.actualCount
+								partName = Value1.partName,
+								expectedCount = Value1.expectedCount,
+								actualCount = Value1.actualCount
 							})
 						else
 							p2:fail(ErrorSourceStringsModule.Keys.AQSFail_CagePartPlacement, {
 								cageName = CageName,
-								upperPart = value1.upperPart,
-								lowerPart = value1.lowerPart
+								upperPart = Value1.upperPart,
+								lowerPart = Value1.lowerPart
 							})
 						end
 					end

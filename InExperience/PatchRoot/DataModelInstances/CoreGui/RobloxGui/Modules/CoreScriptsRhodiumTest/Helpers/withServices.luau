@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local HttpService = game:GetService("HttpService")
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -11,27 +14,26 @@ local ColorMode = require(CorePackages.Packages.Foundation).Enums.ColorMode
 
 local function dumpInstanceTree(Child, p1)
 	-- upvalues: dumpInstanceTree (copy)
-	local P1 = p1 or ""
+	local p2 = p1 or ""
 	
 	if Child == nil then
-		print(P1 .. "[nil Instance]")
+		print(p2 .. "[nil Instance]")
 		
 		return
 	end
-	print(P1 .. Child.Name)
-	local Text = P1 .. "  "
+	print(p2 .. Child.Name)
+	local Text = p2 .. "  "
 	
-	for _, child in ipairs(Child:GetChildren()) do
-		dumpInstanceTree(child, Text)
+	for _, Child1 in ipairs(Child:GetChildren()) do
+		dumpInstanceTree(Child1, Text)
 	end
 end
 
-return function(Callback, p2, p3, p4, p5)
+return function(Callback, p3, p4, p5, p6)
 	-- upvalues: RoduxModule (copy), RoactModule (copy), RoactRoduxModule (copy), AppStyleProvider (copy), ColorMode (copy), Constants (copy), HttpService (copy), CoreGui (copy), dumpInstanceTree (copy)
-	local Text = "Test-" .. HttpService:GenerateGUID(false)
-	local MountResult = RoactModule.mount(RoactModule.createElement("ScreenGui", { ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, {
-		[tostring(p2)] = RoactModule.createElement(RoactRoduxModule.StoreProvider, {
-			store = RoduxModule.Store.new(p3, p4 or {}, { RoduxModule.thunkMiddleware })
+	local ScreenGui = RoactModule.createElement("ScreenGui", { ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, {
+		[tostring(p3)] = RoactModule.createElement(RoactRoduxModule.StoreProvider, {
+			store = RoduxModule.Store.new(p4, p5 or {}, { RoduxModule.thunkMiddleware })
 		}, {
 			AppStyleProvider = RoactModule.createElement(AppStyleProvider, {
 				style = {
@@ -39,10 +41,12 @@ return function(Callback, p2, p3, p4, p5)
 					fontName = Constants.FontName.Gotham
 				}
 			}, {
-				Folder = RoactModule.createElement("Folder", {}, { Root = RoactModule.createElement(p2, p5 or {}) })
+				Folder = RoactModule.createElement("Folder", {}, { Root = RoactModule.createElement(p3, p6 or {}) })
 			})
 		})
-	}), CoreGui, Text)
+	})
+	local Text = "Test-" .. HttpService:GenerateGUID(false)
+	local MountResult = RoactModule.mount(ScreenGui, CoreGui, Text)
 	local ClassName: string = ("game.CoreGui.%s.*[ClassName=Folder].*"):format(Text)
 	local Success, Result = pcall(function()
 		-- upvalues: Callback (copy), ClassName (copy)

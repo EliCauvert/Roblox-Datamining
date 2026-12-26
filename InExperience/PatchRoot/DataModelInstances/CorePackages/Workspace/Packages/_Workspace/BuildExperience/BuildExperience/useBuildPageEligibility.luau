@@ -1,5 +1,9 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local AmpUpsellModule = require(Parent.AmpUpsell)
+local NavigationModule = require(Parent.Navigation)
 local NavigationRoduxModule = require(Parent.NavigationRodux)
 local ReactModule = require(Parent.React)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -7,7 +11,7 @@ local RobloxAppNavigationModule = require(Parent.RobloxAppNavigation)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
-local UseNavigationFocusFunction = require(Parent.Navigation).useNavigationFocus
+local UseNavigationFocusFunction = NavigationModule.useNavigationFocus
 local AccessResponseEnum = AmpUpsellModule.AmpEnums.AccessResponseEnum
 local ActionStatusEnum = AmpUpsellModule.AmpEnums.ActionStatusEnum
 local OpenAmpWizardContainerFunction = AmpUpsellModule.OpenAmpWizardContainer
@@ -27,13 +31,13 @@ local Frozen = table.freeze({
 	Leaving = "Leaving"
 })
 
-local function _(List): boolean
+local function wasCancelled(List): boolean
 	-- upvalues: ActionStatusEnum (copy)
 	if List == nil then
 		return false
 	end
-	for _, value in List do
-		if value == ActionStatusEnum.Cancelled then
+	for _, Value in List do
+		if Value == ActionStatusEnum.Cancelled then
 			return true
 		end
 	end
@@ -68,8 +72,6 @@ return {
 			
 			if FFlagSignalsNavP3Dispatch then
 				NavigationCommands.back(true)
-				
-				return
 			else
 				UseDispatchResult(NavigateBackFunction(true))
 			end
@@ -83,8 +85,6 @@ return {
 			
 			if FFlagSignalsNavP3Dispatch then
 				NavigationCommands.sideways({ routeName = AppPage.Home }, true)
-				
-				return
 			else
 				UseDispatchResult(NavigateSidewaysFunction({ name = AppPage.Home }, true))
 			end
@@ -108,8 +108,6 @@ return {
 				end
 				if CanViewBuild then
 					UseStateResult2_1(Frozen.Error)
-					
-					return
 				else
 					UseStateResult2_1(Frozen.Ineligible)
 				end
@@ -128,8 +126,8 @@ return {
 			else
 				Flag = false
 				
-				for _, value in List do
-					if value == ActionStatusEnum.Cancelled then
+				for _, Value in List do
+					if Value == ActionStatusEnum.Cancelled then
 						Flag = true
 						break
 					end
@@ -137,8 +135,6 @@ return {
 			end
 			if Flag then
 				UseResult()
-				
-				return
 			else
 				UseStateResult2_1(Frozen.Error)
 			end
@@ -180,8 +176,6 @@ return {
 			if p1 and UseNavigationFocusResult and UseStateResult1 == Frozen.Prompting and not UseAppPolicyResult2 and UseAppPolicyResult and not UseRefResult.current then
 				UseRefResult.current = true
 				UseDispatchResult(OpenAmpWizardContainerFunction(FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature, UseResult3, nil, "BuildPage", nil, FStringCoreContentAmpNameSpace))
-				
-				return
 			end
 		end, {
 			UseAppPolicyResult, UseAppPolicyResult2, UseDispatchResult, p1, UseResult3,

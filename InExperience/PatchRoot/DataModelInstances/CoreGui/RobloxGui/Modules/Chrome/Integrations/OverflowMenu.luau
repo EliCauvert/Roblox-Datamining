@@ -1,4 +1,7 @@
-﻿local Chrome = script:FindFirstAncestor("Chrome")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 17.0ms ]]
+
+local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local ServiceModule = require(Chrome.Service)
@@ -82,7 +85,7 @@ end else nil
 local ShouldShowPlatformChatBasedOnPolicyModule = GetFFlagEnableAppChatInExperienceFunction() and (AppChatEnabledChromeDropdownFtuxTooltip and GetShouldShowPlatformChatBasedOnPolicyModule())
 local IsInExperienceUIVREnabled = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
 local InExperienceUIVRIXP = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).InExperienceUIVRIXP
-local SELFIEVIEWID = ConstantsModule.SELFIE_VIEW_ID
+local SelfieViewId = ConstantsModule.SELFIE_VIEW_ID
 local NewMappedSignal = MappedSignal.new(PlayerListManagerModule:GetSetVisibleChangedEvent().Event, function()
 	-- upvalues: PlayerListManagerModule (copy)
 	return PlayerListManagerModule:GetSetVisible()
@@ -106,8 +109,6 @@ ChromeUtilsModule.setCoreGuiAvailability(ServiceModule:register({
 		end
 		if IsInExperienceUIVREnabled and IsSpatialFunction() and not InExperienceUIVRIXP:isMovePanelToCenter() then
 			PlayerListManagerModule:SetVisibility(not PlayerListManagerModule:GetSetVisible())
-			
-			return
 		else
 			ChromeIntegrationUtilsModule.dismissRobloxMenuAndRun(function()
 				-- upvalues: PlayerListManagerModule (upval)
@@ -141,8 +142,6 @@ local RegisterResult = ServiceModule:register({
 		end
 		if IsInExperienceUIVREnabled and IsSpatialFunction() and not InExperienceUIVRIXP:isMovePanelToCenter() then
 			EmotesMenuMasterModule:open()
-			
-			return
 		else
 			ChromeIntegrationUtilsModule.dismissRobloxMenuAndRun(function()
 				-- upvalues: EmotesMenuMasterModule (upval)
@@ -165,8 +164,6 @@ function updateEmoteAvailability()
 	-- upvalues: v1 (ref), MenuIsVisible (ref), RegisterResult (copy)
 	if v1 and MenuIsVisible then
 		RegisterResult.availability:available()
-		
-		return
 	else
 		RegisterResult.availability:unavailable()
 	end
@@ -224,25 +221,17 @@ ChromeUtilsModule.setCoreGuiAvailability(ServiceModule:register({
 			end
 			if IsInExperienceUIVREnabled and IsSpatialFunction() and not InExperienceUIVRIXP:isMovePanelToCenter() then
 				Features.toggleVisibility(Features.FeatureName.Backpack)
-				
-				return
 			else
 				ChromeIntegrationUtilsModule.dismissRobloxMenuAndRun(function()
 					-- upvalues: Features (upval)
 					Features.toggleVisibility(Features.FeatureName.Backpack)
 				end)
-				
-				return
 			end
 		elseif BackpackScriptModule.IsOpen then
 			BackpackScriptModule:OpenClose()
-			
-			return
 		else
 			if IsInExperienceUIVREnabled and IsSpatialFunction() and not InExperienceUIVRIXP:isMovePanelToCenter() then
 				BackpackScriptModule:OpenClose()
-				
-				return
 			else
 				ChromeIntegrationUtilsModule.dismissRobloxMenuAndRun(function()
 					-- upvalues: BackpackScriptModule (upval)
@@ -281,8 +270,6 @@ function updateRespawn(p1)
 	-- upvalues: RegisterResult1 (copy)
 	if p1 then
 		RegisterResult1.availability:available()
-		
-		return
 	else
 		RegisterResult1.availability:unavailable()
 	end
@@ -307,7 +294,7 @@ if ServiceModule:orderAlignment():get() == Enum.HorizontalAlignment.Right then
 	end)
 end
 function HamburgerButton(p1)
-	-- upvalues: UseStyleFunction (copy), ReactModule (copy), RunService (copy), FFlagChromeNineDotActivityIndicator (copy), FFlagChromeNineDotActivityIndicator1 (copy), FFlagEnableAnyFreeTrialToolTipModule (copy), UsePublishShopAvailabilityModule (copy), UseInExperienceOfferExposureModule (copy), UseOfferNineDotActivityIndicatorModule (ref), UseFreeTrialNineDotActivityIndicatorModule (ref), FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), NewMappedSignal4 (copy), UseMappedSignalFunction (copy), ShouldShowPlatformChatBasedOnPolicyModule (copy), CommonFtuxTooltipModule (copy), UnibarConnectTooltipPriority (copy), GetFFlagIsSquadEnabledFunction (copy), GetFStringConnectTooltipLocalStorageKeyModule (copy), GetFIntRobloxConnectFtuxShowDelayMsModule (copy), GetFIntRobloxConnectFtuxDismissDelayMsModule (copy), UseAppPolicyFunction (copy), FFlagExperienceAgeRatingBadge (copy), MenuIconContextModule (copy), IsSideSheetEnabledModule (copy), SelectionCursorProvider (copy), MenuIconModule (copy), ImageSetLabel (copy), Images (copy), SelfieViewModule (copy), ServiceModule (copy), SELFIEVIEWID (copy), AvatarSwitcherFtuxTooltip (copy), AvatarSwitcherFtuxTooltipModule (copy), FFlagEnableInExperienceShop (copy), InExperienceShopFtuxTooltipModule (ref), MenuOfferTooltipModule (copy), FreeTrialToolTipChrome (ref), OpenInExperienceShopWindow (ref)
+	-- upvalues: UseStyleFunction (copy), ReactModule (copy), RunService (copy), FFlagChromeNineDotActivityIndicator (copy), FFlagChromeNineDotActivityIndicator1 (copy), FFlagEnableAnyFreeTrialToolTipModule (copy), UsePublishShopAvailabilityModule (copy), UseInExperienceOfferExposureModule (copy), UseOfferNineDotActivityIndicatorModule (ref), UseFreeTrialNineDotActivityIndicatorModule (ref), FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), NewMappedSignal4 (copy), UseMappedSignalFunction (copy), ShouldShowPlatformChatBasedOnPolicyModule (copy), CommonFtuxTooltipModule (copy), UnibarConnectTooltipPriority (copy), GetFFlagIsSquadEnabledFunction (copy), GetFStringConnectTooltipLocalStorageKeyModule (copy), GetFIntRobloxConnectFtuxShowDelayMsModule (copy), GetFIntRobloxConnectFtuxDismissDelayMsModule (copy), UseAppPolicyFunction (copy), FFlagExperienceAgeRatingBadge (copy), MenuIconContextModule (copy), IsSideSheetEnabledModule (copy), SelectionCursorProvider (copy), MenuIconModule (copy), ImageSetLabel (copy), Images (copy), SelfieViewModule (copy), ServiceModule (copy), SelfieViewId (copy), AvatarSwitcherFtuxTooltip (copy), AvatarSwitcherFtuxTooltipModule (copy), FFlagEnableInExperienceShop (copy), InExperienceShopFtuxTooltipModule (ref), MenuOfferTooltipModule (copy), FreeTrialToolTipChrome (ref), OpenInExperienceShopWindow (ref)
 	local ToggleTransition = p1.toggleTransition
 	local UseStyleResult = UseStyleFunction()
 	local UseRefResult = ReactModule.useRef(nil)
@@ -324,18 +311,28 @@ function HamburgerButton(p1)
 	if FFlagChromeNineDotActivityIndicator1 then
 		UseFreeTrialNineDotActivityIndicatorModule()
 	end
-	local ICONSIZE = nil
-	local MEDIUMICONSIZE = nil
+	local IconSize = nil
+	local MediumIconSize = nil
 	
 	if FFlagTokenizeUnibarConstantsWithStyleProvider then
 		local UseResult = UnibarStyle.use()
-		ICONSIZE = UseResult.ICON_SIZE
-		MEDIUMICONSIZE = UseResult.MEDIUM_ICON_SIZE
+		IconSize = UseResult.ICON_SIZE
+		MediumIconSize = UseResult.MEDIUM_ICON_SIZE
 	else
-		ICONSIZE = ConstantsModule.ICON_SIZE
-		MEDIUMICONSIZE = ConstantsModule.MEDIUM_ICON_SIZE
+		IconSize = ConstantsModule.ICON_SIZE
+		MediumIconSize = ConstantsModule.MEDIUM_ICON_SIZE
 	end
 	local UseMappedSignalResult = NewMappedSignal4 and UseMappedSignalFunction(NewMappedSignal4) or false
+	local CommonFtuxTooltipModuleResult = if ShouldShowPlatformChatBasedOnPolicyModule then CommonFtuxTooltipModule({
+		id = "CONNECT_TOOLTIP",
+		priority = UnibarConnectTooltipPriority,
+		isIconVisible = p1.visible,
+		headerKey = if GetFFlagIsSquadEnabledFunction() then "CoreScripts.FTUX.Heading.CheckOutRobloxParty" else "CoreScripts.FTUX.Heading.CheckOutRobloxConnect",
+		bodyKey = if GetFFlagIsSquadEnabledFunction() then "CoreScripts.FTUX.Label.PartyWithYourFriendsAnytime" else "CoreScripts.FTUX.Label.ChatWithYourFriendsAnytime",
+		localStorageKey = GetFStringConnectTooltipLocalStorageKeyModule(),
+		showDelay = GetFIntRobloxConnectFtuxShowDelayMsModule(),
+		dismissDelay = GetFIntRobloxConnectFtuxDismissDelayMsModule()
+	}) else nil
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
 		return p2.getShowGameAgeRating()
 	end)
@@ -343,12 +340,12 @@ function HamburgerButton(p1)
 	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
-		Size = UDim2.new(0, ICONSIZE, 0, ICONSIZE),
+		Size = UDim2.new(0, IconSize, 0, IconSize),
 		ref = if RunService:IsStudio() and not FFlagEnableAnyFreeTrialToolTipModule then nil else UseRefResult,
 		BackgroundColor3 = UseStyleResult.Theme.BackgroundOnHover.Color,
-		BackgroundTransparency = ToggleTransition:map(function(p2): number
+		BackgroundTransparency = ToggleTransition:map(function(Scale): number
 			-- upvalues: UseStyleResult (copy)
-			return 1 - (1 - UseStyleResult.Theme.BackgroundOnHover.Transparency) * p2
+			return 1 - (1 - UseStyleResult.Theme.BackgroundOnHover.Transparency) * Scale
 		end)
 	}, {
 		ReactModule.createElement("UICorner", { Name = "Corner", CornerRadius = UDim.new(1, 0) }),
@@ -363,16 +360,16 @@ function HamburgerButton(p1)
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.new(0.5, 0, 0.5, 0),
 			Image = Images["icons/common/hamburgermenu"],
-			Size = ToggleTransition:map(function(p2: number): UDim2
-				-- upvalues: ICONSIZE (ref)
-				local v2 = 1 - p2
+			Size = ToggleTransition:map(function(A: number): UDim2
+				-- upvalues: IconSize (ref)
+				local B = 1 - A
 				
-				return UDim2.new(0, ICONSIZE * v2, 0, ICONSIZE * v2)
+				return UDim2.new(0, IconSize * B, 0, IconSize * B)
 			end),
 			ImageColor3 = UseStyleResult.Theme.IconEmphasis.Color,
-			ImageTransparency = ToggleTransition:map(function(p2)
+			ImageTransparency = ToggleTransition:map(function(Scale)
 				-- upvalues: UseStyleResult (copy)
-				return p2 * UseStyleResult.Theme.IconEmphasis.Transparency
+				return Scale * UseStyleResult.Theme.IconEmphasis.Transparency
 			end)
 		}),
 		if IsSideSheetEnabledModule then nil else ReactModule.createElement(ImageSetLabel, {
@@ -381,31 +378,22 @@ function HamburgerButton(p1)
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.new(0.5, 0, 0.5, 0),
 			Image = Images["icons/navigation/close"],
-			Size = ToggleTransition:map(function(p2): UDim2
-				-- upvalues: MEDIUMICONSIZE (ref)
-				return UDim2.new(0, MEDIUMICONSIZE * p2, 0, MEDIUMICONSIZE * p2)
+			Size = ToggleTransition:map(function(Scale): UDim2
+				-- upvalues: MediumIconSize (ref)
+				return UDim2.new(0, MediumIconSize * Scale, 0, MediumIconSize * Scale)
 			end),
 			ImageColor3 = UseStyleResult.Theme.IconEmphasis.Color,
-			ImageTransparency = ToggleTransition:map(function(p2: number)
+			ImageTransparency = ToggleTransition:map(function(A: number)
 				-- upvalues: UseStyleResult (copy)
-				return (1 - p2) * UseStyleResult.Theme.IconEmphasis.Transparency
+				return (1 - A) * UseStyleResult.Theme.IconEmphasis.Transparency
 			end)
 		}),
-		if SelfieViewModule.useCameraOn() and not ServiceModule:isWindowOpen(SELFIEVIEWID) and not UseMappedSignalResult then ReactModule.createElement(SelfieViewModule.CameraStatusDot, {
+		if SelfieViewModule.useCameraOn() and not ServiceModule:isWindowOpen(SelfieViewId) and not UseMappedSignalResult then ReactModule.createElement(SelfieViewModule.CameraStatusDot, {
 			Name = "CameraStatusDot",
 			ZIndex = 2,
 			Position = UDim2.new(1, -4, 1, -7)
 		}) else nil,
-		if ShouldShowPlatformChatBasedOnPolicyModule then CommonFtuxTooltipModule({
-			id = "CONNECT_TOOLTIP",
-			priority = UnibarConnectTooltipPriority,
-			isIconVisible = p1.visible,
-			headerKey = if GetFFlagIsSquadEnabledFunction() then "CoreScripts.FTUX.Heading.CheckOutRobloxParty" else "CoreScripts.FTUX.Heading.CheckOutRobloxConnect",
-			bodyKey = if GetFFlagIsSquadEnabledFunction() then "CoreScripts.FTUX.Label.PartyWithYourFriendsAnytime" else "CoreScripts.FTUX.Label.ChatWithYourFriendsAnytime",
-			localStorageKey = GetFStringConnectTooltipLocalStorageKeyModule(),
-			showDelay = GetFIntRobloxConnectFtuxShowDelayMsModule(),
-			dismissDelay = GetFIntRobloxConnectFtuxDismissDelayMsModule()
-		}) else nil,
+		CommonFtuxTooltipModuleResult,
 		if AvatarSwitcherFtuxTooltip then ReactModule.createElement(AvatarSwitcherFtuxTooltipModule, { visible = p1.visible }) else nil,
 		if FFlagEnableInExperienceShop then ReactModule.createElement(InExperienceShopFtuxTooltipModule, { visible = p1.visible }) else nil,
 		if RunService:IsStudio() then nil else ReactModule.createElement(MenuOfferTooltipModule, { anchorRef = UseRefResult, visible = p1.visible }),

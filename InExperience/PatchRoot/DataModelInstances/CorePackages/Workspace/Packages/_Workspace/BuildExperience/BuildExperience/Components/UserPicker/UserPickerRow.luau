@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -26,6 +29,30 @@ return function(p1)
 	local UnknownUser = UseLocalizationResult.unknownUser
 	local Username = UseLocalizationResult.username
 	local UseTokensResult = UseTokensFunction()
+	local Frame = ReactModule.createElement("Frame", {
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y
+	}, {
+		Item = ReactModule.createElement(List.Item, {
+			leading = { type = AccessoryType.Avatar, userId = p1.userId },
+			title = if UseUserProfileInfoModuleResult.displayName == "" then UnknownUser else UseUserProfileInfoModuleResult.displayName,
+			description = Username,
+			trailing = if p1.isSelected then ReactModule.createElement(Icon, {
+				name = IconName.CheckLarge,
+				size = IconSize.Medium,
+				style = UseTokensResult.Color.Content.Emphasis
+			}) else nil
+		}),
+		Scrim = if p1.isDisabled then ReactModule.createElement("Frame", {
+			BackgroundTransparency = 0.5,
+			BorderSizePixel = 0,
+			ZIndex = 2,
+			Size = UDim2.fromScale(1, 1),
+			BackgroundColor3 = UseTokensResult.Color.Surface.Surface_100.Color3
+		}) else nil
+	})
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
@@ -34,30 +61,5 @@ return function(p1)
 		stateLayer = {},
 		isDisabled = p1.isDisabled,
 		testId = p1.testId
-	}, {
-		Item = ReactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			Size = UDim2.new(1, 0, 0, 0),
-			AutomaticSize = Enum.AutomaticSize.Y
-		}, {
-			Item = ReactModule.createElement(List.Item, {
-				leading = { type = AccessoryType.Avatar, userId = p1.userId },
-				title = if UseUserProfileInfoModuleResult.displayName == "" then UnknownUser else UseUserProfileInfoModuleResult.displayName,
-				description = Username,
-				trailing = if p1.isSelected then ReactModule.createElement(Icon, {
-					name = IconName.CheckLarge,
-					size = IconSize.Medium,
-					style = UseTokensResult.Color.Content.Emphasis
-				}) else nil
-			}),
-			Scrim = if p1.isDisabled then ReactModule.createElement("Frame", {
-				BackgroundTransparency = 0.5,
-				BorderSizePixel = 0,
-				ZIndex = 2,
-				Size = UDim2.fromScale(1, 1),
-				BackgroundColor3 = UseTokensResult.Color.Surface.Surface_100.Color3
-			}) else nil
-		})
-	})
+	}, { Item = Frame })
 end

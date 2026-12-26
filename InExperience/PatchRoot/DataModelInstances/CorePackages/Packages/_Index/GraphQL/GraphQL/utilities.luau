@@ -1,4 +1,7 @@
-﻿local BuildASTSchemaModule = require(script.buildASTSchema)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local BuildASTSchemaModule = require(script.buildASTSchema)
 local PrintSchemaModule = require(script.printSchema)
 local TypeInfoModule = require(script.TypeInfo)
 local TypeComparatorsModule = require(script.typeComparators)

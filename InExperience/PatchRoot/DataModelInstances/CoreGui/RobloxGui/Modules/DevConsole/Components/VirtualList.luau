@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local VirtualList = RoactModule.Component:extend("VirtualList")
 
@@ -32,8 +35,6 @@ function VirtualList.connectScrollListenersIfNeeded(p1)
 		p1.canvasPosConnector = Current:GetPropertyChangedSignal("CanvasPosition"):Connect(p1.onScrollPropertyChanged)
 		p1.absSizeConnector = Current:GetPropertyChangedSignal("AbsoluteSize"):Connect(p1.onScrollPropertyChanged)
 		p1.onScrollPropertyChanged()
-		
-		return
 	end
 end
 
@@ -99,10 +100,11 @@ function VirtualList.render(p1)
 			TextColor3 = ConstantsModule.Color.Text
 		})
 	end
-	local NewFloored = math.floor(p1.state.canvasPosY / RowHeight) - 4 + 1
+	local AbsSizeY = p1.state.absSizeY
+	local NewFlooredCanvasPosY = math.floor(p1.state.canvasPosY / RowHeight) - 4 + 1
 	local Frames = {}
 	
-	for i = math.clamp(NewFloored, 1, CountItems), math.clamp(NewFloored + (math.ceil(p1.state.absSizeY / RowHeight) + 8) - 1, 1, CountItems) do
+	for i = math.clamp(NewFlooredCanvasPosY, 1, CountItems), math.clamp(NewFlooredCanvasPosY + (math.ceil(AbsSizeY / RowHeight) + 8) - 1, 1, CountItems) do
 		Frames["row" .. i] = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,

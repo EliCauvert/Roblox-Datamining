@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ServicesModule = require(Foundation.Utility.Wrappers.Services)
 local GuiService = ServicesModule.GuiService
@@ -11,7 +14,7 @@ local UseSliderCaptureKeysModule = require(script.Parent.useSliderCaptureKeys)
 local UseSliderDirectionalInputModule = require(script.Parent.useSliderDirectionalInput)
 local _ = require(script.Parent.useSliderThumbs)
 
-local function _(SelectedObject): boolean
+local function isCoreSelected(SelectedObject): boolean
 	-- upvalues: GuiService (copy)
 	if SelectedObject == nil or GuiService.SelectedObject == SelectedObject then
 		return false
@@ -25,24 +28,22 @@ local function _(SelectedObject): boolean
 	end
 end
 
-local _ = function(p1)
+local function getSelection(Current) --[[ Line: 78 | Recovered 4 calls inlined by the compiler ]]
 	-- upvalues: GuiService (copy)
-	return if p1 then GuiService.SelectedCoreObject else GuiService.SelectedObject
+	return if Current then GuiService.SelectedCoreObject else GuiService.SelectedObject
 end
 
-local _ = function(p1, SelectedCoreObject)
+local function setSelection(Current, Current1) --[[ Line: 82 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: GuiService (copy)
-	if p1 then
-		GuiService.SelectedCoreObject = SelectedCoreObject
-		
-		return
+	if Current then
+		GuiService.SelectedCoreObject = Current1
 	else
-		GuiService.SelectedObject = SelectedCoreObject
+		GuiService.SelectedObject = Current1
 	end
 end
 
 return function(p1)
-	-- upvalues: FlagsModule (copy), ReactModule (copy), ControlStateModule (copy), UseSliderCaptureKeysModule (copy), GuiService (copy), InputModeModule (copy), RunService (copy), UseSliderDirectionalInputModule (copy), GetSelectionEntryDirectionModule (copy)
+	-- upvalues: FlagsModule (copy), ReactModule (copy), ControlStateModule (copy), UseSliderCaptureKeysModule (copy), GuiService (copy), InputModeModule (copy), RunService (copy), UseSliderDirectionalInputModule (copy), GetSelectionEntryDirectionModule (copy), setSelection (copy), getSelection (copy)
 	local ThumbCount = if FlagsModule.FoundationSliderSharedCapture then p1.thumbCount else #p1.thumbs
 	local UseStateResult, UseStateResult2 = ReactModule.useState(ControlStateModule.Initialize)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
@@ -55,7 +56,7 @@ return function(p1)
 	local UseRefResult4 = if FlagsModule.FoundationSliderSharedCapture then ReactModule.useRef(false) else nil
 	local UseRefResult5 = ReactModule.useRef(p1.lastInputMode)
 	local UseStateResult1_1 = UseStateResult1 or (UseStateResult == ControlStateModule.Selected or UseStateResult == ControlStateModule.SelectedPressed)
-	UseSliderCaptureKeysModule(p1.isListeningForCaptureKeys ~= false and (UseStateResult1_1 and not p1.isDisabled), (ReactModule.useCallback(function()
+	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult1 (copy), UseStateResult2_1 (copy), ThumbCount (copy), UseStateResult2_2 (copy), Smallest (copy)
 		if not UseStateResult1 then
 			UseStateResult2_1(true)
@@ -65,12 +66,13 @@ return function(p1)
 		if ThumbCount > 1 then
 			UseStateResult2_2(Smallest % ThumbCount + 1)
 		end
-	end, { UseStateResult1, ThumbCount, Smallest })))
-	local UseResult = if FlagsModule.FoundationSliderSharedCapture then ReactModule.useCallback(function()
+	end, { UseStateResult1, ThumbCount, Smallest })
+	UseSliderCaptureKeysModule(p1.isListeningForCaptureKeys ~= false and (UseStateResult1_1 and not p1.isDisabled), UseResult)
+	local UseResult1 = if FlagsModule.FoundationSliderSharedCapture then ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_1 (copy)
 		UseStateResult2_1(true)
 	end, {}) else nil
-	local UseResult1 = if FlagsModule.FoundationSliderSharedCapture then ReactModule.useCallback(function()
+	local UseResult11 = if FlagsModule.FoundationSliderSharedCapture then ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_1 (copy)
 		UseStateResult2_1(false)
 	end, {}) else nil
@@ -90,8 +92,6 @@ return function(p1)
 		
 		if UseRefResult4.current then
 			GuiService.SelectedCoreObject = Current
-			
-			return
 		else
 			GuiService.SelectedObject = Current
 		end
@@ -119,8 +119,6 @@ return function(p1)
 		if UseStateResult1 then
 			if p1.onCaptureStarted then
 				p1.onCaptureStarted()
-				
-				return
 			end
 		elseif p1.onCaptureEnded then
 			p1.onCaptureEnded()
@@ -140,7 +138,7 @@ return function(p1)
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), GuiService (upval), UseRefResult (copy), UseRefResult1 (copy)
 		if p1.rootRef == nil then return end
-		local function redirectDragSelection()
+		local function redirectDragSelection() --[[ Line: 196 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: GuiService (upval), p1 (upval), UseRefResult (upval), UseRefResult1 (upval)
 			local SelectedObject = GuiService.SelectedObject
 			
@@ -149,11 +147,9 @@ return function(p1)
 			end
 		end
 		
-		local SelectedObject = GuiService.SelectedObject
 		
-		if SelectedObject == p1.rootRef.current or SelectedObject ~= nil and (p1.rootRef.current ~= nil and (SelectedObject:IsDescendantOf(p1.rootRef.current) and (SelectedObject ~= UseRefResult.current and SelectedObject ~= UseRefResult1.current))) then
-			GuiService.SelectedObject = UseRefResult.current
-		end
+		
+		redirectDragSelection()
 		local Connection = GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(redirectDragSelection)
 		
 		return function()
@@ -162,7 +158,7 @@ return function(p1)
 		end
 	end, { p1.rootRef })
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult1 (copy), FlagsModule (upval), UseRefResult (copy), GuiService (upval), UseRefResult4 (copy), UseRefResult1 (copy), RunService (upval), UseStateResult2_1 (copy)
+		-- upvalues: UseStateResult1 (copy), FlagsModule (upval), UseRefResult (copy), GuiService (upval), UseRefResult4 (copy), UseRefResult1 (copy), RunService (upval), UseStateResult2_1 (copy), setSelection (upval), getSelection (upval)
 		if not UseStateResult1 then return end
 		local Current1 = nil
 		if FlagsModule.FoundationSliderSharedCapture then
@@ -190,30 +186,22 @@ return function(p1)
 		local Current = if FlagsModule.FoundationSliderSharedCapture then UseRefResult1.current or UseRefResult.current else UseRefResult1.current
 		
 		if FlagsModule.FoundationSliderSharedCapture then
-			if Current1 then
-				GuiService.SelectedCoreObject = Current
-			else
-				GuiService.SelectedObject = Current
-			end
+			setSelection(Current1, Current)
 		else
 			GuiService.SelectedObject = Current
 		end
 		local Connection = nil
 		
-		if if FlagsModule.FoundationSliderSharedCapture then (if Current1 then GuiService.SelectedCoreObject else GuiService.SelectedObject) ~= Current else GuiService.SelectedObject ~= Current then
+		if if FlagsModule.FoundationSliderSharedCapture then getSelection(Current1) ~= Current else GuiService.SelectedObject ~= Current then
 			local Count = 0
 			Connection = RunService.Heartbeat:Connect(function()
-				-- upvalues: Count (ref), FlagsModule (upval), Current1 (copy), Current (copy), GuiService (upval), Connection (ref)
+				-- upvalues: Count (ref), FlagsModule (upval), Current1 (copy), Current (copy), GuiService (upval), Connection (ref), setSelection (upval), getSelection (upval)
 				Count += 1
 				local IsSelectedObjectMatch = nil
 				
 				if FlagsModule.FoundationSliderSharedCapture then
-					if Current1 then
-						GuiService.SelectedCoreObject = Current
-					else
-						GuiService.SelectedObject = Current
-					end
-					IsSelectedObjectMatch = (if Current1 then GuiService.SelectedCoreObject else GuiService.SelectedObject) == Current
+					setSelection(Current1, Current)
+					IsSelectedObjectMatch = getSelection(Current1) == Current
 				else
 					GuiService.SelectedObject = Current
 					IsSelectedObjectMatch = GuiService.SelectedObject == Current
@@ -225,31 +213,27 @@ return function(p1)
 			end)
 		end
 		local Connection1 = GuiService:GetPropertyChangedSignal(if FlagsModule.FoundationSliderSharedCapture and Current1 then "SelectedCoreObject" else "SelectedObject"):Connect(function()
-			-- upvalues: FlagsModule (upval), Current1 (copy), GuiService (upval), Current (copy), UseRefResult1 (upval), Connection (ref), UseStateResult2_1 (upval)
-			if (if FlagsModule.FoundationSliderSharedCapture then (if Current1 then GuiService.SelectedCoreObject else GuiService.SelectedObject) ~= Current else GuiService.SelectedObject ~= UseRefResult1.current) and Connection == nil then
+			-- upvalues: FlagsModule (upval), Current1 (copy), GuiService (upval), Current (copy), UseRefResult1 (upval), Connection (ref), UseStateResult2_1 (upval), getSelection (upval)
+			if (if FlagsModule.FoundationSliderSharedCapture then getSelection(Current1) ~= Current else GuiService.SelectedObject ~= UseRefResult1.current) and Connection == nil then
 				UseStateResult2_1(false)
 			end
 		end)
 		
 		return function()
-			-- upvalues: Connection1 (copy), Connection (ref), FlagsModule (upval), Current (copy), Current1 (copy), GuiService (upval), UseRefResult (upval)
+			-- upvalues: Connection1 (copy), Connection (ref), FlagsModule (upval), Current (copy), Current1 (copy), GuiService (upval), UseRefResult (upval), getSelection (upval)
 			Connection1:Disconnect()
 			
 			if Connection then
 				Connection:Disconnect()
 			end
 			if FlagsModule.FoundationSliderSharedCapture then
-				if Current ~= nil and (if Current1 then GuiService.SelectedCoreObject else GuiService.SelectedObject) == Current then
+				if Current ~= nil and getSelection(Current1) == Current then
 					local Current2 = UseRefResult.current
 					
 					if Current1 then
 						GuiService.SelectedCoreObject = Current2
-						
-						return
 					else
 						GuiService.SelectedObject = Current2
-						
-						return
 					end
 				end
 			elseif Current ~= nil and GuiService.SelectedObject == Current then
@@ -257,7 +241,7 @@ return function(p1)
 			end
 		end
 	end, { UseStateResult1 })
-	UseSliderDirectionalInputModule(UseStateResult1 and not p1.isDisabled, p1.step, p1.range, p1.isVertical, if FlagsModule.FoundationSliderSharedCapture then ReactModule.useMemo(function()
+	local UseMemoResult = if FlagsModule.FoundationSliderSharedCapture then ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), Smallest (copy), UseResult2 (copy)
 		return {
 			getValue = function()
@@ -289,7 +273,8 @@ return function(p1)
 		p1.updateThumbValue,
 		p1.clampToNeighbors,
 		UseResult2
-	}))
+	})
+	UseSliderDirectionalInputModule(UseStateResult1 and not p1.isDisabled, p1.step, p1.range, p1.isVertical, UseMemoResult)
 	
 	return {
 		controlState = UseStateResult,
@@ -307,8 +292,8 @@ return function(p1)
 			end
 			UseRefResult2.current = IsSelectedPressedMatch
 		end, { ThumbCount, p1.isVertical }),
-		startCapture = UseResult,
-		endCapture = UseResult1,
+		startCapture = UseResult1,
+		endCapture = UseResult11,
 		focusTargetRef = UseRefResult,
 		captureTargetRef = UseRefResult1
 	}

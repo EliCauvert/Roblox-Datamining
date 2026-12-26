@@ -1,4 +1,7 @@
-﻿local MomentsGetMomentsShareLinkStoreModule = require(script:FindFirstAncestor("Moments").Parent.DataHydration.MomentsGetMomentsShareLinkStore)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local MomentsGetMomentsShareLinkStoreModule = require(script:FindFirstAncestor("Moments").Parent.DataHydration.MomentsGetMomentsShareLinkStore)
 
 return function(p1)
 	-- upvalues: MomentsGetMomentsShareLinkStoreModule (copy)
@@ -6,5 +9,9 @@ return function(p1)
 	while AndFetchShareLink.status(false) == "NotReady" do
 		task.wait()
 	end
-	return if AndFetchShareLink.status(false) == "Ready" then AndFetchShareLink.data(false) else nil
+	if AndFetchShareLink.status(false) == "Ready" then
+		return AndFetchShareLink.data(false)
+	else
+		return nil
+	end
 end

@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local FlagsModule = require(Foundation.Utility.Flags)
 local MorphingRowIndicatorModule = require(script.Parent.MorphingRowIndicator)
@@ -12,10 +15,12 @@ local GetLabelTransparencyModule = require(script.Parent.Parent.getLabelTranspar
 local JoinBindablesModule = require(Foundation.Utility.joinBindables)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 
-local function _(p1, p2, p3)
+local function mapOffset(p1, p2, p3)
 	return p1:map(function(p4): UDim2
 		-- upvalues: p3 (copy), p2 (copy)
-		return UDim2.fromOffset(p2(p4), if p3 == nil then 0 else p3(p4))
+		local YOffset = if p3 == nil then 0 else p3(p4)
+		
+		return UDim2.fromOffset(p2(p4), YOffset)
 	end)
 end
 
@@ -94,50 +99,58 @@ return function(Frame)
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult (copy), Size1000 (copy), JoinBindablesModule (upval), UseBindingResult (copy), Size200 (copy), Thicker (copy), GetLabelTransparencyModule (upval), NewSizeRatio (copy), HasValue (copy), Frame (copy), SizeRatio (copy), UseTokensModuleResult (copy), IsValueAbove (copy), Size50 (copy)
-		local function v53(p1)
+		local function getFlowWidth(p1)
 			return p1.flowWidth
 		end
 		
-		local function v54(p1)
+		local function getHeight(p1)
 			return p1.height
 		end
 		
 		local MapResult = UseMemoResult:map(function(p1): UDim2
-			-- upvalues: v54 (copy), v53 (copy)
-			return UDim2.fromOffset(v53(p1), if v54 == nil then 0 else v54(p1))
+			-- upvalues: getHeight (copy), getFlowWidth (copy)
+			local YOffset = if getHeight == nil then 0 else getHeight(p1)
+			
+			return UDim2.fromOffset(getFlowWidth(p1), YOffset)
 		end)
 		
-		local function v56(p1)
+		local function getBoxWidth(p1)
 			return p1.boxWidth
 		end
 		
-		local function v57(p1)
+		local function getHeight1(p1)
 			return p1.height
 		end
 		
 		local MapResult1 = UseMemoResult:map(function(p1): UDim2
-			-- upvalues: v57 (copy), v56 (copy)
-			return UDim2.fromOffset(v56(p1), if v57 == nil then 0 else v57(p1))
+			-- upvalues: getHeight1 (copy), getBoxWidth (copy)
+			local YOffset = if getHeight1 == nil then 0 else getHeight1(p1)
+			
+			return UDim2.fromOffset(getBoxWidth(p1), YOffset)
 		end)
 		
-		local function v59(p1)
+		local function getBoxLeft(p1)
 			return p1.boxLeft
 		end
 		
 		local v1 = nil
 		local MapResult2 = UseMemoResult:map(function(p1): UDim2
-			-- upvalues: v1 (copy), v59 (copy)
-			return UDim2.fromOffset(v59(p1), if v1 == nil then 0 else v1(p1))
+			-- upvalues: v1 (copy), getBoxLeft (copy)
+			local YOffset = if v1 == nil then 0 else v1(p1)
+			
+			return UDim2.fromOffset(getBoxLeft(p1), YOffset)
 		end)
 		
-		local function v62(p1)
+		local function getSlotLeft(p1)
 			return p1.slotLeft
 		end
 		
 		local v2 = nil
 		local MapResult3 = UseMemoResult:map(function(p1): UDim2
-			-- upvalues: v2 (copy), v62 (copy)
-			return UDim2.fromOffset(v62(p1), if v2 == nil then 0 else v2(p1))
+			-- upvalues: v2 (copy), getSlotLeft (copy)
+			local YOffset = if v2 == nil then 0 else v2(p1)
+			
+			return UDim2.fromOffset(getSlotLeft(p1), YOffset)
 		end)
 		
 		local function v65(p1)
@@ -148,7 +161,9 @@ return function(Frame)
 		local v3 = nil
 		local MapResult4 = UseMemoResult:map(function(p1): UDim2
 			-- upvalues: v3 (copy), v65 (copy)
-			return UDim2.fromOffset(v65(p1), if v3 == nil then 0 else v3(p1))
+			local YOffset = if v3 == nil then 0 else v3(p1)
+			
+			return UDim2.fromOffset(v65(p1), YOffset)
 		end)
 		
 		local function v68(p1): number
@@ -183,7 +198,9 @@ return function(Frame)
 			end),
 			captionPosition = UseMemoResult:map(function(p1): UDim2
 				-- upvalues: v69 (copy), v68 (copy)
-				return UDim2.fromOffset(v68(p1), if v69 == nil then 0 else v69(p1))
+				local YOffset = if v69 == nil then 0 else v69(p1)
+				
+				return UDim2.fromOffset(v68(p1), YOffset)
 			end),
 			expandedIndicatorPosition = UseMemoResult:map(function(p1): UDim2
 				-- upvalues: Thicker (upval), Size1000 (upval)
@@ -193,12 +210,15 @@ return function(Frame)
 				-- upvalues: HasValue (upval), Frame (upval), SizeRatio (upval), UseTokensModuleResult (upval), Thicker (upval), IsValueAbove (upval), Size50 (upval)
 				local NewBoxLeft = p1.boxLeft + p1.glyphRight
 				
-				if HasValue then
-					local YOffset = (if Frame.showCaption then SizeRatio - (UseTokensModuleResult.Size.Size_200 - Thicker) else 0) - Thicker
-					
-					return if IsValueAbove then UDim2.fromOffset(NewBoxLeft + UseTokensModuleResult.Size.Size_250 + Thicker * 2, YOffset) else UDim2.fromOffset(NewBoxLeft + UseTokensModuleResult.Size.Size_50, YOffset)
-				else
+				if not HasValue then
 					return UDim2.fromOffset(NewBoxLeft - Size50, SizeRatio + Size50)
+				end
+				local YOffset = (if Frame.showCaption then SizeRatio - (UseTokensModuleResult.Size.Size_200 - Thicker) else 0) - Thicker
+				
+				if IsValueAbove then
+					return UDim2.fromOffset(NewBoxLeft + UseTokensModuleResult.Size.Size_250 + Thicker * 2, YOffset)
+				else
+					return UDim2.fromOffset(NewBoxLeft + UseTokensModuleResult.Size.Size_50, YOffset)
 				end
 			end)
 		}

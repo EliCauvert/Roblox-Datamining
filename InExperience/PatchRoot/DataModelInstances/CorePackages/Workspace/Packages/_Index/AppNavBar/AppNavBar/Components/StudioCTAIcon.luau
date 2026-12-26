@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
@@ -67,21 +70,25 @@ return function(p1)
 		active = if WebViewRedesignEnabledEngineFeature then p1.showTooltip and UseStateResult else UseStateResult
 	}, function(OnAbsolutePositionChanged)
 		-- upvalues: FFlagCoreUiMigrateUIBloxToFoundation (upval), ReactModule (upval), Image (upval), Studiologo (upval), Theme (ref), ImageSetLabel (upval)
-		return if FFlagCoreUiMigrateUIBloxToFoundation then ReactModule.createElement(Image, {
-			Size = UDim2.fromScale(1, 1),
-			Image = Studiologo,
-			ScaleType = Enum.ScaleType.Fit,
-			imageStyle = { Transparency = 0, Color3 = Theme.IconEmphasis.Color },
-			onAbsoluteSizeChanged = OnAbsolutePositionChanged,
-			onAbsolutePositionChanged = OnAbsolutePositionChanged
-		}) else ReactModule.createElement(ImageSetLabel, {
-			BackgroundTransparency = 1,
-			Size = UDim2.fromScale(1, 1),
-			Image = Studiologo,
-			ScaleType = Enum.ScaleType.Fit,
-			ImageColor3 = Theme.IconEmphasis.Color,
-			[ReactModule.Change.AbsoluteSize] = OnAbsolutePositionChanged,
-			[ReactModule.Change.AbsolutePosition] = OnAbsolutePositionChanged
-		})
+		if FFlagCoreUiMigrateUIBloxToFoundation then
+			return ReactModule.createElement(Image, {
+				Size = UDim2.fromScale(1, 1),
+				Image = Studiologo,
+				ScaleType = Enum.ScaleType.Fit,
+				imageStyle = { Transparency = 0, Color3 = Theme.IconEmphasis.Color },
+				onAbsoluteSizeChanged = OnAbsolutePositionChanged,
+				onAbsolutePositionChanged = OnAbsolutePositionChanged
+			})
+		else
+			return ReactModule.createElement(ImageSetLabel, {
+				BackgroundTransparency = 1,
+				Size = UDim2.fromScale(1, 1),
+				Image = Studiologo,
+				ScaleType = Enum.ScaleType.Fit,
+				ImageColor3 = Theme.IconEmphasis.Color,
+				[ReactModule.Change.AbsoluteSize] = OnAbsolutePositionChanged,
+				[ReactModule.Change.AbsolutePosition] = OnAbsolutePositionChanged
+			})
+		end
 	end)
 end

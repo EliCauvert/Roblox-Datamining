@@ -1,13 +1,21 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local GuiService = game:GetService("GuiService")
 local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
 local Parent = SocialTabsPage.Parent
 local ReactModule = require(Parent.React)
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
-local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local RoactUtilsModule = require(Parent.RoactUtils)
+local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
+local SocialCommonModule = require(Parent.SocialCommon)
+local LocalizationModule = require(Parent.Localization)
+local FriendsNetworkingModule = require(Parent.FriendsNetworking)
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local UseLocalUserIdFunction = RobloxAppHooksModule.useLocalUserId
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local EnteredChatFromEntryPointModule = require(Parent.AppChat.EnteredChatFromEntryPoint)
-local ChatEntryPointNames = require(Parent.SocialCommon).Enums.ChatEntryPointNames
-local FriendshipOriginSourceType = require(Parent.FriendsNetworking).Enums.FriendshipOriginSourceType
+local ChatEntryPointNames = SocialCommonModule.Enums.ChatEntryPointNames
+local FriendshipOriginSourceType = FriendsNetworkingModule.Enums.FriendshipOriginSourceType
 local ButtonTypes = require(Parent.UserList).Enums.ButtonTypes
 local TextKeysModule = require(SocialTabsPage.Common.TextKeys)
 local _ = require(SocialTabsPage.Common.Types)
@@ -56,8 +64,6 @@ return function()
 						-- upvalues: UseRefResult (upval), TargetUserId (copy)
 						UseRefResult.current[TargetUserId] = nil
 					end)
-					
-					return
 				end
 			end,
 			[ButtonTypes.Accept] = function(TargetUserId)
@@ -73,8 +79,6 @@ return function()
 						-- upvalues: UseRefResult (upval), TargetUserId (copy)
 						UseRefResult.current[TargetUserId] = nil
 					end)
-					
-					return
 				end
 			end
 		}

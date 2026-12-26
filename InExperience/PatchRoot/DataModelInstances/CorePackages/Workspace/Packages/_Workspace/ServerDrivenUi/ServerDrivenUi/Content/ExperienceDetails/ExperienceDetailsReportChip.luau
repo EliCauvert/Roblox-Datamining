@@ -1,16 +1,24 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local SignalsReactModule = require(Parent.SignalsReact)
 local Game = require(Parent.DataHydration).Game
+local RoactUtilsModule = require(Parent.RoactUtils)
+local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
+local SharedFlagsModule = require(Parent.SharedFlags)
+local CentralOverlayModule = require(Parent.CentralOverlay)
+local LocalizationModule = require(Parent.Localization)
 local SduiChip = require(Parent.SduiFoundation).SduiChip
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
-local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
-local CloseCentralOverlayFunction = require(Parent.CentralOverlay).Thunks.CloseCentralOverlay
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local UseAppPolicyFunction = UniversalAppPolicyModule.useAppPolicy
+local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local AbuseVectorModule = require(Parent.GenericAbuseReporting.AbuseVector)
 local OpenDynamicAbuseReportModule = require(Parent.GenericAbuseReporting.OpenDynamicAbuseReport)
-local FFlagAddThumbnailSelectorReport = require(Parent.SharedFlags).FFlagAddThumbnailSelectorReport
+local FFlagAddThumbnailSelectorReport = SharedFlagsModule.FFlagAddThumbnailSelectorReport
 
 return ReactModule.memo(function(p1)
 	-- upvalues: UseDispatchFunction (copy), UseAppPolicyFunction (copy), UseLocalizationFunction (copy), SignalsReactModule (copy), Game (copy), ReactModule (copy), OpenDynamicAbuseReportModule (copy), AbuseVectorModule (copy), FFlagAddThumbnailSelectorReport (copy), CloseCentralOverlayFunction (copy), SduiChip (copy), FoundationModule (copy)
@@ -35,15 +43,17 @@ return ReactModule.memo(function(p1)
 					UseDispatchResult(CloseCentralOverlayFunction())
 				end
 			}))
-			
-			return
 		end
 	end, { UniverseId, RootPlaceId, UseDispatchResult })
 	
-	return if UseAppPolicyResult then nil else ReactModule.createElement(SduiChip, {
-		text = UseLocalizationResult.report,
-		leadingIconName = FoundationModule.Enums.IconName.Flag,
-		onActivated = UseResult,
-		layoutOrder = LayoutOrder
-	})
+	if UseAppPolicyResult then
+		return nil
+	else
+		return ReactModule.createElement(SduiChip, {
+			text = UseLocalizationResult.report,
+			leadingIconName = FoundationModule.Enums.IconName.Flag,
+			onActivated = UseResult,
+			layoutOrder = LayoutOrder
+		})
+	end
 end)

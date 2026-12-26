@@ -1,9 +1,13 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
+local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local NormalizeFontFaceFunction = require(CorePackages.Packages.Foundation).Utility.normalizeFontFace
 local WithFoundationOrUIBloxStyleFunction = require(CorePackages.Workspace.Packages.CoreGuiCommon).withFoundationOrUIBloxStyle
-local TextButton = require(CorePackages.Packages.UIBlox).App.Button.TextButton
+local TextButton = UIBloxModule.App.Button.TextButton
 local CheckboxRowModule = require(script.Parent.CheckboxRow)
 local ReportActionSelection = RoactModule.PureComponent:extend("ReportActionSelection")
 

@@ -1,4 +1,8 @@
-﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsChat").Parent
+local AppChatModule = require(Parent.AppChat)
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local ConversationChannelsModule = require(Parent.AppChat.ConversationChannels)
 local CreateConversationFromFriendPlaceholderModule = require(Parent.AppChat.createConversationFromFriendPlaceholder)
@@ -6,9 +10,9 @@ local FetchConversationDetailsToSignalsModule = require(Parent.AppChat.fetchConv
 local FetchConversationListPageToSignalsModule = require(Parent.AppChat.fetchConversationListPageToSignals)
 local GetConversationTitleModule = require(Parent.AppChat.getConversationTitle)
 local GetConversationStoreModule = require(Parent.AppChat.GetConversationStore)
-local Logger = require(Parent.AppChat).Components.ChatConversation.logger
+local Logger = AppChatModule.Components.ChatConversation.logger
 
-local function _(p1)
+local function getMessageTimestamp(p1) --[[ Line: 75 | Recovered 1 call inlined by the compiler ]]
 	if type(p1.created_at) == "string" then
 		local Success, Result = pcall(function()
 			-- upvalues: p1 (copy)
@@ -22,87 +26,84 @@ local function _(p1)
 	return nil
 end
 
-local _ = function(p1)
-	return if p1 == nil then nil elseif typeof(p1) == "DateTime" then p1.UnixTimestamp elseif type(p1) == "table" and p1.GetUnixTimestamp ~= nil then p1:GetUnixTimestamp() else nil
+local function getUnixTime(p1)
+	if p1 == nil then
+		return nil
+	elseif typeof(p1) == "DateTime" then
+		return p1.UnixTimestamp
+	elseif type(p1) == "table" and p1.GetUnixTimestamp ~= nil then
+		return p1:GetUnixTimestamp()
+	else
+		return nil
+	end
 end
 
-local _ = function(p1)
+local function getPreviewContent(p1) --[[ Line: 101 | Recovered 3 calls inlined by the compiler ]]
 	return p1.preview_content or p1.content
 end
 
-local _ = function(p1)
+local function getMessageUnixTime(p1) --[[ Line: 105 | Recovered 1 call inlined by the compiler ]]
+	local Flag = false
 	local v1 = nil
-	repeat
-		if type(p1.created_at) == "string" then
-			local Success, Result = pcall(function()
-				-- upvalues: p1 (copy)
-				return DateTime.fromIsoDate(p1.created_at)
-			end)
-			
-			if Success then
-				v1 = Result
-				break
-			end
+	
+	if type(p1.created_at) == "string" then
+		local Success, Result = pcall(function()
+			-- upvalues: p1 (copy)
+			return DateTime.fromIsoDate(p1.created_at)
+		end)
+		
+		if Success then
+			v1 = Result
+		else
+			Flag = true
 		end
+	else
+		Flag = true
+	end
+	if Flag then
 		v1 = nil
-	until true
+	end
 	return if v1 == nil then nil else v1.UnixTimestamp
 end
 
-local _ = function(p1): boolean
-	return p1 ~= nil and (p1.id ~= nil and (p1.is_previewable == true and (p1.preview_content or p1.content) ~= nil))
+local function isPreviewableMessage(p1): boolean --[[ Line: 110 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: getPreviewContent (copy)
+	return p1 ~= nil and (p1.id ~= nil and (p1.is_previewable == true and getPreviewContent(p1) ~= nil))
 end
 
 local function getNewestPreviewableMessage(List)
+	-- upvalues: getMessageUnixTime (copy), getPreviewContent (copy), isPreviewableMessage (copy)
 	local v1 = nil
 	local v2 = nil
-	local Result = nil
 	
-	for _, value in List do
-		local v3 = nil
-		if value == nil or (value.id == nil or (value.is_previewable ~= true or (value.preview_content or value.content) == nil)) then
-			continue
-		end
-		repeat
-			if type(value.created_at) == "string" then
-				local Success
-				Success, Result = pcall(function()
-					-- upvalues: value (copy)
-					return DateTime.fromIsoDate(value.created_at)
-				end)
-				
-				if Success then
-					v3 = Result
-					break
-				end
+	for _, Value in List do
+		if isPreviewableMessage(Value) then
+			local MessageUnixTime = getMessageUnixTime(Value)
+			
+			if v1 == nil then
+				v1 = Value
+				v2 = MessageUnixTime
+			elseif MessageUnixTime ~= nil and (v2 == nil or v2 < MessageUnixTime) then
+				v1 = Value
+				v2 = MessageUnixTime
 			end
-			v3 = nil
-		until true
-		local UnixTimestamp = if v3 == nil then nil else v3.UnixTimestamp
-		
-		if v1 == nil then
-			v1 = value
-			v2 = UnixTimestamp
-		elseif UnixTimestamp ~= nil and (v2 == nil or v2 < UnixTimestamp) then
-			v1 = value
-			v2 = UnixTimestamp
 		end
 	end
 	return v1
 end
 
-local _ = function(p1, p2): boolean
-	if p2 == nil then
+local function shouldUpdatePreview(Conversation, p1): boolean --[[ Line: 138 | Recovered 1 call inlined by the compiler ]]
+	if p1 == nil then
 		return true
 	else
-		local LastUpdated = p1.lastUpdated
+		local LastUpdated = Conversation.lastUpdated
 		local UnixTimestamp = if LastUpdated == nil then nil elseif typeof(LastUpdated) == "DateTime" then LastUpdated.UnixTimestamp elseif type(LastUpdated) == "table" and LastUpdated.GetUnixTimestamp ~= nil then LastUpdated:GetUnixTimestamp() else nil
 		
-		return UnixTimestamp == nil or UnixTimestamp <= p2.UnixTimestamp
+		return UnixTimestamp == nil or UnixTimestamp <= p1.UnixTimestamp
 	end
 end
 
-local _ = function(p1, p2): boolean
+local function isUnreadCandidateMessage(p1, p2): boolean --[[ Line: 151 | Recovered 1 call inlined by the compiler ]]
 	if p1 == nil or p1.is_badgeable ~= true then
 		return false
 	else
@@ -113,39 +114,22 @@ local _ = function(p1, p2): boolean
 end
 
 local function hasNewerUnreadMessage(List, p1): boolean
+	-- upvalues: getMessageTimestamp (copy), isUnreadCandidateMessage (copy)
 	if p1 == nil or p1.hasUnreadMessages ~= true then
 		return false
 	end
 	local UnreadFreshnessLastUpdated = p1.unreadFreshnessLastUpdated
 	local UnixTimestamp = (if UnreadFreshnessLastUpdated == nil then nil elseif typeof(UnreadFreshnessLastUpdated) == "DateTime" then UnreadFreshnessLastUpdated.UnixTimestamp elseif type(UnreadFreshnessLastUpdated) == "table" and UnreadFreshnessLastUpdated.GetUnixTimestamp ~= nil then UnreadFreshnessLastUpdated:GetUnixTimestamp() else nil) or 0
 	
-	for _, value in List do
-		local v4 = nil
-		if value == nil or value.is_badgeable ~= true then
-			v4 = false
-		else
-			local SenderUserId = value.sender_user_id
-			v4 = SenderUserId ~= nil and (p1 == nil or p1.localUserId == nil or tostring(SenderUserId) ~= tostring(p1.localUserId))
-		end
-		if v4 then
-			local v5 = nil
-			if type(value.created_at) == "string" then
-				local Success, Result = pcall(function()
-					-- upvalues: value (copy)
-					return DateTime.fromIsoDate(value.created_at)
-				end)
-				
-				if Success then
-					v5 = Result
-					local UnixTimestamp1 = if v5 == nil then nil else v5.UnixTimestamp
-					
-					if UnixTimestamp1 ~= nil and UnixTimestamp < UnixTimestamp1 then
-						return true
-					end
-					continue
-				end
+	for _, Value in List do
+		local IsUnreadCandidateMessage: boolean = isUnreadCandidateMessage(Value, p1)
+		if IsUnreadCandidateMessage then
+			local MessageTimestamp = getMessageTimestamp(Value)
+			local UnixTimestamp1 = if MessageTimestamp == nil then nil else MessageTimestamp.UnixTimestamp
+			
+			if UnixTimestamp1 ~= nil and UnixTimestamp < UnixTimestamp1 then
+				return true
 			end
-			v5 = nil
 		end
 	end
 	return false
@@ -184,7 +168,9 @@ return {
 				ConversationStoreModule.upsertConversation(Copy, false)
 				IsEnabled = true
 			end
-		elseif not IsEnabled then return end
+		elseif not IsEnabled then
+			return
+		end
 		if not IsEnabled then return end
 		return AppChatNetworkingModule.http.MarkConversationRead(nil, p2):catch(function(Err)
 			-- upvalues: Logger (upval), p2 (copy)
@@ -196,7 +182,7 @@ return {
 		GetConversationStoreModule(false).removeConversation(p3)
 	end,
 	updateConversationPreviewFromMessages = function(p3, p4, p5)
-		-- upvalues: GetConversationStoreModule (copy), FetchConversationListPageToSignalsModule (copy), Logger (copy), hasNewerUnreadMessage (copy), getNewestPreviewableMessage (copy)
+		-- upvalues: GetConversationStoreModule (copy), FetchConversationListPageToSignalsModule (copy), Logger (copy), hasNewerUnreadMessage (copy), getNewestPreviewableMessage (copy), shouldUpdatePreview (copy), getPreviewContent (copy)
 		local ConversationStoreModule = GetConversationStoreModule(false)
 		local Conversation = ConversationStoreModule.getConversation(p3, false)
 		
@@ -209,49 +195,48 @@ return {
 			end
 			return false, (hasNewerUnreadMessage(p4, p5))
 		else
-			local v6 = nil
+			local v3 = nil
 			local NewestPreviewableMessage = getNewestPreviewableMessage(p4)
-			local v7 = nil
-			repeat
-				if NewestPreviewableMessage == nil then break end
-				repeat
-					if type(NewestPreviewableMessage.created_at) == "string" then
-						local Success, Result = pcall(function()
-							-- upvalues: NewestPreviewableMessage (copy)
-							return DateTime.fromIsoDate(NewestPreviewableMessage.created_at)
-						end)
-						
-						if Success then
-							v7 = Result
-							break
-						end
+			
+			if NewestPreviewableMessage ~= nil then
+				local Flag = false
+				local v4 = nil
+				
+				if type(NewestPreviewableMessage.created_at) == "string" then
+					local Success, Result = pcall(function()
+						-- upvalues: NewestPreviewableMessage (copy)
+						return DateTime.fromIsoDate(NewestPreviewableMessage.created_at)
+					end)
+					
+					if Success then
+						v4 = Result
+					else
+						Flag = true
 					end
-					v7 = nil
-				until true
-				local v8 = nil
-				if v7 == nil then
-					v8 = true
 				else
-					local LastUpdated = Conversation.lastUpdated
-					local UnixTimestamp = if LastUpdated == nil then nil elseif typeof(LastUpdated) == "DateTime" then LastUpdated.UnixTimestamp elseif type(LastUpdated) == "table" and LastUpdated.GetUnixTimestamp ~= nil then LastUpdated:GetUnixTimestamp() else nil
-					v8 = UnixTimestamp == nil or UnixTimestamp <= v7.UnixTimestamp
+					Flag = true
 				end
-				if not v8 then break end
-				v6 = table.clone(Conversation)
-				v6.previewMessageId = tostring(NewestPreviewableMessage.id)
-				v6.previewContent = NewestPreviewableMessage.preview_content or NewestPreviewableMessage.content
-				v6.lastUpdated = v7 or DateTime.now()
-			until true
+				if Flag then
+					v4 = nil
+				end
+				local ShouldUpdatePreview: boolean = shouldUpdatePreview(Conversation, v4)
+				if ShouldUpdatePreview then
+					v3 = table.clone(Conversation)
+					v3.previewMessageId = tostring(NewestPreviewableMessage.id)
+					v3.previewContent = getPreviewContent(NewestPreviewableMessage)
+					v3.lastUpdated = v4 or DateTime.now()
+				end
+			end
 			local HasNewerUnreadMessage = hasNewerUnreadMessage(p4, p5)
 			
 			if Conversation.hasUnreadMessages ~= true and HasNewerUnreadMessage then
-				v6 = v6 or table.clone(Conversation)
-				v6.hasUnreadMessages = true
+				v3 = v3 or table.clone(Conversation)
+				v3.hasUnreadMessages = true
 			end
-			if v6 == nil then
+			if v3 == nil then
 				return false, HasNewerUnreadMessage
 			else
-				ConversationStoreModule.upsertConversation(v6, false)
+				ConversationStoreModule.upsertConversation(v3, false)
 				
 				return true, HasNewerUnreadMessage
 			end

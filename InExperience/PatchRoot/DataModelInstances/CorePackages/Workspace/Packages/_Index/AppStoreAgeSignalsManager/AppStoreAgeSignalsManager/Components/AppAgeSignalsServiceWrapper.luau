@@ -1,4 +1,7 @@
-﻿local AppStoreAgeSignalsManager = script:FindFirstAncestor("AppStoreAgeSignalsManager")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local AppStoreAgeSignalsManager = script:FindFirstAncestor("AppStoreAgeSignalsManager")
 local PromiseModule = require(AppStoreAgeSignalsManager.Parent.Promise)
 local AppAgeSignalsTelemetryConfigsModule = require(AppStoreAgeSignalsManager.Telemetry.AppAgeSignalsTelemetryConfigs)
 local EnableAppAgeSignalsService = game:DefineFastFlag("EnableAppAgeSignalsService", false)
@@ -46,8 +49,6 @@ return {
 			end
 			if Result.Error and Result.Error ~= "" then
 				Callback(Result.Error)
-				
-				return
 			else
 				Callback1(Result.PlatformPayload)
 			end

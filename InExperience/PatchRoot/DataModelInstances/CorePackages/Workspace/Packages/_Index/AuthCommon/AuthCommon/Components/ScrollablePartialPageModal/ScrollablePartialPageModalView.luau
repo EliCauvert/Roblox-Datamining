@@ -1,10 +1,14 @@
-﻿local Parent = script:FindFirstAncestor("AuthCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("AuthCommon").Parent
 local ReactModule = require(Parent.React)
-local SCROLLGAP = require(script.Parent.getMaxMiddleHeight).SCROLL_GAP
-local PartialPageModal = require(Parent.UIBlox).App.Dialog.Modal.PartialPageModal
+local UIBloxModule = require(Parent.UIBlox)
+local ScrollGap = require(script.Parent.getMaxMiddleHeight).SCROLL_GAP
+local PartialPageModal = UIBloxModule.App.Dialog.Modal.PartialPageModal
 
 return function(p1)
-	-- upvalues: ReactModule (copy), PartialPageModal (copy), SCROLLGAP (copy)
+	-- upvalues: ReactModule (copy), PartialPageModal (copy), ScrollGap (copy)
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		Size = UDim2.fromScale(1, 1),
@@ -37,7 +41,7 @@ return function(p1)
 			ScrollGap = if p1.isCapped then ReactModule.createElement("Frame", {
 				LayoutOrder = 2,
 				BackgroundTransparency = 1,
-				Size = UDim2.new(1, 0, 0, SCROLLGAP)
+				Size = UDim2.new(1, 0, 0, ScrollGap)
 			}) else nil
 		})
 	})

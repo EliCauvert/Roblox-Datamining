@@ -1,10 +1,13 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
 local _ = require(Foundation.Providers.Style.Tokens)
 local _ = require(Foundation.Components.Types)
 local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext)
 
-local function _(p1)
+local function depthIndents(p1)
 	return { p1.Size.Size_300, p1.Size.Size_800, p1.Size.Size_1300 }
 end
 
@@ -31,8 +34,8 @@ local function variantsFactory(p1)
 	}
 	local Depths = {}
 	
-	for i, value in { p1.Size.Size_300, p1.Size.Size_800, p1.Size.Size_1300 } do
-		Depths[i - 1] = indent(value)
+	for i, Value in { p1.Size.Size_300, p1.Size.Size_800, p1.Size.Size_1300 } do
+		Depths[i - 1] = indent(Value)
 	end
 	return {
 		common = Common,

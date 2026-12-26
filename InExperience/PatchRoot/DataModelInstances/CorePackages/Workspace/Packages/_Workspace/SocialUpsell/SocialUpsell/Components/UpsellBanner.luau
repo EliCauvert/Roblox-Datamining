@@ -1,4 +1,7 @@
-﻿local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
 local Parent = SocialUpsell.Parent
 local HttpService = game:GetService("HttpService")
 local ReactModule = require(Parent.React)
@@ -16,22 +19,22 @@ local SocialUpsellAnalyticsModule = require(SocialUpsell.Analytics.SocialUpsellA
 local UpsellComponentModule = require(SocialUpsell.Analytics.Enum.UpsellComponent)
 local EventTypes = require(Parent.SocialLuaAnalytics).Analytics.Enums.EventTypes
 local FFlagAgeBasedUXHomepageVerificationBannerGreyButton = require(Parent.SharedFlags).FFlagAgeBasedUXHomepageVerificationBannerGreyButton
-local UPSELLBUTTONACTION = ConstantsModule.UPSELL_BUTTON_ACTION
+local UpsellButtonAction = ConstantsModule.UPSELL_BUTTON_ACTION
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local Banner = AppBloxModule.Banner
-local config = { isContained = true }
+local Flags = { isContained = true }
 
-local function _(p1, p2)
-	-- upvalues: FFlagAgeBasedUXHomepageVerificationBannerGreyButton (copy), IsCompactUpsellBannerModule (copy), UPSELLBUTTONACTION (copy), ButtonVariant (copy)
+local function getButtonVariant(p1, p2)
+	-- upvalues: FFlagAgeBasedUXHomepageVerificationBannerGreyButton (copy), IsCompactUpsellBannerModule (copy), UpsellButtonAction (copy), ButtonVariant (copy)
 	if FFlagAgeBasedUXHomepageVerificationBannerGreyButton and p1.variantOverride then
 		return p1.variantOverride
 	end
 	local IsCompactUpsellBannerModule1 = IsCompactUpsellBannerModule(p2)
 	
 	if p1.action then
-		if p1.action == UPSELLBUTTONACTION.Primary then
+		if p1.action == UpsellButtonAction.Primary then
 			return if IsCompactUpsellBannerModule1 then ButtonVariant.SoftEmphasis else ButtonVariant.Emphasis
-		elseif p1.action == UPSELLBUTTONACTION.Secondary then
+		elseif p1.action == UpsellButtonAction.Secondary then
 			return ButtonVariant.Utility
 		end
 	end
@@ -39,31 +42,31 @@ local function _(p1, p2)
 end
 
 local function getBannerPropsFromConfig(BannerPropsFromConfig, p1)
-	-- upvalues: FFlagAgeBasedUXHomepageVerificationBannerGreyButton (copy), IsCompactUpsellBannerModule (copy), UPSELLBUTTONACTION (copy), ButtonVariant (copy), ConstantsModule (copy), FoundationModule (copy)
+	-- upvalues: FFlagAgeBasedUXHomepageVerificationBannerGreyButton (copy), IsCompactUpsellBannerModule (copy), UpsellButtonAction (copy), ButtonVariant (copy), ConstantsModule (copy), FoundationModule (copy)
 	local Badges = {}
 	local Buttons = {}
 	
 	if BannerPropsFromConfig.buttons then
-		for _, button in BannerPropsFromConfig.buttons do
-			local config = { text = button.text }
+		for _, Button in BannerPropsFromConfig.buttons do
+			local Data = { text = Button.text }
 			local SoftEmphasis = nil
 			
-			if FFlagAgeBasedUXHomepageVerificationBannerGreyButton and button.variantOverride then
-				SoftEmphasis = button.variantOverride
+			if FFlagAgeBasedUXHomepageVerificationBannerGreyButton and Button.variantOverride then
+				SoftEmphasis = Button.variantOverride
 			else
 				local IsCompactUpsellBannerModule1 = IsCompactUpsellBannerModule(BannerPropsFromConfig)
-				SoftEmphasis = if button.action then if button.action == UPSELLBUTTONACTION.Primary then if IsCompactUpsellBannerModule1 then ButtonVariant.SoftEmphasis else ButtonVariant.Emphasis elseif button.action == UPSELLBUTTONACTION.Secondary then ButtonVariant.Utility else nil else nil
+				SoftEmphasis = if Button.action then if Button.action == UpsellButtonAction.Primary then if IsCompactUpsellBannerModule1 then ButtonVariant.SoftEmphasis else ButtonVariant.Emphasis elseif Button.action == UpsellButtonAction.Secondary then ButtonVariant.Utility else nil else nil
 			end
-			config.variant = SoftEmphasis
-			config.onActivated = p1[button.action]
-			table.insert(Buttons, config)
+			Data.variant = SoftEmphasis
+			Data.onActivated = p1[Button.action]
+			table.insert(Buttons, Data)
 		end
 	end
 	if BannerPropsFromConfig.labelItems then
-		for _, labelItem in BannerPropsFromConfig.labelItems do
-			if labelItem.type == ConstantsModule.UPSELL_LABEL_ITEM_TYPE_COUNTDOWN then
+		for _, LabelItem in BannerPropsFromConfig.labelItems do
+			if LabelItem.type == ConstantsModule.UPSELL_LABEL_ITEM_TYPE_COUNTDOWN then
 				table.insert(Badges, {
-					text = labelItem.text,
+					text = LabelItem.text,
 					icon = {
 						variant = FoundationModule.Enums.IconVariant.Filled,
 						position = FoundationModule.Enums.IconPosition.Left,
@@ -79,15 +82,15 @@ local function getBannerPropsFromConfig(BannerPropsFromConfig, p1)
 		body = BannerPropsFromConfig.body,
 		badges = Badges,
 		buttons = Buttons,
-		onDismiss = if BannerPropsFromConfig.isDismissable then p1[UPSELLBUTTONACTION.Dismiss] else nil,
+		onDismiss = if BannerPropsFromConfig.isDismissable then p1[UpsellButtonAction.Dismiss] else nil,
 		image = BannerPropsFromConfig.image,
 		icon = if BannerPropsFromConfig.image then nil else BannerPropsFromConfig.icon
 	}
 end
 
 return function(p2)
-	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), HttpService (copy), GetUpsellSignalStoreModule (copy), SocialUpsellAnalyticsModule (copy), UpsellComponentModule (copy), UseEffectFunction (copy), EventTypes (copy), UseCallbackFunction (copy), UPSELLBUTTONACTION (copy), getBannerPropsFromConfig (copy), Banner (copy)
-	local UnionResult = CryoModule.Dictionary.union(config, p2)
+	-- upvalues: CryoModule (copy), Flags (copy), ReactModule (copy), HttpService (copy), GetUpsellSignalStoreModule (copy), SocialUpsellAnalyticsModule (copy), UpsellComponentModule (copy), UseEffectFunction (copy), EventTypes (copy), UseCallbackFunction (copy), UpsellButtonAction (copy), getBannerPropsFromConfig (copy), Banner (copy)
+	local UnionResult = CryoModule.Dictionary.union(Flags, p2)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UnionResult (copy), HttpService (upval)
 		return UnionResult.impressionId or HttpService:GenerateGUID(false)
@@ -160,21 +163,22 @@ return function(p2)
 		UseMemoResult,
 		UnionResult.upsellEntryComponent
 	})
-	local UseCallbackResult1 = UseCallbackFunction(UseCallbackResult(UnionResult.onPrimaryAction, UPSELLBUTTONACTION.Primary), { UseCallbackResult, UnionResult.onPrimaryAction })
-	local UseCallbackResult2 = UseCallbackFunction(UseCallbackResult(UnionResult.onSecondaryAction, UPSELLBUTTONACTION.Secondary), { UseCallbackResult, UnionResult.onSecondaryAction })
+	local UseCallbackResult1 = UseCallbackFunction(UseCallbackResult(UnionResult.onPrimaryAction, UpsellButtonAction.Primary), { UseCallbackResult, UnionResult.onPrimaryAction })
+	local UseCallbackResult2 = UseCallbackFunction(UseCallbackResult(UnionResult.onSecondaryAction, UpsellButtonAction.Secondary), { UseCallbackResult, UnionResult.onSecondaryAction })
 	local UseCallbackResult3 = UseCallbackFunction(UseCallbackResult(UnionResult.onDismiss, "Dismiss"), { UseCallbackResult, UnionResult.onDismiss })
-	
-	return ReactModule.createElement(Banner, CryoModule.Dictionary.join(ReactModule.useMemo(function()
-		-- upvalues: getBannerPropsFromConfig (upval), UnionResult (copy), UPSELLBUTTONACTION (upval), UseCallbackResult1 (copy), UseCallbackResult2 (copy), UseCallbackResult3 (copy)
+	local UseMemoResult2 = ReactModule.useMemo(function()
+		-- upvalues: getBannerPropsFromConfig (upval), UnionResult (copy), UpsellButtonAction (upval), UseCallbackResult1 (copy), UseCallbackResult2 (copy), UseCallbackResult3 (copy)
 		return (getBannerPropsFromConfig(UnionResult.config, {
-			[UPSELLBUTTONACTION.Primary] = UseCallbackResult1,
-			[UPSELLBUTTONACTION.Secondary] = UseCallbackResult2,
-			[UPSELLBUTTONACTION.Dismiss] = UseCallbackResult3
+			[UpsellButtonAction.Primary] = UseCallbackResult1,
+			[UpsellButtonAction.Secondary] = UseCallbackResult2,
+			[UpsellButtonAction.Dismiss] = UseCallbackResult3
 		}))
 	end, {
 		UnionResult.config,
 		UseCallbackResult1,
 		UseCallbackResult2,
 		UseCallbackResult3
-	}), { isContained = UnionResult.isContained }))
+	})
+	
+	return ReactModule.createElement(Banner, CryoModule.Dictionary.join(UseMemoResult2, { isContained = UnionResult.isContained }))
 end

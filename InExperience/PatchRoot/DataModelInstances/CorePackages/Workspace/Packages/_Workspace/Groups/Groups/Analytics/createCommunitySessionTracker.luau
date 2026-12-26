@@ -1,8 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("Groups").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Parent = script:FindFirstAncestor("Groups").Parent
 local AppAttentionModule = require(Parent.AppAttention)
 local _ = require(Parent.Signals)
 local EventNamesModule = require(script.Parent.EventNames)
-local config = {
+local Methods = {
 	delay = function(Delay, p1)
 		return task.delay(Delay, p1)
 	end,
@@ -20,13 +23,13 @@ local function defaultNewId()
 end
 
 return function(p1)
-	-- upvalues: defaultClock (copy), defaultNewId (copy), config (copy), EventNamesModule (copy), AppAttentionModule (copy)
+	-- upvalues: defaultClock (copy), defaultNewId (copy), Methods (copy), EventNamesModule (copy), AppAttentionModule (copy)
 	local FireEventFunction = p1.fireEvent
 	local GetIsActiveFunction = p1.getIsActive
 	local InputActivity = p1.inputActivity
 	local Clock = p1.clock or defaultClock
 	local NewId = p1.newId or defaultNewId
-	local Scheduler = p1.scheduler or config
+	local Scheduler = p1.scheduler or Methods
 	local OnSessionChangeFunction = p1.onSessionChange
 	
 	return {
@@ -38,68 +41,43 @@ return function(p1)
 			local Flag = false
 			local DelayResult = nil
 			
-			local function _(List)
+			local function withSession(List) --[[ Line: 89 | Recovered 5 calls inlined by the compiler ]]
 				-- upvalues: p2 (copy), SessionId (ref)
-				local config = {
+				local Data = {
 					pageRoute = p2.pageRoute,
 					groupId = p2.groupId,
 					locationTab = p2.locationTab,
 					sessionId = SessionId
 				}
 				
-				for i, value in List do
-					config[i] = value
+				for i, Value in List do
+					Data[i] = Value
 				end
-				return config
+				return Data
 			end
 			
-			local _ = function()
-				-- upvalues: SequenceNumber (ref), FireEventFunction (upval), EventNamesModule (upval), InputActivity (upval), p2 (copy), SessionId (ref)
+			local function sendHeartbeat() --[[ Line: 102 | Recovered 2 calls inlined by the compiler ]]
+				-- upvalues: SequenceNumber (ref), FireEventFunction (upval), EventNamesModule (upval), InputActivity (upval), p2 (copy), SessionId (ref), withSession (copy)
 				SequenceNumber += 1
 				local CommunityActivityTimeSlice = EventNamesModule.CommunityActivityTimeSlice
-				local config = {
-					pageRoute = p2.pageRoute,
-					groupId = p2.groupId,
-					locationTab = p2.locationTab,
-					sessionId = SessionId
-				}
-				
-				for i, value in {
+				FireEventFunction(CommunityActivityTimeSlice, withSession({
 					sequenceNumber = SequenceNumber,
 					timeSinceLastAction = InputActivity.getTimeSinceLastAction()
-				} do
-					config[i] = value
-				end
-				FireEventFunction(CommunityActivityTimeSlice, config)
+				}))
 			end
 			
 			local function scheduleHeartbeat()
-				-- upvalues: DelayResult (ref), Scheduler (upval), SequenceNumber (ref), FireEventFunction (upval), EventNamesModule (upval), InputActivity (upval), p2 (copy), SessionId (ref), scheduleHeartbeat (copy)
+				-- upvalues: DelayResult (ref), Scheduler (upval), SequenceNumber (ref), FireEventFunction (upval), EventNamesModule (upval), InputActivity (upval), p2 (copy), SessionId (ref), scheduleHeartbeat (copy), withSession (copy), sendHeartbeat (copy)
 				DelayResult = Scheduler.delay(5, function()
-					-- upvalues: DelayResult (upval), SequenceNumber (upval), FireEventFunction (upval), EventNamesModule (upval), InputActivity (upval), p2 (upval), SessionId (upval), scheduleHeartbeat (upval)
+					-- upvalues: DelayResult (upval), SequenceNumber (upval), FireEventFunction (upval), EventNamesModule (upval), InputActivity (upval), p2 (upval), SessionId (upval), scheduleHeartbeat (upval), withSession (upval), sendHeartbeat (upval)
 					DelayResult = nil
-					SequenceNumber += 1
-					local CommunityActivityTimeSlice = EventNamesModule.CommunityActivityTimeSlice
-					local config = {
-						pageRoute = p2.pageRoute,
-						groupId = p2.groupId,
-						locationTab = p2.locationTab,
-						sessionId = SessionId
-					}
-					
-					for i, value in {
-						sequenceNumber = SequenceNumber,
-						timeSinceLastAction = InputActivity.getTimeSinceLastAction()
-					} do
-						config[i] = value
-					end
-					FireEventFunction(CommunityActivityTimeSlice, config)
+					sendHeartbeat()
 					scheduleHeartbeat()
 				end)
 			end
 			
 			local function beginSession()
-				-- upvalues: Flag (ref), SessionId (ref), NewId (upval), OnSessionChangeFunction (upval), v1 (ref), Clock (upval), SequenceNumber (ref), InputActivity (upval), FireEventFunction (upval), EventNamesModule (upval), p2 (copy), DelayResult (ref), Scheduler (upval), scheduleHeartbeat (copy)
+				-- upvalues: Flag (ref), SessionId (ref), NewId (upval), OnSessionChangeFunction (upval), v1 (ref), Clock (upval), SequenceNumber (ref), InputActivity (upval), FireEventFunction (upval), EventNamesModule (upval), p2 (copy), DelayResult (ref), Scheduler (upval), scheduleHeartbeat (copy), withSession (copy), sendHeartbeat (copy)
 				Flag = true
 				SessionId = NewId()
 				
@@ -110,58 +88,18 @@ return function(p1)
 				SequenceNumber = 0
 				InputActivity.reset()
 				local CommunitySessionStart = EventNamesModule.CommunitySessionStart
-				local config = {
-					pageRoute = p2.pageRoute,
-					groupId = p2.groupId,
-					locationTab = p2.locationTab,
-					sessionId = SessionId
-				}
-				
-				for i, value in { enterFrom = p2.enterFrom } do
-					config[i] = value
-				end
-				FireEventFunction(CommunitySessionStart, config)
-				SequenceNumber += 1
-				local CommunityActivityTimeSlice = EventNamesModule.CommunityActivityTimeSlice
-				local config1 = {
-					pageRoute = p2.pageRoute,
-					groupId = p2.groupId,
-					locationTab = p2.locationTab,
-					sessionId = SessionId
-				}
-				
-				for i1, value1 in {
-					sequenceNumber = SequenceNumber,
-					timeSinceLastAction = InputActivity.getTimeSinceLastAction()
-				} do
-					config1[i1] = value1
-				end
-				FireEventFunction(CommunityActivityTimeSlice, config1)
+				FireEventFunction(CommunitySessionStart, withSession({ enterFrom = p2.enterFrom }))
+				sendHeartbeat()
 				DelayResult = Scheduler.delay(5, function()
 					-- upvalues: DelayResult (upval), SequenceNumber (upval), FireEventFunction (upval), EventNamesModule (upval), InputActivity (upval), p2 (upval), SessionId (upval), scheduleHeartbeat (upval)
 					DelayResult = nil
-					SequenceNumber += 1
-					local CommunityActivityTimeSlice = EventNamesModule.CommunityActivityTimeSlice
-					local config = {
-						pageRoute = p2.pageRoute,
-						groupId = p2.groupId,
-						locationTab = p2.locationTab,
-						sessionId = SessionId
-					}
-					
-					for i, value in {
-						sequenceNumber = SequenceNumber,
-						timeSinceLastAction = InputActivity.getTimeSinceLastAction()
-					} do
-						config[i] = value
-					end
-					FireEventFunction(CommunityActivityTimeSlice, config)
+					sendHeartbeat()
 					scheduleHeartbeat()
 				end)
 			end
 			
 			local function endSession()
-				-- upvalues: Flag (ref), DelayResult (ref), Scheduler (upval), FireEventFunction (upval), EventNamesModule (upval), Clock (upval), v1 (ref), p2 (copy), SessionId (ref)
+				-- upvalues: Flag (ref), DelayResult (ref), Scheduler (upval), FireEventFunction (upval), EventNamesModule (upval), Clock (upval), v1 (ref), p2 (copy), SessionId (ref), withSession (copy)
 				Flag = false
 				
 				if DelayResult ~= nil then
@@ -169,25 +107,15 @@ return function(p1)
 					DelayResult = nil
 				end
 				local CommunitySessionEnd = EventNamesModule.CommunitySessionEnd
-				local config = {
-					pageRoute = p2.pageRoute,
-					groupId = p2.groupId,
-					locationTab = p2.locationTab,
-					sessionId = SessionId
-				}
-				
-				for i, value in { sessionDuration = math.max(0, Clock() - v1) } do
-					config[i] = value
-				end
-				FireEventFunction(CommunitySessionEnd, config)
+				FireEventFunction(CommunitySessionEnd, withSession({ sessionDuration = math.max(0, Clock() - v1) }))
 			end
 			
-			local function getIsInactive(p3): boolean
+			local function getIsInactive(p3): boolean --[[ Line: 144 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: GetIsActiveFunction (upval)
 				return not GetIsActiveFunction(p3)
 			end
 			
-			if GetIsActiveFunction(false) then
+			if not getIsInactive(false) then
 				beginSession()
 			end
 			local ObserveAwayResult = AppAttentionModule.observeAway(getIsInactive, {

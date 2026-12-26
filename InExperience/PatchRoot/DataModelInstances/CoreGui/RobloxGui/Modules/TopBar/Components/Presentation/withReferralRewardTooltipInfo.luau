@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local HttpRequestModule = require(CorePackages.Packages.HttpRequest)
 local ConfigResult = HttpRequestModule.config({
@@ -14,7 +17,9 @@ local CryoModule = require(CorePackages.Packages.Cryo)
 
 function GetReferralRewardTooltipInfo()
 	-- upvalues: Url (copy), ConfigResult (copy)
-	return ConfigResult(string.format("%sreferral-reward-metadata/v1/get-reward-metadata?%s", Url.APIS_URL, (Url:makeQueryString({ UniverseId = game.GameId }))), "GET")
+	local QueryString = Url:makeQueryString({ UniverseId = game.GameId })
+	
+	return ConfigResult(string.format("%sreferral-reward-metadata/v1/get-reward-metadata?%s", Url.APIS_URL, QueryString), "GET")
 end
 
 function withReferralRewardTooltipInfo(p1)

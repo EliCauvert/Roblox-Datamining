@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
@@ -65,7 +68,9 @@ ContextualMenu.defaultProps = {
 function ContextualMenu.init(p1)
 	-- upvalues: RoactModule (copy), OtterModule (copy), MotorOptions (copy)
 	p1.wasDismissed = false
-	p1.positionPercentBinding, p1.positionPercentBindingUpdate = RoactModule.createBinding(0)
+	local Binding, Binding2 = RoactModule.createBinding(0)
+	p1.positionPercentBinding = Binding
+	p1.positionPercentBindingUpdate = Binding2
 	p1.motor = OtterModule.createSingleMotor(0)
 	p1.motor:onStep(p1.positionPercentBindingUpdate)
 	p1.motor:onComplete(function()
@@ -163,7 +168,7 @@ function ContextualMenu.render(p1)
 					setFirstItemRef = p1.props.setFirstItemRef,
 					setFrameRef = p1.props.setFrameRef,
 					width = ContextMenuWidthOverride,
-					position = p1.positionPercentBinding:map(function(p3: number): UDim2
+					position = p1.positionPercentBinding:map(function(A: number): UDim2
 						-- upvalues: IsXAbove (copy), p1 (upval), MenuDirectionModule (upval)
 						local XScale = 0.5
 						
@@ -174,7 +179,11 @@ function ContextualMenu.render(p1)
 								XScale = 1
 							end
 						end
-						return if p1.props.menuDirection == MenuDirectionModule.Down then UDim2.fromScale(XScale, p3 - 1) else UDim2.fromScale(XScale, 1 - p3)
+						if p1.props.menuDirection == MenuDirectionModule.Down then
+							return UDim2.fromScale(XScale, A - 1)
+						else
+							return UDim2.fromScale(XScale, 1 - A)
+						end
 					end),
 					anchorPoint = AnchorPointOverride,
 					topElementRounded = p1.props.topElementRounded,
@@ -207,8 +216,6 @@ function ContextualMenu.didUpdate(p1, p2, _)
 		if p1.props.open then
 			p1.wasDismissed = false
 			p1.motor:setGoal(p1.motorType(p1.motorOptions.open.targetValue, p1.motorOptions.open.springParams))
-			
-			return
 		else
 			p1.motor:setGoal(p1.motorType(p1.motorOptions.close.targetValue, p1.motorOptions.close.springParams))
 		end

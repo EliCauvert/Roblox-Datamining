@@ -1,4 +1,7 @@
-﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local SquadExternalContractContextModule = require(script.Parent.SquadExternalContractContext)
 local _ = require(script.Parent.SquadContractType)
@@ -26,7 +29,7 @@ return function(p1)
 	end, {})
 	local UseMemoResult = ReactModule.useMemo(AnalyticsModule.Analytics, {})
 	local UseCurrentSquadIdResult = UseCurrentSquadIdFunction()
-	local config = {
+	local Data = {
 		closeSquadPrompt = p1.contract.closeSquadPrompt,
 		createFriendConversation = p1.contract.createFriendConversation,
 		createConversation = p1.contract.createConversation,
@@ -52,8 +55,6 @@ return function(p1)
 					-- upvalues: Mask (copy)
 					return (bit32.bor(Value, Mask))
 				end)
-				
-				return
 			else
 				UseStateResult2(function(Value: number): number
 					-- upvalues: Mask (copy)
@@ -80,10 +81,10 @@ return function(p1)
 	}
 	
 	if FFlagEnableSquadRegroupExperimentation and p1.contract.createExperienceInvite then
-		function config.createExperienceInvite(p2, p3)
-			-- upvalues: p1 (copy), config (copy)
-			return p1.contract.createExperienceInvite(p2, config, p3)
+		function Data.createExperienceInvite(p2, p3)
+			-- upvalues: p1 (copy), Data (copy)
+			return p1.contract.createExperienceInvite(p2, Data, p3)
 		end
 	end
-	return ReactModule.createElement(SquadExternalContractContextModule.Provider, { value = config }, p1.children)
+	return ReactModule.createElement(SquadExternalContractContextModule.Provider, { value = Data }, p1.children)
 end

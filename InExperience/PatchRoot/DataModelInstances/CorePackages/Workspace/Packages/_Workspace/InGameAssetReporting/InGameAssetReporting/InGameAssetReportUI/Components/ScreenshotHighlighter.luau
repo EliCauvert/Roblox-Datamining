@@ -1,4 +1,7 @@
-﻿local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local Parent = script:FindFirstAncestor("InGameAssetReporting").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -25,8 +28,6 @@ return function(p1)
 			if #p1.annotationPoints < 5 then
 				UseStateResult2(true)
 				v9(Frame, Input.Position)
-				
-				return
 			else
 				p1.onExceedMaxAnnotationLimit()
 			end
@@ -44,10 +45,10 @@ return function(p1)
 	
 	local Frames = {}
 	
-	for i, annotationPoint in ipairs(p1.annotationPoints) do
+	for i, AnnotationPoint in ipairs(p1.annotationPoints) do
 		Frames["point" .. i] = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
-			Position = UDim2.fromScale(annotationPoint.X, annotationPoint.Y),
+			Position = UDim2.fromScale(AnnotationPoint.X, AnnotationPoint.Y),
 			Size = UDim2.fromOffset(XOffset, XOffset)
 		}, {
 			Border = ReactModule.createElement(ImageSetButton, {

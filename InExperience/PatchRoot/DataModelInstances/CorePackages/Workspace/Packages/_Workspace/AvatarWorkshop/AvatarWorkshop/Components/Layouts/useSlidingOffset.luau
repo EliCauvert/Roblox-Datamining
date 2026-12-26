@@ -1,4 +1,7 @@
-﻿local TweenService = game:GetService("TweenService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local TweenService = game:GetService("TweenService")
 local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
 local ReactModule = require(Parent.React)
 local UsePreferencesFunction = require(Parent.Foundation).Hooks.usePreferences
@@ -14,9 +17,10 @@ return function(p1, YOffset, Current)
 		
 		if Current1 == nil then return end
 		local _UDim2 = UDim2.fromOffset(0, YOffset)
+		local NoReducedMotion: boolean = UseRefResult.current ~= Current and not ReducedMotion
 		UseRefResult.current = Current
 		
-		if UseRefResult.current == Current or ReducedMotion then
+		if not NoReducedMotion then
 			Current1.Position = _UDim2
 			
 			return

@@ -1,36 +1,36 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local _ = require(Parent.AppChatNetworking)
 local ReactionsModule = require(Parent.Reactions)
 local _ = require(Parent.ReactionsUserList)
 
 return function(List, p1, Callback)
 	-- upvalues: ReactionsModule (copy)
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
-		local CallbackResult = Callback(value.emote_id)
-		local NoCallbackResult = CallbackResult == nil
-		local ReactionsPage = nil
-		local Entry = nil
+	for _, Value in List do
+		local CallbackResult = Callback(Value.emote_id)
 		
-		if not NoCallbackResult then
-			Entry = t[CallbackResult] or {}
-			t[CallbackResult] = Entry
-			ReactionsPage = value.reactions_page
-			NoCallbackResult = ReactionsPage == nil
-		end
-		if not NoCallbackResult then
-			table.move(ReactionsPage.reactors, 1, #ReactionsPage.reactors, #Entry + 1, Entry)
+		if CallbackResult ~= nil then
+			local Entry = T[CallbackResult] or {}
+			T[CallbackResult] = Entry
+			local ReactionsPage = Value.reactions_page
+			
+			if ReactionsPage ~= nil then
+				table.move(ReactionsPage.reactors, 1, #ReactionsPage.reactors, #Entry + 1, Entry)
+			end
 		end
 	end
 	local List1 = {}
 	
-	for _, reaction in ReactionsModule.Utils.getTopReactions(p1, 1e999).reactions do
-		local Entry = t[reaction] or {}
+	for _, Reaction in ReactionsModule.Utils.getTopReactions(p1, math.huge).reactions do
+		local Entry = T[Reaction] or {}
 		for i = #Entry, 1, -1 do
 			table.insert(List1, {
 				userId = tostring(Entry[i].user_id),
-				reactionType = reaction
+				reactionType = Reaction
 			})
 		end
 	end

@@ -1,4 +1,7 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -17,39 +20,39 @@ local CheckResponsiveConditionsFunction = require(SduiCoreSystem.SduiResponsiveH
 local SduiConditionalPropTypesModule = require(SduiCoreSystem.ConditionalProps.SduiConditionalPropTypes)
 local SduiConditionKey = SduiConditionalPropTypesModule.SduiConditionKey
 local SduiResponsiveKey = SduiConditionalPropTypesModule.SduiResponsiveKey
-local t = {}
+local T = {}
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), SduiConditionKey (copy), SduiResponsiveKey (copy), GetDisplayStoreFunction (copy), GetInputModeStoreFunction (copy), CheckResponsiveConditionsFunction (copy), t (copy), CheckPresenceConditionsModule (copy), FFlagSduiConditionalPropsAppPolicyCondition (copy), CheckAppPolicyConditionModule (copy), UniversalAppPolicyModule (copy), CryoModule (copy), SduiPresenceDetectorModule (copy), SduiResponsiveDetectorModule (copy)
+	-- upvalues: ReactModule (copy), SduiConditionKey (copy), SduiResponsiveKey (copy), GetDisplayStoreFunction (copy), GetInputModeStoreFunction (copy), CheckResponsiveConditionsFunction (copy), T (copy), CheckPresenceConditionsModule (copy), FFlagSduiConditionalPropsAppPolicyCondition (copy), CheckAppPolicyConditionModule (copy), UniversalAppPolicyModule (copy), CryoModule (copy), SduiPresenceDetectorModule (copy), SduiResponsiveDetectorModule (copy)
 	local SduiContext = p1.sduiContext
 	SduiContext.dependencies.instrumentation:startTimerFlow("SduiConditionalPropWrapper")
 	local ConditionalProps = p1.componentConfig.conditionalProps
 	local DataStore = SduiContext.dataStore
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: ConditionalProps (copy), SduiConditionKey (upval), SduiResponsiveKey (upval)
-		local t = {}
+		local T = {}
 		
 		if not ConditionalProps then
-			return t
+			return T
 		end
 		assert(ConditionalProps, "conditionalProps must exist")
 		
-		for _, conditionalProp in ConditionalProps do
-			if conditionalProp.conditions then
-				for i, _ in conditionalProp.conditions do
+		for _, ConditionalProp in ConditionalProps do
+			if ConditionalProp.conditions then
+				for i, _ in ConditionalProp.conditions do
 					if i == SduiConditionKey.friendInGame then
-						t.hasPresenceProp = true
+						T.hasPresenceProp = true
 						continue
 					end
 					if SduiResponsiveKey[i] == nil then
-						t.hasCustomProp = true
+						T.hasCustomProp = true
 					else
-						t.hasResponsiveProp = true
+						T.hasResponsiveProp = true
 					end
 				end
 			end
 		end
-		return t
+		return T
 	end, { ConditionalProps })
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseResult = ReactModule.useCallback(function(p2, p3)
@@ -71,12 +74,25 @@ return ReactModule.memo(function(p1)
 		end)
 	end, {})
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(function()
-		-- upvalues: UseMemoResult (copy), GetDisplayStoreFunction (upval), GetInputModeStoreFunction (upval), CheckResponsiveConditionsFunction (upval), ConditionalProps (copy), SduiContext (copy), t (upval)
-		return if UseMemoResult.hasResponsiveProp then CheckResponsiveConditionsFunction(ConditionalProps, GetDisplayStoreFunction(false).getViewportSize(false), GetInputModeStoreFunction(false).getLastInputType(false), GetInputModeStoreFunction(false).getPreferredInputType(false), GetDisplayStoreFunction(false).getIsSpatial(false), SduiContext) else t
+		-- upvalues: UseMemoResult (copy), GetDisplayStoreFunction (upval), GetInputModeStoreFunction (upval), CheckResponsiveConditionsFunction (upval), ConditionalProps (copy), SduiContext (copy), T (upval)
+		if UseMemoResult.hasResponsiveProp then
+			local GetViewportSizeFunction = GetDisplayStoreFunction(false).getViewportSize
+			local GetLastInputTypeFunction = GetInputModeStoreFunction(false).getLastInputType
+			local GetPreferredInputTypeFunction = GetInputModeStoreFunction(false).getPreferredInputType
+			local GetIsSpatialFunction = GetDisplayStoreFunction(false).getIsSpatial
+			
+			return CheckResponsiveConditionsFunction(ConditionalProps, GetViewportSizeFunction(false), GetLastInputTypeFunction(false), GetPreferredInputTypeFunction(false), GetIsSpatialFunction(false), SduiContext)
+		else
+			return T
+		end
 	end)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(function()
-		-- upvalues: UseMemoResult (copy), CheckPresenceConditionsModule (upval), ConditionalProps (copy), DataStore (copy), t (upval)
-		return if UseMemoResult.hasPresenceProp then CheckPresenceConditionsModule(ConditionalProps, DataStore.social.getInGameFriendsByGame(false)) else t
+		-- upvalues: UseMemoResult (copy), CheckPresenceConditionsModule (upval), ConditionalProps (copy), DataStore (copy), T (upval)
+		if UseMemoResult.hasPresenceProp then
+			return CheckPresenceConditionsModule(ConditionalProps, DataStore.social.getInGameFriendsByGame(false))
+		else
+			return T
+		end
 	end)
 	local UseResult1 = ReactModule.useCallback(function(p2, p3): boolean
 		-- upvalues: UseStateResult1 (copy), UseStateResult3 (copy), FFlagSduiConditionalPropsAppPolicyCondition (upval), SduiConditionKey (upval), CheckAppPolicyConditionModule (upval), UniversalAppPolicyModule (upval), SduiResponsiveKey (upval), UseStateResult (copy)
@@ -89,11 +105,11 @@ return ReactModule.memo(function(p1)
 			if Condition ~= nil and not CheckAppPolicyConditionModule(UniversalAppPolicyModule.getAppFeaturePolicies(), Condition) then
 				return false
 			end
-			for i, condition in p3.conditions do
+			for i, Condition1 in p3.conditions do
 				if SduiResponsiveKey[i] == nil and i ~= SduiConditionKey.friendInGame then
 					if not FFlagSduiConditionalPropsAppPolicyCondition or Condition == nil then
-						return if UseStateResult then UseStateResult[i] == condition else false
-					elseif i ~= SduiConditionKey.appPolicy and (not UseStateResult or UseStateResult[i] ~= condition) then
+						return if UseStateResult then UseStateResult[i] == Condition1 else false
+					elseif i ~= SduiConditionKey.appPolicy and (not UseStateResult or UseStateResult[i] ~= Condition1) then
 						return false
 					end
 					continue
@@ -107,9 +123,9 @@ return ReactModule.memo(function(p1)
 		local JoinResult = { setCustomConditionState = UseResult }
 		
 		if ConditionalProps then
-			for i, conditionalProp in ConditionalProps do
-				if conditionalProp.propOverrides and UseResult1(i, conditionalProp) then
-					JoinResult = CryoModule.Dictionary.join(JoinResult, conditionalProp.propOverrides)
+			for i, ConditionalProp in ConditionalProps do
+				if ConditionalProp.propOverrides and UseResult1(i, ConditionalProp) then
+					JoinResult = CryoModule.Dictionary.join(JoinResult, ConditionalProp.propOverrides)
 				end
 			end
 		end
@@ -121,23 +137,23 @@ return ReactModule.memo(function(p1)
 			return {}
 		end
 		assert(ConditionalProps, "conditionalProps must exist")
-		local t = {}
+		local T = {}
 		
 		if UseMemoResult.hasPresenceProp then
-			t.PresenceDetector = ReactModule.createElement(SduiPresenceDetectorModule, {
+			T.PresenceDetector = ReactModule.createElement(SduiPresenceDetectorModule, {
 				setFailedPresencePropIndexes = UseStateResult2_2,
 				sduiContext = SduiContext,
 				allConditionalProps = ConditionalProps
 			})
 		end
 		if UseMemoResult.hasResponsiveProp then
-			t.ResponsiveDetector = ReactModule.createElement(SduiResponsiveDetectorModule, {
+			T.ResponsiveDetector = ReactModule.createElement(SduiResponsiveDetectorModule, {
 				setFailedResponsivePropIndexes = UseStateResult2_1,
 				sduiContext = SduiContext,
 				allConditionalProps = ConditionalProps
 			})
 		end
-		return t
+		return T
 	end, { ConditionalProps, SduiContext, UseMemoResult })
 	UseMemoResult2.WrappedComponent = ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval), p1 (copy), CryoModule (upval), UseMemoResult1 (copy)

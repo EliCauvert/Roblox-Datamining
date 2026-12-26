@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -18,6 +21,13 @@ return function(p1)
 		onActivated = if IsInviteDisabled then nil else p1.onOpenInvitePicker,
 		testId = `{TestId}-invite-button`
 	})
+	local CanvasGroup = if IsInviteDisabled then ReactModule.createElement("CanvasGroup", {
+		LayoutOrder = 1,
+		BackgroundTransparency = 1,
+		GroupTransparency = 0.5,
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y
+	}, { Item = Element }) else Element
 	
 	return ReactModule.createElement(View, {
 		tag = "col gap-medium size-full-0 auto-y",
@@ -49,13 +59,7 @@ return function(p1)
 			userIds = p1.userIds,
 			onRemove = p1.onRemove,
 			removingUserIds = p1.removingUserIds,
-			header = if IsInviteDisabled then ReactModule.createElement("CanvasGroup", {
-				LayoutOrder = 1,
-				BackgroundTransparency = 1,
-				GroupTransparency = 0.5,
-				Size = UDim2.new(1, 0, 0, 0),
-				AutomaticSize = Enum.AutomaticSize.Y
-			}, { Item = Element }) else Element,
+			header = CanvasGroup,
 			testId = `{TestId}-list`
 		})
 	})

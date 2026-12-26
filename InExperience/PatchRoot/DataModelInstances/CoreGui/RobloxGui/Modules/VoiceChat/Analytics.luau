@@ -1,27 +1,30 @@
-﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 game:DefineFastInt("LuaVoiceChatAnalyticsPointsThrottle", 0)
 game:DefineFastFlag("LuaVoiceChatAnalyticsUsePointsV2", false)
 game:DefineFastFlag("LuaVoiceChatAnalyticsUseCounterV2", false)
 game:DefineFastFlag("LuaVoiceChatAnalyticsBanMessage", true)
-local AnalyticsModule = {}
-AnalyticsModule.__index = AnalyticsModule
-AnalyticsModule.INFO = "info"
-AnalyticsModule.WARNING = "warning"
-AnalyticsModule.ERROR = "error"
+local Module = {}
+Module.__index = Module
+Module.INFO = "info"
+Module.WARNING = "warning"
+Module.ERROR = "error"
 
-function AnalyticsModule.new(_impl)
-	-- upvalues: RbxAnalyticsService (copy), AnalyticsModule (copy)
+function Module.new(_impl)
+	-- upvalues: RbxAnalyticsService (copy), Module (copy)
 	if not _impl then
 		_impl = RbxAnalyticsService
 	end
 	assert(_impl, "Analytics impl must not be nil.")
 	
-	return (setmetatable({ _impl = _impl }, AnalyticsModule))
+	return (setmetatable({ _impl = _impl }, Module))
 end
 
 local function stub() end
 
-function AnalyticsModule.stubService()
+function Module.stubService()
 	-- upvalues: stub (copy)
 	return {
 		SetRBXEvent = stub,
@@ -33,11 +36,11 @@ function AnalyticsModule.stubService()
 	}
 end
 
-function AnalyticsModule:setImpl(_impl)
+function Module:setImpl(_impl)
 	self._impl = _impl
 end
 
-function AnalyticsModule:_report(Text, Text1, Text2, AdditionalArgs)
+function Module:_report(Text, Text1, Text2, AdditionalArgs)
 	local Text3 = Text .. "-" .. Text1
 	
 	if game:GetFastFlag("LuaVoiceChatAnalyticsUsePointsV2") then
@@ -59,22 +62,22 @@ function AnalyticsModule:_report(Text, Text1, Text2, AdditionalArgs)
 	self._impl:SendEventDeferred("client", Text, Text1, AdditionalArgs)
 end
 
-function AnalyticsModule:reportVoiceChatJoinResult(Success, Result, p1)
-	-- upvalues: AnalyticsModule (copy)
+function Module:reportVoiceChatJoinResult(Success, Result, p1)
+	-- upvalues: Module (copy)
 	self:_report("voiceChat", "defaultChannelJoinResults", Result, {
 		success = Success,
 		result = Result,
-		logLevel = if p1 then p1 else AnalyticsModule.INFO
+		logLevel = if p1 then p1 else Module.INFO
 	})
 end
 
-function AnalyticsModule:reportBanMessageEvent(Text)
+function Module:reportBanMessageEvent(Text)
 	if game:GetFastFlag("LuaVoiceChatAnalyticsBanMessage") then
 		self._impl:ReportCounter("voiceChat-reportBanMessage" .. Text, 1)
 	end
 end
 
-function AnalyticsModule:reportBanMessageEventV2(EventType, BanReason, UserId, VoiceSessionId)
+function Module:reportBanMessageEventV2(EventType, BanReason, UserId, VoiceSessionId)
 	self:_report("voiceChat", "reportBanEvent", nil, {
 		eventType = EventType,
 		banReason = BanReason,
@@ -83,15 +86,15 @@ function AnalyticsModule:reportBanMessageEventV2(EventType, BanReason, UserId, V
 	})
 end
 
-function AnalyticsModule:reportReconnectDueToMissedSequence()
+function Module:reportReconnectDueToMissedSequence()
 	self._impl:ReportCounter("voiceChat-reconnectMissedSequence", 1)
 end
 
-function AnalyticsModule:reportOutOfOrderSequence()
+function Module:reportOutOfOrderSequence()
 	self._impl:ReportCounter("voiceChat-outOfOrderSequence", 1)
 end
 
-function AnalyticsModule:reportClosedNudge(UserId, VoiceSessionId)
+function Module:reportClosedNudge(UserId, VoiceSessionId)
 	self._impl:ReportCounter("voicechat-closednudge", 1)
 	self._impl:SendEventDeferred("client", "voiceChat", "closedNudge", {
 		closeType = "CLOSED",
@@ -100,7 +103,7 @@ function AnalyticsModule:reportClosedNudge(UserId, VoiceSessionId)
 	})
 end
 
-function AnalyticsModule:reportAcknowledgedNudge(UserId, VoiceSessionId)
+function Module:reportAcknowledgedNudge(UserId, VoiceSessionId)
 	self._impl:ReportCounter("voicechat-acknowledgednudge", 1)
 	self._impl:SendEventDeferred("client", "voiceChat", "closedNudge", {
 		closeType = "ACKNOWLEDGED",
@@ -109,7 +112,7 @@ function AnalyticsModule:reportAcknowledgedNudge(UserId, VoiceSessionId)
 	})
 end
 
-function AnalyticsModule:reportDeniedNudge(UserId, VoiceSessionId)
+function Module:reportDeniedNudge(UserId, VoiceSessionId)
 	self._impl:ReportCounter("voicechat-deniednudge", 1)
 	self._impl:SendEventDeferred("client", "voiceChat", "closedNudge", {
 		closeType = "DENIED",
@@ -118,7 +121,7 @@ function AnalyticsModule:reportDeniedNudge(UserId, VoiceSessionId)
 	})
 end
 
-function AnalyticsModule:reportVoiceMuteIndividual(p1)
+function Module:reportVoiceMuteIndividual(p1)
 	self._impl:SendEventDeferred("client", "voice", "voiceUIMuteUnmuteIndividual", {
 		user_id = p1.userId,
 		client_session_id = p1.clientSessionId,
@@ -129,7 +132,7 @@ function AnalyticsModule:reportVoiceMuteIndividual(p1)
 	})
 end
 
-function AnalyticsModule:reportVoiceMuteGroup(p1)
+function Module:reportVoiceMuteGroup(p1)
 	self._impl:SendEventDeferred("client", "voice", "voiceUIMuteUnmuteGroup", {
 		user_id = p1.userId,
 		client_session_id = p1.clientSessionId,
@@ -140,7 +143,7 @@ function AnalyticsModule:reportVoiceMuteGroup(p1)
 	})
 end
 
-function AnalyticsModule:reportVoiceMuteSelf(p1)
+function Module:reportVoiceMuteSelf(p1)
 	self._impl:SendEventDeferred("client", "voice", "voiceUIMuteUnmuteSelf", {
 		user_id = p1.userId,
 		client_session_id = p1.clientSessionId,
@@ -150,7 +153,7 @@ function AnalyticsModule:reportVoiceMuteSelf(p1)
 	})
 end
 
-function AnalyticsModule:reportJoinVoiceButtonEvent(EventType, UniverseId, PlaceId, PlaySessionId, ButtonContext, ButtonConsequence)
+function Module:reportJoinVoiceButtonEvent(EventType, UniverseId, PlaceId, PlaySessionId, ButtonContext, ButtonConsequence)
 	self._impl:SendEventDeferred("client", "voice", "joinVoiceButtonEvent", {
 		eventType = EventType,
 		universeId = UniverseId,
@@ -161,7 +164,7 @@ function AnalyticsModule:reportJoinVoiceButtonEvent(EventType, UniverseId, Place
 	})
 end
 
-function AnalyticsModule:reportJoinVoiceButtonEventWithVoiceSessionId(EventType, UniverseId, PlaceId, PlaySessionId, VoiceSessionId, ButtonContext, ButtonConsequence)
+function Module:reportJoinVoiceButtonEventWithVoiceSessionId(EventType, UniverseId, PlaceId, PlaySessionId, VoiceSessionId, ButtonContext, ButtonConsequence)
 	self._impl:SendEventDeferred("client", "voice", "joinVoiceButtonEvent", {
 		eventType = EventType,
 		universeId = UniverseId,
@@ -173,7 +176,7 @@ function AnalyticsModule:reportJoinVoiceButtonEventWithVoiceSessionId(EventType,
 	})
 end
 
-function AnalyticsModule:reportLeaveVoiceButtonEvent(EventType, UniverseId, PlaceId, PlaySessionId, VoiceSessionId)
+function Module:reportLeaveVoiceButtonEvent(EventType, UniverseId, PlaceId, PlaySessionId, VoiceSessionId)
 	self._impl:SendEventDeferred("client", "voice", "leaveVoiceButtonEvent", {
 		eventType = EventType,
 		universeId = UniverseId,
@@ -183,7 +186,7 @@ function AnalyticsModule:reportLeaveVoiceButtonEvent(EventType, UniverseId, Plac
 	})
 end
 
-function AnalyticsModule:reportInExpConsent(EventType, Entry, UniverseId, PlaceId, PlaySessionId)
+function Module:reportInExpConsent(EventType, Entry, UniverseId, PlaceId, PlaySessionId)
 	self._impl:SendEventDeferred("client", "voiceChat", "inExpConsentModalEvent", {
 		eventType = EventType,
 		entry = Entry,
@@ -193,7 +196,7 @@ function AnalyticsModule:reportInExpConsent(EventType, Entry, UniverseId, PlaceI
 	})
 end
 
-function AnalyticsModule:reportDevicePermissionsModalEvent(EventType, VoiceSessionId, UniverseId, PlaceId, Text: string)
+function Module:reportDevicePermissionsModalEvent(EventType, VoiceSessionId, UniverseId, PlaceId, Text: string)
 	self._impl:SendEventDeferred("client", "voiceChat", "devicePermissionsModalEvent", {
 		eventType = EventType,
 		universeId = UniverseId,
@@ -203,8 +206,8 @@ function AnalyticsModule:reportDevicePermissionsModalEvent(EventType, VoiceSessi
 	})
 end
 
-function AnalyticsModule:reportConnectDisconnectEvents(EventName, AdditionalArgs)
+function Module:reportConnectDisconnectEvents(EventName, AdditionalArgs)
 	self._impl:SendEventDeferred("client", "voiceChat", EventName, AdditionalArgs)
 end
 
-return AnalyticsModule
+return Module

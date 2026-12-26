@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.Parent.LuauPolyfill)
@@ -20,7 +23,19 @@ Callback = function(JSON, p1)
 	-- upvalues: HttpService (copy), NullModule (copy), Callback1 (ref)
 	local ValueType = typeof(JSON)
 	
-	return if ValueType == "string" then HttpService:JSONEncode(JSON) elseif ValueType == "number" then if JSON == JSON then if JSON == 1e999 then "Infinity" elseif JSON == -1e999 then "-Infinity" else tostring(JSON) else "NaN" elseif ValueType == "function" then "[function]" elseif ValueType == "table" then if JSON == NullModule then "null" else Callback1(JSON, p1) else tostring(JSON)
+	if ValueType == "string" then
+		return HttpService:JSONEncode(JSON)
+	elseif ValueType == "number" then
+		return if JSON == JSON then if JSON == math.huge then "Infinity" elseif JSON == -math.huge then "-Infinity" else tostring(JSON) else "NaN"
+	elseif ValueType == "function" then
+		return "[function]"
+	elseif ValueType ~= "table" then
+		return (tostring(JSON))
+	elseif JSON == NullModule then
+		return "null"
+	else
+		return Callback1(JSON, p1)
+	end
 end
 
 Callback1 = function(Value, List)
@@ -35,7 +50,11 @@ Callback1 = function(Value, List)
 		local JSON = Value:toJSON(Value)
 		
 		if JSON ~= Value then
-			return if typeof(JSON) == "string" then JSON else Callback(JSON, List1)
+			if typeof(JSON) == "string" then
+				return JSON
+			else
+				return Callback(JSON, List1)
+			end
 		end
 	elseif Array.isArray(Value) then
 		return Callback3(Value, List1)

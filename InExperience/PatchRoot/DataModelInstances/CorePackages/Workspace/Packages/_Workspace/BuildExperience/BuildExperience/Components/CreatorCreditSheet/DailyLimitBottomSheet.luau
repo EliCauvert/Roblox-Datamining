@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local FoundationModule = require(Parent.Foundation)
@@ -22,15 +25,15 @@ local FillBehavior = FoundationModule.Enums.FillBehavior
 local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local InputSize = FoundationModule.Enums.InputSize
-local list = { 2000, 5000 }
+local List = { 2000, 5000 }
 
-local function _(Value: number)
+local function formatNumber(Value: number)
 	-- upvalues: NumberLocalization (copy), LocalizationService (copy)
 	return NumberLocalization.localize(string.format("%.0f", (math.floor(Value))), LocalizationService.RobloxLocaleId)
 end
 
 local function DailyLimitBottomSheetContent(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), NumberLocalization (copy), LocalizationService (copy), ReactModule (copy), Chip (copy), IconName (copy), ChipVariant (copy), ChipSize (copy), list (copy), Sheet (copy), Text (copy), View (copy), IconButton (copy), ButtonVariant (copy), InputSize (copy), Icon (copy), IconSize (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), Button (copy), FillBehavior (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), NumberLocalization (copy), LocalizationService (copy), ReactModule (copy), Chip (copy), IconName (copy), ChipVariant (copy), ChipSize (copy), List (copy), Sheet (copy), Text (copy), View (copy), IconButton (copy), ButtonVariant (copy), InputSize (copy), Icon (copy), IconSize (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), Button (copy), FillBehavior (copy)
 	local AdditionalUsed = p1.additionalUsed or 0
 	local UseLocalizationResult = UseLocalizationFunction({
 		belowSpend = {
@@ -54,35 +57,37 @@ local function DailyLimitBottomSheetContent(p1)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_1 (copy), UseStateResult2 (copy)
 		UseStateResult2_1(false)
-		UseStateResult2(function(p2: number): number
-			return (math.max(p2 - 500, 100))
+		UseStateResult2(function(A: number): number
+			return (math.max(A - 500, 100))
 		end)
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_1 (copy), UseStateResult2 (copy)
 		UseStateResult2_1(false)
-		UseStateResult2(function(p2: number): number
-			return p2 + 500
+		UseStateResult2(function(A: number): number
+			return A + 500
 		end)
 	end, {})
-	local UseResult2 = ReactModule.useCallback(function(p2: number)
+	local UseResult2 = ReactModule.useCallback(function(A: number)
 		-- upvalues: UseStateResult2_1 (copy), UseStateResult2 (copy)
 		UseStateResult2_1(false)
-		UseStateResult2((math.max(p2, 100)))
+		UseStateResult2((math.max(A, 100)))
+	end, {})
+	local UseResult3 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2_1 (copy)
+		UseStateResult2_1(true)
 	end, {})
 	local IsUseStateResultBelow: boolean = not UseStateResult1 and UseStateResult < AdditionalUsed
 	local BelowSpend1 = if IsUseStateResultBelow then BelowSpend elseif p1.saveError then SaveError else nil
-	local UseResult3 = ReactModule.useCallback(function()
+	local UseResult4 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult1 (copy), p1 (copy), UseStateResult (copy), AdditionalUsed (copy)
 		if UseStateResult1 then
 			p1.onConfirm(nil)
 			
 			return
 		end
-		if UseStateResult >= AdditionalUsed then
+		if not (UseStateResult < AdditionalUsed) then
 			p1.onConfirm(UseStateResult)
-			
-			return
 		end
 	end, {
 		UseStateResult,
@@ -90,35 +95,32 @@ local function DailyLimitBottomSheetContent(p1)
 		UseStateResult1,
 		p1.onConfirm
 	})
-	local config = {
+	local Data = {
 		NoLimit = ReactModule.createElement(Chip, {
 			LayoutOrder = 1,
 			text = NoLimit,
 			leading = IconName.CircleX,
 			variant = ChipVariant.Standard,
 			size = ChipSize.Medium,
-			onActivated = ReactModule.useCallback(function()
-				-- upvalues: UseStateResult2_1 (copy)
-				UseStateResult2_1(true)
-			end, {}),
+			onActivated = UseResult3,
 			isDisabled = IsIsSaving,
 			testId = `{TestId}-preset-no-limit`
 		})
 	}
 	
-	for i, value in list do
-		config[`Preset{value}`] = ReactModule.createElement(Chip, {
+	for i, Value in List do
+		Data[`Preset{Value}`] = ReactModule.createElement(Chip, {
 			LayoutOrder = 1 + i,
-			text = NumberLocalization.localize(string.format("%.0f", (math.floor(value))), LocalizationService.RobloxLocaleId),
+			text = NumberLocalization.localize(string.format("%.0f", (math.floor(Value))), LocalizationService.RobloxLocaleId),
 			leading = IconName.Robux,
 			variant = ChipVariant.Standard,
 			size = ChipSize.Medium,
 			onActivated = function()
-				-- upvalues: UseResult2 (copy), value (copy)
-				UseResult2(value)
+				-- upvalues: UseResult2 (copy), Value (copy)
+				UseResult2(Value)
 			end,
 			isDisabled = IsIsSaving,
-			testId = `{TestId}-preset-{value}`
+			testId = `{TestId}-preset-{Value}`
 		})
 	end
 	return ReactModule.createElement(Sheet.Root, {
@@ -180,7 +182,7 @@ local function DailyLimitBottomSheetContent(p1)
 				Chips = ReactModule.createElement(View, {
 					LayoutOrder = 2,
 					tag = "row align-x-center align-y-center gap-small size-full-0 auto-y"
-				}, config),
+				}, Data),
 				Error = if BelowSpend1 then ReactModule.createElement(Text, {
 					LayoutOrder = 3,
 					tag = "size-full-0 auto-y text-caption-medium text-wrap text-align-x-center content-system-alert",
@@ -195,7 +197,7 @@ local function DailyLimitBottomSheetContent(p1)
 				size = InputSize.Large,
 				variant = ButtonVariant.Emphasis,
 				fillBehavior = FillBehavior.Fill,
-				onActivated = UseResult3,
+				onActivated = UseResult4,
 				isDisabled = IsIsSaving or IsUseStateResultBelow,
 				testId = `{TestId}-confirm`
 			})
@@ -205,5 +207,9 @@ end
 
 return function(p2)
 	-- upvalues: ReactModule (copy), DailyLimitBottomSheetContent (copy)
-	return if p2.isOpen then ReactModule.createElement(DailyLimitBottomSheetContent, p2) else nil
+	if p2.isOpen then
+		return ReactModule.createElement(DailyLimitBottomSheetContent, p2)
+	else
+		return nil
+	end
 end

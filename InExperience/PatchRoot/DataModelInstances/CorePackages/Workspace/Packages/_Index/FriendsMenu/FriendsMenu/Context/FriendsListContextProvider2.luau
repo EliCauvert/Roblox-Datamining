@@ -1,16 +1,22 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local Players = game:GetService("Players")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
+local Utils = Parent1.utils
 local FriendsMenuDependenciesModule = require(Parent1.FriendsMenuDependencies)
 local ReactModule = require(Parent2.React)
 local UserLibModule = require(Parent2.UserLib)
+local RoactUtilsModule = require(Parent2.RoactUtils)
 local UserProfilesModule = require(Parent2.UserProfiles)
+local FriendsCommonModule = require(Parent2.FriendsCommon)
 local CryoModule = require(Parent2.Cryo)
 local Constants = UserLibModule.Utils.Constants
 local ThumbnailRequest = UserLibModule.Utils.ThumbnailRequest
 local PreloadUsersThumbnailFunction = UserLibModule.Thunks.PreloadUsersThumbnail
-local UseDispatchFunction = require(Parent2.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local SortFriendsByCorrectedPresenceAndRank = FriendsMenuDependenciesModule.sortFriendsByCorrectedPresenceAndRank
 local NetworkImpl = FriendsMenuDependenciesModule.networkImpl
 local PresenceType = require(Parent2.GraphQLServer).types.PresenceType
@@ -18,24 +24,24 @@ local GetFriendsSearchModule = require(Parent1.Requests.GetFriendsSearch)
 local ConstantsModule = require(Parent1.Constants)
 local SortInvitesByScoreIXPModule = require(Parent1.Experiments.SortInvitesByScoreIXP)
 local FriendsListContextModule = require(Parent.FriendsListContext)
-local UseFriendsListOrderedByPresenceFunction = require(Parent2.FriendsCommon).Hooks.useFriendsListOrderedByPresence
-local GenerateDummyFriendsModule = require(Parent1.utils.generateDummyFriends)
+local UseFriendsListOrderedByPresenceFunction = FriendsCommonModule.Hooks.useFriendsListOrderedByPresence
+local GenerateDummyFriendsModule = require(Utils.generateDummyFriends)
 local FFlagFilterOutDeletedAccountsGameInvitesModule = require(Parent1.Flags.FFlagFilterOutDeletedAccountsGameInvites)
 local FFlagGameInviteHidePresenceOnLegacyList = require(Parent2.SharedFlags).FFlagGameInviteHidePresenceOnLegacyList
 local UserModel = UserLibModule.Models.UserModel
-local config = {
+local InviteAvatarInfo = {
 	InviteAvatarThumbnailType = Constants.RbxAvatarThumbnailTypesFromEnum.HeadShot,
 	InviteAvatarThumbnailSize = Constants.RbxThumbnailSizes.Size150x150,
 	InviteAvatarRbxthumbType = Constants.RbxthumbTypes.AvatarHeadShot
 }
-config.ThumbnailRequest = {
+InviteAvatarInfo.ThumbnailRequest = {
 	InviteToGame = {
-		ThumbnailRequest.fromData(config.InviteAvatarThumbnailType, config.InviteAvatarThumbnailSize)
+		ThumbnailRequest.fromData(InviteAvatarInfo.InviteAvatarThumbnailType, InviteAvatarInfo.InviteAvatarThumbnailSize)
 	}
 }
 
 return function(p1)
-	-- upvalues: SortInvitesByScoreIXPModule (copy), NetworkImpl (copy), Players (copy), UseDispatchFunction (copy), ReactModule (copy), GenerateDummyFriendsModule (copy), UseFriendsListOrderedByPresenceFunction (copy), UserProfilesModule (copy), PreloadUsersThumbnailFunction (copy), config (copy), UserModel (copy), PresenceType (copy), FFlagGameInviteHidePresenceOnLegacyList (copy), FFlagFilterOutDeletedAccountsGameInvitesModule (copy), ConstantsModule (copy), SortFriendsByCorrectedPresenceAndRank (copy), CryoModule (copy), GetFriendsSearchModule (copy), FriendsListContextModule (copy)
+	-- upvalues: SortInvitesByScoreIXPModule (copy), NetworkImpl (copy), Players (copy), UseDispatchFunction (copy), ReactModule (copy), GenerateDummyFriendsModule (copy), UseFriendsListOrderedByPresenceFunction (copy), UserProfilesModule (copy), PreloadUsersThumbnailFunction (copy), InviteAvatarInfo (copy), UserModel (copy), PresenceType (copy), FFlagGameInviteHidePresenceOnLegacyList (copy), FFlagFilterOutDeletedAccountsGameInvitesModule (copy), ConstantsModule (copy), SortFriendsByCorrectedPresenceAndRank (copy), CryoModule (copy), GetFriendsSearchModule (copy), FriendsListContextModule (copy)
 	local UseSortInvitesByScoreExperimentResult = if SortInvitesByScoreIXPModule.FFlagEnableSortInvitesByScoreExperiment then SortInvitesByScoreIXPModule.useSortInvitesByScoreExperiment() else nil
 	local NetworkImplOverride = nil
 	NetworkImplOverride = if p1.networkImplOverride then p1.networkImplOverride else NetworkImpl
@@ -55,54 +61,52 @@ return function(p1)
 		query = UserProfilesModule.Queries.userProfilesCombinedNameAndUsernameByUserIds
 	})
 	
-	local function v37(Ids, p2)
-		-- upvalues: UseDispatchResult (copy), PreloadUsersThumbnailFunction (upval), config (upval), UseUserProfilesFetchResult (copy), p1 (copy), UserModel (upval), UseFriendsListOrderedByPresenceResult (copy), PresenceType (upval), FFlagGameInviteHidePresenceOnLegacyList (upval), FFlagFilterOutDeletedAccountsGameInvitesModule (upval), ConstantsModule (upval), UseSortInvitesByScoreExperimentResult (copy), SortInvitesByScoreIXPModule (upval), SortFriendsByCorrectedPresenceAndRank (upval), UseStateResult2_2 (copy), UseStateResult2_1 (copy), UseMemoResult (ref), CryoModule (upval)
-		UseDispatchResult(PreloadUsersThumbnailFunction(Ids, config.ThumbnailRequest.InviteToGame, nil))
+	local function v40(Ids, p2)
+		-- upvalues: UseDispatchResult (copy), PreloadUsersThumbnailFunction (upval), InviteAvatarInfo (upval), UseUserProfilesFetchResult (copy), p1 (copy), UserModel (upval), UseFriendsListOrderedByPresenceResult (copy), PresenceType (upval), FFlagGameInviteHidePresenceOnLegacyList (upval), FFlagFilterOutDeletedAccountsGameInvitesModule (upval), ConstantsModule (upval), UseSortInvitesByScoreExperimentResult (copy), SortInvitesByScoreIXPModule (upval), SortFriendsByCorrectedPresenceAndRank (upval), UseStateResult2_2 (copy), UseStateResult2_1 (copy), UseMemoResult (ref), CryoModule (upval)
+		UseDispatchResult(PreloadUsersThumbnailFunction(Ids, InviteAvatarInfo.ThumbnailRequest.InviteToGame, nil))
 		UseUserProfilesFetchResult:fetchMore({ variables = { userIds = Ids } }):andThen(function(Result)
 			-- upvalues: Ids (copy), p1 (upval), UserModel (upval), UseFriendsListOrderedByPresenceResult (upval), PresenceType (upval), FFlagGameInviteHidePresenceOnLegacyList (upval), FFlagFilterOutDeletedAccountsGameInvitesModule (upval), ConstantsModule (upval), UseSortInvitesByScoreExperimentResult (upval), SortInvitesByScoreIXPModule (upval), p2 (copy), SortFriendsByCorrectedPresenceAndRank (upval), UseStateResult2_2 (upval), UseStateResult2_1 (upval)
 			local List = {}
 			local LastLocation = nil
-			local OFFLINE = nil
+			local Offline = nil
 			local UniverseId = nil
 			
-			for _, id in Ids do
-				if not p1.excludedFriendsSet or not p1.excludedFriendsSet[id] then
-					OFFLINE = UserModel.PresenceType.OFFLINE
+			for _, Id in Ids do
+				if not p1.excludedFriendsSet or not p1.excludedFriendsSet[Id] then
+					Offline = UserModel.PresenceType.OFFLINE
 					LastLocation = nil
 					UniverseId = nil
 					
-					for _, onlineFriend in UseFriendsListOrderedByPresenceResult.onlineFriends do
-						if id == onlineFriend.id then
-							if not onlineFriend.presence then break end
-							local UserPresenceType = onlineFriend.presence.userPresenceType
+					for _, OnlineFriend in UseFriendsListOrderedByPresenceResult.onlineFriends do
+						if Id == OnlineFriend.id then
+							if not OnlineFriend.presence then break end
+							local UserPresenceType = OnlineFriend.presence.userPresenceType
 							
 							if UserPresenceType == PresenceType.InGame then
-								OFFLINE = UserModel.PresenceType.IN_GAME
+								Offline = UserModel.PresenceType.IN_GAME
 							elseif UserPresenceType == PresenceType.Online then
-								OFFLINE = UserModel.PresenceType.ONLINE
+								Offline = UserModel.PresenceType.ONLINE
 							elseif UserPresenceType == PresenceType.InStudio then
-								OFFLINE = UserModel.PresenceType.IN_STUDIO
+								Offline = UserModel.PresenceType.IN_STUDIO
 							end
-							LastLocation = onlineFriend.presence.lastLocation
+							LastLocation = OnlineFriend.presence.lastLocation
 							
 							if not FFlagGameInviteHidePresenceOnLegacyList then break end
-							local UniverseId1 = onlineFriend.presence.universeId
+							local UniverseId1 = OnlineFriend.presence.universeId
 							UniverseId = if UniverseId1 == nil then nil else tostring(UniverseId1)
 							break
-						else
-							continue
 						end
 					end
-					for _, userProfile in Result.data.userProfiles do
-						if (not FFlagFilterOutDeletedAccountsGameInvitesModule or userProfile.names.username ~= ConstantsModule.NameAccountDeleted) and userProfile.id == id then
+					for _, UserProfile in Result.data.userProfiles do
+						if (not FFlagFilterOutDeletedAccountsGameInvitesModule or UserProfile.names.username ~= ConstantsModule.NameAccountDeleted) and UserProfile.id == Id then
 							table.insert(List, {
-								id = id,
-								presence = OFFLINE,
+								id = Id,
+								presence = Offline,
 								lastLocation = LastLocation,
 								universeId = UniverseId,
-								displayName = userProfile.names.combinedName,
-								name = userProfile.names.username,
-								friendRank = if UseSortInvitesByScoreExperimentResult or SortInvitesByScoreIXPModule.FFlagSortInvitesByScoreEnabledForAll then p2 and p2[id] else nil
+								displayName = UserProfile.names.combinedName,
+								name = UserProfile.names.username,
+								friendRank = if UseSortInvitesByScoreExperimentResult or SortInvitesByScoreIXPModule.FFlagSortInvitesByScoreEnabledForAll then p2 and p2[Id] else nil
 							})
 							break
 						end
@@ -122,22 +126,23 @@ return function(p1)
 	end
 	
 	UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseStateResult (copy), GetFriendsSearchModule (upval), NetworkImplOverride (ref), Text (copy), UseSortInvitesByScoreExperimentResult (copy), SortInvitesByScoreIXPModule (upval), CryoModule (upval), v37 (copy), UseFriendsListOrderedByPresenceResult (copy), UseMemoResult (ref), UseStateResult2_2 (copy), UseStateResult2_1 (copy)
+		-- upvalues: UseStateResult (copy), GetFriendsSearchModule (upval), NetworkImplOverride (ref), Text (copy), UseSortInvitesByScoreExperimentResult (copy), SortInvitesByScoreIXPModule (upval), CryoModule (upval), v40 (copy), UseFriendsListOrderedByPresenceResult (copy), UseMemoResult (ref), UseStateResult2_2 (copy), UseStateResult2_1 (copy)
 		if UseStateResult == "" then
 			if UseFriendsListOrderedByPresenceResult.onlineFriends and UseFriendsListOrderedByPresenceResult.offlineFriends then
 				local Ids = {}
 				local T = if UseSortInvitesByScoreExperimentResult or SortInvitesByScoreIXPModule.FFlagSortInvitesByScoreEnabledForAll then {} else nil
-				for i, value in CryoModule.List.join(UseFriendsListOrderedByPresenceResult.offlineFriends, UseFriendsListOrderedByPresenceResult.onlineFriends) do
-					if CryoModule.List.find(UseMemoResult, value.id) == nil then
-						table.insert(Ids, value.id)
+				
+				for i, Value in CryoModule.List.join(UseFriendsListOrderedByPresenceResult.offlineFriends, UseFriendsListOrderedByPresenceResult.onlineFriends) do
+					if CryoModule.List.find(UseMemoResult, Value.id) == nil then
+						table.insert(Ids, Value.id)
 						
 						if UseSortInvitesByScoreExperimentResult or SortInvitesByScoreIXPModule.FFlagSortInvitesByScoreEnabledForAll then
-							T[value.id] = i
+							T[Value.id] = i
 						end
 					end
 				end
 				if #Ids ~= 0 then
-					return (v37(Ids, T))
+					return (v40(Ids, T))
 				elseif UseFriendsListOrderedByPresenceResult.isLoading then
 					return {}
 				else
@@ -149,10 +154,10 @@ return function(p1)
 			end
 		else
 			GetFriendsSearchModule(NetworkImplOverride, Text, UseStateResult, 20):andThen(function(Result)
-				-- upvalues: UseSortInvitesByScoreExperimentResult (upval), SortInvitesByScoreIXPModule (upval), CryoModule (upval), v37 (upval)
+				-- upvalues: UseSortInvitesByScoreExperimentResult (upval), SortInvitesByScoreIXPModule (upval), CryoModule (upval), v40 (upval)
 				local T = if UseSortInvitesByScoreExperimentResult or SortInvitesByScoreIXPModule.FFlagSortInvitesByScoreEnabledForAll then {} else nil
 				
-				return (v37(CryoModule.List.map(Result.responseBody.PageItems, function(p3, p4): string
+				return (v40(CryoModule.List.map(Result.responseBody.PageItems, function(p3, p4): string
 					-- upvalues: UseSortInvitesByScoreExperimentResult (upval), SortInvitesByScoreIXPModule (upval), T (copy)
 					if UseSortInvitesByScoreExperimentResult or SortInvitesByScoreIXPModule.FFlagSortInvitesByScoreEnabledForAll then
 						T[p3.id] = p4

@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -33,7 +36,7 @@ return function(p1)
 			
 			return
 		end
-		local config = {
+		local Data = {
 			name = AppPage.GenericWebPage,
 			detail = Detail,
 			extraProps = {
@@ -43,11 +46,9 @@ return function(p1)
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-			
-			return
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			UseDispatchResult(NavigateDownFunction(config))
+			UseDispatchResult(NavigateDownFunction(Data))
 		end
 	end, {
 		UseAppPolicyResult,

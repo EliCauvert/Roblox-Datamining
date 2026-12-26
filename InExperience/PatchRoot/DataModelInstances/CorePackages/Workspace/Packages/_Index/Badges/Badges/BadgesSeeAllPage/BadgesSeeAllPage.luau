@@ -1,4 +1,7 @@
-﻿local Badges = script:FindFirstAncestor("Badges")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Badges = script:FindFirstAncestor("Badges")
 local Parent = Badges.Parent
 local _ = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
@@ -12,13 +15,13 @@ local PaneHostContext = if FFlagSplitPaneBadgesSeeAllSupportRegion then require(
 local FetchBadgesSeeAllPageIfNeededModule = require(Badges.BadgesSeeAllPage.fetchBadgesSeeAllPageIfNeeded)
 local GetBadgesSeeAllPageKeyModule = require(Badges.BadgesSeeAllPage.getBadgesSeeAllPageKey)
 
-local function _(p1, p2)
+local function getFromPropsOrNavigationParams(p1, p2) --[[ Line: 36 | Recovered 1 call inlined by the compiler ]]
 	return p1[p2] or p1.navigation and p1.navigation.getParam(p2)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: GetBadgesSeeAllPageKeyModule (copy), UseLocalizationFunction (copy), FFlagSplitPaneBadgesSeeAllSupportRegion (copy), ReactModule (copy), PaneHostContext (copy), SduiLoadTimer (copy), FetchBadgesSeeAllPageIfNeededModule (copy), SduiPageEntryPoint (copy), CompositionTags (copy)
-	local UniverseId = p1.universeId or p1.navigation and p1.navigation.getParam("universeId")
+	-- upvalues: GetBadgesSeeAllPageKeyModule (copy), UseLocalizationFunction (copy), FFlagSplitPaneBadgesSeeAllSupportRegion (copy), ReactModule (copy), PaneHostContext (copy), SduiLoadTimer (copy), FetchBadgesSeeAllPageIfNeededModule (copy), SduiPageEntryPoint (copy), CompositionTags (copy), getFromPropsOrNavigationParams (copy)
+	local UniverseId = getFromPropsOrNavigationParams(p1, "universeId")
 	local BadgesSeeAllPageKeyModule = GetBadgesSeeAllPageKeyModule(UniverseId)
 	local UseLocalizationResult = UseLocalizationFunction({ pageTitle = "CommonUI.Features.Label.Badges" })
 	local UseContextResult = if FFlagSplitPaneBadgesSeeAllSupportRegion then ReactModule.useContext(PaneHostContext) else nil
@@ -41,14 +44,18 @@ return ReactModule.memo(function(p1)
 		end
 	end, { UniverseId })
 	
-	return if UniverseId == nil then nil else ReactModule.createElement(SduiPageEntryPoint, {
-		appPage = "BadgesSeeAll",
-		includeNavigationHeaderBar = true,
-		configKey = BadgesSeeAllPageKeyModule,
-		pageTimer = UseMemoResult,
-		navButtonType = if FFlagSplitPaneBadgesSeeAllSupportRegion and UseContextResult ~= nil and UseContextResult.isHostCloseVisible then "none" else nil,
-		pageTitle = UseLocalizationResult.pageTitle,
-		refresh = UseResult,
-		contentTag = CompositionTags.ContentRegion.Body
-	})
+	if UniverseId == nil then
+		return nil
+	else
+		return ReactModule.createElement(SduiPageEntryPoint, {
+			appPage = "BadgesSeeAll",
+			includeNavigationHeaderBar = true,
+			configKey = BadgesSeeAllPageKeyModule,
+			pageTimer = UseMemoResult,
+			navButtonType = if FFlagSplitPaneBadgesSeeAllSupportRegion and UseContextResult ~= nil and UseContextResult.isHostCloseVisible then "none" else nil,
+			pageTitle = UseLocalizationResult.pageTitle,
+			refresh = UseResult,
+			contentTag = CompositionTags.ContentRegion.Body
+		})
+	end
 end)

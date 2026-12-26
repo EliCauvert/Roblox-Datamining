@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -32,52 +35,57 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local UseLastInputModeFunction = FocusNavigationUtilsModule.useLastInputMode
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
-local function _(p1)
-	return if p1 == nil or p1 == "" then nil else tostring(p1)
+local function nonEmpty(PlaceId) --[[ Line: 64 | Recovered 7 calls inlined by the compiler ]]
+	return if PlaceId == nil or PlaceId == "" then nil else tostring(PlaceId)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), SquadExternalContractContext (copy), UseVoiceStatusFunction (copy), UseCurrentSquadParentChannelIdFunction (copy), UseGetPresenceByUserIdFunction (copy), IsPresenceJoinableModule (copy), FFlagGameJoinRatingContextParams (copy), FFlagExperienceGuidelinesRatingDisplayStoreModule (copy), UseGetRatingDisplayByUniverseId (copy), UserProfilesModule (copy), UseLocalizationFunction (copy), FFlagSquadLaunchExperienceMobileFix (copy), SquadLocationEnum (copy), GameParams (copy), ExperienceService (copy), EventNamesModule (copy), SquadPartySheetActionEnumModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseLastInputModeFunction (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), SquadLobbyRatingIconModule (copy)
+	-- upvalues: ReactModule (copy), SquadExternalContractContext (copy), UseVoiceStatusFunction (copy), UseCurrentSquadParentChannelIdFunction (copy), UseGetPresenceByUserIdFunction (copy), IsPresenceJoinableModule (copy), FFlagGameJoinRatingContextParams (copy), FFlagExperienceGuidelinesRatingDisplayStoreModule (copy), UseGetRatingDisplayByUniverseId (copy), UserProfilesModule (copy), UseLocalizationFunction (copy), FFlagSquadLaunchExperienceMobileFix (copy), SquadLocationEnum (copy), GameParams (copy), ExperienceService (copy), EventNamesModule (copy), SquadPartySheetActionEnumModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), UseLastInputModeFunction (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), SquadLobbyRatingIconModule (copy), nonEmpty (copy)
 	local UserId = p1.userId
 	local OnCloseFunction = p1.onClose
 	local UseContextResult = ReactModule.useContext(SquadExternalContractContext)
 	local UseVoiceStatusResult = UseVoiceStatusFunction()
 	local UseCurrentSquadParentChannelIdResult = UseCurrentSquadParentChannelIdFunction() or ""
 	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(UserId)
+	local Flag = false
 	local PlaceId = nil
-	repeat
-		if UseGetPresenceByUserIdResult then
-			local PlaceId1 = UseGetPresenceByUserIdResult.placeId
-			
-			if if PlaceId1 == nil or PlaceId1 == "" then nil else tostring(PlaceId1) then
-				PlaceId = UseGetPresenceByUserIdResult.placeId
-				break
-			end
-		end
-		PlaceId = nil
-	until true
-	local IsPresenceJoinableModule1 = IsPresenceJoinableModule(UseGetPresenceByUserIdResult)
-	local Text = UseGetPresenceByUserIdResult
 	
-	if Text then
-		local RootPlaceId = UseGetPresenceByUserIdResult.rootPlaceId
-		Text = if RootPlaceId == nil or RootPlaceId == "" then nil else tostring(RootPlaceId)
+	if UseGetPresenceByUserIdResult then
+		local PlaceId1 = UseGetPresenceByUserIdResult.placeId
 		
-		if not Text then
-			local PlaceId1 = UseGetPresenceByUserIdResult.placeId
-			Text = if PlaceId1 == nil or PlaceId1 == "" then nil else tostring(PlaceId1)
+		if nonEmpty(PlaceId1) then
+			PlaceId = UseGetPresenceByUserIdResult.placeId
+		else
+			Flag = true
 		end
+	else
+		Flag = true
 	end
+	if Flag then
+		PlaceId = nil
+	end
+	local IsPresenceJoinableModule1 = IsPresenceJoinableModule(UseGetPresenceByUserIdResult)
 	local UseGetPresenceByUserIdResult1 = UseGetPresenceByUserIdResult
 	
 	if UseGetPresenceByUserIdResult1 then
+		local RootPlaceId = UseGetPresenceByUserIdResult.rootPlaceId
+		UseGetPresenceByUserIdResult1 = nonEmpty(RootPlaceId)
+		
+		if not UseGetPresenceByUserIdResult1 then
+			local PlaceId1 = UseGetPresenceByUserIdResult.placeId
+			UseGetPresenceByUserIdResult1 = nonEmpty(PlaceId1)
+		end
+	end
+	local UseGetPresenceByUserIdResult2 = UseGetPresenceByUserIdResult
+	
+	if UseGetPresenceByUserIdResult2 then
 		local LastLocation = UseGetPresenceByUserIdResult.lastLocation
-		UseGetPresenceByUserIdResult1 = if LastLocation == nil or LastLocation == "" then nil else tostring(LastLocation)
+		UseGetPresenceByUserIdResult2 = nonEmpty(LastLocation)
 	end
 	local UniverseId = nil
 	if FFlagGameJoinRatingContextParams then
@@ -85,20 +93,20 @@ return function(p1)
 		
 		if UniverseId then
 			local UniverseId1 = UseGetPresenceByUserIdResult.universeId
-			UniverseId = if UniverseId1 == nil or UniverseId1 == "" then nil else tostring(UniverseId1)
+			UniverseId = nonEmpty(UniverseId1)
 		end
 	else
 		UniverseId = nil
 	end
 	local v1 = nil
 	if FFlagExperienceGuidelinesRatingDisplayStoreModule then
-		local UseGetPresenceByUserIdResult2 = UseGetPresenceByUserIdResult
+		local UseGetPresenceByUserIdResult3 = UseGetPresenceByUserIdResult
 		
-		if UseGetPresenceByUserIdResult2 then
+		if UseGetPresenceByUserIdResult3 then
 			local UniverseId2 = UseGetPresenceByUserIdResult.universeId
-			UseGetPresenceByUserIdResult2 = if UniverseId2 == nil or UniverseId2 == "" then nil else tostring(UniverseId2)
+			UseGetPresenceByUserIdResult3 = nonEmpty(UniverseId2)
 		end
-		v1 = UseGetRatingDisplayByUniverseId(UseGetPresenceByUserIdResult2)
+		v1 = UseGetRatingDisplayByUniverseId(UseGetPresenceByUserIdResult3)
 	else
 		v1 = nil
 	end
@@ -160,7 +168,7 @@ return function(p1)
 	local UseFocusRootResult = UseFocusRootFunction({
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-		eventMap = EventMap,
+		eventMap = Map,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnCloseFunction (copy)
 			return {
@@ -178,10 +186,10 @@ return function(p1)
 	
 	return {
 		userId = tonumber(UserId) or 0,
-		gameImage = if Text then GetRbxThumbFunction(ThumbnailType.GameThumbnail, Text, ThumbnailSize.Large) else nil,
-		playerName = if CombinedNameFromId == nil or CombinedNameFromId == "" then nil else tostring(CombinedNameFromId),
+		gameImage = if UseGetPresenceByUserIdResult1 then GetRbxThumbFunction(ThumbnailType.GameThumbnail, UseGetPresenceByUserIdResult1, ThumbnailSize.Large) else nil,
+		playerName = nonEmpty(CombinedNameFromId),
 		isPlayingText = UseLocalizationResult.isPlaying,
-		experienceName = UseGetPresenceByUserIdResult1 or UseLocalizationResult.inExperience,
+		experienceName = UseGetPresenceByUserIdResult2 or UseLocalizationResult.inExperience,
 		joinText = UseLocalizationResult.join,
 		onJoin = UseResult,
 		viewProfileText = if p1.isInExperience then nil else UseLocalizationResult.viewProfile,

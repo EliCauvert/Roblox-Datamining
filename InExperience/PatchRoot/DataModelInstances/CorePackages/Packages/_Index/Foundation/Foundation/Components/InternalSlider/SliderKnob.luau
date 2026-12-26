@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local KnobModule = require(Foundation.Components.Knob)
 local _ = require(Foundation.Components.Types)
@@ -7,11 +10,11 @@ local ColorNamespaceModule = require(Foundation.Enums.ColorNamespace)
 local _ = require(Foundation.Enums.InputSize)
 local PresentationContextModule = require(Foundation.Providers.Style.PresentationContext)
 local _ = require(script.Parent.useSliderVariants)
-local config = { colorNamespace = ColorNamespaceModule.Inverse }
+local Data = { colorNamespace = ColorNamespaceModule.Inverse }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), BlendTransparenciesModule (copy), PresentationContextModule (copy), config (copy), KnobModule (copy)
-	return ReactModule.createElement(PresentationContextModule.Provider, { value = config }, {
+	-- upvalues: ReactModule (copy), BlendTransparenciesModule (copy), PresentationContextModule (copy), Data (copy), KnobModule (copy)
+	return ReactModule.createElement(PresentationContextModule.Provider, { value = Data }, {
 		Knob = ReactModule.createElement(KnobModule, {
 			size = p1.size,
 			style = ReactModule.useMemo(function()

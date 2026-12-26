@@ -1,4 +1,7 @@
-﻿local AppStartup = script:FindFirstAncestor("AppStartup")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local AppStartup = script:FindFirstAncestor("AppStartup")
 local Parent = AppStartup.Parent
 local _ = require(AppStartup.AppStartupSequence)
 local _ = require(Parent.AppCommonLib)

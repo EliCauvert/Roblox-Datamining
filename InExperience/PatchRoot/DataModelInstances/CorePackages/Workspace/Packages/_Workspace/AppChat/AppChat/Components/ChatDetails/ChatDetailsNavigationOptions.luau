@@ -1,10 +1,13 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
-local ChatDetailsNavigationOptionsModule = {
+local Module = {
 	getHeaderText = function()
 		-- upvalues: GetFFlagIsSquadEnabledFunction (copy)
 		return {
@@ -17,23 +20,23 @@ local ChatDetailsNavigationOptionsModule = {
 	end
 }
 
-function ChatDetailsNavigationOptionsModule.getNavigationOptions(p1, p2)
-	-- upvalues: ChatDetailsNavigationOptionsModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), CryoModule (copy)
+function Module.getNavigationOptions(p1, p2)
+	-- upvalues: Module (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), CryoModule (copy)
 	return CryoModule.Dictionary.join({
 		backButtonEnabled = true,
-		headerText = ChatDetailsNavigationOptionsModule.getHeaderText(),
+		headerText = Module.getHeaderText(),
 		backButtonTestId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatDetailsTopBarActionButton("back") else nil,
-		isRoot = ChatDetailsNavigationOptionsModule.getIsRooted(p1 and p1.navigation)
+		isRoot = Module.getIsRooted(p1 and p1.navigation)
 	}, p2 or {})
 end
 
-function ChatDetailsNavigationOptionsModule.getTopBarConfig(p1)
-	-- upvalues: ChatDetailsNavigationOptionsModule (copy)
+function Module.getTopBarConfig(p1)
+	-- upvalues: Module (copy)
 	return {
 		backButtonEnabled = true,
-		headerText = ChatDetailsNavigationOptionsModule.getHeaderText(),
-		isRoot = ChatDetailsNavigationOptionsModule.getIsRooted(p1)
+		headerText = Module.getHeaderText(),
+		isRoot = Module.getIsRooted(p1)
 	}
 end
 
-return ChatDetailsNavigationOptionsModule
+return Module

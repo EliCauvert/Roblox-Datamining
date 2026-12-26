@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Array = require(Parent1.LuauPolyfill).Array
 local ReactModule = require(Parent1.React)
@@ -67,7 +70,7 @@ function NavigationEventManager._handleAction(p1, p2)
 	if not p1.props.navigation.isFocused() then return end
 	local Route = if LastState and LastState.routes then LastState.routes[LastState.index] else nil
 	local Route1 = State.routes[State.index]
-	local config = {
+	local Data = {
 		context = ("%s:%s_%s"):format(Route1.key, tostring(Action.type), Context or "Root"),
 		state = Route1,
 		lastState = Route,
@@ -76,21 +79,21 @@ function NavigationEventManager._handleAction(p1, p2)
 	}
 	
 	if (Route and Route.key) ~= Route1.key then
-		p1:_emitWillFocus(Route1.key, config)
+		p1:_emitWillFocus(Route1.key, Data)
 		
 		if Route and Route.key then
-			p1:_emitWillBlur(Route.key, config)
+			p1:_emitWillBlur(Route.key, Data)
 		end
 	end
 	if LastState and LastState.isTransitioning ~= State.isTransitioning and State.isTransitioning == false then
 		if p1._lastWillBlurKey then
-			p1:_emitDidBlur(p1._lastWillBlurKey, config)
+			p1:_emitDidBlur(p1._lastWillBlurKey, Data)
 		end
 		if p1._lastWillFocusKey then
-			p1:_emitDidFocus(p1._lastWillFocusKey, config)
+			p1:_emitDidFocus(p1._lastWillFocusKey, Data)
 		end
 	end
-	OnEventFunction(Route1.key, EventsModule.Action, config)
+	OnEventFunction(Route1.key, EventsModule.Action, Data)
 end
 
 function NavigationEventManager._handleWillFocus(p1, p2)
@@ -272,8 +275,6 @@ function NavigationEventManager._emitDidFocus(p1, LastWillFocusKey, p2)
 	if p1._lastWillFocusKey == LastWillFocusKey and p1._lastDidFocusKey ~= LastWillFocusKey then
 		p1._lastDidFocusKey = LastWillFocusKey
 		p1.props.onEvent(LastWillFocusKey, EventsModule.DidFocus, p2)
-		
-		return
 	end
 end
 
@@ -282,8 +283,6 @@ function NavigationEventManager._emitDidBlur(p1, LastWillBlurKey, p2)
 	if p1._lastWillBlurKey == LastWillBlurKey and p1._lastDidBlurKey ~= LastWillBlurKey then
 		p1._lastDidBlurKey = LastWillBlurKey
 		p1.props.onEvent(LastWillBlurKey, EventsModule.DidBlur, p2)
-		
-		return
 	end
 end
 

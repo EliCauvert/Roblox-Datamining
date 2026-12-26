@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local EnumScreensModule = require(AppChat.EnumScreens)
@@ -7,11 +10,11 @@ local UseCallbackFunction = ReactModule.useCallback
 local UseEffectOnMountFunction = require(Parent.RoactUtils).Hooks.useEffectOnMount
 local CreateUnfilteredChatPartialModalContainerModule = require(script.Parent.CreateUnfilteredChatPartialModalContainer)
 local LoggerModule = require(script.Parent.Logger)
-local t = {}
+local T = {}
 
 return function(p1)
-	-- upvalues: CryoModule (copy), t (copy), UseEffectOnMountFunction (copy), LoggerModule (copy), UseCallbackFunction (copy), EnumScreensModule (copy), ReactModule (copy), CreateUnfilteredChatPartialModalContainerModule (copy)
-	local UnionResult = CryoModule.Dictionary.union(t, p1)
+	-- upvalues: CryoModule (copy), T (copy), UseEffectOnMountFunction (copy), LoggerModule (copy), UseCallbackFunction (copy), EnumScreensModule (copy), ReactModule (copy), CreateUnfilteredChatPartialModalContainerModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(T, p1)
 	local Navigation = UnionResult.navigation
 	assert(type(Navigation) ~= "nil", "CreateUnfilteredChatPartialModalScreen should be wrapped with React Navigation")
 	local ConversationIdParam = Navigation and (Navigation.getParam and Navigation.getParam("conversationId", nil))

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local ReactModule = require(Parent2.React)
@@ -10,6 +13,7 @@ local _ = require(Parent1.App.Style.StyleTypes)
 
 local function renderHalfCircle(p1, p2)
 	-- upvalues: ReactModule (copy), ImageSetComponentModule (copy)
+	local IsLeft = p1.isLeft
 	local IconDefault = p2.Theme.IconDefault
 	local Divider = p2.Theme.Divider
 	
@@ -23,7 +27,7 @@ local function renderHalfCircle(p1, p2)
 		CircleImage = ReactModule.createElement(ImageSetComponentModule.Label, {
 			BackgroundTransparency = 1,
 			Size = UDim2.fromScale(2, 1),
-			AnchorPoint = if p1.isLeft then nil else Vector2.new(0.5, 0),
+			AnchorPoint = if IsLeft then nil else Vector2.new(0.5, 0),
 			Image = p1.progressImage
 		}, {
 			UIGradient = ReactModule.createElement("UIGradient", {
@@ -53,6 +57,24 @@ return function(p1)
 	local IconsControlsKeysHoldButtonAssetsHoldPressedRadialFill = if IsHolding then ImagesModule["icons/controls/keys/hold_button_assets/hold_Pressed_RadialFill"] else ImagesModule["icons/controls/keys/hold_button_assets/hold_Unpressed_RadialFill"]
 	local IconsControlsKeysHoldButtonAssetsHoldPressedArrow = if IsHolding then ImagesModule["icons/controls/keys/hold_button_assets/hold_Pressed_Arrow"] else ImagesModule["icons/controls/keys/hold_button_assets/hold_Unpressed_Arrow"]
 	local UseStyleModuleResult = UseStyleModule()
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: Progress (copy)
+		return Progress:map(function(p2): number
+			return (math.clamp((p2 or 0) * 314 + 23, 180, 337))
+		end)
+	end, { Progress })
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: Progress (copy)
+		return Progress:map(function(p2): number
+			return (math.clamp((p2 or 0) * 314 + 23, 23, 180))
+		end)
+	end, { Progress })
+	local UseMemoResult2 = ReactModule.useMemo(function()
+		-- upvalues: Progress (copy)
+		return Progress:map(function(A: number): number
+			return if A then math.clamp(0.8 - A * 0.8, 0, 0.8) else 0
+		end)
+	end, { Progress })
 	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
@@ -74,22 +96,12 @@ return function(p1)
 				layoutOrder = 1,
 				isLeft = true,
 				progressImage = IconsControlsKeysHoldButtonAssetsHoldPressedRadialFill,
-				rotation = ReactModule.useMemo(function()
-					-- upvalues: Progress (copy)
-					return Progress:map(function(p2): number
-						return (math.clamp((p2 or 0) * 314 + 23, 180, 337))
-					end)
-				end, { Progress })
+				rotation = UseMemoResult
 			}, UseStyleModuleResult),
 			Right = renderHalfCircle({
 				layoutOrder = 2,
 				progressImage = IconsControlsKeysHoldButtonAssetsHoldPressedRadialFill,
-				rotation = ReactModule.useMemo(function()
-					-- upvalues: Progress (copy)
-					return Progress:map(function(p2): number
-						return (math.clamp((p2 or 0) * 314 + 23, 23, 180))
-					end)
-				end, { Progress })
+				rotation = UseMemoResult1
 			}, UseStyleModuleResult)
 		}),
 		Icon = ReactModule.createElement(ImageSetComponentModule.Label, {
@@ -100,12 +112,7 @@ return function(p1)
 			Position = UDim2.fromScale(0.5, 0.5),
 			Image = IconHolding,
 			ImageColor3 = UseStyleModuleResult.Theme.IconEmphasis.Color,
-			ImageTransparency = ReactModule.useMemo(function()
-				-- upvalues: Progress (copy)
-				return Progress:map(function(p2: number): number
-					return if p2 then math.clamp(0.8 - p2 * 0.8, 0, 0.8) else 0
-				end)
-			end, { Progress })
+			ImageTransparency = UseMemoResult2
 		}),
 		Arrow = ReactModule.createElement(ImageSetComponentModule.Label, {
 			ImageTransparency = 0,

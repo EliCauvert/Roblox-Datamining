@@ -1,7 +1,10 @@
-﻿local KeyCode = Enum.KeyCode
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local KeyCode = Enum.KeyCode
 local UserInputType = Enum.UserInputType
 local ControlLayouts = { KEYBOARD = "Keyboard", GAMEPAD = "Gamepad" }
-local InputToControlTypeMap = {
+local Map = {
 	[Enum.UserInputType.MouseButton2] = ControlLayouts.KEYBOARD,
 	[Enum.UserInputType.MouseButton3] = ControlLayouts.KEYBOARD,
 	[Enum.UserInputType.MouseWheel] = ControlLayouts.KEYBOARD,
@@ -16,7 +19,7 @@ local InputToControlTypeMap = {
 	[Enum.UserInputType.Gamepad7] = ControlLayouts.GAMEPAD,
 	[Enum.UserInputType.Gamepad8] = ControlLayouts.GAMEPAD
 }
-local List = {
+local Keybinds = {
 	{
 		title = "CoreScripts.InGameMenu.Controls.CharacterMovementTitle",
 		controls = {
@@ -107,7 +110,7 @@ local List = {
 		}
 	}
 }
-local config = {
+local Data = {
 	title = "CoreScripts.InGameMenu.Controls.MiscellaneousTitle",
 	controls = {
 		{
@@ -150,7 +153,7 @@ local config = {
 		}
 	}
 }
-local config1 = {
+local Data1 = {
 	title = "CoreScripts.InGameMenu.Controls.MiscellaneousTitle",
 	controls = {
 		{
@@ -189,14 +192,14 @@ local config1 = {
 }
 
 if game:GetService("UserInputService"):GetPlatform() == Enum.Platform.OSX then
-	table.insert(List, config)
+	table.insert(Keybinds, Data)
 else
-	table.insert(List, config1)
+	table.insert(Keybinds, Data1)
 end
 return {
 	ControlLayouts = ControlLayouts,
-	keybinds = List,
-	inputToControlTypeMap = InputToControlTypeMap,
+	keybinds = Keybinds,
+	inputToControlTypeMap = Map,
 	gamepadLabels = {
 		left = {
 			"CoreScripts.InGameMenu.Controls.SwitchToolGamepad",

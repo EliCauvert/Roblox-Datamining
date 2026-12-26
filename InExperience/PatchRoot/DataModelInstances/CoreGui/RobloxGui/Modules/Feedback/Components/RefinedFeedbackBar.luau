@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local TextService = game:GetService("TextService")
 local ExperienceStateCaptureService = game:GetService("ExperienceStateCaptureService")
 local ShowHelpModalThunkModule = require(script.Parent.Parent.Thunks.ShowHelpModalThunk)
@@ -45,22 +48,22 @@ end
 
 function RefinedFeedbackBar.calculateHintRatios(LeftHint)
 	-- upvalues: CryoModule (copy), GetTextSize (copy)
-	local v1 = 84
+	local A = 84
 	local Text = ""
-	local t = {}
+	local T = {}
 	local Total = 0
 	local JoinResult = CryoModule.List.join({ LeftHint }, {})
 	
-	for _, value in ipairs(JoinResult) do
-		t[value.text] = GetTextSize(value.text, 17, 2, Vector2.new(10000, 10000)).X
-		Total += t[value.text]
-		v1 = v1 + 36 + 8
-		Text ..= value.text
+	for _, Value in ipairs(JoinResult) do
+		T[Value.text] = GetTextSize(Value.text, 17, 2, Vector2.new(10000, 10000)).X
+		Total += T[Value.text]
+		A = A + 36 + 8
+		Text ..= Value.text
 	end
-	for i, value1 in pairs(t) do
-		t[i] = value1 / Total
+	for i, Value1 in pairs(T) do
+		T[i] = Value1 / Total
 	end
-	return t, v1 + math.max(#JoinResult - 2, 0) * 40, Text
+	return T, A + math.max(#JoinResult - 2, 0) * 40, Text
 end
 
 function RefinedFeedbackBar.getDerivedStateFromProps(p1)
@@ -76,23 +79,23 @@ end
 
 function RefinedFeedbackBar.calculateHintSize(p1, p2, p3)
 	-- upvalues: GetTextSize (copy)
-	local v2 = p2 - p1.state.requiredSpace
+	local v1 = p2 - p1.state.requiredSpace
 	local ScaledRelativeSize = p3.Header2.RelativeSize * p3.BaseSize
 	local ScaledRelativeMinSize = p3.Header2.RelativeMinSize * p3.BaseSize
 	local X = GetTextSize(p1.state.hintStringsConcat, ScaledRelativeMinSize, p3.Header2.Font, Vector2.new(10000, 10000)).X
 	
-	if X <= v2 then
+	if X <= v1 then
 		local X1 = GetTextSize(p1.state.hintStringsConcat, ScaledRelativeSize, p3.Header2.Font, Vector2.new(10000, 10000)).X
 		local ScaledRelativeSizeRatio = (ScaledRelativeSize - ScaledRelativeMinSize) / (X1 - X)
 		
-		return nil, (math.clamp(v2 * ScaledRelativeSizeRatio + (ScaledRelativeSize - ScaledRelativeSizeRatio * X1), ScaledRelativeMinSize, ScaledRelativeSize))
+		return nil, (math.clamp(v1 * ScaledRelativeSizeRatio + (ScaledRelativeSize - ScaledRelativeSizeRatio * X1), ScaledRelativeMinSize, ScaledRelativeSize))
 	end
-	local t = {}
+	local T = {}
 	
-	for i, hintRatio in pairs(p1.state.hintRatios) do
-		t[i] = hintRatio * v2
+	for i, HintRatio in pairs(p1.state.hintRatios) do
+		T[i] = HintRatio * v1
 	end
-	return t
+	return T
 end
 
 function RefinedFeedbackBar.render(p4)
@@ -100,6 +103,11 @@ function RefinedFeedbackBar.render(p4)
 	return WithStyleFunction(function(p5)
 		-- upvalues: RoactModule (upval), FeedbackBarHintModule (upval), p4 (copy), WithLocalizationFunction (upval), ButtonStack (upval), ButtonType (upval)
 		local Theme = p5.Theme
+		
+		local function makeHint(p6)
+			-- upvalues: RoactModule (upval), FeedbackBarHintModule (upval)
+			return RoactModule.createElement(FeedbackBarHintModule, p6)
+		end
 		
 		return RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
@@ -133,10 +141,7 @@ function RefinedFeedbackBar.render(p4)
 					VerticalAlignment = Enum.VerticalAlignment.Center,
 					Padding = UDim.new(0, 40)
 				}),
-				(function(p6)
-					-- upvalues: RoactModule (upval), FeedbackBarHintModule (upval)
-					return RoactModule.createElement(FeedbackBarHintModule, p6)
-				end)(p4.props.leftHint)
+				makeHint(p4.props.leftHint)
 			}),
 			RightFrame = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,

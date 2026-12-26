@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent.Parent
 local ReactModule = require(Parent1.Parent.React)
 local IntroScrollModule = require(Parent.HorizontalNav.IntroScroll)

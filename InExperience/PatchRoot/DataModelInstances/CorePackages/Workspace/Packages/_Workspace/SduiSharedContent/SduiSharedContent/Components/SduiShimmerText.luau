@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.SduiCompat)
@@ -14,8 +17,7 @@ return function(p1)
 		isShimmerEnabled = p1.isShimmerEnabled,
 		textStyle = p1.textStyle
 	})
-	
-	return ReactModule.createElement(SduiTextModule, ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CryoModule (upval), p1 (copy), UseShimmerTextModuleResult (copy)
 		return CryoModule.Dictionary.join(p1, {
 			animationSpeed = CryoModule.None,
@@ -24,5 +26,7 @@ return function(p1)
 			isShimmerEnabled = CryoModule.None,
 			textStyle = UseShimmerTextModuleResult.textStyle
 		})
-	end, { p1, UseShimmerTextModuleResult.textStyle }), UseShimmerTextModuleResult.children)
+	end, { p1, UseShimmerTextModuleResult.textStyle })
+	
+	return ReactModule.createElement(SduiTextModule, UseMemoResult, UseShimmerTextModuleResult.children)
 end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local Parent = script:FindFirstAncestor("SplitPane").Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local FoundationModule = require(Parent.Foundation)
@@ -10,7 +13,7 @@ local _ = require(script.Parent.getSplitPaneEducationalTourTooltipModel)
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local EducationalTooltip = FoundationModule.EducationalTooltip
 
-local function _(p1, p2): Rect
+local function toOverlayLocalRect(p1, p2): Rect
 	return Rect.new(p1.Min - p2, p1.Max - p2)
 end
 
@@ -94,7 +97,7 @@ return function(p1)
 	end
 	local DimEndXDelta = if p1.presentation.dimEndX == nil then nil else p1.presentation.dimEndX - p1.overlayOrigin.X
 	local IsTooltipContentVisible = p1.presentation.isAnchorReady and p1.isTooltipContentVisible
-	local config = {
+	local Data = {
 		OverlayPortal = if p1.overlayInstance == nil then nil else ReactRobloxModule.createPortal(ReactModule.createElement(ReactModule.Fragment, nil, {
 			GamepadCollapsedTooltipAnchor = if p1.presentation.isGamepadCollapsedStepOne then ReactModule.createElement("Frame", {
 				Name = "GamepadCollapsedTooltipAnchor",
@@ -144,7 +147,7 @@ return function(p1)
 	}
 	
 	if Element ~= nil and TooltipModel ~= nil then
-		config[`Tooltip-{TooltipModel.stepIndex}`] = Element
+		Data[`Tooltip-{TooltipModel.stepIndex}`] = Element
 	end
-	return ReactModule.createElement(ReactModule.Fragment, nil, config)
+	return ReactModule.createElement(ReactModule.Fragment, nil, Data)
 end

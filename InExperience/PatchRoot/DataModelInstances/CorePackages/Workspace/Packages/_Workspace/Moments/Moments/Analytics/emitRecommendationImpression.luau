@@ -1,9 +1,12 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local ConstantsModule = require(Moments.Constants)
 local _ = require(script.Parent.RecommendationContentType)
 local _ = require(Moments.Enums.MomentsFeedType)
 local FFlagMomentsRecommendationFeedTypeModule = require(Moments.Flags.FFlagMomentsRecommendationFeedType)
-local config = {
+local Config = {
 	eventName = "RecommendationImpressionEvent",
 	throttlingPercentage = 10000,
 	description = "Fires when a moment becomes visible in the platform feed",
@@ -12,8 +15,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: FFlagMomentsRecommendationFeedTypeModule (copy), config (copy), ConstantsModule (copy)
-	game:GetService("TelemetryService"):LogEvent(config, {
+	-- upvalues: FFlagMomentsRecommendationFeedTypeModule (copy), Config (copy), ConstantsModule (copy)
+	game:GetService("TelemetryService"):LogEvent(Config, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddSessionInfo,
 			Enum.TelemetryStandardizedField.AddOsInfo

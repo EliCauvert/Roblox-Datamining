@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local RoactModule = require(Parent.Roact)
 local ReactModule = require(Parent.React)
@@ -30,12 +33,7 @@ function CountryCodeSelector.render(p1)
 	})
 end
 
-local MemoResult = if FFlagUseSignalsForCountryCodeList then ReactModule.memo(function(p1)
-	-- upvalues: UseSignalState (copy), GetCountryCodeListStoreModule (copy), RoactModule (copy), MemoResult (copy), CryoModule (copy)
-	return RoactModule.createElement(MemoResult, CryoModule.Dictionary.union(p1, {
-		countryCodeList = UseSignalState(GetCountryCodeListStoreModule(false).getCountryCodeList)
-	}))
-end) else RoactRoduxModule.connect(if FFlagUseSignalsForCountryCodeList then nil else function(p1)
+local MemoResult = RoactRoduxModule.connect(if FFlagUseSignalsForCountryCodeList then nil else function(p1)
 	return { countryCodeList = p1.CountryCodeList }
 end, function(Callback)
 	-- upvalues: ApiFetchCountryCodesModule (copy)
@@ -47,4 +45,12 @@ end, function(Callback)
 	}
 end)(CountryCodeSelector)
 
+if FFlagUseSignalsForCountryCodeList then
+	MemoResult = ReactModule.memo(function(p1)
+		-- upvalues: UseSignalState (copy), GetCountryCodeListStoreModule (copy), RoactModule (copy), MemoResult (copy), CryoModule (copy)
+		return RoactModule.createElement(MemoResult, CryoModule.Dictionary.union(p1, {
+			countryCodeList = UseSignalState(GetCountryCodeListStoreModule(false).getCountryCodeList)
+		}))
+	end)
+end
 return RoactServices.connect({ networking = RoactNetworking })(MemoResult)

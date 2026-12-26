@@ -1,4 +1,7 @@
-﻿local StarterGui = game:GetService("StarterGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local StarterGui = game:GetService("StarterGui")
 local CoreGuiCommon = script:FindFirstAncestor("CoreGuiCommon")
 local Parent = CoreGuiCommon.Parent
 local ConstantsModule = require(CoreGuiCommon.Constants)
@@ -22,20 +25,20 @@ local function getHealthBarColor(p1)
 	if HealthBarColors.Green.Fraction <= p1 then
 		return HealthBarColors.Green.Color
 	end
-	local Total: vector = vector.create(0, 0, 0)
+	local Total: vector = Vector3.new(0, 0, 0)
 	local Total1 = 0
 	local _Vector3 = nil
 	
-	for _, healthBarColor in HealthBarColors do
-		_Vector3 = Vector3.new(healthBarColor.Color.R, healthBarColor.Color.G, healthBarColor.Color.B)
-		local v1 = p1 - healthBarColor.Fraction
+	for _, HealthBarColor in HealthBarColors do
+		_Vector3 = Vector3.new(HealthBarColor.Color.R, HealthBarColor.Color.G, HealthBarColor.Color.B)
+		local v1 = p1 - HealthBarColor.Fraction
 		
 		if v1 == 0 then
 			return Color3.new(_Vector3.X, _Vector3.Y, _Vector3.Z)
 		end
-		local Amount = 1 / (v1 * v1)
-		Total += Amount * _Vector3
-		Total1 += Amount
+		local A = 1 / (v1 * v1)
+		Total += A * _Vector3
+		Total1 += A
 	end
 	local TotalRatio: vector = Total / Total1
 	

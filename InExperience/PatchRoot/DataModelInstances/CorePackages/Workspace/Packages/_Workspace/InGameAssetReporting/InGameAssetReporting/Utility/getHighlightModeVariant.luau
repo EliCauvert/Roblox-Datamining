@@ -1,4 +1,7 @@
-﻿local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
 local IXPService = game:GetService("IXPService")
 local SharedFlagsModule = require(InGameAssetReporting.Parent.SharedFlags)
 local FStringReportMenuIXPLayer = SharedFlagsModule.FStringReportMenuIXPLayer

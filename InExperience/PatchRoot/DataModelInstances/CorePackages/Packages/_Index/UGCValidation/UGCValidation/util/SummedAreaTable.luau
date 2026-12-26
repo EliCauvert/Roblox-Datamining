@@ -1,7 +1,10 @@
-﻿local Module = {}
-Module.__index = Module
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
 
-function Module:ReadPixel(p1: number, p2: number): Color3
+local Module1 = {}
+Module1.__index = Module1
+
+function Module1:ReadPixel(p1: number, p2: number): Color3
 	if self.size.X <= p1 or self.size.Y <= p2 or p1 < 0 or p2 < 0 then
 		return Color3.fromRGB(0, 0, 0)
 	else
@@ -11,40 +14,40 @@ function Module:ReadPixel(p1: number, p2: number): Color3
 	end
 end
 
-function Module.new(EditableImage)
+function Module1.new(EditableImage)
+	-- upvalues: Module1 (copy)
+	local Meta = setmetatable({}, Module1)
+	Meta.buffer = EditableImage:ReadPixelsBuffer(Vector2.new(0, 0), EditableImage.Size)
+	Meta.size = EditableImage.Size
+	
+	return Meta
+end
+
+local Module = {}
+Module.__index = Module
+
+function Module.new(Size, CalculateWeightFromColor3)
 	-- upvalues: Module (copy)
-	local self = setmetatable({}, Module)
-	self.buffer = EditableImage:ReadPixelsBuffer(Vector2.new(0, 0), EditableImage.Size)
-	self.size = EditableImage.Size
+	local Meta = setmetatable({}, Module)
+	Meta.size = Size
+	Meta.calculateWeightFromColor3 = CalculateWeightFromColor3
+	Meta.buffer = buffer.create(Size.X * Size.Y * 4)
 	
-	return self
+	return Meta
 end
 
-local SummedAreaTableModule = {}
-SummedAreaTableModule.__index = SummedAreaTableModule
-
-function SummedAreaTableModule.new(Size, CalculateWeightFromColor3)
-	-- upvalues: SummedAreaTableModule (copy)
-	local self = setmetatable({}, SummedAreaTableModule)
-	self.size = Size
-	self.calculateWeightFromColor3 = CalculateWeightFromColor3
-	self.buffer = buffer.create(Size.X * Size.Y * 4)
-	
-	return self
-end
-
-function SummedAreaTableModule.ReadValue(p1, X: number, Y: number): number
+function Module.ReadValue(p1, X: number, Y: number): number
 	return if X < 0 or Y < 0 then 0 else buffer.readu32(p1.buffer, (math.min(X, p1.size.X - 1) + math.min(Y, p1.size.Y - 1) * p1.size.X) * 4)
 end
 
-function SummedAreaTableModule:WriteValue(p1: number, p2: number, Value)
+function Module:WriteValue(p1: number, p2: number, Value)
 	assert(p1 < self.size.X and (p2 < self.size.Y and p1 >= 0) and p2 >= 0)
 	buffer.writeu32(self.buffer, (p1 + p2 * self.size.X) * 4, Value)
 end
 
-function SummedAreaTableModule:BuildSummedAreaTable(p1)
-	-- upvalues: Module (copy)
-	local NewModule = Module.new(p1)
+function Module:BuildSummedAreaTable(p1)
+	-- upvalues: Module1 (copy)
+	local NewModule = Module1.new(p1)
 	assert(NewModule.size == self.size)
 	
 	for i = 0, self.size.Y - 1 do
@@ -54,7 +57,7 @@ function SummedAreaTableModule:BuildSummedAreaTable(p1)
 	end
 end
 
-function SummedAreaTableModule:GetAreaDensity(NewVector, Vector)
+function Module:GetAreaDensity(NewVector, Vector)
 	local NewVectorDelta = NewVector - Vector2.one
 	local NewVectorDelta1 = NewVector + Vector - Vector2.one
 	local _Vector2 = Vector2.new(NewVectorDelta1.X, NewVectorDelta.Y)
@@ -63,7 +66,7 @@ function SummedAreaTableModule:GetAreaDensity(NewVector, Vector)
 	return self:ReadValue(NewVectorDelta1.X, NewVectorDelta1.Y) - self:ReadValue(_Vector2.X, _Vector2.Y) - self:ReadValue(_Vector2_1.X, _Vector2_1.Y) + self:ReadValue(NewVectorDelta.X, NewVectorDelta.Y)
 end
 
-function SummedAreaTableModule:GetAreaDensityContinuous(Vector, p2): number
+function Module:GetAreaDensityContinuous(Vector, p2): number
 	local NewAreaDensity = 0
 	local NewVector = Vector + p2
 	local CeilResult = Vector:Ceil()
@@ -111,4 +114,4 @@ function SummedAreaTableModule:GetAreaDensityContinuous(Vector, p2): number
 	return NewNewAreaDensity
 end
 
-return SummedAreaTableModule
+return Module

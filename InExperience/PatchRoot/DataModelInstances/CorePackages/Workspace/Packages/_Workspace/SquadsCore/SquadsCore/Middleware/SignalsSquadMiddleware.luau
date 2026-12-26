@@ -1,7 +1,10 @@
-﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local NetworkingSquadsModule = require(SquadsCore.Http.NetworkingSquads)
 local GetSquadExperienceInviteStoreModule = require(SquadsCore.Stores.GetSquadExperienceInviteStore)
-local config = {
+local Methods = {
 	[NetworkingSquadsModule.GetExperienceInvite.Succeeded.name] = function(p1)
 		-- upvalues: GetSquadExperienceInviteStoreModule (copy)
 		GetSquadExperienceInviteStoreModule(false).getExperienceInviteSucceeded(p1.responseBody)
@@ -13,14 +16,14 @@ local config = {
 }
 
 return function(Callback, _)
-	-- upvalues: config (copy)
+	-- upvalues: Methods (copy)
 	return function(p1)
-		-- upvalues: Callback (copy), config (upval)
+		-- upvalues: Callback (copy), Methods (upval)
 		local CallbackResult = Callback(p1)
-		local Entry: (any) -> () = config[p1.type]
+		local Method: (any) -> () = Methods[p1.type]
 		
-		if Entry then
-			Entry(p1)
+		if Method then
+			Method(p1)
 		end
 		return CallbackResult
 	end

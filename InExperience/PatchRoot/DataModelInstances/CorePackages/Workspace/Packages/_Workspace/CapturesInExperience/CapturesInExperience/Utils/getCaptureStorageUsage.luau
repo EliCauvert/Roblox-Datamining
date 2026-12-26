@@ -1,27 +1,34 @@
-﻿local CaptureService = game:GetService("CaptureService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local CaptureService = game:GetService("CaptureService")
 local Parent = script.Parent.Parent
 local CaptureTypeModule = require(Parent.Enums.CaptureType)
 local _ = require(Parent.Types)
 local FFlagUseRbxstorageInGalleryModule = require(Parent.Flags.FFlagUseRbxstorageInGallery)
 local FFlagEnableCapturesGalleryRetrievalCoreScriptModule = require(Parent.Flags.FFlagEnableCapturesGalleryRetrievalCoreScript)
 
-function formatBytes(p1: number): string
-	local list = {
+function formatBytes(A: number): string
+	local List = {
 		"Bytes",
 		"KB",
 		"MB",
 		"GB",
 		"TB"
 	}
-	local Floored = math.floor(math.log(p1) / 6.931471805599453)
-	local Value = p1 / math.pow(1024, Floored)
+	local Floored = math.floor(math.log(A) / 6.931471805599453)
+	local Value = A / math.pow(1024, Floored)
 	local Template = "%.2f%s"
 	
 	if Floored <= 2 then
 		Value = math.round(Value)
 		Template = "%d%s"
 	end
-	return if list[Floored + 1] then string.format(Template, Value, list[Floored + 1]) else ""
+	if List[Floored + 1] then
+		return string.format(Template, Value, List[Floored + 1])
+	else
+		return ""
+	end
 end
 
 return function(List)
@@ -30,9 +37,9 @@ return function(List)
 	local FilePaths = {}
 	
 	if not FFlagEnableCapturesGalleryRetrievalCoreScriptModule then
-		for _, value in ipairs(List) do
-			if not FFlagUseRbxstorageInGalleryModule or value.type ~= CaptureTypeModule.Video then
-				table.insert(FilePaths, value.filePath)
+		for _, Value in ipairs(List) do
+			if not FFlagUseRbxstorageInGalleryModule or Value.type ~= CaptureTypeModule.Video then
+				table.insert(FilePaths, Value.filePath)
 			end
 		end
 	end

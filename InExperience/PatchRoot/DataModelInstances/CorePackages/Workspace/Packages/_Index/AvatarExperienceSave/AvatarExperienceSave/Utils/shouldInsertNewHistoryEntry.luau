@@ -1,12 +1,17 @@
-﻿local AvatarExperienceSave = script:FindFirstAncestor("AvatarExperienceSave")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AvatarExperienceSave = script:FindFirstAncestor("AvatarExperienceSave")
 local Parent = AvatarExperienceSave.Parent
 local FFlagSplitPaneAvatarInitialSnapshot = require(Parent.SharedFlags).FFlagSplitPaneAvatarInitialSnapshot
 local TutilsModule = require(Parent.tutils)
+local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
+local AvatarExperienceModelModule = require(Parent.AvatarExperienceModel)
 local _ = require(AvatarExperienceSave.Context.AvatarSaveContext)
-local ItemTypeEnum = require(Parent.AvatarExperienceModel).Enums.ItemTypeEnum
+local ItemTypeEnum = AvatarExperienceModelModule.Enums.ItemTypeEnum
 local GetSubstateToTrackForChangesModule = require(AvatarExperienceSave.Utils.getSubstateToTrackForChanges)
 local AssetOrderRelativelyEqualModule = require(AvatarExperienceSave.Utils.assetOrderRelativelyEqual)
-local Constants = require(Parent.AvatarExperienceCommon).Constants
+local Constants = AvatarExperienceCommonModule.Constants
 local _ = require(Parent.AvatarExperienceRodux)
 
 return function(p1, p2): boolean
@@ -21,9 +26,9 @@ return function(p1, p2): boolean
 		return false
 	end
 	local Flag = true
-	local TryOnItems = SubstateToTrackForChangesModule1.OutfitTryOn.TryOnItems or {}
-	for _, tryOnItem in TryOnItems do
-		if tryOnItem.itemType == ItemTypeEnum.Bundle and TutilsModule.fieldCount(tryOnItem.bundleInfo or {}) == 0 then
+	
+	for _, Value in SubstateToTrackForChangesModule1.OutfitTryOn.TryOnItems or {} do
+		if Value.itemType == ItemTypeEnum.Bundle and TutilsModule.fieldCount(Value.bundleInfo or {}) == 0 then
 			Flag = false
 			
 			return Flag

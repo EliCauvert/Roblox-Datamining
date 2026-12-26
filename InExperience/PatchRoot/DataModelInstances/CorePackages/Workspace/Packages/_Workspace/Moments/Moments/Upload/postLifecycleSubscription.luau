@@ -1,21 +1,25 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local NotificationService = game:GetService("NotificationService")
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local RealtimeDeliveryModule = require(Parent.RealtimeDelivery)
 local SharedFlagsModule = require(Parent.SharedFlags)
+local SignalsModule = require(Parent.Signals)
 local MomentsGetMomentsUserStoreModule = require(Parent.DataHydration.MomentsGetMomentsUserStore)
 local GetLocalUserIdModule = require(Moments.Utils.getLocalUserId)
 local MomentsPostReviewTelemetry = game:DefineFastFlag("MomentsPostReviewTelemetry", false)
 local MomentsUpload = require(Parent.Loggers).Logger:new("Moments.Upload")
-local Signal, Signal2 = require(Parent.Signals).createSignal({})
-local t = {}
-local t1 = {}
+local Signal, Signal2 = SignalsModule.createSignal({})
+local T = {}
+local T1 = {}
 local MomentsPostLifecycleV1 = nil
 local OnUnhideConnection = nil
 
 local function onPostLifecycleEvent(p1)
-	-- upvalues: SharedFlagsModule (copy), MomentsUpload (copy), GetLocalUserIdModule (copy), MomentsPostReviewTelemetry (copy), t1 (copy), MomentsCommonModule (copy), Signal (copy), Signal2 (copy), MomentsGetMomentsUserStoreModule (copy)
+	-- upvalues: SharedFlagsModule (copy), MomentsUpload (copy), GetLocalUserIdModule (copy), MomentsPostReviewTelemetry (copy), T1 (copy), MomentsCommonModule (copy), Signal (copy), Signal2 (copy), MomentsGetMomentsUserStoreModule (copy)
 	if SharedFlagsModule.FFlagMomentsPostFeedback and type(p1) == "table" then
 		MomentsUpload:debug("event=post_lifecycle_event type={} status={} isNewPost={} postAssetId={}", tostring(p1.type), tostring(p1.status), tostring(p1.isNewPost), (tostring(p1.postAssetId)))
 	end
@@ -26,8 +30,8 @@ local function onPostLifecycleEvent(p1)
 	if MomentsPostReviewTelemetry and p1.isNewPost == true then
 		local Text = p1.postAssetId .. ":" .. p1.status
 		
-		if not t1[Text] then
-			t1[Text] = true
+		if not T1[Text] then
+			T1[Text] = true
 			MomentsCommonModule.Analytics.reportMomentsCreationStep("post_review", if p1.status == "Published" then "success" else "failed")
 		end
 	end
@@ -97,11 +101,11 @@ return {
 		Signal2(Copy)
 	end,
 	recordPostOutcome = function(Key)
-		-- upvalues: t (copy)
-		t[Key] = true
+		-- upvalues: T (copy)
+		T[Key] = true
 	end,
 	hasPostOutcome = function(p1): boolean
-		-- upvalues: t (copy)
-		return t[p1] == true
+		-- upvalues: T (copy)
+		return T[p1] == true
 	end
 }

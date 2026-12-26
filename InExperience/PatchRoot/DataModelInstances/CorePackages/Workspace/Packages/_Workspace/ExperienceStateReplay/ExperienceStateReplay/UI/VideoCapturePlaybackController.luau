@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.7ms ]]
+
+local Parent = script.Parent
 local LoadSlicesModule = require(Parent.LoadSlices)
 local ExperienceStateRecordingService = game:GetService("ExperienceStateRecordingService")
 local Players = game:GetService("Players")
@@ -32,23 +35,21 @@ local function reportRecordedClothing(Floored)
 	print("[CLOTHINGPROBE] frame=" .. tostring(Floored) .. " humanoids=" .. tostring(Count))
 end
 
-local function _(Character): boolean
+local function isLocalCharacter(Parent): boolean --[[ Line: 77 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: Players (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
-	return LocalPlayer ~= nil and LocalPlayer.Character == Character
+	return LocalPlayer ~= nil and LocalPlayer.Character == Parent
 end
 
 local function restoreRecordedClothing(p1)
-	-- upvalues: Players (copy)
+	-- upvalues: Players (copy), isLocalCharacter (copy)
 	for _, Humanoid in workspace:GetDescendants() do
 		if Humanoid:IsA("Humanoid") then
 			local Parent = Humanoid.Parent
 			
 			if not p1[Humanoid] and Parent and Parent:IsA("Model") then
-				local LocalPlayer = Players.LocalPlayer
-				
-				if LocalPlayer ~= nil and LocalPlayer.Character == Parent then
+				if isLocalCharacter(Parent) then
 					p1[Humanoid] = true
 					print("[CLOTHINGSKIP] reason=local-player")
 				else
@@ -84,7 +85,7 @@ end
 return {
 	start = function(p2, Text: string, p3)
 		-- upvalues: FFlagExperienceStateReplaySourceClockPlaybackModule (copy), LoadSlicesModule (copy), ExperienceStateRecordingService (copy), restoreRecordedClothing (copy), ExperienceStateReplayResumeNearSliceBoundary (copy), FFlagExperienceStateReplayRestoreRecordedClothingModule (copy), ExperienceStateReplayClothingProbe (copy), reportRecordedClothing (copy), Parent (copy)
-		local IsRWS: boolean = FFlagExperienceStateReplaySourceClockPlaybackModule and string.sub(Text, 1, 4) == "RWS;"
+		local IsRws: boolean = FFlagExperienceStateReplaySourceClockPlaybackModule and string.sub(Text, 1, 4) == "RWS;"
 		local LoadForCapture = if p3 and p3.loadForCapture then p3.loadForCapture else LoadSlicesModule.loadForCapture
 		local ConnectPlaybackStatusUpdated = if p3 and p3.connectPlaybackStatusUpdated then p3.connectPlaybackStatusUpdated else function(Callback)
 			-- upvalues: ExperienceStateRecordingService (upval)
@@ -108,27 +109,27 @@ return {
 		local v1 = 0
 		local Value = 0
 		local v2 = nil
-		local v3 = -600
-		local v4 = -1
-		local Floored = 0
-		local t = {}
+		local A = -600
+		local B = -1
+		local FlooredMinLoadedFrameNumber = 0
+		local T = {}
 		local RestoreRecordedClothing = if p3 and p3.restoreRecordedClothing then p3.restoreRecordedClothing else function()
-			-- upvalues: restoreRecordedClothing (upval), t (copy)
-			restoreRecordedClothing(t)
+			-- upvalues: restoreRecordedClothing (upval), T (copy)
+			restoreRecordedClothing(T)
 		end
 		
-		local function v43() end
+		local function v42() end
 		
 		local Callback: () -> () = nil
 		local AnonymizationFailure = if p3 and p3.anonymizationFailure then p3.anonymizationFailure else function()
 			return nil
 		end
 		
-		local function fail(p4)
-			-- upvalues: Flag (ref), v43 (ref), Callback (ref)
+		local function fail(p4) --[[ Line: 172 | Recovered 5 calls inlined by the compiler ]]
+			-- upvalues: Flag (ref), v42 (ref), Callback (ref)
 			if Flag then return end
 			Flag = true
-			v43()
+			v42()
 			
 			if Callback ~= nil then
 				Callback()
@@ -136,75 +137,46 @@ return {
 			warn("[VIDEOCAPTURE] failed reason=" .. tostring(p4))
 		end
 		
-		local function _(): boolean
-			-- upvalues: AnonymizationFailure (copy), Flag (ref), v43 (ref), Callback (ref)
+		local function failIfAnonymizationFailed(): boolean --[[ Line: 183 | Recovered 4 calls inlined by the compiler ]]
+			-- upvalues: AnonymizationFailure (copy), Flag (ref), v42 (ref), Callback (ref), fail (copy)
 			local AnonymizationFailureResult = AnonymizationFailure()
 			
 			if AnonymizationFailureResult == nil then
 				return false
 			end
 			local Text = "playback anonymization failed: " .. AnonymizationFailureResult
-			
-			if not Flag then
-				Flag = true
-				v43()
-				
-				if Callback ~= nil then
-					Callback()
-				end
-				warn("[VIDEOCAPTURE] failed reason=" .. tostring(Text))
-			end
+			fail(Text)
 			return true
 		end
 		
 		local function finishIfComplete()
-			-- upvalues: Flag (ref), Flag1 (ref), Flag2 (ref), p2 (copy), IsRWS (copy), v2 (ref), Value (ref), v1 (ref), AnonymizationFailure (copy), v43 (ref), Callback (ref)
+			-- upvalues: Flag (ref), Flag1 (ref), Flag2 (ref), p2 (copy), IsRws (copy), v2 (ref), Value (ref), v1 (ref), AnonymizationFailure (copy), v42 (ref), Callback (ref), fail (copy), failIfAnonymizationFailed (copy)
 			if Flag or not Flag1 or not Flag2 then return end
 			local MaxLoadedFrameNumber: number = p2.maxLoadedFrameNumber
 			
-			if if IsRWS then v2 ~= nil else MaxLoadedFrameNumber ~= nil and (MaxLoadedFrameNumber <= Value or v1 >= 1 and Value >= MaxLoadedFrameNumber - 1) then
-				local AnonymizationFailureResult = AnonymizationFailure()
-				local Flag3 = nil
-				
-				if AnonymizationFailureResult == nil then
-					Flag3 = false
-				else
-					local Text = "playback anonymization failed: " .. AnonymizationFailureResult
-					
-					if not Flag then
-						Flag = true
-						v43()
-						
-						if Callback ~= nil then
-							Callback()
-						end
-						warn("[VIDEOCAPTURE] failed reason=" .. tostring(Text))
-					end
-					Flag3 = true
-				end
-				if Flag3 then return end
+			if if IsRws then v2 ~= nil else MaxLoadedFrameNumber ~= nil and (MaxLoadedFrameNumber <= Value or v1 >= 1 and Value >= MaxLoadedFrameNumber - 1) then
+				local FailIfAnonymizationFailedResult: boolean = failIfAnonymizationFailed()
+				if FailIfAnonymizationFailedResult then return end
 				if p2.hasSyncedRecordedCamera == nil or not p2.hasSyncedRecordedCamera() then
 					if Flag then return end
 					Flag = true
-					v43()
+					v42()
 					
 					if Callback ~= nil then
 						Callback()
 					end
 					warn("[VIDEOCAPTURE] failed reason=" .. tostring("recorded playback camera was never synchronized"))
-					
-					return
 				else
 					Flag = true
-					v43()
+					v42()
 					print("[VIDEOCAPTURE] finished frame=" .. tostring((math.floor(Value))))
 				end
 			end
 		end
 		
-		local _ = function()
-			-- upvalues: Flag (ref), IsRWS (copy), p2 (copy), Flag1 (ref), v1 (ref), ExperienceStateReplayResumeNearSliceBoundary (upval), Value (ref)
-			if Flag or IsRWS then return end
+		local function resumeIfStalled()
+			-- upvalues: Flag (ref), IsRws (copy), p2 (copy), Flag1 (ref), v1 (ref), ExperienceStateReplayResumeNearSliceBoundary (upval), Value (ref)
+			if Flag or IsRws then return end
 			local MaxLoadedFrameNumber = p2.maxLoadedFrameNumber
 			
 			if Flag1 and (v1 >= 1 or ExperienceStateReplayResumeNearSliceBoundary and v1 >= 0.99) and MaxLoadedFrameNumber ~= nil and Value < MaxLoadedFrameNumber and p2.SetPlaying ~= nil then
@@ -214,111 +186,55 @@ return {
 		end
 		
 		ScreenGui.Enabled = false
-		local AnonymizationFailureResult = AnonymizationFailure()
-		local Flag3 = nil
-		
-		if AnonymizationFailureResult == nil then
-			Flag3 = false
-		else
-			local Text1 = "playback anonymization failed: " .. AnonymizationFailureResult
-			
-			if not Flag then
-				Flag = true
-				v43()
-				
-				if Callback ~= nil then
-					Callback()
-				end
-				warn("[VIDEOCAPTURE] failed reason=" .. tostring(Text1))
-			end
-			Flag3 = true
-		end
-		if Flag3 then return end
+		local FailIfAnonymizationFailedResult: boolean = failIfAnonymizationFailed()
+		if FailIfAnonymizationFailedResult then return end
 		local Success, Result = pcall(function(): boolean
-			-- upvalues: LoadForCapture (copy), p2 (copy), Text (copy), Flag (ref), AnonymizationFailure (copy), v43 (ref), Callback (ref), IsRWS (copy), ConnectPlaybackStatusUpdated (copy), v1 (ref), Value (ref), FFlagExperienceStateReplayRestoreRecordedClothingModule (upval), Flag1 (ref), Floored (ref), RestoreRecordedClothing (copy), ExperienceStateReplayClothingProbe (upval), v4 (ref), reportRecordedClothing (upval), v3 (ref), finishIfComplete (copy), ExperienceStateReplayResumeNearSliceBoundary (upval), p3 (copy), Parent (upval), v2 (ref), fail (copy), Flag2 (ref)
+			-- upvalues: LoadForCapture (copy), p2 (copy), Text (copy), Flag (ref), AnonymizationFailure (copy), v42 (ref), Callback (ref), IsRws (copy), ConnectPlaybackStatusUpdated (copy), v1 (ref), Value (ref), FFlagExperienceStateReplayRestoreRecordedClothingModule (upval), Flag1 (ref), FlooredMinLoadedFrameNumber (ref), RestoreRecordedClothing (copy), ExperienceStateReplayClothingProbe (upval), B (ref), reportRecordedClothing (upval), A (ref), finishIfComplete (copy), ExperienceStateReplayResumeNearSliceBoundary (upval), p3 (copy), Parent (upval), v2 (ref), fail (copy), Flag2 (ref), failIfAnonymizationFailed (copy)
 			LoadForCapture(p2, Text, function()
-				-- upvalues: Flag (upval), AnonymizationFailure (upval), v43 (upval), Callback (upval), p2 (upval), IsRWS (upval), ConnectPlaybackStatusUpdated (upval), v1 (upval), Value (upval), FFlagExperienceStateReplayRestoreRecordedClothingModule (upval), Flag1 (upval), Floored (upval), RestoreRecordedClothing (upval), ExperienceStateReplayClothingProbe (upval), v4 (upval), reportRecordedClothing (upval), v3 (upval), finishIfComplete (upval), ExperienceStateReplayResumeNearSliceBoundary (upval), p3 (upval), Parent (upval), v2 (upval), fail (upval)
+				-- upvalues: Flag (upval), AnonymizationFailure (upval), v42 (upval), Callback (upval), p2 (upval), IsRws (upval), ConnectPlaybackStatusUpdated (upval), v1 (upval), Value (upval), FFlagExperienceStateReplayRestoreRecordedClothingModule (upval), Flag1 (upval), FlooredMinLoadedFrameNumber (upval), RestoreRecordedClothing (upval), ExperienceStateReplayClothingProbe (upval), B (upval), reportRecordedClothing (upval), A (upval), finishIfComplete (upval), ExperienceStateReplayResumeNearSliceBoundary (upval), p3 (upval), Parent (upval), v2 (upval), fail (upval), failIfAnonymizationFailed (upval)
 				if not Flag then
-					local AnonymizationFailureResult = AnonymizationFailure()
-					local Flag2 = nil
-					
-					if AnonymizationFailureResult == nil then
-						Flag2 = false
-					else
-						local Text = "playback anonymization failed: " .. AnonymizationFailureResult
-						
-						if not Flag then
-							Flag = true
-							v43()
-							
-							if Callback ~= nil then
-								Callback()
-							end
-							warn("[VIDEOCAPTURE] failed reason=" .. tostring(Text))
-						end
-						Flag2 = true
-					end
-					if not Flag2 then
+					local FailIfAnonymizationFailedResult: boolean = failIfAnonymizationFailed()
+					if not FailIfAnonymizationFailedResult then
 						if p2.activateFollowRecordedCamera then
-							p2.activateFollowRecordedCamera(IsRWS)
+							p2.activateFollowRecordedCamera(IsRws)
 						end
 						local MaxLoadedFrameNumber: number = p2.maxLoadedFrameNumber
 						
 						if MaxLoadedFrameNumber == nil or MaxLoadedFrameNumber <= 0 then
 							if Flag then return end
 							Flag = true
-							v43()
+							v42()
 							
 							if Callback ~= nil then
 								Callback()
 							end
 							warn("[VIDEOCAPTURE] failed reason=" .. tostring("maxLoadedFrameNumber is not positive after loading the capture"))
-							
-							return
-						elseif IsRWS or p2.SetPlaying ~= nil then
-							v43 = ConnectPlaybackStatusUpdated(function(p4, Value1: number)
-								-- upvalues: Flag (upval), AnonymizationFailure (upval), v43 (upval), Callback (upval), v1 (upval), Value (upval), FFlagExperienceStateReplayRestoreRecordedClothingModule (upval), Flag1 (upval), Floored (upval), RestoreRecordedClothing (upval), ExperienceStateReplayClothingProbe (upval), v4 (upval), reportRecordedClothing (upval), v3 (upval), finishIfComplete (upval), p2 (upval), IsRWS (upval), ExperienceStateReplayResumeNearSliceBoundary (upval)
+						elseif IsRws or p2.SetPlaying ~= nil then
+							v42 = ConnectPlaybackStatusUpdated(function(p4, Value1: number)
+								-- upvalues: Flag (upval), AnonymizationFailure (upval), v42 (upval), Callback (upval), v1 (upval), Value (upval), FFlagExperienceStateReplayRestoreRecordedClothingModule (upval), Flag1 (upval), FlooredMinLoadedFrameNumber (upval), RestoreRecordedClothing (upval), ExperienceStateReplayClothingProbe (upval), B (upval), reportRecordedClothing (upval), A (upval), finishIfComplete (upval), p2 (upval), IsRws (upval), ExperienceStateReplayResumeNearSliceBoundary (upval), fail (upval), failIfAnonymizationFailed (upval)
 								if not Flag then
-									local AnonymizationFailureResult = AnonymizationFailure()
-									local Flag2 = nil
-									
-									if AnonymizationFailureResult == nil then
-										Flag2 = false
-									else
-										local Text = "playback anonymization failed: " .. AnonymizationFailureResult
-										
-										if not Flag then
-											Flag = true
-											v43()
-											
-											if Callback ~= nil then
-												Callback()
-											end
-											warn("[VIDEOCAPTURE] failed reason=" .. tostring(Text))
-										end
-										Flag2 = true
-									end
-									if not Flag2 then
+									local FailIfAnonymizationFailedResult: boolean = failIfAnonymizationFailed()
+									if not FailIfAnonymizationFailedResult then
 										v1 = p4
 										Value = Value1
 										
-										if FFlagExperienceStateReplayRestoreRecordedClothingModule and Flag1 and Floored + 60 <= Value1 then
-											Floored = Value1
+										if FFlagExperienceStateReplayRestoreRecordedClothingModule and Flag1 and FlooredMinLoadedFrameNumber + 60 <= Value1 then
+											FlooredMinLoadedFrameNumber = Value1
 											RestoreRecordedClothing()
 										end
-										if ExperienceStateReplayClothingProbe and v4 < 600 and Value1 >= 600 then
-											v4 = Value1
+										if ExperienceStateReplayClothingProbe and B < 600 and Value1 >= 600 then
+											B = Value1
 											reportRecordedClothing((math.floor(Value1)))
 										end
-										if v3 + 600 <= Value1 then
-											v3 = Value1
+										if A + 600 <= Value1 then
+											A = Value1
 											print("[VIDEOCAPTURE] progress frame=" .. tostring((math.floor(Value1))) .. " percentage=" .. tostring(p4))
 										end
 										finishIfComplete()
 										local MaxLoadedFrameNumber: number = p2.maxLoadedFrameNumber
 										
 										if not Flag and MaxLoadedFrameNumber ~= nil and Value1 < MaxLoadedFrameNumber - 1 and not Flag then
-											if IsRWS then return end
+											if IsRws then return end
 											local MaxLoadedFrameNumber1 = p2.maxLoadedFrameNumber
 											
 											if Flag1 and (v1 >= 1 or ExperienceStateReplayResumeNearSliceBoundary and v1 >= 0.99) and (MaxLoadedFrameNumber1 ~= nil and Value < MaxLoadedFrameNumber1 and p2.SetPlaying ~= nil) then
@@ -326,16 +242,15 @@ return {
 												p2.SetPlaying()
 											end
 										end
-										return
 									end
 								end
 							end)
 							
 							if Flag then
-								v43()
+								v42()
 							end
 							Flag1 = true
-							Floored = math.floor(p2.minLoadedFrameNumber or 0)
+							FlooredMinLoadedFrameNumber = math.floor(p2.minLoadedFrameNumber or 0)
 							
 							if ExperienceStateReplayClothingProbe then
 								reportRecordedClothing((math.floor(p2.minLoadedFrameNumber or 0)))
@@ -345,7 +260,7 @@ return {
 							end
 							print("[VIDEOCAPTURE] started frame=" .. tostring((math.floor(p2.minLoadedFrameNumber or 0))) .. " epochMs=" .. tostring((math.floor(p2.minLoadedEpoch or 0))) .. " maxFrame=" .. tostring((math.floor(p2.maxLoadedFrameNumber or 0))) .. " maxEpochMs=" .. tostring((math.floor(p2.maxLoadedEpoch or 0))))
 							
-							if IsRWS then
+							if IsRws then
 								Callback = (if p3 and p3.startSourceClock then p3.startSourceClock else require(Parent.SourceClockPlaybackDriver).start)(p2, function(p4)
 									-- upvalues: Value (upval), v2 (upval), finishIfComplete (upval)
 									Value = p4
@@ -360,28 +275,25 @@ return {
 							if SetPlayingFunction then
 								SetPlayingFunction()
 							end
-							return
 						else
 							if Flag then return end
 							Flag = true
-							v43()
+							v42()
 							
 							if Callback ~= nil then
 								Callback()
 							end
 							warn("[VIDEOCAPTURE] failed reason=" .. tostring("replay controls are unavailable after loading the capture"))
-							
-							return
 						end
 					end
 				end
 			end, fail, function()
-				-- upvalues: Flag2 (upval), finishIfComplete (upval), Flag (upval), IsRWS (upval), p2 (upval), Flag1 (upval), v1 (upval), ExperienceStateReplayResumeNearSliceBoundary (upval), Value (upval)
+				-- upvalues: Flag2 (upval), finishIfComplete (upval), Flag (upval), IsRws (upval), p2 (upval), Flag1 (upval), v1 (upval), ExperienceStateReplayResumeNearSliceBoundary (upval), Value (upval)
 				Flag2 = true
 				finishIfComplete()
 				
 				if not Flag and not Flag then
-					if IsRWS then return end
+					if IsRws then return end
 					local MaxLoadedFrameNumber = p2.maxLoadedFrameNumber
 					
 					if Flag1 and (v1 >= 1 or ExperienceStateReplayResumeNearSliceBoundary and v1 >= 0.99) and MaxLoadedFrameNumber ~= nil and Value < MaxLoadedFrameNumber and p2.SetPlaying ~= nil then
@@ -390,9 +302,9 @@ return {
 					end
 				end
 			end, function()
-				-- upvalues: Flag (upval), IsRWS (upval), p2 (upval), Flag1 (upval), v1 (upval), ExperienceStateReplayResumeNearSliceBoundary (upval), Value (upval)
+				-- upvalues: Flag (upval), IsRws (upval), p2 (upval), Flag1 (upval), v1 (upval), ExperienceStateReplayResumeNearSliceBoundary (upval), Value (upval)
 				if not Flag then
-					if IsRWS then return end
+					if IsRws then return end
 					local MaxLoadedFrameNumber = p2.maxLoadedFrameNumber
 					
 					if Flag1 and (v1 >= 1 or ExperienceStateReplayResumeNearSliceBoundary and v1 >= 0.99) and MaxLoadedFrameNumber ~= nil and Value < MaxLoadedFrameNumber and p2.SetPlaying ~= nil then
@@ -407,7 +319,7 @@ return {
 		
 		if not Success and not Flag then
 			Flag = true
-			v43()
+			v42()
 			
 			if Callback ~= nil then
 				Callback()

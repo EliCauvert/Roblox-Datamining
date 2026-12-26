@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("Impressions").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("Impressions").Parent.React)
 
 return function(p1)
 	-- upvalues: ReactModule (copy)
@@ -22,9 +25,9 @@ return function(p1)
 		end
 		local Items = {}
 		
-		for _, value in UseRefResult.current do
-			UseRefResult2.current[value.key] = true
-			table.insert(Items, value.item)
+		for _, Value in UseRefResult.current do
+			UseRefResult2.current[Value.key] = true
+			table.insert(Items, Value.item)
 		end
 		if #Items > 0 then
 			UseRefResult4.current += 1

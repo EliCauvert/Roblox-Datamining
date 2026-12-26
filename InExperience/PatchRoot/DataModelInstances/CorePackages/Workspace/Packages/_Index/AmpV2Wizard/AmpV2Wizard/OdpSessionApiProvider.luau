@@ -1,9 +1,14 @@
-﻿local Parent = script:FindFirstAncestor("AmpV2Wizard").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("AmpV2Wizard").Parent
 local HttpService = game:GetService("HttpService")
+local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
+local UrlBase = require(Parent.UrlBuilder).UrlBase
 local PromiseModule = require(Parent.Promise)
-local NewResult = require(Parent.UrlBuilder).UrlBuilder.new({
+local NewUrlBuilder = UrlBuilder.new({
 	path = "child-requests-api/v1/odp-requests/start-odp-session",
-	base = require(Parent.UrlBuilder).UrlBase.APIS
+	base = UrlBase.APIS
 })
 local ChallengeRequestWrapperResult = nil
 
@@ -21,7 +26,7 @@ local function getChallengeAwareRequest()
 	return ChallengeRequestWrapperResult
 end
 
-local function _(p1)
+local function serializeRequest(p1)
 	return {
 		requestType = p1.requestType,
 		requestDetails = p1.requestDetails,
@@ -44,13 +49,17 @@ local function postForSession(p1, p2)
 		-- upvalues: PromiseModule (upval)
 		local ResponseBody = Result.responseBody
 		
-		return if ResponseBody and ResponseBody.odpSessionId ~= nil then { odpSessionId = ResponseBody.odpSessionId } else PromiseModule.reject("Failed to decode ODP session response")
+		if ResponseBody and ResponseBody.odpSessionId ~= nil then
+			return { odpSessionId = ResponseBody.odpSessionId }
+		else
+			return PromiseModule.reject("Failed to decode ODP session response")
+		end
 	end)
 end
 
 return {
 	startOdpSession = function(p1)
-		-- upvalues: postForSession (copy), NewResult (copy)
-		return postForSession(NewResult(), p1)
+		-- upvalues: postForSession (copy), NewUrlBuilder (copy)
+		return postForSession(NewUrlBuilder(), p1)
 	end
 }

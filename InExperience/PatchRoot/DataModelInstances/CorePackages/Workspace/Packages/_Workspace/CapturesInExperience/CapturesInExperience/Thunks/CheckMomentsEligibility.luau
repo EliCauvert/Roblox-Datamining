@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script.Parent.Parent
 local PromiseModule = require(Parent.Parent.Promise)
 local MomentsEligibilityReceivedModule = require(Parent.Actions.MomentsEligibilityReceived)
 local ConstantsModule = require(Parent.Constants)
@@ -6,12 +9,12 @@ local FFlagCapturesInExpLazyMomentsEligibilityModule = require(Parent.Flags.FFla
 local FFlagCreateMomentsToastModule = require(Parent.Flags.FFlagCreateMomentsToast)
 local FFlagMomentsCaptureEndIxpEnabledModule = require(Parent.Flags.FFlagMomentsCaptureEndIxpEnabled)
 local ContentSharingNetworking = require(Parent.App.Networking).ContentSharingNetworking
-local self = if FFlagCapturesInExpLazyMomentsEligibilityModule then setmetatable({}, { __mode = "k" }) else nil
+local Meta = if FFlagCapturesInExpLazyMomentsEligibilityModule then setmetatable({}, { __mode = "k" }) else nil
 
 return function(p1)
-	-- upvalues: FFlagCreateMomentsToastModule (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), ContentSharingNetworking (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), PromiseModule (copy), ConstantsModule (copy), self (copy), MomentsEligibilityReceivedModule (copy)
+	-- upvalues: FFlagCreateMomentsToastModule (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), ContentSharingNetworking (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), PromiseModule (copy), ConstantsModule (copy), Meta (copy), MomentsEligibilityReceivedModule (copy)
 	return function(Key)
-		-- upvalues: FFlagCreateMomentsToastModule (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), ContentSharingNetworking (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), PromiseModule (upval), ConstantsModule (upval), p1 (copy), self (upval), MomentsEligibilityReceivedModule (upval)
+		-- upvalues: FFlagCreateMomentsToastModule (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), ContentSharingNetworking (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), PromiseModule (upval), ConstantsModule (upval), p1 (copy), Meta (upval), MomentsEligibilityReceivedModule (upval)
 		if not FFlagCreateMomentsToastModule and not FFlagMomentsCaptureEndIxpEnabledModule or ContentSharingNetworking == nil then
 			return if FFlagCapturesInExpLazyMomentsEligibilityModule then PromiseModule.resolve() else nil
 		end
@@ -19,10 +22,10 @@ return function(p1)
 			return if FFlagCapturesInExpLazyMomentsEligibilityModule then PromiseModule.resolve() else nil
 		end
 		if FFlagCapturesInExpLazyMomentsEligibilityModule then
-			local SelfEntry = self[Key] and self[Key][p1]
+			local Entry = Meta[Key] and Meta[Key][p1]
 			
-			if SelfEntry then
-				return SelfEntry
+			if Entry then
+				return Entry
 			end
 		end
 		local Promise = Key:dispatch(ContentSharingNetworking.CheckMomentsEligibility.API({ contentType = "experience", experienceId = tostring(p1) })):andThen(function(Result)
@@ -32,12 +35,12 @@ return function(p1)
 		end):catch(function() end)
 		
 		if FFlagCapturesInExpLazyMomentsEligibilityModule then
-			local SelfEntry = self[Key] or {}
-			self[Key] = SelfEntry
-			SelfEntry[p1] = Promise
+			local Entry = Meta[Key] or {}
+			Meta[Key] = Entry
+			Entry[p1] = Promise
 			Promise:finally(function()
-				-- upvalues: SelfEntry (copy), p1 (upval)
-				SelfEntry[p1] = nil
+				-- upvalues: Entry (copy), p1 (upval)
+				Entry[p1] = nil
 			end)
 		end
 		return if FFlagCapturesInExpLazyMomentsEligibilityModule then Promise else nil

@@ -1,10 +1,14 @@
-﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsChat").Parent
+local FoundationModule = require(Parent.Foundation)
 local GetModeratedMaskTextModule = require(Parent.AppChat.getModeratedMaskText)
 local GetReplyLabelDescriptorModule = require(Parent.AppChat.getReplyLabelDescriptor)
 local NameInfoModule = require(script.Parent.NameInfo)
 local _ = require(script.Parent.classifyMessage)
 local _ = require(script.Parent.Parent.Parent.Utils.useLocalize)
-local IconName = require(Parent.Foundation).Enums.IconName
+local IconName = FoundationModule.Enums.IconName
 local FFlagEnableExperienceInviteCard = require(Parent.SharedFlags).FFlagEnableExperienceInviteCard
 
 return {

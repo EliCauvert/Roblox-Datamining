@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Parent = script.Parent.Parent
 local _ = require(script.Parent.ReactInternalTypes)
 local ReactFeatureFlags = require(Parent.Shared).ReactFeatureFlags
 local EnableProfilerTimer = ReactFeatureFlags.enableProfilerTimer
@@ -19,8 +22,6 @@ function recordCommitTime()
 	-- upvalues: EnableProfilerTimer (copy), v1 (ref), UnstableNowFunction (copy)
 	if EnableProfilerTimer then
 		v1 = UnstableNowFunction()
-		
-		return
 	end
 end
 
@@ -38,8 +39,6 @@ function stopProfilerTimerIfRunning(_)
 	-- upvalues: EnableProfilerTimer (copy), v3 (ref)
 	if EnableProfilerTimer then
 		v3 = -1
-		
-		return
 	end
 end
 
@@ -100,8 +99,6 @@ function startLayoutEffectTimer()
 	-- upvalues: EnableProfilerTimer (copy), EnableProfilerCommitHooks (copy), v2 (ref), UnstableNowFunction (copy)
 	if EnableProfilerTimer and EnableProfilerCommitHooks then
 		v2 = UnstableNowFunction()
-		
-		return
 	end
 end
 
@@ -109,8 +106,6 @@ function startPassiveEffectTimer()
 	-- upvalues: EnableProfilerTimer (copy), EnableProfilerCommitHooks (copy), v4 (ref), UnstableNowFunction (copy)
 	if EnableProfilerTimer and EnableProfilerCommitHooks then
 		v4 = UnstableNowFunction()
-		
-		return
 	end
 end
 

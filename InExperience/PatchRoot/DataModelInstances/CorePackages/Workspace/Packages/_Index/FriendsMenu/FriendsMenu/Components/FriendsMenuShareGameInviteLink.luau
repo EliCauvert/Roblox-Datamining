@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FriendsMenu").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsMenu").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -32,8 +35,6 @@ return function(p1)
 			end):catch(function(Err)
 				warn(Err)
 			end)
-			
-			return
 		end
 	end
 	

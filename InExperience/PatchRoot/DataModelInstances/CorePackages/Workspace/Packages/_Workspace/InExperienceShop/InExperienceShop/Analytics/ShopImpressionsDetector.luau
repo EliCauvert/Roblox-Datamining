@@ -1,4 +1,7 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local ReactModule = require(InExperienceShop.Parent.React)
 local FIntScanFrequencyInExperienceShopModule = require(InExperienceShop.Flags.FIntScanFrequencyInExperienceShop)
 local IsShopInstanceVisibleModule = require(script.Parent.isShopInstanceVisible)
@@ -11,7 +14,11 @@ return function(p1)
 	local ScanDebounceSeconds = p1.scanDebounceSeconds or FIntScanFrequencyInExperienceShopModule
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy)
-		return if p1.getViewPortBounds then p1.getViewPortBounds() else p1.viewPortBounds
+		if p1.getViewPortBounds then
+			return p1.getViewPortBounds()
+		else
+			return p1.viewPortBounds
+		end
 	end, { p1.getViewPortBounds, p1.viewPortBounds })
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult (copy), p1 (copy), UseResult (copy), IsShopInstanceVisibleModule (upval), UseRefResult1 (copy)
@@ -26,8 +33,8 @@ return function(p1)
 		UseRefResult1.current = tick()
 		local Guis = {}
 		local CollectObjectsFuncFunction = p1.collectObjectsFunc
-		local CollectObjectsFuncResult = if CollectObjectsFuncFunction then CollectObjectsFuncFunction(Current) else Current:GetChildren()
-		for _, Gui in CollectObjectsFuncResult do
+		
+		for _, Gui in if CollectObjectsFuncFunction then CollectObjectsFuncFunction(Current) else Current:GetChildren() do
 			if Gui:IsA("GuiObject") and IsShopInstanceVisibleModule(Gui, UseResultResult) and (p1.filterImpressionFunc == nil or p1.filterImpressionFunc(Gui)) then
 				table.insert(Guis, Gui)
 			end
@@ -61,8 +68,6 @@ return function(p1)
 					UseResult1()
 				end
 			end)
-			
-			return
 		else
 			UseRefResult2.current = nil
 			UseResult1()

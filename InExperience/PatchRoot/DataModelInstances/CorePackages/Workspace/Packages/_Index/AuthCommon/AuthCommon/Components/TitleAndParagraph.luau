@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local RoactModule = require(Parent.Roact)
 local _ = require(Parent.React)
@@ -34,28 +37,28 @@ function TitleAndParagraph.getCachedParameters(p1, p2, List)
 	if Parameters then
 		return Parameters
 	end
-	local t = {}
+	local T = {}
 	
-	for i, value in pairs(List) do
+	for i, Value in pairs(List) do
 		if type(i) == "string" then
-			t[i] = tostring(value)
+			T[i] = tostring(Value)
 		end
 	end
-	p1.parametersCache[p2] = t
+	p1.parametersCache[p2] = T
 	
-	return t
+	return T
 end
 
-local function _(p3): string
+local function v12(p3): string --[[ Line: 79 | Recovered 2 calls inlined by the compiler ]]
 	return "paragraphText" .. tostring(p3)
 end
 
-local _ = function(p3): string
+local function v13(p3): string --[[ Line: 86 | Recovered 2 calls inlined by the compiler ]]
 	return "paragraphTextTemplate" .. tostring(p3)
 end
 
 function TitleAndParagraph.render(p3)
-	-- upvalues: ArgCheckModule (copy), GetFFlagEnableAuditForSsoFunction (copy), GetFFlagEnableAuditForSinglePageSignUpFunction (copy), WithLocalizationFunction (copy), WithStyleFunction (copy), FormFactor (copy), RoactModule (copy), FitTextLabelModule (copy), FitChildrenModule (copy), RegisterAuditContentModule (copy)
+	-- upvalues: ArgCheckModule (copy), GetFFlagEnableAuditForSsoFunction (copy), GetFFlagEnableAuditForSinglePageSignUpFunction (copy), WithLocalizationFunction (copy), WithStyleFunction (copy), FormFactor (copy), RoactModule (copy), FitTextLabelModule (copy), FitChildrenModule (copy), RegisterAuditContentModule (copy), v12 (copy), v13 (copy)
 	local Props = p3.props
 	local FormFactor1 = Props.formFactor
 	local LayoutOrder = Props.layoutOrder
@@ -64,23 +67,27 @@ function TitleAndParagraph.render(p3)
 	local Width = Props.width
 	local TextXAlignment = Props.textXAlignment
 	ArgCheckModule.isType(ParagraphTextKeys, "table", "TitleAndParagraph expects paragraphTextKeys to be a table.")
-	local _UDim2: UDim2 = if Width then UDim2.new(0, Width, 0, 0) else UDim2.new(1, 0, 0, 0)
-	local config = { titleText = TitleTextKey }
+	local _UDim2 = UDim2.new(1, 0, 0, 0)
 	
-	for i, paragraphTextKey in ipairs(ParagraphTextKeys) do
-		config["paragraphText" .. tostring(i)] = paragraphTextKey
+	if Width then
+		_UDim2 = UDim2.new(0, Width, 0, 0)
+	end
+	local Data = { titleText = TitleTextKey }
+	
+	for i, ParagraphTextKey in ipairs(ParagraphTextKeys) do
+		Data[v12(i)] = ParagraphTextKey
 		
-		if GetFFlagEnableAuditForSsoFunction() and GetFFlagEnableAuditForSinglePageSignUpFunction() and Props.enableAuditContentCapture and type(paragraphTextKey) == "table" then
-			config["paragraphTextTemplate" .. tostring(i)] = paragraphTextKey[1]
+		if GetFFlagEnableAuditForSsoFunction() and GetFFlagEnableAuditForSinglePageSignUpFunction() and Props.enableAuditContentCapture and type(ParagraphTextKey) == "table" then
+			Data[v13(i)] = ParagraphTextKey[1]
 		end
 	end
 	if not GetFFlagEnableAuditForSsoFunction() and GetFFlagEnableAuditForSinglePageSignUpFunction() and Props.enableAuditContentCapture then
-		config.verificationLinkingTextTemplate = "Authentication.SignUp.Description.VerificationLinkingText.VariableButtonName"
+		Data.verificationLinkingTextTemplate = "Authentication.SignUp.Description.VerificationLinkingText.VariableButtonName"
 	end
-	return WithLocalizationFunction(config)(function(p4)
-		-- upvalues: WithStyleFunction (upval), FormFactor1 (copy), FormFactor (upval), RoactModule (upval), FitTextLabelModule (upval), TextXAlignment (copy), FitChildrenModule (upval), ParagraphTextKeys (copy), GetFFlagEnableAuditForSinglePageSignUpFunction (upval), Props (copy), RegisterAuditContentModule (upval), GetFFlagEnableAuditForSsoFunction (upval), p3 (copy), LayoutOrder (copy), _UDim2 (ref)
+	return WithLocalizationFunction(Data)(function(p4)
+		-- upvalues: WithStyleFunction (upval), FormFactor1 (copy), FormFactor (upval), RoactModule (upval), FitTextLabelModule (upval), TextXAlignment (copy), FitChildrenModule (upval), ParagraphTextKeys (copy), GetFFlagEnableAuditForSinglePageSignUpFunction (upval), Props (copy), RegisterAuditContentModule (upval), GetFFlagEnableAuditForSsoFunction (upval), p3 (copy), LayoutOrder (copy), _UDim2 (ref), v12 (upval), v13 (upval)
 		return WithStyleFunction(function(p5)
-			-- upvalues: FormFactor1 (upval), FormFactor (upval), RoactModule (upval), p4 (copy), FitTextLabelModule (upval), TextXAlignment (upval), FitChildrenModule (upval), ParagraphTextKeys (upval), GetFFlagEnableAuditForSinglePageSignUpFunction (upval), Props (upval), RegisterAuditContentModule (upval), GetFFlagEnableAuditForSsoFunction (upval), p3 (upval), LayoutOrder (upval), _UDim2 (upval)
+			-- upvalues: FormFactor1 (upval), FormFactor (upval), RoactModule (upval), p4 (copy), FitTextLabelModule (upval), TextXAlignment (upval), FitChildrenModule (upval), ParagraphTextKeys (upval), GetFFlagEnableAuditForSinglePageSignUpFunction (upval), Props (upval), RegisterAuditContentModule (upval), GetFFlagEnableAuditForSsoFunction (upval), p3 (upval), LayoutOrder (upval), _UDim2 (upval), v12 (upval), v13 (upval)
 			local ScaledBaseSize = p5.Font.BaseSize * p5.Font.Title.RelativeSize
 			local TitleFont = p5.Font.Title.Font
 			local Offset = 12
@@ -116,18 +123,18 @@ function TitleAndParagraph.render(p3)
 				})
 			}
 			
-			for i, paragraphTextKey in ipairs(ParagraphTextKeys) do
+			for i, ParagraphTextKey in ipairs(ParagraphTextKeys) do
 				LayoutOrder1 += 1
-				local Text = "paragraphText" .. tostring(i)
-				local Text1 = p4[Text]
-				Elements[Text] = RoactModule.createElement(FitTextLabelModule, {
+				local Str: string = v12(i)
+				local Text = p4[Str]
+				Elements[Str] = RoactModule.createElement(FitTextLabelModule, {
 					BorderSizePixel = 0,
 					BackgroundTransparency = 1,
 					TextWrapped = true,
 					LayoutOrder = LayoutOrder1,
 					TextXAlignment = TextXAlignment,
 					TextYAlignment = Enum.TextYAlignment.Top,
-					Text = Text1,
+					Text = Text,
 					TextSize = ScaledBaseSize1,
 					Font = BodyFont,
 					TextColor3 = p5.Theme.TextDefault.Color,
@@ -136,12 +143,14 @@ function TitleAndParagraph.render(p3)
 					fitAxis = FitChildrenModule.FitAxis.Height
 				})
 				
-				if GetFFlagEnableAuditForSinglePageSignUpFunction() and Props.enableAuditContentCapture and RegisterAuditContentModule and Text1 then
-					local Text2 = "AuditContent_" .. Text
-					Elements[Text2] = RoactModule.createElement(RegisterAuditContentModule, {
-						translationKey = if type(paragraphTextKey) == "table" then paragraphTextKey[1] else paragraphTextKey,
-						translatedSourceString = if type(paragraphTextKey) == "table" then if GetFFlagEnableAuditForSsoFunction() then p4["paragraphTextTemplate" .. tostring(i)] else p4.verificationLinkingTextTemplate else Text1,
-						parameters = p3:getCachedParameters(Text2, paragraphTextKey)
+				if GetFFlagEnableAuditForSinglePageSignUpFunction() and Props.enableAuditContentCapture and RegisterAuditContentModule and Text then
+					local Text1 = "AuditContent_" .. Str
+					local ParagraphTextKeyEntry = if type(ParagraphTextKey) == "table" then ParagraphTextKey[1] else ParagraphTextKey
+					local VerificationLinkingTextTemplate = if type(ParagraphTextKey) == "table" then if GetFFlagEnableAuditForSsoFunction() then p4[v13(i)] else p4.verificationLinkingTextTemplate else Text
+					Elements[Text1] = RoactModule.createElement(RegisterAuditContentModule, {
+						translationKey = ParagraphTextKeyEntry,
+						translatedSourceString = VerificationLinkingTextTemplate,
+						parameters = p3:getCachedParameters(Text1, ParagraphTextKey)
 					})
 				end
 			end

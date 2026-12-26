@@ -1,13 +1,16 @@
-﻿return function(List)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+return function(List)
 	if not List or type(List) ~= "table" then
 		return nil
 	end
-	local t = {}
+	local T = {}
 	
-	for i, value in List do
-		if type(i) == "string" and (type(value) == "string" or type(value) == "number" or type(value) == "boolean") then
-			t[i] = tostring(value)
+	for i, Value in List do
+		if type(i) == "string" and (type(Value) == "string" or type(Value) == "number" or type(Value) == "boolean") then
+			T[i] = tostring(Value)
 		end
 	end
-	return if next(t) then t else nil
+	return if next(T) then T else nil
 end

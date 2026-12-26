@@ -1,4 +1,7 @@
-﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -34,11 +37,15 @@ local function getTopFadeSequence(Entry): NumberSequence
 	local Entry1 = Entry[1]
 	local Entry2: number = Entry[2]
 	
-	return if Entry2 <= 0 or Entry1 <= Entry2 then NumberSequence.new(0) else NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 1),
-		NumberSequenceKeypoint.new(Entry2 / Entry1, 0),
-		NumberSequenceKeypoint.new(1, 0)
-	})
+	if Entry2 <= 0 or Entry1 <= Entry2 then
+		return NumberSequence.new(0)
+	else
+		return NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(Entry2 / Entry1, 0),
+			NumberSequenceKeypoint.new(1, 0)
+		})
+	end
 end
 
 return function(p1)
@@ -61,10 +68,10 @@ return function(p1)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(0)
 	local UseResult1 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseBindingResult1 (copy), UseBindingResult2_1 (copy)
-		local ClampedValue = math.clamp(p2.Y, 0, 16)
+		local ClampedY = math.clamp(p2.Y, 0, 16)
 		
-		if ClampedValue ~= UseBindingResult1:getValue() then
-			UseBindingResult2_1(ClampedValue)
+		if ClampedY ~= UseBindingResult1:getValue() then
+			UseBindingResult2_1(ClampedY)
 		end
 	end, { UseBindingResult1, UseBindingResult2_1 })
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -118,13 +125,17 @@ return function(p1)
 	local IsSpatialUIEnabled = p1.isSpatialUIEnabled
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: OsaUserId1 (copy), ReactModule (upval), FriendsChatOsaSystemMessageModule (upval), ConversationId (copy), ChatWindowSettings (copy), IsSpatialUIEnabled (copy), UseLocalizeModuleResult (copy)
-		return if OsaUserId1 == nil then nil else ReactModule.createElement(FriendsChatOsaSystemMessageModule, {
-			conversationId = ConversationId,
-			userId = OsaUserId1,
-			chatWindowSettings = ChatWindowSettings,
-			isSpatialUIEnabled = IsSpatialUIEnabled,
-			localize = UseLocalizeModuleResult
-		})
+		if OsaUserId1 == nil then
+			return nil
+		else
+			return ReactModule.createElement(FriendsChatOsaSystemMessageModule, {
+				conversationId = ConversationId,
+				userId = OsaUserId1,
+				chatWindowSettings = ChatWindowSettings,
+				isSpatialUIEnabled = IsSpatialUIEnabled,
+				localize = UseLocalizeModuleResult
+			})
+		end
 	end, {
 		ConversationId,
 		OsaUserId1,

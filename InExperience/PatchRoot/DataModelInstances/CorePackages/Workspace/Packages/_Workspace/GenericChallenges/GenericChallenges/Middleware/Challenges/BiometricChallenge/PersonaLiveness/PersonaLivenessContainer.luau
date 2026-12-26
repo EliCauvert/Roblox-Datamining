@@ -1,4 +1,7 @@
-﻿local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
+
+local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
 local Parent = GenericChallenges.Parent
 local HttpService = game:GetService("HttpService")
 local ReactModule = require(Parent.React)
@@ -51,8 +54,6 @@ return function(p1)
 				reason = Reason,
 				inquiryId = UseRefResult.current
 			})
-			
-			return
 		else
 			UseRoactServiceResult:logRobloxTelemetryEvent(BiometricChallengeEventModule, {}, {
 				context = ChallengeEventConstantsModule.ChallengeLifecycleEventConstants.ChallengeInvalidated,
@@ -77,8 +78,6 @@ return function(p1)
 				reason = if Persona.current == "Hosted" then TelemetryReasonsModule.HostedUserAbandon else TelemetryReasonsModule.PersonaUserAbandon,
 				inquiryId = UseRefResult.current
 			})
-			
-			return
 		else
 			UseRoactServiceResult:logRobloxTelemetryEvent(BiometricChallengeEventModule, {}, {
 				context = ChallengeEventConstantsModule.ChallengeLifecycleEventConstants.ChallengeAbandoned,
@@ -103,8 +102,6 @@ return function(p1)
 				reason = if Persona.current == "Hosted" then TelemetryReasonsModule.HostedCompleted else TelemetryReasonsModule.PersonaCompleted,
 				inquiryId = UseRefResult.current
 			})
-			
-			return
 		else
 			UseRoactServiceResult:logRobloxTelemetryEvent(BiometricChallengeEventModule, {}, {
 				context = ChallengeEventConstantsModule.ChallengeLifecycleEventConstants.ChallengeCompleted,
@@ -119,7 +116,7 @@ return function(p1)
 	})
 	local UseResult3 = ReactModule.useCallback(function(Detail, Callback)
 		-- upvalues: AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
-		local config = {
+		local Data = {
 			name = AppPage.GenericWebPage,
 			detail = Detail,
 			extraProps = {
@@ -132,11 +129,9 @@ return function(p1)
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-			
-			return
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			UseDispatchResult(NavigateDownFunction(config))
+			UseDispatchResult(NavigateDownFunction(Data))
 		end
 	end, { UseDispatchResult })
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -235,8 +230,6 @@ return function(p1)
 			end
 			if GetFFlagEnhancedPersonaLivenessEventsFunction() then
 				UseResult("Persona error", if Err and Err.sessionStatus ~= nil then if Persona.current == "Hosted" then TelemetryReasonsModule.HostedPollingTimeout else TelemetryReasonsModule.PersonaPollingTimeout else TelemetryReasonsModule.StartLivenessFailed)
-				
-				return
 			else
 				UseResult("Persona error")
 			end
@@ -248,16 +241,20 @@ return function(p1)
 		end
 	end, {})
 	
-	return if UseStateResult then ReactModule.createElement(PersonaLivenessHostedModule, {
-		sessionId = "",
-		webLink = UseStateResult,
-		onCancel = function()
-			-- upvalues: UseResult1 (copy)
-			UseResult1()
-		end
-	}) else ReactModule.createElement(Loading, {
-		size = IconSize.Medium,
-		Position = UDim2.fromScale(0.5, 0.5),
-		AnchorPoint = Vector2.new(0.5, 0.5)
-	})
+	if UseStateResult then
+		return ReactModule.createElement(PersonaLivenessHostedModule, {
+			sessionId = "",
+			webLink = UseStateResult,
+			onCancel = function()
+				-- upvalues: UseResult1 (copy)
+				UseResult1()
+			end
+		})
+	else
+		return ReactModule.createElement(Loading, {
+			size = IconSize.Medium,
+			Position = UDim2.fromScale(0.5, 0.5),
+			AnchorPoint = Vector2.new(0.5, 0.5)
+		})
+	end
 end

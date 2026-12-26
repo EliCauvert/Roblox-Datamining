@@ -1,4 +1,7 @@
-﻿local UIScaleOptionsModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Module = {
 	get = function(p1)
 		local Success, Result = pcall(function()
 			-- upvalues: p1 (copy)
@@ -21,8 +24,8 @@
 		if p1.savedHundredths ~= p2.savedHundredths or p1.autoHundredths ~= p2.autoHundredths or p1.selectedIndex ~= p2.selectedIndex or p1.defaultIndex ~= p2.defaultIndex or #p1.values ~= #p2.values then
 			return false
 		end
-		for i, value in p1.values do
-			if value ~= p2.values[i] or p1.enabled[i] ~= p2.enabled[i] then
+		for i, Value in p1.values do
+			if Value ~= p2.values[i] or p1.enabled[i] ~= p2.enabled[i] then
 				return false
 			end
 		end
@@ -41,9 +44,9 @@
 	end
 }
 
-function UIScaleOptionsModule.valueFromSlider(SelectedIndex, p3, p4, p5)
-	-- upvalues: UIScaleOptionsModule (copy)
-	return if p5.savedHundredths == 0 or SelectedIndex ~= p3 or not p5.enabled[SelectedIndex] or not UIScaleOptionsModule.equal(p4, p5) or SelectedIndex == p5.selectedIndex then nil else p5.values[SelectedIndex]
+function Module.valueFromSlider(SelectedIndex, p3, p4, p5)
+	-- upvalues: Module (copy)
+	return if p5.savedHundredths == 0 or SelectedIndex ~= p3 or not p5.enabled[SelectedIndex] or not Module.equal(p4, p5) or SelectedIndex == p5.selectedIndex then nil else p5.values[SelectedIndex]
 end
 
-return UIScaleOptionsModule
+return Module

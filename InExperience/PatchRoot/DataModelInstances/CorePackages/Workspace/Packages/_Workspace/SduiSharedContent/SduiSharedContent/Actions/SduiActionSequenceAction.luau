@@ -1,4 +1,7 @@
-﻿local SduiCoreSystemModule = require(script:FindFirstAncestor("SduiSharedContent").Parent.SduiCoreSystem)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local SduiCoreSystemModule = require(script:FindFirstAncestor("SduiSharedContent").Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiActionType = SduiCoreSystemModule.SduiActionType
 local SduiParseHelpers = SduiCoreSystemModule.SduiParseHelpers
@@ -26,14 +29,14 @@ return function(p1, _, p2, p3)
 		
 		return
 	end
-	local v1 = 0
+	local A = 0
 	
-	for action in Actions do
-		if typeof(action) == "number" and v1 < action then
-			v1 = action
+	for Action in Actions do
+		if typeof(Action) == "number" and A < Action then
+			A = Action
 		end
 	end
-	for i = 1, v1 do
+	for i = 1, A do
 		local Action = Actions[i]
 		
 		if Action ~= nil then

@@ -1,9 +1,12 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent.Parent
 local MessageBus = require(Parent.MessageBus).MessageBus
 local PromiseModule = require(Parent.Promise)
 local TModule = require(Parent.t)
 local _ = require(script.Parent.ContactsProtocolTypes)
-local ContactsProtocolModule = {
+local Module = {
 	GET_CONTACTS_PROTOCOL_METHOD_REQUEST_DESCRIPTOR = {
 		protocolName = "ContactsProtocol",
 		methodName = "getContacts",
@@ -29,21 +32,21 @@ local ContactsProtocolModule = {
 		validateParams = TModule.table
 	}
 }
-ContactsProtocolModule.__index = ContactsProtocolModule
+Module.__index = Module
 
-function ContactsProtocolModule.new()
-	-- upvalues: MessageBus (copy), ContactsProtocolModule (copy)
-	return (setmetatable({ subscriber = MessageBus.Subscriber.new() }, ContactsProtocolModule))
+function Module.new()
+	-- upvalues: MessageBus (copy), Module (copy)
+	return (setmetatable({ subscriber = MessageBus.Subscriber.new() }, Module))
 end
 
-function ContactsProtocolModule:getContacts()
+function Module:getContacts()
 	-- upvalues: PromiseModule (copy), MessageBus (copy)
 	local NewPromise = PromiseModule.new(function(Callback, _)
 		-- upvalues: self (copy)
-		local GETCONTACTSREQUESTPROTOCOLMETHODRESPONSEDESCRIPTOR = self.GET_CONTACTS_REQUEST_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
-		self.subscriber:subscribeProtocolMethodResponse(GETCONTACTSREQUESTPROTOCOLMETHODRESPONSEDESCRIPTOR, function(p1)
-			-- upvalues: self (upval), GETCONTACTSREQUESTPROTOCOLMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
-			self.subscriber:unsubscribeToProtocolMethodResponse(GETCONTACTSREQUESTPROTOCOLMETHODRESPONSEDESCRIPTOR)
+		local GetContactsRequestProtocolMethodResponseDescriptor = self.GET_CONTACTS_REQUEST_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
+		self.subscriber:subscribeProtocolMethodResponse(GetContactsRequestProtocolMethodResponseDescriptor, function(p1)
+			-- upvalues: self (upval), GetContactsRequestProtocolMethodResponseDescriptor (copy), Callback (copy)
+			self.subscriber:unsubscribeToProtocolMethodResponse(GetContactsRequestProtocolMethodResponseDescriptor)
 			Callback(p1)
 		end)
 	end)
@@ -52,14 +55,14 @@ function ContactsProtocolModule:getContacts()
 	return NewPromise
 end
 
-function ContactsProtocolModule:supportsContacts()
+function Module:supportsContacts()
 	-- upvalues: PromiseModule (copy), MessageBus (copy)
 	local NewPromise = PromiseModule.new(function(Callback, _)
 		-- upvalues: self (copy)
-		local SUPPORTSCONTACTSPROTOCOLMETHODRESPONSEDESCRIPTOR = self.SUPPORTS_CONTACTS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
-		self.subscriber:subscribeProtocolMethodResponse(SUPPORTSCONTACTSPROTOCOLMETHODRESPONSEDESCRIPTOR, function(p1)
-			-- upvalues: self (upval), SUPPORTSCONTACTSPROTOCOLMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
-			self.subscriber:unsubscribeToProtocolMethodResponse(SUPPORTSCONTACTSPROTOCOLMETHODRESPONSEDESCRIPTOR)
+		local SupportsContactsProtocolMethodResponseDescriptor = self.SUPPORTS_CONTACTS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
+		self.subscriber:subscribeProtocolMethodResponse(SupportsContactsProtocolMethodResponseDescriptor, function(p1)
+			-- upvalues: self (upval), SupportsContactsProtocolMethodResponseDescriptor (copy), Callback (copy)
+			self.subscriber:unsubscribeToProtocolMethodResponse(SupportsContactsProtocolMethodResponseDescriptor)
 			Callback(p1.support)
 		end)
 	end)
@@ -68,6 +71,6 @@ function ContactsProtocolModule:supportsContacts()
 	return NewPromise
 end
 
-ContactsProtocolModule.default = ContactsProtocolModule.new()
+Module.default = Module.new()
 
-return ContactsProtocolModule
+return Module

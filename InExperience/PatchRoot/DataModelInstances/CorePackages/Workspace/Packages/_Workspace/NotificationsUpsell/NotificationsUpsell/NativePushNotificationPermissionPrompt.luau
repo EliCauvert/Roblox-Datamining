@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent.Parent
 local Default = require(Parent.LoggingProtocol).default
 local NotificationsCommonModule = require(Parent.NotificationsCommon)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -19,8 +22,6 @@ local function requestPermission()
 			[ModalEventConstantsModule.EntryPoint] = "Home"
 		}, ModalEventConstantsModule.ModalContextSysUpsell)
 		SetupPushNotificationsUpsellModule.OpenModal(NotificationsUpsellConstantsModule.ModalKey.PushUpsellHome, false, "Home")
-		
-		return
 	end
 end
 
@@ -36,8 +37,6 @@ return {
 		
 		if type(CustomPrompts) == "table" and CustomPrompts[SharedFlagsModule.FStringPushNotificationsUpsellHomeCustomPromptName] ~= nil then
 			requestPermission()
-			
-			return
 		end
 	end
 }

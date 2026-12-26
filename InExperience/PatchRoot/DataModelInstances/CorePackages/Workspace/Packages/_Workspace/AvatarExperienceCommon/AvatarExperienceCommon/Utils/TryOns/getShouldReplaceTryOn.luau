@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local Parent = AvatarExperienceCommon.Parent
 local AvatarExperienceModelModule = require(Parent.AvatarExperienceModel)
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
@@ -30,6 +33,7 @@ function shouldReplaceTryOn(p1, p2): boolean
 			return true
 		end
 		local IsItemSubTypeMatch: boolean = p2.itemType == ItemTypeEnum.Bundle and p2.itemSubType == tostring(Enum.BundleType.BodyParts.Value)
+		
 		for i1, _ in p1.assetTypes do
 			if p2.assetTypes[i1] and not IsItemSubTypeMatch then
 				return true

@@ -1,13 +1,16 @@
-﻿return function(List, p1)
-	local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+return function(List, p1)
+	local T = {}
 	
-	for i, value in pairs(List) do
+	for i, Value in pairs(List) do
 		if not p1[i] then
 			error("tables did not have matching indices")
 			
 			return
 		end
-		t[i] = value < p1[i] and value or p1[i]
+		T[i] = Value < p1[i] and Value or p1[i]
 	end
-	return t
+	return T
 end

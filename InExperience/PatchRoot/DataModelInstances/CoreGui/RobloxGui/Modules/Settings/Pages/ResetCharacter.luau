@@ -1,4 +1,7 @@
-﻿local AvatarEditorService = game:GetService("AvatarEditorService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
+
+local AvatarEditorService = game:GetService("AvatarEditorService")
 local ContextActionService = game:GetService("ContextActionService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local Players = game:GetService("Players")
@@ -52,12 +55,14 @@ local function ResetCharacterButtonsContainer(p1)
 		-- upvalues: UseLastInputResult (copy), Input (upval), UseFocusGuiObjectResult (copy), UseRefResult (copy)
 		if UseLastInputResult == Input.Touch then
 			UseFocusGuiObjectResult(nil)
-			
-			return
 		else
 			UseFocusGuiObjectResult(UseRefResult.current)
 		end
 	end, { UseLastInputResult, UseFocusGuiObjectResult })
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: p1 (copy), UtilityModule (upval)
+		p1.dontResetCharFromButton(UtilityModule:IsUsingGamepad())
+	end, { UtilityModule, p1.dontResetCharFromButton })
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y col",
@@ -93,10 +98,7 @@ local function ResetCharacterButtonsContainer(p1)
 				size = InputSize.Large,
 				variant = ButtonVariant.Subtle,
 				width = UDim.new(0, if NoFFlagResponsiveUnitsDeprecateTenFoot then 300 else 200),
-				onActivated = ReactModule.useCallback(function()
-					-- upvalues: p1 (copy), UtilityModule (upval)
-					p1.dontResetCharFromButton(UtilityModule:IsUsingGamepad())
-				end, { UtilityModule, p1.dontResetCharFromButton })
+				onActivated = UseResult
 			})
 		})
 	})
@@ -115,7 +117,7 @@ local function ResetCharacterContainer(p1)
 	})
 end
 
-v1 = (function()
+local function Initialize()
 	-- upvalues: RobloxGui (copy), RbxAnalyticsService (copy), ConstantsModule1 (copy), Players (copy), FFlagRespawnActionChromeShortcutTelemetryModule (copy), CryoModule (copy), AvatarEditorService (copy), FFlagEnableConsoleExpControls (copy), ReactRobloxModule (copy), ReactModule (copy), ResetCharacterContainer (copy)
 	local NewPage = require(RobloxGui.Modules.Settings.SettingsPageFactory):CreateNewPage()
 	
@@ -148,7 +150,7 @@ v1 = (function()
 	NewPage.ShouldShowBottomBar = false
 	NewPage.ShouldShowHubBar = false
 	
-	local function v44(p1)
+	local function v45(p1)
 		-- upvalues: Players (upval), ConstantsModule1 (upval), FFlagRespawnActionChromeShortcutTelemetryModule (upval), CryoModule (upval), RbxAnalyticsService (upval)
 		local LocalPlayer = Players.LocalPlayer
 		
@@ -178,11 +180,11 @@ v1 = (function()
 	NewPage.ResetBindable = true
 	
 	local function OnResetFunction(p1)
-		-- upvalues: AvatarEditorService (upval), NewPage (copy), v44 (copy)
+		-- upvalues: AvatarEditorService (upval), NewPage (copy), v45 (copy)
 		AvatarEditorService:BustAvatarFetchCache()
 		
 		if NewPage.ResetBindable == true then
-			v44(p1)
+			v45(p1)
 		elseif NewPage.ResetBindable then
 			NewPage.ResetBindable:Fire()
 		end
@@ -213,7 +215,9 @@ v1 = (function()
 	NewPage.Page.Size = UDim2.new(1, 0, 0, 0)
 	
 	return NewPage
-end)()
+end
+
+v1 = Initialize()
 local Flag = false
 v1.Displayed.Event:connect(function()
 	-- upvalues: Flag (ref), v1 (ref), FFlagEnableConsoleExpControls (copy), EnabledResult (copy), FFlagChromeShortcutRemoveLeaveOnRespawnPage (copy), ServiceModule (copy), ConstantsModule (copy), ContextActionService (copy)
@@ -225,12 +229,8 @@ v1.Displayed.Event:connect(function()
 	elseif EnabledResult then
 		if FFlagChromeShortcutRemoveLeaveOnRespawnPage then
 			ServiceModule:setShortcutBar(ConstantsModule.TILTMENU_RESPAWN_DIALOG_SHORTCUTBAR_ID)
-			
-			return
 		else
 			ServiceModule:setShortcutBar(ConstantsModule.TILTMENU_DIALOG_SHORTCUTBAR_ID)
-			
-			return
 		end
 	end
 end)

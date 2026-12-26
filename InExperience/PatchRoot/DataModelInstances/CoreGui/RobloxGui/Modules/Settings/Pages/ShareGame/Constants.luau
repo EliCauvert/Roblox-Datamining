@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local UserModel = require(CorePackages.Workspace.Packages.UserLib).Models.UserModel
 local ThumbnailRequest = require(CorePackages.Workspace.Packages.UserLib).Utils.ThumbnailRequest
 local Constants = require(CorePackages.Workspace.Packages.UserLib).Utils.Constants
@@ -9,7 +12,7 @@ local DeviceLayout = {
 	TABLET_LANDSCAPE = "TABLET_LANDSCAPE",
 	DESKTOP = "DESKTOP"
 }
-local Color = {
+local GraConfig = {
 	WHITE = Color3.fromRGB(255, 255, 255),
 	GRAY1 = Color3.fromRGB(25, 25, 25),
 	GRAY2 = Color3.fromRGB(117, 117, 117),
@@ -19,14 +22,14 @@ local Color = {
 	GRAY6 = Color3.fromRGB(245, 245, 245),
 	RED = Color3.fromRGB(254, 68, 72)
 }
-local ConstantsModule = {
+local Module = {
 	SHARE_GAME_Z_INDEX = 2,
-	Color = Color,
+	Color = GraConfig,
 	PresenceColors = {
 		[UserModel.PresenceType.ONLINE] = Color3.fromRGB(0, 162, 255),
 		[UserModel.PresenceType.IN_GAME] = Color3.fromRGB(2, 183, 87),
 		[UserModel.PresenceType.IN_STUDIO] = Color3.fromRGB(246, 136, 2),
-		[UserModel.PresenceType.OFFLINE] = Color.GRAY3
+		[UserModel.PresenceType.OFFLINE] = GraConfig.GRAY3
 	},
 	PresenceTextKey = {
 		[UserModel.PresenceType.ONLINE] = "InGame.Presence.Label.Online",
@@ -117,10 +120,10 @@ local ConstantsModule = {
 	InviteAvatarThumbnailSize = Constants.RbxThumbnailSizes.Size150x150,
 	InviteAvatarRbxthumbType = Constants.RbxthumbTypes.AvatarHeadShot
 }
-ConstantsModule.ThumbnailRequest = {
+Module.ThumbnailRequest = {
 	InviteToGame = {
-		ThumbnailRequest.fromData(ConstantsModule.InviteAvatarThumbnailType, ConstantsModule.InviteAvatarThumbnailSize)
+		ThumbnailRequest.fromData(Module.InviteAvatarThumbnailType, Module.InviteAvatarThumbnailSize)
 	}
 }
 
-return ConstantsModule
+return Module

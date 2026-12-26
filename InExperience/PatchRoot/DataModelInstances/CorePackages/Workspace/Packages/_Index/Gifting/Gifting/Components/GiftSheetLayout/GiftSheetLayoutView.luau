@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Gifting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Parent = script:FindFirstAncestor("Gifting").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -25,16 +28,16 @@ local function useFooterLayout(CaptionText)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseResult = ReactModule.useCallback(function(Frame)
 		-- upvalues: UseStateResult2 (copy)
-		local Floored = math.floor(Frame.AbsoluteSize.X)
-		UseStateResult2(function(Floored1)
-			-- upvalues: Floored (copy)
-			return if Floored1 == Floored then Floored1 else Floored
+		local FlooredX = math.floor(Frame.AbsoluteSize.X)
+		UseStateResult2(function(FlooredX1)
+			-- upvalues: FlooredX (copy)
+			return if FlooredX1 == FlooredX then FlooredX1 else FlooredX
 		end)
 	end, {})
 	local UseTextSizeResult = UseTextSizeFunction(if UseStateResult > 0 then CaptionText else nil, {
 		Font = CaptionSmall.Font,
 		FontSize = CaptionSmall.FontSize + UseTextSizeOffsetResult
-	}, Vector2.new(UseStateResult, 1e999))
+	}, Vector2.new(UseStateResult, math.huge))
 	
 	return {
 		topInset = UseTokensResult.Padding.Medium - UseTokensResult.Margin.Small,
@@ -52,19 +55,19 @@ local function useFooterLayout(CaptionText)
 	}
 end
 
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
 local function useSheetFocusRoot(p1)
-	-- upvalues: ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy)
+	-- upvalues: ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy)
 	local OnBack = p1.onBack or p1.onClose
 	
 	return UseFocusRootFunction({
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-		eventMap = EventMap,
+		eventMap = Map,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnBack (copy)
 			return {

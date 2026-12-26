@@ -1,5 +1,8 @@
-﻿local UtilityModule = require(game:GetService("CoreGui"):FindFirstChild("RobloxGui"):FindFirstChild("Modules"):FindFirstChild("Shell"):FindFirstChild("Utility"))
-local GlobalSettingsModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local UtilityModule = require(game:GetService("CoreGui"):FindFirstChild("RobloxGui"):FindFirstChild("Modules"):FindFirstChild("Shell"):FindFirstChild("Utility"))
+local Module = {
 	WhiteTextColor = Color3.new(1, 1, 1),
 	GreyTextColor = Color3.new(0.5, 0.5, 0.5),
 	LightGreyTextColor = Color3.new(0.7215686274509804, 0.7215686274509804, 0.7215686274509804),
@@ -140,16 +143,10 @@ local GlobalSettingsModule = {
 	}
 }
 
-for image in pairs(GlobalSettingsModule.Images) do
-	GlobalSettingsModule.Images[image] = table.concat({
-		"rbxasset://textures/ui/Shell/",
-		GlobalSettingsModule.Images[image]
-	})
+for Image in pairs(Module.Images) do
+	Module.Images[Image] = table.concat({ "rbxasset://textures/ui/Shell/", Module.Images[Image] })
 end
-for sound in pairs(GlobalSettingsModule.Sounds) do
-	GlobalSettingsModule.Sounds[sound] = table.concat({
-		"rbxasset://sounds/ui/Shell/",
-		GlobalSettingsModule.Sounds[sound]
-	})
+for Sound in pairs(Module.Sounds) do
+	Module.Sounds[Sound] = table.concat({ "rbxasset://sounds/ui/Shell/", Module.Sounds[Sound] })
 end
-return GlobalSettingsModule
+return Module

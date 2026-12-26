@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 17.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
 local VRService = game:GetService("VRService")
@@ -58,7 +61,7 @@ local TooltipCallout = nil
 local IsSpatialFunction = nil
 local Panel3DInSpatialUI = nil
 local PanelType = nil
-local SPATIALTOOLTIPSPACING = nil
+local SpatialTooltipSpacing = nil
 local UIManager = nil
 local Callback: (() -> boolean)? = nil
 
@@ -69,14 +72,15 @@ if IsInExperienceUIVREnabled then
 	UIManager = VrSpatialUiModule.UIManager
 	Panel3DInSpatialUI = VrSpatialUiModule.Panel3DInSpatialUI
 	PanelType = VrSpatialUiModule.Constants.PanelType
-	SPATIALTOOLTIPSPACING = VrSpatialUiModule.Constants.SPATIAL_TOOLTIP_SPACING
+	SpatialTooltipSpacing = VrSpatialUiModule.Constants.SPATIAL_TOOLTIP_SPACING
 	
 	Callback = function(): boolean
 		-- upvalues: IsInExperienceUIVREnabled (copy), IsSpatialFunction (ref), ServiceModule (copy), UIManager (ref)
 		if IsInExperienceUIVREnabled and IsSpatialFunction() then
+			local ShowTopBarResult = ServiceModule:showTopBar()
 			local IsBottomBarInteractionOnAnimationSupported = UIManager.getInstance():isBottomBarInteractionOnAnimationSupported()
 			
-			return not ServiceModule:showTopBar() and not IsBottomBarInteractionOnAnimationSupported
+			return not ShowTopBarResult and not IsBottomBarInteractionOnAnimationSupported
 		else
 			return false
 		end
@@ -86,7 +90,7 @@ local IconButtonModule = require(script.Parent.IconButton)
 local WithReferralRewardTooltipInfoModule = require(script.Parent.withReferralRewardTooltipInfo)
 local MenuIcon = RoactModule.PureComponent:extend("MenuIcon")
 local EnabledResult = EnabledFunction()
-local v1: number = if EnabledResult then 0.65 else 0.4
+local A: number = if EnabledResult then 0.65 else 0.4
 local HotkeyCodes = { Enum.KeyCode.Escape }
 MenuIcon.validateProps = TModule.strictInterface({
 	layoutOrder = TModule.integer,
@@ -100,7 +104,7 @@ MenuIcon.validateProps = TModule.strictInterface({
 })
 
 function MenuIcon.init(p1)
-	-- upvalues: EnabledResult (copy), SignalsModule (copy), DisplayModule (copy), FFlagTopBarSignalizeMenuOpen (copy), SettingsShowSignal (copy), EnabledFunction (copy), IsInExperienceUIVREnabled (copy), Callback (ref), RobloxGui (copy), FFlagAddUILessMode (copy), InGameMenuConstantsModule (copy), VRService (copy), VRHub (copy), GamepadService (copy), InGameMenuInitModule (ref), IsNewInGameMenuEnabledModule (copy), MenuIconHoveredSignalModule (copy), v1 (copy), IsSubjectToDesktopPoliciesFunction (copy), FFlagEnableConsoleExpControls (copy), FFlagShowUnibarOnVirtualCursor (copy), ConstantsModule (copy), ServiceModule (copy), FocusUtils (copy), GuiService (copy), ContextActionService (copy), GamepadConnectorModule (copy), RoactModule (copy), FFlagReduceTopBarInsetsWhileHidden (copy), ConstantsModule1 (copy), FIntAddUILessModeVariant (copy), Stores (copy), CreateEffectFunction (copy)
+	-- upvalues: EnabledResult (copy), SignalsModule (copy), DisplayModule (copy), FFlagTopBarSignalizeMenuOpen (copy), SettingsShowSignal (copy), EnabledFunction (copy), IsInExperienceUIVREnabled (copy), Callback (ref), RobloxGui (copy), FFlagAddUILessMode (copy), InGameMenuConstantsModule (copy), VRService (copy), VRHub (copy), GamepadService (copy), InGameMenuInitModule (ref), IsNewInGameMenuEnabledModule (copy), MenuIconHoveredSignalModule (copy), A (copy), IsSubjectToDesktopPoliciesFunction (copy), FFlagEnableConsoleExpControls (copy), FFlagShowUnibarOnVirtualCursor (copy), ConstantsModule (copy), ServiceModule (copy), FocusUtils (copy), GuiService (copy), ContextActionService (copy), GamepadConnectorModule (copy), RoactModule (copy), FFlagReduceTopBarInsetsWhileHidden (copy), ConstantsModule1 (copy), FIntAddUILessModeVariant (copy), Stores (copy), CreateEffectFunction (copy)
 	p1:setState({
 		vrShowMenuIcon = false,
 		showTooltip = false,
@@ -141,17 +145,11 @@ function MenuIcon.init(p1)
 			
 			if FFlagAddUILessMode then
 				SettingsHubModule:ToggleVisibility(nil, InGameMenuConstantsModule.AnalyticsMenuOpenTypes.TopbarButton)
-				
-				return
 			else
 				SettingsHubModule:ToggleVisibility(InGameMenuConstantsModule.AnalyticsMenuOpenTypes.TopbarButton)
-				
-				return
 			end
 		elseif VRService.VREnabled and (VRHub.ShowTopBar or GamepadService.GamepadCursorEnabled) then
 			InGameMenuInitModule.openInGameMenu(InGameMenuConstantsModule.MainPagePageKey)
-			
-			return
 		else
 			if IsNewInGameMenuEnabledModule() then
 				InGameMenuInitModule.openInGameMenu(InGameMenuConstantsModule.MainPagePageKey)
@@ -162,8 +160,6 @@ function MenuIcon.init(p1)
 			
 			if FFlagAddUILessMode then
 				SettingsHubModule:ToggleVisibility(nil, InGameMenuConstantsModule.AnalyticsMenuOpenTypes.TopbarButton)
-				
-				return
 			else
 				SettingsHubModule:ToggleVisibility(InGameMenuConstantsModule.AnalyticsMenuOpenTypes.TopbarButton)
 			end
@@ -176,12 +172,12 @@ function MenuIcon.init(p1)
 	end
 	
 	function p1.menuIconOnHover()
-		-- upvalues: IsInExperienceUIVREnabled (upval), Callback (upval), EnabledResult (upval), p1 (copy), v1 (upval), IsNewInGameMenuEnabledModule (upval), IsSubjectToDesktopPoliciesFunction (upval), InGameMenuInitModule (upval), InGameMenuConstantsModule (upval)
+		-- upvalues: IsInExperienceUIVREnabled (upval), Callback (upval), EnabledResult (upval), p1 (copy), A (upval), IsNewInGameMenuEnabledModule (upval), IsSubjectToDesktopPoliciesFunction (upval), InGameMenuInitModule (upval), InGameMenuConstantsModule (upval)
 		if IsInExperienceUIVREnabled and Callback() then return end
 		if EnabledResult then
 			p1:setState({ isHovering = true })
 			p1.fireMenuIconHoveredSignal(true)
-			delay(v1, function()
+			delay(A, function()
 				-- upvalues: p1 (upval), IsInExperienceUIVREnabled (upval), Callback (upval)
 				if p1.state.isHovering and not p1.state.clickLatched then
 					if IsInExperienceUIVREnabled and Callback() then return end
@@ -223,8 +219,6 @@ function MenuIcon.init(p1)
 					ServiceModule:enableFocusNav()
 				end
 				FocusUtils.MenuIconSelectedSignal:set(p2)
-				
-				return
 			else
 				local function unfocusTilt(_, UserInputState, _)
 					-- upvalues: FFlagEnableConsoleExpControls (upval), GuiService (upval)
@@ -252,7 +246,9 @@ function MenuIcon.init(p1)
 	end
 	if (if FFlagEnableConsoleExpControls then EnabledFunction() and GamepadConnectorModule else EnabledFunction) and FFlagEnableConsoleExpControls then
 		local ShowTopBar = GamepadConnectorModule:getShowTopBar()
-		p1.showIcon, p1.setShowIcon = RoactModule.createBinding(ShowTopBar:get())
+		local Binding, Binding2 = RoactModule.createBinding(ShowTopBar:get())
+		p1.showIcon = Binding
+		p1.setShowIcon = Binding2
 		
 		if FFlagReduceTopBarInsetsWhileHidden then
 			p1.priorAbsolutePosition = Vector2.zero
@@ -284,7 +280,9 @@ function MenuIcon.init(p1)
 		p1.uiLessStore = Stores.GetUILessStore(false)
 		
 		if p1.uiLessStore.getUILessModeEnabled(false) then
-			p1.showIcon, p1.setShowIcon = RoactModule.createBinding(true)
+			local Binding1, Binding2_1 = RoactModule.createBinding(true)
+			p1.showIcon = Binding1
+			p1.setShowIcon = Binding2_1
 			p1.priorAbsolutePosition = Vector2.zero
 			p1.priorAbsoluteSize = Vector2.zero
 			p1.disposeEffect = CreateEffectFunction(function(p2)
@@ -294,8 +292,6 @@ function MenuIcon.init(p1)
 				
 				if UIVisible then
 					p1.props.onAreaChanged(ConstantsModule1.MenuIconKeepOutAreaId, p1.priorAbsolutePosition, p1.priorAbsoluteSize)
-					
-					return
 				else
 					p1.props.onAreaChanged(ConstantsModule1.MenuIconKeepOutAreaId, Vector2.zero, Vector2.zero)
 				end
@@ -305,31 +301,35 @@ function MenuIcon.init(p1)
 end
 
 function MenuIcon.renderWithTooltipCompat(p1, p2, p3, Callback)
-	-- upvalues: IsInExperienceUIVREnabled (copy), IsSpatialFunction (ref), ReactModule (copy), Panel3DInSpatialUI (ref), PanelType (ref), TooltipCallout (ref), TooltipOrientation (copy), SPATIALTOOLTIPSPACING (ref), WithTooltipFunction (copy)
-	return if IsInExperienceUIVREnabled and IsSpatialFunction() then ReactModule.createElement(ReactModule.Fragment, nil, {
-		VRSpatialTooltip = if p3.active and p1.state.triggerPointSize and Panel3DInSpatialUI then ReactModule.createElement(Panel3DInSpatialUI, {
-			panelType = PanelType.ToolTipsContainer,
-			renderFunction = function(p4)
-				-- upvalues: ReactModule (upval), TooltipCallout (upval), p2 (copy), TooltipOrientation (upval), p1 (copy), SPATIALTOOLTIPSPACING (upval)
-				return ReactModule.createElement(TooltipCallout, {
-					distanceOffset = 0,
-					textAlignment = Enum.TextXAlignment.Center,
-					headerText = p2.headerText,
-					orientation = TooltipOrientation.Top,
-					triggerPointCenter = Vector2.new(p1.state.triggerPointPosition.X + p1.state.triggerPointSize.X / 2, p4.Y - SPATIALTOOLTIPSPACING),
-					contentOffsetVector = Vector2.zero,
-					triggerPointRadius = Vector2.zero
+	-- upvalues: IsInExperienceUIVREnabled (copy), IsSpatialFunction (ref), ReactModule (copy), Panel3DInSpatialUI (ref), PanelType (ref), TooltipCallout (ref), TooltipOrientation (copy), SpatialTooltipSpacing (ref), WithTooltipFunction (copy)
+	if IsInExperienceUIVREnabled and IsSpatialFunction() then
+		return ReactModule.createElement(ReactModule.Fragment, nil, {
+			VRSpatialTooltip = if p3.active and p1.state.triggerPointSize and Panel3DInSpatialUI then ReactModule.createElement(Panel3DInSpatialUI, {
+				panelType = PanelType.ToolTipsContainer,
+				renderFunction = function(p4)
+					-- upvalues: ReactModule (upval), TooltipCallout (upval), p2 (copy), TooltipOrientation (upval), p1 (copy), SpatialTooltipSpacing (upval)
+					return ReactModule.createElement(TooltipCallout, {
+						distanceOffset = 0,
+						textAlignment = Enum.TextXAlignment.Center,
+						headerText = p2.headerText,
+						orientation = TooltipOrientation.Top,
+						triggerPointCenter = Vector2.new(p1.state.triggerPointPosition.X + p1.state.triggerPointSize.X / 2, p4.Y - SpatialTooltipSpacing),
+						contentOffsetVector = Vector2.zero,
+						triggerPointRadius = Vector2.zero
+					})
+				end
+			}) else nil,
+			MenuIconTriggerPoint = Callback(function(Frame: Frame)
+				-- upvalues: p1 (copy)
+				p1:setState({
+					triggerPointSize = Frame.AbsoluteSize,
+					triggerPointPosition = Frame.AbsolutePosition
 				})
-			end
-		}) else nil,
-		MenuIconTriggerPoint = Callback(function(Frame: Frame)
-			-- upvalues: p1 (copy)
-			p1:setState({
-				triggerPointSize = Frame.AbsoluteSize,
-				triggerPointPosition = Frame.AbsolutePosition
-			})
-		end)
-	}) else WithTooltipFunction(p2, p3, Callback)
+			end)
+		})
+	else
+		return WithTooltipFunction(p2, p3, Callback)
+	end
 end
 
 function MenuIcon.willUnmount(p1)
@@ -347,12 +347,12 @@ end
 
 function MenuIcon.render(p1)
 	-- upvalues: IsInExperienceUIVREnabled (copy), VRService (copy), ConstantsModule1 (copy), FFlagReduceTopBarInsetsWhileHidden (copy), FFlagEnableConsoleExpControls (copy), EnabledFunction (copy), GamepadConnectorModule (copy), FFlagAddUILessMode (copy), FIntAddUILessModeVariant (copy), RoactModule (copy), IconButtonModule (copy), IsNewTiltIconEnabledModule (copy), Images (copy), FFlagTopBarSignalizeMenuOpen (copy), EnabledResult (copy), GamepadService (copy), ExternalEventConnection (copy), VRHub (copy), BadgeOver12Module (copy), RobloxTranslatorModule (copy), HotkeyCodes (copy), EnableReferralRewardTooltip (copy), CoreGui (copy), TooltipOrientation (copy), ServiceModule (copy), ConstantsModule (copy)
-	local NoVREnabled = nil
-	NoVREnabled = if IsInExperienceUIVREnabled then true else not VRService.VREnabled or p1.state.vrShowMenuIcon
+	local _ = nil
+	local NoVREnabled = if IsInExperienceUIVREnabled then true else not VRService.VREnabled or p1.state.vrShowMenuIcon
 	local ScaledTopBarButtonHeight = ConstantsModule1.TopBarButtonHeight * p1.state.UiScale
-	local ScaledMENUICONSIZE = ConstantsModule1.MENU_ICON_SIZE * p1.state.UiScale
+	local ScaledMenuIconSize = ConstantsModule1.MENU_ICON_SIZE * p1.state.UiScale
 	
-	local function v77(Frame: Frame)
+	local function v82(Frame: Frame)
 		-- upvalues: FFlagReduceTopBarInsetsWhileHidden (upval), p1 (copy), FFlagEnableConsoleExpControls (upval), EnabledFunction (upval), GamepadConnectorModule (upval), ConstantsModule1 (upval), FFlagAddUILessMode (upval), FIntAddUILessModeVariant (upval)
 		if Frame then
 			if FFlagReduceTopBarInsetsWhileHidden then
@@ -361,8 +361,6 @@ function MenuIcon.render(p1)
 				
 				if (not FFlagEnableConsoleExpControls or EnabledFunction()) and GamepadConnectorModule:getShowTopBar():get() then
 					p1.props.onAreaChanged(ConstantsModule1.MenuIconKeepOutAreaId, Frame.AbsolutePosition, Frame.AbsoluteSize)
-					
-					return
 				end
 			elseif FFlagAddUILessMode and FIntAddUILessModeVariant ~= 0 and p1.uiLessStore.getUILessModeEnabled(false) then
 				p1.priorAbsolutePosition = Frame.AbsolutePosition
@@ -370,8 +368,6 @@ function MenuIcon.render(p1)
 				
 				if p1.uiLessStore.getUIVisible(false) then
 					p1.props.onAreaChanged(ConstantsModule1.MenuIconKeepOutAreaId, Frame.AbsolutePosition, Frame.AbsoluteSize)
-					
-					return
 				end
 			else
 				p1.props.onAreaChanged(ConstantsModule1.MenuIconKeepOutAreaId, Frame.AbsolutePosition, Frame.AbsoluteSize)
@@ -381,7 +377,7 @@ function MenuIcon.render(p1)
 	
 	local Element = RoactModule.createElement(IconButtonModule, {
 		icon = if IsNewTiltIconEnabledModule() then Images["icons/logo/block"] else "rbxasset://textures/ui/TopBar/coloredlogo.png",
-		iconSize = if FFlagTopBarSignalizeMenuOpen then ScaledMENUICONSIZE * (if p1.state.tiltMenuOpen then ConstantsModule1.MenuIconOpenScale else 1) else ScaledMENUICONSIZE * (p1.props.iconScale or 1),
+		iconSize = if FFlagTopBarSignalizeMenuOpen then ScaledMenuIconSize * (if p1.state.tiltMenuOpen then ConstantsModule1.MenuIconOpenScale else 1) else ScaledMenuIconSize * (p1.props.iconScale or 1),
 		useIconScaleAnimation = IsNewTiltIconEnabledModule(),
 		onActivated = p1.menuIconActivated,
 		onHover = p1.menuIconOnHover,
@@ -396,10 +392,7 @@ function MenuIcon.render(p1)
 	local Element2 = if p1.props.showBadgeOver12 then RoactModule.createElement(BadgeOver12Module) else nil
 	
 	if not EnabledResult then
-		local CoreScriptsTopBarRobloxMenu = RoactModule
-		CoreScriptsTopBarRobloxMenu = CoreScriptsTopBarRobloxMenu.createElement
-		
-		return CoreScriptsTopBarRobloxMenu("Frame", {
+		return RoactModule.createElement("Frame", {
 			Visible = if EnabledFunction() and FFlagEnableConsoleExpControls then p1.showIcon:map(function(p2)
 				-- upvalues: NoVREnabled (ref)
 				return NoVREnabled and p2
@@ -410,8 +403,8 @@ function MenuIcon.render(p1)
 			BackgroundTransparency = 1,
 			Size = UDim2.new(0, ScaledTopBarButtonHeight, 1, 0),
 			LayoutOrder = p1.props.layoutOrder,
-			[RoactModule.Change.AbsoluteSize] = v77,
-			[RoactModule.Change.AbsolutePosition] = v77
+			[RoactModule.Change.AbsoluteSize] = v82,
+			[RoactModule.Change.AbsolutePosition] = v82
 		}, {
 			BadgeOver12 = Element2,
 			Background = Element,
@@ -423,17 +416,17 @@ function MenuIcon.render(p1)
 		-- upvalues: CoreScriptsTopBarRobloxMenu (ref), RobloxTranslatorModule (upval)
 		CoreScriptsTopBarRobloxMenu = RobloxTranslatorModule:FormatByKey("CoreScripts.TopBar.RobloxMenu")
 	end)
-	local config = {
+	local Data = {
 		textAlignment = Enum.TextXAlignment.Center,
 		headerText = CoreScriptsTopBarRobloxMenu,
 		hotkeyCodes = HotkeyCodes
 	}
 	
 	if EnableReferralRewardTooltip and p1.props.referralRewardTooltipText and p1.props.referralRewardTooltipText ~= "" then
-		config.headerText = p1.props.referralRewardTooltipText
-		config.hotkeyCodes = {}
+		Data.headerText = p1.props.referralRewardTooltipText
+		Data.hotkeyCodes = {}
 	end
-	local config1 = {
+	local Data1 = {
 		DisplayOrder = 10,
 		active = p1.state.showTooltip,
 		guiTarget = CoreGui,
@@ -441,13 +434,13 @@ function MenuIcon.render(p1)
 	}
 	
 	if EnableReferralRewardTooltip and p1.props.referralRewardTooltipText and p1.props.referralRewardTooltipText ~= "" then
-		config1.active = true
+		Data1.active = true
 	end
-	return p1:renderWithTooltipCompat(config, config1, function(Callback)
-		-- upvalues: v77 (copy), EnabledFunction (upval), FFlagEnableConsoleExpControls (upval), p1 (copy), ServiceModule (upval), ConstantsModule (upval), RoactModule (upval), IconButtonModule (upval), IsNewTiltIconEnabledModule (upval), Images (upval), FFlagTopBarSignalizeMenuOpen (upval), ScaledMENUICONSIZE (copy), ConstantsModule1 (upval), EnabledResult (upval), FFlagAddUILessMode (upval), FIntAddUILessModeVariant (upval), NoVREnabled (ref), ScaledTopBarButtonHeight (copy), Element2 (copy), Element (copy), Element1 (copy)
-		local function v84(Frame)
-			-- upvalues: v77 (upval), Callback (copy)
-			v77(Frame)
+	return p1:renderWithTooltipCompat(Data, Data1, function(Callback)
+		-- upvalues: v82 (copy), EnabledFunction (upval), FFlagEnableConsoleExpControls (upval), p1 (copy), ServiceModule (upval), ConstantsModule (upval), RoactModule (upval), IconButtonModule (upval), IsNewTiltIconEnabledModule (upval), Images (upval), FFlagTopBarSignalizeMenuOpen (upval), ScaledMenuIconSize (copy), ConstantsModule1 (upval), EnabledResult (upval), FFlagAddUILessMode (upval), FIntAddUILessModeVariant (upval), NoVREnabled (ref), ScaledTopBarButtonHeight (copy), Element2 (copy), Element (copy), Element1 (copy)
+		local function v89(Frame)
+			-- upvalues: v82 (upval), Callback (copy)
+			v82(Frame)
 			Callback(Frame)
 		end
 		
@@ -458,7 +451,7 @@ function MenuIcon.render(p1)
 			local Text = if GetResultEntry then ConstantsModule.ICON_NAME_PREFIX .. GetResultEntry.id else nil
 			Element3 = RoactModule.createElement(IconButtonModule, {
 				icon = if IsNewTiltIconEnabledModule() then Images["icons/logo/block"] else "rbxasset://textures/ui/TopBar/coloredlogo.png",
-				iconSize = if FFlagTopBarSignalizeMenuOpen then ScaledMENUICONSIZE * (if p1.state.tiltMenuOpen then ConstantsModule1.MenuIconOpenScale else 1) else ScaledMENUICONSIZE * (p1.props.iconScale or 1),
+				iconSize = if FFlagTopBarSignalizeMenuOpen then ScaledMenuIconSize * (if p1.state.tiltMenuOpen then ConstantsModule1.MenuIconOpenScale else 1) else ScaledMenuIconSize * (p1.props.iconScale or 1),
 				useIconScaleAnimation = IsNewTiltIconEnabledModule(),
 				onActivated = p1.menuIconActivated,
 				onHover = p1.menuIconOnHover,
@@ -484,8 +477,8 @@ function MenuIcon.render(p1)
 			SelectionBehaviorLeft = if EnabledFunction() and FFlagEnableConsoleExpControls then Enum.SelectionBehavior.Stop else nil,
 			SelectionBehaviorUp = if EnabledFunction() and FFlagEnableConsoleExpControls then Enum.SelectionBehavior.Stop else nil,
 			SelectionBehaviorDown = if EnabledFunction() and FFlagEnableConsoleExpControls then Enum.SelectionBehavior.Stop else nil,
-			[RoactModule.Change.AbsoluteSize] = v84,
-			[RoactModule.Change.AbsolutePosition] = v84
+			[RoactModule.Change.AbsoluteSize] = v89,
+			[RoactModule.Change.AbsolutePosition] = v89
 		}, {
 			BadgeOver12 = Element2,
 			Background = if EnabledFunction() and FFlagEnableConsoleExpControls and p1.props.unibarMenuRef and p1.props.unibarMenuRef.current then nil else Element,
@@ -495,7 +488,7 @@ function MenuIcon.render(p1)
 	end)
 end
 
-local v2 = RoactRoduxModule.UNSTABLE_connect2(nil, function(Callback)
+local v1 = RoactRoduxModule.UNSTABLE_connect2(nil, function(Callback)
 	-- upvalues: FFlagTopBarDeprecateDisplayOptionsRoduxModule (copy), SetGamepadMenuOpenModule (copy), FFlagTopBarSignalizeKeepOutAreas (copy), SetKeepOutAreaModule (copy)
 	return {
 		setGamepadMenuOpen = if FFlagTopBarDeprecateDisplayOptionsRoduxModule then nil else function(p1)
@@ -509,4 +502,8 @@ local v2 = RoactRoduxModule.UNSTABLE_connect2(nil, function(Callback)
 	}
 end)(MenuIcon)
 
-return if EnableReferralRewardTooltip then WithReferralRewardTooltipInfoModule(v2) else v2
+if EnableReferralRewardTooltip then
+	return WithReferralRewardTooltipInfoModule(v1)
+else
+	return v1
+end

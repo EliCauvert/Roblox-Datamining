@@ -1,4 +1,7 @@
-﻿local CollectionService = game:GetService("CollectionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local CollectionService = game:GetService("CollectionService")
 local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -12,7 +15,7 @@ local PrereqTests = {
 	ValidationEnumsModule.ValidationModule.CurveAnimDataAvailable
 }
 
-local function _(Text: string): boolean
+local function isTimeStamp(Text: string): boolean --[[ Line: 20 | Recovered 1 call inlined by the compiler ]]
 	return #Text <= 30 and string.match(Text, "^[0-9]+$") ~= nil
 end
 
@@ -22,17 +25,17 @@ return {
 	expectedFailures = {},
 	prereqTests = PrereqTests,
 	run = function(p1, p2)
-		-- upvalues: CollectionService (copy), ErrorSourceStringsModule (copy)
-		for _, curveAnimation in p2.curveAnimations do
-			local List = nil
-			for _, child in curveAnimation:GetChildren() do
-				local Descendants = child:GetDescendants()
-				table.insert(Descendants, child)
+		-- upvalues: CollectionService (copy), ErrorSourceStringsModule (copy), isTimeStamp (copy)
+		local List = nil
+		for _, CurveAnimation in p2.curveAnimations do
+			for _, Child in CurveAnimation:GetChildren() do
+				local Descendants = Child:GetDescendants()
+				table.insert(Descendants, Child)
 				List = {}
 				
-				for _, descendant in Descendants do
-					if #CollectionService:GetTags(descendant) > 0 then
-						table.insert(List, descendant:GetFullName())
+				for _, Descendant in Descendants do
+					if #CollectionService:GetTags(Descendant) > 0 then
+						table.insert(List, Descendant:GetFullName())
 					end
 				end
 				if #List > 0 then
@@ -40,14 +43,14 @@ return {
 					break
 				end
 			end
-			local Tags = CollectionService:GetTags(curveAnimation)
+			local Tags = CollectionService:GetTags(CurveAnimation)
 			local CountTags = #Tags
 			
 			if CountTags > 0 then
-				if CountTags <= 1 then
-					local Text: string = Tags[1]
+				if not (CountTags > 1) then
+					local Tag: string = Tags[1]
 					
-					if #Text <= 30 and string.match(Text, "^[0-9]+$") ~= nil then
+					if isTimeStamp(Tag) then
 						continue
 					end
 				end

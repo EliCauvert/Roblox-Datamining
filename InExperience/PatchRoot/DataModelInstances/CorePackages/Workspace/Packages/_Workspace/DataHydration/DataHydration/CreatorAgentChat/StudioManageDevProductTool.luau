@@ -1,9 +1,12 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local HttpService = game:GetService("HttpService")
 local FFlagBuildExperienceRemoveDevProductPriceCap = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagBuildExperienceRemoveDevProductPriceCap
 local _ = require(script.Parent.types)
 local FFlagCreatorAgentChatMonetizationToolHelpersModule = require(script.Parent.FFlagCreatorAgentChatMonetizationToolHelpers)
 local MonetizationClientToolModule = if FFlagCreatorAgentChatMonetizationToolHelpersModule then require(script.Parent.monetizationClientTool) else nil
-local config = {
+local Set = {
 	create = true,
 	list = true,
 	update = true,
@@ -11,12 +14,12 @@ local config = {
 	deactivate = true
 }
 
-local function _(Text: string): boolean
+local function valueLooksLikeToolName(Text: string): boolean --[[ Line: 63 | Recovered 2 calls inlined by the compiler ]]
 	return typeof(Text) == "string" and string.lower(Text) == "manage_developer_product"
 end
 
 local function toolCallLooksLikeRequest(ToolCall)
-	-- upvalues: FFlagCreatorAgentChatMonetizationToolHelpersModule (copy), MonetizationClientToolModule (copy)
+	-- upvalues: FFlagCreatorAgentChatMonetizationToolHelpersModule (copy), MonetizationClientToolModule (copy), valueLooksLikeToolName (copy)
 	if FFlagCreatorAgentChatMonetizationToolHelpersModule then
 		return MonetizationClientToolModule.toolCallLooksLikeRequest(ToolCall, "manage_developer_product")
 	end
@@ -32,20 +35,20 @@ local function toolCallLooksLikeRequest(ToolCall)
 				return false
 			end
 			local Name: string = RawInput.name
-			local IsManageDeveloperProduct: boolean = typeof(Name) == "string" and string.lower(Name) == "manage_developer_product"
+			local ValueLooksLikeToolNameResult: boolean = valueLooksLikeToolName(Name)
 			
-			if not IsManageDeveloperProduct then
+			if not ValueLooksLikeToolNameResult then
 				local ToolName: string = RawInput.toolName
-				IsManageDeveloperProduct = typeof(ToolName) == "string" and string.lower(ToolName) == "manage_developer_product"
+				ValueLooksLikeToolNameResult = valueLooksLikeToolName(ToolName)
 			end
-			return IsManageDeveloperProduct
+			return ValueLooksLikeToolNameResult
 		end
 	end
 	return true
 end
 
-local _ = function(p1)
-	local Number: number? = tonumber(p1)
+local function parseInteger(ImageAssetId) --[[ Line: 84 | Recovered 3 calls inlined by the compiler ]]
+	local Number: number? = tonumber(ImageAssetId)
 	
 	return if Number == nil or Number % 1 ~= 0 then nil else Number
 end
@@ -55,9 +58,9 @@ local function hasPersistedToolResult(ToolCall): boolean
 	if ToolCall.content == nil then
 		return false
 	end
-	for _, value in ToolCall.content do
-		if value.type == "content" and value.content ~= nil then
-			local Content = value.content
+	for _, Value in ToolCall.content do
+		if Value.type == "content" and Value.content ~= nil then
+			local Content = Value.content
 			
 			if Content.type == "text" and typeof(Content.text) == "string" then
 				local Success, Result = pcall(HttpService.JSONDecode, HttpService, Content.text)
@@ -110,25 +113,25 @@ return {
 		end
 		local List = {}
 		
-		for toolCall in p1.toolCalls do
-			table.insert(List, toolCall)
+		for ToolCall in p1.toolCalls do
+			table.insert(List, ToolCall)
 		end
 		table.sort(List)
-		local ToolCall = nil
+		local ToolCall1 = nil
 		
-		for _, value in List do
-			if not p2 or not p2[value] then
-				ToolCall = p1.toolCalls[value]
+		for _, Value in List do
+			if not p2 or not p2[Value] then
+				ToolCall1 = p1.toolCalls[Value]
 				
-				if (ToolCall.status == nil or ToolCall.status == "pending" or ToolCall.status == "in_progress") and not hasPersistedToolResult(ToolCall) and toolCallLooksLikeRequest(ToolCall) then
-					return value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
+				if (ToolCall1.status == nil or ToolCall1.status == "pending" or ToolCall1.status == "in_progress") and not hasPersistedToolResult(ToolCall1) and toolCallLooksLikeRequest(ToolCall1) then
+					return Value, ToolCall1.rawInput, ToolCall1.turnId, ToolCall1.referenceId
 				end
 			end
 		end
 		return nil, nil, nil, nil
 	end,
 	parseManageDevProductInput = function(p3)
-		-- upvalues: config (copy), FFlagBuildExperienceRemoveDevProductPriceCap (copy)
+		-- upvalues: Set (copy), FFlagBuildExperienceRemoveDevProductPriceCap (copy), parseInteger (copy)
 		if typeof(p3) ~= "table" then
 			return nil
 		end
@@ -139,57 +142,58 @@ return {
 		end
 		local Lowered = string.lower(Action)
 		
-		if not config[Lowered] then
+		if not Set[Lowered] then
 			return nil
 		end
-		local config1 = { action = Lowered }
+		local Data = { action = Lowered }
 		
 		if typeof(p3.name) == "string" then
-			config1.name = p3.name
+			Data.name = p3.name
 		end
 		if typeof(p3.description) == "string" then
-			config1.description = p3.description
+			Data.description = p3.description
 		end
 		if p3.priceInRobux ~= nil then
-			local Number: number? = tonumber(p3.priceInRobux)
-			local Number1 = if Number == nil or Number % 1 ~= 0 then nil else Number
+			local ParseIntegerResult = parseInteger(p3.priceInRobux)
 			
-			if Number1 == nil or Number1 < 1 or not FFlagBuildExperienceRemoveDevProductPriceCap and Number1 > 100 then
+			if ParseIntegerResult == nil or ParseIntegerResult < 1 or not FFlagBuildExperienceRemoveDevProductPriceCap and ParseIntegerResult > 100 then
 				return nil
 			end
-			config1.priceInRobux = Number1
+			Data.priceInRobux = ParseIntegerResult
 		end
-		local Number: number? = tonumber(p3.productId)
-		local Number2 = if Number == nil or Number % 1 ~= 0 then nil else Number
+		local ParseIntegerResult1 = parseInteger(p3.productId)
 		
-		if Number2 ~= nil then
-			config1.productId = Number2
+		if ParseIntegerResult1 ~= nil then
+			Data.productId = ParseIntegerResult1
 		end
 		if p3.imageAssetId ~= nil then
-			local Number3: number? = tonumber(p3.imageAssetId)
-			local Number31 = if Number3 == nil or Number3 % 1 ~= 0 then nil else Number3
+			local ParseIntegerResult = parseInteger(p3.imageAssetId)
 			
-			if Number31 == nil or Number31 < 1 or Lowered ~= "create" then
+			if ParseIntegerResult == nil or ParseIntegerResult < 1 or Lowered ~= "create" then
 				return nil
 			end
-			config1.imageAssetId = Number31
+			Data.imageAssetId = ParseIntegerResult
 		end
 		if Lowered == "create" then
-			if config1.name == nil or config1.name == "" or config1.priceInRobux == nil then
+			if Data.name == nil or Data.name == "" or Data.priceInRobux == nil then
 				return nil
 			end
 		elseif Lowered == "update" then
-			if config1.productId == nil or config1.name == nil and config1.description == nil and config1.priceInRobux == nil then
+			if Data.productId == nil or Data.name == nil and Data.description == nil and Data.priceInRobux == nil then
 				return nil
 			end
-		elseif (Lowered == "activate" or Lowered == "deactivate") and config1.productId == nil then
+		elseif (Lowered == "activate" or Lowered == "deactivate") and Data.productId == nil then
 			return nil
 		end
-		return config1
+		return Data
 	end,
 	getActionKind = function(p3)
 		-- upvalues: FFlagCreatorAgentChatMonetizationToolHelpersModule (copy), MonetizationClientToolModule (copy)
-		return if FFlagCreatorAgentChatMonetizationToolHelpersModule then MonetizationClientToolModule.getActionKind(p3) elseif p3 == "list" then "read" else "mutation"
+		if FFlagCreatorAgentChatMonetizationToolHelpersModule then
+			return MonetizationClientToolModule.getActionKind(p3)
+		else
+			return if p3 == "list" then "read" else "mutation"
+		end
 	end,
 	formatResultContent = function(p3)
 		-- upvalues: FFlagCreatorAgentChatMonetizationToolHelpersModule (copy), MonetizationClientToolModule (copy), HttpService (copy)
@@ -223,14 +227,18 @@ return {
 	end,
 	formatRejectionContent = function(Action, FeedbackText)
 		-- upvalues: FFlagCreatorAgentChatMonetizationToolHelpersModule (copy), MonetizationClientToolModule (copy), HttpService (copy)
-		return if FFlagCreatorAgentChatMonetizationToolHelpersModule then MonetizationClientToolModule.formatRejectionContent(Action, FeedbackText) else {
-			text = HttpService:JSONEncode({
-				status = "cancelled",
-				accepted = false,
-				message = "The creator declined the change.",
-				action = Action,
-				feedbackText = FeedbackText
-			})
-		}
+		if FFlagCreatorAgentChatMonetizationToolHelpersModule then
+			return MonetizationClientToolModule.formatRejectionContent(Action, FeedbackText)
+		else
+			return {
+				text = HttpService:JSONEncode({
+					status = "cancelled",
+					accepted = false,
+					message = "The creator declined the change.",
+					action = Action,
+					feedbackText = FeedbackText
+				})
+			}
+		end
 	end
 }

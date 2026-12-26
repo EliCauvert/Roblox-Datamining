@@ -1,4 +1,7 @@
-﻿local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
 local Parent = MomentsCreationFlow.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local DashModule = require(Parent.Dash)
@@ -87,8 +90,6 @@ return function(p1)
 		-- upvalues: UseStateResult3 (copy), UseStateResult2_2 (copy), UseAudioPlaybackResult (copy)
 		if UseStateResult3 and UseStateResult3 == p2 then
 			UseStateResult2_2(nil)
-			
-			return
 		else
 			UseStateResult2_2(p2)
 			UseAudioPlaybackResult.playback.play()
@@ -109,103 +110,105 @@ return function(p1)
 		-- upvalues: p1 (copy)
 		if p1.musicEdit then
 			p1.onMusicUpdate({ assetId = p1.musicEdit.assetId, startTime = StartTime })
-			
-			return
 		end
 	end, { p1.musicEdit, p1.onMusicUpdate })
 	
-	return if UseStateResult1 then ReactModule.createElement(MusicEditorModule, {
-		playbackController = p1.playbackController,
-		musicEdit = p1.musicEdit,
-		onBack = UseCallbackResult2,
-		onStartTimeChanged = UseCallbackResult6,
-		onDone = UseCallbackResult3
-	}) else ReactModule.createElement(View, {
-		tag = "align-x-center align-y-top anchor-bottom-center bg-surface-100 col gap-small position-bottom-center radius-medium size-full-0",
-		ZIndex = 5,
-		onActivated = function() end,
-		Size = UDim2.fromScale(1, 0.6666666666666666),
-		stateLayer = {
-			affordance = FoundationModule.Enums.StateLayerAffordance.None
-		}
-	}, {
-		Padding = ReactModule.createElement("UIPadding", {
-			PaddingTop = UDim.new(0, UseTokensResult.Padding.Medium),
-			PaddingLeft = UDim.new(0, (math.max(UseDeviceInsetsResult.left, UseTokensResult.Padding.XLarge))),
-			PaddingRight = UDim.new(0, (math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.XLarge)))
-		}),
-		ModalHeaderBar = ReactModule.createElement(View, {
-			LayoutOrder = 1,
-			tag = "align-x-center align-y-center auto-y flex-between row size-full-0"
+	if UseStateResult1 then
+		return ReactModule.createElement(MusicEditorModule, {
+			playbackController = p1.playbackController,
+			musicEdit = p1.musicEdit,
+			onBack = UseCallbackResult2,
+			onStartTimeChanged = UseCallbackResult6,
+			onDone = UseCallbackResult3
+		})
+	else
+		return ReactModule.createElement(View, {
+			tag = "align-x-center align-y-top anchor-bottom-center bg-surface-100 col gap-small position-bottom-center radius-medium size-full-0",
+			ZIndex = 5,
+			onActivated = function() end,
+			Size = UDim2.fromScale(1, 2 / 3),
+			stateLayer = {
+				affordance = FoundationModule.Enums.StateLayerAffordance.None
+			}
 		}, {
-			InspectTitle = ReactModule.createElement(Text, {
-				LayoutOrder = 1,
-				tag = "text-heading-small content-action-emphasis text-truncate-end text-align-x-left text-align-y-top auto-xy",
-				Text = UseContextResult.getLocalization(CreationFlowLocalizationModule.EditingCtaMusic)
+			Padding = ReactModule.createElement("UIPadding", {
+				PaddingTop = UDim.new(0, UseTokensResult.Padding.Medium),
+				PaddingLeft = UDim.new(0, (math.max(UseDeviceInsetsResult.left, UseTokensResult.Padding.XLarge))),
+				PaddingRight = UDim.new(0, (math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.XLarge)))
 			}),
-			CloseButton = ReactModule.createElement(View, {
-				tag = "auto-xy padding-medium radius-medium",
-				LayoutOrder = 2,
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				onActivated = UseCallbackResult1,
-				Position = UDim2.fromScale(0.5, 0.5)
+			ModalHeaderBar = ReactModule.createElement(View, {
+				LayoutOrder = 1,
+				tag = "align-x-center align-y-center auto-y flex-between row size-full-0"
 			}, {
-				CloseIcon = ReactModule.createElement(Icon, {
-					name = "icons/navigation/close",
-					ZIndex = 2,
+				InspectTitle = ReactModule.createElement(Text, {
+					LayoutOrder = 1,
+					tag = "text-heading-small content-action-emphasis text-truncate-end text-align-x-left text-align-y-top auto-xy",
+					Text = UseContextResult.getLocalization(CreationFlowLocalizationModule.EditingCtaMusic)
+				}),
+				CloseButton = ReactModule.createElement(View, {
+					tag = "auto-xy padding-medium radius-medium",
+					LayoutOrder = 2,
 					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.fromScale(0.5, 0.5),
-					style = UseTokensResult.Color.ActionEmphasis.Foreground
+					onActivated = UseCallbackResult1,
+					Position = UDim2.fromScale(0.5, 0.5)
+				}, {
+					CloseIcon = ReactModule.createElement(Icon, {
+						name = "icons/navigation/close",
+						ZIndex = 2,
+						AnchorPoint = Vector2.new(0.5, 0.5),
+						Position = UDim2.fromScale(0.5, 0.5),
+						style = UseTokensResult.Color.ActionEmphasis.Foreground
+					})
+				})
+			}),
+			SearchBar = ReactModule.createElement(View, {
+				LayoutOrder = 2,
+				tag = "align-x-center align-y-center col gap-small size-full-0 auto-y"
+			}, {
+				Input = ReactModule.createElement(TextInput, {
+					label = "",
+					LayoutOrder = 1,
+					iconLeading = MagnifyingGlass,
+					text = UseStateResult,
+					placeholder = UseContextResult.getLocalization(CreationFlowLocalizationModule.GeneralSearchPlaceholder),
+					onChanged = UseStateResult2,
+					onReturnPressed = UseCallbackResult5,
+					onFocusLost = UseCallbackResult5,
+					width = UDim.new(1, 0)
+				})
+			}),
+			ScrollView = ReactModule.createElement(ScrollView, {
+				LayoutOrder = 3,
+				tag = "align-x-left align-y-top col size-full",
+				flexItem = { FlexMode = Enum.UIFlexMode.Shrink },
+				layout = {
+					FillDirection = Enum.FillDirection.Vertical,
+					VerticalAlignment = Enum.VerticalAlignment.Top,
+					HorizontalAlignment = Enum.HorizontalAlignment.Center,
+					Padding = UDim.new(0, UseTokensResult.Gap.Small)
+				},
+				scroll = {
+					AutomaticCanvasSize = Enum.AutomaticSize.Y,
+					scrollBarVisibility = ScrollBarVisibility.None,
+					ScrollingDirection = Enum.ScrollingDirection.Y
+				}
+			}, if UseSelectorResult and #UseSelectorResult > 0 then DashModule.map(UseSelectorResult, function(Key, LayoutOrder)
+				-- upvalues: ReactModule (upval), MusicPreviewItemModule (upval), UseCallbackResult (copy), UseCallbackResult4 (copy), UseStateResult3 (copy), UseAudioPlaybackResult (copy)
+				return ReactModule.createElement(MusicPreviewItemModule, {
+					key = Key,
+					layoutOrder = LayoutOrder,
+					musicAssetId = Key,
+					onMusicSelected = UseCallbackResult,
+					togglePreviewMusic = UseCallbackResult4,
+					progress = if UseStateResult3 == Key then UseAudioPlaybackResult.timeline.elapsed / UseAudioPlaybackResult.timeline.duration else nil,
+					isPreviewing = UseStateResult3 == Key
+				})
+			end) else {
+				NoResults = ReactModule.createElement(Text, {
+					tag = "text-body-medium content-action-emphasis text-align-x-center",
+					Text = UseContextResult.getLocalization(CreationFlowLocalizationModule.MusicNoResults)
 				})
 			})
-		}),
-		SearchBar = ReactModule.createElement(View, {
-			LayoutOrder = 2,
-			tag = "align-x-center align-y-center col gap-small size-full-0 auto-y"
-		}, {
-			Input = ReactModule.createElement(TextInput, {
-				label = "",
-				LayoutOrder = 1,
-				iconLeading = MagnifyingGlass,
-				text = UseStateResult,
-				placeholder = UseContextResult.getLocalization(CreationFlowLocalizationModule.GeneralSearchPlaceholder),
-				onChanged = UseStateResult2,
-				onReturnPressed = UseCallbackResult5,
-				onFocusLost = UseCallbackResult5,
-				width = UDim.new(1, 0)
-			})
-		}),
-		ScrollView = ReactModule.createElement(ScrollView, {
-			LayoutOrder = 3,
-			tag = "align-x-left align-y-top col size-full",
-			flexItem = { FlexMode = Enum.UIFlexMode.Shrink },
-			layout = {
-				FillDirection = Enum.FillDirection.Vertical,
-				VerticalAlignment = Enum.VerticalAlignment.Top,
-				HorizontalAlignment = Enum.HorizontalAlignment.Center,
-				Padding = UDim.new(0, UseTokensResult.Gap.Small)
-			},
-			scroll = {
-				AutomaticCanvasSize = Enum.AutomaticSize.Y,
-				scrollBarVisibility = ScrollBarVisibility.None,
-				ScrollingDirection = Enum.ScrollingDirection.Y
-			}
-		}, if UseSelectorResult and #UseSelectorResult > 0 then DashModule.map(UseSelectorResult, function(Key, LayoutOrder)
-			-- upvalues: ReactModule (upval), MusicPreviewItemModule (upval), UseCallbackResult (copy), UseCallbackResult4 (copy), UseStateResult3 (copy), UseAudioPlaybackResult (copy)
-			return ReactModule.createElement(MusicPreviewItemModule, {
-				key = Key,
-				layoutOrder = LayoutOrder,
-				musicAssetId = Key,
-				onMusicSelected = UseCallbackResult,
-				togglePreviewMusic = UseCallbackResult4,
-				progress = if UseStateResult3 == Key then UseAudioPlaybackResult.timeline.elapsed / UseAudioPlaybackResult.timeline.duration else nil,
-				isPreviewing = UseStateResult3 == Key
-			})
-		end) else {
-			NoResults = ReactModule.createElement(Text, {
-				tag = "text-body-medium content-action-emphasis text-align-x-center",
-				Text = UseContextResult.getLocalization(CreationFlowLocalizationModule.MusicNoResults)
-			})
 		})
-	})
+	end
 end

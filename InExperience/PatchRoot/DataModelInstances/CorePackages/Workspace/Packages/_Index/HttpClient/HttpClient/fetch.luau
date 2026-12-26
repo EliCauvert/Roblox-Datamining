@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local _ = require(script.Parent.types)
 local CreateRequestModule = require(script.Parent.createRequest)
 local CreateRequestInternalNetworkModule = require(script.Parent.createRequestInternalNetwork)
 local WithRetryModule = require(script.Parent.withRetry)
@@ -8,7 +11,7 @@ local IsSuccessFunction = require(script.Parent.httpStatus).isSuccess
 local StatusCodeActionsModule = require(script.Parent.statusCodeActions)
 local v1 = nil
 
-local function _()
+local function defaultNetwork() --[[ Line: 16 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: v1 (ref), WithRetryModule (copy), CreateRequestInternalNetworkModule (copy)
 	if v1 == nil then
 		v1 = WithRetryModule(CreateRequestInternalNetworkModule())
@@ -16,8 +19,8 @@ local function _()
 	return v1
 end
 
-local _ = function(p1)
-	-- upvalues: WithRetryModule (copy), CreateRequestInternalNetworkModule (copy), v1 (ref)
+local function pickNetwork(p1)
+	-- upvalues: WithRetryModule (copy), CreateRequestInternalNetworkModule (copy), v1 (ref), defaultNetwork (copy)
 	local Network = p1.network
 	
 	if typeof(p1.retry) == "table" then
@@ -29,17 +32,18 @@ local _ = function(p1)
 	if p1.retry == false then
 		return CreateRequestInternalNetworkModule()
 	end
-	if v1 == nil then
-		v1 = WithRetryModule(CreateRequestInternalNetworkModule())
-	end
-	return v1
+	return defaultNetwork()
 end
 
 local function asBuffer(ResponseBody)
-	return if typeof(ResponseBody) == "buffer" then ResponseBody else buffer.fromstring(ResponseBody or "")
+	if typeof(ResponseBody) == "buffer" then
+		return ResponseBody
+	else
+		return buffer.fromstring(ResponseBody or "")
+	end
 end
 
-local _ = function(p1)
+local function buildProtobufDecoder(p1)
 	-- upvalues: IsSuccessFunction (copy), asBuffer (copy)
 	return function(p2)
 		-- upvalues: IsSuccessFunction (upval), p1 (copy), asBuffer (upval)
@@ -51,29 +55,31 @@ local _ = function(p1)
 	end
 end
 
-local _ = function(List)
+local function resolveStatusCodeActions(StatusCodeActions) --[[ Line: 55 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: StatusCodeActionsModule (copy)
 	local SnapshotResult = StatusCodeActionsModule.snapshot()
 	
 	if SnapshotResult == nil then
-		return List
+		return StatusCodeActions
 	end
-	if List ~= nil then
-		for i, value in List do
-			SnapshotResult[i] = value
+	if StatusCodeActions ~= nil then
+		for i, StatusCodeAction in StatusCodeActions do
+			SnapshotResult[i] = StatusCodeAction
 		end
 	end
 	return SnapshotResult
 end
 
 return function(p1)
-	-- upvalues: EncodersModule (copy), IsSuccessFunction (copy), asBuffer (copy), DecodersModule (copy), CreateRequestModule (copy), WithRetryModule (copy), CreateRequestInternalNetworkModule (copy), v1 (ref), StatusCodeActionsModule (copy)
+	-- upvalues: EncodersModule (copy), IsSuccessFunction (copy), asBuffer (copy), DecodersModule (copy), CreateRequestModule (copy), WithRetryModule (copy), CreateRequestInternalNetworkModule (copy), v1 (ref), StatusCodeActionsModule (copy), defaultNetwork (copy), resolveStatusCodeActions (copy)
+	local ResponseEncoding = p1.responseEncoding or "json"
 	local XProtobuf = if (p1.requestEncoding or "json") == "protobuf" then EncodersModule.encodeRaw("application/x-protobuf") else nil
+	local DecodeLegacyJsonResult = nil
 	
-	if (p1.responseEncoding or "json") == "protobuf" then
+	if ResponseEncoding == "protobuf" then
 		local DecodeFunction = p1.decode
 		
-		local function DecodeLegacyJsonResult(p2)
+		DecodeLegacyJsonResult = function(p2)
 			-- upvalues: IsSuccessFunction (upval), DecodeFunction (copy), asBuffer (upval)
 			if IsSuccessFunction(p2.statusCode) then
 				return DecodeFunction(asBuffer(p2.responseBody)), nil, nil
@@ -82,9 +88,9 @@ return function(p1)
 			end
 		end
 	else
-		local DecodeLegacyJsonResult: (any) -> any = if p1.legacy then DecodersModule.decodeLegacyJson(p1.decode) else DecodersModule.decodeJson(p1.decode)
+		DecodeLegacyJsonResult = if p1.legacy then DecodersModule.decodeLegacyJson(p1.decode) else DecodersModule.decodeJson(p1.decode)
 	end
-	local t = {}
+	local T = {}
 	local Network = p1.network
 	local WithRetryModuleResult = nil
 	
@@ -94,40 +100,25 @@ return function(p1)
 		if p1.retry == false then
 			WithRetryModuleResult = CreateRequestInternalNetworkModule()
 		else
-			if v1 == nil then
-				v1 = WithRetryModule(CreateRequestInternalNetworkModule())
-			end
-			WithRetryModuleResult = v1
+			WithRetryModuleResult = defaultNetwork()
 		end
 	else
 		WithRetryModuleResult = Network
 	end
-	t.networkImpl = WithRetryModuleResult
-	t.method = p1.method
-	t.url = p1.url
-	t.body = p1.body
-	t.headers = p1.headers
-	t.encode = XProtobuf
-	t.decode = DecodeLegacyJsonResult
-	t.analyticsKey = p1.analyticsKey
-	t.analytics = p1.analytics
+	T.networkImpl = WithRetryModuleResult
+	T.method = p1.method
+	T.url = p1.url
+	T.body = p1.body
+	T.headers = p1.headers
+	T.encode = XProtobuf
+	T.decode = DecodeLegacyJsonResult
+	T.analyticsKey = p1.analyticsKey
+	T.analytics = p1.analytics
 	local StatusCodeActions = p1.statusCodeActions
-	local SnapshotResult = StatusCodeActionsModule.snapshot()
-	local StatusCodeActions1 = nil
+	local ResolveStatusCodeActionsResult = resolveStatusCodeActions(StatusCodeActions)
+	T.statusCodeActions = ResolveStatusCodeActionsResult
+	T.onMessage = p1.onMessage
+	T.priority = p1.priority
 	
-	if SnapshotResult == nil then
-		StatusCodeActions1 = StatusCodeActions
-	else
-		if StatusCodeActions ~= nil then
-			for i, statusCodeAction in StatusCodeActions do
-				SnapshotResult[i] = statusCodeAction
-			end
-		end
-		StatusCodeActions1 = SnapshotResult
-	end
-	t.statusCodeActions = StatusCodeActions1
-	t.onMessage = p1.onMessage
-	t.priority = p1.priority
-	
-	return CreateRequestModule(t)
+	return CreateRequestModule(T)
 end

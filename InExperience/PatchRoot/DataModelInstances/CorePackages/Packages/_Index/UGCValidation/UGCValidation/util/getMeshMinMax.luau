@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local PcallDeferredModule = require(Parent.util.pcallDeferred)
@@ -27,8 +30,8 @@ local function getBoundsInfo(List, Scale)
 	local v1 = nil
 	local v2 = nil
 	
-	for _, value in pairs(List) do
-		local ScaledScale = if Scale then value * Scale else value
+	for _, Value in pairs(List) do
+		local ScaledScale = if Scale then Value * Scale else Value
 		v1, v11 = CalculateMinMaxModule(v1, v2, ScaledScale, ScaledScale)
 	end
 	return v1, v2

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
+
+local Parent = script:FindFirstAncestor("SplitPane").Parent
 local SharedFlagsModule = require(Parent.SharedFlags)
 local AppSplitViewModule = require(Parent.AppSplitView)
 local SplitPaneSlot = AppSplitViewModule.Enums.SplitPaneSlot
@@ -7,7 +10,7 @@ local FFlagSplitPaneVariantDefaultCollapsed = SharedFlagsModule.FFlagSplitPaneVa
 local FFlagSplitPaneVariantAvatarOnHomeOnly = SharedFlagsModule.FFlagSplitPaneVariantAvatarOnHomeOnly
 local FFlagSplitPaneVariantCollapsedAutoOpen = SharedFlagsModule.FFlagSplitPaneVariantCollapsedAutoOpen
 local FFlagSplitPaneAvatarOnlyAlwaysExpanded = SharedFlagsModule.FFlagSplitPaneAvatarOnlyAlwaysExpanded
-local config = {
+local DefaultOpenInfo = {
 	name = "DefaultOpen",
 	defaultOpen = true,
 	autoExpandOnSupportOpen = true,
@@ -16,7 +19,7 @@ local config = {
 	profileSupportSlotEligibleWhenCollapsed = true,
 	educationModal = true
 }
-local config1 = {
+local DefaultCollapsedInfo = {
 	name = "DefaultCollapsed",
 	defaultOpen = false,
 	autoExpandOnSupportOpen = false,
@@ -25,7 +28,7 @@ local config1 = {
 	profileSupportSlotEligibleWhenCollapsed = false,
 	educationModal = true
 }
-local config2 = {
+local AvatarOnHomeOnlyInfo = {
 	name = "AvatarOnHomeOnly",
 	defaultOpen = true,
 	autoExpandOnSupportOpen = true,
@@ -34,7 +37,7 @@ local config2 = {
 	profileSupportSlotEligibleWhenCollapsed = true,
 	educationModal = true
 }
-local config3 = {
+local CollapsedAutoOpenInfo = {
 	name = "CollapsedAutoOpen",
 	defaultOpen = false,
 	autoExpandOnSupportOpen = true,
@@ -44,107 +47,106 @@ local config3 = {
 	educationModal = false
 }
 local Flag = false
-local config4 = config
+local DefaultOpenInfo1 = DefaultOpenInfo
 
-local function _()
-	-- upvalues: config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), Flag (ref), config4 (ref)
-	local Config = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+local function resolveVariant()
+	-- upvalues: DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), Flag (ref), DefaultOpenInfo1 (ref)
+	local CollapsedAutoOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 	Flag = true
-	config4 = Config
+	DefaultOpenInfo1 = CollapsedAutoOpenInfo1
 	
-	return Config
+	return CollapsedAutoOpenInfo1
 end
 
 return {
 	getVariantConfig = function()
-		-- upvalues: Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref)
+		-- upvalues: Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref)
 		if not Flag then
 			Flag = true
-			config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+			DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 		end
-		return config4
+		return DefaultOpenInfo1
 	end,
 	isPaneCollapsedByDefault = function(): boolean
-		-- upvalues: Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref)
+		-- upvalues: Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref)
 		if not Flag then
 			Flag = true
-			config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+			DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 		end
-		return not config4.defaultOpen
+		return not DefaultOpenInfo1.defaultOpen
 	end,
 	shouldAutoExpandOnSupportOpen = function()
-		-- upvalues: Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref)
+		-- upvalues: Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref)
 		if not Flag then
 			Flag = true
-			config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+			DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 		end
-		return config4.autoExpandOnSupportOpen
+		return DefaultOpenInfo1.autoExpandOnSupportOpen
 	end,
 	isSupportPaneAlwaysExpanded = function(): boolean
-		-- upvalues: Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref)
+		-- upvalues: Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref)
 		if not Flag then
 			Flag = true
-			config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+			DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 		end
-		return not config4.supportSlotEligible
+		return not DefaultOpenInfo1.supportSlotEligible
 	end,
 	shouldCollapseOnSupportClose = function(): boolean
-		-- upvalues: Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref)
+		-- upvalues: Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref)
 		if not Flag then
 			Flag = true
-			config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+			DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 		end
-		return not config4.avatarOnHome
+		return not DefaultOpenInfo1.avatarOnHome
 	end,
 	shouldShowAvatarOnHome = function()
-		-- upvalues: Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref)
+		-- upvalues: Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref)
 		if not Flag then
 			Flag = true
-			config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+			DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 		end
-		return config4.avatarOnHome
+		return DefaultOpenInfo1.avatarOnHome
 	end,
 	isEducationModalEnabled = function()
-		-- upvalues: Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref)
+		-- upvalues: Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref)
 		if not Flag then
 			Flag = true
-			config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+			DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 		end
-		return config4.educationModal
+		return DefaultOpenInfo1.educationModal
 	end,
 	getGameDetailsSplitPaneEligibility = function()
-		-- upvalues: FFlagSplitPaneExperimentVariants (copy), Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref), SplitPaneSlot (copy)
+		-- upvalues: FFlagSplitPaneExperimentVariants (copy), Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref), SplitPaneSlot (copy)
 		if FFlagSplitPaneExperimentVariants then
 			if not Flag then
 				Flag = true
-				config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+				DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 			end
-			if not config4.supportSlotEligible then
+			if not DefaultOpenInfo1.supportSlotEligible then
 				return nil
 			end
 		end
 		return SplitPaneSlot.Support
 	end,
 	getProfileSplitPaneEligibility = function(Collapsed)
-		-- upvalues: FFlagSplitPaneExperimentVariants (copy), Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref), AppSplitViewModule (copy), SplitPaneSlot (copy)
+		-- upvalues: FFlagSplitPaneExperimentVariants (copy), Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref), AppSplitViewModule (copy), SplitPaneSlot (copy)
 		if FFlagSplitPaneExperimentVariants then
 			if not Flag then
 				Flag = true
-				config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+				DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 			end
-			local config5 = config4
+			local DefaultOpenInfo2 = DefaultOpenInfo1
 			
-			if not config5.supportSlotEligible then
+			if not DefaultOpenInfo2.supportSlotEligible then
 				return nil
-			elseif Collapsed == AppSplitViewModule.Enums.SupportPaneMode.Collapsed and not config5.profileSupportSlotEligibleWhenCollapsed then
+			elseif Collapsed == AppSplitViewModule.Enums.SupportPaneMode.Collapsed and not DefaultOpenInfo2.profileSupportSlotEligibleWhenCollapsed then
 				return nil
 			end
 		end
 		return SplitPaneSlot.Support
 	end,
 	getProfileRoutePresentation = function(Collapsed)
-		-- upvalues: FFlagSplitPaneExperimentVariants (copy), SplitPaneSlot (copy), Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref), AppSplitViewModule (copy)
-		local Support = nil
+		-- upvalues: FFlagSplitPaneExperimentVariants (copy), SplitPaneSlot (copy), Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref), AppSplitViewModule (copy)
 		if not FFlagSplitPaneExperimentVariants then
 			return {
 				rendersAboveSplitPane = false,
@@ -152,32 +154,35 @@ return {
 				rendersOverlay = Collapsed == nil
 			}
 		end
-		repeat
-			if Collapsed == nil then
-				Support = nil
-				continue
-			else
-				if FFlagSplitPaneExperimentVariants then
-					if not Flag then
-						Flag = true
-						config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
-					end
-					local config5 = config4
-					
-					if config5.supportSlotEligible then
-						if Collapsed == AppSplitViewModule.Enums.SupportPaneMode.Collapsed and not config5.profileSupportSlotEligibleWhenCollapsed then
-							Support = nil
-							break
-						end
-					else
-						Support = nil
-						break
-					end
+		local Support = nil
+		if Collapsed == nil then
+			Support = nil
+		else
+			local Flag1 = false
+			
+			if FFlagSplitPaneExperimentVariants then
+				if not Flag then
+					Flag = true
+					DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 				end
-				Support = SplitPaneSlot.Support
-				break
+				local DefaultOpenInfo2 = DefaultOpenInfo1
+				
+				if DefaultOpenInfo2.supportSlotEligible then
+					if Collapsed == AppSplitViewModule.Enums.SupportPaneMode.Collapsed and not DefaultOpenInfo2.profileSupportSlotEligibleWhenCollapsed then
+						Support = nil
+					else
+						Flag1 = true
+					end
+				else
+					Support = nil
+				end
+			else
+				Flag1 = true
 			end
-		until true
+			if Flag1 then
+				Support = SplitPaneSlot.Support
+			end
+		end
 		local HasSupport = Support ~= nil
 		local NoHasSupport = not HasSupport
 		
@@ -187,16 +192,16 @@ return {
 			if Collapsed ~= nil then
 				if not Flag then
 					Flag = true
-					config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+					DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 				end
-				NoHasSupport = not config4.defaultOpen
+				NoHasSupport = not DefaultOpenInfo1.defaultOpen
 				
 				if NoHasSupport then
 					if not Flag then
 						Flag = true
-						config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+						DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 					end
-					NoHasSupport = not config4.autoExpandOnSupportOpen
+					NoHasSupport = not DefaultOpenInfo1.autoExpandOnSupportOpen
 				end
 			end
 		end
@@ -207,56 +212,61 @@ return {
 		}
 	end,
 	getExperienceDetailSplitPaneEligibility = function()
-		-- upvalues: FFlagSplitPaneExperimentVariants (copy), FFlagSplitPaneAvatarOnlyAlwaysExpanded (copy), Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref), SplitPaneSlot (copy)
+		-- upvalues: FFlagSplitPaneExperimentVariants (copy), FFlagSplitPaneAvatarOnlyAlwaysExpanded (copy), Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref), SplitPaneSlot (copy)
 		if FFlagSplitPaneExperimentVariants and not FFlagSplitPaneAvatarOnlyAlwaysExpanded then
 			if not Flag then
 				Flag = true
-				config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+				DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 			end
-			if not config4.supportSlotEligible then
+			if not DefaultOpenInfo1.supportSlotEligible then
 				return nil
 			end
 		end
 		return SplitPaneSlot.Support
 	end,
 	getDevStoreSeeAllSplitPaneEligibility = function()
-		-- upvalues: FFlagSplitPaneExperimentVariants (copy), Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref), SplitPaneSlot (copy)
+		-- upvalues: FFlagSplitPaneExperimentVariants (copy), Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref), SplitPaneSlot (copy)
 		if FFlagSplitPaneExperimentVariants then
 			if not Flag then
 				Flag = true
-				config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+				DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 			end
-			if not config4.supportSlotEligible then
+			if not DefaultOpenInfo1.supportSlotEligible then
 				return nil
 			end
 		end
 		return SplitPaneSlot.Support
 	end,
 	getBadgesSeeAllSplitPaneEligibility = function()
-		-- upvalues: FFlagSplitPaneExperimentVariants (copy), Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref), SplitPaneSlot (copy)
+		-- upvalues: FFlagSplitPaneExperimentVariants (copy), Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref), SplitPaneSlot (copy)
 		if FFlagSplitPaneExperimentVariants then
 			if not Flag then
 				Flag = true
-				config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+				DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 			end
-			if not config4.supportSlotEligible then
+			if not DefaultOpenInfo1.supportSlotEligible then
 				return nil
 			end
 		end
 		return SplitPaneSlot.Support
 	end,
 	getLeaderboardSeeAllSplitPaneEligibility = function()
-		-- upvalues: FFlagSplitPaneExperimentVariants (copy), Flag (ref), config (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), config3 (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), config2 (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), config1 (copy), config4 (ref), SplitPaneSlot (copy)
+		-- upvalues: FFlagSplitPaneExperimentVariants (copy), Flag (ref), DefaultOpenInfo (copy), FFlagSplitPaneVariantCollapsedAutoOpen (copy), CollapsedAutoOpenInfo (copy), FFlagSplitPaneVariantAvatarOnHomeOnly (copy), AvatarOnHomeOnlyInfo (copy), FFlagSplitPaneVariantDefaultCollapsed (copy), DefaultCollapsedInfo (copy), DefaultOpenInfo1 (ref), SplitPaneSlot (copy)
 		if FFlagSplitPaneExperimentVariants then
 			if not Flag then
 				Flag = true
-				config4 = if FFlagSplitPaneVariantCollapsedAutoOpen then config3 elseif FFlagSplitPaneVariantAvatarOnHomeOnly then config2 elseif FFlagSplitPaneVariantDefaultCollapsed then config1 else config
+				DefaultOpenInfo1 = if FFlagSplitPaneVariantCollapsedAutoOpen then CollapsedAutoOpenInfo elseif FFlagSplitPaneVariantAvatarOnHomeOnly then AvatarOnHomeOnlyInfo elseif FFlagSplitPaneVariantDefaultCollapsed then DefaultCollapsedInfo else DefaultOpenInfo
 			end
-			if not config4.supportSlotEligible then
+			if not DefaultOpenInfo1.supportSlotEligible then
 				return nil
 			end
 		end
 		return SplitPaneSlot.Support
 	end,
-	variantConfigs = { config, config1, config2, config3 }
+	variantConfigs = {
+		DefaultOpenInfo,
+		DefaultCollapsedInfo,
+		AvatarOnHomeOnlyInfo,
+		CollapsedAutoOpenInfo
+	}
 }

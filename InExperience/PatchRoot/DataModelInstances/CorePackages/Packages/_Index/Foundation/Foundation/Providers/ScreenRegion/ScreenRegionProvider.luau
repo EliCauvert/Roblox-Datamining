@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("Foundation").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("Foundation").Parent.React)
 local _ = require(script.Parent.ScreenRegion)
 local _ = require(script.Parent.ScreenRegionKind)
 local RegionPoliciesModule = require(script.Parent.regionPolicies)
@@ -7,19 +10,19 @@ local Context = ReactModule.createContext(nil)
 
 local function createManager(RegionPoliciesModule)
 	-- upvalues: ResolveRegionModule (copy)
-	local t = {}
+	local T = {}
 	local ClaimedAt = 0
 	
 	local function recompute(p1)
-		-- upvalues: t (copy), RegionPoliciesModule (copy), ResolveRegionModule (upval)
-		local Entry = t[p1]
+		-- upvalues: T (copy), RegionPoliciesModule (copy), ResolveRegionModule (upval)
+		local Entry = T[p1]
 		local RegionPoliciesModuleEntry = RegionPoliciesModule[p1]
 		
 		if Entry == nil or RegionPoliciesModuleEntry == nil then return end
 		local List = {}
 		
-		for _, value in Entry do
-			table.insert(List, value)
+		for _, Value in Entry do
+			table.insert(List, Value)
 		end
 		local ResolveRegionModuleResult = ResolveRegionModule(List, RegionPoliciesModuleEntry)
 		
@@ -41,9 +44,9 @@ local function createManager(RegionPoliciesModule)
 	
 	return {
 		register = function(Key, Id, Kind, OnChange)
-			-- upvalues: t (copy)
-			local Entry = t[Key] or {}
-			t[Key] = Entry
+			-- upvalues: T (copy)
+			local Entry = T[Key] or {}
+			T[Key] = Entry
 			Entry[Id] = {
 				isOpen = false,
 				isMounted = false,
@@ -55,8 +58,8 @@ local function createManager(RegionPoliciesModule)
 			}
 		end,
 		update = function(p2, p3, p4)
-			-- upvalues: t (copy), ClaimedAt (ref), recompute (copy)
-			local Entry = t[p2]
+			-- upvalues: T (copy), ClaimedAt (ref), recompute (copy)
+			local Entry = T[p2]
 			local Entry1 = if Entry then Entry[p3] else nil
 			
 			if Entry1 == nil then return end
@@ -76,8 +79,8 @@ local function createManager(RegionPoliciesModule)
 			recompute(p2)
 		end,
 		unregister = function(p2, Key)
-			-- upvalues: t (copy), recompute (copy)
-			local Entry = t[p2]
+			-- upvalues: T (copy), recompute (copy)
+			local Entry = T[p2]
 			
 			if Entry and Entry[Key] then
 				Entry[Key] = nil

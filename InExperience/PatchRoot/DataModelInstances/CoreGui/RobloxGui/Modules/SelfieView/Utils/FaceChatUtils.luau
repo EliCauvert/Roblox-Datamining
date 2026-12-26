@@ -1,12 +1,20 @@
-﻿local AvatarChatService = game:GetService("AvatarChatService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local AvatarChatService = game:GetService("AvatarChatService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local GetCamMicPermissionsModule = require(RobloxGui.Modules.Settings.getCamMicPermissions)
 local CorePackages = game:GetService("CorePackages")
 local Default = require(CorePackages.Workspace.Packages.PermissionsProtocol).PermissionsProtocol.default
 local GetFFlagAvatarChatServiceEnabledFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagAvatarChatServiceEnabled
 local DisableCameraOnSelfieViewForLowspecDevices = game:DefineFastFlag("DisableCameraOnSelfieViewForLowspecDevices", false)
-local IsCamEnabledForUserAndPlaceModule = if DisableCameraOnSelfieViewForLowspecDevices then require(RobloxGui.Modules.Settings.isCamEnabledForUserAndPlace) else function(): boolean
+
+local function IsCamEnabledForUserAndPlaceModule(): boolean
 	return true
+end
+
+if DisableCameraOnSelfieViewForLowspecDevices then
+	IsCamEnabledForUserAndPlaceModule = require(RobloxGui.Modules.Settings.isCamEnabledForUserAndPlace)
 end
 local FaceAnimatorService = game:GetService("FaceAnimatorService")
 local v1 = nil
@@ -40,7 +48,7 @@ local function GetPermissions()
 			userMicEligible = false
 		}
 	end
-	local config = {
+	local UserInfo = {
 		placeMicEnabled = AvatarChatService:IsEnabled(Result, Enum.AvatarChatServiceFeature.PlaceAudio),
 		userMicEnabled = AvatarChatService:IsEnabled(Result, Enum.AvatarChatServiceFeature.UserAudio),
 		userMicEligible = AvatarChatService:IsEnabled(Result, Enum.AvatarChatServiceFeature.UserAudioEligible),
@@ -49,12 +57,12 @@ local function GetPermissions()
 		userCamEligible = AvatarChatService:IsEnabled(Result, Enum.AvatarChatServiceFeature.UserVideoEligible)
 	}
 	
-	if DisableCameraOnSelfieViewForLowspecDevices and config.placeCamEnabled and config.userCamEligible and config.userCamEnabled and not IsCamEnabledForUserAndPlaceModule() then
-		config.userCamEnabled = false
+	if DisableCameraOnSelfieViewForLowspecDevices and UserInfo.placeCamEnabled and UserInfo.userCamEligible and UserInfo.userCamEnabled and not IsCamEnabledForUserAndPlaceModule() then
+		UserInfo.userCamEnabled = false
 	end
-	v1 = config
+	v1 = UserInfo
 	
-	return config
+	return UserInfo
 end
 
 local function getTrackerMode()

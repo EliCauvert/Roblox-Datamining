@@ -1,4 +1,7 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.Foundation)
@@ -44,8 +47,6 @@ local function createSduiTokensStore()
 			-- upvalues: FFlagLuaAppSduiFullTakeoverEnabled (upval), T (copy), getAppPageTokensSignal (copy)
 			if FFlagLuaAppSduiFullTakeoverEnabled and T ~= nil then
 				getAppPageTokensSignal(T, p1).setOverride(p2)
-				
-				return
 			end
 		end
 	}

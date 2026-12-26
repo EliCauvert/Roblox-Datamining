@@ -1,4 +1,7 @@
-﻿local ShareSheet = script:FindFirstAncestor("ShareSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local Parent = ShareSheet.Parent
 local LocalUserIdStore = require(Parent.LocalUserIdStore).LocalUserIdStore
 local SchoolInviteCandidatesModule = require(Parent.SchoolInviteCandidates)
@@ -21,8 +24,8 @@ return function()
 			local UserIds = {}
 			
 			if DataResult ~= nil then
-				for _, value in DataResult do
-					table.insert(UserIds, value.userId)
+				for _, Value in DataResult do
+					table.insert(UserIds, Value.userId)
 				end
 			end
 			return {

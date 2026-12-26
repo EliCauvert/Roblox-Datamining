@@ -1,4 +1,7 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -7,25 +10,25 @@ local Skeleton = FoundationModule.Skeleton
 local GetRbxThumbFunction = FoundationModule.Utility.getRbxThumb
 local UseImageLoadingStateModule = require(MomentsCommon.Hooks.useImageLoadingState)
 local MusicThumbnailIconSizeModule = require(MomentsCommon.Enums.MusicThumbnailIconSize)
-local config = {
+local Map = {
 	[MusicThumbnailIconSizeModule.Small] = 24,
 	[MusicThumbnailIconSizeModule.Large] = 40
 }
-local config1 = {
+local Map1 = {
 	[MusicThumbnailIconSizeModule.Small] = 2,
 	[MusicThumbnailIconSizeModule.Large] = 4
 }
 
 return function(p1)
-	-- upvalues: GetRbxThumbFunction (copy), FoundationModule (copy), UseImageLoadingStateModule (copy), config (copy), ReactModule (copy), Image (copy), config1 (copy), Skeleton (copy)
+	-- upvalues: GetRbxThumbFunction (copy), FoundationModule (copy), UseImageLoadingStateModule (copy), Map (copy), ReactModule (copy), Image (copy), Map1 (copy), Skeleton (copy)
 	local RbxThumb = GetRbxThumbFunction(FoundationModule.Enums.ThumbnailType.Asset, p1.assetId)
-	local Entry = config[p1.size]
+	local Entry = Map[p1.size]
 	
 	return ReactModule.createElement(Image, {
 		BackgroundTransparency = 1,
 		LayoutOrder = 1,
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		cornerRadius = UDim.new(0, config1[p1.size]),
+		cornerRadius = UDim.new(0, Map1[p1.size]),
 		Image = RbxThumb,
 		Position = UDim2.fromScale(0.5, 0.5),
 		ScaleType = Enum.ScaleType.Fit,

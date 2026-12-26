@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local ConstantsModule = require(ProfilePlatform.Common.Constants)
@@ -75,8 +78,6 @@ return function(p1)
 				itemId = tostring(p2)
 			})
 			UseProfileWrapperContextModuleResult.externalAnalytics.catalogAnalytics.clickCatalogItemFromProfile(UseMarketplaceAnalyticsContextModuleResult, p2, p3, tostring(EnumsModule.Components.CurrentlyWearing), p4)
-			
-			return
 		else
 			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.CatalogItemOpened)
 			UseProfileWrapperContextModuleResult.externalAnalytics.catalogAnalytics.clickCatalogItemFromProfile(UseMarketplaceAnalyticsContextModuleResult, p2, p3)
@@ -93,19 +94,19 @@ return function(p1)
 		-- upvalues: ConstantsModule (upval), Assets (copy), EnumsModule (upval)
 		local BundleDetails = p2[ConstantsModule.RODUX_KEY].BundleDetails or {}
 		local AssetDetails = p2[ConstantsModule.RODUX_KEY].AssetDetails or {}
-		local t = {}
-		local Count = 1
+		local T = {}
+		local Index = 1
 		
-		for _, asset in Assets do
-			local BundleDetail = if asset.itemType == EnumsModule.ItemTypes.Bundle then BundleDetails[tostring(asset.assetId)] else AssetDetails[tostring(asset.assetId)]
+		for _, Asset in Assets do
+			local BundleDetail = if Asset.itemType == EnumsModule.ItemTypes.Bundle then BundleDetails[tostring(Asset.assetId)] else AssetDetails[tostring(Asset.assetId)]
 			
 			if BundleDetail then
-				BundleDetail.itemType = asset.itemType
-				t[Count] = BundleDetail
-				Count += 1
+				BundleDetail.itemType = Asset.itemType
+				T[Index] = BundleDetail
+				Index += 1
 			end
 		end
-		return t
+		return T
 	end, { Assets })))
 	ReactModule.useEffect(function()
 		-- upvalues: Assets (copy), UseDispatchResult (copy), NetworkingCatalogModule (upval)

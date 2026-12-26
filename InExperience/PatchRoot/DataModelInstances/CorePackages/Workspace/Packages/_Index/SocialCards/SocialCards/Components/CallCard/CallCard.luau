@@ -1,4 +1,7 @@
-﻿local SocialCards = script:FindFirstAncestor("SocialCards")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local SocialCards = script:FindFirstAncestor("SocialCards")
 local Parent = SocialCards.Parent
 local FoundationModule = require(Parent.Foundation)
 local FFlagFriendsCallingDebugTraceLuaModule = require(Parent.FriendsCalling.FFlagFriendsCallingDebugTraceLua)
@@ -117,10 +120,12 @@ return function(p1)
 	local OnActivated: () -> () = if UseCallCardModuleResult.status == CallCardStatusModule.Ongoing then MapCallCardModuleResult.onActivated else UseResult4
 	
 	if FFlagFriendsCallingDebugTraceLuaModule and MapCallCardModuleResult.onActivated ~= nil and OnActivated ~= nil then
+		local Callback = OnActivated
+		
 		OnActivated = function()
-			-- upvalues: OnActivated (copy), UseResult4 (copy), UseResult1 (copy), UseResult (copy), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy), UseCallCardModuleResult5 (copy), ConversationId (copy), MapCallCardModuleResult (copy), UseCallCardModuleResult (copy), UseCallCardModuleResult3 (copy), UseCallCardModuleResult2 (copy), UseCallCardModuleResult4 (copy)
+			-- upvalues: Callback (copy), UseResult4 (copy), UseResult1 (copy), UseResult (copy), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy), UseCallCardModuleResult5 (copy), ConversationId (copy), MapCallCardModuleResult (copy), UseCallCardModuleResult (copy), UseCallCardModuleResult3 (copy), UseCallCardModuleResult2 (copy), UseCallCardModuleResult4 (copy)
 			LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallCard, FriendsCallingTelemetryEventModule.UserCallCardClicked, FriendsCallingTelemetryEventTypeModule.UserAction, CallId, {
-				branch = if OnActivated == UseResult4 then "openDialog" elseif OnActivated == UseResult1 then "answer" elseif OnActivated == UseResult then "expand" else "startCall",
+				branch = if Callback == UseResult4 then "openDialog" elseif Callback == UseResult1 then "answer" elseif Callback == UseResult then "expand" else "startCall",
 				cardSource = UseCallCardModuleResult5,
 				conversationId = ConversationId,
 				description = MapCallCardModuleResult.description,
@@ -134,7 +139,7 @@ return function(p1)
 				status = UseCallCardModuleResult.status,
 				title = MapCallCardModuleResult.title
 			})
-			OnActivated()
+			Callback()
 		end
 	end
 	return ReactModule.createElement(View, {

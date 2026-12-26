@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Players = game:GetService("Players")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
@@ -11,7 +14,7 @@ local BuildInspirationConstantsModule = require(script.Parent.BuildInspirationCo
 local BuildInspirationPageScopeFieldsModule = require(script.Parent.BuildInspirationPageScopeFields)
 local UsePageScopeRefFunction = SduiSharedUtilitiesModule.usePageScopeRef
 
-local function _(p1, p2, p3)
+local function usePageScopeFunction(p1, p2, p3)
 	-- upvalues: ReactModule (copy)
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), p3 (copy), p2 (copy)

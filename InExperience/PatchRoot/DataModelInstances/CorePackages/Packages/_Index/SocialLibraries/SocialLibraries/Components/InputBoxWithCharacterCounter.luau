@@ -1,4 +1,7 @@
-﻿local SocialLibraries = script:FindFirstAncestor("SocialLibraries")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local SocialLibraries = script:FindFirstAncestor("SocialLibraries")
 local DependenciesModule = require(SocialLibraries.dependencies)
 local Cryo = DependenciesModule.Cryo
 local Roact = DependenciesModule.Roact
@@ -51,8 +54,6 @@ function InputBoxWithCharacterCounter.init(p1)
 					p1:setState({ textBounds = TextBoundsAsync })
 				end
 			end)
-			
-			return
 		end
 	end
 end
@@ -89,6 +90,11 @@ function InputBoxWithCharacterCounter.render(p1)
 		ValidInputTextColor3 = p1.props.invalidInputTextColor3
 		ValidInputTextTransparency = p1.props.invalidInputTextTransparency
 	end
+	local JoinResult = Cryo.Dictionary.join(p1.props, {
+		inputText = p1.state.inputText,
+		textChangedCallback = p1.textChangedCallback
+	})
+	
 	return Roact.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
 		layout = Roact.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -107,10 +113,7 @@ function InputBoxWithCharacterCounter.render(p1)
 				ScaleType = Enum.ScaleType.Slice,
 				SliceCenter = Rect.new(3, 3, 4, 4)
 			}),
-			inputBox = Roact.createElement(CallbackInputBoxModule, (Cryo.Dictionary.join(p1.props, {
-				inputText = p1.state.inputText,
-				textChangedCallback = p1.textChangedCallback
-			})))
+			inputBox = Roact.createElement(CallbackInputBoxModule, JoinResult)
 		}),
 		characterCounter = Roact.createElement("Frame", {
 			BackgroundTransparency = 1,

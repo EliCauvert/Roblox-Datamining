@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
@@ -54,27 +57,27 @@ function InviteFriendsList.renderListEntries(p1)
 		})
 	}
 	
-	for i, friend in pairs(Friends) do
-		local Text1 = tostring(friend.Id)
+	for i, Friend in pairs(Friends) do
+		local Text1 = tostring(Friend.Id)
 		local InvitesStateEntry = p1.props.invitesState[Text1]
-		local PlayerSearchPredicateModuleResult = PlayerSearchPredicateModule(p1.state.searchText, friend.Username, friend.DisplayName)
+		local PlayerSearchPredicateModuleResult = PlayerSearchPredicateModule(p1.state.searchText, Friend.Username, Friend.DisplayName)
 		
 		if PlayerSearchPredicateModuleResult then
 			Count += 1
 		end
 		Elements["friend_" .. i] = Roact.createElement(PlayerLabelV2Module, {
-			username = friend.Username,
-			displayName = friend.DisplayName,
-			userId = friend.Id,
-			isOnline = friend.IsOnline,
+			username = Friend.Username,
+			displayName = Friend.DisplayName,
+			userId = Friend.Id,
+			isOnline = Friend.IsOnline,
 			isSelected = false,
 			LayoutOrder = LayoutOrder,
 			Visible = PlayerSearchPredicateModuleResult,
 			[Roact.Ref] = p1.playerRefs[i],
 			onActivated = function()
-				-- upvalues: InvitesStateEntry (copy), InviteStatus (upval), p1 (copy), friend (copy), Text1 (copy), Text (upval)
+				-- upvalues: InvitesStateEntry (copy), InviteStatus (upval), p1 (copy), Friend (copy), Text1 (copy), Text (upval)
 				local IsInvitesStateEntryMatch = InvitesStateEntry == InviteStatus.Success
-				local InviteAnimationInProgressEntry = p1.inviteAnimationInProgress[friend.Id]
+				local InviteAnimationInProgressEntry = p1.inviteAnimationInProgress[Friend.Id]
 				
 				if InvitesStateEntry ~= InviteStatus.Pending and not IsInvitesStateEntryMatch and not InviteAnimationInProgressEntry then
 					p1.props.dispatchInviteUserToPlaceId(Text1, Text)
@@ -88,12 +91,12 @@ function InviteFriendsList.renderListEntries(p1)
 					p1.props.dispatchInviteUserToPlaceId(Text1, Text)
 				end,
 				animationBegun = function()
-					-- upvalues: p1 (copy), friend (copy)
-					p1.inviteAnimationInProgress[friend.Id] = true
+					-- upvalues: p1 (copy), Friend (copy)
+					p1.inviteAnimationInProgress[Friend.Id] = true
 				end,
 				animationEnded = function()
-					-- upvalues: p1 (copy), friend (copy)
-					p1.inviteAnimationInProgress[friend.Id] = nil
+					-- upvalues: p1 (copy), Friend (copy)
+					p1.inviteAnimationInProgress[Friend.Id] = nil
 				end
 			})
 		})
@@ -161,8 +164,8 @@ end
 
 function InviteFriendsList.getFirstVisiblePlayerRef(p2)
 	-- upvalues: PlayerSearchPredicateModule (copy)
-	for i, friend in pairs(p2.props.friends) do
-		if PlayerSearchPredicateModule(p2.state.searchText, friend.Username, friend.DisplayName) then
+	for i, Friend in pairs(p2.props.friends) do
+		if PlayerSearchPredicateModule(p2.state.searchText, Friend.Username, Friend.DisplayName) then
 			return p2.playerRefs[i]:getValue()
 		end
 	end

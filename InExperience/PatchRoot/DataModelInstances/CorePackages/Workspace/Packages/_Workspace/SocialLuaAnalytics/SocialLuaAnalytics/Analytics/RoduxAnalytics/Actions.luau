@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.AnalyticsTypes)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+local _ = require(script.Parent.AnalyticsTypes)
 
 return function(_)
 	return { SessionIdUpdated = require(script.SessionIdUpdated) }

@@ -1,4 +1,7 @@
-﻿local AuthSignup = script:FindFirstAncestor("AuthSignup")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
+
+local AuthSignup = script:FindFirstAncestor("AuthSignup")
 local Parent = AuthSignup.Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -47,14 +50,14 @@ return function(p1)
 			UseResult(UseStateResult)
 		end
 	end, { UseStateResult })
-	local list = { UseStateResult1 }
+	local List = { UseStateResult1 }
 	
 	if GetFFlagEnableLuafiedRecoveryFlowFunction() then
 		local ValidationDependencies = p1.validationDependencies
 		
 		if ValidationDependencies then
 			for i = 1, #ValidationDependencies do
-				list[#list + 1] = ValidationDependencies[i]
+				List[#List + 1] = ValidationDependencies[i]
 			end
 		end
 	end
@@ -63,8 +66,6 @@ return function(p1)
 		if #UseStateResult1 == 0 then
 			UseStateResult2_4(InputValidity.Unvalidated)
 			UseStateResult2_2(p1.validator.getDefaultIssues())
-			
-			return
 		else
 			UseDispatchResult(p1.validator.validateFunction(UseRoactServiceResult, UseStateResult1, UseStateResult3, p1.validatorAdditionalProps)):andThen(function(Result)
 				-- upvalues: InputValidity (upval), UseStateResult (upval), p1 (upval), UseStateResult2_2 (upval), UseStateResult2_4 (upval), UseStateResult2 (upval)
@@ -78,7 +79,7 @@ return function(p1)
 				UseStateResult2(Result.Input)
 			end)
 		end
-	end, list)
+	end, List)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult5 (copy), InputValidity (upval), UseStateResult2_5 (copy), p1 (copy), UseStateResult3 (copy), IssueCondition (upval)
 		if UseStateResult5 ~= InputValidity.Invalid then
@@ -89,19 +90,17 @@ return function(p1)
 		local v1 = nil
 		repeat
 			if p1.validatorIssuePriorityList then
-				for _, value in ipairs(p1.validatorIssuePriorityList) do
-					if UseStateResult3[value] == IssueCondition.Problematic then
-						v1 = value
+				for _, Value in ipairs(p1.validatorIssuePriorityList) do
+					if UseStateResult3[Value] == IssueCondition.Problematic then
+						v1 = Value
 						break
 					end
 				end
 				break
 			end
-			for i, value1 in pairs(UseStateResult3) do
-				if value1 == IssueCondition.Problematic then
+			for i, Value in pairs(UseStateResult3) do
+				if Value == IssueCondition.Problematic then
 					v1 = i
-				else
-					continue
 				end
 			end
 			break
@@ -116,8 +115,6 @@ return function(p1)
 		end
 		if p1.validatorIssueMessageList then
 			UseStateResult2_5(p1.validatorIssueMessageList[v1])
-			
-			return
 		else
 			UseStateResult2_5(p1.validator.getIssueMessageList()[v1])
 		end
@@ -145,7 +142,7 @@ return function(p1)
 		UseStateResult2(p2)
 	end
 	
-	local function _()
+	local function getTextInputType() --[[ Line: 202 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: p1 (copy), UseStateResult4 (copy)
 		return if p1.textInputType == Enum.TextInputType.Password then if UseStateResult4 then Enum.TextInputType.Password else Enum.TextInputType.PasswordShown else p1.textInputType
 	end
@@ -177,6 +174,30 @@ return function(p1)
 	
 	local UseLocalizationResult = UseLocalizationFunction({ errorText = UseStateResult6 })
 	local ShowPasswordIconButton, ShowPasswordIconButton2 = getShowPasswordIconButton()
+	local Frame = if UseStateResult5 == InputValidity.Invalid and GetFFlagEnableLuafiedRecoveryFlowFunction() and p1.useFoundationTextForIssue then ReactModule.createElement("Frame", {
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_200)
+	}, {
+		IssuePadding = ReactModule.createElement("UIPadding", {
+			PaddingTop = UDim.new(0, p1.foundationIssueTextPadding or 0)
+		}),
+		IssueText = ReactModule.createElement(Text, {
+			Text = UseLocalizationResult.errorText or "",
+			fontStyle = UseTokensResult.Typography.CaptionSmall,
+			textStyle = UseTokensResult.Color.System.Alert,
+			Size = UDim2.new(1, 0, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			TextXAlignment = Enum.TextXAlignment.Left,
+			TextYAlignment = Enum.TextYAlignment.Center
+		})
+	}) elseif UseStateResult5 == InputValidity.Invalid then ReactModule.createElement(StyledTextLabel, {
+		textWrapped = true,
+		text = UseLocalizationResult.errorText or "",
+		fontStyle = UseStyleResult.Font.BodySmall,
+		colorStyle = UseStyleResult.Theme.Alert,
+		automaticSize = Enum.AutomaticSize.XY
+	}) else nil
+	local CustomPadding = GetFFlagEnableLuafiedRecoveryFlowFunction() and p1.customPadding or UseDesignTokensResult.Size.Size_100
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -187,13 +208,13 @@ return function(p1)
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			SortOrder = Enum.SortOrder.LayoutOrder,
-			Padding = UDim.new(0, GetFFlagEnableLuafiedRecoveryFlowFunction() and p1.customPadding or UseDesignTokensResult.Size.Size_100),
+			Padding = UDim.new(0, CustomPadding),
 			HorizontalFlex = Enum.UIFlexAlignment.Fill
 		}),
 		TextInputBox = ReactModule.createElement(TextInput, {
 			LayoutOrder = 1,
 			label = "",
-			textInputType = if p1.textInputType == Enum.TextInputType.Password then if UseStateResult4 then Enum.TextInputType.Password else Enum.TextInputType.PasswordShown else p1.textInputType,
+			textInputType = getTextInputType(),
 			width = UDim.new(1, 0),
 			text = p1.initialText or "",
 			placeholder = p1.placeholder,
@@ -210,30 +231,6 @@ return function(p1)
 			LayoutOrder = 3,
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 0, GetFFlagEnableLuafiedRecoveryFlowFunction() and p1.issueHeight or UseDesignTokensResult.Size.Size_400)
-		}, {
-			Issue = if UseStateResult5 == InputValidity.Invalid and GetFFlagEnableLuafiedRecoveryFlowFunction() and p1.useFoundationTextForIssue then ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_200)
-			}, {
-				IssuePadding = ReactModule.createElement("UIPadding", {
-					PaddingTop = UDim.new(0, p1.foundationIssueTextPadding or 0)
-				}),
-				IssueText = ReactModule.createElement(Text, {
-					Text = UseLocalizationResult.errorText or "",
-					fontStyle = UseTokensResult.Typography.CaptionSmall,
-					textStyle = UseTokensResult.Color.System.Alert,
-					Size = UDim2.new(1, 0, 0, 0),
-					AutomaticSize = Enum.AutomaticSize.Y,
-					TextXAlignment = Enum.TextXAlignment.Left,
-					TextYAlignment = Enum.TextYAlignment.Center
-				})
-			}) elseif UseStateResult5 == InputValidity.Invalid then ReactModule.createElement(StyledTextLabel, {
-				textWrapped = true,
-				text = UseLocalizationResult.errorText or "",
-				fontStyle = UseStyleResult.Font.BodySmall,
-				colorStyle = UseStyleResult.Theme.Alert,
-				automaticSize = Enum.AutomaticSize.XY
-			}) else nil
-		})
+		}, { Issue = Frame })
 	})
 end

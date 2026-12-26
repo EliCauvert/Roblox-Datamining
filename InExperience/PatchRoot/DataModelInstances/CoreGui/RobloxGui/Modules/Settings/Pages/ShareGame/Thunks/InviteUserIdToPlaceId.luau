@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ShareGame = game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Settings.Pages.ShareGame
 local ApiSendGameInviteModule = require(ShareGame.Thunks.ApiSendGameInvite)
 local ApiFetchPlaceInfosFunction = require(CorePackages.Workspace.Packages.PlaceInfoRodux).Thunks.ApiFetchPlaceInfos
@@ -22,8 +25,6 @@ return function(p1, p2, p3)
 				-- upvalues: State (copy), p2 (upval), InviteStatus (upval)
 				if State.Invites[tostring(p2)] == InviteStatus.Pending then
 					Callback()
-					
-					return
 				else
 					Callback1()
 				end
@@ -37,15 +38,11 @@ return function(p1, p2, p3)
 					
 					if PlaceInfo then
 						Callback(PlaceInfo)
-						
-						return
 					else
 						p4:dispatch(ApiFetchPlaceInfosFunction(p1, { p3 })):andThen(function(Entry)
 							-- upvalues: Callback (copy), Callback1 (copy)
 							if Entry[1] == nil then
 								Callback1()
-								
-								return
 							else
 								Callback(Entry[1])
 							end

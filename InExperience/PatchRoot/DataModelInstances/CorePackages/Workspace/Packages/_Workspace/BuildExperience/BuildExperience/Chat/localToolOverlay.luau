@@ -1,4 +1,7 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("BuildExperience").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local SignalsModule = require(script:FindFirstAncestor("BuildExperience").Parent.Signals)
 local _ = require(script.Parent.chatTypes)
 
 return function()
@@ -21,20 +24,20 @@ return function()
 	local function updateOptimistic(Callback: (any) -> ())
 		-- upvalues: Signal (copy), Signal2 (copy)
 		local SignalResult = Signal(false)
-		local config = {
+		local Data = {
 			submittedToolCallIds = table.clone(SignalResult.submittedToolCallIds),
 			askUserByToolCallId = table.clone(SignalResult.askUserByToolCallId),
 			planByToolCallId = table.clone(SignalResult.planByToolCallId),
 			devProductByToolCallId = table.clone(SignalResult.devProductByToolCallId)
 		}
-		Callback(config)
-		Signal2(config)
+		Callback(Data)
+		Signal2(Data)
 	end
 	
 	local function updateActions(Callback: (any) -> ())
 		-- upvalues: Signal1 (copy), Signal2_1 (copy)
 		local SignalResult = Signal1(false)
-		local config = {
+		local Data = {
 			onAnswerSelectedByToolCallId = table.clone(SignalResult.onAnswerSelectedByToolCallId),
 			onAnswerConfirmedByToolCallId = table.clone(SignalResult.onAnswerConfirmedByToolCallId),
 			onAnswerBackByToolCallId = table.clone(SignalResult.onAnswerBackByToolCallId),
@@ -42,8 +45,8 @@ return function()
 			onDevProductApprovedByToolCallId = table.clone(SignalResult.onDevProductApprovedByToolCallId),
 			onDevProductRejectedByToolCallId = table.clone(SignalResult.onDevProductRejectedByToolCallId)
 		}
-		Callback(config)
-		Signal2_1(config)
+		Callback(Data)
+		Signal2_1(Data)
 	end
 	
 	return {
@@ -104,8 +107,6 @@ return function()
 				end
 				if p4 == nil then
 					p5.onAnswerBackByToolCallId[p1] = nil
-					
-					return
 				else
 					p5.onAnswerBackByToolCallId[p1] = p4
 				end

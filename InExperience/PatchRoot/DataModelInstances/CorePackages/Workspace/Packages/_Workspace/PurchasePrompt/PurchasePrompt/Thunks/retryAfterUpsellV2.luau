@@ -1,4 +1,7 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local SetPromptStateModule = require(PurchasePrompt.Actions.SetPromptState)
 local BalanceInfoRecievedModule = require(PurchasePrompt.Actions.BalanceInfoRecieved)
 local PurchaseCompleteRecievedModule = require(PurchasePrompt.Actions.PurchaseCompleteRecieved)
@@ -33,7 +36,7 @@ local UnifiedPurchaseTelemetryModule = require(PurchasePrompt.Events.UnifiedPurc
 local PurchaseItemModule = require(script.Parent.purchaseItem)
 local UpsellAccountBalanceRetryAttemps = game:DefineFastInt("UpsellAccountBalanceRetryAttemps", 3)
 local UpsellAccountBalanceRetryIntervalSec = game:DefineFastInt("UpsellAccountBalanceRetryIntervalSec", 1)
-local list = { AnalyticsModule, NetworkModule, ExternalSettingsModule }
+local List = { AnalyticsModule, NetworkModule, ExternalSettingsModule }
 
 local function restartUpsell(p1, _, p2, Robux, p3)
 	-- upvalues: GetRobuxUpsellSuggestionsModule (copy), IsEligibleForRobuxUpsellPlusButtonModule (copy), SelectPriceModule (copy), HasPendingRequestModule (copy), PromptNativeUpsellSuggestionsModule (copy), SendCounterModule (copy), CounterModule (copy), SetPromptStateModule (copy), PromptStateModule (copy)
@@ -44,30 +47,26 @@ local function restartUpsell(p1, _, p2, Robux, p3)
 		if HasPendingRequestModule(p1:getState()) then
 			p1:dispatch(PromptNativeUpsellSuggestionsModule(Result.products, 1, Result.virtualItemBadgeType, Result.experimentVariant))
 			p1:dispatch(SendCounterModule(CounterModule.UpsellModalShownAgain))
-			
-			return
 		end
 	end, function()
 		-- upvalues: HasPendingRequestModule (upval), p1 (copy), SetPromptStateModule (upval), PromptStateModule (upval), SendCounterModule (upval), CounterModule (upval)
 		if HasPendingRequestModule(p1:getState()) then
 			p1:dispatch(SetPromptStateModule(PromptStateModule.LargeRobuxUpsell))
 			p1:dispatch(SendCounterModule(CounterModule.UpsellGenericModalShownAgain))
-			
-			return
 		end
 	end)
 end
 
 local function retryAfterUpsell(p1)
-	-- upvalues: UpsellAccountBalanceRetryAttemps (copy), ThunkModule (copy), list (copy), AnalyticsModule (copy), NetworkModule (copy), ExternalSettingsModule (copy), GetUpsellFlowModule (copy), RequestTypeModule (copy), PromptStateModule (copy), FFlagAXMISWithBlackbird (copy), PurchaseCompleteRecievedModule (copy), CompleteRequestModule (copy), PurchaseFlowModule (copy), SetPromptStateModule (copy), GetBalanceInfoModule (copy), GetPlayerPriceModule (copy), HasPendingRequestModule (copy), GetPaymentPlatformModule (copy), BalanceInfoRecievedModule (copy), UpsellFlowModule (copy), restartUpsell (copy), ErrorOccurredModule (copy), PurchaseErrorModule (copy), SendCounterModule (copy), CounterModule (copy), AddUnifiedPurchaseRobuxUpsellCompletedTelemetry (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy), PurchaseItemModule (copy), UpsellAccountBalanceRetryIntervalSec (copy), retryAfterUpsell (copy)
-	local P6 = p1 or UpsellAccountBalanceRetryAttemps
+	-- upvalues: UpsellAccountBalanceRetryAttemps (copy), ThunkModule (copy), List (copy), AnalyticsModule (copy), NetworkModule (copy), ExternalSettingsModule (copy), GetUpsellFlowModule (copy), RequestTypeModule (copy), PromptStateModule (copy), FFlagAXMISWithBlackbird (copy), PurchaseCompleteRecievedModule (copy), CompleteRequestModule (copy), PurchaseFlowModule (copy), SetPromptStateModule (copy), GetBalanceInfoModule (copy), GetPlayerPriceModule (copy), HasPendingRequestModule (copy), GetPaymentPlatformModule (copy), BalanceInfoRecievedModule (copy), UpsellFlowModule (copy), restartUpsell (copy), ErrorOccurredModule (copy), PurchaseErrorModule (copy), SendCounterModule (copy), CounterModule (copy), AddUnifiedPurchaseRobuxUpsellCompletedTelemetry (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy), PurchaseItemModule (copy), UpsellAccountBalanceRetryIntervalSec (copy), retryAfterUpsell (copy)
+	local p2 = p1 or UpsellAccountBalanceRetryAttemps
 	
-	return ThunkModule.new(script.Name, list, function(p2, p3)
-		-- upvalues: AnalyticsModule (upval), NetworkModule (upval), ExternalSettingsModule (upval), GetUpsellFlowModule (upval), RequestTypeModule (upval), PromptStateModule (upval), FFlagAXMISWithBlackbird (upval), PurchaseCompleteRecievedModule (upval), CompleteRequestModule (upval), PurchaseFlowModule (upval), SetPromptStateModule (upval), GetBalanceInfoModule (upval), GetPlayerPriceModule (upval), HasPendingRequestModule (upval), GetPaymentPlatformModule (upval), BalanceInfoRecievedModule (upval), UpsellFlowModule (upval), restartUpsell (upval), ErrorOccurredModule (upval), PurchaseErrorModule (upval), SendCounterModule (upval), CounterModule (upval), AddUnifiedPurchaseRobuxUpsellCompletedTelemetry (upval), LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), PurchaseItemModule (upval), P6 (copy), UpsellAccountBalanceRetryIntervalSec (upval), retryAfterUpsell (upval)
-		local v1 = p3[AnalyticsModule]
-		local v2 = p3[NetworkModule]
-		local v3 = p3[ExternalSettingsModule]
-		local State = p2:getState()
+	return ThunkModule.new(script.Name, List, function(p3, p4)
+		-- upvalues: AnalyticsModule (upval), NetworkModule (upval), ExternalSettingsModule (upval), GetUpsellFlowModule (upval), RequestTypeModule (upval), PromptStateModule (upval), FFlagAXMISWithBlackbird (upval), PurchaseCompleteRecievedModule (upval), CompleteRequestModule (upval), PurchaseFlowModule (upval), SetPromptStateModule (upval), GetBalanceInfoModule (upval), GetPlayerPriceModule (upval), HasPendingRequestModule (upval), GetPaymentPlatformModule (upval), BalanceInfoRecievedModule (upval), UpsellFlowModule (upval), restartUpsell (upval), ErrorOccurredModule (upval), PurchaseErrorModule (upval), SendCounterModule (upval), CounterModule (upval), AddUnifiedPurchaseRobuxUpsellCompletedTelemetry (upval), LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), PurchaseItemModule (upval), p2 (copy), UpsellAccountBalanceRetryIntervalSec (upval), retryAfterUpsell (upval)
+		local v1 = p4[AnalyticsModule]
+		local v2 = p4[NetworkModule]
+		local v3 = p4[ExternalSettingsModule]
+		local State = p3:getState()
 		local RequestType = State.promptRequest.requestType
 		local PromptState = State.promptState
 		local PurchaseFlow = State.purchaseFlow
@@ -77,24 +76,24 @@ local function retryAfterUpsell(p1)
 		if PromptState ~= PromptStateModule.UpsellInProgress and PromptState ~= PromptStateModule.PollingBalance then return end
 		if RequestType ~= RequestTypeModule.Subscription and (not FFlagAXMISWithBlackbird or RequestType ~= RequestTypeModule.RobuxUpsell) then
 			if PurchaseFlow == PurchaseFlowModule.RobuxUpsellV2 or PurchaseFlow == PurchaseFlowModule.LargeRobuxUpsell then
-				p2:dispatch(SetPromptStateModule(PromptStateModule.PollingBalance))
+				p3:dispatch(SetPromptStateModule(PromptStateModule.PollingBalance))
 			end
 			return GetBalanceInfoModule(v2, v3, false):andThen(function(Result)
-				-- upvalues: p2 (copy), GetPlayerPriceModule (upval), HasPendingRequestModule (upval), GetPaymentPlatformModule (upval), v3 (copy), BalanceInfoRecievedModule (upval), PurchaseFlow (copy), PurchaseFlowModule (upval), UpsellFlowModule1 (copy), UpsellFlowModule (upval), restartUpsell (upval), v2 (copy), ErrorOccurredModule (upval), PurchaseErrorModule (upval), SendCounterModule (upval), CounterModule (upval), AddUnifiedPurchaseRobuxUpsellCompletedTelemetry (upval), LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), PurchaseItemModule (upval), P6 (upval), UpsellAccountBalanceRetryIntervalSec (upval), retryAfterUpsell (upval), v1 (copy)
-				local State = p2:getState()
+				-- upvalues: p3 (copy), GetPlayerPriceModule (upval), HasPendingRequestModule (upval), GetPaymentPlatformModule (upval), v3 (copy), BalanceInfoRecievedModule (upval), PurchaseFlow (copy), PurchaseFlowModule (upval), UpsellFlowModule1 (copy), UpsellFlowModule (upval), restartUpsell (upval), v2 (copy), ErrorOccurredModule (upval), PurchaseErrorModule (upval), SendCounterModule (upval), CounterModule (upval), AddUnifiedPurchaseRobuxUpsellCompletedTelemetry (upval), LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), PurchaseItemModule (upval), p2 (upval), UpsellAccountBalanceRetryIntervalSec (upval), retryAfterUpsell (upval), v1 (copy)
+				local State = p3:getState()
 				local PlayerPriceModule = GetPlayerPriceModule(State.productInfo, State.accountInfo.membershipType == 4)
 				
-				if not HasPendingRequestModule(p2:getState()) then return end
+				if not HasPendingRequestModule(p3:getState()) then return end
 				local PaymentPlatformModule = GetPaymentPlatformModule(v3.getPlatform())
 				local Balance = State.accountInfo.balance
 				local Robux = Result.robux
-				p2:dispatch(BalanceInfoRecievedModule(Result))
+				p3:dispatch(BalanceInfoRecievedModule(Result))
 				
 				if Balance == Robux then
-					if P6 > 0 then
+					if p2 > 0 then
 						delay(UpsellAccountBalanceRetryIntervalSec, function()
-							-- upvalues: p2 (upval), retryAfterUpsell (upval), P6 (upval)
-							p2:dispatch(retryAfterUpsell(P6 - 1))
+							-- upvalues: p3 (upval), retryAfterUpsell (upval), p2 (upval)
+							p3:dispatch(retryAfterUpsell(p2 - 1))
 						end)
 						
 						return
@@ -102,39 +101,33 @@ local function retryAfterUpsell(p1)
 					v1.signalFailedPurchasePostUpsell()
 					
 					if UpsellFlowModule1 == UpsellFlowModule.Web then
-						restartUpsell(p2, v2, PlayerPriceModule, Robux, PaymentPlatformModule)
+						restartUpsell(p3, v2, PlayerPriceModule, Robux, PaymentPlatformModule)
 					else
-						p2:dispatch(ErrorOccurredModule(PurchaseErrorModule.InvalidFunds))
+						p3:dispatch(ErrorOccurredModule(PurchaseErrorModule.InvalidFunds))
 					end
 					if AddUnifiedPurchaseRobuxUpsellCompletedTelemetry and State.purchaseAnalyticsMetadata then
 						local PurchaseAnalyticsMetadata = State.purchaseAnalyticsMetadata
 						LogUnifiedPurchaseTelemetryCounterModule(UnifiedPurchaseTelemetryModule.UnifiedRobuxUpsellRobuxPurchaseFailedCounter, PurchaseAnalyticsMetadata.surface, PurchaseAnalyticsMetadata.productType)
 					end
-					return
-				elseif PlayerPriceModule == nil or Robux >= PlayerPriceModule then
+				elseif PlayerPriceModule == nil or not (Robux < PlayerPriceModule) then
 					if AddUnifiedPurchaseRobuxUpsellCompletedTelemetry and State.purchaseAnalyticsMetadata then
 						local PurchaseAnalyticsMetadata = State.purchaseAnalyticsMetadata
 						LogUnifiedPurchaseTelemetryCounterModule(UnifiedPurchaseTelemetryModule.UnifiedRobuxUpsellRobuxPurchaseCompletedCounter, PurchaseAnalyticsMetadata.surface, PurchaseAnalyticsMetadata.productType)
 					end
-					p2:dispatch(PurchaseItemModule())
-					
-					return
+					p3:dispatch(PurchaseItemModule())
 				elseif PurchaseFlow == PurchaseFlowModule.LargeRobuxUpsell or UpsellFlowModule1 == UpsellFlowModule.Web then
-					return restartUpsell(p2, v2, PlayerPriceModule, Robux, PaymentPlatformModule)
+					return restartUpsell(p3, v2, PlayerPriceModule, Robux, PaymentPlatformModule)
 				else
-					p2:dispatch(ErrorOccurredModule(PurchaseErrorModule.InvalidFunds))
-					p2:dispatch(SendCounterModule(CounterModule.UpsellFailedNotEnoughRobux))
+					p3:dispatch(ErrorOccurredModule(PurchaseErrorModule.InvalidFunds))
+					p3:dispatch(SendCounterModule(CounterModule.UpsellFailedNotEnoughRobux))
 				end
 			end):catch(function(Err)
-				-- upvalues: p2 (copy), ErrorOccurredModule (upval)
-				p2:dispatch(ErrorOccurredModule(Err))
+				-- upvalues: p3 (copy), ErrorOccurredModule (upval)
+				p3:dispatch(ErrorOccurredModule(Err))
 			end)
 		elseif PromptState == PromptStateModule.UpsellInProgress then
-			p2:dispatch(PurchaseCompleteRecievedModule())
-			p2:dispatch(CompleteRequestModule())
-			
-			return
-		else
+			p3:dispatch(PurchaseCompleteRecievedModule())
+			p3:dispatch(CompleteRequestModule())
 		end
 	end)
 end

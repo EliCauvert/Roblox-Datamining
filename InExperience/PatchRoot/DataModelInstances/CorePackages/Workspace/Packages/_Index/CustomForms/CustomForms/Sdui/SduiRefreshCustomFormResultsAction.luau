@@ -1,11 +1,14 @@
-﻿local CustomForms = script:FindFirstAncestor("CustomForms")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local CustomForms = script:FindFirstAncestor("CustomForms")
 local Parent = CustomForms.Parent
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.SduiCoreSystem)
 local CustomFormEntryModule = require(CustomForms.Sdui.customFormEntry)
 local GetSduiCustomFormVerticalRegistryModule = require(CustomForms.Sdui.getSduiCustomFormVerticalRegistry)
 
-local function _(p1): boolean
+local function isId(p1): boolean
 	return type(p1) == "string" and p1 ~= ""
 end
 
@@ -24,22 +27,31 @@ return function(p1, _, p2)
 	local Vertical = GetSduiCustomFormVerticalRegistryModule().getVertical(CfVertical)
 	local FetchResults = if Vertical then Vertical.fetchResults else nil
 	
-	if FetchResults then
-		local Form = CustomFormEntryModule.findForm(ConfigKey, FormId)
-		
-		return if Form == nil then PromiseModule.resolve(nil) else PromiseModule.try(FetchResults, {
+	if not FetchResults then
+		return PromiseModule.resolve(nil)
+	end
+	local Form = CustomFormEntryModule.findForm(ConfigKey, FormId)
+	
+	if Form == nil then
+		return PromiseModule.resolve(nil)
+	else
+		return PromiseModule.try(FetchResults, {
 			entityId = EntityId,
 			formId = FormId,
 			cfVertical = CfVertical,
 			current = Form
 		}):andThen(function(Result)
 			-- upvalues: CustomFormEntryModule (upval), ConfigKey (copy), FormId (copy), PromiseModule (upval)
-			return if Result == nil then nil elseif CustomFormEntryModule.updateForm(ConfigKey, FormId, function()
+			if Result == nil then
+				return nil
+			elseif CustomFormEntryModule.updateForm(ConfigKey, FormId, function()
 				-- upvalues: Result (copy)
 				return Result
-			end) then nil else PromiseModule.reject(`Fresh data for form {FormId} doesn't match its entry under {ConfigKey}`)
+			end) then
+				return nil
+			else
+				return PromiseModule.reject(`Fresh data for form {FormId} doesn't match its entry under {ConfigKey}`)
+			end
 		end)
-	else
-		return PromiseModule.resolve(nil)
 	end
 end

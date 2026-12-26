@@ -1,4 +1,7 @@
-﻿local RoactPaginator = script:FindFirstAncestor("RoactPaginator")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local RoactPaginator = script:FindFirstAncestor("RoactPaginator")
 local FetchInitSymbolModule = require(RoactPaginator.fetchInitSymbol)
 local FetchWithCursorSymbolModule = require(RoactPaginator.fetchWithCursorSymbol)
 local LoadNextSymbolModule = require(RoactPaginator.loadNextSymbol)
@@ -9,7 +12,7 @@ local Roact = DependenciesModule.Roact
 local Cryo = DependenciesModule.Cryo
 local GenericPagination = DependenciesModule.GenericPagination
 
-local function _(List, p1)
+local function formatMessage(List, p1)
 	return table.concat(List, "\n"):format(unpack(p1 or {}))
 end
 
@@ -42,7 +45,7 @@ return function(Callback)
 		
 		function ExtendResult.render(p2)
 			-- upvalues: Cryo (upval), LoadNextSymbolModule (upval), LoggerModule (upval), LoadPreviousSymbolModule (upval), Roact (upval), p1 (copy)
-			return Roact.createElement(p1, (Cryo.Dictionary.join(p2.props, {
+			local JoinResult = Cryo.Dictionary.join(p2.props, {
 				[LoadNextSymbolModule] = function()
 					-- upvalues: p2 (copy), LoggerModule (upval)
 					if not p2.paginator:isFetching() then
@@ -50,8 +53,6 @@ return function(Callback)
 							-- upvalues: LoggerModule (upval)
 							LoggerModule:error("Could not getNext. Got error: {}", Err)
 						end)
-						
-						return
 					end
 				end,
 				[LoadPreviousSymbolModule] = function()
@@ -61,11 +62,11 @@ return function(Callback)
 							-- upvalues: LoggerModule (upval)
 							LoggerModule:error("Could not getPrevious. Got error: {}", Err)
 						end)
-						
-						return
 					end
 				end
-			})))
+			})
+			
+			return Roact.createElement(p1, JoinResult)
 		end
 		
 		return ExtendResult

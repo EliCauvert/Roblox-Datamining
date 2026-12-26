@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local LocalUserIdStore = require(Parent.LocalUserIdStore).LocalUserIdStore
@@ -7,18 +10,18 @@ local NewResult = require(AppChat.Logger):new(script.Name)
 local GetMessageReactionsStoreModule = require(AppChat.Stores.GetMessageReactionsStore)
 local ApplyPendingReactionModule = require(AppChat.Stores.GetMessageReactionsViewModelStore.applyPendingReaction)
 local QueueMessageReactionsFetchModule = require(script.Parent.queueMessageReactionsFetch)
-local t = {}
+local T = {}
 
-local function _(p1)
+local function getStoredEmoteId(p1)
 	-- upvalues: GetMessageReactionsStoreModule (copy)
 	local MessageReactions = GetMessageReactionsStoreModule(false).getMessageReactions(p1, false)
 	
 	if MessageReactions == nil then
 		return nil
 	end
-	for _, reaction in MessageReactions.reactions do
-		if reaction.has_user_reacted then
-			return reaction.emote_id
+	for _, Reaction in MessageReactions.reactions do
+		if Reaction.has_user_reacted then
+			return Reaction.emote_id
 		end
 	end
 	return nil
@@ -34,25 +37,27 @@ local function sendRequest(ConversationId, p2, SentEmoteId)
 	else
 		EmoteId = nil
 		
-		for _, reaction in MessageReactions.reactions do
-			if reaction.has_user_reacted then
-				EmoteId = reaction.emote_id
+		for _, Reaction in MessageReactions.reactions do
+			if Reaction.has_user_reacted then
+				EmoteId = Reaction.emote_id
 				break
 			end
 		end
 	end
-	return if SentEmoteId == nil then AppChatNetworkingModule.http.RemoveMessagesReactions(nil, ConversationId, p2, EmoteId) else AppChatNetworkingModule.http.SetMessagesReactions(nil, ConversationId, p2, SentEmoteId, EmoteId)
+	if SentEmoteId == nil then
+		return AppChatNetworkingModule.http.RemoveMessagesReactions(nil, ConversationId, p2, EmoteId)
+	else
+		return AppChatNetworkingModule.http.SetMessagesReactions(nil, ConversationId, p2, SentEmoteId, EmoteId)
+	end
 end
 
-local _ = function(Key, p3)
-	-- upvalues: QueueMessageReactionsFetchModule (copy), t (copy), GetMessageReactionsStoreModule (copy)
+local function clearPendingAfterRefetch(Key, p3)
+	-- upvalues: QueueMessageReactionsFetchModule (copy), T (copy), GetMessageReactionsStoreModule (copy)
 	QueueMessageReactionsFetchModule(p3.conversationId, Key):finally(function()
-		-- upvalues: t (upval), Key (copy), p3 (copy), GetMessageReactionsStoreModule (upval)
-		if t[Key] == p3 then
-			t[Key] = nil
+		-- upvalues: T (upval), Key (copy), p3 (copy), GetMessageReactionsStoreModule (upval)
+		if T[Key] == p3 then
+			T[Key] = nil
 			GetMessageReactionsStoreModule(false).setPendingReaction(Key, nil)
-			
-			return
 		end
 	end)
 end
@@ -60,14 +65,14 @@ end
 local Callback = nil
 
 local function onRequestFinished(Key, p3, p4)
-	-- upvalues: GetMessageReactionsStoreModule (copy), t (copy), LocalUserIdStore (copy), ApplyPendingReactionModule (copy), Callback (ref), QueueMessageReactionsFetchModule (copy)
+	-- upvalues: GetMessageReactionsStoreModule (copy), T (copy), LocalUserIdStore (copy), ApplyPendingReactionModule (copy), Callback (ref), QueueMessageReactionsFetchModule (copy)
 	p3.isSending = false
 	local MessageReactionsStoreModule = GetMessageReactionsStoreModule(false)
 	local MessageReactions = MessageReactionsStoreModule.getMessageReactions(Key, false)
 	local Pending = if MessageReactions then MessageReactions.pending else nil
 	
 	if MessageReactions == nil or Pending == nil then
-		t[Key] = nil
+		T[Key] = nil
 		
 		return
 	end
@@ -84,25 +89,21 @@ local function onRequestFinished(Key, p3, p4)
 	end
 	if p4 then
 		QueueMessageReactionsFetchModule(p3.conversationId, Key):finally(function()
-			-- upvalues: t (upval), Key (copy), p3 (copy), GetMessageReactionsStoreModule (upval)
-			if t[Key] == p3 then
-				t[Key] = nil
+			-- upvalues: T (upval), Key (copy), p3 (copy), GetMessageReactionsStoreModule (upval)
+			if T[Key] == p3 then
+				T[Key] = nil
 				GetMessageReactionsStoreModule(false).setPendingReaction(Key, nil)
-				
-				return
 			end
 		end)
-		
-		return
 	else
-		t[Key] = nil
+		T[Key] = nil
 		MessageReactionsStoreModule.setPendingReaction(Key, nil)
 		QueueMessageReactionsFetchModule(p3.conversationId, Key)
 	end
 end
 
 Callback = function(Key, p3, EmoteId)
-	-- upvalues: PromiseModule (copy), sendRequest (copy), onRequestFinished (copy), NewResult (copy), GetMessageReactionsStoreModule (copy), t (copy), Callback (ref), QueueMessageReactionsFetchModule (copy)
+	-- upvalues: PromiseModule (copy), sendRequest (copy), onRequestFinished (copy), NewResult (copy), GetMessageReactionsStoreModule (copy), T (copy), Callback (ref), QueueMessageReactionsFetchModule (copy)
 	p3.isSending = true
 	p3.sentEmoteId = EmoteId
 	PromiseModule.try(function()
@@ -112,7 +113,7 @@ Callback = function(Key, p3, EmoteId)
 		-- upvalues: onRequestFinished (upval), Key (copy), p3 (copy)
 		onRequestFinished(Key, p3, true)
 	end, function(p4)
-		-- upvalues: NewResult (upval), p3 (copy), Key (copy), EmoteId (copy), GetMessageReactionsStoreModule (upval), t (upval), Callback (upval), QueueMessageReactionsFetchModule (upval)
+		-- upvalues: NewResult (upval), p3 (copy), Key (copy), EmoteId (copy), GetMessageReactionsStoreModule (upval), T (upval), Callback (upval), QueueMessageReactionsFetchModule (upval)
 		NewResult:warning("Failed to update reaction for conversationId: {}, messageId: {}, emoteId: {}, error: {}", p3.conversationId, Key, EmoteId, (tostring(p4)))
 		p3.isSending = false
 		local MessageReactionsStoreModule = GetMessageReactionsStoreModule(false)
@@ -120,16 +121,14 @@ Callback = function(Key, p3, EmoteId)
 		local Pending = if MessageReactions then MessageReactions.pending else nil
 		
 		if MessageReactions == nil or Pending == nil then
-			t[Key] = nil
+			T[Key] = nil
 			
 			return
 		end
 		if Pending.emoteId == p3.sentEmoteId then
-			t[Key] = nil
+			T[Key] = nil
 			MessageReactionsStoreModule.setPendingReaction(Key, nil)
 			QueueMessageReactionsFetchModule(p3.conversationId, Key)
-			
-			return
 		else
 			Callback(Key, p3, Pending.emoteId)
 		end
@@ -137,19 +136,17 @@ Callback = function(Key, p3, EmoteId)
 end
 
 return function(ConversationId, Key, EmoteId)
-	-- upvalues: GetMessageReactionsStoreModule (copy), t (copy), Callback (ref)
+	-- upvalues: GetMessageReactionsStoreModule (copy), T (copy), Callback (ref)
 	GetMessageReactionsStoreModule(false).setPendingReaction(Key, { emoteId = EmoteId })
-	local Entry = t[Key]
+	local Entry = T[Key]
 	
 	if not Entry or not Entry.isSending then
-		local config = {
+		local Data = {
 			isSending = false,
 			sentEmoteId = nil,
 			conversationId = ConversationId
 		}
-		t[Key] = config
-		Callback(Key, config, EmoteId)
-		
-		return
+		T[Key] = Data
+		Callback(Key, Data, EmoteId)
 	end
 end

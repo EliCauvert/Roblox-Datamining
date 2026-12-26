@@ -1,26 +1,29 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+return {
 	JoinDictionaries = function(...)
-		local t = {}
+		local T = {}
 		
 		for i = 1, select("#", ...) do
-			for i1, value in pairs((select(i, ...))) do
-				t[i1] = value
+			for i1, Value in pairs((select(i, ...))) do
+				T[i1] = Value
 			end
 		end
-		return t
+		return T
 	end,
 	JoinLists = function(...)
-		local t = {}
+		local T = {}
 		
 		for i = 1, select("#", ...) do
 			local Selected = select(i, ...)
-			local CountT = #t
+			local CountT = #T
 			
 			for i1 = 1, #Selected do
-				t[CountT + i1] = Selected[i1]
+				T[CountT + i1] = Selected[i1]
 			end
 		end
-		return t
+		return T
 	end,
 	Set = function(Tbl, Key, p1)
 		local Copy = table.clone(Tbl)
@@ -29,22 +32,22 @@
 		return Copy
 	end,
 	Append = function(p1, ...)
-		local t = {}
+		local T = {}
 		local CountP2 = #p1
 		
 		for i = 1, CountP2 do
-			t[i] = p1[i]
+			T[i] = p1[i]
 		end
-		for i1 = 1, select("#", ...) do
-			t[CountP2 + i1] = select(i1, ...)
+		for i = 1, select("#", ...) do
+			T[CountP2 + i] = select(i, ...)
 		end
-		return t
+		return T
 	end,
 	RemoveFromDictionary = function(List, ...)
-		local t = {}
+		local T = {}
 		local Flag = nil
 		
-		for i1, value in pairs(List) do
+		for i1, Value in pairs(List) do
 			Flag = false
 			
 			for i = 1, select("#", ...) do
@@ -55,10 +58,10 @@
 				break
 			end
 			if not Flag then
-				t[i1] = value
+				T[i1] = Value
 			end
 		end
-		return t
+		return T
 	end,
 	RemoveFromList = function(p2, p3)
 		local List = {}

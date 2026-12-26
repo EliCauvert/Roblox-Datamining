@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceTimedOptions").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceTimedOptions").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local LocalizationModule = require(Parent.Localization)
@@ -77,31 +80,35 @@ return function(p1)
 		})
 	})
 	
-	return if p1.disableOptionSelection then TextButton else ReactModule.createElement(View, { tag = "auto-xy" }, {
-		TriggerButton = TextButton,
-		Popover = ReactModule.createElement(Popover.Root, { isOpen = p1.isOpen }, {
-			Anchor = ReactModule.createElement(Popover.Anchor, { anchorRef = p1.anchorRef }),
-			Content = ReactModule.createElement(Popover.Content, {
-				hasArrow = false,
-				align = PopoverAlign.Start,
-				side = PopoverSide.Top,
-				onPressedOutside = function()
-					-- upvalues: p1 (copy)
-					p1.setIsOpen(false)
-				end
-			}, {
-				ContentWrapper = ReactModule.createElement(View, {
-					tag = "auto-y",
-					Size = UDim2.new(0, Tokens.Size.Size_2900 * 2, 0, 0),
-					ref = UseWearTimePopoverFocusNavigationBindingsModuleResult
+	if p1.disableOptionSelection then
+		return TextButton
+	else
+		return ReactModule.createElement(View, { tag = "auto-xy" }, {
+			TriggerButton = TextButton,
+			Popover = ReactModule.createElement(Popover.Root, { isOpen = p1.isOpen }, {
+				Anchor = ReactModule.createElement(Popover.Anchor, { anchorRef = p1.anchorRef }),
+				Content = ReactModule.createElement(Popover.Content, {
+					hasArrow = false,
+					align = PopoverAlign.Start,
+					side = PopoverSide.Top,
+					onPressedOutside = function()
+						-- upvalues: p1 (copy)
+						p1.setIsOpen(false)
+					end
 				}, {
-					WearTimeList = ReactModule.createElement(WearTimeListModule, {
-						options = p1.updatedOptions,
-						selectedIndex = p1.selectedIndex,
-						onOptionActivated = p1.handleOptionActivated
+					ContentWrapper = ReactModule.createElement(View, {
+						tag = "auto-y",
+						Size = UDim2.new(0, Tokens.Size.Size_2900 * 2, 0, 0),
+						ref = UseWearTimePopoverFocusNavigationBindingsModuleResult
+					}, {
+						WearTimeList = ReactModule.createElement(WearTimeListModule, {
+							options = p1.updatedOptions,
+							selectedIndex = p1.selectedIndex,
+							onOptionActivated = p1.handleOptionActivated
+						})
 					})
 				})
 			})
 		})
-	})
+	end
 end

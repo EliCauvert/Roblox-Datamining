@@ -1,13 +1,16 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local _ = require(Parent.AppChatNetworking)
 local DataHydrationModule = require(Parent.DataHydration)
 local _ = require(Parent.Signals)
-local t = {}
+local T = {}
 
 return function()
-	-- upvalues: DataHydrationModule (copy), t (copy)
+	-- upvalues: DataHydrationModule (copy), T (copy)
 	local DataCache = DataHydrationModule.createDataCache()
-	local t1 = {}
+	local T1 = {}
 	
 	return {
 		getMessageReactions = function(p1, p2)
@@ -15,35 +18,33 @@ return function()
 			return DataCache.getItem(p1).data(p2)
 		end,
 		hasMessageReactions = function(p1): boolean
-			-- upvalues: t1 (copy), DataCache (copy)
-			return t1[p1] ~= nil and DataCache.getItem(p1).data(false) ~= nil
+			-- upvalues: T1 (copy), DataCache (copy)
+			return T1[p1] ~= nil and DataCache.getItem(p1).data(false) ~= nil
 		end,
 		ingestMessageReactions = function(List)
-			-- upvalues: DataCache (copy), t (upval), t1 (copy)
-			local t2 = {}
+			-- upvalues: DataCache (copy), T (upval), T1 (copy)
+			local T2 = {}
 			
-			for _, value in List do
-				local DataResult = DataCache.getItem(value.id).data(false)
-				t2[value.id] = {
-					reactions = value.reactions or t,
+			for _, Value in List do
+				local DataResult = DataCache.getItem(Value.id).data(false)
+				T2[Value.id] = {
+					reactions = Value.reactions or T,
 					pending = if DataResult then DataResult.pending else nil
 				}
-				t1[value.id] = true
+				T1[Value.id] = true
 			end
-			DataCache.replaceItems(t2)
+			DataCache.replaceItems(T2)
 		end,
 		setPendingReaction = function(Key, Pending)
-			-- upvalues: DataCache (copy), t (upval), t1 (copy)
+			-- upvalues: DataCache (copy), T (upval), T1 (copy)
 			local DataResult = DataCache.getItem(Key).data(false)
 			
 			if DataResult ~= nil or Pending ~= nil then
 				DataCache.replaceItem(Key, {
-					reactions = if DataResult then DataResult.reactions else t,
+					reactions = if DataResult then DataResult.reactions else T,
 					pending = Pending
 				})
-				t1[Key] = true
-				
-				return
+				T1[Key] = true
 			end
 		end,
 		setConfirmedReactions = function(p1, Reactions)
@@ -52,15 +53,13 @@ return function()
 			
 			if DataResult ~= nil then
 				DataCache.replaceItem(p1, { reactions = Reactions, pending = DataResult.pending })
-				
-				return
 			end
 		end,
 		evictMessageReactions = function(List)
-			-- upvalues: t1 (copy), DataCache (copy)
-			for _, value in List do
-				if t1[value] ~= nil and DataCache.getItem(value).data(false) ~= nil then
-					DataCache.replaceItem(value, nil)
+			-- upvalues: T1 (copy), DataCache (copy)
+			for _, Value in List do
+				if T1[Value] ~= nil and DataCache.getItem(Value).data(false) ~= nil then
+					DataCache.replaceItem(Value, nil)
 				end
 			end
 		end,

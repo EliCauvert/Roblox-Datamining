@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Set = LuauPolyfillModule.Set
@@ -15,11 +18,11 @@ local Callback = nil
 local NewResult = nil
 local NewResult1 = nil
 
-local function _(Tbl)
+local function shallowCopy(Tbl) --[[ Line: 47 | Recovered 1 call inlined by the compiler ]]
 	return (table.clone(Tbl))
 end
 
-local _ = function(p1): boolean
+local function isArrayLike(p1): boolean --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
 	return #p1 == 0 and not next(p1) or #p1 > 1
 end
 
@@ -28,14 +31,14 @@ Module1.__index = Module1
 
 function Module1.new()
 	-- upvalues: Module1 (copy), Set (copy), Trie (copy), CanUseWeakMap (copy), WeakMap (copy), Map (copy)
-	local self = setmetatable({}, Module1)
-	self.known = Set.new()
-	self.pool = Trie.new(CanUseWeakMap)
-	self.passes = WeakMap.new()
-	self.keysByJSON = Map.new(nil)
-	self.empty = self:admit({})
+	local Meta = setmetatable({}, Module1)
+	Meta.known = Set.new()
+	Meta.pool = Trie.new(CanUseWeakMap)
+	Meta.passes = WeakMap.new()
+	Meta.keysByJSON = Map.new(nil)
+	Meta.empty = Meta:admit({})
 	
-	return self
+	return Meta
 end
 
 function Module1:isKnown(p1)
@@ -43,20 +46,20 @@ function Module1:isKnown(p1)
 	return IsNonNullObjectFunction(p1) and self.known:has(p1)
 end
 
-function Module1:pass(Tbl)
-	-- upvalues: IsNonNullObjectFunction (copy)
-	if IsNonNullObjectFunction(Tbl) then
-		local Copy = table.clone(Tbl)
-		self.passes:set(Copy, Tbl)
+function Module1:pass(p1)
+	-- upvalues: IsNonNullObjectFunction (copy), shallowCopy (copy)
+	if IsNonNullObjectFunction(p1) then
+		local ShallowCopyResult = shallowCopy(p1)
+		self.passes:set(ShallowCopyResult, p1)
 		
-		return Copy
+		return ShallowCopyResult
 	else
-		return Tbl
+		return p1
 	end
 end
 
 function Module1:admit(Input)
-	-- upvalues: IsNonNullObjectFunction (copy), ObjectModule (copy), Array (copy)
+	-- upvalues: IsNonNullObjectFunction (copy), ObjectModule (copy), Array (copy), isArrayLike (copy)
 	if IsNonNullObjectFunction(Input) then
 		local GetResult = self.passes:get(Input)
 		
@@ -64,7 +67,7 @@ function Module1:admit(Input)
 			return GetResult
 		end
 		if ObjectModule.getPrototypeOf(Input) == nil then
-			if #Input == 0 and not next(Input) or #Input > 1 then
+			if isArrayLike(Input) then
 				if self.known:has(Input) then
 					return Input
 				end

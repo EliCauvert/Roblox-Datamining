@@ -1,4 +1,7 @@
-﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local Parent = ProgressLoading.Parent
 local CoreGui = game:GetService("CoreGui")
 local ExperienceService = game:GetService("ExperienceService")
@@ -24,14 +27,22 @@ local function getStoreJoinState(p1)
 	-- upvalues: GetLoadingScreenStoreModule (copy)
 	local LoadingScreenStoreModule = GetLoadingScreenStoreModule(p1)
 	
-	return if p1 and LoadingScreenStoreModule and LoadingScreenStoreModule.getJoinState then LoadingScreenStoreModule.getJoinState(p1) else ""
+	if p1 and LoadingScreenStoreModule and LoadingScreenStoreModule.getJoinState then
+		return LoadingScreenStoreModule.getJoinState(p1)
+	else
+		return ""
+	end
 end
 
 local function getStoreServerStatusText(p1)
 	-- upvalues: GetLoadingScreenStoreModule (copy)
 	local LoadingScreenStoreModule = GetLoadingScreenStoreModule(p1)
 	
-	return if p1 and LoadingScreenStoreModule and LoadingScreenStoreModule.getServerStatusText then LoadingScreenStoreModule.getServerStatusText(p1) else ""
+	if p1 and LoadingScreenStoreModule and LoadingScreenStoreModule.getServerStatusText then
+		return LoadingScreenStoreModule.getServerStatusText(p1)
+	else
+		return ""
+	end
 end
 
 return ReactModule.memo(function(p1)
@@ -44,7 +55,7 @@ return ReactModule.memo(function(p1)
 		wantToJoinYourFriend = "InGame.ConnectionError.Description.WantToJoinYourFriend"
 	})
 	local UseRefResult = ReactModule.useRef(0)
-	local UseRefResult1 = ReactModule.useRef(1e999)
+	local UseRefResult1 = ReactModule.useRef(math.huge)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), GuiService (upval)
 		if UseRefResult.current == 0 then
@@ -57,7 +68,7 @@ return ReactModule.memo(function(p1)
 			GuiService:ShowStatsBasedOnInputString("ConnectionHealth")
 		end
 		UseRefResult.current = 0
-		UseRefResult1.current = 1e999
+		UseRefResult1.current = math.huge
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), UseResult (copy)
@@ -88,10 +99,10 @@ return ReactModule.memo(function(p1)
 			local FIntAutoJoinNewServerTimeMsRatio = FIntAutoJoinNewServerTimeMs / 1000
 			UseRefResult3.current = RunService.Heartbeat:Connect(function()
 				-- upvalues: ClockTime (copy), FIntAutoJoinNewServerTimeMsRatio (copy), UseBindingResult2 (upval), ExperienceService (upval), p1 (upval), UseRefResult3 (upval)
-				local ClampedValue = math.clamp((os.clock() - ClockTime) / FIntAutoJoinNewServerTimeMsRatio * 100, 0, 100)
-				UseBindingResult2(ClampedValue)
+				local ClampedClockTime = math.clamp((os.clock() - ClockTime) / FIntAutoJoinNewServerTimeMsRatio * 100, 0, 100)
+				UseBindingResult2(ClampedClockTime)
 				
-				if ClampedValue >= 100 then
+				if ClampedClockTime >= 100 then
 					ExperienceService:LaunchExperience({ placeId = p1.placeId })
 					
 					if UseRefResult3.current then
@@ -100,8 +111,6 @@ return ReactModule.memo(function(p1)
 					end
 				end
 			end)
-			
-			return
 		end
 	end, { p1.placeId })
 	ReactModule.useEffect(function()
@@ -178,7 +187,7 @@ return ReactModule.memo(function(p1)
 		ProgressBarContainer = if UseStateResult then ReactModule.createElement(FoundationModule.View, {
 			LayoutOrder = 2,
 			tag = "col align-x-center align-y-bottom gap-xsmall size-full-0 auto-y",
-			sizeConstraint = { MaxSize = Vector2.new(277, 1e999) }
+			sizeConstraint = { MaxSize = Vector2.new(277, math.huge) }
 		}, {
 			ProgressBar = ReactModule.createElement(FoundationModule.Progress, {
 				shape = FoundationModule.Enums.ProgressShape.Bar,

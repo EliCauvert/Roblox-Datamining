@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent.Parent
 local TModule = require(Parent1.t)
 local CryoModule = require(Parent1.Cryo)
@@ -30,7 +33,7 @@ ThreeSectionBar.defaultProps = {
 	renderLeft = nil,
 	renderRight = nil,
 	renderCenter = nil,
-	estimatedCenterWidth = 1e999,
+	estimatedCenterWidth = math.huge,
 	automaticHeight = false,
 	sectionSpacing = 8,
 	contentPaddingLeft = UDim.new(0, 0),
@@ -42,16 +45,27 @@ ThreeSectionBar.defaultProps = {
 
 function ThreeSectionBar.init(p1)
 	-- upvalues: RoactModule (copy)
-	p1.leftWidth, p1.updateLeftWidth = RoactModule.createBinding(0)
-	p1.rightWidth, p1.updateRightWidth = RoactModule.createBinding(0)
-	p1.fullWidth, p1.updateFullWidth = RoactModule.createBinding(0)
+	local Binding, Binding2 = RoactModule.createBinding(0)
+	p1.leftWidth = Binding
+	p1.updateLeftWidth = Binding2
+	local Binding1, Binding2_1 = RoactModule.createBinding(0)
+	p1.rightWidth = Binding1
+	p1.updateRightWidth = Binding2_1
+	local Binding3, Binding2_2 = RoactModule.createBinding(0)
+	p1.fullWidth = Binding3
+	p1.updateFullWidth = Binding2_2
 	
 	function p1.computeCenteredSize(Entry): UDim2
 		-- upvalues: p1 (copy)
+		local Entry1: number = Entry[3]
 		local Largest = math.max(Entry[1], Entry[2])
-		local Magnitude: number = (Vector2.new(Entry[3] / 2, 0) - Vector2.new(Largest, 0)).magnitude
+		local Magnitude: number = (Vector2.new(Entry1 / 2, 0) - Vector2.new(Largest, 0)).magnitude
 		
-		return if p1.props.renderLeft and p1.props.renderRight then UDim2.new(0, Magnitude * 2, 1, 0) else UDim2.new(1, -Largest, 1, 0)
+		if p1.props.renderLeft and p1.props.renderRight then
+			return UDim2.new(0, Magnitude * 2, 1, 0)
+		else
+			return UDim2.new(1, -Largest, 1, 0)
+		end
 	end
 	
 	function p1.computeBumpedPosition(Entry): UDim2
@@ -119,7 +133,7 @@ function ThreeSectionBar.render(p1)
 							-- upvalues: p1 (copy)
 							local _ = Entry[1]
 							
-							return Vector2.new(math.max(0, Entry[3] - Entry[2] - p1.props.marginLeft), 1e999)
+							return Vector2.new(math.max(0, Entry[3] - Entry[2] - p1.props.marginLeft), math.huge)
 						end)
 					})
 				}
@@ -130,13 +144,21 @@ function ThreeSectionBar.render(p1)
 			AnchorPoint = _Vector2,
 			Position = RoactModule.joinBindings({ p1.leftWidth, p1.rightWidth, p1.fullWidth }):map(function(p2)
 				-- upvalues: p1 (copy), _UDim2 (ref)
-				return if math.abs(p1.computeCenteredSize(p2).X.Offset) <= p1.props.estimatedCenterWidth then p1.computeBumpedPosition(p2) else _UDim2
+				if math.abs(p1.computeCenteredSize(p2).X.Offset) <= p1.props.estimatedCenterWidth then
+					return p1.computeBumpedPosition(p2)
+				else
+					return _UDim2
+				end
 			end),
 			Size = RoactModule.joinBindings({ p1.leftWidth, p1.rightWidth, p1.fullWidth }):map(function(p2)
 				-- upvalues: p1 (copy)
 				local CenteredSize = p1.computeCenteredSize(p2)
 				
-				return if math.abs(CenteredSize.X.Offset) <= p1.props.estimatedCenterWidth then p1.computeBumpedSize(p2) else CenteredSize
+				if math.abs(CenteredSize.X.Offset) <= p1.props.estimatedCenterWidth then
+					return p1.computeBumpedSize(p2)
+				else
+					return CenteredSize
+				end
 			end)
 		}, {
 			UIPadding = RoactModule.createElement("UIPadding", {

@@ -1,4 +1,7 @@
-﻿local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
 local Parent = AvatarExperienceSearch.Parent
 local ReactModule = require(Parent.React)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
@@ -41,7 +44,7 @@ return function(p1)
 			end
 		end, { UseNavigationFocusResult })
 	end
-	local v1 = #p1.suggestedSearchTerms > 0
+	local Enabled = #p1.suggestedSearchTerms > 0
 	local NoHasQuery: boolean = FFlagAXAddSearchTrendingChips
 	
 	if FFlagAXHideSearchTrendingChipsInAutocompleteModule then
@@ -88,7 +91,7 @@ return function(p1)
 			SearchViewExposureLogger = if FFlagAXUnifiedAutocompleteExposureLogging then ReactModule.createElement(SearchViewExposureLoggerModule) else nil,
 			TrendingSearchTermsWidget = if NoHasQuery then ReactModule.createElement(TrendingSearchTermsWidgetContainerModule, { LayoutOrder = 1, onSubmitSearch = p1.onSubmitSearch }) else nil
 		}),
-		flexSlot = if AXRecentlyViewedSearchItemsIXPTest.isEnabled() or not v1 then if p1.shouldShowEmptyState then ReactModule.createElement("Frame", {
+		flexSlot = if AXRecentlyViewedSearchItemsIXPTest.isEnabled() or not Enabled then if p1.shouldShowEmptyState then ReactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			BackgroundTransparency = 1,
 			AutomaticSize = Enum.AutomaticSize.XY,

@@ -1,11 +1,15 @@
-﻿local SocialCommon = script:FindFirstAncestor("SocialCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local SocialCommon = script:FindFirstAncestor("SocialCommon")
 local Parent = SocialCommon.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
+local IconName = require(Parent.Foundation).Enums.IconName
 local SocialPersonalizationSurfaceKeysModule = require(SocialCommon.Enums.SocialPersonalizationSurfaceKeys)
-local Gear = require(Parent.Foundation).Enums.IconName.Gear
-local config = {
+local Gear = IconName.Gear
+local Methods = {
 	[SocialPersonalizationSurfaceKeysModule.Friends_AddFriends_PeopleYouMayKnow] = function(p1)
 		return p1.getShowInContextPersonalizedRecommendationsFriendsAddFriendsPeopleYouMayKnow()
 	end,
@@ -21,15 +25,15 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: UseAppPolicyFunction (copy), config (copy), UseLocalizationFunction (copy), ReactModule (copy), Gear (copy)
+	-- upvalues: UseAppPolicyFunction (copy), Methods (copy), UseLocalizationFunction (copy), ReactModule (copy), Gear (copy)
 	local SurfaceKey = p1.surfaceKey
 	local OpenPersonalizationSettingsFunction = p1.openPersonalizationSettings
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
-		-- upvalues: config (upval), SurfaceKey (copy)
+		-- upvalues: Methods (upval), SurfaceKey (copy)
 		if p2.getShowInContextPersonalizedRecommendationsSettings() then
-			local Entry = config[SurfaceKey]
+			local Method = Methods[SurfaceKey]
 			
-			return if Entry then Entry(p2) else false
+			return if Method then Method(p2) else false
 		else
 			return false
 		end

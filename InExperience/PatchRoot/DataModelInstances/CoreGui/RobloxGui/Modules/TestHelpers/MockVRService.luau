@@ -1,7 +1,10 @@
-﻿local MockVRService = {}
-MockVRService.__index = MockVRService
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
 
-function MockVRService:GetPropertyChangedSignal(p1)
+local Module = {}
+Module.__index = Module
+
+function Module:GetPropertyChangedSignal(p1)
 	if p1 == "VRDeviceAvailable" then
 		return self._vrDeviceAvailableChanged.Event
 	else
@@ -9,21 +12,21 @@ function MockVRService:GetPropertyChangedSignal(p1)
 	end
 end
 
-function MockVRService:toggleHeadsetConnectionState()
+function Module:toggleHeadsetConnectionState()
 	local NoVRDeviceAvailable = not self.VRDeviceAvailable
 	self.VRDeviceAvailable = NoVRDeviceAvailable
 	self._vrDeviceAvailableChanged:Fire(NoVRDeviceAvailable)
 end
 
-function MockVRService.new()
-	-- upvalues: MockVRService (copy)
-	local config = {
+function Module.new()
+	-- upvalues: Module (copy)
+	local Config = {
 		VRDeviceAvailable = true,
 		_vrDeviceAvailableChanged = Instance.new("BindableEvent")
 	}
-	setmetatable(config, { __index = MockVRService })
+	setmetatable(Config, { __index = Module })
 	
-	return config
+	return Config
 end
 
-return MockVRService
+return Module

@@ -1,4 +1,7 @@
-﻿local GraphQLServer = script:FindFirstAncestor("GraphQLServer")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local GraphQLServer = script:FindFirstAncestor("GraphQLServer")
 local Parent = GraphQLServer.Parent
 local UrlBuilder = require(GraphQLServer.Parent.UrlBuilder).UrlBuilder
 local UrlBase = require(GraphQLServer.Parent.UrlBuilder).UrlBase
@@ -98,13 +101,14 @@ return {
 		
 		return PromiseModule.new(function(Callback1: (any) -> (), Callback: (any) -> ())
 			-- upvalues: NewUrlBuilder (upval), p1 (copy), HttpService (upval), Fetch1 (copy), Response (upval), GraphQLError (upval), FriendsSortFeFindFriendsResponse (upval), Emitter (upval)
-			local Formatted = string.format("friends-sort-%s", HttpService:GenerateGUID(false))
-			local v1 = Fetch1(NewUrlBuilder({
+			local UrlBuilder = NewUrlBuilder({
 				userId = p1.userId,
 				limit = p1.pageLimit or 50,
 				cursor = p1.pageCursor,
 				userSort = p1.sort
-			}), {
+			})
+			local Formatted = string.format("friends-sort-%s", HttpService:GenerateGUID(false))
+			local v1 = Fetch1(UrlBuilder, {
 				method = "GET",
 				headers = { ["friends-sort"] = Formatted }
 			}):catch(function(Err)
@@ -136,8 +140,8 @@ return {
 			if Formatted == nil then return end
 			local List = {}
 			
-			for _, pageItem in pairs(v2.PageItems) do
-				table.insert(List, pageItem.id)
+			for _, PageItem in pairs(v2.PageItems) do
+				table.insert(List, PageItem.id)
 			end
 			Emitter.emit(FriendsSortFeFindFriendsResponse, {
 				sortType = "FriendScore",
@@ -157,8 +161,9 @@ return {
 		
 		return PromiseModule.new(function(Callback1: (any) -> (), Callback: (any) -> ())
 			-- upvalues: NewUrlBuilder1 (upval), p3 (copy), HttpService (upval), Fetch1 (copy), Response (upval), GraphQLError (upval), NewResult (upval), Emitter (upval)
+			local UrlBuilder = NewUrlBuilder1({ userId = p3.userId, userSort = p3.sort })
 			local Formatted = string.format("friends-sort-%s", HttpService:GenerateGUID(false))
-			local v1 = Fetch1(NewUrlBuilder1({ userId = p3.userId, userSort = p3.sort }), {
+			local v1 = Fetch1(UrlBuilder, {
 				method = "GET",
 				headers = { ["friends-sort"] = Formatted }
 			}):catch(function(Err)
@@ -191,8 +196,8 @@ return {
 			if Formatted == nil then return end
 			local List = {}
 			
-			for _, entry in Data do
-				table.insert(List, entry.id)
+			for _, Entry in Data do
+				table.insert(List, Entry.id)
 			end
 			Emitter.emit(NewResult, {
 				sortType = "Carousel",

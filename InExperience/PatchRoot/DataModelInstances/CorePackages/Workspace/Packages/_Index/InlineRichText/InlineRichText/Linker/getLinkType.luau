@@ -1,7 +1,11 @@
-﻿local InlineRichText = script:FindFirstAncestor("InlineRichText")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local InlineRichText = script:FindFirstAncestor("InlineRichText")
+local Parent = InlineRichText.Parent
 local LinkTypeModule = require(InlineRichText.Enums.LinkType)
-local Default = require(InlineRichText.Parent.LinkingProtocol).LinkingProtocol.default
-local list = {
+local Default = require(Parent.LinkingProtocol).LinkingProtocol.default
+local List = {
 	{
 		isLinkType = function(Text: string): boolean
 			return string.match(Text, "^https://") ~= nil
@@ -26,10 +30,10 @@ local list = {
 }
 
 return function(p1)
-	-- upvalues: list (copy), LinkTypeModule (copy)
-	for _, value in list do
-		if value.isLinkType(p1) then
-			return value.type
+	-- upvalues: List (copy), LinkTypeModule (copy)
+	for _, Value in List do
+		if Value.isLinkType(p1) then
+			return Value.type
 		end
 	end
 	return LinkTypeModule.Default

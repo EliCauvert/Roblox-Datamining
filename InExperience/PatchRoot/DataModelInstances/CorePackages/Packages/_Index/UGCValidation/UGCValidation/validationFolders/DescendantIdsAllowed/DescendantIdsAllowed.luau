@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 local _ = require(Parent.util.Types)
@@ -11,23 +14,23 @@ local GetFFlagUGCValidateForwardIECRestrictedUserIdsModule = require(Parent.flag
 local GetFFlagUGCValidateBackendInExperienceViaCanPublishModule = require(Parent.flags.getFFlagUGCValidateBackendInExperienceViaCanPublish)
 local GetFFlagUGCValidateMakeupCategoryParityModule = require(Parent.flags.getFFlagUGCValidateMakeupCategoryParity)
 local GetFFlagUGCValidateRejectUnsupportedCreatorTypesModule = require(Parent.flags.getFFlagUGCValidateRejectUnsupportedCreatorTypes)
-local config = { MODERATION_STATE_REVIEWING = true, Reviewing = true }
-local config1 = { MODERATION_STATE_APPROVED = true, Approved = true }
+local Set = { MODERATION_STATE_REVIEWING = true, Reviewing = true }
+local Set1 = { MODERATION_STATE_APPROVED = true, Approved = true }
 
 local function validateConfiguredCreators(p1, RestrictedUserIds): boolean
 	-- upvalues: ErrorSourceStringsModule (copy)
-	for _, restrictedUserId in RestrictedUserIds do
-		if restrictedUserId.creatorType == "Experience" then
+	for _, RestrictedUserId in RestrictedUserIds do
+		if RestrictedUserId.creatorType == "Experience" then
 			p1:fail(ErrorSourceStringsModule.Keys.ExperienceCreatorNotSupported, {
-				CreatorType = restrictedUserId.creatorType,
-				CreatorId = restrictedUserId.id
+				CreatorType = RestrictedUserId.creatorType,
+				CreatorId = RestrictedUserId.id
 			})
 			
 			return false
-		elseif restrictedUserId.creatorType ~= "User" and restrictedUserId.creatorType ~= "Group" then
+		elseif RestrictedUserId.creatorType ~= "User" and RestrictedUserId.creatorType ~= "Group" then
 			p1:fail(ErrorSourceStringsModule.Keys.UnsupportedCreatorType, {
-				CreatorType = restrictedUserId.creatorType,
-				CreatorId = restrictedUserId.id
+				CreatorType = RestrictedUserId.creatorType,
+				CreatorId = RestrictedUserId.id
 			})
 			
 			return false
@@ -36,7 +39,7 @@ local function validateConfiguredCreators(p1, RestrictedUserIds): boolean
 	return true
 end
 
-local function _(List)
+local function collectContentIdsArray(List)
 	local List1 = {}
 	
 	for i, _ in List do
@@ -60,63 +63,62 @@ local function runStudio(p2, RootInstance, ContentIds)
 		
 		return
 	end
-	for _, value in AssetCreationDetailsModule2 do
-		if value.status == ConstantsModule.ASSET_STATUS.UNKNOWN or (value.status == ConstantsModule.ASSET_STATUS.REVIEW_PENDING or value.status == ConstantsModule.ASSET_STATUS.MODERATED) then
-			local Text = tostring(value.assetId)
+	for _, Value in AssetCreationDetailsModule2 do
+		if Value.status == ConstantsModule.ASSET_STATUS.UNKNOWN or (Value.status == ConstantsModule.ASSET_STATUS.REVIEW_PENDING or Value.status == ConstantsModule.ASSET_STATUS.MODERATED) then
+			local Text = tostring(Value.assetId)
 			local ContentId = ContentIds[Text]
-			p2:fail(ErrorSourceStringsModule.Keys.DescendantIdNotApproved, {
-				ModerationMessages = if ContentId then string.format("%s.%s ( %s )", ContentId[1].instance:GetFullName(), ContentId[1].fieldName, Text) else Text
-			})
+			local Formatted: string = if ContentId then string.format("%s.%s ( %s )", ContentId[1].instance:GetFullName(), ContentId[1].fieldName, Text) else Text
+			p2:fail(ErrorSourceStringsModule.Keys.DescendantIdNotApproved, { ModerationMessages = Formatted })
 		end
 	end
 end
 
-local _ = function(List)
-	local t = {}
+local function buildOwnerLookup(List)
+	local T = {}
 	
-	for _, value in List do
-		t[tonumber(value.id)] = true
+	for _, Value in List do
+		T[tonumber(Value.id)] = true
 	end
-	return t
+	return T
 end
 
 local function buildTypedCreatorLookup(RestrictedUserIds)
-	local config = { User = {}, Group = {} }
+	local Config = { User = {}, Group = {} }
 	
-	for _, restrictedUserId in RestrictedUserIds do
-		config[restrictedUserId.creatorType][tonumber(restrictedUserId.id)] = true
+	for _, RestrictedUserId in RestrictedUserIds do
+		Config[RestrictedUserId.creatorType][tonumber(RestrictedUserId.id)] = true
 	end
-	return config
+	return Config
 end
 
 local function runBackend(p3, ContentIds, BackendConfigs)
-	-- upvalues: GetFFlagUGCValidateRejectUnsupportedCreatorTypesModule (copy), validateConfiguredCreators (copy), buildTypedCreatorLookup (copy), GetAssetCreationDetailsRCCModule (copy), ErrorSourceStringsModule (copy), config (copy), config1 (copy)
+	-- upvalues: GetFFlagUGCValidateRejectUnsupportedCreatorTypesModule (copy), validateConfiguredCreators (copy), buildTypedCreatorLookup (copy), GetAssetCreationDetailsRCCModule (copy), ErrorSourceStringsModule (copy), Set (copy), Set1 (copy)
 	local RestrictedUserIds = BackendConfigs.restrictedUserIds
 	
 	if not RestrictedUserIds or #RestrictedUserIds == 0 then return end
 	local FFlagUGCValidateRejectUnsupportedCreatorTypesModule = GetFFlagUGCValidateRejectUnsupportedCreatorTypesModule()
-	local t = {}
+	local T = {}
 	
 	if FFlagUGCValidateRejectUnsupportedCreatorTypesModule then
 		if not validateConfiguredCreators(p3, RestrictedUserIds) then return end
-		t = buildTypedCreatorLookup(RestrictedUserIds)
+		T = buildTypedCreatorLookup(RestrictedUserIds)
 	end
-	local t1 = {}
+	local T1 = {}
 	
-	for AssetId, restrictedUserId in RestrictedUserIds do
-		t1[tonumber(restrictedUserId.id)] = true
+	for AssetId, RestrictedUserId in RestrictedUserIds do
+		T1[tonumber(RestrictedUserId.id)] = true
 	end
-	for AssetId, contentId in ContentIds do
-		local v1 = contentId[1]
+	for AssetId, ContentId in ContentIds do
+		local v1 = ContentId[1]
 		local AssetCreationDetailsRCCModule, AssetCreationDetailsRCCModule2 = GetAssetCreationDetailsRCCModule(AssetId)
 		
 		if not AssetCreationDetailsRCCModule then
 			p3:forceError("Failed to load asset")
 		end
 		local Creator = AssetCreationDetailsRCCModule2.creationContext.creator
-		local NoFFlagUGCValidateRejectUnsupportedCreatorTypesModule: boolean = not FFlagUGCValidateRejectUnsupportedCreatorTypesModule or (if Creator.userId == nil then Creator.groupId ~= nil and t.Group[tonumber(Creator.groupId)] == true else t.User[tonumber(Creator.userId)] == true)
+		local NoFFlagUGCValidateRejectUnsupportedCreatorTypesModule: boolean = not FFlagUGCValidateRejectUnsupportedCreatorTypesModule or (if Creator.userId == nil then Creator.groupId ~= nil and T.Group[tonumber(Creator.groupId)] == true else T.User[tonumber(Creator.userId)] == true)
 		
-		if not t1[tonumber(if Creator.userId then Creator.userId else Creator.groupId)] or not NoFFlagUGCValidateRejectUnsupportedCreatorTypesModule then
+		if not T1[tonumber(if Creator.userId then Creator.userId else Creator.groupId)] or not NoFFlagUGCValidateRejectUnsupportedCreatorTypesModule then
 			p3:fail(ErrorSourceStringsModule.Keys.DescendantIdNotOwned, {
 				AssetId = AssetId,
 				InstanceFullName = v1.instance:GetFullName(),
@@ -125,10 +127,10 @@ local function runBackend(p3, ContentIds, BackendConfigs)
 		end
 		local ModerationState = AssetCreationDetailsRCCModule2.moderationResult.moderationState
 		
-		if config[ModerationState] then
+		if Set[ModerationState] then
 			p3:forceError("Failed to load asset " .. v1.instance:GetFullName() .. "." .. v1.fieldName .. " ( " .. AssetId .. " ) that is still going through the review process. Please, wait for a notification of completion from the review process and try again.")
 		end
-		if not config1[ModerationState] then
+		if not Set1[ModerationState] then
 			p3:fail(ErrorSourceStringsModule.Keys.DescendantIdNotApproved, {
 				ModerationMessages = string.format("%s.%s ( %s )", v1.instance:GetFullName(), v1.fieldName, AssetId)
 			})
@@ -157,12 +159,12 @@ local function runCanPublishOwnershipCheck(p4, RootInstance, ContentIds, IecConf
 	local Verdicts = CanPublishAssetsModule1.verdicts
 	
 	if not Verdicts then return end
-	for _, verdict in Verdicts do
-		if not verdict.allowed then
+	for _, Verdict in Verdicts do
+		if not Verdict.allowed then
 			p4:fail(ErrorSourceStringsModule.Keys.DescendantIdNotOwned, {
-				AssetId = verdict.assetId,
-				InstanceFullName = verdict.entry.instance:GetFullName(),
-				FieldName = verdict.entry.fieldName
+				AssetId = Verdict.assetId,
+				InstanceFullName = Verdict.entry.instance:GetFullName(),
+				FieldName = Verdict.entry.fieldName
 			})
 		end
 	end
@@ -198,12 +200,8 @@ return {
 					universeId = BackendConfigs.universeId,
 					restrictedUserIds = BackendConfigs.restrictedUserIds
 				})
-				
-				return
 			else
 				runBackend(p5, ContentIds, BackendConfigs)
-				
-				return
 			end
 		elseif ValidationEnv == ValidationEnumsModule.ValidationEnv.IEC then
 			runCanPublishOwnershipCheck(p5, RootInstance, ContentIds, ConsumerConfig.iecConfigs)

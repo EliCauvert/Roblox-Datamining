@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local AppCommonLibModule = require(Parent.AppCommonLib)
 local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
@@ -14,11 +17,11 @@ local FFlagEnableSplitPane = require(Parent.SharedFlags).FFlagEnableSplitPane
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagAXMarketplaceBreakpointEstimateFix = AvatarExperienceFlagsModule.FFlagAXMarketplaceBreakpointEstimateFix
 local FFlagAXMarketplaceBreakpointMismatchCounter = AvatarExperienceFlagsModule.FFlagAXMarketplaceBreakpointMismatchCounter
-local LANDSCAPEUIWIDTHPERCENTAGE = Constants.LANDSCAPE_UI_WIDTH_PERCENTAGE
-local CATALOGRESULTSHORIZONTALMARGIN = ConstantsModule.CATALOG_RESULTS_HORIZONTAL_MARGIN
+local LandscapeUiWidthPercentage = Constants.LANDSCAPE_UI_WIDTH_PERCENTAGE
+local CatalogResultsHorizontalMargin = ConstantsModule.CATALOG_RESULTS_HORIZONTAL_MARGIN
 
 local function getInitialScreenSizeEstimate()
-	-- upvalues: AppCommonLibModule (copy), WidgetListBreakPointEnumModule (copy), LANDSCAPEUIWIDTHPERCENTAGE (copy), CATALOGRESULTSHORIZONTALMARGIN (copy), GetBreakpointFromRowWidthModule (copy)
+	-- upvalues: AppCommonLibModule (copy), WidgetListBreakPointEnumModule (copy), LandscapeUiWidthPercentage (copy), CatalogResultsHorizontalMargin (copy), GetBreakpointFromRowWidthModule (copy)
 	if AppCommonLibModule.isSpatial() then
 		return WidgetListBreakPointEnumModule.XSmall
 	end
@@ -28,13 +31,13 @@ local function getInitialScreenSizeEstimate()
 		local ViewportSize = CurrentCamera.ViewportSize
 		local IsYBelow = ViewportSize.Y < ViewportSize.X
 		
-		return GetBreakpointFromRowWidthModule(if IsYBelow then ViewportSize.X * LANDSCAPEUIWIDTHPERCENTAGE - CATALOGRESULTSHORIZONTALMARGIN * 2 - 10 else ViewportSize.X)
+		return GetBreakpointFromRowWidthModule(if IsYBelow then ViewportSize.X * LandscapeUiWidthPercentage - CatalogResultsHorizontalMargin * 2 - 10 else ViewportSize.X)
 	else
 		return WidgetListBreakPointEnumModule.Medium
 	end
 end
 
-local function _()
+local function getSplitPaneCatalogWidthFraction() --[[ Line: 98 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FFlagEnableSplitPane (copy), Parent (copy)
 	if FFlagEnableSplitPane then
 		local Store = require(Parent.SplitPane).SplitPaneStore.getStore()
@@ -46,7 +49,7 @@ local function _()
 end
 
 local function getScreenSizeEstimate()
-	-- upvalues: AppCommonLibModule (copy), WidgetListBreakPointEnumModule (copy), GetCameraViewportSizeModule (copy), Parent (copy), FFlagEnableSplitPane (copy), LANDSCAPEUIWIDTHPERCENTAGE (copy), CATALOGRESULTSHORIZONTALMARGIN (copy), GetBreakpointFromRowWidthModule (copy)
+	-- upvalues: AppCommonLibModule (copy), WidgetListBreakPointEnumModule (copy), GetCameraViewportSizeModule (copy), Parent (copy), FFlagEnableSplitPane (copy), LandscapeUiWidthPercentage (copy), CatalogResultsHorizontalMargin (copy), GetBreakpointFromRowWidthModule (copy), getSplitPaneCatalogWidthFraction (copy)
 	if AppCommonLibModule.isSpatial() then
 		return WidgetListBreakPointEnumModule.XSmall
 	end
@@ -58,18 +61,11 @@ local function getScreenSizeEstimate()
 	local DisplayStore = require(Parent.Display).GetDisplayStore(false)
 	local GuiInset = DisplayStore.getGuiInset(false)
 	local XDelta = CameraViewportSizeModule.X - GuiInset.left - GuiInset.right
-	local v1 = nil
-	
-	if FFlagEnableSplitPane then
-		local Store = require(Parent.SplitPane).SplitPaneStore.getStore()
-		v1 = if Store.getIsBreakpointEnabled(false) then 1 - Store.getSupportWidthFraction(false) else nil
-	else
-		v1 = nil
-	end
-	return GetBreakpointFromRowWidthModule(math.max((if v1 == nil then if CameraViewportSizeModule.Y < CameraViewportSizeModule.X then XDelta * LANDSCAPEUIWIDTHPERCENTAGE else XDelta else XDelta * v1) - CATALOGRESULTSHORIZONTALMARGIN * 2, 0), DisplayStore.getPlatformScale(false))
+	local SplitPaneCatalogWidthFraction = getSplitPaneCatalogWidthFraction()
+	return GetBreakpointFromRowWidthModule(math.max((if SplitPaneCatalogWidthFraction == nil then if CameraViewportSizeModule.Y < CameraViewportSizeModule.X then XDelta * LandscapeUiWidthPercentage else XDelta else XDelta * SplitPaneCatalogWidthFraction) - CatalogResultsHorizontalMargin * 2, 0), DisplayStore.getPlatformScale(false))
 end
 
-local _ = function(): string
+local function getOrientationDimension(): string --[[ Line: 151 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: GetCameraViewportSizeModule (copy)
 	local CameraViewportSizeModule = GetCameraViewportSizeModule()
 	
@@ -77,7 +73,7 @@ local _ = function(): string
 end
 
 return function()
-	-- upvalues: FFlagAXMarketplaceBreakpointMismatchCounter (copy), GetCameraViewportSizeModule (copy), FFlagAXMarketplaceBreakpointEstimateFix (copy), getScreenSizeEstimate (copy), getInitialScreenSizeEstimate (copy), SignalsModule (copy), DebounceFunction (copy), SendAXCounterV2Function (copy), ConstantsModule (copy)
+	-- upvalues: FFlagAXMarketplaceBreakpointMismatchCounter (copy), GetCameraViewportSizeModule (copy), FFlagAXMarketplaceBreakpointEstimateFix (copy), getScreenSizeEstimate (copy), getInitialScreenSizeEstimate (copy), SignalsModule (copy), DebounceFunction (copy), SendAXCounterV2Function (copy), ConstantsModule (copy), getOrientationDimension (copy)
 	local HasCameraViewportSizeModule = if FFlagAXMarketplaceBreakpointMismatchCounter then GetCameraViewportSizeModule() ~= nil else nil
 	local ScreenSizeEstimate = if FFlagAXMarketplaceBreakpointEstimateFix then getScreenSizeEstimate() else getInitialScreenSizeEstimate()
 	local Signal, Signal2 = SignalsModule.createSignal(ScreenSizeEstimate)
@@ -102,17 +98,16 @@ return function()
 		end,
 		getDebouncedScreenSize = Signal1,
 		reportMeasuredBreakpoint = function(Measured, Source)
-			-- upvalues: Signal1 (copy), SendAXCounterV2Function (upval), ConstantsModule (upval), GetCameraViewportSizeModule (upval), HasCameraViewportSizeModule (copy), FFlagAXMarketplaceBreakpointEstimateFix (upval)
+			-- upvalues: Signal1 (copy), SendAXCounterV2Function (upval), ConstantsModule (upval), GetCameraViewportSizeModule (upval), HasCameraViewportSizeModule (copy), FFlagAXMarketplaceBreakpointEstimateFix (upval), getOrientationDimension (upval)
 			local SignalResult = Signal1(false)
 			local MarketplaceBreakpointMeasured = ConstantsModule.COUNTERS.MarketplaceBreakpointMeasured
 			local IsMeasuredMatch = Measured == SignalResult
-			local CameraViewportSizeModule = GetCameraViewportSizeModule()
 			SendAXCounterV2Function(MarketplaceBreakpointMeasured, {
 				match = tostring(IsMeasuredMatch),
 				fetched = SignalResult,
 				measured = Measured,
 				source = Source,
-				orientation = if CameraViewportSizeModule == nil then "Unknown" elseif CameraViewportSizeModule.Y < CameraViewportSizeModule.X then "Landscape" else "Portrait",
+				orientation = getOrientationDimension(),
 				hadCameraAtCreation = tostring(HasCameraViewportSizeModule),
 				estimateFix = tostring(FFlagAXMarketplaceBreakpointEstimateFix)
 			})

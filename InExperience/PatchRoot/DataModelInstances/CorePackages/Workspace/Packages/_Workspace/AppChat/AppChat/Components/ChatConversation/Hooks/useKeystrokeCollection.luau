@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -7,10 +10,10 @@ local GetAppFeaturePoliciesFunction = require(Parent.UniversalAppPolicy).getAppF
 local Default = require(Parent.LoggingProtocol).default
 local KeystrokeEventModule = require(AppChat.Analytics.KeystrokeEvent)
 local GetFIntAppChatBehaviorCollectionEnabledPercentageModule = require(AppChat.Flags.getFIntAppChatBehaviorCollectionEnabledPercentage)
-local list = { Enum.KeyCode.Return, Enum.KeyCode.KeypadEnter }
+local List = { Enum.KeyCode.Return, Enum.KeyCode.KeypadEnter }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), GetAppFeaturePoliciesFunction (copy), GetFIntAppChatBehaviorCollectionEnabledPercentageModule (copy), Players (copy), Default (copy), KeystrokeEventModule (copy), CryoModule (copy), list (copy)
+	-- upvalues: ReactModule (copy), GetAppFeaturePoliciesFunction (copy), GetFIntAppChatBehaviorCollectionEnabledPercentageModule (copy), Players (copy), Default (copy), KeystrokeEventModule (copy), CryoModule (copy), List (copy)
 	local UseRefResult = ReactModule.useRef(false)
 	local UseRefResult1 = ReactModule.useRef({})
 	local UseRefResult2 = ReactModule.useRef({})
@@ -41,13 +44,13 @@ return function(p1)
 	
 	return {
 		recordKeystroke = ReactModule.useCallback(function(p2, p3)
-			-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult3 (copy), CryoModule (upval), list (upval), p1 (copy), UseResult (copy)
+			-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult3 (copy), CryoModule (upval), List (upval), p1 (copy), UseResult (copy)
 			if not UseRefResult.current then return end
 			if p2 then
 				table.insert(UseRefResult1.current, p3.Name)
 				table.insert(UseRefResult2.current, 0)
 				table.insert(UseRefResult3.current, DateTime.now().UnixTimestampMillis)
-			elseif CryoModule.List.find(list, p3) == nil or #UseRefResult1.current ~= 0 then
+			elseif CryoModule.List.find(List, p3) == nil or #UseRefResult1.current ~= 0 then
 				table.insert(UseRefResult1.current, p3.Name)
 				table.insert(UseRefResult2.current, 1)
 				table.insert(UseRefResult3.current, DateTime.now().UnixTimestampMillis)

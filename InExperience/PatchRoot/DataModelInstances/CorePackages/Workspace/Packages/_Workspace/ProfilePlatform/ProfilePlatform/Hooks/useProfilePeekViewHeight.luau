@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
@@ -26,16 +29,16 @@ return function(p1, p2)
 	
 	return (ReactModule.useMemo(function(): number
 		-- upvalues: ConstantsModule (upval), UseTokensResult (copy), p2 (copy), UseAboutSectionHeightModuleResult (copy), FFlagProfilePlatformAddCurrentlyPlayingModule (upval), UseCurrentlyPlayingSectionHeightModuleResult (ref), p1 (copy)
-		local NewAVATARHEADSHOTHEIGHT = ConstantsModule.AVATAR_HEADSHOT_HEIGHT / 2 + UseTokensResult.Gap.Large
-		local NewCONTEXTUALINFORMATIONHEIGHT = if p2 then ConstantsModule.CONTEXTUAL_INFORMATION_HEIGHT + UseTokensResult.Gap.XXLarge else 0
-		local SOCIALROWHEIGHT = ConstantsModule.SOCIAL_ROW_HEIGHT
-		local CTABUTTONHEIGHT = ConstantsModule.CTA_BUTTON_HEIGHT
+		local NewAvatarHeadshotHeight = ConstantsModule.AVATAR_HEADSHOT_HEIGHT / 2 + UseTokensResult.Gap.Large
+		local NewContextualInformationHeight = if p2 then ConstantsModule.CONTEXTUAL_INFORMATION_HEIGHT + UseTokensResult.Gap.XXLarge else 0
+		local SocialRowHeight = ConstantsModule.SOCIAL_ROW_HEIGHT
+		local CtaButtonHeight = ConstantsModule.CTA_BUTTON_HEIGHT
 		local Total = (if UseAboutSectionHeightModuleResult == 0 then 0 else UseTokensResult.Gap.XXLarge) + 10
 		
 		if FFlagProfilePlatformAddCurrentlyPlayingModule then
 			Total += if UseCurrentlyPlayingSectionHeightModuleResult == 0 then 0 else UseTokensResult.Gap.XXLarge
 		end
-		return p1 * 0.75 + NewAVATARHEADSHOTHEIGHT + NewCONTEXTUALINFORMATIONHEIGHT + SOCIALROWHEIGHT + UseAboutSectionHeightModuleResult + CTABUTTONHEIGHT + Total + (if FFlagProfilePlatformAddCurrentlyPlayingModule then UseCurrentlyPlayingSectionHeightModuleResult else 0)
+		return p1 * 0.75 + NewAvatarHeadshotHeight + NewContextualInformationHeight + SocialRowHeight + UseAboutSectionHeightModuleResult + CtaButtonHeight + Total + (if FFlagProfilePlatformAddCurrentlyPlayingModule then UseCurrentlyPlayingSectionHeightModuleResult else 0)
 	end, {
 		p1,
 		p2,

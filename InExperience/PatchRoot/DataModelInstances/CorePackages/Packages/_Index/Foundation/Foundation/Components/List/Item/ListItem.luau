@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -22,34 +25,35 @@ local UseListItemVariantsModule = require(script.Parent.useListItemVariants)
 local ListAccessoryModule = require(script.Parent.ListAccessory)
 local UseListAccessoryVariantsModule = require(script.Parent.useListAccessoryVariants)
 local UseListModule = require(script.Parent.Parent.useList)
-local config = {
+local Map = {
 	[InputSizeModule.XSmall] = "gap-xxsmall",
 	[InputSizeModule.Small] = "gap-xxsmall",
 	[InputSizeModule.Medium] = "gap-xsmall",
 	[InputSizeModule.Large] = "gap-xsmall"
 }
-local t = {}
+local T = {}
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), t (copy), DevAssertModule (copy), UseListModule (copy), InputSizeModule (copy), UseTokensModule (copy), LineClampModule (copy), UseListItemVariantsModule (copy), UseListAccessoryVariantsModule (copy), config (copy), ReactModule (copy), ListItemInputTypeModule (copy), ViewModule (copy), ListAccessoryModule (copy), TextModule (copy), EscapeRichTextModule (copy), IconModule (copy), BuilderIconsModule (copy), RadioGroupModule (copy), CheckboxModule (copy), ToggleModule (copy), DividerModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, t)
-	local HasOnActivated: boolean = typeof(WithDefaultsModuleResult.input) == "table" and WithDefaultsModuleResult.input.onActivated ~= nil
-	DevAssertModule(not (WithDefaultsModuleResult.onActivated ~= nil and HasOnActivated), "ListItem: set `onActivated` on the item or on `input`, not both.")
+	-- upvalues: WithDefaultsModule (copy), T (copy), DevAssertModule (copy), UseListModule (copy), InputSizeModule (copy), UseTokensModule (copy), LineClampModule (copy), UseListItemVariantsModule (copy), UseListAccessoryVariantsModule (copy), Map (copy), ReactModule (copy), ListItemInputTypeModule (copy), ViewModule (copy), ListAccessoryModule (copy), TextModule (copy), EscapeRichTextModule (copy), IconModule (copy), BuilderIconsModule (copy), RadioGroupModule (copy), CheckboxModule (copy), ToggleModule (copy), DividerModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, T)
+	local HasOnActivated = WithDefaultsModuleResult.onActivated ~= nil
+	local HasOnActivated1: boolean = typeof(WithDefaultsModuleResult.input) == "table" and WithDefaultsModuleResult.input.onActivated ~= nil
+	DevAssertModule(not (HasOnActivated and HasOnActivated1), "ListItem: set `onActivated` on the item or on `input`, not both.")
 	local UseListModuleResult = UseListModule()
 	local Size = UseListModuleResult.size or InputSizeModule.Medium
 	local UseTokensModuleResult = UseTokensModule()
 	local UseListItemVariantsModuleResult = UseListItemVariantsModule(UseTokensModuleResult, Size, WithDefaultsModuleResult.lineClamp ~= nil and WithDefaultsModuleResult.lineClamp.description == LineClampModule.OneLine)
 	local Icon = UseListAccessoryVariantsModule(UseTokensModuleResult, Size, "Icon")
-	local Entry = config[Size]
-	local HasOnActivated1: boolean = typeof(WithDefaultsModuleResult.onActivated) == "table" and WithDefaultsModuleResult.onActivated.onActivated ~= nil
+	local Entry = Map[Size]
+	local HasOnActivated2: boolean = typeof(WithDefaultsModuleResult.onActivated) == "table" and WithDefaultsModuleResult.onActivated.onActivated ~= nil
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: HasOnActivated1 (copy), WithDefaultsModuleResult (copy)
-		return if HasOnActivated1 then WithDefaultsModuleResult.onActivated.onActivated elseif WithDefaultsModuleResult.onActivated == nil then nil else WithDefaultsModuleResult.onActivated
-	end, { WithDefaultsModuleResult.onActivated, HasOnActivated1 })
+		-- upvalues: HasOnActivated2 (copy), WithDefaultsModuleResult (copy)
+		return if HasOnActivated2 then WithDefaultsModuleResult.onActivated.onActivated elseif WithDefaultsModuleResult.onActivated == nil then nil else WithDefaultsModuleResult.onActivated
+	end, { WithDefaultsModuleResult.onActivated, HasOnActivated2 })
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: WithDefaultsModuleResult (copy), HasOnActivated1 (copy), ListItemInputTypeModule (upval)
+		-- upvalues: WithDefaultsModuleResult (copy), HasOnActivated2 (copy), ListItemInputTypeModule (upval)
 		if WithDefaultsModuleResult.input == nil then
-			if HasOnActivated1 then
+			if HasOnActivated2 then
 				local OnActivated = WithDefaultsModuleResult.onActivated
 				
 				return {
@@ -73,7 +77,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	end, {
 		WithDefaultsModuleResult.onActivated,
 		WithDefaultsModuleResult.input,
-		HasOnActivated1
+		HasOnActivated2
 	})
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: WithDefaultsModuleResult (copy)
@@ -88,6 +92,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		return UseMemoResult2 and string.gsub(UseMemoResult2, "%s+", "-") or ""
 	end, { UseMemoResult2 })
 	WithDefaultsModuleResult.testId = if WithDefaultsModuleResult.testId then WithDefaultsModuleResult.testId else `{UseListModuleResult.testId}--item-{UseMemoResult4}`
+	local IsNotTypeMatch: boolean = UseMemoResult1 ~= nil and UseMemoResult1.type ~= ListItemInputTypeModule.None
 	local Type = if UseMemoResult1 then UseMemoResult1.type else nil
 	local IsChecked = if UseMemoResult1 then UseMemoResult1.isChecked else nil
 	local UseResult = ReactModule.useCallback(function(p2)
@@ -178,7 +183,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 							tag = "align-x-center align-y-center auto-xy",
 							LayoutOrder = 2
 						}, WithDefaultsModuleResult.trailing) else nil,
-						ActivatedIconContainer = if UseMemoResult1 ~= nil and UseMemoResult1.type ~= ListItemInputTypeModule.None then ReactModule.createElement(ViewModule, {
+						ActivatedIconContainer = if IsNotTypeMatch then ReactModule.createElement(ViewModule, {
 							tag = "align-x-center align-y-center auto-xy",
 							LayoutOrder = 3
 						}, {

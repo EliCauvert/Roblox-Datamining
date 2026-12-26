@@ -1,4 +1,7 @@
-﻿local LocalizationService = game:GetService("LocalizationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local LocalizationService = game:GetService("LocalizationService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local GetDeepValueModule = require(AppChat.Utils.getDeepValue)
@@ -11,7 +14,13 @@ local GetFFlagEnableSocialCardsFunction = SharedFlagsModule.GetFFlagEnableSocial
 
 local function getMessageContent(p1)
 	-- upvalues: MessageModelModule (copy), Localization (copy), LocalizationService (copy), EnumMessageTypesModule (copy), Url (copy), GetFFlagEnableSocialCardsFunction (copy)
-	return if p1.previewContent then p1.previewContent elseif p1.visibility == MessageModelModule.VisibilityTypes.Hidden then Localization.new(LocalizationService.RobloxLocaleId):Format("Feature.Chat.Label.MessageNotAvailable") elseif p1.messageType == EnumMessageTypesModule.Link then Url.WWW_URL .. "games/" .. p1.gameLink.universeId elseif GetFFlagEnableSocialCardsFunction() and p1.messageType == EnumMessageTypesModule.System and p1.cards then p1.cards[1] and p1.cards[1].alt_text else tostring(p1.content)
+	if p1.previewContent then
+		return p1.previewContent
+	elseif p1.visibility == MessageModelModule.VisibilityTypes.Hidden then
+		return Localization.new(LocalizationService.RobloxLocaleId):Format("Feature.Chat.Label.MessageNotAvailable")
+	else
+		return if p1.messageType == EnumMessageTypesModule.Link then Url.WWW_URL .. "games/" .. p1.gameLink.universeId elseif GetFFlagEnableSocialCardsFunction() and p1.messageType == EnumMessageTypesModule.System and p1.cards then p1.cards[1] and p1.cards[1].alt_text else tostring(p1.content)
+	end
 end
 
 return function(p1)
@@ -19,5 +28,9 @@ return function(p1)
 	local MessagesValues = GetDeepValueModule(p1, "messages.values")
 	local PreviewMessageId = p1.previewMessageId
 	
-	return if PreviewMessageId and MessagesValues and MessagesValues[PreviewMessageId] then getMessageContent(MessagesValues[PreviewMessageId]) elseif p1.previewContent then p1.previewContent else nil
+	if PreviewMessageId and MessagesValues and MessagesValues[PreviewMessageId] then
+		return getMessageContent(MessagesValues[PreviewMessageId])
+	else
+		return if p1.previewContent then p1.previewContent else nil
+	end
 end

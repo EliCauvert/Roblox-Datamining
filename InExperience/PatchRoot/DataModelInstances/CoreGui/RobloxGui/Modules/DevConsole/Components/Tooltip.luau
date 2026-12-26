@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local ReactModule = require(CorePackages.Packages.React)
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -25,8 +28,6 @@ return function(p1)
 			-- upvalues: Flag (ref), UseStateResult2 (upval)
 			if not Flag then
 				UseStateResult2(true)
-				
-				return
 			end
 		end)
 		
@@ -62,7 +63,7 @@ return function(p1)
 					PaddingLeft = Padding,
 					PaddingRight = Padding
 				}),
-				SizeConstraint = RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(MaxWidth, 1e999) })
+				SizeConstraint = RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(MaxWidth, math.huge) })
 			})
 		})
 	})

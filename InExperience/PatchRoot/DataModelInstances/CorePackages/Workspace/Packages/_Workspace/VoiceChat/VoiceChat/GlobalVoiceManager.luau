@@ -1,34 +1,38 @@
-﻿local Parent = script:FindFirstAncestor("VoiceChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("VoiceChat").Parent
+local VoiceChatCoreModule = require(Parent.VoiceChatCore)
 local CrossExperienceVoiceModule = require(Parent.CrossExperienceVoice)
 local CrossExperienceModule = require(Parent.CrossExperience)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local Default = require(Parent.VoiceChatCore).CoreVoiceManager.default
+local Default = VoiceChatCoreModule.CoreVoiceManager.default
 local Default1 = CrossExperienceVoiceModule.CrossExperienceVoiceManager.default
-local AUDIOFOCUSMANAGEMENT = CrossExperienceModule.Constants.AUDIO_FOCUS_MANAGEMENT
+local AudioFocusManagement = CrossExperienceModule.Constants.AUDIO_FOCUS_MANAGEMENT
 local FFlagEnableCrossExpVoice = SharedFlagsModule.GetFFlagEnableCrossExpVoice()
 local FFlagEnableCrossExperienceVoiceCaptureMute = SharedFlagsModule.GetFFlagEnableCrossExperienceVoiceCaptureMute()
-local GlobalVoiceManager = {}
-GlobalVoiceManager.__index = GlobalVoiceManager
+local Module = {}
+Module.__index = Module
 
-function GlobalVoiceManager.new()
-	-- upvalues: GlobalVoiceManager (copy)
-	local t = {}
-	setmetatable(t, GlobalVoiceManager)
+function Module.new()
+	-- upvalues: Module (copy)
+	local T = {}
+	setmetatable(T, Module)
 	
-	return t
+	return T
 end
 
-function GlobalVoiceManager:isPublicVoiceFocused(): boolean
-	-- upvalues: FFlagEnableCrossExpVoice (copy), Default1 (copy), AUDIOFOCUSMANAGEMENT (copy)
-	return not FFlagEnableCrossExpVoice or Default1:getCurrentAudioContext() == AUDIOFOCUSMANAGEMENT.UGC.CONTEXT_ID
+function Module:isPublicVoiceFocused(): boolean
+	-- upvalues: FFlagEnableCrossExpVoice (copy), Default1 (copy), AudioFocusManagement (copy)
+	return not FFlagEnableCrossExpVoice or Default1:getCurrentAudioContext() == AudioFocusManagement.UGC.CONTEXT_ID
 end
 
-function GlobalVoiceManager:isPrivateVoiceFocused(): boolean
-	-- upvalues: FFlagEnableCrossExpVoice (copy), Default1 (copy), AUDIOFOCUSMANAGEMENT (copy)
-	return FFlagEnableCrossExpVoice and Default1:getCurrentAudioContext() == AUDIOFOCUSMANAGEMENT.CEV.CONTEXT_ID
+function Module:isPrivateVoiceFocused(): boolean
+	-- upvalues: FFlagEnableCrossExpVoice (copy), Default1 (copy), AudioFocusManagement (copy)
+	return FFlagEnableCrossExpVoice and Default1:getCurrentAudioContext() == AudioFocusManagement.CEV.CONTEXT_ID
 end
 
-function GlobalVoiceManager:MuteAll(p1)
+function Module:MuteAll(p1)
 	-- upvalues: FFlagEnableCrossExperienceVoiceCaptureMute (copy), Default1 (copy), Default (copy)
 	if self:isPrivateVoiceFocused() and FFlagEnableCrossExperienceVoiceCaptureMute then
 		Default1:muteAll(p1)
@@ -38,7 +42,7 @@ function GlobalVoiceManager:MuteAll(p1)
 	end
 end
 
-function GlobalVoiceManager:UnmuteAll(p1)
+function Module:UnmuteAll(p1)
 	-- upvalues: FFlagEnableCrossExperienceVoiceCaptureMute (copy), Default1 (copy), Default (copy)
 	if self:isPrivateVoiceFocused() and FFlagEnableCrossExperienceVoiceCaptureMute then
 		Default1:unmuteAll(p1)
@@ -48,6 +52,6 @@ function GlobalVoiceManager:UnmuteAll(p1)
 	end
 end
 
-GlobalVoiceManager.default = GlobalVoiceManager.new()
+Module.default = Module.new()
 
-return GlobalVoiceManager
+return Module

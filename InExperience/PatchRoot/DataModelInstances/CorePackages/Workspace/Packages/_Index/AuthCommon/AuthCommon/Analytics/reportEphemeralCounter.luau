@@ -1,6 +1,10 @@
-﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("AuthCommon").Parent
+local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local Platform = game:GetService("UserInputService"):GetPlatform()
-local FStringLuaAppEphemeralCounterPrefix = require(script:FindFirstAncestor("AuthCommon").Parent.SharedFlags).FStringLuaAppEphemeralCounterPrefix
+local FStringLuaAppEphemeralCounterPrefix = require(Parent.SharedFlags).FStringLuaAppEphemeralCounterPrefix
 
 return function(CounterName, Amount)
 	-- upvalues: Platform (copy), FStringLuaAppEphemeralCounterPrefix (copy), RbxAnalyticsService (copy)

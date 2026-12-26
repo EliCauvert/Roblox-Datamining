@@ -1,4 +1,7 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -11,13 +14,14 @@ local AnalyticsModule = require(InExperienceShop.Analytics)
 local ShopPageType = if AnalyticsModule then AnalyticsModule.Constants.ShopPageType else nil
 local ShopPageType1 = require(InExperienceShop.Analytics.Constants).ShopPageType
 local UseShopImpressionsDetectorModule = require(InExperienceShop.Hooks.useShopImpressionsDetector)
+local ConstantsModule = require(InExperienceShop.Constants)
 local _ = require(InExperienceShop.Types)
-local Formatted = string.format("Type at least %d characters to search", require(InExperienceShop.Constants).SEARCH_MIN_LENGTH)
-local config = { emptyText = "CommonUI.Messages.Response.NoResults" }
+local Formatted = string.format("Type at least %d characters to search", ConstantsModule.SEARCH_MIN_LENGTH)
+local Config = { emptyText = "CommonUI.Messages.Response.NoResults" }
 
 return function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), UseShopImpressionsDetectorModule (copy), ShopPageType (copy), ReactModule (copy), ItemRowModule (copy), ShopPageType1 (copy), Formatted (copy), View (copy), ScrollView (copy), FoundationModule (copy), Text (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), UseShopImpressionsDetectorModule (copy), ShopPageType (copy), ReactModule (copy), ItemRowModule (copy), ShopPageType1 (copy), Formatted (copy), View (copy), ScrollView (copy), FoundationModule (copy), Text (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local UseShopImpressionsDetectorModuleResult = UseShopImpressionsDetectorModule({
 		isPageActive = true,
 		externalScrollSignal = nil,
@@ -34,9 +38,9 @@ return function(Frame)
 		end
 		local Elements = {}
 		
-		for LayoutOrder, row in Frame.rows do
+		for LayoutOrder, Row in Frame.rows do
 			Elements["Row" .. LayoutOrder] = ReactModule.createElement(ItemRowModule, {
-				items = row,
+				items = Row,
 				columnCount = Frame.columnCount,
 				rowIndex = LayoutOrder,
 				onItemActivated = Frame.onItemActivated,

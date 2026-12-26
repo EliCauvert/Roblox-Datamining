@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Players = game:GetService("Players")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local RoactRodux = InGameMenuDependenciesModule.RoactRodux
@@ -14,15 +17,13 @@ end
 
 function FriendStatusConnector.render(p1)
 	-- upvalues: Roact (copy), ExternalEventConnectionModule (copy), Players (copy)
-	local config = {
+	local Data = {
 		PlayerAdded = Roact.createElement(ExternalEventConnectionModule, {
 			event = Players.PlayerAdded,
 			callback = function(LocalPlayer)
 				-- upvalues: Players (upval), p1 (copy)
 				if LocalPlayer == Players.LocalPlayer then
 					p1:setState({ localPlayer = LocalPlayer })
-					
-					return
 				else
 					p1.props.setFriendStatus(LocalPlayer.UserId, Enum.FriendStatus.Unknown)
 				end
@@ -38,7 +39,7 @@ function FriendStatusConnector.render(p1)
 	}
 	
 	if p1.state.localPlayer then
-		config.FriendStatusChanged = Roact.createElement(ExternalEventConnectionModule, {
+		Data.FriendStatusChanged = Roact.createElement(ExternalEventConnectionModule, {
 			event = Players.LocalPlayer.FriendStatusChanged,
 			callback = function(Player, p2)
 				-- upvalues: p1 (copy)
@@ -46,7 +47,7 @@ function FriendStatusConnector.render(p1)
 			end
 		})
 	end
-	return Roact.createFragment(config)
+	return Roact.createFragment(Data)
 end
 
 return RoactRodux.UNSTABLE_connect2(nil, function(Callback)

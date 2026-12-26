@@ -1,13 +1,17 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 local ChatEntryPointNames = require(CorePackages.Workspace.Packages.SocialCommon).Enums.ChatEntryPointNames
 local ApolloClientModule = require(CoreGui.RobloxGui.Modules.ApolloClient)
+local GetFFlagFixSettingshubImportOrderModule = require(RobloxGui.Modules.Flags.GetFFlagFixSettingshubImportOrder)
 local FFlagRemoveLoadingTimeoutModule = require(RobloxGui.Modules.Flags.FFlagRemoveLoadingTimeout)
 local EnabledResult = require(CorePackages.Workspace.Packages.Chrome).Enabled()
 
-if require(RobloxGui.Modules.Flags.GetFFlagFixSettingshubImportOrder)() and (not FFlagRemoveLoadingTimeoutModule or not EnabledResult) then
-	CoreGui:WaitForChild("TopBarApp", if FFlagRemoveLoadingTimeoutModule then 1e999 else nil)
+if GetFFlagFixSettingshubImportOrderModule() and (not FFlagRemoveLoadingTimeoutModule or not EnabledResult) then
+	CoreGui:WaitForChild("TopBarApp", if FFlagRemoveLoadingTimeoutModule then math.huge else nil)
 end
 local SettingsHubModule = require(RobloxGui.Modules.Settings.SettingsHub)
 local ParentContainerModule = require(CorePackages.Workspace.Packages.AppChat.ParentContainer)
@@ -33,8 +37,6 @@ if SSUIMetaLuaEngineFeature then
 			-- upvalues: SafetyService (copy)
 			if p1 then
 				SafetyService:ReportPartyChatWindowOpen()
-				
-				return
 			else
 				SafetyService:ReportPartyChatWindowClose()
 			end

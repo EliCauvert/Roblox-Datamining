@@ -1,4 +1,7 @@
-﻿local Array = require(script.Parent.Parent.Parent.LuauPolyfill).Array
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
+
+local Array = require(script.Parent.Parent.Parent.LuauPolyfill).Array
 local HttpService = game:GetService("HttpService")
 local _ = require(script.Parent.ast)
 local VisitFunction = require(script.Parent.visitor).visit
@@ -43,7 +46,11 @@ Leave = {
 		local v2 = Callback(p1.directives, " ")
 		local SelectionSet = p1.selectionSet
 		
-		return if Name or v2 and v2 ~= "" or v1 and v1 ~= "" or Operation ~= "query" then Callback({ Operation, Callback({ Name, v1 }), v2, SelectionSet }, " ") else SelectionSet
+		if Name or v2 and v2 ~= "" or v1 and v1 ~= "" or Operation ~= "query" then
+			return Callback({ Operation, Callback({ Name, v1 }), v2, SelectionSet }, " ")
+		else
+			return SelectionSet
+		end
 	end,
 	VariableDefinition = function(_, p1): string
 		-- upvalues: Callback1 (ref), Callback (ref)
@@ -287,11 +294,15 @@ Leave = {
 
 Callback = function(Directives, p1)
 	-- upvalues: Array (copy)
-	local P80 = p1 or ""
+	local p2 = p1 or ""
 	
-	return if Directives then Array.join(Array.filter(Directives, function(p2): boolean
-		return tostring(p2) and p2 ~= ""
-	end), P80) else ""
+	if Directives then
+		return Array.join(Array.filter(Directives, function(p3): boolean
+			return tostring(p3) and p3 ~= ""
+		end), p2)
+	else
+		return ""
+	end
 end
 
 Callback2 = function(Fields)
@@ -300,9 +311,9 @@ Callback2 = function(Fields)
 end
 
 Callback1 = function(Text, DefaultValue, p1): string
-	local P85 = p1 or ""
+	local p2 = p1 or ""
 	
-	return if DefaultValue == nil or DefaultValue == "" then "" else Text .. tostring(DefaultValue) .. tostring(P85)
+	return if DefaultValue == nil or DefaultValue == "" then "" else Text .. tostring(DefaultValue) .. tostring(p2)
 end
 
 Callback3 = function(Text: string)

@@ -1,10 +1,14 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local FFlagBuildExperienceAdvancedPreviewSpecs = require(Parent.SharedFlags).FFlagBuildExperienceAdvancedPreviewSpecs
+local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
 local FFlagBuildExperienceModelPickerChipShrinkModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPickerChipShrink)
-local AgentSpecDebugSheetModule = if require(BuildExperience.Flags.FFlagBuildExperienceModelPicker) then require(BuildExperience.Components.AgentSpecDebug.AgentSpecDebugSheet) else nil
+local AgentSpecDebugSheetModule = if FFlagBuildExperienceModelPickerModule then require(BuildExperience.Components.AgentSpecDebug.AgentSpecDebugSheet) else nil
 local _ = require(script.Parent.ModelPickerTypes)
 local Chip = FoundationModule.Chip
 local IconButton = FoundationModule.IconButton
@@ -53,26 +57,24 @@ return function(Frame)
 	if Frame.isOpen then
 		local Elements = {}
 		
-		for LayoutOrder, option in Frame.data.options do
-			Elements[option.id] = ReactModule.createElement(Option, {
+		for LayoutOrder, Option1 in Frame.data.options do
+			Elements[Option1.id] = ReactModule.createElement(Option, {
 				LayoutOrder = LayoutOrder,
-				label = option.label,
-				description = if option.isAvailable then option.description else Frame.unavailableText,
-				isDisabled = Frame.isDisabled or not option.isAvailable,
-				isSelected = not IsSelected and Frame.selectedId == option.id,
+				label = Option1.label,
+				description = if Option1.isAvailable then Option1.description else Frame.unavailableText,
+				isDisabled = Frame.isDisabled or not Option1.isAvailable,
+				isSelected = not IsSelected and Frame.selectedId == Option1.id,
 				onActivated = function()
-					-- upvalues: Frame (copy), option (copy)
-					Frame.onSelect(option.id)
+					-- upvalues: Frame (copy), Option1 (copy)
+					Frame.onSelect(Option1.id)
 				end,
-				testId = `ModelPicker.Option.{option.id}`
+				testId = `ModelPicker.Option.{Option1.id}`
 			})
 		end
-		local CreateElementFunction = ReactModule.createElement
-		local config = {
+		Element = ReactModule.createElement(View, {
 			tag = "col items-stretch gap-medium size-full-0 auto-y padding-y-xsmall",
 			testId = "ModelPicker.Options"
-		}
-		local config1 = {
+		}, {
 			Options = ReactModule.createElement(ReactModule.Fragment, nil, Elements),
 			Unavailable = if #Frame.data.options == 0 then ReactModule.createElement(Text, {
 				LayoutOrder = 1,
@@ -154,16 +156,19 @@ return function(Frame)
 					Text = InternalTesting.hint
 				})
 			}) else nil
-		}
-		Element = if #Frame.data.options == 0 and InternalTesting == nil then ReactModule.createElement(Text, {
-			tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left",
-			Text = Frame.unavailableText
-		}) else CreateElementFunction(View, config, config1)
+		})
+		
+		if #Frame.data.options == 0 and InternalTesting == nil then
+			Element = ReactModule.createElement(Text, {
+				tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left",
+				Text = Frame.unavailableText
+			})
+		end
 	end
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Chip = ReactModule.createElement(View, {
 			LayoutOrder = Frame.LayoutOrder,
-			sizeConstraint = if FFlagBuildExperienceModelPickerChipShrinkModule then { MaxSize = Vector2.new(180, 1e999) } else nil,
+			sizeConstraint = if FFlagBuildExperienceModelPickerChipShrinkModule then { MaxSize = Vector2.new(180, math.huge) } else nil,
 			tag = {
 				["auto-xy stroke-standard stroke-default radius-circle"] = true,
 				shrink = FFlagBuildExperienceModelPickerChipShrinkModule

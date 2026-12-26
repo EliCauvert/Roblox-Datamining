@@ -1,10 +1,14 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.0ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
+local UIBloxModule = require(Parent.UIBlox)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseLocalizedStringsModule = require(GenericAbuseReporting.LocalizationKeys.useLocalizedStrings)
-local UseLayerCollectorFunction = require(Parent.UIBlox).Core.Layout.LayerCollector.useLayerCollector
+local UseLayerCollectorFunction = UIBloxModule.Core.Layout.LayerCollector.useLayerCollector
 local View = FoundationModule.View
 local Text = FoundationModule.Text
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -16,12 +20,12 @@ local ScrollViewGradientModule = require(GenericAbuseReporting.Common.ScrollView
 local SideModalModule = require(GenericAbuseReporting.Common.SideModal)
 local SideModalDropdownButtonModule = require(GenericAbuseReporting.Common.SideModalDropdownButton)
 
-local function _(p1, p2): number
+local function getContentRightPadding(p1, p2): number --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
 	return if p2.Y < p1.Y then 16 else 1
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLayerCollectorFunction (copy), ReactModule (copy), UseLocalizedStringsModule (copy), UseLocalizationFunction (copy), CreateNextOrderFunction (copy), View (copy), SideModalModule (copy), ScrollViewGradientModule (copy), Text (copy), SideModalDropdownButtonModule (copy), CommentTextFieldModule (copy), ButtonListModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseLayerCollectorFunction (copy), ReactModule (copy), UseLocalizedStringsModule (copy), UseLocalizationFunction (copy), CreateNextOrderFunction (copy), View (copy), SideModalModule (copy), ScrollViewGradientModule (copy), Text (copy), SideModalDropdownButtonModule (copy), CommentTextFieldModule (copy), ButtonListModule (copy), getContentRightPadding (copy)
 	local UseTokensResult = UseTokensFunction()
 	local AbsoluteSize = UseLayerCollectorFunction().absoluteSize
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -79,6 +83,33 @@ return function(p1)
 		return function() end
 	end, { UseRefResult.current, AbsoluteSize })
 	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: p1 (copy), UseStateResult3 (copy), UseStateResult6 (copy), UseStateResult11 (copy)
+		p1.onSubmit(UseStateResult3, UseStateResult6, UseStateResult11)
+	end, {
+		p1.onSubmit,
+		UseStateResult3,
+		UseStateResult6,
+		UseStateResult11
+	})
+	local UseResult1 = ReactModule.useCallback(function(): boolean
+		-- upvalues: UseStateResult3 (copy), UseStateResult6 (copy), UseStateResult2 (copy), UseStateResult2_1 (copy)
+		if UseStateResult3 ~= "" and UseStateResult6 ~= "" then
+			return true
+		end
+		if UseStateResult3 == "" then
+			UseStateResult2(true)
+		end
+		if UseStateResult6 == "" then
+			UseStateResult2_1(true)
+		end
+		return false
+	end, {
+		UseStateResult3,
+		UseStateResult6,
+		UseStateResult2,
+		UseStateResult2_1
+	})
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_7 (copy), UseStateResult2_8 (copy)
 		UseStateResult2_7(false)
 		UseStateResult2_8(false)
@@ -89,33 +120,8 @@ return function(p1)
 			screenSize = AbsoluteSize,
 			buttonProps = {
 				text = UseLocalizedStringsModuleResult.formSubmit,
-				onActivated = ReactModule.useCallback(function()
-					-- upvalues: p1 (copy), UseStateResult3 (copy), UseStateResult6 (copy), UseStateResult11 (copy)
-					p1.onSubmit(UseStateResult3, UseStateResult6, UseStateResult11)
-				end, {
-					p1.onSubmit,
-					UseStateResult3,
-					UseStateResult6,
-					UseStateResult11
-				}),
-				validateState = ReactModule.useCallback(function(): boolean
-					-- upvalues: UseStateResult3 (copy), UseStateResult6 (copy), UseStateResult2 (copy), UseStateResult2_1 (copy)
-					if UseStateResult3 ~= "" and UseStateResult6 ~= "" then
-						return true
-					end
-					if UseStateResult3 == "" then
-						UseStateResult2(true)
-					end
-					if UseStateResult6 == "" then
-						UseStateResult2_1(true)
-					end
-					return false
-				end, {
-					UseStateResult3,
-					UseStateResult6,
-					UseStateResult2,
-					UseStateResult2_1
-				})
+				onActivated = UseResult,
+				validateState = UseResult1
 			},
 			footerContent = p1.footerContent,
 			onAbandon = p1.onAbandon,
@@ -137,7 +143,7 @@ return function(p1)
 				Padding = ReactModule.createElement("UIPadding", {
 					PaddingBottom = UDim.new(0, 10),
 					PaddingLeft = UDim.new(0, 1),
-					PaddingRight = UDim.new(0, if UseStateResult13.Y < UseStateResult12.Y then 16 else 1)
+					PaddingRight = UDim.new(0, getContentRightPadding(UseStateResult12, UseStateResult13))
 				}),
 				ReportProblemFrame = ReactModule.createElement(View, {
 					ZIndex = 3,
@@ -257,7 +263,7 @@ return function(p1)
 					title = if UseStateResult8 then UseLocalizationResult.submitDialogProblemSubheading else UseLocalizationResult.submitDialogSurfaceSubheading,
 					width = math.min(400, AbsoluteSize.X - 50) - 50,
 					height = math.min(500, AbsoluteSize.Y - 50) - 50,
-					onAbandon = UseResult,
+					onAbandon = UseResult2,
 					closeWithAnimation = UseStateResult10
 				}, {
 					ScrollView = ReactModule.createElement(ScrollViewGradientModule, { gradientHeight = 48, Size = UDim2.new(1, 0, 1, 0) }, {
@@ -271,8 +277,6 @@ return function(p1)
 									UseStateResult2_3(p3)
 									UseStateResult2(false)
 									UseStateResult2_9(true)
-									
-									return
 								else
 									UseStateResult2_5(p2)
 									UseStateResult2_6(p3)

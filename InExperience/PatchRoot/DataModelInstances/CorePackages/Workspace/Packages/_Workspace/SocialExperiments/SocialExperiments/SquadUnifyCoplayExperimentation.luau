@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SocialExperiments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("SocialExperiments").Parent
 local ExperimentCacheManager = require(Parent.ExperimentCacheManager).ExperimentCacheManager
 local SquadsUnifyCoplayExpLayer = game:DefineFastString("SquadsUnifyCoplayExpLayer", "Party.Formation.Create.PartyNudge")
 local SquadsUnifyCoplayOneOnOnePartyCreationVariant = game:DefineFastString("SquadsUnifyCoplayOneOnOnePartyCreationVariant", "enableOneOnOnePartyCreation")
@@ -8,7 +11,7 @@ local EnableSquadsUnifyCoplayMultiInvitePartyCreationDev = game:DefineFastFlag("
 local EnableSquadsUnifyCoplayExperimentationDev = game:DefineFastFlag("EnableSquadsUnifyCoplayExperimentation_dev", false)
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
 
-local function _(p1)
+local function getIsUserInTreatment(p1)
 	-- upvalues: ExperimentCacheManager (copy), SquadsUnifyCoplayExpLayer (copy)
 	local LayerVariables = ExperimentCacheManager.default:getLayerVariables(SquadsUnifyCoplayExpLayer)
 	

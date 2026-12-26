@@ -1,4 +1,7 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.parser.block.BlockParserFactory)
 local _ = require(CommonMark.parser.delimiter.DelimiterProcessor)
 local _ = require(CommonMark.internal.DocumentParser)

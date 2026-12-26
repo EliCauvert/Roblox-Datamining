@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local Components = script.Parent.Parent.Parent.Components
@@ -33,8 +36,6 @@ function MainViewLog.init(p1)
 		-- upvalues: p1 (copy)
 		if p1.props.isClientView then
 			p1.props.ClientLogData:setFilter(p2, p3)
-			
-			return
 		else
 			p1.props.ServerLogData:setFilter(p2, p3)
 		end
@@ -44,8 +45,6 @@ function MainViewLog.init(p1)
 		-- upvalues: p1 (copy)
 		if p1.forceUpdate then
 			p1:forceUpdate()
-			
-			return
 		else
 			p1:setState({})
 		end
@@ -55,8 +54,6 @@ function MainViewLog.init(p1)
 		-- upvalues: p1 (copy)
 		if p1.props.isClientView then
 			p1.props.ClientLogData:setSearchTerm(p2)
-			
-			return
 		else
 			p1.props.ServerLogData:setSearchTerm(p2)
 		end
@@ -100,7 +97,7 @@ function MainViewLog.render(p1)
 	local IsClientView = p1.props.isClientView
 	local UtilTabHeight: number = p1.state.utilTabHeight
 	local SearchTerm = if IsClientView then p1.props.ClientLogData:getSearchTerm() else p1.props.ServerLogData:getSearchTerm()
-	local config = {
+	local Data = {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			Padding = UDim.new(0, MainRowPadding)
@@ -112,7 +109,7 @@ function MainViewLog.render(p1)
 	for i, Name in ipairs(MsgTypeNamesOrdered) do
 		OrderedCheckboxState[i] = { name = Name, state = Filters[Name] }
 	end
-	config.UtilAndTab = RoactModule.createElement(UtilAndTabModule, {
+	Data.UtilAndTab = RoactModule.createElement(UtilAndTabModule, {
 		layoutOrder = 1,
 		windowWidth = Size.X.Offset,
 		formFactor = FormFactor,
@@ -129,12 +126,12 @@ function MainViewLog.render(p1)
 	
 	if UtilTabHeight > 0 then
 		if IsClientView then
-			config.ClientLog = RoactModule.createElement(ClientLogModule, {
+			Data.ClientLog = RoactModule.createElement(ClientLogModule, {
 				layoutOrder = 2,
 				size = UDim2.new(1, 0, 1, -UtilTabHeight)
 			})
 		else
-			config.ServerLog = RoactModule.createElement(ServerLogModule, {
+			Data.ServerLog = RoactModule.createElement(ServerLogModule, {
 				layoutOrder = 2,
 				size = UDim2.new(1, 0, 1, -UtilTabHeight)
 			})
@@ -145,7 +142,7 @@ function MainViewLog.render(p1)
 		LayoutOrder = 3,
 		Size = Size,
 		BackgroundColor3 = ConstantsModule.Color.BaseGray
-	}, config)
+	}, Data)
 end
 
 return RoactRoduxModule.UNSTABLE_connect2(function(p2, _)

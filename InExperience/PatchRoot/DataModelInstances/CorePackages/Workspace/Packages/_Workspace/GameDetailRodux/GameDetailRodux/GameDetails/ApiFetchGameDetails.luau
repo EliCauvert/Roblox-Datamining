@@ -1,4 +1,7 @@
-﻿local GameDetailRodux = script:FindFirstAncestor("GameDetailRodux")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local GameDetailRodux = script:FindFirstAncestor("GameDetailRodux")
 local Parent = GameDetailRodux.Parent
 local PromiseModule = require(Parent.Promise)
 local ArgCheckModule = require(Parent.ArgCheck)
@@ -37,14 +40,14 @@ return {
 				else
 					local FromJsonDataResults = {}
 					
-					for _, entry in ipairs(Data) do
-						local FromJsonDataResult = GameDetailModelModule.fromJsonData(entry)
+					for _, Entry in ipairs(Data) do
+						local FromJsonDataResult = GameDetailModelModule.fromJsonData(Entry)
 						FromJsonDataResults[FromJsonDataResult.id] = FromJsonDataResult
 						NewResults["luaapp.gamesapi.games." .. FromJsonDataResult.id] = ResultModule.new(true, FromJsonDataResult)
 					end
-					for _, value in pairs(p4) do
-						if not FromJsonDataResults[value] then
-							p3:dispatch(SetGameDetailErrorModule(value, EnumGameDetailErrorTypes.ExperienceUnavailable))
+					for _, Value in pairs(p4) do
+						if not FromJsonDataResults[Value] then
+							p3:dispatch(SetGameDetailErrorModule(Value, EnumGameDetailErrorTypes.ExperienceUnavailable))
 						end
 					end
 					if next(FromJsonDataResults) then

@@ -1,5 +1,10 @@
-﻿local ImpressionEnumsModule = require(script.Parent.Parent.Enums.ImpressionEnums)
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+local ImpressionEnumsModule = require(script.Parent.Parent.Enums.ImpressionEnums)
+local FFlagAXFixUnifiedPurchaseFieldLanding = require(Parent.AvatarExperienceFlags).FFlagAXFixUnifiedPurchaseFieldLanding
+local Metatable = {
 	__newindex = function(_, Text)
 		error("Attempt to insert into impressions schemas: " .. Text)
 	end,
@@ -17,7 +22,7 @@ local config = {
 		return RawValue
 	end
 }
-local config1 = {
+local Data = {
 	defaultItem = require(script.Parent.ImpressionsUtil).buildSchema(require(script.Parent.Parent.Constants).IMPRESSIONS_EVENTS.AvatarItems, {
 		enumMap = {
 			contentType = {
@@ -64,8 +69,8 @@ local config1 = {
 	})
 }
 
-if require(script:FindFirstAncestor("AvatarExperienceAnalytics").Parent.AvatarExperienceFlags).FFlagAXFixUnifiedPurchaseFieldLanding then
-	local SurfaceSpecificAnalyticsMetadata = config1.defaultItem.surfaceSpecificAnalyticsMetadata
+if FFlagAXFixUnifiedPurchaseFieldLanding then
+	local SurfaceSpecificAnalyticsMetadata = Data.defaultItem.surfaceSpecificAnalyticsMetadata
 	
 	if SurfaceSpecificAnalyticsMetadata then
 		SurfaceSpecificAnalyticsMetadata[ImpressionEnumsModule.MarketplaceSurfaceType.HOMEPAGE] = {
@@ -83,6 +88,6 @@ if require(script:FindFirstAncestor("AvatarExperienceAnalytics").Parent.AvatarEx
 		}
 	end
 end
-setmetatable(config1, config)
+setmetatable(Data, Metatable)
 
-return config1
+return Data

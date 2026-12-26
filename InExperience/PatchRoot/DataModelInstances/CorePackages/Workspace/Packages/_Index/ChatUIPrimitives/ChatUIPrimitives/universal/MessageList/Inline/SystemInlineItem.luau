@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Signals)
 local SystemContentModelModule = require(script.Parent.Parent.Parent.ContentKinds.System.SystemContentModel)

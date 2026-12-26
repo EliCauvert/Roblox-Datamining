@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -30,15 +33,15 @@ return ReactModule.memo(function(p1)
 				}
 			})
 		else
-			local config = {
+			local Data = {
 				name = p1.debugName,
 				message = `Nil componentType in SduiAccordion at index {Index}`
 			}
 			
 			if FFlagSduiErrorPaths then
-				AddSduiErrorContextFieldsFunction(config, ComponentConfig.errorContext)
+				AddSduiErrorContextFieldsFunction(Data, ComponentConfig.errorContext)
 			end
-			p1.sduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilComponentType, config, p1.sduiContext.appPage)
+			p1.sduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilComponentType, Data, p1.sduiContext.appPage)
 		end
 	end
 	return ReactModule.createElement(Accordion.Root, {

@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local CreateProxyFunction = require(Parent.SignalsExperimental).createProxy
@@ -9,21 +12,29 @@ local ParseIsoDateUnixMillisModule = require(AppChat.Utils.parseIsoDateUnixMilli
 
 local function keepSendingMessageStableKey(p1, p2)
 	-- upvalues: CryoModule (copy)
-	return if p1 == nil or p1.stableKey == nil or p1.stableKey == p1.id or p2.stableKey ~= nil and p2.stableKey ~= p2.id then p2 else CryoModule.Dictionary.join(p2, { stableKey = p1.stableKey })
+	if p1 == nil or p1.stableKey == nil or p1.stableKey == p1.id or p2.stableKey ~= nil and p2.stableKey ~= p2.id then
+		return p2
+	else
+		return CryoModule.Dictionary.join(p2, { stableKey = p1.stableKey })
+	end
 end
 
-local function _(p1, p2)
+local function getCreatedAtUnixMillis(p1, p2)
 	-- upvalues: ParseIsoDateUnixMillisModule (copy)
-	return if p2 == nil or p2.created_at ~= p1.created_at or p2.createdAtUnixMillis == nil then ParseIsoDateUnixMillisModule(p1.created_at) else p2.createdAtUnixMillis
+	if p2 == nil or p2.created_at ~= p1.created_at or p2.createdAtUnixMillis == nil then
+		return ParseIsoDateUnixMillisModule(p1.created_at)
+	else
+		return p2.createdAtUnixMillis
+	end
 end
 
 local function withCreatedAtUnixMillis(JoinResult, p1)
 	-- upvalues: ParseIsoDateUnixMillisModule (copy), CryoModule (copy)
-	local t = {}
+	local T = {}
 	local ParseIsoDateUnixMillisModuleResult = if p1 == nil or p1.created_at ~= JoinResult.created_at or p1.createdAtUnixMillis == nil then ParseIsoDateUnixMillisModule(JoinResult.created_at) else p1.createdAtUnixMillis
 	
 	if ParseIsoDateUnixMillisModuleResult ~= JoinResult.createdAtUnixMillis then
-		t.createdAtUnixMillis = if ParseIsoDateUnixMillisModuleResult == nil then CryoModule.None else ParseIsoDateUnixMillisModuleResult
+		T.createdAtUnixMillis = if ParseIsoDateUnixMillisModuleResult == nil then CryoModule.None else ParseIsoDateUnixMillisModuleResult
 	end
 	local RepliesTo = JoinResult.replies_to
 	
@@ -32,12 +43,16 @@ local function withCreatedAtUnixMillis(JoinResult, p1)
 		local ParseIsoDateUnixMillisModuleResult1 = if RepliesTo1 == nil or RepliesTo1.created_at ~= RepliesTo.created_at or RepliesTo1.createdAtUnixMillis == nil then ParseIsoDateUnixMillisModule(RepliesTo.created_at) else RepliesTo1.createdAtUnixMillis
 		
 		if ParseIsoDateUnixMillisModuleResult1 ~= RepliesTo.createdAtUnixMillis then
-			t.replies_to = CryoModule.Dictionary.join(RepliesTo, {
+			T.replies_to = CryoModule.Dictionary.join(RepliesTo, {
 				createdAtUnixMillis = if ParseIsoDateUnixMillisModuleResult1 == nil then CryoModule.None else ParseIsoDateUnixMillisModuleResult1
 			})
 		end
 	end
-	return if next(t) == nil then JoinResult else CryoModule.Dictionary.join(JoinResult, t)
+	if next(T) == nil then
+		return JoinResult
+	else
+		return CryoModule.Dictionary.join(JoinResult, T)
+	end
 end
 
 return function()
@@ -52,14 +67,14 @@ return function()
 		end,
 		upsertMessages = function(List)
 			-- upvalues: SignalsMigrationConfigModule (upval), keepSendingMessageStableKey (upval), Proxy (copy), FFlagAppChatParseMessageTimestampsOnceModule (upval), withCreatedAtUnixMillis (upval)
-			for i, value in List do
+			for i, Value in List do
 				if SignalsMigrationConfigModule.shouldUseViewRecyclerMessageList then
-					value = keepSendingMessageStableKey(Proxy[i], value)
+					Value = keepSendingMessageStableKey(Proxy[i], Value)
 				end
 				if FFlagAppChatParseMessageTimestampsOnceModule then
-					value = withCreatedAtUnixMillis(value, Proxy[i])
+					Value = withCreatedAtUnixMillis(Value, Proxy[i])
 				end
-				Proxy[i] = value
+				Proxy[i] = Value
 			end
 		end,
 		updateMessage = function(Key, p1)

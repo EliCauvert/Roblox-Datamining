@@ -1,4 +1,7 @@
-﻿local EnumScreensModule = require(script:FindFirstAncestor("AppChat").EnumScreens)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local EnumScreensModule = require(script:FindFirstAncestor("AppChat").EnumScreens)
 local GetCurrentRouteModule = require(script.Parent.getCurrentRoute)
 
 return function(p1): boolean

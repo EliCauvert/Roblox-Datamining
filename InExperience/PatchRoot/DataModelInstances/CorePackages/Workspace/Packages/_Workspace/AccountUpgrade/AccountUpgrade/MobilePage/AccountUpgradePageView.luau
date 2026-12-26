@@ -1,4 +1,7 @@
-﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -30,7 +33,7 @@ local InputSize = FoundationModule.Enums.InputSize
 local IconName = FoundationModule.Enums.IconName
 local ScrollBarVisibility = FoundationModule.Enums.ScrollBarVisibility
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
@@ -60,7 +63,7 @@ local function OverlayPageLayer(p1)
 end
 
 return function(Form)
-	-- upvalues: FoundationModule (copy), UseLastInputModeFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), FFlagAccountUpgradeFullPageInOverlayModule (copy), FullscreenPageWithSafeArea (copy), OverlayPageLayer (copy), View (copy), HeaderBar (copy), Text (copy), IconName (copy), ScrollView (copy), ScrollBarVisibility (copy), AccountUpgradeFieldsModule (copy), InputSize (copy), MarketingConsentCheckboxModule (copy), noop (copy), Button (copy), ButtonVariant (copy), AccountUpgradeFieldErrorModule (copy), FFlagAccountUpgradeOAuthDialogFitsContentModule (copy), LegalTextWithLinks (copy), AccountUpgradeFieldModule (copy), BirthdaySheetModule (copy), FFlagAccountUpgradeOAuthTelemetryModule (copy), CloseConfirmationDialogModule (copy)
+	-- upvalues: FoundationModule (copy), UseLastInputModeFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), FFlagAccountUpgradeFullPageInOverlayModule (copy), FullscreenPageWithSafeArea (copy), OverlayPageLayer (copy), View (copy), HeaderBar (copy), Text (copy), IconName (copy), ScrollView (copy), ScrollBarVisibility (copy), AccountUpgradeFieldsModule (copy), InputSize (copy), MarketingConsentCheckboxModule (copy), noop (copy), Button (copy), ButtonVariant (copy), AccountUpgradeFieldErrorModule (copy), FFlagAccountUpgradeOAuthDialogFitsContentModule (copy), LegalTextWithLinks (copy), AccountUpgradeFieldModule (copy), BirthdaySheetModule (copy), FFlagAccountUpgradeOAuthTelemetryModule (copy), CloseConfirmationDialogModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local NoIsSubmitting: boolean = not Form.isSaveEnabled and not Form.isSubmitting
 	local OnCloseFunction = Form.onClose
@@ -70,7 +73,7 @@ return function(Form)
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
 		isFocusable = not (Form.isBirthdayPickerOpen or Form.isCloseConfirmationOpen),
-		eventMap = EventMap,
+		eventMap = Map,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnCloseFunction (copy)
 			return {
@@ -88,7 +91,7 @@ return function(Form)
 	})
 	local UseOverlayResult = if FFlagAccountUpgradeFullPageInOverlayModule then FoundationModule.Hooks.useOverlay() else nil
 	local FullscreenPageWithSafeArea1 = FullscreenPageWithSafeArea
-	local config = {
+	local Properties = {
 		includeStatusBar = true,
 		BackgroundTransparency = 0,
 		BackgroundColor3 = UseTokensResult.Color.Surface.Surface_0.Color3
@@ -96,9 +99,9 @@ return function(Form)
 	
 	if UseOverlayResult ~= nil then
 		FullscreenPageWithSafeArea1 = OverlayPageLayer
-		config = { overlay = UseOverlayResult }
+		Properties = { overlay = UseOverlayResult }
 	end
-	return ReactModule.createElement(FullscreenPageWithSafeArea1, config, {
+	return ReactModule.createElement(FullscreenPageWithSafeArea1, Properties, {
 		Page = ReactModule.createElement(View, {
 			tag = "col size-full bg-surface-0",
 			testId = "AccountUpgradePage",

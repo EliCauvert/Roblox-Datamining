@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local T = InGameMenuDependenciesModule.t
@@ -50,9 +53,9 @@ function VolumeEntry.render(p1)
 			labelKey = if FFlagRenameVolumeToMainVolumeModule then "CoreScripts.InGameMenu.GameSettings.MainVolume" else "CoreScripts.InGameMenu.GameSettings.Volume",
 			LayoutOrder = p1.props.LayoutOrder,
 			value = p1.state.volume,
-			valueChanged = function(p2: number)
+			valueChanged = function(A: number)
 				-- upvalues: UserGameSettings (upval), VolumeChangeSound (upval), SendAnalyticsModule (upval), ConstantsModule (upval)
-				UserGameSettings.MasterVolume = p2 / 10
+				UserGameSettings.MasterVolume = A / 10
 				VolumeChangeSound:Play()
 				SendAnalyticsModule(ConstantsModule.AnalyticsSettingsChangeName, nil, {}, true)
 			end,

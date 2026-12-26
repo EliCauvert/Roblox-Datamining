@@ -1,8 +1,11 @@
-﻿local function _(Offset, Size)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local function createFrameModel(Offset, Size)
 	return { offset = Offset, size = Size }
 end
 
-local config = {
+local Config = {
 	frames = {
 		back = { offset = Vector2.new(2, 19), size = Vector2.new(24, 24) },
 		clear = { offset = Vector2.new(6, 51), size = Vector2.new(16, 16) },
@@ -18,8 +21,8 @@ local config = {
 
 return {
 	GetFrame = function(_, p1)
-		-- upvalues: config (copy)
-		return config.frames[p1]
+		-- upvalues: Config (copy)
+		return Config.frames[p1]
 	end,
 	GetImagePath = function(_): string
 		return "rbxasset://textures/ui/Settings/ShareGame/icons.png"

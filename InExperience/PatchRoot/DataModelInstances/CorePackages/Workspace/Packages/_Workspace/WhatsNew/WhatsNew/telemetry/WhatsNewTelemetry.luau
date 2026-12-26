@@ -1,7 +1,11 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local WhatsNew = script:FindFirstAncestor("WhatsNew")
+local LoggingProtocolModule = require(WhatsNew.Parent.LoggingProtocol)
 local _ = require(WhatsNew.Types)
-local EventIngest = require(WhatsNew.Parent.LoggingProtocol).TelemetryBackends.EventIngest
+local EventIngest = LoggingProtocolModule.TelemetryBackends.EventIngest
 local WhatsNewTelemetryThrottleHundredthsPercent = game:DefineFastInt("WhatsNewTelemetryThrottleHundredthsPercent", 10000)
 local Events = {
 	tourtipInteraction = {
@@ -26,7 +30,7 @@ local StandardizedFields = {
 	Enum.TelemetryStandardizedField.AddUniverseId,
 	Enum.TelemetryStandardizedField.AddPlaySessionId
 }
-local WhatsNewTelemetryModule = {
+local Module = {
 	Events = Events,
 	InteractionType = { IMPRESSION = 1, CLICK = 2, DISMISS = 3, SKIP = 4 },
 	Button = { NEXT = 1, BACK = 2, CLOSE = 3 },
@@ -47,9 +51,9 @@ local WhatsNewTelemetryModule = {
 	end
 }
 
-function WhatsNewTelemetryModule.logTourtipInteraction(Interaction_type, Entry_id, Button, p1, Skip_reason)
-	-- upvalues: WhatsNewTelemetryModule (copy), TelemetryService (copy), Events (copy), StandardizedFields (copy)
-	local TourSessionFields = WhatsNewTelemetryModule.buildTourSessionFields(p1)
+function Module.logTourtipInteraction(Interaction_type, Entry_id, Button, p1, Skip_reason)
+	-- upvalues: Module (copy), TelemetryService (copy), Events (copy), StandardizedFields (copy)
+	local TourSessionFields = Module.buildTourSessionFields(p1)
 	TourSessionFields.entry_id = Entry_id
 	TourSessionFields.interaction_type = Interaction_type
 	TourSessionFields.button = Button
@@ -67,9 +71,9 @@ function WhatsNewTelemetryModule.logTourtipInteraction(Interaction_type, Entry_i
 	})
 end
 
-function WhatsNewTelemetryModule.logTourLifecycle(Lifecycle_type, p1, Stop_reason, Start_context)
-	-- upvalues: WhatsNewTelemetryModule (copy), TelemetryService (copy), Events (copy), StandardizedFields (copy)
-	local TourSessionFields = WhatsNewTelemetryModule.buildTourSessionFields(p1)
+function Module.logTourLifecycle(Lifecycle_type, p1, Stop_reason, Start_context)
+	-- upvalues: Module (copy), TelemetryService (copy), Events (copy), StandardizedFields (copy)
+	local TourSessionFields = Module.buildTourSessionFields(p1)
 	TourSessionFields.lifecycle_type = Lifecycle_type
 	
 	if Stop_reason ~= nil then
@@ -84,4 +88,4 @@ function WhatsNewTelemetryModule.logTourLifecycle(Lifecycle_type, p1, Stop_reaso
 	})
 end
 
-return WhatsNewTelemetryModule
+return Module

@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local AppChatNetworkingModule = require(AppChat.Parent.AppChatNetworking)
 local ProcessConversationsModule = require(script.Parent.processConversations)
 local ConversationChannelsModule = require(AppChat.Models.ConversationChannels)
@@ -14,10 +17,10 @@ return function(ConversationId)
 		LoggerModule:info("Fetching latest conversation details for conversationId: {}", ConversationId)
 		
 		if FFlagAppChatPerfTrackingModule and FFlagAppChatMessageTTIMilestonesModule then
-			local config = { conversationId = ConversationId }
-			AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, config)
-			AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Subphase.NetworkFetch, config)
-			AppChatPerfTrackerModule.trackRequest(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, "GetConversationDetails", config)
+			local Data = { conversationId = ConversationId }
+			AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, Data)
+			AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Subphase.NetworkFetch, Data)
+			AppChatPerfTrackerModule.trackRequest(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, "GetConversationDetails", Data)
 		end
 		return p1:dispatch(AppChatNetworkingModule.rodux.GetConversationDetails.API(ConversationId)):andThen(function(Result)
 			-- upvalues: p1 (copy), ProcessConversationsModule (upval), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), ConversationId (upval), AppChatPerfTrackerModule (upval), ConversationChannelsModule (upval)
@@ -26,9 +29,9 @@ return function(ConversationId)
 			p1:dispatch(ProcessConversationsModule(ResponseBody.conversations))
 			
 			if FFlagAppChatPerfTrackingModule and FFlagAppChatMessageTTIMilestonesModule then
-				local config = { conversationId = ConversationId }
-				AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, config)
-				AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Subphase.ResponseReceived, config)
+				local Data = { conversationId = ConversationId }
+				AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, Data)
+				AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Subphase.ResponseReceived, Data)
 			end
 			return ConversationChannelsModule.fromChannelsApi(ResponseBody.conversations[1])
 		end):catch(function(Err)

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -16,10 +19,10 @@ local UseLocalizationFunction = require(Parent1.Localization).Hooks.useLocalizat
 local FormatTextWithParamsModule = require(Parent.Utility.formatTextWithParams)
 local UseFocusNavigationRefsModule = require(Parent.Generic.Hooks.useFocusNavigationRefs)
 local UseInitialButtonDisableDelayModule = require(Parent.Generic.Hooks.useInitialButtonDisableDelay)
-local UNIFIEDPURCHASECOMPLETIONMODALMINHEIGHTPIXELS = require(Parent.Generic.Constants).UNIFIED_PURCHASE_COMPLETION_MODAL_MIN_HEIGHT_PIXELS
+local UnifiedPurchaseCompletionModalMinHeightPixels = require(Parent.Generic.Constants).UNIFIED_PURCHASE_COMPLETION_MODAL_MIN_HEIGHT_PIXELS
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), UseFocusNavigationRefsModule (copy), UseInitialButtonDisableDelayModule (copy), UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), LoggingProtocolModule (copy), UnifiedProductPurchaseCompletionModalShownCounter (copy), FormatTextWithParamsModule (copy), Sheet (copy), UseScaledValueFunction (copy), UNIFIEDPURCHASECOMPLETIONMODALMINHEIGHTPIXELS (copy), Text (copy), View (copy), Icon (copy), FillBehavior (copy), ButtonVariant (copy)
+	-- upvalues: UseLocalizationFunction (copy), UseFocusNavigationRefsModule (copy), UseInitialButtonDisableDelayModule (copy), UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), LoggingProtocolModule (copy), UnifiedProductPurchaseCompletionModalShownCounter (copy), FormatTextWithParamsModule (copy), Sheet (copy), UseScaledValueFunction (copy), UnifiedPurchaseCompletionModalMinHeightPixels (copy), Text (copy), View (copy), Icon (copy), FillBehavior (copy), ButtonVariant (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		PurchaseCompleteTitle = "IAPExperience.PurchasePrompt.Title.PurchaseCompleted",
 		PurchaseCompleteBody = "IAPExperience.PurchasePrompt.Body.PurchaseCompleted",
@@ -42,15 +45,21 @@ return function(p1)
 	end, { p1.title, p1.isError })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), UseLocalizationResult (copy), FormatTextWithParamsModule (upval)
-		return if p1.bodyText then p1.bodyText elseif p1.isError then UseLocalizationResult.GenericErrorBody elseif p1.isMultiItem then UseLocalizationResult.MultiItemPurchaseCompleteBody else FormatTextWithParamsModule(UseLocalizationResult.PurchaseCompleteBody, { ITEM_NAME = p1.itemName })
+		if p1.bodyText then
+			return p1.bodyText
+		elseif p1.isError then
+			return UseLocalizationResult.GenericErrorBody
+		elseif p1.isMultiItem then
+			return UseLocalizationResult.MultiItemPurchaseCompleteBody
+		else
+			return FormatTextWithParamsModule(UseLocalizationResult.PurchaseCompleteBody, { ITEM_NAME = p1.itemName })
+		end
 	end, { p1.bodyText, p1.isError, p1.isMultiItem, p1.itemName })
 	local Text1 = if p1.buttons and p1.buttons.text then p1.buttons.text else UseLocalizationResult.OkButtonText
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseStateResult2 (copy), FoundationModule (upval)
 		if p1.isError then
 			UseStateResult2(FoundationModule.Enums.IconName.TriangleExclamation)
-			
-			return
 		else
 			UseStateResult2(FoundationModule.Enums.IconName.CircleCheck)
 		end
@@ -60,7 +69,7 @@ return function(p1)
 		preferCenterSheet = true,
 		onClose = if p1.buttons.onClose then p1.buttons.onClose else p1.buttons.onActivated,
 		snapPoints = {
-			UseScaledValueFunction(UNIFIEDPURCHASECOMPLETIONMODALMINHEIGHTPIXELS),
+			UseScaledValueFunction(UnifiedPurchaseCompletionModalMinHeightPixels),
 			0.8
 		},
 		ref = if UseInitialButtonDisableDelayModuleResult then nil else UseFocusNavigationRefsModuleResult

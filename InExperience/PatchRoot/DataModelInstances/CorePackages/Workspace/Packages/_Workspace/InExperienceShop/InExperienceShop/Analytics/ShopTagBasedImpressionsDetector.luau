@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("InExperienceShop").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script:FindFirstAncestor("InExperienceShop").Parent
 local CollectionService = game:GetService("CollectionService")
 local ReactModule = require(Parent.React)
 local UnifiedEventLogConstants = require(Parent.AvatarExperienceAnalytics).UnifiedEventLogConstants
@@ -16,16 +19,16 @@ return function(p1)
 		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), p1 (copy)
 		local VisibleInstances = {}
 		
-		for _, value in List do
-			local FullName = value:GetFullName()
+		for _, Value in List do
+			local FullName = Value:GetFullName()
 			
 			if not UseRefResult.current[FullName] then
-				VisibleInstances[FullName] = value
+				VisibleInstances[FullName] = Value
 				
 				if not UseRefResult1.current[FullName] then
-					UseRefResult1.current[FullName] = value.AncestryChanged:Connect(function()
-						-- upvalues: value (copy), UseRefResult (upval), FullName (copy), UseRefResult1 (upval)
-						if not value.Parent then
+					UseRefResult1.current[FullName] = Value.AncestryChanged:Connect(function()
+						-- upvalues: Value (copy), UseRefResult (upval), FullName (copy), UseRefResult1 (upval)
+						if not Value.Parent then
 							UseRefResult.current[FullName] = nil
 							
 							if UseRefResult1.current[FullName] then
@@ -39,9 +42,9 @@ return function(p1)
 			end
 		end
 		if next(VisibleInstances) and p1.extensions then
-			for _, visibleInstance in VisibleInstances do
-				for _, extension in p1.extensions do
-					extension({ visibleInstance = visibleInstance })
+			for _, VisibleInstance in VisibleInstances do
+				for _, Extension in p1.extensions do
+					Extension({ visibleInstance = VisibleInstance })
 				end
 			end
 		end

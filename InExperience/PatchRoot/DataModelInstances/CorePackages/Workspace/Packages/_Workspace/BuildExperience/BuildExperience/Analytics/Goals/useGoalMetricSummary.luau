@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -64,13 +67,16 @@ return function(UniverseId, p1, p2, p3)
 			-- upvalues: UseSignalStateResult (copy), p3 (copy), p1 (copy), p2 (copy), Query (copy)
 			if UseSignalStateResult.series == nil or p3 == nil then
 				return nil
-			else
-				local _DateTime = DateTime.fromIsoDate(p3)
-				
-				return if _DateTime then p1.derive(UseSignalStateResult.series, {
+			end
+			local _DateTime = DateTime.fromIsoDate(p3)
+			
+			if _DateTime then
+				return p1.derive(UseSignalStateResult.series, {
 					lookbackSeconds = p2.lookbackSeconds,
 					endUnix = _DateTime.UnixTimestamp - (Query.endOffsetDays or 0) * 86400
-				}) else nil
+				})
+			else
+				return nil
 			end
 		end, {
 			UseSignalStateResult.series,

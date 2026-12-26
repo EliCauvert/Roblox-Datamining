@@ -1,4 +1,7 @@
-﻿local Chrome = script:FindFirstAncestor("Chrome")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local CrossExperienceVoiceModule = require(CorePackages.Workspace.Packages.CrossExperienceVoice)
@@ -8,10 +11,11 @@ local ChromeModule = require(CorePackages.Workspace.Packages.Chrome)
 local SideSheetOpenBehavior = ChromeModule.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromeModule.Enums.SideSheetPlacement
 local ServiceModule = require(Chrome.Service)
+local ChromeUtilsModule = require(Chrome.ChromeShared.Service.ChromeUtils)
 local PartyMicIconModule = require(Chrome.Integrations.Party.PartyMicIcon)
 local ConstantsModule = require(Chrome.Integrations.Party.Constants)
 local Signal = require(CorePackages.Workspace.Packages.AppCommonLib).Signal
-local MappedSignal = require(Chrome.ChromeShared.Service.ChromeUtils).MappedSignal
+local MappedSignal = ChromeUtilsModule.MappedSignal
 local Default = CrossExperienceVoiceModule.CrossExperienceVoiceManager.default
 local Enabled = nil
 local v1 = false

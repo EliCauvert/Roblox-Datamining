@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SearchResults").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script:FindFirstAncestor("SearchResults").Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UIBloxModule = require(Parent.UIBlox)
@@ -89,19 +92,23 @@ return ReactModule.memo(function(p1)
 	local UseIsSearchResultsPageEmptyModuleResult = UseIsSearchResultsPageEmptyModule(SearchResultsPageConfigKeyModule)
 	local UseLocalizationResult = UseLocalizationFunction({ noResultsFound = "CommonUI.Controls.NoResultsFound" })
 	
-	return if SearchKeyword and SearchKeyword ~= "" then ReactModule.createElement(SduiPageEntryPoint, {
-		includeNavigationHeaderBar = false,
-		appPage = SearchPage,
-		configKey = SearchResultsPageConfigKeyModule,
-		pageTimer = UseMemoResult,
-		refresh = UseResult,
-		contentTag = CompositionTags.ContentRegion.Body,
-		pageTopPadding = if UseIsSearchResultsPageEmptyModuleResult then nil else PageTopPadding,
-		resolvedSlot = if UseIsSearchResultsPageEmptyModuleResult then ReactModule.createElement(EmptyState, {
-			icon = IconsStatusOofXlarge,
-			text = UseLocalizationResult.noResultsFound
-		}) else nil,
-		onScrollDirectionChanged = p1.onScrollDirectionChanged,
-		videoPlaybackContext = if FFlagLuaAppSduiSearchResultsVideoPreview then p1.videoPlaybackContext else nil
-	}) else nil
+	if SearchKeyword and SearchKeyword ~= "" then
+		return ReactModule.createElement(SduiPageEntryPoint, {
+			includeNavigationHeaderBar = false,
+			appPage = SearchPage,
+			configKey = SearchResultsPageConfigKeyModule,
+			pageTimer = UseMemoResult,
+			refresh = UseResult,
+			contentTag = CompositionTags.ContentRegion.Body,
+			pageTopPadding = if UseIsSearchResultsPageEmptyModuleResult then nil else PageTopPadding,
+			resolvedSlot = if UseIsSearchResultsPageEmptyModuleResult then ReactModule.createElement(EmptyState, {
+				icon = IconsStatusOofXlarge,
+				text = UseLocalizationResult.noResultsFound
+			}) else nil,
+			onScrollDirectionChanged = p1.onScrollDirectionChanged,
+			videoPlaybackContext = if FFlagLuaAppSduiSearchResultsVideoPreview then p1.videoPlaybackContext else nil
+		})
+	else
+		return nil
+	end
 end)

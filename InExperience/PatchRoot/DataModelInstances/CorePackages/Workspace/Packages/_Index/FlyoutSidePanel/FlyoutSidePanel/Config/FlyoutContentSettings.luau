@@ -1,4 +1,7 @@
-﻿local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
+
+local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
 local Parent = FlyoutSidePanel.Parent
 local FoundationModule = require(Parent.Foundation)
 local BuilderIconsModule = require(Parent.BuilderIcons)
@@ -6,8 +9,8 @@ local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local FlyoutSidePanelIXP = require(Parent.SharedExperimentDefinition).FlyoutSidePanelIXP
 local ConstantsModule = require(script.Parent.Parent.Constants)
-local FAVORITESURI = ConstantsModule.FAVORITES_URI
-local CONTINUEPLAYINGURI = ConstantsModule.CONTINUE_PLAYING_URI
+local FavoritesUri = ConstantsModule.FAVORITES_URI
+local ContinuePlayingUri = ConstantsModule.CONTINUE_PLAYING_URI
 local SharedFlagsModule = require(Parent.SharedFlags)
 local GetFStringPlatformEventUrlFunction = SharedFlagsModule.GetFStringPlatformEventUrl
 local FlyoutMomentsPlaceURI = game:DefineFastString("FlyoutMomentsPlaceURI", "roblox://experiences/start?placeId=119524072047648")
@@ -50,7 +53,7 @@ local ItemType = {
 	Terms = "Terms",
 	Privacy = "Privacy"
 }
-local EventNameMappings = {
+local Map = {
 	[ItemType.Premium] = "BuildersClub",
 	[ItemType.Connections] = "Friends",
 	[ItemType.Moments] = "RM",
@@ -59,7 +62,7 @@ local EventNameMappings = {
 	[ItemType.Events] = "TheHunt",
 	[ItemType.QuickSignin] = "Login Code"
 }
-local ItemTextKey = {
+local Map1 = {
 	[ItemType.Favorites] = "Feature.Catalog.Label.Favorites",
 	[ItemType.ContinuePlaying] = "Feature.FlyoutSidePanel.Action.ContinuePlaying",
 	[ItemType.Inventory] = "CommonUI.Features.Label.Inventory",
@@ -102,56 +105,53 @@ local function getCommunitiesContext()
 	}
 end
 
-local function _(p1)
+local function getResolvedItemContext(p1) --[[ Line: 135 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: FFlagFlyoutResolveItemContextOnActivationModule (copy)
 	return if FFlagFlyoutResolveItemContextOnActivationModule and p1.getContext then p1.getContext() else p1.context
 end
 
-local _ = function(p1)
-	-- upvalues: FFlagFlyoutResolveItemContextOnActivationModule (copy)
-	local Context = if FFlagFlyoutResolveItemContextOnActivationModule and p1.getContext then p1.getContext() else p1.context
+local function getDestinationType(p1) --[[ Line: 139 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: FFlagFlyoutResolveItemContextOnActivationModule (copy), getResolvedItemContext (copy)
+	local ResolvedItemContext = getResolvedItemContext(p1)
 	
-	return if Context then Context.destinationType else nil
+	return if ResolvedItemContext then ResolvedItemContext.destinationType else nil
 end
 
 local function itemRequiresWebView(p1, p2): boolean
-	-- upvalues: FFlagFlyoutResolveItemContextOnActivationModule (copy), DestinationType (copy)
-	local Context = if FFlagFlyoutResolveItemContextOnActivationModule and p1.getContext then p1.getContext() else p1.context
-	local DestinationType1 = if Context then Context.destinationType else nil
+	-- upvalues: FFlagFlyoutResolveItemContextOnActivationModule (copy), DestinationType (copy), getResolvedItemContext (copy), getDestinationType (copy)
+	local DestinationType1 = getDestinationType(p1)
 	
 	return DestinationType1 == DestinationType.WebView or DestinationType1 == DestinationType.WebLink and not p2
 end
 
 local function itemIsGameSortDeeplink(p1): boolean
-	-- upvalues: FFlagFlyoutResolveItemContextOnActivationModule (copy), DestinationType (copy)
-	local Context = if FFlagFlyoutResolveItemContextOnActivationModule and p1.getContext then p1.getContext() else p1.context
-	
-	return (if Context then Context.destinationType else nil) == DestinationType.GameSortDeeplink
+	-- upvalues: FFlagFlyoutResolveItemContextOnActivationModule (copy), DestinationType (copy), getResolvedItemContext (copy), getDestinationType (copy)
+	return getDestinationType(p1) == DestinationType.GameSortDeeplink
 end
 
 local FFlagFlyoutResolveItemContextOnActivationModule1 = FFlagEnableLuaCommunityList and FFlagFlyoutResolveItemContextOnActivationModule
-local ItemInfo = {
+local Map2 = {
 	[ItemType.Favorites] = {
 		itemType = ItemType.Favorites,
-		textKey = ItemTextKey[ItemType.Favorites],
+		textKey = Map1[ItemType.Favorites],
 		icon = BuilderIconsModule.Icon.Bookmark,
 		context = {
-			appUri = FAVORITESURI,
+			appUri = FavoritesUri,
 			destinationType = DestinationType.GameSortDeeplink
 		}
 	},
 	[ItemType.ContinuePlaying] = {
 		itemType = ItemType.ContinuePlaying,
-		textKey = ItemTextKey[ItemType.ContinuePlaying],
+		textKey = Map1[ItemType.ContinuePlaying],
 		icon = BuilderIconsModule.Icon.ClockSpinReverse,
 		context = {
-			appUri = CONTINUEPLAYINGURI,
+			appUri = ContinuePlayingUri,
 			destinationType = DestinationType.GameSortDeeplink
 		}
 	},
 	[ItemType.Inventory] = {
 		itemType = ItemType.Inventory,
-		textKey = ItemTextKey[ItemType.Inventory],
+		textKey = Map1[ItemType.Inventory],
 		icon = BuilderIconsModule.Icon.Backpack,
 		context = {
 			urlGenerator = function(UserId)
@@ -163,7 +163,7 @@ local ItemInfo = {
 	},
 	[ItemType.Connections] = {
 		itemType = ItemType.Connections,
-		textKey = ItemTextKey[ItemType.Connections],
+		textKey = Map1[ItemType.Connections],
 		icon = BuilderIconsModule.Icon.TwoPeople,
 		context = {
 			appPage = AppPage.CoHubMyConnections,
@@ -172,7 +172,7 @@ local ItemInfo = {
 	},
 	[ItemType.Communities] = {
 		itemType = ItemType.Communities,
-		textKey = ItemTextKey[ItemType.Communities],
+		textKey = Map1[ItemType.Communities],
 		icon = BuilderIconsModule.Icon.ThreePeople,
 		context = if FFlagFlyoutResolveItemContextOnActivationModule1 then nil else {
 			url = UrlBuilder.static.groups(),
@@ -182,7 +182,7 @@ local ItemInfo = {
 	},
 	[ItemType.Messages] = {
 		itemType = ItemType.Messages,
-		textKey = ItemTextKey[ItemType.Messages],
+		textKey = Map1[ItemType.Messages],
 		icon = BuilderIconsModule.Icon.Envelope,
 		context = {
 			url = UrlBuilder.static.messages(),
@@ -191,7 +191,7 @@ local ItemInfo = {
 	},
 	[ItemType.Settings] = {
 		itemType = ItemType.Settings,
-		textKey = ItemTextKey[ItemType.Settings],
+		textKey = Map1[ItemType.Settings],
 		icon = BuilderIconsModule.Icon.Gear,
 		context = {
 			appPage = AppPage.Settings,
@@ -200,7 +200,7 @@ local ItemInfo = {
 	},
 	[ItemType.AdjustScreen] = {
 		itemType = ItemType.AdjustScreen,
-		textKey = ItemTextKey[ItemType.AdjustScreen],
+		textKey = Map1[ItemType.AdjustScreen],
 		icon = BuilderIconsModule.Icon.SquareDualArrowsToCorner,
 		context = {
 			appPage = AppPage.AdjustScreen,
@@ -209,7 +209,7 @@ local ItemInfo = {
 	},
 	[ItemType.HelpAndSafety] = {
 		itemType = ItemType.HelpAndSafety,
-		textKey = ItemTextKey[ItemType.HelpAndSafety],
+		textKey = Map1[ItemType.HelpAndSafety],
 		icon = BuilderIconsModule.Icon.ShieldLock,
 		context = {
 			appPage = AppPage.SafetySupport,
@@ -218,7 +218,7 @@ local ItemInfo = {
 	},
 	[ItemType.Moments] = {
 		itemType = ItemType.Moments,
-		textKey = ItemTextKey[ItemType.Moments],
+		textKey = Map1[ItemType.Moments],
 		icon = BuilderIconsModule.Icon.Moments,
 		context = if FFlagEnableArgus then {
 			appPage = AppPage.Moments,
@@ -230,7 +230,7 @@ local ItemInfo = {
 	},
 	[ItemType.Charts] = {
 		itemType = ItemType.Charts,
-		textKey = ItemTextKey[ItemType.Charts],
+		textKey = Map1[ItemType.Charts],
 		icon = BuilderIconsModule.Icon.ChartThreeVerticalBars,
 		context = {
 			appPage = if FFlagEnableChartsInFlyout and FlyoutSidePanelIXP.isChartsInFlyoutEnabled() then AppPage.Games else nil,
@@ -239,7 +239,7 @@ local ItemInfo = {
 	},
 	[ItemType.UserLibrary] = {
 		itemType = ItemType.UserLibrary,
-		textKey = ItemTextKey[ItemType.UserLibrary],
+		textKey = Map1[ItemType.UserLibrary],
 		icon = BuilderIconsModule.Icon.Bookmark,
 		context = {
 			appPage = if FFlagUserLibrary then AppPage.UserLibrary else nil,
@@ -248,7 +248,7 @@ local ItemInfo = {
 	},
 	[ItemType.Learn] = {
 		itemType = ItemType.Learn,
-		textKey = ItemTextKey[ItemType.Learn],
+		textKey = Map1[ItemType.Learn],
 		icon = BuilderIconsModule.Icon.PersonGraduate,
 		context = {
 			appUri = game:DefineFastString("FlyoutLearnPlaceURI", "roblox://experiences/start?placeId=92498145666402"),
@@ -257,7 +257,7 @@ local ItemInfo = {
 	},
 	[ItemType.CreateGames] = {
 		itemType = ItemType.CreateGames,
-		textKey = ItemTextKey[ItemType.CreateGames],
+		textKey = Map1[ItemType.CreateGames],
 		icon = BuilderIconsModule.Icon.Studio,
 		context = {
 			urlGenerator = function(Callback)
@@ -268,7 +268,7 @@ local ItemInfo = {
 	},
 	[ItemType.Premium] = {
 		itemType = ItemType.Premium,
-		textKey = ItemTextKey[ItemType.Premium],
+		textKey = Map1[ItemType.Premium],
 		icon = BuilderIconsModule.Icon.Premium,
 		context = {
 			appPage = AppPage.BuildersClub,
@@ -277,7 +277,7 @@ local ItemInfo = {
 	},
 	[ItemType.GiftCards] = {
 		itemType = ItemType.GiftCards,
-		textKey = ItemTextKey[ItemType.GiftCards],
+		textKey = Map1[ItemType.GiftCards],
 		icon = BuilderIconsModule.Icon.GiftCard,
 		context = {
 			urlGenerator = function(p1)
@@ -289,7 +289,7 @@ local ItemInfo = {
 	},
 	[ItemType.Redeem] = {
 		itemType = ItemType.Redeem,
-		textKey = ItemTextKey[ItemType.Redeem],
+		textKey = Map1[ItemType.Redeem],
 		icon = BuilderIconsModule.Icon.Wallet,
 		context = {
 			url = UrlBuilder.static.redeem(),
@@ -298,7 +298,7 @@ local ItemInfo = {
 	},
 	[ItemType.Trades] = if FFlagFlyoutSidePanelTradesEntryModule then {
 		itemType = ItemType.Trades,
-		textKey = ItemTextKey[ItemType.Trades],
+		textKey = Map1[ItemType.Trades],
 		icon = BuilderIconsModule.Icon.HandTwoArrowsHorizontal,
 		context = {
 			url = UrlBuilder.static.trades(),
@@ -307,7 +307,7 @@ local ItemInfo = {
 	} else nil,
 	[ItemType.Events] = {
 		itemType = ItemType.Events,
-		textKey = ItemTextKey[ItemType.Events],
+		textKey = Map1[ItemType.Events],
 		icon = BuilderIconsModule.Icon.CalendarStar,
 		context = {
 			url = if GetFStringPlatformEventUrlFunction() == "" then UrlBuilder.static.help() else UrlBuilder.fromString(GetFStringPlatformEventUrlFunction())(),
@@ -316,7 +316,7 @@ local ItemInfo = {
 	},
 	[ItemType.Terms] = {
 		itemType = ItemType.Terms,
-		textKey = ItemTextKey[ItemType.Terms],
+		textKey = Map1[ItemType.Terms],
 		context = {
 			urlGenerator = function(_, p1)
 				-- upvalues: UrlBuilder (copy)
@@ -332,7 +332,7 @@ local ItemInfo = {
 	},
 	[ItemType.Privacy] = {
 		itemType = ItemType.Privacy,
-		textKey = ItemTextKey[ItemType.Privacy],
+		textKey = Map1[ItemType.Privacy],
 		context = {
 			urlGenerator = function(_, p1)
 				-- upvalues: UrlBuilder (copy)
@@ -350,11 +350,11 @@ local ItemInfo = {
 
 if FFlagEnableBlackbird and FFlagEnableBlackbirdOnFlyoutMenu then
 	ItemType.Blackbird = "Blackbird"
-	EventNameMappings[ItemType.Blackbird] = "Blackbird"
-	ItemTextKey[ItemType.Blackbird] = "CommonUI.Features.Label.X"
-	ItemInfo[ItemType.Blackbird] = {
+	Map[ItemType.Blackbird] = "Blackbird"
+	Map1[ItemType.Blackbird] = "CommonUI.Features.Label.X"
+	Map2[ItemType.Blackbird] = {
 		itemType = ItemType.Blackbird,
-		textKey = ItemTextKey[ItemType.Blackbird],
+		textKey = Map1[ItemType.Blackbird],
 		icon = FoundationModule.Enums.IconName.RobloxPlus,
 		context = {
 			appPage = AppPage.Blackbird,
@@ -364,9 +364,9 @@ if FFlagEnableBlackbird and FFlagEnableBlackbirdOnFlyoutMenu then
 end
 return {
 	ItemType = ItemType,
-	ItemTextKey = ItemTextKey,
-	ItemInfo = ItemInfo,
-	EventNameMappings = EventNameMappings,
+	ItemTextKey = Map1,
+	ItemInfo = Map2,
+	EventNameMappings = Map,
 	MomentsExperienceUri = FlyoutMomentsPlaceURI,
 	DestinationType = DestinationType,
 	itemRequiresWebView = itemRequiresWebView,

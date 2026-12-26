@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local LineWidth = ConstantsModule.GeneralFormatting.LineWidth
 local HighlightBlue = ConstantsModule.Color.HighlightBlue
@@ -52,11 +55,11 @@ function Sparkline.render(p1)
 			local ScaledIRatio = (ScaledI + ScaledI1) / 2
 			local X = ScaledI - ScaledI1
 			local Y = ScaledY - ScaledY1
-			local SquareRoot = math.sqrt(X * X + Y * Y)
+			local SquareRootX = math.sqrt(X * X + Y * Y)
 			Frames["seg" .. i] = RoactModule.createElement("Frame", {
 				BorderSizePixel = 0,
-				Size = UDim2.new(0, SquareRoot, 0, LineWidth),
-				Position = UDim2.new(0, ScaledIRatio - SquareRoot / 2, 1, -((ScaledY + ScaledY1) / 2)),
+				Size = UDim2.new(0, SquareRootX, 0, LineWidth),
+				Position = UDim2.new(0, ScaledIRatio - SquareRootX / 2, 1, -((ScaledY + ScaledY1) / 2)),
 				BackgroundColor3 = Color,
 				Rotation = -math.deg((math.atan2(Y, X)))
 			})

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -23,7 +26,7 @@ local UGCValidationTposeClavicleDegreeOffsetThreshold = game:DefineFastInt("UGCV
 local UGCValidationTposeFingerDegreeOffsetThreshold = game:DefineFastInt("UGCValidationTposeFingerDegreeOffsetThreshold", 30)
 local UGCValidationTposeGeneralDegreeOffsetThreshold = game:DefineFastInt("UGCValidationTposeGeneralDegreeOffsetThreshold", 30)
 local UGCValidationTposePositionOffsetPercentThresholdRatio = game:DefineFastInt("UGCValidationTposePositionOffsetPercentThreshold", 40) / 100
-local config = {
+local Map = {
 	[Enum.RigLabel.LeftShoulder] = UGCValidationTposeShoulderDegreeOffsetThreshold,
 	[Enum.RigLabel.RightShoulder] = UGCValidationTposeShoulderDegreeOffsetThreshold,
 	[Enum.RigLabel.LeftElbow] = UGCValidationTposeElbowDegreeOffsetThreshold,
@@ -58,7 +61,7 @@ return {
 	requiredData = RequiredData,
 	fflag = require(Parent.flags.getEngineFeatureEngineUGCValidateTPoseAdjustment),
 	run = function(p1, p2)
-		-- upvalues: GetAllInstancesIsAModule (copy), UGCValidationTposePositionOffsetPercentThresholdRatio (copy), checkJointTposeAdjustment (copy), config (copy), UGCValidationTposeGeneralDegreeOffsetThreshold (copy), UGCValidationTposeFingerDegreeOffsetThreshold (copy)
+		-- upvalues: GetAllInstancesIsAModule (copy), UGCValidationTposePositionOffsetPercentThresholdRatio (copy), checkJointTposeAdjustment (copy), Map (copy), UGCValidationTposeGeneralDegreeOffsetThreshold (copy), UGCValidationTposeFingerDegreeOffsetThreshold (copy)
 		local RootInstance = p2.rootInstance
 		
 		for _, Object in GetAllInstancesIsAModule(RootInstance, "MeshPart") do
@@ -69,17 +72,17 @@ return {
 				local RenderMeshes = p2.renderMeshesData[Object.Name]
 				local ScaledOriginalSize = RenderMeshes.originalSize * RenderMeshes.scale * UGCValidationTposePositionOffsetPercentThresholdRatio
 				
-				for _, containedJointLabel in HumanoidRigDescription:GetContainedJointLabels(Object.Name) do
-					if HumanoidRigDescription:GetJoint(containedJointLabel) then
-						checkJointTposeAdjustment(p1, containedJointLabel, HumanoidRigDescription:GetTposeAdjustment(containedJointLabel), RootInstance, ScaledOriginalSize, config[containedJointLabel] or UGCValidationTposeGeneralDegreeOffsetThreshold)
+				for _, ContainedJointLabel in HumanoidRigDescription:GetContainedJointLabels(Object.Name) do
+					if HumanoidRigDescription:GetJoint(ContainedJointLabel) then
+						checkJointTposeAdjustment(p1, ContainedJointLabel, HumanoidRigDescription:GetTposeAdjustment(ContainedJointLabel), RootInstance, ScaledOriginalSize, Map[ContainedJointLabel] or UGCValidationTposeGeneralDegreeOffsetThreshold)
 					end
 				end
 				local DigitsRigDescription = Object:FindFirstChildWhichIsA("DigitsRigDescription")
 				
 				if DigitsRigDescription ~= nil then
-					for _, jointLabel in DigitsRigDescription:GetJointLabels() do
-						if DigitsRigDescription:GetJoint(jointLabel) then
-							checkJointTposeAdjustment(p1, jointLabel, DigitsRigDescription:GetTposeAdjustment(jointLabel), RootInstance, ScaledOriginalSize, config[jointLabel] or UGCValidationTposeFingerDegreeOffsetThreshold)
+					for _, JointLabel in DigitsRigDescription:GetJointLabels() do
+						if DigitsRigDescription:GetJoint(JointLabel) then
+							checkJointTposeAdjustment(p1, JointLabel, DigitsRigDescription:GetTposeAdjustment(JointLabel), RootInstance, ScaledOriginalSize, Map[JointLabel] or UGCValidationTposeFingerDegreeOffsetThreshold)
 						end
 					end
 				end

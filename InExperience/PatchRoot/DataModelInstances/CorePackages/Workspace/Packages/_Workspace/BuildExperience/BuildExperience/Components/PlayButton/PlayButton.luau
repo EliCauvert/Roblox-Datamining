@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local IconButton = FoundationModule.IconButton
@@ -18,8 +21,6 @@ return function(Frame: Frame)
 			UseStateResult2(function(p1): boolean
 				return not p1
 			end)
-			
-			return
 		else
 			Frame.onActivated()
 		end
@@ -39,16 +40,20 @@ return function(Frame: Frame)
 		testId = if IsIsDisabled then nil else "build-header-play-button"
 	})
 	
-	return if IsIsDisabled then ReactModule.createElement(DisabledPlaytestTooltipModule, {
-		LayoutOrder = Frame.LayoutOrder,
-		isOpen = UseStateResult,
-		onPressedOutside = UseResult1
-	}, {
-		PlayButtonAnchor = ReactModule.createElement(View, {
-			tag = "auto-xy",
-			testId = "build-header-play-button",
-			onActivated = UseResult,
-			selection = { Selectable = true }
-		}, { Button = Element })
-	}) else Element
+	if IsIsDisabled then
+		return ReactModule.createElement(DisabledPlaytestTooltipModule, {
+			LayoutOrder = Frame.LayoutOrder,
+			isOpen = UseStateResult,
+			onPressedOutside = UseResult1
+		}, {
+			PlayButtonAnchor = ReactModule.createElement(View, {
+				tag = "auto-xy",
+				testId = "build-header-play-button",
+				onActivated = UseResult,
+				selection = { Selectable = true }
+			}, { Button = Element })
+		})
+	else
+		return Element
+	end
 end

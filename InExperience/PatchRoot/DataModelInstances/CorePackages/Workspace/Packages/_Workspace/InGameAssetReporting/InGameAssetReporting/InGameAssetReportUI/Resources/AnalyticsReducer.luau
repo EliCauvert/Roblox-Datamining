@@ -1,4 +1,7 @@
-﻿local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
 local _ = require(InGameAssetReporting.InGameAssetReportUI.Resources.Types)
 local AnalyticsActions = require(InGameAssetReporting.InGameAssetReportUI.Resources.Constants).AnalyticsActions
 

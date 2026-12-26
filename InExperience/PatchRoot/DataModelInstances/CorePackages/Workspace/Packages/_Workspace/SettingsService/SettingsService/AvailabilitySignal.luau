@@ -1,12 +1,15 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+local Parent = script.Parent
 local _ = require(Parent.Types)
 local ValueChangedSignalModule = require(Parent.ValueChangedSignal)
-local AvailabilitySignalModule = {}
-AvailabilitySignalModule.__index = AvailabilitySignalModule
+local Module = {}
+Module.__index = Module
 
-function AvailabilitySignalModule.new(p1)
+function Module.new(p1)
 	-- upvalues: ValueChangedSignalModule (copy)
 	return ValueChangedSignalModule.new(p1)
 end
 
-return AvailabilitySignalModule
+return Module

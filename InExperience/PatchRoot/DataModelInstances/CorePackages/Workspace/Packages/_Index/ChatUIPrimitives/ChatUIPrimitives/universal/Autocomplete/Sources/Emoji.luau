@@ -1,4 +1,7 @@
-﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -7,20 +10,20 @@ local _ = require(script.Parent.Parent.AutocompleteTypes)
 local InternalProvidersModule = require(ChatUIPrimitives.Components.ChatInputBar.Autocomplete.internalProviders)
 local Utf8RangeModule = require(script.Parent.Parent.utf8Range)
 
-local function _(p1): boolean
+local function isWordBoundary(p1): boolean
 	return p1 == " " or p1 == "\n"
 end
 
-local function matchEmojiTrigger(Text, p1: number)
+local function matchEmojiTrigger(Text, A: number)
 	-- upvalues: Utf8RangeModule (copy)
 	local Length = utf8.len(Text)
 	
-	if Length == nil or p1 < 2 or Length + 1 < p1 then
+	if Length == nil or A < 2 or Length + 1 < A then
 		return nil
 	end
 	local ReplaceStart = 1
 	
-	for i = p1 - 1, 1, -1 do
+	for i = A - 1, 1, -1 do
 		local CharAtResult = Utf8RangeModule.charAt(Text, i)
 		
 		if CharAtResult == nil then
@@ -32,17 +35,17 @@ local function matchEmojiTrigger(Text, p1: number)
 			break
 		end
 	end
-	local function _(ReplaceStart: number)
-		-- upvalues: p1 (copy), Utf8RangeModule (upval), Text (copy)
-		if p1 - ReplaceStart < 3 then
+	local function matchFrom(ReplaceStart: number)
+		-- upvalues: A (copy), Utf8RangeModule (upval), Text (copy)
+		if A - ReplaceStart < 3 then
 			return nil
 		else
-			local SliceResult = Utf8RangeModule.slice(Text, ReplaceStart, p1 - 1)
+			local SliceResult = Utf8RangeModule.slice(Text, ReplaceStart, A - 1)
 			
 			return if SliceResult == nil then nil else {
 				query = SliceResult,
 				replaceStart = ReplaceStart,
-				replaceFinish = p1 - 1
+				replaceFinish = A - 1
 			}
 		end
 	end
@@ -55,49 +58,49 @@ local function matchEmojiTrigger(Text, p1: number)
 	if CharAtResult1 ~= ":" then
 		local ReplaceStart1: number? = nil
 		
-		for i1 = p1 - 1, ReplaceStart, -1 do
-			if Utf8RangeModule.charAt(Text, i1) ~= ":" then
+		for i = A - 1, ReplaceStart, -1 do
+			if Utf8RangeModule.charAt(Text, i) ~= ":" then
 				continue
 			end
-			ReplaceStart1 = i1
+			ReplaceStart1 = i
 			break
 		end
 		if ReplaceStart1 == nil then
 			return nil
-		elseif p1 - ReplaceStart1 < 3 then
+		elseif A - ReplaceStart1 < 3 then
 			return nil
 		else
-			local SliceResult = Utf8RangeModule.slice(Text, ReplaceStart1, p1 - 1)
+			local SliceResult = Utf8RangeModule.slice(Text, ReplaceStart1, A - 1)
 			
 			return if SliceResult == nil then nil else {
 				query = SliceResult,
 				replaceStart = ReplaceStart1,
-				replaceFinish = p1 - 1
+				replaceFinish = A - 1
 			}
 		end
-	elseif p1 - ReplaceStart < 3 then
+	elseif A - ReplaceStart < 3 then
 		return nil
 	else
-		local SliceResult = Utf8RangeModule.slice(Text, ReplaceStart, p1 - 1)
+		local SliceResult = Utf8RangeModule.slice(Text, ReplaceStart, A - 1)
 		
 		return if SliceResult == nil then nil else {
 			query = SliceResult,
 			replaceStart = ReplaceStart,
-			replaceFinish = p1 - 1
+			replaceFinish = A - 1
 		}
 	end
 end
 
-local function matchEmojiCompletion(Text, p2: number)
+local function matchEmojiCompletion(Text, A: number)
 	-- upvalues: Utf8RangeModule (copy), EmojiListModule (copy)
 	local Length = utf8.len(Text)
 	
-	if Length == nil or p2 - 1 < 3 or Length < p2 - 1 then
+	if Length == nil or A - 1 < 3 or Length < A - 1 then
 		return nil
-	elseif Utf8RangeModule.charAt(Text, p2 - 1) ~= ":" then
+	elseif Utf8RangeModule.charAt(Text, A - 1) ~= ":" then
 		return nil
 	else
-		local SliceResult: string = Utf8RangeModule.slice(Text, 1, p2 - 1)
+		local SliceResult: string = Utf8RangeModule.slice(Text, 1, A - 1)
 		
 		if SliceResult == nil then
 			return nil
@@ -117,7 +120,7 @@ local function matchEmojiCompletion(Text, p2: number)
 			return if Length1 == nil then nil else {
 				replacement = EmojiListModuleEntry.base,
 				replaceStart = Length1 + 1,
-				replaceFinish = p2 - 1
+				replaceFinish = A - 1
 			}
 		end
 	end
@@ -131,9 +134,9 @@ local function compareEmojiPopularity(Text: string, Text1: string): boolean
 	return if Popularity == Popularity1 then Text < Text1 else Popularity < Popularity1
 end
 
-local function searchEmojis(p2)
+local function searchEmojis(p1)
 	-- upvalues: InternalProvidersModule (copy), compareEmojiPopularity (copy)
-	return InternalProvidersModule.searchSortedArray(InternalProvidersModule.getEmojiStructure(), p2, compareEmojiPopularity)
+	return InternalProvidersModule.searchSortedArray(InternalProvidersModule.getEmojiStructure(), p1, compareEmojiPopularity)
 end
 
 local function selectEmoji(Text: string)
@@ -165,12 +168,12 @@ local function renderEmojiEntry(Text: string, _)
 	})
 end
 
-return function(p2)
+return function(p1)
 	-- upvalues: matchEmojiTrigger (copy), searchEmojis (copy), selectEmoji (copy), renderEmojiEntry (copy), matchEmojiCompletion (copy)
-	assert(type(p2.id) == "string" and p2.id ~= "", "AutocompleteSources.emoji requires an id")
+	assert(type(p1.id) == "string" and p1.id ~= "", "AutocompleteSources.emoji requires an id")
 	
 	return {
-		id = p2.id,
+		id = p1.id,
 		matchTrigger = matchEmojiTrigger,
 		search = searchEmojis,
 		select = selectEmoji,

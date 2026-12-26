@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ShareSheet").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("ShareSheet").Parent
 local FoundationModule = require(Parent.Foundation)
 local FriendsCommonModule = require(Parent.FriendsCommon)
 local ReactModule = require(Parent.React)
@@ -27,12 +30,16 @@ return function(p1)
 		},
 		trailing = ReactModule.useMemo(function()
 			-- upvalues: IsSelected (copy), ReactModule (upval), Icon (upval), IconName (upval), IconSize (upval), UseTokensResult (copy), TestId (copy)
-			return if IsSelected then ReactModule.createElement(Icon, {
-				name = IconName.Check,
-				size = IconSize.Large,
-				style = UseTokensResult.Color.Content.Emphasis,
-				testId = `{TestId}--selected-check`
-			}) else nil
+			if IsSelected then
+				return ReactModule.createElement(Icon, {
+					name = IconName.Check,
+					size = IconSize.Large,
+					style = UseTokensResult.Color.Content.Emphasis,
+					testId = `{TestId}--selected-check`
+				})
+			else
+				return nil
+			end
 		end, { IsSelected, TestId, UseTokensResult }),
 		title = p1.title,
 		description = p1.description,

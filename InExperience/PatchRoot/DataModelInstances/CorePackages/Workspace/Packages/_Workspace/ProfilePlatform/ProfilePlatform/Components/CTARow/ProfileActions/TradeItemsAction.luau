@@ -1,9 +1,14 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
-local Url = require(Parent.Http).Url
+local HttpModule = require(Parent.Http)
+local SharedFlagsModule = require(Parent.SharedFlags)
+local Url = HttpModule.Url
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
-local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
+local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
@@ -24,18 +29,16 @@ return {
 					else
 						p1.analytics.fireAnalyticsEvent(EventNamesModule.CTAButtonTradeItems, { buttonSurface = p1.buttonSurface })
 					end
-					local config = {
+					local Data = {
 						name = AppPage.GenericWebPage,
 						detail = `{Url.BASE_URL}users/{p1.profileId}/trade`,
 						extraProps = { titleKey = TextKeysModule.TradeItems }
 					}
 					
 					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-						
-						return
+						NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 					else
-						p1.dispatch(NavigateDownFunction(config))
+						p1.dispatch(NavigateDownFunction(Data))
 					end
 				end
 			}

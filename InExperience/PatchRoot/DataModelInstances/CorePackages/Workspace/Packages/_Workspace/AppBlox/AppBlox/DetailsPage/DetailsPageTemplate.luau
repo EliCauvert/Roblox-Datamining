@@ -1,4 +1,7 @@
-﻿local AppBlox = script:FindFirstAncestor("AppBlox")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.6ms ]]
+
+local AppBlox = script:FindFirstAncestor("AppBlox")
 local Parent = AppBlox.Parent
 local UIBloxModule = require(Parent.UIBlox)
 local CryoModule = require(Parent.Cryo)
@@ -30,8 +33,8 @@ local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAdd
 local FFlagLuaAppEdpConsoleMediaGalleryVideo = require(Parent.SharedFlags).FFlagLuaAppEdpConsoleMediaGalleryVideo
 local DetailsPageTemplate = RoactModule.PureComponent:extend("DetailsPageTemplate")
 
-local function _(p1, p2)
-	return p1 * p2.Stroke.Standard
+local function applyTokenScaling(HeaderBarBackgroundHeight, FoundationTokens) --[[ Line: 59 | Recovered 7 calls inlined by the compiler ]]
+	return HeaderBarBackgroundHeight * FoundationTokens.Stroke.Standard
 end
 
 DetailsPageTemplate.validateProps = TModule.strictInterface({
@@ -80,15 +83,15 @@ DetailsPageTemplate.validateProps = TModule.strictInterface({
 })
 DetailsPageTemplate.defaultProps = { isFullscreen = false, deviceType = DeviceType.Desktop }
 
-local _ = function(p1, p2)
-	-- upvalues: GetPlatformConfigModule (copy)
-	local PlatformConfigModule = GetPlatformConfigModule(p1.deviceType)
+local function getHeaderPaddingHeight(Props, BackgroundHeight) --[[ Line: 173 | Recovered 4 calls inlined by the compiler ]]
+	-- upvalues: GetPlatformConfigModule (copy), applyTokenScaling (copy)
+	local PlatformConfigModule = GetPlatformConfigModule(Props.deviceType)
 	
-	return p2 - (if p1.headerBarBackgroundHeight then p1.headerBarBackgroundHeight else PlatformConfigModule.headerBarBackgroundHeight * p1.foundationTokens.Stroke.Standard)
+	return BackgroundHeight - (if Props.headerBarBackgroundHeight then Props.headerBarBackgroundHeight else applyTokenScaling(PlatformConfigModule.headerBarBackgroundHeight, Props.foundationTokens))
 end
 
 function DetailsPageTemplate.init(p1)
-	-- upvalues: RoactModule (copy), Signal (copy), GetPlatformConfigModule (copy), DeviceType (copy)
+	-- upvalues: RoactModule (copy), Signal (copy), GetPlatformConfigModule (copy), DeviceType (copy), applyTokenScaling (copy), getHeaderPaddingHeight (copy)
 	p1.containerRef = RoactModule.createRef()
 	p1.scrollingFrameRef = p1.props.scrollingFrameRef
 	p1.scrolled = false
@@ -106,31 +109,29 @@ function DetailsPageTemplate.init(p1)
 	end
 	
 	function p1.onBackgroundComponentFrameSizeChange(Frame)
-		-- upvalues: p1 (copy), GetPlatformConfigModule (upval)
+		-- upvalues: p1 (copy), GetPlatformConfigModule (upval), applyTokenScaling (upval), getHeaderPaddingHeight (upval)
 		p1:setState(function(_, p2)
-			-- upvalues: Frame (copy), GetPlatformConfigModule (upval)
+			-- upvalues: Frame (copy), GetPlatformConfigModule (upval), applyTokenScaling (upval), getHeaderPaddingHeight (upval)
 			local Y = Frame.AbsoluteSize.Y
-			local PlatformConfigModule = GetPlatformConfigModule(p2.deviceType)
 			
 			return {
 				backgroundHeight = Y,
-				backgroundComponentPosition = math.max(0, Y - (if p2.headerBarBackgroundHeight then p2.headerBarBackgroundHeight else PlatformConfigModule.headerBarBackgroundHeight * p2.foundationTokens.Stroke.Standard)) / 2
+				backgroundComponentPosition = math.max(0, getHeaderPaddingHeight(p2, Y)) / 2
 			}
 		end)
 	end
 	
 	function p1.canvasPositionChange(ScrollFrame)
-		-- upvalues: p1 (copy), GetPlatformConfigModule (upval), DeviceType (upval)
+		-- upvalues: p1 (copy), GetPlatformConfigModule (upval), DeviceType (upval), applyTokenScaling (upval), getHeaderPaddingHeight (upval)
 		p1.scrollViewPositionChangedSignal:fire()
 		p1.scrolled = true
 		p1:setState(function(State, p2)
-			-- upvalues: GetPlatformConfigModule (upval), ScrollFrame (copy), p1 (upval), DeviceType (upval)
+			-- upvalues: GetPlatformConfigModule (upval), ScrollFrame (copy), p1 (upval), DeviceType (upval), applyTokenScaling (upval), getHeaderPaddingHeight (upval)
 			local BackgroundHeight = State.backgroundHeight
-			local PlatformConfigModule = GetPlatformConfigModule(p2.deviceType)
-			local BackgroundHeightDelta = BackgroundHeight - (if p2.headerBarBackgroundHeight then p2.headerBarBackgroundHeight else PlatformConfigModule.headerBarBackgroundHeight * p2.foundationTokens.Stroke.Standard)
-			local LargestRatio = math.max(0, BackgroundHeightDelta - ScrollFrame.CanvasPosition.Y) / 2
+			local HeaderPaddingHeight = getHeaderPaddingHeight(p2, BackgroundHeight)
+			local LargestRatio = math.max(0, HeaderPaddingHeight - ScrollFrame.CanvasPosition.Y) / 2
 			
-			return if BackgroundHeightDelta < ScrollFrame.CanvasPosition.Y then if State.showStickyActionTopBar == false and p1.props.deviceType ~= DeviceType.Phone and not p1.props.disableStickyActionBar then { showStickyActionTopBar = true } else nil elseif State.showStickyActionTopBar == true then {
+			return if HeaderPaddingHeight < ScrollFrame.CanvasPosition.Y then if State.showStickyActionTopBar == false and p1.props.deviceType ~= DeviceType.Phone and not p1.props.disableStickyActionBar then { showStickyActionTopBar = true } else nil elseif State.showStickyActionTopBar == true then {
 				showStickyActionTopBar = false,
 				backgroundComponentPosition = LargestRatio
 			} else { backgroundComponentPosition = LargestRatio }
@@ -139,25 +140,20 @@ function DetailsPageTemplate.init(p1)
 end
 
 function DetailsPageTemplate.render(p1)
-	-- upvalues: DeviceType (copy), GetPlatformConfigModule (copy), FFlagLuaAppFixSDPLayout (copy), WithStyleFunction (copy), GetIconSizeFunction (copy), IconSize (copy), RoactModule (copy), GetIconSizeUDim2Function (copy), ReactModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestIdFunction (copy), IconButton (copy), Images (copy), LoadableImage (copy), StickyActionBarModule (copy), VerticalScrollView (copy), DetailsPageHeaderModule (copy), FFlagLuaAppFixDetailsPageThumbnailRenderInPhone (copy), DetailsPageBodyModule (copy), ActionBar (copy)
+	-- upvalues: DeviceType (copy), GetPlatformConfigModule (copy), FFlagLuaAppFixSDPLayout (copy), WithStyleFunction (copy), GetIconSizeFunction (copy), IconSize (copy), RoactModule (copy), GetIconSizeUDim2Function (copy), ReactModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestIdFunction (copy), IconButton (copy), Images (copy), LoadableImage (copy), StickyActionBarModule (copy), VerticalScrollView (copy), DetailsPageHeaderModule (copy), FFlagLuaAppFixDetailsPageThumbnailRenderInPhone (copy), DetailsPageBodyModule (copy), ActionBar (copy), applyTokenScaling (copy), getHeaderPaddingHeight (copy)
 	local IsDeviceTypeMatch = p1.props.deviceType == DeviceType.Phone
 	local PlatformConfigModule = GetPlatformConfigModule(p1.props.deviceType)
-	local ThumbnailHeight = if p1.props.thumbnailHeight then p1.props.thumbnailHeight else PlatformConfigModule.thumbnailHeight * p1.props.foundationTokens.Stroke.Standard
-	local HeaderBarBackgroundHeight = if p1.props.headerBarBackgroundHeight then p1.props.headerBarBackgroundHeight else PlatformConfigModule.headerBarBackgroundHeight * p1.props.foundationTokens.Stroke.Standard
+	local ThumbnailHeight = if p1.props.thumbnailHeight then p1.props.thumbnailHeight else applyTokenScaling(PlatformConfigModule.thumbnailHeight, p1.props.foundationTokens)
+	local HeaderBarBackgroundHeight = if p1.props.headerBarBackgroundHeight then p1.props.headerBarBackgroundHeight else applyTokenScaling(PlatformConfigModule.headerBarBackgroundHeight, p1.props.foundationTokens)
 	local SideMargin = if p1.props.sideMargin then p1.props.sideMargin else PlatformConfigModule.sideMargin
 	local DualPanelBreakpoint = if p1.props.dualPanelBreakpoint then p1.props.dualPanelBreakpoint else PlatformConfigModule.dualPanelBreakpoint
-	local HeaderPadding = nil
-	repeat
-		if FFlagLuaAppFixSDPLayout then
-			HeaderPadding = p1.props.headerPadding
-			
-			if HeaderPadding then break end
-		end
+	local HeaderPadding = if FFlagLuaAppFixSDPLayout then p1.props.headerPadding else nil
+	
+	if not HeaderPadding then
 		local Props = p1.props
 		local BackgroundHeight = p1.state.backgroundHeight
-		local PlatformConfigModule1 = GetPlatformConfigModule(Props.deviceType)
-		HeaderPadding = BackgroundHeight - (if Props.headerBarBackgroundHeight then Props.headerBarBackgroundHeight else PlatformConfigModule1.headerBarBackgroundHeight * Props.foundationTokens.Stroke.Standard)
-	until true
+		HeaderPadding = getHeaderPaddingHeight(Props, BackgroundHeight)
+	end
 	local BackgroundComponentPosition = p1.state.backgroundComponentPosition
 	local ContainerSize = p1.state.containerSize
 	local IsFullscreen = p1.props.isFullscreen
@@ -388,14 +384,14 @@ function DetailsPageTemplate.didMount(p1)
 end
 
 function DetailsPageTemplate.didUpdate(p1)
-	-- upvalues: GetPlatformConfigModule (copy)
+	-- upvalues: GetPlatformConfigModule (copy), applyTokenScaling (copy), getHeaderPaddingHeight (copy)
 	local PlatformConfigModule = GetPlatformConfigModule(p1.props.deviceType)
 	
 	if p1.scrolled == false and p1.scrollingFrameRef.current then
+		local StartingOffsetPosition = if p1.props.startingOffsetPosition then p1.props.startingOffsetPosition else PlatformConfigModule.startingOffsetPosition
 		local Props = p1.props
 		local BackgroundHeight = p1.state.backgroundHeight
-		local PlatformConfigModule1 = GetPlatformConfigModule(Props.deviceType)
-		p1.scrollingFrameRef.current.CanvasPosition = Vector2.new(0, (math.max(0, BackgroundHeight - (if Props.headerBarBackgroundHeight then Props.headerBarBackgroundHeight else PlatformConfigModule1.headerBarBackgroundHeight * Props.foundationTokens.Stroke.Standard) - (if p1.props.startingOffsetPosition then p1.props.startingOffsetPosition else PlatformConfigModule.startingOffsetPosition))))
+		p1.scrollingFrameRef.current.CanvasPosition = Vector2.new(0, (math.max(0, getHeaderPaddingHeight(Props, BackgroundHeight) - StartingOffsetPosition)))
 	end
 end
 
@@ -403,10 +399,12 @@ return function(p1)
 	-- upvalues: ReactModule (copy), UseAnimateScrollViewToSelectionModule (copy), UseTokensFunction (copy), UseLastInputModeFunction (copy), DetailsPageTemplate (copy), CryoModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	UseAnimateScrollViewToSelectionModule(UseRefResult, 0.4)
+	local UseTokensResult = UseTokensFunction()
+	local IsNotCursor = UseLastInputModeFunction() ~= "Cursor"
 	
 	return ReactModule.createElement(DetailsPageTemplate, CryoModule.Dictionary.join(p1, {
-		foundationTokens = UseTokensFunction(),
+		foundationTokens = UseTokensResult,
 		scrollingFrameRef = UseRefResult,
-		disableScrollingForFocusNav = UseLastInputModeFunction() ~= "Cursor"
+		disableScrollingForFocusNav = IsNotCursor
 	}))
 end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local CentralOverlayModule = require(Parent.CentralOverlay)
 local SetCentralOverlayFunction = CentralOverlayModule.Actions.SetCentralOverlay
 local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
@@ -26,7 +29,7 @@ return function(p1, _, p2, _)
 	if typeof(SocialLinkUrl) == "string" and SocialLinkUrl ~= "" then
 		local DispatchFunction: (any) -> () = p2.dependencies.dispatch
 		local LinkingProtocol = p2.dependencies.linkingProtocol
-		local config = {
+		local Data = {
 			assignment_id = tonumber(ActionParams.assignmentId) or 0,
 			assignment_type = ActionParams.assignmentType or "",
 			social_link_type = ActionParams.socialLinkType or "",
@@ -34,13 +37,13 @@ return function(p1, _, p2, _)
 		}
 		DispatchFunction(SetCentralOverlayFunction(CentralOverlayType.LeaveRobloxAlert, {
 			continueFunc = function()
-				-- upvalues: SendSocialLinkClickEventFunction (upval), config (copy), SocialLinkUrl (copy), LinkingProtocol (copy), p2 (copy), SduiErrorType (upval), SduiActionType (upval), DispatchFunction (copy), CloseCentralOverlayFunction (upval)
+				-- upvalues: SendSocialLinkClickEventFunction (upval), Data (copy), SocialLinkUrl (copy), LinkingProtocol (copy), p2 (copy), SduiErrorType (upval), SduiActionType (upval), DispatchFunction (copy), CloseCentralOverlayFunction (upval)
 				SendSocialLinkClickEventFunction({
-					assignment_id = config.assignment_id,
-					assignment_type = config.assignment_type,
-					social_link_type = config.social_link_type,
+					assignment_id = Data.assignment_id,
+					assignment_type = Data.assignment_type,
+					social_link_type = Data.social_link_type,
 					social_link_url = SocialLinkUrl,
-					social_link_display_type = config.social_link_display_type
+					social_link_display_type = Data.social_link_display_type
 				})
 				LinkingProtocol:openURL(SocialLinkUrl):catch(function(Err)
 					-- upvalues: p2 (upval), SduiErrorType (upval), SduiActionType (upval)
@@ -52,8 +55,6 @@ return function(p1, _, p2, _)
 				DispatchFunction(CloseCentralOverlayFunction())
 			end
 		}))
-		
-		return
 	else
 		p2.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			propName = "socialLinkUrl",

@@ -1,4 +1,7 @@
-﻿local FFlagSduiReleaseSearchResultsPageState = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagSduiReleaseSearchResultsPageState
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local FFlagSduiReleaseSearchResultsPageState = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagSduiReleaseSearchResultsPageState
 
 return function()
 	-- upvalues: FFlagSduiReleaseSearchResultsPageState (copy)
@@ -38,9 +41,9 @@ return function()
 			local List1 = {}
 			
 			for i1 = 1, p1 do
-				local Entry = List[i1]
-				table.insert(List1, Entry)
-				Tbl[Entry] = nil
+				local Item = List[i1]
+				table.insert(List1, Item)
+				Tbl[Item] = nil
 			end
 			return List1
 		end,

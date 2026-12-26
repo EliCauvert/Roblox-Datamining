@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 
@@ -12,7 +15,7 @@ return function(p1, Entry)
 		
 		return nil
 	end
-	local config = {
+	local Data = {
 		surface = "feed_cta",
 		feedItemId = FeedItemId,
 		feedSessionId = RecommendationMetadata.tracingId or "",
@@ -21,7 +24,7 @@ return function(p1, Entry)
 	local UniverseId: number = p1.metadata.universeId
 	
 	if UniverseId ~= nil and UniverseId > 0 then
-		config.destinationUniverseId = tostring(UniverseId)
+		Data.destinationUniverseId = tostring(UniverseId)
 	end
-	return config
+	return Data
 end

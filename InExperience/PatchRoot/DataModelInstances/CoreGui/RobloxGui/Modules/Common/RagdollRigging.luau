@@ -1,34 +1,37 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.8ms ]]
+
+local RunService = game:GetService("RunService")
 local AvatarJointUpgradeFeatureEngineFeature = game:GetEngineFeature("AvatarJointUpgradeFeature")
-local config = {
+local Config = {
 	UpperAngle = 10,
 	TwistLowerAngle = -10,
 	TwistUpperAngle = 10,
 	StrengthTorque = 400,
 	ReferenceMass = 0.43671694397926
 }
-local config1 = {
+local Config1 = {
 	UpperAngle = 20,
 	TwistLowerAngle = 5,
 	TwistUpperAngle = 120,
 	StrengthTorque = 1200,
 	ReferenceMass = 0.70196455717087
 }
-local config2 = {
+local Config2 = {
 	UpperAngle = 30,
 	TwistLowerAngle = -10,
 	TwistUpperAngle = 10,
 	StrengthTorque = 400,
 	ReferenceMass = 0.69132566452026
 }
-local config3 = {
+local Config3 = {
 	UpperAngle = 5,
 	TwistLowerAngle = -120,
 	TwistUpperAngle = -5,
 	StrengthTorque = 2000,
 	ReferenceMass = 0.65389388799667
 }
-local config4 = {
+local Config4 = {
 	UpperAngle = 110,
 	TwistLowerAngle = -85,
 	TwistUpperAngle = 85,
@@ -36,7 +39,7 @@ local config4 = {
 	StrengthTorque = 4000,
 	ReferenceMass = 0.90918225049973
 }
-local config5 = {
+local Config5 = {
 	UpperAngle = 40,
 	TwistLowerAngle = -5,
 	TwistUpperAngle = 80,
@@ -44,44 +47,44 @@ local config5 = {
 	StrengthTorque = 4000,
 	ReferenceMass = 1.9175016880035
 }
-local config6 = {
+local Config6 = {
 	UpperAngle = 110,
 	TwistLowerAngle = -85,
 	TwistUpperAngle = 85
 }
-local config7 = {
+local Config7 = {
 	UpperAngle = 40,
 	TwistLowerAngle = -5,
 	TwistUpperAngle = 80
 }
 local _Vector3 = Vector3.new()
-local list = {
+local List = {
 	{
 		"UpperTorso",
 		"RightShoulderRagdollAttachment",
-		CFrame.fromMatrix(_Vector3, vector.create(1, 0, 0), vector.create(0, 1, 0)),
+		CFrame.fromMatrix(_Vector3, Vector3.new(1, 0, 0), Vector3.new(0, 1, 0)),
 		"RightShoulderRigAttachment"
 	},
 	{
 		"RightUpperArm",
 		"RightShoulderRagdollAttachment",
-		CFrame.fromMatrix(_Vector3, vector.create(0, -1, 0), vector.create(1, 0, 0)),
+		CFrame.fromMatrix(_Vector3, Vector3.new(0, -1, 0), Vector3.new(1, 0, 0)),
 		"RightShoulderRigAttachment"
 	},
 	{
 		"UpperTorso",
 		"LeftShoulderRagdollAttachment",
-		CFrame.fromMatrix(_Vector3, vector.create(-1, 0, 0), vector.create(0, 1, 0)),
+		CFrame.fromMatrix(_Vector3, Vector3.new(-1, 0, 0), Vector3.new(0, 1, 0)),
 		"LeftShoulderRigAttachment"
 	},
 	{
 		"LeftUpperArm",
 		"LeftShoulderRagdollAttachment",
-		CFrame.fromMatrix(_Vector3, vector.create(0, -1, 0), vector.create(-1, 0, 0)),
+		CFrame.fromMatrix(_Vector3, Vector3.new(0, -1, 0), Vector3.new(-1, 0, 0)),
 		"LeftShoulderRigAttachment"
 	}
 }
-local list1 = {
+local List1 = {
 	{
 		"UpperTorso",
 		"Head",
@@ -112,76 +115,76 @@ local list1 = {
 		"UpperTorso",
 		"LeftUpperArm",
 		"LeftShoulderRagdollAttachment",
-		config4
+		Config4
 	},
 	{
 		"LeftUpperArm",
 		"LeftLowerArm",
 		"LeftElbowRigAttachment",
-		config1
+		Config1
 	},
 	{
 		"LeftLowerArm",
 		"LeftHand",
 		"LeftWristRigAttachment",
-		config2
+		Config2
 	},
 	{
 		"UpperTorso",
 		"RightUpperArm",
 		"RightShoulderRagdollAttachment",
-		config4
+		Config4
 	},
 	{
 		"RightUpperArm",
 		"RightLowerArm",
 		"RightElbowRigAttachment",
-		config1
+		Config1
 	},
 	{
 		"RightLowerArm",
 		"RightHand",
 		"RightWristRigAttachment",
-		config2
+		Config2
 	},
 	{
 		"LowerTorso",
 		"LeftUpperLeg",
 		"LeftHipRigAttachment",
-		config5
+		Config5
 	},
 	{
 		"LeftUpperLeg",
 		"LeftLowerLeg",
 		"LeftKneeRigAttachment",
-		config3
+		Config3
 	},
 	{
 		"LeftLowerLeg",
 		"LeftFoot",
 		"LeftAnkleRigAttachment",
-		config
+		Config
 	},
 	{
 		"LowerTorso",
 		"RightUpperLeg",
 		"RightHipRigAttachment",
-		config5
+		Config5
 	},
 	{
 		"RightUpperLeg",
 		"RightLowerLeg",
 		"RightKneeRigAttachment",
-		config3
+		Config3
 	},
 	{
 		"RightLowerLeg",
 		"RightFoot",
 		"RightAnkleRigAttachment",
-		config
+		Config
 	}
 }
-local list2 = {
+local List2 = {
 	{ "LowerTorso", "LeftUpperArm" },
 	{ "LeftUpperArm", "LeftHand" },
 	{ "LowerTorso", "RightUpperArm" },
@@ -200,7 +203,7 @@ local list2 = {
 	{ "Head", "LeftUpperArm" },
 	{ "Head", "RightUpperArm" }
 }
-local list3 = {
+local List3 = {
 	{ "Waist", "UpperTorso" },
 	{ "Neck", "Head" },
 	{ "LeftShoulder", "LeftUpperArm" },
@@ -216,34 +219,34 @@ local list3 = {
 	{ "RightKnee", "RightLowerLeg" },
 	{ "RightAnkle", "RightFoot" }
 }
-local list4 = {
+local List4 = {
 	{ "Head", "NeckAttachment", CFrame.new(0, -0.5, 0) },
 	{
 		"Torso",
 		"RightShoulderRagdollAttachment",
-		CFrame.fromMatrix(vector.create(1, 0.5, 0), vector.create(1, 0, 0), vector.create(0, 1, 0))
+		CFrame.fromMatrix(Vector3.new(1, 0.5, 0), Vector3.new(1, 0, 0), Vector3.new(0, 1, 0))
 	},
 	{
 		"Right Arm",
 		"RightShoulderRagdollAttachment",
-		CFrame.fromMatrix(vector.create(-0.5, 0.5, 0), vector.create(0, -1, 0), vector.create(1, 0, 0))
+		CFrame.fromMatrix(Vector3.new(-0.5, 0.5, 0), Vector3.new(0, -1, 0), Vector3.new(1, 0, 0))
 	},
 	{
 		"Torso",
 		"LeftShoulderRagdollAttachment",
-		CFrame.fromMatrix(vector.create(-1, 0.5, 0), vector.create(-1, 0, 0), vector.create(0, 1, 0))
+		CFrame.fromMatrix(Vector3.new(-1, 0.5, 0), Vector3.new(-1, 0, 0), Vector3.new(0, 1, 0))
 	},
 	{
 		"Left Arm",
 		"LeftShoulderRagdollAttachment",
-		CFrame.fromMatrix(vector.create(0.5, 0.5, 0), vector.create(0, -1, 0), vector.create(-1, 0, 0))
+		CFrame.fromMatrix(Vector3.new(0.5, 0.5, 0), Vector3.new(0, -1, 0), Vector3.new(-1, 0, 0))
 	},
 	{ "Torso", "RightHipAttachment", CFrame.new(0.5, -1, 0) },
 	{ "Right Leg", "RightHipAttachment", CFrame.new(0, 1, 0) },
 	{ "Torso", "LeftHipAttachment", CFrame.new(-0.5, -1, 0) },
 	{ "Left Leg", "LeftHipAttachment", CFrame.new(0, 1, 0) }
 }
-local list5 = {
+local List5 = {
 	{
 		"Torso",
 		"Head",
@@ -254,27 +257,27 @@ local list5 = {
 			TwistUpperAngle = 40
 		}
 	},
-	{ "Torso", "Left Leg", "LeftHipAttachment", config7 },
-	{ "Torso", "Right Leg", "RightHipAttachment", config7 },
+	{ "Torso", "Left Leg", "LeftHipAttachment", Config7 },
+	{ "Torso", "Right Leg", "RightHipAttachment", Config7 },
 	{
 		"Torso",
 		"Left Arm",
 		"LeftShoulderRagdollAttachment",
-		config6
+		Config6
 	},
 	{
 		"Torso",
 		"Right Arm",
 		"RightShoulderRagdollAttachment",
-		config6
+		Config6
 	}
 }
-local list6 = {
+local List6 = {
 	{ "Left Leg", "Right Leg" },
 	{ "Head", "Right Arm" },
 	{ "Head", "Left Arm" }
 }
-local list7 = {
+local List7 = {
 	{ "Neck", "Torso" },
 	{ "Left Shoulder", "Torso" },
 	{ "Right Shoulder", "Torso" },
@@ -307,8 +310,8 @@ local function createRigJoints(Character, List, p1)
 		Character.LowerTorso.Root:Destroy()
 		Root.Parent = Character.LowerTorso
 	end
-	for _, value in ipairs(List) do
-		local Unpacked, Unpacked2, Unpacked3, Unpacked4 = unpack(value)
+	for _, Value in ipairs(List) do
+		local Unpacked, Unpacked2, Unpacked3, Unpacked4 = unpack(Value)
 		local CharacterEntry = Character[Unpacked]
 		local CharacterEntry1 = Character[Unpacked2]
 		
@@ -363,8 +366,8 @@ local function createRigJoints(Character, List, p1)
 end
 
 local function createAdditionalAttachments(Character, List)
-	for _, value in ipairs(List) do
-		local Unpacked, Unpacked2, Unpacked3, Unpacked4 = unpack(value)
+	for _, Value in ipairs(List) do
+		local Unpacked, Unpacked2, Unpacked3, Unpacked4 = unpack(Value)
 		local CharacterEntry = Character[Unpacked]
 		
 		if CharacterEntry then
@@ -392,45 +395,45 @@ local function createAdditionalAttachments(Character, List)
 end
 
 local function createNoCollides(Character, List1)
-	local t = {}
+	local T = {}
 	
-	for _, value in ipairs(List1) do
-		local Unpacked, Unpacked2 = unpack(value)
+	for _, Value in ipairs(List1) do
+		local Unpacked, Unpacked2 = unpack(Value)
 		local CharacterEntry = Character[Unpacked]
 		local CharacterEntry1 = Character[Unpacked2]
 		
 		if CharacterEntry and CharacterEntry1 then
-			local Entry = t[CharacterEntry1]
+			local Entry = T[CharacterEntry1]
 			
 			if not Entry then
 				Entry = {}
-				t[CharacterEntry1] = Entry
+				T[CharacterEntry1] = Entry
 			end
 			Entry[CharacterEntry] = true
 		end
 	end
-	local t1 = {}
+	local T1 = {}
 	
-	for i, value1 in pairs(t) do
-		local List2 = {}
+	for i, Value1 in pairs(T) do
+		local Welds = {}
 		
 		for _, NoCollisionConstraint in ipairs(i:GetChildren()) do
 			if NoCollisionConstraint:IsA("NoCollisionConstraint") and NoCollisionConstraint.Name == "RagdollNoCollision" then
 				local Part0 = NoCollisionConstraint.Part0
 				
-				if NoCollisionConstraint.Part1 == i and value1[Part0] then
-					value1[Part0] = nil
+				if NoCollisionConstraint.Part1 == i and Value1[Part0] then
+					Value1[Part0] = nil
 				else
-					table.insert(List2, NoCollisionConstraint)
+					table.insert(Welds, NoCollisionConstraint)
 				end
 			end
 		end
-		t1[i] = List2
+		T1[i] = Welds
 	end
-	for Parent, value2 in pairs(t) do
-		local List = t1[Parent]
+	for Parent, Value2 in pairs(T) do
+		local List = T1[Parent]
 		
-		for Part0, _ in pairs(value2) do
+		for Part0, _ in pairs(Value2) do
 			local RagdollNoCollision = table.remove(List) or Instance.new("NoCollisionConstraint")
 			RagdollNoCollision.Name = "RagdollNoCollision"
 			RagdollNoCollision.Part0 = Part0
@@ -440,35 +443,23 @@ local function createNoCollides(Character, List1)
 	end
 end
 
-local function _(p2, Parent): boolean
+local function isAttachmetInPart(p2, Parent): boolean --[[ Line: 407 | Recovered 8 calls inlined by the compiler ]]
 	return if p2 then p2.Parent == Parent else false
 end
 
-local _ = function(Parent, Parent1, p2, p3): boolean
-	if (if p2 then p2.Parent == Parent else false) and (if p3 then p3.Parent == Parent1 else false) then
-		return true
-	elseif (if p2 then p2.Parent == Parent1 else false) and (if p3 then p3.Parent == Parent else false) then
-		return true
-	else
-		return false
-	end
+local function checkValidAttachment(p2, p3, Attachment, Attachment1): boolean --[[ Line: 411 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: isAttachmetInPart (copy)
+	return if isAttachmetInPart(Attachment, p2) and isAttachmetInPart(Attachment1, p3) then true elseif isAttachmetInPart(Attachment, p3) and isAttachmetInPart(Attachment1, p2) then true else false
 end
 
 local function hasValidConstraint(Parent, Parent1): boolean
+	-- upvalues: isAttachmetInPart (copy), checkValidAttachment (copy)
 	for _, BallSocketConstraint in ipairs(Parent1:GetChildren()) do
 		if BallSocketConstraint:IsA("BallSocketConstraint") then
 			local Attachment0 = BallSocketConstraint.Attachment0
 			local Attachment1 = BallSocketConstraint.Attachment1
-			local Flag = nil
 			
-			if (if Attachment0 then Attachment0.Parent == Parent else false) and (if Attachment1 then Attachment1.Parent == Parent1 else false) then
-				Flag = true
-			elseif (if Attachment0 then Attachment0.Parent == Parent1 else false) and (if Attachment1 then Attachment1.Parent == Parent else false) then
-				Flag = true
-			else
-				Flag = false
-			end
-			if Flag then
+			if checkValidAttachment(Parent, Parent1, Attachment0, Attachment1) then
 				return true
 			end
 		end
@@ -498,53 +489,51 @@ end
 
 local function disableMotorSet(Model, List)
 	-- upvalues: AvatarJointUpgradeFeatureEngineFeature (copy), hasRagdollJoint (copy)
-	local List1 = {}
+	local Children = {}
 	
-	for _, value in ipairs(List) do
-		local Child = Model:FindFirstChild(value[2])
+	for _, Value in ipairs(List) do
+		local Child = Model:FindFirstChild(Value[2])
 		
 		if Child then
-			local Child1 = Child:FindFirstChild(value[1])
+			local Child1 = Child:FindFirstChild(Value[1])
 			
 			if Child1 and (AvatarJointUpgradeFeatureEngineFeature or Child1:IsA("Motor6D")) and hasRagdollJoint(Child1) then
-				table.insert(List1, Child1)
+				table.insert(Children, Child1)
 				Child1.Enabled = false
 			end
 		end
 	end
-	return List1
+	return Children
 end
 
 return {
 	createRagdollJoints = function(p2, HumanoidRigType, p3)
-		-- upvalues: indexParts (copy), createAdditionalAttachments (copy), list4 (copy), createRigJoints (copy), list5 (copy), createNoCollides (copy), list6 (copy), list (copy), list1 (copy), list2 (copy)
+		-- upvalues: indexParts (copy), createAdditionalAttachments (copy), List4 (copy), createRigJoints (copy), List5 (copy), createNoCollides (copy), List6 (copy), List (copy), List1 (copy), List2 (copy)
 		local IndexPartsResult = indexParts(p2)
 		
 		if HumanoidRigType == Enum.HumanoidRigType.R6 then
-			createAdditionalAttachments(IndexPartsResult, list4)
-			createRigJoints(IndexPartsResult, list5, false)
-			createNoCollides(IndexPartsResult, list6)
+			createAdditionalAttachments(IndexPartsResult, List4)
+			createRigJoints(IndexPartsResult, List5, false)
+			createNoCollides(IndexPartsResult, List6)
 			
 			return
 		end
 		if HumanoidRigType == Enum.HumanoidRigType.R15 then
-			createAdditionalAttachments(IndexPartsResult, list)
-			createRigJoints(IndexPartsResult, list1, p3)
-			createNoCollides(IndexPartsResult, list2)
-			
-			return
+			createAdditionalAttachments(IndexPartsResult, List)
+			createRigJoints(IndexPartsResult, List1, p3)
+			createNoCollides(IndexPartsResult, List2)
 		else
 			error("unknown rig type", 2)
 		end
 	end,
 	disableMotors = function(Model, HumanoidRigType)
-		-- upvalues: disableMotorSet (copy), list7 (copy), list3 (copy)
+		-- upvalues: disableMotorSet (copy), List7 (copy), List3 (copy)
 		local v1 = nil
 		
 		if HumanoidRigType == Enum.HumanoidRigType.R6 then
-			v1 = disableMotorSet(Model, list7)
+			v1 = disableMotorSet(Model, List7)
 		elseif HumanoidRigType == Enum.HumanoidRigType.R15 then
-			v1 = disableMotorSet(Model, list3)
+			v1 = disableMotorSet(Model, List3)
 		else
 			error("unknown rig type", 2)
 		end
@@ -567,11 +556,11 @@ return {
 		end
 		local Transparencies = {}
 		
-		for _, descendant in pairs((Object:GetDescendants())) do
-			if descendant:IsA("BasePart") or descendant:IsA("Decal") then
-				Transparencies[descendant] = descendant.Transparency
-			elseif descendant:IsA("ParticleEmitter") then
-				descendant.Enabled = false
+		for _, Descendant in pairs((Object:GetDescendants())) do
+			if Descendant:IsA("BasePart") or Descendant:IsA("Decal") then
+				Transparencies[Descendant] = Descendant.Transparency
+			elseif Descendant:IsA("ParticleEmitter") then
+				Descendant.Enabled = false
 			end
 		end
 		local NewDeltaTime = 0
@@ -579,21 +568,21 @@ return {
 			NewDeltaTime += RunService.Heartbeat:Wait()
 			local Smallest = math.min(NewDeltaTime / p2, 1)
 			
-			for i, transparency in pairs(Transparencies) do
-				i.Transparency = (1 - Smallest) * transparency + Smallest
+			for i, Transparency in pairs(Transparencies) do
+				i.Transparency = (1 - Smallest) * Transparency + Smallest
 			end
 		end
 	end,
 	easeNongraphicJointFriction = function(Object, p3)
 		-- upvalues: RunService (copy)
-		local t = {}
+		local T = {}
 		
 		for _, BallSocketConstraint in pairs((Object:GetDescendants())) do
 			if BallSocketConstraint:IsA("BallSocketConstraint") and BallSocketConstraint.Name == "RagdollBallSocket" then
 				BallSocketConstraint.MaxFrictionTorque *= 100
 				local MaxFrictionTorque = BallSocketConstraint.MaxFrictionTorque
 				local Name = BallSocketConstraint.Parent.Name
-				t[BallSocketConstraint] = {
+				T[BallSocketConstraint] = {
 					BallSocketConstraint,
 					MaxFrictionTorque,
 					MaxFrictionTorque * (if Name == "UpperTorso" or Name == "Head" then 0.5 else 0.05)
@@ -606,21 +595,21 @@ return {
 			Total += DeltaTime
 			local Smallest = math.min(Total / p3, 1)
 			
-			for _, value in pairs(t) do
-				local Unpacked, Unpacked2, Unpacked3 = unpack(value)
+			for _, Value in pairs(T) do
+				local Unpacked, Unpacked2, Unpacked3 = unpack(Value)
 				Unpacked.MaxFrictionTorque = (1 - Smallest) * Unpacked2 + Smallest * Unpacked3
 			end
 		end
 	end,
 	easeJointFriction_OLD = function(Object, p4)
 		-- upvalues: RunService (copy)
-		local t = {}
+		local T = {}
 		
 		for _, BallSocketConstraint in pairs((Object:GetDescendants())) do
 			if BallSocketConstraint:IsA("BallSocketConstraint") and BallSocketConstraint.Name == "RagdollBallSocket" then
 				local MaxFrictionTorque = BallSocketConstraint.MaxFrictionTorque
 				local Name = BallSocketConstraint.Parent.Name
-				t[BallSocketConstraint] = {
+				T[BallSocketConstraint] = {
 					BallSocketConstraint,
 					MaxFrictionTorque,
 					MaxFrictionTorque * (if Name == "UpperTorso" or Name == "Head" then 0.5 else 0.05)
@@ -633,8 +622,8 @@ return {
 			Total += DeltaTime
 			local Smallest = math.min(Total / p4, 1)
 			
-			for _, value in pairs(t) do
-				local Unpacked, Unpacked2, Unpacked3 = unpack(value)
+			for _, Value in pairs(T) do
+				local Unpacked, Unpacked2, Unpacked3 = unpack(Value)
 				Unpacked.MaxFrictionTorque = (1 - Smallest) * Unpacked2 + Smallest * Unpacked3
 			end
 		end

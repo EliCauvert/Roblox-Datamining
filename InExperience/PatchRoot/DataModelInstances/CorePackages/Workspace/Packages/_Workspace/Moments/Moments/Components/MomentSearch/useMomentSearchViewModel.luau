@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 18.7ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local AppCompositionModule = require(Parent.AppComposition)
@@ -30,7 +33,7 @@ local EventNames = MomentsCommonModule.Analytics.EventNames
 local FormFactor = MomentsCommonModule.Enums.FormFactor
 local UseFormFactorFunction = MomentsCommonModule.Hooks.useFormFactor
 local UseCompositionLayoutFunction = AppCompositionModule.useCompositionLayout
-local config = {
+local Config = {
 	search = "Feature.Moments.Label.Search",
 	empty = "CommonUI.Controls.NoResultsFound",
 	error = "Feature.Moments.Label.Error",
@@ -45,9 +48,9 @@ local function initialState()
 end
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), LocalizationModule (copy), config (copy), ReactModule (copy), MomentsCommonModule (copy), UseFormFactorFunction (copy), FFlagMomentsSearchInterfaceModule (copy), UseCompositionLayoutFunction (copy), GetMomentsCapabilitiesFunction (copy), UseSignalStateFunction (copy), initialState (copy), FormFactor (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ReportMomentsSearchActionFunction (copy), ReportMomentsSearchResultsFunction (copy), ReportMomentsSearchLatencyFunction (copy), ToMediaItemModule (copy), LocalizationService (copy), CreateSnapshotFeedSourceModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), GetCommentsSheetStoreModule (copy), UseEventCallbackFunction (copy), MomentSearchBackHandlerModule (copy), InputHandlersModule (copy)
+	-- upvalues: FoundationModule (copy), LocalizationModule (copy), Config (copy), ReactModule (copy), MomentsCommonModule (copy), UseFormFactorFunction (copy), FFlagMomentsSearchInterfaceModule (copy), UseCompositionLayoutFunction (copy), GetMomentsCapabilitiesFunction (copy), UseSignalStateFunction (copy), initialState (copy), FormFactor (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ReportMomentsSearchActionFunction (copy), ReportMomentsSearchResultsFunction (copy), ReportMomentsSearchLatencyFunction (copy), ToMediaItemModule (copy), LocalizationService (copy), CreateSnapshotFeedSourceModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), GetCommentsSheetStoreModule (copy), UseEventCallbackFunction (copy), MomentSearchBackHandlerModule (copy), InputHandlersModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
-	local UseLocalizationResult = LocalizationModule.Hooks.useLocalization(config)
+	local UseLocalizationResult = LocalizationModule.Hooks.useLocalization(Config)
 	local UseContextResult = ReactModule.useContext(LocalizationModule.LocalizationRoactContext)
 	local Recommended = UseLocalizationResult.recommended
 	
@@ -85,43 +88,33 @@ return function(p1)
 	local UseRefResult6 = ReactModule.useRef(nil)
 	local UseRefResult7 = ReactModule.useRef(false)
 	
-	local function _(Current)
+	local function update(Current) --[[ Line: 126 | Recovered 6 calls inlined by the compiler ]]
 		-- upvalues: UseRefResult (copy), UseStateResult2 (copy)
 		UseRefResult.current = Current
 		UseStateResult2(Current)
 	end
 	
-	local _ = function(p2, p3)
+	local function logSearchEvent(SearchRecommendationPressed, p2) --[[ Line: 131 | Recovered 8 calls inlined by the compiler ]]
 		-- upvalues: FFlagMomentsSearchInterfaceModule (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval)
 		if not FFlagMomentsSearchInterfaceModule then return end
 		local Current = UseRefResult6.current
 		
 		if Current ~= nil then
-			p3.searchSessionId = Current
-			FireAnalyticsEventFunction(p2, p3)
-			
-			return
+			p2.searchSessionId = Current
+			FireAnalyticsEventFunction(SearchRecommendationPressed, p2)
 		end
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult2 (copy), FFlagMomentsSearchInterfaceModule (upval), UseRefResult6 (copy), UseRefResult7 (copy), EventNames (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), p1 (copy), UseRefResult4 (copy), UseRefResult1 (copy)
+		-- upvalues: UseRefResult2 (copy), FFlagMomentsSearchInterfaceModule (upval), UseRefResult6 (copy), UseRefResult7 (copy), EventNames (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), p1 (copy), UseRefResult4 (copy), UseRefResult1 (copy), logSearchEvent (copy)
 		UseRefResult2.current = true
 		
 		if FFlagMomentsSearchInterfaceModule then
 			UseRefResult6.current = game:GetService("HttpService"):GenerateGUID(false)
 			UseRefResult7.current = false
 			local SearchOpened = EventNames.SearchOpened
-			local t = {}
-			
-			if FFlagMomentsSearchInterfaceModule then
-				local Current = UseRefResult6.current
-				
-				if Current ~= nil then
-					t.searchSessionId = Current
-					FireAnalyticsEventFunction(SearchOpened, t)
-				end
-			end
+			local T = {}
+			logSearchEvent(SearchOpened, T)
 			ReportMomentsSearchActionFunction("opened")
 		end
 		if p1.autoFocus ~= false and UseRefResult4.current then
@@ -147,8 +140,6 @@ return function(p1)
 			if Flag or not UseRefResult2.current then return end
 			if Success and typeof(Result) == "table" and typeof(Result.momentIds) == "table" then
 				UseStateResult2_5(Result.momentIds)
-				
-				return
 			end
 		end)
 		
@@ -159,20 +150,19 @@ return function(p1)
 	end, { p1.provider })
 	
 	local function request(Query, Cursor)
-		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseStateResult2 (copy), FFlagMomentsSearchInterfaceModule (upval), p1 (copy), UseRefResult2 (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchResultsFunction (upval), ReportMomentsSearchLatencyFunction (upval)
+		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseStateResult2 (copy), FFlagMomentsSearchInterfaceModule (upval), p1 (copy), UseRefResult2 (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchResultsFunction (upval), ReportMomentsSearchLatencyFunction (upval), update (copy), logSearchEvent (copy)
 		if UseRefResult.current.status ~= "loading" then
 			local Current = UseRefResult.current
 			local Current1 = UseRefResult1.current
-			local Current2 = {
+			local Data = {
 				status = "loading",
 				query = Query,
 				ids = Current.ids,
 				cursor = Cursor
 			}
-			UseRefResult.current = Current2
-			UseStateResult2(Current2)
+			update(Data)
 			task.spawn(function()
-				-- upvalues: FFlagMomentsSearchInterfaceModule (upval), Cursor (copy), p1 (upval), Query (copy), UseRefResult2 (upval), UseRefResult1 (upval), Current1 (copy), EventNames (upval), Current (copy), UseRefResult6 (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchResultsFunction (upval), ReportMomentsSearchLatencyFunction (upval), UseRefResult (upval), UseStateResult2 (upval)
+				-- upvalues: FFlagMomentsSearchInterfaceModule (upval), Cursor (copy), p1 (upval), Query (copy), UseRefResult2 (upval), UseRefResult1 (upval), Current1 (copy), EventNames (upval), Current (copy), UseRefResult6 (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchResultsFunction (upval), ReportMomentsSearchLatencyFunction (upval), UseRefResult (upval), UseStateResult2 (upval), logSearchEvent (upval), update (upval)
 				local ClockTime: number = if FFlagMomentsSearchInterfaceModule and Cursor ~= nil then 0 else os.clock()
 				local Success, Result = pcall(p1.provider.searchAsync, Query, Cursor)
 				
@@ -180,15 +170,15 @@ return function(p1)
 				if Success and typeof(Result) == "table" and typeof(Result.momentIds) == "table" then
 					local T = if Result.reset then {} else table.clone(Current.ids)
 					local CountT = #T
-					local t = {}
+					local T1 = {}
 					
-					for _, value in T do
-						t[value] = true
+					for _, Value in T do
+						T1[Value] = true
 					end
-					for _, momentId in Result.momentIds do
-						if not t[momentId] then
-							t[momentId] = true
-							table.insert(T, momentId)
+					for _, MomentId in Result.momentIds do
+						if not T1[MomentId] then
+							T1[MomentId] = true
+							table.insert(T, MomentId)
 						end
 					end
 					local NextCursor = Result.nextCursor
@@ -199,72 +189,49 @@ return function(p1)
 					if FFlagMomentsSearchInterfaceModule and Cursor == nil then
 						local Empty: string = if #T == 0 then "empty" else "ready"
 						local SearchResultsReady = EventNames.SearchResultsReady
-						local config = {
+						local Data = {
 							resultCount = tostring(#T),
 							hasMore = tostring(NextCursor ~= nil),
 							status = Empty
 						}
-						
-						if FFlagMomentsSearchInterfaceModule then
-							local Current5 = UseRefResult6.current
-							
-							if Current5 ~= nil then
-								config.searchSessionId = Current5
-								FireAnalyticsEventFunction(SearchResultsReady, config)
-							end
-						end
+						logSearchEvent(SearchResultsReady, Data)
 						ReportMomentsSearchResultsFunction(Empty)
 						ReportMomentsSearchLatencyFunction(Empty, (math.round((os.clock() - ClockTime) * 1000)))
 					end
-					local Current4 = {
+					local Data = {
 						status = "ready",
 						query = Query,
 						ids = T,
 						cursor = NextCursor
 					}
-					UseRefResult.current = Current4
-					UseStateResult2(Current4)
-					
-					return
+					update(Data)
 				else
 					if FFlagMomentsSearchInterfaceModule and Cursor == nil then
 						local SearchResultsFailed = EventNames.SearchResultsFailed
-						local config = { hadPreviousResults = tostring(#Current.ids > 0) }
-						
-						if FFlagMomentsSearchInterfaceModule then
-							local Current3 = UseRefResult6.current
-							
-							if Current3 ~= nil then
-								config.searchSessionId = Current3
-								FireAnalyticsEventFunction(SearchResultsFailed, config)
-							end
-						end
+						local Data = { hadPreviousResults = tostring(#Current.ids > 0) }
+						logSearchEvent(SearchResultsFailed, Data)
 						ReportMomentsSearchResultsFunction("failed")
 						ReportMomentsSearchLatencyFunction("failed", (math.round((os.clock() - ClockTime) * 1000)))
 					end
-					local Current2 = {
+					local Data = {
 						status = "error",
 						query = Query,
 						ids = Current.ids,
 						cursor = Cursor
 					}
-					UseRefResult.current = Current2
-					UseStateResult2(Current2)
+					update(Data)
 				end
 			end)
-			
-			return
 		end
 	end
 	
 	local function submit(Current)
-		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2_2 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult4 (copy), UseRefResult5 (copy), UseStateResult2_1 (copy), FFlagMomentsSearchInterfaceModule (upval), UseRefResult7 (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), request (copy)
+		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2_2 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult4 (copy), UseRefResult5 (copy), UseStateResult2_1 (copy), FFlagMomentsSearchInterfaceModule (upval), UseRefResult7 (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), request (copy), logSearchEvent (copy), update (copy)
 		UseRefResult1.current += 1
 		UseRefResult3.current = Current
 		UseStateResult2_2(Current)
-		local Current1 = { query = "", cursor = nil, status = "idle", ids = {} }
-		UseRefResult.current = Current1
-		UseStateResult2(Current1)
+		local Config = { query = "", cursor = nil, status = "idle", ids = {} }
+		update(Config)
 		
 		if UseRefResult4.current then
 			UseRefResult4.current.releaseFocus()
@@ -280,16 +247,8 @@ return function(p1)
 			if FFlagMomentsSearchInterfaceModule then
 				UseRefResult7.current = true
 				local SearchSubmitted = EventNames.SearchSubmitted
-				local config = { queryLength = tostring(#SS) }
-				
-				if FFlagMomentsSearchInterfaceModule then
-					local Current2 = UseRefResult6.current
-					
-					if Current2 ~= nil then
-						config.searchSessionId = Current2
-						FireAnalyticsEventFunction(SearchSubmitted, config)
-					end
-				end
+				local Data = { queryLength = tostring(#SS) }
+				logSearchEvent(SearchSubmitted, Data)
 				ReportMomentsSearchActionFunction("submitted")
 			end
 			request(SS, nil)
@@ -297,15 +256,14 @@ return function(p1)
 	end
 	
 	local function clearToLanding()
-		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2_2 (copy), UseStateResult2_4 (copy), UseStateResult2_1 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult4 (copy), UseRefResult5 (copy)
+		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2_2 (copy), UseStateResult2_4 (copy), UseStateResult2_1 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult4 (copy), UseRefResult5 (copy), update (copy)
 		UseRefResult1.current += 1
 		UseRefResult3.current = ""
 		UseStateResult2_2("")
 		UseStateResult2_4(nil)
 		UseStateResult2_1(false)
-		local Current = { query = "", cursor = nil, status = "idle", ids = {} }
-		UseRefResult.current = Current
-		UseStateResult2(Current)
+		local Config = { query = "", cursor = nil, status = "idle", ids = {} }
+		update(Config)
 		
 		if UseRefResult4.current then
 			UseRefResult4.current.releaseFocus()
@@ -316,23 +274,20 @@ return function(p1)
 	end
 	
 	local function onChanged(Current)
-		-- upvalues: UseRefResult3 (copy), FFlagMomentsSearchInterfaceModule (upval), clearToLanding (copy), UseRefResult1 (copy), UseStateResult2_2 (copy), UseRefResult (copy), UseStateResult2 (copy)
+		-- upvalues: UseRefResult3 (copy), FFlagMomentsSearchInterfaceModule (upval), clearToLanding (copy), UseRefResult1 (copy), UseStateResult2_2 (copy), UseRefResult (copy), UseStateResult2 (copy), update (copy)
 		if Current == UseRefResult3.current then return end
 		if FFlagMomentsSearchInterfaceModule and Current:match("^%s*$") ~= nil and UseRefResult3.current:match("^%s*$") == nil then
 			clearToLanding()
-			
-			return
 		else
 			UseRefResult1.current += 1
 			UseRefResult3.current = Current
 			UseStateResult2_2(Current)
-			local Current1 = { query = "", cursor = nil, status = "idle", ids = {} }
-			UseRefResult.current = Current1
-			UseStateResult2(Current1)
+			local Config = { query = "", cursor = nil, status = "idle", ids = {} }
+			update(Config)
 		end
 	end
 	
-	local function onMore()
+	local function onMore() --[[ Line: 295 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: UseRefResult (copy), request (copy)
 		local Current = UseRefResult.current
 		
@@ -341,37 +296,29 @@ return function(p1)
 		end
 	end
 	
-	local _ = function(ScrollFrame): boolean
+	local function isNearBottom(ScrollFrame): boolean --[[ Line: 302 | Recovered 2 calls inlined by the compiler ]]
 		return ScrollFrame.AbsoluteCanvasSize.Y - 200 <= ScrollFrame.CanvasPosition.Y + ScrollFrame.AbsoluteWindowSize.Y
 	end
 	
 	local function onLayoutOrScrollChanged(ScrollFrame)
-		-- upvalues: UseSignalStateResult (copy), UseRefResult (copy), request (copy)
-		if UseSignalStateResult and ScrollFrame.CanvasPosition.Y + ScrollFrame.AbsoluteWindowSize.Y >= ScrollFrame.AbsoluteCanvasSize.Y - 200 then
-			local Current = UseRefResult.current
-			
-			if Current.status == "ready" and Current.cursor ~= nil then
-				request(Current.query, Current.cursor)
-			end
+		-- upvalues: UseSignalStateResult (copy), UseRefResult (copy), request (copy), onMore (copy), isNearBottom (copy)
+		if UseSignalStateResult and isNearBottom(ScrollFrame) then
+			onMore()
 		end
 	end
 	
 	if FFlagMomentsSearchInterfaceModule then
 		ReactModule.useEffect(function()
-			-- upvalues: UseSignalStateResult (copy), UseStateResult (copy), UseRefResult2 (copy), UseRefResult5 (copy), UseRefResult (copy), request (copy)
+			-- upvalues: UseSignalStateResult (copy), UseStateResult (copy), UseRefResult2 (copy), UseRefResult5 (copy), UseRefResult (copy), request (copy), onMore (copy), isNearBottom (copy)
 			if not UseSignalStateResult or UseStateResult.status ~= "ready" or UseStateResult.cursor == nil then return end
 			local Flag = false
 			task.defer(function()
-				-- upvalues: Flag (ref), UseRefResult2 (upval), UseRefResult5 (upval), UseRefResult (upval), request (upval)
+				-- upvalues: Flag (ref), UseRefResult2 (upval), UseRefResult5 (upval), UseRefResult (upval), request (upval), onMore (upval), isNearBottom (upval)
 				if Flag or not UseRefResult2.current then return end
 				local Current = UseRefResult5.current
 				
-				if Current ~= nil and UseRefResult.current.status == "ready" and Current.CanvasPosition.Y + Current.AbsoluteWindowSize.Y >= Current.AbsoluteCanvasSize.Y - 200 then
-					local Current1 = UseRefResult.current
-					
-					if Current1.status == "ready" and Current1.cursor ~= nil then
-						request(Current1.query, Current1.cursor)
-					end
+				if Current ~= nil and UseRefResult.current.status == "ready" and isNearBottom(Current) then
+					onMore()
 				end
 			end)
 			
@@ -387,71 +334,53 @@ return function(p1)
 		})
 	end
 	local function makeTiles(Tbl, p2, Recommendation)
-		-- upvalues: p1 (copy), ToMediaItemModule (upval), LocalizationModule (upval), LocalizationService (upval), UseRefResult4 (copy), FFlagMomentsSearchInterfaceModule (upval), UseRefResult (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), UseStateResult2_4 (copy)
+		-- upvalues: p1 (copy), ToMediaItemModule (upval), LocalizationModule (upval), LocalizationService (upval), UseRefResult4 (copy), FFlagMomentsSearchInterfaceModule (upval), UseRefResult (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), UseStateResult2_4 (copy), logSearchEvent (copy)
 		local List = {}
 		
 		for i, Id in Tbl do
 			local Moment = p1.provider.getMoment(Id)
-			local NoMoment = Moment == nil
-			local MediaItemModule = nil
 			
-			if not NoMoment then
-				MediaItemModule = ToMediaItemModule({ kind = "moment", moment = Moment })
-				NoMoment = MediaItemModule == nil
-			end
-			if not NoMoment then
-				local ReactionCount = if p2 then p1.provider.getReactionCount(Id) else nil
-				table.insert(List, {
-					id = Id,
-					mediaItem = MediaItemModule,
-					title = Moment.metadata.experienceName or "",
-					universeId = Moment.metadata.universeId,
-					reactionText = if ReactionCount == nil then nil else LocalizationModule.abbreviateCount(ReactionCount, LocalizationService.RobloxLocaleId),
-					onActivated = function()
-						-- upvalues: UseRefResult4 (upval), p1 (upval), Id (copy), FFlagMomentsSearchInterfaceModule (upval), Recommendation (copy), i (copy), UseRefResult (upval), EventNames (upval), UseRefResult6 (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), UseStateResult2_4 (upval), Tbl (copy)
-						if UseRefResult4.current then
-							UseRefResult4.current.releaseFocus()
-						end
-						local Moment = p1.provider.getMoment(Id)
-						
-						if Moment == nil then return end
-						if FFlagMomentsSearchInterfaceModule and Recommendation ~= nil then
-							local FeedItemId = Moment.recommendationMetadata.feedItemId
-							local config = { momentId = Id, itemPosition = tostring(i) }
+			if Moment ~= nil then
+				local MediaItemModule = ToMediaItemModule({ kind = "moment", moment = Moment })
+				
+				if MediaItemModule ~= nil then
+					local ReactionCount = if p2 then p1.provider.getReactionCount(Id) else nil
+					table.insert(List, {
+						id = Id,
+						mediaItem = MediaItemModule,
+						title = Moment.metadata.experienceName or "",
+						universeId = Moment.metadata.universeId,
+						reactionText = if ReactionCount == nil then nil else LocalizationModule.abbreviateCount(ReactionCount, LocalizationService.RobloxLocaleId),
+						onActivated = function()
+							-- upvalues: UseRefResult4 (upval), p1 (upval), Id (copy), FFlagMomentsSearchInterfaceModule (upval), Recommendation (copy), i (copy), UseRefResult (upval), EventNames (upval), UseRefResult6 (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), UseStateResult2_4 (upval), Tbl (copy), logSearchEvent (upval)
+							if UseRefResult4.current then
+								UseRefResult4.current.releaseFocus()
+							end
+							local Moment = p1.provider.getMoment(Id)
 							
-							if FeedItemId ~= nil and FeedItemId ~= "" then
-								config.feedItemId = FeedItemId
-							end
-							if Recommendation == "result" then
-								config.queryLength = tostring(#UseRefResult.current.query)
-								local SearchResultPressed = EventNames.SearchResultPressed
+							if Moment == nil then return end
+							if FFlagMomentsSearchInterfaceModule and Recommendation ~= nil then
+								local FeedItemId = Moment.recommendationMetadata.feedItemId
+								local Data = { momentId = Id, itemPosition = tostring(i) }
 								
-								if FFlagMomentsSearchInterfaceModule then
-									local Current = UseRefResult6.current
-									
-									if Current ~= nil then
-										config.searchSessionId = Current
-										FireAnalyticsEventFunction(SearchResultPressed, config)
-									end
+								if FeedItemId ~= nil and FeedItemId ~= "" then
+									Data.feedItemId = FeedItemId
 								end
-								ReportMomentsSearchActionFunction("result_pressed")
-							else
-								local SearchRecommendationPressed = EventNames.SearchRecommendationPressed
-								
-								if FFlagMomentsSearchInterfaceModule then
-									local Current = UseRefResult6.current
-									
-									if Current ~= nil then
-										config.searchSessionId = Current
-										FireAnalyticsEventFunction(SearchRecommendationPressed, config)
-									end
+								if Recommendation == "result" then
+									Data.queryLength = tostring(#UseRefResult.current.query)
+									local SearchResultPressed = EventNames.SearchResultPressed
+									logSearchEvent(SearchResultPressed, Data)
+									ReportMomentsSearchActionFunction("result_pressed")
+								else
+									local SearchRecommendationPressed = EventNames.SearchRecommendationPressed
+									logSearchEvent(SearchRecommendationPressed, Data)
+									ReportMomentsSearchActionFunction("recommendation_pressed")
 								end
-								ReportMomentsSearchActionFunction("recommendation_pressed")
 							end
+							UseStateResult2_4({ ids = table.clone(Tbl), id = Id })
 						end
-						UseStateResult2_4({ ids = table.clone(Tbl), id = Id })
-					end
-				})
+					})
+				end
 			end
 		end
 		return List
@@ -462,17 +391,17 @@ return function(p1)
 		if UseStateResult5 == nil then
 			return nil
 		end
-		local List = {}
+		local MomentInfos = {}
 		local Count: number? = nil
 		
-		for _, id in UseStateResult5.ids do
-			local Moment = p1.provider.getMoment(id)
+		for _, Id in UseStateResult5.ids do
+			local Moment = p1.provider.getMoment(Id)
 			
 			if Moment then
-				table.insert(List, { kind = "moment", moment = Moment })
+				table.insert(MomentInfos, { kind = "moment", moment = Moment })
 				
-				if id == UseStateResult5.id then
-					Count = #List
+				if Id == UseStateResult5.id then
+					Count = #MomentInfos
 				end
 			end
 		end
@@ -481,17 +410,17 @@ return function(p1)
 		end
 		if not UseSignalStateResult then
 			local Largest = math.max(1, UseSignalStateResult1)
-			local ClampedValue = math.clamp(Count - math.floor((Largest - 1) / 2), 1, (math.max(1, #List - Largest + 1)))
-			local List1 = {}
+			local ClampedCount = math.clamp(Count - math.floor((Largest - 1) / 2), 1, (math.max(1, #MomentInfos - Largest + 1)))
+			local List = {}
 			
-			for i = ClampedValue, math.min(#List, ClampedValue + Largest - 1) do
-				table.insert(List1, List[i])
+			for i = ClampedCount, math.min(#MomentInfos, ClampedCount + Largest - 1) do
+				table.insert(List, MomentInfos[i])
 			end
-			List = List1
-			Count -= ClampedValue - 1
+			MomentInfos = List
+			Count -= ClampedCount - 1
 		end
 		return {
-			source = CreateSnapshotFeedSourceModule(List, {
+			source = CreateSnapshotFeedSourceModule(MomentInfos, {
 				id = "search",
 				recommendationSource = MomentsCommonModule.Analytics.RecommendationSource.Search
 			}),
@@ -511,7 +440,7 @@ return function(p1)
 	end, { UseStateResult5, UseMemoResult, UseStateResult2_4 })
 	
 	local function onNavigateBack()
-		-- upvalues: UseStateResult5 (copy), UseStateResult2_4 (copy), UseRefResult (copy), UseRefResult3 (copy), clearToLanding (copy), FFlagMomentsSearchInterfaceModule (upval), EventNames (upval), UseRefResult7 (copy), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), p1 (copy)
+		-- upvalues: UseStateResult5 (copy), UseStateResult2_4 (copy), UseRefResult (copy), UseRefResult3 (copy), clearToLanding (copy), FFlagMomentsSearchInterfaceModule (upval), EventNames (upval), UseRefResult7 (copy), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), p1 (copy), logSearchEvent (copy)
 		if UseStateResult5 ~= nil then
 			UseStateResult2_4(nil)
 			
@@ -524,19 +453,11 @@ return function(p1)
 		end
 		if FFlagMomentsSearchInterfaceModule then
 			local SearchClosed = EventNames.SearchClosed
-			local config = {
+			local Data = {
 				closeReason = "back",
 				hadQuery = tostring(UseRefResult7.current)
 			}
-			
-			if FFlagMomentsSearchInterfaceModule then
-				local Current = UseRefResult6.current
-				
-				if Current ~= nil then
-					config.searchSessionId = Current
-					FireAnalyticsEventFunction(SearchClosed, config)
-				end
-			end
+			logSearchEvent(SearchClosed, Data)
 			ReportMomentsSearchActionFunction("closed")
 		end
 		p1.onBack()
@@ -643,29 +564,21 @@ return function(p1)
 			}
 		},
 		onOpenRecommendations = function()
-			-- upvalues: UseStateResult6 (copy), p1 (copy), FFlagMomentsSearchInterfaceModule (upval), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), UseStateResult2_4 (copy)
+			-- upvalues: UseStateResult6 (copy), p1 (copy), FFlagMomentsSearchInterfaceModule (upval), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), UseStateResult2_4 (copy), logSearchEvent (copy)
 			local Moment = nil
 			for i, Id in UseStateResult6 do
 				Moment = p1.provider.getMoment(Id)
 				
 				if Moment ~= nil then
 					if FFlagMomentsSearchInterfaceModule then
-						local config = { momentId = Id, itemPosition = tostring(i) }
+						local Data = { momentId = Id, itemPosition = tostring(i) }
 						local FeedItemId = Moment.recommendationMetadata.feedItemId
 						
 						if FeedItemId ~= nil and FeedItemId ~= "" then
-							config.feedItemId = FeedItemId
+							Data.feedItemId = FeedItemId
 						end
 						local SearchRecommendationPressed = EventNames.SearchRecommendationPressed
-						
-						if FFlagMomentsSearchInterfaceModule then
-							local Current = UseRefResult6.current
-							
-							if Current ~= nil then
-								config.searchSessionId = Current
-								FireAnalyticsEventFunction(SearchRecommendationPressed, config)
-							end
-						end
+						logSearchEvent(SearchRecommendationPressed, Data)
 						ReportMomentsSearchActionFunction("recommendation_pressed")
 					end
 					UseStateResult2_4({ ids = table.clone(UseStateResult6), id = Id })

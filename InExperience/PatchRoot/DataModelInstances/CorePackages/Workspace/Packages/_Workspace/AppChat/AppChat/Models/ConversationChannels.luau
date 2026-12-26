@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
+
+local Players = game:GetService("Players")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
@@ -34,9 +37,9 @@ local function sendingMessageSortPredicate(p1, p2): boolean
 	return p1.order < p2.order
 end
 
-local function _(p1, p2)
+local function convertToLegacyConversationType(Type, Source) --[[ Line: 46 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ConversationModule (copy)
-	return if p2 == "friends" then ConversationModule.Type.ONE_TO_ONE_CONVERSATION elseif p1 == "group" then ConversationModule.Type.MULTI_USER_CONVERSATION elseif p1 == "one_to_one" then ConversationModule.Type.ONE_TO_ONE_CONVERSATION else ConversationModule.Type.ONE_TO_ONE_CONVERSATION
+	return if Source == "friends" then ConversationModule.Type.ONE_TO_ONE_CONVERSATION elseif Type == "group" then ConversationModule.Type.MULTI_USER_CONVERSATION elseif Type == "one_to_one" then ConversationModule.Type.ONE_TO_ONE_CONVERSATION else ConversationModule.Type.ONE_TO_ONE_CONVERSATION
 end
 
 local function getFriendId(p1): string
@@ -44,21 +47,21 @@ local function getFriendId(p1): string
 	local LocalPlayer = Players.LocalPlayer
 	
 	if LocalPlayer then
-		for _, participantUserId in p1.participant_user_ids do
-			if tostring(participantUserId) ~= tostring(LocalPlayer.UserId) then
-				return "friends:" .. tostring(participantUserId)
+		for _, ParticipantUserId in p1.participant_user_ids do
+			if tostring(ParticipantUserId) ~= tostring(LocalPlayer.UserId) then
+				return "friends:" .. tostring(ParticipantUserId)
 			end
 		end
 	end
 	return "friends:unknown-id"
 end
 
-local _ = function(p2)
+local function getConversationId(p2) --[[ Line: 72 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: getFriendId (copy)
 	return if p2.source == "friends" then getFriendId(p2) else tostring(p2.id)
 end
 
-local ConversationChannelsModule = {
+local Module = {
 	ModerationType = {
 		TrustedComms = "trusted_comms",
 		Moderated = "moderated",
@@ -89,8 +92,8 @@ local ConversationChannelsModule = {
 	end
 }
 
-function ConversationChannelsModule.mockBase()
-	-- upvalues: ConversationChannelsModule (copy), ConversationModule (copy), ConstantsModule (copy), _DateTime (copy)
+function Module.mockBase()
+	-- upvalues: Module (copy), ConversationModule (copy), ConstantsModule (copy), _DateTime (copy)
 	return {
 		source = "channels",
 		type = "one_to_one",
@@ -111,28 +114,28 @@ function ConversationChannelsModule.mockBase()
 		previousCursor = nil,
 		nextCursor = nil,
 		fetchedOldestMessage = nil,
-		messages = ConversationChannelsModule.getEmptyMessages(),
-		sendingMessages = ConversationChannelsModule.getEmptySendingMessages(),
+		messages = Module.getEmptyMessages(),
+		sendingMessages = Module.getEmptySendingMessages(),
 		conversationType = ConversationModule.Type.ONE_TO_ONE_CONVERSATION,
 		usersTyping = {},
 		serverState = ConstantsModule.ServerState.CREATED,
 		pinnedGame = {},
-		moderationType = ConversationChannelsModule.ModerationType.TrustedComms,
-		userPendingStatus = ConversationChannelsModule.UserPendingStatus.NotPending,
-		participantPendingStatus = ConversationChannelsModule.UserPendingStatus.NotPending,
+		moderationType = Module.ModerationType.TrustedComms,
+		userPendingStatus = Module.UserPendingStatus.NotPending,
+		participantPendingStatus = Module.UserPendingStatus.NotPending,
 		lastUpdated = _DateTime.now(),
 		participants = { "1" },
-		osaAcknowledgementStatus = ConversationChannelsModule.OsaAcknowledgementStatus.NotApplicable,
-		userOptedIntoChatMessages = ConversationChannelsModule.UserOptedIntoChatMessagesStatus.NotApplicable
+		osaAcknowledgementStatus = Module.OsaAcknowledgementStatus.NotApplicable,
+		userOptedIntoChatMessages = Module.UserOptedIntoChatMessagesStatus.NotApplicable
 	}
 end
 
-function ConversationChannelsModule.mock(p2)
-	-- upvalues: CryoModule (copy), ConversationChannelsModule (copy)
-	return CryoModule.Dictionary.join(ConversationChannelsModule.mockBase(), p2 or {})
+function Module.mock(p2)
+	-- upvalues: CryoModule (copy), Module (copy)
+	return CryoModule.Dictionary.join(Module.mockBase(), p2 or {})
 end
 
-function ConversationChannelsModule.response(p2)
+function Module.response(p2)
 	return {
 		source = if p2.source then p2.source else "channels",
 		type = if p2.type then p2.type else "one_to_one",
@@ -156,20 +159,20 @@ function ConversationChannelsModule.response(p2)
 	}
 end
 
-function ConversationChannelsModule.fromChannelsApi(p2)
-	-- upvalues: ConversationChannelsModule (copy), getFriendId (copy), ConversationModule (copy), ConstantsModule (copy), _DateTime (copy)
+function Module.fromChannelsApi(p2)
+	-- upvalues: Module (copy), getFriendId (copy), ConversationModule (copy), ConstantsModule (copy), _DateTime (copy), getConversationId (copy), convertToLegacyConversationType (copy)
 	local Type = p2.type
-	local config = {
+	local Data = {
 		source = p2.source,
 		type = p2.type,
 		createdAt = p2.created_at,
-		messages = ConversationChannelsModule.getEmptyMessages(),
-		sendingMessages = ConversationChannelsModule.getEmptySendingMessages(),
-		id = if p2.source == "friends" then getFriendId(p2) else tostring(p2.id),
+		messages = Module.getEmptyMessages(),
+		sendingMessages = Module.getEmptySendingMessages(),
+		id = getConversationId(p2),
 		clientId = "",
 		initiator = tostring(p2.created_by),
 		hasUnreadMessages = p2.unread_message_count > 0,
-		conversationType = if p2.source == "friends" then ConversationModule.Type.ONE_TO_ONE_CONVERSATION elseif Type == "group" then ConversationModule.Type.MULTI_USER_CONVERSATION elseif Type == "one_to_one" then ConversationModule.Type.ONE_TO_ONE_CONVERSATION else ConversationModule.Type.ONE_TO_ONE_CONVERSATION,
+		conversationType = convertToLegacyConversationType(Type, p2.source),
 		usersTyping = {},
 		isUserLeaving = false,
 		fetchingOlderMessages = false,
@@ -184,39 +187,39 @@ function ConversationChannelsModule.fromChannelsApi(p2)
 	
 	if PreviewMessage then
 		if PreviewMessage.is_previewable then
-			config.previewMessageId = PreviewMessage.id
+			Data.previewMessageId = PreviewMessage.id
 		end
-		config.previewContent = PreviewMessage.content or PreviewMessage.preview_content
+		Data.previewContent = PreviewMessage.content or PreviewMessage.preview_content
 	end
-	config.hasGroupUp = if p2.has_group_up then p2.has_group_up else false
-	config.lastUpdated = _DateTime.fromIsoDate(p2.updated_at)
-	config.title = p2.name
-	config.titleForViewer = ""
-	config.isDefaultTitle = p2.name == nil
-	config.participants = {}
+	Data.hasGroupUp = if p2.has_group_up then p2.has_group_up else false
+	Data.lastUpdated = _DateTime.fromIsoDate(p2.updated_at)
+	Data.title = p2.name
+	Data.titleForViewer = ""
+	Data.isDefaultTitle = p2.name == nil
+	Data.participants = {}
 	
 	if p2.participant_user_ids then
-		for _, participantUserId in p2.participant_user_ids do
-			table.insert(config.participants, (tostring(participantUserId)))
+		for _, ParticipantUserId in p2.participant_user_ids do
+			table.insert(Data.participants, (tostring(ParticipantUserId)))
 		end
 	end
 	if p2.osa_acknowledgement_status then
-		config.osaAcknowledgementStatus = p2.osa_acknowledgement_status
+		Data.osaAcknowledgementStatus = p2.osa_acknowledgement_status
 	end
 	if p2.user_opted_into_chat_messages then
-		config.userOptedIntoChatMessages = p2.user_opted_into_chat_messages
+		Data.userOptedIntoChatMessages = p2.user_opted_into_chat_messages
 	end
-	return config
+	return Data
 end
 
-function ConversationChannelsModule.getFriendConversationId(Participant_user_ids)
+function Module.getFriendConversationId(Participant_user_ids)
 	-- upvalues: getFriendId (copy)
 	return (getFriendId({ participant_user_ids = Participant_user_ids }))
 end
 
-function ConversationChannelsModule.getConversationId(p3)
-	-- upvalues: getFriendId (copy)
-	return if p3.source == "friends" then getFriendId(p3) else tostring(p3.id)
+function Module.getConversationId(p3)
+	-- upvalues: getFriendId (copy), getConversationId (copy)
+	return getConversationId(p3)
 end
 
-return ConversationChannelsModule
+return Module

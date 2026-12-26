@@ -1,15 +1,18 @@
-﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local FlatList = require(Parent.VirtualizedList).FlatList
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
-local function _(p1, p2, p3)
-	local Largest = math.max(p3.minimumItemsPerRow, (math.floor((p1 + p2) / (p3.minimumItemWidth + p2))))
+local function getItemMetrics(p1, ColumnGap, p2) --[[ Line: 68 | Recovered 1 call inlined by the compiler ]]
+	local Largest = math.max(p2.minimumItemsPerRow, (math.floor((p1 + ColumnGap) / (p2.minimumItemWidth + ColumnGap))))
 	
 	return {
 		itemsPerRow = Largest,
-		itemWidth = math.floor((p1 - (Largest - 1) * p2) / Largest)
+		itemWidth = math.floor((p1 - (Largest - 1) * ColumnGap) / Largest)
 	}
 end
 
@@ -23,7 +26,7 @@ local function chunkIntoRows(p1, ItemsPerRow: number)
 end
 
 return function(p2)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), chunkIntoRows (copy), FoundationModule (copy), FlatList (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), chunkIntoRows (copy), FoundationModule (copy), FlatList (copy), getItemMetrics (copy)
 	local UseTokensResult = UseTokensFunction()
 	local MinItemWidth = p2.minItemWidth
 	local MinColumns = p2.minColumns or 1
@@ -50,19 +53,15 @@ return function(p2)
 	local IsUseStateResultMatch: boolean = MinItemWidth ~= nil and UseStateResult == 0
 	local ItemsPerRow = nil
 	
-	if MinItemWidth == nil or UseStateResult <= 0 then
-		ItemsPerRow = FallbackNumColumns
-	else
+	if MinItemWidth ~= nil and UseStateResult > 0 then
 		local UseStateResultDelta = UseStateResult - ScaledXSmall
-		local config = {
+		local Data = {
 			minimumItemWidth = MinItemWidth,
 			minimumItemsPerRow = MinColumns
 		}
-		local Largest = math.max(config.minimumItemsPerRow, (math.floor((UseStateResultDelta + ColumnGap) / (config.minimumItemWidth + ColumnGap))))
-		ItemsPerRow = ({
-			itemsPerRow = Largest,
-			itemWidth = math.floor((UseStateResultDelta - (Largest - 1) * ColumnGap) / Largest)
-		}).itemsPerRow
+		ItemsPerRow = getItemMetrics(UseStateResultDelta, ColumnGap, Data).itemsPerRow
+	else
+		ItemsPerRow = FallbackNumColumns
 	end
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: chunkIntoRows (upval), p2 (copy), ItemsPerRow (copy)
@@ -76,9 +75,9 @@ return function(p2)
 		local IsIndexMatch = Index == #UseMemoResult
 		local Elements = {}
 		
-		for LayoutOrder, value in Item do
+		for LayoutOrder, Value in Item do
 			local NewScaledIndex = ScaledIndex + LayoutOrder
-			Elements[if KeyExtractorFunction then KeyExtractorFunction(value, NewScaledIndex) else `Item{NewScaledIndex}`] = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", LayoutOrder = LayoutOrder }, { Cell = p2.renderItem(value, NewScaledIndex) })
+			Elements[if KeyExtractorFunction then KeyExtractorFunction(Value, NewScaledIndex) else `Item{NewScaledIndex}`] = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", LayoutOrder = LayoutOrder }, { Cell = p2.renderItem(Value, NewScaledIndex) })
 		end
 		for i = #Item + 1, ItemsPerRow do
 			Elements[`Filler{i}`] = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0", LayoutOrder = i })
@@ -100,11 +99,15 @@ return function(p2)
 		UseMemoResult, ItemsPerRow, ColumnGap, RowGap, ContentPaddingTop,
 		ContentPaddingBottom, HasListFooterSlot, p2.renderItem, KeyExtractorFunction
 	})
-	local UseResult2 = ReactModule.useCallback(function(Entry, p4: number)
+	local UseResult2 = ReactModule.useCallback(function(Entry, A: number)
 		-- upvalues: KeyExtractorFunction (copy), ItemsPerRow (copy)
 		local Entry1 = Entry[1]
 		
-		return if Entry1 == nil or not KeyExtractorFunction then `Row{p4}` else KeyExtractorFunction(Entry1, (p4 - 1) * ItemsPerRow + 1)
+		if Entry1 == nil or not KeyExtractorFunction then
+			return `Row{A}`
+		else
+			return KeyExtractorFunction(Entry1, (A - 1) * ItemsPerRow + 1)
+		end
 	end, { KeyExtractorFunction, ItemsPerRow })
 	local Element = if p2.ListFooterSlot then ReactModule.createElement(FoundationModule.View, {
 		tag = "size-full-0 auto-y",

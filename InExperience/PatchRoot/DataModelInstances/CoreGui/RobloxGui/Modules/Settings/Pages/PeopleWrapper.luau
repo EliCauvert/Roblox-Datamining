@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local Modules = RobloxGui.Modules
 local ReactModule = require(CorePackages.Packages.React)
@@ -7,14 +10,17 @@ local FFlagRefactorPeoplePageModule = require(Modules.Settings.Flags.FFlagRefact
 local Chrome = RobloxGui.Modules.Chrome
 local EnabledResult = require(CorePackages.Workspace.Packages.Chrome).Enabled()
 local LocalStoreModule = if EnabledResult then require(Chrome.ChromeShared.Service.LocalStore) else nil
+local Localization = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization
 local LocalizationProvider = require(CorePackages.Workspace.Packages.Localization).LocalizationProvider
+local SignalsModule = require(CorePackages.Packages.Signals)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
 local SettingsPageFactoryModule = require(Modules.Settings.SettingsPageFactory)
 local SettingsShowSignal = require(CorePackages.Workspace.Packages.CoreScriptsCommon).SettingsShowSignal
-local NewResult = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization.new(game:GetService("LocalizationService").RobloxLocaleId)
+local NewLocalization = Localization.new(game:GetService("LocalizationService").RobloxLocaleId)
 local BuilderIconsModule = require(CorePackages.Packages.BuilderIcons)
 local BlockingModalScreenModule = require(Modules.Settings.Components.Blocking.BlockingModalScreen)
 local Uiblox = BuilderIconsModule.Migration.uiblox
+local PeopleServiceModule = require(CorePackages.Workspace.Packages.PeopleService)
 local InExperienceSideSheetModule = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
 local FFlagKeepSideSheetOpenBesideMenu = InExperienceSideSheetModule.Flags.FFlagKeepSideSheetOpenBesideMenu
 local FFlagSideSheetOpenPeoplePage = InExperienceSideSheetModule.Flags.FFlagSideSheetOpenPeoplePage
@@ -24,9 +30,9 @@ local FocusRoot = FocusNavigationUtilsModule.FocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local CoreScriptsRootProvider = require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon).CoreScriptsRootProvider
 local Constants = if FFlagRefactorPeoplePageModule() then require(CorePackages.Workspace.Packages.PeopleReactView).Constants else nil
-local GetFFlagAddPeoplePageCardLayoutFunction = require(CorePackages.Workspace.Packages.PeopleService).getService("Flags").GetFFlagAddPeoplePageCardLayout
+local GetFFlagAddPeoplePageCardLayoutFunction = PeopleServiceModule.getService("Flags").GetFFlagAddPeoplePageCardLayout
 local Root = nil
-local Signal, Signal2 = require(CorePackages.Packages.Signals).createSignal(false)
+local Signal, Signal2 = SignalsModule.createSignal(false)
 
 local function PeopleFocusRoot(p1)
 	-- upvalues: ReactModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
@@ -37,7 +43,7 @@ local function PeopleFocusRoot(p1)
 end
 
 local function createPeoplePage()
-	-- upvalues: CorePackages (copy), SettingsPageFactoryModule (copy), Constants (ref), Uiblox (copy), BuilderIconsModule (copy), NewResult (copy), Root (ref), SignalsReactModule (copy), Signal (copy), FFlagSideSheetOpenPeoplePage (copy), FFlagKeepSideSheetOpenBesideMenu (copy), InExperienceSideSheetModule (copy), FFlagDeferPeoplePageContentsBesideSideSheet (copy), ReactModule (copy), CoreScriptsRootProvider (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), LocalizationProvider (copy), PeopleFocusRoot (copy), BlockingModalScreenModule (copy), EnabledResult (copy), LocalStoreModule (copy), ReactRobloxModule (copy), Signal2 (copy), SettingsShowSignal (copy)
+	-- upvalues: CorePackages (copy), SettingsPageFactoryModule (copy), Constants (ref), Uiblox (copy), BuilderIconsModule (copy), NewLocalization (copy), Root (ref), SignalsReactModule (copy), Signal (copy), FFlagSideSheetOpenPeoplePage (copy), FFlagKeepSideSheetOpenBesideMenu (copy), InExperienceSideSheetModule (copy), FFlagDeferPeoplePageContentsBesideSideSheet (copy), ReactModule (copy), CoreScriptsRootProvider (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), LocalizationProvider (copy), PeopleFocusRoot (copy), BlockingModalScreenModule (copy), EnabledResult (copy), LocalStoreModule (copy), ReactRobloxModule (copy), Signal2 (copy), SettingsShowSignal (copy)
 	local PeopleReactViewModule = require(CorePackages.Workspace.Packages.PeopleReactView)
 	local PeopleReactView = PeopleReactViewModule.PeopleReactView
 	local SideSheetFocusContext = PeopleReactViewModule.SideSheetFocusContext
@@ -49,7 +55,7 @@ local function createPeoplePage()
 	local UibloxEntry = Uiblox[Constants.PEOPLEPAGE.TAB_HEADER.ICON]
 	NewPage.TabHeader.TabLabel.Icon.Text = UibloxEntry.name
 	NewPage.TabHeader.TabLabel.Icon.FontFace = BuilderIconsModule.Font[UibloxEntry.variant]
-	NewPage.TabHeader.TabLabel.Title.Text = NewResult:Format(Constants.PEOPLEPAGE.TAB_HEADER.TEXT)
+	NewPage.TabHeader.TabLabel.Title.Text = NewLocalization:Format(Constants.PEOPLEPAGE.TAB_HEADER.TEXT)
 	local SettingsHubService = PeopleServiceModule.getService("SettingsHubService")
 	SettingsHubService.register(NewPage)
 	
@@ -64,12 +70,12 @@ local function createPeoplePage()
 	end
 	
 	local function createReactTree()
-		-- upvalues: Root (upval), NewPage (copy), SignalsReactModule (upval), Signal (upval), FFlagSideSheetOpenPeoplePage (upval), FFlagKeepSideSheetOpenBesideMenu (upval), InExperienceSideSheetModule (upval), FFlagDeferPeoplePageContentsBesideSideSheet (upval), ReactModule (upval), CoreScriptsRootProvider (upval), PeoplePagePlaceholder (copy), Constants (upval), GetFFlagAddPeoplePageCardLayoutFunction (upval), LocalizationProvider (upval), NewResult (upval), PeopleFocusRoot (upval), PeopleReactView (copy), BlockingModalScreenModule (upval), EnabledResult (upval), LocalStoreModule (upval), SideSheetFocusContext (copy), ReactRobloxModule (upval)
+		-- upvalues: Root (upval), NewPage (copy), SignalsReactModule (upval), Signal (upval), FFlagSideSheetOpenPeoplePage (upval), FFlagKeepSideSheetOpenBesideMenu (upval), InExperienceSideSheetModule (upval), FFlagDeferPeoplePageContentsBesideSideSheet (upval), ReactModule (upval), CoreScriptsRootProvider (upval), PeoplePagePlaceholder (copy), Constants (upval), GetFFlagAddPeoplePageCardLayoutFunction (upval), LocalizationProvider (upval), NewLocalization (upval), PeopleFocusRoot (upval), PeopleReactView (copy), BlockingModalScreenModule (upval), EnabledResult (upval), LocalStoreModule (upval), SideSheetFocusContext (copy), ReactRobloxModule (upval)
 		if Root then return end
 		local ScrollingFrame = NewPage.Page:FindFirstAncestorWhichIsA("ScrollingFrame")
 		
 		local function PeopleConditionalView()
-			-- upvalues: SignalsReactModule (upval), Signal (upval), FFlagSideSheetOpenPeoplePage (upval), FFlagKeepSideSheetOpenBesideMenu (upval), InExperienceSideSheetModule (upval), FFlagDeferPeoplePageContentsBesideSideSheet (upval), ReactModule (upval), CoreScriptsRootProvider (upval), PeoplePagePlaceholder (upval), Constants (upval), GetFFlagAddPeoplePageCardLayoutFunction (upval), LocalizationProvider (upval), NewResult (upval), PeopleFocusRoot (upval), PeopleReactView (upval), BlockingModalScreenModule (upval), ScrollingFrame (copy), EnabledResult (upval), LocalStoreModule (upval), SideSheetFocusContext (upval)
+			-- upvalues: SignalsReactModule (upval), Signal (upval), FFlagSideSheetOpenPeoplePage (upval), FFlagKeepSideSheetOpenBesideMenu (upval), InExperienceSideSheetModule (upval), FFlagDeferPeoplePageContentsBesideSideSheet (upval), ReactModule (upval), CoreScriptsRootProvider (upval), PeoplePagePlaceholder (upval), Constants (upval), GetFFlagAddPeoplePageCardLayoutFunction (upval), LocalizationProvider (upval), NewLocalization (upval), PeopleFocusRoot (upval), PeopleReactView (upval), BlockingModalScreenModule (upval), ScrollingFrame (copy), EnabledResult (upval), LocalStoreModule (upval), SideSheetFocusContext (upval)
 			local UseSignalStateResult = SignalsReactModule.useSignalState(Signal)
 			local UseSignalStateResult1 = if FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu then SignalsReactModule.useSignalState(InExperienceSideSheetModule.getSideSheetVisibility) else false
 			local UseSignalStateResult2 = if FFlagSideSheetOpenPeoplePage then SignalsReactModule.useSignalState(InExperienceSideSheetModule.getDidSideSheetOpenWithPeoplePage) else false
@@ -82,7 +88,7 @@ local function createPeoplePage()
 					peoplePageLayout = if GetFFlagAddPeoplePageCardLayoutFunction() then UserSettings().GameSettings.PeoplePageLayout else nil
 				})
 			} else {
-				LocalizationProvider = ReactModule.createElement(LocalizationProvider, { localization = NewResult }, {
+				LocalizationProvider = ReactModule.createElement(LocalizationProvider, { localization = NewLocalization }, {
 					FocusRoot = ReactModule.createElement(PeopleFocusRoot, {}, {
 						PeopleReactView = ReactModule.createElement(PeopleReactView, {
 							blockingModalScreen = BlockingModalScreenModule,
@@ -138,4 +144,8 @@ local function createPeoplePage()
 	return NewPage
 end
 
-return if FFlagRefactorPeoplePageModule() then createPeoplePage() else require(Modules.Settings.Pages.Players)
+if FFlagRefactorPeoplePageModule() then
+	return (createPeoplePage())
+else
+	return require(Modules.Settings.Pages.Players)
+end

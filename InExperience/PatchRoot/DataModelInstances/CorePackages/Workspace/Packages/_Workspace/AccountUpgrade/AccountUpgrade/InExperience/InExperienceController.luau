@@ -1,9 +1,12 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
-local config = {
+local Map = {
 	[require(AccountUpgrade.AccountUpgradeFlow).Pioneer] = {
 		canDismiss = true,
 		getView = function()
@@ -14,7 +17,7 @@ local config = {
 local ScreenGui = nil
 local Root = nil
 
-local function _(p1, p2): boolean
+local function isCurrentHost(p1, p2): boolean
 	-- upvalues: Root (ref), ScreenGui (ref)
 	return Root == p1 and ScreenGui == p2
 end
@@ -36,14 +39,14 @@ local function cleanupHost(Root1, ScreenGui1)
 	end
 end
 
-local InExperienceController = {
+local Module = {
 	unmount = function()
 		-- upvalues: cleanupHost (copy), Root (ref), ScreenGui (ref)
 		cleanupHost(Root, ScreenGui)
 	end
 }
 
-local _ = function(p1, p2, p3, p4)
+local function completeAfterCurrentEvent(p1, p2, p3, p4)
 	-- upvalues: Root (ref), ScreenGui (ref), cleanupHost (copy)
 	task.defer(function()
 		-- upvalues: p1 (copy), p2 (copy), Root (upval), ScreenGui (upval), cleanupHost (upval), p3 (copy), p4 (copy)
@@ -56,27 +59,25 @@ local _ = function(p1, p2, p3, p4)
 	end)
 end
 
-local _ = function(): boolean
+local function isMounted(): boolean --[[ Line: 122 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: Root (ref), ScreenGui (ref), CoreGui (copy)
 	return Root ~= nil and (ScreenGui ~= nil and ScreenGui.Parent == CoreGui)
 end
 
-local _ = function()
-	-- upvalues: Root (ref), ScreenGui (ref), CoreGui (copy), InExperienceController (copy)
+local function unmountStaleHost() --[[ Line: 126 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Root (ref), ScreenGui (ref), CoreGui (copy), Module (copy)
 	if Root ~= nil and (Root == nil or (ScreenGui == nil or ScreenGui.Parent ~= CoreGui)) then
-		InExperienceController.unmount()
+		Module.unmount()
 	end
 end
 
-function InExperienceController.mount(p1): string
-	-- upvalues: Root (ref), ScreenGui (ref), CoreGui (copy), InExperienceController (copy), config (copy), ReactRobloxModule (copy), cleanupHost (copy), ReactModule (copy)
-	if Root ~= nil and (Root == nil or (ScreenGui == nil or ScreenGui.Parent ~= CoreGui)) then
-		InExperienceController.unmount()
-	end
-	if Root ~= nil and (ScreenGui ~= nil and ScreenGui.Parent == CoreGui) then
+function Module.mount(p1): string
+	-- upvalues: Root (ref), ScreenGui (ref), CoreGui (copy), Module (copy), Map (copy), ReactRobloxModule (copy), cleanupHost (copy), ReactModule (copy), unmountStaleHost (copy), isMounted (copy)
+	unmountStaleHost()
+	if isMounted() then
 		return "already_mounted"
 	end
-	local Entry = config[p1.flow]
+	local Entry = Map[p1.flow]
 	
 	if Entry == nil then
 		return "unsupported_flow"
@@ -112,29 +113,25 @@ function InExperienceController.mount(p1): string
 						OnComplete(p2)
 					end
 				end)
-				
-				return
 			end
 		end
 		
 		local function OnComplete(Result)
 			-- upvalues: Flag (ref), Root1 (copy), ScreenGui1 (upval), p1 (upval), Root (upval), ScreenGui (upval), cleanupHost (upval)
-			local config = { reason = "success", result = Result }
+			local Data = { reason = "success", result = Result }
 			
 			if not Flag then
 				Flag = true
 				local OnComplete = p1.onComplete
 				task.defer(function()
-					-- upvalues: Root1 (copy), ScreenGui1 (copy), Root (upval), ScreenGui (upval), cleanupHost (upval), OnComplete (copy), config (copy)
+					-- upvalues: Root1 (copy), ScreenGui1 (copy), Root (upval), ScreenGui (upval), cleanupHost (upval), OnComplete (copy), Data (copy)
 					if Root ~= Root1 or ScreenGui ~= ScreenGui1 then return end
 					cleanupHost(Root1, ScreenGui1)
 					
 					if OnComplete then
-						OnComplete(config)
+						OnComplete(Data)
 					end
 				end)
-				
-				return
 			end
 		end
 		
@@ -142,22 +139,20 @@ function InExperienceController.mount(p1): string
 			flow = p1.flow,
 			onDismiss = function()
 				-- upvalues: Flag (ref), Root1 (copy), ScreenGui1 (upval), p1 (upval), Root (upval), ScreenGui (upval), cleanupHost (upval)
-				local config = { reason = "user_closed" }
+				local Config = { reason = "user_closed" }
 				
 				if not Flag then
 					Flag = true
 					local OnCompleteFunction = p1.onComplete
 					task.defer(function()
-						-- upvalues: Root1 (copy), ScreenGui1 (copy), Root (upval), ScreenGui (upval), cleanupHost (upval), OnCompleteFunction (copy), config (copy)
+						-- upvalues: Root1 (copy), ScreenGui1 (copy), Root (upval), ScreenGui (upval), cleanupHost (upval), OnCompleteFunction (copy), Config (copy)
 						if Root ~= Root1 or ScreenGui ~= ScreenGui1 then return end
 						cleanupHost(Root1, ScreenGui1)
 						
 						if OnCompleteFunction then
-							OnCompleteFunction(config)
+							OnCompleteFunction(Config)
 						end
 					end)
-					
-					return
 				end
 			end,
 			onComplete = OnComplete
@@ -171,4 +166,4 @@ function InExperienceController.mount(p1): string
 	return "mounted"
 end
 
-return InExperienceController
+return Module

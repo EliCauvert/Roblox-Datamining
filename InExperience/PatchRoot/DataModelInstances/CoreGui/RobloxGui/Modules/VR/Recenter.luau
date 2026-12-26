@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local ContextActionService = game:GetService("ContextActionService")
 local CorePackages = game:GetService("CorePackages")
 local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -6,13 +9,13 @@ local Panel3D = require(CorePackages.Workspace.Packages.VrCommon).Panel3D
 local VRHub = require(CorePackages.Workspace.Packages.VrCommon).VRHub
 local CreateFunction = require(CorePackages.Workspace.Packages.AppCommonLib).Create
 local Visible = false
-local RecenterModule = {
+local Module = {
 	ModuleName = "Recenter",
 	KeepVRTopbarOpen = true,
 	VRIsExclusive = true,
 	VRClosesNonExclusive = false
 }
-VRHub:RegisterModule(RecenterModule)
+VRHub:RegisterModule(Module)
 local RecenterCountdown = Panel3D.Get("RecenterCountdown")
 RecenterCountdown:SetType(Panel3D.Type.HorizontalFollow)
 RecenterCountdown:ResizeStuds(5, 3, 128)
@@ -39,41 +42,39 @@ local _ = CreateFunction("ImageLabel")({
 RecenterCountdown:SetVisible(false)
 local Flag = false
 
-local function _()
+local function cancelCountdown()
 	-- upvalues: Flag (ref), RecenterCountdown (copy)
 	Flag = false
 	RecenterCountdown:SetVisible(false)
 end
 
 VRHub.ModuleOpened.Event:connect(function(ModuleName)
-	-- upvalues: RecenterModule (copy), VRHub (copy), Flag (ref), RecenterCountdown (copy)
-	if ModuleName ~= RecenterModule.ModuleName and VRHub:GetModule(ModuleName).VRIsExclusive then
+	-- upvalues: Module (copy), VRHub (copy), Flag (ref), RecenterCountdown (copy)
+	if ModuleName ~= Module.ModuleName and VRHub:GetModule(ModuleName).VRIsExclusive then
 		Flag = false
 		RecenterCountdown:SetVisible(false)
 	end
 end)
 
-function RecenterModule:SetVisible(Value)
-	-- upvalues: Visible (ref), Flag (ref), RecenterCountdown (copy), VRHub (copy), RecenterModule (copy), ContextActionService (copy), v1 (copy), UserInputService (copy)
+function Module:SetVisible(Value)
+	-- upvalues: Visible (ref), Flag (ref), RecenterCountdown (copy), VRHub (copy), Module (copy), ContextActionService (copy), v1 (copy), UserInputService (copy)
 	Visible = Value
 	
 	if not Visible then
 		Flag = false
 		RecenterCountdown:SetVisible(false)
-		VRHub:FireModuleClosed(RecenterModule.ModuleName)
+		VRHub:FireModuleClosed(Module.ModuleName)
 		
 		return
 	end
 	if Flag then
 		Flag = false
 		RecenterCountdown:SetVisible(false)
-		VRHub:FireModuleClosed(RecenterModule.ModuleName)
-		
-		return
+		VRHub:FireModuleClosed(Module.ModuleName)
 	else
-		VRHub:FireModuleOpened(RecenterModule.ModuleName)
+		VRHub:FireModuleOpened(Module.ModuleName)
 		spawn(function()
-			-- upvalues: Flag (upval), RecenterCountdown (upval), ContextActionService (upval), v1 (upval), UserInputService (upval), VRHub (upval), RecenterModule (upval)
+			-- upvalues: Flag (upval), RecenterCountdown (upval), ContextActionService (upval), v1 (upval), UserInputService (upval), VRHub (upval), Module (upval)
 			Flag = true
 			RecenterCountdown:SetVisible(true)
 			ContextActionService:BindCoreAction("CancelRecenterShortcut", function(_, UserInputState, _)
@@ -102,14 +103,14 @@ function RecenterModule:SetVisible(Value)
 			RecenterCountdown:SetVisible(false)
 			Flag = false
 			ContextActionService:UnbindCoreAction("CancelRecenterShortcut")
-			VRHub:FireModuleClosed(RecenterModule.ModuleName)
+			VRHub:FireModuleClosed(Module.ModuleName)
 		end)
 	end
 end
 
-function RecenterModule:IsVisible()
+function Module:IsVisible()
 	-- upvalues: Visible (ref)
 	return Visible
 end
 
-return RecenterModule
+return Module

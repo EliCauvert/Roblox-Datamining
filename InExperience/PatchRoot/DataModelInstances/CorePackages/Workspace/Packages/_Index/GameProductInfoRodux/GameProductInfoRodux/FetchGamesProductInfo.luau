@@ -1,4 +1,7 @@
-﻿local GameProductInfoRodux = script:FindFirstAncestor("GameProductInfoRodux")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local GameProductInfoRodux = script:FindFirstAncestor("GameProductInfoRodux")
 local Parent = GameProductInfoRodux.Parent
 local PromiseModule = require(Parent.Promise)
 local ResultModule = require(Parent.Result)
@@ -26,28 +29,28 @@ return {
 				-- upvalues: p4 (copy), ResultModule (upval), GameProductInfoModule (upval), Logging (upval), p3 (copy), SetGamesProductInfoModule (upval), PromiseModule (upval)
 				local NewResults = {}
 				
-				for _, value in ipairs(p4) do
-					NewResults["luaapp.gamesapi.games-product-info." .. value] = ResultModule.new(false, nil)
+				for _, Value in ipairs(p4) do
+					NewResults["luaapp.gamesapi.games-product-info." .. Value] = ResultModule.new(false, nil)
 				end
 				local Data = Result and (Result.responseBody and Result.responseBody.data)
 				
 				if Data == nil then
 					Logging.warn("Response from GamesGetProductInfo is malformed!")
 				else
-					local t = {}
+					local T = {}
 					
-					for _, entry in ipairs(Data) do
-						GameProductInfoModule.fromJsonData(entry):match(function(p5)
-							-- upvalues: t (copy), NewResults (copy), ResultModule (upval)
-							t[p5.universeId] = p5
+					for _, Entry in ipairs(Data) do
+						GameProductInfoModule.fromJsonData(Entry):match(function(p5)
+							-- upvalues: T (copy), NewResults (copy), ResultModule (upval)
+							T[p5.universeId] = p5
 							NewResults["luaapp.gamesapi.games-product-info." .. p5.universeId] = ResultModule.new(true, nil)
 						end):matchError(function(p5)
 							-- upvalues: Logging (upval)
 							Logging.warn(p5)
 						end)
 					end
-					if next(t) then
-						p3:dispatch(SetGamesProductInfoModule(t))
+					if next(T) then
+						p3:dispatch(SetGamesProductInfoModule(T))
 					end
 				end
 				return PromiseModule.resolve(NewResults)
@@ -55,8 +58,8 @@ return {
 				-- upvalues: p4 (copy), ResultModule (upval), PromiseModule (upval)
 				local NewResults = {}
 				
-				for _, value in ipairs(p4) do
-					NewResults["luaapp.gamesapi.games-product-info." .. value] = ResultModule.new(false, nil)
+				for _, Value in ipairs(p4) do
+					NewResults["luaapp.gamesapi.games-product-info." .. Value] = ResultModule.new(false, nil)
 				end
 				return PromiseModule.resolve(NewResults)
 			end)

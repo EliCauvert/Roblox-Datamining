@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local HttpService = game:GetService("HttpService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local SignalsModule = require(AppChat.Parent.Signals)
 local NetworkingShareLinksModule = require(AppChat.Http.NetworkingShareLinks)
@@ -7,7 +10,7 @@ local NewResult = require(AppChat.Logger):new(script.Name)
 return function()
 	-- upvalues: SignalsModule (copy), NetworkingShareLinksModule (copy), HttpService (copy), NewResult (copy)
 	local Signal, Signal2 = SignalsModule.createSignal({})
-	local t = {}
+	local T = {}
 	
 	return {
 		getShareLinkMetadataTable = function(p1)
@@ -15,14 +18,14 @@ return function()
 			return Signal(p1)
 		end,
 		getShareLinkMetadataComputed = function(Key)
-			-- upvalues: t (copy), SignalsModule (upval), Signal (copy)
-			if not t[Key] then
-				t[Key] = SignalsModule.createComputed(function(p1)
+			-- upvalues: T (copy), SignalsModule (upval), Signal (copy)
+			if not T[Key] then
+				T[Key] = SignalsModule.createComputed(function(p1)
 					-- upvalues: Signal (upval), Key (copy)
 					return Signal(p1)[Key]
 				end)
 			end
-			return t[Key]
+			return T[Key]
 		end,
 		fetchShareLinkMetadata = function(Callback, LinkId, LinkType)
 			-- upvalues: NetworkingShareLinksModule (upval), HttpService (upval), NewResult (upval), Signal2 (copy)

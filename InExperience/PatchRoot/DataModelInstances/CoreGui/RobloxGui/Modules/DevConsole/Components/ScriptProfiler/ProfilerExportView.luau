@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local _ = game:GetService("ScriptContext")
@@ -15,7 +18,7 @@ local UnselectedGray = ConstantsModule.Color.UnselectedGray
 local ButtonWidth = ConstantsModule.MicroProfilerFormatting.ButtonWidth
 local ProfilerExportView = RoactModule.PureComponent:extend("ProfilerExportView")
 
-local function _(p1, p2, Text): string
+local function generateDefaultExportName(p1, p2, Text): string
 	local DateInfo = ""
 	local Client: string = if p1 then "client" else "server"
 	local SessionStartTime = p2 and p2.SessionStartTime
@@ -29,7 +32,7 @@ end
 function ProfilerExportView:init() end
 
 function ProfilerExportView.didMount(p1)
-	local t = {}
+	local T = {}
 	local Data = p1.props.client.data
 	local DateInfo = ""
 	local SessionStartTime = Data and Data.SessionStartTime
@@ -37,7 +40,7 @@ function ProfilerExportView.didMount(p1)
 	if SessionStartTime then
 		DateInfo = os.date("%Y%b%d-%H%M%S-", SessionStartTime / 1000) or ""
 	end
-	t.exportFilenameClient = "scriptprofiler-" .. DateInfo .. "client" .. ".json"
+	T.exportFilenameClient = "scriptprofiler-" .. DateInfo .. "client" .. ".json"
 	local Data1 = p1.props.server.data
 	local DateInfo1 = ""
 	local SessionStartTime1 = Data1 and Data1.SessionStartTime
@@ -45,8 +48,8 @@ function ProfilerExportView.didMount(p1)
 	if SessionStartTime1 then
 		DateInfo1 = os.date("%Y%b%d-%H%M%S-", SessionStartTime1 / 1000) or ""
 	end
-	t.exportFilenameServer = "scriptprofiler-" .. DateInfo1 .. "server" .. ".json"
-	p1:setState(t)
+	T.exportFilenameServer = "scriptprofiler-" .. DateInfo1 .. "server" .. ".json"
+	p1:setState(T)
 end
 
 function ProfilerExportView:didUpdate() end
@@ -78,8 +81,6 @@ function ProfilerExportView.renderExportInputAndButton(p1, p2, Text, SerializedD
 				-- upvalues: p2 (copy), p1 (copy)
 				if p2 then
 					p1:setState({ exportFilenameClient = p3.text })
-					
-					return
 				else
 					p1:setState({ exportFilenameServer = p3.text })
 				end
@@ -101,8 +102,6 @@ function ProfilerExportView.renderExportInputAndButton(p1, p2, Text, SerializedD
 				
 				if p2 then
 					p1:setState({ clientSavePath = SaveScriptProfilingDataResult })
-					
-					return
 				else
 					p1:setState({ serverSavePath = SaveScriptProfilingDataResult })
 				end

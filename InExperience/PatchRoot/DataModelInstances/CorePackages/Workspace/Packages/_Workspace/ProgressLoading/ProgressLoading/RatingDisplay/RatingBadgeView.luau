@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProgressLoading").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local Parent = script:FindFirstAncestor("ProgressLoading").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -6,20 +9,20 @@ local Text = FoundationModule.Text
 local Image = FoundationModule.Image
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
-local function _(AssetFetchStatus): string
+local function toPresentedOutcome(AssetFetchStatus): string --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
 	return if AssetFetchStatus == Enum.AssetFetchStatus.Success then "Success" elseif AssetFetchStatus == Enum.AssetFetchStatus.TimedOut then "TimedOut" else "Failure"
 end
 
 return ReactModule.memo(function(Frame: Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Image (copy), Text (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Image (copy), Text (copy), toPresentedOutcome (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Content = Frame.content
 	local Icon = Content.icon
 	local OnPresentedFunction = Frame.onPresented
 	local UseResult = ReactModule.useCallback(function(AssetFetchStatus)
-		-- upvalues: OnPresentedFunction (copy)
+		-- upvalues: OnPresentedFunction (copy), toPresentedOutcome (upval)
 		if OnPresentedFunction then
-			OnPresentedFunction(if AssetFetchStatus == Enum.AssetFetchStatus.Success then "Success" elseif AssetFetchStatus == Enum.AssetFetchStatus.TimedOut then "TimedOut" else "Failure")
+			OnPresentedFunction(toPresentedOutcome(AssetFetchStatus))
 		end
 	end, { OnPresentedFunction })
 	local HasIcon = Icon ~= nil
@@ -33,23 +36,29 @@ return ReactModule.memo(function(Frame: Frame)
 	local IsHidden = Frame.hidden == true
 	local Fade = Frame.fade
 	
-	local function _(p1)
+	local function styleFor(p1)
 		-- upvalues: IsHidden (copy), UseTokensResult (copy), Fade (copy)
-		return if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(p2)
-			-- upvalues: p1 (copy)
-			local Transparency = if p1 and p1.Transparency then p1.Transparency else 0
-			
-			return {
-				Color3 = if p1 then p1.Color3 else nil,
-				Transparency = Transparency + (1 - Transparency) * p2
-			}
-		end) else nil
+		if IsHidden then
+			return UseTokensResult.Color.None
+		elseif Fade then
+			return Fade:map(function(Alpha)
+				-- upvalues: p1 (copy)
+				local Transparency = if p1 and p1.Transparency then p1.Transparency else 0
+				
+				return {
+					Color3 = if p1 then p1.Color3 else nil,
+					Transparency = Transparency + (1 - Transparency) * Alpha
+				}
+			end)
+		else
+			return nil
+		end
 	end
 	
 	local Size850 = if Frame.compact then UseTokensResult.Size.Size_850 else UseTokensResult.Size.Size_1600
-	local _Vector2 = Vector2.new(UseTokensResult.Size.Size_1000 * 7, 1e999)
+	local _Vector2 = Vector2.new(UseTokensResult.Size.Size_1000 * 7, math.huge)
 	local CreateElementFunction2 = ReactModule.createElement
-	local config = {
+	local Data = {
 		testId = "rating-badge",
 		tag = {
 			["row align-y-center gap-medium auto-xy"] = true,
@@ -64,26 +73,26 @@ return ReactModule.memo(function(Frame: Frame)
 	
 	if IsCard and not IsHidden then
 		local Surface0 = UseTokensResult.Color.Surface.Surface_0
-		None = if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(p1)
+		None = if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(Alpha)
 			-- upvalues: Surface0 (copy)
 			local Transparency = if Surface0 and Surface0.Transparency then Surface0.Transparency else 0
 			
 			return {
 				Color3 = if Surface0 then Surface0.Color3 else nil,
-				Transparency = Transparency + (1 - Transparency) * p1
+				Transparency = Transparency + (1 - Transparency) * Alpha
 			}
 		end) else nil
 	else
 		None = nil
 	end
-	config.backgroundStyle = None
-	config.ref = Frame.rootRef
-	local t = {}
+	Data.backgroundStyle = None
+	Data.ref = Frame.rootRef
+	local T = {}
 	local Icon1 = nil
 	
 	if Icon then
 		local CreateElementFunction = ReactModule.createElement
-		local config1 = {
+		local Data1 = {
 			LayoutOrder = 1,
 			testId = "rating-badge-icon",
 			Image = Icon.image,
@@ -96,29 +105,29 @@ return ReactModule.memo(function(Frame: Frame)
 			None1 = UseTokensResult.Color.None
 		elseif Fade then
 			local v1 = nil
-			None1 = Fade:map(function(p1)
+			None1 = Fade:map(function(Alpha)
 				-- upvalues: v1 (copy)
 				local Transparency = if v1 and v1.Transparency then v1.Transparency else 0
 				
 				return {
 					Color3 = if v1 then v1.Color3 else nil,
-					Transparency = Transparency + (1 - Transparency) * p1
+					Transparency = Transparency + (1 - Transparency) * Alpha
 				}
 			end)
 		else
 			None1 = nil
 		end
-		config1.imageStyle = None1
-		config1.onLoaded = UseResult
-		Icon1 = CreateElementFunction(Image, config1)
+		Data1.imageStyle = None1
+		Data1.onLoaded = UseResult
+		Icon1 = CreateElementFunction(Image, Data1)
 	else
 		Icon1 = nil
 	end
-	t.Icon = Icon1
+	T.Icon = Icon1
 	local CreateElementFunction1 = ReactModule.createElement
-	local config2 = { tag = "col auto-xy", LayoutOrder = 2 }
+	local Config = { tag = "col auto-xy", LayoutOrder = 2 }
 	local Emphasis = UseTokensResult.Color.Content.Emphasis
-	local config3 = {
+	local Data2 = {
 		Title = ReactModule.createElement(Text, {
 			LayoutOrder = 1,
 			tag = {
@@ -126,13 +135,13 @@ return ReactModule.memo(function(Frame: Frame)
 				["content-emphasis"] = not IsHidden
 			},
 			Text = Content.title,
-			textStyle = if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(p1)
+			textStyle = if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(Alpha)
 				-- upvalues: Emphasis (copy)
 				local Transparency = if Emphasis and Emphasis.Transparency then Emphasis.Transparency else 0
 				
 				return {
 					Color3 = if Emphasis then Emphasis.Color3 else nil,
-					Transparency = Transparency + (1 - Transparency) * p1
+					Transparency = Transparency + (1 - Transparency) * Alpha
 				}
 			end) else nil,
 			sizeConstraint = { MaxSize = _Vector2 }
@@ -149,13 +158,13 @@ return ReactModule.memo(function(Frame: Frame)
 				["content-muted"] = not IsHidden
 			},
 			Text = Content.description,
-			textStyle = if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(p1)
+			textStyle = if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(Alpha)
 				-- upvalues: Muted (copy)
 				local Transparency = if Muted and Muted.Transparency then Muted.Transparency else 0
 				
 				return {
 					Color3 = if Muted then Muted.Color3 else nil,
-					Transparency = Transparency + (1 - Transparency) * p1
+					Transparency = Transparency + (1 - Transparency) * Alpha
 				}
 			end) else nil,
 			sizeConstraint = { MaxSize = _Vector2 }
@@ -163,8 +172,8 @@ return ReactModule.memo(function(Frame: Frame)
 	else
 		Element = nil
 	end
-	config3.Description = Element
-	t.TextColumn = CreateElementFunction1(View, config2, config3)
+	Data2.Description = Element
+	T.TextColumn = CreateElementFunction1(View, Config, Data2)
 	
-	return CreateElementFunction2(View, config, t)
+	return CreateElementFunction2(View, Data, T)
 end)

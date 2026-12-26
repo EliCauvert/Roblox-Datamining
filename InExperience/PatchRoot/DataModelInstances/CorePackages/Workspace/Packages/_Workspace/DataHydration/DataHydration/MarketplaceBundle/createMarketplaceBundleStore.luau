@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.Signals)
@@ -13,10 +16,10 @@ local function normalizeTaxonomy(Taxonomy)
 	end
 	local Buffer = table.create(#Taxonomy)
 	
-	for _, value in Taxonomy do
+	for _, Value in Taxonomy do
 		table.insert(Buffer, {
-			taxonomyId = if value.taxonomyId == nil then value.taxonomy_id else value.taxonomyId,
-			taxonomyName = if value.taxonomyName == nil then value.taxonomy_name else value.taxonomyName
+			taxonomyId = if Value.taxonomyId == nil then Value.taxonomy_id else Value.taxonomyId,
+			taxonomyName = if Value.taxonomyName == nil then Value.taxonomy_name else Value.taxonomyName
 		})
 	end
 	return Buffer
@@ -28,17 +31,17 @@ local function normalizeBundledItems(BundledItems)
 	end
 	local Buffer = table.create(#BundledItems)
 	
-	for _, bundledItem in BundledItems do
+	for _, BundledItem in BundledItems do
 		table.insert(Buffer, {
-			id = bundledItem.id,
-			assetType = if bundledItem.assetType == nil then bundledItem.asset_type else bundledItem.assetType,
-			type = bundledItem.type
+			id = BundledItem.id,
+			assetType = if BundledItem.assetType == nil then BundledItem.asset_type else BundledItem.assetType,
+			type = BundledItem.type
 		})
 	end
 	return Buffer
 end
 
-local function _(Tbl)
+local function normalizeBundle(Tbl)
 	-- upvalues: normalizeTaxonomy (copy), normalizeBundledItems (copy)
 	if not Tbl.taxonomy and not Tbl.bundledItems then
 		return Tbl

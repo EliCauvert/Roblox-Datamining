@@ -1,5 +1,9 @@
-﻿local RoduxNetworkingModule = require(script.Parent.RoduxNetworking)
-local Text = require(script:FindFirstAncestor("AppChat").Parent.Http).Url.APIS_URL .. "profile-platform-api/v1/profiles/get"
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local HttpModule = require(script:FindFirstAncestor("AppChat").Parent.Http)
+local RoduxNetworkingModule = require(script.Parent.RoduxNetworking)
+local Text = HttpModule.Url.APIS_URL .. "profile-platform-api/v1/profiles/get"
 
 return function(ProfileId, p1)
 	-- upvalues: RoduxNetworkingModule (copy), Text (copy)

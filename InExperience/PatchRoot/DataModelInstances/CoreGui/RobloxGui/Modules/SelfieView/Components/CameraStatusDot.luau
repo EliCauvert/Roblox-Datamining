@@ -1,4 +1,7 @@
-﻿local Packages = game:GetService("CorePackages").Packages
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Packages = game:GetService("CorePackages").Packages
 local ReactModule = require(Packages.React)
 local UseStyleFunction = require(Packages.UIBlox).Core.Style.useStyle
 local _UDim2 = UDim2.fromOffset(4, 4)

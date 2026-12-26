@@ -1,7 +1,11 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
+local HttpModule = require(Parent.Http)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local Url = require(Parent.Http).Url
+local Url = HttpModule.Url
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
@@ -41,18 +45,16 @@ return {
 						
 						return
 					end
-					local config = {
+					local Data = {
 						name = AppPage.GenericWebPage,
 						detail = `{Url.BASE_URL}abusereport/userprofile?id={p1.profileId}`,
 						extraProps = { titleKey = TextKeysModule.Report }
 					}
 					
 					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-						
-						return
+						NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 					else
-						p1.dispatch(NavigateDownFunction(config))
+						p1.dispatch(NavigateDownFunction(Data))
 					end
 				end,
 				[ProfileTypes.Community] = function()
@@ -72,18 +74,16 @@ return {
 						
 						return
 					end
-					local config = {
+					local Data = {
 						name = AppPage.GenericWebPage,
 						detail = `{Url.BASE_URL}abusereport/group?id={p1.profileId}`,
 						extraProps = { titleKey = TextKeysModule.Report }
 					}
 					
 					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-						
-						return
+						NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 					else
-						p1.dispatch(NavigateDownFunction(config))
+						p1.dispatch(NavigateDownFunction(Data))
 					end
 				end
 			}

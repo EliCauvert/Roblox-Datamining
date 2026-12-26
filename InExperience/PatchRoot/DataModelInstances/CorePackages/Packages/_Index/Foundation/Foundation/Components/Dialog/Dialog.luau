@@ -1,10 +1,14 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.1ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local OtterModule = require(Parent.Otter)
 local ReactModule = require(Parent.React)
+local ReactOtterModule = require(Parent.ReactOtter)
 local ReactRobloxModule = require(Parent.ReactRoblox)
-local UseAnimatedBindingFunction = require(Parent.ReactOtter).useAnimatedBinding
+local UseAnimatedBindingFunction = ReactOtterModule.useAnimatedBinding
 local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
 local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
 local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
@@ -14,6 +18,7 @@ local ConstantsModule = require(Foundation.Constants)
 local ImageModule = require(Foundation.Components.Image)
 local ViewModule = require(Foundation.Components.View)
 local UseOverlayModule = require(Foundation.Providers.Overlay.useOverlay)
+local DialogSizeModule = require(Foundation.Enums.DialogSize)
 local OnCloseCallbackReasonModule = require(Foundation.Enums.OnCloseCallbackReason)
 local StateLayerAffordanceModule = require(Foundation.Enums.StateLayerAffordance)
 local FlagsModule = require(Foundation.Utility.Flags)
@@ -31,17 +36,17 @@ local UseDialogResponsiveSizeModule = require(script.Parent.useDialogResponsiveS
 local UseElevationModule = require(Foundation.Providers.Elevation.useElevation)
 local ElevationOwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
 local ElevationLayerModule = require(Foundation.Enums.ElevationLayer)
-local config = {
+local Data = {
 	disablePortal = true,
 	hasBackdrop = false,
 	testId = "--foundation-dialog",
-	size = require(Foundation.Enums.DialogSize).Medium
+	size = DialogSizeModule.Medium
 }
-local SHADOWIMAGE = ConstantsModule.SHADOW_IMAGE
-local SHADOWSIZE = ConstantsModule.SHADOW_SIZE
+local ShadowImage = ConstantsModule.SHADOW_IMAGE
+local ShadowSize = ConstantsModule.SHADOW_SIZE
 
 local function Dialog(p1)
-	-- upvalues: DashModule (copy), UseDialogVariantsFunction (copy), UseScaledValueModule (copy), ReactModule (copy), UseOverlayModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseDialogModule (copy), UseDialogResponsiveSizeModule (copy), UseTokensModule (copy), UsePreferencesModule (copy), UseAnimatedBindingFunction (copy), OtterModule (copy), ViewModule (copy), FlagsModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), WithCommonPropsModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), ElevationOwnerScope (copy), BackdropModule (copy), OnCloseCallbackReasonModule (copy), ReactRobloxModule (copy)
+	-- upvalues: DashModule (copy), UseDialogVariantsFunction (copy), UseScaledValueModule (copy), ReactModule (copy), UseOverlayModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseDialogModule (copy), UseDialogResponsiveSizeModule (copy), UseTokensModule (copy), UsePreferencesModule (copy), UseAnimatedBindingFunction (copy), OtterModule (copy), ViewModule (copy), FlagsModule (copy), ImageModule (copy), ShadowImage (copy), ShadowSize (copy), WithCommonPropsModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), ElevationOwnerScope (copy), BackdropModule (copy), OnCloseCallbackReasonModule (copy), ReactRobloxModule (copy)
 	local AssignResult = DashModule.assign({}, p1, { LayoutOrder = 1 })
 	local UseDialogVariantsResult = UseDialogVariantsFunction()
 	local UseScaledValueModuleResult = UseScaledValueModule(UseDialogVariantsResult.inner.maxWidth)
@@ -63,8 +68,6 @@ local function Dialog(p1)
 			UseStateResult2(false)
 		elseif AssignResult.onClose then
 			AssignResult.onClose(UseRefResult1.current)
-			
-			return
 		end
 	end)
 	ReactModule.useEffect(function()
@@ -72,8 +75,6 @@ local function Dialog(p1)
 		if ReducedMotion then
 			UseAnimatedBindingResult2_1((OtterModule.instant(0)))
 			UseAnimatedBindingResult2((OtterModule.instant(0)))
-			
-			return
 		else
 			UseAnimatedBindingResult2_1(OtterModule.ease(0, {
 				easingStyle = UseTokensModuleResult.Ease.StandardOut,
@@ -91,8 +92,6 @@ local function Dialog(p1)
 			UseRefResult.current = true
 			UseAnimatedBindingResult2_1(OtterModule.instant(Size800))
 			UseAnimatedBindingResult2(OtterModule.instant(1))
-			
-			return
 		else
 			UseAnimatedBindingResult2_1(OtterModule.ease(Size800, {
 				easingStyle = UseTokensModuleResult.Ease.StandardIn,
@@ -119,8 +118,6 @@ local function Dialog(p1)
 		if Parent then
 			UseMemoResult.Parent = Parent
 			UseStateResult2_1(true)
-			
-			return
 		else
 			UseMemoResult.Parent = nil
 			UseStateResult2_1(false)
@@ -134,14 +131,14 @@ local function Dialog(p1)
 			end),
 			testId = `{AssignResult.testId}--shadow`
 		}) else ReactModule.createElement(ImageModule, {
-			Image = SHADOWIMAGE,
+			Image = ShadowImage,
 			Size = UseBindingResult:map(function(Vector): UDim2
-				-- upvalues: SHADOWSIZE (upval)
-				return UDim2.fromOffset(Vector.X + SHADOWSIZE * 2, Vector.Y + SHADOWSIZE * 2)
+				-- upvalues: ShadowSize (upval)
+				return UDim2.fromOffset(Vector.X + ShadowSize * 2, Vector.Y + ShadowSize * 2)
 			end),
 			slice = {
 				scale = 2,
-				center = Rect.new(SHADOWSIZE, SHADOWSIZE, SHADOWSIZE, SHADOWSIZE)
+				center = Rect.new(ShadowSize, ShadowSize, ShadowSize, ShadowSize)
 			},
 			imageStyle = UseDialogVariantsResult.shadow.imageStyle,
 			testId = `{AssignResult.testId}--shadow`
@@ -151,7 +148,9 @@ local function Dialog(p1)
 		DialogInner = ReactModule.createElement(ViewModule, WithCommonPropsModule(AssignResult, {
 			tag = UseDialogVariantsResult.inner.tag,
 			ref = AssignResult.forwardRef,
-			sizeConstraint = { MaxSize = Vector2.new(UseScaledValueModuleResult, 1e999) },
+			sizeConstraint = {
+				MaxSize = Vector2.new(UseScaledValueModuleResult, math.huge)
+			},
 			stateLayer = { affordance = StateLayerAffordanceModule.None },
 			selection = TypesModule.nonSelectable,
 			selectionGroup = TypesModule.isolatedSelectionGroup,
@@ -242,7 +241,7 @@ local function Dialog(p1)
 				return UDim2.new(0.5, 0, 0.5, YOffset)
 			end),
 			sizeConstraint = if ReducedMotion then nil else {
-				MaxSize = Vector2.new(UseScaledValueModuleResult + (if FlagsModule.FoundationDialogOverlayShadow then UseTokensModuleResult.Size.Size_1400 * 2 else SHADOWSIZE * 2), 1e999)
+				MaxSize = Vector2.new(UseScaledValueModuleResult + (if FlagsModule.FoundationDialogOverlayShadow then UseTokensModuleResult.Size.Size_1400 * 2 else ShadowSize * 2), math.huge)
 			},
 			testId = `{AssignResult.testId}--content-wrapper`,
 			tag = {
@@ -256,15 +255,23 @@ local function Dialog(p1)
 		}, if ReducedMotion then { DialogShadowWrapper = Element, Dialog = Element1 } else nil)
 	})
 	
-	return if ReducedMotion then if AssignResult.disablePortal or UseOverlayModuleResult == nil then Element2 else ReactRobloxModule.createPortal(Element2, UseOverlayModuleResult) else ReactModule.createElement(ReactModule.Fragment, nil, {
-		Main = if AssignResult.disablePortal or UseOverlayModuleResult == nil then Element2 else ReactRobloxModule.createPortal(Element2, UseOverlayModuleResult),
-		StableContent = if UseStateResult1 then ReactRobloxModule.createPortal(ReactModule.createElement(ReactModule.Fragment, nil, { DialogShadowWrapper = Element, Dialog = Element1 }), UseMemoResult) else nil
-	})
+	if not ReducedMotion then
+		local Element3 = if AssignResult.disablePortal or UseOverlayModuleResult == nil then Element2 else ReactRobloxModule.createPortal(Element2, UseOverlayModuleResult)
+		
+		return ReactModule.createElement(ReactModule.Fragment, nil, {
+			Main = Element3,
+			StableContent = if UseStateResult1 then ReactRobloxModule.createPortal(ReactModule.createElement(ReactModule.Fragment, nil, { DialogShadowWrapper = Element, Dialog = Element1 }), UseMemoResult) else nil
+		})
+	elseif AssignResult.disablePortal or UseOverlayModuleResult == nil then
+		return Element2
+	else
+		return ReactRobloxModule.createPortal(Element2, UseOverlayModuleResult)
+	end
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, ForwardRef)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), DialogProviderModule (copy), Dialog (copy), DashModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), ReactModule (copy), DialogProviderModule (copy), Dialog (copy), DashModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	
 	return ReactModule.createElement(DialogProviderModule, {
 		size = WithDefaultsModuleResult.size,

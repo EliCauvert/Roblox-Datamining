@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local RoactRodux = InGameMenuDependenciesModule.RoactRodux
@@ -9,10 +12,11 @@ local FFlagCoreUiMigrateUIBloxToFoundation = require(CorePackages.Workspace.Pack
 local WithCursorMigration = if FFlagCoreUiMigrateUIBloxToFoundation then FoundationModule.UNSTABLE.withCursorMigration else UIBlox.App.SelectionImage.withSelectionCursorProvider
 local CursorType = if FFlagCoreUiMigrateUIBloxToFoundation then FoundationModule.Enums.CursorType else UIBlox.App.SelectionImage.CursorKind
 local Parent = script.Parent.Parent
+local ConstantsModule = require(Parent.Resources.Constants)
 local DirectionModule = require(Parent.Enums.Direction)
 local SetCurrentZoneModule = require(Parent.Actions.SetCurrentZone)
-local PortalSize = require(Parent.Resources.Constants).Zone.PortalSize
-local config = {
+local PortalSize = ConstantsModule.Zone.PortalSize
+local Map = {
 	[DirectionModule.Up] = {
 		size = UDim2.new(1, 0, 0, PortalSize),
 		position = UDim2.new(0, 0, 0, 0)
@@ -38,8 +42,8 @@ ZonePortal.validateProps = T.strictInterface({
 })
 
 function ZonePortal.render(p1)
-	-- upvalues: config (copy), WithCursorMigration (copy), Roact (copy), CursorType (copy)
-	local Entry = config[p1.props.direction]
+	-- upvalues: Map (copy), WithCursorMigration (copy), Roact (copy), CursorType (copy)
+	local Entry = Map[p1.props.direction]
 	
 	return WithCursorMigration(function(Callback)
 		-- upvalues: Roact (upval), Entry (copy), CursorType (upval), p1 (copy)

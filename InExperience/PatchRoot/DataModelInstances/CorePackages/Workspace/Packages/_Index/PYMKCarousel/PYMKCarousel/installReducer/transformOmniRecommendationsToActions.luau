@@ -1,10 +1,15 @@
-﻿local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
+local Parent = PYMKCarousel.Parent
 local Llama = require(PYMKCarousel.dependencies).llama
+local SocialCommonModule = require(Parent.SocialCommon)
 local _ = require(PYMKCarousel.Common.OmniTypes)
 local GetRecommendationsMetadataModule = require(script.Parent.getRecommendationsMetadata)
-local ContextualInfoTypes = require(PYMKCarousel.Parent.SocialCommon).Enums.ContextualInfoTypes
+local ContextualInfoTypes = SocialCommonModule.Enums.ContextualInfoTypes
 
-local function v5(p1, TreatmentType)
+local function v7(p1, TreatmentType)
 	-- upvalues: Llama (copy)
 	local Sorts = p1.sorts or {}
 	local Where = Llama.List.findWhere(Sorts, function(p2): boolean
@@ -16,14 +21,14 @@ local function v5(p1, TreatmentType)
 end
 
 return function(List, p1, Callback1, Callback)
-	-- upvalues: GetRecommendationsMetadataModule (copy), v5 (copy), Llama (copy), ContextualInfoTypes (copy)
+	-- upvalues: GetRecommendationsMetadataModule (copy), v7 (copy), Llama (copy), ContextualInfoTypes (copy)
 	local PushResult = {}
 	local ContentType = p1.contentType
 	local TreatmentType = p1.treatmentType
 	
-	for _, value in pairs(List) do
-		local RecommendationsMetadataModule = GetRecommendationsMetadataModule(value, ContentType)
-		local v1 = v5(value, TreatmentType)
+	for _, Value in pairs(List) do
+		local RecommendationsMetadataModule = GetRecommendationsMetadataModule(Value, ContentType)
+		local v1 = v7(Value, TreatmentType)
 		local Recommendations = if v1 then v1.recommendations or {} else {}
 		
 		if #Recommendations ~= 0 then
@@ -35,7 +40,13 @@ return function(List, p1, Callback1, Callback)
 				local RecommendationsMetadataModuleEntry = RecommendationsMetadataModule[if p3.contentMetadata.contextType == ContextualInfoTypes.Contacts then p3.contentStringId else tostring(p3.contentId)]
 				local ContentMetadata = p3.contentMetadata
 				
-				return if RecommendationsMetadataModuleEntry and Callback1 then Llama.List.push(p2, Callback1(RecommendationsMetadataModuleEntry, p4, ContentMetadata)) else p2
+				if not RecommendationsMetadataModuleEntry then
+					return p2
+				elseif Callback1 then
+					return Llama.List.push(p2, Callback1(RecommendationsMetadataModuleEntry, p4, ContentMetadata))
+				else
+					return p2
+				end
 			end, PushResult)
 		end
 	end

@@ -1,16 +1,22 @@
-﻿local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
 local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
 local Components = FriendsMenu.Components
+local Context = FriendsMenu.Context
+local Enums = FriendsMenu.Enums
 local Parent = FriendsMenu.Parent
 local ReactModule = require(Parent.React)
+local UIBloxModule = require(Parent.UIBlox)
 local FriendRowModule = require(Components.FriendRow)
 local EmptyFriendsListModule = require(Components.EmptyFriendsList)
 local FriendsListMsgModule = require(Components.FriendsListMsg)
-local FriendsListContextModule = require(FriendsMenu.Context.FriendsListContext)
-local _ = require(FriendsMenu.Enums.FriendMenuType)
+local FriendsListContextModule = require(Context.FriendsListContext)
+local _ = require(Enums.FriendMenuType)
 local _ = require(FriendsMenu.friendsMenuModalType)
-local VerticalScrollView = require(Parent.UIBlox).App.Container.VerticalScrollView
+local VerticalScrollView = UIBloxModule.App.Container.VerticalScrollView
 local FFlagUpdateInvitesToUsePaginatedFriendsModule = require(FriendsMenu.Flags.FFlagUpdateInvitesToUsePaginatedFriends)
 local FFlagGameInviteLegacyListJoin = require(Parent.SharedFlags).FFlagGameInviteLegacyListJoin
 local FriendsMenuShareGameInviteLinkModule = require(Components.FriendsMenuShareGameInviteLink)
@@ -67,7 +73,7 @@ return function(p1)
 	local UseAppPolicyResult1 = EnableFriendsMenuShareGameInviteLink3 and (p1.parentComponentName == "GameInviteModal" and game.GameId > 0 and (p1.gameDetailsData and (p1.gameDetailsData.isCoreScript and (p1.gameDetailsData.serverType == "StandardServer" and UseAppPolicyResult))))
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval), Friends (copy), FriendRowModule (upval), UserInputService (upval), p1 (copy), IsFetchingFriends (copy), IsFetchingFriends1 (copy), FFlagGameInviteLegacyListJoin (upval)
-		local config = {
+		local Data = {
 			RowListLayout = ReactModule.createElement("UIListLayout", {
 				FillDirection = Enum.FillDirection.Vertical,
 				HorizontalAlignment = Enum.HorizontalAlignment.Center,
@@ -76,9 +82,9 @@ return function(p1)
 			})
 		}
 		
-		for LayoutOrder, friend in ipairs(Friends) do
-			config["User-" .. tostring(friend.id)] = ReactModule.createElement(FriendRowModule, {
-				friend = friend,
+		for LayoutOrder, Friend in ipairs(Friends) do
+			Data["User-" .. tostring(Friend.id)] = ReactModule.createElement(FriendRowModule, {
+				friend = Friend,
 				layoutOrder = LayoutOrder,
 				isFullRowActivatable = (UserInputService.GamepadEnabled or p1.isFullRowActivatable) == true,
 				menuType = p1.menuType,
@@ -89,36 +95,36 @@ return function(p1)
 				renderJoinButton = if FFlagGameInviteLegacyListJoin then p1.renderJoinButton else nil
 			})
 		end
-		return config
+		return Data
 	end, if FFlagGameInviteLegacyListJoin then { Friends, p1.renderJoinButton } else { Friends })
-	local Config = nil
+	local Data = nil
 	
 	if IsFriendsListFetchFailed then
-		Config = if UseAppPolicyResult1 then {
+		Data = if UseAppPolicyResult1 then {
 			InviteLink = ReactModule.createElement(FriendsMenuShareGameInviteLinkModule, { layoutOrder = 0 }),
 			FriendsListMsg = ReactModule.createElement(FriendsListMsgModule, { msgType = "errorFriendsList" })
 		} else ReactModule.createElement(FriendsListMsgModule, { msgType = "errorFriendsList" })
 	elseif IsFetchingFriends then
-		Config = UseMemoResult
+		Data = UseMemoResult
 		
 		if UseAppPolicyResult1 then
-			Config.InviteLink = ReactModule.createElement(FriendsMenuShareGameInviteLinkModule, { layoutOrder = 0 })
+			Data.InviteLink = ReactModule.createElement(FriendsMenuShareGameInviteLinkModule, { layoutOrder = 0 })
 		end
 	elseif HasFriends then
 		if #Friends > 0 then
-			Config = UseMemoResult
+			Data = UseMemoResult
 			
 			if UseAppPolicyResult1 then
-				Config.InviteLink = ReactModule.createElement(FriendsMenuShareGameInviteLinkModule, { layoutOrder = 0 })
+				Data.InviteLink = ReactModule.createElement(FriendsMenuShareGameInviteLinkModule, { layoutOrder = 0 })
 			end
 		else
-			Config = if UseAppPolicyResult1 then {
+			Data = if UseAppPolicyResult1 then {
 				InviteLink = ReactModule.createElement(FriendsMenuShareGameInviteLinkModule, { layoutOrder = 0 }),
 				FriendsListMsg = ReactModule.createElement(FriendsListMsgModule, { msgType = "noResultFriendsList" })
 			} else ReactModule.createElement(FriendsListMsgModule, { msgType = "noResultFriendsList" })
 		end
 	else
-		Config = if UseAppPolicyResult1 then {
+		Data = if UseAppPolicyResult1 then {
 			InviteLink = ReactModule.createElement(FriendsMenuShareGameInviteLinkModule, { layoutOrder = 0 }),
 			EmptyFriendsList = ReactModule.createElement(EmptyFriendsListModule)
 		} else ReactModule.createElement(EmptyFriendsListModule)
@@ -137,5 +143,5 @@ return function(p1)
 				UseContextResult.fetchMoreFriends()
 			end
 		end else nil
-	}, Config)
+	}, Data)
 end

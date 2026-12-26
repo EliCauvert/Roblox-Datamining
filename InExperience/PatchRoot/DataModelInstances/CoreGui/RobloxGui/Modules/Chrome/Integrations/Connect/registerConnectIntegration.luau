@@ -1,14 +1,18 @@
-﻿local Chrome = script:FindFirstAncestor("Chrome")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local ServiceModule = require(Chrome.Service)
+local ChromeUtilsModule = require(Chrome.ChromeShared.Service.ChromeUtils)
 local ConnectIconModule = require(script.Parent.ConnectIcon)
 local ResponsiveModule = require(CorePackages.Workspace.Packages.Responsive)
 local InExperienceAppChatModalModule = require(CorePackages.Workspace.Packages.AppChat.InExperienceAppChatModal)
 local InExperienceSideSheetModule = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
 local ChromeIntegrationUtilsModule = require(Chrome.Integrations.ChromeIntegrationUtils)
 local LocalStoreModule = require(Chrome.ChromeShared.Service.LocalStore)
-local MappedSignal = require(Chrome.ChromeShared.Service.ChromeUtils).MappedSignal
+local MappedSignal = ChromeUtilsModule.MappedSignal
 local GetFStringConnectTooltipLocalStorageKeyModule = require(Chrome.Flags.GetFStringConnectTooltipLocalStorageKey)
 local MouseIconOverrideService = require(CorePackages.Workspace.Packages.CoreScriptsCommon).MouseIconOverrideService
 local Symbol = require(CorePackages.Workspace.Packages.AppCommonLib).Symbol
@@ -46,7 +50,7 @@ return function(Id, InitialAvailability)
 					InExperienceAppChatModalModule.default:setVisible(false)
 				end
 			else
-				local function openFriendsChat()
+				local function openFriendsChat() --[[ Line: 72 | Recovered 1 call inlined by the compiler ]]
 					-- upvalues: ResponsiveModule (upval), FocusUtils (upval), InExperienceAppChatModalModule (upval), ChromeUnibar (upval)
 					if ResponsiveModule.GetInputModeStore(false).getLastInputType(false) == ResponsiveModule.Input.Directional then
 						FocusUtils.FocusOffChrome()
@@ -55,10 +59,7 @@ return function(Id, InitialAvailability)
 				end
 				
 				if IsWindowShownBesideSideSheetMatch then
-					if ResponsiveModule.GetInputModeStore(false).getLastInputType(false) == ResponsiveModule.Input.Directional then
-						FocusUtils.FocusOffChrome()
-					end
-					InExperienceAppChatModalModule.default:setVisible(true, ChromeUnibar)
+					openFriendsChat()
 				else
 					ChromeIntegrationUtilsModule.dismissRobloxMenuAndRun(openFriendsChat)
 				end
@@ -82,14 +83,12 @@ return function(Id, InitialAvailability)
 	
 	if AppChatInExpUseUnibarNotification then
 		if FFlagIsSquadEnabled then
-			local function _(p1, p2)
+			local function updateNotificationBadge(UnreadCount, IsNotCurrentSquadIdMatch) --[[ Line: 107 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: RegisterResult (copy)
-				if p1 == 0 or p2 then
+				if UnreadCount == 0 or IsNotCurrentSquadIdMatch then
 					RegisterResult.notification:clear()
-					
-					return
 				else
-					RegisterResult.notification:fireCount(p1)
+					RegisterResult.notification:fireCount(UnreadCount)
 				end
 			end
 			
@@ -99,8 +98,6 @@ return function(Id, InitialAvailability)
 				
 				if UnreadCount == 0 or p1 ~= "" then
 					RegisterResult.notification:clear()
-					
-					return
 				else
 					RegisterResult.notification:fireCount(UnreadCount)
 				end
@@ -111,29 +108,20 @@ return function(Id, InitialAvailability)
 				
 				if p1 == 0 or IsNotCurrentSquadIdMatch then
 					RegisterResult.notification:clear()
-					
-					return
 				else
 					RegisterResult.notification:fireCount(p1)
 				end
 			end)
 			local UnreadCount = InExperienceAppChatModalModule.default.unreadCount
 			local IsNotCurrentSquadIdMatch = InExperienceAppChatModalModule.default.currentSquadId ~= ""
-			
-			if UnreadCount == 0 or IsNotCurrentSquadIdMatch then
-				RegisterResult.notification:clear()
-			else
-				RegisterResult.notification:fireCount(UnreadCount)
-			end
+			updateNotificationBadge(UnreadCount, IsNotCurrentSquadIdMatch)
 		else
-			local _ = function(p1)
+			local function updateUnreadMessageCount(UnreadCount) --[[ Line: 129 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: RegisterResult (copy)
-				if p1 == 0 then
+				if UnreadCount == 0 then
 					RegisterResult.notification:clear()
-					
-					return
 				else
-					RegisterResult.notification:fireCount(p1)
+					RegisterResult.notification:fireCount(UnreadCount)
 				end
 			end
 			
@@ -141,19 +129,12 @@ return function(Id, InitialAvailability)
 				-- upvalues: RegisterResult (copy)
 				if p1 == 0 then
 					RegisterResult.notification:clear()
-					
-					return
 				else
 					RegisterResult.notification:fireCount(p1)
 				end
 			end)
-			local UnreadCount1 = InExperienceAppChatModalModule.default.unreadCount
-			
-			if UnreadCount1 == 0 then
-				RegisterResult.notification:clear()
-			else
-				RegisterResult.notification:fireCount(UnreadCount1)
-			end
+			local UnreadCount = InExperienceAppChatModalModule.default.unreadCount
+			updateUnreadMessageCount(UnreadCount)
 		end
 	end
 	local InExperienceRobloxConnect = Symbol.named("InExperienceRobloxConnect")
@@ -161,8 +142,6 @@ return function(Id, InitialAvailability)
 		-- upvalues: MouseIconOverrideService (upval), InExperienceRobloxConnect (copy)
 		if p1 then
 			MouseIconOverrideService.push(InExperienceRobloxConnect, Enum.OverrideMouseIconBehavior.ForceShow)
-			
-			return
 		else
 			MouseIconOverrideService.pop(InExperienceRobloxConnect)
 		end

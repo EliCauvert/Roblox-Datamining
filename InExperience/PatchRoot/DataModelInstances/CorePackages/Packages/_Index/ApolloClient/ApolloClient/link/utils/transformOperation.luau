@@ -1,25 +1,28 @@
-﻿local Boolean = require(script.Parent.Parent.Parent.Parent.LuauPolyfill).Boolean
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Boolean = require(script.Parent.Parent.Parent.Parent.LuauPolyfill).Boolean
 local _ = require(script.Parent.Parent.core.types)
 local GetOperationNameFunction = require(script.Parent.Parent.Parent.utilities).getOperationName
 
 return {
 	transformOperation = function(p1)
 		-- upvalues: Boolean (copy), GetOperationNameFunction (copy)
-		local config = {
+		local Data = {
 			variables = Boolean.toJSBoolean(p1.variables) and p1.variables or {},
 			extensions = Boolean.toJSBoolean(p1.extensions) and p1.extensions or {},
 			operationName = p1.operationName,
 			query = p1.query
 		}
 		
-		if not Boolean.toJSBoolean(config.operationName) then
-			if typeof(config.query) ~= "string" then
-				config.operationName = Boolean.toJSBoolean(GetOperationNameFunction(config.query)) and GetOperationNameFunction(config.query) or nil
+		if not Boolean.toJSBoolean(Data.operationName) then
+			if typeof(Data.query) ~= "string" then
+				Data.operationName = Boolean.toJSBoolean(GetOperationNameFunction(Data.query)) and GetOperationNameFunction(Data.query) or nil
 				
-				return config
+				return Data
 			end
-			config.operationName = ""
+			Data.operationName = ""
 		end
-		return config
+		return Data
 	end
 }

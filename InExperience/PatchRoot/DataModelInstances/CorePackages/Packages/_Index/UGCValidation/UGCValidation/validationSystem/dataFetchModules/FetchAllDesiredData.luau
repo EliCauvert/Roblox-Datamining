@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local FetchEditablesModule = require(Parent.validationSystem.dataFetchModules.FetchEditables)
 local FetchCurveAnimationsModule = require(Parent.validationSystem.dataFetchModules.FetchCurveAnimations)
@@ -12,38 +15,39 @@ local SharedDataMember = ValidationEnumsModule.SharedDataMember
 local GetFFlagUGCValidationAllowFullVaasModule = require(Parent.flags.getFFlagUGCValidationAllowFullVaas)
 local GetFFlagUGCValidateHeadAboveTorsoModule = require(Parent.flags.getFFlagUGCValidateHeadAboveTorso)
 local ResetPhysicsDataModule = require(Parent.util.resetPhysicsData)
-local list = {
+local List = {
 	SharedDataMember.renderMeshesData,
 	SharedDataMember.innerCagesData,
 	SharedDataMember.outerCagesData,
 	SharedDataMember.meshTextures
 }
-local FetchAllDesiredDataModule = { DATA_FETCH_FAILURE = {} }
+local Module = { DATA_FETCH_FAILURE = {} }
 
-function FetchAllDesiredDataModule.storeDesiredData(DATAFETCHFAILUREs, p1)
-	-- upvalues: GetFFlagUGCValidationAllowFullVaasModule (copy), ValidationEnumsModule (copy), ResetPhysicsDataModule (copy), list (copy), FetchEditablesModule (copy), FetchAllDesiredDataModule (copy), SharedDataMember (copy), FetchCurveAnimationsModule (copy), FetchCurveAnimComputedFramesModule (copy), FetchContentIdsModule (copy), FetchHSRAssetsModule (copy), FetchCurveAnimBoneDataModule (copy), GetFFlagUGCValidateHeadAboveTorsoModule (copy), FetchFullBodyPartsMetricsModule (copy)
-	local RootInstance = DATAFETCHFAILUREs.rootInstance
-	local PreloadedEditableMeshes = DATAFETCHFAILUREs.consumerConfig.preloadedEditableMeshes or {}
-	local PreloadedEditableImages = DATAFETCHFAILUREs.consumerConfig.preloadedEditableImages or {}
+function Module.storeDesiredData(DataFetchFailures, p1)
+	-- upvalues: GetFFlagUGCValidationAllowFullVaasModule (copy), ValidationEnumsModule (copy), ResetPhysicsDataModule (copy), List (copy), FetchEditablesModule (copy), Module (copy), SharedDataMember (copy), FetchCurveAnimationsModule (copy), FetchCurveAnimComputedFramesModule (copy), FetchContentIdsModule (copy), FetchHSRAssetsModule (copy), FetchCurveAnimBoneDataModule (copy), GetFFlagUGCValidateHeadAboveTorsoModule (copy), FetchFullBodyPartsMetricsModule (copy)
+	local RootInstance = DataFetchFailures.rootInstance
+	local PreloadedEditableMeshes = DataFetchFailures.consumerConfig.preloadedEditableMeshes or {}
+	local PreloadedEditableImages = DataFetchFailures.consumerConfig.preloadedEditableImages or {}
 	
-	if not GetFFlagUGCValidationAllowFullVaasModule() and DATAFETCHFAILUREs.consumerConfig.consumerEnv ~= ValidationEnumsModule.ConsumerEnv.IEC then
+	if not GetFFlagUGCValidationAllowFullVaasModule() and DataFetchFailures.consumerConfig.consumerEnv ~= ValidationEnumsModule.ConsumerEnv.IEC then
 		pcall(ResetPhysicsDataModule, { RootInstance }, {
-			isServer = DATAFETCHFAILUREs.consumerConfig.consumerEnv == ValidationEnumsModule.ConsumerEnv.Backend,
+			isServer = DataFetchFailures.consumerConfig.consumerEnv == ValidationEnumsModule.ConsumerEnv.Backend,
 			bypassFlags = {}
 		})
 	end
-	local IsConsumerEnvMatch = DATAFETCHFAILUREs.consumerConfig.consumerEnv == ValidationEnumsModule.ConsumerEnv.IEC
-	for _, value in list do
-		if p1[value] then
+	local IsConsumerEnvMatch = DataFetchFailures.consumerConfig.consumerEnv == ValidationEnumsModule.ConsumerEnv.IEC
+	
+	for _, Value in List do
+		if p1[Value] then
 			local Success, Result = pcall(function()
-				-- upvalues: FetchEditablesModule (upval), RootInstance (copy), value (copy), IsConsumerEnvMatch (copy), PreloadedEditableMeshes (copy), PreloadedEditableImages (copy)
-				return (FetchEditablesModule.getDatas(RootInstance, value, IsConsumerEnvMatch, PreloadedEditableMeshes, PreloadedEditableImages))
+				-- upvalues: FetchEditablesModule (upval), RootInstance (copy), Value (copy), IsConsumerEnvMatch (copy), PreloadedEditableMeshes (copy), PreloadedEditableImages (copy)
+				return (FetchEditablesModule.getDatas(RootInstance, Value, IsConsumerEnvMatch, PreloadedEditableMeshes, PreloadedEditableImages))
 			end)
 			
 			if Success and Result then
-				DATAFETCHFAILUREs[value] = Result
+				DataFetchFailures[Value] = Result
 			else
-				DATAFETCHFAILUREs[value] = FetchAllDesiredDataModule.DATA_FETCH_FAILURE
+				DataFetchFailures[Value] = Module.DATA_FETCH_FAILURE
 			end
 		end
 	end
@@ -51,46 +55,42 @@ function FetchAllDesiredDataModule.storeDesiredData(DATAFETCHFAILUREs, p1)
 	
 	if p1[SharedDataMember.curveAnimations] then
 		local Data
-		Data, v21 = FetchCurveAnimationsModule.getData(RootInstance, DATAFETCHFAILUREs.consumerConfig)
+		Data, v21 = FetchCurveAnimationsModule.getData(RootInstance, DataFetchFailures.consumerConfig)
 		
 		if not Data then
-			Data = FetchAllDesiredDataModule.DATA_FETCH_FAILURE
+			Data = Module.DATA_FETCH_FAILURE
 		end
-		DATAFETCHFAILUREs.curveAnimations = Data
+		DataFetchFailures.curveAnimations = Data
 	end
 	if p1[SharedDataMember.curveAnimComputedFrames] then
-		if DATAFETCHFAILUREs.curveAnimations and DATAFETCHFAILUREs.curveAnimations ~= FetchAllDesiredDataModule.DATA_FETCH_FAILURE then
-			DATAFETCHFAILUREs.curveAnimComputedFrames = FetchCurveAnimComputedFramesModule.getData(DATAFETCHFAILUREs.curveAnimations, v1) or FetchAllDesiredDataModule.DATA_FETCH_FAILURE
+		if DataFetchFailures.curveAnimations and DataFetchFailures.curveAnimations ~= Module.DATA_FETCH_FAILURE then
+			DataFetchFailures.curveAnimComputedFrames = FetchCurveAnimComputedFramesModule.getData(DataFetchFailures.curveAnimations, v1) or Module.DATA_FETCH_FAILURE
 		else
-			DATAFETCHFAILUREs.curveAnimComputedFrames = FetchAllDesiredDataModule.DATA_FETCH_FAILURE
+			DataFetchFailures.curveAnimComputedFrames = Module.DATA_FETCH_FAILURE
 		end
 	end
 	if p1[SharedDataMember.contentIds] then
-		DATAFETCHFAILUREs.contentIds = FetchContentIdsModule.getData(DATAFETCHFAILUREs)
+		DataFetchFailures.contentIds = FetchContentIdsModule.getData(DataFetchFailures)
 	end
 	if p1[SharedDataMember.hsrAssets] then
-		DATAFETCHFAILUREs.hsrAssets = FetchHSRAssetsModule.getData(RootInstance, DATAFETCHFAILUREs.consumerConfig) or FetchAllDesiredDataModule.DATA_FETCH_FAILURE
+		DataFetchFailures.hsrAssets = FetchHSRAssetsModule.getData(RootInstance, DataFetchFailures.consumerConfig) or Module.DATA_FETCH_FAILURE
 	end
 	if p1[SharedDataMember.curveAnimBoneData] then
-		DATAFETCHFAILUREs[SharedDataMember.curveAnimBoneData] = FetchCurveAnimBoneDataModule.getData(DATAFETCHFAILUREs[SharedDataMember.curveAnimations])
+		DataFetchFailures[SharedDataMember.curveAnimBoneData] = FetchCurveAnimBoneDataModule.getData(DataFetchFailures[SharedDataMember.curveAnimations])
 	end
 	if GetFFlagUGCValidateHeadAboveTorsoModule() and p1[SharedDataMember.fullBodyPartsMetrics] then
-		if DATAFETCHFAILUREs.uploadCategory == ValidationEnumsModule.UploadCategory.FULL_BODY and DATAFETCHFAILUREs.renderMeshesData and DATAFETCHFAILUREs.renderMeshesData ~= FetchAllDesiredDataModule.DATA_FETCH_FAILURE then
-			local Success1, Result1 = pcall(FetchFullBodyPartsMetricsModule.getData, DATAFETCHFAILUREs)
+		if DataFetchFailures.uploadCategory == ValidationEnumsModule.UploadCategory.FULL_BODY and DataFetchFailures.renderMeshesData and DataFetchFailures.renderMeshesData ~= Module.DATA_FETCH_FAILURE then
+			local Success1, Result1 = pcall(FetchFullBodyPartsMetricsModule.getData, DataFetchFailures)
 			
 			if Success1 and Result1 then
-				DATAFETCHFAILUREs.fullBodyPartsMetrics = Result1
-				
-				return
+				DataFetchFailures.fullBodyPartsMetrics = Result1
 			else
-				DATAFETCHFAILUREs.fullBodyPartsMetrics = {}
-				
-				return
+				DataFetchFailures.fullBodyPartsMetrics = {}
 			end
 		else
-			DATAFETCHFAILUREs.fullBodyPartsMetrics = {}
+			DataFetchFailures.fullBodyPartsMetrics = {}
 		end
 	end
 end
 
-return FetchAllDesiredDataModule
+return Module

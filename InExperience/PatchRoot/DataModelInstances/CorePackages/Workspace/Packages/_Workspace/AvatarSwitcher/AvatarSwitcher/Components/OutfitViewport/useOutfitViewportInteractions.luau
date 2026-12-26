@@ -1,15 +1,18 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 local Parent = script:FindFirstAncestor("AvatarSwitcher").Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 
-local function _(p1)
-	return -p1.X * 1
+local function swipeDistanceToRotationAngle(PositionDelta) --[[ Line: 21 | Recovered 2 calls inlined by the compiler ]]
+	return -PositionDelta.X * 1
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ReactOtterModule (copy), HttpService (copy), RunService (copy)
+	-- upvalues: ReactModule (copy), ReactOtterModule (copy), HttpService (copy), RunService (copy), swipeDistanceToRotationAngle (copy)
 	local UseRefResult = ReactModule.useRef(false)
 	local UseRefResult1 = ReactModule.useRef((Vector3.new()))
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
@@ -31,7 +34,7 @@ return function(p1)
 			end
 			Current = UseRefResult4.current
 			local _CFrame = CFrame.Angles(0, math.rad(NewValue) + math.rad(UseRefResult2.current) + math.rad(UseRefResult3.current), 0)
-			UseBindingResult2(CFrame.lookAt(_CFrame.LookVector * p1.defaultCameraDistanceRef.current, vector.create(0, 0, 0), _CFrame.UpVector))
+			UseBindingResult2(CFrame.lookAt(_CFrame.LookVector * p1.defaultCameraDistanceRef.current, Vector3.new(0, 0, 0), _CFrame.UpVector))
 		end)
 		
 		return function()
@@ -44,8 +47,8 @@ return function(p1)
 		UseBindingResult2
 	})
 	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: UseRefResult2 (copy), UseRefResult1 (copy), UseRefResult (copy), UseRefResult4 (copy), UseRefResult3 (copy), p1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval)
-		UseRefResult2.current += -(p2 - UseRefResult1.current).X * 1
+		-- upvalues: UseRefResult2 (copy), UseRefResult1 (copy), UseRefResult (copy), UseRefResult4 (copy), UseRefResult3 (copy), p1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), swipeDistanceToRotationAngle (upval)
+		UseRefResult2.current += swipeDistanceToRotationAngle(p2 - UseRefResult1.current)
 		UseRefResult.current = false
 		UseRefResult4.current = nil
 		UseRefResult3.current = 0
@@ -70,11 +73,11 @@ return function(p1)
 			end
 		end, { p1.onInteractionChanged }),
 		onInputChanged = ReactModule.useCallback(function(Input)
-			-- upvalues: UseRefResult (copy), UseRefResult3 (copy), UseRefResult1 (copy), UseRefResult4 (copy)
+			-- upvalues: UseRefResult (copy), UseRefResult3 (copy), UseRefResult1 (copy), UseRefResult4 (copy), swipeDistanceToRotationAngle (upval)
 			local IsUserInputTypeMatch: boolean = Input.UserInputType == Enum.UserInputType.MouseMovement or Input.UserInputType == Enum.UserInputType.Touch
 			
 			if UseRefResult.current and IsUserInputTypeMatch then
-				UseRefResult3.current = -(Input.Position - UseRefResult1.current).X * 1
+				UseRefResult3.current = swipeDistanceToRotationAngle(Input.Position - UseRefResult1.current)
 				UseRefResult4.current = Input.Position
 			end
 		end, {}),

@@ -1,13 +1,16 @@
-﻿local ProductTypeEnum = require(script:FindFirstAncestor("PurchasePrompt").types).ProductTypeEnum
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local ProductTypeEnum = require(script:FindFirstAncestor("PurchasePrompt").types).ProductTypeEnum
 
 local function buildPermanentRowsFromIds(CollectibleItemIds)
 	local Buffer = table.create(#CollectibleItemIds)
 	
-	for _, collectibleItemId in CollectibleItemIds do
-		if type(collectibleItemId) == "string" and collectibleItemId ~= "" then
+	for _, CollectibleItemId in CollectibleItemIds do
+		if type(CollectibleItemId) == "string" and CollectibleItemId ~= "" then
 			table.insert(Buffer, {
 				isPermanent = true,
-				collectibleItemId = collectibleItemId
+				collectibleItemId = CollectibleItemId
 			})
 		end
 	end
@@ -22,11 +25,11 @@ return function(CollectibleItemId, p1, p2)
 		if type(CartPricingRequestedItems) == "table" and #CartPricingRequestedItems > 0 then
 			local Buffer = table.create(#CartPricingRequestedItems)
 			
-			for _, cartPricingRequestedItem in CartPricingRequestedItems do
-				local RentalDays: number = cartPricingRequestedItem.rentalDays
+			for _, CartPricingRequestedItem in CartPricingRequestedItems do
+				local RentalDays: number = CartPricingRequestedItem.rentalDays
 				local IsRentalDaysAbove: boolean = type(RentalDays) == "number" and RentalDays > 0
 				table.insert(Buffer, {
-					collectibleItemId = cartPricingRequestedItem.collectibleItemId,
+					collectibleItemId = CartPricingRequestedItem.collectibleItemId,
 					rentalDays = if IsRentalDaysAbove then RentalDays else nil,
 					isPermanent = not IsRentalDaysAbove or nil
 				})
@@ -48,18 +51,18 @@ return function(CollectibleItemId, p1, p2)
 		if CollectibleItemId == nil or CollectibleItemId == "" then
 			return nil
 		end
-		local config = { collectibleItemId = CollectibleItemId }
+		local Data = { collectibleItemId = CollectibleItemId }
 		
 		if type(p1) == "table" and p1.kind == ProductTypeEnum.Asset then
 			local TimedOptionDays: number = p1.timedOptionDays
 			
 			if type(TimedOptionDays) == "number" and TimedOptionDays > 0 then
-				config.rentalDays = TimedOptionDays
+				Data.rentalDays = TimedOptionDays
 			end
 		end
-		if config.rentalDays == nil then
-			config.isPermanent = true
+		if Data.rentalDays == nil then
+			Data.isPermanent = true
 		end
-		return { config }
+		return { Data }
 	end
 end

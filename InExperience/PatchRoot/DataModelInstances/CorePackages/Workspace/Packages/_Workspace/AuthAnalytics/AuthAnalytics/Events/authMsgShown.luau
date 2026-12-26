@@ -1,25 +1,28 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Parent = script.Parent.Parent
 local CheckAndSendEventModule = require(Parent.Utils.checkAndSendEvent)
 local FFlagLuaAppSsoLinkCandidateModule = require(Parent.Flags.FFlagLuaAppSsoLinkCandidate)
 
 return function(p1, State, Field, ErrorCode, AssociatedText, Origin)
 	-- upvalues: FFlagLuaAppSsoLinkCandidateModule (copy), CheckAndSendEventModule (copy)
-	local t = {}
+	local T = {}
 	
 	if State then
-		t.state = State
+		T.state = State
 	end
 	if Field then
-		t.field = Field
+		T.field = Field
 	end
 	if ErrorCode then
-		t.errorCode = ErrorCode
+		T.errorCode = ErrorCode
 	end
 	if AssociatedText then
-		t.associatedText = AssociatedText
+		T.associatedText = AssociatedText
 	end
 	if FFlagLuaAppSsoLinkCandidateModule and Origin then
-		t.origin = Origin
+		T.origin = Origin
 	end
-	CheckAndSendEventModule(p1, "authMsgShown", t)
+	CheckAndSendEventModule(p1, "authMsgShown", T)
 end

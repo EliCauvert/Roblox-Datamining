@@ -1,8 +1,11 @@
-﻿local CATALOGURLModule = require(script:FindFirstAncestor("CatalogNetworking").CATALOG_URL)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local CatalogUrlModule = require(script:FindFirstAncestor("CatalogNetworking").CATALOG_URL)
 
 return function(Callback, p1)
-	-- upvalues: CATALOGURLModule (copy)
-	return Callback(`{CATALOGURLModule}/v1/catalog/items/{p1}/details?itemType=bundle`, "GET", {}):andThen(function(Result)
+	-- upvalues: CatalogUrlModule (copy)
+	return Callback(`{CatalogUrlModule}/v1/catalog/items/{p1}/details?itemType=bundle`, "GET", {}):andThen(function(Result)
 		-- upvalues: p1 (copy)
 		local ResponseBody = Result.responseBody
 		

@@ -1,27 +1,30 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local PaginationSizeModule = require(Foundation.Enums.PaginationSize)
 local _ = require(Foundation.Providers.Style.Tokens)
-local config = {
+local Map = {
 	[PaginationSizeModule.Small] = "row align-x-center align-y-center radius-circle size-600-600",
 	[PaginationSizeModule.Medium] = "row align-x-center align-y-center radius-circle size-800-800"
 }
-local config1 = {
+local Map1 = {
 	[PaginationSizeModule.Small] = "text-label-small",
 	[PaginationSizeModule.Medium] = "text-label-medium"
 }
 
 return {
 	getCircularSlotTag = function(p1)
-		-- upvalues: config (copy)
-		return config[p1]
+		-- upvalues: Map (copy)
+		return Map[p1]
 	end,
 	getPageLabelTag = function(p1): string
-		-- upvalues: config1 (copy)
-		return `auto-xy {config1[p1]} content-default text-align-x-center text-align-y-center`
+		-- upvalues: Map1 (copy)
+		return `auto-xy {Map1[p1]} content-default text-align-x-center text-align-y-center`
 	end,
 	getPageLabelTextTag = function(p1): string
-		-- upvalues: config1 (copy)
-		return `auto-xy {config1[p1]} text-align-x-center text-align-y-center`
+		-- upvalues: Map1 (copy)
+		return `auto-xy {Map1[p1]} text-align-x-center text-align-y-center`
 	end,
 	getSlotCursor = function(p1)
 		return {
@@ -30,7 +33,7 @@ return {
 			borderWidth = math.floor(p1.Stroke.Thicker)
 		}
 	end,
-	needsWidePageSlot = function(p1: number): boolean
-		return p1 > 999
+	needsWidePageSlot = function(A: number): boolean
+		return A > 999
 	end
 }

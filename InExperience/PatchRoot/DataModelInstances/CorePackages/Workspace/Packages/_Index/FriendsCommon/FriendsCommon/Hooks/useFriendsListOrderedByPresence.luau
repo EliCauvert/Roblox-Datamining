@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FriendsCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsCommon").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local PresenceType = require(Parent.GraphQLServer).types.PresenceType
@@ -14,9 +17,13 @@ local function _(p1)
 	-- upvalues: CryoModule (copy), PresenceType (copy)
 	return CryoModule.List.map(p1, function(p2)
 		-- upvalues: PresenceType (upval), CryoModule (upval)
-		return if p2.presence and p2.presence.userPresenceType == PresenceType.InGame and p2.presence.universeId == "" then CryoModule.Dictionary.join(p2, {
-			presence = CryoModule.Dictionary.join(p2.presence, { userPresenceType = PresenceType.Online })
-		}) else p2
+		if p2.presence and p2.presence.userPresenceType == PresenceType.InGame and p2.presence.universeId == "" then
+			return CryoModule.Dictionary.join(p2, {
+				presence = CryoModule.Dictionary.join(p2.presence, { userPresenceType = PresenceType.Online })
+			})
+		else
+			return p2
+		end
 	end)
 end
 
@@ -24,15 +31,17 @@ local function v11(MapResult, Friends)
 	-- upvalues: CryoModule (copy)
 	local Presences = {}
 	
-	for _, value in MapResult do
-		Presences[value.id] = value.presence
+	for _, Value in MapResult do
+		Presences[Value.id] = Value.presence
 	end
-	return CryoModule.List.sort(MapResult, function(p1, p2): boolean
-		return p2.sortScore < p1.sortScore
-	end), (CryoModule.List.filter(Friends or {}, function(p1): boolean
+	local FilterResult = CryoModule.List.filter(Friends or {}, function(p1): boolean
 		-- upvalues: Presences (copy)
 		return not Presences[p1.id]
-	end))
+	end)
+	
+	return CryoModule.List.sort(MapResult, function(p1, p2): boolean
+		return p2.sortScore < p1.sortScore
+	end), FilterResult
 end
 
 return function(_)
@@ -56,8 +65,6 @@ return function(_)
 		-- upvalues: HasMore (copy), GetResult (upval)
 		if HasMore then
 			GetResult.FetchMoreFriends()
-			
-			return
 		end
 	end, { HasMore })
 	
@@ -71,9 +78,13 @@ return function(_)
 		-- upvalues: v11 (upval), UseSignalStateResult3 (copy), CryoModule (upval), PresenceType (upval), Friends (copy)
 		return v11(CryoModule.List.map(UseSignalStateResult3, function(p1)
 			-- upvalues: PresenceType (upval), CryoModule (upval)
-			return if p1.presence and p1.presence.userPresenceType == PresenceType.InGame and p1.presence.universeId == "" then CryoModule.Dictionary.join(p1, {
-				presence = CryoModule.Dictionary.join(p1.presence, { userPresenceType = PresenceType.Online })
-			}) else p1
+			if p1.presence and p1.presence.userPresenceType == PresenceType.InGame and p1.presence.universeId == "" then
+				return CryoModule.Dictionary.join(p1, {
+					presence = CryoModule.Dictionary.join(p1.presence, { userPresenceType = PresenceType.Online })
+				})
+			else
+				return p1
+			end
 		end), Friends)
 	end, { UseSignalStateResult3, Friends })
 	

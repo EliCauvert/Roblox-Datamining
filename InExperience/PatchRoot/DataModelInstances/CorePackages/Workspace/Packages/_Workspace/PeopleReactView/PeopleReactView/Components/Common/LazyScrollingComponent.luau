@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("PeopleReactView").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("PeopleReactView").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local View = require(Parent.Foundation).View
@@ -20,8 +23,6 @@ function LazyScrollingComponent(p1)
 			-- upvalues: UseRefResult (upval), UseStateResult2 (upval), UseResult (upval), p1 (upval)
 			if UseRefResult.current then
 				UseStateResult2(UseResult(UseRefResult.current.AbsolutePosition.Y, p1.scrollingFrameAbsolutePositionY(false), p1.scrollingFrameAbsoluteSizeY(false)))
-				
-				return
 			end
 		end)
 		local Effect = SignalsModule.createEffect(function(p2)
@@ -32,8 +33,6 @@ function LazyScrollingComponent(p1)
 			
 			if UseRefResult.current then
 				UseStateResult2(UseResult(UseRefResult.current.AbsolutePosition.Y, ScrollingFrameAbsolutePositionYResult, ScrollingFrameAbsoluteSizeYResult))
-				
-				return
 			end
 		end)
 		
@@ -46,11 +45,15 @@ function LazyScrollingComponent(p1)
 		end
 	end, { UseStateResult })
 	
-	return if UseStateResult then p1.children else ReactModule.createElement(View, {
-		tag = "size-full-0 auto-xy",
-		ref = UseRefResult,
-		LayoutOrder = p1.placeholderLayoutOrder
-	}, { Placeholder = p1.placeholder })
+	if UseStateResult then
+		return p1.children
+	else
+		return ReactModule.createElement(View, {
+			tag = "size-full-0 auto-xy",
+			ref = UseRefResult,
+			LayoutOrder = p1.placeholderLayoutOrder
+		}, { Placeholder = p1.placeholder })
+	end
 end
 
 return ReactModule.memo(LazyScrollingComponent)

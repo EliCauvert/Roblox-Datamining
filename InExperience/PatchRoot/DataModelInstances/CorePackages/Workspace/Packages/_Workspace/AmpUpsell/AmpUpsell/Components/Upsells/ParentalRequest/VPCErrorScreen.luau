@@ -1,4 +1,7 @@
-﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -115,23 +118,27 @@ return function(p1)
 			}
 		}
 	end
-	return if ShouldUseFoundationUIVPCUpsellModule then ReactModule.createElement(Dialog.Root, {
-		size = DialogSize.Small,
-		onClose = p1.onClose or OnCancel,
-		disablePortal = DisablePortal,
-		hasBackdrop = if GetFFlagEnableVPCUpsellFoundationDialogHardeningModule() then true else false
-	}, {
-		DialogTitle = ReactModule.createElement(Dialog.Title, { text = UseLocalizationResult.titleText }),
-		DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
-			DialogText = ReactModule.createElement(Dialog.Text, { Text = UseLocalizationResult.bodyText })
-		}),
-		DialogActions = ReactModule.createElement(Dialog.Actions, { LayoutOrder = 3, actions = Actions })
-	}) else ReactModule.createElement(InteractiveAlert, {
-		anchorPoint = Vector2.new(0.5, 0.5),
-		position = UDim2.new(0.5, 0, 0.5, 0),
-		screenSize = UseSelectorResult,
-		title = UseLocalizationResult.titleText,
-		bodyText = UseLocalizationResult.bodyText,
-		buttonStackInfo = { buttons = Buttons }
-	})
+	if ShouldUseFoundationUIVPCUpsellModule then
+		return ReactModule.createElement(Dialog.Root, {
+			size = DialogSize.Small,
+			onClose = p1.onClose or OnCancel,
+			disablePortal = DisablePortal,
+			hasBackdrop = if GetFFlagEnableVPCUpsellFoundationDialogHardeningModule() then true else false
+		}, {
+			DialogTitle = ReactModule.createElement(Dialog.Title, { text = UseLocalizationResult.titleText }),
+			DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
+				DialogText = ReactModule.createElement(Dialog.Text, { Text = UseLocalizationResult.bodyText })
+			}),
+			DialogActions = ReactModule.createElement(Dialog.Actions, { LayoutOrder = 3, actions = Actions })
+		})
+	else
+		return ReactModule.createElement(InteractiveAlert, {
+			anchorPoint = Vector2.new(0.5, 0.5),
+			position = UDim2.new(0.5, 0, 0.5, 0),
+			screenSize = UseSelectorResult,
+			title = UseLocalizationResult.titleText,
+			bodyText = UseLocalizationResult.bodyText,
+			buttonStackInfo = { buttons = Buttons }
+		})
+	end
 end

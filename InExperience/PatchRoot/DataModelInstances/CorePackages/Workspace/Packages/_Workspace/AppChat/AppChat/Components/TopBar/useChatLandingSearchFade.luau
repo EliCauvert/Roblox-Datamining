@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local UserInputService = game:GetService("UserInputService")
 local FoundationModule = require(Parent.Foundation)
@@ -16,7 +19,7 @@ return function(p1)
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseStateResult (copy), UseRefResult (copy), UserInputService (upval)
 		if p1 or not UseStateResult then return end
-		local function releaseIfInsideSearchLayer(TextboxFocused)
+		local function releaseIfInsideSearchLayer(TextboxFocused) --[[ Line: 41 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: UseRefResult (upval)
 			local Current = UseRefResult.current
 			
@@ -26,11 +29,7 @@ return function(p1)
 		end
 		
 		local FocusedTextBox = UserInputService:GetFocusedTextBox()
-		local Current = UseRefResult.current
-		
-		if Current ~= nil and FocusedTextBox ~= nil and FocusedTextBox:IsDescendantOf(Current) then
-			FocusedTextBox:ReleaseFocus()
-		end
+		releaseIfInsideSearchLayer(FocusedTextBox)
 		local TextBoxFocusedConnection = UserInputService.TextBoxFocused:Connect(releaseIfInsideSearchLayer)
 		
 		return function()
@@ -58,8 +57,6 @@ return function(p1)
 				if Flag or Enabled ~= true then return end
 				if p1 then
 					UseStateResult2_1(false)
-					
-					return
 				else
 					UseStateResult2(false)
 				end

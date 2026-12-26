@@ -1,52 +1,54 @@
-﻿local Parent = script:FindFirstAncestor("CustomForms").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local Parent = script:FindFirstAncestor("CustomForms").Parent
 local SduiInputDataUpdates = require(Parent.SduiSharedUtilities).SduiInputDataUpdates
 local TutilsModule = require(Parent.tutils)
 local FFlagCustomFormFindFeedEntryForms = require(Parent.SharedFlags).FFlagCustomFormFindFeedEntryForms
 
-local function _(p1, FormId): boolean
+local function isForm(p1, FormId): boolean --[[ Line: 17 | Recovered 3 calls inlined by the compiler ]]
 	local CustomForm = p1.custom_form
 	local FormDefinition = if type(CustomForm) == "table" then CustomForm.form_definition else nil
 	
 	return type(FormDefinition) == "table" and FormDefinition.form_id == FormId
 end
 
-local _ = function(p1)
-	return if type(p1) == "table" then p1 else nil
+local function asTable(InputData) --[[ Line: 21 | Recovered 13 calls inlined by the compiler ]]
+	return if type(InputData) == "table" then InputData else nil
 end
 
-local _ = function(p1)
-	local v1 = if type(p1) == "table" then p1 else nil
-	local InputData = v1 and v1.input_data
-	local InputData1 = if type(InputData) == "table" then InputData else nil
-	local Kind = InputData1 and InputData1.kind
-	local Kind1 = if type(Kind) == "table" then Kind else nil
-	local Value = Kind1 and Kind1.value
+local function feedEntryInputData(p1)
+	-- upvalues: asTable (copy)
+	local AsTableResult = asTable(p1)
+	local InputData = AsTableResult and AsTableResult.input_data
+	local AsTableResult1 = asTable(InputData)
+	local Kind = AsTableResult1 and AsTableResult1.kind
+	local AsTableResult2 = asTable(Kind)
+	local Value = AsTableResult2 and AsTableResult2.value
 	
-	return if type(Value) == "table" then Value else nil
+	return asTable(Value)
 end
 
 local function findFeedForm(EntryMap, FormId)
-	local EntryMap1 = if type(EntryMap) == "table" then EntryMap else nil
+	-- upvalues: isForm (copy), asTable (copy)
+	local AsTableResult = asTable(EntryMap)
 	
-	if EntryMap1 == nil then
+	if AsTableResult == nil then
 		return nil, nil
 	end
-	local Value1 = nil
-	for i, value in EntryMap1 do
-		local v1 = if type(value) == "table" then value else nil
-		local InputData = v1 and v1.input_data
-		local InputData1 = if type(InputData) == "table" then InputData else nil
-		local Kind = InputData1 and InputData1.kind
-		local Kind1 = if type(Kind) == "table" then Kind else nil
-		local Value = Kind1 and Kind1.value
-		Value1 = if type(Value) == "table" then Value else nil
+	local AsTableResult1 = nil
+	for i, Value in AsTableResult do
+		local AsTableResult2 = asTable(Value)
+		local InputData = AsTableResult2 and AsTableResult2.input_data
+		local AsTableResult3 = asTable(InputData)
+		local Kind = AsTableResult3 and AsTableResult3.kind
+		local AsTableResult4 = asTable(Kind)
+		local Value1 = AsTableResult4 and AsTableResult4.value
+		AsTableResult1 = asTable(Value1)
 		
-		if Value1 then
-			local CustomForm = Value1.custom_form
-			local FormDefinition = if type(CustomForm) == "table" then CustomForm.form_definition else nil
-			
-			if type(FormDefinition) == "table" and FormDefinition.form_id == FormId then
-				return i, Value1.custom_form
+		if AsTableResult1 then
+			if isForm(AsTableResult1, FormId) then
+				return i, AsTableResult1.custom_form
 			end
 		end
 	end
@@ -54,7 +56,7 @@ local function findFeedForm(EntryMap, FormId)
 end
 
 local function replaceFeedForm(Tbl, FormId, Callback)
-	-- upvalues: findFeedForm (copy)
+	-- upvalues: findFeedForm (copy), asTable (copy)
 	local FeedForm, FeedForm2 = findFeedForm(Tbl, FormId)
 	
 	if FeedForm == nil or FeedForm2 == nil then
@@ -65,13 +67,13 @@ local function replaceFeedForm(Tbl, FormId, Callback)
 	
 	if type(FormDefinition) == "table" and FormDefinition.form_id == FormId then
 		local Entry = Tbl[FeedForm]
-		local Copy = table.clone(if type(Entry) == "table" then Entry else nil)
+		local Copy = table.clone(asTable(Entry))
 		local InputData = Copy.input_data
-		local Copy1 = table.clone(if type(InputData) == "table" then InputData else nil)
+		local Copy1 = table.clone(asTable(InputData))
 		local Kind = Copy1.kind
-		local Copy2 = table.clone(if type(Kind) == "table" then Kind else nil)
+		local Copy2 = table.clone(asTable(Kind))
 		local Value = Copy2.value
-		local Copy3 = table.clone(if type(Value) == "table" then Value else nil)
+		local Copy3 = table.clone(asTable(Value))
 		Copy3.custom_form = CallbackResult
 		Copy2.value = Copy3
 		Copy1.kind = Copy2
@@ -86,13 +88,10 @@ local function replaceFeedForm(Tbl, FormId, Callback)
 end
 
 local function findForm(p1, FormId)
-	-- upvalues: SduiInputDataUpdates (copy), FFlagCustomFormFindFeedEntryForms (copy), findFeedForm (copy)
+	-- upvalues: SduiInputDataUpdates (copy), FFlagCustomFormFindFeedEntryForms (copy), findFeedForm (copy), isForm (copy)
 	local InputData = SduiInputDataUpdates.findInputData(p1, function(p2): boolean
-		-- upvalues: FormId (copy)
-		local CustomForm = p2.custom_form
-		local FormDefinition = if type(CustomForm) == "table" then CustomForm.form_definition else nil
-		
-		return type(FormDefinition) == "table" and FormDefinition.form_id == FormId
+		-- upvalues: FormId (copy), isForm (upval)
+		return isForm(p2, FormId)
 	end)
 	
 	if InputData then
@@ -121,7 +120,7 @@ return {
 	end,
 	findForm = findForm,
 	updateForm = function(p1, FormId, Callback: (any) -> any)
-		-- upvalues: FFlagCustomFormFindFeedEntryForms (copy), findForm (copy), TutilsModule (copy), SduiInputDataUpdates (copy), findFeedForm (copy), replaceFeedForm (copy)
+		-- upvalues: FFlagCustomFormFindFeedEntryForms (copy), findForm (copy), TutilsModule (copy), SduiInputDataUpdates (copy), findFeedForm (copy), replaceFeedForm (copy), isForm (copy)
 		if FFlagCustomFormFindFeedEntryForms then
 			local Form = findForm(p1, FormId)
 			
@@ -143,11 +142,8 @@ return {
 			end
 		end
 		local CustomForm = SduiInputDataUpdates.updateInputDataField(p1, function(p2): boolean
-			-- upvalues: FormId (copy)
-			local CustomForm = p2.custom_form
-			local FormDefinition = if type(CustomForm) == "table" then CustomForm.form_definition else nil
-			
-			return type(FormDefinition) == "table" and FormDefinition.form_id == FormId
+			-- upvalues: FormId (copy), isForm (upval)
+			return isForm(p2, FormId)
 		end, "custom_form", function(p2)
 			-- upvalues: Callback (ref), FormId (copy)
 			local CallbackResult = Callback(p2)
@@ -157,12 +153,16 @@ return {
 			return if IsFormIdMatch then CallbackResult else nil
 		end)
 		
-		return if CustomForm or not FFlagCustomFormFindFeedEntryForms then CustomForm else SduiInputDataUpdates.updateInputDataField(p1, function(p2): boolean
-			-- upvalues: findFeedForm (upval), FormId (copy)
-			return findFeedForm(p2.entry_map, FormId) ~= nil
-		end, "entry_map", function(p2)
-			-- upvalues: replaceFeedForm (upval), FormId (copy), Callback (ref)
-			return (replaceFeedForm(p2, FormId, Callback))
-		end)
+		if CustomForm or not FFlagCustomFormFindFeedEntryForms then
+			return CustomForm
+		else
+			return SduiInputDataUpdates.updateInputDataField(p1, function(p2): boolean
+				-- upvalues: findFeedForm (upval), FormId (copy)
+				return findFeedForm(p2.entry_map, FormId) ~= nil
+			end, "entry_map", function(p2)
+				-- upvalues: replaceFeedForm (upval), FormId (copy), Callback (ref)
+				return (replaceFeedForm(p2, FormId, Callback))
+			end)
+		end
 	end
 }

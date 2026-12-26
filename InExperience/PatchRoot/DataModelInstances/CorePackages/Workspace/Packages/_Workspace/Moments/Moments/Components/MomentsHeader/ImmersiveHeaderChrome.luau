@@ -1,7 +1,11 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local View = require(Parent.Foundation).View
+local View = FoundationModule.View
 local ConstantsModule = require(Moments.Constants)
 local UseChromeRatioModule = require(Moments.Hooks.useChromeRatio)
 local FFlagMomentsImmersiveHeaderFadeOutModule = require(Moments.Flags.FFlagMomentsImmersiveHeaderFadeOut)
@@ -17,12 +21,12 @@ return function(p1)
 	ReactModule.useEffect(function()
 		-- upvalues: FFlagMomentsImmersiveHeaderFadeOutModule (copy), UseStateResult2 (copy), UseChromeRatioModuleResult (copy), ReactModule (upval)
 		if not FFlagMomentsImmersiveHeaderFadeOutModule then return end
-		local function applyRatio(p2: number)
+		local function applyRatio(A: number)
 			-- upvalues: UseStateResult2 (upval)
-			local v1 = p2 < 1
-			UseStateResult2(function(p3)
-				-- upvalues: v1 (copy)
-				return if p3 == v1 then p3 else v1
+			local Enabled = A < 1
+			UseStateResult2(function(p2)
+				-- upvalues: Enabled (copy)
+				return if p2 == Enabled then p2 else Enabled
 			end)
 		end
 		
@@ -48,32 +52,32 @@ return function(p1)
 	}):map(function(p2): UDim2
 		return UDim2.new(0, 0, 0, (p2.ratio - 1) * p2.height)
 	end)
-	local config = {
+	local Map = {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		LayoutOrder = p1.layoutOrder,
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
-		Interactable = UseChromeRatioModuleResult:map(function(p2: number): boolean
-			return p2 > 0.01
+		Interactable = UseChromeRatioModuleResult:map(function(A: number): boolean
+			return A > 0.01
 		end),
 		ZIndex = ConstantsModule.DisplayOrder.FeedTopBar,
 		[ReactModule.Tag] = "data-testid=--moments-immersive-header-chrome"
 	}
 	
 	if NoFFlagMomentsImmersiveHeaderFadeOutModule then
-		config.Position = MapResult
-		config[ReactModule.Change.AbsoluteSize] = UseResult
+		Map.Position = MapResult
+		Map[ReactModule.Change.AbsoluteSize] = UseResult
 	end
-	local v1 = "Frame"
+	local Str = "Frame"
 	
 	if FFlagMomentsImmersiveHeaderFadeOutModule and UseStateResult then
-		v1 = "CanvasGroup"
-		config.GroupTransparency = UseChromeRatioModuleResult:map(function(p2: number): number
-			return 1 - p2
+		Str = "CanvasGroup"
+		Map.GroupTransparency = UseChromeRatioModuleResult:map(function(A: number): number
+			return 1 - A
 		end)
 	end
-	return ReactModule.createElement(v1, config, {
+	return ReactModule.createElement(Str, Map, {
 		Header = ReactModule.createElement(View, { tag = "size-full-0 auto-y" }, p1.children)
 	})
 end

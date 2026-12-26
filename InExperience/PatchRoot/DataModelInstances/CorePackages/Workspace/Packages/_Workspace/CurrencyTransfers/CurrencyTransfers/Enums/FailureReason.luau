@@ -1,4 +1,7 @@
-﻿local FailureReasonModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Module = {
 	Invalid = "Invalid",
 	InvalidInput = "InvalidInput",
 	TransferNotFound = "TransferNotFound",
@@ -21,41 +24,41 @@
 	TransferAmountExceedsNonSecuredMaximum = "TransferAmountExceedsNonSecuredMaximum",
 	NoFreeTransfersRemaining = "NoFreeTransfersRemaining"
 }
-local config = {
-	[0] = FailureReasonModule.Invalid,
-	[1] = FailureReasonModule.InvalidInput,
-	[2] = FailureReasonModule.TransferNotFound,
-	[3] = FailureReasonModule.Unauthorized,
-	[4] = FailureReasonModule.InternalError,
-	[5] = FailureReasonModule.TransferDailyLimitExceeded,
-	[6] = FailureReasonModule.TransferMonthlyLimitExceeded,
-	[7] = FailureReasonModule.InsufficientFunds,
-	[8] = FailureReasonModule.UserNotAllowed,
-	[9] = FailureReasonModule.TransferExpired,
-	[10] = FailureReasonModule.TooManyRequests,
-	[11] = FailureReasonModule.TransferAlreadyProcessed,
-	[12] = FailureReasonModule.InvalidTransferState,
-	[13] = FailureReasonModule.AmpRecourseAvailable,
-	[14] = FailureReasonModule.TransferDisabledForUser,
-	[15] = FailureReasonModule.ReceiverNotAllowed,
-	[16] = FailureReasonModule.TransferAmountBelowMinimum,
-	[17] = FailureReasonModule.TransferAmountExceedsMaximum,
-	[18] = FailureReasonModule.TransferAmountExceedsNonSecuredMaximum,
-	[19] = FailureReasonModule.ReceiveLimitExceeded,
-	[21] = FailureReasonModule.NoFreeTransfersRemaining
+local Map = {
+	[0] = Module.Invalid,
+	[1] = Module.InvalidInput,
+	[2] = Module.TransferNotFound,
+	[3] = Module.Unauthorized,
+	[4] = Module.InternalError,
+	[5] = Module.TransferDailyLimitExceeded,
+	[6] = Module.TransferMonthlyLimitExceeded,
+	[7] = Module.InsufficientFunds,
+	[8] = Module.UserNotAllowed,
+	[9] = Module.TransferExpired,
+	[10] = Module.TooManyRequests,
+	[11] = Module.TransferAlreadyProcessed,
+	[12] = Module.InvalidTransferState,
+	[13] = Module.AmpRecourseAvailable,
+	[14] = Module.TransferDisabledForUser,
+	[15] = Module.ReceiverNotAllowed,
+	[16] = Module.TransferAmountBelowMinimum,
+	[17] = Module.TransferAmountExceedsMaximum,
+	[18] = Module.TransferAmountExceedsNonSecuredMaximum,
+	[19] = Module.ReceiveLimitExceeded,
+	[21] = Module.NoFreeTransfersRemaining
 }
 
-function FailureReasonModule.fromValue(p1)
-	-- upvalues: config (copy), FailureReasonModule (copy)
+function Module.fromValue(p1)
+	-- upvalues: Map (copy), Module (copy)
 	if p1 == nil then
 		return nil
 	end
 	if type(p1) == "number" then
-		return config[p1]
+		return Map[p1]
 	end
 	if type(p1) == "string" then
-		for _, value in pairs(FailureReasonModule) do
-			if value == p1 then
+		for _, Value in pairs(Module) do
+			if Value == p1 then
 				return p1
 			end
 		end
@@ -63,4 +66,4 @@ function FailureReasonModule.fromValue(p1)
 	return nil
 end
 
-return FailureReasonModule
+return Module

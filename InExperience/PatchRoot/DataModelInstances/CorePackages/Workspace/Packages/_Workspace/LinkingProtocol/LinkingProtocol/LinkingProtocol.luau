@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local Parent = script.Parent.Parent
 local MessageBusService = game:GetService("MessageBusService")
 local _ = require(Parent.MessageBus)
 local PromiseModule = require(Parent.Promise)
@@ -6,77 +9,79 @@ local GetFFlagEnableToSwitchToSettingsAppWithRouteLuaModule = require(script.Par
 local _ = require(script.Parent.LinkingProtocolTypes)
 local _ = require(script.Parent.Enums.SettingsRoute)
 local LinkingService = require(Parent.MockableProxyServices).LinkingService
-local LinkingProtocolModule = {}
-LinkingProtocolModule.__index = LinkingProtocolModule
-LinkingProtocolModule.DeepLinkSource = require(script.Parent.Enums.DeepLinkSource)
+local Module = {}
+Module.__index = Module
+Module.DeepLinkSource = require(script.Parent.Enums.DeepLinkSource)
 
 local function getEngineFeature(Name)
 	return game:GetEngineFeature(Name)
 end
 
-function LinkingProtocolModule.new(p1)
-	-- upvalues: getEngineFeature (copy), LinkingProtocolModule (copy)
+function Module.new(p1)
+	-- upvalues: getEngineFeature (copy), Module (copy)
 	return (setmetatable({
 		isListeningForURLs = false,
 		urlConnection = nil,
 		_getEngineFeature = p1 or getEngineFeature
-	}, LinkingProtocolModule))
+	}, Module))
 end
 
-function LinkingProtocolModule:registerURL(Url, p1)
+function Module:registerURL(Url, p1)
 	-- upvalues: LinkingService (copy)
 	local EngineHandlingPolicy = if p1 then p1.engineHandlingPolicy else nil
 	
 	if EngineHandlingPolicy and self._getEngineFeature("ExternalOriginOnlyUrlRegistration") then
 		LinkingService:RegisterLuaUrlWithPolicy(Url, EngineHandlingPolicy)
-		
-		return
 	else
 		LinkingService:RegisterLuaUrl(Url)
 	end
 end
 
-function LinkingProtocolModule:getUID()
+function Module:getUID()
 	-- upvalues: PromiseModule (copy), MessageBusService (copy)
-	return if game:GetEngineFeature("EnableAppflyerUIDReporting") then PromiseModule.new(function(Callback, _)
-		-- upvalues: MessageBusService (upval)
-		MessageBusService:MakeRequest("Linking", "getUID", {}, function(p1)
-			-- upvalues: Callback (copy)
-			Callback(p1.uid)
-		end, {})
-	end) else PromiseModule.resolve("")
+	if game:GetEngineFeature("EnableAppflyerUIDReporting") then
+		return PromiseModule.new(function(Callback, _)
+			-- upvalues: MessageBusService (upval)
+			MessageBusService:MakeRequest("Linking", "getUID", {}, function(p1)
+				-- upvalues: Callback (copy)
+				Callback(p1.uid)
+			end, {})
+		end)
+	else
+		return PromiseModule.resolve("")
+	end
 end
 
-function LinkingProtocolModule:detectURL(Url)
+function Module:detectURL(Url)
 	-- upvalues: LinkingService (copy)
 	LinkingService:DetectUrl(Url)
 end
 
-function LinkingProtocolModule:isInternalDlicEnabled()
+function Module:isInternalDlicEnabled()
 	return self._getEngineFeature("EnableDLICInternalIngressSeeding")
 end
 
-function LinkingProtocolModule:createInternalDlic(p1, p2)
+function Module:createInternalDlic(p1, p2)
 	-- upvalues: LinkingService (copy)
 	return LinkingService:CreateInternalDlic(p1, p2)
 end
 
-function LinkingProtocolModule:detectDeeplinkIntent(p1)
+function Module:detectDeeplinkIntent(p1)
 	-- upvalues: LinkingService (copy)
 	LinkingService:DetectDlic(p1)
 end
 
-function LinkingProtocolModule:adConsentResolved(p1)
+function Module:adConsentResolved(p1)
 	-- upvalues: MessageBusService (copy)
 	MessageBusService:Publish("Linking.adConsentResolved", p1)
 end
 
-function LinkingProtocolModule:getLastLuaURL()
+function Module:getLastLuaURL()
 	-- upvalues: LinkingService (copy)
 	return LinkingService:GetLastLuaUrl()
 end
 
-function LinkingProtocolModule:listenForLuaURLs(Callback: (any, any) -> (), _)
+function Module:listenForLuaURLs(Callback: (any, any) -> (), _)
 	-- upvalues: LinkingService (copy)
 	self:stopListeningForLuaURLs()
 	self.urlConnection = LinkingService.OnLuaUrl:Connect(function(Url, _, AttributionUrl)
@@ -91,7 +96,7 @@ function LinkingProtocolModule:listenForLuaURLs(Callback: (any, any) -> (), _)
 	end
 end
 
-function LinkingProtocolModule:stopListeningForLuaURLs()
+function Module:stopListeningForLuaURLs()
 	-- upvalues: LinkingService (copy)
 	if self.isListeningForURLs then
 		self.urlConnection:Disconnect()
@@ -100,7 +105,7 @@ function LinkingProtocolModule:stopListeningForLuaURLs()
 	end
 end
 
-function LinkingProtocolModule:openURL(Url)
+function Module:openURL(Url)
 	-- upvalues: PromiseModule (copy), LinkingService (copy)
 	return PromiseModule.new(function(Callback: (any) -> (), _)
 		-- upvalues: LinkingService (upval), Url (copy)
@@ -108,7 +113,7 @@ function LinkingProtocolModule:openURL(Url)
 	end)
 end
 
-function LinkingProtocolModule:isURLRegistered(Url)
+function Module:isURLRegistered(Url)
 	-- upvalues: PromiseModule (copy), LinkingService (copy)
 	return PromiseModule.new(function(Callback: (any) -> (), _)
 		-- upvalues: LinkingService (upval), Url (copy)
@@ -116,15 +121,19 @@ function LinkingProtocolModule:isURLRegistered(Url)
 	end)
 end
 
-function LinkingProtocolModule:getAndClearLastPendingURL()
+function Module:getAndClearLastPendingURL()
 	-- upvalues: PromiseModule (copy), LinkingService (copy)
-	return if game:GetEngineFeature("LinkingProtocolGetLastPendingUrlEnabled") then PromiseModule.new(function(Callback: (any) -> (), _)
-		-- upvalues: LinkingService (upval)
-		Callback(LinkingService:GetAndClearLastPendingUrl())
-	end) else PromiseModule.resolve({ hasPendingUrl = false })
+	if game:GetEngineFeature("LinkingProtocolGetLastPendingUrlEnabled") then
+		return PromiseModule.new(function(Callback: (any) -> (), _)
+			-- upvalues: LinkingService (upval)
+			Callback(LinkingService:GetAndClearLastPendingUrl())
+		end)
+	else
+		return PromiseModule.resolve({ hasPendingUrl = false })
+	end
 end
 
-function LinkingProtocolModule:switchToSettingsApp(p1)
+function Module:switchToSettingsApp(p1)
 	-- upvalues: GetFFlagEnableToSwitchToSettingsAppWithRouteLuaModule (copy), PromiseModule (copy), LinkingService (copy)
 	local Route = if GetFFlagEnableToSwitchToSettingsAppWithRouteLuaModule() then p1 else nil
 	
@@ -134,7 +143,7 @@ function LinkingProtocolModule:switchToSettingsApp(p1)
 	end)
 end
 
-function LinkingProtocolModule:supportsSwitchToSettingsApp(_)
+function Module:supportsSwitchToSettingsApp(_)
 	-- upvalues: PromiseModule (copy), LinkingService (copy)
 	return PromiseModule.new(function(Callback: (any) -> (), _)
 		-- upvalues: LinkingService (upval)
@@ -142,6 +151,6 @@ function LinkingProtocolModule:supportsSwitchToSettingsApp(_)
 	end)
 end
 
-LinkingProtocolModule.default = LinkingProtocolModule.new()
+Module.default = Module.new()
 
-return LinkingProtocolModule
+return Module

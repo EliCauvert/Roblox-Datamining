@@ -1,4 +1,7 @@
-﻿local Markdown = script:FindFirstAncestor("Markdown")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local Markdown = script:FindFirstAncestor("Markdown")
 local Parent = Markdown.Parent
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
@@ -17,8 +20,8 @@ local function getTableContext(Context)
 	})
 end
 
-local function _(p1): number
-	local Child = p1.children[1]
+local function getColumnCount(Node): number --[[ Line: 24 | Recovered 1 call inlined by the compiler ]]
+	local Child = Node.children[1]
 	
 	return if Child then #Child.children else 0
 end
@@ -34,7 +37,7 @@ local function getCellPadding(UseMemoResult, p1)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), getTableContext (copy), ColumnWidthsModule (copy), DashModule (copy), getCellPadding (copy), FoundationModule (copy), View (copy), ScrollView (copy), MergeContextsModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), getTableContext (copy), ColumnWidthsModule (copy), DashModule (copy), getCellPadding (copy), FoundationModule (copy), View (copy), ScrollView (copy), MergeContextsModule (copy), getColumnCount (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
@@ -58,12 +61,11 @@ return function(p1)
 		UseStateResult2(Frame.AbsoluteSize.X)
 	end, {})
 	local CellPadding = getCellPadding(UseMemoResult, UseTokensResult)
-	local Child = p1.node.children[1]
-	local CountChildren: number = if Child then #Child.children else 0
-	local Ceiled = math.ceil(UseTokensResult.Stroke.Standard)
-	local ScaledLargest = math.max(CountChildren - 1, 0) * UseTokensResult.Stroke.Standard
-	local ColumnWidths = if UseStateResult1 and UseStateResult > 0 then ColumnWidthsModule.computeColumnWidths(ColumnWidthsModule.fillUnmeasuredColumns(UseStateResult1, CountChildren), UseStateResult - Ceiled * 2 - ScaledLargest, CellPadding.x * 2) else nil
-	local NewSumResult: number = if ColumnWidths then DashModule.sum(ColumnWidths) + ScaledLargest + Ceiled * 2 else 0
+	local ColumnCount: number = getColumnCount(p1.node)
+	local CeiledStandard = math.ceil(UseTokensResult.Stroke.Standard)
+	local ScaledLargest = math.max(ColumnCount - 1, 0) * UseTokensResult.Stroke.Standard
+	local ColumnWidths = if UseStateResult1 and UseStateResult > 0 then ColumnWidthsModule.computeColumnWidths(ColumnWidthsModule.fillUnmeasuredColumns(UseStateResult1, ColumnCount), UseStateResult - CeiledStandard * 2 - ScaledLargest, CellPadding.x * 2) else nil
+	local NewSumResult: number = if ColumnWidths then DashModule.sum(ColumnWidths) + ScaledLargest + CeiledStandard * 2 else 0
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
@@ -83,10 +85,10 @@ return function(p1)
 		}, {
 			BorderInset = ReactModule.createElement(View, { tag = "auto-xy" }, {
 				UIPadding = ReactModule.createElement("UIPadding", {
-					PaddingTop = UDim.new(0, Ceiled),
-					PaddingBottom = UDim.new(0, Ceiled + (if UseStateResult < NewSumResult then UseTokensResult.Size.Size_150 + UseTokensResult.Gap.XSmall else 0)),
-					PaddingLeft = UDim.new(0, Ceiled),
-					PaddingRight = UDim.new(0, Ceiled)
+					PaddingTop = UDim.new(0, CeiledStandard),
+					PaddingBottom = UDim.new(0, CeiledStandard + (if UseStateResult < NewSumResult then UseTokensResult.Size.Size_150 + UseTokensResult.Gap.XSmall else 0)),
+					PaddingLeft = UDim.new(0, CeiledStandard),
+					PaddingRight = UDim.new(0, CeiledStandard)
 				}),
 				Table = ColumnWidths and ReactModule.createElement(View, {
 					tag = "auto-xy col gap-none radius-medium stroke-standard stroke-default"

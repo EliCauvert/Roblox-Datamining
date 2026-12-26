@@ -1,6 +1,10 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
+local Parent = Foundation.Parent
 local ConstantsModule = require(Foundation.Constants)
-local DashModule = require(Foundation.Parent.Dash)
+local DashModule = require(Parent.Dash)
 local _ = require(Foundation.Components.Types)
 local ButtonVariantModule = require(Foundation.Enums.ButtonVariant)
 local ColorNamespaceModule = require(Foundation.Enums.ColorNamespace)
@@ -9,39 +13,39 @@ local _ = require(Foundation.Utility.composeStyleVariant)
 local _ = require(Foundation.Providers.Style.Tokens)
 local InputSizeModule = require(Foundation.Enums.InputSize)
 
-local function _(p1)
+local function toStroke(p1)
 	return { Color = p1.Color3, Transparency = p1.Transparency }
 end
 
 local function createButtonVariantStyles(p1, p2, p3)
 	-- upvalues: ColorNamespaceModule (copy), DashModule (copy), ConstantsModule (copy)
-	local t = {}
+	local T = {}
 	
 	for i in ColorNamespaceModule do
 		local v1 = p1[i]
-		local Config = if type(p2) == "table" then { Foreground = DashModule.get(v1, p2) } else v1[p2]
-		local t1 = {}
-		local Container = { style = Config.Background }
-		local Stroke = nil
+		local Data = if type(p2) == "table" then { Foreground = DashModule.get(v1, p2) } else v1[p2]
+		local T1 = {}
+		local Container = { style = Data.Background }
+		local Properties = nil
 		
-		if Config.Border then
-			local Border = Config.Border
-			Stroke = {
+		if Data.Border then
+			local Border = Data.Border
+			Properties = {
 				Color = Border.Color3,
 				Transparency = Border.Transparency
 			}
 		else
-			Stroke = nil
+			Properties = nil
 		end
-		Container.stroke = Stroke
+		Container.stroke = Properties
 		Container.stateLayer = {
 			mode = ConstantsModule.COLOR_NAMESPACE_TO_STATE_LAYER_MODE[p3 or false][i]
 		}
-		t1.container = Container
-		t1.content = { style = Config.Foreground }
-		t[i] = t1
+		T1.container = Container
+		T1.content = { style = Data.Foreground }
+		T[i] = T1
 	end
-	return t
+	return T
 end
 
 local function getButtonTypes(p4)

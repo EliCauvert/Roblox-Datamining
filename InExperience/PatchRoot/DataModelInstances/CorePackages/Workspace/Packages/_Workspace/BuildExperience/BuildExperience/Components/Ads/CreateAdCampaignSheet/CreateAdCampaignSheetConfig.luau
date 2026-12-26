@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+return {
 	DEFAULT_CAMPAIGN_DURATION_DAYS = 7,
 	DEFAULT_ESTIMATED_PRICE_ROBUX = 2000,
 	ADVERTISING_TERMS_URL = "https://en.help.roblox.com/hc/en-us/articles/15494846263060-Roblox-Advertising-Terms",

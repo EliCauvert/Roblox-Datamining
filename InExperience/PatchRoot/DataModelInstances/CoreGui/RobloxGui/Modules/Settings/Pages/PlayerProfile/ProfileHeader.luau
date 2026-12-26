@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local View = require(CorePackages.Packages.Foundation).View
 local EnumsModule = require(CorePackages.Workspace.Packages.ProfilePlatform.Enums)
@@ -19,24 +22,24 @@ return ReactModule.memo(function(p1)
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(EnumsModule.Components.UserProfileHeader)
 	local HasCounts = UseProfileJsonComponentModuleResult.counts ~= nil
 	local CreateElementFunction1 = ReactModule.createElement
-	local config = {
+	local Data = {
 		tag = "size-full-0 auto-y col gap-large",
 		LayoutOrder = p1.layoutOrder
 	}
-	local t = {}
+	local T = {}
 	local CreateElementFunction = ReactModule.createElement
-	local config1 = { layoutOrder = 1, userId = p1.profileId }
+	local Data1 = { layoutOrder = 1, userId = p1.profileId }
 	local PrimaryName = UseProfileJsonComponentModuleResult.names.primaryName or ""
 	
 	if UseContextResult.profileUserNickname then
 	end
-	config1.primaryName = PrimaryName
-	config1.username = UseProfileJsonComponentModuleResult.names.username
-	config1.isPremium = UseProfileJsonComponentModuleResult.isPremium
-	config1.isVerified = UseProfileJsonComponentModuleResult.isVerified
-	config1.isRobloxAdmin = UseProfileJsonComponentModuleResult.isRobloxAdmin
-	t.AvatarHeadshotComponent = CreateElementFunction(AvatarHeadshotComponentModule, config1)
-	t.SocialCountsRow = if HasCounts then ReactModule.createElement(SocialChipCountsRowModule, { layoutOrder = 2, size = UDim2.fromScale(1, 0) }) else nil
+	Data1.primaryName = PrimaryName
+	Data1.username = UseProfileJsonComponentModuleResult.names.username
+	Data1.isPremium = UseProfileJsonComponentModuleResult.isPremium
+	Data1.isVerified = UseProfileJsonComponentModuleResult.isVerified
+	Data1.isRobloxAdmin = UseProfileJsonComponentModuleResult.isRobloxAdmin
+	T.AvatarHeadshotComponent = CreateElementFunction(AvatarHeadshotComponentModule, Data1)
+	T.SocialCountsRow = if HasCounts then ReactModule.createElement(SocialChipCountsRowModule, { layoutOrder = 2, size = UDim2.fromScale(1, 0) }) else nil
 	
-	return CreateElementFunction1(View, config, t)
+	return CreateElementFunction1(View, Data, T)
 end)

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local AnalyticsEventContextModule = require(BuildExperience.Analytics.AnalyticsEventContext)
 local _ = require(BuildExperience.Analytics.AnalyticsMetric)
@@ -17,6 +20,10 @@ return function(p1)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local WindowByIdEntry = AnalyticsWindowModule.WindowById[UseStateResult] or AnalyticsWindowModule.LastWeek
 	local UseAnalyticsOverviewViewModelModuleResult = UseAnalyticsOverviewViewModelModule(p1.universeId, WindowByIdEntry, p1.initialMetricId or "UniqueUsersWithPlaySessions", UseStateResult1, UseStateResult2_1)
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2_1 (copy)
+		UseStateResult2_1(nil)
+	end, {})
 	local UseMemoResult = if FFlagBuildExperienceEventContextTelemetryModule then ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
 		return { placeId = p1.placeId, conversationId = p1.conversationId }
@@ -33,10 +40,7 @@ return function(p1)
 		universeId = p1.universeId,
 		window = WindowByIdEntry,
 		sheet = UseAnalyticsOverviewViewModelModuleResult.sheet,
-		onSheetClose = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2_1 (copy)
-			UseStateResult2_1(nil)
-		end, {}),
+		onSheetClose = UseResult,
 		onOpenChat = OnOpenChat,
 		onOpenFunnelChat = if FFlagBuildAnalyticsFunnelTrackingCTAModule then OnOpenChat else nil,
 		layoutOrder = p1.layoutOrder,

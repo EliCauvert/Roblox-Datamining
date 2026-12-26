@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local GuiService = game:GetService("GuiService")
 local ReactModule = require(script:FindFirstAncestor("FocusNavigationUtils").Parent.React)
 
 local function hasFocus(Ancestors): boolean
@@ -11,8 +14,8 @@ local function hasFocus(Ancestors): boolean
 	if SelectedCoreObject:FindFirstAncestorOfClass("CoreGui") == nil then
 		return false
 	end
-	for _, ancestor in Ancestors do
-		if SelectedCoreObject == ancestor or SelectedCoreObject:IsDescendantOf(ancestor) then
+	for _, Ancestor in Ancestors do
+		if SelectedCoreObject == Ancestor or SelectedCoreObject:IsDescendantOf(Ancestor) then
 			return true
 		end
 	end

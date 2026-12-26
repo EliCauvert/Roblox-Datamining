@@ -1,4 +1,7 @@
-﻿local FocusNavigationUtils = script:FindFirstAncestor("FocusNavigationUtils")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local FocusNavigationUtils = script:FindFirstAncestor("FocusNavigationUtils")
 local Parent = FocusNavigationUtils.Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local ButtonHoldStateEnumModule = require(FocusNavigationUtils.ButtonHoldStateEnum)
@@ -29,18 +32,23 @@ local function useFakeCancelHoldAfterBlur(Frame, Callback, Callback1)
 	end, { Frame, UseResult })
 end
 
-return function(p1: number, DurationSeconds: number, AllowReleaseAfterHold)
+return function(A: number, DurationSeconds: number, AllowReleaseAfterHold)
 	-- upvalues: ArgCheckModule (copy), ReactModule (copy), ButtonHoldStateEnumModule (copy), FFlagEnableFocusNavTelemetry (copy), ButtonHoldCompletedSignalModule (copy), InputHandlersModule (copy), useFakeCancelHoldAfterBlur (copy)
-	ArgCheckModule.assert(p1 >= 0, "signalHoldIntentSeconds must be greater than or equal to 0")
+	ArgCheckModule.assert(A >= 0, "signalHoldIntentSeconds must be greater than or equal to 0")
 	ArgCheckModule.assert(DurationSeconds > 0, "signalHoldCompleteSeconds must be greater than 0")
-	ArgCheckModule.assert(p1 < DurationSeconds, "signalHoldIntentSeconds should be less than signalHoldCompleteSeconds")
+	ArgCheckModule.assert(A < DurationSeconds, "signalHoldIntentSeconds should be less than signalHoldCompleteSeconds")
 	local UseStateResult, UseStateResult2 = ReactModule.useState(ButtonHoldStateEnumModule.NOT_HELD)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local UseRefResult1 = if FFlagEnableFocusNavTelemetry then ReactModule.useRef(nil) else nil
-	local UseResult = ReactModule.useCallback(function(_)
-		-- upvalues: ArgCheckModule (upval), UseRefResult (copy), UseBindingResult2 (copy), UseBindingResult (copy), p1 (copy), UseStateResult2 (copy), ButtonHoldStateEnumModule (upval)
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseRefResult (copy), UseStateResult2 (copy), ButtonHoldStateEnumModule (upval)
+		UseRefResult.current = tick()
+		UseStateResult2(ButtonHoldStateEnumModule.JUST_PRESSED)
+	end, {})
+	local UseResult1 = ReactModule.useCallback(function(_)
+		-- upvalues: ArgCheckModule (upval), UseRefResult (copy), UseBindingResult2 (copy), UseBindingResult (copy), A (copy), UseStateResult2 (copy), ButtonHoldStateEnumModule (upval)
 		local CurrentTime = tick()
 		ArgCheckModule.assert(UseRefResult.current ~= nil, "startTime.current should not be nil")
 		
@@ -48,11 +56,11 @@ return function(p1: number, DurationSeconds: number, AllowReleaseAfterHold)
 			ArgCheckModule.assert(UseRefResult.current <= CurrentTime, "startTime.current should be less than or equal to tick()")
 			UseBindingResult2(CurrentTime - UseRefResult.current)
 		end
-		if p1 <= UseBindingResult:getValue() then
+		if A <= UseBindingResult:getValue() then
 			UseStateResult2(ButtonHoldStateEnumModule.HOLDING)
 		end
-	end, { UseBindingResult, p1 })
-	local UseResult1 = ReactModule.useCallback(function()
+	end, { UseBindingResult, A })
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseBindingResult2 (copy), DurationSeconds (copy), UseRefResult (copy), UseStateResult2 (copy), ButtonHoldStateEnumModule (upval), FFlagEnableFocusNavTelemetry (upval), UseRefResult1 (ref), ButtonHoldCompletedSignalModule (upval)
 		UseBindingResult2(DurationSeconds)
 		UseRefResult.current = nil
@@ -63,55 +71,51 @@ return function(p1: number, DurationSeconds: number, AllowReleaseAfterHold)
 			ButtonHoldCompletedSignalModule:fire(Current.eventName, Current.keyCode, Current.userInputType)
 		end
 	end, { DurationSeconds })
-	local UseResult2 = ReactModule.useCallback(function()
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: UseBindingResult2 (copy), UseRefResult (copy), UseStateResult2 (copy), ButtonHoldStateEnumModule (upval)
 		UseBindingResult2(0)
 		UseRefResult.current = nil
 		UseStateResult2(ButtonHoldStateEnumModule.NOT_HELD)
 	end, {})
-	local UseResult3 = ReactModule.useCallback(InputHandlersModule.handleInput({
+	local UseResult4 = ReactModule.useCallback(InputHandlersModule.handleInput({
 		hold = {
 			durationSeconds = DurationSeconds,
-			onStep = UseResult,
-			onComplete = UseResult1,
+			onStep = UseResult1,
+			onComplete = UseResult2,
 			allowReleaseAfterHold = AllowReleaseAfterHold
 		},
-		onPress = ReactModule.useCallback(function()
-			-- upvalues: UseRefResult (copy), UseStateResult2 (copy), ButtonHoldStateEnumModule (upval)
-			UseRefResult.current = tick()
-			UseStateResult2(ButtonHoldStateEnumModule.JUST_PRESSED)
-		end, {}),
-		onRelease = UseResult2
+		onPress = UseResult,
+		onRelease = UseResult3
 	}), {
-		UseResult2,
-		UseResult,
+		UseResult3,
 		UseResult1,
+		UseResult2,
 		DurationSeconds,
 		AllowReleaseAfterHold
 	})
-	local UseResult4 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseStateResult2_1 (copy), FFlagEnableFocusNavTelemetry (upval), UseRefResult1 (ref), UseResult3 (copy)
-		UseStateResult2_1(p2.targetInstance)
+	local UseResult5 = ReactModule.useCallback(function(p1)
+		-- upvalues: UseStateResult2_1 (copy), FFlagEnableFocusNavTelemetry (upval), UseRefResult1 (ref), UseResult4 (copy)
+		UseStateResult2_1(p1.targetInstance)
 		
-		if FFlagEnableFocusNavTelemetry and UseRefResult1 and p2.eventName then
+		if FFlagEnableFocusNavTelemetry and UseRefResult1 and p1.eventName then
 			UseRefResult1.current = {
-				eventName = p2.eventName,
-				keyCode = if p2.eventData then p2.eventData.KeyCode else nil,
-				userInputType = if p2.eventData then p2.eventData.UserInputType else nil
+				eventName = p1.eventName,
+				keyCode = if p1.eventData then p1.eventData.KeyCode else nil,
+				userInputType = if p1.eventData then p1.eventData.UserInputType else nil
 			}
 		end
-		UseResult3(p2)
-	end, { UseResult3 })
-	useFakeCancelHoldAfterBlur(UseStateResult1, UseResult3, UseResult2)
+		UseResult4(p1)
+	end, { UseResult4 })
+	useFakeCancelHoldAfterBlur(UseStateResult1, UseResult4, UseResult3)
 	
 	return {
-		eventHandler = UseResult4,
+		eventHandler = UseResult5,
 		holdState = UseStateResult,
 		holdTime = UseBindingResult,
-		holdProgress = UseBindingResult:map(function(p2)
+		holdProgress = UseBindingResult:map(function(p1)
 			-- upvalues: DurationSeconds (copy)
-			return p2 / DurationSeconds
+			return p1 / DurationSeconds
 		end),
-		cancelHold = UseResult2
+		cancelHold = UseResult3
 	}
 end

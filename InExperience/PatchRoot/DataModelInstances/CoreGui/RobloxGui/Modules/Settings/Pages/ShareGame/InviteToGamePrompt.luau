@@ -1,49 +1,53 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoduxModule = require(CorePackages.Packages.Rodux)
 local Modules = game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules
+local Settings = Modules.Settings
 local ConstantsModule = require(Modules.Settings.Pages.ShareGame.Constants)
 local GameInviteEvents = require(CorePackages.Workspace.Packages.GameInvite).GameInviteEvents
-local ShareGame = Modules.Settings.Pages.ShareGame
+local ShareGame = Settings.Pages.ShareGame
 local FullModalShareGameComponentModule = require(ShareGame.Components.FullModalShareGameComponent)
 local AppReducerModule = require(ShareGame.AppReducer)
 local RenderWithCoreScriptsStyleProviderModule = require(Modules.Common.renderWithCoreScriptsStyleProvider)
 local InviteStoreModule = require(ShareGame.InviteStore)
 local GetFFlagEnableSharedInviteStoreModule = require(Modules.Flags.GetFFlagEnableSharedInviteStore)
 local GetFFlagAbuseReportAnalyticsHasLaunchDataModule = require(Modules.Settings.Flags.GetFFlagAbuseReportAnalyticsHasLaunchData)
-local InviteToGamePromptModule = {}
-InviteToGamePromptModule.__index = InviteToGamePromptModule
+local Module = {}
+Module.__index = Module
 
-function InviteToGamePromptModule.new(MountTarget)
-	-- upvalues: InviteToGamePromptModule (copy)
-	local config = { isActive = false, mountTarget = MountTarget }
-	setmetatable(config, InviteToGamePromptModule)
+function Module.new(MountTarget)
+	-- upvalues: Module (copy)
+	local Data = { isActive = false, mountTarget = MountTarget }
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function InviteToGamePromptModule:withSocialServiceAndLocalPlayer(SocialService, LocalPlayer)
+function Module:withSocialServiceAndLocalPlayer(SocialService, LocalPlayer)
 	self.socialService = SocialService
 	self.localPlayer = LocalPlayer
 	
 	return self
 end
 
-function InviteToGamePromptModule:withAnalytics(Analytics)
+function Module:withAnalytics(Analytics)
 	self.analytics = Analytics
 	
 	return self
 end
 
-function InviteToGamePromptModule:withRequestImpl(RequestImpl)
+function Module:withRequestImpl(RequestImpl)
 	self.requestImpl = RequestImpl
 	
 	return self
 end
 
-function InviteToGamePromptModule:_createTree(IsVisible, p1)
+function Module:_createTree(IsVisible, p1)
 	-- upvalues: GetFFlagEnableSharedInviteStoreModule (copy), InviteStoreModule (copy), RoduxModule (copy), AppReducerModule (copy), RenderWithCoreScriptsStyleProviderModule (copy), RoactModule (copy), FullModalShareGameComponentModule (copy)
 	return RenderWithCoreScriptsStyleProviderModule({
 		FullModalShareGame = RoactModule.createElement(FullModalShareGameComponentModule, {
@@ -64,7 +68,7 @@ function InviteToGamePromptModule:_createTree(IsVisible, p1)
 	})
 end
 
-function InviteToGamePromptModule:show(p1)
+function Module:show(p1)
 	-- upvalues: ConstantsModule (copy), GameInviteEvents (copy), GetFFlagAbuseReportAnalyticsHasLaunchDataModule (copy), RoactModule (copy), ContextActionService (copy)
 	if self.isActive then return end
 	self.isLoading = p1 and p1.isLoading
@@ -90,7 +94,7 @@ function InviteToGamePromptModule:show(p1)
 	end, false, Enum.KeyCode.ButtonB, Enum.KeyCode.Backspace)
 end
 
-function InviteToGamePromptModule:hide(_)
+function Module:hide(_)
 	-- upvalues: RoactModule (copy), ContextActionService (copy), GuiService (copy)
 	if not self.isActive and not self.isLoading then return end
 	self.isLoading = false
@@ -105,11 +109,11 @@ function InviteToGamePromptModule:hide(_)
 	GuiService:RemoveSelectionGroup("invitePrompt")
 end
 
-function InviteToGamePromptModule:destruct()
+function Module:destruct()
 	-- upvalues: RoactModule (copy)
 	if self.instance then
 		RoactModule.unmount(self.instance)
 	end
 end
 
-return InviteToGamePromptModule
+return Module

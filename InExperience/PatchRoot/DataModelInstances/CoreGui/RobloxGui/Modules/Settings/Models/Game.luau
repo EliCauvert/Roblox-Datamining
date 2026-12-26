@@ -1,35 +1,38 @@
-﻿local GameModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Module = {
 	new = function()
 		return {}
 	end
 }
 
-function GameModule.fromGameCache(p1)
-	-- upvalues: GameModule (copy)
-	local NewGame = GameModule.new()
-	NewGame.universeId = p1.UniverseId
-	NewGame.placeId = p1.PlaceId
-	NewGame.name = p1.Name
-	NewGame.playerCount = p1.PlayerCount
-	NewGame.imageToken = p1.ImageToken
-	NewGame.totalUpVotes = p1.VoteData.UpVotes
-	NewGame.totalDownVotes = p1.VoteData.DownVotes
+function Module.fromGameCache(p1)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
+	NewModule.universeId = p1.UniverseId
+	NewModule.placeId = p1.PlaceId
+	NewModule.name = p1.Name
+	NewModule.playerCount = p1.PlayerCount
+	NewModule.imageToken = p1.ImageToken
+	NewModule.totalUpVotes = p1.VoteData.UpVotes
+	NewModule.totalDownVotes = p1.VoteData.DownVotes
 	
-	return NewGame
+	return NewModule
 end
 
-function GameModule.fromJsonData(p1)
-	-- upvalues: GameModule (copy)
-	local NewGame = GameModule.new()
-	NewGame.universeId = p1.universeId
-	NewGame.placeId = p1.placeId
-	NewGame.name = p1.name
-	NewGame.playerCount = p1.playerCount
-	NewGame.imageToken = p1.imageToken
-	NewGame.totalUpVotes = p1.totalUpVotes
-	NewGame.totalDownVotes = p1.totalDownVotes
+function Module.fromJsonData(p1)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
+	NewModule.universeId = p1.universeId
+	NewModule.placeId = p1.placeId
+	NewModule.name = p1.name
+	NewModule.playerCount = p1.playerCount
+	NewModule.imageToken = p1.imageToken
+	NewModule.totalUpVotes = p1.totalUpVotes
+	NewModule.totalDownVotes = p1.totalDownVotes
 	
-	return NewGame
+	return NewModule
 end
 
-return GameModule
+return Module

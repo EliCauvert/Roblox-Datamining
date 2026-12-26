@@ -1,3 +1,6 @@
-﻿local FFlagMarketplaceOffersOptOutRoot = require(script:FindFirstAncestor("AvatarExperienceFlags").Parent.SharedFlags).FFlagMarketplaceOffersOptOutRoot
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+local FFlagMarketplaceOffersOptOutRoot = require(script:FindFirstAncestor("AvatarExperienceFlags").Parent.SharedFlags).FFlagMarketplaceOffersOptOutRoot
 
 return game:DefineFastFlag("PurchasePromptCartPricingSkipLimitedCollectibles2", false) and FFlagMarketplaceOffersOptOutRoot

@@ -1,4 +1,7 @@
-﻿local HttpRbxApiService = game:GetService("HttpRbxApiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
 local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
@@ -10,15 +13,15 @@ local ExperienceAvatarSupportTypeModule = require(AvatarWorkshop.Enums.Experienc
 local CreateSignalFunction = SignalsModule.createSignal
 local DataStatus = DataHydrationModule.DataStatus
 local Text = Url.AVATAR_URL .. "v2/avatar/experience/get-experience-avatar-support"
-local config = {
+local Map = {
 	[0] = ExperienceAvatarSupportTypeModule.NoSupport,
 	[2] = ExperienceAvatarSupportTypeModule.FullSupport
 }
-local config1 = {
+local Map1 = {
 	[1] = Enum.HumanoidRigType.R6,
 	[3] = Enum.HumanoidRigType.R15
 }
-local config2 = {
+local Data = {
 	forcedRigType = nil,
 	supportType = ExperienceAvatarSupportTypeModule.UnknownSupport
 }
@@ -30,11 +33,11 @@ local function readUnobservedAssetTypes(UnobservedItemTypes)
 	end
 	local AssetTypeFromIdEntries = {}
 	
-	for _, unobservedItemType in UnobservedItemTypes do
-		if type(unobservedItemType) == "table" then
-			local ItemTypeId = unobservedItemType.itemTypeId
+	for _, UnobservedItemType in UnobservedItemTypes do
+		if type(UnobservedItemType) == "table" then
+			local ItemTypeId = UnobservedItemType.itemTypeId
 			
-			if unobservedItemType.itemType == "Asset" and type(ItemTypeId) == "number" then
+			if UnobservedItemType.itemType == "Asset" and type(ItemTypeId) == "number" then
 				local AssetTypeFromIdEntry = AvatarAssetTypeMappingsModule.assetTypeFromId[ItemTypeId]
 				
 				if AssetTypeFromIdEntry then
@@ -46,8 +49,8 @@ local function readUnobservedAssetTypes(UnobservedItemTypes)
 	return AssetTypeFromIdEntries
 end
 
-local function _(p1)
-	return if type(p1) == "boolean" then p1 else nil
+local function readBoolean(IsFacialAnimationObserved) --[[ Line: 83 | Recovered 2 calls inlined by the compiler ]]
+	return if type(IsFacialAnimationObserved) == "boolean" then IsFacialAnimationObserved else nil
 end
 
 local function defaultGetAsyncFullUrl(ApiUrl)
@@ -56,24 +59,24 @@ local function defaultGetAsyncFullUrl(ApiUrl)
 end
 
 return function(p1)
-	-- upvalues: defaultGetAsyncFullUrl (copy), CreateSignalFunction (copy), DataStatus (copy), HttpService (copy), Text (copy), config (copy), ExperienceAvatarSupportTypeModule (copy), config1 (copy), readUnobservedAssetTypes (copy), config2 (copy)
+	-- upvalues: defaultGetAsyncFullUrl (copy), CreateSignalFunction (copy), DataStatus (copy), HttpService (copy), Text (copy), Map (copy), ExperienceAvatarSupportTypeModule (copy), Map1 (copy), readUnobservedAssetTypes (copy), Data (copy), readBoolean (copy)
 	local Callback = p1 or defaultGetAsyncFullUrl
 	local Signal, Signal2 = CreateSignalFunction(nil)
 	local Signal1, Signal2_1 = CreateSignalFunction(DataStatus.NotReady)
-	local config3 = { data = Signal, status = Signal1 }
+	local Data1 = { data = Signal, status = Signal1 }
 	local Flag = false
 	
 	return {
 		getSupport = function()
-			-- upvalues: config3 (copy)
-			return config3
+			-- upvalues: Data1 (copy)
+			return Data1
 		end,
 		fetch = function()
-			-- upvalues: Flag (ref), HttpService (upval), Callback (copy), Text (upval), Signal2 (copy), config (upval), ExperienceAvatarSupportTypeModule (upval), config1 (upval), readUnobservedAssetTypes (upval), Signal2_1 (copy), DataStatus (upval), config2 (upval)
+			-- upvalues: Flag (ref), HttpService (upval), Callback (copy), Text (upval), Signal2 (copy), Map (upval), ExperienceAvatarSupportTypeModule (upval), Map1 (upval), readUnobservedAssetTypes (upval), Signal2_1 (copy), DataStatus (upval), Data (upval), readBoolean (upval)
 			if not Flag then
 				Flag = true
 				task.spawn(function()
-					-- upvalues: HttpService (upval), Callback (upval), Text (upval), Signal2 (upval), config (upval), ExperienceAvatarSupportTypeModule (upval), config1 (upval), readUnobservedAssetTypes (upval), Signal2_1 (upval), DataStatus (upval), config2 (upval)
+					-- upvalues: HttpService (upval), Callback (upval), Text (upval), Signal2 (upval), Map (upval), ExperienceAvatarSupportTypeModule (upval), Map1 (upval), readUnobservedAssetTypes (upval), Signal2_1 (upval), DataStatus (upval), Data (upval), readBoolean (upval)
 					local Success, Result = pcall(function()
 						-- upvalues: HttpService (upval), Callback (upval), Text (upval)
 						return HttpService:JSONDecode(Callback(Text))
@@ -83,23 +86,19 @@ return function(p1)
 						local IsLayeredClothingObserved = Result.isLayeredClothingObserved
 						local IsFacialAnimationObserved = Result.isFacialAnimationObserved
 						Signal2({
-							supportType = config[Result.experienceAvatarSupportType] or ExperienceAvatarSupportTypeModule.UnknownSupport,
-							forcedRigType = config1[Result.experienceAvatarType],
+							supportType = Map[Result.experienceAvatarSupportType] or ExperienceAvatarSupportTypeModule.UnknownSupport,
+							forcedRigType = Map1[Result.experienceAvatarType],
 							unobservedAssetTypes = readUnobservedAssetTypes(Result.unobservedItemTypes),
-							isLayeredClothingObserved = if type(IsLayeredClothingObserved) == "boolean" then IsLayeredClothingObserved else nil,
-							isFacialAnimationObserved = if type(IsFacialAnimationObserved) == "boolean" then IsFacialAnimationObserved else nil
+							isLayeredClothingObserved = readBoolean(IsLayeredClothingObserved),
+							isFacialAnimationObserved = readBoolean(IsFacialAnimationObserved)
 						})
 						Signal2_1(DataStatus.Ready)
-						
-						return
 					else
 						warn("AvatarWorkshop: couldn't load the experience's avatar support:", Result)
-						Signal2(config2)
+						Signal2(Data)
 						Signal2_1(DataStatus.Failed)
 					end
 				end)
-				
-				return
 			end
 		end
 	}

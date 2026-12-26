@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local Parent = script:FindFirstAncestor("AppBlox").Parent
 local EventConnection = require(Parent.ReactUtils).EventConnection
 local RoactModule = require(Parent.Roact)
@@ -54,22 +57,30 @@ function MediaGalleryFullScreen.init(p1)
 		focusIndex = 1,
 		showIndex = 1
 	}
-	p1.itemFrameSize, p1.updateItemFrameSize = RoactModule.createBinding(UDim2.fromScale(1, 1))
-	p1.arrowButtonSize, p1.updateArrowButtonSize = RoactModule.createBinding(UDim2.new(0, 96, 1, 0))
-	p1.leftArrowPosition, p1.updateLeftArrowPosition = RoactModule.createBinding(UDim2.new(0.5, 0, 0.5, 0))
-	p1.rightArrowPosition, p1.updateRightArrowPosition = RoactModule.createBinding(UDim2.new(0.5, 0, 0.5, 0))
+	local Binding, Binding2 = RoactModule.createBinding(UDim2.fromScale(1, 1))
+	p1.itemFrameSize = Binding
+	p1.updateItemFrameSize = Binding2
+	local Binding1, Binding2_1 = RoactModule.createBinding(UDim2.new(0, 96, 1, 0))
+	p1.arrowButtonSize = Binding1
+	p1.updateArrowButtonSize = Binding2_1
+	local Binding3, Binding2_2 = RoactModule.createBinding(UDim2.new(0.5, 0, 0.5, 0))
+	p1.leftArrowPosition = Binding3
+	p1.updateLeftArrowPosition = Binding2_2
+	local Binding4, Binding2_3 = RoactModule.createBinding(UDim2.new(0.5, 0, 0.5, 0))
+	p1.rightArrowPosition = Binding4
+	p1.updateRightArrowPosition = Binding2_3
 	
 	function p1.onResize(Frame: Frame)
 		-- upvalues: p1 (copy)
 		local X = Frame.AbsoluteSize.X
 		local Y = Frame.AbsoluteSize.Y
-		local Floored = math.floor(Y * 1.7777777777777777)
+		local FlooredY = math.floor(Y * 1.7777777777777777)
 		
-		if X < Floored then
-			Floored = X
-			Y = math.floor(Floored / 1.7777777777777777)
+		if X < FlooredY then
+			FlooredY = X
+			Y = math.floor(FlooredY / 1.7777777777777777)
 		end
-		p1.updateItemFrameSize(UDim2.new(0, Floored, 0, Y))
+		p1.updateItemFrameSize(UDim2.new(0, FlooredY, 0, Y))
 	end
 	
 	function p1.onImageResize(Frame: Frame)
@@ -136,7 +147,7 @@ function MediaGalleryFullScreen.init(p1)
 	end
 end
 
-local function renderArrowButton(_, p1, IsDisabled, Vector, Position, ArrowButtonSize, OnActivated)
+local function renderArrowButton(_, Str, IsDisabled, Vector, Position, ArrowButtonSize, OnActivated)
 	-- upvalues: RoactModule (copy), IconButton (copy), Images (copy)
 	return RoactModule.createElement("Frame", {
 		BorderSizePixel = 0,
@@ -150,7 +161,7 @@ local function renderArrowButton(_, p1, IsDisabled, Vector, Position, ArrowButto
 			showBackground = true,
 			backgroundTransparency = 1,
 			size = UDim2.fromScale(1, 1),
-			icon = Images[p1],
+			icon = Images[Str],
 			isDisabled = IsDisabled,
 			onActivated = OnActivated
 		})

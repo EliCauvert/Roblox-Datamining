@@ -1,18 +1,21 @@
-﻿return function(...)
-	local list = { ... }
-	local CountList = #list
-	local Count = 1
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+return function(...)
+	local List = { ... }
+	local CountList = #List
+	local Index = 1
 	
 	return function()
-		-- upvalues: Count (ref), CountList (copy), list (copy)
-		local list1 = nil
-		while Count <= CountList do
-			list1 = { list[Count]() }
+		-- upvalues: Index (ref), CountList (copy), List (copy)
+		local List1 = nil
+		while Index <= CountList do
+			List1 = { List[Index]() }
 			
-			if list1[1] ~= nil then
-				return table.unpack(list1)
+			if List1[1] ~= nil then
+				return table.unpack(List1)
 			end
-			Count += 1
+			Index += 1
 		end
 		return nil
 	end

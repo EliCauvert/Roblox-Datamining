@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent.Parent
 local Parent3 = Parent2.Parent
@@ -76,13 +79,13 @@ ItemTile.defaultProps = {
 	isRoactGamepadEnabled = true
 }
 
-local function _(AlertIcon): boolean
+local function isIconStatusStyle(StatusStyle): boolean --[[ Line: 155 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ItemTileEnumsModule (copy)
-	return AlertIcon == ItemTileEnumsModule.StatusStyle.PendingIcon or AlertIcon == ItemTileEnumsModule.StatusStyle.AlertIcon
+	return StatusStyle == ItemTileEnumsModule.StatusStyle.PendingIcon or StatusStyle == ItemTileEnumsModule.StatusStyle.AlertIcon
 end
 
 function ItemTile.render(p1)
-	-- upvalues: tileBannerUseValidator (copy), ReactModule (copy), ItemIconModule (copy), ItemRestrictionStatusModule (copy), ItemTileStatusModule (copy), ItemTileEnumsModule (copy), ItemTileStatusIconModule (copy), TileModule (copy), ImagesModule (copy)
+	-- upvalues: tileBannerUseValidator (copy), ReactModule (copy), ItemIconModule (copy), ItemRestrictionStatusModule (copy), ItemTileStatusModule (copy), ItemTileEnumsModule (copy), ItemTileStatusIconModule (copy), TileModule (copy), ImagesModule (copy), isIconStatusStyle (copy)
 	assert(tileBannerUseValidator(p1.props))
 	local Footer = p1.props.footer
 	local BannerText = p1.props.bannerText
@@ -115,26 +118,26 @@ function ItemTile.render(p1)
 	local AspectRatio = p1.props.aspectRatio
 	local ScaleType = p1.props.scaleType
 	local Flag = false
-	local t = {}
+	local T = {}
 	
 	if ItemIconType then
 		Flag = true
-		t.ItemIconType = ReactModule.createElement(ItemIconModule, { itemIconType = ItemIconType })
+		T.ItemIconType = ReactModule.createElement(ItemIconModule, { itemIconType = ItemIconType })
 	end
 	if RestrictionTypes then
 		Flag = true
-		t.RestrictionStatus = ReactModule.createElement(ItemRestrictionStatusModule, {
+		T.RestrictionStatus = ReactModule.createElement(ItemRestrictionStatusModule, {
 			restrictionInfo = RestrictionInfo,
 			restrictionTypes = RestrictionTypes
 		})
 	end
 	if StatusText then
 		Flag = true
-		t.Status = ReactModule.createElement(ItemTileStatusModule, { statusStyle = StatusStyle, statusText = StatusText })
+		T.Status = ReactModule.createElement(ItemTileStatusModule, { statusStyle = StatusStyle, statusText = StatusText })
 	end
-	if StatusStyle == ItemTileEnumsModule.StatusStyle.PendingIcon or StatusStyle == ItemTileEnumsModule.StatusStyle.AlertIcon then
+	if isIconStatusStyle(StatusStyle) then
 		Flag = true
-		t.Status = ReactModule.createElement(ItemTileStatusIconModule, { statusStyle = StatusStyle })
+		T.Status = ReactModule.createElement(ItemTileStatusIconModule, { statusStyle = StatusStyle })
 	end
 	return ReactModule.createElement(TileModule, {
 		bannerText = BannerText,
@@ -154,7 +157,7 @@ function ItemTile.render(p1)
 		onActivated = OnActivated,
 		thumbnail = Thumbnail,
 		backgroundImage = BackgroundImage,
-		thumbnailOverlayComponents = Flag and t or nil,
+		thumbnailOverlayComponents = Flag and T or nil,
 		titleIcon = IsPremium and ImagesModule["icons/status/premium_small"] or nil,
 		titleTextLineCount = TitleTextLineCount,
 		useMaxTitleHeight = UseMaxTitleHeight,

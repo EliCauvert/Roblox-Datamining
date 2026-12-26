@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local CryoModule = require(Parent1.Cryo)
@@ -12,13 +15,14 @@ local Emoji = Parent.Core.Emoji
 local EmojiModule = require(Emoji.Emoji)
 local EmojiModule1 = require(Emoji.Enum.Emoji)
 local GenericTextLabelModule = require(Parent.Core.Text.GenericTextLabel.GenericTextLabel)
-local config = { fluidSizing = false, maxSize = Vector2.new(10000, 10000) }
+local Config = { fluidSizing = false, maxSize = Vector2.new(10000, 10000) }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseStyleModule (copy), EmojiModule1 (copy), GetFontFromFontStyleModule (copy), GetTextSizeModule (copy), ReactModule (copy), GenericTextLabelModule (copy), EmojiModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Config (copy), UseStyleModule (copy), EmojiModule1 (copy), GetFontFromFontStyleModule (copy), GetTextSizeModule (copy), ReactModule (copy), GenericTextLabelModule (copy), EmojiModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	local UseStyleModuleResult = UseStyleModule()
 	local IsEnumValue = EmojiModule1.isEnumValue(JoinResult.emoji)
-	local BaseSize = UseStyleModule().Font.BaseSize
+	local BaseSize = UseStyleModuleResult.Font.BaseSize
 	local ColorStyle = JoinResult.colorStyle
 	local FontStyle = JoinResult.fontStyle
 	local FontFromFontStyleModule = GetFontFromFontStyleModule(FontStyle)

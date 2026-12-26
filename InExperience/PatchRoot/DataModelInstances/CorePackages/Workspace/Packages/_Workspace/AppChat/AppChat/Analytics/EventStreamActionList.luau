@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local LocalizationService = game:GetService("LocalizationService")
 local DashModule = require(Parent.Dash)
 local Enums = require(Parent.SocialLuaAnalytics).Analytics.Enums

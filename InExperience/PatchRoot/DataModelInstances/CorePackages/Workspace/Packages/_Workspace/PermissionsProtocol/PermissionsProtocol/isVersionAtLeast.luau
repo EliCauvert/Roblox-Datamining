@@ -1,13 +1,16 @@
-﻿local function parseVersion(Text: string)
-	local List = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local function parseVersion(Text: string)
+	local Numbers = {}
 	
-	for _, value in string.split(Text, ".") do
-		if string.match(value, "^%d+$") == nil then
+	for _, Value in string.split(Text, ".") do
+		if string.match(Value, "^%d+$") == nil then
 			return nil
 		end
-		table.insert(List, (tonumber(value)))
+		table.insert(Numbers, (tonumber(Value)))
 	end
-	return List
+	return Numbers
 end
 
 return function(p1, p2): boolean

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local FoundationCloudAssetsModule = require(Parent.FoundationCloudAssets)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -79,7 +82,7 @@ return function(Frame)
 		tag = "col align-x-center gap-xxlarge size-full-0 auto-y",
 		LayoutOrder = Frame.LayoutOrder,
 		sizeConstraint = {
-			MaxSize = if IsUseFormFactorResultMatch then Vector2.new(420, 1e999) else nil
+			MaxSize = if IsUseFormFactorResultMatch then Vector2.new(420, math.huge) else nil
 		},
 		testId = Frame.testId or "--moments-feed-message"
 	}, {

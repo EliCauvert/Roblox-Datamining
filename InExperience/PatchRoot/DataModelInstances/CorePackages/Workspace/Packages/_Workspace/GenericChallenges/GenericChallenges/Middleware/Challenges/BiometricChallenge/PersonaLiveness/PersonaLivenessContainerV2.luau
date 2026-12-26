@@ -1,4 +1,7 @@
-﻿local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
 local Parent = GenericChallenges.Parent
 local Players = game:GetService("Players")
 local ReactModule = require(Parent.React)
@@ -36,20 +39,20 @@ local function defaultGetLocalUserId()
 	return if LocalPlayer then LocalPlayer.UserId else nil
 end
 
-local function _(p1): string
-	return "https://ro.blox.com/Ebh5" .. "?pid=QR_code&c=liveness_onelink" .. "&is_retargeting=false" .. "&af_dp=" .. "roblox%3A%2F%2Fnavigation%2Faccount_unlock%3Fuser_id=" .. tostring(p1) .. "&deep_link_value=" .. "roblox%3A%2F%2Fnavigation%2Faccount_unlock%3Fuser_id=" .. tostring(p1)
+local function buildDeeplink(A): string --[[ Line: 82 | Recovered 1 call inlined by the compiler ]]
+	return "https://ro.blox.com/Ebh5" .. "?pid=QR_code&c=liveness_onelink" .. "&is_retargeting=false" .. "&af_dp=" .. "roblox%3A%2F%2Fnavigation%2Faccount_unlock%3Fuser_id=" .. tostring(A) .. "&deep_link_value=" .. "roblox%3A%2F%2Fnavigation%2Faccount_unlock%3Fuser_id=" .. tostring(A)
 end
 
 local function PersonaLivenessQRFlow(p1)
-	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), AppLogging (copy), RoactNetworking (copy), FFlagUseSignalsForUserAccess (copy), UseSignalStateFunction (copy), GetUserAccessStore (copy), UseSelectorFunction (copy), defaultGetLocalUserId (copy), UseLocalizationFunction (copy), ReactModule (copy), GetFFlagEnhancedPersonaLivenessEventsFunction (copy), BiometricChallengeEventModule (copy), ChallengeEventConstantsModule (copy), BiometricTypeEnum (copy), TelemetryReasonsModule (copy), PersonaLivenessV2QrPollMaxRetries (copy), PersonaLivenessV2QrPollDelaySec (copy), Loading (copy), IconSize (copy), FullscreenPageWithSafeArea (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), QRDeepLinkDialog (copy)
+	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), AppLogging (copy), RoactNetworking (copy), FFlagUseSignalsForUserAccess (copy), UseSignalStateFunction (copy), GetUserAccessStore (copy), UseSelectorFunction (copy), defaultGetLocalUserId (copy), UseLocalizationFunction (copy), ReactModule (copy), GetFFlagEnhancedPersonaLivenessEventsFunction (copy), BiometricChallengeEventModule (copy), ChallengeEventConstantsModule (copy), BiometricTypeEnum (copy), TelemetryReasonsModule (copy), PersonaLivenessV2QrPollMaxRetries (copy), PersonaLivenessV2QrPollDelaySec (copy), Loading (copy), IconSize (copy), FullscreenPageWithSafeArea (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), QRDeepLinkDialog (copy), buildDeeplink (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(AppLogging)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(RoactNetworking)
 	local UseSignalStateResult = if FFlagUseSignalsForUserAccess then UseSignalStateFunction(GetUserAccessStore(false).getUserAccessRestrictionDetail) else UseSelectorFunction(function(p2)
 		return p2.UserAccess and p2.UserAccess.restrictionDetail
 	end)
-	local v1: number = (p1.getLocalUserId or defaultGetLocalUserId)()
-	local Text = if v1 and v1 > 0 then "https://ro.blox.com/Ebh5" .. "?pid=QR_code&c=liveness_onelink" .. "&is_retargeting=false" .. "&af_dp=" .. "roblox%3A%2F%2Fnavigation%2Faccount_unlock%3Fuser_id=" .. tostring(v1) .. "&deep_link_value=" .. "roblox%3A%2F%2Fnavigation%2Faccount_unlock%3Fuser_id=" .. tostring(v1) else nil
+	local A: number = (p1.getLocalUserId or defaultGetLocalUserId)()
+	local Deeplink = if A and A > 0 then buildDeeplink(A) else nil
 	local UseLocalizationResult = UseLocalizationFunction({
 		title = "Feature.BiometricChallenge.Title.QRHandoff",
 		description = "Feature.BiometricChallenge.Content.ScanQR",
@@ -74,8 +77,6 @@ local function PersonaLivenessQRFlow(p1)
 				biometricType = BiometricTypeEnum.PersonaLiveness,
 				reason = Reason
 			})
-			
-			return
 		else
 			UseRoactServiceResult:logRobloxTelemetryEvent(BiometricChallengeEventModule, {}, {
 				context = ChallengeEventConstantsModule.ChallengeLifecycleEventConstants.ChallengeAbandoned,
@@ -101,8 +102,6 @@ local function PersonaLivenessQRFlow(p1)
 				biometricType = BiometricTypeEnum.PersonaLiveness,
 				reason = Reason
 			})
-			
-			return
 		else
 			UseRoactServiceResult:logRobloxTelemetryEvent(BiometricChallengeEventModule, {}, {
 				context = ChallengeEventConstantsModule.ChallengeLifecycleEventConstants.ChallengeInvalidated,
@@ -112,8 +111,8 @@ local function PersonaLivenessQRFlow(p1)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: Text (copy), GetFFlagEnhancedPersonaLivenessEventsFunction (upval), UseResult1 (copy), TelemetryReasonsModule (upval)
-		if not Text then
+		-- upvalues: Deeplink (copy), GetFFlagEnhancedPersonaLivenessEventsFunction (upval), UseResult1 (copy), TelemetryReasonsModule (upval)
+		if not Deeplink then
 			if GetFFlagEnhancedPersonaLivenessEventsFunction() then
 				UseResult1("MissingLocalUserId", TelemetryReasonsModule.NullUserId)
 				
@@ -121,10 +120,10 @@ local function PersonaLivenessQRFlow(p1)
 			end
 			UseResult1("MissingLocalUserId")
 		end
-	end, { Text, UseResult1 })
+	end, { Deeplink, UseResult1 })
 	ReactModule.useEffect(function()
-		-- upvalues: Text (copy), UseSignalStateResult (copy), GetFFlagEnhancedPersonaLivenessEventsFunction (upval), UseRefResult (copy), UseRoactServiceResult (copy), BiometricChallengeEventModule (upval), ChallengeEventConstantsModule (upval), p1 (copy), BiometricTypeEnum (upval), TelemetryReasonsModule (upval), UseResult (copy)
-		if not Text or UseSignalStateResult ~= nil then return end
+		-- upvalues: Deeplink (copy), UseSignalStateResult (copy), GetFFlagEnhancedPersonaLivenessEventsFunction (upval), UseRefResult (copy), UseRoactServiceResult (copy), BiometricChallengeEventModule (upval), ChallengeEventConstantsModule (upval), p1 (copy), BiometricTypeEnum (upval), TelemetryReasonsModule (upval), UseResult (copy)
+		if not Deeplink or UseSignalStateResult ~= nil then return end
 		if not GetFFlagEnhancedPersonaLivenessEventsFunction() then
 			UseResult()
 			
@@ -139,16 +138,14 @@ local function PersonaLivenessQRFlow(p1)
 				reason = TelemetryReasonsModule.QRCompleted
 			})
 			p1.onChallengeAbandoned("")
-			
-			return
 		end
 	end, {
-		UseSignalStateResult, Text, UseResult, UseRoactServiceResult, p1.challengeId,
-		p1.onChallengeAbandoned
+		UseSignalStateResult, Deeplink, UseResult, UseRoactServiceResult,
+		p1.challengeId, p1.onChallengeAbandoned
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: Text (copy), GetFFlagEnhancedPersonaLivenessEventsFunction (upval), UseRoactServiceResult (copy), BiometricChallengeEventModule (upval), ChallengeEventConstantsModule (upval), p1 (copy), BiometricTypeEnum (upval), TelemetryReasonsModule (upval), PersonaLivenessV2QrPollMaxRetries (upval), PersonaLivenessV2QrPollDelaySec (upval), UseDispatchResult (copy), UseRoactServiceResult1 (copy), UseResult1 (copy)
-		if not Text then return end
+		-- upvalues: Deeplink (copy), GetFFlagEnhancedPersonaLivenessEventsFunction (upval), UseRoactServiceResult (copy), BiometricChallengeEventModule (upval), ChallengeEventConstantsModule (upval), p1 (copy), BiometricTypeEnum (upval), TelemetryReasonsModule (upval), PersonaLivenessV2QrPollMaxRetries (upval), PersonaLivenessV2QrPollDelaySec (upval), UseDispatchResult (copy), UseRoactServiceResult1 (copy), UseResult1 (copy)
+		if not Deeplink then return end
 		if GetFFlagEnhancedPersonaLivenessEventsFunction() then
 			UseRoactServiceResult:logRobloxTelemetryEvent(BiometricChallengeEventModule, {}, {
 				context = ChallengeEventConstantsModule.ChallengeLifecycleEventConstants.ChallengeDisplayed,
@@ -184,41 +181,49 @@ local function PersonaLivenessQRFlow(p1)
 		end
 	end, {})
 	
-	return if Text then ReactModule.createElement("ScreenGui", {
-		DisplayOrder = 200,
-		IgnoreGuiInset = true,
-		ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	}, {
-		Overlay = ReactModule.createElement(FullscreenPageWithSafeArea, { includeStatusBar = false, useFullScalePage = true }, {
-			FocusNavigableSurface = ReactModule.createElement(FocusNavigableSurfaceWrapper, {
-				isIsolated = true,
-				surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.ModerationOverlay
-			}, {
-				Dialog = ReactModule.createElement(QRDeepLinkDialog, {
-					deeplink = Text,
-					title = UseLocalizationResult.title,
-					description = UseLocalizationResult.description,
-					footer = UseLocalizationResult.footer,
-					onClose = if GetFFlagEnhancedPersonaLivenessEventsFunction() then function()
-						-- upvalues: UseResult (copy), TelemetryReasonsModule (upval)
-						UseResult(TelemetryReasonsModule.QRUserAbandon)
-					end else UseResult
+	if Deeplink then
+		return ReactModule.createElement("ScreenGui", {
+			DisplayOrder = 200,
+			IgnoreGuiInset = true,
+			ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+		}, {
+			Overlay = ReactModule.createElement(FullscreenPageWithSafeArea, { includeStatusBar = false, useFullScalePage = true }, {
+				FocusNavigableSurface = ReactModule.createElement(FocusNavigableSurfaceWrapper, {
+					isIsolated = true,
+					surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.ModerationOverlay
+				}, {
+					Dialog = ReactModule.createElement(QRDeepLinkDialog, {
+						deeplink = Deeplink,
+						title = UseLocalizationResult.title,
+						description = UseLocalizationResult.description,
+						footer = UseLocalizationResult.footer,
+						onClose = if GetFFlagEnhancedPersonaLivenessEventsFunction() then function()
+							-- upvalues: UseResult (copy), TelemetryReasonsModule (upval)
+							UseResult(TelemetryReasonsModule.QRUserAbandon)
+						end else UseResult
+					})
 				})
 			})
 		})
-	}) else ReactModule.createElement(Loading, {
-		size = IconSize.Medium,
-		Position = UDim2.fromScale(0.5, 0.5),
-		AnchorPoint = Vector2.new(0.5, 0.5)
-	})
+	else
+		return ReactModule.createElement(Loading, {
+			size = IconSize.Medium,
+			Position = UDim2.fromScale(0.5, 0.5),
+			AnchorPoint = Vector2.new(0.5, 0.5)
+		})
+	end
 end
 
 return function(p2)
 	-- upvalues: PersonaLivenessServiceWrapperModule (copy), ReactModule (copy), PersonaLivenessContainerModule (copy), PersonaLivenessQRFlow (copy)
-	return if PersonaLivenessServiceWrapperModule.isAvailable() then ReactModule.createElement(PersonaLivenessContainerModule, {
-		challengeId = p2.challengeId,
-		onChallengeCompleted = p2.onChallengeCompleted,
-		onChallengeAbandoned = p2.onChallengeAbandoned,
-		onChallengeFailed = p2.onChallengeFailed
-	}) else ReactModule.createElement(PersonaLivenessQRFlow, p2)
+	if PersonaLivenessServiceWrapperModule.isAvailable() then
+		return ReactModule.createElement(PersonaLivenessContainerModule, {
+			challengeId = p2.challengeId,
+			onChallengeCompleted = p2.onChallengeCompleted,
+			onChallengeAbandoned = p2.onChallengeAbandoned,
+			onChallengeFailed = p2.onChallengeFailed
+		})
+	else
+		return ReactModule.createElement(PersonaLivenessQRFlow, p2)
+	end
 end

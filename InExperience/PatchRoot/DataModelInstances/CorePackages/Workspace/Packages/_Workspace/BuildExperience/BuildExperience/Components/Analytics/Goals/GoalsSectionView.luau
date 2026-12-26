@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local View = require(Parent.Foundation).View
@@ -14,19 +17,19 @@ return function(p1)
 	local TestId = p1.testId or "GoalsSection"
 	local Elements = {}
 	
-	for _, entry in p1.entries do
-		local Goal = entry.goal
+	for _, Entry in p1.entries do
+		local Goal = Entry.goal
 		Elements[Goal.id] = ReactModule.createElement(GoalCardModule, {
 			onOpenChat = if FFlagBuildAnalyticsFunnelTrackingCTAModule then p1.onOpenChat else nil,
-			onActivated = entry.onActivated,
+			onActivated = Entry.onActivated,
 			goal = Goal,
 			universeId = p1.universeId,
 			window = p1.window,
 			latestByMetric = p1.latestByMetric,
 			metadataStatus = p1.metadataStatus,
-			isLocked = entry.isLocked,
+			isLocked = Entry.isLocked,
 			lockedActions = p1.lockedActions,
-			layoutOrder = entry.layoutOrder,
+			layoutOrder = Entry.layoutOrder,
 			testId = `{TestId}.{Goal.id}`
 		})
 	end

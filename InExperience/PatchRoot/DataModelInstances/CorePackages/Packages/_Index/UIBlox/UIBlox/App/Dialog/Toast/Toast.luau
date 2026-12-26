@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -83,8 +86,6 @@ function Toast.init(p1)
 		
 		if p1.state.currentState == AnimationStateModule.Appearing and Duration and Duration <= 0 then
 			p1.stateTable.events.AutoDismiss()
-			
-			return
 		else
 			p1.stateTable.events.AnimationComplete()
 		end
@@ -95,8 +96,6 @@ function Toast.init(p1)
 		if p1.state.context.activated then
 			if p1.currentToastContent.onActivated then
 				p1.currentToastContent.onActivated()
-				
-				return
 			end
 		elseif p1.currentToastContent.onDismissed then
 			p1.currentToastContent.onDismissed()

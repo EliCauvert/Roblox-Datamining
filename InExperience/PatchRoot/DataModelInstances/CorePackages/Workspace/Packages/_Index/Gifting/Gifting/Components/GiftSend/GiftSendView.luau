@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Gifting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script:FindFirstAncestor("Gifting").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local GiftAllowanceViewModule = require(script.Parent.Parent.GiftAllowance.GiftAllowanceView)
@@ -13,29 +16,30 @@ return ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), GiftStateViewModule (copy), View (copy), GiftAllowanceViewModule (copy), UserInfoPanelViewModule (copy), Button (copy), ButtonVariant (copy), GiftSheetLayoutViewModule (copy)
 	local Allowance = p1.allowance
 	local SavingsPresentation = p1.savingsPresentation
+	local Element = if p1.state then ReactModule.createElement(GiftStateViewModule, p1.state) else ReactModule.createElement(View, { tag = "col gap-medium size-full-0 auto-y" }, {
+		Allowance = if Allowance then ReactModule.createElement(View, { tag = "col size-full-0 auto-y", LayoutOrder = 1 }, {
+			Panel = ReactModule.createElement(GiftAllowanceViewModule, Allowance)
+		}) else nil,
+		UserInfo = ReactModule.createElement(View, { tag = "col size-full-0 auto-y", LayoutOrder = 2 }, {
+			Panel = ReactModule.createElement(UserInfoPanelViewModule, p1.userInfoProps)
+		}),
+		GiftPresentation = ReactModule.createElement(View, {
+			tag = "col size-full-0 auto-y",
+			testId = "gift-send-presentation",
+			LayoutOrder = 3
+		}, p1.giftPresentation),
+		Savings = if SavingsPresentation then ReactModule.createElement(View, {
+			tag = "col size-full-0 auto-y padding-top-small",
+			testId = "gift-send-savings",
+			LayoutOrder = 4
+		}, SavingsPresentation) else nil
+	})
 	
 	return ReactModule.createElement(GiftSheetLayoutViewModule, {
 		isOpen = p1.isOpen,
 		titleText = p1.titleText,
 		onBack = p1.onBack,
-		content = if p1.state then ReactModule.createElement(GiftStateViewModule, p1.state) else ReactModule.createElement(View, { tag = "col gap-medium size-full-0 auto-y" }, {
-			Allowance = if Allowance then ReactModule.createElement(View, { tag = "col size-full-0 auto-y", LayoutOrder = 1 }, {
-				Panel = ReactModule.createElement(GiftAllowanceViewModule, Allowance)
-			}) else nil,
-			UserInfo = ReactModule.createElement(View, { tag = "col size-full-0 auto-y", LayoutOrder = 2 }, {
-				Panel = ReactModule.createElement(UserInfoPanelViewModule, p1.userInfoProps)
-			}),
-			GiftPresentation = ReactModule.createElement(View, {
-				tag = "col size-full-0 auto-y",
-				testId = "gift-send-presentation",
-				LayoutOrder = 3
-			}, p1.giftPresentation),
-			Savings = if SavingsPresentation then ReactModule.createElement(View, {
-				tag = "col size-full-0 auto-y padding-top-small",
-				testId = "gift-send-savings",
-				LayoutOrder = 4
-			}, SavingsPresentation) else nil
-		}),
+		content = Element,
 		actions = if p1.state then nil else ReactModule.createElement(Button, {
 			testId = "gift-send-buy",
 			text = p1.buyLabel,

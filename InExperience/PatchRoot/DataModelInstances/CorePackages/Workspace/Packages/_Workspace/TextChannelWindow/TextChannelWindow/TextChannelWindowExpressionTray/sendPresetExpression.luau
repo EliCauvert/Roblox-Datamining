@@ -1,4 +1,7 @@
-﻿local LoggerModule = require(script:FindFirstAncestor("TextChannelWindow").Logger)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local LoggerModule = require(script:FindFirstAncestor("TextChannelWindow").Logger)
 local SendPresetModule = require(script.Parent.sendPreset)
 
 return function(p1, p2): boolean

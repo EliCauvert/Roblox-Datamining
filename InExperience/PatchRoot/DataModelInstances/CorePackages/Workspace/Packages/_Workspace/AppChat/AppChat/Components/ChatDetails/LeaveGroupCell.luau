@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -7,7 +10,7 @@ local IconWithTextCellModule = require(AppChat.Components.Cells.IconWithTextCell
 local RoactFitComponents = require(Parent.LuaSocialLibrariesDeps).RoactFitComponents
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
-local config = {
+local Config = {
 	leaveGroupText = "leaveGroupText",
 	onActivated = nil,
 	iconImage = nil,
@@ -19,8 +22,8 @@ local config = {
 }
 
 function LeaveGroupCell(p1)
-	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), RoactFitComponents (copy), IconWithTextCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Config (copy), ReactModule (copy), RoactFitComponents (copy), IconWithTextCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Config, p1)
 	
 	return ReactModule.createElement(RoactFitComponents.FitFrameVertical, {
 		BackgroundTransparency = 1,

@@ -1,7 +1,12 @@
-﻿local GameInvite = script:FindFirstAncestor("GameInvite")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local GameInvite = script:FindFirstAncestor("GameInvite")
+local Components = GameInvite.Components
+local Context = GameInvite.Context
 local ReactModule = require(GameInvite.Parent.React)
-local GameInviteContextProviderModule = require(GameInvite.Context.GameInviteContextProvider)
-local GameInviteContentModule = require(GameInvite.Components.GameInviteContent)
+local GameInviteContextProviderModule = require(Context.GameInviteContextProvider)
+local GameInviteContentModule = require(Components.GameInviteContent)
 local _ = require(GameInvite.gameInviteModalType)
 
 return function(p1)

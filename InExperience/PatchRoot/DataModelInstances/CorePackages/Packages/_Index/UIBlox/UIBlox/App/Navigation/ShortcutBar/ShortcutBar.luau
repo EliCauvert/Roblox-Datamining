@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
@@ -16,8 +19,8 @@ local ShortcutModule = require(script.Parent.Shortcut)
 local UseInputTypeModule = require(Parent1.Utility.useInputType)
 local UtilitiesModule = require(Parent.Utilities)
 local _ = require(Parent1.Enums.InputType)
-local config = { dampingRatio = 2, frequency = 3 }
-local config1 = {
+local Config = { dampingRatio = 2, frequency = 3 }
+local Config1 = {
 	spacingTop = 12,
 	spacingTrailing = 30,
 	spacingBottom = 12,
@@ -29,8 +32,8 @@ local config1 = {
 }
 
 return function(p1)
-	-- upvalues: Object (copy), config1 (copy), UseStyleModule (copy), FoundationModule (copy), UIBloxConfigModule (copy), ReactModule (copy), UseInputTypeModule (copy), ReactOtterModule (copy), UseDelayedActionHandlerFunction (copy), config (copy), UtilitiesModule (copy), UseEventConnectionFunction (copy), UserInputService (copy), ShortcutModule (copy)
-	local AssignResult = Object.assign({}, config1, p1)
+	-- upvalues: Object (copy), Config1 (copy), UseStyleModule (copy), FoundationModule (copy), UIBloxConfigModule (copy), ReactModule (copy), UseInputTypeModule (copy), ReactOtterModule (copy), UseDelayedActionHandlerFunction (copy), Config (copy), UtilitiesModule (copy), UseEventConnectionFunction (copy), UserInputService (copy), ShortcutModule (copy)
+	local AssignResult = Object.assign({}, Config1, p1)
 	local UseStyleModuleResult = UseStyleModule()
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local SpacingTop = nil
@@ -50,7 +53,7 @@ return function(p1)
 		ItemIconLabelGap = p1.itemIconLabelGap or UseTokensResult.Gap.XSmall
 		ActionTextSpacingLeading = p1.actionTextSpacingLeading or UseTokensResult.Padding.Small
 	end
-	local config2 = {
+	local Data = {
 		UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0.5, 0) }),
 		Padding = ReactModule.createElement("UIPadding", {
 			PaddingTop = UDim.new(0, SpacingTop or AssignResult.spacingTop),
@@ -68,14 +71,14 @@ return function(p1)
 	local UseInputTypeModuleResult = UseInputTypeModule()
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
 	local UseDelayedActionHandlerResult = UseDelayedActionHandlerFunction(if AssignResult.transitionDelaySeconds then AssignResult.transitionDelaySeconds else 0, 0.1, function()
-		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval)
-		UseAnimatedBindingResult2(ReactOtterModule.spring(0, config))
+		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config (upval)
+		UseAnimatedBindingResult2(ReactOtterModule.spring(0, Config))
 	end)
 	
 	local function onInputChanged()
-		-- upvalues: AssignResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval), UseDelayedActionHandlerResult (copy)
+		-- upvalues: AssignResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config (upval), UseDelayedActionHandlerResult (copy)
 		if AssignResult.transitionDelaySeconds then
-			UseAnimatedBindingResult2(ReactOtterModule.spring(1, config))
+			UseAnimatedBindingResult2(ReactOtterModule.spring(1, Config))
 			UseDelayedActionHandlerResult()
 		end
 	end
@@ -88,7 +91,7 @@ return function(p1)
 	end, { UseInputTypeModuleResult, AssignResult.items })
 	
 	for Index, PublicProps in ipairs(UseStateResult) do
-		config2["Item" .. tostring(Index)] = ReactModule.createElement(ShortcutModule, {
+		Data["Item" .. tostring(Index)] = ReactModule.createElement(ShortcutModule, {
 			index = Index,
 			iconLabelGap = ItemIconLabelGap or AssignResult.itemIconLabelGap,
 			actionTextSpacingLeading = ActionTextSpacingLeading or AssignResult.actionTextSpacingLeading,
@@ -111,7 +114,7 @@ return function(p1)
 				BackgroundColor3 = OverMedia0.Color3,
 				BackgroundTransparency = OverMedia0.Transparency,
 				AutomaticSize = Enum.AutomaticSize.XY
-			}, config2)
+			}, Data)
 		})
 	else
 		return nil

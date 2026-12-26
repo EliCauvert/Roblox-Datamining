@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local Players = game:GetService("Players")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
@@ -57,8 +60,6 @@ function Module:DisablePlayerMovement()
 		ContextActionService:BindCoreActionAtPriority("AvatarContextMenuStopInput", function(_, UserInputState)
 			return if UserInputState == Enum.UserInputState.End then Enum.ContextActionResult.Pass else Enum.ContextActionResult.Sink
 		end, false, Enum.ContextActionPriority.Low.Value, Enum.PlayerActions.CharacterForward, Enum.PlayerActions.CharacterBackward, Enum.PlayerActions.CharacterLeft, Enum.PlayerActions.CharacterRight, Enum.PlayerActions.CharacterJump, Enum.UserInputType.Gamepad1, Enum.UserInputType.Gamepad2, Enum.UserInputType.Gamepad3, Enum.UserInputType.Gamepad4)
-		
-		return
 	end
 end
 
@@ -67,8 +68,6 @@ function Module:EnablePlayerMovement()
 	if not Flag then
 		Flag = true
 		ContextActionService:UnbindCoreAction("AvatarContextMenuStopInput")
-		
-		return
 	end
 end
 
@@ -82,27 +81,26 @@ function Module:GetFriendStatus(Player)
 	return if Success then Result else Enum.FriendStatus.NotFriend
 end
 
-local t = {}
+local T = {}
 coroutine.wrap(function()
-	-- upvalues: RobloxReplicatedStorage (copy), t (copy)
-	RobloxReplicatedStorage:WaitForChild("CanChatWith", 1e999).OnClientEvent:Connect(function(...)
-		-- upvalues: t (upval)
-		local list = { ... }
+	-- upvalues: RobloxReplicatedStorage (copy), T (copy)
+	RobloxReplicatedStorage:WaitForChild("CanChatWith", math.huge).OnClientEvent:Connect(function(...)
+		-- upvalues: T (upval)
+		local List = { ... }
 		
-		if #list == 1 then
-			for i, value in pairs(list[1]) do
-				t[i] = value
+		if #List == 1 then
+			for i, Value in pairs(List[1]) do
+				T[i] = Value
 			end
-			return
-		elseif #list == 2 then
-			t[list[1]] = list[2]
+		elseif #List == 2 then
+			T[List[1]] = List[2]
 		end
 	end)
 end)()
 
 function Module:GetCanChatWith(Player: Player)
-	-- upvalues: BlockingUtilityModule (copy), t (copy)
-	return not BlockingUtilityModule:IsPlayerBlockedByUserId(Player.UserId) and (t[Player.UserId] == nil or t[Player.UserId])
+	-- upvalues: BlockingUtilityModule (copy), T (copy)
+	return not BlockingUtilityModule:IsPlayerBlockedByUserId(Player.UserId) and (T[Player.UserId] == nil or T[Player.UserId])
 end
 
 local Image = Instance.new("ImageLabel")
@@ -138,65 +136,58 @@ local function MakeDefaultButton(Name, Size, Callback, p1)
 			Callback(UserInputService:GetLastInputType())
 		end)
 	end
-	local function _(Input): boolean
+	local function isPointerInput(Input): boolean --[[ Line: 188 | Recovered 2 calls inlined by the compiler ]]
 		return Input.UserInputType == Enum.UserInputType.MouseMovement or Input.UserInputType == Enum.UserInputType.Touch
 	end
 	
-	local _ = function()
+	local function selectButton() --[[ Line: 192 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: ImageButton (copy), p1 (copy)
 		ImageButton.BackgroundColor3 = p1.ButtonHoverColor
 		ImageButton.BackgroundTransparency = p1.ButtonHoverTransparency
 	end
 	
-	local _ = function()
+	local function deselectButton() --[[ Line: 197 | Recovered 4 calls inlined by the compiler ]]
 		-- upvalues: ImageButton (copy), p1 (copy)
 		ImageButton.BackgroundColor3 = p1.ButtonColor
 		ImageButton.BackgroundTransparency = p1.ButtonTransparency
 	end
 	
 	ImageButton.InputBegan:Connect(function(Input)
-		-- upvalues: ImageButton (copy), p1 (copy)
-		if ImageButton.Selectable and (Input.UserInputType == Enum.UserInputType.MouseMovement or Input.UserInputType == Enum.UserInputType.Touch) then
-			ImageButton.BackgroundColor3 = p1.ButtonHoverColor
-			ImageButton.BackgroundTransparency = p1.ButtonHoverTransparency
+		-- upvalues: ImageButton (copy), p1 (copy), selectButton (copy), isPointerInput (copy), deselectButton (copy)
+		if ImageButton.Selectable and isPointerInput(Input) then
+			selectButton()
 			Input:GetPropertyChangedSignal("UserInputState"):connect(function()
-				-- upvalues: Input (copy), ImageButton (upval), p1 (upval)
+				-- upvalues: Input (copy), ImageButton (upval), p1 (upval), deselectButton (upval)
 				if Input.UserInputState == Enum.UserInputState.End then
-					ImageButton.BackgroundColor3 = p1.ButtonColor
-					ImageButton.BackgroundTransparency = p1.ButtonTransparency
+					deselectButton()
 				end
 			end)
 		end
 	end)
 	ImageButton.InputEnded:Connect(function(Input)
-		-- upvalues: ImageButton (copy), GuiService (upval), p1 (copy)
-		if ImageButton.Selectable and GuiService.SelectedCoreObject ~= ImageButton and (Input.UserInputType == Enum.UserInputType.MouseMovement or Input.UserInputType == Enum.UserInputType.Touch) then
-			ImageButton.BackgroundColor3 = p1.ButtonColor
-			ImageButton.BackgroundTransparency = p1.ButtonTransparency
+		-- upvalues: ImageButton (copy), GuiService (upval), p1 (copy), deselectButton (copy), isPointerInput (copy)
+		if ImageButton.Selectable and GuiService.SelectedCoreObject ~= ImageButton and isPointerInput(Input) then
+			deselectButton()
 		end
 	end)
 	ImageButton.SelectionGained:Connect(function()
-		-- upvalues: ImageButton (copy), p1 (copy)
-		ImageButton.BackgroundColor3 = p1.ButtonHoverColor
-		ImageButton.BackgroundTransparency = p1.ButtonHoverTransparency
+		-- upvalues: ImageButton (copy), p1 (copy), selectButton (copy)
+		selectButton()
 	end)
 	ImageButton.SelectionLost:Connect(function()
-		-- upvalues: ImageButton (copy), p1 (copy)
-		ImageButton.BackgroundColor3 = p1.ButtonColor
-		ImageButton.BackgroundTransparency = p1.ButtonTransparency
+		-- upvalues: ImageButton (copy), p1 (copy), deselectButton (copy)
+		deselectButton()
 	end)
 	local _ = GuiService.Changed:Connect(function(p2)
-		-- upvalues: GuiService (upval), ImageButton (copy), p1 (copy)
+		-- upvalues: GuiService (upval), ImageButton (copy), p1 (copy), deselectButton (copy), selectButton (copy)
 		if p2 ~= "SelectedCoreObject" then return end
 		if GuiService.SelectedCoreObject == nil or GuiService.SelectedCoreObject ~= ImageButton then
-			ImageButton.BackgroundColor3 = p1.ButtonColor
-			ImageButton.BackgroundTransparency = p1.ButtonTransparency
+			deselectButton()
 			
 			return
 		end
 		if ImageButton.Selectable then
-			ImageButton.BackgroundColor3 = p1.ButtonHoverColor
-			ImageButton.BackgroundTransparency = p1.ButtonHoverTransparency
+			selectButton()
 		end
 	end)
 	
@@ -214,7 +205,7 @@ local function getViewportSize()
 	return workspace.CurrentCamera.ViewportSize
 end
 
-local function _(): boolean
+local function isSmallTouchScreen(): boolean --[[ Line: 257 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: getViewportSize (copy), UserInputService (copy)
 	local ViewportSize = getViewportSize()
 	
@@ -222,7 +213,7 @@ local function _(): boolean
 end
 
 function Module:MakeStyledButton(Name, Text, Size, p1, p2)
-	-- upvalues: MakeDefaultButton (copy), getViewportSize (copy), UserInputService (copy), IsTenFootInterfaceFunction (copy)
+	-- upvalues: MakeDefaultButton (copy), getViewportSize (copy), UserInputService (copy), IsTenFootInterfaceFunction (copy), isSmallTouchScreen (copy)
 	local DefaultButton = MakeDefaultButton(Name, Size, p1, p2)
 	local Label = Instance.new("TextLabel")
 	Label.Name = Name .. "TextLabel"
@@ -234,9 +225,8 @@ function Module:MakeStyledButton(Name, Text, Size, p1, p2)
 	Label.TextYAlignment = Enum.TextYAlignment.Center
 	Label.Font = p2.Font
 	Label.TextSize = 24 * p2.TextScale
-	local ViewportSize = getViewportSize()
 	
-	if UserInputService.TouchEnabled and (ViewportSize.Y < 500 or ViewportSize.X < 700) then
+	if isSmallTouchScreen() then
 		Label.TextSize = 18 * p2.TextScale
 	elseif IsTenFootInterfaceFunction() then
 		Label.TextSize = 36 * p2.TextScale

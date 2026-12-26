@@ -1,4 +1,7 @@
-﻿local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.7ms ]]
+
+local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local Parent = PhoneUpsell.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -20,7 +23,7 @@ local LinkButton = UIBloxModule.App.Button.LinkButton
 local MergePropsModule = require(PhoneUpsell.Utils.mergeProps)
 local FFlagHomePhoneVerificationUpsellNewCopy = require(Parent.SharedFlags).FFlagHomePhoneVerificationUpsellNewCopy
 local FFlagPhoneUpsellFocusNavigationModule = require(PhoneUpsell.Flags.FFlagPhoneUpsellFocusNavigation)
-local config = {
+local Data = {
 	alwaysShowLegalText = false,
 	requireLegalTextCheckbox = false,
 	buttonKey = "Feature.VerificationUpsell.Action.Continue",
@@ -51,29 +54,29 @@ local function getButtonStackProps(Text, OnActivated, IsDisabled, Text1, OnActiv
 			}
 		})
 	end
-	local config = {
+	local Data = {
 		buttonHeight = 48,
 		forcedFillDirection = Enum.FillDirection.Vertical,
 		buttons = Buttons
 	}
 	
 	if p1 then
-		config.disableRoactGamepadButtonSelection = true
+		Data.disableRoactGamepadButtonSelection = true
 		Buttons[#Buttons].props.NextSelectionUp = p1.NextSelectionUp
 	end
-	return config
+	return Data
 end
 
 return function(p1)
-	-- upvalues: MergePropsModule (copy), config (copy), ReactModule (copy), GetPartialPageModalMiddleContentWidthFunction (copy), FFlagHomePhoneVerificationUpsellNewCopy (copy), WithStyleFunction (copy), WithLocalizationFunction (copy), ScrollablePartialPageModal1 (copy), getButtonStackProps (copy), FFlagPhoneUpsellFocusNavigationModule (copy), NormalizeFontFaceFunction (copy), TextBoxStateWrapper (copy), PhoneNumberTextBox (copy), Text (copy), Checkbox (copy), LinkButton (copy)
-	local MergePropsModuleResult = MergePropsModule(config, p1)
+	-- upvalues: MergePropsModule (copy), Data (copy), ReactModule (copy), GetPartialPageModalMiddleContentWidthFunction (copy), FFlagHomePhoneVerificationUpsellNewCopy (copy), WithStyleFunction (copy), WithLocalizationFunction (copy), ScrollablePartialPageModal1 (copy), getButtonStackProps (copy), FFlagPhoneUpsellFocusNavigationModule (copy), NormalizeFontFaceFunction (copy), TextBoxStateWrapper (copy), PhoneNumberTextBox (copy), Text (copy), Checkbox (copy), LinkButton (copy)
+	local MergePropsModuleResult = MergePropsModule(Data, p1)
 	
 	local function noOp() end
 	
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseRefResult = ReactModule.useRef(nil)
 	local PartialPageModalMiddleContentWidth = GetPartialPageModalMiddleContentWidthFunction(MergePropsModuleResult.screenSize.X)
-	local config1 = {
+	local Data1 = {
 		phoneNumberKey = "Feature.VerificationUpsell.Label.PhoneNumber",
 		phonePrivacyDisclaimerKey = "Feature.VerificationUpsell.Description.PhoneNumberNeverPublic",
 		termsOfUseKey = "Feature.VerificationUpsell.Action.TermsOfUse",
@@ -86,11 +89,11 @@ return function(p1)
 	}
 	
 	if MergePropsModuleResult.extraButtonKey and MergePropsModuleResult.extraButtonKey ~= "" then
-		config1.extraButtonKey = MergePropsModuleResult.extraButtonKey
+		Data1.extraButtonKey = MergePropsModuleResult.extraButtonKey
 	end
 	return WithStyleFunction(function(p2)
-		-- upvalues: WithLocalizationFunction (upval), config1 (copy), MergePropsModuleResult (copy), UseStateResult (copy), ReactModule (upval), ScrollablePartialPageModal1 (upval), getButtonStackProps (upval), FFlagPhoneUpsellFocusNavigationModule (upval), UseRefResult (copy), NormalizeFontFaceFunction (upval), PartialPageModalMiddleContentWidth (copy), TextBoxStateWrapper (upval), PhoneNumberTextBox (upval), noOp (copy), FFlagHomePhoneVerificationUpsellNewCopy (upval), Text (upval), Checkbox (upval), UseStateResult2 (copy), LinkButton (upval)
-		return WithLocalizationFunction(config1)(function(p3)
+		-- upvalues: WithLocalizationFunction (upval), Data1 (copy), MergePropsModuleResult (copy), UseStateResult (copy), ReactModule (upval), ScrollablePartialPageModal1 (upval), getButtonStackProps (upval), FFlagPhoneUpsellFocusNavigationModule (upval), UseRefResult (copy), NormalizeFontFaceFunction (upval), PartialPageModalMiddleContentWidth (copy), TextBoxStateWrapper (upval), PhoneNumberTextBox (upval), noOp (copy), FFlagHomePhoneVerificationUpsellNewCopy (upval), Text (upval), Checkbox (upval), UseStateResult2 (copy), LinkButton (upval)
+		return WithLocalizationFunction(Data1)(function(p3)
 			-- upvalues: p2 (copy), MergePropsModuleResult (upval), UseStateResult (upval), ReactModule (upval), ScrollablePartialPageModal1 (upval), getButtonStackProps (upval), FFlagPhoneUpsellFocusNavigationModule (upval), UseRefResult (upval), NormalizeFontFaceFunction (upval), PartialPageModalMiddleContentWidth (upval), TextBoxStateWrapper (upval), PhoneNumberTextBox (upval), noOp (upval), FFlagHomePhoneVerificationUpsellNewCopy (upval), Text (upval), Checkbox (upval), UseStateResult2 (upval), LinkButton (upval)
 			local BaseSize = p2.Font.BaseSize
 			local RelativeSize = p2.Font.CaptionHeader.RelativeSize

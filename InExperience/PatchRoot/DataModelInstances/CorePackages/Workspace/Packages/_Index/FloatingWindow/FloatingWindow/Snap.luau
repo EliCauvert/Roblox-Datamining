@@ -1,9 +1,12 @@
-﻿local BehaviorsModule = require(script.Parent.Behaviors)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local BehaviorsModule = require(script.Parent.Behaviors)
 local _ = require(script.Parent.Corner)
 local GeometryModule = require(script.Parent.Geometry)
 local _ = require(script.Parent.Stash)
 
-local function _(Center, p1)
+local function freeSpot(Center, p1)
 	-- upvalues: GeometryModule (copy)
 	return {
 		center = Center,
@@ -11,7 +14,7 @@ local function _(Center, p1)
 	}
 end
 
-local _ = function(Corner, p1, p2)
+local function cornerSpot(Corner, p1, p2)
 	-- upvalues: GeometryModule (copy)
 	return {
 		center = GeometryModule.cornerTarget(p1, p2, Corner),
@@ -20,7 +23,7 @@ local _ = function(Corner, p1, p2)
 	}
 end
 
-local _ = function(p1)
+local function cornerFor(p1) --[[ Line: 31 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: GeometryModule (copy)
 	return p1.dock.corner or GeometryModule.nearestCorner(p1.center, p1.boundsSize)
 end
@@ -50,8 +53,8 @@ return {
 	[BehaviorsModule.CornerDock] = {
 		animateRelease = true,
 		release = function(p1)
-			-- upvalues: GeometryModule (copy)
-			local FixedAxisCornerResult = GeometryModule.fixedAxisCorner(p1.center, p1.boundsSize, p1.windowSize, p1.dock.corner or GeometryModule.nearestCorner(p1.center, p1.boundsSize))
+			-- upvalues: GeometryModule (copy), cornerFor (copy)
+			local FixedAxisCornerResult = GeometryModule.fixedAxisCorner(p1.center, p1.boundsSize, p1.windowSize, cornerFor(p1))
 			
 			return {
 				center = GeometryModule.cornerTarget(p1.boundsSize, p1.windowSize, FixedAxisCornerResult),
@@ -60,13 +63,13 @@ return {
 			}
 		end,
 		rest = function(p1)
-			-- upvalues: GeometryModule (copy)
-			local Corner = p1.dock.corner or GeometryModule.nearestCorner(p1.center, p1.boundsSize)
+			-- upvalues: GeometryModule (copy), cornerFor (copy)
+			local CornerForResult = cornerFor(p1)
 			
 			return {
-				center = GeometryModule.cornerTarget(p1.boundsSize, p1.windowSize, Corner),
-				corner = Corner,
-				normalizedPosition = GeometryModule.normalizedCornerPosition(Corner)
+				center = GeometryModule.cornerTarget(p1.boundsSize, p1.windowSize, CornerForResult),
+				corner = CornerForResult,
+				normalizedPosition = GeometryModule.normalizedCornerPosition(CornerForResult)
 			}
 		end
 	}

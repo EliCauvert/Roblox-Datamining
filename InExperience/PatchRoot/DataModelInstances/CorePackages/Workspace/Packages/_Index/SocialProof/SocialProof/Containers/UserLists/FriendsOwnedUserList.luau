@@ -1,4 +1,7 @@
-﻿local SocialProof = script:FindFirstAncestor("SocialProof")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local SocialProof = script:FindFirstAncestor("SocialProof")
 local Parent = SocialProof.Parent
 local ReactModule = require(Parent.React)
 local UseEntityConnectionsPaginationModule = require(SocialProof.Hooks.useEntityConnectionsPagination)
@@ -15,19 +18,19 @@ local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3D
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local ConstantsModule = require(SocialProof.Common.Constants)
-local config = {
+local Config = {
 	position = UDim2.fromScale(0.6, 0),
 	size = UDim2.fromScale(0.4, 1),
 	anchorPoint = Vector2.new(0, 0)
 }
-local config1 = {
+local Config1 = {
 	position = UDim2.fromScale(0.5, 0),
 	size = UDim2.new(0, 640, 1, 0),
 	anchorPoint = Vector2.new(0.5, 0)
 }
 
 return function(_)
-	-- upvalues: UseDispatchFunction (copy), UseNavigationPropsFunction (copy), UseEntityConnectionsPaginationModule (copy), EnumsModule (copy), ReactModule (copy), config1 (copy), config (copy), AppPage (copy), ConstantsModule (copy), FFlagUserListUseSheet (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), NavigateDownFunction (copy), UseLocalizationFunction (copy), UserListSheetModule (copy), UserListViewAdaptor (copy)
+	-- upvalues: UseDispatchFunction (copy), UseNavigationPropsFunction (copy), UseEntityConnectionsPaginationModule (copy), EnumsModule (copy), ReactModule (copy), Config1 (copy), Config (copy), AppPage (copy), ConstantsModule (copy), FFlagUserListUseSheet (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), NavigateDownFunction (copy), UseLocalizationFunction (copy), UserListSheetModule (copy), UserListViewAdaptor (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationPropsResult = UseNavigationPropsFunction(function(_, p1)
 		return {
@@ -43,8 +46,8 @@ return function(_)
 		connectionType = EnumsModule.ConnectionType.Friend
 	})
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseNavigationPropsResult (copy), config1 (upval), config (upval)
-		return if UseNavigationPropsResult.source == "profile" then config1 else config
+		-- upvalues: UseNavigationPropsResult (copy), Config1 (upval), Config (upval)
+		return if UseNavigationPropsResult.source == "profile" then Config1 else Config
 	end, { UseNavigationPropsResult.source })
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseEntityConnectionsPaginationModuleResult (copy)
@@ -58,7 +61,7 @@ return function(_)
 	})
 	local UseResult1 = ReactModule.useCallback(function(Detail)
 		-- upvalues: AppPage (upval), ConstantsModule (upval), FFlagUserListUseSheet (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateBackFunction (upval), NavigateDownFunction (upval)
-		local config = {
+		local Data = {
 			name = AppPage.ProfilePlatform,
 			detail = Detail,
 			extraProps = {
@@ -70,21 +73,15 @@ return function(_)
 		if FFlagUserListUseSheet then
 			if FFlagSignalsNavP3Dispatch then
 				NavigationCommands.back(true)
-				NavigationCommands.down(NavigationCommands.fromLegacyPage(config), true)
-				
-				return
+				NavigationCommands.down(NavigationCommands.fromLegacyPage(Data), true)
 			else
 				UseDispatchResult(NavigateBackFunction(true))
-				UseDispatchResult(NavigateDownFunction(config, true))
-				
-				return
+				UseDispatchResult(NavigateDownFunction(Data, true))
 			end
 		elseif FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-			
-			return
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			UseDispatchResult(NavigateDownFunction(config))
+			UseDispatchResult(NavigateDownFunction(Data))
 		end
 	end, { UseDispatchResult })
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -96,19 +93,25 @@ return function(_)
 	})
 	local SingleConnectionOwns = if UseEntityConnectionsPaginationModuleResult.totalConnections == 1 then UseLocalizationResult.singleConnectionOwns else UseLocalizationResult.connectionsOwn
 	
-	return if UseEntityConnectionsPaginationModuleResult.totalConnections == 0 then nil elseif FFlagUserListUseSheet then ReactModule.createElement(UserListSheetModule, {
-		users = UseEntityConnectionsPaginationModuleResult.userIds,
-		title = SingleConnectionOwns,
-		onLoadMore = UseResult,
-		onUserSelected = UseResult1,
-		hasMore = UseEntityConnectionsPaginationModuleResult.hasMore
-	}) else ReactModule.createElement(UserListViewAdaptor, {
-		users = UseEntityConnectionsPaginationModuleResult.userIds,
-		title = SingleConnectionOwns,
-		totalCount = UseEntityConnectionsPaginationModuleResult.totalConnections,
-		onLoadMore = UseResult,
-		onUserSelected = UseResult1,
-		hasMore = UseEntityConnectionsPaginationModuleResult.hasMore,
-		wideModePeekViewLayout = UseMemoResult
-	})
+	if UseEntityConnectionsPaginationModuleResult.totalConnections == 0 then
+		return nil
+	elseif FFlagUserListUseSheet then
+		return ReactModule.createElement(UserListSheetModule, {
+			users = UseEntityConnectionsPaginationModuleResult.userIds,
+			title = SingleConnectionOwns,
+			onLoadMore = UseResult,
+			onUserSelected = UseResult1,
+			hasMore = UseEntityConnectionsPaginationModuleResult.hasMore
+		})
+	else
+		return ReactModule.createElement(UserListViewAdaptor, {
+			users = UseEntityConnectionsPaginationModuleResult.userIds,
+			title = SingleConnectionOwns,
+			totalCount = UseEntityConnectionsPaginationModuleResult.totalConnections,
+			onLoadMore = UseResult,
+			onUserSelected = UseResult1,
+			hasMore = UseEntityConnectionsPaginationModuleResult.hasMore,
+			wideModePeekViewLayout = UseMemoResult
+		})
+	end
 end

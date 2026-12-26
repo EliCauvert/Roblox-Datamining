@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local RunService = game:GetService("RunService")
 local Parent = script:FindFirstAncestor("VrCommon").Parent
 local Parent1 = script.Parent
 local LinkingProtocol = require(Parent.LinkingProtocol).LinkingProtocol
@@ -11,7 +14,7 @@ local BuildWebTaskUriModule = require(Parent1.buildWebTaskUri)
 local FetchAuthTicketModule = require(Parent1.fetchAuthTicket)
 local GetLocalUserIdModule = require(Parent1.getLocalUserId)
 local IsAvailableModule = require(Parent1.isAvailable)
-local config = { VRSettings = true }
+local Flags = { VRSettings = true }
 local v1 = nil
 
 local function isStudio()
@@ -19,91 +22,76 @@ local function isStudio()
 	return RunService:IsStudio()
 end
 
-local t = {}
+local T = {}
 
-local function _(p1): boolean
-	-- upvalues: t (copy)
-	return p1 == t
+local function isTimeout(p1): boolean
+	-- upvalues: T (copy)
+	return p1 == T
 end
 
-local function withTimeout(TryResult, p1, Callback)
-	-- upvalues: PromiseModule (copy), t (copy)
+local function withTimeout(TryResult, A, Callback)
+	-- upvalues: PromiseModule (copy), T (copy)
 	return PromiseModule.race({
 		TryResult,
-		Callback(p1):andThen(function()
-			-- upvalues: PromiseModule (upval), t (upval)
-			return PromiseModule.reject(t)
+		Callback(A):andThen(function()
+			-- upvalues: PromiseModule (upval), T (upval)
+			return PromiseModule.reject(T)
 		end)
 	})
 end
 
 return function(p1, p2, p3)
-	-- upvalues: v1 (ref), PromiseModule (copy), WebTaskCountersModule (copy), GetLocalUserIdModule (copy), config (copy), WebTaskPageModule (copy), IsAvailableModule (copy), isStudio (copy), LinkingProtocol (copy), FetchAuthTicketModule (copy), withTimeout (copy), BuildWebTaskUriModule (copy), BuildLoginRedirectUrlModule (copy), t (copy)
+	-- upvalues: v1 (ref), PromiseModule (copy), WebTaskCountersModule (copy), GetLocalUserIdModule (copy), Flags (copy), WebTaskPageModule (copy), IsAvailableModule (copy), isStudio (copy), LinkingProtocol (copy), FetchAuthTicketModule (copy), withTimeout (copy), BuildWebTaskUriModule (copy), BuildLoginRedirectUrlModule (copy), T (copy)
 	if v1 ~= nil then
 		return PromiseModule.resolve("Ignored")
 	end
 	local Counters = p3 and p3.counters or WebTaskCountersModule.default
 	local GetUserId = p3 and p3.getUserId or GetLocalUserIdModule
-	local Source = if p2 and config[p2.source] then p2.source else "Unknown"
+	local Source = if p2 and Flags[p2.source] then p2.source else "Unknown"
 	local ReturnPath = WebTaskPageModule.getReturnPath(p1)
 	local Unknown = if ReturnPath then p1 else "Unknown"
 	Counters.track("Requested", Source, Unknown)
 	
-	local function _(p4): string
+	local function fail(Timeout): string --[[ Line: 93 | Recovered 9 calls inlined by the compiler ]]
 		-- upvalues: Counters (copy), Source (copy), Unknown (copy)
-		Counters.track("Failed", Source, Unknown, p4)
+		Counters.track("Failed", Source, Unknown, Timeout)
 		
 		return "Failed"
 	end
 	
 	if ReturnPath == nil then
-		local ResolveFunction = PromiseModule.resolve
-		Counters.track("Failed", Source, Unknown, "UnknownPage")
-		
-		return ResolveFunction("Failed")
+		return PromiseModule.resolve(fail("UnknownPage"))
 	elseif not (p3 and p3.isAvailable or IsAvailableModule)() then
-		local ResolveFunction2 = PromiseModule.resolve
-		Counters.track("Failed", Source, Unknown, "Unavailable")
-		
-		return ResolveFunction2("Failed")
+		return PromiseModule.resolve(fail("Unavailable"))
 	elseif (p3 and p3.isStudio or isStudio)() then
-		local ResolveFunction1 = PromiseModule.resolve
-		Counters.track("Failed", Source, Unknown, "Studio")
-		
-		return ResolveFunction1("Failed")
+		return PromiseModule.resolve(fail("Studio"))
 	else
 		local UserId = GetUserId()
 		
 		if UserId == nil then
-			local ResolveFunction3 = PromiseModule.resolve
-			Counters.track("Failed", Source, Unknown, "NoUser")
-			
-			return ResolveFunction3("Failed")
+			return PromiseModule.resolve(fail("NoUser"))
 		else
 			local Linking = p3 and p3.linking or LinkingProtocol.default
-			local t1 = {}
-			v1 = t1
+			local T1 = {}
+			v1 = T1
 			local Flag = false
 			
-			local function release()
-				-- upvalues: Flag (ref), v1 (upval), t1 (copy)
-				if not Flag and v1 == t1 then
+			local function release() --[[ Line: 120 | Recovered 2 calls inlined by the compiler ]]
+				-- upvalues: Flag (ref), v1 (upval), T1 (copy)
+				if not Flag and v1 == T1 then
 					v1 = nil
 				end
 			end
 			
 			local function releaseAfterNativeOpen()
-				-- upvalues: Flag (ref), v1 (upval), t1 (copy)
+				-- upvalues: Flag (ref), v1 (upval), T1 (copy), release (copy)
 				Flag = false
-				
-				if not Flag and v1 == t1 then
-					v1 = nil
-				end
+				release()
 			end
 			
 			local Delay = p3 and p3.delay or PromiseModule.delay
 			local Promise = withTimeout(PromiseModule.try(p3 and p3.fetchAuthTicket or FetchAuthTicketModule), 10, Delay):andThen(function(Result)
-				-- upvalues: GetUserId (copy), UserId (copy), Counters (copy), Source (copy), Unknown (copy), BuildWebTaskUriModule (upval), BuildLoginRedirectUrlModule (upval), ReturnPath (copy), Flag (ref), PromiseModule (upval), Linking (copy), releaseAfterNativeOpen (copy), Delay (copy), withTimeout (upval), p1 (copy), t (upval)
+				-- upvalues: GetUserId (copy), UserId (copy), Counters (copy), Source (copy), Unknown (copy), BuildWebTaskUriModule (upval), BuildLoginRedirectUrlModule (upval), ReturnPath (copy), Flag (ref), PromiseModule (upval), Linking (copy), releaseAfterNativeOpen (copy), Delay (copy), withTimeout (upval), p1 (copy), T (upval), fail (copy)
 				if GetUserId() == UserId then
 					local WebTaskUriModule = BuildWebTaskUriModule(BuildLoginRedirectUrlModule(ReturnPath, Result, UserId))
 					Flag = true
@@ -115,7 +103,7 @@ return function(p1, p2, p3)
 					Delay(60):andThen(releaseAfterNativeOpen)
 					
 					return withTimeout(TryResult, 10, Delay):andThen(function(Enabled): string
-						-- upvalues: Flag (upval), Counters (upval), Source (upval), Unknown (upval), p1 (upval)
+						-- upvalues: Flag (upval), Counters (upval), Source (upval), Unknown (upval), p1 (upval), fail (upval)
 						Flag = false
 						
 						if Enabled == true then
@@ -123,44 +111,34 @@ return function(p1, p2, p3)
 							
 							return "Opened"
 						else
-							Counters.track("Failed", Source, Unknown, "OpenFailed")
-							
-							return "Failed"
+							return fail("OpenFailed")
 						end
 					end, function(p4): string
-						-- upvalues: t (upval), Counters (upval), Source (upval), p1 (upval), Flag (upval), Unknown (upval)
-						if p4 == t then
+						-- upvalues: T (upval), Counters (upval), Source (upval), p1 (upval), Flag (upval), Unknown (upval), fail (upval)
+						if p4 == T then
 							Counters.track("OpenUnconfirmed", Source, p1)
 							
 							return "Ignored"
 						else
 							Flag = false
-							Counters.track("Failed", Source, Unknown, "OpenFailed")
 							
-							return "Failed"
+							return fail("OpenFailed")
 						end
 					end)
 				else
-					Counters.track("Failed", Source, Unknown, "UserChanged")
-					
-					return "Failed"
+					return fail("UserChanged")
 				end
 			end, function(p4): string
-				-- upvalues: t (upval), Counters (copy), Source (copy), Unknown (copy)
-				local IsTMatch = p4 == t
-				Counters.track("Failed", Source, Unknown, if IsTMatch then "Timeout" else "TicketFailed")
+				-- upvalues: T (upval), Counters (copy), Source (copy), Unknown (copy), fail (copy)
+				local IsTMatch = p4 == T
 				
-				return "Failed"
+				return fail(if IsTMatch then "Timeout" else "TicketFailed")
 			end):catch(function(): string
-				-- upvalues: Counters (copy), Source (copy), Unknown (copy)
-				Counters.track("Failed", Source, Unknown, "OpenFailed")
-				
-				return "Failed"
+				-- upvalues: Counters (copy), Source (copy), Unknown (copy), fail (copy)
+				return fail("OpenFailed")
 			end):andThen(function(Result)
-				-- upvalues: Flag (ref), v1 (upval), t1 (copy)
-				if not Flag and v1 == t1 then
-					v1 = nil
-				end
+				-- upvalues: Flag (ref), v1 (upval), T1 (copy), release (copy)
+				release()
 				return Result
 			end)
 			Promise:finally(release)

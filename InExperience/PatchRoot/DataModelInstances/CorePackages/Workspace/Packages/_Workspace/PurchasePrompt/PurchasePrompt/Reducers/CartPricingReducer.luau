@@ -1,4 +1,7 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local Rodux = require(Parent.PurchasePromptDeps).Rodux
 local _ = require(Parent.IAPExperience)
@@ -16,14 +19,14 @@ local RequestExperiencePurchaseModule = require(PurchasePrompt.Actions.RequestEx
 local RequestLookPurchaseModule = require(PurchasePrompt.Actions.RequestLookPurchase)
 local RequestRobuxUpsellPurchaseModule = require(PurchasePrompt.Actions.RequestRobuxUpsellPurchase)
 local RequestDeveloperSubscriptionPurchaseModule = require(PurchasePrompt.Actions.RequestDeveloperSubscriptionPurchase)
-local config = { response = nil, isFetching = false, requestId = nil }
+local Config = { response = nil, isFetching = false, requestId = nil }
 
 local function clear()
-	-- upvalues: config (copy)
-	return config
+	-- upvalues: Config (copy)
+	return Config
 end
 
-return (Rodux.createReducer(config, {
+return (Rodux.createReducer(Config, {
 	[SetCartPricingFetchingModule.name] = function(p1, p2)
 		return {
 			isFetching = true,

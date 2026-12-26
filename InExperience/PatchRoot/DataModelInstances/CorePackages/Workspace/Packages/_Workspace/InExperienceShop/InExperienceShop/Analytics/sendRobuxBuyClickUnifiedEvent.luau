@@ -1,4 +1,7 @@
-﻿local AvatarExperienceAnalyticsModule = require(script:FindFirstAncestor("InExperienceShop").Parent.AvatarExperienceAnalytics)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local AvatarExperienceAnalyticsModule = require(script:FindFirstAncestor("InExperienceShop").Parent.AvatarExperienceAnalytics)
 local UnifiedEventLogEnums = AvatarExperienceAnalyticsModule.UnifiedEventLogEnums
 local SendUnifiedEventLogForInstanceFunction = AvatarExperienceAnalyticsModule.sendUnifiedEventLogForInstance
 local FFlagAllowCustomUnifiedEventFilter = AvatarExperienceAnalyticsModule.Flags.FFlagAllowCustomUnifiedEventFilter
@@ -14,20 +17,18 @@ return function(Object, p1)
 	local Filter = if FFlagAllowCustomUnifiedEventFilter then InExperienceShopUnifiedEventFilterModule.filter else nil
 	
 	if FFlagAXUnifiedEventStrictPayloads then
-		local ATTRIBUTEPREFIX = UnifiedEventLogConstants.ATTRIBUTE_PREFIX
+		local AttributePrefix = UnifiedEventLogConstants.ATTRIBUTE_PREFIX
 		local Attributes = Object:GetAttributes()
 		SendPassthroughUnifiedEventLogForInstanceFunction(Object, {
 			action = UnifiedEventLogEnums.MarketplaceUnifiedAction.PURCHASE_ATTEMPT,
 			surface = ShopUnifiedLoggingSurfaceModule,
-			itemId = Attributes[ATTRIBUTEPREFIX .. UnifiedEventLogConstants.FIELD_ITEM_ID],
-			itemType = Attributes[ATTRIBUTEPREFIX .. UnifiedEventLogConstants.FIELD_ITEM_TYPE]
+			itemId = Attributes[AttributePrefix .. UnifiedEventLogConstants.FIELD_ITEM_ID],
+			itemType = Attributes[AttributePrefix .. UnifiedEventLogConstants.FIELD_ITEM_TYPE]
 		}, {
 			includeScreenSize = true,
 			includeElementSizeAndPosition = true,
 			filter = Filter
 		})
-		
-		return
 	else
 		SendUnifiedEventLogForInstanceFunction(Object, {
 			action = UnifiedEventLogEnums.MarketplaceUnifiedAction.PURCHASE_ATTEMPT,

@@ -1,4 +1,7 @@
-﻿local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
 local Parent = SocialTabsPage.Parent
 local ReactModule = require(Parent.React)
 local DashModule = require(Parent.Dash)
@@ -10,16 +13,16 @@ local function mapPageItemsToFriends(PageItems)
 	-- upvalues: DashModule (copy)
 	local List = {}
 	
-	for _, value in DashModule.map(PageItems, function(p1)
+	for _, Value in DashModule.map(PageItems, function(p1)
 		return {
 			id = tostring(p1.id),
 			hasVerifiedBadge = p1.hasVerifiedBadge or false
 		}
 	end) do
-		local Number: number? = tonumber(value.id)
+		local Number: number? = tonumber(Value.id)
 		
 		if Number ~= nil and Number > 0 then
-			table.insert(List, value)
+			table.insert(List, Value)
 		end
 	end
 	return List
@@ -77,8 +80,8 @@ return function(p1)
 						-- upvalues: MapPageItemsToFriendsResult (copy)
 						local Copy = table.clone(Tbl)
 						
-						for _, value in MapPageItemsToFriendsResult do
-							table.insert(Copy, value)
+						for _, Value in MapPageItemsToFriendsResult do
+							table.insert(Copy, Value)
 						end
 						return Copy
 					end)
@@ -128,8 +131,6 @@ return function(p1)
 			-- upvalues: UseRefResult1 (copy), UseStateResult4 (copy), UseResult (copy), p1 (copy), UseRefResult (copy)
 			if not UseRefResult1.current and UseStateResult4 then
 				UseResult(p1.targetUserId, UseStateResult4, UseRefResult.current)
-				
-				return
 			end
 		end, { UseStateResult4, UseResult, p1.targetUserId }),
 		refresh = ReactModule.useCallback(function()

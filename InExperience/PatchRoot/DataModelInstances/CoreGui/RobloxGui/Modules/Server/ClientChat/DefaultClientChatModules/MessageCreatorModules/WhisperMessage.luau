@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 while not LocalPlayer do
 	Players.ChildAdded:wait()
@@ -67,14 +70,13 @@ function CreateMessageLabel(p1, OriginalChannel)
 		local Formatted11 = string.format("{%s}", Formatted1)
 		AddChannelButtonToBaseMessageResult = UtilModule:AddChannelButtonToBaseMessage(BaseMessage2, ChannelColor, Formatted11, p1.OriginalChannel)
 		AddNameButtonToBaseMessageResult.Position = UDim2.new(0, AddChannelButtonToBaseMessageResult.Size.X.Offset + UtilModule:GetStringTextBounds(" ", _Font, TextSize).X, 0, 0)
-		NewNumberOfSpaces = NewNumberOfSpaces + UtilModule:GetNumberOfSpaces(Formatted11, _Font, TextSize) + 1
+		local NumberOfSpaces: number = UtilModule:GetNumberOfSpaces(Formatted11, _Font, TextSize)
+		NewNumberOfSpaces = NewNumberOfSpaces + NumberOfSpaces + 1
 	end
 	local function UpdateTextFunction(p2)
 		-- upvalues: p1 (copy), BaseMessage2 (copy), UtilModule (upval), NewNumberOfSpaces (ref)
 		if p1.IsFiltered then
 			BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. UtilModule:SanitizeForRichText(p2.Message)
-			
-			return
 		else
 			BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. string.rep("_", p2.MessageLengthUtf8 or p2.MessageLength)
 		end
@@ -87,7 +89,7 @@ function CreateMessageLabel(p1, OriginalChannel)
 		return UtilModule:GetMessageHeight(BaseMessage2, BaseMessage, p2)
 	end
 	
-	local config = {
+	local Map = {
 		[AddNameButtonToBaseMessageResult] = {
 			TextTransparency = { FadedIn = 0, FadedOut = 1 },
 			TextStrokeTransparency = { FadedIn = 0.75, FadedOut = 1 }
@@ -99,12 +101,12 @@ function CreateMessageLabel(p1, OriginalChannel)
 	}
 	
 	if AddChannelButtonToBaseMessageResult then
-		config[AddChannelButtonToBaseMessageResult] = {
+		Map[AddChannelButtonToBaseMessageResult] = {
 			TextTransparency = { FadedIn = 0, FadedOut = 1 },
 			TextStrokeTransparency = { FadedIn = 0.75, FadedOut = 1 }
 		}
 	end
-	local FadeFunctions, FadeFunctions2, FadeFunctions3 = UtilModule:CreateFadeFunctions(config)
+	local FadeFunctions, FadeFunctions2, FadeFunctions3 = UtilModule:CreateFadeFunctions(Map)
 	
 	return {
 		[UtilModule.KEY_BASE_FRAME] = BaseMessage,

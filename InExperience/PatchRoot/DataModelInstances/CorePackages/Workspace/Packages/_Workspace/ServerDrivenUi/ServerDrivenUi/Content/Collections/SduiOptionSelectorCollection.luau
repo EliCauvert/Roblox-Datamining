@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
@@ -11,6 +14,24 @@ return ReactModule.memo(function(p1)
 	local UseTokensResult = UseTokensFunction()
 	local PaddingBetweenOptionSelectorAndCollection = p1.paddingBetweenOptionSelectorAndCollection or UseTokensResult.Size.Size_400
 	local UseOptionSelectorRowModuleResult, UseOptionSelectorRowModuleResult2 = UseOptionSelectorRowModule(if FFlagSduiOptionSelectorFeed then CryoModule.Dictionary.join(p1, { layoutOrder = CryoModule.None }) else p1)
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), ReactModule (upval), CryoModule (upval)
+		return ReactModule.cloneElement(p1.collectionComponent, {
+			extraLocalProps = CryoModule.Dictionary.join(p1.collectionComponent.props and p1.collectionComponent.props.extraLocalProps or {}, {
+				index = p1.index,
+				scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
+				verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
+				selectionOrderBase = p1.selectionOrderBase,
+				startRow = p1.startRow,
+				numUpdatesToDelayImpressions = p1.numUpdatesToDelayImpressions,
+				appCompositionEnabled = p1.appCompositionEnabled
+			})
+		})
+	end, {
+		p1.collectionComponent, p1.index, p1.scrollViewPositionChangedSignal,
+		p1.verticalScrollingFrameRef, p1.selectionOrderBase, p1.startRow,
+		p1.numUpdatesToDelayImpressions, p1.appCompositionEnabled
+	})
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -30,24 +51,7 @@ return ReactModule.memo(function(p1)
 			mountRealDuringPlaceholder = false,
 			isPlaceholder = UseOptionSelectorRowModuleResult2,
 			transitionDurationSeconds = p1.placeholderTransitionDurationSeconds,
-			real = ReactModule.useMemo(function()
-				-- upvalues: p1 (copy), ReactModule (upval), CryoModule (upval)
-				return ReactModule.cloneElement(p1.collectionComponent, {
-					extraLocalProps = CryoModule.Dictionary.join(p1.collectionComponent.props and p1.collectionComponent.props.extraLocalProps or {}, {
-						index = p1.index,
-						scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
-						verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
-						selectionOrderBase = p1.selectionOrderBase,
-						startRow = p1.startRow,
-						numUpdatesToDelayImpressions = p1.numUpdatesToDelayImpressions,
-						appCompositionEnabled = p1.appCompositionEnabled
-					})
-				})
-			end, {
-				p1.collectionComponent, p1.index, p1.scrollViewPositionChangedSignal,
-				p1.verticalScrollingFrameRef, p1.selectionOrderBase, p1.startRow,
-				p1.numUpdatesToDelayImpressions, p1.appCompositionEnabled
-			}),
+			real = UseMemoResult,
 			placeholder = p1.placeholderCollectionComponent
 		})
 	})

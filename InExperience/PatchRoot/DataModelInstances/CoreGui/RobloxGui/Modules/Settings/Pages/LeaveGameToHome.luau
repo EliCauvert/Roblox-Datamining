@@ -1,4 +1,7 @@
-﻿local ContextActionService = game:GetService("ContextActionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+
+local ContextActionService = game:GetService("ContextActionService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local GuiService = game:GetService("GuiService")
 local RunService = game:GetService("RunService")
@@ -21,7 +24,7 @@ local CollectAnalyticsForSystemMenuFFlag = settings():GetFFlag("CollectAnalytics
 local GetDefaultQualityLevelFunction = require(CorePackages.Workspace.Packages.AppCommonLib).GetDefaultQualityLevel
 local ConstantsModule = if CollectAnalyticsForSystemMenuFFlag then require(RobloxGui.Modules:WaitForChild("InGameMenu"):WaitForChild("Resources"):WaitForChild("Constants")) else nil
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
-v1 = (function()
+local function Initialize()
 	-- upvalues: RobloxGui (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), GetFFlagEnableInGameMenuDurationLoggerModule (copy), PerfUtilsModule (copy), GuiService (copy), CollectAnalyticsForSystemMenuFFlag (copy), ConstantsModule (ref), LinkingProtocol (copy), DeepLinkSource (copy), RunService (copy), GetDefaultQualityLevelFunction (copy), RobloxTranslatorModule (copy), CreateFunction (copy), ThemeModule (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), UtilityModule (copy)
 	local NewPage = require(RobloxGui.Modules.Settings.SettingsPageFactory):CreateNewPage()
 	NewPage.playsessionid = ""
@@ -132,7 +135,9 @@ v1 = (function()
 	NewPage.Page.Size = UDim2.new(1, 0, 0, DontLeaveGame.AbsolutePosition.Y + DontLeaveGame.AbsoluteSize.Y)
 	
 	return NewPage
-end)()
+end
+
+v1 = Initialize()
 v1.Displayed.Event:connect(function()
 	-- upvalues: GuiService (copy), v1 (ref), ContextActionService (copy)
 	GuiService.SelectedCoreObject = v1.LeaveGameButton

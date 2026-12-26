@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -26,7 +29,7 @@ return function(p1)
 		Position = UDim2.new(0.5, 0, 1, -UseTokensResult.Padding.Large),
 		Size = UDim2.new(1, -2 * UseTokensResult.Padding.Large, 0, 0)
 	}, {
-		MaxWidth = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(400, 1e999) }),
+		MaxWidth = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(400, math.huge) }),
 		Toast = ReactModule.createElement(Toast, {
 			title = p1.title,
 			actions = p1.actions,

@@ -1,12 +1,15 @@
-﻿local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
 local Parent = ProfileQRCode.Parent
 local LuaSocialLibrariesDepsModule = require(Parent.LuaSocialLibrariesDeps)
 local HttpRequest = LuaSocialLibrariesDepsModule.httpRequest
-local RODUXKEY = require(ProfileQRCode.Common.Constants).RODUX_KEY
+local RoduxKey = require(ProfileQRCode.Common.Constants).RODUX_KEY
 local ProfileQRCodeNetworking = require(Parent.Lumberyak).Logger.new(nil, "ProfileQRCode"):new("ProfileQRCode Networking")
 
 return (LuaSocialLibrariesDepsModule.RoduxNetworking.config({
-	keyPath = RODUXKEY .. ".NetworkStatus",
+	keyPath = RoduxKey .. ".NetworkStatus",
 	networkImpl = HttpRequest.config({
 		requestFunction = function(p1, p2, p3)
 			-- upvalues: ProfileQRCodeNetworking (copy), HttpRequest (copy)

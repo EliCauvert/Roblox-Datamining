@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Components.Types)
 local DialogSizeModule = require(Foundation.Enums.DialogSize)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
@@ -6,14 +9,14 @@ local _ = require(Foundation.Providers.Style.Tokens)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext)
 local UseDialogModule = require(script.Parent.useDialog)
-local config = {
+local Map = {
 	[DialogSizeModule.Small] = 320,
 	[DialogSizeModule.Medium] = 480,
 	[DialogSizeModule.Large] = 640
 }
 
 local function variantsFactory(p1)
-	-- upvalues: DialogSizeModule (copy), config (copy)
+	-- upvalues: DialogSizeModule (copy), Map (copy)
 	return {
 		common = {
 			backdrop = { backgroundStyle = p1.Color.Common.Backdrop },
@@ -44,7 +47,7 @@ local function variantsFactory(p1)
 				shadow = { tag = "padding-large" },
 				inner = {
 					tag = "radius-large",
-					maxWidth = config[DialogSizeModule.Small]
+					maxWidth = Map[DialogSizeModule.Small]
 				},
 				body = { tag = "gap-large padding-x-large" },
 				closeAffordance = { offset = p1.Size.Size_300 },
@@ -57,7 +60,7 @@ local function variantsFactory(p1)
 				shadow = { tag = "padding-xlarge" },
 				inner = {
 					tag = "radius-large",
-					maxWidth = config[DialogSizeModule.Medium]
+					maxWidth = Map[DialogSizeModule.Medium]
 				},
 				body = { tag = "gap-xlarge padding-x-xlarge" },
 				closeAffordance = { offset = p1.Size.Size_400 },
@@ -70,7 +73,7 @@ local function variantsFactory(p1)
 				shadow = { tag = "padding-xlarge" },
 				inner = {
 					tag = "radius-large",
-					maxWidth = config[DialogSizeModule.Large]
+					maxWidth = Map[DialogSizeModule.Large]
 				},
 				body = { tag = "gap-xlarge padding-x-xlarge" },
 				closeAffordance = { offset = p1.Size.Size_400 },
@@ -92,5 +95,5 @@ end
 
 return {
 	useDialogVariants = useDialogVariants,
-	DIALOG_SIZES = config
+	DIALOG_SIZES = Map
 }

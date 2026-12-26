@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local RequestTimeDiag = require(Parent.Analytics).RequestTimeDiag
 local FFlagDisableLegacyReportToDiagModule = require(Parent.SharedFlags.FFlagDisableLegacyReportToDiag)
@@ -36,17 +39,21 @@ return function(p1, _)
 		p1:onBeforeSendingMessage(p2)
 		
 		if FFlagAppChatPerfTrackingModule and FFlagAppChatMessageTTIMilestonesModule then
-			local config = { conversationId = p1.conversationId }
-			AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, config)
-			AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Subphase.NetworkFetch, config)
-			AppChatPerfTrackerModule.trackRequest(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, "SendChatTextMessage", config)
+			local Data = { conversationId = p1.conversationId }
+			AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, Data)
+			AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Subphase.NetworkFetch, Data)
+			AppChatPerfTrackerModule.trackRequest(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, "SendChatTextMessage", Data)
 		end
 		return invokeSendMessage(p1, p2):andThen(function(Result)
 			-- upvalues: NewResult (upval), StatusCodes (upval), ResponseStatus (upval), PromiseModule (upval)
 			if NewResult then
 				NewResult:report()
 			end
-			return if Result and Result.responseBody and Result.responseCode == StatusCodes.OK and Result.responseBody.messages and #Result.responseBody.messages ~= 0 and (not Result.responseBody.messages[1].status or Result.responseBody.messages[1].status == "" or Result.responseBody.messages[1].status == ResponseStatus.SUCCESS) then Result else PromiseModule.reject(Result)
+			if Result and Result.responseBody and Result.responseCode == StatusCodes.OK and Result.responseBody.messages and #Result.responseBody.messages ~= 0 and (not Result.responseBody.messages[1].status or Result.responseBody.messages[1].status == "" or Result.responseBody.messages[1].status == ResponseStatus.SUCCESS) then
+				return Result
+			else
+				return PromiseModule.reject(Result)
+			end
 		end):andThen(function(Result)
 			-- upvalues: p1 (upval), p2 (copy)
 			return p1:onSuccess(p2, Result)

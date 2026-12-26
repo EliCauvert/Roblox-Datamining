@@ -1,4 +1,7 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local _ = require(CurrencyTransfers.Stores.createTransferStore)
 local GetTransferRequestByIdRequestModule = require(CurrencyTransfers.NetworkRequests.getTransferRequestByIdRequest)
 local _ = require(CurrencyTransfers.Models.GetTransferByIdModel)
@@ -16,8 +19,6 @@ return function(p1)
 			-- upvalues: SetRobuxTransferFunction (copy), HandleGetErrorModule (upval), p1 (copy)
 			if Result and Result.transfer then
 				SetRobuxTransferFunction(Result.transfer)
-				
-				return
 			else
 				HandleGetErrorModule(p1, nil)
 			end
@@ -25,8 +26,6 @@ return function(p1)
 			-- upvalues: HandleGetErrorModule (upval), p1 (copy)
 			if typeof(Err) == "table" and Err.errorMessage then
 				HandleGetErrorModule(p1, Err)
-				
-				return
 			else
 				HandleGetErrorModule(p1, nil)
 			end

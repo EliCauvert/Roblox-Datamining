@@ -1,4 +1,7 @@
-﻿local HoldToPlay = script:FindFirstAncestor("HoldToPlay")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local HoldToPlay = script:FindFirstAncestor("HoldToPlay")
 local Parent = HoldToPlay.Parent
 local ReactModule = require(Parent.React)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -39,10 +42,14 @@ return function(p1)
 	})
 	local SelectedNavigationUniverseId = p1.selectedNavigationUniverseId or (p1.selectedEntry and p1.selectedEntry.universeId or nil)
 	
-	return if SelectedNavigationUniverseId and (p1.holdState == ButtonHoldStateEnum.HOLDING or p1.holdState == ButtonHoldStateEnum.COMPLETED) then ReactModule.createElement(HoldToPlayLoaderModule, {
-		universeId = SelectedNavigationUniverseId,
-		shouldAttemptLaunch = p1.holdState == ButtonHoldStateEnum.COMPLETED,
-		reportExperienceLaunched = UseResult,
-		onLaunched = p1.cancelHold
-	}) else nil
+	if SelectedNavigationUniverseId and (p1.holdState == ButtonHoldStateEnum.HOLDING or p1.holdState == ButtonHoldStateEnum.COMPLETED) then
+		return ReactModule.createElement(HoldToPlayLoaderModule, {
+			universeId = SelectedNavigationUniverseId,
+			shouldAttemptLaunch = p1.holdState == ButtonHoldStateEnum.COMPLETED,
+			reportExperienceLaunched = UseResult,
+			onLaunched = p1.cancelHold
+		})
+	else
+		return nil
+	end
 end

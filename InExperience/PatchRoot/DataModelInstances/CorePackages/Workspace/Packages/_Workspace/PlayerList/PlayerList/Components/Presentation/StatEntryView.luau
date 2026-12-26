@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local UIBloxModule = require(Parent1.UIBlox)
@@ -23,7 +26,16 @@ return ReactModule.memo(function(p1)
 	local Transparency = if TextStyle then TextStyle.Transparency else TextDefault.Transparency
 	local StrokeColor = if TextStyle then TextStyle.StrokeColor else nil
 	local StrokeTransparency = if TextStyle and TextStyle.StrokeTransparency then TextStyle.StrokeTransparency else nil
-	NormalizeFontFaceResult = if UseLayoutValuesModuleResult.IsTenFoot then if p1.isTeamEntry then if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesModuleResult.TeamStatFont) else UseLayoutValuesModuleResult.TeamStatFont elseif FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesModuleResult.StatFont) else UseLayoutValuesModuleResult.StatFont elseif FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseTokensResult.Typography.CaptionLarge.Font) else UseStyleResult.Font.CaptionHeader.Font
+	
+	if UseLayoutValuesModuleResult.IsTenFoot then
+		NormalizeFontFaceResult = if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesModuleResult.StatFont) else UseLayoutValuesModuleResult.StatFont
+		
+		if p1.isTeamEntry then
+			NormalizeFontFaceResult = if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesModuleResult.TeamStatFont) else UseLayoutValuesModuleResult.TeamStatFont
+		end
+	else
+		NormalizeFontFaceResult = if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseTokensResult.Typography.CaptionLarge.Font) else UseStyleResult.Font.CaptionHeader.Font
+	end
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), FormatStatStringModule (upval), FFlagFontFacePlayerList (upval), NormalizeFontFaceResult (ref), StatTextSize (copy), Color (copy), Transparency (copy), StrokeColor (copy), StrokeTransparency (copy)
 		return {

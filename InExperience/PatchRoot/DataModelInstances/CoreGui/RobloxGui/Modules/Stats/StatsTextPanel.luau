@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local _ = game:GetService("CorePackages")
 local StatsUtilsModule = require(CoreGui.RobloxGui.Modules.Stats.StatsUtils)
 local _ = require(CoreGui.RobloxGui.Modules.Stats.StatsAggregator)
@@ -12,44 +15,47 @@ local _UDim2_2 = UDim2.new(0, StatsUtilsModule.TextPanelLeftMarginPix, 0, NewNew
 local _UDim2_3 = UDim2.new(0, StatsUtilsModule.TextPanelLeftMarginPix, 0, NewNewTextPanelTopMarginPix + StatsUtilsModule.TextPanelLegendItemHeightY)
 local _UDim2_4 = UDim2.new(1, -StatsUtilsModule.TextPanelLeftMarginPix * 2, 0, StatsUtilsModule.TextPanelTitleHeightY)
 local _UDim2_5 = UDim2.new(1, -StatsUtilsModule.TextPanelLeftMarginPix * 2, 0, StatsUtilsModule.TextPanelLegendItemHeightY)
-local StatsTextPanelModule = {}
-StatsTextPanelModule.__index = StatsTextPanelModule
+local Module = {}
+Module.__index = Module
 
-function StatsTextPanelModule.new(StatType)
-	-- upvalues: StatsTextPanelModule (copy), StatsUtilsModule (copy), _UDim2_4 (copy), _UDim2 (copy)
-	local t = {}
-	setmetatable(t, StatsTextPanelModule)
-	t._statType = StatType
-	t._frame = Instance.new("Frame")
-	t._frame.BackgroundTransparency = 1
-	t._frame.ZIndex = StatsUtilsModule.TextZIndex
-	t._titleLabel = Instance.new("TextLabel")
-	StatsUtilsModule.StyleTextWidget(t._titleLabel)
-	t._titleLabel.FontSize = StatsUtilsModule.PanelTitleFontSize
-	t._titleLabel.Text = t:_getTitle()
-	t._titleLabel.Parent = t._frame
-	t._titleLabel.Size = _UDim2_4
-	t._titleLabel.Position = _UDim2
-	t._titleLabel.TextXAlignment = Enum.TextXAlignment.Left
-	t._titleLabel.TextYAlignment = Enum.TextYAlignment.Top
-	t:_addCurrentValueWidget()
-	t:_addTargetValueWidget()
-	t:_addAverageValueWidget()
+function Module.new(StatType)
+	-- upvalues: Module (copy), StatsUtilsModule (copy), _UDim2_4 (copy), _UDim2 (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T._statType = StatType
+	T._frame = Instance.new("Frame")
+	T._frame.BackgroundTransparency = 1
+	T._frame.ZIndex = StatsUtilsModule.TextZIndex
+	T._titleLabel = Instance.new("TextLabel")
+	StatsUtilsModule.StyleTextWidget(T._titleLabel)
+	T._titleLabel.FontSize = StatsUtilsModule.PanelTitleFontSize
+	T._titleLabel.Text = T:_getTitle()
+	T._titleLabel.Parent = T._frame
+	T._titleLabel.Size = _UDim2_4
+	T._titleLabel.Position = _UDim2
+	T._titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+	T._titleLabel.TextYAlignment = Enum.TextYAlignment.Top
+	T:_addCurrentValueWidget()
+	T:_addTargetValueWidget()
+	T:_addAverageValueWidget()
 	
-	return t
+	return T
 end
 
-function StatsTextPanelModule:_getTarget()
+function Module:_getTarget()
 	if self._performanceStats == nil then
 		return 0
+	end
+	local StatMaxName = self._performanceStats:FindFirstChild(self._statMaxName)
+	
+	if StatMaxName == nil then
+		return 0
 	else
-		local StatMaxName = self._performanceStats:FindFirstChild(self._statMaxName)
-		
-		return if StatMaxName == nil then 0 else StatMaxName:GetValue()
+		return StatMaxName:GetValue()
 	end
 end
 
-function StatsTextPanelModule:_addCurrentValueWidget()
+function Module:_addCurrentValueWidget()
 	-- upvalues: DecoratedValueLabelModule (copy), _UDim2_5 (copy), _UDim2_1 (copy), StatsUtilsModule (copy)
 	self._currentValueWidget = DecoratedValueLabelModule.new(self._statType, "Current")
 	self._currentValueWidget:PlaceInParent(self._frame, _UDim2_5, _UDim2_1)
@@ -64,7 +70,7 @@ function StatsTextPanelModule:_addCurrentValueWidget()
 	self._currentValueDecoration = Image
 end
 
-function StatsTextPanelModule:_addTargetValueWidget()
+function Module:_addTargetValueWidget()
 	-- upvalues: DecoratedValueLabelModule (copy), _UDim2_5 (copy), _UDim2_2 (copy), StatsUtilsModule (copy)
 	self._targetValueWidget = DecoratedValueLabelModule.new(self._statType, "Target")
 	self._targetValueWidget:PlaceInParent(self._frame, _UDim2_5, _UDim2_2)
@@ -77,7 +83,7 @@ function StatsTextPanelModule:_addTargetValueWidget()
 	Image.Image = "rbxasset://textures/ui/PerformanceStats/TargetKey.png"
 end
 
-function StatsTextPanelModule:_addAverageValueWidget()
+function Module:_addAverageValueWidget()
 	-- upvalues: DecoratedValueLabelModule (copy), _UDim2_5 (copy), _UDim2_3 (copy), StatsUtilsModule (copy)
 	self._averageValueWidget = DecoratedValueLabelModule.new(self._statType, "Average")
 	self._averageValueWidget:PlaceInParent(self._frame, _UDim2_5, _UDim2_3)
@@ -89,18 +95,18 @@ function StatsTextPanelModule:_addAverageValueWidget()
 	StatsUtilsModule.StyleAverageLine(Frame)
 end
 
-function StatsTextPanelModule:_getTitle()
+function Module:_getTitle()
 	-- upvalues: StatsUtilsModule (copy)
 	return StatsUtilsModule.TypeToName[self._statType]
 end
 
-function StatsTextPanelModule:PlaceInParent(Parent, Size, Position)
+function Module:PlaceInParent(Parent, Size, Position)
 	self._frame.Position = Position
 	self._frame.Size = Size
 	self._frame.Parent = Parent
 end
 
-function StatsTextPanelModule:SetStatsAggregator(_aggregator)
+function Module:SetStatsAggregator(_aggregator)
 	if self._aggregator then
 		self._aggregator:RemoveListener(self._listenerId)
 		self._listenerId = nil
@@ -110,54 +116,48 @@ function StatsTextPanelModule:SetStatsAggregator(_aggregator)
 	self:_refreshVisibility()
 end
 
-function StatsTextPanelModule:SetVisible(Visible)
+function Module:SetVisible(Visible)
 	self._frame.Visible = Visible
 	self:_refreshVisibility()
 end
 
-function StatsTextPanelModule._shouldBeVisible(p1)
+function Module._shouldBeVisible(p1)
 	-- upvalues: StatsUtilsModule (copy)
 	return if StatsUtilsModule.PerformanceStatsShouldBeVisible() then p1._frame.Visible else false
 end
 
-function StatsTextPanelModule:_refreshVisibility()
+function Module:_refreshVisibility()
 	if self:_shouldBeVisible() then
 		self:_startListening()
 		self:_updateFromAggregator()
-		
-		return
 	else
 		self:_stopListening()
 	end
 end
 
-function StatsTextPanelModule:OnPerformanceStatsShouldBeVisibleChanged()
+function Module:OnPerformanceStatsShouldBeVisibleChanged()
 	self:_refreshVisibility()
 end
 
-function StatsTextPanelModule:_stopListening()
+function Module:_stopListening()
 	if self._aggregator == nil then return end
 	if self._listenerId ~= nil then
 		self._aggregator:RemoveListener(self._listenerId)
 		self._listenerId = nil
-		
-		return
 	end
 end
 
-function StatsTextPanelModule:_startListening()
+function Module:_startListening()
 	if self._aggregator == nil then return end
 	if self._listenerId == nil then
 		self._listenerId = self._aggregator:AddListener(function()
 			-- upvalues: self (copy)
 			self:_updateFromAggregator()
 		end)
-		
-		return
 	end
 end
 
-function StatsTextPanelModule:_updateFromAggregator()
+function Module:_updateFromAggregator()
 	-- upvalues: StatsUtilsModule (copy)
 	local LatestValue = 0
 	local Average = 0
@@ -174,11 +174,11 @@ function StatsTextPanelModule:_updateFromAggregator()
 	self._currentValueDecoration.ImageColor3 = StatsUtilsModule.GetColorForValue(LatestValue, Target)
 end
 
-function StatsTextPanelModule:SetZIndex(ZIndex)
+function Module:SetZIndex(ZIndex)
 	self._frame.ZIndex = ZIndex
 	self._titleLabel.ZIndex = ZIndex
 	self._currentValueWidget:SetZIndex(ZIndex)
 	self._averageValueWidget:SetZIndex(ZIndex)
 end
 
-return StatsTextPanelModule
+return Module

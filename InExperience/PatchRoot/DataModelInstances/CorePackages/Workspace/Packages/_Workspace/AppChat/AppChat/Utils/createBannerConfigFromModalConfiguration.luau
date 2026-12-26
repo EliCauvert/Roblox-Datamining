@@ -1,20 +1,24 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local CryoModule = require(Parent.Cryo)
+local SocialCommonModule = require(Parent.SocialCommon)
 local SocialUpsellModule = require(Parent.SocialUpsell)
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local SocialUpsellType = require(Parent.SocialUpsell).Enums.SocialUpsellType
-local GetDeepValueFunction = require(Parent.SocialCommon).Utils.getDeepValue
+local GetDeepValueFunction = SocialCommonModule.Utils.getDeepValue
 local CreateCommonSocialUpsellBannerConfigFunction = SocialUpsellModule.Utils.createCommonSocialUpsellBannerConfig
 local Constants = SocialUpsellModule.Constants
 local ChatLandingModalVariant = AppChatNetworkingModule.Constants.ChatLandingModalVariant
 local ConversationBottomModal = AppChatNetworkingModule.Constants.ConversationBottomModal
-local config = {
+local Map = {
 	[ChatLandingModalVariant.ChatLandingAgeVerifiedCommsTimedModal] = SocialUpsellType.FacialAgeEstimation,
 	[ChatLandingModalVariant.ChatLandingAgeVerifiedCommsUpsellModal] = SocialUpsellType.FacialAgeEstimation,
 	[ConversationBottomModal.ConversationBottomAgeVerificationRequiredModal] = SocialUpsellType.ConversationFacialAgeEstimation,
 	[ConversationBottomModal.NudgeToBottomChatUpsell] = SocialUpsellType.ConversationFacialAgeEstimation
 }
-local config1 = {
+local Data = {
 	open_fae_upsell = Constants.UPSELL_BUTTON_ACTION.Primary,
 	open_fae_view_details = Constants.UPSELL_BUTTON_ACTION.Secondary,
 	dismiss = Constants.UPSELL_BUTTON_ACTION.Dismiss
@@ -41,14 +45,14 @@ local function getCountdownLabelItem(p1)
 	return v1
 end
 
-local function _(p1)
-	-- upvalues: config1 (copy)
-	return if p1.action and p1.action.type then config1[p1.action.type] else nil
+local function getButtonAction(p1) --[[ Line: 62 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Data (copy)
+	return if p1.action and p1.action.type then Data[p1.action.type] else nil
 end
 
 return function(p1)
-	-- upvalues: config (copy), SocialUpsellType (copy), GetDeepValueFunction (copy), getCountdownLabelItem (copy), CryoModule (copy), config1 (copy), CreateCommonSocialUpsellBannerConfigFunction (copy)
-	local Entry = config[p1.modal_variant] or SocialUpsellType.Unknown
+	-- upvalues: Map (copy), SocialUpsellType (copy), GetDeepValueFunction (copy), getCountdownLabelItem (copy), CryoModule (copy), Data (copy), CreateCommonSocialUpsellBannerConfigFunction (copy), getButtonAction (copy)
+	local Entry = Map[p1.modal_variant] or SocialUpsellType.Unknown
 	local LabelItems = {}
 	local ModalLayoutButtons = GetDeepValueFunction(p1, "modal_layout.buttons")
 	local CountdownLabelItem = getCountdownLabelItem(p1)
@@ -63,10 +67,10 @@ return function(p1)
 		isDismissable = GetDeepValueFunction(p1, "modal_layout.dismissible"),
 		labelItems = LabelItems,
 		buttons = CryoModule.List.filterMap(ModalLayoutButtons, function(p2)
-			-- upvalues: config1 (upval)
-			local Entry = if p2.action and p2.action.type then config1[p2.action.type] else nil
+			-- upvalues: Data (upval), getButtonAction (upval)
+			local ButtonAction = getButtonAction(p2)
 			
-			return if Entry and p2.text then { text = p2.text, action = Entry } else nil
+			return if ButtonAction and p2.text then { text = p2.text, action = ButtonAction } else nil
 		end)
 	})
 end

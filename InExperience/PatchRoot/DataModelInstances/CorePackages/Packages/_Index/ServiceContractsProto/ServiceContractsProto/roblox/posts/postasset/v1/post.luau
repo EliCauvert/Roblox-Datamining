@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 63.9ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Label = {}
 local DurationModule = require(script.Parent.Parent.Parent.Parent.Parent.google.protobuf.duration)
@@ -24,8 +27,8 @@ function Module:encode()
 		Buf, Count = ProtoModule.writeBuffer(WriteTagResult, WriteTagResult2, EncodeResult, buffer.len(EncodeResult))
 	end
 	if self.tracks ~= nil and #self.tracks > 0 then
-		for _, track in self.tracks do
-			local EncodeResult = track:encode()
+		for _, Track in self.tracks do
+			local EncodeResult = Track:encode()
 			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult1, WriteTagResult2_1, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -39,33 +42,33 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy), Label (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v31 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v31 = ProtoModule.readVarInt(Buf, v1)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v31 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.metadata = Label.PostMetadata.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v31 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				table.insert(NewModule.tracks, Label.Track.decode(Buffer2))
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v31 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v31 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -74,20 +77,20 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.metadata ~= nil then
-		t.metadata = self.metadata:jsonEncode()
+		T.metadata = self.metadata:jsonEncode()
 	end
 	if self.tracks ~= nil and #self.tracks > 0 then
 		local Tracks = {}
 		
-		for _, track in self.tracks do
-			table.insert(Tracks, track:jsonEncode())
+		for _, Track in self.tracks do
+			table.insert(Tracks, Track:jsonEncode())
 		end
-		t.tracks = Tracks
+		T.tracks = Tracks
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -100,8 +103,8 @@ function Module:jsonDecode()
 	if self.tracks ~= nil then
 		local Tracks = {}
 		
-		for _, track in self.tracks do
-			table.insert(Tracks, Label.Track.jsonDecode(track))
+		for _, Track in self.tracks do
+			table.insert(Tracks, Label.Track.jsonDecode(Track))
 		end
 		NewModule.tracks = Tracks
 	end
@@ -158,43 +161,43 @@ end
 function Module1.decode(Buf)
 	-- upvalues: Module1 (copy), ProtoModule (copy), Label (copy), DurationModule (copy)
 	local NewModule = Module1.new()
-	local v2 = 0
-	while v2 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v57 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
 				local VarIntI32
-				VarIntI32, v57 = ProtoModule.readVarIntI32(Buf, v2)
+				VarIntI32, A = ProtoModule.readVarIntI32(Buf, A)
 				NewModule.origin = Label.PostOrigin.fromNumber(VarIntI32) or VarIntI32
 			else
 				local _
-				_, v57 = ProtoModule.readVarInt(Buf, v2)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, v57 = ProtoModule.readBuffer(Buf, v2)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.caption = buffer.tostring(Buffer1)
 			elseif Tag == 3 then
 				local Buffer2
-				Buffer2, v57 = ProtoModule.readBuffer(Buf, v2)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.total_duration = DurationModule.Duration.decode(Buffer2)
 			elseif Tag == 4 then
 				local Buffer3
-				Buffer3, v57 = ProtoModule.readBuffer(Buf, v2)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.content_language = buffer.tostring(Buffer3)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
-				v2 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v57 = ProtoModule.readFixed32(Buf, v2)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v57 = ProtoModule.readFixed64(Buf, v2)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -204,21 +207,21 @@ end
 
 function Module1:jsonEncode()
 	-- upvalues: Label (copy)
-	local t = {}
+	local T = {}
 	
 	if self.origin ~= nil and (self.origin ~= nil and self.origin ~= 0 or self.origin ~= Label.PostOrigin.fromNumber(0)) then
-		t.origin = if typeof(self.origin) == "number" then self.origin else Label.PostOrigin.toNumber(self.origin)
+		T.origin = if typeof(self.origin) == "number" then self.origin else Label.PostOrigin.toNumber(self.origin)
 	end
 	if self.caption ~= nil and self.caption ~= "" then
-		t.caption = self.caption
+		T.caption = self.caption
 	end
 	if self.total_duration ~= nil then
-		t.totalDuration = self.total_duration:jsonEncode()
+		T.totalDuration = self.total_duration:jsonEncode()
 	end
 	if self.content_language ~= nil and self.content_language ~= "" then
-		t.contentLanguage = self.content_language
+		T.contentLanguage = self.content_language
 	end
-	return t
+	return T
 end
 
 function Module1:jsonDecode()
@@ -273,8 +276,8 @@ function Module2:encode()
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult, WriteTagResult2, Label.TrackType.toNumber(self.type))
 	end
 	if self.slots ~= nil and #self.slots > 0 then
-		for _, slot in self.slots do
-			local EncodeResult = slot:encode()
+		for _, Slot in self.slots do
+			local EncodeResult = Slot:encode()
 			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult1, WriteTagResult2_1, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -288,35 +291,35 @@ end
 function Module2.decode(Buf)
 	-- upvalues: Module2 (copy), ProtoModule (copy), Label (copy)
 	local NewModule = Module2.new()
-	local v3 = 0
-	while v3 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v79 = ProtoModule.readTag(Buf, v3)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
 				local VarIntI32
-				VarIntI32, v79 = ProtoModule.readVarIntI32(Buf, v3)
+				VarIntI32, A = ProtoModule.readVarIntI32(Buf, A)
 				NewModule.type = Label.TrackType.fromNumber(VarIntI32) or VarIntI32
 			else
 				local _
-				_, v79 = ProtoModule.readVarInt(Buf, v3)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, v79 = ProtoModule.readBuffer(Buf, v3)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				table.insert(NewModule.slots, Label.Slot.decode(Buffer1))
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
-				v3 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v79 = ProtoModule.readFixed32(Buf, v3)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v79 = ProtoModule.readFixed64(Buf, v3)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -326,20 +329,20 @@ end
 
 function Module2:jsonEncode()
 	-- upvalues: Label (copy)
-	local t = {}
+	local T = {}
 	
 	if self.type ~= nil and (self.type ~= nil and self.type ~= 0 or self.type ~= Label.TrackType.fromNumber(0)) then
-		t.type = if typeof(self.type) == "number" then self.type else Label.TrackType.toNumber(self.type)
+		T.type = if typeof(self.type) == "number" then self.type else Label.TrackType.toNumber(self.type)
 	end
 	if self.slots ~= nil and #self.slots > 0 then
 		local Slots = {}
 		
-		for _, slot in self.slots do
-			table.insert(Slots, slot:jsonEncode())
+		for _, Slot in self.slots do
+			table.insert(Slots, Slot:jsonEncode())
 		end
-		t.slots = Slots
+		T.slots = Slots
 	end
-	return t
+	return T
 end
 
 function Module2:jsonDecode()
@@ -352,8 +355,8 @@ function Module2:jsonDecode()
 	if self.slots ~= nil then
 		local Slots = {}
 		
-		for _, slot in self.slots do
-			table.insert(Slots, Label.Slot.jsonDecode(slot))
+		for _, Slot in self.slots do
+			table.insert(Slots, Label.Slot.jsonDecode(Slot))
 		end
 		NewModule.slots = Slots
 	end
@@ -420,58 +423,58 @@ end
 function Module3.decode(Buf)
 	-- upvalues: Module3 (copy), ProtoModule (copy), Label (copy)
 	local NewModule = Module3.new()
-	local v4 = 0
-	while v4 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v113 = ProtoModule.readTag(Buf, v4)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v113 = ProtoModule.readVarInt(Buf, v4)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v113 = ProtoModule.readBuffer(Buf, v4)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.slot_id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v113 = ProtoModule.readBuffer(Buf, v4)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.time_range = Label.TimeRange.decode(Buffer2)
 			elseif Tag == 10 then
 				local Buffer3
-				Buffer3, v113 = ProtoModule.readBuffer(Buf, v4)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.content = {
 					type = "visual",
 					value = Label.VisualSlot.decode(Buffer3)
 				}
 			elseif Tag == 11 then
 				local Buffer4
-				Buffer4, v113 = ProtoModule.readBuffer(Buf, v4)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.content = { type = "audio", value = Label.AudioSlot.decode(Buffer4) }
 			elseif Tag == 12 then
 				local Buffer5
-				Buffer5, v113 = ProtoModule.readBuffer(Buf, v4)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.content = {
 					type = "experience_annotation",
 					value = Label.ExperienceAnnotationSlot.decode(Buffer5)
 				}
 			elseif Tag == 13 then
 				local Buffer6
-				Buffer6, v113 = ProtoModule.readBuffer(Buf, v4)
+				Buffer6, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.content = {
 					type = "avatar_annotation",
 					value = Label.AvatarAnnotationSlot.decode(Buffer6)
 				}
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
-				v4 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v113 = ProtoModule.readFixed32(Buf, v4)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v113 = ProtoModule.readFixed64(Buf, v4)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -480,35 +483,35 @@ function Module3.decode(Buf)
 end
 
 function Module3:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.slot_id ~= nil and self.slot_id ~= "" then
-		t.slotId = self.slot_id
+		T.slotId = self.slot_id
 	end
 	if self.time_range ~= nil then
-		t.timeRange = self.time_range:jsonEncode()
+		T.timeRange = self.time_range:jsonEncode()
 	end
 	if self.content ~= nil then
 		if self.content.type == "visual" then
-			t.visual = self.content.value:jsonEncode()
+			T.visual = self.content.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.content.type == "audio" then
-			t.audio = self.content.value:jsonEncode()
+			T.audio = self.content.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.content.type == "experience_annotation" then
-			t.experienceAnnotation = self.content.value:jsonEncode()
+			T.experienceAnnotation = self.content.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.content.type == "avatar_annotation" then
-			t.avatarAnnotation = self.content.value:jsonEncode()
+			T.avatarAnnotation = self.content.value:jsonEncode()
 		end
 	end
-	return t
+	return T
 end
 
 function Module3:jsonDecode()
@@ -626,52 +629,52 @@ end
 function Module4.decode(Buf)
 	-- upvalues: Module4 (copy), ProtoModule (copy), Label (copy)
 	local NewModule = Module4.new()
-	local v5 = 0
-	while v5 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v149 = ProtoModule.readTag(Buf, v5)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.z_index, v149 = ProtoModule.readVarIntI32(Buf, v5)
+				NewModule.z_index, A = ProtoModule.readVarIntI32(Buf, A)
 			else
 				local _
-				_, v149 = ProtoModule.readVarInt(Buf, v5)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, v149 = ProtoModule.readBuffer(Buf, v5)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.transform = Label.Transform.decode(Buffer1)
 			elseif Tag == 10 then
 				local Buffer2
-				Buffer2, v149 = ProtoModule.readBuffer(Buf, v5)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.content = { type = "video", value = Label.VideoSlot.decode(Buffer2) }
 			elseif Tag == 11 then
 				local Buffer3
-				Buffer3, v149 = ProtoModule.readBuffer(Buf, v5)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.content = { type = "image", value = Label.ImageSlot.decode(Buffer3) }
 			elseif Tag == 12 then
 				local Buffer4
-				Buffer4, v149 = ProtoModule.readBuffer(Buf, v5)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.content = {
 					type = "text_label",
 					value = Label.TextLabelSlot.decode(Buffer4)
 				}
 			elseif Tag == 13 then
 				local Buffer5
-				Buffer5, v149 = ProtoModule.readBuffer(Buf, v5)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.content = { type = "scene", value = Label.SceneSlot.decode(Buffer5) }
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v5)
-				v5 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v149 = ProtoModule.readFixed32(Buf, v5)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v149 = ProtoModule.readFixed64(Buf, v5)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -680,35 +683,35 @@ function Module4.decode(Buf)
 end
 
 function Module4:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.z_index ~= nil and self.z_index ~= 0 then
-		t.zIndex = self.z_index
+		T.zIndex = self.z_index
 	end
 	if self.transform ~= nil then
-		t.transform = self.transform:jsonEncode()
+		T.transform = self.transform:jsonEncode()
 	end
 	if self.content ~= nil then
 		if self.content.type == "video" then
-			t.video = self.content.value:jsonEncode()
+			T.video = self.content.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.content.type == "image" then
-			t.image = self.content.value:jsonEncode()
+			T.image = self.content.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.content.type == "text_label" then
-			t.textLabel = self.content.value:jsonEncode()
+			T.textLabel = self.content.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.content.type == "scene" then
-			t.scene = self.content.value:jsonEncode()
+			T.scene = self.content.value:jsonEncode()
 		end
 	end
-	return t
+	return T
 end
 
 function Module4:jsonDecode()
@@ -797,33 +800,33 @@ end
 function Module5.decode(Buf)
 	-- upvalues: Module5 (copy), ProtoModule (copy), Label (copy)
 	local NewModule = Module5.new()
-	local v6 = 0
-	while v6 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v172 = ProtoModule.readTag(Buf, v6)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.asset_id, v172 = ProtoModule.readVarIntI64(Buf, v6)
+				NewModule.asset_id, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v172 = ProtoModule.readVarInt(Buf, v6)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, v172 = ProtoModule.readBuffer(Buf, v6)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.trim = Label.TimeRange.decode(Buffer1)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v6)
-				v6 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v172 = ProtoModule.readFixed32(Buf, v6)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v172 = ProtoModule.readFixed64(Buf, v6)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -832,15 +835,15 @@ function Module5.decode(Buf)
 end
 
 function Module5:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.asset_id ~= nil and self.asset_id ~= 0 then
-		t.assetId = self.asset_id
+		T.assetId = self.asset_id
 	end
 	if self.trim ~= nil then
-		t.trim = self.trim:jsonEncode()
+		T.trim = self.trim:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module5:jsonDecode()
@@ -893,27 +896,27 @@ end
 function Module6.decode(Buf)
 	-- upvalues: Module6 (copy), ProtoModule (copy)
 	local NewModule = Module6.new()
-	local v7 = 0
-	while v7 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v188 = ProtoModule.readTag(Buf, v7)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.asset_id, v188 = ProtoModule.readVarIntI64(Buf, v7)
+				NewModule.asset_id, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v188 = ProtoModule.readVarInt(Buf, v7)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v7)
-			v7 = VarInt2 + VarInt
+			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+			A = VarInt2 + VarInt
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v188 = ProtoModule.readFixed32(Buf, v7)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v188 = ProtoModule.readFixed64(Buf, v7)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -922,12 +925,12 @@ function Module6.decode(Buf)
 end
 
 function Module6:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.asset_id ~= nil and self.asset_id ~= 0 then
-		t.assetId = self.asset_id
+		T.assetId = self.asset_id
 	end
-	return t
+	return T
 end
 
 function Module6:jsonDecode()
@@ -999,47 +1002,47 @@ end
 function Module7.decode(Buf)
 	-- upvalues: Module7 (copy), ProtoModule (copy), Label (copy)
 	local NewModule = Module7.new()
-	local v8 = 0
-	while v8 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v213 = ProtoModule.readTag(Buf, v8)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 3 then
 				local VarIntI32
-				VarIntI32, v213 = ProtoModule.readVarIntI32(Buf, v8)
+				VarIntI32, A = ProtoModule.readVarIntI32(Buf, A)
 				NewModule.text_x_alignment = Label.TextXAlignment.fromNumber(VarIntI32) or VarIntI32
 			else
 				local _
-				_, v213 = ProtoModule.readVarInt(Buf, v8)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v213 = ProtoModule.readBuffer(Buf, v8)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.text = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v213 = ProtoModule.readBuffer(Buf, v8)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.font = Label.FontInfo.decode(Buffer2)
 			elseif Tag == 4 then
 				local Buffer3
-				Buffer3, v213 = ProtoModule.readBuffer(Buf, v8)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.font_color = Label.Color3.decode(Buffer3)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v8)
-				v8 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			if Tag == 5 then
-				NewModule.font_size, v213 = ProtoModule.readFloat(Buf, v8)
+				NewModule.font_size, A = ProtoModule.readFloat(Buf, A)
 			else
 				local _
-				_, v213 = ProtoModule.readFixed32(Buf, v8)
+				_, A = ProtoModule.readFixed32(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v213 = ProtoModule.readFixed64(Buf, v8)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1049,24 +1052,24 @@ end
 
 function Module7:jsonEncode()
 	-- upvalues: Label (copy), ProtoModule (copy)
-	local t = {}
+	local T = {}
 	
 	if self.text ~= nil and self.text ~= "" then
-		t.text = self.text
+		T.text = self.text
 	end
 	if self.font ~= nil then
-		t.font = self.font:jsonEncode()
+		T.font = self.font:jsonEncode()
 	end
 	if self.text_x_alignment ~= nil and (self.text_x_alignment ~= nil and self.text_x_alignment ~= 0 or self.text_x_alignment ~= Label.TextXAlignment.fromNumber(0)) then
-		t.textXAlignment = if typeof(self.text_x_alignment) == "number" then self.text_x_alignment else Label.TextXAlignment.toNumber(self.text_x_alignment)
+		T.textXAlignment = if typeof(self.text_x_alignment) == "number" then self.text_x_alignment else Label.TextXAlignment.toNumber(self.text_x_alignment)
 	end
 	if self.font_color ~= nil then
-		t.fontColor = self.font_color:jsonEncode()
+		T.fontColor = self.font_color:jsonEncode()
 	end
 	if self.font_size ~= nil and self.font_size ~= 0 then
-		t.fontSize = ProtoModule.json.serializeNumber(self.font_size)
+		T.fontSize = ProtoModule.json.serializeNumber(self.font_size)
 	end
-	return t
+	return T
 end
 
 function Module7:jsonDecode()
@@ -1139,31 +1142,31 @@ end
 function Module8.decode(Buf)
 	-- upvalues: Module8 (copy), ProtoModule (copy)
 	local NewModule = Module8.new()
-	local v9 = 0
-	while v9 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v234 = ProtoModule.readTag(Buf, v9)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.asset_id, v234 = ProtoModule.readVarIntI64(Buf, v9)
+				NewModule.asset_id, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v234 = ProtoModule.readVarInt(Buf, v9)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
-				NewModule.rbxm_data, v234 = ProtoModule.readBuffer(Buf, v9)
+				NewModule.rbxm_data, A = ProtoModule.readBuffer(Buf, A)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v9)
-				v9 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v234 = ProtoModule.readFixed32(Buf, v9)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v234 = ProtoModule.readFixed64(Buf, v9)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1173,15 +1176,15 @@ end
 
 function Module8:jsonEncode()
 	-- upvalues: ProtoModule (copy)
-	local t = {}
+	local T = {}
 	
 	if self.asset_id ~= nil and self.asset_id ~= 0 then
-		t.assetId = self.asset_id
+		T.assetId = self.asset_id
 	end
 	if self.rbxm_data ~= nil and buffer.len(self.rbxm_data) > 0 then
-		t.rbxmData = ProtoModule.json.serializeBuffer(self.rbxm_data)
+		T.rbxmData = ProtoModule.json.serializeBuffer(self.rbxm_data)
 	end
-	return t
+	return T
 end
 
 function Module8:jsonDecode()
@@ -1260,48 +1263,48 @@ end
 function Module9.decode(Buf)
 	-- upvalues: Module9 (copy), ProtoModule (copy), Label (copy)
 	local NewModule = Module9.new()
-	local v10 = 0
-	while v10 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v260 = ProtoModule.readTag(Buf, v10)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.asset_id, v260 = ProtoModule.readVarIntI64(Buf, v10)
+				NewModule.asset_id, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 3 then
 				local VarIntI32
-				VarIntI32, v260 = ProtoModule.readVarIntI32(Buf, v10)
+				VarIntI32, A = ProtoModule.readVarIntI32(Buf, A)
 				NewModule.audio_type = Label.AudioType.fromNumber(VarIntI32) or VarIntI32
 			else
 				local _
-				_, v260 = ProtoModule.readVarInt(Buf, v10)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, v260 = ProtoModule.readBuffer(Buf, v10)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.trim = Label.TimeRange.decode(Buffer1)
 			elseif Tag == 4 then
 				local Buffer2
-				Buffer2, v260 = ProtoModule.readBuffer(Buf, v10)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.source_trim = Label.TimeRange.decode(Buffer2)
 			elseif Tag == 10 then
 				local Buffer3
-				Buffer3, v260 = ProtoModule.readBuffer(Buf, v10)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.context = {
 					type = "tts",
 					value = Label.TtsAudioContext.decode(Buffer3)
 				}
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v10)
-				v10 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v260 = ProtoModule.readFixed32(Buf, v10)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v260 = ProtoModule.readFixed64(Buf, v10)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1311,24 +1314,24 @@ end
 
 function Module9:jsonEncode()
 	-- upvalues: Label (copy)
-	local t = {}
+	local T = {}
 	
 	if self.asset_id ~= nil and self.asset_id ~= 0 then
-		t.assetId = self.asset_id
+		T.assetId = self.asset_id
 	end
 	if self.trim ~= nil then
-		t.trim = self.trim:jsonEncode()
+		T.trim = self.trim:jsonEncode()
 	end
 	if self.audio_type ~= nil and (self.audio_type ~= nil and self.audio_type ~= 0 or self.audio_type ~= Label.AudioType.fromNumber(0)) then
-		t.audioType = if typeof(self.audio_type) == "number" then self.audio_type else Label.AudioType.toNumber(self.audio_type)
+		T.audioType = if typeof(self.audio_type) == "number" then self.audio_type else Label.AudioType.toNumber(self.audio_type)
 	end
 	if self.source_trim ~= nil then
-		t.sourceTrim = self.source_trim:jsonEncode()
+		T.sourceTrim = self.source_trim:jsonEncode()
 	end
 	if self.context ~= nil and self.context.type == "tts" then
-		t.tts = self.context.value:jsonEncode()
+		T.tts = self.context.value:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module9:jsonDecode()
@@ -1414,38 +1417,38 @@ end
 function Module10.decode(Buf)
 	-- upvalues: Module10 (copy), ProtoModule (copy)
 	local NewModule = Module10.new()
-	local v11 = 0
-	while v11 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v285 = ProtoModule.readTag(Buf, v11)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 2 then
-				NewModule.voice_id, v285 = ProtoModule.readVarIntI64(Buf, v11)
+				NewModule.voice_id, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v285 = ProtoModule.readVarInt(Buf, v11)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v285 = ProtoModule.readBuffer(Buf, v11)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.text = buffer.tostring(Buffer1)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v11)
-				v11 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v285 = ProtoModule.readFixed32(Buf, v11)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			if Tag == 3 then
-				NewModule.pitch, v285 = ProtoModule.readDouble(Buf, v11)
+				NewModule.pitch, A = ProtoModule.readDouble(Buf, A)
 			elseif Tag == 4 then
-				NewModule.speed, v285 = ProtoModule.readDouble(Buf, v11)
+				NewModule.speed, A = ProtoModule.readDouble(Buf, A)
 			else
 				local _
-				_, v285 = ProtoModule.readFixed64(Buf, v11)
+				_, A = ProtoModule.readFixed64(Buf, A)
 			end
 		else
 			error("Unsupported wire type: " .. Tag2)
@@ -1456,21 +1459,21 @@ end
 
 function Module10:jsonEncode()
 	-- upvalues: ProtoModule (copy)
-	local t = {}
+	local T = {}
 	
 	if self.text ~= nil and self.text ~= "" then
-		t.text = self.text
+		T.text = self.text
 	end
 	if self.voice_id ~= nil and self.voice_id ~= 0 then
-		t.voiceId = self.voice_id
+		T.voiceId = self.voice_id
 	end
 	if self.pitch ~= nil and self.pitch ~= 0 then
-		t.pitch = ProtoModule.json.serializeNumber(self.pitch)
+		T.pitch = ProtoModule.json.serializeNumber(self.pitch)
 	end
 	if self.speed ~= nil and self.speed ~= 0 then
-		t.speed = ProtoModule.json.serializeNumber(self.speed)
+		T.speed = ProtoModule.json.serializeNumber(self.speed)
 	end
-	return t
+	return T
 end
 
 function Module10:jsonDecode()
@@ -1534,29 +1537,29 @@ end
 function Module11.decode(Buf)
 	-- upvalues: Module11 (copy), ProtoModule (copy)
 	local NewModule = Module11.new()
-	local v12 = 0
-	while v12 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v303 = ProtoModule.readTag(Buf, v12)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.universe_id, v303 = ProtoModule.readVarIntI64(Buf, v12)
+				NewModule.universe_id, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 2 then
-				NewModule.place_id, v303 = ProtoModule.readVarIntI64(Buf, v12)
+				NewModule.place_id, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v303 = ProtoModule.readVarInt(Buf, v12)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v12)
-			v12 = VarInt2 + VarInt
+			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+			A = VarInt2 + VarInt
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v303 = ProtoModule.readFixed32(Buf, v12)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v303 = ProtoModule.readFixed64(Buf, v12)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1565,15 +1568,15 @@ function Module11.decode(Buf)
 end
 
 function Module11:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.universe_id ~= nil and self.universe_id ~= 0 then
-		t.universeId = self.universe_id
+		T.universeId = self.universe_id
 	end
 	if self.place_id ~= nil and self.place_id ~= 0 then
-		t.placeId = self.place_id
+		T.placeId = self.place_id
 	end
-	return t
+	return T
 end
 
 function Module11:jsonDecode()
@@ -1629,27 +1632,27 @@ end
 function Module12.decode(Buf)
 	-- upvalues: Module12 (copy), ProtoModule (copy)
 	local NewModule = Module12.new()
-	local v13 = 0
-	while v13 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v318 = ProtoModule.readTag(Buf, v13)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.outfit_id, v318 = ProtoModule.readVarIntI64(Buf, v13)
+				NewModule.outfit_id, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v318 = ProtoModule.readVarInt(Buf, v13)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v13)
-			v13 = VarInt2 + VarInt
+			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+			A = VarInt2 + VarInt
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v318 = ProtoModule.readFixed32(Buf, v13)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v318 = ProtoModule.readFixed64(Buf, v13)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1658,12 +1661,12 @@ function Module12.decode(Buf)
 end
 
 function Module12:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.outfit_id ~= nil and self.outfit_id ~= 0 then
-		t.outfitId = self.outfit_id
+		T.outfitId = self.outfit_id
 	end
-	return t
+	return T
 end
 
 function Module12:jsonDecode()
@@ -1720,33 +1723,33 @@ end
 function Module13.decode(Buf)
 	-- upvalues: Module13 (copy), ProtoModule (copy), DurationModule (copy)
 	local NewModule = Module13.new()
-	local v14 = 0
-	while v14 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v337 = ProtoModule.readTag(Buf, v14)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v337 = ProtoModule.readVarInt(Buf, v14)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v337 = ProtoModule.readBuffer(Buf, v14)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.offset_duration = DurationModule.Duration.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v337 = ProtoModule.readBuffer(Buf, v14)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.duration = DurationModule.Duration.decode(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v14)
-				v14 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v337 = ProtoModule.readFixed32(Buf, v14)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v337 = ProtoModule.readFixed64(Buf, v14)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1755,15 +1758,15 @@ function Module13.decode(Buf)
 end
 
 function Module13:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.offset_duration ~= nil then
-		t.offsetDuration = self.offset_duration:jsonEncode()
+		T.offsetDuration = self.offset_duration:jsonEncode()
 	end
 	if self.duration ~= nil then
-		t.duration = self.duration:jsonEncode()
+		T.duration = self.duration:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module13:jsonDecode()
@@ -1827,35 +1830,35 @@ end
 function Module14.decode(Buf)
 	-- upvalues: Module14 (copy), ProtoModule (copy), Label (copy)
 	local NewModule = Module14.new()
-	local v15 = 0
-	while v15 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v359 = ProtoModule.readTag(Buf, v15)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v359 = ProtoModule.readVarInt(Buf, v15)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v359 = ProtoModule.readBuffer(Buf, v15)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.position = Label.Vec2.decode(Buffer1)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v15)
-				v15 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			if Tag == 2 then
-				NewModule.rotation, v359 = ProtoModule.readFloat(Buf, v15)
+				NewModule.rotation, A = ProtoModule.readFloat(Buf, A)
 			elseif Tag == 3 then
-				NewModule.scale, v359 = ProtoModule.readFloat(Buf, v15)
+				NewModule.scale, A = ProtoModule.readFloat(Buf, A)
 			else
 				local _
-				_, v359 = ProtoModule.readFixed32(Buf, v15)
+				_, A = ProtoModule.readFixed32(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v359 = ProtoModule.readFixed64(Buf, v15)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1865,18 +1868,18 @@ end
 
 function Module14:jsonEncode()
 	-- upvalues: ProtoModule (copy)
-	local t = {}
+	local T = {}
 	
 	if self.position ~= nil then
-		t.position = self.position:jsonEncode()
+		T.position = self.position:jsonEncode()
 	end
 	if self.rotation ~= nil and self.rotation ~= 0 then
-		t.rotation = ProtoModule.json.serializeNumber(self.rotation)
+		T.rotation = ProtoModule.json.serializeNumber(self.rotation)
 	end
 	if self.scale ~= nil and self.scale ~= 0 then
-		t.scale = ProtoModule.json.serializeNumber(self.scale)
+		T.scale = ProtoModule.json.serializeNumber(self.scale)
 	end
-	return t
+	return T
 end
 
 function Module14:jsonDecode()
@@ -1934,29 +1937,29 @@ end
 function Module15.decode(Buf)
 	-- upvalues: Module15 (copy), ProtoModule (copy)
 	local NewModule = Module15.new()
-	local v16 = 0
-	while v16 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v377 = ProtoModule.readTag(Buf, v16)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v377 = ProtoModule.readVarInt(Buf, v16)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v16)
-			v16 = VarInt2 + VarInt
+			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+			A = VarInt2 + VarInt
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			if Tag == 1 then
-				NewModule.x, v377 = ProtoModule.readFloat(Buf, v16)
+				NewModule.x, A = ProtoModule.readFloat(Buf, A)
 			elseif Tag == 2 then
-				NewModule.y, v377 = ProtoModule.readFloat(Buf, v16)
+				NewModule.y, A = ProtoModule.readFloat(Buf, A)
 			else
 				local _
-				_, v377 = ProtoModule.readFixed32(Buf, v16)
+				_, A = ProtoModule.readFixed32(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v377 = ProtoModule.readFixed64(Buf, v16)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1966,15 +1969,15 @@ end
 
 function Module15:jsonEncode()
 	-- upvalues: ProtoModule (copy)
-	local t = {}
+	local T = {}
 	
 	if self.x ~= nil and self.x ~= 0 then
-		t.x = ProtoModule.json.serializeNumber(self.x)
+		T.x = ProtoModule.json.serializeNumber(self.x)
 	end
 	if self.y ~= nil and self.y ~= 0 then
-		t.y = ProtoModule.json.serializeNumber(self.y)
+		T.y = ProtoModule.json.serializeNumber(self.y)
 	end
-	return t
+	return T
 end
 
 function Module15:jsonDecode()
@@ -2034,31 +2037,31 @@ end
 function Module16.decode(Buf)
 	-- upvalues: Module16 (copy), ProtoModule (copy)
 	local NewModule = Module16.new()
-	local v17 = 0
-	while v17 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v396 = ProtoModule.readTag(Buf, v17)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v396 = ProtoModule.readVarInt(Buf, v17)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v17)
-			v17 = VarInt2 + VarInt
+			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+			A = VarInt2 + VarInt
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			if Tag == 1 then
-				NewModule.r, v396 = ProtoModule.readFloat(Buf, v17)
+				NewModule.r, A = ProtoModule.readFloat(Buf, A)
 			elseif Tag == 2 then
-				NewModule.g, v396 = ProtoModule.readFloat(Buf, v17)
+				NewModule.g, A = ProtoModule.readFloat(Buf, A)
 			elseif Tag == 3 then
-				NewModule.b, v396 = ProtoModule.readFloat(Buf, v17)
+				NewModule.b, A = ProtoModule.readFloat(Buf, A)
 			else
 				local _
-				_, v396 = ProtoModule.readFixed32(Buf, v17)
+				_, A = ProtoModule.readFixed32(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v396 = ProtoModule.readFixed64(Buf, v17)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -2068,18 +2071,18 @@ end
 
 function Module16:jsonEncode()
 	-- upvalues: ProtoModule (copy)
-	local t = {}
+	local T = {}
 	
 	if self.r ~= nil and self.r ~= 0 then
-		t.r = ProtoModule.json.serializeNumber(self.r)
+		T.r = ProtoModule.json.serializeNumber(self.r)
 	end
 	if self.g ~= nil and self.g ~= 0 then
-		t.g = ProtoModule.json.serializeNumber(self.g)
+		T.g = ProtoModule.json.serializeNumber(self.g)
 	end
 	if self.b ~= nil and self.b ~= 0 then
-		t.b = ProtoModule.json.serializeNumber(self.b)
+		T.b = ProtoModule.json.serializeNumber(self.b)
 	end
-	return t
+	return T
 end
 
 function Module16:jsonDecode()
@@ -2137,36 +2140,36 @@ end
 function Module17.decode(Buf)
 	-- upvalues: Module17 (copy), ProtoModule (copy), Label (copy)
 	local NewModule = Module17.new()
-	local v18 = 0
-	while v18 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v413 = ProtoModule.readTag(Buf, v18)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
 				local VarIntI32
-				VarIntI32, v413 = ProtoModule.readVarIntI32(Buf, v18)
+				VarIntI32, A = ProtoModule.readVarIntI32(Buf, A)
 				NewModule.font_source = {
 					type = "enumerated_font",
 					value = Label.EnumeratedFont.fromNumber(VarIntI32) or VarIntI32
 				}
 			elseif Tag == 2 then
 				local VarIntI64
-				VarIntI64, v413 = ProtoModule.readVarIntI64(Buf, v18)
+				VarIntI64, A = ProtoModule.readVarIntI64(Buf, A)
 				NewModule.font_source = { type = "family_asset_id", value = VarIntI64 }
 			else
 				local _
-				_, v413 = ProtoModule.readVarInt(Buf, v18)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v18)
-			v18 = VarInt2 + VarInt
+			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+			A = VarInt2 + VarInt
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v413 = ProtoModule.readFixed32(Buf, v18)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v413 = ProtoModule.readFixed64(Buf, v18)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -2176,19 +2179,19 @@ end
 
 function Module17:jsonEncode()
 	-- upvalues: Label (copy)
-	local t = {}
+	local T = {}
 	
 	if self.font_source ~= nil then
 		if self.font_source.type == "enumerated_font" then
-			t.enumeratedFont = if typeof(self.font_source.value) == "number" then self.font_source.value else Label.EnumeratedFont.toNumber(self.font_source.value)
+			T.enumeratedFont = if typeof(self.font_source.value) == "number" then self.font_source.value else Label.EnumeratedFont.toNumber(self.font_source.value)
 			
-			return t
+			return T
 		end
 		if self.font_source.type == "family_asset_id" then
-			t.familyAssetId = self.font_source.value
+			T.familyAssetId = self.font_source.value
 		end
 	end
-	return t
+	return T
 end
 
 function Module17:jsonDecode()

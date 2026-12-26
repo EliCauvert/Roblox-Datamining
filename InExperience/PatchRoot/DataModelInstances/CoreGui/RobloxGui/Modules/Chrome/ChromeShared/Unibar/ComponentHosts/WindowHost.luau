@@ -1,4 +1,7 @@
-﻿local ChromeShared = script:FindFirstAncestor("ChromeShared")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 16.3ms ]]
+
+local ChromeShared = script:FindFirstAncestor("ChromeShared")
 local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
@@ -30,11 +33,11 @@ local FFlagTokenizeUnibarConstantsWithStyleProvider = require(ChromeShared.Flags
 local InExperienceSideSheetModule = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
 local FFlagKeepSideSheetOpenBesideMenu = InExperienceSideSheetModule.Flags.FFlagKeepSideSheetOpenBesideMenu
 local UseWindowSizeModule = require(ChromeShared.Hooks.useWindowSize)
-local config = { dampingRatio = 1, frequency = 3 }
+local Config = { dampingRatio = 1, frequency = 3 }
 local Flag = false
 
 return function(p1)
-	-- upvalues: UseWindowSizeModule (copy), ReactModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), FFlagTopBarSignalizeMenuOpen (copy), UseSelectorFunction (copy), InExperienceSideSheetModule (copy), SignalsModule (copy), ReactOtterModule (copy), config (copy), CoreGuiCommonModule (copy), SettingsShowSignal (copy), ServiceModule (copy), ConstantsModule (copy), ChromeAnalyticsModule (copy), UserInputService (copy), ShouldRejectMultiTouchModule (copy), FFlagTokenizeUnibarConstantsWithStyleProvider (copy), GetUIScaleFunction (copy), VRService (copy), Flag (ref), MouseIconOverrideService (copy), SelfieViewCursorOverride (copy), FixWindowDragStaleConnection (copy), FixWindowDragError (copy), TweenService (copy), ChromeWindowLayoutOrder (copy), UseStyleSheetFunction (copy), ReactRobloxModule (copy), DebounceModule (copy), Interactable (copy), CoreGui (copy)
+	-- upvalues: UseWindowSizeModule (copy), ReactModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), FFlagTopBarSignalizeMenuOpen (copy), UseSelectorFunction (copy), InExperienceSideSheetModule (copy), SignalsModule (copy), ReactOtterModule (copy), Config (copy), CoreGuiCommonModule (copy), SettingsShowSignal (copy), ServiceModule (copy), ConstantsModule (copy), ChromeAnalyticsModule (copy), UserInputService (copy), ShouldRejectMultiTouchModule (copy), FFlagTokenizeUnibarConstantsWithStyleProvider (copy), GetUIScaleFunction (copy), VRService (copy), Flag (ref), MouseIconOverrideService (copy), SelfieViewCursorOverride (copy), FixWindowDragStaleConnection (copy), FixWindowDragError (copy), TweenService (copy), ChromeWindowLayoutOrder (copy), UseStyleSheetFunction (copy), ReactRobloxModule (copy), DebounceModule (copy), Interactable (copy), CoreGui (copy)
 	local UseWindowSizeModuleResult = UseWindowSizeModule(p1.integration.integration)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -52,12 +55,12 @@ return function(p1)
 	local UseSelectorResult = if FFlagTopBarSignalizeMenuOpen then nil else UseSelectorFunction(function(p2)
 		return p2.displayOptions.menuOpen or p2.displayOptions.inspectMenuOpen
 	end)
-	local v1 = false
-	local v2 = false
+	local Enabled = false
+	local Enabled1 = false
 	
 	if FFlagKeepSideSheetOpenBesideMenu then
 		local UseStateResult2 = nil
-		v1, UseStateResult2 = ReactModule.useState(function()
+		Enabled, UseStateResult2 = ReactModule.useState(function()
 			-- upvalues: InExperienceSideSheetModule (upval), p1 (copy)
 			return InExperienceSideSheetModule.isWindowBesideSideSheet(p1.integration.integration.sideSheetOpenBehavior) and (InExperienceSideSheetModule.getSideSheetVisibility(false) and InExperienceSideSheetModule.getHasRoomForPeoplePage())
 		end)
@@ -78,10 +81,10 @@ return function(p1)
 				end
 			end)
 		end, {})
-		v2 = UseStateResult and not v1
+		Enabled1 = UseStateResult and not Enabled
 		ReactModule.useEffect(function()
-			-- upvalues: v1 (ref), p1 (copy), InExperienceSideSheetModule (upval)
-			if not v1 then
+			-- upvalues: Enabled (ref), p1 (copy), InExperienceSideSheetModule (upval)
+			if not Enabled then
 				return nil
 			end
 			local Id = p1.integration.id
@@ -97,7 +100,7 @@ return function(p1)
 					InExperienceSideSheetModule.setWindowShownBesideSideSheet(nil)
 				end
 			end
-		end, { v1, p1.integration.id })
+		end, { Enabled, p1.integration.id })
 	end
 	local UseBindingResult4, UseBindingResult2_3 = ReactModule.useBinding(false)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(UseWindowSizeModuleResult.X.Offset)
@@ -110,25 +113,21 @@ return function(p1)
 		UseAnimatedBindingResult1,
 		p1.integration
 	})
-	local List = if FFlagKeepSideSheetOpenBesideMenu then { v1, UseWindowSizeModuleResult.Y.Offset } else { UseWindowSizeModuleResult.Y.Offset }
+	local List = if FFlagKeepSideSheetOpenBesideMenu then { Enabled, UseWindowSizeModuleResult.Y.Offset } else { UseWindowSizeModuleResult.Y.Offset }
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), v1 (ref), UseAnimatedBindingResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseWindowSizeModuleResult (copy), config (upval)
-		if FFlagKeepSideSheetOpenBesideMenu and v1 or UseAnimatedBindingResult:getValue() == 0 then
+		-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), Enabled (ref), UseAnimatedBindingResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseWindowSizeModuleResult (copy), Config (upval)
+		if FFlagKeepSideSheetOpenBesideMenu and Enabled or UseAnimatedBindingResult:getValue() == 0 then
 			UseAnimatedBindingResult2((ReactOtterModule.instant(UseWindowSizeModuleResult.X.Offset)))
-			
-			return
 		else
-			UseAnimatedBindingResult2(ReactOtterModule.spring(UseWindowSizeModuleResult.X.Offset, config))
+			UseAnimatedBindingResult2(ReactOtterModule.spring(UseWindowSizeModuleResult.X.Offset, Config))
 		end
-	end, if FFlagKeepSideSheetOpenBesideMenu then { v1, UseWindowSizeModuleResult.X.Offset } else { UseWindowSizeModuleResult.X.Offset })
+	end, if FFlagKeepSideSheetOpenBesideMenu then { Enabled, UseWindowSizeModuleResult.X.Offset } else { UseWindowSizeModuleResult.X.Offset })
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), v1 (ref), UseAnimatedBindingResult1 (copy), UseAnimatedBindingResult2_1 (copy), ReactOtterModule (upval), UseWindowSizeModuleResult (copy), config (upval)
-		if FFlagKeepSideSheetOpenBesideMenu and v1 or UseAnimatedBindingResult1:getValue() == 0 then
+		-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), Enabled (ref), UseAnimatedBindingResult1 (copy), UseAnimatedBindingResult2_1 (copy), ReactOtterModule (upval), UseWindowSizeModuleResult (copy), Config (upval)
+		if FFlagKeepSideSheetOpenBesideMenu and Enabled or UseAnimatedBindingResult1:getValue() == 0 then
 			UseAnimatedBindingResult2_1((ReactOtterModule.instant(UseWindowSizeModuleResult.Y.Offset)))
-			
-			return
 		else
-			UseAnimatedBindingResult2_1(ReactOtterModule.spring(UseWindowSizeModuleResult.Y.Offset, config))
+			UseAnimatedBindingResult2_1(ReactOtterModule.spring(UseWindowSizeModuleResult.Y.Offset, Config))
 		end
 	end, List)
 	
@@ -151,7 +150,7 @@ return function(p1)
 		end, {})
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: ServiceModule (upval), p1 (copy), UseRefResult (copy), FFlagKeepSideSheetOpenBesideMenu (upval), v1 (ref), UseRefResult1 (ref), UseRefResult2 (copy), UseBindingResult2 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), ConstantsModule (upval), UseAnimatedBindingResult2_1 (copy), UseWindowSizeModuleResult (copy), config (upval), ChromeAnalyticsModule (upval), UserInputService (upval), ShouldRejectMultiTouchModule (upval), FFlagTokenizeUnibarConstantsWithStyleProvider (upval), GetUIScaleFunction (upval), InExperienceSideSheetModule (upval)
+		-- upvalues: ServiceModule (upval), p1 (copy), UseRefResult (copy), FFlagKeepSideSheetOpenBesideMenu (upval), Enabled (ref), UseRefResult1 (ref), UseRefResult2 (copy), UseBindingResult2 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), ConstantsModule (upval), UseAnimatedBindingResult2_1 (copy), UseWindowSizeModuleResult (copy), Config (upval), ChromeAnalyticsModule (upval), UserInputService (upval), ShouldRejectMultiTouchModule (upval), FFlagTokenizeUnibarConstantsWithStyleProvider (upval), GetUIScaleFunction (upval), InExperienceSideSheetModule (upval)
 		local Connection = nil
 		local InputObject = nil
 		local DragConnectionResult = ServiceModule:dragConnection(p1.integration.id)
@@ -165,7 +164,7 @@ return function(p1)
 		local Current = UseRefResult.current
 		local AbsoluteSize = UseRefResult.current:FindFirstAncestorWhichIsA("ScreenGui").AbsoluteSize
 		
-		if Connection == nil or FFlagKeepSideSheetOpenBesideMenu and v1 then
+		if Connection == nil or FFlagKeepSideSheetOpenBesideMenu and Enabled then
 			if FFlagKeepSideSheetOpenBesideMenu and Connection ~= nil then
 				if Connection.current then
 					Connection.current:Disconnect()
@@ -186,7 +185,7 @@ return function(p1)
 			else
 				Current.Position = UDim2.new(0, (if Position.X.Scale == 1 then AbsoluteSize.X else 0) + Position.X.Offset, 0, Position.Y.Offset)
 			end
-			if FFlagKeepSideSheetOpenBesideMenu and v1 then
+			if FFlagKeepSideSheetOpenBesideMenu and Enabled then
 				local BesideSideSheetWindowArea = InExperienceSideSheetModule.getBesideSideSheetWindowArea()
 				
 				if BesideSideSheetWindowArea then
@@ -204,8 +203,8 @@ return function(p1)
 			if UseRefResult1 then
 				UseAnimatedBindingResult2((ReactOtterModule.instant(ConstantsModule.WINDOW_ICON_SIZE)))
 				UseAnimatedBindingResult2_1((ReactOtterModule.instant(ConstantsModule.WINDOW_ICON_SIZE)))
-				task.defer(UseAnimatedBindingResult2, ReactOtterModule.spring(UseWindowSizeModuleResult.X.Offset, config))
-				task.defer(UseAnimatedBindingResult2_1, ReactOtterModule.spring(UseWindowSizeModuleResult.Y.Offset, config))
+				task.defer(UseAnimatedBindingResult2, ReactOtterModule.spring(UseWindowSizeModuleResult.X.Offset, Config))
+				task.defer(UseAnimatedBindingResult2_1, ReactOtterModule.spring(UseWindowSizeModuleResult.Y.Offset, Config))
 				local _Vector3 = Vector3.new(UseRefResult.current.AbsolutePosition.X, UseRefResult.current.AbsolutePosition.Y, 0)
 				ChromeAnalyticsModule.default:setWindowDefaultPosition(p1.integration.id, Vector2.new(_Vector3.X, _Vector3.Y))
 				UseRefResult1.current = UserInputService.InputChanged:Connect(function(Input, _)
@@ -214,13 +213,11 @@ return function(p1)
 					
 					if not ShouldRejectMultiTouchModule(InputObject, Input) then
 						local PositionDelta = Position - _Vector3
-						local config = {
+						local Data = {
 							X = math.clamp((PositionDelta + _Vector3).X, 0, AbsoluteSize.X),
 							Y = math.clamp((PositionDelta + _Vector3).Y, 0, AbsoluteSize.Y)
 						}
-						Current.Position = UDim2.fromOffset(config.X, config.Y)
-						
-						return
+						Current.Position = UDim2.fromOffset(Data.X, Data.Y)
 					end
 				end)
 			end
@@ -229,16 +226,20 @@ return function(p1)
 	
 	if FFlagKeepSideSheetOpenBesideMenu then
 		ReactModule.useEffect(function()
-			-- upvalues: v1 (ref), SignalsModule (upval), InExperienceSideSheetModule (upval), UseRefResult (copy)
-			return if v1 then SignalsModule.createEffect(function(p2)
-				-- upvalues: InExperienceSideSheetModule (upval), UseRefResult (upval)
-				local BesideSideSheetWindowArea = InExperienceSideSheetModule.getBesideSideSheetWindowArea(p2)
-				
-				if BesideSideSheetWindowArea and UseRefResult.current then
-					UseRefResult.current.Position = UDim2.fromOffset(BesideSideSheetWindowArea.position.X, BesideSideSheetWindowArea.position.Y)
-				end
-			end) else nil
-		end, { v1 })
+			-- upvalues: Enabled (ref), SignalsModule (upval), InExperienceSideSheetModule (upval), UseRefResult (copy)
+			if Enabled then
+				return SignalsModule.createEffect(function(p2)
+					-- upvalues: InExperienceSideSheetModule (upval), UseRefResult (upval)
+					local BesideSideSheetWindowArea = InExperienceSideSheetModule.getBesideSideSheetWindowArea(p2)
+					
+					if BesideSideSheetWindowArea and UseRefResult.current then
+						UseRefResult.current.Position = UDim2.fromOffset(BesideSideSheetWindowArea.position.X, BesideSideSheetWindowArea.position.Y)
+					end
+				end)
+			else
+				return nil
+			end
+		end, { Enabled })
 	end
 	local UseResult1 = ReactModule.useCallback(function(p2)
 		-- upvalues: p1 (copy), ServiceModule (upval)
@@ -247,14 +248,66 @@ return function(p1)
 		end
 	end, { p1.integration })
 	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: VRService (upval), Flag (upval), MouseIconOverrideService (upval), SelfieViewCursorOverride (upval)
+		if not VRService.VREnabled then
+			Flag = true
+			MouseIconOverrideService.push(SelfieViewCursorOverride, Enum.OverrideMouseIconBehavior.ForceShow)
+		end
+	end)
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: Flag (upval), MouseIconOverrideService (upval), SelfieViewCursorOverride (upval)
 		if Flag then
 			Flag = false
 			MouseIconOverrideService.pop(SelfieViewCursorOverride)
 		end
 	end)
+	local UseResult4 = ReactModule.useCallback(function(_, Input)
+		-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), Enabled (ref), UseRefResult (copy), UseResult (copy), ChromeAnalyticsModule (upval), p1 (copy), FixWindowDragStaleConnection (upval), UseRefResult1 (ref), UseBindingResult2 (copy), UseBindingResult4 (copy), FixWindowDragError (upval), UseAnimatedBindingResult (copy), UseAnimatedBindingResult1 (copy), UserInputService (upval), ShouldRejectMultiTouchModule (upval), Magnitude (ref), ConstantsModule (upval)
+		if FFlagKeepSideSheetOpenBesideMenu and Enabled then return end
+		assert(UseRefResult.current ~= nil)
+		assert(UseRefResult.current.Parent ~= nil)
+		local Current = UseRefResult.current
+		local AbsoluteSize = UseRefResult.current:FindFirstAncestorWhichIsA("ScreenGui").AbsoluteSize
+		local UseResultResult = UseResult()
+		local Position = Input.Position
+		local _Vector3 = Vector3.new(UseRefResult.current.AbsolutePosition.X + UseResultResult.X, UseRefResult.current.AbsolutePosition.Y + UseResultResult.Y, 0)
+		
+		if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
+			ChromeAnalyticsModule.default:onWindowTouchBegan(p1.integration.id, Vector2.new(UseRefResult.current.AbsolutePosition.X, UseRefResult.current.AbsolutePosition.Y))
+			
+			if FixWindowDragStaleConnection and UseRefResult1.current then
+				UseRefResult1.current:Disconnect()
+				UseRefResult1.current = nil
+				UseBindingResult2(false)
+			end
+			if (if FixWindowDragStaleConnection then true else not UseRefResult1.current) and not UseBindingResult4:getValue() then
+				local Data = {
+					X = math.clamp(_Vector3.X, 0, if FixWindowDragError then math.max(0, AbsoluteSize.X - (UseAnimatedBindingResult:getValue() - UseResultResult.X)) else AbsoluteSize.X - (UseAnimatedBindingResult:getValue() - UseResultResult.X)),
+					Y = math.clamp(_Vector3.Y, 0, if FixWindowDragError then math.max(0, AbsoluteSize.Y - (UseAnimatedBindingResult1:getValue() - UseResultResult.Y)) else AbsoluteSize.Y - (UseAnimatedBindingResult1:getValue() - UseResultResult.Y))
+				}
+				Current.Position = UDim2.fromOffset(Data.X, Data.Y)
+				UseRefResult1.current = UserInputService.InputChanged:Connect(function(Input1, _)
+					-- upvalues: ShouldRejectMultiTouchModule (upval), Input (copy), Position (copy), Magnitude (upval), FixWindowDragStaleConnection (upval), ConstantsModule (upval), UseBindingResult2 (upval), _Vector3 (copy), UseResultResult (copy), FixWindowDragError (upval), AbsoluteSize (copy), UseAnimatedBindingResult (upval), UseAnimatedBindingResult1 (upval), Current (copy), ChromeAnalyticsModule (upval), p1 (upval)
+					if ShouldRejectMultiTouchModule(Input, Input1) then return end
+					local Position1 = Input1.Position
+					local PositionDelta = Position1 - Position
+					Magnitude = if FixWindowDragStaleConnection then PositionDelta.Magnitude else Magnitude + PositionDelta.Magnitude
+					
+					if ConstantsModule.WINDOW_MIN_DRAG_DISTANCE < Magnitude then
+						UseBindingResult2(true)
+						local Data = {
+							X = math.clamp((PositionDelta + _Vector3).X, UseResultResult.X, if FixWindowDragError then math.max(UseResultResult.X, AbsoluteSize.X - (UseAnimatedBindingResult:getValue() - UseResultResult.X)) else AbsoluteSize.X - (UseAnimatedBindingResult:getValue() - UseResultResult.X)),
+							Y = math.clamp((PositionDelta + _Vector3).Y, UseResultResult.Y, if FixWindowDragError then math.max(UseResultResult.Y, AbsoluteSize.Y - (UseAnimatedBindingResult1:getValue() - UseResultResult.Y)) else AbsoluteSize.Y - (UseAnimatedBindingResult1:getValue() - UseResultResult.Y))
+						}
+						Current.Position = UDim2.fromOffset(Data.X, Data.Y)
+						ChromeAnalyticsModule.default:onWindowDrag(p1.integration.id, Position1)
+					end
+				end)
+			end
+		end
+	end, if FFlagKeepSideSheetOpenBesideMenu then { UseResult, Enabled } else { UseResult })
 	
-	local function v62(Current): boolean
+	local function v64(Current): boolean
 		-- upvalues: UseResult (copy), UseAnimatedBindingResult (copy), UseAnimatedBindingResult1 (copy)
 		local Parent = Current.Parent
 		local Offset = Current.Position.X.Offset
@@ -265,20 +318,19 @@ return function(p1)
 		return Offset < UseResultResult.X or (AbsoluteSize.X - (UseAnimatedBindingResult:getValue() - UseResultResult.X) < Offset or (Offset1 < UseResultResult.Y or AbsoluteSize.Y - (UseAnimatedBindingResult1:getValue() - UseResultResult.Y) < Offset1))
 	end
 	
-	local UseResult3 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseRefResult (copy), FFlagKeepSideSheetOpenBesideMenu (upval), v1 (ref), InExperienceSideSheetModule (upval), UseMemoResult (ref), v62 (copy), UseResult (copy), UseAnimatedBindingResult (copy), UseAnimatedBindingResult1 (copy), UseResult1 (copy), UseBindingResult2_3 (copy), TweenService (upval)
+	local UseResult5 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseRefResult (copy), FFlagKeepSideSheetOpenBesideMenu (upval), Enabled (ref), InExperienceSideSheetModule (upval), UseMemoResult (ref), v64 (copy), UseResult (copy), UseAnimatedBindingResult (copy), UseAnimatedBindingResult1 (copy), UseResult1 (copy), UseBindingResult2_3 (copy), TweenService (upval)
 		if UseRefResult == nil or UseRefResult.current == nil then return end
 		assert(UseRefResult.current ~= nil)
 		assert(UseRefResult.current.Parent ~= nil)
 		local Current = UseRefResult.current
 		
-		if FFlagKeepSideSheetOpenBesideMenu and v1 then
+		if FFlagKeepSideSheetOpenBesideMenu and Enabled then
 			local BesideSideSheetWindowArea = InExperienceSideSheetModule.getBesideSideSheetWindowArea()
 			
 			if BesideSideSheetWindowArea then
 				Current.Position = UDim2.fromOffset(BesideSideSheetWindowArea.position.X, BesideSideSheetWindowArea.position.Y)
 			end
-			return
 		else
 			local Offset: number = Current.Position.X.Offset
 			local Offset1: number = Current.Position.Y.Offset
@@ -286,7 +338,7 @@ return function(p1)
 			if UseMemoResult and UseMemoResult.PlaybackState == Enum.PlaybackState.Playing then
 				UseMemoResult:Cancel()
 			end
-			if not v62(Current) then
+			if not v64(Current) then
 				UseResult1(UDim2.new(0, Offset, 0, Offset1))
 				
 				return
@@ -309,8 +361,6 @@ return function(p1)
 			
 			if p2 then
 				Current.Position = _UDim2
-				
-				return
 			else
 				UseBindingResult2_3(true)
 				UseMemoResult = TweenService:Create(Current, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { Position = _UDim2 })
@@ -325,20 +375,40 @@ return function(p1)
 		end
 	end, if FFlagKeepSideSheetOpenBesideMenu then {
 		UseResult,
-		v1,
+		Enabled,
 		p1.integration,
 		UseWindowSizeModuleResult
 	} else { UseResult })
-	local WindowBesideSideSheetDisplayOrder = if FFlagKeepSideSheetOpenBesideMenu and v1 then InExperienceSideSheetModule.Constants.WindowBesideSideSheetDisplayOrder else ChromeWindowLayoutOrder
+	local UseResult6 = ReactModule.useCallback(function(_, Input)
+		-- upvalues: Magnitude (ref), UseRefResult (copy), ChromeAnalyticsModule (upval), p1 (copy), v64 (copy), UseRefResult1 (ref), FFlagKeepSideSheetOpenBesideMenu (upval), UseRefResult2 (copy), UseBindingResult2 (copy), ServiceModule (upval), UseResult5 (copy)
+		Magnitude = 0
+		
+		if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
+			if UseRefResult.current then
+				ChromeAnalyticsModule.default:onWindowTouchEnded(p1.integration.id, Vector2.new(UseRefResult.current.AbsolutePosition.X, UseRefResult.current.AbsolutePosition.Y), (v64(UseRefResult.current)))
+			end
+			local Current = if FFlagKeepSideSheetOpenBesideMenu and UseRefResult2 and UseRefResult2.current then UseRefResult2.current else UseRefResult1
+			
+			if Current.current then
+				Current.current:Disconnect()
+				Current.current = nil
+				UseBindingResult2(false)
+				ServiceModule:gesture(p1.integration.id, nil)
+				UseResult5()
+			end
+		end
+	end, if FFlagKeepSideSheetOpenBesideMenu then { UseResult5 } else {})
+	local WindowBesideSideSheetDisplayOrder = if FFlagKeepSideSheetOpenBesideMenu and Enabled then InExperienceSideSheetModule.Constants.WindowBesideSideSheetDisplayOrder else ChromeWindowLayoutOrder
+	local UseStyleSheetResult = UseStyleSheetFunction()
 	
 	return ReactRobloxModule.createPortal({
 		Name = ReactModule.createElement("ScreenGui", {
 			Name = ConstantsModule.WINDOW_HOST_GUI_NAME .. ":" .. p1.integration.id,
-			IgnoreGuiInset = if FFlagKeepSideSheetOpenBesideMenu then v1 else nil,
-			Enabled = if FFlagKeepSideSheetOpenBesideMenu then not v2 else nil,
+			IgnoreGuiInset = if FFlagKeepSideSheetOpenBesideMenu then Enabled else nil,
+			Enabled = if FFlagKeepSideSheetOpenBesideMenu then not Enabled1 else nil,
 			[ReactModule.Change.AbsoluteSize] = DebounceModule(function()
-				-- upvalues: UseResult3 (copy)
-				UseResult3()
+				-- upvalues: UseResult5 (copy)
+				UseResult5()
 			end, 0.2),
 			DisplayOrder = if FFlagTopBarSignalizeMenuOpen and MapResult then MapResult:map(function(p2)
 				-- upvalues: WindowBesideSideSheetDisplayOrder (ref)
@@ -351,8 +421,8 @@ return function(p1)
 				BorderSizePixel = 0,
 				BackgroundTransparency = 1,
 				Size = ReactModule.joinBindings({ UseAnimatedBindingResult, UseAnimatedBindingResult1 }):map(function(Entry): UDim2
-					-- upvalues: UseResult3 (copy)
-					UseResult3(true)
+					-- upvalues: UseResult5 (copy)
+					UseResult5(true)
 					
 					return UDim2.fromOffset(Entry[1], Entry[2])
 				end),
@@ -375,83 +445,15 @@ return function(p1)
 						ZIndex = 4,
 						Size = UDim2.fromScale(1, 1),
 						BackgroundTransparency = 1,
-						[ReactModule.Event.InputBegan] = ReactModule.useCallback(function(_, Input)
-							-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), v1 (ref), UseRefResult (copy), UseResult (copy), ChromeAnalyticsModule (upval), p1 (copy), FixWindowDragStaleConnection (upval), UseRefResult1 (ref), UseBindingResult2 (copy), UseBindingResult4 (copy), FixWindowDragError (upval), UseAnimatedBindingResult (copy), UseAnimatedBindingResult1 (copy), UserInputService (upval), ShouldRejectMultiTouchModule (upval), Magnitude (ref), ConstantsModule (upval)
-							if FFlagKeepSideSheetOpenBesideMenu and v1 then return end
-							assert(UseRefResult.current ~= nil)
-							assert(UseRefResult.current.Parent ~= nil)
-							local Current = UseRefResult.current
-							local AbsoluteSize = UseRefResult.current:FindFirstAncestorWhichIsA("ScreenGui").AbsoluteSize
-							local UseResultResult = UseResult()
-							local Position = Input.Position
-							local _Vector3 = Vector3.new(UseRefResult.current.AbsolutePosition.X + UseResultResult.X, UseRefResult.current.AbsolutePosition.Y + UseResultResult.Y, 0)
-							
-							if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
-								ChromeAnalyticsModule.default:onWindowTouchBegan(p1.integration.id, Vector2.new(UseRefResult.current.AbsolutePosition.X, UseRefResult.current.AbsolutePosition.Y))
-								
-								if FixWindowDragStaleConnection and UseRefResult1.current then
-									UseRefResult1.current:Disconnect()
-									UseRefResult1.current = nil
-									UseBindingResult2(false)
-								end
-								if (if FixWindowDragStaleConnection then true else not UseRefResult1.current) and not UseBindingResult4:getValue() then
-									local config = {
-										X = math.clamp(_Vector3.X, 0, if FixWindowDragError then math.max(0, AbsoluteSize.X - (UseAnimatedBindingResult:getValue() - UseResultResult.X)) else AbsoluteSize.X - (UseAnimatedBindingResult:getValue() - UseResultResult.X)),
-										Y = math.clamp(_Vector3.Y, 0, if FixWindowDragError then math.max(0, AbsoluteSize.Y - (UseAnimatedBindingResult1:getValue() - UseResultResult.Y)) else AbsoluteSize.Y - (UseAnimatedBindingResult1:getValue() - UseResultResult.Y))
-									}
-									Current.Position = UDim2.fromOffset(config.X, config.Y)
-									UseRefResult1.current = UserInputService.InputChanged:Connect(function(Input1, _)
-										-- upvalues: ShouldRejectMultiTouchModule (upval), Input (copy), Position (copy), Magnitude (upval), FixWindowDragStaleConnection (upval), ConstantsModule (upval), UseBindingResult2 (upval), _Vector3 (copy), UseResultResult (copy), FixWindowDragError (upval), AbsoluteSize (copy), UseAnimatedBindingResult (upval), UseAnimatedBindingResult1 (upval), Current (copy), ChromeAnalyticsModule (upval), p1 (upval)
-										if ShouldRejectMultiTouchModule(Input, Input1) then return end
-										local Position1 = Input1.Position
-										local PositionDelta = Position1 - Position
-										Magnitude = if FixWindowDragStaleConnection then PositionDelta.Magnitude else Magnitude + PositionDelta.Magnitude
-										
-										if ConstantsModule.WINDOW_MIN_DRAG_DISTANCE < Magnitude then
-											UseBindingResult2(true)
-											local config = {
-												X = math.clamp((PositionDelta + _Vector3).X, UseResultResult.X, if FixWindowDragError then math.max(UseResultResult.X, AbsoluteSize.X - (UseAnimatedBindingResult:getValue() - UseResultResult.X)) else AbsoluteSize.X - (UseAnimatedBindingResult:getValue() - UseResultResult.X)),
-												Y = math.clamp((PositionDelta + _Vector3).Y, UseResultResult.Y, if FixWindowDragError then math.max(UseResultResult.Y, AbsoluteSize.Y - (UseAnimatedBindingResult1:getValue() - UseResultResult.Y)) else AbsoluteSize.Y - (UseAnimatedBindingResult1:getValue() - UseResultResult.Y))
-											}
-											Current.Position = UDim2.fromOffset(config.X, config.Y)
-											ChromeAnalyticsModule.default:onWindowDrag(p1.integration.id, Position1)
-										end
-									end)
-								end
-							end
-						end, if FFlagKeepSideSheetOpenBesideMenu then { UseResult, v1 } else { UseResult }),
-						[ReactModule.Event.InputEnded] = ReactModule.useCallback(function(_, Input)
-							-- upvalues: Magnitude (ref), UseRefResult (copy), ChromeAnalyticsModule (upval), p1 (copy), v62 (copy), UseRefResult1 (ref), FFlagKeepSideSheetOpenBesideMenu (upval), UseRefResult2 (copy), UseBindingResult2 (copy), ServiceModule (upval), UseResult3 (copy)
-							Magnitude = 0
-							
-							if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
-								if UseRefResult.current then
-									ChromeAnalyticsModule.default:onWindowTouchEnded(p1.integration.id, Vector2.new(UseRefResult.current.AbsolutePosition.X, UseRefResult.current.AbsolutePosition.Y), (v62(UseRefResult.current)))
-								end
-								local Current = if FFlagKeepSideSheetOpenBesideMenu and UseRefResult2 and UseRefResult2.current then UseRefResult2.current else UseRefResult1
-								
-								if Current.current then
-									Current.current:Disconnect()
-									Current.current = nil
-									UseBindingResult2(false)
-									ServiceModule:gesture(p1.integration.id, nil)
-									UseResult3()
-								end
-							end
-						end, if FFlagKeepSideSheetOpenBesideMenu then { UseResult3 } else {}),
-						[ReactModule.Event.MouseEnter] = ReactModule.useCallback(function()
-							-- upvalues: VRService (upval), Flag (upval), MouseIconOverrideService (upval), SelfieViewCursorOverride (upval)
-							if not VRService.VREnabled then
-								Flag = true
-								MouseIconOverrideService.push(SelfieViewCursorOverride, Enum.OverrideMouseIconBehavior.ForceShow)
-							end
-						end),
-						[ReactModule.Event.MouseLeave] = UseResult2,
-						[ReactModule.Event.Destroying] = UseResult2
+						[ReactModule.Event.InputBegan] = UseResult4,
+						[ReactModule.Event.InputEnded] = UseResult6,
+						[ReactModule.Event.MouseEnter] = UseResult2,
+						[ReactModule.Event.MouseLeave] = UseResult3,
+						[ReactModule.Event.Destroying] = UseResult3
 					})
 				})
 			}),
-			FoundationStyleLink = ReactModule.createElement("StyleLink", { StyleSheet = UseStyleSheetFunction() })
+			FoundationStyleLink = ReactModule.createElement("StyleLink", { StyleSheet = UseStyleSheetResult })
 		})
 	}, CoreGui)
 end

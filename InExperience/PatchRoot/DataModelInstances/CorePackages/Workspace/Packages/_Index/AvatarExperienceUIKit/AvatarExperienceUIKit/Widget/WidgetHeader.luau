@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -14,12 +17,12 @@ local FFlagAXWidgetHeaderTreatEmptyTextAsNil = AvatarExperienceFlagsModule.FFlag
 local FFlagAXCatalogItemInformationPopover = AvatarExperienceFlagsModule.FFlagAXCatalogItemInformationPopover
 local FFlagAXWidgetHeaderFlexLayout = AvatarExperienceFlagsModule.FFlagAXWidgetHeaderFlexLayout
 
-local function _(p1)
-	return if p1 == nil or p1 == "" then nil else p1
+local function nonEmptyOrNil(Description) --[[ Line: 42 | Recovered 4 calls inlined by the compiler ]]
+	return if Description == nil or Description == "" then nil else Description
 end
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), UseDesignTokensFunction (copy), UseLocalizationFunction (copy), FFlagAXWidgetHeaderTreatEmptyTextAsNil (copy), FFlagAXCatalogItemInformationPopover (copy), NormalizeFontFaceFunction (copy), FFlagAXWidgetHeaderFlexLayout (copy), IconWithTooltip (copy), TooltipOrientation (copy), Button (copy), ButtonType (copy), StandardButtonSize (copy)
+	-- upvalues: ReactModule (copy), UseDesignTokensFunction (copy), UseLocalizationFunction (copy), FFlagAXWidgetHeaderTreatEmptyTextAsNil (copy), FFlagAXCatalogItemInformationPopover (copy), NormalizeFontFaceFunction (copy), FFlagAXWidgetHeaderFlexLayout (copy), IconWithTooltip (copy), TooltipOrientation (copy), Button (copy), ButtonType (copy), StandardButtonSize (copy), nonEmptyOrNil (copy)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(Vector2.new())
 	local UseDesignTokensResult = UseDesignTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -32,21 +35,21 @@ return function(Frame)
 	
 	if FFlagAXWidgetHeaderTreatEmptyTextAsNil then
 		local TitleText1 = Frame.titleText
-		local TitleText11 = if TitleText1 == nil or TitleText1 == "" then nil else TitleText1
+		local NonEmptyOrNilResult = nonEmptyOrNil(TitleText1)
 		
-		if not TitleText11 then
+		if not NonEmptyOrNilResult then
 			local Title = UseLocalizationResult.title
-			TitleText11 = if Title == nil or Title == "" then nil else Title
+			NonEmptyOrNilResult = nonEmptyOrNil(Title)
 		end
-		TitleText = TitleText11
+		TitleText = NonEmptyOrNilResult
 		local DescriptionText1 = Frame.descriptionText
-		local DescriptionText2 = if DescriptionText1 == nil or DescriptionText1 == "" then nil else DescriptionText1
+		local NonEmptyOrNilResult1 = nonEmptyOrNil(DescriptionText1)
 		
-		if not DescriptionText2 then
+		if not NonEmptyOrNilResult1 then
 			local Description = UseLocalizationResult.description
-			DescriptionText2 = if Description == nil or Description == "" then nil else Description
+			NonEmptyOrNilResult1 = nonEmptyOrNil(Description)
 		end
-		DescriptionText = DescriptionText2
+		DescriptionText = NonEmptyOrNilResult1
 	else
 		TitleText = if Frame.titleText then Frame.titleText else UseLocalizationResult.title
 		DescriptionText = if Frame.descriptionText then Frame.descriptionText else UseLocalizationResult.description

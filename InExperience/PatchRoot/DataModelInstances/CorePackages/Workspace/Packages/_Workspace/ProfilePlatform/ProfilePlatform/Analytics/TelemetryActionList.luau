@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.0ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local SupportedTelemetryBackends = SocialLuaAnalyticsModule.Analytics.Enums.SupportedTelemetryBackends
@@ -10,7 +13,7 @@ local FFlagSocialEnableProfileInspectAndBuyAnalyticsV2Module = require(ProfilePl
 local FFlagProfilePlatformEnableStore = require(Parent.SharedFlags).FFlagProfilePlatformEnableStore
 local FFlagEnablePlatformProfileContextualMenuOption = require(Parent.SharedFlags).FFlagEnablePlatformProfileContextualMenuOption
 local FFlagProfilePlatformUseCatalogItemOpenedNewFieldsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformUseCatalogItemOpenedNewFields)
-local FFlagFriendsCallingClientGateDEV = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
+local FFlagFriendsCallingClientGateDev = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
 local FFlagProfilePlatformEnableCurrencyTransfer = require(Parent.SharedFlags).FFlagProfilePlatformEnableCurrencyTransfer
 local FFlagProfilePlatformEnableTradeItemsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableTradeItems)
 local FFlagProfileTradeItemsImpressionLoggingModule = require(ProfilePlatform.Flags.FFlagProfileTradeItemsImpressionLogging)
@@ -94,8 +97,8 @@ return {
 			{
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				dynamicCustomFields = {
-					reloadCount = function(p1: number): string
-						return if p1 <= 10 then `ReloadCount${p1}` else "ReloadCount5+"
+					reloadCount = function(A: number): string
+						return if A <= 10 then `ReloadCount${A}` else "ReloadCount5+"
 					end
 				}
 			}
@@ -146,7 +149,7 @@ return {
 			}
 		}
 	},
-	[EventNamesModule.ContextualMenuButtonCall] = if FFlagFriendsCallingClientGateDEV then {
+	[EventNamesModule.ContextualMenuButtonCall] = if FFlagFriendsCallingClientGateDev then {
 		description = "Call button clicked from contextual menu",
 		lastUpdated = { 26, 9, 3 },
 		backendsList = {
@@ -258,7 +261,7 @@ return {
 			{ type = SupportedTelemetryBackends.RobloxTelemetryCounter }
 		}
 	},
-	[EventNamesModule.CTAButtonCall] = if FFlagFriendsCallingClientGateDEV then {
+	[EventNamesModule.CTAButtonCall] = if FFlagFriendsCallingClientGateDev then {
 		description = "Call CTA button clicked",
 		lastUpdated = { 26, 9, 3 },
 		backendsList = {

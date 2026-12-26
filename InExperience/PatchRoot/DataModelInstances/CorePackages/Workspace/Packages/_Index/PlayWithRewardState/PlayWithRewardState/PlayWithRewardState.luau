@@ -1,7 +1,10 @@
-﻿local PlayWithRewardState = script:FindFirstAncestor("PlayWithRewardState")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local PlayWithRewardState = script:FindFirstAncestor("PlayWithRewardState")
 local SetPlayWithRewardStateModule = require(PlayWithRewardState.SetPlayWithRewardState)
 local _ = require(PlayWithRewardState.PlayWithRewardAdData)
-local config = {
+local Config = {
 	flowId = "",
 	universeId = "",
 	isAdDataExpected = false,
@@ -9,13 +12,13 @@ local config = {
 }
 
 return function(p1, p2)
-	-- upvalues: config (copy), SetPlayWithRewardStateModule (copy)
-	local P0 = p1 or table.clone(config)
+	-- upvalues: Config (copy), SetPlayWithRewardStateModule (copy)
+	local p3 = p1 or table.clone(Config)
 	
 	return if p2.type == SetPlayWithRewardStateModule.name then {
 		flowId = p2.flowId,
 		universeId = p2.universeId,
 		isAdDataExpected = p2.isAdDataExpected,
 		adData = p2.adData
-	} else P0
+	} else p3
 end

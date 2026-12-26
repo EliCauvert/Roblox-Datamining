@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -9,7 +12,7 @@ local SetPlayerListVisibilityModule = require(Parent.Actions.SetPlayerListVisibi
 local ClosePlayerDropDownModule = require(Parent.Actions.ClosePlayerDropDown)
 local FFlagPlayerListReduceRerendersModule = require(Parent.Flags.FFlagPlayerListReduceRerenders)
 local ContextActionsBinder = RoactModule.PureComponent:extend("ContextActionsBinder")
-local list = {
+local List = {
 	Enum.UserInputType.Gamepad1, Enum.UserInputType.Gamepad2,
 	Enum.UserInputType.Gamepad3, Enum.UserInputType.Gamepad4,
 	Enum.UserInputType.Gamepad5, Enum.UserInputType.Gamepad6,
@@ -21,7 +24,7 @@ function ContextActionsBinder.init(p1)
 end
 
 function ContextActionsBinder.bindActions(p1)
-	-- upvalues: ContextActionService (copy), GuiService (copy), list (copy)
+	-- upvalues: ContextActionService (copy), GuiService (copy), List (copy)
 	ContextActionService:BindCoreAction("RbxPlayerListToggle", function(_, UserInputState, _)
 		-- upvalues: p1 (copy), GuiService (upval)
 		if p1.props.displayOptions.isSmallTouchDevice then
@@ -39,7 +42,7 @@ function ContextActionsBinder.bindActions(p1)
 	ContextActionService:BindCoreAction("RbxPlayerListStopMovement", function(_, _, _)
 		-- upvalues: p1 (copy)
 		return if p1.props.displayOptions.isVisible and p1.props.displayOptions.isTenFootInterface then Enum.ContextActionResult.Sink else Enum.ContextActionResult.Pass
-	end, false, unpack(list))
+	end, false, unpack(List))
 	ContextActionService:BindCoreAction("RbxPlayerListGamepadClose", function(_, UserInputState, _)
 		-- upvalues: p1 (copy)
 		if UserInputState ~= Enum.UserInputState.Begin then
@@ -104,4 +107,8 @@ local function mapDispatchToProps(Callback)
 	}
 end
 
-return if FFlagPlayerListReduceRerendersModule then ReactModule.memo(RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(ContextActionsBinder)) else RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(ContextActionsBinder)
+if FFlagPlayerListReduceRerendersModule then
+	return ReactModule.memo(RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(ContextActionsBinder))
+else
+	return RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(ContextActionsBinder)
+end

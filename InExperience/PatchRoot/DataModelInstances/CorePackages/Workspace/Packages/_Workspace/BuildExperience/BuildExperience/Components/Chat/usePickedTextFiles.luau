@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local _ = require(BuildExperience.Chat.chatTypes)
 local GetRemainingResourceAttachmentsModule = require(BuildExperience.Chat.getRemainingResourceAttachments)
 local GetTextFilePickerExtensionsModule = require(BuildExperience.FilePicker.getTextFilePickerExtensions)

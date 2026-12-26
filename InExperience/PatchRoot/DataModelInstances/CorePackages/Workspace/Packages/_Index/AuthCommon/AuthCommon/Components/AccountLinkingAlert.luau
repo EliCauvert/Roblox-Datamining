@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local GuiService = game:GetService("GuiService")
 local ReactModule = require(Parent.React)
@@ -24,10 +27,10 @@ local AccountLinkingAlertTypeModule = require(AuthCommon.Enums.AccountLinkingAle
 
 local function AccountLinkingAlert(p1)
 	-- upvalues: ButtonType (copy), UseScreenSizeFunction (copy), ReactModule (copy), Text (copy), WithStyleFunction (copy), InteractiveAlert (copy)
-	local List = {}
+	local Buttons = {}
 	
 	if p1.secondaryButtonText and p1.secondaryButtonCallback then
-		table.insert(List, {
+		table.insert(Buttons, {
 			buttonType = ButtonType.Secondary,
 			props = {
 				text = p1.secondaryButtonText,
@@ -39,7 +42,7 @@ local function AccountLinkingAlert(p1)
 		})
 	end
 	if p1.primaryButtonText and p1.primaryButtonCallback then
-		table.insert(List, {
+		table.insert(Buttons, {
 			buttonType = ButtonType.PrimarySystem,
 			props = {
 				text = p1.primaryButtonText,
@@ -53,28 +56,32 @@ local function AccountLinkingAlert(p1)
 	local UseScreenSizeResult = UseScreenSizeFunction()
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), ReactModule (upval), Text (upval)
-		return if p1.footerText and p1.footerCallback then ReactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			Size = UDim2.fromScale(1, 1),
-			AutomaticSize = Enum.AutomaticSize.XY
-		}, {
-			Text = ReactModule.createElement(Text, {
-				Text = p1.footerText,
-				AutomaticSize = Enum.AutomaticSize.XY,
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.fromScale(0.5, 0.5),
-				onActivated = p1.footerCallback
+		if p1.footerText and p1.footerCallback then
+			return ReactModule.createElement("Frame", {
+				BackgroundTransparency = 1,
+				Size = UDim2.fromScale(1, 1),
+				AutomaticSize = Enum.AutomaticSize.XY
+			}, {
+				Text = ReactModule.createElement(Text, {
+					Text = p1.footerText,
+					AutomaticSize = Enum.AutomaticSize.XY,
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.fromScale(0.5, 0.5),
+					onActivated = p1.footerCallback
+				})
 			})
-		}) else nil
+		else
+			return nil
+		end
 	end, { p1.footerText, p1.footerCallback })
 	
 	return WithStyleFunction(function(_)
-		-- upvalues: ReactModule (upval), InteractiveAlert (upval), p1 (copy), List (copy), UseResult (copy), UseScreenSizeResult (copy)
+		-- upvalues: ReactModule (upval), InteractiveAlert (upval), p1 (copy), Buttons (copy), UseResult (copy), UseScreenSizeResult (copy)
 		return ReactModule.createElement(InteractiveAlert, {
 			isRoactGamepadEnabled = false,
 			title = p1.titleText,
 			bodyText = p1.bodyText,
-			buttonStackInfo = { buttons = List },
+			buttonStackInfo = { buttons = Buttons },
 			footerContent = UseResult,
 			position = UDim2.fromScale(0.5, 0.5),
 			screenSize = UseScreenSizeResult

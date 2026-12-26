@@ -1,4 +1,7 @@
-﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
@@ -15,11 +18,11 @@ local GetPersonCardHeightModule = require(PeopleReactView.Utils.getPersonCardHei
 local GetPersonRowPlaceholderTagModule = require(PeopleReactView.Utils.getPersonRowPlaceholderTag)
 local IsPeoplePageCompactModule = require(PeopleReactView.Utils.isPeoplePageCompact)
 local ResolveMinimumCardWidthModule = require(PeopleReactView.Utils.resolveMinimumCardWidth)
-local ScaledMAXCARDCOLUMNS = ConstantsModule.PEOPLEPAGE.PEOPLE_CARDS.MAX_CARD_COLUMNS * ConstantsModule.PEOPLEPAGE.PEOPLE_CARDS.PLACEHOLDER_CARD_ROW_COUNT
-local PLACEHOLDERROWCOUNT = ConstantsModule.PEOPLEPAGE.PERSON_ROW.PLACEHOLDER_ROW_COUNT
+local ScaledMaxCardColumns = ConstantsModule.PEOPLEPAGE.PEOPLE_CARDS.MAX_CARD_COLUMNS * ConstantsModule.PEOPLEPAGE.PEOPLE_CARDS.PLACEHOLDER_CARD_ROW_COUNT
+local PlaceholderRowCount = ConstantsModule.PEOPLEPAGE.PERSON_ROW.PLACEHOLDER_ROW_COUNT
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), UsePeopleWindowWidthModule (copy), FFlagPeopleListButtonOverflowModule (copy), IsPeoplePageCompactModule (copy), UseScaledValueFunction (copy), ConstantsModule (copy), ResolveMinimumCardWidthModule (copy), UseCardWidthModule (copy), ReactModule (copy), GetPersonCardHeightModule (copy), View (copy), ScaledMAXCARDCOLUMNS (copy), GetPersonRowPlaceholderTagModule (copy), PLACEHOLDERROWCOUNT (copy)
+	-- upvalues: UseTokensFunction (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), UsePeopleWindowWidthModule (copy), FFlagPeopleListButtonOverflowModule (copy), IsPeoplePageCompactModule (copy), UseScaledValueFunction (copy), ConstantsModule (copy), ResolveMinimumCardWidthModule (copy), UseCardWidthModule (copy), ReactModule (copy), GetPersonCardHeightModule (copy), View (copy), ScaledMaxCardColumns (copy), GetPersonRowPlaceholderTagModule (copy), PlaceholderRowCount (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Medium = UseTokensResult.Gap.Medium
 	local IsUseDeviceOrientationResultMatch = UseDeviceOrientationFunction() == RobloxAppEnumsModule.DeviceOrientationMode.Portrait
@@ -53,7 +56,7 @@ return ReactModule.memo(function(p1)
 			LayoutOrder = i
 		})
 	end
-	local config = {
+	local Data = {
 		Title = ReactModule.createElement(View, {
 			tag = "radius-small bg-surface-100",
 			LayoutOrder = 1,
@@ -62,7 +65,7 @@ return ReactModule.memo(function(p1)
 	}
 	
 	if HasPeoplePageLayout then
-		config.LayoutToggle = ReactModule.createElement(View, {
+		Data.LayoutToggle = ReactModule.createElement(View, {
 			tag = "row gap-xxsmall auto-xy padding-xsmall radius-medium bg-shift-100",
 			LayoutOrder = 2,
 			testId = "peoplePagePlaceholderLayoutToggle"
@@ -83,12 +86,12 @@ return ReactModule.memo(function(p1)
 	if IsPeoplePageLayoutMatch then
 		local Elements1 = {}
 		
-		for i1 = 1, ScaledMAXCARDCOLUMNS do
-			Elements1["Card" .. i1] = ReactModule.createElement(View, {
+		for i = 1, ScaledMaxCardColumns do
+			Elements1["Card" .. i] = ReactModule.createElement(View, {
 				tag = "radius-medium bg-surface-100",
 				testId = "peoplePagePlaceholderCard",
 				Size = UseMemoResult,
-				LayoutOrder = i1
+				LayoutOrder = i
 			})
 		end
 		Element = ReactModule.createElement(View, {
@@ -106,11 +109,11 @@ return ReactModule.memo(function(p1)
 		local Elements2 = {}
 		local PersonRowPlaceholderTagModule = GetPersonRowPlaceholderTagModule(IsUseDeviceOrientationResultMatch1)
 		
-		for i2 = 1, PLACEHOLDERROWCOUNT do
-			Elements2["Row" .. i2] = ReactModule.createElement(View, {
+		for i1 = 1, PlaceholderRowCount do
+			Elements2["Row" .. i1] = ReactModule.createElement(View, {
 				testId = "peoplePagePlaceholderRow",
 				tag = PersonRowPlaceholderTagModule,
-				LayoutOrder = i2
+				LayoutOrder = i1
 			})
 		end
 		Element = ReactModule.createElement(View, {
@@ -137,7 +140,7 @@ return ReactModule.memo(function(p1)
 			TitleRow = ReactModule.createElement(View, {
 				tag = "row flex-x-between align-y-center size-full-0 auto-y",
 				LayoutOrder = 2
-			}, config)
+			}, Data)
 		}),
 		People = Element
 	})

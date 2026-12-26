@@ -1,8 +1,12 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local CryoModule = require(Parent.Cryo)
+local UIBloxModule = require(Parent.UIBlox)
 local ReactModule = require(Parent.React)
-local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
+local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local UseProfileAnalyticsContextModule = require(ProfilePlatform.Contexts.useProfileAnalyticsContext)
 local UseProfileFormFactorModule = require(ProfilePlatform.Hooks.useProfileFormFactor)
@@ -21,6 +25,13 @@ return function(p1)
 	local Theme = UseStyleFunction().Theme
 	local UseProfileAnalyticsContextModuleResult = if FFlagProfilePlatformEnableImpressions then UseProfileAnalyticsContextModule() else nil
 	local ScrollViewPositionChangedSignal = if FFlagProfilePlatformEnableImpressions then UseProfileAnalyticsContextModuleResult.scrollViewPositionChangedSignal else nil
+	local JoinResult = CryoModule.Dictionary.join({
+		bottomPadding = ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			LayoutOrder = 99999,
+			Size = UDim2.fromOffset(0, 8)
+		})
+	}, p1.children)
 	
 	return ReactModule.createElement("Frame", {
 		Position = UDim2.new(0, 0, 0, 0),
@@ -34,11 +45,5 @@ return function(p1)
 			UseProfileScrollContextModuleResult.setAbsoluteYPosition(Frame.AbsolutePosition.Y)
 			ScrollViewPositionChangedSignal:fire()
 		end
-	}, (CryoModule.Dictionary.join({
-		bottomPadding = ReactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			LayoutOrder = 99999,
-			Size = UDim2.fromOffset(0, 8)
-		})
-	}, p1.children)))
+	}, JoinResult)
 end

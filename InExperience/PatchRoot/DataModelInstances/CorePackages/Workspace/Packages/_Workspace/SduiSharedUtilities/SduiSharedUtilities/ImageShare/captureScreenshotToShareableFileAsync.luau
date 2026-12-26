@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local ScreenshotInFlightModule = require(script.Parent.screenshotInFlight)
@@ -7,7 +10,7 @@ local function hideAppUi(ScreenGui)
 	-- upvalues: CoreGui (copy), UserInputService (copy)
 	local List = {}
 	
-	local function _(p1)
+	local function hide(p1)
 		-- upvalues: List (copy)
 		if p1.Enabled then
 			p1.Enabled = false
@@ -34,9 +37,9 @@ local function hideAppUi(ScreenGui)
 	
 	return function()
 		-- upvalues: List (copy), UserInputService (upval), MouseIconEnabled (copy)
-		for _, value in List do
-			if value.Parent ~= nil then
-				value.Enabled = true
+		for _, Value in List do
+			if Value.Parent ~= nil then
+				Value.Enabled = true
 			end
 		end
 		UserInputService.MouseIconEnabled = MouseIconEnabled
@@ -56,8 +59,6 @@ local function resumeOnce(Callback)
 		
 		if Flag1 then
 			task.defer(CurrentThread, ...)
-			
-			return
 		else
 			Packed = table.pack(...)
 		end
@@ -95,7 +96,7 @@ local function takeCoreGuiScreenshotAsync(Signal, KeepVisible, Callback2)
 	local Flag = false
 	local Flag1 = false
 	
-	local function finishNativeCapture()
+	local function finishNativeCapture() --[[ Line: 106 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Flag (ref), ScreenshotInFlightModule (upval), Callback (ref), Connection (ref)
 		if not Flag then return end
 		Flag = false
@@ -109,7 +110,7 @@ local function takeCoreGuiScreenshotAsync(Signal, KeepVisible, Callback2)
 		end
 	end
 	
-	local function _()
+	local function throwIfCancelled() --[[ Line: 123 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Callback2 (copy)
 		if Callback2 ~= nil and Callback2() then
 			error("The screenshot was cancelled")
@@ -117,34 +118,19 @@ local function takeCoreGuiScreenshotAsync(Signal, KeepVisible, Callback2)
 	end
 	
 	local Success, Result = pcall(function()
-		-- upvalues: ScreenshotInFlightModule (upval), Callback2 (copy), Callback1 (ref), hideAppUi (upval), KeepVisible (copy), RunService (upval), resumeOnce (upval), finishNativeCapture (copy), Callback (ref), Connection (ref), Signal (copy), Flag (ref), CoreGui (upval), HeartbeatConnection (ref), Flag1 (ref)
+		-- upvalues: ScreenshotInFlightModule (upval), Callback2 (copy), Callback1 (ref), hideAppUi (upval), KeepVisible (copy), RunService (upval), resumeOnce (upval), finishNativeCapture (copy), Callback (ref), Connection (ref), Signal (copy), Flag (ref), CoreGui (upval), HeartbeatConnection (ref), Flag1 (ref), throwIfCancelled (copy)
 		if ScreenshotInFlightModule.isInFlight() then
 			error("A screenshot is already being saved")
 		end
-		if Callback2 ~= nil and Callback2() then
-			error("The screenshot was cancelled")
-		end
+		throwIfCancelled()
 		Callback1 = hideAppUi(KeepVisible)
 		RunService.RenderStepped:Wait()
-		
-		if Callback2 ~= nil and Callback2() then
-			error("The screenshot was cancelled")
-		end
+		throwIfCancelled()
 		local ResumeOnceResult, ResumeOnceResult2, ResumeOnceResult3 = resumeOnce(finishNativeCapture)
 		Callback = ResumeOnceResult2
 		Connection = Signal:Connect(function(p1)
-			-- upvalues: Flag (upval), ScreenshotInFlightModule (upval), Callback (upval), Connection (upval), ResumeOnceResult (copy)
-			if Flag then
-				Flag = false
-				ScreenshotInFlightModule.setInFlight(false)
-				
-				if Callback ~= nil then
-					Callback()
-				end
-				if Connection ~= nil then
-					Connection:Disconnect()
-				end
-			end
+			-- upvalues: Flag (upval), ScreenshotInFlightModule (upval), Callback (upval), Connection (upval), ResumeOnceResult (copy), finishNativeCapture (upval)
+			finishNativeCapture()
 			ResumeOnceResult(p1, nil)
 		end)
 		Flag = true

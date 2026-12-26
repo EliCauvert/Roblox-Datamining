@@ -1,4 +1,7 @@
-﻿local ViewportProjectionModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local Module = {
 	worldToViewport = function(CF, Degrees: number, Vector, p1)
 		local Vector1 = CF:PointToObjectSpace(p1)
 		local Negated = -Vector1.Z
@@ -25,18 +28,18 @@
 	end
 }
 
-function ViewportProjectionModule.projectBounds(Model: Model, p1)
-	-- upvalues: ViewportProjectionModule (copy)
+function Module.projectBounds(Model: Model, p1)
+	-- upvalues: Module (copy)
 	local BoundingCFrame, BoundingSize = Model:GetBoundingBox()
-	local Smallest = 1e999
-	local Smallest1 = 1e999
-	local Largest = -1e999
-	local Largest1 = -1e999
+	local Smallest = math.huge
+	local Smallest1 = math.huge
+	local Largest = -math.huge
+	local Largest1 = -math.huge
 	
-	for _, value in { -0.5, 0.5 } do
-		for _, value1 in { -0.5, 0.5 } do
-			for _, value2 in { -0.5, 0.5 } do
-				local WorldToViewportResult, WorldToViewportResult2 = ViewportProjectionModule.worldToViewport(p1.cameraCFrame, p1.fieldOfView, p1.viewportSize, (BoundingCFrame:PointToWorldSpace((Vector3.new(value * BoundingSize.X, value1 * BoundingSize.Y, value2 * BoundingSize.Z)))))
+	for _, Value in { -0.5, 0.5 } do
+		for _, Value1 in { -0.5, 0.5 } do
+			for _, Value2 in { -0.5, 0.5 } do
+				local WorldToViewportResult, WorldToViewportResult2 = Module.worldToViewport(p1.cameraCFrame, p1.fieldOfView, p1.viewportSize, (BoundingCFrame:PointToWorldSpace((Vector3.new(Value * BoundingSize.X, Value1 * BoundingSize.Y, Value2 * BoundingSize.Z)))))
 				
 				if WorldToViewportResult2 > 0 then
 					Smallest = math.min(Smallest, WorldToViewportResult.X)
@@ -47,7 +50,7 @@ function ViewportProjectionModule.projectBounds(Model: Model, p1)
 			end
 		end
 	end
-	return if Smallest == 1e999 then nil else {
+	return if Smallest == math.huge then nil else {
 		x = Smallest,
 		y = Smallest1,
 		width = Largest - Smallest,
@@ -55,4 +58,4 @@ function ViewportProjectionModule.projectBounds(Model: Model, p1)
 	}
 end
 
-return ViewportProjectionModule
+return Module

@@ -1,10 +1,13 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.1ms ]]
+
+local GuiService = game:GetService("GuiService")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 local ObserveGuiOnScreenModule = require(script.Parent.observeGuiOnScreen)
 local _CFrame = CFrame.new(0, 2000, 0)
 
-local function _(Camera: Camera)
+local function saveCamera(Camera: Camera)
 	return {
 		instance = Camera,
 		cframe = Camera.CFrame,
@@ -15,45 +18,45 @@ local function _(Camera: Camera)
 	}
 end
 
-local _ = function(p1)
+local function guiToViewportY(Y) --[[ Line: 127 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: GuiService (copy)
-	return p1 + GuiService:GetGuiInset().Y
+	return Y + GuiService:GetGuiInset().Y
 end
 
-local _ = function(Camera, p1)
-	return 2 * (Camera.Focus.Position - Camera.CFrame.Position).Magnitude * math.tan(math.rad(Camera.FieldOfView) / 2) / p1
+local function getStudsPerPixel(Camera, A) --[[ Line: 132 | Recovered 2 calls inlined by the compiler ]]
+	return 2 * (Camera.Focus.Position - Camera.CFrame.Position).Magnitude * math.tan(math.rad(Camera.FieldOfView) / 2) / A
 end
 
-local _ = function(p1): number
-	local Y: number = p1.pager.AbsolutePosition.Y
-	local Y1: number = p1.pager.AbsoluteSize.Y
+local function getCoverage(Owner): number --[[ Line: 137 | Recovered 1 call inlined by the compiler ]]
+	local Y: number = Owner.pager.AbsolutePosition.Y
+	local Y1: number = Owner.pager.AbsoluteSize.Y
 	
 	if Y1 <= 0 then
 		return 0
 	else
-		local Y2: number = p1.page.AbsolutePosition.Y
+		local Y2: number = Owner.page.AbsolutePosition.Y
 		
-		return (math.clamp((math.min(Y2 + p1.page.AbsoluteSize.Y, Y + Y1) - math.max(Y2, Y)) / Y1, 0, 1))
+		return (math.clamp((math.min(Y2 + Owner.page.AbsoluteSize.Y, Y + Y1) - math.max(Y2, Y)) / Y1, 0, 1))
 	end
 end
 
 return function()
-	-- upvalues: Workspace (copy), _CFrame (copy), GuiService (copy), RunService (copy), ObserveGuiOnScreenModule (copy)
+	-- upvalues: Workspace (copy), _CFrame (copy), GuiService (copy), RunService (copy), ObserveGuiOnScreenModule (copy), getStudsPerPixel (copy), guiToViewportY (copy), getCoverage (copy)
 	local List = {}
-	local t = {}
-	local t1 = {}
+	local T = {}
+	local T1 = {}
 	local Count = 0
 	local Owner = nil
 	local v1 = nil
 	local v2 = nil
-	local Config = nil
+	local Data = nil
 	local _CFrame1 = nil
 	local Flag = false
 	local RenderSteppedConnection = nil
-	local Tbl = {}
+	local Connections = {}
 	
-	local function _()
-		-- upvalues: Workspace (upval), v2 (ref), v1 (ref), Config (ref), _CFrame1 (ref)
+	local function acquireCamera() --[[ Line: 162 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: Workspace (upval), v2 (ref), v1 (ref), Data (ref), _CFrame1 (ref)
 		local CurrentCamera = Workspace.CurrentCamera
 		
 		if CurrentCamera == nil then
@@ -65,7 +68,7 @@ return function()
 			CurrentCamera = AvatarMomentCamera
 		end
 		v1 = CurrentCamera
-		Config = {
+		Data = {
 			instance = CurrentCamera,
 			cframe = CurrentCamera.CFrame,
 			focus = CurrentCamera.Focus,
@@ -77,18 +80,18 @@ return function()
 	end
 	
 	local function releaseCamera()
-		-- upvalues: Config (ref), v1 (ref), Workspace (upval), _CFrame1 (ref), v2 (ref)
-		local Config1 = Config
+		-- upvalues: Data (ref), v1 (ref), Workspace (upval), _CFrame1 (ref), v2 (ref)
+		local Data1 = Data
 		local Camera = v1
-		Config = nil
+		Data = nil
 		v1 = nil
 		
-		if Config1 ~= nil and Camera ~= nil and Config1.instance.Parent ~= nil and Workspace.CurrentCamera == Config1.instance and (_CFrame1 == nil or Camera.CFrame == _CFrame1) then
-			Camera.CFrame = Config1.cframe
-			Camera.Focus = Config1.focus
-			Camera.FieldOfView = Config1.fieldOfView
-			Camera.FieldOfViewMode = Config1.fieldOfViewMode
-			Camera.CameraType = Config1.cameraType
+		if Data1 ~= nil and Camera ~= nil and Data1.instance.Parent ~= nil and Workspace.CurrentCamera == Data1.instance and (_CFrame1 == nil or Camera.CFrame == _CFrame1) then
+			Camera.CFrame = Data1.cframe
+			Camera.Focus = Data1.focus
+			Camera.FieldOfView = Data1.fieldOfView
+			Camera.FieldOfViewMode = Data1.fieldOfViewMode
+			Camera.CameraType = Data1.cameraType
 		end
 		_CFrame1 = nil
 		local CurrentCamera = v2
@@ -102,25 +105,23 @@ return function()
 		end
 	end
 	
-	local _ = function(p1)
+	local function moveToViewportFrame(p1)
 		if p1.worldModel.Parent ~= nil then
 			local Root = p1.scene.root
 			Root:PivotTo(CFrame.identity)
 			Root.Parent = p1.worldModel
-			
-			return
 		end
 	end
 	
-	local _ = function(p1)
+	local function moveToWorkspace(p1) --[[ Line: 222 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Workspace (upval), _CFrame (upval)
 		local Root = p1.scene.root
 		Root.Parent = Workspace
 		Root:PivotTo(_CFrame)
 	end
 	
-	local _ = function(Value)
-		-- upvalues: Owner (ref), releaseCamera (copy), Workspace (upval), v2 (ref), v1 (ref), Config (ref), _CFrame1 (ref), _CFrame (upval)
+	local function setOwner(Value) --[[ Line: 228 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: Owner (ref), releaseCamera (copy), Workspace (upval), v2 (ref), v1 (ref), Data (ref), _CFrame1 (ref), _CFrame (upval), acquireCamera (copy), moveToWorkspace (copy)
 		if Value == Owner then return end
 		local Owner1 = Owner
 		Owner = Value
@@ -135,53 +136,30 @@ return function()
 		end
 		if Value ~= nil then
 			if Owner1 == nil then
-				local CurrentCamera = Workspace.CurrentCamera
-				
-				if CurrentCamera == nil then
-					local AvatarMomentCamera = Instance.new("Camera")
-					AvatarMomentCamera.Name = "AvatarMomentCamera"
-					AvatarMomentCamera.Parent = Workspace
-					Workspace.CurrentCamera = AvatarMomentCamera
-					v2 = AvatarMomentCamera
-					CurrentCamera = AvatarMomentCamera
-				end
-				v1 = CurrentCamera
-				Config = {
-					instance = CurrentCamera,
-					cframe = CurrentCamera.CFrame,
-					focus = CurrentCamera.Focus,
-					fieldOfView = CurrentCamera.FieldOfView,
-					fieldOfViewMode = CurrentCamera.FieldOfViewMode,
-					cameraType = CurrentCamera.CameraType
-				}
-				_CFrame1 = nil
+				acquireCamera()
 			end
-			local Root = Value.scene.root
-			Root.Parent = Workspace
-			Root:PivotTo(_CFrame)
+			moveToWorkspace(Value)
 		end
 	end
 	
 	local function updateWorkspaceCamera(Owner, Y: number)
-		-- upvalues: v1 (ref), Workspace (upval), _CFrame (upval), _CFrame1 (ref)
+		-- upvalues: v1 (ref), Workspace (upval), _CFrame (upval), _CFrame1 (ref), getStudsPerPixel (upval)
 		local Camera = v1
 		
 		if Camera ~= nil and Workspace.CurrentCamera == Camera then
 			local Camera1 = Owner.scene.camera
-			local ScaledY = if Y > 0 then (Owner.page.AbsolutePosition.Y - Owner.pager.AbsolutePosition.Y) * (2 * (Camera1.Focus.Position - Camera1.CFrame.Position).Magnitude * math.tan(math.rad(Camera1.FieldOfView) / 2) / Y) else 0
+			local ScaledY = if Y > 0 then (Owner.page.AbsolutePosition.Y - Owner.pager.AbsolutePosition.Y) * getStudsPerPixel(Camera1, Y) else 0
 			Camera.CameraType = Enum.CameraType.Scriptable
 			Camera.FieldOfViewMode = Enum.FieldOfViewMode.Vertical
 			Camera.FieldOfView = Camera1.FieldOfView
 			Camera.CFrame = _CFrame * Camera1.CFrame * CFrame.new(0, ScaledY, 0)
 			Camera.Focus = _CFrame * Camera1.Focus
 			_CFrame1 = Camera.CFrame
-			
-			return
 		end
 	end
 	
 	local function updateViewportCamera(Owner, Y: number)
-		-- upvalues: GuiService (upval)
+		-- upvalues: GuiService (upval), guiToViewportY (upval), getStudsPerPixel (upval)
 		local Camera = Owner.scene.camera
 		local ViewportCamera = Owner.viewportCamera
 		local Y1: number = Owner.viewportFrame.AbsoluteSize.Y
@@ -190,22 +168,20 @@ return function()
 		if Y <= 0 or Y1 <= 0 then
 			ViewportCamera.FieldOfView = Camera.FieldOfView
 			ViewportCamera.CFrame = Camera.CFrame
-			
-			return
 		else
 			ViewportCamera.FieldOfView = math.deg(math.atan(math.tan(math.rad(Camera.FieldOfView) / 2) * Y1 / Y) * 2)
-			ViewportCamera.CFrame = Camera.CFrame * CFrame.new(0, -(Owner.pager.AbsolutePosition.Y + GuiService:GetGuiInset().Y + (Owner.viewportFrame.AbsolutePosition.Y - Owner.page.AbsolutePosition.Y) + Y1 / 2 - Y / 2) * (2 * (Camera.Focus.Position - Camera.CFrame.Position).Magnitude * math.tan(math.rad(Camera.FieldOfView) / 2) / Y), 0)
+			ViewportCamera.CFrame = Camera.CFrame * CFrame.new(0, -(guiToViewportY(Owner.pager.AbsolutePosition.Y) + (Owner.viewportFrame.AbsolutePosition.Y - Owner.page.AbsolutePosition.Y) + Y1 / 2 - Y / 2) * getStudsPerPixel(Camera, Y), 0)
 		end
 	end
 	
-	local _ = function(p1, ViewportFrameVisible)
-		if p1.viewportFrameVisible ~= ViewportFrameVisible then
-			p1.viewportFrameVisible = ViewportFrameVisible
-			p1.viewportFrame.Visible = ViewportFrameVisible
+	local function setViewportFrameVisible(Owner, ViewportFrameVisible) --[[ Line: 291 | Recovered 1 call inlined by the compiler ]]
+		if Owner.viewportFrameVisible ~= ViewportFrameVisible then
+			Owner.viewportFrameVisible = ViewportFrameVisible
+			Owner.viewportFrame.Visible = ViewportFrameVisible
 		end
 	end
 	
-	local _ = function(): boolean
+	local function isCameraTakenOver(): boolean --[[ Line: 298 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: v1 (ref), _CFrame1 (ref), Workspace (upval)
 		local CurrentCamera = v1
 		
@@ -213,115 +189,63 @@ return function()
 	end
 	
 	local function step(): boolean
-		-- upvalues: v1 (ref), _CFrame1 (ref), Workspace (upval), Flag (ref), Config (ref), t (copy), t1 (copy), List (copy), Owner (ref), releaseCamera (copy), v2 (ref), _CFrame (upval), updateViewportCamera (copy), updateWorkspaceCamera (copy)
-		local CurrentCamera = v1
-		
-		if CurrentCamera ~= nil and (_CFrame1 ~= nil and (Workspace.CurrentCamera ~= CurrentCamera or CurrentCamera.CFrame ~= _CFrame1)) then
+		-- upvalues: v1 (ref), _CFrame1 (ref), Workspace (upval), Flag (ref), Data (ref), T (copy), T1 (copy), List (copy), Owner (ref), releaseCamera (copy), v2 (ref), _CFrame (upval), updateViewportCamera (copy), updateWorkspaceCamera (copy), acquireCamera (copy), setViewportFrameVisible (copy), isCameraTakenOver (copy), moveToWorkspace (copy), setOwner (copy), getCoverage (upval)
+		if isCameraTakenOver() then
 			Flag = true
-			Config = nil
+			Data = nil
 		end
 		local Pager = nil
-		local v3 = -1
+		local A = -1
 		
-		for _, value in t do
-			local Entry = if value.isOnScreen then t1[value.pager] else nil
+		for _, Value in T do
+			local Entry = if Value.isOnScreen then T1[Value.pager] else nil
 			
-			if Entry ~= nil and v3 < Entry then
-				Pager = value.pager
-				v3 = Entry
+			if Entry ~= nil and A < Entry then
+				Pager = Value.pager
+				A = Entry
 			end
 		end
-		local v4 = nil
+		local BestValue = nil
 		local Coverage = 0
 		local Coverage1 = 0
 		
-		for _, value1 in List do
-			local ClampedValue = nil
-			if value1.presence.isOnScreen and value1.pager == Pager then
-				local Y: number = value1.pager.AbsolutePosition.Y
-				local Y1: number = value1.pager.AbsoluteSize.Y
-				
-				if Y1 <= 0 then
-					ClampedValue = 0
-				else
-					local Y2: number = value1.page.AbsolutePosition.Y
-					ClampedValue = math.clamp((math.min(Y2 + value1.page.AbsoluteSize.Y, Y + Y1) - math.max(Y2, Y)) / Y1, 0, 1)
-				end
+		for _, Value in List do
+			local Coverage2 = nil
+			if Value.presence.isOnScreen and Value.pager == Pager then
+				Coverage2 = getCoverage(Value)
 			else
-				ClampedValue = 0
+				Coverage2 = 0
 			end
-			value1.coverage = ClampedValue
+			Value.coverage = Coverage2
 			
-			if value1 == Owner then
-				Coverage1 = value1.coverage
+			if Value == Owner then
+				Coverage1 = Value.coverage
 			end
-			if Coverage < value1.coverage then
-				v4 = value1
-				Coverage = value1.coverage
+			if Coverage < Value.coverage then
+				BestValue = Value
+				Coverage = Value.coverage
 			end
 		end
 		local Owner1 = Owner
 		
 		if Owner1 == nil or Coverage1 <= 0 or Coverage1 + 0.1 < Coverage then
-			Owner1 = v4
+			Owner1 = BestValue
 		end
 		if Flag then
 			Owner1 = nil
 		end
-		if Owner1 ~= Owner then
-			local Owner2 = Owner
-			Owner = Owner1
-			
-			if Owner1 == nil then
-				releaseCamera()
-			end
-			if Owner2 ~= nil and Owner2.worldModel.Parent ~= nil then
-				local Root = Owner2.scene.root
-				Root:PivotTo(CFrame.identity)
-				Root.Parent = Owner2.worldModel
-			end
-			if Owner1 ~= nil then
-				if Owner2 == nil then
-					local CurrentCamera1 = Workspace.CurrentCamera
-					
-					if CurrentCamera1 == nil then
-						local AvatarMomentCamera = Instance.new("Camera")
-						AvatarMomentCamera.Name = "AvatarMomentCamera"
-						AvatarMomentCamera.Parent = Workspace
-						Workspace.CurrentCamera = AvatarMomentCamera
-						v2 = AvatarMomentCamera
-						CurrentCamera1 = AvatarMomentCamera
-					end
-					v1 = CurrentCamera1
-					Config = {
-						instance = CurrentCamera1,
-						cframe = CurrentCamera1.CFrame,
-						focus = CurrentCamera1.Focus,
-						fieldOfView = CurrentCamera1.FieldOfView,
-						fieldOfViewMode = CurrentCamera1.FieldOfViewMode,
-						cameraType = CurrentCamera1.CameraType
-					}
-					_CFrame1 = nil
-				end
-				local Root = Owner1.scene.root
-				Root.Parent = Workspace
-				Root:PivotTo(_CFrame)
-			end
-		end
+		setOwner(Owner1)
 		if Coverage <= 0 then
 			Flag = false
 		end
-		local CurrentCamera2 = Workspace.CurrentCamera
-		local Y = if CurrentCamera2 == nil then 0 else CurrentCamera2.ViewportSize.Y
-		for _, value2 in List do
-			local IsCoverageAbove = value2.coverage > 0
-			
-			if value2.viewportFrameVisible ~= IsCoverageAbove then
-				value2.viewportFrameVisible = IsCoverageAbove
-				value2.viewportFrame.Visible = IsCoverageAbove
-			end
-			if value2 ~= Owner and value2.coverage > 0 then
-				updateViewportCamera(value2, Y)
+		local CurrentCamera = Workspace.CurrentCamera
+		local Y = if CurrentCamera == nil then 0 else CurrentCamera.ViewportSize.Y
+		
+		for _, Value in List do
+			local IsCoverageAbove = Value.coverage > 0
+			setViewportFrameVisible(Value, IsCoverageAbove)
+			if Value ~= Owner and Value.coverage > 0 then
+				updateViewportCamera(Value, Y)
 			end
 		end
 		if Owner ~= nil then
@@ -330,7 +254,7 @@ return function()
 		return Coverage > 0
 	end
 	
-	local _ = function()
+	local function stopRendering() --[[ Line: 366 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: RenderSteppedConnection (ref)
 		if RenderSteppedConnection ~= nil then
 			RenderSteppedConnection:Disconnect()
@@ -338,32 +262,25 @@ return function()
 		end
 	end
 	
-	local _ = function()
-		-- upvalues: Tbl (copy)
-		for _, Connection in Tbl do
+	local function stopWatchingForMovement() --[[ Line: 373 | Recovered 3 calls inlined by the compiler ]]
+		-- upvalues: Connections (copy)
+		for _, Connection in Connections do
 			Connection:Disconnect()
 		end
-		table.clear(Tbl)
+		table.clear(Connections)
 	end
 	
 	local Callback = nil
 	
 	local function watchForMovement()
-		-- upvalues: RenderSteppedConnection (ref), Tbl (copy), List (copy), Callback (ref)
-		if RenderSteppedConnection ~= nil then
-			RenderSteppedConnection:Disconnect()
-			RenderSteppedConnection = nil
-		end
-		for _, Connection in Tbl do
-			Connection:Disconnect()
-		end
-		table.clear(Tbl)
-		
-		for _, value in List do
-			if value.presence.isOnScreen then
-				table.insert(Tbl, value.page:GetPropertyChangedSignal("AbsolutePosition"):Connect(Callback))
-				table.insert(Tbl, value.page:GetPropertyChangedSignal("AbsoluteSize"):Connect(Callback))
-				table.insert(Tbl, value.pager:GetPropertyChangedSignal("AbsoluteSize"):Connect(Callback))
+		-- upvalues: RenderSteppedConnection (ref), Connections (copy), List (copy), Callback (ref), stopRendering (copy), stopWatchingForMovement (copy)
+		stopRendering()
+		stopWatchingForMovement()
+		for _, Value in List do
+			if Value.presence.isOnScreen then
+				table.insert(Connections, Value.page:GetPropertyChangedSignal("AbsolutePosition"):Connect(Callback))
+				table.insert(Connections, Value.page:GetPropertyChangedSignal("AbsoluteSize"):Connect(Callback))
+				table.insert(Connections, Value.pager:GetPropertyChangedSignal("AbsoluteSize"):Connect(Callback))
 			end
 		end
 	end
@@ -376,11 +293,11 @@ return function()
 	end
 	
 	Callback = function()
-		-- upvalues: List (copy), step (copy), Tbl (copy), RenderSteppedConnection (ref), RunService (upval), onRenderStepped (copy), watchForMovement (copy), Flag (ref), Owner (ref), releaseCamera (copy)
+		-- upvalues: List (copy), step (copy), Connections (copy), RenderSteppedConnection (ref), RunService (upval), onRenderStepped (copy), watchForMovement (copy), Flag (ref), Owner (ref), releaseCamera (copy), stopRendering (copy), stopWatchingForMovement (copy)
 		local Flag1 = false
 		
-		for _, value in List do
-			if value.presence.isOnScreen then
+		for _, Value in List do
+			if Value.presence.isOnScreen then
 				Flag1 = true
 				break
 			end
@@ -391,25 +308,13 @@ return function()
 				
 				return
 			end
-			for _, Connection in Tbl do
-				Connection:Disconnect()
-			end
-			table.clear(Tbl)
-			
+			stopWatchingForMovement()
 			if RenderSteppedConnection == nil then
 				RenderSteppedConnection = RunService.RenderStepped:Connect(onRenderStepped)
-				
-				return
 			end
 		else
-			if RenderSteppedConnection ~= nil then
-				RenderSteppedConnection:Disconnect()
-				RenderSteppedConnection = nil
-			end
-			for _, Connection1 in Tbl do
-				Connection1:Disconnect()
-			end
-			table.clear(Tbl)
+			stopRendering()
+			stopWatchingForMovement()
 			Flag = false
 			
 			if Owner ~= nil then
@@ -423,57 +328,57 @@ return function()
 					Root.Parent = Owner1.worldModel
 				end
 			end
-			for _, value1 in List do
-				if value1.viewportFrameVisible ~= false then
-					value1.viewportFrameVisible = false
-					value1.viewportFrame.Visible = false
+			for _, Value1 in List do
+				if Value1.viewportFrameVisible ~= false then
+					Value1.viewportFrameVisible = false
+					Value1.viewportFrame.Visible = false
 				end
 			end
 		end
 	end
 	
 	local function updatePagerOrder(Pager)
-		-- upvalues: t (copy), t1 (copy), Count (ref)
+		-- upvalues: T (copy), T1 (copy), Count (ref)
 		local Count1 = 0
 		
-		for _, value in t do
-			if value.pager == Pager and value.isOnScreen then
+		for _, Value in T do
+			if Value.pager == Pager and Value.isOnScreen then
 				Count1 += 1
 			end
 		end
 		if Count1 == 0 then
-			t1[Pager] = nil
+			T1[Pager] = nil
 			
 			return
 		end
-		if t1[Pager] == nil then
+		if T1[Pager] == nil then
 			Count += 1
-			t1[Pager] = Count
+			T1[Pager] = Count
 		end
 	end
 	
 	local function retainPage(Page)
-		-- upvalues: t (copy), ObserveGuiOnScreenModule (upval), updatePagerOrder (copy), Callback (ref)
-		local Entry = t[Page]
+		-- upvalues: T (copy), ObserveGuiOnScreenModule (upval), updatePagerOrder (copy), Callback (ref)
+		local Entry = T[Page]
 		
 		if Entry == nil then
 			local ScrollingFrame = Page:FindFirstAncestorWhichIsA("ScrollingFrame")
-			local config = {
+			local Data = {
 				isOnScreen = false,
 				refCount = 1,
 				page = Page,
 				pager = if ScrollingFrame == nil then Page else ScrollingFrame,
 				disconnectOnScreen = function() end
 			}
-			t[Page] = config
-			config.disconnectOnScreen = ObserveGuiOnScreenModule(Page, function(IsOnScreen)
-				-- upvalues: config (copy), updatePagerOrder (upval), Callback (upval)
-				config.isOnScreen = IsOnScreen
-				updatePagerOrder(config.pager)
+			T[Page] = Data
+			Data.disconnectOnScreen = ObserveGuiOnScreenModule(Page, function(IsOnScreen)
+				-- upvalues: Data (copy), updatePagerOrder (upval), Callback (upval)
+				Data.isOnScreen = IsOnScreen
+				updatePagerOrder(Data.pager)
 				Callback()
 			end)
 			
-			return config
+			return Data
 		else
 			Entry.refCount += 1
 			
@@ -481,42 +386,40 @@ return function()
 		end
 	end
 	
-	local _ = function(p1)
-		-- upvalues: t (copy), updatePagerOrder (copy), Callback (ref)
-		p1.refCount -= 1
+	local function releasePage(Presence) --[[ Line: 474 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: T (copy), updatePagerOrder (copy), Callback (ref)
+		Presence.refCount -= 1
 		
-		if p1.refCount <= 0 then
-			p1.disconnectOnScreen()
-			t[p1.page] = nil
-			updatePagerOrder(p1.pager)
+		if not (Presence.refCount > 0) then
+			Presence.disconnectOnScreen()
+			T[Presence.page] = nil
+			updatePagerOrder(Presence.pager)
 			Callback()
-			
-			return
 		end
 	end
 	
 	return {
 		trackPage = function(Page)
-			-- upvalues: retainPage (copy), t (copy), updatePagerOrder (copy), Callback (ref)
+			-- upvalues: retainPage (copy), T (copy), updatePagerOrder (copy), Callback (ref)
 			local RetainPageResult = retainPage(Page)
 			local Flag = true
 			
 			return function()
-				-- upvalues: Flag (ref), RetainPageResult (copy), t (upval), updatePagerOrder (upval), Callback (upval)
+				-- upvalues: Flag (ref), RetainPageResult (copy), T (upval), updatePagerOrder (upval), Callback (upval)
 				if Flag then
 					Flag = false
 					RetainPageResult.refCount -= 1
 					
 					if RetainPageResult.refCount > 0 then return end
 					RetainPageResult.disconnectOnScreen()
-					t[RetainPageResult.page] = nil
+					T[RetainPageResult.page] = nil
 					updatePagerOrder(RetainPageResult.pager)
 					Callback()
 				end
 			end
 		end,
 		register = function(p1)
-			-- upvalues: retainPage (copy), List (copy), Callback (ref), Owner (ref), releaseCamera (copy), t (copy), updatePagerOrder (copy)
+			-- upvalues: retainPage (copy), List (copy), Callback (ref), Owner (ref), releaseCamera (copy), T (copy), updatePagerOrder (copy), releasePage (copy)
 			local AvatarMomentViewportCamera = Instance.new("Camera")
 			AvatarMomentViewportCamera.Name = "AvatarMomentViewportCamera"
 			AvatarMomentViewportCamera.Parent = p1.viewportFrame
@@ -525,7 +428,7 @@ return function()
 			AvatarMomentViewportCamera.FieldOfView = p1.scene.camera.FieldOfView
 			p1.scene.root.Parent = p1.worldModel
 			local RetainPageResult = retainPage(p1.page)
-			local config = {
+			local Data = {
 				coverage = 0,
 				viewportFrameVisible = nil,
 				scene = p1.scene,
@@ -536,36 +439,29 @@ return function()
 				presence = RetainPageResult,
 				viewportCamera = AvatarMomentViewportCamera
 			}
-			table.insert(List, config)
+			table.insert(List, Data)
 			Callback()
 			local Flag = true
 			
 			return function()
-				-- upvalues: Flag (ref), Owner (upval), config (copy), releaseCamera (upval), List (upval), AvatarMomentViewportCamera (copy), RetainPageResult (copy), t (upval), updatePagerOrder (upval), Callback (upval)
+				-- upvalues: Flag (ref), Owner (upval), Data (copy), releaseCamera (upval), List (upval), AvatarMomentViewportCamera (copy), RetainPageResult (copy), T (upval), updatePagerOrder (upval), Callback (upval), releasePage (upval)
 				if not Flag then return end
 				Flag = false
 				
-				if Owner == config then
+				if Owner == Data then
 					Owner = nil
 					releaseCamera()
 				end
-				local FoundIndex: number? = table.find(List, config)
+				local FoundIndex: number? = table.find(List, Data)
 				
 				if FoundIndex ~= nil then
 					table.remove(List, FoundIndex)
 				end
-				if config.viewportFrame.CurrentCamera == AvatarMomentViewportCamera then
-					config.viewportFrame.CurrentCamera = nil
+				if Data.viewportFrame.CurrentCamera == AvatarMomentViewportCamera then
+					Data.viewportFrame.CurrentCamera = nil
 				end
 				AvatarMomentViewportCamera:Destroy()
-				RetainPageResult.refCount -= 1
-				
-				if RetainPageResult.refCount <= 0 then
-					RetainPageResult.disconnectOnScreen()
-					t[RetainPageResult.page] = nil
-					updatePagerOrder(RetainPageResult.pager)
-					Callback()
-				end
+				releasePage(RetainPageResult)
 				Callback()
 			end
 		end,

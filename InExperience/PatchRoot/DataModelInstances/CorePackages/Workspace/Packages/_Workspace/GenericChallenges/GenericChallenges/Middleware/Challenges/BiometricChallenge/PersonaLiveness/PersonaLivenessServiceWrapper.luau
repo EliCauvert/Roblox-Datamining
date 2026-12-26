@@ -1,4 +1,7 @@
-﻿local PromiseModule = require(script:FindFirstAncestor("GenericChallenges").Parent.Promise)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local PromiseModule = require(script:FindFirstAncestor("GenericChallenges").Parent.Promise)
 local FacialAgeEstimationServiceAvailableEngineFeature = game:GetEngineFeature("FacialAgeEstimationServiceAvailable")
 local FacialAgeEstimationService = if FacialAgeEstimationServiceAvailableEngineFeature then game:GetService("FacialAgeEstimationService") else nil
 

@@ -1,6 +1,9 @@
-﻿local TrustedConnectionStatus = require(script:FindFirstAncestor("TrustedContacts").Enums).TrustedConnectionStatus
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local TrustedConnectionStatus = require(script:FindFirstAncestor("TrustedContacts").Enums).TrustedConnectionStatus
 local TFActionsEnumModule = require(script.Parent.TFActionsEnum)
-local config = {
+local Map = {
 	[TFActionsEnumModule.RemoveTrustedConnection] = TrustedConnectionStatus.TrustedFriends,
 	[TFActionsEnumModule.AddTrustedConnectionViaLink] = TrustedConnectionStatus.Friends,
 	[TFActionsEnumModule.AddTrustedFriendDoubleOptin] = TrustedConnectionStatus.Friends,
@@ -15,6 +18,6 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: config (copy)
-	return config[p1]
+	-- upvalues: Map (copy)
+	return Map[p1]
 end

@@ -1,12 +1,16 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local CryoModule = require(Parent.Cryo)
 local LaunchGameFunction = require(Parent.GameLaunch).LaunchGame
 local FFlagDeferInExperienceRbxmDownload = require(Parent.SharedFlags).FFlagDeferInExperienceRbxmDownload
+local SduiSharedContentModule = require(Parent.SduiSharedContent)
 local FFlagLuaAppFixLaunchGameSourceParam = require(Parent.SharedFlags).FFlagLuaAppFixLaunchGameSourceParam
 local FFlagSduiLaunchExperienceCheckPlayabilityBeforeLaunch = require(Parent.SharedFlags).FFlagSduiLaunchExperienceCheckPlayabilityBeforeLaunch
 local FFlagSduiActionsInheritPageSource = require(Parent.SharedFlags).FFlagSduiActionsInheritPageSource
 local FFlagLuaAppPlayButtonShowedMaturityRating = require(Parent.SharedFlags).FFlagLuaAppPlayButtonShowedMaturityRating
-local SduiReportGamePlayIntentFunction = require(Parent.SduiSharedContent).sduiReportGamePlayIntent
+local SduiReportGamePlayIntentFunction = SduiSharedContentModule.sduiReportGamePlayIntent
 local LaunchUnlessNotPlayableFunction = require(Parent.GamePlayButton).LaunchUnlessNotPlayable
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -26,8 +30,6 @@ local function launchExperience(PlaceId, UniverseId, LaunchSource, ExperienceJoi
 	
 	if FFlagLuaAppFixLaunchGameSourceParam then
 		LaunchGameFunction(PlaceId, nil, ExperienceJoinData, nil, LaunchSource, nil, if FFlagLuaAppPlayButtonShowedMaturityRating then p1 else nil)
-		
-		return
 	else
 		LaunchGameFunction(PlaceId, LaunchSource, ExperienceJoinData, nil, nil, nil, if FFlagLuaAppPlayButtonShowedMaturityRating then p1 else nil)
 	end
@@ -88,7 +90,7 @@ return function(p1, AnalyticsContext, SduiContext, _)
 			LaunchGameFunction(PlaceId, LaunchSource, ExperienceJoinData, nil, nil, nil, if FFlagLuaAppPlayButtonShowedMaturityRating then HasShownCompleteIarcRating else nil)
 		end
 	elseif ActionParams.checkPlayabilityBeforeLaunch == true then
-		local function launch()
+		local function launch() --[[ Line: 128 | Recovered 2 calls inlined by the compiler ]]
 			-- upvalues: launchExperience (upval), PlaceId (copy), UniverseId (copy), LaunchSource (ref), ExperienceJoinData (ref), AnalyticsContext (copy), SduiContext (copy), FFlagLuaAppPlayButtonShowedMaturityRating (upval), HasShownCompleteIarcRating (copy)
 			launchExperience(PlaceId, UniverseId, LaunchSource, ExperienceJoinData, AnalyticsContext, SduiContext, if FFlagLuaAppPlayButtonShowedMaturityRating then HasShownCompleteIarcRating else nil)
 		end
@@ -99,7 +101,7 @@ return function(p1, AnalyticsContext, SduiContext, _)
 				propName = "universeId",
 				name = LaunchExperience
 			}, SduiContext.appPage)
-			launchExperience(PlaceId, UniverseId, LaunchSource, ExperienceJoinData, AnalyticsContext, SduiContext, if FFlagLuaAppPlayButtonShowedMaturityRating then HasShownCompleteIarcRating else nil)
+			launch()
 			
 			return
 		end
@@ -110,9 +112,7 @@ return function(p1, AnalyticsContext, SduiContext, _)
 				message = "checkPlayabilityBeforeLaunch requires networking dependency",
 				name = LaunchExperience
 			}, SduiContext.appPage)
-			launchExperience(PlaceId, UniverseId, LaunchSource, ExperienceJoinData, AnalyticsContext, SduiContext, if FFlagLuaAppPlayButtonShowedMaturityRating then HasShownCompleteIarcRating else nil)
-			
-			return
+			launch()
 		else
 			Dependencies.dispatch(LaunchUnlessNotPlayableFunction(Dependencies.networking, tostring(UniverseId), launch, function()
 				-- upvalues: SduiActionType (upval), ActionParams (copy), ExecuteActionFunction (upval), AnalyticsContext (copy), SduiContext (copy)
@@ -121,8 +121,6 @@ return function(p1, AnalyticsContext, SduiContext, _)
 					actionParams = ActionParams
 				}, AnalyticsContext, SduiContext)
 			end))
-			
-			return
 		end
 	else
 		launchExperience(PlaceId, UniverseId, LaunchSource, ExperienceJoinData, AnalyticsContext, SduiContext, if FFlagLuaAppPlayButtonShowedMaturityRating then HasShownCompleteIarcRating else nil)

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script.Parent.Parent
 local Object = require(Parent.Collections).Object
 local CreateSignalFunction = require(Parent.Signal).createSignal
 local AnimationStepSignalModule = require(script.Parent.AnimationStepSignal)
@@ -8,26 +11,26 @@ Module.__index = Module
 
 local function createGroupMotor(List)
 	-- upvalues: CreateSignalFunction (copy), Module (copy)
-	local t = {}
+	local T = {}
 	
 	for i, Value in pairs(List) do
-		t[i] = { complete = true, value = Value }
+		T[i] = { complete = true, value = Value }
 	end
 	local Signal, Signal2 = CreateSignalFunction()
 	local Signal1, Signal2_1 = CreateSignalFunction()
-	local config = {
+	local Metatable = {
 		__allComplete = true,
 		__running = false,
 		__goals = {},
-		__states = t,
+		__states = T,
 		__onComplete = Signal,
 		__fireOnComplete = Signal2,
 		__onStep = Signal1,
 		__fireOnStep = Signal2_1
 	}
-	setmetatable(config, Module)
+	setmetatable(Metatable, Module)
 	
-	return config
+	return Metatable
 end
 
 function Module.start(p1, p2)
@@ -54,35 +57,35 @@ end
 function Module.step(StepResult, p1)
 	if StepResult.__allComplete then return end
 	local Flag = true
-	local t = {}
+	local T = {}
 	
-	for i, state in pairs(StepResult.__states) do
-		if not state.complete then
+	for i, State in pairs(StepResult.__states) do
+		if not State.complete then
 			local Goal = StepResult.__goals[i]
 			
 			if Goal == nil then
-				state.complete = true
+				State.complete = true
 			else
-				local StepResult1 = Goal.step(state, p1)
+				local StepResult1 = Goal.step(State, p1)
 				
 				if StepResult1 ~= nil then
-					state = StepResult1
+					State = StepResult1
 					StepResult.__states[i] = StepResult1
 				end
 			end
-			if not state.complete then
+			if not State.complete then
 				Flag = false
 			end
 		end
-		t[i] = state.value
+		T[i] = State.value
 	end
 	local AllComplete = StepResult.__allComplete
 	StepResult.__allComplete = Flag
-	StepResult.__fireOnStep(t)
+	StepResult.__fireOnStep(T)
 	
 	if StepResult.__allComplete and not AllComplete and StepResult.__running then
 		StepResult:stop()
-		StepResult.__fireOnComplete(t)
+		StepResult.__fireOnComplete(T)
 	end
 end
 
@@ -90,20 +93,20 @@ function Module.setGoal(p2, List)
 	-- upvalues: Object (copy)
 	p2.__goals = Object.assign({}, p2.__goals, List)
 	local Flag = false
-	local t = {}
+	local T = {}
 	
-	for i, value in pairs(List) do
+	for i, Value in pairs(List) do
 		local State = p2.__states[i]
 		
-		if value.startingValue then
+		if Value.startingValue then
 			Flag = true
-			State.value = value.startingValue
+			State.value = Value.startingValue
 			
 			if State.initialValue then
-				State.initialValue = value.startingValue
+				State.initialValue = Value.startingValue
 			end
 		end
-		t[i] = State.value
+		T[i] = State.value
 		
 		if State == nil then
 			error(("Cannot set goal for the value %s because it doesn't exist"):format((tostring(i))), 2)

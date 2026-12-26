@@ -1,4 +1,7 @@
-﻿local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
 local Open3DFullViewModule = require(AvatarExperienceAnalytics.open3DFullView)
 local Close3DFullViewModule = require(AvatarExperienceAnalytics.close3DFullView)
 local AnalyticsServiceModule = require(AvatarExperienceAnalytics.AnalyticsService)
@@ -12,7 +15,7 @@ return {
 		if v1 then
 			return v1
 		else
-			local config = {
+			local Methods = {
 				open3DFullView = function(p1)
 					-- upvalues: Open3DFullViewModule (upval), AnalyticsServiceModule (copy)
 					Open3DFullViewModule(AnalyticsServiceModule.EventStream, p1)
@@ -30,9 +33,9 @@ return {
 					ReportAvatarEventCounterV1Module(if p1 then ConstantsModule.AVATAR_EVENT_COUNTER_NAME.AXCameraEnabled else ConstantsModule.AVATAR_EVENT_COUNTER_NAME.AXCameraDisabled)
 				end
 			}
-			v1 = config
+			v1 = Methods
 			
-			return config
+			return Methods
 		end
 	end
 }

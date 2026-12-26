@@ -1,4 +1,7 @@
-﻿local UserSearch = script:FindFirstAncestor("UserSearch")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local UserSearch = script:FindFirstAncestor("UserSearch")
 local Parent = UserSearch.Parent
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseRelationshipSelectorModule = require(script.Parent.useRelationshipSelector)

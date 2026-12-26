@@ -1,6 +1,9 @@
-﻿local ConstantsModule = require(script.Parent.Parent.Common.Constants)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
 
-return function(p1, p2: number, p3: number): number
+local ConstantsModule = require(script.Parent.Parent.Common.Constants)
+
+return function(Scale, A: number, B: number): number
 	-- upvalues: ConstantsModule (copy)
-	return (math.max(math.min(p2, p1 * ConstantsModule.DESKTOP_MAX_VIEWPORT_FRACTION), p3))
+	return (math.max(math.min(A, Scale * ConstantsModule.DESKTOP_MAX_VIEWPORT_FRACTION), B))
 end

@@ -1,4 +1,7 @@
-﻿local DiscoveryHeroUnit = script:FindFirstAncestor("DiscoveryHeroUnit")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.2ms ]]
+
+local DiscoveryHeroUnit = script:FindFirstAncestor("DiscoveryHeroUnit")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local Parent = DiscoveryHeroUnit.Parent
 local ArgCheckModule = require(Parent.ArgCheck)
@@ -16,21 +19,21 @@ local MaybeForceDarkThemeFunction = CollectionViewsModule.maybeForceDarkTheme
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagLuaAppEnableHeroUnitV2 = SharedFlagsModule.FFlagLuaAppEnableHeroUnitV2
 local FFlagLuaAppHomePageFirstImageLoadObserver = SharedFlagsModule.FFlagLuaAppHomePageFirstImageLoadObserver
-local config = { Compact = 0.5625, Square = 1, Tall = 1.25 }
-local SubtitleColor = { Transparency = 0, Color3 = Color3.new(1, 1, 1) }
+local Config = { Compact = 0.5625, Square = 1, Tall = 1.25 }
+local Properties = { Transparency = 0, Color3 = Color3.new(1, 1, 1) }
 
-local function _(p1, p2)
-	return p1 * p2.Stroke.Standard
+local function scaleSizeForPlatform(Scale, p1) --[[ Line: 128 | Recovered 3 calls inlined by the compiler ]]
+	return Scale * p1.Stroke.Standard
 end
 
 local function useHeroConfiguration(p1, Tokens)
-	-- upvalues: ResponsiveModule (copy), HeroNarrowLayout (copy), config (copy), FFlagLuaAppEnableHeroUnitV2 (copy), CryoModule (copy), UserGameSettings (copy)
+	-- upvalues: ResponsiveModule (copy), HeroNarrowLayout (copy), Config (copy), FFlagLuaAppEnableHeroUnitV2 (copy), CryoModule (copy), UserGameSettings (copy), scaleSizeForPlatform (copy)
 	local UseResponsiveResult = ResponsiveModule.useResponsive({
 		{ Key = "Small", maxWidth = 413 },
 		{ Key = "Medium", maxWidth = 600 }
 	})
 	local AspectRatio = nil
-	local ScaledStandard = nil
+	local BackgroundImageFrameHeight = nil
 	local HeadingMedium = nil
 	local BodyMedium = nil
 	local IsNarrowLayoutMatch = nil
@@ -40,7 +43,7 @@ local function useHeroConfiguration(p1, Tokens)
 	
 	if UseResponsiveResult == "Small" or UseResponsiveResult == "Medium" then
 		local NarrowLayout = p1.narrowLayout or HeroNarrowLayout.Compact
-		AspectRatio = config[NarrowLayout] or config[HeroNarrowLayout.Compact]
+		AspectRatio = Config[NarrowLayout] or Config[HeroNarrowLayout.Compact]
 		HeadingMedium = if UseResponsiveResult == "Small" then Tokens.Typography.HeadingMedium else Tokens.Typography.HeadingLarge
 		BodyMedium = Tokens.Typography.BodyMedium
 		IsNarrowLayoutMatch = p1.titleImage == nil and NarrowLayout == HeroNarrowLayout.Compact or p1.subtitle == nil
@@ -48,7 +51,7 @@ local function useHeroConfiguration(p1, Tokens)
 		Large1 = Tokens.Gap.Large
 		TitleImageHeightPercentage = if FFlagLuaAppEnableHeroUnitV2 then if p1.titleImageAspectRatio == 1 then 0.26 else 0.16 else 0.25
 	else
-		ScaledStandard = 336 * Tokens.Stroke.Standard
+		BackgroundImageFrameHeight = scaleSizeForPlatform(336, Tokens)
 		HeadingMedium = Tokens.Typography.DisplaySmall
 		BodyMedium = Tokens.Typography.BodyLarge
 		IsNarrowLayoutMatch = p1.subtitle == nil
@@ -79,22 +82,22 @@ local function useHeroConfiguration(p1, Tokens)
 		titleTypography = HeadingMedium,
 		subtitleTypography = BodyMedium,
 		aspectRatio = AspectRatio,
-		backgroundImageFrameHeight = ScaledStandard,
+		backgroundImageFrameHeight = BackgroundImageFrameHeight,
 		hideSubtitle = IsNarrowLayoutMatch,
 		foregroundOverflow = Large1,
-		backgroundOverflow = 50 * Tokens.Stroke.Standard,
+		backgroundOverflow = scaleSizeForPlatform(50, Tokens),
 		gradientWidthPercent = GradientWidthPercent,
 		gradientHeightPercent = GradientHeightPercent,
 		contentPadding = Large,
 		enableBackgroundAnimation = not UserGameSettings.ReducedMotion,
 		enableForegroundAnimation = not UserGameSettings.ReducedMotion,
 		titleImageHeightPercentage = TitleImageHeightPercentage,
-		minCardHeight = 262 * Tokens.Stroke.Standard
+		minCardHeight = scaleSizeForPlatform(262, Tokens)
 	}, p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), UseTokensFunction (copy), useHeroConfiguration (copy), FFlagLuaAppEnableHeroUnitV2 (copy), ArgCheckModule (copy), Image (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), CollectionHeader (copy), SubtitleColor (copy), HeroImagesModule (copy), UserGameSettings (copy), MaybeForceDarkThemeFunction (copy)
+	-- upvalues: ReactModule (copy), UseTokensFunction (copy), useHeroConfiguration (copy), FFlagLuaAppEnableHeroUnitV2 (copy), ArgCheckModule (copy), Image (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), CollectionHeader (copy), Properties (copy), HeroImagesModule (copy), UserGameSettings (copy), MaybeForceDarkThemeFunction (copy)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseResult = ReactModule.useCallback(function(Frame)
 		-- upvalues: UseBindingResult2 (copy)
@@ -139,14 +142,28 @@ return ReactModule.memo(function(p1)
 		UseHeroConfigurationResult.foregroundOverflow,
 		UseHeroConfigurationResult.titleImageHeightPercentage
 	})
+	local HeaderComponent = p1.headerComponent or ReactModule.createElement(CollectionHeader, {
+		LayoutOrder = 0,
+		hideButton = true,
+		forceUpdatedHeader = true,
+		AutomaticSize = Enum.AutomaticSize.Y,
+		title = if FFlagLuaAppEnableHeroUnitV2 then p1.title elseif p1.titleImage then UseResult1 else p1.title,
+		AnchorPoint = Vector2.new(0, 0.5),
+		subtitle = if UseHeroConfigurationResult.hideSubtitle then nil else p1.subtitle,
+		titleColor = Properties,
+		subtitleColor = Properties,
+		titleTypography = UseHeroConfigurationResult.titleTypography,
+		subtitleTypography = UseHeroConfigurationResult.subtitleTypography,
+		Position = UDim2.new(0, 0, 0.5, 0)
+	})
 	
 	return ReactModule.createElement("TextButton", {
 		ref = UseResult,
 		[ReactModule.Change.AbsoluteSize] = UseResult,
 		Position = UDim2.new(0, UseHeroConfigurationResult.sideMargin, 0, 0),
-		Size = if UseHeroConfigurationResult.aspectRatio then UseBindingResult:map(function(p2): UDim2
+		Size = if UseHeroConfigurationResult.aspectRatio then UseBindingResult:map(function(Scale): UDim2
 			-- upvalues: UseHeroConfigurationResult (copy)
-			return UDim2.new(1, -2 * UseHeroConfigurationResult.sideMargin, 0, (math.max(UseHeroConfigurationResult.minCardHeight, p2 * UseHeroConfigurationResult.aspectRatio + UseHeroConfigurationResult.foregroundOverflow)))
+			return UDim2.new(1, -2 * UseHeroConfigurationResult.sideMargin, 0, (math.max(UseHeroConfigurationResult.minCardHeight, Scale * UseHeroConfigurationResult.aspectRatio + UseHeroConfigurationResult.foregroundOverflow)))
 		end) else UDim2.new(1, -2 * UseHeroConfigurationResult.sideMargin, 0, NewBackgroundImageFrameHeight),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
@@ -204,22 +221,7 @@ return ReactModule.memo(function(p1)
 				AutomaticSize = Enum.AutomaticSize.Y,
 				Position = UDim2.new(0, 0, 0.5, 0),
 				AnchorPoint = Vector2.new(0, 0.5)
-			}, {
-				HeroHeader = p1.headerComponent or ReactModule.createElement(CollectionHeader, {
-					LayoutOrder = 0,
-					hideButton = true,
-					forceUpdatedHeader = true,
-					AutomaticSize = Enum.AutomaticSize.Y,
-					title = if FFlagLuaAppEnableHeroUnitV2 then p1.title elseif p1.titleImage then UseResult1 else p1.title,
-					AnchorPoint = Vector2.new(0, 0.5),
-					subtitle = if UseHeroConfigurationResult.hideSubtitle then nil else p1.subtitle,
-					titleColor = SubtitleColor,
-					subtitleColor = SubtitleColor,
-					titleTypography = UseHeroConfigurationResult.titleTypography,
-					subtitleTypography = UseHeroConfigurationResult.subtitleTypography,
-					Position = UDim2.new(0, 0, 0.5, 0)
-				})
-			}),
+			}, { HeroHeader = HeaderComponent }),
 			HeroBottomRowFrame = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,

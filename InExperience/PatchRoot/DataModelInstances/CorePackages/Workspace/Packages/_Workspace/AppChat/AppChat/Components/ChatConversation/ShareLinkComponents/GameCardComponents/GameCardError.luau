@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -9,6 +12,9 @@ local Alert, _ = require(AppChat.Utils.loadFoundationCloudAsset)("pictograms/ale
 function GameCardError()
 	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), FoundationModule (copy), Alert (copy)
 	local UseTokensResult = UseTokensFunction()
+	local UseLocalizationResult = UseLocalizationFunction({
+		contentLoadingFailed = "Feature.Chat.Label.ContentLoadingFailed"
+	})
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "size-full-0 auto-xy bg-action-subtle align-x-center col padding-xxlarge"
@@ -22,9 +28,7 @@ function GameCardError()
 		LoadingFailedText = ReactModule.createElement(FoundationModule.Text, {
 			tag = "auto-xy text-wrap",
 			LayoutOrder = 2,
-			Text = UseLocalizationFunction({
-				contentLoadingFailed = "Feature.Chat.Label.ContentLoadingFailed"
-			}).contentLoadingFailed,
+			Text = UseLocalizationResult.contentLoadingFailed,
 			textStyle = UseTokensResult.Color.System.Contrast,
 			fontStyle = UseTokensResult.Typography.BodyLarge
 		})

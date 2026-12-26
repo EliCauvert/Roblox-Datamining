@@ -1,7 +1,13 @@
-﻿local _ = require(script.Providers.Preferences)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.8ms ]]
+
+local _ = require(script.Providers.Preferences)
+local ResponsiveProvider = require(script.Providers.Responsive).ResponsiveProvider
 local _ = require(script.Components.Types)
 local StyleSheetRegistryModule = require(script.StyleSheet.StyleSheetRegistry)
 local BuilderIconsModule = require(script.Parent.BuilderIcons)
+local Icon = BuilderIconsModule.Icon
+local IconVariant = BuilderIconsModule.IconVariant
 local ChipModule = require(script.Components.Chip)
 local _ = require(script.Components.AlertActions)
 local Foundation = require(script.Utility.strict)({
@@ -87,7 +93,7 @@ local Foundation = require(script.Utility.strict)({
 	View = require(script.Components.View),
 	FoundationProvider = require(script.Providers.Foundation),
 	OverlayProvider = require(script.Providers.Overlay),
-	ResponsiveProvider = require(script.Providers.Responsive).ResponsiveProvider,
+	ResponsiveProvider = ResponsiveProvider,
 	BackgroundStyleContext = require(script.Providers.Style.BackgroundStyleContext),
 	Hooks = {
 		useBreakpoint = require(script.Providers.Responsive.Hooks.useBreakpoint),
@@ -156,10 +162,10 @@ local Foundation = require(script.Utility.strict)({
 		FillBehavior = require(script.Enums.FillBehavior),
 		FontName = require(script.Enums.FontName),
 		IconButtonIndicatorType = require(script.Enums.IconButtonIndicatorType),
-		IconName = BuilderIconsModule.Icon,
+		IconName = Icon,
 		IconPosition = require(script.Enums.IconPosition),
 		IconSize = require(script.Enums.IconSize),
-		IconVariant = BuilderIconsModule.IconVariant,
+		IconVariant = IconVariant,
 		IdentityIndicatorSize = require(script.Enums.IdentityIndicatorSize),
 		InputFocusBehavior = require(script.Enums.InputFocusBehavior),
 		InputSize = require(script.Enums.InputSize),

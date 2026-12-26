@@ -1,4 +1,7 @@
-﻿local RoduxModule = require(script.Parent.Parent.Parent.Rodux)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local RoduxModule = require(script.Parent.Parent.Parent.Rodux)
 local CaptureManagerModule = require(script.Parent.CaptureManager)
 local CapturesModule = require(script.Parent.Captures)
 local CarouselModule = require(script.Parent.Carousel)

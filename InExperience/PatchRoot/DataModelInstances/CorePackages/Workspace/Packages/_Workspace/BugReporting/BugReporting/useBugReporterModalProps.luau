@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BugReporting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local Parent = script:FindFirstAncestor("BugReporting").Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
 local _ = require(Parent.AppCommonLib)
@@ -17,14 +20,14 @@ local BugReporterCounterName = require(script.Parent.BugReporterTypes).BugReport
 local SharedConstantsModule = require(script.Parent.SharedConstants)
 local FFlagInAppBugReporterReportMenuEntry = require(Parent.SharedFlags).FFlagInAppBugReporterReportMenuEntry
 local FFlagBugReporterInExpShowBeforeScreenshotModule = require(script.Parent.Flags.FFlagBugReporterInExpShowBeforeScreenshot)
-local config = {
+local Map = {
 	[InfoNames.APP_VERSION] = "Feature.InAppBugReporting.Message.AppVersion",
 	[InfoNames.DEVICE_NAME] = "Feature.InAppBugReporting.Message.DeviceName",
 	[InfoNames.SYSTEM_VERSION] = "Feature.InAppBugReporting.Message.SystemVersion",
 	[SharedConstantsModule.SCREEN_SUMMARY_KEY] = "Feature.InAppBugReporting.Message.Screen"
 }
 
-local function _(p1, p2, p3)
+local function validateCommentText(p1, p2, p3)
 	local Flag = false
 	local CommentEmptyError = nil
 	
@@ -43,11 +46,11 @@ local function _(p1, p2, p3)
 end
 
 local function makeDeviceLocalizationKeys(UseMemoResult, p1)
-	-- upvalues: DashModule (copy), SharedConstantsModule (copy), config (copy)
+	-- upvalues: DashModule (copy), SharedConstantsModule (copy), Map (copy)
 	return DashModule.reduce(SharedConstantsModule.DEVICE_SUMMARY_ORDERED_KEYS, function(p2, Key)
-		-- upvalues: UseMemoResult (copy), p1 (copy), config (upval)
+		-- upvalues: UseMemoResult (copy), p1 (copy), Map (upval)
 		p2[Key] = {
-			config[Key],
+			Map[Key],
 			value = UseMemoResult[Key] or (p1[Key] or `Unknown ({Key})`)
 		}
 		
@@ -55,7 +58,7 @@ local function makeDeviceLocalizationKeys(UseMemoResult, p1)
 	end, {})
 end
 
-local _ = function(LocalizedStrings): string
+local function formatDeviceSummaryString(LocalizedStrings): string
 	-- upvalues: DashModule (copy), SharedConstantsModule (copy)
 	return table.concat(DashModule.map(SharedConstantsModule.DEVICE_SUMMARY_ORDERED_KEYS, function(p1)
 		-- upvalues: LocalizedStrings (copy)
@@ -63,27 +66,27 @@ local _ = function(LocalizedStrings): string
 	end), "\n")
 end
 
-local _ = function(p1)
+local function v16(p1) --[[ Line: 98 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: GetCurrentRouteStateFunction (copy)
 	local CurrentRouteState = GetCurrentRouteStateFunction(p1)
 	
 	return CurrentRouteState and CurrentRouteState.routeName or "Unknown"
 end
 
-local _ = function(p1): number
-	return (math.floor(p1 or 0.5))
+local function round(X): number --[[ Line: 103 | Recovered 2 calls inlined by the compiler ]]
+	return (math.floor(X or 0.5))
 end
 
 return function(p1)
-	-- upvalues: UseNavigationFunction (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseCurrentCameraFunction (copy), FFlagBugReporterInExpShowBeforeScreenshotModule (copy), UsePropertyFunction (copy), ReactModule (copy), FFlagInAppBugReporterReportMenuEntry (copy), GetCurrentRouteStateFunction (copy), SystemInfoProtocol (copy), makeDeviceLocalizationKeys (copy), SharedConstantsModule (copy), UseLocalizationFunction (copy), DashModule (copy), RobloxLocaleIdKey (copy), BugReporterCounterName (copy)
+	-- upvalues: UseNavigationFunction (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseCurrentCameraFunction (copy), FFlagBugReporterInExpShowBeforeScreenshotModule (copy), UsePropertyFunction (copy), ReactModule (copy), FFlagInAppBugReporterReportMenuEntry (copy), GetCurrentRouteStateFunction (copy), SystemInfoProtocol (copy), makeDeviceLocalizationKeys (copy), SharedConstantsModule (copy), UseLocalizationFunction (copy), DashModule (copy), RobloxLocaleIdKey (copy), BugReporterCounterName (copy), round (copy), v16 (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local Tokens = UseStyleFunction().Tokens
 	local UseCurrentCameraResult = UseCurrentCameraFunction()
 	local ViewportSize = if FFlagBugReporterInExpShowBeforeScreenshotModule then UsePropertyFunction(UseCurrentCameraResult, "ViewportSize") else UseCurrentCameraResult.ViewportSize
 	local UseMemoResult = ReactModule.useMemo(function(): Vector2
-		-- upvalues: ViewportSize (copy)
-		return Vector2.new(math.floor(ViewportSize.X or 0.5), (math.floor(ViewportSize.Y or 0.5)))
+		-- upvalues: ViewportSize (copy), round (upval)
+		return Vector2.new(round(ViewportSize.X), round(ViewportSize.Y))
 	end, { ViewportSize.X, ViewportSize.Y })
 	local UseStateResult, UseStateResult2 = ReactModule.useState("")
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(true)
@@ -98,25 +101,28 @@ return function(p1)
 		return GuiInset2.Y
 	end, { p1.guiService })
 	local UseMemoResult2 = if FFlagInAppBugReporterReportMenuEntry then ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), UseNavigationResult (copy), GetCurrentRouteStateFunction (upval)
+		-- upvalues: p1 (copy), UseNavigationResult (copy), GetCurrentRouteStateFunction (upval), v16 (upval)
 		local Screen = p1.screen
 		
 		if not Screen then
-			local CurrentRouteState = GetCurrentRouteStateFunction(UseNavigationResult)
-			Screen = CurrentRouteState and CurrentRouteState.routeName or "Unknown"
+			Screen = v16(UseNavigationResult)
 		end
 		return Screen
 	end, { UseNavigationResult, p1.screen }) else ReactModule.useMemo(function()
-		-- upvalues: UseNavigationResult (copy), GetCurrentRouteStateFunction (upval)
-		local CurrentRouteState = GetCurrentRouteStateFunction(UseNavigationResult)
-		
-		return CurrentRouteState and CurrentRouteState.routeName or "Unknown"
+		-- upvalues: UseNavigationResult (copy), GetCurrentRouteStateFunction (upval), v16 (upval)
+		return v16(UseNavigationResult)
 	end, { UseNavigationResult })
 	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), SystemInfoProtocol (upval)
 		return (p1.systemInfoProtocol:getSystemInfo(SystemInfoProtocol.ALL_INFO_NAMES))
 	end, { p1.systemInfoProtocol })
 	local OnScreenKeyboardSize = UsePropertyFunction(p1.userInputService, "OnScreenKeyboardSize")
+	local UseMemoResult4 = ReactModule.useMemo(function()
+		-- upvalues: makeDeviceLocalizationKeys (upval), UseMemoResult3 (copy), SharedConstantsModule (upval), UseMemoResult2 (copy)
+		return makeDeviceLocalizationKeys(UseMemoResult3, {
+			[SharedConstantsModule.SCREEN_SUMMARY_KEY] = UseMemoResult2
+		})
+	end, { UseMemoResult3, UseMemoResult2 })
 	local UseLocalizationResult = UseLocalizationFunction(DashModule.assign({
 		title = "Feature.InAppBugReporting.Message.Title",
 		commentLabel = "Feature.InAppBugReporting.Message.CommentLabel",
@@ -133,18 +139,13 @@ return function(p1)
 			"Feature.InAppBugReporting.Message.CommentTooShortError",
 			minLength = p1.minCommentLength
 		}
-	}, (ReactModule.useMemo(function()
-		-- upvalues: makeDeviceLocalizationKeys (upval), UseMemoResult3 (copy), SharedConstantsModule (upval), UseMemoResult2 (copy)
-		return makeDeviceLocalizationKeys(UseMemoResult3, {
-			[SharedConstantsModule.SCREEN_SUMMARY_KEY] = UseMemoResult2
-		})
-	end, { UseMemoResult3, UseMemoResult2 }))))
+	}, UseMemoResult4))
 	local Joined = table.concat(DashModule.map(SharedConstantsModule.DEVICE_SUMMARY_ORDERED_KEYS, function(p2)
 		-- upvalues: UseLocalizationResult (copy)
 		return UseLocalizationResult[p2]
 	end), "\n")
 	local UseLocalizationResultEntry = UseLocalizationResult[RobloxLocaleIdKey]
-	local UseMemoResult4 = ReactModule.useMemo(function()
+	local UseMemoResult5 = ReactModule.useMemo(function()
 		-- upvalues: SharedConstantsModule (upval), UseMemoResult2 (copy), UseLocalizationResultEntry (copy), p1 (copy)
 		return {
 			[SharedConstantsModule.SCREEN_SUMMARY_KEY] = UseMemoResult2,
@@ -157,7 +158,7 @@ return function(p1)
 		UseLocalizationResultEntry,
 		p1.runService
 	})
-	local UseMemoResult5 = ReactModule.useMemo(function()
+	local UseMemoResult6 = ReactModule.useMemo(function()
 		-- upvalues: UseLocalizationResult (copy)
 		return {
 			commentEmptyError = UseLocalizationResult.commentEmptyError,
@@ -173,14 +174,14 @@ return function(p1)
 	
 	if type(UseStateResult4) == "string" and UseStateResult4 ~= "" then
 		if #UseStateResult4 < MinCommentLength then
-			local _ = UseMemoResult5.commmentTooShortError
+			local _ = UseMemoResult6.commmentTooShortError
 		end
 		if MinCommentLength <= #UseStateResult4 then
 			Flag = true
 		end
 		CanSubmit = Flag
 	else
-		local _ = UseMemoResult5.commentEmptyError
+		local _ = UseMemoResult6.commentEmptyError
 		CanSubmit = Flag
 	end
 	if FFlagBugReporterInExpShowBeforeScreenshotModule and (FFlagInAppBugReporterReportMenuEntry and UseStateResult1 and UseStateResult == "") then
@@ -192,7 +193,7 @@ return function(p1)
 		p1.logger.reportMilestone(BugReporterCounterName.ReportOpened, { screen = UseMemoResult2 })
 	end, { p1.logger, UseMemoResult2 })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult5 (copy), UseStateResult4 (copy), p1 (copy), FFlagInAppBugReporterReportMenuEntry (upval), UseStateResult1 (copy), UseStateResult (copy), UseMemoResult3 (copy), UseMemoResult4 (copy), UseStateResult2_4 (copy), UseDispatchResult (copy)
+		-- upvalues: UseMemoResult6 (copy), UseStateResult4 (copy), p1 (copy), FFlagInAppBugReporterReportMenuEntry (upval), UseStateResult1 (copy), UseStateResult (copy), UseMemoResult3 (copy), UseMemoResult5 (copy), UseStateResult2_4 (copy), UseDispatchResult (copy)
 		local MinCommentLength = p1.minCommentLength
 		local Flag = false
 		local CommmentTooShortError = nil
@@ -201,7 +202,7 @@ return function(p1)
 		
 		if type(UseStateResult4) == "string" and UseStateResult4 ~= "" then
 			if #UseStateResult4 < MinCommentLength then
-				CommmentTooShortError = UseMemoResult5.commmentTooShortError
+				CommmentTooShortError = UseMemoResult6.commmentTooShortError
 			end
 			if MinCommentLength <= #UseStateResult4 then
 				Flag = true
@@ -210,14 +211,14 @@ return function(p1)
 			CommentEmptyError = CommmentTooShortError
 		else
 			Flag1 = Flag
-			CommentEmptyError = UseMemoResult5.commentEmptyError
+			CommentEmptyError = UseMemoResult6.commentEmptyError
 		end
 		if Flag1 then
 			p1.onSubmitBugReport(p1.logger, {
 				screenshotId = if FFlagInAppBugReporterReportMenuEntry and not UseStateResult1 then "" else UseStateResult,
 				description = UseStateResult4,
 				systemInfo = UseMemoResult3,
-				additionalInfo = UseMemoResult4
+				additionalInfo = UseMemoResult5
 			})
 			UseStateResult2_4(nil)
 			
@@ -228,15 +229,13 @@ return function(p1)
 			end
 			if p1.closeCentralOverlayThunk then
 				UseDispatchResult(p1.closeCentralOverlayThunk())
-				
-				return
 			end
 		else
 			UseStateResult2_4(CommentEmptyError)
 		end
 	end, {
-		UseDispatchResult, UseMemoResult5, UseStateResult, UseStateResult1,
-		UseStateResult4, UseMemoResult3, UseMemoResult4, p1.minCommentLength,
+		UseDispatchResult, UseMemoResult6, UseStateResult, UseStateResult1,
+		UseStateResult4, UseMemoResult3, UseMemoResult5, p1.minCommentLength,
 		p1.closeCentralOverlayThunk, p1.onDismiss, p1.onSubmitBugReport, p1.logger
 	})
 	local UseResult2 = ReactModule.useCallback(function()

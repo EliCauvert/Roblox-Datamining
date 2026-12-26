@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("PhoneUpsell").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local Parent = script:FindFirstAncestor("PhoneUpsell").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
@@ -43,7 +46,7 @@ return function(p1)
 	-- upvalues: UseStyleFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), InteractiveAlert (copy), getButtonStackProps (copy), TextField (copy), GetFFlagAddMorePhoneUpsellEventsFunction (copy), NormalizeFontFaceFunction (copy)
 	local UseStyleResult = UseStyleFunction()
 	local Tokens = UseStyleResult.Tokens
-	local config = {
+	local Config = {
 		titleKey = "Feature.VerificationUpsell.Heading.VerifyYourPhone",
 		verificationCodeKey = "Feature.VerificationUpsell.Heading.VerificationCode",
 		placeholderKey = "Feature.VerificationUpsell.Label.SixDigitCode",
@@ -55,13 +58,13 @@ return function(p1)
 	}
 	
 	if p1.extraButtonKey and p1.extraButtonKey ~= "" then
-		config.extraButtonKey = p1.extraButtonKey
+		Config.extraButtonKey = p1.extraButtonKey
 	end
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local IsNotUseStateResultMatch = UseStateResult ~= 0
 	
-	local function _(Text: string): string
+	local function getBodyText(Text: string): string
 		-- upvalues: p1 (copy)
 		return Text:gsub("{phoneNumber}", "+" .. p1.prefix .. p1.phoneNumber)
 	end
@@ -85,8 +88,6 @@ return function(p1)
 				if Value > 0 then
 					UseStateResult2((math.ceil(Value)))
 					task.delay(1, countDown)
-					
-					return
 				else
 					UseStateResult2(0)
 				end
@@ -97,8 +98,6 @@ return function(p1)
 			if Value > 0 then
 				UseStateResult2((math.ceil(Value)))
 				task.delay(1, countDown)
-				
-				return
 			else
 				UseStateResult2(0)
 			end

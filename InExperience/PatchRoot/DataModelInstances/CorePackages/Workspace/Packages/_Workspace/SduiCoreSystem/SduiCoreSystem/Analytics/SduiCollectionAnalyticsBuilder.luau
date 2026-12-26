@@ -1,4 +1,7 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
 local CryoModule = require(Parent.Cryo)
@@ -11,17 +14,17 @@ local AddSduiErrorContextFieldsModule = require(SduiCoreSystem.addSduiErrorConte
 local ValidateInterfaceModule = require(SduiCoreSystem.validateInterface)
 local AnalyticsConstantsModule = require(SduiCoreSystem.Analytics.analyticsConstants)
 local FFlagSduiSkipFeedAnalyticsPosition = require(Parent.SharedFlags).FFlagSduiSkipFeedAnalyticsPosition
-local t = {}
+local T = {}
 local Callback = if FFlagSduiSkipFeedAnalyticsPosition then function(p1)
 	-- upvalues: AnalyticsConstantsModule (copy)
 	p1[AnalyticsConstantsModule.DoesNotAdvanceStartRow] = nil
 end else nil
-local config = {
+local Config = {
 	index = -1,
 	id = "unknown",
 	itemComponentType = "unknown"
 }
-local config1 = {
+local Config1 = {
 	collectionId = -1,
 	contentType = "unknown",
 	itemsPerRow = -1,
@@ -34,8 +37,8 @@ local config1 = {
 
 return {
 	buildAndValidateCollectionAnalyticsData = function(p1, p2, p3, CollectionComponentType, ItemsPerRow, TotalNumberOfItems, _, Name, StartRowNumber)
-		-- upvalues: CryoModule (copy), t (copy), FFlagSduiSkipFeedAnalyticsPosition (copy), Callback (copy), UnifiedLoggingModule (copy), ValidateInterfaceModule (copy), SduiErrorsModule (copy), config1 (copy)
-		local JoinResult = CryoModule.Dictionary.join(p2 or t, p3 or t)
+		-- upvalues: CryoModule (copy), T (copy), FFlagSduiSkipFeedAnalyticsPosition (copy), Callback (copy), UnifiedLoggingModule (copy), ValidateInterfaceModule (copy), SduiErrorsModule (copy), Config1 (copy)
+		local JoinResult = CryoModule.Dictionary.join(p2 or T, p3 or T)
 		
 		if FFlagSduiSkipFeedAnalyticsPosition then
 			Callback(JoinResult)
@@ -54,13 +57,13 @@ return {
 				name = Name,
 				message = ValidateInterfaceModuleResult2
 			}, p1.appPage)
-			JoinResult = CryoModule.Dictionary.join(config1, JoinResult)
+			JoinResult = CryoModule.Dictionary.join(Config1, JoinResult)
 		end
 		return JoinResult
 	end,
 	buildAndValidateItemAnalyticsData = function(p1, p2, p3, p4, Name, Callback1: (any) -> (), p5)
-		-- upvalues: CryoModule (copy), t (copy), FFlagSduiSkipFeedAnalyticsPosition (copy), Callback (copy), UnifiedLoggingModule (copy), ValidateInterfaceModule (copy), FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsModule (copy), SduiErrorsModule (copy), config (copy)
-		local JoinResult = CryoModule.Dictionary.join(p3 or t, p2 or t, p4 or t)
+		-- upvalues: CryoModule (copy), T (copy), FFlagSduiSkipFeedAnalyticsPosition (copy), Callback (copy), UnifiedLoggingModule (copy), ValidateInterfaceModule (copy), FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsModule (copy), SduiErrorsModule (copy), Config (copy)
+		local JoinResult = CryoModule.Dictionary.join(p3 or T, p2 or T, p4 or T)
 		
 		if FFlagSduiSkipFeedAnalyticsPosition then
 			Callback(JoinResult)
@@ -71,17 +74,17 @@ return {
 			if Callback1 then
 				Callback1(ValidateInterfaceModuleResult2)
 			else
-				local config1 = { name = Name, message = ValidateInterfaceModuleResult2 }
+				local Data = { name = Name, message = ValidateInterfaceModuleResult2 }
 				
 				if FFlagSduiErrorPaths then
-					AddSduiErrorContextFieldsModule(config1, p5)
+					AddSduiErrorContextFieldsModule(Data, p5)
 				end
-				p1.dependencies.logger.reportError(SduiErrorsModule.SduiErrorType.InvalidItemAnalyticsData, config1, p1.appPage)
+				p1.dependencies.logger.reportError(SduiErrorsModule.SduiErrorType.InvalidItemAnalyticsData, Data, p1.appPage)
 			end
-			JoinResult = CryoModule.Dictionary.join(config, JoinResult)
+			JoinResult = CryoModule.Dictionary.join(Config, JoinResult)
 		end
 		return JoinResult
 	end,
-	DUMMY_COLLECTION_DATA = config1,
-	DUMMY_ITEM_DATA = config
+	DUMMY_COLLECTION_DATA = Config1,
+	DUMMY_ITEM_DATA = Config
 }

@@ -1,4 +1,7 @@
-﻿local Groups = script:FindFirstAncestor("Groups")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local DashModule = require(Parent.Dash)
 local _ = require(Parent.SocialLuaAnalytics)
@@ -14,7 +17,7 @@ local Frozen = table.freeze({
 	clickTargetId = DashModule.identity
 })
 
-local function _(ClickTargetType)
+local function groupHomepageClick(ClickTargetType)
 	-- upvalues: Frozen (copy)
 	return {
 		context = "groupHomepage",
@@ -24,24 +27,24 @@ local function _(ClickTargetType)
 	}
 end
 
-local Tbl = {
+local Set = {
 	pageRoute = true,
 	groupId = true,
 	locationTab = true,
 	sessionId = true
 }
 
-local _ = function(List)
-	-- upvalues: Tbl (copy)
-	local Copy = table.clone(Tbl)
+local function sessionFields(List) --[[ Line: 43 | Recovered 3 calls inlined by the compiler ]]
+	-- upvalues: Set (copy)
+	local Copy = table.clone(Set)
 	
-	for _, value in List do
-		Copy[value] = true
+	for _, Value in List do
+		Copy[Value] = true
 	end
 	return Copy
 end
 
-local EventStreamActionListModule = {
+local Module = {
 	[EventNamesModule.GroupsListCreateGroupClicked] = {
 		context = "myGroups",
 		eventType = "groupPageClickEvent",
@@ -78,42 +81,27 @@ local EventStreamActionListModule = {
 	}
 }
 local CommunitySessionStart = EventNamesModule.CommunitySessionStart
-local config = {
+local Data = {
 	eventType = "cmntySessionStart",
 	context = GroupsRoutesModule.GroupOverviewPane
 }
-local Copy = table.clone(Tbl)
-
-for _, value in { "enterFrom" } do
-	Copy[value] = true
-end
-config.formatRulesForAdditionalInfo = Copy
-EventStreamActionListModule[CommunitySessionStart] = config
+Data.formatRulesForAdditionalInfo = sessionFields({ "enterFrom" })
+Module[CommunitySessionStart] = Data
 local CommunitySessionEnd = EventNamesModule.CommunitySessionEnd
-local config1 = {
+local Data1 = {
 	eventType = "cmntySessionEnd",
 	context = GroupsRoutesModule.GroupOverviewPane
 }
-local Copy1 = table.clone(Tbl)
-
-for _, value1 in { "sessionDuration" } do
-	Copy1[value1] = true
-end
-config1.formatRulesForAdditionalInfo = Copy1
-EventStreamActionListModule[CommunitySessionEnd] = config1
+Data1.formatRulesForAdditionalInfo = sessionFields({ "sessionDuration" })
+Module[CommunitySessionEnd] = Data1
 local CommunityActivityTimeSlice = EventNamesModule.CommunityActivityTimeSlice
-local config2 = {
+local Data2 = {
 	eventType = "cmntyActivityTimeSlice",
 	context = GroupsRoutesModule.GroupOverviewPane
 }
-local Copy2 = table.clone(Tbl)
-
-for _, value2 in { "sequenceNumber", "timeSinceLastAction" } do
-	Copy2[value2] = true
-end
-config2.formatRulesForAdditionalInfo = Copy2
-EventStreamActionListModule[CommunityActivityTimeSlice] = config2
-EventStreamActionListModule[EventNamesModule.CommunitySidebarPageExposure] = {
+Data2.formatRulesForAdditionalInfo = sessionFields({ "sequenceNumber", "timeSinceLastAction" })
+Module[CommunityActivityTimeSlice] = Data2
+Module[EventNamesModule.CommunitySidebarPageExposure] = {
 	context = "communitySidebar",
 	eventType = "groupPageExposureEvent",
 	additionalInfo = {
@@ -124,7 +112,7 @@ EventStreamActionListModule[EventNamesModule.CommunitySidebarPageExposure] = {
 	},
 	formatRulesForAdditionalInfo = { sessionId = DashModule.identity }
 }
-EventStreamActionListModule[EventNamesModule.CommunitySidebarSessionStart] = {
+Module[EventNamesModule.CommunitySidebarSessionStart] = {
 	context = "communitySidebar",
 	eventType = "cmntySessionStart",
 	additionalInfo = {
@@ -137,7 +125,7 @@ EventStreamActionListModule[EventNamesModule.CommunitySidebarSessionStart] = {
 		enterFrom = DashModule.identity
 	}
 }
-EventStreamActionListModule[EventNamesModule.CommunitySidebarSessionEnd] = {
+Module[EventNamesModule.CommunitySidebarSessionEnd] = {
 	context = "communitySidebar",
 	eventType = "cmntySessionEnd",
 	additionalInfo = {
@@ -150,7 +138,7 @@ EventStreamActionListModule[EventNamesModule.CommunitySidebarSessionEnd] = {
 		sessionDuration = DashModule.identity
 	}
 }
-EventStreamActionListModule[EventNamesModule.CommunitySidebarEntrypointExposure] = {
+Module[EventNamesModule.CommunitySidebarEntrypointExposure] = {
 	context = "communitiesPage",
 	eventType = "cmntyEntrypointExposure",
 	additionalInfo = { entryPoint = "communitiesPage", pageRoute = "/sidebar" },
@@ -160,7 +148,7 @@ EventStreamActionListModule[EventNamesModule.CommunitySidebarEntrypointExposure]
 		sessionId = DashModule.identity
 	}
 }
-EventStreamActionListModule[EventNamesModule.CommunitySidebarEntrypointClick] = {
+Module[EventNamesModule.CommunitySidebarEntrypointClick] = {
 	context = "communitiesPage",
 	eventType = "cmntyEntrypointClick",
 	additionalInfo = { entryPoint = "communitiesPage", pageRoute = "/sidebar" },
@@ -170,7 +158,7 @@ EventStreamActionListModule[EventNamesModule.CommunitySidebarEntrypointClick] = 
 		sessionId = DashModule.identity
 	}
 }
-EventStreamActionListModule[EventNamesModule.CommunitySidebarSectionClicked] = {
+Module[EventNamesModule.CommunitySidebarSectionClicked] = {
 	context = "communitySidebar",
 	eventType = "groupPageClickEvent",
 	additionalInfo = {
@@ -184,7 +172,7 @@ EventStreamActionListModule[EventNamesModule.CommunitySidebarSectionClicked] = {
 		sessionId = DashModule.identity
 	}
 }
-EventStreamActionListModule[EventNamesModule.CommunitySidebarCategoryClicked] = {
+Module[EventNamesModule.CommunitySidebarCategoryClicked] = {
 	context = "communitySidebar",
 	eventType = "groupPageClickEvent",
 	additionalInfo = {
@@ -198,7 +186,7 @@ EventStreamActionListModule[EventNamesModule.CommunitySidebarCategoryClicked] = 
 		sessionId = DashModule.identity
 	}
 }
-EventStreamActionListModule[EventNamesModule.CommunitySidebarSectionToggled] = {
+Module[EventNamesModule.CommunitySidebarSectionToggled] = {
 	context = "communitySidebar",
 	eventType = "cmntySidebarSectionToggled",
 	additionalInfo = { locationTab = "sidebar", pageRoute = "/sidebar" },
@@ -209,7 +197,7 @@ EventStreamActionListModule[EventNamesModule.CommunitySidebarSectionToggled] = {
 		sessionId = DashModule.identity
 	}
 }
-EventStreamActionListModule[EventNamesModule.CommunitySidebarExploreClicked] = {
+Module[EventNamesModule.CommunitySidebarExploreClicked] = {
 	context = "communitySidebar",
 	eventType = "groupPageClickEvent",
 	additionalInfo = {
@@ -220,7 +208,7 @@ EventStreamActionListModule[EventNamesModule.CommunitySidebarExploreClicked] = {
 	},
 	formatRulesForAdditionalInfo = { sessionId = DashModule.identity }
 }
-EventStreamActionListModule[EventNamesModule.CommunitySidebarSearchClicked] = {
+Module[EventNamesModule.CommunitySidebarSearchClicked] = {
 	context = "communitySidebar",
 	eventType = "groupPageClickEvent",
 	additionalInfo = {
@@ -231,7 +219,7 @@ EventStreamActionListModule[EventNamesModule.CommunitySidebarSearchClicked] = {
 	},
 	formatRulesForAdditionalInfo = { sessionId = DashModule.identity }
 }
-EventStreamActionListModule[EventNamesModule.CommunitySidebarCreateClicked] = {
+Module[EventNamesModule.CommunitySidebarCreateClicked] = {
 	context = "communitySidebar",
 	eventType = "groupPageClickEvent",
 	additionalInfo = {
@@ -242,11 +230,11 @@ EventStreamActionListModule[EventNamesModule.CommunitySidebarCreateClicked] = {
 	},
 	formatRulesForAdditionalInfo = { sessionId = DashModule.identity }
 }
-EventStreamActionListModule[EventNamesModule.GroupHeaderMembersClicked] = if FFlagEnableGroupMembersSduiPage then {
+Module[EventNamesModule.GroupHeaderMembersClicked] = if FFlagEnableGroupMembersSduiPage then {
 	context = "groupHomepage",
 	eventType = "groupPageClickEvent",
 	additionalInfo = { clickTargetType = "membersList" },
 	formatRulesForAdditionalInfo = Frozen
 } else nil
 
-return EventStreamActionListModule
+return Module

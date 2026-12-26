@@ -1,7 +1,10 @@
-﻿local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
 local PromiseModule = require(InExperienceOffers.Parent.Promise)
 local _ = require(InExperienceOffers.Types)
-local config = {
+local Data = {
 	offers = {
 		{
 			offerId = "mock-welcome-offer",
@@ -91,6 +94,6 @@ local config = {
 }
 
 return function(_)
-	-- upvalues: PromiseModule (copy), config (copy)
-	return PromiseModule.resolve(config)
+	-- upvalues: PromiseModule (copy), Data (copy)
+	return PromiseModule.resolve(Data)
 end

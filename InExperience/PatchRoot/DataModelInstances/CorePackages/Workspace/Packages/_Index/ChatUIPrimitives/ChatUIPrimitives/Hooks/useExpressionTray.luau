@@ -1,4 +1,7 @@
-﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -19,37 +22,37 @@ local PresetChatCooldownLuaMsRatio = game:DefineFastInt("PresetChatCooldownLuaMs
 local Disabled = SignalsModule.createSignal("disabled")
 local Signal = SignalsModule.createSignal({})
 local Signal1 = SignalsModule.createSignal(nil)
-local t = {}
+local T = {}
 
 return function(p1)
-	-- upvalues: UseLayoutModeModule (copy), ExpressionCatalogStoreModule (copy), SignalsReactModule (copy), Disabled (copy), Signal (copy), Signal1 (copy), t (copy), FFlagExpChatPresetGroupFooterModule (copy), UseInExperienceLocalizationModule (copy), ReactModule (copy), WithPresetDisclaimerModule (copy), GetExpressionCooldownStoreFunction (copy), UseExpressionTrayControllerModule (copy), PresetChatCooldownLuaMsRatio (copy), GetDefaultCooldownKeyModule (copy), FFlagExpChatExpressionTrayRecoverFromSendErrorModule (copy)
+	-- upvalues: UseLayoutModeModule (copy), ExpressionCatalogStoreModule (copy), SignalsReactModule (copy), Disabled (copy), Signal (copy), Signal1 (copy), T (copy), FFlagExpChatPresetGroupFooterModule (copy), UseInExperienceLocalizationModule (copy), ReactModule (copy), WithPresetDisclaimerModule (copy), GetExpressionCooldownStoreFunction (copy), UseExpressionTrayControllerModule (copy), PresetChatCooldownLuaMsRatio (copy), GetDefaultCooldownKeyModule (copy), FFlagExpChatExpressionTrayRecoverFromSendErrorModule (copy)
 	local UseLayoutModeModuleResult = UseLayoutModeModule()
 	local CatalogResource = if p1 then p1.catalogResource else nil
 	local ExpressionCatalogStoreModule1 = if p1 == nil or CatalogResource ~= nil then nil else ExpressionCatalogStoreModule
 	local UseSignalStateResult = SignalsReactModule.useSignalState(if ExpressionCatalogStoreModule1 == nil then Disabled else ExpressionCatalogStoreModule1.getStatus)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(if ExpressionCatalogStoreModule1 == nil then Signal else ExpressionCatalogStoreModule1.getCategoryGroups)
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState(if CatalogResource == nil then Signal1 else CatalogResource.getCatalog)
-	local T = nil
+	local T1 = nil
 	local Disabled1 = nil
 	
 	if CatalogResource == nil then
 		Disabled1 = UseSignalStateResult
-		T = UseSignalStateResult1
+		T1 = UseSignalStateResult1
 	else
 		Disabled1 = if UseSignalStateResult2 == nil then "disabled" else UseSignalStateResult2.status
 		local CategoryGroups = if UseSignalStateResult2 == nil then nil else UseSignalStateResult2.categoryGroups
-		T = if CategoryGroups == nil then t else CategoryGroups
+		T1 = if CategoryGroups == nil then T else CategoryGroups
 	end
 	if FFlagExpChatPresetGroupFooterModule then
 		local UseInExperienceLocalizationModuleResult = UseInExperienceLocalizationModule()
-		T = ReactModule.useMemo(function()
-			-- upvalues: WithPresetDisclaimerModule (upval), T (ref), UseInExperienceLocalizationModuleResult (copy)
-			return WithPresetDisclaimerModule(T, UseInExperienceLocalizationModuleResult)
-		end, { T, UseInExperienceLocalizationModuleResult })
+		T1 = ReactModule.useMemo(function()
+			-- upvalues: WithPresetDisclaimerModule (upval), T1 (ref), UseInExperienceLocalizationModuleResult (copy)
+			return WithPresetDisclaimerModule(T1, UseInExperienceLocalizationModuleResult)
+		end, { T1, UseInExperienceLocalizationModuleResult })
 	end
 	local ExpressionCooldownStore = GetExpressionCooldownStoreFunction(if p1 then p1.cooldownScope else nil)
 	local UseSignalStateResult3 = SignalsReactModule.useSignalState(ExpressionCooldownStore.getCooldownEndsAtByKey)
-	local UseExpressionTrayControllerModuleResult = UseExpressionTrayControllerModule({ categoryGroups = T })
+	local UseExpressionTrayControllerModuleResult = UseExpressionTrayControllerModule({ categoryGroups = T1 })
 	local CloseFunction = UseExpressionTrayControllerModuleResult.close
 	local UseRefResult = ReactModule.useRef(false)
 	local CanSend = if p1 then p1.canSend else false
@@ -69,8 +72,6 @@ return function(p1)
 			end
 		elseif not CanSend then
 			CloseFunction()
-			
-			return
 		else
 			CatalogResource.acquire()
 			
@@ -124,8 +125,6 @@ return function(p1)
 				end
 				if not Success then
 					error(Result, 0)
-					
-					return
 				end
 			else
 				UseRefResult.current = false
@@ -142,7 +141,7 @@ return function(p1)
 		ExpressionCooldownStore
 	})
 	local OnOpenChanged = if p1 then p1.onOpenChanged else nil
-	local IsVisible: boolean = CanSend and (Disabled1 == "enabled" and #T > 0)
+	local IsVisible: boolean = CanSend and (Disabled1 == "enabled" and #T1 > 0)
 	local IsVisible1: boolean = UseExpressionTrayControllerModuleResult.isOpen and IsVisible
 	ReactModule.useEffect(function()
 		-- upvalues: OnOpenChanged (copy), IsVisible1 (copy)
@@ -158,7 +157,7 @@ return function(p1)
 		focusNavEnabled = p1.focusNavEnabled,
 		canLocalUserChat = p1.canLocalUserChat,
 		footerText = p1.footerText,
-		categoryGroups = T,
+		categoryGroups = T1,
 		activeGroupId = UseExpressionTrayControllerModuleResult.activeGroupId,
 		cooldownDurationSeconds = CooldownDurationSeconds,
 		cooldownEndsAtByKey = UseSignalStateResult3,

@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local OpenReportSentDialogModule = require(script.Parent.Parent.Actions.OpenReportSentDialog)
 
@@ -30,8 +33,6 @@ return function(Reason, OptionalMessage, UserId)
 					Players:ReportAbuse(Player, Reason, OptionalMessage)
 					p1:dispatch(OpenReportSentDialogModule())
 				end)()
-				
-				return
 			end
 		end
 	end

@@ -1,4 +1,7 @@
-﻿local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
 local Parent = AvatarExperienceAnalytics.Parent
 local AnalyticsServiceModule = require(AvatarExperienceAnalytics.AnalyticsService)
 local ImpressionEnumsModule = require(AvatarExperienceAnalytics.Enums.ImpressionEnums)
@@ -90,22 +93,22 @@ end
 
 function mapAvatarScreenToSurface(AvatarEditor)
 	-- upvalues: ImpressionEnumsModule (copy), AvatarScreen (copy)
-	local HOMEPAGE = ImpressionEnumsModule.MarketplaceSurfaceType.HOMEPAGE
+	local Homepage = ImpressionEnumsModule.MarketplaceSurfaceType.HOMEPAGE
 	
 	if AvatarEditor == AvatarScreen.Catalog then
-		HOMEPAGE = ImpressionEnumsModule.MarketplaceSurfaceType.HOMEPAGE
+		Homepage = ImpressionEnumsModule.MarketplaceSurfaceType.HOMEPAGE
 		
-		return HOMEPAGE
+		return Homepage
 	end
 	if AvatarEditor == AvatarScreen.CatalogSearch then
-		HOMEPAGE = ImpressionEnumsModule.MarketplaceSurfaceType.SEARCH
+		Homepage = ImpressionEnumsModule.MarketplaceSurfaceType.SEARCH
 		
-		return HOMEPAGE
+		return Homepage
 	end
 	if AvatarEditor == AvatarScreen.AvatarEditor then
-		HOMEPAGE = ImpressionEnumsModule.MarketplaceSurfaceType.MARKETPLACE_USER_INVENTORY
+		Homepage = ImpressionEnumsModule.MarketplaceSurfaceType.MARKETPLACE_USER_INVENTORY
 	end
-	return HOMEPAGE
+	return Homepage
 end
 
 local function trackUndoHistoryCount(p1, p2)

@@ -1,15 +1,18 @@
-﻿local ConnectionUtil = {}
-ConnectionUtil.__index = ConnectionUtil
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
 
-function ConnectionUtil.new()
-	-- upvalues: ConnectionUtil (copy)
-	local self = setmetatable({}, ConnectionUtil)
-	self.connections = {}
+local Module = {}
+Module.__index = Module
+
+function Module.new()
+	-- upvalues: Module (copy)
+	local Meta = setmetatable({}, Module)
+	Meta.connections = {}
 	
-	return self
+	return Meta
 end
 
-function ConnectionUtil:connect(p1, Signal, Callback)
+function Module:connect(p1, Signal, Callback)
 	if self.connections[p1] then
 		self.connections[p1]()
 	end
@@ -21,25 +24,25 @@ function ConnectionUtil:connect(p1, Signal, Callback)
 	end
 end
 
-function ConnectionUtil:connectManual(p1, p2)
+function Module:connectManual(p1, p2)
 	if self.connections[p1] then
 		self.connections[p1]()
 	end
 	self.connections[p1] = p2
 end
 
-function ConnectionUtil:disconnect(p1)
+function Module:disconnect(p1)
 	if self.connections[p1] then
 		self.connections[p1]()
 		self.connections[p1] = nil
 	end
 end
 
-function ConnectionUtil:disconnectAll()
-	for _, connection in pairs(self.connections) do
-		connection()
+function Module:disconnectAll()
+	for _, Connection in pairs(self.connections) do
+		Connection()
 	end
 	self.connections = {}
 end
 
-return ConnectionUtil
+return Module

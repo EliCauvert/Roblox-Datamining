@@ -1,4 +1,8 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent.Parent.Parent
+local Core = Parent.Core
 local TModule = require(Parent.Parent.t)
 
 return TModule.array(TModule.strictInterface({
@@ -20,7 +24,7 @@ return TModule.array(TModule.strictInterface({
 	dividerOffset = TModule.optional(TModule.number),
 	dividerSize = TModule.optional(TModule.number),
 	leftPaddingOffset = TModule.optional(TModule.number),
-	fontStyle = TModule.optional(TModule.union(TModule.string, require(Parent.Core.Style.Validator.validateFontInfo), (require(Parent.Core.Style.Validator.validateTypographyInfo)))),
+	fontStyle = TModule.optional(TModule.union(TModule.string, require(Core.Style.Validator.validateFontInfo), (require(Parent.Core.Style.Validator.validateTypographyInfo)))),
 	iconSize = TModule.optional(TModule.integer),
 	selectedIconSize = TModule.optional(TModule.integer),
 	iconPaddingLeft = TModule.optional(TModule.integer),

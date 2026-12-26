@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GameInvite").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script:FindFirstAncestor("GameInvite").Parent
 local HttpRequestModule = require(Parent.HttpRequest)
 local Url = require(Parent.Http).Url
 local ConfigResult = HttpRequestModule.config({
@@ -9,5 +12,11 @@ local PromiseModule = require(Parent.Promise)
 
 return function()
 	-- upvalues: PromiseModule (copy), Url (copy), ConfigResult (copy)
-	return if game.GameId == nil or game.GameId == 0 then PromiseModule.reject("GameId is nil or 0") else ConfigResult(string.format("%sreferral-reward-metadata/v1/get-reward-metadata?%s", Url.APIS_URL, (Url:makeQueryString({ UniverseId = game.GameId }))), "GET")
+	if game.GameId == nil or game.GameId == 0 then
+		return PromiseModule.reject("GameId is nil or 0")
+	else
+		local QueryString = Url:makeQueryString({ UniverseId = game.GameId })
+		
+		return ConfigResult(string.format("%sreferral-reward-metadata/v1/get-reward-metadata?%s", Url.APIS_URL, QueryString), "GET")
+	end
 end

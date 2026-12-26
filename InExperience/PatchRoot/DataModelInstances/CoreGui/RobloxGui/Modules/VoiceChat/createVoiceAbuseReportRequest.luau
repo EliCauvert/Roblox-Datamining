@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local HttpService = game:GetService("HttpService")
 local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
 local _ = require(script.Parent.VoiceChatServiceManager)
 local GetSortedPlayersFunction = require(script.Parent.VoiceUsersByProximity).getSortedPlayers

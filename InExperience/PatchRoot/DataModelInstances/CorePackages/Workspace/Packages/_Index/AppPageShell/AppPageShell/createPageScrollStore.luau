@@ -1,4 +1,7 @@
-﻿local AppPageShell = script:FindFirstAncestor("AppPageShell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local AppPageShell = script:FindFirstAncestor("AppPageShell")
 local Parent = AppPageShell.Parent
 local SignalsModule = require(Parent.Signals)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
@@ -26,7 +29,7 @@ return function(DebugName)
 		end
 	end
 	
-	local function _(ScrollFrame)
+	local function writeExtents(ScrollFrame)
 		-- upvalues: Signal2_2 (copy), Signal2_3 (copy)
 		Signal2_2(ScrollFrame.AbsoluteWindowSize.Y)
 		Signal2_3(ScrollFrame.AbsoluteCanvasSize.Y)

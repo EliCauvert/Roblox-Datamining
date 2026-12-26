@@ -1,8 +1,12 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local ReactGlobalsModule = require(Parent1.ReactGlobals)
 local _ = require(Parent1.LuauPolyfill)
 local ReactMutableSourceModule = require(Parent.ReactMutableSource)
+local ReactSharedInternals = require(Parent1.Shared).ReactSharedInternals
 local ReactBaseClassesModule = require(Parent.ReactBaseClasses)
 local ReactChildrenModule = require(Parent.ReactChildren)
 local ReactElementValidatorModule = require(Parent.ReactElementValidator)
@@ -16,7 +20,7 @@ local ReactLazyModule = require(Parent.ReactLazy)
 local ReactBindingRobloxModule = require(Parent["ReactBinding.roblox"])
 local NoneRobloxModule = require(Parent["None.roblox"])
 local ReactSymbols = require(Parent1.Shared).ReactSymbols
-local DEV = ReactGlobalsModule.__DEV__ or ReactGlobalsModule.__DISABLE_ALL_WARNINGS_EXCEPT_PROP_VALIDATION__
+local Dev = ReactGlobalsModule.__DEV__ or ReactGlobalsModule.__DISABLE_ALL_WARNINGS_EXCEPT_PROP_VALIDATION__
 local _ = require(Parent1.Shared)
 
 return {
@@ -46,10 +50,10 @@ return {
 	StrictMode = ReactSymbols.REACT_STRICT_MODE_TYPE,
 	unstable_DebugTracingMode = ReactSymbols.REACT_DEBUG_TRACING_MODE_TYPE,
 	Suspense = ReactSymbols.REACT_SUSPENSE_TYPE,
-	createElement = if DEV then ReactElementValidatorModule.createElementWithValidation else ReactElementModule.createElement,
-	cloneElement = if DEV then ReactElementValidatorModule.cloneElementWithValidation else ReactElementModule.cloneElement,
+	createElement = if Dev then ReactElementValidatorModule.createElementWithValidation else ReactElementModule.createElement,
+	cloneElement = if Dev then ReactElementValidatorModule.cloneElementWithValidation else ReactElementModule.cloneElement,
 	isValidElement = ReactElementModule.isValidElement,
-	__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED = require(Parent1.Shared).ReactSharedInternals,
+	__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED = ReactSharedInternals,
 	unstable_LegacyHidden = ReactSymbols.REACT_LEGACY_HIDDEN_TYPE,
 	createBinding = ReactBindingRobloxModule.create,
 	joinBindings = ReactBindingRobloxModule.join,

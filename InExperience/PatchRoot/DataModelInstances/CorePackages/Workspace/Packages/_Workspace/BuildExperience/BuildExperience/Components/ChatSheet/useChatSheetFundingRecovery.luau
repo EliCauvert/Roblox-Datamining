@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local _ = require(BuildExperience.Chat.useChatSessionCore)
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
@@ -27,7 +30,7 @@ return function(p1, p2, UniverseId, PlaceId, SessionId, p3)
 		UseStateResult2(false)
 	end, { UniverseId, SessionId })
 	local CurrentSessionId = p1.currentSessionId or SessionId
-	local P5 = p1.answerForm == nil and ((not UseStateResult or UniverseId == nil) and p3)
+	local p4 = p1.answerForm == nil and ((not UseStateResult or UniverseId == nil) and p3)
 	local FundingFailure = p1.fundingFailure
 	
 	return {
@@ -38,7 +41,7 @@ return function(p1, p2, UniverseId, PlaceId, SessionId, p3)
 			outOfCreditsPromptFailureReason = if FundingFailure then FundingFailure.reason else nil,
 			onOpenCreatorCreditPage = if UniverseId == nil then nil else UseResult,
 			telemetry = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then ReactModule.useMemo(function()
-				-- upvalues: UniverseId (copy), PlaceId (copy), CurrentSessionId (copy), P5 (copy)
+				-- upvalues: UniverseId (copy), PlaceId (copy), CurrentSessionId (copy), p4 (copy)
 				return {
 					context = "chat_sheet_card",
 					granularity = {
@@ -46,9 +49,9 @@ return function(p1, p2, UniverseId, PlaceId, SessionId, p3)
 						placeId = PlaceId,
 						conversationId = CurrentSessionId
 					},
-					isSurfaceVisible = P5
+					isSurfaceVisible = p4
 				}
-			end, { UniverseId, PlaceId, CurrentSessionId, P5 }) else nil
+			end, { UniverseId, PlaceId, CurrentSessionId, p4 }) else nil
 		}),
 		page = if UseStateResult and UniverseId ~= nil then {
 			activePage = {

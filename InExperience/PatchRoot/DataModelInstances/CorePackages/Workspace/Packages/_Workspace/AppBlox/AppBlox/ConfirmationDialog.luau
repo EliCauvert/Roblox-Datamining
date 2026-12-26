@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Parent = script:FindFirstAncestor("AppBlox").Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FoundationModule = require(Parent.Foundation)
@@ -16,14 +19,14 @@ local FFlagLuaAppPlayButtonPrivatePT = SharedFlagsModule.FFlagLuaAppPlayButtonPr
 local FFlagAppBloxConfirmationDialogBackCloses = SharedFlagsModule.FFlagAppBloxConfirmationDialogBackCloses
 local FFlagSplitPaneUnsavedDialogAlertStyle = SharedFlagsModule.FFlagSplitPaneUnsavedDialogAlertStyle
 local FFlagAppBloxConfirmationDialogConfirmVariant = SharedFlagsModule.FFlagAppBloxConfirmationDialogConfirmVariant
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 local FFlagEnableSplitPane = require(Parent.SharedFlags).FFlagEnableSplitPane
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), FFlagAppBloxConfirmationDialogBackCloses (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseDefaultFocusBehaviorFunction (copy), FFlagLuaAppPlayButtonPrivatePT (copy), FFlagAppBloxConfirmationDialogConfirmVariant (copy), ButtonVariant (copy), FFlagSplitPaneUnsavedDialogAlertStyle (copy), Dialog (copy), FFlagEnableSplitPane (copy), Orientation (copy)
+	-- upvalues: UseLocalizationFunction (copy), FFlagAppBloxConfirmationDialogBackCloses (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), UseDefaultFocusBehaviorFunction (copy), FFlagLuaAppPlayButtonPrivatePT (copy), FFlagAppBloxConfirmationDialogConfirmVariant (copy), ButtonVariant (copy), FFlagSplitPaneUnsavedDialogAlertStyle (copy), Dialog (copy), FFlagEnableSplitPane (copy), Orientation (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		confirmButtonText = "CommonUI.Controls.Action.Confirm",
 		cancelButtonText = "CommonUI.Controls.Action.Cancel"
@@ -33,7 +36,7 @@ return function(p1)
 		isAutoFocusRoot = true,
 		shouldRestoreFocus = false,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-		eventMap = EventMap,
+		eventMap = Map,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnClose (copy)
 			return {
@@ -50,19 +53,19 @@ return function(p1)
 	local v1 = nil
 	
 	if FFlagLuaAppPlayButtonPrivatePT then
-		local config = {
+		local Data = {
 			variant = if FFlagAppBloxConfirmationDialogConfirmVariant and p1.confirmButtonVariant then p1.confirmButtonVariant else ButtonVariant.Emphasis,
 			text = p1.confirmButtonText or UseLocalizationResult.confirmButtonText,
 			onActivated = p1.onConfirm,
 			ref = UseDefaultFocusBehaviorResult
 		}
-		local config1 = {
+		local Data1 = {
 			variant = if FFlagSplitPaneUnsavedDialogAlertStyle and p1.cancelButtonVariant then p1.cancelButtonVariant else ButtonVariant.Standard,
 			text = p1.cancelButtonText or UseLocalizationResult.cancelButtonText,
 			onActivated = p1.onCancel,
 			ref = if p1.hideConfirmButton then UseDefaultFocusBehaviorResult else nil
 		}
-		v1 = if p1.hideConfirmButton then { config1 } else { config, config1 }
+		v1 = if p1.hideConfirmButton then { Data1 } else { Data, Data1 }
 	end
 	return ReactModule.createElement(Dialog.Root, {
 		hasBackdrop = not FFlagEnableSplitPane or p1.hasBackdrop == nil or p1.hasBackdrop,

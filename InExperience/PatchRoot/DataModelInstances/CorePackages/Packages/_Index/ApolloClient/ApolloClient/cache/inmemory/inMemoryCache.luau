@@ -1,13 +1,16 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.3ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Map = LuauPolyfillModule.Map
 local Object = LuauPolyfillModule.Object
 local Set = LuauPolyfillModule.Set
 local InstanceofFunction = LuauPolyfillModule.instanceof
-local NULL = require(Parent.utilities).NULL
+local Null = require(Parent.utilities).NULL
 local PromiseModule = require(Parent1.Promise)
-local InMemoryCache = {}
+local Module = {}
 local _ = require(Parent1.GraphQL)
 local WrapFunction = require(Parent.optimism).wrap
 local EqualModule = require(Parent.jsutils.equal)
@@ -32,40 +35,40 @@ local DefaultDataIdFromObject = PoliciesModule.defaultDataIdFromObject
 local Policies = PoliciesModule.Policies
 local HasOwnFunction = require(script.Parent.helpers).hasOwn
 local CanonicalStringifyFunction = require(script.Parent["object-canon"]).canonicalStringify
-local config = {
+local Data = {
 	addTypename = true,
 	resultCaching = true,
 	dataIdFromObject = DefaultDataIdFromObject,
 	typePolicies = {}
 }
-local self = setmetatable({}, { __index = ApolloCache })
-self.__index = self
+local Meta = setmetatable({}, { __index = ApolloCache })
+Meta.__index = Meta
 
-function self.new(Cache)
-	-- upvalues: ApolloCache (copy), self (copy), Set (copy), Map (copy), MakeVar (copy), Object (copy), config (copy), Policies (copy)
-	local self1 = setmetatable(ApolloCache.new(), self)
+function Meta.new(Cache)
+	-- upvalues: ApolloCache (copy), Meta (copy), Set (copy), Map (copy), MakeVar (copy), Object (copy), Data (copy), Policies (copy)
+	local Meta1 = setmetatable(ApolloCache.new(), Meta)
 	
 	if Cache == nil then
 		Cache = {}
 	end
-	self1.watches = Set.new()
-	self1.typenameDocumentCache = Map.new(nil)
-	self1.makeVar = MakeVar
-	self1.txCount = 0
-	self1.config = Object.assign({}, config, Cache)
-	self1.addTypename = self1.config.addTypename
-	self1.policies = Policies.new({
-		cache = self1,
-		dataIdFromObject = self1.config.dataIdFromObject,
-		possibleTypes = self1.config.possibleTypes,
-		typePolicies = self1.config.typePolicies
+	Meta1.watches = Set.new()
+	Meta1.typenameDocumentCache = Map.new(nil)
+	Meta1.makeVar = MakeVar
+	Meta1.txCount = 0
+	Meta1.config = Object.assign({}, Data, Cache)
+	Meta1.addTypename = Meta1.config.addTypename
+	Meta1.policies = Policies.new({
+		cache = Meta1,
+		dataIdFromObject = Meta1.config.dataIdFromObject,
+		possibleTypes = Meta1.config.possibleTypes,
+		typePolicies = Meta1.config.typePolicies
 	})
-	self1:init()
+	Meta1:init()
 	
-	return self1
+	return Meta1
 end
 
-function self:init()
+function Meta:init()
 	-- upvalues: EntityStoreRoot (copy)
 	self.data = EntityStoreRoot.new({
 		policies = self.policies,
@@ -75,7 +78,7 @@ function self:init()
 	self:resetResultCache()
 end
 
-function self:resetResultCache(ResetResultIdentities)
+function Meta:resetResultCache(ResetResultIdentities)
 	-- upvalues: StoreReader (copy), StoreWriter (copy), WrapFunction (copy), SupportsResultCachingFunction (copy), CanonicalStringifyFunction (copy), Set (copy)
 	local StoreReader1 = self.storeReader
 	self.storeReader = StoreReader.new({
@@ -107,7 +110,7 @@ function self:resetResultCache(ResetResultIdentities)
 	end)
 end
 
-function self:restore(p1)
+function Meta:restore(p1)
 	self:init()
 	
 	if p1 then
@@ -116,36 +119,40 @@ function self:restore(p1)
 	return self
 end
 
-function self.extract(p1, p2: boolean)
-	if p2 == nil then
-		p2 = false
+function Meta:extract(p1: boolean)
+	if p1 == nil then
+		p1 = false
 	end
-	return if p2 then p1.optimisticData:extract() else p1.data:extract()
+	if p1 then
+		return self.optimisticData:extract()
+	else
+		return self.data:extract()
+	end
 end
 
-function self.read(p1, p2)
-	-- upvalues: Object (copy), NULL (copy), InstanceofFunction (copy), MissingFieldError (copy)
+function Meta.read(p1, p2)
+	-- upvalues: Object (copy), Null (copy), InstanceofFunction (copy), MissingFieldError (copy)
 	local ReturnPartialData = nil
 	ReturnPartialData = p2.returnPartialData ~= nil and p2.returnPartialData
 	local Success, Result = pcall(function()
-		-- upvalues: p1 (copy), Object (upval), p2 (copy), ReturnPartialData (ref), NULL (upval)
+		-- upvalues: p1 (copy), Object (upval), p2 (copy), ReturnPartialData (ref), Null (upval)
 		return p1.storeReader:diffQueryAgainstStore(Object.assign({}, p2, {
 			store = p2.optimistic and p1.optimisticData or p1.data,
 			config = p1.config,
 			returnPartialData = ReturnPartialData
-		})).result or NULL
+		})).result or Null
 	end)
 	
 	if not Success then
 		if InstanceofFunction(Result, MissingFieldError) then
-			return NULL
+			return Null
 		end
 		error(Result)
 	end
 	return Result
 end
 
-function self:write(p1)
+function Meta:write(p1)
 	local Success, Result = pcall(function()
 		-- upvalues: self (ref), p1 (copy)
 		local v1 = self
@@ -164,7 +171,7 @@ function self:write(p1)
 	return Result
 end
 
-function self:modify(Id)
+function Meta:modify(Id)
 	-- upvalues: HasOwnFunction (copy)
 	if HasOwnFunction(Id, "id") and not Id.id then
 		return false
@@ -189,7 +196,7 @@ function self:modify(Id)
 	return Result
 end
 
-function self:diff(p1)
+function Meta:diff(p1)
 	-- upvalues: Object (copy)
 	return self.storeReader:diffQueryAgainstStore(Object.assign({}, p1, {
 		store = p1.optimistic and self.optimisticData or self.data,
@@ -198,7 +205,7 @@ function self:diff(p1)
 	}))
 end
 
-function self:watch(p1)
+function Meta:watch(p1)
 	-- upvalues: RecallCacheFunction (copy), ForgetCacheFunction (copy)
 	if self.watches.size == 0 then
 		RecallCacheFunction(self)
@@ -217,7 +224,7 @@ function self:watch(p1)
 	end
 end
 
-function self:gc(p1)
+function Meta:gc(p1)
 	-- upvalues: CanonicalStringifyFunction (copy)
 	CanonicalStringifyFunction:reset()
 	local v1 = self.optimisticData:gc()
@@ -235,20 +242,28 @@ function self:gc(p1)
 	return v1
 end
 
-function self.retain(p1, p2, p3)
-	return if p3 then p1.optimisticData:retain(p2) else p1.data:retain(p2)
+function Meta:retain(p1, p2)
+	if p2 then
+		return self.optimisticData:retain(p1)
+	else
+		return self.data:retain(p1)
+	end
 end
 
-function self.release(p1, p2, p3)
-	return if p3 then p1.optimisticData:release(p2) else p1.data:release(p2)
+function Meta:release(p1, p2)
+	if p2 then
+		return self.optimisticData:release(p1)
+	else
+		return self.data:release(p1)
+	end
 end
 
-function self.identify(p1, p2)
+function Meta.identify(p1, p2)
 	-- upvalues: IsReferenceFunction (copy)
 	return if IsReferenceFunction(p2) then p2.__ref else p1.policies:identify(p2)[1]
 end
 
-function self:evict(Tbl)
+function Meta:evict(Tbl)
 	-- upvalues: HasOwnFunction (copy), Object (copy)
 	if not Tbl.id then
 		if HasOwnFunction(Tbl, "id") then
@@ -274,7 +289,7 @@ function self:evict(Tbl)
 	return Result
 end
 
-function self:reset()
+function Meta:reset()
 	-- upvalues: CanonicalStringifyFunction (copy), PromiseModule (copy)
 	self:init()
 	self:broadcastWatches()
@@ -283,7 +298,7 @@ function self:reset()
 	return PromiseModule.delay(0)
 end
 
-function self:removeOptimistic(p1)
+function Meta:removeOptimistic(p1)
 	local RemoveLayerResult = self.optimisticData:removeLayer(p1)
 	
 	if RemoveLayerResult ~= self.optimisticData then
@@ -292,7 +307,7 @@ function self:removeOptimistic(p1)
 	end
 end
 
-function self:batch(Tbl)
+function Meta:batch(Tbl)
 	-- upvalues: Set (copy), Object (copy)
 	local NoOptimistic = Tbl.optimistic == nil or Tbl.optimistic
 	local RemoveOptimistic = Tbl.removeOptimistic
@@ -366,18 +381,18 @@ function self:batch(Tbl)
 	end
 end
 
-function self:performTransaction(Callback, NULL1)
-	-- upvalues: NULL (copy)
+function Meta:performTransaction(Callback, Null1)
+	-- upvalues: Null (copy)
 	return self:batch({
 		update = function(_, ...)
 			-- upvalues: Callback (copy)
 			return Callback(...)
 		end,
-		optimistic = NULL1 or NULL1 ~= NULL
+		optimistic = Null1 or Null1 ~= Null
 	})
 end
 
-function self:transformDocument(p1)
+function Meta:transformDocument(p1)
 	-- upvalues: AddTypenameToDocumentFunction (copy)
 	if not self.addTypename then
 		return p1
@@ -392,7 +407,7 @@ function self:transformDocument(p1)
 	return GetResult
 end
 
-function self:broadcastWatches(AssignResult)
+function Meta:broadcastWatches(AssignResult)
 	if self.txCount == 0 then
 		self.watches:forEach(function(p1)
 			-- upvalues: self (copy), AssignResult (copy)
@@ -401,7 +416,7 @@ function self:broadcastWatches(AssignResult)
 	end
 end
 
-function self:broadcastWatch(p1, p2)
+function Meta:broadcastWatch(p1, p2)
 	-- upvalues: EqualModule (copy)
 	local LastDiff = p1.lastDiff
 	local DiffResult = self:diff({
@@ -424,6 +439,6 @@ function self:broadcastWatch(p1, p2)
 	end
 end
 
-InMemoryCache.InMemoryCache = self
+Module.InMemoryCache = Meta
 
-return InMemoryCache
+return Module

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script:FindFirstAncestor("DataHydration").Parent
 local HttpModule = require(Parent.Http)
 local HttpClientModule = require(Parent.HttpClient)
 local _ = require(script.Parent.AvatarBackgroundStoreTypes)
@@ -14,13 +17,14 @@ end
 
 return function(p1, p2)
 	-- upvalues: HttpModule (copy), HttpClientModule (copy), parseAvatarBackground (copy)
-	local P2 = p2 or {}
-	
-	return HttpClientModule.asPromise((HttpClientModule.fetch({
+	local p3 = p2 or {}
+	local FetchResult = HttpClientModule.fetch({
 		method = "GET",
 		analyticsKey = "avatar.avatar-background.get",
-		network = P2.network,
-		url = `{string.gsub(P2.baseUrl or HttpModule.Url.AVATAR_URL, "/$", "")}/v4/avatar/users/{p1}?selectionTypes=Background`,
+		network = p3.network,
+		url = `{string.gsub(p3.baseUrl or HttpModule.Url.AVATAR_URL, "/$", "")}/v4/avatar/users/{p1}?selectionTypes=Background`,
 		decode = parseAvatarBackground
-	})))
+	})
+	
+	return HttpClientModule.asPromise(FetchResult)
 end

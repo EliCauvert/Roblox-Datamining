@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+return {
 	MarketplaceItemType = { ASSET = 0, BUNDLE = 1, LOOK = 2, CHARACTER = 3 },
 	MarketplaceSurfaceType = {
 		HOMEPAGE = 0,

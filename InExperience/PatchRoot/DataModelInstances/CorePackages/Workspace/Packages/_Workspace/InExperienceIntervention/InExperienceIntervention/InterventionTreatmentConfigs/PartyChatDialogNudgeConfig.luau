@@ -1,4 +1,7 @@
-﻿local InExperienceIntervention = script:FindFirstAncestor("InExperienceIntervention")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local InExperienceIntervention = script:FindFirstAncestor("InExperienceIntervention")
 local Parent = InExperienceIntervention.Parent
 local AbuseVectorModule = require(Parent.UniversalFeatureRestrictions.AbuseVector)
 local Constants = require(Parent.InterventionShared).Utils.Constants

@@ -1,4 +1,7 @@
-﻿local ThemeBackground = script:FindFirstAncestor("ThemeBackground")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local ThemeBackground = script:FindFirstAncestor("ThemeBackground")
 local SignalsModule = require(ThemeBackground.Parent.Signals)
 local _ = require(ThemeBackground.ThemeBackgroundTypes)
 local Frozen = table.freeze({ position = Vector2.zero, size = Vector2.zero })

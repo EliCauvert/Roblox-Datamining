@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
+
+local HttpService = game:GetService("HttpService")
 local CrossExperience = script:FindFirstAncestor("CrossExperience")
 local DependenciesModule = require(CrossExperience.dependencies)
 local _ = require(CrossExperience.Types)
@@ -16,20 +19,20 @@ local FFlagEnablePartyVoiceChangersInLua = SharedFlags.FFlagEnablePartyVoiceChan
 local Cryo = DependenciesModule.Cryo
 local _seq = 0
 local Guid = HttpService:GenerateGUID(false)
-local EventManager = {}
-EventManager.__index = EventManager
+local Module = {}
+Module.__index = Module
 
-function EventManager.new(ExperienceType, ExperienceType1)
-	-- upvalues: EventQueueModule (copy), EventManager (copy)
-	local config = {
+function Module.new(ExperienceType, ExperienceType1)
+	-- upvalues: EventQueueModule (copy), Module (copy)
+	local Data = {
 		isSubscribed = false,
 		observers = {},
 		experienceType = ExperienceType,
 		eventQueue = EventQueueModule.new(ExperienceType1)
 	}
-	setmetatable(config, EventManager)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
 local function _(p1)
@@ -39,7 +42,7 @@ local function _(p1)
 	}
 end
 
-function EventManager:notify(p1, p2)
+function Module:notify(p1, p2)
 	-- upvalues: _seq (ref), Guid (copy), CommunicationModule (copy)
 	if not p2 then
 		p2 = {}
@@ -50,12 +53,12 @@ function EventManager:notify(p1, p2)
 	CommunicationModule.notify(p1, p2)
 end
 
-function EventManager:removeObserver(Id, Event)
+function Module:removeObserver(Id, Event)
 	-- upvalues: CommunicationModule (copy)
 	CommunicationModule.removeObserver(self.experienceType, Event, Id)
 end
 
-function EventManager:addObserver(Event, p1)
+function Module:addObserver(Event, p1)
 	-- upvalues: CommunicationModule (copy)
 	table.insert(self.observers, {
 		id = CommunicationModule.addObserver(self.experienceType, Event, function(p2)
@@ -68,7 +71,7 @@ end
 
 local PersistenceMiddlewareModule = CreatePersistenceMiddlewareModule({ storeKey = ConstantsModule.STORAGE_CEV_STORE_KEY })
 
-function EventManager:subscribe(p1, p2)
+function Module:subscribe(p1, p2)
 	-- upvalues: EnableCrossExpEventLogging (copy), ConstantsModule (copy), ActionsModule (copy), Cryo (copy), ModelsModule (copy), FFlagEnablePartyVoiceChangersInLua (copy), FFlagPartyVoiceBlockSync (copy)
 	if self.isSubscribed then return end
 	self.isSubscribed = true
@@ -133,7 +136,7 @@ function EventManager:subscribe(p1, p2)
 		if p2 and EnableCrossExpEventLogging then
 			p2:info("{}: Participant added {}", self.experienceType, p3.userId)
 		end
-		p1:dispatch(ActionsModule.ParticipantAdded((ModelsModule.ParticipantModel.format({
+		local FormatResult = ModelsModule.ParticipantModel.format({
 			isActive = false,
 			isMuted = false,
 			isMutedLocally = false,
@@ -144,7 +147,8 @@ function EventManager:subscribe(p1, p2)
 			isVoiceChangerActive = not FFlagEnablePartyVoiceChangersInLua and nil,
 			isVoiceChangerHearMyselfActive = not FFlagEnablePartyVoiceChangersInLua and nil,
 			selectedVoicePack = if FFlagEnablePartyVoiceChangersInLua then p3.selectedVoicePack else nil
-		}))))
+		})
+		p1:dispatch(ActionsModule.ParticipantAdded(FormatResult))
 	end)
 	self:addObserver(ConstantsModule.EVENTS.PARTY_VOICE_PARTICIPANT_REMOVED, function(p3)
 		-- upvalues: p2 (copy), EnableCrossExpEventLogging (upval), self (copy), p1 (copy), ActionsModule (upval)
@@ -287,7 +291,7 @@ function EventManager:subscribe(p1, p2)
 	end
 end
 
-function EventManager:getBackgroundStateSnapshot()
+function Module:getBackgroundStateSnapshot()
 	-- upvalues: PersistenceMiddlewareModule (copy), UtilsModule (copy)
 	local RestoreResult = PersistenceMiddlewareModule.restore()
 	
@@ -301,7 +305,7 @@ function EventManager:getBackgroundStateSnapshot()
 	} else nil
 end
 
-function EventManager:restoreStateFromBackground(p1, p2)
+function Module:restoreStateFromBackground(p1, p2)
 	-- upvalues: EnableCrossExpEventLogging (copy), HttpService (copy), ActionsModule (copy)
 	local BackgroundStateSnapshot = self:getBackgroundStateSnapshot()
 	
@@ -313,19 +317,19 @@ function EventManager:restoreStateFromBackground(p1, p2)
 	end
 end
 
-function EventManager:unsubscribe(p1, p2)
+function Module:unsubscribe(p1, p2)
 	-- upvalues: EnableCrossExpEventLogging (copy), ActionsModule (copy)
 	if p2 and EnableCrossExpEventLogging then
 		p2:info("{}: Unsubscribing from the CEV Store", self.experienceType)
 	end
 	p1:dispatch(ActionsModule.ExperienceLeft())
 	
-	for _, observer in ipairs(self.observers) do
-		self:removeObserver(observer.id, observer.event)
+	for _, Observer in ipairs(self.observers) do
+		self:removeObserver(Observer.id, Observer.event)
 	end
 	self.isSubscribed = false
 	self.observers = {}
 	self.eventQueue:reset()
 end
 
-return EventManager
+return Module

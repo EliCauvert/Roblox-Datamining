@@ -1,21 +1,24 @@
-﻿local Edge = require(script:FindFirstAncestor("FriendsCalling").Parent.FloatingWindow).Edge
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Edge = require(script:FindFirstAncestor("FriendsCalling").Parent.FloatingWindow).Edge
+local Data = {
 	minimumHiddenFraction = 0.25,
 	visiblePixels = 28,
 	edges = { Edge.Left, Edge.Right }
 }
-local config1 = {
+local Data1 = {
 	minimumHiddenFraction = 0.25,
 	visiblePixels = 28,
 	edges = { Edge.Left }
 }
-local config2 = {
+local Data2 = {
 	minimumHiddenFraction = 0.25,
 	visiblePixels = 28,
 	edges = { Edge.Right }
 }
 
-local function _(p1, p2: number)
+local function screenEdgeInsets(p1, p2: number)
 	return {
 		bottom = math.max(p1.bottom, p2),
 		left = math.max(p1.left, p2),
@@ -24,12 +27,12 @@ local function _(p1, p2: number)
 	}
 end
 
-local _ = function(p1, p2)
-	-- upvalues: config (copy), config2 (copy), config1 (copy)
-	local IsRightBelow: boolean = p2 < p1.left and p1.right < p1.left
-	local IsRightAbove: boolean = p2 < p1.right and p1.right > p1.left
+local function collapsedStashOptions(DeviceBounds, EdgeMargin) --[[ Line: 75 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Data (copy), Data2 (copy), Data1 (copy)
+	local IsRightBelow: boolean = EdgeMargin < DeviceBounds.left and DeviceBounds.right < DeviceBounds.left
+	local IsRightAbove: boolean = EdgeMargin < DeviceBounds.right and DeviceBounds.right > DeviceBounds.left
 	
-	return if IsRightBelow or IsRightAbove then if IsRightBelow then config2 else config1 else config
+	return if IsRightBelow or IsRightAbove then if IsRightBelow then Data2 else Data1 else Data
 end
 
 local function resolveExpandedCard(p1)
@@ -67,13 +70,11 @@ local function resolveExpandedCard(p1)
 end
 
 return function(p1)
-	-- upvalues: config (copy), config2 (copy), config1 (copy), resolveExpandedCard (copy)
+	-- upvalues: Data (copy), Data2 (copy), Data1 (copy), resolveExpandedCard (copy), collapsedStashOptions (copy)
 	local DeviceBounds = p1.deviceBounds
 	local EdgeMargin: number = p1.edgeMargin
 	local DeviceBounds1 = p1.deviceBounds
 	local EdgeMargin1 = p1.edgeMargin
-	local IsRightBelow: boolean = EdgeMargin1 < DeviceBounds1.left and DeviceBounds1.right < DeviceBounds1.left
-	local IsRightAbove: boolean = EdgeMargin1 < DeviceBounds1.right and DeviceBounds1.right > DeviceBounds1.left
 	
 	return {
 		collapsed = {
@@ -83,7 +84,7 @@ return function(p1)
 				right = math.max(DeviceBounds.right, EdgeMargin),
 				top = math.max(DeviceBounds.top, EdgeMargin)
 			},
-			stashOptions = if IsRightBelow or IsRightAbove then if IsRightBelow then config2 else config1 else config
+			stashOptions = collapsedStashOptions(DeviceBounds1, EdgeMargin1)
 		},
 		expanded = resolveExpandedCard(p1)
 	}

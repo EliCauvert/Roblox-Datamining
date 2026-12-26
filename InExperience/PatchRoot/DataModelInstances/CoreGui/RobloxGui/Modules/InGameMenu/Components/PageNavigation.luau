@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Otter = InGameMenuDependenciesModule.Otter
 local Roact = InGameMenuDependenciesModule.Roact
@@ -30,7 +33,9 @@ function NavigationButton.init(p1, p2)
 	p1.fillSize = Binding:map(function(XScale): UDim2
 		return UDim2.new(XScale, 0, 1, 0)
 	end)
-	p1.hoverTransparency, p1.setHoverTransparency = Roact.createBinding(0)
+	local Binding1, Binding2_1 = Roact.createBinding(0)
+	p1.hoverTransparency = Binding1
+	p1.setHoverTransparency = Binding2_1
 	p1.motor = Otter.createGroupMotor({ hoverTransparency = 0, fillProgress = FillProgress })
 	p1.motor:onStep(function(p3)
 		-- upvalues: Binding2 (copy), p1 (copy)
@@ -74,12 +79,17 @@ function NavigationButton.renderWithSelectionCursor(p1, Callback)
 		end, function(p3)
 			-- upvalues: p1 (upval), Props (upval), Roact (upval), Callback (upval), CursorType (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), Icon (upval), IconSize (upval), DivideTransparencyModule (upval), ImageSetLabel (upval), ThemedTextLabelModule (upval), p2 (copy)
 			local NoSelected: boolean = p1.state.pressing and not Props.selected
-			local BackgroundOnPress = if p1.state.pressing then p3.Theme.BackgroundOnPress elseif p1.state.hovering then p3.Theme.BackgroundOnHover else { Transparency = 1, Color = Color3.new(1, 1, 1) }
+			local Properties = { Transparency = 1, Color = Color3.new(1, 1, 1) }
 			
+			if p1.state.pressing then
+				Properties = p3.Theme.BackgroundOnPress
+			elseif p1.state.hovering then
+				Properties = p3.Theme.BackgroundOnHover
+			end
 			return Roact.createElement("TextButton", {
 				AutoButtonColor = false,
-				BackgroundTransparency = BackgroundOnPress.Transparency,
-				BackgroundColor3 = BackgroundOnPress.Color,
+				BackgroundTransparency = Properties.Transparency,
+				BackgroundColor3 = Properties.Color,
 				BorderSizePixel = 0,
 				LayoutOrder = Props.LayoutOrder,
 				Size = UDim2.new(1, 0, 0, 70),
@@ -196,16 +206,16 @@ end)(function(p1)
 	local CountPagesByIndex = #PagesModule.pagesByIndex
 	local LayoutOrder = 1
 	
-	for i, value in ipairs(PagesModule.pagesByIndex) do
-		if value.parentPage == ConstantsModule.MainPagePageKey then
-			Elements["Page" .. value.key] = Roact.createElement(NavigationButton, {
-				icon = value.icon,
+	for i, Value in ipairs(PagesModule.pagesByIndex) do
+		if Value.parentPage == ConstantsModule.MainPagePageKey then
+			Elements["Page" .. Value.key] = Roact.createElement(NavigationButton, {
+				icon = Value.icon,
 				LayoutOrder = LayoutOrder,
-				selected = p1.currentPage == value.key,
-				text = value.title,
+				selected = p1.currentPage == Value.key,
+				text = Value.title,
 				onActivated = function()
-					-- upvalues: p1 (copy), value (copy)
-					p1.setCurrentPage(value.key)
+					-- upvalues: p1 (copy), Value (copy)
+					p1.setCurrentPage(Value.key)
 				end,
 				mainPageFirstButtonRef = LayoutOrder == 1 and p1.mainPageFirstButtonRef or nil
 			})

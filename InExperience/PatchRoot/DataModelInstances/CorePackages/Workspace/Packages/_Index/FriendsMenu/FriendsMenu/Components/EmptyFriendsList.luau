@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FriendsMenu").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsMenu").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
@@ -14,6 +17,9 @@ return function()
 	local UseStyleResult = UseStyleFunction()
 	local Theme = UseStyleResult.Theme
 	local UseStyleResultFont = UseStyleResult.Font
+	local LocalizedStrings = GetLocalizedStringsFunction({
+		noFriendsText = "Feature.SettingsHub.Label.NoFriendsPageMessage"
+	})
 	local ScaledBaseSize = UseStyleResultFont.BaseSize * UseStyleResultFont.Body.RelativeSize
 	
 	return ReactModule.createElement("Frame", {
@@ -40,9 +46,7 @@ return function()
 			BackgroundTransparency = 1,
 			TextWrapped = true,
 			LayoutOrder = 2,
-			Text = GetLocalizedStringsFunction({
-				noFriendsText = "Feature.SettingsHub.Label.NoFriendsPageMessage"
-			}).noFriendsText,
+			Text = LocalizedStrings.noFriendsText,
 			TextColor3 = Theme.TextDefault.Color,
 			TextTransparency = Theme.TextDefault.Transparency,
 			TextSize = ScaledBaseSize,

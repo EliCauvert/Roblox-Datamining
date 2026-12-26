@@ -1,10 +1,14 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local ReactModule = require(CorePackages.Packages.React)
 local RoactModule = require(CorePackages.Packages.Roact)
+local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local InGameMenuConstantsModule = require(CoreGui:WaitForChild("RobloxGui").Modules.InGameMenuConstants)
-local ControllerBar = require(CorePackages.Packages.UIBlox).App.Bar.ControllerBar
+local ControllerBar = UIBloxModule.App.Bar.ControllerBar
 local _ = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local Localization = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization
 local UseSelectorFunction = require(CorePackages.Workspace.Packages.RoactUtils).Hooks.RoactRodux.useSelector

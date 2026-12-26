@@ -1,8 +1,11 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local PromiseModule = require(InExperienceShop.Parent.Promise)
 local ConstantsModule = require(InExperienceShop.Constants)
 local _ = require(InExperienceShop.Types)
-local list = {
+local List = {
 	{
 		id = "101",
 		name = "product1",
@@ -124,7 +127,7 @@ local list = {
 		creator = { name = "MockCreator", hasVerifiedBadge = false }
 	}
 }
-local list1 = {
+local List1 = {
 	{
 		id = "201",
 		name = "pass5",
@@ -188,10 +191,10 @@ local list1 = {
 }
 
 local function pickRandomItems()
-	-- upvalues: list (copy), list1 (copy)
-	local Buffer = table.create(#list + #list1)
-	table.move(list, 1, #list, 1, Buffer)
-	table.move(list1, 1, #list1, #list + 1, Buffer)
+	-- upvalues: List (copy), List1 (copy)
+	local Buffer = table.create(#List + #List1)
+	table.move(List, 1, #List, 1, Buffer)
+	table.move(List1, 1, #List1, #List + 1, Buffer)
 	
 	for i = #Buffer, 2, -1 do
 		local RandomValue = math.random(1, i)
@@ -202,13 +205,13 @@ local function pickRandomItems()
 	local Smallest = math.min(math.random(8, 10), #Buffer)
 	local Buffer1 = table.create(Smallest)
 	
-	for i1 = 1, Smallest do
-		Buffer1[i1] = Buffer[i1]
+	for i = 1, Smallest do
+		Buffer1[i] = Buffer[i]
 	end
 	return Buffer1
 end
 
-local list2 = {
+local List2 = {
 	{ name = "Home" },
 	{
 		name = "Top picks",
@@ -295,24 +298,24 @@ local list2 = {
 }
 
 local function buildShopData()
-	-- upvalues: list2 (copy)
-	local Buffer = table.create(#list2)
+	-- upvalues: List2 (copy)
+	local Buffer = table.create(#List2)
 	local Sections = {}
 	
-	for i, value in ipairs(list2) do
+	for i, Value in ipairs(List2) do
 		local Text = tostring(i)
-		Buffer[i] = { id = Text, name = value.name }
+		Buffer[i] = { id = Text, name = Value.name }
 		
-		if value.name ~= "Home" then
+		if Value.name ~= "Home" then
 			table.insert(Sections, {
 				id = Text,
-				name = value.name,
-				items = value.items or {},
-				robuxPackages = value.robuxPackages,
-				bonusJwt = value.bonusJwt,
-				categoryType = value.categoryType,
-				stableCategoryId = value.stableCategoryId,
-				categoryGroup = value.categoryGroup
+				name = Value.name,
+				items = Value.items or {},
+				robuxPackages = Value.robuxPackages,
+				bonusJwt = Value.bonusJwt,
+				categoryType = Value.categoryType,
+				stableCategoryId = Value.stableCategoryId,
+				categoryGroup = Value.categoryGroup
 			})
 		end
 	end
@@ -320,21 +323,21 @@ local function buildShopData()
 end
 
 return {
-	MOCK_PRODUCT_ITEMS = list,
-	MOCK_GAMEPASS_ITEMS = list1,
+	MOCK_PRODUCT_ITEMS = List,
+	MOCK_GAMEPASS_ITEMS = List1,
 	buildShopItems = function()
-		-- upvalues: list2 (copy)
+		-- upvalues: List2 (copy)
 		local Categories = {}
 		
-		for _, value in ipairs(list2) do
-			if value.name ~= "Home" and value.name ~= "Robux" then
-				local Items = value.items or {}
+		for _, Value in ipairs(List2) do
+			if Value.name ~= "Home" and Value.name ~= "Robux" then
+				local Items = Value.items or {}
 				local Buffer = table.create(#Items)
 				
-				for Id, item in ipairs(Items) do
-					Buffer[Id] = { id = Id, type = item.itemType }
+				for Id, Item in ipairs(Items) do
+					Buffer[Id] = { id = Id, type = Item.itemType }
 				end
-				table.insert(Categories, { id = #Categories + 1, name = value.name, items = Buffer })
+				table.insert(Categories, { id = #Categories + 1, name = Value.name, items = Buffer })
 			end
 		end
 		return { categories = Categories }

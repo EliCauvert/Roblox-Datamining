@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.5ms ]]
+
+local Parent = script.Parent.Parent
 local GuiService = game:GetService("GuiService")
 local GamepadService = game:GetService("GamepadService")
 local Players = game:GetService("Players")
@@ -26,11 +29,11 @@ local AbsFunction = math.abs
 local MaxFunction = math.max
 local MinFunction = math.min
 local SignFunction = math.sign
-local SelectionController = {}
-SelectionController.__index = SelectionController
+local Module = {}
+Module.__index = Module
 
-function SelectionController.new(_inputController, _cursorController, _moveAssistController)
-	-- upvalues: PropertiesModule (copy), SelectionController (copy)
+function Module.new(_inputController, _cursorController, _moveAssistController)
+	-- upvalues: PropertiesModule (copy), Module (copy)
 	return (setmetatable({
 		_isScrolling = false,
 		_selectedObject = nil,
@@ -40,10 +43,10 @@ function SelectionController.new(_inputController, _cursorController, _moveAssis
 		_moveAssistController = _moveAssistController,
 		_selectionRadius = PropertiesModule.SelectionRadius,
 		_scrolled = {}
-	}, SelectionController))
+	}, Module))
 end
 
-function SelectionController:processScrolling(ScrollFrame, Vector, p1): boolean
+function Module:processScrolling(ScrollFrame, Vector, Scale): boolean
 	-- upvalues: PropertiesModule (copy), AbsFunction (copy), CosFunction (copy), SinFunction (copy), MaxFunction (copy), MinFunction (copy), SignFunction (copy)
 	if not ScrollFrame:IsA("ScrollingFrame") then
 		return false
@@ -56,7 +59,7 @@ function SelectionController:processScrolling(ScrollFrame, Vector, p1): boolean
 	end
 	self._scrolled[ScrollFrame] = true
 	local ScrollVector = self._inputController:GetScrollVector()
-	local ScaledScrollingSpeed = PropertiesModule.ScrollingSpeed * p1
+	local ScaledScrollingSpeed = PropertiesModule.ScrollingSpeed * Scale
 	local ScrollingRadius = PropertiesModule.ScrollingRadius
 	local AbsoluteCanvasSize = ScrollFrame.AbsoluteCanvasSize
 	local AbsoluteSize: number = ScrollFrame.AbsoluteSize
@@ -64,12 +67,15 @@ function SelectionController:processScrolling(ScrollFrame, Vector, p1): boolean
 	local IsScrollingDirectionMatch: boolean = AbsoluteSize.X < AbsoluteCanvasSize.X and (ScrollingDirection == Enum.ScrollingDirection.XY or ScrollingDirection == Enum.ScrollingDirection.X)
 	local IsScrollingDirectionMatch1: boolean = AbsoluteSize.Y < AbsoluteCanvasSize.Y and (ScrollingDirection == Enum.ScrollingDirection.XY or ScrollingDirection == Enum.ScrollingDirection.Y)
 	local AbsolutePosition = ScrollFrame.AbsolutePosition
-	local ScaledRotation = ScrollFrame.Rotation / 180 * 3.141592653589793
+	local ScaledRotation = ScrollFrame.Rotation / 180 * math.pi
+	local AbsResult = AbsFunction(ScrollVector.x)
 	
-	if PropertiesModule.ThumbstickDeadzone < AbsFunction(ScrollVector.x) and IsScrollingDirectionMatch then
+	if PropertiesModule.ThumbstickDeadzone < AbsResult and IsScrollingDirectionMatch then
 		ScrollFrame.CanvasPosition += Vector2.new(ScrollVector.x * ScaledScrollingSpeed, 0)
 	end
-	if PropertiesModule.ThumbstickDeadzone < AbsFunction(ScrollVector.y) and IsScrollingDirectionMatch1 then
+	local AbsResult1 = AbsFunction(ScrollVector.y)
+	
+	if PropertiesModule.ThumbstickDeadzone < AbsResult1 and IsScrollingDirectionMatch1 then
 		ScrollFrame.CanvasPosition += Vector2.new(0, ScrollVector.y * ScaledScrollingSpeed)
 	end
 	local _Vector2 = Vector2.new(CosFunction(ScaledRotation), (SinFunction(ScaledRotation)))
@@ -78,14 +84,18 @@ function SelectionController:processScrolling(ScrollFrame, Vector, p1): boolean
 	local DotProductDelta = VectorDelta:Dot(_Vector2) - AbsoluteSize.X / 2
 	local DotProductDelta1 = VectorDelta:Dot(_Vector2_1) - AbsoluteSize.Y / 2
 	local VectorDelta1 = Vector2.new(AbsFunction(DotProductDelta), (AbsFunction(DotProductDelta1))) - AbsoluteSize / 2
+	local Magnitude = Vector2.new(MaxFunction(VectorDelta1.X, 0), (MaxFunction(VectorDelta1.Y, 0))).Magnitude
 	
-	if AbsFunction(MinFunction(MaxFunction(VectorDelta1.X, VectorDelta1.Y), 0) + Vector2.new(MaxFunction(VectorDelta1.X, 0), (MaxFunction(VectorDelta1.Y, 0))).Magnitude) < ScrollingRadius then
+	if AbsFunction(MinFunction(MaxFunction(VectorDelta1.X, VectorDelta1.Y), 0) + Magnitude) < ScrollingRadius then
 		if AbsFunction(VectorDelta1.X) < AbsFunction(VectorDelta1.Y) and IsScrollingDirectionMatch then
 			ScrollFrame.CanvasPosition += Vector2.new(SignFunction(DotProductDelta) * ScaledScrollingSpeed, 0)
 			self._cursorController:SetArrow(SignFunction(DotProductDelta), 0)
 			
 			return true
-		elseif AbsFunction(VectorDelta1.Y) <= AbsFunction(VectorDelta1.X) and IsScrollingDirectionMatch1 then
+		end
+		local AbsResult2 = AbsFunction(VectorDelta1.X)
+		
+		if AbsFunction(VectorDelta1.Y) <= AbsResult2 and IsScrollingDirectionMatch1 then
 			ScrollFrame.CanvasPosition += Vector2.new(0, SignFunction(DotProductDelta1) * ScaledScrollingSpeed)
 			self._cursorController:SetArrow(0, (SignFunction(DotProductDelta1)))
 			
@@ -95,11 +105,11 @@ function SelectionController:processScrolling(ScrollFrame, Vector, p1): boolean
 	return false
 end
 
-function SelectionController:getClosestCandidate(Frames, p1, _, p2, p3, CoreGui)
+function Module:getClosestCandidate(Frames, p1, _, p2, p3, CoreGui)
 	-- upvalues: FFlagVirtualCursorInputSink (copy), GetUsesInputSinkFunction (copy), IsSelectableGuiObjectFunction (copy), GetPointRotatedAroundObjectFunction (copy), IsSinkingGuiObjectFunction (copy), IsCircleContainedInGuiObjectFunction (copy), PropertiesModule (copy)
 	local ClosestCandidate = nil
 	local OccludingCandidate = nil
-	local ClosestDistance = 1e999
+	local ClosestDistance = math.huge
 	
 	if p3 then
 		ClosestCandidate = p3.closestCandidate
@@ -107,30 +117,31 @@ function SelectionController:getClosestCandidate(Frames, p1, _, p2, p3, CoreGui)
 		ClosestDistance = p3.closestDistance
 	end
 	local IsCoreGui = CoreGui ~= nil and CoreGui:IsA("CoreGui")
-	for _, frame in Frames do
-		if self:processScrolling(frame, p1, p2) then
+	
+	for _, Frame in Frames do
+		if self:processScrolling(Frame, p1, p2) then
 			self._isScrolling = true
 			
 			return ClosestCandidate, OccludingCandidate, ClosestDistance
 		end
-		local UsesInputSink = if FFlagVirtualCursorInputSink and CoreGui ~= nil then GetUsesInputSinkFunction(frame, IsCoreGui) else false
+		local UsesInputSink = if FFlagVirtualCursorInputSink and CoreGui ~= nil then GetUsesInputSinkFunction(Frame, IsCoreGui) else false
 		
-		if IsSelectableGuiObjectFunction(frame, if FFlagVirtualCursorInputSink then UsesInputSink else nil) then
-			local AbsolutePosition = frame.AbsolutePosition
-			local NewAbsolutePosition = frame.AbsolutePosition + frame.AbsoluteSize
+		if IsSelectableGuiObjectFunction(Frame, if FFlagVirtualCursorInputSink then UsesInputSink else nil) then
+			local AbsolutePosition = Frame.AbsolutePosition
+			local NewAbsolutePosition = Frame.AbsolutePosition + Frame.AbsoluteSize
 			local SquareRoot = 0
-			local PointRotatedAroundObject = if frame.AbsoluteRotation == 0 then p1 else GetPointRotatedAroundObjectFunction(p1, frame)
+			local PointRotatedAroundObject = if Frame.AbsoluteRotation == 0 then p1 else GetPointRotatedAroundObjectFunction(p1, Frame)
 			
 			if PointRotatedAroundObject.X < AbsolutePosition.X or PointRotatedAroundObject.Y < AbsolutePosition.Y or NewAbsolutePosition.X < PointRotatedAroundObject.X or NewAbsolutePosition.Y < PointRotatedAroundObject.Y then
 				SquareRoot = math.sqrt(math.pow(if PointRotatedAroundObject.X < AbsolutePosition.X then AbsolutePosition.X - PointRotatedAroundObject.X elseif NewAbsolutePosition.X < PointRotatedAroundObject.X then PointRotatedAroundObject.X - NewAbsolutePosition.X else 0, 2) + math.pow(if PointRotatedAroundObject.Y < AbsolutePosition.Y then AbsolutePosition.Y - PointRotatedAroundObject.Y elseif NewAbsolutePosition.Y < PointRotatedAroundObject.Y then PointRotatedAroundObject.Y - NewAbsolutePosition.Y else 0, 2))
 			end
 			if SquareRoot < ClosestDistance or ClosestCandidate == nil then
-				ClosestCandidate = frame
+				ClosestCandidate = Frame
 				ClosestDistance = SquareRoot
 			end
 		end
-		if IsSinkingGuiObjectFunction(frame, if FFlagVirtualCursorInputSink then UsesInputSink else nil) and IsCircleContainedInGuiObjectFunction(p1, PropertiesModule.CursorRadius * PropertiesModule.OcclusionRadiusScale, frame) then
-			OccludingCandidate = frame
+		if IsSinkingGuiObjectFunction(Frame, if FFlagVirtualCursorInputSink then UsesInputSink else nil) and IsCircleContainedInGuiObjectFunction(p1, PropertiesModule.CursorRadius * PropertiesModule.OcclusionRadiusScale, Frame) then
+			OccludingCandidate = Frame
 			
 			return ClosestCandidate, OccludingCandidate, ClosestDistance
 		end
@@ -138,15 +149,15 @@ function SelectionController:getClosestCandidate(Frames, p1, _, p2, p3, CoreGui)
 	return ClosestCandidate, OccludingCandidate, ClosestDistance
 end
 
-function SelectionController:getSizeAdaptiveHoverSpeed(Frame: Frame, SpeedAdjustmentTarget: number, p4, p5): number
+function Module:getSizeAdaptiveHoverSpeed(Frame: Frame, SpeedAdjustmentTarget: number, p4, p5): number
 	-- upvalues: PropertiesModule (copy), MinFunction (copy)
 	local MinResultRatio = MinFunction(Frame.AbsoluteSize.X, Frame.AbsoluteSize.Y) / (PropertiesModule.CursorRadius * 2)
-	local v1 = p5 - p4
+	local A = p5 - p4
 	
-	return SpeedAdjustmentTarget + (1 - SpeedAdjustmentTarget) * (if v1 > 0 then math.clamp((MinResultRatio - p4) / v1, 0, 1) else 1)
+	return SpeedAdjustmentTarget + (1 - SpeedAdjustmentTarget) * (if A > 0 then math.clamp((MinResultRatio - p4) / A, 0, 1) else 1)
 end
 
-function SelectionController:processMoving(p4)
+function Module:processMoving(p4)
 	-- upvalues: GuiService (copy), GamepadService (copy), FFlagEnableVirtualCursorMoveAssist (copy), FIntVirtualCursorMoveAssistLevel (copy), PropertiesModule (copy), GetMaxSpeedFunction (copy), FIntVirtualCursorMoveAssistHoverSpeed (copy), FIntVirtualCursorMoveAssistSpeedSizeMinScale (copy), FIntVirtualCursorMoveAssistSpeedSizeMaxScale (copy), IsScreenSpaceGuiObjectFunction (copy), FIntVirtualCursorMoveAssistSpeedSmoothingTimeMs (copy)
 	local NewScreenResolution = GuiService:GetScreenResolution() + GuiService:GetGuiInset()
 	local MoveVector = self._inputController:GetMoveVector()
@@ -194,7 +205,7 @@ function SelectionController:processMoving(p4)
 	GamepadService:SetGamepadCursorPosition(GamepadCursorPosition)
 end
 
-function SelectionController:getCandidates(Position, Radius)
+function Module:getCandidates(Position, Radius)
 	-- upvalues: Players (copy), CoreGui (copy)
 	local LocalPlayer = Players.LocalPlayer
 	local PlayerGui = if LocalPlayer then LocalPlayer:FindFirstChildOfClass("PlayerGui") else nil
@@ -211,7 +222,7 @@ function SelectionController:getCandidates(Position, Radius)
 	}
 end
 
-function SelectionController:processAncestors(ClosestCandidate, Parent, p4, p5)
+function Module:processAncestors(ClosestCandidate, Parent, p4, p5)
 	local Parent1 = ClosestCandidate.Parent
 	while Parent1 and Parent1 ~= Parent do
 		if self:processScrolling(Parent1, p4, p5) then
@@ -222,38 +233,38 @@ function SelectionController:processAncestors(ClosestCandidate, Parent, p4, p5)
 	end
 end
 
-function SelectionController:processCandidates(GamepadCursorPosition, SelectionRadius, p6)
+function Module:processCandidates(GamepadCursorPosition, SelectionRadius, p6)
 	-- upvalues: GuiService (copy), FFlagVirtualCursorInputSink (copy)
 	local GamepadCursorPositionDelta = GamepadCursorPosition - GuiService:GetGuiInset()
 	local Candidates = self:getCandidates(GamepadCursorPositionDelta, SelectionRadius)
 	local ClosestCandidate = nil
 	local OccludingCandidate = nil
-	local ClosestDistance = 1e999
+	local ClosestDistance = math.huge
 	self._scrolled = {}
 	self._isScrolling = false
 	
-	for _, candidate in ipairs(Candidates) do
-		local v1 = candidate[1]
-		ClosestCandidate, OccludingCandidate, ClosestDistance = self:getClosestCandidate(candidate[2], GamepadCursorPositionDelta, SelectionRadius, p6, {
+	for _, Candidate in ipairs(Candidates) do
+		local v1 = Candidate[1]
+		ClosestCandidate, OccludingCandidate, ClosestDistance = self:getClosestCandidate(Candidate[2], GamepadCursorPositionDelta, SelectionRadius, p6, {
 			closestCandidate = ClosestCandidate,
 			occludingCandidate = OccludingCandidate,
 			closestDistance = ClosestDistance
 		}, if FFlagVirtualCursorInputSink then v1 else nil)
 		
 		if self._isScrolling then
-			return nil, 1e999
+			return nil, math.huge
 		end
 		if ClosestCandidate then
 			self:processAncestors(ClosestCandidate, v1, GamepadCursorPositionDelta, p6)
 		end
 		if self._isScrolling then
-			return nil, 1e999
+			return nil, math.huge
 		end
 		if OccludingCandidate and OccludingCandidate ~= ClosestCandidate then
 			self:processAncestors(OccludingCandidate, v1, GamepadCursorPositionDelta, p6)
 		end
 		if self._isScrolling then
-			return nil, 1e999
+			return nil, math.huge
 		elseif OccludingCandidate then
 			return ClosestCandidate, ClosestDistance
 		end
@@ -261,42 +272,46 @@ function SelectionController:processCandidates(GamepadCursorPosition, SelectionR
 	return ClosestCandidate, ClosestDistance
 end
 
-function SelectionController.getAssistCandidateList(p7, GamepadCursorPosition, MoveAssistRadius)
+function Module:getAssistCandidateList(GamepadCursorPosition, MoveAssistRadius)
 	-- upvalues: GuiService (copy), CoreGui (copy), FFlagVirtualCursorInputSink (copy)
-	local t = {}
+	local T = {}
 	local Guis = {}
 	
-	for _, candidate in p7:getCandidates(GamepadCursorPosition - GuiService:GetGuiInset(), MoveAssistRadius) do
-		for _, Gui in candidate[2] do
+	for _, Candidate in self:getCandidates(GamepadCursorPosition - GuiService:GetGuiInset(), MoveAssistRadius) do
+		for _, Gui in Candidate[2] do
 			if Gui:IsA("GuiObject") then
-				if candidate[1] == CoreGui then
-					table.insert(if FFlagVirtualCursorInputSink then t else Guis, Gui)
+				if Candidate[1] == CoreGui then
+					table.insert(if FFlagVirtualCursorInputSink then T else Guis, Gui)
 				else
 					table.insert(Guis, Gui)
 				end
 			end
 		end
 	end
-	return if FFlagVirtualCursorInputSink then p7:filterAssistCandidates(t, Guis) else p7:DEPRECATED_filterAssistCandidates(Guis)
+	if FFlagVirtualCursorInputSink then
+		return self:filterAssistCandidates(T, Guis)
+	else
+		return self:DEPRECATED_filterAssistCandidates(Guis)
+	end
 end
 
-function SelectionController:filterAssistCandidates(p8, Guis)
+function Module:filterAssistCandidates(p7, Guis)
 	-- upvalues: PropertiesModule (copy), GetUsesInputSinkFunction (copy), IsSelectableGuiObjectFunction (copy), IsCircleContainedInGuiObjectFunction (copy), IsSinkingGuiObjectFunction (copy)
 	local Frames = {}
 	local Frames1 = {}
 	local ScaledCursorRadius = PropertiesModule.CursorRadius * PropertiesModule.OcclusionRadiusScale
 	local Flag = nil
 	
-	for _, value in { p8, Guis } do
-		for _, Frame in value do
-			local UsesInputSink = GetUsesInputSinkFunction(Frame, value == p8)
+	for _, Value in { p7, Guis } do
+		for _, Frame in Value do
+			local UsesInputSink = GetUsesInputSinkFunction(Frame, Value == p7)
 			
 			if IsSelectableGuiObjectFunction(Frame, UsesInputSink) then
 				local NewAbsolutePosition = Frame.AbsolutePosition + Frame.AbsoluteSize * 0.5
 				Flag = false
 				
-				for _, value1 in Frames1 do
-					if value1 ~= Frame and IsCircleContainedInGuiObjectFunction(NewAbsolutePosition, ScaledCursorRadius, value1) then
+				for _, Value1 in Frames1 do
+					if Value1 ~= Frame and IsCircleContainedInGuiObjectFunction(NewAbsolutePosition, ScaledCursorRadius, Value1) then
 						Flag = true
 						break
 					end
@@ -313,39 +328,39 @@ function SelectionController:filterAssistCandidates(p8, Guis)
 	return Frames
 end
 
-function SelectionController:DEPRECATED_filterAssistCandidates(Guis)
+function Module:DEPRECATED_filterAssistCandidates(Guis)
 	-- upvalues: PropertiesModule (copy), IsSelectableGuiObjectFunction (copy), IsCircleContainedInGuiObjectFunction (copy), IsSinkingGuiObjectFunction (copy)
 	local Frames = {}
 	local Frames1 = {}
 	local ScaledCursorRadius = PropertiesModule.CursorRadius * PropertiesModule.OcclusionRadiusScale
 	local Flag = nil
 	
-	for _, gui in Guis do
-		if IsSelectableGuiObjectFunction(gui) then
-			local NewAbsolutePosition = gui.AbsolutePosition + gui.AbsoluteSize * 0.5
+	for _, Gui in Guis do
+		if IsSelectableGuiObjectFunction(Gui) then
+			local NewAbsolutePosition = Gui.AbsolutePosition + Gui.AbsoluteSize * 0.5
 			Flag = false
 			
-			for _, value in Frames1 do
-				if value ~= gui and IsCircleContainedInGuiObjectFunction(NewAbsolutePosition, ScaledCursorRadius, value) then
+			for _, Value in Frames1 do
+				if Value ~= Gui and IsCircleContainedInGuiObjectFunction(NewAbsolutePosition, ScaledCursorRadius, Value) then
 					Flag = true
 					break
 				end
 			end
 			if not Flag then
-				table.insert(Frames, gui)
+				table.insert(Frames, Gui)
 			end
 		end
-		if IsSinkingGuiObjectFunction(gui) then
-			table.insert(Frames1, gui)
+		if IsSinkingGuiObjectFunction(Gui) then
+			table.insert(Frames1, Gui)
 		end
 	end
 	return Frames
 end
 
-function SelectionController:onRenderStep(p9)
+function Module:onRenderStep(p8)
 	-- upvalues: GamepadService (copy), Players (copy), CoreGui (copy), GuiService (copy)
-	self:processMoving(p9)
-	local ProcessCandidatesResult = self:processCandidates(GamepadService:GetGamepadCursorPosition(), self._selectionRadius, p9)
+	self:processMoving(p8)
+	local ProcessCandidatesResult = self:processCandidates(GamepadService:GetGamepadCursorPosition(), self._selectionRadius, p8)
 	
 	if ProcessCandidatesResult ~= self._selectedObject then
 		local LocalPlayer = Players.LocalPlayer
@@ -370,4 +385,4 @@ function SelectionController:onRenderStep(p9)
 	end
 end
 
-return SelectionController
+return Module

@@ -1,4 +1,7 @@
-﻿local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
 local Parent = OnPlatformSurveys.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -67,12 +70,18 @@ return ReactModule.memo(function(p1)
 	end, { Phase, ErrorType, DismissFunction })
 	
 	if Phase == PhaseModule.Closed then
-		return if UseRefResult.current then if FFlagInlineSurveyEnhancements then ReactModule.createElement(SurfaceWrapperModule, {
-			isOpen = false,
-			children = nil,
-			surface = SurfaceModule.Modal,
-			onClose = noop
-		}) else ReactModule.createElement(SurveyModalModule, { isOpen = false, children = nil, onClose = noop }) else nil
+		if not UseRefResult.current then
+			return nil
+		elseif FFlagInlineSurveyEnhancements then
+			return ReactModule.createElement(SurfaceWrapperModule, {
+				isOpen = false,
+				children = nil,
+				surface = SurfaceModule.Modal,
+				onClose = noop
+			})
+		else
+			return ReactModule.createElement(SurveyModalModule, { isOpen = false, children = nil, onClose = noop })
+		end
 	elseif Phase == PhaseModule.Loading or Phase == PhaseModule.Error and UseInlineSurveyFlowModuleResult.state.errorType == "fetch" then
 		return nil
 	else

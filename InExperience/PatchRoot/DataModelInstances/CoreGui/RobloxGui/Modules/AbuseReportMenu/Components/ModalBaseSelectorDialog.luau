@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local UseTokensFunction = require(CorePackages.Packages.Foundation).Hooks.useTokens
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local ReactModule = require(CorePackages.Packages.React)
@@ -18,8 +21,9 @@ local CoreScriptsRootProvider = require(CorePackages.Workspace.Packages.CoreScri
 local FocusNavigationUtilsModule = require(CorePackages.Workspace.Packages.FocusNavigationUtils)
 local FocusRoot = FocusNavigationUtilsModule.FocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
+local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local GetFFlagModalSelectorCloseButtonModule = require(script:FindFirstAncestor("AbuseReportMenu").Flags.GetFFlagModalSelectorCloseButton)
-local GetFFlagLuaAppEnableOpenTypeSupportFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagLuaAppEnableOpenTypeSupport
+local GetFFlagLuaAppEnableOpenTypeSupportFunction = SharedFlagsModule.GetFFlagLuaAppEnableOpenTypeSupport
 local IsInExperienceUIVREnabled = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
 local ResponsiveModule = nil
 local UIManager = nil
@@ -37,7 +41,14 @@ local function ModalBaseSelectorDialog(p1)
 	local UseStyleResult = UseStyleFunction()
 	local Theme = UseStyleResult.Theme
 	local Size1000 = UseStyleResult.Tokens.Size.Size_1000
-	local Smallest: number = if IsInExperienceUIVREnabled then math.min(#p1.cellData * UseTokensResult.Size.Size_1000, (if ResponsiveModule.useIsSpatial() then UIManager.getInstance():getPanelObject(PanelType.MoreMenu).AbsoluteSize.Y else p1.viewportHeight) - 80 - 24) else math.min(#p1.cellData * UseTokensResult.Size.Size_1000, p1.viewportHeight - 80 - 24)
+	local Smallest = nil
+	
+	if IsInExperienceUIVREnabled then
+		local Y = if ResponsiveModule.useIsSpatial() then UIManager.getInstance():getPanelObject(PanelType.MoreMenu).AbsoluteSize.Y else p1.viewportHeight
+		Smallest = math.min(#p1.cellData * UseTokensResult.Size.Size_1000, Y - 80 - 24)
+	else
+		Smallest = math.min(#p1.cellData * UseTokensResult.Size.Size_1000, p1.viewportHeight - 80 - 24)
+	end
 	local YOffset = Smallest + 24
 	local Offset = 0
 	local YOffset1 = 0

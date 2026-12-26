@@ -1,4 +1,7 @@
-﻿local MapCatalogDiscountInfoToPriceDiscountDetailsModule = require(script:FindFirstAncestor("PurchasePrompt").Utils.mapCatalogDiscountInfoToPriceDiscountDetails)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local MapCatalogDiscountInfoToPriceDiscountDetailsModule = require(script:FindFirstAncestor("PurchasePrompt").Utils.mapCatalogDiscountInfoToPriceDiscountDetails)
 
 return function(p1, p2, CollectibleItemInstanceId, Days)
 	-- upvalues: MapCatalogDiscountInfoToPriceDiscountDetailsModule (copy)
@@ -6,9 +9,9 @@ return function(p1, p2, CollectibleItemInstanceId, Days)
 		local LowestResalePrice = nil
 		
 		if p2 ~= nil and p2.data ~= nil then
-			for _, entry in ipairs(p2.data) do
-				if entry.collectibleItemInstanceId == CollectibleItemInstanceId then
-					LowestResalePrice = entry.price
+			for _, Entry in ipairs(p2.data) do
+				if Entry.collectibleItemInstanceId == CollectibleItemInstanceId then
+					LowestResalePrice = Entry.price
 					break
 				end
 			end
@@ -26,13 +29,13 @@ return function(p1, p2, CollectibleItemInstanceId, Days)
 		end
 	elseif Days and Days ~= 0 then
 		if p1 ~= nil and p1.timedOptions then
-			for _, timedOption in ipairs(p1.timedOptions) do
-				if timedOption.days == Days then
+			for _, TimedOption in ipairs(p1.timedOptions) do
+				if TimedOption.days == Days then
 					return {
-						refreshedExpectedPrice = timedOption.price,
-						PriceInRobux = timedOption.price,
-						UserBasePriceInRobux = if timedOption.discountInformation and timedOption.discountInformation.originalPrice then timedOption.discountInformation.originalPrice else timedOption.price,
-						PriceDiscountDetails = MapCatalogDiscountInfoToPriceDiscountDetailsModule(timedOption.discountInformation)
+						refreshedExpectedPrice = TimedOption.price,
+						PriceInRobux = TimedOption.price,
+						UserBasePriceInRobux = if TimedOption.discountInformation and TimedOption.discountInformation.originalPrice then TimedOption.discountInformation.originalPrice else TimedOption.price,
+						PriceDiscountDetails = MapCatalogDiscountInfoToPriceDiscountDetailsModule(TimedOption.discountInformation)
 					}
 				end
 			end

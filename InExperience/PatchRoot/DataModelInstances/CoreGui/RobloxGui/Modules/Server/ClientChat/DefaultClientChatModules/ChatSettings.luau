@@ -1,6 +1,9 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Players = game:GetService("Players")
 local ChatConstantsModule = require(script.Parent:WaitForChild("ChatConstants"))
-local config = {
+local Data = {
 	WindowDraggable = false,
 	WindowResizable = false,
 	ShowChannelsBar = false,
@@ -69,17 +72,17 @@ local config = {
 	WhisperByDisplayName = true
 }
 local BindableEvent = Instance.new("BindableEvent")
-local self = setmetatable({}, {
+local Meta = setmetatable({}, {
 	__index = function(_, p1)
-		-- upvalues: config (copy)
-		return config[p1]
+		-- upvalues: Data (copy)
+		return Data[p1]
 	end,
 	__newindex = function(_, Key, p1)
-		-- upvalues: config (copy), BindableEvent (copy)
-		config[Key] = p1
+		-- upvalues: Data (copy), BindableEvent (copy)
+		Data[Key] = p1
 		BindableEvent:Fire(Key, p1)
 	end
 })
-rawset(self, "SettingsChanged", BindableEvent.Event)
+rawset(Meta, "SettingsChanged", BindableEvent.Event)
 
-return self
+return Meta

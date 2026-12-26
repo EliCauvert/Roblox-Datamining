@@ -1,13 +1,17 @@
-﻿local Chrome = script:FindFirstAncestor("Chrome")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local ServiceModule = require(Chrome.Service)
+local ChromeUtilsModule = require(Chrome.ChromeShared.Service.ChromeUtils)
 local VideoCaptureService = game:GetService("VideoCaptureService")
 local FaceAnimatorService = game:GetService("FaceAnimatorService")
 local SocialService = game:GetService("SocialService")
 local StarterGui = game:GetService("StarterGui")
 local CommonIconModule = require(Chrome.Integrations.CommonIcon)
-local MappedSignal = require(Chrome.ChromeShared.Service.ChromeUtils).MappedSignal
+local MappedSignal = ChromeUtilsModule.MappedSignal
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local ConstantsModule = require(RobloxGui.Modules.TopBar.Constants)
 local ApplyDisplayScaleResult = ConstantsModule.ApplyDisplayScale(ConstantsModule.TopBarHeight)
@@ -28,16 +32,17 @@ local FaceChatUtilsModule = require(SelfieView.Utils.FaceChatUtils)
 local SizingUtilsModule = require(SelfieView.Utils.SizingUtils)
 local SelfieViewPolicyModule = require(SelfieView.Utils.SelfieViewPolicy)
 local AvailabilitySignalState = require(Chrome.ChromeShared.Service.ChromeUtils).AvailabilitySignalState
+local WindowSizeSignalModule = require(Chrome.ChromeShared.Service.WindowSizeSignal)
 local UnibarStyle = require(CorePackages.Workspace.Packages.Chrome).UnibarStyle
 local ViewportUtilModule = require(Chrome.ChromeShared.Service.ViewportUtil)
 local Size = SizingUtilsModule.getSize(ViewportUtilModule.screenSize:get(), false)
-local NewResult = require(Chrome.ChromeShared.Service.WindowSizeSignal).new(Size.X, Size.Y)
+local NewWindowSizeSignal = WindowSizeSignalModule.new(Size.X, Size.Y)
 local ConstantsModule1 = require(Chrome.ChromeShared.Unibar.Constants)
 local FFlagSelfieViewUseExtractedModulesModule = require(RobloxGui.Modules.Flags.FFlagSelfieViewUseExtractedModules)
 local GetSelfieViewAvailabilityModule = require(SelfieView.Utils.getSelfieViewAvailability)
 local GetSelfViewCornerPositionModule = require(SelfieView.Utils.getSelfViewCornerPosition)
-local NewResult1 = require(RobloxGui.Modules.SelfView.Analytics).new()
-local SELFIEVIEWID = ConstantsModule1.SELFIE_VIEW_ID
+local NewResult = require(RobloxGui.Modules.SelfView.Analytics).new()
+local SelfieViewId = ConstantsModule1.SELFIE_VIEW_ID
 local CloudClientService = if FFlagUseUIOverlayForCloudPlay and FFlagAllowGrayUnsupportedFeatures then InExperienceCloudPlayModule.getCloudClientService() else nil
 local IsCloudClient = CloudClientService ~= nil and CloudClientService.IsCloudClient
 
@@ -47,8 +52,8 @@ local function showUnsupportedSnackbar()
 end
 
 local NewMappedSignal = MappedSignal.new(ServiceModule:onIntegrationStatusChanged(), function()
-	-- upvalues: ServiceModule (copy), SELFIEVIEWID (copy)
-	return ServiceModule:isWindowOpen(SELFIEVIEWID)
+	-- upvalues: ServiceModule (copy), SelfieViewId (copy)
+	return ServiceModule:isWindowOpen(SelfieViewId)
 end)
 local Connection = nil
 local Connection1 = nil
@@ -57,49 +62,49 @@ local RegisterResult = ServiceModule:register({
 	windowDefaultOpen = false,
 	draggable = true,
 	cachePosition = true,
-	id = SELFIEVIEWID,
+	id = SelfieViewId,
 	sideSheetPlacement = SideSheetPlacement.BelowFold,
 	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
-	windowSize = NewResult,
+	windowSize = NewWindowSizeSignal,
 	initialAvailability = AvailabilitySignalState.Unavailable,
 	persistWindowState = not IsCloudClient,
 	activated = function()
-		-- upvalues: ServiceModule (copy), SELFIEVIEWID (copy)
-		ServiceModule:toggleWindow(SELFIEVIEWID)
+		-- upvalues: ServiceModule (copy), SelfieViewId (copy)
+		ServiceModule:toggleWindow(SelfieViewId)
 	end,
 	disabledActivated = if IsCloudClient then showUnsupportedSnackbar else nil,
 	isActivated = NewMappedSignal,
 	isDisabled = if IsCloudClient then true else nil,
 	components = {
 		Icon = function(_)
-			-- upvalues: FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule1 (copy), ReactModule (copy), CommonIconModule (copy), NewMappedSignal (copy), Module (copy), ServiceModule (copy), SELFIEVIEWID (copy)
-			local ICONSIZE = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_SIZE else ConstantsModule1.ICON_SIZE
+			-- upvalues: FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule1 (copy), ReactModule (copy), CommonIconModule (copy), NewMappedSignal (copy), Module (copy), ServiceModule (copy), SelfieViewId (copy)
+			local IconSize = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_SIZE else ConstantsModule1.ICON_SIZE
 			
 			return ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
-				Size = UDim2.new(0, ICONSIZE, 0, ICONSIZE)
+				Size = UDim2.new(0, IconSize, 0, IconSize)
 			}, {
 				CommonIconModule("icons/controls/selfieOff", "icons/controls/selfie", NewMappedSignal),
-				CameraStatusDot = if Module.useCameraOn() and not ServiceModule:isWindowOpen(SELFIEVIEWID) then ReactModule.createElement(Module.CameraStatusDot, { ZIndex = 2, Position = UDim2.fromScale(0.8, 0.7) }) else nil
+				CameraStatusDot = if Module.useCameraOn() and not ServiceModule:isWindowOpen(SelfieViewId) then ReactModule.createElement(Module.CameraStatusDot, { ZIndex = 2, Position = UDim2.fromScale(0.8, 0.7) }) else nil
 			}, {})
 		end,
 		Window = function(_)
-			-- upvalues: ServiceModule (copy), SELFIEVIEWID (copy), ReactModule (copy), Module (copy), NewResult (copy)
-			local DragConnectionResult = ServiceModule:dragConnection(SELFIEVIEWID)
+			-- upvalues: ServiceModule (copy), SelfieViewId (copy), ReactModule (copy), Module (copy), NewWindowSizeSignal (copy)
+			local DragConnectionResult = ServiceModule:dragConnection(SelfieViewId)
 			
 			return ReactModule.createElement(Module.Window, {
-				id = SELFIEVIEWID,
-				windowSize = NewResult,
+				id = SelfieViewId,
+				windowSize = NewWindowSizeSignal,
 				isDraggedOut = DragConnectionResult ~= nil and DragConnectionResult.connection ~= nil
 			}, {})
 		end
 	}
 })
 ViewportUtilModule.screenSize:connect(function(p1)
-	-- upvalues: ServiceModule (copy), SELFIEVIEWID (copy), SizingUtilsModule (copy), NewResult (copy)
-	if not ServiceModule:isWindowOpen(SELFIEVIEWID) then
-		local Size = SizingUtilsModule.getSize(p1, NewResult:getIsLarge())
-		NewResult:requestSize(Size.X, Size.Y)
+	-- upvalues: ServiceModule (copy), SelfieViewId (copy), SizingUtilsModule (copy), NewWindowSizeSignal (copy)
+	if not ServiceModule:isWindowOpen(SelfieViewId) then
+		local Size = SizingUtilsModule.getSize(p1, NewWindowSizeSignal:getIsLarge())
+		NewWindowSizeSignal:requestSize(Size.X, Size.Y)
 	end
 end, true)
 
@@ -120,43 +125,33 @@ local function Callback()
 			permissions = if FFlagChromeSelfViewIgnoreCoreGuiModule or CoreGuiEnabled then if IsCloudClient then nil else FaceChatUtilsModule.getPermissions() else nil
 		}) == "available" then
 			RegisterResult.availability:available()
-			
-			return
 		else
 			RegisterResult.availability:unavailable()
-			
-			return
 		end
 	elseif not GetFFlagChromeSelfViewIgnoreCoreGuiModule() and not CoreGuiEnabled then
 		if FaceChatUtilsModule.isCameraOn() then
 			FaceChatUtilsModule.toggleVideoAnimation()
 		end
 		RegisterResult.availability:unavailable()
-		
-		return
 	elseif IsCloudClient then
 		RegisterResult.availability:available()
-		
-		return
 	else
 		local Permissions = FaceChatUtilsModule.getPermissions()
 		local UserCamEligible = Permissions.userCamEligible or Permissions.userMicEligible
 		
 		if (Permissions.placeCamEnabled or Permissions.placeMicEnabled) and UserCamEligible then
 			RegisterResult.availability:available()
-			
-			return
 		else
 			RegisterResult.availability:unavailable()
 		end
 	end
 end
 
-local function _()
-	-- upvalues: FaceChatUtilsModule (copy), NewResult1 (copy)
+local function v50() --[[ Line: 196 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: FaceChatUtilsModule (copy), NewResult (copy)
 	local Permissions = FaceChatUtilsModule.getPermissions()
-	NewResult1:reportExperienceSettings(true, Permissions.placeCamEnabled, Permissions.placeMicEnabled)
-	NewResult1:reportUserAccountSettings(Permissions.userCamEnabled, Permissions.userMicEnabled)
+	NewResult:reportExperienceSettings(true, Permissions.placeCamEnabled, Permissions.placeMicEnabled)
+	NewResult:reportUserAccountSettings(Permissions.userCamEnabled, Permissions.userMicEnabled)
 end
 
 if FFlagEnableConsoleExpControls and not IsCloudClient then
@@ -173,9 +168,7 @@ if game:GetEngineFeature("VideoCaptureService") then
 	VideoCaptureService.DevicesChanged:Connect(Callback)
 	FaceAnimatorService:GetPropertyChangedSignal("VideoAnimationEnabled"):Connect(Callback)
 	FaceAnimatorService:GetPropertyChangedSignal("AudioAnimationEnabled"):Connect(Callback)
-	local Permissions = FaceChatUtilsModule.getPermissions()
-	NewResult1:reportExperienceSettings(true, Permissions.placeCamEnabled, Permissions.placeMicEnabled)
-	NewResult1:reportUserAccountSettings(Permissions.userCamEnabled, Permissions.userMicEnabled)
+	v50()
 end
 StarterGui.CoreGuiChangedSignal:Connect(Callback)
 
@@ -187,12 +180,12 @@ if game:GetEngineFeature("EnableSelfViewToggleApi") then
 		Connection1:Disconnect()
 	end
 	local _ = SocialService.SelfViewVisible:Connect(function(SelfViewPosition)
-		-- upvalues: IsCloudClient (copy), ConstantsModule (copy), ServiceModule (copy), SELFIEVIEWID (copy), NewResult (copy), ViewportUtilModule (copy), FFlagSelfieViewUseExtractedModulesModule (copy), GetSelfViewCornerPositionModule (copy), ApplyDisplayScaleResult (copy), ConstantsModule1 (copy)
+		-- upvalues: IsCloudClient (copy), ConstantsModule (copy), ServiceModule (copy), SelfieViewId (copy), NewWindowSizeSignal (copy), ViewportUtilModule (copy), FFlagSelfieViewUseExtractedModulesModule (copy), GetSelfViewCornerPositionModule (copy), ApplyDisplayScaleResult (copy), ConstantsModule1 (copy)
 		if IsCloudClient then return end
 		local ApplyDisplayScaleResult1 = ConstantsModule.ApplyDisplayScale(ConstantsModule.ScreenSideOffset)
 		
-		if not ServiceModule:isWindowOpen(SELFIEVIEWID) then
-			local GetResult = NewResult:get()
+		if not ServiceModule:isWindowOpen(SelfieViewId) then
+			local GetResult = NewWindowSizeSignal:get()
 			local GetResult1 = ViewportUtilModule.screenSize:get()
 			local SelfViewCornerPositionModule = if FFlagSelfieViewUseExtractedModulesModule then GetSelfViewCornerPositionModule(SelfViewPosition, {
 				screenSize = GetResult1,
@@ -201,17 +194,17 @@ if game:GetEngineFeature("EnableSelfViewToggleApi") then
 				screenSideOffset = ApplyDisplayScaleResult1,
 				windowPadding = ConstantsModule1.WINDOW_DEFAULT_PADDING
 			}) elseif SelfViewPosition == Enum.SelfViewPosition.TopLeft then UDim2.fromOffset(ApplyDisplayScaleResult1, ConstantsModule1.WINDOW_DEFAULT_PADDING) elseif SelfViewPosition == Enum.SelfViewPosition.TopRight then UDim2.fromOffset(GetResult1.X - (GetResult.X.Offset + ApplyDisplayScaleResult1), ConstantsModule1.WINDOW_DEFAULT_PADDING) elseif SelfViewPosition == Enum.SelfViewPosition.BottomLeft then UDim2.fromOffset(ApplyDisplayScaleResult1, GetResult1.Y - (ApplyDisplayScaleResult + GetResult.Y.Offset + ConstantsModule1.WINDOW_DEFAULT_PADDING)) elseif SelfViewPosition == Enum.SelfViewPosition.BottomRight then UDim2.fromOffset(GetResult1.X - (GetResult.X.Offset + ApplyDisplayScaleResult1), GetResult1.Y - (ApplyDisplayScaleResult + GetResult.Y.Offset + ConstantsModule1.WINDOW_DEFAULT_PADDING)) else nil
-			ServiceModule:toggleWindow(SELFIEVIEWID)
+			ServiceModule:toggleWindow(SelfieViewId)
 			
 			if SelfViewCornerPositionModule then
-				ServiceModule:updateWindowPosition(SELFIEVIEWID, SelfViewCornerPositionModule)
+				ServiceModule:updateWindowPosition(SelfieViewId, SelfViewCornerPositionModule)
 			end
 		end
 	end)
 	local _ = SocialService.SelfViewHidden:Connect(function()
-		-- upvalues: ServiceModule (copy), SELFIEVIEWID (copy)
-		if ServiceModule:isWindowOpen(SELFIEVIEWID) then
-			ServiceModule:toggleWindow(SELFIEVIEWID)
+		-- upvalues: ServiceModule (copy), SelfieViewId (copy)
+		if ServiceModule:isWindowOpen(SelfieViewId) then
+			ServiceModule:toggleWindow(SelfieViewId)
 		end
 	end)
 end

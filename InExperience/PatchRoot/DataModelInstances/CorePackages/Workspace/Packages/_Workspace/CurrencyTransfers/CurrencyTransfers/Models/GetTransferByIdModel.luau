@@ -1,22 +1,26 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
-local _ = require(CurrencyTransfers.types)
-local TModule = require(CurrencyTransfers.Parent.t)
-local GetTransferByIdModelModule = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
 
-function GetTransferByIdModelModule.new(p1)
-	-- upvalues: GetTransferByIdModelModule (copy)
-	assert(GetTransferByIdModelModule.isValid(p1))
-	GetTransferByIdModelModule.__index = GetTransferByIdModelModule
-	setmetatable(p1, GetTransferByIdModelModule)
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+local Parent = CurrencyTransfers.Parent
+local _ = require(CurrencyTransfers.types)
+local TModule = require(Parent.t)
+local Module = {}
+
+function Module.new(p1)
+	-- upvalues: Module (copy)
+	assert(Module.isValid(p1))
+	Module.__index = Module
+	setmetatable(p1, Module)
 	
 	return p1
 end
 
-function GetTransferByIdModelModule.mock(p1)
-	-- upvalues: CurrencyTransfers (copy), GetTransferByIdModelModule (copy)
+function Module.mock(p1)
+	-- upvalues: CurrencyTransfers (copy), Module (copy)
 	local TransferStatusModule = require(CurrencyTransfers.Enums.TransferStatus)
 	
-	return (GetTransferByIdModelModule.new({
+	return (Module.new({
 		transfer = (p1 or {}).transfer or {
 			transferId = 123456,
 			transferAmount = 100,
@@ -66,16 +70,16 @@ local function formatRobuxTransfer(Transfer)
 	}
 end
 
-function GetTransferByIdModelModule.format(p1)
-	-- upvalues: GetTransferByIdModelModule (copy), formatRobuxTransfer (copy)
+function Module.format(p1)
+	-- upvalues: Module (copy), formatRobuxTransfer (copy)
 	local Transfer = p1.transfer
 	
 	if not Transfer then
 		error("GetTransferByIdModel.format: transfer is missing from response")
 	end
-	return (GetTransferByIdModelModule.new({ transfer = formatRobuxTransfer(Transfer) }))
+	return (Module.new({ transfer = formatRobuxTransfer(Transfer) }))
 end
 
-GetTransferByIdModelModule.isValid = TModule.strictInterface({ transfer = TModule.table })
+Module.isValid = TModule.strictInterface({ transfer = TModule.table })
 
-return GetTransferByIdModelModule
+return Module

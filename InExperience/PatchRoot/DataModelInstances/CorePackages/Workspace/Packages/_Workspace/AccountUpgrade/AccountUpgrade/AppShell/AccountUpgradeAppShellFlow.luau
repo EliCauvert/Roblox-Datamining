@@ -1,4 +1,7 @@
-﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local ReactModule = require(AccountUpgrade.Parent.React)
 local _ = require(AccountUpgrade.AccountUpgradeFlow)
 local AccountUpgradeContainerModule = require(AccountUpgrade.Components.AccountUpgradeContainer)

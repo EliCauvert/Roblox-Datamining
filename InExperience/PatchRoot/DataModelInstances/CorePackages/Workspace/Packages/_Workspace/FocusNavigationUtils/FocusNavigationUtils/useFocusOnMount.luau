@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local Parent = script:FindFirstAncestor("FocusNavigationUtils").Parent
 local ReactModule = require(Parent.React)
 local UseFocusGuiObjectFunction = require(Parent.ReactFocusNavigation).useFocusGuiObject
@@ -29,8 +32,6 @@ return function(Callback, p1)
 		end
 		if Gui:IsA("GuiObject") then
 			UseStateResult2(Gui)
-			
-			return
 		else
 			warn("useFocusOnMount: ref is not a GuiObject")
 		end

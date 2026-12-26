@@ -1,4 +1,7 @@
-﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 22.7ms ]]
+
+local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local ReactIsModule = require(Parent.ReactIs)
@@ -21,35 +24,43 @@ local UseAutocompleteSourcesModule = require(ChatUIPrimitives.universal.Autocomp
 local ExpressionTrayViewModule = require(ChatUIPrimitives.Components.ExpressionTray.ExpressionTrayView)
 local UseExpressionTrayModule = require(ChatUIPrimitives.Hooks.useExpressionTray)
 
-local function _(p1)
+local function getPlaceholderText(Props) --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: FFlagExpChatHidePlaceholderUnderOverlayModule (copy)
-	return if FFlagExpChatHidePlaceholderUnderOverlayModule and p1.centerOverlay ~= nil and p1.centerOverlayTextHidden then "" else p1.placeholderText or ""
+	return if FFlagExpChatHidePlaceholderUnderOverlayModule and Props.centerOverlay ~= nil and Props.centerOverlayTextHidden then "" else Props.placeholderText or ""
 end
 
-local _ = function(p1: number, p2): number
-	return p1 + p2 * (1 - p1)
+local function fade(Transparency: number, TransparencyValue): number --[[ Line: 48 | Recovered 7 calls inlined by the compiler ]]
+	return Transparency + TransparencyValue * (1 - Transparency)
 end
 
-local function deriveTransparency(p1: number, TransparencyValue)
-	-- upvalues: ReactIsModule (copy)
-	return if ReactIsModule.isBinding(TransparencyValue) then TransparencyValue:map(function(p2): number
-		-- upvalues: p1 (copy)
-		return p1 + p2 * (1 - p1)
-	end) else p1 + TransparencyValue * (1 - p1)
+local function deriveTransparency(A: number, TransparencyValue)
+	-- upvalues: ReactIsModule (copy), fade (copy)
+	if ReactIsModule.isBinding(TransparencyValue) then
+		return TransparencyValue:map(function(p1): number
+			-- upvalues: A (copy), fade (upval)
+			return fade(A, p1)
+		end)
+	else
+		return fade(A, TransparencyValue)
+	end
 end
 
-local function deriveBackgroundStyle(SurfaceColor, p1: number, TransparencyValue)
-	-- upvalues: ReactIsModule (copy)
-	return if ReactIsModule.isBinding(TransparencyValue) then TransparencyValue:map(function(p2)
-		-- upvalues: SurfaceColor (copy), p1 (copy)
-		return { Color3 = SurfaceColor, Transparency = p1 + p2 * (1 - p1) }
-	end) else {
-		Color3 = SurfaceColor,
-		Transparency = p1 + TransparencyValue * (1 - p1)
-	}
+local function deriveBackgroundStyle(SurfaceColor, A: number, TransparencyValue)
+	-- upvalues: ReactIsModule (copy), fade (copy)
+	if ReactIsModule.isBinding(TransparencyValue) then
+		return TransparencyValue:map(function(p1)
+			-- upvalues: SurfaceColor (copy), A (copy), fade (upval)
+			return { Color3 = SurfaceColor, Transparency = fade(A, p1) }
+		end)
+	else
+		return {
+			Color3 = SurfaceColor,
+			Transparency = fade(A, TransparencyValue)
+		}
+	end
 end
 
-local _ = function(Tbl, Variant)
+local function withVariant(Tbl, Variant) --[[ Line: 82 | Recovered 2 calls inlined by the compiler ]]
 	local Copy = table.clone(Tbl)
 	Copy.variant = Variant
 	
@@ -101,7 +112,7 @@ local function renderSendButton(p1)
 end
 
 local function renderLegacy(p1)
-	-- upvalues: ReactModule (copy), FoundationModule (copy), renderDropdown (copy), deriveBackgroundStyle (copy), ReactIsModule (copy), renderSideChip (copy), NormalizeFontFaceFunction (copy), FFlagExpChatHidePlaceholderUnderOverlayModule (copy), renderSendButton (copy)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), renderDropdown (copy), deriveBackgroundStyle (copy), ReactIsModule (copy), renderSideChip (copy), NormalizeFontFaceFunction (copy), FFlagExpChatHidePlaceholderUnderOverlayModule (copy), renderSendButton (copy), fade (copy), getPlaceholderText (copy)
 	local Tokens = p1.tokens
 	local Props = p1.props
 	local TextSize = Props.textSize or Tokens.Typography.CaptionMedium.FontSize
@@ -111,24 +122,24 @@ local function renderLegacy(p1)
 	local NewSendButtonContainerWidth: number = if NoHasPrimary or HasPrimary then p1.sendButtonContainerWidth + 6 else 0
 	local CreateElementFunction2 = ReactModule.createElement
 	local View = FoundationModule.View
-	local config = {
+	local Data = {
 		tag = "auto-y",
 		Size = UDim2.new(1, 0, 0, 0),
 		ref = p1.barContainerRef
 	}
-	local config1 = {
+	local Data1 = {
 		Dropdown = renderDropdown(p1),
 		TrayOverlay = p1.trayOverlay
 	}
 	local CreateElementFunction5 = ReactModule.createElement
 	local View1 = FoundationModule.View
-	local config2 = { tag = "auto-y", Size = UDim2.fromScale(1, 0) }
-	local t = {}
+	local Config = { tag = "auto-y", Size = UDim2.fromScale(1, 0) }
+	local T = {}
 	local CreateElementFunction = ReactModule.createElement
 	local View2 = FoundationModule.View
 	local Transparency: number = Tokens.Color.Stroke.Default.Transparency
 	local TransparencyValue = p1.transparencyValue
-	local config3 = {
+	local Data2 = {
 		LayoutOrder = 2,
 		cornerRadius = UDim.new(0, 20),
 		AutomaticSize = Enum.AutomaticSize.Y,
@@ -138,12 +149,12 @@ local function renderLegacy(p1)
 			Color = Tokens.Color.Stroke.Default.Color3,
 			Transparency = if ReactIsModule.isBinding(TransparencyValue) then TransparencyValue:map(function(p2): number
 				-- upvalues: Transparency (copy)
-				return Transparency + p2 * (1 - Transparency)
-			end) else Transparency + TransparencyValue * (1 - Transparency)
+				return fade(Transparency, p2)
+			end) else fade(Transparency, TransparencyValue)
 		},
 		padding = { right = UDim.new(0, 2) }
 	}
-	local config4 = {
+	local Data3 = {
 		CustomDisabledContent = if p1.shouldReplaceDisabledContent then Props.disabledOverlay else nil,
 		LeadingActionContainer = if p1.showLeadingAction then ReactModule.createElement(FoundationModule.View, {
 			tag = "position-top-left",
@@ -163,7 +174,7 @@ local function renderLegacy(p1)
 	else
 		local CreateElementFunction6 = ReactModule.createElement
 		local View3 = FoundationModule.View
-		local config5 = {
+		local Data4 = {
 			tag = "auto-y",
 			Position = UDim2.fromOffset(XOffset, 0),
 			Size = UDim2.new(1, -(XOffset + NewSendButtonContainerWidth), 0, 0),
@@ -174,7 +185,7 @@ local function renderLegacy(p1)
 				right = UDim.new(0, 10)
 			}
 		}
-		local config6 = {
+		local Data5 = {
 			SideChip = renderSideChip(p1),
 			CenterOverlay = Props.centerOverlay
 		}
@@ -194,10 +205,10 @@ local function renderLegacy(p1)
 			local MapResult = nil
 			
 			if ReactIsModule.isBinding(TransparencyValue1) then
-				local v1 = 0.5
+				local A = 0.5
 				MapResult = TransparencyValue1:map(function(p2): number
-					-- upvalues: v1 (copy)
-					return v1 + p2 * (1 - v1)
+					-- upvalues: A (copy)
+					return fade(A, p2)
 				end)
 			else
 				MapResult = TransparencyValue1 * 0.5 + 0.5
@@ -205,19 +216,19 @@ local function renderLegacy(p1)
 			Label.TextTransparency = MapResult
 			DisabledLabel = CreateElementFunction1(Text, Label)
 		end
-		config6.DisabledLabel = DisabledLabel
+		Data5.DisabledLabel = DisabledLabel
 		local TextBoxContainer = nil
 		
 		if p1.canChat then
 			local CreateElementFunction4 = ReactModule.createElement
 			local View4 = FoundationModule.View
-			local config7 = {
+			local Data6 = {
 				tag = "position-top-right anchor-top-right auto-y",
 				Size = p1.reserveSize
 			}
-			local t1 = {}
+			local T1 = {}
 			local CreateElementFunction3 = ReactModule.createElement
-			local v2 = "TextBox"
+			local Str = "TextBox"
 			local Label = {
 				AnchorPoint = Vector2.new(0, 0),
 				AutomaticSize = Enum.AutomaticSize.XY,
@@ -225,7 +236,7 @@ local function renderLegacy(p1)
 				ClearTextOnFocus = false,
 				MaxVisibleGraphemes = Props.maximumCharacterLimit or -1,
 				FontFace = Props.fontFace or NormalizeFontFaceFunction(Tokens.Typography.CaptionMedium.Font),
-				PlaceholderText = if FFlagExpChatHidePlaceholderUnderOverlayModule and Props.centerOverlay ~= nil and Props.centerOverlayTextHidden then "" else Props.placeholderText or "",
+				PlaceholderText = getPlaceholderText(Props),
 				PlaceholderColor3 = p1.placeholderColor,
 				Size = UDim2.fromScale(1, 0),
 				Text = Props.defaultValue or "",
@@ -238,10 +249,10 @@ local function renderLegacy(p1)
 				local TransparencyValue2: number = p1.transparencyValue
 				
 				if ReactIsModule.isBinding(TransparencyValue2) then
-					local v3 = 0
+					local B = 0
 					MapResult = TransparencyValue2:map(function(p2): number
-						-- upvalues: v3 (copy)
-						return v3 + p2 * (1 - v3)
+						-- upvalues: B (copy)
+						return fade(B, p2)
 					end)
 				else
 					MapResult = TransparencyValue2 * 1 + 0
@@ -262,16 +273,16 @@ local function renderLegacy(p1)
 			Label.ref = p1.textBoxRef
 			Label.SelectionImageObject = Props.selectionImageObject
 			Label.Selectable = Props.selectionImageObject ~= nil or nil
-			t1.TextBox = CreateElementFunction3(v2, Label)
-			TextBoxContainer = CreateElementFunction4(View4, config7, t1)
+			T1.TextBox = CreateElementFunction3(Str, Label)
+			TextBoxContainer = CreateElementFunction4(View4, Data6, T1)
 		else
 			TextBoxContainer = nil
 		end
-		config6.TextBoxContainer = TextBoxContainer
-		TextContainer = CreateElementFunction6(View3, config5, config6)
+		Data5.TextBoxContainer = TextBoxContainer
+		TextContainer = CreateElementFunction6(View3, Data4, Data5)
 	end
-	config4.TextContainer = TextContainer
-	config4.SendButtonContainer = if NoHasPrimary or HasPrimary then ReactModule.createElement("CanvasGroup", {
+	Data3.TextContainer = TextContainer
+	Data3.SendButtonContainer = if NoHasPrimary or HasPrimary then ReactModule.createElement("CanvasGroup", {
 		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(1, 0),
 		GroupTransparency = p1.transparencyValue,
@@ -284,14 +295,14 @@ local function renderLegacy(p1)
 		}),
 		SendButton = if HasPrimary then Props.primary else renderSendButton(p1)
 	}) else nil
-	t.InputGroup = CreateElementFunction(View2, config3, config4)
-	config1.Container = CreateElementFunction5(View1, config2, t)
+	T.InputGroup = CreateElementFunction(View2, Data2, Data3)
+	Data1.Container = CreateElementFunction5(View1, Config, T)
 	
-	return CreateElementFunction2(View, config, config1)
+	return CreateElementFunction2(View, Data, Data1)
 end
 
 local function renderComposer(p1)
-	-- upvalues: FFlagExpChatComposerTextWrap (copy), ReactModule (copy), FoundationModule (copy), renderDropdown (copy), FFlagExpChatComposerKeepTrayEntryMountedModule (copy), renderSideChip (copy), ReactIsModule (copy), NormalizeFontFaceFunction (copy), FFlagExpChatHidePlaceholderUnderOverlayModule (copy), renderSendButton (copy)
+	-- upvalues: FFlagExpChatComposerTextWrap (copy), ReactModule (copy), FoundationModule (copy), renderDropdown (copy), FFlagExpChatComposerKeepTrayEntryMountedModule (copy), renderSideChip (copy), ReactIsModule (copy), NormalizeFontFaceFunction (copy), FFlagExpChatHidePlaceholderUnderOverlayModule (copy), renderSendButton (copy), getPlaceholderText (copy)
 	local Tokens = p1.tokens
 	local Props = p1.props
 	local FontSize = Tokens.Typography.BodyMedium.FontSize
@@ -301,15 +312,15 @@ local function renderComposer(p1)
 	local IsTextWrapped: boolean = FFlagExpChatComposerTextWrap and Props.textWrapped == true
 	local CreateElementFunction4 = ReactModule.createElement
 	local View = FoundationModule.View
-	local config = { tag = "size-full-0 auto-y", ref = p1.barContainerRef }
-	local config1 = {
+	local Data = { tag = "size-full-0 auto-y", ref = p1.barContainerRef }
+	local Data1 = {
 		Dropdown = renderDropdown(p1),
 		TrayOverlay = p1.trayOverlay
 	}
 	local CreateElementFunction3 = ReactModule.createElement
 	local View1 = FoundationModule.View
-	local config2 = { tag = "row align-y-center gap-small size-full-0 auto-y" }
-	local config3 = {
+	local Config = { tag = "row align-y-center gap-small size-full-0 auto-y" }
+	local Data2 = {
 		LeadingButton = if FFlagExpChatComposerKeepTrayEntryMountedModule then if p1.hasLeadingAction then ReactModule.createElement(FoundationModule.View, {
 			LayoutOrder = 1,
 			tag = "auto-xy",
@@ -318,7 +329,7 @@ local function renderComposer(p1)
 	}
 	local CreateElementFunction2 = ReactModule.createElement
 	local View2 = FoundationModule.View
-	local config4 = {
+	local Data3 = {
 		LayoutOrder = 2,
 		tag = "grow size-0 auto-y",
 		cornerRadius = UDim.new(0, if IsTextWrapped then 20 else Tokens.Radius.Circle),
@@ -327,7 +338,7 @@ local function renderComposer(p1)
 		sizeConstraint = { MinSize = Vector2.new(0, 40) },
 		padding = { right = UDim.new(0, 4) }
 	}
-	local config5 = {
+	local Data4 = {
 		CustomDisabledContent = if p1.shouldReplaceDisabledContent then Props.disabledOverlay else nil
 	}
 	local TextContainer = nil
@@ -337,7 +348,7 @@ local function renderComposer(p1)
 	else
 		local CreateElementFunction = ReactModule.createElement
 		local View3 = FoundationModule.View
-		local config6 = {
+		local Data5 = {
 			tag = "auto-y",
 			ClipsDescendants = true,
 			AnchorPoint = if IsTextWrapped then Vector2.new(0, 0) else Vector2.new(0, 0.5),
@@ -350,7 +361,7 @@ local function renderComposer(p1)
 				bottom = UDim.new(0, 10)
 			}
 		}
-		local config7 = {
+		local Data6 = {
 			SideChip = renderSideChip(p1),
 			CenterOverlay = Props.centerOverlay
 		}
@@ -370,10 +381,10 @@ local function renderComposer(p1)
 			local MapResult = nil
 			
 			if ReactIsModule.isBinding(TransparencyValue) then
-				local v1 = 0.5
+				local A = 0.5
 				MapResult = TransparencyValue:map(function(p2): number
-					-- upvalues: v1 (copy)
-					return v1 + p2 * (1 - v1)
+					-- upvalues: A (copy)
+					return fade(A, p2)
 				end)
 			else
 				MapResult = TransparencyValue * 0.5 + 0.5
@@ -381,8 +392,8 @@ local function renderComposer(p1)
 			Label.TextTransparency = MapResult
 			DisabledLabel = CreateElementFunction1(Text, Label)
 		end
-		config7.DisabledLabel = DisabledLabel
-		config7.TextBoxContainer = if p1.canChat then ReactModule.createElement(FoundationModule.View, {
+		Data6.DisabledLabel = DisabledLabel
+		Data6.TextBoxContainer = if p1.canChat then ReactModule.createElement(FoundationModule.View, {
 			tag = "position-top-right anchor-top-right auto-y clip",
 			Size = p1.reserveSize
 		}, {
@@ -393,7 +404,7 @@ local function renderComposer(p1)
 				ClearTextOnFocus = false,
 				MaxVisibleGraphemes = Props.maximumCharacterLimit or -1,
 				FontFace = Props.fontFace or NormalizeFontFaceFunction(Tokens.Typography.BodyMedium.Font),
-				PlaceholderText = if FFlagExpChatHidePlaceholderUnderOverlayModule and Props.centerOverlay ~= nil and Props.centerOverlayTextHidden then "" else Props.placeholderText or "",
+				PlaceholderText = getPlaceholderText(Props),
 				PlaceholderColor3 = p1.composerPlaceholderColor,
 				Size = if IsTextWrapped then UDim2.new(1, 0, 0, 20) else UDim2.fromScale(1, 0),
 				Text = Props.defaultValue or "",
@@ -414,10 +425,10 @@ local function renderComposer(p1)
 				Selectable = Props.selectionImageObject ~= nil or nil
 			})
 		}) else nil
-		TextContainer = CreateElementFunction(View3, config6, config7)
+		TextContainer = CreateElementFunction(View3, Data5, Data6)
 	end
-	config5.TextContainer = TextContainer
-	config5.SendButtonContainer = if NoShouldReplaceDisabledContent then ReactModule.createElement("CanvasGroup", {
+	Data4.TextContainer = TextContainer
+	Data4.SendButtonContainer = if NoShouldReplaceDisabledContent then ReactModule.createElement("CanvasGroup", {
 		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(1, 0),
 		AutomaticSize = Enum.AutomaticSize.X,
@@ -431,14 +442,14 @@ local function renderComposer(p1)
 		}),
 		SendButton = if HasPrimary then Props.primary else renderSendButton(p1)
 	}) else nil
-	config3.InputGroup = CreateElementFunction2(View2, config4, config5)
-	config1.Container = CreateElementFunction3(View1, config2, config3)
+	Data2.InputGroup = CreateElementFunction2(View2, Data3, Data4)
+	Data1.Container = CreateElementFunction3(View1, Config, Data2)
 	
-	return CreateElementFunction4(View, config, config1)
+	return CreateElementFunction4(View, Data, Data1)
 end
 
 return ReactModule.memo(function(Props)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), ReactIsModule (copy), deriveBackgroundStyle (copy), deriveTransparency (copy), UseChatAutocompleteEngineModule (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (copy), UseAutocompleteSourcesModule (copy), FFlagExpChatComposerReportFocusAfterPickModule (copy), FFlagChatInputBarGuardInvalidUtf8 (copy), GetTextLengthIfValidUtf8Module (copy), UseExpressionTrayModule (copy), ExpressionTrayViewModule (copy), FFlagExpChatComposerKeepTrayEntryOnDisabledOverlayModule (copy), FFlagExpChatComposerKeepTrayEntryMountedModule (copy), renderComposer (copy), renderLegacy (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), ReactIsModule (copy), deriveBackgroundStyle (copy), deriveTransparency (copy), UseChatAutocompleteEngineModule (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (copy), UseAutocompleteSourcesModule (copy), FFlagExpChatComposerReportFocusAfterPickModule (copy), FFlagChatInputBarGuardInvalidUtf8 (copy), GetTextLengthIfValidUtf8Module (copy), UseExpressionTrayModule (copy), ExpressionTrayViewModule (copy), FFlagExpChatComposerKeepTrayEntryOnDisabledOverlayModule (copy), FFlagExpChatComposerKeepTrayEntryMountedModule (copy), renderComposer (copy), renderLegacy (copy), withVariant (copy), fade (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ThemedColors = Props.themedColors
 	local SurfaceColor3 = if ThemedColors then UseTokensResult.Color.Surface.Surface_100.Color3 else UseTokensResult.DarkMode.Surface.Surface_100.Color3
@@ -457,11 +468,11 @@ return ReactModule.memo(function(Props)
 		if CanLocalUserChat or PillStrokeStyle ~= nil then
 			return TransparencyValue
 		elseif ReactIsModule.isBinding(TransparencyValue) then
-			local v1 = 0.5
+			local A = 0.5
 			
 			return (TransparencyValue:map(function(p1): number
-				-- upvalues: v1 (copy)
-				return v1 + p1 * (1 - v1)
+				-- upvalues: A (copy)
+				return fade(A, p1)
 			end))
 		else
 			return TransparencyValue * 0.5 + 0.5
@@ -472,7 +483,7 @@ return ReactModule.memo(function(Props)
 		return deriveBackgroundStyle(SurfaceColor3, 0.2, UseMemoResult)
 	end, { SurfaceColor3, UseMemoResult })
 	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: PillStrokeStyle (copy), TransparencyValue (copy), ReactIsModule (upval), UseTokensResult (copy), UseMemoResult (copy)
+		-- upvalues: PillStrokeStyle (copy), TransparencyValue (copy), ReactIsModule (upval), UseTokensResult (copy), UseMemoResult (copy), fade (upval)
 		if PillStrokeStyle then
 			local Transparency = PillStrokeStyle.Transparency or 0
 			
@@ -480,8 +491,8 @@ return ReactModule.memo(function(Props)
 				Color = PillStrokeStyle.Color3,
 				Transparency = if ReactIsModule.isBinding(TransparencyValue) then TransparencyValue:map(function(p1): number
 					-- upvalues: Transparency (copy)
-					return Transparency + p1 * (1 - Transparency)
-				end) else Transparency + TransparencyValue * (1 - Transparency)
+					return fade(Transparency, p1)
+				end) else fade(Transparency, TransparencyValue)
 			}
 		else
 			local Transparency1: number = UseTokensResult.Color.Stroke.Default.Transparency
@@ -490,8 +501,8 @@ return ReactModule.memo(function(Props)
 				Color = UseTokensResult.Color.Stroke.Default.Color3,
 				Transparency = if ReactIsModule.isBinding(UseMemoResult) then UseMemoResult:map(function(p1): number
 					-- upvalues: Transparency1 (copy)
-					return Transparency1 + p1 * (1 - Transparency1)
-				end) else Transparency1 + UseMemoResult * (1 - Transparency1)
+					return fade(Transparency1, p1)
+				end) else fade(Transparency1, UseMemoResult)
 			}
 		end
 	end, {
@@ -524,13 +535,17 @@ return ReactModule.memo(function(Props)
 	local IsComposerLayout = Props.composerLayout == true
 	local UseMemoResult4 = ReactModule.useMemo(function()
 		-- upvalues: IsComposerLayout (copy), UseBindingResult (copy), Size200 (copy)
-		return if IsComposerLayout then UseBindingResult:map(function(p1: number): UDim2
-			-- upvalues: Size200 (upval)
-			return UDim2.new(1, -(if p1 > 0 then p1 + Size200 else 0), 0, 0)
-		end) else UseBindingResult:map(function(p1): UDim2
-			-- upvalues: Size200 (upval)
-			return UDim2.new(1, -(p1 + Size200), 0, 0)
-		end)
+		if IsComposerLayout then
+			return UseBindingResult:map(function(A: number): UDim2
+				-- upvalues: Size200 (upval)
+				return UDim2.new(1, -(if A > 0 then A + Size200 else 0), 0, 0)
+			end)
+		else
+			return UseBindingResult:map(function(p1): UDim2
+				-- upvalues: Size200 (upval)
+				return UDim2.new(1, -(p1 + Size200), 0, 0)
+			end)
+		end
 	end, { UseBindingResult, Size200, IsComposerLayout })
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: TextBoxRef (copy), OnSendFunction (copy), UseStateResult2 (copy)
@@ -642,43 +657,41 @@ return ReactModule.memo(function(Props)
 		end
 	end, { CanLocalUserChat })
 	local UseExpressionTrayModuleResult = UseExpressionTrayModule(Props.expressionTray)
-	local Element = nil
-	local Element1 = nil
+	local v1 = nil
+	local TrayOverlay = nil
 	
 	if UseExpressionTrayModuleResult ~= nil and UseExpressionTrayModuleResult.isVisible then
-		local Copy = table.clone(UseExpressionTrayModuleResult)
-		Copy.variant = "entry"
-		Element = ReactModule.createElement(ExpressionTrayViewModule, Copy)
-		local Copy1 = table.clone(UseExpressionTrayModuleResult)
-		Copy1.variant = "overlay"
-		Element1 = ReactModule.createElement(ExpressionTrayViewModule, Copy1)
+		local CreateElementFunction = ReactModule.createElement
+		v1 = CreateElementFunction(ExpressionTrayViewModule, withVariant(UseExpressionTrayModuleResult, "entry"))
+		local CreateElementFunction1 = ReactModule.createElement
+		TrayOverlay = CreateElementFunction1(ExpressionTrayViewModule, withVariant(UseExpressionTrayModuleResult, "overlay"))
 	end
-	local LeftAddon = if Element == nil then Props.leftAddon else Element
+	local LeftAddon = if v1 == nil then Props.leftAddon else v1
 	local HasLeftAddon = LeftAddon ~= nil
-	local HasElement: boolean = if FFlagExpChatComposerKeepTrayEntryOnDisabledOverlayModule then HasLeftAddon and (UseStateResult and (Element ~= nil or not HasDisabledOverlay)) else HasLeftAddon and (UseStateResult and not HasDisabledOverlay)
+	local NoHasDisabledOverlay: boolean = if FFlagExpChatComposerKeepTrayEntryOnDisabledOverlayModule then HasLeftAddon and (UseStateResult and (v1 ~= nil or not HasDisabledOverlay)) else HasLeftAddon and (UseStateResult and not HasDisabledOverlay)
 	
 	if FFlagExpChatComposerKeepTrayEntryMountedModule then
-		local NoHasElement: boolean = Props.composerLayout == true and (UseExpressionTrayModuleResult ~= nil and (UseExpressionTrayModuleResult.isOpen and not HasElement))
+		local NoNoHasDisabledOverlay: boolean = Props.composerLayout == true and (UseExpressionTrayModuleResult ~= nil and (UseExpressionTrayModuleResult.isOpen and not NoHasDisabledOverlay))
 		local OnPressedOutside = if UseExpressionTrayModuleResult == nil then nil else UseExpressionTrayModuleResult.onPressedOutside
 		ReactModule.useEffect(function()
-			-- upvalues: NoHasElement (copy), OnPressedOutside (copy)
-			if NoHasElement and OnPressedOutside ~= nil then
+			-- upvalues: NoNoHasDisabledOverlay (copy), OnPressedOutside (copy)
+			if NoNoHasDisabledOverlay and OnPressedOutside ~= nil then
 				OnPressedOutside()
 			end
-		end, { NoHasElement, OnPressedOutside })
+		end, { NoNoHasDisabledOverlay, OnPressedOutside })
 	end
 	assert(Props.autocomplete == nil or Props.autocompleteOptions == nil, "Pass autocomplete or autocompleteOptions, not both")
-	local config = {
+	local Data = {
 		sendButtonContainerWidth = 30,
 		tokens = UseTokensResult,
 		props = Props,
 		leadingAddon = LeftAddon,
-		trayOverlay = Element1,
+		trayOverlay = TrayOverlay,
 		canChat = CanLocalUserChat,
 		isEmpty = UseStateResult,
 		isSendDisabled = UseStateResult or not CanLocalUserChat,
 		hasLeadingAction = HasLeftAddon,
-		showLeadingAction = HasElement,
+		showLeadingAction = NoHasDisabledOverlay,
 		shouldReplaceDisabledContent = HasDisabledOverlay,
 		transparencyValue = TransparencyValue,
 		textColor = EmphasisColor3,
@@ -702,5 +715,9 @@ return ReactModule.memo(function(Props)
 		onFocusLost = UseResult7
 	}
 	
-	return if Props.composerLayout == true then renderComposer(config) else renderLegacy(config)
+	if Props.composerLayout == true then
+		return renderComposer(Data)
+	else
+		return renderLegacy(Data)
+	end
 end)

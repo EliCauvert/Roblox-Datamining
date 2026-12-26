@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local ExpChatSharedModule = require(Parent.ExpChatShared)
@@ -24,8 +27,6 @@ return function(p1)
 				badge_count = Badge_count,
 				is_selected = if FFlagExpChatGlobalTabDefaultModule then p1.isSelected == true else nil
 			}, JoinResult)
-			
-			return
 		end
 	end, {
 		p1.enabled, p1.name, TabType, p1.index, p1.inOverflow, p1.visible, Badge_count,

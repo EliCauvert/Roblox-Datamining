@@ -1,10 +1,14 @@
-﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
 local Parent = SocialCarousel.Parent
 local ReactModule = require(Parent.React)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local AppEventIngestService = require(Parent.RoactServiceTags).AppEventIngestService
 local RoactAnalytics = require(Parent.RoactServiceTags).RoactAnalytics
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
-local UseThrottledCallbackFunction = require(Parent.RoactUtils).Hooks.useThrottledCallback
+local UseThrottledCallbackFunction = RoactUtilsModule.Hooks.useThrottledCallback
 local _ = require(SocialCarousel.Common.Enums)
 local SocialCarouselContextModule = require(SocialCarousel.Contexts.SocialCarouselContext)
 local UseSocialCarouselListModule = require(SocialCarousel.Hooks.useSocialCarouselList)
@@ -40,7 +44,7 @@ return function(p1)
 	local v2 = nil
 	
 	if FFlagSocialCarouselBuildPresence then
-		v1, v30 = ReactModule.useState(nil)
+		v1, v31 = ReactModule.useState(nil)
 	end
 	local UseRefResult2 = ReactModule.useRef(nil)
 	local UseRefResult3 = if FFlagSocialCarouselInGameTitleMarquee then ReactModule.useRef(nil) else nil
@@ -59,8 +63,6 @@ return function(p1)
 		-- upvalues: p1 (copy), UseThrottledCallbackResult (copy)
 		if p1.refreshSignal then
 			p1.refreshSignal:connect(UseThrottledCallbackResult)
-			
-			return
 		end
 	end, { p1.refreshSignal })
 	

@@ -1,10 +1,13 @@
-﻿local _ = require(script:FindFirstAncestor("AvatarWorkshop").Stores.AvatarStateTypes)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local _ = require(script:FindFirstAncestor("AvatarWorkshop").Stores.AvatarStateTypes)
 
 local function getLayeredClothingKey(Humanoid: Humanoid): string
 	local List = {}
 	
-	for _, accessory in Humanoid:GetAccessories(false) do
-		table.insert(List, `{accessory.AssetId}:{accessory.Order or 0}:{accessory.Puffiness or 1}`)
+	for _, Accessory in Humanoid:GetAccessories(false) do
+		table.insert(List, `{Accessory.AssetId}:{Accessory.Order or 0}:{Accessory.Puffiness or 1}`)
 	end
 	for _, MakeupDescription in Humanoid:GetChildren() do
 		if MakeupDescription:IsA("MakeupDescription") then
@@ -16,18 +19,18 @@ local function getLayeredClothingKey(Humanoid: Humanoid): string
 	return table.concat(List, ",")
 end
 
-local function _(Character): string
+local function getBodyKey(Character): string --[[ Line: 28 | Recovered 2 calls inlined by the compiler ]]
 	return `{Character.Head},{Character.Torso},{Character.LeftArm},{Character.RightArm},{Character.LeftLeg},{Character.RightLeg},` .. `{Character.BodyTypeScale},{Character.DepthScale},{Character.HeadScale},{Character.HeightScale},{Character.ProportionScale},{Character.WidthScale}`
 end
 
 return {
 	needsClusterComposition = function(p1, Character): boolean
-		-- upvalues: getLayeredClothingKey (copy)
+		-- upvalues: getLayeredClothingKey (copy), getBodyKey (copy)
 		if p1.rigType == Enum.HumanoidRigType.R15 then
 			local HumanoidDescription = p1.humanoidDescription
 			local LayeredClothingKey = getLayeredClothingKey(HumanoidDescription)
 			
-			return LayeredClothingKey ~= "" and (Character == nil or (getLayeredClothingKey(Character) ~= LayeredClothingKey or `{Character.Head},{Character.Torso},{Character.LeftArm},{Character.RightArm},{Character.LeftLeg},{Character.RightLeg},` .. `{Character.BodyTypeScale},{Character.DepthScale},{Character.HeadScale},{Character.HeightScale},{Character.ProportionScale},{Character.WidthScale}` ~= `{HumanoidDescription.Head},{HumanoidDescription.Torso},{HumanoidDescription.LeftArm},{HumanoidDescription.RightArm},{HumanoidDescription.LeftLeg},{HumanoidDescription.RightLeg},` .. `{HumanoidDescription.BodyTypeScale},{HumanoidDescription.DepthScale},{HumanoidDescription.HeadScale},{HumanoidDescription.HeightScale},{HumanoidDescription.ProportionScale},{HumanoidDescription.WidthScale}`))
+			return LayeredClothingKey ~= "" and (Character == nil or (getLayeredClothingKey(Character) ~= LayeredClothingKey or getBodyKey(Character) ~= getBodyKey(HumanoidDescription)))
 		else
 			return false
 		end
@@ -51,11 +54,11 @@ return {
 		if not Animator then
 			return nil
 		end
-		for _, playingAnimationTrack in Animator:GetPlayingAnimationTracks() do
-			playingAnimationTrack:Stop(0)
+		for _, PlayingAnimationTrack in Animator:GetPlayingAnimationTracks() do
+			PlayingAnimationTrack:Stop(0)
 			
-			if playingAnimationTrack.Name == "AvatarPreviewIdle" then
-				playingAnimationTrack:Destroy()
+			if PlayingAnimationTrack.Name == "AvatarPreviewIdle" then
+				PlayingAnimationTrack:Destroy()
 			end
 		end
 		local Animate = Object:FindFirstChild("Animate")

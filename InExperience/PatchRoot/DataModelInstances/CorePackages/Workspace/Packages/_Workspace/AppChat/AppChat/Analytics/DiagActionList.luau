@@ -1,4 +1,7 @@
-﻿local EventNamesModule = require(script.Parent.EventNames)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local EventNamesModule = require(script.Parent.EventNames)
 local DiagEventTypes = require(script:FindFirstAncestor("AppChat").Parent.SocialLuaAnalytics).Analytics.Enums.DiagEventTypes
 
 return {

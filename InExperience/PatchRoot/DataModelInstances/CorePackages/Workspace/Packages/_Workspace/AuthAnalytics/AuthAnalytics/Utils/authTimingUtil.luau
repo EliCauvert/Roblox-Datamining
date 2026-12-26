@@ -1,9 +1,12 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Guid = HttpService:GenerateGUID()
 local Guid1 = nil
 local ClockTime = os.clock()
 
-local function _()
+local function getLandingPageTiming()
 	-- upvalues: Guid1 (ref), ClockTime (ref), Guid (copy)
 	local ClockTime1 = os.clock()
 	

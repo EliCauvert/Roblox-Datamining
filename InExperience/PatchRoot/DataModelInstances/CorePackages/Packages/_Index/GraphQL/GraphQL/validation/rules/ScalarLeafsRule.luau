@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local InspectFunction = require(Parent.jsutils.inspect).inspect
 local GraphQLError = require(Parent.error.GraphQLError).GraphQLError
 local DefinitionModule = require(Parent.type.definition)
@@ -18,8 +21,6 @@ return {
 					if IsLeafTypeFunction(GetNamedTypeFunction(Type)) then
 						if SelectionSet then
 							p1:reportError(GraphQLError.new(("Field \"%s\" must not have a selection since type \"%s\" has no subfields."):format(p2.name.value, (InspectFunction(Type))), SelectionSet))
-							
-							return
 						end
 					elseif not SelectionSet then
 						local Value = p2.name.value

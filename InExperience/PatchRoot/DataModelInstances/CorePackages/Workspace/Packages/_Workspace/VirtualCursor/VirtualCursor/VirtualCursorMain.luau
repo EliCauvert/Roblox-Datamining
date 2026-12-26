@@ -1,10 +1,14 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script.Parent
+local Parent1 = Parent.Parent
 local GuiService = game:GetService("GuiService")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local GamepadService = game:GetService("GamepadService")
 local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
-local FFlagVCWasDisabledFromMenuOpen = require(Parent.Parent.SharedFlags).FFlagVCWasDisabledFromMenuOpen
+local FFlagVCWasDisabledFromMenuOpen = require(Parent1.SharedFlags).FFlagVCWasDisabledFromMenuOpen
 local InputModule = require(Parent:WaitForChild("Input"))
 local InterfaceModule = require(Parent:WaitForChild("Interface"))
 local OnRenderStepModule = require(Parent:WaitForChild("OnRenderStep"))
@@ -32,8 +36,6 @@ local function enableVirtualCursor(MouseLocation)
 			end
 			GamepadService.GamepadCursorEnabled = false
 		end)
-		
-		return
 	end
 end
 
@@ -74,16 +76,16 @@ end
 
 function Module.new()
 	-- upvalues: OnRenderStepModule (copy), LastInputTypeChangedConnection (ref), UserInputService (copy), GamepadService (copy), Flag (ref), InputModule (copy), Module (copy), TextBox (ref)
-	local config = {
+	local Config = {
 		Enabled = false,
 		SelectedObject = nil,
 		PreviouslySelectedObject = nil,
 		CursorPosition = Vector2.new()
 	}
 	
-	function config.OnRenderStep(p1)
-		-- upvalues: OnRenderStepModule (upval), config (copy)
-		OnRenderStepModule(config, p1)
+	function Config.OnRenderStep(p1)
+		-- upvalues: OnRenderStepModule (upval), Config (copy)
+		OnRenderStepModule(Config, p1)
 	end
 	
 	LastInputTypeChangedConnection = UserInputService.LastInputTypeChanged:Connect(function(UserInputType)
@@ -100,10 +102,10 @@ function Module.new()
 		end
 	end)
 	InputModule:EnablePreview()
-	setmetatable(config, Module)
-	TextBox = config
+	setmetatable(Config, Module)
+	TextBox = Config
 	
-	return config
+	return Config
 end
 
 GamepadService:GetPropertyChangedSignal("GamepadCursorEnabled"):Connect(function()

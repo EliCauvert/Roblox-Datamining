@@ -1,4 +1,7 @@
-﻿local ReactSceneUnderstanding = script:FindFirstAncestor("ReactSceneUnderstanding")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local ReactSceneUnderstanding = script:FindFirstAncestor("ReactSceneUnderstanding")
 local UserInputService = game:GetService("UserInputService")
 local ReactUtilsModule = require(ReactSceneUnderstanding.Parent.ReactUtils)
 local ReactModule = require(ReactSceneUnderstanding.Parent.React)
@@ -15,7 +18,7 @@ return function(p1)
 	local UseCurrentCameraModuleResult = UseCurrentCameraModule()
 	local UseStateResult, UseStateResult2 = UseStateFunction(EnumsModule.CameraState.Idle)
 	local UseRefResult = UseRefFunction(nil)
-	local P0 = p1 or UseCurrentCameraModuleResult
+	local p2 = p1 or UseCurrentCameraModuleResult
 	local UseCallbackResult = UseCallbackFunction(function()
 		-- upvalues: UseStateResult2 (copy), EnumsModule (upval), UseRefResult (copy)
 		UseStateResult2(function(Moving)
@@ -38,14 +41,14 @@ return function(p1)
 		end
 	end, { UseCallbackResult })
 	UseEffectFunction(function()
-		-- upvalues: P0 (copy), UseCallbackResult (copy)
-		local Connection = P0:GetPropertyChangedSignal("CFrame"):Connect(UseCallbackResult)
+		-- upvalues: p2 (copy), UseCallbackResult (copy)
+		local Connection = p2:GetPropertyChangedSignal("CFrame"):Connect(UseCallbackResult)
 		
 		return function()
 			-- upvalues: Connection (copy)
 			Connection:Disconnect()
 		end
-	end, { P0, UseCallbackResult })
+	end, { p2, UseCallbackResult })
 	
 	return UseStateResult
 end

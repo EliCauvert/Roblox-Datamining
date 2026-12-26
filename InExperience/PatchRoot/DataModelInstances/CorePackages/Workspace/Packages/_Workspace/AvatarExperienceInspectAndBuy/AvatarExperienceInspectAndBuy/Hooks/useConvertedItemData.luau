@@ -1,15 +1,20 @@
-﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local _ = require(AvatarExperienceInspectAndBuy.Types)
+local AvatarExperienceModelModule = require(AvatarExperienceInspectAndBuy.Parent.AvatarExperienceModel)
 local ReactModule = require(Parent.React)
 local UseMemoFunction = ReactModule.useMemo
 local UseCallbackFunction = ReactModule.useCallback
+local RoactUtilsModule = require(Parent.RoactUtils)
 local ConvertAssetInfoToItemDataModule = require(AvatarExperienceInspectAndBuy.Utils.convertAssetInfoToItemData)
 local ConvertBundleInfoToItemDataModule = require(AvatarExperienceInspectAndBuy.Utils.convertBundleInfoToItemData)
-local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
+local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local TutilsModule = require(Parent.tutils)
 local PerformFetch = require(Parent.Http).PerformFetch
-local ItemTypeEnum = require(AvatarExperienceInspectAndBuy.Parent.AvatarExperienceModel).Enums.ItemTypeEnum
+local ItemTypeEnum = AvatarExperienceModelModule.Enums.ItemTypeEnum
 local FFlagAXEnableBatchItemDetailsFetchV2 = require(Parent.AvatarExperienceFlags).FFlagAXEnableBatchItemDetailsFetchV2
 local BatchItemDetailsPerformFetchKey = require(AvatarExperienceInspectAndBuy.Constants).BatchItemDetailsPerformFetchKey
 
@@ -27,10 +32,17 @@ return function(p1)
 	end, { Id, ItemType })
 	local UseCallbackResult1 = UseCallbackFunction(function(p2)
 		-- upvalues: FFlagAXEnableBatchItemDetailsFetchV2 (upval), PerformFetch (upval), BatchItemDetailsPerformFetchKey (upval), Id (copy), ItemType (copy), ItemTypeEnum (upval)
-		return if FFlagAXEnableBatchItemDetailsFetchV2 then PerformFetch.GetStatus(p2, BatchItemDetailsPerformFetchKey) elseif Id and ItemType then PerformFetch.GetStatus(p2, (string.format("inspectAndBuy.%d.getItemDetails.%s.%s", p2.storeId, Id, if ItemType == ItemTypeEnum.Asset then tostring(Enum.AvatarItemType.Asset) else tostring(Enum.AvatarItemType.Bundle)))) else nil
+		if FFlagAXEnableBatchItemDetailsFetchV2 then
+			return PerformFetch.GetStatus(p2, BatchItemDetailsPerformFetchKey)
+		elseif Id and ItemType then
+			return PerformFetch.GetStatus(p2, (string.format("inspectAndBuy.%d.getItemDetails.%s.%s", p2.storeId, Id, if ItemType == ItemTypeEnum.Asset then tostring(Enum.AvatarItemType.Asset) else tostring(Enum.AvatarItemType.Bundle))))
+		else
+			return nil
+		end
 	end, { Id, ItemType })
 	local UseSelectorResult = UseSelectorFunction(UseCallbackResult, TutilsModule.deepEqual)
 	local UseSelectorResult1 = UseSelectorFunction(getResellableInsances, TutilsModule.deepEqual)
+	local UseSelectorResult2 = UseSelectorFunction(UseCallbackResult1, TutilsModule.deepEqual)
 	
 	return UseMemoFunction(function()
 		-- upvalues: UseSelectorResult (copy), UseSelectorResult1 (copy), ItemType (copy), ItemTypeEnum (upval), ConvertAssetInfoToItemDataModule (upval), ConvertBundleInfoToItemDataModule (upval)
@@ -44,5 +56,5 @@ return function(p1)
 			end
 		end
 		return nil
-	end, { UseSelectorResult, UseSelectorResult1, ItemType }), (UseSelectorFunction(UseCallbackResult1, TutilsModule.deepEqual))
+	end, { UseSelectorResult, UseSelectorResult1, ItemType }), UseSelectorResult2
 end

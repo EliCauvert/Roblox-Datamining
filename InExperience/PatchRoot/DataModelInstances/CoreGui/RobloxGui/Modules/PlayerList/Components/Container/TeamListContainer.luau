@@ -1,12 +1,17 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
+local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
+local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local LeaderboardStoreModule = require(CorePackages.Workspace.Packages.LeaderboardStore)
 local _ = require(CorePackages.Workspace.Packages.PlayerIconInfoStore)
-local UseLeaderboardStoreFunction = require(CorePackages.Workspace.Packages.PlayerList).Hooks.useLeaderboardStore
+local UseLeaderboardStoreFunction = PlayerListModule.Hooks.useLeaderboardStore
 local TeamListViewModule = require(script.Parent.Parent.Parent.Components.PresentationCommon.TeamListView)
 
-return ReactModule.memo(require(CorePackages.Packages.RoactRodux).connect(function(p1)
+return ReactModule.memo(RoactRoduxModule.connect(function(p1)
 	return {
 		isSmallTouchDevice = p1.displayOptions.isSmallTouchDevice,
 		isDirectionalPreferred = p1.displayOptions.isTenFootInterface,

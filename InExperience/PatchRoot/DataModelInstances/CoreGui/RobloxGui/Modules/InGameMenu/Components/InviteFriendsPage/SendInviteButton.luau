@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local RunService = game:GetService("RunService")
 local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
@@ -24,66 +27,62 @@ SendInviteButton.validateProps = T.strictInterface({
 	userInviteStatus = T.optional(T.string)
 })
 
-local function _(p1, p2: number, p3: number): number
+local function linearTween(p1, p2: number, p3: number): number
 	return (p1 - p2 / 30) / ((p3 - p2) / 30)
 end
 
-local _ = function(p1, p2: number, p3: number): boolean
+local function isBetweenFrames(p1, p2: number, p3: number): boolean
 	return p2 / 30 <= p1 and p1 <= p3 / 30
 end
 
-local config = {
-	[InviteStatus.Pending] = function(p1: number, p2)
-		p2.sendTransparency(math.sin(6.283185307179586 * p1) * 0.375 + 0.375)
+local Methods = {
+	[InviteStatus.Pending] = function(Scale: number, p1)
+		p1.sendTransparency(math.sin(math.tau * Scale) * 0.375 + 0.375)
 	end,
-	[InviteStatus.Success] = function(p1: number, Bindings, Callback: () -> ())
-		if p1 >= 0 and p1 <= 0.13333333333333333 then
-			local v1 = (p1 - 0) / 0.13333333333333333
-			Bindings.sendTransparency(v1)
-			Bindings.successTransparency(1 - v1)
-			Bindings.successSize(0.75 + 0.75 * (1 - v1))
+	[InviteStatus.Success] = function(A: number, Bindings, Callback: () -> ())
+		if A >= 0 and A <= 0.13333333333333333 then
+			local B = (A - 0) / 0.13333333333333333
+			Bindings.sendTransparency(B)
+			Bindings.successTransparency(1 - B)
+			Bindings.successSize(0.75 + 0.75 * (1 - B))
 			
 			return
 		end
-		if p1 >= 0.13333333333333333 and p1 <= 0.3 then
+		if A >= 0.13333333333333333 and A <= 0.3 then
 			Bindings.sendTransparency(1)
 			Bindings.successTransparency(0)
-			Bindings.successSize(0.75 + 0.25 * ((p1 - 0.13333333333333333) / 0.16666666666666666))
-			
-			return
+			Bindings.successSize(0.75 + 0.25 * ((A - 0.13333333333333333) / 1 / 6))
 		else
 			Bindings.successSize(1)
 			Callback()
 		end
 	end,
-	[InviteStatus.Failed] = function(p1: number, Bindings, Callback: () -> ())
-		if p1 >= 0 and p1 <= 0.06666666666666667 then
-			Bindings.sendTransparency((p1 - 0) / 0.13333333333333333)
-		elseif p1 >= 0.06666666666666667 and p1 <= 1.7333333333333334 then
+	[InviteStatus.Failed] = function(A: number, Bindings, Callback: () -> ())
+		if A >= 0 and A <= 0.06666666666666667 then
+			Bindings.sendTransparency((A - 0) / 0.13333333333333333)
+		elseif A >= 0.06666666666666667 and A <= 1.7333333333333334 then
 			Bindings.sendTransparency(1)
-		elseif p1 >= 1.7333333333333334 and p1 <= 1.9 then
-			Bindings.sendTransparency(1 - (p1 - 1.7333333333333334) / 0.16666666666666666)
+		elseif A >= 1.7333333333333334 and A <= 1.9 then
+			Bindings.sendTransparency(1 - (A - 1.7333333333333334) / 1 / 6)
 		else
 			Bindings.sendTransparency(0)
 			Callback()
 		end
-		if p1 >= 0 and p1 <= 0.13333333333333333 then
-			Bindings.failTransparency(1 - (p1 - 0) / 0.13333333333333333)
+		if A >= 0 and A <= 0.13333333333333333 then
+			Bindings.failTransparency(1 - (A - 0) / 0.13333333333333333)
 			
 			return
 		end
-		if p1 >= 0.13333333333333333 and p1 <= 1.4 then
+		if A >= 0.13333333333333333 and A <= 1.4 then
 			Bindings.failTransparency(0)
-			local v1 = p1 - 0.13333333333333333
-			Bindings.failPos(-0.4 * 2.71828182846 ^ (-v1 * 8) * math.sin(v1 * 40))
+			local B = A - 0.13333333333333333
+			Bindings.failPos(-0.4 * 2.71828182846 ^ (-B * 8) * math.sin(B * 40))
 			
 			return
 		end
-		if p1 >= 1.4 and p1 <= 1.5666666666666667 then
+		if A >= 1.4 and A <= 1.5666666666666667 then
 			Bindings.failPos(0)
-			Bindings.failTransparency((p1 - 1.4) / 0.16666666666666666)
-			
-			return
+			Bindings.failTransparency((A - 1.4) / 1 / 6)
 		else
 			Bindings.failTransparency(1)
 		end
@@ -176,9 +175,9 @@ function SendInviteButton.renderWithSelectionCursor(p1, Callback)
 			SuccessLabel = if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Icon, {
 				name = IconName.CheckLarge,
 				variant = IconVariant.Filled,
-				size = p1.bindings.successScale:map(function(p3)
+				size = p1.bindings.successScale:map(function(Scale)
 					-- upvalues: p2 (copy)
-					return p2.IconSize * p3
+					return p2.IconSize * Scale
 				end),
 				Position = UDim2.new(0.5, 0, 0.5, 0),
 				AnchorPoint = Vector2.new(0.5, 0.5),
@@ -231,16 +230,16 @@ function SendInviteButton.render(p1)
 end
 
 function SendInviteButton.didUpdate(p1, p2)
-	-- upvalues: config (copy)
+	-- upvalues: Methods (copy)
 	if p1.props.userInviteStatus and p1.props.userInviteStatus ~= p2.userInviteStatus then
-		p1:playAnimation(config[p1.props.userInviteStatus])
+		p1:playAnimation(Methods[p1.props.userInviteStatus])
 	end
 end
 
 function SendInviteButton.didMount(p1)
-	-- upvalues: config (copy)
+	-- upvalues: Methods (copy)
 	if p1.props.userInviteStatus then
-		p1:playAnimation(config[p1.props.userInviteStatus])
+		p1:playAnimation(Methods[p1.props.userInviteStatus])
 	end
 end
 

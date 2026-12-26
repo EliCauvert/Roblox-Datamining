@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local IconVariant = require(Parent.BuilderIcons).IconVariant
@@ -18,7 +21,7 @@ local _ = require(Foundation.Enums.CursorType)
 local ChipSizeModule = require(Foundation.Enums.ChipSize)
 local ChipVariantModule = require(Foundation.Enums.ChipVariant)
 local UseChipVariantsModule = require(script.Parent.useChipVariants)
-local config = {
+local Data = {
 	isChecked = false,
 	Selectable = true,
 	isDisabled = false,
@@ -28,8 +31,8 @@ local config = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), IconPositionModule (copy), IconVariant (copy), UseChipVariantsModule (copy), ColorNamespaceModule (copy), ViewModule (copy), WithCommonPropsModule (copy), StateLayerModeModule (copy), ConstantsModule (copy), PresentationContextModule (copy), AccessoryModule (copy), TextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), ReactModule (copy), IconPositionModule (copy), IconVariant (copy), UseChipVariantsModule (copy), ColorNamespaceModule (copy), ViewModule (copy), WithCommonPropsModule (copy), StateLayerModeModule (copy), ConstantsModule (copy), PresentationContextModule (copy), AccessoryModule (copy), TextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseMemoResult, UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: WithDefaultsModuleResult (copy), IconPositionModule (upval), IconVariant (upval)
@@ -40,12 +43,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			if typeof(WithDefaultsModuleResult.icon) == "string" then
 				Leading = { iconName = WithDefaultsModuleResult.icon }
 			else
-				local config = { iconName = WithDefaultsModuleResult.icon.name }
+				local Data = { iconName = WithDefaultsModuleResult.icon.name }
 				
 				if WithDefaultsModuleResult.icon.position == IconPositionModule.Left then
-					Leading = config
+					Leading = Data
 				else
-					Trailing = config
+					Trailing = Data
 				end
 			end
 		end
@@ -62,9 +65,16 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		WithDefaultsModuleResult.trailing
 	})
 	local IsNotTextMatch: boolean = WithDefaultsModuleResult.text ~= nil and WithDefaultsModuleResult.text ~= ""
-	local IsIconOnly: boolean = not IsNotTextMatch and UseMemoResult == nil ~= (UseMemoResult2 == nil)
+	local IsIconOnly: boolean = not IsNotTextMatch and (UseMemoResult == nil) ~= (UseMemoResult2 == nil)
 	local UseChipVariantsModuleResult = UseChipVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant, WithDefaultsModuleResult.isChecked, UseMemoResult ~= nil, UseMemoResult2 ~= nil)
-	local Floored = math.floor(UseTokensModuleResult.Stroke.Thicker)
+	local FlooredThicker = math.floor(UseTokensModuleResult.Stroke.Thicker)
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: WithDefaultsModuleResult (copy), ColorNamespaceModule (upval)
+		return {
+			isIconSize = true,
+			colorNamespace = if WithDefaultsModuleResult.isChecked then ColorNamespaceModule.Inverse else ColorNamespaceModule.Color
+		}
+	end, { WithDefaultsModuleResult.isChecked })
 	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		isDisabled = WithDefaultsModuleResult.isDisabled,
@@ -81,21 +91,13 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		padding = UseChipVariantsModuleResult.chip.padding,
 		cursor = {
 			radius = UDim.new(0, UseTokensModuleResult.Radius.Circle),
-			offset = Floored * 2,
-			borderWidth = Floored
+			offset = FlooredThicker * 2,
+			borderWidth = FlooredThicker
 		},
 		tag = UseChipVariantsModuleResult.chip.tag,
 		ref = Ref,
 		GroupTransparency = if WithDefaultsModuleResult.isDisabled then ConstantsModule.DISABLED_TRANSPARENCY else 0
-	}), ReactModule.createElement(PresentationContextModule.Provider, {
-		value = ReactModule.useMemo(function()
-			-- upvalues: WithDefaultsModuleResult (copy), ColorNamespaceModule (upval)
-			return {
-				isIconSize = true,
-				colorNamespace = if WithDefaultsModuleResult.isChecked then ColorNamespaceModule.Inverse else ColorNamespaceModule.Color
-			}
-		end, { WithDefaultsModuleResult.isChecked })
-	}, {
+	}), ReactModule.createElement(PresentationContextModule.Provider, { value = UseMemoResult1 }, {
 		Leading = if UseMemoResult then ReactModule.createElement(AccessoryModule, {
 			isLeading = true,
 			config = UseMemoResult,

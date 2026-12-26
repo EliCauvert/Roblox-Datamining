@@ -1,39 +1,35 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local HttpModule = require(AvatarExperienceProfilePictureEditor.Parent.Http)
 local EnumsModule = require(AvatarExperienceProfilePictureEditor.Common.Enums)
-local list = { "ProfileFrame", "ThumbnailCustomizations" }
+local List = { "ProfileFrame", "ThumbnailCustomizations" }
 
-local function _(List, List1)
+local function appendSelectionTypeQueryParams(List, List1) --[[ Line: 12 | Recovered 1 call inlined by the compiler ]]
 	if typeof(List1) == "string" then
 		table.insert(List, `selectionTypes={List1}`)
 		
 		return
 	end
-	for _, value in List1 do
-		table.insert(List, `selectionTypes={value}`)
+	for _, Value in List1 do
+		table.insert(List, `selectionTypes={Value}`)
 	end
 end
 
 local function buildUserAvatarConfigurationsUrl(p1, p2): string
-	-- upvalues: list (copy), HttpModule (copy)
-	local P2 = p2 or list
-	local List = {}
-	
-	if typeof(P2) == "string" then
-		table.insert(List, `selectionTypes={P2}`)
-	else
-		for _, value in P2 do
-			table.insert(List, `selectionTypes={value}`)
-		end
-	end
-	return `{HttpModule.Url.AVATAR_URL}v4/avatar/users/{p1}?{table.concat(List, "&")}`
+	-- upvalues: List (copy), HttpModule (copy), appendSelectionTypeQueryParams (copy)
+	local p3 = p2 or List
+	local SelectionTypesNames = {}
+	appendSelectionTypeQueryParams(SelectionTypesNames, p3)
+	return `{HttpModule.Url.AVATAR_URL}v4/avatar/users/{p1}?{table.concat(SelectionTypesNames, "&")}`
 end
 
 return {
-	DEFAULT_SELECTION_TYPES = list,
+	DEFAULT_SELECTION_TYPES = List,
 	buildUserAvatarConfigurationsUrl = buildUserAvatarConfigurationsUrl,
-	fetchUserAvatarConfigurations = function(Callback, p3, p4)
+	fetchUserAvatarConfigurations = function(Callback, p1, p2)
 		-- upvalues: buildUserAvatarConfigurationsUrl (copy), EnumsModule (copy)
-		return Callback(buildUserAvatarConfigurationsUrl(p3, p4), EnumsModule.RequestMethods.GET)
+		return Callback(buildUserAvatarConfigurationsUrl(p1, p2), EnumsModule.RequestMethods.GET)
 	end
 }

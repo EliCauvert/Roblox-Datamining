@@ -1,4 +1,7 @@
-﻿local CartPricingResponseLineItemModule = require(script.Parent.cartPricingResponseLineItem)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local CartPricingResponseLineItemModule = require(script.Parent.cartPricingResponseLineItem)
 
 return function(p1)
 	-- upvalues: CartPricingResponseLineItemModule (copy)
@@ -18,13 +21,13 @@ return function(p1)
 	local NewCartLineRegularPriceInRobux = 0
 	local TotalRobux = 0
 	
-	for _, item in ipairs(Items) do
-		local CartLineSalePriceInRobux: number = CartPricingResponseLineItemModule.getCartLineSalePriceInRobux(item)
+	for _, Item in ipairs(Items) do
+		local CartLineSalePriceInRobux: number = CartPricingResponseLineItemModule.getCartLineSalePriceInRobux(Item)
 		
 		if CartLineSalePriceInRobux == nil then
 			return nil
 		end
-		NewCartLineRegularPriceInRobux += CartPricingResponseLineItemModule.getCartLineRegularPriceInRobux(item, CartLineSalePriceInRobux)
+		NewCartLineRegularPriceInRobux += CartPricingResponseLineItemModule.getCartLineRegularPriceInRobux(Item, CartLineSalePriceInRobux)
 		TotalRobux += CartLineSalePriceInRobux
 	end
 	local NewCartLineRegularPriceInRobuxDelta = NewCartLineRegularPriceInRobux - TotalRobux

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -11,7 +14,7 @@ local ConstantsModule = require(Parent.Common.Constants)
 return ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), Text (copy), PlayerVerifiedBadgeModule (copy), View (copy), ConstantsModule (copy), Image (copy)
 	local Header = p1.header
-	local config = {
+	local Data = {
 		DisplayNameText = ReactModule.createElement(Text, {
 			tag = "shrink auto-xy text-title-medium text-wrap text-align-x-left text-truncate-end content-emphasis",
 			LayoutOrder = 1,
@@ -20,7 +23,7 @@ return ReactModule.memo(function(p1)
 	}
 	
 	if p1.player ~= nil then
-		config.VerifiedBadge = ReactModule.createElement(PlayerVerifiedBadgeModule, { layoutOrder = 2, player = p1.player })
+		Data.VerifiedBadge = ReactModule.createElement(PlayerVerifiedBadgeModule, { layoutOrder = 2, player = p1.player })
 	end
 	return ReactModule.createElement(View, {
 		tag = "row align-x-left align-y-center gap-medium size-full-1600 auto-y",
@@ -41,7 +44,7 @@ return ReactModule.memo(function(p1)
 			DisplayNameRow = ReactModule.createElement(View, {
 				tag = "row align-x-left align-y-center gap-xsmall size-full-0 auto-y",
 				LayoutOrder = 1
-			}, config),
+			}, Data),
 			Username = ReactModule.createElement(Text, {
 				tag = "size-full-0 auto-y text-body-medium text-no-wrap text-align-x-left text-truncate-end content-default",
 				LayoutOrder = 2,

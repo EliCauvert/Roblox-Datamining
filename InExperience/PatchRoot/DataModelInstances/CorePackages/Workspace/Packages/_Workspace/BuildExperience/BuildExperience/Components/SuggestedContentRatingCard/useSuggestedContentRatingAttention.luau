@@ -1,4 +1,7 @@
-﻿local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
 local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local BuildContentRatingModule = require(Parent.DataHydration.BuildContentRating)
 local DataHydrationModule = require(Parent.DataHydration)
@@ -8,9 +11,9 @@ local SignalsReactModule = require(Parent.SignalsReact)
 return function(p1: number, Enabled, p2): boolean
 	-- upvalues: BuildContentRatingModule (copy), AppLifecycleObserverService (copy), ReactModule (copy), DataHydrationModule (copy), SignalsReactModule (copy)
 	local BuildContentRatingStore = BuildContentRatingModule.getBuildContentRatingStore(false)
-	local v1 = if p1 == nil or p1 <= 0 then nil else p1
+	local v1 = if p1 == nil or not (p1 > 0) then nil else p1
 	local IsEnabled = Enabled ~= false
-	local P1 = p2 or AppLifecycleObserverService
+	local p3 = p2 or AppLifecycleObserverService
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: v1 (copy), BuildContentRatingStore (copy), DataHydrationModule (upval), UseStateResult2 (copy)
@@ -20,12 +23,12 @@ return function(p1: number, Enabled, p2): boolean
 	end, { BuildContentRatingStore, v1 })
 	local UseRefResult = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
-		-- upvalues: P1 (copy), UseRefResult (copy)
-		local OnHideConnection = P1.OnHide:Connect(function()
+		-- upvalues: p3 (copy), UseRefResult (copy)
+		local OnHideConnection = p3.OnHide:Connect(function()
 			-- upvalues: UseRefResult (upval)
 			UseRefResult.current = true
 		end)
-		local OnUnhideConnection = P1.OnUnhide:Connect(function()
+		local OnUnhideConnection = p3.OnUnhide:Connect(function()
 			-- upvalues: UseRefResult (upval)
 			UseRefResult.current = false
 		end)
@@ -35,22 +38,22 @@ return function(p1: number, Enabled, p2): boolean
 			OnHideConnection:Disconnect()
 			OnUnhideConnection:Disconnect()
 		end
-	end, { P1 })
+	end, { p3 })
 	ReactModule.useEffect(function()
-		-- upvalues: v1 (copy), IsEnabled (copy), UseRefResult (copy), BuildContentRatingStore (copy), P1 (copy), UseResult (copy)
+		-- upvalues: v1 (copy), IsEnabled (copy), UseRefResult (copy), BuildContentRatingStore (copy), p3 (copy), UseResult (copy)
 		if v1 == nil or not IsEnabled then
 			return nil
 		else
 			local ObserveInChatResult = if UseRefResult.current then nil else BuildContentRatingStore.observeInChat(v1)
 			local RefreshResult = nil
-			local OnHideConnection = P1.OnHide:Connect(function()
+			local OnHideConnection = p3.OnHide:Connect(function()
 				-- upvalues: ObserveInChatResult (ref)
 				if ObserveInChatResult ~= nil then
 					ObserveInChatResult()
 					ObserveInChatResult = nil
 				end
 			end)
-			local OnUnhideConnection = P1.OnUnhide:Connect(function()
+			local OnUnhideConnection = p3.OnUnhide:Connect(function()
 				-- upvalues: ObserveInChatResult (ref), BuildContentRatingStore (upval), v1 (copy), RefreshResult (ref), UseResult (upval)
 				if ObserveInChatResult == nil then
 					ObserveInChatResult = BuildContentRatingStore.observeInChat(v1)
@@ -78,7 +81,7 @@ return function(p1: number, Enabled, p2): boolean
 		BuildContentRatingStore,
 		v1,
 		IsEnabled,
-		P1,
+		p3,
 		UseResult
 	})
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -89,7 +92,11 @@ return function(p1: number, Enabled, p2): boolean
 	end, { BuildContentRatingStore, v1 })
 	ReactModule.useEffect(function()
 		-- upvalues: v1 (copy), IsEnabled (copy), UseRefResult (copy), BuildContentRatingStore (copy), UseResult (copy)
-		return if v1 == nil or not IsEnabled or UseRefResult.current then nil else BuildContentRatingStore.refresh(v1, UseResult)
+		if v1 == nil or not IsEnabled or UseRefResult.current then
+			return nil
+		else
+			return BuildContentRatingStore.refresh(v1, UseResult)
+		end
 	end, { BuildContentRatingStore, v1, IsEnabled, UseResult })
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: BuildContentRatingStore (copy), v1 (copy)

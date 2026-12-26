@@ -1,11 +1,14 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local FFlagEnablePaidAdsModule = require(BuildExperience.Flags.FFlagEnablePaidAds)
 local FFlagBuildAgentAdCampaignCardModule = require(BuildExperience.Flags.FFlagBuildAgentAdCampaignCard)
 local CreateAdCampaignSheetViewModule = require(script.Parent.CreateAdCampaignSheetView)
 local UseCreateAdCampaignSheetViewModelModule = require(script.Parent.useCreateAdCampaignSheetViewModel)
 
-local function _(p1)
+local function getCampaignTerms(p1) --[[ Line: 21 | Recovered 2 calls inlined by the compiler ]]
 	return if p1.runStartTimeMs == nil then nil else { runStartTimeMs = p1.runStartTimeMs }
 end
 
@@ -15,28 +18,28 @@ local function MountedCreateAdCampaignSheet(p1)
 end
 
 return function(Tbl)
-	-- upvalues: ReactModule (copy), FFlagEnablePaidAdsModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), MountedCreateAdCampaignSheet (copy)
+	-- upvalues: ReactModule (copy), FFlagEnablePaidAdsModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), MountedCreateAdCampaignSheet (copy), getCampaignTerms (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Tbl.isOpen)
 	local IsOpen = FFlagEnablePaidAdsModule and Tbl.isOpen
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState({
 		wasOpen = IsOpen,
-		terms = if IsOpen then if Tbl.runStartTimeMs == nil then nil else { runStartTimeMs = Tbl.runStartTimeMs } else nil
+		terms = if IsOpen then getCampaignTerms(Tbl) else nil
 	})
 	local UseStateResult3 = UseStateResult1
 	local IsNotWasOpenMatch = UseStateResult1.wasOpen ~= IsOpen
-	local v1 = false
+	local Enabled = false
 	
 	if FFlagBuildAgentAdCampaignCardModule and IsOpen and Tbl.runStartTimeMs ~= nil then
 		local Terms = UseStateResult1.terms
-		v1 = Terms == nil or Terms.runStartTimeMs ~= Tbl.runStartTimeMs
+		Enabled = Terms == nil or Terms.runStartTimeMs ~= Tbl.runStartTimeMs
 	end
-	if IsNotWasOpenMatch or FFlagBuildAgentAdCampaignCardModule and v1 then
-		local config = {
+	if IsNotWasOpenMatch or FFlagBuildAgentAdCampaignCardModule and Enabled then
+		local Data = {
 			wasOpen = IsOpen,
-			terms = if IsOpen then if Tbl.runStartTimeMs == nil then nil else { runStartTimeMs = Tbl.runStartTimeMs } else UseStateResult1.terms
+			terms = if IsOpen then getCampaignTerms(Tbl) else UseStateResult1.terms
 		}
-		UseStateResult2_1(config)
-		UseStateResult3 = config
+		UseStateResult2_1(Data)
+		UseStateResult3 = Data
 	end
 	ReactModule.useEffect(function()
 		-- upvalues: Tbl (copy), UseStateResult2 (copy)

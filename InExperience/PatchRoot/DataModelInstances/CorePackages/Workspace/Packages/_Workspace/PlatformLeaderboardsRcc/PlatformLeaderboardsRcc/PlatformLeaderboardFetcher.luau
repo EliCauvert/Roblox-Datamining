@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script.Parent.Parent
 local HttpRequestModule = require(Parent.HttpRequest)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -91,8 +94,8 @@ local function formatEntries(List)
 	-- upvalues: formatEntry (copy)
 	local List1 = {}
 	
-	for _, value in List do
-		local FormatEntryResult = formatEntry(value)
+	for _, Value in List do
+		local FormatEntryResult = formatEntry(Value)
 		
 		if FormatEntryResult ~= nil then
 			table.insert(List1, FormatEntryResult)
@@ -121,13 +124,13 @@ end
 
 local function fetchLeaderboard(_, Friends, p1, p2)
 	-- upvalues: PlatformLeaderboardFetcherDefaultCount (copy), LeaderboardType (copy), LeaderboardName (copy), FFlagPlatformLeaderboardDebugLogging (copy), get (copy), formatConfig (copy), formatEntries (copy)
-	local P7 = p2 or PlatformLeaderboardFetcherDefaultCount
+	local p3 = p2 or PlatformLeaderboardFetcherDefaultCount
 	local FriendsName: string? = nil
 	
 	if Friends == LeaderboardType.Global then
-		FriendsName = `{LeaderboardName}/global?count={P7}`
+		FriendsName = `{LeaderboardName}/global?count={p3}`
 	elseif Friends == LeaderboardType.Friends and p1 ~= nil then
-		FriendsName = `{LeaderboardName}/friends?userid={p1}&count={P7}`
+		FriendsName = `{LeaderboardName}/friends?userid={p1}&count={p3}`
 	else
 		if FFlagPlatformLeaderboardDebugLogging then
 			warn("[PlatformLeaderboard] Fetcher missing userId for friends leaderboard")

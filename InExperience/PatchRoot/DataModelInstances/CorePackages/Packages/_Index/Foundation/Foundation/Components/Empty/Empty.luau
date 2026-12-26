@@ -1,8 +1,14 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
+local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
+local Icon = BuilderIconsModule.Icon
 local ButtonModule = require(Foundation.Components.Button)
 local IconModule = require(Foundation.Components.Icon)
+local IconSizeModule = require(Foundation.Enums.IconSize)
 local TextModule = require(Foundation.Components.Text)
 local ViewModule = require(Foundation.Components.View)
 local TranslatorModule = require(Foundation.Utility.Localization.Translator)
@@ -10,23 +16,24 @@ local _ = require(Foundation.Components.Types)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local config = {
+local Data = {
 	testId = "--foundation-empty",
 	icon = {
 		name = "icons/status/oof_xlarge",
-		size = require(Foundation.Enums.IconSize).Large
+		size = IconSizeModule.Large
 	},
 	text = TranslatorModule:FormatByKey("CommonUI.Controls.NoResultsFound"),
 	button = {
 		onActivated = nil,
-		icon = require(Parent.BuilderIcons).Icon.TwoArrowsSpinClockwise,
+		icon = Icon.TwoArrowsSpinClockwise,
 		text = TranslatorModule:FormatByKey("CommonUI.Controls.Action.Refresh")
 	}
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), TextModule (copy), ButtonModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), TextModule (copy), ButtonModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	local UseTokensModuleResult = UseTokensModule()
 	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		tag = "col align-x-center align-y-center gap-small size-full auto-xy",
@@ -36,7 +43,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			LayoutOrder = 1,
 			name = WithDefaultsModuleResult.icon.name,
 			size = WithDefaultsModuleResult.icon.size,
-			style = UseTokensModule().Color.Content.Default
+			style = UseTokensModuleResult.Color.Content.Default
 		}),
 		Text = ReactModule.createElement(TextModule, {
 			LayoutOrder = 2,

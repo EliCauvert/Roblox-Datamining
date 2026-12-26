@@ -1,25 +1,34 @@
-﻿local function _(p1): boolean
-	return p1 == nil or p1 == ""
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local function isBlank(DisplayName): boolean --[[ Line: 26 | Recovered 2 calls inlined by the compiler ]]
+	return DisplayName == nil or DisplayName == ""
 end
 
 return function(p1, p2)
+	-- upvalues: isBlank (copy)
+	local Flag = false
 	local Username = nil
-	repeat
-		if p1 then
-			local Username1 = p1.username
-			
-			if Username1 ~= nil and Username1 ~= "" then
-				Username = p1.username
-				break
-			end
+	
+	if p1 then
+		local Username1 = p1.username
+		
+		if isBlank(Username1) then
+			Flag = true
+		else
+			Username = p1.username
 		end
+	else
+		Flag = true
+	end
+	if Flag then
 		Username = nil
-	until true
+	end
 	local Username1 = Username or (p2.username or "")
 	local IsNotUsernameMatch: boolean = Username ~= nil and Username ~= p2.username
 	local DisplayName = if p1 then p1.displayName else nil
 	
-	if DisplayName == nil or DisplayName == "" then
+	if isBlank(DisplayName) then
 		DisplayName = if IsNotUsernameMatch then Username1 else p2.displayName
 	end
 	return {

@@ -1,4 +1,7 @@
-﻿local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
 local Parent = SduiSharedContent.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local FoundationModule = require(Parent.Foundation)
@@ -14,12 +17,12 @@ local function findReaction(AvailableByTypeEntry, List)
 	local ReactionType = AvailableByTypeEntry.reactionType
 	local v1 = nil
 	
-	for _, value in List do
-		if value.reactionType == ReactionType then
-			if value.hasUserAppliedReaction then
-				return value
+	for _, Value in List do
+		if Value.reactionType == ReactionType then
+			if Value.hasUserAppliedReaction then
+				return Value
 			end
-			v1 = v1 or value
+			v1 = v1 or Value
 		end
 	end
 	return if v1 then v1 else {
@@ -38,12 +41,12 @@ return function(p1)
 		-- upvalues: p1 (copy), ReactionsModule (upval)
 		local ReactionTypes = {}
 		local AvailableByType = {}
-		local AvailableReactions = p1.availableReactions or {}
-		for _, availableReaction in AvailableReactions do
-			local ReactionType = availableReaction.reactionType
+		
+		for _, Value in p1.availableReactions or {} do
+			local ReactionType = Value.reactionType
 			
 			if ReactionsModule.Constants.ReactionIconMappings[ReactionType] then
-				AvailableByType[ReactionType] = availableReaction
+				AvailableByType[ReactionType] = Value
 				table.insert(ReactionTypes, ReactionType)
 			end
 		end
@@ -54,14 +57,14 @@ return function(p1)
 	end, { p1.availableReactions })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseOptimisticReactionsModuleResult (copy)
-		local t = {}
+		local T = {}
 		
-		for _, value in UseOptimisticReactionsModuleResult do
-			if value.hasUserAppliedReaction then
-				t[value.reactionType] = true
+		for _, Value in UseOptimisticReactionsModuleResult do
+			if Value.hasUserAppliedReaction then
+				T[Value.reactionType] = true
 			end
 		end
-		return t
+		return T
 	end, { UseOptimisticReactionsModuleResult })
 	
 	local function selectReaction(p2)
@@ -71,23 +74,23 @@ return function(p1)
 	
 	local Elements = {}
 	local LayoutOrder = 0
-	local v2 = false
+	local Enabled = false
 	
-	for _, value in UseOptimisticReactionsModuleResult do
-		if ReactionsModule.Constants.ReactionIconMappings[value.reactionType] then
-			local ReactionCount = if p1.areReactionCountsVisible then value.reactionCount or 0 else nil
+	for _, Value in UseOptimisticReactionsModuleResult do
+		if ReactionsModule.Constants.ReactionIconMappings[Value.reactionType] then
+			local ReactionCount = if p1.areReactionCountsVisible then Value.reactionCount or 0 else nil
 			LayoutOrder += 1
-			v2 = v2 or ReactionCount ~= 0
-			Elements[`Reaction_{value.emoteId}`] = ReactModule.createElement(ReactionsModule.ReactionPill, {
-				reactionType = value.reactionType,
+			Enabled = Enabled or ReactionCount ~= 0
+			Elements[`Reaction_{Value.emoteId}`] = ReactModule.createElement(ReactionsModule.ReactionPill, {
+				reactionType = Value.reactionType,
 				count = ReactionCount,
-				isSelected = value.hasUserAppliedReaction,
+				isSelected = Value.hasUserAppliedReaction,
 				onActivated = if NoIsDisabled then function()
-					-- upvalues: UseOptimisticReactionsModuleResult2 (copy), value (copy)
-					UseOptimisticReactionsModuleResult2(value)
+					-- upvalues: UseOptimisticReactionsModuleResult2 (copy), Value (copy)
+					UseOptimisticReactionsModuleResult2(Value)
 				end else nil,
 				layoutOrder = LayoutOrder,
-				testId = `reaction-{value.emoteId}`
+				testId = `reaction-{Value.emoteId}`
 			})
 		end
 	end
@@ -98,7 +101,7 @@ return function(p1)
 			selectedReactions = UseMemoResult1,
 			onReactionSelected = selectReaction
 		})
-	elseif not v2 then
+	elseif not Enabled then
 		return nil
 	end
 	return ReactModule.createElement(View, {

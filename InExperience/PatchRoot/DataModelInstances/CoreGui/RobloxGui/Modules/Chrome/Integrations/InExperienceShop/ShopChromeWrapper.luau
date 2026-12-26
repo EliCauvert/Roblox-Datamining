@@ -1,9 +1,13 @@
-﻿local Chrome = script:FindFirstAncestor("Chrome")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local ReactModule = require(CorePackages.Packages.React)
+local ReactUtilsModule = require(CorePackages.Packages.ReactUtils)
 local SignalsModule = require(CorePackages.Packages.Signals)
-local UseEventConnectionFunction = require(CorePackages.Packages.ReactUtils).useEventConnection
+local UseEventConnectionFunction = ReactUtilsModule.useEventConnection
 local ServiceModule = require(Chrome.Service)
 local ViewportUtilModule = require(Chrome.ChromeShared.Service.ViewportUtil)
 local CloseWindowBesideSideSheetModule = require(Chrome.Integrations.closeWindowBesideSideSheet)
@@ -74,8 +78,6 @@ return function(p1)
 			-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), CloseWindowBesideSideSheetModule (upval), ConstantsModule (upval), ServiceModule (upval)
 			if FFlagKeepSideSheetOpenBesideMenu then
 				CloseWindowBesideSideSheetModule(ConstantsModule.IN_EXPERIENCE_SHOP_ID)
-				
-				return
 			else
 				ServiceModule:toggleWindow(ConstantsModule.IN_EXPERIENCE_SHOP_ID)
 			end

@@ -1,4 +1,7 @@
-﻿local Songbird = script:FindFirstAncestor("Songbird")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Songbird = script:FindFirstAncestor("Songbird")
 local CryoModule = require(Songbird.Parent.Cryo)
 local ReactModule = require(Songbird.Parent.React)
 local FoundationModule = require(Songbird.Parent.Foundation)
@@ -6,11 +9,11 @@ local ReactUtilsModule = require(Songbird.Parent.ReactUtils)
 local UseCallbackFunction = ReactModule.useCallback
 local CreateNextOrderFunction = ReactUtilsModule.createNextOrder
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local config = { iconSize = FoundationModule.Enums.IconSize.Medium }
+local Data = { iconSize = FoundationModule.Enums.IconSize.Medium }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), CreateNextOrderFunction (copy), UseTokensFunction (copy), UseCallbackFunction (copy), FoundationModule (copy), ReactModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Data (copy), CreateNextOrderFunction (copy), UseTokensFunction (copy), UseCallbackFunction (copy), FoundationModule (copy), ReactModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	local NextOrder = CreateNextOrderFunction()
 	local UseTokensResult = UseTokensFunction()
 	

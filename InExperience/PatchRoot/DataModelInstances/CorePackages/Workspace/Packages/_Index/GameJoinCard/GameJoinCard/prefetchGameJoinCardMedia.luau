@@ -1,4 +1,7 @@
-﻿local ContentProvider = game:GetService("ContentProvider")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local ContentProvider = game:GetService("ContentProvider")
 local Parent = script:FindFirstAncestor("GameJoinCard").Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local DataStatus = DataHydrationModule.DataStatus
@@ -15,9 +18,9 @@ local FFlagMobileGameJoinCardThumbnailModule = require(script.Parent.Flags.FFlag
 local function preloadFirstImage(DataResult)
 	-- upvalues: GameMediaImageType (copy), BannerImageConstantsModule (copy), ContentProvider (copy)
 	if not DataResult then return end
-	for _, value in DataResult do
-		if value.assetTypeId == GameMediaImageType.Image and value.imageId then
-			local Formatted = string.format("rbxthumb://type=Asset&id=%s&w=%d&h=%d", tostring(value.imageId), BannerImageConstantsModule.DEFAULT_BANNER_WIDTH, BannerImageConstantsModule.DEFAULT_BANNER_HEIGHT)
+	for _, Value in DataResult do
+		if Value.assetTypeId == GameMediaImageType.Image and Value.imageId then
+			local Formatted = string.format("rbxthumb://type=Asset&id=%s&w=%d&h=%d", tostring(Value.imageId), BannerImageConstantsModule.DEFAULT_BANNER_WIDTH, BannerImageConstantsModule.DEFAULT_BANNER_HEIGHT)
 			task.spawn(function()
 				-- upvalues: ContentProvider (upval), Formatted (copy)
 				pcall(function()
@@ -58,15 +61,15 @@ local function prefetchUniverseMedia(p1)
 	end
 end
 
-local function _(p1, p2)
+local function preloadGameThumbnail(p1, p2)
 	-- upvalues: ContentProvider (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy)
-	local P4 = p2 or ContentProvider
+	local p3 = p2 or ContentProvider
 	local RbxThumb = GetRbxThumbFunction(ThumbnailType.GameIcon, p1, ThumbnailSize.Medium)
 	task.spawn(function()
-		-- upvalues: P4 (copy), RbxThumb (copy)
+		-- upvalues: p3 (copy), RbxThumb (copy)
 		pcall(function()
-			-- upvalues: P4 (upval), RbxThumb (upval)
-			P4:PreloadAsync({ RbxThumb })
+			-- upvalues: p3 (upval), RbxThumb (upval)
+			p3:PreloadAsync({ RbxThumb })
 		end)
 	end)
 end
@@ -74,20 +77,20 @@ end
 return function(List, p1)
 	-- upvalues: FFlagMobileGameJoinCardThumbnailModule (copy), ContentProvider (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), prefetchUniverseMedia (copy)
 	if not List then return end
-	for _, value in List do
-		if value.universeId and value.universeId ~= "" then
+	for _, Value in List do
+		if Value.universeId and Value.universeId ~= "" then
 			if FFlagMobileGameJoinCardThumbnailModule then
-				local P6 = p1 or ContentProvider
-				local RbxThumb = GetRbxThumbFunction(ThumbnailType.GameIcon, tostring(value.universeId), ThumbnailSize.Medium)
+				local p2 = p1 or ContentProvider
+				local RbxThumb = GetRbxThumbFunction(ThumbnailType.GameIcon, tostring(Value.universeId), ThumbnailSize.Medium)
 				task.spawn(function()
-					-- upvalues: P6 (copy), RbxThumb (copy)
+					-- upvalues: p2 (copy), RbxThumb (copy)
 					pcall(function()
-						-- upvalues: P6 (upval), RbxThumb (upval)
-						P6:PreloadAsync({ RbxThumb })
+						-- upvalues: p2 (upval), RbxThumb (upval)
+						p2:PreloadAsync({ RbxThumb })
 					end)
 				end)
 			end
-			prefetchUniverseMedia((tostring(value.universeId)))
+			prefetchUniverseMedia((tostring(Value.universeId)))
 		end
 	end
 end

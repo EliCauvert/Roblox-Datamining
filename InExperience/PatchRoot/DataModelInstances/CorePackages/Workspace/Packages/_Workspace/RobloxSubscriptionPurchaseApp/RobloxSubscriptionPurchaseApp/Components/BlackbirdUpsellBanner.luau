@@ -1,4 +1,7 @@
-﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -37,17 +40,17 @@ return function(Frame)
 		UseLocalizationResult.getFreeTrialText,
 		UseLocalizationResult.subscribe
 	})
-	local Config = if FFlagSupportNewBadgeRobloxPlusModule then if FFlagSupportNewBadgeRobloxPlusModule and FFlagAXPlusBannerItemDetailsPolish and Frame.hideNewBadge then {
-		shouldShowNewBadge = false,
-		onActivated = Frame.onActivated
-	} else UseRobloxPlusUpsellBannerNewBadgeInteractionModule(Frame.onActivated) elseif FFlagSupportNewBadgeRobloxPlusModule and FFlagAXPlusBannerItemDetailsPolish and Frame.hideNewBadge then {
-		shouldShowNewBadge = false,
-		onActivated = Frame.onActivated
-	} else nil
+	local UseRobloxPlusUpsellBannerNewBadgeInteractionModuleResult = if FFlagSupportNewBadgeRobloxPlusModule then UseRobloxPlusUpsellBannerNewBadgeInteractionModule(Frame.onActivated) else nil
 	
+	if FFlagSupportNewBadgeRobloxPlusModule and FFlagAXPlusBannerItemDetailsPolish and Frame.hideNewBadge then
+		UseRobloxPlusUpsellBannerNewBadgeInteractionModuleResult = {
+			shouldShowNewBadge = false,
+			onActivated = Frame.onActivated
+		}
+	end
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y padding-medium",
-		onActivated = if FFlagSupportNewBadgeRobloxPlusModule then Config.onActivated else Frame.onActivated,
+		onActivated = if FFlagSupportNewBadgeRobloxPlusModule then UseRobloxPlusUpsellBannerNewBadgeInteractionModuleResult.onActivated else Frame.onActivated,
 		LayoutOrder = Frame.LayoutOrder
 	}, {
 		ContentContainer = ReactModule.createElement(View, { tag = "row align-y-center gap-small size-full-0 auto-y" }, {
@@ -75,7 +78,7 @@ return function(Frame)
 		}),
 		SubscribeCTA = if FFlagSupportNewBadgeRobloxPlusModule then ReactModule.createElement(RobloxPlusUpsellBannerCTAModule, {
 			productInfo = Frame.productInfo,
-			shouldShowNewBadge = Config.shouldShowNewBadge,
+			shouldShowNewBadge = UseRobloxPlusUpsellBannerNewBadgeInteractionModuleResult.shouldShowNewBadge,
 			ctaText = if FFlagTTOnboardingSheetModule then Frame.ctaText else nil
 		}) else nil,
 		UIStroke = ReactModule.createElement("UIStroke", {

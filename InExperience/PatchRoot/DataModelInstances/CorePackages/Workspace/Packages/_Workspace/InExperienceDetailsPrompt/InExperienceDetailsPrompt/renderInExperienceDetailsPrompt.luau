@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local InExperienceDetailsPrompt = script:FindFirstAncestor("InExperienceDetailsPrompt")
 local Parent = InExperienceDetailsPrompt.Parent
@@ -14,7 +17,7 @@ local InExperienceDetailsPromptAppModule = require(InExperienceDetailsPrompt.InE
 local FFlagLuaAppIedpOverlayAndNavigationFix = require(Parent.SharedFlags).FFlagLuaAppIedpOverlayAndNavigationFix
 local InExperienceDetailsPromptDisplayOrder = game:DefineFastInt("InExperienceDetailsPromptDisplayOrder", -1)
 
-local function _()
+local function createFocusNavigationService()
 	-- upvalues: ReactFocusNavigationModule (copy)
 	return ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
 end
@@ -37,23 +40,23 @@ return function()
 		InExperienceDetailsPromptOverlay.SafeAreaCompatibility = Enum.SafeAreaCompatibility.None
 		InExperienceDetailsPromptOverlay.ClipToDeviceSafeArea = false
 	end
-	local Root = ReactRobloxModule.createRoot(if FFlagLuaAppIedpOverlayAndNavigationFix then InExperienceDetailsPromptOverlay else Folder)
-	Root:render((ReactModule.createElement(LocalizationProvider, {
+	local NewResult = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
+	local Element = ReactModule.createElement(LocalizationProvider, {
 		localization = Localization.new(LocalizationService.RobloxLocaleId)
 	}, {
 		FoundationProvider = ReactModule.createElement(FoundationProvider, {
 			colorMode = FoundationModule.Enums.ColorMode.Dark,
 			overlayGui = if FFlagLuaAppIedpOverlayAndNavigationFix then InExperienceDetailsPromptOverlay else nil
 		}, {
-			FocusNavigationProvider = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, {
-				value = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
-			}, {
+			FocusNavigationProvider = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
 				FocusNavigationRegistryProvider = ReactModule.createElement(Provider, nil, {
 					InExperienceDetailsPromptApp = ReactModule.createElement(InExperienceDetailsPromptAppModule)
 				})
 			})
 		})
-	})))
+	})
+	local Root = ReactRobloxModule.createRoot(if FFlagLuaAppIedpOverlayAndNavigationFix then InExperienceDetailsPromptOverlay else Folder)
+	Root:render(Element)
 	
 	return Root
 end

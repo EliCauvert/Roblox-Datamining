@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Url = require(Parent1.Http).Url
 local IXPServiceWrapper = require(Parent1.IXPServiceWrapper).IXPServiceWrapper
@@ -67,22 +70,22 @@ return function(Upsell_platform, User_robux_balance, Attempt_robux_amount, Max_p
 		return false, nil
 	end
 	local Data1 = HttpService:JSONDecode(Result)
-	local config = {
+	local Data2 = {
 		products = {},
 		virtualItemBadgeType = Data1.virtual_item_badge_type,
 		experimentVariant = if FFlagEnableRobuxUpsellPlusButtonExperimentModule then GetUpsellSuggestionsTypesModule.normalizeExperimentVariant(Data1.experiment_variant) else nil
 	}
 	
-	for i, product in ipairs(Data1.products) do
-		config.products[i] = {
-			productId = product.roblox_product_id,
-			providerId = product.provider_product_id,
-			productName = product.roblox_product_name,
-			robuxAmount = product.robux_amount,
-			robuxAmountBeforeBonus = product.robux_amount_before_bonus,
-			price = product.price,
-			badgeType = product.badge_type
+	for i, Product in ipairs(Data1.products) do
+		Data2.products[i] = {
+			productId = Product.roblox_product_id,
+			providerId = Product.provider_product_id,
+			productName = Product.roblox_product_name,
+			robuxAmount = Product.robux_amount,
+			robuxAmountBeforeBonus = Product.robux_amount_before_bonus,
+			price = Product.price,
+			badgeType = Product.badge_type
 		}
 	end
-	return true, config
+	return true, Data2
 end

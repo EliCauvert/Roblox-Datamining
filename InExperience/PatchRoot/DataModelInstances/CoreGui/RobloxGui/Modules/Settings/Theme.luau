@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local FFlagResponsiveUnitsDeprecateTenFoot = require(CorePackages.Workspace.Packages.SharedFlags).FFlagResponsiveUnitsDeprecateTenFoot
 local NoFFlagResponsiveUnitsDeprecateTenFoot: boolean = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.TenFootInterface):IsEnabled() and not FFlagResponsiveUnitsDeprecateTenFoot
@@ -11,7 +14,7 @@ local IconSize = UIBloxModule.App.ImageSet.Enum.IconSize
 local GetUIScaleFunction = require(CorePackages.Workspace.Packages.Display).GetDisplayStore(false).getUIScale
 local InGameMenu = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Constants.InGameMenu
 local IsInExperienceUIVREnabled = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
-local config = {
+local Map = {
 	[Enum.FontSize.Size14] = Enum.FontSize.Size11,
 	[Enum.FontSize.Size18] = Enum.FontSize.Size14,
 	[Enum.FontSize.Size24] = Enum.FontSize.Size18,
@@ -20,8 +23,8 @@ local config = {
 }
 local _Color3 = Color3.fromRGB(0, 0, 0)
 local Default = AppFonts.default:getDefault()
-local Entry = config[Enum.FontSize.Size24]
-local config1 = {
+local Entry = Map[Enum.FontSize.Size24]
+local IgmConfig = {
 	MenuContainer = { Transparency = 0.2, Color = Color3.new(0, 0, 0) },
 	IGM_TabSelection = { Transparency = 0, Color = Color3.new(1, 1, 1) },
 	White = { Transparency = 0, Color = Color3.new(1, 1, 1) },
@@ -39,19 +42,19 @@ local config1 = {
 		Color = Color3.new(0.396, 0.4, 0.408)
 	}
 }
-local config2 = {
+local Data = {
 	Confirmation_Font = {
 		TextSize = 28.584000000000003,
 		Font = AppFonts.default:getBold(),
-		RelativeSize = config[Enum.FontSize.Size36]
+		RelativeSize = Map[Enum.FontSize.Size36]
 	},
 	Button_Font = {
 		TextSize = 17.468,
 		Font = AppFonts.default:getMedium(),
-		RelativeSize = config[Enum.FontSize.Size24]
+		RelativeSize = Map[Enum.FontSize.Size24]
 	},
 	Username = {
-		RelativeSize = if NoFFlagResponsiveUnitsDeprecateTenFoot then config[Enum.FontSize.Size24] else config[Enum.FontSize.Size18]
+		RelativeSize = if NoFFlagResponsiveUnitsDeprecateTenFoot then Map[Enum.FontSize.Size24] else Map[Enum.FontSize.Size18]
 	},
 	DisplayName = {
 		RelativeSize = if NoFFlagResponsiveUnitsDeprecateTenFoot then Enum.FontSize.Size24 else Enum.FontSize.Size18,
@@ -60,21 +63,21 @@ local config2 = {
 	Settings_Font = { Font = AppFonts.default:getDefault() },
 	Help_Title_Font = {
 		Font = AppFonts.default:getMedium(),
-		RelativeSize = config[Enum.FontSize.Size18]
+		RelativeSize = Map[Enum.FontSize.Size18]
 	},
 	Help_Text_Font = {
 		TextSize = 14.292000000000002,
 		Font = AppFonts.default:getDefault(),
-		RelativeSize = config[Enum.FontSize.Size18]
+		RelativeSize = Map[Enum.FontSize.Size18]
 	},
 	Help_Gamepad_Font = { Font = AppFonts.default:getMedium() },
 	Help_Touch_Font = {
 		Font = AppFonts.default:getBold(),
-		RelativeSize = config[Enum.FontSize.Size14]
+		RelativeSize = Map[Enum.FontSize.Size14]
 	},
 	Game_Settings_Font = {
 		Font = AppFonts.default:getDefault(),
-		RelativeSize = config[Enum.FontSize.Size24]
+		RelativeSize = Map[Enum.FontSize.Size24]
 	},
 	Conversation_Details_Font = { TextSize = 12.704, Font = AppFonts.default:getDefault() },
 	Utility_Text_Font = { TextSize = 17.468, Font = AppFonts.default:getDefault() },
@@ -88,13 +91,13 @@ local config2 = {
 	Semibold_Font = { Font = AppFonts.default:getSemibold() },
 	Bold_Font = { Font = AppFonts.default:getMedium() }
 }
-setmetatable(config1, {
+setmetatable(IgmConfig, {
 	__index = function(_, p1)
 		-- upvalues: DarkTheme (copy)
 		return DarkTheme[p1]
 	end
 })
-local config3 = {
+local Config = {
 	SETTINGS_SHIELD = "IGM_Background",
 	SETTINGS_SHIELD_TRANSPARENCY = "IGM_Background",
 	SELECTION_TEXT_COLOR_NORMAL = "White",
@@ -146,30 +149,34 @@ local config3 = {
 }
 
 local function getViewportSize()
-	return if _G.__TESTEZ_RUNNING_TEST__ then Vector2.new(1024, 1024) elseif workspace.CurrentCamera then if workspace.CurrentCamera.ViewportSize == Vector2.new(0, 0) or workspace.CurrentCamera.ViewportSize == Vector2.new(1, 1) then nil else workspace.CurrentCamera.ViewportSize else nil
+	if _G.__TESTEZ_RUNNING_TEST__ then
+		return Vector2.new(1024, 1024)
+	else
+		return if workspace.CurrentCamera then if workspace.CurrentCamera.ViewportSize == Vector2.new(0, 0) or workspace.CurrentCamera.ViewportSize == Vector2.new(1, 1) then nil else workspace.CurrentCamera.ViewportSize else nil
+	end
 end
 
 local ViewportSize = getViewportSize()
 local IsYBelow: boolean = ViewportSize and (UserInputService.TouchEnabled and (ViewportSize.Y < 500 or ViewportSize.X < 700))
-local config4 = {
+local PaddingInfo = {
 	PaddingTop = UDim.new(0, 0),
 	PaddingLeft = UDim.new(0, InGameMenu.HubPaddingX),
 	PaddingRight = UDim.new(0, InGameMenu.HubPaddingX),
 	PaddingBottom = UDim.new(0, InGameMenu.HubPaddingBottom)
 }
-local config5 = {
+local PaddingConfig = {
 	PaddingTop = UDim.new(0, 0),
 	PaddingLeft = UDim.new(0, 12),
 	PaddingRight = UDim.new(0, 12),
 	PaddingBottom = UDim.new(0, 12)
 }
-local config6 = {
+local Properties = {
 	AnchorPoint = Vector2.new(0.5, 0.5),
 	Position = UDim2.new(0.5, 0, 0.5, 10),
 	Size = UDim2.new(0, 0, 0, 0),
 	AutomaticSize = Enum.AutomaticSize.XY
 }
-local config7 = {
+local Properties1 = {
 	AnchorPoint = Vector2.new(0.5, 1),
 	Position = UDim2.new(0.5, 0, 1, 8),
 	Size = UDim2.new(0, 0, 0, 0),
@@ -196,21 +203,21 @@ return {
 		return IsYBelow
 	end,
 	HubPadding = function()
-		-- upvalues: getViewportSize (copy), UserInputService (copy), config5 (copy), config4 (copy)
-		local function _(): boolean
+		-- upvalues: getViewportSize (copy), UserInputService (copy), PaddingConfig (copy), PaddingInfo (copy)
+		local function v26(): boolean --[[ Line: 300 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: getViewportSize (upval), UserInputService (upval)
 			local ViewportSize = getViewportSize()
 			
 			return ViewportSize and (UserInputService.TouchEnabled and (ViewportSize.Y < 500 or ViewportSize.X < 700))
 		end
 		
-		local ViewportSize = getViewportSize()
-		local IsYBelow: boolean = ViewportSize and (UserInputService.TouchEnabled and (ViewportSize.Y < 500 or ViewportSize.X < 700))
 		
-		return if IsYBelow then config5 else config4
+		local Enabled: boolean = v26()
+		
+		return if Enabled then PaddingConfig else PaddingInfo
 	end,
 	MenuContainerPosition = function(p1)
-		-- upvalues: IsInExperienceUIVREnabled (copy), IsYBelow (ref), config7 (copy), config6 (copy)
+		-- upvalues: IsInExperienceUIVREnabled (copy), IsYBelow (ref), Properties1 (copy), Properties (copy)
 		if IsInExperienceUIVREnabled and p1 then
 			local MenuContainerPositionOverride = p1:getMenuContainerPositionOverride()
 			
@@ -218,7 +225,7 @@ return {
 				return MenuContainerPositionOverride
 			end
 		end
-		return if IsYBelow then config7 else config6
+		return if IsYBelow then Properties1 else Properties
 	end,
 	Images = Images,
 	getIconSize = GetIconSize,
@@ -230,68 +237,68 @@ return {
 		IsYBelow = ViewportSize and (UserInputService.TouchEnabled and (ViewportSize.Y < 500 or ViewportSize.X < 700))
 	end,
 	color = function(p1, p2)
-		-- upvalues: config3 (copy), config1 (copy), _Color3 (copy)
-		local Entry = config3[p1] or p1
+		-- upvalues: Config (copy), IgmConfig (copy), _Color3 (copy)
+		local Setting = Config[p1] or p1
 		
-		return if config1[Entry] then config1[Entry].Color else p2 or _Color3
+		return if IgmConfig[Setting] then IgmConfig[Setting].Color else p2 or _Color3
 	end,
 	transparency = function(p1, p2)
-		-- upvalues: config3 (copy), config1 (copy)
-		local Entry = config3[p1] or p1
+		-- upvalues: Config (copy), IgmConfig (copy)
+		local Setting = Config[p1] or p1
 		
-		return if config1[Entry] then config1[Entry].Transparency else p2 or 0
+		return if IgmConfig[Setting] then IgmConfig[Setting].Transparency else p2 or 0
 	end,
 	font = function(p1, p2)
-		-- upvalues: Default (copy), config3 (copy), config2 (copy)
+		-- upvalues: Default (copy), Config (copy), Data (copy)
 		if p2 then
-			local Entry = config3[p2] or p2
+			local Setting = Config[p2] or p2
 			
-			return if config2[Entry] then config2[Entry].Font else p1 or Default
+			return if Data[Setting] then Data[Setting].Font else p1 or Default
 		else
 			return Default
 		end
 	end,
 	fontSize = function(p1, p2)
-		-- upvalues: config (copy), config3 (copy), config2 (copy), Entry (copy)
+		-- upvalues: Map (copy), Config (copy), Data (copy), Entry (copy)
 		if p2 then
-			local Entry1 = config3[p2] or p2
+			local Setting = Config[p2] or p2
 			
-			return if config2[Entry1] then config2[Entry1].RelativeSize else p1 or Entry
+			return if Data[Setting] then Data[Setting].RelativeSize else p1 or Entry
 		else
-			return config[p1]
+			return Map[p1]
 		end
 	end,
-	textSize = function(p1: number, p2: string)
-		-- upvalues: GetUIScaleFunction (copy), IsYBelow (ref), config3 (copy), config2 (copy)
+	textSize = function(A: number, Str: string)
+		-- upvalues: GetUIScaleFunction (copy), IsYBelow (ref), Config (copy), Data (copy)
 		local UIScale = GetUIScaleFunction(false)
 		
-		if not p2 then
-			return p1 * 0.794 * UIScale
+		if not Str then
+			return A * 0.794 * UIScale
 		end
-		if IsYBelow and p2 == "UtilityRow" then
-			p2 = "UtilityRowSmall"
-		elseif IsYBelow and p2 == "UtilityText" then
-			p2 = "UtilityTextSmall"
+		if IsYBelow and Str == "UtilityRow" then
+			Str = "UtilityRowSmall"
+		elseif IsYBelow and Str == "UtilityText" then
+			Str = "UtilityTextSmall"
 		end
-		local Entry = config3[p2] or p2
+		local Setting = Config[Str] or Str
 		
-		return if p1 == nil then if config2[Entry] and config2[Entry].TextSize then config2[Entry].TextSize else p1 * 0.794 or 19 elseif config2[Entry] and config2[Entry].TextSize then config2[Entry].TextSize * UIScale else p1 * 0.794 * UIScale
+		return if A == nil then if Data[Setting] and Data[Setting].TextSize then Data[Setting].TextSize else A * 0.794 or 19 elseif Data[Setting] and Data[Setting].TextSize then Data[Setting].TextSize * UIScale else A * 0.794 * UIScale
 	end,
 	hydrateLabel = function(Label, p1, p2)
-		-- upvalues: config3 (copy), config1 (copy), config2 (copy)
-		local Entry = config3[p1] or p1
+		-- upvalues: Config (copy), IgmConfig (copy), Data (copy)
+		local Setting = Config[p1] or p1
 		
-		if config1[Entry] then
-			local Entry1 = config1[Entry]
-			Label.TextColor3 = Entry1.Color
-			Label.TextTransparency = Entry1.Transparency
+		if IgmConfig[Setting] then
+			local IgmSetting = IgmConfig[Setting]
+			Label.TextColor3 = IgmSetting.Color
+			Label.TextTransparency = IgmSetting.Transparency
 		end
-		if config2[p2] then
-			local Entry2 = config2[Entry]
-			Label.Font = Entry2.RelativeSize * 19.2
-			Label.TextSize = Entry2.TextSize
+		if Data[p2] then
+			local Entry = Data[Setting]
+			Label.Font = Entry.RelativeSize * 19.2
+			Label.TextSize = Entry.TextSize
 		end
 	end,
 	platformNameIconSize = UDim2.fromOffset(36, 36),
-	selectionCursor = config1.SelectionCursor
+	selectionCursor = IgmConfig.SelectionCursor
 }

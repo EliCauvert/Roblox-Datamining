@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent.Parent.Parent
 local FoundationModule = require(Parent1.Foundation)
 local RbxDesignFoundationsV1Module = require(Parent1.RbxDesignFoundationsV1)
@@ -6,7 +9,7 @@ local ConstantsModule = require(Parent.Constants)
 local ColorMode = FoundationModule.Enums.ColorMode
 local Device = FoundationModule.Enums.Device
 
-local function _(p1)
+local function createFoundationTokens(p1)
 	-- upvalues: FoundationModule (copy), Device (copy)
 	return function(p2)
 		-- upvalues: FoundationModule (upval), p1 (copy), Device (upval)

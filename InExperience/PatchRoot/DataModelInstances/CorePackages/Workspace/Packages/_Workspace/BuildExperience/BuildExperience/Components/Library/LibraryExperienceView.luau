@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.2ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -20,7 +23,7 @@ local UseHardwareInsetsModule = require(BuildExperience.Components.ChatSheet.use
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
 local FFlagBuildExperienceLibraryHeaderTopPaddingModule = require(BuildExperience.Flags.FFlagBuildExperienceLibraryHeaderTopPadding)
 local FFlagBuildExperienceLibraryPolish1204Module = require(BuildExperience.Flags.FFlagBuildExperienceLibraryPolish1204)
-local config = {
+local Config = {
 	Top = {
 		UDim2.fromOffset(-10000, -10000),
 		UDim2.new(1, 20000, 0, 10000)
@@ -34,7 +37,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), UseHardwareInsetsModule (copy), ReactModule (copy), MotionModule (copy), ReleaseFocusWithinModule (copy), UseTypedQueryBindingModule (copy), config (copy), View (copy), FFlagBuildExperienceLibraryHeaderTopPaddingModule (copy), IconButton (copy), FFlagBuildExperienceLibrary (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Text (copy), SearchBarContainerModule (copy), FFlagBuildExperienceLibraryPolish1204Module (copy), Button (copy), SegmentedControl (copy), LibraryWorldBackdropViewModule (copy)
+	-- upvalues: FoundationModule (copy), UseHardwareInsetsModule (copy), ReactModule (copy), MotionModule (copy), ReleaseFocusWithinModule (copy), UseTypedQueryBindingModule (copy), Config (copy), View (copy), FFlagBuildExperienceLibraryHeaderTopPaddingModule (copy), IconButton (copy), FFlagBuildExperienceLibrary (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Text (copy), SearchBarContainerModule (copy), FFlagBuildExperienceLibraryPolish1204Module (copy), Button (copy), SegmentedControl (copy), LibraryWorldBackdropViewModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ReducedMotion = FoundationModule.Hooks.usePreferences().reducedMotion
 	local Bottom = UseHardwareInsetsModule().bottom
@@ -79,29 +82,29 @@ return function(p1)
 		if Current == nil or p1.isWorldAvailable ~= false then
 			return nil
 		end
-		local Selectables = { [Current] = Current.Selectable }
+		local Map = { [Current] = Current.Selectable }
 		local TextTransparencies = {}
 		
-		for _, descendant in Current:GetDescendants() do
-			if descendant:IsA("GuiButton") then
-				Selectables[descendant] = descendant.Selectable
-			elseif descendant:IsA("TextLabel") then
-				TextTransparencies[descendant] = descendant.TextTransparency
+		for _, Descendant in Current:GetDescendants() do
+			if Descendant:IsA("GuiButton") then
+				Map[Descendant] = Descendant.Selectable
+			elseif Descendant:IsA("TextLabel") then
+				TextTransparencies[Descendant] = Descendant.TextTransparency
 			end
 		end
-		for selectable in Selectables do
-			selectable.Selectable = false
+		for i in Map do
+			i.Selectable = false
 		end
-		for Label, textTransparency in TextTransparencies do
-			Label.TextTransparency = 1 - (1 - textTransparency) * 0.5
+		for Label, TextTransparency in TextTransparencies do
+			Label.TextTransparency = 1 - (1 - TextTransparency) * 0.5
 		end
 		return function()
-			-- upvalues: Selectables (copy), TextTransparencies (copy)
-			for i, selectable in Selectables do
-				i.Selectable = selectable
+			-- upvalues: Map (copy), TextTransparencies (copy)
+			for i, Selectable in Map do
+				i.Selectable = Selectable
 			end
-			for Label, textTransparency in TextTransparencies do
-				Label.TextTransparency = textTransparency
+			for Label, TextTransparency in TextTransparencies do
+				Label.TextTransparency = TextTransparency
 			end
 		end
 	end, { p1.isWorldAvailable, p1.showModeControl })
@@ -142,21 +145,19 @@ return function(p1)
 		end
 	end
 	
-	local function _()
+	local function v46() --[[ Line: 161 | Recovered 4 calls inlined by the compiler ]]
 		-- upvalues: ReleaseFocusWithinModule (upval), UseRefResult1 (copy)
 		ReleaseFocusWithinModule(UseRefResult1.current)
 	end
 	
 	local UseTypedQueryBindingModuleResult, UseTypedQueryBindingModuleResult2 = UseTypedQueryBindingModule(p1.query)
 	
-	local _ = function()
+	local function _()
 		-- upvalues: UseTypedQueryBindingModuleResult2 (copy), p1 (copy)
 		UseTypedQueryBindingModuleResult2("")
 		
 		if p1.onSearchReset == nil then
 			p1.onQueryChanged("")
-			
-			return
 		else
 			p1.onSearchReset()
 		end
@@ -164,10 +165,10 @@ return function(p1)
 	
 	local Elements = {}
 	
-	for i, value in config do
+	for i, Value in Config do
 		Elements[i] = ReactModule.createElement(View, {
-			Position = value[1],
-			Size = value[2],
+			Position = Value[1],
+			Size = Value[2],
 			backgroundStyle = MapResult,
 			testId = `Library.Experience.SafeAreaFill.{i}`
 		})
@@ -208,9 +209,9 @@ return function(p1)
 					icon = if OnBack == nil and not FFlagBuildExperienceLibrary then IconName.X else IconName.ChevronLargeLeft,
 					ref = UseRefResult2,
 					onActivated = function()
-						-- upvalues: OnBack (copy), p1 (copy), ReleaseFocusWithinModule (upval), UseRefResult1 (copy), UseStateResult2_1 (copy), IsUseStateResultMatch1 (copy), UseTypedQueryBindingModuleResult2 (copy)
+						-- upvalues: OnBack (copy), p1 (copy), ReleaseFocusWithinModule (upval), UseRefResult1 (copy), UseStateResult2_1 (copy), IsUseStateResultMatch1 (copy), UseTypedQueryBindingModuleResult2 (copy), v46 (copy)
 						local OnBack1: () -> () = OnBack or p1.onLeave
-						ReleaseFocusWithinModule(UseRefResult1.current)
+						v46()
 						UseStateResult2_1(nil)
 						
 						if not IsUseStateResultMatch1 or OnBack ~= nil then
@@ -222,8 +223,6 @@ return function(p1)
 						
 						if p1.onSearchReset == nil then
 							p1.onQueryChanged("")
-							
-							return
 						else
 							p1.onSearchReset()
 						end
@@ -248,21 +247,19 @@ return function(p1)
 						p1.onQueryChanged(p2)
 					end,
 					clear = function()
-						-- upvalues: ReleaseFocusWithinModule (upval), UseRefResult1 (copy), UseTypedQueryBindingModuleResult2 (copy), p1 (copy)
-						ReleaseFocusWithinModule(UseRefResult1.current)
+						-- upvalues: ReleaseFocusWithinModule (upval), UseRefResult1 (copy), UseTypedQueryBindingModuleResult2 (copy), p1 (copy), v46 (copy)
+						v46()
 						UseTypedQueryBindingModuleResult2("")
 						
 						if p1.onSearchReset == nil then
 							p1.onQueryChanged("")
-							
-							return
 						else
 							p1.onSearchReset()
 						end
 					end,
 					onDismiss = function()
-						-- upvalues: ReleaseFocusWithinModule (upval), UseRefResult1 (copy), UseStateResult2_1 (copy)
-						ReleaseFocusWithinModule(UseRefResult1.current)
+						-- upvalues: ReleaseFocusWithinModule (upval), UseRefResult1 (copy), UseStateResult2_1 (copy), v46 (copy)
+						v46()
 						UseStateResult2_1(nil)
 					end,
 					onFocusLost = function(p2)
@@ -295,8 +292,8 @@ return function(p1)
 				LayoutOrder = if FFlagBuildExperienceLibraryPolish1204Module then 3 else 4,
 				text = p1.selectAllLabel,
 				onActivated = function()
-					-- upvalues: ReleaseFocusWithinModule (upval), UseRefResult1 (copy), p1 (copy)
-					ReleaseFocusWithinModule(UseRefResult1.current)
+					-- upvalues: ReleaseFocusWithinModule (upval), UseRefResult1 (copy), p1 (copy), v46 (copy)
+					v46()
 					p1.onSelectAll()
 				end,
 				size = if FFlagBuildExperienceLibraryPolish1204Module then InputSize.Large else InputSize.Medium,

@@ -1,4 +1,7 @@
-﻿local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
+
+local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
 local Parent = AvatarExperienceAnalytics.Parent
 local _ = require(Parent.UnifiedEventEnums)
 local UnifiedEventLogConstantsModule = require(AvatarExperienceAnalytics.UnifiedEventLogConstants)
@@ -27,32 +30,32 @@ local FFlagAppIaHomeCampaignSubTab = SharedFlagsModule.FFlagAppIaHomeCampaignSub
 local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local AXFixHomepageTryOnScreenAnalytics = game:DefineFastFlag("AXFixHomepageTryOnScreenAnalytics", false)
-local config = {
+local Map = {
 	[AppPage.Home] = ImpressionEnumsModule.MarketplaceSurfaceType.DISCOVERY_HOMEPAGE,
 	[AppPage.SearchPage] = ImpressionEnumsModule.MarketplaceSurfaceType.DISCOVERY_SEARCH_RESULTS,
 	[AppPage.Campaign] = if FFlagAppIaHomeCampaignSubTab then ImpressionEnumsModule.MarketplaceSurfaceType.DISCOVERY_HOMEPAGE else nil
 }
-local config1 = {
+local Map1 = {
 	[AppPage.Home] = UnifiedLoggingSurface.DISCOVERY_HOMEPAGE,
 	[AppPage.SearchPage] = UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS,
 	[AppPage.Campaign] = if FFlagAppIaHomeCampaignSubTab then UnifiedLoggingSurface.DISCOVERY_HOMEPAGE else nil
 }
 
-local function _(p1, Message, PropName)
+local function reportOpenMarketplaceTryOnPropError(p1, Message, PropName)
 	-- upvalues: SduiActionType (copy), SduiErrorType (copy)
-	local config = {
+	local Data = {
 		name = SduiActionType.OpenMarketplaceTryOn,
 		message = Message
 	}
 	
 	if PropName ~= nil then
-		config.propName = PropName
+		Data.propName = PropName
 	end
-	p1.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, config, p1.appPage)
+	p1.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, Data, p1.appPage)
 end
 
 return function(p1, p2, p3)
-	-- upvalues: SduiActionType (copy), SduiErrorType (copy), UnifiedEventLogEnumsModule (copy), FFlagAXUnifiedEventCounters (copy), config1 (copy), FFlagAppIaHomeCampaignSubTab (copy), AppPage (copy), DiscoveryTabCategory (copy), FFlagAXFixHomeAvatarsUnifiedPurchase (copy), FindAnalyticsFieldInAncestorsFunction (copy), config (copy), ImpressionEnumsModule (copy), AXFixHomepageTryOnScreenAnalytics (copy), AnalyticsServiceModule (copy), FFlagAXUnifiedEventStrictPayloads (copy), UnifiedLoggingSurface (copy), FFlagAXDiscoveryItemPurchaseAttribution (copy), SendUnifiedEventLogModule (copy), UnifiedEventCounterAggregatorModule (copy), AXUnifiedEventFilterModule (copy), UnifiedEventLogConstantsModule (copy), AvatarScreen (copy), FFlagAXEnableHomeTryOnComplexView (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy)
+	-- upvalues: SduiActionType (copy), SduiErrorType (copy), UnifiedEventLogEnumsModule (copy), FFlagAXUnifiedEventCounters (copy), Map1 (copy), FFlagAppIaHomeCampaignSubTab (copy), AppPage (copy), DiscoveryTabCategory (copy), FFlagAXFixHomeAvatarsUnifiedPurchase (copy), FindAnalyticsFieldInAncestorsFunction (copy), Map (copy), ImpressionEnumsModule (copy), AXFixHomepageTryOnScreenAnalytics (copy), AnalyticsServiceModule (copy), FFlagAXUnifiedEventStrictPayloads (copy), UnifiedLoggingSurface (copy), FFlagAXDiscoveryItemPurchaseAttribution (copy), SendUnifiedEventLogModule (copy), UnifiedEventCounterAggregatorModule (copy), AXUnifiedEventFilterModule (copy), UnifiedEventLogConstantsModule (copy), AvatarScreen (copy), FFlagAXEnableHomeTryOnComplexView (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy)
 	local ActionParams = p1 and p1.actionParams or nil
 	
 	if ActionParams == nil then
@@ -87,7 +90,7 @@ return function(p1, p2, p3)
 		
 		return
 	end
-	local ASSET = if Text1 == "Asset" then UnifiedEventLogEnumsModule.MarketplaceUnifiedItemType.ASSET elseif Text1 == "Bundle" then UnifiedEventLogEnumsModule.MarketplaceUnifiedItemType.BUNDLE elseif Text1 == "Look" then UnifiedEventLogEnumsModule.MarketplaceUnifiedItemType.LOOK else UnifiedEventLogEnumsModule.MarketplaceUnifiedItemType.UNDEFINED_ITEM_TYPE
+	local Asset = if Text1 == "Asset" then UnifiedEventLogEnumsModule.MarketplaceUnifiedItemType.ASSET elseif Text1 == "Bundle" then UnifiedEventLogEnumsModule.MarketplaceUnifiedItemType.BUNDLE elseif Text1 == "Look" then UnifiedEventLogEnumsModule.MarketplaceUnifiedItemType.LOOK else UnifiedEventLogEnumsModule.MarketplaceUnifiedItemType.UNDEFINED_ITEM_TYPE
 	local ItemSubTypeName = ActionParams.itemSubTypeName
 	
 	if (Text1 == "Asset" or Text1 == "Bundle") and ItemSubTypeName == nil then
@@ -109,17 +112,17 @@ return function(p1, p2, p3)
 		}, p3.appPage)
 	end
 	local Text2 = Text1 .. Text
-	local Entry = config1[p3.appPage]
-	local CAMPAIGN = if FFlagAppIaHomeCampaignSubTab and p3.appPage == AppPage.Campaign then DiscoveryTabCategory.CAMPAIGN else nil
-	local Config = if FFlagAXFixHomeAvatarsUnifiedPurchase then {
+	local Entry = Map1[p3.appPage]
+	local Campaign = if FFlagAppIaHomeCampaignSubTab and p3.appPage == AppPage.Campaign then DiscoveryTabCategory.CAMPAIGN else nil
+	local WidgetInfo = if FFlagAXFixHomeAvatarsUnifiedPurchase then {
 		widgetId = FindAnalyticsFieldInAncestorsFunction("widgetId", p2),
 		widgetType = FindAnalyticsFieldInAncestorsFunction("widgetType", p2),
 		widgetItemIds = FindAnalyticsFieldInAncestorsFunction("widgetItemIds", p2),
 		requestId = FindAnalyticsFieldInAncestorsFunction("requestId", p2),
 		itemPosition = FindAnalyticsFieldInAncestorsFunction("itemPosition", p2)
 	} else nil
-	local v1 = "TryOnScreen"
-	local Entry1 = config[p3.appPage]
+	local Str = "TryOnScreen"
+	local Entry1 = Map[p3.appPage]
 	
 	if Entry1 == nil then
 		p3.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
@@ -127,7 +130,7 @@ return function(p1, p2, p3)
 			message = `Unsupported appPage for OpenMarketplaceTryOn action: {p3.appPage}`
 		}, p3.appPage)
 	else
-		local config2 = {
+		local Data = {
 			group = "AvatarItemWidgetClick",
 			actionType = ImpressionEnumsModule.ActionType.UI_BUTTON_CLICK,
 			surface = Entry1,
@@ -136,8 +139,8 @@ return function(p1, p2, p3)
 		}
 		
 		if not AXFixHomepageTryOnScreenAnalytics and p3.appPage == AppPage.Home then
-			v1 = "HomeTryOnScreen"
-			config2 = {
+			Str = "HomeTryOnScreen"
+			Data = {
 				group = "HomePageAvatarWidgetClick",
 				actionType = ImpressionEnumsModule.ActionType.UI_BUTTON_CLICK,
 				surface = ImpressionEnumsModule.MarketplaceSurfaceType.HOMEPAGE,
@@ -146,52 +149,52 @@ return function(p1, p2, p3)
 			}
 		end
 		if not FFlagAppIaHomeCampaignSubTab or p3.appPage ~= AppPage.Campaign then
-			config2.event_sender_api = ImpressionEnumsModule.MarketplaceEventSenderAPI.SEND_ROBLOX_TELEMETRY_EVENT
-			AnalyticsServiceModule.EventStream:sendTelemetryEvent(v1, "marketplaceOrganicFELog", config2)
+			Data.event_sender_api = ImpressionEnumsModule.MarketplaceEventSenderAPI.SEND_ROBLOX_TELEMETRY_EVENT
+			AnalyticsServiceModule.EventStream:sendTelemetryEvent(Str, "marketplaceOrganicFELog", Data)
 		end
-		local config4 = nil
+		local Data1 = nil
 		if FFlagAXFixHomeAvatarsUnifiedPurchase then
-			config4 = {
+			Data1 = {
 				action = UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.ITEM_SELECTED,
 				surface = Entry,
 				itemId = if FFlagAXUnifiedEventStrictPayloads then Text else ItemId,
-				itemType = ASSET
+				itemType = Asset
 			}
 			
-			if Config.widgetId ~= nil and (Config.widgetType ~= nil and (Config.widgetItemIds ~= nil and Config.requestId ~= nil)) then
-				config4.widgetId = if FFlagAXUnifiedEventStrictPayloads then tostring(Config.widgetId) else Config.widgetId
-				config4.widgetType = if FFlagAXUnifiedEventStrictPayloads then tostring(Config.widgetType) else Config.widgetType
-				config4.widgetItemIds = if FFlagAXUnifiedEventStrictPayloads then tostring(Config.widgetItemIds) else Config.widgetItemIds
-				config4.requestId = if FFlagAXUnifiedEventStrictPayloads then tostring(Config.requestId) else Config.requestId
-				config4.uiTreatmentType = UnifiedEventLogEnumsModule.WidgetUiTreatment.ITEM_GROUP
-				config4.widgetItemPrice = Number
+			if WidgetInfo.widgetId ~= nil and (WidgetInfo.widgetType ~= nil and (WidgetInfo.widgetItemIds ~= nil and WidgetInfo.requestId ~= nil)) then
+				Data1.widgetId = if FFlagAXUnifiedEventStrictPayloads then tostring(WidgetInfo.widgetId) else WidgetInfo.widgetId
+				Data1.widgetType = if FFlagAXUnifiedEventStrictPayloads then tostring(WidgetInfo.widgetType) else WidgetInfo.widgetType
+				Data1.widgetItemIds = if FFlagAXUnifiedEventStrictPayloads then tostring(WidgetInfo.widgetItemIds) else WidgetInfo.widgetItemIds
+				Data1.requestId = if FFlagAXUnifiedEventStrictPayloads then tostring(WidgetInfo.requestId) else WidgetInfo.requestId
+				Data1.uiTreatmentType = UnifiedEventLogEnumsModule.WidgetUiTreatment.ITEM_GROUP
+				Data1.widgetItemPrice = Number
 			else
-				config4.organicItemPrice = Number
+				Data1.organicItemPrice = Number
 			end
 		else
-			config4 = {
+			Data1 = {
 				widgetId = "DiscoveryHomepageAvatarWidget:1234",
 				widgetType = "DiscoveryHomepageAvatarWidget",
 				action = UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.ITEM_SELECTED,
 				surface = UnifiedLoggingSurface.DISCOVERY_HOMEPAGE,
 				itemId = ItemId,
-				itemType = ASSET,
+				itemType = Asset,
 				uiTreatmentType = UnifiedEventLogEnumsModule.WidgetUiTreatment.ITEM_GROUP,
 				widgetItemPrice = Number
 			}
 		end
-		config4.category = CAMPAIGN
+		Data1.category = Campaign
 		
 		if FFlagAXDiscoveryItemPurchaseAttribution then
-			SendUnifiedEventLogModule(config4)
+			SendUnifiedEventLogModule(Data1)
 		else
 			if FFlagAXUnifiedEventCounters then
-				UnifiedEventCounterAggregatorModule.record(config4, AXUnifiedEventFilterModule.filter(config4, { skipReporting = true }))
+				UnifiedEventCounterAggregatorModule.record(Data1, AXUnifiedEventFilterModule.filter(Data1, { skipReporting = true }))
 			end
-			AnalyticsServiceModule.EventStream:sendTelemetryEvent(UnifiedEventLogConstantsModule.EVENT_NAME, UnifiedEventLogConstantsModule.EVENT_NAME, config4)
+			AnalyticsServiceModule.EventStream:sendTelemetryEvent(UnifiedEventLogConstantsModule.EVENT_NAME, UnifiedEventLogConstantsModule.EVENT_NAME, Data1)
 		end
 	end
-	local config3 = {
+	local Data1 = {
 		name = AppPage.AvatarExperienceWrapper,
 		detail = Text2,
 		extraProps = {
@@ -207,19 +210,17 @@ return function(p1, p2, p3)
 				itemType = Text1,
 				itemSubTypeName = if Text1 == "Look" then nil else ItemSubTypeName,
 				fromSurface = Entry,
-				fromCategory = CAMPAIGN,
+				fromCategory = Campaign,
 				detail = Text2,
 				simpleView = p3.appPage == AppPage.Home and not FFlagAXEnableHomeTryOnComplexView,
-				avatarUnifiedAttribution = if FFlagAXFixHomeAvatarsUnifiedPurchase then Config else nil
+				avatarUnifiedAttribution = if FFlagAXFixHomeAvatarsUnifiedPurchase then WidgetInfo else nil
 			}
 		}
 	}
 	
 	if FFlagSignalsNavP3Dispatch then
-		NavigationCommands.down(NavigationCommands.fromLegacyPage(config3))
-		
-		return
+		NavigationCommands.down(NavigationCommands.fromLegacyPage(Data1))
 	else
-		p3.dependencies.dispatch(NavigateDownFunction(config3))
+		p3.dependencies.dispatch(NavigateDownFunction(Data1))
 	end
 end

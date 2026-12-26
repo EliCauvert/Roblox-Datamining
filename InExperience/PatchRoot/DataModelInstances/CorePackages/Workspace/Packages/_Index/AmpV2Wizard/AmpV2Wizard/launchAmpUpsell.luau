@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local _ = require(Parent.Types)
 local StartAmpUpsellModule = require(Parent.startAmpUpsell)
@@ -14,7 +17,7 @@ return function(p1, p2, p3)
 			if not SharedFlagsModule.FFlagEnableAmpV2Wizard then
 				return false
 			end
-			local config = {
+			local Data = {
 				name = require(Parent1.RobloxAppEnums).AppPage.AmpV2Wizard,
 				extraProps = ExtraProps
 			}
@@ -27,14 +30,14 @@ return function(p1, p2, p3)
 					return false
 				end
 				local NavigationCommands = RobloxAppNavigationModule.NavigationCommands
-				NavigationCommands.down(NavigationCommands.fromLegacyPage(config), p3)
+				NavigationCommands.down(NavigationCommands.fromLegacyPage(Data), p3)
 			else
 				local Navigation = p4:getState().Navigation
 				
 				if not Navigation or Navigation.lockNavigationActions and not p3 then
 					return false
 				end
-				p4:dispatch(require(Parent1.NavigationRodux).Thunks.NavigateDown(config, p3))
+				p4:dispatch(require(Parent1.NavigationRodux).Thunks.NavigateDown(Data, p3))
 			end
 			return true
 		end, false)

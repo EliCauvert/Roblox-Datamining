@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -14,8 +17,8 @@ return ReactModule.memo(function(Frame)
 	-- upvalues: UseTokensFunction (copy), GetColorStyleWithTransparencyModule (copy), ReactModule (copy), ReactOtterModule (copy), View (copy), Skeleton (copy), Radius (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Preview = Frame.preview
-	local MapResult = Frame.animationRatio:map(function(p1: number): number
-		return 1 - p1
+	local MapResult = Frame.animationRatio:map(function(A: number): number
+		return 1 - A
 	end)
 	local MapResult1 = MapResult:map(function(p1)
 		-- upvalues: GetColorStyleWithTransparencyModule (upval), UseTokensResult (copy)
@@ -32,8 +35,8 @@ return ReactModule.memo(function(Frame)
 			UseAnimatedBindingResult2(ReactOtterModule.ease(1, { duration = 0.1, easingStyle = Enum.EasingStyle.Quad }))
 		end
 	end, { Preview.isLoading })
-	local MapResult2 = UseAnimatedBindingResult:map(function(p1: number): number
-		return 1 - p1
+	local MapResult2 = UseAnimatedBindingResult:map(function(A: number): number
+		return 1 - A
 	end)
 	
 	return ReactModule.createElement(View, {

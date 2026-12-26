@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local MomentsTypesModule = require(Parent.MomentsTypes)
@@ -11,18 +14,18 @@ local ShareLinkTargetIdType = MomentsTypesModule.Enums.ShareLinkTargetIdType
 
 return function(p1)
 	-- upvalues: DataHydrationModule (copy), NewResult (copy), MomentsGetMomentsStoreModule (copy), MomentStatus (copy), FFlagAppChatMomentShareCardEdgeCasesModule (copy), ShareLinkTargetIdType (copy)
-	local P0 = p1 or {}
+	local p2 = p1 or {}
 	
 	local function createResolver(FeedItemId)
-		-- upvalues: DataHydrationModule (upval), P0 (copy), NewResult (upval), MomentsGetMomentsStoreModule (upval), MomentStatus (upval), FFlagAppChatMomentShareCardEdgeCasesModule (upval), ShareLinkTargetIdType (upval)
+		-- upvalues: DataHydrationModule (upval), p2 (copy), NewResult (upval), MomentsGetMomentsStoreModule (upval), MomentStatus (upval), FFlagAppChatMomentShareCardEdgeCasesModule (upval), ShareLinkTargetIdType (upval)
 		return DataHydrationModule.createDataResolver({
 			supportsMultiGet = true,
 			queueProcessDelaySec = 0,
 			replaceItems = true,
-			cache = DataHydrationModule.createDataCache(P0.ttlSeconds, P0.failedTtlSeconds),
-			logError = function(p2)
+			cache = DataHydrationModule.createDataCache(p2.ttlSeconds, p2.failedTtlSeconds),
+			logError = function(p3)
 				-- upvalues: NewResult (upval)
-				NewResult:warning(`Error resolving Moment details: {tostring(p2)}`)
+				NewResult:warning(`Error resolving Moment details: {tostring(p3)}`)
 			end,
 			fetchFn = function(List)
 				-- upvalues: MomentsGetMomentsStoreModule (upval), FeedItemId (copy), MomentStatus (upval), FFlagAppChatMomentShareCardEdgeCasesModule (upval), ShareLinkTargetIdType (upval)
@@ -33,20 +36,20 @@ return function(p1)
 				end
 				return MomentsGetMomentsStoreModule(false).getMomentsByIds(List1, FeedItemId):andThen(function(Result)
 					-- upvalues: MomentStatus (upval), FFlagAppChatMomentShareCardEdgeCasesModule (upval), FeedItemId (upval), ShareLinkTargetIdType (upval), List (copy)
-					local t = {}
+					local T = {}
 					
-					for _, moment in Result.moments do
-						local IsNotStatusMatch: boolean = moment.isModerated ~= true and moment.status ~= MomentStatus.Deleted
+					for _, Moment in Result.moments do
+						local IsNotStatusMatch: boolean = Moment.isModerated ~= true and Moment.status ~= MomentStatus.Deleted
 						
 						if FFlagAppChatMomentShareCardEdgeCasesModule or IsNotStatusMatch then
-							local FeedItemId1 = if FeedItemId == ShareLinkTargetIdType.FeedItemId then moment.recommendationMetadata.feedItemId else moment.momentId
+							local FeedItemId1 = if FeedItemId == ShareLinkTargetIdType.FeedItemId then Moment.recommendationMetadata.feedItemId else Moment.momentId
 							
 							if FeedItemId1 ~= nil and List[FeedItemId1] ~= nil then
-								t[FeedItemId1] = moment
+								T[FeedItemId1] = Moment
 							end
 						end
 					end
-					return t
+					return T
 				end)
 			end
 		})
@@ -55,23 +58,23 @@ return function(p1)
 	local Resolver = createResolver(nil)
 	local Resolver1 = createResolver(ShareLinkTargetIdType.FeedItemId)
 	
-	local function _(FeedItemId)
+	local function getResolver(FeedItemId) --[[ Line: 78 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: ShareLinkTargetIdType (upval), Resolver1 (copy), Resolver (copy)
 		return if FeedItemId == ShareLinkTargetIdType.FeedItemId then Resolver1 else Resolver
 	end
 	
 	return {
-		getCachedMomentDetails = function(p2, FeedItemId)
-			-- upvalues: ShareLinkTargetIdType (upval), Resolver1 (copy), Resolver (copy)
-			return (if FeedItemId == ShareLinkTargetIdType.FeedItemId then Resolver1 else Resolver).getCachedItem(p2)
+		getCachedMomentDetails = function(p3, p4)
+			-- upvalues: ShareLinkTargetIdType (upval), Resolver1 (copy), Resolver (copy), getResolver (copy)
+			return getResolver(p4).getCachedItem(p3)
 		end,
-		fetchMomentDetails = function(p2, FeedItemId)
-			-- upvalues: ShareLinkTargetIdType (upval), Resolver1 (copy), Resolver (copy)
-			return (if FeedItemId == ShareLinkTargetIdType.FeedItemId then Resolver1 else Resolver).fetchItem(p2)
+		fetchMomentDetails = function(p3, p4)
+			-- upvalues: ShareLinkTargetIdType (upval), Resolver1 (copy), Resolver (copy), getResolver (copy)
+			return getResolver(p4).fetchItem(p3)
 		end,
-		getAndFetchMomentDetails = function(p2, FeedItemId)
-			-- upvalues: ShareLinkTargetIdType (upval), Resolver1 (copy), Resolver (copy)
-			return (if FeedItemId == ShareLinkTargetIdType.FeedItemId then Resolver1 else Resolver).getAndFetchItem(p2)
+		getAndFetchMomentDetails = function(p3, p4)
+			-- upvalues: ShareLinkTargetIdType (upval), Resolver1 (copy), Resolver (copy), getResolver (copy)
+			return getResolver(p4).getAndFetchItem(p3)
 		end,
 		clear = function()
 			-- upvalues: Resolver (copy), Resolver1 (copy)

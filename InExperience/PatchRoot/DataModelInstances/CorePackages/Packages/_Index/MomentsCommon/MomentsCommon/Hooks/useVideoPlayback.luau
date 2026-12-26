@@ -1,4 +1,7 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -9,15 +12,15 @@ local UseStateFunction = ReactModule.useState
 local UseToggleStateModule = require(MomentsCommon.Hooks.useToggleState)
 local SignalModule = require(MomentsCommon.Utils.Signal)
 local _ = require(MomentsCommon.Types)
-local config = {
+local Config = {
 	autoplay = false,
 	looping = false,
-	playbackRegion = NumberRange.new(0, 1e999)
+	playbackRegion = NumberRange.new(0, math.huge)
 }
 
 return function(p1, VideoContent, p2)
-	-- upvalues: CryoModule (copy), config (copy), UseRefFunction (copy), UseToggleStateModule (copy), UseStateFunction (copy), SignalModule (copy), UseCallbackFunction (copy), UseEffectFunction (copy)
-	local UnionResult = CryoModule.Dictionary.union(config, p2 or {})
+	-- upvalues: CryoModule (copy), Config (copy), UseRefFunction (copy), UseToggleStateModule (copy), UseStateFunction (copy), SignalModule (copy), UseCallbackFunction (copy), UseEffectFunction (copy)
+	local UnionResult = CryoModule.Dictionary.union(Config, p2 or {})
 	local UseRefResult = UseRefFunction(nil)
 	local UseToggleStateModuleResult = UseToggleStateModule(false)
 	local UseToggleStateModuleResult1 = UseToggleStateModule(UnionResult.autoplay)
@@ -66,8 +69,6 @@ return function(p1, VideoContent, p2)
 		if UseRefResult.current then
 			UseRefResult.current.TimePosition = UnionResult.playbackRegion.Min
 			UseRefResult1.current:fire()
-			
-			return
 		end
 	end, { UnionResult.playbackRegion })
 	UseEffectFunction(function()

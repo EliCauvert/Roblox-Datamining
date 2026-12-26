@@ -1,4 +1,7 @@
-﻿local ShareSheet = script:FindFirstAncestor("ShareSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local Parent = ShareSheet.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -81,7 +84,7 @@ return function(Frame)
 	local NextOrder = if FFlagShareSheetDesktopReadinessModule then CreateNextOrderFunction() else nil
 	local NextOrderResult = if FFlagShareSheetDesktopReadinessModule then NextOrder() else nil
 	local NextOrderResult1 = if FFlagShareSheetDesktopReadinessModule then NextOrder() else nil
-	local config = {
+	local Data = {
 		CopyLink = ReactModule.createElement(ShareSheetItemContainerModule, {
 			icon = if UseStateResult then IconName.Check else IconName.ChainLink,
 			label = if UseStateResult then UseLocalizationResult.copied else UseLocalizationResult.copyLink,
@@ -104,5 +107,5 @@ return function(Frame)
 		LayoutOrder = Frame.LayoutOrder,
 		margin = Frame.rowLayout.margin,
 		gap = Frame.rowLayout.gap
-	}, config) else ReactModule.createElement(View, { tag = "row gap-medium size-full-0 auto-y" }, config)
+	}, Data) else ReactModule.createElement(View, { tag = "row gap-medium size-full-0 auto-y" }, Data)
 end

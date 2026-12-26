@@ -1,7 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
+local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
-local View = require(Parent.Foundation).View
+local View = FoundationModule.View
 local MediaSurfaceContext = MomentsCommonModule.Media.MediaSurfaceContext
 local _Vector2 = Vector2.new(0.5, 0.5)
 

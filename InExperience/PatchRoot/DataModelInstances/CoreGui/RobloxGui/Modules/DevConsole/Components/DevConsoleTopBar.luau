@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local _ = game:GetService("CoreGui").RobloxGui
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -47,8 +50,6 @@ function DevConsoleTopBar.init(p1)
 			if Input.UserInputType == Enum.UserInputType.MouseMovement then
 				local NewStartPos = p1.state.startPos - p1.state.startOffset + Input.Position
 				p1.props.dispatchSetDevConsolePosition((UDim2.new(0, NewStartPos.X, 0, NewStartPos.Y)))
-				
-				return
 			end
 		elseif p1.inputChangedConnection then
 			if p1.inputChangedDisconnectRetries > 0 then
@@ -83,7 +84,7 @@ function DevConsoleTopBar.render(p1)
 	local OnMaximizeClicked = p1.props.onMaximizeClicked
 	local OnCloseClicked = p1.props.onCloseClicked
 	local _ = p1.state.moving
-	local config = {
+	local Data = {
 		WindowTitle = RoactModule.createElement("TextLabel", {
 			Text = "Developer Console",
 			BackgroundTransparency = 1,
@@ -106,7 +107,7 @@ function DevConsoleTopBar.render(p1)
 	elseif p1.ref.current then
 		_UDim2_1 = UDim2.new(0, p1.ref.current.AbsoluteSize.X - 2 * DeveloperConsoleTextSize.X, 0, FrameHeight)
 	end
-	config.LiveStatsModule = RoactModule.createElement(LiveUpdateElementModule, {
+	Data.LiveStatsModule = RoactModule.createElement(LiveUpdateElementModule, {
 		topBarLiveUpdate = p1.props.topBarLiveUpdate,
 		size = _UDim2_1,
 		position = _UDim2
@@ -114,7 +115,7 @@ function DevConsoleTopBar.render(p1)
 	
 	if FormFactor == ConstantsModule.FormFactor.Large then
 		if IsMinimized then
-			config.MaxButton = RoactModule.createElement("ImageButton", {
+			Data.MaxButton = RoactModule.createElement("ImageButton", {
 				Size = UDim2.new(0, XOffset, 0, XOffset),
 				Position = UDim2.new(1, -2 * FrameHeight + FrameHeightRatio, 0, FrameHeightRatio),
 				BorderColor3 = Color3.new(0, 0, 1),
@@ -124,7 +125,7 @@ function DevConsoleTopBar.render(p1)
 				[RoactModule.Event.Activated] = OnMaximizeClicked
 			})
 		else
-			config.MinButton = RoactModule.createElement("ImageButton", {
+			Data.MinButton = RoactModule.createElement("ImageButton", {
 				Size = UDim2.new(0, XOffset, 0, XOffset),
 				Position = UDim2.new(1, -2 * FrameHeight + FrameHeightRatio, 0, FrameHeightRatio),
 				BorderColor3 = Color3.new(1, 0, 0),
@@ -135,7 +136,7 @@ function DevConsoleTopBar.render(p1)
 			})
 		end
 	end
-	config.CloseButton = RoactModule.createElement("ImageButton", {
+	Data.CloseButton = RoactModule.createElement("ImageButton", {
 		Size = UDim2.new(0, XOffset, 0, XOffset),
 		Position = UDim2.new(1, -FrameHeight + FrameHeightRatio, 0, FrameHeightRatio),
 		BorderColor3 = Color3.new(0, 1, 0),
@@ -155,7 +156,7 @@ function DevConsoleTopBar.render(p1)
 		[RoactModule.Ref] = p1.ref,
 		[RoactModule.Event.InputBegan] = p1.inputBegan,
 		[RoactModule.Event.InputEnded] = p1.inputEnded
-	}, config)
+	}, Data)
 end
 
 return RoactRoduxModule.UNSTABLE_connect2(nil, function(Callback)

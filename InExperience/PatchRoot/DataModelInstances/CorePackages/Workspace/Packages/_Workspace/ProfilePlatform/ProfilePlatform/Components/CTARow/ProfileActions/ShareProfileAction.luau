@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ButtonVariant = require(Parent.Foundation).Enums.ButtonVariant
 local Default = require(Parent.ExternalContentSharingProtocol).ExternalContentSharingProtocol.default
@@ -28,8 +31,6 @@ return {
 							text = string.format("%s/%s", p1.PROFILE_SHARE_LINK_URL, p1.profileId)
 						})
 						p1.dispatch(SetCurrentToastMessageFunction({ toastMessage = TextKeysModule.LinkCopied }))
-						
-						return
 					else
 						p1.profileShareLink.onActivated()
 					end

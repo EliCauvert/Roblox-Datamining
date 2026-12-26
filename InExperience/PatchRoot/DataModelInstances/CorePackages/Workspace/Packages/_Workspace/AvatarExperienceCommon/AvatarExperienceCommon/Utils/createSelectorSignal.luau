@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local SignalsModule = require(AvatarExperienceCommon.Parent.Signals)
 local _ = require(AvatarExperienceCommon.Hooks.useSelectorSignal)
 

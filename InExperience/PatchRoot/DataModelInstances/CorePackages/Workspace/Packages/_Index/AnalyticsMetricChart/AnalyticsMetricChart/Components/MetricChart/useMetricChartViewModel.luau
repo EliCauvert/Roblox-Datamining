@@ -1,4 +1,7 @@
-﻿local AnalyticsMetricChart = script:FindFirstAncestor("AnalyticsMetricChart")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local AnalyticsMetricChart = script:FindFirstAncestor("AnalyticsMetricChart")
 local Parent = AnalyticsMetricChart.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -25,8 +28,6 @@ return function(p1)
 		-- upvalues: CountPoints (copy), UseStateResult2 (copy)
 		if CountPoints ~= 0 then
 			UseStateResult2((math.clamp(math.round(p2.X) + 1, 1, CountPoints)))
-			
-			return
 		end
 	end, { CountPoints })
 	local UseResult1 = ReactModule.useCallback(function()
@@ -48,34 +49,34 @@ return function(p1)
 	local List = { p1.plotId }
 	
 	if Points ~= nil then
-		for _, point in Points do
-			table.insert(List, `{point.time}:{point.value}`)
+		for _, Point in Points do
+			table.insert(List, `{Point.time}:{Point.value}`)
 		end
 	end
 	local Joined = table.concat(List, "|")
 	local YTicks = {}
 	
-	for i, yTick in UseMemoResult.yTicks do
+	for i, YTick in UseMemoResult.yTicks do
 		YTicks[i] = {
-			position = yTick,
-			label = p1.yAxisFormatter({ value = yTick })
+			position = YTick,
+			label = p1.yAxisFormatter({ value = YTick })
 		}
 	end
 	local XAxisLabels = {}
 	
 	if Points ~= nil then
-		for i1, point1 in Points do
-			XAxisLabels[i1] = p1.xAxisFormatter({ value = point1.time })
+		for i1, Point1 in Points do
+			XAxisLabels[i1] = p1.xAxisFormatter({ value = Point1.time })
 		end
 	end
 	local Tooltip = nil
 	
 	if UseStateResult ~= nil and Points ~= nil and UseStateResult >= 1 and UseStateResult <= #Points then
-		local Point = Points[UseStateResult]
+		local Point2 = Points[UseStateResult]
 		Tooltip = {
-			date = p1.tooltipFormatters.formatXForPoint(Point.time),
+			date = p1.tooltipFormatters.formatXForPoint(Point2.time),
 			valueText = p1.tooltipFormatters.formatSeriesValueForPoint({
-				y = Point.value,
+				y = Point2.value,
 				seriesId = if Sery == nil then nil else Sery.id
 			})
 		}

@@ -1,18 +1,21 @@
-﻿local ContactImporter = script:FindFirstAncestor("ContactImporter")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local ContactImporter = script:FindFirstAncestor("ContactImporter")
 local Dash = require(ContactImporter.dependencies).Dash
 local _ = require(ContactImporter.Common.LocalTypes)
-local t = {}
+local T = {}
 
 local function v4(p1)
-	-- upvalues: t (copy)
-	return p1.byDeviceContactId or t
+	-- upvalues: T (copy)
+	return p1.byDeviceContactId or T
 end
 
 local function _(p1)
-	-- upvalues: t (copy), Dash (copy)
+	-- upvalues: T (copy), Dash (copy)
 	return function(p2)
-		-- upvalues: p1 (copy), t (upval), Dash (upval)
-		local HasSentRequest = p1.hasSentRequest or t
+		-- upvalues: p1 (copy), T (upval), Dash (upval)
+		local HasSentRequest = p1.hasSentRequest or T
 		
 		return Dash.map(p2, function(p3)
 			-- upvalues: Dash (upval), HasSentRequest (copy)
@@ -57,7 +60,7 @@ local function v8(p1)
 	return Dash.values(p1)
 end
 
-local _ = function(Text: string): string
+local function stripLeadingWhitespace(Text: string): string
 	return string.gsub(Text, "^%s*(.*)$", "%1")
 end
 
@@ -78,31 +81,31 @@ local function v10(List)
 end
 
 return function(p1)
-	-- upvalues: t (copy), Dash (copy), v4 (copy), v6 (copy), v8 (copy), v10 (copy)
-	local P12 = p1 or t
+	-- upvalues: T (copy), Dash (copy), v4 (copy), v6 (copy), v8 (copy), v10 (copy)
+	local p2 = p1 or T
 	
-	return Dash.pipe(v4, function(p2)
-		-- upvalues: P12 (copy), t (upval), Dash (upval)
-		local HasSentRequest = P12.hasSentRequest or t
+	return Dash.pipe(v4, function(p3)
+		-- upvalues: p2 (copy), T (upval), Dash (upval)
+		local HasSentRequest = p2.hasSentRequest or T
 		
-		return Dash.map(p2, function(p3)
+		return Dash.map(p3, function(p4)
 			-- upvalues: Dash (upval), HasSentRequest (copy)
-			return Dash.join(p3, { hasSentRequest = HasSentRequest[p3.id] })
+			return Dash.join(p4, { hasSentRequest = HasSentRequest[p4.id] })
 		end)
-	end, v6, function(p2)
-		-- upvalues: Dash (upval), P12 (copy)
+	end, v6, function(p3)
+		-- upvalues: Dash (upval), p2 (copy)
 		local JoinResults = {}
-		Dash.forEach(p2, function(p3)
-			-- upvalues: P12 (upval), JoinResults (copy), Dash (upval)
-			if not P12.deviceContactToRobloxContact or not P12.deviceContactToRobloxContact[p3.id] then
-				JoinResults[p3.id] = Dash.join(p3, {
+		Dash.forEach(p3, function(p4)
+			-- upvalues: p2 (upval), JoinResults (copy), Dash (upval)
+			if not p2.deviceContactToRobloxContact or not p2.deviceContactToRobloxContact[p4.id] then
+				JoinResults[p4.id] = Dash.join(p4, {
 					isMatchedContact = false,
-					deviceContactId = p3.id,
+					deviceContactId = p4.id,
 					id = Dash.None
 				})
 			end
 		end)
 		
 		return JoinResults
-	end, v8, v10)(P12 or {})
+	end, v8, v10)(p2 or {})
 end

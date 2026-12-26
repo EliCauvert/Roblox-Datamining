@@ -1,31 +1,34 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.2ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local SocialLuaAnalyticsModule = require(MomentsCommon.Parent.SocialLuaAnalytics)
 local SupportedTelemetryBackends = SocialLuaAnalyticsModule.Analytics.Enums.SupportedTelemetryBackends
 local RealtimeEventNamesModule = require(script.Parent.RealtimeEventNames)
 local FFlagMomentsParentTimeLimitModule = require(MomentsCommon.Flags.FFlagMomentsParentTimeLimit)
 local Telemetry = SocialLuaAnalyticsModule.Telemetry
-local config = {
+local Config = {
 	watch_tab = "watch_tab",
 	deeplink = "deeplink",
 	profile = "profile",
 	flyout_menu = "flyout_menu"
 }
 
-local function _(p1)
-	-- upvalues: config (copy)
-	return config[p1] or "unknown"
+local function normalizeViewSource(Source) --[[ Line: 228 | Recovered 4 calls inlined by the compiler ]]
+	-- upvalues: Config (copy)
+	return Config[Source] or "unknown"
 end
 
-local function normalizeRequestFailureReason(p1)
+local function normalizeRequestFailureReason(FailureReason) --[[ Line: 232 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: FFlagMomentsParentTimeLimitModule (copy)
-	return if p1 == nil or p1 == "" then "unknown" elseif p1 == "requestFailed" or p1 == "malformedResponse" then p1 elseif FFlagMomentsParentTimeLimitModule and p1 == "parentalTimeLimitReached" then p1 else "unknown"
+	return if FailureReason == nil or FailureReason == "" then "unknown" elseif FailureReason == "requestFailed" or FailureReason == "malformedResponse" then FailureReason elseif FFlagMomentsParentTimeLimitModule and FailureReason == "parentalTimeLimitReached" then FailureReason else "unknown"
 end
 
 local function normalizeMediaFailureReason(Text: string): string
 	return if Text == nil or Text == "" then "unknown" elseif string.find(Text, "video load errored:", 1, true) == 1 then "videoLoadErrored" elseif string.find(Text, "video load failed:", 1, true) == 1 then "videoLoadFailed" elseif string.find(Text, "screenshot load failed:", 1, true) == 1 then "screenshotLoadFailed" else "unknown"
 end
 
-local config1 = {
+local Config1 = {
 	reaction_add = "reaction_add",
 	reaction_remove = "reaction_remove",
 	share = "share",
@@ -34,12 +37,12 @@ local config1 = {
 	report_click = "report_click"
 }
 
-local _ = function(p1)
-	-- upvalues: config1 (copy)
-	return config1[p1] or "unknown"
+local function normalizeEngagementAction(Action) --[[ Line: 267 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config1 (copy)
+	return Config1[Action] or "unknown"
 end
 
-local config2 = {
+local Config2 = {
 	create_intent = "create_intent",
 	gallery_selected = "gallery_selected",
 	published = "published",
@@ -47,16 +50,16 @@ local config2 = {
 	post_review = "post_review"
 }
 
-local _ = function(p1)
-	-- upvalues: config2 (copy)
-	return config2[p1] or "unknown"
+local function normalizeCreationStep(Step) --[[ Line: 279 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config2 (copy)
+	return Config2[Step] or "unknown"
 end
 
-local _ = function(p1)
-	return if p1 == "success" or p1 == "failed" then p1 else "unknown"
+local function normalizeCreationStatus(Status) --[[ Line: 283 | Recovered 1 call inlined by the compiler ]]
+	return if Status == "success" or Status == "failed" then Status else "unknown"
 end
 
-local config3 = {
+local Config3 = {
 	Moderated = "moderated",
 	CaptureModerated = "moderated",
 	UploadQuotaReached = "quota",
@@ -70,24 +73,24 @@ local config3 = {
 	GenericFailure = "generic"
 }
 
-local _ = function(p1)
-	-- upvalues: config3 (copy)
-	return config3[p1] or "unknown"
+local function normalizeUploadFailureReason(Reason) --[[ Line: 304 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config3 (copy)
+	return Config3[Reason] or "unknown"
 end
 
-local config4 = {
+local Config4 = {
 	malformed = "malformed",
 	duplicate = "duplicate",
 	moderated = "moderated",
 	deleted = "deleted"
 }
 
-local _ = function(p1)
-	-- upvalues: config4 (copy)
-	return config4[p1] or "unknown"
+local function normalizeFilterReason(Reason) --[[ Line: 315 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config4 (copy)
+	return Config4[Reason] or "unknown"
 end
 
-local config5 = {
+local Config5 = {
 	music = "music",
 	trim = "trim",
 	text_overlay = "text_overlay",
@@ -96,12 +99,12 @@ local config5 = {
 	tts = "tts"
 }
 
-local _ = function(p1)
-	-- upvalues: config5 (copy)
-	return config5[p1] or "unknown"
+local function normalizePublishedEditType(EditType) --[[ Line: 328 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config5 (copy)
+	return Config5[EditType] or "unknown"
 end
 
-local config6 = {
+local Config6 = {
 	music = "music",
 	trim = "trim",
 	text = "text",
@@ -110,46 +113,46 @@ local config6 = {
 	voice = "voice"
 }
 
-local _ = function(p1)
-	-- upvalues: config6 (copy)
-	return config6[p1] or "unknown"
+local function normalizeEditTool(Tool) --[[ Line: 341 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: Config6 (copy)
+	return Config6[Tool] or "unknown"
 end
 
-local _ = function(p1)
-	return if p1 == "screenshot" or p1 == "video" then p1 else "unknown"
+local function normalizeCaptureType(CaptureType) --[[ Line: 345 | Recovered 1 call inlined by the compiler ]]
+	return if CaptureType == "screenshot" or CaptureType == "video" then CaptureType else "unknown"
 end
 
-local _ = function(p1)
-	return if p1 == "succeeded" or p1 == "failed" or p1 == "filtered" then p1 else "unknown"
+local function normalizeGenerateTextStatus(Status) --[[ Line: 349 | Recovered 1 call inlined by the compiler ]]
+	return if Status == "succeeded" or Status == "failed" or Status == "filtered" then Status else "unknown"
 end
 
-local _ = function(p1)
-	return if p1 == "watch_tab" or p1 == "profile" then p1 else "unknown"
+local function normalizeCommentsSurface(Surface) --[[ Line: 353 | Recovered 7 calls inlined by the compiler ]]
+	return if Surface == "watch_tab" or Surface == "profile" then Surface else "unknown"
 end
 
-local config7 = {
+local Config7 = {
 	attempted = "attempted",
 	succeeded = "succeeded",
 	failed = "failed"
 }
 
-local _ = function(p1)
-	-- upvalues: config7 (copy)
-	return config7[p1] or "unknown"
+local function normalizeCommentsListLoadStatus(Status) --[[ Line: 363 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config7 (copy)
+	return Config7[Status] or "unknown"
 end
 
-local config8 = {
+local Config8 = {
 	initial = "initial",
 	pagination = "pagination",
 	refresh = "refresh"
 }
 
-local _ = function(p1)
-	-- upvalues: config8 (copy)
-	return config8[p1] or "unknown"
+local function normalizeCommentsLoadType(LoadType) --[[ Line: 373 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config8 (copy)
+	return Config8[LoadType] or "unknown"
 end
 
-local config9 = {
+local Config9 = {
 	attempted = "attempted",
 	success = "success",
 	rejected = "rejected",
@@ -158,41 +161,41 @@ local config9 = {
 	cancelled = "cancelled"
 }
 
-local _ = function(p1)
-	-- upvalues: config9 (copy)
-	return config9[p1] or "unknown"
+local function normalizeCommentPostStatus(Status) --[[ Line: 386 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config9 (copy)
+	return Config9[Status] or "unknown"
 end
 
-local _ = function(Text: string): string
+local function normalizeCommentsFailureReason(Text: string): string --[[ Line: 392 | Recovered 4 calls inlined by the compiler ]]
 	return if Text == nil or string.find(Text, "^unknown_") ~= nil then "unknown" else Text
 end
 
-local config10 = { rejected = true, failed = true, unknown = true }
-local config11 = {
+local Set = { rejected = true, failed = true, unknown = true }
+local Config10 = {
 	attempted = "attempted",
 	succeeded = "succeeded",
 	failed = "failed"
 }
 
-local _ = function(p1)
-	-- upvalues: config11 (copy)
-	return config11[p1] or "unknown"
+local function normalizeCommentRequestStatus(Status) --[[ Line: 408 | Recovered 4 calls inlined by the compiler ]]
+	-- upvalues: Config10 (copy)
+	return Config10[Status] or "unknown"
 end
 
-local _ = function(p1)
-	return if p1 == "add" or p1 == "remove" then p1 else "unknown"
+local function normalizeCommentReactionAction(Action) --[[ Line: 412 | Recovered 1 call inlined by the compiler ]]
+	return if Action == "add" or Action == "remove" then Action else "unknown"
 end
 
-local _ = function(p1)
-	-- upvalues: config11 (copy)
-	return if p1 == "already_deleted" then p1 else config11[p1] or "unknown"
+local function normalizeCommentDeleteStatus(Status) --[[ Line: 416 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config10 (copy), normalizeCommentRequestStatus (copy)
+	return if Status == "already_deleted" then Status else normalizeCommentRequestStatus(Status)
 end
 
-local _ = function(p1)
-	return if p1 == "clicked" then p1 else "unknown"
+local function normalizeCommentReportStatus(Status) --[[ Line: 420 | Recovered 1 call inlined by the compiler ]]
+	return if Status == "clicked" then Status else "unknown"
 end
 
-local config12 = {
+local LifetimeConfig = {
 	views = "views",
 	lifetime_views = "lifetime_views",
 	lifetime_watch_time = "lifetime_watch_time",
@@ -200,36 +203,36 @@ local config12 = {
 	lifetime_joins = "lifetime_joins"
 }
 
-local _ = function(p1)
-	-- upvalues: config12 (copy)
-	return config12[p1] or "unknown"
+local function normalizePostInsightsQuery(Query) --[[ Line: 432 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: LifetimeConfig (copy)
+	return LifetimeConfig[Query] or "unknown"
 end
 
-local _ = function(p1)
-	return if p1 == "success" or p1 == "failed" then p1 else "unknown"
+local function normalizePostInsightsRequestStatus(Status) --[[ Line: 436 | Recovered 2 calls inlined by the compiler ]]
+	return if Status == "success" or Status == "failed" then Status else "unknown"
 end
 
-local _ = function(p1)
-	return if p1 == "translated" or p1 == "original" then p1 else "unknown"
+local function normalizeCommentTranslationShown(Status) --[[ Line: 440 | Recovered 1 call inlined by the compiler ]]
+	return if Status == "translated" or Status == "original" then Status else "unknown"
 end
 
-local _ = function(p1)
-	return if p1 == "time_up" or p1 == "moments_off" then p1 else "unknown"
+local function normalizeTimeLimitState(State) --[[ Line: 444 | Recovered 1 call inlined by the compiler ]]
+	return if State == "time_up" or State == "moments_off" then State else "unknown"
 end
 
-local config13 = {
+local Config11 = {
 	comments = "comments",
 	reactionMilestone = "reactionMilestone",
 	likes = "likes",
 	rollup = "rollup"
 }
 
-local _ = function(p1)
-	-- upvalues: config13 (copy)
-	return config13[p1] or "unknown"
+local function normalizeEngagementToastKind(Kind) --[[ Line: 455 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config11 (copy)
+	return Config11[Kind] or "unknown"
 end
 
-local config14 = {
+local Config12 = {
 	opened = "opened",
 	submitted = "submitted",
 	result_pressed = "result_pressed",
@@ -237,25 +240,25 @@ local config14 = {
 	closed = "closed"
 }
 
-local _ = function(p1)
-	-- upvalues: config14 (copy)
-	return config14[p1] or "unknown"
+local function normalizeSearchAction(Action) --[[ Line: 467 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config12 (copy)
+	return Config12[Action] or "unknown"
 end
 
-local config15 = { ready = "ready", empty = "empty", failed = "failed" }
+local Config13 = { ready = "ready", empty = "empty", failed = "failed" }
 
-local _ = function(p1)
-	-- upvalues: config15 (copy)
-	return config15[p1] or "unknown"
+local function normalizeSearchResultStatus(Status) --[[ Line: 477 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: Config13 (copy)
+	return Config13[Status] or "unknown"
 end
 
-local _ = function(p1, Callback)
-	local config = { status = p1.status, feedType = p1.feedType }
+local function formatFeedOperationInfo(p1, Callback) --[[ Line: 481 | Recovered 1 call inlined by the compiler ]]
+	local Data = { status = p1.status, feedType = p1.feedType }
 	
 	if p1.status == "failed" then
-		config.failureReason = Callback(p1.failureReason)
+		Data.failureReason = Callback(p1.failureReason)
 	end
-	return config
+	return Data
 end
 
 return {
@@ -284,14 +287,14 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: FFlagMomentsParentTimeLimitModule (copy)
-					local config = { status = p1.status, feedType = p1.feedType }
+					-- upvalues: FFlagMomentsParentTimeLimitModule (copy), normalizeRequestFailureReason (copy)
+					local Data = { status = p1.status, feedType = p1.feedType }
 					
 					if p1.status == "failed" then
 						local FailureReason = p1.failureReason
-						config.failureReason = if FailureReason == nil or FailureReason == "" then "unknown" elseif FailureReason == "requestFailed" or FailureReason == "malformedResponse" then FailureReason elseif FFlagMomentsParentTimeLimitModule and FailureReason == "parentalTimeLimitReached" then FailureReason else "unknown"
+						Data.failureReason = normalizeRequestFailureReason(FailureReason)
 					end
-					return config
+					return Data
 				end
 			}
 		}
@@ -307,13 +310,13 @@ return {
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
 					-- upvalues: normalizeRequestFailureReason (copy), FFlagMomentsParentTimeLimitModule (copy)
-					local config = { status = p1.status, feedType = p1.feedType }
+					local Data = { status = p1.status, feedType = p1.feedType }
 					
 					if p1.status == "failed" then
 						local FailureReason = p1.failureReason
-						config.failureReason = if FailureReason == nil or FailureReason == "" then "unknown" elseif FailureReason == "requestFailed" or FailureReason == "malformedResponse" then FailureReason elseif FFlagMomentsParentTimeLimitModule and FailureReason == "parentalTimeLimitReached" then FailureReason else "unknown"
+						Data.failureReason = normalizeRequestFailureReason(FailureReason)
 					end
-					return config
+					return Data
 				end
 			}
 		}
@@ -328,13 +331,8 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: normalizeMediaFailureReason (copy)
-					local config = { status = p1.status, feedType = p1.feedType }
-					
-					if p1.status == "failed" then
-						config.failureReason = normalizeMediaFailureReason(p1.failureReason)
-					end
-					return config
+					-- upvalues: normalizeMediaFailureReason (copy), formatFeedOperationInfo (copy)
+					return formatFeedOperationInfo(p1, normalizeMediaFailureReason)
 				end
 			}
 		}
@@ -364,8 +362,8 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config (copy)
-					return { source = config[p1.source] or "unknown" }
+					-- upvalues: Config (copy), normalizeViewSource (copy)
+					return { source = normalizeViewSource(p1.source) }
 				end
 			}
 		}
@@ -380,8 +378,8 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config (copy)
-					return { source = config[p1.source] or "unknown" }
+					-- upvalues: Config (copy), normalizeViewSource (copy)
+					return { source = normalizeViewSource(p1.source) }
 				end
 			}
 		}
@@ -396,8 +394,8 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config (copy)
-					return { source = config[p1.source] or "unknown" }
+					-- upvalues: Config (copy), normalizeViewSource (copy)
+					return { source = normalizeViewSource(p1.source) }
 				end
 			}
 		}
@@ -412,8 +410,8 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config (copy)
-					return { source = config[p1.source] or "unknown" }
+					-- upvalues: Config (copy), normalizeViewSource (copy)
+					return { source = normalizeViewSource(p1.source) }
 				end
 			}
 		}
@@ -428,8 +426,8 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config1 (copy)
-					return { action = config1[p1.action] or "unknown" }
+					-- upvalues: Config1 (copy), normalizeEngagementAction (copy)
+					return { action = normalizeEngagementAction(p1.action) }
 				end
 			}
 		}
@@ -444,17 +442,17 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config2 (copy), config3 (copy)
-					local config = { step = config2[p1.step] or "unknown" }
+					-- upvalues: Config2 (copy), Config3 (copy), normalizeCreationStep (copy), normalizeCreationStatus (copy), normalizeUploadFailureReason (copy)
+					local Data = { step = normalizeCreationStep(p1.step) }
 					
 					if p1.status ~= nil then
 						local Status = p1.status
-						config.status = if Status == "success" or Status == "failed" then Status else "unknown"
+						Data.status = normalizeCreationStatus(Status)
 					end
 					if p1.reason ~= nil then
-						config.reason = config3[p1.reason] or "unknown"
+						Data.reason = normalizeUploadFailureReason(p1.reason)
 					end
-					return config
+					return Data
 				end
 			}
 		}
@@ -484,9 +482,9 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config4 (copy)
+					-- upvalues: Config4 (copy), normalizeFilterReason (copy)
 					return {
-						reason = config4[p1.reason] or "unknown",
+						reason = normalizeFilterReason(p1.reason),
 						feedType = p1.feedType
 					}
 				end
@@ -503,8 +501,8 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config5 (copy)
-					return { editType = config5[p1.editType] or "unknown" }
+					-- upvalues: Config5 (copy), normalizePublishedEditType (copy)
+					return { editType = normalizePublishedEditType(p1.editType) }
 				end
 			}
 		}
@@ -534,11 +532,10 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
+					-- upvalues: normalizeCaptureType (copy)
 					local CaptureType = p1.captureType
 					
-					return {
-						captureType = if CaptureType == "screenshot" or CaptureType == "video" then CaptureType else "unknown"
-					}
+					return { captureType = normalizeCaptureType(CaptureType) }
 				end
 			}
 		}
@@ -553,8 +550,8 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config6 (copy)
-					return { tool = config6[p1.tool] or "unknown" }
+					-- upvalues: Config6 (copy), normalizeEditTool (copy)
+					return { tool = normalizeEditTool(p1.tool) }
 				end
 			}
 		}
@@ -569,8 +566,8 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config6 (copy)
-					return { tool = config6[p1.tool] or "unknown" }
+					-- upvalues: Config6 (copy), normalizeEditTool (copy)
+					return { tool = normalizeEditTool(p1.tool) }
 				end
 			}
 		}
@@ -585,11 +582,10 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
+					-- upvalues: normalizeGenerateTextStatus (copy)
 					local Status = p1.status
 					
-					return {
-						status = if Status == "succeeded" or Status == "failed" or Status == "filtered" then Status else "unknown"
-					}
+					return { status = normalizeGenerateTextStatus(Status) }
 				end
 			}
 		}
@@ -604,20 +600,20 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config7 (copy), config8 (copy)
-					local Entry = config7[p1.status] or "unknown"
+					-- upvalues: Config7 (copy), Config8 (copy), normalizeCommentsListLoadStatus (copy), normalizeCommentsLoadType (copy), normalizeCommentsSurface (copy), normalizeCommentsFailureReason (copy)
+					local NormalizeCommentsListLoadStatusResult = normalizeCommentsListLoadStatus(p1.status)
 					local Surface = p1.surface
-					local config = {
-						status = Entry,
-						loadType = config8[p1.loadType] or "unknown",
-						surface = if Surface == "watch_tab" or Surface == "profile" then Surface else "unknown"
+					local Data = {
+						status = NormalizeCommentsListLoadStatusResult,
+						loadType = normalizeCommentsLoadType(p1.loadType),
+						surface = normalizeCommentsSurface(Surface)
 					}
 					
-					if Entry == "failed" then
+					if NormalizeCommentsListLoadStatusResult == "failed" then
 						local FailureReason: string = p1.failureReason
-						config.failureReason = if FailureReason == nil or string.find(FailureReason, "^unknown_") ~= nil then "unknown" else FailureReason
+						Data.failureReason = normalizeCommentsFailureReason(FailureReason)
 					end
-					return config
+					return Data
 				end
 			}
 		}
@@ -632,19 +628,19 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config9 (copy), config10 (copy)
-					local Entry = config9[p1.status] or "unknown"
+					-- upvalues: Config9 (copy), Set (copy), normalizeCommentPostStatus (copy), normalizeCommentsSurface (copy), normalizeCommentsFailureReason (copy)
+					local NormalizeCommentPostStatusResult = normalizeCommentPostStatus(p1.status)
 					local Surface = p1.surface
-					local config = {
-						status = Entry,
-						surface = if Surface == "watch_tab" or Surface == "profile" then Surface else "unknown"
+					local Data = {
+						status = NormalizeCommentPostStatusResult,
+						surface = normalizeCommentsSurface(Surface)
 					}
 					
-					if config10[Entry] then
+					if Set[NormalizeCommentPostStatusResult] then
 						local FailureReason: string = p1.failureReason
-						config.failureReason = if FailureReason == nil or string.find(FailureReason, "^unknown_") ~= nil then "unknown" else FailureReason
+						Data.failureReason = normalizeCommentsFailureReason(FailureReason)
 					end
-					return config
+					return Data
 				end
 			}
 		}
@@ -659,22 +655,22 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config11 (copy)
-					local Entry = config11[p1.status] or "unknown"
+					-- upvalues: Config10 (copy), normalizeCommentRequestStatus (copy), normalizeCommentReactionAction (copy), normalizeCommentsSurface (copy), normalizeCommentsFailureReason (copy)
+					local NormalizeCommentRequestStatusResult = normalizeCommentRequestStatus(p1.status)
 					local Action = p1.action
-					local Action1 = if Action == "add" or Action == "remove" then Action else "unknown"
+					local NormalizeCommentReactionActionResult = normalizeCommentReactionAction(Action)
 					local Surface = p1.surface
-					local config = {
-						status = Entry,
-						action = Action1,
-						surface = if Surface == "watch_tab" or Surface == "profile" then Surface else "unknown"
+					local Data = {
+						status = NormalizeCommentRequestStatusResult,
+						action = NormalizeCommentReactionActionResult,
+						surface = normalizeCommentsSurface(Surface)
 					}
 					
-					if Entry == "failed" then
+					if NormalizeCommentRequestStatusResult == "failed" then
 						local FailureReason: string = p1.failureReason
-						config.failureReason = if FailureReason == nil or string.find(FailureReason, "^unknown_") ~= nil then "unknown" else FailureReason
+						Data.failureReason = normalizeCommentsFailureReason(FailureReason)
 					end
-					return config
+					return Data
 				end
 			}
 		}
@@ -689,20 +685,20 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config11 (copy)
+					-- upvalues: Config10 (copy), normalizeCommentRequestStatus (copy), normalizeCommentsSurface (copy), normalizeCommentsFailureReason (copy), normalizeCommentDeleteStatus (copy)
 					local Status = p1.status
-					local Status1 = if Status == "already_deleted" then Status else config11[Status] or "unknown"
+					local NormalizeCommentDeleteStatusResult = normalizeCommentDeleteStatus(Status)
 					local Surface = p1.surface
-					local config = {
-						status = Status1,
-						surface = if Surface == "watch_tab" or Surface == "profile" then Surface else "unknown"
+					local Data = {
+						status = NormalizeCommentDeleteStatusResult,
+						surface = normalizeCommentsSurface(Surface)
 					}
 					
-					if Status1 == "failed" then
+					if NormalizeCommentDeleteStatusResult == "failed" then
 						local FailureReason: string = p1.failureReason
-						config.failureReason = if FailureReason == nil or string.find(FailureReason, "^unknown_") ~= nil then "unknown" else FailureReason
+						Data.failureReason = normalizeCommentsFailureReason(FailureReason)
 					end
-					return config
+					return Data
 				end
 			}
 		}
@@ -717,12 +713,13 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
+					-- upvalues: normalizeCommentReportStatus (copy), normalizeCommentsSurface (copy)
 					local Status = p1.status
 					local Surface = p1.surface
 					
 					return {
-						status = if Status == "clicked" then Status else "unknown",
-						surface = if Surface == "watch_tab" or Surface == "profile" then Surface else "unknown"
+						status = normalizeCommentReportStatus(Status),
+						surface = normalizeCommentsSurface(Surface)
 					}
 				end
 			}
@@ -738,12 +735,12 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config11 (copy)
+					-- upvalues: Config10 (copy), normalizeCommentRequestStatus (copy), normalizeCommentsSurface (copy)
 					local Surface = p1.surface
 					
 					return {
-						status = config11[p1.status] or "unknown",
-						surface = if Surface == "watch_tab" or Surface == "profile" then Surface else "unknown"
+						status = normalizeCommentRequestStatus(p1.status),
+						surface = normalizeCommentsSurface(Surface)
 					}
 				end
 			}
@@ -759,12 +756,12 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config12 (copy)
+					-- upvalues: LifetimeConfig (copy), normalizePostInsightsQuery (copy), normalizePostInsightsRequestStatus (copy)
 					local Status = p1.status
 					
 					return {
-						query = config12[p1.query] or "unknown",
-						status = if Status == "success" or Status == "failed" then Status else "unknown"
+						query = normalizePostInsightsQuery(p1.query),
+						status = normalizePostInsightsRequestStatus(Status)
 					}
 				end
 			}
@@ -779,12 +776,12 @@ return {
 			{
 				type = SupportedTelemetryBackends.RobloxTelemetryStat,
 				format = function(p1)
-					-- upvalues: config12 (copy)
+					-- upvalues: LifetimeConfig (copy), normalizePostInsightsQuery (copy), normalizePostInsightsRequestStatus (copy)
 					local Status = p1.status
 					
 					return {
-						query = config12[p1.query] or "unknown",
-						status = if Status == "success" or Status == "failed" then Status else "unknown"
+						query = normalizePostInsightsQuery(p1.query),
+						status = normalizePostInsightsRequestStatus(Status)
 					}
 				end
 			}
@@ -800,13 +797,14 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
+					-- upvalues: normalizeCommentTranslationShown (copy), normalizeCommentsSurface (copy)
 					local Status = p1.status
-					local Status1 = if Status == "translated" or Status == "original" then Status else "unknown"
+					local NormalizeCommentTranslationShownResult = normalizeCommentTranslationShown(Status)
 					local Surface = p1.surface
 					
 					return {
-						status = Status1,
-						surface = if Surface == "watch_tab" or Surface == "profile" then Surface else "unknown"
+						status = NormalizeCommentTranslationShownResult,
+						surface = normalizeCommentsSurface(Surface)
 					}
 				end
 			}
@@ -822,11 +820,10 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
+					-- upvalues: normalizeTimeLimitState (copy)
 					local State = p1.state
 					
-					return {
-						state = if State == "time_up" or State == "moments_off" then State else "unknown"
-					}
+					return { state = normalizeTimeLimitState(State) }
 				end
 			}
 		}
@@ -841,8 +838,8 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config13 (copy)
-					return { kind = config13[p1.kind] or "unknown" }
+					-- upvalues: Config11 (copy), normalizeEngagementToastKind (copy)
+					return { kind = normalizeEngagementToastKind(p1.kind) }
 				end
 			}
 		}
@@ -857,8 +854,8 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config14 (copy)
-					return { action = config14[p1.action] or "unknown" }
+					-- upvalues: Config12 (copy), normalizeSearchAction (copy)
+					return { action = normalizeSearchAction(p1.action) }
 				end
 			}
 		}
@@ -873,8 +870,8 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: config15 (copy)
-					return { status = config15[p1.status] or "unknown" }
+					-- upvalues: Config13 (copy), normalizeSearchResultStatus (copy)
+					return { status = normalizeSearchResultStatus(p1.status) }
 				end
 			}
 		}
@@ -888,8 +885,8 @@ return {
 			{
 				type = SupportedTelemetryBackends.RobloxTelemetryStat,
 				format = function(p1)
-					-- upvalues: config15 (copy)
-					return { status = config15[p1.status] or "unknown" }
+					-- upvalues: Config13 (copy), normalizeSearchResultStatus (copy)
+					return { status = normalizeSearchResultStatus(p1.status) }
 				end
 			}
 		}

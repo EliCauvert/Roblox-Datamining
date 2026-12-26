@@ -1,33 +1,36 @@
-﻿local LinkedHashMapModule = {}
-LinkedHashMapModule.__index = LinkedHashMapModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
 
-function LinkedHashMapModule.new()
-	-- upvalues: LinkedHashMapModule (copy)
-	return (setmetatable({ _keys = {}, _present = {}, _values = {} }, LinkedHashMapModule))
+local Module = {}
+Module.__index = Module
+
+function Module.new()
+	-- upvalues: Module (copy)
+	return (setmetatable({ _keys = {}, _present = {}, _values = {} }, Module))
 end
 
-function LinkedHashMapModule.newMap(p1)
-	-- upvalues: LinkedHashMapModule (copy)
-	local NewLinkedHashMap = LinkedHashMapModule.new()
+function Module.newMap(p1)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
 	
-	for i, value in p1:entrySet() do
-		NewLinkedHashMap:put(i, value)
+	for i, Value in p1:entrySet() do
+		NewModule:put(i, Value)
 	end
-	return NewLinkedHashMap
+	return NewModule
 end
 
 local Frozen = table.freeze((setmetatable({
 	_keys = table.freeze({}),
 	_present = table.freeze({}),
 	_values = table.freeze({})
-}, LinkedHashMapModule)))
+}, Module)))
 
-function LinkedHashMapModule.of()
+function Module.of()
 	-- upvalues: Frozen (copy)
 	return Frozen
 end
 
-function LinkedHashMapModule:put(p2, p3)
+function Module:put(p2, p3)
 	local Value = self._values[p2]
 	
 	if self._present[p2] == nil then
@@ -39,7 +42,7 @@ function LinkedHashMapModule:put(p2, p3)
 	return Value
 end
 
-function LinkedHashMapModule:remove(Value)
+function Module:remove(Value)
 	if self._present[Value] == nil then
 		return nil
 	else
@@ -52,31 +55,31 @@ function LinkedHashMapModule:remove(Value)
 	end
 end
 
-function LinkedHashMapModule:get(p2)
+function Module:get(p2)
 	return self._values[p2]
 end
 
-function LinkedHashMapModule:containsKey(p2): boolean
+function Module:containsKey(p2): boolean
 	return self._present[p2] ~= nil
 end
 
-function LinkedHashMapModule:size(): number
+function Module:size(): number
 	return #self._keys
 end
 
-function LinkedHashMapModule:isEmpty(): boolean
+function Module:isEmpty(): boolean
 	return #self._keys == 0
 end
 
-function LinkedHashMapModule:entrySet()
+function Module:entrySet()
 	local Keys = self._keys
 	local Values = self._values
-	local Count = 0
+	local Index = 0
 	
 	return function()
-		-- upvalues: Count (ref), Keys (copy), Values (copy)
-		Count += 1
-		local Key = Keys[Count]
+		-- upvalues: Index (ref), Keys (copy), Values (copy)
+		Index += 1
+		local Key = Keys[Index]
 		
 		if Key == nil then
 			return nil, nil
@@ -86,4 +89,4 @@ function LinkedHashMapModule:entrySet()
 	end
 end
 
-return LinkedHashMapModule
+return Module

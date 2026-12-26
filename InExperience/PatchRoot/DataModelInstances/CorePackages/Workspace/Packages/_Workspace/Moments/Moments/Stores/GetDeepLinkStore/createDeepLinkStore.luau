@@ -1,6 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
+local SignalsModule = require(Parent.Signals)
 local FFlagMomentsStatsDeepLink = require(Parent.SharedFlags).FFlagMomentsStatsDeepLink
-local CreateSignalFunction = require(Parent.Signals).createSignal
+local CreateSignalFunction = SignalsModule.createSignal
 
 return function()
 	-- upvalues: CreateSignalFunction (copy), FFlagMomentsStatsDeepLink (copy)
@@ -59,8 +63,6 @@ return function()
 					feedItemId = FeedItemId,
 					commentId = SignalResult.commentId
 				})
-				
-				return
 			end
 		end,
 		takeCommentsTarget = function(FeedItemId)

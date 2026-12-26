@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Impressions").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script:FindFirstAncestor("Impressions").Parent
 local ReactModule = require(Parent.React)
 local ImpressionsTrackerModule = require(script.Parent.ImpressionsTracker)
 local ImpressionsTrackerWithoutNavigationModule = require(script.Parent.ImpressionsTrackerWithoutNavigation)
@@ -25,7 +28,7 @@ return function(p1)
 	else
 		UseViewportBoundsResult = UseViewportBoundsFunction(p1.parentRef, nil, if FFlagLuaAppRespectClipAncestorImpressions then p1.respectClipAncestors else nil, if FFlagUnifyShortcutBarFixImpressions then UseSignalStateResult else nil)
 	end
-	local config = {
+	local Data = {
 		pageContext = p1.pageContext,
 		parentRef = p1.parentRef,
 		impressionsTag = p1.impressionsTag,
@@ -37,13 +40,13 @@ return function(p1)
 	}
 	
 	if FFlagLuaAppSduiGameDwell then
-		config.visibilityObserver = p1.visibilityObserver
+		Data.visibilityObserver = p1.visibilityObserver
 	end
 	if FFlagOptionalNavigation and UseNavigationResult == nil then
-		config.pageContext = nil
+		Data.pageContext = nil
 		
-		return ReactModule.createElement(ImpressionsTrackerWithoutNavigationModule, config)
+		return ReactModule.createElement(ImpressionsTrackerWithoutNavigationModule, Data)
 	else
-		return ReactModule.createElement(ImpressionsTrackerModule, config)
+		return ReactModule.createElement(ImpressionsTrackerModule, Data)
 	end
 end

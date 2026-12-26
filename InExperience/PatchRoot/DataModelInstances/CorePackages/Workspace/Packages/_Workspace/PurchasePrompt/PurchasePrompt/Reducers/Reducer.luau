@@ -1,10 +1,17 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
-local CurrentToastMessagesReducer = require(Parent.ToastLite).Reducers.CurrentToastMessagesReducer
+local PurchasePromptDepsModule = require(Parent.PurchasePromptDeps)
+local ToastLiteModule = require(Parent.ToastLite)
+local Rodux = PurchasePromptDepsModule.Rodux
+local CurrentToastMessagesReducer = ToastLiteModule.Reducers.CurrentToastMessagesReducer
 local PurchaseOptionsReducerModule = require(script.Parent.PurchaseOptionsReducer)
+local GetFFlagEnableToastLiteRenderModule = require(PurchasePrompt.Flags.GetFFlagEnableToastLiteRender)
 local FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow = require(PurchasePrompt.Parent.SharedFlags).FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow
 
-return (require(Parent.PurchasePromptDeps).Rodux.combineReducers({
+return (Rodux.combineReducers({
 	promptRequest = require(script.Parent.PromptRequestReducer),
 	purchaseFlow = require(script.Parent.PurchaseFlowReducer),
 	productInfo = require(script.Parent.ProductInfoReducer),
@@ -21,7 +28,7 @@ return (require(Parent.PurchasePromptDeps).Rodux.combineReducers({
 	windowState = require(script.Parent.WindowStateReducer),
 	buttonState = require(script.Parent.ButtonStateReducer),
 	subscriptionPurchaseInfo = require(script.Parent.SubscriptionPurchaseInfoReducer),
-	currentToastMessages = if require(PurchasePrompt.Flags.GetFFlagEnableToastLiteRender)() then CurrentToastMessagesReducer else nil,
+	currentToastMessages = if GetFFlagEnableToastLiteRenderModule() then CurrentToastMessagesReducer else nil,
 	purchaseCallbacks = require(script.Parent.PurchaseCallbacksReducer),
 	postPurchaseActions = require(script.Parent.PostPurchaseActionsReducer),
 	productPayload = require(script.Parent.ProductPayloadReducer),

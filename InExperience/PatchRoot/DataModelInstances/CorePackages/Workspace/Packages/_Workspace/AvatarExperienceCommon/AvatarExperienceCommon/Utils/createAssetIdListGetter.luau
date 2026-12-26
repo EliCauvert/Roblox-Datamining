@@ -1,4 +1,7 @@
-﻿local function _(Text: string): boolean
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local function isNumericId(Text: string): boolean
 	return string.match(Text, "^%d+$") ~= nil
 end
 
@@ -24,8 +27,8 @@ return function(Callback)
 		end
 		local Tbl = {}
 		
-		for _, value in string.split(CallbackResult, ",") do
-			local Replaced = string.gsub(value, "^%s*(.-)%s*$", "%1")
+		for _, Value in string.split(CallbackResult, ",") do
+			local Replaced = string.gsub(Value, "^%s*(.-)%s*$", "%1")
 			
 			if Replaced ~= "" then
 				if string.match(Replaced, "^%d+$") == nil then

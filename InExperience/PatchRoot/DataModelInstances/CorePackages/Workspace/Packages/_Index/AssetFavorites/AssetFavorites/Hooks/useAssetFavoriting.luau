@@ -1,4 +1,7 @@
-﻿local AssetFavorites = script:FindFirstAncestor("AssetFavorites")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local AssetFavorites = script:FindFirstAncestor("AssetFavorites")
 local CryoModule = require(AssetFavorites.Parent.Cryo)
 local ReactModule = require(AssetFavorites.Parent.React)
 local StatusCodes = require(AssetFavorites.Parent.Http).StatusCodes
@@ -26,15 +29,15 @@ return function(p1)
 	local UseLocalUserIdModuleResult = UseLocalUserIdModule()
 	local UseStateResult, UseStateResult2 = UseStateFunction({})
 	local UseRefResult = UseRefFunction({})
-	local UseCallbackResult = UseCallbackFunction(function(p2: number): boolean
+	local UseCallbackResult = UseCallbackFunction(function(A: number): boolean
 		-- upvalues: LoggerModule (upval), UseLocalUserIdModuleResult (copy)
-		if not p2 then
+		if not A then
 			return false
-		elseif p2 <= 0 or p2 % 1 ~= 0 then
-			LoggerModule:warning(`validation failed (assetId must be a positive int, got {p2})`)
+		elseif A <= 0 or A % 1 ~= 0 then
+			LoggerModule:warning(`validation failed (assetId must be a positive int, got {A})`)
 			
 			return false
-		elseif UseLocalUserIdModuleResult and UseLocalUserIdModuleResult > 0 then
+		elseif UseLocalUserIdModuleResult and not (UseLocalUserIdModuleResult <= 0) then
 			return true
 		else
 			LoggerModule:warning(`validation failed (userId must be a positive int, got {UseLocalUserIdModuleResult})`)
@@ -102,15 +105,15 @@ return function(p1)
 	}))
 	UseEffectFunction(function()
 		-- upvalues: UseMemoResult (copy), UseRefResult (copy), UseCallbackResult5 (copy), LoggerModule (upval), GetFavoriteForAssetModule (upval), ConfigResult (upval), UseLocalUserIdModuleResult (copy), StatusCodes (upval)
-		for _, value in UseMemoResult do
-			local Text = tostring(value)
+		for _, Value in UseMemoResult do
+			local Text = tostring(Value)
 			UseRefResult.current[Text] = true
-			UseCallbackResult5(value, false)
-			LoggerModule:debug(`fetching initial favorite status for asset {value}`)
+			UseCallbackResult5(Value, false)
+			LoggerModule:debug(`fetching initial favorite status for asset {Value}`)
 			GetFavoriteForAssetModule(ConfigResult, tostring(UseLocalUserIdModuleResult), Text):andThen(function(Result)
-				-- upvalues: StatusCodes (upval), UseCallbackResult5 (upval), value (copy)
+				-- upvalues: StatusCodes (upval), UseCallbackResult5 (upval), Value (copy)
 				if Result.responseCode == StatusCodes.OK and Result.responseBody then
-					UseCallbackResult5(value, true)
+					UseCallbackResult5(Value, true)
 				end
 			end):catch(function(Err)
 				-- upvalues: LoggerModule (upval)

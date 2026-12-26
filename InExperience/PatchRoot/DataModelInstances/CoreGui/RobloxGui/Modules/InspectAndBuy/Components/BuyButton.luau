@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local TextService = game:GetService("TextService")
 local GuiService = game:GetService("GuiService")
 local MarketplaceService = game:GetService("MarketplaceService")
@@ -30,14 +33,17 @@ function BuyButton.render(p1)
 	-- upvalues: UtilityFunctionsModule (copy), RoactModule (copy), ColorsModule (copy), GuiService (copy), AppFonts (copy)
 	local ItemType = p1.props.itemType
 	local ItemId = p1.props.itemId
+	local ShowRobuxIcon = p1.props.showRobuxIcon
 	local ForSale = p1.props.forSale
 	local PromptPurchaseFunction = p1.props.promptPurchase
 	local BuyText = p1.props.buyText
+	local BuyButtonRef = p1.props.buyButtonRef
 	local CollectibleItemId = p1.props.collectibleItemId
 	local CollectibleLowestAvailableResaleProductId = p1.props.collectibleLowestAvailableResaleProductId
 	local CollectibleLowestAvailableResaleItemInstanceId = p1.props.collectibleLowestAvailableResaleItemInstanceId
 	local CollectibleLowestResalePrice = p1.props.collectibleLowestResalePrice
 	local IsLimited2Point0_Or_LimitedCollectible = UtilityFunctionsModule.isLimited2Point0_Or_LimitedCollectible(p1.props.assetInfo)
+	local _UDim2 = UDim2.new(0, p1:getBuyButtonTextSize(BuyText), 1, 0)
 	local ImageTransparency: number = if ForSale then 0 else 0.5
 	
 	return RoactModule.createElement("ImageButton", {
@@ -49,7 +55,7 @@ function BuyButton.render(p1)
 		SelectionImageObject = p1.selectedImage,
 		LayoutOrder = 3,
 		ImageTransparency = ImageTransparency,
-		[RoactModule.Ref] = p1.props.buyButtonRef,
+		[RoactModule.Ref] = BuyButtonRef,
 		[RoactModule.Event.Activated] = function()
 			-- upvalues: ForSale (copy), p1 (copy), GuiService (upval), PromptPurchaseFunction (copy), ItemId (copy), ItemType (copy), CollectibleItemId (copy), CollectibleLowestAvailableResaleProductId (copy), CollectibleLowestAvailableResaleItemInstanceId (copy), CollectibleLowestResalePrice (copy), IsLimited2Point0_Or_LimitedCollectible (copy)
 			if ForSale then
@@ -74,13 +80,13 @@ function BuyButton.render(p1)
 			Size = UDim2.new(0, 16, 0, 16),
 			ImageTransparency = ImageTransparency,
 			ImageColor3 = ColorsModule.White,
-			Visible = p1.props.showRobuxIcon
+			Visible = ShowRobuxIcon
 		}),
 		BuyText = RoactModule.createElement("TextLabel", {
 			BackgroundTransparency = 1,
 			TextSize = 16,
 			LayoutOrder = 2,
-			Size = UDim2.new(0, p1:getBuyButtonTextSize(BuyText), 1, 0),
+			Size = _UDim2,
 			Text = tostring(BuyText),
 			Font = AppFonts.default:getDefault(),
 			TextColor3 = ColorsModule.White,
@@ -92,14 +98,15 @@ end
 
 function BuyButton.didMount(p1)
 	-- upvalues: MarketplaceService (copy)
+	local PromptPurchaseFinishedConnection = MarketplaceService.PromptPurchaseFinished:Connect(p1.onPromptPurchaseFinished)
 	local PromptBundlePurchaseFinishedConnection = MarketplaceService.PromptBundlePurchaseFinished:Connect(p1.onPromptPurchaseFinished)
-	table.insert(p1.connections, (MarketplaceService.PromptPurchaseFinished:Connect(p1.onPromptPurchaseFinished)))
+	table.insert(p1.connections, PromptPurchaseFinishedConnection)
 	table.insert(p1.connections, PromptBundlePurchaseFinishedConnection)
 end
 
 function BuyButton.willUnmount(p1)
-	for _, connection in pairs(p1.connections) do
-		connection:Disconnect()
+	for _, Connection in pairs(p1.connections) do
+		Connection:Disconnect()
 	end
 end
 

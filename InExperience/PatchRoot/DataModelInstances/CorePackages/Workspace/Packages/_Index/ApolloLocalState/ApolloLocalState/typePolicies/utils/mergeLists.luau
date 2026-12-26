@@ -1,9 +1,18 @@
-﻿local Array = require(script:FindFirstAncestor("ApolloLocalState").Parent.LuauPolyfill).Array
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Array = require(script:FindFirstAncestor("ApolloLocalState").Parent.LuauPolyfill).Array
 
 return function(p1, p2)
 	-- upvalues: Array (copy)
 	local Tbl = p1 or {}
-	local P1 = p2 or {}
+	local p3 = p2 or {}
 	
-	return if #P1 == 0 then Tbl elseif #Tbl == 0 then P1 else Array.concat(table.clone(Tbl), P1)
+	if #p3 == 0 then
+		return Tbl
+	elseif #Tbl == 0 then
+		return p3
+	else
+		return Array.concat(table.clone(Tbl), p3)
+	end
 end

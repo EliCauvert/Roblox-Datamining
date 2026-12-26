@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local VRService = game:GetService("VRService")
 local FFlagBuildExperienceInGameShell = require(CorePackages.Workspace.Packages.SharedFlags).FFlagBuildExperienceInGameShell
 local ReactModule = require(CorePackages.Packages.React)
@@ -10,7 +13,7 @@ local DisplayModule = if FFlagBuildExperienceInGameShell then require(CorePackag
 local ServiceModule = require(script:FindFirstAncestor("Chrome").Service)
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 
-local function _(p1): boolean
+local function canShowAssistantBuild(p1): boolean
 	-- upvalues: BuildModeLaunchModule (copy), VRService (copy), FFlagBuildExperienceInGameShell (copy), DisplayModule (copy)
 	if not BuildModeLaunchModule:hasBuildMode() or VRService.VREnabled then
 		return false
@@ -23,7 +26,7 @@ local function _(p1): boolean
 	end
 end
 
-local config = {
+local Config = {
 	id = "assistant_build",
 	label = "CommonUI.Features.NavBar.Build"
 }
@@ -39,9 +42,9 @@ if BuildModeLaunchModule:hasBuildMode() and not VRService.VREnabled then
 else
 	Flag = false
 end
-config.initialAvailability = if Flag then ServiceModule.AvailabilitySignal.Available else ServiceModule.AvailabilitySignal.Unavailable
+Config.initialAvailability = if Flag then ServiceModule.AvailabilitySignal.Available else ServiceModule.AvailabilitySignal.Unavailable
 
-function config:activated()
+function Config:activated()
 	-- upvalues: BuildExperienceModule (copy), FFlagBuildExperienceInGameShell (copy)
 	local AssistantBuildStore = BuildExperienceModule.GetAssistantBuildStore()
 	
@@ -52,21 +55,19 @@ function config:activated()
 	end
 	if AssistantBuildStore.getIsDisabled() then
 		AssistantBuildStore.setIsDisabledTooltipOpen(not AssistantBuildStore.getIsDisabledTooltipOpen())
-		
-		return
 	else
 		AssistantBuildStore.setIsDisabledTooltipOpen(false)
 		BuildExperienceModule.GetPlayButtonStore().setIsActive(true)
 	end
 end
 
-config.components = {
+Config.components = {
 	Icon = function(_)
 		-- upvalues: ReactModule (copy), BuildExperienceModule (copy), ButtonVariant (copy)
 		return ReactModule.createElement(BuildExperienceModule.AssistantBuild, { variant = ButtonVariant.Utility })
 	end
 }
-local RegisterResult = ServiceModule:register(config)
+local RegisterResult = ServiceModule:register(Config)
 
 if FFlagBuildExperienceInGameShell then
 	RegisterResult._disposeDisplaySizeEffect = SignalsModule.createEffect(function(p1)
@@ -84,8 +85,6 @@ if FFlagBuildExperienceInGameShell then
 		end
 		if Flag then
 			RegisterResult.availability:available()
-			
-			return
 		else
 			RegisterResult.availability:unavailable()
 		end

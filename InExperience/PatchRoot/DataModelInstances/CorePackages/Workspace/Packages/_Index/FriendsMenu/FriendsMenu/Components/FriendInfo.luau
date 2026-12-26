@@ -1,4 +1,7 @@
-﻿local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
 local Parent = FriendsMenu.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -7,35 +10,36 @@ local Radius = FoundationModule.Enums.Radius
 local Skeleton = FoundationModule.Skeleton
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local UserModel = require(Parent.UserLib).Models.UserModel
+local LocalizationHelper = require(Parent.NotificationsCommon).LocalizationHelper
 local _ = require(Parent.NotificationsCommon)
 local _ = require(FriendsMenu.friendsMenuModalType)
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local Images = UIBloxModule.App.ImageSet.Images
 local OpenTypeSupport = UIBloxModule.Utility.OpenTypeSupport
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
-local GetLocalizedStringsFunction = require(Parent.NotificationsCommon).LocalizationHelper.getLocalizedStrings
+local GetLocalizedStringsFunction = LocalizationHelper.getLocalizedStrings
 local GetFFlagLuaAppEnableOpenTypeSupportFunction = require(Parent.SharedFlags).GetFFlagLuaAppEnableOpenTypeSupport
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
-local config = {
+local Config = {
 	online = "Common.Presence.Label.Online",
 	inStudio = "Common.Presence.Label.RobloxStudio"
 }
 local IconsLogoStudiologoSmall = Images["icons/logo/studiologo_small"]
 
-local function _(p1, p2)
+local function v17(Friend, p1) --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: UserModel (copy)
-	return if p1.presence == UserModel.PresenceType.IN_GAME then p1.lastLocation elseif p1.presence == UserModel.PresenceType.ONLINE then p2.online elseif p1.presence == UserModel.PresenceType.IN_STUDIO then p2.inStudio else "@" .. p1.name
+	return if Friend.presence == UserModel.PresenceType.IN_GAME then Friend.lastLocation elseif Friend.presence == UserModel.PresenceType.ONLINE then p1.online elseif Friend.presence == UserModel.PresenceType.IN_STUDIO then p1.inStudio else "@" .. Friend.name
 end
 
 return function(p1)
-	-- upvalues: UseStyleFunction (copy), GetLocalizedStringsFunction (copy), config (copy), UserModel (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), ReactModule (copy), Skeleton (copy), Radius (copy), NormalizeFontFaceFunction (copy), FoundationModule (copy), ImageSetLabel (copy), IconsLogoStudiologoSmall (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy)
+	-- upvalues: UseStyleFunction (copy), GetLocalizedStringsFunction (copy), Config (copy), UserModel (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), ReactModule (copy), Skeleton (copy), Radius (copy), NormalizeFontFaceFunction (copy), FoundationModule (copy), ImageSetLabel (copy), IconsLogoStudiologoSmall (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), v17 (copy)
 	local UseStyleResult = UseStyleFunction()
 	local Theme = UseStyleResult.Theme
 	local UseStyleResultFont = UseStyleResult.Font
 	local ScaledBaseSize = UseStyleResultFont.BaseSize * UseStyleResultFont.Header2.RelativeSize
 	local ScaledBaseSize1 = UseStyleResultFont.BaseSize * UseStyleResultFont.CaptionBody.RelativeSize
-	local LocalizedStrings = GetLocalizedStringsFunction(config)
+	local LocalizedStrings = GetLocalizedStringsFunction(Config)
 	local Friend = p1.friend
 	assert(Friend, "friend should be non-nil. Silence type checker.")
 	local IsPresenceMatch = Friend.presence == UserModel.PresenceType.IN_STUDIO
@@ -139,7 +143,7 @@ return function(p1)
 				LayoutOrder = 2,
 				Size = UDim2.new(1, -ScaledBaseSize1, 0, ScaledBaseSize1),
 				AutomaticSize = Enum.AutomaticSize.Y,
-				Text = if Friend.presence == UserModel.PresenceType.IN_GAME then Friend.lastLocation elseif Friend.presence == UserModel.PresenceType.ONLINE then LocalizedStrings.online elseif Friend.presence == UserModel.PresenceType.IN_STUDIO then LocalizedStrings.inStudio else "@" .. Friend.name,
+				Text = v17(Friend, LocalizedStrings),
 				TextSize = ScaledBaseSize1,
 				TextColor3 = Theme.TextEmphasis.Color,
 				TextTransparency = Theme.TextEmphasis.Transparency,

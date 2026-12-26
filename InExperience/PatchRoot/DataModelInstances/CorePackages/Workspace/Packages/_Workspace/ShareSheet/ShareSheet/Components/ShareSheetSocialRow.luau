@@ -1,4 +1,7 @@
-﻿local ShareSheet = script:FindFirstAncestor("ShareSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local Parent = ShareSheet.Parent
 local Array = require(Parent.LuauPolyfill).Array
 local FoundationModule = require(Parent.Foundation)
@@ -83,6 +86,10 @@ end
 local function ShareSheetRecipientItem(Frame)
 	-- upvalues: ReactModule (copy), RecipientModule (copy), SignalsModule (copy), SignalsReactModule (copy), ShareSheetItemContainerModule (copy), FFlagShareSheetDesktopReadinessModule (copy)
 	local Id = Frame.recipient.id
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: Frame (copy), Id (copy)
+		Frame.onConversationActivated(Id)
+	end, { Id, Frame.onConversationActivated })
 	local ParticipantIds = RecipientModule.getParticipantIds(Frame.recipient, Frame.localUserId)
 	
 	return ReactModule.createElement(ShareSheetItemContainerModule, {
@@ -96,10 +103,7 @@ local function ShareSheetRecipientItem(Frame)
 				return RecipientModule.getName(Frame.recipient, p2)
 			end)
 		end, { Frame.recipient }))),
-		onActivated = ReactModule.useCallback(function()
-			-- upvalues: Frame (copy), Id (copy)
-			Frame.onConversationActivated(Id)
-		end, { Id, Frame.onConversationActivated }),
+		onActivated = UseResult,
 		width = if FFlagShareSheetDesktopReadinessModule then Frame.width else nil,
 		LayoutOrder = Frame.LayoutOrder
 	})
@@ -117,6 +121,7 @@ return function(Frame)
 		VisibleTileCount = if FFlagShareSheetDesktopReadinessModule then Frame.rowLayout.visibleTileCount else nil
 	else
 		local RecipientsToShow = if FFlagShareSheetDesktopReadinessModule then getRecipientsToShow(Frame) else Frame.socialRowRecipients.recipients
+		
 		for LayoutOrder, Recipient in RecipientsToShow do
 			Elements[Recipient.id] = ReactModule.createElement(ShareSheetRecipientItem, {
 				recipient = Recipient,

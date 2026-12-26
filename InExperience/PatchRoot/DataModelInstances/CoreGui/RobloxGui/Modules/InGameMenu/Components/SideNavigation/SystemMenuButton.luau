@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local GuiService = game:GetService("GuiService")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local T = InGameMenuDependenciesModule.t
 local Roact = InGameMenuDependenciesModule.Roact
@@ -49,23 +52,27 @@ end
 
 function SystemMenuButton.render(p1)
 	-- upvalues: Roact (copy), CloseMenuButtonModule (copy), GameIconButtonModule (copy)
-	return if p1.props.on then Roact.createElement(CloseMenuButtonModule, {
-		onActivated = p1.props.onClose,
-		layoutOrder = p1.props.layoutOrder,
-		AnchorPoint = p1.props.anchorPoint,
-		Position = p1.props.position,
-		onSelectionGained = p1.onIconSelectionGained,
-		onSelectionLost = p1.onIconSelectionLost,
-		[Roact.Ref] = p1.iconRef
-	}) else Roact.createElement(GameIconButtonModule, {
-		onActivated = p1.props.onActivated,
-		layoutOrder = p1.props.layoutOrder,
-		anchorPoint = p1.props.anchorPoint,
-		position = p1.props.position,
-		onSelectionGained = p1.onIconSelectionGained,
-		onSelectionLost = p1.onIconSelectionLost,
-		[Roact.Ref] = p1.iconRef
-	})
+	if p1.props.on then
+		return Roact.createElement(CloseMenuButtonModule, {
+			onActivated = p1.props.onClose,
+			layoutOrder = p1.props.layoutOrder,
+			AnchorPoint = p1.props.anchorPoint,
+			Position = p1.props.position,
+			onSelectionGained = p1.onIconSelectionGained,
+			onSelectionLost = p1.onIconSelectionLost,
+			[Roact.Ref] = p1.iconRef
+		})
+	else
+		return Roact.createElement(GameIconButtonModule, {
+			onActivated = p1.props.onActivated,
+			layoutOrder = p1.props.layoutOrder,
+			anchorPoint = p1.props.anchorPoint,
+			position = p1.props.position,
+			onSelectionGained = p1.onIconSelectionGained,
+			onSelectionLost = p1.onIconSelectionLost,
+			[Roact.Ref] = p1.iconRef
+		})
+	end
 end
 
 return SystemMenuButton

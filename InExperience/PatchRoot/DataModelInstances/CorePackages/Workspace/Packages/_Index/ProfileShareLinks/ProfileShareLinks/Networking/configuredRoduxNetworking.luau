@@ -1,13 +1,16 @@
-﻿local ProfileShareLinks = script:FindFirstAncestor("ProfileShareLinks")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local ProfileShareLinks = script:FindFirstAncestor("ProfileShareLinks")
 local Parent = ProfileShareLinks.Parent
 local LuaSocialLibrariesDepsModule = require(Parent.LuaSocialLibrariesDeps)
 local HttpRequest = LuaSocialLibrariesDepsModule.httpRequest
 local RoduxNetworking = LuaSocialLibrariesDepsModule.RoduxNetworking
-local RODUXKEY = require(ProfileShareLinks.Common.Constants).RODUX_KEY
+local RoduxKey = require(ProfileShareLinks.Common.Constants).RODUX_KEY
 local ProfileShareLinksNetworking = require(Parent.Lumberyak).Logger.new(nil, "ProfileShareLinks"):new("ProfileShareLinks Networking")
 
 return (RoduxNetworking.config({
-	keyPath = RODUXKEY .. ".NetworkStatus",
+	keyPath = RoduxKey .. ".NetworkStatus",
 	networkImpl = HttpRequest.config({
 		requestFunction = function(p1, p2, p3)
 			-- upvalues: ProfileShareLinksNetworking (copy), HttpRequest (copy)

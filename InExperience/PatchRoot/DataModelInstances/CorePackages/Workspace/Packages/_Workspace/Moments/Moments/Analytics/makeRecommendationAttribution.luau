@@ -1,8 +1,11 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local _ = require(Moments.Parent.MomentsTypes)
 local _ = require(Moments.Components.Feed.FeedTypes)
 
-local function _(p1): string
+local function getContentType(p1): string
 	return if (p1.postAsset == nil or p1.postAsset.isAvatar ~= true) and not p1.metadata.isMomentScene then if p1.entityType == "edpVideo" then "GamePreviewVideo" elseif p1.metadata.partnerUploadType == "influencer" then "DynamicUpload" elseif p1.metadata.captureType == Enum.CaptureType.Screenshot then "Static" else "Dynamic" else "Avatar"
 end
 

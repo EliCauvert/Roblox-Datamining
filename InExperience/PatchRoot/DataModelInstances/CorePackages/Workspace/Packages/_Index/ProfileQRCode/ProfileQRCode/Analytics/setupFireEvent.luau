@@ -1,4 +1,7 @@
-﻿local SocialLuaAnalyticsModule = require(script:FindFirstAncestor("ProfileQRCode").Parent.SocialLuaAnalytics)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local SocialLuaAnalyticsModule = require(script:FindFirstAncestor("ProfileQRCode").Parent.SocialLuaAnalytics)
 local DiagActionListModule = require(script.Parent.DiagActionList)
 local FireEventStreamFunction = SocialLuaAnalyticsModule.Analytics.FireEvent.fireEventStream
 local FireDiagCounterFunction = SocialLuaAnalyticsModule.Analytics.FireEvent.fireDiagCounter

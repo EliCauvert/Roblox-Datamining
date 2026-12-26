@@ -1,4 +1,7 @@
-﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local SetUIBloxToastFunction = require(Parent.NotificationModalsManager).SetUIBloxToast
@@ -25,19 +28,17 @@ end
 local function supportsMicSettingsLink(p1): boolean
 	-- upvalues: FFlagEnableRetryForLinkingProtocolFetch (copy), FIntLinkingProtocolFetchRetries (copy), Default (copy), SettingsRoute (copy), FIntLinkingProtocolFetchTimeoutMS (copy)
 	if not FFlagEnableRetryForLinkingProtocolFetch then
-		local Promise = Default
-		Promise = Promise:supportsSwitchToSettingsApp(SettingsRoute.Microphone)
-		local v1, v2 = Promise:await()
+		local v1, v2 = Default:supportsSwitchToSettingsApp(SettingsRoute.Microphone):await()
 		
 		return v1 and v2 == true
 	end
-	local Promise = false
+	local v3 = false
 	local Enabled = nil
 	
 	for _ = 0, FIntLinkingProtocolFetchRetries do
 		local SpawnedThread = task.spawn(function()
-			-- upvalues: Promise (ref), Enabled (ref), Default (upval), SettingsRoute (upval)
-			Promise, Enabled = Default:supportsSwitchToSettingsApp(SettingsRoute.Microphone):await()
+			-- upvalues: v3 (ref), Enabled (ref), Default (upval), SettingsRoute (upval)
+			v3, Enabled = Default:supportsSwitchToSettingsApp(SettingsRoute.Microphone):await()
 		end)
 		p1.current = SpawnedThread
 		task.wait(FIntLinkingProtocolFetchTimeoutMS / 1000)
@@ -47,7 +48,7 @@ local function supportsMicSettingsLink(p1): boolean
 		end
 		if Enabled ~= nil then break end
 	end
-	return Promise and Enabled == true
+	return v3 and Enabled == true
 end
 
 local SequenceNumber = 0
@@ -58,18 +59,18 @@ return function(p2)
 	ReactModule.useEffect(function()
 		-- upvalues: p2 (copy), LinkingResumeOnDataModelThreadEngineFeature (upval), supportsMicSettingsLink (upval), UseRefResult (copy)
 		if p2 and LinkingResumeOnDataModelThreadEngineFeature then
-			local config = { current = nil }
+			local Config = { current = nil }
 			local SpawnedThread = task.spawn(function()
-				-- upvalues: supportsMicSettingsLink (upval), config (copy), UseRefResult (upval)
-				local Success, Result = pcall(supportsMicSettingsLink, config)
+				-- upvalues: supportsMicSettingsLink (upval), Config (copy), UseRefResult (upval)
+				local Success, Result = pcall(supportsMicSettingsLink, Config)
 				UseRefResult.current = Success and Result
 			end)
 			
 			return function()
-				-- upvalues: UseRefResult (upval), SpawnedThread (copy), config (copy)
+				-- upvalues: UseRefResult (upval), SpawnedThread (copy), Config (copy)
 				UseRefResult.current = false
 				task.cancel(SpawnedThread)
-				local Current = config.current
+				local Current = Config.current
 				
 				if Current then
 					pcall(task.cancel, Current)
@@ -96,8 +97,6 @@ return function(p2)
 					toastSubtitle = UseInExperienceLocalizationModuleResult("CoreScripts.TextChat.ChatWindow.TranscriptionU13MicAccessToastBody"),
 					onActivated = function() end
 				})
-				
-				return
 			end
 		end, { UseInExperienceLocalizationModuleResult }),
 		onPermissionResolved = ReactModule.useCallback(function(p3, _)
@@ -109,8 +108,6 @@ return function(p2)
 					toastTitle = UseInExperienceLocalizationModuleResult("CoreScripts.TextChat.ChatWindow.TranscriptionU13MicAccessToastHeader"),
 					toastSubtitle = UseInExperienceLocalizationModuleResult("CoreScripts.TextChat.ChatWindow.TranscriptionU13MicAccessToastBody")
 				})
-				
-				return
 			end
 		end, { UseInExperienceLocalizationModuleResult }),
 		onError = ReactModule.useCallback(function(_, LanguageUnsupported, _)
@@ -125,8 +122,6 @@ return function(p2)
 					sequenceNumber = SequenceNumber,
 					onActivated = if Current then openMicSettings else nil
 				})
-				
-				return
 			else
 				SetUIBloxToastFunction({
 					toastTitle = UseInExperienceLocalizationModuleResult(if LanguageUnsupported == DictationErrorReason.LanguageUnsupported then "CoreScripts.TextChat.ChatWindow.TranscriptionLanguageUnsupported" else "CoreScripts.TextChat.ChatWindow.TranscriptionFailed"),

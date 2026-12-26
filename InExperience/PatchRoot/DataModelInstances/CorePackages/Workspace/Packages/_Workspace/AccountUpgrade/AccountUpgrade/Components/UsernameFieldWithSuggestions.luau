@@ -1,4 +1,7 @@
-﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -19,12 +22,12 @@ local function UsernameSuggestionList(Frame)
 	-- upvalues: ReactModule (copy), Chip (copy), UsernameSuggestionShownFunction (copy), EventStreamConstants (copy), View (copy), Text (copy)
 	local Elements = {}
 	
-	for LayoutOrder, suggestionUsername in ipairs(Frame.suggestionUsernames) do
+	for LayoutOrder, SuggestionUsername in ipairs(Frame.suggestionUsernames) do
 		Elements[`Suggestion{LayoutOrder}`] = ReactModule.createElement(Chip, {
-			text = suggestionUsername,
+			text = SuggestionUsername,
 			onActivated = function()
-				-- upvalues: Frame (copy), suggestionUsername (copy)
-				Frame.onUsernameSelected(suggestionUsername)
+				-- upvalues: Frame (copy), SuggestionUsername (copy)
+				Frame.onUsernameSelected(SuggestionUsername)
 			end,
 			LayoutOrder = LayoutOrder
 		})

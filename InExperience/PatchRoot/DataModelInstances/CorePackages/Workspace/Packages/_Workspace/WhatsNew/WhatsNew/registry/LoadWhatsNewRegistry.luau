@@ -1,7 +1,11 @@
-﻿local WhatsNew = script:FindFirstAncestor("WhatsNew")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local WhatsNew = script:FindFirstAncestor("WhatsNew")
+local Parent = WhatsNew.Parent
 local EnumsModule = require(WhatsNew.Enums)
 local _ = require(WhatsNew.Types)
-local Localization = require(WhatsNew.Parent.InExperienceLocales).Localization
+local Localization = require(Parent.InExperienceLocales).Localization
 local _ = require(script.Parent.ScopeActions)
 local ValidateRegistryModule = require(script.Parent.validateRegistry)
 local BuildTourTipsModule = require(script.Parent.buildTourTips)
@@ -10,8 +14,8 @@ local LocalizationService = game:GetService("LocalizationService")
 local function collectScreenScopeIds(ScopeTours)
 	local List = {}
 	
-	for i, scopeTour in ScopeTours do
-		if scopeTour.parentScopeId == nil then
+	for i, ScopeTour in ScopeTours do
+		if ScopeTour.parentScopeId == nil then
 			table.insert(List, i)
 		end
 	end
@@ -20,9 +24,9 @@ local function collectScreenScopeIds(ScopeTours)
 	return List
 end
 
-local function _(p1, WhatsNew)
+local function getRegistryEntries(p1, TourType) --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: EnumsModule (copy)
-	return if WhatsNew == EnumsModule.TourType.WhatsNew then p1.whatsNew else p1.onboarding
+	return if TourType == EnumsModule.TourType.WhatsNew then p1.whatsNew else p1.onboarding
 end
 
 local function assertValidationPassed(p1, p2)
@@ -31,8 +35,12 @@ local function assertValidationPassed(p1, p2)
 	assert(#ValidateRegistryModuleResult.errors == 0, `loadWhatsNewRegistry validation failed: {table.concat(ValidateRegistryModuleResult.errors, "; ")}`)
 end
 
-local _ = function(p1, p2)
-	return if p2 == nil or p2 == "" then p2 else p1:Format(p2)
+local function localizeOptional(p1, p2)
+	if p2 == nil or p2 == "" then
+		return p2
+	else
+		return p1:Format(p2)
+	end
 end
 
 local function localizeRegistry(UpdatesModule)
@@ -40,29 +48,29 @@ local function localizeRegistry(UpdatesModule)
 	local NewLocalization = Localization.new(LocalizationService.RobloxLocaleId)
 	local ScopeTours = {}
 	
-	for i, scopeTour in UpdatesModule.scopeTours do
-		local Copy = table.clone(scopeTour)
-		local OnboardingTitle = scopeTour.onboardingTitle
+	for i, ScopeTour in UpdatesModule.scopeTours do
+		local Copy = table.clone(ScopeTour)
+		local OnboardingTitle = ScopeTour.onboardingTitle
 		Copy.onboardingTitle = if OnboardingTitle == nil or OnboardingTitle == "" then OnboardingTitle else NewLocalization:Format(OnboardingTitle)
-		local OnboardingText = scopeTour.onboardingText
+		local OnboardingText = ScopeTour.onboardingText
 		Copy.onboardingText = if OnboardingText == nil or OnboardingText == "" then OnboardingText else NewLocalization:Format(OnboardingText)
-		local UpdatesTitle = scopeTour.updatesTitle
+		local UpdatesTitle = ScopeTour.updatesTitle
 		Copy.updatesTitle = if UpdatesTitle == nil or UpdatesTitle == "" then UpdatesTitle else NewLocalization:Format(UpdatesTitle)
-		local UpdatesText = scopeTour.updatesText
+		local UpdatesText = ScopeTour.updatesText
 		Copy.updatesText = if UpdatesText == nil or UpdatesText == "" then UpdatesText else NewLocalization:Format(UpdatesText)
 		ScopeTours[i] = Copy
 	end
 	local function localizeEntries(Onboarding)
 		-- upvalues: NewLocalization (copy)
-		local t = {}
+		local T = {}
 		
-		for i, value in Onboarding do
-			local Copy = table.clone(value)
-			Copy.title = NewLocalization:Format(value.title)
-			Copy.text = NewLocalization:Format(value.text)
-			t[i] = Copy
+		for i, Value in Onboarding do
+			local Copy = table.clone(Value)
+			Copy.title = NewLocalization:Format(Value.title)
+			Copy.text = NewLocalization:Format(Value.text)
+			T[i] = Copy
 		end
-		return t
+		return T
 	end
 	
 	return {
@@ -74,14 +82,14 @@ local function localizeRegistry(UpdatesModule)
 end
 
 local function loadWhatsNewRegistry(p1, p2, p3)
-	-- upvalues: assertValidationPassed (copy), collectScreenScopeIds (copy), EnumsModule (copy), BuildTourTipsModule (copy)
+	-- upvalues: assertValidationPassed (copy), collectScreenScopeIds (copy), EnumsModule (copy), BuildTourTipsModule (copy), getRegistryEntries (copy)
 	assertValidationPassed(p1, p3 or {})
-	local t = {}
+	local T = {}
 	
 	for _, ScreenScopeId in collectScreenScopeIds(p1.scopeTours) do
 		for _, TourType in EnumsModule.TourTypeList do
-			local TourTipsModule = BuildTourTipsModule(p1, p2, ScreenScopeId, TourType, if TourType == EnumsModule.TourType.WhatsNew then p1.whatsNew else p1.onboarding, nil)
-			t[`{ScreenScopeId}:{TourType}`] = {
+			local TourTipsModule = BuildTourTipsModule(p1, p2, ScreenScopeId, TourType, getRegistryEntries(p1, TourType), nil)
+			T[`{ScreenScopeId}:{TourType}`] = {
 				screenScopeId = ScreenScopeId,
 				tourType = TourType,
 				scopeTree = TourTipsModule.scope,
@@ -90,7 +98,7 @@ local function loadWhatsNewRegistry(p1, p2, p3)
 			}
 		end
 	end
-	return t
+	return T
 end
 
 return {

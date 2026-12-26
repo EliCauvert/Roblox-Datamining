@@ -1,12 +1,17 @@
-﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local SessionService = game:GetService("SessionService")
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
+local LocalizationModule = require(Parent.Localization)
+local AXCommonModule = require(Parent.AXCommon)
 local ItemTypeEnum = require(Parent.AvatarExperienceModel).Enums.ItemTypeEnum
 local ItemCardThumbnail = require(Parent.AvatarExperienceUIKit).ItemCardComponents.ItemCardThumbnail
 local WearTimeSelectedOptionInList = require(Parent.AvatarExperienceTimedOptions).WearTimeSelectedOptionInList
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local ReactModule = require(Parent.React)
 local UseConvertedItemDataModule = require(AvatarExperienceInspectAndBuy.Hooks.useConvertedItemData)
 local UseRobloxPlusUpsellModule = require(AvatarExperienceInspectAndBuy.Hooks.useRobloxPlusUpsell)
@@ -33,7 +38,7 @@ local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local UseItemSelectionStoreFunction = require(AvatarExperienceInspectAndBuy.Contexts.ItemSelectionStoreContext).useItemSelectionStore
 local FFlagAXMarketplaceLicensingItemCards = require(Parent.AvatarExperienceFlags).FFlagAXMarketplaceLicensingItemCards
 local FFlagAXIaBPlusExclusiveUpsell = require(Parent.AvatarExperienceFlags).FFlagAXIaBPlusExclusiveUpsell
-local CatalogItemCardStatusIconTypeEnum = require(Parent.AXCommon).Components.CatalogItemCard.CatalogItemCardStatusIconTypeEnum
+local CatalogItemCardStatusIconTypeEnum = AXCommonModule.Components.CatalogItemCard.CatalogItemCardStatusIconTypeEnum
 
 return function(p1, LayoutOrder, p2, Callback, XOffset)
 	-- upvalues: UseTokensFunction (copy), UseConvertedItemDataModule (copy), ItemTypeEnum (copy), BundleLocalizationKeys (copy), AssetLocalizationKeys (copy), CryoModule (copy), PriceStatusLocalizationKeys (copy), FFlagAXIaBPlusExclusiveUpsell (copy), UseLocalizationFunction (copy), UseRobloxPlusUpsellModule (copy), UseItemSelectionStoreFunction (copy), UseSignalStateFunction (copy), ReactModule (copy), GetPriceStatusModule (copy), PriceStatusModule (copy), GetPriceInRobuxFunction (copy), GetItemThumbnailUrlModule (copy), GetCatalogCardItemTypeModule (copy), CatalogItemCardStatusIconTypeEnum (copy), RetrievalStatus (copy), GetAppFeaturePoliciesFunction (copy), FoundationModule (copy), GetPriceLineContentModule (copy), AddUnifiedEventLoggingFunction (copy), UnifiedEventLogEnums (copy), UnifiedLoggingSurface (copy), SessionService (copy), ItemCardThumbnail (copy), FFlagAXMarketplaceLicensingItemCards (copy), WearTimeSelectedOptionInList (copy)
@@ -59,8 +64,6 @@ return function(p1, LayoutOrder, p2, Callback, XOffset)
 				price = GetPriceInRobuxFunction(UseConvertedItemDataModuleResult, GetPriceStatusModule(UseConvertedItemDataModuleResult)) or 0
 			})
 			UseItemSelectionStoreResult.setItemData(p1.id, { timedOptions = Copy })
-			
-			return
 		end
 	end, {
 		UseConvertedItemDataModuleResult,
@@ -72,11 +75,11 @@ return function(p1, LayoutOrder, p2, Callback, XOffset)
 		if not UseSignalStateResult or not UseSignalStateResult.timedOptions then return end
 		local TimedOptions = {}
 		
-		for _, timedOption in UseSignalStateResult.timedOptions do
+		for _, TimedOption in UseSignalStateResult.timedOptions do
 			table.insert(TimedOptions, {
-				days = timedOption.days,
-				price = timedOption.price,
-				selected = timedOption.price == Price and (Days == nil or timedOption.days == Days)
+				days = TimedOption.days,
+				price = TimedOption.price,
+				selected = TimedOption.price == Price and (Days == nil or TimedOption.days == Days)
 			})
 		end
 		UseItemSelectionStoreResult.setItemData(p1.id, { timedOptions = TimedOptions })
@@ -87,9 +90,9 @@ return function(p1, LayoutOrder, p2, Callback, XOffset)
 		if not TimedOptions then
 			return nil
 		end
-		for _, timedOption in TimedOptions do
-			if timedOption.selected then
-				return timedOption.price
+		for _, TimedOption in TimedOptions do
+			if TimedOption.selected then
+				return TimedOption.price
 			end
 		end
 		return nil
@@ -99,7 +102,7 @@ return function(p1, LayoutOrder, p2, Callback, XOffset)
 		local ItemThumbnailUrlModule = GetItemThumbnailUrlModule(p1)
 		local UseLocalizationResultEntry = UseLocalizationResult[UseConvertedItemDataModuleResult.itemSubType]
 		local CatalogCardItemTypeModule = GetCatalogCardItemTypeModule(UseConvertedItemDataModuleResult.itemRestrictions)
-		local Config = if UseConvertedItemDataModuleResult.timedOptions and not UseMemoResult then {
+		local IconInfo = if UseConvertedItemDataModuleResult.timedOptions and not UseMemoResult then {
 			type = "icon",
 			iconType = CatalogItemCardStatusIconTypeEnum.Durable
 		} else nil
@@ -117,7 +120,7 @@ return function(p1, LayoutOrder, p2, Callback, XOffset)
 			variant = FoundationModule.Enums.ButtonVariant.Standard,
 			onActivated = UseRobloxPlusUpsellModuleResult.onActivated
 		}) else nil
-		local Config1 = if UseConvertedItemDataModuleResult.creator then {
+		local Data = if UseConvertedItemDataModuleResult.creator then {
 			name = UseConvertedItemDataModuleResult.creator.creatorName or "",
 			verified = UseConvertedItemDataModuleResult.creator.creatorHasVerifiedBadge
 		} else nil
@@ -136,7 +139,7 @@ return function(p1, LayoutOrder, p2, Callback, XOffset)
 			presentationSlot = ReactModule.createElement(ItemCardThumbnail, { url = ItemThumbnailUrlModule }),
 			itemSubType = UseLocalizationResultEntry,
 			itemType = CatalogCardItemTypeModule,
-			creator = Config1,
+			creator = Data,
 			itemLicensingInfo = if FFlagAXMarketplaceLicensingItemCards then UseConvertedItemDataModuleResult.itemLicensingInfo else nil,
 			priceLineContent = List,
 			LayoutOrder = LayoutOrder,
@@ -149,7 +152,7 @@ return function(p1, LayoutOrder, p2, Callback, XOffset)
 				Callback(p1)
 			end, { Callback, p1 }),
 			ref = UseRefResult,
-			itemStatus = Config,
+			itemStatus = IconInfo,
 			isOwned = UseMemoResult,
 			timedOptions = TimedOptions,
 			onTimedOptionPriceChanged = UseResult,

@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local GuiService = game:GetService("GuiService")
 local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
 local Parent = ChatLineReporting.Parent
 local UIBloxModule = require(Parent.UIBlox)
@@ -17,13 +20,13 @@ local MotorOverrideOptions = {
 	open = { targetValue = 1 },
 	close = { targetValue = 0 }
 }
-local config = {
+local Config = {
 	reportAbuse = "Feature.ReportAbuse.Action.EnterChatLineReporting"
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), CurrentCamera (copy), ConstantsModule (copy), ReactModule (copy), ContextualMenu (copy), Images (copy), GuiService (copy), ChatLineReportRootModule (copy), GetFFlagMemoizeChatReportingMenuFunction (copy), MenuDirection (copy), MotorOverrideOptions (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), CurrentCamera (copy), ConstantsModule (copy), ReactModule (copy), ContextualMenu (copy), Images (copy), GuiService (copy), ChatLineReportRootModule (copy), GetFFlagMemoizeChatReportingMenuFunction (copy), MenuDirection (copy), MotorOverrideOptions (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local ViewportSize = if CurrentCamera then CurrentCamera.ViewportSize else Vector2.new(ConstantsModule.ViewportSize, ConstantsModule.ViewportSize)
 	local UseRefResult = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
@@ -57,7 +60,9 @@ return function(p1)
 								Connection:Disconnect()
 							end)
 						else
-							ChatLineReportRootModule.initialize(if GetFFlagMemoizeChatReportingMenuFunction() then p1.getMessages() else p1.messages)
+							local InitializeFunction: (any) -> () = ChatLineReportRootModule.initialize
+							local Messages = if GetFFlagMemoizeChatReportingMenuFunction() then p1.getMessages() else p1.messages
+							InitializeFunction(Messages)
 						end
 						p1.setContextMenuOpen(false)
 					end

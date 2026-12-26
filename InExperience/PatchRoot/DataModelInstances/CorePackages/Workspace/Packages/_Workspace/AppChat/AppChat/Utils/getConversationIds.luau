@@ -1,8 +1,11 @@
-﻿return function(List)
-	local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+return function(List)
+	local T = {}
 	
-	for i, value in List do
-		t[i] = tostring(value.id)
+	for i, Value in List do
+		T[i] = tostring(Value.id)
 	end
-	return t
+	return T
 end

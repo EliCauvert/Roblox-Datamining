@@ -1,13 +1,16 @@
-﻿return function(List, p1)
-	local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+return function(List, p1)
+	local T = {}
 	
-	for _, value in pairs(List) do
-		local Text = tostring(value)
+	for _, Value in pairs(List) do
+		local Text = tostring(Value)
 		local v1 = p1[Text]
 		
 		if v1 then
-			t[Text] = v1
+			T[Text] = v1
 		end
 	end
-	return t
+	return T
 end

@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.2ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local TimestampModule = require(script.Parent.Parent.Parent.Parent.Parent.google.protobuf.timestamp)
 local _ = require(script.Parent.custom_options)
@@ -88,67 +91,67 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy), TimestampModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v36 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.id, v36 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.id, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 3 then
-				NewModule.display_icon_image_id, v36 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.display_icon_image_id, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 5 then
-				NewModule.total_awarded_count, v36 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.total_awarded_count, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 6 then
-				NewModule.past_day_awarded_count, v36 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.past_day_awarded_count, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 11 then
 				local VarInt
-				VarInt, v36 = ProtoModule.readVarInt(Buf, v1)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_earned_by_user = VarInt ~= 0
 			else
 				local _
-				_, v36 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, v36 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.display_name = buffer.tostring(Buffer1)
 			elseif Tag == 4 then
 				local Buffer2
-				Buffer2, v36 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.display_description = buffer.tostring(Buffer2)
 			elseif Tag == 7 then
 				local Buffer3
-				Buffer3, v36 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.rarity = buffer.tostring(Buffer3)
 			elseif Tag == 8 then
 				local Buffer4
-				Buffer4, v36 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.badge_type_label = buffer.tostring(Buffer4)
 			elseif Tag == 9 then
 				local Buffer5
-				Buffer5, v36 = ProtoModule.readBuffer(Buf, v1)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.created_time = TimestampModule.Timestamp.decode(Buffer5)
 			elseif Tag == 10 then
 				local Buffer6
-				Buffer6, v36 = ProtoModule.readBuffer(Buf, v1)
+				Buffer6, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.updated_time = TimestampModule.Timestamp.decode(Buffer6)
 			elseif Tag == 12 then
 				local Buffer7
-				Buffer7, v36 = ProtoModule.readBuffer(Buf, v1)
+				Buffer7, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.awarded_time = TimestampModule.Timestamp.decode(Buffer7)
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v36 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v36 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -157,45 +160,45 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.id ~= nil and self.id ~= 0 then
-		t.id = self.id
+		T.id = self.id
 	end
 	if self.display_name ~= nil and self.display_name ~= "" then
-		t.displayName = self.display_name
+		T.displayName = self.display_name
 	end
 	if self.display_icon_image_id ~= nil and self.display_icon_image_id ~= 0 then
-		t.displayIconImageId = self.display_icon_image_id
+		T.displayIconImageId = self.display_icon_image_id
 	end
 	if self.display_description ~= nil and self.display_description ~= "" then
-		t.displayDescription = self.display_description
+		T.displayDescription = self.display_description
 	end
 	if self.total_awarded_count ~= nil and self.total_awarded_count ~= 0 then
-		t.totalAwardedCount = self.total_awarded_count
+		T.totalAwardedCount = self.total_awarded_count
 	end
 	if self.past_day_awarded_count ~= nil and self.past_day_awarded_count ~= 0 then
-		t.pastDayAwardedCount = self.past_day_awarded_count
+		T.pastDayAwardedCount = self.past_day_awarded_count
 	end
 	if self.rarity ~= nil and self.rarity ~= "" then
-		t.rarity = self.rarity
+		T.rarity = self.rarity
 	end
 	if self.badge_type_label ~= nil and self.badge_type_label ~= "" then
-		t.badgeTypeLabel = self.badge_type_label
+		T.badgeTypeLabel = self.badge_type_label
 	end
 	if self.created_time ~= nil then
-		t.createdTime = self.created_time:jsonEncode()
+		T.createdTime = self.created_time:jsonEncode()
 	end
 	if self.updated_time ~= nil then
-		t.updatedTime = self.updated_time:jsonEncode()
+		T.updatedTime = self.updated_time:jsonEncode()
 	end
 	if self.is_earned_by_user then
-		t.isEarnedByUser = self.is_earned_by_user
+		T.isEarnedByUser = self.is_earned_by_user
 	end
 	if self.awarded_time ~= nil then
-		t.awardedTime = self.awarded_time:jsonEncode()
+		T.awardedTime = self.awarded_time:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -275,7 +278,7 @@ Module.descriptor = {
 	name = "BadgeData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BadgeData"
 }
-local config = { BadgeData = Module }
-TypeRegistryModule.default:register(config.BadgeData)
+local Data = { BadgeData = Module }
+TypeRegistryModule.default:register(Data.BadgeData)
 
-return { BadgeData = config.BadgeData }
+return { BadgeData = Data.BadgeData }

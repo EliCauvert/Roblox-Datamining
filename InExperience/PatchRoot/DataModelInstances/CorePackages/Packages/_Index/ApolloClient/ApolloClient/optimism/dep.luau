@@ -1,4 +1,7 @@
-﻿local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
 local Set = LuauPolyfillModule.Set
 local Array = LuauPolyfillModule.Array
 local _ = require(script.Parent.anyEntryTypes)
@@ -8,15 +11,15 @@ local HelpersModule = require(script.Parent.helpers)
 local HasOwnPropertyFunction = HelpersModule.hasOwnProperty
 local MaybeUnsubscribeFunction = HelpersModule.maybeUnsubscribe
 local ToArrayFunction = HelpersModule.toArray
-local config = { setDirty = true, dispose = true, forget = true }
+local Set1 = { setDirty = true, dispose = true, forget = true }
 local _ = require(script.Parent.depTypes)
 
 return {
 	dep = function(p1)
-		-- upvalues: ParentEntrySlot (copy), Set (copy), MaybeUnsubscribeFunction (copy), HasOwnPropertyFunction (copy), config (copy), Array (copy), ToArrayFunction (copy)
+		-- upvalues: ParentEntrySlot (copy), Set (copy), MaybeUnsubscribeFunction (copy), HasOwnPropertyFunction (copy), Set1 (copy), Array (copy), ToArrayFunction (copy)
 		local NewResults = {}
 		local Subscribe = if p1 == nil then p1 else p1.subscribe
-		local self = setmetatable({}, {
+		local Meta = setmetatable({}, {
 			__call = function(_, Key)
 				-- upvalues: ParentEntrySlot (upval), NewResults (copy), Set (upval), Subscribe (copy), MaybeUnsubscribeFunction (upval)
 				local Value = ParentEntrySlot:getValue()
@@ -38,12 +41,12 @@ return {
 			end
 		})
 		
-		function self:dirty(Key, p2)
-			-- upvalues: NewResults (copy), HasOwnPropertyFunction (upval), config (upval), Array (upval), ToArrayFunction (upval), MaybeUnsubscribeFunction (upval)
+		function Meta:dirty(Key, p2)
+			-- upvalues: NewResults (copy), HasOwnPropertyFunction (upval), Set1 (upval), Array (upval), ToArrayFunction (upval), MaybeUnsubscribeFunction (upval)
 			local NewResult = NewResults[Key]
 			
 			if NewResult then
-				local SetDirty = if p2 and HasOwnPropertyFunction(config, p2) then p2 else "setDirty"
+				local SetDirty = if p2 and HasOwnPropertyFunction(Set1, p2) then p2 else "setDirty"
 				Array.forEach(ToArrayFunction(NewResult), function(p3)
 					-- upvalues: SetDirty (copy)
 					p3[SetDirty](p3)
@@ -53,6 +56,6 @@ return {
 			end
 		end
 		
-		return self
+		return Meta
 	end
 }

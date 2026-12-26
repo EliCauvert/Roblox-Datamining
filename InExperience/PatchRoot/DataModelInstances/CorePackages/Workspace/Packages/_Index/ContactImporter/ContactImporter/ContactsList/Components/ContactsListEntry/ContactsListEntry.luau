@@ -1,7 +1,11 @@
-﻿local ContactImporter = script:FindFirstAncestor("ContactImporter")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local ContactImporter = script:FindFirstAncestor("ContactImporter")
 local Parent = ContactImporter.Parent
 local DependenciesModule = require(ContactImporter.dependencies)
 local ConstantsModule = require(ContactImporter.Common.Constants)
+local NavigationRoduxModule = require(Parent.NavigationRodux)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local Roact = DependenciesModule.Roact
 local UIBlox = DependenciesModule.UIBlox
@@ -13,7 +17,7 @@ local StyledTextLabel = UIBlox.App.Text.StyledTextLabel
 local WithStyleFunction = UIBlox.Style.withStyle
 local LoadableImage = UIBlox.App.Loading.LoadableImage
 local GetFFlagContactsListEntryUpdatedTruncationFixModule = require(ContactImporter.Flags.getFFlagContactsListEntryUpdatedTruncationFix)
-local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
+local NavigateDownFunction = NavigationRoduxModule.Thunks.NavigateDown
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local ContactsListEntry = Roact.PureComponent:extend("ContactsListEntry")
@@ -164,8 +168,6 @@ return RoactRodux.connect(nil, function(Callback)
 			-- upvalues: FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), Callback (copy), NavigateDownFunction (upval)
 			if FFlagSignalsNavP3Dispatch then
 				NavigationCommands.down(NavigationCommands.fromLegacyPage(p1))
-				
-				return
 			else
 				Callback(NavigateDownFunction(p1))
 			end

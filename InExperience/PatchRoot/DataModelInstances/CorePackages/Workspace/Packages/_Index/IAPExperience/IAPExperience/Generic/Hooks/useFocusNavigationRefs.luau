@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FocusNavigationUtilsModule = require(Parent1.FocusNavigationUtils)
@@ -10,7 +13,7 @@ local UseDefaultFocusBehaviorFunction = require(Parent1.ReactFocusNavigation).us
 local FFlagPurchasePromptVLOPUpsellSettingsEntryPointModule = require(Parent.Flags.FFlagPurchasePromptVLOPUpsellSettingsEntryPoint)
 local FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule = require(Parent.Flags.FFlagPurchasePromptVLOPAppUpsellSettingsEntryPoint)
 
-local function _(p1, p2)
+local function mergeRefs(p1, p2)
 	return function(Current)
 		-- upvalues: p1 (copy), p2 (copy)
 		if type(p1) == "function" then

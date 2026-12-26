@@ -1,4 +1,7 @@
-﻿local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
 local Parent = SocialUpsell.Parent
 local GetDeepValueFunction = require(Parent.SocialCommon).Utils.getDeepValue
 local CreateCommonSocialUpsellBannerConfigModule = require(script.Parent.createCommonSocialUpsellBannerConfig)
@@ -8,44 +11,44 @@ local SocialUpsellTypeModule = require(SocialUpsell.Enum.SocialUpsellType)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagAgeBasedUXHomepageVerificationBannerLockIcon = SharedFlagsModule.FFlagAgeBasedUXHomepageVerificationBannerLockIcon
 local FFlagAgeBasedUXHomepageVerificationBannerGreyButton = SharedFlagsModule.FFlagAgeBasedUXHomepageVerificationBannerGreyButton
-local config = {
+local Data = {
 	OpenFaeUpsell = ConstantsModule.UPSELL_BUTTON_ACTION.Primary,
 	OpenFaeViewDetails = ConstantsModule.UPSELL_BUTTON_ACTION.Secondary,
 	Dismiss = ConstantsModule.UPSELL_BUTTON_ACTION.Dismiss
 }
-local config1 = { Fae = SocialUpsellTypeModule.FacialAgeEstimation }
+local Data1 = { Fae = SocialUpsellTypeModule.FacialAgeEstimation }
 
-local function _(p1)
-	-- upvalues: config (copy)
-	return if p1.action and p1.action.type then config[p1.action.type] else nil
+local function getButtonAction(p1) --[[ Line: 69 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Data (copy)
+	return if p1.action and p1.action.type then Data[p1.action.type] else nil
 end
 
 return function(p1, p2)
-	-- upvalues: config1 (copy), SocialUpsellTypeModule (copy), ConstantsModule (copy), config (copy), FFlagAgeBasedUXHomepageVerificationBannerGreyButton (copy), CreateCommonSocialUpsellBannerConfigModule (copy), GetDeepValueFunction (copy), FFlagAgeBasedUXHomepageVerificationBannerLockIcon (copy)
-	local Entry = config1[p1.upsellCardType] or SocialUpsellTypeModule.Unknown
+	-- upvalues: Data1 (copy), SocialUpsellTypeModule (copy), ConstantsModule (copy), Data (copy), FFlagAgeBasedUXHomepageVerificationBannerGreyButton (copy), CreateCommonSocialUpsellBannerConfigModule (copy), GetDeepValueFunction (copy), FFlagAgeBasedUXHomepageVerificationBannerLockIcon (copy), getButtonAction (copy)
+	local Entry = Data1[p1.upsellCardType] or SocialUpsellTypeModule.Unknown
 	local UpsellCardV2Config = p1.upsellCardV2Config
 	local LabelItems = {}
 	local Buttons = {}
 	
 	if UpsellCardV2Config.label_items then
-		for _, labelItem in UpsellCardV2Config.label_items do
-			if labelItem.type == "Countdown" and labelItem.metadata and labelItem.metadata.countdown_text then
+		for _, LabelItem in UpsellCardV2Config.label_items do
+			if LabelItem.type == "Countdown" and LabelItem.metadata and LabelItem.metadata.countdown_text then
 				table.insert(LabelItems, {
 					type = ConstantsModule.UPSELL_LABEL_ITEM_TYPE_COUNTDOWN,
-					text = labelItem.metadata.countdown_text
+					text = LabelItem.metadata.countdown_text
 				})
 			end
 		end
 	end
 	if UpsellCardV2Config.buttons then
-		for _, button in UpsellCardV2Config.buttons do
-			local Entry1 = if button.action and button.action.type then config[button.action.type] else nil
+		for _, Button in UpsellCardV2Config.buttons do
+			local ButtonAction = getButtonAction(Button)
 			
-			if Entry1 then
+			if ButtonAction then
 				table.insert(Buttons, {
-					text = button.text,
-					action = Entry1,
-					variantOverride = if FFlagAgeBasedUXHomepageVerificationBannerGreyButton and p2 and Entry1 == ConstantsModule.UPSELL_BUTTON_ACTION.Primary then p2.primaryButtonVariantOverride else nil
+					text = Button.text,
+					action = ButtonAction,
+					variantOverride = if FFlagAgeBasedUXHomepageVerificationBannerGreyButton and p2 and ButtonAction == ConstantsModule.UPSELL_BUTTON_ACTION.Primary then p2.primaryButtonVariantOverride else nil
 				})
 			end
 		end

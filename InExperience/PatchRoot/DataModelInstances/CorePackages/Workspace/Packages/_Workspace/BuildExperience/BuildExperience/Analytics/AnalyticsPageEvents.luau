@@ -1,10 +1,13 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local _ = require(BuildExperience.Analytics.AnalyticsWindow)
 local _ = require(BuildExperience.Analytics.Goals.GoalLockedActionId)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local FFlagBuildExperienceEventContextTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceEventContextTelemetry)
 
-local function _(UniverseId, Granularity)
+local function getGranularity(UniverseId, Granularity)
 	return {
 		universeId = UniverseId,
 		placeId = if Granularity == nil then nil else Granularity.placeId,

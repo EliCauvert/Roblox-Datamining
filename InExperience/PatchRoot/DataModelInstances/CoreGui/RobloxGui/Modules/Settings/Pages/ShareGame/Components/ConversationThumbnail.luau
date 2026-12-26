@@ -1,11 +1,15 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
+local Modules = game:GetService("CoreGui").RobloxGui.Modules
 local RoactModule = require(CorePackages.Packages.Roact)
-local ConstantsModule = require(game:GetService("CoreGui").RobloxGui.Modules.Settings.Pages.ShareGame.Constants)
+local ConstantsModule = require(Modules.Settings.Pages.ShareGame.Constants)
 local Constants = require(CorePackages.Workspace.Packages.UserLib).Utils.Constants
 local GetRbxthumbWithTypeSizeAndOptionsFunction = require(CorePackages.Workspace.Packages.UserLib).Utils.getRbxthumbWithTypeSizeAndOptions
-local GRAY3 = ConstantsModule.Color.GRAY3
+local Gray3 = ConstantsModule.Color.GRAY3
 local InviteAvatarThumbnailSize = ConstantsModule.InviteAvatarThumbnailSize
-local config = {
+local Map = {
 	[1] = {
 		{
 			Size = UDim2.new(1, 0, 1, 0),
@@ -98,7 +102,7 @@ local config = {
 local ConversationThumbnail = RoactModule.PureComponent:extend("ConversationThumbnail")
 
 function ConversationThumbnail.render(p1)
-	-- upvalues: config (copy), Constants (copy), InviteAvatarThumbnailSize (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), ConstantsModule (copy), RoactModule (copy), GRAY3 (copy)
+	-- upvalues: Map (copy), Constants (copy), InviteAvatarThumbnailSize (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), ConstantsModule (copy), RoactModule (copy), Gray3 (copy)
 	local Size = p1.props.size
 	local LayoutOrder = p1.props.layoutOrder
 	local ZIndex = p1.props.zIndex
@@ -106,8 +110,9 @@ function ConversationThumbnail.render(p1)
 	local CountUsers = #Users
 	local Frames = {}
 	
-	for i, user in ipairs(Users) do
-		local Entry = config[CountUsers][i]
+	for i, User in ipairs(Users) do
+		local Entry = Map[CountUsers][i]
+		local RbxthumbWithTypeSizeAndOptions = (if User then GetRbxthumbWithTypeSizeAndOptionsFunction(User.id, ConstantsModule.InviteAvatarRbxthumbType, Constants.RbxThumbnailSizeToNumberSize[InviteAvatarThumbnailSize]) else nil) or "rbxasset://textures/ui/LuaApp/graphic/ph-avatar-portrait.png"
 		Frames["AvatarHolder-" .. i] = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			ClipsDescendants = true,
@@ -119,7 +124,7 @@ function ConversationThumbnail.render(p1)
 				BackgroundTransparency = 1,
 				Size = Entry.Size,
 				Position = Entry.Position,
-				Image = (if user then GetRbxthumbWithTypeSizeAndOptionsFunction(user.id, ConstantsModule.InviteAvatarRbxthumbType, Constants.RbxThumbnailSizeToNumberSize[InviteAvatarThumbnailSize]) else nil) or "rbxasset://textures/ui/LuaApp/graphic/ph-avatar-portrait.png",
+				Image = RbxthumbWithTypeSizeAndOptions,
 				ZIndex = ZIndex
 			})
 		})
@@ -129,7 +134,7 @@ function ConversationThumbnail.render(p1)
 				BorderSizePixel = 0,
 				Size = Entry.Border.BorderSize,
 				Position = Entry.Border.BorderPosition,
-				BackgroundColor3 = GRAY3,
+				BackgroundColor3 = Gray3,
 				ZIndex = ZIndex
 			})
 		end
@@ -147,7 +152,7 @@ function ConversationThumbnail.render(p1)
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.new(0.5, 0, 0.5, 0),
 			BackgroundColor3 = ConstantsModule.Color.WHITE,
-			BorderColor3 = GRAY3,
+			BorderColor3 = Gray3,
 			ZIndex = ZIndex
 		}, Frames)
 	})

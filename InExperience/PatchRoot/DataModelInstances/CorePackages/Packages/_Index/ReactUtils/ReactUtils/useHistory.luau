@@ -1,21 +1,24 @@
-﻿local ChangeHistoryService = game:GetService("ChangeHistoryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local ChangeHistoryService = game:GetService("ChangeHistoryService")
 local ReactUtils = script:FindFirstAncestor("ReactUtils")
 local ReactModule = require(ReactUtils.Parent.React)
-local LUAUANALYZEERRORModule = require(ReactUtils.LUAU_ANALYZE_ERROR)
+local LuauAnalyzeErrorModule = require(ReactUtils.LUAU_ANALYZE_ERROR)
 
 return function(p1, Callback, p2)
-	-- upvalues: ReactModule (copy), ChangeHistoryService (copy), LUAUANALYZEERRORModule (copy)
+	-- upvalues: ReactModule (copy), ChangeHistoryService (copy), LuauAnalyzeErrorModule (copy)
 	local UseRefResult = ReactModule.useRef(p1)
 	local UseRefResult1 = ReactModule.useRef({})
 	local UseRefResult2 = ReactModule.useRef({})
 	ReactModule.useEffect(function()
-		-- upvalues: ChangeHistoryService (upval), UseRefResult1 (copy), UseRefResult2 (copy), LUAUANALYZEERRORModule (upval), UseRefResult (copy), Callback (copy)
+		-- upvalues: ChangeHistoryService (upval), UseRefResult1 (copy), UseRefResult2 (copy), LuauAnalyzeErrorModule (upval), UseRefResult (copy), Callback (copy)
 		local OnUndoConnection = ChangeHistoryService.OnUndo:Connect(function(Waypoint)
-			-- upvalues: UseRefResult1 (upval), UseRefResult2 (upval), LUAUANALYZEERRORModule (upval), UseRefResult (upval), Callback (upval)
+			-- upvalues: UseRefResult1 (upval), UseRefResult2 (upval), LuauAnalyzeErrorModule (upval), UseRefResult (upval), Callback (upval)
 			local Current = UseRefResult1.current
 			local Current1 = UseRefResult2.current
-			assert(Current ~= nil, LUAUANALYZEERRORModule)
-			assert(Current1 ~= nil, LUAUANALYZEERRORModule)
+			assert(Current ~= nil, LuauAnalyzeErrorModule)
+			assert(Current1 ~= nil, LuauAnalyzeErrorModule)
 			
 			if not Current[Waypoint] or #Current[Waypoint] == 0 then return end
 			if not Current1[Waypoint] then
@@ -31,24 +34,22 @@ return function(p1, Callback, p2)
 			UseRefResult2.current = Current1
 		end)
 		local OnRedoConnection = ChangeHistoryService.OnRedo:Connect(function(Waypoint)
-			-- upvalues: UseRefResult1 (upval), UseRefResult2 (upval), LUAUANALYZEERRORModule (upval), UseRefResult (upval), Callback (upval)
+			-- upvalues: UseRefResult1 (upval), UseRefResult2 (upval), LuauAnalyzeErrorModule (upval), UseRefResult (upval), Callback (upval)
 			local Current = UseRefResult1.current
 			local Current1 = UseRefResult2.current
-			assert(Current ~= nil, LUAUANALYZEERRORModule)
-			assert(Current1 ~= nil, LUAUANALYZEERRORModule)
+			assert(Current ~= nil, LuauAnalyzeErrorModule)
+			assert(Current1 ~= nil, LuauAnalyzeErrorModule)
 			
 			if Current1[Waypoint] and #Current1[Waypoint] ~= 0 then
 				local Count = #Current1[Waypoint]
 				local CurrentEntry = Current1[Waypoint][Count]
 				table.insert(Current[Waypoint], UseRefResult.current)
 				table.remove(Current1[Waypoint], Count)
-				assert(CurrentEntry ~= nil, LUAUANALYZEERRORModule)
+				assert(CurrentEntry ~= nil, LuauAnalyzeErrorModule)
 				UseRefResult.current = CurrentEntry
 				Callback(CurrentEntry)
 				UseRefResult1.current = Current
 				UseRefResult2.current = Current1
-				
-				return
 			end
 		end)
 		
@@ -65,9 +66,9 @@ return function(p1, Callback, p2)
 	end, p2)
 	
 	return (ReactModule.useCallback(function(Key, Current)
-		-- upvalues: UseRefResult1 (copy), LUAUANALYZEERRORModule (upval), UseRefResult2 (copy), ChangeHistoryService (upval), UseRefResult (copy)
+		-- upvalues: UseRefResult1 (copy), LuauAnalyzeErrorModule (upval), UseRefResult2 (copy), ChangeHistoryService (upval), UseRefResult (copy)
 		local Current1 = UseRefResult1.current
-		assert(Current1 ~= nil, LUAUANALYZEERRORModule)
+		assert(Current1 ~= nil, LuauAnalyzeErrorModule)
 		
 		if not Current1[Key] then
 			Current1[Key] = {}

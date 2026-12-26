@@ -1,4 +1,7 @@
-﻿local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
 local Parent = StreamNotifications.Parent
 local FFlagStreamNotificationUXDropdown = require(Parent.SharedFlags).FFlagStreamNotificationUXDropdown
 local IxpHelper = require(Parent.NotificationsCommon).ixpHelper
@@ -6,14 +9,14 @@ local ConstantsModule = require(StreamNotifications.constants)
 local StreamNotificationUXExposureLayer = game:DefineFastString("StreamNotificationUXExposureLayer", "Notifications.StreamNotificationUXExposure")
 local StreamNotificationUXDropdownVariant = game:DefineFastString("StreamNotificationUXDropdownVariant", "enableStreamDropdown")
 
-local function _(): boolean
+local function getIsLargeScreen(): boolean --[[ Line: 20 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: ConstantsModule (copy)
 	local CurrentCamera = workspace.CurrentCamera
 	
 	return CurrentCamera ~= nil and ConstantsModule.Modal.WidthLimit <= CurrentCamera.ViewportSize.X
 end
 
-local _ = function(): boolean
+local function getIsUserInTreatment(): boolean
 	-- upvalues: IxpHelper (copy), StreamNotificationUXExposureLayer (copy), StreamNotificationUXDropdownVariant (copy)
 	local IxpLayerData = IxpHelper.getIxpLayerData(StreamNotificationUXExposureLayer)
 	
@@ -22,30 +25,27 @@ end
 
 return {
 	getDropdownEnabled = function(): boolean
-		-- upvalues: FFlagStreamNotificationUXDropdown (copy), ConstantsModule (copy), IxpHelper (copy), StreamNotificationUXExposureLayer (copy), StreamNotificationUXDropdownVariant (copy)
-		local IsXAbove: boolean = FFlagStreamNotificationUXDropdown
+		-- upvalues: FFlagStreamNotificationUXDropdown (copy), ConstantsModule (copy), IxpHelper (copy), StreamNotificationUXExposureLayer (copy), StreamNotificationUXDropdownVariant (copy), getIsLargeScreen (copy)
+		local FFlagStreamNotificationUXDropdown1: boolean = FFlagStreamNotificationUXDropdown
 		
-		if IsXAbove then
-			local CurrentCamera = workspace.CurrentCamera
-			IsXAbove = CurrentCamera ~= nil and CurrentCamera.ViewportSize.X >= ConstantsModule.Modal.WidthLimit
+		if FFlagStreamNotificationUXDropdown1 then
+			FFlagStreamNotificationUXDropdown1 = getIsLargeScreen()
 			
-			if IsXAbove then
+			if FFlagStreamNotificationUXDropdown1 then
 				local IxpLayerData = IxpHelper.getIxpLayerData(StreamNotificationUXExposureLayer)
 				
 				if IxpLayerData and IxpLayerData[StreamNotificationUXDropdownVariant] ~= nil then
 					return IxpLayerData[StreamNotificationUXDropdownVariant] == true
 				end
-				IsXAbove = false
+				FFlagStreamNotificationUXDropdown1 = false
 			end
 		end
-		return IsXAbove
+		return FFlagStreamNotificationUXDropdown1
 	end,
 	logExposure = function()
-		-- upvalues: FFlagStreamNotificationUXDropdown (copy), ConstantsModule (copy), IxpHelper (copy), StreamNotificationUXExposureLayer (copy), StreamNotificationUXDropdownVariant (copy)
+		-- upvalues: FFlagStreamNotificationUXDropdown (copy), ConstantsModule (copy), IxpHelper (copy), StreamNotificationUXExposureLayer (copy), StreamNotificationUXDropdownVariant (copy), getIsLargeScreen (copy)
 		if FFlagStreamNotificationUXDropdown then
-			local CurrentCamera = workspace.CurrentCamera
-			
-			if CurrentCamera ~= nil and CurrentCamera.ViewportSize.X >= ConstantsModule.Modal.WidthLimit then
+			if getIsLargeScreen() then
 				local IxpLayerData = IxpHelper.getIxpLayerData(StreamNotificationUXExposureLayer)
 				
 				if IxpLayerData and IxpLayerData[StreamNotificationUXDropdownVariant] ~= nil then

@@ -1,4 +1,7 @@
-﻿local Achievements = script:FindFirstAncestor("Achievements")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Achievements = script:FindFirstAncestor("Achievements")
 local Parent = Achievements.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local ClearIntervalFunction = LuauPolyfillModule.clearInterval
@@ -20,8 +23,6 @@ return {
 		-- upvalues: LoggerModule (copy)
 		if p1.startTime then
 			p1.fireDataChanged(os.time() - p1.startTime)
-			
-			return
 		else
 			LoggerModule:error("No recorded start time")
 		end

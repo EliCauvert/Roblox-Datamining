@@ -1,11 +1,14 @@
-﻿local Parent = script:FindFirstAncestor("GameModels").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local Parent = script:FindFirstAncestor("GameModels").Parent
 local ResultModule = require(Parent.Result)
 local TrimFunction = require(Parent.LuauPolyfill).String.trim
 local _ = require(Parent.DiscoveryTypes)
 local FFlagEnableTopSongsSort = require(Parent.SharedFlags).FFlagEnableTopSongsSort
 local FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon
 local FFlagLuaAppNonSduiStandardTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiStandardTileIarcRatingIcon
-local GameInfoModelModule = {
+local Module = {
 	new = function(UniverseId, PlaceId, Name)
 		-- upvalues: TrimFunction (copy)
 		return {
@@ -38,10 +41,10 @@ local GameInfoModelModule = {
 	end
 }
 
-function GameInfoModelModule.mock()
-	-- upvalues: GameInfoModelModule (copy)
-	local _149757 = GameInfoModelModule.new("149757", "10395446", "test")
-	GameInfoModelModule._fromSharedJson(_149757, {
+function Module.mock()
+	-- upvalues: Module (copy)
+	local _149757 = Module.new("149757", "10395446", "test")
+	Module._fromSharedJson(_149757, {
 		ageRecommendationDisplayName = "Ages 13+",
 		minimumAge = 13,
 		contentMaturity = "moderate",
@@ -61,103 +64,103 @@ function GameInfoModelModule.mock()
 	return _149757
 end
 
-function GameInfoModelModule.fromGamesApi(p1)
-	-- upvalues: ResultModule (copy), GameInfoModelModule (copy)
+function Module.fromGamesApi(p1)
+	-- upvalues: ResultModule (copy), Module (copy)
 	if type(p1.universeId) ~= "number" and type(p1.universeId) ~= "string" then
 		return ResultModule.error("GameInfoModel.fromGamesApi expects universeId to be a number or a string")
 	elseif type(p1.placeId) ~= "number" and type(p1.placeId) ~= "string" then
 		return ResultModule.error("GameInfoModel.fromGamesApi expects placeId to be a number or a string")
 	elseif type(p1.creatorId) == "number" or type(p1.creatorId) == "string" then
-		local NewGameInfoModel = GameInfoModelModule.new(tostring(p1.universeId), tostring(p1.placeId), p1.name)
-		GameInfoModelModule._fromSharedJson(NewGameInfoModel, p1)
-		NewGameInfoModel.creatorId = tostring(p1.creatorId)
-		NewGameInfoModel.creatorName = p1.creatorName
+		local NewModule = Module.new(tostring(p1.universeId), tostring(p1.placeId), p1.name)
+		Module._fromSharedJson(NewModule, p1)
+		NewModule.creatorId = tostring(p1.creatorId)
+		NewModule.creatorName = p1.creatorName
 		
-		return ResultModule.success(NewGameInfoModel)
+		return ResultModule.success(NewModule)
 	else
 		return ResultModule.error("GameInfoModel.fromGamesApi expects creatorId to be a number or a string")
 	end
 end
 
-function GameInfoModelModule.fromExperienceApi(p1)
-	-- upvalues: ResultModule (copy), GameInfoModelModule (copy)
+function Module.fromExperienceApi(p1)
+	-- upvalues: ResultModule (copy), Module (copy)
 	if type(p1.universeId) ~= "number" and type(p1.universeId) ~= "string" then
 		return ResultModule.error("Game.fromJsonData expects universeId to be a number or a string")
 	elseif type(p1.rootPlaceId) == "number" or type(p1.rootPlaceId) == "string" then
-		local NewGameInfoModel = GameInfoModelModule.new(tostring(p1.universeId), tostring(p1.rootPlaceId), p1.name)
-		GameInfoModelModule._fromSharedJson(NewGameInfoModel, p1)
+		local NewModule = Module.new(tostring(p1.universeId), tostring(p1.rootPlaceId), p1.name)
+		Module._fromSharedJson(NewModule, p1)
 		
-		return ResultModule.success(NewGameInfoModel)
+		return ResultModule.success(NewModule)
 	else
 		return ResultModule.error("Game.fromJsonData expects placeId to be a number or a string")
 	end
 end
 
-function GameInfoModelModule.fromOmniApi(p1)
-	-- upvalues: ResultModule (copy), GameInfoModelModule (copy)
+function Module.fromOmniApi(p1)
+	-- upvalues: ResultModule (copy), Module (copy)
 	if type(p1.universeId) ~= "number" and type(p1.universeId) ~= "string" then
 		return ResultModule.error("DiscoveryGame.fromJsonData expects universeId to be a number or a string")
 	elseif type(p1.rootPlaceId) == "number" or type(p1.rootPlaceId) == "string" then
-		local NewGameInfoModel = GameInfoModelModule.new(tostring(p1.universeId), tostring(p1.rootPlaceId), p1.name)
-		GameInfoModelModule._fromSharedJson(NewGameInfoModel, p1)
-		NewGameInfoModel.friendActivityTitle = p1.friendActivityTitle
-		NewGameInfoModel.friendVisitedString = p1.friendVisitedString
-		NewGameInfoModel.friendVisits = p1.friendVisits
-		NewGameInfoModel.navigationUniverseId = if p1.navigationUid then tostring(p1.navigationUid) else nil
+		local NewModule = Module.new(tostring(p1.universeId), tostring(p1.rootPlaceId), p1.name)
+		Module._fromSharedJson(NewModule, p1)
+		NewModule.friendActivityTitle = p1.friendActivityTitle
+		NewModule.friendVisitedString = p1.friendVisitedString
+		NewModule.friendVisits = p1.friendVisits
+		NewModule.navigationUniverseId = if p1.navigationUid then tostring(p1.navigationUid) else nil
 		
-		return ResultModule.success(NewGameInfoModel)
+		return ResultModule.success(NewModule)
 	else
 		return ResultModule.error("DiscoveryGame.fromJsonData expects rootPlaceId to be a number or a string")
 	end
 end
 
-function GameInfoModelModule.fromOmniAutocompleteApi(p1)
-	-- upvalues: ResultModule (copy), GameInfoModelModule (copy)
+function Module.fromOmniAutocompleteApi(p1)
+	-- upvalues: ResultModule (copy), Module (copy)
 	if type(p1.universeId) ~= "number" and type(p1.universeId) ~= "string" then
 		return ResultModule.error("GameInfoModel.fromOmniAutocompleteApi expects universeId to be a number or a string")
 	elseif type(p1.rootPlaceId) == "number" or type(p1.rootPlaceId) == "string" then
-		local NewGameInfoModel = GameInfoModelModule.new(tostring(p1.universeId), tostring(p1.rootPlaceId), p1.name)
-		GameInfoModelModule._fromSharedJson(NewGameInfoModel, p1)
+		local NewModule = Module.new(tostring(p1.universeId), tostring(p1.rootPlaceId), p1.name)
+		Module._fromSharedJson(NewModule, p1)
 		
-		return ResultModule.success(NewGameInfoModel)
+		return ResultModule.success(NewModule)
 	else
 		return ResultModule.error("GameInfoModel.fromOmniAutocompleteApi expects placeId to be a number or a string")
 	end
 end
 
-function GameInfoModelModule.fromSearchApi(p1)
-	-- upvalues: ResultModule (copy), GameInfoModelModule (copy)
+function Module.fromSearchApi(p1)
+	-- upvalues: ResultModule (copy), Module (copy)
 	if type(p1.universeId) ~= "number" and type(p1.universeId) ~= "string" then
 		return ResultModule.error("GameInfoModel.fromSearchApi expects universeId to be a number or a string")
 	elseif type(p1.rootPlaceId) ~= "number" and type(p1.rootPlaceId) ~= "string" then
 		return ResultModule.error("GameInfoModel.fromSearchApi expects rootPlaceId to be a number or a string")
 	elseif type(p1.creatorId) == "number" or type(p1.creatorId) == "string" then
-		local NewGameInfoModel = GameInfoModelModule.new(tostring(p1.universeId), tostring(p1.rootPlaceId), p1.name)
-		GameInfoModelModule._fromSharedJson(NewGameInfoModel, p1)
-		NewGameInfoModel.creatorId = tostring(p1.creatorId)
-		NewGameInfoModel.creatorName = p1.creatorName
+		local NewModule = Module.new(tostring(p1.universeId), tostring(p1.rootPlaceId), p1.name)
+		Module._fromSharedJson(NewModule, p1)
+		NewModule.creatorId = tostring(p1.creatorId)
+		NewModule.creatorName = p1.creatorName
 		
-		return ResultModule.success(NewGameInfoModel)
+		return ResultModule.success(NewModule)
 	else
 		return ResultModule.error("GameInfoModel.fromSearchApi expects creatorId to be a number or a string")
 	end
 end
 
 if FFlagEnableTopSongsSort then
-	function GameInfoModelModule.fromMusicDiscoveryApi(p1)
-		-- upvalues: ResultModule (copy), GameInfoModelModule (copy)
+	function Module.fromMusicDiscoveryApi(p1)
+		-- upvalues: ResultModule (copy), Module (copy)
 		if type(p1.universeId) ~= "number" and type(p1.universeId) ~= "string" then
 			return ResultModule.error("GameInfoModel.fromMusicDiscoveryApi expects universeId to be a number or a string")
 		elseif type(p1.rootPlaceId) == "number" or type(p1.rootPlaceId) == "string" then
-			local NewGameInfoModel = GameInfoModelModule.new(tostring(p1.universeId), tostring(p1.rootPlaceId), p1.name)
-			NewGameInfoModel.playerCount = p1.playerCount
-			NewGameInfoModel.totalDownVotes = p1.downVotes
-			NewGameInfoModel.totalUpVotes = p1.upVotes
+			local NewModule = Module.new(tostring(p1.universeId), tostring(p1.rootPlaceId), p1.name)
+			NewModule.playerCount = p1.playerCount
+			NewModule.totalDownVotes = p1.downVotes
+			NewModule.totalUpVotes = p1.upVotes
 			
-			return ResultModule.success(NewGameInfoModel)
+			return ResultModule.success(NewModule)
 		else
 			return ResultModule.error("GameInfoModel.fromMusicDiscoveryApi expects rootPlaceId to be a number or a string")
 		end
 	end
 end
-return GameInfoModelModule
+return Module

@@ -1,4 +1,7 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 local RunService = game:GetService("RunService")
 local CoreScriptsRoactCommon = script:FindFirstAncestor("CoreScriptsRoactCommon")
 local Parent = CoreScriptsRoactCommon.Parent

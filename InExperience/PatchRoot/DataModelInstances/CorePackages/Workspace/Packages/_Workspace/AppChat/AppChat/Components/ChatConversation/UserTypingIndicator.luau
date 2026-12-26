@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local RoactModule = require(Parent.Roact)
 local WithStyleFunction = require(Parent.UIBlox).Style.withStyle
 local OtterModule = require(Parent.Otter)
@@ -7,7 +10,7 @@ local UIBloxModule = require(Parent.UIBlox)
 local Images = UIBloxModule.App.ImageSet.Images
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local UserTypingIndicator = RoactModule.PureComponent:extend("UserTypingIndicator")
-local config = { dampingRatio = 1.5, frequency = 1.6 }
+local Config = { dampingRatio = 1.5, frequency = 1.6 }
 UserTypingIndicator.defaultProps = {
 	LayoutOrder = 1,
 	ZIndex = 1,
@@ -22,7 +25,7 @@ UserTypingIndicator.defaultProps = {
 }
 
 function UserTypingIndicator.init(p1)
-	-- upvalues: RoactModule (copy), OtterModule (copy), config (copy)
+	-- upvalues: RoactModule (copy), OtterModule (copy), Config (copy)
 	function p1.getDisplayText()
 		-- upvalues: p1 (copy)
 		if p1.props.usersTyping then
@@ -44,8 +47,8 @@ function UserTypingIndicator.init(p1)
 	p1.animationProgress = Binding
 	
 	function p1.updateAnimationGoal()
-		-- upvalues: p1 (copy), OtterModule (upval), config (upval)
-		p1.motor:setGoal(OtterModule.spring(if #p1.props.usersTyping > 0 then 0 else 1, config))
+		-- upvalues: p1 (copy), OtterModule (upval), Config (upval)
+		p1.motor:setGoal(OtterModule.spring(if #p1.props.usersTyping > 0 then 0 else 1, Config))
 	end
 	
 	p1.updateAnimationGoal()

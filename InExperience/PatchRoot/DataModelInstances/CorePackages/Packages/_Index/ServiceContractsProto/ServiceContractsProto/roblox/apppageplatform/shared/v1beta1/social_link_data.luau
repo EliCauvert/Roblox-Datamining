@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -48,43 +51,43 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v17 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.id, v17 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.id, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 5 then
-				NewModule.community_id, v17 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.community_id, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v17 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.title = buffer.tostring(Buffer1)
 			elseif Tag == 3 then
 				local Buffer2
-				Buffer2, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.url = buffer.tostring(Buffer2)
 			elseif Tag == 4 then
 				local Buffer3
-				Buffer3, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.type = buffer.tostring(Buffer3)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v17 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v17 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -93,24 +96,24 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.id ~= nil and self.id ~= 0 then
-		t.id = self.id
+		T.id = self.id
 	end
 	if self.title ~= nil and self.title ~= "" then
-		t.title = self.title
+		T.title = self.title
 	end
 	if self.url ~= nil and self.url ~= "" then
-		t.url = self.url
+		T.url = self.url
 	end
 	if self.type ~= nil and self.type ~= "" then
-		t.type = self.type
+		T.type = self.type
 	end
 	if self.community_id ~= nil and self.community_id ~= 0 then
-		t.communityId = self.community_id
+		T.communityId = self.community_id
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -142,7 +145,7 @@ Module.descriptor = {
 	name = "SocialLinkData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.SocialLinkData"
 }
-local config = { SocialLinkData = Module }
-TypeRegistryModule.default:register(config.SocialLinkData)
+local Data = { SocialLinkData = Module }
+TypeRegistryModule.default:register(Data.SocialLinkData)
 
-return { SocialLinkData = config.SocialLinkData }
+return { SocialLinkData = Data.SocialLinkData }

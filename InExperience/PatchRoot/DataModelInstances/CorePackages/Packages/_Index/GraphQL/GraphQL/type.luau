@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.jsutils.Path)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local _ = require(script.Parent.jsutils.Path)
 local SchemaModule = require(script.schema)
 local IsSchema = SchemaModule.isSchema
 local AssertSchema = SchemaModule.assertSchema
@@ -60,7 +63,7 @@ local GraphQLIncludeDirective = DirectivesModule.GraphQLIncludeDirective
 local GraphQLSkipDirective = DirectivesModule.GraphQLSkipDirective
 local GraphQLDeprecatedDirective = DirectivesModule.GraphQLDeprecatedDirective
 local GraphQLSpecifiedByDirective = DirectivesModule.GraphQLSpecifiedByDirective
-local DEFAULTDEPRECATIONREASON = DirectivesModule.DEFAULT_DEPRECATION_REASON
+local DefaultDeprecationReason = DirectivesModule.DEFAULT_DEPRECATION_REASON
 local ScalarsModule = require(script.scalars)
 local IsSpecifiedScalarType = ScalarsModule.isSpecifiedScalarType
 local SpecifiedScalarTypes = ScalarsModule.specifiedScalarTypes
@@ -145,7 +148,7 @@ return {
 	GraphQLSkipDirective = GraphQLSkipDirective,
 	GraphQLDeprecatedDirective = GraphQLDeprecatedDirective,
 	GraphQLSpecifiedByDirective = GraphQLSpecifiedByDirective,
-	DEFAULT_DEPRECATION_REASON = DEFAULTDEPRECATIONREASON,
+	DEFAULT_DEPRECATION_REASON = DefaultDeprecationReason,
 	isSpecifiedScalarType = IsSpecifiedScalarType,
 	specifiedScalarTypes = SpecifiedScalarTypes,
 	GraphQLInt = GraphQLInt,

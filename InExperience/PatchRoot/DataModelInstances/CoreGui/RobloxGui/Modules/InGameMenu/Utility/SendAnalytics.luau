@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local ConstantsModule = require(script.Parent.Parent.Resources.Constants)
 local RbxAnalyticsServiceExposePlaySessionIdEngineFeature = game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
@@ -12,36 +15,36 @@ return function(EventContext, EventName, AdditionalArgs, Enabled, RbxAnalyticsSe
 	local function reportSettingsForAnalytics()
 		-- upvalues: UserInputService (upval)
 		local GameSettings = UserSettings().GameSettings
-		local t = {}
+		local T = {}
 		
 		if UserInputService.TouchEnabled then
-			t.camera_mode_touch = tostring(GameSettings.TouchCameraMovementMode)
+			T.camera_mode_touch = tostring(GameSettings.TouchCameraMovementMode)
 		else
-			t.camera_mode_desktop = tostring(GameSettings.ComputerCameraMovementMode)
+			T.camera_mode_desktop = tostring(GameSettings.ComputerCameraMovementMode)
 		end
 		if UserInputService.TouchEnabled then
-			t.movement_mode_touch = tostring(GameSettings.TouchMovementMode)
+			T.movement_mode_touch = tostring(GameSettings.TouchMovementMode)
 		else
-			t.movement_mode_desktop = tostring(GameSettings.ComputerMovementMode)
+			T.movement_mode_desktop = tostring(GameSettings.ComputerMovementMode)
 		end
 		if UserInputService.MouseEnabled then
-			t.shift_lock_enabled = tostring(GameSettings.ControlMode == Enum.ControlMode.MouseLockSwitch)
+			T.shift_lock_enabled = tostring(GameSettings.ControlMode == Enum.ControlMode.MouseLockSwitch)
 		end
 		if UserInputService.GamepadEnabled and GameSettings.IsUsingGamepadCameraSensitivity then
-			t.camera_sensitivity_gamepad = string.format("%.2f", GameSettings.GamepadCameraSensitivity)
+			T.camera_sensitivity_gamepad = string.format("%.2f", GameSettings.GamepadCameraSensitivity)
 		end
 		if UserInputService.MouseEnabled then
-			t.camera_sensitivity_mouse = string.format("%.2f", GameSettings.MouseSensitivityFirstPerson.X)
+			T.camera_sensitivity_mouse = string.format("%.2f", GameSettings.MouseSensitivityFirstPerson.X)
 		end
-		t.camera_y_inverted = tostring(GameSettings.CameraYInverted)
-		t.show_performance_stats = tostring(GameSettings.PerformanceStatsVisible)
-		t.volume = tostring((math.floor(GameSettings.MasterVolume * 10 + 0.5)))
-		t.gfx_quality_level = tostring(settings().Rendering.QualityLevel)
-		t.fullscreen_enabled = tostring(GameSettings:InFullScreen())
-		t.microprofiler_enabled = tostring(GameSettings.OnScreenProfilerEnabled)
-		t.microprofiler_webserver_enabled = tostring(GameSettings.MicroProfilerWebServerEnabled)
+		T.camera_y_inverted = tostring(GameSettings.CameraYInverted)
+		T.show_performance_stats = tostring(GameSettings.PerformanceStatsVisible)
+		T.volume = tostring((math.floor(GameSettings.MasterVolume * 10 + 0.5)))
+		T.gfx_quality_level = tostring(settings().Rendering.QualityLevel)
+		T.fullscreen_enabled = tostring(GameSettings:InFullScreen())
+		T.microprofiler_enabled = tostring(GameSettings.OnScreenProfilerEnabled)
+		T.microprofiler_webserver_enabled = tostring(GameSettings.MicroProfilerWebServerEnabled)
 		
-		return t
+		return T
 	end
 	
 	if Enabled == true then

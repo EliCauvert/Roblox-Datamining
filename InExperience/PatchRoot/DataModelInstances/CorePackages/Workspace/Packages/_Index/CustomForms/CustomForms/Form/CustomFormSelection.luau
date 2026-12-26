@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+return {
 	selectOption = function(Tbl, p1, Key)
 		local Copy = table.clone(Tbl)
 		local T = if p1.fieldType == "Radio" then {} else table.clone(Tbl[p1.fieldId] or {})
@@ -11,19 +14,19 @@
 		local Answers = {}
 		local FieldIds = {}
 		
-		for _, section in p1.sections do
-			for _, field in section.fields do
+		for _, Section in p1.sections do
+			for _, Field in Section.fields do
 				local OptionIds = {}
 				
-				for _, option in field.options do
-					if (p2[field.fieldId] or {})[option.optionId] then
-						table.insert(OptionIds, option.optionId)
+				for _, Option in Field.options do
+					if (p2[Field.fieldId] or {})[Option.optionId] then
+						table.insert(OptionIds, Option.optionId)
 					end
 				end
-				if #OptionIds == 0 or field.fieldType == "Radio" and #OptionIds ~= 1 then
-					table.insert(FieldIds, field.fieldId)
+				if #OptionIds == 0 or Field.fieldType == "Radio" and #OptionIds ~= 1 then
+					table.insert(FieldIds, Field.fieldId)
 				end
-				table.insert(Answers, { fieldId = field.fieldId, optionIds = OptionIds })
+				table.insert(Answers, { fieldId = Field.fieldId, optionIds = OptionIds })
 			end
 		end
 		return if #FieldIds == 0 then { answers = Answers } else nil, FieldIds
@@ -31,33 +34,25 @@
 	draftKey = function(p3): string
 		local List = {}
 		
-		local function _(p4)
+		local function append(FieldId) --[[ Line: 51 | Recovered 8 calls inlined by the compiler ]]
 			-- upvalues: List (copy)
-			table.insert(List, `{#p4}:{p4}`)
+			table.insert(List, `{#FieldId}:{FieldId}`)
 		end
 		
-		local FormId = p3.formId
-		table.insert(List, `{#FormId}:{FormId}`)
-		local Text = tostring(#p3.sections)
-		table.insert(List, `{#Text}:{Text}`)
+		append(p3.formId)
+		append((tostring(#p3.sections)))
 		
-		for _, section in p3.sections do
-			local Id = section.id
-			table.insert(List, `{#Id}:{Id}`)
-			local Text1 = tostring(#section.fields)
-			table.insert(List, `{#Text1}:{Text1}`)
+		for _, Section in p3.sections do
+			append(Section.id)
+			append((tostring(#Section.fields)))
 			
-			for _, field in section.fields do
-				local FieldId = field.fieldId
-				table.insert(List, `{#FieldId}:{FieldId}`)
-				local FieldType = field.fieldType
-				table.insert(List, `{#FieldType}:{FieldType}`)
-				local Text2 = tostring(#field.options)
-				table.insert(List, `{#Text2}:{Text2}`)
+			for _, Field in Section.fields do
+				append(Field.fieldId)
+				append(Field.fieldType)
+				append((tostring(#Field.options)))
 				
-				for _, option in field.options do
-					local OptionId = option.optionId
-					table.insert(List, `{#OptionId}:{OptionId}`)
+				for _, Option in Field.options do
+					append(Option.optionId)
 				end
 			end
 		end

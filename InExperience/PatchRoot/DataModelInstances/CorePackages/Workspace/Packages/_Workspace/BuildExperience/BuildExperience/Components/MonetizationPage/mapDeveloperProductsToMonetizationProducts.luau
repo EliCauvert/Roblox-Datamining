@@ -1,8 +1,11 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local _ = require(BuildExperience.Parent.DataHydration.DeveloperProduct)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local _ = require(script.Parent.MonetizationPageView)
-local config = {
+local Data = {
 	formatDefaultProductName = function(ProductId): string
 		-- upvalues: LocalizationStringsModule (copy)
 		return (string.gsub(LocalizationStringsModule.MONETIZATION_DEFAULT_PRODUCT_NAME, "{PRODUCT_ID}", (tostring(ProductId))))
@@ -13,7 +16,7 @@ local config = {
 	offSale = LocalizationStringsModule.MONETIZATION_OFF_SALE
 }
 
-local function _(p1, p2): boolean
+local function hasEnabledFeature(p1, p2): boolean
 	local PriceInformation = p1.priceInformation
 	
 	if PriceInformation == nil then
@@ -24,8 +27,8 @@ local function _(p1, p2): boolean
 	if EnabledFeatures == nil then
 		return false
 	end
-	for _, enabledFeature in EnabledFeatures do
-		if enabledFeature == p2 then
+	for _, EnabledFeature in EnabledFeatures do
+		if EnabledFeature == p2 then
 			return true
 		end
 	end
@@ -34,7 +37,7 @@ end
 
 local function mapProduct(p3, p4)
 	local DefaultPriceInRobux = if p3.priceInformation == nil then nil else p3.priceInformation.defaultPriceInRobux
-	local config = {
+	local Data = {
 		id = tostring(p3.productId),
 		name = p3.name or p4.formatDefaultProductName(p3.productId),
 		price = if DefaultPriceInRobux == nil then p4.priceUnavailable else tostring(DefaultPriceInRobux),
@@ -57,32 +60,32 @@ local function mapProduct(p3, p4)
 		else
 			Flag = false
 			
-			for _, enabledFeature in EnabledFeatures do
-				if enabledFeature == "PriceOptimization" then
+			for _, EnabledFeature in EnabledFeatures do
+				if EnabledFeature == "PriceOptimization" then
 					Flag = true
 					break
 				end
 			end
 		end
 	end
-	config.isInActivePriceOptimizationExperiment = Flag
-	config.kind = p4.productType
-	config.saleStatus = if p3.isForSale == true then p4.onSale else p4.offSale
-	config.image = if p3.iconImageAssetId == nil then nil else `rbxassetid://{p3.iconImageAssetId}`
-	config.description = p3.description or ""
+	Data.isInActivePriceOptimizationExperiment = Flag
+	Data.kind = p4.productType
+	Data.saleStatus = if p3.isForSale == true then p4.onSale else p4.offSale
+	Data.image = if p3.iconImageAssetId == nil then nil else `rbxassetid://{p3.iconImageAssetId}`
+	Data.description = p3.description or ""
 	
-	return config
+	return Data
 end
 
 return function(p5, p6)
-	-- upvalues: mapProduct (copy), config (copy)
+	-- upvalues: mapProduct (copy), Data (copy)
 	local List = {}
 	
 	if p5 == nil then
 		return List
 	end
-	for _, developerProduct in p5.developerProducts do
-		table.insert(List, (mapProduct(developerProduct, p6 or config)))
+	for _, DeveloperProduct in p5.developerProducts do
+		table.insert(List, (mapProduct(DeveloperProduct, p6 or Data)))
 	end
 	return List
 end

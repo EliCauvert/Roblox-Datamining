@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+return {
 	["Label.AbuseType.Advertising"] = "Feature.NotApproved.Label.AbuseType.Advertising",
 	["Label.AbuseType.Chargeback"] = "Feature.NotApproved.Label.AbuseType.Chargeback",
 	["Label.AbuseType.CheatandExploits"] = "Feature.NotApproved.Label.AbuseType.CheatandExploits",

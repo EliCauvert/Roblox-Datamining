@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("RobloxAppHooks").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("RobloxAppHooks").Parent.React)
 local UserScrollInputModule = require(script.Parent.userScrollInput)
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -27,13 +30,13 @@ return function(p1)
 		if not UseRefResult.current then
 			return nil
 		end
-		local Connections = {}
+		local List = {}
 		local SpawnedThread = nil
 		
-		local function cleanup()
-			-- upvalues: Connections (copy), SpawnedThread (ref)
-			for _, connection in Connections do
-				connection:Disconnect()
+		local function cleanup() --[[ Line: 48 | Recovered 5 calls inlined by the compiler ]]
+			-- upvalues: List (copy), SpawnedThread (ref)
+			for _, Connection in List do
+				Connection:Disconnect()
 			end
 			if SpawnedThread then
 				task.cancel(SpawnedThread)
@@ -41,59 +44,36 @@ return function(p1)
 			end
 		end
 		
-		local function _()
-			-- upvalues: UseRefResult (upval), Connections (copy), SpawnedThread (ref)
+		local function finish() --[[ Line: 57 | Recovered 4 calls inlined by the compiler ]]
+			-- upvalues: UseRefResult (upval), List (copy), SpawnedThread (ref), cleanup (copy)
 			UseRefResult.current = false
-			
-			for _, connection in Connections do
-				connection:Disconnect()
-			end
-			if SpawnedThread then
-				task.cancel(SpawnedThread)
-				SpawnedThread = nil
-			end
+			cleanup()
 		end
 		
-		table.insert(Connections, UserInputService.InputBegan:Connect(function(Input)
-			-- upvalues: UserScrollInputModule (upval), UseRefResult (upval), Connections (copy), SpawnedThread (ref)
+		table.insert(List, UserInputService.InputBegan:Connect(function(Input)
+			-- upvalues: UserScrollInputModule (upval), UseRefResult (upval), List (copy), SpawnedThread (ref), cleanup (copy), finish (copy)
 			if UserScrollInputModule.isUserInput(Input) then
-				UseRefResult.current = false
-				
-				for _, connection in Connections do
-					connection:Disconnect()
-				end
-				if SpawnedThread then
-					task.cancel(SpawnedThread)
-					SpawnedThread = nil
-				end
+				finish()
 			end
 		end))
-		table.insert(Connections, UserInputService.InputChanged:Connect(function(Input)
-			-- upvalues: UserScrollInputModule (upval), UseRefResult (upval), Connections (copy), SpawnedThread (ref)
+		table.insert(List, UserInputService.InputChanged:Connect(function(Input)
+			-- upvalues: UserScrollInputModule (upval), UseRefResult (upval), List (copy), SpawnedThread (ref), cleanup (copy), finish (copy)
 			if UserScrollInputModule.isUserScroll(Input) then
-				UseRefResult.current = false
-				
-				for _, connection in Connections do
-					connection:Disconnect()
-				end
-				if SpawnedThread then
-					task.cancel(SpawnedThread)
-					SpawnedThread = nil
-				end
+				finish()
 			end
 		end))
 		
 		if Ready then
-			local _ = function(Vector)
+			local function getAxis(AbsolutePosition) --[[ Line: 80 | Recovered 6 calls inlined by the compiler ]]
 				-- upvalues: IsScrollingDirectionMatch (upval)
-				return if IsScrollingDirectionMatch then Vector.X else Vector.Y
+				return if IsScrollingDirectionMatch then AbsolutePosition.X else AbsolutePosition.Y
 			end
 			
 			SpawnedThread = task.spawn(function()
-				-- upvalues: Timeout (upval), RunService (upval), ScrollingFrameRef (upval), TargetRef (upval), IsScrollingDirectionMatch (upval), SpawnedThread (ref), UseRefResult (upval), Connections (copy), ScrollToFunction (upval)
+				-- upvalues: Timeout (upval), RunService (upval), ScrollingFrameRef (upval), TargetRef (upval), IsScrollingDirectionMatch (upval), SpawnedThread (ref), UseRefResult (upval), List (copy), ScrollToFunction (upval), cleanup (copy), getAxis (copy), finish (copy)
 				local v1: number? = nil
-				local X: number? = nil
-				local X1: number? = nil
+				local v2: number? = nil
+				local v3: number? = nil
 				local NewDeltaTime = 0
 				local Current = nil
 				local Current1 = nil
@@ -104,64 +84,48 @@ return function(p1)
 					
 					if not Current or not Current1 then
 						v1 = nil
-						X = nil
-						X1 = nil
+						v2 = nil
+						v3 = nil
 						continue
 					end
 					local AbsolutePosition = Current1.AbsolutePosition
 					local AbsolutePosition1 = Current.AbsolutePosition
-					local v2 = (if IsScrollingDirectionMatch then AbsolutePosition.X else AbsolutePosition.Y) - (if IsScrollingDirectionMatch then AbsolutePosition1.X else AbsolutePosition1.Y)
+					local AxisDelta = getAxis(AbsolutePosition) - getAxis(AbsolutePosition1)
 					local CanvasPosition = Current.CanvasPosition
-					local v3 = v2 + (if IsScrollingDirectionMatch then CanvasPosition.X else CanvasPosition.Y)
+					local NewAxisDelta = AxisDelta + getAxis(CanvasPosition)
 					local AbsoluteSize = Current1.AbsoluteSize
-					local X2 = if IsScrollingDirectionMatch then AbsoluteSize.X else AbsoluteSize.Y
+					local Axis = getAxis(AbsoluteSize)
 					local AbsoluteCanvasSize = Current.AbsoluteCanvasSize
-					local X3 = if IsScrollingDirectionMatch then AbsoluteCanvasSize.X else AbsoluteCanvasSize.Y
+					local Axis1 = getAxis(AbsoluteCanvasSize)
 					local Flag = false
 					
-					if X2 > 0 then
+					if Axis > 0 then
 						Flag = false
 						local AbsoluteWindowSize = Current.AbsoluteWindowSize
 						
-						if (if IsScrollingDirectionMatch then AbsoluteWindowSize.X else AbsoluteWindowSize.Y) > 0 then
-							Flag = X3 + 1 >= v3 + X2
+						if getAxis(AbsoluteWindowSize) > 0 then
+							Flag = Axis1 + 1 >= NewAxisDelta + Axis
 						end
 					end
-					if Flag and v3 == v1 and X2 == X and X3 == X1 then
+					if Flag and NewAxisDelta == v1 and Axis == v2 and Axis1 == v3 then
 						SpawnedThread = nil
-						UseRefResult.current = false
-						
-						for _, connection in Connections do
-							connection:Disconnect()
-						end
-						if SpawnedThread then
-							task.cancel(SpawnedThread)
-							SpawnedThread = nil
-						end
+						finish()
 						ScrollToFunction(Current, Current1)
 						
 						return
 					end
 					if Flag then
-						v1 = v3
-						X = X2
-						X1 = X3
+						v1 = NewAxisDelta
+						v2 = Axis
+						v3 = Axis1
 					else
 						v1 = nil
-						X = nil
-						X1 = nil
+						v2 = nil
+						v3 = nil
 					end
 				end
 				SpawnedThread = nil
-				UseRefResult.current = false
-				
-				for _, connection1 in Connections do
-					connection1:Disconnect()
-				end
-				if SpawnedThread then
-					task.cancel(SpawnedThread)
-					SpawnedThread = nil
-				end
+				finish()
 			end)
 		end
 		return cleanup

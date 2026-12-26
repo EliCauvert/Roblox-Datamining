@@ -1,7 +1,11 @@
-﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+local ReactModule = require(SocialCarousel.Parent.React)
 local _ = require(SocialCarousel.Analytics.AnalyticsTypes)
 
-return require(SocialCarousel.Parent.React).createContext({
+return ReactModule.createContext({
 	hideCarouselHeader = false,
 	openGameJoinCardUserId = nil,
 	setOpenGameJoinCardUserId = nil,

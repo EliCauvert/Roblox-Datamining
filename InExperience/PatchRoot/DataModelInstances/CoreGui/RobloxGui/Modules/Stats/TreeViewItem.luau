@@ -1,72 +1,75 @@
-﻿local TreeViewItemModule = {}
-TreeViewItemModule.__index = TreeViewItemModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
 
-function TreeViewItemModule.new(_id, _parent)
-	-- upvalues: TreeViewItemModule (copy)
-	local t = {}
-	setmetatable(t, TreeViewItemModule)
-	t._id = _id
-	t._parent = _parent
-	t._children = {}
+local Module = {}
+Module.__index = Module
+
+function Module.new(_id, _parent)
+	-- upvalues: Module (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T._id = _id
+	T._parent = _parent
+	T._children = {}
 	
-	return t
+	return T
 end
 
-function TreeViewItemModule:getValue()
+function Module:getValue()
 	return self._value
 end
 
-function TreeViewItemModule:getLabel()
+function Module:getLabel()
 	return self._label
 end
 
-function TreeViewItemModule:getChildren()
+function Module:getChildren()
 	return self._children
 end
 
-function TreeViewItemModule:getId()
+function Module:getId()
 	return self._id
 end
 
-function TreeViewItemModule.getStackDepth(p1): number
+function Module.getStackDepth(p1): number
 	return if p1._parent == nil then 0 else 1 + p1._parent:getStackDepth()
 end
 
-function TreeViewItemModule:setLabelAndValue(_label, _value)
+function Module:setLabelAndValue(_label, _value)
 	self._label = _label
 	self._value = _value
 end
 
-function TreeViewItemModule:getOrMakeChildById(Id)
-	-- upvalues: TreeViewItemModule (copy)
-	for _, child in ipairs(self._children) do
-		if child:getId() == Id then
-			return child
+function Module:getOrMakeChildById(Id)
+	-- upvalues: Module (copy)
+	for _, Child in ipairs(self._children) do
+		if Child:getId() == Id then
+			return Child
 		end
 	end
-	local NewTreeViewItem = TreeViewItemModule.new(Id, self)
-	table.insert(self._children, NewTreeViewItem)
+	local NewModule = Module.new(Id, self)
+	table.insert(self._children, NewModule)
 	
-	return NewTreeViewItem
+	return NewModule
 end
 
-function TreeViewItemModule:removeChildren()
+function Module:removeChildren()
 	if not self._children then return end
-	for _, child in ipairs(self._children) do
-		child:removeChildren()
+	for _, Child in ipairs(self._children) do
+		Child:removeChildren()
 	end
 	self._id = nil
 	self._parent = nil
 	self._children = nil
 end
 
-function TreeViewItemModule.removeChild(p1, Id)
-	for _, child in ipairs(p1._children) do
-		if child:getId() == Id then
-			child:removeChildren()
+function Module.removeChild(p1, Id)
+	for _, Child in ipairs(p1._children) do
+		if Child:getId() == Id then
+			Child:removeChildren()
 			break
 		end
 	end
 end
 
-return TreeViewItemModule
+return Module

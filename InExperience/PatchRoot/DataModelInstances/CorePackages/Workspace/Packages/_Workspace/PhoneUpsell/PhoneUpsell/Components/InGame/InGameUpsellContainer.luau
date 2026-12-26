@@ -1,4 +1,7 @@
-﻿local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local Parent = PhoneUpsell.Parent
 local UsePhoneVerificationUpsellPropsModule = require(PhoneUpsell.Components.usePhoneVerificationUpsellProps)
 local ReactModule = require(Parent.React)
@@ -15,7 +18,7 @@ local GetFFlagFixIosOtpAutofillModule = require(PhoneUpsell.Flags.GetFFlagFixIos
 
 local function CloseUpsell() end
 
-local config = {
+local Data = {
 	origin = "",
 	eventContext = "",
 	addPhoneTitleKey = "Feature.VerificationUpsell.Action.AddPhone",
@@ -35,8 +38,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: MergePropsModule (copy), config (copy), UsePhoneVerificationUpsellPropsModule (copy), ReactModule (copy), GetFFlagPhoneUseParentSizeForScreenSizeModule (copy), RoactModule (copy), PhoneVerificationUpsellStateModule (copy), InGameEntryViewModule (copy), InGameAddPhoneViewModule (copy), GetFFlagLuaUsePhoneNumberTextTypeForPhoneUpsellModule (copy), InGameVerifyPhoneViewModule (copy), GetFFlagFixIosOtpAutofillModule (copy)
-	local MergePropsModuleResult = MergePropsModule(config, p1)
+	-- upvalues: MergePropsModule (copy), Data (copy), UsePhoneVerificationUpsellPropsModule (copy), ReactModule (copy), GetFFlagPhoneUseParentSizeForScreenSizeModule (copy), RoactModule (copy), PhoneVerificationUpsellStateModule (copy), InGameEntryViewModule (copy), InGameAddPhoneViewModule (copy), GetFFlagLuaUsePhoneNumberTextTypeForPhoneUpsellModule (copy), InGameVerifyPhoneViewModule (copy), GetFFlagFixIosOtpAutofillModule (copy)
+	local MergePropsModuleResult = MergePropsModule(Data, p1)
 	local UsePhoneVerificationUpsellPropsModuleResult = UsePhoneVerificationUpsellPropsModule(MergePropsModuleResult)
 	
 	return ReactModule.createElement(if GetFFlagPhoneUseParentSizeForScreenSizeModule() then "Frame" else ReactModule.Fragment, if GetFFlagPhoneUseParentSizeForScreenSizeModule() then {

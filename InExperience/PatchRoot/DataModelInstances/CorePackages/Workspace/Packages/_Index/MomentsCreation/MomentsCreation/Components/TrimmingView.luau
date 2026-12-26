@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.0ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -72,6 +75,14 @@ return function(p1)
 			SampleVideoFramesModule(CaptureVideoContentModule, UseSignalStateResult1, UseStateResult2_1)
 		end
 	end, { UseSignalStateResult, UseSignalStateResult1 })
+	local UseCallbackResult = UseCallbackFunction(function(p2)
+		-- upvalues: UseRefResult (copy), Playback (copy), UseRefResult1 (copy), UseStateResult2 (copy)
+		UseRefResult.current = Playback.getIsPlaying(false)
+		UseRefResult1.current = Playback.getIsMuted(false)
+		Playback.setMuted(true)
+		Playback.pause()
+		UseStateResult2(p2)
+	end, { Playback })
 	local UseTrimDragControllerModuleResult = UseTrimDragControllerModule(true, UseCallbackFunction(function()
 		-- upvalues: UseRefResult (copy), Playback (copy), UseRefResult1 (copy), UseStateResult2 (copy)
 		if UseRefResult.current then
@@ -83,14 +94,7 @@ return function(p1)
 		UseRefResult.current = false
 		UseRefResult1.current = false
 		UseStateResult2(nil)
-	end, { Playback }), UseCallbackFunction(function(p2)
-		-- upvalues: UseRefResult (copy), Playback (copy), UseRefResult1 (copy), UseStateResult2 (copy)
-		UseRefResult.current = Playback.getIsPlaying(false)
-		UseRefResult1.current = Playback.getIsMuted(false)
-		Playback.setMuted(true)
-		Playback.pause()
-		UseStateResult2(p2)
-	end, { Playback }), UseCallbackFunction(function(p2, p3)
+	end, { Playback }), UseCallbackResult, UseCallbackFunction(function(p2, p3)
 		-- upvalues: Controller (copy), Playback (copy)
 		local ActiveSession = Controller.getActiveSession(false)
 		
@@ -102,15 +106,68 @@ return function(p1)
 				endTime = math.clamp(p3 or (Draft and Draft.endTime or TimeLength), 0, TimeLength)
 			})
 			Playback.seek(0)
-			
-			return
 		end
-	end, { Controller, Playback }), UseCallbackFunction(function(p2)
+	end, { Controller, Playback }), UseCallbackFunction(function(Scale)
 		-- upvalues: Playback (copy)
-		Playback.seek(p2 * Playback.getDuration(false))
+		Playback.seek(Scale * Playback.getDuration(false))
 	end, { Playback }), UseSignalStateResult4, UseSignalStateResult1)
+	local DragContainerRef = UseTrimDragControllerModuleResult.dragContainerRef
+	local LeftHandleRef = UseTrimDragControllerModuleResult.leftHandleRef
+	local RightHandleRef = UseTrimDragControllerModuleResult.rightHandleRef
+	local ScrubberDisplayRef = UseTrimDragControllerModuleResult.scrubberDisplayRef
+	local ScrubberRef = UseTrimDragControllerModuleResult.scrubberRef
+	local SegmentRef = UseTrimDragControllerModuleResult.segmentRef
 	local LeftHandlePosition = UseTrimDragControllerModuleResult.leftHandlePosition
 	local RightHandlePosition = UseTrimDragControllerModuleResult.rightHandlePosition
+	local UseCallbackResult1 = UseCallbackFunction(function()
+		-- upvalues: Controller (copy)
+		Controller.discardActiveTool()
+	end, { Controller })
+	local UseCallbackResult11 = UseCallbackFunction(function()
+		-- upvalues: Controller (copy)
+		Controller.commitActiveTool()
+	end, { Controller })
+	local UseCallbackResult2 = UseCallbackFunction(function()
+		-- upvalues: Playback (copy)
+		Playback.toggle()
+	end, { Playback })
+	local UseCallbackResult3 = UseCallbackFunction(function()
+		-- upvalues: Playback (copy)
+		Playback.toggleMute()
+	end, { Playback })
+	local UseSignalBindingResult = UseSignalBindingFunction((UseMemoFunction(function()
+		-- upvalues: SignalsModule (upval), Playback (copy)
+		return SignalsModule.createComputed(function(p2): number
+			-- upvalues: Playback (upval)
+			local Duration: number = Playback.getDuration(p2)
+			
+			return if Duration <= 0 then 0 else math.clamp(Playback.getPosition(p2) / Duration, 0, 1)
+		end)
+	end, { Playback })))
+	local UseSignalBindingResult1 = UseSignalBindingFunction((UseMemoFunction(function()
+		-- upvalues: SignalsModule (upval), Playback (copy)
+		return SignalsModule.createComputed(function(p2): string
+			-- upvalues: Playback (upval)
+			return `{string.format("%.1f", (math.max(0, Playback.getPosition(p2))))} / {string.format("%.1f", Playback.getDuration(p2))}`
+		end)
+	end, { Playback })))
+	local UseMemoResult = UseMemoFunction(function()
+		-- upvalues: UseSignalStateResult1 (copy), UseStateResult1 (copy), ReactModule (upval), View (upval)
+		local Elements = {}
+		
+		for i = 1, math.floor(UseSignalStateResult1) do
+			local UseStateResultEntry = UseStateResult1[i]
+			Elements["frame_" .. i] = ReactModule.createElement(View, { tag = "shrink size-full-full bg-system-neutral" }, {
+				content = ReactModule.createElement("ImageLabel", {
+					BackgroundTransparency = 1,
+					Size = UDim2.fromScale(1, 1),
+					ImageContent = UseStateResultEntry and UseStateResultEntry.Image,
+					ScaleType = Enum.ScaleType.Crop
+				})
+			})
+		end
+		return Elements
+	end, { UseSignalStateResult1, UseStateResult1 })
 	
 	return ReactModule.createElement(View, {
 		tag = "col align-x-center align-y-bottom gap-large position-bottom-center anchor-bottom-center size-full-0 auto-y",
@@ -131,10 +188,7 @@ return function(p1)
 				fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
 				text = UseCreationFlowStringsModuleResult.GeneralCtaBack,
 				variant = FoundationModule.Enums.ButtonVariant.Text,
-				onActivated = UseCallbackFunction(function()
-					-- upvalues: Controller (copy)
-					Controller.discardActiveTool()
-				end, { Controller }),
+				onActivated = UseCallbackResult1,
 				size = FoundationModule.Enums.InputSize.Medium
 			}),
 			DoneButton = ReactModule.createElement(Button, {
@@ -142,10 +196,7 @@ return function(p1)
 				fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
 				text = UseCreationFlowStringsModuleResult.GeneralCtaDone,
 				variant = FoundationModule.Enums.ButtonVariant.Text,
-				onActivated = UseCallbackFunction(function()
-					-- upvalues: Controller (copy)
-					Controller.commitActiveTool()
-				end, { Controller }),
+				onActivated = UseCallbackResult11,
 				size = FoundationModule.Enums.InputSize.Medium
 			})
 		}),
@@ -157,7 +208,7 @@ return function(p1)
 			PaddedContainer = ReactModule.createElement(View, {
 				tag = "size-full-full padding-x-medium",
 				ZIndex = 2,
-				ref = UseTrimDragControllerModuleResult.dragContainerRef
+				ref = DragContainerRef
 			}, {
 				TrimmerBar = ReactModule.createElement(View, { tag = "size-full" }, {
 					TrimTooltip = ReactModule.createElement(TrimTooltipModule, {
@@ -171,7 +222,7 @@ return function(p1)
 						position = LeftHandlePosition:map(function(XScale): UDim2
 							return UDim2.fromScale(XScale, 0.5)
 						end),
-						dragDetectorRef = UseTrimDragControllerModuleResult.leftHandleRef
+						dragDetectorRef = LeftHandleRef
 					}),
 					RightHandle = ReactModule.createElement(DragHandleModule, {
 						isFlipped = true,
@@ -179,7 +230,7 @@ return function(p1)
 						position = RightHandlePosition:map(function(XScale): UDim2
 							return UDim2.fromScale(XScale, 0.5)
 						end),
-						dragDetectorRef = UseTrimDragControllerModuleResult.rightHandleRef
+						dragDetectorRef = RightHandleRef
 					}),
 					Outline = ReactModule.createElement(View, {
 						tag = "anchor-center-left",
@@ -201,29 +252,21 @@ return function(p1)
 					}, {
 						Scrubber = ReactModule.createElement(View, {
 							tag = "anchor-center-center size-100-1400 radius-circle bg-system-contrast",
-							ref = UseTrimDragControllerModuleResult.scrubberDisplayRef,
+							ref = ScrubberDisplayRef,
 							Visible = not UseStateResult or UseStateResult == DragHandleModule1.Scrubber,
-							Position = UseSignalBindingFunction((UseMemoFunction(function()
-								-- upvalues: SignalsModule (upval), Playback (copy)
-								return SignalsModule.createComputed(function(p2): number
-									-- upvalues: Playback (upval)
-									local Duration: number = Playback.getDuration(p2)
-									
-									return if Duration <= 0 then 0 else math.clamp(Playback.getPosition(p2) / Duration, 0, 1)
-								end)
-							end, { Playback }))):map(function(XScale): UDim2
+							Position = UseSignalBindingResult:map(function(XScale): UDim2
 								return UDim2.fromScale(XScale, 0.5)
 							end)
 						}, {
 							DragDetector = ReactModule.createElement("UIDragDetector", {
 								DragStyle = Enum.UIDragDetectorDragStyle.TranslateLine,
-								ref = UseTrimDragControllerModuleResult.scrubberRef,
+								ref = ScrubberRef,
 								ResponseStyle = Enum.UIDragDetectorResponseStyle.CustomScale
 							})
 						}),
 						DragDetector = ReactModule.createElement("UIDragDetector", {
 							DragStyle = Enum.UIDragDetectorDragStyle.TranslateLine,
-							ref = UseTrimDragControllerModuleResult.segmentRef,
+							ref = SegmentRef,
 							ResponseStyle = Enum.UIDragDetectorResponseStyle.CustomScale
 						})
 					}),
@@ -239,8 +282,8 @@ return function(p1)
 						tag = "position-center-right anchor-center-right",
 						ZIndex = 0,
 						backgroundStyle = UseTokensResult.Color.Extended.Black.Black_50,
-						Size = RightHandlePosition:map(function(p2: number): UDim2
-							return UDim2.fromScale(1 - p2, 1)
+						Size = RightHandlePosition:map(function(A: number): UDim2
+							return UDim2.fromScale(1 - A, 1)
 						end)
 					})
 				})
@@ -261,23 +304,7 @@ return function(p1)
 						Padding = UDim.new(0, UseTokensResult.Size.Size_50),
 						SortOrder = Enum.SortOrder.LayoutOrder
 					}
-				}, (UseMemoFunction(function()
-					-- upvalues: UseSignalStateResult1 (copy), UseStateResult1 (copy), ReactModule (upval), View (upval)
-					local Elements = {}
-					
-					for i = 1, math.floor(UseSignalStateResult1) do
-						local UseStateResultEntry = UseStateResult1[i]
-						Elements["frame_" .. i] = ReactModule.createElement(View, { tag = "shrink size-full-full bg-system-neutral" }, {
-							content = ReactModule.createElement("ImageLabel", {
-								BackgroundTransparency = 1,
-								Size = UDim2.fromScale(1, 1),
-								ImageContent = UseStateResultEntry and UseStateResultEntry.Image,
-								ScaleType = Enum.ScaleType.Crop
-							})
-						})
-					end
-					return Elements
-				end, { UseSignalStateResult1, UseStateResult1 })))
+				}, UseMemoResult)
 			})
 		}),
 		VideoControls = ReactModule.createElement(View, {
@@ -287,30 +314,18 @@ return function(p1)
 			PlaybackToggle = ReactModule.createElement(IconButton, {
 				LayoutOrder = 1,
 				icon = if UseSignalStateResult2 then PauseLarge else PlayLarge,
-				onActivated = UseCallbackFunction(function()
-					-- upvalues: Playback (copy)
-					Playback.toggle()
-				end, { Playback }),
+				onActivated = UseCallbackResult2,
 				size = FoundationModule.Enums.InputSize.Medium
 			}),
 			DurationDisplay = ReactModule.createElement(Text, {
 				LayoutOrder = 2,
 				tag = "auto-xy text-label-medium content-default",
-				Text = UseSignalBindingFunction((UseMemoFunction(function()
-					-- upvalues: SignalsModule (upval), Playback (copy)
-					return SignalsModule.createComputed(function(p2): string
-						-- upvalues: Playback (upval)
-						return `{string.format("%.1f", (math.max(0, Playback.getPosition(p2))))} / {string.format("%.1f", Playback.getDuration(p2))}`
-					end)
-				end, { Playback })))
+				Text = UseSignalBindingResult1
 			}),
 			MuteToggle = ReactModule.createElement(IconButton, {
 				LayoutOrder = 3,
 				icon = if UseSignalStateResult3 then SpeakerSlash else Speaker,
-				onActivated = UseCallbackFunction(function()
-					-- upvalues: Playback (copy)
-					Playback.toggleMute()
-				end, { Playback }),
+				onActivated = UseCallbackResult3,
 				size = FoundationModule.Enums.InputSize.Medium
 			})
 		})

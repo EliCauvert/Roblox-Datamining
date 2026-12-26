@@ -1,10 +1,14 @@
-﻿local Parent = script:FindFirstAncestor("SduiFoundation").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("SduiFoundation").Parent
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local FloatingBanner = require(Parent.Foundation).FloatingBanner
+local FloatingBanner = FoundationModule.FloatingBanner
 
 return ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), FloatingBanner (copy)
-	local config = {
+	local Data = {
 		isOpen = p1.isOpen == nil or p1.isOpen,
 		title = p1.title,
 		description = p1.description,
@@ -15,17 +19,17 @@ return ReactModule.memo(function(p1)
 	}
 	
 	if p1.thumbnailComponent then
-		config.thumbnail = { type = "Slot", children = p1.thumbnailComponent }
+		Data.thumbnail = { type = "Slot", children = p1.thumbnailComponent }
 	elseif p1.thumbnailIcon then
-		config.thumbnail = { type = "Icon", icon = p1.thumbnailIcon }
+		Data.thumbnail = { type = "Icon", icon = p1.thumbnailIcon }
 	elseif p1.thumbnailImage then
-		config.thumbnail = { type = "Image", image = p1.thumbnailImage }
+		Data.thumbnail = { type = "Image", image = p1.thumbnailImage }
 	elseif p1.thumbnailUserId then
-		config.thumbnail = {
+		Data.thumbnail = {
 			type = "Avatar",
 			userId = p1.thumbnailUserId,
 			userPresence = p1.thumbnailUserPresence
 		}
 	end
-	return ReactModule.createElement(FloatingBanner, config)
+	return ReactModule.createElement(FloatingBanner, Data)
 end)

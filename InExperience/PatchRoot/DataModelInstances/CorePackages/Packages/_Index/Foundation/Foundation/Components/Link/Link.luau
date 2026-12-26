@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ControlStateModule = require(Foundation.Enums.ControlState)
 local InputSizeModule = require(Foundation.Enums.InputSize)
@@ -13,13 +16,13 @@ local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local UseLinkVariantsModule = require(script.Parent.useLinkVariants)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
-local config = {
+local Set = {
 	[ControlStateModule.Hover] = true,
 	[ControlStateModule.Pressed] = true,
 	[ControlStateModule.Selected] = true,
 	[ControlStateModule.SelectedPressed] = true
 }
-local config1 = {
+local Data = {
 	hasUnderline = false,
 	testId = "--foundation-link",
 	variant = LinkVariantModule.Standard,
@@ -28,8 +31,8 @@ local config1 = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseTokensModule (copy), UseLinkVariantsModule (copy), ReactModule (copy), config (copy), ViewModule (copy), WithCommonPropsModule (copy), StateLayerAffordanceModule (copy), TextModule (copy), EscapeRichTextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseLinkVariantsModule (copy), ReactModule (copy), Set (copy), ViewModule (copy), WithCommonPropsModule (copy), StateLayerAffordanceModule (copy), TextModule (copy), EscapeRichTextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseLinkVariantsModuleResult = UseLinkVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant, WithDefaultsModuleResult.textOverflow)
 	local Style = UseLinkVariantsModuleResult.content.style
@@ -49,8 +52,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		stateLayer = { affordance = StateLayerAffordanceModule.None },
 		onActivated = WithDefaultsModuleResult.onActivated,
 		onStateChanged = ReactModule.useCallback(function(p2)
-			-- upvalues: UseStateResult2 (copy), config (upval)
-			UseStateResult2(config[p2] == true)
+			-- upvalues: UseStateResult2 (copy), Set (upval)
+			UseStateResult2(Set[p2] == true)
 		end, {}),
 		selection = {
 			Selectable = WithDefaultsModuleResult.Selectable,

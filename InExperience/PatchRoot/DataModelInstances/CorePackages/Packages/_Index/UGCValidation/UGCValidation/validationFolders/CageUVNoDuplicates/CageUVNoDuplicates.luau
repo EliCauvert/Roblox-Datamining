@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -21,20 +24,20 @@ return {
 		-- upvalues: WrapTargetCageUVReferenceValuesModule (copy), UGCValidationService (copy), GetFIntUGCValidateCageDuplicateUVThresholdModule (copy), ErrorSourceStringsModule (copy)
 		local List = {}
 		
-		for _, value in pairs(WrapTargetCageUVReferenceValuesModule) do
-			for _, value1 in pairs(value) do
-				table.insert(List, value1)
+		for _, Value in pairs(WrapTargetCageUVReferenceValuesModule) do
+			for _, Value1 in pairs(Value) do
+				table.insert(List, Value1)
 			end
 		end
-		local function checkCage(InnerCagesData, p3)
+		local function checkCage(InnerCagesData, Enabled)
 			-- upvalues: UGCValidationService (upval), List (copy), GetFIntUGCValidateCageDuplicateUVThresholdModule (upval), p1 (copy), ErrorSourceStringsModule (upval)
-			for PartName, value in InnerCagesData do
-				local ValidateEditableMeshUVDuplicatesResult = UGCValidationService:ValidateEditableMeshUVDuplicates(List, value.editable)
+			for PartName, Value in InnerCagesData do
+				local ValidateEditableMeshUVDuplicatesResult = UGCValidationService:ValidateEditableMeshUVDuplicates(List, Value.editable)
 				
 				if GetFIntUGCValidateCageDuplicateUVThresholdModule() < ValidateEditableMeshUVDuplicatesResult then
 					p1:fail(ErrorSourceStringsModule.Keys.CageUV_ExtraDuplicateUVs, {
 						count = tostring(ValidateEditableMeshUVDuplicatesResult),
-						cageType = if p3 then "inner" else "outer",
+						cageType = if Enabled then "inner" else "outer",
 						partName = PartName
 					})
 				end

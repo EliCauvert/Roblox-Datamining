@@ -1,14 +1,17 @@
-﻿local ShouldShowVoiceDebugRoleViewsModule = require(script.Parent.Parent.ShouldShowVoiceDebugRoleViews)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local ShouldShowVoiceDebugRoleViewsModule = require(script.Parent.Parent.ShouldShowVoiceDebugRoleViews)
 local GetFFlagDevConsoleVoiceDebugRoleSwitcherModule = require(script.Parent.Parent.GetFFlagDevConsoleVoiceDebugRoleSwitcher)
-local config = {
+local Config = {
 	player = { "player" },
 	creator = { "player", "creator" },
 	builder = { "player", "creator", "builder" }
 }
 
 local function permittedRoles(p1)
-	-- upvalues: GetFFlagDevConsoleVoiceDebugRoleSwitcherModule (copy), config (copy)
-	return if GetFFlagDevConsoleVoiceDebugRoleSwitcherModule() then config[p1 or "builder"] or { "player" } else {}
+	-- upvalues: GetFFlagDevConsoleVoiceDebugRoleSwitcherModule (copy), Config (copy)
+	return if GetFFlagDevConsoleVoiceDebugRoleSwitcherModule() then Config[p1 or "builder"] or { "player" } else {}
 end
 
 return {

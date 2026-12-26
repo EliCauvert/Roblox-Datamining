@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TextService = game:GetService("TextService")
@@ -13,17 +16,17 @@ local TabRowContainer = RoactModule.Component:extend("TabRowContainer")
 
 local function initTabList(TabList)
 	-- upvalues: TextService (copy), ConstantsModule (copy)
-	local t = {}
+	local T = {}
 	local NewX = 0
 	local Count = 0
 	
 	for i, _ in pairs(TabList) do
 		local TextSize = TextService:GetTextSize(i, ConstantsModule.DefaultFontSize.TabBar, ConstantsModule.Font.TabBar, Vector2.new(0, 0))
-		t[i] = TextSize.X
+		T[i] = TextSize.X
 		NewX += TextSize.X
 		Count += 1
 	end
-	return t, NewX, Count
+	return T, NewX, Count
 end
 
 function TabRowContainer.init(p1)
@@ -38,9 +41,9 @@ function TabRowContainer.init(p1)
 	
 	function p1.onTabButtonClicked(LayoutOrder)
 		-- upvalues: p1 (copy)
-		for i, value in pairs(p1.props.tabList) do
-			if value.layoutOrder == LayoutOrder then
-				p1.props.dispatchSetActiveTab(i, value.hasClientServer)
+		for i, Value in pairs(p1.props.tabList) do
+			if Value.layoutOrder == LayoutOrder then
+				p1.props.dispatchSetActiveTab(i, Value.hasClientServer)
 				break
 			end
 		end
@@ -79,8 +82,8 @@ function TabRowContainer.render(p2)
 			local DropDownList = {}
 			local LayoutOrder1 = TabList[CurrTabIndex].layoutOrder
 			
-			for i, value in pairs(TabList) do
-				DropDownList[value.layoutOrder] = i
+			for i, Value in pairs(TabList) do
+				DropDownList[Value.layoutOrder] = i
 			end
 			if IsFormFactorMatch then
 				return RoactModule.createElement(FullScreenDropDownButtonModule, {
@@ -100,15 +103,15 @@ function TabRowContainer.render(p2)
 				})
 			end
 		else
-			for Name, value1 in pairs(TabList) do
+			for Name, Value1 in pairs(TabList) do
 				if TextWidths[Name] then
 					Elements[Name] = RoactModule.createElement(TabRowButtonModule, {
-						index = value1.layoutOrder,
+						index = Value1.layoutOrder,
 						name = Name,
 						padding = WindowWidthRatio,
 						textWidth = IsWindowWidthAbove and TabDropDownWidth or TextWidths[Name],
 						isSelected = Name == CurrTabIndex,
-						layoutOrder = value1.layoutOrder,
+						layoutOrder = Value1.layoutOrder,
 						onTabButtonClicked = p2.onTabButtonClicked
 					})
 				end

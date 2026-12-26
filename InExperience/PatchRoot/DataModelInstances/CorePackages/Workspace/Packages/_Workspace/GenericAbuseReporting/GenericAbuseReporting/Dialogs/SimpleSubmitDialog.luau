@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.6ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local DsaIllegalContentReportingModule = require(Parent.DsaIllegalContentReporting)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -13,7 +16,7 @@ local CommentTextFieldModule = require(GenericAbuseReporting.Common.CommentTextF
 local FrameModule = require(GenericAbuseReporting.Common.Frame)
 local UIListLayoutModule = require(GenericAbuseReporting.Common.UIListLayout)
 local ReasonDropdownModule = require(GenericAbuseReporting.Common.ReasonDropdown)
-local MODALPOSITIONOFFSETModule = require(GenericAbuseReporting.Common.MODAL_POSITION_OFFSET)
+local ModalPositionOffsetModule = require(GenericAbuseReporting.Common.MODAL_POSITION_OFFSET)
 local GetModalPlacementModule = require(GenericAbuseReporting.Common.getModalPlacement)
 local UseOnScreenKeyboardHeightModule = require(GenericAbuseReporting.Common.useOnScreenKeyboardHeight)
 local FFlagAbuseReportCenteredDialogsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportCenteredDialogs)
@@ -38,17 +41,17 @@ local CreateNextOrderFunction = require(Parent.ReactUtils).createNextOrder
 local FFlagAddAbuseReportOffsetForLandscape = SharedFlagsModule.FFlagAddAbuseReportOffsetForLandscape
 local FFlagAddTakeItDownReportLinkToSurfaces = SharedFlagsModule.FFlagAddTakeItDownReportLinkToSurfaces
 
-local function _(Vector): number
+local function getScreenSizeOffset(AbsoluteSize): number --[[ Line: 75 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FFlagAddAbuseReportOffsetForLandscape (copy)
-	return if FFlagAddAbuseReportOffsetForLandscape and Vector.Y < Vector.X then 180 else 100
+	return if FFlagAddAbuseReportOffsetForLandscape and AbsoluteSize.Y < AbsoluteSize.X then 180 else 100
 end
 
-local _ = function(p1, p2): number
-	return if p2.Y < p1.Y then 16 else 1
+local function getContentRightPadding(Vector, p1): number --[[ Line: 84 | Recovered 1 call inlined by the compiler ]]
+	return if p1.Y < Vector.Y then 16 else 1
 end
 
 return function(p1)
-	-- upvalues: UseAnalyticsDispatchModule (copy), ReactFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), UseTokensFunction (copy), ReactModule (copy), UseLayerCollectorFunction (copy), FFlagAbuseReportCenteredDialogsModule (copy), UseOnScreenKeyboardHeightModule (copy), OnFormReasonSelectedModule (copy), OnFormCommentUpdatedModule (copy), UseLocalizationFunction (copy), UseLocalizedStringsModule (copy), CreateNextOrderFunction (copy), ReasonDropdownModule (copy), UIListLayoutModule (copy), View (copy), Text (copy), IsShowGenericIllegalContentReportingLink (copy), GenericReportLink (copy), FFlagAddTakeItDownReportLinkToSurfaces (copy), GetTakeItDownReportLinkVisibilityFunction (copy), TakeItDownReportLink (copy), GetModalPlacementModule (copy), PartialPageModal (copy), MODALPOSITIONOFFSETModule (copy), ButtonType (copy), CloseButtonIcon (copy), ScrollView (copy), FFlagAddAbuseReportOffsetForLandscape (copy), ScrollBarVisibility (copy), FrameModule (copy), StyledTextLabel (copy), CommentTextFieldModule (copy)
+	-- upvalues: UseAnalyticsDispatchModule (copy), ReactFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), UseTokensFunction (copy), ReactModule (copy), UseLayerCollectorFunction (copy), FFlagAbuseReportCenteredDialogsModule (copy), UseOnScreenKeyboardHeightModule (copy), OnFormReasonSelectedModule (copy), OnFormCommentUpdatedModule (copy), UseLocalizationFunction (copy), UseLocalizedStringsModule (copy), CreateNextOrderFunction (copy), ReasonDropdownModule (copy), UIListLayoutModule (copy), View (copy), Text (copy), IsShowGenericIllegalContentReportingLink (copy), GenericReportLink (copy), FFlagAddTakeItDownReportLinkToSurfaces (copy), GetTakeItDownReportLinkVisibilityFunction (copy), TakeItDownReportLink (copy), GetModalPlacementModule (copy), PartialPageModal (copy), ModalPositionOffsetModule (copy), ButtonType (copy), CloseButtonIcon (copy), ScrollView (copy), FFlagAddAbuseReportOffsetForLandscape (copy), ScrollBarVisibility (copy), FrameModule (copy), StyledTextLabel (copy), CommentTextFieldModule (copy), getScreenSizeOffset (copy), getContentRightPadding (copy)
 	local UseAnalyticsDispatchModuleResult = UseAnalyticsDispatchModule()
 	local UseFocusGuiObjectResult = ReactFocusNavigationModule.useFocusGuiObject()
 	local UseLastInputModeResult = FocusNavigationUtilsModule.useLastInputMode()
@@ -120,8 +123,6 @@ return function(p1)
 		end
 		if p1.reportCategoryDefaultKey == nil then
 			UseStateResult2(true)
-			
-			return
 		else
 			p1.onSubmit(p1.reportCategoryDefaultKey, UseStateResult4)
 		end
@@ -225,7 +226,7 @@ return function(p1)
 	
 	return ReactModule.createElement(PartialPageModal, {
 		screenSize = Vector2.new(AbsoluteSize.X * (p1.scaleDialog and p1.scaleDialog.X or 1), (AbsoluteSize.Y - UseLayerCollectorResult.insets.top) * (p1.scaleDialog and p1.scaleDialog.Y or 1)),
-		position = if FFlagAbuseReportCenteredDialogsModule then ModalPlacementModule.position else UDim2.new(0.5, 0, 0, UseLayerCollectorResult.insets.top + MODALPOSITIONOFFSETModule),
+		position = if FFlagAbuseReportCenteredDialogsModule then ModalPlacementModule.position else UDim2.new(0.5, 0, 0, UseLayerCollectorResult.insets.top + ModalPositionOffsetModule),
 		anchorPoint = if FFlagAbuseReportCenteredDialogsModule then ModalPlacementModule.anchorPoint else Vector2.new(0.5, 0),
 		title = UseLocalizationResult.formTitle,
 		onCloseClicked = p1.onAbandon,
@@ -249,7 +250,7 @@ return function(p1)
 			Size = UDim2.fromScale(1, 0)
 		}, {
 			SubmitReportFrame = ReactModule.createElement(ScrollView, {
-				Size = UDim2.new(1, 0, 0, (math.min(AbsoluteSize.Y - UseLayerCollectorResult.insets.top - (if FFlagAddAbuseReportOffsetForLandscape and AbsoluteSize.Y < AbsoluteSize.X then 180 else 100) - (if p1.footerContent == nil and IsShowGenericIllegalContentReportingLink then 25 else 0), UseStateResult10 + 50 + 50))),
+				Size = UDim2.new(1, 0, 0, (math.min(AbsoluteSize.Y - UseLayerCollectorResult.insets.top - getScreenSizeOffset(AbsoluteSize) - (if p1.footerContent == nil and IsShowGenericIllegalContentReportingLink then 25 else 0), UseStateResult10 + 50 + 50))),
 				scroll = {
 					AutomaticCanvasSize = Enum.AutomaticSize.Y,
 					CanvasSize = UDim2.fromOffset(0, 0),
@@ -268,7 +269,7 @@ return function(p1)
 					PaddingTop = UDim.new(0, 16),
 					PaddingBottom = UDim.new(0, 16),
 					PaddingLeft = UDim.new(0, 1),
-					PaddingRight = UDim.new(0, if UseStateResult6.Y < UseStateResult5.Y then 16 else 1)
+					PaddingRight = UDim.new(0, getContentRightPadding(UseStateResult5, UseStateResult6))
 				}),
 				TopCustomComponent = p1.topCustomComponent,
 				ReportReasonFrame = ReactModule.createElement(FrameModule, {

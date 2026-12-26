@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 16.7ms ]]
+
+local RunService = game:GetService("RunService")
 local FocusNavigationUtils = script:FindFirstAncestor("FocusNavigationUtils")
 local UserInputService = game:GetService("UserInputService")
 local SessionService = game:GetService("SessionService")
@@ -31,7 +34,7 @@ local FFlagSearchAllRegistryEntriesForAutoFocus = SharedFlagsModule.FFlagSearchA
 local FFlagFixGlobalFocusPriorityModule = require(script.Parent.FFlagFixGlobalFocusPriority)
 local FFlagGamepadDisconnectAutoFocusSuppressionModule = require(script.Parent.Flags.FFlagGamepadDisconnectAutoFocusSuppression)
 local FFlagFixStaleGlobalFocus = SharedFlagsModule.FFlagFixStaleGlobalFocus
-local config = {
+local Set = {
 	[Enum.UserInputType.MouseButton1] = true,
 	[Enum.UserInputType.MouseButton2] = true,
 	[Enum.UserInputType.MouseButton3] = true,
@@ -43,19 +46,19 @@ local function gameLeaveMessageValidator(p1): boolean
 	return typeof(p1) == "table"
 end
 
-local function _(p1)
+local function createGlobalFocusFailureDetection(p1)
 	-- upvalues: RunService (copy), AutoFocusFailsafeThreshold (copy)
-	local v1 = false
-	local v2 = 0
+	local Enabled = false
+	local A = 0
 	
 	return (RunService.Heartbeat:Connect(function(DeltaTime: number)
-		-- upvalues: v2 (ref), AutoFocusFailsafeThreshold (upval), v1 (ref), p1 (copy)
-		v2 += DeltaTime
+		-- upvalues: A (ref), AutoFocusFailsafeThreshold (upval), Enabled (ref), p1 (copy)
+		A += DeltaTime
 		
-		if AutoFocusFailsafeThreshold < v2 and not v1 then
+		if AutoFocusFailsafeThreshold < A and not Enabled then
 			p1()
-			v1 = true
-			v2 = 0
+			Enabled = true
+			A = 0
 		end
 	end))
 end
@@ -88,7 +91,7 @@ local function createGameLeaveSubscription(Callback)
 end
 
 return function(p1)
-	-- upvalues: UseLastInputMethodModule (copy), UseFocusGuiObjectFunction (copy), UseFocusedGuiObjectFunction (copy), ReactModule (copy), UseLastInputModeModule (copy), FFlagLuaAppResponsiveEnginePreferredInput (copy), ResponsiveModule (copy), SessionService (copy), SessionType (copy), GlobalFocusTelemetryModule (copy), UserInputService (copy), config (copy), NavigationModule (copy), FFlagFixStaleGlobalFocus (copy), UseRegistryEntryFunction (copy), FocusNavigableSurfaceIdentifierEnumModule (copy), FFlagAppIaHomeSubTab (copy), UseSelectorFunction (copy), FFlagGamepadDisconnectAutoFocusSuppressionModule (copy), CentralOverlayType (copy), UseAutoFocusModule (copy), UseDescendantHasFocusModule (copy), FFlagSearchAllRegistryEntriesForAutoFocus (copy), UseRegistryEntriesFunction (copy), UseAnyDescendantHasFocusModule (copy), FFlagFixGlobalFocusPriorityModule (copy), IsFocusInContainerModule (copy), RunService (copy), AutoFocusFailsafeThreshold (copy), createGameLeaveSubscription (copy)
+	-- upvalues: UseLastInputMethodModule (copy), UseFocusGuiObjectFunction (copy), UseFocusedGuiObjectFunction (copy), ReactModule (copy), UseLastInputModeModule (copy), FFlagLuaAppResponsiveEnginePreferredInput (copy), ResponsiveModule (copy), SessionService (copy), SessionType (copy), GlobalFocusTelemetryModule (copy), UserInputService (copy), Set (copy), NavigationModule (copy), FFlagFixStaleGlobalFocus (copy), UseRegistryEntryFunction (copy), FocusNavigableSurfaceIdentifierEnumModule (copy), FFlagAppIaHomeSubTab (copy), UseSelectorFunction (copy), FFlagGamepadDisconnectAutoFocusSuppressionModule (copy), CentralOverlayType (copy), UseAutoFocusModule (copy), UseDescendantHasFocusModule (copy), FFlagSearchAllRegistryEntriesForAutoFocus (copy), UseRegistryEntriesFunction (copy), UseAnyDescendantHasFocusModule (copy), FFlagFixGlobalFocusPriorityModule (copy), IsFocusInContainerModule (copy), RunService (copy), AutoFocusFailsafeThreshold (copy), createGameLeaveSubscription (copy)
 	local UseLastInputMethodModuleResult = UseLastInputMethodModule()
 	local UseFocusGuiObjectResult = UseFocusGuiObjectFunction()
 	local UseFocusedGuiObjectResult = UseFocusedGuiObjectFunction()
@@ -108,18 +111,16 @@ return function(p1)
 		end
 	end, { UseFocusedGuiObjectResult })
 	ReactModule.useEffect(function()
-		-- upvalues: UserInputService (upval), FFlagLuaAppResponsiveEnginePreferredInput (upval), UsePreferredInputResult (copy), ResponsiveModule (upval), config (upval), UseRefResult (copy), SessionService (upval), SessionType (upval), UseFocusGuiObjectResult (copy)
+		-- upvalues: UserInputService (upval), FFlagLuaAppResponsiveEnginePreferredInput (upval), UsePreferredInputResult (copy), ResponsiveModule (upval), Set (upval), UseRefResult (copy), SessionService (upval), SessionType (upval), UseFocusGuiObjectResult (copy)
 		local LastInputTypeChangedConnection = UserInputService.LastInputTypeChanged:Connect(function(LastInputType)
-			-- upvalues: FFlagLuaAppResponsiveEnginePreferredInput (upval), UsePreferredInputResult (upval), ResponsiveModule (upval), config (upval), UseRefResult (upval), SessionService (upval), SessionType (upval), UseFocusGuiObjectResult (upval)
-			if if FFlagLuaAppResponsiveEnginePreferredInput then UsePreferredInputResult ~= ResponsiveModule.Input.Directional and config[LastInputType] else config[LastInputType] then
+			-- upvalues: FFlagLuaAppResponsiveEnginePreferredInput (upval), UsePreferredInputResult (upval), ResponsiveModule (upval), Set (upval), UseRefResult (upval), SessionService (upval), SessionType (upval), UseFocusGuiObjectResult (upval)
+			if if FFlagLuaAppResponsiveEnginePreferredInput then UsePreferredInputResult ~= ResponsiveModule.Input.Directional and Set[LastInputType] else Set[LastInputType] then
 				if UseRefResult.current == nil then
 					UseFocusGuiObjectResult(nil)
 				else
 					SessionService:RemoveSession(SessionType.StructuralIdentifier.FocusNavigation)
 					UseRefResult.current = nil
 					UseFocusGuiObjectResult(nil)
-					
-					return
 				end
 			end
 		end)
@@ -274,7 +275,7 @@ return function(p1)
 		local v1 = nil
 		local Connection = nil
 		
-		local function setAutoFocusing()
+		local function setAutoFocusing() --[[ Line: 420 | Recovered 2 calls inlined by the compiler ]]
 			-- upvalues: v1 (ref), UseAutoFocusModuleResult (upval)
 			if v1 then
 				v1.cancel()
@@ -283,13 +284,9 @@ return function(p1)
 		end
 		
 		if NoNoUseRegistryEntryResult then
-			if v1 then
-				v1.cancel()
-			end
-			v1 = UseAutoFocusModuleResult()
-			
+			setAutoFocusing()
 			local function v93()
-				-- upvalues: GlobalFocusTelemetryModule (upval), UseMemoResult (upval), UseFocusedGuiObjectResult (upval), UseRefResult5 (upval), UseRegistryEntryResult3 (upval), UseRegistryEntryResult2 (upval), UseRegistryEntryResult5 (upval), UseRegistryEntryResult4 (upval), UseRegistryEntryResult7 (upval), UseRegistryEntryResult1 (upval), UseRegistryEntryResult8 (upval), UseRegistryEntryResult (upval), UseRegistryEntryResult6 (upval), UseRegistryEntryResult9 (upval), UseRegistryEntryResult10 (upval), UseRefResult4 (upval), UseRefResult3 (upval), UseSelectorResult (upval), UseRefResult1 (upval), v1 (ref), UseAutoFocusModuleResult (upval)
+				-- upvalues: GlobalFocusTelemetryModule (upval), UseMemoResult (upval), UseFocusedGuiObjectResult (upval), UseRefResult5 (upval), UseRegistryEntryResult3 (upval), UseRegistryEntryResult2 (upval), UseRegistryEntryResult5 (upval), UseRegistryEntryResult4 (upval), UseRegistryEntryResult7 (upval), UseRegistryEntryResult1 (upval), UseRegistryEntryResult8 (upval), UseRegistryEntryResult (upval), UseRegistryEntryResult6 (upval), UseRegistryEntryResult9 (upval), UseRegistryEntryResult10 (upval), UseRefResult4 (upval), UseRefResult3 (upval), UseSelectorResult (upval), UseRefResult1 (upval), v1 (ref), UseAutoFocusModuleResult (upval), setAutoFocusing (copy)
 				GlobalFocusTelemetryModule.sendAutoFocusFailureCounter(UseMemoResult)
 				GlobalFocusTelemetryModule.sendAutoFocusFailureEvent(UseFocusedGuiObjectResult, UseRefResult5.current, UseMemoResult, {
 					moderationOverlay = UseRegistryEntryResult3,
@@ -305,23 +302,19 @@ return function(p1)
 					headerView = UseRegistryEntryResult10
 				}, UseRefResult4.current, UseRefResult3.current, UseSelectorResult)
 				UseRefResult1.current = true
-				
-				if v1 then
-					v1.cancel()
-				end
-				v1 = UseAutoFocusModuleResult()
+				setAutoFocusing()
 			end
 			
-			local v2 = false
-			local v3 = 0
+			local Enabled = false
+			local A = 0
 			Connection = RunService.Heartbeat:Connect(function(DeltaTime: number)
-				-- upvalues: v3 (ref), AutoFocusFailsafeThreshold (upval), v2 (ref), v93 (copy)
-				v3 += DeltaTime
+				-- upvalues: A (ref), AutoFocusFailsafeThreshold (upval), Enabled (ref), v93 (copy)
+				A += DeltaTime
 				
-				if AutoFocusFailsafeThreshold < v3 and not v2 then
+				if AutoFocusFailsafeThreshold < A and not Enabled then
 					v93()
-					v2 = true
-					v3 = 0
+					Enabled = true
+					A = 0
 				end
 			end)
 		end

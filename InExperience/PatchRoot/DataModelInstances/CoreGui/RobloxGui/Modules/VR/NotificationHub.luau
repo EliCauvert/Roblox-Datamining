@@ -1,4 +1,7 @@
-﻿local ContextActionService = game:GetService("ContextActionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.3ms ]]
+
+local ContextActionService = game:GetService("ContextActionService")
 local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local UtilityModule = require(RobloxGui.Modules.Settings.Utility)
@@ -12,7 +15,7 @@ local _Color3_2 = Color3.new(0.0784313725490196, 0.0784313725490196, 0.078431372
 local _Color3_3 = Color3.new(0.2, 0.2, 0.2)
 local SelectionImageObject = CreateFunction("ImageLabel")({ BackgroundTransparency = 1, Image = "" })
 local _Color3_4 = Color3.new(1, 1, 1)
-local NotificationHubModule = {
+local Module = {
 	ModuleName = "Notifications",
 	KeepVRTopbarOpen = true,
 	VRIsExclusive = true,
@@ -20,43 +23,43 @@ local NotificationHubModule = {
 	UnreadCountChanged = function(...) end,
 	SetVisible = nil
 }
-VRHub:RegisterModule(NotificationHubModule)
+VRHub:RegisterModule(Module)
 local Notifications = Panel3D.Get("Notifications")
 local Notifications1 = nil
 local NotificationDetails = Panel3D.Get("NotificationDetails")
 local FriendRequests = nil
 
-local function _(): boolean
+local function IsDeveloperGroupEnabled(): boolean
 	return false
 end
 
-local t = {}
+local T = {}
 local List = {}
-local config = { __index = t }
+local Metatable = { __index = T }
 
-function t.new(Panel, Parent, Text)
-	-- upvalues: List (copy), CreateFunction (copy), _Color3 (copy), _Color3_4 (copy), _Color3_2 (copy), config (copy)
-	local t = {}
-	table.insert(List, t)
-	t.zeroCF = Panel.localCF
-	t.zOffset = 0
-	t.isPopping = false
-	t.isAnimating = false
-	t.tweener = nil
-	t.panel = Panel
-	t.SetPopOut = nil
+function T.new(Panel, Parent, Text)
+	-- upvalues: List (copy), CreateFunction (copy), _Color3 (copy), _Color3_4 (copy), _Color3_2 (copy), Metatable (copy)
+	local T = {}
+	table.insert(List, T)
+	T.zeroCF = Panel.localCF
+	T.zOffset = 0
+	T.isPopping = false
+	T.isAnimating = false
+	T.tweener = nil
+	T.panel = Panel
+	T.SetPopOut = nil
 	
-	function t.panel.OnMouseEnter()
-		-- upvalues: List (upval), t (copy)
-		for _, value in pairs(List) do
-			if value ~= t then
-				value:SetPopOut(false)
+	function T.panel.OnMouseEnter()
+		-- upvalues: List (upval), T (copy)
+		for _, Value in pairs(List) do
+			if Value ~= T then
+				Value:SetPopOut(false)
 			end
 		end
-		t:SetPopOut(true)
+		T:SetPopOut(true)
 	end
 	
-	t.titlebar = CreateFunction("ImageLabel")({
+	T.titlebar = CreateFunction("ImageLabel")({
 		Name = "TitlebarBackground",
 		BackgroundTransparency = 1,
 		Image = "rbxasset://textures/ui/VR/rectBackgroundWhite.png",
@@ -67,10 +70,10 @@ function t.new(Panel, Parent, Text)
 		ScaleType = Enum.ScaleType.Slice,
 		SliceCenter = Rect.new(10, 10, 10, 10)
 	})
-	t.titleText = CreateFunction("TextLabel")({
+	T.titleText = CreateFunction("TextLabel")({
 		Name = "TitleText",
 		BackgroundTransparency = 1,
-		Parent = t.titlebar,
+		Parent = T.titlebar,
 		Position = UDim2.new(0, 1, 0, 1),
 		Size = UDim2.new(1, -2, 1, -2),
 		Text = Text,
@@ -78,7 +81,7 @@ function t.new(Panel, Parent, Text)
 		Font = Enum.Font.SourceSans,
 		FontSize = Enum.FontSize.Size36
 	})
-	t.content = CreateFunction("ImageLabel")({
+	T.content = CreateFunction("ImageLabel")({
 		Name = "ContentFrame",
 		BackgroundTransparency = 1,
 		Image = "rbxasset://textures/ui/VR/rectBackgroundWhite.png",
@@ -91,14 +94,14 @@ function t.new(Panel, Parent, Text)
 		SliceCenter = Rect.new(10, 10, 10, 10)
 	})
 	
-	return (setmetatable(t, config))
+	return (setmetatable(T, Metatable))
 end
 
-function t.SetTitle(p1, Text)
+function T.SetTitle(p1, Text)
 	p1.titleText.Text = Text
 end
 
-function t.AddCloseButton(p1, p2)
+function T.AddCloseButton(p1, p2)
 	-- upvalues: CreateFunction (copy)
 	p1.closeButton = CreateFunction("ImageButton")({
 		Name = "CloseButton",
@@ -118,7 +121,7 @@ function t.AddCloseButton(p1, p2)
 	p1.closeButton.MouseButton1Click:connect(p2)
 end
 
-function t.TweenZOffsetTo(p1, p2, p3, EaseInOutQuad, p4)
+function T.TweenZOffsetTo(p1, p2, p3, EaseInOutQuad, p4)
 	-- upvalues: UtilityModule (copy)
 	if p1.tweener and not p1.tweener:IsFinished() then
 		p1.tweener:Cancel()
@@ -126,7 +129,7 @@ function t.TweenZOffsetTo(p1, p2, p3, EaseInOutQuad, p4)
 	p1.tweener = UtilityModule:TweenProperty(p1, "zOffset", p1.zOffset, p2, p3, EaseInOutQuad, p4)
 end
 
-function t.AnimateOut(p1, Callback)
+function T.AnimateOut(p1, Callback)
 	-- upvalues: UtilityModule (copy)
 	p1.isAnimating = true
 	p1:TweenZOffsetTo(-100, 0.25, UtilityModule:GetEaseInOutQuad(), function()
@@ -138,7 +141,7 @@ function t.AnimateOut(p1, Callback)
 	end)
 end
 
-function t.AnimateIn(GlobalDataStore, Callback)
+function T.AnimateIn(GlobalDataStore, Callback)
 	-- upvalues: UtilityModule (copy)
 	GlobalDataStore.zOffset = -100
 	GlobalDataStore:OnUpdate(0)
@@ -152,7 +155,7 @@ function t.AnimateIn(GlobalDataStore, Callback)
 	end)
 end
 
-function t.SetPopOut(p1, p2)
+function T.SetPopOut(p1, p2)
 	-- upvalues: UtilityModule (copy)
 	if p1.isAnimating then return end
 	if p2 then
@@ -161,8 +164,6 @@ function t.SetPopOut(p1, p2)
 			-- upvalues: p1 (copy)
 			p1.isPopping = false
 		end)
-		
-		return
 	else
 		p1.isPopping = true
 		p1:TweenZOffsetTo(0, 0.25, UtilityModule:GetEaseInOutQuad(), function()
@@ -172,7 +173,7 @@ function t.SetPopOut(p1, p2)
 	end
 end
 
-function t.OnUpdate(p1, _)
+function T.OnUpdate(p1, _)
 	-- upvalues: _Color3 (copy), _Color3_1 (copy)
 	p1.panel.localCF = p1.zeroCF * CFrame.new(0, 0, p1.zOffset)
 	p1.panel.needsLocalPositionUpdate = p1.isAnimating or p1.isPopping
@@ -186,7 +187,7 @@ Notifications:SetType(Panel3D.Type.Standard)
 Notifications:SetVisible(false)
 Notifications:SetCanFade(false)
 Notifications:ResizeStuds(2.277333324, 3.5, 150)
-Notifications1 = t.new(Notifications, CreateFunction("TextButton")({
+local Parent = CreateFunction("TextButton")({
 	Name = "NotificationsListFrame",
 	BackgroundTransparency = 1,
 	Text = "",
@@ -195,10 +196,11 @@ Notifications1 = t.new(Notifications, CreateFunction("TextButton")({
 	Position = UDim2.new(0, 0, 0, 0),
 	Size = UDim2.new(1, -4, 1, 0),
 	SelectionImageObject = SelectionImageObject
-}), "Notifications")
+})
+Notifications1 = T.new(Notifications, Parent, "Notifications")
 Notifications1:AddCloseButton(function()
-	-- upvalues: NotificationHubModule (copy)
-	NotificationHubModule:SetVisible(false)
+	-- upvalues: Module (copy)
+	Module:SetVisible(false)
 end)
 
 function Notifications:OnUpdate(p1)
@@ -210,7 +212,7 @@ NotificationDetails:SetType(Panel3D.Type.Standard)
 NotificationDetails:SetVisible(false)
 NotificationDetails:SetCanFade(false)
 NotificationDetails:ResizeStuds(3.4159999859999997, 3.5, 150)
-FriendRequests = t.new(NotificationDetails, CreateFunction("TextButton")({
+local Parent1 = CreateFunction("TextButton")({
 	Name = "NotificationsDetailFrame",
 	BackgroundTransparency = 1,
 	Text = "",
@@ -219,14 +221,15 @@ FriendRequests = t.new(NotificationDetails, CreateFunction("TextButton")({
 	Position = UDim2.new(0, 0, 0, 0),
 	Size = UDim2.new(1, 0, 1, 0),
 	SelectionImageObject = SelectionImageObject
-}), "Friend Requests")
+})
+FriendRequests = T.new(NotificationDetails, Parent1, "Friend Requests")
 
 function NotificationDetails:OnUpdate(p1)
 	-- upvalues: FriendRequests (ref)
 	FriendRequests:OnUpdate(p1)
 end
 
-local t1 = {}
+local T1 = {}
 local List1 = {}
 
 local function groupSort(A, B): boolean
@@ -239,43 +242,43 @@ local function layoutNotificationsGroups()
 	-- upvalues: List1 (copy), Notifications (copy), v1 (ref)
 	local YOffset = 20
 	
-	for _, value in ipairs(List1) do
-		if #value.notifications > 0 then
-			local NewSmallest = (math.min(3, #value.notifications) - 1) * 20 + 80
-			value.frame.Position = UDim2.new(0.07500000000000001, 0, 0, YOffset)
-			value.frame.Size = UDim2.new(0.85, -40, 0, NewSmallest)
+	for _, Value in ipairs(List1) do
+		if #Value.notifications > 0 then
+			local NewSmallest = (math.min(3, #Value.notifications) - 1) * 20 + 80
+			Value.frame.Position = UDim2.new(0.07500000000000001, 0, 0, YOffset)
+			Value.frame.Size = UDim2.new(0.85, -40, 0, NewSmallest)
 			YOffset = YOffset + NewSmallest + 20
 			
-			if value.notificationsDirty then
-				value.notificationsDirty = false
+			if Value.notificationsDirty then
+				Value.notificationsDirty = false
 				local XOffset = 0
-				local Count = 0
-				local CountNotifications = #value.notifications
+				local A = 0
+				local CountNotifications = #Value.notifications
 				
 				if CountNotifications > 0 then
 					local Largest = math.max(1, CountNotifications - 3 + 1)
 					
 					for i = 1, CountNotifications do
-						local Notification = value.notifications[i]
+						local Notification = Value.notifications[i]
 						
 						if Largest <= i then
 							Notification.frame.Visible = true
 							Notification.frame.Position = UDim2.new(0, XOffset, 0, XOffset)
 							XOffset += 20
-							local _ = Notifications:SetSubpanelDepth(Notification.frame, Count)
-							Count += 0.25
+							local _ = Notifications:SetSubpanelDepth(Notification.frame, A)
+							A += 0.25
 						else
 							Notification.frame.Visible = false
 						end
 					end
-					if v1 == value then
+					if v1 == Value then
 						local Largest1 = math.max(1, CountNotifications - 2 + 1)
 						local YScale = 0
 						
-						for i1 = 1, CountNotifications do
-							local Notification = value.notifications[i1]
+						for i = 1, CountNotifications do
+							local Notification = Value.notifications[i]
 							
-							if Largest1 <= i1 then
+							if Largest1 <= i then
 								Notification.detailsFrame.Visible = true
 								Notification.detailsFrame.Position = UDim2.new(0, 20, YScale, 20)
 								Notification.detailsFrame.Size = UDim2.new(1, -40, 0.5, -40)
@@ -291,50 +294,50 @@ local function layoutNotificationsGroups()
 	end
 end
 
-local t2 = {}
-local config1 = { __index = t2 }
+local T11 = {}
+local Metatable1 = { __index = T11 }
 
-function t2.new(Key, Title, Order)
-	-- upvalues: config1 (copy), CreateFunction (copy), Notifications1 (ref), t1 (copy), List1 (copy)
-	local self = setmetatable({}, config1)
-	self.key = Key
-	self.title = Title
-	self.order = Order
-	self.notifications = {}
-	self.notificationsDirty = false
-	self.frame = CreateFunction("Frame")({
+function T11.new(Key, Title, Order)
+	-- upvalues: Metatable1 (copy), CreateFunction (copy), Notifications1 (ref), T1 (copy), List1 (copy)
+	local Meta = setmetatable({}, Metatable1)
+	Meta.key = Key
+	Meta.title = Title
+	Meta.order = Order
+	Meta.notifications = {}
+	Meta.notificationsDirty = false
+	Meta.frame = CreateFunction("Frame")({
 		Name = "NotificationGroup",
 		BackgroundTransparency = 1,
 		Parent = Notifications1.content
 	})
-	self.detailsFrame = CreateFunction("Frame")({
+	Meta.detailsFrame = CreateFunction("Frame")({
 		Parent = nil,
 		BackgroundTransparency = 1,
 		Position = UDim2.new(0, 0, 0, 0),
 		Size = UDim2.new(1, 0, 1, 0)
 	})
-	t1[Key] = self
-	table.insert(List1, self)
+	T1[Key] = Meta
+	table.insert(List1, Meta)
 	
-	return self
+	return Meta
 end
 
-function t2.Deactivate(p1)
+function T11.Deactivate(p1)
 	-- upvalues: NotificationDetails (copy)
 	p1.detailsFrame.Parent = nil
 	
-	for _, child in pairs(p1.detailsFrame:GetChildren()) do
-		NotificationDetails:RemoveSubpanel(child)
+	for _, Child in pairs(p1.detailsFrame:GetChildren()) do
+		NotificationDetails:RemoveSubpanel(Child)
 	end
 end
 
-function t2.SwitchTo(p2)
-	-- upvalues: FriendRequests (ref), t1 (copy), v1 (ref)
+function T11.SwitchTo(p2)
+	-- upvalues: FriendRequests (ref), T1 (copy), v1 (ref)
 	FriendRequests:SetTitle(p2.title)
 	
-	for _, value in pairs(t1) do
-		if value ~= p2 then
-			value:Deactivate()
+	for _, Value in pairs(T1) do
+		if Value ~= p2 then
+			Value:Deactivate()
 		end
 	end
 	p2.detailsFrame.Parent = FriendRequests.content
@@ -342,7 +345,7 @@ function t2.SwitchTo(p2)
 	p2.notificationsDirty = true
 end
 
-function t2.BringNotificationToFront(p3, Notification)
+function T11.BringNotificationToFront(p3, Notification)
 	-- upvalues: v1 (ref), layoutNotificationsGroups (copy)
 	if v1 ~= p3 then
 		p3:SwitchTo()
@@ -352,8 +355,8 @@ function t2.BringNotificationToFront(p3, Notification)
 		
 		return
 	end
-	for i, notification in ipairs(p3.notifications) do
-		if notification == Notification then
+	for i, Notification1 in ipairs(p3.notifications) do
+		if Notification1 == Notification then
 			table.remove(p3.notifications, i)
 			break
 		end
@@ -363,10 +366,10 @@ function t2.BringNotificationToFront(p3, Notification)
 	layoutNotificationsGroups()
 end
 
-function t2.RemoveNotification(p4, p5)
+function T11.RemoveNotification(p4, p5)
 	-- upvalues: Notifications (copy), NotificationDetails (copy), layoutNotificationsGroups (copy)
-	for i, notification in ipairs(p4.notifications) do
-		if notification == p5 then
+	for i, Notification in ipairs(p4.notifications) do
+		if Notification == p5 then
 			table.remove(p4.notifications, i)
 			Notifications:RemoveSubpanel(p5.frame)
 			NotificationDetails:RemoveSubpanel(p5.detailsFrame)
@@ -379,15 +382,15 @@ function t2.RemoveNotification(p4, p5)
 	end
 end
 
-function t2.GetTopNotification(p6)
+function T11.GetTopNotification(p6)
 	local CountNotifications = #p6.notifications
 	
 	return if CountNotifications <= 0 then nil else p6.notifications[CountNotifications]
 end
 
-t2.new("Friends", "Friends", 1)
-t2.new("BadgeAwards", "Badges", 2)
-t2.new("PlayerPoints", "Points", 3)
+T11.new("Friends", "Friends", 1)
+T11.new("BadgeAwards", "Badges", 2)
+T11.new("PlayerPoints", "Points", 3)
 table.sort(List1, groupSort)
 
 local function doCallback(Callback: (any) -> (), ...)
@@ -404,58 +407,56 @@ local function doCallback(Callback: (any) -> (), ...)
 	end
 	if Callback:IsA("BindableFunction") then
 		Callback:Invoke(...)
-		
-		return
 	end
 end
 
-local t3 = {}
-local config2 = { __index = t3 }
+local T2 = {}
+local Metatable2 = { __index = T2 }
 
-function t3.new(Group, p6)
-	-- upvalues: config2 (copy), CreateFunction (copy), SelectionImageObject (copy), _Color3_3 (copy), _Color3_4 (copy), NotificationDetails (copy), doCallback (copy), layoutNotificationsGroups (copy)
-	local self = setmetatable({}, config2)
-	self.group = Group
-	self.frame = CreateFunction("ImageButton")({
+function T2.new(Group, p6)
+	-- upvalues: Metatable2 (copy), CreateFunction (copy), SelectionImageObject (copy), _Color3_3 (copy), _Color3_4 (copy), NotificationDetails (copy), doCallback (copy), layoutNotificationsGroups (copy)
+	local Meta = setmetatable({}, Metatable2)
+	Meta.group = Group
+	Meta.frame = CreateFunction("ImageButton")({
 		BackgroundTransparency = 1,
 		Parent = Group.frame,
 		Size = UDim2.new(1, 0, 0, 80),
 		SelectionImageObject = SelectionImageObject
 	})
-	self.frame.MouseButton1Click:connect(function()
-		-- upvalues: self (copy)
-		self:OnClicked()
+	Meta.frame.MouseButton1Click:connect(function()
+		-- upvalues: Meta (copy)
+		Meta:OnClicked()
 	end)
-	self.background = CreateFunction("ImageLabel")({
+	Meta.background = CreateFunction("ImageLabel")({
 		BackgroundTransparency = 1,
 		Image = "rbxasset://textures/ui/vr/rectBackgroundWhite.png",
 		ImageTransparency = 0.1,
-		Parent = self.frame,
+		Parent = Meta.frame,
 		Position = UDim2.new(0, -1, 0, -1),
 		Size = UDim2.new(1, 2, 1, 2),
 		ImageColor3 = _Color3_3,
 		ScaleType = Enum.ScaleType.Slice,
 		SliceCenter = Rect.new(10, 10, 10, 10)
 	})
-	self.imageBackground = CreateFunction("ImageLabel")({
+	Meta.imageBackground = CreateFunction("ImageLabel")({
 		BackgroundTransparency = 1,
 		Image = "rbxasset://textures/ui/VR/circleWhite.png",
-		Parent = self.frame,
+		Parent = Meta.frame,
 		Position = UDim2.new(0, 5, 0, 5),
 		Size = UDim2.new(0, 70, 0, 70),
 		ImageColor3 = p6.imgBackgroundColor or Color3.new(1, 1, 1)
 	})
-	self.image = CreateFunction("ImageLabel")({
+	Meta.image = CreateFunction("ImageLabel")({
 		BackgroundTransparency = 1,
-		Parent = self.imageBackground,
+		Parent = Meta.imageBackground,
 		Position = UDim2.new(0, 0, 0, 0),
 		Size = UDim2.new(1, 0, 1, 0),
 		Image = p6.Image
 	})
-	self.text = CreateFunction("TextLabel")({
+	Meta.text = CreateFunction("TextLabel")({
 		BackgroundTransparency = 1,
 		TextWrapped = true,
-		Parent = self.frame,
+		Parent = Meta.frame,
 		Position = UDim2.new(0, 80, 0, 0),
 		Size = UDim2.new(1, -80, 1, 0),
 		TextXAlignment = Enum.TextXAlignment.Left,
@@ -464,45 +465,45 @@ function t3.new(Group, p6)
 		FontSize = Enum.FontSize.Size18,
 		TextColor3 = _Color3_4
 	})
-	self.detailsFrame = CreateFunction("Frame")({ BackgroundTransparency = 1, Parent = Group.detailsFrame })
-	self.detailsFrame.MouseEnter:connect(function()
-		-- upvalues: NotificationDetails (upval), self (copy)
-		NotificationDetails:SetSubpanelDepth(self.detailsFrame, 0.25)
+	Meta.detailsFrame = CreateFunction("Frame")({ BackgroundTransparency = 1, Parent = Group.detailsFrame })
+	Meta.detailsFrame.MouseEnter:connect(function()
+		-- upvalues: NotificationDetails (upval), Meta (copy)
+		NotificationDetails:SetSubpanelDepth(Meta.detailsFrame, 0.25)
 	end)
-	self.detailsFrame.MouseLeave:connect(function()
-		-- upvalues: NotificationDetails (upval), self (copy)
-		NotificationDetails:SetSubpanelDepth(self.detailsFrame, 0)
+	Meta.detailsFrame.MouseLeave:connect(function()
+		-- upvalues: NotificationDetails (upval), Meta (copy)
+		NotificationDetails:SetSubpanelDepth(Meta.detailsFrame, 0)
 	end)
-	self.detailsBackground = CreateFunction("ImageLabel")({
+	Meta.detailsBackground = CreateFunction("ImageLabel")({
 		BackgroundTransparency = 1,
 		Image = "rbxasset://textures/ui/VR/rectBackgroundWhite.png",
 		ImageTransparency = 0.1,
-		Parent = self.detailsFrame,
+		Parent = Meta.detailsFrame,
 		Position = UDim2.new(0, -1, 0, -1),
 		Size = UDim2.new(1, 2, 1, 2),
 		ImageColor3 = Color3.new(0.2, 0.2, 0.2),
 		ScaleType = Enum.ScaleType.Slice,
 		SliceCenter = Rect.new(10, 10, 10, 10)
 	})
-	self.detailsIconBackground = CreateFunction("ImageLabel")({
+	Meta.detailsIconBackground = CreateFunction("ImageLabel")({
 		BackgroundTransparency = 1,
 		Image = "rbxasset://textures/ui/VR/circleWhite.png",
-		Parent = self.detailsFrame,
+		Parent = Meta.detailsFrame,
 		Position = UDim2.new(0, 20, 0, 10),
 		Size = UDim2.new(0, 80, 0, 80),
 		ImageColor3 = p6.imgBackgroundColor or Color3.new(1, 1, 1)
 	})
-	self.detailsIcon = CreateFunction("ImageLabel")({
+	Meta.detailsIcon = CreateFunction("ImageLabel")({
 		BackgroundTransparency = 1,
-		Parent = self.detailsIconBackground,
+		Parent = Meta.detailsIconBackground,
 		Position = UDim2.new(0, 0, 0, 0),
 		Size = UDim2.new(1, 0, 1, 0),
 		Image = p6.Image
 	})
-	self.detailsText = CreateFunction("TextLabel")({
+	Meta.detailsText = CreateFunction("TextLabel")({
 		BackgroundTransparency = 1,
 		TextWrapped = true,
-		Parent = self.detailsFrame,
+		Parent = Meta.detailsFrame,
 		Position = UDim2.new(0, 110, 0, 10),
 		Size = UDim2.new(1, -120, 0, 90),
 		Text = p6.DetailText or p6.Title,
@@ -513,11 +514,11 @@ function t3.new(Group, p6)
 	})
 	
 	local function createButton(XScale, XScale1, Button1Text)
-		-- upvalues: CreateFunction (upval), self (copy), SelectionImageObject (upval), _Color3_4 (upval)
+		-- upvalues: CreateFunction (upval), Meta (copy), SelectionImageObject (upval), _Color3_4 (upval)
 		local Parent = CreateFunction("ImageButton")({
 			BackgroundTransparency = 1,
 			Image = "rbxasset://textures/ui/Settings/MenuBarAssets/MenuButton.png",
-			Parent = self.detailsFrame,
+			Parent = Meta.detailsFrame,
 			Position = UDim2.new(XScale, 0, 0.55, 0),
 			Size = UDim2.new(XScale1, 0, 0.29, 0),
 			ScaleType = Enum.ScaleType.Slice,
@@ -547,87 +548,93 @@ function t3.new(Group, p6)
 	end
 	
 	if p6.Button1Text and p6.Button2Text then
-		self.detailsButton1, self.detailsButton1Text = createButton(0.07, 0.415, p6.Button1Text)
-		self.detailsButton2, self.detailsButton2Text = createButton(0.511, 0.415, p6.Button2Text)
-		self.detailsButton1.MouseButton1Click:connect(function()
-			-- upvalues: doCallback (upval), p6 (copy), self (copy)
+		local Button, Button2 = createButton(0.07, 0.415, p6.Button1Text)
+		Meta.detailsButton1 = Button
+		Meta.detailsButton1Text = Button2
+		local Button1, Button2_1 = createButton(0.511, 0.415, p6.Button2Text)
+		Meta.detailsButton2 = Button1
+		Meta.detailsButton2Text = Button2_1
+		Meta.detailsButton1.MouseButton1Click:connect(function()
+			-- upvalues: doCallback (upval), p6 (copy), Meta (copy)
 			doCallback(p6.Callback, p6.Button1Text)
-			self:Dismiss()
+			Meta:Dismiss()
 		end)
-		self.detailsButton2.MouseButton1Click:connect(function()
-			-- upvalues: doCallback (upval), p6 (copy), self (copy)
+		Meta.detailsButton2.MouseButton1Click:connect(function()
+			-- upvalues: doCallback (upval), p6 (copy), Meta (copy)
 			doCallback(p6.Callback, p6.Button2Text)
-			self:Dismiss()
+			Meta:Dismiss()
 		end)
 	elseif not p6.button2Text then
-		self.detailsButton1, self.detailsButton1Text = createButton(0.07, 0.86, p6.Button1Text or "Dismiss")
-		self.detailsButton1.MouseButton1Click:connect(function()
-			-- upvalues: doCallback (upval), p6 (copy), self (copy)
+		local Button3, Button2_2 = createButton(0.07, 0.86, p6.Button1Text or "Dismiss")
+		Meta.detailsButton1 = Button3
+		Meta.detailsButton1Text = Button2_2
+		Meta.detailsButton1.MouseButton1Click:connect(function()
+			-- upvalues: doCallback (upval), p6 (copy), Meta (copy)
 			doCallback(p6.Callback, p6.Button1Text)
-			self:Dismiss()
+			Meta:Dismiss()
 		end)
 	end
-	table.insert(Group.notifications, self)
+	table.insert(Group.notifications, Meta)
 	Group.notificationsDirty = true
 	layoutNotificationsGroups()
 	
-	return self
+	return Meta
 end
 
-function t3.OnClicked(p6)
+function T2.OnClicked(p6)
 	-- upvalues: layoutNotificationsGroups (copy)
 	p6.group:SwitchTo()
 	layoutNotificationsGroups()
 end
 
-function t3.Dismiss(p6)
+function T2.Dismiss(p6)
 	p6.group:RemoveNotification(p6)
 end
 
-local t4 = {}
+local T3 = {}
 local Visible = false
 local Count = 0
 RobloxGui:WaitForChild("SendNotificationInfo").Event:connect(function(p6)
-	-- upvalues: t1 (copy), t3 (copy), Visible (ref), Count (ref), NotificationHubModule (copy)
-	local Entry = p6.GroupName and t1[p6.GroupName]
+	-- upvalues: T1 (copy), T2 (copy), Visible (ref), Count (ref), Module (copy)
+	local Entry = p6.GroupName and T1[p6.GroupName]
 	
 	if not Entry then return end
-	t3.new(Entry, p6)
+	T2.new(Entry, p6)
 	
 	if not Visible then
 		Count += 1
-		NotificationHubModule.UnreadCountChanged(Count)
+		Module.UnreadCountChanged(Count)
 	end
 end)
 
 local function onMenuCloseShortcut(_, UserInputState, _)
-	-- upvalues: NotificationHubModule (copy)
+	-- upvalues: Module (copy)
 	if UserInputState == Enum.UserInputState.Begin then
-		NotificationHubModule:SetVisible(false)
+		Module:SetVisible(false)
 	end
 end
 
-NotificationHubModule.VisibilityStateChanged = CreateFunction("BindableEvent")({ Name = "VisibilityStateChanged" })
+Module.VisibilityStateChanged = CreateFunction("BindableEvent")({ Name = "VisibilityStateChanged" })
 
-function NotificationHubModule:GetNumberOfPendingNotifications(): number
-	-- upvalues: t4 (copy)
-	return #t4
+function Module:GetNumberOfPendingNotifications(): number
+	-- upvalues: T3 (copy)
+	return #T3
 end
 
-function NotificationHubModule:IsVisible()
+function Module:IsVisible()
 	-- upvalues: Visible (ref)
 	return Visible
 end
 
-function NotificationHubModule:SetVisible(Value)
-	-- upvalues: Visible (ref), Panel3D (copy), Count (ref), NotificationHubModule (copy), Notifications (copy), Notifications1 (ref), NotificationDetails (copy), FriendRequests (ref), ContextActionService (copy), onMenuCloseShortcut (copy), VRHub (copy)
+function Module:SetVisible(Value)
+	-- upvalues: Visible (ref), Panel3D (copy), Count (ref), Module (copy), Notifications (copy), Notifications1 (ref), NotificationDetails (copy), FriendRequests (ref), ContextActionService (copy), onMenuCloseShortcut (copy), VRHub (copy)
 	if Visible == Value then return end
 	Visible = Value
 	Panel3D.Get("Topbar3D"):SetCanFade(not Value)
 	
 	if Value then
 		Count = 0
-		NotificationHubModule.UnreadCountChanged(Count)
+		Module.UnreadCountChanged(Count)
 		Notifications.localCF = CFrame.new(-1.7079999929999998, 0, 0)
 		Notifications1.zeroCF = Notifications.localCF
 		Notifications1:AnimateIn(nil)
@@ -637,7 +644,7 @@ function NotificationHubModule:SetVisible(Value)
 		Notifications:SetVisible(true)
 		NotificationDetails:SetVisible(true)
 		ContextActionService:BindCoreAction("NotificationsMenuCloseShortcut", onMenuCloseShortcut, false, Enum.KeyCode.ButtonB, Enum.KeyCode.ButtonStart)
-		VRHub:FireModuleOpened(NotificationHubModule.ModuleName)
+		VRHub:FireModuleOpened(Module.ModuleName)
 	else
 		spawn(function()
 			-- upvalues: Notifications1 (upval), Notifications (upval), FriendRequests (upval), NotificationDetails (upval)
@@ -651,16 +658,16 @@ function NotificationHubModule:SetVisible(Value)
 			end)
 		end)
 		ContextActionService:UnbindCoreAction("NotificationsMenuCloseShortcut")
-		VRHub:FireModuleClosed(NotificationHubModule.ModuleName)
+		VRHub:FireModuleClosed(Module.ModuleName)
 	end
-	NotificationHubModule.VisibilityStateChanged:Fire(Value)
+	Module.VisibilityStateChanged:Fire(Value)
 end
 
 VRHub.ModuleOpened.Event:connect(function(ModuleName, _, _, _)
-	-- upvalues: NotificationHubModule (copy)
-	if ModuleName ~= NotificationHubModule.ModuleName then
-		NotificationHubModule:SetVisible(false)
+	-- upvalues: Module (copy)
+	if ModuleName ~= Module.ModuleName then
+		Module:SetVisible(false)
 	end
 end)
 
-return NotificationHubModule
+return Module

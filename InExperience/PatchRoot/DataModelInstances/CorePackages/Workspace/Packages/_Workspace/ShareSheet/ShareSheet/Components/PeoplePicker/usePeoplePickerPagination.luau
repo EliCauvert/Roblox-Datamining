@@ -1,20 +1,23 @@
-﻿local ShareSheet = script:FindFirstAncestor("ShareSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local ReactModule = require(ShareSheet.Parent.React)
 local _ = require(ShareSheet.Types)
 local ShareSheetConstantsModule = require(ShareSheet.ShareSheetConstants)
 local FIntShareSheetPeoplePickerLoadMoreThresholdWindowHundredthsPercentRatio = ShareSheetConstantsModule.FIntShareSheetPeoplePickerLoadMoreThresholdWindowHundredthsPercent / 10000
 
-local function _(p1: number, p2: number, p3): boolean
+local function isViewportNearEnd(ScrollOffset: number, ViewportLength: number, ContentLength): boolean --[[ Line: 37 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: FIntShareSheetPeoplePickerLoadMoreThresholdWindowHundredthsPercentRatio (copy)
-	return p2 > 0 and p3 - p2 * FIntShareSheetPeoplePickerLoadMoreThresholdWindowHundredthsPercentRatio <= p1 + p2
+	return not (ViewportLength <= 0) and ContentLength - ViewportLength * FIntShareSheetPeoplePickerLoadMoreThresholdWindowHundredthsPercentRatio <= ScrollOffset + ViewportLength
 end
 
-local _ = function(p1: number, p2): boolean
-	return p1 > 0 and p2 <= p1
+local function isViewportUnderfilled(ViewportLength: number, ContentLength): boolean --[[ Line: 47 | Recovered 1 call inlined by the compiler ]]
+	return ViewportLength > 0 and ContentLength <= ViewportLength
 end
 
 return function(p1)
-	-- upvalues: ShareSheetConstantsModule (copy), ReactModule (copy), FIntShareSheetPeoplePickerLoadMoreThresholdWindowHundredthsPercentRatio (copy)
+	-- upvalues: ShareSheetConstantsModule (copy), ReactModule (copy), FIntShareSheetPeoplePickerLoadMoreThresholdWindowHundredthsPercentRatio (copy), isViewportNearEnd (copy), isViewportUnderfilled (copy)
 	local IsPeoplePickerDisplayed = p1.isPeoplePickerDisplayed
 	local ListResult = p1.listResult
 	local IsFetchingNextPage = ListResult.isFetchingNextPage
@@ -28,8 +31,6 @@ return function(p1)
 		if NextPageToken ~= "" and UseRefResult.current ~= NextPageToken then
 			UseRefResult.current = NextPageToken
 			p1.loadMore(NextPageToken)
-			
-			return
 		end
 	end, { NextPageToken, p1.loadMore })
 	local UseRefResult2 = ReactModule.useRef({
@@ -39,7 +40,7 @@ return function(p1)
 	})
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseResult1 = ReactModule.useCallback(function(): boolean
-		-- upvalues: UseRefResult1 (copy), FIntShareSheetPeoplePickerLoadMoreThresholdWindowHundredthsPercentRatio (upval), UseRefResult2 (copy)
+		-- upvalues: UseRefResult1 (copy), FIntShareSheetPeoplePickerLoadMoreThresholdWindowHundredthsPercentRatio (upval), UseRefResult2 (copy), isViewportNearEnd (upval)
 		local Current = UseRefResult1.current
 		
 		if Current then
@@ -47,7 +48,7 @@ return function(p1)
 			local Y1: number = Current.AbsoluteWindowSize.Y
 			local Y2 = Current.AbsoluteCanvasSize.Y
 			
-			return Y1 > 0 and Y2 - Y1 * FIntShareSheetPeoplePickerLoadMoreThresholdWindowHundredthsPercentRatio <= Y + Y1
+			return isViewportNearEnd(Y, Y1, Y2)
 		end
 		local Current1 = UseRefResult2.current
 		
@@ -58,18 +59,18 @@ return function(p1)
 			local ViewportLength: number = Current1.viewportLength
 			local ContentLength = Current1.contentLength
 			
-			return ViewportLength > 0 and ContentLength - ViewportLength * FIntShareSheetPeoplePickerLoadMoreThresholdWindowHundredthsPercentRatio <= ScrollOffset + ViewportLength
+			return isViewportNearEnd(ScrollOffset, ViewportLength, ContentLength)
 		end
 	end, {})
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult2 (copy), IsPeoplePickerDisplayed (copy), UseResult (copy)
+		-- upvalues: UseRefResult2 (copy), IsPeoplePickerDisplayed (copy), UseResult (copy), isViewportUnderfilled (upval)
 		local Current = UseRefResult2.current
 		
 		if IsPeoplePickerDisplayed and Current.viewportLength ~= nil and Current.contentLength ~= nil then
 			local ViewportLength: number = Current.viewportLength
 			local ContentLength = Current.contentLength
 			
-			if ViewportLength > 0 and ViewportLength >= ContentLength then
+			if isViewportUnderfilled(ViewportLength, ContentLength) then
 				UseResult()
 			end
 		end

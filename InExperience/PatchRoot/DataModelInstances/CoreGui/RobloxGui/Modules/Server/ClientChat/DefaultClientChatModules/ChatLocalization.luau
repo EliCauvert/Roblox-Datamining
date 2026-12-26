@@ -1,10 +1,13 @@
-﻿local LocalizationService = game:GetService("LocalizationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local LocalizationService = game:GetService("LocalizationService")
 local Chat = game:GetService("Chat")
-local config = {
+local Config = {
 	System = "InGame.Chat.Label.SystemMessagePrefix",
 	Team = "InGame.Chat.Label.TeamMessagePrefix"
 }
-local config1 = {
+local Map = {
 	["From(%s.+)"] = {
 		English = "From",
 		LocalizationKey = "InGame.Chat.Label.From"
@@ -41,8 +44,6 @@ return {
 			
 			if Translator then
 				FormatByKeyResult = Translator:FormatByKey(Segment, p2)
-				
-				return
 			else
 				warn("Missing Translator. Used default for", Segment)
 			end
@@ -69,34 +70,34 @@ return {
 		end
 		local Segment1 = string.sub(Text, EndIndex1 + 1, StartIndex2 - 1)
 		local Segment2 = string.sub(Text, EndIndex2 + 1)
-		local t = {}
+		local T = {}
 		
-		for i, value in string.gmatch(Segment2, "([^%s]+)=([^%s]+)") do
-			t[i] = value
+		for i, Value in string.gmatch(Segment2, "([^%s]+)=([^%s]+)") do
+			T[i] = Value
 		end
-		return p1:Get(Segment, Segment1, t)
+		return p1:Get(Segment, Segment1, T)
 	end,
 	FormatMessageToSend = function(_, Text, Text1, Text2, Text3): string
 		return if Text2 and Text3 then "{RBX_LOCALIZATION_KEY}" .. Text .. "{RBX_LOCALIZATION_DEFAULT}" .. Text1 .. "{RBX_LOCALIZATION_PARAMS}" .. Text2 .. "=" .. Text3 else "{RBX_LOCALIZATION_KEY}" .. Text .. "{RBX_LOCALIZATION_DEFAULT}" .. Text1
 	end,
 	tryLocalize = function(p2, Text: string)
-		-- upvalues: config (copy), config1 (copy)
-		if config[Text] then
-			return p2:Get(config[Text], Text)
+		-- upvalues: Config (copy), Map (copy)
+		if Config[Text] then
+			return p2:Get(Config[Text], Text)
 		end
-		for Pattern, value in pairs(config) do
+		for Pattern, Value in pairs(Config) do
 			if string.find(Text, Pattern) then
-				return string.gsub(Text, Pattern, p2:Get(value, Pattern), 1)
+				return string.gsub(Text, Pattern, p2:Get(Value, Pattern), 1)
 			end
 		end
 		local FoundAt = nil
 		local Match = nil
-		for Pattern1, value1 in pairs(config1) do
-			FoundAt = string.find(Text, Pattern1)
-			Match = string.match(Text, Pattern1)
+		for Pattern, Value in pairs(Map) do
+			FoundAt = string.find(Text, Pattern)
+			Match = string.match(Text, Pattern)
 			
 			if FoundAt and Match then
-				return (if FoundAt > 1 then Text:sub(1, FoundAt - 1) else "") .. p2:Get(value1.LocalizationKey, value1.English) .. Match
+				return (if FoundAt > 1 then Text:sub(1, FoundAt - 1) else "") .. p2:Get(Value.LocalizationKey, Value.English) .. Match
 			end
 		end
 		return Text

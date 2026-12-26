@@ -1,18 +1,21 @@
-﻿local ModelViewport = script:FindFirstAncestor("ModelViewport")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local ModelViewport = script:FindFirstAncestor("ModelViewport")
 local Parent = ModelViewport.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ConstantsModule = require(ModelViewport.Constants)
 local _ = require(ModelViewport.Types)
 
-local function _(p1, CurrentCamera)
-	if p1 and CurrentCamera then
-		p1.CurrentCamera = CurrentCamera
+local function bindCurrentCamera(Current, Current1) --[[ Line: 32 | Recovered 2 calls inlined by the compiler ]]
+	if Current and Current1 then
+		Current.CurrentCamera = Current1
 	end
 end
 
-local _ = function(p1)
-	local Current: () -> () = p1.onSceneChanged and p1.onSceneChanged.current
+local function notifySceneChanged(SceneRefs) --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
+	local Current: () -> () = SceneRefs.onSceneChanged and SceneRefs.onSceneChanged.current
 	
 	if Current then
 		Current()
@@ -20,10 +23,24 @@ local _ = function(p1)
 end
 
 return function(Frame)
-	-- upvalues: ConstantsModule (copy), ReactModule (copy), FoundationModule (copy)
+	-- upvalues: ConstantsModule (copy), ReactModule (copy), FoundationModule (copy), bindCurrentCamera (copy), notifySceneChanged (copy)
 	local SceneRefs = Frame.sceneRefs
 	local InputHandlers = Frame.inputHandlers
 	local Lighting = Frame.lighting or ConstantsModule.DefaultLighting
+	local UseResult = ReactModule.useCallback(function(Current)
+		-- upvalues: SceneRefs (copy), bindCurrentCamera (upval), notifySceneChanged (upval)
+		SceneRefs.viewportFrame.current = Current
+		local Current1 = SceneRefs.camera.current
+		bindCurrentCamera(Current, Current1)
+		notifySceneChanged(SceneRefs)
+	end, { SceneRefs })
+	local UseResult1 = ReactModule.useCallback(function(Current)
+		-- upvalues: SceneRefs (copy), bindCurrentCamera (upval), notifySceneChanged (upval)
+		SceneRefs.camera.current = Current
+		local Current1 = SceneRefs.viewportFrame.current
+		bindCurrentCamera(Current1, Current)
+		notifySceneChanged(SceneRefs)
+	end, { SceneRefs })
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		Size = Frame.Size,
@@ -46,38 +63,12 @@ return function(Frame)
 			[ReactModule.Event.InputChanged] = InputHandlers and InputHandlers.onInputChanged,
 			[ReactModule.Event.InputEnded] = InputHandlers and InputHandlers.onInputEnded,
 			[ReactModule.Event.TouchPinch] = InputHandlers and InputHandlers.onTouchPinch,
-			ref = ReactModule.useCallback(function(Current)
-				-- upvalues: SceneRefs (copy)
-				SceneRefs.viewportFrame.current = Current
-				local Current1 = SceneRefs.camera.current
-				
-				if Current and Current1 then
-					Current.CurrentCamera = Current1
-				end
-				local Current2: () -> () = SceneRefs.onSceneChanged and SceneRefs.onSceneChanged.current
-				
-				if Current2 then
-					Current2()
-				end
-			end, { SceneRefs })
+			ref = UseResult
 		}, {
 			WorldModel = ReactModule.createElement("WorldModel", { ref = SceneRefs.worldModel }),
 			Camera = ReactModule.createElement("Camera", {
 				CameraType = Enum.CameraType.Scriptable,
-				ref = ReactModule.useCallback(function(Current)
-					-- upvalues: SceneRefs (copy)
-					SceneRefs.camera.current = Current
-					local Current1 = SceneRefs.viewportFrame.current
-					
-					if Current1 and Current then
-						Current1.CurrentCamera = Current
-					end
-					local Current2: () -> () = SceneRefs.onSceneChanged and SceneRefs.onSceneChanged.current
-					
-					if Current2 then
-						Current2()
-					end
-				end, { SceneRefs })
+				ref = UseResult1
 			})
 		}),
 		Overlay = if Frame.children then ReactModule.createElement(FoundationModule.View, { tag = "size-full", ZIndex = 2 }, Frame.children) else nil

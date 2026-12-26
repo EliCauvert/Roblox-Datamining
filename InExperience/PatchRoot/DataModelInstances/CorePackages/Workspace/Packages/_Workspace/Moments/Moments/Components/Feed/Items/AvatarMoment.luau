@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local AvatarMomentContainerModule = require(script.AvatarMomentContainer)
@@ -23,7 +26,11 @@ return {
 		end,
 		render = function(Item, Index)
 			-- upvalues: FFlagMomentsDeferAvatarPostsHydration (copy), ReactModule (copy), DeferredAvatarMomentContainerModule (copy), AvatarMomentContainerModule (copy)
-			return if FFlagMomentsDeferAvatarPostsHydration and Item.deferred ~= nil then ReactModule.createElement(DeferredAvatarMomentContainerModule, { index = Index, item = Item }) else ReactModule.createElement(AvatarMomentContainerModule, { index = Index, item = Item })
+			if FFlagMomentsDeferAvatarPostsHydration and Item.deferred ~= nil then
+				return ReactModule.createElement(DeferredAvatarMomentContainerModule, { index = Index, item = Item })
+			else
+				return ReactModule.createElement(AvatarMomentContainerModule, { index = Index, item = Item })
+			end
 		end
 	}
 }

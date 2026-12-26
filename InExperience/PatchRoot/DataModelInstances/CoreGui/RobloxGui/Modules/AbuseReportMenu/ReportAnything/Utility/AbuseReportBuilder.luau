@@ -1,10 +1,14 @@
-﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
+
+local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local CorePackages = game:GetService("CorePackages")
 local TnSAvatarIdentificationModule = require(CorePackages.Workspace.Packages.TnSAvatarIdentification)
+local TnSAdIdentificationModule = require(CorePackages.Workspace.Packages.TnSAdIdentification)
 local HttpService = game:GetService("HttpService")
 local GetAvatarsForPointFunction = TnSAvatarIdentificationModule.AvatarIdentification.getAvatarsForPoint
 local GetAvatarsForRegionFunction = TnSAvatarIdentificationModule.AvatarIdentification.getAvatarsForRegion
-local GetAdsForPointFunction = require(CorePackages.Workspace.Packages.TnSAdIdentification).AdIdentification.getAdsForPoint
+local GetAdsForPointFunction = TnSAdIdentificationModule.AdIdentification.getAdsForPoint
 local GetFFlagReportAnythingEnableAdReportFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagReportAnythingEnableAdReport
 local GetFFlagGetHumanoidDescriptionFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagGetHumanoidDescription
 local GetFFlagRAEnableCircleRegionFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagRAEnableCircleRegion
@@ -24,64 +28,64 @@ local Constants = {
 	}
 }
 
-local function v7(AnnotationPoints)
-	local t = {}
+local function v8(AnnotationPoints)
+	local T = {}
 	
-	for _, annotationPoint in ipairs(AnnotationPoints) do
-		t[#t + 1] = { annotationPoint.X, annotationPoint.Y }
+	for _, AnnotationPoint in ipairs(AnnotationPoints) do
+		T[#T + 1] = { AnnotationPoint.X, AnnotationPoint.Y }
 	end
-	return t
+	return T
 end
 
-local function v8(IdentifiedAds)
-	local t = {}
+local function v9(IdentifiedAds)
+	local T = {}
 	
-	for _, identifiedAd in pairs(IdentifiedAds) do
-		t[#t + 1] = {
-			assetId = identifiedAd.assetId,
-			distance = identifiedAd.distance,
+	for _, IdentifiedAd in pairs(IdentifiedAds) do
+		T[#T + 1] = {
+			assetId = IdentifiedAd.assetId,
+			distance = IdentifiedAd.distance,
 			boundingBox = {
-				minX = identifiedAd.boundingBox.min.X,
-				minY = identifiedAd.boundingBox.min.Y,
-				maxX = identifiedAd.boundingBox.max.X,
-				maxY = identifiedAd.boundingBox.max.Y
+				minX = IdentifiedAd.boundingBox.min.X,
+				minY = IdentifiedAd.boundingBox.min.Y,
+				maxX = IdentifiedAd.boundingBox.max.X,
+				maxY = IdentifiedAd.boundingBox.max.Y
 			},
-			adUnitName = identifiedAd.adUnitName,
-			encryptedAdTrackingData = identifiedAd.encryptedAdTrackingData,
-			encryptionMetadata = identifiedAd.encryptionMetadata
+			adUnitName = IdentifiedAd.adUnitName,
+			encryptedAdTrackingData = IdentifiedAd.encryptedAdTrackingData,
+			encryptionMetadata = IdentifiedAd.encryptionMetadata
 		}
 	end
-	return t
+	return T
 end
 
-local function v9(IdentifiedAvatars)
-	-- upvalues: v7 (copy)
-	local t = {}
+local function v10(IdentifiedAvatars)
+	-- upvalues: v8 (copy)
+	local T = {}
 	
-	for i, identifiedAvatar in pairs(IdentifiedAvatars) do
-		t[#t + 1] = {
+	for i, IdentifiedAvatar in pairs(IdentifiedAvatars) do
+		T[#T + 1] = {
 			userId = tostring(i),
-			distance = identifiedAvatar.distance,
+			distance = IdentifiedAvatar.distance,
 			boundingBox = {
-				minX = identifiedAvatar.boundingBox.min.X,
-				minY = identifiedAvatar.boundingBox.min.Y,
-				maxX = identifiedAvatar.boundingBox.max.X,
-				maxY = identifiedAvatar.boundingBox.max.Y
+				minX = IdentifiedAvatar.boundingBox.min.X,
+				minY = IdentifiedAvatar.boundingBox.min.Y,
+				maxX = IdentifiedAvatar.boundingBox.max.X,
+				maxY = IdentifiedAvatar.boundingBox.max.Y
 			},
-			hitRate = identifiedAvatar.hitRate,
-			convexHull = v7(identifiedAvatar.convexHull)
+			hitRate = IdentifiedAvatar.hitRate,
+			convexHull = v8(IdentifiedAvatar.convexHull)
 		}
 		
-		if identifiedAvatar.pointProcessingStats ~= nil then
-			t[#t].pointProcessingStats = {
-				if identifiedAvatar.pointProcessingStats.wasSkipped then 1 else 0,
-				identifiedAvatar.pointProcessingStats.total,
-				identifiedAvatar.pointProcessingStats.offScreenDiscardCount,
-				identifiedAvatar.pointProcessingStats.tooCloseDiscardCount
+		if IdentifiedAvatar.pointProcessingStats ~= nil then
+			T[#T].pointProcessingStats = {
+				if IdentifiedAvatar.pointProcessingStats.wasSkipped then 1 else 0,
+				IdentifiedAvatar.pointProcessingStats.total,
+				IdentifiedAvatar.pointProcessingStats.offScreenDiscardCount,
+				IdentifiedAvatar.pointProcessingStats.tooCloseDiscardCount
 			}
 		end
 	end
-	return t
+	return T
 end
 
 local function _(p1, p2)
@@ -104,50 +108,50 @@ end
 
 local function InterpretAnnotations(p1)
 	-- upvalues: GetFFlagRAEnableCircleRegionFunction (copy), GetAvatarsForRegionFunction (copy), GetAvatarsForPointFunction (copy), GetFFlagReportAnythingEnableAdReportFunction (copy), GetAdsForPointFunction (copy)
-	local t = {}
-	local t1 = {}
+	local T = {}
+	local T1 = {}
 	local Players = {}
 	local IdentifiedAds = {}
 	
-	for _, annotationPoint in ipairs(p1.annotationPoints) do
-		local v1 = 1e999
-		local v2 = nil
-		local AvatarsForRegion = if GetFFlagRAEnableCircleRegionFunction() then GetAvatarsForRegionFunction(p1.identificationResults.identifiedAvatars, annotationPoint, p1.annotationCircleRadius, p1.annotationAreaWidth, p1.annotationAreaHeight) else GetAvatarsForPointFunction(p1.identificationResults.identifiedAvatars, annotationPoint)
-		for i, value in pairs(AvatarsForRegion) do
+	for _, AnnotationPoint in ipairs(p1.annotationPoints) do
+		local BestDistance = math.huge
+		local BestKey = nil
+		
+		for i, Value in pairs(if GetFFlagRAEnableCircleRegionFunction() then GetAvatarsForRegionFunction(p1.identificationResults.identifiedAvatars, AnnotationPoint, p1.annotationCircleRadius, p1.annotationAreaWidth, p1.annotationAreaHeight) else GetAvatarsForPointFunction(p1.identificationResults.identifiedAvatars, AnnotationPoint)) do
 			local Distance = p1.identificationResults.identifiedAvatars[i].distance
 			
-			if Distance < v1 then
-				v1 = Distance
-				v2 = i
+			if Distance < BestDistance then
+				BestDistance = Distance
+				BestKey = i
 			end
 		end
-		local v3 = nil
+		local BestValue = nil
 		
 		if GetFFlagReportAnythingEnableAdReportFunction() then
-			local v4 = 1e999
+			local BestDistance1 = math.huge
 			
-			for value, _ in pairs((GetAdsForPointFunction(p1.identificationResults.identifiedAds, annotationPoint))) do
-				local Distance = p1.identificationResults.identifiedAds[value].distance
+			for Value, _ in pairs((GetAdsForPointFunction(p1.identificationResults.identifiedAds, AnnotationPoint))) do
+				local Distance = p1.identificationResults.identifiedAds[Value].distance
 				
-				if Distance < v4 then
-					v4 = Distance
-					v3 = value
+				if Distance < BestDistance1 then
+					BestDistance1 = Distance
+					BestValue = Value
 				end
 			end
 		end
-		if v2 ~= nil and not t[v2] then
-			t[v2] = true
-			Players[#Players + 1] = p1.identificationResults.identifiedAvatars[v2].player
-		elseif GetFFlagReportAnythingEnableAdReportFunction() and v3 ~= nil and not t1[v3] then
-			t1[v3] = true
-			IdentifiedAds[#IdentifiedAds + 1] = p1.identificationResults.identifiedAds[v3]
+		if BestKey ~= nil and not T[BestKey] then
+			T[BestKey] = true
+			Players[#Players + 1] = p1.identificationResults.identifiedAvatars[BestKey].player
+		elseif GetFFlagReportAnythingEnableAdReportFunction() and BestValue ~= nil and not T1[BestValue] then
+			T1[BestValue] = true
+			IdentifiedAds[#IdentifiedAds + 1] = p1.identificationResults.identifiedAds[BestValue]
 		end
 	end
 	return Players, IdentifiedAds
 end
 
-local function v12(p2, _, Input)
-	-- upvalues: GetFFlagReportAnythingEnableAdReportFunction (copy), HttpService (copy), v9 (copy), v8 (copy), v7 (copy)
+local function v13(p2, _, Input)
+	-- upvalues: GetFFlagReportAnythingEnableAdReportFunction (copy), HttpService (copy), v10 (copy), v9 (copy), v8 (copy)
 	local Flag = false
 	
 	for _, _ in pairs(p2.identificationResults.identifiedAvatars) do
@@ -166,7 +170,7 @@ local function v12(p2, _, Input)
 		Input.tags.IDENTIFIED_AVATARS = {
 			valueList = {
 				{
-					data = HttpService:JSONEncode((v9(p2.identificationResults.identifiedAvatars)))
+					data = HttpService:JSONEncode((v10(p2.identificationResults.identifiedAvatars)))
 				}
 			}
 		}
@@ -184,7 +188,7 @@ local function v12(p2, _, Input)
 		Input.tags.IDENTIFIED_ADS = {
 			valueList = {
 				{
-					data = HttpService:JSONEncode((v8(p2.identificationResults.identifiedAds)))
+					data = HttpService:JSONEncode((v9(p2.identificationResults.identifiedAds)))
 				}
 			}
 		}
@@ -204,7 +208,7 @@ local function v12(p2, _, Input)
 	if #p2.annotationPoints > 0 then
 		Input.tags.RA_ANNOTATION_POINTS = {
 			valueList = {
-				{ data = HttpService:JSONEncode((v7(p2.annotationPoints))) }
+				{ data = HttpService:JSONEncode((v8(p2.annotationPoints))) }
 			}
 		}
 	end
@@ -218,8 +222,8 @@ end
 
 return {
 	buildExperienceReportRequest = function(p3, p4, p5)
-		-- upvalues: Constants (copy), InterpretAnnotations (copy), v12 (copy), GetFFlagReportAnythingEnableAdReportFunction (copy), HttpService (copy), v8 (copy)
-		local config = {
+		-- upvalues: Constants (copy), InterpretAnnotations (copy), v13 (copy), GetFFlagReportAnythingEnableAdReportFunction (copy), HttpService (copy), v9 (copy)
+		local Data = {
 			tags = {
 				ENTRY_POINT = { valueList = { { data = "in-experience" } } },
 				SUBMITTER_USER_ID = { valueList = { { data = tostring(p3.localUserId) } } },
@@ -234,22 +238,22 @@ return {
 			}
 		}
 		local _, InterpretAnnotationsResult2 = InterpretAnnotations(p4)
-		v12(p4, p5, config)
+		v13(p4, p5, Data)
 		
 		if #InterpretAnnotationsResult2 > 0 and GetFFlagReportAnythingEnableAdReportFunction() then
-			config.tags.REPORT_TARGET_ADS = {
+			Data.tags.REPORT_TARGET_ADS = {
 				valueList = {
 					{
-						data = HttpService:JSONEncode((v8(InterpretAnnotationsResult2)))
+						data = HttpService:JSONEncode((v9(InterpretAnnotationsResult2)))
 					}
 				}
 			}
 		end
-		return HttpService:JSONEncode(config)
+		return HttpService:JSONEncode(Data)
 	end,
 	buildOtherReportRequest = function(p3, p4, p5)
-		-- upvalues: Constants (copy), InterpretAnnotations (copy), v12 (copy), GetFFlagGetHumanoidDescriptionFunction (copy), GetFFlagGetHumanoidDescriptionUpdatesV2EFunction (copy), GetHumanoidDescriptionFunction (copy), HttpService (copy)
-		local config = {
+		-- upvalues: Constants (copy), InterpretAnnotations (copy), v13 (copy), GetFFlagGetHumanoidDescriptionFunction (copy), GetFFlagGetHumanoidDescriptionUpdatesV2EFunction (copy), GetHumanoidDescriptionFunction (copy), HttpService (copy)
+		local Data = {
 			tags = {
 				ENTRY_POINT = { valueList = { { data = "in-experience" } } },
 				SUBMITTER_USER_ID = { valueList = { { data = tostring(p3.localUserId) } } },
@@ -263,7 +267,7 @@ return {
 			}
 		}
 		local InterpretAnnotationsResult, _ = InterpretAnnotations(p4)
-		v12(p4, p5, config)
+		v13(p4, p5, Data)
 		
 		if #InterpretAnnotationsResult > 0 then
 			local Text = tostring(InterpretAnnotationsResult[1].UserId)
@@ -289,10 +293,10 @@ return {
 				else
 					HumanoidDescription1, HumanoidDescription2_1 = GetHumanoidDescriptionFunction(UserId)
 				end
-				config.tags.REPORT_TARGET_HUMANOID_DESCRIPTION = {
+				Data.tags.REPORT_TARGET_HUMANOID_DESCRIPTION = {
 					valueList = { { data = HttpService:JSONEncode(HumanoidDescription1) } }
 				}
-				config.tags.REPORT_TARGET_HUMANOID_DESCRIPTION_STATUS = { valueList = { { data = HumanoidDescription2_1 } } }
+				Data.tags.REPORT_TARGET_HUMANOID_DESCRIPTION_STATUS = { valueList = { { data = HumanoidDescription2_1 } } }
 				local Input1 = {}
 				
 				for _, Player1 in ipairs(InterpretAnnotationsResult) do
@@ -317,12 +321,12 @@ return {
 						outputMessage = HumanoidDescription2
 					}
 				end
-				config.tags.RA_ALL_ANNOTATED_HUMANOID_DESCRIPTIONS = {
+				Data.tags.RA_ALL_ANNOTATED_HUMANOID_DESCRIPTIONS = {
 					valueList = { { data = HttpService:JSONEncode(Input1) } }
 				}
 			end
-			config.tags.REPORT_TARGET_USER_ID = { valueList = { { data = tostring(Text) } } }
-			config.tags.RA_ALL_ANNOTATED_USER_IDS = { valueList = { { data = HttpService:JSONEncode(Input) } } }
+			Data.tags.REPORT_TARGET_USER_ID = { valueList = { { data = tostring(Text) } } }
+			Data.tags.RA_ALL_ANNOTATED_USER_IDS = { valueList = { { data = HttpService:JSONEncode(Input) } } }
 		elseif p3.formSelectedAbuserUserId then
 			if GetFFlagGetHumanoidDescriptionFunction() then
 				local FormSelectedAbuserUserId = p3.formSelectedAbuserUserId
@@ -341,16 +345,20 @@ return {
 				else
 					HumanoidDescription3, HumanoidDescription2_2 = GetHumanoidDescriptionFunction(FormSelectedAbuserUserId)
 				end
-				config.tags.REPORT_TARGET_HUMANOID_DESCRIPTION = {
+				Data.tags.REPORT_TARGET_HUMANOID_DESCRIPTION = {
 					valueList = { { data = HttpService:JSONEncode(HumanoidDescription3) } }
 				}
-				config.tags.REPORT_TARGET_HUMANOID_DESCRIPTION_STATUS = { valueList = { { data = HumanoidDescription2_2 } } }
+				Data.tags.REPORT_TARGET_HUMANOID_DESCRIPTION_STATUS = { valueList = { { data = HumanoidDescription2_2 } } }
 			end
-			config.tags.REPORT_TARGET_USER_ID = {
+			Data.tags.REPORT_TARGET_USER_ID = {
 				valueList = { { data = tostring(p3.formSelectedAbuserUserId) } }
 			}
 		end
-		return if game:GetEngineFeature("WHAM2165") then config else HttpService:JSONEncode(config)
+		if game:GetEngineFeature("WHAM2165") then
+			return Data
+		else
+			return HttpService:JSONEncode(Data)
+		end
 	end,
 	interpretAnnotations = InterpretAnnotations,
 	Constants = Constants

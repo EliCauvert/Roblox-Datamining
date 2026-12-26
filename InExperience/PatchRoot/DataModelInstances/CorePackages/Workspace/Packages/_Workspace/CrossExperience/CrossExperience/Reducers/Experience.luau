@@ -1,4 +1,7 @@
-﻿local CrossExperience = script:FindFirstAncestor("CrossExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local CrossExperience = script:FindFirstAncestor("CrossExperience")
 local DependenciesModule = require(CrossExperience.dependencies)
 local Rodux = DependenciesModule.Rodux
 local Cryo = DependenciesModule.Cryo
@@ -10,24 +13,24 @@ local VoiceStatusChanged = require(CrossExperience.Actions).VoiceStatusChanged
 local _ = require(CrossExperience.Types)
 local ConstantsModule = require(CrossExperience.Constants)
 local FStringTimeoutLoadingLocalPlayerInBackgroundDM = SharedFlags.FStringTimeoutLoadingLocalPlayerInBackgroundDM
-local VOICESTATUS = ConstantsModule.VOICE_STATUS
-local config = {
+local VoiceStatus = ConstantsModule.VOICE_STATUS
+local Data = {
 	jobId = nil,
 	gameId = nil,
 	placeId = nil,
 	voiceChannelId = nil,
 	voiceSessionId = nil,
-	voiceStatus = VOICESTATUS.DISCONNECTED
+	voiceStatus = VoiceStatus.DISCONNECTED
 }
 
-local function _(ERRORVOICEMICREJECTED, ERRORVOICEMICREJECTED1): boolean
-	-- upvalues: SharedFlags (copy), VOICESTATUS (copy)
-	return if SharedFlags.GetFFlagFixPartyVoiceGetPermissions() and ERRORVOICEMICREJECTED == VOICESTATUS.ERROR_VOICE_MIC_REJECTED then ERRORVOICEMICREJECTED1 == VOICESTATUS.VOICE_CONNECTING else ERRORVOICEMICREJECTED ~= ERRORVOICEMICREJECTED1
+local function isAllowedVoiceStatusTransition(VoiceStatus1, Status): boolean --[[ Line: 29 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: SharedFlags (copy), VoiceStatus (copy)
+	return if SharedFlags.GetFFlagFixPartyVoiceGetPermissions() and VoiceStatus1 == VoiceStatus.ERROR_VOICE_MIC_REJECTED then Status == VoiceStatus.VOICE_CONNECTING else VoiceStatus1 ~= Status
 end
 
 return function(p1)
-	-- upvalues: Rodux (copy), config (copy), ExperienceJoined (copy), Cryo (copy), ExperienceLeft (copy), ConstantsModule (copy), FStringTimeoutLoadingLocalPlayerInBackgroundDM (copy), RestoreState (copy), VoiceStatusChanged (copy), SharedFlags (copy), VOICESTATUS (copy)
-	return Rodux.createReducer(p1 or config, {
+	-- upvalues: Rodux (copy), Data (copy), ExperienceJoined (copy), Cryo (copy), ExperienceLeft (copy), ConstantsModule (copy), FStringTimeoutLoadingLocalPlayerInBackgroundDM (copy), RestoreState (copy), VoiceStatusChanged (copy), SharedFlags (copy), VoiceStatus (copy), isAllowedVoiceStatusTransition (copy)
+	return Rodux.createReducer(p1 or Data, {
 		[ExperienceJoined.name] = function(p2, p3)
 			-- upvalues: Cryo (upval)
 			local Payload = p3.payload
@@ -53,19 +56,23 @@ return function(p1)
 		end,
 		[RestoreState.name] = function(p2, p3)
 			-- upvalues: Cryo (upval)
-			return if p3.payload.Experience then Cryo.Dictionary.join({}, p3.payload.Experience) else p2
+			if p3.payload.Experience then
+				return Cryo.Dictionary.join({}, p3.payload.Experience)
+			else
+				return p2
+			end
 		end,
 		[VoiceStatusChanged.name] = function(p2, p3)
-			-- upvalues: SharedFlags (upval), VOICESTATUS (upval), Cryo (upval)
-			local VoiceStatus = p2.voiceStatus
+			-- upvalues: SharedFlags (upval), VoiceStatus (upval), Cryo (upval), isAllowedVoiceStatusTransition (upval)
+			local VoiceStatus1 = p2.voiceStatus
 			local Status = p3.payload.status
 			
-			if not (if SharedFlags.GetFFlagFixPartyVoiceGetPermissions() and VoiceStatus == VOICESTATUS.ERROR_VOICE_MIC_REJECTED then Status == VOICESTATUS.VOICE_CONNECTING else VoiceStatus ~= Status) then
+			if not isAllowedVoiceStatusTransition(VoiceStatus1, Status) then
 				return p2
 			end
 			local JoinResult = Cryo.Dictionary.join(p2, { voiceStatus = p3.payload.status })
 			
-			if p3.payload.status == VOICESTATUS.VOICE_CONNECTED then
+			if p3.payload.status == VoiceStatus.VOICE_CONNECTED then
 				JoinResult = Cryo.Dictionary.join(JoinResult, {
 					voiceChannelId = p3.payload.voiceChannelId,
 					voiceSessionId = p3.payload.voiceSessionId

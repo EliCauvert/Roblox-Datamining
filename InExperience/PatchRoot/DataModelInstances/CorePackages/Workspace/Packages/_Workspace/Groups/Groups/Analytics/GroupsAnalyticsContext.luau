@@ -1,3 +1,7 @@
-﻿local _ = require(script.Parent.EventNames)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
 
-return require(script:FindFirstAncestor("Groups").Parent.React).createContext({ fireAnalyticsEvent = function() end })
+local ReactModule = require(script:FindFirstAncestor("Groups").Parent.React)
+local _ = require(script.Parent.EventNames)
+
+return ReactModule.createContext({ fireAnalyticsEvent = function() end })

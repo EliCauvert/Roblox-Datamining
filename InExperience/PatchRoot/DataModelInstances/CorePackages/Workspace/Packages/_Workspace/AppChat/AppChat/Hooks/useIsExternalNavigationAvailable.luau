@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local IsPageAvailableModule = require(AppChat.Utils.isPageAvailable)
 local UseChatPlacementContextFunction = require(AppChat.Contexts.ChatPlacementContext).useChatPlacementContext
@@ -11,10 +14,10 @@ return function(List)
 	local UseAppPolicyResult = if FFlagAppChatOnConsoles then UseAppPolicyFunction(function(p1)
 		return p1.getWebViewSupport()
 	end) else nil
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
-		t[value] = IsPageAvailableModule(value, ChatPlacement, if FFlagAppChatOnConsoles then UseAppPolicyResult else nil)
+	for _, Value in List do
+		T[Value] = IsPageAvailableModule(Value, ChatPlacement, if FFlagAppChatOnConsoles then UseAppPolicyResult else nil)
 	end
-	return t
+	return T
 end

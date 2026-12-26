@@ -1,26 +1,29 @@
-﻿local PromiseModule = require(script:FindFirstAncestor("EditProfileBackground").Parent.Promise)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local PromiseModule = require(script:FindFirstAncestor("EditProfileBackground").Parent.Promise)
 local Players = game:GetService("Players")
 local _Color3 = Color3.fromRGB(163, 162, 165)
 local v1 = nil
 
 local function greyOut(HumanoidModelFromDescriptionAsync)
 	-- upvalues: _Color3 (copy)
-	for _, descendant in HumanoidModelFromDescriptionAsync:GetDescendants() do
-		if descendant:IsA("Decal") or descendant:IsA("SurfaceAppearance") then
-			descendant:Destroy()
-		elseif descendant:IsA("CharacterMesh") then
-			descendant.BaseTextureId = 0
-			descendant.OverlayTextureId = 0
-		elseif descendant:IsA("SpecialMesh") then
-			descendant.TextureId = ""
-		elseif descendant:IsA("BasePart") then
-			descendant.Material = Enum.Material.SmoothPlastic
-			descendant.Color = _Color3
+	for _, Descendant in HumanoidModelFromDescriptionAsync:GetDescendants() do
+		if Descendant:IsA("Decal") or Descendant:IsA("SurfaceAppearance") then
+			Descendant:Destroy()
+		elseif Descendant:IsA("CharacterMesh") then
+			Descendant.BaseTextureId = 0
+			Descendant.OverlayTextureId = 0
+		elseif Descendant:IsA("SpecialMesh") then
+			Descendant.TextureId = ""
+		elseif Descendant:IsA("BasePart") then
+			Descendant.Material = Enum.Material.SmoothPlastic
+			Descendant.Color = _Color3
 			
-			if descendant:IsA("MeshPart") then
+			if Descendant:IsA("MeshPart") then
 				pcall(function()
-					-- upvalues: descendant (copy)
-					descendant.TextureID = ""
+					-- upvalues: Descendant (copy)
+					Descendant.TextureID = ""
 				end)
 			end
 		end
@@ -28,23 +31,20 @@ local function greyOut(HumanoidModelFromDescriptionAsync)
 	HumanoidModelFromDescriptionAsync.Name = "StandIn"
 end
 
-local function buildModel(Object, RigType)
+local function buildModel(HumanoidDescription, R) --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: Players (copy), greyOut (copy)
-	local HumanoidModelFromDescriptionAsync = Players:CreateHumanoidModelFromDescriptionAsync(Object, RigType)
-	Object:Destroy()
+	local HumanoidModelFromDescriptionAsync = Players:CreateHumanoidModelFromDescriptionAsync(HumanoidDescription, R)
+	HumanoidDescription:Destroy()
 	greyOut(HumanoidModelFromDescriptionAsync)
 	
 	return HumanoidModelFromDescriptionAsync
 end
 
 local function buildStandIn()
-	-- upvalues: Players (copy), greyOut (copy)
+	-- upvalues: Players (copy), greyOut (copy), buildModel (copy)
 	local HumanoidDescription = Instance.new("HumanoidDescription")
-	local HumanoidModelFromDescriptionAsync = Players:CreateHumanoidModelFromDescriptionAsync(HumanoidDescription, Enum.HumanoidRigType.R15)
-	HumanoidDescription:Destroy()
-	greyOut(HumanoidModelFromDescriptionAsync)
 	
-	return HumanoidModelFromDescriptionAsync
+	return buildModel(HumanoidDescription, Enum.HumanoidRigType.R15)
 end
 
 local function applyBodyPart(HumanoidDescription, Id, Head): boolean
@@ -67,7 +67,7 @@ local function applyBodyPart(HumanoidDescription, Id, Head): boolean
 	return true
 end
 
-local function _(p1, p2)
+local function pickScale(p1, p2)
 	if p2 == nil or math.abs(p1 - p2) < 0.001 then
 		return p1, false
 	else
@@ -82,8 +82,8 @@ local function describeBodyShape(p1)
 	local IsRMatch = R6 == Enum.HumanoidRigType.R6
 	
 	if p1.assets then
-		for _, asset in p1.assets do
-			if applyBodyPart(HumanoidDescription, asset.assetType.id, asset.id) then
+		for _, Asset in p1.assets do
+			if applyBodyPart(HumanoidDescription, Asset.assetType.id, Asset.id) then
 				IsRMatch = true
 			end
 		end
@@ -198,8 +198,6 @@ local function getOrCreateTemplate()
 			
 			if Success and Result then
 				Callback1(Result)
-				
-				return
 			else
 				Callback("StandInCreationFailed")
 			end
@@ -242,8 +240,6 @@ return {
 			
 			if Success and Result then
 				Callback(Result)
-				
-				return
 			else
 				Callback1("BodyShapeCreationFailed")
 			end

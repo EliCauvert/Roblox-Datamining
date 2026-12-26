@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local ReactModule = require(Parent.React)
 local VideoPlaybackCoordinator = require(Parent.VideoUtils).VideoPlaybackCoordinator
 local ObserveGuiOnScreenModule = require(script.Parent.observeGuiOnScreen)
@@ -12,7 +15,7 @@ return function(p1)
 		local Current = false
 		local Callback = nil
 		
-		local function setShown(Value)
+		local function setShown(Value) --[[ Line: 54 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Shown (ref), p1 (upval), Current (ref), NewVideoPlaybackCoordinator (copy)
 			Shown = Value
 			local Current1 = Shown and p1.current
@@ -22,8 +25,6 @@ return function(p1)
 			
 			if Current1 then
 				NewVideoPlaybackCoordinator:requestPlayback("AvatarMomentScene", false, 0)
-				
-				return
 			else
 				NewVideoPlaybackCoordinator:cancelPlayback("AvatarMomentScene", "AvatarMomentSceneStopped")
 			end
@@ -36,18 +37,7 @@ return function(p1)
 				if Callback ~= nil then
 					Callback()
 					Callback = nil
-					Shown = false
-					local Current1 = Shown and p1.current
-					
-					if Current1 ~= Current then
-						Current = Current1
-						
-						if Current1 then
-							NewVideoPlaybackCoordinator:requestPlayback("AvatarMomentScene", false, 0)
-						else
-							NewVideoPlaybackCoordinator:cancelPlayback("AvatarMomentScene", "AvatarMomentSceneStopped")
-						end
-					end
+					setShown(false)
 				end
 				Callback = ObserveGuiOnScreenModule(p2, setShown)
 			end,
@@ -64,8 +54,6 @@ return function(p1)
 				
 				if Current1 then
 					NewVideoPlaybackCoordinator:requestPlayback("AvatarMomentScene", false, 0)
-					
-					return
 				else
 					NewVideoPlaybackCoordinator:cancelPlayback("AvatarMomentScene", "AvatarMomentSceneStopped")
 				end
@@ -79,8 +67,6 @@ return function(p1)
 				
 				if Current1 then
 					NewVideoPlaybackCoordinator:requestPlayback("AvatarMomentScene", false, 0)
-					
-					return
 				else
 					NewVideoPlaybackCoordinator:cancelPlayback("AvatarMomentScene", "AvatarMomentSceneStopped")
 				end

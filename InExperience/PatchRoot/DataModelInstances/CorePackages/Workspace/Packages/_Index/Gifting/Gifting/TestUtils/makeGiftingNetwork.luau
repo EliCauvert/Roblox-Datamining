@@ -1,22 +1,25 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local HttpService = game:GetService("HttpService")
 local HttpClientModule = require(script:FindFirstAncestor("Gifting").Parent.HttpClient)
 
 return function(p1)
 	-- upvalues: HttpClientModule (copy), HttpService (copy)
-	local P0 = p1 or {}
+	local p2 = p1 or {}
 	local v1 = nil
 	local Count = 0
 	
 	return {
 		network = HttpClientModule.createMockNetwork({
-			fallback = function(p2)
-				-- upvalues: v1 (ref), Count (ref), P0 (copy), HttpService (upval)
-				v1 = p2
+			fallback = function(p3)
+				-- upvalues: v1 (ref), Count (ref), p2 (copy), HttpService (upval)
+				v1 = p3
 				Count += 1
 				
-				return if P0.statusCode == nil then P0.responseBody or {} else {
-					statusCode = P0.statusCode,
-					responseBody = HttpService:JSONEncode(P0.responseBody or {})
+				return if p2.statusCode == nil then p2.responseBody or {} else {
+					statusCode = p2.statusCode,
+					responseBody = HttpService:JSONEncode(p2.responseBody or {})
 				}
 			end
 		}),
@@ -28,7 +31,11 @@ return function(p1)
 			-- upvalues: v1 (ref), HttpService (upval)
 			local v2 = v1
 			
-			return if v2 == nil or v2.body == nil then nil else HttpService:JSONDecode(v2.body)
+			if v2 == nil or v2.body == nil then
+				return nil
+			else
+				return HttpService:JSONDecode(v2.body)
+			end
 		end,
 		getRequestCount = function()
 			-- upvalues: Count (ref)

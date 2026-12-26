@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent.Parent
 local ReactModule = require(Parent.React)
 local MessageModule = require(script.Parent.Message)
 local MessageWriterContextModule = require(script.Parent.MessageWriterContext)
@@ -18,8 +21,6 @@ return function()
 		end
 		if UseInExperienceLocalizationResultResult ~= "" then
 			UseMessageWriterResult.write(MessageModule.createSystemMessage(UseInExperienceLocalizationResultResult, "Roblox.ChatDisabled.Info"))
-			
-			return
 		end
 	end, {
 		UseMessageWriterResult,

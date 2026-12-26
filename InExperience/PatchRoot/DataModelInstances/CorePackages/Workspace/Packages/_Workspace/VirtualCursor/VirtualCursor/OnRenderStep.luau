@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
+
+local Parent = script.Parent
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local GamepadService = game:GetService("GamepadService")
@@ -22,13 +25,13 @@ local AbsFunction = math.abs
 local Tbl = {}
 local v1 = nil
 local v2 = nil
-local v3 = 1e999
+local A = math.huge
 
-local function _(Vector, Vector1, Vector3): boolean
+local function contains(Vector, Vector1, Vector3): boolean
 	return Vector1.x <= Vector.x and (Vector1.y <= Vector.y and Vector.x <= Vector3.x) and Vector.y <= Vector3.y
 end
 
-local function handleScrollingFrame(ScrollFrame, Vector, p1): boolean
+local function handleScrollingFrame(ScrollFrame, Vector, Scale): boolean
 	-- upvalues: Tbl (copy), InputModule (copy), PropertiesModule (copy), AbsFunction (copy), CosFunction (copy), SinFunction (copy), MaxFunction (copy), MinFunction (copy), SignFunction (copy), InterfaceModule (copy)
 	if not ScrollFrame:IsA("ScrollingFrame") then
 		return false
@@ -41,7 +44,7 @@ local function handleScrollingFrame(ScrollFrame, Vector, p1): boolean
 	end
 	Tbl[ScrollFrame] = true
 	local Thumbstick2Vector = InputModule:GetThumbstick2Vector()
-	local ScaledScrollingSpeed = PropertiesModule.ScrollingSpeed * p1
+	local ScaledScrollingSpeed = PropertiesModule.ScrollingSpeed * Scale
 	local ScrollingRadius = PropertiesModule.ScrollingRadius
 	local AbsoluteCanvasSize = ScrollFrame.AbsoluteCanvasSize
 	local AbsoluteSize = ScrollFrame.AbsoluteSize
@@ -50,12 +53,15 @@ local function handleScrollingFrame(ScrollFrame, Vector, p1): boolean
 	local IsScrollingDirectionMatch1: boolean = AbsoluteSize.Y < AbsoluteCanvasSize.Y and (ScrollingDirection == Enum.ScrollingDirection.XY or ScrollingDirection == Enum.ScrollingDirection.Y)
 	local AbsoluteSize1: number = ScrollFrame.AbsoluteSize
 	local AbsolutePosition = ScrollFrame.AbsolutePosition
-	local ScaledRotation = ScrollFrame.Rotation / 180 * 3.141592653589793
+	local ScaledRotation = ScrollFrame.Rotation / 180 * math.pi
+	local AbsResult = AbsFunction(Thumbstick2Vector.x)
 	
-	if PropertiesModule.ThumbstickDeadzone < AbsFunction(Thumbstick2Vector.x) and IsScrollingDirectionMatch then
+	if PropertiesModule.ThumbstickDeadzone < AbsResult and IsScrollingDirectionMatch then
 		ScrollFrame.CanvasPosition += Vector2.new(Thumbstick2Vector.x * ScaledScrollingSpeed, 0)
 	end
-	if PropertiesModule.ThumbstickDeadzone < AbsFunction(Thumbstick2Vector.y) and IsScrollingDirectionMatch1 then
+	local AbsResult1 = AbsFunction(Thumbstick2Vector.y)
+	
+	if PropertiesModule.ThumbstickDeadzone < AbsResult1 and IsScrollingDirectionMatch1 then
 		ScrollFrame.CanvasPosition += Vector2.new(0, Thumbstick2Vector.y * ScaledScrollingSpeed)
 	end
 	local _Vector2 = Vector2.new(CosFunction(ScaledRotation), (SinFunction(ScaledRotation)))
@@ -64,14 +70,18 @@ local function handleScrollingFrame(ScrollFrame, Vector, p1): boolean
 	local DotProductDelta = VectorDelta:Dot(_Vector2) - AbsoluteSize1.X / 2
 	local DotProductDelta1 = VectorDelta:Dot(_Vector2_1) - AbsoluteSize1.Y / 2
 	local VectorDelta1 = Vector2.new(AbsFunction(DotProductDelta), (AbsFunction(DotProductDelta1))) - AbsoluteSize1 / 2
+	local Magnitude = Vector2.new(MaxFunction(VectorDelta1.x, 0), (MaxFunction(VectorDelta1.y, 0))).Magnitude
 	
-	if AbsFunction(MinFunction(MaxFunction(VectorDelta1.x, VectorDelta1.y), 0) + Vector2.new(MaxFunction(VectorDelta1.x, 0), (MaxFunction(VectorDelta1.y, 0))).Magnitude) < ScrollingRadius then
+	if AbsFunction(MinFunction(MaxFunction(VectorDelta1.x, VectorDelta1.y), 0) + Magnitude) < ScrollingRadius then
 		if AbsFunction(VectorDelta1.x) < AbsFunction(VectorDelta1.y) and IsScrollingDirectionMatch then
 			ScrollFrame.CanvasPosition += Vector2.new(SignFunction(DotProductDelta) * ScaledScrollingSpeed, 0)
 			InterfaceModule:SetArrow(SignFunction(DotProductDelta), 0)
 			
 			return true
-		elseif AbsFunction(VectorDelta1.y) <= AbsFunction(VectorDelta1.x) and IsScrollingDirectionMatch1 then
+		end
+		local AbsResult2 = AbsFunction(VectorDelta1.x)
+		
+		if AbsFunction(VectorDelta1.y) <= AbsResult2 and IsScrollingDirectionMatch1 then
 			ScrollFrame.CanvasPosition += Vector2.new(0, SignFunction(DotProductDelta1) * ScaledScrollingSpeed)
 			InterfaceModule:SetArrow(0, (SignFunction(DotProductDelta1)))
 			
@@ -82,33 +92,33 @@ local function handleScrollingFrame(ScrollFrame, Vector, p1): boolean
 end
 
 local function findClosestOrOccludingGuiObject(_, Frames, Position, p1)
-	-- upvalues: handleScrollingFrame (copy), Flag (ref), IsSelectableGuiObjectModule (copy), v1 (ref), RotatePointAroundObjectModule (copy), v3 (ref), IsCircleContainedInGuiObjectModule (copy), PropertiesModule (copy), v2 (ref)
-	for _, frame in ipairs(Frames) do
-		if handleScrollingFrame(frame, Position, p1) then
+	-- upvalues: handleScrollingFrame (copy), Flag (ref), IsSelectableGuiObjectModule (copy), v1 (ref), RotatePointAroundObjectModule (copy), A (ref), IsCircleContainedInGuiObjectModule (copy), PropertiesModule (copy), v2 (ref)
+	for _, Frame in ipairs(Frames) do
+		if handleScrollingFrame(Frame, Position, p1) then
 			Flag = true
 			break
 		end
-		local IsSelectableGuiObjectModule1 = IsSelectableGuiObjectModule(frame)
+		local IsSelectableGuiObjectModule1 = IsSelectableGuiObjectModule(Frame)
 		
 		if IsSelectableGuiObjectModule1 and not v1 then
-			v1 = frame
+			v1 = Frame
 		end
 		if IsSelectableGuiObjectModule1 then
-			local AbsolutePosition = frame.AbsolutePosition
-			local NewAbsolutePosition = frame.AbsolutePosition + frame.AbsoluteSize
+			local AbsolutePosition = Frame.AbsolutePosition
+			local NewAbsolutePosition = Frame.AbsolutePosition + Frame.AbsoluteSize
 			local SquareRoot = 0
-			local Position1 = if frame.AbsoluteRotation == 0 then Position else RotatePointAroundObjectModule(Position, frame)
+			local Position1 = if Frame.AbsoluteRotation == 0 then Position else RotatePointAroundObjectModule(Position, Frame)
 			
 			if Position1.x < AbsolutePosition.x or Position1.y < AbsolutePosition.y or NewAbsolutePosition.x < Position1.x or NewAbsolutePosition.y < Position1.y then
 				SquareRoot = math.sqrt(math.pow(if Position1.x < AbsolutePosition.x then AbsolutePosition.x - Position1.x elseif NewAbsolutePosition.x < Position1.x then Position1.x - NewAbsolutePosition.x else 0, 2) + math.pow(if Position1.y < AbsolutePosition.y then AbsolutePosition.y - Position1.y elseif NewAbsolutePosition.y < Position1.y then Position1.y - NewAbsolutePosition.y else 0, 2))
 			end
-			if SquareRoot < v3 then
-				v1 = frame
-				v3 = SquareRoot
+			if SquareRoot < A then
+				v1 = Frame
+				A = SquareRoot
 			end
 		end
-		if frame.Visible and frame.Active and frame.Interactable and IsCircleContainedInGuiObjectModule(Position, PropertiesModule.CursorRadius * PropertiesModule.OcclusionRadiusScale, frame) then
-			v2 = frame
+		if Frame.Visible and Frame.Active and Frame.Interactable and IsCircleContainedInGuiObjectModule(Position, PropertiesModule.CursorRadius * PropertiesModule.OcclusionRadiusScale, Frame) then
+			v2 = Frame
 			break
 		end
 	end
@@ -127,11 +137,11 @@ local function handleScrollingInAncestors(p2, Parent, Position, p3)
 end
 
 local function processCursorPosition(GamepadCursorPosition, SelectionRadius, p4)
-	-- upvalues: Tbl (copy), v1 (ref), v2 (ref), v3 (ref), GuiService (copy), PlayerGui (ref), Players (copy), CoreGui (copy), Flag (ref), findClosestOrOccludingGuiObject (copy), handleScrollingInAncestors (copy)
+	-- upvalues: Tbl (copy), v1 (ref), v2 (ref), A (ref), GuiService (copy), PlayerGui (ref), Players (copy), CoreGui (copy), Flag (ref), findClosestOrOccludingGuiObject (copy), handleScrollingInAncestors (copy)
 	table.clear(Tbl)
 	v1 = nil
 	v2 = nil
-	v3 = 1e999
+	A = math.huge
 	local GamepadCursorPositionDelta = GamepadCursorPosition - GuiService:GetGuiInset()
 	
 	if PlayerGui == nil then
@@ -139,7 +149,7 @@ local function processCursorPosition(GamepadCursorPosition, SelectionRadius, p4)
 	end
 	Flag = false
 	
-	for _, value in ipairs({
+	for _, Value in ipairs({
 		{
 			CoreGui,
 			(CoreGui:GetGuiObjectsInCircle(GamepadCursorPositionDelta, SelectionRadius))
@@ -149,20 +159,20 @@ local function processCursorPosition(GamepadCursorPosition, SelectionRadius, p4)
 			if PlayerGui then PlayerGui:GetGuiObjectsInCircle(GamepadCursorPositionDelta, SelectionRadius) else {}
 		}
 	}) do
-		local v4 = value[1]
-		findClosestOrOccludingGuiObject(v4, value[2], GamepadCursorPositionDelta, p4)
+		local v3 = Value[1]
+		findClosestOrOccludingGuiObject(v3, Value[2], GamepadCursorPositionDelta, p4)
 		
 		if Flag then
 			return nil
 		end
 		if v1 then
-			handleScrollingInAncestors(v1, v4, GamepadCursorPositionDelta, p4)
+			handleScrollingInAncestors(v1, v3, GamepadCursorPositionDelta, p4)
 		end
 		if Flag then
 			return nil
 		end
 		if v2 and v2 ~= v1 then
-			handleScrollingInAncestors(v2, v4, GamepadCursorPositionDelta, p4)
+			handleScrollingInAncestors(v2, v3, GamepadCursorPositionDelta, p4)
 		end
 		if Flag then
 			return nil
@@ -173,13 +183,13 @@ local function processCursorPosition(GamepadCursorPosition, SelectionRadius, p4)
 	return v1
 end
 
-local _ = function()
+local function getMaxSpeed() --[[ Line: 237 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: GuiService (copy), PropertiesModule (copy)
 	return GuiService:GetScreenResolution().Magnitude * PropertiesModule.MaxSpeedRelative
 end
 
 return function(p5, p6)
-	-- upvalues: GuiService (copy), InputModule (copy), GamepadService (copy), SpeedAdjustmentTarget (ref), InterfaceModule (copy), Flag (ref), PropertiesModule (copy), processCursorPosition (copy), CoreGui (copy), PlayerGui (ref)
+	-- upvalues: GuiService (copy), InputModule (copy), GamepadService (copy), SpeedAdjustmentTarget (ref), InterfaceModule (copy), Flag (ref), PropertiesModule (copy), processCursorPosition (copy), CoreGui (copy), PlayerGui (ref), getMaxSpeed (copy)
 	local NewScreenResolution = GuiService:GetScreenResolution() + GuiService:GetGuiInset()
 	local ThumbstickVector = InputModule:GetThumbstickVector()
 	local GamepadCursorPosition = GamepadService:GetGamepadCursorPosition()
@@ -192,7 +202,7 @@ return function(p5, p6)
 	if Flag then
 		SpeedAdjustmentTarget = PropertiesModule.ScrollingSlowDown
 	end
-	local ScaledThumbstickVector = ThumbstickVector * (GuiService:GetScreenResolution().Magnitude * PropertiesModule.MaxSpeedRelative) * SpeedAdjustmentTarget
+	local ScaledThumbstickVector = ThumbstickVector * getMaxSpeed() * SpeedAdjustmentTarget
 	
 	if ScaledThumbstickVector.Magnitude > 0 then
 		local NewGamepadCursorPosition: Vector2 = GamepadCursorPosition + ScaledThumbstickVector * p6

@@ -1,14 +1,18 @@
-﻿local CoreGui = game:GetService("CoreGui")
-local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
-local FIntAXGuiObjectIsObscuredPaddingModule = require(BulkPurchaseApp.Flags.FIntAXGuiObjectIsObscuredPadding)
-local FFlagFixBulkPurchaseTopBarObfuscation = require(BulkPurchaseApp.Parent.SharedFlags).FFlagFixBulkPurchaseTopBarObfuscation
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
 
-local function _(Image): boolean
+local CoreGui = game:GetService("CoreGui")
+local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
+local Parent = BulkPurchaseApp.Parent
+local FIntAXGuiObjectIsObscuredPaddingModule = require(BulkPurchaseApp.Flags.FIntAXGuiObjectIsObscuredPadding)
+local FFlagFixBulkPurchaseTopBarObfuscation = require(Parent.SharedFlags).FFlagFixBulkPurchaseTopBarObfuscation
+
+local function isTransparentImageLabel(Image): boolean
 	-- upvalues: FFlagFixBulkPurchaseTopBarObfuscation (copy)
 	return FFlagFixBulkPurchaseTopBarObfuscation and (Image:IsA("ImageLabel") and Image.ImageTransparency == 1)
 end
 
-local _ = function(Frame): boolean
+local function hasDefaultTransparency(Frame): boolean
 	-- upvalues: FFlagFixBulkPurchaseTopBarObfuscation (copy)
 	return FFlagFixBulkPurchaseTopBarObfuscation and (Frame.BackgroundTransparency == 0 and (Frame:HasTag("gui-object-defaults") and not Frame:HasTag("x-default-transparency")))
 end

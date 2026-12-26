@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -10,9 +13,9 @@ local function validateSteps(Steps)
 	if not Steps or type(Steps) ~= "table" then
 		return "Steps must not be nil and be a table", false
 	end
-	for i, step in pairs(Steps) do
-		if i ~= step.stepId then
-			return `Step id mismatch: key {i} does not match step.stepId {step.stepId}`, false
+	for i, Step in pairs(Steps) do
+		if i ~= Step.stepId then
+			return `Step id mismatch: key {i} does not match step.stepId {Step.stepId}`, false
 		end
 	end
 	return "", true
@@ -26,8 +29,6 @@ return ReactModule.memo(function(p1)
 		-- upvalues: p1 (copy)
 		if p1.onErrorCallback then
 			p1.onErrorCallback(p2)
-			
-			return
 		else
 			warn(p2)
 		end
@@ -55,7 +56,11 @@ return ReactModule.memo(function(p1)
 		if FoundIndex then
 			UseStateResult2_1(function(p2)
 				-- upvalues: CryoModule (upval), FoundIndex (copy)
-				return if #p2 == 0 then p2 else CryoModule.List.removeRange(p2, FoundIndex + 1, #p2)
+				if #p2 == 0 then
+					return p2
+				else
+					return CryoModule.List.removeRange(p2, FoundIndex + 1, #p2)
+				end
 			end)
 		else
 			UseStateResult2_1(function(Tbl)

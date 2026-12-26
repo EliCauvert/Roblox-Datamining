@@ -1,13 +1,17 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local _ = require(BuildExperience.Chat.chatTypes)
 local _ = require(BuildExperience.Stores.GetBuildPromptChipsStore)
+local PromptChipsStatusModule = require(BuildExperience.Stores.GetBuildPromptChipsStore.promptChipsStatus)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local FIntBuildPromptChipEditDebounceMsModule: number = require(BuildExperience.Flags.FIntBuildPromptChipEditDebounceMs)
 local FFlagBuildExperienceEventContextTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceEventContextTelemetry)
 local FFlagBuildExperienceFTUXChipExhaustedTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXChipExhaustedTelemetry)
 local FFlagBuildFTUXChipInfiniteScrollModule = require(BuildExperience.Flags.FFlagBuildFTUXChipInfiniteScroll)
-local PROMPTCHIPSSTATUS = require(BuildExperience.Stores.GetBuildPromptChipsStore.promptChipsStatus).PROMPT_CHIPS_STATUS
+local PromptChipsStatus = PromptChipsStatusModule.PROMPT_CHIPS_STATUS
 local Delay = FIntBuildPromptChipEditDebounceMsModule / 1000
 
 local function getChipClickParameters(p1, Text: string, Value)
@@ -22,7 +26,7 @@ local function getChipClickParameters(p1, Text: string, Value)
 	}
 end
 
-local function _(p1, p2)
+local function createChipLoadCallback(p1, p2)
 	-- upvalues: SendBuildExperienceEventModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy)
 	local ClockTime = os.clock()
 	
@@ -37,7 +41,7 @@ local function _(p1, p2)
 end
 
 return function(p1, p2)
-	-- upvalues: ReactModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), SendBuildExperienceEventModule (copy), PROMPTCHIPSSTATUS (copy), Delay (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), getChipClickParameters (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy)
+	-- upvalues: ReactModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), SendBuildExperienceEventModule (copy), PromptChipsStatus (copy), Delay (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), getChipClickParameters (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy)
 	local IsActive = p2.isActive
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -48,18 +52,17 @@ return function(p1, p2)
 	local UseResult = ReactModule.useCallback(function(p3, p4)
 		-- upvalues: FFlagBuildFTUXChipInfiniteScrollModule (upval), p1 (copy), TelemetryGranularity (copy), SendBuildExperienceEventModule (upval)
 		if FFlagBuildFTUXChipInfiniteScrollModule then
+			local RequestChipsFunction: (any, any, any) -> () = p1.requestChips
 			local ClockTime = os.clock()
-			local v1 = false
-			p1.requestChips(p3, p4, function(p5)
-				-- upvalues: ClockTime (copy), SendBuildExperienceEventModule (upval), TelemetryGranularity (copy), FFlagBuildFTUXChipInfiniteScrollModule (upval), v1 (copy)
+			local Enabled = false
+			RequestChipsFunction(p3, p4, function(p5)
+				-- upvalues: ClockTime (copy), SendBuildExperienceEventModule (upval), TelemetryGranularity (copy), FFlagBuildFTUXChipInfiniteScrollModule (upval), Enabled (copy)
 				SendBuildExperienceEventModule("CHIP_LOAD", TelemetryGranularity, {
 					elapsedMs = tostring((math.max(0, (math.round((os.clock() - ClockTime) * 1000))))),
 					succeeded = tostring(p5),
-					isContinuation = if FFlagBuildFTUXChipInfiniteScrollModule then tostring(v1) else nil
+					isContinuation = if FFlagBuildFTUXChipInfiniteScrollModule then tostring(Enabled) else nil
 				})
 			end)
-			
-			return
 		else
 			local ClockTime1 = os.clock()
 			p1.requestChips(p3, p4, function(p5)
@@ -74,20 +77,20 @@ return function(p1, p2)
 	local UseResult1 = if FFlagBuildFTUXChipInfiniteScrollModule then ReactModule.useCallback(function(Callback)
 		-- upvalues: TelemetryGranularity (copy), SendBuildExperienceEventModule (upval), FFlagBuildFTUXChipInfiniteScrollModule (upval), p1 (copy)
 		local ClockTime = os.clock()
-		local v1 = true
+		local Enabled = true
 		
-		local function v30(p3)
-			-- upvalues: ClockTime (copy), SendBuildExperienceEventModule (upval), TelemetryGranularity (copy), FFlagBuildFTUXChipInfiniteScrollModule (upval), v1 (copy)
+		local function v31(p3)
+			-- upvalues: ClockTime (copy), SendBuildExperienceEventModule (upval), TelemetryGranularity (copy), FFlagBuildFTUXChipInfiniteScrollModule (upval), Enabled (copy)
 			SendBuildExperienceEventModule("CHIP_LOAD", TelemetryGranularity, {
 				elapsedMs = tostring((math.max(0, (math.round((os.clock() - ClockTime) * 1000))))),
 				succeeded = tostring(p3),
-				isContinuation = if FFlagBuildFTUXChipInfiniteScrollModule then tostring(v1) else nil
+				isContinuation = if FFlagBuildFTUXChipInfiniteScrollModule then tostring(Enabled) else nil
 			})
 		end
 		
 		p1.requestNextPage(function(p3)
-			-- upvalues: v30 (copy), Callback (copy)
-			v30(p3)
+			-- upvalues: v31 (copy), Callback (copy)
+			v31(p3)
 			Callback(p3)
 		end)
 	end, { p1, TelemetryGranularity }) else nil
@@ -134,8 +137,6 @@ return function(p1, p2)
 			UseRefResult2.current = p2.sessionKey
 			UseRefResult1.current = ""
 			UseResult({ prompt = "" })
-			
-			return
 		end
 	end, {
 		p1, IsActive, p2.sessionKey, p2.shouldRequestInitialChips, UseResult2,
@@ -156,7 +157,7 @@ return function(p1, p2)
 	
 	return {
 		requestChipsForEdit = ReactModule.useCallback(function(Text: string)
-			-- upvalues: IsActive (copy), UseResult2 (copy), UseRefResult1 (copy), p1 (copy), PROMPTCHIPSSTATUS (upval), UseRefResult (copy), Delay (upval), SendBuildExperienceEventModule (upval), TelemetryGranularity (copy), UseResult (copy)
+			-- upvalues: IsActive (copy), UseResult2 (copy), UseRefResult1 (copy), p1 (copy), PromptChipsStatus (upval), UseRefResult (copy), Delay (upval), SendBuildExperienceEventModule (upval), TelemetryGranularity (copy), UseResult (copy)
 			if not IsActive then return end
 			UseResult2()
 			local Match: string = string.match(Text, "^%s*(.-)%s*$") or ""
@@ -164,7 +165,7 @@ return function(p1, p2)
 			if Match == UseRefResult1.current then
 				local Status = p1.getStatus()
 				
-				if Status ~= PROMPTCHIPSSTATUS.Idle and Status ~= PROMPTCHIPSSTATUS.Failed then return end
+				if Status ~= PromptChipsStatus.Idle and Status ~= PromptChipsStatus.Failed then return end
 			end
 			UseRefResult.current = task.delay(Delay, function()
 				-- upvalues: UseRefResult (upval), UseRefResult1 (upval), Match (copy), SendBuildExperienceEventModule (upval), TelemetryGranularity (upval), UseResult (upval)
@@ -187,8 +188,6 @@ return function(p1, p2)
 				UseRefResult1.current = nil
 				SendBuildExperienceEventModule("CHIP_CLICK", TelemetryGranularity, if FFlagBuildExperienceEventContextTelemetryModule then getChipClickParameters(p1, Prompt, SelectedChip) else nil)
 				UseResult({ prompt = Prompt, selectedChip = SelectedChip }, p3)
-				
-				return
 			end
 		end, {
 			IsActive,

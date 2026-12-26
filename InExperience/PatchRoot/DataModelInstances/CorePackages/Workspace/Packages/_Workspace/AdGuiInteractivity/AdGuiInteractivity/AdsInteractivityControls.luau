@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.2ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local ColorMode = require(Parent1.Foundation).Enums.ColorMode
@@ -7,6 +10,7 @@ local AdLabelModule = require(Parent.AdLabel)
 local CircularButtonModule = require(Parent.CircularButton)
 local LivePreviewWatermarkModule = require(Parent.LivePreviewWatermark)
 local FlagsModule = require(script.Parent.Flags)
+local SharedFlagsModule = require(Parent1.SharedFlags)
 local UIBloxModule = require(Parent1.UIBlox)
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local AppStyleProvider = UIBloxModule.App.Style.AppStyleProvider
@@ -22,25 +26,25 @@ local ComponentAssetsCircle42Stroke3 = Images["component_assets/circle_42_stroke
 local FFlagEnableReportAdDropdown = FlagsModule.GetFFlagEnableReportAdDropdown()
 local EnableHideReportAdModalDuringScreenshot = FlagsModule.GetEnableHideReportAdModalDuringScreenshot()
 local FFlagFixReportAdInfoDuringRotation = FlagsModule.FFlagFixReportAdInfoDuringRotation
-local FFlagInExperienceUseAppStyleProvider = require(Parent1.SharedFlags).FFlagInExperienceUseAppStyleProvider
+local FFlagInExperienceUseAppStyleProvider = SharedFlagsModule.FFlagInExperienceUseAppStyleProvider
 local ArgCheckModule = if FFlagFixReportAdInfoDuringRotation then require(Parent1.ArgCheck) else nil
 local ReportAdPopupModule = if FFlagEnableReportAdDropdown then require(Parent.ReportAdPopup) else nil
 local AdDropdownMenuModule = if FFlagEnableReportAdDropdown then require(Parent.AdDropdownMenu) else nil
 local AdsInteractivityTelemetryModule = require(Parent.AdsInteractivityTelemetry)
 local AdsInteractivityControls = RoactModule.PureComponent:extend("AdsInteractivityControls")
 
-local function _(p1: number): number
-	return 1 - p1
+local function opacityToTransparency(A: number): number
+	return 1 - A
 end
 
 local AdGuiInteractivityPixelsPerStud = FlagsModule.GetAdGuiInteractivityPixelsPerStud()
 
-local _ = function(p1)
-	return if p1 == nil then nil elseif p1.Adornee == nil then if p1.Parent == nil or not p1.Parent:IsA("BasePart") then nil else p1.Parent else p1.Adornee
+local function getAdornee(AdGui) --[[ Line: 54 | Recovered 2 calls inlined by the compiler ]]
+	return if AdGui == nil then nil elseif AdGui.Adornee == nil then if AdGui.Parent == nil or not AdGui.Parent:IsA("BasePart") then nil else AdGui.Parent else AdGui.Adornee
 end
 
 function AdsInteractivityControls.init(p1)
-	-- upvalues: FadeControllerModule (copy), RoactModule (copy)
+	-- upvalues: FadeControllerModule (copy), RoactModule (copy), getAdornee (copy)
 	if game:GetEngineFeature("DeprecateCpv15") then
 		p1.state = {
 			isViewable = false,
@@ -68,11 +72,9 @@ function AdsInteractivityControls.init(p1)
 		}
 	end
 	local function onAdorneeChanged()
-		-- upvalues: p1 (copy)
+		-- upvalues: p1 (copy), getAdornee (upval)
 		local AdGui = p1.props.adGui
-		p1:setState({
-			adornee = if AdGui == nil then nil elseif AdGui.Adornee == nil then if AdGui.Parent == nil or not AdGui.Parent:IsA("BasePart") then nil else AdGui.Parent else AdGui.Adornee
-		})
+		p1:setState({ adornee = getAdornee(AdGui) })
 	end
 	
 	p1.signalConnections = {
@@ -84,7 +86,9 @@ function AdsInteractivityControls.init(p1)
 		p1:setState(AdUIState)
 	end)
 	p1.fadeController = FadeControllerModule.new()
-	p1.controlsOpacity, p1.updateControlsOpacity = RoactModule.createBinding(1)
+	local Binding, Binding2 = RoactModule.createBinding(1)
+	p1.controlsOpacity = Binding
+	p1.updateControlsOpacity = Binding2
 	p1.fadeController:subscribe(function(p2)
 		-- upvalues: p1 (copy)
 		p1.updateControlsOpacity(p2)
@@ -93,13 +97,13 @@ function AdsInteractivityControls.init(p1)
 end
 
 function AdsInteractivityControls.willUnmount(p1)
-	for _, signalConnection in ipairs(p1.signalConnections) do
-		signalConnection:Disconnect()
+	for _, SignalConnection in ipairs(p1.signalConnections) do
+		SignalConnection:Disconnect()
 	end
 end
 
 function AdsInteractivityControls.render(p2)
-	-- upvalues: IconsControlsMediaPauseLarge (copy), IconsControlsMediaPlayLarge (copy), IconsControlsSpeaker (copy), IconsControlsSpeakerMute (copy), IconsActionsPreviewShrink (copy), IconsActionsPreviewExpand (copy), RoactModule (copy), FFlagEnableReportAdDropdown (copy), AdGuiInteractivityPixelsPerStud (copy), AdsInteractivityTelemetryModule (copy), ReportAdPopupModule (copy), EnableHideReportAdModalDuringScreenshot (copy), FFlagFixReportAdInfoDuringRotation (copy), ArgCheckModule (ref), AdDropdownMenuModule (copy), AdLabelModule (copy), CircularButtonModule (copy), IconsNavigationClose (copy), ImageSetLabel (copy), ComponentAssetsCircle42Stroke3 (copy), LivePreviewWatermarkModule (copy)
+	-- upvalues: IconsControlsMediaPauseLarge (copy), IconsControlsMediaPlayLarge (copy), IconsControlsSpeaker (copy), IconsControlsSpeakerMute (copy), IconsActionsPreviewShrink (copy), IconsActionsPreviewExpand (copy), RoactModule (copy), FFlagEnableReportAdDropdown (copy), AdGuiInteractivityPixelsPerStud (copy), AdsInteractivityTelemetryModule (copy), ReportAdPopupModule (copy), EnableHideReportAdModalDuringScreenshot (copy), FFlagFixReportAdInfoDuringRotation (copy), ArgCheckModule (ref), AdDropdownMenuModule (copy), AdLabelModule (copy), CircularButtonModule (copy), IconsNavigationClose (copy), ImageSetLabel (copy), ComponentAssetsCircle42Stroke3 (copy), LivePreviewWatermarkModule (copy), getAdornee (copy)
 	if not p2.props.adGui then
 		return nil
 	end
@@ -127,9 +131,17 @@ function AdsInteractivityControls.render(p2)
 	if not p2.state.isFullscreen then
 		_Vector2 *= 1.5
 	end
-	local MapResult = p2.controlsOpacity:map(function(p3: number): number
+	local MapResult = p2.controlsOpacity:map(function(A: number): boolean
 		-- upvalues: IconsControlsMediaPlayLarge1 (ref), IconsControlsMediaPlayLarge (upval)
-		return if IconsControlsMediaPlayLarge1 == IconsControlsMediaPlayLarge then 0.19999999999999996 else 1 - p3 * 0.8
+		return IconsControlsMediaPlayLarge1 == IconsControlsMediaPlayLarge or IconsControlsMediaPlayLarge1 ~= nil and (A and A > 0)
+	end)
+	
+	if not p2.state.isViewable then
+		MapResult = false
+	end
+	local MapResult1 = p2.controlsOpacity:map(function(Scale: number): number
+		-- upvalues: IconsControlsMediaPlayLarge1 (ref), IconsControlsMediaPlayLarge (upval)
+		return if IconsControlsMediaPlayLarge1 == IconsControlsMediaPlayLarge then 0.19999999999999996 else 1 - Scale * 0.8
 	end)
 	local AdGui = p2.props.adGui
 	
@@ -140,7 +152,7 @@ function AdsInteractivityControls.render(p2)
 		ZIndexBehavior = if FFlagEnableReportAdDropdown then Enum.ZIndexBehavior.Sibling else Enum.ZIndexBehavior.Global,
 		SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud,
 		PixelsPerStud = AdGuiInteractivityPixelsPerStud,
-		Adornee = if AdGui == nil then nil elseif AdGui.Adornee == nil then if AdGui.Parent == nil or not AdGui.Parent:IsA("BasePart") then nil else AdGui.Parent else AdGui.Adornee,
+		Adornee = getAdornee(AdGui),
 		Face = p2.props.adGui.Face,
 		AlwaysOnTop = p2.state.isFullscreen
 	}, {
@@ -149,9 +161,9 @@ function AdsInteractivityControls.render(p2)
 			Position = UDim2.new(0.5, 0, 0.5, 0),
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			BackgroundColor3 = Color3.new(0, 0, 0),
-			BackgroundTransparency = p2.controlsOpacity:map(function(p3: number): number
+			BackgroundTransparency = p2.controlsOpacity:map(function(Scale: number): number
 				-- upvalues: IconsControlsMediaPlayLarge1 (ref), IconsControlsMediaPlayLarge (upval)
-				return if IconsControlsMediaPlayLarge1 == IconsControlsMediaPlayLarge then 0.7 else 1 - p3 * 0.3
+				return if IconsControlsMediaPlayLarge1 == IconsControlsMediaPlayLarge then 0.7 else 1 - Scale * 0.3
 			end),
 			Text = "",
 			[RoactModule.Event.MouseMoved] = function(_, _)
@@ -176,23 +188,15 @@ function AdsInteractivityControls.render(p2)
 							p2.props.adGui:HandleLuaUIEvent(Enum.AdUIEventType.PlayButtonClicked)
 						elseif Input.UserInputType ~= Enum.UserInputType.Touch then
 							p2.props.adGui:HandleLuaUIEvent(Enum.AdUIEventType.PauseButtonClicked)
-							
-							return
 						else
 							if p2.fadeController:inProgress() and not p2.fadeController:isFading() then
 								p2.fadeController:skipToFade()
-								
-								return
 							else
 								p2.fadeController:updateLastInputTime()
-								
-								return
 							end
 						end
 					elseif p2.state.isViewable then
 						p2.props.adGui:HandleLuaUIEvent(Enum.AdUIEventType.FullscreenButtonClicked)
-						
-						return
 					end
 				end
 			end
@@ -227,12 +231,12 @@ function AdsInteractivityControls.render(p2)
 				onActivated = if FFlagEnableReportAdDropdown then function()
 					-- upvalues: FFlagFixReportAdInfoDuringRotation (upval), p2 (copy), AdsInteractivityTelemetryModule (upval)
 					if FFlagFixReportAdInfoDuringRotation then
-						local config = { isDropDownOpen = not p2.state.isDropDownOpen }
+						local Data = { isDropDownOpen = not p2.state.isDropDownOpen }
 						
 						if not p2.state.isDropDownOpen then
-							config.reportAdInfo = p2.props.adGui:GetSingleReportAdInfo()
+							Data.reportAdInfo = p2.props.adGui:GetSingleReportAdInfo()
 						end
-						p2:setState(config)
+						p2:setState(Data)
 					else
 						p2:setState({ isDropDownOpen = not p2.state.isDropDownOpen })
 					end
@@ -258,7 +262,7 @@ function AdsInteractivityControls.render(p2)
 				ImageSize = UDim2.fromScale(0.8, 0.8),
 				Image = IconsNavigationClose,
 				Visible = IsFullscreen,
-				Transparency = MapResult,
+				Transparency = MapResult1,
 				AutoButtonColor = not FFlagEnableReportAdDropdown or not p2.state.isDropDownOpen,
 				onActivated = function()
 					-- upvalues: FFlagEnableReportAdDropdown (upval), p2 (copy), AdsInteractivityTelemetryModule (upval)
@@ -267,8 +271,6 @@ function AdsInteractivityControls.render(p2)
 						p2.props.adGui:HandleLuaUIEvent(Enum.AdUIEventType.PlayEventTriggered)
 						p2.props.adGui:HandleLuaUIEvent(Enum.AdUIEventType.PlayButtonClicked)
 						AdsInteractivityTelemetryModule.logAdMenuEvent("close")
-						
-						return
 					else
 						p2.props.adGui:HandleLuaUIEvent(Enum.AdUIEventType.CloseButtonClicked)
 					end
@@ -279,10 +281,7 @@ function AdsInteractivityControls.render(p2)
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				Position = UDim2.fromScale(0.5, 0.5),
 				Size = UDim2.fromScale(_Vector2.X, _Vector2.Y),
-				Visible = if p2.state.isViewable then p2.controlsOpacity:map(function(p3: number): boolean
-					-- upvalues: IconsControlsMediaPlayLarge1 (ref), IconsControlsMediaPlayLarge (upval)
-					return IconsControlsMediaPlayLarge1 == IconsControlsMediaPlayLarge or IconsControlsMediaPlayLarge1 ~= nil and (p3 and p3 > 0)
-				end) else false,
+				Visible = MapResult,
 				AutoButtonColor = not FFlagEnableReportAdDropdown or not p2.state.isDropDownOpen,
 				[RoactModule.Event.Activated] = function()
 					-- upvalues: FFlagEnableReportAdDropdown (upval), p2 (copy), AdsInteractivityTelemetryModule (upval), IconsControlsMediaPlayLarge1 (ref), IconsControlsMediaPlayLarge (upval), IconsControlsMediaPauseLarge (upval)
@@ -310,7 +309,7 @@ function AdsInteractivityControls.render(p2)
 					Size = UDim2.fromScale(1, 1),
 					Position = UDim2.fromScale(0.5, 0.5),
 					AnchorPoint = Vector2.new(0.5, 0.5),
-					ImageTransparency = MapResult
+					ImageTransparency = MapResult1
 				}),
 				icon = RoactModule.createElement(ImageSetLabel, {
 					BackgroundTransparency = 1,
@@ -318,7 +317,7 @@ function AdsInteractivityControls.render(p2)
 					Size = UDim2.fromScale(0.6, 0.6),
 					Position = UDim2.fromScale(0.5, 0.5),
 					AnchorPoint = Vector2.new(0.5, 0.5),
-					ImageTransparency = MapResult
+					ImageTransparency = MapResult1
 				})
 			}),
 			VolumeButton = RoactModule.createElement(CircularButtonModule, {
@@ -334,8 +333,6 @@ function AdsInteractivityControls.render(p2)
 						p2:setState({ isDropDownOpen = false })
 						p2.props.adGui:HandleLuaUIEvent(Enum.AdUIEventType.PlayEventTriggered)
 						AdsInteractivityTelemetryModule.logAdMenuEvent("close")
-						
-						return
 					else
 						p2.props.adGui:HandleLuaUIEvent(Enum.AdUIEventType.VolumeButtonClicked)
 					end
@@ -356,8 +353,6 @@ function AdsInteractivityControls.render(p2)
 						p2:setState({ isDropDownOpen = false })
 						p2.props.adGui:HandleLuaUIEvent(Enum.AdUIEventType.PlayEventTriggered)
 						AdsInteractivityTelemetryModule.logAdMenuEvent("close")
-						
-						return
 					else
 						p2.props.adGui:HandleLuaUIEvent(Enum.AdUIEventType.FullscreenButtonClicked)
 					end

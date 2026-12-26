@@ -1,8 +1,12 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 local ValidationRulesUtilModule = require(Parent.util.ValidationRulesUtil)
+local GetFFlagUGCValidateIndividualMeshPartBoundsModule = require(Parent.flags.getFFlagUGCValidateIndividualMeshPartBounds)
 local GetEngineFeatureEngineUGCValidateMeshPartBoundsFromRulesModule = require(Parent.flags.getEngineFeatureEngineUGCValidateMeshPartBoundsFromRules)
 
 return {
@@ -16,7 +20,7 @@ return {
 		ValidationEnumsModule.SharedDataMember.renderMeshesData
 	},
 	conditionalData = {},
-	fflag = require(Parent.flags.getFFlagUGCValidateIndividualMeshPartBounds),
+	fflag = GetFFlagUGCValidateIndividualMeshPartBoundsModule,
 	expectedFailures = {},
 	prereqTests = {},
 	run = function(p1, p2)
@@ -34,8 +38,8 @@ return {
 			MeshPartBoundsMin = 0.05
 			MeshPartBoundsMax = 4
 		end
-		for PartName, value in RenderMeshesData do
-			local ScaledOriginalSize = value.originalSize * value.scale
+		for PartName, Value in RenderMeshesData do
+			local ScaledOriginalSize = Value.originalSize * Value.scale
 			
 			local function checkAxis(Axis, X)
 				-- upvalues: MeshPartBoundsMin (ref), p1 (copy), ErrorSourceStringsModule (upval), PartName (copy), RootInstance (copy), MeshPartBoundsMax (ref)

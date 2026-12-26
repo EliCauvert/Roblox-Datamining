@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local _ = require(ProfilePlatform.Components.CTARow.Types)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
@@ -66,17 +69,17 @@ return function(p1)
 	local Text = DisplayValue.text
 	local ContextualMenuItems = p1.buttonItem.contextualMenuItems
 	local ButtonStyle = if p1.buttonItem.buttonStyle then p1.buttonItem.buttonStyle else ButtonVariant.Standard
-	local v2: boolean = ContextualMenuItems and #ContextualMenuItems > 0
+	local Enabled: boolean = ContextualMenuItems and #ContextualMenuItems > 0
 	local IsDisabled = p1.buttonItem.menuItem.isDisabled
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: FFlagProfileTradeItemsExposureLoggingModule (upval), MenuItem (copy), EnumsModule (upval), UseStateResult (copy), UseTradeItemsExposureLoggerModuleResult (ref), FFlagProfileTradeItemsImpressionLoggingModule (upval), ContextualMenuContainsActionModule (upval), ContextualMenuItems (copy), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), v2 (copy), UseResult1 (copy)
+		-- upvalues: FFlagProfileTradeItemsExposureLoggingModule (upval), MenuItem (copy), EnumsModule (upval), UseStateResult (copy), UseTradeItemsExposureLoggerModuleResult (ref), FFlagProfileTradeItemsImpressionLoggingModule (upval), ContextualMenuContainsActionModule (upval), ContextualMenuItems (copy), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), Enabled (copy), UseResult1 (copy)
 		if FFlagProfileTradeItemsExposureLoggingModule and MenuItem.id == EnumsModule.ProfileActions.ContextualOverflow and not UseStateResult then
 			UseTradeItemsExposureLoggerModuleResult()
 		end
 		if FFlagProfileTradeItemsImpressionLoggingModule and MenuItem.id == EnumsModule.ProfileActions.ContextualOverflow and not UseStateResult and ContextualMenuContainsActionModule(ContextualMenuItems, EnumsModule.ProfileActions.TradeItems) then
 			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.ContextualMenuTradeItemsImpression, { buttonSurface = EnumsModule.ButtonSurface.ContextualMenu })
 		end
-		if not v2 then
+		if not Enabled then
 			MenuItem.onActivated()
 			
 			return
@@ -86,36 +89,37 @@ return function(p1)
 		end
 		UseResult1()
 	end, {
-		v2, UseStateResult, MenuItem.id, MenuItem.onActivated, UseResult1,
+		Enabled, UseStateResult, MenuItem.id, MenuItem.onActivated, UseResult1,
 		if FFlagProfileTradeItemsExposureLoggingModule then UseTradeItemsExposureLoggerModuleResult else nil,
 		if FFlagProfileTradeItemsImpressionLoggingModule then UseProfileAnalyticsContextModuleResult else nil,
 		if FFlagProfileTradeItemsImpressionLoggingModule then ContextualMenuItems else nil
 	})
 	local NoText: boolean = Icon ~= nil and Text == nil
+	local Element = if NoText then ReactModule.createElement(IconButton, {
+		icon = Icon,
+		LayoutOrder = p1.layoutOrder,
+		onActivated = UseResult2,
+		variant = ButtonVariant.Standard,
+		ref = if FFlagProfileGamepadPrimaryActionFocusModule then v1 else UseRefResult,
+		isDisabled = IsDisabled
+	}) else ReactModule.createElement(Button, {
+		text = Text,
+		icon = Icon,
+		onActivated = UseResult2,
+		fillBehavior = FillBehavior.Fill,
+		variant = ButtonStyle,
+		isLoading = p1.buttonItem.isLoading,
+		LayoutOrder = p1.layoutOrder,
+		ref = if FFlagProfileGamepadPrimaryActionFocusModule then v1 else UseRefResult,
+		isDisabled = IsDisabled
+	})
 	
 	return ReactModule.createElement(View, {
 		tag = { ["auto-xy"] = NoText, ["fill auto-y"] = not NoText },
 		LayoutOrder = p1.layoutOrder
 	}, {
-		Button = if NoText then ReactModule.createElement(IconButton, {
-			icon = Icon,
-			LayoutOrder = p1.layoutOrder,
-			onActivated = UseResult2,
-			variant = ButtonVariant.Standard,
-			ref = if FFlagProfileGamepadPrimaryActionFocusModule then v1 else UseRefResult,
-			isDisabled = IsDisabled
-		}) else ReactModule.createElement(Button, {
-			text = Text,
-			icon = Icon,
-			onActivated = UseResult2,
-			fillBehavior = FillBehavior.Fill,
-			variant = ButtonStyle,
-			isLoading = p1.buttonItem.isLoading,
-			LayoutOrder = p1.layoutOrder,
-			ref = if FFlagProfileGamepadPrimaryActionFocusModule then v1 else UseRefResult,
-			isDisabled = IsDisabled
-		}),
-		ContextualMenu = if v2 then ReactModule.createElement(ContextualMenuModule, {
+		Button = Element,
+		ContextualMenu = if Enabled then ReactModule.createElement(ContextualMenuModule, {
 			isOpen = UseStateResult,
 			menuItems = ContextualMenuItems,
 			anchorRef = UseRefResult,

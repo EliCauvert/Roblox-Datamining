@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpModule = require(Parent.Http)
 local HttpClientModule = require(Parent.HttpClient)
@@ -15,11 +18,12 @@ return function(PaginationContext, Network)
 	-- upvalues: ConstructApiUrlModule (copy), HttpModule (copy), HttpClientModule (copy), ConvertApiMomentsToMomentItemsModule (copy), ExtractReactionsByMomentIdModule (copy), ExtractShareInfoByMomentIdModule (copy), FFlagMomentsComments (copy), ExtractCommentsByFeedItemIdModule (copy)
 	local GetFollowingMoments, GetFollowingMoments2 = ConstructApiUrlModule("content-captures-api/v2/moments/get-following-moments")
 	local QueryString = HttpModule.Url:makeQueryString({ paginationContext = PaginationContext })
+	local GetFollowingMoments1 = if QueryString == "" then GetFollowingMoments else `{GetFollowingMoments}?{QueryString}`
 	
 	return HttpClientModule.fetch({
 		method = "GET",
 		analyticsKey = "moments.get-following-moments",
-		url = if QueryString == "" then GetFollowingMoments else `{GetFollowingMoments}?{QueryString}`,
+		url = GetFollowingMoments1,
 		headers = GetFollowingMoments2,
 		network = Network,
 		decode = function(p1)

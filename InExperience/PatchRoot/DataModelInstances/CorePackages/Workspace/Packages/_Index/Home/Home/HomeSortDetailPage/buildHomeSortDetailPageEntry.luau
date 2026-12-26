@@ -1,12 +1,15 @@
-﻿local Home = script:FindFirstAncestor("Home")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local Home = script:FindFirstAncestor("Home")
 local SduiSharedUtilitiesModule = require(Home.Parent.SduiSharedUtilities)
 local HomeConstantsModule = require(Home.HomeConstants)
 local HomeSortDetailConstantsModule = require(Home.HomeSortDetailPage.HomeSortDetailConstants)
 local IsHomeSortDetailSortIncludedModule = require(Home.HomeSortDetailPage.isHomeSortDetailSortIncluded)
 
-local function _(p1)
-	if typeof(p1) == "table" then
-		local InputData = p1.input_data
+local function readSortInputData(FeedEntry) --[[ Line: 18 | Recovered 4 calls inlined by the compiler ]]
+	if typeof(FeedEntry) == "table" then
+		local InputData = FeedEntry.input_data
 		local Kind = if typeof(InputData) == "table" then InputData.kind else nil
 		
 		return if typeof(Kind) == "table" and typeof(Kind.value) == "table" then Kind.value else nil
@@ -15,102 +18,50 @@ local function _(p1)
 	end
 end
 
-local _ = function(p1)
+local function readSortInputDataType(p1) --[[ Line: 30 | Recovered 3 calls inlined by the compiler ]]
 	local InputData = if typeof(p1) == "table" then p1.input_data else nil
 	local Kind = if typeof(InputData) == "table" then InputData.kind else nil
 	
 	return if typeof(Kind) == "table" and typeof(Kind.type) == "string" then Kind.type else nil
 end
 
-local _ = function(p1, p2): boolean
-	-- upvalues: IsHomeSortDetailSortIncludedModule (copy)
-	local v1 = nil
-	if typeof(p1) == "table" then
-		local InputData = p1.input_data
-		local Kind = if typeof(InputData) == "table" then InputData.kind else nil
-		v1 = if typeof(Kind) == "table" and typeof(Kind.value) == "table" then Kind.value else nil
-	else
-		v1 = nil
-	end
-	local Text = if v1 then tostring(v1.sort_id) else nil
+local function matchesSort(p1, p2): boolean --[[ Line: 36 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: IsHomeSortDetailSortIncludedModule (copy), readSortInputData (copy), readSortInputDataType (copy)
+	local SortInputData = readSortInputData(p1)
+	local Text = if SortInputData then tostring(SortInputData.sort_id) else nil
 	local Flag = false
 	
 	if Text ~= nil then
 		Flag = false
 		
 		if Text ~= "" then
-			local InputData = if typeof(p1) == "table" then p1.input_data else nil
-			local Kind = if typeof(InputData) == "table" then InputData.kind else nil
-			Flag = IsHomeSortDetailSortIncludedModule(Text, if typeof(Kind) == "table" and typeof(Kind.type) == "string" then Kind.type else nil) and Text == p2
+			Flag = IsHomeSortDetailSortIncludedModule(Text, readSortInputDataType(p1)) and Text == p2
 		end
 	end
 	return Flag
 end
 
 local function findFeedEntry(EntryOrder, EntryMap, p1, p2: number)
-	-- upvalues: IsHomeSortDetailSortIncludedModule (copy)
+	-- upvalues: IsHomeSortDetailSortIncludedModule (copy), readSortInputData (copy), readSortInputDataType (copy), matchesSort (copy)
 	if p2 ~= nil and p2 >= 1 and p2 % 1 == 0 then
 		local EntryOrderEntry = EntryOrder[p2]
 		local Entry = if EntryOrderEntry == nil then nil else EntryMap[EntryOrderEntry]
-		local v1 = nil
-		
-		if typeof(Entry) == "table" then
-			local InputData = Entry.input_data
-			local Kind = if typeof(InputData) == "table" then InputData.kind else nil
-			v1 = if typeof(Kind) == "table" and typeof(Kind.value) == "table" then Kind.value else nil
-		else
-			v1 = nil
-		end
-		local Text = if v1 then tostring(v1.sort_id) else nil
-		local Flag = false
-		
-		if Text ~= nil then
-			Flag = false
-			
-			if Text ~= "" then
-				local InputData = if typeof(Entry) == "table" then Entry.input_data else nil
-				local Kind = if typeof(InputData) == "table" then InputData.kind else nil
-				Flag = IsHomeSortDetailSortIncludedModule(Text, if typeof(Kind) == "table" and typeof(Kind.type) == "string" then Kind.type else nil) and Text == p1
-			end
-		end
-		if Flag then
+		if matchesSort(Entry, p1) then
 			return EntryOrderEntry, Entry
 		end
 	end
 	local Entry = nil
-	for _, value in EntryOrder do
-		Entry = EntryMap[value]
-		local v2 = nil
-		
-		if typeof(Entry) == "table" then
-			local InputData = Entry.input_data
-			local Kind = if typeof(InputData) == "table" then InputData.kind else nil
-			v2 = if typeof(Kind) == "table" and typeof(Kind.value) == "table" then Kind.value else nil
-		else
-			v2 = nil
-		end
-		local Text = if v2 then tostring(v2.sort_id) else nil
-		local Flag = false
-		local NoText = Text == nil
-		
-		if not NoText then
-			Flag = false
-			NoText = Text == ""
-		end
-		if not NoText then
-			local InputData = if typeof(Entry) == "table" then Entry.input_data else nil
-			local Kind = if typeof(InputData) == "table" then InputData.kind else nil
-			Flag = IsHomeSortDetailSortIncludedModule(Text, if typeof(Kind) == "table" and typeof(Kind.type) == "string" then Kind.type else nil) and Text == p1
-		end
-		if Flag then
-			return value, Entry
+	for _, Value in EntryOrder do
+		Entry = EntryMap[Value]
+		if matchesSort(Entry, p1) then
+			return Value, Entry
 		end
 	end
 	return nil
 end
 
 local function selectHomeSortDetailFeedEntry(InputData, p3, p4)
-	-- upvalues: findFeedEntry (copy)
+	-- upvalues: findFeedEntry (copy), readSortInputData (copy)
 	if typeof(InputData) ~= "table" then
 		return nil
 	end
@@ -130,18 +81,11 @@ local function selectHomeSortDetailFeedEntry(InputData, p3, p4)
 	if typeof(RobloxComponent) ~= "string" or RobloxComponent == "" then
 		return nil
 	end
-	local InputData1 = nil
-	if typeof(FeedEntry2) == "table" then
-		local InputData2 = FeedEntry2.input_data
-		local Kind = if typeof(InputData2) == "table" then InputData2.kind else nil
-		InputData1 = if typeof(Kind) == "table" and typeof(Kind.value) == "table" then Kind.value else nil
-	else
-		InputData1 = nil
-	end
-	return if InputData1 == nil then nil else {
+	local SortInputData = readSortInputData(FeedEntry2)
+	return if SortInputData == nil then nil else {
 		identifier = FeedEntry,
 		feedEntry = FeedEntry2,
-		inputData = InputData1,
+		inputData = SortInputData,
 		contentPools = InputData.content_pools or {}
 	}
 end
@@ -164,11 +108,15 @@ local function buildVerticalFeedInputData(p3)
 	return Copy
 end
 
-local _ = function(p3, p4)
+local function getHomeInputData(p3, p4)
 	-- upvalues: HomeConstantsModule (copy)
 	local InputData = p3.getInputData(HomeConstantsModule.ConfigKey, HomeConstantsModule.ContentIdentifier, p4)
 	
-	return if InputData == nil then p3.getInputData(HomeConstantsModule.ConfigKey, nil, p4) else InputData
+	if InputData == nil then
+		return p3.getInputData(HomeConstantsModule.ConfigKey, nil, p4)
+	else
+		return InputData
+	end
 end
 
 return function(p3, p4)

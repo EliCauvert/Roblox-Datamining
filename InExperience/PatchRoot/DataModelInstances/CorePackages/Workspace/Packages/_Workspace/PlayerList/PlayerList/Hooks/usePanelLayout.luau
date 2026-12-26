@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -22,17 +25,17 @@ return function(p1, p2: number, p3)
 	local Scale = UseTokensResult.Config.UI.Scale
 	local TopBarOffset = ReactModule.useContext(LayoutValuesContextModule).TopBarOffset or 0
 	local UseSignalStateResult: number = SignalsReactModule.useSignalState(PanelContentHeightStoreModule.getBodyContentHeight)
-	local ScaledHEADERHEIGHT = ConstantsModule.HEADER_HEIGHT * Scale
-	local ScaledCOLUMNHEADERHEIGHT = ConstantsModule.COLUMN_HEADER_HEIGHT * Scale
-	local ScaledPLATFORMROWHEIGHT = ConstantsModule.PLATFORM_ROW_HEIGHT * Scale
-	local ScaledROWPITCH = ConstantsModule.ROW_PITCH * Scale
-	local ScaledSTATCOLUMNWIDTH = ConstantsModule.STAT_COLUMN_WIDTH * Scale
-	local ScaledPEOPLEMINWIDTH = ConstantsModule.PEOPLE_MIN_WIDTH * Scale
+	local ScaledHeaderHeight = ConstantsModule.HEADER_HEIGHT * Scale
+	local ScaledColumnHeaderHeight = ConstantsModule.COLUMN_HEADER_HEIGHT * Scale
+	local ScaledPlatformRowHeight = ConstantsModule.PLATFORM_ROW_HEIGHT * Scale
+	local ScaledRowPitch = ConstantsModule.ROW_PITCH * Scale
+	local ScaledStatColumnWidth = ConstantsModule.STAT_COLUMN_WIDTH * Scale
+	local ScaledPeopleMinWidth = ConstantsModule.PEOPLE_MIN_WIDTH * Scale
 	local Size200: number = UseTokensResult.Size.Size_200
 	local UseScaledValueResult = UseScaledValueFunction(ConstantsModule.PANEL_SIZE_MIN_CAP)
 	local UseScaledValueResult1 = UseScaledValueFunction(ConstantsModule.PANEL_SIZE_MAX_CAP)
-	local MOBILEMAXSTATCOLUMNS = if p1 then ConstantsModule.MOBILE_MAX_STAT_COLUMNS else ConstantsModule.DESKTOP_MAX_STAT_COLUMNS
-	local NewScaledPEOPLEMINWIDTH = ScaledPEOPLEMINWIDTH + math.min(p2, MOBILEMAXSTATCOLUMNS) * ScaledSTATCOLUMNWIDTH
+	local MobileMaxStatColumns = if p1 then ConstantsModule.MOBILE_MAX_STAT_COLUMNS else ConstantsModule.DESKTOP_MAX_STAT_COLUMNS
+	local NewScaledPeopleMinWidth = ScaledPeopleMinWidth + math.min(p2, MobileMaxStatColumns) * ScaledStatColumnWidth
 	local X = nil
 	local Y = nil
 	
@@ -42,27 +45,27 @@ return function(p1, p2: number, p3)
 		X = MobilePanelSizeModule.X
 		Y = MobilePanelSizeModule.Y
 	else
-		X = if p3 then ConstantsModule.PLATFORM_PANEL_WIDTH * Scale else 2 * Size200 + NewScaledPEOPLEMINWIDTH
-		local NewScaledHEADERHEIGHT = ScaledHEADERHEIGHT + ConstantsModule.PANEL_HEADER_DIVIDER_HEIGHT * Scale
+		X = if p3 then ConstantsModule.PLATFORM_PANEL_WIDTH * Scale else 2 * Size200 + NewScaledPeopleMinWidth
+		local NewScaledHeaderHeight = ScaledHeaderHeight + ConstantsModule.PANEL_HEADER_DIVIDER_HEIGHT * Scale
 		
 		if FFlagPlayerListReskinModule and p3 then
-			NewScaledHEADERHEIGHT += ConstantsModule.PANEL_TABS_HEIGHT * Scale
+			NewScaledHeaderHeight += ConstantsModule.PANEL_TABS_HEIGHT * Scale
 		end
-		local NewNewScaledHEADERHEIGHT = NewScaledHEADERHEIGHT + UseSignalStateResult
-		local NewScaledCOLUMNHEADERHEIGHT = ScaledCOLUMNHEADERHEIGHT + ConstantsModule.DESKTOP_MIN_VISIBLE_ROWS * ScaledROWPITCH
+		local NewNewScaledHeaderHeight = NewScaledHeaderHeight + UseSignalStateResult
+		local NewScaledColumnHeaderHeight = ScaledColumnHeaderHeight + ConstantsModule.DESKTOP_MIN_VISIBLE_ROWS * ScaledRowPitch
 		
 		if FFlagPlayerListFixPlatformLeaderboardSizingModule and p3 then
-			NewScaledCOLUMNHEADERHEIGHT = math.max(NewScaledCOLUMNHEADERHEIGHT, ConstantsModule.PLATFORM_BODY_MIN_HEIGHT * Scale)
+			NewScaledColumnHeaderHeight = math.max(NewScaledColumnHeaderHeight, ConstantsModule.PLATFORM_BODY_MIN_HEIGHT * Scale)
 		end
-		Y = ComputeDesktopPanelHeightModule(UseViewportSizeModuleResult.Y, NewNewScaledHEADERHEIGHT, NewScaledHEADERHEIGHT + NewScaledCOLUMNHEADERHEIGHT)
+		Y = ComputeDesktopPanelHeightModule(UseViewportSizeModuleResult.Y, NewNewScaledHeaderHeight, NewScaledHeaderHeight + NewScaledColumnHeaderHeight)
 	end
 	return {
 		panelWidth = X,
 		panelHeight = Y,
-		headerHeight = ScaledHEADERHEIGHT,
-		columnHeaderHeight = ScaledCOLUMNHEADERHEIGHT,
-		rowHeight = ScaledPLATFORMROWHEIGHT,
-		statWidth = ScaledSTATCOLUMNWIDTH,
-		maxStatColumns = MOBILEMAXSTATCOLUMNS
+		headerHeight = ScaledHeaderHeight,
+		columnHeaderHeight = ScaledColumnHeaderHeight,
+		rowHeight = ScaledPlatformRowHeight,
+		statWidth = ScaledStatColumnWidth,
+		maxStatColumns = MobileMaxStatColumns
 	}
 end

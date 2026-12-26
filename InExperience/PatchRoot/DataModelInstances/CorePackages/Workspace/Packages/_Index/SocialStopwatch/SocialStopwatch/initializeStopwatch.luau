@@ -1,4 +1,7 @@
-﻿local SocialStopwatch = script:FindFirstAncestor("SocialStopwatch")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local SocialStopwatch = script:FindFirstAncestor("SocialStopwatch")
 local Parent = SocialStopwatch.Parent
 local HttpService = game:GetService("HttpService")
 local TimersFunction = require(Parent.SocialLuaAnalytics).Analytics.Timing.Timers
@@ -51,10 +54,10 @@ return function()
 		end
 	end
 	
-	local v1 = "Get"
+	local Str = "Get"
 	
 	local function Get(Key)
-		-- upvalues: EventRegisterModule (upval), StartResults (ref), Default (copy), StopwatchTelemetryConfigModule (upval), v1 (copy), EventModesModule (upval), TimersResult (copy)
+		-- upvalues: EventRegisterModule (upval), StartResults (ref), Default (copy), StopwatchTelemetryConfigModule (upval), Str (copy), EventModesModule (upval), TimersResult (copy)
 		local EventRegisterModuleEntry = EventRegisterModule[Key]
 		
 		if not EventRegisterModuleEntry then
@@ -63,10 +66,10 @@ return function()
 		local StartResult = StartResults[Key]
 		
 		if not StartResult then
-			Default:logRobloxTelemetryEvent(StopwatchTelemetryConfigModule, { Enum.TelemetryStandardizedField.AddOsInfo }, { count = 1, eventName = `FailedOn{v1}{Key}` })
+			Default:logRobloxTelemetryEvent(StopwatchTelemetryConfigModule, { Enum.TelemetryStandardizedField.AddOsInfo }, { count = 1, eventName = `FailedOn{Str}{Key}` })
 			
 			if EventRegisterModuleEntry.mode == EventModesModule.Strict then
-				error(`Cannot {v1} an event that has not been started: {Key}`)
+				error(`Cannot {Str} an event that has not been started: {Key}`)
 			end
 		end
 		return if StartResult and TimersResult.getStartTimestamp(StartResult) then {
@@ -76,10 +79,10 @@ return function()
 		} else nil
 	end
 	
-	local v2 = "Stop"
+	local Str1 = "Stop"
 	
 	local function v17(Key)
-		-- upvalues: EventRegisterModule (upval), StartResults (ref), Default (copy), StopwatchTelemetryConfigModule (upval), v2 (copy), EventModesModule (upval), TimersResult (copy)
+		-- upvalues: EventRegisterModule (upval), StartResults (ref), Default (copy), StopwatchTelemetryConfigModule (upval), Str1 (copy), EventModesModule (upval), TimersResult (copy)
 		local EventRegisterModuleEntry = EventRegisterModule[Key]
 		
 		if not EventRegisterModuleEntry then
@@ -88,10 +91,10 @@ return function()
 		local StartResult = StartResults[Key]
 		
 		if not StartResult then
-			Default:logRobloxTelemetryEvent(StopwatchTelemetryConfigModule, { Enum.TelemetryStandardizedField.AddOsInfo }, { count = 1, eventName = `FailedOn{v2}{Key}` })
+			Default:logRobloxTelemetryEvent(StopwatchTelemetryConfigModule, { Enum.TelemetryStandardizedField.AddOsInfo }, { count = 1, eventName = `FailedOn{Str1}{Key}` })
 			
 			if EventRegisterModuleEntry.mode == EventModesModule.Strict then
-				error(`Cannot {v2} an event that has not been started: {Key}`)
+				error(`Cannot {Str1} an event that has not been started: {Key}`)
 			end
 		end
 		return if StartResult and TimersResult.getStartTimestamp(StartResult) then {

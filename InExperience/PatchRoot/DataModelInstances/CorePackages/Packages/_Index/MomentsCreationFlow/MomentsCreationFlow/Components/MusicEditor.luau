@@ -1,4 +1,7 @@
-﻿local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
 local Parent = MomentsCreationFlow.Parent
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -15,8 +18,9 @@ local UseMusicEditorControllerModule = require(MomentsCreationFlow.Hooks.useMusi
 local UseToggleStateFunction = MomentsCommonModule.Hooks.useToggleState
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local CreationFlowContextModule = require(MomentsCreationFlow.Context.CreationFlowContext)
+local ConstantsModule = require(MomentsCreationFlow.Constants)
 local CreationFlowLocalizationModule = require(MomentsCreationFlow.Enums.CreationFlowLocalization)
-local SegmentSelectorWidth = require(MomentsCreationFlow.Constants).AudioWaveform.SegmentSelectorWidth
+local SegmentSelectorWidth = ConstantsModule.AudioWaveform.SegmentSelectorWidth
 local _UDim2 = UDim2.new(0, 48, 1, 0)
 
 return function(p1)

@@ -1,18 +1,21 @@
-﻿local GetFFlagSoundTelemetryOsClockModule = require(game:GetService("CoreGui").RobloxGui.Modules.Flags.GetFFlagSoundTelemetryOsClock)
-local PlayingSoundsModule = {}
-PlayingSoundsModule.__index = PlayingSoundsModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
 
-function PlayingSoundsModule.new(AggregatedData)
-	-- upvalues: PlayingSoundsModule (copy)
-	local t = {}
-	setmetatable(t, PlayingSoundsModule)
-	t.aggregatedData = AggregatedData
-	t.sounds = {}
+local GetFFlagSoundTelemetryOsClockModule = require(game:GetService("CoreGui").RobloxGui.Modules.Flags.GetFFlagSoundTelemetryOsClock)
+local Module = {}
+Module.__index = Module
+
+function Module.new(AggregatedData)
+	-- upvalues: Module (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T.aggregatedData = AggregatedData
+	T.sounds = {}
 	
-	return t
+	return T
 end
 
-function PlayingSoundsModule:addSound(p1, p2)
+function Module:addSound(p1, p2)
 	-- upvalues: GetFFlagSoundTelemetryOsClockModule (copy)
 	local Sound = self.sounds[p1]
 	
@@ -40,7 +43,7 @@ function PlayingSoundsModule:addSound(p1, p2)
 	end
 end
 
-function PlayingSoundsModule:removeSound(p1, p2)
+function Module:removeSound(p1, p2)
 	-- upvalues: GetFFlagSoundTelemetryOsClockModule (copy)
 	local Sound = self.sounds[p1]
 	
@@ -59,16 +62,14 @@ function PlayingSoundsModule:removeSound(p1, p2)
 	end
 end
 
-function PlayingSoundsModule:loopSound(p1, Key)
+function Module:loopSound(p1, Key)
 	local Sound = self.sounds[p1]
 	
 	if Sound ~= nil and Sound.instances[Key] ~= nil then
 		local Instances = Sound.instances
 		Instances[Key] += 1
 		Sound.maxLoopCount = math.max(Sound.maxLoopCount, Sound.instances[Key])
-		
-		return
 	end
 end
 
-return PlayingSoundsModule
+return Module

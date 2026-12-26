@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 19.3ms ]]
+
+local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local PromiseModule = require(Parent.Promise)
 local InstanceofFunction = LuauPolyfillModule.instanceof
@@ -12,7 +15,7 @@ local v1 = nil
 local Callback = nil
 local isObservableClass = nil
 
-local function _(p1): boolean
+local function isCallable(p1): boolean
 	if typeof(p1) == "function" then
 		return true
 	end
@@ -28,75 +31,76 @@ local function _(p1): boolean
 	return false
 end
 
-local _ = function(): boolean
+local function hasSymbols(): boolean --[[ Line: 45 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: SymbolFunction (copy)
 	return typeof(SymbolFunction) == "table" and typeof(getmetatable(SymbolFunction).__call) == "function"
 end
 
-local _ = function(p1)
-	-- upvalues: SymbolFunction (copy), Boolean (copy)
-	return typeof(SymbolFunction) == "table" and typeof(getmetatable(SymbolFunction).__call) == "function" and Boolean.toJSBoolean(SymbolFunction[p1])
+local function hasSymbol(Str) --[[ Line: 50 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: SymbolFunction (copy), Boolean (copy), hasSymbols (copy)
+	return hasSymbols() and Boolean.toJSBoolean(SymbolFunction[Str])
 end
 
-local _ = function(Text)
+local function getSymbol(Text) --[[ Line: 54 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: SymbolFunction (copy), Boolean (copy)
 	local JSBoolean = typeof(SymbolFunction) == "table" and (typeof(getmetatable(SymbolFunction).__call) == "function" and Boolean.toJSBoolean(SymbolFunction[Text]))
 	
 	return if JSBoolean then SymbolFunction[Text] else "@@" .. Text
 end
 
-if typeof(SymbolFunction) == "table" and typeof(getmetatable(SymbolFunction).__call) == "function" and (typeof(SymbolFunction) ~= "table" or typeof(getmetatable(SymbolFunction).__call) ~= "function" or not Boolean.toJSBoolean(SymbolFunction.observable)) then
+if hasSymbols() and (typeof(SymbolFunction) ~= "table" or typeof(getmetatable(SymbolFunction).__call) ~= "function" or not Boolean.toJSBoolean(SymbolFunction.observable)) then
 	SymbolFunction.observable = SymbolFunction("observable")
 end
-if typeof(SymbolFunction) == "table" and typeof(getmetatable(SymbolFunction).__call) == "function" and Boolean.toJSBoolean(SymbolFunction.iterator) then
+if hasSymbol("iterator") then
 	local _ = SymbolFunction.iterator
 end
-local JSBoolean = typeof(SymbolFunction) == "table" and (typeof(getmetatable(SymbolFunction).__call) == "function" and Boolean.toJSBoolean(SymbolFunction.observable))
-local Observable = if JSBoolean then SymbolFunction.observable else "@@observable"
-local JSBoolean1 = typeof(SymbolFunction) == "table" and (typeof(getmetatable(SymbolFunction).__call) == "function" and Boolean.toJSBoolean(SymbolFunction.species))
-local Species = if JSBoolean1 then SymbolFunction.species else "@@species"
+local Observable = getSymbol("observable")
+local Species = getSymbol("species")
 
-local function getMethod(p1, p2)
+local function getMethod(Cleanup, Observable) --[[ Line: 72 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: Error1 (copy)
-	local v2 = p1[p2]
-	local Flag = nil
+	local CleanupEntry = Cleanup[Observable]
 	
-	if v2 == nil then
+	if CleanupEntry == nil then
 		return nil
 	end
-	repeat
-		if typeof(v2) == "function" then
-			Flag = true
-			break
-		end
-		if typeof(v2) == "table" then
-			local Meta = getmetatable(v2)
+	local Flag = nil
+	if typeof(CleanupEntry) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
+		if typeof(CleanupEntry) == "table" then
+			local Meta = getmetatable(CleanupEntry)
 			
 			if Meta and rawget(Meta, "__call") then
 				Flag = true
-				break
-			end
-			if v2._isMockFunction then
+			elseif CleanupEntry._isMockFunction then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
+		else
+			Flag1 = true
 		end
-		Flag = false
-	until true
-	if not Flag then
-		error(Error1.new(tostring(v2) .. " is not a function"))
+		if Flag1 then
+			Flag = false
+		end
 	end
-	return v2
+	if not Flag then
+		error(Error1.new(tostring(CleanupEntry) .. " is not a function"))
+	end
+	return CleanupEntry
 end
 
-local _ = function(p1)
+local function getSpecies(p1) --[[ Line: 86 | Recovered 5 calls inlined by the compiler ]]
 	-- upvalues: Species (copy), Module (ref)
 	local v2 = p1[Species]
 	
 	return if v2 == nil then Module else v2
 end
 
-local _ = function(p1)
+local function isObservable(p1)
 	-- upvalues: InstanceofFunction (copy), Module (ref)
 	return InstanceofFunction(p1, Module)
 end
@@ -107,8 +111,6 @@ HostReportError = setmetatable({}, {
 		-- upvalues: HostReportError (ref), SetTimeoutFunction (copy)
 		if HostReportError.log then
 			HostReportError:log(p1)
-			
-			return
 		else
 			SetTimeoutFunction(function()
 				-- upvalues: p1 (copy)
@@ -118,7 +120,7 @@ HostReportError = setmetatable({}, {
 	end
 })
 
-local _ = function(p1)
+local function enqueue(p1)
 	-- upvalues: PromiseModule (copy), HostReportError (ref)
 	PromiseModule.delay(0):doneCall(function()
 		-- upvalues: p1 (copy), HostReportError (upval)
@@ -130,79 +132,53 @@ local _ = function(p1)
 end
 
 local function cleanupSubscription(p1)
-	-- upvalues: Error1 (copy), HostReportError (ref)
+	-- upvalues: Error1 (copy), HostReportError (ref), getMethod (copy)
 	local Cleanup = p1._cleanup
 	
 	if Cleanup == nil then return end
 	p1._cleanup = nil
 	
 	if not Cleanup then return end
-	local v2 = true
-	local v3 = nil
+	local Enabled = true
+	local v2 = nil
 	local Flag = nil
-	repeat
-		if typeof(Cleanup) == "function" then
-			Flag = true
-			break
-		end
+	
+	if typeof(Cleanup) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
 		if typeof(Cleanup) == "table" then
 			local Meta = getmetatable(Cleanup)
 			
 			if Meta and rawget(Meta, "__call") then
 				Flag = true
-				break
-			end
-			if Cleanup._isMockFunction then
+			elseif Cleanup._isMockFunction then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
-		end
-		Flag = false
-	until true
-	if Flag then
-		v2, v37 = pcall(Cleanup)
-	else
-		local Unsubscribe = Cleanup.unsubscribe
-		local Flag1 = nil
-		local v4 = nil
-		
-		if Unsubscribe == nil then
-			v4 = nil
 		else
-			repeat
-				if typeof(Unsubscribe) == "function" then
-					Flag1 = true
-					break
-				end
-				if typeof(Unsubscribe) == "table" then
-					local Meta = getmetatable(Unsubscribe)
-					
-					if Meta and rawget(Meta, "__call") then
-						Flag1 = true
-						break
-					end
-					if Unsubscribe._isMockFunction then
-						Flag1 = true
-						break
-					end
-				end
-				Flag1 = false
-			until true
-			if not Flag1 then
-				error(Error1.new(tostring(Unsubscribe) .. " is not a function"))
-			end
-			v4 = Unsubscribe
+			Flag1 = true
 		end
-		if v4 then
-			v2, v37 = pcall(v4, Cleanup)
+		if Flag1 then
+			Flag = false
 		end
 	end
-	if not v2 then
-		HostReportError(v3)
+	if Flag then
+		Enabled, v36 = pcall(Cleanup)
+	else
+		local Unsubscribe = getMethod(Cleanup, "unsubscribe")
+		if Unsubscribe then
+			Enabled, v36 = pcall(Unsubscribe, Cleanup)
+		end
+	end
+	if not Enabled then
+		HostReportError(v2)
 	end
 end
 
-local _ = function(p1)
+local function closeSubscription(p1) --[[ Line: 153 | Recovered 3 calls inlined by the compiler ]]
 	p1._observer = nil
 	p1._queue = nil
 	p1._state = "closed"
@@ -224,7 +200,7 @@ local function flushSubscription(p1)
 end
 
 Callback = function(p2, Type, p3)
-	-- upvalues: getMethod (copy), HostReportError (ref), cleanupSubscription (copy)
+	-- upvalues: getMethod (copy), HostReportError (ref), cleanupSubscription (copy), closeSubscription (copy)
 	p2._state = "running"
 	local Observer = p2._observer
 	local v2 = nil
@@ -237,25 +213,21 @@ Callback = function(p2, Type, p3)
 	end
 	if Type == "next" then
 		if Result then
-			Success, v46 = pcall(Result, Observer, p3)
+			Success, v43 = pcall(Result, Observer, p3)
 		end
 	elseif Type == "error" then
-		p2._observer = nil
-		p2._queue = nil
-		p2._state = "closed"
+		closeSubscription(p2)
 		
 		if Result then
-			Success, v46 = pcall(Result, Observer, p3)
+			Success, v43 = pcall(Result, Observer, p3)
 		else
 			HostReportError(p3)
 		end
 	elseif Type == "complete" then
-		p2._observer = nil
-		p2._queue = nil
-		p2._state = "closed"
+		closeSubscription(p2)
 		
 		if Result then
-			Success, v46 = pcall(Result, Observer, p3)
+			Success, v43 = pcall(Result, Observer, p3)
 		end
 	end
 	if not Success then
@@ -271,31 +243,29 @@ Callback = function(p2, Type, p3)
 	end
 end
 
-local function onNotify(Subscription, p2, Value)
+local function onNotify(Subscription, Str, Value)
 	-- upvalues: flushSubscription (copy), PromiseModule (copy), HostReportError (ref), Callback (ref)
 	if Subscription._state == "closed" then return end
 	if Subscription._state == "buffering" then
 		assert(Subscription._queue, "observable subscription queue nil during onNotify")
-		table.insert(Subscription._queue, { type = p2, value = Value })
+		table.insert(Subscription._queue, { type = Str, value = Value })
 		
 		return
 	end
 	if Subscription._state == "ready" then
-		Callback(Subscription, p2, Value)
-		
-		return
+		Callback(Subscription, Str, Value)
 	else
 		Subscription._state = "buffering"
-		Subscription._queue = { { type = p2, value = Value } }
+		Subscription._queue = { { type = Str, value = Value } }
 		
-		local function v49()
+		local function v46()
 			-- upvalues: flushSubscription (upval), Subscription (copy)
 			return flushSubscription(Subscription)
 		end
 		
 		PromiseModule.delay(0):doneCall(function()
-			-- upvalues: v49 (copy), HostReportError (upval)
-			xpcall(v49, function(Err)
+			-- upvalues: v46 (copy), HostReportError (upval)
+			xpcall(v46, function(Err)
 				-- upvalues: HostReportError (upval)
 				HostReportError(Err)
 			end)
@@ -303,47 +273,45 @@ local function onNotify(Subscription, p2, Value)
 	end
 end
 
-local t = {}
+local T = {}
 
-function t.__index(p2, p3)
-	-- upvalues: t (copy)
-	return if p3 == "closed" then p2._state == "closed" elseif rawget(p2, p3) then rawget(p2, p3) elseif rawget(t, p3) then rawget(t, p3) else nil
+function T.__index(p2, p3)
+	-- upvalues: T (copy)
+	return if p3 == "closed" then p2._state == "closed" elseif rawget(p2, p3) then rawget(p2, p3) elseif rawget(T, p3) then rawget(T, p3) else nil
 end
 
-function t.__newindex(p2, p3, p4)
+function T.__newindex(p2, p3, p4)
 	if p3 == "closed" then
 		error("setting getter-only property 'closed'")
 	end
 	rawset(p2, p3, p4)
 end
 
-function t.new(_observer, Subscriber)
-	-- upvalues: t (copy), v1 (ref)
-	local self = setmetatable({}, t)
-	self._cleanup = nil
-	self._observer = _observer
-	self._queue = nil
-	self._state = "initializing"
-	local NewResult = v1.new(self)
+function T.new(_observer, Subscriber)
+	-- upvalues: T (copy), v1 (ref)
+	local Meta = setmetatable({}, T)
+	Meta._cleanup = nil
+	Meta._observer = _observer
+	Meta._queue = nil
+	Meta._state = "initializing"
+	local NewResult = v1.new(Meta)
 	local Success, Result = pcall(Subscriber, NewResult)
 	
 	if Success then
-		self._cleanup = Result
+		Meta._cleanup = Result
 	else
 		NewResult:error(Result)
 	end
-	if self._state == "initializing" then
-		self._state = "ready"
+	if Meta._state == "initializing" then
+		Meta._state = "ready"
 	end
-	return self
+	return Meta
 end
 
-function t:unsubscribe()
-	-- upvalues: cleanupSubscription (copy)
+function T:unsubscribe()
+	-- upvalues: cleanupSubscription (copy), closeSubscription (copy)
 	if self._state ~= "closed" then
-		self._observer = nil
-		self._queue = nil
-		self._state = "closed"
+		closeSubscription(self)
 		cleanupSubscription(self)
 	end
 end
@@ -393,25 +361,28 @@ end
 function Module.new(_subscriber)
 	-- upvalues: Module (ref)
 	local Flag = nil
-	repeat
-		if typeof(_subscriber) == "function" then
-			Flag = true
-			break
-		end
+	if typeof(_subscriber) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
 		if typeof(_subscriber) == "table" then
 			local Meta = getmetatable(_subscriber)
 			
 			if Meta and rawget(Meta, "__call") then
 				Flag = true
-				break
-			end
-			if _subscriber._isMockFunction then
+			elseif _subscriber._isMockFunction then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
+		else
+			Flag1 = true
 		end
-		Flag = false
-	until true
+		if Flag1 then
+			Flag = false
+		end
+	end
 	if not Flag then
 		error("Observable initializer must be a function")
 	end
@@ -419,7 +390,7 @@ function Module.new(_subscriber)
 end
 
 function Module:subscribe(Observer, p2, Complete)
-	-- upvalues: t (copy)
+	-- upvalues: T (copy)
 	if typeof(Observer) ~= "table" or Observer == nil then
 		Observer = {
 			start = nil,
@@ -428,33 +399,36 @@ function Module:subscribe(Observer, p2, Complete)
 			complete = Complete
 		}
 	end
-	return (t.new(Observer, self._subscriber))
+	return (T.new(Observer, self._subscriber))
 end
 
-function Module.forEach(p2, p3)
+function Module.forEach(SubscribeResults, p2)
 	-- upvalues: PromiseModule (copy), Error1 (copy)
 	return PromiseModule.new(function(Callback1, Callback: (any) -> ())
-		-- upvalues: p3 (copy), Error1 (upval), p2 (copy)
+		-- upvalues: p2 (copy), Error1 (upval), SubscribeResults (copy)
 		local Flag = nil
-		repeat
-			if typeof(p3) == "function" then
-				Flag = true
-				break
-			end
-			if typeof(p3) == "table" then
-				local Meta = getmetatable(p3)
+		if typeof(p2) == "function" then
+			Flag = true
+		else
+			local Flag1 = false
+			
+			if typeof(p2) == "table" then
+				local Meta = getmetatable(p2)
 				
 				if Meta and rawget(Meta, "__call") then
 					Flag = true
-					break
-				end
-				if p3._isMockFunction then
+				elseif p2._isMockFunction then
 					Flag = true
-					break
+				else
+					Flag1 = true
 				end
+			else
+				Flag1 = true
 			end
-			Flag = false
-		until true
+			if Flag1 then
+				Flag = false
+			end
+		end
 		if Flag then
 			local SubscribeResult = nil
 			
@@ -464,250 +438,244 @@ function Module.forEach(p2, p3)
 				Callback1()
 			end
 			
-			SubscribeResult = p2:subscribe({
-				next = function(_, p4)
-					-- upvalues: p3 (upval), done (copy), Callback (copy), SubscribeResult (ref)
-					local Success, Result = pcall(p3, p4, done)
+			SubscribeResult = SubscribeResults:subscribe({
+				next = function(_, p3)
+					-- upvalues: p2 (upval), done (copy), Callback (copy), SubscribeResult (ref)
+					local Success, Result = pcall(p2, p3, done)
 					
 					if not Success then
 						Callback(Result)
 						SubscribeResult:unsubscribe()
 					end
 				end,
-				error = function(_, p4)
+				error = function(_, p3)
 					-- upvalues: Callback (copy)
-					Callback(p4)
+					Callback(p3)
 				end,
 				complete = function(_)
 					-- upvalues: Callback1 (copy)
 					Callback1()
 				end
 			})
-			
-			return
 		else
-			Callback(Error1.new(tostring(p3) .. " is not a function"))
+			Callback(Error1.new(tostring(p2) .. " is not a function"))
 		end
 	end)
 end
 
-function Module:map(p2)
-	-- upvalues: Error1 (copy), Species (copy), Module (ref)
+function Module.map(p2, p3)
+	-- upvalues: Error1 (copy), Species (copy), Module (ref), getSpecies (copy)
 	local Flag = nil
-	repeat
-		if typeof(p2) == "function" then
-			Flag = true
-			break
-		end
-		if typeof(p2) == "table" then
-			local Meta = getmetatable(p2)
+	if typeof(p3) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
+		if typeof(p3) == "table" then
+			local Meta = getmetatable(p3)
 			
 			if Meta and rawget(Meta, "__call") then
 				Flag = true
-				break
-			end
-			if p2._isMockFunction then
+			elseif p3._isMockFunction then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
+		else
+			Flag1 = true
 		end
-		Flag = false
-	until true
-	if not Flag then
-		error(Error1.new(tostring(p2) .. " is not a function"))
+		if Flag1 then
+			Flag = false
+		end
 	end
-	local v2 = self[Species]
-	
-	return (if v2 == nil then Module else v2).new(function(p3)
-		-- upvalues: self (copy), p2 (copy)
-		return self:subscribe({
-			next = function(_, p4)
-				-- upvalues: p2 (upval), p3 (copy)
-				local Success, Result = pcall(p2, p4)
+	if not Flag then
+		error(Error1.new(tostring(p3) .. " is not a function"))
+	end
+	return getSpecies(p2).new(function(p4)
+		-- upvalues: p2 (copy), p3 (copy)
+		return p2:subscribe({
+			next = function(_, p5)
+				-- upvalues: p3 (upval), p4 (copy)
+				local Success, Result = pcall(p3, p5)
 				
 				if Success then
-					p3:next(Result)
-					
-					return
+					p4:next(Result)
 				else
-					p3:error(Result)
+					p4:error(Result)
 				end
 			end,
-			error = function(_, p4)
-				-- upvalues: p3 (copy)
-				p3:error(p4)
+			error = function(_, p5)
+				-- upvalues: p4 (copy)
+				p4:error(p5)
 			end,
 			complete = function(_)
-				-- upvalues: p3 (copy)
-				p3:complete()
+				-- upvalues: p4 (copy)
+				p4:complete()
 			end
 		})
 	end)
 end
 
-function Module:filter(p2)
-	-- upvalues: Error1 (copy), Species (copy), Module (ref), Boolean (copy)
+function Module.filter(p2, p3)
+	-- upvalues: Error1 (copy), Species (copy), Module (ref), Boolean (copy), getSpecies (copy)
 	local Flag = nil
-	repeat
-		if typeof(p2) == "function" then
-			Flag = true
-			break
-		end
-		if typeof(p2) == "table" then
-			local Meta = getmetatable(p2)
+	if typeof(p3) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
+		if typeof(p3) == "table" then
+			local Meta = getmetatable(p3)
 			
 			if Meta and rawget(Meta, "__call") then
 				Flag = true
-				break
-			end
-			if p2._isMockFunction then
+			elseif p3._isMockFunction then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
+		else
+			Flag1 = true
 		end
-		Flag = false
-	until true
-	if not Flag then
-		error(Error1.new(tostring(p2) .. " is not a function"))
+		if Flag1 then
+			Flag = false
+		end
 	end
-	local v2 = self[Species]
-	
-	return (if v2 == nil then Module else v2).new(function(p3)
-		-- upvalues: self (copy), p2 (copy), Boolean (upval)
-		return self:subscribe({
-			next = function(_, p4)
-				-- upvalues: p2 (upval), p3 (copy), Boolean (upval)
-				local Success, Result = xpcall(p2, function(Err)
-					-- upvalues: p3 (upval)
-					p3:error(Err)
-				end, p4)
+	if not Flag then
+		error(Error1.new(tostring(p3) .. " is not a function"))
+	end
+	return getSpecies(p2).new(function(p4)
+		-- upvalues: p2 (copy), p3 (copy), Boolean (upval)
+		return p2:subscribe({
+			next = function(_, p5)
+				-- upvalues: p3 (upval), p4 (copy), Boolean (upval)
+				local Success, Result = xpcall(p3, function(Err)
+					-- upvalues: p4 (upval)
+					p4:error(Err)
+				end, p5)
 				
 				if Success and not Boolean.toJSBoolean(Result) then return end
 				if Success then
-					p3:next(p4)
-					
-					return
+					p4:next(p5)
 				end
 			end,
-			error = function(_, p4)
-				-- upvalues: p3 (copy)
-				p3:error(p4)
+			error = function(_, p5)
+				-- upvalues: p4 (copy)
+				p4:error(p5)
 			end,
 			complete = function(_)
-				-- upvalues: p3 (copy)
-				p3:complete()
+				-- upvalues: p4 (copy)
+				p4:complete()
 			end
 		})
 	end)
 end
 
-function Module:reduce(p2, ...)
-	-- upvalues: Error1 (copy), Species (copy), Module (ref)
-	local list = { p2, ... }
+function Module.reduce(p2, p3, ...)
+	-- upvalues: Error1 (copy), Species (copy), Module (ref), getSpecies (copy)
+	local List = { p3, ... }
 	local Flag = nil
-	repeat
-		if typeof(p2) == "function" then
-			Flag = true
-			break
-		end
-		if typeof(p2) == "table" then
-			local Meta = getmetatable(p2)
+	
+	if typeof(p3) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
+		if typeof(p3) == "table" then
+			local Meta = getmetatable(p3)
 			
 			if Meta and rawget(Meta, "__call") then
 				Flag = true
-				break
-			end
-			if p2._isMockFunction then
+			elseif p3._isMockFunction then
 				Flag = true
-				break
-			end
-		end
-		Flag = false
-	until true
-	if not Flag then
-		error(Error1.new(tostring(p2) .. " is not a function"))
-	end
-	local v2 = self[Species]
-	local Module1 = if v2 == nil then Module else v2
-	local v3 = #list > 1
-	local Flag1 = false
-	local Entry = list[2]
-	
-	return Module1.new(function(p3)
-		-- upvalues: self (copy), Flag1 (ref), v3 (copy), Entry (ref), p2 (copy), Error1 (upval)
-		return self:subscribe({
-			next = function(_, p4)
-				-- upvalues: Flag1 (upval), v3 (upval), Entry (upval), p2 (upval), p3 (copy)
-				local NoFlag = not Flag1
+			else
 				Flag1 = true
+			end
+		else
+			Flag1 = true
+		end
+		if Flag1 then
+			Flag = false
+		end
+	end
+	if not Flag then
+		error(Error1.new(tostring(p3) .. " is not a function"))
+	end
+	local Species1 = getSpecies(p2)
+	local Enabled = #List > 1
+	local Flag2 = false
+	local Item = List[2]
+	
+	return Species1.new(function(p4)
+		-- upvalues: p2 (copy), Flag2 (ref), Enabled (copy), Item (ref), p3 (copy), Error1 (upval)
+		return p2:subscribe({
+			next = function(_, p5)
+				-- upvalues: Flag2 (upval), Enabled (upval), Item (upval), p3 (upval), p4 (copy)
+				local NoFlag = not Flag2
+				Flag2 = true
 				
-				if NoFlag and not v3 then
-					Entry = p4
-					
-					return
+				if NoFlag and not Enabled then
+					Item = p5
 				else
-					local _, Result = xpcall(p2, function(Err)
-						-- upvalues: p3 (upval)
-						p3:error(Err)
-					end, Entry, p4)
-					Entry = Result
+					local _, Result = xpcall(p3, function(Err)
+						-- upvalues: p4 (upval)
+						p4:error(Err)
+					end, Item, p5)
+					Item = Result
 				end
 			end,
-			error = function(_, p4)
-				-- upvalues: p3 (copy)
-				p3:error(p4)
+			error = function(_, p5)
+				-- upvalues: p4 (copy)
+				p4:error(p5)
 			end,
 			complete = function(_)
-				-- upvalues: Flag1 (upval), v3 (upval), p3 (copy), Error1 (upval), Entry (upval)
-				if not Flag1 and not v3 then
-					p3:error(Error1.new("Cannot reduce an empty sequence"))
+				-- upvalues: Flag2 (upval), Enabled (upval), p4 (copy), Error1 (upval), Item (upval)
+				if not Flag2 and not Enabled then
+					p4:error(Error1.new("Cannot reduce an empty sequence"))
 				end
-				p3:next(Entry)
-				p3:complete()
+				p4:next(Item)
+				p4:complete()
 			end
 		})
 	end)
 end
 
-function Module:concat(...)
-	-- upvalues: Species (copy), Module (ref), Boolean (copy)
-	local list = { ... }
-	local v2 = self[Species]
-	local Module1 = if v2 == nil then Module else v2
+function Module.concat(p2, ...)
+	-- upvalues: Species (copy), Module (ref), Boolean (copy), getSpecies (copy)
+	local List = { ... }
+	local Species1 = getSpecies(p2)
 	
-	return Module1.new(function(p2)
-		-- upvalues: list (copy), Module1 (copy), self (copy), Boolean (upval)
+	return Species1.new(function(p3)
+		-- upvalues: List (copy), Species1 (copy), p2 (copy), Boolean (upval)
 		local SubscribeResult = nil
 		local Count = 1
 		
 		local function startNext(FromResult)
-			-- upvalues: SubscribeResult (ref), p2 (copy), Count (ref), list (upval), startNext (copy), Module1 (upval)
+			-- upvalues: SubscribeResult (ref), p3 (copy), Count (ref), List (upval), startNext (copy), Species1 (upval)
 			SubscribeResult = FromResult:subscribe({
-				next = function(_, p3)
-					-- upvalues: p2 (upval)
-					p2:next(p3)
+				next = function(_, p4)
+					-- upvalues: p3 (upval)
+					p3:next(p4)
 				end,
-				error = function(_, p3)
-					-- upvalues: p2 (upval)
-					p2:error(p3)
+				error = function(_, p4)
+					-- upvalues: p3 (upval)
+					p3:error(p4)
 				end,
 				complete = function(_)
-					-- upvalues: Count (upval), list (upval), SubscribeResult (upval), p2 (upval), startNext (upval), Module1 (upval)
-					if Count == #list + 1 then
+					-- upvalues: Count (upval), List (upval), SubscribeResult (upval), p3 (upval), startNext (upval), Species1 (upval)
+					if Count == #List + 1 then
 						SubscribeResult = nil
-						p2:complete()
-						
-						return
+						p3:complete()
 					else
 						local Count1: number = Count
 						Count += 1
-						startNext(Module1.from(list[Count1]))
+						startNext(Species1.from(List[Count1]))
 					end
 				end
 			})
 		end
 		
-		startNext(self)
+		startNext(p2)
 		
 		return function()
 			-- upvalues: Boolean (upval), SubscribeResult (ref)
@@ -719,75 +687,78 @@ function Module:concat(...)
 	end)
 end
 
-function Module:flatMap(p2)
-	-- upvalues: Error1 (copy), Species (copy), Module (ref), Boolean (copy), Array (copy)
+function Module.flatMap(p2, p3)
+	-- upvalues: Error1 (copy), Species (copy), Module (ref), Boolean (copy), Array (copy), getSpecies (copy)
 	local CompleteIfDone = nil
 	local Flag = nil
-	repeat
-		if typeof(p2) == "function" then
-			Flag = true
-			break
-		end
-		if typeof(p2) == "table" then
-			local Meta = getmetatable(p2)
+	
+	if typeof(p3) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
+		if typeof(p3) == "table" then
+			local Meta = getmetatable(p3)
 			
 			if Meta and rawget(Meta, "__call") then
 				Flag = true
-				break
-			end
-			if p2._isMockFunction then
+			elseif p3._isMockFunction then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
+		else
+			Flag1 = true
 		end
-		Flag = false
-	until true
-	if not Flag then
-		error(Error1.new(tostring(p2) .. " is not a function"))
+		if Flag1 then
+			Flag = false
+		end
 	end
-	local v2 = self[Species]
-	local Module1 = if v2 == nil then Module else v2
+	if not Flag then
+		error(Error1.new(tostring(p3) .. " is not a function"))
+	end
+	local Species1 = getSpecies(p2)
 	
-	return Module1.new(function(p3)
-		-- upvalues: self (copy), Boolean (upval), p2 (copy), Module1 (copy), Array (upval), CompleteIfDone (ref)
-		local List = {}
-		local SubscribeResult = self:subscribe({
-			next = function(_, p4)
-				-- upvalues: Boolean (upval), p2 (upval), p3 (copy), Module1 (upval), Array (upval), List (copy), CompleteIfDone (upval)
-				if Boolean.toJSBoolean(p2) then
+	return Species1.new(function(p4)
+		-- upvalues: p2 (copy), Boolean (upval), p3 (copy), Species1 (copy), Array (upval), CompleteIfDone (ref)
+		local SubscribeResults = {}
+		local SubscribeResult = p2:subscribe({
+			next = function(_, p5)
+				-- upvalues: Boolean (upval), p3 (upval), p4 (copy), Species1 (upval), Array (upval), SubscribeResults (copy), CompleteIfDone (upval)
+				if Boolean.toJSBoolean(p3) then
 					local _
-					_, p90 = xpcall(p2, function(Err)
-						-- upvalues: p3 (upval)
-						p3:error(Err)
-					end, p4)
+					_, p90 = xpcall(p3, function(Err)
+						-- upvalues: p4 (upval)
+						p4:error(Err)
+					end, p5)
 				end
 				local SubscribeResult = nil
-				SubscribeResult = Module1.from(p4):subscribe({
-					next = function(_, p5)
-						-- upvalues: p3 (upval)
-						p3:next(p5)
+				SubscribeResult = Species1.from(p5):subscribe({
+					next = function(_, p6)
+						-- upvalues: p4 (upval)
+						p4:next(p6)
 					end,
-					error = function(_, p5)
-						-- upvalues: p3 (upval)
-						p3:error(p5)
+					error = function(_, p6)
+						-- upvalues: p4 (upval)
+						p4:error(p6)
 					end,
 					complete = function(_)
-						-- upvalues: Array (upval), List (upval), SubscribeResult (ref), CompleteIfDone (upval)
-						local IndexOfResult: number = Array.indexOf(List, SubscribeResult)
+						-- upvalues: Array (upval), SubscribeResults (upval), SubscribeResult (ref), CompleteIfDone (upval)
+						local IndexOfResult: number = Array.indexOf(SubscribeResults, SubscribeResult)
 						
 						if IndexOfResult >= 1 then
-							Array.splice(List, IndexOfResult, 1)
+							Array.splice(SubscribeResults, IndexOfResult, 1)
 						end
 						CompleteIfDone()
 					end
 				})
-				table.insert(List, SubscribeResult)
+				table.insert(SubscribeResults, SubscribeResult)
 				
 				return nil
 			end,
-			error = function(_, p4)
-				-- upvalues: p3 (copy)
-				p3:error(p4)
+			error = function(_, p5)
+				-- upvalues: p4 (copy)
+				p4:error(p5)
 			end,
 			complete = function(_)
 				-- upvalues: CompleteIfDone (upval)
@@ -796,16 +767,16 @@ function Module:flatMap(p2)
 		})
 		
 		CompleteIfDone = function()
-			-- upvalues: SubscribeResult (copy), List (copy), p3 (copy)
-			if SubscribeResult.closed and #List == 0 then
-				p3:complete()
+			-- upvalues: SubscribeResult (copy), SubscribeResults (copy), p4 (copy)
+			if SubscribeResult.closed and #SubscribeResults == 0 then
+				p4:complete()
 			end
 		end
 		
 		return function()
-			-- upvalues: Array (upval), List (copy), SubscribeResult (copy)
-			Array.forEach(List, function(p4)
-				return p4:unsubscribe()
+			-- upvalues: Array (upval), SubscribeResults (copy), SubscribeResult (copy)
+			Array.forEach(SubscribeResults, function(p5)
+				return p5:unsubscribe()
 			end)
 			SubscribeResult:unsubscribe()
 		end
@@ -817,7 +788,7 @@ Module[Observable] = function(p2)
 end
 
 function Module.from(p2, p3)
-	-- upvalues: isObservableClass (ref), Module (ref), Error1 (copy), Observable (copy), InstanceofFunction (copy), Array (copy), PromiseModule (copy), HostReportError (ref)
+	-- upvalues: isObservableClass (ref), Module (ref), Error1 (copy), Observable (copy), InstanceofFunction (copy), Array (copy), PromiseModule (copy), HostReportError (ref), getMethod (copy)
 	local v2 = nil
 	local v3 = nil
 	
@@ -831,52 +802,26 @@ function Module.from(p2, p3)
 	if v2 == nil then
 		error(Error1.new(tostring(v2) .. " is not an object"))
 	end
-	local v4 = v2[Observable]
-	local Flag = nil
-	local Callback = nil
-	
-	if v4 == nil then
-		Callback = nil
-	else
-		repeat
-			if typeof(v4) == "function" then
-				Flag = true
-				break
-			end
-			if typeof(v4) == "table" then
-				local Meta = getmetatable(v4)
-				
-				if Meta and rawget(Meta, "__call") then
-					Flag = true
-					break
-				end
-				if v4._isMockFunction then
-					Flag = true
-					break
-				end
-			end
-			Flag = false
-		until true
-		if not Flag then
-			error(Error1.new(tostring(v4) .. " is not a function"))
-		end
-		Callback = v4
-	end
-	if Callback then
-		local CallbackResult = Callback(v2)
+	local GetResult = getMethod(v2, Observable)
+	if GetResult then
+		local Result = GetResult(v2)
 		
-		return if InstanceofFunction(CallbackResult, Module) and CallbackResult.new == v3.new then CallbackResult else v3.new(function(p4)
-			-- upvalues: CallbackResult (copy)
-			return CallbackResult:subscribe(p4)
-		end)
+		if InstanceofFunction(Result, Module) and Result.new == v3.new then
+			return Result
+		else
+			return v3.new(function(p4)
+				-- upvalues: Result (copy)
+				return Result:subscribe(p4)
+			end)
+		end
 	elseif Array.isArray(v2) then
 		return Module.new(function(p4)
 			-- upvalues: v2 (ref), PromiseModule (upval), HostReportError (upval)
-			local function v107()
+			local function v103()
 				-- upvalues: p4 (copy), v2 (upval)
 				if p4.closed then return end
-				for _, value in pairs(v2) do
-					p4:next(value)
+				for _, Value in pairs(v2) do
+					p4:next(Value)
 					
 					if p4.closed then return end
 				end
@@ -884,8 +829,8 @@ function Module.from(p2, p3)
 			end
 			
 			PromiseModule.delay(0):doneCall(function()
-				-- upvalues: v107 (copy), HostReportError (upval)
-				xpcall(v107, function(Err)
+				-- upvalues: v103 (copy), HostReportError (upval)
+				xpcall(v103, function(Err)
 					-- upvalues: HostReportError (upval)
 					HostReportError(Err)
 				end)
@@ -899,22 +844,22 @@ end
 function Module.of(p4, ...)
 	-- upvalues: isObservableClass (ref), Module (ref), PromiseModule (copy), HostReportError (ref)
 	local List = nil
-	local v5 = nil
+	local v4 = nil
 	
 	if isObservableClass(p4) then
-		v5 = p4
+		v4 = p4
 		List = { ... }
 	else
-		v5 = Module
+		v4 = Module
 		List = { p4, ... }
 	end
-	return v5.new(function(p5)
+	return v4.new(function(p5)
 		-- upvalues: List (ref), PromiseModule (upval), HostReportError (upval)
-		local function v111()
+		local function v107()
 			-- upvalues: p5 (copy), List (upval)
 			if p5.closed then return end
-			for _, value in ipairs(List) do
-				p5:next(value)
+			for _, Value in ipairs(List) do
+				p5:next(Value)
 				
 				if p5.closed then return end
 			end
@@ -922,8 +867,8 @@ function Module.of(p4, ...)
 		end
 		
 		PromiseModule.delay(0):doneCall(function()
-			-- upvalues: v111 (copy), HostReportError (upval)
-			xpcall(v111, function(Err)
+			-- upvalues: v107 (copy), HostReportError (upval)
+			xpcall(v107, function(Err)
 				-- upvalues: HostReportError (upval)
 				HostReportError(Err)
 			end)
@@ -931,7 +876,7 @@ function Module.of(p4, ...)
 	end)
 end
 
-if typeof(SymbolFunction) == "table" and typeof(getmetatable(SymbolFunction).__call) == "function" then
+if hasSymbols() then
 	Module[SymbolFunction("extensions")] = { symbol = Observable, hostReportError = HostReportError }
 end
 return { Observable = Module }

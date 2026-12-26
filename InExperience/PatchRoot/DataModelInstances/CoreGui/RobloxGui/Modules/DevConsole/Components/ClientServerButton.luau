@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local FrameHeight = ConstantsModule.UtilityBarFormatting.FrameHeight
 local SmallFrameHeight = ConstantsModule.UtilityBarFormatting.SmallFrameHeight
@@ -42,49 +45,55 @@ function ClientServerButton.render(p1)
 		UnselectedGray = ConstantsModule.Color.SelectedBlue
 		SelectedBlue = ConstantsModule.Color.UnselectedGray
 	end
-	return if FormFactor == ConstantsModule.FormFactor.Small then RoactModule.createElement(FullScreenDropDownButtonModule, {
-		buttonSize = UDim2.new(0, ClientServerDropDownWidth, 0, SmallFrameHeight),
-		dropDownList = DropDownList,
-		selectedIndex = if IsClientView then 1 else 2,
-		onSelection = p1.dropDownCallback,
-		layoutOrder = LayoutOrder
-	}) elseif UseDropDown then RoactModule.createElement(DropDownModule, {
-		buttonSize = UDim2.new(0, ClientServerDropDownWidth, 0, SmallFrameHeight),
-		dropDownList = DropDownList,
-		selectedIndex = if IsClientView then 1 else 2,
-		onSelection = p1.dropDownCallback,
-		layoutOrder = LayoutOrder
-	}) else RoactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		Size = UDim2.new(0, 2 * ClientServerButtonWidth, 0, FrameHeight),
-		LayoutOrder = LayoutOrder
-	}, {
-		ClientButton = RoactModule.createElement("TextButton", {
-			Text = DropDownList[1],
-			TextSize = UtilBar1,
-			TextColor3 = Text,
-			Font = UtilBar,
-			Size = _UDim2,
-			AutoButtonColor = false,
-			BackgroundColor3 = UnselectedGray,
-			BackgroundTransparency = 0,
-			LayoutOrder = 1,
-			[RoactModule.Event.Activated] = OnClientButton
-		}),
-		ServerButton = RoactModule.createElement("TextButton", {
-			Text = DropDownList[2],
-			TextSize = UtilBar1,
-			TextColor3 = Text,
-			Font = UtilBar,
-			Size = _UDim2,
-			AutoButtonColor = false,
-			Position = UDim2.new(0, ClientServerButtonWidth, 0, 0),
-			BackgroundColor3 = SelectedBlue,
-			BackgroundTransparency = 0,
-			LayoutOrder = 2,
-			[RoactModule.Event.Activated] = OnServerButton
+	if FormFactor == ConstantsModule.FormFactor.Small then
+		return RoactModule.createElement(FullScreenDropDownButtonModule, {
+			buttonSize = UDim2.new(0, ClientServerDropDownWidth, 0, SmallFrameHeight),
+			dropDownList = DropDownList,
+			selectedIndex = if IsClientView then 1 else 2,
+			onSelection = p1.dropDownCallback,
+			layoutOrder = LayoutOrder
 		})
-	})
+	elseif UseDropDown then
+		return RoactModule.createElement(DropDownModule, {
+			buttonSize = UDim2.new(0, ClientServerDropDownWidth, 0, SmallFrameHeight),
+			dropDownList = DropDownList,
+			selectedIndex = if IsClientView then 1 else 2,
+			onSelection = p1.dropDownCallback,
+			layoutOrder = LayoutOrder
+		})
+	else
+		return RoactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			Size = UDim2.new(0, 2 * ClientServerButtonWidth, 0, FrameHeight),
+			LayoutOrder = LayoutOrder
+		}, {
+			ClientButton = RoactModule.createElement("TextButton", {
+				Text = DropDownList[1],
+				TextSize = UtilBar1,
+				TextColor3 = Text,
+				Font = UtilBar,
+				Size = _UDim2,
+				AutoButtonColor = false,
+				BackgroundColor3 = UnselectedGray,
+				BackgroundTransparency = 0,
+				LayoutOrder = 1,
+				[RoactModule.Event.Activated] = OnClientButton
+			}),
+			ServerButton = RoactModule.createElement("TextButton", {
+				Text = DropDownList[2],
+				TextSize = UtilBar1,
+				TextColor3 = Text,
+				Font = UtilBar,
+				Size = _UDim2,
+				AutoButtonColor = false,
+				Position = UDim2.new(0, ClientServerButtonWidth, 0, 0),
+				BackgroundColor3 = SelectedBlue,
+				BackgroundTransparency = 0,
+				LayoutOrder = 2,
+				[RoactModule.Event.Activated] = OnServerButton
+			})
+		})
+	end
 end
 
 return ClientServerButton

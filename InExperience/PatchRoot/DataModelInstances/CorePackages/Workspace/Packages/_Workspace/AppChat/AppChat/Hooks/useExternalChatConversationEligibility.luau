@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -12,8 +15,8 @@ local function areResultsEqual(p1, p2): boolean
 	if p1.isLoading ~= p2.isLoading or #p1.eligibleConversations ~= #p2.eligibleConversations then
 		return false
 	end
-	for i, eligibleConversation in p1.eligibleConversations do
-		if eligibleConversation ~= p2.eligibleConversations[i] then
+	for i, EligibleConversation in p1.eligibleConversations do
+		if EligibleConversation ~= p2.eligibleConversations[i] then
 			return false
 		end
 	end
@@ -42,11 +45,11 @@ return function(p3)
 			end
 			local UseMemoResultResult = UseMemoResult(Scope)
 			
-			for _, conversation in p3.conversations do
+			for _, Conversation in p3.conversations do
 				local ConversationSendEligibilityStatusModule = GetConversationSendEligibilityStatusModule({
 					allowConversationStatusLoading = false,
 					isAvailable = true,
-					conversation = conversation,
+					conversation = Conversation,
 					currentTimestamp = UseMemoResultResult,
 					isGroupChatEnabled = p3.isGroupChatEnabled,
 					scope = Scope,
@@ -56,11 +59,9 @@ return function(p3)
 				if ConversationSendEligibilityStatusModule == "loading" then
 					return { isLoading = true, eligibleConversations = {} }
 				elseif ConversationSendEligibilityStatusModule == "eligible" then
-					table.insert(EligibleConversations, conversation)
+					table.insert(EligibleConversations, Conversation)
 					
 					if p3.maxConversationCount <= #EligibleConversations then break end
-				else
-					continue
 				end
 			end
 			return {

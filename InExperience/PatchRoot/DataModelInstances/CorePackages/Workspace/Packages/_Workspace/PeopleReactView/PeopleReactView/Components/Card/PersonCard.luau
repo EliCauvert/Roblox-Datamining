@@ -1,4 +1,7 @@
-﻿local LocalPlayer = game:GetService("Players").LocalPlayer
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
 local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)

@@ -1,36 +1,40 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local Parent = script:FindFirstAncestor("Responsive").Parent
 local AppCommonLibModule = require(Parent.AppCommonLib)
+local Signal = AppCommonLibModule.Signal
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagLuaAppResponsiveEnginePreferredInput = SharedFlagsModule.FFlagLuaAppResponsiveEnginePreferredInput
 local FFlagLuaSupportMicroGamepadPreferredInput = SharedFlagsModule.FFlagLuaSupportMicroGamepadPreferredInput
-local config = {
+local Config = {
 	Pointer = "Pointer",
 	Touch = "Touch",
 	Directional = "Directional"
 }
-local config1 = {
-	[Enum.UserInputType.MouseButton1] = config.Pointer,
-	[Enum.UserInputType.MouseButton2] = config.Pointer,
-	[Enum.UserInputType.MouseButton3] = config.Pointer,
-	[Enum.UserInputType.MouseWheel] = config.Pointer,
-	[Enum.UserInputType.MouseMovement] = config.Pointer,
-	[Enum.UserInputType.Keyboard] = config.Pointer,
-	[Enum.UserInputType.TextInput] = config.Pointer,
-	[Enum.UserInputType.Gamepad1] = config.Directional,
-	[Enum.UserInputType.Gamepad2] = config.Directional,
-	[Enum.UserInputType.Gamepad3] = config.Directional,
-	[Enum.UserInputType.Gamepad4] = config.Directional,
-	[Enum.UserInputType.Gamepad5] = config.Directional,
-	[Enum.UserInputType.Gamepad6] = config.Directional,
-	[Enum.UserInputType.Gamepad7] = config.Directional,
-	[Enum.UserInputType.Gamepad8] = config.Directional,
-	[Enum.UserInputType.Touch] = config.Touch,
-	[Enum.UserInputType.None] = config.Pointer
+local Map = {
+	[Enum.UserInputType.MouseButton1] = Config.Pointer,
+	[Enum.UserInputType.MouseButton2] = Config.Pointer,
+	[Enum.UserInputType.MouseButton3] = Config.Pointer,
+	[Enum.UserInputType.MouseWheel] = Config.Pointer,
+	[Enum.UserInputType.MouseMovement] = Config.Pointer,
+	[Enum.UserInputType.Keyboard] = Config.Pointer,
+	[Enum.UserInputType.TextInput] = Config.Pointer,
+	[Enum.UserInputType.Gamepad1] = Config.Directional,
+	[Enum.UserInputType.Gamepad2] = Config.Directional,
+	[Enum.UserInputType.Gamepad3] = Config.Directional,
+	[Enum.UserInputType.Gamepad4] = Config.Directional,
+	[Enum.UserInputType.Gamepad5] = Config.Directional,
+	[Enum.UserInputType.Gamepad6] = Config.Directional,
+	[Enum.UserInputType.Gamepad7] = Config.Directional,
+	[Enum.UserInputType.Gamepad8] = Config.Directional,
+	[Enum.UserInputType.Touch] = Config.Touch,
+	[Enum.UserInputType.None] = Config.Pointer
 }
-local NewResult = AppCommonLibModule.Signal.new()
-local config2 = { preferred = nil, last = nil }
-local config3 = {
+local NewSignal = Signal.new()
+local Config1 = { preferred = nil, last = nil }
+local Set = {
 	[Enum.Platform.XBoxOne] = true,
 	[Enum.Platform.XBox360] = true,
 	[Enum.Platform.WiiU] = true,
@@ -40,53 +44,53 @@ local config3 = {
 	[Enum.Platform.Ouya] = true,
 	[Enum.Platform.AndroidTV] = true
 }
-local config4 = {
+local Set1 = {
 	[Enum.Platform.IOS] = true,
 	[Enum.Platform.Android] = true
 }
-local Config = if FFlagLuaAppResponsiveEnginePreferredInput then {
-	[Enum.PreferredInput.Gamepad] = config.Directional,
-	[Enum.PreferredInput.Touch] = config.Touch,
-	[Enum.PreferredInput.KeyboardAndMouse] = config.Pointer
+local Map1 = if FFlagLuaAppResponsiveEnginePreferredInput then {
+	[Enum.PreferredInput.Gamepad] = Config.Directional,
+	[Enum.PreferredInput.Touch] = Config.Touch,
+	[Enum.PreferredInput.KeyboardAndMouse] = Config.Pointer
 } else nil
 
 if FFlagLuaAppResponsiveEnginePreferredInput and FFlagLuaSupportMicroGamepadPreferredInput then
-	Config[Enum.PreferredInput.MicroGamepad] = config.Directional
+	Map1[Enum.PreferredInput.MicroGamepad] = Config.Directional
 end
 function getPreferredInput()
-	-- upvalues: FFlagLuaAppResponsiveEnginePreferredInput (copy), UserInputService (copy), Config (copy), config (copy), AppCommonLibModule (copy), config3 (copy), config4 (copy)
+	-- upvalues: FFlagLuaAppResponsiveEnginePreferredInput (copy), UserInputService (copy), Map1 (copy), Config (copy), AppCommonLibModule (copy), Set (copy), Set1 (copy)
 	if FFlagLuaAppResponsiveEnginePreferredInput then
-		return Config[UserInputService.PreferredInput or Enum.PreferredInput.KeyboardAndMouse] or config.Pointer
+		return Map1[UserInputService.PreferredInput or Enum.PreferredInput.KeyboardAndMouse] or Config.Pointer
 	else
 		local Platform = UserInputService:GetPlatform()
-		local Entry = config3[Platform] or false
-		local Entry1 = config4[Platform] or false
+		local Entry = Set[Platform] or false
+		local Entry1 = Set1[Platform] or false
 		
-		return if AppCommonLibModule.isSpatial() then config.Pointer elseif Entry then config.Directional elseif Entry1 then config.Touch else config.Pointer
+		return if AppCommonLibModule.isSpatial() then Config.Pointer elseif Entry then Config.Directional elseif Entry1 then Config.Touch else Config.Pointer
 	end
 end
 
 function updatePreferredInput()
-	-- upvalues: config2 (copy), NewResult (copy)
+	-- upvalues: Config1 (copy), NewSignal (copy)
 	local PreferredInput = getPreferredInput()
 	
-	if PreferredInput ~= config2.preferred then
-		config2.preferred = PreferredInput
+	if PreferredInput ~= Config1.preferred then
+		Config1.preferred = PreferredInput
 		
-		if config2.last == nil then
-			config2.last = config2.preferred
+		if Config1.last == nil then
+			Config1.last = Config1.preferred
 		end
-		NewResult:fire()
+		NewSignal:fire()
 	end
 end
 
 function updateLastInput()
-	-- upvalues: config1 (copy), UserInputService (copy), config2 (copy), NewResult (copy)
-	local Entry = config1[UserInputService:GetLastInputType()]
+	-- upvalues: Map (copy), UserInputService (copy), Config1 (copy), NewSignal (copy)
+	local Entry = Map[UserInputService:GetLastInputType()]
 	
-	if Entry and Entry ~= config2.last then
-		config2.last = Entry
-		NewResult:fire()
+	if Entry and Entry ~= Config1.last then
+		Config1.last = Entry
+		NewSignal:fire()
 	end
 end
 
@@ -109,30 +113,30 @@ end
 init()
 
 return {
-	Enum = config,
+	Enum = Config,
 	preferredInputRules = {
 		{
-			Key = config.Directional,
-			preferredInput = config.Directional
+			Key = Config.Directional,
+			preferredInput = Config.Directional
 		},
-		{ Key = config.Pointer, preferredInput = config.Pointer },
-		{ Key = config.Touch, preferredInput = config.Touch }
+		{ Key = Config.Pointer, preferredInput = Config.Pointer },
+		{ Key = Config.Touch, preferredInput = Config.Touch }
 	},
 	lastInputRules = {
-		{ Key = config.Directional, lastInput = config.Directional },
-		{ Key = config.Pointer, lastInput = config.Pointer },
-		{ Key = config.Touch, lastInput = config.Touch }
+		{ Key = Config.Directional, lastInput = Config.Directional },
+		{ Key = Config.Pointer, lastInput = Config.Pointer },
+		{ Key = Config.Touch, lastInput = Config.Touch }
 	},
 	connect = function(p1)
-		-- upvalues: NewResult (copy)
-		return NewResult:connect(p1)
+		-- upvalues: NewSignal (copy)
+		return NewSignal:connect(p1)
 	end,
 	preferred = function()
-		-- upvalues: config2 (copy)
-		return config2.preferred
+		-- upvalues: Config1 (copy)
+		return Config1.preferred
 	end,
 	last = function()
-		-- upvalues: config2 (copy)
-		return config2.last
+		-- upvalues: Config1 (copy)
+		return Config1.last
 	end
 }

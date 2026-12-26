@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local DashModule = require(DataHydration.Parent.Dash)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
@@ -11,15 +14,15 @@ local SizeStringFunction = GameIconConstantsModule.sizeString
 local FIntGameIconSmallSizePx = GameIconConstantsModule.FIntGameIconSmallSizePx
 local FIntGameIconLargeSizePx = GameIconConstantsModule.FIntGameIconLargeSizePx
 
-local function _(p1): string
+local function toId(p1): string --[[ Line: 31 | Recovered 3 calls inlined by the compiler ]]
 	return (tostring(p1))
 end
 
-local _ = function(List)
+local function toIds(List) --[[ Line: 35 | Recovered 3 calls inlined by the compiler ]]
 	local List1 = {}
 	
-	for _, value in List do
-		table.insert(List1, (tostring(value)))
+	for _, Value in List do
+		table.insert(List1, (tostring(Value)))
 	end
 	return List1
 end
@@ -36,86 +39,71 @@ local function createResolver(Size)
 			-- upvalues: DashModule (upval), FetchGameIconsModule (upval), Size (copy)
 			return FetchGameIconsModule(DashModule.keys(p1), Size):andThen(function(Result)
 				-- upvalues: Size (upval)
-				local t = {}
+				local T = {}
 				
-				for _, value in Result do
-					if type(value) == "table" and type(value.targetId) == "number" and value.state ~= "Pending" then
-						local Text = tostring(value.targetId)
-						t[Text] = {
+				for _, Value in Result do
+					if type(Value) == "table" and type(Value.targetId) == "number" and Value.state ~= "Pending" then
+						local Text = tostring(Value.targetId)
+						T[Text] = {
 							universeId = Text,
-							state = value.state,
-							url = value.imageUrl,
+							state = Value.state,
+							url = Value.imageUrl,
 							size = Size
 						}
 					end
 				end
-				return t
+				return T
 			end)
 		end
 	}))
 end
 
 return function()
-	-- upvalues: createResolver (copy), SizeStringFunction (copy), FIntGameIconSmallSizePx (copy), FIntGameIconLargeSizePx (copy), GameIconSizeModule (copy)
+	-- upvalues: createResolver (copy), SizeStringFunction (copy), FIntGameIconSmallSizePx (copy), FIntGameIconLargeSizePx (copy), GameIconSizeModule (copy), toId (copy), toIds (copy)
 	local Resolver, Resolver2 = createResolver(SizeStringFunction(FIntGameIconSmallSizePx))
 	local Resolver1, Resolver2_1 = createResolver(SizeStringFunction(FIntGameIconLargeSizePx))
 	
-	local function _(Large)
+	local function resolverFor(Large) --[[ Line: 84 | Recovered 6 calls inlined by the compiler ]]
 		-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy)
 		return if Large == GameIconSizeModule.Large then Resolver2_1 else Resolver2
 	end
 	
-	local _ = function(Large)
+	local function cacheFor(Large) --[[ Line: 91 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: GameIconSizeModule (upval), Resolver1 (copy), Resolver (copy)
 		return if Large == GameIconSizeModule.Large then Resolver1 else Resolver
 	end
 	
 	return {
-		fetchGameIcon = function(p1, Large)
-			-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy)
-			return (if Large == GameIconSizeModule.Large then Resolver2_1 else Resolver2).fetchItem((tostring(p1)))
+		fetchGameIcon = function(p1, p2)
+			-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy), resolverFor (copy), toId (upval)
+			return resolverFor(p2).fetchItem(toId(p1))
 		end,
-		fetchGameIcons = function(List, Large)
-			-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy)
-			local FetchItemsFunction = (if Large == GameIconSizeModule.Large then Resolver2_1 else Resolver2).fetchItems
-			local List1 = {}
-			
-			for _, value in List do
-				table.insert(List1, (tostring(value)))
-			end
-			return FetchItemsFunction(List1)
+		fetchGameIcons = function(p1, p2)
+			-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy), resolverFor (copy), toIds (upval)
+			local FetchItemsFunction = resolverFor(p2).fetchItems
+			return FetchItemsFunction(toIds(p1))
 		end,
-		getGameIcon = function(p1, Large)
-			-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy)
-			return (if Large == GameIconSizeModule.Large then Resolver2_1 else Resolver2).getCachedItem((tostring(p1)))
+		getGameIcon = function(p1, p2)
+			-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy), resolverFor (copy), toId (upval)
+			return resolverFor(p2).getCachedItem(toId(p1))
 		end,
-		getGameIcons = function(List, Large)
-			-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy)
-			local GetCachedItemsFunction = (if Large == GameIconSizeModule.Large then Resolver2_1 else Resolver2).getCachedItems
-			local List1 = {}
-			
-			for _, value in List do
-				table.insert(List1, (tostring(value)))
-			end
-			return GetCachedItemsFunction(List1)
+		getGameIcons = function(p1, p2)
+			-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy), resolverFor (copy), toIds (upval)
+			local GetCachedItemsFunction = resolverFor(p2).getCachedItems
+			return GetCachedItemsFunction(toIds(p1))
 		end,
-		getAndFetchGameIcon = function(p1, Large, p2)
-			-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy)
-			return (if Large == GameIconSizeModule.Large then Resolver2_1 else Resolver2).getAndFetchItem(tostring(p1), p2)
+		getAndFetchGameIcon = function(p1, p2, p3)
+			-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy), resolverFor (copy), toId (upval)
+			return resolverFor(p2).getAndFetchItem(toId(p1), p3)
 		end,
-		getAndFetchGameIcons = function(List, Large, p1)
-			-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy)
-			local GetAndFetchItemsFunction = (if Large == GameIconSizeModule.Large then Resolver2_1 else Resolver2).getAndFetchItems
-			local List1 = {}
-			
-			for _, value in List do
-				table.insert(List1, (tostring(value)))
-			end
-			return GetAndFetchItemsFunction(List1, p1)
+		getAndFetchGameIcons = function(p1, p2, p3)
+			-- upvalues: GameIconSizeModule (upval), Resolver2_1 (copy), Resolver2 (copy), resolverFor (copy), toIds (upval)
+			local GetAndFetchItemsFunction = resolverFor(p2).getAndFetchItems
+			return GetAndFetchItemsFunction(toIds(p1), p3)
 		end,
-		updateGameIcons = function(p2, Large)
-			-- upvalues: GameIconSizeModule (upval), Resolver1 (copy), Resolver (copy)
-			(if Large == GameIconSizeModule.Large then Resolver1 else Resolver).updateItems(p2)
+		updateGameIcons = function(p1, p2)
+			-- upvalues: GameIconSizeModule (upval), Resolver1 (copy), Resolver (copy), cacheFor (copy)
+			cacheFor(p2).updateItems(p1)
 		end,
 		clear = function()
 			-- upvalues: Resolver2 (copy), Resolver2_1 (copy)

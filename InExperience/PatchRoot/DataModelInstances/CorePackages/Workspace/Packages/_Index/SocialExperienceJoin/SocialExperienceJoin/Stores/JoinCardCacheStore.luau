@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SocialExperienceJoin").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("SocialExperienceJoin").Parent
 local CryoModule = require(Parent.Cryo)
 local SignalsModule = require(Parent.Signals)
 local CreateSignalFunction = SignalsModule.createSignal
@@ -14,8 +17,6 @@ local Computed = SignalsModule.createComputed(function(_)
 			-- upvalues: Signal (copy), Signal2 (copy), CryoModule (upval)
 			if p1 and p1 ~= "" then
 				Signal2(CryoModule.Dictionary.join(Signal(false), { [p1] = p2 }))
-				
-				return
 			end
 		end,
 		setUserSettings = function(p1)
@@ -29,8 +30,6 @@ local Computed = SignalsModule.createComputed(function(_)
 			
 			if SignalResult[p1] ~= nil then
 				Signal2(CryoModule.Dictionary.join(SignalResult, { [p1] = CryoModule.None }))
-				
-				return
 			end
 		end,
 		clearCache = function(p1)

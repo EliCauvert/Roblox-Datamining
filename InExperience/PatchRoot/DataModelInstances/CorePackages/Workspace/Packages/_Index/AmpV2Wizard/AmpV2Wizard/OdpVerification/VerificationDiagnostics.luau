@@ -1,12 +1,15 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local _ = require(script.Parent.Types)
 
-local function _(Text: string)
+local function boundedIdentifier(Text: string) --[[ Line: 12 | Recovered 4 calls inlined by the compiler ]]
 	return if typeof(Text) == "string" and #Text <= 128 and string.match(Text, "^[%w_%-]+$") then Text else nil
 end
 
-local _ = function(Text: string)
+local function boundedMessage(Text: string)
 	if typeof(Text) ~= "string" or Text == "" then
 		return nil, nil
 	elseif #Text <= 2048 then
@@ -17,41 +20,42 @@ local _ = function(Text: string)
 end
 
 return {
-	beginAttempt = function(Text2: string, Method, Presentation, Text: string, Text1: string)
-		-- upvalues: Players (copy), HttpService (copy)
+	beginAttempt = function(Str: string, Method, Presentation, Str1: string, Str2: string)
+		-- upvalues: Players (copy), HttpService (copy), boundedIdentifier (copy)
 		local LocalPlayer = Players.LocalPlayer
 		
 		return {
 			schemaVersion = 1,
 			attemptId = HttpService:GenerateGUID(false),
-			flowId = if typeof(Text) == "string" and #Text <= 128 and string.match(Text, "^[%w_%-]+$") then Text else nil,
-			analyticsSessionId = if typeof(Text1) == "string" and #Text1 <= 128 and string.match(Text1, "^[%w_%-]+$") then Text1 else nil,
-			odpSessionId = if typeof(Text2) == "string" and #Text2 <= 128 and string.match(Text2, "^[%w_%-]+$") then Text2 else nil,
+			flowId = boundedIdentifier(Str1),
+			analyticsSessionId = boundedIdentifier(Str2),
+			odpSessionId = boundedIdentifier(Str),
 			childUserIdAtStart = if LocalPlayer and LocalPlayer.UserId > 0 then LocalPlayer.UserId else nil,
 			method = Method,
 			presentation = Presentation
 		}
 	end,
-	completeFailure = function(Tbl, FailureOrigin, Text: string, p1, p2, Text1: string)
+	completeFailure = function(Tbl, FailureOrigin, p1: string, p2, p3, Text: string)
+		-- upvalues: boundedIdentifier (copy)
 		local Copy = table.clone(Tbl)
 		Copy.clientOccurredAtMs = DateTime.now().UnixTimestampMillis
 		Copy.failureOrigin = FailureOrigin
-		Copy.inquiryId = if typeof(Text) == "string" and #Text <= 128 and string.match(Text, "^[%w_%-]+$") then Text else nil
+		Copy.inquiryId = boundedIdentifier(p1)
 		
-		if p1 then
-			Copy.elapsedSinceNativeLaunchMs = math.max(0, (math.floor((os.clock() - p1) * 1000)))
+		if p2 then
+			Copy.elapsedSinceNativeLaunchMs = math.max(0, (math.floor((os.clock() - p2) * 1000)))
 		end
-		if typeof(p2) == "EnumItem" then
-			Copy.nativeResultType = p2.Name
+		if typeof(p3) == "EnumItem" then
+			Copy.nativeResultType = p3.Name
 		end
 		local Segment = nil
 		local DebugMessageTruncated = nil
-		if typeof(Text1) == "string" and Text1 ~= "" then
-			if #Text1 <= 2048 then
-				Segment = Text1
+		if typeof(Text) == "string" and Text ~= "" then
+			if #Text <= 2048 then
+				Segment = Text
 				DebugMessageTruncated = false
 			else
-				Segment = string.sub(Text1, 1, utf8.offset(Text1, 0, 2049) - 1)
+				Segment = string.sub(Text, 1, utf8.offset(Text, 0, 2049) - 1)
 				DebugMessageTruncated = true
 			end
 		else

@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+return {
 	getCenterOffsetX = function(p1): number
 		local NewContainerPosition = p1.containerPosition + p1.ratio * p1.containerWidth
 		local NewInsetLeft = p1.insetLeft + p1.margin

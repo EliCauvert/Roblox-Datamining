@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local _ = game:GetService("ScriptContext")
@@ -22,18 +25,22 @@ local DropDownArrowHeightRatio = DropDownArrowHeight / 2
 local DownArrow = ConstantsModule.Image.DownArrow
 local ScriptProfilerShowPlugins2 = game:DefineFastFlag("ScriptProfilerShowPlugins2", false)
 
-local function _(List, Callback)
+local function makeFormattedStringTable(List, Callback)
 	local Buffer = table.create(#List)
 	
-	for _, value in List do
-		table.insert(Buffer, Callback(value))
+	for _, Value in List do
+		table.insert(Buffer, Callback(Value))
 	end
 	return Buffer
 end
 
 local function formatTimeSelection(p1)
 	-- upvalues: ProfilerUtilModule (copy)
-	return if p1 == 0 then "Off" else ProfilerUtilModule.formatTimer(p1)
+	if p1 == 0 then
+		return "Off"
+	else
+		return ProfilerUtilModule.formatTimer(p1)
+	end
 end
 
 local DropDownList = { "Callgraph", "Functions" }
@@ -46,21 +53,21 @@ local List = {
 }
 local Buffer = table.create(#List)
 
-for _, value in List do
-	table.insert(Buffer, formatTimeSelection(value))
+for _, Value in List do
+	table.insert(Buffer, formatTimeSelection(Value))
 end
 local List1 = { 1000, 10000 }
 local FormatFrequencyFunction = ProfilerUtilModule.formatFrequency
 local Buffer1 = table.create(#List1)
 
-for _, value1 in List1 do
-	table.insert(Buffer1, FormatFrequencyFunction(value1))
+for _, Value1 in List1 do
+	table.insert(Buffer1, FormatFrequencyFunction(Value1))
 end
 local List2 = { 0, 60, 300, 600 }
 local Buffer2 = table.create(#List2)
 
-for _, value2 in List2 do
-	table.insert(Buffer2, formatTimeSelection(value2))
+for _, Value2 in List2 do
+	table.insert(Buffer2, formatTimeSelection(Value2))
 end
 local MobileSettingsView = RoactModule.PureComponent:extend("MobileSettingsView")
 
@@ -146,6 +153,45 @@ end
 
 function MobileSettingsView.renderDropDown(Humanoid: Humanoid, Text1, p1, DropDownList, p2, FoundIndex, IsProfilingState)
 	-- upvalues: RoactModule (copy), ButtonWidth (copy), SmallFrameHeight (copy), ButtonTextSize (copy), Text (copy), MainWindow (copy), ConstantsModule (copy), DownArrow (copy), DropDownArrowHeight (copy), DropDownArrowHeightRatio (copy), DropDownModule (copy), MainWindowHeader (copy), UnselectedGray1 (copy)
+	local TextButton = if IsProfilingState then RoactModule.createElement("TextButton", {
+		AutoButtonColor = true,
+		BackgroundTransparency = 0,
+		Position = UDim2.new(0.9, -ButtonWidth, 0, 0),
+		Size = UDim2.new(0, ButtonWidth, 0, SmallFrameHeight),
+		Text = DropDownList[FoundIndex],
+		TextSize = ButtonTextSize,
+		TextColor3 = Text,
+		Font = MainWindow,
+		BackgroundColor3 = ConstantsModule.Color.InactiveBox
+	}, {
+		arrow = RoactModule.createElement("ImageLabel", {
+			BackgroundTransparency = 1,
+			Image = DownArrow,
+			Size = UDim2.new(0, DropDownArrowHeight, 0, DropDownArrowHeight),
+			Position = UDim2.new(1, -DropDownArrowHeight - DropDownArrowHeightRatio, 0.5, -DropDownArrowHeightRatio)
+		})
+	}) else RoactModule.createElement("Frame", {
+		Position = UDim2.new(0.9, -ButtonWidth, 0, 0),
+		Size = UDim2.new(0, ButtonWidth, 0, SmallFrameHeight)
+	}, {
+		Selection = RoactModule.createElement(DropDownModule, {
+			buttonSize = UDim2.new(1, 0, 0, SmallFrameHeight),
+			dropDownList = DropDownList,
+			selectedIndex = FoundIndex,
+			onSelection = function(p3)
+				-- upvalues: Humanoid (copy), p1 (copy), p2 (copy)
+				local State = Humanoid:GetState(p1)
+				
+				if typeof(State) == "boolean" then
+					State = p3 == 2
+				elseif typeof(State) == "number" then
+					State = p2[p3]
+				end
+				Humanoid:UpdateState(p1, State)
+			end
+		})
+	})
+	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, 0, 0, SmallFrameHeight)
@@ -162,44 +208,7 @@ function MobileSettingsView.renderDropDown(Humanoid: Humanoid, Text1, p1, DropDo
 			TextYAlignment = Enum.TextYAlignment.Center,
 			BackgroundColor3 = UnselectedGray1
 		}),
-		DropDown = if IsProfilingState then RoactModule.createElement("TextButton", {
-			AutoButtonColor = true,
-			BackgroundTransparency = 0,
-			Position = UDim2.new(0.9, -ButtonWidth, 0, 0),
-			Size = UDim2.new(0, ButtonWidth, 0, SmallFrameHeight),
-			Text = DropDownList[FoundIndex],
-			TextSize = ButtonTextSize,
-			TextColor3 = Text,
-			Font = MainWindow,
-			BackgroundColor3 = ConstantsModule.Color.InactiveBox
-		}, {
-			arrow = RoactModule.createElement("ImageLabel", {
-				BackgroundTransparency = 1,
-				Image = DownArrow,
-				Size = UDim2.new(0, DropDownArrowHeight, 0, DropDownArrowHeight),
-				Position = UDim2.new(1, -DropDownArrowHeight - DropDownArrowHeightRatio, 0.5, -DropDownArrowHeightRatio)
-			})
-		}) else RoactModule.createElement("Frame", {
-			Position = UDim2.new(0.9, -ButtonWidth, 0, 0),
-			Size = UDim2.new(0, ButtonWidth, 0, SmallFrameHeight)
-		}, {
-			Selection = RoactModule.createElement(DropDownModule, {
-				buttonSize = UDim2.new(1, 0, 0, SmallFrameHeight),
-				dropDownList = DropDownList,
-				selectedIndex = FoundIndex,
-				onSelection = function(p3)
-					-- upvalues: Humanoid (copy), p1 (copy), p2 (copy)
-					local State = Humanoid:GetState(p1)
-					
-					if typeof(State) == "boolean" then
-						State = p3 == 2
-					elseif typeof(State) == "number" then
-						State = p2[p3]
-					end
-					Humanoid:UpdateState(p1, State)
-				end
-			})
-		})
+		DropDown = TextButton
 	})
 end
 
@@ -246,8 +255,6 @@ end, function(Callback)
 			-- upvalues: Callback (copy), SetScriptProfilerStateModule (upval)
 			if p1 then
 				Callback(SetScriptProfilerStateModule(p1, nil, p2, nil))
-				
-				return
 			else
 				Callback(SetScriptProfilerStateModule(p1, nil, nil, p2))
 			end

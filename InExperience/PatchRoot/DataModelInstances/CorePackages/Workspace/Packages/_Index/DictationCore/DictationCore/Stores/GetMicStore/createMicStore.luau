@@ -1,4 +1,7 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("DictationCore").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local SignalsModule = require(script:FindFirstAncestor("DictationCore").Parent.Signals)
 
 return function()
 	-- upvalues: SignalsModule (copy)
@@ -46,8 +49,6 @@ return function()
 			if Signal(false) == p1 then
 				v1 = nil
 				Signal2(nil)
-				
-				return
 			end
 		end,
 		reset = function()

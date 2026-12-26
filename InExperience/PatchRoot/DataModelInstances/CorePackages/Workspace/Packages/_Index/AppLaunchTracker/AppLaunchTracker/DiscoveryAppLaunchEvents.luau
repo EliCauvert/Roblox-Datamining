@@ -1,7 +1,10 @@
-﻿local LoggingProtocolModule = require(script:FindFirstAncestor("AppLaunchTracker").Parent.LoggingProtocol)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local LoggingProtocolModule = require(script:FindFirstAncestor("AppLaunchTracker").Parent.LoggingProtocol)
 local _ = require(script.Parent.AppLaunchTrackerTypes)
 local DiscoveryAppLaunchMilestonesHundredthsPercent = game:DefineFastInt("DiscoveryAppLaunchMilestonesHundredthsPercent", 0)
-local config = {
+local Data = {
 	eventName = "DiscoveryAppLaunch_Milestones",
 	description = "App launch rodux actions",
 	links = "",
@@ -12,7 +15,7 @@ local config = {
 	throttlingPercentage = DiscoveryAppLaunchMilestonesHundredthsPercent,
 	lastUpdated = { 24, 11, 4 }
 }
-local config1 = {
+local Data1 = {
 	eventName = "DiscoveryAppLaunch_Error",
 	description = "Error related to discovery app launch metric tracking",
 	backends = { LoggingProtocolModule.TelemetryBackends.Counter },
@@ -22,11 +25,11 @@ local config1 = {
 
 return {
 	reportStatsforMilestone = function(p1, Milestone, p2, DurationMs, List, NumTilesInit, NumTileRenders, NumFeedItems, NumFeedRenders, TotalSduiDurationMs)
-		-- upvalues: DiscoveryAppLaunchMilestonesHundredthsPercent (copy), config (copy)
+		-- upvalues: DiscoveryAppLaunchMilestonesHundredthsPercent (copy), Data (copy)
 		assert(p1, "LoggingProtocol must exist")
 		
 		if DiscoveryAppLaunchMilestonesHundredthsPercent > 0 then
-			local config1 = {
+			local Data1 = {
 				milestone = Milestone,
 				milestoneSpan = `{p2}-{Milestone}`,
 				durationMs = DurationMs,
@@ -37,14 +40,14 @@ return {
 				totalSduiDurationMs = TotalSduiDurationMs
 			}
 			
-			for i, value in List do
-				config1[i] = value
+			for i, Value in List do
+				Data1[i] = Value
 			end
-			p1:logRobloxTelemetryEvent(config, { Enum.TelemetryStandardizedField.AddOsInfo }, config1)
+			p1:logRobloxTelemetryEvent(Data, { Enum.TelemetryStandardizedField.AddOsInfo }, Data1)
 		end
 	end,
 	reportError = function(p3, ErrorTag)
-		-- upvalues: config1 (copy)
-		p3:logRobloxTelemetryCounter(config1, 1, { errorTag = ErrorTag })
+		-- upvalues: Data1 (copy)
+		p3:logRobloxTelemetryCounter(Data1, 1, { errorTag = ErrorTag })
 	end
 }

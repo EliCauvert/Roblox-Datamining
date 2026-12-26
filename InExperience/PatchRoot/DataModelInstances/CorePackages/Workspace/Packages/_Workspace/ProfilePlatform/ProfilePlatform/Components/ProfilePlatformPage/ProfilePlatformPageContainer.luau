@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local GetDeepValueModule = require(ProfilePlatform.Utils.getDeepValue)
 local NavigationModule = require(Parent.Navigation)
@@ -6,6 +9,7 @@ local ReactModule = require(Parent.React)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local SharedFlagsModule = require(Parent.SharedFlags)
+local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local SocialStopwatchModule = require(Parent.SocialStopwatch)
 local CryoModule = require(Parent.Cryo)
 local CheckQrSessionModule = require(ProfilePlatform.Networking.checkQrSession)
@@ -27,7 +31,7 @@ local GetFriendStatusFromProfileResponseModule = require(script.Parent.getFriend
 local GetIsTrustedConnectionsStatusFromProfileResponseModule = require(script.Parent.getIsTrustedConnectionsStatusFromProfileResponse)
 local RefreshProfilePlatformActionInfoModule = require(ProfilePlatform.Networking.refreshProfilePlatformActionInfo)
 local UseActionsComponentRequestModule = require(ProfilePlatform.Hooks.useActionsComponentRequest)
-local LoadingStages = require(Parent.SocialLuaAnalytics).Analytics.Enums.LoadingStages
+local LoadingStages = SocialLuaAnalyticsModule.Analytics.Enums.LoadingStages
 local LoadingStagesExtensionModule = require(ProfilePlatform.Analytics.LoadingStagesExtension)
 local FFlagProfilePlatformEnableVRModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableVR)
 local FFlagProfilePlatformEnableLazyLoadingComponentsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableLazyLoadingComponents)
@@ -59,7 +63,8 @@ return function()
 	local ProfileId = UseProfileWrapperContextModuleResult.profileId
 	local ProfileType = UseProfileWrapperContextModuleResult.profileType
 	local UseIsMeTabModuleResult = if FFlagAXEnableProfileTab then UseIsMeTabModule() else nil
-	local IsTextMatch = tostring(ProfileId) == tostring((UseLocalUserIdFunction()))
+	local UseLocalUserIdResult = UseLocalUserIdFunction()
+	local IsTextMatch = tostring(ProfileId) == tostring(UseLocalUserIdResult)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = if FFlagProfilePlatformTrustedConnectionsMVP then NavigationModule.useNavigation() else nil
 	local UseProfileJsonModuleResult = UseProfileJsonModule()
@@ -67,7 +72,7 @@ return function()
 	local UseActionsComponentRequestModuleResult = if FFlagProfilePlatformRefreshActionsRespectPoliciesModule then UseActionsComponentRequestModule() else nil
 	local UseRefResult = ReactModule.useRef(0)
 	
-	local function v62(ReloadCount)
+	local function v64(ReloadCount)
 		-- upvalues: SocialStopwatchModule (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), LoadingStages (upval), UseDispatchResult (copy), GetProfilePlatformModule (upval), ProfileId (copy), ProfileType (copy), UseAvailableComponentsModuleResult (copy), FFlagProfilePlatformEnableLazyLoadingComponentsModule (upval), UseStateResult2 (copy), FFlagProfilePlatformEnableVRModule (upval), GetDeepValueModule (upval), EnumsModule (upval), FFlagProfilePlatformTrustedConnectionsMVP (upval), GetFriendStatusFromProfileResponseModule (upval), GetIsTrustedConnectionsStatusFromProfileResponseModule (upval), UseProfileWrapperContextModuleResult (copy), CheckQrSessionModule (upval), UseNavigationResult (copy), RobloxAppEnumsModule (upval), RefreshProfilePlatformActionInfoModule (upval), UseActionsComponentRequestModuleResult (copy), LoadingStagesExtensionModule (upval)
 		local GetResult = SocialStopwatchModule.Stopwatch.get(SocialStopwatchModule.Events.ProfileOpened)
 		UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.ProfileLoadingStage, {
@@ -171,24 +176,24 @@ return function()
 		local UseSignalStateResult = UseSignalStateFunction(ProfileRefreshSignal.getProfileRefreshSignal)
 		local UseRefResult1 = ReactModule.useRef(0)
 		ReactModule.useEffect(function()
-			-- upvalues: IsTextMatch (copy), UseSignalStateResult (copy), UseRefResult1 (copy), v62 (copy)
+			-- upvalues: IsTextMatch (copy), UseSignalStateResult (copy), UseRefResult1 (copy), v64 (copy)
 			if IsTextMatch and UseRefResult1.current < UseSignalStateResult then
 				UseRefResult1.current = UseSignalStateResult
-				v62()
+				v64()
 			end
-		end, { UseSignalStateResult, IsTextMatch, ProfileId, v62 })
+		end, { UseSignalStateResult, IsTextMatch, ProfileId, v64 })
 	end
 	if FFlagProfilePlatformEnableVRModule then
 		ReactModule.useEffect(function()
-			-- upvalues: UseRefResult (copy), v62 (copy)
+			-- upvalues: UseRefResult (copy), v64 (copy)
 			local NewCurrent = UseRefResult.current + 1
 			UseRefResult.current = NewCurrent
-			v62(NewCurrent)
+			v64(NewCurrent)
 		end, { UseAvailableComponentsModuleResult })
 	else
 		UseEffectOnMountFunction(function()
-			-- upvalues: v62 (copy)
-			v62()
+			-- upvalues: v64 (copy)
+			v64()
 		end)
 	end
 	ReactModule.useEffect(function()
@@ -235,8 +240,6 @@ return function()
 				-- upvalues: Metadata (ref), SessionService (upval), SessionType (upval)
 				if Metadata == nil then
 					SessionService:RemoveSession(SessionType.StructuralIdentifier.ProfilePlatformPage)
-					
-					return
 				else
 					SessionService:SetMetadata(SessionType.StructuralIdentifier.ProfilePlatformPage, SessionType.Metadata.ProfilePlatformPage.ProfileSessionId, Metadata)
 				end

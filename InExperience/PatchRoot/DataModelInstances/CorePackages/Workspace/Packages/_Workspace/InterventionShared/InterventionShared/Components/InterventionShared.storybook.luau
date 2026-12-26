@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("InterventionShared").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("InterventionShared").Parent
 local UIBloxModule = require(Parent.UIBlox)
 UIBloxModule.init((require(Parent.Dev.RobloxAppUIBloxConfig)))
 local ReactModule = require(Parent.React)

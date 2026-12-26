@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local HttpService = game:GetService("HttpService")
 local MemStorageService = game:GetService("MemStorageService")
 local Players = game:GetService("Players")
 local FFlagLogFirstGuacRead = game:DefineFastFlag("FFlagLogFirstGuacRead", false)
@@ -10,23 +13,23 @@ local Default = if FFlagLogFirstGuacRead then require(game:GetService("CorePacka
 
 return function(p1)
 	-- upvalues: HttpService (copy), MemStorageService (copy), Players (copy), CacheReadParsePolicy (copy), ClearPolicyOnLogout (copy), FixPolicyStalePlayerUpdates (copy), FFlagLogAllGuacRead (copy), Default (ref), FFlagLogFirstGuacRead (copy)
-	local P0 = p1 or {}
-	P0.HttpService = P0.HttpService or HttpService
-	P0.MemStorageService = P0.MemStorageService or MemStorageService
-	P0.PlayersService = P0.PlayersService or Players
-	assert(P0.HttpService, "expected dependencies.HttpService")
-	assert(P0.MemStorageService, "expected dependencies.MemStorageService")
-	assert(P0.PlayersService, "expected dependencies.PlayersService")
-	local HttpService1 = P0.HttpService
-	local MemStorageService1 = P0.MemStorageService
-	local PlayersService = P0.PlayersService
+	local p2 = p1 or {}
+	p2.HttpService = p2.HttpService or HttpService
+	p2.MemStorageService = p2.MemStorageService or MemStorageService
+	p2.PlayersService = p2.PlayersService or Players
+	assert(p2.HttpService, "expected dependencies.HttpService")
+	assert(p2.MemStorageService, "expected dependencies.MemStorageService")
+	assert(p2.PlayersService, "expected dependencies.PlayersService")
+	local HttpService1 = p2.HttpService
+	local MemStorageService1 = p2.MemStorageService
+	local PlayersService = p2.PlayersService
 	local Flag = false
 	
 	return function(Text)
 		-- upvalues: PlayersService (copy), HttpService1 (copy), CacheReadParsePolicy (upval), ClearPolicyOnLogout (upval), MemStorageService1 (copy), FixPolicyStalePlayerUpdates (upval), FFlagLogAllGuacRead (upval), Default (upval), FFlagLogFirstGuacRead (upval), Flag (ref)
 		assert(Text, "expected behavior")
 		
-		local function _(): string
+		local function getStoreKey(): string --[[ Line: 39 | Recovered 3 calls inlined by the compiler ]]
 			-- upvalues: PlayersService (upval), Text (copy)
 			local UserId = -1
 			local LocalPlayer = PlayersService.LocalPlayer
@@ -64,7 +67,7 @@ return function(p1)
 			local Connection = nil
 			
 			local function invalidateForKeyChange()
-				-- upvalues: ClearPolicyOnLogout (upval), v1 (ref), v2 (ref), Input (ref), BindAndFireResult (ref), PlayersService (upval), Text (copy), Text1 (copy), MemStorageService1 (upval), onPolicyUpdated (copy)
+				-- upvalues: ClearPolicyOnLogout (upval), v1 (ref), v2 (ref), Input (ref), BindAndFireResult (ref), PlayersService (upval), Text (copy), Text1 (copy), MemStorageService1 (upval), onPolicyUpdated (copy), getStoreKey (copy)
 				local Key = if ClearPolicyOnLogout then v1 else nil
 				v2 = nil
 				Input = nil
@@ -76,19 +79,13 @@ return function(p1)
 				end
 				BindAndFireResult:Disconnect()
 				BindAndFireResult = nil
-				local UserId = -1
-				local LocalPlayer = PlayersService.LocalPlayer
+				local StoreKey: string = getStoreKey()
 				
-				if LocalPlayer and LocalPlayer.UserId > 0 then
-					UserId = LocalPlayer.UserId
+				if ClearPolicyOnLogout and Key and Key ~= StoreKey and StoreKey == Text1 then
+					MemStorageService1:RemoveItem(StoreKey)
 				end
-				local Text2 = "GUAC:" .. UserId .. ":" .. Text
-				
-				if ClearPolicyOnLogout and Key and Key ~= Text2 and Text2 == Text1 then
-					MemStorageService1:RemoveItem(Text2)
-				end
-				v1 = Text2
-				BindAndFireResult = MemStorageService1:BindAndFire(Text2, onPolicyUpdated)
+				v1 = StoreKey
+				BindAndFireResult = MemStorageService1:BindAndFire(StoreKey, onPolicyUpdated)
 			end
 			
 			local function localPlayerChanged()
@@ -102,8 +99,6 @@ return function(p1)
 						-- upvalues: FixPolicyStalePlayerUpdates (upval), invalidateForKeyChange (upval), v2 (upval)
 						if FixPolicyStalePlayerUpdates then
 							invalidateForKeyChange()
-							
-							return
 						else
 							v2 = nil
 						end
@@ -111,8 +106,6 @@ return function(p1)
 				end
 				if FixPolicyStalePlayerUpdates then
 					invalidateForKeyChange()
-					
-					return
 				else
 					v2 = nil
 				end
@@ -123,17 +116,11 @@ return function(p1)
 		end
 		return {
 			read = function()
-				-- upvalues: CacheReadParsePolicy (upval), v2 (ref), PlayersService (upval), Text (copy), MemStorageService1 (upval), HttpService1 (upval), FFlagLogAllGuacRead (upval), Default (upval), FFlagLogFirstGuacRead (upval), Flag (upval), Input (ref)
+				-- upvalues: CacheReadParsePolicy (upval), v2 (ref), PlayersService (upval), Text (copy), MemStorageService1 (upval), HttpService1 (upval), FFlagLogAllGuacRead (upval), Default (upval), FFlagLogFirstGuacRead (upval), Flag (upval), Input (ref), getStoreKey (copy)
 				if CacheReadParsePolicy and v2 then
 					return v2
 				end
-				local UserId = -1
-				local LocalPlayer = PlayersService.LocalPlayer
-				
-				if LocalPlayer and LocalPlayer.UserId > 0 then
-					UserId = LocalPlayer.UserId
-				end
-				local Item = MemStorageService1:GetItem("GUAC:" .. UserId .. ":" .. Text)
+				local Item = MemStorageService1:GetItem(getStoreKey())
 				
 				if Item and #Item > 0 then
 					local Success, Result = pcall(function()
@@ -157,22 +144,16 @@ return function(p1)
 				return nil
 			end,
 			onPolicyChanged = function(Callback: (any) -> ())
-				-- upvalues: PlayersService (upval), Text (copy), BindableEvent (copy), BindAndFireResult (ref), v1 (ref), v2 (ref), MemStorageService1 (upval), onPolicyUpdated (copy)
-				local UserId = -1
-				local LocalPlayer = PlayersService.LocalPlayer
-				
-				if LocalPlayer and LocalPlayer.UserId > 0 then
-					UserId = LocalPlayer.UserId
-				end
-				local Text1 = "GUAC:" .. UserId .. ":" .. Text
+				-- upvalues: PlayersService (upval), Text (copy), BindableEvent (copy), BindAndFireResult (ref), v1 (ref), v2 (ref), MemStorageService1 (upval), onPolicyUpdated (copy), getStoreKey (copy)
+				local StoreKey: string = getStoreKey()
 				local EventConnection = BindableEvent.Event:Connect(Callback)
 				
-				if not BindAndFireResult or v1 ~= Text1 then
+				if not BindAndFireResult or v1 ~= StoreKey then
 					if BindAndFireResult then
 						BindAndFireResult:Disconnect()
 					end
-					v1 = Text1
-					BindAndFireResult = MemStorageService1:BindAndFire(Text1, onPolicyUpdated)
+					v1 = StoreKey
+					BindAndFireResult = MemStorageService1:BindAndFire(StoreKey, onPolicyUpdated)
 				elseif v2 then
 					Callback(v2)
 					

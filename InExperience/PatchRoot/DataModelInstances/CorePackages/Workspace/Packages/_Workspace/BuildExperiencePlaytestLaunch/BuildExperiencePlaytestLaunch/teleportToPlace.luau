@@ -1,28 +1,24 @@
-﻿local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local PlaytestTeleportRemoteModule = require(script.Parent.playtestTeleportRemote)
 local v1 = nil
 
-local function _()
+local function getRemote() --[[ Line: 10 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: v1 (ref), RobloxReplicatedStorage (copy), PlaytestTeleportRemoteModule (copy)
 	if v1 == nil then
-		local REMOTENAME = RobloxReplicatedStorage:WaitForChild(PlaytestTeleportRemoteModule.REMOTE_NAME, 1e999)
-		v1 = REMOTENAME
+		local RemoteName = RobloxReplicatedStorage:WaitForChild(PlaytestTeleportRemoteModule.REMOTE_NAME, math.huge)
+		v1 = RemoteName
 		
-		return REMOTENAME
+		return RemoteName
 	else
 		return v1
 	end
 end
 
 return function(p1)
-	-- upvalues: v1 (ref), RobloxReplicatedStorage (copy), PlaytestTeleportRemoteModule (copy)
-	local RemoteEvent = nil
-	if v1 == nil then
-		local REMOTENAME = RobloxReplicatedStorage:WaitForChild(PlaytestTeleportRemoteModule.REMOTE_NAME, 1e999)
-		v1 = REMOTENAME
-		RemoteEvent = REMOTENAME
-	else
-		RemoteEvent = v1
-	end
-	RemoteEvent:FireServer(p1)
+	-- upvalues: v1 (ref), RobloxReplicatedStorage (copy), PlaytestTeleportRemoteModule (copy), getRemote (copy)
+	local Remote = getRemote()
+	Remote:FireServer(p1)
 end

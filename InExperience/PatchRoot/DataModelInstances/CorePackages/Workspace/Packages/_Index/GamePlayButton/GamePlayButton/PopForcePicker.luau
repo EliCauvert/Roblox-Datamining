@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GamePlayButton").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Parent = script:FindFirstAncestor("GamePlayButton").Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local FoundationModule = require(Parent.Foundation)
@@ -8,13 +11,13 @@ local PopForcePickerModelModule = require(script.Parent.PopForcePickerModel)
 local PopForcePickerStoreModule = require(script.Parent.PopForcePickerStore)
 local PopForcePickerViewModule = require(script.Parent.PopForcePickerView)
 local NavigateBack = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = NavigateBack,
 	[Enum.KeyCode.Escape] = NavigateBack
 }
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: ReactModule (copy), PopForcePickerStoreModule (copy), SignalsReactModule (copy), FoundationModule (copy), NavigateBack (copy), InputHandlersModule (copy), FocusNavigationUtilsModule (copy), EventMap (copy), PopForcePickerModelModule (copy), PopForcePickerViewModule (copy)
+	-- upvalues: ReactModule (copy), PopForcePickerStoreModule (copy), SignalsReactModule (copy), FoundationModule (copy), NavigateBack (copy), InputHandlersModule (copy), FocusNavigationUtilsModule (copy), Map (copy), PopForcePickerModelModule (copy), PopForcePickerViewModule (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Frame (copy), PopForcePickerStoreModule (upval)
 		local Store = Frame.store
@@ -45,12 +48,12 @@ return ReactModule.memo(function(Frame)
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: UseOverlayResult (copy), UseStateResult (copy), UseStateResult2_4 (copy)
 		if UseOverlayResult and UseStateResult then
-			local function updateSize()
+			local function updateSize() --[[ Line: 47 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: UseStateResult2_4 (upval), UseOverlayResult (upval)
 				UseStateResult2_4(UseOverlayResult.AbsoluteSize)
 			end
 			
-			UseStateResult2_4(UseOverlayResult.AbsoluteSize)
+			updateSize()
 			local Connection = UseOverlayResult:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateSize)
 			
 			return function()
@@ -73,7 +76,7 @@ return ReactModule.memo(function(Frame)
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.ContextualMenu,
 		isFocusable = UseStateResult and UseSignalStateResult1,
-		eventMap = EventMap,
+		eventMap = Map,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: NavigateBack (upval), InputHandlersModule (upval), UseResult1 (copy)
 			return {
@@ -92,8 +95,6 @@ return ReactModule.memo(function(Frame)
 		-- upvalues: UseStateResult (copy), UseResult1 (copy), UseMemoResult (copy), UseStateResult2_2 (copy), UseStateResult2_1 (copy), UseStateResult2_3 (copy), UseStateResult2 (copy)
 		if UseStateResult then
 			UseResult1()
-			
-			return
 		else
 			UseMemoResult.refresh()
 			UseStateResult2_2(UseMemoResult.getSnapshot() or {})
@@ -106,8 +107,6 @@ return ReactModule.memo(function(Frame)
 		-- upvalues: UseMemoResult (copy), UseResult1 (copy), UseStateResult2_3 (copy)
 		if UseMemoResult.select(p1) then
 			UseResult1()
-			
-			return
 		else
 			UseStateResult2_3("Could not save this location. Try again.")
 		end
@@ -124,23 +123,27 @@ return ReactModule.memo(function(Frame)
 	end, { UseStateResult3, UseSignalStateResult })
 	local VisibleRoster = PopForcePickerModelModule.getVisibleRoster(UseMemoResult1, UseSignalStateResult, UseStateResult1)
 	
-	return if UseSignalStateResult1 then ReactModule.createElement(PopForcePickerViewModule, {
-		LayoutOrder = Frame.LayoutOrder,
-		compact = Frame.compact,
-		forcedPop = UseSignalStateResult,
-		rows = VisibleRoster,
-		hasMore = #UseMemoResult1 > 5,
-		showAll = UseStateResult1,
-		isOpen = UseStateResult,
-		errorText = UseStateResult4,
-		tokens = UseTokensResult,
-		anchorRef = UseRefResult,
-		menuSize = Vector2.new(math.min(UseTokensResult.Size.Size_1200 * 7, (math.max(1, UseStateResult5.X - UseTokensResult.Margin.Medium * 2))), (math.min(UseStateResult6, (math.max(1, UseStateResult5.Y - UseTokensResult.Margin.Medium * 2))))),
-		onCanvasSizeChanged = UseResult,
-		focusRef = UseFocusRootResult,
-		onToggleMenu = UseResult2,
-		onClose = UseResult1,
-		onSelect = UseResult3,
-		onToggleShowAll = UseResult4
-	}) else nil
+	if UseSignalStateResult1 then
+		return ReactModule.createElement(PopForcePickerViewModule, {
+			LayoutOrder = Frame.LayoutOrder,
+			compact = Frame.compact,
+			forcedPop = UseSignalStateResult,
+			rows = VisibleRoster,
+			hasMore = #UseMemoResult1 > 5,
+			showAll = UseStateResult1,
+			isOpen = UseStateResult,
+			errorText = UseStateResult4,
+			tokens = UseTokensResult,
+			anchorRef = UseRefResult,
+			menuSize = Vector2.new(math.min(UseTokensResult.Size.Size_1200 * 7, (math.max(1, UseStateResult5.X - UseTokensResult.Margin.Medium * 2))), (math.min(UseStateResult6, (math.max(1, UseStateResult5.Y - UseTokensResult.Margin.Medium * 2))))),
+			onCanvasSizeChanged = UseResult,
+			focusRef = UseFocusRootResult,
+			onToggleMenu = UseResult2,
+			onClose = UseResult1,
+			onSelect = UseResult3,
+			onToggleShowAll = UseResult4
+		})
+	else
+		return nil
+	end
 end)

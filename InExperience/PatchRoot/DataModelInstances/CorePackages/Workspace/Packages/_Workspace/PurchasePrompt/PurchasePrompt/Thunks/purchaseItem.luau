@@ -1,4 +1,7 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.3ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local HttpService = game:GetService("HttpService")
 local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
@@ -49,27 +52,25 @@ local FFlagPurchasePromptHandleEngineGcsChallengesModule = require(PurchasePromp
 local FFlagEnableMarketplacePurchaseDeepLinkAttribution = require(Parent.SharedFlags).FFlagEnableMarketplacePurchaseDeepLinkAttribution
 local FFlagEnableNonCollectiblePurchaseCountersLua = require(Parent.SharedFlags).FFlagEnableNonCollectiblePurchaseCountersLua
 local FFlagLuaAppsEnablePromptVIPServerPurchase = require(Parent.SharedFlags).FFlagLuaAppsEnablePromptVIPServerPurchase
-local list = { NetworkModule, AnalyticsModule, ExternalSettingsModule }
+local List = { NetworkModule, AnalyticsModule, ExternalSettingsModule }
 
 function isLuaPurchase(p1): boolean
 	-- upvalues: ProductTypeEnum (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy)
 	return p1 ~= nil and (p1.kind == ProductTypeEnum.Product and p1.universeId ~= nil or (p1.kind == ProductTypeEnum.Experience or (p1.kind == ProductTypeEnum.Look or (FFlagEnableUnifiedPurchaseFlowForDevSubs and p1.kind == ProductTypeEnum.DeveloperSubscription or FFlagLuaAppsEnablePromptVIPServerPurchase and p1.kind == ProductTypeEnum.VIPServer))))
 end
 
-local function _(p1, LargeRobuxUpsell)
+local function closePromptAfterChallengeCancelled(p1, LargeRobuxUpsell)
 	-- upvalues: PurchaseFlowModule (copy), CompleteRequestModule (copy), HideWindowModule (copy)
 	if LargeRobuxUpsell == PurchaseFlowModule.RobuxUpsellV2 or LargeRobuxUpsell == PurchaseFlowModule.LargeRobuxUpsell then
 		p1:dispatch(CompleteRequestModule())
-		
-		return
 	else
 		p1:dispatch(HideWindowModule())
 	end
 end
 
 return function()
-	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), ExternalSettingsModule (copy), AnalyticsModule (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy), StartPurchaseModule (copy), Workspace (copy), RequestTypeModule (copy), ExperienceAuthService (copy), CompletePurchaseModule (copy), PurchaseFlowModule (copy), SetPromptStateModule (copy), PromptStateModule (copy), HttpService (copy), SelectProductPriceModule (copy), DerivePurchaseOptionsFromCartPricingResponseModule (copy), FFlagEnableMarketplacePurchaseDeepLinkAttribution (copy), FFlagMockDevSubPurchaseInStudioModule (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), ProductTypeEnum (copy), PerformLuaPurchaseModule (copy), GetFFlagEnableCreatorStorePurchasingCutoverModule (copy), IsCreatorStoreAssetTypeModule (copy), PerformCreatorStorePurchaseModule (copy), PromiseModule (copy), ErrorOccurredModule (copy), PerformPurchaseV2Module (copy), FFlagPurchasePromptHandleEngineGcsChallengesModule (copy), PurchaseErrorModule (copy), CompleteRequestModule (copy), HideWindowModule (copy), IsEconomicRestrictionResponseFunction (copy), ParseEconomicRestrictionsFailureReasonFunction (copy), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (copy), SetEconomicRestrictionErrorModule (copy), HandlePriceChangedErrorModule (copy), FFlagEnableNonCollectiblePurchaseCountersLua (copy), ReportPurchasePromptNonCollectiblePurchaseModule (copy), FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow (copy), EngineFeatureEnablePurchasePayload (copy), MergeOfferIdsIntoPurchasePayloadModule (copy), PerformPurchaseModule (copy), ItemTypeModule (copy), GetToolAssetModule (copy), Players (copy)
-	return ThunkModule.new(script.Name, list, function(p1, p2)
+	-- upvalues: ThunkModule (copy), List (copy), NetworkModule (copy), ExternalSettingsModule (copy), AnalyticsModule (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy), StartPurchaseModule (copy), Workspace (copy), RequestTypeModule (copy), ExperienceAuthService (copy), CompletePurchaseModule (copy), PurchaseFlowModule (copy), SetPromptStateModule (copy), PromptStateModule (copy), HttpService (copy), SelectProductPriceModule (copy), DerivePurchaseOptionsFromCartPricingResponseModule (copy), FFlagEnableMarketplacePurchaseDeepLinkAttribution (copy), FFlagMockDevSubPurchaseInStudioModule (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), ProductTypeEnum (copy), PerformLuaPurchaseModule (copy), GetFFlagEnableCreatorStorePurchasingCutoverModule (copy), IsCreatorStoreAssetTypeModule (copy), PerformCreatorStorePurchaseModule (copy), PromiseModule (copy), ErrorOccurredModule (copy), PerformPurchaseV2Module (copy), FFlagPurchasePromptHandleEngineGcsChallengesModule (copy), PurchaseErrorModule (copy), CompleteRequestModule (copy), HideWindowModule (copy), IsEconomicRestrictionResponseFunction (copy), ParseEconomicRestrictionsFailureReasonFunction (copy), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (copy), SetEconomicRestrictionErrorModule (copy), HandlePriceChangedErrorModule (copy), FFlagEnableNonCollectiblePurchaseCountersLua (copy), ReportPurchasePromptNonCollectiblePurchaseModule (copy), FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow (copy), EngineFeatureEnablePurchasePayload (copy), MergeOfferIdsIntoPurchasePayloadModule (copy), PerformPurchaseModule (copy), ItemTypeModule (copy), GetToolAssetModule (copy), Players (copy)
+	return ThunkModule.new(script.Name, List, function(p1, p2)
 		-- upvalues: NetworkModule (upval), ExternalSettingsModule (upval), AnalyticsModule (upval), LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), StartPurchaseModule (upval), Workspace (upval), RequestTypeModule (upval), ExperienceAuthService (upval), CompletePurchaseModule (upval), PurchaseFlowModule (upval), SetPromptStateModule (upval), PromptStateModule (upval), HttpService (upval), SelectProductPriceModule (upval), DerivePurchaseOptionsFromCartPricingResponseModule (upval), FFlagEnableMarketplacePurchaseDeepLinkAttribution (upval), FFlagMockDevSubPurchaseInStudioModule (upval), FFlagEnableUnifiedPurchaseFlowForDevSubs (upval), ProductTypeEnum (upval), PerformLuaPurchaseModule (upval), GetFFlagEnableCreatorStorePurchasingCutoverModule (upval), IsCreatorStoreAssetTypeModule (upval), PerformCreatorStorePurchaseModule (upval), PromiseModule (upval), ErrorOccurredModule (upval), PerformPurchaseV2Module (upval), FFlagPurchasePromptHandleEngineGcsChallengesModule (upval), PurchaseErrorModule (upval), CompleteRequestModule (upval), HideWindowModule (upval), IsEconomicRestrictionResponseFunction (upval), ParseEconomicRestrictionsFailureReasonFunction (upval), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (upval), SetEconomicRestrictionErrorModule (upval), HandlePriceChangedErrorModule (upval), FFlagEnableNonCollectiblePurchaseCountersLua (upval), ReportPurchasePromptNonCollectiblePurchaseModule (upval), FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow (upval), EngineFeatureEnablePurchasePayload (upval), MergeOfferIdsIntoPurchasePayloadModule (upval), PerformPurchaseModule (upval), ItemTypeModule (upval), GetToolAssetModule (upval), Players (upval)
 		local v1 = p2[NetworkModule]
 		local v2 = p2[ExternalSettingsModule]
@@ -177,12 +178,8 @@ return function()
 							end
 						end
 						p1:dispatch(ErrorOccurredModule(Err))
-						
-						return
 					elseif PurchaseFlow == PurchaseFlowModule.RobuxUpsellV2 or PurchaseFlow == PurchaseFlowModule.LargeRobuxUpsell then
 						p1:dispatch(CompleteRequestModule())
-						
-						return
 					else
 						p1:dispatch(HideWindowModule())
 					end
@@ -201,12 +198,16 @@ return function()
 				if ItemType ~= ItemTypeModule.Bundle then
 					v3.signalPurchaseSuccess(Id, InfoType, SelectProductPriceModuleResult, Result)
 				end
-				return if EquipIfPurchased and AssetTypeId == 19 then GetToolAssetModule(v1, Id):andThen(function(Result)
-					-- upvalues: Players (upval)
-					if Result then
-						Result.Parent = Players.LocalPlayer.Backpack
-					end
-				end) else PromiseModule.resolve()
+				if EquipIfPurchased and AssetTypeId == 19 then
+					return GetToolAssetModule(v1, Id):andThen(function(Result)
+						-- upvalues: Players (upval)
+						if Result then
+							Result.Parent = Players.LocalPlayer.Backpack
+						end
+					end)
+				else
+					return PromiseModule.resolve()
+				end
 			end):catch(function(Err)
 				-- upvalues: FFlagPurchasePromptHandleEngineGcsChallengesModule (upval), PurchaseErrorModule (upval), p1 (copy), PurchaseFlow (copy), PurchaseFlowModule (upval), CompleteRequestModule (upval), HideWindowModule (upval), IsEconomicRestrictionResponseFunction (upval), ParseEconomicRestrictionsFailureReasonFunction (upval), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (upval), SetEconomicRestrictionErrorModule (upval), ErrorOccurredModule (upval), HandlePriceChangedErrorModule (upval), State1 (copy), v3 (copy), ProductId (copy), InfoType (copy), Platform (copy)
 				if not FFlagPurchasePromptHandleEngineGcsChallengesModule or Err ~= PurchaseErrorModule.ChallengeCancelled then
@@ -225,20 +226,14 @@ return function()
 						end
 					end
 					p1:dispatch(ErrorOccurredModule(Err))
-					
-					return
 				elseif PurchaseFlow == PurchaseFlowModule.RobuxUpsellV2 or PurchaseFlow == PurchaseFlowModule.LargeRobuxUpsell then
 					p1:dispatch(CompleteRequestModule())
-					
-					return
 				else
 					p1:dispatch(HideWindowModule())
 				end
 			end)
 		elseif FFlagMockDevSubPurchaseInStudioModule and FFlagEnableUnifiedPurchaseFlowForDevSubs and State1.productPayload.kind == ProductTypeEnum.DeveloperSubscription and v2.isStudio() then
 			p1:dispatch(CompletePurchaseModule())
-			
-			return
 		else
 			p1:dispatch(PerformLuaPurchaseModule())
 		end

@@ -1,14 +1,18 @@
-﻿local ChromeShared = script:FindFirstAncestor("ChromeShared")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 21.7ms ]]
+
+local ChromeShared = script:FindFirstAncestor("ChromeShared")
 local CorePackages = game:GetService("CorePackages")
 local LocalizationService = game:GetService("LocalizationService")
 local UserInputService = game:GetService("UserInputService")
 local GamepadService = game:GetService("GamepadService")
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
+local AppCommonLibModule = require(CorePackages.Workspace.Packages.AppCommonLib)
 local Localization = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization
 local ChromeModule = require(CorePackages.Workspace.Packages.Chrome)
 local SideSheetOpenBehavior = ChromeModule.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromeModule.Enums.SideSheetPlacement
-local Signal = require(CorePackages.Workspace.Packages.AppCommonLib).Signal
+local Signal = AppCommonLibModule.Signal
 local FocusUtils = ChromeModule.FocusUtils
 local FocusOnChromeSignal = FocusUtils.FocusOnChromeSignal
 local FocusOffChromeSignal = FocusUtils.FocusOffChromeSignal
@@ -40,10 +44,10 @@ local InExperienceSideSheetModule = require(CorePackages.Workspace.Packages.InEx
 ToggleSideSheetFunction = InExperienceSideSheetModule.toggleSideSheet
 GetSideSheetVisibilityFunction = InExperienceSideSheetModule.getSideSheetVisibility
 RegisterSideSheetIntegrationsFunction = InExperienceSideSheetModule.registerSideSheetIntegrations
-local ChromeService = {}
-ChromeService.__index = ChromeService
-ChromeService.AvailabilitySignal = ChromeUtilsModule.AvailabilitySignalState
-ChromeService.IntegrationStatus = { None = 0, Icon = 1, Window = 2 }
+local Module = {}
+Module.__index = Module
+Module.AvailabilitySignal = ChromeUtilsModule.AvailabilitySignalState
+Module.IntegrationStatus = { None = 0, Icon = 1, Window = 2 }
 
 function noop() end
 
@@ -51,8 +55,8 @@ local Integration = {
 	id = "div",
 	label = "div",
 	hideNotificationCountWhileOpen = false,
-	initialAvailability = ChromeService.AvailabilitySignal.Unavailable,
-	availability = AvailabilitySignal.new(ChromeService.AvailabilitySignal.Unavailable),
+	initialAvailability = Module.AvailabilitySignal.Unavailable,
+	availability = AvailabilitySignal.new(Module.AvailabilitySignal.Unavailable),
 	notification = NotifySignal.new(),
 	components = {},
 	sideSheetPlacement = if IsSideSheetEnabledModule then SideSheetPlacement.None else nil
@@ -62,9 +66,9 @@ function createUnibarLayoutInfo(p1, p2): Rect
 	return Rect.new(p1, p1 + p2)
 end
 
-function ChromeService.new()
-	-- upvalues: LocalizationService (copy), FFlagEnableConsoleExpControls (copy), ShortcutServiceModule (copy), ChromeUtilsModule (copy), ObservableValue (copy), NotifySignal (copy), Localization (copy), FFlagChromeNineDotActivityIndicator (copy), Signal (copy), IsInExperienceUIVREnabled (copy), ChromeService (copy), ViewportUtilModule (copy), ChromeDeprecateMRUs (copy), FocusOnChromeSignal (copy), FocusOffChromeSignal (copy)
-	local config = {
+function Module.new()
+	-- upvalues: LocalizationService (copy), FFlagEnableConsoleExpControls (copy), ShortcutServiceModule (copy), ChromeUtilsModule (copy), ObservableValue (copy), NotifySignal (copy), Localization (copy), FFlagChromeNineDotActivityIndicator (copy), Signal (copy), IsInExperienceUIVREnabled (copy), Module (copy), ViewportUtilModule (copy), ChromeDeprecateMRUs (copy), FocusOnChromeSignal (copy), FocusOffChromeSignal (copy)
+	local Data = {
 		_shortcutService = if FFlagEnableConsoleExpControls then ShortcutServiceModule.new() else nil,
 		_layout = ChromeUtilsModule.ObservableValue.new(createUnibarLayoutInfo(Vector2.zero, Vector2.zero)),
 		_menuAbsolutePosition = Vector2.zero,
@@ -100,94 +104,97 @@ function ChromeService.new()
 		_topBarVisibility = if IsInExperienceUIVREnabled then ObservableValue.new(nil) else nil,
 		_inFocusNav = ObservableValue.new(false)
 	}
-	local self = setmetatable(config, ChromeService)
+	local Meta = setmetatable(Data, Module)
 	ViewportUtilModule.viewport:connect(function(p1)
-		-- upvalues: ChromeDeprecateMRUs (upval), self (copy)
+		-- upvalues: ChromeDeprecateMRUs (upval), Meta (copy)
 		if ChromeDeprecateMRUs then
-			self:updateWindowSizeSignals()
-			
-			return
+			Meta:updateWindowSizeSignals()
 		else
-			self:updateScreenSize(p1.size, p1.isMobileDevice, p1.portraitOrientation, p1.tinyPortrait)
+			Meta:updateScreenSize(p1.size, p1.isMobileDevice, p1.portraitOrientation, p1.tinyPortrait)
 		end
 	end, true)
 	
 	if FFlagEnableConsoleExpControls then
-		config._shortcutService.onShortcutBarChanged:connect(function(p1)
-			-- upvalues: self (copy)
-			self._currentShortcutBar:set(p1)
+		Data._shortcutService.onShortcutBarChanged:connect(function(p1)
+			-- upvalues: Meta (copy)
+			Meta._currentShortcutBar:set(p1)
 		end)
 	end
 	if FFlagChromeNineDotActivityIndicator then
-		config._currentSubMenu:connect(function()
-			-- upvalues: self (copy)
-			self:updateNineDotActivityIndicatorVisible()
+		Data._currentSubMenu:connect(function()
+			-- upvalues: Meta (copy)
+			Meta:updateNineDotActivityIndicatorVisible()
 		end)
 	end
 	FocusOnChromeSignal:connect(function(p1)
-		-- upvalues: config (copy), self (copy)
-		if p1 and not config._subMenuConfig.nine_dot[p1] then
-			self:setSelected(p1)
+		-- upvalues: Data (copy), Meta (copy)
+		if p1 and not Data._subMenuConfig.nine_dot[p1] then
+			Meta:setSelected(p1)
 		end
-		self:enableFocusNav()
+		Meta:enableFocusNav()
 	end)
 	FocusOffChromeSignal:connect(function()
-		-- upvalues: self (copy), FFlagEnableConsoleExpControls (upval)
-		self:disableFocusNav()
+		-- upvalues: Meta (copy), FFlagEnableConsoleExpControls (upval)
+		Meta:disableFocusNav()
 		
 		if FFlagEnableConsoleExpControls then
-			self:setShortcutBar(nil)
+			Meta:setShortcutBar(nil)
 		end
 	end)
 	
-	return self
+	return Meta
 end
 
-function ChromeService:storeChromeInteracted()
+function Module:storeChromeInteracted()
 	-- upvalues: LocalStoreModule (copy)
 	if LocalStoreModule.isEnabled() then
 		LocalStoreModule.storeForLocalPlayer("ChromeInteracted3", true)
 	end
 end
 
-function ChromeService:updateScreenSize(_, IsMobileDevice, PortraitOrientation, TinyPortrait)
+function Module:updateScreenSize(_, IsMobileDevice, PortraitOrientation, TinyPortrait)
 	-- upvalues: ConstantsModule (copy)
-	local MOBILETINYPORTRAITSLOTSDelta = if IsMobileDevice then if TinyPortrait then ConstantsModule.MOBILE_TINY_PORTRAIT_SLOTS - ConstantsModule.CORE_SLOTS elseif PortraitOrientation then ConstantsModule.MOBILE_PORTRAIT_SLOTS - ConstantsModule.CORE_SLOTS else ConstantsModule.MOBILE_LANDSCAPE_SLOTS - ConstantsModule.CORE_SLOTS else ConstantsModule.NON_MOBILE_SLOTS - ConstantsModule.CORE_SLOTS
+	local MobileTinyPortraitSlotsDelta = if IsMobileDevice then if TinyPortrait then ConstantsModule.MOBILE_TINY_PORTRAIT_SLOTS - ConstantsModule.CORE_SLOTS elseif PortraitOrientation then ConstantsModule.MOBILE_PORTRAIT_SLOTS - ConstantsModule.CORE_SLOTS else ConstantsModule.MOBILE_LANDSCAPE_SLOTS - ConstantsModule.CORE_SLOTS else ConstantsModule.NON_MOBILE_SLOTS - ConstantsModule.CORE_SLOTS
 	
-	if MOBILETINYPORTRAITSLOTSDelta ~= self._mostRecentlyUsedAndPinnedLimit then
-		self._mostRecentlyUsedAndPinnedLimit = MOBILETINYPORTRAITSLOTSDelta
+	if MobileTinyPortraitSlotsDelta ~= self._mostRecentlyUsedAndPinnedLimit then
+		self._mostRecentlyUsedAndPinnedLimit = MobileTinyPortraitSlotsDelta
 		self:updateMenuList()
 		self:updateNotificationTotals()
 	end
 	self:updateWindowSizeSignals()
 end
 
-function ChromeService.updateWindowSizeSignals(p1)
-	for _, integration in p1._integrations do
-		if integration.windowSize then
-			integration.windowSize:updateConstraints()
+function Module.updateWindowSizeSignals(p1)
+	for _, Integration in p1._integrations do
+		if Integration.windowSize then
+			Integration.windowSize:updateConstraints()
 		end
 	end
 end
 
-function ChromeService:notificationIndicator()
+function Module:notificationIndicator()
 	return self._notificationIndicator
 end
 
-function ChromeService:nineDotActivityIndicatorVisible()
+function Module:nineDotActivityIndicatorVisible()
 	return self._nineDotActivityIndicatorVisible
 end
 
-function ChromeService:setNineDotActivityIndicatorVisible(p2, p3)
+function Module:setNineDotActivityIndicatorVisible(p2, p3)
 	self._nineDotActivityIndicatorKeys[p2] = if p3 then true else nil
 	self:updateNineDotActivityIndicatorVisible()
 end
 
-function ChromeService:updateNineDotActivityIndicatorVisible()
-	self._nineDotActivityIndicatorVisible:set(self._currentSubMenu:get() ~= "nine_dot" and next(self._nineDotActivityIndicatorKeys) ~= nil)
+function Module:updateNineDotActivityIndicatorVisible()
+	local HasNextEntry = next(self._nineDotActivityIndicatorKeys) ~= nil
+	
+	if self._currentSubMenu:get() == "nine_dot" then
+		HasNextEntry = false
+	end
+	self._nineDotActivityIndicatorVisible:set(HasNextEntry)
 end
 
-function ChromeService:toggleSubMenu(GetResult)
+function Module:toggleSubMenu(GetResult)
 	-- upvalues: IsSideSheetEnabledModule (copy), ToggleSideSheetFunction (ref)
 	if IsSideSheetEnabledModule and ToggleSideSheetFunction then
 		ToggleSideSheetFunction(true)
@@ -201,22 +208,20 @@ function ChromeService:toggleSubMenu(GetResult)
 	end
 	if self._currentSubMenu:get() == GetResult then
 		self._currentSubMenu:set(nil)
-		
-		return
 	else
 		self._currentSubMenu:set(GetResult)
 	end
 end
 
-function ChromeService:currentSubMenu()
+function Module:currentSubMenu()
 	return self._currentSubMenu
 end
 
-function ChromeService:inFocusNav()
+function Module:inFocusNav()
 	return self._inFocusNav
 end
 
-function ChromeService:enableFocusNav()
+function Module:enableFocusNav()
 	-- upvalues: GamepadService (copy), FFlagEnableConsoleExpControls (copy), ConstantsModule (copy)
 	if GamepadService.GamepadCursorEnabled then return end
 	if not self._inFocusNav:get() then
@@ -227,7 +232,7 @@ function ChromeService:enableFocusNav()
 	end
 end
 
-function ChromeService:disableFocusNav()
+function Module:disableFocusNav()
 	-- upvalues: GamepadService (copy)
 	if GamepadService.GamepadCursorEnabled then return end
 	if self._inFocusNav:get() then
@@ -237,42 +242,42 @@ function ChromeService:disableFocusNav()
 	end
 end
 
-function ChromeService:toggleWindow(Key)
-	-- upvalues: ChromeService (copy), LocalStoreModule (copy)
+function Module:toggleWindow(Key)
+	-- upvalues: Module (copy), LocalStoreModule (copy)
 	if self._integrations[Key].components.Window then
-		if self._integrationsStatus[Key] and self._integrationsStatus[Key] ~= ChromeService.IntegrationStatus.None and self._integrationsStatus[Key] ~= ChromeService.IntegrationStatus.Icon then
-			self._integrationsStatus[Key] = ChromeService.IntegrationStatus.Icon
+		if self._integrationsStatus[Key] and self._integrationsStatus[Key] ~= Module.IntegrationStatus.None and self._integrationsStatus[Key] ~= Module.IntegrationStatus.Icon then
+			self._integrationsStatus[Key] = Module.IntegrationStatus.Icon
 		else
-			self._integrationsStatus[Key] = ChromeService.IntegrationStatus.Window
+			self._integrationsStatus[Key] = Module.IntegrationStatus.Window
 		end
 		self._onIntegrationStatusChanged:fire(Key, self._integrationsStatus[Key])
 	end
 	if LocalStoreModule.isEnabled() and self._integrations[Key] and self._integrations[Key].persistWindowState then
 		local ChromeWindowStatus = LocalStoreModule.loadForLocalPlayer("ChromeWindowStatus") or {}
-		ChromeWindowStatus[Key] = self._integrationsStatus[Key] == ChromeService.IntegrationStatus.Window
+		ChromeWindowStatus[Key] = self._integrationsStatus[Key] == Module.IntegrationStatus.Window
 		LocalStoreModule.storeForLocalPlayer("ChromeWindowStatus", ChromeWindowStatus)
 	end
 	self:updateMenuList()
 end
 
-function ChromeService:isWindowOpen(Id): boolean
-	-- upvalues: ChromeService (copy)
-	return self._integrations[Id].components.Window and self._integrationsStatus[Id] == ChromeService.IntegrationStatus.Window
+function Module:isWindowOpen(Id): boolean
+	-- upvalues: Module (copy)
+	return self._integrations[Id].components.Window and self._integrationsStatus[Id] == Module.IntegrationStatus.Window
 end
 
-function ChromeService:menuList()
+function Module:menuList()
 	return self._menuList
 end
 
-function ChromeService:windowList()
+function Module:windowList()
 	return self._windowList
 end
 
-function ChromeService.dragConnection(p2, p3)
+function Module.dragConnection(p2, p3)
 	return if p2._integrations[p3] then p2._dragConnection[p3] else nil
 end
 
-function ChromeService:updateLocalization(Integration)
+function Module:updateLocalization(Integration)
 	local Label = ""
 	local Label1 = ""
 	self._localizedLabelKeys[Integration.id] = {}
@@ -306,13 +311,13 @@ function ChromeService:updateLocalization(Integration)
 	return Integration
 end
 
-function ChromeService:register(Integration)
-	-- upvalues: IsSideSheetEnabledModule (copy), SideSheetPlacement (copy), FFlagKeepSideSheetOpenBesideMenu (copy), SideSheetOpenBehavior (copy), ChromeService (copy), AvailabilitySignal (copy), NotifySignal (copy), WindowSizeSignalModule (copy), ConstantsModule (copy), FFlagEnableConsoleExpControls (copy), GamepadService (copy)
+function Module:register(Integration)
+	-- upvalues: IsSideSheetEnabledModule (copy), SideSheetPlacement (copy), FFlagKeepSideSheetOpenBesideMenu (copy), SideSheetOpenBehavior (copy), Module (copy), AvailabilitySignal (copy), NotifySignal (copy), WindowSizeSignalModule (copy), ConstantsModule (copy), FFlagEnableConsoleExpControls (copy), GamepadService (copy)
 	if self._integrations[Integration.id] then
 		warn(string.format(Integration.id .. "already registered", debug.traceback()))
 		
-		for _, value in self._integrationsConnections[Integration.id] do
-			value:disconnect()
+		for _, Value in self._integrationsConnections[Integration.id] do
+			Value:disconnect()
 		end
 	end
 	self._integrationsConnections[Integration.id] = {}
@@ -327,10 +332,10 @@ function ChromeService:register(Integration)
 		end
 	end
 	if Integration.initialAvailability == nil then
-		Integration.initialAvailability = ChromeService.AvailabilitySignal.Unavailable
+		Integration.initialAvailability = Module.AvailabilitySignal.Unavailable
 	end
 	if Integration.availability == nil then
-		Integration.availability = AvailabilitySignal.new(Integration.initialAvailability or ChromeService.AvailabilitySignal.Unavailable)
+		Integration.availability = AvailabilitySignal.new(Integration.initialAvailability or Module.AvailabilitySignal.Unavailable)
 	end
 	if Integration.notification == nil then
 		Integration.notification = NotifySignal.new()
@@ -353,11 +358,16 @@ function ChromeService:register(Integration)
 	if Integration.windowSize == nil and Integration.components and Integration.components.Window then
 		Integration.windowSize = WindowSizeSignalModule.new()
 	end
-	if ChromeService:getWindowStatusFromStore(Integration.id) and Integration.persistWindowState or Integration.windowDefaultOpen then
-		self._integrationsStatus[Integration.id] = ChromeService.IntegrationStatus.Window
+	if Module:getWindowStatusFromStore(Integration.id) and Integration.persistWindowState or Integration.windowDefaultOpen then
+		self._integrationsStatus[Integration.id] = Module.IntegrationStatus.Window
 		self._onIntegrationStatusChanged:fire(Integration.id, self._integrationsStatus[Integration.id])
 	end
-	self._windowPositions[Integration.id] = if Integration.startingWindowPosition then Integration.persistWindowState and self:getWindowPositionFromStore(Integration.id) or Integration.startingWindowPosition else UDim2.fromOffset(ConstantsModule.MENU_ICON_SCREEN_SIDE_OFFSET, ConstantsModule.WINDOW_DEFAULT_PADDING)
+	local _UDim2 = UDim2.fromOffset(ConstantsModule.MENU_ICON_SCREEN_SIDE_OFFSET, ConstantsModule.WINDOW_DEFAULT_PADDING)
+	
+	if Integration.startingWindowPosition then
+		_UDim2 = Integration.persistWindowState and self:getWindowPositionFromStore(Integration.id) or Integration.startingWindowPosition
+	end
+	self._windowPositions[Integration.id] = _UDim2
 	Integration = self:updateLocalization(Integration)
 	local UpdateLocalizationResult = Integration
 	self._integrations[Integration.id] = UpdateLocalizationResult
@@ -374,7 +384,7 @@ function ChromeService:register(Integration)
 	return UpdateLocalizationResult
 end
 
-function ChromeService.createIconProps(p2, Id, Count)
+function Module.createIconProps(p2, Id, Count)
 	-- upvalues: Integration (copy)
 	local Count1 = Count or 0
 	
@@ -398,7 +408,7 @@ function ChromeService.createIconProps(p2, Id, Count)
 	}
 end
 
-function ChromeService:createWidgetProps(Id, Count)
+function Module:createWidgetProps(Id, Count)
 	local Integration = self._integrations[Id]
 	
 	return if Integration and Integration.components.Widget then {
@@ -411,60 +421,60 @@ function ChromeService:createWidgetProps(Id, Count)
 	} else nil
 end
 
-function ChromeService:isIntegrationValid(p2): boolean
-	-- upvalues: ChromeService (copy)
+function Module:isIntegrationValid(p2): boolean
+	-- upvalues: Module (copy)
 	local Integration = self._integrations[p2]
 	
 	if Integration then
 		local Availability = Integration.availability
 		
-		return Availability and Availability:get() ~= ChromeService.AvailabilitySignal.Unavailable
+		return Availability and Availability:get() ~= Module.AvailabilitySignal.Unavailable
 	else
 		return false
 	end
 end
 
-function ChromeService:updateMenuList()
+function Module:updateMenuList()
 	-- upvalues: Integration (copy), IsSideSheetEnabledModule (copy), FFlagEnableChromeWindowsNotInMenu (copy)
 	local Count = 0
-	local Count1 = 0
+	local Order = 0
 	
 	local function iconProps(Id)
-		-- upvalues: Count1 (ref), self (copy)
-		Count1 += 1
+		-- upvalues: Order (ref), self (copy)
+		Order += 1
 		
-		return self:createIconProps(Id, Count1)
+		return self:createIconProps(Id, Order)
 	end
 	
 	local function windowProps(Id)
-		-- upvalues: Count1 (ref), self (copy), Integration (upval)
-		Count1 += 1
+		-- upvalues: Order (ref), self (copy), Integration (upval)
+		Order += 1
 		
 		return if self._integrations[Id] then {
 			id = Id,
 			children = {},
-			order = Count1,
+			order = Order,
 			component = self._integrations[Id].components.Window,
 			activated = noop,
 			integration = self._integrations[Id]
 		} else {
 			id = Id,
 			children = {},
-			order = Count1,
+			order = Order,
 			activated = noop,
 			integration = Integration
 		}
 	end
 	
 	local function divider(_)
-		-- upvalues: Count (ref), Count1 (ref), Integration (upval)
+		-- upvalues: Count (ref), Order (ref), Integration (upval)
 		Count += 1
-		Count1 += 1
+		Order += 1
 		
 		return {
 			isDivider = true,
 			id = "DIV" .. Count,
-			order = Count1,
+			order = Order,
 			children = {},
 			activated = noop,
 			integration = Integration
@@ -472,8 +482,8 @@ function ChromeService:updateMenuList()
 	end
 	
 	local function collectMenu(MenuConfig, IconProps, List): number
-		-- upvalues: divider (copy), Count (ref), collectMenu (copy), IsSideSheetEnabledModule (upval), self (copy), Count1 (ref), windowProps (copy), iconProps (copy)
-		local Count2 = 0
+		-- upvalues: divider (copy), Count (ref), collectMenu (copy), IsSideSheetEnabledModule (upval), self (copy), Order (ref), windowProps (copy), iconProps (copy)
+		local Count1 = 0
 		
 		for i, Id in pairs(MenuConfig) do
 			if type(Id) == "table" then
@@ -492,16 +502,16 @@ function ChromeService:updateMenuList()
 						if self:isWindowOpen(Id) then
 							table.insert(List, (windowProps(Id)))
 							table.insert(IconProps.children, iconProps(Id))
-							Count2 += 1
+							Count1 += 1
 						else
 							table.insert(IconProps.children, iconProps(Id))
-							Count2 += 1
+							Count1 += 1
 						end
 					end
 				elseif self:isIntegrationValid(Id) then
+					Order += 1
+					local IconProps1 = self:createIconProps(Id, Order)
 					Count1 += 1
-					local IconProps1 = self:createIconProps(Id, Count1)
-					Count2 += 1
 					collectMenu(self._subMenuConfig[Id], IconProps1, List)
 					
 					if #IconProps1.children > 0 then
@@ -510,35 +520,35 @@ function ChromeService:updateMenuList()
 				end
 			end
 		end
-		return Count2
+		return Count1
 	end
 	
-	local config = { children = {} }
+	local Config = { children = {} }
 	local List = {}
-	collectMenu(self._menuConfig, config, List)
+	collectMenu(self._menuConfig, Config, List)
 	
-	if #config.children and config.children[#config.children] and config.children[#config.children].isDivider then
-		table.remove(config.children, #config.children)
+	if #Config.children and Config.children[#Config.children] and Config.children[#Config.children].isDivider then
+		table.remove(Config.children, #Config.children)
 	end
 	if FFlagEnableChromeWindowsNotInMenu then
-		local t = {}
+		local T = {}
 		
-		for i, value in List do
-			t[value.id] = true
+		for i, Value in List do
+			T[Value.id] = true
 		end
 		for i, _ in self._integrations do
-			if self:isWindowOpen(i) and not t[i] then
+			if self:isWindowOpen(i) and not T[i] then
 				table.insert(List, (windowProps(i)))
 			end
 		end
 	end
-	self._menuList:set(config.children)
+	self._menuList:set(Config.children)
 	self._windowList:set(List)
 	self:repairSelected()
 end
 
 if IsSideSheetEnabledModule then
-	function ChromeService.updateSideSheet(p2)
+	function Module.updateSideSheet(p2)
 		-- upvalues: SideSheetPlacement (copy), FFlagSideSheetUnifiedMenuOrder (copy), FFlagEnableSideSheetWidgets (copy), IsPioneerLaunchFunction (copy), RegisterSideSheetIntegrationsFunction (ref)
 		local Count = 0
 		local AboveFoldIntegrations = {}
@@ -579,8 +589,6 @@ if IsSideSheetEnabledModule then
 					
 					if WidgetProps then
 						table.insert(ScrollableContentTopWidgetIntegrations, WidgetProps)
-						
-						return
 					end
 				end
 			elseif Integration.sideSheetPlacement == SideSheetPlacement.ScrollableContentBottom and (FFlagEnableSideSheetWidgets or IsPioneerLaunchFunction()) then
@@ -592,16 +600,16 @@ if IsSideSheetEnabledModule then
 			end
 		end
 		
-		for _, value in p2._menuConfig do
-			for _, value1 in value do
+		for _, Value in p2._menuConfig do
+			for _, Value1 in Value do
 				Count += 1
-				addIntegration(value1)
+				addIntegration(Value1)
 			end
 		end
-		for _, value2 in p2._subMenuConfig do
-			for _, value3 in value2 do
+		for _, Value2 in p2._subMenuConfig do
+			for _, Value3 in Value2 do
 				Count += 1
-				addIntegration(value3)
+				addIntegration(Value3)
 			end
 		end
 		RegisterSideSheetIntegrationsFunction({
@@ -614,7 +622,7 @@ if IsSideSheetEnabledModule then
 		})
 	end
 end
-function ChromeService:availabilityChanged(_)
+function Module:availabilityChanged(_)
 	-- upvalues: IsSideSheetEnabledModule (copy)
 	self:updateNotificationTotals()
 	self:updateMenuList()
@@ -624,7 +632,7 @@ function ChromeService:availabilityChanged(_)
 	end
 end
 
-function ChromeService:subMenuNotifications(p3)
+function Module:subMenuNotifications(p3)
 	-- upvalues: NotifySignal (copy)
 	if not self._subMenuNotifications[p3] then
 		self._subMenuNotifications[p3] = NotifySignal.new(true)
@@ -632,37 +640,37 @@ function ChromeService:subMenuNotifications(p3)
 	return self._subMenuNotifications[p3]
 end
 
-function ChromeService:totalNotifications()
+function Module:totalNotifications()
 	return self._totalNotifications
 end
 
-function ChromeService:onIntegrationRegistered()
+function Module:onIntegrationRegistered()
 	return self._onIntegrationRegistered
 end
 
-function ChromeService:onIntegrationActivated()
+function Module:onIntegrationActivated()
 	return self._onIntegrationActivated
 end
 
-function ChromeService:onIntegrationHovered()
+function Module:onIntegrationHovered()
 	return self._onIntegrationHovered
 end
 
-function ChromeService:onIntegrationStatusChanged()
+function Module:onIntegrationStatusChanged()
 	return self._onIntegrationStatusChanged
 end
 
-function ChromeService:integrations()
+function Module:integrations()
 	return self._integrations
 end
 
-function ChromeService:updateNotificationTotals()
-	-- upvalues: ChromeService (copy)
+function Module:updateNotificationTotals()
+	-- upvalues: Module (copy)
 	local NewValue = 0
 	
-	for _, integration in self._integrations do
-		if integration.availability:get() ~= ChromeService.AvailabilitySignal.Unavailable and integration.availability:get() ~= ChromeService.AvailabilitySignal.Pinned and not integration.notification:excludeFromTotalCounts() then
-			local GetResult = integration.notification:get()
+	for _, Integration in self._integrations do
+		if Integration.availability:get() ~= Module.AvailabilitySignal.Unavailable and Integration.availability:get() ~= Module.AvailabilitySignal.Pinned and not Integration.notification:excludeFromTotalCounts() then
+			local GetResult = Integration.notification:get()
 			
 			if GetResult and GetResult.type == "count" then
 				assert(typeof(GetResult.value) == "number", "Expected count value to be number")
@@ -672,14 +680,14 @@ function ChromeService:updateNotificationTotals()
 	end
 	self._totalNotifications:fireCount(NewValue)
 	
-	for i, subMenuNotification in self._subMenuNotifications do
+	for i, SubMenuNotification in self._subMenuNotifications do
 		local WithinCurrentTopLevelMenuResult = self:withinCurrentTopLevelMenu(i)
 		local NewValue1 = 0
 		
 		if WithinCurrentTopLevelMenuResult then
-			for _, child in WithinCurrentTopLevelMenuResult.children do
-				if not self:withinCurrentTopLevelMenu(child.id) and child.integration.availability:get() ~= ChromeService.AvailabilitySignal.Unavailable and not child.integration.notification:excludeFromTotalCounts() then
-					local GetResult = child.integration.notification:get()
+			for _, Child in WithinCurrentTopLevelMenuResult.children do
+				if not self:withinCurrentTopLevelMenu(Child.id) and Child.integration.availability:get() ~= Module.AvailabilitySignal.Unavailable and not Child.integration.notification:excludeFromTotalCounts() then
+					local GetResult = Child.integration.notification:get()
 					
 					if GetResult and GetResult.type == "count" then
 						assert(typeof(GetResult.value) == "number", "Expected count value to be number")
@@ -687,18 +695,18 @@ function ChromeService:updateNotificationTotals()
 					end
 				end
 			end
-			subMenuNotification:fireCount(NewValue1)
+			SubMenuNotification:fireCount(NewValue1)
 		end
 	end
 end
 
-function ChromeService:configureMenu(_menuConfig)
+function Module:configureMenu(_menuConfig)
 	self._menuConfig = _menuConfig
 	self:updateNotificationTotals()
 	self:updateMenuList()
 end
 
-function ChromeService:configureSubMenu(p3, p4)
+function Module:configureSubMenu(p3, p4)
 	-- upvalues: NotifySignal (copy), IsSideSheetEnabledModule (copy)
 	self._subMenuConfig[p3] = p4
 	
@@ -714,34 +722,34 @@ function ChromeService:configureSubMenu(p3, p4)
 end
 
 if FFlagEnableConsoleExpControls then
-	function ChromeService:registerShortcut(p3)
-		-- upvalues: ChromeService (copy)
+	function Module:registerShortcut(p3)
+		-- upvalues: Module (copy)
 		self._shortcutService:registerShortcut(p3)
 		local Shortcut = self._shortcutService:getShortcut(p3.id)
 		
 		if Shortcut.integration and self._integrations[Shortcut.integration] then
 			local Integration = self._integrations[Shortcut.integration]
 			
-			if Integration.availability:get() == ChromeService.AvailabilitySignal.Unavailable then
+			if Integration.availability:get() == Module.AvailabilitySignal.Unavailable then
 				Shortcut.availability:unavailable()
 			end
 			Integration.availability:connect(function()
-				-- upvalues: Integration (copy), ChromeService (upval), Shortcut (copy)
+				-- upvalues: Integration (copy), Module (upval), Shortcut (copy)
 				local GetResult = Integration.availability:get()
 				
-				if GetResult == ChromeService.AvailabilitySignal.Unavailable then
+				if GetResult == Module.AvailabilitySignal.Unavailable then
 					Shortcut.availability:unavailable()
 					
 					return
 				end
-				if GetResult == ChromeService.AvailabilitySignal.Available or GetResult == ChromeService.AvailabilitySignal.Pinned then
+				if GetResult == Module.AvailabilitySignal.Available or GetResult == Module.AvailabilitySignal.Pinned then
 					Shortcut.availability:available()
 				end
 			end)
 		end
 	end
 	
-	function ChromeService:activateShortcut(p3)
+	function Module:activateShortcut(p3)
 		-- upvalues: FFlagIntegrationsChromeShortcutTelemetryModule (copy)
 		local Shortcut = self._shortcutService:getShortcut(p3)
 		
@@ -751,93 +759,87 @@ if FFlagEnableConsoleExpControls then
 			if FFlagIntegrationsChromeShortcutTelemetryModule then
 				self._shortcutService:activateShortcut(p3)
 				self._onIntegrationActivated:fire(Shortcut.integration, { fromShortcut = true })
-				
-				return
 			end
 		elseif FFlagIntegrationsChromeShortcutTelemetryModule then
 			self:activate(Shortcut.integration, { fromShortcut = true })
-			
-			return
 		else
 			self:activate(Shortcut.integration)
-			
-			return
 		end
 	end
 	
-	function ChromeService:configureShortcutBar(p3, p4)
+	function Module:configureShortcutBar(p3, p4)
 		self._shortcutService:configureShortcutBar(p3, p4)
 	end
 	
-	function ChromeService:setShortcutBar(UNIBARSHORTCUTBARID)
-		self._shortcutService:setShortcutBar(UNIBARSHORTCUTBARID)
+	function Module:setShortcutBar(UnibarShortcutbarId)
+		self._shortcutService:setShortcutBar(UnibarShortcutbarId)
 	end
 	
-	function ChromeService:getCurrentShortcutBar()
+	function Module:getCurrentShortcutBar()
 		return self._currentShortcutBar
 	end
 	
-	function ChromeService:getShortcutsFromBar(GetResult)
+	function Module:getShortcutsFromBar(GetResult)
 		return self._shortcutService:getShortcutsFromBar(GetResult, self._integrations)
 	end
 	
-	function ChromeService:getCurrentShortcuts()
+	function Module:getCurrentShortcuts()
 		return self:getShortcutsFromBar(self._currentShortcutBar:get())
 	end
 	
-	function ChromeService:onShortcutBarChanged()
+	function Module:onShortcutBarChanged()
 		return self._shortcutService.onShortcutBarChanged
 	end
 	
-	function ChromeService:selectMenuIcon()
+	function Module:selectMenuIcon()
 		self._triggerMenuIcon:fire()
 	end
 	
-	function ChromeService:onTriggerMenuIcon()
+	function Module:onTriggerMenuIcon()
 		return self._triggerMenuIcon
 	end
 	
-	function ChromeService:setHideShortcutBar(p3, p4)
+	function Module:setHideShortcutBar(p3, p4)
 		self._shortcutService:setHideShortcutBar(p3, p4)
 	end
 	
-	function ChromeService:getHideShortcutBar()
+	function Module:getHideShortcutBar()
 		return self._shortcutService:getHideShortcutBar()
 	end
 end
 if IsInExperienceUIVREnabled then
-	function ChromeService:onTriggerVRToggleButton()
+	function Module:onTriggerVRToggleButton()
 		return self._triggerVRToggleButton
 	end
 	
-	function ChromeService:showTopBar()
+	function Module:showTopBar()
 		return self._topBarVisibility:get()
 	end
 	
-	function ChromeService:getTopBarVisibiity()
+	function Module:getTopBarVisibiity()
 		return self._topBarVisibility
 	end
 	
-	function ChromeService:connectTopBarVisibility(_topBarVisibility)
+	function Module:connectTopBarVisibility(_topBarVisibility)
 		self._topBarVisibility = _topBarVisibility
 	end
 end
-function ChromeService:gesture(p3, Connection, InputObject)
+function Module:gesture(p3, Connection, InputObject)
 	if self._integrations[p3] then
 		self._dragConnection[p3] = { connection = Connection, inputObject = InputObject }
 	end
 end
 
-function ChromeService.withinCurrentTopLevelMenu(p3, GetResult)
-	for i, value in p3._menuList:get() do
-		if value.id == GetResult then
-			return value, i
+function Module.withinCurrentTopLevelMenu(p3, GetResult)
+	for i, Value in p3._menuList:get() do
+		if Value.id == GetResult then
+			return Value, i
 		end
 	end
 	return nil, 0
 end
 
-function ChromeService:withinCurrentSubmenu(Id): boolean
+function Module:withinCurrentSubmenu(Id): boolean
 	local GetResult = self._currentSubMenu:get()
 	
 	if not GetResult then
@@ -845,17 +847,17 @@ function ChromeService:withinCurrentSubmenu(Id): boolean
 	end
 	local Children = nil
 	
-	for _, value in self._menuList:get() do
-		if value.id == GetResult then
-			Children = value.children
+	for _, Value in self._menuList:get() do
+		if Value.id == GetResult then
+			Children = Value.children
 			break
 		end
 	end
 	if not Children then
 		return false
 	end
-	for _, child in Children do
-		if child.id == Id then
+	for _, Child in Children do
+		if Child.id == Id then
 			return true
 		end
 	end
@@ -863,24 +865,24 @@ function ChromeService:withinCurrentSubmenu(Id): boolean
 end
 
 if IsSideSheetEnabledModule then
-	function ChromeService.withinOpenSideSheet(p4, Id): boolean
+	function Module.withinOpenSideSheet(p4, Id): boolean
 		-- upvalues: GetSideSheetVisibilityFunction (ref), SideSheetPlacement (copy)
 		if not GetSideSheetVisibilityFunction() then
 			return false
 		end
-		for _, integration in p4._integrations do
-			if integration.id == Id and integration.sideSheetPlacement ~= SideSheetPlacement.None then
+		for _, Integration in p4._integrations do
+			if Integration.id == Id and Integration.sideSheetPlacement ~= SideSheetPlacement.None then
 				return true
 			end
 		end
 		return false
 	end
 end
-function ChromeService:windowPosition(p4)
+function Module:windowPosition(p4)
 	return self._windowPositions[p4]
 end
 
-function ChromeService:updateWindowPosition(Key, Vector)
+function Module:updateWindowPosition(Key, Vector)
 	-- upvalues: LocalStoreModule (copy)
 	if LocalStoreModule.isEnabled() and self._integrations[Key] and self._integrations[Key].persistWindowState then
 		local ChromeWindowPosition = LocalStoreModule.loadForLocalPlayer("ChromeWindowPosition") or {}
@@ -895,12 +897,12 @@ function ChromeService:updateWindowPosition(Key, Vector)
 	self._windowPositions[Key] = Vector
 end
 
-function ChromeService:getWindowStatusFromStore(Id)
+function Module:getWindowStatusFromStore(Id)
 	-- upvalues: LocalStoreModule (copy)
 	return if LocalStoreModule.isEnabled() then (LocalStoreModule.loadForLocalPlayer("ChromeWindowStatus") or {})[Id] or false else nil
 end
 
-function ChromeService:getWindowPositionFromStore(Id)
+function Module:getWindowPositionFromStore(Id)
 	-- upvalues: LocalStoreModule (copy)
 	if LocalStoreModule.isEnabled() then
 		local ChromeWindowPositionEntry = (LocalStoreModule.loadForLocalPlayer("ChromeWindowPosition") or {})[Id] or nil
@@ -911,7 +913,7 @@ function ChromeService:getWindowPositionFromStore(Id)
 	end
 end
 
-function ChromeService:activate(Integration, p4)
+function Module:activate(Integration, p4)
 	-- upvalues: FFlagAllowGrayUnsupportedFeatures (copy), FFlagIntegrationsChromeShortcutTelemetryModule (copy), FFlagEnableConsoleExpControls (copy)
 	local v1 = nil
 	
@@ -963,11 +965,11 @@ function ChromeService:activate(Integration, p4)
 	end
 end
 
-function ChromeService:selectedItem()
+function Module:selectedItem()
 	return self._selectedItem
 end
 
-function ChromeService:setSelected(Id)
+function Module:setSelected(Id)
 	-- upvalues: UserInputService (copy)
 	local WithinCurrentTopLevelMenuResult, WithinCurrentTopLevelMenuResult2 = self:withinCurrentTopLevelMenu(Id or "")
 	
@@ -983,7 +985,7 @@ function ChromeService:setSelected(Id)
 	self._selectedItem:set(Id)
 end
 
-function ChromeService:setSelectedByOffset(p4: number)
+function Module:setSelectedByOffset(p4: number)
 	local GetResult = self._menuList:get()
 	local _, WithinCurrentTopLevelMenuResult2 = self:withinCurrentTopLevelMenu(self._selectedItem:get() or "")
 	
@@ -992,7 +994,7 @@ function ChromeService:setSelectedByOffset(p4: number)
 	end
 end
 
-function ChromeService:repairSelected()
+function Module:repairSelected()
 	if self._selectedItem:get() then
 		local _, WithinCurrentTopLevelMenuResult2 = self:withinCurrentTopLevelMenu(self._selectedItem:get() or "")
 		
@@ -1004,33 +1006,33 @@ function ChromeService:repairSelected()
 	end
 end
 
-function ChromeService:configureOrderAlignment(p4)
+function Module:configureOrderAlignment(p4)
 	if self._orderAlignment:get() ~= p4 then
 		self._orderAlignment:set(p4)
 		self:updateMenuList()
 	end
 end
 
-function ChromeService:orderAlignment()
+function Module:orderAlignment()
 	return self._orderAlignment
 end
 
-function ChromeService:setMenuAbsolutePosition(_menuAbsolutePosition)
+function Module:setMenuAbsolutePosition(_menuAbsolutePosition)
 	if _menuAbsolutePosition ~= self._menuAbsolutePosition then
 		self._menuAbsolutePosition = _menuAbsolutePosition
 		self._layout:set(createUnibarLayoutInfo(_menuAbsolutePosition, self._menuAbsoluteSizeOpen))
 	end
 end
 
-function ChromeService:setMenuAbsoluteSize(_menuAbsoluteSizeOpen)
+function Module:setMenuAbsoluteSize(_menuAbsoluteSizeOpen)
 	if _menuAbsoluteSizeOpen ~= self._menuAbsoluteSizeOpen then
 		self._menuAbsoluteSizeOpen = _menuAbsoluteSizeOpen
 		self._layout:set(createUnibarLayoutInfo(self._menuAbsolutePosition, _menuAbsoluteSizeOpen))
 	end
 end
 
-function ChromeService:layout()
+function Module:layout()
 	return self._layout
 end
 
-return ChromeService
+return Module

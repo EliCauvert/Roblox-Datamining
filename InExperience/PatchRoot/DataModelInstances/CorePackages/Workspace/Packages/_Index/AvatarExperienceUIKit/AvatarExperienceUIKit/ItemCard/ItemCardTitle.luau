@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Text = FoundationModule.Text
@@ -22,7 +25,7 @@ local function ItemCardTitle(Label)
 		
 		if MaxLines then
 			UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-				MaxSize = Vector2.new(1e999, (math.ceil(((TitleTextSize.FontSize or 0) + UseTextSizeOffsetResult) * (TitleTextSize.LineHeight or 1) * MaxLines)))
+				MaxSize = Vector2.new(math.huge, (math.ceil(((TitleTextSize.FontSize or 0) + UseTextSizeOffsetResult) * (TitleTextSize.LineHeight or 1) * MaxLines)))
 			})
 		end
 	end

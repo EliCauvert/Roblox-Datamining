@@ -1,10 +1,17 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
+local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
+local UrlBuilderModule = require(Parent.UrlBuilder)
+local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
+local NavigationModule = require(Parent.Navigation)
 local LinkingProtocolModule = require(Parent.LinkingProtocol)
-local AppPage = require(Parent.RobloxAppEnums).AppPage
-local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
-local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
-local UseNavigationFunction = require(Parent.Navigation).useNavigation
+local AppPage = RobloxAppEnumsModule.AppPage
+local UrlBuilder = UrlBuilderModule.UrlBuilder
+local UseAppPolicyFunction = UniversalAppPolicyModule.useAppPolicy
+local UseNavigationFunction = NavigationModule.useNavigation
 local Default = LinkingProtocolModule.LinkingProtocol.default
 local DeepLinkSource = LinkingProtocolModule.Enums.DeepLinkSource
 local FFlagEnableBlackbirdPageCloseCallback = require(Parent.SharedFlags).FFlagEnableBlackbirdPageCloseCallback
@@ -31,12 +38,8 @@ return function(UniverseId)
 				if Result then
 					if Default:isInternalDlicEnabled() then
 						Default:detectDeeplinkIntent((Default:createInternalDlic(ServersResult, DeepLinkSource.LuaInternal)))
-						
-						return
 					else
 						Default:detectURL(ServersResult)
-						
-						return
 					end
 				elseif UseAppPolicyResult then
 					UseNavigationResult.navigate(AppPage.GenericWebPage, {

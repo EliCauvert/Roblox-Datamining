@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -13,7 +16,11 @@ return {
 			-- upvalues: SignalsModule (upval), Text (copy), DataHydrationModule (upval)
 			return SignalsModule.createComputed(function(p2)
 				-- upvalues: Text (upval), DataHydrationModule (upval)
-				return if Text == nil then nil else DataHydrationModule.Game.getGameInfoStore(p2).getAndFetchGameInfo(Text).data(p2)
+				if Text == nil then
+					return nil
+				else
+					return DataHydrationModule.Game.getGameInfoStore(p2).getAndFetchGameInfo(Text).data(p2)
+				end
 			end)
 		end, { Text })))
 	end,

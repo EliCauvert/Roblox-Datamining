@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -18,8 +21,6 @@ function ChipGroup(p1)
 		-- upvalues: p1 (copy), UseStateResult2_2 (copy), UseStateResult (copy), UseStateResult1 (copy)
 		if p1.scrollingEnabledOverride == nil then
 			UseStateResult2_2(UseStateResult1 < UseStateResult)
-			
-			return
 		else
 			UseStateResult2_2(p1.scrollingEnabledOverride)
 		end
@@ -32,17 +33,18 @@ function ChipGroup(p1)
 		-- upvalues: p1 (copy), ReactModule (upval), Chip (upval)
 		local Elements = {}
 		
-		for i, chip in ipairs(p1.chips) do
+		for i, Chip1 in ipairs(p1.chips) do
+			local Text = if Chip1.count then `{Chip1.count} {Chip1.text}` else Chip1.text
 			Elements[i] = ReactModule.createElement(Chip, {
 				isChecked = false,
-				text = if chip.count then `{chip.count} {chip.text}` else chip.text,
-				onActivated = chip.onActivated,
-				isDisabled = chip.isDisabled or false,
-				LayoutOrder = chip.layoutOrder or i,
-				size = chip.size or "Medium",
-				leading = chip.leading,
-				trailing = chip.trailing,
-				testId = chip.testId
+				text = Text,
+				onActivated = Chip1.onActivated,
+				isDisabled = Chip1.isDisabled or false,
+				LayoutOrder = Chip1.layoutOrder or i,
+				size = Chip1.size or "Medium",
+				leading = Chip1.leading,
+				trailing = Chip1.trailing,
+				testId = Chip1.testId
 			})
 		end
 		return Elements
@@ -56,34 +58,38 @@ function ChipGroup(p1)
 		UseStateResult2(Frame.AbsoluteSize.X)
 	end, {})
 	
-	return if #p1.chips == 0 then nil else ReactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		LayoutOrder = p1.layoutOrder,
-		Size = p1.size or _UDim2
-	}, {
-		DynamicScrollingFrame = ReactModule.createElement("ScrollingFrame", {
-			ref = UseRefResult,
-			AutomaticCanvasSize = Enum.AutomaticSize.X,
+	if #p1.chips == 0 then
+		return nil
+	else
+		return ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
-			CanvasSize = p1.size or _UDim2,
-			ClipsDescendants = false,
-			ElasticBehavior = Enum.ElasticBehavior.Always,
-			ScrollBarThickness = 0,
-			ScrollingDirection = Enum.ScrollingDirection.X,
-			ScrollingEnabled = UseStateResult3,
-			Selectable = false,
-			Size = p1.size or _UDim2,
-			ZIndex = 1,
-			[ReactModule.Change.AbsoluteSize] = UseResult
+			LayoutOrder = p1.layoutOrder,
+			Size = p1.size or _UDim2
 		}, {
-			ChipRow = ReactModule.createElement(View, {
-				tag = "row gap-small auto-y size-full-0",
-				ref = UseRefResult1,
-				AutomaticSize = Enum.AutomaticSize.X,
-				onAbsoluteSizeChanged = UseResult1
-			}, table.unpack(UseMemoResult))
+			DynamicScrollingFrame = ReactModule.createElement("ScrollingFrame", {
+				ref = UseRefResult,
+				AutomaticCanvasSize = Enum.AutomaticSize.X,
+				BackgroundTransparency = 1,
+				CanvasSize = p1.size or _UDim2,
+				ClipsDescendants = false,
+				ElasticBehavior = Enum.ElasticBehavior.Always,
+				ScrollBarThickness = 0,
+				ScrollingDirection = Enum.ScrollingDirection.X,
+				ScrollingEnabled = UseStateResult3,
+				Selectable = false,
+				Size = p1.size or _UDim2,
+				ZIndex = 1,
+				[ReactModule.Change.AbsoluteSize] = UseResult
+			}, {
+				ChipRow = ReactModule.createElement(View, {
+					tag = "row gap-small auto-y size-full-0",
+					ref = UseRefResult1,
+					AutomaticSize = Enum.AutomaticSize.X,
+					onAbsoluteSizeChanged = UseResult1
+				}, table.unpack(UseMemoResult))
+			})
 		})
-	})
+	end
 end
 
 return ChipGroup

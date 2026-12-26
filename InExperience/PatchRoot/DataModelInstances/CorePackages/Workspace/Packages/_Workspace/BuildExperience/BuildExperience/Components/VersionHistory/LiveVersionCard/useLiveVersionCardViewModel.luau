@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local GameGetGameInfoStoreModule = require(Parent.DataHydration.GameGetGameInfoStore)
 local GameGetVotesStoreModule = require(Parent.DataHydration.GameGetVotesStore)
@@ -55,19 +58,19 @@ return function(p1)
 	end)
 	local PlaceVersion = if UseSignalStateResult then UseSignalStateResult.placeVersion else nil
 	local VersionNumber = if PlaceVersion then VersionHistoryUtilsModule.getVersionNumber(PlaceVersion) else 0
-	local v1 = 1
-	local v2 = 0
-	local v3 = ""
+	local A = 1
+	local B = 0
+	local Str = ""
 	
 	if PlaceVersion then
-		v1, v2, v27 = VersionHistoryUtilsModule.getCreatedDateParts(PlaceVersion.createdTime)
+		A, B, Str = VersionHistoryUtilsModule.getCreatedDateParts(PlaceVersion.createdTime)
 	end
 	local UseLocalizationResult = UseLocalizationFunction({
 		createdDate = {
 			LocalizationStringsModule.LIVE_VERSION_CARD_CREATED_DATE,
-			MONTH = UseLocalizationFunction(DateHelper.MonthsLocalizationKeys)[v1],
-			DAY = v2,
-			YEAR = v3
+			MONTH = UseLocalizationFunction(DateHelper.MonthsLocalizationKeys)[A],
+			DAY = B,
+			YEAR = Str
 		},
 		fallbackDescription = LocalizationStringsModule.LIVE_VERSION_CARD_FALLBACK_DESCRIPTION,
 		play = LocalizationStringsModule.LIVE_VERSION_CARD_PLAY,

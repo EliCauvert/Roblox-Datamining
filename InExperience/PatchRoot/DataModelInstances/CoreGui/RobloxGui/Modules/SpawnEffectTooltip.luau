@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local Players = game:GetService("Players")
 local AppStorageService = game:GetService("AppStorageService")
@@ -9,7 +12,7 @@ local SpawnEffectTooltipAppModule = require(script.SpawnEffectTooltipApp)
 local SpawnEffectTooltipDelaySeconds = game:DefineFastInt("SpawnEffectTooltipDelaySeconds", 3)
 local SpawnEffectTooltipMaxPollSeconds = game:DefineFastInt("SpawnEffectTooltipMaxPollSeconds", 60)
 
-local function _(): boolean
+local function hasSeenTooltip(): boolean
 	-- upvalues: AppStorageService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: AppStorageService (upval)
@@ -19,7 +22,7 @@ local function _(): boolean
 	return Success and Result == "true"
 end
 
-local _ = function()
+local function markTooltipSeen()
 	-- upvalues: AppStorageService (copy)
 	pcall(function()
 		-- upvalues: AppStorageService (upval)
@@ -72,18 +75,18 @@ return function()
 		Success = Result == "true"
 	end
 	if not Success then
-		local function _()
+		local function hasSpawnEffectPlayed()
 			-- upvalues: LocalPlayer (copy)
 			return LocalPlayer:HasSpawnEffectPlayed()
 		end
 		
 		task.spawn(function()
 			-- upvalues: LocalPlayer (copy), SpawnEffectTooltipMaxPollSeconds (upval), SpawnEffectTooltipDelaySeconds (upval), AppStorageService (upval), showToast (upval)
-			local Count = 0
+			local A = 0
 			while not LocalPlayer:HasSpawnEffectPlayed() do
-				if SpawnEffectTooltipMaxPollSeconds <= Count then return end
+				if SpawnEffectTooltipMaxPollSeconds <= A then return end
 				task.wait(0.5)
-				Count += 0.5
+				A += 0.5
 			end
 			task.delay(SpawnEffectTooltipDelaySeconds, function()
 				-- upvalues: AppStorageService (upval), showToast (upval)
@@ -100,7 +103,5 @@ return function()
 				end
 			end)
 		end)
-		
-		return
 	end
 end

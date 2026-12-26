@@ -1,8 +1,12 @@
-﻿local LocalizationService = game:GetService("LocalizationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.2ms ]]
+
+local LocalizationService = game:GetService("LocalizationService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationNativeUI)
 local FFlagBuildExperienceToolLocalizationModule = require(BuildExperience.Flags.FFlagBuildExperienceToolLocalization)
-local SharedFlagsModule = require(BuildExperience.Parent.SharedFlags)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagEnableShareSheet = SharedFlagsModule.FFlagEnableShareSheet
 local FFlagEnableTeamTestLua = SharedFlagsModule.FFlagEnableTeamTestLua
 
@@ -44,7 +48,7 @@ local function formatAdCampaignSheetLocalDate(p1)
 	return DateTime.fromUnixTimestampMillis(p1):FormatLocalTime("MMM D", RobloxLocaleId)
 end
 
-local config = {
+local Config = {
 	ask_for_logs = {
 		completed = "Feature.Build.Label.ToolLogsDone",
 		failed = "Feature.Build.Label.ToolLogsFailed",
@@ -138,68 +142,68 @@ local config = {
 }
 
 if FFlagBuildExperienceMonetizationNativeUIModule then
-	config.manage_developer_product = {
+	Config.manage_developer_product = {
 		completed = "Feature.Build.Title.DeveloperProduct",
 		failed = "Feature.Build.Title.DeveloperProduct",
 		running = "Feature.Build.Title.DeveloperProduct"
 	}
-	config.manage_game_pass = {
+	Config.manage_game_pass = {
 		completed = "Feature.Build.Title.GamePass",
 		failed = "Feature.Build.Title.GamePass",
 		running = "Feature.Build.Title.GamePass"
 	}
-	config.manage_subscription = {
+	Config.manage_subscription = {
 		completed = "Feature.Build.Title.Subscription",
 		failed = "Feature.Build.Title.Subscription",
 		running = "Feature.Build.Title.Subscription"
 	}
 	
 	if SharedFlagsModule.FFlagBuildExperienceManageMonetizationTool then
-		config.manage_monetization = {
+		Config.manage_monetization = {
 			completed = "Feature.Build.Title.Monetization",
 			failed = "Feature.Build.Title.Monetization",
 			running = "Feature.Build.Title.Monetization"
 		}
 	end
 end
-config.inspect_client_instance = {
+Config.inspect_client_instance = {
 	completed = "Feature.Build.Label.ToolInspectDone",
 	failed = "Feature.Build.Label.ToolInspectFailed",
 	running = "Feature.Build.Label.ToolInspectRunning"
 }
-config.search_client_datamodel = {
+Config.search_client_datamodel = {
 	completed = "Feature.Build.Label.ToolClientDMDone",
 	failed = "Feature.Build.Label.ToolClientDMFailed",
 	running = "Feature.Build.Label.ToolClientDMRunning"
 }
 
 if FFlagBuildExperienceToolLocalizationModule then
-	config.ask_analytics_agent = {
+	Config.ask_analytics_agent = {
 		completed = "Feature.Build.Label.ToolAnalyticsDone",
 		failed = "Feature.Build.Label.ToolAnalyticsFailed",
 		running = "Feature.Build.Label.ToolAnalyticsRunning"
 	}
-	config.check_ad_campaign_eligibility = {
+	Config.check_ad_campaign_eligibility = {
 		completed = "Feature.Build.Label.ToolAdEligibilityDone",
 		failed = "Feature.Build.Label.ToolAdEligibilityFailed",
 		running = "Feature.Build.Label.ToolAdEligibilityRunning"
 	}
-	config.compile_luau = {
+	Config.compile_luau = {
 		completed = "Feature.Build.Label.ToolCompileDone",
 		failed = "Feature.Build.Label.ToolCompileFailed",
 		running = "Feature.Build.Label.ToolCompileRunning"
 	}
-	config.verify_luau = {
+	Config.verify_luau = {
 		completed = "Feature.Build.Label.ToolVerifyDone",
 		failed = "Feature.Build.Label.ToolVerifyFailed",
 		running = "Feature.Build.Label.ToolVerifyRunning"
 	}
-	config.lookup_engine_api_docs = {
+	Config.lookup_engine_api_docs = {
 		completed = "Feature.Build.Label.ToolApiDocsDone",
 		failed = "Feature.Build.Label.ToolApiDocsFailed",
 		running = "Feature.Build.Label.ToolApiDocsRunning"
 	}
-	config.restore_version = {
+	Config.restore_version = {
 		completed = "Feature.Build.Label.ToolRestoreVersionDone",
 		failed = "Feature.Build.Label.ToolRestoreVersionFailed",
 		running = "Feature.Build.Label.ToolRestoreVersionRunning"
@@ -766,13 +770,13 @@ return {
 	formatGameSharedWithTarget = formatGameSharedWithTarget,
 	formatShareExperience = formatShareExperience,
 	getChatToolActivityLocalizationKey = function(p1, p2)
-		-- upvalues: config (copy)
+		-- upvalues: Config (copy)
 		if p1 == nil then
 			return nil
 		else
-			local Entry = config[p1]
+			local Setting = Config[p1]
 			
-			return if Entry == nil then nil elseif p2 == "completed" then Entry.completed elseif p2 == "failed" then Entry.failed else Entry.running
+			return if Setting == nil then nil elseif p2 == "completed" then Setting.completed elseif p2 == "failed" then Setting.failed else Setting.running
 		end
 	end,
 	formatAdCampaignSheetDate = formatAdCampaignSheetDate,

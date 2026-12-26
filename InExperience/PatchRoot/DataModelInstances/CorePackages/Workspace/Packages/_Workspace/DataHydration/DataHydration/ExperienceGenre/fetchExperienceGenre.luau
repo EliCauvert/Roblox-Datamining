@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local UrlBuilderModule = require(Parent.UrlBuilder)
@@ -8,7 +11,7 @@ local ExperienceGenreStoreTypesModule = require(script.Parent.ExperienceGenreSto
 local FetchFunction = HttpClientModule.fetch
 local AsPromiseFunction = HttpClientModule.asPromise
 
-local function _(p1)
+local function resolveMutatingNetwork(p1) --[[ Line: 21 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy)
 	return (p1 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())
 end
@@ -16,44 +19,44 @@ end
 return {
 	fetchExperienceGenre = function(UniverseId, p1, p2)
 		-- upvalues: UrlBase (copy), ExperienceGenreStoreTypesModule (copy), FetchFunction (copy), UrlBuilderModule (copy), AsPromiseFunction (copy)
-		local P3 = p2 or {}
-		local BaseUrl = P3.baseUrl or UrlBase.APIS
-		local P2 = p1 or {}
-		local config = {
+		local p3 = p2 or {}
+		local BaseUrl = p3.baseUrl or UrlBase.APIS
+		local p4 = p1 or {}
+		local Data = {
 			universeId = UniverseId,
-			genreTaxonomyVersion = P2.genreTaxonomyVersion or ExperienceGenreStoreTypesModule.DEFAULT_TAXONOMY_VERSION
+			genreTaxonomyVersion = p4.genreTaxonomyVersion or ExperienceGenreStoreTypesModule.DEFAULT_TAXONOMY_VERSION
 		}
 		
-		if P2.includeGenreTaxonomyVersion then
-			config["responseOptions.includeGenreTaxonomyVersion"] = "true"
+		if p4.includeGenreTaxonomyVersion then
+			Data["responseOptions.includeGenreTaxonomyVersion"] = "true"
 		end
-		if P2.includeUpdateLockExpirationTime then
-			config["responseOptions.includeUpdateLockExpirationTime"] = "true"
+		if p4.includeUpdateLockExpirationTime then
+			Data["responseOptions.includeUpdateLockExpirationTime"] = "true"
 		end
-		if P2.includeVerificationState then
-			config["responseOptions.includeVerificationState"] = "true"
+		if p4.includeVerificationState then
+			Data["responseOptions.includeVerificationState"] = "true"
 		end
-		if P2.includeAppealState then
-			config["responseOptions.includeAppealState"] = "true"
+		if p4.includeAppealState then
+			Data["responseOptions.includeAppealState"] = "true"
 		end
-		if P2.includeCreatorSelectedGenre then
-			config["responseOptions.includeCreatorSelectedGenre"] = "true"
+		if p4.includeCreatorSelectedGenre then
+			Data["responseOptions.includeCreatorSelectedGenre"] = "true"
 		end
-		if P2.includeNotifyGenreChange then
-			config["responseOptions.includeNotifyGenreChange"] = "true"
+		if p4.includeNotifyGenreChange then
+			Data["responseOptions.includeNotifyGenreChange"] = "true"
 		end
 		return AsPromiseFunction((FetchFunction({
 			method = "GET",
 			analyticsKey = "experience-genre.get",
-			network = P3.network,
-			url = UrlBuilderModule.UrlBuilder.addQueryString(BaseUrl .. "/experience-genre-api/v1/Creator/ExperienceGenre", config),
-			decode = function(p3)
-				return p3
+			network = p3.network,
+			url = UrlBuilderModule.UrlBuilder.addQueryString(BaseUrl .. "/experience-genre-api/v1/Creator/ExperienceGenre", Data),
+			decode = function(p5)
+				return p5
 			end
 		})))
 	end,
 	setExperienceGenre = function(Body, p1)
-		-- upvalues: UrlBase (copy), ExperienceGenreStoreTypesModule (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy)
+		-- upvalues: UrlBase (copy), ExperienceGenreStoreTypesModule (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy), resolveMutatingNetwork (copy)
 		local BaseUrl = (p1 or {}).baseUrl or UrlBase.APIS
 		local Body1 = {
 			universeId = Body.universeId,
@@ -67,7 +70,7 @@ return {
 		return AsPromiseFunction((FetchFunction({
 			method = "POST",
 			analyticsKey = "experience-genre.set",
-			network = (p1 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()),
+			network = resolveMutatingNetwork(p1),
 			url = BaseUrl .. "/experience-genre-api/v1/Creator/ExperienceGenre",
 			body = Body1,
 			decode = function(p2)

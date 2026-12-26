@@ -1,14 +1,17 @@
-﻿local Parent = script:FindFirstAncestor("CoreScriptsRoactCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script:FindFirstAncestor("CoreScriptsRoactCommon").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local FoundationProvider = FoundationModule.FoundationProvider
-local config = {
+local Data = {
 	Default = FoundationModule.Enums.ColorMode.Dark,
 	Light = FoundationModule.Enums.ColorMode.Light,
 	Dark = FoundationModule.Enums.ColorMode.Dark
 }
-local config1 = {
+local Config = {
 	Default = "Desktop",
 	Desktop = "Desktop",
 	Console = "Console"
@@ -17,7 +20,11 @@ local UseStyleSheetFunction = FoundationModule.Hooks.useStyleSheet
 
 local function StyleLinkPortal(p1)
 	-- upvalues: UseStyleSheetFunction (copy), ReactRobloxModule (copy)
-	return if UseStyleSheetFunction() and p1.overlay then ReactRobloxModule.createPortal(nil, p1.overlay) else nil
+	if UseStyleSheetFunction() and p1.overlay then
+		return ReactRobloxModule.createPortal(nil, p1.overlay)
+	else
+		return nil
+	end
 end
 
 local function useCreateOverlay(p1)
@@ -42,9 +49,9 @@ local function useCreateOverlay(p1)
 end
 
 return function(p1)
-	-- upvalues: useCreateOverlay (copy), config (copy), ReactModule (copy), FoundationProvider (copy), config1 (copy), StyleLinkPortal (copy)
+	-- upvalues: useCreateOverlay (copy), Data (copy), ReactModule (copy), FoundationProvider (copy), Config (copy), StyleLinkPortal (copy)
 	return function(p2)
-		-- upvalues: useCreateOverlay (upval), config (upval), ReactModule (upval), FoundationProvider (upval), config1 (upval), p1 (copy), StyleLinkPortal (upval)
+		-- upvalues: useCreateOverlay (upval), Data (upval), ReactModule (upval), FoundationProvider (upval), Config (upval), p1 (copy), StyleLinkPortal (upval)
 		local UseCreateOverlayResult = useCreateOverlay(p2)
 		
 		return ReactModule.createElement("Frame", {
@@ -59,8 +66,8 @@ return function(p1)
 				PaddingRight = UDim.new(0, 10)
 			}),
 			FoundationContext = ReactModule.createElement(FoundationProvider, {
-				colorMode = config[p2.theme],
-				device = config1[p2.platform],
+				colorMode = Data[p2.theme],
+				device = Config[p2.platform],
 				preferences = p2.settings,
 				scale = p2.settings and p2.settings.scale,
 				overlayGui = UseCreateOverlayResult

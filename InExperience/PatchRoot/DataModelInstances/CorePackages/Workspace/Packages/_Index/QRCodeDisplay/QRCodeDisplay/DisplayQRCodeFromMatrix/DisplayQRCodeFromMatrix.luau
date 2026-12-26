@@ -1,9 +1,12 @@
-﻿local AssetService = game:GetService("AssetService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local AssetService = game:GetService("AssetService")
 local Parent = script:FindFirstAncestor("QRCodeDisplay").Parent
 local ReactModule = require(Parent.React)
 local DashModule = require(Parent.Dash)
 local DrawImageModule = require(script.Parent.drawImage)
-local config = {
+local Config = {
 	backgroundTransparency = 0,
 	pixelTransparency = 0,
 	sideLength = 200,
@@ -11,51 +14,38 @@ local config = {
 	pixelColor3 = Color3.fromRGB(0, 0, 0)
 }
 
-local function _(p1, Degrees: number)
+local function getQrCodeImageSize(SideLength, Degrees: number) --[[ Line: 36 | Recovered 1 call inlined by the compiler ]]
 	if not Degrees then
-		return p1
+		return SideLength
 	end
 	assert(type(Degrees) == "number", "rotation must be a number")
 	
 	if Degrees % 90 == 0 then
-		return p1
+		return SideLength
 	else
-		local Radians = math.rad(Degrees)
+		local RadiansDegrees = math.rad(Degrees)
 		
-		return (math.round(p1 / (math.sin(Radians) + math.cos(Radians))))
+		return (math.round(SideLength / (math.sin(RadiansDegrees) + math.cos(RadiansDegrees))))
 	end
 end
 
 return function(p1)
-	-- upvalues: DashModule (copy), config (copy), ReactModule (copy), AssetService (copy), DrawImageModule (copy)
-	local JoinResult = DashModule.join(config, p1)
+	-- upvalues: DashModule (copy), Config (copy), ReactModule (copy), AssetService (copy), DrawImageModule (copy), getQrCodeImageSize (copy)
+	local JoinResult = DashModule.join(Config, p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local Ref = ReactModule.createRef()
 	local SideLength = JoinResult.sideLength
 	local QrCodeRotation: number = JoinResult.qrCodeRotation
-	local X = nil
-	
-	if QrCodeRotation then
-		assert(type(QrCodeRotation) == "number", "rotation must be a number")
-		
-		if QrCodeRotation % 90 == 0 then
-			X = SideLength
-		else
-			local Radians = math.rad(QrCodeRotation)
-			X = math.round(SideLength / (math.sin(Radians) + math.cos(Radians)))
-		end
-	else
-		X = SideLength
-	end
+	local QrCodeImageSize: number = getQrCodeImageSize(SideLength, QrCodeRotation)
 	ReactModule.useEffect(function()
-		-- upvalues: Ref (copy), X (copy), AssetService (upval), UseStateResult2 (copy), DrawImageModule (upval), JoinResult (copy)
-		if not Ref.current or Ref.current.Size.X ~= X then
-			Ref.current = AssetService:CreateEditableImage({ Size = Vector2.new(X, X) })
+		-- upvalues: Ref (copy), QrCodeImageSize (copy), AssetService (upval), UseStateResult2 (copy), DrawImageModule (upval), JoinResult (copy)
+		if not Ref.current or Ref.current.Size.X ~= QrCodeImageSize then
+			Ref.current = AssetService:CreateEditableImage({ Size = Vector2.new(QrCodeImageSize, QrCodeImageSize) })
 			UseStateResult2(Content.fromObject(Ref.current))
 		end
-		DrawImageModule(Ref.current, X, JoinResult.qrCodeMatrix, JoinResult.pixelColor3, JoinResult.pixelTransparency)
+		DrawImageModule(Ref.current, QrCodeImageSize, JoinResult.qrCodeMatrix, JoinResult.pixelColor3, JoinResult.pixelTransparency)
 	end, {
-		X,
+		QrCodeImageSize,
 		JoinResult.qrCodeMatrix,
 		JoinResult.pixelColor3,
 		JoinResult.pixelTransparency
@@ -73,7 +63,7 @@ return function(p1)
 			ImageContent = UseStateResult,
 			Position = UDim2.fromScale(0.5, 0.5),
 			Rotation = JoinResult.qrCodeRotation,
-			Size = UDim2.fromOffset(X, X)
+			Size = UDim2.fromOffset(QrCodeImageSize, QrCodeImageSize)
 		})
 	})
 end

@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local FoundationModule = require(Parent.Foundation)
@@ -20,7 +23,7 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local UseAppFocusRootFunction = FocusNavigationUtilsModule.useAppFocusRoot
 local _UDim = UDim.new(0, 400)
-local config = {
+local Data = {
 	conversationId = nil,
 	participantId = nil,
 	anchorRef = nil,
@@ -63,8 +66,8 @@ local config = {
 }
 
 function ParticipantDialog(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseTelemetryModule (copy), ChatDialogTelemetryLayerModule (copy), ReactModule (copy), UseLayerCollectorFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseAppFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), LoggerModule (copy), ChatDetailsTelemetryEventsModule (copy), PopoverSide (copy), Menu (copy), PopoverAlign (copy), InputSize (copy), _UDim (copy), FoundationModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Data (copy), UseTelemetryModule (copy), ChatDialogTelemetryLayerModule (copy), ReactModule (copy), UseLayerCollectorFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseAppFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), LoggerModule (copy), ChatDetailsTelemetryEventsModule (copy), PopoverSide (copy), Menu (copy), PopoverAlign (copy), InputSize (copy), _UDim (copy), FoundationModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	local UseTelemetryModuleResult = UseTelemetryModule(ChatDialogTelemetryLayerModule.Context)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseLayerCollectorResult = UseLayerCollectorFunction()
@@ -76,7 +79,7 @@ function ParticipantDialog(p1)
 	local AnchorRef = if JoinResult.anchorRef and JoinResult.anchorRef.current then JoinResult.anchorRef else nil
 	local OnDismiss = JoinResult.onDismiss or function() end
 	
-	local function OnPressedOutside()
+	local function OnPressedOutside() --[[ Line: 114 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseStateResult2 (copy), OnDismiss (copy)
 		UseStateResult2(false)
 		OnDismiss()
@@ -88,10 +91,9 @@ function ParticipantDialog(p1)
 		customEventHandlers = {
 			[FocusNavigationEventNameEnum.NavigateBack] = {
 				handler = InputHandlersModule.onRelease(function(p2)
-					-- upvalues: UseStateResult2 (copy), OnDismiss (copy)
+					-- upvalues: UseStateResult2 (copy), OnDismiss (copy), OnPressedOutside (copy)
 					p2.cancelled = true
-					UseStateResult2(false)
-					OnDismiss()
+					OnPressedOutside()
 				end)
 			}
 		}
@@ -101,7 +103,7 @@ function ParticipantDialog(p1)
 	
 	local function onDisabledActivated() end
 	
-	local function _(Text, Callback, IsDisabled)
+	local function insertAction(Text, Callback, IsDisabled)
 		-- upvalues: List (copy), onDisabledActivated (copy), UseRefResult1 (copy), UseStateResult2 (copy)
 		table.insert(List, {
 			text = Text,
@@ -230,37 +232,41 @@ function ParticipantDialog(p1)
 			end
 		})
 	end
-	return if AnchorRef then ReactModule.createElement(Menu, {
-		align = PopoverAlign.End,
-		anchorRef = AnchorRef,
-		isOpen = UseStateResult,
-		items = List,
-		onPressedOutside = OnPressedOutside,
-		ref = UseAppFocusRootResult,
-		side = if UnitTestScreenSize.Y / 2 < AnchorRef.current.AbsolutePosition.Y + AnchorRef.current.AbsoluteSize.Y / 2 then PopoverSide.Top else PopoverSide.Bottom,
-		size = InputSize.Medium,
-		width = if JoinResult.isWideMode then _UDim else nil
-	}) else ReactModule.createElement(FoundationModule.View, { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
-		MenuAnchor = ReactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			AnchorPoint = Vector2.new(0.5, 1),
-			Position = UDim2.new(0.5, 0, 1, -10),
-			Size = UDim2.fromOffset(400, 1),
-			ref = UseRefResult
-		}),
-		Menu = ReactModule.createElement(Menu, {
-			align = PopoverAlign.Center,
-			anchorRef = UseRefResult,
+	if AnchorRef then
+		return (ReactModule.createElement(Menu, {
+			align = PopoverAlign.End,
+			anchorRef = AnchorRef,
 			isOpen = UseStateResult,
 			items = List,
 			onPressedOutside = OnPressedOutside,
 			ref = UseAppFocusRootResult,
-			side = PopoverSide.Top,
+			side = if UnitTestScreenSize.Y / 2 < AnchorRef.current.AbsolutePosition.Y + AnchorRef.current.AbsoluteSize.Y / 2 then PopoverSide.Top else PopoverSide.Bottom,
 			size = InputSize.Medium,
 			width = if JoinResult.isWideMode then _UDim else nil
+		}))
+	else
+		return ReactModule.createElement(FoundationModule.View, { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
+			MenuAnchor = ReactModule.createElement("Frame", {
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				AnchorPoint = Vector2.new(0.5, 1),
+				Position = UDim2.new(0.5, 0, 1, -10),
+				Size = UDim2.fromOffset(400, 1),
+				ref = UseRefResult
+			}),
+			Menu = ReactModule.createElement(Menu, {
+				align = PopoverAlign.Center,
+				anchorRef = UseRefResult,
+				isOpen = UseStateResult,
+				items = List,
+				onPressedOutside = OnPressedOutside,
+				ref = UseAppFocusRootResult,
+				side = PopoverSide.Top,
+				size = InputSize.Medium,
+				width = if JoinResult.isWideMode then _UDim else nil
+			})
 		})
-	})
+	end
 end
 
 return MemoFunction(ParticipantDialog)

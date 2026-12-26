@@ -1,4 +1,7 @@
-﻿local DependenciesModule = require(script:FindFirstAncestor("SocialReducerAdaptors").dependencies)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local DependenciesModule = require(script:FindFirstAncestor("SocialReducerAdaptors").dependencies)
 local Players = DependenciesModule.Players
 local Llama = DependenciesModule.llama
 
@@ -18,7 +21,11 @@ return function(p1, p2)
 			-- upvalues: Llama (upval), friendshipCreatedWithUser (copy)
 			return Llama.Dictionary.values(Llama.Dictionary.map(p3.users, function(p4, _)
 				-- upvalues: friendshipCreatedWithUser (upval)
-				return if p4.isFriend then friendshipCreatedWithUser(p4) else nil
+				if p4.isFriend then
+					return friendshipCreatedWithUser(p4)
+				else
+					return nil
+				end
 			end))
 		end,
 		SetFriendRequestsCount = function(p3)

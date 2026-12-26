@@ -1,9 +1,13 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
+local SignalsReactModule = require(Parent.SignalsReact)
 local MomentsCommonModule = require(Parent.MomentsCommon)
-local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
+local UseSignalStateFunction = SignalsReactModule.useSignalState
 local _ = require(script.Parent.FeedTypes)
 local ImmersiveChromeMachineModule = require(script.Parent.immersiveChromeMachine)
 local GetImmersiveChromeStoreModule = require(Moments.Stores.GetImmersiveChromeStore)
@@ -178,17 +182,14 @@ return function(p1)
 							end
 							NavBarChrome.followDrag(YDelta)
 						end
-						return
 					else
-						local Magnitude = math.abs(DragTravel.X)
-						local Magnitude1 = math.abs(DragTravel.Y)
+						local AbsoluteX = math.abs(DragTravel.X)
+						local AbsoluteY = math.abs(DragTravel.Y)
 						
-						if Magnitude > 10 or Magnitude1 > 10 then
+						if not (AbsoluteX <= 10 and AbsoluteY <= 10) then
 							Flag = true
-							WillHideOnNextAdvanceResult = DragTravel.Y < 0 and Magnitude < Magnitude1 and UseMemoResult1.willHideOnNextAdvance()
+							WillHideOnNextAdvanceResult = DragTravel.Y < 0 and AbsoluteX < AbsoluteY and UseMemoResult1.willHideOnNextAdvance()
 							Y = DragTravel.Y
-							
-							return
 						end
 					end
 				end)

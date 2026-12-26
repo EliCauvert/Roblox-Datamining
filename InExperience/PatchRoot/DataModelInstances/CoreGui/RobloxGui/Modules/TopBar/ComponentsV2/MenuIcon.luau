@@ -1,4 +1,7 @@
-﻿local _ = game:GetService("ContextActionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
+
+local _ = game:GetService("ContextActionService")
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local GamepadService = game:GetService("GamepadService")
@@ -42,14 +45,15 @@ local VrSpatialUiModule = require(CorePackages.Workspace.Packages.VrSpatialUi)
 local UIManager = VrSpatialUiModule.UIManager
 local Panel3DInSpatialUI = VrSpatialUiModule.Panel3DInSpatialUI
 local PanelType = VrSpatialUiModule.Constants.PanelType
-local SPATIALTOOLTIPSPACING = VrSpatialUiModule.Constants.SPATIAL_TOOLTIP_SPACING
+local SpatialTooltipSpacing = VrSpatialUiModule.Constants.SPATIAL_TOOLTIP_SPACING
 
-local function _(): boolean
+local function v40(): boolean --[[ Line: 61 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: IsSpatialFunction (copy), ServiceModule (copy), UIManager (copy)
 	if IsSpatialFunction() then
+		local ShowTopBarResult = ServiceModule:showTopBar()
 		local IsBottomBarInteractionOnAnimationSupported = UIManager.getInstance():isBottomBarInteractionOnAnimationSupported()
 		
-		return not ServiceModule:showTopBar() and not IsBottomBarInteractionOnAnimationSupported
+		return not ShowTopBarResult and not IsBottomBarInteractionOnAnimationSupported
 	else
 		return false
 	end
@@ -59,7 +63,7 @@ local Tokens = if FFlagEnablePlaytestModeUnibar then FoundationModule.Utility.ge
 local HotkeyCodes = { Enum.KeyCode.Escape }
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagEnablePlaytestModeUnibar (copy), UseIsPlaytestModeModule (copy), Tokens (copy), IsSideSheetEnabledModule (copy), SignalsReactModule (copy), DisplayModule (copy), ConstantsModule (copy), ReactModule (copy), MotionModule (copy), GuiService (copy), ServiceModule (copy), ConstantsModule1 (copy), UseCursorFunction (copy), FoundationModule (copy), HotkeyCodes (copy), CoreGui (copy), TooltipOrientation (copy), RobloxTranslatorModule (copy), SettingsShowSignal (copy), SignalsModule (copy), GetSideSheetVisibilityFunction (copy), FocusUtils (copy), ControlState (copy), IsSpatialFunction (copy), UIManager (copy), MenuIconHoveredSignalModule (copy), FFlagShowUnibarOnVirtualCursor (copy), GamepadService (copy), Parent1 (copy), InGameMenuConstantsModule (copy), TooltipCallout (copy), SPATIALTOOLTIPSPACING (copy), Panel3DInSpatialUI (copy), PanelType (copy), WithTooltipFunction (copy), View (copy), BadgeOver12Module (copy), Icon (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagEnablePlaytestModeUnibar (copy), UseIsPlaytestModeModule (copy), Tokens (copy), IsSideSheetEnabledModule (copy), SignalsReactModule (copy), DisplayModule (copy), ConstantsModule (copy), ReactModule (copy), MotionModule (copy), GuiService (copy), ServiceModule (copy), ConstantsModule1 (copy), UseCursorFunction (copy), FoundationModule (copy), HotkeyCodes (copy), CoreGui (copy), TooltipOrientation (copy), RobloxTranslatorModule (copy), SettingsShowSignal (copy), SignalsModule (copy), GetSideSheetVisibilityFunction (copy), FocusUtils (copy), ControlState (copy), IsSpatialFunction (copy), UIManager (copy), MenuIconHoveredSignalModule (copy), FFlagShowUnibarOnVirtualCursor (copy), GamepadService (copy), Parent1 (copy), InGameMenuConstantsModule (copy), TooltipCallout (copy), SpatialTooltipSpacing (copy), Panel3DInSpatialUI (copy), PanelType (copy), WithTooltipFunction (copy), View (copy), BadgeOver12Module (copy), Icon (copy), v40 (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseIsPlaytestModeModuleResult = if FFlagEnablePlaytestModeUnibar then UseIsPlaytestModeModule() else nil
 	local Emphasis = if FFlagEnablePlaytestModeUnibar and UseIsPlaytestModeModuleResult then Tokens.Color.Content.Emphasis elseif IsSideSheetEnabledModule then UseTokensResult.Color.ActionEmphasis.Foreground else nil
@@ -68,14 +72,14 @@ return function(p1)
 		-- upvalues: DisplayModule (upval)
 		return DisplayModule.GetDisplayStore(p2).getUIScale(p2)
 	end)
-	local ScaledMENUICONSIZE = ConstantsModule.MENU_ICON_SIZE * UseSignalStateResult
+	local ScaledMenuIconSize = ConstantsModule.MENU_ICON_SIZE * UseSignalStateResult
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: MotionModule (upval), ScaledMENUICONSIZE (copy), ConstantsModule (upval)
+		-- upvalues: MotionModule (upval), ScaledMenuIconSize (copy), ConstantsModule (upval)
 		return {
 			menuOpen = MotionModule.createState({
-				size = ScaledMENUICONSIZE * ConstantsModule.MenuIconOpenScale
+				size = ScaledMenuIconSize * ConstantsModule.MenuIconOpenScale
 			}),
-			menuClosed = MotionModule.createState({ size = ScaledMENUICONSIZE })
+			menuClosed = MotionModule.createState({ size = ScaledMenuIconSize })
 		}
 	end, { UseSignalStateResult })
 	local UseMotionResult, UseMotionResult2 = MotionModule.useMotion(UseMemoResult.menuClosed)
@@ -94,12 +98,12 @@ return function(p1)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(Vector2.zero)
 	local UseCursorResult = UseCursorFunction(FoundationModule.Enums.CursorType.SkinToneCircle)
 	local RobloxMenu = ReactModule.useRef("Roblox Menu")
-	local config = {
+	local Data = {
 		textAlignment = Enum.TextXAlignment.Center,
 		headerText = RobloxMenu.current,
 		hotkeyCodes = HotkeyCodes
 	}
-	local config1 = {
+	local Data1 = {
 		DisplayOrder = 10,
 		active = UseStateResult,
 		guiTarget = CoreGui,
@@ -144,29 +148,17 @@ return function(p1)
 	end, {})
 	local UseRefResult2 = ReactModule.useRef(ControlState.Default)
 	local UseResult = ReactModule.useCallback(function(Current)
-		-- upvalues: ControlState (upval), IsSpatialFunction (upval), ServiceModule (upval), UIManager (upval), UseRefResult1 (copy), MenuIconHoveredSignalModule (upval), UseRefResult (copy), UseStateResult2 (copy), FocusUtils (upval), UseRefResult2 (copy), FFlagShowUnibarOnVirtualCursor (upval), GamepadService (upval), GuiService (upval), ConstantsModule1 (upval)
+		-- upvalues: ControlState (upval), IsSpatialFunction (upval), ServiceModule (upval), UIManager (upval), UseRefResult1 (copy), MenuIconHoveredSignalModule (upval), UseRefResult (copy), UseStateResult2 (copy), FocusUtils (upval), UseRefResult2 (copy), FFlagShowUnibarOnVirtualCursor (upval), GamepadService (upval), GuiService (upval), ConstantsModule1 (upval), v40 (upval)
 		if Current == ControlState.Hover then
-			local NoIsBottomBarInteractionOnAnimationSupported = nil
-			if IsSpatialFunction() then
-				local IsBottomBarInteractionOnAnimationSupported = UIManager.getInstance():isBottomBarInteractionOnAnimationSupported()
-				NoIsBottomBarInteractionOnAnimationSupported = not ServiceModule:showTopBar() and not IsBottomBarInteractionOnAnimationSupported
-			else
-				NoIsBottomBarInteractionOnAnimationSupported = false
-			end
-			if NoIsBottomBarInteractionOnAnimationSupported then return end
+			local Enabled: boolean = v40()
+			if Enabled then return end
 			UseRefResult1.current = true
 			MenuIconHoveredSignalModule:fire(true)
 			task.delay(0.65, function()
-				-- upvalues: UseRefResult1 (upval), UseRefResult (upval), IsSpatialFunction (upval), ServiceModule (upval), UIManager (upval), UseStateResult2 (upval)
+				-- upvalues: UseRefResult1 (upval), UseRefResult (upval), IsSpatialFunction (upval), ServiceModule (upval), UIManager (upval), UseStateResult2 (upval), v40 (upval)
 				if UseRefResult1.current and not UseRefResult.current then
-					local NoIsBottomBarInteractionOnAnimationSupported = nil
-					if IsSpatialFunction() then
-						local IsBottomBarInteractionOnAnimationSupported = UIManager.getInstance():isBottomBarInteractionOnAnimationSupported()
-						NoIsBottomBarInteractionOnAnimationSupported = not ServiceModule:showTopBar() and not IsBottomBarInteractionOnAnimationSupported
-					else
-						NoIsBottomBarInteractionOnAnimationSupported = false
-					end
-					if NoIsBottomBarInteractionOnAnimationSupported then return end
+					local Enabled: boolean = v40()
+					if Enabled then return end
 					UseStateResult2(true)
 				end
 			end)
@@ -187,35 +179,26 @@ return function(p1)
 		UseRefResult2.current = Current
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy), UseRefResult (copy), IsSpatialFunction (upval), ServiceModule (upval), UIManager (upval), Parent1 (upval), InGameMenuConstantsModule (upval)
+		-- upvalues: UseStateResult2 (copy), UseRefResult (copy), IsSpatialFunction (upval), ServiceModule (upval), UIManager (upval), Parent1 (upval), InGameMenuConstantsModule (upval), v40 (upval)
 		UseStateResult2(false)
 		UseRefResult.current = true
-		local NoIsBottomBarInteractionOnAnimationSupported = nil
-		
-		if IsSpatialFunction() then
-			local IsBottomBarInteractionOnAnimationSupported = UIManager.getInstance():isBottomBarInteractionOnAnimationSupported()
-			NoIsBottomBarInteractionOnAnimationSupported = not ServiceModule:showTopBar() and not IsBottomBarInteractionOnAnimationSupported
-		else
-			NoIsBottomBarInteractionOnAnimationSupported = false
-		end
-		if not NoIsBottomBarInteractionOnAnimationSupported then
+		local Enabled: boolean = v40()
+		if not Enabled then
 			require(Parent1.Settings.SettingsHub):ToggleVisibility(InGameMenuConstantsModule.AnalyticsMenuOpenTypes.TopbarButton)
-			
-			return
 		end
 	end, {})
 	
-	return (function(p2, p3, Callback)
-		-- upvalues: IsSpatialFunction (upval), UseStateResult2_1 (copy), UseStateResult2_2 (copy), ReactModule (upval), TooltipCallout (upval), TooltipOrientation (upval), UseStateResult3 (copy), UseStateResult1 (copy), SPATIALTOOLTIPSPACING (upval), Panel3DInSpatialUI (upval), PanelType (upval), WithTooltipFunction (upval)
+	local function renderWithTooltipCompat(p2, p3, Callback)
+		-- upvalues: IsSpatialFunction (upval), UseStateResult2_1 (copy), UseStateResult2_2 (copy), ReactModule (upval), TooltipCallout (upval), TooltipOrientation (upval), UseStateResult3 (copy), UseStateResult1 (copy), SpatialTooltipSpacing (upval), Panel3DInSpatialUI (upval), PanelType (upval), WithTooltipFunction (upval)
 		if IsSpatialFunction() then
 			local UseResult = ReactModule.useCallback(function(p4)
-				-- upvalues: ReactModule (upval), TooltipCallout (upval), p2 (copy), TooltipOrientation (upval), UseStateResult3 (upval), UseStateResult1 (upval), SPATIALTOOLTIPSPACING (upval)
+				-- upvalues: ReactModule (upval), TooltipCallout (upval), p2 (copy), TooltipOrientation (upval), UseStateResult3 (upval), UseStateResult1 (upval), SpatialTooltipSpacing (upval)
 				return ReactModule.createElement(TooltipCallout, {
 					distanceOffset = 0,
 					textAlignment = Enum.TextXAlignment.Center,
 					headerText = p2.headerText,
 					orientation = TooltipOrientation.Top,
-					triggerPointCenter = Vector2.new(UseStateResult3.X + UseStateResult1.X / 2, p4.Y - SPATIALTOOLTIPSPACING),
+					triggerPointCenter = Vector2.new(UseStateResult3.X + UseStateResult1.X / 2, p4.Y - SpatialTooltipSpacing),
 					contentOffsetVector = Vector2.zero,
 					triggerPointRadius = Vector2.zero
 				})
@@ -235,13 +218,15 @@ return function(p1)
 		else
 			return WithTooltipFunction(p2, p3, Callback)
 		end
-	end)(config, config1, (ReactModule.useCallback(function(OnAbsolutePositionChanged)
+	end
+	
+	return renderWithTooltipCompat(Data, Data1, (ReactModule.useCallback(function(OnAbsolutePositionChanged)
 		-- upvalues: ReactModule (upval), View (upval), IsSideSheetEnabledModule (upval), UseBindingResult (copy), OverMedia0 (copy), p1 (copy), Child (ref), UseCursorResult (copy), UseResult1 (copy), UseResult (copy), BadgeOver12Module (upval), Icon (upval), FoundationModule (upval), UseMotionResult (copy), Emphasis (copy)
 		return ReactModule.createElement(View, {
 			tag = "radius-circle aspect-1-1",
-			backgroundStyle = if IsSideSheetEnabledModule then nil else UseBindingResult:map(function(p2)
+			backgroundStyle = if IsSideSheetEnabledModule then nil else UseBindingResult:map(function(Scale)
 				-- upvalues: OverMedia0 (upval)
-				OverMedia0.Transparency *= p2
+				OverMedia0.Transparency *= Scale
 				
 				return OverMedia0
 			end),

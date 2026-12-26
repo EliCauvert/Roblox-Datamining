@@ -1,4 +1,7 @@
-﻿return function(Callback)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+return function(Callback)
 	return function(p1): boolean
 		-- upvalues: Callback (copy)
 		local Match: string? = string.match(tostring(p1), "RoactBinding")

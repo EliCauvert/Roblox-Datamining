@@ -1,20 +1,23 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local GuiService = game:GetService("GuiService")
 local ReactModule = require(script:FindFirstAncestor("GuiObjectUtils").Parent.React)
 
-local function _(p1): boolean
+local function isGuiObjectSelected(p1): boolean --[[ Line: 12 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: GuiService (copy)
 	return p1.current ~= nil and (GuiService.SelectedCoreObject == p1.current or GuiService.SelectedObject == p1.current)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), GuiService (copy)
+	-- upvalues: ReactModule (copy), GuiService (copy), isGuiObjectSelected (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function(): boolean
-		-- upvalues: p1 (copy), GuiService (upval)
-		return p1.current ~= nil and (GuiService.SelectedCoreObject == p1.current or GuiService.SelectedObject == p1.current)
+		-- upvalues: p1 (copy), GuiService (upval), isGuiObjectSelected (upval)
+		return isGuiObjectSelected(p1)
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult2 (copy), p1 (copy), GuiService (upval)
-		UseStateResult2(p1.current ~= nil and (GuiService.SelectedCoreObject == p1.current or GuiService.SelectedObject == p1.current))
+		-- upvalues: UseStateResult2 (copy), p1 (copy), GuiService (upval), isGuiObjectSelected (upval)
+		UseStateResult2(isGuiObjectSelected(p1))
 	end, { p1 })
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseStateResult2 (copy)

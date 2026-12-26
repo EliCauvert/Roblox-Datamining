@@ -1,21 +1,25 @@
-﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local _ = require(Parent.AXCommon)
 local _ = require(Parent.Foundation)
 local PriceStatusModule = require(AvatarExperienceInspectAndBuy.Enums.PriceStatus)
 local GetPriceStatusModule = require(AvatarExperienceInspectAndBuy.Utils.getPriceStatus)
 local _ = require(AvatarExperienceInspectAndBuy.Types)
+local FFlagSocialEnableProfileInspectAndBuy = require(Parent.SharedFlags).FFlagSocialEnableProfileInspectAndBuy
 local FFlagAXIaBDiscountPriceLine = require(Parent.AvatarExperienceFlags).FFlagAXIaBDiscountPriceLine
 local FFlagAXIaBEnableShopContext = require(Parent.AvatarExperienceFlags).FFlagAXIaBEnableShopContext
-local FFlagSocialEnableProfileInspectAndBuy = require(Parent.SharedFlags).FFlagSocialEnableProfileInspectAndBuy or FFlagAXIaBEnableShopContext
-local GetPriceStatusInShopModule = if FFlagSocialEnableProfileInspectAndBuy then require(AvatarExperienceInspectAndBuy.Utils.getPriceStatusInShop) else nil
+local FFlagSocialEnableProfileInspectAndBuy1 = FFlagSocialEnableProfileInspectAndBuy or FFlagAXIaBEnableShopContext
+local GetPriceStatusInShopModule = if FFlagSocialEnableProfileInspectAndBuy1 then require(AvatarExperienceInspectAndBuy.Utils.getPriceStatusInShop) else nil
 
 return function(p1, p2, p3, p4)
-	-- upvalues: FFlagSocialEnableProfileInspectAndBuy (copy), GetPriceStatusInShopModule (copy), GetPriceStatusModule (copy), FFlagAXIaBDiscountPriceLine (copy), PriceStatusModule (copy)
-	local t = {}
+	-- upvalues: FFlagSocialEnableProfileInspectAndBuy1 (copy), GetPriceStatusInShopModule (copy), GetPriceStatusModule (copy), FFlagAXIaBDiscountPriceLine (copy), PriceStatusModule (copy)
+	local T = {}
 	local PriceStatusModule1 = nil
 	
-	if FFlagSocialEnableProfileInspectAndBuy and p4 and p4.isShopContext then
+	if FFlagSocialEnableProfileInspectAndBuy1 and p4 and p4.isShopContext then
 		assert(not p4.disableResaleWhenStockIsAvailable, "disableResaleWhenStockIsAvailable is not applicable when isShopContext is true")
 		PriceStatusModule1 = GetPriceStatusInShopModule(p1)
 	else
@@ -30,7 +34,7 @@ return function(p1, p2, p3, p4)
 			v1 = DiscountInformation
 		end
 	end
-	local config = {
+	local Map = {
 		[PriceStatusModule.Owned] = { { type = "text", text = p3[PriceStatusModule.Owned] } },
 		[PriceStatusModule.Free] = { { type = "text", text = p3[PriceStatusModule.Free] } },
 		[PriceStatusModule.QuantityLimitReached] = {
@@ -96,8 +100,8 @@ return function(p1, p2, p3, p4)
 		}
 	}
 	
-	if config[PriceStatusModule1] then
-		t = config[PriceStatusModule1]
+	if Map[PriceStatusModule1] then
+		T = Map[PriceStatusModule1]
 	end
-	return t
+	return T
 end

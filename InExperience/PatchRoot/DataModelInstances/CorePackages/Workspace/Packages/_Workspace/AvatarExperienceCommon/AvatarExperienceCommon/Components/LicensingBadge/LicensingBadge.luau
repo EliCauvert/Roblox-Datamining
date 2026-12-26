@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -12,7 +15,7 @@ local ItemLicenseType = require(Parent.AvatarExperienceModel).Enums.ItemLicenseT
 local BadgeVariant = FoundationModule.Enums.BadgeVariant
 local BadgeSize = FoundationModule.Enums.BadgeSize
 local BadgeShape = FoundationModule.Enums.BadgeShape
-local config = {
+local Map = {
 	[ItemLicenseType.FirstParty] = {
 		label = "Feature.Catalog.Label.LicensingOfficial",
 		info = "Feature.Catalog.Label.LicensingOfficialInfo",
@@ -90,9 +93,9 @@ local function InteractiveLicensingBadge(Frame)
 end
 
 return ReactModule.memo(function(Tbl)
-	-- upvalues: config (copy), FFlagAXMarketplaceLicensingItemCards (copy), ReactModule (copy), PassiveLicensingBadge (copy), InteractiveLicensingBadge (copy)
+	-- upvalues: Map (copy), FFlagAXMarketplaceLicensingItemCards (copy), ReactModule (copy), PassiveLicensingBadge (copy), InteractiveLicensingBadge (copy)
 	local Copy = table.clone(Tbl)
-	Copy.config = config[Tbl.itemLicensingInfo.licenseType]
+	Copy.config = Map[Tbl.itemLicensingInfo.licenseType]
 	
 	return if FFlagAXMarketplaceLicensingItemCards and Tbl.isInteractive == false then ReactModule.createElement(PassiveLicensingBadge, Copy) else ReactModule.createElement(InteractiveLicensingBadge, Copy)
 end)

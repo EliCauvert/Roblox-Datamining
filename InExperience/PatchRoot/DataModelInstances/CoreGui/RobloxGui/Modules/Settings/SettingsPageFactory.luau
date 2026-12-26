@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.6ms ]]
+
+local GuiService = game:GetService("GuiService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
@@ -20,7 +23,7 @@ local IsSideSheetEnabledModule = require(CorePackages.Workspace.Packages.InExper
 
 local function Initialize()
 	-- upvalues: IsSideSheetEnabledModule (copy), Signal (copy), FFlagIEMTabFocusNav (copy), CreateFunction (copy), UtilityModule (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), ThemeModule (copy), GuiService (copy), FFlagIEMFocusNavSupportNewButtonsModule (copy), CoreGui (copy), UserGameSettings (copy), GetFFlagFixIGMTabTransitionsModule (copy), TweenService (copy)
-	local config = {
+	local Data = {
 		HubRef = nil,
 		LastSelectedObject = nil,
 		TabPosition = 0,
@@ -37,12 +40,12 @@ local function Initialize()
 	}
 	
 	if FFlagIEMTabFocusNav then
-		config.FirstSelectableObjectsUpdated = Signal.new()
-		config.FirstSelectableObjects = {}
+		Data.FirstSelectableObjectsUpdated = Signal.new()
+		Data.FirstSelectableObjects = {}
 	end
-	local t = {}
+	local T = {}
 	local Flag = false
-	config.TabHeader = CreateFunction("TextButton")({
+	Data.TabHeader = CreateFunction("TextButton")({
 		Name = "Header",
 		Text = "",
 		BackgroundTransparency = 1,
@@ -52,25 +55,25 @@ local function Initialize()
 	})
 	
 	if UtilityModule:IsSmallTouchScreen() then
-		config.TabHeader.Size = UDim2.new(0, 84, 1, 0)
+		Data.TabHeader.Size = UDim2.new(0, 84, 1, 0)
 	elseif NoFFlagResponsiveUnitsDeprecateTenFoot then
-		config.TabHeader.Size = UDim2.new(0, 220, 1, 0)
+		Data.TabHeader.Size = UDim2.new(0, 220, 1, 0)
 	end
 	if FFlagIEMTabFocusNav then
 		local function switchToPage()
-			-- upvalues: config (copy)
-			if config.HubRef and config.HubRef.Pages.CurrentPage ~= config then
-				config.HubRef:SwitchToPage(config, true)
+			-- upvalues: Data (copy)
+			if Data.HubRef and Data.HubRef.Pages.CurrentPage ~= Data then
+				Data.HubRef:SwitchToPage(Data, true)
 			end
 		end
 		
-		config.TabHeader.Activated:connect(switchToPage)
-		config.TabHeader.SelectionGained:connect(switchToPage)
+		Data.TabHeader.Activated:connect(switchToPage)
+		Data.TabHeader.SelectionGained:connect(switchToPage)
 	else
-		config.TabHeader.MouseButton1Click:connect(function()
-			-- upvalues: config (copy)
-			if config.HubRef then
-				config.HubRef:SwitchToPage(config, true)
+		Data.TabHeader.MouseButton1Click:connect(function()
+			-- upvalues: Data (copy)
+			if Data.HubRef then
+				Data.HubRef:SwitchToPage(Data, true)
 			end
 		end)
 	end
@@ -83,7 +86,7 @@ local function Initialize()
 		Size = UDim2.new(0.5, 0, 0.5, 0),
 		Position = UDim2.new(0, 10, 0.5, -18),
 		TextColor3 = Color3.new(1, 1, 1),
-		Parent = config.TabHeader
+		Parent = Data.TabHeader
 	})
 	local _ = CreateFunction("UIAspectRatioConstraint")({
 		Name = "AspectRatioConstraint",
@@ -124,14 +127,14 @@ local function Initialize()
 		BackgroundTransparency = ThemeModule.transparency("TabSelection"),
 		Size = UDim2.new(1, -2, 0, 2),
 		Position = UDim2.new(0, 3, 1, -2),
-		Parent = config.TabHeader
+		Parent = Data.TabHeader
 	})
 	local Parent = CreateFunction("Frame")({
 		Name = "TabLabel",
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		Size = UDim2.new(1, 0, 1, 0),
-		Parent = config.TabHeader
+		Parent = Data.TabHeader
 	})
 	CreateFunction("UIListLayout")({
 		Name = "Layout",
@@ -146,9 +149,9 @@ local function Initialize()
 	Label1.Parent = Parent
 	Label1.Size = UDim2.new(0, 0, 0, 0)
 	Label1.AutomaticSize = Enum.AutomaticSize.XY
-	UtilityModule:OnResized(config.TabHeader, function()
-		-- upvalues: config (copy), UtilityModule (upval), Label (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (upval), ThemeModule (upval), Parent (copy), Label1 (copy)
-		if not config.TabHeader then return end
+	UtilityModule:OnResized(Data.TabHeader, function()
+		-- upvalues: Data (copy), UtilityModule (upval), Label (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (upval), ThemeModule (upval), Parent (copy), Label1 (copy)
+		if not Data.TabHeader then return end
 		if UtilityModule:IsSmallTouchScreen() then
 			Label.Size = UDim2.new(0, 34, 0, 28)
 		elseif NoFFlagResponsiveUnitsDeprecateTenFoot then
@@ -173,9 +176,9 @@ local function Initialize()
 			Layout.FillDirection = Enum.FillDirection.Horizontal
 			Layout.Padding = UDim.new(0, 10)
 		end
-		Label.Size = UDim2.fromOffset(Label.Size.X.Offset * 0.6666666666666666, Label.Size.Y.Offset * 0.6666666666666666)
+		Label.Size = UDim2.fromOffset(Label.Size.X.Offset * 2 / 3, Label.Size.Y.Offset * 2 / 3)
 	end)
-	config.Page = CreateFunction("Frame")({
+	Data.Page = CreateFunction("Frame")({
 		Name = "Page",
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, 0, 1, 0),
@@ -184,87 +187,83 @@ local function Initialize()
 	CreateFunction("UIPadding")({
 		PaddingLeft = UDim.new(0, 12),
 		PaddingRight = UDim.new(0, 11),
-		Parent = config.Page
+		Parent = Data.Page
 	})
-	config.PageListLayout = CreateFunction("UIListLayout")({
+	Data.PageListLayout = CreateFunction("UIListLayout")({
 		Name = "RowListLayout",
 		FillDirection = Enum.FillDirection.Vertical,
 		HorizontalAlignment = Enum.HorizontalAlignment.Center,
 		VerticalAlignment = Enum.VerticalAlignment.Top,
 		Padding = UDim.new(0, 8),
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Parent = config.Page
+		Parent = Data.Page
 	})
-	config.Page.SelectionGroup = true
-	config.Displaying = Instance.new("BindableEvent")
-	config.Displaying.Name = "Displaying"
-	config.Displayed = Instance.new("BindableEvent")
-	config.Displayed.Name = "Displayed"
-	config.Displayed.Event:connect(function()
-		-- upvalues: config (copy)
-		if config.HubRef.Shield.Visible then
-			config:SelectARow()
-			
-			return
+	Data.Page.SelectionGroup = true
+	Data.Displaying = Instance.new("BindableEvent")
+	Data.Displaying.Name = "Displaying"
+	Data.Displayed = Instance.new("BindableEvent")
+	Data.Displayed.Name = "Displayed"
+	Data.Displayed.Event:connect(function()
+		-- upvalues: Data (copy)
+		if Data.HubRef.Shield.Visible then
+			Data:SelectARow()
 		end
 	end)
-	config.Hidden = Instance.new("BindableEvent")
-	config.Hidden.Event:connect(function()
-		-- upvalues: GuiService (upval), config (copy)
-		if GuiService.SelectedCoreObject and GuiService.SelectedCoreObject:IsDescendantOf(config.Page) then
+	Data.Hidden = Instance.new("BindableEvent")
+	Data.Hidden.Event:connect(function()
+		-- upvalues: GuiService (upval), Data (copy)
+		if GuiService.SelectedCoreObject and GuiService.SelectedCoreObject:IsDescendantOf(Data.Page) then
 			GuiService.SelectedCoreObject = nil
 		end
 	end)
-	config.Hidden.Name = "Hidden"
+	Data.Hidden.Name = "Hidden"
 	
-	function config:getValueChangerFrame(ValueChanger)
+	function Data:getValueChangerFrame(ValueChanger)
 		return if type(ValueChanger) == "table" then ValueChanger.SliderFrame and ValueChanger.SliderFrame or (ValueChanger.SelectorFrame or ValueChanger.DropDownFrame) else ValueChanger
 	end
 	
-	function config:SelectARow(p1)
-		-- upvalues: FFlagIEMTabFocusNav (upval), GuiService (upval), config (copy), t (copy), FFlagIEMFocusNavSupportNewButtonsModule (upval), CoreGui (upval)
-		if FFlagIEMTabFocusNav and not p1 and GuiService.SelectedCoreObject == config.TabHeader then return end
-		if p1 or not GuiService.SelectedCoreObject or not GuiService.SelectedCoreObject:IsDescendantOf(config.Page) then
-			if config.LastSelectedObject then
-				GuiService.SelectedCoreObject = config.LastSelectedObject
+	function Data:SelectARow(p1)
+		-- upvalues: FFlagIEMTabFocusNav (upval), GuiService (upval), Data (copy), T (copy), FFlagIEMFocusNavSupportNewButtonsModule (upval), CoreGui (upval)
+		if FFlagIEMTabFocusNav and not p1 and GuiService.SelectedCoreObject == Data.TabHeader then return end
+		if p1 or not GuiService.SelectedCoreObject or not GuiService.SelectedCoreObject:IsDescendantOf(Data.Page) then
+			if Data.LastSelectedObject then
+				GuiService.SelectedCoreObject = Data.LastSelectedObject
 				
 				return
 			end
-			if t and #t > 0 then
-				local LayoutOrder = 1e999
-				local ValueChanger = t[1].ValueChanger
+			if T and #T > 0 then
+				local LayoutOrder = math.huge
+				local ValueChanger = T[1].ValueChanger
 				
-				for _, value in t do
-					if value.SelectionFrame and value.SelectionFrame.LayoutOrder < LayoutOrder then
-						LayoutOrder = value.SelectionFrame.LayoutOrder
-						ValueChanger = value
+				for _, Value in T do
+					if Value.SelectionFrame and Value.SelectionFrame.LayoutOrder < LayoutOrder then
+						LayoutOrder = Value.SelectionFrame.LayoutOrder
+						ValueChanger = Value
 					end
 				end
-				GuiService.SelectedCoreObject = config:getValueChangerFrame(ValueChanger.ValueChanger)
-				
-				return
-			elseif config.PageNextSelectionDown and (not FFlagIEMFocusNavSupportNewButtonsModule or config.PageNextSelectionDown:IsDescendantOf(CoreGui)) then
-				GuiService.SelectedCoreObject = config.PageNextSelectionDown
+				GuiService.SelectedCoreObject = Data:getValueChangerFrame(ValueChanger.ValueChanger)
+			elseif Data.PageNextSelectionDown and (not FFlagIEMFocusNavSupportNewButtonsModule or Data.PageNextSelectionDown:IsDescendantOf(CoreGui)) then
+				GuiService.SelectedCoreObject = Data.PageNextSelectionDown
 			end
 		end
 	end
 	
-	function config:Display(Parent, p2)
-		-- upvalues: config (copy), Label (copy), Label1 (copy), UserGameSettings (upval), GetFFlagFixIGMTabTransitionsModule (upval), Flag (ref), TweenService (upval)
-		config.OpenStateChangedCount += 1
+	function Data:Display(Parent, p2)
+		-- upvalues: Data (copy), Label (copy), Label1 (copy), UserGameSettings (upval), GetFFlagFixIGMTabTransitionsModule (upval), Flag (ref), TweenService (upval)
+		Data.OpenStateChangedCount += 1
 		
-		if config.TabHeader then
-			config.TabHeader.TabSelection.Visible = true
+		if Data.TabHeader then
+			Data.TabHeader.TabSelection.Visible = true
 			Label.TextTransparency = 0
 			Label1.TextTransparency = 0
 		end
-		config.Page.Parent = Parent
-		config.Page.Visible = true
-		config.Displaying:Fire()
+		Data.Page.Parent = Parent
+		Data.Page.Visible = true
+		Data.Displaying:Fire()
 		local _UDim2 = UDim2.new(0, 0, 0, 0)
 		
-		local function v33()
-			-- upvalues: UserGameSettings (upval), Parent (copy), GetFFlagFixIGMTabTransitionsModule (upval), config (upval), _UDim2 (copy), Flag (upval)
+		local function v33() --[[ Line: 320 | Recovered 2 calls inlined by the compiler ]]
+			-- upvalues: UserGameSettings (upval), Parent (copy), GetFFlagFixIGMTabTransitionsModule (upval), Data (upval), _UDim2 (copy), Flag (upval)
 			if UserGameSettings.ReducedMotion then
 				Parent.InnerCanvasGroupShow.Visible = false
 			end
@@ -272,180 +271,132 @@ local function Initialize()
 				if UserGameSettings.ReducedMotion then
 					Parent.InnerCanvasGroupShow.GroupTransparency = 0
 				end
-				config.Page.Position = _UDim2
+				Data.Page.Position = _UDim2
 			end
-			config.Page.Visible = true
+			Data.Page.Visible = true
 			Flag = true
-			config.Displayed:Fire()
+			Data.Displayed:Fire()
 		end
 		
 		if p2 then
-			config.Page.Position = _UDim2
-			
-			if UserGameSettings.ReducedMotion then
-				Parent.InnerCanvasGroupShow.Visible = false
-			end
-			if GetFFlagFixIGMTabTransitionsModule() then
-				if UserGameSettings.ReducedMotion then
-					Parent.InnerCanvasGroupShow.GroupTransparency = 0
-				end
-				config.Page.Position = _UDim2
-			end
-			config.Page.Visible = true
-			Flag = true
-			config.Displayed:Fire()
-			
-			return
+			Data.Page.Position = _UDim2
+			v33()
 		elseif UserGameSettings.ReducedMotion then
-			config.Page.Position = _UDim2
+			Data.Page.Position = _UDim2
 			Parent.InnerCanvasGroupShow.GroupTransparency = 1
 			Parent.InnerCanvasGroupShow.Visible = true
-			config.Page.Parent = Parent.InnerCanvasGroupShow
-			config.Page.Visible = true
+			Data.Page.Parent = Parent.InnerCanvasGroupShow
+			Data.Page.Visible = true
 			local Tween = TweenService:Create(Parent.InnerCanvasGroupShow, TweenInfo.new(0.25), { GroupTransparency = 0 })
 			Tween:Play()
 			Tween.Completed:Connect(function()
-				-- upvalues: config (upval), Parent (copy), UserGameSettings (upval), GetFFlagFixIGMTabTransitionsModule (upval), _UDim2 (copy), Flag (upval)
-				config.Page.Parent = Parent
-				
-				if UserGameSettings.ReducedMotion then
-					Parent.InnerCanvasGroupShow.Visible = false
-				end
-				if GetFFlagFixIGMTabTransitionsModule() then
-					if UserGameSettings.ReducedMotion then
-						Parent.InnerCanvasGroupShow.GroupTransparency = 0
-					end
-					config.Page.Position = _UDim2
-				end
-				config.Page.Visible = true
-				Flag = true
-				config.Displayed:Fire()
+				-- upvalues: Data (upval), Parent (copy), UserGameSettings (upval), GetFFlagFixIGMTabTransitionsModule (upval), _UDim2 (copy), Flag (upval), v33 (copy)
+				Data.Page.Parent = Parent
+				v33()
 			end)
-			
-			return
 		else
-			config.Page:TweenPositionInternal(_UDim2, Enum.EasingDirection.In, Enum.EasingStyle.Quad, 0.1, true, v33)
+			Data.Page:TweenPositionInternal(_UDim2, Enum.EasingDirection.In, Enum.EasingStyle.Quad, 0.1, true, v33)
 		end
 	end
 	
-	function config:Hide(p2: number, p3, p4, p5, Parent, p6)
-		-- upvalues: config (copy), Label (copy), Label1 (copy), UserGameSettings (upval), Flag (ref), TweenService (upval)
-		config.OpenStateChangedCount += 1
+	function Data:Hide(p2: number, p3, p4, p5, Parent, p6)
+		-- upvalues: Data (copy), Label (copy), Label1 (copy), UserGameSettings (upval), Flag (ref), TweenService (upval)
+		Data.OpenStateChangedCount += 1
 		
-		if config.TabHeader then
-			config.TabHeader.TabSelection.Visible = false
+		if Data.TabHeader then
+			Data.TabHeader.TabSelection.Visible = false
 			Label.TextTransparency = 0.5
 			Label1.TextTransparency = 0.5
 		end
-		if config.Page.Parent then
+		if Data.Page.Parent then
 			local _UDim2 = UDim2.new(1 * p2, 0, 0, 0)
 			
-			local function v36()
-				-- upvalues: UserGameSettings (upval), p6 (copy), Parent (copy), config (upval), p3 (copy), Flag (upval)
+			local function v36() --[[ Line: 377 | Recovered 2 calls inlined by the compiler ]]
+				-- upvalues: UserGameSettings (upval), p6 (copy), Parent (copy), Data (upval), p3 (copy), Flag (upval)
 				if UserGameSettings.ReducedMotion and p6 then
 					Parent.InnerCanvasGroupHide.Visible = false
 				end
-				config.Page.Visible = false
-				config.Page.Position = UDim2.new(config.TabPosition - p3, 0, 0, 0)
+				Data.Page.Visible = false
+				Data.Page.Position = UDim2.new(Data.TabPosition - p3, 0, 0, 0)
 				Flag = false
-				config.Hidden:Fire()
+				Data.Hidden:Fire()
 			end
 			
-			local function v37()
-				-- upvalues: p4 (copy), config (upval), _UDim2 (copy), UserGameSettings (upval), p6 (copy), Parent (copy), p3 (copy), Flag (upval), TweenService (upval), v36 (copy)
+			local function tweenGroupTransparency()
+				-- upvalues: p4 (copy), Data (upval), _UDim2 (copy), UserGameSettings (upval), p6 (copy), Parent (copy), p3 (copy), Flag (upval), TweenService (upval), v36 (copy)
 				if p4 then
-					config.Page.Position = _UDim2
-					
-					if UserGameSettings.ReducedMotion and p6 then
-						Parent.InnerCanvasGroupHide.Visible = false
-					end
-					config.Page.Visible = false
-					config.Page.Position = UDim2.new(config.TabPosition - p3, 0, 0, 0)
-					Flag = false
-					config.Hidden:Fire()
-					
-					return
+					Data.Page.Position = _UDim2
+					v36()
 				elseif UserGameSettings.ReducedMotion and p6 then
 					Parent.InnerCanvasGroupHide.GroupTransparency = 0
 					Parent.InnerCanvasGroupHide.Visible = true
-					config.Page.Parent = Parent.InnerCanvasGroupHide
+					Data.Page.Parent = Parent.InnerCanvasGroupHide
 					local Tween = TweenService:Create(Parent.InnerCanvasGroupHide, TweenInfo.new(0.25), { GroupTransparency = 1 })
 					Tween:Play()
 					Tween.Completed:Connect(function()
-						-- upvalues: config (upval), Parent (upval), _UDim2 (upval), UserGameSettings (upval), p6 (upval), p3 (upval), Flag (upval)
-						config.Page.Parent = Parent
-						config.Page.Position = _UDim2
-						
-						if UserGameSettings.ReducedMotion and p6 then
-							Parent.InnerCanvasGroupHide.Visible = false
-						end
-						config.Page.Visible = false
-						config.Page.Position = UDim2.new(config.TabPosition - p3, 0, 0, 0)
-						Flag = false
-						config.Hidden:Fire()
+						-- upvalues: Data (upval), Parent (upval), _UDim2 (upval), UserGameSettings (upval), p6 (upval), p3 (upval), Flag (upval), v36 (upval)
+						Data.Page.Parent = Parent
+						Data.Page.Position = _UDim2
+						v36()
 					end)
-					
-					return
 				else
-					config.Page:TweenPositionInternal(_UDim2, Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.1, true, v36)
+					Data.Page:TweenPositionInternal(_UDim2, Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.1, true, v36)
 				end
 			end
 			
 			if p5 then
-				local OpenStateChangedCount = config.OpenStateChangedCount
+				local OpenStateChangedCount = Data.OpenStateChangedCount
 				delay(p5, function()
-					-- upvalues: OpenStateChangedCount (copy), config (upval), v37 (copy)
-					if OpenStateChangedCount == config.OpenStateChangedCount then
-						v37()
+					-- upvalues: OpenStateChangedCount (copy), Data (upval), tweenGroupTransparency (copy)
+					if OpenStateChangedCount == Data.OpenStateChangedCount then
+						tweenGroupTransparency()
 					end
 				end)
-				
-				return
 			else
-				v37()
+				tweenGroupTransparency()
 			end
 		end
 	end
 	
-	function config:GetDisplayed()
+	function Data:GetDisplayed()
 		-- upvalues: Flag (ref)
 		return Flag
 	end
 	
-	function config:GetVisibility()
-		-- upvalues: config (copy)
-		return config.Page.Parent
+	function Data:GetVisibility()
+		-- upvalues: Data (copy)
+		return Data.Page.Parent
 	end
 	
-	function config:GetTabHeader()
-		-- upvalues: config (copy)
-		return config.TabHeader
+	function Data:GetTabHeader()
+		-- upvalues: Data (copy)
+		return Data.TabHeader
 	end
 	
-	function config:GetRows()
-		-- upvalues: t (copy)
-		return t
+	function Data:GetRows()
+		-- upvalues: T (copy)
+		return T
 	end
 	
-	function config:SetHub(HubRef)
-		-- upvalues: config (copy), t (copy)
-		config.HubRef = HubRef
+	function Data:SetHub(HubRef)
+		-- upvalues: Data (copy), T (copy)
+		Data.HubRef = HubRef
 		
-		for _, value in next, t do
-			if type(value.ValueChanger) == "table" then
-				value.ValueChanger.HubRef = config.HubRef
+		for _, Value in next, T do
+			if type(Value.ValueChanger) == "table" then
+				Value.ValueChanger.HubRef = Data.HubRef
 			end
 		end
 	end
 	
-	function config:GetSize()
-		-- upvalues: config (copy)
-		return config.Page.AbsoluteSize
+	function Data:GetSize()
+		-- upvalues: Data (copy)
+		return Data.Page.AbsoluteSize
 	end
 	
-	function config:AddRow(SelectionFrame, Label, ValueChanger, p2)
-		-- upvalues: t (copy), config (copy)
-		t[#t + 1] = {
+	function Data:AddRow(SelectionFrame, Label, ValueChanger, p2)
+		-- upvalues: T (copy), Data (copy)
+		T[#T + 1] = {
 			SelectionFrame = SelectionFrame,
 			Label = Label,
 			ValueChanger = ValueChanger
@@ -453,16 +404,16 @@ local function Initialize()
 		local Offset = if SelectionFrame then SelectionFrame.Size.Y.Offset else 0
 		
 		if p2 then
-			config.Page.Size = UDim2.new(1, 0, 0, config.Page.Size.Y.Offset + Offset + p2)
+			Data.Page.Size = UDim2.new(1, 0, 0, Data.Page.Size.Y.Offset + Offset + p2)
 		else
-			config.Page.Size = UDim2.new(1, 0, 0, config.Page.Size.Y.Offset + Offset)
+			Data.Page.Size = UDim2.new(1, 0, 0, Data.Page.Size.Y.Offset + Offset)
 		end
-		if config.HubRef and type(ValueChanger) == "table" then
-			ValueChanger.HubRef = config.HubRef
+		if Data.HubRef and type(ValueChanger) == "table" then
+			ValueChanger.HubRef = Data.HubRef
 		end
 	end
 	
-	return config
+	return Data
 end
 
 return {

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Parent = script.Parent.Parent
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -20,8 +23,6 @@ function Favorites.setText(p1)
 		
 		if BundleInfo[BundleId] then
 			p1.numFavorites = BundleInfo[BundleId].numFavorites
-			
-			return
 		end
 	elseif AssetInfo then
 		p1.numFavorites = AssetInfo.numFavorites
@@ -48,8 +49,6 @@ function Favorites.willUpdate(p1, p2)
 				-- upvalues: HasParentBundleId (copy), GetAssetFavoriteCountFunction (copy), AssetInfo (copy), UtilityFunctionsModule (upval), GetBundleFavoriteCountFunction (copy)
 				if HasParentBundleId then
 					GetBundleFavoriteCountFunction((UtilityFunctionsModule.getBundleId(AssetInfo)))
-					
-					return
 				else
 					GetAssetFavoriteCountFunction(AssetInfo.assetId)
 				end

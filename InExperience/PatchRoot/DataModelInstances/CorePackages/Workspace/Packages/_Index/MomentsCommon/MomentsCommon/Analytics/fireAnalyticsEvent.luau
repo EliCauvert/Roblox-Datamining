@@ -1,4 +1,7 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local CryoModule = require(Parent.Cryo)
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
@@ -37,15 +40,15 @@ return function(EventName, AdditionalInfo)
 	local FunnelEventActionListModuleEntry = FunnelEventActionListModule[EventName]
 	
 	if FunnelEventActionListModuleEntry ~= nil then
-		for _, value in FunnelEventActionListModuleEntry do
-			if not GetFFlagMomentsCreationSaveDraftModule() or not value.onlyIfSessionOpen or SessionManagerModule.getSessionId(value.funnelType) ~= nil then
-				local SessionId = SessionManagerModule.getSessionId(value.funnelType) or SessionManagerModule.startSession(value.funnelType)
+		for _, Value in FunnelEventActionListModuleEntry do
+			if not GetFFlagMomentsCreationSaveDraftModule() or not Value.onlyIfSessionOpen or SessionManagerModule.getSessionId(Value.funnelType) ~= nil then
+				local SessionId = SessionManagerModule.getSessionId(Value.funnelType) or SessionManagerModule.startSession(Value.funnelType)
 				
-				if value.endSession then
-					SessionManagerModule.endSession(value.funnelType)
+				if Value.endSession then
+					SessionManagerModule.endSession(Value.funnelType)
 				end
-				if value.stepKey ~= nil then
-					FireFunnelAnalyticsEventModule(value.funnelType, value.stepKey, SessionId)
+				if Value.stepKey ~= nil then
+					FireFunnelAnalyticsEventModule(Value.funnelType, Value.stepKey, SessionId)
 				end
 			end
 		end

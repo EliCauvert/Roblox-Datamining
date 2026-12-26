@@ -1,4 +1,7 @@
-﻿local Chat = game:GetService("Chat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Chat = game:GetService("Chat")
 game:DefineFastFlag("DebugExpChatAlwaysRunTCS", false)
 local ExpChatMigrationReplicationFix = game:DefineFastFlag("ExpChatMigrationReplicationFix", false)
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
@@ -19,12 +22,12 @@ else
 		Chat.IsAutoMigrated = IsAutoMigrated
 	end)
 end
-local function _()
+local function IsChatAutoMigrated() --[[ Line: 29 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ExpChatMigrationReplicationFix (copy), Chat (copy), IsAutoMigrated (ref)
 	return if game:GetEngineFeature("ChatServiceCompatibilityForAll") then true elseif ExpChatMigrationReplicationFix and game:GetEngineFeature("TCSMigrationReplicationFix") then Chat.IsAutoMigrated else IsAutoMigrated
 end
 
 return function()
-	-- upvalues: ExpChatMigrationReplicationFix (copy), Chat (copy), IsAutoMigrated (ref)
-	return (if game:GetEngineFeature("ChatServiceCompatibilityForAll") then true elseif ExpChatMigrationReplicationFix and game:GetEngineFeature("TCSMigrationReplicationFix") then Chat.IsAutoMigrated else IsAutoMigrated) or game:GetFastFlag("DebugExpChatAlwaysRunTCS")
+	-- upvalues: ExpChatMigrationReplicationFix (copy), Chat (copy), IsAutoMigrated (ref), IsChatAutoMigrated (copy)
+	return IsChatAutoMigrated() or game:GetFastFlag("DebugExpChatAlwaysRunTCS")
 end

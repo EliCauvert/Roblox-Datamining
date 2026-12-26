@@ -1,4 +1,7 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
 local CollectionItemSize = require(Parent.CollectionViews).CollectionViewTypes.CollectionItemSize
@@ -13,7 +16,7 @@ local RecordV1RegisteredTemplatesFunction = SduiCoreSystemModule.recordV1Registe
 local UseSduiDataStoreModule = require(ServerDrivenUi.DataStore.useSduiDataStore)
 local SduiErrors = SduiCoreSystemModule.SduiErrors
 local FFlagLuaAppLayoutParamsInContext = require(Parent.SharedFlags).FFlagLuaAppLayoutParamsInContext
-local config = {
+local Config = {
 	numColumns = 3,
 	fractionalItemAmount = 0,
 	columnGap = 24,
@@ -23,7 +26,7 @@ local config = {
 local UseSduiDependenciesModule = require(ServerDrivenUi.System.useSduiDependencies)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), SduiInstrumentation (copy), UseSduiDependenciesModule (copy), SduiComponentDefinitionsModule (copy), SduiTemplateRegistry (copy), RecordV1RegisteredTemplatesFunction (copy), SduiUsageRecorder (copy), UseSduiDataStoreModule (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsModule (copy), config (copy), CollectionItemSize (copy), SduiLogger (copy), SduiErrors (copy)
+	-- upvalues: ReactModule (copy), SduiInstrumentation (copy), UseSduiDependenciesModule (copy), SduiComponentDefinitionsModule (copy), SduiTemplateRegistry (copy), RecordV1RegisteredTemplatesFunction (copy), SduiUsageRecorder (copy), UseSduiDataStoreModule (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsModule (copy), Config (copy), CollectionItemSize (copy), SduiLogger (copy), SduiErrors (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: SduiInstrumentation (upval)
 		return SduiInstrumentation.new()
@@ -48,8 +51,8 @@ return function(p1)
 	
 	if FFlagLuaAppLayoutParamsInContext then
 		local UseMemoResult3 = ReactModule.useMemo(function()
-			-- upvalues: SignalsModule (upval), config (upval)
-			return SignalsModule.createSignal(config)
+			-- upvalues: SignalsModule (upval), Config (upval)
+			return SignalsModule.createSignal(Config)
 		end, {})
 		UseResult = ReactModule.useCallback(function(p2)
 			-- upvalues: SignalsModule (upval), p1 (copy), CollectionItemSize (upval), SduiLogger (upval), SduiErrors (upval), UseMemoResult3 (copy)
@@ -69,7 +72,7 @@ return function(p1)
 	end
 	local UseMemoResult4 = ReactModule.useMemo(function()
 		-- upvalues: UseSduiDependenciesModuleResult (copy), p1 (copy), UseMemoResult1 (copy), UseMemoResult2 (copy), UseSduiDataStoreModuleResult (copy), FFlagLuaAppLayoutParamsInContext (upval), UseResult (ref)
-		local config = {
+		local Data = {
 			dependencies = UseSduiDependenciesModuleResult,
 			appPage = p1.appPage,
 			dataUpdatedTimestamp = p1.dataUpdatedTimestamp,
@@ -78,13 +81,13 @@ return function(p1)
 			dataStore = UseSduiDataStoreModuleResult,
 			getPageLayoutConfig = if FFlagLuaAppLayoutParamsInContext then UseResult else nil
 		}
-		setmetatable(config, {
+		setmetatable(Data, {
 			__tostring = function(): string
 				return "SduiContext"
 			end
 		})
 		
-		return config
+		return Data
 	end, {
 		UseSduiDependenciesModuleResult, p1.appPage, p1.dataUpdatedTimestamp,
 		UseMemoResult1, UseMemoResult2, UseSduiDataStoreModuleResult,

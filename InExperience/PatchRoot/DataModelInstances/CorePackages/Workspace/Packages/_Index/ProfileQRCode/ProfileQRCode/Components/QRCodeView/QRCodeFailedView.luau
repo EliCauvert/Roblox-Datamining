@@ -1,4 +1,7 @@
-﻿local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
 local Parent = ProfileQRCode.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -19,6 +22,7 @@ local IconsGraphicErrorXlarge = Images["icons/graphic/error_xlarge"]
 return function(p1)
 	-- upvalues: UseStyleFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), _Color3 (copy), IconSize (copy), ImageSetLabel (copy), IconsGraphicErrorXlarge (copy), StyledTextLabel (copy), Button (copy), ButtonType (copy), StandardButtonSize (copy), IconsCommonRefresh (copy)
 	local UseStyleResult = UseStyleFunction()
+	local UseLocalizationResult = UseLocalizationFunction({ failedToLoadMessage = TextKeysModule.FailedToLoad })
 	
 	return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
 		Layout = ReactModule.createElement("UIListLayout", {
@@ -65,7 +69,7 @@ return function(p1)
 				fluidSizing = false,
 				richText = false,
 				size = UDim2.new(1, 0, 0, 0),
-				text = UseLocalizationFunction({ failedToLoadMessage = TextKeysModule.FailedToLoad }).failedToLoadMessage,
+				text = UseLocalizationResult.failedToLoadMessage,
 				fontStyle = UseStyleResult.Font.CaptionBody,
 				colorStyle = UseStyleResult.Theme.TextMuted,
 				automaticSize = Enum.AutomaticSize.Y,

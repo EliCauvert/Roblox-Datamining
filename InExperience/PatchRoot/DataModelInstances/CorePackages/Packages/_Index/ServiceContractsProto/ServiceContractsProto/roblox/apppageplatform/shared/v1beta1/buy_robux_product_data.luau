@@ -1,6 +1,9 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 36.3ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
-local t = {}
+local T = {}
 local Module = {}
 Module.__index = Module
 
@@ -69,61 +72,61 @@ function Module:encode()
 end
 
 function Module.decode(Buf)
-	-- upvalues: Module (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v34 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 3 then
-				NewModule.robux_amount, v34 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.robux_amount, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 4 then
-				NewModule.non_promotional_platform_robux_amount, v34 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.non_promotional_platform_robux_amount, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 8 then
 				local VarInt
-				VarInt, v34 = ProtoModule.readVarInt(Buf, v1)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_call_to_action = VarInt ~= 0
 			else
 				local _
-				_, v34 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v34 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.product_id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v34 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.provider_product_id = buffer.tostring(Buffer2)
 			elseif Tag == 5 then
 				local Buffer3
-				Buffer3, v34 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.display_price = buffer.tostring(Buffer3)
 			elseif Tag == 6 then
 				local Buffer4
-				Buffer4, v34 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.display_name = buffer.tostring(Buffer4)
 			elseif Tag == 7 then
 				local Buffer5
-				Buffer5, v34 = ProtoModule.readBuffer(Buf, v1)
-				NewModule.inline_badge = t.BuyRobuxInlineBadgeData.decode(Buffer5)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.inline_badge = T.BuyRobuxInlineBadgeData.decode(Buffer5)
 			elseif Tag == 9 then
 				local Buffer6
-				Buffer6, v34 = ProtoModule.readBuffer(Buf, v1)
-				NewModule.bonus_robux = t.BuyRobuxBonusRobuxData.decode(Buffer6)
+				Buffer6, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.bonus_robux = T.BuyRobuxBonusRobuxData.decode(Buffer6)
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v34 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v34 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -132,40 +135,40 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.product_id ~= nil and self.product_id ~= "" then
-		t.productId = self.product_id
+		T.productId = self.product_id
 	end
 	if self.provider_product_id ~= nil and self.provider_product_id ~= "" then
-		t.providerProductId = self.provider_product_id
+		T.providerProductId = self.provider_product_id
 	end
 	if self.robux_amount ~= nil and self.robux_amount ~= 0 then
-		t.robuxAmount = self.robux_amount
+		T.robuxAmount = self.robux_amount
 	end
 	if self.non_promotional_platform_robux_amount ~= nil then
-		t.nonPromotionalPlatformRobuxAmount = self.non_promotional_platform_robux_amount
+		T.nonPromotionalPlatformRobuxAmount = self.non_promotional_platform_robux_amount
 	end
 	if self.display_price ~= nil and self.display_price ~= "" then
-		t.displayPrice = self.display_price
+		T.displayPrice = self.display_price
 	end
 	if self.display_name ~= nil and self.display_name ~= "" then
-		t.displayName = self.display_name
+		T.displayName = self.display_name
 	end
 	if self.inline_badge ~= nil then
-		t.inlineBadge = self.inline_badge:jsonEncode()
+		T.inlineBadge = self.inline_badge:jsonEncode()
 	end
 	if self.is_call_to_action then
-		t.isCallToAction = self.is_call_to_action
+		T.isCallToAction = self.is_call_to_action
 	end
 	if self.bonus_robux ~= nil then
-		t.bonusRobux = self.bonus_robux:jsonEncode()
+		T.bonusRobux = self.bonus_robux:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
-	-- upvalues: Module (copy), t (copy)
+	-- upvalues: Module (copy), T (copy)
 	local NewModule = Module.new()
 	
 	if self.product_id ~= nil then
@@ -205,10 +208,10 @@ function Module:jsonDecode()
 		NewModule.display_name = self.displayName
 	end
 	if self.inline_badge ~= nil then
-		NewModule.inline_badge = t.BuyRobuxInlineBadgeData.jsonDecode(self.inline_badge)
+		NewModule.inline_badge = T.BuyRobuxInlineBadgeData.jsonDecode(self.inline_badge)
 	end
 	if self.inlineBadge ~= nil then
-		NewModule.inline_badge = t.BuyRobuxInlineBadgeData.jsonDecode(self.inlineBadge)
+		NewModule.inline_badge = T.BuyRobuxInlineBadgeData.jsonDecode(self.inlineBadge)
 	end
 	if self.is_call_to_action ~= nil then
 		NewModule.is_call_to_action = self.is_call_to_action
@@ -217,10 +220,10 @@ function Module:jsonDecode()
 		NewModule.is_call_to_action = self.isCallToAction
 	end
 	if self.bonus_robux ~= nil then
-		NewModule.bonus_robux = t.BuyRobuxBonusRobuxData.jsonDecode(self.bonus_robux)
+		NewModule.bonus_robux = T.BuyRobuxBonusRobuxData.jsonDecode(self.bonus_robux)
 	end
 	if self.bonusRobux ~= nil then
-		NewModule.bonus_robux = t.BuyRobuxBonusRobuxData.jsonDecode(self.bonusRobux)
+		NewModule.bonus_robux = T.BuyRobuxBonusRobuxData.jsonDecode(self.bonusRobux)
 	end
 	return NewModule
 end
@@ -229,8 +232,8 @@ Module.descriptor = {
 	name = "BuyRobuxOneTimeProductData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxOneTimeProductData"
 }
-t.BuyRobuxOneTimeProductData = Module
-TypeRegistryModule.default:register(t.BuyRobuxOneTimeProductData)
+T.BuyRobuxOneTimeProductData = Module
+TypeRegistryModule.default:register(T.BuyRobuxOneTimeProductData)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -264,33 +267,33 @@ end
 function Module1.decode(Buf)
 	-- upvalues: Module1 (copy), ProtoModule (copy)
 	local NewModule = Module1.new()
-	local v2 = 0
-	while v2 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v58 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v58 = ProtoModule.readVarInt(Buf, v2)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v58 = ProtoModule.readBuffer(Buf, v2)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.name = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v58 = ProtoModule.readBuffer(Buf, v2)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.variant = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
-				v2 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v58 = ProtoModule.readFixed32(Buf, v2)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v58 = ProtoModule.readFixed64(Buf, v2)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -299,15 +302,15 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.name ~= nil and self.name ~= "" then
-		t.name = self.name
+		T.name = self.name
 	end
 	if self.variant ~= nil and self.variant ~= "" then
-		t.variant = self.variant
+		T.variant = self.variant
 	end
-	return t
+	return T
 end
 
 function Module1:jsonDecode()
@@ -327,8 +330,8 @@ Module1.descriptor = {
 	name = "BuyRobuxIconData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxIconData"
 }
-t.BuyRobuxIconData = Module1
-TypeRegistryModule.default:register(t.BuyRobuxIconData)
+T.BuyRobuxIconData = Module1
+TypeRegistryModule.default:register(T.BuyRobuxIconData)
 local Module2 = {}
 Module2.__index = Module2
 
@@ -361,35 +364,35 @@ function Module2:encode()
 end
 
 function Module2.decode(Buf)
-	-- upvalues: Module2 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module2 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module2.new()
-	local v3 = 0
-	while v3 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v78 = ProtoModule.readTag(Buf, v3)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v78 = ProtoModule.readVarInt(Buf, v3)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v78 = ProtoModule.readBuffer(Buf, v3)
-				NewModule.icon = t.BuyRobuxIconData.decode(Buffer1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.icon = T.BuyRobuxIconData.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v78 = ProtoModule.readBuffer(Buf, v3)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.text = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
-				v3 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v78 = ProtoModule.readFixed32(Buf, v3)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v78 = ProtoModule.readFixed64(Buf, v3)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -398,23 +401,23 @@ function Module2.decode(Buf)
 end
 
 function Module2:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.icon ~= nil then
-		t.icon = self.icon:jsonEncode()
+		T.icon = self.icon:jsonEncode()
 	end
 	if self.text ~= nil and self.text ~= "" then
-		t.text = self.text
+		T.text = self.text
 	end
-	return t
+	return T
 end
 
 function Module2:jsonDecode()
-	-- upvalues: Module2 (copy), t (copy)
+	-- upvalues: Module2 (copy), T (copy)
 	local NewModule = Module2.new()
 	
 	if self.icon ~= nil then
-		NewModule.icon = t.BuyRobuxIconData.jsonDecode(self.icon)
+		NewModule.icon = T.BuyRobuxIconData.jsonDecode(self.icon)
 	end
 	if self.text ~= nil then
 		NewModule.text = self.text
@@ -426,8 +429,8 @@ Module2.descriptor = {
 	name = "BuyRobuxInlineBadgeData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxInlineBadgeData"
 }
-t.BuyRobuxInlineBadgeData = Module2
-TypeRegistryModule.default:register(t.BuyRobuxInlineBadgeData)
+T.BuyRobuxInlineBadgeData = Module2
+TypeRegistryModule.default:register(T.BuyRobuxInlineBadgeData)
 local Module3 = {}
 Module3.__index = Module3
 
@@ -465,39 +468,39 @@ function Module3:encode()
 end
 
 function Module3.decode(Buf)
-	-- upvalues: Module3 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module3 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module3.new()
-	local v4 = 0
-	while v4 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v100 = ProtoModule.readTag(Buf, v4)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.amount, v100 = ProtoModule.readVarIntI64(Buf, v4)
+				NewModule.amount, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v100 = ProtoModule.readVarInt(Buf, v4)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, v100 = ProtoModule.readBuffer(Buf, v4)
-				NewModule.icon = t.BuyRobuxIconData.decode(Buffer1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.icon = T.BuyRobuxIconData.decode(Buffer1)
 			elseif Tag == 3 then
 				local Buffer2
-				Buffer2, v100 = ProtoModule.readBuffer(Buf, v4)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.text = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
-				v4 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v100 = ProtoModule.readFixed32(Buf, v4)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v100 = ProtoModule.readFixed64(Buf, v4)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -506,29 +509,29 @@ function Module3.decode(Buf)
 end
 
 function Module3:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.amount ~= nil and self.amount ~= 0 then
-		t.amount = self.amount
+		T.amount = self.amount
 	end
 	if self.icon ~= nil then
-		t.icon = self.icon:jsonEncode()
+		T.icon = self.icon:jsonEncode()
 	end
 	if self.text ~= nil and self.text ~= "" then
-		t.text = self.text
+		T.text = self.text
 	end
-	return t
+	return T
 end
 
 function Module3:jsonDecode()
-	-- upvalues: Module3 (copy), t (copy)
+	-- upvalues: Module3 (copy), T (copy)
 	local NewModule = Module3.new()
 	
 	if self.amount ~= nil then
 		NewModule.amount = self.amount
 	end
 	if self.icon ~= nil then
-		NewModule.icon = t.BuyRobuxIconData.jsonDecode(self.icon)
+		NewModule.icon = T.BuyRobuxIconData.jsonDecode(self.icon)
 	end
 	if self.text ~= nil then
 		NewModule.text = self.text
@@ -540,8 +543,8 @@ Module3.descriptor = {
 	name = "BuyRobuxBonusRobuxData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxBonusRobuxData"
 }
-t.BuyRobuxBonusRobuxData = Module3
-TypeRegistryModule.default:register(t.BuyRobuxBonusRobuxData)
+T.BuyRobuxBonusRobuxData = Module3
+TypeRegistryModule.default:register(T.BuyRobuxBonusRobuxData)
 local Module4 = {}
 Module4.__index = Module4
 
@@ -579,8 +582,8 @@ function Module4:encode()
 		Buf, Count = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, self.display_price)
 	end
 	if self.benefits ~= nil and #self.benefits > 0 then
-		for _, benefit in self.benefits do
-			local EncodeResult = benefit:encode()
+		for _, Benefit in self.benefits do
+			local EncodeResult = Benefit:encode()
 			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(Buf, Count, 6, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult4, WriteTagResult2_3, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -617,67 +620,67 @@ function Module4:encode()
 end
 
 function Module4.decode(Buf)
-	-- upvalues: Module4 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module4 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module4.new()
-	local v5 = 0
-	while v5 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v137 = ProtoModule.readTag(Buf, v5)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 4 then
 				local VarInt
-				VarInt, v137 = ProtoModule.readVarInt(Buf, v5)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_free_trial = VarInt ~= 0
 			elseif Tag == 7 then
-				NewModule.robux_amount, v137 = ProtoModule.readVarIntI64(Buf, v5)
+				NewModule.robux_amount, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 9 then
 				local VarInt1
-				VarInt1, v137 = ProtoModule.readVarInt(Buf, v5)
+				VarInt1, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_redirect = VarInt1 ~= 0
 			else
 				local _
-				_, v137 = ProtoModule.readVarInt(Buf, v5)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v137 = ProtoModule.readBuffer(Buf, v5)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.product_id = buffer.tostring(Buffer1)
 			elseif Tag == 5 then
 				local Buffer2
-				Buffer2, v137 = ProtoModule.readBuffer(Buf, v5)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.display_price = buffer.tostring(Buffer2)
 			elseif Tag == 6 then
 				local Buffer3
-				Buffer3, v137 = ProtoModule.readBuffer(Buf, v5)
-				table.insert(NewModule.benefits, t.BuyRobuxSubscriptionBenefitData.decode(Buffer3))
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				table.insert(NewModule.benefits, T.BuyRobuxSubscriptionBenefitData.decode(Buffer3))
 			elseif Tag == 8 then
 				local Buffer4
-				Buffer4, v137 = ProtoModule.readBuffer(Buf, v5)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.strikethrough_display_price = buffer.tostring(Buffer4)
 			elseif Tag == 11 then
 				local Buffer5
-				Buffer5, v137 = ProtoModule.readBuffer(Buf, v5)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.button_text = buffer.tostring(Buffer5)
 			elseif Tag == 12 then
 				local Buffer6
-				Buffer6, v137 = ProtoModule.readBuffer(Buf, v5)
+				Buffer6, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.title = buffer.tostring(Buffer6)
 			elseif Tag == 13 then
 				local Buffer7
-				Buffer7, v137 = ProtoModule.readBuffer(Buf, v5)
-				NewModule.billing_period_selection = t.BuyRobuxSubscriptionBillingPeriodSelectionData.decode(Buffer7)
+				Buffer7, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.billing_period_selection = T.BuyRobuxSubscriptionBillingPeriodSelectionData.decode(Buffer7)
 			else
-				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v5)
-				v5 = VarInt2_1 + VarInt2
+				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2_1 + VarInt2
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v137 = ProtoModule.readFixed32(Buf, v5)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v137 = ProtoModule.readFixed64(Buf, v5)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -686,48 +689,48 @@ function Module4.decode(Buf)
 end
 
 function Module4:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.product_id ~= nil and self.product_id ~= "" then
-		t.productId = self.product_id
+		T.productId = self.product_id
 	end
 	if self.is_free_trial then
-		t.isFreeTrial = self.is_free_trial
+		T.isFreeTrial = self.is_free_trial
 	end
 	if self.display_price ~= nil and self.display_price ~= "" then
-		t.displayPrice = self.display_price
+		T.displayPrice = self.display_price
 	end
 	if self.benefits ~= nil and #self.benefits > 0 then
 		local Benefits = {}
 		
-		for _, benefit in self.benefits do
-			table.insert(Benefits, benefit:jsonEncode())
+		for _, Benefit in self.benefits do
+			table.insert(Benefits, Benefit:jsonEncode())
 		end
-		t.benefits = Benefits
+		T.benefits = Benefits
 	end
 	if self.robux_amount ~= nil and self.robux_amount ~= 0 then
-		t.robuxAmount = self.robux_amount
+		T.robuxAmount = self.robux_amount
 	end
 	if self.strikethrough_display_price ~= nil then
-		t.strikethroughDisplayPrice = self.strikethrough_display_price
+		T.strikethroughDisplayPrice = self.strikethrough_display_price
 	end
 	if self.is_redirect then
-		t.isRedirect = self.is_redirect
+		T.isRedirect = self.is_redirect
 	end
 	if self.button_text ~= nil and self.button_text ~= "" then
-		t.buttonText = self.button_text
+		T.buttonText = self.button_text
 	end
 	if self.title ~= nil and self.title ~= "" then
-		t.title = self.title
+		T.title = self.title
 	end
 	if self.billing_period_selection ~= nil then
-		t.billingPeriodSelection = self.billing_period_selection:jsonEncode()
+		T.billingPeriodSelection = self.billing_period_selection:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module4:jsonDecode()
-	-- upvalues: Module4 (copy), t (copy)
+	-- upvalues: Module4 (copy), T (copy)
 	local NewModule = Module4.new()
 	
 	if self.product_id ~= nil then
@@ -751,8 +754,8 @@ function Module4:jsonDecode()
 	if self.benefits ~= nil then
 		local Benefits = {}
 		
-		for _, benefit in self.benefits do
-			table.insert(Benefits, t.BuyRobuxSubscriptionBenefitData.jsonDecode(benefit))
+		for _, Benefit in self.benefits do
+			table.insert(Benefits, T.BuyRobuxSubscriptionBenefitData.jsonDecode(Benefit))
 		end
 		NewModule.benefits = Benefits
 	end
@@ -784,10 +787,10 @@ function Module4:jsonDecode()
 		NewModule.title = self.title
 	end
 	if self.billing_period_selection ~= nil then
-		NewModule.billing_period_selection = t.BuyRobuxSubscriptionBillingPeriodSelectionData.jsonDecode(self.billing_period_selection)
+		NewModule.billing_period_selection = T.BuyRobuxSubscriptionBillingPeriodSelectionData.jsonDecode(self.billing_period_selection)
 	end
 	if self.billingPeriodSelection ~= nil then
-		NewModule.billing_period_selection = t.BuyRobuxSubscriptionBillingPeriodSelectionData.jsonDecode(self.billingPeriodSelection)
+		NewModule.billing_period_selection = T.BuyRobuxSubscriptionBillingPeriodSelectionData.jsonDecode(self.billingPeriodSelection)
 	end
 	return NewModule
 end
@@ -796,8 +799,8 @@ Module4.descriptor = {
 	name = "BuyRobuxSubscriptionProductData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxSubscriptionProductData"
 }
-t.BuyRobuxSubscriptionProductData = Module4
-TypeRegistryModule.default:register(t.BuyRobuxSubscriptionProductData)
+T.BuyRobuxSubscriptionProductData = Module4
+TypeRegistryModule.default:register(T.BuyRobuxSubscriptionProductData)
 local Module5 = {}
 Module5.__index = Module5
 
@@ -830,8 +833,8 @@ function Module5:encode()
 		Buf, Count = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, self.best_value_text)
 	end
 	if self.options ~= nil and #self.options > 0 then
-		for _, option in self.options do
-			local EncodeResult = option:encode()
+		for _, Option in self.options do
+			local EncodeResult = Option:encode()
 			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult4, WriteTagResult2_3, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -847,47 +850,47 @@ function Module5:encode()
 end
 
 function Module5.decode(Buf)
-	-- upvalues: Module5 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module5 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module5.new()
-	local v6 = 0
-	while v6 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v172 = ProtoModule.readTag(Buf, v6)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v172 = ProtoModule.readVarInt(Buf, v6)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v172 = ProtoModule.readBuffer(Buf, v6)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.title = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v172 = ProtoModule.readBuffer(Buf, v6)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.description = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v172 = ProtoModule.readBuffer(Buf, v6)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.best_value_text = buffer.tostring(Buffer3)
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, v172 = ProtoModule.readBuffer(Buf, v6)
-				table.insert(NewModule.options, t.BuyRobuxSubscriptionBillingPeriodOptionData.decode(Buffer4))
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
+				table.insert(NewModule.options, T.BuyRobuxSubscriptionBillingPeriodOptionData.decode(Buffer4))
 			elseif Tag == 5 then
 				local Buffer5
-				Buffer5, v172 = ProtoModule.readBuffer(Buf, v6)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.terms_url_path = buffer.tostring(Buffer5)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v6)
-				v6 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v172 = ProtoModule.readFixed32(Buf, v6)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v172 = ProtoModule.readFixed64(Buf, v6)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -896,33 +899,33 @@ function Module5.decode(Buf)
 end
 
 function Module5:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.title ~= nil and self.title ~= "" then
-		t.title = self.title
+		T.title = self.title
 	end
 	if self.description ~= nil and self.description ~= "" then
-		t.description = self.description
+		T.description = self.description
 	end
 	if self.best_value_text ~= nil and self.best_value_text ~= "" then
-		t.bestValueText = self.best_value_text
+		T.bestValueText = self.best_value_text
 	end
 	if self.options ~= nil and #self.options > 0 then
 		local Options = {}
 		
-		for _, option in self.options do
-			table.insert(Options, option:jsonEncode())
+		for _, Option in self.options do
+			table.insert(Options, Option:jsonEncode())
 		end
-		t.options = Options
+		T.options = Options
 	end
 	if self.terms_url_path ~= nil and self.terms_url_path ~= "" then
-		t.termsUrlPath = self.terms_url_path
+		T.termsUrlPath = self.terms_url_path
 	end
-	return t
+	return T
 end
 
 function Module5:jsonDecode()
-	-- upvalues: Module5 (copy), t (copy)
+	-- upvalues: Module5 (copy), T (copy)
 	local NewModule = Module5.new()
 	
 	if self.title ~= nil then
@@ -940,8 +943,8 @@ function Module5:jsonDecode()
 	if self.options ~= nil then
 		local Options = {}
 		
-		for _, option in self.options do
-			table.insert(Options, t.BuyRobuxSubscriptionBillingPeriodOptionData.jsonDecode(option))
+		for _, Option in self.options do
+			table.insert(Options, T.BuyRobuxSubscriptionBillingPeriodOptionData.jsonDecode(Option))
 		end
 		NewModule.options = Options
 	end
@@ -958,8 +961,8 @@ Module5.descriptor = {
 	name = "BuyRobuxSubscriptionBillingPeriodSelectionData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxSubscriptionBillingPeriodSelectionData"
 }
-t.BuyRobuxSubscriptionBillingPeriodSelectionData = Module5
-TypeRegistryModule.default:register(t.BuyRobuxSubscriptionBillingPeriodSelectionData)
+T.BuyRobuxSubscriptionBillingPeriodSelectionData = Module5
+TypeRegistryModule.default:register(T.BuyRobuxSubscriptionBillingPeriodSelectionData)
 local Module6 = {}
 Module6.__index = Module6
 
@@ -1033,65 +1036,65 @@ end
 function Module6.decode(Buf)
 	-- upvalues: Module6 (copy), ProtoModule (copy)
 	local NewModule = Module6.new()
-	local v7 = 0
-	while v7 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v212 = ProtoModule.readTag(Buf, v7)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 2 then
-				NewModule.months, v212 = ProtoModule.readVarIntI32(Buf, v7)
+				NewModule.months, A = ProtoModule.readVarIntI32(Buf, A)
 			elseif Tag == 7 then
 				local VarInt
-				VarInt, v212 = ProtoModule.readVarInt(Buf, v7)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_best_value = VarInt ~= 0
 			elseif Tag == 8 then
 				local VarInt1
-				VarInt1, v212 = ProtoModule.readVarInt(Buf, v7)
+				VarInt1, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_free_trial = VarInt1 ~= 0
 			else
 				local _
-				_, v212 = ProtoModule.readVarInt(Buf, v7)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v212 = ProtoModule.readBuffer(Buf, v7)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.product_id = buffer.tostring(Buffer1)
 			elseif Tag == 3 then
 				local Buffer2
-				Buffer2, v212 = ProtoModule.readBuffer(Buf, v7)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.title = buffer.tostring(Buffer2)
 			elseif Tag == 4 then
 				local Buffer3
-				Buffer3, v212 = ProtoModule.readBuffer(Buf, v7)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.description = buffer.tostring(Buffer3)
 			elseif Tag == 5 then
 				local Buffer4
-				Buffer4, v212 = ProtoModule.readBuffer(Buf, v7)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.display_price = buffer.tostring(Buffer4)
 			elseif Tag == 6 then
 				local Buffer5
-				Buffer5, v212 = ProtoModule.readBuffer(Buf, v7)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.strikethrough_display_price = buffer.tostring(Buffer5)
 			elseif Tag == 9 then
 				local Buffer6
-				Buffer6, v212 = ProtoModule.readBuffer(Buf, v7)
+				Buffer6, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.button_text = buffer.tostring(Buffer6)
 			elseif Tag == 10 then
 				local Buffer7
-				Buffer7, v212 = ProtoModule.readBuffer(Buf, v7)
+				Buffer7, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.legal_text = buffer.tostring(Buffer7)
 			else
-				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v7)
-				v7 = VarInt2_1 + VarInt2
+				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2_1 + VarInt2
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v212 = ProtoModule.readFixed32(Buf, v7)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v212 = ProtoModule.readFixed64(Buf, v7)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1100,39 +1103,39 @@ function Module6.decode(Buf)
 end
 
 function Module6:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.product_id ~= nil and self.product_id ~= "" then
-		t.productId = self.product_id
+		T.productId = self.product_id
 	end
 	if self.months ~= nil and self.months ~= 0 then
-		t.months = self.months
+		T.months = self.months
 	end
 	if self.title ~= nil and self.title ~= "" then
-		t.title = self.title
+		T.title = self.title
 	end
 	if self.description ~= nil then
-		t.description = self.description
+		T.description = self.description
 	end
 	if self.display_price ~= nil and self.display_price ~= "" then
-		t.displayPrice = self.display_price
+		T.displayPrice = self.display_price
 	end
 	if self.strikethrough_display_price ~= nil then
-		t.strikethroughDisplayPrice = self.strikethrough_display_price
+		T.strikethroughDisplayPrice = self.strikethrough_display_price
 	end
 	if self.is_best_value then
-		t.isBestValue = self.is_best_value
+		T.isBestValue = self.is_best_value
 	end
 	if self.is_free_trial then
-		t.isFreeTrial = self.is_free_trial
+		T.isFreeTrial = self.is_free_trial
 	end
 	if self.button_text ~= nil and self.button_text ~= "" then
-		t.buttonText = self.button_text
+		T.buttonText = self.button_text
 	end
 	if self.legal_text ~= nil and self.legal_text ~= "" then
-		t.legalText = self.legal_text
+		T.legalText = self.legal_text
 	end
-	return t
+	return T
 end
 
 function Module6:jsonDecode()
@@ -1197,8 +1200,8 @@ Module6.descriptor = {
 	name = "BuyRobuxSubscriptionBillingPeriodOptionData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxSubscriptionBillingPeriodOptionData"
 }
-t.BuyRobuxSubscriptionBillingPeriodOptionData = Module6
-TypeRegistryModule.default:register(t.BuyRobuxSubscriptionBillingPeriodOptionData)
+T.BuyRobuxSubscriptionBillingPeriodOptionData = Module6
+TypeRegistryModule.default:register(T.BuyRobuxSubscriptionBillingPeriodOptionData)
 local Module7 = {}
 Module7.__index = Module7
 
@@ -1231,35 +1234,35 @@ function Module7:encode()
 end
 
 function Module7.decode(Buf)
-	-- upvalues: Module7 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module7 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module7.new()
-	local v8 = 0
-	while v8 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v239 = ProtoModule.readTag(Buf, v8)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v239 = ProtoModule.readVarInt(Buf, v8)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v239 = ProtoModule.readBuffer(Buf, v8)
-				NewModule.icon = t.BuyRobuxIconData.decode(Buffer1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.icon = T.BuyRobuxIconData.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v239 = ProtoModule.readBuffer(Buf, v8)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.text = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v8)
-				v8 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v239 = ProtoModule.readFixed32(Buf, v8)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v239 = ProtoModule.readFixed64(Buf, v8)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1268,23 +1271,23 @@ function Module7.decode(Buf)
 end
 
 function Module7:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.icon ~= nil then
-		t.icon = self.icon:jsonEncode()
+		T.icon = self.icon:jsonEncode()
 	end
 	if self.text ~= nil and self.text ~= "" then
-		t.text = self.text
+		T.text = self.text
 	end
-	return t
+	return T
 end
 
 function Module7:jsonDecode()
-	-- upvalues: Module7 (copy), t (copy)
+	-- upvalues: Module7 (copy), T (copy)
 	local NewModule = Module7.new()
 	
 	if self.icon ~= nil then
-		NewModule.icon = t.BuyRobuxIconData.jsonDecode(self.icon)
+		NewModule.icon = T.BuyRobuxIconData.jsonDecode(self.icon)
 	end
 	if self.text ~= nil then
 		NewModule.text = self.text
@@ -1296,16 +1299,16 @@ Module7.descriptor = {
 	name = "BuyRobuxSubscriptionBenefitData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxSubscriptionBenefitData"
 }
-t.BuyRobuxSubscriptionBenefitData = Module7
-TypeRegistryModule.default:register(t.BuyRobuxSubscriptionBenefitData)
+T.BuyRobuxSubscriptionBenefitData = Module7
+TypeRegistryModule.default:register(T.BuyRobuxSubscriptionBenefitData)
 
 return {
-	BuyRobuxOneTimeProductData = t.BuyRobuxOneTimeProductData,
-	BuyRobuxIconData = t.BuyRobuxIconData,
-	BuyRobuxInlineBadgeData = t.BuyRobuxInlineBadgeData,
-	BuyRobuxBonusRobuxData = t.BuyRobuxBonusRobuxData,
-	BuyRobuxSubscriptionProductData = t.BuyRobuxSubscriptionProductData,
-	BuyRobuxSubscriptionBillingPeriodSelectionData = t.BuyRobuxSubscriptionBillingPeriodSelectionData,
-	BuyRobuxSubscriptionBillingPeriodOptionData = t.BuyRobuxSubscriptionBillingPeriodOptionData,
-	BuyRobuxSubscriptionBenefitData = t.BuyRobuxSubscriptionBenefitData
+	BuyRobuxOneTimeProductData = T.BuyRobuxOneTimeProductData,
+	BuyRobuxIconData = T.BuyRobuxIconData,
+	BuyRobuxInlineBadgeData = T.BuyRobuxInlineBadgeData,
+	BuyRobuxBonusRobuxData = T.BuyRobuxBonusRobuxData,
+	BuyRobuxSubscriptionProductData = T.BuyRobuxSubscriptionProductData,
+	BuyRobuxSubscriptionBillingPeriodSelectionData = T.BuyRobuxSubscriptionBillingPeriodSelectionData,
+	BuyRobuxSubscriptionBillingPeriodOptionData = T.BuyRobuxSubscriptionBillingPeriodOptionData,
+	BuyRobuxSubscriptionBenefitData = T.BuyRobuxSubscriptionBenefitData
 }

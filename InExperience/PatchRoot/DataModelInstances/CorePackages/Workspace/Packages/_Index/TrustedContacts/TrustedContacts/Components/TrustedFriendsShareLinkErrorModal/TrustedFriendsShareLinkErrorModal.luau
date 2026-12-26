@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("TrustedContacts").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script:FindFirstAncestor("TrustedContacts").Parent
 local ReactModule = require(Parent.React)
 local UserProfilesModule = require(Parent.UserProfiles)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -34,6 +37,11 @@ return function(p1)
 			username = UsernameFromId
 		} else nil
 	})
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: Navigation (copy), ExtraPropsParam (copy)
+		Navigation.pop()
+		ExtraPropsParam.closeModal()
+	end, { Navigation, ExtraPropsParam.closeModal })
 	
 	return ReactModule.createElement(Dialog.Root, { size = DialogSize.Medium }, {
 		Title = ReactModule.createElement(Dialog.Title, {
@@ -50,11 +58,7 @@ return function(p1)
 				{
 					text = UseLocalizationResult.ok,
 					variant = ButtonVariant.Emphasis,
-					onActivated = ReactModule.useCallback(function()
-						-- upvalues: Navigation (copy), ExtraPropsParam (copy)
-						Navigation.pop()
-						ExtraPropsParam.closeModal()
-					end, { Navigation, ExtraPropsParam.closeModal })
+					onActivated = UseResult
 				}
 			}
 		})

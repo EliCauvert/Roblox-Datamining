@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local LocalPlayer = game:GetService("Players").LocalPlayer
 local Parent = script.Parent.Parent
 local Actions = Parent.Actions
@@ -42,8 +45,6 @@ return function(_, p1, EmoteId, _, _)
 		
 		if Success and Result then
 			WithEventStreamResult:onEmotePlayed(p1, EmoteId)
-			
-			return
 		else
 			handlePlayFailure(p2, ConstantsModule.ErrorTypes.TemporarilyUnavailable, p1, EmoteId)
 		end

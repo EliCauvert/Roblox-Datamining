@@ -1,7 +1,10 @@
-﻿local _ = require(script.Parent.Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.0ms ]]
+
+local _ = require(script.Parent.Types)
 local InventoryFiltersModule = require(script.Parent.Enums.InventoryFilters)
 local SlotTypeModule = require(script.Parent.Enums.SlotType)
-local ConstantsModule = {}
+local Module = {}
 local CategoriesModule = require(script.Parent.Enums.Categories)
 local Parent = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent
 local AvatarEditorSubcategories = require(Parent.AvatarExperienceModel).Enums.AvatarEditorSubcategories
@@ -155,30 +158,30 @@ table.insert(List, CategoriesModule.Emotes)
 if FFlagAXDownrankMakeupCustomize then
 	table.insert(List, CategoriesModule.Makeup)
 end
-local t = {}
+local T = {}
 
-for i, value in List do
-	t[value] = i - 1
+for i, Value in List do
+	T[Value] = i - 1
 end
-local SlotEditorCategories = {
+local Map = {
 	[CategoriesModule.All] = {
 		name = "All",
 		hide = true,
 		nameTranslationKey = if FFlagAXSlotsDesktopRedesign then "Feature.Avatar.Heading.All" else "Feature.Catalog.Label.Avatars",
-		index = t[CategoriesModule.All],
+		index = T[CategoriesModule.All],
 		slots = {},
 		disableScrollAway = if FFlagAXEnableInventorySearch then true else nil
 	},
 	[CategoriesModule.Avatars] = {
 		name = "Avatars",
 		nameTranslationKey = "Feature.Catalog.Label.Avatars",
-		index = t[CategoriesModule.Avatars],
+		index = T[CategoriesModule.Avatars],
 		slots = {}
 	},
 	[CategoriesModule.Body] = {
 		name = "Body",
 		nameTranslationKey = "Feature.Catalog.Label.Body",
-		index = t[CategoriesModule.Body],
+		index = T[CategoriesModule.Body],
 		slots = if FFlagRemoveClassicHeadsAndFaces then {
 			{
 				name = "Body",
@@ -259,7 +262,7 @@ local SlotEditorCategories = {
 		name = "Makeup",
 		nameTranslationKey = "Feature.Avatar.Label.Makeup",
 		resetSlotOnClearAll = true,
-		index = t[CategoriesModule.Makeup],
+		index = T[CategoriesModule.Makeup],
 		slots = {
 			{
 				nameTranslationKey = "Feature.Avatar.Label.Eyelashes",
@@ -311,7 +314,7 @@ local SlotEditorCategories = {
 	[CategoriesModule.Clothing] = {
 		name = "Clothing",
 		nameTranslationKey = "Feature.Catalog.Label.Clothing",
-		index = t[CategoriesModule.Clothing],
+		index = T[CategoriesModule.Clothing],
 		slots = {
 			{
 				nameTranslationKey = "Feature.Avatar.Label.Top",
@@ -368,7 +371,7 @@ local SlotEditorCategories = {
 	[CategoriesModule.Accessories] = {
 		name = "Accessories",
 		nameTranslationKey = "Feature.Catalog.LabelAccessories",
-		index = t[CategoriesModule.Accessories],
+		index = T[CategoriesModule.Accessories],
 		slots = {
 			{
 				name = "Head",
@@ -424,13 +427,13 @@ local SlotEditorCategories = {
 	[CategoriesModule.Backgrounds] = if FFlagAXCustomizeBackgrounds then {
 		name = "Backgrounds",
 		nameTranslationKey = "Feature.Catalog.Label.Backgrounds",
-		index = t[CategoriesModule.Backgrounds],
+		index = T[CategoriesModule.Backgrounds],
 		slots = {}
 	} else nil,
 	[CategoriesModule.Animations] = {
 		name = "Animations",
 		nameTranslationKey = "Feature.Avatar.Heading.Animations",
-		index = t[CategoriesModule.Animations],
+		index = T[CategoriesModule.Animations],
 		slots = {
 			{
 				nameTranslationKey = "Feature.Avatar.Label.AnimationFullSet",
@@ -485,24 +488,25 @@ local SlotEditorCategories = {
 	[CategoriesModule.Emotes] = {
 		name = "Emotes",
 		nameTranslationKey = "Feature.Catalog.Label.Emotes",
-		index = t[CategoriesModule.Emotes],
+		index = T[CategoriesModule.Emotes],
 		slots = {}
 	}
 }
 
 if FFlagAXSpawnEffects then
-	table.insert(SlotEditorCategories[CategoriesModule.Animations].slots, 1, {
+	table.insert(Map[CategoriesModule.Animations].slots, 1, {
 		nameTranslationKey = "Feature.Avatar.Label.Spawn",
 		icon = Character.SpawnEffects,
 		editorSubcategory = AvatarEditorSubcategories.SpawnEffects,
 		assetTypes = { (Enum.AvatarAssetType:FromValue(97)) }
 	})
 end
-ConstantsModule.Categories = CategoriesModule
-ConstantsModule.SlotEditorCategories = SlotEditorCategories
-ConstantsModule.Icons = Character
-ConstantsModule.BodyAssetTypes = BodyAssetTypes
-ConstantsModule.InventoryFilterToAvailabilityStatus = if FFlagAXInventoryDurablesExpiredFilter then { [InventoryFiltersModule.Expired] = 2 } else nil
-ConstantsModule.ActionBarHeight = 64
+local Map1 = if FFlagAXInventoryDurablesExpiredFilter then { [InventoryFiltersModule.Expired] = 2 } else nil
+Module.Categories = CategoriesModule
+Module.SlotEditorCategories = Map
+Module.Icons = Character
+Module.BodyAssetTypes = BodyAssetTypes
+Module.InventoryFilterToAvailabilityStatus = Map1
+Module.ActionBarHeight = 64
 
-return ConstantsModule
+return Module

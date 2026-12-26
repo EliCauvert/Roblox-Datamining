@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SocialCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local Parent = script:FindFirstAncestor("SocialCommon").Parent
 local CallbackInputBox = require(Parent.LuaSocialLibrariesDeps).SocialLibraries.config({}).Components.CallbackInputBox
 local ReactModule = require(Parent.React)
 local RoactAppExperimentModule = require(Parent.RoactAppExperiment)
@@ -19,7 +22,7 @@ local IconsActionsEditClearSmall = Images["icons/actions/edit/clear_small"]
 local FFlagDisableAutocorrectSocialUserSearch = require(Parent.SharedFlags).FFlagDisableAutocorrectSocialUserSearch
 local FFlagLuaAppLogSocialUserSearchUXExposure = require(Parent.SharedFlags).FFlagLuaAppLogSocialUserSearchUXExposure
 local DisableAutocorrectExperimentLayer = game:DefineFastString("DisableAutocorrectExperimentLayer", "Social.UserSearchUX")
-local config = {
+local Data = {
 	cancelText = "Cancel",
 	searchPlaceholderText = "Text",
 	initialInputText = nil,
@@ -32,12 +35,12 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: FFlagDisableAutocorrectSocialUserSearch (copy), RoactAppExperimentModule (copy), DisableAutocorrectExperimentLayer (copy), FFlagLuaAppLogSocialUserSearchUXExposure (copy), DashModule (copy), config (copy), UseStyleFunction (copy), UseThemeBackgroundFunction (copy), ReactModule (copy), GetTextSizeFunction (copy), TextButton (copy), ImageSetLabel (copy), Icon (copy), Enums (copy), NormalizeFontFaceFunction (copy), CallbackInputBox (copy), IconsActionsEditClearSmall (copy), IconSize (copy)
+	-- upvalues: FFlagDisableAutocorrectSocialUserSearch (copy), RoactAppExperimentModule (copy), DisableAutocorrectExperimentLayer (copy), FFlagLuaAppLogSocialUserSearchUXExposure (copy), DashModule (copy), Data (copy), UseStyleFunction (copy), UseThemeBackgroundFunction (copy), ReactModule (copy), GetTextSizeFunction (copy), TextButton (copy), ImageSetLabel (copy), Icon (copy), Enums (copy), NormalizeFontFaceFunction (copy), CallbackInputBox (copy), IconsActionsEditClearSmall (copy), IconSize (copy)
 	local UseUserExperimentResult = if FFlagDisableAutocorrectSocialUserSearch then RoactAppExperimentModule.useUserExperiment({ DisableAutocorrectExperimentLayer }, function(p2)
 		-- upvalues: DisableAutocorrectExperimentLayer (upval)
 		return (p2[DisableAutocorrectExperimentLayer] or {}).disableAutocorrectSocialUserSearch
 	end, not FFlagLuaAppLogSocialUserSearchUXExposure) else nil
-	local JoinResult = DashModule.join(config, p1 or {})
+	local JoinResult = DashModule.join(Data, p1 or {})
 	local UseStyleResult = UseStyleFunction()
 	local HasUseThemeBackgroundResult = UseThemeBackgroundFunction() ~= nil
 	local UseRefResult = ReactModule.useRef(nil)
@@ -65,8 +68,6 @@ return function(p1)
 		if p2 then
 			UseStateResult2(UseStyleResult.Theme.SecondaryOnHover.Color)
 			UseStateResult2_1(UseStyleResult.Theme.SecondaryOnHover.Transparency)
-			
-			return
 		else
 			UseStateResult2(UseStyleResult.Theme.Divider.Color)
 			UseStateResult2_1(UseStyleResult.Theme.Divider.Transparency)

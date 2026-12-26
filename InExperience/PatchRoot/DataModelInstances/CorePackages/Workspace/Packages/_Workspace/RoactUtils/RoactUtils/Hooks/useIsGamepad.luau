@@ -1,21 +1,24 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(script:FindFirstAncestor("RoactUtils").Parent.React)
 local UseExternalEventModule = require(script.Parent.useExternalEvent)
 local IsGamepadInputModule = require(script.Parent.Parent.isGamepadInput)
 
 return function(p1)
 	-- upvalues: UserInputService (copy), IsGamepadInputModule (copy), ReactModule (copy), UseExternalEventModule (copy)
-	local P0 = p1 or UserInputService
+	local p2 = p1 or UserInputService
 	
 	local function wasLastInputGamepad()
-		-- upvalues: P0 (copy), IsGamepadInputModule (upval)
-		return IsGamepadInputModule((P0:GetLastInputType()))
+		-- upvalues: p2 (copy), IsGamepadInputModule (upval)
+		return IsGamepadInputModule((p2:GetLastInputType()))
 	end
 	
 	local UseStateResult, UseStateResult2 = ReactModule.useState(wasLastInputGamepad)
-	UseExternalEventModule(P0.LastInputTypeChanged, (ReactModule.useCallback(function(p2)
+	UseExternalEventModule(p2.LastInputTypeChanged, (ReactModule.useCallback(function(p3)
 		-- upvalues: IsGamepadInputModule (upval), UseStateResult2 (copy)
-		local IsGamepadInputModule1 = IsGamepadInputModule(p2)
+		local IsGamepadInputModule1 = IsGamepadInputModule(p3)
 		
 		if IsGamepadInputModule1 ~= nil then
 			UseStateResult2(IsGamepadInputModule1)

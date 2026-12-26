@@ -1,11 +1,14 @@
-﻿local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
 local AttachmentIconModule = require(script.Parent.AttachmentIcon)
 local ChatAttachmentTileModule = require(script.Parent.ChatAttachmentTile)
 local IconTextTileContentModule = require(script.Parent.IconTextTileContent)
 local TileAspectRatioModule = require(script.Parent.TileAspectRatio)
 local TruncateWithEllipsisModule = require(script.Parent.truncateWithEllipsis)
 
-local function _(Text: string)
+local function splitFileName(Text: string)
 	-- upvalues: TruncateWithEllipsisModule (copy)
 	local TruncateWithEllipsisModuleResult = TruncateWithEllipsisModule(Text, 20)
 	local Match, Match2 = string.match(Text, "^(.+)%.([^.]+)$")

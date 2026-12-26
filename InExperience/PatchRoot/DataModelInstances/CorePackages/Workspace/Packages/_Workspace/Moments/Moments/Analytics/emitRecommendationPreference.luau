@@ -1,5 +1,8 @@
-﻿local ConstantsModule = require(script:FindFirstAncestor("Moments").Constants)
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local ConstantsModule = require(script:FindFirstAncestor("Moments").Constants)
+local Config = {
 	eventName = "RecommendationPreferenceEvent",
 	throttlingPercentage = 10000,
 	description = "Fires when a user updates a recommendation relationship preference",
@@ -8,8 +11,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: config (copy), ConstantsModule (copy)
-	game:GetService("TelemetryService"):LogEvent(config, {
+	-- upvalues: Config (copy), ConstantsModule (copy)
+	game:GetService("TelemetryService"):LogEvent(Config, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddSessionInfo,
 			Enum.TelemetryStandardizedField.AddOsInfo

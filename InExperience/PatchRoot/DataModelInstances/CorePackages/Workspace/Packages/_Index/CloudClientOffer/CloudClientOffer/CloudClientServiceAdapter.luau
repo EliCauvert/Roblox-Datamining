@@ -1,4 +1,7 @@
-﻿local CloudClientOffer = script:FindFirstAncestor("CloudClientOffer")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local CloudClientOffer = script:FindFirstAncestor("CloudClientOffer")
 local PromiseModule = require(CloudClientOffer.Parent.Promise)
 local FFlagLuaAppCloudClientSyncOfferEligibilityModule = require(CloudClientOffer.Flags.FFlagLuaAppCloudClientSyncOfferEligibility)
 
@@ -21,13 +24,15 @@ local function createCloudClientServiceAdapter(p1)
 				-- upvalues: FFlagLuaAppCloudClientSyncOfferEligibilityModule (upval), p1 (upval), p2 (copy), parseReservationError (upval)
 				local Success, Result = pcall(function()
 					-- upvalues: FFlagLuaAppCloudClientSyncOfferEligibilityModule (upval), p1 (upval), p2 (upval)
-					return if FFlagLuaAppCloudClientSyncOfferEligibilityModule then p1:CheckOfferEligibility(p2.kind) else p1:CheckOfferEligibilityAsync(p2.kind)
+					if FFlagLuaAppCloudClientSyncOfferEligibilityModule then
+						return p1:CheckOfferEligibility(p2.kind)
+					else
+						return p1:CheckOfferEligibilityAsync(p2.kind)
+					end
 				end)
 				
 				if Success then
 					Callback(Result == true)
-					
-					return
 				else
 					Callback1((parseReservationError(Result)))
 				end
@@ -51,8 +56,6 @@ local function createCloudClientServiceAdapter(p1)
 				
 				if Success and type(Result) == "string" and Result ~= "" then
 					Callback1(Result)
-					
-					return
 				else
 					Callback((parseReservationError(Result)))
 				end

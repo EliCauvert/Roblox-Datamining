@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local DiscoveryUtilsModule = require(Parent.DiscoveryUtils)
 local LogResponseErrorFunction = DiscoveryUtilsModule.logResponseError
@@ -32,10 +35,10 @@ return function()
 				-- upvalues: DataCacheModule (upval)
 				local List = {}
 				
-				for _, gamePass in Result.gamePasses do
-					local Text = tostring(gamePass.id)
+				for _, GamePass in Result.gamePasses do
+					local Text = tostring(GamePass.id)
 					table.insert(List, Text)
-					DataCacheModule.updateItems({ [Text] = gamePass })
+					DataCacheModule.updateItems({ [Text] = GamePass })
 				end
 				return List
 			end)
@@ -54,7 +57,7 @@ return function()
 			-- upvalues: SignalsModule (upval), DataCacheModule (copy), RequestRevokeGamePassOwnershipModule (upval), LogResponseErrorFunction (upval), GamePassUrlBuilderModule (upval), DiscoveryEventErrorLogger (upval)
 			local Signal, Signal2 = SignalsModule.createSignal(nil)
 			
-			local function _()
+			local function readInfo()
 				-- upvalues: DataCacheModule (upval), PassId (copy)
 				return DataCacheModule.getItem(PassId).data(false)
 			end

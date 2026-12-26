@@ -1,4 +1,7 @@
-﻿local CloudClientOffer = script:FindFirstAncestor("CloudClientOffer")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CloudClientOffer = script:FindFirstAncestor("CloudClientOffer")
 local Parent = CloudClientOffer.Parent
 local CentralOverlayModule = require(Parent.CentralOverlay)
 local SignalsModule = require(Parent.Signals)
@@ -13,7 +16,7 @@ return function(p1, p2)
 		-- upvalues: CloseCentralOverlayFunction (upval), SetCentralOverlayFunction (upval), CentralOverlayType (upval), p2 (copy), p1 (copy), SignalsModule (upval)
 		local Flag = false
 		
-		local function _(Callback)
+		local function closeThen(Callback)
 			-- upvalues: Flag (ref), p3 (copy), CloseCentralOverlayFunction (upval)
 			return function()
 				-- upvalues: Flag (upval), p3 (upval), CloseCentralOverlayFunction (upval), Callback (copy)
@@ -21,8 +24,6 @@ return function(p1, p2)
 					Flag = true
 					p3:dispatch(CloseCentralOverlayFunction())
 					Callback()
-					
-					return
 				end
 			end
 		end
@@ -36,8 +37,6 @@ return function(p1, p2)
 				Flag = true
 				p3:dispatch(CloseCentralOverlayFunction())
 				Accept()
-				
-				return
 			end
 		end
 		
@@ -49,8 +48,6 @@ return function(p1, p2)
 				Flag = true
 				p3:dispatch(CloseCentralOverlayFunction())
 				Decline()
-				
-				return
 			end
 		end
 		
@@ -65,8 +62,6 @@ return function(p1, p2)
 					Flag = true
 					p3:dispatch(CloseCentralOverlayFunction())
 					Dismiss()
-					
-					return
 				end
 			end,
 			onUnmount = function()

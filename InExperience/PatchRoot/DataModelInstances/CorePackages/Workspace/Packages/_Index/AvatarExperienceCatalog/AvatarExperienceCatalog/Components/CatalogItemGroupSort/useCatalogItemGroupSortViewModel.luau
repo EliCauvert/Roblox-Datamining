@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -32,14 +35,14 @@ local UseOpenInformationPopoverModule = require(script.Parent.Parent.Hooks.useOp
 local UseCatalogSortSeeAllLoggingModule = require(script.Parent.Parent.Hooks.useCatalogSortSeeAllLogging)
 local _ = require(script.Parent.CatalogItemGroupSortView)
 
-local function _(p1, p2: number, p3): number
-	local v1 = if p2 > 0 then p2 else 1
+local function computeItemWidth(RowWidth, ItemsPerRow: number, Medium): number --[[ Line: 113 | Recovered 1 call inlined by the compiler ]]
+	local ItemsPerRow1 = if ItemsPerRow > 0 then ItemsPerRow else 1
 	
-	return (math.floor(math.max(0, p1 - (v1 - 1) * p3) / v1))
+	return (math.floor(math.max(0, RowWidth - (ItemsPerRow1 - 1) * Medium) / ItemsPerRow1))
 end
 
 return function(p1)
-	-- upvalues: UseCatalogPageMonolithDependenciesModule (copy), UseTokensFunction (copy), ReactModule (copy), UseOnRequestImpressionsSignalModule (copy), FFlagAXSduiSeeAllClickLogging (copy), UseCatalogSortSeeAllLoggingModule (copy), UseFirstSeenImpressionFilterModule (copy), FFlagAXSduiSortSessionImpressionDedup (copy), UseSessionSeenImpressionFilterModule (copy), UseDeferLooksWithoutHydrationFilterModule (copy), UseComposedImpressionFilterModule (copy), FFlagAXDeferLookImpressionsForHydration (copy), UseStoreFunction (copy), UseHydrateCatalogSortOnDemandEffectModule (copy), UseLocalizationFunction (copy), FFlagAXCatalogItemInformationPopover (copy), UseOpenInformationPopoverModule (copy), GetFooterVisibilityFromItemFootersModule (copy), UnifiedEventLogEnums (copy), UseAddUnifiedLoggingToCatalogSortEffectModule (copy), ItemTypeEnum (copy), SelectHydratedLookTypeModule (copy), CryoModule (copy), WidgetConstantsModule (copy), FFlagAXWidgetTileRemoveUnusedProps (copy), FFlagAXSduiSponsoredItemClickTracking (copy), UseOnCatalogSortImpressionsDetectedCallbackModule (copy)
+	-- upvalues: UseCatalogPageMonolithDependenciesModule (copy), UseTokensFunction (copy), ReactModule (copy), UseOnRequestImpressionsSignalModule (copy), FFlagAXSduiSeeAllClickLogging (copy), UseCatalogSortSeeAllLoggingModule (copy), UseFirstSeenImpressionFilterModule (copy), FFlagAXSduiSortSessionImpressionDedup (copy), UseSessionSeenImpressionFilterModule (copy), UseDeferLooksWithoutHydrationFilterModule (copy), UseComposedImpressionFilterModule (copy), FFlagAXDeferLookImpressionsForHydration (copy), UseStoreFunction (copy), UseHydrateCatalogSortOnDemandEffectModule (copy), UseLocalizationFunction (copy), FFlagAXCatalogItemInformationPopover (copy), UseOpenInformationPopoverModule (copy), GetFooterVisibilityFromItemFootersModule (copy), UnifiedEventLogEnums (copy), UseAddUnifiedLoggingToCatalogSortEffectModule (copy), ItemTypeEnum (copy), SelectHydratedLookTypeModule (copy), CryoModule (copy), WidgetConstantsModule (copy), FFlagAXWidgetTileRemoveUnusedProps (copy), FFlagAXSduiSponsoredItemClickTracking (copy), UseOnCatalogSortImpressionsDetectedCallbackModule (copy), computeItemWidth (copy)
 	local WidgetTileWithImpressionsTagging = UseCatalogPageMonolithDependenciesModule().WidgetTileWithImpressionsTagging
 	local UseTokensResult = UseTokensFunction()
 	local WidgetInfo = p1.widgetInfo
@@ -56,12 +59,16 @@ return function(p1)
 	end
 	local Id = WidgetInfo and WidgetInfo.id or ""
 	local Text = "WIDGET_ITEM_GROUP" .. "_" .. Id
-	local UseSessionSeenImpressionFilterModuleResult = if FFlagAXSduiSortSessionImpressionDedup then UseSessionSeenImpressionFilterModule(Id) else UseFirstSeenImpressionFilterModule(Id)
+	local UseFirstSeenImpressionFilterModuleResult = UseFirstSeenImpressionFilterModule(Id)
+	
+	if FFlagAXSduiSortSessionImpressionDedup then
+		UseFirstSeenImpressionFilterModuleResult = UseSessionSeenImpressionFilterModule(Id)
+	end
 	local UseComposedImpressionFilterModuleResult = UseComposedImpressionFilterModule({
 		UseDeferLooksWithoutHydrationFilterModule(WidgetInfo),
-		UseSessionSeenImpressionFilterModuleResult
+		UseFirstSeenImpressionFilterModuleResult
 	})
-	local UseComposedImpressionFilterModuleResult1 = if FFlagAXDeferLookImpressionsForHydration then UseComposedImpressionFilterModuleResult else UseSessionSeenImpressionFilterModuleResult
+	local UseComposedImpressionFilterModuleResult1 = if FFlagAXDeferLookImpressionsForHydration then UseComposedImpressionFilterModuleResult else UseFirstSeenImpressionFilterModuleResult
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval)
 		return (setmetatable({}, {
@@ -76,8 +83,7 @@ return function(p1)
 	end, {})
 	local UseStoreResult = UseStoreFunction()
 	local Medium = UseTokensResult.Gap.Medium
-	local ItemsPerRow1 = if ItemsPerRow > 0 then ItemsPerRow else 1
-	local Floored = math.floor(math.max(0, (p1.rowWidth or 0) - (ItemsPerRow1 - 1) * Medium) / ItemsPerRow1)
+	local ItemWidth: number = computeItemWidth(p1.rowWidth or 0, ItemsPerRow, Medium)
 	UseHydrateCatalogSortOnDemandEffectModule(WidgetInfo, WidgetConfiguration, ItemsPerRow)
 	local UseLocalizationResult = UseLocalizationFunction({
 		widgetTitle = if WidgetInfo and WidgetInfo.template then WidgetInfo.template.title else nil,
@@ -97,19 +103,19 @@ return function(p1)
 	end
 	local UseOpenInformationPopoverModuleResult = if FFlagAXCatalogItemInformationPopover then UseOpenInformationPopoverModule(WidgetTitle, InformationPopoverText) else nil
 	local FooterVisibilityFromItemFootersModule = GetFooterVisibilityFromItemFootersModule(if WidgetInfo and WidgetInfo.template then WidgetInfo.template.itemFooters else nil)
-	local ITEMGROUP = UnifiedEventLogEnums.WidgetUiTreatment.ITEM_GROUP
+	local ItemGroup = UnifiedEventLogEnums.WidgetUiTreatment.ITEM_GROUP
 	UseAddUnifiedLoggingToCatalogSortEffectModule({
 		containerRef = UseRefResult,
 		widgetInfo = WidgetInfo,
 		widgetAnalyticsInfo = p1.widgetAnalyticsInfo,
 		widgetRow = p1.widgetRow,
-		uiTreatmentType = ITEMGROUP,
+		uiTreatmentType = ItemGroup,
 		seeAllRef = if FFlagAXSduiSeeAllClickLogging then v1 else nil,
 		seeAllCallback = if FFlagAXSduiSeeAllClickLogging then p1.onSeeAll else nil
 	})
 	
 	local function buildPerTileAnalyticsInfo(p2, GridPositionColumn)
-		-- upvalues: FFlagAXDeferLookImpressionsForHydration (upval), ItemTypeEnum (upval), SelectHydratedLookTypeModule (upval), UseStoreResult (copy), CryoModule (upval), p1 (copy), WidgetInfo (copy), ITEMGROUP (copy)
+		-- upvalues: FFlagAXDeferLookImpressionsForHydration (upval), ItemTypeEnum (upval), SelectHydratedLookTypeModule (upval), UseStoreResult (copy), CryoModule (upval), p1 (copy), WidgetInfo (copy), ItemGroup (copy)
 		return CryoModule.Dictionary.join(p1.widgetAnalyticsInfo, {
 			itemPosition = GridPositionColumn,
 			itemId = p2.id,
@@ -118,7 +124,7 @@ return function(p1)
 			themeId = WidgetInfo and WidgetInfo.tagId,
 			gridPositionRow = p1.widgetRow,
 			gridPositionColumn = GridPositionColumn,
-			uiTreatmentType = ITEMGROUP
+			uiTreatmentType = ItemGroup
 		})
 	end
 	
@@ -139,9 +145,9 @@ return function(p1)
 			return CryoModule.List.getRange(Content or {}, 1, RowCount * ItemsPerRow)
 		end, { Content, RowCount, ItemsPerRow }),
 		renderTile = function(p2, Index)
-			-- upvalues: buildPerTileAnalyticsInfo (copy), ReactModule (upval), WidgetTileWithImpressionsTagging (copy), Floored (copy), WidgetInfo (copy), WidgetConstantsModule (upval), FFlagAXWidgetTileRemoveUnusedProps (upval), UseMemoResult (copy), p1 (copy), ItemsPerRow (copy), FooterVisibilityFromItemFootersModule (copy), Text (copy), FFlagAXSduiSponsoredItemClickTracking (upval), AdTrackingDataByItemId (copy)
+			-- upvalues: buildPerTileAnalyticsInfo (copy), ReactModule (upval), WidgetTileWithImpressionsTagging (copy), ItemWidth (copy), WidgetInfo (copy), WidgetConstantsModule (upval), FFlagAXWidgetTileRemoveUnusedProps (upval), UseMemoResult (copy), p1 (copy), ItemsPerRow (copy), FooterVisibilityFromItemFootersModule (copy), Text (copy), FFlagAXSduiSponsoredItemClickTracking (upval), AdTrackingDataByItemId (copy)
 			return ReactModule.createElement(WidgetTileWithImpressionsTagging, {
-				size = UDim2.new(0, Floored, 0, 0),
+				size = UDim2.new(0, ItemWidth, 0, 0),
 				cardStyle = if WidgetInfo and WidgetInfo.template then WidgetInfo.template.cardStyle else nil,
 				contentType = p2.type or WidgetConstantsModule.ContentType.Asset,
 				tileContentType = if FFlagAXWidgetTileRemoveUnusedProps then nil else WidgetInfo and WidgetInfo.type,
@@ -170,7 +176,7 @@ return function(p1)
 			widgetAnalyticsInfo = p1.widgetAnalyticsInfo,
 			widgetRow = p1.widgetRow,
 			itemsPerRow = ItemsPerRow,
-			uiTreatmentType = ITEMGROUP
+			uiTreatmentType = ItemGroup
 		}),
 		filterImpressionFunc = UseComposedImpressionFilterModuleResult1,
 		horizontalMargin = p1.horizontalMargin,

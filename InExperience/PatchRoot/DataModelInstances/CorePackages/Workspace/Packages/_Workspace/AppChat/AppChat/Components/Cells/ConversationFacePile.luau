@@ -1,5 +1,9 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
+local Logger = require(Parent.Loggers).Logger
 local ReactModule = require(Parent.React)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
@@ -12,7 +16,7 @@ local LayoutMode = require(Parent.UserTile).LayoutMode
 local DataHydrationModule = require(Parent.DataHydration)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
-local NewResult = require(Parent.Loggers).Logger:new(script.Name)
+local NewResult = Logger:new(script.Name)
 local UseFoundationPresenceModule = require(AppChat.Hooks.useFoundationPresence)
 local UserPresence = FoundationModule.Enums.UserPresence
 local PresenceType = DataHydrationModule.Presence.PresenceEnums.PresenceType
@@ -22,7 +26,7 @@ local function groupPresenceAggregateEquals(p1, p2): boolean
 	return p1.hasInExperienceUser == p2.hasInExperienceUser and p1.hasOnlineUser == p2.hasOnlineUser
 end
 
-local function _(p1)
+local function getParticipantId(p1) --[[ Line: 65 | Recovered 2 calls inlined by the compiler ]]
 	if type(p1) == "table" then
 		local Id = p1.id or p1.userId
 		
@@ -32,16 +36,16 @@ local function _(p1)
 	end
 end
 
-local _ = function(p1)
-	return if p1 == nil or p1 == "" then nil else tostring(p1)
+local function getNonEmptyLocalUserId(LocalUserId) --[[ Line: 74 | Recovered 2 calls inlined by the compiler ]]
+	return if LocalUserId == nil or LocalUserId == "" then nil else tostring(LocalUserId)
 end
 
 local function ConversationFacePileInner(p1)
-	-- upvalues: UseLocalUserIdFunction (copy), ReactModule (copy), UseSelectorFunction (copy), SignalsModule (copy), GetResult (copy), PresenceType (copy), groupPresenceAggregateEquals (copy), SignalsReactModule (copy), UseFoundationPresenceModule (copy), UserPresence (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), UserTile (copy), LayoutMode (copy), EscapeRichFormattingFunction (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), ReactModule (copy), UseSelectorFunction (copy), SignalsModule (copy), GetResult (copy), PresenceType (copy), groupPresenceAggregateEquals (copy), SignalsReactModule (copy), UseFoundationPresenceModule (copy), UserPresence (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), UserTile (copy), LayoutMode (copy), EscapeRichFormattingFunction (copy), getParticipantId (copy), getNonEmptyLocalUserId (copy)
 	local ConversationId = p1.conversationId
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local LocalUserId = p1.localUserId
-	local Text = (if LocalUserId == nil or LocalUserId == "" then nil else tostring(LocalUserId)) or ((if UseLocalUserIdResult == nil or UseLocalUserIdResult == "" then nil else tostring(UseLocalUserIdResult)) or "")
+	local NonEmptyLocalUserId = getNonEmptyLocalUserId(LocalUserId) or (getNonEmptyLocalUserId(UseLocalUserIdResult) or "")
 	local UseSelectorResult = UseSelectorFunction((ReactModule.useCallback(function(p2)
 		-- upvalues: ConversationId (copy)
 		return if p2 and p2.ChatAppReducer and p2.ChatAppReducer.Conversations then p2.ChatAppReducer.Conversations[ConversationId] else nil
@@ -50,18 +54,12 @@ local function ConversationFacePileInner(p1)
 	local List = {}
 	
 	if #Participants == 1 then
-		table.insert(List, Text)
+		table.insert(List, NonEmptyLocalUserId)
 	else
-		for _, participant in Participants do
-			local Text1 = nil
-			if type(participant) == "table" then
-				local Id = participant.id or participant.userId
-				Text1 = if Id == nil then nil else tostring(Id)
-			else
-				Text1 = if participant == nil then nil else tostring(participant)
-			end
-			if Text1 and tostring(Text1) ~= tostring(Text) then
-				table.insert(List, Text1)
+		for _, Participant in Participants do
+			local ParticipantId = getParticipantId(Participant)
+			if ParticipantId and tostring(ParticipantId) ~= tostring(NonEmptyLocalUserId) then
+				table.insert(List, ParticipantId)
 			end
 		end
 	end
@@ -72,8 +70,8 @@ local function ConversationFacePileInner(p1)
 			local HasInExperienceUser = false
 			local HasOnlineUser = false
 			
-			for _, value in List do
-				local DataResult = GetResult.GetPresenceByUserId(value).data(p2)
+			for _, Value in List do
+				local DataResult = GetResult.GetPresenceByUserId(Value).data(p2)
 				
 				if DataResult then
 					local UserPresenceType = DataResult.userPresenceType
@@ -91,8 +89,8 @@ local function ConversationFacePileInner(p1)
 			}
 		end, groupPresenceAggregateEquals)
 	end, { table.concat(List, ",") })))
-	local Entry = List[1] or Text
-	local UseFoundationPresenceModuleResult = UseFoundationPresenceModule(Entry)
+	local Item = List[1] or NonEmptyLocalUserId
+	local UseFoundationPresenceModuleResult = UseFoundationPresenceModule(Item)
 	local None = UserPresence.None
 	
 	if #List >= 2 then
@@ -109,16 +107,11 @@ local function ConversationFacePileInner(p1)
 	local v1: string? = nil
 	
 	if FFlagEnableBlackbirdCheck and #Participants == 2 then
-		local Text2 = nil
-		for _, participant1 in Participants do
-			if type(participant1) == "table" then
-				local Id = participant1.id or participant1.userId
-				Text2 = if Id == nil then nil else tostring(Id)
-			else
-				Text2 = if participant1 == nil then nil else tostring(participant1)
-			end
-			if Text2 and tostring(Text2) ~= tostring(Text) then
-				v1 = tostring(Text2)
+		local ParticipantId = nil
+		for _, Participant1 in Participants do
+			ParticipantId = getParticipantId(Participant1)
+			if ParticipantId and tostring(ParticipantId) ~= tostring(NonEmptyLocalUserId) then
+				v1 = tostring(ParticipantId)
 				break
 			end
 		end
@@ -126,7 +119,7 @@ local function ConversationFacePileInner(p1)
 	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(v1)
 	
 	return ReactModule.createElement(UserTile, {
-		userId = Entry,
+		userId = Item,
 		facePileSecondUserId = List[2] or nil,
 		layoutMode = LayoutMode.wide,
 		title = if p1.titleText then EscapeRichFormattingFunction(p1.titleText) else p1.titleText,

@@ -1,4 +1,7 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 local ReactModule = require(script:FindFirstAncestor("AvatarExperienceControlBar").Parent.React)
 local Flag = false
 
@@ -14,8 +17,6 @@ return function(p1, p2)
 		end
 		if Flag then
 			UseStateResult2(nil)
-			
-			return
 		else
 			local Success, Result = pcall(function()
 				-- upvalues: AppStorageService (upval)
@@ -33,8 +34,6 @@ return function(p1, p2)
 				AppStorageService:SetItem("MeProfileEntryTooltipShown", "1")
 				AppStorageService:Flush()
 			end)
-			
-			return
 		end
 	end, {})
 	local IsUseStateResultMatch: boolean = p1 and (p2 ~= nil and UseStateResult == p2)

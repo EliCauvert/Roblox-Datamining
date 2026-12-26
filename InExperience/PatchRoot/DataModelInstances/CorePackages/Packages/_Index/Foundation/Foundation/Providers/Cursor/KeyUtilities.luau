@@ -1,10 +1,13 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ColorNamespaceModule = require(Foundation.Enums.ColorNamespace)
 local CursorTypeModule = require(Foundation.Enums.CursorType)
 local _ = require(Foundation.Providers.Style.Tokens)
 local _ = require(Foundation.Components.Types)
 
-local function _(p1)
+local function migrateCursorType(p1) --[[ Line: 52 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: CursorTypeModule (copy)
 	local Text = tostring(p1)
 	
@@ -14,17 +17,19 @@ end
 return {
 	encodeKey = function(p1, p2, p3, p4, p5): string
 		-- upvalues: ColorNamespaceModule (copy)
-		local P1 = p2 or UDim.new(0, 0)
+		local p6 = p2 or UDim.new(0, 0)
 		local Thicker = p1.Stroke.Thicker
-		local P3 = p4 or Thicker
+		local p7 = p4 or Thicker
 		
-		return P1.Scale .. " " .. P1.Offset .. " " .. (p3 or p1.Size.Size_150) - P3 .. " " .. P3 .. " " .. (p5 or ColorNamespaceModule.Color)
+		return p6.Scale .. " " .. p6.Offset .. " " .. (p3 or p1.Size.Size_150) - p7 .. " " .. p7 .. " " .. (p5 or ColorNamespaceModule.Color)
 	end,
 	decodeKey = function(Text: string)
 		local Parts = if typeof(Text) == "string" then string.split(Text, " ") else Text
-		local Number: number? = tonumber(Parts[3])
+		local Number: number? = tonumber(Parts[1])
+		local Number1: number? = tonumber(Parts[2])
+		local Number2: number? = tonumber(Parts[3])
 		
-		return UDim.new(tonumber(Parts[1]), (math.max(0, tonumber(Parts[2]) + Number))), Number, tonumber(Parts[4]), Parts[5]
+		return UDim.new(Number, (math.max(0, Number1 + Number2))), Number2, tonumber(Parts[4]), Parts[5]
 	end,
 	encodeCursorTypeKey = function(Text, p1): string
 		-- upvalues: ColorNamespaceModule (copy)
@@ -36,22 +41,22 @@ return {
 		return Parts[1], Parts[2]
 	end,
 	mapCursorToKey = function(Text, p1): string
-		-- upvalues: ColorNamespaceModule (copy), CursorTypeModule (copy)
+		-- upvalues: ColorNamespaceModule (copy), CursorTypeModule (copy), migrateCursorType (copy)
 		if typeof(Text) == "table" then
+			local Offset = Text.offset
+			local BorderWidth = Text.borderWidth
 			local Radius = Text.radius or UDim.new(0, 0)
 			local Thicker = p1.Stroke.Thicker
-			local BorderWidth = Text.borderWidth or Thicker
+			local BorderWidth1 = BorderWidth or Thicker
 			
-			return Radius.Scale .. " " .. Radius.Offset .. " " .. (Text.offset or p1.Size.Size_150) - BorderWidth .. " " .. BorderWidth .. " " .. ColorNamespaceModule.Color
+			return Radius.Scale .. " " .. Radius.Offset .. " " .. (Offset or p1.Size.Size_150) - BorderWidth1 .. " " .. BorderWidth1 .. " " .. ColorNamespaceModule.Color
 		elseif Text == nil then
 			local _UDim = UDim.new(0, 0)
 			local Thicker = p1.Stroke.Thicker
 			
 			return _UDim.Scale .. " " .. _UDim.Offset .. " " .. p1.Size.Size_150 - Thicker .. " " .. Thicker .. " " .. ColorNamespaceModule.Color
 		elseif typeof(Text) == "userdata" then
-			local Text1 = tostring(Text)
-			
-			return CursorTypeModule[string.gsub(Text1, if Text1:find("Kind") then "CursorKind%." else "CursorType%.", "")] .. " " .. ColorNamespaceModule.Color
+			return migrateCursorType(Text) .. " " .. ColorNamespaceModule.Color
 		else
 			return Text .. " " .. ColorNamespaceModule.Color
 		end

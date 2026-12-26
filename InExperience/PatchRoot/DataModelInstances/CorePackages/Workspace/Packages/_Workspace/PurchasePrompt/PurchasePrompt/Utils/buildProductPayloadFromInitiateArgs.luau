@@ -1,10 +1,13 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local ProductTypeEnum = require(PurchasePrompt.types).ProductTypeEnum
 local FFlagLuaAppsEnablePromptVIPServerPurchase = require(PurchasePrompt.Parent.SharedFlags).FFlagLuaAppsEnablePromptVIPServerPurchase
 
 return function(UniverseId, InfoType, p1, p2, p3, p4, p5, p6, p7, p8, p9)
 	-- upvalues: ProductTypeEnum (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy)
-	local P10 = p9 or {}
+	local p10 = p9 or {}
 	
 	return if InfoType == Enum.InfoType.Asset then {
 		kind = ProductTypeEnum.Asset,
@@ -36,13 +39,13 @@ return function(UniverseId, InfoType, p1, p2, p3, p4, p5, p6, p7, p8, p9)
 	} elseif InfoType == ProductTypeEnum.Experience then {
 		kind = ProductTypeEnum.Experience,
 		universeId = tostring(UniverseId),
-		experienceName = P10.name or "",
-		experienceIconUrl = P10.imageUrl or ""
+		experienceName = p10.name or "",
+		experienceIconUrl = p10.imageUrl or ""
 	} elseif InfoType == ProductTypeEnum.Look then {
 		salesLocationId = 0,
 		kind = ProductTypeEnum.Look,
 		id = tostring(UniverseId),
-		expectedPrice = P10.expectedPrice or (p8 or 0),
+		expectedPrice = p10.expectedPrice or (p8 or 0),
 		excludedAssetIds = {},
 		excludedBundleIds = {}
 	} elseif FFlagLuaAppsEnablePromptVIPServerPurchase and InfoType == ProductTypeEnum.VIPServer then {

@@ -1,4 +1,7 @@
-﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local DashModule = require(game:GetService("CorePackages").Packages.Dash)
 local SetActiveTabModule = require(script.Parent.Parent.Actions.SetActiveTab)
 local SetDevConsoleVisibilityModule = require(script.Parent.Parent.Actions.SetDevConsoleVisibility)
@@ -8,9 +11,10 @@ local ReportDevConsoleTabEventsThrottleHundredthsPercent = game:DefineFastInt("R
 function ReportDevConsoleOpenClose(p1, p2)
 	-- upvalues: SetDevConsoleVisibilityModule (copy), RbxAnalyticsService (copy)
 	if p2.type == SetDevConsoleVisibilityModule.name then
+		local IsVisible = p1:getState().DisplayOptions.isVisible
 		local VisibleStartTime = p1:getState().DisplayOptions.visibleStartTime
 		
-		if p2.isVisible ~= p1:getState().DisplayOptions.isVisible then
+		if p2.isVisible ~= IsVisible then
 			if p2.isVisible then
 				RbxAnalyticsService:ReportCounter("DevConsoleStartVisible", 1)
 				
@@ -22,7 +26,11 @@ function ReportDevConsoleOpenClose(p1, p2)
 end
 
 function getTabAnalyticsKeyName(p1, p2): string
-	return if p2 == nil then string.format("%s", p1) else string.format("%s_%s", p1, if p2 then "Client" else "Server")
+	if p2 == nil then
+		return string.format("%s", p1)
+	else
+		return string.format("%s_%s", p1, if p2 then "Client" else "Server")
+	end
 end
 
 function dispatchTabAnalytics(p1)
@@ -45,8 +53,6 @@ function ReportTabChange(p1, p2)
 				initTab = getTabAnalyticsKeyName(MainView.currTabIndex, MainView.isClientView),
 				endTab = getTabAnalyticsKeyName(NewTabIndex, IsClientView)
 			})
-			
-			return
 		end
 	elseif p2.type == SetDevConsoleVisibilityModule.name then
 		local MainView = p1:getState().MainView
@@ -58,8 +64,6 @@ function ReportTabChange(p1, p2)
 			endTab = "EndVisible",
 			initTab = getTabAnalyticsKeyName(MainView.currTabIndex, MainView.isClientView)
 		})
-		
-		return
 	else
 		if p2.type == SetDevConsoleMinimizedModule.name then
 			local MainView = p1:getState().MainView

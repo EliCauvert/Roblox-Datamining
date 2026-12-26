@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.7ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactGamepadModule = require(Parent2.RoactGamepad)
@@ -138,10 +141,10 @@ function BaseMenu.render(p1)
 		NewElementHeight1 = (math.max(math.floor((MaxHeight - p1.props.elementHeight * 0.5 - HeaderHeight) / p1.props.elementHeight), 1) + 0.5) * p1.props.elementHeight + HeaderHeight
 		Flag = true
 	end
-	local t = {}
+	local T = {}
 	
-	for LayoutOrder, buttonProp in ipairs(p1.props.buttonProps) do
-		local JoinResult = CryoModule.Dictionary.join(buttonProp, {
+	for LayoutOrder, ButtonProp in ipairs(p1.props.buttonProps) do
+		local JoinResult = CryoModule.Dictionary.join(ButtonProp, {
 			elementHeight = p1.props.elementHeight,
 			hasRoundTop = p1.props.topElementRounded and (LayoutOrder == 1 and not Flag),
 			hasRoundBottom = p1.props.bottomElementRounded and (LayoutOrder == #p1.props.buttonProps and not Flag),
@@ -163,8 +166,8 @@ function BaseMenu.render(p1)
 			cursorKind = RoundedRectNoInset,
 			selectionOrder = p1.props.selectionOrder
 		})
-		t["cell " .. LayoutOrder] = WithSelectionCursorProviderModule(function(Callback)
-			-- upvalues: RoactModule (upval), p1 (copy), RoactGamepadModule (upval), LayoutOrder (copy), buttonProp (copy), RoundedRectNoInset (ref), CellModule (upval), JoinResult1 (ref)
+		T["cell " .. LayoutOrder] = WithSelectionCursorProviderModule(function(Callback)
+			-- upvalues: RoactModule (upval), p1 (copy), RoactGamepadModule (upval), LayoutOrder (copy), ButtonProp (copy), RoundedRectNoInset (ref), CellModule (upval), JoinResult1 (ref)
 			return RoactModule.createElement(if p1.props.isRoactGamepadEnabled then RoactGamepadModule.Focusable.Frame else "Frame", {
 				Size = UDim2.new(p1.props.width, UDim.new(0, p1.props.elementHeight)),
 				BackgroundTransparency = 1,
@@ -173,7 +176,7 @@ function BaseMenu.render(p1)
 				NextSelectionUp = LayoutOrder > 1 and p1.gamepadRefs[LayoutOrder - 1] or nil,
 				NextSelectionDown = LayoutOrder < #p1.props.buttonProps and p1.gamepadRefs[LayoutOrder + 1] or nil,
 				inputBindings = if p1.props.isRoactGamepadEnabled then {
-					Activated = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonA, buttonProp.onActivated, { key = buttonProp.inputBindingKey })
+					Activated = RoactGamepadModule.Input.onBegin(Enum.KeyCode.ButtonA, ButtonProp.onActivated, { key = ButtonProp.inputBindingKey })
 				} else nil,
 				SelectionImageObject = Callback(RoundedRectNoInset)
 			}, {
@@ -181,14 +184,14 @@ function BaseMenu.render(p1)
 			})
 		end)
 	end
-	t.layout = RoactModule.createElement("UIListLayout", {
+	T.layout = RoactModule.createElement("UIListLayout", {
 		HorizontalAlignment = Enum.HorizontalAlignment.Center,
 		FillDirection = Enum.FillDirection.Vertical,
 		SortOrder = Enum.SortOrder.LayoutOrder
 	})
 	
 	return WithStyleModule(function(p2)
-		-- upvalues: SetDefaultModule (upval), p1 (copy), Flag (ref), t (copy), RoactModule (upval), NewElementHeight1 (ref), ImageSetComponentModule (upval), ComponentAssetsDropshadow178 (upval), RoundedFrameModule (upval), HeaderHeight (copy)
+		-- upvalues: SetDefaultModule (upval), p1 (copy), Flag (ref), T (copy), RoactModule (upval), NewElementHeight1 (ref), ImageSetComponentModule (upval), ComponentAssetsDropshadow178 (upval), RoundedFrameModule (upval), HeaderHeight (copy)
 		local Theme = p2.Theme
 		local BackgroundUIDefault = Theme.BackgroundUIDefault
 		local SetDefaultModuleResult = SetDefaultModule(p1.props.background, {
@@ -198,67 +201,71 @@ function BaseMenu.render(p1)
 		local IsElementBackgroundVisible = p1.props.isElementBackgroundVisible
 		local IsElementBackgroundVisible1 = Flag and (p1.props.topElementRounded and IsElementBackgroundVisible)
 		local IsElementBackgroundVisible2 = Flag and (p1.props.bottomElementRounded and IsElementBackgroundVisible)
-		local v1 = (if IsElementBackgroundVisible1 then 1 else 0) + (if IsElementBackgroundVisible2 then 1 else 0)
+		local A = (if IsElementBackgroundVisible1 then 1 else 0) + (if IsElementBackgroundVisible2 then 1 else 0)
 		local RenderHeaderFunction = p1.props.renderHeader
 		local RenderHeaderFunction1 = not IsElementBackgroundVisible1 and RenderHeaderFunction
 		
-		return if p1.props.fixedListHeight then p1:renderFixedHeightMenu(p1.props, p2, t) else RoactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			AnchorPoint = p1.props.anchorPoint,
-			LayoutOrder = p1.props.layoutOrder,
-			Size = UDim2.new(p1.props.width.Scale, p1.props.width.Offset, 0, NewElementHeight1),
-			Position = p1.props.position
-		}, {
-			DropShadow = p1.props.showDropShadow and RoactModule.createElement(ImageSetComponentModule.Label, {
-				ZIndex = 2,
+		if p1.props.fixedListHeight then
+			return p1:renderFixedHeightMenu(p1.props, p2, T)
+		else
+			return RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Size = UDim2.new(1, 16, 1, 16),
-				Image = ComponentAssetsDropshadow178,
-				ImageColor3 = p2.Theme.DropShadow.Color,
-				ImageTransparency = p2.Theme.DropShadow.Transparency,
-				ScaleType = Enum.ScaleType.Slice,
-				SliceCenter = Rect.new(16, 16, 16, 16)
-			}) or nil,
-			Background = if IsElementBackgroundVisible1 or IsElementBackgroundVisible2 then RoactModule.createElement(RoundedFrameModule, {
-				zIndex = -1,
-				background = SetDefaultModuleResult,
-				topCornerRadius = if IsElementBackgroundVisible1 then UDim.new(0, p1.props.borderCornerRadius) else nil,
-				bottomCornerRadius = if IsElementBackgroundVisible2 then UDim.new(0, p1.props.borderCornerRadius) else nil
-			}) else nil,
-			ClippingFrame = RoactModule.createElement("Frame", {
-				ZIndex = 3,
-				BackgroundTransparency = 1,
-				ClipsDescendants = true,
-				Size = UDim2.new(1, 0, 1, -(p1.props.borderCornerRadius * v1)),
-				Position = UDim2.fromScale(0, if IsElementBackgroundVisible1 then 0.5 else 0),
-				AnchorPoint = Vector2.new(0, if IsElementBackgroundVisible1 then 0.5 else 0)
+				AnchorPoint = p1.props.anchorPoint,
+				LayoutOrder = p1.props.layoutOrder,
+				Size = UDim2.new(p1.props.width.Scale, p1.props.width.Offset, 0, NewElementHeight1),
+				Position = p1.props.position
 			}, {
-				HeaderFrame = if RenderHeaderFunction1 then RoactModule.createElement("Frame", {
-					Selectable = false,
+				DropShadow = p1.props.showDropShadow and RoactModule.createElement(ImageSetComponentModule.Label, {
+					ZIndex = 2,
 					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-					Size = UDim2.new(1, 0, 0, HeaderHeight),
-					Position = UDim2.fromOffset(0, 0),
-					AnchorPoint = Vector2.new(0, 0)
-				}, { Header = RenderHeaderFunction() }) else nil,
-				ScrollingFrame = RoactModule.createElement("ScrollingFrame", {
-					[RoactModule.Ref] = p1.props.setFrameRef,
-					Selectable = false,
+					Position = UDim2.new(0.5, 0, 0.5, 0),
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					Size = UDim2.new(1, 16, 1, 16),
+					Image = ComponentAssetsDropshadow178,
+					ImageColor3 = p2.Theme.DropShadow.Color,
+					ImageTransparency = p2.Theme.DropShadow.Transparency,
+					ScaleType = Enum.ScaleType.Slice,
+					SliceCenter = Rect.new(16, 16, 16, 16)
+				}) or nil,
+				Background = if IsElementBackgroundVisible1 or IsElementBackgroundVisible2 then RoactModule.createElement(RoundedFrameModule, {
+					zIndex = -1,
+					background = SetDefaultModuleResult,
+					topCornerRadius = if IsElementBackgroundVisible1 then UDim.new(0, p1.props.borderCornerRadius) else nil,
+					bottomCornerRadius = if IsElementBackgroundVisible2 then UDim.new(0, p1.props.borderCornerRadius) else nil
+				}) else nil,
+				ClippingFrame = RoactModule.createElement("Frame", {
+					ZIndex = 3,
 					BackgroundTransparency = 1,
-					Size = UDim2.new(1, if IsElementBackgroundVisible1 then -4 else 0, 1, if RenderHeaderFunction1 then -HeaderHeight else 0),
-					Position = if RenderHeaderFunction1 then UDim2.fromOffset(0, HeaderHeight) else nil,
-					BorderSizePixel = 0,
-					ScrollBarThickness = if Flag then 4 else 0,
-					ScrollBarImageColor3 = Theme.UIEmphasis.Color,
-					ScrollBarImageTransparency = Theme.UIEmphasis.Transparency,
-					ScrollingDirection = Enum.ScrollingDirection.Y,
-					CanvasSize = UDim2.new(1, 0, 0, #p1.props.buttonProps * p1.props.elementHeight),
-					ClipsDescendants = RenderHeaderFunction1
-				}, t)
+					ClipsDescendants = true,
+					Size = UDim2.new(1, 0, 1, -(p1.props.borderCornerRadius * A)),
+					Position = UDim2.fromScale(0, if IsElementBackgroundVisible1 then 0.5 else 0),
+					AnchorPoint = Vector2.new(0, if IsElementBackgroundVisible1 then 0.5 else 0)
+				}, {
+					HeaderFrame = if RenderHeaderFunction1 then RoactModule.createElement("Frame", {
+						Selectable = false,
+						BackgroundTransparency = 1,
+						BorderSizePixel = 0,
+						Size = UDim2.new(1, 0, 0, HeaderHeight),
+						Position = UDim2.fromOffset(0, 0),
+						AnchorPoint = Vector2.new(0, 0)
+					}, { Header = RenderHeaderFunction() }) else nil,
+					ScrollingFrame = RoactModule.createElement("ScrollingFrame", {
+						[RoactModule.Ref] = p1.props.setFrameRef,
+						Selectable = false,
+						BackgroundTransparency = 1,
+						Size = UDim2.new(1, if IsElementBackgroundVisible1 then -4 else 0, 1, if RenderHeaderFunction1 then -HeaderHeight else 0),
+						Position = if RenderHeaderFunction1 then UDim2.fromOffset(0, HeaderHeight) else nil,
+						BorderSizePixel = 0,
+						ScrollBarThickness = if Flag then 4 else 0,
+						ScrollBarImageColor3 = Theme.UIEmphasis.Color,
+						ScrollBarImageTransparency = Theme.UIEmphasis.Transparency,
+						ScrollingDirection = Enum.ScrollingDirection.Y,
+						CanvasSize = UDim2.new(1, 0, 0, #p1.props.buttonProps * p1.props.elementHeight),
+						ClipsDescendants = RenderHeaderFunction1
+					}, T)
+				})
 			})
-		})
+		end
 	end)
 end
 
@@ -270,8 +277,8 @@ return function(JoinResult)
 		local UseStyleModuleResult = UseStyleModule()
 		local ButtonProps = {}
 		
-		for i, buttonProp in ipairs(JoinResult.buttonProps) do
-			ButtonProps[i] = CryoModule.Dictionary.join(buttonProp, StyleDefaultsModule.getCellDefaultTokens(UseStyleModuleResult))
+		for i, ButtonProp in ipairs(JoinResult.buttonProps) do
+			ButtonProps[i] = CryoModule.Dictionary.join(ButtonProp, StyleDefaultsModule.getCellDefaultTokens(UseStyleModuleResult))
 		end
 		JoinResult1 = CryoModule.Dictionary.join(JoinResult1, StyleDefaultsModule.getBaseMenuDefaultTokens(UseStyleModuleResult), { buttonProps = ButtonProps })
 	end

@@ -1,10 +1,13 @@
-﻿local HttpService = game:GetService("HttpService")
-local _ = require(script.Parent.types)
-local config = { present_plan = true, propose_plan = true }
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
 
-local function _(Text: string): boolean
-	-- upvalues: config (copy)
-	return typeof(Text) == "string" and config[string.lower(Text)] == true
+local HttpService = game:GetService("HttpService")
+local _ = require(script.Parent.types)
+local Set = { present_plan = true, propose_plan = true }
+
+local function valueLooksLikeToolName(Text: string): boolean --[[ Line: 33 | Recovered 6 calls inlined by the compiler ]]
+	-- upvalues: Set (copy)
+	return typeof(Text) == "string" and Set[string.lower(Text)] == true
 end
 
 local function getRawInputContent(RawInput)
@@ -29,32 +32,38 @@ local function getRawInputContent(RawInput)
 end
 
 local function extractPlanFromToolCall(ToolCall)
-	-- upvalues: config (copy), getRawInputContent (copy)
+	-- upvalues: Set (copy), getRawInputContent (copy), valueLooksLikeToolName (copy)
 	local Kind: string = ToolCall.kind
-	local Flag = nil
-	repeat
-		if typeof(Kind) ~= "string" or config[string.lower(Kind)] ~= true then
-			local Title: string = ToolCall.title
+	local Flag = false
+	local Flag1 = nil
+	
+	if valueLooksLikeToolName(Kind) then
+		Flag = true
+	else
+		local Title: string = ToolCall.title
+		
+		if valueLooksLikeToolName(Title) then
+			Flag = true
+		else
+			local RawInput = ToolCall.rawInput
 			
-			if typeof(Title) ~= "string" or config[string.lower(Title)] ~= true then
-				local RawInput = ToolCall.rawInput
+			if typeof(RawInput) == "table" then
+				local Name: string = RawInput.name
+				Flag1 = valueLooksLikeToolName(Name)
 				
-				if typeof(RawInput) == "table" then
-					local Name: string = RawInput.name
-					Flag = typeof(Name) == "string" and config[string.lower(Name)] == true
-					
-					if Flag then break end
+				if not Flag1 then
 					local ToolName: string = RawInput.toolName
-					Flag = typeof(ToolName) == "string" and config[string.lower(ToolName)] == true
-					break
+					Flag1 = valueLooksLikeToolName(ToolName)
 				end
-				Flag = false
+			else
+				Flag1 = false
 			end
 		end
-		Flag = true
-		break
-	until true
+	end
 	if Flag then
+		Flag1 = true
+	end
+	if Flag1 then
 		local RawInputContent, RawInputContent2, RawInputContent3 = getRawInputContent(ToolCall.rawInput)
 		
 		return if RawInputContent == nil then nil else {
@@ -68,7 +77,7 @@ local function extractPlanFromToolCall(ToolCall)
 	end
 end
 
-local _ = function(p1)
+local function decodePersistedToolResultText(p1)
 	-- upvalues: HttpService (copy)
 	local Success, Result = pcall(HttpService.JSONDecode, HttpService, p1)
 	
@@ -82,9 +91,9 @@ local function getPersistedToolResultText(ToolCall)
 	end
 	local List = {}
 	
-	for _, value in ToolCall.content do
-		if value.type == "content" and value.content ~= nil then
-			local Content = value.content
+	for _, Value in ToolCall.content do
+		if Value.type == "content" and Value.content ~= nil then
+			local Content = Value.content
 			
 			if Content.type == "text" and typeof(Content.text) == "string" then
 				local Success, Result = pcall(HttpService.JSONDecode, HttpService, Content.text)
@@ -101,28 +110,28 @@ end
 
 local function getToolCallOrder(p1, ToolCallId)
 	if p1.activityItems ~= nil then
-		for i, activityItem in p1.activityItems do
-			if activityItem.kind == "tool_call" and activityItem.toolCallId == ToolCallId then
+		for i, ActivityItem in p1.activityItems do
+			if ActivityItem.kind == "tool_call" and ActivityItem.toolCallId == ToolCallId then
 				return i
 			end
 		end
 	end
 	local List = {}
 	
-	for toolCall in p1.toolCalls do
-		table.insert(List, toolCall)
+	for ToolCall in p1.toolCalls do
+		table.insert(List, ToolCall)
 	end
 	table.sort(List)
 	
-	for i1, value in List do
-		if value == ToolCallId then
-			return i1
+	for i, Value in List do
+		if Value == ToolCallId then
+			return i
 		end
 	end
 	return 0
 end
 
-local _ = function(p2)
+local function decodePlanResult(p2)
 	-- upvalues: HttpService (copy)
 	local Success, Result = pcall(HttpService.JSONDecode, HttpService, p2)
 	
@@ -145,26 +154,26 @@ return {
 		}
 	},
 	toolCallLooksLikeProposePlan = function(p2): boolean
-		-- upvalues: config (copy)
+		-- upvalues: Set (copy), valueLooksLikeToolName (copy)
 		local Kind: string = p2.kind
 		
-		if typeof(Kind) ~= "string" or config[string.lower(Kind)] ~= true then
+		if typeof(Kind) ~= "string" or Set[string.lower(Kind)] ~= true then
 			local Title: string = p2.title
 			
-			if typeof(Title) ~= "string" or config[string.lower(Title)] ~= true then
+			if typeof(Title) ~= "string" or Set[string.lower(Title)] ~= true then
 				local RawInput = p2.rawInput
 				
 				if typeof(RawInput) ~= "table" then
 					return false
 				end
 				local Name: string = RawInput.name
-				local IsEntry: boolean = typeof(Name) == "string" and config[string.lower(Name)] == true
+				local ValueLooksLikeToolNameResult: boolean = valueLooksLikeToolName(Name)
 				
-				if not IsEntry then
+				if not ValueLooksLikeToolNameResult then
 					local ToolName: string = RawInput.toolName
-					IsEntry = typeof(ToolName) == "string" and config[string.lower(ToolName)] == true
+					ValueLooksLikeToolNameResult = valueLooksLikeToolName(ToolName)
 				end
-				return IsEntry
+				return ValueLooksLikeToolNameResult
 			end
 		end
 		return true
@@ -174,28 +183,24 @@ return {
 		-- upvalues: getPersistedToolResultText (copy), extractPlanFromToolCall (copy)
 		local List = {}
 		
-		for toolCall in p2.toolCalls do
-			table.insert(List, toolCall)
+		for ToolCall in p2.toolCalls do
+			table.insert(List, ToolCall)
 		end
 		table.sort(List)
-		local ToolCall = nil
 		local ExtractPlanFromToolCallResult = nil
+		local ToolCall1 = nil
 		
-		for _, value in List do
-			local IsCompleted = p3 and p3[value]
-			
-			if not IsCompleted then
-				ToolCall = p2.toolCalls[value]
-				IsCompleted = ToolCall.status == "completed" or ToolCall.status == "failed" or ToolCall.status == "cancelled" or getPersistedToolResultText(ToolCall) ~= nil
-			end
-			local NoExtractPlanFromToolCallResult: boolean = IsCompleted
-			
-			if not NoExtractPlanFromToolCallResult then
-				ExtractPlanFromToolCallResult = extractPlanFromToolCall(ToolCall)
-				NoExtractPlanFromToolCallResult = ExtractPlanFromToolCallResult == nil
-			end
-			if not NoExtractPlanFromToolCallResult then
-				return ExtractPlanFromToolCallResult, value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
+		for _, Value in List do
+			if not p3 or not p3[Value] then
+				ToolCall1 = p2.toolCalls[Value]
+				
+				if ToolCall1.status ~= "completed" and ToolCall1.status ~= "failed" and ToolCall1.status ~= "cancelled" and getPersistedToolResultText(ToolCall1) == nil then
+					ExtractPlanFromToolCallResult = extractPlanFromToolCall(ToolCall1)
+					
+					if ExtractPlanFromToolCallResult ~= nil then
+						return ExtractPlanFromToolCallResult, Value, ToolCall1.rawInput, ToolCall1.turnId, ToolCall1.referenceId
+					end
+				end
 			end
 		end
 		return nil, nil, nil, nil, nil
@@ -205,15 +210,15 @@ return {
 		local List = {}
 		local List1 = {}
 		
-		for toolCall in p4.toolCalls do
-			table.insert(List1, toolCall)
+		for ToolCall in p4.toolCalls do
+			table.insert(List1, ToolCall)
 		end
 		table.sort(List1)
 		
 		for _, ToolCallId in List1 do
-			local ToolCall = p4.toolCalls[ToolCallId]
-			local ExtractPlanFromToolCallResult = extractPlanFromToolCall(ToolCall)
-			local PersistedToolResultText = getPersistedToolResultText(ToolCall)
+			local ToolCall1 = p4.toolCalls[ToolCallId]
+			local ExtractPlanFromToolCallResult = extractPlanFromToolCall(ToolCall1)
+			local PersistedToolResultText = getPersistedToolResultText(ToolCall1)
 			local Result1 = nil
 			
 			if PersistedToolResultText == nil then

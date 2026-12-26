@@ -1,4 +1,7 @@
-﻿local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
 local ReactModule = require(TimeToInteractiveTracker.Parent.React)
 local ConstantsModule = require(TimeToInteractiveTracker.Milestones.constants)
 local _ = require(TimeToInteractiveTracker.Milestones.types)

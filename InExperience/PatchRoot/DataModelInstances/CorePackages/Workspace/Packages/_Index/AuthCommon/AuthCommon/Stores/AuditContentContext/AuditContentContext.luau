@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -74,8 +77,6 @@ return {
 			if not GetFFlagEnableAuditSystemModule() then return end
 			if p1 and p2 then
 				UseContextResult.setCapturedAuditContentItem(p1, p2)
-				
-				return
 			end
 		end, { p1, p2 })
 		UseEffectFunction(function()
@@ -97,8 +98,6 @@ return {
 			if not GetFFlagEnableAuditSystemModule() then return end
 			if p1 and p2 then
 				UseContextResult.setAdditionalAuditContentItem(p1, p2)
-				
-				return
 			end
 		end, { p1, p2 })
 		UseEffectFunction(function()

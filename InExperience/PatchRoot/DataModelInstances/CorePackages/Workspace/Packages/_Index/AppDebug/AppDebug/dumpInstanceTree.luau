@@ -1,4 +1,7 @@
-﻿local function _(p1, p2)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local function dumpProperty(p1, p2)
 	local Success, Result = pcall(function()
 		-- upvalues: p1 (copy), p2 (copy)
 		return p1[p2]
@@ -10,11 +13,11 @@ end
 local function dumpInstance(p1, p2): string
 	local Name = p1.Name
 	local Flag = false
-	local P3 = p2 or {}
-	for _, value in P3 do
+	
+	for _, Value in p2 or {} do
 		local Success, Result = pcall(function()
-			-- upvalues: p1 (copy), value (copy)
-			return p1[value]
+			-- upvalues: p1 (copy), Value (copy)
+			return p1[Value]
 		end)
 		local Text = if Success then tostring(Result) else nil
 		
@@ -26,7 +29,7 @@ local function dumpInstance(p1, p2): string
 				Flag = true
 				Text1 = Name .. "   ("
 			end
-			Name = Text1 .. value .. "=" .. Text
+			Name = Text1 .. Value .. "=" .. Text
 		end
 	end
 	if Flag then
@@ -45,8 +48,8 @@ local function dumpInstanceTree(Object, p3, Text): string
 	end
 	local Text1 = Text .. dumpInstance(Object, p3)
 	
-	for _, child in Object:GetChildren() do
-		Text1 ..= dumpInstanceTree(child, p3, Text .. "   ")
+	for _, Child in Object:GetChildren() do
+		Text1 ..= dumpInstanceTree(Child, p3, Text .. "   ")
 	end
 	return Text1
 end

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 19.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local ScriptProfilerService = game:GetService("ScriptProfilerService")
@@ -58,14 +61,14 @@ local function annotateSearchFilterNodes(p1, p2, p3, p4: number, Key, p5)
 		Flag = true
 		p3[Key] = true
 		
-		for i, child in pairs(Children) do
-			p3[child] = true
-			annotateSearchFilterNodes(p1, p2, p3, i, child, true)
+		for i, Child in pairs(Children) do
+			p3[Child] = true
+			annotateSearchFilterNodes(p1, p2, p3, i, Child, true)
 		end
 		return Flag
 	else
-		for i1, child1 in pairs(Children) do
-			local AnnotateSearchFilterNodesResult = annotateSearchFilterNodes(p1, p2, p3, i1, child1, p5)
+		for i1, Child1 in pairs(Children) do
+			local AnnotateSearchFilterNodesResult = annotateSearchFilterNodes(p1, p2, p3, i1, Child1, p5)
 			Flag = Flag or AnnotateSearchFilterNodesResult
 		end
 		if Flag or p5 then
@@ -87,8 +90,8 @@ local function generateSearchFilters(p6, Pattern)
 	end
 	local Buffer = table.create(#Data.Functions, false)
 	
-	for i, _function in Data.Functions do
-		local Name: string = ProfilerUtilModule.getName(Data, _function)
+	for i, Function in Data.Functions do
+		local Name: string = ProfilerUtilModule.getName(Data, Function)
 		
 		if Name and string.find(Name, Pattern, 1, true) then
 			Buffer[i] = true
@@ -96,8 +99,8 @@ local function generateSearchFilters(p6, Pattern)
 	end
 	local Buffer1 = table.create(#Data.Nodes, false)
 	
-	for _, category in Data.Categories do
-		local NodeId = category.NodeId
+	for _, Category in Data.Categories do
+		local NodeId = Category.NodeId
 		local Node = Data.Nodes[NodeId]
 		
 		if not Node.Children then
@@ -107,20 +110,20 @@ local function generateSearchFilters(p6, Pattern)
 		local Children = Node.Children
 		local v1 = false
 		
-		for i1, child in pairs(Children) do
-			local AnnotateSearchFilterNodesResult = annotateSearchFilterNodes(Data, Buffer, Buffer1, i1, child, false)
+		for i, Child in pairs(Children) do
+			local AnnotateSearchFilterNodesResult = annotateSearchFilterNodes(Data, Buffer, Buffer1, i, Child, false)
 			v1 = v1 or AnnotateSearchFilterNodesResult
 		end
 		if v1 then
 			Buffer1[NodeId] = true
 		end
 	end
-	for i2, _function1 in Data.Functions do
-		if Buffer[i2] ~= true and not ProfilerUtilModule.getName(Data, _function1) then
-			local SourceName: string = ProfilerUtilModule.getSourceName(Data, _function1)
+	for i1, Function1 in Data.Functions do
+		if Buffer[i1] ~= true and not ProfilerUtilModule.getName(Data, Function1) then
+			local SourceName: string = ProfilerUtilModule.getSourceName(Data, Function1)
 			
 			if SourceName and string.find(SourceName, Pattern, 1, true) then
-				Buffer[i2] = true
+				Buffer[i1] = true
 			end
 		end
 	end
@@ -138,28 +141,28 @@ local function generatePluginDurationOffsets(GcNodeOffsets, p7)
 	local Total = 0
 	local Total1 = 0
 	
-	for i, category in p7.Categories do
-		local Amount = 0
-		local Amount1 = 0
-		local Children = p7.Nodes[category.NodeId].Children
+	for i, Category in p7.Categories do
+		local Total2 = 0
+		local Total3 = 0
+		local Children = p7.Nodes[Category.NodeId].Children
 		
 		if Children then
-			for i1, child in pairs(Children) do
+			for i1, Child in pairs(Children) do
 				local _ = p7.Functions[i1]
 				
 				if GetPluginFlagFunction(p7, p7.Functions[i1]) then
-					Amount += GetDurationsFunction(p7, child)
+					Total2 += GetDurationsFunction(p7, Child)
 					
 					if #GcNodeOffsets > 0 then
-						Amount1 += GcNodeOffsets[child]
+						Total3 += GcNodeOffsets[Child]
 					end
 				end
 			end
 		end
-		Buffer[i] = Amount
-		Buffer1[i] = Amount1
-		Total += Amount
-		Total1 += Amount1
+		Buffer[i] = Total2
+		Buffer1[i] = Total3
+		Total += Total2
+		Total1 += Total3
 	end
 	Buffer.Total = Total
 	Buffer1.Total = Total
@@ -173,10 +176,10 @@ local function getGCOverhead(p8, TotalDurations, p9, NodeId, GCFuncId): number
 	local Total = 0
 	
 	if Node.Children then
-		for i, child in pairs(Node.Children) do
-			local TotalDuration = if i == GCFuncId then p9.Nodes[child].TotalDuration else getGCOverhead(p8, TotalDurations, p9, child, GCFuncId)
+		for i, Child in pairs(Node.Children) do
+			local TotalDuration = if i == GCFuncId then p9.Nodes[Child].TotalDuration else getGCOverhead(p8, TotalDurations, p9, Child, GCFuncId)
 			p8[i] += TotalDuration
-			TotalDurations[child] = TotalDuration
+			TotalDurations[Child] = TotalDuration
 			Total += TotalDuration
 		end
 	end
@@ -193,8 +196,8 @@ local function generateGCOverheadOffsets(p10)
 	local Buffer1 = table.create(#p10.Nodes, 0)
 	local Total = 0
 	
-	for _, category in p10.Categories do
-		local NodeId = category.NodeId
+	for _, Category in p10.Categories do
+		local NodeId = Category.NodeId
 		local GCOverhead: number = getGCOverhead(Buffer, Buffer1, p10, NodeId, GCFuncId)
 		Total += GCOverhead
 		Buffer1[NodeId] = GCOverhead
@@ -221,8 +224,6 @@ end
 function MainViewScriptProfiler.UpdateState(p11, p12, p13)
 	if p12 then
 		p11.props.dispatchSetScriptProfilerState(nil, nil, p13, nil)
-		
-		return
 	else
 		p11.props.dispatchSetScriptProfilerState(nil, nil, nil, p13)
 	end
@@ -237,25 +238,24 @@ local function OnNewProfilingData(p11, State, SerializedData)
 	if ScriptProfilerShowPlugins2 then
 		p11.pluginOffsets, p11.pluginGCOffsets = generatePluginDurationOffsets(p11.gcNodeOffsets, p11.data)
 	end
+	local CountNodes: number = if State.data then #State.data.Nodes else 0
 	local Buffer = table.create(if p11.data then #p11.data.Nodes else 0, false)
-	table.move(State.expandedNodes, 1, if State.data then #State.data.Nodes else 0, 1, Buffer)
+	table.move(State.expandedNodes, 1, CountNodes, 1, Buffer)
 	p11.expandedNodes = Buffer
 end
 
 function MainViewScriptProfiler.init(p11)
 	-- upvalues: ScriptProfilerService (copy), Players (copy), ScriptProfilerLiveUpdateIntervalMS (copy), generateSearchFilters (copy), RoactModule (copy)
-	local function _(p12, p13)
+	local function StartScriptProfiling(p12, p13) --[[ Line: 294 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: ScriptProfilerService (upval), Players (upval)
 		if p12 then
 			ScriptProfilerService:ClientStart(Players.LocalPlayer, p13.frequency)
-			
-			return
 		else
 			ScriptProfilerService:ServerStart(p13.frequency)
 		end
 	end
 	
-	local _ = function(p12)
+	local function StopScriptProfiling(p12)
 		-- upvalues: ScriptProfilerService (upval), Players (upval)
 		if p12 then
 			ScriptProfilerService:ClientStop(Players.LocalPlayer)
@@ -265,18 +265,16 @@ function MainViewScriptProfiler.init(p11)
 		return nil
 	end
 	
-	local _ = function(p12)
+	local function RequestNewData(p12)
 		-- upvalues: ScriptProfilerService (upval), Players (upval)
 		if p12 then
 			ScriptProfilerService:ClientRequestData(Players.LocalPlayer)
-			
-			return
 		else
 			ScriptProfilerService:ServerRequestData()
 		end
 	end
 	
-	local _ = function(p12)
+	local function StopTimedProfiling(p12)
 		-- upvalues: p11 (copy), ScriptProfilerService (upval), Players (upval)
 		if p11:getState(p12).isProfiling then
 			if p12 then
@@ -323,23 +321,18 @@ function MainViewScriptProfiler.init(p11)
 	end
 	
 	function p11.onBeginProfile()
-		-- upvalues: p11 (copy), ScriptProfilerService (upval), Players (upval), UpdateTimedProfilingTimer (copy), LiveUpdate (copy)
+		-- upvalues: p11 (copy), ScriptProfilerService (upval), Players (upval), UpdateTimedProfilingTimer (copy), LiveUpdate (copy), StartScriptProfiling (copy)
 		local ActiveState, ActiveState2 = p11:getActiveState()
-		
-		if ActiveState then
-			ScriptProfilerService:ClientStart(Players.LocalPlayer, ActiveState2.frequency)
-		else
-			ScriptProfilerService:ServerStart(ActiveState2.frequency)
-		end
+		StartScriptProfiling(ActiveState, ActiveState2)
 		p11.props.dispatchSetIsProfiling(ActiveState, true)
 		p11.props.dispatchClearStateForNewSession(ActiveState)
-		local t = {}
+		local T = {}
 		
 		if ActiveState2.timedProfilingDuration > 0 then
 			p11.props.dispatchSetTimer(ActiveState, {
 				timedProfilingCountdown = ActiveState2.timedProfilingDuration
 			})
-			t.timedProfilingThread = task.delay(ActiveState2.timedProfilingDuration, function()
+			T.timedProfilingThread = task.delay(ActiveState2.timedProfilingDuration, function()
 				-- upvalues: ActiveState (copy), p11 (upval), ScriptProfilerService (upval), Players (upval)
 				if p11:getState(ActiveState).isProfiling then
 					if ActiveState then
@@ -357,13 +350,13 @@ function MainViewScriptProfiler.init(p11)
 					ScriptProfilerService:ServerRequestData()
 				end
 			end)
-			t.timedProfilingTimerThread = task.spawn(function()
+			T.timedProfilingTimerThread = task.spawn(function()
 				-- upvalues: UpdateTimedProfilingTimer (upval), ActiveState (copy)
 				UpdateTimedProfilingTimer(ActiveState)
 			end)
 		end
-		t.liveUpdateThread = task.spawn(LiveUpdate, ActiveState)
-		p11.props.dispatchSetThreads(ActiveState, t)
+		T.liveUpdateThread = task.spawn(LiveUpdate, ActiveState)
+		p11.props.dispatchSetThreads(ActiveState, T)
 	end
 	
 	function p11.onEndProfile()
@@ -375,27 +368,25 @@ function MainViewScriptProfiler.init(p11)
 		else
 			ScriptProfilerService:ServerStop()
 		end
-		local t = {}
+		local T = {}
 		
 		if ActiveState2.timedProfilingThread then
 			task.cancel(ActiveState2.timedProfilingThread)
-			t.timedProfilingThread = nil
+			T.timedProfilingThread = nil
 		end
 		if ActiveState2.timedProfilingTimerThread then
 			task.cancel(ActiveState2.timedProfilingTimerThread)
-			t.timedProfilingTimerThread = nil
+			T.timedProfilingTimerThread = nil
 		end
 		if ActiveState2.liveUpdateThread then
 			task.cancel(ActiveState2.liveUpdateThread)
-			t.liveUpdateThread = nil
+			T.liveUpdateThread = nil
 		end
 		p11.props.dispatchSetThreads(ActiveState, {})
 		p11.props.dispatchSetIsProfiling(ActiveState, false)
 		
 		if ActiveState then
 			ScriptProfilerService:ClientRequestData(Players.LocalPlayer)
-			
-			return
 		else
 			ScriptProfilerService:ServerRequestData()
 		end
@@ -484,9 +475,9 @@ function MainViewScriptProfiler.didMount(p13)
 	p13.scriptProfilerConnection = ScriptProfilerService.OnNewData:Connect(function(Player, JsonString)
 		-- upvalues: p13 (copy), OnNewProfilingData (upval)
 		local HasPlayer = Player ~= nil
-		local t = {}
-		OnNewProfilingData(t, p13:getState(HasPlayer), JsonString)
-		p13.props.dispatchSetData(HasPlayer, t)
+		local T = {}
+		OnNewProfilingData(T, p13:getState(HasPlayer), JsonString)
+		p13.props.dispatchSetData(HasPlayer, T)
 	end)
 end
 
@@ -503,15 +494,15 @@ function MainViewScriptProfiler.didUpdate(p13)
 	end
 end
 
-local function _(p13)
+local function formatTimer(Average) --[[ Line: 557 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: ProfilerUtilModule (copy)
-	local FormatTimerResult = ProfilerUtilModule.formatTimer(p13)
+	local FormatTimerResult = ProfilerUtilModule.formatTimer(Average)
 	
 	return if FormatTimerResult == "" then FormatTimerResult else ": " .. FormatTimerResult
 end
 
 function MainViewScriptProfiler.renderUtilButtons(p13, p14, IsSmallMatch, IsSmallMatch1)
-	-- upvalues: RoactModule (copy), BoxButtonModule (copy), FormatFrequencyFunction (copy), MainWindowHeader1 (copy), Text (copy), MainWindowHeader (copy), ConstantsModule (copy), UnselectedGray (copy), ProfilerUtilModule (copy), DropDownModule (copy), SmallFrameHeight (copy), DropDownList (copy)
+	-- upvalues: RoactModule (copy), BoxButtonModule (copy), FormatFrequencyFunction (copy), MainWindowHeader1 (copy), Text (copy), MainWindowHeader (copy), ConstantsModule (copy), UnselectedGray (copy), ProfilerUtilModule (copy), DropDownModule (copy), SmallFrameHeight (copy), DropDownList (copy), formatTimer (copy)
 	local IsProfiling = p14.isProfiling
 	local List = {}
 	table.insert(List, RoactModule.createElement(BoxButtonModule, {
@@ -543,9 +534,9 @@ function MainViewScriptProfiler.renderUtilButtons(p13, p14, IsSmallMatch, IsSmal
 		}))
 	end
 	if not IsSmallMatch1 then
-		local FormatTimerResult = ProfilerUtilModule.formatTimer(if IsProfiling then p14.timedProfilingCountdown else p14.timedProfilingDuration)
-		table.insert(List, RoactModule.createElement("TextButton", {
-			Text = "Time" .. (if FormatTimerResult == "" then FormatTimerResult else ": " .. FormatTimerResult),
+		local CreateElementFunction = RoactModule.createElement
+		table.insert(List, CreateElementFunction("TextButton", {
+			Text = "Time" .. formatTimer(if IsProfiling then p14.timedProfilingCountdown else p14.timedProfilingDuration),
 			TextSize = MainWindowHeader1,
 			TextColor3 = Text,
 			Font = MainWindowHeader,
@@ -561,9 +552,9 @@ function MainViewScriptProfiler.renderUtilButtons(p13, p14, IsSmallMatch, IsSmal
 		}))
 	end
 	if not IsSmallMatch1 then
-		local FormatTimerResult = ProfilerUtilModule.formatTimer(p14.average)
-		table.insert(List, RoactModule.createElement("TextButton", {
-			Text = "Average" .. (if FormatTimerResult == "" then FormatTimerResult else ": " .. FormatTimerResult),
+		local CreateElementFunction1 = RoactModule.createElement
+		table.insert(List, CreateElementFunction1("TextButton", {
+			Text = "Average" .. formatTimer(p14.average),
 			TextSize = MainWindowHeader1,
 			TextColor3 = Text,
 			Font = MainWindowHeader,
@@ -721,20 +712,20 @@ function MainViewScriptProfiler.render(p13)
 	end
 	local FormFactor = p13.props.formFactor
 	local ActiveState, ActiveState2 = p13:getActiveState()
-	local OrderedCheckboxState = {}
-	local Count = 1
+	local LiveInfos = {}
+	local Index = 1
 	local IsFormFactorMatch = FormFactor == ConstantsModule.FormFactor.Small
 	
 	if not IsFormFactorMatch then
-		OrderedCheckboxState[1] = { name = "Live", state = ActiveState2.liveUpdate }
+		LiveInfos[1] = { name = "Live", state = ActiveState2.liveUpdate }
 		
 		if ScriptProfilerShowPlugins2 then
-			Count += 1
-			OrderedCheckboxState[Count] = { name = "Plugins", state = ActiveState2.showPlugins }
+			Index += 1
+			LiveInfos[Index] = { name = "Plugins", state = ActiveState2.showPlugins }
 		end
-		OrderedCheckboxState[Count + 1] = { name = "GC", state = ActiveState2.showGC }
+		LiveInfos[Index + 1] = { name = "GC", state = ActiveState2.showGC }
 	end
-	return p13:renderProfilerView(ActiveState, ActiveState2, p13:renderUtilButtons(ActiveState2, IsFormFactorMatch, IsFormFactorMatch), OrderedCheckboxState)
+	return p13:renderProfilerView(ActiveState, ActiveState2, p13:renderUtilButtons(ActiveState2, IsFormFactorMatch, IsFormFactorMatch), LiveInfos)
 end
 
 return RoactRoduxModule.UNSTABLE_connect2(function(p13, _)

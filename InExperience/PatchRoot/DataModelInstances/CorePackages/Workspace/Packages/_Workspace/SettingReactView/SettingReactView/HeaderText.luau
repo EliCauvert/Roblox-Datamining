@@ -1,6 +1,10 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+local Parent = script.Parent.Parent
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local Text = require(Parent.Foundation).Text
+local Text = FoundationModule.Text
 
 return ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), Text (copy)

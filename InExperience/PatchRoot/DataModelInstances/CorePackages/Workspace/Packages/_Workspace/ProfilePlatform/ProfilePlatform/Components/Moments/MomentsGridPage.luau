@@ -1,14 +1,23 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.9ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
+local UIBloxModule = require(Parent.UIBlox)
+local AppBloxModule = require(Parent.AppBlox)
+local InputUiModule = require(Parent.InputUi)
 local NavigationModule = require(Parent.Navigation)
+local NavigationRoduxModule = require(Parent.NavigationRodux)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local RoactUtilsModule = require(Parent.RoactUtils)
+local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
+local LocalizationModule = require(Parent.Localization)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
 local Analytics = MomentsCommonModule.Analytics
 local FireAnalyticsEventFunction = Analytics.fireAnalyticsEvent
@@ -29,17 +38,17 @@ local UserProfilesModule = require(Parent.UserProfiles)
 local UseUserProfilesFetchFunction = UserProfilesModule.Hooks.useUserProfilesFetch
 local UserTile = require(Parent.UserTile).UserTile
 local LayoutMode = require(Parent.UserTile).LayoutMode
-local FullscreenPageWithSafeArea = require(Parent.AppBlox).FullscreenPageWithSafeArea
+local FullscreenPageWithSafeArea = AppBloxModule.FullscreenPageWithSafeArea
 local ScrollingGridView = MomentsCommonModule.ScrollingGridView
 local UseNavigationFunction = NavigationModule.useNavigation
 local UseNavigationFocusFunction = NavigationModule.useNavigationFocus
-local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
-local UseScreenSizeFunction = require(Parent.RobloxAppHooks).useScreenSize
+local UseStyleFunction = UIBloxModule.Core.Style.useStyle
+local UseScreenSizeFunction = RobloxAppHooksModule.useScreenSize
 local UseStatusBarHeightFunction = MomentsCommonModule.Hooks.useStatusBarHeight
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
-local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
-local GetSafeAreaSizeFunction = require(Parent.InputUi).getSafeAreaSize
+local NavigateDownFunction = NavigationRoduxModule.Thunks.NavigateDown
+local GetSafeAreaSizeFunction = InputUiModule.getSafeAreaSize
 local FFlagProfilePlatformNewProfileHeader = SharedFlagsModule.FFlagProfilePlatformNewProfileHeader
 local FFlagSwitchProfileWidthHookToSocialCommon = SharedFlagsModule.FFlagSwitchProfileWidthHookToSocialCommon
 local FFlagMomentsOptimisticProfilePending = SharedFlagsModule.FFlagMomentsOptimisticProfilePending
@@ -139,17 +148,15 @@ return function()
 			
 			return
 		end
-		local config = {
+		local Data = {
 			name = if FFlagProfileRenderAvatarMoments1 then AppPage.MomentsImmersive else AppPage.ProfileMomentsFeed,
 			extraProps = ExtraProps
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-			
-			return
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			UseDispatchResult(NavigateDownFunction(config))
+			UseDispatchResult(NavigateDownFunction(Data))
 		end
 	end, {
 		UseNavigationResult,
@@ -181,6 +188,7 @@ return function()
 		-- upvalues: ReactModule (upval), View (upval)
 		return ReactModule.createElement(View, { tag = "col align-x-center align-y-center grow size-full" })
 	end, {})
+	local Text = if UsernameFromId == nil or UsernameFromId == "" then nil else `@{UsernameFromId}`
 	local Element = ReactModule.createElement(View, {
 		tag = "row align-x-left align-y-center gap-small",
 		Size = UDim2.new(1, 0, 0, 56),
@@ -204,7 +212,7 @@ return function()
 				userPresenceType = nil,
 				userId = ProfileId or "",
 				title = CombinedNameFromId,
-				subtitle = if UsernameFromId == nil or UsernameFromId == "" then nil else `@{UsernameFromId}`,
+				subtitle = Text,
 				layoutMode = LayoutMode.wide,
 				avatarSize = UDim2.fromOffset(40, 40),
 				titleStyle = UseTokensResult.Typography.HeadingSmall,
@@ -216,8 +224,8 @@ return function()
 	})
 	local UseMemoResult = ReactModule.useMemo(function(): boolean
 		-- upvalues: Moments (copy), FFlagProfileMomentSceneOutfitPoster (upval), IsPlayableVideoMomentModule (upval)
-		for _, moment in Moments do
-			if if FFlagProfileMomentSceneOutfitPoster then IsPlayableVideoMomentModule(moment) else moment.metadata.captureType == Enum.CaptureType.Video then
+		for _, Moment in Moments do
+			if if FFlagProfileMomentSceneOutfitPoster then IsPlayableVideoMomentModule(Moment) else Moment.metadata.captureType == Enum.CaptureType.Video then
 				return true
 			end
 		end
@@ -226,7 +234,11 @@ return function()
 	local UseNavigationFocusResult = UseNavigationFocusFunction()
 	local Moment = if UseStateResult == nil then nil else Moments[UseStateResult]
 	local UseNavigationFocusResult1 = if FFlagProfileMomentSceneOutfitPoster then Moment ~= nil and (IsPlayableVideoMomentModule(Moment) and UseNavigationFocusResult) else Moment ~= nil and (Moment.metadata.captureType == Enum.CaptureType.Video and UseNavigationFocusResult)
-	local Element1 = ReactModule.createElement(View, {
+	local Element1 = if #Moments > 0 then ReactModule.createElement(FoundationModule.Text, {
+		tag = "auto-xy padding-large text-body-medium text-align-x-center content-muted",
+		Text = UseLocalizationResult.feedEndTitle
+	}) else nil
+	local Element2 = ReactModule.createElement(View, {
 		tag = "grow size-full-0",
 		padding = {
 			left = UDim.new(0, UseTokensResult.Padding.Large),
@@ -250,18 +262,15 @@ return function()
 			shouldShowShowMoreButton = HasMore,
 			onShowMoreCallback = LoadMore,
 			enableInfiniteScroll = if UseAppPolicyResult then true else nil,
-			footer = if #Moments > 0 then ReactModule.createElement(FoundationModule.Text, {
-				tag = "auto-xy padding-large text-body-medium text-align-x-center content-muted",
-				Text = UseLocalizationResult.feedEndTitle
-			}) else nil
+			footer = Element1
 		})
 	})
-	local Element2 = if UseMemoResult then ReactModule.createElement(MomentsCarouselMediaProviderModule, {
+	local Element3 = if UseMemoResult then ReactModule.createElement(MomentsCarouselMediaProviderModule, {
 		moments = if UseNavigationFocusResult1 then Moments else Frozen,
 		activeIndex = UseStateResult or 1,
 		playbackActive = UseNavigationFocusResult1,
 		handoffRef = if FFlagMomentsOptimisticProfilePending then UseRefResult else nil
-	}, { Grid = Element1 }) else Element1
+	}, { Grid = Element2 }) else Element2
 	
 	if FFlagAXEnableProfileTab and IsForceFullView then
 		return ReactModule.createElement(View, {
@@ -273,7 +282,7 @@ return function()
 			padding = {
 				top = UDim.new(0, UseStatusBarHeightResult + UseTokensResult.Padding.XLarge)
 			}
-		}, { Header = Element, Grid = Element2 })
+		}, { Header = Element, Grid = Element3 })
 	elseif IsFormFactorMatch then
 		local NewXLarge = 56 + UseTokensResult.Padding.XLarge
 		
@@ -290,11 +299,11 @@ return function()
 				}, { Header = Element })
 			end,
 			renderContent = function()
-				-- upvalues: ReactModule (upval), View (upval), NewXLarge (copy), Element2 (copy)
+				-- upvalues: ReactModule (upval), View (upval), NewXLarge (copy), Element3 (copy)
 				return ReactModule.createElement(View, {
 					tag = "col size-full",
 					padding = { top = UDim.new(0, NewXLarge) }
-				}, { Grid = Element2 })
+				}, { Grid = Element3 })
 			end
 		})
 	else
@@ -306,7 +315,7 @@ return function()
 			Content = ReactModule.createElement(View, {
 				tag = "col gap-medium size-full",
 				padding = { top = UDim.new(0, UseTokensResult.Padding.XLarge) }
-			}, { Header = Element, Grid = Element2 })
+			}, { Header = Element, Grid = Element3 })
 		})
 	end
 end

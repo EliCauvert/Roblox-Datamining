@@ -1,6 +1,10 @@
-﻿local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local EditProfile = script:FindFirstAncestor("EditProfile")
+local Parent = EditProfile.Parent
 local TelemetryService = game:GetService("TelemetryService")
-local CryoModule = require(EditProfile.Parent.Cryo)
+local CryoModule = require(Parent.Cryo)
 local ConstantsModule = require(EditProfile.Common.Constants)
 local TelemetryEventType = {
 	EditProfileOpened = "EditProfileOpened",
@@ -14,7 +18,7 @@ local TelemetryEventType = {
 	DescriptionPINBlocked = "DescriptionPINBlocked",
 	OpenAvatarMarketplace = "OpenAvatarMarketplace"
 }
-local config = {
+local Data = {
 	eventName = "EditProfileEvent",
 	description = "Event to track edit profile",
 	links = "https://github.rbx.com/Roblox/proto-schemas/blob/master/production/eventstream/social/edit_profile/lua_edit_profile_button_events.proto",
@@ -24,8 +28,8 @@ local config = {
 }
 
 local function sendAnalyticsEvent(p1, p2)
-	-- upvalues: CryoModule (copy), TelemetryService (copy), config (copy)
-	TelemetryService:LogEvent(config, {
+	-- upvalues: CryoModule (copy), TelemetryService (copy), Data (copy)
+	TelemetryService:LogEvent(Data, {
 		customFields = CryoModule.Dictionary.join(p1 or {}, p2),
 		standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo }
 	})

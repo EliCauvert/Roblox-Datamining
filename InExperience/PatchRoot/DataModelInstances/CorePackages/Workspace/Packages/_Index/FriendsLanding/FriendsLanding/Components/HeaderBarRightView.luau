@@ -1,4 +1,7 @@
-﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local Parent = FriendsLanding.Parent
 local DependenciesModule = require(FriendsLanding.dependencies)
 local SocialLibraries = DependenciesModule.SocialLibraries
@@ -27,7 +30,7 @@ local function v16(p1)
 	})
 end
 
-local config = {
+local Config = {
 	SHOW_ADDFRIENDS_ICON = {
 		[EnumScreensModule.FriendsLanding] = true,
 		[EnumScreensModule.SearchFriends] = true
@@ -66,18 +69,18 @@ function HeaderBarRightView.init(p1)
 end
 
 function HeaderBarRightView.render(p1)
-	-- upvalues: config (copy), EnumScreensModule (copy), Roact (copy), v16 (copy), AddFriendsIconModule (copy), FFlagConnectionManagementChips (copy)
+	-- upvalues: Config (copy), EnumScreensModule (copy), Roact (copy), v16 (copy), AddFriendsIconModule (copy), FFlagConnectionManagementChips (copy)
 	local Navigation = p1.props.navigation
-	local SHOWSEARCHFRIENDSICONEntry = nil
-	local SHOWADDFRIENDSICONEntry = nil
+	local ShowSearchfriendsIconEntry = nil
+	local ShowAddfriendsIconEntry = nil
 	
 	if p1.props.addFriendsPageSearchbarEnabled then
-		config.SHOW_ADDFRIENDS_ICON[EnumScreensModule.SearchFriends] = false
+		Config.SHOW_ADDFRIENDS_ICON[EnumScreensModule.SearchFriends] = false
 	end
 	if Navigation and Navigation.state then
 		local RouteName = Navigation.state.routeName
-		SHOWSEARCHFRIENDSICONEntry = config.SHOW_SEARCHFRIENDS_ICON[RouteName]
-		SHOWADDFRIENDSICONEntry = config.SHOW_ADDFRIENDS_ICON[RouteName]
+		ShowSearchfriendsIconEntry = Config.SHOW_SEARCHFRIENDS_ICON[RouteName]
+		ShowAddfriendsIconEntry = Config.SHOW_ADDFRIENDS_ICON[RouteName]
 	end
 	return Roact.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -89,7 +92,7 @@ function HeaderBarRightView.render(p1)
 			HorizontalAlignment = Enum.HorizontalAlignment.Right,
 			SortOrder = Enum.SortOrder.LayoutOrder
 		}),
-		SearchFriendsIcon = SHOWSEARCHFRIENDSICONEntry and v16({
+		SearchFriendsIcon = ShowSearchfriendsIconEntry and v16({
 			layoutOrder = 1,
 			goToSearchFriendsPage = p1.goToSearchFriendsPage()
 		}),
@@ -98,7 +101,7 @@ function HeaderBarRightView.render(p1)
 			LayoutOrder = 2,
 			Size = UDim2.new(0, 0, 0, 0)
 		}),
-		AddFriendsIcon = SHOWADDFRIENDSICONEntry and Roact.createElement(AddFriendsIconModule, {
+		AddFriendsIcon = ShowAddfriendsIconEntry and Roact.createElement(AddFriendsIconModule, {
 			layoutOrder = 3,
 			onActivated = p1.goToFriendRequestsPage(p1.props.navigateToLuaAppPages, p1.props.totalFriendCount),
 			friendRequestCount = p1.props.friendRequestCount,

@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -35,8 +38,6 @@ return function(p1)
 		-- upvalues: HasUseStateResult (copy), UseStateResult1 (copy), TtsAudio (copy)
 		if HasUseStateResult and UseStateResult1 ~= nil then
 			TtsAudio.generate(UseStateResult1.text, UseStateResult1.voiceId)
-			
-			return
 		end
 	end, { HasUseStateResult, Text })
 	UseEffectFunction(function()
@@ -119,8 +120,6 @@ return function(p1)
 				if GetFFlagMomentsTTSStartTimePositioningModule then
 					TtsAudio.pause()
 					UseRefResult.current = false
-					
-					return
 				end
 			elseif GetFFlagMomentsTTSStartTimePositioningModule and Current < StartTime and IsPositionBelow then
 				TtsAudio.seek(Position - StartTime)

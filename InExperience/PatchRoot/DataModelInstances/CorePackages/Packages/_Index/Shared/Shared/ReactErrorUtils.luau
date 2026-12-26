@@ -1,29 +1,32 @@
-﻿local InvariantModule = require(script.Parent.invariant)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local InvariantModule = require(script.Parent.invariant)
 local InvokeGuardedCallbackImplModule = require(script.Parent.invokeGuardedCallbackImpl)
 local Callback = nil
 local Flag = false
 local v1 = nil
 local Flag1 = false
 local v2 = nil
-local config = {
+local Methods = {
 	onError = function(p1)
 		-- upvalues: Flag (ref), v1 (ref)
 		Flag = true
 		v1 = p1
 	end
 }
-local ReactErrorUtils = {
+local Module = {
 	invokeGuardedCallback = function(...)
-		-- upvalues: Flag (ref), v1 (ref), InvokeGuardedCallbackImplModule (copy), config (copy)
+		-- upvalues: Flag (ref), v1 (ref), InvokeGuardedCallbackImplModule (copy), Methods (copy)
 		Flag = false
 		v1 = nil
-		InvokeGuardedCallbackImplModule(config, ...)
+		InvokeGuardedCallbackImplModule(Methods, ...)
 	end
 }
 
-function ReactErrorUtils.invokeGuardedCallbackAndCatchFirstError(...)
-	-- upvalues: ReactErrorUtils (copy), Flag (ref), Callback (ref), Flag1 (ref), v2 (ref)
-	ReactErrorUtils.invokeGuardedCallback(...)
+function Module.invokeGuardedCallbackAndCatchFirstError(...)
+	-- upvalues: Module (copy), Flag (ref), Callback (ref), Flag1 (ref), v2 (ref)
+	Module.invokeGuardedCallback(...)
 	
 	if Flag then
 		local CallbackResult = Callback()
@@ -35,7 +38,7 @@ function ReactErrorUtils.invokeGuardedCallbackAndCatchFirstError(...)
 	end
 end
 
-function ReactErrorUtils.rethrowCaughtError()
+function Module.rethrowCaughtError()
 	-- upvalues: Flag1 (ref), v2 (ref)
 	if Flag1 then
 		local v3 = v2
@@ -45,7 +48,7 @@ function ReactErrorUtils.rethrowCaughtError()
 	end
 end
 
-function ReactErrorUtils.hasCaughtError()
+function Module.hasCaughtError()
 	-- upvalues: Flag (ref)
 	return Flag
 end
@@ -65,6 +68,6 @@ Callback = function()
 	end
 end
 
-ReactErrorUtils.clearCaughtError = Callback
+Module.clearCaughtError = Callback
 
-return ReactErrorUtils
+return Module

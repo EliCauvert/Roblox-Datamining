@@ -1,4 +1,7 @@
-﻿local ChatBarModule = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.1ms ]]
+
+local Module = {}
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local Players = game:GetService("Players")
@@ -28,10 +31,10 @@ if ChatLocalizationModule == nil then
 		end
 	}
 end
-local Module = {}
-Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
-function Module.CreateGuiObjects(p1, ChatBarParentFrame)
+function Module1.CreateGuiObjects(p1, ChatBarParentFrame)
 	-- upvalues: ChatSettingsModule (copy)
 	p1.ChatBarParentFrame = ChatBarParentFrame
 	local Frame = Instance.new("Frame")
@@ -119,7 +122,7 @@ function Module.CreateGuiObjects(p1, ChatBarParentFrame)
 	p1.eGuiObjectsChanged:Fire()
 end
 
-function Module.DoLockChatBar(p1)
+function Module1.DoLockChatBar(p1)
 	-- upvalues: LocalPlayer (ref), ChatLocalizationModule (ref)
 	if p1.TextLabel then
 		if LocalPlayer.UserId > 0 then
@@ -138,10 +141,10 @@ function Module.DoLockChatBar(p1)
 	end
 end
 
-function Module.SetUpTextBoxEvents(TextBox, TextBox1, Label, Button)
+function Module1.SetUpTextBoxEvents(TextBox, TextBox1, Label, Button)
 	-- upvalues: UserInputService (copy), ChatSettingsModule (copy)
-	for i, textBoxConnection in pairs(TextBox.TextBoxConnections) do
-		textBoxConnection:disconnect()
+	for i, TextBoxConnection in pairs(TextBox.TextBoxConnections) do
+		TextBoxConnection:disconnect()
 		TextBox.TextBoxConnections[i] = nil
 	end
 	TextBox.TextBoxConnections.UserInputBegan = UserInputService.InputBegan:connect(function(Input, _)
@@ -173,18 +176,14 @@ function Module.SetUpTextBoxEvents(TextBox, TextBox1, Label, Button)
 			if ProcessInProgressChatMessageResult then
 				TextBox.InCustomState = true
 				TextBox.CustomState = ProcessInProgressChatMessageResult
-				
-				return
 			end
 		end
 	end)
 	
-	local function _(p1)
+	local function UpdateOnFocusStatusChanged(p1)
 		-- upvalues: TextBox1 (copy), Label (copy)
 		if p1 or TextBox1.Text ~= "" then
 			Label.Visible = false
-			
-			return
 		else
 			Label.Visible = true
 		end
@@ -212,91 +211,91 @@ function Module.SetUpTextBoxEvents(TextBox, TextBox1, Label, Button)
 		end
 		if TextBox1.Text == "" then
 			Label.Visible = true
-			
-			return
 		else
 			Label.Visible = false
 		end
 	end)
 end
 
-function Module.GetTextBox(p1)
+function Module1.GetTextBox(p1)
 	return p1.TextBox
 end
 
-function Module.GetMessageModeTextButton(p1)
+function Module1.GetMessageModeTextButton(p1)
 	return p1.GuiObjects.MessageModeTextButton
 end
 
-function Module.GetMessageModeTextLabel(p1)
+function Module1.GetMessageModeTextLabel(p1)
 	return p1:GetMessageModeTextButton()
 end
 
-function Module.IsFocused(p1)
-	return not p1.UserHasChatOff and p1:GetTextBox():IsFocused()
+function Module1.IsFocused(p1)
+	if p1.UserHasChatOff then
+		return false
+	else
+		return p1:GetTextBox():IsFocused()
+	end
 end
 
-function Module.GetVisible(p1)
+function Module1.GetVisible(p1)
 	return p1.GuiObject.Visible
 end
 
-function Module.CaptureFocus(p1)
+function Module1.CaptureFocus(p1)
 	if not p1.UserHasChatOff then
 		p1:GetTextBox():CaptureFocus()
 	end
 end
 
-function Module.ReleaseFocus(p1, Submitted)
+function Module1.ReleaseFocus(p1, Submitted)
 	p1:GetTextBox():ReleaseFocus(Submitted)
 end
 
-function Module.ResetText(p1)
+function Module1.ResetText(p1)
 	p1:GetTextBox().Text = ""
 end
 
-function Module.SetText(p1, Text)
+function Module1.SetText(p1, Text)
 	p1:GetTextBox().Text = Text
 end
 
-function Module.GetEnabled(p1)
+function Module1.GetEnabled(p1)
 	return p1.GuiObject.Visible
 end
 
-function Module.SetEnabled(p1, Visible)
+function Module1.SetEnabled(p1, Visible)
 	if p1.UserHasChatOff then
 		p1.GuiObject.Visible = true
-		
-		return
 	else
 		p1.GuiObject.Visible = Visible
 	end
 end
 
-function Module.SetTextLabelText(p1, Text)
+function Module1.SetTextLabelText(p1, Text)
 	if not p1.UserHasChatOff then
 		p1.TextLabel.Text = Text
 	end
 end
 
-function Module.SetTextBoxText(p1, Text)
+function Module1.SetTextBoxText(p1, Text)
 	p1.TextBox.Text = Text
 end
 
-function Module.GetTextBoxText(p1)
+function Module1.GetTextBoxText(p1)
 	return p1.TextBox.Text
 end
 
-function Module.ResetSize(p1)
+function Module1.ResetSize(p1)
 	p1.TargetYSize = 0
 	p1:TweenToTargetYSize()
 end
 
-local function _(Frame)
+local function measureSize(Frame)
 	-- upvalues: TextService (copy)
 	return TextService:GetTextSize(Frame.Text, Frame.TextSize, Frame.Font, Vector2.new(Frame.AbsoluteSize.X, 10000))
 end
 
-function Module.CalculateSize(TextBox)
+function Module1.CalculateSize(TextBox)
 	-- upvalues: TextService (copy)
 	if TextBox.CalculatingSizeLock then return end
 	TextBox.CalculatingSizeLock = true
@@ -321,12 +320,13 @@ function Module.CalculateSize(TextBox)
 	TextBox.CalculatingSizeLock = false
 end
 
-function Module.TweenToTargetYSize(p1)
+function Module1.TweenToTargetYSize(p1)
 	local _UDim2 = UDim2.new(1, 0, 1, p1.TargetYSize)
+	local Size = p1.GuiObject.Size
 	local Y = p1.GuiObject.AbsoluteSize.Y
 	p1.GuiObject.Size = _UDim2
 	local Y1 = p1.GuiObject.AbsoluteSize.Y
-	p1.GuiObject.Size = p1.GuiObject.Size
+	p1.GuiObject.Size = Size
 	local Smallest = math.min(1, math.abs(Y1 - Y) * (1 / p1.TweenPixelsPerSecond))
 	
 	if not pcall(function()
@@ -337,7 +337,7 @@ function Module.TweenToTargetYSize(p1)
 	end
 end
 
-function Module.SetTextSize(p1, TextSize)
+function Module1.SetTextSize(p1, TextSize)
 	if not p1:IsInCustomState() then
 		if p1.TextBox then
 			p1.TextBox.TextSize = TextSize
@@ -348,12 +348,16 @@ function Module.SetTextSize(p1, TextSize)
 	end
 end
 
-function Module:GetDefaultChannelNameColor()
+function Module1:GetDefaultChannelNameColor()
 	-- upvalues: ChatSettingsModule (copy)
-	return if ChatSettingsModule.DefaultChannelNameColor then ChatSettingsModule.DefaultChannelNameColor else Color3.fromRGB(35, 76, 142)
+	if ChatSettingsModule.DefaultChannelNameColor then
+		return ChatSettingsModule.DefaultChannelNameColor
+	else
+		return Color3.fromRGB(35, 76, 142)
+	end
 end
 
-function Module.SetChannelTarget(p1, GeneralChannelName)
+function Module1.SetChannelTarget(p1, GeneralChannelName)
 	-- upvalues: ChatSettingsModule (copy), ChatLocalizationModule (ref)
 	local MessageModeTextButton = p1.GuiObjects.MessageModeTextButton
 	local TextBox = p1.TextBox
@@ -384,17 +388,15 @@ function Module.SetChannelTarget(p1, GeneralChannelName)
 			TextBox.Position = UDim2.new(0, X, 0, 0)
 			TextLabel.Size = UDim2.new(1, -X, 1, 0)
 			TextLabel.Position = UDim2.new(0, X, 0, 0)
-			
-			return
 		end
 	end
 end
 
-function Module.IsInCustomState(p1)
+function Module1.IsInCustomState(p1)
 	return p1.InCustomState
 end
 
-function Module.ResetCustomState(p1)
+function Module1.ResetCustomState(p1)
 	-- upvalues: ChatLocalizationModule (ref)
 	if p1.InCustomState then
 		p1.CustomState:Destroy()
@@ -406,7 +408,7 @@ function Module.ResetCustomState(p1)
 	end
 end
 
-function Module.EnterWhisperState(TextBox, Player)
+function Module1.EnterWhisperState(TextBox, Player)
 	-- upvalues: WhisperModule (copy), ChatSettingsModule (copy)
 	TextBox:ResetCustomState()
 	
@@ -419,41 +421,49 @@ function Module.EnterWhisperState(TextBox, Player)
 	TextBox:CaptureFocus()
 end
 
-function Module.GetCustomMessage(p1)
-	return if p1.InCustomState then p1.CustomState:GetMessage() else nil
+function Module1.GetCustomMessage(p1)
+	if p1.InCustomState then
+		return p1.CustomState:GetMessage()
+	else
+		return nil
+	end
 end
 
-function Module.CustomStateProcessCompletedMessage(p1, _)
-	return if p1.InCustomState then p1.CustomState:ProcessCompletedMessage() else false
+function Module1.CustomStateProcessCompletedMessage(p1, _)
+	if p1.InCustomState then
+		return p1.CustomState:ProcessCompletedMessage()
+	else
+		return false
+	end
 end
 
-function Module.FadeOutBackground(p1, p2)
+function Module1.FadeOutBackground(p1, p2)
 	-- upvalues: CurveUtilModule (copy)
 	p1.AnimParams.Background_TargetTransparency = 1
 	p1.AnimParams.Background_NormalizedExptValue = CurveUtilModule:NormalizedDefaultExptValueInSeconds(p2)
 	p1:FadeOutText(p2)
 end
 
-function Module.FadeInBackground(p1, p2)
+function Module1.FadeInBackground(p1, p2)
 	-- upvalues: CurveUtilModule (copy)
 	p1.AnimParams.Background_TargetTransparency = 0.6
 	p1.AnimParams.Background_NormalizedExptValue = CurveUtilModule:NormalizedDefaultExptValueInSeconds(p2)
 	p1:FadeInText(p2)
 end
 
-function Module.FadeOutText(p1, p2)
+function Module1.FadeOutText(p1, p2)
 	-- upvalues: CurveUtilModule (copy)
 	p1.AnimParams.Text_TargetTransparency = 1
 	p1.AnimParams.Text_NormalizedExptValue = CurveUtilModule:NormalizedDefaultExptValueInSeconds(p2)
 end
 
-function Module.FadeInText(p1, p2)
+function Module1.FadeInText(p1, p2)
 	-- upvalues: CurveUtilModule (copy)
 	p1.AnimParams.Text_TargetTransparency = 0.4
 	p1.AnimParams.Text_NormalizedExptValue = CurveUtilModule:NormalizedDefaultExptValueInSeconds(p2)
 end
 
-function Module.AnimGuiObjects(p1)
+function Module1.AnimGuiObjects(p1)
 	p1.GuiObject.BackgroundTransparency = p1.AnimParams.Background_CurrentTransparency
 	p1.GuiObjects.TextBoxFrame.BackgroundTransparency = p1.AnimParams.Background_CurrentTransparency
 	p1.GuiObjects.TextLabel.TextTransparency = p1.AnimParams.Text_CurrentTransparency
@@ -461,7 +471,7 @@ function Module.AnimGuiObjects(p1)
 	p1.GuiObjects.MessageModeTextButton.TextTransparency = p1.AnimParams.Text_CurrentTransparency
 end
 
-function Module.InitializeAnimParams(p1)
+function Module1.InitializeAnimParams(p1)
 	p1.AnimParams.Text_TargetTransparency = 0.4
 	p1.AnimParams.Text_CurrentTransparency = 0.4
 	p1.AnimParams.Text_NormalizedExptValue = 1
@@ -470,14 +480,14 @@ function Module.InitializeAnimParams(p1)
 	p1.AnimParams.Background_NormalizedExptValue = 1
 end
 
-function Module.Update(p1, p2)
+function Module1.Update(p1, p2)
 	-- upvalues: CurveUtilModule (copy)
 	p1.AnimParams.Text_CurrentTransparency = CurveUtilModule:Expt(p1.AnimParams.Text_CurrentTransparency, p1.AnimParams.Text_TargetTransparency, p1.AnimParams.Text_NormalizedExptValue, p2)
 	p1.AnimParams.Background_CurrentTransparency = CurveUtilModule:Expt(p1.AnimParams.Background_CurrentTransparency, p1.AnimParams.Background_TargetTransparency, p1.AnimParams.Background_NormalizedExptValue, p2)
 	p1:AnimGuiObjects()
 end
 
-function Module.SetChannelNameColor(p1, p2, TextColor3)
+function Module1.SetChannelNameColor(p1, p2, TextColor3)
 	p1.ChannelNameColors[p2] = TextColor3
 	
 	if p1.GuiObjects.MessageModeTextButton.Text == p2 then
@@ -485,42 +495,42 @@ function Module.SetChannelNameColor(p1, p2, TextColor3)
 	end
 end
 
-function Module.GetChannelNameColor(p1, TargetChannel)
+function Module1.GetChannelNameColor(p1, TargetChannel)
 	return p1.ChannelNameColors[TargetChannel]
 end
 
-function ChatBarModule.new(CommandProcessor, ChatWindow)
-	-- upvalues: Module (copy), ChatSettingsModule (copy), Chat (copy), LocalPlayer (ref), RunService (copy)
-	local self = setmetatable({}, Module)
-	self.GuiObject = nil
-	self.ChatBarParentFrame = nil
-	self.TextBox = nil
-	self.TextLabel = nil
-	self.GuiObjects = {}
-	self.eGuiObjectsChanged = Instance.new("BindableEvent")
-	self.GuiObjectsChanged = self.eGuiObjectsChanged.Event
-	self.TextBoxConnections = {}
-	self.PreviousText = ""
-	self.InCustomState = false
-	self.CustomState = nil
-	self.TargetChannel = nil
-	self.CommandProcessor = CommandProcessor
-	self.ChatWindow = ChatWindow
-	self.TweenPixelsPerSecond = 500
-	self.TargetYSize = 0
-	self.AnimParams = {}
-	self.CalculatingSizeLock = false
-	self.ChannelNameColors = {}
-	self.UserHasChatOff = false
-	self:InitializeAnimParams()
+function Module.new(CommandProcessor, ChatWindow)
+	-- upvalues: Module1 (copy), ChatSettingsModule (copy), Chat (copy), LocalPlayer (ref), RunService (copy)
+	local Meta = setmetatable({}, Module1)
+	Meta.GuiObject = nil
+	Meta.ChatBarParentFrame = nil
+	Meta.TextBox = nil
+	Meta.TextLabel = nil
+	Meta.GuiObjects = {}
+	Meta.eGuiObjectsChanged = Instance.new("BindableEvent")
+	Meta.GuiObjectsChanged = Meta.eGuiObjectsChanged.Event
+	Meta.TextBoxConnections = {}
+	Meta.PreviousText = ""
+	Meta.InCustomState = false
+	Meta.CustomState = nil
+	Meta.TargetChannel = nil
+	Meta.CommandProcessor = CommandProcessor
+	Meta.ChatWindow = ChatWindow
+	Meta.TweenPixelsPerSecond = 500
+	Meta.TargetYSize = 0
+	Meta.AnimParams = {}
+	Meta.CalculatingSizeLock = false
+	Meta.ChannelNameColors = {}
+	Meta.UserHasChatOff = false
+	Meta:InitializeAnimParams()
 	ChatSettingsModule.SettingsChanged:connect(function(p1, TextSize)
-		-- upvalues: self (copy)
+		-- upvalues: Meta (copy)
 		if p1 == "ChatBarTextSize" then
-			self:SetTextSize(TextSize)
+			Meta:SetTextSize(TextSize)
 		end
 	end)
 	coroutine.wrap(function()
-		-- upvalues: Chat (upval), LocalPlayer (upval), RunService (upval), self (copy)
+		-- upvalues: Chat (upval), LocalPlayer (upval), RunService (upval), Meta (copy)
 		local Success, Result = pcall(function()
 			-- upvalues: Chat (upval), LocalPlayer (upval)
 			return Chat:CanUserChatAsync(LocalPlayer.UserId)
@@ -530,12 +540,12 @@ function ChatBarModule.new(CommandProcessor, ChatWindow)
 			Success = RunService:IsStudio() or Result
 		end
 		if Success == false then
-			self.UserHasChatOff = true
-			self:DoLockChatBar()
+			Meta.UserHasChatOff = true
+			Meta:DoLockChatBar()
 		end
 	end)()
 	
-	return self
+	return Meta
 end
 
-return ChatBarModule
+return Module

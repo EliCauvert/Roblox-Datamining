@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -6,6 +9,7 @@ local InputHandlersModule = require(Parent.InputHandlers)
 local ReactModule = require(Parent.React)
 local _ = require(Parent.ReactFocusNavigation)
 local SharedFlagsModule = require(Parent.SharedFlags)
+local SquadExternalContractProviderModule = require(Parent.SquadsCore.SquadExternalContractProvider)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local ChatConversationTelemetryLayerModule = require(AppChat.Telemetry.Layers.ChatConversationTelemetryLayer)
@@ -16,7 +20,7 @@ local LeaveSquadFunction = require(Parent.SquadsCore.Thunks).leaveSquad
 local SquadPromptType = require(Parent.SquadsCore.Enums).SquadPromptType
 local UseCurrentSquadIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadId
 local UseCurrentSquadParentChannelIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadParentChannelId
-local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
+local SquadExternalContractContext = SquadExternalContractProviderModule.SquadExternalContractContext
 local EventNamesModule = require(Parent.SquadsCore.EventNames)
 local ScheduledSquadSheetModule = require(Parent.Squads.ScheduledSquadSheet)
 local ScheduledSquadActionEnum = require(Parent.Squads.Enums).ScheduledSquadActionEnum
@@ -88,6 +92,10 @@ return ReactModule.memo(function(p1)
 		end
 	end, { UseStateResult1 })
 	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2_1 (copy)
+		UseStateResult2_1(false)
+	end, {})
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy), UseContextResult (copy), EventNamesModule (upval), ScheduledSquadActionEnum (upval), p1 (copy), ScheduledSquadActionSourceEnum (upval), UseCurrentSquadIdResult (copy)
 		UseStateResult2(true)
 		UseContextResult.fireSquadAnalytics(EventNamesModule.ScheduledSquadAction, {
@@ -104,7 +112,7 @@ return ReactModule.memo(function(p1)
 		UseContextResult.squadLocation,
 		UseContextResult.fireSquadAnalytics
 	})
-	local UseResult2 = ReactModule.useCallback(function()
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: UseCurrentSquadIdResult (copy), p1 (copy), UseCurrentSquadParentChannelIdResult (copy), UseDispatchResult (copy), LeaveSquadFunction (upval), SquadPromptType (upval), UseContextResult (copy), NoFFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy), EventNamesModule (upval), SquadButtonSourceEnum (upval), SquadButtonClickIntentionEnum (upval)
 		if UseCurrentSquadIdResult and p1.conversationId ~= UseCurrentSquadParentChannelIdResult then
 			UseDispatchResult(LeaveSquadFunction(SquadPromptType.JoinAnotherSquad, UseContextResult.setSquadPrompt, function()
@@ -127,6 +135,50 @@ return ReactModule.memo(function(p1)
 		UseCurrentSquadParentChannelIdResult, UseContextResult,
 		NoFFlagPartyDevAPIToRespectThirdPartySettingsEnabled
 	})
+	local UseResult4 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseResult3 (copy), UseResult2 (copy), UseStateResult2_1 (copy)
+		if p2 == "createJoinViewParty" then
+			UseResult3()
+		elseif p2 == "scheduleParty" then
+			UseResult2()
+		end
+		UseStateResult2_1(false)
+	end, { UseResult3, UseResult2 })
+	local UseResult5 = ReactModule.useCallback(function()
+		-- upvalues: UseTelemetryModuleResult (copy), ChatConversationTelemetryEventsModule (upval), UseStateResult1 (copy), ConversationActionTypeModule (upval), UseStateResult2_1 (copy)
+		UseTelemetryModuleResult.emit(ChatConversationTelemetryEventsModule.ConversationMoreMenuBtnClicked, {
+			action = if UseStateResult1 then ConversationActionTypeModule.CloseMoreMenu else ConversationActionTypeModule.OpenMoreMenu
+		})
+		UseStateResult2_1(not UseStateResult1)
+	end, { UseStateResult1, UseTelemetryModuleResult })
+	local UseResult6 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2_2 (copy)
+		UseStateResult2_2(false)
+	end, {})
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), UseCurrentSquadParentChannelIdResult (copy), UseLocalizationResult (copy), IconName (upval)
+		local List = {}
+		table.insert(List, {
+			icon = "icons/menu/groups",
+			id = "createJoinViewParty",
+			isDisabled = false,
+			isChecked = false,
+			text = if p1.conversation and p1.conversation.hasGroupUp and p1.conversationId == UseCurrentSquadParentChannelIdResult then UseLocalizationResult.viewParty elseif p1.conversation and p1.conversation.hasGroupUp then UseLocalizationResult.joinParty else UseLocalizationResult.startParty
+		})
+		table.insert(List, {
+			id = "scheduleParty",
+			isDisabled = false,
+			isChecked = false,
+			icon = IconName.Calendar,
+			text = UseLocalizationResult.scheduleAParty
+		})
+		
+		return List
+	end, {
+		p1.conversation and p1.conversation.hasGroupUp,
+		p1.conversationId,
+		UseCurrentSquadParentChannelIdResult
+	})
 	local UseRefResult1 = ReactModule.useRef(nil)
 	
 	return ReactModule.createElement(FoundationModule.View, { tag = "auto-xy align-y-center" }, {
@@ -139,13 +191,7 @@ return ReactModule.memo(function(p1)
 			},
 			variant = if UseStateResult1 then FoundationModule.Enums.ButtonVariant.Standard else FoundationModule.Enums.ButtonVariant.Utility,
 			LayoutOrder = p1.layoutOrder,
-			onActivated = ReactModule.useCallback(function()
-				-- upvalues: UseTelemetryModuleResult (copy), ChatConversationTelemetryEventsModule (upval), UseStateResult1 (copy), ConversationActionTypeModule (upval), UseStateResult2_1 (copy)
-				UseTelemetryModuleResult.emit(ChatConversationTelemetryEventsModule.ConversationMoreMenuBtnClicked, {
-					action = if UseStateResult1 then ConversationActionTypeModule.CloseMoreMenu else ConversationActionTypeModule.OpenMoreMenu
-				})
-				UseStateResult2_1(not UseStateResult1)
-			end, { UseStateResult1, UseTelemetryModuleResult }),
+			onActivated = UseResult5,
 			size = FoundationModule.Enums.InputSize.Medium,
 			ref = UseRefResult1
 		}),
@@ -159,44 +205,10 @@ return ReactModule.memo(function(p1)
 		}),
 		Menu = ReactModule.createElement(Menu, {
 			anchorRef = UseRefResult1,
-			items = ReactModule.useMemo(function()
-				-- upvalues: p1 (copy), UseCurrentSquadParentChannelIdResult (copy), UseLocalizationResult (copy), IconName (upval)
-				local List = {}
-				table.insert(List, {
-					icon = "icons/menu/groups",
-					id = "createJoinViewParty",
-					isDisabled = false,
-					isChecked = false,
-					text = if p1.conversation and p1.conversation.hasGroupUp and p1.conversationId == UseCurrentSquadParentChannelIdResult then UseLocalizationResult.viewParty elseif p1.conversation and p1.conversation.hasGroupUp then UseLocalizationResult.joinParty else UseLocalizationResult.startParty
-				})
-				table.insert(List, {
-					id = "scheduleParty",
-					isDisabled = false,
-					isChecked = false,
-					icon = IconName.Calendar,
-					text = UseLocalizationResult.scheduleAParty
-				})
-				
-				return List
-			end, {
-				p1.conversation and p1.conversation.hasGroupUp,
-				p1.conversationId,
-				UseCurrentSquadParentChannelIdResult
-			}),
+			items = UseMemoResult,
 			isOpen = UseStateResult1,
-			onActivated = ReactModule.useCallback(function(p2)
-				-- upvalues: UseResult2 (copy), UseResult1 (copy), UseStateResult2_1 (copy)
-				if p2 == "createJoinViewParty" then
-					UseResult2()
-				elseif p2 == "scheduleParty" then
-					UseResult1()
-				end
-				UseStateResult2_1(false)
-			end, { UseResult2, UseResult1 }),
-			onPressedOutside = ReactModule.useCallback(function()
-				-- upvalues: UseStateResult2_1 (copy)
-				UseStateResult2_1(false)
-			end, {}),
+			onActivated = UseResult4,
+			onPressedOutside = UseResult1,
 			ref = UseResult,
 			side = PopoverSide.Top
 		}),
@@ -206,10 +218,7 @@ return ReactModule.memo(function(p1)
 				hasArrow = true,
 				align = { offset = 0, position = PopoverAlign.Start },
 				backgroundStyle = UseTokensResult.Inverse.Surface.Surface_0,
-				onPressedOutside = ReactModule.useCallback(function()
-					-- upvalues: UseStateResult2_2 (copy)
-					UseStateResult2_2(false)
-				end, {})
+				onPressedOutside = UseResult6
 			}, {
 				TooltipText = ReactModule.createElement(FoundationModule.Text, {
 					tag = "auto-xy text-wrap padding-small content-inverse-emphasis text-body-small",

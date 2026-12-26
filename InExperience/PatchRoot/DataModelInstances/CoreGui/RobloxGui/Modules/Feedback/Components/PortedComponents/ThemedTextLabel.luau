@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local Cryo = InGameMenuDependenciesModule.Cryo
@@ -8,7 +11,7 @@ local T = InGameMenuDependenciesModule.t
 local WithStyleFunction = UIBloxModule.Core.Style.withStyle
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local GlobalConfigModule = require(script.Parent.Parent.Parent.GlobalConfig)
-local config = {
+local HeadingLargeInfo = {
 	Title = "HeadingLarge",
 	Header1 = "HeadingSmall",
 	Header2 = "TitleLarge",
@@ -40,15 +43,14 @@ local StrictInterfaceResult = T.strictInterface({
 })
 
 return function(p1)
-	-- upvalues: GlobalConfigModule (copy), StrictInterfaceResult (copy), WithStyleFunction (copy), Cryo (copy), NormalizeFontFaceFunction (copy), config (copy), Roact (copy)
+	-- upvalues: GlobalConfigModule (copy), StrictInterfaceResult (copy), WithStyleFunction (copy), Cryo (copy), NormalizeFontFaceFunction (copy), HeadingLargeInfo (copy), Roact (copy)
 	if GlobalConfigModule.propValidation then
 		assert(StrictInterfaceResult(p1))
 	end
 	return WithStyleFunction(function(p2)
-		-- upvalues: p1 (copy), Cryo (upval), NormalizeFontFaceFunction (upval), config (upval), Roact (upval)
+		-- upvalues: p1 (copy), Cryo (upval), NormalizeFontFaceFunction (upval), HeadingLargeInfo (upval), Roact (upval)
 		local ThemeEntry = p2.Theme[p1.themeKey or "TextDefault"]
-		
-		return Roact.createElement("TextLabel", (Cryo.Dictionary.join({
+		local JoinResult = Cryo.Dictionary.join({
 			TextColor3 = ThemeEntry.Color,
 			TextTransparency = ThemeEntry.Transparency
 		}, p1, {
@@ -56,8 +58,10 @@ return function(p1)
 			fontKey = Cryo.None,
 			themeKey = Cryo.None,
 			Font = Cryo.None,
-			FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography[config[p1.fontKey or "Body"]].Font),
+			FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography[HeadingLargeInfo[p1.fontKey or "Body"]].Font),
 			TextSize = p2.Font[p1.fontKey or "Body"].RelativeSize * p2.Font.BaseSize
-		})))
+		})
+		
+		return Roact.createElement("TextLabel", JoinResult)
 	end)
 end

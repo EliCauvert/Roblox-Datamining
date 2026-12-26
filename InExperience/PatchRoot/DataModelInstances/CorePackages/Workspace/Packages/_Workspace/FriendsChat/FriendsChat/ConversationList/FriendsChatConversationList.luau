@@ -1,11 +1,15 @@
-﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 27.0ms ]]
+
+local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local ReactModule = require(Parent.React)
 local ReactIsModule = require(Parent.ReactIs)
 local ReactOtterModule = require(Parent.ReactOtter)
 local FoundationModule = require(Parent.Foundation)
+local LocalizationModule = require(Parent.Localization)
 local PromiseModule = require(Parent.Promise)
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local AppChatModule = require(Parent.AppChat)
 local UseConversationSearchModule = require(Parent.AppChat.useConversationSearch)
 local ChatPlacementContextModule = require(Parent.AppChat.ChatPlacementContext)
@@ -63,13 +67,13 @@ local FFlagFriendsChatScaleConversationRowHeightModule = require(FriendsChat.Fla
 local FFlagFriendsChatLandingTelemetryFieldsModule = require(FriendsChat.Flags.FFlagFriendsChatLandingTelemetryFields)
 local NoFFlagFriendsChatUseViewRecyclerConversationListModule = not FFlagFriendsChatUseViewRecyclerConversationListModule
 local FriendsChatConversationListScrollbarIdleHideMsRatio = game:DefineFastInt("FriendsChatConversationListScrollbarIdleHideMs", 1500) / 1000
-local config = {
+local Config = {
 	dampingRatio = 1,
 	frequency = 2,
 	restingVelocityLimit = 0.1,
 	restingPositionLimit = 0.1
 }
-local config1 = {
+local Config1 = {
 	NoFriends = "Feature.Chat.Text.NoFriends",
 	SearchPlaceholder = "CommonUI.Controls.Action.Search",
 	Loading = "Feature.Chat.Label.Loading",
@@ -77,24 +81,32 @@ local config1 = {
 	SomethingWentWrong = "CommonUI.Messages.Response.SomethingWentWrong"
 }
 
-local function _(p1, Transparency)
+local function getColorStyle(p1, Transparency)
 	return { Color3 = p1, Transparency = Transparency }
 end
 
-local _ = function(p1, p2)
+local function getTransparencyOrBindingValue(p1, p2)
 	-- upvalues: ReactIsModule (copy)
-	return if ReactIsModule.isBinding(p2) then p2:map(function(p3): number
-		-- upvalues: p1 (copy)
-		return p1 + p3 * (1 - p1)
-	end) else p2
+	if ReactIsModule.isBinding(p2) then
+		return p2:map(function(Alpha): number
+			-- upvalues: p1 (copy)
+			return p1 + Alpha * (1 - p1)
+		end)
+	else
+		return p2
+	end
 end
 
-local _ = function(p1, p2)
+local function getTextTransparency(p1, p2)
 	-- upvalues: ReactIsModule (copy)
-	return if ReactIsModule.isBinding(p1) then p1:map(function(p3): number
-		-- upvalues: p2 (copy)
-		return p2 + p3 * (1 - p2)
-	end) else p2
+	if ReactIsModule.isBinding(p1) then
+		return p1:map(function(Alpha): number
+			-- upvalues: p2 (copy)
+			return p2 + Alpha * (1 - p2)
+		end)
+	else
+		return p2
+	end
 end
 
 local function mergeTransparency(Transparency, List)
@@ -102,34 +114,38 @@ local function mergeTransparency(Transparency, List)
 	local List1 = {}
 	local Total: number = Transparency
 	
-	for _, value in List do
-		if ReactIsModule.isBinding(value) then
-			table.insert(List1, value)
+	for _, Value in List do
+		if ReactIsModule.isBinding(Value) then
+			table.insert(List1, Value)
 		else
-			Total += (value or 0) * (1 - Total)
+			Total += (Value or 0) * (1 - Total)
 		end
 	end
-	return if #List1 == 0 then Total else ReactModule.joinBindings(List1):map(function(List): number
-		-- upvalues: Total (ref)
-		local Total1: number = Total
-		
-		for _, value in List do
-			Total1 += value * (1 - Total1)
-		end
-		return Total1
-	end)
+	if #List1 == 0 then
+		return Total
+	else
+		return ReactModule.joinBindings(List1):map(function(List): number
+			-- upvalues: Total (ref)
+			local Total1: number = Total
+			
+			for _, Value in List do
+				Total1 += Value * (1 - Total1)
+			end
+			return Total1
+		end)
+	end
 end
 
-local _ = function(p1): string
+local function normalizeSearchText(p1): string
 	return string.lower(p1 or "")
 end
 
-local _ = function(p1, Pattern): boolean
-	return Pattern == "" or string.find(string.lower(p1 or ""), Pattern, 1, true) ~= nil
+local function containsSearchText(PreviewContent, Pattern): boolean --[[ Line: 182 | Recovered 2 calls inlined by the compiler ]]
+	return Pattern == "" or string.find(string.lower(PreviewContent or ""), Pattern, 1, true) ~= nil
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), FFlagFriendsChatScaleConversationRowHeightModule (copy), UseTextSizeOffsetFunction (copy), UseChatPlatformModule (copy), UseChatWindowSettingsModule (copy), ReactModule (copy), UseLocalizationFunction (copy), config1 (copy), UseInterpolatedClientSettingsModule (copy), ReactIsModule (copy), mergeTransparency (copy), GetConversationRowHeightModule (copy), UseChatInputBarSettingsModule (copy), LayoutConstantsModule (copy), FFlagExpChatTabShortcutNav (copy), FoundationModule (copy), UseConversationListFunction (copy), UseConversationListPaginationModule (copy), FFlagFriendsChatServerSideConversationSearchModule (copy), GetConversationTitleFunction (copy), UseConversationSearchModule (copy), FFlagAppChatSearchSendPlacementModule (copy), ChatPlacementContextModule (copy), FFlagAppChatSearchSessionTelemetryModule (copy), UseChatSearchResultsTelemetryModule (copy), ResolveListStateModule (copy), FFlagFriendsChatLandingTelemetryFieldsModule (copy), GetLandingEmptyStateTypeModule (copy), UseChatSearchSessionModule (copy), UseFriendsChatLandingTelemetryModule (copy), FFlagFriendsChatSuggestedUsersModule (copy), UseSuggestedUserItemsModule (copy), ConversationListTrailingItemsModule (copy), FFlagFriendsChatSuggestedUsersImpressionTelemetryModule (copy), UseSuggestedUsersImpressionTelemetryModule (copy), UseIsUnderFriendCountThresholdModule (copy), ShouldHideSearchBarModule (copy), SearchIntroducedConversationIdsModule (copy), RenderSuggestedUserModule (copy), UseChatWindowReportModule (copy), NoFFlagFriendsChatUseViewRecyclerConversationListModule (copy), ReactOtterModule (copy), FriendsChatConversationListScrollbarIdleHideMsRatio (copy), config (copy), FFlagFriendsChatConversationListFocusNav (copy), UseFocusConversationListModule (copy), ConversationRow (copy), PromiseModule (copy), FFlagFriendsChatUseViewRecyclerConversationListModule (copy), ConversationListViewRecycler (copy), FriendsChatConversationListScrollbarThickness (copy), BidirectionalFlatList (copy), FriendsChatConversationListWindowSize (copy), FriendsChatConversationListInitialNumToRender (copy), FriendsChatConversationListPaginationThresholdRows (copy), FriendsChatConversationListAutoscrollToTopThreshold (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), NormalizeFontFaceFunction (copy), Text (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagFriendsChatScaleConversationRowHeightModule (copy), UseTextSizeOffsetFunction (copy), UseChatPlatformModule (copy), UseChatWindowSettingsModule (copy), ReactModule (copy), UseLocalizationFunction (copy), Config1 (copy), UseInterpolatedClientSettingsModule (copy), ReactIsModule (copy), mergeTransparency (copy), GetConversationRowHeightModule (copy), UseChatInputBarSettingsModule (copy), LayoutConstantsModule (copy), FFlagExpChatTabShortcutNav (copy), FoundationModule (copy), UseConversationListFunction (copy), UseConversationListPaginationModule (copy), FFlagFriendsChatServerSideConversationSearchModule (copy), GetConversationTitleFunction (copy), UseConversationSearchModule (copy), FFlagAppChatSearchSendPlacementModule (copy), ChatPlacementContextModule (copy), FFlagAppChatSearchSessionTelemetryModule (copy), UseChatSearchResultsTelemetryModule (copy), ResolveListStateModule (copy), FFlagFriendsChatLandingTelemetryFieldsModule (copy), GetLandingEmptyStateTypeModule (copy), UseChatSearchSessionModule (copy), UseFriendsChatLandingTelemetryModule (copy), FFlagFriendsChatSuggestedUsersModule (copy), UseSuggestedUserItemsModule (copy), ConversationListTrailingItemsModule (copy), FFlagFriendsChatSuggestedUsersImpressionTelemetryModule (copy), UseSuggestedUsersImpressionTelemetryModule (copy), UseIsUnderFriendCountThresholdModule (copy), ShouldHideSearchBarModule (copy), SearchIntroducedConversationIdsModule (copy), RenderSuggestedUserModule (copy), UseChatWindowReportModule (copy), NoFFlagFriendsChatUseViewRecyclerConversationListModule (copy), ReactOtterModule (copy), FriendsChatConversationListScrollbarIdleHideMsRatio (copy), Config (copy), FFlagFriendsChatConversationListFocusNav (copy), UseFocusConversationListModule (copy), ConversationRow (copy), PromiseModule (copy), FFlagFriendsChatUseViewRecyclerConversationListModule (copy), ConversationListViewRecycler (copy), FriendsChatConversationListScrollbarThickness (copy), BidirectionalFlatList (copy), FriendsChatConversationListWindowSize (copy), FriendsChatConversationListInitialNumToRender (copy), FriendsChatConversationListPaginationThresholdRows (copy), FriendsChatConversationListAutoscrollToTopThreshold (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), NormalizeFontFaceFunction (copy), Text (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy), containsSearchText (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseTextSizeOffsetResult = if FFlagFriendsChatScaleConversationRowHeightModule then UseTextSizeOffsetFunction() else nil
 	local GetTransparencyStoreFunction = UseChatPlatformModule().getTransparencyStore
@@ -142,7 +158,7 @@ return ReactModule.memo(function(Frame)
 		}
 	end, { UseChatWindowSettingsModuleResult })
 	local ChatWindowSettings = Frame.chatWindowSettings or UseMemoResult
-	local UseLocalizationResult = UseLocalizationFunction(config1)
+	local UseLocalizationResult = UseLocalizationFunction(Config1)
 	local UseInterpolatedClientSettingsModuleResult = UseInterpolatedClientSettingsModule(ChatWindowSettings)
 	local BackgroundTransparency = UseInterpolatedClientSettingsModuleResult.BackgroundTransparency
 	local BackgroundColor3 = UseInterpolatedClientSettingsModuleResult.BackgroundColor3 or ChatWindowSettings.BackgroundColor3
@@ -152,10 +168,10 @@ return ReactModule.memo(function(Frame)
 	if Frame.transparencyValue == nil then
 		MapResult = 0
 	elseif ReactIsModule.isBinding(TransparencyValue) then
-		local v1 = 0
-		MapResult = TransparencyValue:map(function(p1): number
-			-- upvalues: v1 (copy)
-			return v1 + p1 * (1 - v1)
+		local A = 0
+		MapResult = TransparencyValue:map(function(Alpha): number
+			-- upvalues: A (copy)
+			return A + Alpha * (1 - A)
 		end)
 	else
 		MapResult = TransparencyValue
@@ -177,34 +193,34 @@ return ReactModule.memo(function(Frame)
 	local ListStatus = UseConversationListResult.listStatus
 	local Items = UseConversationListResult.items
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: FFlagFriendsChatServerSideConversationSearchModule (upval), Items (copy), UseStateResult (copy), GetConversationTitleFunction (upval)
+		-- upvalues: FFlagFriendsChatServerSideConversationSearchModule (upval), Items (copy), UseStateResult (copy), GetConversationTitleFunction (upval), containsSearchText (upval)
 		if FFlagFriendsChatServerSideConversationSearchModule then
 			return Items
 		end
 		local Lowered = string.lower(UseStateResult or "")
 		local List = {}
 		
-		for _, item in Items do
-			local ConversationTitle = GetConversationTitleFunction(item) or (item.title or item.titleForViewer)
-			local PreviewContent = item.previewContent
+		for _, Item in Items do
+			local ConversationTitle = GetConversationTitleFunction(Item) or (Item.title or Item.titleForViewer)
+			local PreviewContent = Item.previewContent
 			
-			if Lowered == "" or string.find(string.lower(ConversationTitle or ""), Lowered, 1, true) ~= nil or (Lowered == "" or string.find(string.lower(PreviewContent or ""), Lowered, 1, true) ~= nil) then
-				table.insert(List, item)
+			if containsSearchText(ConversationTitle, Lowered) or containsSearchText(PreviewContent, Lowered) then
+				table.insert(List, Item)
 			end
 		end
 		return List
 	end, { Items, UseStateResult })
-	local v2 = nil
+	local v1 = nil
 	
 	if FFlagFriendsChatServerSideConversationSearchModule then
 		local UseConversationSearchModuleResult = UseConversationSearchModule(UseStateResult, IsVisible, if FFlagAppChatSearchSendPlacementModule then ChatPlacementContextModule.Enum.InExperienceFriendsTab else nil)
-		v2 = UseConversationSearchModuleResult
+		v1 = UseConversationSearchModuleResult
 		
 		if FFlagAppChatSearchSessionTelemetryModule then
 			UseChatSearchResultsTelemetryModule(UseConversationSearchModuleResult)
 		end
 	end
-	local v3 = if v2 == nil or not v2.isActive then nil else v2
+	local v2 = if v1 == nil or not v1.isActive then nil else v1
 	local ResolveListStateModuleResult = ResolveListStateModule({
 		items = if FFlagFriendsChatServerSideConversationSearchModule then Items else UseMemoResult1,
 		totalCount = #Items,
@@ -214,11 +230,11 @@ return ReactModule.memo(function(Frame)
 		isFetchingNextPage = ListStatus.isFetchingNextPage == true,
 		oldestConversationIsFetched = ListStatus.oldestConversationIsFetched == true or ListStatus.isExhausted == true,
 		loadNext = UseConversationListPaginationModuleResult.loadNext
-	}, v3)
+	}, v2)
 	local Items1 = ResolveListStateModuleResult.items
 	local ShouldOfferRetry = ResolveListStateModuleResult.shouldOfferRetry
 	local IsNotUseStateResultMatch = UseStateResult ~= ""
-	local IsNotUseStateResultMatch1: boolean = if FFlagFriendsChatServerSideConversationSearchModule then v3 ~= nil else IsNotUseStateResultMatch
+	local IsNotUseStateResultMatch1: boolean = if FFlagFriendsChatServerSideConversationSearchModule then v2 ~= nil else IsNotUseStateResultMatch
 	local LandingEmptyStateTypeModule = if FFlagFriendsChatLandingTelemetryFieldsModule then GetLandingEmptyStateTypeModule(ResolveListStateModuleResult, IsNotUseStateResultMatch) else nil
 	
 	if FFlagAppChatSearchSessionTelemetryModule then
@@ -230,17 +246,17 @@ return ReactModule.memo(function(Frame)
 		isFiltered = IsNotUseStateResultMatch1,
 		emptyStateType = LandingEmptyStateTypeModule
 	})
-	local config2 = {
+	local Data = {
 		searchPlaceholder = UseLocalizationResult.SearchPlaceholder,
 		loadingConversations = UseLocalizationResult.Loading,
 		loadConversationsError = UseLocalizationResult.SomethingWentWrong,
 		noLoadedConversationsFound = UseLocalizationResult.NoChatFound,
 		noFriends = UseLocalizationResult.NoFriends
 	}
-	local LoadingConversations = if ResolveListStateModuleResult.isInitialLoading then config2.loadingConversations elseif ResolveListStateModuleResult.shouldShowBlockingError then config2.loadConversationsError elseif ResolveListStateModuleResult.shouldShowEmptyState then if ResolveListStateModuleResult.hasNoFriends then if FFlagFriendsChatSuggestedUsersModule then nil else config2.noFriends else config2.noLoadedConversationsFound else nil
+	local LoadingConversations = if ResolveListStateModuleResult.isInitialLoading then Data.loadingConversations elseif ResolveListStateModuleResult.shouldShowBlockingError then Data.loadConversationsError elseif ResolveListStateModuleResult.shouldShowEmptyState then if ResolveListStateModuleResult.hasNoFriends then if FFlagFriendsChatSuggestedUsersModule then nil else Data.noFriends else Data.noLoadedConversationsFound else nil
 	local UseMemoResult2 = nil
 	local HasNewFriend = nil
-	local v4 = nil
+	local v3 = nil
 	
 	if FFlagFriendsChatSuggestedUsersModule then
 		local UseSuggestedUserItemsModuleResult = UseSuggestedUserItemsModule({
@@ -256,17 +272,17 @@ return ReactModule.memo(function(Frame)
 			elseif LoadingConversations == nil then
 				return Items2
 			else
-				local list = {
+				local List = {
 					ConversationListTrailingItemsModule.statusText("listStatus", LoadingConversations)
 				}
-				table.move(Items2, 1, #Items2, 2, list)
+				table.move(Items2, 1, #Items2, 2, List)
 				
-				return list
+				return List
 			end
 		end, { Items2, LoadingConversations, ShouldOfferRetry })
 		
 		if FFlagFriendsChatSuggestedUsersImpressionTelemetryModule then
-			v4 = UseSuggestedUsersImpressionTelemetryModule(UseMemoResult2)
+			v3 = UseSuggestedUsersImpressionTelemetryModule(UseMemoResult2)
 		end
 	end
 	local HasLoadingConversations: boolean = UseMemoResult2 ~= nil and LoadingConversations ~= nil
@@ -291,9 +307,9 @@ return ReactModule.memo(function(Frame)
 		Frame.onConversationActivated(p1.id)
 	end, { Frame.onConversationActivated })
 	local UseResult1 = if FFlagFriendsChatSuggestedUsersModule then ReactModule.useCallback(function(p1)
-		-- upvalues: RenderSuggestedUserModule (upval), Frame (copy), v4 (ref)
-		return RenderSuggestedUserModule(p1, Frame.onConversationActivated, v4)
-	end, { Frame.onConversationActivated, v4 }) else nil
+		-- upvalues: RenderSuggestedUserModule (upval), Frame (copy), v3 (ref)
+		return RenderSuggestedUserModule(p1, Frame.onConversationActivated, v3)
+	end, { Frame.onConversationActivated, v3 }) else nil
 	local UseChatWindowReportModuleResult = UseChatWindowReportModule(Frame.onAbsoluteSizeChanged)
 	local UseChatWindowReportModuleResult1 = UseChatWindowReportModule(Frame.onAbsolutePositionChanged)
 	local UseResult2 = ReactModule.useCallback(function()
@@ -322,24 +338,24 @@ return ReactModule.memo(function(Frame)
 			GetTransparencyStoreFunction(false).clearTextboxFocus()
 		end
 	end, { GetTransparencyStoreFunction })
-	local v5 = nil
+	local v4 = nil
 	local Callback1 = nil
 	
 	if NoFFlagFriendsChatUseViewRecyclerConversationListModule then
 		local UseRefResult1 = ReactModule.useRef(nil)
 		local UseAnimatedBindingResult2 = nil
-		v5, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(1)
+		v4, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(1)
 		Callback1 = ReactModule.useCallback(function()
-			-- upvalues: UseRefResult1 (copy), UseAnimatedBindingResult2 (ref), ReactOtterModule (upval), FriendsChatConversationListScrollbarIdleHideMsRatio (upval), config (upval)
+			-- upvalues: UseRefResult1 (copy), UseAnimatedBindingResult2 (ref), ReactOtterModule (upval), FriendsChatConversationListScrollbarIdleHideMsRatio (upval), Config (upval)
 			if UseRefResult1.current ~= nil then
 				pcall(task.cancel, UseRefResult1.current)
 				UseRefResult1.current = nil
 			end
 			UseAnimatedBindingResult2(ReactOtterModule.instant(0))
 			UseRefResult1.current = task.delay(FriendsChatConversationListScrollbarIdleHideMsRatio, function()
-				-- upvalues: UseRefResult1 (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), config (upval)
+				-- upvalues: UseRefResult1 (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), Config (upval)
 				UseRefResult1.current = nil
-				UseAnimatedBindingResult2((ReactOtterModule.spring(1, config)))
+				UseAnimatedBindingResult2((ReactOtterModule.spring(1, Config)))
 			end)
 		end, { UseAnimatedBindingResult2 })
 		ReactModule.useEffect(function()
@@ -412,22 +428,80 @@ return ReactModule.memo(function(Frame)
 		
 		return PromiseModule.resolve()
 	end, { UseResult7 })
-	local UseResult10 = ReactModule.useCallback(function()
+	local UseResult10 = ReactModule.useCallback(function(p1)
+		-- upvalues: UseStateResult2 (copy)
+		UseStateResult2(p1.Text)
+	end, {})
+	local UseResult11 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2("")
 	end, {})
 	local IsLoadingNextPage = ResolveListStateModuleResult.isLoadingNextPage
 	local OldestConversationIsFetched = ResolveListStateModuleResult.oldestConversationIsFetched
 	local ListKey = if FFlagFriendsChatServerSideConversationSearchModule then ResolveListStateModuleResult.listKey else nil
+	local Element = if FFlagFriendsChatUseViewRecyclerConversationListModule then ReactModule.createElement(ConversationListViewRecycler, {
+		isWideMode = false,
+		showScrollbarOnScroll = true,
+		showHeaderEntries = false,
+		shouldLogHeaderEntryExposures = false,
+		shouldLogPerfExposure = false,
+		key = ListKey,
+		Size = UDim2.fromScale(1, 1),
+		entryHeight = ConversationRowHeightModule,
+		itemList = Items1,
+		loadNext = UseResult7,
+		isLoadingNext = IsLoadingNextPage,
+		oldestConversationIsFetched = OldestConversationIsFetched,
+		scrollbarThickness = FriendsChatConversationListScrollbarThickness,
+		onScrollUpdate = UseResult4,
+		rowProps = { showBackground = false, localUserId = Frame.localUserId },
+		localUserId = Frame.localUserId,
+		handleRef = UseFocusConversationListModuleResult3,
+		onActivated = UseResult,
+		fireConversationClickedEvent = UseFriendsChatLandingTelemetryModuleResult.fireConversationClickedEvent,
+		fireConversationImpressionEvent = UseFriendsChatLandingTelemetryModuleResult.fireConversationImpressionEvent,
+		trailingItems = UseMemoResult2,
+		renderSuggestedUser = UseResult1,
+		holdScrollPositionOnChange = HasNewFriend
+	}) else ReactModule.createElement(BidirectionalFlatList, {
+		enableAutoscrollToTop = true,
+		key = ListKey,
+		data = Items1,
+		renderItem = UseResult5,
+		getItemLayout = UseResult6,
+		keyExtractor = function(p1): string
+			return (tostring(p1.id))
+		end,
+		compareItemData = function(p1, p2): boolean
+			return p1.id == p2.id
+		end,
+		style = {
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			Selectable = false,
+			ScrollBarImageTransparency = if NoFFlagFriendsChatUseViewRecyclerConversationListModule then v4 else nil,
+			ScrollBarThickness = FriendsChatConversationListScrollbarThickness
+		},
+		contentContainerStyle = { BackgroundTransparency = 1, BorderSizePixel = 0 },
+		windowSize = FriendsChatConversationListWindowSize,
+		initialNumToRender = FriendsChatConversationListInitialNumToRender,
+		onScroll = UseResult4,
+		onContentSizeChange = UseResult8,
+		onEndReached = UseResult9,
+		onEndReachedThreshold = ConversationRowHeightModule * FriendsChatConversationListPaginationThresholdRows,
+		AutomaticCanvasSize = Enum.AutomaticSize.XY,
+		CanvasSize = UDim2.fromScale(0, 0),
+		autoscrollToTopThreshold = FriendsChatConversationListAutoscrollToTopThreshold
+	})
 	local CreateElementFunction2 = ReactModule.createElement
-	local v6 = "Frame"
-	local config3 = {
+	local Str = "Frame"
+	local Map = {
 		Name = "chatWindow",
 		Active = true,
 		BackgroundColor3 = BackgroundColor3,
-		BackgroundTransparency = if ReactIsModule.isBinding(TransparencyValue) then TransparencyValue:map(function(p1): number
+		BackgroundTransparency = if ReactIsModule.isBinding(TransparencyValue) then TransparencyValue:map(function(Alpha): number
 			-- upvalues: BackgroundTransparency (copy)
-			return BackgroundTransparency + p1 * (1 - BackgroundTransparency)
+			return BackgroundTransparency + Alpha * (1 - BackgroundTransparency)
 		end) else TransparencyValue,
 		BorderSizePixel = 0,
 		ClipsDescendants = true,
@@ -440,7 +514,7 @@ return ReactModule.memo(function(Frame)
 		[ReactModule.Event.MouseEnter] = Frame.onHovered,
 		[ReactModule.Event.MouseLeave] = Frame.onUnhovered
 	}
-	local config4 = {
+	local Data1 = {
 		bottomCorner = ReactModule.createElement("UICorner", {
 			BottomLeftRadius = UDim.new(0, LayoutConstantsModule.PanelBottomCornerRadius),
 			BottomRightRadius = UDim.new(0, LayoutConstantsModule.PanelBottomCornerRadius),
@@ -498,7 +572,7 @@ return ReactModule.memo(function(Frame)
 						LineHeight = UseTokensResult.Typography.BodySmall.LineHeight,
 						LayoutOrder = 2,
 						PlaceholderColor3 = UseTokensResult.Color.Content.Muted.Color3,
-						PlaceholderText = config2.searchPlaceholder,
+						PlaceholderText = Data.searchPlaceholder,
 						Size = UDim2.new(0, 0, 1, 0),
 						Text = UseStateResult,
 						TextColor3 = UseTokensResult.Color.Content.Emphasis.Color3,
@@ -508,10 +582,7 @@ return ReactModule.memo(function(Frame)
 						TextYAlignment = Enum.TextYAlignment.Center,
 						[ReactModule.Event.Focused] = UseResult2,
 						[ReactModule.Event.FocusLost] = UseResult3,
-						[ReactModule.Change.Text] = ReactModule.useCallback(function(p1)
-							-- upvalues: UseStateResult2 (copy)
-							UseStateResult2(p1.Text)
-						end, {})
+						[ReactModule.Change.Text] = UseResult10
 					}, {
 						Flex = ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill })
 					}),
@@ -519,7 +590,7 @@ return ReactModule.memo(function(Frame)
 						Name = "FriendsChatConversationListSearchClear",
 						LayoutOrder = 3,
 						tag = "auto-xy",
-						onActivated = UseResult10
+						onActivated = UseResult11
 					}, {
 						Icon = ReactModule.createElement(Icon, {
 							name = IconName.CircleX,
@@ -535,23 +606,23 @@ return ReactModule.memo(function(Frame)
 		})
 	}
 	local CreateElementFunction1 = ReactModule.createElement
-	local config5 = {
+	local ListAreaInfo = {
 		Name = "ListArea",
 		BorderSizePixel = 0,
 		LayoutOrder = 2,
 		Size = UDim2.new(1, 0, 1, if ShouldHideSearchBarModule1 then 0 else -Size1200)
 	}
-	local t = {}
+	local T = {}
 	local CreateElementFunction = ReactModule.createElement
-	local v7 = "CanvasGroup"
-	local config6 = {
+	local Str1 = "CanvasGroup"
+	local Properties = {
 		Name = "ListContent",
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		GroupTransparency = MapResult,
 		Size = UDim2.fromScale(1, 1)
 	}
-	local config7 = {
+	local Data2 = {
 		ListWrapper = ReactModule.createElement("Frame", {
 			Name = "FriendsChatConversationListWrapper",
 			BackgroundTransparency = 1,
@@ -559,70 +630,15 @@ return ReactModule.memo(function(Frame)
 			LayoutOrder = 1,
 			Size = UDim2.fromScale(1, 1),
 			ref = UseRefResult
-		}, {
-			List = if FFlagFriendsChatUseViewRecyclerConversationListModule then ReactModule.createElement(ConversationListViewRecycler, {
-				isWideMode = false,
-				showScrollbarOnScroll = true,
-				showHeaderEntries = false,
-				shouldLogHeaderEntryExposures = false,
-				shouldLogPerfExposure = false,
-				key = ListKey,
-				Size = UDim2.fromScale(1, 1),
-				entryHeight = ConversationRowHeightModule,
-				itemList = Items1,
-				loadNext = UseResult7,
-				isLoadingNext = IsLoadingNextPage,
-				oldestConversationIsFetched = OldestConversationIsFetched,
-				scrollbarThickness = FriendsChatConversationListScrollbarThickness,
-				onScrollUpdate = UseResult4,
-				rowProps = { showBackground = false, localUserId = Frame.localUserId },
-				localUserId = Frame.localUserId,
-				handleRef = UseFocusConversationListModuleResult3,
-				onActivated = UseResult,
-				fireConversationClickedEvent = UseFriendsChatLandingTelemetryModuleResult.fireConversationClickedEvent,
-				fireConversationImpressionEvent = UseFriendsChatLandingTelemetryModuleResult.fireConversationImpressionEvent,
-				trailingItems = UseMemoResult2,
-				renderSuggestedUser = UseResult1,
-				holdScrollPositionOnChange = HasNewFriend
-			}) else ReactModule.createElement(BidirectionalFlatList, {
-				enableAutoscrollToTop = true,
-				key = ListKey,
-				data = Items1,
-				renderItem = UseResult5,
-				getItemLayout = UseResult6,
-				keyExtractor = function(p1): string
-					return (tostring(p1.id))
-				end,
-				compareItemData = function(p1, p2): boolean
-					return p1.id == p2.id
-				end,
-				style = {
-					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-					Selectable = false,
-					ScrollBarImageTransparency = if NoFFlagFriendsChatUseViewRecyclerConversationListModule then v5 else nil,
-					ScrollBarThickness = FriendsChatConversationListScrollbarThickness
-				},
-				contentContainerStyle = { BackgroundTransparency = 1, BorderSizePixel = 0 },
-				windowSize = FriendsChatConversationListWindowSize,
-				initialNumToRender = FriendsChatConversationListInitialNumToRender,
-				onScroll = UseResult4,
-				onContentSizeChange = UseResult8,
-				onEndReached = UseResult9,
-				onEndReachedThreshold = ConversationRowHeightModule * FriendsChatConversationListPaginationThresholdRows,
-				AutomaticCanvasSize = Enum.AutomaticSize.XY,
-				CanvasSize = UDim2.fromScale(0, 0),
-				autoscrollToTopThreshold = FriendsChatConversationListAutoscrollToTopThreshold
-			})
-		})
+		}, { List = Element })
 	}
-	local Element = nil
+	local Element1 = nil
 	
 	if LoadingConversations == nil or HasLoadingConversations then
-		Element = nil
+		Element1 = nil
 	else
 		local Transparency = UseTokensResult.Color.Content.Default.Transparency
-		Element = ReactModule.createElement(View, {
+		Element1 = ReactModule.createElement(View, {
 			tag = "col align-x-center align-y-center gap-small size-full padding-large",
 			BorderSizePixel = 0,
 			LayoutOrder = 2
@@ -632,9 +648,9 @@ return ReactModule.memo(function(Frame)
 				Text = LoadingConversations,
 				textStyle = {
 					Color3 = UseTokensResult.Color.Content.Default.Color3,
-					Transparency = if ReactIsModule.isBinding(TextTransparency) then TextTransparency:map(function(p1): number
+					Transparency = if ReactIsModule.isBinding(TextTransparency) then TextTransparency:map(function(Alpha): number
 						-- upvalues: Transparency (copy)
-						return Transparency + p1 * (1 - Transparency)
+						return Transparency + Alpha * (1 - Transparency)
 					end) else Transparency
 				}
 			}),
@@ -646,9 +662,9 @@ return ReactModule.memo(function(Frame)
 			}) or nil
 		}) or nil
 	end
-	config7.Status = Element
-	t.ListContent = CreateElementFunction(v7, config6, config7)
-	config4.ListArea = CreateElementFunction1(View, config5, t)
+	Data2.Status = Element1
+	T.ListContent = CreateElementFunction(Str1, Properties, Data2)
+	Data1.ListArea = CreateElementFunction1(View, ListAreaInfo, T)
 	
-	return (CreateElementFunction2(v6, config3, config4))
+	return (CreateElementFunction2(Str, Map, Data1))
 end)

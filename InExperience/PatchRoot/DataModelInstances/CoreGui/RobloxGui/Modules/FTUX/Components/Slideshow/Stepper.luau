@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local LuauPolyfillModule = require(CorePackages.Packages.LuauPolyfill)
 
@@ -7,10 +10,10 @@ return function(p1)
 	local NumberOfSteps = p1.numberOfSteps
 	local LayoutOrder = p1.layoutOrder
 	local NumberActivated = p1.numberActivated
-	local t = {}
+	local T = {}
 	
 	for i = 1, NumberOfSteps do
-		t[i] = i
+		T[i] = i
 	end
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -23,7 +26,7 @@ return function(p1)
 		HorizontalAlignment = Enum.HorizontalAlignment.Center,
 		VerticalAlignment = Enum.VerticalAlignment.Center,
 		SortOrder = Enum.SortOrder.LayoutOrder
-	}), (LuauPolyfillModule.Array.map(t, function(_, LayoutOrder)
+	}), (LuauPolyfillModule.Array.map(T, function(_, LayoutOrder)
 		-- upvalues: ReactModule (upval), NumberActivated (copy), NumberOfSteps (copy)
 		return ReactModule.createElement("Frame", {
 			LayoutOrder = LayoutOrder,

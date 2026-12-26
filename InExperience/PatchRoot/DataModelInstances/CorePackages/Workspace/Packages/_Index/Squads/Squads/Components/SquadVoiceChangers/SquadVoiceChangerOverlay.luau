@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local FFlagSquadsEnableFoundationTestIdsModule = require(Squads.Flags.FFlagSquadsEnableFoundationTestIds)
 local DependenciesModule = require(Squads.dependencies)
@@ -7,14 +10,14 @@ local FoundationModule = require(Parent.Foundation)
 local CryoModule = require(Parent.Cryo)
 local UseNavigationFunction = DependenciesModule.useNavigation
 local SquadVoiceChangersModule = require(script.Parent.SquadVoiceChangers)
-local config = {
+local Flags = {
 	fillListWithExtraVoicePacks = false,
 	enableTestingTheme = false
 }
 
 function SquadVoiceChangerOverlay(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseNavigationFunction (copy), ReactModule (copy), FoundationModule (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), SquadVoiceChangersModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Flags (copy), UseNavigationFunction (copy), ReactModule (copy), FoundationModule (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), SquadVoiceChangersModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Flags, p1)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseNavigationResult (copy)

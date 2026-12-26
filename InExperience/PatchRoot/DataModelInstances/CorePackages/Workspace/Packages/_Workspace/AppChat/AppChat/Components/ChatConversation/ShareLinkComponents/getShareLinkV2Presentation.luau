@@ -1,9 +1,13 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
+local DataHydrationModule = require(AppChat.Parent.DataHydration)
 local ShareLinkClassificationModule = require(AppChat.Components.ChatConversation.Utils.RobloxUrlUtils.ShareLinkClassification)
 local ShareLinkV2PresentationModule = require(script.Parent.ShareLinkV2Presentation)
 local IsAssetCardClassificationModule = require(script.Parent.isAssetCardClassification)
 local FFlagAppChatMomentShareCardModule = require(AppChat.Flags.FFlagAppChatMomentShareCard)
-local DataStatus = require(AppChat.Parent.DataHydration).DataStatus
+local DataStatus = DataHydrationModule.DataStatus
 
 return function(p1, NotReady)
 	-- upvalues: DataStatus (copy), ShareLinkV2PresentationModule (copy), FFlagAppChatMomentShareCardModule (copy), ShareLinkClassificationModule (copy), IsAssetCardClassificationModule (copy)

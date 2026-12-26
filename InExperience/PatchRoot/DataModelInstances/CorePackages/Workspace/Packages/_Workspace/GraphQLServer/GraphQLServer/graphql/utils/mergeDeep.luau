@@ -1,33 +1,36 @@
-﻿local LuauPolyfillModule = require(script:FindFirstAncestor("GraphQLServer").Parent.LuauPolyfill)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local LuauPolyfillModule = require(script:FindFirstAncestor("GraphQLServer").Parent.LuauPolyfill)
 local Object = LuauPolyfillModule.Object
 local Array = LuauPolyfillModule.Array
 
-local function _(p1): boolean
+local function isObject(p1): boolean --[[ Line: 9 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: Array (copy)
 	return typeof(p1) == "table" and not (Array.isArray(p1) and #p1 > 0)
 end
 
 local function mergeDeep(Entry, p1)
-	-- upvalues: Array (copy), Object (copy), mergeDeep (copy)
+	-- upvalues: Array (copy), Object (copy), mergeDeep (copy), isObject (copy)
 	local Entry1 = Entry[1] or {}
-	local t = {}
+	local T = {}
 	
-	for _, value in Entry do
-		if typeof(Entry1) == "table" and not (Array.isArray(Entry1) and #Entry1 > 0) and (typeof(value) == "table" and not (Array.isArray(value) and #value > 0)) then
-			for i, value1 in value do
-				if type(value1) ~= "table" then
-					Object.assign(t, { [i] = value1 })
+	for _, Value in Entry do
+		if isObject(Entry1) and isObject(Value) then
+			for i, Value1 in Value do
+				if type(Value1) ~= "table" then
+					Object.assign(T, { [i] = Value1 })
 					continue
 				end
-				if t[i] == nil then
-					Object.assign(t, { [i] = value1 })
+				if T[i] == nil then
+					Object.assign(T, { [i] = Value1 })
 				else
-					t[i] = mergeDeep({ t[i], value1 }, p1)
+					T[i] = mergeDeep({ T[i], Value1 }, p1)
 				end
 			end
 		end
 	end
-	return t
+	return T
 end
 
 return mergeDeep

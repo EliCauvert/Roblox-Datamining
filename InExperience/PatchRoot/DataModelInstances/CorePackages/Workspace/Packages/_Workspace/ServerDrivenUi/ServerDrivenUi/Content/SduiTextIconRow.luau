@@ -1,13 +1,17 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
+local UIBloxModule = require(Parent.UIBlox)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
-local ImageSetLabel = require(Parent.UIBlox).Core.ImageSet.ImageSetLabel
+local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local CheckAndFormatPossibleLinkFunction = require(Parent.CollectionViews).checkAndFormatPossibleLink
 local TextSizeModule = require(Parent.TextSize)
-local config = {
+local Config = {
 	anchorPoint = "AnchorPoint",
 	automaticSize = "AutomaticSize",
 	backgroundColor3 = "BackgroundColor3",
@@ -25,16 +29,16 @@ local config = {
 }
 
 local function applyOverrides(p1, IconOverrides)
-	-- upvalues: config (copy), CryoModule (copy)
+	-- upvalues: Config (copy), CryoModule (copy)
 	if IconOverrides == nil then
 		return p1
 	end
-	local t = {}
+	local T = {}
 	
-	for i, iconOverride in IconOverrides do
-		t[config[i] or i] = iconOverride
+	for i, IconOverride in IconOverrides do
+		T[Config[i] or i] = IconOverride
 	end
-	return CryoModule.Dictionary.join(p1, t)
+	return CryoModule.Dictionary.join(p1, T)
 end
 
 return ReactModule.memo(function(p2)
@@ -50,8 +54,8 @@ return ReactModule.memo(function(p2)
 	local UseTokensResult = UseTokensFunction()
 	local FontStyle = p2.fontStyle or UseTokensResult.Typography.HeadingSmall
 	local TextColor = p2.textColor or UseTokensResult.Color.Content.Emphasis.Color3
-	local Ceiled = math.ceil(FontStyle.LineHeight * FontStyle.FontSize + TextSizeOffset)
-	local _UDim2: UDim2 = if p2.iconWidth then UDim2.new(0, p2.iconWidth, 0, p2.iconWidth) else UDim2.new(0, Ceiled, 0, Ceiled)
+	local CeiledLineHeight = math.ceil(FontStyle.LineHeight * FontStyle.FontSize + TextSizeOffset)
+	local _UDim2: UDim2 = if p2.iconWidth then UDim2.new(0, p2.iconWidth, 0, p2.iconWidth) else UDim2.new(0, CeiledLineHeight, 0, CeiledLineHeight)
 	local IconColor = p2.iconColor or TextColor
 	local HasOnActivated = p2.onActivated ~= nil
 	local CheckAndFormatPossibleLinkResult, CheckAndFormatPossibleLinkResult2 = CheckAndFormatPossibleLinkFunction(p2.text)
@@ -60,7 +64,7 @@ return ReactModule.memo(function(p2)
 		Position = Position,
 		AnchorPoint = AnchorPoint,
 		AutomaticSize = AutomaticSize,
-		Size = Size or UDim2.new(1, 0, 0, Ceiled),
+		Size = Size or UDim2.new(1, 0, 0, CeiledLineHeight),
 		BackgroundTransparency = p2.backgroundStyle and p2.backgroundStyle.Transparency or 1,
 		BackgroundColor3 = p2.backgroundStyle and p2.backgroundStyle.Color3 or nil,
 		BorderSizePixel = 0,
@@ -86,7 +90,7 @@ return ReactModule.memo(function(p2)
 			BackgroundTransparency = 1,
 			Text = CheckAndFormatPossibleLinkResult2 or "",
 			AutomaticSize = Enum.AutomaticSize.X,
-			Size = Size or UDim2.new(0, 0, 0, Ceiled),
+			Size = Size or UDim2.new(0, 0, 0, CeiledLineHeight),
 			FontFace = NormalizeFontFaceFunction(FontStyle.Font),
 			TextSize = FontStyle.FontSize,
 			TextTransparency = 0,

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local GetTrustedFriendActionModule = require(script.Parent.getTrustedFriendAction)
@@ -15,8 +18,8 @@ return function(p1)
 	})
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_1 (copy)
-		UseStateResult2_1(function(p2: number): number
-			return p2 + 1
+		UseStateResult2_1(function(A: number): number
+			return A + 1
 		end)
 	end, {})
 	ReactModule.useEffect(function()

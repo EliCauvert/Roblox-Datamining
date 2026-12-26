@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ComponentsModule = require(Parent.DictationCore.Components)
@@ -14,7 +17,8 @@ local EasingStyle = { 0.37, 0, 0.63, 1 }
 
 local function useSecondsLeft(CountdownSeconds)
 	-- upvalues: ReactModule (copy)
-	local UseStateResult, UseStateResult2 = ReactModule.useState(if CountdownSeconds == nil then nil else CountdownSeconds:getValue())
+	local Value = if CountdownSeconds == nil then nil else CountdownSeconds:getValue()
+	local UseStateResult, UseStateResult2 = ReactModule.useState(Value)
 	ReactModule.useEffect(function()
 		-- upvalues: CountdownSeconds (copy), UseStateResult2 (copy), ReactModule (upval)
 		if CountdownSeconds == nil then
@@ -31,37 +35,37 @@ local function useSecondsLeft(CountdownSeconds)
 	return UseStateResult
 end
 
-local function usePulse(p1)
+local function usePulse(Enabled)
 	-- upvalues: ReactOtterModule (copy), ReactModule (copy), EasingStyle (copy)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), EasingStyle (upval)
-		if not p1 then
+		-- upvalues: Enabled (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), EasingStyle (upval)
+		if not Enabled then
 			UseAnimatedBindingResult2((ReactOtterModule.instant(0)))
 			
 			return nil
 		end
-		local config = { duration = 0.5, easingStyle = EasingStyle }
-		local List = {}
+		local Data = { duration = 0.5, easingStyle = EasingStyle }
+		local DelayedThreads = {}
 		
 		for i = 0, 2 do
 			local Delay = i * 1
-			table.insert(List, task.delay(Delay, function()
-				-- upvalues: UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), config (copy)
-				UseAnimatedBindingResult2((ReactOtterModule.ease(1, config)))
+			table.insert(DelayedThreads, task.delay(Delay, function()
+				-- upvalues: UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), Data (copy)
+				UseAnimatedBindingResult2((ReactOtterModule.ease(1, Data)))
 			end))
-			table.insert(List, task.delay(Delay + 0.5, function()
-				-- upvalues: UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), config (copy)
-				UseAnimatedBindingResult2((ReactOtterModule.ease(0, config)))
+			table.insert(DelayedThreads, task.delay(Delay + 0.5, function()
+				-- upvalues: UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), Data (copy)
+				UseAnimatedBindingResult2((ReactOtterModule.ease(0, Data)))
 			end))
 		end
 		return function()
-			-- upvalues: List (copy)
-			for _, value in List do
-				pcall(task.cancel, value)
+			-- upvalues: DelayedThreads (copy)
+			for _, DelayedThread in DelayedThreads do
+				pcall(task.cancel, DelayedThread)
 			end
 		end
-	end, { p1 })
+	end, { Enabled })
 	
 	return UseAnimatedBindingResult
 end
@@ -76,11 +80,11 @@ return function(Frame)
 	local Shift400 = UseTokensResult.Color.Shift.Shift_400
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UsePulseResult (copy), Shift400 (copy)
-		return UsePulseResult:map(function(p2)
+		return UsePulseResult:map(function(Scale)
 			-- upvalues: Shift400 (upval)
 			return {
 				Color3 = Shift400.Color3,
-				Transparency = 1 - p2 * (1 - Shift400.Transparency)
+				Transparency = 1 - Scale * (1 - Shift400.Transparency)
 			}
 		end)
 	end, { UsePulseResult, Shift400 })

@@ -1,4 +1,7 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
@@ -11,15 +14,15 @@ local SduiParseHelpers = SduiCoreSystemModule.SduiParseHelpers
 local SduiLoadTimer = require(Parent.SduiSharedUtilities).SduiLoadTimer
 local SeedHomeOmniSduiV2PayloadModule = require(ServerDrivenUi.Migration.seedHomeOmniSduiV2Payload)
 local FStringLuaEnabledSduiTreatmentTypes = require(Parent.SharedFlags).FStringLuaEnabledSduiTreatmentTypes
-local t = {}
+local T = {}
 
-local function _(p1, p2, p3): string
+local function getRefreshRequestKey(p1, p2, p3): string --[[ Line: 39 | Recovered 1 call inlined by the compiler ]]
 	return `{p1}:{p2}:{p3}`
 end
 
-local _ = function(p1, p2): boolean
-	-- upvalues: t (copy)
-	return t[p1] == p2
+local function isCurrentRequest(p1, Lowered): boolean --[[ Line: 43 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: T (copy)
+	return T[p1] == Lowered
 end
 
 local function getSupportedSduiTreatmentTypes()
@@ -27,9 +30,9 @@ local function getSupportedSduiTreatmentTypes()
 	local Number: number? = tonumber(string.match(RunService:GetRobloxVersion(), ".(%d+)."))
 	local List = {}
 	
-	for _, value in ipairs((string.split(FStringLuaEnabledSduiTreatmentTypes, ","))) do
-		if value ~= "" then
-			local Match, Match2 = string.match(value, "(.*):(.*)")
+	for _, Value in ipairs((string.split(FStringLuaEnabledSduiTreatmentTypes, ","))) do
+		if Value ~= "" then
+			local Match, Match2 = string.match(Value, "(.*):(.*)")
 			local Number1: number? = tonumber(Match2)
 			
 			if Match and Number1 and Number1 <= Number then
@@ -41,9 +44,9 @@ local function getSupportedSduiTreatmentTypes()
 end
 
 local function findSortByTopicId(Sorts, p1)
-	for _, sort in Sorts do
-		if typeof(sort) == "table" and sort.topicId and tostring(sort.topicId) == p1 then
-			return sort
+	for _, Sort in Sorts do
+		if typeof(Sort) == "table" and Sort.topicId and tostring(Sort.topicId) == p1 then
+			return Sort
 		end
 	end
 	return nil
@@ -55,22 +58,22 @@ local function hasPageEntryForFeedItemKey(Sduiv, FeedItemKey): boolean
 	if typeof(PageEntries) ~= "table" then
 		return false
 	end
-	for _, pageEntry in PageEntries do
-		if pageEntry and typeof(pageEntry) == "table" and pageEntry.pageEntry and pageEntry.pageEntry.identifier == FeedItemKey then
+	for _, PageEntry in PageEntries do
+		if PageEntry and typeof(PageEntry) == "table" and PageEntry.pageEntry and PageEntry.pageEntry.identifier == FeedItemKey then
 			return true
 		end
 	end
 	return false
 end
 
-local _ = function(Callback: (any, any) -> (), p2, p3)
+local function reportValidationError(Callback: (any, any) -> (), p2, p3) --[[ Line: 94 | Recovered 1 call inlined by the compiler ]]
 	Callback(p3.errorType, {
 		name = "discovery-api/omni-recommendation/sduiv2",
 		message = `{p3.message}, topicIds: {p2}`
 	})
 end
 
-local _ = function(Callback: (any, any) -> (), p2, p3)
+local function reportNetworkError(Callback: (any, any) -> (), p2, p3) --[[ Line: 101 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: SduiErrors (copy), SduiParseHelpers (copy)
 	Callback(SduiErrors.SduiErrorType.FailedToFetchPage, {
 		name = "discovery-api/omni-recommendation/sduiv2",
@@ -134,13 +137,13 @@ local function validateResponseBody(ResponseBody, p2, FeedItemKey)
 end
 
 return function(p2, p3, p4, p5, p6, Callback, p7)
-	-- upvalues: SduiLoadTimer (copy), OmniFeedTypes (copy), getSupportedSduiTreatmentTypes (copy), HttpService (copy), t (copy), MakeOmniRecommendationsRequestFunction (copy), validateResponseBody (copy), SeedHomeOmniSduiV2PayloadModule (copy), SduiErrors (copy), SduiParseHelpers (copy)
+	-- upvalues: SduiLoadTimer (copy), OmniFeedTypes (copy), getSupportedSduiTreatmentTypes (copy), HttpService (copy), T (copy), MakeOmniRecommendationsRequestFunction (copy), validateResponseBody (copy), SeedHomeOmniSduiV2PayloadModule (copy), SduiErrors (copy), SduiParseHelpers (copy), getRefreshRequestKey (copy), reportValidationError (copy), reportNetworkError (copy), isCurrentRequest (copy)
 	local LoadTimer = p7.loadTimer or SduiLoadTimer.createLoadTimer(p3)
 	LoadTimer.start("feed-item-refresh")
 	local List = {}
 	
-	for _, omniFeedType in pairs(OmniFeedTypes) do
-		table.insert(List, omniFeedType)
+	for _, OmniFeedType in pairs(OmniFeedTypes) do
+		table.insert(List, OmniFeedType)
 	end
 	local v1 = nil
 	local Success, Result = pcall(getSupportedSduiTreatmentTypes)
@@ -148,22 +151,19 @@ return function(p2, p3, p4, p5, p6, Callback, p7)
 	if Success then
 		v1 = Result
 	end
-	local Text: string = `{p3}:{p4}:{p5}`
+	local RefreshRequestKey: string = getRefreshRequestKey(p3, p4, p5)
 	local Lowered = HttpService:GenerateGUID(false):lower()
-	t[Text] = Lowered
+	T[RefreshRequestKey] = Lowered
 	
 	return MakeOmniRecommendationsRequestFunction(p2, p3, HttpService:GenerateGUID(false):lower(), nil, List, p6, { p4 }, v1, p7.contextFeatures):andThen(function(Result)
-		-- upvalues: Text (copy), Lowered (copy), t (upval), validateResponseBody (upval), p4 (copy), p5 (copy), Callback (copy), SeedHomeOmniSduiV2PayloadModule (upval), p3 (copy), LoadTimer (copy), SduiErrors (upval)
-		if t[Text] ~= Lowered then return end
+		-- upvalues: RefreshRequestKey (copy), Lowered (copy), T (upval), validateResponseBody (upval), p4 (copy), p5 (copy), Callback (copy), SeedHomeOmniSduiV2PayloadModule (upval), p3 (copy), LoadTimer (copy), SduiErrors (upval), reportValidationError (upval)
+		if T[RefreshRequestKey] ~= Lowered then return end
 		local ResponseBody = if typeof(Result) == "table" then Result.responseBody else nil
 		local ValidateResponseBodyResult, ValidateResponseBodyResult2 = validateResponseBody(ResponseBody, p4, p5)
 		
 		if not ValidateResponseBodyResult then
 			assert(ValidateResponseBodyResult2, "Validation error should exist when response is invalid")
-			Callback(ValidateResponseBodyResult2.errorType, {
-				name = "discovery-api/omni-recommendation/sduiv2",
-				message = `{ValidateResponseBodyResult2.message}, topicIds: {p4}`
-			})
+			reportValidationError(Callback, p4, ValidateResponseBodyResult2)
 			
 			return
 		end
@@ -177,24 +177,17 @@ return function(p2, p3, p4, p5, p6, Callback, p7)
 				name = "discovery-api/omni-recommendation/sduiv2",
 				message = `Error seeding omni recommendation feed item: {Result1}, topicIds: {p4}`
 			})
-			
-			return
 		end
 	end):catch(function(Err)
-		-- upvalues: Text (copy), Lowered (copy), t (upval), Callback (copy), p4 (copy), SduiErrors (upval), SduiParseHelpers (upval)
-		if t[Text] == Lowered then
-			Callback(SduiErrors.SduiErrorType.FailedToFetchPage, {
-				name = "discovery-api/omni-recommendation/sduiv2",
-				message = `Omni recommendation feed item refresh failed: {SduiParseHelpers.stringifyValue(Err)}, topicIds: {p4}`
-			})
-			
-			return
+		-- upvalues: RefreshRequestKey (copy), Lowered (copy), T (upval), Callback (copy), p4 (copy), SduiErrors (upval), SduiParseHelpers (upval), reportNetworkError (upval), isCurrentRequest (upval)
+		if isCurrentRequest(RefreshRequestKey, Lowered) then
+			reportNetworkError(Callback, p4, Err)
 		end
 	end):finally(function()
-		-- upvalues: Text (copy), Lowered (copy), t (upval), LoadTimer (copy)
-		if t[Text] == Lowered then
+		-- upvalues: RefreshRequestKey (copy), Lowered (copy), T (upval), LoadTimer (copy), isCurrentRequest (upval)
+		if isCurrentRequest(RefreshRequestKey, Lowered) then
 			LoadTimer.logRefreshComplete()
-			t[Text] = nil
+			T[RefreshRequestKey] = nil
 		end
 	end)
 end

@@ -1,38 +1,41 @@
-﻿local AvatarExperienceSlotBasedEditor = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local AvatarExperienceSlotBasedEditor = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor")
 local Parent = AvatarExperienceSlotBasedEditor.Parent
 local AXCommonModule = require(Parent.AXCommon)
 local AvatarExperienceModelModule = require(Parent.AvatarExperienceModel)
-local ASSETTYPEIDSTRINGTONAME = AXCommonModule.Constants.ASSET_TYPE_ID_STRING_TO_NAME
-local ASSETTYPENAMETOIDSTRING = AXCommonModule.Constants.ASSET_TYPE_NAME_TO_ID_STRING
+local AssetTypeIdStringToName = AXCommonModule.Constants.ASSET_TYPE_ID_STRING_TO_NAME
+local AssetTypeNameToIdString = AXCommonModule.Constants.ASSET_TYPE_NAME_TO_ID_STRING
 local InventoryOutfitTypeToInventoryTypeId = AvatarExperienceModelModule.Constants.InventoryOutfitTypeToInventoryTypeId
 local InventoryOutfitType = AvatarExperienceModelModule.Enums.InventoryOutfitType
 local InventorySearchItemTypeModule = require(AvatarExperienceSlotBasedEditor.Enums.InventorySearchItemType)
 local _ = require(AvatarExperienceSlotBasedEditor.Types)
-local config = {
-	[ASSETTYPENAMETOIDSTRING.Head] = true,
-	[ASSETTYPENAMETOIDSTRING.Face] = true
+local Set = {
+	[AssetTypeNameToIdString.Head] = true,
+	[AssetTypeNameToIdString.Face] = true
 }
 local AssetSubtypes = {}
 
-for i, value in ASSETTYPEIDSTRINGTONAME do
-	if not config[i] then
-		AssetSubtypes[tonumber(i)] = value
+for i, Value in AssetTypeIdStringToName do
+	if not Set[i] then
+		AssetSubtypes[tonumber(i)] = Value
 	end
 end
 local OutfitSubtypes = {}
 
-for i1, value1 in InventoryOutfitTypeToInventoryTypeId do
-	OutfitSubtypes[value1] = i1
+for i, Value in InventoryOutfitTypeToInventoryTypeId do
+	OutfitSubtypes[Value] = i
 end
-local config1 = {
+local Set1 = {
 	[InventoryOutfitType.Body] = true,
 	[InventoryOutfitType.DynamicHead] = true,
 	[InventoryOutfitType.Shoes] = true,
 	[InventoryOutfitType.Animations] = true
 }
-local t = {}
+local T = {}
 
-for _, value2 in {
+for _, Value1 in {
 	Enum.AvatarAssetType.DynamicHead, Enum.AvatarAssetType.MoodAnimation,
 	Enum.AvatarAssetType.EyebrowAccessory, Enum.AvatarAssetType.EyelashAccessory,
 	Enum.AvatarAssetType.Torso, Enum.AvatarAssetType.LeftArm,
@@ -44,34 +47,34 @@ for _, value2 in {
 	Enum.AvatarAssetType.LeftShoeAccessory,
 	Enum.AvatarAssetType.RightShoeAccessory, Enum.AvatarAssetType.EmoteAnimation
 } do
-	t[value2.Value] = true
+	T[Value1.Value] = true
 end
 local List = {}
 
-for assetSubtype in AssetSubtypes do
-	if not t[assetSubtype] then
-		table.insert(List, assetSubtype)
+for AssetSubtype in AssetSubtypes do
+	if not T[AssetSubtype] then
+		table.insert(List, AssetSubtype)
 	end
 end
 table.sort(List)
 local List1 = {}
 
-for i2, value3 in InventoryOutfitTypeToInventoryTypeId do
-	if config1[i2] then
-		table.insert(List1, value3)
+for i1, Value2 in InventoryOutfitTypeToInventoryTypeId do
+	if Set1[i1] then
+		table.insert(List1, Value2)
 	end
 end
 table.sort(List1)
-local List2 = {}
+local AllTabItemCategories = {}
 
 for _, ItemSubType in List do
-	table.insert(List2, {
+	table.insert(AllTabItemCategories, {
 		itemType = InventorySearchItemTypeModule.Asset,
 		itemSubType = ItemSubType
 	})
 end
 for _, ItemSubType1 in List1 do
-	table.insert(List2, {
+	table.insert(AllTabItemCategories, {
 		itemType = InventorySearchItemTypeModule.Outfit,
 		itemSubType = ItemSubType1
 	})
@@ -85,5 +88,5 @@ return {
 		[InventorySearchItemTypeModule.Asset] = AssetSubtypes,
 		[InventorySearchItemTypeModule.Outfit] = OutfitSubtypes
 	},
-	AllTabItemCategories = List2
+	AllTabItemCategories = AllTabItemCategories
 }

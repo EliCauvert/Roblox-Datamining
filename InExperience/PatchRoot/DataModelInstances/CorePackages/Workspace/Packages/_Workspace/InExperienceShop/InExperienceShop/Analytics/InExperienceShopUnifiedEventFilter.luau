@@ -1,30 +1,33 @@
-﻿local Parent = script:FindFirstAncestor("InExperienceShop").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script:FindFirstAncestor("InExperienceShop").Parent
 local UnifiedEventLogEnums = require(Parent.AvatarExperienceAnalytics).UnifiedEventLogEnums
 local MarketplaceUnifiedAction = UnifiedEventLogEnums.MarketplaceUnifiedAction
 local MarketplaceUnifiedItemType = UnifiedEventLogEnums.MarketplaceUnifiedItemType
 local UnifiedLoggingSurface = require(Parent.AvatarExperienceNavigation).Enums.UnifiedLoggingSurface
-local config = {
+local Set = {
 	[UnifiedLoggingSurface.IN_EXPERIENCE_SHOP_HOME] = true,
 	[UnifiedLoggingSurface.IN_EXPERIENCE_SHOP_DETAILS] = true,
 	[UnifiedLoggingSurface.IN_EXPERIENCE_SHOP_SEARCH] = true
 }
-local config1 = {
+local Set1 = {
 	[MarketplaceUnifiedItemType.GAME_PASS] = true,
 	[MarketplaceUnifiedItemType.DEVELOPER_PRODUCT] = true,
 	[MarketplaceUnifiedItemType.ROBUX] = true,
 	[MarketplaceUnifiedItemType.ROBUX_WITH_BONUS] = true
 }
-local InExperienceShopUnifiedEventFilterModule = {
+local Module = {
 	hasItemId = function(p1): boolean
 		local ItemId = p1.itemId
 		
 		return ItemId ~= nil and ItemId ~= ""
 	end,
 	hasValidItemType = function(p1): boolean
-		-- upvalues: config1 (copy)
+		-- upvalues: Set1 (copy)
 		local ItemType = p1.itemType
 		
-		return ItemType ~= nil and config1[ItemType] == true
+		return ItemType ~= nil and Set1[ItemType] == true
 	end,
 	hasValidAction = function(p1): boolean
 		-- upvalues: MarketplaceUnifiedAction (copy)
@@ -33,10 +36,10 @@ local InExperienceShopUnifiedEventFilterModule = {
 		return Action ~= nil and Action ~= MarketplaceUnifiedAction.UNDEFINED_ACTION
 	end,
 	hasValidSurface = function(p1): boolean
-		-- upvalues: config (copy)
+		-- upvalues: Set (copy)
 		local Surface = p1.surface
 		
-		return Surface ~= nil and config[Surface] == true
+		return Surface ~= nil and Set[Surface] == true
 	end,
 	hasValidSizeAndPosition = function(p1): boolean
 		-- upvalues: MarketplaceUnifiedAction (copy)
@@ -61,14 +64,14 @@ local InExperienceShopUnifiedEventFilterModule = {
 	end
 }
 
-function InExperienceShopUnifiedEventFilterModule.filter(p1)
-	-- upvalues: InExperienceShopUnifiedEventFilterModule (copy)
-	local HasItemId = InExperienceShopUnifiedEventFilterModule.hasItemId(p1)
-	local HasValidItemType = InExperienceShopUnifiedEventFilterModule.hasValidItemType(p1)
-	local HasValidAction = InExperienceShopUnifiedEventFilterModule.hasValidAction(p1)
-	local HasValidSurface = InExperienceShopUnifiedEventFilterModule.hasValidSurface(p1)
-	local HasValidSizeAndPosition = InExperienceShopUnifiedEventFilterModule.hasValidSizeAndPosition(p1)
-	local HasUniverseId = InExperienceShopUnifiedEventFilterModule.hasUniverseId(p1)
+function Module.filter(p1)
+	-- upvalues: Module (copy)
+	local HasItemId = Module.hasItemId(p1)
+	local HasValidItemType = Module.hasValidItemType(p1)
+	local HasValidAction = Module.hasValidAction(p1)
+	local HasValidSurface = Module.hasValidSurface(p1)
+	local HasValidSizeAndPosition = Module.hasValidSizeAndPosition(p1)
+	local HasUniverseId = Module.hasUniverseId(p1)
 	local HasUniverseId1 = HasItemId and (HasValidItemType and (HasValidAction and (HasValidSurface and (HasValidSizeAndPosition and HasUniverseId))))
 	
 	if not HasUniverseId1 then
@@ -97,4 +100,4 @@ function InExperienceShopUnifiedEventFilterModule.filter(p1)
 	return HasUniverseId1
 end
 
-return InExperienceShopUnifiedEventFilterModule
+return Module

@@ -1,6 +1,10 @@
-﻿local MediaPlayback = script:FindFirstAncestor("MediaPlayback")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local MediaPlayback = script:FindFirstAncestor("MediaPlayback")
+local ReactModule = require(MediaPlayback.Parent.React)
 local EnableAudioPlaybackInAppModule = require(MediaPlayback.Common.enableAudioPlaybackInApp)
-local UseEffectFunction = require(MediaPlayback.Parent.React).useEffect
+local UseEffectFunction = ReactModule.useEffect
 local InitializeFmodMsDelay = game:DefineFastInt("InitializeFmodMsDelay", 0)
 
 return function()

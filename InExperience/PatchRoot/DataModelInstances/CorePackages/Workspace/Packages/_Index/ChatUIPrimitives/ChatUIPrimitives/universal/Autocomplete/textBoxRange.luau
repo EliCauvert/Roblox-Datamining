@@ -1,14 +1,21 @@
-﻿local Utf8RangeModule = require(script.Parent.utf8Range)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
 
-local function _(Text, p1)
-	return if utf8.len(Text) == nil then nil else utf8.offset(Text, p1)
-end
+local Utf8RangeModule = require(script.Parent.utf8Range)
 
-local _ = function(Text: string, p1: number)
-	if p1 < 1 then
+local function byteIndexAt(Text, p1): number?
+	if utf8.len(Text) == nil then
 		return nil
 	else
-		local Length = utf8.len((string.sub(Text, 1, p1 - 1)))
+		return utf8.offset(Text, p1)
+	end
+end
+
+local function characterIndexAt(Text: string, A: number)
+	if A < 1 then
+		return nil
+	else
+		local Length = utf8.len((string.sub(Text, 1, A - 1)))
 		
 		return if Length == nil then nil else Length + 1
 	end

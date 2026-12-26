@@ -1,4 +1,7 @@
-﻿local InExperienceIntervention = script:FindFirstAncestor("InExperienceIntervention")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local InExperienceIntervention = script:FindFirstAncestor("InExperienceIntervention")
 local Parent = InExperienceIntervention.Parent
 local Constants = require(Parent.InterventionShared).Utils.Constants
 local ReactModule = require(Parent.React)
@@ -45,6 +48,56 @@ function ChatNudgeCustomDialog(p1)
 		UseStateResult2((math.min(UseLayerCollectorResult.absoluteSize.Y - Constants.UNIBAR_HEIGHT - Constants.DIALOG_HEADER_HEIGHT, if AbsoluteSize then AbsoluteSize.Y else 0)))
 	end, { UseLayerCollectorResult.absoluteSize.Y, AbsoluteSize })
 	local Text1 = if LocalPlayer then `{LocalPlayer.DisplayName}: {p1.violatingChatLine}` else p1.violatingChatLine
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: InExperienceInterventionAnalyticsModule (upval), UseRefResult (copy), p1 (copy)
+		InExperienceInterventionAnalyticsModule.sendAnalyticsEvent(InExperienceInterventionAnalyticsModule.Constants.EventTypes.CtaClicked, InExperienceInterventionAnalyticsModule.Constants.InterventionTypes.Nudge, UseRefResult.current, p1.eventId, p1.violatingChatLine, nil)
+		p1.onDismiss()
+	end, { UseRefResult })
+	local Element = if p1.violatingChatLine then ReactModule.createElement(View, {
+		LayoutOrder = 1,
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y
+	}, {
+		Layout = ReactModule.createElement("UIListLayout", {
+			HorizontalAlignment = Enum.HorizontalAlignment.Center,
+			FillDirection = Enum.FillDirection.Vertical,
+			SortOrder = Enum.SortOrder.LayoutOrder,
+			Padding = UDim.new(0, Constants.STANDARD_PADDING / 2)
+		}),
+		ChatIncludesTextFrame = ReactModule.createElement(View, {
+			LayoutOrder = 1,
+			Size = UDim2.new(1, 0, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y
+		}, {
+			ChatIncludesText = ReactModule.createElement(Text, {
+				Text = UseLocalizationResult.ChatIncludesText,
+				fontStyle = UseTokensResult.Typography.BodySmall,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				AnchorPoint = Vector2.new(0, 0),
+				AutomaticSize = Enum.AutomaticSize.XY
+			})
+		}),
+		ViolatingTextFrame = ReactModule.createElement(View, {
+			LayoutOrder = 2,
+			BackgroundTransparency = 0,
+			tag = "col gap-small align-x-center align-y-center padding-x-large radius-medium stroke-default",
+			Size = UDim2.new(1, 0, 0, Constants.VIOLATION_HEIGHT),
+			BackgroundColor3 = UseStyleResult.Theme.BackgroundUIDefault.Color
+		}, {
+			ViolationText = ReactModule.createElement(Text, {
+				LayoutOrder = 2,
+				TextWrapped = true,
+				Text = Text1,
+				textStyle = UseStyleResult.Theme.TextMuted,
+				fontStyle = UseStyleResult.Font.Body,
+				Size = UDim2.new(1, 0, 0, 0),
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextYAlignment = Enum.TextYAlignment.Center,
+				AutomaticSize = Enum.AutomaticSize.Y,
+				TextTruncate = Enum.TextTruncate.AtEnd
+			})
+		})
+	}) else nil
 	
 	return ReactModule.createElement(PartialPageModal, {
 		title = UseLocalizationResult.ChatBreaksRulesText,
@@ -75,51 +128,7 @@ function ChatNudgeCustomDialog(p1)
 						Size = UDim2.new(1, -Constants.SCROLL_BAR_WIDTH, 0, 0),
 						AutomaticSize = Enum.AutomaticSize.Y
 					}, {
-						MiddleContent = if p1.violatingChatLine then ReactModule.createElement(View, {
-							LayoutOrder = 1,
-							Size = UDim2.new(1, 0, 0, 0),
-							AutomaticSize = Enum.AutomaticSize.Y
-						}, {
-							Layout = ReactModule.createElement("UIListLayout", {
-								HorizontalAlignment = Enum.HorizontalAlignment.Center,
-								FillDirection = Enum.FillDirection.Vertical,
-								SortOrder = Enum.SortOrder.LayoutOrder,
-								Padding = UDim.new(0, Constants.STANDARD_PADDING / 2)
-							}),
-							ChatIncludesTextFrame = ReactModule.createElement(View, {
-								LayoutOrder = 1,
-								Size = UDim2.new(1, 0, 0, 0),
-								AutomaticSize = Enum.AutomaticSize.Y
-							}, {
-								ChatIncludesText = ReactModule.createElement(Text, {
-									Text = UseLocalizationResult.ChatIncludesText,
-									fontStyle = UseTokensResult.Typography.BodySmall,
-									TextXAlignment = Enum.TextXAlignment.Left,
-									AnchorPoint = Vector2.new(0, 0),
-									AutomaticSize = Enum.AutomaticSize.XY
-								})
-							}),
-							ViolatingTextFrame = ReactModule.createElement(View, {
-								LayoutOrder = 2,
-								BackgroundTransparency = 0,
-								tag = "col gap-small align-x-center align-y-center padding-x-large radius-medium stroke-default",
-								Size = UDim2.new(1, 0, 0, Constants.VIOLATION_HEIGHT),
-								BackgroundColor3 = UseStyleResult.Theme.BackgroundUIDefault.Color
-							}, {
-								ViolationText = ReactModule.createElement(Text, {
-									LayoutOrder = 2,
-									TextWrapped = true,
-									Text = Text1,
-									textStyle = UseStyleResult.Theme.TextMuted,
-									fontStyle = UseStyleResult.Font.Body,
-									Size = UDim2.new(1, 0, 0, 0),
-									TextXAlignment = Enum.TextXAlignment.Left,
-									TextYAlignment = Enum.TextYAlignment.Center,
-									AutomaticSize = Enum.AutomaticSize.Y,
-									TextTruncate = Enum.TextTruncate.AtEnd
-								})
-							})
-						}) else nil,
+						MiddleContent = Element,
 						WarningText = ReactModule.createElement(Text, {
 							LayoutOrder = 3,
 							TextWrapped = true,
@@ -139,11 +148,7 @@ function ChatNudgeCustomDialog(p1)
 							UnderstandButton = ReactModule.createElement(Button, {
 								text = UseLocalizationResult.IUnderstandText,
 								variant = ButtonVariant.Standard,
-								onActivated = ReactModule.useCallback(function()
-									-- upvalues: InExperienceInterventionAnalyticsModule (upval), UseRefResult (copy), p1 (copy)
-									InExperienceInterventionAnalyticsModule.sendAnalyticsEvent(InExperienceInterventionAnalyticsModule.Constants.EventTypes.CtaClicked, InExperienceInterventionAnalyticsModule.Constants.InterventionTypes.Nudge, UseRefResult.current, p1.eventId, p1.violatingChatLine, nil)
-									p1.onDismiss()
-								end, { UseRefResult }),
+								onActivated = UseResult,
 								fillBehavior = FillBehavior.Fill,
 								FillDirection = Enum.FillDirection.Horizontal
 							})

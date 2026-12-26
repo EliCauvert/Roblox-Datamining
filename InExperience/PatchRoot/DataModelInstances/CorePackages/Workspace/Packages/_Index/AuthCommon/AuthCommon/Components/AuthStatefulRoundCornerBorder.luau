@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AuthCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("AuthCommon").Parent
 local RoactModule = require(Parent.Roact)
 local UIBloxModule = require(Parent.UIBlox)
 local WithStyleFunction = UIBloxModule.Style.withStyle
@@ -20,7 +23,7 @@ function AuthStatefulRoundCornerBorder.render(p1)
 		local Size = p1.props.size
 		local BorderState1 = p1.props.borderState
 		local LayoutOrder = p1.props.layoutOrder
-		local Prop = p1.props[RoactModule.Children] or {}
+		local Property = p1.props[RoactModule.Children] or {}
 		local Color = p2.Theme.UIDefault.Color
 		local Transparency = p2.Theme.UIDefault.Transparency
 		
@@ -60,7 +63,7 @@ function AuthStatefulRoundCornerBorder.render(p1)
 				ZIndex = 1,
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 1, 0)
-			}, Prop)
+			}, Property)
 		})
 	end)
 end

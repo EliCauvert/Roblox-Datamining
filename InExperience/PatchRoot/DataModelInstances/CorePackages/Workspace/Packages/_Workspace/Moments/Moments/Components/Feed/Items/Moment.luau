@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Moments.Components.Feed.FeedTypes)
@@ -23,20 +26,28 @@ local MomentMediaView = MomentsCommonModule.Media.MomentMediaView
 
 local function momentAttribution(Moment)
 	-- upvalues: MakeRecommendationAttributionModule (copy)
-	return if Moment == nil then nil else MakeRecommendationAttributionModule(Moment.recommendationMetadata, Moment)
+	if Moment == nil then
+		return nil
+	else
+		return MakeRecommendationAttributionModule(Moment.recommendationMetadata, Moment)
+	end
 end
 
 local function createMediaSurface(Moment)
 	-- upvalues: ToMediaItemModule (copy), ReactModule (copy), MomentMediaView (copy), GetMomentsPreferencesStoreModule (copy)
 	local MediaItemModule = ToMediaItemModule({ kind = "moment", moment = Moment })
 	
-	return if MediaItemModule == nil then nil else ReactModule.createElement(MomentMediaView, {
-		suppressTapToToggle = true,
-		momentId = MediaItemModule.momentId,
-		posterContent = MediaItemModule.posterContent,
-		showLoadingSkeleton = MediaItemModule.captureType == Enum.CaptureType.Video,
-		getScaleType = GetMomentsPreferencesStoreModule(false).getMediaScaleType
-	})
+	if MediaItemModule == nil then
+		return nil
+	else
+		return ReactModule.createElement(MomentMediaView, {
+			suppressTapToToggle = true,
+			momentId = MediaItemModule.momentId,
+			posterContent = MediaItemModule.posterContent,
+			showLoadingSkeleton = MediaItemModule.captureType == Enum.CaptureType.Video,
+			getScaleType = GetMomentsPreferencesStoreModule(false).getMediaScaleType
+		})
+	end
 end
 
 return {
@@ -99,12 +110,16 @@ return {
 				moment = Moment
 			})
 			
-			return if FFlagMomentsServeEDPVideos and Moment.entityType == "edpVideo" then ReactModule.createElement(require(script.EdpVideoEligibility.EdpVideoEligibilityContainer), {
-				momentId = Moment.momentId,
-				universeId = Moment.metadata.universeId,
-				content = Element1,
-				loadingContent = ReactModule.createElement(MomentItemSkeletonModule)
-			}) else Element1
+			if FFlagMomentsServeEDPVideos and Moment.entityType == "edpVideo" then
+				return ReactModule.createElement(require(script.EdpVideoEligibility.EdpVideoEligibilityContainer), {
+					momentId = Moment.momentId,
+					universeId = Moment.metadata.universeId,
+					content = Element1,
+					loadingContent = ReactModule.createElement(MomentItemSkeletonModule)
+				})
+			else
+				return Element1
+			end
 		end
 	},
 	{

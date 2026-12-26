@@ -1,4 +1,7 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local HttpService = game:GetService("HttpService")
 local ReactModule = require(Parent.React)
@@ -46,8 +49,8 @@ return function(p1)
 			if p1.initialFrameAssetId == nil then
 				return false
 			end
-			for _, frameItem in UseProfileFramesModuleResult.frameItems do
-				if frameItem.id == p1.initialFrameAssetId then
+			for _, FrameItem in UseProfileFramesModuleResult.frameItems do
+				if FrameItem.id == p1.initialFrameAssetId then
 					return true
 				end
 			end
@@ -94,9 +97,9 @@ return function(p1)
 		if not UseEditProfileImageDraftModuleResult.selectedFrameId or UseEditProfileImageDraftModuleResult.selectedFrameId == ConstantsModule.ProfileFrameNoneId then
 			return nil
 		end
-		for _, frameItem in UseProfileFramesModuleResult.frameItems do
-			if frameItem.id == UseEditProfileImageDraftModuleResult.selectedFrameId then
-				return frameItem.previewImage or frameItem.image
+		for _, FrameItem in UseProfileFramesModuleResult.frameItems do
+			if FrameItem.id == UseEditProfileImageDraftModuleResult.selectedFrameId then
+				return FrameItem.previewImage or FrameItem.image
 			end
 		end
 		return nil

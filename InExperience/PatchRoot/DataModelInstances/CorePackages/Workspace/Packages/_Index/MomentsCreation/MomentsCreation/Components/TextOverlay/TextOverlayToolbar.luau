@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -42,33 +45,37 @@ return function(p1)
 		UseStateResult2(v1)
 	end, { UseStateResult })
 	
-	return if p1.isKeyboardVisible or not FFlagMomentsTextOverlayV2Redesign then nil else ReactModule.createElement(View, {
-		tag = "col align-x-center gap-medium position-bottom-center anchor-bottom-center size-full-0 auto-y",
-		ZIndex = 10,
-		onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged,
-		padding = { bottom = UDim.new(0, UseTokensResult.Padding.Large) }
-	}, {
-		IconRow = ReactModule.createElement(View, {
-			LayoutOrder = 1,
-			tag = "row gap-xsmall auto-xy",
-			padding = {
-				left = UDim.new(0, UseTokensResult.Padding.Large),
-				right = UDim.new(0, UseTokensResult.Padding.Large)
-			}
+	if p1.isKeyboardVisible or not FFlagMomentsTextOverlayV2Redesign then
+		return nil
+	else
+		return ReactModule.createElement(View, {
+			tag = "col align-x-center gap-medium position-bottom-center anchor-bottom-center size-full-0 auto-y",
+			ZIndex = 10,
+			onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged,
+			padding = { bottom = UDim.new(0, UseTokensResult.Padding.Large) }
 		}, {
-			FontButton = if FFlagMomentsTextOverlayV2Redesign then ReactModule.createElement(TextFontButtonModule, {
+			IconRow = ReactModule.createElement(View, {
 				LayoutOrder = 1,
-				expanded = UseStateResult == "Font",
-				onToggle = UseCallbackResult1
-			}) else nil,
-			ColorButton = if FFlagMomentsTextOverlayV2Redesign then ReactModule.createElement(TextColorButtonModule, {
-				LayoutOrder = 2,
-				expanded = UseStateResult == "Color",
-				onToggle = UseCallbackResult
-			}) else nil,
-			AlignmentButton = if FFlagMomentsTextOverlayV2Redesign then ReactModule.createElement(TextAlignmentButtonModule, { LayoutOrder = 3, controller = Controller }) else nil
-		}),
-		SwatchRow = if FFlagMomentsTextOverlayV2Redesign and UseStateResult == "Color" then ReactModule.createElement(TextColorSwatchRowModule, { LayoutOrder = 2, controller = Controller }) else nil,
-		FontRow = if FFlagMomentsTextOverlayV2Redesign and UseStateResult == "Font" then ReactModule.createElement(TextFontRowModule, { LayoutOrder = 3, controller = Controller }) else nil
-	})
+				tag = "row gap-xsmall auto-xy",
+				padding = {
+					left = UDim.new(0, UseTokensResult.Padding.Large),
+					right = UDim.new(0, UseTokensResult.Padding.Large)
+				}
+			}, {
+				FontButton = if FFlagMomentsTextOverlayV2Redesign then ReactModule.createElement(TextFontButtonModule, {
+					LayoutOrder = 1,
+					expanded = UseStateResult == "Font",
+					onToggle = UseCallbackResult1
+				}) else nil,
+				ColorButton = if FFlagMomentsTextOverlayV2Redesign then ReactModule.createElement(TextColorButtonModule, {
+					LayoutOrder = 2,
+					expanded = UseStateResult == "Color",
+					onToggle = UseCallbackResult
+				}) else nil,
+				AlignmentButton = if FFlagMomentsTextOverlayV2Redesign then ReactModule.createElement(TextAlignmentButtonModule, { LayoutOrder = 3, controller = Controller }) else nil
+			}),
+			SwatchRow = if FFlagMomentsTextOverlayV2Redesign and UseStateResult == "Color" then ReactModule.createElement(TextColorSwatchRowModule, { LayoutOrder = 2, controller = Controller }) else nil,
+			FontRow = if FFlagMomentsTextOverlayV2Redesign and UseStateResult == "Font" then ReactModule.createElement(TextFontRowModule, { LayoutOrder = 3, controller = Controller }) else nil
+		})
+	end
 end

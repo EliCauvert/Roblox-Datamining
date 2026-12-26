@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.5ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local ContextActionService = game:GetService("ContextActionService")
@@ -17,30 +20,30 @@ local CursorType = if FFlagCoreUiMigrateUIBloxToFoundation then FoundationModule
 local DivideTransparencyModule = require(script.Parent.Parent.Utility.divideTransparency)
 local AssetImageModule = require(script.Parent.AssetImage)
 local ImageSetButton = UIBlox.Core.ImageSet.ImageSetButton
-local config = { frequency = 5 }
+local Config = { frequency = 5 }
 
 local function isGamepad(UserInputType): boolean
 	return UserInputType == Enum.UserInputType.Gamepad1 or (UserInputType == Enum.UserInputType.Gamepad2 or (UserInputType == Enum.UserInputType.Gamepad3 or (UserInputType == Enum.UserInputType.Gamepad4 or (UserInputType == Enum.UserInputType.Gamepad5 or (UserInputType == Enum.UserInputType.Gamepad6 or (UserInputType == Enum.UserInputType.Gamepad7 or UserInputType == Enum.UserInputType.Gamepad8))))))
 end
 
-local t = {}
+local T1 = {}
 
 local function getInputObjects()
-	-- upvalues: UserInputService (copy), isGamepad (copy), t (copy)
+	-- upvalues: UserInputService (copy), isGamepad (copy), T1 (copy)
 	local LastInputType = UserInputService:GetLastInputType()
 	
 	if not isGamepad(LastInputType) then
 		return nil
 	end
-	if t[LastInputType] == nil then
+	if T1[LastInputType] == nil then
 		local Inputs = {}
 		
 		for _, Input in ipairs((UserInputService:GetGamepadState(LastInputType))) do
 			Inputs[Input.KeyCode] = Input
 		end
-		t[LastInputType] = Inputs
+		T1[LastInputType] = Inputs
 	end
-	return t[LastInputType]
+	return T1[LastInputType]
 end
 
 local Slider = Roact.PureComponent:extend("Slider")
@@ -98,8 +101,6 @@ function Slider.init(p1)
 		if UserInputType == Enum.UserInputType.MouseButton1 or UserInputType == Enum.UserInputType.Touch then
 			p1:processDrag(Input.Position.X)
 			p1:startListeningForDrag()
-			
-			return
 		end
 	end
 end
@@ -142,7 +143,7 @@ function Slider.renderWithSelectionCursor(p1, Callback)
 	-- upvalues: WithFoundationOrUIBloxStyleFunction (copy), Roact (copy), ImageSetButton (copy), AssetImageModule (copy), DivideTransparencyModule (copy), CursorType (copy)
 	local Min = p1.props.min
 	local ValueRatio = (p1.props.value - Min) / (p1.props.max - Min)
-	local Magnitude = math.abs(ValueRatio)
+	local AbsoluteValueRatio = math.abs(ValueRatio)
 	local XScale = ValueRatio / 2
 	local CanCaptureFocus = p1.state.entryMode and p1.props.canCaptureFocus
 	
@@ -160,7 +161,7 @@ function Slider.renderWithSelectionCursor(p1, Callback)
 			}
 		}
 	end, function(p2)
-		-- upvalues: Roact (upval), ImageSetButton (upval), p1 (copy), AssetImageModule (upval), DivideTransparencyModule (upval), XScale (copy), Magnitude (copy), ValueRatio (copy), Callback (copy), CanCaptureFocus (copy), CursorType (upval)
+		-- upvalues: Roact (upval), ImageSetButton (upval), p1 (copy), AssetImageModule (upval), DivideTransparencyModule (upval), XScale (copy), AbsoluteValueRatio (copy), ValueRatio (copy), Callback (copy), CanCaptureFocus (copy), CursorType (upval)
 		return Roact.createElement(ImageSetButton, {
 			AnchorPoint = p1.props.AnchorPoint,
 			BackgroundTransparency = 1,
@@ -189,7 +190,7 @@ function Slider.renderWithSelectionCursor(p1, Callback)
 					ImageColor3 = p2.Theme.ContextualPrimaryDefault.Color,
 					ImageTransparency = DivideTransparencyModule(p2.Theme.ContextualPrimaryDefault.Transparency, if p1.props.disabled then 2 else 1),
 					Position = UDim2.new(XScale, 0, 0.5, 0),
-					Size = UDim2.new(Magnitude, 0, 1, 0)
+					Size = UDim2.new(AbsoluteValueRatio, 0, 1, 0)
 				})
 			}),
 			DotTrack = Roact.createElement("Frame", {
@@ -220,8 +221,6 @@ function Slider.renderWithSelectionCursor(p1, Callback)
 						if p1.props.disabled then return end
 						if Input.UserInputType == Enum.UserInputType.MouseMovement then
 							p1:setState({ hovering = true })
-							
-							return
 						else
 							p1.onInputBegan(p3, Input)
 						end
@@ -267,19 +266,17 @@ function Slider.didMount(p1)
 		if Current:IsDescendantOf(game) then
 			Connection:Disconnect()
 			p1.canUseUserInputService = Current:FindFirstAncestorWhichIsA("PluginGui") == nil
-			
-			return
 		end
 	end)
 	p1.hoverMotor:start()
 end
 
 function Slider.didUpdate(p1)
-	-- upvalues: Otter (copy), config (copy)
+	-- upvalues: Otter (copy), Config (copy)
 	if p1.props.disabled then
 		p1:stopListeningForDrag()
 	end
-	p1.hoverMotor:setGoal(Otter.spring(if p1.props.disabled or not p1.state.dragging and not p1.state.hovering then 0 else 42, config))
+	p1.hoverMotor:setGoal(Otter.spring(if p1.props.disabled or not p1.state.dragging and not p1.state.hovering then 0 else 42, Config))
 end
 
 function Slider.willUnmount(p1)
@@ -302,8 +299,6 @@ function Slider.startListeningForDrag(p1)
 			if UserInputType ~= Enum.UserInputType.MouseMovement and UserInputType ~= Enum.UserInputType.Touch then return end
 			if Input.UserInputState == Enum.UserInputState.Change then
 				p1:processDrag(Input.Position.X)
-				
-				return
 			end
 		end)
 		p1.releaseConnection = UserInputService.InputEnded:Connect(function(Input)
@@ -313,8 +308,6 @@ function Slider.startListeningForDrag(p1)
 			if UserInputType == Enum.UserInputType.MouseButton1 or UserInputType == Enum.UserInputType.Touch then
 				p1:stopListeningForDrag()
 				p1:processDrag(Input.Position.X)
-				
-				return
 			end
 		end)
 		p1.focusLostConnection = UserInputService.WindowFocusReleased:Connect(function()
@@ -356,10 +349,10 @@ function Slider.processDrag(p1, X)
 	local Min = p1.props.min
 	local StepInterval = p1.props.stepInterval
 	local X1: number = Current.AbsoluteSize.X
-	local ScaledFloored = math.floor((math.clamp(X - Current.AbsolutePosition.X, 0, X1) / X1 * (p1.props.max - Min) + Min) / StepInterval + 0.5) * StepInterval
+	local ScaledFlooredX = math.floor((math.clamp(X - Current.AbsolutePosition.X, 0, X1) / X1 * (p1.props.max - Min) + Min) / StepInterval + 0.5) * StepInterval
 	
-	if ScaledFloored ~= p1.props.value then
-		p1.props.valueChanged(ScaledFloored)
+	if ScaledFlooredX ~= p1.props.value then
+		p1.props.valueChanged(ScaledFlooredX)
 	end
 end
 
@@ -386,13 +379,11 @@ function Slider.stopListeningForDrag(p1)
 	if p1.state.dragging then
 		p1:disconnectDragEvents()
 		p1:setState({ dragging = false })
-		
-		return
 	end
 end
 
-function Slider.processGamepadInput(p1, p2, Floored)
-	local Largest = math.max(math.min(p1.props.value + p1.props.stepInterval * p2 * Floored, p1.props.max), p1.props.min)
+function Slider.processGamepadInput(p1, Scale, Floored)
+	local Largest = math.max(math.min(p1.props.value + p1.props.stepInterval * Scale * Floored, p1.props.max), p1.props.min)
 	
 	if Largest ~= p1.props.value then
 		p1.props.valueChanged(Largest)
@@ -404,20 +395,20 @@ function Slider.onMoveStep(p1, p2, p3)
 	local IsMagnitudeAbove = Position.Magnitude > 0.2
 	local Floored = 0
 	p1.totalMoveTime += p2
-	local v1 = nil
-	local v2 = nil
-	local v3 = nil
+	local A = nil
+	local B = nil
+	local C = nil
 	
 	if IsMagnitudeAbove then
-		v1 = if Position.x > 0 then 1 else -1
-		v2 = 0.2
-		v3 = 12
+		A = if Position.x > 0 then 1 else -1
+		B = 0.2
+		C = 12
 	else
-		v1 = (if p3[Enum.KeyCode.DPadLeft].UserInputState == Enum.UserInputState.Begin then -1 else 0) + (if p3[Enum.KeyCode.DPadRight].UserInputState == Enum.UserInputState.Begin then 1 else 0)
-		v2 = 0.5
-		v3 = 8
+		A = (if p3[Enum.KeyCode.DPadLeft].UserInputState == Enum.UserInputState.Begin then -1 else 0) + (if p3[Enum.KeyCode.DPadRight].UserInputState == Enum.UserInputState.Begin then 1 else 0)
+		B = 0.5
+		C = 8
 	end
-	if v1 == 0 then
+	if A == 0 then
 		p1.totalMoveTime = 0
 		p1.isFirstMove = true
 	elseif p1.isFirstMove then
@@ -425,16 +416,16 @@ function Slider.onMoveStep(p1, p2, p3)
 		p1.totalMoveTime = 0
 		p1.unhandledTime = 0
 		Floored = 1
-	elseif v2 < p1.totalMoveTime then
-		local NewLargest = p2 - math.max(v2 - p1.totalMoveTime - p2, 0) + p1.unhandledTime
-		Floored = math.floor(v3 * NewLargest)
-		p1.unhandledTime = NewLargest - Floored / v3
+	elseif B < p1.totalMoveTime then
+		local NewLargest = p2 - math.max(B - p1.totalMoveTime - p2, 0) + p1.unhandledTime
+		Floored = math.floor(C * NewLargest)
+		p1.unhandledTime = NewLargest - Floored / C
 	else
 		Floored = 0
 		p1.unhandledTime = 0
 	end
 	if Floored > 0 then
-		p1:processGamepadInput(v1, Floored)
+		p1:processGamepadInput(A, Floored)
 	end
 end
 

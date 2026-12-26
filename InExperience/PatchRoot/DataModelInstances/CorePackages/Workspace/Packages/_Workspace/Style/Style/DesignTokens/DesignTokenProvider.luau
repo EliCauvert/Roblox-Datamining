@@ -1,9 +1,13 @@
-﻿local Parent = script:FindFirstAncestor("Style").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("Style").Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
+local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local _ = require(Parent.RobloxAppEnums)
-local UseUiModeInfoFunction = require(Parent.RobloxAppHooks).useUiModeInfo
+local UseUiModeInfoFunction = RobloxAppHooksModule.useUiModeInfo
 local Context = require(Parent.UIBlox).Style.Context
 local DesignTokenContextModule = require(script.Parent.DesignTokenContext)
 

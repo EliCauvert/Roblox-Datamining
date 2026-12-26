@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
+
+local Players = game:GetService("Players")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Utils = Parent1.utils
@@ -24,21 +27,21 @@ local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local FriendsListContextModule = require(Parent.FriendsListContext)
 local GenerateDummyFriendsModule = require(Utils.generateDummyFriends)
-local DEPRECATEDUsersGetFriendsFunction = Requests.DEPRECATED_UsersGetFriends
+local DeprecatedUsersGetFriendsFunction = Requests.DEPRECATED_UsersGetFriends
 local UserSorts = ConstantsModule.UserSorts
-local config = {
+local InviteAvatarInfo = {
 	InviteAvatarThumbnailType = Constants.RbxAvatarThumbnailTypesFromEnum.HeadShot,
 	InviteAvatarThumbnailSize = Constants.RbxThumbnailSizes.Size150x150,
 	InviteAvatarRbxthumbType = Constants.RbxthumbTypes.AvatarHeadShot
 }
-config.ThumbnailRequest = {
+InviteAvatarInfo.ThumbnailRequest = {
 	InviteToGame = {
-		ThumbnailRequest.fromData(config.InviteAvatarThumbnailType, config.InviteAvatarThumbnailSize)
+		ThumbnailRequest.fromData(InviteAvatarInfo.InviteAvatarThumbnailType, InviteAvatarInfo.InviteAvatarThumbnailSize)
 	}
 }
 
 return function(p1)
-	-- upvalues: NetworkImpl (copy), ReactModule (copy), GenerateDummyFriendsModule (copy), UseDispatchFunction (copy), UserProfilesModule (copy), GetFFlagEnableFriendsListSearchNormalizationErrorFixFunction (copy), Players (copy), DEPRECATEDUsersGetFriendsFunction (copy), UserSorts (copy), UserModel (copy), UpdateUsersFunction (copy), PreloadUsersThumbnailFunction (copy), config (copy), ApiFetchUsersPresencesFunction (copy), UseSelectorFunction (copy), SortFriendsByCorrectedPresenceAndRank (copy), FriendsListContextModule (copy)
+	-- upvalues: NetworkImpl (copy), ReactModule (copy), GenerateDummyFriendsModule (copy), UseDispatchFunction (copy), UserProfilesModule (copy), GetFFlagEnableFriendsListSearchNormalizationErrorFixFunction (copy), Players (copy), DeprecatedUsersGetFriendsFunction (copy), UserSorts (copy), UserModel (copy), UpdateUsersFunction (copy), PreloadUsersThumbnailFunction (copy), InviteAvatarInfo (copy), ApiFetchUsersPresencesFunction (copy), UseSelectorFunction (copy), SortFriendsByCorrectedPresenceAndRank (copy), FriendsListContextModule (copy)
 	local NetworkImplOverride = nil
 	NetworkImplOverride = if p1.networkImplOverride then p1.networkImplOverride else NetworkImpl
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -98,14 +101,14 @@ return function(p1)
 		return (if GetFFlagEnableFriendsListSearchNormalizationErrorFixFunction() then NfdnormalizeResult4 and (string.find(NfdnormalizeResult1:lower(), NfdnormalizeResult4:lower(), 1, true) ~= nil or (string.find(NfdnormalizeResult2:lower(), NfdnormalizeResult4:lower(), 1, true) ~= nil or (string.find(NfdnormalizeResult3:lower(), NfdnormalizeResult4:lower(), 1, true) ~= nil or string.find(NfdnormalizeResult:lower(), NfdnormalizeResult4:lower(), 1, true) ~= nil))) else string.find(NfdnormalizeResult1:lower(), NfdnormalizeResult4:lower(), 1, true) ~= nil or (string.find(NfdnormalizeResult2:lower(), NfdnormalizeResult4:lower(), 1, true) ~= nil or (string.find(NfdnormalizeResult3:lower(), NfdnormalizeResult4:lower(), 1, true) ~= nil or string.find(NfdnormalizeResult:lower(), NfdnormalizeResult4:lower(), 1, true) ~= nil))) or string.find(Name:lower(), UseStateResult4:lower(), 1, true) ~= nil
 	end
 	
-	local function _(p2)
+	local function v38(p2) --[[ Line: 156 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseUserProfilesFetchResult (ref), UserProfilesModule (upval)
 		local CombinedNameFromId = if UseUserProfilesFetchResult and UseUserProfilesFetchResult.data then UserProfilesModule.Selectors.getCombinedNameFromId(UseUserProfilesFetchResult.data, p2.id) else nil
 		
 		return if CombinedNameFromId == nil then p2.displayName else CombinedNameFromId
 	end
 	
-	local _ = function(p2)
+	local function v39(p2) --[[ Line: 168 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseUserProfilesFetchResult (ref), UserProfilesModule (upval)
 		local UsernameFromId = if UseUserProfilesFetchResult and UseUserProfilesFetchResult.data then UserProfilesModule.Selectors.getUsernameFromId(UseUserProfilesFetchResult.data, p2.id) else nil
 		
@@ -113,24 +116,25 @@ return function(p1)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: Players (upval), UseStateResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), DEPRECATEDUsersGetFriendsFunction (upval), NetworkImplOverride (ref), UserSorts (upval), UserModel (upval), UseDispatchResult (copy), UpdateUsersFunction (upval), UseStateResult2_2 (copy), PreloadUsersThumbnailFunction (upval), config (upval), ApiFetchUsersPresencesFunction (upval)
+		-- upvalues: Players (upval), UseStateResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), DeprecatedUsersGetFriendsFunction (upval), NetworkImplOverride (ref), UserSorts (upval), UserModel (upval), UseDispatchResult (copy), UpdateUsersFunction (upval), UseStateResult2_2 (copy), PreloadUsersThumbnailFunction (upval), InviteAvatarInfo (upval), ApiFetchUsersPresencesFunction (upval)
 		local Text = if Players and Players.LocalPlayer then tostring(Players.LocalPlayer.UserId) else nil
 		
 		if not UseStateResult and Text then
 			UseStateResult2(true)
 			UseStateResult2_1(false)
-			DEPRECATEDUsersGetFriendsFunction(NetworkImplOverride, Text, UserSorts.StatusFrequents):andThen(function(Result)
+			DeprecatedUsersGetFriendsFunction(NetworkImplOverride, Text, UserSorts.StatusFrequents):andThen(function(Result)
 				-- upvalues: UserModel (upval), UseDispatchResult (upval), UpdateUsersFunction (upval), UseStateResult2_2 (upval)
 				local List = {}
 				local FromDataTableResults = {}
 				
-				for FriendRank, entry in pairs(Result.responseBody.data) do
-					entry.isFriend = true
-					entry.friendRank = FriendRank
-					entry.name = ""
-					entry.displayName = ""
-					local FromDataTableResult = UserModel.fromDataTable(entry)
-					table.insert(List, (tostring(entry.id)))
+				for FriendRank, Entry in pairs(Result.responseBody.data) do
+					local Text = tostring(Entry.id)
+					Entry.isFriend = true
+					Entry.friendRank = FriendRank
+					Entry.name = ""
+					Entry.displayName = ""
+					local FromDataTableResult = UserModel.fromDataTable(Entry)
+					table.insert(List, Text)
 					FromDataTableResults[FromDataTableResult.id] = FromDataTableResult
 				end
 				UseDispatchResult(UpdateUsersFunction(FromDataTableResults))
@@ -144,8 +148,8 @@ return function(p1)
 				
 				return {}
 			end):andThen(function(Result)
-				-- upvalues: UseDispatchResult (upval), PreloadUsersThumbnailFunction (upval), config (upval), ApiFetchUsersPresencesFunction (upval), NetworkImplOverride (upval)
-				UseDispatchResult(PreloadUsersThumbnailFunction(Result, config.ThumbnailRequest.InviteToGame, nil))
+				-- upvalues: UseDispatchResult (upval), PreloadUsersThumbnailFunction (upval), InviteAvatarInfo (upval), ApiFetchUsersPresencesFunction (upval), NetworkImplOverride (upval)
+				UseDispatchResult(PreloadUsersThumbnailFunction(Result, InviteAvatarInfo.ThumbnailRequest.InviteToGame, nil))
 				
 				return UseDispatchResult(ApiFetchUsersPresencesFunction(NetworkImplOverride, Result))
 			end):andThen(function(_)
@@ -162,7 +166,7 @@ return function(p1)
 		return p2.Users
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult (copy), UseStateResult2_4 (copy), GenerateDummyFriendsModule (upval), UseSelectorResult (copy), v37 (copy), UseUserProfilesFetchResult (ref), UserProfilesModule (upval), SortFriendsByCorrectedPresenceAndRank (upval)
+		-- upvalues: UseStateResult (copy), UseStateResult2_4 (copy), GenerateDummyFriendsModule (upval), UseSelectorResult (copy), v37 (copy), UseUserProfilesFetchResult (ref), UserProfilesModule (upval), SortFriendsByCorrectedPresenceAndRank (upval), v38 (copy), v39 (copy)
 		if UseStateResult then
 			UseStateResult2_4(GenerateDummyFriendsModule(7))
 			
@@ -170,13 +174,11 @@ return function(p1)
 		end
 		local List = {}
 		
-		for _, value in pairs(UseSelectorResult) do
-			if v37(value) then
-				List[#List + 1] = value
-				local CombinedNameFromId = if UseUserProfilesFetchResult and UseUserProfilesFetchResult.data then UserProfilesModule.Selectors.getCombinedNameFromId(UseUserProfilesFetchResult.data, value.id) else nil
-				value.displayName = if CombinedNameFromId == nil then value.displayName else CombinedNameFromId
-				local UsernameFromId = if UseUserProfilesFetchResult and UseUserProfilesFetchResult.data then UserProfilesModule.Selectors.getUsernameFromId(UseUserProfilesFetchResult.data, value.id) else nil
-				value.name = if UsernameFromId == nil then value.name else UsernameFromId
+		for _, Value in pairs(UseSelectorResult) do
+			if v37(Value) then
+				List[#List + 1] = Value
+				Value.displayName = v38(Value)
+				Value.name = v39(Value)
 			end
 		end
 		table.sort(List, SortFriendsByCorrectedPresenceAndRank)

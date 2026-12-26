@@ -1,4 +1,7 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 17.0ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local UserInputService = game:GetService("UserInputService")
@@ -100,8 +103,6 @@ return function(_)
 		end
 		if UseSignalStateResult and UseSignalStateResult1 < UseSignalStateResult then
 			SetTransferPromptStateModule(UseTransferStoreModuleResult, PromptStateModule.TransferInsufficientBalance)
-			
-			return
 		else
 			ProceedToConfirmModule(UseTransferStoreModuleResult, UseSignalStateResult or 0)
 		end
@@ -112,8 +113,7 @@ return function(_)
 		UseSignalStateResult4,
 		UseSignalStateResult5
 	})
-	local TriggerOnClose = UseTransferStoreModuleResult.triggerOnClose
-	local UseAutoFocusTextBoxOnMountModuleResult = UseAutoFocusTextBoxOnMountModule(UseTextBoxOnChangeRefModule(ReactModule.useCallback(function(p1)
+	local UseTextBoxOnChangeRefModuleResult = UseTextBoxOnChangeRefModule(ReactModule.useCallback(function(p1)
 		-- upvalues: SetSelectedAmountFunction (copy)
 		SetSelectedAmountFunction(p1 or 0)
 	end, { SetSelectedAmountFunction }), (ReactModule.useCallback(function(p1, p2)
@@ -131,7 +131,10 @@ return function(_)
 		UseSignalStateResult,
 		UseSignalStateResult4,
 		UseSignalStateResult5
-	}))), 0.05)
+	})))
+	local TriggerOnClose = UseTransferStoreModuleResult.triggerOnClose
+	local UseTransferSheetFocusModuleResult = if GetFFlagCurrencyTransferFocusNavigationModule() then UseTransferSheetFocusModule(TriggerOnClose) else nil
+	local UseAutoFocusTextBoxOnMountModuleResult = UseAutoFocusTextBoxOnMountModule(UseTextBoxOnChangeRefModuleResult, 0.05)
 	local UseResult1 = ReactModule.useCallback(function(Current)
 		-- upvalues: UseRefResult (copy), UseAutoFocusTextBoxOnMountModuleResult (copy)
 		if Current then
@@ -141,7 +144,7 @@ return function(_)
 	end, { UseAutoFocusTextBoxOnMountModuleResult })
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FFlagCurrencyTransferHideAmountChipsAboveMaxModule (upval), FFlagShowRemainingTransfersForNonPlusModule (upval), UseSignalStateResult6 (copy), TransferBenefitSourceModule (upval), UseSignalStateResult5 (copy)
-		local list = {
+		local List = {
 			{ amount = 25, text = "25" },
 			{ amount = 50, text = "50" },
 			{ amount = 100, text = "100" },
@@ -149,16 +152,16 @@ return function(_)
 		}
 		
 		if not FFlagCurrencyTransferHideAmountChipsAboveMaxModule and (not FFlagShowRemainingTransfersForNonPlusModule or UseSignalStateResult6 ~= TransferBenefitSourceModule.Free) then
-			return list
+			return List
 		end
-		local List = {}
+		local List1 = {}
 		
-		for _, value in list do
-			if value.amount <= UseSignalStateResult5 then
-				table.insert(List, value)
+		for _, Value in List do
+			if Value.amount <= UseSignalStateResult5 then
+				table.insert(List1, Value)
 			end
 		end
-		return List
+		return List1
 	end, { UseSignalStateResult6, UseSignalStateResult5 })
 	local UseResult2 = ReactModule.useCallback(function(p1)
 		-- upvalues: SetSelectedAmountFunction (copy), GetFFlagCurrencyTransferFlowUIImprovementFixModule (upval), UseRefResult (copy)
@@ -175,7 +178,15 @@ return function(_)
 	local IsUseSignalStateResultBelow: boolean = UseStateResult and (UseSignalStateResult > 0 and (UseSignalStateResult < UseSignalStateResult4 or UseSignalStateResult5 < UseSignalStateResult))
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: IsUseSignalStateResultBelow (copy), UseSignalStateResult (copy), UseSignalStateResult4 (copy), FormatNumberModule (upval), LocalizationService (upval), TransferLocaleFormatModule (upval), UseLocalizationResult (copy), UseSignalStateResult5 (copy)
-		return if IsUseSignalStateResultBelow and UseSignalStateResult and UseSignalStateResult > 0 then if UseSignalStateResult < UseSignalStateResult4 then TransferLocaleFormatModule.substituteAmount(UseLocalizationResult.LowerThanMinAmount or "", (tostring((FormatNumberModule(LocalizationService.RobloxLocaleId, UseSignalStateResult4))))) elseif UseSignalStateResult5 < UseSignalStateResult then TransferLocaleFormatModule.substituteAmount(UseLocalizationResult.GreaterThanMaxAmount or "", (tostring((FormatNumberModule(LocalizationService.RobloxLocaleId, UseSignalStateResult5))))) else nil else nil
+		if not IsUseSignalStateResultBelow or not UseSignalStateResult or UseSignalStateResult <= 0 then
+			return nil
+		elseif UseSignalStateResult < UseSignalStateResult4 then
+			return TransferLocaleFormatModule.substituteAmount(UseLocalizationResult.LowerThanMinAmount or "", (tostring((FormatNumberModule(LocalizationService.RobloxLocaleId, UseSignalStateResult4)))))
+		elseif UseSignalStateResult5 < UseSignalStateResult then
+			return TransferLocaleFormatModule.substituteAmount(UseLocalizationResult.GreaterThanMaxAmount or "", (tostring((FormatNumberModule(LocalizationService.RobloxLocaleId, UseSignalStateResult5)))))
+		else
+			return nil
+		end
 	end, {
 		IsUseSignalStateResultBelow, UseSignalStateResult, UseSignalStateResult4,
 		UseSignalStateResult5, UseLocalizationResult.LowerThanMinAmount,
@@ -194,7 +205,7 @@ return function(_)
 			return { UseScaledValueResult, 0.62 }
 		end, { UseScaledValueResult }),
 		onClose = TriggerOnClose,
-		ref = if GetFFlagCurrencyTransferFocusNavigationModule() then UseTransferSheetFocusModule(TriggerOnClose) else nil
+		ref = UseTransferSheetFocusModuleResult
 	}, {
 		Header = ReactModule.createElement(Sheet.Header, {}, {
 			TransferRobuxHeader = ReactModule.createElement(TransferRobuxHeaderModule, {

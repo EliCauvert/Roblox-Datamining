@@ -1,4 +1,7 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local GameInfosReducer = require(Parent.GameInfosRodux).GameInfosReducer
 local ReactModule = require(Parent.React)
@@ -16,8 +19,17 @@ return function(p1, p2, p3)
 	
 	return (ReactModule.useMemo(function()
 		-- upvalues: p3 (copy), GameTileLayoutDataModule (copy), GetValidTileBadgesModule (upval)
-		local TileBadgesByPosition = if p3 then p3 elseif GameTileLayoutDataModule and GameTileLayoutDataModule.tileBadgesByPosition then GameTileLayoutDataModule.tileBadgesByPosition else nil
+		local TileBadgesByPosition = nil
 		
-		return if TileBadgesByPosition then GetValidTileBadgesModule(TileBadgesByPosition) else nil
+		if p3 then
+			TileBadgesByPosition = p3
+		elseif GameTileLayoutDataModule and GameTileLayoutDataModule.tileBadgesByPosition then
+			TileBadgesByPosition = GameTileLayoutDataModule.tileBadgesByPosition
+		end
+		if TileBadgesByPosition then
+			return GetValidTileBadgesModule(TileBadgesByPosition)
+		else
+			return nil
+		end
 	end, { GameTileLayoutDataModule, p3 }))
 end

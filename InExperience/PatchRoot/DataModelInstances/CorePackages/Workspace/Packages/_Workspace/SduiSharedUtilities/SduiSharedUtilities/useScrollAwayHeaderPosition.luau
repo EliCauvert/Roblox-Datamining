@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
 local ReactModule = require(Parent.React)
 local UseDeviceInsetsFunction = require(Parent.Responsive).useDeviceInsets
 local AppNavBarModule = require(Parent.AppNavBar)
@@ -15,11 +18,11 @@ return function(p1)
 		-- upvalues: IsScrollAwayHeightAbove (copy), p1 (copy), Top (copy), HeaderHeightBinding (copy), VisibilityControl (upval)
 		if IsScrollAwayHeightAbove and p1.scrollAwayHeight then
 			local ScrollAwayHeight: number = p1.scrollAwayHeight
-			local TopDelta = if Top > 0 and Top < ScrollAwayHeight then Top - ScrollAwayHeight else -1e999
+			local TopDelta = if Top > 0 and Top < ScrollAwayHeight then Top - ScrollAwayHeight else -math.huge
 			
-			return (if HeaderHeightBinding == nil then VisibilityControl.getHeaderBinding():map(function(p2)
+			return (if HeaderHeightBinding == nil then VisibilityControl.getHeaderBinding():map(function(Scale)
 				-- upvalues: ScrollAwayHeight (copy)
-				return p2 * ScrollAwayHeight
+				return Scale * ScrollAwayHeight
 			end) else HeaderHeightBinding):map(function(p2): UDim2
 				-- upvalues: ScrollAwayHeight (copy), TopDelta (copy)
 				return UDim2.new(0, 0, 0, (math.max(p2 - ScrollAwayHeight, TopDelta)))

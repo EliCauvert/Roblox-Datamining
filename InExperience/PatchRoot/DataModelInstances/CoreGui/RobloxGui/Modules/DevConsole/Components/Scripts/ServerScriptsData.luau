@@ -1,8 +1,11 @@
-﻿local CircularBufferModule = require(script.Parent.Parent.Parent.CircularBuffer)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local CircularBufferModule = require(script.Parent.Parent.Parent.CircularBuffer)
 local SignalModule = require(script.Parent.Parent.Parent.Signal)
 local Number: number? = tonumber(settings():GetFVariable("NewDevConsoleMaxGraphCount"))
 local ChartHeaderNames = require(script.Parent.Parent.Parent.Constants).ServerScriptsFormatting.ChartHeaderNames
-local config = {
+local Methods = {
 	[ChartHeaderNames[1]] = function(p1, p2): boolean
 		return p1.dataStats.dataSet:back().name < p2.dataStats.dataSet:back().name
 	end,
@@ -16,109 +19,107 @@ local config = {
 local MinOfTableModule = require(script.Parent.Parent.Parent.Util.minOfTable)
 local MaxOfTableModule = require(script.Parent.Parent.Parent.Util.maxOfTable)
 local GetClientReplicatorModule = require(script.Parent.Parent.Parent.Util.getClientReplicator)
-local ServerScriptsDataModule = {}
-ServerScriptsDataModule.__index = ServerScriptsDataModule
+local Module = {}
+Module.__index = Module
 
-function ServerScriptsDataModule.new()
-	-- upvalues: ServerScriptsDataModule (copy), SignalModule (copy), ChartHeaderNames (copy)
-	local t = {}
-	setmetatable(t, ServerScriptsDataModule)
-	t._serverScriptsUpdated = SignalModule.new()
-	t._serverScriptsData = {}
-	t._lastUpdate = 0
-	t._sortedScriptsData = {}
-	t._sortType = ChartHeaderNames[1]
-	t._isRunning = false
+function Module.new()
+	-- upvalues: Module (copy), SignalModule (copy), ChartHeaderNames (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T._serverScriptsUpdated = SignalModule.new()
+	T._serverScriptsData = {}
+	T._lastUpdate = 0
+	T._sortedScriptsData = {}
+	T._sortType = ChartHeaderNames[1]
+	T._isRunning = false
 	
-	return t
+	return T
 end
 
-function ServerScriptsDataModule:setSortType(_sortType)
-	-- upvalues: config (copy)
-	if config[_sortType] then
+function Module:setSortType(_sortType)
+	-- upvalues: Methods (copy)
+	if Methods[_sortType] then
 		self._sortType = _sortType
-		table.sort(self._sortedScriptsData, config[self._sortType])
-		
-		return
+		table.sort(self._sortedScriptsData, Methods[self._sortType])
 	else
 		error(string.format("attempted to pass invalid sortType: %s", (tostring(_sortType))), 2)
 	end
 end
 
-function ServerScriptsDataModule:getSortType()
+function Module:getSortType()
 	return self._sortType
 end
 
-function ServerScriptsDataModule:Signal()
+function Module:Signal()
 	return self._serverScriptsUpdated
 end
 
-function ServerScriptsDataModule:getCurrentData()
+function Module:getCurrentData()
 	return self._sortedScriptsData
 end
 
-function ServerScriptsDataModule:updateScriptsData(Scripts)
+function Module:updateScriptsData(Scripts)
 	-- upvalues: CircularBufferModule (copy), Number (copy), MaxOfTableModule (copy), MinOfTableModule (copy)
 	self._lastUpdate = os.time()
 	
-	for Name, _script in pairs(Scripts) do
+	for Name, Script1 in pairs(Scripts) do
 		if not self._serverScriptsData[Name] then
 			local NewCircularBuffer = CircularBufferModule.new(Number)
-			NewCircularBuffer:push_back({ data = _script, time = self._lastUpdate })
+			NewCircularBuffer:push_back({ data = Script1, time = self._lastUpdate })
 			self._serverScriptsData[Name] = {
-				max = _script,
-				min = _script,
+				max = Script1,
+				min = Script1,
 				dataSet = NewCircularBuffer
 			}
 			table.insert(self._sortedScriptsData, { name = Name, dataStats = self._serverScriptsData[Name] })
 			continue
 		end
-		local t = {}
+		local T = {}
 		
-		for i, value in pairs(self._serverScriptsData[Name].max) do
-			t[i] = value
+		for i, Value in pairs(self._serverScriptsData[Name].max) do
+			T[i] = Value
 		end
-		local t1 = {}
+		local T1 = {}
 		
-		for i1, value1 in pairs(self._serverScriptsData[Name].min) do
-			t1[i1] = value1
+		for i1, Value1 in pairs(self._serverScriptsData[Name].min) do
+			T1[i1] = Value1
 		end
-		local Push_backResult = self._serverScriptsData[Name].dataSet:push_back({ data = _script, time = self._lastUpdate })
+		local Push_backResult = self._serverScriptsData[Name].dataSet:push_back({ data = Script1, time = self._lastUpdate })
 		
 		if Push_backResult then
-			for i2, entry in pairs(Push_backResult.data) do
-				if t[i2] == entry then
+			for i2, Entry in pairs(Push_backResult.data) do
+				if T[i2] == Entry then
 					local IteratorResult = self._serverScriptsData[Name].dataSet:iterator()
 					local Key = IteratorResult:next()
-					t[i2] = t1[i2]
+					T[i2] = T1[i2]
 					while Key do
-						t[i2] = Key.data[i2] < t[i2] and t[i2] or Key.data[i2]
+						T[i2] = Key.data[i2] < T[i2] and T[i2] or Key.data[i2]
 						Key = IteratorResult:next()
 					end
 				end
 			end
-			for i3, entry1 in pairs(Push_backResult.data) do
-				if t1[i3] == entry1 then
+			for i3, Entry1 in pairs(Push_backResult.data) do
+				if T1[i3] == Entry1 then
 					local IteratorResult = self._serverScriptsData[Name].dataSet:iterator()
 					local Key = IteratorResult:next()
-					t1[i3] = t[i3]
+					T1[i3] = T[i3]
 					while Key do
-						t1[i3] = t1[i3] < Key.data[i3] and t1[i3] or Key.data[i3]
+						T1[i3] = T1[i3] < Key.data[i3] and T1[i3] or Key.data[i3]
 						Key = IteratorResult:next()
 					end
 				end
 			end
 		end
-		self._serverScriptsData[Name].max = MaxOfTableModule(t, _script)
-		self._serverScriptsData[Name].min = MinOfTableModule(t1, _script)
+		self._serverScriptsData[Name].max = MaxOfTableModule(T, Script1)
+		self._serverScriptsData[Name].min = MinOfTableModule(T1, Script1)
 	end
 end
 
-function ServerScriptsDataModule:isRunning()
+function Module:isRunning()
 	return self._isRunning
 end
 
-function ServerScriptsDataModule:start()
+function Module:start()
 	-- upvalues: GetClientReplicatorModule (copy)
 	local ClientReplicatorModule = GetClientReplicatorModule()
 	
@@ -140,7 +141,7 @@ function ServerScriptsDataModule:start()
 	end
 end
 
-function ServerScriptsDataModule:stop()
+function Module:stop()
 	if self._statsListenerConnection then
 		self._statsListenerConnection:Disconnect()
 		self._statsListenerConnection = nil
@@ -148,4 +149,4 @@ function ServerScriptsDataModule:stop()
 	self._isRunning = false
 end
 
-return ServerScriptsDataModule
+return Module

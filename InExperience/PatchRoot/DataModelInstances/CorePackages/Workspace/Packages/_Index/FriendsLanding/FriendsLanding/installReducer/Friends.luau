@@ -1,13 +1,16 @@
-﻿local RoduxFriends = require(script:FindFirstAncestor("FriendsLanding").dependencies).RoduxFriends
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local RoduxFriends = require(script:FindFirstAncestor("FriendsLanding").dependencies).RoduxFriends
 local ConvertActionsModule = require(script.Parent.convertActions)
 local FriendsActionAdaptorModule = require(script.Parent.friendsActionAdaptor)
-local config = {
+local Config = {
 	countsByUserId = {},
 	byUserId = {},
 	requests = { receivedCount = 0 }
 }
 
 return function(p1)
-	-- upvalues: ConvertActionsModule (copy), RoduxFriends (copy), FriendsActionAdaptorModule (copy), config (copy)
-	return ConvertActionsModule(RoduxFriends.installReducer(), FriendsActionAdaptorModule(p1), config)
+	-- upvalues: ConvertActionsModule (copy), RoduxFriends (copy), FriendsActionAdaptorModule (copy), Config (copy)
+	return ConvertActionsModule(RoduxFriends.installReducer(), FriendsActionAdaptorModule(p1), Config)
 end

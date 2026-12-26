@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local ArgCheckModule = require(Parent1.ArgCheck)
 local AppCommonLibModule = require(Parent1.AppCommonLib)
@@ -65,18 +68,21 @@ return function(p1, p2, p3)
 		return
 	end
 	if Presentation ~= "ExternalBrowser" then
-		local config = {
+		local OpenFunction: (any, any, any) -> () = (p3 and p3.webViewWindow or WebViewWindowModule.getDefault()).open
+		local Url = AccountSettingsPageModule.getUrl(p1)
+		local Title = AccountSettingsPageModule.getTitle(p1)
+		local Data = {
 			windowType = if IsInApp() then "Fullscreen" else "Dialog",
 			onClosed = OnClosedFunction
 		}
-		local IsInApp = p3 and p3.isInApp or isInApp;
-		(p3 and p3.webViewWindow or WebViewWindowModule.getDefault()).open(AccountSettingsPageModule.getUrl(p1), AccountSettingsPageModule.getTitle(p1), config)
+		local IsInApp = p3 and p3.isInApp or isInApp
+		OpenFunction(Url, Title, Data)
 		
 		return
 	end
 	local OpenExternalUrl: (any) -> () = p3 and p3.openExternalUrl or openExternalUrl
 	
-	local function close()
+	local function close() --[[ Line: 121 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: OnClosedFunction (copy)
 		if OnClosedFunction then
 			OnClosedFunction()
@@ -85,19 +91,13 @@ return function(p1, p2, p3)
 	
 	if (p3 and p3.isLeaveConfirmationEnabled or GetFFlagAccountSettingsEntryPointsXRLeaveConfirmation)() then
 		(p3 and p3.confirmLeave or LeaveRobloxConfirmationModule.confirm)(function()
-			-- upvalues: OpenExternalUrl (copy), AccountSettingsPageModule (upval), p1 (copy), OnClosedFunction (copy)
+			-- upvalues: OpenExternalUrl (copy), AccountSettingsPageModule (upval), p1 (copy), OnClosedFunction (copy), close (copy)
 			OpenExternalUrl(AccountSettingsPageModule.getUrl(p1))
-			
-			if OnClosedFunction then
-				OnClosedFunction()
-			end
+			close()
 		end, close)
 		
 		return
 	end
 	OpenExternalUrl(AccountSettingsPageModule.getUrl(p1))
-	
-	if OnClosedFunction then
-		OnClosedFunction()
-	end
+	close()
 end

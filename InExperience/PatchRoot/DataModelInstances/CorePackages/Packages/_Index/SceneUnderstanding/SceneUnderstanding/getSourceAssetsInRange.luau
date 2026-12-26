@@ -1,4 +1,7 @@
-﻿local SceneUnderstanding = script:FindFirstAncestor("SceneUnderstanding")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local SceneUnderstanding = script:FindFirstAncestor("SceneUnderstanding")
 local FindSourceAssetsFromDescendantModule = require(SceneUnderstanding.findSourceAssetsFromDescendant)
 local GetSourceAssetsFromDescendantsModule = require(SceneUnderstanding.getSourceAssetsFromDescendants)
 local IsSourceAssetModule = require(SceneUnderstanding.isSourceAsset)
@@ -8,9 +11,9 @@ return function(Position, p1)
 	-- upvalues: RangeQueryOptionsModule (copy), IsSourceAssetModule (copy), FindSourceAssetsFromDescendantModule (copy), GetSourceAssetsFromDescendantsModule (copy)
 	local List = {}
 	
-	for _, value in workspace:GetPartBoundsInRadius(Position, RangeQueryOptionsModule.new(p1).maxDistance) do
-		if IsSourceAssetModule(value) or #FindSourceAssetsFromDescendantModule(value) > 0 then
-			table.insert(List, value)
+	for _, Value in workspace:GetPartBoundsInRadius(Position, RangeQueryOptionsModule.new(p1).maxDistance) do
+		if IsSourceAssetModule(Value) or #FindSourceAssetsFromDescendantModule(Value) > 0 then
+			table.insert(List, Value)
 		end
 	end
 	return GetSourceAssetsFromDescendantsModule(List)

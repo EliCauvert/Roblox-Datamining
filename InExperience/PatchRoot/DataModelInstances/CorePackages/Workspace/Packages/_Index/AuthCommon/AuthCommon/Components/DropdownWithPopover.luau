@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
@@ -44,9 +47,9 @@ return ReactModule.memo(function(p1)
 			
 			return
 		end
-		for _, cellData in ipairs(p1.cellDatas) do
-			if cellData.value == p1.value then
-				UseStateResult2_1(cellData)
+		for _, CellData in ipairs(p1.cellDatas) do
+			if CellData.value == p1.value then
+				UseStateResult2_1(CellData)
 				break
 			end
 		end
@@ -90,6 +93,46 @@ return ReactModule.memo(function(p1)
 		UseStateResult, p1.focusValueOnOpen, p1.value, p1.cellDatas, IsFocus,
 		UseFocusGuiObjectResult
 	})
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), UseResult (copy), ReactModule (upval), View (upval), UseRefResult2 (copy), UseStateResult1 (copy), Text (upval)
+		local Elements = {}
+		
+		for _, CellData in ipairs(p1.cellDatas) do
+			table.insert(Elements, ReactModule.createElement(View, {
+				onActivated = function()
+					-- upvalues: p1 (upval), CellData (copy), UseResult (upval)
+					p1.onChange(CellData.value)
+					UseResult()
+				end,
+				ref = function(p2)
+					-- upvalues: UseRefResult2 (upval), CellData (copy)
+					UseRefResult2.current[CellData.value] = p2
+				end,
+				selection = { Selectable = true },
+				tag = {
+					["size-full-0"] = true,
+					["auto-y"] = true,
+					["padding-small"] = true,
+					["radius-medium"] = true,
+					["bg-shift-200"] = UseStateResult1 == CellData
+				}
+			}, {
+				TextContainer = ReactModule.createElement(View, { tag = "size-full-0 auto-y" }, {
+					Text = ReactModule.createElement(Text, {
+						TextWrapped = true,
+						tag = "auto-xy",
+						Text = CellData.text,
+						TextXAlignment = Enum.TextXAlignment.Left
+					})
+				})
+			}))
+		end
+		return Elements
+	end, { p1.cellDatas, UseStateResult1, p1.onChange, UseResult })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy), UseStateResult (copy)
+		UseStateResult2(not UseStateResult)
+	end, { UseStateResult })
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
@@ -105,10 +148,7 @@ return ReactModule.memo(function(p1)
 				Size = UDim2.new(0, UseStateResult3.X, 0, UseStateResult3.Y)
 			}, {
 				DropdownButton = ReactModule.createElement(SideModalDropdownButtonModule, {
-					onActivated = ReactModule.useCallback(function()
-						-- upvalues: UseStateResult2 (copy), UseStateResult (copy)
-						UseStateResult2(not UseStateResult)
-					end, { UseStateResult }),
+					onActivated = UseResult1,
 					text = if UseStateResult1.text and #UseStateResult1.text > 0 then UseStateResult1.text elseif p1.placeholder then p1.placeholder else "",
 					isDropdownError = p1.errorState,
 					backgroundColorToken = p1.backgroundColorToken,
@@ -149,42 +189,7 @@ return ReactModule.memo(function(p1)
 									UseStateResult2_3(Frame.AbsoluteSize)
 								end,
 								ref = UseRefResult1
-							}, (ReactModule.useMemo(function()
-								-- upvalues: p1 (copy), UseResult (copy), ReactModule (upval), View (upval), UseRefResult2 (copy), UseStateResult1 (copy), Text (upval)
-								local Elements = {}
-								
-								for _, cellData in ipairs(p1.cellDatas) do
-									table.insert(Elements, ReactModule.createElement(View, {
-										onActivated = function()
-											-- upvalues: p1 (upval), cellData (copy), UseResult (upval)
-											p1.onChange(cellData.value)
-											UseResult()
-										end,
-										ref = function(p2)
-											-- upvalues: UseRefResult2 (upval), cellData (copy)
-											UseRefResult2.current[cellData.value] = p2
-										end,
-										selection = { Selectable = true },
-										tag = {
-											["size-full-0"] = true,
-											["auto-y"] = true,
-											["padding-small"] = true,
-											["radius-medium"] = true,
-											["bg-shift-200"] = UseStateResult1 == cellData
-										}
-									}, {
-										TextContainer = ReactModule.createElement(View, { tag = "size-full-0 auto-y" }, {
-											Text = ReactModule.createElement(Text, {
-												TextWrapped = true,
-												tag = "auto-xy",
-												Text = cellData.text,
-												TextXAlignment = Enum.TextXAlignment.Left
-											})
-										})
-									}))
-								end
-								return Elements
-							end, { p1.cellDatas, UseStateResult1, p1.onChange, UseResult })))
+							}, UseMemoResult)
 						})
 					})
 				})

@@ -1,4 +1,7 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 25.4ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local ReactModule = require(Parent.React)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
@@ -68,14 +71,26 @@ return function(Gui)
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: Gui (copy), UseRefResult (ref)
 		if Gui.onTouchLongPress and not Gui.isDisabled then
+			local Current = UseRefResult.current
 			UseRefResult.current = true
 			
-			if UseRefResult.current == false then
+			if Current == false then
 				Gui.onTouchLongPress()
 			end
 		end
 	end, { Gui.onTouchLongPress, Gui.isDisabled })
-	local UseResult2 = if FFlagLuaAppContinueSortInstantPlay then ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: UseRefResult (ref), Gui (copy)
+		if UseRefResult.current then
+			UseRefResult.current = false
+			
+			return
+		end
+		if Gui.onActivated and not Gui.isDisabled then
+			Gui.onActivated()
+		end
+	end, { Gui.onActivated, Gui.isDisabled })
+	local UseResult3 = if FFlagLuaAppContinueSortInstantPlay then ReactModule.useCallback(function()
 		-- upvalues: UseRefResult (ref), Gui (copy)
 		if UseRefResult.current then
 			UseRefResult.current = false
@@ -116,17 +131,7 @@ return function(Gui)
 			SelectionImageObject = UseCursorResult,
 			Active = not Gui.isDisabled,
 			[ReactModule.Change.GuiState] = UseResult,
-			[ReactModule.Event.Activated] = ReactModule.useCallback(function()
-				-- upvalues: UseRefResult (ref), Gui (copy)
-				if UseRefResult.current then
-					UseRefResult.current = false
-					
-					return
-				end
-				if Gui.onActivated and not Gui.isDisabled then
-					Gui.onActivated()
-				end
-			end, { Gui.onActivated, Gui.isDisabled }),
+			[ReactModule.Event.Activated] = UseResult2,
 			[ReactModule.Event.SelectionGained] = Gui.onSelectionGained,
 			[ReactModule.Event.SelectionLost] = Gui.onSelectionLost,
 			[ReactModule.Event.TouchLongPress] = UseResult1,
@@ -189,7 +194,7 @@ return function(Gui)
 				BorderSizePixel = 0,
 				Active = if FFlagLuaAppContinueSortInstantPlay and HasOnMetadataActivated then not Gui.isDisabled else nil,
 				[ReactModule.Change.GuiState] = if FFlagLuaAppContinueSortInstantPlay and HasOnMetadataActivated then UseResult else nil,
-				[ReactModule.Event.TouchTap] = if FFlagLuaAppContinueSortInstantPlay and HasOnMetadataActivated then UseResult2 else nil,
+				[ReactModule.Event.TouchTap] = if FFlagLuaAppContinueSortInstantPlay and HasOnMetadataActivated then UseResult3 else nil,
 				[ReactModule.Event.TouchLongPress] = if FFlagLuaAppContinueSortInstantPlay and HasOnMetadataActivated then UseResult1 else nil
 			}, {
 				UICorner = if Gui.isContained then ReactModule.createElement("UICorner", { CornerRadius = _UDim }) else nil,

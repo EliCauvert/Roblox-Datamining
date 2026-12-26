@@ -1,4 +1,7 @@
-﻿local TopicInfosRodux = script:FindFirstAncestor("TopicInfosRodux")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local TopicInfosRodux = script:FindFirstAncestor("TopicInfosRodux")
 local AddTopicInfosModule = require(TopicInfosRodux.AddTopicInfos)
 local Parent = TopicInfosRodux.Parent
 local CryoModule = require(Parent.Cryo)
@@ -8,17 +11,17 @@ return {
 	key = "TopicInfosKey",
 	reducer = function(p1, p2)
 		-- upvalues: AddTopicInfosModule (copy), CryoModule (copy)
-		local P0 = p1 or {}
-		assert(P0, "")
+		local p3 = p1 or {}
+		assert(p3, "")
 		
 		if p2.type == AddTopicInfosModule.name then
-			local t = {}
+			local T = {}
 			
-			for _, topicInfo in p2.topicInfos do
-				t[topicInfo.uniqueKey] = topicInfo
+			for _, TopicInfo in p2.topicInfos do
+				T[TopicInfo.uniqueKey] = TopicInfo
 			end
-			P0 = CryoModule.Dictionary.join(P0, t)
+			p3 = CryoModule.Dictionary.join(p3, T)
 		end
-		return P0
+		return p3
 	end
 }

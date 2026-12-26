@@ -1,11 +1,14 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local Parent = script.Parent.Parent
 local Error1 = require(Parent.Parent.LuauPolyfill).Error
 local HttpService = game:GetService("HttpService")
 local InvariantModule = require(Parent.jsUtils.invariant)
 
 local function elementsThatOverlapOffsets(Input, ItemCount, Callback)
 	-- upvalues: InvariantModule (copy), HttpService (copy)
-	local t = {}
+	local T = {}
 	local Count = 0
 	
 	for i = 1, ItemCount do
@@ -13,20 +16,20 @@ local function elementsThatOverlapOffsets(Input, ItemCount, Callback)
 		local NewOffset = CallbackResult.offset + CallbackResult.length
 		
 		for i1 = 1, #Input do
-			if t[i1] == nil and Input[i1] <= NewOffset then
-				t[i1] = i
+			if T[i1] == nil and Input[i1] <= NewOffset then
+				T[i1] = i
 				Count += 1
 				
 				if i1 == #Input then
 					if Count ~= #Input then
 						InvariantModule(Count == #Input, "bad offsets input, should be in increasing order: %s", HttpService:JSONEncode(Input))
 					end
-					return t
+					return T
 				end
 			end
 		end
 	end
-	return t
+	return T
 end
 
 return {
@@ -72,7 +75,7 @@ return {
 		end
 		local Visible1 = { first = Unpacked2, last = Unpacked3 }
 		local LastDelta = Visible1.last - Visible1.first + 1 - math.max(0, math.min(Visible1.last, Visible.last) + 1 - math.max(Visible1.first, Visible.first))
-		while Unpacked2 > Unpacked or Unpacked4 > Unpacked3 do
+		while not (Unpacked2 <= Unpacked and Unpacked4 <= Unpacked3) do
 			local IsLastDeltaAbove = p2 <= LastDelta
 			local IsUnpackedBelow: boolean = Unpacked2 <= Visible.first or Visible.last < Unpacked2
 			local NoIsLastDeltaAbove: boolean = Unpacked < Unpacked2 and (not IsLastDeltaAbove or not IsUnpackedBelow)
@@ -92,7 +95,7 @@ return {
 			end
 			Unpacked3 += 1
 		end
-		if Unpacked2 > Unpacked3 or Unpacked2 < 1 or Unpacked3 > CallbackResult or Unpacked > Unpacked2 or Unpacked3 > Unpacked4 or Unpacked2 > Visible1.first or Visible1.last > Unpacked3 then
+		if not (Unpacked2 <= Unpacked3 and Unpacked2 >= 1 and Unpacked3 <= CallbackResult and Unpacked <= Unpacked2 and Unpacked3 <= Unpacked4 and Unpacked2 <= Visible1.first and Visible1.last <= Unpacked3) then
 			error(Error1.new("Bad window calculation " .. HttpService:JSONEncode({
 				first = Unpacked2,
 				last = Unpacked3,

@@ -1,10 +1,13 @@
-﻿return function(List)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+return function(List)
 	if not List then
 		return nil
 	end
-	for i, value in pairs(List) do
-		if i ~= "measurement_score" and type(value) == "table" then
-			return value
+	for i, Value in pairs(List) do
+		if i ~= "measurement_score" and type(Value) == "table" then
+			return Value
 		end
 	end
 	return nil

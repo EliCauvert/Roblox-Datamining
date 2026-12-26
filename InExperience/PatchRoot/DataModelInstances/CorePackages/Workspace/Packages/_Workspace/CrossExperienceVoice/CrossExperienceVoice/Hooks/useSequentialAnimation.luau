@@ -1,4 +1,7 @@
-﻿local CrossExperienceVoice = script:FindFirstAncestor("CrossExperienceVoice")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CrossExperienceVoice = script:FindFirstAncestor("CrossExperienceVoice")
 local DependenciesModule = require(CrossExperienceVoice.dependencies)
 local React = DependenciesModule.React
 local ReactOtter = DependenciesModule.ReactOtter
@@ -17,7 +20,7 @@ return function(p1)
 	
 	return UseAnimatedBindingResult, (React.useCallback(function(p2, p3)
 		-- upvalues: UseRefResult (copy), UseAnimatedBindingResult2 (copy), ReactOtter (upval)
-		local function _(p4, Current)
+		local function animateStep(p4, Current) --[[ Line: 21 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: UseRefResult (upval), UseAnimatedBindingResult2 (upval), ReactOtter (upval)
 			UseRefResult.current = Current
 			UseAnimatedBindingResult2(ReactOtter.ease(p4.value, {
@@ -27,22 +30,17 @@ return function(p1)
 		end
 		
 		local function animateImpl(p4, p5, Callback)
-			-- upvalues: animateImpl (copy), UseRefResult (upval), UseAnimatedBindingResult2 (upval), ReactOtter (upval)
+			-- upvalues: animateImpl (copy), UseRefResult (upval), UseAnimatedBindingResult2 (upval), ReactOtter (upval), animateStep (copy)
 			local v1 = p4[p5]
 			
 			if v1 ~= nil then
-				function UseRefResult.current()
+				animateStep(v1, function()
 					-- upvalues: Callback (copy), p5 (copy), animateImpl (upval), p4 (copy)
 					if Callback then
 						Callback(p5)
 					end
 					animateImpl(p4, p5 + 1, Callback)
-				end
-				
-				UseAnimatedBindingResult2(ReactOtter.ease(v1.value, {
-					duration = v1.durationInMs / 1000,
-					easingStyle = v1.easingStyle
-				}))
+				end)
 			end
 		end
 		

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local ReactModule = require(Parent.React)
@@ -8,8 +11,12 @@ local WorldTouchControlsViewModule = require(script.Parent.WorldTouchControlsVie
 local _ = require(BuildExperience.WorldTouchControls.createWorldTouchInput)
 local UseWorldTouchControlsViewModelModule = require(script.Parent.useWorldTouchControlsViewModel)
 
-local function toRect(Frame: Frame)
-	return if Frame == nil then nil else Rect.new(Frame.AbsolutePosition, Frame.AbsolutePosition + Frame.AbsoluteSize)
+local function toRect(Frame: Frame): Rect?
+	if Frame == nil then
+		return nil
+	else
+		return Rect.new(Frame.AbsolutePosition, Frame.AbsolutePosition + Frame.AbsoluteSize)
+	end
 end
 
 local function getControlsArea(UseSignalStateResult, UseSignalStateResult1, UseSignalStateResult2, p1): Rect?
@@ -17,10 +24,10 @@ local function getControlsArea(UseSignalStateResult, UseSignalStateResult1, UseS
 		return nil
 	else
 		local ZeroVector = if p1 == nil then Vector2.zero else p1.Min
-		local Largest = math.max(UseSignalStateResult.Min.Y, if p1 == nil then -1e999 else p1.Min.Y)
-		local Largest1 = math.max(UseSignalStateResult.Min.X, if p1 == nil then -1e999 else p1.Min.X)
+		local Largest = math.max(UseSignalStateResult.Min.Y, if p1 == nil then -math.huge else p1.Min.Y)
+		local Largest1 = math.max(UseSignalStateResult.Min.X, if p1 == nil then -math.huge else p1.Min.X)
 		
-		return Rect.new(Vector2.new(Largest1, Largest) - ZeroVector, Vector2.new(math.max(Largest1, (math.min(UseSignalStateResult.Max.X, UseSignalStateResult2 or 1e999, if p1 == nil then 1e999 else p1.Max.X))), (math.max(Largest, (math.min(UseSignalStateResult.Max.Y, UseSignalStateResult1 or 1e999, if p1 == nil then 1e999 else p1.Max.Y))))) - ZeroVector)
+		return Rect.new(Vector2.new(Largest1, Largest) - ZeroVector, Vector2.new(math.max(Largest1, (math.min(UseSignalStateResult.Max.X, UseSignalStateResult2 or math.huge, if p1 == nil then math.huge else p1.Max.X))), (math.max(Largest, (math.min(UseSignalStateResult.Max.Y, UseSignalStateResult1 or math.huge, if p1 == nil then math.huge else p1.Max.Y))))) - ZeroVector)
 	end
 end
 
@@ -34,12 +41,12 @@ local function useScreenRect(Frame: Frame)
 			
 			return nil
 		else
-			local function update()
+			local function update() --[[ Line: 52 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: UseStateResult2 (upval), toRect (upval), Frame (upval)
 				UseStateResult2(toRect(Frame))
 			end
 			
-			UseStateResult2(toRect(Frame))
+			update()
 			local Connections = {
 				Frame:GetPropertyChangedSignal("AbsolutePosition"):Connect(update),
 				Frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
@@ -47,8 +54,8 @@ local function useScreenRect(Frame: Frame)
 			
 			return function()
 				-- upvalues: Connections (copy)
-				for _, connection in Connections do
-					connection:Disconnect()
+				for _, Connection in Connections do
+					Connection:Disconnect()
 				end
 			end
 		end

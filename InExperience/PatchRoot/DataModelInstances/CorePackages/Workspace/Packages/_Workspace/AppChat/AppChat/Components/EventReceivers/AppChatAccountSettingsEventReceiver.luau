@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local RealtimeDeliveryModule = require(Parent.RealtimeDelivery)
@@ -88,7 +91,7 @@ return function(p1)
 	RealtimeDeliveryModule.useRealtimeNamespace("UserSettingsChanged", function(p2)
 		-- upvalues: NewResult (upval), UseDispatchResult (copy), ReloadAllMessagesModule (upval), UseResult (copy)
 		if p2.SettingsChanged then
-			local v1 = false
+			local Enabled = false
 			local FoundIndex: number? = table.find(p2.SettingsChanged, "WhoCanUsePartyChatWithMe")
 			
 			if FoundIndex then
@@ -98,7 +101,7 @@ return function(p1)
 					NewResult:warn("Failed to reload all messages after party setting change", Err)
 				end)
 			end
-			if v1 or (table.find(p2.SettingsChanged, "WhoCanPartyWithMe") or (table.find(p2.SettingsChanged, "WhoCanUsePartyVoiceWithMe") or FoundIndex)) then
+			if Enabled or (table.find(p2.SettingsChanged, "WhoCanPartyWithMe") or (table.find(p2.SettingsChanged, "WhoCanUsePartyVoiceWithMe") or FoundIndex)) then
 				NewResult:info("Received privacy setting notification, fetching chat metadata")
 				UseResult()
 			end
@@ -131,8 +134,6 @@ return function(p1)
 		if UseIsAppLoadedModuleResult then
 			v30(p1.isInExperience)
 			UseResult()
-			
-			return
 		end
 	end, {
 		UseResult,
@@ -147,8 +148,6 @@ return function(p1)
 		if ConnectionState == Enum.ConnectionState.Connected and p2 and UseIsAppLoadedModuleResult then
 			v30(p1.isInExperience)
 			UseResult()
-			
-			return
 		end
 	end, {
 		UseResult,

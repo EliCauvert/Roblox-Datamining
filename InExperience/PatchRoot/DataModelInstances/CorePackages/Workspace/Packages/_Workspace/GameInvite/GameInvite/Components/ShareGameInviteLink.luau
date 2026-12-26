@@ -1,4 +1,7 @@
-﻿local GameInvite = script:FindFirstAncestor("GameInvite")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local GameInvite = script:FindFirstAncestor("GameInvite")
 local Parent = GameInvite.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -21,20 +24,20 @@ local Images = UIBloxModule.App.ImageSet.Images
 game:DefineFastFlag("generateGameInviteShareLinkOnClick", false)
 local IconsActionsShare = Images["icons/actions/share"]
 local IconsMenuLink = Images["icons/menu/link"]
-local config = {
+local Config = {
 	copied = "Feature.SocialShare.Label.Copied",
 	copyLink = "Feature.SocialShare.Action.CopyLink"
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseSelectorFunction (copy), UseStyleFunction (copy), UseDispatchFunction (copy), GetLocalizedStringsFunction (copy), config (copy), ShareLinksNetworking (copy), ShareLinksRodux (copy), GameInviteAnalyticsManagerModule (copy), Default (copy), ThrottleFunction (copy), LinkButton (copy), NetworkStatus (copy), ImageSetButton (copy), IconsMenuLink (copy), IconsActionsShare (copy)
+	-- upvalues: ReactModule (copy), UseSelectorFunction (copy), UseStyleFunction (copy), UseDispatchFunction (copy), GetLocalizedStringsFunction (copy), Config (copy), ShareLinksNetworking (copy), ShareLinksRodux (copy), GameInviteAnalyticsManagerModule (copy), Default (copy), ThrottleFunction (copy), LinkButton (copy), NetworkStatus (copy), ImageSetButton (copy), IconsMenuLink (copy), IconsActionsShare (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseSelectorResult = UseSelectorFunction(function(p2)
 		return p2
 	end)
 	local UseStyleResult = UseStyleFunction()
 	local UseDispatchResult = UseDispatchFunction()
-	local LocalizedStrings = GetLocalizedStringsFunction(config)
+	local LocalizedStrings = GetLocalizedStringsFunction(Config)
 	local ShareInviteLink = UseSelectorResult.ShareLinks.Invites.ShareInviteLink
 	
 	local function v25()
@@ -83,36 +86,42 @@ return function(p1)
 		end
 	end)
 	
-	return if p1.isDesktop then if p1.isFullSize then ReactModule.createElement("Frame", {
-		BorderSizePixel = 0,
-		BackgroundTransparency = 1,
-		Size = p1.size,
-		LayoutOrder = p1.layoutOrder
-	}, {
-		LinkButton = ReactModule.createElement(LinkButton, {
-			isLoading = false,
-			isDisabled = Status == NetworkStatus.Fetching or UseStateResult,
-			onActivated = ThrottleResult,
-			size = p1.size,
-			text = UseStateResult and LocalizedStrings.copied or LocalizedStrings.copyLink
+	if not p1.isDesktop then
+		return ReactModule.createElement(ImageSetButton, {
+			LayoutOrder = p1.layoutOrder,
+			BackgroundTransparency = 1,
+			Size = p1.size,
+			[ReactModule.Event.Activated] = ThrottleResult,
+			Image = IconsActionsShare,
+			ImageColor3 = UseStyleResult.Theme.IconEmphasis.Color,
+			ImageTransparency = UseStyleResult.Theme.IconEmphasis.Transparency,
+			BorderSizePixel = 0
 		})
-	}) else ReactModule.createElement(ImageSetButton, {
-		LayoutOrder = p1.layoutOrder,
-		BackgroundTransparency = 1,
-		Size = p1.size,
-		[ReactModule.Event.Activated] = ThrottleResult,
-		Image = IconsMenuLink,
-		ImageColor3 = UseStyleResult.Theme.IconEmphasis.Color,
-		ImageTransparency = UseStyleResult.Theme.IconEmphasis.Transparency,
-		BorderSizePixel = 0
-	}) else ReactModule.createElement(ImageSetButton, {
-		LayoutOrder = p1.layoutOrder,
-		BackgroundTransparency = 1,
-		Size = p1.size,
-		[ReactModule.Event.Activated] = ThrottleResult,
-		Image = IconsActionsShare,
-		ImageColor3 = UseStyleResult.Theme.IconEmphasis.Color,
-		ImageTransparency = UseStyleResult.Theme.IconEmphasis.Transparency,
-		BorderSizePixel = 0
-	})
+	elseif p1.isFullSize then
+		return ReactModule.createElement("Frame", {
+			BorderSizePixel = 0,
+			BackgroundTransparency = 1,
+			Size = p1.size,
+			LayoutOrder = p1.layoutOrder
+		}, {
+			LinkButton = ReactModule.createElement(LinkButton, {
+				isLoading = false,
+				isDisabled = Status == NetworkStatus.Fetching or UseStateResult,
+				onActivated = ThrottleResult,
+				size = p1.size,
+				text = UseStateResult and LocalizedStrings.copied or LocalizedStrings.copyLink
+			})
+		})
+	else
+		return ReactModule.createElement(ImageSetButton, {
+			LayoutOrder = p1.layoutOrder,
+			BackgroundTransparency = 1,
+			Size = p1.size,
+			[ReactModule.Event.Activated] = ThrottleResult,
+			Image = IconsMenuLink,
+			ImageColor3 = UseStyleResult.Theme.IconEmphasis.Color,
+			ImageTransparency = UseStyleResult.Theme.IconEmphasis.Transparency,
+			BorderSizePixel = 0
+		})
+	end
 end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
 local CollectionService = game:GetService("CollectionService")
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
@@ -16,10 +19,10 @@ return function(Tag, p1)
 		local Current = p1.current
 		
 		if not Current then return end
-		for _, value in CollectionService:GetTagged(Tag) do
-			if not UseRefResult.current and value:IsDescendantOf(Current) then
+		for _, Value in CollectionService:GetTagged(Tag) do
+			if not UseRefResult.current and Value:IsDescendantOf(Current) then
 				UseRefResult.current = true
-				UseFocusGuiObjectResult(value)
+				UseFocusGuiObjectResult(Value)
 				
 				return
 			end

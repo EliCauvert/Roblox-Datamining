@@ -1,8 +1,11 @@
-﻿return function(EditableImage, X, p1, p2, p3: number)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+return function(EditableImage, X, p1, p2, p3: number)
 	local R: number = p2.R
 	local G: number = p2.G
 	local B: number = p2.B
-	local v1 = 1 - p3
+	local A = 1 - p3
 	local Buf = buffer.create(X * X * 4)
 	local Offset = 0
 	
@@ -12,7 +15,7 @@
 				buffer.writeu8(Buf, Offset, R * 255)
 				buffer.writeu8(Buf, Offset + 1, G * 255)
 				buffer.writeu8(Buf, Offset + 2, B * 255)
-				buffer.writeu8(Buf, Offset + 3, v1 * 255)
+				buffer.writeu8(Buf, Offset + 3, A * 255)
 			else
 				buffer.writeu8(Buf, Offset, 255)
 				buffer.writeu8(Buf, Offset + 1, 255)

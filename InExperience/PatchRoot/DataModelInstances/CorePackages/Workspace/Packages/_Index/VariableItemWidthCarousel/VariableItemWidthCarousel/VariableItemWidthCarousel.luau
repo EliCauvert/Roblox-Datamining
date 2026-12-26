@@ -1,4 +1,7 @@
-﻿local VariableItemWidthCarousel1 = script:FindFirstAncestor("VariableItemWidthCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local VariableItemWidthCarousel1 = script:FindFirstAncestor("VariableItemWidthCarousel")
 local Parent = VariableItemWidthCarousel1.Parent
 local CollectionViewsModule = require(Parent.CollectionViews)
 local ReactModule = require(Parent.React)
@@ -15,7 +18,7 @@ local FFlagSduiOptionSelectorHeaderComponent = require(Parent.SharedFlags).FFlag
 local FFlagSduiComponentsUseFoundationTokens = require(Parent.SharedFlags).FFlagSduiComponentsUseFoundationTokens
 local FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint = require(Parent.SharedFlags).FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint
 
-local function _(Pointer, Directional, p1, p2)
+local function areScrollButtonsEnabled(Pointer, Directional, p1, p2)
 	-- upvalues: ResponsiveModule (copy)
 	return if p1 then Pointer == ResponsiveModule.Input.Pointer and Directional ~= ResponsiveModule.Input.Directional or p2 else false
 end
@@ -31,20 +34,32 @@ function VariableItemWidthCarousel(Frame, Ref)
 	local ItemPadding = Frame.itemPadding
 	local ItemHeight = Frame.itemHeight
 	local SideMargin = Frame.sideMargin or 0
+	local CalculateItemWidth = Frame.calculateItemWidth
 	local ScrollingFrameRef = Frame.scrollingFrameRef
 	local IsNotTitleMatch: boolean = Frame.title and Frame.title ~= ""
 	local IsNotTitleMatch1: boolean = IsNotTitleMatch or (Frame.subtitle ~= nil or Frame.tooltipInfoText ~= nil)
 	local IsNotUsePreferredInputResultMatch = Frame.scrollButtonsEnabled and (UseLastInputResult == ResponsiveModule.Input.Pointer and UsePreferredInputResult ~= ResponsiveModule.Input.Directional or UseIsSpatialResult)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Items (copy), RenderItemFunction (copy)
-		local t = {}
+		local T = {}
 		
-		for i, item in ipairs(Items) do
-			t[i] = RenderItemFunction(item, i)
+		for i, Item in ipairs(Items) do
+			T[i] = RenderItemFunction(Item, i)
 		end
-		return t
+		return T
 	end, { Items, RenderItemFunction })
-	local UseVariableItemWidthScrollHandlersModuleResult, UseVariableItemWidthScrollHandlersModuleResult2, UseVariableItemWidthScrollHandlersModuleResult3, UseVariableItemWidthScrollHandlersModuleResult4, UseVariableItemWidthScrollHandlersModuleResult5 = UseVariableItemWidthScrollHandlersModule(Items, ItemPadding, Frame.calculateItemWidth, ScrollingFrameRef, Frame.scrollSpeed)
+	local UseVariableItemWidthScrollHandlersModuleResult, UseVariableItemWidthScrollHandlersModuleResult2, UseVariableItemWidthScrollHandlersModuleResult3, UseVariableItemWidthScrollHandlersModuleResult4, UseVariableItemWidthScrollHandlersModuleResult5 = UseVariableItemWidthScrollHandlersModule(Items, ItemPadding, CalculateItemWidth, ScrollingFrameRef, Frame.scrollSpeed)
+	local UseResult = ReactModule.useCallback(function(ScrollFrame)
+		-- upvalues: UseVariableItemWidthScrollHandlersModuleResult5 (copy), Frame (copy)
+		UseVariableItemWidthScrollHandlersModuleResult5()
+		
+		if Frame.onCanvasPositionChanged and ScrollFrame then
+			Frame.onCanvasPositionChanged(ScrollFrame.CanvasPosition)
+		end
+	end, {
+		UseVariableItemWidthScrollHandlersModuleResult5,
+		Frame.onCanvasPositionChanged
+	})
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -96,17 +111,7 @@ function VariableItemWidthCarousel(Frame, Ref)
 				ZIndex = 1,
 				ref = ScrollingFrameRef,
 				[ReactModule.Change.AbsoluteSize] = UseVariableItemWidthScrollHandlersModuleResult5,
-				[ReactModule.Change.CanvasPosition] = ReactModule.useCallback(function(ScrollFrame)
-					-- upvalues: UseVariableItemWidthScrollHandlersModuleResult5 (copy), Frame (copy)
-					UseVariableItemWidthScrollHandlersModuleResult5()
-					
-					if Frame.onCanvasPositionChanged and ScrollFrame then
-						Frame.onCanvasPositionChanged(ScrollFrame.CanvasPosition)
-					end
-				end, {
-					UseVariableItemWidthScrollHandlersModuleResult5,
-					Frame.onCanvasPositionChanged
-				})
+				[ReactModule.Change.CanvasPosition] = UseResult
 			}, {
 				ReactModule.createElement(ReactModule.Fragment, nil, {
 					ReactModule.createElement("UIListLayout", {

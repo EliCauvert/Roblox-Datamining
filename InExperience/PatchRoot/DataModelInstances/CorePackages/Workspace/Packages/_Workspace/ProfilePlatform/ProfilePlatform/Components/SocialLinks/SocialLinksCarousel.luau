@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local TelemetryService = game:GetService("TelemetryService")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
@@ -29,6 +32,9 @@ return function(p1)
 	local UseLocalizationResult = UseLocalizationFunction({ title = TextKeysModule.SocialMedia })
 	local UseDynamicSizeMarginModuleResult, UseDynamicSizeMarginModuleResult2 = UseDynamicSizeMarginModule()
 	local UseCollectionLayoutParamsResult = UseCollectionLayoutParamsFunction(CollectionItemSize.XSmall, UseStateResult, true, { sideMargin = UseDynamicSizeMarginModuleResult })
+	local UseResult = ReactModule.useCallback(function(A: number): number
+		return A + 36
+	end, {})
 	
 	local function _(Social_link_type, Social_link_url)
 		-- upvalues: FFlagLuaAppAddSocialLinkClickTelemetryToEdp (upval), SendSocialLinkClickEventFunction (upval), FFlagProfileSocialLinkClickNumericIdModule (upval), UseProfileWrapperContextModuleResult (copy), SocialLinkClickTelemetryThrottlePermyriad (upval), TelemetryService (upval), UseRoactServiceResult (copy), CloseLeaveRobloxAlertFunction (copy)
@@ -74,7 +80,7 @@ return function(p1)
 		end
 	end
 	
-	local UseResult = ReactModule.useCallback(function(p2)
+	local UseResult1 = ReactModule.useCallback(function(p2)
 		-- upvalues: OpenLeaveRobloxAlertUIBloxFunction (copy), UseRoactServiceResult (copy), FFlagLuaAppAddSocialLinkClickTelemetryToEdp (upval), SendSocialLinkClickEventFunction (upval), FFlagProfileSocialLinkClickNumericIdModule (upval), UseProfileWrapperContextModuleResult (copy), SocialLinkClickTelemetryThrottlePermyriad (upval), TelemetryService (upval), CloseLeaveRobloxAlertFunction (copy)
 		return function()
 			-- upvalues: OpenLeaveRobloxAlertUIBloxFunction (upval), UseRoactServiceResult (upval), p2 (copy), FFlagLuaAppAddSocialLinkClickTelemetryToEdp (upval), SendSocialLinkClickEventFunction (upval), FFlagProfileSocialLinkClickNumericIdModule (upval), UseProfileWrapperContextModuleResult (upval), SocialLinkClickTelemetryThrottlePermyriad (upval), TelemetryService (upval), CloseLeaveRobloxAlertFunction (upval)
@@ -127,6 +133,16 @@ return function(p1)
 		OpenLeaveRobloxAlertUIBloxFunction,
 		UseRoactServiceResult
 	})
+	local UseResult2 = ReactModule.useCallback(function(p2, LayoutOrder, _)
+		-- upvalues: ReactModule (upval), SocialLinkTileModule (upval), UseResult1 (copy)
+		return ReactModule.createElement(SocialLinkTileModule, {
+			tileSize = 80,
+			name = p2.name,
+			icon = p2.logo,
+			onActivated = UseResult1(p2),
+			layoutOrder = LayoutOrder
+		}), p2.key
+	end, { UseResult1 })
 	
 	return ReactModule.createElement("Frame", {
 		AutomaticSize = Enum.AutomaticSize.Y,
@@ -145,19 +161,8 @@ return function(p1)
 			scrollingFrameRef = UseRefResult,
 			title = UseLocalizationResult.title,
 			items = p1.items,
-			renderItem = ReactModule.useCallback(function(p2, LayoutOrder, _)
-				-- upvalues: ReactModule (upval), SocialLinkTileModule (upval), UseResult (copy)
-				return ReactModule.createElement(SocialLinkTileModule, {
-					tileSize = 80,
-					name = p2.name,
-					icon = p2.logo,
-					onActivated = UseResult(p2),
-					layoutOrder = LayoutOrder
-				}), p2.key
-			end, { UseResult }),
-			getItemHeight = ReactModule.useCallback(function(p2: number): number
-				return p2 + 36
-			end, {}),
+			renderItem = UseResult2,
+			getItemHeight = UseResult,
 			numColumns = UseCollectionLayoutParamsResult.numColumns,
 			fractionalItemAmount = UseCollectionLayoutParamsResult.fractionalItemAmount,
 			columnGap = UseCollectionLayoutParamsResult.columnGap,

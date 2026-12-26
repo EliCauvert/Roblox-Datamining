@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
@@ -15,12 +18,12 @@ local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local FStringMomentsTTSPreviewTextModule = require(MomentsCreation.Flags.FStringMomentsTTSPreviewText)
 
-local function _(Text: string): string
+local function trimWhitespace(Text: string): string --[[ Line: 34 | Recovered 2 calls inlined by the compiler ]]
 	return (Text:gsub("^%s*(.-)%s*$", "%1"))
 end
 
 return function(p1)
-	-- upvalues: CreateTTSAudioManagerModule (copy), ReactModule (copy), UseMemoFunction (copy), SignalsModule (copy), UseEffectFunction (copy), UseCallbackFunction (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), FStringMomentsTTSPreviewTextModule (copy), DialogTypeModule (copy), VoiceCatalogModule (copy)
+	-- upvalues: CreateTTSAudioManagerModule (copy), ReactModule (copy), UseMemoFunction (copy), SignalsModule (copy), UseEffectFunction (copy), UseCallbackFunction (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), FStringMomentsTTSPreviewTextModule (copy), DialogTypeModule (copy), VoiceCatalogModule (copy), trimWhitespace (copy)
 	local Controller = p1.controller
 	local Playback = Controller.preview.playback
 	local TtsAudio = Controller.ttsAudio
@@ -45,7 +48,7 @@ return function(p1)
 		return { get = Signal, set = Signal2 }
 	end, {})
 	
-	local function _()
+	local function ensurePreviewAudio() --[[ Line: 90 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseRefResult (copy), CreatePreviewAudio (copy), UseRefResult1 (copy), SignalsModule (upval), UseRefResult2 (copy), UseMemoResult (copy)
 		local Current = UseRefResult.current
 		
@@ -87,46 +90,22 @@ return function(p1)
 		end
 	end, {})
 	local UseCallbackResult = UseCallbackFunction(function(LoadedVoiceId)
-		-- upvalues: FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), Text (copy), FStringMomentsTTSPreviewTextModule (upval), TtsAudio (copy), UseRefResult (copy), CreatePreviewAudio (copy), UseRefResult1 (copy), SignalsModule (upval), UseRefResult2 (copy), UseMemoResult (copy)
+		-- upvalues: FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), Text (copy), FStringMomentsTTSPreviewTextModule (upval), TtsAudio (copy), UseRefResult (copy), CreatePreviewAudio (copy), UseRefResult1 (copy), SignalsModule (upval), UseRefResult2 (copy), UseMemoResult (copy), ensurePreviewAudio (copy), trimWhitespace (upval)
 		FireAnalyticsEventModule(EventNames.EditingFlowVoicePreviewPlayed, MakeCreationEventFieldsModule.makeVoiceEventFields({ voice_id = tostring(LoadedVoiceId) }))
-		local SS = Text:gsub("^%s*(.-)%s*$", "%1")
+		local TrimWhitespaceResult = trimWhitespace(Text)
 		
-		if SS == "" then
-			SS = FStringMomentsTTSPreviewTextModule
+		if TrimWhitespaceResult == "" then
+			TrimWhitespaceResult = FStringMomentsTTSPreviewTextModule
 		end
 		TtsAudio.pause()
-		local Current = UseRefResult.current
-		local Current1 = nil
-		
-		if Current == nil then
-			local PreviewAudio = CreatePreviewAudio()
-			UseRefResult.current = PreviewAudio
-			UseRefResult1.current = SignalsModule.createEffect(function(p2)
-				-- upvalues: PreviewAudio (copy), UseRefResult2 (upval), UseMemoResult (upval)
-				local State = PreviewAudio.getState(p2)
-				
-				if State == "ready" and UseRefResult2.current then
-					UseRefResult2.current = false
-					PreviewAudio.seek(0)
-					PreviewAudio.play()
-				end
-				if State ~= "loading" then
-					UseMemoResult.set(nil)
-				end
-			end)
-			Current1 = PreviewAudio
-		else
-			Current1 = Current
-		end
-		if Current1.getState(false) == "loading" or Current1.getLoadedVoiceId(false) ~= LoadedVoiceId or Current1.getLoadedText(false) ~= SS then
+		local EnsurePreviewAudioResult = ensurePreviewAudio()
+		if EnsurePreviewAudioResult.getState(false) == "loading" or EnsurePreviewAudioResult.getLoadedVoiceId(false) ~= LoadedVoiceId or EnsurePreviewAudioResult.getLoadedText(false) ~= TrimWhitespaceResult then
 			UseRefResult2.current = true
 			UseMemoResult.set(LoadedVoiceId)
-			Current1.generate(SS, LoadedVoiceId)
-			
-			return
+			EnsurePreviewAudioResult.generate(TrimWhitespaceResult, LoadedVoiceId)
 		else
-			Current1.seek(0)
-			Current1.play()
+			EnsurePreviewAudioResult.seek(0)
+			EnsurePreviewAudioResult.play()
 		end
 	end, { Text })
 	local UseCallbackResult1 = UseCallbackFunction(function()
@@ -150,18 +129,19 @@ return function(p1)
 		end
 	end, { Controller, Playback, UseCallbackResult1 })
 	local UseCallbackResult3 = UseCallbackFunction(function(SelectedVoiceId1)
-		-- upvalues: SelectedVoiceId (copy), SetSelectedVoiceIdFunction (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), CanGenerate (copy), Text (copy), UseCallbackResult1 (copy), Controller (copy), UseRefResult3 (copy), OnCreateVoiceoverFunction (copy), LastGeneratedTextRef (copy), UseCallbackResult2 (copy)
+		-- upvalues: SelectedVoiceId (copy), SetSelectedVoiceIdFunction (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), CanGenerate (copy), Text (copy), UseCallbackResult1 (copy), Controller (copy), UseRefResult3 (copy), OnCreateVoiceoverFunction (copy), LastGeneratedTextRef (copy), UseCallbackResult2 (copy), trimWhitespace (upval)
 		local IsNotSelectedVoiceIdMatch = SelectedVoiceId1 ~= SelectedVoiceId
 		
 		if IsNotSelectedVoiceIdMatch then
 			SetSelectedVoiceIdFunction(SelectedVoiceId1)
 			FireAnalyticsEventModule(EventNames.EditingFlowVoiceSelected, MakeCreationEventFieldsModule.makeVoiceEventFields({ voice_id = tostring(SelectedVoiceId1) }))
 		end
-		if CanGenerate and Text:gsub("^%s*(.-)%s*$", "%1") ~= "" then
+		if CanGenerate and trimWhitespace(Text) ~= "" then
 			UseCallbackResult1()
 			Controller.dismissModal()
+			local Current = UseRefResult3.current
 			UseRefResult3.current = false
-			OnCreateVoiceoverFunction(SelectedVoiceId1, UseRefResult3.current)
+			OnCreateVoiceoverFunction(SelectedVoiceId1, Current)
 			
 			return
 		end
@@ -170,8 +150,6 @@ return function(p1)
 			Controller.dismissModal()
 			UseRefResult3.current = false
 			OnCreateVoiceoverFunction(SelectedVoiceId1, false, LastGeneratedTextRef.current, true)
-			
-			return
 		else
 			UseCallbackResult2()
 		end

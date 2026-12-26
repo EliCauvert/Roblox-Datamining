@@ -1,7 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local ReactModule = require(Parent.React)
+local ExpChatSharedModule = require(Parent.ExpChatShared)
 local FetchConversationListPageToSignalsFunction = require(script.Parent.ExpChatConversationListAdapter).fetchConversationListPageToSignals
-local NewResult = require(Parent.ExpChatShared).Logger:new(script.Name)
+local NewResult = ExpChatSharedModule.Logger:new(script.Name)
 
 return function(p1, p2)
 	-- upvalues: ReactModule (copy), FetchConversationListPageToSignalsFunction (copy), NewResult (copy)
@@ -12,8 +16,6 @@ return function(p1, p2)
 				-- upvalues: NewResult (upval)
 				NewResult:warning(`Failed to retry FriendsChat conversation list fetch: {tostring(Err)}`)
 			end)
-			
-			return
 		end
 	end, { p1, p2.isFetchingConversations })
 	local UseResult1 = ReactModule.useCallback(function()
@@ -27,8 +29,6 @@ return function(p1, p2)
 				-- upvalues: NewResult (upval)
 				NewResult:warning(`Failed to fetch next FriendsChat conversation list page: {tostring(Err)}`)
 			end)
-			
-			return
 		end
 	end, {
 		p1,

@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local UserInputService = game:GetService("UserInputService")
 
 return function(Callback)
@@ -21,7 +24,7 @@ return function(Callback)
 	local IsKeyDown = false
 	local Enabled = false
 	
-	local function update()
+	local function update() --[[ Line: 33 | Recovered 4 calls inlined by the compiler ]]
 		-- upvalues: ChatOpen (ref), IsKeyDown (ref), UserInputService (upval), Enabled (ref), BuildLibraryBack (copy)
 		local NoFocusedTextBox: boolean = not ChatOpen and (not IsKeyDown and UserInputService:GetFocusedTextBox() == nil)
 		
@@ -31,12 +34,9 @@ return function(Callback)
 		BuildLibraryBack.Enabled = NoFocusedTextBox
 	end
 	
-	local NoFocusedTextBox: boolean = not ChatOpen and (not IsKeyDown and UserInputService:GetFocusedTextBox() == nil)
 	
-	if not NoFocusedTextBox then
-		Enabled = false
-	end
-	BuildLibraryBack.Enabled = NoFocusedTextBox
+	
+	update()
 	local Connections = {
 		Back.Pressed:Connect(function()
 			-- upvalues: Enabled (ref), BuildLibraryBack (copy)
@@ -51,25 +51,15 @@ return function(Callback)
 		end),
 		UserInputService.TextBoxFocused:Connect(update),
 		UserInputService.TextBoxFocusReleased:Connect(function()
-			-- upvalues: IsKeyDown (ref), UserInputService (upval), ChatOpen (ref), Enabled (ref), BuildLibraryBack (copy)
+			-- upvalues: IsKeyDown (ref), UserInputService (upval), ChatOpen (ref), Enabled (ref), BuildLibraryBack (copy), update (copy)
 			IsKeyDown = UserInputService:IsKeyDown(Enum.KeyCode.Escape) or UserInputService:IsGamepadButtonDown(Enum.UserInputType.Gamepad1, Enum.KeyCode.ButtonB)
-			local NoFocusedTextBox: boolean = not ChatOpen and (not IsKeyDown and UserInputService:GetFocusedTextBox() == nil)
-			
-			if not NoFocusedTextBox then
-				Enabled = false
-			end
-			BuildLibraryBack.Enabled = NoFocusedTextBox
+			update()
 		end),
 		UserInputService.InputEnded:Connect(function(Input)
-			-- upvalues: IsKeyDown (ref), ChatOpen (ref), UserInputService (upval), Enabled (ref), BuildLibraryBack (copy)
+			-- upvalues: IsKeyDown (ref), ChatOpen (ref), UserInputService (upval), Enabled (ref), BuildLibraryBack (copy), update (copy)
 			if IsKeyDown and (Input.KeyCode == Enum.KeyCode.Escape or Input.KeyCode == Enum.KeyCode.ButtonB) then
 				IsKeyDown = false
-				local NoFocusedTextBox: boolean = not ChatOpen and (not IsKeyDown and UserInputService:GetFocusedTextBox() == nil)
-				
-				if not NoFocusedTextBox then
-					Enabled = false
-				end
-				BuildLibraryBack.Enabled = NoFocusedTextBox
+				update()
 			end
 		end)
 	}
@@ -77,19 +67,14 @@ return function(Callback)
 	
 	return {
 		setChatOpen = function(Value)
-			-- upvalues: ChatOpen (ref), IsKeyDown (ref), UserInputService (upval), Enabled (ref), BuildLibraryBack (copy)
+			-- upvalues: ChatOpen (ref), IsKeyDown (ref), UserInputService (upval), Enabled (ref), BuildLibraryBack (copy), update (copy)
 			ChatOpen = Value
-			local NoFocusedTextBox: boolean = not ChatOpen and (not IsKeyDown and UserInputService:GetFocusedTextBox() == nil)
-			
-			if not NoFocusedTextBox then
-				Enabled = false
-			end
-			BuildLibraryBack.Enabled = NoFocusedTextBox
+			update()
 		end,
 		unbind = function()
 			-- upvalues: Connections (copy), BuildLibraryBack (copy)
-			for _, connection in Connections do
-				connection:Disconnect()
+			for _, Connection in Connections do
+				Connection:Disconnect()
 			end
 			BuildLibraryBack:Destroy()
 		end

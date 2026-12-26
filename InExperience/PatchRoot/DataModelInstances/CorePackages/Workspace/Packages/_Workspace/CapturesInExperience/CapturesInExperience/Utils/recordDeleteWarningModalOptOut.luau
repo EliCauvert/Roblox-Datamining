@@ -1,4 +1,7 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 local Players = game:GetService("Players")
 local Parent = script.Parent.Parent
 local DashModule = require(Parent.Parent.Dash)
@@ -26,7 +29,5 @@ return function(p1)
 	
 	if Success1 then
 		p1.fireEvent(EventNamesModule.CapturesDeleteWarningModalOptedOut)
-		
-		return
 	end
 end

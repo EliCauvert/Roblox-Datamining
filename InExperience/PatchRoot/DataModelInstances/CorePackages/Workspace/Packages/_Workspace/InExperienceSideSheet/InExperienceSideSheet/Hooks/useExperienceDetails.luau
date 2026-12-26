@@ -1,4 +1,7 @@
-﻿local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
 local Parent = InExperienceSideSheet.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local ReactModule = require(Parent.React)

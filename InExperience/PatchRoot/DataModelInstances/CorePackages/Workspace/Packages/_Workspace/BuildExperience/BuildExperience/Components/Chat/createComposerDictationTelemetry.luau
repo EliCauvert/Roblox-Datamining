@@ -1,4 +1,7 @@
-﻿local SendBuildExperienceEventModule = require(script:FindFirstAncestor("BuildExperience").Telemetry.sendBuildExperienceEvent)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local SendBuildExperienceEventModule = require(script:FindFirstAncestor("BuildExperience").Telemetry.sendBuildExperienceEvent)
 local DictationDraftStateModule = require(script.Parent.dictationDraftState)
 
 return function(p1)
@@ -8,9 +11,9 @@ return function(p1)
 	local Entry_point = "composer"
 	local v1 = nil
 	local Floored = 0
-	local Config = nil
+	local Data = nil
 	
-	local function _(p2, p3)
+	local function send(p2, p3) --[[ Line: 57 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: p1 (copy), Entry_point (ref), SendBuildExperienceEventModule (upval)
 		p3.surface = p1.surface
 		p3.entry_point = Entry_point
@@ -41,41 +44,39 @@ return function(p1)
 				entry_point = Entry_point
 			})
 		end,
-		logRecordingStop = function(Trigger, p2: number)
+		logRecordingStop = function(Trigger, Scale: number)
 			-- upvalues: v1 (ref), Clock (copy), Floored (ref), p1 (copy), Entry_point (ref), SendBuildExperienceEventModule (upval)
 			v1 = Clock()
-			Floored = math.floor(p2 * 1000)
+			Floored = math.floor(Scale * 1000)
 			SendBuildExperienceEventModule("DICTATION_RECORDING_STOP", if p1.getGranularity == nil then {} else p1.getGranularity(), {
 				mode = "standard",
 				trigger = Trigger,
-				duration_ms = tostring((math.floor(p2 * 1000))),
+				duration_ms = tostring((math.floor(Scale * 1000))),
 				surface = p1.surface,
 				entry_point = Entry_point
 			})
 		end,
 		logTranscription = function(Outcome, p2)
-			-- upvalues: v1 (ref), Clock (copy), Config (ref), p1 (copy), Entry_point (ref), SendBuildExperienceEventModule (upval)
-			local config = {
+			-- upvalues: v1 (ref), Clock (copy), Data (ref), p1 (copy), Entry_point (ref), SendBuildExperienceEventModule (upval), send (copy)
+			local Data1 = {
 				mode = "standard",
 				outcome = Outcome,
 				char_count = tostring(p2)
 			}
 			
 			if v1 ~= nil and Outcome ~= "no_speech" then
-				config.latency_ms = tostring((math.floor((Clock() - v1) * 1000)))
+				Data1.latency_ms = tostring((math.floor((Clock() - v1) * 1000)))
 			end
 			v1 = nil
-			local Config1 = Config
-			Config = nil
+			local Data2 = Data
+			Data = nil
 			
-			if Outcome == "inserted" and Config1 ~= nil then
-				config.had_existing_text = tostring(Config1.existingChars > 0)
-				config.existing_chars = tostring(Config1.existingChars)
-				config.dictation_index = tostring(Config1.index)
+			if Outcome == "inserted" and Data2 ~= nil then
+				Data1.had_existing_text = tostring(Data2.existingChars > 0)
+				Data1.existing_chars = tostring(Data2.existingChars)
+				Data1.dictation_index = tostring(Data2.index)
 			end
-			config.surface = p1.surface
-			config.entry_point = Entry_point
-			SendBuildExperienceEventModule("DICTATION_TRANSCRIPTION", if p1.getGranularity == nil then {} else p1.getGranularity(), config)
+			send("DICTATION_TRANSCRIPTION", Data1)
 		end,
 		logError = function(Reason)
 			-- upvalues: v1 (ref), p1 (copy), Entry_point (ref), SendBuildExperienceEventModule (upval)
@@ -88,7 +89,7 @@ return function(p1)
 			})
 		end,
 		markDictatedText = function(DictatedText, p2, ExistingChars)
-			-- upvalues: Draft (copy), Floored (ref), Config (ref)
+			-- upvalues: Draft (copy), Floored (ref), Data (ref)
 			if ExistingChars == 0 then
 				Draft.dictatedText = nil
 				Draft.dictationCount = 0
@@ -99,7 +100,7 @@ return function(p1)
 			Draft.dictationCount += 1
 			Draft.dictatedMs += Floored
 			Floored = 0
-			Config = {
+			Data = {
 				existingChars = ExistingChars,
 				index = Draft.dictationCount
 			}
@@ -109,6 +110,8 @@ return function(p1)
 			local DictatedText1 = Draft.dictatedText
 			
 			if DictatedText1 ~= nil then
+				local DictationCount = Draft.dictationCount
+				local DictatedMs = Draft.dictatedMs
 				Draft.dictatedText = nil
 				Draft.dictationCount = 0
 				Draft.dictatedMs = 0
@@ -116,13 +119,11 @@ return function(p1)
 					was_edited = tostring(DictatedText ~= DictatedText1),
 					dictated_chars = tostring(Draft.dictatedCharCount),
 					sent_chars = tostring(#DictatedText),
-					dictation_count = tostring(Draft.dictationCount),
-					dictated_ms = tostring(Draft.dictatedMs),
+					dictation_count = tostring(DictationCount),
+					dictated_ms = tostring(DictatedMs),
 					surface = p1.surface,
 					entry_point = Entry_point
 				})
-				
-				return
 			end
 		end
 	}

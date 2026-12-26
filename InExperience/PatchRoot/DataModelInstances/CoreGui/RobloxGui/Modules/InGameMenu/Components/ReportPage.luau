@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Players = game:GetService("Players")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local T = InGameMenuDependenciesModule.t
@@ -9,14 +12,14 @@ local ReportListModule = require(script.ReportList)
 
 local function getReportablePlayers()
 	-- upvalues: Players (copy)
-	local List = {}
+	local LocalPlayers = {}
 	
-	for _, player in ipairs(Players:GetPlayers()) do
-		if player ~= Players.LocalPlayer then
-			table.insert(List, player)
+	for _, Player in ipairs(Players:GetPlayers()) do
+		if Player ~= Players.LocalPlayer then
+			table.insert(LocalPlayers, Player)
 		end
 	end
-	return List
+	return LocalPlayers
 end
 
 local ReportPage = Roact.PureComponent:extend("ReportPage")

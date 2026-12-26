@@ -1,4 +1,8 @@
-﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
+
+local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+local ApolloClientModule = require(VirtualEvents.Parent.ApolloClient)
 local _ = require(VirtualEvents.Parent.GraphQLServer)
 local CryoModule = require(VirtualEvents.Parent.Cryo)
 local ReactModule = require(VirtualEvents.Parent.React)
@@ -22,7 +26,7 @@ local AttendanceModule = require(VirtualEvents.Components.Attendance)
 local RequestsModule = require(VirtualEvents.requests)
 local _ = require(VirtualEvents.Parent.VirtualEventsState)
 local FFlagLuaAppLimitEventThumbnailToOneModule = require(VirtualEvents.Flags.FFlagLuaAppLimitEventThumbnailToOne)
-local UseMutationFunction = require(VirtualEvents.Parent.ApolloClient).useMutation
+local UseMutationFunction = ApolloClientModule.useMutation
 local AppBloxModule = require(VirtualEvents.Parent.AppBlox)
 local DetailsPageTemplate = AppBloxModule.DetailsPageTemplate
 local ContentPosition = AppBloxModule.ContentPosition
@@ -32,15 +36,15 @@ local ListTable = UIBloxModule.App.Table.ListTable
 
 local function OnClose() end
 
-local config = {
+local Data = {
 	onClose = OnClose,
 	onJoinEvent = OnClose,
 	onShare = OnClose
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), UseDeviceTypeFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), FFlagLuaAppLimitEventThumbnailToOneModule (copy), FetchEventThumbnailModule (copy), GetGalleryItemsModule (copy), FetchEventThumbnailListModule (copy), UseMutationFunction (copy), RequestsModule (copy), GetEventTimerStatusModule (copy), CalcMediaGallerySizesFromWidthFunction (copy), ResponsiveModule (copy), ReactFocusNavigationModule (copy), UseCloseWithBackButtonFunction (copy), UseActionBarPropsModule (copy), ContentPosition (copy), AttendanceModule (copy), MediaGalleryPreview (copy), EventDescriptionModule (copy), ListTable (copy), EventHostedByModule (copy), DetailsPageTemplate (copy), EventTimerModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Data (copy), ReactModule (copy), UseDeviceTypeFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), FFlagLuaAppLimitEventThumbnailToOneModule (copy), FetchEventThumbnailModule (copy), GetGalleryItemsModule (copy), FetchEventThumbnailListModule (copy), UseMutationFunction (copy), RequestsModule (copy), GetEventTimerStatusModule (copy), CalcMediaGallerySizesFromWidthFunction (copy), ResponsiveModule (copy), ReactFocusNavigationModule (copy), UseCloseWithBackButtonFunction (copy), UseActionBarPropsModule (copy), ContentPosition (copy), AttendanceModule (copy), MediaGalleryPreview (copy), EventDescriptionModule (copy), ListTable (copy), EventHostedByModule (copy), DetailsPageTemplate (copy), EventTimerModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	local Media = p1.virtualEvent.media
 	local ExperienceDetails = p1.virtualEvent.experienceDetails
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
@@ -60,8 +64,6 @@ return function(p1)
 				end
 				if #List > 0 then
 					UseStateResult2_1(List)
-					
-					return
 				else
 					UseStateResult2_1(GetGalleryItemsModule(Media))
 				end
@@ -69,27 +71,23 @@ return function(p1)
 				-- upvalues: UseStateResult2_1 (upval), GetGalleryItemsModule (upval), Media (upval)
 				UseStateResult2_1(GetGalleryItemsModule(Media))
 			end)
-			
-			return
 		else
 			FetchEventThumbnailListModule(UseRoactServiceResult, p1.virtualEvent.id):andThen(function(Result)
 				-- upvalues: UseStateResult2_1 (upval), GetGalleryItemsModule (upval), Media (upval)
 				local List = {}
 				
 				if Result then
-					for _, value in Result do
-						if value.mediaId then
+					for _, Value in Result do
+						if Value.mediaId then
 							table.insert(List, {
 								isYouTubeVideo = false,
-								imageId = "rbxassetid://" .. value.mediaId
+								imageId = "rbxassetid://" .. Value.mediaId
 							})
 						end
 					end
 				end
 				if #List > 0 then
 					UseStateResult2_1(List)
-					
-					return
 				else
 					UseStateResult2_1(GetGalleryItemsModule(Media))
 				end
@@ -173,7 +171,7 @@ return function(p1)
 		-- upvalues: UseActionBarPropsModuleResult (copy)
 		return UseActionBarPropsModuleResult.button or #UseActionBarPropsModuleResult.icons > 0
 	end, { UseActionBarPropsModuleResult })
-	local config1 = {
+	local Data1 = {
 		Attendance = if UseMemoResult == "Elapsed" then nil else {
 			portraitLayoutOrder = 1,
 			landscapeLayoutOrder = 1,
@@ -247,7 +245,7 @@ return function(p1)
 			})
 		end,
 		actionBarProps = if UseMemoResult1 then UseActionBarPropsModuleResult else nil,
-		componentList = if p1.virtualEvent.eventStatus == "cancelled" or p1.virtualEvent.eventStatus == "moderated" then {} else config1,
+		componentList = if p1.virtualEvent.eventStatus == "cancelled" or p1.virtualEvent.eventStatus == "moderated" then {} else Data1,
 		onClose = JoinResult.onClose,
 		disableStickyActionBar = IsCurrentMatch,
 		containerRef = UseCloseWithBackButtonResult

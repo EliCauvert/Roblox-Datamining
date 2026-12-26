@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
@@ -76,8 +79,6 @@ return function(p1, Callback, p2, p3)
 		if not p3 then
 			UseCallbackResult2()
 			UseCallbackResult(UseCallbackResult1(p4))
-			
-			return
 		end
 	end, {
 		UseCallbackResult2,

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
@@ -72,8 +75,8 @@ function DropDownSelection.renderDropDownList(p1, p2, p3)
 		})
 	}
 	
-	for i, selection in ipairs(p1.props.selections) do
-		local Text = if p1.props.localize then p3[i] else selection
+	for i, Selection in ipairs(p1.props.selections) do
+		local Text = if p1.props.localize then p3[i] else Selection
 		local XOffset: number = if p1.props.truncate and i == 1 then -48 else -25
 		Elements["button" .. i] = Roact.createElement(ThemedButtonModule, {
 			normalThemeKey = "BackgroundUIDefault",
@@ -182,6 +185,8 @@ function DropDownSelection.render(p4)
 			-- upvalues: p4 (upval), AssetsModule (upval), p5 (copy), Roact (upval), ThemedButtonModule (upval), DivideTransparencyModule (upval), ImageSetLabel (upval), ThemedTextLabelModule (upval), BarOnTopScrollingFrameModule (upval)
 			local Selection = if p4.props.selectedIndex > 0 then if p4.props.localize then p6[p4.props.selectedIndex] else p4.props.selections[p4.props.selectedIndex] else p4.props.placeHolderText
 			local Size: number = AssetsModule.Images.Shadow.Size
+			local ScaledSmallest = math.min(#p4.props.selections, 7.5) * 44
+			local RenderDropDownListResult = p4:renderDropDownList(p5, p6)
 			
 			return Roact.createElement("Frame", {
 				Size = p4.props.Size,
@@ -215,6 +220,8 @@ function DropDownSelection.render(p4)
 					renderChildren = function(TextTransparency, p7, p8)
 						-- upvalues: p5 (upval), DivideTransparencyModule (upval), Roact (upval), ImageSetLabel (upval), AssetsModule (upval), ThemedTextLabelModule (upval), Selection (ref), p4 (upval)
 						local IconOnHover = p7 and p5.Theme.IconOnHover or p5.Theme.IconDefault
+						local Color = IconOnHover.Color
+						local DivideTransparencyModuleResult = DivideTransparencyModule(IconOnHover.Transparency, if p8 then 2 else 1)
 						
 						return {
 							ButtonIcon = Roact.createElement(ImageSetLabel, {
@@ -223,8 +230,8 @@ function DropDownSelection.render(p4)
 								Position = UDim2.new(1, -16, 0.5, 0),
 								AnchorPoint = Vector2.new(1, 0.5),
 								Image = AssetsModule.Images.ExpandArrow,
-								ImageColor3 = IconOnHover.Color,
-								ImageTransparency = DivideTransparencyModule(IconOnHover.Transparency, if p8 then 2 else 1)
+								ImageColor3 = Color,
+								ImageTransparency = DivideTransparencyModuleResult
 							}),
 							ButtonText = Roact.createElement(ThemedTextLabelModule, {
 								themeKey = "SecondaryContent",
@@ -258,7 +265,7 @@ function DropDownSelection.render(p4)
 					ZIndex = 3,
 					Image = AssetsModule.Images.Shadow.Image,
 					Position = UDim2.new(0, -Size, 0, -Size),
-					Size = UDim2.new(1, Size * 2, 0, Size * 2 + 8 + math.min(#p4.props.selections, 7.5) * 44),
+					Size = UDim2.new(1, Size * 2, 0, Size * 2 + 8 + ScaledSmallest),
 					ScaleType = AssetsModule.Images.Shadow.ScaleType,
 					SliceCenter = AssetsModule.Images.Shadow.SliceCenter,
 					Visible = p4.state.isOpen
@@ -280,7 +287,7 @@ function DropDownSelection.render(p4)
 							Position = UDim2.new(0, 0, 0, 4),
 							Size = UDim2.new(1, 0, 1, -8),
 							CanvasSize = UDim2.new(1, 0, 0, #p4.props.selections * p4.state.dropDownItemHeight)
-						}, (p4:renderDropDownList(p5, p6)))
+						}, RenderDropDownListResult)
 					})
 				})
 			})

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local StarterGui = game:GetService("StarterGui")
 local _ = game:GetService("Workspace")
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -23,7 +26,11 @@ if EnabledFunction() then
 	local _ = require(Chrome.Service)
 end
 local EnabledResult = EnabledFunction()
-local _UDim2: UDim2 = if EnabledResult then UDim2.new(0, 125, 0, 20) else UDim2.new(0, 80, 0, 6)
+local _UDim2 = UDim2.new(0, 80, 0, 6)
+
+if EnabledResult then
+	_UDim2 = UDim2.new(0, 125, 0, 20)
+end
 local _UDim2_1 = UDim2.new(0, 50, 0, 16)
 local _UDim2_2 = UDim2.new(0, 80, 0, 20)
 local _UDim2_3 = UDim2.new(0, 220, 0, 16)
@@ -38,43 +45,38 @@ HealthBar.validateProps = TModule.strictInterface({
 	removeKeepOutArea = if FFlagTopBarSignalizeKeepOutAreas then nil else TModule.callback
 })
 
-local function _(p1): Vector3
-	return (Vector3.new(p1.r, p1.g, p1.b))
+local function color3ToVector3(HealthGreenColor): Vector3 --[[ Line: 63 | Recovered 3 calls inlined by the compiler ]]
+	return (Vector3.new(HealthGreenColor.r, HealthGreenColor.g, HealthGreenColor.b))
 end
 
-local HealthRedColor = ConstantsModule.HealthRedColor
-local _Vector3 = Vector3.new(HealthRedColor.r, HealthRedColor.g, HealthRedColor.b)
-local HealthYellowColor = ConstantsModule.HealthYellowColor
-local _Vector3_1 = Vector3.new(HealthYellowColor.r, HealthYellowColor.g, HealthYellowColor.b)
-local HealthGreenColor = ConstantsModule.HealthGreenColor
-local config = {
-	[_Vector3] = 0.1,
-	[_Vector3_1] = 0.5,
-	[Vector3.new(HealthGreenColor.r, HealthGreenColor.g, HealthGreenColor.b)] = 0.8
+local Map = {
+	[color3ToVector3(ConstantsModule.HealthRedColor)] = 0.1,
+	[color3ToVector3(ConstantsModule.HealthYellowColor)] = 0.5,
+	[color3ToVector3(ConstantsModule.HealthGreenColor)] = 0.8
 }
-local HealthRedColor1 = ConstantsModule.HealthRedColor
-local HealthGreenColor1 = ConstantsModule.HealthGreenColor
+local HealthRedColor = ConstantsModule.HealthRedColor
+local HealthGreenColor = ConstantsModule.HealthGreenColor
 
-local function getHealthBarColor(ClampedValue: number)
-	-- upvalues: HealthRedColor1 (copy), HealthGreenColor1 (copy), config (copy)
-	if ClampedValue <= 0.1 then
-		return HealthRedColor1
+local function getHealthBarColor(ClampedHealth: number)
+	-- upvalues: HealthRedColor (copy), HealthGreenColor (copy), Map (copy)
+	if ClampedHealth <= 0.1 then
+		return HealthRedColor
 	end
-	if ClampedValue >= 0.8 then
-		return HealthGreenColor1
+	if ClampedHealth >= 0.8 then
+		return HealthGreenColor
 	end
-	local Total: vector = vector.create(0, 0, 0)
+	local Total: vector = Vector3.new(0, 0, 0)
 	local Total1 = 0
 	
-	for i, value in pairs(config) do
-		local ClampedValueDelta = ClampedValue - value
+	for i, Value in pairs(Map) do
+		local ClampedHealthDelta = ClampedHealth - Value
 		
-		if ClampedValueDelta == 0 then
+		if ClampedHealthDelta == 0 then
 			return Color3.new(i.x, i.y, i.z)
 		end
-		local Amount = 1 / (ClampedValueDelta * ClampedValueDelta)
-		Total += Amount * i
-		Total1 += Amount
+		local A = 1 / (ClampedHealthDelta * ClampedHealthDelta)
+		Total += A * i
+		Total1 += A
 	end
 	local TotalRatio: vector = Total / Total1
 	
@@ -86,9 +88,15 @@ function HealthBar.init(p1)
 	p1.rootRef = RoactModule.createRef()
 	
 	if FFlagTopBarSignalizeHealthBar then
-		p1.health, p1.setHealth = RoactModule.createBinding(ConstantsModule.InitialHealth)
-		p1.maxHealth, p1.setMaxHealth = RoactModule.createBinding(ConstantsModule.InitialHealth)
-		p1.isDead, p1.setIsDead = RoactModule.createBinding(false)
+		local Binding, Binding2 = RoactModule.createBinding(ConstantsModule.InitialHealth)
+		p1.health = Binding
+		p1.setHealth = Binding2
+		local Binding1, Binding2_1 = RoactModule.createBinding(ConstantsModule.InitialHealth)
+		p1.maxHealth = Binding1
+		p1.setMaxHealth = Binding2_1
+		local Binding3, Binding2_2 = RoactModule.createBinding(false)
+		p1.isDead = Binding3
+		p1.setIsDead = Binding2_2
 		p1.healthPercent = RoactModule.joinBindings({ p1.health, p1.maxHealth, p1.isDead }):map(function(Entry): number
 			local Entry1 = Entry[1]
 			local Entry2: number = Entry[2]
@@ -118,7 +126,7 @@ function HealthBar.init(p1)
 				p1.setIsDead(HealthValue.isDead)
 			end)
 		end
-		local function _()
+		local function getHealthEnabled()
 			-- upvalues: StarterGui (upval)
 			return StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Health)
 		end
@@ -138,7 +146,9 @@ function HealthBar.init(p1)
 	end
 	if FFlagTopBarSignalizeScreenSize then
 		local GetViewportSizeFunction = DisplayModule.GetDisplayStore(false).getViewportSize
-		p1.screenSizeBinding, p1.setScreenSizeBinding = RoactModule.createBinding(GetViewportSizeFunction(false))
+		local Binding4, Binding2_3 = RoactModule.createBinding(GetViewportSizeFunction(false))
+		p1.screenSizeBinding = Binding4
+		p1.setScreenSizeBinding = Binding2_3
 		p1.disposeScreenSize = SignalsModule.createEffect(function(p2)
 			-- upvalues: p1 (copy), GetViewportSizeFunction (copy)
 			p1.setScreenSizeBinding(GetViewportSizeFunction(p2))
@@ -194,23 +204,17 @@ function HealthBar.renderHealth(p1)
 			_Rect = Rect.new(8, 8, 9, 9)
 		end
 	end
-	local function v52(Frame: Frame)
+	local function v55(Frame: Frame)
 		-- upvalues: EnabledResult (upval), FFlagTopBarSignalizeHealthBar (upval), p1 (copy), IsHealthBelow (ref), FFlagTopBarSignalizeKeepOutAreas (upval), ConstantsModule (upval)
 		if not EnabledResult then
 			if (FFlagTopBarSignalizeHealthBar and p1.healthVisible or not FFlagTopBarSignalizeHealthBar and IsHealthBelow) and Frame then
 				if FFlagTopBarSignalizeKeepOutAreas then
 					p1.keepOutAreasStore.setKeepOutArea(ConstantsModule.HealthBarKeepOutAreaId, Frame.AbsolutePosition, Frame.AbsoluteSize)
-					
-					return
 				else
 					p1.props.setKeepOutArea(ConstantsModule.HealthBarKeepOutAreaId, Frame.AbsolutePosition, Frame.AbsoluteSize)
-					
-					return
 				end
 			elseif FFlagTopBarSignalizeKeepOutAreas then
 				p1.keepOutAreasStore.removeKeepOutArea(ConstantsModule.HealthBarKeepOutAreaId)
-				
-				return
 			else
 				p1.props.removeKeepOutArea(ConstantsModule.HealthBarKeepOutAreaId)
 			end
@@ -218,8 +222,10 @@ function HealthBar.renderHealth(p1)
 	end
 	
 	if p1.rootRef.current then
-		v52(p1.rootRef.current)
+		v55(p1.rootRef.current)
 	end
+	local MapResult = if FFlagTopBarSignalizeHealthBar then p1.healthPercent:map(getHealthBarColor) else getHealthBarColor(XScale)
+	
 	return RoactModule.createElement("Frame", {
 		AnchorPoint = if EnabledResult then Vector2.new(1, 0) else nil,
 		Position = if EnabledResult then UDim2.new(1, 0, 0, 0) else nil,
@@ -229,8 +235,8 @@ function HealthBar.renderHealth(p1)
 			return UDim2.new(p2.X, UDim.new(1, 0))
 		end) else UDim2.new(_UDim.X, UDim.new(1, 0)),
 		LayoutOrder = p1.props.layoutOrder,
-		[RoactModule.Change.AbsoluteSize] = v52,
-		[RoactModule.Change.AbsolutePosition] = v52,
+		[RoactModule.Change.AbsoluteSize] = v55,
+		[RoactModule.Change.AbsolutePosition] = v55,
 		[RoactModule.Ref] = p1.rootRef
 	}, {
 		Padding = if EnabledFunction then nil else RoactModule.createElement("UIPadding", { PaddingTop = UDim.new(0, Offset) }) or nil,
@@ -246,7 +252,7 @@ function HealthBar.renderHealth(p1)
 			Fill = RoactModule.createElement("ImageLabel", {
 				BackgroundTransparency = 1,
 				Image = Image1,
-				ImageColor3 = if FFlagTopBarSignalizeHealthBar then p1.healthPercent:map(getHealthBarColor) else getHealthBarColor(XScale),
+				ImageColor3 = MapResult,
 				ScaleType = Enum.ScaleType.Slice,
 				SliceCenter = _Rect,
 				Size = if FFlagTopBarSignalizeHealthBar then p1.healthPercent:map(function(XScale): UDim2
@@ -259,7 +265,11 @@ end
 
 function HealthBar.render(p1)
 	-- upvalues: FFlagTopBarSignalizeHealthBar (copy)
-	return if FFlagTopBarSignalizeHealthBar then if p1.state.mountHealthBar then p1:renderHealth() else nil else p1:renderHealth()
+	if FFlagTopBarSignalizeHealthBar then
+		return if p1.state.mountHealthBar then p1:renderHealth() else nil
+	else
+		return p1:renderHealth()
+	end
 end
 
 local function mapDispatchToProps(Callback)

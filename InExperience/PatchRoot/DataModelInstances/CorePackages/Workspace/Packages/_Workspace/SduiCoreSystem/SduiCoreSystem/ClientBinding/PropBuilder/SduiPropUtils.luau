@@ -1,6 +1,10 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 19.5ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
+local DataHydrationModule = require(Parent.DataHydration)
 local _ = require(Parent.ServiceContractsProto)
 local SignalsModule = require(Parent.Signals)
 local CryoModule = require(Parent.Cryo)
@@ -9,6 +13,7 @@ local SduiDataBinderModule = require(SduiCoreSystem.ClientBinding.SduiDataBinder
 local TryGetPathFromDataModule = require(SduiCoreSystem.ClientBinding.tryGetPathFromData)
 local SplitDottedPathModule = require(SduiCoreSystem.ClientBinding.splitDottedPath)
 local BuildDataBindingSourcesForTemplateModule = require(SduiCoreSystem.ClientBinding.buildDataBindingSourcesForTemplate)
+local SduiClientBindingTypesModule = require(SduiCoreSystem.ClientBinding.SduiClientBindingTypes)
 local SduiDataBindingContentTypeModule = require(SduiCoreSystem.ClientBinding.SduiDataBindingContentType)
 local SduiErrorsModule = require(SduiCoreSystem.SduiErrors)
 local AddSduiErrorContextFieldsModule = require(SduiCoreSystem.addSduiErrorContextFields)
@@ -18,9 +23,9 @@ local GetSduiTokensStoreModule = require(SduiCoreSystem.ClientBinding.getSduiTok
 local SduiParseHelpersModule = require(SduiCoreSystem.SduiParseHelpers)
 local SduiParsersModule = require(SduiCoreSystem.SduiParsers)
 local _ = require(SduiCoreSystem.SduiComponentType)
-local PropResultCategory = require(SduiCoreSystem.ClientBinding.SduiClientBindingTypes).PropResultCategory
+local PropResultCategory = SduiClientBindingTypesModule.PropResultCategory
 local ApplyFormatArgFormatterFunction = require(SduiCoreSystem.ClientBinding.PropBuilder.applyFormatArgFormatter).applyFormatArgFormatter
-local DataStatus = require(Parent.DataHydration).DataHydrationTypes.DataStatus
+local DataStatus = DataHydrationModule.DataHydrationTypes.DataStatus
 local FFlagSduiDismissPromptPageScope = require(Parent.SharedFlags).FFlagSduiDismissPromptPageScope
 local Frozen = table.freeze({ status = DataStatus.Failed })
 local Frozen1 = table.freeze({})
@@ -53,26 +58,38 @@ local function resolveBindingPathValue(p4, Entry, Callback2, Callback, Callback1
 	-- upvalues: TryGetPathFromDataModule (copy), SduiDataBinderModule (copy), resolveHydrationBinding (copy)
 	local TryGetPathFromDataModuleResult, TryGetPathFromDataModuleResult2 = TryGetPathFromDataModule(Callback(p4), Entry)
 	
-	if TryGetPathFromDataModuleResult and TryGetPathFromDataModuleResult2 ~= nil then
-		return if Callback1 then Callback1(TryGetPathFromDataModuleResult2, p4) else TryGetPathFromDataModuleResult2
-	end
-	local Entry1 = Entry and Entry[1]
-	
-	if SduiDataBinderModule.isClientContentType(Entry1) then
-		local FieldValueForClientContentType = SduiDataBinderModule.getFieldValueForClientContentType(Entry1, Entry, p4, p6)
+	if not TryGetPathFromDataModuleResult or TryGetPathFromDataModuleResult2 == nil then
+		local Entry1 = Entry and Entry[1]
 		
-		return if Callback1 and FieldValueForClientContentType ~= nil then Callback1(FieldValueForClientContentType, p4) else FieldValueForClientContentType
+		if SduiDataBinderModule.isClientContentType(Entry1) then
+			local FieldValueForClientContentType = SduiDataBinderModule.getFieldValueForClientContentType(Entry1, Entry, p4, p6)
+			
+			if Callback1 and FieldValueForClientContentType ~= nil then
+				return Callback1(FieldValueForClientContentType, p4)
+			else
+				return FieldValueForClientContentType
+			end
+		else
+			local ResolveHydrationBindingResult, ResolveHydrationBindingResult2 = resolveHydrationBinding(Entry, Callback2(p4), p4, p5)
+			
+			if Callback1 and ResolveHydrationBindingResult ~= nil then
+				ResolveHydrationBindingResult = Callback1(ResolveHydrationBindingResult, p4)
+			end
+			return ResolveHydrationBindingResult, ResolveHydrationBindingResult2
+		end
+	elseif Callback1 then
+		return Callback1(TryGetPathFromDataModuleResult2, p4)
+	else
+		return TryGetPathFromDataModuleResult2
 	end
-	local ResolveHydrationBindingResult, ResolveHydrationBindingResult2 = resolveHydrationBinding(Entry, Callback2(p4), p4, p5)
-	
-	if Callback1 and ResolveHydrationBindingResult ~= nil then
-		ResolveHydrationBindingResult = Callback1(ResolveHydrationBindingResult, p4)
-	end
-	return ResolveHydrationBindingResult, ResolveHydrationBindingResult2
 end
 
 local function generateStaticPropValue(p4, Callback)
-	return if Callback then Callback(p4) else p4
+	if Callback then
+		return Callback(p4)
+	else
+		return p4
+	end
 end
 
 local function generateDynamicBindingPropValue(Value, p4, p5, p6, p7, p8)
@@ -96,7 +113,7 @@ local function generateDynamicBindingPropValue(Value, p4, p5, p6, p7, p8)
 		if Success then
 			return { data = Result, status = Result3 }
 		end
-		local config = {
+		local Data = {
 			value = Value,
 			message = SduiParseHelpersModule.stringifyValue(Result),
 			name = p5.debugName,
@@ -105,9 +122,9 @@ local function generateDynamicBindingPropValue(Value, p4, p5, p6, p7, p8)
 		}
 		
 		if FFlagSduiErrorPaths then
-			AddSduiErrorContextFieldsModule(config, p5.errorContext)
+			AddSduiErrorContextFieldsModule(Data, p5.errorContext)
 		end
-		SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToComputeDynamicBinding, config, p5.appPage)
+		SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToComputeDynamicBinding, Data, p5.appPage)
 		
 		return Frozen
 	end, TutilsModule.shallowEqual)
@@ -132,7 +149,7 @@ local function generateTokenBindingPropValue(p4, p5, Callback)
 				status = DataStatus.Ready
 			}
 		else
-			local config = {
+			local Data = {
 				message = `Could not find token with tokenPath {table.concat(SplitDottedPathModuleResult, ".")}`,
 				name = p5.debugName,
 				componentType = CurrentComponentType,
@@ -140,16 +157,16 @@ local function generateTokenBindingPropValue(p4, p5, Callback)
 			}
 			
 			if FFlagSduiErrorPaths then
-				AddSduiErrorContextFieldsModule(config, p5.errorContext)
+				AddSduiErrorContextFieldsModule(Data, p5.errorContext)
 			end
-			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.TokenBindingFailed, config, p5.appPage)
+			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.TokenBindingFailed, Data, p5.appPage)
 			
 			return Frozen
 		end
 	end, TutilsModule.shallowEqual)
 end
 
-local function _(Text: string, Text1, p4): string
+local function substituteFormatArg(Text: string, Text1, p4): string
 	return Text:gsub("{" .. Text1 .. "}", function()
 		-- upvalues: p4 (copy)
 		return p4
@@ -175,16 +192,16 @@ local function generateFormatStringPropValue(p4, p5, p6, p7, Callback)
 	if not p4.args then
 		error(`No args found for format. If no args needed, use literal. {Str}`)
 	end
-	local t = {}
+	local T = {}
 	local Formatters = {}
 	
-	for i, arg in p4.args do
-		local Type = arg.kind.type
-		local Value = arg.kind.value
+	for i, Arg in p4.args do
+		local Type = Arg.kind.type
+		local Value = Arg.kind.value
 		
 		if Type == "literal" then
-			if arg.formatter then
-				local ApplyFormatArgFormatterResult = ApplyFormatArgFormatterFunction(Value, arg.formatter, p6.appPage, if FFlagSduiErrorPaths then p6.errorContext else nil)
+			if Arg.formatter then
+				local ApplyFormatArgFormatterResult = ApplyFormatArgFormatterFunction(Value, Arg.formatter, p6.appPage, if FFlagSduiErrorPaths then p6.errorContext else nil)
 				
 				if ApplyFormatArgFormatterResult == nil then
 					return function()
@@ -203,23 +220,25 @@ local function generateFormatStringPropValue(p4, p5, p6, p7, Callback)
 					return Text
 				end)
 			end
-		elseif Type == "binding_path" then
-			t[i] = generateDynamicBindingPropValue(Value, p5, p6, p7)
-			
-			if arg.formatter then
-				Formatters[i] = arg.formatter
-			end
 		else
-			warn(`Unrecognized argType in buildFormatString {Type}`)
+			if Type == "binding_path" then
+				T[i] = generateDynamicBindingPropValue(Value, p5, p6, p7)
+				
+				if Arg.formatter then
+					Formatters[i] = Arg.formatter
+				end
+			else
+				warn(`Unrecognized argType in buildFormatString {Type}`)
+			end
 		end
 	end
 	return SignalsModule.createComputed(function(p8)
-		-- upvalues: Str (ref), t (copy), Formatters (copy), ApplyFormatArgFormatterFunction (upval), p6 (copy), FFlagSduiErrorPaths (upval), Frozen (upval), Callback (copy), CurrentComponentType (copy), CurrentParserName (copy), AddSduiErrorContextFieldsModule (upval), SduiLoggerModule (upval), SduiErrorsModule (upval)
+		-- upvalues: Str (ref), T (copy), Formatters (copy), ApplyFormatArgFormatterFunction (upval), p6 (copy), FFlagSduiErrorPaths (upval), Frozen (upval), Callback (copy), CurrentComponentType (copy), CurrentParserName (copy), AddSduiErrorContextFieldsModule (upval), SduiLoggerModule (upval), SduiErrorsModule (upval)
 		local Text = Str
 		local Status = nil
 		
-		for i, value in t do
-			local v2 = value(p8)
+		for i, Value in T do
+			local v2 = Value(p8)
 			local Data = v2.data
 			Status = v2.status
 			
@@ -262,7 +281,7 @@ local function generateFormatStringPropValue(p4, p5, p6, p7, Callback)
 		if Success then
 			return { data = Result }
 		end
-		local config = {
+		local Data = {
 			value = Text,
 			message = `Parser in formatString for str {Str}`,
 			name = p6.debugName,
@@ -271,9 +290,9 @@ local function generateFormatStringPropValue(p4, p5, p6, p7, Callback)
 		}
 		
 		if FFlagSduiErrorPaths then
-			AddSduiErrorContextFieldsModule(config, p6.errorContext)
+			AddSduiErrorContextFieldsModule(Data, p6.errorContext)
 		end
-		SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, config, p6.appPage)
+		SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, Data, p6.appPage)
 		
 		return Frozen
 	end, TutilsModule.shallowEqual)
@@ -292,7 +311,7 @@ local function validateNumbers(Op, p9: number?, p10: number?)
 	return p9, p10
 end
 
-local _ = function(p9): boolean
+local function isEmpty(p9): boolean --[[ Line: 495 | Recovered 2 calls inlined by the compiler ]]
 	return p9 == nil or (if type(p9) == "string" then p9 == "" else type(p9) == "table" and next(p9) == nil)
 end
 
@@ -329,8 +348,8 @@ if FFlagSduiDismissPromptPageScope then
 		if List[Number] ~= nil then
 			return true
 		end
-		for i, value in List do
-			if typeof(i) == "number" and isSame(value, Number) then
+		for i, Value in List do
+			if typeof(i) == "number" and isSame(Value, Number) then
 				return true
 			end
 		end
@@ -369,7 +388,7 @@ if FFlagSduiDismissPromptPageScope then
 	end
 end
 local function evaluateCondition(p9, Condition, p10, p11, p12)
-	-- upvalues: SplitDottedPathModule (copy), resolveBindingPathValue (copy), DataStatus (copy), validateNumbers (copy), isSame (copy), FFlagSduiDismissPromptPageScope (copy), Callback (ref), evaluateCondition (copy)
+	-- upvalues: SplitDottedPathModule (copy), resolveBindingPathValue (copy), DataStatus (copy), validateNumbers (copy), isSame (copy), FFlagSduiDismissPromptPageScope (copy), Callback (ref), evaluateCondition (copy), isEmpty (copy)
 	if Condition == nil then
 		return true
 	end
@@ -507,7 +526,7 @@ local function evaluateCondition(p9, Condition, p10, p11, p12)
 		if Ready2 and Ready2 ~= DataStatus.Ready then
 			return nil, Ready2
 		else
-			return Result7 == nil or (if type(Result7) == "string" then Result7 == "" else type(Result7) == "table" and next(Result7) == nil)
+			return isEmpty(Result7)
 		end
 	elseif Type == "is_not_empty" then
 		local SplitDottedPathModuleResult4 = SplitDottedPathModule(Value.field)
@@ -528,7 +547,7 @@ local function evaluateCondition(p9, Condition, p10, p11, p12)
 		if Ready and Ready ~= DataStatus.Ready then
 			return nil, Ready
 		else
-			return not (v3 == nil or (if type(v3) == "string" then v3 == "" else type(v3) == "table" and next(v3) == nil))
+			return not isEmpty(v3)
 		end
 	else
 		if FFlagSduiDismissPromptPageScope and Type == "contains" then
@@ -537,8 +556,8 @@ local function evaluateCondition(p9, Condition, p10, p11, p12)
 		if Type == "and_condition" then
 			local EvaluateConditionResult = nil
 			local EvaluateConditionResult2 = nil
-			for _, condition in Value.conditions do
-				EvaluateConditionResult, EvaluateConditionResult2 = evaluateCondition(p9, condition, p10, p11, p12)
+			for _, Condition1 in Value.conditions do
+				EvaluateConditionResult, EvaluateConditionResult2 = evaluateCondition(p9, Condition1, p10, p11, p12)
 				
 				if EvaluateConditionResult2 and EvaluateConditionResult2 ~= DataStatus.Ready then
 					return EvaluateConditionResult, EvaluateConditionResult2
@@ -550,8 +569,8 @@ local function evaluateCondition(p9, Condition, p10, p11, p12)
 		elseif Type == "or_condition" then
 			local EvaluateConditionResult1 = nil
 			local EvaluateConditionResult2_1 = nil
-			for _, condition1 in Value.conditions do
-				EvaluateConditionResult1, EvaluateConditionResult2_1 = evaluateCondition(p9, condition1, p10, p11, p12)
+			for _, Condition2 in Value.conditions do
+				EvaluateConditionResult1, EvaluateConditionResult2_1 = evaluateCondition(p9, Condition2, p10, p11, p12)
 				
 				if EvaluateConditionResult2_1 and EvaluateConditionResult2_1 ~= DataStatus.Ready then
 					return EvaluateConditionResult1, EvaluateConditionResult2_1
@@ -569,11 +588,11 @@ local function selectConditionalOption(p13, Options, p14, p15, p16)
 	-- upvalues: evaluateCondition (copy), DataStatus (copy)
 	local EvaluateConditionResult = nil
 	local EvaluateConditionResult2 = nil
-	for _, option in Options do
-		EvaluateConditionResult, EvaluateConditionResult2 = evaluateCondition(p13, option.condition, p14, p15, p16)
+	for _, Option in Options do
+		EvaluateConditionResult, EvaluateConditionResult2 = evaluateCondition(p13, Option.condition, p14, p15, p16)
 		
 		if EvaluateConditionResult then
-			return option, EvaluateConditionResult2
+			return Option, EvaluateConditionResult2
 		elseif EvaluateConditionResult2 and EvaluateConditionResult2 ~= DataStatus.Ready then
 			return EvaluateConditionResult, EvaluateConditionResult2
 		end
@@ -587,9 +606,9 @@ local function resolveTablePropValue(p17, p18, List, p19, _, _, _, _, _)
 	local v4 = nil
 	
 	if List then
-		for i, value in List do
-			JoinResult[i] = value(p17).data
-			local Status = value(p17).status
+		for i, Value in List do
+			JoinResult[i] = Value(p17).data
+			local Status = Value(p17).status
 			
 			if Status and Status ~= DataStatus.Ready then
 				v4 = Status
@@ -639,7 +658,7 @@ return {
 					isNestedComponentConfig = IsNestedComponentConfig
 				}
 			end
-			local config = {
+			local Data = {
 				message = SduiParseHelpersModule.stringifyValue(Result),
 				name = p22.debugName,
 				componentType = CurrentComponentType,
@@ -647,9 +666,9 @@ return {
 			}
 			
 			if FFlagSduiErrorPaths then
-				AddSduiErrorContextFieldsModule(config, p22.errorContext)
+				AddSduiErrorContextFieldsModule(Data, p22.errorContext)
 			end
-			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToEvaluateConditionalProp, config, p22.appPage)
+			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToEvaluateConditionalProp, Data, p22.appPage)
 			
 			return Frozen
 		end, TutilsModule.shallowEqual)
@@ -679,7 +698,7 @@ return {
 					if Success1 then
 						Result = Result1
 					else
-						local config1 = {
+						local Data1 = {
 							value = SduiParseHelpersModule.stringifyValue(Result),
 							message = `Failed to apply propParser to table prop {SduiParseHelpersModule.stringifyValue(Result1)}`,
 							name = p22.debugName,
@@ -688,16 +707,16 @@ return {
 						}
 						
 						if FFlagSduiErrorPaths then
-							AddSduiErrorContextFieldsModule(config1, p22.errorContext)
+							AddSduiErrorContextFieldsModule(Data1, p22.errorContext)
 						end
-						SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, config1, p22.appPage)
+						SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, Data1, p22.appPage)
 						
 						return Frozen
 					end
 				end
 				return { data = Result, status = Result3 }
 			else
-				local config = {
+				local Data = {
 					message = SduiParseHelpersModule.stringifyValue(Result),
 					name = p22.debugName,
 					componentType = CurrentComponentType,
@@ -705,9 +724,9 @@ return {
 				}
 				
 				if FFlagSduiErrorPaths then
-					AddSduiErrorContextFieldsModule(config, p22.errorContext)
+					AddSduiErrorContextFieldsModule(Data, p22.errorContext)
 				end
-				SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, config, p22.appPage)
+				SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, Data, p22.appPage)
 				
 				return Frozen
 			end
@@ -720,7 +739,11 @@ return {
 	resolveTablePropValue = resolveTablePropValue,
 	resolveSourceArray = function(p20, p21, p22, p23, p24, p25)
 		-- upvalues: SplitDottedPathModule (copy), resolveBindingPathValue (copy)
-		return if p20 == "binding_path" then resolveBindingPathValue(p22, SplitDottedPathModule(p21), p23, p24, nil, nil, p25) elseif p20 == "literal" then p21 and p21.items else nil
+		if p20 == "binding_path" then
+			return resolveBindingPathValue(p22, SplitDottedPathModule(p21), p23, p24, nil, nil, p25)
+		else
+			return if p20 == "literal" then p21 and p21.items else nil
+		end
 	end,
 	resolveFieldMap = function(p20, p21, p22, p23, p24, p25, Callback)
 		-- upvalues: resolveTablePropValue (copy)
@@ -732,21 +755,21 @@ return {
 		-- upvalues: BuildDataBindingSourcesForTemplateModule (copy), resolveTablePropValue (copy)
 		local List1 = {}
 		
-		for _, value in List do
-			local DataBindingSourcesForTemplateModule = BuildDataBindingSourcesForTemplateModule(value, p20)
+		for _, Value in List do
+			local DataBindingSourcesForTemplateModule = BuildDataBindingSourcesForTemplateModule(Value, p20)
 			
-			local function v170()
+			local function v172()
 				-- upvalues: DataBindingSourcesForTemplateModule (copy)
 				return DataBindingSourcesForTemplateModule
 			end
 			
-			local function v171()
-				-- upvalues: value (copy)
-				return value
+			local function v173()
+				-- upvalues: Value (copy)
+				return Value
 			end
 			
-			local CallbackResult, CallbackResult2 = Callback(p21, v170, v171, p22, p23)
-			table.insert(List1, (resolveTablePropValue(p24, CallbackResult, CallbackResult2, nil, v170, p22, p23, v171, nil)))
+			local CallbackResult, CallbackResult2 = Callback(p21, v172, v173, p22, p23)
+			table.insert(List1, (resolveTablePropValue(p24, CallbackResult, CallbackResult2, nil, v172, p22, p23, v173, nil)))
 		end
 		return List1
 	end,

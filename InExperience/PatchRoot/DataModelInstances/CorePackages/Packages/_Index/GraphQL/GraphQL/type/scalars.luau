@@ -1,9 +1,12 @@
-﻿local function _(p1, p2): number
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local function parseInt(p1, p2): number --[[ Line: 8 | Recovered 2 calls inlined by the compiler ]]
 	return (tonumber(p1, p2))
 end
 
-local _ = function(p1): boolean
-	return typeof(p1) == "number" and (p1 ~= 1e999 and p1 == p1)
+local function NumberisFinite(p1): boolean --[[ Line: 11 | Recovered 2 calls inlined by the compiler ]]
+	return typeof(p1) == "number" and (p1 ~= math.huge and p1 == p1)
 end
 
 local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
@@ -37,15 +40,15 @@ function serializeInt(p1)
 	return Number1
 end
 
-function coerceInt(p1: number): number
+function coerceInt(A: number): number
 	-- upvalues: Number (copy), GraphQLError (copy), InspectFunction (copy)
-	if typeof(p1) ~= "number" or not Number.isInteger(p1) then
-		error(GraphQLError.new(("Int cannot represent non-integer value: %s"):format(InspectFunction(p1))))
+	if typeof(A) ~= "number" or not Number.isInteger(A) then
+		error(GraphQLError.new(("Int cannot represent non-integer value: %s"):format(InspectFunction(A))))
 	end
-	if p1 > 2147483647 or p1 < -2147483648 then
-		error(GraphQLError.new(("Int cannot represent non 32-bit signed integer value: %s"):format(p1)))
+	if A > 2147483647 or A < -2147483648 then
+		error(GraphQLError.new(("Int cannot represent non 32-bit signed integer value: %s"):format(A)))
 	end
-	return p1
+	return A
 end
 
 local Int = GraphQLScalarType.new({
@@ -54,16 +57,16 @@ local Int = GraphQLScalarType.new({
 	serialize = serializeInt,
 	parseValue = coerceInt,
 	parseLiteral = function(p1): number
-		-- upvalues: Kind (copy), GraphQLError (copy), PrintFunction (copy)
+		-- upvalues: Kind (copy), GraphQLError (copy), PrintFunction (copy), parseInt (copy)
 		if p1.kind ~= Kind.INT then
 			error(GraphQLError.new(("Int cannot represent non-integer value: %s"):format(PrintFunction(p1)), p1))
 		end
-		local Number: number? = tonumber(p1.value, 10)
+		local ParseIntResult: number? = parseInt(p1.value, 10)
 		
-		if Number > 2147483647 or Number < -2147483648 then
+		if ParseIntResult > 2147483647 or ParseIntResult < -2147483648 then
 			error(GraphQLError.new(("Int cannot represent non 32-bit signed integer value: %s"):format(p1.value), p1))
 		end
-		return Number
+		return ParseIntResult
 	end
 })
 
@@ -76,18 +79,18 @@ local function serializeFloat(p1)
 	end
 	local Number = if typeof(CallbackResult) == "string" and CallbackResult ~= "" then tonumber(CallbackResult) else CallbackResult
 	
-	if typeof(Number) ~= "number" or (typeof(Number) ~= "number" or (Number == 1e999 or Number ~= Number)) then
+	if typeof(Number) ~= "number" or (typeof(Number) ~= "number" or (Number == math.huge or Number ~= Number)) then
 		error(GraphQLError.new(("Float cannot represent non numeric value: %s"):format(InspectFunction(CallbackResult))))
 	end
 	return Number
 end
 
-function coerceFloat(p1: number)
+function coerceFloat(A: number)
 	-- upvalues: GraphQLError (copy), InspectFunction (copy)
-	if typeof(p1) ~= "number" or (typeof(p1) ~= "number" or (p1 == 1e999 or p1 ~= p1)) then
-		error(GraphQLError.new(("Float cannot represent non numeric value: %s"):format(InspectFunction(p1))))
+	if typeof(A) ~= "number" or (typeof(A) ~= "number" or (A == math.huge or A ~= A)) then
+		error(GraphQLError.new(("Float cannot represent non numeric value: %s"):format(InspectFunction(A))))
 	end
-	return p1
+	return A
 end
 
 local Float = GraphQLScalarType.new({
@@ -96,11 +99,11 @@ local Float = GraphQLScalarType.new({
 	serialize = serializeFloat,
 	parseValue = coerceFloat,
 	parseLiteral = function(p1): number
-		-- upvalues: Kind (copy), GraphQLError (copy), PrintFunction (copy)
+		-- upvalues: Kind (copy), GraphQLError (copy), PrintFunction (copy), parseInt (copy)
 		if p1.kind ~= Kind.FLOAT and p1.kind ~= Kind.INT then
 			error(GraphQLError.new(("Float cannot represent non numeric value: %s"):format(PrintFunction(p1)), p1))
 		end
-		return (tonumber(p1.value, nil))
+		return parseInt(p1.value, nil)
 	end
 })
 
@@ -122,26 +125,26 @@ Callback = function(p1)
 end
 
 local function serializeString(p1)
-	-- upvalues: Callback (ref), GraphQLError (copy), InspectFunction (copy)
+	-- upvalues: Callback (ref), GraphQLError (copy), InspectFunction (copy), NumberisFinite (copy)
 	local CallbackResult = Callback(p1)
 	
 	if typeof(CallbackResult) == "string" then
 		return CallbackResult
 	elseif typeof(CallbackResult) == "boolean" then
 		return if CallbackResult then "true" else "false"
-	elseif typeof(CallbackResult) == "number" and (typeof(CallbackResult) == "number" and (CallbackResult ~= 1e999 and CallbackResult == CallbackResult)) then
+	elseif typeof(CallbackResult) == "number" and NumberisFinite(CallbackResult) then
 		return (tostring(CallbackResult))
 	else
 		error(GraphQLError.new(("String cannot represent value: %s"):format(InspectFunction(p1))))
 	end
 end
 
-function coerceString(p1: string)
+function coerceString(Str: string)
 	-- upvalues: GraphQLError (copy), InspectFunction (copy)
-	if typeof(p1) ~= "string" then
-		error(GraphQLError.new(("String cannot represent a non string value: %s"):format(InspectFunction(p1))))
+	if typeof(Str) ~= "string" then
+		error(GraphQLError.new(("String cannot represent a non string value: %s"):format(InspectFunction(Str))))
 	end
-	return p1
+	return Str
 end
 
 local String = GraphQLScalarType.new({
@@ -159,24 +162,24 @@ local String = GraphQLScalarType.new({
 })
 
 local function serializeBoolean(p1)
-	-- upvalues: Callback (ref), GraphQLError (copy), InspectFunction (copy)
+	-- upvalues: Callback (ref), GraphQLError (copy), InspectFunction (copy), NumberisFinite (copy)
 	local CallbackResult = Callback(p1)
 	
 	if typeof(CallbackResult) == "boolean" then
 		return CallbackResult
-	elseif typeof(CallbackResult) == "number" and (CallbackResult ~= 1e999 and CallbackResult == CallbackResult) then
+	elseif NumberisFinite(CallbackResult) then
 		return CallbackResult ~= 0
 	else
 		error(GraphQLError.new(("Boolean cannot represent a non boolean value: %s"):format(InspectFunction(CallbackResult))))
 	end
 end
 
-function coerceBoolean(p1: boolean)
+function coerceBoolean(Enabled: boolean)
 	-- upvalues: GraphQLError (copy), InspectFunction (copy)
-	if typeof(p1) ~= "boolean" then
-		error(GraphQLError.new(("Boolean cannot represent a non boolean value: %s"):format(InspectFunction(p1))))
+	if typeof(Enabled) ~= "boolean" then
+		error(GraphQLError.new(("Boolean cannot represent a non boolean value: %s"):format(InspectFunction(Enabled))))
 	end
-	return p1
+	return Enabled
 end
 
 local Boolean = GraphQLScalarType.new({
@@ -217,7 +220,7 @@ function coerceID(p1)
 	end
 end
 
-local ID = GraphQLScalarType.new({
+local Id = GraphQLScalarType.new({
 	name = "ID",
 	description = "The `ID` scalar type represents a unique identifier, often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `\"4\"`) or integer (such as `4`) input value will be accepted as an ID.",
 	serialize = serializeID,
@@ -235,7 +238,7 @@ local FreezeResult = Object.freeze({
 	Int,
 	Float,
 	Boolean,
-	ID
+	Id
 })
 
 return {
@@ -243,7 +246,7 @@ return {
 	GraphQLFloat = Float,
 	GraphQLString = String,
 	GraphQLBoolean = Boolean,
-	GraphQLID = ID,
+	GraphQLID = Id,
 	specifiedScalarTypes = FreezeResult,
 	isSpecifiedScalarType = function(p1)
 		-- upvalues: Array (copy), FreezeResult (copy)

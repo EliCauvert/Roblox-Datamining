@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local Parent = AvatarExperienceCommon.Parent
 local UseRemainingTimeFunction = require(Parent.AvatarExperienceUIKit).Hooks.useRemainingTime
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -31,5 +34,9 @@ return function(p1)
 		}
 	})
 	
-	return if UseRemainingTimeResult == nil or UseRemainingTimeResult.value <= 0 then nil else GetRemainingTimeTextModule(UseRemainingTimeResult, UseLocalizationResult)
+	if UseRemainingTimeResult == nil or UseRemainingTimeResult.value <= 0 then
+		return nil
+	else
+		return GetRemainingTimeTextModule(UseRemainingTimeResult, UseLocalizationResult)
+	end
 end

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ShareGame = game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Settings.Pages.ShareGame
 local GameInviteEvents = require(CorePackages.Workspace.Packages.GameInvite).GameInviteEvents
 local PromiseModule = require(CorePackages.Packages.Promise)
@@ -22,8 +25,6 @@ return function(p1, p2, p3, p4, p5, p6, p7)
 				-- upvalues: State (copy), p2 (upval), InviteStatus (upval)
 				if State.Invites[p2] == InviteStatus.Pending then
 					Callback()
-					
-					return
 				else
 					Callback1()
 				end

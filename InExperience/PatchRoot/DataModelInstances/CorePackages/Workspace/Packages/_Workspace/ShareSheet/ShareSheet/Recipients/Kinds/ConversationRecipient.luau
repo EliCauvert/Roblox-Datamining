@@ -1,4 +1,7 @@
-﻿local ShareSheet = script:FindFirstAncestor("ShareSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local Parent = ShareSheet.Parent
 local ReactModule = require(Parent.React)
 local ConversationUtilsModule = require(ShareSheet.Utils.ConversationUtils)
@@ -22,8 +25,8 @@ return {
 					-- upvalues: p1 (copy)
 					local Buffer = table.create(#p1.recipients)
 					
-					for i, recipient in p1.recipients do
-						Buffer[i] = recipient.conversation
+					for i, Recipient in p1.recipients do
+						Buffer[i] = Recipient.conversation
 					end
 					return Buffer
 				end, { p1.recipients }),
@@ -34,16 +37,16 @@ return {
 			
 			return ReactModule.useMemo(function()
 				-- upvalues: UseExternalChatConversationEligibilityModuleResult (copy)
-				local t = {}
+				local T = {}
 				
-				for _, eligibleConversation in UseExternalChatConversationEligibilityModuleResult.eligibleConversations do
-					t[eligibleConversation] = true
+				for _, EligibleConversation in UseExternalChatConversationEligibilityModuleResult.eligibleConversations do
+					T[EligibleConversation] = true
 				end
 				return {
 					isLoading = UseExternalChatConversationEligibilityModuleResult.isLoading,
 					isEligible = function(p2): boolean
-						-- upvalues: t (copy)
-						return t[p2.conversation] == true
+						-- upvalues: T (copy)
+						return T[p2.conversation] == true
 					end
 				}
 			end, { UseExternalChatConversationEligibilityModuleResult })
@@ -61,9 +64,9 @@ return {
 		getParticipantIds = function(p2, p3)
 			local List = {}
 			
-			for _, value in p2.conversation.participants or {} do
-				if value ~= p3 then
-					table.insert(List, value)
+			for _, Value in p2.conversation.participants or {} do
+				if Value ~= p3 then
+					table.insert(List, Value)
 				end
 			end
 			return List

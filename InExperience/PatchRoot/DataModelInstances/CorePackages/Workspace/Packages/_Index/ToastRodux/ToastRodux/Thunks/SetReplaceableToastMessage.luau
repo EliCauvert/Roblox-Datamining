@@ -1,18 +1,21 @@
-﻿local ToastRodux = script:FindFirstAncestor("ToastRodux")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local ToastRodux = script:FindFirstAncestor("ToastRodux")
 local SharedFlagsModule = require(ToastRodux.Parent.SharedFlags)
 local RemoveCurrentToastMessageModule = require(ToastRodux.Actions.RemoveCurrentToastMessage)
 local SetCurrentToastMessageModule = require(ToastRodux.Actions.SetCurrentToastMessage)
-local self = setmetatable({}, { __mode = "k" })
+local Meta = setmetatable({}, { __mode = "k" })
 
 return function(ToastMessage, p1)
-	-- upvalues: self (copy), RemoveCurrentToastMessageModule (copy), SharedFlagsModule (copy), SetCurrentToastMessageModule (copy)
+	-- upvalues: Meta (copy), RemoveCurrentToastMessageModule (copy), SharedFlagsModule (copy), SetCurrentToastMessageModule (copy)
 	return function(Key)
-		-- upvalues: p1 (copy), self (upval), ToastMessage (copy), RemoveCurrentToastMessageModule (upval), SharedFlagsModule (upval), SetCurrentToastMessageModule (upval)
+		-- upvalues: p1 (copy), Meta (upval), ToastMessage (copy), RemoveCurrentToastMessageModule (upval), SharedFlagsModule (upval), SetCurrentToastMessageModule (upval)
 		if p1 then
-			local SelfEntry = self[Key]
+			local Entry = Meta[Key]
 			
-			if SelfEntry ~= nil then
-				SelfEntry.toastMessage = ToastMessage
+			if Entry ~= nil then
+				Entry.toastMessage = ToastMessage
 				
 				return
 			end
@@ -20,12 +23,12 @@ return function(ToastMessage, p1)
 			
 			if CurrentToastMessage ~= nil and CurrentToastMessage.toastMessage == ToastMessage.toastMessage and CurrentToastMessage.isLocalized == ToastMessage.isLocalized then
 				Key:dispatch(RemoveCurrentToastMessageModule())
-				local config = { toastMessage = ToastMessage }
-				self[Key] = config
+				local Data = { toastMessage = ToastMessage }
+				Meta[Key] = Data
 				task.delay(math.max(0, SharedFlagsModule.FIntMomentsLinkCopiedReplaceGapMs) / 1000, function()
-					-- upvalues: self (upval), Key (copy), SetCurrentToastMessageModule (upval), config (copy)
-					self[Key] = nil
-					Key:dispatch(SetCurrentToastMessageModule(config.toastMessage))
+					-- upvalues: Meta (upval), Key (copy), SetCurrentToastMessageModule (upval), Data (copy)
+					Meta[Key] = nil
+					Key:dispatch(SetCurrentToastMessageModule(Data.toastMessage))
 				end)
 				
 				return

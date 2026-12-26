@@ -1,4 +1,7 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 23.2ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -22,7 +25,7 @@ local _ = require(SduiCoreSystem.SduiContentTypes)
 local SduiParseHelpersModule = require(SduiCoreSystem.SduiParseHelpers)
 local _ = require(SduiCoreSystem.SduiFocusNavigationTypes)
 
-local function _(Callback)
+local function withErrorHandling(Callback)
 	-- upvalues: CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 	return function(p1, p2, p3, p4)
 		-- upvalues: Callback (copy), CryoModule (upval), SduiParseHelpersModule (upval), SduiErrorType (upval)
@@ -34,7 +37,8 @@ local function _(Callback)
 		if Success then
 			return Result
 		else
-			p2.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p1) }), p2.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p1) })
+			p2.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p2.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
@@ -56,9 +60,9 @@ local function parseFoundationTokenHelper(Text: string, ValueType, ParserName, p
 	end
 	local Tokens = GetSduiTokensStoreModule().getTokens(false, p1.appPage)
 	
-	for _, value in Text:split(".") do
+	for _, Value in Text:split(".") do
 		if typeof(Tokens) == "table" then
-			Tokens = Tokens[value]
+			Tokens = Tokens[Value]
 		else
 			error({
 				parserName = ParserName,
@@ -81,7 +85,7 @@ local function parseFoundationTokenHelper(Text: string, ValueType, ParserName, p
 	return Tokens
 end
 
-local function parseNumberToken(p2, p3, _, _)
+local function parseNumberToken(p2, p3, _, _) --[[ Line: 121 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: parseFoundationTokenHelper (copy)
 	return (parseFoundationTokenHelper(p2, "number", "parseNumberToken", p3))
 end
@@ -96,7 +100,7 @@ local function parseFontFromTypographyToken(p2, p3, _, _)
 	return (parseFoundationTokenHelper(p2, "EnumItem", "parseFontFromTypographyToken", p3))
 end
 
-local function parseColorToken(p2, p3, _, _)
+local function parseColorToken(p2, p3, _, _) --[[ Line: 148 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: parseFoundationTokenHelper (copy)
 	return (parseFoundationTokenHelper(p2, "table", "parseColorToken", p3))
 end
@@ -129,18 +133,18 @@ local function parseLuaTableEnumHelper(p2, ValueType, FocusNavigationEventNameEn
 	})
 end
 
-local t = {}
+local T = {}
 
-local _ = function(List, p3)
+local function makeLuaTableEnumParser(Key, p3) --[[ Line: 195 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: parseLuaTableEnumHelper (copy)
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
-		t[value] = true
+	for _, Value in Key do
+		T[Value] = true
 	end
 	return function(p4, _, _, _)
-		-- upvalues: parseLuaTableEnumHelper (upval), p3 (copy), List (copy), t (copy)
-		return parseLuaTableEnumHelper(p4, p3, List, t)
+		-- upvalues: parseLuaTableEnumHelper (upval), p3 (copy), Key (copy), T (copy)
+		return parseLuaTableEnumHelper(p4, p3, Key, T)
 	end
 end
 
@@ -166,9 +170,9 @@ local function parseEngineEnumHelper(p4, KeyCode)
 	end
 end
 
-local t1 = {}
+local T1 = {}
 
-local _ = function(p4)
+local function makeEngineEnumParser(p4)
 	-- upvalues: parseEngineEnumHelper (copy)
 	return function(p5, _, _, _)
 		-- upvalues: parseEngineEnumHelper (upval), p4 (copy)
@@ -191,13 +195,9 @@ local function parseUDim2(Entry, _, _, _)
 				return UDim2.new(tonumber(Parts[1]) or 0, tonumber(Parts[2]) or 0, tonumber(Parts[3]) or 0, tonumber(Parts[4]) or 0)
 			else
 				error("Not enough components in string to parse UDim2")
-				
-				return
 			end
 		elseif ValueType ~= "table" then
 			error(`Invalid input type for parseUDim2: {ValueType}`)
-			
-			return
 		else
 			if #Entry == 4 then
 				return UDim2.new(tonumber(Entry[1]) or 0, tonumber(Entry[2]) or 0, tonumber(Entry[3]) or 0, tonumber(Entry[4]) or 0)
@@ -232,16 +232,12 @@ local function parseUDim(Entry, _, _, _)
 				return UDim.new(tonumber(Parts[1]) or 0, tonumber(Parts[2]) or 0)
 			else
 				error("Not enough components in string to parse UDim")
-				
-				return
 			end
 		elseif ValueType == "table" then
 			if #Entry == 2 then
 				return UDim.new(tonumber(Entry[1]) or 0, tonumber(Entry[2]) or 0)
 			else
 				error("Not enough components in table to parse UDim")
-				
-				return
 			end
 		elseif ValueType == "number" then
 			return UDim.new(0, Entry)
@@ -261,14 +257,14 @@ local function parseUDim(Entry, _, _, _)
 end
 
 local function parseColor3(EndColor, p4, p5, p6)
-	-- upvalues: parseFoundationTokenHelper (copy)
+	-- upvalues: parseFoundationTokenHelper (copy), parseColorToken (copy)
 	local ValueType = typeof(EndColor)
 	
 	if ValueType == "Color3" then
 		return EndColor
 	end
 	local Success, Result = pcall(function()
-		-- upvalues: ValueType (copy), EndColor (copy), p4 (copy), p5 (copy), p6 (copy), parseFoundationTokenHelper (upval)
+		-- upvalues: ValueType (copy), EndColor (copy), p4 (copy), p5 (copy), p6 (copy), parseFoundationTokenHelper (upval), parseColorToken (upval)
 		if ValueType == "string" then
 			local Success, Result = pcall(function(): Color3
 				-- upvalues: EndColor (upval)
@@ -279,16 +275,14 @@ local function parseColor3(EndColor, p4, p5, p6)
 				return Result
 			end
 			local Success1, Result1 = pcall(function()
-				-- upvalues: EndColor (upval), p4 (upval), p5 (upval), p6 (upval), parseFoundationTokenHelper (upval)
-				return (parseFoundationTokenHelper(EndColor, "table", "parseColorToken", p4))
+				-- upvalues: EndColor (upval), p4 (upval), p5 (upval), p6 (upval), parseFoundationTokenHelper (upval), parseColorToken (upval)
+				return parseColorToken(EndColor, p4)
 			end)
 			
 			if Success1 and typeof(Result1) == "table" and Result1.Color3 ~= nil then
 				return Result1.Color3
 			else
 				error(`Invalid input for Color3: {EndColor}`)
-				
-				return
 			end
 		elseif ValueType == "table" then
 			return Color3.fromRGB(EndColor.r, EndColor.g, EndColor.b)
@@ -308,7 +302,7 @@ local function parseColor3(EndColor, p4, p5, p6)
 end
 
 local _Color3 = Color3.new(0, 0, 0)
-local config = {
+local Data = {
 	startOpacity = 0,
 	endOpacity = 1,
 	degree = 270,
@@ -321,7 +315,7 @@ local function isValidGradient(p7): boolean
 end
 
 local function parseGradient(p7, p8, p9, p10)
-	-- upvalues: isValidGradient (copy), parseColor3 (copy), config (copy)
+	-- upvalues: isValidGradient (copy), parseColor3 (copy), Data (copy)
 	local ValueType = typeof(p7)
 	
 	if ValueType ~= "table" then
@@ -347,7 +341,7 @@ local function parseGradient(p7, p8, p9, p10)
 			})
 		end
 	else
-		Result = config.startColor
+		Result = Data.startColor
 	end
 	local Result1 = nil
 	if p7.endColor then
@@ -364,7 +358,7 @@ local function parseGradient(p7, p8, p9, p10)
 			})
 		end
 	else
-		Result1 = config.endColor
+		Result1 = Data.endColor
 	end
 	local StartOpacity = nil
 	
@@ -399,13 +393,13 @@ local function parseGradient(p7, p8, p9, p10)
 	return {
 		startColor = Result,
 		endColor = Result1,
-		startOpacity = StartOpacity or config.startOpacity,
-		endOpacity = EndOpacity or config.endOpacity,
-		degree = Degree or config.degree
+		startOpacity = StartOpacity or Data.startOpacity,
+		endOpacity = EndOpacity or Data.endOpacity,
+		degree = Degree or Data.degree
 	}
 end
 
-local config1 = {
+local Set = {
 	truncate_arrows = true,
 	squircles = true,
 	gradient = true,
@@ -414,11 +408,11 @@ local config1 = {
 	icons = true
 }
 
-local _ = function(Text: string): boolean
-	-- upvalues: config1 (copy)
+local function isValidIconString(Text: string): boolean --[[ Line: 552 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Set (copy)
 	local Parts = Text:split("/")
 	
-	return if Parts and #Parts > 1 and config1[Parts[1]] then true else false
+	return if Parts and #Parts > 1 and Set[Parts[1]] then true else false
 end
 
 local function parseIcon(Image, _, _, _)
@@ -451,7 +445,7 @@ local function parseIcon(Image, _, _, _)
 	return v1
 end
 
-local _ = function(p11): boolean
+local function isCallableTable(p11): boolean
 	if typeof(p11) == "table" then
 		local Meta = getmetatable(p11)
 		
@@ -465,23 +459,28 @@ end
 local function parseCallback(p11, SduiContext, AnalyticsContext, _)
 	-- upvalues: GetSduiActionHandlerRegistryModule (copy), ExecuteActionModule (copy), SduiErrorsModule (copy)
 	local v2 = nil
-	local Flag = nil
 	
 	if typeof(p11) == "function" then
 		return p11
 	end
-	repeat
-		if typeof(p11) == "table" then
-			local Meta = getmetatable(p11)
-			
-			if Meta and type(Meta.__call) == "function" then
-				Flag = true
-				break
-			end
+	local Flag = false
+	local Flag1 = nil
+	
+	if typeof(p11) == "table" then
+		local Meta = getmetatable(p11)
+		
+		if Meta and type(Meta.__call) == "function" then
+			Flag1 = true
+		else
+			Flag = true
 		end
-		Flag = false
-	until true
+	else
+		Flag = true
+	end
 	if Flag then
+		Flag1 = false
+	end
+	if Flag1 then
 		p11.analyticsContext = AnalyticsContext
 		p11.sduiContext = SduiContext
 		
@@ -510,18 +509,18 @@ local function parseCallback(p11, SduiContext, AnalyticsContext, _)
 		
 		return
 	end
-	local config = {
+	local Data = {
 		analyticsContext = AnalyticsContext,
 		sduiContext = SduiContext
 	}
-	setmetatable(config, {
+	setmetatable(Data, {
 		__call = function(p12, p13)
 			-- upvalues: ExecuteActionModule (upval), v2 (ref)
 			return ExecuteActionModule(v2, p12.analyticsContext, p12.sduiContext, p13)
 		end
 	})
 	
-	return config
+	return Data
 end
 
 local function parseUiComponent(ComponentConfig, SduiContext, ParentAnalyticsContext, Eager)
@@ -582,13 +581,9 @@ local function parseVector2(Entry, _, _, _)
 				return Vector2.new(tonumber(Parts[1]) or 0, tonumber(Parts[2]) or 0)
 			else
 				error("Not enough components in string to parse Vector2")
-				
-				return
 			end
 		elseif ValueType ~= "table" then
 			error(`Invalid input type for parseVector2: {ValueType}`)
-			
-			return
 		else
 			if #Entry == 2 then
 				return Vector2.new(tonumber(Entry[1]) or 0, tonumber(Entry[2]) or 0)
@@ -609,7 +604,7 @@ local function parseVector2(Entry, _, _, _)
 end
 
 local function parseNumber(p12, p13, p14, p15)
-	-- upvalues: parseFoundationTokenHelper (copy)
+	-- upvalues: parseFoundationTokenHelper (copy), parseNumberToken (copy)
 	local ValueType = typeof(p12)
 	
 	if ValueType == "number" then
@@ -630,8 +625,8 @@ local function parseNumber(p12, p13, p14, p15)
 	
 	if not Success or Result == nil then
 		Success, Result = pcall(function()
-			-- upvalues: p12 (copy), p13 (copy), p14 (copy), p15 (copy), parseFoundationTokenHelper (upval)
-			return (parseFoundationTokenHelper(p12, "number", "parseNumberToken", p13))
+			-- upvalues: p12 (copy), p13 (copy), p14 (copy), p15 (copy), parseFoundationTokenHelper (upval), parseNumberToken (upval)
+			return parseNumberToken(p12, p13)
 		end)
 	end
 	if Success and Result then
@@ -695,16 +690,12 @@ local function parseBoolean(Text: string, _, _, _)
 				parserName = "parseBoolean",
 				message = `Failed to parse number {Text} to boolean`
 			})
-			
-			return
 		end
 	elseif ValueType ~= "string" then
 		error({
 			parserName = "parseBoolean",
 			message = `Invalid input type for parseBoolean: {ValueType}`
 		})
-		
-		return
 	else
 		local Lowered = string.lower(Text)
 		
@@ -751,24 +742,24 @@ local function parseImageString(Text: string, _, _, _): string
 	if #Parts <= 1 or Parts[1] ~= "rbxthumb" then
 		return Text
 	end
-	local t = {}
+	local T = {}
 	
 	for _, Text1 in Parts[2]:split("&") do
 		local v3 = Text1:split("=")
 		
 		if #v3 == 2 then
-			t[v3[1]] = v3[2]
+			T[v3[1]] = v3[2]
 		end
 	end
-	if t.mw == nil or t.mh == nil then
+	if T.mw == nil or T.mh == nil then
 		return Text
 	end
-	local Number: number? = tonumber(t.w)
-	local Number1: number? = tonumber(t.h)
-	local Number2: number? = tonumber(t.mw)
-	local Number3: number? = tonumber(t.mh)
+	local Number: number? = tonumber(T.w)
+	local Number1: number? = tonumber(T.h)
+	local Number2: number? = tonumber(T.mw)
+	local Number3: number? = tonumber(T.mh)
 	
-	if Number == nil or Number1 == nil or Number2 == nil or Number3 == nil or t.type == nil or t.id == nil then
+	if Number == nil or Number1 == nil or Number2 == nil or Number3 == nil or T.type == nil or T.id == nil then
 		error({
 			parserName = "parseImageString",
 			message = `Invalid params for rbxthumb in parseImageString: {Text}`
@@ -778,27 +769,27 @@ local function parseImageString(Text: string, _, _, _): string
 	assert(Number1, "inputHeight must exist")
 	assert(Number2, "inputWidth must exist")
 	assert(Number3, "inputHeight must exist")
-	local AdaptThumbnailDimensionsResult, AdaptThumbnailDimensionsResult2 = SduiResponsiveHelpersModule.adaptThumbnailDimensions(Number, Number1, Number2, Number3, t.type)
-	local RbxthumbName: string = `rbxthumb://type={t.type}&id={t.id}&w={AdaptThumbnailDimensionsResult}&h={AdaptThumbnailDimensionsResult2}`
-	t.w = nil
-	t.h = nil
-	t.mw = nil
-	t.mh = nil
-	t.id = nil
-	t.type = nil
+	local AdaptThumbnailDimensionsResult, AdaptThumbnailDimensionsResult2 = SduiResponsiveHelpersModule.adaptThumbnailDimensions(Number, Number1, Number2, Number3, T.type)
+	local RbxthumbName: string = `rbxthumb://type={T.type}&id={T.id}&w={AdaptThumbnailDimensionsResult}&h={AdaptThumbnailDimensionsResult2}`
+	T.w = nil
+	T.h = nil
+	T.mw = nil
+	T.mh = nil
+	T.id = nil
+	T.type = nil
 	
-	for i, value in t do
-		RbxthumbName ..= string.format("&%s=%s", i, value)
+	for i, Value in T do
+		RbxthumbName ..= string.format("&%s=%s", i, Value)
 	end
 	return RbxthumbName
 end
 
-local function parseImageSetOrImage(Text: string, p18, p19, p20)
-	-- upvalues: config1 (copy), parseIcon (copy), parseImageString (copy)
-	local ValueType = typeof(Text)
+local function parseImageSetOrImage(Image: string, p18, p19, p20)
+	-- upvalues: Set (copy), parseIcon (copy), parseImageString (copy), isValidIconString (copy)
+	local ValueType = typeof(Image)
 	
 	if ValueType == "table" then
-		return Text
+		return Image
 	end
 	if ValueType ~= "string" then
 		error({
@@ -806,10 +797,9 @@ local function parseImageSetOrImage(Text: string, p18, p19, p20)
 			message = `Invalid input type for parseImageSetOrImage: {ValueType}`
 		})
 	end
-	local Parts = Text:split("/")
-	local v4: boolean = if Parts and #Parts > 1 and config1[Parts[1]] then true else false
+	local IsValidIconString: boolean = isValidIconString(Image)
 	
-	return if v4 then parseIcon(Text, p18, p19, p20) else parseImageString(Text, p18, p19, p20)
+	return if IsValidIconString then parseIcon(Image, p18, p19, p20) else parseImageString(Image, p18, p19, p20)
 end
 
 local function isValidFocusNavActions(p21): boolean
@@ -825,11 +815,11 @@ local function isValidFocusNavActions(p21): boolean
 		if typeof(Keys) ~= "table" then
 			return false
 		end
-		for i, key in Keys do
+		for i, Key in Keys do
 			if typeof(i) ~= "EnumItem" then
 				return false
 			end
-			if FocusNavigationEventNameEnum[key] == nil then
+			if FocusNavigationEventNameEnum[Key] == nil then
 				return false
 			end
 			Flag = true
@@ -841,14 +831,14 @@ local function isValidFocusNavActions(p21): boolean
 		if typeof(Events) ~= "table" then
 			return false
 		end
-		for i1, event in Events do
+		for i1, Event in Events do
 			if FocusNavigationEventNameEnum[i1] == nil then
 				return false
 			end
-			if typeof(event) ~= "table" then
+			if typeof(Event) ~= "table" then
 				return false
 			end
-			if typeof(event.handler) ~= "function" then
+			if typeof(Event.handler) ~= "function" then
 				return false
 			end
 			Flag1 = true
@@ -858,7 +848,7 @@ local function isValidFocusNavActions(p21): boolean
 end
 
 local function parseFocusNavActions(p22, SduiContext, AnalyticsContext, p23)
-	-- upvalues: isValidFocusNavActions (copy), FocusNavigationEventNameEnum (copy), t (copy), parseLuaTableEnumHelper (copy), t1 (copy), parseEngineEnumHelper (copy), InputHandlersModule (copy), parseCallback (copy)
+	-- upvalues: isValidFocusNavActions (copy), FocusNavigationEventNameEnum (copy), T (copy), parseLuaTableEnumHelper (copy), T1 (copy), parseEngineEnumHelper (copy), InputHandlersModule (copy), parseCallback (copy)
 	if isValidFocusNavActions(p22) then
 		return p22
 	end
@@ -872,21 +862,21 @@ local function parseFocusNavActions(p22, SduiContext, AnalyticsContext, p23)
 	end
 	assert(typeof(p22) == "table", "input must be table")
 	local Success, Result = pcall(function()
-		-- upvalues: FocusNavigationEventNameEnum (upval), t (upval), parseLuaTableEnumHelper (upval), p22 (copy), ValueType (copy), t1 (upval), parseEngineEnumHelper (upval), SduiContext (copy), AnalyticsContext (copy), p23 (copy), InputHandlersModule (upval), parseCallback (upval)
-		if t[FocusNavigationEventNameEnum] == nil then
-			local t2 = {}
+		-- upvalues: FocusNavigationEventNameEnum (upval), T (upval), parseLuaTableEnumHelper (upval), p22 (copy), ValueType (copy), T1 (upval), parseEngineEnumHelper (upval), SduiContext (copy), AnalyticsContext (copy), p23 (copy), InputHandlersModule (upval), parseCallback (upval)
+		if T[FocusNavigationEventNameEnum] == nil then
+			local T2 = {}
 			
-			for _, value in FocusNavigationEventNameEnum do
-				t2[value] = true
+			for _, Value in FocusNavigationEventNameEnum do
+				T2[Value] = true
 			end
-			local v5 = "string"
+			local Str = "string"
 			
-			t[FocusNavigationEventNameEnum] = function(p24, _, _, _)
-				-- upvalues: parseLuaTableEnumHelper (upval), v5 (copy), FocusNavigationEventNameEnum (copy), t2 (copy)
-				return parseLuaTableEnumHelper(p24, v5, FocusNavigationEventNameEnum, t2)
+			T[FocusNavigationEventNameEnum] = function(p24, _, _, _)
+				-- upvalues: parseLuaTableEnumHelper (upval), Str (copy), FocusNavigationEventNameEnum (copy), T2 (copy)
+				return parseLuaTableEnumHelper(p24, Str, FocusNavigationEventNameEnum, T2)
 			end
 		end
-		local Entry = t[FocusNavigationEventNameEnum]
+		local Entry = T[FocusNavigationEventNameEnum]
 		local Flag: boolean? = nil
 		local Flag1: boolean? = nil
 		local Keys = p22.keys
@@ -901,22 +891,22 @@ local function parseFocusNavActions(p22, SduiContext, AnalyticsContext, p23)
 			assert(typeof(Keys) == "table", "keys must be table")
 			local KeyCode = Enum.KeyCode
 			
-			if t1[KeyCode] == nil then
-				t1[KeyCode] = function(p24, _, _, _)
+			if T1[KeyCode] == nil then
+				T1[KeyCode] = function(p24, _, _, _)
 					-- upvalues: parseEngineEnumHelper (upval), KeyCode (copy)
 					return parseEngineEnumHelper(p24, KeyCode)
 				end
 			end
-			local Entry1 = t1[KeyCode]
+			local Entry1 = T1[KeyCode]
 			
-			for i, key in Keys do
-				local v6 = nil
+			for i, Key in Keys do
+				local v4 = nil
 				
 				if typeof(i) == "string" then
 					Keys[i] = nil
-					v6 = Entry1(i, SduiContext, AnalyticsContext, p23)
+					v4 = Entry1(i, SduiContext, AnalyticsContext, p23)
 				end
-				Keys[v6] = Entry(key, SduiContext, AnalyticsContext, p23)
+				Keys[v4] = Entry(Key, SduiContext, AnalyticsContext, p23)
 				Flag = true
 			end
 		end
@@ -931,11 +921,11 @@ local function parseFocusNavActions(p22, SduiContext, AnalyticsContext, p23)
 			end
 			assert(typeof(Events) == "table", "events must be table")
 			
-			for i1, event in Events do
-				if typeof(event) == "table" and typeof(event.handler) ~= "function" then
-					Events[i1] = nil
-					Events[Entry(i1, SduiContext, AnalyticsContext, p23)] = {
-						handler = InputHandlersModule.onRelease(parseCallback(event, SduiContext, AnalyticsContext, p23))
+			for i, Event in Events do
+				if typeof(Event) == "table" and typeof(Event.handler) ~= "function" then
+					Events[i] = nil
+					Events[Entry(i, SduiContext, AnalyticsContext, p23)] = {
+						handler = InputHandlersModule.onRelease(parseCallback(Event, SduiContext, AnalyticsContext, p23))
 					}
 					Flag1 = true
 				end
@@ -953,8 +943,6 @@ local function parseFocusNavActions(p22, SduiContext, AnalyticsContext, p23)
 		Result.parserName = "parseFocusNavActions"
 		Result.overrideValue = nil
 		error(Result)
-		
-		return
 	else
 		error({
 			parserName = "parseFocusNavActions",
@@ -963,7 +951,7 @@ local function parseFocusNavActions(p22, SduiContext, AnalyticsContext, p23)
 	end
 end
 
-local t2 = {}
+local T2 = {}
 
 return {
 	parseBooleanProp_ = parseBoolean,
@@ -1017,46 +1005,38 @@ return {
 	parseFocusNavActionsProp_ = parseFocusNavActions,
 	parseImageSetOrImageProp_ = parseImageSetOrImage,
 	getArrayMetatableParser = function(Key)
-		-- upvalues: t2 (copy)
-		if t2[Key] == nil then
-			t2[Key] = setmetatable({}, {
+		-- upvalues: T2 (copy)
+		if T2[Key] == nil then
+			T2[Key] = setmetatable({}, {
 				__index = function(_, p24)
 					-- upvalues: Key (copy)
 					return if type(p24) == "number" then Key else nil
 				end
 			})
 		end
-		return t2[Key]
+		return T2[Key]
 	end,
 	getEngineEnumParser = function(Key)
-		-- upvalues: t1 (copy), parseEngineEnumHelper (copy)
-		if t1[Key] == nil then
-			t1[Key] = function(p24, _, _, _)
+		-- upvalues: T1 (copy), parseEngineEnumHelper (copy)
+		if T1[Key] == nil then
+			T1[Key] = function(p24, _, _, _)
 				-- upvalues: parseEngineEnumHelper (upval), Key (copy)
 				return parseEngineEnumHelper(p24, Key)
 			end
 		end
-		return t1[Key]
+		return T1[Key]
 	end,
 	getLuaTableEnumParser = function(Key, p24)
-		-- upvalues: t (copy), parseLuaTableEnumHelper (copy)
-		if t[Key] == nil then
-			local t3 = {}
-			
-			for _, value in Key do
-				t3[value] = true
-			end
-			t[Key] = function(p25, _, _, _)
-				-- upvalues: parseLuaTableEnumHelper (upval), p24 (copy), Key (copy), t3 (copy)
-				return parseLuaTableEnumHelper(p25, p24, Key, t3)
-			end
+		-- upvalues: T (copy), parseLuaTableEnumHelper (copy), makeLuaTableEnumParser (copy)
+		if T[Key] == nil then
+			T[Key] = makeLuaTableEnumParser(Key, p24)
 		end
-		return t[Key]
+		return T[Key]
 	end,
-	isValidActionConfig = function(p25, _): boolean
+	isValidActionConfig = function(p24, _): boolean
 		-- upvalues: GetSduiActionHandlerRegistryModule (copy)
-		if typeof(p25) == "table" and typeof(p25.actionType) == "string" then
-			local ActionHandlerConfig = GetSduiActionHandlerRegistryModule().getActionHandlerConfig(p25.actionType)
+		if typeof(p24) == "table" and typeof(p24.actionType) == "string" then
+			local ActionHandlerConfig = GetSduiActionHandlerRegistryModule().getActionHandlerConfig(p24.actionType)
 			
 			return ActionHandlerConfig ~= nil and (ActionHandlerConfig.handler ~= nil or ActionHandlerConfig.telemetryHandler ~= nil)
 		else
@@ -1068,287 +1048,306 @@ return {
 	end,
 	isValidGradient = isValidGradient,
 	isValidFocusNavActions = isValidFocusNavActions,
-	safeParseBoolean = function(p25, p26, p27, p28)
+	safeParseBoolean = function(p24, p25, p26, p27)
 		-- upvalues: parseBoolean (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseBoolean (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseBoolean(p25, p26, p27, p28)
+			-- upvalues: parseBoolean (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseBoolean(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseCallback = function(p25, p26, p27, p28)
+	safeParseCallback = function(p24, p25, p26, p27)
 		-- upvalues: parseCallback (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseCallback (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseCallback(p25, p26, p27, p28)
+			-- upvalues: parseCallback (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseCallback(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseColor3 = function(p25, p26, p27, p28)
+	safeParseColor3 = function(p24, p25, p26, p27)
 		-- upvalues: parseColor3 (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseColor3 (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseColor3(p25, p26, p27, p28)
+			-- upvalues: parseColor3 (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseColor3(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseGradient = function(p25, p26, p27, p28)
+	safeParseGradient = function(p24, p25, p26, p27)
 		-- upvalues: parseGradient (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseGradient (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseGradient(p25, p26, p27, p28)
+			-- upvalues: parseGradient (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseGradient(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseIcon = function(p25, p26, p27, p28)
+	safeParseIcon = function(p24, p25, p26, p27)
 		-- upvalues: parseIcon (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseIcon (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseIcon(p25, p26, p27, p28)
+			-- upvalues: parseIcon (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseIcon(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseImageString = function(p25, p26, p27, p28)
+	safeParseImageString = function(p24, p25, p26, p27)
 		-- upvalues: parseImageString (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseImageString (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseImageString(p25, p26, p27, p28)
+			-- upvalues: parseImageString (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseImageString(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseInteger = function(p25, p26, p27, p28)
+	safeParseInteger = function(p24, p25, p26, p27)
 		-- upvalues: parseInteger (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseInteger (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseInteger(p25, p26, p27, p28)
+			-- upvalues: parseInteger (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseInteger(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseNumber = function(p25, p26, p27, p28)
+	safeParseNumber = function(p24, p25, p26, p27)
 		-- upvalues: parseNumber (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseNumber (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseNumber(p25, p26, p27, p28)
+			-- upvalues: parseNumber (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseNumber(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseString = function(p25, p26, p27, p28)
+	safeParseString = function(p24, p25, p26, p27)
 		-- upvalues: parseString (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseString (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseString(p25, p26, p27, p28)
+			-- upvalues: parseString (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseString(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseUDim = function(p25, p26, p27, p28)
+	safeParseUDim = function(p24, p25, p26, p27)
 		-- upvalues: parseUDim (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseUDim (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseUDim(p25, p26, p27, p28)
+			-- upvalues: parseUDim (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseUDim(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseUDim2 = function(p25, p26, p27, p28)
+	safeParseUDim2 = function(p24, p25, p26, p27)
 		-- upvalues: parseUDim2 (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseUDim2 (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseUDim2(p25, p26, p27, p28)
+			-- upvalues: parseUDim2 (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseUDim2(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseUiComponent = function(p25, p26, p27, p28)
+	safeParseUiComponent = function(p24, p25, p26, p27)
 		-- upvalues: parseUiComponent (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseUiComponent (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseUiComponent(p25, p26, p27, p28)
+			-- upvalues: parseUiComponent (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseUiComponent(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseVector2 = function(p25, p26, p27, p28)
+	safeParseVector2 = function(p24, p25, p26, p27)
 		-- upvalues: parseVector2 (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseVector2 (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseVector2(p25, p26, p27, p28)
+			-- upvalues: parseVector2 (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseVector2(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseNumberToken = function(p25, p26, p27, p28)
+	safeParseNumberToken = function(p24, p25, p26, p27)
 		-- upvalues: parseNumberToken (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseNumberToken (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseNumberToken(p25, p26, p27, p28)
+			-- upvalues: parseNumberToken (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseNumberToken(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseTypographyToken = function(p25, p26, p27, p28)
+	safeParseTypographyToken = function(p24, p25, p26, p27)
 		-- upvalues: parseTypographyToken (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseTypographyToken (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseTypographyToken(p25, p26, p27, p28)
+			-- upvalues: parseTypographyToken (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseTypographyToken(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseFontFromTypographyToken = function(p25, p26, p27, p28)
+	safeParseFontFromTypographyToken = function(p24, p25, p26, p27)
 		-- upvalues: parseFontFromTypographyToken (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseFontFromTypographyToken (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseFontFromTypographyToken(p25, p26, p27, p28)
+			-- upvalues: parseFontFromTypographyToken (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseFontFromTypographyToken(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseColorToken = function(p25, p26, p27, p28)
+	safeParseColorToken = function(p24, p25, p26, p27)
 		-- upvalues: parseColorToken (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseColorToken (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseColorToken(p25, p26, p27, p28)
+			-- upvalues: parseColorToken (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseColorToken(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseFocusNavActions = function(p25, p26, p27, p28)
+	safeParseFocusNavActions = function(p24, p25, p26, p27)
 		-- upvalues: parseFocusNavActions (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseFocusNavActions (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseFocusNavActions(p25, p26, p27, p28)
+			-- upvalues: parseFocusNavActions (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseFocusNavActions(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end
 	end,
-	safeParseImageSetOrImageProp_ = function(p25, p26, p27, p28)
+	safeParseImageSetOrImageProp_ = function(p24, p25, p26, p27)
 		-- upvalues: parseImageSetOrImage (copy), CryoModule (copy), SduiParseHelpersModule (copy), SduiErrorType (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: parseImageSetOrImage (upval), p25 (copy), p26 (copy), p27 (copy), p28 (copy)
-			return parseImageSetOrImage(p25, p26, p27, p28)
+			-- upvalues: parseImageSetOrImage (upval), p24 (copy), p25 (copy), p26 (copy), p27 (copy)
+			return parseImageSetOrImage(p24, p25, p26, p27)
 		end)
 		
 		if Success then
 			return Result
 		else
-			p26.dependencies.logger.reportError(SduiErrorType.FailedToParse, CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p25) }), p26.appPage)
+			local JoinResult = CryoModule.Dictionary.join(if typeof(Result) == "table" then Result elseif typeof(Result) == "string" then { message = Result } else {}, { value = SduiParseHelpersModule.stringifyValue(p24) })
+			p25.dependencies.logger.reportError(SduiErrorType.FailedToParse, JoinResult, p25.appPage)
 			
 			return if typeof(Result) == "table" then Result.overrideValue else nil
 		end

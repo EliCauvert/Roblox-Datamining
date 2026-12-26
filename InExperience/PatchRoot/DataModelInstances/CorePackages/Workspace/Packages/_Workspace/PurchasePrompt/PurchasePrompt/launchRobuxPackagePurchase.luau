@@ -1,4 +1,7 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local SharedFlagsModule = require(PurchasePrompt.Parent.SharedFlags)
 local ContentProvider = game:GetService("ContentProvider")
 local MarketplaceService = game:GetService("MarketplaceService")
@@ -17,12 +20,12 @@ local GetFFlagEnablePaymentSessionIdInRobuxPurchaseModule = require(PurchaseProm
 local GetEngineFeaturePromptNativePurchaseWithContextModule = require(PurchasePrompt.Flags.getEngineFeaturePromptNativePurchaseWithContext)
 local FFlagEnableBonusJwtInShop = SharedFlagsModule.FFlagEnableBonusJwtInShop
 
-local function _(): string
+local function getWebBaseUrl(): string --[[ Line: 105 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ContentProvider (copy)
 	return (string.gsub(ContentProvider.BaseUrl:lower(), "/m%.", "/www."))
 end
 
-local _ = function(Url, p1)
+local function openRobuxPackageWebView(Url, p1)
 	-- upvalues: WebViewService (copy)
 	local OnWindowClosedConnection = nil
 	OnWindowClosedConnection = WebViewService.OnWindowClosed:Connect(function()
@@ -51,15 +54,15 @@ local function tryLaunchNativePurchaseWithContext(p1, p2): boolean
 	local PromptNativePurchaseWithContextFunction = MarketplaceService.PromptNativePurchaseWithContext
 	
 	if typeof(PromptNativePurchaseWithContextFunction) == "function" then
-		local config = {
+		local Data = {
 			paymentSessionId = if p2 == "" then nil else p2,
 			purchaseType = PurchaseType,
 			isInApp = IsInApp
 		}
 		local Flag = false
 		pcall(function()
-			-- upvalues: PromptNativePurchaseWithContextFunction (copy), MarketplaceService (copy), p1 (copy), config (copy), Flag (ref)
-			PromptNativePurchaseWithContextFunction(MarketplaceService, p1.mobileProductId, config)
+			-- upvalues: PromptNativePurchaseWithContextFunction (copy), MarketplaceService (copy), p1 (copy), Data (copy), Flag (ref)
+			PromptNativePurchaseWithContextFunction(MarketplaceService, p1.mobileProductId, Data)
 			Flag = true
 			
 			if p1.onNativePurchaseLaunched ~= nil then
@@ -74,7 +77,7 @@ local function tryLaunchNativePurchaseWithContext(p1, p2): boolean
 end
 
 local function startPurchase(p1, PaymentSessionId)
-	-- upvalues: UserInputService (copy), GetUpsellFlowModule (copy), UpsellFlowModule (copy), GetEngineFeaturePromptNativePurchaseWithContextModule (copy), tryLaunchNativePurchaseWithContext (copy), Players (copy), MarketplaceService (copy), PlatformService (ref), ContentProvider (copy), WebViewService (copy)
+	-- upvalues: UserInputService (copy), GetUpsellFlowModule (copy), UpsellFlowModule (copy), GetEngineFeaturePromptNativePurchaseWithContextModule (copy), tryLaunchNativePurchaseWithContext (copy), Players (copy), MarketplaceService (copy), PlatformService (ref), ContentProvider (copy), WebViewService (copy), getWebBaseUrl (copy)
 	local MobileProductId = p1.mobileProductId
 	local ProductId = p1.productId
 	local UpsellFlowModule1 = GetUpsellFlowModule((UserInputService:GetPlatform()))
@@ -83,7 +86,7 @@ local function startPurchase(p1, PaymentSessionId)
 		if UpsellFlowModule1 ~= UpsellFlowModule.Xbox then
 			if UpsellFlowModule1 == UpsellFlowModule.Web then
 				if ProductId == nil then return end
-				local PaymentmethodsName: string = ("%supgrades/paymentmethods?ap=%s"):format(string.gsub(ContentProvider.BaseUrl:lower(), "/m%.", "/www."), (tostring(ProductId)))
+				local PaymentmethodsName: string = ("%supgrades/paymentmethods?ap=%s"):format(getWebBaseUrl(), (tostring(ProductId)))
 				
 				if PaymentSessionId ~= "" then
 					PaymentmethodsName = ("%s&paymentSessionId=%s"):format(PaymentmethodsName, PaymentSessionId)
@@ -107,14 +110,11 @@ local function startPurchase(p1, PaymentSessionId)
 					WebViewService:OpenWindow(PaymentmethodsName, "", true)
 				end)
 			end
-			return
 		elseif PlatformService ~= nil then
 			pcall(function()
 				-- upvalues: PlatformService (upval), MobileProductId (copy)
 				PlatformService:BeginPlatformStorePurchase(MobileProductId)
 			end)
-			
-			return
 		else
 			return
 		end
@@ -144,9 +144,6 @@ local function startPurchase(p1, PaymentSessionId)
 				p1.onNativePurchaseLaunched()
 			end
 		end)
-		
-		return
-	else
 	end
 end
 
@@ -169,10 +166,16 @@ return function(p1)
 				return RedeemBonusTokenFunction(BonusJwt, game.GameId)
 			end)
 			
-			return if Success and (typeof(Result) == "table" and typeof(Result.andThen) == "function") then Result:andThen(function(Result)
-				-- upvalues: startPurchase (upval), p1 (copy)
-				startPurchase(p1, if typeof(Result) == "string" then Result else "")
-			end) else nil
+			if not Success then
+				return nil
+			elseif typeof(Result) == "table" and typeof(Result.andThen) == "function" then
+				return Result:andThen(function(Result)
+					-- upvalues: startPurchase (upval), p1 (copy)
+					startPurchase(p1, if typeof(Result) == "string" then Result else "")
+				end)
+			else
+				return nil
+			end
 		end
 	end
 	startPurchase(p1, PaymentSessionId)

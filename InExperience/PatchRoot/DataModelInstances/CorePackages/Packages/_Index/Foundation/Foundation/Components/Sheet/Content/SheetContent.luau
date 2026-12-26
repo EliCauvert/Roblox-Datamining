@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -17,12 +20,12 @@ local DevAssertModule = require(Foundation.Utility.devAssert)
 local IsScrollingFrameOverflowingYModule = require(Foundation.Utility.isScrollingFrameOverflowingY)
 local UseComposedRefFunction = ReactUtilsModule.useComposedRef
 
-local function _(ScrollFrame): number
+local function getMaxCanvasPositionY(ScrollFrame): number --[[ Line: 26 | Recovered 3 calls inlined by the compiler ]]
 	return (math.max(0, ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y))
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(Gui, Ref)
-	-- upvalues: UseTokensModule (copy), ReactModule (copy), SheetContextModule (copy), DevAssertModule (copy), IsScrollingFrameOverflowingYModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), DashModule (copy), UseComposedRefFunction (copy), FlagsModule (copy), ConstantsModule (copy), ScrollViewModule (copy)
+	-- upvalues: UseTokensModule (copy), ReactModule (copy), SheetContextModule (copy), DevAssertModule (copy), IsScrollingFrameOverflowingYModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), DashModule (copy), UseComposedRefFunction (copy), FlagsModule (copy), ConstantsModule (copy), ScrollViewModule (copy), getMaxCanvasPositionY (copy)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseContextResult = ReactModule.useContext(SheetContextModule)
 	local InnerScrollingEnabled = UseContextResult.innerScrollingEnabled
@@ -59,16 +62,16 @@ return ReactModule.memo(ReactModule.forwardRef(function(Gui, Ref)
 	local UseRefResult = ReactModule.useRef(true)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(0)
 	local UseResult = ReactModule.useCallback(function(ScrollFrame)
-		-- upvalues: IsIsReversed (copy), UseRefResult (copy), SetInnerScrollYFunction (copy), IsScrollingFrameOverflowingYModule (upval), UseBindingResult2_1 (copy), SetHasActionsDividerFunction (copy), UseBindingResult2 (copy)
+		-- upvalues: IsIsReversed (copy), UseRefResult (copy), SetInnerScrollYFunction (copy), IsScrollingFrameOverflowingYModule (upval), UseBindingResult2_1 (copy), SetHasActionsDividerFunction (copy), UseBindingResult2 (copy), getMaxCanvasPositionY (upval)
 		if IsIsReversed and UseRefResult.current then
-			ScrollFrame.CanvasPosition = Vector2.new(0, (math.max(0, ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y)))
+			ScrollFrame.CanvasPosition = Vector2.new(0, getMaxCanvasPositionY(ScrollFrame))
 		end
 		SetInnerScrollYFunction(ScrollFrame.CanvasPosition.Y)
 		local IsScrollingFrameOverflowingYModule1 = IsScrollingFrameOverflowingYModule(ScrollFrame, 1)
 		
 		if IsIsReversed then
 			UseBindingResult2_1(ScrollFrame.AbsoluteWindowSize.Y)
-			SetHasActionsDividerFunction(math.max(0, ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y) - ScrollFrame.CanvasPosition.Y > 1)
+			SetHasActionsDividerFunction(getMaxCanvasPositionY(ScrollFrame) - ScrollFrame.CanvasPosition.Y > 1)
 		else
 			SetHasActionsDividerFunction(IsScrollingFrameOverflowingYModule1)
 		end
@@ -79,7 +82,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(Gui, Ref)
 		SetInnerScrollYFunction
 	})
 	local UseBindingResult3, UseBindingResult2_2 = ReactModule.useBinding(0)
-	local MapResult = if ContentRevealOffset then ReactModule.joinBindings({
+	local UseResult1 = ReactModule.useCallback(function(Frame)
+		-- upvalues: UseBindingResult2_2 (copy)
+		UseBindingResult2_2(Frame.AbsoluteSize.Y)
+	end, {})
+	local MapResult = if ContentRevealOffset then ContentRevealOffset:map(function(YOffset): UDim2
+		return UDim2.fromOffset(0, YOffset)
+	end) else nil
+	local MapResult1 = if ContentRevealOffset then ReactModule.joinBindings({
 		windowSizeY = UseBindingResult1,
 		revealOffset = ContentRevealOffset
 	}):map(function(p1): UDim2
@@ -91,14 +101,50 @@ return ReactModule.memo(ReactModule.forwardRef(function(Gui, Ref)
 	local _UDim = if Gui.isContentFullBleed then nil else UDim.new(0, UseTokensModuleResult.Padding.Small)
 	local NoIsContentFullBleed: boolean = SheetType == SheetTypeModule.Side and not Gui.isContentFullBleed
 	local NoSelectable = Gui.Selectable == nil or Gui.Selectable
-	local Element = ReactModule.createElement(ScrollViewModule, {
+	local MapResult2 = if UseBindingResult then UseBindingResult:map(function(p1)
+		-- upvalues: NoSelectable (copy)
+		return NoSelectable and p1
+	end) else nil
+	local Folder = ReactModule.createElement("Folder", nil, {
+		ContentInteractionSink = if UseContextResult.isVerticalSheetGesture then ReactModule.createElement(ViewModule, {
+			Selectable = false,
+			ZIndex = 2,
+			Size = UDim2.fromScale(1, 1),
+			testId = `{TestId}--content--interaction-sink`,
+			stateLayer = { affordance = StateLayerAffordanceModule.None },
+			onActivated = DashModule.noop
+		}) else nil
+	})
+	local UseComposedRefResult = UseComposedRefFunction(InnerScrollingRef, Gui.scrollingFrameRef)
+	local Element = ReactModule.createElement(ViewModule, {
+		onAbsoluteSizeChanged = UseResult1,
+		Position = MapResult,
+		Size = MapResult1,
+		padding = if FlagsModule.FoundationSideSheetInternalDrawer and NoIsContentFullBleed then {
+			left = UDim.new(0, UseTokensModuleResult.Padding.Medium),
+			right = UDim.new(0, UseTokensModuleResult.Padding.Medium + UseTokensModuleResult.Padding.Small)
+		} else nil,
+		tag = {
+			["col align-x-center gap-medium size-full-0 auto-y"] = true,
+			["padding-x-medium"] = if FlagsModule.FoundationSideSheetInternalDrawer then not Gui.isContentFullBleed and not NoIsContentFullBleed else not Gui.isContentFullBleed,
+			["align-y-bottom"] = IsIsReversed
+		}
+	}, {
+		FullBleedSpacer = if HasFullBleed and FullBleedHeight then ReactModule.createElement(ViewModule, {
+			Size = FullBleedHeight:map(function(A: number): UDim2
+				return UDim2.new(1, 0, 0, (math.max(0, A)))
+			end),
+			LayoutOrder = ConstantsModule.MIN_LAYOUT_ORDER,
+			testId = `{TestId}--content--full-bleed-spacer`
+		}) else nil,
+		Children = ReactModule.createElement(ReactModule.Fragment, nil, Gui.children),
+		ContentInteractionSinkContainer = Folder
+	})
+	local Element1 = ReactModule.createElement(ScrollViewModule, {
 		ZIndex = 1,
-		scrollingFrameRef = UseComposedRefFunction(InnerScrollingRef, Gui.scrollingFrameRef),
+		scrollingFrameRef = UseComposedRefResult,
 		selection = {
-			Selectable = if UseBindingResult then UseBindingResult:map(function(p1)
-				-- upvalues: NoSelectable (copy)
-				return NoSelectable and p1
-			end) else nil,
+			Selectable = MapResult2,
 			NextSelectionUp = Gui.NextSelectionUp,
 			NextSelectionDown = Gui.NextSelectionDown,
 			NextSelectionLeft = Gui.NextSelectionLeft,
@@ -130,9 +176,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(Gui, Ref)
 		},
 		ClipsDescendants = not IsSheetTypeMatch or HasHeader,
 		onCanvasPositionChanged = function(ScrollFrame)
-			-- upvalues: IsIsReversed (copy), UseRefResult (copy), SetHasActionsDividerFunction (copy), SetInnerScrollYFunction (copy)
+			-- upvalues: IsIsReversed (copy), UseRefResult (copy), SetHasActionsDividerFunction (copy), SetInnerScrollYFunction (copy), getMaxCanvasPositionY (upval)
 			if IsIsReversed then
-				UseRefResult.current = math.max(0, ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y) - ScrollFrame.CanvasPosition.Y <= 1
+				UseRefResult.current = getMaxCanvasPositionY(ScrollFrame) - ScrollFrame.CanvasPosition.Y <= 1
 				SetHasActionsDividerFunction(not UseRefResult.current)
 			end
 			SetInnerScrollYFunction(ScrollFrame.CanvasPosition.Y)
@@ -142,49 +188,16 @@ return ReactModule.memo(ReactModule.forwardRef(function(Gui, Ref)
 		testId = `{TestId}--content`,
 		tag = if ContentRevealOffset then "size-full" else "fill size-full-0 auto-y",
 		ref = Ref
-	}, (ReactModule.createElement(ViewModule, {
-		onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-			-- upvalues: UseBindingResult2_2 (copy)
-			UseBindingResult2_2(Frame.AbsoluteSize.Y)
-		end, {}),
-		Position = if ContentRevealOffset then ContentRevealOffset:map(function(YOffset): UDim2
-			return UDim2.fromOffset(0, YOffset)
-		end) else nil,
-		Size = MapResult,
-		padding = if FlagsModule.FoundationSideSheetInternalDrawer and NoIsContentFullBleed then {
-			left = UDim.new(0, UseTokensModuleResult.Padding.Medium),
-			right = UDim.new(0, UseTokensModuleResult.Padding.Medium + UseTokensModuleResult.Padding.Small)
-		} else nil,
-		tag = {
-			["col align-x-center gap-medium size-full-0 auto-y"] = true,
-			["padding-x-medium"] = if FlagsModule.FoundationSideSheetInternalDrawer then not Gui.isContentFullBleed and not NoIsContentFullBleed else not Gui.isContentFullBleed,
-			["align-y-bottom"] = IsIsReversed
-		}
-	}, {
-		FullBleedSpacer = if HasFullBleed and FullBleedHeight then ReactModule.createElement(ViewModule, {
-			Size = FullBleedHeight:map(function(p1: number): UDim2
-				return UDim2.new(1, 0, 0, (math.max(0, p1)))
-			end),
-			LayoutOrder = ConstantsModule.MIN_LAYOUT_ORDER,
-			testId = `{TestId}--content--full-bleed-spacer`
-		}) else nil,
-		Children = ReactModule.createElement(ReactModule.Fragment, nil, Gui.children),
-		ContentInteractionSinkContainer = ReactModule.createElement("Folder", nil, {
-			ContentInteractionSink = if UseContextResult.isVerticalSheetGesture then ReactModule.createElement(ViewModule, {
-				Selectable = false,
-				ZIndex = 2,
-				Size = UDim2.fromScale(1, 1),
-				testId = `{TestId}--content--interaction-sink`,
-				stateLayer = { affordance = StateLayerAffordanceModule.None },
-				onActivated = DashModule.noop
-			}) else nil
-		})
-	})))
+	}, Element)
 	
-	return if ContentRevealOffset then ReactModule.createElement(ViewModule, {
-		ClipsDescendants = true,
-		ZIndex = 1,
-		tag = "fill size-full-0",
-		testId = `{TestId}--content--viewport`
-	}, { ScrollView = Element }) else Element
+	if ContentRevealOffset then
+		return ReactModule.createElement(ViewModule, {
+			ClipsDescendants = true,
+			ZIndex = 1,
+			tag = "fill size-full-0",
+			testId = `{TestId}--content--viewport`
+		}, { ScrollView = Element1 })
+	else
+		return Element1
+	end
 end))

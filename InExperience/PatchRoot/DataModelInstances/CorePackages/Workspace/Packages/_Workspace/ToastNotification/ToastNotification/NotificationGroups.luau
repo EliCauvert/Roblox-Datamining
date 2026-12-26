@@ -1,10 +1,13 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local TypeModule = require(Parent.type)
 local FFlagAppChatEnableReactions = require(Parent1.SharedFlags).FFlagAppChatEnableReactions
 local FFlagEnablePartyInvitePromptToast = require(Parent1.SharedFlags).FFlagEnablePartyInvitePromptToast
 local NotificationTypeEnum = TypeModule.NotificationTypeEnum
-local NotificationGroupsModule = {
+local Module = {
 	ChatMessageGroup = {
 		NotificationTypeEnum.ChatNewMessage,
 		NotificationTypeEnum.SquadInvitation
@@ -21,10 +24,10 @@ local NotificationGroupsModule = {
 }
 
 if FFlagAppChatEnableReactions then
-	table.insert(NotificationGroupsModule.ChatMessageGroup, NotificationTypeEnum.ChatMessageReaction)
-	table.insert(NotificationGroupsModule.ChatLandingNotificationsGroup, NotificationTypeEnum.ChatMessageReaction)
+	table.insert(Module.ChatMessageGroup, NotificationTypeEnum.ChatMessageReaction)
+	table.insert(Module.ChatLandingNotificationsGroup, NotificationTypeEnum.ChatMessageReaction)
 end
 if FFlagEnablePartyInvitePromptToast then
-	table.insert(NotificationGroupsModule.ChatLandingNotificationsGroup, NotificationTypeEnum.SquadPartyInvitePrompt)
+	table.insert(Module.ChatLandingNotificationsGroup, NotificationTypeEnum.SquadPartyInvitePrompt)
 end
-return NotificationGroupsModule
+return Module

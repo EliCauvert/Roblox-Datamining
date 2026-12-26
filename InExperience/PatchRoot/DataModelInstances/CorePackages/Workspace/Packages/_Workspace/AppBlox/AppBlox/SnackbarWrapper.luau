@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script:FindFirstAncestor("AppBlox").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local RoactUtilsModule = require(Parent.RoactUtils)
@@ -6,12 +9,12 @@ local UseDeviceInsetsFunction = require(Parent.Responsive).useDeviceInsets
 local ShouldUseDeviceSafeInsets = require(Parent.Display).shouldUseDeviceSafeInsets
 local FFlagFixOverlayTopInsetForDeviceSafeInsets = require(Parent.SharedFlags).FFlagFixOverlayTopInsetForDeviceSafeInsets
 local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
-local SnackbarDEPRECATED = FoundationModule.Snackbar_DEPRECATED
+local SnackbarDeprecated = FoundationModule.Snackbar_DEPRECATED
 local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), UseSelectorFunction (copy), FFlagFixOverlayTopInsetForDeviceSafeInsets (copy), UseDeviceInsetsFunction (copy), ShouldUseDeviceSafeInsets (copy), UseScaledValueFunction (copy), SnackbarDEPRECATED (copy)
+	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), UseSelectorFunction (copy), FFlagFixOverlayTopInsetForDeviceSafeInsets (copy), UseDeviceInsetsFunction (copy), ShouldUseDeviceSafeInsets (copy), UseScaledValueFunction (copy), SnackbarDeprecated (copy)
 	ReactModule.useEffect(function()
 		-- upvalues: Frame (copy)
 		local DelayedThread = if Frame.autoDismissDelaySeconds then task.delay(Frame.autoDismissDelaySeconds, Frame.closeSnackbar) else nil
@@ -31,7 +34,7 @@ return ReactModule.memo(function(Frame)
 			Frame.closeSnackbar()
 		end
 	end, { Frame.closeSnackbar, DismissSwipeDirection })
-	local Config = if Frame.buttonText and Frame.onButtonActivated then {
+	local Data = if Frame.buttonText and Frame.onButtonActivated then {
 		text = Frame.buttonText,
 		onActivated = Frame.onButtonActivated
 	} else nil
@@ -58,10 +61,10 @@ return ReactModule.memo(function(Frame)
 		Active = true,
 		[ReactModule.Event.TouchSwipe] = UseResult
 	}, {
-		ReactModule.createElement(SnackbarDEPRECATED, {
+		ReactModule.createElement(SnackbarDeprecated, {
 			title = Frame.titleText,
 			icon = Frame.icon,
-			action = Config,
+			action = Data,
 			onClose = if Frame.hideCloseAffordance then nil else Frame.closeSnackbar
 		})
 	})

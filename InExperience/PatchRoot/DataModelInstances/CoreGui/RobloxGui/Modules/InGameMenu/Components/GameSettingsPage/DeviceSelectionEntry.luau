@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local SoundService = game:GetService("SoundService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
@@ -53,45 +56,49 @@ end
 
 function DeviceSelectionEntry.render(p1)
 	-- upvalues: Roact (copy), ThemedTextLabelModule (copy), DeviceSelectionEntry (copy), DropDownSelectionModule (copy), GetFFlagTruncateDeviceSelectionModule (copy), Default (copy)
-	return if p1.state.ready and p1.state.deviceNames ~= nil and #p1.state.deviceNames ~= 0 then Roact.createElement("Frame", {
-		BackgroundTransparency = 1,
-		ZIndex = 2,
-		Size = UDim2.new(1, 0, 0, 120),
-		LayoutOrder = p1.props.LayoutOrder
-	}, {
-		Padding = Roact.createElement("UIPadding", {
-			PaddingLeft = UDim.new(0, 24),
-			PaddingRight = UDim.new(0, 24)
-		}),
-		InputLabel = Roact.createElement(ThemedTextLabelModule, {
-			fontKey = "Body",
-			themeKey = "TextDefault",
-			Size = UDim2.new(1, 0, 0, 56),
-			Position = UDim2.new(0, 0, 0, 0),
-			AnchorPoint = Vector2.new(0, 0),
-			Text = if p1.props.deviceType == DeviceSelectionEntry.DeviceType.Input then "Input Device" else "Output Device",
-			TextTruncate = Enum.TextTruncate.AtEnd,
-			TextXAlignment = Enum.TextXAlignment.Left
-		}),
-		Dropdown = Roact.createElement(DropDownSelectionModule, {
-			placeHolderText = "",
-			enabled = true,
-			localize = false,
-			Size = UDim2.new(1, 0, 0, 44),
-			Position = UDim2.new(0, 0, 0, 56),
-			truncate = GetFFlagTruncateDeviceSelectionModule(),
-			selections = p1.state.deviceNames,
-			selectedIndex = p1.state.selectedIndex,
-			selectionParentName = p1.props.deviceType .. "DeviceSelectionEntryDropdown",
-			canOpen = p1.props.canOpen,
-			canCaptureFocus = p1.props.canCaptureFocus,
-			selectionChanged = function(SelectedIndex)
-				-- upvalues: Default (upval), p1 (copy)
-				Default:SwitchDevice(p1.props.deviceType, p1.state.deviceNames[SelectedIndex], p1.state.deviceGuids[SelectedIndex])
-				p1:setState({ selectedIndex = SelectedIndex })
-			end
+	if p1.state.ready and p1.state.deviceNames ~= nil and #p1.state.deviceNames ~= 0 then
+		return Roact.createElement("Frame", {
+			BackgroundTransparency = 1,
+			ZIndex = 2,
+			Size = UDim2.new(1, 0, 0, 120),
+			LayoutOrder = p1.props.LayoutOrder
+		}, {
+			Padding = Roact.createElement("UIPadding", {
+				PaddingLeft = UDim.new(0, 24),
+				PaddingRight = UDim.new(0, 24)
+			}),
+			InputLabel = Roact.createElement(ThemedTextLabelModule, {
+				fontKey = "Body",
+				themeKey = "TextDefault",
+				Size = UDim2.new(1, 0, 0, 56),
+				Position = UDim2.new(0, 0, 0, 0),
+				AnchorPoint = Vector2.new(0, 0),
+				Text = if p1.props.deviceType == DeviceSelectionEntry.DeviceType.Input then "Input Device" else "Output Device",
+				TextTruncate = Enum.TextTruncate.AtEnd,
+				TextXAlignment = Enum.TextXAlignment.Left
+			}),
+			Dropdown = Roact.createElement(DropDownSelectionModule, {
+				placeHolderText = "",
+				enabled = true,
+				localize = false,
+				Size = UDim2.new(1, 0, 0, 44),
+				Position = UDim2.new(0, 0, 0, 56),
+				truncate = GetFFlagTruncateDeviceSelectionModule(),
+				selections = p1.state.deviceNames,
+				selectedIndex = p1.state.selectedIndex,
+				selectionParentName = p1.props.deviceType .. "DeviceSelectionEntryDropdown",
+				canOpen = p1.props.canOpen,
+				canCaptureFocus = p1.props.canCaptureFocus,
+				selectionChanged = function(SelectedIndex)
+					-- upvalues: Default (upval), p1 (copy)
+					Default:SwitchDevice(p1.props.deviceType, p1.state.deviceNames[SelectedIndex], p1.state.deviceGuids[SelectedIndex])
+					p1:setState({ selectedIndex = SelectedIndex })
+				end
+			})
 		})
-	}) else nil
+	else
+		return nil
+	end
 end
 
 function DeviceSelectionEntry.pollDevices(p1, DeviceType)

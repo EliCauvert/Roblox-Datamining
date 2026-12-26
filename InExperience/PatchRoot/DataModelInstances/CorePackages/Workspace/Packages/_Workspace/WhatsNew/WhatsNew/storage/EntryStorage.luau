@@ -1,11 +1,14 @@
-﻿local WhatsNew = script:FindFirstAncestor("WhatsNew")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local WhatsNew = script:FindFirstAncestor("WhatsNew")
 local AppCommonLibModule = require(WhatsNew.Parent.AppCommonLib)
 local _ = require(WhatsNew.Types)
 local AppStorageService = game:GetService("AppStorageService")
 local HttpService = game:GetService("HttpService")
 local NewResult = AppCommonLibModule.Utils.AppStorageJsonCacheUtils.new(AppStorageService)
 
-local function _(p1, Key)
+local function getOrCreateStoredEntry(p1, Key)
 	local v1 = p1[Key]
 	
 	if type(v1) ~= "table" then
@@ -15,11 +18,11 @@ local function _(p1, Key)
 	return v1
 end
 
-local _ = function()
+local function emptyDeviceData()
 	return { entries = {} }
 end
 
-local _ = function(p1)
+local function normalizeDeviceData(p1) --[[ Line: 49 | Recovered 4 calls inlined by the compiler ]]
 	if type(p1.entries) ~= "table" then
 		p1.entries = {}
 	end
@@ -28,35 +31,31 @@ end
 
 local function deepClone(Entries)
 	-- upvalues: deepClone (copy)
-	local t = {}
+	local T = {}
 	
 	if type(Entries) == "table" then
-		for i, entry in Entries do
-			if type(entry) == "table" then
-				t[i] = deepClone(entry)
+		for i, Entry in Entries do
+			if type(Entry) == "table" then
+				T[i] = deepClone(Entry)
 			else
-				t[i] = entry
+				T[i] = Entry
 			end
 		end
 	end
-	return t
+	return T
 end
 
-local _ = function()
+local function readDeviceData() --[[ Line: 70 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: NewResult (copy)
 	local WhatsNewEntriesCachedJsonForKey = NewResult:getCachedJsonForKey("WhatsNewEntries")
 	
 	return if type(WhatsNewEntriesCachedJsonForKey) == "table" then WhatsNewEntriesCachedJsonForKey else nil
 end
 
-local _ = function(p1)
-	-- upvalues: deepClone (copy)
-	local config = { entries = deepClone(p1.entries) }
-	
-	if type(config.entries) ~= "table" then
-		config.entries = {}
-	end
-	return config
+local function cloneStoredDeviceData(p1)
+	-- upvalues: deepClone (copy), normalizeDeviceData (copy)
+	local Data = { entries = deepClone(p1.entries) }
+	return normalizeDeviceData(Data)
 end
 
 local function writeDeviceData(Input): boolean
@@ -88,65 +87,49 @@ local function writeDeviceData(Input): boolean
 	end
 end
 
-local _ = function()
-	-- upvalues: NewResult (copy), deepClone (copy)
-	local WhatsNewEntriesCachedJsonForKey = NewResult:getCachedJsonForKey("WhatsNewEntries")
-	local WhatsNewEntriesCachedJsonForKey1 = if type(WhatsNewEntriesCachedJsonForKey) == "table" then WhatsNewEntriesCachedJsonForKey else nil
+local function getDeviceData()
+	-- upvalues: NewResult (copy), deepClone (copy), normalizeDeviceData (copy), readDeviceData (copy)
+	local DeviceData = readDeviceData()
 	
-	if WhatsNewEntriesCachedJsonForKey1 == nil then
+	if DeviceData == nil then
 		return { entries = {} }
 	end
-	local config = {
-		entries = deepClone(WhatsNewEntriesCachedJsonForKey1.entries)
-	}
-	
-	if type(config.entries) ~= "table" then
-		config.entries = {}
-	end
-	return config
+	local Data = { entries = deepClone(DeviceData.entries) }
+	return normalizeDeviceData(Data)
 end
 
 local function updateDeviceData(Callback)
-	-- upvalues: NewResult (copy), deepClone (copy), writeDeviceData (copy)
-	local WhatsNewEntriesCachedJsonForKey = NewResult:getCachedJsonForKey("WhatsNewEntries")
-	local WhatsNewEntriesCachedJsonForKey1 = if type(WhatsNewEntriesCachedJsonForKey) == "table" then WhatsNewEntriesCachedJsonForKey else nil
-	local config = nil
+	-- upvalues: NewResult (copy), deepClone (copy), writeDeviceData (copy), normalizeDeviceData (copy), readDeviceData (copy)
+	local DeviceData = readDeviceData()
+	local Data = nil
 	
-	if WhatsNewEntriesCachedJsonForKey1 then
-		config = {
-			entries = deepClone(WhatsNewEntriesCachedJsonForKey1.entries)
-		}
+	if DeviceData then
+		Data = { entries = deepClone(DeviceData.entries) }
 		
-		if type(config.entries) ~= "table" then
-			config.entries = {}
+		if type(Data.entries) ~= "table" then
+			Data.entries = {}
 		end
 	else
-		config = { entries = {} }
+		Data = { entries = {} }
 	end
-	if type(config.entries) ~= "table" then
-		config.entries = {}
-	end
-	local CallbackResult = Callback(config)
+	local CallbackResult = Callback(normalizeDeviceData(Data))
 	
 	if CallbackResult == nil then return end
-	if type(CallbackResult.entries) ~= "table" then
-		CallbackResult.entries = {}
-	end
-	writeDeviceData(CallbackResult)
+	writeDeviceData(normalizeDeviceData(CallbackResult))
 end
 
 local function toSnapshot(Entries)
-	local t = {}
+	local T = {}
 	
 	if type(Entries) ~= "table" then
-		return t
+		return T
 	end
-	for i, entry in Entries do
-		if type(entry) == "table" then
-			t[i] = { optOutCount = 0, adopted = false, seen = entry.seen }
+	for i, Entry in Entries do
+		if type(Entry) == "table" then
+			T[i] = { optOutCount = 0, adopted = false, seen = Entry.seen }
 		end
 	end
-	return t
+	return T
 end
 
 return {
@@ -161,23 +144,20 @@ return {
 		NewResult._jsonDecodeCache = {}
 	end,
 	getEntries = function()
-		-- upvalues: NewResult (copy), deepClone (copy), toSnapshot (copy)
-		local WhatsNewEntriesCachedJsonForKey = NewResult:getCachedJsonForKey("WhatsNewEntries")
-		local WhatsNewEntriesCachedJsonForKey1 = if type(WhatsNewEntriesCachedJsonForKey) == "table" then WhatsNewEntriesCachedJsonForKey else nil
-		local config = nil
+		-- upvalues: NewResult (copy), deepClone (copy), toSnapshot (copy), readDeviceData (copy)
+		local DeviceData = readDeviceData()
+		local Config = nil
 		
-		if WhatsNewEntriesCachedJsonForKey1 == nil then
-			config = { entries = {} }
+		if DeviceData == nil then
+			Config = { entries = {} }
 		else
-			config = {
-				entries = deepClone(WhatsNewEntriesCachedJsonForKey1.entries)
-			}
+			Config = { entries = deepClone(DeviceData.entries) }
 			
-			if type(config.entries) ~= "table" then
-				config.entries = {}
+			if type(Config.entries) ~= "table" then
+				Config.entries = {}
 			end
 		end
-		return (toSnapshot(config.entries))
+		return (toSnapshot(Config.entries))
 	end,
 	markSeen = function(p1, Seen)
 		-- upvalues: updateDeviceData (copy)

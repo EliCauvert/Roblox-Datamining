@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
@@ -18,11 +21,11 @@ local FillBehavior = FoundationModule.Enums.FillBehavior
 local InputSize = FoundationModule.Enums.InputSize
 local FFlagAXInventoryDurablesSupport = AvatarExperienceFlagsModule.FFlagAXInventoryDurablesSupport
 
-local function v15(p1)
+local function getScreenSize(p1)
 	return p1.ScreenSize
 end
 
-local config = {
+local Data = {
 	UnavailableItems = {
 		TitleText = "Feature.Avatar.UnavailableItems.TitleText",
 		BodyText = "Feature.Avatar.UnavailableItems.BodyText",
@@ -49,7 +52,7 @@ local config = {
 }
 
 return (WithMappedNavigationParamsFunction(function(p1)
-	-- upvalues: ReactModule (copy), SendAXCounterV2Function (copy), ConstantsModule (copy), FFlagAXInventoryDurablesSupport (copy), UseLocalizationFunction (copy), config (copy), UseSelectorFunction (copy), v15 (copy), RoactNavigationModule (copy), View (copy), Text (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy), InputSize (copy), ModalWindow (copy)
+	-- upvalues: ReactModule (copy), SendAXCounterV2Function (copy), ConstantsModule (copy), FFlagAXInventoryDurablesSupport (copy), UseLocalizationFunction (copy), Data (copy), UseSelectorFunction (copy), getScreenSize (copy), RoactNavigationModule (copy), View (copy), Text (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy), InputSize (copy), ModalWindow (copy)
 	ReactModule.useEffect(function()
 		-- upvalues: SendAXCounterV2Function (upval), ConstantsModule (upval), p1 (copy)
 		SendAXCounterV2Function(ConstantsModule.COUNTERS.ItemsUnavailablePromptShown, { messageType = p1.messageType })
@@ -58,32 +61,32 @@ return (WithMappedNavigationParamsFunction(function(p1)
 	
 	if FFlagAXInventoryDurablesSupport then
 		if p1.items then
-			for _, item in p1.items do
-				if item.categoryLoc then
-					CategoryLocs[item.categoryLoc] = item.categoryLoc
+			for _, Item in p1.items do
+				if Item.categoryLoc then
+					CategoryLocs[Item.categoryLoc] = Item.categoryLoc
 				end
 			end
 		end
 	else
-		for _, item1 in p1.items do
-			if item1.categoryLoc then
-				CategoryLocs[item1.categoryLoc] = item1.categoryLoc
+		for _, Item in p1.items do
+			if Item.categoryLoc then
+				CategoryLocs[Item.categoryLoc] = Item.categoryLoc
 			end
 		end
 	end
 	local UseLocalizationResult = UseLocalizationFunction(CategoryLocs)
 	
-	local function _(p2)
+	local function localizeCategory(Item) --[[ Line: 121 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: UseLocalizationResult (copy)
-		return if p2.categoryLoc and UseLocalizationResult[p2.categoryLoc] then UseLocalizationResult[p2.categoryLoc] else p2.category or ""
+		return if Item.categoryLoc and UseLocalizationResult[Item.categoryLoc] then UseLocalizationResult[Item.categoryLoc] else Item.category or ""
 	end
 	
 	local function createItemListString(Items): string
-		-- upvalues: UseLocalizationResult (copy)
+		-- upvalues: UseLocalizationResult (copy), localizeCategory (copy)
 		local Text = ""
 		
-		for _, item in Items do
-			Text ..= "• " .. if item.categoryLoc and UseLocalizationResult[item.categoryLoc] then UseLocalizationResult[item.categoryLoc] else item.category or "" .. " \"" .. item.itemName .. "\"" .. if item == Items[#Items] then "" else "\n"
+		for _, Item in Items do
+			Text ..= "• " .. localizeCategory(Item) .. " \"" .. Item.itemName .. "\"" .. if Item == Items[#Items] then "" else "\n"
 		end
 		return Text
 	end
@@ -91,45 +94,46 @@ return (WithMappedNavigationParamsFunction(function(p1)
 	
 	if FFlagAXInventoryDurablesSupport then
 		if p1.items and #p1.items > 0 then
-			if config[p1.messageType].BodyTextMultiple and #p1.items > 1 then
+			if Data[p1.messageType].BodyTextMultiple and #p1.items > 1 then
 				BodyText = {
-					config[p1.messageType].BodyTextMultiple,
+					Data[p1.messageType].BodyTextMultiple,
 					items = createItemListString(p1.items),
 					lineBreak = "\n\n"
 				}
 			else
 				local Item = p1.items[1]
 				BodyText = {
-					config[p1.messageType].BodyText,
+					Data[p1.messageType].BodyText,
 					item = p1.items[1].itemName,
-					category = if Item.categoryLoc and UseLocalizationResult[Item.categoryLoc] then UseLocalizationResult[Item.categoryLoc] else Item.category or "",
+					category = localizeCategory(Item),
 					lineBreak = "\n\n"
 				}
 			end
 		else
-			BodyText = config[p1.messageType].BodyText
+			BodyText = Data[p1.messageType].BodyText
 		end
-	elseif config[p1.messageType].BodyTextMultiple and #p1.items > 1 then
+	elseif Data[p1.messageType].BodyTextMultiple and #p1.items > 1 then
 		BodyText = {
-			config[p1.messageType].BodyTextMultiple,
+			Data[p1.messageType].BodyTextMultiple,
 			items = createItemListString(p1.items),
 			lineBreak = "\n\n"
 		}
 	else
 		local Item = p1.items[1]
 		BodyText = {
-			config[p1.messageType].BodyText,
+			Data[p1.messageType].BodyText,
 			item = p1.items[1].itemName,
-			category = if Item.categoryLoc and UseLocalizationResult[Item.categoryLoc] then UseLocalizationResult[Item.categoryLoc] else Item.category or "",
+			category = localizeCategory(Item),
 			lineBreak = "\n\n"
 		}
 	end
 	local UseLocalizationResult1 = UseLocalizationFunction({
 		ConfirmText = "Feature.Avatar.UnavailableItems.ConfirmText",
 		ViewInbox = "Feature.Avatar.RevokedItems.ViewInbox",
-		TitleText = config[p1.messageType].TitleText,
+		TitleText = Data[p1.messageType].TitleText,
 		BodyText = BodyText
 	})
+	local UseSelectorResult = UseSelectorFunction(getScreenSize)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), RoactNavigationModule (upval)
 		p1.navigation.dispatch(RoactNavigationModule.Actions.back(nil))
@@ -151,10 +155,7 @@ return (WithMappedNavigationParamsFunction(function(p1)
 		end
 	end, { p1.navigateDown, UseResult })
 	
-	return ReactModule.createElement(ModalWindow, {
-		isFullHeight = false,
-		screenSize = UseSelectorFunction(v15)
-	}, {
+	return ReactModule.createElement(ModalWindow, { isFullHeight = false, screenSize = UseSelectorResult }, {
 		ViewFrame = ReactModule.createElement(View, {
 			tag = "auto-y size-full-0 padding-xxlarge col align-x-left align-y-top"
 		}, {

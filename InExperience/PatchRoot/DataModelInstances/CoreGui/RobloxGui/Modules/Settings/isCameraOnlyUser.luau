@@ -1,4 +1,7 @@
-﻿local AvatarChatService = game:GetService("AvatarChatService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local AvatarChatService = game:GetService("AvatarChatService")
 local VideoCaptureService = game:GetService("VideoCaptureService")
 local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
@@ -25,8 +28,9 @@ return function(): boolean
 	local IsEnabled3 = AvatarChatService:IsEnabled(Result, Enum.AvatarChatServiceFeature.PlaceAudio)
 	local IsEnabled4 = AvatarChatService:IsEnabled(Result, Enum.AvatarChatServiceFeature.UserAudio)
 	local IsEnabled5 = AvatarChatService:IsEnabled(Result, Enum.AvatarChatServiceFeature.UserAudioEligible)
+	local Devices = if GetFFlagUseCameraDevicesListenerModule() then CameraDevicesHelperModule.GetDevices() else VideoCaptureService:GetCameraDevices()
 	
-	if CryoModule.isEmpty(if GetFFlagUseCameraDevicesListenerModule() then CameraDevicesHelperModule.GetDevices() else VideoCaptureService:GetCameraDevices()) then
+	if CryoModule.isEmpty(Devices) then
 		return false
 	else
 		local IsEnabled5_1 = IsEnabled4 and IsEnabled5

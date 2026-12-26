@@ -1,4 +1,7 @@
-﻿local CreateLazyComponentModule = require(script.Utility.createLazyComponent)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.9ms ]]
+
+local CreateLazyComponentModule = require(script.Utility.createLazyComponent)
 local _ = require(script.App.Style.Fonts)
 local _ = require(script.App.ImageSet.ImagesTypes)
 local _ = require(script.App.Style.StyleTypes)
@@ -11,7 +14,7 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 	-- upvalues: CreateLazyComponentModule (copy), ControlStateModule (copy), OverlayModule (copy)
 	local StrictModule = require(script.Utility.strict)
 	
-	local function _(p2)
+	local function lazify(p2) --[[ Line: 36 | Recovered 81 calls inlined by the compiler ]]
 		-- upvalues: CreateLazyComponentModule (upval)
 		return (CreateLazyComponentModule(p2))
 	end
@@ -43,10 +46,10 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 			}),
 			Control = StrictModule({
 				Enum = StrictModule({ ControlState = ControlStateModule }),
-				Interactable = CreateLazyComponentModule(function()
+				Interactable = lazify(function()
 					return require(script.Core.Control.Interactable)
 				end),
-				StateLayer = CreateLazyComponentModule(function()
+				StateLayer = lazify(function()
 					return require(script.Core.Control.StateLayer)
 				end),
 				FeedbackManagerInjectionContext = require(script.Core.Control.FeedbackManagerInjectionContext)
@@ -60,11 +63,11 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 				useStyleMetadata = require(script.Core.Style.useStyleMetadata)
 			}),
 			VR = StrictModule({
-				Panel3D = CreateLazyComponentModule(function()
+				Panel3D = lazify(function()
 					return require(script.Core.VR.Panel3D)
 				end),
 				Constants = require(script.Core.VR.Constants),
-				PointerOverlay = CreateLazyComponentModule(function()
+				PointerOverlay = lazify(function()
 					return require(script.Core.VR.PointerOverlay)
 				end)
 			}),
@@ -73,7 +76,7 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 					GetCanExpand = require(script.Core.Text.ExpandableText.ExpandableTextUtils).getCanExpand
 				}),
 				GetTextSize = require(script.Core.Text.GetTextSize),
-				EmojiTextLabel = CreateLazyComponentModule(function()
+				EmojiTextLabel = lazify(function()
 					return require(script.Core.Text.EmojiTextLabel.EmojiTextLabel)
 				end)
 			}),
@@ -93,13 +96,13 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 				Enum = StrictModule({ IconSize = require(script.App.ImageSet.Enum.IconSize) })
 			}),
 			Bar = StrictModule({
-				HeaderBar = CreateLazyComponentModule(function()
+				HeaderBar = lazify(function()
 					return require(script.App.Bar.HeaderBar)
 				end),
-				FullscreenTitleBar = CreateLazyComponentModule(function()
+				FullscreenTitleBar = lazify(function()
 					return require(script.App.Bar.FullscreenTitleBar)
 				end),
-				ControllerBar = CreateLazyComponentModule(function()
+				ControllerBar = lazify(function()
 					return require(script.App.Bar.ControllerBar)
 				end)
 			}),
@@ -108,45 +111,45 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 					ButtonType = require(script.App.Button.Enum.ButtonType),
 					StandardButtonSize = require(script.Core.Button.Enum.StandardButtonSize)
 				}),
-				Button = CreateLazyComponentModule(function()
+				Button = lazify(function()
 					return require(script.App.Button.Button)
 				end),
-				ButtonStack = CreateLazyComponentModule(function()
+				ButtonStack = lazify(function()
 					return require(script.App.Button.ButtonStack)
 				end),
-				TextButton = CreateLazyComponentModule(function()
+				TextButton = lazify(function()
 					return require(script.App.Button.TextButton)
 				end),
-				LinkButton = CreateLazyComponentModule(function()
+				LinkButton = lazify(function()
 					return require(script.App.Button.LinkButton)
 				end),
-				IconButton = CreateLazyComponentModule(function()
+				IconButton = lazify(function()
 					return require(script.App.Button.IconButton)
 				end),
-				ActionBar = CreateLazyComponentModule(function()
+				ActionBar = lazify(function()
 					return require(script.App.Button.ActionBar)
 				end),
-				UtilityActionIcon = CreateLazyComponentModule(function()
+				UtilityActionIcon = lazify(function()
 					return require(script.App.Button.UtilityActionIcon)
 				end),
-				ComboButton = CreateLazyComponentModule(function()
+				ComboButton = lazify(function()
 					return require(script.App.Button.ComboButton)
 				end)
 			}),
 			Cell = StrictModule({
 				Small = StrictModule({
 					SelectionGroup = StrictModule({
-						SmallRadioButtonGroup = CreateLazyComponentModule(function()
+						SmallRadioButtonGroup = lazify(function()
 							return require(script.App.Cell.Small.SelectionGroup.SmallRadioButtonGroup)
 						end)
 					})
 				})
 			}),
 			Text = StrictModule({
-				ExpandableTextArea = CreateLazyComponentModule(function()
+				ExpandableTextArea = lazify(function()
 					return require(script.App.Text.ExpandableTextArea.ExpandableTextArea)
 				end),
-				StyledTextLabel = CreateLazyComponentModule(function()
+				StyledTextLabel = lazify(function()
 					return require(script.App.Text.StyledTextLabel)
 				end)
 			}),
@@ -155,12 +158,12 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 					RetrievalStatus = require(script.App.Loading.Enum.RetrievalStatus),
 					LoadingStrategy = require(script.App.Loading.Enum.LoadingStrategy)
 				}),
-				LoadableImage = CreateLazyComponentModule(function()
+				LoadableImage = lazify(function()
 					return require(script.App.Loading.LoadableImage)
 				end)
 			}),
 			InputButton = StrictModule({
-				RadioButtonList = CreateLazyComponentModule(function()
+				RadioButtonList = lazify(function()
 					return require(script.App.InputButton.RadioButtonList)
 				end)
 			}),
@@ -169,35 +172,35 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 					ScrollBarType = require(script.App.Container.Enum.ScrollBarType)
 				}),
 				Carousel = StrictModule({
-					FreeFlowCarousel = CreateLazyComponentModule(function()
+					FreeFlowCarousel = lazify(function()
 						return require(script.App.Container.Carousel.FreeFlowCarousel)
 					end)
 				}),
 				Grid = StrictModule({
-					ResponsiveGrid = CreateLazyComponentModule(function()
+					ResponsiveGrid = lazify(function()
 						return require(script.App.Container.Grid.ResponsiveGrid)
 					end)
 				}),
-				VerticalScrollView = CreateLazyComponentModule(function()
+				VerticalScrollView = lazify(function()
 					return require(script.App.Container.VerticalScrollView)
 				end),
 				VerticalScrollViewWithMargin = require(script.App.Container.VerticalScrollViewWithMargin),
 				getPageMargin = require(script.App.Container.getPageMargin),
-				LoadingStateContainer = CreateLazyComponentModule(function()
+				LoadingStateContainer = lazify(function()
 					return require(script.App.Container.LoadingStateContainer)
 				end),
-				LoadingStatePage = CreateLazyComponentModule(function()
+				LoadingStatePage = lazify(function()
 					return require(script.App.Container.LoadingStatePage)
 				end),
-				HorizontalPageMargin = CreateLazyComponentModule(function()
+				HorizontalPageMargin = lazify(function()
 					return require(script.App.Container.HorizontalPageMargin)
 				end)
 			}),
 			Slider = StrictModule({
-				ContextualSlider = CreateLazyComponentModule(function()
+				ContextualSlider = lazify(function()
 					return require(script.App.Slider.ContextualSlider)
 				end),
-				SystemSlider = CreateLazyComponentModule(function()
+				SystemSlider = lazify(function()
 					return require(script.App.Slider.SystemSlider)
 				end)
 			}),
@@ -205,68 +208,68 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 				Enum = StrictModule({ Emoji = require(script.Core.Emoji.Enum.Emoji) })
 			}),
 			Grid = StrictModule({
-				GridView = CreateLazyComponentModule(function()
+				GridView = lazify(function()
 					return require(script.App.Grid.GridView)
 				end),
 				GridMetrics = require(script.App.Grid.GridMetrics),
-				DefaultMetricsGridView = CreateLazyComponentModule(function()
+				DefaultMetricsGridView = lazify(function()
 					return require(script.App.Grid.DefaultMetricsGridView)
 				end)
 			}),
 			Tile = StrictModule({
-				MenuTile = CreateLazyComponentModule(function()
+				MenuTile = lazify(function()
 					return require(script.App.Tile.MenuTile.MenuTile)
 				end),
-				PlayerTile = CreateLazyComponentModule(function()
+				PlayerTile = lazify(function()
 					return require(script.App.Tile.PlayerTile.PlayerTile)
 				end),
-				ExperienceTileV3 = CreateLazyComponentModule(function()
+				ExperienceTileV3 = lazify(function()
 					return require(script.App.Tile.SplitTile.ExperienceTile.ExperienceTileV3)
 				end),
 				AspectRatioModeEnum = require(script.App.Tile.SplitTile.ExperienceTile.Enum.AspectRatioMode),
 				getExperienceTileRelativeHeight = require(script.App.Tile.SplitTile.ExperienceTile.getExperienceTileRelativeHeight),
-				ExperienceActionRow = CreateLazyComponentModule(function()
+				ExperienceActionRow = lazify(function()
 					return require(script.App.Tile.SplitTile.ExperienceTile.ExperienceActionRow)
 				end),
-				VerticalTile = CreateLazyComponentModule(function()
+				VerticalTile = lazify(function()
 					return require(script.App.Tile.SplitTile.VerticalTile.VerticalTile)
 				end),
-				VerticalTileThumbnail = CreateLazyComponentModule(function()
+				VerticalTileThumbnail = lazify(function()
 					return require(script.App.Tile.SplitTile.VerticalTile.VerticalTileThumbnail)
 				end),
 				ExperienceTileMetadata = StrictModule({
-					SocialProofFooter = CreateLazyComponentModule(function()
+					SocialProofFooter = lazify(function()
 						return require(script.App.Tile.ExperienceTileMetadata.SocialProofFooter)
 					end),
-					CoPlayFooter = CreateLazyComponentModule(function()
+					CoPlayFooter = lazify(function()
 						return require(script.App.Tile.ExperienceTileMetadata.CoPlayFooter)
 					end),
-					TextFooter = CreateLazyComponentModule(function()
+					TextFooter = lazify(function()
 						return require(script.App.Tile.ExperienceTileMetadata.TextFooter)
 					end)
 				})
 			}),
 			Dialog = StrictModule({
 				Modal = StrictModule({
-					FullPageModal = CreateLazyComponentModule(function()
+					FullPageModal = lazify(function()
 						return require(script.App.Dialog.Modal.FullPageModal)
 					end),
 					getPartialPageModalMiddleContentWidth = require(script.App.Dialog.Modal.getPartialPageModalMiddleContentWidth),
-					PartialPageModal = CreateLazyComponentModule(function()
+					PartialPageModal = lazify(function()
 						return require(script.App.Dialog.Modal.PartialPageModal)
 					end),
-					EducationalModal = CreateLazyComponentModule(function()
+					EducationalModal = lazify(function()
 						return require(script.App.Dialog.Modal.EducationalModal)
 					end),
-					ModalWindow = CreateLazyComponentModule(function()
+					ModalWindow = lazify(function()
 						return require(script.App.Dialog.Modal.ModalWindow)
 					end)
 				}),
 				Alert = StrictModule({
-					InteractiveAlert = CreateLazyComponentModule(function()
+					InteractiveAlert = lazify(function()
 						return require(script.App.Dialog.Alert.InteractiveAlert)
 					end),
-					LoadingAlert = CreateLazyComponentModule(function()
+					LoadingAlert = lazify(function()
 						return require(script.App.Dialog.Alert.LoadingAlert)
 					end)
 				}),
@@ -274,14 +277,14 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 					CloseButtonIcon = require(script.App.Dialog.Modal.Enum.CloseButtonIcon),
 					TooltipOrientation = require(script.App.Dialog.Tooltip.Enum.TooltipOrientation)
 				}),
-				Toast = CreateLazyComponentModule(function()
+				Toast = lazify(function()
 					return require(script.App.Dialog.Toast.Toast)
 				end),
-				Tooltip = CreateLazyComponentModule(function()
+				Tooltip = lazify(function()
 					return require(script.App.Dialog.Tooltip.Tooltip)
 				end),
 				TooltipV2 = require(script.App.Dialog.TooltipV2.Controllers),
-				TooltipCallout = CreateLazyComponentModule(function()
+				TooltipCallout = lazify(function()
 					return require(script.App.Dialog.TooltipV2.TooltipCallout)
 				end),
 				TooltipOrientation = require(script.App.Dialog.Tooltip.Enum.TooltipOrientation),
@@ -299,10 +302,10 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 				Tokens = require(script.App.Style.Tokens)
 			}),
 			Indicator = StrictModule({
-				Badge = CreateLazyComponentModule(function()
+				Badge = lazify(function()
 					return require(script.App.Indicator.Badge)
 				end),
-				EmptyState = CreateLazyComponentModule(function()
+				EmptyState = lazify(function()
 					return require(script.App.Indicator.EmptyState)
 				end),
 				Enum = StrictModule({
@@ -311,54 +314,54 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 					VoteStates = require(script.App.Indicator.Enum.VoteStates)
 				}),
 				PlayerContext = require(script.App.Indicator.PlayerContext),
-				PlayerCount = CreateLazyComponentModule(function()
+				PlayerCount = lazify(function()
 					return require(script.App.Indicator.PlayerCount)
 				end),
-				RateCount = CreateLazyComponentModule(function()
+				RateCount = lazify(function()
 					return require(script.App.Indicator.RateCount)
 				end),
-				StatWidget = CreateLazyComponentModule(function()
+				StatWidget = lazify(function()
 					return require(script.App.Indicator.StatWidget)
 				end),
-				StatGroup = CreateLazyComponentModule(function()
+				StatGroup = lazify(function()
 					return require(script.App.Indicator.StatGroup)
 				end),
-				PlayerName = CreateLazyComponentModule(function()
+				PlayerName = lazify(function()
 					return require(script.App.Indicator.PlayerName)
 				end)
 			}),
 			Menu = StrictModule({
-				BaseMenu = CreateLazyComponentModule(function()
+				BaseMenu = lazify(function()
 					return require(script.App.Menu.BaseMenu)
 				end),
-				ContextualMenu = CreateLazyComponentModule(function()
+				ContextualMenu = lazify(function()
 					return require(script.App.Menu.ContextualMenu)
 				end),
 				MenuDirection = require(script.App.Menu.MenuDirection),
-				DropdownMenu = CreateLazyComponentModule(function()
+				DropdownMenu = lazify(function()
 					return require(script.App.Menu.DropdownMenu)
 				end),
-				KeyLabel = CreateLazyComponentModule(function()
+				KeyLabel = lazify(function()
 					return require(script.App.Menu.KeyLabel.KeyLabel)
 				end),
 				KeyLabelUtilities = require(script.App.Menu.KeyLabel.Utilities)
 			}),
 			Control = StrictModule({
-				SegmentedControl = CreateLazyComponentModule(function()
+				SegmentedControl = lazify(function()
 					return require(script.App.Control.SegmentedControl)
 				end),
-				Pill = CreateLazyComponentModule(function()
+				Pill = lazify(function()
 					return require(script.App.Control.Pill.Pill)
 				end),
-				Pillv2 = CreateLazyComponentModule(function()
+				Pillv2 = lazify(function()
 					return require(script.App.Control.Pill.Pillv2)
 				end),
 				Slot = StrictModule({
-					SlotTray = CreateLazyComponentModule(function()
+					SlotTray = lazify(function()
 						return require(script.App.Control.Slot.SlotTray)
 					end)
 				}),
-				PillGroup = CreateLazyComponentModule(function()
+				PillGroup = lazify(function()
 					return require(script.App.Control.Pill.PillGroup)
 				end)
 			}),
@@ -369,25 +372,25 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 					NavigationRailAlignment = require(script.App.Navigation.Enum.NavigationRailAlignment),
 					NavigationTabLayout = require(script.App.Navigation.Enum.NavigationTabLayout)
 				}),
-				SystemBar = CreateLazyComponentModule(function()
+				SystemBar = lazify(function()
 					return require(script.App.Navigation.SystemBar)
 				end),
-				NavigationBar = CreateLazyComponentModule(function()
+				NavigationBar = lazify(function()
 					return require(script.App.Navigation.NavigationBar)
 				end),
-				NavigationRailV2 = CreateLazyComponentModule(function()
+				NavigationRailV2 = lazify(function()
 					return require(script.App.Navigation.NavigationRailV2)
 				end),
 				NavigationTab = require(script.App.Navigation.NavigationTab),
 				PrimaryNavBar = StrictModule({
-					IconTabGroup = CreateLazyComponentModule(function()
+					IconTabGroup = lazify(function()
 						return require(script.App.Navigation.PrimaryNavBar.IconTabGroup)
 					end)
 				}),
-				ShortcutBar = CreateLazyComponentModule(function()
+				ShortcutBar = lazify(function()
 					return require(script.App.Navigation.ShortcutBar.ShortcutBar)
 				end),
-				Shortcut = CreateLazyComponentModule(function()
+				Shortcut = lazify(function()
 					return require(script.App.Navigation.ShortcutBar.Shortcut)
 				end)
 			}),
@@ -404,24 +407,24 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 				CursorType = require(script.App.SelectionCursor.CursorType)
 			}),
 			Table = StrictModule({
-				ListTable = CreateLazyComponentModule(function()
+				ListTable = lazify(function()
 					return require(script.App.Table.ListTable)
 				end),
-				ScrollingListTable = CreateLazyComponentModule(function()
+				ScrollingListTable = lazify(function()
 					return require(script.App.Table.ScrollingListTable)
 				end),
-				Cell = CreateLazyComponentModule(function()
+				Cell = lazify(function()
 					return require(script.App.Table.Cell)
 				end),
-				CellHeadDetail = CreateLazyComponentModule(function()
+				CellHeadDetail = lazify(function()
 					return require(script.App.Table.CellHeadDetail)
 				end),
-				CellTailDescription = CreateLazyComponentModule(function()
+				CellTailDescription = lazify(function()
 					return require(script.App.Table.CellTailDescription)
 				end)
 			}),
 			Input = StrictModule({
-				TextField = CreateLazyComponentModule(function()
+				TextField = lazify(function()
 					return require(script.App.Input.TextField)
 				end)
 			})
@@ -441,14 +444,14 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 		},
 		Context = require(script.Core.Style.StyleContext)
 	}
-	UIBlox.AccordionView = CreateLazyComponentModule(function()
+	UIBlox.AccordionView = lazify(function()
 		return require(script.App.Accordion.AccordionView)
 	end)
 	UIBlox.Tile = {
-		SaveTile = CreateLazyComponentModule(function()
+		SaveTile = lazify(function()
 			return require(script.App.Tile.SaveTile.SaveTile)
 		end),
-		ItemTile = CreateLazyComponentModule(function()
+		ItemTile = lazify(function()
 			return require(script.App.Tile.ItemTile.ItemTile)
 		end),
 		ItemTileEnums = require(script.App.Tile.Enum.ItemTileEnums)
@@ -457,7 +460,7 @@ return (require(script.Core.Config.makeConfigurable)(function(p1)
 		SpringAnimatedItem = require(script.Utility.SpringAnimatedItem),
 		OpenTypeSupport = require(script.Utility.OpenTypeSupport)
 	}
-	UIBlox.ModalBottomSheet = CreateLazyComponentModule(function()
+	UIBlox.ModalBottomSheet = lazify(function()
 		return require(script.ModalBottomSheet.ModalBottomSheet)
 	end)
 	

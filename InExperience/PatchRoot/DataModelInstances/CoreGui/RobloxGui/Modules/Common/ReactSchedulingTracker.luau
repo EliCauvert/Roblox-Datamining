@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 17.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RunService = game:GetService("RunService")
 local ReactSchedulingTracker: number = game:DefineFastInt("ReactSchedulingTracker", 0)
 local ReactSchedulingTrackerPeriodMs = game:DefineFastInt("ReactSchedulingTrackerPeriodMs", 30000)
@@ -29,7 +32,7 @@ end
 local Flag = true
 local Flag1 = true
 
-if ReactSchedulingTracker <= 0 then
+if not (ReactSchedulingTracker > 0) then
 	Flag1 = false
 	Flag = false
 end
@@ -39,7 +42,7 @@ local ApplicationIdResult: number = applicationId()
 if ApplicationIdResult ~= nil then
 	RandomValue = (ApplicationIdResult + 1409) % 10000
 end
-if ReactSchedulingTracker <= RandomValue then
+if not (ReactSchedulingTracker > RandomValue) then
 	Flag1 = false
 	Flag = false
 end
@@ -52,7 +55,7 @@ local Parts = string.split(ReactSchedulingPercentiles)
 local SchedulingProfiler = ReactRobloxModule.schedulingProfiler
 local ProfilerEventTypes = SchedulingProfiler.profilerEventTypes
 
-local function _(): number
+local function getCurrentTimeMs(): number --[[ Line: 96 | Recovered 16 calls inlined by the compiler ]]
 	return os.clock() * 1000
 end
 
@@ -61,7 +64,7 @@ local Module = {}
 Module.__index = Module
 
 function Module.new(FrameReporter, RootReporter)
-	-- upvalues: ReactSchedulingTrackerLayoutEffects (copy), ProfilerEventTypes (copy), MutedErrorFunction (copy), Module (copy)
+	-- upvalues: ReactSchedulingTrackerLayoutEffects (copy), ProfilerEventTypes (copy), MutedErrorFunction (copy), Module (copy), getCurrentTimeMs (copy)
 	return (setmetatable({
 		currentState = "Idle",
 		timerStartMs = 0,
@@ -80,9 +83,9 @@ function Module.new(FrameReporter, RootReporter)
 		rootPassiveEffectsTime = { tag = "RootPassiveEffectsTime", PassiveEffectsMs = 0 },
 		states = {
 			Idle = function(p1, CommitStart): string?
-				-- upvalues: ProfilerEventTypes (upval), ReactSchedulingTrackerLayoutEffects (upval)
+				-- upvalues: ProfilerEventTypes (upval), ReactSchedulingTrackerLayoutEffects (upval), getCurrentTimeMs (upval)
 				if CommitStart == ProfilerEventTypes.RenderStart then
-					p1.timerStartMs = os.clock() * 1000
+					p1.timerStartMs = getCurrentTimeMs()
 					
 					if not p1.rootUpdateInProgress then
 						p1.rootUpdateInProgress = true
@@ -91,17 +94,17 @@ function Module.new(FrameReporter, RootReporter)
 							RenderMs = 0,
 							CommitMs = 0,
 							LayoutEffectsMs = if ReactSchedulingTrackerLayoutEffects then 0 else nil,
-							StartTimeMs = os.clock() * 1000
+							StartTimeMs = getCurrentTimeMs()
 						}
 					end
 					return "Render"
 				elseif CommitStart == ProfilerEventTypes.PassiveEffectsStart then
-					p1.timerStartMs = os.clock() * 1000
+					p1.timerStartMs = getCurrentTimeMs()
 					p1.rootPassiveEffectsTime = { tag = "RootPassiveEffectsTime", PassiveEffectsMs = 0 }
 					
 					return "PassiveEffects"
 				elseif CommitStart == ProfilerEventTypes.CommitStart then
-					p1.timerStartMs = os.clock() * 1000
+					p1.timerStartMs = getCurrentTimeMs()
 					
 					return "Commit"
 				else
@@ -109,12 +112,12 @@ function Module.new(FrameReporter, RootReporter)
 				end
 			end,
 			Render = function(p1, RenderStop): string
-				-- upvalues: ProfilerEventTypes (upval), MutedErrorFunction (upval)
+				-- upvalues: ProfilerEventTypes (upval), MutedErrorFunction (upval), getCurrentTimeMs (upval)
 				if RenderStop == ProfilerEventTypes.RenderYield or RenderStop == ProfilerEventTypes.RenderStop then
-					local ClockTimeDelta = os.clock() * 1000 - p1.timerStartMs
+					local CurrentTimeMsDelta = getCurrentTimeMs() - p1.timerStartMs
 					local RootUpdateTime = p1.rootUpdateTime
-					RootUpdateTime.RenderMs += ClockTimeDelta
-					p1.frameReporter(ClockTimeDelta)
+					RootUpdateTime.RenderMs += CurrentTimeMsDelta
+					p1.frameReporter(CurrentTimeMsDelta)
 					
 					return "Idle"
 				else
@@ -124,21 +127,21 @@ function Module.new(FrameReporter, RootReporter)
 				end
 			end,
 			Commit = function(p1, CommitStop, p2): string?
-				-- upvalues: ProfilerEventTypes (upval), ReactSchedulingTrackerLayoutEffects (upval), MutedErrorFunction (upval)
+				-- upvalues: ProfilerEventTypes (upval), ReactSchedulingTrackerLayoutEffects (upval), MutedErrorFunction (upval), getCurrentTimeMs (upval)
 				if CommitStop == ProfilerEventTypes.CommitStop then
 					if p1.renderLevel > 0 then
 						if ReactSchedulingTrackerLayoutEffects and p1.renderLevel == 1 then
 							local RootUpdateTime = p1.rootUpdateTime
-							RootUpdateTime.LayoutEffectsMs += os.clock() * 1000 - p1.layoutTimerStartMs
+							RootUpdateTime.LayoutEffectsMs += getCurrentTimeMs() - p1.layoutTimerStartMs
 						end
 						p1.renderLevel -= 1
 						
 						return nil
 					else
-						local ClockTimeDelta = os.clock() * 1000 - p1.timerStartMs
+						local CurrentTimeMsDelta = getCurrentTimeMs() - p1.timerStartMs
 						local RootUpdateTime = p1.rootUpdateTime
-						RootUpdateTime.CommitMs += ClockTimeDelta
-						p1.frameReporter(ClockTimeDelta)
+						RootUpdateTime.CommitMs += CurrentTimeMsDelta
+						p1.frameReporter(CurrentTimeMsDelta)
 						p1.rootReporter(p1.rootUpdateTime, p2)
 						p1.rootUpdateInProgress = false
 						
@@ -148,18 +151,18 @@ function Module.new(FrameReporter, RootReporter)
 					p1.renderLevel += 1
 					
 					if ReactSchedulingTrackerLayoutEffects and p1.renderLevel == 1 then
-						p1.layoutTimerStartMs = os.clock() * 1000
+						p1.layoutTimerStartMs = getCurrentTimeMs()
 					end
 					return nil
 				elseif ReactSchedulingTrackerLayoutEffects and (CommitStop == ProfilerEventTypes.LayoutEffectsStart or CommitStop == ProfilerEventTypes.PassiveEffectsStart) then
 					if p1.renderLevel == 0 then
-						p1.layoutTimerStartMs = os.clock() * 1000
+						p1.layoutTimerStartMs = getCurrentTimeMs()
 					end
 					return nil
 				elseif ReactSchedulingTrackerLayoutEffects and (CommitStop == ProfilerEventTypes.LayoutEffectsStop or CommitStop == ProfilerEventTypes.PassiveEffectsStop) then
 					if p1.renderLevel == 0 then
 						local RootUpdateTime = p1.rootUpdateTime
-						RootUpdateTime.LayoutEffectsMs += os.clock() * 1000 - p1.layoutTimerStartMs
+						RootUpdateTime.LayoutEffectsMs += getCurrentTimeMs() - p1.layoutTimerStartMs
 					end
 					return nil
 				elseif CommitStop == ProfilerEventTypes.RenderYield then
@@ -171,12 +174,12 @@ function Module.new(FrameReporter, RootReporter)
 				end
 			end,
 			PassiveEffects = function(p1, PassiveEffectsStop, p2): string
-				-- upvalues: ProfilerEventTypes (upval), MutedErrorFunction (upval)
+				-- upvalues: ProfilerEventTypes (upval), MutedErrorFunction (upval), getCurrentTimeMs (upval)
 				if PassiveEffectsStop == ProfilerEventTypes.PassiveEffectsStop then
-					local ClockTimeDelta = os.clock() * 1000 - p1.timerStartMs
+					local CurrentTimeMsDelta = getCurrentTimeMs() - p1.timerStartMs
 					local RootPassiveEffectsTime = p1.rootPassiveEffectsTime
-					RootPassiveEffectsTime.PassiveEffectsMs += ClockTimeDelta
-					p1.frameReporter(ClockTimeDelta)
+					RootPassiveEffectsTime.PassiveEffectsMs += CurrentTimeMsDelta
+					p1.frameReporter(CurrentTimeMsDelta)
 					p1.rootReporter(p1.rootPassiveEffectsTime, p2)
 					
 					return "Idle"
@@ -215,7 +218,7 @@ local List = if TelemetryServiceMemoryCPUInfoEnabledEngineFeature then {
 if TelemetryServicePlaySessionInfoEnabledEngineFeature then
 	table.insert(List, Enum.TelemetryStandardizedField.AddPlaySessionId)
 end
-local config = {
+local Data = {
 	eventName = "ReactSessionSummary",
 	description = "Summary of React performance over a game session",
 	links = "https://roblox.atlassian.net/wiki/spaces/APEX/pages/3321660204/React+Profiler+Metric+Issues+and+Path+Forward#New-Metrics-%E2%9C%A8",
@@ -223,7 +226,7 @@ local config = {
 	throttlingPercentage = game:DefineFastInt("ReactSessionSummaryEventThrottleHunderedthsPercent", 0),
 	lastUpdated = { 2025, 7, 10 }
 }
-local Config = if DebugReactSchedulingEnableErrorEvents then {
+local Data1 = if DebugReactSchedulingEnableErrorEvents then {
 	eventName = "ReactSessionErrorEvent",
 	description = "Summary of React performance over a game session",
 	links = "https://roblox.atlassian.net/wiki/spaces/APEX/pages/3321660204/React+Profiler+Metric+Issues+and+Path+Forward#New-Metrics-%E2%9C%A8",
@@ -231,7 +234,7 @@ local Config = if DebugReactSchedulingEnableErrorEvents then {
 	throttlingPercentage = game:DefineFastInt("DebugReactSessionErrorEventThrottleHunderedthsPercent", 0),
 	lastUpdated = { 2025, 8, 7 }
 } else nil
-local config1 = {
+local Data2 = {
 	eventName = "ReactPeriodSummary",
 	description = "Summary of React performance over a period",
 	links = "https://roblox.atlassian.net/wiki/spaces/APEX/pages/3321660204/React+Profiler+Metric+Issues+and+Path+Forward#New-Metrics-%E2%9C%A8",
@@ -239,21 +242,21 @@ local config1 = {
 	throttlingPercentage = game:DefineFastInt("ReactPeriodSummaryEventThrottleHunderedthsPercent", 0),
 	lastUpdated = { 2025, 2, 18 }
 }
-local config2 = {
+local Config = {
 	eventName = "ReactPeriod",
 	description = "Stats for React performance over a period",
 	links = "https://roblox.atlassian.net/wiki/spaces/APEX/pages/3321660204/React+Profiler+Metric+Issues+and+Path+Forward#New-Metrics-%E2%9C%A8",
 	backends = { "RobloxTelemetryStat" },
 	lastUpdated = { 2025, 2, 18 }
 }
-local config3 = {
+local Config1 = {
 	eventName = "ReactFrameCounter",
 	description = "Frame counts for React performance over a period",
 	links = "https://roblox.atlassian.net/wiki/spaces/APEX/pages/3321660204/React+Profiler+Metric+Issues+and+Path+Forward#New-Metrics-%E2%9C%A8",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 2025, 2, 18 }
 }
-local config4 = {
+local Data3 = {
 	eventName = "ReactRootSummary",
 	description = "Summary of React performance for a root",
 	links = "https://roblox.atlassian.net/wiki/spaces/APEX/pages/3321660204/React+Profiler+Metric+Issues+and+Path+Forward#New-Metrics-%E2%9C%A8",
@@ -261,14 +264,14 @@ local config4 = {
 	lastUpdated = { 2025, 2, 18 },
 	throttlingPercentage = game:DefineFastInt("ReactRootSummaryEventThrottleHunderedthsPercent2", 0)
 }
-local config5 = {
+local Config2 = {
 	eventName = "ReactRootTaskCount",
 	description = "Task counts for React performance for a root over a period",
 	links = "https://roblox.atlassian.net/wiki/spaces/APEX/pages/3321660204/React+Profiler+Metric+Issues+and+Path+Forward#New-Metrics-%E2%9C%A8",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 2025, 2, 18 }
 }
-local config6 = {
+local Config3 = {
 	eventName = "ReactRootUpdate",
 	description = "Task stats for individual React root updates, all in milliseconds",
 	links = "https://roblox.atlassian.net/wiki/spaces/APEX/pages/3321660204/React+Profiler+Metric+Issues+and+Path+Forward#New-Metrics-%E2%9C%A8",
@@ -280,19 +283,19 @@ Module1.__index = Module1
 
 function Module1.new(Context)
 	-- upvalues: KllSketch (copy), ReactSchedulingKllSketchMaxSize (copy), DebugReactSchedulingEnableErrorEvents (copy), Module1 (copy), Module (copy), Flag1 (ref)
-	local t = {}
-	local t1 = {}
-	local t2 = {}
+	local T = {}
+	local T1 = {}
+	local T2 = {}
 	local Sketches = { all = KllSketch.new(ReactSchedulingKllSketchMaxSize) }
 	local Sketches1 = { all = KllSketch.new(ReactSchedulingKllSketchMaxSize) }
 	local Sketches2 = { all = KllSketch.new(ReactSchedulingKllSketchMaxSize) }
 	
 	if DebugReactSchedulingEnableErrorEvents then
-		t.all = {}
-		t1.all = {}
-		t2.all = {}
+		T.all = {}
+		T1.all = {}
+		T2.all = {}
 	end
-	local self = setmetatable({
+	local Meta = setmetatable({
 		started = false,
 		periodStartMs = 0,
 		reactFrameTimeMs = 0,
@@ -311,17 +314,17 @@ function Module1.new(Context)
 			updateTime = {
 				numRoots = 1,
 				sketches = Sketches,
-				allData = if DebugReactSchedulingEnableErrorEvents then t else {}
+				allData = if DebugReactSchedulingEnableErrorEvents then T else {}
 			},
 			commitTime = {
 				numRoots = 1,
 				sketches = Sketches1,
-				allData = if DebugReactSchedulingEnableErrorEvents then t1 else {}
+				allData = if DebugReactSchedulingEnableErrorEvents then T1 else {}
 			},
 			timeToUpdate = {
 				numRoots = 1,
 				sketches = Sketches2,
-				allData = if DebugReactSchedulingEnableErrorEvents then t2 else {}
+				allData = if DebugReactSchedulingEnableErrorEvents then T2 else {}
 			},
 			timePerFrame = {
 				sketch = KllSketch.new(ReactSchedulingKllSketchMaxSize),
@@ -334,23 +337,23 @@ function Module1.new(Context)
 		},
 		context = Context
 	}, Module1)
-	self.schedulerStateMachine = Module.new(function(p1)
-		-- upvalues: self (copy)
-		self:addToFrame(p1)
+	Meta.schedulerStateMachine = Module.new(function(p1)
+		-- upvalues: Meta (copy)
+		Meta:addToFrame(p1)
 	end, function(p1, p2)
-		-- upvalues: self (copy), Flag1 (upval)
-		self:trackSessionSketches(p1, p2)
+		-- upvalues: Meta (copy), Flag1 (upval)
+		Meta:trackSessionSketches(p1, p2)
 		
 		if Flag1 then
-			self:reportRoot(p1, p2)
+			Meta:reportRoot(p1, p2)
 		end
 	end)
 	
-	return self
+	return Meta
 end
 
 function Module1:start()
-	-- upvalues: SchedulingProfiler (copy), RunService (copy), ReactSchedulingTrackerPeriodMs (copy), Flag (ref)
+	-- upvalues: SchedulingProfiler (copy), RunService (copy), ReactSchedulingTrackerPeriodMs (copy), Flag (ref), getCurrentTimeMs (copy)
 	self.started = true
 	self:resetState()
 	SchedulingProfiler.registerProfilerEventCallback(function(p1, p2)
@@ -358,11 +361,11 @@ function Module1:start()
 		self.schedulerStateMachine:transition(p1, p2)
 	end)
 	RunService.Heartbeat:Connect(function(DeltaTime: number)
-		-- upvalues: self (copy), ReactSchedulingTrackerPeriodMs (upval), Flag (upval)
+		-- upvalues: self (copy), ReactSchedulingTrackerPeriodMs (upval), Flag (upval), getCurrentTimeMs (upval)
 		self:processFrame(DeltaTime * 1000)
 		self.reactFrameTimeMs = 0
 		
-		if ReactSchedulingTrackerPeriodMs < os.clock() * 1000 - self.periodStartMs then
+		if ReactSchedulingTrackerPeriodMs < getCurrentTimeMs() - self.periodStartMs then
 			if Flag then
 				self:reportPeriod()
 			end
@@ -372,7 +375,8 @@ function Module1:start()
 end
 
 function Module1:resetState()
-	self.periodStartMs = os.clock() * 1000
+	-- upvalues: getCurrentTimeMs (copy)
+	self.periodStartMs = getCurrentTimeMs()
 	self.frameMetrics = {
 		totalFrameCount = 0,
 		reactFrameCount = 0,
@@ -413,21 +417,21 @@ function Module1:addToFrame(p2)
 end
 
 function Module1:trackSessionSketches(RootUpdateTime, p2)
-	-- upvalues: DebugReactSchedulingEnableErrorEvents (copy), KllSketch (copy), ReactSchedulingKllSketchMaxSize (copy)
+	-- upvalues: DebugReactSchedulingEnableErrorEvents (copy), KllSketch (copy), ReactSchedulingKllSketchMaxSize (copy), getCurrentTimeMs (copy)
 	if not self.sessionMetrics then return end
 	local RootName = self:getRootName(p2)
 	
 	if RootUpdateTime.tag == "RootUpdateTime" then
-		local ClockTimeDelta = os.clock() * 1000 - RootUpdateTime.StartTimeMs
+		local CurrentTimeMsDelta = getCurrentTimeMs() - RootUpdateTime.StartTimeMs
 		
 		if DebugReactSchedulingEnableErrorEvents then
 			table.insert(self.sessionMetrics.updateTime.allData.all, RootUpdateTime.RenderMs + RootUpdateTime.CommitMs)
 			table.insert(self.sessionMetrics.commitTime.allData.all, RootUpdateTime.CommitMs)
-			table.insert(self.sessionMetrics.timeToUpdate.allData.all, ClockTimeDelta)
+			table.insert(self.sessionMetrics.timeToUpdate.allData.all, CurrentTimeMsDelta)
 		end
 		self.sessionMetrics.updateTime.sketches.all:insert(RootUpdateTime.RenderMs + RootUpdateTime.CommitMs)
 		self.sessionMetrics.commitTime.sketches.all:insert(RootUpdateTime.CommitMs)
-		self.sessionMetrics.timeToUpdate.sketches.all:insert(ClockTimeDelta)
+		self.sessionMetrics.timeToUpdate.sketches.all:insert(CurrentTimeMsDelta)
 		
 		if not self.sessionMetrics.updateTime.sketches[RootName] then
 			self.sessionMetrics.updateTime.sketches[RootName] = KllSketch.new(ReactSchedulingKllSketchMaxSize)
@@ -466,16 +470,16 @@ function Module1:trackSessionSketches(RootUpdateTime, p2)
 			local TimeToUpdate = self.sessionMetrics.timeToUpdate
 			TimeToUpdate.numRoots += 1
 		end
-		self.sessionMetrics.timeToUpdate.sketches[RootName]:insert(ClockTimeDelta)
+		self.sessionMetrics.timeToUpdate.sketches[RootName]:insert(CurrentTimeMsDelta)
 		
 		if DebugReactSchedulingEnableErrorEvents then
-			table.insert(self.sessionMetrics.timeToUpdate.allData[RootName], ClockTimeDelta)
+			table.insert(self.sessionMetrics.timeToUpdate.allData[RootName], CurrentTimeMsDelta)
 		end
 	end
 end
 
 function Module1:reportRoot(RootUpdateTime, p2)
-	-- upvalues: ReactSchedulingTrackerLayoutEffects (copy), ReactSchedulingTrackerDataModelUpdate (copy), TelemetryService (copy), config6 (copy), DeviceMemoryTier (copy)
+	-- upvalues: ReactSchedulingTrackerLayoutEffects (copy), ReactSchedulingTrackerDataModelUpdate (copy), TelemetryService (copy), Config3 (copy), DeviceMemoryTier (copy), getCurrentTimeMs (copy)
 	local RootName = self:getRootName(p2)
 	
 	if not self.rootsMetrics[RootName] then
@@ -501,7 +505,7 @@ function Module1:reportRoot(RootUpdateTime, p2)
 	local RootsMetric = self.rootsMetrics[RootName]
 	
 	if RootUpdateTime.tag == "RootPassiveEffectsTime" then
-		TelemetryService:LogStat(config6, {
+		TelemetryService:LogStat(Config3, {
 			customFields = {
 				updateType = "PassiveEffects",
 				rootName = RootName,
@@ -514,25 +518,23 @@ function Module1:reportRoot(RootUpdateTime, p2)
 		
 		if RootsMetric.max_passive_effects_time_ms < RootUpdateTime.PassiveEffectsMs then
 			RootsMetric.max_passive_effects_time_ms = RootUpdateTime.PassiveEffectsMs
-			
-			return
 		end
 	elseif RootUpdateTime.tag == "RootUpdateTime" then
-		local ClockTimeDelta = os.clock() * 1000 - RootUpdateTime.StartTimeMs
-		TelemetryService:LogStat(config6, {
+		local CurrentTimeMsDelta = getCurrentTimeMs() - RootUpdateTime.StartTimeMs
+		TelemetryService:LogStat(Config3, {
 			customFields = {
 				updateType = "TimeToComplete",
 				rootName = RootName,
 				deviceTier = DeviceMemoryTier,
 				context = self.context
 			}
-		}, ClockTimeDelta)
-		RootsMetric.total_time_to_update_ms += ClockTimeDelta
+		}, CurrentTimeMsDelta)
+		RootsMetric.total_time_to_update_ms += CurrentTimeMsDelta
 		
-		if RootsMetric.max_time_to_update_ms < ClockTimeDelta then
-			RootsMetric.max_time_to_update_ms = ClockTimeDelta
+		if RootsMetric.max_time_to_update_ms < CurrentTimeMsDelta then
+			RootsMetric.max_time_to_update_ms = CurrentTimeMsDelta
 		end
-		TelemetryService:LogStat(config6, {
+		TelemetryService:LogStat(Config3, {
 			customFields = {
 				updateType = "RenderAndCommit",
 				rootName = RootName,
@@ -540,7 +542,7 @@ function Module1:reportRoot(RootUpdateTime, p2)
 				context = self.context
 			}
 		}, RootUpdateTime.RenderMs + RootUpdateTime.CommitMs)
-		TelemetryService:LogStat(config6, {
+		TelemetryService:LogStat(Config3, {
 			customFields = {
 				updateType = "Commit",
 				rootName = RootName,
@@ -551,7 +553,7 @@ function Module1:reportRoot(RootUpdateTime, p2)
 		
 		if ReactSchedulingTrackerLayoutEffects then
 			if RootUpdateTime.LayoutEffectsMs > 0 then
-				TelemetryService:LogStat(config6, {
+				TelemetryService:LogStat(Config3, {
 					customFields = {
 						updateType = "LayoutEffects",
 						rootName = RootName,
@@ -561,7 +563,7 @@ function Module1:reportRoot(RootUpdateTime, p2)
 				}, RootUpdateTime.LayoutEffectsMs)
 			end
 			if ReactSchedulingTrackerDataModelUpdate then
-				TelemetryService:LogStat(config6, {
+				TelemetryService:LogStat(Config3, {
 					customFields = {
 						updateType = "DataModelUpdate",
 						rootName = RootName,
@@ -605,8 +607,8 @@ function Module1:reportRoot(RootUpdateTime, p2)
 	end
 end
 
-function Module1:getFrameBucket(p2: number): number
-	return (math.min(4, math.floor(math.max(0, p2 - 2) / 16.666666666666668) + 1))
+function Module1:getFrameBucket(A: number): number
+	return (math.min(4, math.floor(math.max(0, A - 2) / 16.666666666666668) + 1))
 end
 
 function Module1:processFrame(p2: number)
@@ -651,17 +653,17 @@ function Module1:processFrame(p2: number)
 end
 
 function Module1:reportPeriod()
-	-- upvalues: TelemetryService (copy), config1 (copy), List (ref), config2 (copy), DeviceMemoryTier (copy), ScriptPlusExecutionTimeEnabledEngineFeature (copy), EnableCorescriptExecutionTime (copy), config3 (copy), ReactSchedulingTrackerLayoutEffects (copy), ReactSchedulingTrackerDataModelUpdate (copy), config4 (copy), config5 (copy)
+	-- upvalues: TelemetryService (copy), Data2 (copy), List (ref), Config (copy), DeviceMemoryTier (copy), ScriptPlusExecutionTimeEnabledEngineFeature (copy), EnableCorescriptExecutionTime (copy), Config1 (copy), ReactSchedulingTrackerLayoutEffects (copy), ReactSchedulingTrackerDataModelUpdate (copy), Data3 (copy), Config2 (copy), getCurrentTimeMs (copy)
 	local FrameMetrics = self.frameMetrics
-	local ClockTimeDelta = os.clock() * 1000 - self.periodStartMs
+	local CurrentTimeMsDelta = getCurrentTimeMs() - self.periodStartMs
 	local CustomFields = {
-		period_length_ms = ClockTimeDelta,
+		period_length_ms = CurrentTimeMsDelta,
 		react_total_time_ms = FrameMetrics.totalReactTimeMs,
-		react_total_time_pct = FrameMetrics.totalReactTimeMs / ClockTimeDelta,
+		react_total_time_pct = FrameMetrics.totalReactTimeMs / CurrentTimeMsDelta,
 		react_frame_count = FrameMetrics.reactFrameCount,
 		total_frame_count = FrameMetrics.totalFrameCount,
 		corescript_total_time_ms = FrameMetrics.totalCorescriptTimeMs,
-		corescript_total_time_pct = FrameMetrics.totalCorescriptTimeMs / ClockTimeDelta,
+		corescript_total_time_pct = FrameMetrics.totalCorescriptTimeMs / CurrentTimeMsDelta,
 		average_react_all_frame_ms = FrameMetrics.totalReactTimeMs / FrameMetrics.totalFrameCount,
 		average_react_only_frame_ms = if FrameMetrics.reactFrameCount > 0 then FrameMetrics.totalReactTimeMs / FrameMetrics.reactFrameCount else 0,
 		max_react_frame_ms = FrameMetrics.maxReactFrameTimeMs,
@@ -678,8 +680,8 @@ function Module1:reportPeriod()
 		react_drop_change2 = FrameMetrics.reactDropChangeHistogram[3],
 		react_drop_change3 = FrameMetrics.reactDropChangeHistogram[4]
 	}
-	TelemetryService:LogEvent(config1, { standardizedFields = List, customFields = CustomFields })
-	TelemetryService:LogStat(config2, {
+	TelemetryService:LogEvent(Data2, { standardizedFields = List, customFields = CustomFields })
+	TelemetryService:LogStat(Config, {
 		customFields = {
 			stat = "ReactTotalTimePct",
 			context = self.context,
@@ -688,7 +690,7 @@ function Module1:reportPeriod()
 	}, CustomFields.react_total_time_pct)
 	
 	if ScriptPlusExecutionTimeEnabledEngineFeature and EnableCorescriptExecutionTime then
-		TelemetryService:LogStat(config2, {
+		TelemetryService:LogStat(Config, {
 			customFields = {
 				stat = "TotalCorescriptTimePct",
 				context = self.context,
@@ -696,21 +698,21 @@ function Module1:reportPeriod()
 			}
 		}, CustomFields.corescript_total_time_pct)
 	end
-	TelemetryService:LogStat(config2, {
+	TelemetryService:LogStat(Config, {
 		customFields = {
 			stat = "AverageReactAllFrameMs",
 			context = self.context,
 			deviceTier = DeviceMemoryTier
 		}
 	}, CustomFields.average_react_all_frame_ms)
-	TelemetryService:LogStat(config2, {
+	TelemetryService:LogStat(Config, {
 		customFields = {
 			stat = "AverageReactOnlyFrameMs",
 			context = self.context,
 			deviceTier = DeviceMemoryTier
 		}
 	}, CustomFields.average_react_only_frame_ms)
-	TelemetryService:LogStat(config2, {
+	TelemetryService:LogStat(Config, {
 		customFields = {
 			stat = "MaxReactFrameMs",
 			context = self.context,
@@ -720,7 +722,7 @@ function Module1:reportPeriod()
 	
 	for i = 1, 4 do
 		local IDelta = i - 1
-		TelemetryService:LogCounter(config3, {
+		TelemetryService:LogCounter(Config1, {
 			customFields = {
 				category = "AllFrame",
 				bucket = IDelta,
@@ -728,7 +730,7 @@ function Module1:reportPeriod()
 				deviceTier = DeviceMemoryTier
 			}
 		}, FrameMetrics.allFrameHistogram[i])
-		TelemetryService:LogCounter(config3, {
+		TelemetryService:LogCounter(Config1, {
 			customFields = {
 				category = "ReactFrame",
 				bucket = IDelta,
@@ -736,7 +738,7 @@ function Module1:reportPeriod()
 				deviceTier = DeviceMemoryTier
 			}
 		}, FrameMetrics.reactFrameHistogram[i])
-		TelemetryService:LogCounter(config3, {
+		TelemetryService:LogCounter(Config1, {
 			customFields = {
 				category = "ReactDropChange",
 				bucket = IDelta,
@@ -745,53 +747,53 @@ function Module1:reportPeriod()
 			}
 		}, FrameMetrics.reactDropChangeHistogram[i])
 	end
-	for Root_name, rootsMetric in self.rootsMetrics do
-		rootsMetric.root_name = Root_name
-		rootsMetric.update_total_time_ms = rootsMetric.render_total_time_ms + rootsMetric.commit_total_time_ms
-		rootsMetric.total_time_ms = rootsMetric.update_total_time_ms + rootsMetric.passive_effects_total_time_ms
-		rootsMetric.avg_render_time_ms = rootsMetric.render_total_time_ms / rootsMetric.update_count
-		rootsMetric.context = self.context
-		rootsMetric.total_time_pct = (rootsMetric.update_total_time_ms + rootsMetric.passive_effects_total_time_ms) / CustomFields.react_total_time_ms
-		rootsMetric.avg_update_time_ms = rootsMetric.update_total_time_ms / rootsMetric.update_count
-		rootsMetric.avg_commit_time_ms = rootsMetric.commit_total_time_ms / rootsMetric.update_count
+	for Root_name, RootsMetric in self.rootsMetrics do
+		RootsMetric.root_name = Root_name
+		RootsMetric.update_total_time_ms = RootsMetric.render_total_time_ms + RootsMetric.commit_total_time_ms
+		RootsMetric.total_time_ms = RootsMetric.update_total_time_ms + RootsMetric.passive_effects_total_time_ms
+		RootsMetric.avg_render_time_ms = RootsMetric.render_total_time_ms / RootsMetric.update_count
+		RootsMetric.context = self.context
+		RootsMetric.total_time_pct = (RootsMetric.update_total_time_ms + RootsMetric.passive_effects_total_time_ms) / CustomFields.react_total_time_ms
+		RootsMetric.avg_update_time_ms = RootsMetric.update_total_time_ms / RootsMetric.update_count
+		RootsMetric.avg_commit_time_ms = RootsMetric.commit_total_time_ms / RootsMetric.update_count
 		
 		if ReactSchedulingTrackerLayoutEffects then
-			rootsMetric.avg_layout_effects_time_ms = rootsMetric.layout_effects_total_time_ms / rootsMetric.layout_effects_count
+			RootsMetric.avg_layout_effects_time_ms = RootsMetric.layout_effects_total_time_ms / RootsMetric.layout_effects_count
 			
 			if ReactSchedulingTrackerDataModelUpdate then
-				rootsMetric.avg_data_model_update_time_ms = rootsMetric.data_model_update_total_time_ms / rootsMetric.update_count
+				RootsMetric.avg_data_model_update_time_ms = RootsMetric.data_model_update_total_time_ms / RootsMetric.update_count
 			end
 		end
-		rootsMetric.avg_passive_effects_time_ms = rootsMetric.passive_effects_total_time_ms / rootsMetric.passive_effects_count
-		rootsMetric.avg_time_to_update_ms = rootsMetric.total_time_to_update_ms / rootsMetric.update_count
-		TelemetryService:LogEvent(config4, { standardizedFields = List, customFields = rootsMetric })
-		TelemetryService:LogCounter(config5, {
+		RootsMetric.avg_passive_effects_time_ms = RootsMetric.passive_effects_total_time_ms / RootsMetric.passive_effects_count
+		RootsMetric.avg_time_to_update_ms = RootsMetric.total_time_to_update_ms / RootsMetric.update_count
+		TelemetryService:LogEvent(Data3, { standardizedFields = List, customFields = RootsMetric })
+		TelemetryService:LogCounter(Config2, {
 			customFields = {
 				task = "RenderAndCommit",
-				rootName = rootsMetric.root_name,
+				rootName = RootsMetric.root_name,
 				deviceTier = DeviceMemoryTier,
 				context = self.context
 			}
-		}, rootsMetric.update_count)
+		}, RootsMetric.update_count)
 		
 		if ReactSchedulingTrackerLayoutEffects then
-			TelemetryService:LogCounter(config5, {
+			TelemetryService:LogCounter(Config2, {
 				customFields = {
 					task = "LayoutEffects",
-					rootName = rootsMetric.root_name,
+					rootName = RootsMetric.root_name,
 					deviceTier = DeviceMemoryTier,
 					context = self.context
 				}
-			}, rootsMetric.layout_effects_count)
+			}, RootsMetric.layout_effects_count)
 		end
-		TelemetryService:LogCounter(config5, {
+		TelemetryService:LogCounter(Config2, {
 			customFields = {
 				task = "PassiveEffects",
-				rootName = rootsMetric.root_name,
+				rootName = RootsMetric.root_name,
 				deviceTier = DeviceMemoryTier,
 				context = self.context
 			}
-		}, rootsMetric.passive_effects_count)
+		}, RootsMetric.passive_effects_count)
 	end
 end
 
@@ -799,8 +801,8 @@ function generatePercentilesFromSingleSketch(p2): string
 	-- upvalues: Parts (copy)
 	local Text = "{"
 	
-	for i, part in Parts do
-		Text = (Text .. "\"p" .. part .. "\":") .. p2:getPercentile(tonumber(part) or 0)
+	for i, Part in Parts do
+		Text = (Text .. "\"p" .. Part .. "\":") .. p2:getPercentile(tonumber(Part) or 0)
 		
 		if i < #Parts then
 			Text ..= ","
@@ -811,46 +813,46 @@ end
 
 function generatePercentilesFromSketches(List, p3): string
 	-- upvalues: Parts (copy)
-	local v1 = "{"
+	local Str = "{"
 	
-	for i, part in Parts do
-		local Text = v1 .. "\"p" .. part .. "\":{"
-		local Number: number = tonumber(part) or 0
+	for i, Part in Parts do
+		local Text = Str .. "\"p" .. Part .. "\":{"
+		local Number: number = tonumber(Part) or 0
 		local Count = 0
 		
-		for i1, value in List do
+		for i1, Value in List do
 			Count += 1
-			Text ..= "\"" .. i1 .. "\":" .. value:getPercentile(Number)
+			Text ..= "\"" .. i1 .. "\":" .. Value:getPercentile(Number)
 			
 			if Count < p3 then
 				Text ..= ","
 			end
 		end
-		v1 = Text .. (if i < #Parts then "}," else "}")
+		Str = Text .. (if i < #Parts then "}," else "}")
 	end
-	return v1 .. "}"
+	return Str .. "}"
 end
 
 function Module1:reportPercentError(List1, p4, Metric, RootName)
-	-- upvalues: Parts (copy), TelemetryService (copy), Config (ref), List (ref)
+	-- upvalues: Parts (copy), TelemetryService (copy), Data1 (ref), List (ref)
 	table.sort(List1)
 	local CountList1 = #List1
 	
 	if CountList1 < 1 then return end
-	for _, part in Parts do
-		local Entry = List1[math.ceil((tonumber(part) or 0) / 100 * CountList1)]
-		local Percentile = if p4.sketches then p4.sketches[RootName]:getPercentile(part) else p4.sketch:getPercentile(part)
+	for _, Part in Parts do
+		local Item = List1[math.ceil((tonumber(Part) or 0) / 100 * CountList1)]
+		local Percentile = if p4.sketches then p4.sketches[RootName]:getPercentile(Part) else p4.sketch:getPercentile(Part)
 		local ApproxError = 0
 		
-		if Entry ~= 0 or Percentile == 0 then
-			if Entry ~= 0 then
-				ApproxError = (Percentile - Entry) * 100 / Entry
+		if Item ~= 0 or Percentile == 0 then
+			if Item ~= 0 then
+				ApproxError = (Percentile - Item) * 100 / Item
 			end
-			TelemetryService:LogEvent(Config, {
+			TelemetryService:LogEvent(Data1, {
 				standardizedFields = List,
 				customFields = {
 					rootName = RootName,
-					percentile = part,
+					percentile = Part,
 					metric = Metric,
 					numDatapoints = CountList1,
 					context = self.context,
@@ -862,9 +864,9 @@ function Module1:reportPercentError(List1, p4, Metric, RootName)
 end
 
 function Module1:reportSession()
-	-- upvalues: DebugReactSchedulingEnableErrorEvents (copy), TelemetryService (copy), config (copy), List (ref)
+	-- upvalues: DebugReactSchedulingEnableErrorEvents (copy), TelemetryService (copy), Data (copy), List (ref)
 	if not self.started then return end
-	local CustomFields = {
+	local ReactInfo = {
 		reactUpdateTime = generatePercentilesFromSketches(self.sessionMetrics.updateTime.sketches, self.sessionMetrics.updateTime.numRoots),
 		reactCommitTime = generatePercentilesFromSketches(self.sessionMetrics.commitTime.sketches, self.sessionMetrics.commitTime.numRoots),
 		reactTimeToUpdate = generatePercentilesFromSketches(self.sessionMetrics.timeToUpdate.sketches, self.sessionMetrics.timeToUpdate.numRoots),
@@ -873,17 +875,17 @@ function Module1:reportSession()
 	}
 	
 	if DebugReactSchedulingEnableErrorEvents then
-		for Metric, sessionMetric in self.sessionMetrics do
-			if not sessionMetric.sketches then
-				self:reportPercentError(sessionMetric.allData, sessionMetric, Metric, "all")
+		for Metric, SessionMetric in self.sessionMetrics do
+			if not SessionMetric.sketches then
+				self:reportPercentError(SessionMetric.allData, SessionMetric, Metric, "all")
 				continue
 			end
-			for i, value in sessionMetric.allData do
-				self:reportPercentError(value, sessionMetric, Metric, i)
+			for i, Value in SessionMetric.allData do
+				self:reportPercentError(Value, SessionMetric, Metric, i)
 			end
 		end
 	end
-	TelemetryService:LogEvent(config, { standardizedFields = List, customFields = CustomFields })
+	TelemetryService:LogEvent(Data, { standardizedFields = List, customFields = ReactInfo })
 end
 
 return (Module1.new(FStringReactSchedulingContext))

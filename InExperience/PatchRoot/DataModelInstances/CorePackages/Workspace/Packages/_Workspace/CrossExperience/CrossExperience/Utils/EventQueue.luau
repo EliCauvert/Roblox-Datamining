@@ -1,10 +1,13 @@
-﻿local CrossExperience = script:FindFirstAncestor("CrossExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local CrossExperience = script:FindFirstAncestor("CrossExperience")
 local _ = require(CrossExperience.Types)
 local LoggerModule = require(CrossExperience.Logger)
-local EventQueueModule = {}
-EventQueueModule.__index = EventQueueModule
+local Module = {}
+Module.__index = Module
 
-local function _(List)
+local function getFirstKeyInTable(List)
 	local v1 = nil
 	
 	if List then
@@ -17,18 +20,18 @@ local function _(List)
 	return v1
 end
 
-function EventQueueModule.new(RequiresEventsInOrder)
-	-- upvalues: EventQueueModule (copy)
-	local config = {
+function Module.new(RequiresEventsInOrder)
+	-- upvalues: Module (copy)
+	local Data = {
 		queues = {},
 		requiresEventsInOrder = RequiresEventsInOrder
 	}
-	setmetatable(config, EventQueueModule)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function EventQueueModule:processNextEvent(Origin, p1)
+function Module:processNextEvent(Origin, p1)
 	-- upvalues: LoggerModule (copy)
 	local Queue = self.queues[Origin]
 	
@@ -64,18 +67,16 @@ function EventQueueModule:processNextEvent(Origin, p1)
 		Queue.events[Queue.nextSequenceNumber] = nil
 		Queue.nextSequenceNumber += 1
 		self:processNextEvent(Origin)
-		
-		return
 	elseif p1 then
 		LoggerModule:info("EventQueue: delaying processing event {} seq {} expecting {}", p1.event.NOTIFY, p1.params._seq, Queue.nextSequenceNumber)
 	end
 end
 
-function EventQueueModule:reset()
+function Module:reset()
 	self.queues = {}
 end
 
-function EventQueueModule:process(Event, Params, Callback: (any) -> ())
+function Module:process(Event, Params, Callback: (any) -> ())
 	-- upvalues: LoggerModule (copy)
 	if not Params then
 		LoggerModule:error("EventQueue: invalid event {} params missing", Event.NOTIFY)
@@ -91,11 +92,9 @@ function EventQueueModule:process(Event, Params, Callback: (any) -> ())
 			self.queues[Origin] = { nextSequenceNumber = nil, events = {} }
 		end
 		LoggerModule:info("EventQueue: new event {} seq {} current seq {}", Event.NOTIFY, Seq, self.queues[Origin].nextSequenceNumber)
-		local config = { event = Event, params = Params, callback = Callback }
-		self.queues[Origin].events[Seq] = config
-		self:processNextEvent(Origin, config)
-		
-		return
+		local Data = { event = Event, params = Params, callback = Callback }
+		self.queues[Origin].events[Seq] = Data
+		self:processNextEvent(Origin, Data)
 	else
 		LoggerModule:info("EventQueue: event {} processing immediately", Event.NOTIFY)
 		
@@ -105,4 +104,4 @@ function EventQueueModule:process(Event, Params, Callback: (any) -> ())
 	end
 end
 
-return EventQueueModule
+return Module

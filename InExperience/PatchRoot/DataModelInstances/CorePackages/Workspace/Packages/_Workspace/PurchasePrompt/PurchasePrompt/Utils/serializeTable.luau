@@ -1,6 +1,9 @@
-﻿local function serializeTable(List, Text, p1, p2): string
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local function serializeTable(List, Text, p1, p2): string
 	-- upvalues: serializeTable (copy)
-	local P2 = p1 or false
+	local p3 = p1 or false
 	local Count = p2 or 0
 	local Repeated = string.rep(" ", Count)
 	
@@ -8,10 +11,10 @@
 		Repeated ..= Text .. " = "
 	end
 	if type(List) == "table" then
-		local Text1 = Repeated .. "{" .. (if P2 then "" else "\n")
+		local Text1 = Repeated .. "{" .. (if p3 then "" else "\n")
 		
-		for i, value in pairs(List) do
-			Text1 ..= serializeTable(value, i, P2, Count + 1) .. "," .. if P2 then "" else "\n"
+		for i, Value in pairs(List) do
+			Text1 ..= serializeTable(Value, i, p3, Count + 1) .. "," .. if p3 then "" else "\n"
 		end
 		Repeated = Text1 .. string.rep(" ", Count) .. "}"
 		

@@ -1,4 +1,7 @@
-﻿local HttpRbxApiService = game:GetService("HttpRbxApiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local Players = game:GetService("Players")
 local CorePackages = game:GetService("CorePackages")

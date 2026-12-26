@@ -1,8 +1,11 @@
-﻿local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
 
-local function _(Text: string): boolean
-	-- upvalues: t (copy)
-	if t[Text] then
+local T = {}
+
+local function isPascalCase(Text: string): boolean --[[ Line: 7 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: T (copy)
+	if T[Text] then
 		return true
 	end
 	if typeof(Text) ~= "string" then
@@ -12,41 +15,28 @@ local function _(Text: string): boolean
 	local IsSegmentMatch = Segment == Segment:upper()
 	
 	if IsSegmentMatch then
-		t[Text] = true
+		T[Text] = true
 	end
 	return IsSegmentMatch
 end
 
 return function(List1, p1)
-	-- upvalues: t (copy)
+	-- upvalues: T (copy), isPascalCase (copy)
 	local v1 = nil
 	local List = nil
 	
-	for Text, value in List1 do
-		local v2 = p1[Text]
+	for i, Value in List1 do
+		local v2 = p1[i]
 		
 		if v2 ~= nil then
 			v1 = v1 or {}
-			v1[v2] = value
+			v1[v2] = Value
 			continue
 		end
-		local Flag = nil
-		if t[Text] then
-			Flag = true
-		elseif typeof(Text) == "string" then
-			local Segment: string = Text:sub(1, 1)
-			local IsSegmentMatch = Segment == Segment:upper()
-			
-			if IsSegmentMatch then
-				t[Text] = true
-			end
-			Flag = IsSegmentMatch
-		else
-			Flag = false
-		end
-		if Flag then
+		local IsPascalCase: boolean = isPascalCase(i)
+		if IsPascalCase then
 			List = List or {}
-			table.insert(List, Text)
+			table.insert(List, i)
 		end
 	end
 	return v1, List

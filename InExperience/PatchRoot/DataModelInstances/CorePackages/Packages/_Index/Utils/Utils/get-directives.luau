@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -41,8 +44,8 @@ local function getDirectiveInExtensions(p1, p2, p3)
 	end
 	local List = {}
 	
-	for _, value in Object.entries(ReduceResult) do
-		local Unpacked, Unpacked2 = table.unpack(value, 1, 2)
+	for _, Value in Object.entries(ReduceResult) do
+		local Unpacked, Unpacked2 = table.unpack(Value, 1, 2)
 		
 		if not Boolean.toJSBoolean(Array.isArray(Unpacked2)) then
 			table.insert(List, { name = Unpacked, args = Unpacked2 })
@@ -67,7 +70,8 @@ return {
 		end
 		local ToJSBooleanFunction = Boolean.toJSBoolean
 		local GetDirectives = if Boolean.toJSBoolean(p4) then p4.getDirectives else p4
-		local ReduceResult = Array.reduce(if ToJSBooleanFunction(GetDirectives) then p4:getDirectives() else {}, function(p7, p8)
+		local Directives = if ToJSBooleanFunction(GetDirectives) then p4:getDirectives() else {}
+		local ReduceResult = Array.reduce(Directives, function(p7, p8)
 			p7[tostring(p8.name)] = p8
 			
 			return p7
@@ -82,15 +86,15 @@ return {
 		end
 		local List = {}
 		
-		for _, value in ConcatResult do
-			if Boolean.toJSBoolean(value.directives) then
-				for _, directive in value.directives do
-					local ReduceResultEntry = ReduceResult[tostring(directive.name.value)]
+		for _, Value in ConcatResult do
+			if Boolean.toJSBoolean(Value.directives) then
+				for _, Directive in Value.directives do
+					local ReduceResultEntry = ReduceResult[tostring(Directive.name.value)]
 					
 					if Boolean.toJSBoolean(ReduceResultEntry) then
 						table.insert(List, {
-							name = directive.name.value,
-							args = GetArgumentValuesFunction(ReduceResultEntry, directive)
+							name = Directive.name.value,
+							args = GetArgumentValuesFunction(ReduceResultEntry, Directive)
 						})
 					end
 				end
@@ -122,11 +126,11 @@ return {
 		end
 		local List = {}
 		
-		for _, value in ConcatResult do
-			if Boolean.toJSBoolean(value.directives) then
-				for _, directive in value.directives do
-					if directive.name.value == p9 then
-						table.insert(List, GetArgumentValuesFunction(Directive, directive))
+		for _, Value in ConcatResult do
+			if Boolean.toJSBoolean(Value.directives) then
+				for _, Directive1 in Value.directives do
+					if Directive1.name.value == p9 then
+						table.insert(List, GetArgumentValuesFunction(Directive, Directive1))
 					end
 				end
 			end

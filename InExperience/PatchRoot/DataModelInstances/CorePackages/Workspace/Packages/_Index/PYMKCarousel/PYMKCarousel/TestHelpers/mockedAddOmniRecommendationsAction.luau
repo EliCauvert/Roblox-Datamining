@@ -1,4 +1,7 @@
-﻿local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
 local RecommendationContextType = require(PYMKCarousel.dependencies).RoduxFriends.Enums.RecommendationContextType
 local _ = require(PYMKCarousel.Common.OmniTypes)
 local ConstantsModule = require(PYMKCarousel.Common.Constants)
@@ -50,7 +53,7 @@ local RecommendedFriendSort = {
 		}
 	}
 }
-local RecommendedFriend = {
+local RecommendedConfig = {
 	RecommendedFriend1 = {
 		userName = "userName1",
 		displayName = "displayName1",
@@ -82,7 +85,7 @@ local RecommendedFriend = {
 		mutualFriendDisplayName = {}
 	}
 }
-local config = {
+local Map = {
 	[1] = {
 		topicId = "topicId1",
 		treatmentType = "Carousel",
@@ -156,15 +159,11 @@ return {
 		recommendations = {
 			Home = {
 				omniSessionId = "omniSessionId1",
-				sorts = {
-					[1] = config[1],
-					[2] = config[2],
-					[3] = RecommendedFriendSort
-				},
+				sorts = { [1] = Map[1], [2] = Map[2], [3] = RecommendedFriendSort },
 				metadata = {
 					CatalogAsset = {},
 					CatalogBundle = {},
-					RecommendedFriend = RecommendedFriend,
+					RecommendedFriend = RecommendedConfig,
 					Game = Game
 				}
 			}
@@ -178,7 +177,7 @@ return {
 		recommendations = {
 			Home = {
 				omniSessionId = "omniSessionId1",
-				sorts = { [1] = config[1], [2] = config[2] },
+				sorts = { [1] = Map[1], [2] = Map[2] },
 				metadata = {
 					CatalogAsset = {},
 					CatalogBundle = {},
@@ -197,8 +196,8 @@ return {
 			Home = {
 				omniSessionId = "omniSessionId1",
 				sorts = {
-					[1] = config[1],
-					[2] = config[2],
+					[1] = Map[1],
+					[2] = Map[2],
 					[3] = {
 						topicId = "topicId3",
 						treatmentType = "FriendRecommendationCarousel",
@@ -215,6 +214,6 @@ return {
 			}
 		}
 	},
-	recommendedFriendMetadata = RecommendedFriend,
+	recommendedFriendMetadata = RecommendedConfig,
 	recommendedFriendSort = RecommendedFriendSort
 }

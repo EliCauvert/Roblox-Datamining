@@ -1,4 +1,7 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -29,13 +32,13 @@ return function(p1)
 		if NoFlag then
 			Flag = true
 			LogCounterModule(FirstOpenCounterModule)
-			local v1 = #UseSignalStateResult.getCategories(false) > 0
+			local Enabled = #UseSignalStateResult.getCategories(false) > 0
 			ShopDebugLoggerModule.logLazy(function(): string
-				-- upvalues: v1 (copy)
-				return "ShopContainer: prefetch cache hit=" .. tostring(v1)
+				-- upvalues: Enabled (copy)
+				return "ShopContainer: prefetch cache hit=" .. tostring(Enabled)
 			end)
 			
-			if v1 then
+			if Enabled then
 				LogCounterModule(FirstOpenPrefetchHitCounterModule)
 			end
 		end

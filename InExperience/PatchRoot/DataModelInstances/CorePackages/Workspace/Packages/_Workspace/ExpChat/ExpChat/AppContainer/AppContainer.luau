@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local RoactModule = require(Parent.Roact)
 local ReactModule = require(Parent.React)
@@ -122,8 +125,6 @@ function AppContainer.didMount(p1)
 				p1:setState({
 					showTranslationButton = getChatTranslationEnabled() and getChatTranslationToggleEnabled()
 				})
-				
-				return
 			end
 		elseif p2 == "ChatTranslationToggleEnabled" then
 			local Success1, _ = pcall(function()
@@ -171,37 +172,41 @@ function AppContainer.render(p1)
 		isVoiceServiceInitialized = p1.props.isVoiceServiceInitialized
 	})
 	
-	return if IsTextChatServiceEnabled then RoactModule.createElement(ClientSettingsModule.Provider, { value = p1.props.clientSettings }, {
-		app = RoactModule.createFragment({
-			appLayout = RoactModule.createElement(AppLayoutModule, {
-				isChatInputBarVisible = not IsChatRegionLockedModule() and p1.props.isChatInputBarVisible,
-				isChatWindowVisible = p1.props.isChatWindowVisible,
-				isChannelBarVisible = p1.props.isChannelBarVisible,
-				chatTopBarVisibility = p1.props.chatTopBarVisibility,
-				mutedUserIds = p1.props.mutedUserIds,
-				onSendChat = p1.props.onSendChat,
-				onSendGlobalChat = p1.props.onSendGlobalChat,
-				timer = p1.props.timer,
-				textTimer = p1.props.textTimer,
-				activateWhisperMode = p1.props.activateWhisperMode,
-				resetTargetChannel = p1.props.resetTargetChannel,
-				isTextBoxFocused = p1.props.isTextBoxFocused,
-				onHovered = p1.props.onHovered,
-				onUnhovered = p1.props.onUnhovered,
-				chatLayoutAlignment = p1.props.chatLayoutAlignment,
-				chatWindowSettings = p1.props.chatWindowSettings,
-				clientSettings = p1.props.clientSettings,
-				selectedTabType = p1.props.selectedTabType,
-				renderingFriends = p1.props.renderingFriends,
-				isExperienceChatRendered = p1.props.isExperienceChatRendered,
-				showTranslationButton = p1.state.showTranslationButton,
-				isSpatialUIEnabled = p1.props.isSpatialUIEnabled,
-				targetTextChannel = if FFlagExpChatPresetChatEnabled or FFlagExpChatNewInputBarModule then p1.props.targetTextChannel else nil
-			}),
-			bubbleChat = Element,
-			ChatTranslationFTUX = if GetFFlagChatTranslationShowFTUXModule() and ShouldShowChatTranslationFTUX1 and getChatTranslationEnabled() and getChatWindowEnabled() then RoactModule.createElement(ChatTranslationFTUXModule, {}) else nil
+	if IsTextChatServiceEnabled then
+		return RoactModule.createElement(ClientSettingsModule.Provider, { value = p1.props.clientSettings }, {
+			app = RoactModule.createFragment({
+				appLayout = RoactModule.createElement(AppLayoutModule, {
+					isChatInputBarVisible = not IsChatRegionLockedModule() and p1.props.isChatInputBarVisible,
+					isChatWindowVisible = p1.props.isChatWindowVisible,
+					isChannelBarVisible = p1.props.isChannelBarVisible,
+					chatTopBarVisibility = p1.props.chatTopBarVisibility,
+					mutedUserIds = p1.props.mutedUserIds,
+					onSendChat = p1.props.onSendChat,
+					onSendGlobalChat = p1.props.onSendGlobalChat,
+					timer = p1.props.timer,
+					textTimer = p1.props.textTimer,
+					activateWhisperMode = p1.props.activateWhisperMode,
+					resetTargetChannel = p1.props.resetTargetChannel,
+					isTextBoxFocused = p1.props.isTextBoxFocused,
+					onHovered = p1.props.onHovered,
+					onUnhovered = p1.props.onUnhovered,
+					chatLayoutAlignment = p1.props.chatLayoutAlignment,
+					chatWindowSettings = p1.props.chatWindowSettings,
+					clientSettings = p1.props.clientSettings,
+					selectedTabType = p1.props.selectedTabType,
+					renderingFriends = p1.props.renderingFriends,
+					isExperienceChatRendered = p1.props.isExperienceChatRendered,
+					showTranslationButton = p1.state.showTranslationButton,
+					isSpatialUIEnabled = p1.props.isSpatialUIEnabled,
+					targetTextChannel = if FFlagExpChatPresetChatEnabled or FFlagExpChatNewInputBarModule then p1.props.targetTextChannel else nil
+				}),
+				bubbleChat = Element,
+				ChatTranslationFTUX = if GetFFlagChatTranslationShowFTUXModule() and ShouldShowChatTranslationFTUX1 and getChatTranslationEnabled() and getChatWindowEnabled() then RoactModule.createElement(ChatTranslationFTUXModule, {}) else nil
+			})
 		})
-	}) else RoactModule.createElement(ClientSettingsModule.Provider, { value = p1.props.clientSettings }, { bubbleChat = Element })
+	else
+		return RoactModule.createElement(ClientSettingsModule.Provider, { value = p1.props.clientSettings }, { bubbleChat = Element })
+	end
 end
 
 local v1 = RoactRoduxModule.connect(MapStateToPropsModule, MapDispatchToPropsModule)(AppContainer)

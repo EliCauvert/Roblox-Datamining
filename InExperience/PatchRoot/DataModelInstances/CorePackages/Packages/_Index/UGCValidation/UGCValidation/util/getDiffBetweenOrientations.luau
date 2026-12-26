@@ -1,5 +1,8 @@
-﻿return function(p1, p2): number
-	local _, Angle = (p1 * p2:Inverse()):ToAxisAngle()
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+return function(Scale, p1): number
+	local _, Angle = (Scale * p1:Inverse()):ToAxisAngle()
 	
 	return (math.deg(Angle))
 end

@@ -1,39 +1,43 @@
-﻿local RoduxCall = script:FindFirstAncestor("RoduxCall")
-local Status = require(RoduxCall.Enums).Status
-local TModule = require(RoduxCall.Parent.t)
-local CallStateModelModule = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
 
-function CallStateModelModule.new(p1)
-	-- upvalues: CallStateModelModule (copy)
-	assert(CallStateModelModule.isValid(p1))
-	CallStateModelModule.__index = CallStateModelModule
-	setmetatable(p1, CallStateModelModule)
+local RoduxCall = script:FindFirstAncestor("RoduxCall")
+local Parent = RoduxCall.Parent
+local Status = require(RoduxCall.Enums).Status
+local TModule = require(Parent.t)
+local Module = {}
+
+function Module.new(p1)
+	-- upvalues: Module (copy)
+	assert(Module.isValid(p1))
+	Module.__index = Module
+	setmetatable(p1, Module)
 	
 	return p1
 end
 
-function CallStateModelModule.mock(p1)
-	-- upvalues: CallStateModelModule (copy), Status (copy)
-	local P1 = p1 or {}
+function Module.mock(p1)
+	-- upvalues: Module (copy), Status (copy)
+	local p2 = p1 or {}
 	
-	return (CallStateModelModule.new({
-		status = P1.status or Status.Active,
-		callerId = P1.callerId or 123,
-		calleeId = P1.calleeId or 456,
-		placeId = P1.placeId or 789,
-		reservedServerAccessCode = P1.reservedServerAccessCode or nil,
-		callId = P1.callId or nil,
-		callerCombinedName = P1.callerCombinedName or nil,
-		calleeCombinedName = P1.calleeCombinedName or nil,
-		instanceId = P1.instanceId or nil,
-		createdUtc = P1.createdUtc or 0,
-		activeUtc = P1.activeUtc or 0
+	return (Module.new({
+		status = p2.status or Status.Active,
+		callerId = p2.callerId or 123,
+		calleeId = p2.calleeId or 456,
+		placeId = p2.placeId or 789,
+		reservedServerAccessCode = p2.reservedServerAccessCode or nil,
+		callId = p2.callId or nil,
+		callerCombinedName = p2.callerCombinedName or nil,
+		calleeCombinedName = p2.calleeCombinedName or nil,
+		instanceId = p2.instanceId or nil,
+		createdUtc = p2.createdUtc or 0,
+		activeUtc = p2.activeUtc or 0
 	}))
 end
 
-function CallStateModelModule.format(p1)
-	-- upvalues: CallStateModelModule (copy)
-	return (CallStateModelModule.new({
+function Module.format(p1)
+	-- upvalues: Module (copy)
+	return (Module.new({
 		status = p1.status,
 		callerId = p1.callerId,
 		calleeId = p1.calleeId,
@@ -48,7 +52,7 @@ function CallStateModelModule.format(p1)
 	}))
 end
 
-CallStateModelModule.isValid = TModule.strictInterface({
+Module.isValid = TModule.strictInterface({
 	status = TModule.string,
 	callerId = TModule.optional(TModule.number),
 	calleeId = TModule.optional(TModule.number),
@@ -62,4 +66,4 @@ CallStateModelModule.isValid = TModule.strictInterface({
 	activeUtc = TModule.optional(TModule.number)
 })
 
-return CallStateModelModule
+return Module

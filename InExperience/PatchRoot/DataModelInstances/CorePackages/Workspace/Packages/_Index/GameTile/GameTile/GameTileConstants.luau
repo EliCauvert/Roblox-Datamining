@@ -1,6 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("GameTile").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("GameTile").Parent
+local FoundationModule = require(Parent.Foundation)
 local GameTileLayoutType = require(script.Parent.GameTileTypes).GameTileLayoutType
 local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagLuaAppContinueSortInstantPlay = SharedFlagsModule.FFlagLuaAppContinueSortInstantPlay
 local FFlagLuaAppEnableReportExperience = SharedFlagsModule.FFlagLuaAppEnableReportExperience
 
 return {
@@ -30,7 +35,7 @@ return {
 	},
 	TileBadgeIconNamesByType = {
 		PaidAccess = "icons/menu/gem_small",
-		["icons/menu/lock_closed"] = require(Parent.Foundation).Enums.IconName.LockClosed
+		["icons/menu/lock_closed"] = FoundationModule.Enums.IconName.LockClosed
 	},
 	TileTextLines = {
 		[GameTileLayoutType.Narrow] = {
@@ -53,7 +58,7 @@ return {
 		NotInterested = "NotInterested",
 		WhyThisAd = "WhyThisAd",
 		ReportAd = "ReportAd",
-		GameDetails = if SharedFlagsModule.FFlagLuaAppContinueSortInstantPlay then "GameDetails" else nil,
+		GameDetails = if FFlagLuaAppContinueSortInstantPlay then "GameDetails" else nil,
 		ReportExperience = if FFlagLuaAppEnableReportExperience then "ReportExperience" else nil
 	}
 }

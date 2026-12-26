@@ -1,4 +1,7 @@
-﻿local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local EditProfile = script:FindFirstAncestor("EditProfile")
 local Parent = EditProfile.Parent
 local ReactModule = require(Parent.React)
 local PromiseModule = require(Parent.Promise)
@@ -35,18 +38,22 @@ return function(p1)
 		-- upvalues: p1 (copy), FFlagEditProfileSkipUnchangedDisplayNameSaveModule (upval), UseStateResult (copy), UseMemoResult (copy), PromiseModule (upval), UpdateUserDisplayNameModule (upval), UseLocalUserIdResult (copy), AnalyticsServiceV2Module (upval), UseSignalStateResult (copy)
 		p1.registerSaveHandler(function()
 			-- upvalues: FFlagEditProfileSkipUnchangedDisplayNameSaveModule (upval), UseStateResult (upval), UseMemoResult (upval), PromiseModule (upval), UpdateUserDisplayNameModule (upval), UseLocalUserIdResult (upval), AnalyticsServiceV2Module (upval), UseSignalStateResult (upval)
-			return if FFlagEditProfileSkipUnchangedDisplayNameSaveModule and UseStateResult == UseMemoResult then PromiseModule.resolve() else UpdateUserDisplayNameModule(tostring(UseLocalUserIdResult), UseStateResult):andThen(function(Result)
-				-- upvalues: AnalyticsServiceV2Module (upval), UseStateResult (upval), UseSignalStateResult (upval)
-				AnalyticsServiceV2Module.sendDisplayNameSaved(UseStateResult)
-				
-				if UseSignalStateResult and UseSignalStateResult.data and #UseSignalStateResult.data > 0 then
-					local Entry = UseSignalStateResult.data[1]
+			if FFlagEditProfileSkipUnchangedDisplayNameSaveModule and UseStateResult == UseMemoResult then
+				return PromiseModule.resolve()
+			else
+				return UpdateUserDisplayNameModule(tostring(UseLocalUserIdResult), UseStateResult):andThen(function(Result)
+					-- upvalues: AnalyticsServiceV2Module (upval), UseStateResult (upval), UseSignalStateResult (upval)
+					AnalyticsServiceV2Module.sendDisplayNameSaved(UseStateResult)
 					
-					if Entry.names.setDisplayName then
-						Entry.names.setDisplayName(Result)
+					if UseSignalStateResult and UseSignalStateResult.data and #UseSignalStateResult.data > 0 then
+						local Entry = UseSignalStateResult.data[1]
+						
+						if Entry.names.setDisplayName then
+							Entry.names.setDisplayName(Result)
+						end
 					end
-				end
-			end)
+				end)
+			end
 		end)
 	end, {
 		p1.registerSaveHandler,

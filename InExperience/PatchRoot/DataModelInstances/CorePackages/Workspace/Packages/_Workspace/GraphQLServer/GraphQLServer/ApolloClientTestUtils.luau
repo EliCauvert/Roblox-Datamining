@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("GraphQLServer").Parent
 local ApolloClientModule = require(Parent.ApolloClient)
 local ApolloClient = ApolloClientModule.ApolloClient
@@ -79,7 +82,9 @@ return {
 		-- upvalues: Object (copy)
 		return function(p1, p2)
 			-- upvalues: Callback (copy), Object (upval), ApolloClient (copy)
-			return (Object.assign(table.clone((Callback(p1 or {}, p2))), { ApolloClient = { apolloClient = ApolloClient } }))
+			local CallbackResult = Callback(p1 or {}, p2)
+			
+			return (Object.assign(table.clone(CallbackResult), { ApolloClient = { apolloClient = ApolloClient } }))
 		end
 	end
 }

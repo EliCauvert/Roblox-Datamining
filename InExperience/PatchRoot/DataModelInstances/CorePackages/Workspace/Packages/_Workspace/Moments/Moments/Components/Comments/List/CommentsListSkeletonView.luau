@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local CommentRowSkeletonViewModule = require(script.Parent.Rows.CommentRowSkeletonView)
@@ -56,12 +59,12 @@ return function(Frame)
 	-- upvalues: UseTokensFunction (copy), getRowShapes (copy), ReactModule (copy), CommentRowSkeletonViewModule (copy), View (copy)
 	local Elements = {}
 	
-	for LayoutOrder, value in getRowShapes((UseTokensFunction())) do
+	for LayoutOrder, Value in getRowShapes((UseTokensFunction())) do
 		Elements[`Row{LayoutOrder}`] = ReactModule.createElement(CommentRowSkeletonViewModule, {
 			LayoutOrder = LayoutOrder,
-			authorWidth = value.authorWidth,
-			timestampWidth = value.timestampWidth,
-			bodyLineWidths = value.bodyLineWidths,
+			authorWidth = Value.authorWidth,
+			timestampWidth = Value.timestampWidth,
+			bodyLineWidths = Value.bodyLineWidths,
 			testId = `{Frame.testId}--row-{LayoutOrder}`
 		})
 	end

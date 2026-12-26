@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local DataConsumerModule = require(script.Parent.Parent.Parent.Components.DataConsumer)
 local HeaderButtonModule = require(script.Parent.Parent.Parent.Components.HeaderButton)
 local ServerScriptsEntryModule = require(script.Parent.ServerScriptsEntry)
@@ -16,11 +19,11 @@ local List = {}
 local EntryCellSize = {}
 local XScale = 0
 
-for _, chartCellWidth in ipairs(ConstantsModule.ServerScriptsFormatting.ChartCellWidths) do
+for _, ChartCellWidth in ipairs(ConstantsModule.ServerScriptsFormatting.ChartCellWidths) do
 	table.insert(CellOffset, UDim2.new(XScale, CellPadding, 0, 0))
-	table.insert(List, UDim2.new(chartCellWidth, -CellPadding, 0, HeaderFrameHeight))
-	table.insert(EntryCellSize, UDim2.new(chartCellWidth, -CellPadding, 0, EntryFrameHeight))
-	XScale += chartCellWidth
+	table.insert(List, UDim2.new(ChartCellWidth, -CellPadding, 0, HeaderFrameHeight))
+	table.insert(EntryCellSize, UDim2.new(ChartCellWidth, -CellPadding, 0, EntryFrameHeight))
+	XScale += ChartCellWidth
 end
 local VerticalOffsets = {}
 
@@ -96,8 +99,6 @@ function ServerScripts.init(p1, p2)
 		-- upvalues: p2 (copy), p1 (copy)
 		if SortType == p2.ServerScriptsData:getSortType() then
 			p1:setState({ reverseSort = not p1.state.reverseSort })
-			
-			return
 		else
 			p2.ServerScriptsData:setSortType(SortType)
 			p1:setState({ reverseSort = false })

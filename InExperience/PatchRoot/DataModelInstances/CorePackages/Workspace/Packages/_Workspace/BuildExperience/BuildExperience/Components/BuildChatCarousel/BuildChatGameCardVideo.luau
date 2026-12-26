@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local GetVideoFillSizeModule = require(script.Parent.getVideoFillSize)
@@ -19,8 +22,6 @@ return function(p1)
 		
 		if Current.AbsoluteSize.X ~= 0 and Resolution.X ~= 0 and Resolution.Y ~= 0 then
 			UseStateResult2(GetVideoFillSizeModule(Current.AbsoluteSize, Resolution))
-			
-			return
 		end
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function()
@@ -53,7 +54,7 @@ return function(p1)
 		local DelayedThread = nil
 		local Play = nil
 		
-		local function retryIfRefused()
+		local function retryIfRefused() --[[ Line: 73 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Current (copy), DelayedThread (ref), Play (ref)
 			if not Current.Playing and DelayedThread == nil then
 				DelayedThread = task.delay(0.25, Play)
@@ -61,13 +62,10 @@ return function(p1)
 		end
 		
 		Play = function()
-			-- upvalues: DelayedThread (ref), Current (copy), Play (ref)
+			-- upvalues: DelayedThread (ref), Current (copy), Play (ref), retryIfRefused (copy)
 			DelayedThread = nil
 			Current.Playing = true
-			
-			if not Current.Playing and DelayedThread == nil then
-				DelayedThread = task.delay(0.25, Play)
-			end
+			retryIfRefused()
 		end
 		
 		local Connection = Current:GetPropertyChangedSignal("Playing"):Connect(retryIfRefused)

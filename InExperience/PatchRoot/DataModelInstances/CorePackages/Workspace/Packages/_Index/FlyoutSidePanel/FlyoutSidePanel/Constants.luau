@@ -1,5 +1,9 @@
-﻿local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
 local FlyoutSidePanelIXP = require(Parent.SharedExperimentDefinition).FlyoutSidePanelIXP
+local FFlagEnableChartsInFlyout = require(Parent.SharedFlags).FFlagEnableChartsInFlyout
 
 return {
 	FLYOUT_SIDE_PANEL_WIDTH = 351,
@@ -14,7 +18,7 @@ return {
 		MyLibrary = {
 			if require(Parent.SharedFlags).FFlagUserLibrary then "UserLibrary" else "Favorites",
 			"ContinuePlaying",
-			if require(Parent.SharedFlags).FFlagEnableChartsInFlyout and FlyoutSidePanelIXP.isChartsInFlyoutEnabled() then "Charts" else nil,
+			if FFlagEnableChartsInFlyout and FlyoutSidePanelIXP.isChartsInFlyoutEnabled() then "Charts" else nil,
 			"Connections", "Communities", "Inventory", "Trades", "Messages", "Blackbird",
 			"Premium", "GiftCards", "Redeem", "Settings", "AdjustScreen", "HelpAndSafety"
 		},

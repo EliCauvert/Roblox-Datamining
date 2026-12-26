@@ -1,4 +1,7 @@
-﻿local GameDetail = script:FindFirstAncestor("GameDetail")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local GameDetail = script:FindFirstAncestor("GameDetail")
 local SetGameDetailsPeekViewStateModule = require(GameDetail.PeekView.SetGameDetailsPeekViewState)
 local UseGameDetailsPeekViewModule = require(GameDetail.PeekView.UseGameDetailsPeekView)
 local Parent = GameDetail.Parent
@@ -45,10 +48,14 @@ return function(p1, p2, ExtraProps, p3)
 		if FFlagSignalsNavP3fGameDetails then
 			if FFlagSignalsNavPendingLock then
 				if AppNavigationRegistry.isNavigationLocked(false) then return end
-			elseif AppNavigationRegistry.get().getIsNavigating() then return end
+			elseif AppNavigationRegistry.get().getIsNavigating() then
+				return
+			end
 		elseif FFlagUseNavigationSelectors then
 			if Selectors.selectNavigationLocked(State) then return end
-		elseif State.Navigation.lockNavigationActions then return end
+		elseif State.Navigation.lockNavigationActions then
+			return
+		end
 		if FFlagEDPTTITrackingEnabled and not FFlagFixSduiEdpTtiColdStart then
 			if FFlagEDPTTIParityDefinitions then
 				EDPTTIManager.restartTracking(EDPTTIConstants.EDP_ENTRY_PATH.GAME_DETAIL_OPEN_GAME_DETAILS)
@@ -56,16 +63,22 @@ return function(p1, p2, ExtraProps, p3)
 				EDPTTIManager.startTracking(EDPTTIConstants.EDP_ENTRY_PATH.GAME_DETAIL_OPEN_GAME_DETAILS)
 			end
 		end
-		local SDUIPEEKVIEW = if FFlagFixSduiEdpTtiPeekCategory then if ResponsiveModule.getIsCompactTouch(DisplayModule.GetDisplayStore(false).getViewportSize(false), (ResponsiveModule.GetInputModeStore(false).getPreferredInputType(false))) then EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_PEEK_VIEW else EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_FULL_PAGE elseif State.DeviceType == DeviceType.Phone then EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_PEEK_VIEW else EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_FULL_PAGE
+		local SduiPeekView = nil
+		if FFlagFixSduiEdpTtiPeekCategory then
+			local ViewportSize = DisplayModule.GetDisplayStore(false).getViewportSize(false)
+			SduiPeekView = if ResponsiveModule.getIsCompactTouch(ViewportSize, (ResponsiveModule.GetInputModeStore(false).getPreferredInputType(false))) then EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_PEEK_VIEW else EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_FULL_PAGE
+		else
+			SduiPeekView = if State.DeviceType == DeviceType.Phone then EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_PEEK_VIEW else EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_FULL_PAGE
+		end
 		local ExperienceDetailsPageTimerModule = if FFlagEDPTTIParityDefinitions then CreateExperienceDetailsPageTimerModule(GetExperienceDetailsPageKeyModule((tostring(p1))), {
 			page = EDPTTIConstants.EDP_ENTRY_PATH.GAME_DETAIL_OPEN_GAME_DETAILS,
-			category = SDUIPEEKVIEW
+			category = SduiPeekView
 		}) else SduiSurfaceLoadTimeTracker.createLoadTimerWithSurfaceLoadTime(GetExperienceDetailsPageKeyModule((tostring(p1))), {
 			manualSurfaceReady = true,
 			eventName = EDPTTIConstants.EDP_TTI_EVENT_NAME,
 			metadata = {
 				page = EDPTTIConstants.EDP_ENTRY_PATH.GAME_DETAIL_OPEN_GAME_DETAILS,
-				category = SDUIPEEKVIEW
+				category = SduiPeekView
 			}
 		})
 		ExtraProps = CryoModule.Dictionary.join(ExtraProps or {}, { pageTimer = ExperienceDetailsPageTimerModule })
@@ -100,8 +113,6 @@ return function(p1, p2, ExtraProps, p3)
 		end
 		if FFlagSignalsNavP3Dispatch then
 			NavigationCommands.down(NavigationCommands.fromLegacyPage(JoinResult), FFlagSignalsNavP2NavigationPrimitives or nil)
-			
-			return
 		else
 			p4:dispatch(NavigateDownFunction(JoinResult, FFlagSignalsNavP2NavigationPrimitives or nil))
 		end

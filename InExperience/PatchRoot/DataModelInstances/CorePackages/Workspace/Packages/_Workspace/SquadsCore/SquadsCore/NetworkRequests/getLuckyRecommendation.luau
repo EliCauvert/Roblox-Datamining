@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local HttpService = game:GetService("HttpService")
 local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local UrlBuilderModule = require(SquadsCore.Parent.UrlBuilder)
 local LoggerModule = require(SquadsCore.Logger)
@@ -41,8 +44,6 @@ return function(PickRequestId, Callback, Callback1)
 			if Recommendation == nil then
 				if Callback1 then
 					Callback1(SquadLuckyRecommendationErrorModule.NoRecommendations)
-					
-					return
 				end
 			elseif Callback then
 				Callback({
@@ -50,8 +51,6 @@ return function(PickRequestId, Callback, Callback1)
 					rootPlaceId = Recommendation.rootPlaceId,
 					universeName = Recommendation.universeName
 				})
-				
-				return
 			end
 		end
 	end)

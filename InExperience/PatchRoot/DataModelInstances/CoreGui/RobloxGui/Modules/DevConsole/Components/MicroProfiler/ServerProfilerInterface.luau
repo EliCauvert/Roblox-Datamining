@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local GameSettings = UserSettings().GameSettings
 local FFlagDevConsoleMicroProfilerImproveWordingModule = require(script.Parent.Flags.FFlagDevConsoleMicroProfilerImproveWording)
 local DevConsoleMicroProfilerFixAutoTextClear = game:DefineFastFlag("DevConsoleMicroProfilerFixAutoTextClear", false)
@@ -70,6 +73,8 @@ function ServerProfilerInteraface.render(p1)
 	local WaitingForRecording = p1.props.waitingForRecording
 	local LastFileOutputLocation = p1.props.lastFileOutputLocation
 	local _ = p1.state.utilTabHeight
+	local FrameRate = p1.state.frameRate
+	local TimeFrame = p1.state.timeFrame
 	local _ = p1.state.clientProfilerEnabled
 	local _UDim2 = UDim2.new(0.8, -ButtonWidth, 0, 30)
 	local _ = UDim2.new(0.6, ButtonWidth, 0, 0)
@@ -110,7 +115,7 @@ function ServerProfilerInteraface.render(p1)
 		FPSTextBox = RoactModule.createElement("TextBox", {
 			Size = _UDim2,
 			Position = UDim2.new(0.09999999999999998, ButtonWidth, 0, 37.5),
-			Text = p1.state.frameRate,
+			Text = FrameRate,
 			Font = MainWindow,
 			TextSize = ButtonTextSize,
 			TextColor3 = ConstantsModule.Color.Text,
@@ -135,7 +140,7 @@ function ServerProfilerInteraface.render(p1)
 		TimeFrameTextBox = RoactModule.createElement("TextBox", {
 			Size = _UDim2,
 			Position = UDim2.new(0.09999999999999998, ButtonWidth, 0, 67.5),
-			Text = p1.state.timeFrame,
+			Text = TimeFrame,
 			Font = MainWindow,
 			TextSize = ButtonTextSize,
 			TextColor3 = ConstantsModule.Color.Text,

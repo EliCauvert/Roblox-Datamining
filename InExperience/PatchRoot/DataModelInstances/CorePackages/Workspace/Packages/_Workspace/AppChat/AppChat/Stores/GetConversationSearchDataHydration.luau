@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
@@ -13,95 +16,89 @@ local SearchIntroducedConversationIdsModule = require(AppChat.Stores.searchIntro
 local CreateDataCacheFunction = DataHydrationModule.createDataCache
 local CreateDataResolverFunction = DataHydrationModule.createDataResolver
 
-local function _(p1): boolean
-	return p1 == nil or p1 == ""
+local function isEmptyQuery(Query): boolean --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
+	return Query == nil or Query == ""
 end
 
-local _ = function(p1, p2): string
-	return `{p1}\0{if p2 == nil or p2 == "" then "__initial__" else p2}`
+local function getPageId(Query, Cursor): string --[[ Line: 47 | Recovered 1 call inlined by the compiler ]]
+	return `{Query}\0{if Cursor == nil or Cursor == "" then "__initial__" else Cursor}`
 end
 
-local _ = function(p3, p4): boolean
+local function supersedesStoredFriendPlaceholder(p1, p2): boolean
 	-- upvalues: ConversationChannelsModule (copy)
-	return p4.source == ConversationChannelsModule.Source.Channels and p4.type == ConversationChannelsModule.Type.OneToOne and p4.participant_user_ids ~= nil and p3.getConversation(ConversationChannelsModule.getFriendConversationId(p4.participant_user_ids), false) ~= nil
+	return p2.source == ConversationChannelsModule.Source.Channels and p2.type == ConversationChannelsModule.Type.OneToOne and p2.participant_user_ids ~= nil and p1.getConversation(ConversationChannelsModule.getFriendConversationId(p2.participant_user_ids), false) ~= nil
 end
 
-local function collectSearchOnlyIds(p3, p4)
+local function collectSearchOnlyIds(p1, p2)
 	-- upvalues: ConversationChannelsModule (copy), SearchIntroducedConversationIdsModule (copy)
 	local ConversationIds = {}
 	
-	if p4 == nil or p4.conversations == nil then
+	if p2 == nil or p2.conversations == nil then
 		return ConversationIds
 	end
-	for _, conversation in p4.conversations do
-		local HasConversation: boolean = conversation == nil or conversation.status == "failed"
-		local ConversationId = nil
-		
-		if not HasConversation then
-			ConversationId = ConversationChannelsModule.getConversationId(conversation)
-			HasConversation = conversation.source == ConversationChannelsModule.Source.Channels and conversation.type == ConversationChannelsModule.Type.OneToOne and conversation.participant_user_ids ~= nil and p3.getConversation(ConversationChannelsModule.getFriendConversationId(conversation.participant_user_ids), false) ~= nil or p3.getConversation(ConversationId, false) ~= nil and not SearchIntroducedConversationIdsModule.has(ConversationId)
-		end
-		if not HasConversation then
-			table.insert(ConversationIds, ConversationId)
+	for _, Conversation in p2.conversations do
+		if Conversation ~= nil and Conversation.status ~= "failed" then
+			local ConversationId = ConversationChannelsModule.getConversationId(Conversation)
+			
+			if (Conversation.source ~= ConversationChannelsModule.Source.Channels or Conversation.type ~= ConversationChannelsModule.Type.OneToOne or Conversation.participant_user_ids == nil or p1.getConversation(ConversationChannelsModule.getFriendConversationId(Conversation.participant_user_ids), false) == nil) and (p1.getConversation(ConversationId, false) == nil or SearchIntroducedConversationIdsModule.has(ConversationId)) then
+				table.insert(ConversationIds, ConversationId)
+			end
 		end
 	end
 	return ConversationIds
 end
 
-local function getOrderedMatchedIds(p5)
+local function getOrderedMatchedIds(p3)
 	-- upvalues: ConversationChannelsModule (copy)
 	local ConversationIds = {}
 	
-	if p5 == nil or p5.conversations == nil then
+	if p3 == nil or p3.conversations == nil then
 		return ConversationIds
 	end
-	local t = {}
+	local T = {}
 	
-	for _, conversation in p5.conversations do
-		local v1 = conversation == nil or conversation.status == "failed"
-		local ConversationId = nil
-		
-		if not v1 then
-			ConversationId = ConversationChannelsModule.getConversationId(conversation)
-			v1 = t[ConversationId]
-		end
-		if not v1 then
-			t[ConversationId] = true
-			table.insert(ConversationIds, ConversationId)
+	for _, Conversation in p3.conversations do
+		if Conversation ~= nil and Conversation.status ~= "failed" then
+			local ConversationId = ConversationChannelsModule.getConversationId(Conversation)
+			
+			if not T[ConversationId] then
+				T[ConversationId] = true
+				table.insert(ConversationIds, ConversationId)
+			end
 		end
 	end
 	return ConversationIds
 end
 
 return SignalsModule.createComputed(function()
-	-- upvalues: CreateDataCacheFunction (copy), GetConversationStoreModule (copy), SignalsModule (copy), CreateDataResolverFunction (copy), NewResult (copy), AppChatNetworkingModule (copy), GetResponseBodyModule (copy), collectSearchOnlyIds (copy), SignalsExperimentalModule (copy), IngestConversationListPageModule (copy), SearchIntroducedConversationIdsModule (copy), getOrderedMatchedIds (copy)
+	-- upvalues: CreateDataCacheFunction (copy), GetConversationStoreModule (copy), SignalsModule (copy), CreateDataResolverFunction (copy), NewResult (copy), AppChatNetworkingModule (copy), GetResponseBodyModule (copy), collectSearchOnlyIds (copy), SignalsExperimentalModule (copy), IngestConversationListPageModule (copy), SearchIntroducedConversationIdsModule (copy), getOrderedMatchedIds (copy), isEmptyQuery (copy), getPageId (copy)
 	local DataCache = CreateDataCacheFunction(30)
 	local ConversationStoreModule = GetConversationStoreModule(false)
-	local t = {}
+	local T = {}
 	local Count = 0
 	local Signal, Signal2 = SignalsModule.createSignal(0)
-	local t1 = {}
+	local T1 = {}
 	local Callback = nil
 	local DataResolver = CreateDataResolverFunction({
 		supportsMultiGet = false,
 		queueProcessDelaySec = 0,
 		replaceItems = true,
 		cache = DataCache,
-		logError = function(p6)
+		logError = function(p4)
 			-- upvalues: NewResult (upval)
-			NewResult:warning(`Failed to fetch AppChat conversation search page: {tostring(p6)}`)
+			NewResult:warning(`Failed to fetch AppChat conversation search page: {tostring(p4)}`)
 		end,
 		fetchFn = function(Key)
-			-- upvalues: t (ref), Count (ref), t1 (ref), Signal (copy), AppChatNetworkingModule (upval), GetResponseBodyModule (upval), collectSearchOnlyIds (upval), ConversationStoreModule (copy), SignalsExperimentalModule (upval), IngestConversationListPageModule (upval), SearchIntroducedConversationIdsModule (upval), getOrderedMatchedIds (upval), Callback (ref)
-			local Entry = t[Key]
+			-- upvalues: T (ref), Count (ref), T1 (ref), Signal (copy), AppChatNetworkingModule (upval), GetResponseBodyModule (upval), collectSearchOnlyIds (upval), ConversationStoreModule (copy), SignalsExperimentalModule (upval), IngestConversationListPageModule (upval), SearchIntroducedConversationIdsModule (upval), getOrderedMatchedIds (upval), Callback (ref)
+			local Entry = T[Key]
 			local Query = if Entry == nil then "" else Entry.query
 			local Cursor = if Entry == nil then nil else Entry.cursor
 			local Placement = if Entry == nil then nil else Entry.placement
 			local Count1 = Count
-			t1[Key] = Signal(false)
+			T1[Key] = Signal(false)
 			
 			return AppChatNetworkingModule.http.SearchConversations(nil, Query, Cursor, nil, Placement):andThen(function(Result)
-				-- upvalues: Count1 (copy), Count (upval), GetResponseBodyModule (upval), collectSearchOnlyIds (upval), ConversationStoreModule (upval), SignalsExperimentalModule (upval), IngestConversationListPageModule (upval), SearchIntroducedConversationIdsModule (upval), getOrderedMatchedIds (upval), t1 (upval), Key (copy), Signal (upval), Callback (upval), Query (copy), Cursor (copy), Placement (copy)
+				-- upvalues: Count1 (copy), Count (upval), GetResponseBodyModule (upval), collectSearchOnlyIds (upval), ConversationStoreModule (upval), SignalsExperimentalModule (upval), IngestConversationListPageModule (upval), SearchIntroducedConversationIdsModule (upval), getOrderedMatchedIds (upval), T1 (upval), Key (copy), Signal (upval), Callback (upval), Query (copy), Cursor (copy), Placement (copy)
 				if Count1 ~= Count then
 					return { nextCursor = nil, matchedConversationIds = {} }
 				end
@@ -111,14 +108,14 @@ return SignalsModule.createComputed(function()
 					-- upvalues: IngestConversationListPageModule (upval), ConversationStoreModule (upval), ResponseBodyModule (copy), CollectSearchOnlyIdsResult (copy), SearchIntroducedConversationIdsModule (upval)
 					IngestConversationListPageModule.ingestConversationResponses(ConversationStoreModule, ResponseBodyModule)
 					
-					for _, value in CollectSearchOnlyIdsResult do
-						SearchIntroducedConversationIdsModule.add(value)
+					for _, Value in CollectSearchOnlyIdsResult do
+						SearchIntroducedConversationIdsModule.add(Value)
 					end
 				end)
 				local OrderedMatchedIds = getOrderedMatchedIds(ResponseBodyModule)
 				local NextCursor = if ResponseBodyModule == nil then nil else ResponseBodyModule.next_cursor
 				
-				if t1[Key] ~= Signal(false) then
+				if T1[Key] ~= Signal(false) then
 					task.defer(function()
 						-- upvalues: Count1 (upval), Count (upval), Callback (upval), Query (upval), Cursor (upval), Placement (upval)
 						if Count1 == Count then
@@ -135,16 +132,16 @@ return SignalsModule.createComputed(function()
 	})
 	
 	Callback = function(Query, Cursor, Placement)
-		-- upvalues: t (ref), DataResolver (copy), t1 (ref), Signal (copy)
-		if Query == nil or Query == "" then
+		-- upvalues: T (ref), DataResolver (copy), T1 (ref), Signal (copy), isEmptyQuery (upval), getPageId (upval)
+		if isEmptyQuery(Query) then
 			return nil
 		else
-			local Text: string = `{Query}\0{if Cursor == nil or Cursor == "" then "__initial__" else Cursor}`
-			t[Text] = { query = Query, cursor = Cursor, placement = Placement }
+			local PageId: string = getPageId(Query, Cursor)
+			T[PageId] = { query = Query, cursor = Cursor, placement = Placement }
 			
-			return DataResolver.getAndFetchItem(Text, function(): boolean
-				-- upvalues: t1 (upval), Text (copy), Signal (upval)
-				return t1[Text] ~= Signal(false)
+			return DataResolver.getAndFetchItem(PageId, function(): boolean
+				-- upvalues: T1 (upval), PageId (copy), Signal (upval)
+				return T1[PageId] ~= Signal(false)
 			end)
 		end
 	end
@@ -155,10 +152,10 @@ return SignalsModule.createComputed(function()
 	end
 	
 	ConversationStoreModule.addClearListener(function()
-		-- upvalues: Count (ref), t (ref), t1 (ref), SearchIntroducedConversationIdsModule (upval), DataResolver (copy)
+		-- upvalues: Count (ref), T (ref), T1 (ref), SearchIntroducedConversationIdsModule (upval), DataResolver (copy)
 		Count += 1
-		t = {}
-		t1 = {}
+		T = {}
+		T1 = {}
 		SearchIntroducedConversationIdsModule.clear()
 		DataResolver.clear()
 	end)

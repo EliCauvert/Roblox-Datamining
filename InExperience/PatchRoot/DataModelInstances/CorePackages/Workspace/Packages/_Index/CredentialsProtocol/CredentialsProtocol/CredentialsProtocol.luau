@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.1ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script.Parent.Parent
 local MessageBus = require(Parent.MessageBus).MessageBus
 local TModule = require(Parent.t)
@@ -9,7 +12,7 @@ local FFlagLuaAppNormalizeUnifiedPasskeyResponseModule = require(script.Parent.F
 local FFlagCacheCredentialsProtocolIsAvailableModule = require(script.Parent.Flags.FFlagCacheCredentialsProtocolIsAvailable)
 local CredentialsTypes = require(script.Parent.Constants).CredentialsTypes
 
-local function _(p1): boolean
+local function isNativeIsAvailableReply(p1): boolean
 	return p1.isAvailable ~= nil or (p1.FIDO2 ~= nil or (p1.password ~= nil or p1.iosKeychainPassword ~= nil)) or p1.keystore ~= nil
 end
 
@@ -26,7 +29,7 @@ local StrictInterfaceResult = TModule.strictInterface({
 	}),
 	deviceBoundOnly = TModule.optional(TModule.boolean)
 })
-local config = {
+local Map = {
 	[CredentialsTypes.FIDO2] = TModule.strictInterface({
 		credentialType = TModule.string,
 		parameters = StrictInterfaceResult
@@ -69,7 +72,7 @@ local StrictInterfaceResult11 = TModule.strictInterface({
 		errorMsg = TModule.optional(TModule.string)
 	}))
 })
-local config1 = {
+local Map1 = {
 	[CredentialsTypes.FIDO2] = StrictInterfaceResult1,
 	[CredentialsTypes.all] = if FFlagLuaAppNormalizeUnifiedPasskeyResponseModule then TModule.union(StrictInterfaceResult11, StrictInterfaceResult1) else StrictInterfaceResult11,
 	[CredentialsTypes.iosKeychainPassword] = TModule.array(TModule.strictInterface({
@@ -89,7 +92,7 @@ local config1 = {
 		errorMsg = TModule.optional(TModule.string)
 	}))
 }
-local config2 = {
+local Map2 = {
 	[CredentialsTypes.FIDO2] = TModule.strictInterface({
 		credentialType = TModule.string,
 		parameters = TModule.interface({
@@ -138,7 +141,7 @@ local config2 = {
 		})
 	})
 }
-local config3 = {
+local Map3 = {
 	[CredentialsTypes.FIDO2] = TModule.strictInterface({
 		id = TModule.optional(TModule.string),
 		rawId = TModule.optional(TModule.string),
@@ -165,42 +168,42 @@ local config3 = {
 		errorMsg = TModule.optional(TModule.string)
 	})
 }
-local CredentialsProtocolModule = {
+local Module = {
 	CredentialsTypes = CredentialsTypes,
 	GET_CREDENTIALS_REQUEST_DESCRIPTOR = {
 		[CredentialsTypes.FIDO2] = {
 			mid = MessageBus.getMessageId("Credentials", "getCredentialsRequest"),
-			validateParams = config[CredentialsTypes.FIDO2]
+			validateParams = Map[CredentialsTypes.FIDO2]
 		},
 		[CredentialsTypes.all] = {
 			mid = MessageBus.getMessageId("Credentials", "getCredentialsRequest"),
-			validateParams = config[CredentialsTypes.all]
+			validateParams = Map[CredentialsTypes.all]
 		},
 		[CredentialsTypes.iosKeychainPassword] = {
 			mid = MessageBus.getMessageId("Credentials", "getCredentialsRequest"),
-			validateParams = config[CredentialsTypes.iosKeychainPassword]
+			validateParams = Map[CredentialsTypes.iosKeychainPassword]
 		},
 		[CredentialsTypes.keystore] = {
 			mid = MessageBus.getMessageId("Credentials", "getCredentialsRequest"),
-			validateParams = config[CredentialsTypes.keystore]
+			validateParams = Map[CredentialsTypes.keystore]
 		}
 	},
 	GET_CREDENTIALS_RESPONSE_DESCRIPTOR = {
 		[CredentialsTypes.FIDO2] = {
 			mid = MessageBus.getMessageId("Credentials", "getCredentialsResponse"),
-			validateParams = config1[CredentialsTypes.FIDO2]
+			validateParams = Map1[CredentialsTypes.FIDO2]
 		},
 		[CredentialsTypes.all] = {
 			mid = MessageBus.getMessageId("Credentials", "getCredentialsResponse"),
-			validateParams = config1[CredentialsTypes.all]
+			validateParams = Map1[CredentialsTypes.all]
 		},
 		[CredentialsTypes.iosKeychainPassword] = {
 			mid = MessageBus.getMessageId("Credentials", "getCredentialsResponse"),
-			validateParams = config1[CredentialsTypes.iosKeychainPassword]
+			validateParams = Map1[CredentialsTypes.iosKeychainPassword]
 		},
 		[CredentialsTypes.keystore] = {
 			mid = MessageBus.getMessageId("Credentials", "getCredentialsResponse"),
-			validateParams = config1[CredentialsTypes.keystore]
+			validateParams = Map1[CredentialsTypes.keystore]
 		}
 	},
 	DELETE_IOS_KEYCHAIN_CREDENTIALS_REQUEST_DESCRIPTOR = {
@@ -251,37 +254,37 @@ local CredentialsProtocolModule = {
 	REGISTER_CREDENTIALS_REQUEST_DESCRIPTOR = {
 		[CredentialsTypes.FIDO2] = {
 			mid = MessageBus.getMessageId("Credentials", "registerCredentialsRequest"),
-			validateParams = config2[CredentialsTypes.FIDO2]
+			validateParams = Map2[CredentialsTypes.FIDO2]
 		},
 		[CredentialsTypes.password] = {
 			mid = MessageBus.getMessageId("Credentials", "registerCredentialsRequest"),
-			validateParams = config2[CredentialsTypes.password]
+			validateParams = Map2[CredentialsTypes.password]
 		},
 		[CredentialsTypes.iosKeychainPassword] = {
 			mid = MessageBus.getMessageId("Credentials", "registerCredentialsRequest"),
-			validateParams = config2[CredentialsTypes.iosKeychainPassword]
+			validateParams = Map2[CredentialsTypes.iosKeychainPassword]
 		},
 		[CredentialsTypes.keystore] = {
 			mid = MessageBus.getMessageId("Credentials", "registerCredentialsRequest"),
-			validateParams = config2[CredentialsTypes.keystore]
+			validateParams = Map2[CredentialsTypes.keystore]
 		}
 	},
 	REGISTER_CREDENTIALS_RESPONSE_DESCRIPTOR = {
 		[CredentialsTypes.FIDO2] = {
 			mid = MessageBus.getMessageId("Credentials", "registerCredentialsResponse"),
-			validateParams = config3[CredentialsTypes.FIDO2]
+			validateParams = Map3[CredentialsTypes.FIDO2]
 		},
 		[CredentialsTypes.password] = {
 			mid = MessageBus.getMessageId("Credentials", "registerCredentialsResponse"),
-			validateParams = config3[CredentialsTypes.password]
+			validateParams = Map3[CredentialsTypes.password]
 		},
 		[CredentialsTypes.iosKeychainPassword] = {
 			mid = MessageBus.getMessageId("Credentials", "registerCredentialsResponse"),
-			validateParams = config3[CredentialsTypes.iosKeychainPassword]
+			validateParams = Map3[CredentialsTypes.iosKeychainPassword]
 		},
 		[CredentialsTypes.keystore] = {
 			mid = MessageBus.getMessageId("Credentials", "registerCredentialsResponse"),
-			validateParams = config3[CredentialsTypes.keystore]
+			validateParams = Map3[CredentialsTypes.keystore]
 		}
 	},
 	IS_AVAILABLE_REQUEST_DESCRIPTOR = {
@@ -307,20 +310,20 @@ local CredentialsProtocolModule = {
 		})
 	}
 }
-CredentialsProtocolModule.__index = CredentialsProtocolModule
+Module.__index = Module
 
-function CredentialsProtocolModule.new()
-	-- upvalues: MessageBus (copy), CredentialsProtocolModule (copy)
+function Module.new()
+	-- upvalues: MessageBus (copy), Module (copy)
 	return (setmetatable({
 		getCredentialsRequestInFlight = false,
 		registerCredentialsRequestInFlight = false,
 		deleteIosKeychainCredentialsRequestInFlight = false,
 		deleteKeystoreCredentialsRequestInFlight = false,
 		subscriber = MessageBus.Subscriber.new()
-	}, CredentialsProtocolModule))
+	}, Module))
 end
 
-function CredentialsProtocolModule:getCredentials(All, Input, p1)
+function Module:getCredentials(All, Input, p1)
 	-- upvalues: PromiseModule (copy), FFlagLuaAppNormalizeUnifiedPasskeyResponseModule (copy), CredentialsTypes (copy), NormalizeUnifiedGetCredentialsResponseModule (copy), HttpService (copy), MessageBus (copy)
 	if self.getCredentialsRequestInFlight then
 		return PromiseModule.reject()
@@ -357,7 +360,7 @@ function CredentialsProtocolModule:getCredentials(All, Input, p1)
 	end
 end
 
-function CredentialsProtocolModule:registerCredentials(CredentialType, Input, p1)
+function Module:registerCredentials(CredentialType, Input, p1)
 	-- upvalues: PromiseModule (copy), HttpService (copy), MessageBus (copy)
 	if self.registerCredentialsRequestInFlight then
 		return PromiseModule.reject()
@@ -388,7 +391,7 @@ function CredentialsProtocolModule:registerCredentials(CredentialType, Input, p1
 	end
 end
 
-function CredentialsProtocolModule:deleteAllCredentialsFromiOSKeychain(CredentialType, Input, p1)
+function Module:deleteAllCredentialsFromiOSKeychain(CredentialType, Input, p1)
 	-- upvalues: PromiseModule (copy), HttpService (copy), MessageBus (copy)
 	if self.deleteIosKeychainCredentialsRequestInFlight then
 		return PromiseModule.reject()
@@ -419,7 +422,7 @@ function CredentialsProtocolModule:deleteAllCredentialsFromiOSKeychain(Credentia
 	end
 end
 
-function CredentialsProtocolModule:deleteAllCredentialsFromKeystore(CredentialType, Input, p1)
+function Module:deleteAllCredentialsFromKeystore(CredentialType, Input, p1)
 	-- upvalues: PromiseModule (copy), HttpService (copy), MessageBus (copy)
 	if self.deleteKeystoreCredentialsRequestInFlight then
 		return PromiseModule.reject()
@@ -450,7 +453,7 @@ function CredentialsProtocolModule:deleteAllCredentialsFromKeystore(CredentialTy
 	end
 end
 
-function CredentialsProtocolModule:sendIsAvailableRequest(CredentialType, p1)
+function Module:sendIsAvailableRequest(CredentialType, p1)
 	-- upvalues: PromiseModule (copy), MessageBus (copy)
 	local RaceResult = PromiseModule.race({
 		PromiseModule.new(function(Callback, _)
@@ -473,7 +476,7 @@ function CredentialsProtocolModule:sendIsAvailableRequest(CredentialType, p1)
 	return RaceResult
 end
 
-function CredentialsProtocolModule:isAvailable(CredentialType, p1)
+function Module:isAvailable(CredentialType, p1)
 	-- upvalues: FFlagCacheCredentialsProtocolIsAvailableModule (copy), PromiseModule (copy)
 	if not FFlagCacheCredentialsProtocolIsAvailableModule then
 		return self:sendIsAvailableRequest(CredentialType, p1)
@@ -505,6 +508,6 @@ function CredentialsProtocolModule:isAvailable(CredentialType, p1)
 	end
 end
 
-CredentialsProtocolModule.default = CredentialsProtocolModule.new()
+Module.default = Module.new()
 
-return CredentialsProtocolModule
+return Module

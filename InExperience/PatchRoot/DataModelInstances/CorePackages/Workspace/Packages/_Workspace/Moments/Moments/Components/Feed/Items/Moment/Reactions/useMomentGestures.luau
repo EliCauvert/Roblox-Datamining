@@ -1,17 +1,20 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.3ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(Parent.React)
 local UseEventConnectionFunction = require(Parent.ReactUtils).useEventConnection
 
-local function _(Input): boolean
+local function isActivationInput(Input): boolean
 	return Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch
 end
 
-local _ = function(p1, p2, p3): boolean
-	return (p1 - p2).Magnitude <= p3
+local function withinDistance(Current, Current1, MovementThreshold): boolean --[[ Line: 77 | Recovered 4 calls inlined by the compiler ]]
+	return (Current - Current1).Magnitude <= MovementThreshold
 end
 
-local _ = function(Frame: Frame, Vector): boolean
+local function containsPoint(Frame: Frame, Vector): boolean --[[ Line: 81 | Recovered 1 call inlined by the compiler ]]
 	local AbsolutePosition = Frame.AbsolutePosition
 	local NewAbsolutePosition = AbsolutePosition + Frame.AbsoluteSize
 	
@@ -19,7 +22,7 @@ local _ = function(Frame: Frame, Vector): boolean
 end
 
 return function(p1, Current, p2, p3)
-	-- upvalues: ReactModule (copy), UserInputService (copy), UseEventConnectionFunction (copy)
+	-- upvalues: ReactModule (copy), UserInputService (copy), UseEventConnectionFunction (copy), withinDistance (copy), containsPoint (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(Current)
 	UseRefResult1.current = Current
@@ -71,7 +74,7 @@ return function(p1, Current, p2, p3)
 		end
 	end, {})
 	local UseResult2 = ReactModule.useCallback(function(Input)
-		-- upvalues: p1 (copy), UseRefResult7 (copy), UseRefResult8 (copy), UseRefResult11 (copy), UseRefResult12 (copy), Callback (copy), UseRefResult10 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult4 (copy), UseRefResult6 (copy), UseRefResult5 (copy), UseResult (copy), UseRefResult9 (copy), UseRefResult1 (copy), LongPressThreshold (copy)
+		-- upvalues: p1 (copy), UseRefResult7 (copy), UseRefResult8 (copy), UseRefResult11 (copy), UseRefResult12 (copy), Callback (copy), UseRefResult10 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult4 (copy), UseRefResult6 (copy), UseRefResult5 (copy), UseResult (copy), UseRefResult9 (copy), UseRefResult1 (copy), LongPressThreshold (copy), withinDistance (upval)
 		if not p1 or Input.UserInputType ~= Enum.UserInputType.MouseButton1 and Input.UserInputType ~= Enum.UserInputType.Touch then return end
 		UseRefResult7.current = Input
 		UseRefResult8.current = false
@@ -80,9 +83,9 @@ return function(p1, Current, p2, p3)
 		local CallbackResult = Callback()
 		local _Vector2 = Vector2.new(Input.Position.X, Input.Position.Y)
 		UseRefResult10.current = _Vector2
-		local IsMagnitudeBelow = (_Vector2 - UseRefResult3.current).Magnitude <= 50
+		local WithinDistanceResult: boolean = withinDistance(_Vector2, UseRefResult3.current, 50)
 		
-		if CallbackResult - UseRefResult2.current <= 0.25 and IsMagnitudeBelow then
+		if CallbackResult - UseRefResult2.current <= 0.25 and WithinDistanceResult then
 			UseRefResult4.current += 1
 		else
 			UseRefResult4.current = 1
@@ -119,7 +122,7 @@ return function(p1, Current, p2, p3)
 		end)
 	end, { p1, Callback, LongPressThreshold, UseResult })
 	local UseResult3 = ReactModule.useCallback(function(Input)
-		-- upvalues: UseRefResult7 (copy), UseRefResult10 (copy), ScrollingFrameRef (copy), IsCancelOnUserScroll (copy), UserInputService (upval), UseRefResult5 (copy), UseRefResult1 (copy), UseRefResult12 (copy), UseRefResult4 (copy), UseRefResult6 (copy), UseResult1 (copy), p1 (copy), UseRefResult11 (copy), MovementThreshold (copy), UseResult (copy)
+		-- upvalues: UseRefResult7 (copy), UseRefResult10 (copy), ScrollingFrameRef (copy), IsCancelOnUserScroll (copy), UserInputService (upval), UseRefResult5 (copy), UseRefResult1 (copy), UseRefResult12 (copy), UseRefResult4 (copy), UseRefResult6 (copy), UseResult1 (copy), p1 (copy), UseRefResult11 (copy), MovementThreshold (copy), UseResult (copy), containsPoint (upval), withinDistance (upval)
 		local Current = UseRefResult7.current
 		local Current1 = UseRefResult10.current
 		local Current2 = if ScrollingFrameRef == nil then nil else ScrollingFrameRef.current
@@ -129,18 +132,16 @@ return function(p1, Current, p2, p3)
 			local _Vector2 = Vector2.new(Input.Position.X, Input.Position.Y)
 			local IsInputMatch: boolean = UserInputType == Enum.UserInputType.Touch and Input == Current
 			local IsUserInputTypeMatch: boolean = UserInputType == Enum.UserInputType.MouseMovement and (Current ~= nil and Current.UserInputType == Enum.UserInputType.MouseButton1)
-			local Inverted: boolean = Current ~= nil and (Current1 ~= nil and (if IsInputMatch then not ((_Vector2 - Current1).Magnitude <= 2) else IsUserInputTypeMatch and not ((_Vector2 - Current1).Magnitude <= 2)))
-			local IsYBelow = false
+			local Inverted: boolean = Current ~= nil and (Current1 ~= nil and (if IsInputMatch then not withinDistance(_Vector2, Current1, 2) else IsUserInputTypeMatch and not withinDistance(_Vector2, Current1, 2)))
+			local Enabled = false
 			
 			if UserInputType == Enum.UserInputType.MouseWheel then
 				local MouseLocation = UserInputService:GetMouseLocation()
-				local AbsolutePosition = Current2.AbsolutePosition
-				local NewAbsolutePosition = AbsolutePosition + Current2.AbsoluteSize
-				IsYBelow = AbsolutePosition.X <= MouseLocation.X and (MouseLocation.X <= NewAbsolutePosition.X and AbsolutePosition.Y <= MouseLocation.Y) and MouseLocation.Y <= NewAbsolutePosition.Y
+				Enabled = containsPoint(Current2, MouseLocation)
 			end
 			local HasOnLongPress: boolean = UseRefResult5.current ~= nil and UseRefResult1.current.onLongPress ~= nil
 			
-			if Inverted and HasOnLongPress and (_Vector2 - Current1).Magnitude <= 10 then
+			if Inverted and HasOnLongPress and withinDistance(_Vector2, Current1, 10) then
 				UseRefResult12.current = true
 				UseRefResult4.current = 0
 				
@@ -148,7 +149,7 @@ return function(p1, Current, p2, p3)
 					task.cancel(UseRefResult6.current)
 					UseRefResult6.current = nil
 				end
-			elseif Inverted or IsYBelow then
+			elseif Inverted or Enabled then
 				UseResult1()
 				
 				return
@@ -156,7 +157,7 @@ return function(p1, Current, p2, p3)
 		end
 		if not p1 or Current == nil then return end
 		if Input.UserInputType == Enum.UserInputType.Touch and Input ~= Current then return end
-		if Current1 ~= nil and not UseRefResult11.current and MovementThreshold < (Vector2.new(Input.Position.X, Input.Position.Y) - Current1).Magnitude then
+		if not (Current1 == nil or UseRefResult11.current or withinDistance(Vector2.new(Input.Position.X, Input.Position.Y), Current1, MovementThreshold)) then
 			UseRefResult11.current = true
 			
 			if UseRefResult5.current then
@@ -197,8 +198,6 @@ return function(p1, Current, p2, p3)
 			
 			if OnDoubleTapFunction then
 				OnDoubleTapFunction(UseRefResult3.current)
-				
-				return
 			end
 		else
 			if UseRefResult6.current then

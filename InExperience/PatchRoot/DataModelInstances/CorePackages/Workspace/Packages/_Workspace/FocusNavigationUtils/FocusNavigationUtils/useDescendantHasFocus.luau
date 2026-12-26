@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local GuiService = game:GetService("GuiService")
 local ReactModule = require(script:FindFirstAncestor("FocusNavigationUtils").Parent.React)
 local IsFocusInContainerModule = require(script.Parent.isFocusInContainer)
 

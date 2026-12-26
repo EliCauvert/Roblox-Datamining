@@ -1,12 +1,16 @@
-﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local ReactModule = require(VirtualEvents.Parent.React)
+local FoundationModule = require(VirtualEvents.Parent.Foundation)
 local _ = require(VirtualEvents.Parent.GraphQLServer)
 local UseScreenSizeFunction = require(VirtualEvents.Parent.RobloxAppHooks).useScreenSize
 local EventDetailsBodyModule = require(VirtualEvents.Components.EventDetailsBody)
 local EventActionBarModule = require(VirtualEvents.Components.EventActionBar)
 local _ = require(VirtualEvents.Parent.VirtualEventsState)
 local ConstantsModule = require(VirtualEvents.constants)
-local UseTokensFunction = require(VirtualEvents.Parent.Foundation).Hooks.useTokens
+local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(p1)
 	-- upvalues: UseTokensFunction (copy), UseScreenSizeFunction (copy), ReactModule (copy), EventDetailsBodyModule (copy), ConstantsModule (copy), EventActionBarModule (copy)

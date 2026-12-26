@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local _ = require(script.Parent.custom_options)
 local Module = {}
@@ -74,63 +77,63 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v28 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 6 then
 				local VarInt
-				VarInt, v28 = ProtoModule.readVarInt(Buf, v1)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.user_rsvp = VarInt ~= 0
 			elseif Tag == 7 then
-				NewModule.media_asset_id, v28 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.media_asset_id, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 9 then
-				NewModule.rsvp_count, v28 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.rsvp_count, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v28 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v28 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v28 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.title = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v28 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.subtitle = buffer.tostring(Buffer3)
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, v28 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.event_start = buffer.tostring(Buffer4)
 			elseif Tag == 5 then
 				local Buffer5
-				Buffer5, v28 = ProtoModule.readBuffer(Buf, v1)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.event_end = buffer.tostring(Buffer5)
 			elseif Tag == 8 then
 				local Buffer6
-				Buffer6, v28 = ProtoModule.readBuffer(Buf, v1)
+				Buffer6, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.description = buffer.tostring(Buffer6)
 			elseif Tag == 10 then
 				local Buffer7
-				Buffer7, v28 = ProtoModule.readBuffer(Buf, v1)
+				Buffer7, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.place_id = buffer.tostring(Buffer7)
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v28 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v28 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -139,39 +142,39 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.id ~= nil and self.id ~= "" then
-		t.id = self.id
+		T.id = self.id
 	end
 	if self.title ~= nil and self.title ~= "" then
-		t.title = self.title
+		T.title = self.title
 	end
 	if self.subtitle ~= nil and self.subtitle ~= "" then
-		t.subtitle = self.subtitle
+		T.subtitle = self.subtitle
 	end
 	if self.event_start ~= nil and self.event_start ~= "" then
-		t.eventStart = self.event_start
+		T.eventStart = self.event_start
 	end
 	if self.event_end ~= nil and self.event_end ~= "" then
-		t.eventEnd = self.event_end
+		T.eventEnd = self.event_end
 	end
 	if self.user_rsvp then
-		t.userRsvp = self.user_rsvp
+		T.userRsvp = self.user_rsvp
 	end
 	if self.media_asset_id ~= nil and self.media_asset_id ~= 0 then
-		t.mediaAssetId = self.media_asset_id
+		T.mediaAssetId = self.media_asset_id
 	end
 	if self.description ~= nil and self.description ~= "" then
-		t.description = self.description
+		T.description = self.description
 	end
 	if self.rsvp_count ~= nil and self.rsvp_count ~= 0 then
-		t.rsvpCount = self.rsvp_count
+		T.rsvpCount = self.rsvp_count
 	end
 	if self.place_id ~= nil and self.place_id ~= "" then
-		t.placeId = self.place_id
+		T.placeId = self.place_id
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -233,7 +236,7 @@ Module.descriptor = {
 	name = "EventData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.EventData"
 }
-local config = { EventData = Module }
-TypeRegistryModule.default:register(config.EventData)
+local Data = { EventData = Module }
+TypeRegistryModule.default:register(Data.EventData)
 
-return { EventData = config.EventData }
+return { EventData = Data.EventData }

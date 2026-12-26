@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -38,13 +41,14 @@ end
 
 local function PendingOverlay(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ChatAttachmentTileStatusModule (copy), View (copy), ColorModeScope (copy), ColorMode (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy)
+	local UseTokensResult = UseTokensFunction()
 	local UseBindingResult = ReactModule.useBinding(0)
 	local IsStatusMatch = p1.status == ChatAttachmentTileStatusModule.Error
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full radius-medium",
 		ZIndex = 2,
-		backgroundStyle = UseTokensFunction().Color.Common.Scrim,
+		backgroundStyle = UseTokensResult.Color.Common.Scrim,
 		onActivated = if IsStatusMatch then p1.onRetry else nil,
 		testId = `{p1.testId}.Scrim`
 	}, {
@@ -76,7 +80,7 @@ return function(p1)
 	-- upvalues: UseTokensFunction (copy), ChatAttachmentTileStatusModule (copy), ReactModule (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), View (copy), FFlagBuildChatAttachmentTileShiftBackgroundModule (copy), PendingOverlay (copy), ColorModeScope (copy), ColorMode (copy)
 	local UseTokensResult = UseTokensFunction()
 	
-	if p1.aspectRatio <= 0 or p1.aspectRatio >= 1e999 then
+	if not (p1.aspectRatio > 0 and p1.aspectRatio < math.huge) then
 		error(`ChatAttachmentTile needs a positive, finite aspectRatio, got {p1.aspectRatio}`)
 	end
 	local TestId = p1.testId or "ChatAttachmentTile"

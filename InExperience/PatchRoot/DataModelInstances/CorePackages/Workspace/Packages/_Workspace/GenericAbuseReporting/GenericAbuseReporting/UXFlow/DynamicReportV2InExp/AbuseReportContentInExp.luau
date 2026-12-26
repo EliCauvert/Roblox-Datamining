@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -38,16 +41,19 @@ return function(p1)
 		end
 	end, { UseAbuseSheetFlowModuleResult, p1.onResolveError })
 	
-	if UseAbuseSheetFlowModuleResult then
-		local Element = ReactModule.createElement(ArTranslationProvider, {
-			translations = UseAbuseSheetFlowModuleResult.config.translations
-		}, ReactModule.createElement(AbuseReportAnalyticsProvider, { analytics = UseAbuseSheetFlowModuleResult.analytics }, ReactModule.createElement(LayoutSlotsProvider, { slots = InlineSlots }, ReactModule.createElement(OverlaidControlsProvider, { value = p1.shouldUseOverlaidControls }, ReactModule.createElement(LoaderProvider, { open = true, loaders = p1.loaders }, ReactModule.createElement(AbuseReportInlineModule, {
-			abuseReportFlow = UseAbuseSheetFlowModuleResult,
-			shouldUseOverlaidControls = p1.shouldUseOverlaidControls
-		}))))))
-		
-		return if FFlagAbuseReportInExpPlayerListV3 or FFlagAbuseReportVoiceMute then ReactModule.createElement(VoiceSpeakingSignalsModule.VoiceChatServiceManagerContext.Provider, { value = p1.voiceChatServiceManager }, Element) else Element
-	else
+	if not UseAbuseSheetFlowModuleResult then
 		return nil
+	end
+	local Element = ReactModule.createElement(ArTranslationProvider, {
+		translations = UseAbuseSheetFlowModuleResult.config.translations
+	}, ReactModule.createElement(AbuseReportAnalyticsProvider, { analytics = UseAbuseSheetFlowModuleResult.analytics }, ReactModule.createElement(LayoutSlotsProvider, { slots = InlineSlots }, ReactModule.createElement(OverlaidControlsProvider, { value = p1.shouldUseOverlaidControls }, ReactModule.createElement(LoaderProvider, { open = true, loaders = p1.loaders }, ReactModule.createElement(AbuseReportInlineModule, {
+		abuseReportFlow = UseAbuseSheetFlowModuleResult,
+		shouldUseOverlaidControls = p1.shouldUseOverlaidControls
+	}))))))
+	
+	if FFlagAbuseReportInExpPlayerListV3 or FFlagAbuseReportVoiceMute then
+		return ReactModule.createElement(VoiceSpeakingSignalsModule.VoiceChatServiceManagerContext.Provider, { value = p1.voiceChatServiceManager }, Element)
+	else
+		return Element
 	end
 end

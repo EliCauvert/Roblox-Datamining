@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local CryoModule = require(ProfilePlatform.Parent.Cryo)
 local _ = require(ProfilePlatform.Common.Enums)
 local _ = require(ProfilePlatform.Common.Types)
@@ -11,9 +14,9 @@ return function(p1, p2, p3)
 	local ComponentOrdering = if FFlagProfilePlatformEnableLazyLoadingComponentsModule and p2.onlyEssentialComponents then DeepValueModule.componentOrdering or p2.componentOrdering else p2.componentOrdering or DeepValueModule.componentOrdering
 	local Components = DeepValueModule.components or {}
 	local Nones = {}
-	local P2 = p3 or {}
-	for _, value in P2 do
-		Nones[value] = CryoModule.None
+	
+	for _, Value in p3 or {} do
+		Nones[Value] = CryoModule.None
 	end
 	return CryoModule.Dictionary.join(p1, {
 		[p2.profileId] = {

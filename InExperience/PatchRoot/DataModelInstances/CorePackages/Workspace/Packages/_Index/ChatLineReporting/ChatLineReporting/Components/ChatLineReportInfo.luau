@@ -1,4 +1,7 @@
-﻿local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
 local Parent = ChatLineReporting.Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
@@ -8,7 +11,7 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local View = FoundationModule.View
 local ConstantsModule = require(ChatLineReporting.Common.Constants)
-local config = {
+local Config = {
 	stiffness = 400,
 	damping = 40,
 	mass = 1,
@@ -17,7 +20,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), ReactOtterModule (copy), config (copy), View (copy), NormalizeFontFaceFunction (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), ReactOtterModule (copy), Config (copy), View (copy), NormalizeFontFaceFunction (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseLocalizationResult = UseLocalizationFunction(ConstantsModule.ChatLineLocalizationKeys)
@@ -31,8 +34,8 @@ return function(p1)
 		return if UseStateResult then 0 else 1
 	end, { UseStateResult })
 	ReactModule.useEffect(function()
-		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseMemoResult (copy), config (upval)
-		UseAnimatedBindingResult2(ReactOtterModule.spring(UseMemoResult, config))
+		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseMemoResult (copy), Config (upval)
+		UseAnimatedBindingResult2(ReactOtterModule.spring(UseMemoResult, Config))
 	end, { UseMemoResult })
 	
 	return ReactModule.createElement("TextButton", {
@@ -49,8 +52,8 @@ return function(p1)
 			-- upvalues: UseStateResult2 (copy)
 			UseStateResult2(false)
 		end,
-		ZIndex = UseAnimatedBindingResult:map(function(p2: number): number
-			return (1 - p2) * 4
+		ZIndex = UseAnimatedBindingResult:map(function(A: number): number
+			return (1 - A) * 4
 		end)
 	}, {
 		InfoTextFrame = ReactModule.createElement("Frame", {

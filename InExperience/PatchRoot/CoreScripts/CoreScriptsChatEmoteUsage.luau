@@ -1,4 +1,7 @@
-﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local _ = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local StatsService = game:GetService("Stats")
@@ -34,39 +37,53 @@ local function reportEmoteFailed(ErrorType, EmoteFromEquippedEmote)
 	})
 end
 
-local function _(Player)
+local function getHumanoidFromPlayer(Player)
 	local Character = Player.Character
 	
-	return if Character then Character:FindFirstChildOfClass("Humanoid") else nil
+	if Character then
+		return Character:FindFirstChildOfClass("Humanoid")
+	else
+		return nil
+	end
 end
 
-local _ = function(Player)
+local function getHumanoidDescriptionFromPlayer(Player)
 	local Character = Player.Character
 	local Humanoid = if Character then Character:FindFirstChildOfClass("Humanoid") else nil
 	
-	return if Humanoid then Humanoid:FindFirstChildOfClass("HumanoidDescription") else nil
+	if Humanoid then
+		return Humanoid:FindFirstChildOfClass("HumanoidDescription")
+	else
+		return nil
+	end
 end
 
-local _ = function(Text: string)
-	return if string.sub(Text, 1, 3) == "/e " then string.sub(Text, 4):lower() elseif string.sub(Text, 1, 7) == "/emote " then string.sub(Text, 8):lower() else nil
+local function getEmoteFromMessage(Text: string)
+	if string.sub(Text, 1, 3) == "/e " then
+		return string.sub(Text, 4):lower()
+	elseif string.sub(Text, 1, 7) == "/emote " then
+		return string.sub(Text, 8):lower()
+	else
+		return nil
+	end
 end
 
-local _ = function(HumanoidDescription, Slot)
-	for _, equippedEmote in ipairs((HumanoidDescription:GetEquippedEmotes())) do
-		if equippedEmote.Slot == Slot then
-			return equippedEmote
+local function getEquippedEmoteFromSlot(HumanoidDescription, Slot)
+	for _, EquippedEmote in ipairs((HumanoidDescription:GetEquippedEmotes())) do
+		if EquippedEmote.Slot == Slot then
+			return EquippedEmote
 		end
 	end
 	return nil
 end
 
 local function getEmoteFromEquippedEmote(HumanoidDescription, EmoteFromEquippedEmote)
-	for Name, emote in pairs((HumanoidDescription:GetEmotes())) do
+	for Name, Emote in pairs((HumanoidDescription:GetEmotes())) do
 		if string.lower(EmoteFromEquippedEmote.Name) == string.lower(Name) then
 			return {
 				Name = Name,
 				Slot = EmoteFromEquippedEmote.Slot,
-				AssetId = emote[1]
+				AssetId = Emote[1]
 			}
 		end
 	end
@@ -74,15 +91,15 @@ local function getEmoteFromEquippedEmote(HumanoidDescription, EmoteFromEquippedE
 end
 
 local function getEmoteFromName(HumanoidDescription, Text: string)
-	for Name, emote in pairs((HumanoidDescription:GetEmotes())) do
+	for Name, Emote in pairs((HumanoidDescription:GetEmotes())) do
 		if string.lower(Text) == string.lower(Name) then
-			return { Slot = nil, Name = Name, AssetId = emote[1] }
+			return { Slot = nil, Name = Name, AssetId = Emote[1] }
 		end
 	end
 	return nil
 end
 
-local _ = function(HumanoidDescription, p1)
+local function getEmoteUsed(HumanoidDescription, p1)
 	-- upvalues: getEmoteFromEquippedEmote (copy), getEmoteFromName (copy)
 	local Number: number? = tonumber(p1)
 	
@@ -91,9 +108,9 @@ local _ = function(HumanoidDescription, p1)
 	end
 	local v1 = nil
 	
-	for _, equippedEmote in ipairs((HumanoidDescription:GetEquippedEmotes())) do
-		if equippedEmote.Slot == Number then
-			v1 = equippedEmote
+	for _, EquippedEmote in ipairs((HumanoidDescription:GetEquippedEmotes())) do
+		if EquippedEmote.Slot == Number then
+			v1 = EquippedEmote
 			break
 		end
 	end
@@ -104,7 +121,7 @@ local _ = function(HumanoidDescription, p1)
 	end
 end
 
-local config = {
+local Config = {
 	wave = { R6 = 128777973, R15 = 507770239 },
 	point = { R6 = 128853357, R15 = 507770453 },
 	dance = { R6 = 182435998, R15 = 507771019 },
@@ -114,7 +131,7 @@ local config = {
 	cheer = { R6 = 129423030, R15 = 507770677 }
 }
 
-local _ = function(Humanoid, Name, p2)
+local function getLegacyEmoteUsed(Humanoid, Name, p2) --[[ Line: 166 | Recovered 1 call inlined by the compiler ]]
 	local IsRigTypeMatch = Humanoid.RigType == Enum.HumanoidRigType.R15
 	
 	return {
@@ -125,24 +142,19 @@ local _ = function(Humanoid, Name, p2)
 end
 
 LocalPlayer.Chatted:Connect(function(Text: string, _)
-	-- upvalues: config (copy), LocalPlayer (copy), getEmoteFromEquippedEmote (copy), getEmoteFromName (copy), reportEmoteUsed (copy), MaybeSendEmoteFailureAnalyticsFromPlayerModule (copy), reportEmoteFailed (copy), ConstantsModule (copy), RbxAnalyticsService (copy), StatsService (copy)
+	-- upvalues: Config (copy), LocalPlayer (copy), getEmoteFromEquippedEmote (copy), getEmoteFromName (copy), reportEmoteUsed (copy), MaybeSendEmoteFailureAnalyticsFromPlayerModule (copy), reportEmoteFailed (copy), ConstantsModule (copy), RbxAnalyticsService (copy), StatsService (copy), getLegacyEmoteUsed (copy)
 	local Lowered = if string.sub(Text, 1, 3) == "/e " then string.sub(Text, 4):lower() elseif string.sub(Text, 1, 7) == "/emote " then string.sub(Text, 8):lower() else nil
 	
 	if Lowered then
 		local v2 = nil
-		local Entry = config[Lowered]
+		local Setting = Config[Lowered]
 		
-		if Entry then
+		if Setting then
 			local Character = LocalPlayer.Character
 			local Humanoid = if Character then Character:FindFirstChildOfClass("Humanoid") else nil
 			
 			if Humanoid then
-				local IsRigTypeMatch = Humanoid.RigType == Enum.HumanoidRigType.R15
-				v2 = {
-					Slot = nil,
-					Name = Lowered,
-					AssetId = if IsRigTypeMatch then Entry.R15 else Entry.R6
-				}
+				v2 = getLegacyEmoteUsed(Humanoid, Lowered, Setting)
 			end
 		else
 			local Character = LocalPlayer.Character
@@ -156,9 +168,9 @@ LocalPlayer.Chatted:Connect(function(Text: string, _)
 				if Number then
 					local v3 = nil
 					
-					for _, equippedEmote in ipairs((HumanoidDescription:GetEquippedEmotes())) do
-						if equippedEmote.Slot == Number then
-							v3 = equippedEmote
+					for _, EquippedEmote in ipairs((HumanoidDescription:GetEquippedEmotes())) do
+						if EquippedEmote.Slot == Number then
+							v3 = EquippedEmote
 							break
 						end
 					end

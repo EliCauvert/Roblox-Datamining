@@ -1,9 +1,13 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
+local AppTabBarRoduxModule = require(Parent.AppTabBarRodux)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local MomentsCommonModule = require(Parent.MomentsCommon)
-local SetTabBarVisibleFunction = require(Parent.AppTabBarRodux).Actions.SetTabBarVisible
+local SetTabBarVisibleFunction = AppTabBarRoduxModule.Actions.SetTabBarVisible
 local Analytics = MomentsCommonModule.Analytics
 local FunnelEventNames = Analytics.FunnelEventNames
 local CreateGalleryCaptureSourceModule = require(Moments.Capture.createGalleryCaptureSource)
@@ -20,7 +24,7 @@ return function(p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(false)
 	local UseDispatchResult = UseDispatchFunction()
-	local v1: boolean = p1 == nil or p1.manageTabBarVisibility ~= false
+	local Enabled: boolean = p1 == nil or p1.manageTabBarVisibility ~= false
 	local IsStudioModule1 = IsStudioModule()
 	local HasGalleryApiModule1 = HasGalleryApiModule()
 	local IsStudioModule1_1 = IsStudioModule1 or not HasGalleryApiModule1
@@ -34,7 +38,6 @@ return function(p1)
 			if FFlagMomentsCreationEntryOutcomeModule then
 				LogCreationEntryResolvedModule.log(LogCreationEntryResolvedModule.Outcome.GalleryUnavailable, SessionId)
 			end
-			return
 		elseif not UseRefResult1.current then
 			UseRefResult1.current = true
 			task.spawn(function()
@@ -53,8 +56,6 @@ return function(p1)
 					end
 				end)
 			end)
-			
-			return
 		else
 			if FFlagMomentsCreationEntryOutcomeModule then
 				LogCreationEntryResolvedModule.log(LogCreationEntryResolvedModule.Outcome.RequestInFlight, SessionId)
@@ -62,17 +63,17 @@ return function(p1)
 		end
 	end, { IsStudioModule1_1 })
 	ReactModule.useEffect(function()
-		-- upvalues: v1 (copy), UseStateResult (copy), UseDispatchResult (copy), SetTabBarVisibleFunction (upval)
-		if v1 and UseStateResult then
+		-- upvalues: Enabled (copy), UseStateResult (copy), UseDispatchResult (copy), SetTabBarVisibleFunction (upval)
+		if Enabled and UseStateResult then
 			UseDispatchResult(SetTabBarVisibleFunction(false))
 		end
 		return function()
-			-- upvalues: v1 (upval), UseStateResult (upval), UseDispatchResult (upval), SetTabBarVisibleFunction (upval)
-			if v1 and UseStateResult then
+			-- upvalues: Enabled (upval), UseStateResult (upval), UseDispatchResult (upval), SetTabBarVisibleFunction (upval)
+			if Enabled and UseStateResult then
 				UseDispatchResult(SetTabBarVisibleFunction(true))
 			end
 		end
-	end, { UseStateResult, UseDispatchResult, v1 })
+	end, { UseStateResult, UseDispatchResult, Enabled })
 	
 	return {
 		isCreating = UseStateResult,

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
@@ -51,7 +54,7 @@ function InfoDialog.render(p1)
 	end, function(p2)
 		-- upvalues: Props (copy), GetTextSizeFunction (upval), Roact (upval), ImageSetLabel (upval), AssetsModule (upval), p1 (copy), ThemedTextLabelModule (upval), DividerModule (upval), Button (upval), ButtonType (upval)
 		local ScaledRelativeSize = p2.Font.Body.RelativeSize * p2.Font.BaseSize
-		local NewLargest = math.max(GetTextSizeFunction(Props.bodyText, ScaledRelativeSize, p2.Tokens.Typography.BodyLarge.Font, Vector2.new(264, 1e999), { addTemporaryPadding = false }).Y, ScaledRelativeSize * 2) + 48
+		local NewLargest = math.max(GetTextSizeFunction(Props.bodyText, ScaledRelativeSize, p2.Tokens.Typography.BodyLarge.Font, Vector2.new(264, math.huge), { addTemporaryPadding = false }).Y, ScaledRelativeSize * 2) + 48
 		
 		return Roact.createElement("Frame", {
 			BackgroundTransparency = 1,
@@ -151,8 +154,6 @@ end
 function InfoDialog.didUpdate(p1)
 	if p1.props.visible then
 		p1:bindActions()
-		
-		return
 	else
 		p1:unbindActions()
 	end

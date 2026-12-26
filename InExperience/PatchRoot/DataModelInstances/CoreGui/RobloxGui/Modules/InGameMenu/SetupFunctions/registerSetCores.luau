@@ -1,4 +1,7 @@
-﻿local StarterGui = game:GetService("StarterGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local StarterGui = game:GetService("StarterGui")
 local SetRespawnBehaviorModule = require(script.Parent.Parent.Actions.SetRespawnBehavior)
 
 return function(p1)

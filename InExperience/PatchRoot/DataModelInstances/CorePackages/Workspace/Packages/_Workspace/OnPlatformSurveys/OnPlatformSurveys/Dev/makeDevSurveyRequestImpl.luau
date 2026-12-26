@@ -1,8 +1,11 @@
-﻿local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
 local PromiseModule = require(OnPlatformSurveys.Parent.Promise)
 local InlineQuestionTypeModule = require(OnPlatformSurveys.Enums.InlineQuestionType)
 local _ = require(OnPlatformSurveys.Types.InlineSurveyTypes)
-local list = {
+local List = {
 	{
 		questionId = "q1",
 		title = "How would you rate your experience today?",
@@ -45,25 +48,23 @@ local Questions = {
 	}
 }
 
-local function _(Text: string): boolean
+local function isResponseUrl(Text: string): boolean --[[ Line: 77 | Recovered 1 call inlined by the compiler ]]
 	return string.sub(Text, -16) == "/survey/response"
 end
 
-local _ = function(SurveyId, p1)
-	-- upvalues: PromiseModule (copy)
-	return function(Text, _, _)
-		-- upvalues: PromiseModule (upval), SurveyId (copy), p1 (copy)
+local function makeRequestImplFor(SurveyId, p1)
+	-- upvalues: PromiseModule (copy), isResponseUrl (copy)
+	return function(p2, _, _)
+		-- upvalues: PromiseModule (upval), SurveyId (copy), p1 (copy), isResponseUrl (upval)
 		return PromiseModule.new(function(Callback)
-			-- upvalues: Text (copy), SurveyId (upval), p1 (upval)
+			-- upvalues: p2 (copy), SurveyId (upval), p1 (upval), isResponseUrl (upval)
 			task.delay(0.4, function()
-				-- upvalues: Text (upval), Callback (copy), SurveyId (upval), p1 (upval)
-				if string.sub(Text, -16) == "/survey/response" then
+				-- upvalues: p2 (upval), Callback (copy), SurveyId (upval), p1 (upval), isResponseUrl (upval)
+				if isResponseUrl(p2) then
 					Callback({
 						responseCode = 200,
 						responseBody = { responseId = "dev-response" }
 					})
-					
-					return
 				else
 					Callback({
 						responseCode = 200,
@@ -84,29 +85,27 @@ return {
 	BRANCHING_SURVEY_ID = "dev-branching-survey",
 	RESPONSE_DELAY_SECONDS = 0.4,
 	makeRequestImpl = function()
-		-- upvalues: list (copy), PromiseModule (copy)
+		-- upvalues: List (copy), PromiseModule (copy)
 		local SurveyId = "dev-survey"
 		
-		return function(Text, _, _)
-			-- upvalues: PromiseModule (upval), SurveyId (copy), list (copy)
+		return function(p1, _, _)
+			-- upvalues: PromiseModule (upval), SurveyId (copy), List (copy)
 			return PromiseModule.new(function(Callback)
-				-- upvalues: Text (copy), SurveyId (upval), list (upval)
+				-- upvalues: p1 (copy), SurveyId (upval), List (upval), isResponseUrl (upval)
 				task.delay(0.4, function()
-					-- upvalues: Text (upval), Callback (copy), SurveyId (upval), list (upval)
-					if string.sub(Text, -16) == "/survey/response" then
+					-- upvalues: p1 (upval), Callback (copy), SurveyId (upval), List (upval), isResponseUrl (upval)
+					if isResponseUrl(p1) then
 						Callback({
 							responseCode = 200,
 							responseBody = { responseId = "dev-response" }
 						})
-						
-						return
 					else
 						Callback({
 							responseCode = 200,
 							responseBody = {
 								shouldPromptSurvey = true,
 								surveyId = SurveyId,
-								questions = list
+								questions = List
 							}
 						})
 					end
@@ -118,19 +117,17 @@ return {
 		-- upvalues: Questions (copy), PromiseModule (copy)
 		local SurveyId = "dev-branching-survey"
 		
-		return function(Text, _, _)
+		return function(p1, _, _)
 			-- upvalues: PromiseModule (upval), SurveyId (copy), Questions (copy)
 			return PromiseModule.new(function(Callback)
-				-- upvalues: Text (copy), SurveyId (upval), Questions (upval)
+				-- upvalues: p1 (copy), SurveyId (upval), Questions (upval), isResponseUrl (upval)
 				task.delay(0.4, function()
-					-- upvalues: Text (upval), Callback (copy), SurveyId (upval), Questions (upval)
-					if string.sub(Text, -16) == "/survey/response" then
+					-- upvalues: p1 (upval), Callback (copy), SurveyId (upval), Questions (upval), isResponseUrl (upval)
+					if isResponseUrl(p1) then
 						Callback({
 							responseCode = 200,
 							responseBody = { responseId = "dev-response" }
 						})
-						
-						return
 					else
 						Callback({
 							responseCode = 200,
@@ -145,6 +142,6 @@ return {
 			end)
 		end
 	end,
-	QUESTIONS = list,
+	QUESTIONS = List,
 	BRANCHING_QUESTIONS = Questions
 }

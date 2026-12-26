@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local FFlagBuildAdsNotificationRouting = require(Parent.SharedFlags).FFlagBuildAdsNotificationRouting
@@ -23,8 +26,6 @@ return function(p1)
 		-- upvalues: FFlagBuildAdsNotificationRouting (upval), UseMemoResult (copy), p1 (copy)
 		if FFlagBuildAdsNotificationRouting then
 			UseMemoResult.updateScope(p1.universeId, p1.sessionId, p1.isPageVisible, p1.canPresent)
-			
-			return
 		else
 			UseMemoResult.updateScope(p1.universeId, p1.sessionId, p1.isPageVisible)
 		end

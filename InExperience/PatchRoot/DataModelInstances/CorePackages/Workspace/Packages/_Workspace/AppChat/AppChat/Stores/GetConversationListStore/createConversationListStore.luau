@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local SignalsModule = require(AppChat.Parent.Signals)
 local _ = require(AppChat.Stores.GetConversationStore.createConversationStore)
 local _ = require(AppChat.Stores.GetConversationViewModelStore.createConversationViewModelStore)
@@ -7,43 +10,53 @@ local SearchIntroducedConversationIdsModule = require(AppChat.Stores.searchIntro
 local FFlagAppChatAnyServerSideConversationSearchModule = require(AppChat.Flags.FFlagAppChatAnyServerSideConversationSearch)
 local FFlagAppChatDerivedConversationLatestActivityModule = require(AppChat.Flags.FFlagAppChatDerivedConversationLatestActivity)
 
-local function _(p1)
+local function getLastUpdatedUnixTime(p1)
 	local LastUpdated = p1.lastUpdated
 	
-	return if LastUpdated == nil then nil elseif typeof(LastUpdated) == "DateTime" then LastUpdated.UnixTimestamp elseif type(LastUpdated) == "table" and LastUpdated.GetUnixTimestamp ~= nil then LastUpdated:GetUnixTimestamp() else nil
+	if LastUpdated == nil then
+		return nil
+	elseif typeof(LastUpdated) == "DateTime" then
+		return LastUpdated.UnixTimestamp
+	elseif type(LastUpdated) == "table" and LastUpdated.GetUnixTimestamp ~= nil then
+		return LastUpdated:GetUnixTimestamp()
+	else
+		return nil
+	end
 end
 
-local _ = function(p1, p2, p3, p4): boolean
-	return if p3 == nil or p4 == nil then if p3 == nil and p4 == nil then string.lower(p1.title or "") < string.lower(p2.title or "") else p3 ~= nil else p4 < p3
+local function compareConversations(p1, p2, UnixTimestamp, UnixTimestamp1): boolean --[[ Line: 44 | Recovered 2 calls inlined by the compiler ]]
+	return if UnixTimestamp == nil or UnixTimestamp1 == nil then if UnixTimestamp == nil and UnixTimestamp1 == nil then string.lower(p1.title or "") < string.lower(p2.title or "") else UnixTimestamp ~= nil else UnixTimestamp1 < UnixTimestamp
 end
 
 local function compareByServerLastUpdated(A, B): boolean
+	-- upvalues: compareConversations (copy)
 	local LastUpdated = A.lastUpdated
 	local UnixTimestamp = if LastUpdated == nil then nil elseif typeof(LastUpdated) == "DateTime" then LastUpdated.UnixTimestamp elseif type(LastUpdated) == "table" and LastUpdated.GetUnixTimestamp ~= nil then LastUpdated:GetUnixTimestamp() else nil
 	local LastUpdated1 = B.lastUpdated
 	local UnixTimestamp1 = if LastUpdated1 == nil then nil elseif typeof(LastUpdated1) == "DateTime" then LastUpdated1.UnixTimestamp elseif type(LastUpdated1) == "table" and LastUpdated1.GetUnixTimestamp ~= nil then LastUpdated1:GetUnixTimestamp() else nil
 	
-	return if UnixTimestamp == nil or UnixTimestamp1 == nil then if UnixTimestamp == nil and UnixTimestamp1 == nil then string.lower(A.title or "") < string.lower(B.title or "") else UnixTimestamp ~= nil else UnixTimestamp1 < UnixTimestamp
+	return compareConversations(A, B, UnixTimestamp, UnixTimestamp1)
 end
 
 local function sortByLatestActivity(List, p1, p2)
-	local t = {}
+	-- upvalues: compareConversations (copy)
+	local T = {}
 	
-	for _, value in List do
-		t[value.id] = p1.getUnixTime(value.id)(p2)
+	for _, Value in List do
+		T[Value.id] = p1.getUnixTime(Value.id)(p2)
 	end
 	table.sort(List, function(A, B): boolean
-		-- upvalues: t (copy)
-		local Entry = t[A.id]
-		local Entry1 = t[B.id]
+		-- upvalues: T (copy), compareConversations (upval)
+		local Entry = T[A.id]
+		local Entry1 = T[B.id]
 		
-		return if Entry == nil or Entry1 == nil then if Entry == nil and Entry1 == nil then string.lower(A.title or "") < string.lower(B.title or "") else Entry ~= nil else Entry1 < Entry
+		return compareConversations(A, B, Entry, Entry1)
 	end)
 end
 
 local function containsAllFrozenConversations(List, List1): boolean
-	for _, value in List1 do
-		if table.find(List, value) == nil then
+	for _, Value in List1 do
+		if table.find(List, Value) == nil then
 			return false
 		end
 	end
@@ -54,15 +67,15 @@ local function excludeSearchIntroduced(Conversations)
 	-- upvalues: SearchIntroducedConversationIdsModule (copy)
 	local List = {}
 	
-	for _, conversation in Conversations do
-		if not SearchIntroducedConversationIdsModule.has(conversation.id) then
-			table.insert(List, conversation)
+	for _, Conversation in Conversations do
+		if not SearchIntroducedConversationIdsModule.has(Conversation.id) then
+			table.insert(List, Conversation)
 		end
 	end
 	return List
 end
 
-local _ = function(p3, p4, p5)
+local function getSortedConversations(p3, p4, p5)
 	-- upvalues: FFlagAppChatAnyServerSideConversationSearchModule (copy), excludeSearchIntroduced (copy), FFlagAppChatDerivedConversationLatestActivityModule (copy), sortByLatestActivity (copy), compareByServerLastUpdated (copy)
 	local Conversations = p3.getConversations(p5)
 	
@@ -127,8 +140,8 @@ return function(p3, p4)
 			-- upvalues: getOrderedConversationIds (copy), p3 (copy)
 			local Conversations = {}
 			
-			for _, value in getOrderedConversationIds(p5) do
-				local Conversation = p3.getConversation(value, p5)
+			for _, Value in getOrderedConversationIds(p5) do
+				local Conversation = p3.getConversation(Value, p5)
 				
 				if Conversation ~= nil then
 					table.insert(Conversations, Conversation)

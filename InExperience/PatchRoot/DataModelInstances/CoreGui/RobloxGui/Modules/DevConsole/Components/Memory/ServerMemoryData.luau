@@ -1,8 +1,11 @@
-﻿local SignalModule = require(script.Parent.Parent.Parent.Signal)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local SignalModule = require(script.Parent.Parent.Parent.Signal)
 local CircularBufferModule = require(script.Parent.Parent.Parent.CircularBuffer)
 local ChartHeaderNames = require(script.Parent.Parent.Parent.Constants).MemoryFormatting.ChartHeaderNames
 local Number: number? = tonumber(settings():GetFVariable("NewDevConsoleMaxGraphCount"))
-local config = {
+local Methods = {
 	[ChartHeaderNames[1]] = function(p1, p2): boolean
 		return p1.name < p2.name
 	end,
@@ -11,33 +14,33 @@ local config = {
 	end
 }
 local GetClientReplicatorModule = require(script.Parent.Parent.Parent.Util.getClientReplicator)
-local ServerMemoryDataModule = {}
-ServerMemoryDataModule.__index = ServerMemoryDataModule
+local Module = {}
+Module.__index = Module
 
-function ServerMemoryDataModule.new()
-	-- upvalues: ServerMemoryDataModule (copy), SignalModule (copy), ChartHeaderNames (copy)
-	local t = {}
-	setmetatable(t, ServerMemoryDataModule)
-	t._init = false
-	t._isRunning = false
-	t._totalMemory = 0
-	t._memoryData = {}
-	t._memoryDataSorted = {}
-	t._coreTreeData = {}
-	t._coreTreeDataSorted = {}
-	t._placeTreeData = {}
-	t._placeTreeDataSorted = {}
-	t._placeScriptTreeData = {}
-	t._placeScriptTreeDataSorted = {}
-	t._coreScriptTreeData = {}
-	t._coreScriptTreeDataSorted = {}
-	t._treeViewUpdated = SignalModule.new()
-	t._sortType = ChartHeaderNames[1]
+function Module.new()
+	-- upvalues: Module (copy), SignalModule (copy), ChartHeaderNames (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T._init = false
+	T._isRunning = false
+	T._totalMemory = 0
+	T._memoryData = {}
+	T._memoryDataSorted = {}
+	T._coreTreeData = {}
+	T._coreTreeDataSorted = {}
+	T._placeTreeData = {}
+	T._placeTreeDataSorted = {}
+	T._placeScriptTreeData = {}
+	T._placeScriptTreeDataSorted = {}
+	T._coreScriptTreeData = {}
+	T._coreScriptTreeDataSorted = {}
+	T._treeViewUpdated = SignalModule.new()
+	T._sortType = ChartHeaderNames[1]
 	
-	return t
+	return T
 end
 
-function ServerMemoryDataModule:updateEntry(Children, List, Name, Data)
+function Module:updateEntry(Children, List, Name, Data)
 	-- upvalues: CircularBufferModule (copy), Number (copy)
 	if not Children[Name] then
 		local NewCircularBuffer = CircularBufferModule.new(Number)
@@ -74,20 +77,20 @@ function ServerMemoryDataModule:updateEntry(Children, List, Name, Data)
 	Children[Name].min = Min < Data and Min or Data
 end
 
-function ServerMemoryDataModule:updateEntryList(CoreScriptTreeData, List, List1): number
+function Module:updateEntryList(CoreScriptTreeData, List, List1): number
 	local Total = 0
 	
-	for i, value in pairs(List1) do
-		local Amount = value / 1048576
-		Total += Amount
-		self:updateEntry(CoreScriptTreeData, List, i, Amount)
+	for i, Value in pairs(List1) do
+		local A = Value / 1048576
+		Total += A
+		self:updateEntry(CoreScriptTreeData, List, i, A)
 	end
 	for i1, _ in pairs(CoreScriptTreeData) do
 		if List1[i1] == nil then
 			CoreScriptTreeData[i1] = nil
 			
-			for i2, value1 in ipairs(List) do
-				if i1 == value1.name then
+			for i2, Value1 in ipairs(List) do
+				if i1 == Value1.name then
 					table.remove(List, i2)
 					break
 				end
@@ -97,8 +100,8 @@ function ServerMemoryDataModule:updateEntryList(CoreScriptTreeData, List, List1)
 	return Total
 end
 
-function ServerMemoryDataModule:updateWithTreeStats(ServerMemoryTree)
-	local config = {
+function Module:updateWithTreeStats(ServerMemoryTree)
+	local Config = {
 		PlaceMemory = 0,
 		CoreMemory = 0,
 		UntrackedMemory = 0,
@@ -106,34 +109,32 @@ function ServerMemoryDataModule:updateWithTreeStats(ServerMemoryTree)
 		CoreScriptMemory = 0
 	}
 	
-	for i, value in pairs(ServerMemoryTree) do
+	for i, Value in pairs(ServerMemoryTree) do
 		if i == "totalServerMemory" then
-			self._totalMemory = value / 1048576
+			self._totalMemory = Value / 1048576
 		elseif i == "developerTags" then
-			config.PlaceMemory = self:updateEntryList(self._placeTreeData, self._placeTreeDataSorted, value)
+			Config.PlaceMemory = self:updateEntryList(self._placeTreeData, self._placeTreeDataSorted, Value)
 		elseif i == "internalCategories" then
-			config.CoreMemory = self:updateEntryList(self._coreTreeData, self._coreTreeDataSorted, value)
+			Config.CoreMemory = self:updateEntryList(self._coreTreeData, self._coreTreeDataSorted, Value)
 		elseif i == "placeScriptMemoryCategories" then
-			config.PlaceScriptMemory = self:updateEntryList(self._placeScriptTreeData, self._placeScriptTreeDataSorted, value)
+			Config.PlaceScriptMemory = self:updateEntryList(self._placeScriptTreeData, self._placeScriptTreeDataSorted, Value)
 		elseif i == "coreScriptMemoryCategories" then
-			config.CoreScriptMemory = self:updateEntryList(self._coreScriptTreeData, self._coreScriptTreeDataSorted, value)
+			Config.CoreScriptMemory = self:updateEntryList(self._coreScriptTreeData, self._coreScriptTreeDataSorted, Value)
 		end
 	end
-	config.UntrackedMemory = self._totalMemory - config.PlaceMemory - config.CoreMemory
+	Config.UntrackedMemory = self._totalMemory - Config.PlaceMemory - Config.CoreMemory
 	
 	if self._init then
-		for i1, value1 in pairs(config) do
-			self:updateEntry(self._memoryData.Memory.children, self._memoryData.Memory.sortedChildren, i1, value1)
+		for i, Value in pairs(Config) do
+			self:updateEntry(self._memoryData.Memory.children, self._memoryData.Memory.sortedChildren, i, Value)
 		end
 		self:updateEntry(self._memoryData, self._memoryDataSorted, "Memory", self._totalMemory)
-		
-		return
 	else
 		local Children = {}
 		local SortedChildren = {}
 		
-		for i2, value2 in pairs(config) do
-			self:updateEntry(Children, SortedChildren, i2, value2)
+		for i1, Value1 in pairs(Config) do
+			self:updateEntry(Children, SortedChildren, i1, Value1)
 		end
 		self:updateEntry(self._memoryData, self._memoryDataSorted, "Memory", self._totalMemory)
 		Children.PlaceMemory.children = self._placeTreeData
@@ -150,15 +151,15 @@ function ServerMemoryDataModule:updateWithTreeStats(ServerMemoryTree)
 	end
 end
 
-function ServerMemoryDataModule:totalMemSignal()
+function Module:totalMemSignal()
 	return self._totalMemoryUpdated
 end
 
-function ServerMemoryDataModule:treeUpdatedSignal()
+function Module:treeUpdatedSignal()
 	return self._treeViewUpdated
 end
 
-function ServerMemoryDataModule:getSortType()
+function Module:getSortType()
 	return self._sortType
 end
 
@@ -166,34 +167,32 @@ local function recursiveSort(List, p1)
 	-- upvalues: recursiveSort (copy)
 	table.sort(List, p1)
 	
-	for _, value in pairs(List) do
-		if value.dataStats.sortedChildren then
-			recursiveSort(value.dataStats.sortedChildren, p1)
+	for _, Value in pairs(List) do
+		if Value.dataStats.sortedChildren then
+			recursiveSort(Value.dataStats.sortedChildren, p1)
 		end
 	end
 end
 
-function ServerMemoryDataModule:setSortType(_sortType)
-	-- upvalues: config (copy), recursiveSort (copy)
-	if config[_sortType] then
+function Module:setSortType(_sortType)
+	-- upvalues: Methods (copy), recursiveSort (copy)
+	if Methods[_sortType] then
 		self._sortType = _sortType
-		recursiveSort(self._memoryDataSorted, config[self._sortType])
-		
-		return
+		recursiveSort(self._memoryDataSorted, Methods[self._sortType])
 	else
 		error(string.format("attempted to pass invalid sortType: %s", (tostring(_sortType))), 2)
 	end
 end
 
-function ServerMemoryDataModule:getMemoryData()
+function Module:getMemoryData()
 	return self._memoryDataSorted
 end
 
-function ServerMemoryDataModule:isRunning()
+function Module:isRunning()
 	return self._isRunning
 end
 
-function ServerMemoryDataModule:start()
+function Module:start()
 	-- upvalues: GetClientReplicatorModule (copy)
 	local ClientReplicatorModule = GetClientReplicatorModule()
 	
@@ -214,7 +213,7 @@ function ServerMemoryDataModule:start()
 	end
 end
 
-function ServerMemoryDataModule:stop()
+function Module:stop()
 	-- upvalues: GetClientReplicatorModule (copy)
 	local ClientReplicatorModule = GetClientReplicatorModule()
 	
@@ -225,4 +224,4 @@ function ServerMemoryDataModule:stop()
 	end
 end
 
-return ServerMemoryDataModule
+return Module

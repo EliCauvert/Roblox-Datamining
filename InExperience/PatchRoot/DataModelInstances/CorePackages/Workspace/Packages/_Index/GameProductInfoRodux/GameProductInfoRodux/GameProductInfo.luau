@@ -1,41 +1,45 @@
-﻿local ResultModule = require(script:FindFirstAncestor("GameProductInfoRodux").Parent.Result)
-local GameProductInfoModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local ResultModule = require(script:FindFirstAncestor("GameProductInfoRodux").Parent.Result)
+local Module = {
 	new = function()
 		return {}
 	end
 }
 
-function GameProductInfoModule.mock(UniverseId)
-	-- upvalues: GameProductInfoModule (copy)
-	local NewGameProductInfo = GameProductInfoModule.new()
-	NewGameProductInfo.universeId = UniverseId
-	NewGameProductInfo.isForSale = true
-	NewGameProductInfo.productId = 12345
-	NewGameProductInfo.price = 5
-	NewGameProductInfo.sellerId = 6789
+function Module.mock(UniverseId)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
+	NewModule.universeId = UniverseId
+	NewModule.isForSale = true
+	NewModule.productId = 12345
+	NewModule.price = 5
+	NewModule.sellerId = 6789
 	
-	return NewGameProductInfo
+	return NewModule
 end
 
-function GameProductInfoModule.fromJsonData(p1)
-	-- upvalues: ResultModule (copy), GameProductInfoModule (copy)
+function Module.fromJsonData(p1)
+	-- upvalues: ResultModule (copy), Module (copy)
+	local IsNumber: boolean = type(p1.universeId) == "number" and (type(p1.isForSale) == "boolean" and (type(p1.productId) == "number" and type(p1.price) == "number")) and type(p1.sellerId) == "number"
 	local IsBoolean: boolean = p1.fiatPurchaseData ~= nil and (type(p1.universeId) == "number" and type(p1.isForSale) == "boolean")
 	
-	if (type(p1.universeId) ~= "number" or (type(p1.isForSale) ~= "boolean" or (type(p1.productId) ~= "number" or type(p1.price) ~= "number")) or type(p1.sellerId) ~= "number") and not IsBoolean then
+	if not IsNumber and not IsBoolean then
 		return ResultModule.error("invalid data type")
 	end
-	local NewGameProductInfo = GameProductInfoModule.new()
-	NewGameProductInfo.universeId = tostring(p1.universeId)
-	NewGameProductInfo.isForSale = p1.isForSale
-	NewGameProductInfo.productId = p1.productId
-	NewGameProductInfo.price = p1.price
-	NewGameProductInfo.sellerId = p1.sellerId
+	local NewModule = Module.new()
+	NewModule.universeId = tostring(p1.universeId)
+	NewModule.isForSale = p1.isForSale
+	NewModule.productId = p1.productId
+	NewModule.price = p1.price
+	NewModule.sellerId = p1.sellerId
 	
 	if p1.fiatPurchaseData then
-		NewGameProductInfo.localizedFiatPrice = p1.fiatPurchaseData.localizedFiatPrice
-		NewGameProductInfo.fiatBasePriceId = p1.fiatPurchaseData.basePriceId
+		NewModule.localizedFiatPrice = p1.fiatPurchaseData.localizedFiatPrice
+		NewModule.fiatBasePriceId = p1.fiatPurchaseData.basePriceId
 	end
-	return ResultModule.success(NewGameProductInfo)
+	return ResultModule.success(NewModule)
 end
 
-return GameProductInfoModule
+return Module

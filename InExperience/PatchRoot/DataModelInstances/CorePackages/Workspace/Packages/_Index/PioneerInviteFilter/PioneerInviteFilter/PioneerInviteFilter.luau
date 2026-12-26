@@ -1,4 +1,7 @@
-﻿local PioneerInviteFilter = script:FindFirstAncestor("PioneerInviteFilter")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local PioneerInviteFilter = script:FindFirstAncestor("PioneerInviteFilter")
 local Parent = PioneerInviteFilter.Parent
 local HttpRequestModule = require(Parent.HttpRequest)
 local FFlagPioneerHideOtherGameInvites = require(Parent.SharedFlags).FFlagPioneerHideOtherGameInvites
@@ -12,12 +15,12 @@ local function isForCurrentGame(ExperienceInviteData, p1): boolean
 	local PlaceId = if p1 then p1.placeId else game.PlaceId
 	local Number: number? = tonumber(ExperienceInviteData.universeId)
 	
-	if Number == nil or Number <= 0 or UniverseId <= 0 then
+	if Number ~= nil and Number > 0 and UniverseId > 0 then
+		return Number == UniverseId
+	else
 		local Number1: number? = tonumber(ExperienceInviteData.placeId)
 		
-		return Number1 ~= nil and Number1 > 0 and (Number1 == PlaceId or Number1 == PioneerUtilsModule.PioneerInfo.getPioneerRootPlaceId())
-	else
-		return Number == UniverseId
+		return not (Number1 == nil or Number1 <= 0) and (Number1 == PlaceId or Number1 == PioneerUtilsModule.PioneerInfo.getPioneerRootPlaceId())
 	end
 end
 

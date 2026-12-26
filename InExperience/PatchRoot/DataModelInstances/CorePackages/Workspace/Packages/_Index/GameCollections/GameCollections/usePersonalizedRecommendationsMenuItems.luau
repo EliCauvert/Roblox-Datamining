@@ -1,7 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("GameCollections").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Parent = script:FindFirstAncestor("GameCollections").Parent
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local IconName = require(Parent.Foundation).Enums.IconName
+local IconName = FoundationModule.Enums.IconName
 
 return function(SurfaceKey)
 	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), IconName (copy), Parent (copy)

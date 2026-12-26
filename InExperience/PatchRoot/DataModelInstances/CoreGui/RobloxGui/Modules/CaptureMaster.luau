@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 local CaptureNotificationModule = require(RobloxGui.Modules.CaptureNotification)
@@ -8,16 +11,16 @@ Module.__index = Module
 
 function Module.new()
 	-- upvalues: Module (copy), ShouldSaveScreenshotToAlbumModule (copy), RoactModule (copy), CaptureNotificationModule (copy)
-	local t = {}
-	setmetatable(t, Module)
-	t.init = false
-	t.captureEvent = Instance.new("BindableEvent")
-	t.permissionEvent = Instance.new("BindableEvent")
+	local T = {}
+	setmetatable(T, Module)
+	T.init = false
+	T.captureEvent = Instance.new("BindableEvent")
+	T.permissionEvent = Instance.new("BindableEvent")
 	
 	if ShouldSaveScreenshotToAlbumModule() then
-		t.captureNotification = RoactModule.createElement(CaptureNotificationModule, { permissionEvent = t.permissionEvent })
+		T.captureNotification = RoactModule.createElement(CaptureNotificationModule, { permissionEvent = T.permissionEvent })
 	end
-	return t
+	return T
 end
 
 function Module:Start()

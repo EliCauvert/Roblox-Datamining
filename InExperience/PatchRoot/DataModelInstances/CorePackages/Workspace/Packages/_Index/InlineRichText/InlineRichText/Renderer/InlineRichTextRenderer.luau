@@ -1,4 +1,7 @@
-﻿local InlineRichText = script:FindFirstAncestor("InlineRichText")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local InlineRichText = script:FindFirstAncestor("InlineRichText")
 local Parent = InlineRichText.Parent
 local NewResult = require(InlineRichText.Logger):new(script.Name)
 local CryoModule = require(Parent.Cryo)
@@ -48,28 +51,28 @@ local function createDefaultRootNode(Text)
 	}
 end
 
-local config = {
+local Data = {
 	TEXT_SPAN = TextSpanRendererModule,
 	LINK = LinkRendererModule,
 	ICON = IconRendererModule,
 	BREAK = HardbreakRendererModule
 }
-local config1 = {
+local Map = {
 	[LinkTypeModule.Http] = LinkBehaviorModule.Webview,
 	[LinkTypeModule.LinkingProtocolRegistered] = LinkBehaviorModule.LinkingProtocol,
 	[LinkTypeModule.Default] = LinkBehaviorModule.ErrorToast
 }
-local config2 = {
+local Data1 = {
 	errorToastText = nil,
 	onActivatedSubscriber = nil,
 	evaluateLinkBehavior = function(_, p1)
-		-- upvalues: config1 (copy), LinkBehaviorModule (copy)
-		return config1[p1] or LinkBehaviorModule.ErrorToast
+		-- upvalues: Map (copy), LinkBehaviorModule (copy)
+		return Map[p1] or LinkBehaviorModule.ErrorToast
 	end
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ParseXmlModule (copy), NewResult (copy), createDefaultRootNode (copy), FoundationModule (copy), CryoModule (copy), config2 (copy), UseLinkerOnActivatedModule (copy), GetLinkTypeModule (copy), config (copy), ProcessChildrenModule (copy), InlineLayout (copy)
+	-- upvalues: ReactModule (copy), ParseXmlModule (copy), NewResult (copy), createDefaultRootNode (copy), FoundationModule (copy), CryoModule (copy), Data1 (copy), UseLinkerOnActivatedModule (copy), GetLinkTypeModule (copy), Data (copy), ProcessChildrenModule (copy), InlineLayout (copy)
 	local Ast = p1.ast
 	local Text = p1.text
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -89,12 +92,12 @@ return function(p1)
 	end, { Text, Ast })
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local Default = UseTokensResult.Color.Content.Default
-	local config1 = {
+	local Data2 = {
 		Font = Enum.Font.BuilderSans,
 		FontSize = UseTokensResult.FontSize.FontSize_400,
 		LineHeight = UseTokensResult.LineHeight.LineHeight_140
 	}
-	local UnionResult = CryoModule.Dictionary.union(config2, p1.linkerOptions or {})
+	local UnionResult = CryoModule.Dictionary.union(Data1, p1.linkerOptions or {})
 	local UseLinkerOnActivatedModuleResult = UseLinkerOnActivatedModule({ errorToastTextOverride = UnionResult.errorToastText })
 	local UseResult = ReactModule.useCallback(function(p2)
 		-- upvalues: UseLinkerOnActivatedModuleResult (copy), UnionResult (copy), NewResult (upval)
@@ -121,14 +124,14 @@ return function(p1)
 		return UnionResult.evaluateLinkBehavior(p2, GetLinkTypeModule(p2))
 	end, { UnionResult.evaluateLinkBehavior })
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: CryoModule (upval), config (upval), p1 (copy), ProcessChildrenModule (upval), Default (copy), config1 (copy), UseTokensResult (copy), UseResult (copy), UseResult1 (copy)
+		-- upvalues: CryoModule (upval), Data (upval), p1 (copy), ProcessChildrenModule (upval), Default (copy), Data2 (copy), UseTokensResult (copy), UseResult (copy), UseResult1 (copy)
 		return {
-			inlineCustomRenderers = CryoModule.Dictionary.join(config, p1.renderers or {}),
+			inlineCustomRenderers = CryoModule.Dictionary.join(Data, p1.renderers or {}),
 			processChildren = ProcessChildrenModule,
 			nodeProps = p1.nodeProps or {},
 			styles = {
 				textStyle = CryoModule.Dictionary.union(Default, p1.textStyle or {}),
-				fontStyle = CryoModule.Dictionary.union(config1, p1.fontStyle or {})
+				fontStyle = CryoModule.Dictionary.union(Data2, p1.fontStyle or {})
 			},
 			tokens = UseTokensResult,
 			linker = {
@@ -139,13 +142,14 @@ return function(p1)
 	end, {
 		p1.renderers, p1.nodeProps, p1.textStyle, p1.fontStyle, UseResult, UseResult1
 	})
+	local UseMemoResult2 = ReactModule.useMemo(function()
+		-- upvalues: ProcessChildrenModule (upval), UseMemoResult (copy), UseMemoResult1 (copy)
+		return ProcessChildrenModule(UseMemoResult, UseMemoResult1)
+	end, { UseMemoResult and UseMemoResult.children, UseMemoResult1 })
 	
 	return ReactModule.createElement(FoundationModule.View, p1.wrapperProps, {
 		RichTextRoot = ReactModule.createElement(InlineLayout, {
-			Elements = ReactModule.useMemo(function()
-				-- upvalues: ProcessChildrenModule (upval), UseMemoResult (copy), UseMemoResult1 (copy)
-				return ProcessChildrenModule(UseMemoResult, UseMemoResult1)
-			end, { UseMemoResult and UseMemoResult.children, UseMemoResult1 }),
+			Elements = UseMemoResult2,
 			HorizontalAlignment = p1.HorizontalAlignment,
 			VerticalPadding = UDim.new(0, UseMemoResult1.styles.fontStyle.FontSize * (UseMemoResult1.styles.fontStyle.LineHeight - 1) / 2)
 		})

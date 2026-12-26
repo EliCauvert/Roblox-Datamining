@@ -1,4 +1,7 @@
-﻿local RbxAnalyticsService = nil
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.1ms ]]
+
+local RbxAnalyticsService = nil
 pcall(function()
 	-- upvalues: RbxAnalyticsService (ref)
 	RbxAnalyticsService = game:GetService("RbxAnalyticsService")
@@ -7,6 +10,7 @@ local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
+local Core = Parent2.Core
 local RoactModule = require(Parent3.Roact)
 local TModule = require(Parent3.t)
 local CryoModule = require(Parent3.Cryo)
@@ -17,7 +21,7 @@ local WithStyleModule = require(Parent2.Core.Style.withStyle)
 local GetClosestRadiusModule = require(Parent1.Loading.getClosestRadius)
 local ImagesModule = require(Parent2.App.ImageSet.Images)
 local ImageSetComponentModule = require(Parent2.Core.ImageSet.ImageSetComponent)
-local ValidateImageSetDataModule = require(Parent2.Core.ImageSet.Validator.validateImageSetData)
+local ValidateImageSetDataModule = require(Core.ImageSet.Validator.validateImageSetData)
 local ContentProviderModule = require(Parent2.App.Context.ContentProvider)
 local LoadableImage = RoactModule.PureComponent:extend("LoadableImage")
 LoadableImage.validateProps = TModule.strictInterface({
@@ -58,7 +62,7 @@ LoadableImage.defaultProps = {
 	loadingTimeout = 30,
 	shouldHandleReloads = false,
 	cornerRadius = UDim.new(0, 0),
-	MaxSize = Vector2.new(1e999, 1e999),
+	MaxSize = Vector2.new(math.huge, math.huge),
 	MinSize = Vector2.new(0, 0),
 	loadingStrategy = LoadingStrategyModule.Default
 }
@@ -187,7 +191,7 @@ function LoadableImage.render(p1)
 	if p1.props[DebugPropsModule.forceFailed] then
 		IsCurrentImageAssetFetchStatusMatch = true
 	end
-	if MaxSize.X ~= 1e999 or MaxSize.Y ~= 1e999 or MinSize.X ~= 0 or MinSize.Y ~= 0 then
+	if MaxSize.X ~= math.huge or MaxSize.Y ~= math.huge or MinSize.X ~= 0 or MinSize.Y ~= 0 then
 		Flag = true
 	end
 	local UISizeConstraint = Flag and RoactModule.createElement("UISizeConstraint", { MaxSize = MaxSize, MinSize = MinSize })
@@ -237,9 +241,10 @@ end
 
 function LoadableImage.maybeCallOnLoaded(p1, p2)
 	if p1.props.onLoaded then
-		local IsLoadingComplete = p1:isLoadingComplete(p1.state)
+		local IsLoadingComplete = p1:isLoadingComplete(p2)
+		local IsLoadingComplete1 = p1:isLoadingComplete(p1.state)
 		
-		if not p1:isLoadingComplete(p2) and IsLoadingComplete then
+		if not IsLoadingComplete and IsLoadingComplete1 then
 			p1.props.onLoaded()
 		end
 	end
@@ -274,7 +279,7 @@ function LoadableImage.awaitImageLoaded(p1, NewCurrentImageLoadIndex, AssetFetch
 	if p1:isTerminalStatus(AssetFetchStatus) then return end
 	local ImageUri = p1:getImageUri()
 	
-	local function Callback(AssetFetchStatus)
+	local function Callback(AssetFetchStatus) --[[ Line: 393 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: p1 (copy), NewCurrentImageLoadIndex (copy), ImageUri (copy)
 		p1:updateAssetFetchStatusForImageLoadIndex(AssetFetchStatus, NewCurrentImageLoadIndex, ImageUri)
 		p1:maybeReportCounter("Await", AssetFetchStatus)
@@ -291,13 +296,7 @@ function LoadableImage.awaitImageLoaded(p1, NewCurrentImageLoadIndex, AssetFetch
 		return
 	end
 	local Success = Enum.AssetFetchStatus.Success
-	p1:updateAssetFetchStatusForImageLoadIndex(Success, NewCurrentImageLoadIndex, ImageUri)
-	p1:maybeReportCounter("Await", Success)
-	
-	if p1:isTerminalStatus(Success) and p1.awaitImageLoadedConnection then
-		p1.awaitImageLoadedConnection:Disconnect()
-		p1.awaitImageLoadedConnection = nil
-	end
+	Callback(Success)
 end
 
 function LoadableImage:maybeReportCounter(p1, AssetFetchStatus)
@@ -333,7 +332,7 @@ function LoadableImage.preloadImageWithRetryLogic(p1, NewCurrentImageLoadIndex)
 		if None ~= Enum.AssetFetchStatus.Success then
 			Count += 1
 			
-			if (None ~= Enum.AssetFetchStatus.Failure or Count <= 3) and (None ~= Enum.AssetFetchStatus.TimedOut or Count <= 5) then
+			if not (None == Enum.AssetFetchStatus.Failure and Count > 3 or None == Enum.AssetFetchStatus.TimedOut and Count > 5) then
 				p1:setState({ eagerRetrying = true })
 				continue
 			end
@@ -347,9 +346,9 @@ function LoadableImage:getAssetFetchStatusStateKey(CurrentImageLoadIndex): strin
 	return "assetFetchStatus_" .. tostring(CurrentImageLoadIndex)
 end
 
-function LoadableImage.updateAssetFetchStatusForImageLoadIndex(p2, Success, NewCurrentImageLoadIndex, _)
+function LoadableImage.updateAssetFetchStatusForImageLoadIndex(p2, AssetFetchStatus, NewCurrentImageLoadIndex, _)
 	p2:setState({
-		[p2:getAssetFetchStatusStateKey(NewCurrentImageLoadIndex)] = Success
+		[p2:getAssetFetchStatusStateKey(NewCurrentImageLoadIndex)] = AssetFetchStatus
 	})
 end
 
@@ -407,7 +406,9 @@ return function(p2)
 	return RoactModule.createElement(ContentProviderModule.Consumer, {
 		render = function(ContentProvider)
 			-- upvalues: CryoModule (upval), p2 (copy), RoactModule (upval), LoadableImage (upval)
-			return RoactModule.createElement(LoadableImage, (CryoModule.Dictionary.join(p2, { contentProvider = ContentProvider })))
+			local JoinResult = CryoModule.Dictionary.join(p2, { contentProvider = ContentProvider })
+			
+			return RoactModule.createElement(LoadableImage, JoinResult)
 		end
 	})
 end

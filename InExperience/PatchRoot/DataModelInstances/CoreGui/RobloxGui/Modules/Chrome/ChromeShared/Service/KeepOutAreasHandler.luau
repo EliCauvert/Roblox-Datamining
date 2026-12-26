@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local ReactModule = require(CorePackages.Packages.React)
 local UseSelectorFunction = require(CorePackages.Workspace.Packages.RoactUtils).Hooks.RoactRodux.useSelector
@@ -11,14 +14,14 @@ local function v3(Vector, Vector1, List)
 	local X1 = Vector.X
 	local X2 = 0
 	
-	for _, value in ipairs(List) do
+	for _, Value in ipairs(List) do
 		local NewX = X1 + X2
 		table.insert(List1, {
 			Position = { X = NewX, Y = Y },
-			Size = { X = value.position.X - NewX, Y = YDelta }
+			Size = { X = Value.position.X - NewX, Y = YDelta }
 		})
-		X1 = value.position.X
-		X2 = value.size.X
+		X1 = Value.position.X
+		X2 = Value.size.X
 	end
 	local NewX = X1 + X2
 	table.insert(List1, {
@@ -33,28 +36,30 @@ local function v4(p1, List): Rect
 	-- upvalues: GuiService (copy), v3 (copy)
 	local List1 = {}
 	
-	for _, value in pairs(List) do
+	for _, Value in pairs(List) do
 		table.insert(List1, {
-			id = value.id,
-			size = value.size,
-			position = value.position
+			id = Value.id,
+			size = Value.size,
+			position = Value.position
 		})
 	end
 	table.sort(List1, function(A, B): boolean
 		return A.position.X < B.position.X and A.position.X + A.size.X < B.size.X + B.position.X
 	end)
 	local GuiInset, _ = GuiService:GetGuiInset()
-	local v1: Rect? = nil
+	local _Vector2 = Vector2.new(p1.X, GuiInset.Y)
+	local v1 = v3(Vector2.new(0, 0), _Vector2, List1)
+	local v2: Rect? = nil
 	
-	for _, value1 in ipairs((v3(Vector2.new(0, 0), Vector2.new(p1.X, GuiInset.Y), List1))) do
-		if not v1 or v1.Width < value1.Size.X then
-			v1 = Rect.new(value1.Position.X, value1.Position.Y, value1.Position.X + value1.Size.X, value1.Position.Y + value1.Size.Y)
+	for _, Value1 in ipairs(v1) do
+		if not v2 or v2.Width < Value1.Size.X then
+			v2 = Rect.new(Value1.Position.X, Value1.Position.Y, Value1.Position.X + Value1.Size.X, Value1.Position.Y + Value1.Size.Y)
 		end
 	end
-	return v1
+	return v2
 end
 
-local function _(p2, p3)
+local function v5(p2, p3) --[[ Line: 117 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: v4 (copy), GuiService (copy)
 	local TopbarInset = v4(p2, p3)
 	
@@ -64,7 +69,7 @@ local function _(p2, p3)
 end
 
 function KeepOutAreasHandler(_)
-	-- upvalues: UseSelectorFunction (copy), ReactModule (copy), v4 (copy), GuiService (copy)
+	-- upvalues: UseSelectorFunction (copy), ReactModule (copy), v4 (copy), GuiService (copy), v5 (copy)
 	local UseSelectorResult = UseSelectorFunction(function(p2)
 		return p2.displayOptions.screenSize
 	end)
@@ -72,12 +77,8 @@ function KeepOutAreasHandler(_)
 		return p2.displayOptions.keepOutAreas
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: UseSelectorResult (copy), UseSelectorResult1 (copy), v4 (upval), GuiService (upval)
-		local TopbarInset = v4(UseSelectorResult, UseSelectorResult1)
-		
-		if TopbarInset then
-			GuiService:SetTopbarInset(TopbarInset)
-		end
+		-- upvalues: UseSelectorResult (copy), UseSelectorResult1 (copy), v4 (upval), GuiService (upval), v5 (upval)
+		v5(UseSelectorResult, UseSelectorResult1)
 	end, { UseSelectorResult, UseSelectorResult1 })
 end
 

@@ -1,4 +1,7 @@
-﻿local BoxButtonModule = require(script.Parent.Parent.BoxButton)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local BoxButtonModule = require(script.Parent.Parent.BoxButton)
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local ImmutableModule = require(script.Parent.Parent.Parent.Immutable)
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
@@ -24,17 +27,17 @@ function MicroProfilerPanel.createTabSelector(p1, Frame)
 	
 	local Elements = {}
 	
-	for i, section in p1.props.Sections do
+	for i, Section in p1.props.Sections do
 		Elements[`Button_{string.format("%02d", i)}`] = RoactModule.createElement(BoxButtonModule, {
-			text = section.Name,
+			text = Section.Name,
 			size = ButtonSize,
 			pos = UDim2.new(0, (i - 1) * ButtonSize.X.Offset, 0, 0),
 			onClicked = function()
-				-- upvalues: p1 (copy), section (copy)
-				p1:setState({ CurrentSection = section.Name })
+				-- upvalues: p1 (copy), Section (copy)
+				p1:setState({ CurrentSection = Section.Name })
 			end
 		})
-		Elements[`ButtonHighlight_{string.format("%02d", i)}`] = createHighlight(section.Name, i)
+		Elements[`ButtonHighlight_{string.format("%02d", i)}`] = createHighlight(Section.Name, i)
 	end
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -53,20 +56,20 @@ function MicroProfilerPanel.render(p2)
 	-- upvalues: RoactModule (copy), ConstantsModule (copy), ImmutableModule (copy)
 	assert(p2.props.Sections[1] ~= nil, "MicroProfilerPanel requires at least one section.")
 	local Sections = p2.props.Sections
-	local t = {}
+	local T = {}
 	
-	for _, section in Sections do
-		t[section.Name] = {}
+	for _, Section in Sections do
+		T[Section.Name] = {}
 		
-		for i, row in section.Rows do
-			t[section.Name][`Row_{string.format("%02d", i)}`] = RoactModule.createElement("Frame", {
+		for i, Row in Section.Rows do
+			T[Section.Name][`Row_{string.format("%02d", i)}`] = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, ConstantsModule.MicroProfilerFormatting.OptionRowHeight),
 				LayoutOrder = i * 2
-			}, row)
+			}, Row)
 			
-			if i < #section.Rows then
-				t[section.Name][`HorizontalLine_{string.format("%02d", i)}`] = RoactModule.createElement("Frame", {
+			if i < #Section.Rows then
+				T[Section.Name][`HorizontalLine_{string.format("%02d", i)}`] = RoactModule.createElement("Frame", {
 					BorderSizePixel = 0,
 					Size = UDim2.new(1, 0, 0, 1),
 					BackgroundColor3 = Color3.new(1, 1, 1),
@@ -118,7 +121,7 @@ function MicroProfilerPanel.render(p2)
 				Color = Color3.new(1, 1, 1),
 				BorderStrokePosition = Enum.BorderStrokePosition.Inner
 			})
-		}, t[p2.state.CurrentSection]))
+		}, T[p2.state.CurrentSection]))
 	})
 end
 

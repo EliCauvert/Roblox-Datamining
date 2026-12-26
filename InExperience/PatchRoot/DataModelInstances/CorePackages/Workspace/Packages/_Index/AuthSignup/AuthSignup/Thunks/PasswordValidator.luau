@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AuthSignup").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script:FindFirstAncestor("AuthSignup").Parent
 local AuthCommonModule = require(Parent.AuthCommon)
 local PostPasswordValidFunction = AuthCommonModule.Http.Requests.PostPasswordValid
 local PromiseModule = require(Parent.Promise)
@@ -6,7 +9,7 @@ local PasswordIssue = AuthCommonModule.Enums.PasswordIssue
 local IssueCondition = AuthCommonModule.Enums.IssueCondition
 local SharedFlagsModule = require(Parent.SharedFlags)
 local GetFFlagPasswordErrorLengthFunction = SharedFlagsModule.GetFFlagPasswordErrorLength
-local Config = if SharedFlagsModule.FFlagSignUpPasswordCopyV2 then {
+local Map = if SharedFlagsModule.FFlagSignUpPasswordCopyV2 then {
 	[PasswordIssue.Length] = "Authentication.SignUp.Label.PasswordPlaceholder",
 	[PasswordIssue.UsernameMatch] = "Authentication.SignUp.Label.PasswordError2.V2",
 	[PasswordIssue.Simple] = "Authentication.SignUp.Label.PasswordError3.V2"
@@ -16,11 +19,11 @@ local Config = if SharedFlagsModule.FFlagSignUpPasswordCopyV2 then {
 	[PasswordIssue.Simple] = "Authentication.SignUp.Label.PasswordError3"
 }
 
-local function _(p1, p2, Input, p3)
+local function validateFunction(p1, p2, Input, p3)
 	-- upvalues: PasswordIssue (copy), IssueCondition (copy), PromiseModule (copy), PostPasswordValidFunction (copy)
 	return function(_)
 		-- upvalues: PasswordIssue (upval), IssueCondition (upval), p3 (copy), p2 (copy), Input (copy), PromiseModule (upval), PostPasswordValidFunction (upval), p1 (copy)
-		local IssueCondition = {
+		local Map = {
 			[PasswordIssue.Length] = IssueCondition.Resolved,
 			[PasswordIssue.UsernameMatch] = IssueCondition.Resolved,
 			[PasswordIssue.Simple] = if p3[PasswordIssue.Simple] == IssueCondition.Hidden then IssueCondition.Hidden else IssueCondition.Resolved or IssueCondition.Hidden
@@ -28,45 +31,37 @@ local function _(p1, p2, Input, p3)
 		
 		if p2 ~= nil and Input ~= nil and p2 ~= "" and Input ~= "" and string.match(Input, "%S") ~= nil then
 			return PostPasswordValidFunction(p1, p2, Input):andThen(function(Result)
-				-- upvalues: IssueCondition (copy), PasswordIssue (upval), IssueCondition (upval), Input (upval), PromiseModule (upval)
-				local t = {}
+				-- upvalues: Map (copy), PasswordIssue (upval), IssueCondition (upval), Input (upval), PromiseModule (upval)
+				local T = {}
 				local Code = Result and (Result.responseBody and Result.responseBody.code)
 				
 				if type(Code) == "number" then
 					if Code == 2 then
-						IssueCondition[PasswordIssue.Length] = IssueCondition.Problematic
+						Map[PasswordIssue.Length] = IssueCondition.Problematic
 					elseif Code == 3 then
-						IssueCondition[PasswordIssue.UsernameMatch] = IssueCondition.Problematic
+						Map[PasswordIssue.UsernameMatch] = IssueCondition.Problematic
 					elseif Code == 4 or Code == 5 then
-						IssueCondition[PasswordIssue.Simple] = IssueCondition.Problematic
+						Map[PasswordIssue.Simple] = IssueCondition.Problematic
 					end
 				else
 					warn("JSON failure")
 				end
-				t.Input = Input
-				t.InputValid = Code == 0
-				t.IssueCondition = IssueCondition
+				T.Input = Input
+				T.InputValid = Code == 0
+				T.IssueCondition = Map
 				
-				return PromiseModule.resolve(t)
+				return PromiseModule.resolve(T)
 			end, function(_)
-				-- upvalues: PromiseModule (upval), Input (upval), IssueCondition (copy)
-				return PromiseModule.resolve({
-					InputValid = true,
-					Input = Input,
-					IssueCondition = IssueCondition
-				})
+				-- upvalues: PromiseModule (upval), Input (upval), Map (copy)
+				return PromiseModule.resolve({ InputValid = true, Input = Input, IssueCondition = Map })
 			end)
 		end
-		for i in pairs(IssueCondition) do
-			if IssueCondition[i] == IssueCondition.Resolved then
-				IssueCondition[i] = IssueCondition.Problematic
+		for i in pairs(Map) do
+			if Map[i] == IssueCondition.Resolved then
+				Map[i] = IssueCondition.Problematic
 			end
 		end
-		return PromiseModule.resolve({
-			InputValid = false,
-			Input = Input,
-			IssueCondition = IssueCondition
-		})
+		return PromiseModule.resolve({ InputValid = false, Input = Input, IssueCondition = Map })
 	end
 end
 
@@ -77,7 +72,7 @@ return {
 		
 		return function(_)
 			-- upvalues: PasswordIssue (upval), IssueCondition (upval), p5 (copy), Username (copy), Text (copy), PromiseModule (upval), PostPasswordValidFunction (upval), p4 (copy)
-			local IssueCondition = {
+			local Map = {
 				[PasswordIssue.Length] = IssueCondition.Resolved,
 				[PasswordIssue.UsernameMatch] = IssueCondition.Resolved,
 				[PasswordIssue.Simple] = if p5[PasswordIssue.Simple] == IssueCondition.Hidden then IssueCondition.Hidden else IssueCondition.Resolved or IssueCondition.Hidden
@@ -85,56 +80,48 @@ return {
 			
 			if Username ~= nil and Text ~= nil and Username ~= "" and Text ~= "" and string.match(Text, "%S") ~= nil then
 				return PostPasswordValidFunction(p4, Username, Text):andThen(function(Result)
-					-- upvalues: IssueCondition (copy), PasswordIssue (upval), IssueCondition (upval), Text (upval), PromiseModule (upval)
-					local t = {}
+					-- upvalues: Map (copy), PasswordIssue (upval), IssueCondition (upval), Text (upval), PromiseModule (upval)
+					local T = {}
 					local Code = Result and (Result.responseBody and Result.responseBody.code)
 					
 					if type(Code) == "number" then
 						if Code == 2 then
-							IssueCondition[PasswordIssue.Length] = IssueCondition.Problematic
+							Map[PasswordIssue.Length] = IssueCondition.Problematic
 						elseif Code == 3 then
-							IssueCondition[PasswordIssue.UsernameMatch] = IssueCondition.Problematic
+							Map[PasswordIssue.UsernameMatch] = IssueCondition.Problematic
 						elseif Code == 4 or Code == 5 then
-							IssueCondition[PasswordIssue.Simple] = IssueCondition.Problematic
+							Map[PasswordIssue.Simple] = IssueCondition.Problematic
 						end
 					else
 						warn("JSON failure")
 					end
-					t.Input = Text
-					t.InputValid = Code == 0
-					t.IssueCondition = IssueCondition
+					T.Input = Text
+					T.InputValid = Code == 0
+					T.IssueCondition = Map
 					
-					return PromiseModule.resolve(t)
+					return PromiseModule.resolve(T)
 				end, function(_)
-					-- upvalues: PromiseModule (upval), Text (upval), IssueCondition (copy)
-					return PromiseModule.resolve({
-						InputValid = true,
-						Input = Text,
-						IssueCondition = IssueCondition
-					})
+					-- upvalues: PromiseModule (upval), Text (upval), Map (copy)
+					return PromiseModule.resolve({ InputValid = true, Input = Text, IssueCondition = Map })
 				end)
 			end
-			for i in pairs(IssueCondition) do
-				if IssueCondition[i] == IssueCondition.Resolved then
-					IssueCondition[i] = IssueCondition.Problematic
+			for i in pairs(Map) do
+				if Map[i] == IssueCondition.Resolved then
+					Map[i] = IssueCondition.Problematic
 				end
 			end
-			return PromiseModule.resolve({
-				InputValid = false,
-				Input = Text,
-				IssueCondition = IssueCondition
-			})
+			return PromiseModule.resolve({ InputValid = false, Input = Text, IssueCondition = Map })
 		end
 	end,
 	getIssueMessageList = function()
-		-- upvalues: Config (copy)
-		return Config
+		-- upvalues: Map (copy)
+		return Map
 	end,
 	getDefaultIssues = function()
-		-- upvalues: Config (copy), IssueCondition (copy)
+		-- upvalues: Map (copy), IssueCondition (copy)
 		local Problematics = {}
 		
-		for i in pairs(Config) do
+		for i in pairs(Map) do
 			Problematics[i] = IssueCondition.Problematic
 		end
 		return Problematics

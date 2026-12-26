@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local AdUpsellVisibilityUtilsModule = require(script.Parent.adUpsellVisibilityUtils)
 local _ = require(script.Parent.AdUpsellMilestoneView)
@@ -23,22 +26,22 @@ return function(p1)
 			local Current1 = p1.scrollingFrameRef and p1.scrollingFrameRef.current
 			
 			if Current1 == nil or Current == nil then return end
-			local Tbl = {}
+			local Connections = {}
 			local Flag = false
 			
 			local function disconnectListeners()
-				-- upvalues: Flag (ref), Tbl (ref)
+				-- upvalues: Flag (ref), Connections (ref)
 				if Flag then return end
 				Flag = true
 				
-				for _, Connection in Tbl do
+				for _, Connection in Connections do
 					Connection:Disconnect()
 				end
-				table.clear(Tbl)
+				table.clear(Connections)
 			end
 			
 			local function reportIfVisible()
-				-- upvalues: UseRefResult1 (upval), p1 (upval), Current (copy), Current1 (copy), AdUpsellVisibilityUtilsModule (upval), Flag (ref), Tbl (ref)
+				-- upvalues: UseRefResult1 (upval), p1 (upval), Current (copy), Current1 (copy), AdUpsellVisibilityUtilsModule (upval), Flag (ref), Connections (ref)
 				if UseRefResult1.current ~= p1.anchorId and p1.isPageVisible and Current:IsDescendantOf(Current1) and AdUpsellVisibilityUtilsModule.isCardVisibleInScrollViewport(Current1, Current) then
 					UseRefResult1.current = p1.anchorId
 					p1.onImpression(p1.anchorId)
@@ -46,14 +49,14 @@ return function(p1)
 					if Flag then return end
 					Flag = true
 					
-					for _, Connection in Tbl do
+					for _, Connection in Connections do
 						Connection:Disconnect()
 					end
-					table.clear(Tbl)
+					table.clear(Connections)
 				end
 			end
 			
-			Tbl = {
+			Connections = {
 				Current1:GetPropertyChangedSignal("CanvasPosition"):Connect(reportIfVisible),
 				Current1:GetPropertyChangedSignal("AbsolutePosition"):Connect(reportIfVisible),
 				Current1:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(reportIfVisible),
@@ -66,9 +69,6 @@ return function(p1)
 		elseif Current ~= nil and p1.isPageVisible then
 			UseRefResult1.current = p1.anchorId
 			p1.onImpression(p1.anchorId)
-			
-			return
-		else
 		end
 	end, {
 		p1.anchorId,

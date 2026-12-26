@@ -1,4 +1,7 @@
-﻿local GameFilters = script:FindFirstAncestor("GameFilters")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local GameFilters = script:FindFirstAncestor("GameFilters")
 local Parent = GameFilters.Parent
 local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.DiscoveryTypes)
@@ -21,6 +24,7 @@ return function(p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local Text = "FilterPillCarousel_" .. p1.sortIndex
 	local UseCollectionImpressionsSignalResult, UseCollectionImpressionsSignalResult2 = UseCollectionImpressionsSignalFunction(p1.scrollViewPositionChangedSignal)
+	local SendImpressions = p1.sendImpressions
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseTokensResult (copy), ReactModule (upval), p1 (copy), NormalizeFontFaceFunction (upval)
 		local BodyMedium = UseTokensResult.Typography.BodyMedium
@@ -86,7 +90,7 @@ return function(p1)
 			pageContext = p1.pageContext,
 			parentRef = UseRefResult,
 			scrollViewPositionChangedSignal = UseCollectionImpressionsSignalResult,
-			sendImpressions = p1.sendImpressions,
+			sendImpressions = SendImpressions,
 			dataUpdatedTimestamp = p1.dataUpdatedTimestamp
 		})
 	})

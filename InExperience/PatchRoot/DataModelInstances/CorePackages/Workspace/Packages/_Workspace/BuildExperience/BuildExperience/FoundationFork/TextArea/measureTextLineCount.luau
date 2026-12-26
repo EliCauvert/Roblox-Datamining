@@ -1,4 +1,7 @@
-﻿local StyleModule = require(script:FindFirstAncestor("BuildExperience").Parent.Style)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local StyleModule = require(script:FindFirstAncestor("BuildExperience").Parent.Style)
 local GetVisibleLineCountModule = require(script.Parent.getVisibleLineCount)
 local ChatTextAreaDebugModule = require(script.Parent.chatTextAreaDebug)
 
@@ -18,7 +21,7 @@ return function(p1)
 	local ClampedValue: number = VisibleLineCountModule
 	
 	if p1.text == "" then
-		local config = {
+		local Data = {
 			lineCount = 1,
 			newlineLineCount = 1,
 			wrappedLineCount = nil,
@@ -27,7 +30,7 @@ return function(p1)
 		}
 		ChatTextAreaDebugModule.log("measure", `empty -> lineCount=1 layoutWidth={LayoutWidth}`)
 		
-		return config
+		return Data
 	end
 	if LayoutWidth > 0 then
 		local Y: number = StyleModule.GetTextSize("M", p1.fontSize, p1.font, Vector2.new(LayoutWidth, 100000), { addTemporaryPadding = false }).Y
@@ -35,14 +38,14 @@ return function(p1)
 		ScaledSingleLineHeight = Y1
 		
 		if Y1 > 0 and Y > 0 then
-			local Ceiled = math.ceil(Y1 / Y)
-			local Largest = math.max(Count, Ceiled)
-			WrappedLineCount = Ceiled
+			local CeiledY1 = math.ceil(Y1 / Y)
+			local Largest = math.max(Count, CeiledY1)
+			WrappedLineCount = CeiledY1
 			ClampedValue = math.clamp(Largest, 1, p1.maxLines)
 			ScaledSingleLineHeight = Largest * p1.singleLineHeight
 		end
 	end
-	local config = {
+	local Data = {
 		lineCount = ClampedValue,
 		newlineLineCount = VisibleLineCountModule,
 		wrappedLineCount = WrappedLineCount,
@@ -51,5 +54,5 @@ return function(p1)
 	}
 	ChatTextAreaDebugModule.log("measure", `lineCount={ClampedValue} newlines={VisibleLineCountModule} wrapped={WrappedLineCount or "nil"} boundsY={ScaledSingleLineHeight or "nil"} layoutWidth={LayoutWidth} textLen={utf8.len(p1.text) or #p1.text}`)
 	
-	return config
+	return Data
 end

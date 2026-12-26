@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local Uiblox = require(Parent.BuilderIcons).Migration.uiblox
@@ -17,7 +20,7 @@ local _ = require(Foundation.Components.Types)
 local UseAccessoryVariantsModule = require(script.Parent.useAccessoryVariants)
 local _ = require(Foundation.Enums.ChipSize)
 local ReactionNameModule = require(Foundation.Enums.ReactionName)
-local config = {
+local Map = {
 	[ReactionNameModule.Heart] = "reactions/heart",
 	[ReactionNameModule.Fire] = "reactions/fire",
 	[ReactionNameModule.LaughJoy] = "reactions/laughJoy",
@@ -38,12 +41,13 @@ local function AvatarGroupWrapper(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensModule (copy), ReactModule (copy), UseAccessoryVariantsModule (copy), AvatarGroupWrapper (copy), ImageModule (copy), config (copy), ViewModule (copy), IsBuilderOrMigratedIconFunction (copy), IconModule (copy), IsMigratedFunction (copy), Uiblox (copy)
+	-- upvalues: UseTokensModule (copy), ReactModule (copy), UseAccessoryVariantsModule (copy), AvatarGroupWrapper (copy), ImageModule (copy), Map (copy), ViewModule (copy), IsBuilderOrMigratedIconFunction (copy), IconModule (copy), IsMigratedFunction (copy), Uiblox (copy)
+	local UseTokensModuleResult = UseTokensModule()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
 		return if type(p1.config) == "string" then { isCircular = false, iconName = p1.config } else p1.config
 	end, { p1.config })
-	local UseAccessoryVariantsModuleResult = UseAccessoryVariantsModule(UseTokensModule(), p1.size, p1.isLeading, UseMemoResult.type == "AvatarGroup", p1.isIconOnly)
+	local UseAccessoryVariantsModuleResult = UseAccessoryVariantsModule(UseTokensModuleResult, p1.size, p1.isLeading, UseMemoResult.type == "AvatarGroup", p1.isIconOnly)
 	local Element = nil
 	
 	if UseMemoResult.type == "AvatarGroup" then
@@ -54,7 +58,7 @@ return ReactModule.memo(function(p1)
 		for i = 1, math.min(#UseMemoResult.reactions, 3) do
 			Elements[i] = ReactModule.createElement(ImageModule, {
 				key = i,
-				Image = config[UseMemoResult.reactions[i]],
+				Image = Map[UseMemoResult.reactions[i]],
 				Size = UseAccessoryVariantsModuleResult.accessory.Size,
 				LayoutOrder = i,
 				testId = `{p1.testId}--reaction-{i}`

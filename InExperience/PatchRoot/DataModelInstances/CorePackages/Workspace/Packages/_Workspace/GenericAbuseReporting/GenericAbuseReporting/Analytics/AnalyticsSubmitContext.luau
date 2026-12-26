@@ -1,3 +1,7 @@
-﻿local _ = require(script.Parent.submitAnalytics)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
 
-return require(script:FindFirstAncestor("GenericAbuseReporting").Parent.React).createContext(function() end)
+local ReactModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.React)
+local _ = require(script.Parent.submitAnalytics)
+
+return ReactModule.createContext(function() end)

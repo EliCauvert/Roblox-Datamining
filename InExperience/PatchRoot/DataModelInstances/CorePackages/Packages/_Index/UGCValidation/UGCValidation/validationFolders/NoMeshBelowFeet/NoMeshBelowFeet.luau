@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -11,7 +14,7 @@ local RequiredData = {
 	ValidationEnumsModule.SharedDataMember.rootInstance,
 	ValidationEnumsModule.SharedDataMember.renderMeshesData
 }
-local list = {
+local List = {
 	ConstantsModule.NAMED_R15_BODY_PARTS.LeftUpperLeg,
 	ConstantsModule.NAMED_R15_BODY_PARTS.LeftLowerLeg,
 	ConstantsModule.NAMED_R15_BODY_PARTS.LeftFoot,
@@ -31,8 +34,8 @@ local PartNames = {
 	ConstantsModule.NAMED_R15_BODY_PARTS.RightHand
 }
 
-local function _(p1, p2)
-	local v1 = p1[p2]
+local function getMeshBottom(p1, PartName) --[[ Line: 53 | Recovered 2 calls inlined by the compiler ]]
+	local v1 = p1[PartName]
 	local MinMeshCorner = v1 and v1.boundsData.minMeshCorner
 	
 	return if MinMeshCorner then MinMeshCorner.Y else nil
@@ -44,7 +47,7 @@ return {
 	fflag = GetFFlagUGCValidateNoMeshBelowFeetModule,
 	expectedFailures = {},
 	run = function(p1, p2)
-		-- upvalues: BoundsCalculatorModule (copy), list (copy), PartNames (copy), ErrorSourceStringsModule (copy)
+		-- upvalues: BoundsCalculatorModule (copy), List (copy), PartNames (copy), ErrorSourceStringsModule (copy), getMeshBottom (copy)
 		local Parts = {}
 		
 		for _, Part in p2.rootInstance:GetChildren() do
@@ -61,32 +64,28 @@ return {
 		end
 		local v1 = nil
 		
-		for _, value in list do
-			local IndividualFullBodyPartsDataFrom = IndividualFullBodyPartsDataFromData3[value]
-			local MinMeshCorner = IndividualFullBodyPartsDataFrom and IndividualFullBodyPartsDataFrom.boundsData.minMeshCorner
-			local Y = if MinMeshCorner then MinMeshCorner.Y else nil
+		for _, Value in List do
+			local MeshBottom = getMeshBottom(IndividualFullBodyPartsDataFromData3, Value)
 			
-			if Y and (v1 == nil or Y < v1) then
-				v1 = Y
+			if MeshBottom and (v1 == nil or MeshBottom < v1) then
+				v1 = MeshBottom
 			end
 		end
 		if v1 == nil then return end
 		local Number: number? = tonumber(game:GetFastString("UGCValidateMaxMeshBelowFeet"))
 		
-		for _, partName in PartNames do
-			local IndividualFullBodyPartsDataFrom = IndividualFullBodyPartsDataFromData3[partName]
-			local MinMeshCorner = IndividualFullBodyPartsDataFrom and IndividualFullBodyPartsDataFrom.boundsData.minMeshCorner
-			local Y = if MinMeshCorner then MinMeshCorner.Y else nil
+		for _, PartName in PartNames do
+			local MeshBottom = getMeshBottom(IndividualFullBodyPartsDataFromData3, PartName)
 			
-			if Y ~= nil then
-				local v2 = v1 - Y
+			if MeshBottom ~= nil then
+				local v2 = v1 - MeshBottom
 				
 				if Number < v2 then
 					p1:fail(ErrorSourceStringsModule.Keys.NoMeshBelowFeet_PartBelowFeet, {
-						partName = partName,
+						partName = PartName,
 						distance = string.format("%.2f", v2),
 						maxDistance = string.format("%.2f", Number)
-					}, Parts[partName])
+					}, Parts[PartName])
 				end
 			end
 		end

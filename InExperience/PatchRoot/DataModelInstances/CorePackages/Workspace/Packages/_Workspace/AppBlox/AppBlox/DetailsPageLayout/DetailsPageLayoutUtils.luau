@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+return {
 	computeContentTopOffset = function(p1: number, p2, p3): number
 		return if p1 <= 0 then 0 else math.max(0, p1 / p2 - p3)
 	end,
@@ -36,14 +39,14 @@
 		end
 		return Largest
 	end,
-	getNoBannerFadeParams = function(p1: number): number
-		return (math.max(60, p1 * 1.5))
+	getNoBannerFadeParams = function(Scale: number): number
+		return (math.max(60, Scale * 1.5))
 	end,
-	getHeaderFadeParams = function(p1: number, p2: number, p3: number)
-		local Largest = math.max(0, p1 - p3)
-		local v1: boolean = p2 > 0 and p2 < p1
+	getHeaderFadeParams = function(A: number, B: number, C: number)
+		local Largest = math.max(0, A - C)
+		local Enabled: boolean = B > 0 and B < A
 		
-		return Largest, if v1 then math.max(1, p2 - Largest) else math.max(1, (p1 - Largest) / 3)
+		return Largest, if Enabled then math.max(1, B - Largest) else math.max(1, (A - Largest) / 3)
 	end,
 	shouldShowStickyBar = function(p1, p2, p3, p4): boolean
 		return p2 < p1 or p3 + p4 <= p1

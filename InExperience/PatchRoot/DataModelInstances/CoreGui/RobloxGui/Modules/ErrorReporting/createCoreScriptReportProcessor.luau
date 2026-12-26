@@ -1,4 +1,7 @@
-﻿local ContentProvider = game:GetService("ContentProvider")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local ContentProvider = game:GetService("ContentProvider")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -18,14 +21,14 @@ end
 
 return function(p1)
 	-- upvalues: getStaticAttributes (copy), Players (copy), RunService (copy)
-	local P0 = p1 or getStaticAttributes()
+	local p2 = p1 or getStaticAttributes()
 	
-	return function(p2)
-		-- upvalues: P0 (copy), Players (upval), RunService (upval)
-		p2:addAttributes(P0)
-		p2:addAttributes({ PlayerCount = #Players:GetPlayers() })
-		p2:addAttributes({ RobloxChannel = RunService:GetRobloxClientChannel() })
+	return function(p3)
+		-- upvalues: p2 (copy), Players (upval), RunService (upval)
+		p3:addAttributes(p2)
+		p3:addAttributes({ PlayerCount = #Players:GetPlayers() })
+		p3:addAttributes({ RobloxChannel = RunService:GetRobloxClientChannel() })
 		
-		return p2
-	end, P0
+		return p3
+	end, p2
 end

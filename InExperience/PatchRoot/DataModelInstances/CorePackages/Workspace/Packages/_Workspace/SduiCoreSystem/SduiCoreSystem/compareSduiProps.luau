@@ -1,7 +1,10 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local TutilsModule = require(SduiCoreSystem.Parent.tutils)
 local _ = require(SduiCoreSystem.SduiBuilderTypes)
-local config = {
+local Set = {
 	extraLocalProps = true,
 	localAnalyticsData = true,
 	parentAnalyticsContext = true,
@@ -10,11 +13,11 @@ local config = {
 }
 
 return function(p1, p2)
-	-- upvalues: config (copy), TutilsModule (copy)
+	-- upvalues: Set (copy), TutilsModule (copy)
 	if p1 == p2 then
 		return true
 	end
-	for i in config do
+	for i in Set do
 		local v1 = p1[i]
 		local v2 = p2[i]
 		
@@ -26,5 +29,5 @@ return function(p1, p2)
 			return false
 		end
 	end
-	return TutilsModule.shallowEqual(p1, p2, config)
+	return TutilsModule.shallowEqual(p1, p2, Set)
 end

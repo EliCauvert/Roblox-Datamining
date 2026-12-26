@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+return {
 	SETTLE_SECONDS = 0.15,
 	initialState = function()
 		return {
@@ -52,6 +55,6 @@
 		return UserInputType == Enum.UserInputType.MouseButton1 or UserInputType == Enum.UserInputType.Touch
 	end,
 	pointerIsInside = function(Vector, Vector1, Vector2): boolean
-		return Vector1.X > 0 and Vector1.Y > 0 and (Vector.X <= Vector2.X and (Vector.Y <= Vector2.Y and Vector2.X <= Vector.X + Vector1.X) and Vector2.Y <= Vector.Y + Vector1.Y)
+		return not (Vector1.X <= 0 or Vector1.Y <= 0) and (Vector.X <= Vector2.X and (Vector.Y <= Vector2.Y and Vector2.X <= Vector.X + Vector1.X) and Vector2.Y <= Vector.Y + Vector1.Y)
 	end
 }

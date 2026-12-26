@@ -1,4 +1,7 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.3ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local GameTileViewModule = require(GameTile.GameTileView)
 local GetGameTileLayoutDataModule = require(GameTile.getGameTileLayoutData)
@@ -66,8 +69,6 @@ return function(p1)
 		-- upvalues: UseSelectorResult1 (copy), UseDispatchResult (copy), ApiFetchGameDetails (upval), UseRoactServiceResult (copy), UniverseId (copy)
 		if not UseSelectorResult1 then
 			UseDispatchResult(ApiFetchGameDetails.Fetch(UseRoactServiceResult, { UniverseId }))
-			
-			return
 		end
 	end, {
 		UseSelectorResult1,
@@ -98,8 +99,9 @@ return function(p1)
 	end
 	local ImageAspectRatio = GameTileViewConfigModule.getImageAspectRatio(GameTileLayoutType)
 	local Title = GameTileLayoutDataModule and GameTileLayoutDataModule.title or (UseGameInfoResult and UseGameInfoResult.name or "")
+	local HasImpressionsTag: boolean = not IsVRAppBuildFunction() and p1.useHoverTile and p1.impressionsTag ~= nil
 	local UseRefResult = ReactModule.useRef(nil)
-	local UseIsHoveredTileModuleResult = UseIsHoveredTileModule(UseRefResult, `{p1.impressionsTag or ""}_{p1.index}_{GameTileLayoutType}`, not IsVRAppBuildFunction() and p1.useHoverTile and p1.impressionsTag ~= nil)
+	local UseIsHoveredTileModuleResult = UseIsHoveredTileModule(UseRefResult, `{p1.impressionsTag or ""}_{p1.index}_{GameTileLayoutType}`, HasImpressionsTag)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseIsHoveredTileModuleResult (copy), HoverTileCoordinatorModule (upval), p1 (copy), GameCollectionItemTypes (upval), UniverseId (copy), SponsoredGamesRecordClickFunction (upval), UseRoactServiceResult (copy)
 		if UseIsHoveredTileModuleResult then
@@ -139,21 +141,21 @@ return function(p1)
 	local LinesOfText: number = if LicenseDescription then 2 else 3
 	local UseMemoResult = ReactModule.useMemo(function(): number
 		-- upvalues: Name1 (copy), ShowDescription (copy), LinesOfText (copy), HideGameStats (copy), LicenseDescription (copy)
-		local Count = 0
+		local Total = 0
 		
 		if Name1 and Name1 ~= "" then
-			Count += 1
+			Total += 1
 		end
 		if ShowDescription then
-			Count += LinesOfText
+			Total += LinesOfText
 		end
 		if not HideGameStats then
-			Count += 1
+			Total += 1
 		end
 		if LicenseDescription then
-			Count += 1
+			Total += 1
 		end
-		return Count
+		return Total
 	end, {
 		Name1,
 		ShowDescription,
@@ -246,7 +248,9 @@ return function(p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.new(0, 0))
 	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: GameTileViewConfigModule (upval), UseDesignTokensResult (copy), UseStateResult (copy), GameTileLayoutType (copy), IsContained (copy), p1 (copy), UseMemoResult (copy), UseTokensResult (copy)
-		return UseStateResult.Y - GameTileViewConfigModule.getTileHeight(UseDesignTokensResult, UseStateResult.X, GameTileLayoutType, IsContained, false, false, p1.textSizeOffset, nil, 1, UseMemoResult, UseTokensResult, true)
+		local TileHeight = GameTileViewConfigModule.getTileHeight(UseDesignTokensResult, UseStateResult.X, GameTileLayoutType, IsContained, false, false, p1.textSizeOffset, nil, 1, UseMemoResult, UseTokensResult, true)
+		
+		return UseStateResult.Y - TileHeight
 	end, {
 		UseDesignTokensResult, UseStateResult, GameTileLayoutType, IsContained,
 		p1.textSizeOffset, 1, UseMemoResult, UseTokensResult

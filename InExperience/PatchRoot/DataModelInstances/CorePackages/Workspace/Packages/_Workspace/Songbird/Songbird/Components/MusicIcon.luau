@@ -1,4 +1,7 @@
-﻿local Songbird = script:FindFirstAncestor("Songbird")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Songbird = script:FindFirstAncestor("Songbird")
 local FoundationModule = require(Songbird.Parent.Foundation)
 local ReactModule = require(Songbird.Parent.React)
 local CreateNextOrderFunction = require(Songbird.Parent.ReactUtils).createNextOrder

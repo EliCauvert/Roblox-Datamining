@@ -1,9 +1,12 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Players = game:GetService("Players")
 local ReactModule = require(script:FindFirstAncestor("AvatarWorkshop").Parent.React)
 local _Color3 = Color3.fromRGB(218, 203, 173)
 local _Color3_1 = Color3.fromRGB(163, 162, 165)
 
-local function _(p1)
+local function createBodyDescription(p1) --[[ Line: 36 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: _Color3_1 (copy)
 	local HumanoidDescription = Instance.new("HumanoidDescription")
 	HumanoidDescription.Head = p1.head
@@ -23,7 +26,7 @@ local function _(p1)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), Players (copy), _Color3_1 (copy), _Color3 (copy)
+	-- upvalues: ReactModule (copy), Players (copy), _Color3_1 (copy), _Color3 (copy), createBodyDescription (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(nil)
@@ -41,13 +44,13 @@ return function(p1)
 	local RightLeg = p1.rightLeg
 	local LeftLeg = p1.leftLeg
 	ReactModule.useEffect(function()
-		-- upvalues: Players (upval), Head (copy), Torso (copy), RightArm (copy), LeftArm (copy), RightLeg (copy), LeftLeg (copy), _Color3_1 (upval), UseRefResult1 (copy), UseBindingResult2 (copy)
+		-- upvalues: Players (upval), Head (copy), Torso (copy), RightArm (copy), LeftArm (copy), RightLeg (copy), LeftLeg (copy), _Color3_1 (upval), UseRefResult1 (copy), UseBindingResult2 (copy), createBodyDescription (upval)
 		local Flag = false
 		task.spawn(function()
-			-- upvalues: Players (upval), Head (upval), Torso (upval), RightArm (upval), LeftArm (upval), RightLeg (upval), LeftLeg (upval), _Color3_1 (upval), UseRefResult1 (upval), Flag (ref), UseBindingResult2 (upval)
+			-- upvalues: Players (upval), Head (upval), Torso (upval), RightArm (upval), LeftArm (upval), RightLeg (upval), LeftLeg (upval), _Color3_1 (upval), UseRefResult1 (upval), Flag (ref), UseBindingResult2 (upval), createBodyDescription (upval)
 			local Success, Result = pcall(function()
-				-- upvalues: Players (upval), Head (upval), Torso (upval), RightArm (upval), LeftArm (upval), RightLeg (upval), LeftLeg (upval), _Color3_1 (upval)
-				local config = {
+				-- upvalues: Players (upval), Head (upval), Torso (upval), RightArm (upval), LeftArm (upval), RightLeg (upval), LeftLeg (upval), _Color3_1 (upval), createBodyDescription (upval)
+				local Data = {
 					head = Head,
 					torso = Torso,
 					rightArm = RightArm,
@@ -55,21 +58,8 @@ return function(p1)
 					rightLeg = RightLeg,
 					leftLeg = LeftLeg
 				}
-				local HumanoidDescription = Instance.new("HumanoidDescription")
-				HumanoidDescription.Head = config.head
-				HumanoidDescription.Torso = config.torso
-				HumanoidDescription.RightArm = config.rightArm
-				HumanoidDescription.LeftArm = config.leftArm
-				HumanoidDescription.RightLeg = config.rightLeg
-				HumanoidDescription.LeftLeg = config.leftLeg
-				HumanoidDescription.HeadColor = _Color3_1
-				HumanoidDescription.TorsoColor = _Color3_1
-				HumanoidDescription.RightArmColor = _Color3_1
-				HumanoidDescription.LeftArmColor = _Color3_1
-				HumanoidDescription.RightLegColor = _Color3_1
-				HumanoidDescription.LeftLegColor = _Color3_1
 				
-				return Players:CreateHumanoidModelFromDescriptionAsync(HumanoidDescription, Enum.HumanoidRigType.R15)
+				return Players:CreateHumanoidModelFromDescriptionAsync(createBodyDescription(Data), Enum.HumanoidRigType.R15)
 			end)
 			local Result1 = if Success then Result else nil
 			local Current = UseRefResult1.current
@@ -89,10 +79,8 @@ return function(p1)
 				end
 				Result1:PivotTo(CFrame.new())
 				local Pivot = Result1:GetPivot()
-				UseBindingResult2(CFrame.new(Pivot.Position + Pivot.LookVector * 6, Pivot.Position) - vector.create(0, 0.75, 0))
+				UseBindingResult2(CFrame.new(Pivot.Position + Pivot.LookVector * 6, Pivot.Position) - Vector3.new(0, 0.75, 0))
 				Result1.Parent = Current
-				
-				return
 			elseif Result1 then
 				Result1:Destroy()
 			end
@@ -108,7 +96,7 @@ return function(p1)
 	
 	return ReactModule.createElement("ViewportFrame", {
 		BackgroundTransparency = 1,
-		LightDirection = vector.create(-1, -1, 2),
+		LightDirection = Vector3.new(-1, -1, 2),
 		Size = UDim2.fromScale(1, 1),
 		LightColor = _Color3,
 		ref = UseRefResult

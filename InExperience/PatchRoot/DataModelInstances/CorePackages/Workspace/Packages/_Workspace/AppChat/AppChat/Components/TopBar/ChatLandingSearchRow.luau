@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local EnumScreensModule = require(AppChat.EnumScreens)
 local GetTopBarStoreModule = require(AppChat.Stores.GetTopBarStore)
@@ -40,11 +43,15 @@ return function(Frame)
 			SetScreenTopBarFunction(EnumScreensModule.ChatLanding, { shouldAutoFocusCenter = false })
 		end
 	end, { UseSignalStateResult, SetScreenTopBarFunction })
-	local UseResult = ReactModule.useCallback(function()
+	local UseResult = ReactModule.useCallback(function(FilterText)
+		-- upvalues: SetScreenTopBarFunction (copy), EnumScreensModule (upval)
+		SetScreenTopBarFunction(EnumScreensModule.ChatLanding, { filterText = FilterText })
+	end, { SetScreenTopBarFunction })
+	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: SetScreenTopBarFunction (copy), EnumScreensModule (upval)
 		SetScreenTopBarFunction(EnumScreensModule.ChatLanding, { shouldRenderCenter = false, filterText = "" })
 	end, { SetScreenTopBarFunction })
-	local UseResult1 = ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseTelemetryModuleResult (copy), ChatLandingTelemetryEventsModule (upval)
 		UseTelemetryModuleResult.emit(ChatLandingTelemetryEventsModule.ChatLandingSearchBtnClicked, {})
 	end, { UseTelemetryModuleResult })
@@ -53,15 +60,12 @@ return function(Frame)
 		exitTestId = "ChatLandingSearch",
 		text = UseSignalBindingResult,
 		placeholder = UseLocalizationResult.placeholder,
-		onChanged = ReactModule.useCallback(function(FilterText)
-			-- upvalues: SetScreenTopBarFunction (copy), EnumScreensModule (upval)
-			SetScreenTopBarFunction(EnumScreensModule.ChatLanding, { filterText = FilterText })
-		end, { SetScreenTopBarFunction }),
-		onExit = if IsHasExit then UseResult else nil,
+		onChanged = UseResult,
+		onExit = if IsHasExit then UseResult1 else nil,
 		exitVariant = Frame.exitVariant,
 		cancelText = UseLocalizationResult.cancelText,
 		shouldAutoFocus = UseSignalStateResult,
-		onFocusGained = if ReportFocusAsSearchEntry then UseResult1 else nil,
+		onFocusGained = if ReportFocusAsSearchEntry then UseResult2 else nil,
 		height = Frame.height,
 		paddingHorizontal = Frame.paddingHorizontal,
 		LayoutOrder = Frame.LayoutOrder,

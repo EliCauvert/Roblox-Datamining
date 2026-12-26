@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("MomentsCreation").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("MomentsCreation").Parent
 local _ = require(Parent.MomentsTypes)
 local GetFFlagMomentsStickerButtonFunction = require(Parent.MomentsCommon).Flags.GetFFlagMomentsStickerButton
 
@@ -31,12 +34,12 @@ return function(p1, p2, p3)
 		})
 	end
 	if GetFFlagMomentsStickerButtonFunction() and Edits and Edits.stickerOverlays then
-		for _, stickerOverlay in Edits.stickerOverlays do
-			if stickerOverlay.stickerURI then
+		for _, StickerOverlay in Edits.stickerOverlays do
+			if StickerOverlay.stickerURI then
 				table.insert(List, {
 					AssetId = 0,
 					Description = "Sticker",
-					Text = stickerOverlay.stickerURI
+					Text = StickerOverlay.stickerURI
 				})
 			end
 		end

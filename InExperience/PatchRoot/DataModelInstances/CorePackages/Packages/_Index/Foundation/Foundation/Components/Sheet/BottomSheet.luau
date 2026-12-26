@@ -1,11 +1,15 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 17.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local OtterModule = require(Parent.Otter)
 local ReactModule = require(Parent.React)
+local ReactOtterModule = require(Parent.ReactOtter)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local ReactUtilsModule = require(Parent.ReactUtils)
-local UseAnimatedBindingFunction = require(Parent.ReactOtter).useAnimatedBinding
+local UseAnimatedBindingFunction = ReactOtterModule.useAnimatedBinding
 local StateLayerAffordanceModule = require(Foundation.Enums.StateLayerAffordance)
 local UseElevationModule = require(Foundation.Providers.Elevation.useElevation)
 local UseOverlayModule = require(Foundation.Providers.Overlay.useOverlay)
@@ -23,20 +27,20 @@ local UseScreenHeightModule = require(script.Parent.useScreenHeight)
 local BackdropModule = require(Foundation.Components.Backdrop)
 local ViewModule = require(Foundation.Components.View)
 local UsePreferencesModule = require(Foundation.Providers.Preferences.usePreferences)
-local config = { defaultSnapPointIndex = 1, testId = "--foundation-sheet" }
+local Config = { defaultSnapPointIndex = 1, testId = "--foundation-sheet" }
 
-local function _(p1, p2, p3, p4: number)
-	local v1 = p1 - p3
-	local v2 = 25.132741228718345 * p4
-	local Exponential = math.exp(-v2)
-	local v3 = p2 + 25.132741228718345 * v1
+local function advanceCriticalDampedSpring(p1, p2, p3, Scale: number)
+	local A = p1 - p3
+	local ScaledScale = 25.132741228718345 * Scale
+	local Exponential = math.exp(-ScaledScale)
+	local B = p2 + 25.132741228718345 * A
 	
-	return p3 + (v1 + v3 * p4) * Exponential, (p2 - v3 * v2) * Exponential
+	return p3 + (A + B * Scale) * Exponential, (p2 - B * ScaledScale) * Exponential
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseScreenHeightModule (copy), ReactModule (copy), UseHardwareInsetsModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), FlagsModule (copy), ReactUtilsModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), ReactRobloxModule (copy), TypesModule (copy), DashModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), BackdropModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Config (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseScreenHeightModule (copy), ReactModule (copy), UseHardwareInsetsModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), FlagsModule (copy), ReactUtilsModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), ReactRobloxModule (copy), TypesModule (copy), DashModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), BackdropModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
 	local UseOverlayModuleResult = UseOverlayModule()
 	local UseTokensModuleResult = UseTokensModule()
 	local UseElevationModuleResult = UseElevationModule(ElevationLayerModule.Sheet, { stackAboveOwner = false })
@@ -49,15 +53,15 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		return { UseStateResult1 }
 	end, { UseStateResult1 })
 	local SnapPoints = WithDefaultsModuleResult.snapPoints or UseMemoResult
-	local UseResult = ReactModule.useCallback(function(p3: number)
+	local UseResult = ReactModule.useCallback(function(A: number)
 		-- upvalues: UseScreenHeightModuleResult (copy)
-		return if p3 > 1 then p3 else p3 * UseScreenHeightModuleResult
+		return if A > 1 then A else A * UseScreenHeightModuleResult
 	end, { UseScreenHeightModuleResult })
 	local Smallest2 = 0
-	local Smallest = 1e999
+	local Smallest = math.huge
 	
-	for _, snapPoint in SnapPoints do
-		local UseResultResult: number = UseResult(snapPoint)
+	for _, SnapPoint in SnapPoints do
+		local UseResultResult: number = UseResult(SnapPoint)
 		
 		if Smallest2 < UseResultResult then
 			Smallest2 = UseResultResult
@@ -99,10 +103,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	end, {})
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: WithDefaultsModuleResult (copy), UseBindingResult (copy), UseTokensModuleResult (copy), Smallest2 (ref), Smallest (ref)
-		return if WithDefaultsModuleResult.snapPoints == nil then nil else UseBindingResult:map(function(p3): number
-			-- upvalues: UseTokensModuleResult (upval), Smallest2 (upval), Smallest (upval)
-			return Smallest2 - math.clamp(p3 + UseTokensModuleResult.Margin.Small, Smallest, Smallest2)
-		end)
+		if WithDefaultsModuleResult.snapPoints == nil then
+			return nil
+		else
+			return UseBindingResult:map(function(p3): number
+				-- upvalues: UseTokensModuleResult (upval), Smallest2 (upval), Smallest (upval)
+				return Smallest2 - math.clamp(p3 + UseTokensModuleResult.Margin.Small, Smallest, Smallest2)
+			end)
+		end
 	end, {
 		WithDefaultsModuleResult.snapPoints == nil,
 		UseBindingResult,
@@ -126,8 +134,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		if UseRefResult12.current ~= Current then
 			UseRefResult12.current = Current
 			UseStateResult2_2(Current)
-			
-			return
 		end
 	end, {})
 	local UseResult3 = ReactModule.useCallback(function()
@@ -223,19 +229,18 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		local UseResultResult = UseResult9()
 		
 		if UseRefResult6.current then
-			if not UseRefResult7.current or UseBindingResult7:getValue() or UseResultResult then
-				local Current = UseRefResult5.current
-				local NoCurrent: boolean = Current == nil or Current.AbsoluteCanvasSize.Y - Current.AbsoluteWindowSize.Y - 1 <= UseBindingResult6:getValue()
-				local Current1: number = UseRefResult8.current
-				UseBindingResult2_6(not (UseRefResult7.current and (Current1 > 0 and IsValueBelow or Current1 < 0 and (NoCurrent and not UseResultResult))))
-				
-				return
+			if UseRefResult7.current and not UseBindingResult7:getValue() and not UseResultResult then return end
+			local Current = UseRefResult5.current
+			local IsYBelow = true
+			
+			if Current ~= nil then
+				local Value = UseBindingResult6:getValue()
+				IsYBelow = Current.AbsoluteCanvasSize.Y - Current.AbsoluteWindowSize.Y - 1 <= Value
 			end
-			return
+			local Current1: number = UseRefResult8.current
+			UseBindingResult2_6(not (UseRefResult7.current and (Current1 > 0 and IsValueBelow or Current1 < 0 and (IsYBelow and not UseResultResult))))
 		elseif not UseResultResult and UseRefResult8.current < 0 or UseRefResult8.current > 0 and IsValueBelow and UseRefResult7.current then
 			UseBindingResult2_6(false)
-			
-			return
 		else
 			if (UseRefResult8.current < 0 or UseRefResult8.current == 0) and UseResultResult then
 				UseBindingResult2_6(true)
@@ -248,42 +253,49 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		local CurrentDelta = UseRefResult3.current - Current / 2.35
 		local List = { { index = 0, position = 0 } }
 		
-		for Index, snapPoint in SnapPoints do
-			table.insert(List, { index = Index, position = UseResult5(snapPoint) })
+		for Index, SnapPoint in SnapPoints do
+			table.insert(List, { index = Index, position = UseResult5(SnapPoint) })
 		end
 		table.sort(List, function(A, B): boolean
 			-- upvalues: CurrentDelta (copy)
 			return math.abs(A.position - CurrentDelta) < math.abs(B.position - CurrentDelta)
 		end)
-		local Entry = List[1]
+		local Item = List[1]
 		
 		if not UseRefResult7.current then
 			UseRefResult11.current = -Current
 			
-			if Entry.index == 0 then
+			if Item.index == 0 then
 				UseResult8(true)
 				
 				return
 			end
-			UseResult6(Entry.index)
+			UseResult6(Item.index)
 		end
 	end, { SnapPoints, UseResult6, UseResult5, UseResult8 })
 	local UseResult12 = if FlagsModule.FoundationBottomSheetKeepsSnapPoint then ReactModule.useCallback(function()
 		-- upvalues: SnapPoints (copy), UseRefResult (copy), UseResult (copy), Smallest2 (ref), UseRefResult2 (copy)
 		local SnapPoint = SnapPoints[UseRefResult.current]
 		
-		if SnapPoint == nil or Smallest2 <= UseResult(SnapPoint) then return end
-		local Current = 1
-		
-		for i, snapPoint in SnapPoints do
-			if UseResult(SnapPoints[Current]) < UseResult(snapPoint) then
-				Current = i
+		if SnapPoint ~= nil then
+			local UseResultResult = UseResult(SnapPoint)
+			
+			if not (Smallest2 <= UseResultResult) then
+				local Current = 1
+				
+				for i, SnapPoint1 in SnapPoints do
+					local UseResultResult1 = UseResult(SnapPoint1)
+					
+					if UseResult(SnapPoints[Current]) < UseResultResult1 then
+						Current = i
+					end
+				end
+				UseRefResult.current = Current
+				
+				if UseRefResult2.current then
+					UseRefResult2.current(SnapPoints[Current], Current)
+				end
 			end
-		end
-		UseRefResult.current = Current
-		
-		if UseRefResult2.current then
-			UseRefResult2.current(SnapPoints[Current], Current)
 		end
 	end, { SnapPoints, UseResult, Smallest2 }) else nil
 	ReactModule.useEffect(function()
@@ -298,7 +310,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 				UseResult6(Current)
 				UseAnimatedBindingResult2(OtterModule.ease(0, { duration = UseTokensModuleResult.Time.Time_100 }))
 			end
-			UseBindingResult2_6(Smallest2 <= UseResult(SnapPoints[Current]) or UseRefResult6.current)
+			local UseResultResult = UseResult(SnapPoints[Current])
+			UseBindingResult2_6(Smallest2 <= UseResultResult or UseRefResult6.current)
 		end
 		return function()
 			-- upvalues: UseResult3 (upval)
@@ -461,7 +474,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 				else
 					UseResult6(NewCurrent)
 				end
-				UseBindingResult2_6(Smallest2 <= UseResult(SnapPoints[NewCurrent]) or UseRefResult6.current)
+				local UseResultResult = UseResult(SnapPoints[NewCurrent])
+				UseBindingResult2_6(Smallest2 <= UseResultResult or UseRefResult6.current)
 			end
 		})
 	})

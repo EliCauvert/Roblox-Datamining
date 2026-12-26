@@ -1,4 +1,7 @@
-﻿local Roact = require(game:GetService("CorePackages").Packages.InGameMenuDependencies).Roact
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Roact = require(game:GetService("CorePackages").Packages.InGameMenuDependencies).Roact
 local Parent = script.Parent.Parent.Parent.Parent
 local ControlsModule = require(Parent.Resources.Controls)
 local ControlLayoutContainerModule = require(script.Parent.Parent.ControlLayoutContainer)
@@ -15,7 +18,7 @@ return function(_)
 			PaddingRight = UDim.new(0, 95)
 		}),
 		SizeConstraint = Roact.createElement("UISizeConstraint", {
-			MaxSize = Vector2.new(1090, 1e999),
+			MaxSize = Vector2.new(1090, math.huge),
 			MinSize = Vector2.new(150, 0)
 		})
 	}
@@ -23,20 +26,20 @@ return function(_)
 	local Count1 = 0
 	local LayoutOrder = 1
 	
-	for _, keybind in ipairs(ControlsModule.keybinds) do
-		local Title = keybind.title
+	for _, Keybind in ipairs(ControlsModule.keybinds) do
+		local Title = Keybind.title
 		Count += 1
 		Elements[Title .. "_header"] = Roact.createElement(ControlEntryHeaderModule, { title = Title, LayoutOrder = LayoutOrder })
 		LayoutOrder += 1
 		
-		for i, control in ipairs(keybind.controls) do
+		for i, Control in ipairs(Keybind.controls) do
 			Count1 += 1
 			Elements[Title .. "_" .. i] = Roact.createElement(ControlEntryModule, {
 				LayoutOrder = LayoutOrder,
-				actionDescription = control.desc,
-				inputs = control.inputs,
-				isList = control.list,
-				hasDivider = i ~= #keybind.controls
+				actionDescription = Control.desc,
+				inputs = Control.inputs,
+				isList = Control.list,
+				hasDivider = i ~= #Keybind.controls
 			})
 			LayoutOrder += 1
 		end

@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("AccountUpgrade").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("AccountUpgrade").Parent.React)
 local BirthdaySheetViewModule = require(script.Parent.BirthdaySheetView)
 local UseBirthdaySheetViewModelModule = require(script.Parent.useBirthdaySheetViewModel)
 
@@ -9,5 +12,9 @@ end
 
 return function(p1)
 	-- upvalues: ReactModule (copy), OpenSheet (copy)
-	return if p1.isOpen then ReactModule.createElement(OpenSheet, p1) else nil
+	if p1.isOpen then
+		return ReactModule.createElement(OpenSheet, p1)
+	else
+		return nil
+	end
 end

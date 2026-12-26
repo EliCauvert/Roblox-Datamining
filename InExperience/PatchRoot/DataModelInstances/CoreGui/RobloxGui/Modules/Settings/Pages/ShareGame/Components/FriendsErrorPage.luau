@@ -1,4 +1,7 @@
-﻿local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local ShareGame = RobloxGui.Modules.Settings.Pages.ShareGame
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(ShareGame.Constants)
@@ -9,16 +12,16 @@ local FriendsErrorPage = RoactModule.PureComponent:extend("FriendsErrorPage")
 function FriendsErrorPage.render(p1)
 	-- upvalues: RoactModule (copy), Translator (copy), ConstantsModule (copy), ThemeModule (copy)
 	local ZIndex = p1.props.ZIndex
-	local Count = 0
+	local LayoutOrder = 0
 	
-	local function _(): number
-		-- upvalues: Count (ref)
-		Count += 1
+	local function incrementLayoutOrder(): number
+		-- upvalues: LayoutOrder (ref)
+		LayoutOrder += 1
 		
-		return Count
+		return LayoutOrder
 	end
 	
-	Count += 1
+	LayoutOrder += 1
 	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -40,7 +43,7 @@ function FriendsErrorPage.render(p1)
 			TextColor3 = ConstantsModule.Color.GRAY5,
 			TextSize = ThemeModule.textSize(21),
 			Font = ThemeModule.font(Enum.Font.SourceSans),
-			LayoutOrder = Count,
+			LayoutOrder = LayoutOrder,
 			Size = UDim2.new(0, 280, 0, 42),
 			TextYAlignment = Enum.TextYAlignment.Top,
 			ZIndex = ZIndex

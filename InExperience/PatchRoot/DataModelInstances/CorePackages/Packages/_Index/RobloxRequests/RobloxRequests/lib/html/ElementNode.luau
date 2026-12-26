@@ -1,42 +1,45 @@
-﻿local t = {}
-t.mt = { __index = t }
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.2ms ]]
 
-function t:new(List)
-	-- upvalues: t (copy)
-	local t1 = {}
-	local IsMetaMatch = getmetatable(List) == t.mt or nil
+local T = {}
+T.mt = { __index = T }
+
+function T:new(List)
+	-- upvalues: T (copy)
+	local T1 = {}
+	local IsMetaMatch = getmetatable(List) == T.mt or nil
 	
 	if type(List) == "table" then
 		if IsMetaMatch or #List <= 0 then
 			for i in pairs(List) do
-				t1[i] = true
+				T1[i] = true
 			end
 		else
-			for _, value in ipairs(List) do
-				t1[value] = true
+			for _, Value in ipairs(List) do
+				T1[Value] = true
 			end
 		end
 	elseif List ~= nil then
-		t1 = { [List] = true }
+		T1 = { [List] = true }
 	end
-	return (setmetatable(t1, t.mt))
+	return (setmetatable(T1, T.mt))
 end
 
-function t.add(p1, Key)
+function T.add(p1, Key)
 	if Key ~= nil then
 		p1[Key] = true
 	end
 	return p1
 end
 
-function t.remove(p1, Key)
+function T.remove(p1, Key)
 	if Key ~= nil then
 		p1[Key] = nil
 	end
 	return p1
 end
 
-function t.tolist(List)
+function T.tolist(List)
 	local List1 = {}
 	
 	for i in pairs(List) do
@@ -45,64 +48,67 @@ function t.tolist(List)
 	return List1
 end
 
-t.to_list = t.tolist
+T.to_list = T.tolist
 
-function t.mt.__add(p1, p2)
-	-- upvalues: t (copy)
-	local NewResult = t:new()
-	local NewResult1 = t:new(p2)
+function T.mt.__add(p1, p2)
+	-- upvalues: T (copy)
+	local NewResult = T:new()
+	local NewResult1 = T:new(p1)
+	local NewResult2 = T:new(p2)
 	
-	for i in pairs((t:new(p1))) do
+	for i in pairs(NewResult1) do
 		NewResult[i] = true
 	end
-	for i1 in pairs(NewResult1) do
+	for i1 in pairs(NewResult2) do
 		NewResult[i1] = true
 	end
 	return NewResult
 end
 
-function t.mt.__sub(p3, p4)
-	-- upvalues: t (copy)
-	local NewResult = t:new()
-	local NewResult1 = t:new(p4)
+function T.mt.__sub(p3, p4)
+	-- upvalues: T (copy)
+	local NewResult = T:new()
+	local NewResult1 = T:new(p3)
+	local NewResult2 = T:new(p4)
 	
-	for i in pairs((t:new(p3))) do
+	for i in pairs(NewResult1) do
 		NewResult[i] = true
 	end
-	for i1 in pairs(NewResult1) do
+	for i1 in pairs(NewResult2) do
 		NewResult[i1] = nil
 	end
 	return NewResult
 end
 
-function t.mt.__mul(p5, p6)
-	-- upvalues: t (copy)
-	local NewResult = t:new()
-	local NewResult1 = t:new(p6)
+function T.mt.__mul(p5, p6)
+	-- upvalues: T (copy)
+	local NewResult = T:new()
+	local NewResult1 = T:new(p5)
+	local NewResult2 = T:new(p6)
 	
-	for i in pairs((t:new(p5))) do
-		NewResult[i] = NewResult1[i]
+	for i in pairs(NewResult1) do
+		NewResult[i] = NewResult2[i]
 	end
 	return NewResult
 end
 
-function t.mt.__tostring(List): string
+function T.mt.__tostring(List): string
 	local Text = "{"
-	local v1 = ""
+	local Str = ""
 	
 	for i in pairs(List) do
-		Text ..= v1 .. tostring(i)
-		v1 = ", "
+		Text ..= Str .. tostring(i)
+		Str = ", "
 	end
 	return Text .. "}"
 end
 
-local ElementNodeModule = {}
-ElementNodeModule.mt = { __index = ElementNodeModule }
+local Module = {}
+Module.mt = { __index = Module }
 
-function ElementNodeModule:new(Index, Text: string, Parent, p7, _closestart, _closeend)
-	-- upvalues: t (copy), ElementNodeModule (copy)
-	local config = {
+function Module:new(Index, Text: string, Parent, p7, _closestart, _closeend)
+	-- upvalues: T (copy), Module (copy)
+	local Data = {
 		level = 0,
 		parent = nil,
 		root = nil,
@@ -116,66 +122,66 @@ function ElementNodeModule:new(Index, Text: string, Parent, p7, _closestart, _cl
 		_closeend = _closeend,
 		attributes = {},
 		classes = {},
-		deepernodes = t:new(),
+		deepernodes = T:new(),
 		deeperelements = {},
 		deeperattributes = {},
 		deeperids = {},
 		deeperclasses = {}
 	}
-	config.attrs = config.attributes
-	config.children = config.nodes
-	config.descendants = config.deepernodes
-	config.descendant_elements = config.deeperelements
-	config.descendant_attrs = config.deeperattributes
-	config.descendent_ids = config.deeperids
-	config.descendant_classes = config.deeperclasses
+	Data.attrs = Data.attributes
+	Data.children = Data.nodes
+	Data.descendants = Data.deepernodes
+	Data.descendant_elements = Data.deeperelements
+	Data.descendant_attrs = Data.deeperattributes
+	Data.descendent_ids = Data.deeperids
+	Data.descendant_classes = Data.deeperclasses
 	
 	if Parent then
 		if p7 then
-			config.root = Parent.root
-			config.parent = Parent
-			config.level = Parent.level + 1
-			table.insert(Parent.nodes, config)
+			Data.root = Parent.root
+			Data.parent = Parent
+			Data.level = Parent.level + 1
+			table.insert(Parent.nodes, Data)
 		else
-			config.root = Parent.root
-			config.parent = Parent.parent or Parent
-			config.level = Parent.level
-			table.insert(Parent.parent and Parent.parent.nodes or Parent.nodes, config)
+			Data.root = Parent.root
+			Data.parent = Parent.parent or Parent
+			Data.level = Parent.level
+			table.insert(Parent.parent and Parent.parent.nodes or Parent.nodes, Data)
 		end
 	else
-		config.name = "root"
-		config.root = config
-		config._text = Text
+		Data.name = "root"
+		Data.root = Data
+		Data._text = Text
 		local Length = string.len(Text)
-		config._openstart = 1
-		config._openend = Length
-		config._closestart = 1
-		config._closeend = Length
+		Data._openstart = 1
+		Data._openend = Length
+		Data._closestart = 1
+		Data._closeend = Length
 	end
-	return (setmetatable(config, ElementNodeModule.mt))
+	return (setmetatable(Data, Module.mt))
 end
 
-function ElementNodeModule.text(p7): string
+function Module.text(p7): string
 	return (string.sub(p7.root._text, p7._openstart, p7._closeend))
 end
 
-ElementNodeModule.gettext = ElementNodeModule.text
+Module.gettext = Module.text
 
-function ElementNodeModule.settext(p7, _text)
+function Module.settext(p7, _text)
 	p7.root._text = _text
 end
 
-function ElementNodeModule.textonly(p7)
+function Module.textonly(p7)
 	return (p7:text():gsub("<[^>]*>", ""))
 end
 
-function ElementNodeModule.content(p7): string
+function Module.content(p7): string
 	return (string.sub(p7.root._text, p7._openend + 1, p7._closestart - 1))
 end
 
-ElementNodeModule.getcontent = ElementNodeModule.content
+Module.getcontent = Module.content
 
-function ElementNodeModule.addattribute(p7, Text: string, Text1: string)
+function Module.addattribute(p7, Text: string, Text1: string)
 	p7.attributes[Text] = Text1
 	
 	if string.lower(Text) == "id" then
@@ -190,18 +196,18 @@ function ElementNodeModule.addattribute(p7, Text: string, Text1: string)
 	end
 end
 
-function ElementNodeModule.links(p8)
+function Module.links(p8)
 	local Hrefs = {}
 	
-	for _, value in ipairs(p8:select("a[href]")) do
-		if #value.attributes.href > 0 then
-			table.insert(Hrefs, value.attributes.href)
+	for _, Value in ipairs(p8:select("a[href]")) do
+		if #Value.attributes.href > 0 then
+			table.insert(Hrefs, Value.attributes.href)
 		end
 	end
 	return Hrefs
 end
 
-function ElementNodeModule.absolutelinks(p9, p10)
+function Module.absolutelinks(p9, p10)
 	local Text = (p10 or (p9.page_url or "")):split("?")[1]:split("#")[1]
 	local Parts = Text:split("://")
 	local Part = Parts[#Parts]:split("/")[1]
@@ -211,9 +217,9 @@ function ElementNodeModule.absolutelinks(p9, p10)
 	end
 	local Hrefs = {}
 	
-	for _, value in ipairs(p9:select("a[href]")) do
-		if #value.attributes.href > 0 then
-			local Href = value.attributes.href
+	for _, Value in ipairs(p9:select("a[href]")) do
+		if #Value.attributes.href > 0 then
+			local Href = Value.attributes.href
 			
 			if not Href:find("://") then
 				if Href:sub(1, 2) == "//" then
@@ -230,16 +236,16 @@ function ElementNodeModule.absolutelinks(p9, p10)
 	return Hrefs
 end
 
-ElementNodeModule.absolute_links = ElementNodeModule.absolutelinks
+Module.absolute_links = Module.absolutelinks
 
-local function _(p11, Key, p12)
-	-- upvalues: t (copy)
-	p11[Key] = p11[Key] or t:new()
-	p11[Key]:add(p12)
+local function insert(Deeperattributes, Id, Parent) --[[ Line: 208 | Recovered 4 calls inlined by the compiler ]]
+	-- upvalues: T (copy)
+	Deeperattributes[Id] = Deeperattributes[Id] or T:new()
+	Deeperattributes[Id]:add(Parent)
 end
 
-function ElementNodeModule.close(Parent, _closestart, _closeend)
-	-- upvalues: t (copy)
+function Module.close(Parent, _closestart, _closeend)
+	-- upvalues: T (copy), insert (copy)
 	if _closestart and _closeend then
 		Parent._closestart = _closestart
 		Parent._closeend = _closeend
@@ -251,24 +257,20 @@ function ElementNodeModule.close(Parent, _closestart, _closeend)
 		Parent1.deepernodes:add(Parent)
 		local Deeperelements = Parent1.deeperelements
 		local Name = Parent.name
-		Deeperelements[Name] = Deeperelements[Name] or t:new()
-		Deeperelements[Name]:add(Parent)
+		insert(Deeperelements, Name, Parent)
 		
-		for attribute in pairs(Parent.attributes) do
+		for Attribute in pairs(Parent.attributes) do
 			local Deeperattributes = Parent1.deeperattributes
-			Deeperattributes[attribute] = Deeperattributes[attribute] or t:new()
-			Deeperattributes[attribute]:add(Parent)
+			insert(Deeperattributes, Attribute, Parent)
 		end
 		if Parent.id then
 			local Deeperids = Parent1.deeperids
 			local Id = Parent.id
-			Deeperids[Id] = Deeperids[Id] or t:new()
-			Deeperids[Id]:add(Parent)
+			insert(Deeperids, Id, Parent)
 		end
-		for _, class in ipairs(Parent.classes) do
+		for _, Class in ipairs(Parent.classes) do
 			local Deeperclasses = Parent1.deeperclasses
-			Deeperclasses[class] = Deeperclasses[class] or t:new()
-			Deeperclasses[class]:add(Parent)
+			insert(Deeperclasses, Class, Parent)
 		end
 	end
 end
@@ -278,11 +280,11 @@ local function escape(Text: string): string
 end
 
 local function _select(p11, Text: string)
-	-- upvalues: t (copy), escape (copy)
+	-- upvalues: T (copy), escape (copy)
 	if not Text or type(Text) ~= "string" or Text == "" then
-		return t:new()
+		return T:new()
 	end
-	local config = {
+	local Map = {
 		[""] = p11.deeperelements,
 		["["] = p11.deeperattributes,
 		["#"] = p11.deeperids,
@@ -290,37 +292,37 @@ local function _select(p11, Text: string)
 	}
 	
 	local function match(p12, Text: string)
-		-- upvalues: t (upval), config (copy), p11 (copy), escape (upval)
+		-- upvalues: T (upval), Map (copy), p11 (copy), escape (upval)
+		local v1 = nil
 		local v2 = nil
-		local v3 = nil
 		local Text1: string? = nil
 		
 		if p12 == "[" then
-			Text, v2, v3, Text1 = string.match(Text, "([^=|%*~%$!%^]+)([|%*~%$!%^]?)(=?)(.*)")
+			Text, v1, v2, Text1 = string.match(Text, "([^=|%*~%$!%^]+)([|%*~%$!%^]?)(=?)(.*)")
 		end
-		local NewResult = t:new(config[p12][Text])
+		local NewResult = T:new(Map[p12][Text])
 		
-		if v3 == "=" then
+		if v2 == "=" then
 			if #Text1 < 2 then
 				Text1 = "'" .. Text1 .. "'"
 			end
 			local Segment = string.sub(Text1, 2, #Text1 - 1)
 			
-			if v2 == "!" then
-				NewResult = t:new(p11.deepernodes)
+			if v1 == "!" then
+				NewResult = T:new(p11.deepernodes)
 			end
 			for i in pairs(NewResult) do
 				local Attribute: string = i.attributes[Text]
 				
-				if v2 == "" and Attribute ~= Segment then
+				if v1 == "" and Attribute ~= Segment then
 					NewResult:remove(i)
-				elseif v2 == "!" and Attribute == Segment then
+				elseif v1 == "!" and Attribute == Segment then
 					NewResult:remove(i)
-				elseif v2 == "|" and string.match(Attribute, "^[^-]*") ~= Segment then
+				elseif v1 == "|" and string.match(Attribute, "^[^-]*") ~= Segment then
 					NewResult:remove(i)
-				elseif v2 == "*" and string.match(Attribute, escape(Segment)) ~= Segment then
+				elseif v1 == "*" and string.match(Attribute, escape(Segment)) ~= Segment then
 					NewResult:remove(i)
-				elseif v2 == "~" then
+				elseif v1 == "~" then
 					NewResult:remove(i)
 					
 					for i1 in string.gmatch(Attribute, "%S+") do
@@ -329,9 +331,9 @@ local function _select(p11, Text: string)
 							break
 						end
 					end
-				elseif v2 == "^" and string.match(Attribute, "^" .. string.gsub(Segment, "([%^%$%(%)%%%.%[%]%*%+%-%?])", "%%%1")) ~= Segment then
+				elseif v1 == "^" and string.match(Attribute, "^" .. string.gsub(Segment, "([%^%$%(%)%%%.%[%]%*%+%-%?])", "%%%1")) ~= Segment then
 					NewResult:remove(i)
-				elseif v2 == "$" and string.match(Attribute, string.gsub(Segment, "([%^%$%(%)%%%.%[%]%*%+%-%?])", "%%%1") .. "$") ~= Segment then
+				elseif v1 == "$" and string.match(Attribute, string.gsub(Segment, "([%^%$%(%)%%%.%[%]%*%+%-%?])", "%%%1") .. "$") ~= Segment then
 					NewResult:remove(i)
 				end
 			end
@@ -339,22 +341,22 @@ local function _select(p11, Text: string)
 		return NewResult
 	end
 	
-	local NewResult, NewResult2, NewResult3 = t:new({ p11 })
+	local NewResult, NewResult2, NewResult3 = T:new({ p11 })
 	
 	for Text1 in string.gmatch(Text, "%S+") do
 		if Text1 == ">" then
 			NewResult3 = true
 			continue
 		end
-		NewResult2 = t:new()
+		NewResult2 = T:new()
 		
 		for i in pairs(NewResult) do
-			NewResult2 += if NewResult3 then t:new(i.nodes) else i.deepernodes
+			NewResult2 += if NewResult3 then T:new(i.nodes) else i.deepernodes
 		end
 		NewResult3 = false
 		
 		if Text1 ~= "*" then
-			local NewResult1, NewResult2_1 = t:new()
+			local NewResult1, NewResult2_1 = T:new()
 			local Init = 0
 			while true do
 				local _, FoundAt3_1, FoundAt4, Text2, FoundAt6, FoundAt7
@@ -382,7 +384,7 @@ local function _select(p11, Text: string)
 				end
 			end
 			NewResult2 -= NewResult1
-			NewResult = t:new(NewResult2)
+			NewResult = T:new(NewResult2)
 		end
 	end
 	local List = NewResult2:tolist()
@@ -393,11 +395,11 @@ local function _select(p11, Text: string)
 	return List
 end
 
-function ElementNodeModule.select(p13, p14)
+function Module.select(p13, p14)
 	-- upvalues: _select (copy)
 	return _select(p13, p14)
 end
 
-ElementNodeModule.mt.__call = _select
+Module.mt.__call = _select
 
-return ElementNodeModule
+return Module

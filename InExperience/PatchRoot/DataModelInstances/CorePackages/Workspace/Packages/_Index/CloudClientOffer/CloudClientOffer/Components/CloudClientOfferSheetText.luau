@@ -1,5 +1,9 @@
-﻿local CloudClientOffer = script:FindFirstAncestor("CloudClientOffer")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local CloudClientOffer = script:FindFirstAncestor("CloudClientOffer")
 local _ = require(CloudClientOffer.createCloudClientOffer)
+local FIntLuaAppCloudClientRobloxRealityDemoMinutesModule = require(CloudClientOffer.Flags.FIntLuaAppCloudClientRobloxRealityDemoMinutes)
 local FStringLuaAppCloudClientRobloxRealityNameModule = require(CloudClientOffer.Flags.FStringLuaAppCloudClientRobloxRealityName)
 
 return {
@@ -15,7 +19,7 @@ return {
 		features = {
 			{
 				"Feature.CloudClient.Label.RobloxRealityDemoLength",
-				minutes = require(CloudClientOffer.Flags.FIntLuaAppCloudClientRobloxRealityDemoMinutes)
+				minutes = FIntLuaAppCloudClientRobloxRealityDemoMinutesModule
 			},
 			"Feature.CloudClient.Label.RobloxRealityGraphics",
 			"Feature.CloudClient.Label.RobloxRealityPlusOnly"

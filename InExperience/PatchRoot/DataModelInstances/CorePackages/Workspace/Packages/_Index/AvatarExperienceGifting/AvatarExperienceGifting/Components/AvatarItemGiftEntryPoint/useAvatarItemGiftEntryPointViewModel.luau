@@ -1,4 +1,7 @@
-﻿local AvatarExperienceGifting = script:FindFirstAncestor("AvatarExperienceGifting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local AvatarExperienceGifting = script:FindFirstAncestor("AvatarExperienceGifting")
 local Parent = AvatarExperienceGifting.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Gifting)
@@ -21,8 +24,6 @@ return function(Frame)
 		-- upvalues: CanGift (copy), CollectibleItemId (copy), UseNavigationResult (copy), AvatarScreen (upval)
 		if CanGift and CollectibleItemId ~= nil and CollectibleItemId ~= "" then
 			UseNavigationResult.navigate(AvatarScreen.SendGiftRecipientPicker, { collectibleItemId = CollectibleItemId })
-			
-			return
 		end
 	end, { CanGift, CollectibleItemId, UseNavigationResult })
 	

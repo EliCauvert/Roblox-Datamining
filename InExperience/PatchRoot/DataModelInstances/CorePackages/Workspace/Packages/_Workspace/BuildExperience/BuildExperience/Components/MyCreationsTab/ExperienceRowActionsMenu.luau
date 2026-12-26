@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
@@ -28,7 +31,7 @@ local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local PopoverSide = FoundationModule.Enums.PopoverSide
 local PrivacyType = UniverseConfigurationModule.PrivacyType
 
-local function _(TelemetryGranularity)
+local function getTelemetryGranularity(TelemetryGranularity)
 	return {
 		universeId = TelemetryGranularity.universeId,
 		placeId = TelemetryGranularity.placeId,

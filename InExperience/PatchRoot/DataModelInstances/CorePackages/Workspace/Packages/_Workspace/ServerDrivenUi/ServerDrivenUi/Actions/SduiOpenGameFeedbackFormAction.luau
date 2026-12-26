@@ -1,16 +1,22 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
-local Game = require(Parent.DataHydration).Game
-local SetCentralOverlayFunction = require(Parent.CentralOverlay).Actions.SetCentralOverlay
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+local CentralOverlayModule = require(Parent.CentralOverlay)
+local DataHydrationModule = require(Parent.DataHydration)
+local PlayerFeedbackModule = require(Parent.PlayerFeedback)
+local Game = DataHydrationModule.Game
+local SetCentralOverlayFunction = CentralOverlayModule.Actions.SetCentralOverlay
 local CentralOverlayType = require(Parent.RobloxAppEnums).CentralOverlayType
-local PlayerFeedbackEvents = require(Parent.PlayerFeedback).Analytics.Events.PlayerFeedbackEvents
+local PlayerFeedbackEvents = PlayerFeedbackModule.Analytics.Events.PlayerFeedbackEvents
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local GetSduiClientPageScopeFunction = SduiCoreSystemModule.getSduiClientPageScope
-local config = { [true] = "Upvote", [false] = "Downvote" }
+local Map = { [true] = "Upvote", [false] = "Downvote" }
 
 return function(p1, _, p2, _)
-	-- upvalues: SduiErrorType (copy), SduiActionType (copy), Game (copy), config (copy), PlayerFeedbackEvents (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), GetSduiClientPageScopeFunction (copy)
+	-- upvalues: SduiErrorType (copy), SduiActionType (copy), Game (copy), Map (copy), PlayerFeedbackEvents (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), GetSduiClientPageScopeFunction (copy)
 	local ActionParams = p1 and p1.actionParams or nil
 	
 	if ActionParams == nil then
@@ -54,12 +60,12 @@ return function(p1, _, p2, _)
 		
 		return
 	end
-	local Entry = config[DataResult1.userVote]
+	local Entry = Map[DataResult1.userVote]
 	local Category = nil
 	
-	for _, category in DataResult.categories do
-		if category.type == Entry then
-			Category = category
+	for _, Category1 in DataResult.categories do
+		if Category1.type == Entry then
+			Category = Category1
 			break
 		end
 	end
@@ -68,8 +74,6 @@ return function(p1, _, p2, _)
 			name = SduiActionType.OpenGameFeedbackForm,
 			message = `No matching vote category found for type: {tostring(Entry)}`
 		}, p2.appPage)
-		
-		return
 	else
 		PlayerFeedbackEvents.ClickPlayerFeedbackPromptCta(p2.dependencies.eventIngest, RootPlaceId)
 		local PlayerFeedbackMetadata = {

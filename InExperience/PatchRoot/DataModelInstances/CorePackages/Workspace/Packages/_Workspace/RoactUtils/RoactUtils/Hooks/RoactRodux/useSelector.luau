@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("RoactUtils").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Parent = script:FindFirstAncestor("RoactUtils").Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local ReactModule = require(Parent.React)
 local DashModule = require(Parent.Dash)
@@ -10,8 +13,8 @@ end
 
 function useSelectorWithStore(Callback, Callback1, p1)
 	-- upvalues: ReactModule (copy)
-	local _, UseReducerResult2 = ReactModule.useReducer(function(p2: number): number
-		return p2 + 1
+	local _, UseReducerResult2 = ReactModule.useReducer(function(A: number): number
+		return A + 1
 	end, 0)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -30,8 +33,6 @@ function useSelectorWithStore(Callback, Callback1, p1)
 		
 		if UseRefResult3.current == nil or not Callback1(CallbackResult, UseRefResult3.current) then
 			Current = CallbackResult
-			
-			return
 		else
 			Current = UseRefResult3.current
 		end

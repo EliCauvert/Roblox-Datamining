@@ -1,6 +1,9 @@
-﻿local _ = require(script.Parent.FollowingStoreTypes)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local _ = require(script.Parent.FollowingStoreTypes)
 local FollowingUpdateErrorTypeEnumModule = require(script.Parent.FollowingUpdateErrorTypeEnum)
-local config = {
+local Map = {
 	[2] = FollowingUpdateErrorTypeEnumModule.Blocked,
 	[3] = FollowingUpdateErrorTypeEnumModule.Blocked,
 	[8] = FollowingUpdateErrorTypeEnumModule.SelfFollow,
@@ -11,9 +14,9 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: config (copy), FollowingUpdateErrorTypeEnumModule (copy)
+	-- upvalues: Map (copy), FollowingUpdateErrorTypeEnumModule (copy)
 	local ResponseCode = if type(p1) == "table" then p1.responseCode else nil
-	local Entry = if type(ResponseCode) == "number" then config[ResponseCode] else nil
+	local Entry = if type(ResponseCode) == "number" then Map[ResponseCode] else nil
 	
 	return {
 		type = "error",

@@ -1,4 +1,7 @@
-﻿local Dictionary = require(script:FindFirstAncestor("ExpChatShared").Parent.llama).Dictionary
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Dictionary = require(script:FindFirstAncestor("ExpChatShared").Parent.llama).Dictionary
 
 return function(p1, Text: string)
 	-- upvalues: Dictionary (copy)

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local UIBlox = InGameMenuDependenciesModule.UIBlox
@@ -88,7 +91,7 @@ function TextEntryField.renderWithSelectionCursor(p1, Callback)
 		local Body = p2.Font.Body
 		local X: number = ComponentAssetsCircle17.ImageRectSize.X
 		local Y = X / 2
-		local config = {
+		local Data = {
 			ScrollingFrame = Roact.createElement("ScrollingFrame", {
 				Size = UDim2.new(1, -24, 1, -44),
 				AnchorPoint = Vector2.new(0.5, 0),
@@ -133,8 +136,6 @@ function TextEntryField.renderWithSelectionCursor(p1, Callback)
 						-- upvalues: p1 (upval), p2 (copy), Body (copy)
 						if p1.props.maxTextLength < utf8.len(utf8.nfcnormalize(TextBox.Text)) then
 							TextBox.Text = string.sub(TextBox.Text, 1, utf8.offset(TextBox.Text, p1.props.maxTextLength + 1) - 1)
-							
-							return
 						else
 							p1.props.textChanged(TextBox.Text)
 							p1:setState({ cursorPosition = TextBox.CursorPosition }, function()
@@ -204,27 +205,31 @@ function TextEntryField.renderWithSelectionCursor(p1, Callback)
 			})
 		}
 		
-		return if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, {
-			Image = AssetsModule.Images.RoundedRectImageKey,
-			imageStyle = {
-				Color3 = p2.Theme.BackgroundMuted.Color,
-				Transparency = p2.Theme.BackgroundMuted.Transparency
-			},
-			Position = p1.props.Position,
-			Size = p1.props.Size,
-			LayoutOrder = p1.props.LayoutOrder,
-			slice = { center = Rect.new(8, 8, 9, 9) }
-		}, config) else Roact.createElement(ImageSetLabel, {
-			BackgroundTransparency = 1,
-			Image = AssetsModule.Images.RoundedRect.Image,
-			ImageColor3 = p2.Theme.BackgroundMuted.Color,
-			ImageTransparency = p2.Theme.BackgroundMuted.Transparency,
-			Position = p1.props.Position,
-			ScaleType = AssetsModule.Images.RoundedRect.ScaleType,
-			Size = p1.props.Size,
-			SliceCenter = AssetsModule.Images.RoundedRect.SliceCenter,
-			LayoutOrder = p1.props.LayoutOrder
-		}, config)
+		if FFlagCoreUiMigrateUIBloxToFoundation then
+			return Roact.createElement(Image, {
+				Image = AssetsModule.Images.RoundedRectImageKey,
+				imageStyle = {
+					Color3 = p2.Theme.BackgroundMuted.Color,
+					Transparency = p2.Theme.BackgroundMuted.Transparency
+				},
+				Position = p1.props.Position,
+				Size = p1.props.Size,
+				LayoutOrder = p1.props.LayoutOrder,
+				slice = { center = Rect.new(8, 8, 9, 9) }
+			}, Data)
+		else
+			return Roact.createElement(ImageSetLabel, {
+				BackgroundTransparency = 1,
+				Image = AssetsModule.Images.RoundedRect.Image,
+				ImageColor3 = p2.Theme.BackgroundMuted.Color,
+				ImageTransparency = p2.Theme.BackgroundMuted.Transparency,
+				Position = p1.props.Position,
+				ScaleType = AssetsModule.Images.RoundedRect.ScaleType,
+				Size = p1.props.Size,
+				SliceCenter = AssetsModule.Images.RoundedRect.SliceCenter,
+				LayoutOrder = p1.props.LayoutOrder
+			}, Data)
+		end
 	end)
 end
 
@@ -243,8 +248,6 @@ function TextEntryField.didUpdate(p1, p2, _)
 		end
 	elseif p1.textBoxRef.current and p1.textBoxRef.current:IsFocused() then
 		p1.textBoxRef.current:ReleaseFocus()
-		
-		return
 	end
 end
 

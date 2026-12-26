@@ -1,4 +1,7 @@
-﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
@@ -16,7 +19,7 @@ local Uiblox = BuilderIconsModule.Migration.uiblox
 local v1 = nil
 local Contexts = Enums.Contexts
 local EventTypes = Enums.EventTypes
-v1 = (function()
+local function Initialize()
 	-- upvalues: RobloxGui (copy), Uiblox (copy), BuilderIconsModule (copy), VRService (copy), ThemeModule (copy), CreateFunction (copy), TextService (copy), UtilityModule (copy), RbxAnalyticsService (copy), Contexts (copy), EventTypes (copy), EventNames (copy), CoreGui (copy)
 	local NewPage = require(RobloxGui.Modules.Settings.SettingsPageFactory):CreateNewPage()
 	local v2 = false
@@ -35,27 +38,27 @@ v1 = (function()
 	NewPage.TabHeader.Name = "RecordTab"
 	NewPage.TabHeader.TabLabel.Title.Text = "Record"
 	
-	local function onVREnabled()
+	local function onVREnabled() --[[ Line: 55 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: NewPage (copy), VRService (upval)
 		NewPage.TabHeader.Visible = not VRService.VREnabled
 	end
 	
-	NewPage.TabHeader.Visible = not VRService.VREnabled
+	onVREnabled()
 	VRService:GetPropertyChangedSignal("VREnabled"):connect(onVREnabled)
 	NewPage.Page.Name = "Record"
 	
-	local function makeTextLabel(Name, Text, p1, Page: Frame, LayoutOrder)
+	local function makeTextLabel(Name, Text, Enabled, Page: Frame, LayoutOrder)
 		-- upvalues: ThemeModule (upval), CreateFunction (upval), TextService (upval)
 		local XOffset = 10
-		local v3 = 0
-		local v4 = 10
+		local A = 0
+		local B = 10
 		local TextSizeResult = ThemeModule.textSize(24)
 		local FontResult = ThemeModule.font(Enum.Font.SourceSans)
 		
-		if p1 then
+		if Enabled then
 			XOffset = 10
-			v3 = 0
-			v4 = 0
+			A = 0
+			B = 0
 			TextSizeResult = ThemeModule.textSize(36)
 			FontResult = ThemeModule.font(Enum.Font.SourceSansBold, "Bold")
 		end
@@ -78,18 +81,18 @@ v1 = (function()
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Top,
 			Position = UDim2.new(0, XOffset, 0, 0),
-			Size = UDim2.new(1, -(XOffset + v3), 1, 0),
+			Size = UDim2.new(1, -(XOffset + A), 1, 0),
 			Parent = Parent
 		})
 		
-		local function onResized(p2)
-			-- upvalues: TextService (upval), Text (copy), Label (copy), Page (copy), XOffset (ref), v3 (ref), Parent (copy), v4 (ref)
-			if p2 == "AbsoluteSize" then
-				Parent.Size = UDim2.new(1, 0, 0, TextService:GetTextSize(Text, Label.TextSize, Label.Font, Vector2.new(Page.AbsoluteSize.X - XOffset - v3, 10000)).Y + v4)
+		local function onResized(p1)
+			-- upvalues: TextService (upval), Text (copy), Label (copy), Page (copy), XOffset (ref), A (ref), Parent (copy), B (ref)
+			if p1 == "AbsoluteSize" then
+				Parent.Size = UDim2.new(1, 0, 0, TextService:GetTextSize(Text, Label.TextSize, Label.Font, Vector2.new(Page.AbsoluteSize.X - XOffset - A, 10000)).Y + B)
 			end
 		end
 		
-		Parent.Size = UDim2.new(1, 0, 0, TextService:GetTextSize(Text, Label.TextSize, Label.Font, Vector2.new(Page.AbsoluteSize.X - XOffset - v3, 10000)).Y + v4)
+		Parent.Size = UDim2.new(1, 0, 0, TextService:GetTextSize(Text, Label.TextSize, Label.Font, Vector2.new(Page.AbsoluteSize.X - XOffset - A, 10000)).Y + B)
 		Page.Changed:connect(onResized)
 		
 		return Label, Parent
@@ -128,8 +131,6 @@ v1 = (function()
 				
 				if Recording then
 					RecordButton2.RecordButtonTextLabel.Text = "Stop Recording"
-					
-					return
 				else
 					RecordButton2.RecordButtonTextLabel.Text = "Record Video"
 				end
@@ -147,7 +148,9 @@ v1 = (function()
 	end
 	
 	return NewPage
-end)()
+end
+
+v1 = Initialize()
 v1.Displayed.Event:connect(function(p1)
 	-- upvalues: GuiService (copy), v1 (ref)
 	if p1 then

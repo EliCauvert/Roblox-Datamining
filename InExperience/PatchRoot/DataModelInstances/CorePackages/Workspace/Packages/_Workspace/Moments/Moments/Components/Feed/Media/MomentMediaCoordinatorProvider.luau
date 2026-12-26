@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local CoreGui = game:GetService("CoreGui")
 local HttpService = game:GetService("HttpService")
@@ -22,7 +25,7 @@ local CreateFeedMediaSourceModule = require(script.Parent.createFeedMediaSource)
 local GetFeedMuteVariantModule = require(Moments.Components.FeedMuteToggle.getFeedMuteVariant)
 local GetMomentsPreferencesStoreModule = require(Moments.Stores.GetMomentsPreferencesStore)
 
-local function _(): boolean
+local function shouldPauseWhenAppHidden(): boolean
 	-- upvalues: UserInputService (copy)
 	return UserInputService:GetDeviceType() ~= Enum.DeviceType.Desktop
 end
@@ -137,14 +140,14 @@ return function(p1)
 		local OnMediaItemFailedFunction = p1.onMediaItemFailed
 		
 		if OnMediaItemLoadAttemptedFunction == nil and OnMediaItemFailedFunction == nil then return end
-		local t = {}
-		local t1 = {}
+		local T = {}
+		local T1 = {}
 		local Flag = false
 		local Effect = SignalsModule.createEffect(function(p2)
-			-- upvalues: UseMemoResult4 (upval), OnMediaItemLoadAttemptedFunction (copy), t (copy), Flag (ref), OnMediaItemFailedFunction (copy), t1 (copy)
-			for i, value in UseMemoResult4.provider.getControllerMap(p2) do
-				if OnMediaItemLoadAttemptedFunction ~= nil and not t[i] then
-					t[i] = true
+			-- upvalues: UseMemoResult4 (upval), OnMediaItemLoadAttemptedFunction (copy), T (copy), Flag (ref), OnMediaItemFailedFunction (copy), T1 (copy)
+			for i, Value in UseMemoResult4.provider.getControllerMap(p2) do
+				if OnMediaItemLoadAttemptedFunction ~= nil and not T[i] then
+					T[i] = true
 					task.defer(function()
 						-- upvalues: Flag (upval), OnMediaItemLoadAttemptedFunction (upval), i (copy)
 						if not Flag then
@@ -152,10 +155,10 @@ return function(p1)
 						end
 					end)
 				end
-				local State = if OnMediaItemFailedFunction == nil then nil else value.getState(p2)
+				local State = if OnMediaItemFailedFunction == nil then nil else Value.getState(p2)
 				
-				if State ~= nil and State.readiness == "Failed" and not t1[i] then
-					t1[i] = true
+				if State ~= nil and State.readiness == "Failed" and not T1[i] then
+					T1[i] = true
 					local FailureReason = State.failureReason
 					task.defer(function()
 						-- upvalues: Flag (upval), OnMediaItemFailedFunction (upval), i (copy), FailureReason (copy)

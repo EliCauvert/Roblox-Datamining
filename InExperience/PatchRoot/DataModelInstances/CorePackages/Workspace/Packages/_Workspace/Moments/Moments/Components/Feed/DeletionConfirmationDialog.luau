@@ -1,10 +1,13 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local Dialog = FoundationModule.Dialog
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local config = {
+local Config = {
 	title = "Feature.Moments.Label.DeleteMomentTitle",
 	body = "Feature.Moments.Label.DeleteMomentBody",
 	delete = "Feature.Moments.Action.Delete",
@@ -12,8 +15,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), Dialog (copy), FoundationModule (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy), Dialog (copy), FoundationModule (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,

@@ -1,4 +1,7 @@
-﻿local Foundation = game:GetService("CorePackages").Packages._Index.Foundation.Foundation
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Foundation = game:GetService("CorePackages").Packages._Index.Foundation.Foundation
 local ReactModule = require(Foundation.Parent.React)
 local ConstantsModule = require(Foundation.Constants)
 local GradientModule = require(Foundation.Components.Gradient)
@@ -7,11 +10,11 @@ local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local SheetContextModule = require(script:FindFirstAncestor("Sheet").SheetContext)
-local config = { sticky = false, height = UDim.new(1, 0) }
+local Config = { sticky = false, height = UDim.new(1, 0) }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), SheetContextModule (copy), ImageModule (copy), GradientModule (copy), ViewModule (copy), ConstantsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Config (copy), ReactModule (copy), SheetContextModule (copy), ImageModule (copy), GradientModule (copy), ViewModule (copy), ConstantsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
 	local UseContextResult = ReactModule.useContext(SheetContextModule)
 	local SetFullBleedHeightFunction = UseContextResult.setFullBleedHeight
 	local FullBleedHeight = UseContextResult.fullBleedHeight
@@ -37,9 +40,13 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	end, {})
 	local _UDim2 = UDim2.new(1, 0, WithDefaultsModuleResult.height.Scale, WithDefaultsModuleResult.height.Offset)
 	local MapResult = if WithDefaultsModuleResult.sticky then _UDim2 elseif InnerScrollY and FullBleedHeight then ReactModule.joinBindings({ scrollY = InnerScrollY, height = FullBleedHeight }):map(function(p2): UDim2
-		return if p2.height == 0 then UDim2.fromScale(1, 1) else UDim2.new(1, 0, 0, (math.max(0, p2.height - p2.scrollY)))
+		if p2.height == 0 then
+			return UDim2.fromScale(1, 1)
+		else
+			return UDim2.new(1, 0, 0, (math.max(0, p2.height - p2.scrollY)))
+		end
 	end) else nil
-	local config1 = {
+	local Data = {
 		RoundedCorners = if HasRadius then ReactModule.createElement(ImageModule, {
 			tag = "radius-large",
 			ZIndex = 1,
@@ -75,10 +82,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		LayoutOrder = if WithDefaultsModuleResult.sticky then ConstantsModule.MIN_LAYOUT_ORDER else nil,
 		testId = `{TestId}--full-bleed`,
 		ref = Ref
-	}, if WithDefaultsModuleResult.sticky or not WithDefaultsModuleResult.aspectRatio then config1 else ReactModule.createElement(ViewModule, {
+	}, if WithDefaultsModuleResult.sticky or not WithDefaultsModuleResult.aspectRatio then Data else ReactModule.createElement(ViewModule, {
 		Size = UDim2.new(1, 0, 0, 9999),
 		aspectRatio = WithDefaultsModuleResult.aspectRatio
-	}, config1))
+	}, Data))
 	
-	return if WithDefaultsModuleResult.sticky then Element else ReactModule.createElement("Folder", nil, Element)
+	if WithDefaultsModuleResult.sticky then
+		return Element
+	else
+		return ReactModule.createElement("Folder", nil, Element)
+	end
 end))

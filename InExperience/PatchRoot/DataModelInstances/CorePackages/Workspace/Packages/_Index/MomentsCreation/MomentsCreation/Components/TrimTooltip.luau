@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -35,9 +38,9 @@ return function(p1)
 			}, {
 				TimeText = ReactModule.createElement(Text, {
 					tag = "position-center-center anchor-center-center auto-xy text-caption-medium content-inverse-default",
-					Text = LeftHandlePosition:map(function(p2)
+					Text = LeftHandlePosition:map(function(Scale)
 						-- upvalues: GetFormatTimeModule (upval), TimeLength (copy)
-						return GetFormatTimeModule(p2 * TimeLength)
+						return GetFormatTimeModule(Scale * TimeLength)
 					end)
 				})
 			}),

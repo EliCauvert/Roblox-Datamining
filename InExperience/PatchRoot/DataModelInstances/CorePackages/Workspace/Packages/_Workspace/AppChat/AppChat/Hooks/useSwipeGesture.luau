@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
@@ -7,8 +10,8 @@ local SwipeDirectionModule = require(AppChat.Enums.SwipeDirection)
 local FFlagAppChatSwipeGestureLatestConfigModule = require(AppChat.Flags.FFlagAppChatSwipeGestureLatestConfig)
 local AppChatGlobalSwipeTracking = game:DefineFastFlag("AppChatGlobalSwipeTracking", false)
 local Current = nil
-local config = { frequency = 4, dampingRatio = 0.8 }
-local config1 = {
+local Config = { frequency = 4, dampingRatio = 0.8 }
+local SwipeInfo = {
 	onSwipeComplete = function() end,
 	direction = SwipeDirectionModule.Right,
 	swipeStartThreshold = game:DefineFastInt("AppChatSwipeStartThreshold", 10),
@@ -17,8 +20,8 @@ local config1 = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config1 (copy), ReactModule (copy), FFlagAppChatSwipeGestureLatestConfigModule (copy), ReactOtterModule (copy), AppChatGlobalSwipeTracking (copy), Current (ref), config (copy), SwipeDirectionModule (copy)
-	local UnionResult = CryoModule.Dictionary.union(config1, p1)
+	-- upvalues: CryoModule (copy), SwipeInfo (copy), ReactModule (copy), FFlagAppChatSwipeGestureLatestConfigModule (copy), ReactOtterModule (copy), AppChatGlobalSwipeTracking (copy), Current (ref), Config (copy), SwipeDirectionModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(SwipeInfo, p1)
 	local UseRefResult = ReactModule.useRef(UnionResult)
 	
 	if FFlagAppChatSwipeGestureLatestConfigModule then
@@ -40,24 +43,22 @@ return function(p1)
 	local UseRefResult3 = ReactModule.useRef(Vector2.zero)
 	local UseRefResult4 = ReactModule.useRef(false)
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseRefResult1 (copy), AppChatGlobalSwipeTracking (upval), Current (upval), UseRefResult3 (copy), UseRefResult2 (copy), UseRefResult4 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval), UseRefResult (copy)
+		-- upvalues: UseRefResult1 (copy), AppChatGlobalSwipeTracking (upval), Current (upval), UseRefResult3 (copy), UseRefResult2 (copy), UseRefResult4 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config (upval), UseRefResult (copy)
 		return {
 			getActiveInput = function()
 				-- upvalues: UseRefResult1 (upval)
 				return UseRefResult1.current
 			end,
 			setOffset = function(Largest)
-				-- upvalues: UseRefResult (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), config (upval), UseRefResult4 (upval)
+				-- upvalues: UseRefResult (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), Config (upval), UseRefResult4 (upval)
 				local Current = UseRefResult.current
-				UseAnimatedBindingResult2(ReactOtterModule.spring(Largest, config))
+				UseAnimatedBindingResult2(ReactOtterModule.spring(Largest, Config))
 				
 				if not UseRefResult4.current and Current.swipeCompleteThreshold < Largest then
 					UseRefResult4.current = true
 					
 					if Current.onSwipeThresholdReached then
 						Current.onSwipeThresholdReached()
-						
-						return
 					end
 				elseif UseRefResult4.current and Largest <= Current.swipeCompleteThreshold then
 					UseRefResult4.current = false
@@ -80,7 +81,7 @@ return function(p1)
 				end)
 			end,
 			resetSwipe = function()
-				-- upvalues: AppChatGlobalSwipeTracking (upval), Current (upval), UseRefResult1 (upval), UseRefResult4 (upval), UseRefResult2 (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), config (upval)
+				-- upvalues: AppChatGlobalSwipeTracking (upval), Current (upval), UseRefResult1 (upval), UseRefResult4 (upval), UseRefResult2 (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), Config (upval)
 				if AppChatGlobalSwipeTracking and Current == UseRefResult1.current then
 					Current = nil
 				end
@@ -91,7 +92,7 @@ return function(p1)
 					UseRefResult2.current:Disconnect()
 					UseRefResult2.current = nil
 				end
-				UseAnimatedBindingResult2(ReactOtterModule.spring(0, config))
+				UseAnimatedBindingResult2(ReactOtterModule.spring(0, Config))
 			end,
 			disconnectInputListener = function()
 				-- upvalues: UseRefResult2 (upval)
@@ -113,17 +114,13 @@ return function(p1)
 				Current.onSwipeComplete()
 			end
 			UseMemoResult1.resetSwipe()
-			
-			return
 		else
 			local VectorDelta = Vector2.new(ActiveInput.Position.X, ActiveInput.Position.Y) - UseRefResult3.current
 			local X = if Current.direction == SwipeDirectionModule.Right then VectorDelta.X else -VectorDelta.X
-			local Magnitude = math.abs(VectorDelta.Y)
+			local AbsoluteY = math.abs(VectorDelta.Y)
 			
-			if X < Current.swipeStartThreshold or Current.swipeMaxVerticalDrift < Magnitude then
+			if X < Current.swipeStartThreshold or Current.swipeMaxVerticalDrift < AbsoluteY then
 				UseMemoResult1.setOffset(0)
-				
-				return
 			else
 				UseMemoResult1.setOffset((math.max(0, X)))
 			end

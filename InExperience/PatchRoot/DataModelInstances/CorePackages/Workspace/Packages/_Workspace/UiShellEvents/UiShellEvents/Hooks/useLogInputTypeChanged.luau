@@ -1,4 +1,7 @@
-﻿local UiShellEvents = script:FindFirstAncestor("UiShellEvents")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local UiShellEvents = script:FindFirstAncestor("UiShellEvents")
 local UserInputService = game:GetService("UserInputService")
 local Parent = UiShellEvents.Parent
 local ReactModule = require(Parent.React)
@@ -14,8 +17,8 @@ local function getConnectedGamepadTypes(ConnectedGamepads)
 	end
 	local List = {}
 	
-	for _, connectedGamepad in ConnectedGamepads do
-		if UserInputService:GamepadSupports(connectedGamepad, Enum.KeyCode.Return) then
+	for _, ConnectedGamepad in ConnectedGamepads do
+		if UserInputService:GamepadSupports(ConnectedGamepad, Enum.KeyCode.Return) then
 			table.insert(List, "tv_remote")
 		else
 			table.insert(List, "full_gamepad")
@@ -29,8 +32,8 @@ local function anyFullGamepadConnected(ConnectedGamepads): boolean?
 	if ConnectedGamepads == nil then
 		return nil
 	end
-	for _, connectedGamepad in ConnectedGamepads do
-		if not UserInputService:GamepadSupports(connectedGamepad, Enum.KeyCode.Return) then
+	for _, ConnectedGamepad in ConnectedGamepads do
+		if not UserInputService:GamepadSupports(ConnectedGamepad, Enum.KeyCode.Return) then
 			return true
 		end
 	end

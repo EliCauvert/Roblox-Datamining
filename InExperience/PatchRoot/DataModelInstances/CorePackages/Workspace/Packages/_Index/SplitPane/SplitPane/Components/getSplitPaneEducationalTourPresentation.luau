@@ -1,6 +1,9 @@
-﻿local _ = require(script:FindFirstAncestor("SplitPane").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
 
-local function _(p1, p2): Rect
+local _ = require(script:FindFirstAncestor("SplitPane").Parent.React)
+
+local function expandRect(p1, p2): Rect
 	return Rect.new(p1.Min.X - p2, p1.Min.Y - p2, p1.Max.X + p2, p1.Max.Y + p2)
 end
 

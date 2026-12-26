@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local ReactOtterModule = require(Parent1.ReactOtter)
@@ -32,11 +35,12 @@ local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local CaptureTriggerTypeModule = require(Parent.Enums.CaptureTriggerType)
 local MaxVideoCaptureDurationSeconds = game:DefineFastInt("MaxVideoCaptureDurationSeconds", 30)
+local FFlagCapturesControlsGalleryButtonModule = require(Parent.Flags.FFlagCapturesControlsGalleryButton)
 local FFlagCapturesControlsUseBuilderIconsModule = require(Parent.Flags.FFlagCapturesControlsUseBuilderIcons)
 local FFlagMomentsCaptureEndIxpEnabledModule = require(Parent.Flags.FFlagMomentsCaptureEndIxpEnabled)
 local FFlagCapturesInExpLazyMomentsEligibilityModule = require(Parent.Flags.FFlagCapturesInExpLazyMomentsEligibility)
 local FIntMomentsInExperienceMinCaptureSecondsModule = require(Parent.Flags.FIntMomentsInExperienceMinCaptureSeconds)
-local Size: string = if require(Parent.Flags.FFlagCapturesControlsGalleryButton) then "size-1000-1000" else "size-1200-1200"
+local Size: string = if FFlagCapturesControlsGalleryButtonModule then "size-1000-1000" else "size-1200-1200"
 local FrameVideoCamera = if FFlagCapturesControlsUseBuilderIconsModule then IconName.FrameVideoCamera else "icons/controls/screenRecord_alt"
 local Large = if FFlagCapturesControlsUseBuilderIconsModule then IconSize.Large else nil
 
@@ -69,14 +73,14 @@ return function(p1)
 			UseRefResult.current = if UseSelectorResult then os.clock() else nil
 		end, { UseSelectorResult })
 	end
-	local function _(): boolean
+	local function shouldLogCaptureEndExposure(): boolean --[[ Line: 101 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: UseRefResult (copy), IsEligibleForMomentsModule (upval), UseSelectorResult2 (copy), FIntMomentsInExperienceMinCaptureSecondsModule (upval)
 		local Current = UseRefResult.current
 		
 		return IsEligibleForMomentsModule(UseSelectorResult2) and (Current ~= nil and FIntMomentsInExperienceMinCaptureSecondsModule <= os.clock() - Current)
 	end
 	
-	local _ = function(): boolean
+	local function isLongEnoughForMoment(): boolean --[[ Line: 109 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: UseRefResult (copy), FIntMomentsInExperienceMinCaptureSecondsModule (upval)
 		local Current = UseRefResult.current
 		
@@ -84,7 +88,7 @@ return function(p1)
 	end
 	
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0, (UseCallbackFunction(function()
-		-- upvalues: UseSelectorResult (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), CaptureGenerationsModule (upval), UseDispatchResult (copy), StopVideoCaptureModule (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), UseSelectorResult1 (copy), CaptureTriggerTypeModule (upval), UseRefResult (copy), FIntMomentsInExperienceMinCaptureSecondsModule (upval), LogCaptureEndExposureWhenEligibleModule (upval), IsEligibleForMomentsModule (upval), UseSelectorResult2 (copy), LogCaptureEndLayerExposureModule (upval)
+		-- upvalues: UseSelectorResult (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), CaptureGenerationsModule (upval), UseDispatchResult (copy), StopVideoCaptureModule (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), UseSelectorResult1 (copy), CaptureTriggerTypeModule (upval), UseRefResult (copy), FIntMomentsInExperienceMinCaptureSecondsModule (upval), LogCaptureEndExposureWhenEligibleModule (upval), IsEligibleForMomentsModule (upval), UseSelectorResult2 (copy), LogCaptureEndLayerExposureModule (upval), isLongEnoughForMoment (copy), shouldLogCaptureEndExposure (copy)
 		if not UseSelectorResult then return end
 		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesEntrypointVideoDeactivatedAutomatically)
 		local EndRecordingResult = if FFlagCapturesInExpLazyMomentsEligibilityModule then CaptureGenerationsModule.endRecording() else nil
@@ -92,18 +96,12 @@ return function(p1)
 		
 		if FFlagCapturesInExpLazyMomentsEligibilityModule then
 			if FFlagMomentsCaptureEndIxpEnabledModule and UseSelectorResult1 == CaptureTriggerTypeModule.UserCapture then
-				local Current = UseRefResult.current
-				
-				if Current ~= nil and os.clock() - Current >= FIntMomentsInExperienceMinCaptureSecondsModule then
+				if isLongEnoughForMoment() then
 					UseDispatchResult(LogCaptureEndExposureWhenEligibleModule(EndRecordingResult))
-					
-					return
 				end
 			end
 		elseif FFlagMomentsCaptureEndIxpEnabledModule and UseSelectorResult1 == CaptureTriggerTypeModule.UserCapture then
-			local Current = UseRefResult.current
-			
-			if IsEligibleForMomentsModule(UseSelectorResult2) and (Current ~= nil and os.clock() - Current >= FIntMomentsInExperienceMinCaptureSecondsModule) then
+			if shouldLogCaptureEndExposure() then
 				LogCaptureEndLayerExposureModule()
 			end
 		end
@@ -119,8 +117,6 @@ return function(p1)
 				duration = MaxVideoCaptureDurationSeconds,
 				easingStyle = Enum.EasingStyle.Linear
 			}))
-			
-			return
 		else
 			UseAnimatedBindingResult2(ReactOtterModule.instant(0))
 		end
@@ -140,7 +136,7 @@ return function(p1)
 		UseDispatchResult(StartVideoCaptureModule())
 	end, { UseSelectorResult })
 	local UseCallbackResult1 = UseCallbackFunction(function()
-		-- upvalues: UseSelectorResult (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), CaptureGenerationsModule (upval), UseDispatchResult (copy), StopVideoCaptureModule (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), UseRefResult (copy), FIntMomentsInExperienceMinCaptureSecondsModule (upval), LogCaptureEndExposureWhenEligibleModule (upval), IsEligibleForMomentsModule (upval), UseSelectorResult2 (copy), LogCaptureEndLayerExposureModule (upval)
+		-- upvalues: UseSelectorResult (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), CaptureGenerationsModule (upval), UseDispatchResult (copy), StopVideoCaptureModule (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), UseRefResult (copy), FIntMomentsInExperienceMinCaptureSecondsModule (upval), LogCaptureEndExposureWhenEligibleModule (upval), IsEligibleForMomentsModule (upval), UseSelectorResult2 (copy), LogCaptureEndLayerExposureModule (upval), isLongEnoughForMoment (copy), shouldLogCaptureEndExposure (copy)
 		if not UseSelectorResult then return end
 		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesEntrypointVideoDeactivated)
 		local EndRecordingResult = if FFlagCapturesInExpLazyMomentsEligibilityModule then CaptureGenerationsModule.endRecording() else nil
@@ -148,18 +144,12 @@ return function(p1)
 		
 		if FFlagCapturesInExpLazyMomentsEligibilityModule then
 			if FFlagMomentsCaptureEndIxpEnabledModule then
-				local Current = UseRefResult.current
-				
-				if Current ~= nil and os.clock() - Current >= FIntMomentsInExperienceMinCaptureSecondsModule then
+				if isLongEnoughForMoment() then
 					UseDispatchResult(LogCaptureEndExposureWhenEligibleModule(EndRecordingResult))
-					
-					return
 				end
 			end
 		elseif FFlagMomentsCaptureEndIxpEnabledModule then
-			local Current = UseRefResult.current
-			
-			if IsEligibleForMomentsModule(UseSelectorResult2) and (Current ~= nil and os.clock() - Current >= FIntMomentsInExperienceMinCaptureSecondsModule) then
+			if shouldLogCaptureEndExposure() then
 				LogCaptureEndLayerExposureModule()
 			end
 		end

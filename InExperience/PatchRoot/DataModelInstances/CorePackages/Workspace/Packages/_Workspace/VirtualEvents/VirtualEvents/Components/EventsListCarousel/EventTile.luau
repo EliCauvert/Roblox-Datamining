@@ -1,4 +1,7 @@
-﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local Parent = VirtualEvents.Parent
 local ReactModule = require(Parent.React)
 local GameTileModule = require(Parent.GameTile)
@@ -9,8 +12,9 @@ local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local GamePlayButtonModule = require(Parent.GamePlayButton)
 local NotificationModalsManagerModule = require(Parent.NotificationModalsManager)
+local StyleModule = require(Parent.Style)
 local UseTextSizeOffsetFunction = require(Parent.UIBlox).Core.Style.useTextSizeOffset
-local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
+local UseDesignTokensFunction = StyleModule.useDesignTokens
 local HoldDetector = require(Parent.HoldToPlay).HoldDetector
 local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum
 local GameTileView = GameTileModule.GameTileView
@@ -31,10 +35,10 @@ local UseCallbackFunction = ReactModule.useCallback
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
 local FFlagLuaAppSduiEventDetailsEnabled = require(Parent.SharedFlags).FFlagLuaAppSduiEventDetailsEnabled
 
-local function v22() end
+local function v23() end
 
 return function(p1)
-	-- upvalues: UseDesignTokensFunction (copy), UseTextSizeOffsetFunction (copy), GetVirtualEventDatesModule (copy), UseMemoFunction (copy), FooterCornerButtonStyle (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UsePlayButtonStateFunction (copy), PlayButtonStates (copy), GetFFlagIsSquadEnabledFunction (copy), UseLocalizationFunction (copy), UseCallbackFunction (copy), ReactModule (copy), UseEffectFunction (copy), FFlagLuaAppSduiEventDetailsEnabled (copy), FormatDateLocalizedModule (copy), NotificationModalsManagerModule (copy), UseStateFunction (copy), FetchEventThumbnailModule (copy), ImpressionsTagUtility (copy), GetEventCtaButtonStateModule (copy), FocusNavigationEventNameEnum (copy), v22 (copy), GameTileView (copy), GridTileTextFooter (copy), GameTileThumbnailBadges (copy), EventWideFooterButtonModule (copy), HoldDetector (copy)
+	-- upvalues: UseDesignTokensFunction (copy), UseTextSizeOffsetFunction (copy), GetVirtualEventDatesModule (copy), UseMemoFunction (copy), FooterCornerButtonStyle (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UsePlayButtonStateFunction (copy), PlayButtonStates (copy), GetFFlagIsSquadEnabledFunction (copy), UseLocalizationFunction (copy), UseCallbackFunction (copy), ReactModule (copy), UseEffectFunction (copy), FFlagLuaAppSduiEventDetailsEnabled (copy), FormatDateLocalizedModule (copy), NotificationModalsManagerModule (copy), UseStateFunction (copy), FetchEventThumbnailModule (copy), ImpressionsTagUtility (copy), GetEventCtaButtonStateModule (copy), FocusNavigationEventNameEnum (copy), v23 (copy), GameTileView (copy), GridTileTextFooter (copy), GameTileThumbnailBadges (copy), EventWideFooterButtonModule (copy), HoldDetector (copy)
 	local UseDesignTokensResult = UseDesignTokensFunction()
 	local UseTextSizeOffsetResult = UseTextSizeOffsetFunction()
 	local Event = p1.Event
@@ -136,7 +140,7 @@ return function(p1)
 		HoldToNotifyMe = FocusNavigationEventNameEnum.HoldToJoinEvent
 		Disabled = IsJoinEventDisabled
 	end
-	local UseCallbackResult1 = if Disabled then v22 else UseCallbackResult
+	local UseCallbackResult1 = if Disabled then v23 else UseCallbackResult
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -158,8 +162,6 @@ return function(p1)
 				-- upvalues: UseRefResult3 (copy), p1 (copy)
 				if not UseRefResult3.current then
 					p1.onTileActivated(p1.Event)
-					
-					return
 				end
 			end, { p1.onTileActivated, p1.Event }),
 			footerMetadata = ReactModule.createElement(GridTileTextFooter, {

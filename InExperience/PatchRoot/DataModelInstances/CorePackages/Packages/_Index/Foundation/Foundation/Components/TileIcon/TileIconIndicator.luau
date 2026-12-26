@@ -1,5 +1,9 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
+local FlagsModule = require(Foundation.Utility.Flags)
 local StatusIndicatorModule = require(Foundation.Components.StatusIndicator)
 local StatusIndicatorSizeModule = require(Foundation.Enums.StatusIndicatorSize)
 local StatusIndicatorVariantModule = require(Foundation.Enums.StatusIndicatorVariant)
@@ -7,7 +11,7 @@ local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local GetStatusIndicatorSizeModule = require(Foundation.Components.StatusIndicator.getStatusIndicatorSize)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
-local _Vector2: Vector2 = if require(Foundation.Utility.Flags).FoundationTileIconMatchHandoff then Vector2.new(0.8958333333333334, 0.16666666666666666) else Vector2.new(0.8885729807284855, 0.1853398044750813)
+local _Vector2: Vector2 = if FlagsModule.FoundationTileIconMatchHandoff then Vector2.new(0.8958333333333334, 1 / 6) else Vector2.new(0.8885729807284855, 0.1853398044750813)
 
 return ReactModule.memo(function(p1)
 	-- upvalues: UseTokensModule (copy), StatusIndicatorSizeModule (copy), GetStatusIndicatorSizeModule (copy), ReactModule (copy), ViewModule (copy), _Vector2 (copy), StatusIndicatorModule (copy), StatusIndicatorVariantModule (copy)

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -20,7 +23,11 @@ return function(p1, Tbl)
 		-- upvalues: UseSignalStateResult (copy), ReadSceneOutfitIdFromPostModule (upval), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), RbxthumbTypes (upval)
 		local SceneOutfitIdFromPostModule = if UseSignalStateResult == nil then nil else ReadSceneOutfitIdFromPostModule(UseSignalStateResult)
 		
-		return if SceneOutfitIdFromPostModule == nil then nil else Content.fromUri(GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(SceneOutfitIdFromPostModule), RbxthumbTypes.Outfit, 420))
+		if SceneOutfitIdFromPostModule == nil then
+			return nil
+		else
+			return Content.fromUri(GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(SceneOutfitIdFromPostModule), RbxthumbTypes.Outfit, 420))
+		end
 	end, { UseSignalStateResult })
 	
 	if IsIsMomentScene then

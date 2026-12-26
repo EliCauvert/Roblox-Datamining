@@ -1,4 +1,7 @@
-﻿local TiltLoadingScreen = script:FindFirstAncestor("TiltLoadingScreen")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.1ms ]]
+
+local TiltLoadingScreen = script:FindFirstAncestor("TiltLoadingScreen")
 local Parent = TiltLoadingScreen.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
@@ -9,9 +12,9 @@ local RunService = game:GetService("RunService")
 local FFlagLoadingScreenMilestones = require(Parent1.SharedFlags).FFlagLoadingScreenMilestones
 local FFlagTiltLoadingScreenEnterExitHold = require(Parent1.SharedFlags).FFlagTiltLoadingScreenEnterExitHold
 local ConstantsModule = require(TiltLoadingScreen.Constants)
-local ANIMATION = ConstantsModule.ANIMATION
-local LOCKUP = ConstantsModule.LOCKUP
-local TILTDEGREES = ConstantsModule.KEYART.TILT_DEGREES
+local Animation = ConstantsModule.ANIMATION
+local Lockup = ConstantsModule.LOCKUP
+local TiltDegrees = ConstantsModule.KEYART.TILT_DEGREES
 local State = MotionModule.createState({
 	keyart = 0,
 	frame = 0,
@@ -25,10 +28,10 @@ local function revealed(p1, ArtDur)
 	return MotionModule.createState(p1, { default = MotionModule.transition({ duration = ArtDur }) })
 end
 
-local RevealedResult = revealed({ keyart = 1 }, ANIMATION.artDur)
-local RevealedResult1 = revealed({ frame = 1 }, ANIMATION.artDur)
-local RevealedResult2 = revealed({ title = 1 }, ANIMATION.textDur)
-local RevealedResult3 = revealed({ creator = 1, verified = 1 }, ANIMATION.textDur)
+local RevealedResult = revealed({ keyart = 1 }, Animation.artDur)
+local RevealedResult1 = revealed({ frame = 1 }, Animation.artDur)
+local RevealedResult2 = revealed({ title = 1 }, Animation.textDur)
+local RevealedResult3 = revealed({ creator = 1, verified = 1 }, Animation.textDur)
 local State1 = MotionModule.createState({
 	keyart = 0,
 	frame = 0,
@@ -36,7 +39,7 @@ local State1 = MotionModule.createState({
 	creator = 0,
 	verified = 0
 }, {
-	default = MotionModule.transition({ duration = ANIMATION.closeDur })
+	default = MotionModule.transition({ duration = Animation.closeDur })
 })
 local State2 = MotionModule.createState({
 	keyart = 1,
@@ -46,22 +49,24 @@ local State2 = MotionModule.createState({
 	verified = 1
 }, { default = MotionModule.transition({ duration = 0 }) })
 
-local function clamp01(Value: number): number
+local function clamp01(Value: number): number --[[ Line: 57 | Recovered 5 calls inlined by the compiler ]]
 	return (math.clamp(Value, 0, 1))
 end
 
-local function scaleFromReveal(Value: number): number
-	return (math.min(1, math.clamp(Value, 0, 1) * 0.5 + 0.5))
+local function scaleFromReveal(A: number): number
+	-- upvalues: clamp01 (copy)
+	return (math.min(1, clamp01(A) * 0.5 + 0.5))
 end
 
-local function slideFromReveal(Value: number, SUBSLIDE): UDim
-	return UDim.new(0, (1 - math.clamp(Value, 0, 1)) * SUBSLIDE)
+local function slideFromReveal(p1: number, SubSlide): UDim
+	-- upvalues: clamp01 (copy)
+	return UDim.new(0, (1 - clamp01(p1)) * SubSlide)
 end
 
 local _ = require(TiltLoadingScreen.Types)
 
 return function(Current)
-	-- upvalues: MotionModule (copy), State (copy), ReactModule (copy), FFlagLoadingScreenMilestones (copy), RevealedResult3 (copy), ContentId (copy), FFlagTiltLoadingScreenEnterExitHold (copy), ANIMATION (copy), RevealedResult2 (copy), RevealedResult (copy), RevealedResult1 (copy), State1 (copy), State2 (copy), RunService (copy), TILTDEGREES (copy), scaleFromReveal (copy), clamp01 (copy), slideFromReveal (copy), LOCKUP (copy)
+	-- upvalues: MotionModule (copy), State (copy), ReactModule (copy), FFlagLoadingScreenMilestones (copy), RevealedResult3 (copy), ContentId (copy), FFlagTiltLoadingScreenEnterExitHold (copy), Animation (copy), RevealedResult2 (copy), RevealedResult (copy), RevealedResult1 (copy), State1 (copy), State2 (copy), RunService (copy), TiltDegrees (copy), scaleFromReveal (copy), clamp01 (copy), slideFromReveal (copy), Lockup (copy)
 	local UseMotionResult, UseMotionResult2 = MotionModule.useMotion(State)
 	local UseRefResult = ReactModule.useRef(UseMotionResult2)
 	UseRefResult.current = UseMotionResult2
@@ -103,18 +108,18 @@ return function(Current)
 	
 	local function cancelScheduled()
 		-- upvalues: UseRefResult5 (copy)
-		for _, value in UseRefResult5.current do
-			pcall(task.cancel, value)
+		for _, Value in UseRefResult5.current do
+			pcall(task.cancel, Value)
 		end
 		UseRefResult5.current = {}
 	end
 	
-	local function _(Delay, p1)
+	local function schedule(Delay, FireEnterComplete) --[[ Line: 124 | Recovered 5 calls inlined by the compiler ]]
 		-- upvalues: UseRefResult5 (copy)
-		table.insert(UseRefResult5.current, (task.delay(Delay, p1)))
+		table.insert(UseRefResult5.current, (task.delay(Delay, FireEnterComplete)))
 	end
 	
-	local _ = function(): boolean
+	local function canAnimate(): boolean --[[ Line: 129 | Recovered 4 calls inlined by the compiler ]]
 		-- upvalues: UseRefResult3 (copy)
 		local Current = UseRefResult3.current
 		
@@ -135,8 +140,8 @@ return function(Current)
 		-- upvalues: UseRefResult1 (copy), UseRefResult (copy), UseRefResult3 (copy), UseRefResult2 (copy)
 		local CurrentEntry = {}
 		
-		for _, value in List do
-			UseRefResult1.current[value] = CurrentEntry
+		for _, Value in List do
+			UseRefResult1.current[Value] = CurrentEntry
 		end
 		UseRefResult.current(State, {
 			onAnimationComplete = function(Enabled)
@@ -145,9 +150,9 @@ return function(Current)
 				local Current: (any) -> () = if UseRefResult2 then UseRefResult2.current else nil
 				
 				if Current then
-					for _, value in List do
-						if UseRefResult1.current[value] == CurrentEntry then
-							Current(value)
+					for _, Value in List do
+						if UseRefResult1.current[Value] == CurrentEntry then
+							Current(Value)
 						end
 					end
 				end
@@ -156,11 +161,9 @@ return function(Current)
 	end
 	
 	local function startCreator()
-		-- upvalues: UseRefResult6 (copy), UseRefResult3 (copy), FFlagLoadingScreenMilestones (upval), animateContentReveal (copy), RevealedResult3 (upval), ContentId (upval), UseRefResult (copy), FFlagTiltLoadingScreenEnterExitHold (upval), ANIMATION (upval), fireEnterComplete (copy), UseRefResult5 (copy)
+		-- upvalues: UseRefResult6 (copy), UseRefResult3 (copy), FFlagLoadingScreenMilestones (upval), animateContentReveal (copy), RevealedResult3 (upval), ContentId (upval), UseRefResult (copy), FFlagTiltLoadingScreenEnterExitHold (upval), Animation (upval), fireEnterComplete (copy), UseRefResult5 (copy), canAnimate (copy), schedule (copy)
 		if not UseRefResult6.current.creator then
-			local Current = UseRefResult3.current
-			
-			if not Current.reducedMotion and not Current.isDismissing then
+			if canAnimate() then
 				UseRefResult6.current.creator = true
 				
 				if FFlagLoadingScreenMilestones then
@@ -169,19 +172,16 @@ return function(Current)
 					UseRefResult.current(RevealedResult3)
 				end
 				if FFlagTiltLoadingScreenEnterExitHold then
-					table.insert(UseRefResult5.current, (task.delay(ANIMATION.textDur, fireEnterComplete)))
+					schedule(Animation.textDur, fireEnterComplete)
 				end
-				return
 			end
 		end
 	end
 	
 	local function startTitle()
-		-- upvalues: UseRefResult6 (copy), UseRefResult3 (copy), FFlagLoadingScreenMilestones (upval), animateContentReveal (copy), RevealedResult2 (upval), ContentId (upval), UseRefResult (copy), ANIMATION (upval), startCreator (copy), UseRefResult5 (copy)
+		-- upvalues: UseRefResult6 (copy), UseRefResult3 (copy), FFlagLoadingScreenMilestones (upval), animateContentReveal (copy), RevealedResult2 (upval), ContentId (upval), UseRefResult (copy), Animation (upval), startCreator (copy), UseRefResult5 (copy), canAnimate (copy), schedule (copy)
 		if not UseRefResult6.current.title and UseRefResult3.current.contentReady then
-			local Current = UseRefResult3.current
-			
-			if not Current.reducedMotion and not Current.isDismissing then
+			if canAnimate() then
 				UseRefResult6.current.title = true
 				
 				if FFlagLoadingScreenMilestones then
@@ -189,19 +189,15 @@ return function(Current)
 				else
 					UseRefResult.current(RevealedResult2)
 				end
-				table.insert(UseRefResult5.current, (task.delay(ANIMATION.titleDelay, startCreator)))
-				
-				return
+				schedule(Animation.titleDelay, startCreator)
 			end
 		end
 	end
 	
 	local function startTimeline()
-		-- upvalues: UseRefResult6 (copy), UseRefResult3 (copy), FFlagLoadingScreenMilestones (upval), animateContentReveal (copy), RevealedResult (upval), ContentId (upval), UseRefResult (copy), ANIMATION (upval), RevealedResult1 (upval), UseRefResult5 (copy), startTitle (copy), FFlagTiltLoadingScreenEnterExitHold (upval), UseRefResult4 (copy)
+		-- upvalues: UseRefResult6 (copy), UseRefResult3 (copy), FFlagLoadingScreenMilestones (upval), animateContentReveal (copy), RevealedResult (upval), ContentId (upval), UseRefResult (copy), Animation (upval), RevealedResult1 (upval), UseRefResult5 (copy), startTitle (copy), FFlagTiltLoadingScreenEnterExitHold (upval), UseRefResult4 (copy), canAnimate (copy), schedule (copy)
 		if not UseRefResult6.current.timeline then
-			local Current = UseRefResult3.current
-			
-			if not Current.reducedMotion and not Current.isDismissing then
+			if canAnimate() then
 				UseRefResult6.current.timeline = true
 				
 				if FFlagLoadingScreenMilestones then
@@ -209,22 +205,20 @@ return function(Current)
 				else
 					UseRefResult.current(RevealedResult)
 				end
-				table.insert(UseRefResult5.current, (task.delay(ANIMATION.artDelay, function()
-					-- upvalues: UseRefResult3 (upval), UseRefResult (upval), RevealedResult1 (upval)
-					local Current = UseRefResult3.current
-					
-					if not Current.reducedMotion and not Current.isDismissing then
+				schedule(Animation.artDelay, function()
+					-- upvalues: UseRefResult3 (upval), UseRefResult (upval), RevealedResult1 (upval), canAnimate (upval)
+					if canAnimate() then
 						UseRefResult.current(RevealedResult1)
 					end
-				end)))
-				table.insert(UseRefResult5.current, (task.delay(ANIMATION.cascade, function()
+				end)
+				schedule(Animation.cascade, function()
 					-- upvalues: UseRefResult6 (upval), startTitle (upval)
 					UseRefResult6.current.cascade = true
 					startTitle()
-				end)))
+				end)
 				
 				if FFlagTiltLoadingScreenEnterExitHold then
-					table.insert(UseRefResult5.current, (task.delay(ANIMATION.artDur, function()
+					schedule(Animation.artDur, function()
 						-- upvalues: UseRefResult6 (upval), UseRefResult4 (upval)
 						if not UseRefResult6.current.title then
 							if UseRefResult6.current.enterComplete then return end
@@ -234,14 +228,13 @@ return function(Current)
 								UseRefResult4.current()
 							end
 						end
-					end)))
+					end)
 				end
-				return
 			end
 		end
 	end
 	
-	local _ = function()
+	local function startExitTimeline() --[[ Line: 223 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseRefResult (copy), State1 (upval)
 		UseRefResult.current(State1)
 	end
@@ -258,7 +251,7 @@ return function(Current)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagLoadingScreenMilestones (upval), UseRefResult1 (copy), Current (copy), cancelScheduled (copy), UseRefResult (copy), State (upval), State1 (upval), UseRefResult6 (copy), animateContentReveal (copy), State2 (upval), ContentId (upval), FFlagTiltLoadingScreenEnterExitHold (upval), UseRefResult4 (copy), startTimeline (copy), startTitle (copy)
+		-- upvalues: FFlagLoadingScreenMilestones (upval), UseRefResult1 (copy), Current (copy), cancelScheduled (copy), UseRefResult (copy), State (upval), State1 (upval), UseRefResult6 (copy), animateContentReveal (copy), State2 (upval), ContentId (upval), FFlagTiltLoadingScreenEnterExitHold (upval), UseRefResult4 (copy), startTimeline (copy), startTitle (copy), startExitTimeline (copy)
 		if FFlagLoadingScreenMilestones and UseRefResult1 and (Current.isDismissing or Current.reducedMotion) then
 			UseRefResult1.current = {}
 		end
@@ -267,12 +260,8 @@ return function(Current)
 			
 			if Current.reducedMotion then
 				UseRefResult.current(State)
-				
-				return
 			else
-				UseRefResult.current(State1)
-				
-				return
+				startExitTimeline()
 			end
 		else
 			if Current.reducedMotion then
@@ -296,8 +285,6 @@ return function(Current)
 					
 					if UseRefResult4.current then
 						UseRefResult4.current()
-						
-						return
 					end
 				end
 			else
@@ -343,9 +330,9 @@ return function(Current)
 	if UseRefResult7.current == nil then
 		UseRefResult7.current = {
 			keyart = {
-				rotation = UseMotionResult.keyart:map(function(Value: number)
-					-- upvalues: TILTDEGREES (upval)
-					return TILTDEGREES * math.clamp(Value, 0, 1)
+				rotation = UseMotionResult.keyart:map(function(A: number)
+					-- upvalues: TiltDegrees (upval), clamp01 (upval)
+					return TiltDegrees * clamp01(A)
 				end),
 				sizeScale = UseMotionResult.keyart:map(scaleFromReveal),
 				coverTransparency = UseMotionResult.keyart:map(clamp01)
@@ -356,29 +343,30 @@ return function(Current)
 					elapsed = UseBindingResult,
 					shouldReduceMotion = UseBindingResult1
 				}):map(function(p1)
-					-- upvalues: ANIMATION (upval), TILTDEGREES (upval)
+					-- upvalues: Animation (upval), TiltDegrees (upval), clamp01 (upval)
 					local Reveal: number = p1.reveal
 					local Elapsed = p1.elapsed
 					
-					return -TILTDEGREES * Reveal + (if p1.shouldReduceMotion then 0 else math.sin(Elapsed * ANIMATION.wobbleSpeed * 2 * 3.141592653589793 * 0.28 + 0.9) * ANIMATION.wobbleAngle * 1.4 * math.clamp(Reveal, 0, 1))
+					return -TiltDegrees * Reveal + (if p1.shouldReduceMotion then 0 else math.sin(Elapsed * Animation.wobbleSpeed * 2 * math.pi * 0.28 + 0.9) * Animation.wobbleAngle * 1.4 * clamp01(Reveal))
 				end),
 				sizeScale = UseMotionResult.frame:map(scaleFromReveal),
-				groupTransparency = UseMotionResult.frame:map(function(Value: number): number
-					return (math.min(1, (1 - math.clamp(Value, 0, 1)) * 2))
+				groupTransparency = UseMotionResult.frame:map(function(A: number): number
+					-- upvalues: clamp01 (upval)
+					return (math.min(1, (1 - clamp01(A)) * 2))
 				end)
 			},
 			title = {
 				reveal = UseMotionResult.title,
 				slide = UseMotionResult.title:map(function(p1)
-					-- upvalues: slideFromReveal (upval), LOCKUP (upval)
-					return slideFromReveal(p1, LOCKUP.TITLE_SLIDE)
+					-- upvalues: slideFromReveal (upval), Lockup (upval)
+					return slideFromReveal(p1, Lockup.TITLE_SLIDE)
 				end)
 			},
 			creator = {
 				reveal = UseMotionResult.creator,
 				slide = UseMotionResult.creator:map(function(p1)
-					-- upvalues: slideFromReveal (upval), LOCKUP (upval)
-					return slideFromReveal(p1, LOCKUP.SUB_SLIDE)
+					-- upvalues: slideFromReveal (upval), Lockup (upval)
+					return slideFromReveal(p1, Lockup.SUB_SLIDE)
 				end)
 			},
 			verified = { reveal = UseMotionResult.verified }

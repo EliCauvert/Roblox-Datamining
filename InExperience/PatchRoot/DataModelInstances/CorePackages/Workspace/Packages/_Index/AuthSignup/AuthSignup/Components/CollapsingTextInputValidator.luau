@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AuthSignup").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 19.8ms ]]
+
+local Parent = script:FindFirstAncestor("AuthSignup").Parent
 local RoactModule = require(Parent.Roact)
 local _ = require(Parent.React)
 local OtterModule = require(Parent.Otter)
@@ -34,9 +37,9 @@ local GetFFlagAuthCollapsingValidatorFoundationInputFunction = SharedFlagsModule
 local FFlagAuthValidatorStyleOverrides = SharedFlagsModule.FFlagAuthValidatorStyleOverrides
 local FFlagAuthValidatorRebindTextBoxRef = SharedFlagsModule.FFlagAuthValidatorRebindTextBoxRef
 
-local function _(p1, State)
+local function computeIsInErrorState(Props, State) --[[ Line: 149 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: FFlagSignUpTrackFailedRequest (copy), InputValidity (copy)
-	return if FFlagSignUpTrackFailedRequest and p1.hasFieldFailed then true elseif p1.prerequisiteMet then State.inputTextToValidate ~= "" and (State.isInputTextValid == InputValidity.Invalid and State.interactionBegan) else State.textBoxFocused or State.interactionBegan and State.inputTextToValidate ~= ""
+	return if FFlagSignUpTrackFailedRequest and Props.hasFieldFailed then true elseif Props.prerequisiteMet then State.inputTextToValidate ~= "" and (State.isInputTextValid == InputValidity.Invalid and State.interactionBegan) else State.textBoxFocused or State.interactionBegan and State.inputTextToValidate ~= ""
 end
 
 CollapsingTextInputValidator.defaultProps = { prerequisiteMet = true, captureFocusOnTapStart = true }
@@ -70,10 +73,18 @@ function CollapsingTextInputValidator.init(p1)
 		return p1.props.frameRef or p1.frameRef
 	end
 	
-	p1.issueSummaryTextTransparency, p1.updateIssueSummaryTextTransparency = RoactModule.createBinding(1)
-	p1.issueFullListTextTransparency, p1.updateIssueFullListTextTransparency = RoactModule.createBinding(1)
-	p1.issueCheckmarkTransparency, p1.updateIssueCheckmarkTransparency = RoactModule.createBinding(1)
-	p1.issueTrackerHeight, p1.updateIssueTrackerHeight = RoactModule.createBinding(UDim2.new(1, 0, 0, 0))
+	local Binding, Binding2 = RoactModule.createBinding(1)
+	p1.issueSummaryTextTransparency = Binding
+	p1.updateIssueSummaryTextTransparency = Binding2
+	local Binding1, Binding2_1 = RoactModule.createBinding(1)
+	p1.issueFullListTextTransparency = Binding1
+	p1.updateIssueFullListTextTransparency = Binding2_1
+	local Binding3, Binding2_2 = RoactModule.createBinding(1)
+	p1.issueCheckmarkTransparency = Binding3
+	p1.updateIssueCheckmarkTransparency = Binding2_2
+	local Binding4, Binding2_3 = RoactModule.createBinding(UDim2.new(1, 0, 0, 0))
+	p1.issueTrackerHeight = Binding4
+	p1.updateIssueTrackerHeight = Binding2_3
 	
 	function p1.getContentGap()
 		-- upvalues: p1 (copy), FFlagAuthValidatorStyleOverrides (upval), GetFFlagLuaAppEnable10ftSignUpViewFunction (upval)
@@ -145,7 +156,7 @@ function CollapsingTextInputValidator.init(p1)
 		local TextBoxRef = p1.props.textBoxRef
 		
 		if TextBoxRef ~= nil and p1.foundationTextBoxProxy == nil then
-			local Current = {
+			local Methods = {
 				CaptureFocus = function()
 					-- upvalues: p1 (upval)
 					local Current = p1.foundationTextBoxRef.current
@@ -169,28 +180,24 @@ function CollapsingTextInputValidator.init(p1)
 					return if Current and Current.getIsFocused then Current.getIsFocused() == true else false
 				end
 			}
-			p1.foundationTextBoxProxy = Current
-			TextBoxRef.current = Current
-			setmetatable(Current, {
+			p1.foundationTextBoxProxy = Methods
+			TextBoxRef.current = Methods
+			setmetatable(Methods, {
 				__index = function(_, p2)
 					-- upvalues: p1 (upval)
 					return if p2 == "Text" then p1.foundationProxyText or "" else nil
 				end,
 				__newindex = function(_, p2, p3)
-					-- upvalues: p1 (upval), Current (copy)
+					-- upvalues: p1 (upval), Methods (copy)
 					if p2 == "Text" then
 						local FoundationProxyText = if typeof(p3) == "string" then p3 else ""
 						p1.foundationProxyText = FoundationProxyText
 						p1.foundationTextInputChangedCallback(FoundationProxyText)
-						
-						return
 					else
-						rawset(Current, p2, p3)
+						rawset(Methods, p2, p3)
 					end
 				end
 			})
-			
-			return
 		end
 	end
 	
@@ -329,61 +336,65 @@ function CollapsingTextInputValidator.init(p1)
 			local ReturnKeyType = Props.returnKeyType
 			local PrefilledText = Props.prefilledText or ""
 			
-			return if TextInputType == Enum.TextInputType.Password or EnableAndroidPasswordSuggestionEngineFeature and TextInputType == Enum.TextInputType.NewPassword then RoactModule.createElement(PasswordBox, {
-				Text = "",
-				PlaceholderColor3 = nil,
-				ManualFocusRelease = false,
-				Size = UDim2.new(1, 0, 1, 0),
-				Color = Color1,
-				Transparency = Transparency1,
-				TextSize = TextBodySize,
-				TextColor = Color,
-				TextTransparency = Transparency,
-				TextXAlignment = Enum.TextXAlignment.Left,
-				PlaceholderText = PlaceholderText,
-				PlaceholderColor = Color2,
-				ReturnKeyType = ReturnKeyType,
-				CaptureFocusOnTapStart = Props.captureFocusOnTapStart,
-				Disabled = Props.disabled,
-				onChangeText = p1.textInputChangedCallback,
-				onFocused = p1.onTextInputBoxFocused,
-				onFocusLost = p1.onTextInputBoxFocusLost,
-				onMouseEnter = p1.onMouseEnter,
-				onMouseLeave = p1.onMouseLeave,
-				onReturnPressedFromOnScreenKeyboard = Props.onReturnPressedFromOnScreenKeyboard,
-				IsKeyboardOverlayUsed = Props.IsKeyboardOverlayUsed,
-				TextBoxRef = Props.textBoxRef,
-				CentralOverlayBlocksInput = Props.centralOverlayBlocksInput,
-				hidePassword = Props.hidePassword,
-				onToggleCallback = Props.onToggleCallback,
-				IsNewPassword = EnableAndroidPasswordSuggestionEngineFeature and (TextInputType == Enum.TextInputType.NewPassword or TextInputType == Enum.TextInputType.NewPasswordShown)
-			}) else RoactModule.createElement(GenericTextBox, {
-				ClearTextOnFocus = false,
-				PaddingX = 12,
-				PaddingY = 7,
-				Size = UDim2.new(1, 0, 1, 0),
-				Text = PrefilledText,
-				Font = BodyFont,
-				TextSize = TextBodySize,
-				TextColor = Color,
-				TextTransparency = Transparency,
-				TextXAlignment = Enum.TextXAlignment.Left,
-				Color = Color1,
-				Transparency = Transparency1,
-				TextInputType = TextInputType,
-				openTypeFeatures = if GetFFlagLuaAppEnableOpenTypeSupportFunction() and GetFFlagLuaAppEnableOpenTypeSignUpPageFixFunction() then OpenTypeSupport:getUserNameStylisticAlternative() else nil,
-				ReturnKeyType = ReturnKeyType,
-				PlaceholderText = PlaceholderText,
-				PlaceholderColor = Color2,
-				onChangeText = p1.textInputChangedCallback,
-				onFocused = p1.onTextInputBoxFocused,
-				onFocusLost = p1.onTextInputBoxFocusLost,
-				onMouseEnter = p1.onMouseEnter,
-				onMouseLeave = p1.onMouseLeave,
-				onReturnPressedFromOnScreenKeyboard = Props.onReturnPressedFromOnScreenKeyboard,
-				NextSelectionDown = Props.NextSelectionDown,
-				TextBoxRef = Props.textBoxRef
-			})
+			if TextInputType == Enum.TextInputType.Password or EnableAndroidPasswordSuggestionEngineFeature and TextInputType == Enum.TextInputType.NewPassword then
+				return RoactModule.createElement(PasswordBox, {
+					Text = "",
+					PlaceholderColor3 = nil,
+					ManualFocusRelease = false,
+					Size = UDim2.new(1, 0, 1, 0),
+					Color = Color1,
+					Transparency = Transparency1,
+					TextSize = TextBodySize,
+					TextColor = Color,
+					TextTransparency = Transparency,
+					TextXAlignment = Enum.TextXAlignment.Left,
+					PlaceholderText = PlaceholderText,
+					PlaceholderColor = Color2,
+					ReturnKeyType = ReturnKeyType,
+					CaptureFocusOnTapStart = Props.captureFocusOnTapStart,
+					Disabled = Props.disabled,
+					onChangeText = p1.textInputChangedCallback,
+					onFocused = p1.onTextInputBoxFocused,
+					onFocusLost = p1.onTextInputBoxFocusLost,
+					onMouseEnter = p1.onMouseEnter,
+					onMouseLeave = p1.onMouseLeave,
+					onReturnPressedFromOnScreenKeyboard = Props.onReturnPressedFromOnScreenKeyboard,
+					IsKeyboardOverlayUsed = Props.IsKeyboardOverlayUsed,
+					TextBoxRef = Props.textBoxRef,
+					CentralOverlayBlocksInput = Props.centralOverlayBlocksInput,
+					hidePassword = Props.hidePassword,
+					onToggleCallback = Props.onToggleCallback,
+					IsNewPassword = EnableAndroidPasswordSuggestionEngineFeature and (TextInputType == Enum.TextInputType.NewPassword or TextInputType == Enum.TextInputType.NewPasswordShown)
+				})
+			else
+				return RoactModule.createElement(GenericTextBox, {
+					ClearTextOnFocus = false,
+					PaddingX = 12,
+					PaddingY = 7,
+					Size = UDim2.new(1, 0, 1, 0),
+					Text = PrefilledText,
+					Font = BodyFont,
+					TextSize = TextBodySize,
+					TextColor = Color,
+					TextTransparency = Transparency,
+					TextXAlignment = Enum.TextXAlignment.Left,
+					Color = Color1,
+					Transparency = Transparency1,
+					TextInputType = TextInputType,
+					openTypeFeatures = if GetFFlagLuaAppEnableOpenTypeSupportFunction() and GetFFlagLuaAppEnableOpenTypeSignUpPageFixFunction() then OpenTypeSupport:getUserNameStylisticAlternative() else nil,
+					ReturnKeyType = ReturnKeyType,
+					PlaceholderText = PlaceholderText,
+					PlaceholderColor = Color2,
+					onChangeText = p1.textInputChangedCallback,
+					onFocused = p1.onTextInputBoxFocused,
+					onFocusLost = p1.onTextInputBoxFocusLost,
+					onMouseEnter = p1.onMouseEnter,
+					onMouseLeave = p1.onMouseLeave,
+					onReturnPressedFromOnScreenKeyboard = Props.onReturnPressedFromOnScreenKeyboard,
+					NextSelectionDown = Props.NextSelectionDown,
+					TextBoxRef = Props.textBoxRef
+				})
+			end
 		end)
 	end
 	
@@ -468,7 +479,7 @@ function CollapsingTextInputValidator.didMount(p1)
 end
 
 function CollapsingTextInputValidator.didUpdate(p1, p2, State)
-	-- upvalues: FFlagAuthValidatorRebindTextBoxRef (copy), FFlagSignUpTrackFailedRequest (copy), InputValidity (copy), OtterModule (copy)
+	-- upvalues: FFlagAuthValidatorRebindTextBoxRef (copy), FFlagSignUpTrackFailedRequest (copy), InputValidity (copy), OtterModule (copy), computeIsInErrorState (copy)
 	local Props = p1.props
 	
 	if p1:isUsingFoundationTextInput() and p2.prefilledText ~= Props.prefilledText then
@@ -490,14 +501,14 @@ function CollapsingTextInputValidator.didUpdate(p1, p2, State)
 	local NoTextBoxFocused: boolean = not TextBoxFocused or not Props.prerequisiteMet
 	local IsNotValidatedInputTextMatch1 = p1.state.validatedInputText ~= ""
 	local State1 = p1.state
-	local InteractionBegan = if FFlagSignUpTrackFailedRequest and Props.hasFieldFailed then true elseif Props.prerequisiteMet then State1.inputTextToValidate ~= "" and (State1.isInputTextValid == InputValidity.Invalid and State1.interactionBegan) else State1.textBoxFocused or State1.interactionBegan and State1.inputTextToValidate ~= ""
-	local InteractionBegan1 = if FFlagSignUpTrackFailedRequest and p2.hasFieldFailed then true elseif p2.prerequisiteMet then State.inputTextToValidate ~= "" and (State.isInputTextValid == InputValidity.Invalid and State.interactionBegan) else State.textBoxFocused or State.interactionBegan and State.inputTextToValidate ~= ""
+	local IsInErrorState = computeIsInErrorState(Props, State1)
+	local IsInErrorState1 = computeIsInErrorState(p2, State)
 	
-	if ShowDetailedError and InteractionBegan then
+	if ShowDetailedError and IsInErrorState then
 		NoTextBoxFocused = false
 		IsNotValidatedInputTextMatch1 = true
 	end
-	local IssueFullListHeight1 = if TextBoxFocused or ShowDetailedError and InteractionBegan then if Props.prerequisiteMet then IssueFullListHeight else IssueSummaryHeight elseif InteractionBegan then IssueSummaryHeight else 0
+	local IssueFullListHeight1 = if TextBoxFocused or ShowDetailedError and IsInErrorState then if Props.prerequisiteMet then IssueFullListHeight else IssueSummaryHeight elseif IsInErrorState then IssueSummaryHeight else 0
 	local Flag = false
 	
 	if Props.pillClicked then
@@ -508,7 +519,7 @@ function CollapsingTextInputValidator.didUpdate(p1, p2, State)
 		ResetPillClickedFunction()
 		Flag = true
 	end
-	if TextBoxFocused == State.textBoxFocused and IsNotValidatedInputTextMatch == IsNotValidatedInputTextMatch1 and (not ShowDetailedError or not InteractionBegan) and InteractionBegan == InteractionBegan1 then
+	if TextBoxFocused == State.textBoxFocused and IsNotValidatedInputTextMatch == IsNotValidatedInputTextMatch1 and (not ShowDetailedError or not IsInErrorState) and IsInErrorState == IsInErrorState1 then
 		if IssueSummaryHeight ~= State.issueSummaryHeight or IssueFullListHeight ~= State.issueFullListHeight then
 			if Flag then
 				p1.motor:setGoal({
@@ -533,8 +544,6 @@ function CollapsingTextInputValidator.didUpdate(p1, p2, State)
 		
 		if Props.onAnimationStateChangeCallback then
 			Props.onAnimationStateChangeCallback(Props.textInputType, true)
-			
-			return
 		end
 	end
 end

@@ -1,9 +1,12 @@
-﻿local IXPService = game:GetService("IXPService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local IXPService = game:GetService("IXPService")
 local Parent = script:FindFirstAncestor("AppChat").Parent
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
-local IXPNavigationUtils = {
+local Module = {
 	ExposureKind = {
 		FlagLinked = "FlagLinked",
 		BrowserTracker = "BrowserTracker",
@@ -11,28 +14,28 @@ local IXPNavigationUtils = {
 		Creator = "Creator"
 	}
 }
-local config = { remove = function() end }
-local config1 = {
-	[IXPNavigationUtils.ExposureKind.FlagLinked] = "LogFlagLinkedUserLayerExposure",
-	[IXPNavigationUtils.ExposureKind.BrowserTracker] = "LogBrowserTrackerLayerExposure",
-	[IXPNavigationUtils.ExposureKind.UserLayer] = "LogUserLayerExposure",
-	[IXPNavigationUtils.ExposureKind.Creator] = "LogCreatorLayerExposure"
+local Methods = { remove = function() end }
+local Map = {
+	[Module.ExposureKind.FlagLinked] = "LogFlagLinkedUserLayerExposure",
+	[Module.ExposureKind.BrowserTracker] = "LogBrowserTrackerLayerExposure",
+	[Module.ExposureKind.UserLayer] = "LogUserLayerExposure",
+	[Module.ExposureKind.Creator] = "LogCreatorLayerExposure"
 }
 local IXPService1 = IXPService
 
-local function _(p1)
+local function normalizeLayers(p1) --[[ Line: 119 | Recovered 1 call inlined by the compiler ]]
 	return if type(p1) == "string" then { p1 } else p1
 end
 
-local _ = function(List)
+local function isAnyFlagEnabled(List)
 	if List == nil then
 		return true
 	end
 	if type(List) == "boolean" then
 		return List
 	end
-	for _, value in List do
-		if value then
+	for _, Value in List do
+		if Value then
 			return true
 		end
 	end
@@ -40,26 +43,27 @@ local _ = function(List)
 end
 
 local function logExposure(List, Kind)
-	-- upvalues: IXPNavigationUtils (copy), config1 (copy), IXPService1 (ref)
-	local Kind1 = Kind or IXPNavigationUtils.ExposureKind.FlagLinked
-	for _, value in List do
-		local Entry = config1[Kind1]
+	-- upvalues: Module (copy), Map (copy), IXPService1 (ref)
+	local Kind1 = Kind or Module.ExposureKind.FlagLinked
+	
+	for _, Value in List do
+		local Entry = Map[Kind1]
 		local IXPServiceEntry: (any, any) -> () = if Entry then IXPService1[Entry] else nil
 		
 		if IXPServiceEntry then
-			IXPServiceEntry(IXPService1, value)
+			IXPServiceEntry(IXPService1, Value)
 		end
 	end
 end
 
-function IXPNavigationUtils.createExposureHandler(p1, p2)
-	-- upvalues: logExposure (copy)
-	local List = if type(p1) == "string" then { p1 } else p1
+function Module.createExposureHandler(p1, p2)
+	-- upvalues: logExposure (copy), normalizeLayers (copy)
+	local NormalizeLayersResult = normalizeLayers(p1)
 	local Flags = if p2 then p2.flags else nil
 	local Kind = if p2 then p2.kind else nil
 	
 	return function()
-		-- upvalues: Flags (copy), logExposure (upval), List (copy), Kind (copy)
+		-- upvalues: Flags (copy), logExposure (upval), NormalizeLayersResult (copy), Kind (copy)
 		local Flag = nil
 		if Flags == nil then
 			Flag = true
@@ -68,26 +72,26 @@ function IXPNavigationUtils.createExposureHandler(p1, p2)
 		else
 			Flag = false
 			
-			for _, flag in Flags do
-				if flag then
+			for _, Flag1 in Flags do
+				if Flag1 then
 					Flag = true
 					break
 				end
 			end
 		end
 		if Flag then
-			logExposure(List, Kind)
+			logExposure(NormalizeLayersResult, Kind)
 		end
 	end
 end
 
-function IXPNavigationUtils.useExposureOnFocus(p3, p4)
-	-- upvalues: UseNavigationFunction (copy), ReactModule (copy), IXPNavigationUtils (copy), RoactNavigationModule (copy)
+function Module.useExposureOnFocus(p3, p4)
+	-- upvalues: UseNavigationFunction (copy), ReactModule (copy), Module (copy), RoactNavigationModule (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local Flags = if p4 then p4.flags else nil
 	local Kind = if p4 then p4.kind else nil
 	ReactModule.useEffect(function()
-		-- upvalues: UseNavigationResult (copy), Flags (copy), IXPNavigationUtils (upval), p3 (copy), Kind (copy), RoactNavigationModule (upval)
+		-- upvalues: UseNavigationResult (copy), Flags (copy), Module (upval), p3 (copy), Kind (copy), RoactNavigationModule (upval)
 		if UseNavigationResult then
 			local Flag = nil
 			if Flags == nil then
@@ -97,15 +101,15 @@ function IXPNavigationUtils.useExposureOnFocus(p3, p4)
 			else
 				Flag = false
 				
-				for _, flag in Flags do
-					if flag then
+				for _, Flag1 in Flags do
+					if Flag1 then
 						Flag = true
 						break
 					end
 				end
 			end
 			if Flag then
-				local Exposure: () -> () = IXPNavigationUtils.createExposureHandler(p3, { flags = Flags, kind = Kind })
+				local Exposure: () -> () = Module.createExposureHandler(p3, { flags = Flags, kind = Kind })
 				local AddListenerResult = UseNavigationResult.addListener(RoactNavigationModule.Events.WillFocus, Exposure)
 				
 				if UseNavigationResult.isFocused and UseNavigationResult.isFocused() then
@@ -121,10 +125,10 @@ function IXPNavigationUtils.useExposureOnFocus(p3, p4)
 	end, { UseNavigationResult, p3, Flags, Kind })
 end
 
-function IXPNavigationUtils.registerExposureOnFocus(p5, p6, p7)
-	-- upvalues: config (copy), RoactNavigationModule (copy), IXPNavigationUtils (copy)
+function Module.registerExposureOnFocus(p5, p6, p7)
+	-- upvalues: Methods (copy), RoactNavigationModule (copy), Module (copy)
 	if not p5 then
-		return config
+		return Methods
 	end
 	local Flags = if p7 then p7.flags else nil
 	local Flag = nil
@@ -136,24 +140,28 @@ function IXPNavigationUtils.registerExposureOnFocus(p5, p6, p7)
 	else
 		Flag = false
 		
-		for _, flag in Flags do
-			if flag then
+		for _, Flag1 in Flags do
+			if Flag1 then
 				Flag = true
 				break
 			end
 		end
 	end
-	return if Flag then p5.addListener(RoactNavigationModule.Events.WillFocus, IXPNavigationUtils.createExposureHandler(p6, p7)) else config
+	if Flag then
+		return p5.addListener(RoactNavigationModule.Events.WillFocus, Module.createExposureHandler(p6, p7))
+	else
+		return Methods
+	end
 end
 
-function IXPNavigationUtils.setMocksForTesting(p8)
+function Module.setMocksForTesting(p8)
 	-- upvalues: IXPService1 (ref)
 	IXPService1 = p8 or IXPService1
 end
 
-function IXPNavigationUtils.restoreDefaultsAfterTesting()
+function Module.restoreDefaultsAfterTesting()
 	-- upvalues: IXPService1 (ref), IXPService (copy)
 	IXPService1 = IXPService
 end
 
-return IXPNavigationUtils
+return Module

@@ -1,10 +1,13 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script.Parent.Parent
 local Error = require(Parent.LuauPolyfill).Error
 local PromiseModule = require(Parent.Promise)
 local Response = require(script.Parent.Response).Response
 local Request = require(script.Parent.Request).Request
 
-local function _(p1)
+local function parseResponse(p1)
 	-- upvalues: Response (copy)
 	return Response.new(p1.Body, {
 		status = p1.StatusCode,
@@ -39,15 +42,11 @@ return function(HttpService)
 							statusText = p4.StatusMessage,
 							headers = p4.Headers
 						})))
-						
-						return
 					else
 						Result.signal:fire()
 						Callback(Error.new(p4.ErrorMessage))
 					end
 				end)
-				
-				return
 			else
 				Callback(Error.new(Result))
 			end

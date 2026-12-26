@@ -1,23 +1,26 @@
-﻿local _ = require(script.Parent.Parent.Parent.Parent.ES7Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local _ = require(script.Parent.Parent.Parent.Parent.ES7Types)
 
 return function(List, Callback, p1)
 	if Callback then
-		local t = {}
+		local T = {}
 		
-		for i, value in List do
+		for i, Value in List do
 			if p1 == nil then
-				t[i] = Callback(value, i)
+				T[i] = Callback(Value, i)
 			else
-				t[i] = Callback(p1, value, i)
+				T[i] = Callback(p1, Value, i)
 			end
 		end
-		return t
+		return T
 	else
-		local t1 = {}
+		local T1 = {}
 		
-		for i1, value1 in List do
-			t1[i1] = value1
+		for i, Value in List do
+			T1[i] = Value
 		end
-		return t1
+		return T1
 	end
 end

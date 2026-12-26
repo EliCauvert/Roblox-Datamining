@@ -1,6 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("GameDetail").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script:FindFirstAncestor("GameDetail").Parent
 local ReactModule = require(Parent.React)
 local InputHandlersModule = require(Parent.InputHandlers)
+local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local SduiFocusTags = SduiSharedUtilitiesModule.SduiFocusTags
@@ -9,10 +13,10 @@ local UseSelectionOrderTrackingFunction = SduiSharedUtilitiesModule.useSelection
 local UsePageButtonBindingsFunction = SduiSharedUtilitiesModule.usePageButtonBindings
 local UseOnNavigateBackFunction = SduiSharedUtilitiesModule.useOnNavigateBack
 local GetSduiFocusActivationStoreFunction = SduiSharedUtilitiesModule.getSduiFocusActivationStore
-local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum
+local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local FFlagLuaAppMediaGalleryGamepadSupport = require(Parent.SharedFlags).FFlagLuaAppMediaGalleryGamepadSupport
 local CollectionService = game:GetService("CollectionService")
-local config = {
+local Map = {
 	[Enum.KeyCode.ButtonX] = FocusNavigationEventNameEnum.Play,
 	[Enum.KeyCode.ButtonY] = if FFlagLuaAppMediaGalleryGamepadSupport then nil else FocusNavigationEventNameEnum.DisplayStatsAndInfo,
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
@@ -26,16 +30,16 @@ local function findTaggedDescendant(Tag, UseRefResult)
 	if not Current then
 		return nil
 	end
-	for _, value in CollectionService:GetTagged(Tag) do
-		if value:IsDescendantOf(Current) then
-			return value
+	for _, Value in CollectionService:GetTagged(Tag) do
+		if Value:IsDescendantOf(Current) then
+			return Value
 		end
 	end
 	return nil
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseInitialFocusOnTagFunction (copy), SduiFocusTags (copy), UseSelectionOrderTrackingFunction (copy), ReactFocusNavigationModule (copy), GetSduiFocusActivationStoreFunction (copy), findTaggedDescendant (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), UsePageButtonBindingsFunction (copy), config (copy), UseOnNavigateBackFunction (copy)
+	-- upvalues: ReactModule (copy), UseInitialFocusOnTagFunction (copy), SduiFocusTags (copy), UseSelectionOrderTrackingFunction (copy), ReactFocusNavigationModule (copy), GetSduiFocusActivationStoreFunction (copy), findTaggedDescendant (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), UsePageButtonBindingsFunction (copy), Map (copy), UseOnNavigateBackFunction (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	UseInitialFocusOnTagFunction(SduiFocusTags.PrimaryAction, UseRefResult)
 	UseSelectionOrderTrackingFunction(UseRefResult)
@@ -52,7 +56,7 @@ return function(p1)
 			UseFocusGuiObjectResult(TaggedDescendant)
 		end
 	end, { UseFocusGuiObjectResult, UseRefResult })
-	local UseOnNavigateBackResult = UseOnNavigateBackFunction(p1, (UsePageButtonBindingsFunction(UseRefResult, config, (ReactModule.useMemo(function()
+	local UseOnNavigateBackResult = UseOnNavigateBackFunction(p1, (UsePageButtonBindingsFunction(UseRefResult, Map, (ReactModule.useMemo(function()
 		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseResult (copy), FFlagLuaAppMediaGalleryGamepadSupport (upval), UseResult1 (copy)
 		return {
 			[FocusNavigationEventNameEnum.Play] = { handler = InputHandlersModule.onRelease(UseResult) },

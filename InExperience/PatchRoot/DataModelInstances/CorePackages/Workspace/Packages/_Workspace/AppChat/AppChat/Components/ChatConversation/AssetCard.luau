@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local RoactModule = require(Parent.Roact)
 local ReactModule = require(Parent.React)
@@ -30,10 +33,10 @@ local FFlagAppChatPlusReferralAssetCardModule = require(AppChat.Flags.FFlagAppCh
 local FFlagAppChatMomentAssetCardModule = require(AppChat.Flags.FFlagAppChatMomentAssetCard)
 local FFlagAppChatGameAssetCardModule = require(AppChat.Flags.FFlagAppChatGameAssetCard)
 local FFlagAppChatGenericShareLinkCardModule = require(AppChat.Flags.FFlagAppChatGenericShareLinkCard)
-local BUBBLEPADDING = ChatMessageContainerConstantsModule.BUBBLE_PADDING
-local TEXTBUBBLEXPADDING = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_PADDING
-local TEXTBUBBLEXWIDEADDITIONALPADDING = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_WIDE_ADDITIONAL_PADDING
-local config = {
+local BubblePadding = ChatMessageContainerConstantsModule.BUBBLE_PADDING
+local TextBubbleXPadding = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_PADDING
+local TextBubbleXWideAdditionalPadding = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_WIDE_ADDITIONAL_PADDING
+local Data = {
 	hasTail = false,
 	innerPadding = 0,
 	isIncoming = false,
@@ -64,7 +67,11 @@ local function useRendersAssetCardView(ShareLink)
 	end, { ShareLinkV2StoreModule, LinkId or "" })
 	local UseSignalStateResult = SignalsReactModule.useSignalState(if UseMemoResult then UseMemoResult.data else Signal)
 	
-	return if LinkId == nil then FFlagAppChatGameAssetCardModule else IsAssetCardClassificationModule(UseSignalStateResult)
+	if LinkId == nil then
+		return FFlagAppChatGameAssetCardModule
+	else
+		return IsAssetCardClassificationModule(UseSignalStateResult)
+	end
 end
 
 local function renderAssetCardViewRow(Frame, Card)
@@ -88,9 +95,9 @@ local function renderAssetCardViewRow(Frame, Card)
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), ShareLinkContainerModule (copy), PlaceIdContainerModule (copy), GameCardContainerModule (copy), UseScaledValueFunction (copy), ConstantsModule (copy), FFlagAppChatShareLinkV2FallbacksModule (copy), UseShareLinkV2PresentationModule (copy), FFlagAppChatPlusReferralAssetCardModule (copy), FFlagAppChatMomentAssetCardModule (copy), FFlagAppChatGameAssetCardModule (copy), FFlagAppChatGenericShareLinkCardModule (copy), useRendersAssetCardView (copy), ReactModule (copy), ToMessageGroupShapeModule (copy), ShareLinkV2PresentationModule (copy), FFlagAppChatFullPlaintextBeforeGameCardsModule (copy), TEXTBUBBLEXPADDING (copy), BUBBLEPADDING (copy), TEXTBUBBLEXWIDEADDITIONALPADDING (copy), GetTextSizeFunction (copy), RoactModule (copy), PlainTextModule (copy), renderAssetCardViewRow (copy), ChatBubbleContainerModule (copy), FFlagAppChatIntrinsicAssetCardHeightModule (copy)
-	local UnionResult = CryoModule.Dictionary.union(config, p1)
-	local UnionResult1 = CryoModule.Dictionary.union(config.additionalProps, UnionResult.additionalProps)
+	-- upvalues: CryoModule (copy), Data (copy), ShareLinkContainerModule (copy), PlaceIdContainerModule (copy), GameCardContainerModule (copy), UseScaledValueFunction (copy), ConstantsModule (copy), FFlagAppChatShareLinkV2FallbacksModule (copy), UseShareLinkV2PresentationModule (copy), FFlagAppChatPlusReferralAssetCardModule (copy), FFlagAppChatMomentAssetCardModule (copy), FFlagAppChatGameAssetCardModule (copy), FFlagAppChatGenericShareLinkCardModule (copy), useRendersAssetCardView (copy), ReactModule (copy), ToMessageGroupShapeModule (copy), ShareLinkV2PresentationModule (copy), FFlagAppChatFullPlaintextBeforeGameCardsModule (copy), TextBubbleXPadding (copy), BubblePadding (copy), TextBubbleXWideAdditionalPadding (copy), GetTextSizeFunction (copy), RoactModule (copy), PlainTextModule (copy), renderAssetCardViewRow (copy), ChatBubbleContainerModule (copy), FFlagAppChatIntrinsicAssetCardHeightModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(Data, p1)
+	local UnionResult1 = CryoModule.Dictionary.union(Data.additionalProps, UnionResult.additionalProps)
 	local ShareLinkContainerModule1 = if UnionResult1.shareLink then ShareLinkContainerModule else UnionResult1.placeId and PlaceIdContainerModule or GameCardContainerModule
 	local IsPending = UnionResult.isPending
 	local UseScaledValueResult = UseScaledValueFunction(ConstantsModule.GameCard.THUMBNAIL_WIDTH)
@@ -119,23 +126,27 @@ return function(p1)
 	if Fallback == ShareLinkV2PresentationModule.Fallback then
 		local Url = UnionResult1.shareLink.url
 		
-		return if FFlagAppChatFullPlaintextBeforeGameCardsModule or Url == nil then nil else RoactModule.createElement(PlainTextModule, {
-			text = Url,
-			font = UnionResult.font,
-			textSize = UnionResult.textSize,
-			innerPadding = UnionResult.innerPadding,
-			maxWidth = GetTextSizeFunction(Url, UnionResult.textSize, UnionResult.font, Vector2.new(UnionResult.parentWidth - (TEXTBUBBLEXPADDING + BUBBLEPADDING) * 2 - (if UnionResult.wideMode then TEXTBUBBLEXWIDEADDITIONALPADDING else 0), 10000)).X + BUBBLEPADDING * 2,
-			hasTail = UnionResult.hasTail,
-			isIncoming = UnionResult.isIncoming,
-			isPending = UnionResult.isPending,
-			isUnfiltered = UnionResult.isUnfiltered,
-			isRepliedTo = UnionResult.isRepliedTo,
-			isPressed = UnionResult.isPressed,
-			isLastMessageInMessageGroup = UnionResult.isLastMessageInMessageGroup,
-			bubbleRef = UnionResult.bubbleRef,
-			LayoutOrder = UnionResult.LayoutOrder,
-			[RoactModule.Change.AbsoluteSize] = UnionResult[RoactModule.Change.AbsoluteSize]
-		})
+		if FFlagAppChatFullPlaintextBeforeGameCardsModule or Url == nil then
+			return nil
+		else
+			return RoactModule.createElement(PlainTextModule, {
+				text = Url,
+				font = UnionResult.font,
+				textSize = UnionResult.textSize,
+				innerPadding = UnionResult.innerPadding,
+				maxWidth = GetTextSizeFunction(Url, UnionResult.textSize, UnionResult.font, Vector2.new(UnionResult.parentWidth - (TextBubbleXPadding + BubblePadding) * 2 - (if UnionResult.wideMode then TextBubbleXWideAdditionalPadding else 0), 10000)).X + BubblePadding * 2,
+				hasTail = UnionResult.hasTail,
+				isIncoming = UnionResult.isIncoming,
+				isPending = UnionResult.isPending,
+				isUnfiltered = UnionResult.isUnfiltered,
+				isRepliedTo = UnionResult.isRepliedTo,
+				isPressed = UnionResult.isPressed,
+				isLastMessageInMessageGroup = UnionResult.isLastMessageInMessageGroup,
+				bubbleRef = UnionResult.bubbleRef,
+				LayoutOrder = UnionResult.LayoutOrder,
+				[RoactModule.Change.AbsoluteSize] = UnionResult[RoactModule.Change.AbsoluteSize]
+			})
+		end
 	else
 		UnionResult1.isStartOfGroup = UnionResult.hasTail
 		UnionResult1.isIncoming = UnionResult.isIncoming
@@ -143,27 +154,31 @@ return function(p1)
 		UnionResult1.isPending = UnionResult.isPending
 		UnionResult1.isRepliedTo = UnionResult.isRepliedTo
 		
-		return if v1 then renderAssetCardViewRow(UnionResult, RoactModule.createElement(ShareLinkContainerModule1, CryoModule.Dictionary.join(UnionResult1, {
-			groupShape = UseMemoResult,
-			mediaRef = UnionResult.bubbleRef
-		}))) else RoactModule.createElement(ChatBubbleContainerModule, {
-			hasTail = UnionResult.hasTail,
-			isIncoming = UnionResult.isIncoming,
-			isPending = IsPending,
-			isAssetCard = true,
-			LayoutOrder = UnionResult.LayoutOrder,
-			padding = 0,
-			isLastMessageInMessageGroup = UnionResult.isLastMessageInMessageGroup or config.isLastMessageInMessageGroup,
-			bubbleRef = UnionResult.bubbleRef,
-			[RoactModule.Change.AbsoluteSize] = UnionResult[RoactModule.Change.AbsoluteSize]
-		}, {
-			AssetCard = RoactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				Size = if FFlagAppChatIntrinsicAssetCardHeightModule then UDim2.fromOffset(UseScaledValueResult or 256, 0) else UDim2.fromOffset(UseScaledValueResult or 256, UseScaledValueResult1 or 208),
-				AutomaticSize = Enum.AutomaticSize.XY
+		if v1 then
+			return renderAssetCardViewRow(UnionResult, RoactModule.createElement(ShareLinkContainerModule1, CryoModule.Dictionary.join(UnionResult1, {
+				groupShape = UseMemoResult,
+				mediaRef = UnionResult.bubbleRef
+			})))
+		else
+			return RoactModule.createElement(ChatBubbleContainerModule, {
+				hasTail = UnionResult.hasTail,
+				isIncoming = UnionResult.isIncoming,
+				isPending = IsPending,
+				isAssetCard = true,
+				LayoutOrder = UnionResult.LayoutOrder,
+				padding = 0,
+				isLastMessageInMessageGroup = UnionResult.isLastMessageInMessageGroup or Data.isLastMessageInMessageGroup,
+				bubbleRef = UnionResult.bubbleRef,
+				[RoactModule.Change.AbsoluteSize] = UnionResult[RoactModule.Change.AbsoluteSize]
 			}, {
-				Card = RoactModule.createElement(ShareLinkContainerModule1, UnionResult1)
+				AssetCard = RoactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					Size = if FFlagAppChatIntrinsicAssetCardHeightModule then UDim2.fromOffset(UseScaledValueResult or 256, 0) else UDim2.fromOffset(UseScaledValueResult or 256, UseScaledValueResult1 or 208),
+					AutomaticSize = Enum.AutomaticSize.XY
+				}, {
+					Card = RoactModule.createElement(ShareLinkContainerModule1, UnionResult1)
+				})
 			})
-		})
+		end
 	end
 end

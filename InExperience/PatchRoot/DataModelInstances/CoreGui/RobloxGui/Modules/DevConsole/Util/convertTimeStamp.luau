@@ -1,11 +1,14 @@
-﻿local DevConsoleFixTimestampDST = game:DefineFastFlag("DevConsoleFixTimestampDST", false)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
 
-local function _(Text: number): string
-	return (if Text < 10 then "0" else "") .. Text
+local DevConsoleFixTimestampDST = game:DefineFastFlag("DevConsoleFixTimestampDST", false)
+
+local function numberWithZero(Hour: number): string --[[ Line: 4 | Recovered 3 calls inlined by the compiler ]]
+	return (if Hour < 10 then "0" else "") .. Hour
 end
 
 return function(p1): string
-	-- upvalues: DevConsoleFixTimestampDST (copy)
+	-- upvalues: DevConsoleFixTimestampDST (copy), numberWithZero (copy)
 	local Hour = nil
 	local Min = nil
 	local Sec = nil
@@ -21,5 +24,5 @@ return function(p1): string
 		Min = math.floor(FlooredRemainderDelta / 60)
 		Sec = FlooredRemainderDelta - Min * 60
 	end
-	return string.format("%s:%s:%s", (if Hour < 10 then "0" else "") .. Hour, (if Min < 10 then "0" else "") .. Min, (if Sec < 10 then "0" else "") .. Sec)
+	return string.format("%s:%s:%s", numberWithZero(Hour), numberWithZero(Min), numberWithZero(Sec))
 end

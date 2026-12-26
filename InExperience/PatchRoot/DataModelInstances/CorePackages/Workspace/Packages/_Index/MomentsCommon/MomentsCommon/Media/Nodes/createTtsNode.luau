@@ -1,4 +1,7 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local HttpService = game:GetService("HttpService")
 local _ = require(MomentsCommon.Media.MediaTypes)
 local _ = require(MomentsCommon.Media.mediaNodeRegistry)
@@ -22,7 +25,11 @@ local function toAssetUri(Text: string, AssetAccessContext, p1): string
 end
 
 local function defaultLoadSpeech(AudioTextToSpeech)
-	return if game:GetEngineFeature("TextToSpeechPlatformPreview") then AudioTextToSpeech:LoadPlatformAsync() else Enum.AssetFetchStatus.Failure
+	if game:GetEngineFeature("TextToSpeechPlatformPreview") then
+		return AudioTextToSpeech:LoadPlatformAsync()
+	else
+		return Enum.AssetFetchStatus.Failure
+	end
 end
 
 return {
@@ -34,7 +41,7 @@ return {
 		local AssetId = p1.assetId
 		local AssetAccessContext = p1.assetAccessContext
 		local StartTime = p1.startTime or 0
-		local config = { endTime = nil, startTime = StartTime }
+		local Data = { endTime = nil, startTime = StartTime }
 		local Volume = p1.volume or AudioDuckingFastIntsModule.getTtsVolume()
 		local Content = if AssetId == nil then nil else Content.fromUri((toAssetUri(AssetId, AssetAccessContext)))
 		local Content1 = if FFlagMomentsVideoPermissionContextFixModule and game.GameId == 0 and AssetId ~= nil then Content.fromUri((toAssetUri(AssetId, AssetAccessContext, true))) else Content
@@ -70,7 +77,7 @@ return {
 		local Flag2 = false
 		local Flag3 = false
 		local v1 = nil
-		local config1 = {
+		local TtsInfo = {
 			kind = "tts",
 			usesDecoder = false,
 			id = p1.id,
@@ -89,23 +96,17 @@ return {
 						
 						if not Flag1 and Success and Result == Enum.AssetFetchStatus.Success then
 							NoAudioTextToSpeech = true
-							
-							return
 						end
 					end)
 				end
 				if Content ~= nil then
 					p2.contentProvider:PreloadAsync({ Content.Uri })
-					
-					return
 				end
 			end,
 			play = function()
 				-- upvalues: Flag1 (ref), Sound (ref), Flag2 (ref)
 				if not Flag1 and Sound ~= nil then
 					Flag2 = true
-					
-					return
 				end
 			end,
 			pause = function()
@@ -114,8 +115,6 @@ return {
 					Flag2 = false
 					Flag3 = false
 					Sound.PlaybackSpeed = 0
-					
-					return
 				end
 			end,
 			seek = function(p3)
@@ -135,8 +134,6 @@ return {
 					Sound.PlaybackSpeed = 0
 					Sound.TimePosition = 0
 					Flag3 = false
-					
-					return
 				end
 			end,
 			syncToClock = function(p3)
@@ -144,7 +141,7 @@ return {
 				if Flag1 or Sound == nil or not Flag2 or not NoAudioTextToSpeech then return end
 				local v2 = v1
 				v1 = p3
-				local v3: boolean = v2 ~= nil and p3 > v2
+				local Enabled: boolean = v2 ~= nil and p3 > v2
 				
 				if StartTime <= p3 then
 					local Largest = math.max(0, p3 - StartTime)
@@ -157,24 +154,23 @@ return {
 							
 							if LargestDelta > 0.1 or LargestDelta < -0.5 then
 								Sound.TimePosition = Largest
-								
-								return
 							end
 						end
 					else
-						if not v3 then return end
+						if not Enabled then return end
 						local TimeLength: number = Sound.TimeLength
 						
-						if TimeLength > 0 and Largest >= TimeLength then return end
-						Sound.TimePosition = Largest
-						Sound.PlaybackSpeed = 1
-						
-						if not Sound.IsPlaying then
-							Sound:Play()
+						if TimeLength <= 0 or Largest < TimeLength then
+							Sound.TimePosition = Largest
+							Sound.PlaybackSpeed = 1
+							
+							if not Sound.IsPlaying then
+								Sound:Play()
+							end
+							Flag3 = true
+							
+							return
 						end
-						Flag3 = true
-						
-						return
 					end
 				elseif Flag3 then
 					Sound.PlaybackSpeed = 0
@@ -183,8 +179,8 @@ return {
 				end
 			end,
 			getRegion = function()
-				-- upvalues: config (copy)
-				return config
+				-- upvalues: Data (copy)
+				return Data
 			end,
 			dispose = function()
 				-- upvalues: Flag1 (ref), Sound (ref)
@@ -198,18 +194,18 @@ return {
 		}
 		
 		if Sound ~= nil then
-			function config1.getAudioSource()
+			function TtsInfo.getAudioSource()
 				-- upvalues: Sound (ref)
 				return Sound
 			end
 			
-			config1.audioStem = {
+			TtsInfo.audioStem = {
 				role = "sidechain",
 				stemId = p1.id,
 				defaultVolume = Volume
 			}
 		end
-		return config1
+		return TtsInfo
 	end,
 	hasAudioRemaining = function(p1, p2: number): boolean
 		return p2 <= 0 or p1 < p2

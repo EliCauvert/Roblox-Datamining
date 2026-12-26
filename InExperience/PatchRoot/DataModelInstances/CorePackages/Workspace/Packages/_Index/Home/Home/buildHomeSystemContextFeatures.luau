@@ -1,5 +1,8 @@
-﻿local AddSystemInfoToArgsFunction = require(script:FindFirstAncestor("Home").Parent.DiscoveryUtils).AddSystemInfoToArgs
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local AddSystemInfoToArgsFunction = require(script:FindFirstAncestor("Home").Parent.DiscoveryUtils).AddSystemInfoToArgs
+local Config = {
 	cpuCores = "cpucore",
 	deviceManufacturer = "manufacturer",
 	if64Bit = "if_64bit",
@@ -13,27 +16,27 @@ local config = {
 }
 
 return function()
-	-- upvalues: AddSystemInfoToArgsFunction (copy), config (copy)
-	local t = {}
-	AddSystemInfoToArgsFunction(t)
-	local t1 = {}
+	-- upvalues: AddSystemInfoToArgsFunction (copy), Config (copy)
+	local T = {}
+	AddSystemInfoToArgsFunction(T)
+	local T1 = {}
 	
-	for i, value in config do
-		local Entry = t[i]
+	for i, Value in Config do
+		local Entry = T[i]
 		
 		if Entry ~= nil and Entry ~= "" then
-			t1[value] = tostring(Entry)
+			T1[Value] = tostring(Entry)
 		end
 	end
-	local MaxResolution: string = t.maxResolution
+	local MaxResolution: string = T.maxResolution
 	
 	if typeof(MaxResolution) == "string" then
 		local Match, Match2 = string.match(MaxResolution, "^(%d+)x(%d+)$")
 		
 		if Match and Match2 then
-			t1.screenwidth = Match
-			t1.screenheight = Match2
+			T1.screenwidth = Match
+			T1.screenheight = Match2
 		end
 	end
-	return t1
+	return T1
 end

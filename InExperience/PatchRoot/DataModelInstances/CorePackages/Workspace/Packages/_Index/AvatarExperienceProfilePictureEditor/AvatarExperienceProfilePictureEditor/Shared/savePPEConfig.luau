@@ -1,9 +1,12 @@
-﻿local ConstantsModule = require(script.Parent.Parent.Constants)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local ConstantsModule = require(script.Parent.Parent.Constants)
 
 local function buildApplyConfig(p1)
 	-- upvalues: ConstantsModule (copy)
 	local Number: number = p1.emoteAssetId and tonumber(p1.emoteAssetId) or 0
-	local config = {
+	local Data = {
 		ThumbnailCustomizations = {
 			{
 				ThumbnailType = Enum.AvatarThumbnailCustomizationType.Closeup.Value,
@@ -27,9 +30,9 @@ local function buildApplyConfig(p1)
 	}
 	
 	if p1.profileFrameAssetId ~= nil then
-		config.FrameAssetId = p1.profileFrameAssetId
+		Data.FrameAssetId = p1.profileFrameAssetId
 	end
-	return config
+	return Data
 end
 
 local function applyProfileConfiguration(AvatarEditorService, ProfileConfiguration): boolean

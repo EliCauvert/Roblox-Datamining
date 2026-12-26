@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local Parent = script.Parent.Parent
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -9,11 +12,11 @@ local GetHumanoidDescriptionFromCostumeIdModule = require(Parent.Thunks.GetHuman
 local GetFFlagDisplayCollectiblesIconModule = require(Parent.Flags.GetFFlagDisplayCollectiblesIcon)
 local TryOnViewport = RoactModule.PureComponent:extend("TryOnViewport")
 
-local function _(p1): boolean
-	return p1 and p1.parentBundleId ~= nil and not p1.isForSale or false
+local function isPartOfBundleAndOffsale(AssetInfo): boolean --[[ Line: 14 | Recovered 2 calls inlined by the compiler ]]
+	return AssetInfo and AssetInfo.parentBundleId ~= nil and not AssetInfo.isForSale or false
 end
 
-local _ = function(p1, p2)
+local function createDefaultHumanoidDescriptionAccessoryInfo(p1, p2)
 	-- upvalues: ConstantsModule (copy)
 	return {
 		AssetId = tonumber(p2),
@@ -36,12 +39,12 @@ function TryOnViewport.didMount(p1)
 end
 
 function TryOnViewport.didUpdate(p1, p2)
-	-- upvalues: CryoModule (copy)
+	-- upvalues: CryoModule (copy), isPartOfBundleAndOffsale (copy)
 	local AssetInfo = p1.props.assetInfo
 	local Bundles = p1.props.bundles
 	local TryingOnInfo = p1.props.tryingOnInfo
 	
-	if TryingOnInfo ~= p2.tryingOnInfo and TryingOnInfo.tryingOn and (AssetInfo and AssetInfo.parentBundleId ~= nil and not AssetInfo.isForSale or false) then
+	if TryingOnInfo ~= p2.tryingOnInfo and TryingOnInfo.tryingOn and isPartOfBundleAndOffsale(AssetInfo) then
 		local CostumeId = Bundles[AssetInfo.parentBundleId].costumeId
 		
 		if CostumeId then
@@ -60,20 +63,20 @@ end
 
 function TryOnViewport.tryOnBundleWithoutCostumeId(p1, ParentBundleId, Humanoid: Humanoid)
 	-- upvalues: ConstantsModule (copy)
-	local t = {}
-	local t1 = {}
+	local T = {}
+	local T1 = {}
 	local Flag = false
 	
-	for _, assetId in pairs(p1.props.bundles[ParentBundleId].assetIds) do
-		local Asset = p1.props.assets[assetId]
+	for _, AssetId in pairs(p1.props.bundles[ParentBundleId].assetIds) do
+		local Asset = p1.props.assets[AssetId]
 		local AssetTypeIdToAccessoryTypeEnumEntry = ConstantsModule.AssetTypeIdToAccessoryTypeEnum[Asset.assetTypeId]
 		
 		if AssetTypeIdToAccessoryTypeEnumEntry then
-			t[AssetTypeIdToAccessoryTypeEnumEntry] = true
+			T[AssetTypeIdToAccessoryTypeEnumEntry] = true
 			local AssetTypeToAssetCategoryEntry = ConstantsModule.AssetTypeToAssetCategory[Asset.assetTypeId]
 			
 			if AssetTypeToAssetCategoryEntry then
-				t1[AssetTypeToAssetCategoryEntry] = true
+				T1[AssetTypeToAssetCategoryEntry] = true
 			end
 			Flag = true
 		end
@@ -82,28 +85,28 @@ function TryOnViewport.tryOnBundleWithoutCostumeId(p1, ParentBundleId, Humanoid:
 	local List = {}
 	
 	if Flag then
-		for _, accessory in pairs(Accessories) do
-			local AssetTypeToAssetCategoryEntry = ConstantsModule.AssetTypeToAssetCategory[ConstantsModule.AccessoryTypeEnumToAssetTypeId[accessory.AccessoryType]]
-			local NoAssetTypeToAssetCategoryEntry: boolean = not AssetTypeToAssetCategoryEntry or not t1[AssetTypeToAssetCategoryEntry]
+		for _, Accessory in pairs(Accessories) do
+			local AssetTypeToAssetCategoryEntry = ConstantsModule.AssetTypeToAssetCategory[ConstantsModule.AccessoryTypeEnumToAssetTypeId[Accessory.AccessoryType]]
+			local NoAssetTypeToAssetCategoryEntry: boolean = not AssetTypeToAssetCategoryEntry or not T1[AssetTypeToAssetCategoryEntry]
 			
-			if not t[accessory.AccessoryType] and NoAssetTypeToAssetCategoryEntry then
-				table.insert(List, accessory)
+			if not T[Accessory.AccessoryType] and NoAssetTypeToAssetCategoryEntry then
+				table.insert(List, Accessory)
 			end
 		end
 	end
-	for _, assetId1 in pairs(p1.props.bundles[ParentBundleId].assetIds) do
-		local Asset = p1.props.assets[assetId1]
+	for _, AssetId1 in pairs(p1.props.bundles[ParentBundleId].assetIds) do
+		local Asset = p1.props.assets[AssetId1]
 		
 		if ConstantsModule.AssetTypeIdToAccessoryTypeEnum[Asset.assetTypeId] then
 			local AssetTypeId = Asset.assetTypeId
 			table.insert(List, {
-				AssetId = tonumber(assetId1),
+				AssetId = tonumber(AssetId1),
 				Order = ConstantsModule.LayeredClothingOrder[AssetTypeId],
 				AccessoryType = ConstantsModule.AssetTypeIdToAccessoryTypeEnum[AssetTypeId],
 				IsLayered = ConstantsModule.LayeredAssetTypes[AssetTypeId] ~= nil
 			})
 		else
-			Humanoid[ConstantsModule.AssetTypeIdStringToHumanoidDescriptionProp[Asset.assetTypeId]] = assetId1
+			Humanoid[ConstantsModule.AssetTypeIdStringToHumanoidDescriptionProp[Asset.assetTypeId]] = AssetId1
 		end
 	end
 	if Flag then
@@ -113,7 +116,7 @@ function TryOnViewport.tryOnBundleWithoutCostumeId(p1, ParentBundleId, Humanoid:
 end
 
 function TryOnViewport.render(p2)
-	-- upvalues: ConstantsModule (copy), RoactModule (copy), GetFFlagDisplayCollectiblesIconModule (copy), AvatarViewportModule (copy)
+	-- upvalues: ConstantsModule (copy), RoactModule (copy), GetFFlagDisplayCollectiblesIconModule (copy), AvatarViewportModule (copy), isPartOfBundleAndOffsale (copy)
 	local AssetInfo = p2.props.assetInfo
 	local Bundles = p2.props.bundles
 	local TryingOnInfo = p2.props.tryingOnInfo
@@ -122,7 +125,7 @@ function TryOnViewport.render(p2)
 	local SetScrollingEnabled = p2.props.setScrollingEnabled
 	
 	if TryingOnInfo and TryingOnInfo.tryingOn then
-		if AssetInfo and AssetInfo.parentBundleId ~= nil and not AssetInfo.isForSale or false then
+		if isPartOfBundleAndOffsale(AssetInfo) then
 			local ParentBundleId = AssetInfo.parentBundleId
 			local CostumeId = Bundles[ParentBundleId].costumeId
 			
@@ -131,9 +134,9 @@ function TryOnViewport.render(p2)
 				TryingOn = p2.state.obtainedHumanoidDescriptions[CostumeId] == true
 				
 				if HumanoidDescription then
-					for i, value in pairs(ConstantsModule.AssetTypeIdStringToHumanoidDescriptionProp) do
-						if ConstantsModule.AssetTypeIdToAccessoryTypeEnum[i] == nil and tonumber(HumanoidDescription[value]) and tostring(HumanoidDescription[value]) ~= "0" then
-							HumanoidDescriptionForLocalPlayer[value] = HumanoidDescription[value]
+					for i, Value in pairs(ConstantsModule.AssetTypeIdStringToHumanoidDescriptionProp) do
+						if ConstantsModule.AssetTypeIdToAccessoryTypeEnum[i] == nil and tonumber(HumanoidDescription[Value]) and tostring(HumanoidDescription[Value]) ~= "0" then
+							HumanoidDescriptionForLocalPlayer[Value] = HumanoidDescription[Value]
 						end
 					end
 					HumanoidDescriptionForLocalPlayer:SetAccessories(HumanoidDescription:GetAccessories(true), true)
@@ -145,12 +148,12 @@ function TryOnViewport.render(p2)
 			local AssetTypeIdToAccessoryTypeEnumEntry = ConstantsModule.AssetTypeIdToAccessoryTypeEnum[TryingOnInfo.assetTypeId]
 			local List = {}
 			
-			for _, accessory in pairs((HumanoidDescriptionForLocalPlayer:GetAccessories(true))) do
+			for _, Accessory in pairs((HumanoidDescriptionForLocalPlayer:GetAccessories(true))) do
 				local AssetTypeToAssetCategoryEntry = ConstantsModule.AssetTypeToAssetCategory[TryingOnInfo.assetTypeId]
-				local AssetTypeToAssetCategoryEntry1 = ConstantsModule.AssetTypeToAssetCategory[ConstantsModule.AccessoryTypeEnumToAssetTypeId[accessory.AccessoryType]]
+				local AssetTypeToAssetCategoryEntry1 = ConstantsModule.AssetTypeToAssetCategory[ConstantsModule.AccessoryTypeEnumToAssetTypeId[Accessory.AccessoryType]]
 				
-				if accessory.AccessoryType ~= AssetTypeIdToAccessoryTypeEnumEntry and (not AssetTypeToAssetCategoryEntry or AssetTypeToAssetCategoryEntry1 ~= AssetTypeToAssetCategoryEntry) then
-					table.insert(List, accessory)
+				if Accessory.AccessoryType ~= AssetTypeIdToAccessoryTypeEnumEntry and (not AssetTypeToAssetCategoryEntry or AssetTypeToAssetCategoryEntry1 ~= AssetTypeToAssetCategoryEntry) then
+					table.insert(List, Accessory)
 				end
 			end
 			local AssetTypeId = TryingOnInfo.assetTypeId

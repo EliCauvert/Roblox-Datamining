@@ -1,4 +1,7 @@
-﻿local TiltLoadingScreen = script:FindFirstAncestor("TiltLoadingScreen")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local TiltLoadingScreen = script:FindFirstAncestor("TiltLoadingScreen")
 local Parent = TiltLoadingScreen.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
@@ -7,29 +10,30 @@ local View = FoundationModule.View
 local Image = FoundationModule.Image
 local Skeleton = FoundationModule.Skeleton
 local UseTokensFunction = FoundationModule.Hooks.useTokens
+local ConstantsModule = require(TiltLoadingScreen.Constants)
 local FFlagLoadingScreenMilestones = require(Parent1.SharedFlags).FFlagLoadingScreenMilestones
 local FFlagTiltLoadingScreenCompactLandscapeKeyartModule = require(Parent.Flags.FFlagTiltLoadingScreenCompactLandscapeKeyart)
-local TILTDEGREES = require(TiltLoadingScreen.Constants).KEYART.TILT_DEGREES
+local TiltDegrees = ConstantsModule.KEYART.TILT_DEGREES
 local _ = require(TiltLoadingScreen.Types)
-local config = {
-	rotation = ReactModule.createBinding(TILTDEGREES),
+local Data = {
+	rotation = ReactModule.createBinding(TiltDegrees),
 	sizeScale = ReactModule.createBinding(1),
 	coverTransparency = ReactModule.createBinding(1)
 }
-local config1 = {
-	rotation = ReactModule.createBinding(-TILTDEGREES),
+local Data1 = {
+	rotation = ReactModule.createBinding(-TiltDegrees),
 	sizeScale = ReactModule.createBinding(1),
 	groupTransparency = ReactModule.createBinding(0)
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), config (copy), config1 (copy), FFlagTiltLoadingScreenCompactLandscapeKeyartModule (copy), TILTDEGREES (copy), FFlagLoadingScreenMilestones (copy), View (copy), Skeleton (copy), Image (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), Data (copy), Data1 (copy), FFlagTiltLoadingScreenCompactLandscapeKeyartModule (copy), TiltDegrees (copy), FFlagLoadingScreenMilestones (copy), View (copy), Skeleton (copy), Image (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local Keyart = p1.keyart or config
-	local Frame = p1.frame or config1
+	local Keyart = p1.keyart or Data
+	local Frame = p1.frame or Data1
 	local XOffset = (if FFlagTiltLoadingScreenCompactLandscapeKeyartModule and p1.compact then UseTokensResult.Size.Size_1800 else UseTokensResult.Size.Size_2400) * 2
-	local XOffsetRatio = XOffset / (math.cos((math.rad(TILTDEGREES))) + math.sin((math.rad(TILTDEGREES))))
+	local XOffsetRatio = XOffset / (math.cos((math.rad(TiltDegrees))) + math.sin((math.rad(TiltDegrees))))
 	local UseResult = ReactModule.useCallback(function(AssetFetchStatus)
 		-- upvalues: UseStateResult2 (copy)
 		if AssetFetchStatus == Enum.AssetFetchStatus.Success then
@@ -60,23 +64,23 @@ return ReactModule.memo(function(p1)
 			tag = "position-center-center anchor-center-center stroke-standard stroke-system-neutral",
 			testId = "tilt-keyart-frame",
 			ZIndex = 1,
-			Size = Frame.sizeScale:map(function(p2): UDim2
+			Size = Frame.sizeScale:map(function(Scale): UDim2
 				-- upvalues: XOffsetRatio (copy)
-				return UDim2.fromOffset(XOffsetRatio * p2, XOffsetRatio * p2)
+				return UDim2.fromOffset(XOffsetRatio * Scale, XOffsetRatio * Scale)
 			end),
 			Rotation = Frame.rotation,
 			GroupTransparency = Frame.groupTransparency,
-			Visible = Frame.groupTransparency:map(function(p2: number): boolean
-				return p2 < 1
+			Visible = Frame.groupTransparency:map(function(A: number): boolean
+				return A < 1
 			end)
 		}),
 		Keyart = ReactModule.createElement(View, {
 			tag = "position-center-center anchor-center-center",
 			testId = "tilt-keyart-card",
 			ZIndex = 2,
-			Size = Keyart.sizeScale:map(function(p2): UDim2
+			Size = Keyart.sizeScale:map(function(Scale): UDim2
 				-- upvalues: XOffsetRatio (copy)
-				return UDim2.fromOffset(XOffsetRatio * p2, XOffsetRatio * p2)
+				return UDim2.fromOffset(XOffsetRatio * Scale, XOffsetRatio * Scale)
 			end),
 			Rotation = Keyart.rotation
 		}, {

@@ -1,4 +1,7 @@
-﻿local Foundation = game:GetService("CorePackages").Packages._Index.Foundation.Foundation
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Foundation = game:GetService("CorePackages").Packages._Index.Foundation.Foundation
 local ReactModule = require(Foundation.Parent.React)
 local Components = Foundation.Components
 local InputFieldModule = require(Components.InputField)
@@ -9,7 +12,7 @@ local UseTextInputVariantsModule = require(Components.TextInput.useTextInputVari
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local config = {
+local Data = {
 	minLines = 1,
 	maxLines = 5,
 	testId = "--app-blox-composer",
@@ -17,8 +20,8 @@ local config = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseTextInputVariantsModule (copy), FFlagComposerHeader (copy), ReactModule (copy), InputFieldModule (copy), WithCommonPropsModule (copy), ComposerTextInputModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseTextInputVariantsModule (copy), FFlagComposerHeader (copy), ReactModule (copy), InputFieldModule (copy), WithCommonPropsModule (copy), ComposerTextInputModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseTextInputVariantsModuleResult = UseTextInputVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant)
 	

@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -55,6 +58,10 @@ return function(p1)
 		usernameCopied = TextKeysModule.UsernameCopied,
 		viewRecentActivity = TextKeysModule.ViewRecentActivity
 	})
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: GetBuilderIconForCurrentPlatformFunction (upval)
+		return GetBuilderIconForCurrentPlatformFunction()
+	end, {})
 	local UseIsRobloxSubscriberResult = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberFunction(UserId) else nil
 	local IsUsePreferredInputResultMatch: boolean = if FFlagDisableCopyUsernameOnConsole then ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Directional else false
 	local UseCurrentProfileFriendStatusModuleResult = if FFlagEnableUserRecentActivityEntryPoint then UseCurrentProfileFriendStatusModule() else nil
@@ -71,8 +78,6 @@ return function(p1)
 		if FFlagTrustedFriendStarEnabled and IsShowInsignia then
 			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.UsernameCopied)
 			Callback(os.clock())
-			
-			return
 		else
 			UseDispatchResult(SetCurrentToastMessageFunction({
 				isLocalized = true,
@@ -111,10 +116,7 @@ return function(p1)
 			badgeSize = if FFlagProfilePlatformUniformIdentityBadgeSize or IsShowInsignia then FoundationModule.Enums.IconSize.Medium else nil,
 			subtitle = Message,
 			contextualInfo = p1.platformName,
-			contextualInfoIcon = ReactModule.useMemo(function()
-				-- upvalues: GetBuilderIconForCurrentPlatformFunction (upval)
-				return GetBuilderIconForCurrentPlatformFunction()
-			end, {}),
+			contextualInfoIcon = UseMemoResult,
 			layoutMode = LayoutMode.wide,
 			userPresenceType = ConvertToFoundationPresenceEnumResult,
 			titleStyle = UseTokensResult.Typography.HeadingSmall,

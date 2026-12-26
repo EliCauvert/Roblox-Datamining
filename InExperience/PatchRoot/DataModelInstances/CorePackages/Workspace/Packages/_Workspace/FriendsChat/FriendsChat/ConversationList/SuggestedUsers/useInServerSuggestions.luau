@@ -1,4 +1,7 @@
-﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local ReactModule = require(Parent.React)
@@ -7,7 +10,7 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local GetInServerPlayersStoreModule = require(FriendsChat.Stores.GetInServerPlayersStore)
 local _ = require(script.Parent.SuggestedUserTypes)
 local DataStatus = DataHydrationModule.DataStatus
-local config = {
+local Set = {
 	[Enum.FriendStatus.NotFriend] = true,
 	[Enum.FriendStatus.FriendRequestSent] = true,
 	[Enum.FriendStatus.FriendRequestReceived] = true
@@ -17,8 +20,8 @@ local function isSameEligibility(p1, p2): boolean
 	if p1.isPending ~= p2.isPending or p1.isEnabled ~= p2.isEnabled or #p1.userIds ~= #p2.userIds then
 		return false
 	end
-	for i, userId in p1.userIds do
-		if p2.userIds[i] ~= userId then
+	for i, UserId in p1.userIds do
+		if p2.userIds[i] ~= UserId then
 			return false
 		end
 	end
@@ -26,17 +29,17 @@ local function isSameEligibility(p1, p2): boolean
 end
 
 return function(List, IsEnabled)
-	-- upvalues: ReactModule (copy), DataHydrationModule (copy), SignalsModule (copy), GetInServerPlayersStoreModule (copy), DataStatus (copy), config (copy), isSameEligibility (copy), SignalsReactModule (copy)
+	-- upvalues: ReactModule (copy), DataHydrationModule (copy), SignalsModule (copy), GetInServerPlayersStoreModule (copy), DataStatus (copy), Set (copy), isSameEligibility (copy), SignalsReactModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: DataHydrationModule (upval), List (copy), SignalsModule (upval), IsEnabled (copy), GetInServerPlayersStoreModule (upval), DataStatus (upval), config (upval), isSameEligibility (upval)
+		-- upvalues: DataHydrationModule (upval), List (copy), SignalsModule (upval), IsEnabled (copy), GetInServerPlayersStoreModule (upval), DataStatus (upval), Set (upval), isSameEligibility (upval)
 		local GetResult = DataHydrationModule.Friends.FriendsStore.get()
-		local t = {}
+		local T = {}
 		
-		for _, value in List do
-			t[value] = true
+		for _, Value in List do
+			T[Value] = true
 		end
 		return SignalsModule.createComputed(function(p3)
-			-- upvalues: IsEnabled (upval), GetInServerPlayersStoreModule (upval), t (copy), GetResult (copy), DataStatus (upval), config (upval)
+			-- upvalues: IsEnabled (upval), GetInServerPlayersStoreModule (upval), T (copy), GetResult (copy), DataStatus (upval), Set (upval)
 			if not IsEnabled then
 				return { isPending = false, isEnabled = false, userIds = {} }
 			end
@@ -44,17 +47,17 @@ return function(List, IsEnabled)
 			local IsPending = false
 			local Count = 0
 			
-			for _, value in GetInServerPlayersStoreModule(false).getUserIds(p3) do
+			for _, Value in GetInServerPlayersStoreModule(false).getUserIds(p3) do
 				if Count >= 25 then break end
-				if not t[value] then
+				if not T[Value] then
 					Count += 1
-					local FriendshipStatus = GetResult.GetFriendshipStatus(value)
+					local FriendshipStatus = GetResult.GetFriendshipStatus(Value)
 					local DataResult = FriendshipStatus.data(p3)
 					
 					if DataResult == nil then
 						IsPending = IsPending or FriendshipStatus.status(p3) == DataStatus.NotReady
-					elseif config[DataResult] then
-						table.insert(UserIds, value)
+					elseif Set[DataResult] then
+						table.insert(UserIds, Value)
 					end
 				end
 			end

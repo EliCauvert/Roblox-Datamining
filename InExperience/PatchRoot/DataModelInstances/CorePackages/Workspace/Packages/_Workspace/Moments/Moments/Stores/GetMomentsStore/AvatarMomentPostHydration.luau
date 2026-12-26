@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local _ = require(Moments.Parent.DataHydration.MomentsStoreTypes)
 local _ = require(Moments.Components.Feed.FeedTypes)
 local DeriveMomentFromPostModule = require(Moments.Utils.deriveMomentFromPost)
@@ -12,12 +15,12 @@ return {
 		if Tracks == nil then
 			return nil, nil
 		end
-		for _, track in Tracks do
-			local Slots = track.slots
+		for _, Track in Tracks do
+			local Slots = Track.slots
 			
 			if Slots ~= nil then
-				for _, slot in Slots do
-					local Content = slot.content
+				for _, Slot in Slots do
+					local Content = Slot.content
 					
 					if Content ~= nil then
 						if Content.type == "avatar_annotation" then

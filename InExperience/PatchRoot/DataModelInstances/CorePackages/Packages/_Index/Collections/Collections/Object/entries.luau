@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.Parent.Parent.ES7Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local _ = require(script.Parent.Parent.Parent.ES7Types)
 
 return function(Text: string)
 	assert(Text ~= nil, "cannot get entries from a nil value")
@@ -6,8 +9,8 @@ return function(Text: string)
 	local List = {}
 	
 	if ValueType == "table" then
-		for i, value in pairs(Text) do
-			table.insert(List, { i, value })
+		for i, Value in pairs(Text) do
+			table.insert(List, { i, Value })
 		end
 		return List
 	else

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script.Parent.Parent.Parent.Parent
 local CryoModule = require(Parent.Cryo)
 local RoactModule = require(Parent.Roact)
 local TModule = require(Parent.t)

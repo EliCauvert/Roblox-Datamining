@@ -1,4 +1,7 @@
-﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local ReactModule = require(Parent.React)
 local AppTelemetryLayerModule = require(Parent.AppChat.AppTelemetryLayer)
@@ -11,14 +14,14 @@ local GetFriendsChatNavigationStoreModule = require(FriendsChat.Stores.GetFriend
 local IsInboxInitialLoadingModule = require(FriendsChat.ConversationList.isInboxInitialLoading)
 local AppLevelTelemetryEventsModule = require(script.Parent.AppLevelTelemetryEvents)
 
-local function _()
+local function getIsChatEnabled()
 	-- upvalues: GetFriendsChatSettingsStoreModule (copy)
 	return GetFriendsChatSettingsStoreModule(false).getChatEnabled(false)
 end
 
 local function getEmittedInfo()
 	-- upvalues: GetFriendsChatSettingsStoreModule (copy), FFlagFriendsChatLandingTelemetryFieldsModule (copy), GetFriendsChatNavigationStoreModule (copy), GetConversationListStoreModule (copy), IsInboxInitialLoadingModule (copy), FFlagAppChatVisibleIsInConversationModule (copy)
-	local config = {
+	local Config = {
 		isChatEnabled = GetFriendsChatSettingsStoreModule(false).getChatEnabled(false)
 	}
 	
@@ -27,12 +30,12 @@ local function getEmittedInfo()
 		local ConversationListStoreModule = GetConversationListStoreModule(false)
 		local ListStatus = ConversationListStoreModule.getListStatus(false)
 		local Count = #ConversationListStoreModule.getConversations(false)
-		config.isChatLoading = NoEffectiveConversationId and IsInboxInitialLoadingModule(ListStatus.isFetchingConversations == true, Count)
+		Config.isChatLoading = NoEffectiveConversationId and IsInboxInitialLoadingModule(ListStatus.isFetchingConversations == true, Count)
 	end
 	if FFlagAppChatVisibleIsInConversationModule then
-		config.isInConversation = GetFriendsChatNavigationStoreModule(false).getEffectiveConversationId(false) ~= nil
+		Config.isInConversation = GetFriendsChatNavigationStoreModule(false).getEffectiveConversationId(false) ~= nil
 	end
-	return config
+	return Config
 end
 
 return function()

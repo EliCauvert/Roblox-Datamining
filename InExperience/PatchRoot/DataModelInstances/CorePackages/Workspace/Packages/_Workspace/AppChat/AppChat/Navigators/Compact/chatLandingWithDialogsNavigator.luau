@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.2ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local RoactModule = require(Parent.Roact)
@@ -79,57 +82,54 @@ local function AppChatNavigatorTelemetryProviders(p1)
 	end, { UseGetAndSetRefModuleResult1 })
 	local _ = p1.children
 	local UseGetAndSetRefModuleResult3, UseGetAndSetRefModuleResult2_2 = UseGetAndSetRefModule({})
+	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: UseGetAndSetRefModuleResult3 (copy)
+		local UseGetAndSetRefModuleResultResult = UseGetAndSetRefModuleResult3()
+		
+		return {
+			participantsCount = UseGetAndSetRefModuleResultResult.participantsCount,
+			isGroupOwner = UseGetAndSetRefModuleResultResult.isGroupOwner
+		}
+	end, {
+		UseGetAndSetRefModuleResult3,
+		UseGetAndSetRefModuleResult1
+	})
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: UseGetAndSetRefModuleResult3 (copy), UseGetAndSetRefModuleResult2_2 (copy)
+		return {
+			get = UseGetAndSetRefModuleResult3,
+			set = UseGetAndSetRefModuleResult2_2
+		}
+	end, {
+		UseGetAndSetRefModuleResult3,
+		UseGetAndSetRefModuleResult2_2
+	})
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: UseGetAndSetRefModuleResult (copy), UseGetAndSetRefModuleResult2 (copy)
+		return {
+			get = UseGetAndSetRefModuleResult,
+			set = UseGetAndSetRefModuleResult2
+		}
+	end, {
+		UseGetAndSetRefModuleResult,
+		UseGetAndSetRefModuleResult2
+	})
+	local UseMemoResult2 = ReactModule.useMemo(function()
+		-- upvalues: UseGetAndSetRefModuleResult1 (copy), UseGetAndSetRefModuleResult2_1 (copy)
+		return {
+			get = UseGetAndSetRefModuleResult1,
+			set = UseGetAndSetRefModuleResult2_1
+		}
+	end, {
+		UseGetAndSetRefModuleResult1,
+		UseGetAndSetRefModuleResult2_1
+	})
+	local Element = ReactModule.createElement(ChatDetailsTelemetryStateModule.Provider, { value = UseMemoResult }, ReactModule.createElement(ChatDetailsTelemetryLayerModule.Provider, { value = UseResult2 }, p1.children))
 	
-	return ReactModule.createElement(ChatLandingTelemetryStateModule.Provider, {
-		value = ReactModule.useMemo(function()
-			-- upvalues: UseGetAndSetRefModuleResult (copy), UseGetAndSetRefModuleResult2 (copy)
-			return {
-				get = UseGetAndSetRefModuleResult,
-				set = UseGetAndSetRefModuleResult2
-			}
-		end, {
-			UseGetAndSetRefModuleResult,
-			UseGetAndSetRefModuleResult2
-		})
-	}, {
+	return ReactModule.createElement(ChatLandingTelemetryStateModule.Provider, { value = UseMemoResult1 }, {
 		ReactModule.createElement(ChatLandingTelemetryLayerModule.Provider, { value = UseResult }, {
-			ReactModule.createElement(ChatConversationTelemetryStateModule.Provider, {
-				value = ReactModule.useMemo(function()
-					-- upvalues: UseGetAndSetRefModuleResult1 (copy), UseGetAndSetRefModuleResult2_1 (copy)
-					return {
-						get = UseGetAndSetRefModuleResult1,
-						set = UseGetAndSetRefModuleResult2_1
-					}
-				end, {
-					UseGetAndSetRefModuleResult1,
-					UseGetAndSetRefModuleResult2_1
-				})
-			}, {
-				ReactModule.createElement(ChatConversationTelemetryLayerModule.Provider, { value = UseResult1 }, (ReactModule.createElement(ChatDetailsTelemetryStateModule.Provider, {
-					value = ReactModule.useMemo(function()
-						-- upvalues: UseGetAndSetRefModuleResult3 (copy), UseGetAndSetRefModuleResult2_2 (copy)
-						return {
-							get = UseGetAndSetRefModuleResult3,
-							set = UseGetAndSetRefModuleResult2_2
-						}
-					end, {
-						UseGetAndSetRefModuleResult3,
-						UseGetAndSetRefModuleResult2_2
-					})
-				}, ReactModule.createElement(ChatDetailsTelemetryLayerModule.Provider, {
-					value = ReactModule.useCallback(function()
-						-- upvalues: UseGetAndSetRefModuleResult3 (copy)
-						local UseGetAndSetRefModuleResultResult = UseGetAndSetRefModuleResult3()
-						
-						return {
-							participantsCount = UseGetAndSetRefModuleResultResult.participantsCount,
-							isGroupOwner = UseGetAndSetRefModuleResultResult.isGroupOwner
-						}
-					end, {
-						UseGetAndSetRefModuleResult3,
-						UseGetAndSetRefModuleResult1
-					})
-				}, p1.children))))
+			ReactModule.createElement(ChatConversationTelemetryStateModule.Provider, { value = UseMemoResult2 }, {
+				ReactModule.createElement(ChatConversationTelemetryLayerModule.Provider, { value = UseResult1 }, Element)
 			})
 		})
 	})
@@ -163,7 +163,7 @@ function ChatLandingStackNavigatorConnector.willUnmount(p1)
 	end
 end
 
-local function _(p1)
+local function getActiveRouteName(p1)
 	local State = p1 and p1.state
 	
 	if not State or not State.routes or not State.index then
@@ -256,31 +256,31 @@ function ChatLandingStackNavigatorConnector.render(p1)
 	if not Element then
 		Element = ConfigureTopBarWithNavigationOptionsModule(p1.props.navigation)
 	end
+	local Element1 = RoactModule.createElement(AppChatNavigatorTelemetryProviders, {}, {
+		layout = if FFlagAppIaScrollAway and ScrollAwayEnabled then nil else RoactModule.createElement("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }),
+		topBar = Element,
+		content = RoactModule.createElement(ProviderModule, {
+			value = {
+				left = p1.props.navigation.getScreenProps("appChatOuterPadding", 12),
+				right = p1.props.navigation.getScreenProps("appChatOuterPadding", 12)
+			}
+		}, {
+			navigatorFrame = RoactModule.createElement("Frame", {
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				Size = if FFlagAppIaScrollAway and ScrollAwayEnabled then UDim2.fromScale(1, 1) else UDim2.new(1, 0, 1, -p1.props.navigation.getScreenProps("topBarHeight", 0))
+			}, {
+				navigator = RoactModule.createElement(p1.getNavigator(p1.state.shouldReduceMotion), p1.props)
+			})
+		})
+	})
+	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		Size = UDim2.new(1, 0, 1, 0),
 		ClipsDescendants = not FFlagAppChatConsoleFocusFixesModule or nil
-	}, {
-		ChatLandingStackNavigator = RoactModule.createElement(AppChatNavigatorTelemetryProviders, {}, {
-			layout = if FFlagAppIaScrollAway and ScrollAwayEnabled then nil else RoactModule.createElement("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }),
-			topBar = Element,
-			content = RoactModule.createElement(ProviderModule, {
-				value = {
-					left = p1.props.navigation.getScreenProps("appChatOuterPadding", 12),
-					right = p1.props.navigation.getScreenProps("appChatOuterPadding", 12)
-				}
-			}, {
-				navigatorFrame = RoactModule.createElement("Frame", {
-					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-					Size = if FFlagAppIaScrollAway and ScrollAwayEnabled then UDim2.fromScale(1, 1) else UDim2.new(1, 0, 1, -p1.props.navigation.getScreenProps("topBarHeight", 0))
-				}, {
-					navigator = RoactModule.createElement(p1.getNavigator(p1.state.shouldReduceMotion), p1.props)
-				})
-			})
-		})
-	})
+	}, { ChatLandingStackNavigator = Element1 })
 end
 
 local List = {

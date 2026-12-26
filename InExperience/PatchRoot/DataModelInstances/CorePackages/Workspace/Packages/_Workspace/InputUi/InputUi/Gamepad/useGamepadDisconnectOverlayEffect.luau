@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("InputUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("InputUi").Parent
 local ReactModule = require(Parent.React)
 local UseInputTypeFunction = require(Parent.RoactUtils).Hooks.useInputType
 local InputTypeConstants = require(Parent.InputType).InputTypeConstants

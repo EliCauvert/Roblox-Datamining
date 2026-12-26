@@ -1,4 +1,7 @@
-﻿local ContextActionService = game:GetService("ContextActionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local ContextActionService = game:GetService("ContextActionService")
 local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local GamepadService = game:GetService("GamepadService")
@@ -10,8 +13,9 @@ local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Actions = Parent1.Actions
 local Thunks = Parent1.Thunks
+local Utility = Parent1.Utility
 local ConstantsModule = require(Parent1.Constants)
-local GetSegmentFromPositionModule = require(Parent1.Utility.GetSegmentFromPosition)
+local GetSegmentFromPositionModule = require(Utility.GetSegmentFromPosition)
 local EmotesButtonsModule = require(Parent.EmotesButtons)
 local SlotNumbersModule = require(Parent.SlotNumbers)
 local WheelBackgroundModule = require(Parent.WheelBackground)
@@ -21,7 +25,7 @@ local PlayEmoteModule = require(Thunks.PlayEmote)
 local Value = Enum.ContextActionPriority.High.Value
 local EmotesWheel = RoactModule.PureComponent:extend("EmotesWheel")
 
-local function _(p1)
+local function getRandomAssetId(p1)
 	if #p1 == 0 then return end
 	return p1[math.random(1, #p1)]
 end
@@ -39,8 +43,6 @@ function EmotesWheel.bindActions(p1)
 			if SegmentFromPositionModule == p1.props.emotesWheel.focusedSegmentIndex then return end
 			if p1.props.emotesPage.currentEmotes[SegmentFromPositionModule] then
 				p1.props.focusSegment(SegmentFromPositionModule)
-				
-				return
 			else
 				p1.props.focusSegment(0)
 			end
@@ -80,8 +82,8 @@ function EmotesWheel.bindActions(p1)
 			if UserInputState ~= Enum.UserInputState.Begin then return end
 			local v1 = nil
 			
-			for i, emoteSlotKey in ipairs(ConstantsModule.EmoteSlotKeys) do
-				if emoteSlotKey == Input.KeyCode then
+			for i, EmoteSlotKey in ipairs(ConstantsModule.EmoteSlotKeys) do
+				if EmoteSlotKey == Input.KeyCode then
 					v1 = i
 					break
 				end
@@ -94,16 +96,12 @@ function EmotesWheel.bindActions(p1)
 			
 			if Emotes then
 				p1.props.playEmote(CurrentEmote, v1, if #Emotes == 0 then nil else Emotes[math.random(1, #Emotes)])
-				
-				return
 			end
 		end, false, Value, unpack(ConstantsModule.EmoteSlotKeys))
 		ContextActionService:BindCoreActionAtPriority(ConstantsModule.VirtualCursorSinkAction, function(_, _, _)
 			return Enum.ContextActionResult.Sink
 		end, false, Value, Enum.KeyCode.ButtonSelect)
 		p1.actionsBound = true
-		
-		return
 	end
 end
 
@@ -147,8 +145,6 @@ function EmotesWheel.connectListeners(p2)
 			
 			if p2.props.displayOptions.menuVisible then
 				p2:addCursorOverride()
-				
-				return
 			end
 		else
 			p2.isUsingGamepad = false
@@ -165,8 +161,6 @@ function EmotesWheel.didUpdate(p2)
 	if p2.props.displayOptions.menuVisible then
 		p2:bindActions()
 		p2:addCursorOverride()
-		
-		return
 	else
 		p2:unbindActions()
 		p2:removeCursorOverride()

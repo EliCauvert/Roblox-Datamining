@@ -1,72 +1,71 @@
-﻿local _ = require(script.Parent.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local _ = require(script.Parent.Parent.types)
 local HistoryPageUtilsModule = require(script.Parent.historyPageUtils)
 local ConstantsModule = require(script.Parent.constants)
 
 return {
 	createSessionHistoryCache = function(p1)
 		-- upvalues: ConstantsModule (copy), HistoryPageUtilsModule (copy)
-		local P0 = p1 or ConstantsModule.getMaxCachedSessionHistories()
-		local t = {}
+		local p2 = p1 or ConstantsModule.getMaxCachedSessionHistories()
+		local T = {}
 		local List = {}
 		
-		local function removeFromOrder(Key)
+		local function removeFromOrder(p3)
 			-- upvalues: List (copy)
-			for i, value in List do
-				if value == Key then
+			for i, Value in List do
+				if Value == p3 then
 					table.remove(List, i)
 					break
 				end
 			end
 		end
 		
-		local function _(p2)
+		local function touch(Key) --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
 			-- upvalues: removeFromOrder (copy), List (copy)
-			removeFromOrder(p2)
-			table.insert(List, p2)
+			removeFromOrder(Key)
+			table.insert(List, Key)
 		end
 		
-		local _ = function()
-			-- upvalues: List (copy), t (copy)
-			local Entry = List[1]
+		local function evictOldest()
+			-- upvalues: List (copy), T (copy)
+			local Item = List[1]
 			
-			if Entry ~= nil then
+			if Item ~= nil then
 				table.remove(List, 1)
-				t[Entry] = nil
-				
-				return
+				T[Item] = nil
 			end
 		end
 		
 		return {
-			save = function(Key, p2)
-				-- upvalues: t (copy), HistoryPageUtilsModule (upval), removeFromOrder (copy), List (copy), P0 (copy)
-				t[Key] = {
-					loadedBySequenceId = HistoryPageUtilsModule.cloneHistoryBySequenceId(p2.loadedBySequenceId),
-					overlayBySequenceId = HistoryPageUtilsModule.cloneHistoryBySequenceId(p2.overlayBySequenceId),
-					hasLoadedHistory = p2.hasLoadedHistory,
-					nextHistoryPageToken = p2.nextHistoryPageToken,
-					latestObservedHistorySequenceId = p2.latestObservedHistorySequenceId,
-					pendingUserMessage = p2.pendingUserMessage
+			save = function(Key, p4)
+				-- upvalues: T (copy), HistoryPageUtilsModule (upval), removeFromOrder (copy), List (copy), p2 (copy), touch (copy)
+				T[Key] = {
+					loadedBySequenceId = HistoryPageUtilsModule.cloneHistoryBySequenceId(p4.loadedBySequenceId),
+					overlayBySequenceId = HistoryPageUtilsModule.cloneHistoryBySequenceId(p4.overlayBySequenceId),
+					hasLoadedHistory = p4.hasLoadedHistory,
+					nextHistoryPageToken = p4.nextHistoryPageToken,
+					latestObservedHistorySequenceId = p4.latestObservedHistorySequenceId,
+					pendingUserMessage = p4.pendingUserMessage
 				}
-				removeFromOrder(Key)
-				table.insert(List, Key)
-				while P0 < #List do
-					local Entry = List[1]
+				touch(Key)
+				while p2 < #List do
+					local Item = List[1]
 					
-					if Entry == nil then continue end
+					if Item == nil then continue end
 					table.remove(List, 1)
-					t[Entry] = nil
+					T[Item] = nil
 				end
 			end,
-			restore = function(p3)
-				-- upvalues: t (copy), removeFromOrder (copy), List (copy), HistoryPageUtilsModule (upval)
-				local Entry = t[p3]
+			restore = function(p5)
+				-- upvalues: T (copy), removeFromOrder (copy), List (copy), HistoryPageUtilsModule (upval), touch (copy)
+				local Entry = T[p5]
 				
 				if Entry == nil then
 					return nil
 				else
-					removeFromOrder(p3)
-					table.insert(List, p3)
+					touch(p5)
 					
 					return {
 						loadedBySequenceId = HistoryPageUtilsModule.cloneHistoryBySequenceId(Entry.loadedBySequenceId),

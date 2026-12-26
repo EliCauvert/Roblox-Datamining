@@ -1,4 +1,7 @@
-﻿local Packages = game:GetService("CorePackages").Packages
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Packages = game:GetService("CorePackages").Packages
 local ReactModule = require(Packages.React)
 local UIBloxModule = require(Packages.UIBlox)
 local Images = UIBloxModule.App.ImageSet.Images

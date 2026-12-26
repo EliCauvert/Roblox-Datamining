@@ -1,7 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
 local UnifiedEventLogConstantsModule = require(script.Parent.UnifiedEventLogConstants)
+local AvatarExperienceNavigationModule = require(Parent.AvatarExperienceNavigation)
 local _ = require(Parent.UnifiedEventEnums)
-local AvatarScreenProperties = require(Parent.AvatarExperienceNavigation).AvatarRoute.AvatarScreenProperties
+local AvatarScreenProperties = AvatarExperienceNavigationModule.AvatarRoute.AvatarScreenProperties
 
 return function(Object, p1)
 	-- upvalues: UnifiedEventLogConstantsModule (copy), AvatarScreenProperties (copy)

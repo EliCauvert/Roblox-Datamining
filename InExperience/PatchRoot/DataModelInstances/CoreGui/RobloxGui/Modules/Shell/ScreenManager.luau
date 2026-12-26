@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local RobloxGui = CoreGui.RobloxGui
 local Shell = RobloxGui:FindFirstChild("Modules"):FindFirstChild("Shell")
 local AnalyticsModule = require(script.Parent.Analytics)
@@ -11,12 +14,12 @@ local RemoveScreenModule = require(script.Parent.Actions.RemoveScreen)
 local ContentHistoryModule = require(Shell.XboxPrimaryNav:FindFirstChild("contentHistory"))
 local GetFIntXboxPrimaryNavABLoggingModule = require(Shell.Flags.GetFIntXboxPrimaryNavABLogging)
 local CreateFunction = require(game:GetService("CorePackages").Workspace.Packages.AppCommonLib).Create
-local t = {}
-local config = { [1] = RobloxGui }
+local T = {}
+local Map = { [1] = RobloxGui }
 
-local function _(p1)
+local function getScreenPriority(Screen) --[[ Line: 25 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: GlobalSettingsModule (copy)
-	return if p1.GetPriority == nil then GlobalSettingsModule.DefaultPriority else p1:GetPriority()
+	return if Screen.GetPriority == nil then GlobalSettingsModule.DefaultPriority else Screen:GetPriority()
 end
 
 local function setRBXEventStream_Screen(Screen, Status)
@@ -31,34 +34,34 @@ local function setRBXEventStream_Screen(Screen, Status)
 	end
 end
 
-local ScreenManager = {
-	GetScreenGuiByPriority = function(_, p1: number)
-		-- upvalues: config (copy), CreateFunction (copy), CoreGui (copy)
-		local Largest = math.max(1, p1)
+local Module = {
+	GetScreenGuiByPriority = function(_, A: number)
+		-- upvalues: Map (copy), CreateFunction (copy), CoreGui (copy)
+		local Largest = math.max(1, A)
 		
-		if not config[Largest] then
+		if not Map[Largest] then
 			for i = 1, Largest do
-				if not config[i] then
-					config[i] = CreateFunction("ScreenGui")({ Name = "AppShell" .. tostring(i), Parent = CoreGui })
+				if not Map[i] then
+					Map[i] = CreateFunction("ScreenGui")({ Name = "AppShell" .. tostring(i), Parent = CoreGui })
 				end
 			end
 		end
-		return config[Largest]
+		return Map[Largest]
 	end
 }
 
-function ScreenManager:OpenScreen(Screen, HidePrevious: boolean)
-	-- upvalues: t (copy), ScreenItemModule (copy), GlobalSettingsModule (copy), GetFIntXboxPrimaryNavABLoggingModule (copy), ScreenManager (copy), ContentHistoryModule (copy), AppStateModule (copy), InsertScreenModule (copy)
+function Module:OpenScreen(Screen, HidePrevious: boolean)
+	-- upvalues: T (copy), ScreenItemModule (copy), GlobalSettingsModule (copy), GetFIntXboxPrimaryNavABLoggingModule (copy), Module (copy), ContentHistoryModule (copy), AppStateModule (copy), InsertScreenModule (copy), getScreenPriority (copy)
 	if HidePrevious == nil then
 		HidePrevious = true
 	end
-	local config = { hidePrevious = HidePrevious }
+	local Data = { hidePrevious = HidePrevious }
 	local Text = tostring(Screen)
-	t[Text] = { isShown = false, screen = Screen }
-	local NewScreenItem = ScreenItemModule.new(Text, if Screen.GetPriority == nil then GlobalSettingsModule.DefaultPriority else Screen:GetPriority(), config)
+	T[Text] = { isShown = false, screen = Screen }
+	local NewScreenItem = ScreenItemModule.new(Text, getScreenPriority(Screen), Data)
 	
 	if GetFIntXboxPrimaryNavABLoggingModule() > 0 then
-		local TopScreen = ScreenManager:GetTopScreen()
+		local TopScreen = Module:GetTopScreen()
 		
 		if TopScreen then
 			ContentHistoryModule:setLastSelectedContent(TopScreen)
@@ -67,35 +70,33 @@ function ScreenManager:OpenScreen(Screen, HidePrevious: boolean)
 	AppStateModule.store:dispatch(InsertScreenModule(NewScreenItem))
 end
 
-function ScreenManager:CloseCurrent(p2)
-	-- upvalues: AppStateModule (copy), t (copy), RemoveScreenModule (copy)
+function Module:CloseCurrent(p1)
+	-- upvalues: AppStateModule (copy), T (copy), RemoveScreenModule (copy)
 	local ScreenList = AppStateModule.store:getState().ScreenList
 	local Screen = #ScreenList > 0 and ScreenList[1]
 	
-	if not Screen or not t[Screen.id] then return end
-	if not p2 or Screen.id == tostring(p2) then
+	if not Screen or not T[Screen.id] then return end
+	if not p1 or Screen.id == tostring(p1) then
 		AppStateModule.store:dispatch(RemoveScreenModule(Screen))
-		
-		return
 	end
 end
 
-local function handleScreensRemoved(ScreenList)
-	-- upvalues: t (copy), setRBXEventStream_Screen (copy)
-	local t1 = {}
+local function handleScreensRemoved(List)
+	-- upvalues: T (copy), setRBXEventStream_Screen (copy)
+	local T1 = {}
 	
-	for _, value in ipairs(ScreenList) do
-		t1[value.id] = true
+	for _, Value in ipairs(List) do
+		T1[Value.id] = true
 	end
-	local List = {}
+	local List1 = {}
 	
-	for i, _ in pairs(t) do
-		if not t1[i] then
-			table.insert(List, i)
+	for i, _ in pairs(T) do
+		if not T1[i] then
+			table.insert(List1, i)
 		end
 	end
-	for _, value1 in ipairs(List) do
-		local Entry = t[value1]
+	for _, Value1 in ipairs(List1) do
+		local Entry = T[Value1]
 		
 		if Entry then
 			local Screen = Entry.screen
@@ -107,24 +108,24 @@ local function handleScreensRemoved(ScreenList)
 			end
 			setRBXEventStream_Screen(Screen, "Close")
 		end
-		t[value1] = nil
+		T[Value1] = nil
 	end
 end
 
-local function handleScreensAdded(ScreenList)
-	-- upvalues: t (copy), setRBXEventStream_Screen (copy), PageHeartbeatTimerModule (copy), AnalyticsModule (copy)
-	for i = #ScreenList, 1, -1 do
-		local Entry = t[ScreenList[i].id]
+local function handleScreensAdded(p1)
+	-- upvalues: T (copy), setRBXEventStream_Screen (copy), PageHeartbeatTimerModule (copy), AnalyticsModule (copy)
+	for i = #p1, 1, -1 do
+		local Entry = T[p1[i].id]
 		
 		if Entry then
 			local Screen = Entry.screen
 			
 			if i > 1 then
 				local HidePrevious = true
-				local Screen1 = ScreenList[i - 1]
+				local v1 = p1[i - 1]
 				
-				if Screen1 and Screen1.data then
-					HidePrevious = Screen1.data.hidePrevious
+				if v1 and v1.data then
+					HidePrevious = v1.data.hidePrevious
 				end
 				Screen:RemoveFocus()
 				
@@ -155,29 +156,26 @@ local function handleScreensAdded(ScreenList)
 	AnalyticsModule.reportPageChanged()
 end
 
-local _ = function(p2)
+local function update(ScreenList) --[[ Line: 181 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: handleScreensRemoved (copy), handleScreensAdded (copy)
-	handleScreensRemoved(p2)
-	handleScreensAdded(p2)
+	handleScreensRemoved(ScreenList)
+	handleScreensAdded(ScreenList)
 end
 
 AppStateModule.store.changed:connect(function(Value, p2)
-	-- upvalues: handleScreensRemoved (copy), handleScreensAdded (copy)
+	-- upvalues: handleScreensRemoved (copy), handleScreensAdded (copy), update (copy)
 	local ScreenList = Value.ScreenList
 	
 	if ScreenList ~= p2.ScreenList then
-		handleScreensRemoved(ScreenList)
-		handleScreensAdded(ScreenList)
-		
-		return
+		update(ScreenList)
 	end
 end)
 
-function ScreenManager:GetTopScreen()
-	-- upvalues: AppStateModule (copy), t (copy)
+function Module:GetTopScreen()
+	-- upvalues: AppStateModule (copy), T (copy)
 	local ScreenList = AppStateModule.store:getState().ScreenList
 	
-	return if ScreenList and #ScreenList > 0 then t[ScreenList[1].id].screen else nil
+	return if ScreenList and #ScreenList > 0 then T[ScreenList[1].id].screen else nil
 end
 
-return ScreenManager
+return Module

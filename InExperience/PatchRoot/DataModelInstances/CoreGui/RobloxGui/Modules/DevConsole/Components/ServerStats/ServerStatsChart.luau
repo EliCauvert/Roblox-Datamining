@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local Components = script.Parent.Parent.Parent.Components
 local DataConsumerModule = require(Components.DataConsumer)
 local CellLabelModule = require(Components.CellLabel)
@@ -68,16 +71,16 @@ function ServerStats.render(p1)
 	local ServerStatsData = p1.state.serverStatsData
 	local LayoutOrder1 = 1
 	local Count = 0
-	local v1 = 0
+	local A = 0
 	
 	if ServerStatsData then
-		for Text, value in pairs(ServerStatsData) do
+		for Text, Value in pairs(ServerStatsData) do
 			Count += 1
 			
 			if not SearchTerm or string.find(Text:lower(), SearchTerm:lower()) ~= nil then
 				LayoutOrder1 += 1
 				local IsExpandedEntryMatch = ExpandedEntry == Text
-				v1 = IsExpandedEntryMatch and v1 + 1 or v1
+				A = IsExpandedEntryMatch and A + 1 or A
 				Frames[Text] = RoactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(1, 0, 0, IsExpandedEntryMatch and EntryFrameHeight + LineGraphHeight or EntryFrameHeight),
@@ -95,7 +98,7 @@ function ServerStats.render(p1)
 							pos = UDim2.new(0, CellPadding + ExpandArrowPadding, 0, 0)
 						}),
 						Data = RoactModule.createElement(CellLabelModule, {
-							text = string.format("%.3f", value.dataSet:back().value),
+							text = string.format("%.3f", Value.dataSet:back().value),
 							size = UDim2.new(ValueCellWidth, -CellPadding, 1, 0),
 							pos = UDim2.new(1 - ValueCellWidth, CellPadding, 0, 0)
 						}),
@@ -116,9 +119,9 @@ function ServerStats.render(p1)
 						axisLabelX = "Timestamp",
 						pos = UDim2.new(0, 0, 0, EntryFrameHeight),
 						size = UDim2.new(1, 0, 1, -EntryFrameHeight),
-						graphData = value.dataSet,
-						minY = value.min,
-						maxY = value.max,
+						graphData = Value.dataSet,
+						minY = Value.min,
+						maxY = Value.max,
 						getX = getX,
 						getY = getY,
 						axisLabelY = Text,
@@ -196,7 +199,7 @@ function ServerStats.render(p1)
 			BackgroundTransparency = 1,
 			Position = UDim2.new(0, 0, 0, HeaderFrameHeight),
 			Size = UDim2.new(1, 0, 1, -HeaderFrameHeight),
-			CanvasSize = UDim2.new(1, 0, 0, Count * EntryFrameHeight + v1 * LineGraphHeight)
+			CanvasSize = UDim2.new(1, 0, 0, Count * EntryFrameHeight + A * LineGraphHeight)
 		}, Frames)
 	})
 end

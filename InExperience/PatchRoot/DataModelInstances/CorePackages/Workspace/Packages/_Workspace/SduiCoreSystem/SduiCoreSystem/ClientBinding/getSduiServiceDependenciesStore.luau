@@ -1,14 +1,18 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+local Parent = SduiCoreSystem.Parent
 local SduiErrorsModule = require(SduiCoreSystem.SduiErrors)
 local SduiLoggerModule = require(SduiCoreSystem.SduiLogger)
-local FFlagSduiHostedDependencies = require(SduiCoreSystem.Parent.SharedFlags).FFlagSduiHostedDependencies
+local FFlagSduiHostedDependencies = require(Parent.SharedFlags).FFlagSduiHostedDependencies
 local _ = require(SduiCoreSystem.SduiBuilderTypes)
 
 local function createSduiServiceDependenciesStore()
 	-- upvalues: FFlagSduiHostedDependencies (copy), SduiLoggerModule (copy), SduiErrorsModule (copy)
 	local Dependencies = nil
 	local T = if FFlagSduiHostedDependencies then {} else nil
-	local Config = if FFlagSduiHostedDependencies then {
+	local Metatable = if FFlagSduiHostedDependencies then {
 		__index = function(_, p1)
 			-- upvalues: Dependencies (ref)
 			return if Dependencies then Dependencies[p1] else nil
@@ -16,19 +20,19 @@ local function createSduiServiceDependenciesStore()
 	} else nil
 	
 	local function setScopedDependencies(Key, Tbl)
-		-- upvalues: T (copy), Config (copy)
+		-- upvalues: T (copy), Metatable (copy)
 		local Entry = T[Key]
 		
 		if Entry == nil then
 			Entry = {}
 			T[Key] = Entry
 		end
-		local self = setmetatable(table.clone(Tbl), Config)
-		table.insert(Entry, self)
+		local Meta = setmetatable(table.clone(Tbl), Metatable)
+		table.insert(Entry, Meta)
 		
 		return function()
-			-- upvalues: Entry (ref), self (copy), T (upval), Key (copy)
-			local FoundIndex: number? = table.find(Entry, self)
+			-- upvalues: Entry (ref), Meta (copy), T (upval), Key (copy)
+			local FoundIndex: number? = table.find(Entry, Meta)
 			
 			if FoundIndex then
 				table.remove(Entry, FoundIndex)

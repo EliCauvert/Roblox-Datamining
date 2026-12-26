@@ -1,4 +1,7 @@
-﻿local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Config = {
 	XSmall = "XSmall",
 	Small = "Small",
 	Medium = "Medium",
@@ -8,169 +11,169 @@
 	Landscape = "Landscape",
 	Portrait = "Portrait"
 }
-local SizesMinMax = {
-	[config.XSmall] = {
+local Map = {
+	[Config.XSmall] = {
 		minWidth = 320,
 		maxWidth = 360,
-		Key = config.XSmall,
-		size = config.XSmall
+		Key = Config.XSmall,
+		size = Config.XSmall
 	},
-	[config.Small] = {
+	[Config.Small] = {
 		minWidth = 361,
 		maxWidth = 600,
-		Key = config.Small,
-		size = config.Small
+		Key = Config.Small,
+		size = Config.Small
 	},
-	[config.Medium] = {
+	[Config.Medium] = {
 		minWidth = 601,
 		maxWidth = 1140,
-		Key = config.Medium,
-		size = config.Medium
+		Key = Config.Medium,
+		size = Config.Medium
 	},
-	[config.Large] = {
+	[Config.Large] = {
 		minWidth = 1141,
 		maxWidth = 1520,
-		Key = config.Large,
-		size = config.Large
+		Key = Config.Large,
+		size = Config.Large
 	},
-	[config.XLarge] = {
+	[Config.XLarge] = {
 		minWidth = 1521,
 		maxWidth = 1920,
-		Key = config.XLarge,
-		size = config.XLarge
+		Key = Config.XLarge,
+		size = Config.XLarge
 	},
-	[config.X2Large] = {
+	[Config.X2Large] = {
 		minWidth = 1920,
 		maxWidth = 4096,
-		Key = config.X2Large,
-		size = config.X2Large
+		Key = Config.X2Large,
+		size = Config.X2Large
 	}
 }
-local Sizes = {
-	[config.XSmall] = {
+local Map1 = {
+	[Config.XSmall] = {
 		maxWidth = 360,
-		Key = config.XSmall,
-		size = config.XSmall
+		Key = Config.XSmall,
+		size = Config.XSmall
 	},
-	[config.Small] = { maxWidth = 600, Key = config.Small, size = config.Small },
-	[config.Medium] = {
+	[Config.Small] = { maxWidth = 600, Key = Config.Small, size = Config.Small },
+	[Config.Medium] = {
 		maxWidth = 1140,
-		Key = config.Medium,
-		size = config.Medium
+		Key = Config.Medium,
+		size = Config.Medium
 	},
-	[config.Large] = { maxWidth = 1520, Key = config.Large, size = config.Large },
-	[config.XLarge] = {
+	[Config.Large] = { maxWidth = 1520, Key = Config.Large, size = Config.Large },
+	[Config.XLarge] = {
 		maxWidth = 1920,
-		Key = config.XLarge,
-		size = config.XLarge
+		Key = Config.XLarge,
+		size = Config.XLarge
 	},
-	[config.X2Large] = {
+	[Config.X2Large] = {
 		maxWidth = 4096,
-		Key = config.X2Large,
-		size = config.X2Large
+		Key = Config.X2Large,
+		size = Config.X2Large
 	}
 }
-local SizesMinMaxY = {
-	[config.XSmall] = {
+local Map2 = {
+	[Config.XSmall] = {
 		minHeight = 320,
 		maxHeight = 360,
-		Key = config.XSmall,
-		size = config.XSmall
+		Key = Config.XSmall,
+		size = Config.XSmall
 	},
-	[config.Small] = {
+	[Config.Small] = {
 		minHeight = 361,
 		maxHeight = 600,
-		Key = config.Small,
-		size = config.Small
+		Key = Config.Small,
+		size = Config.Small
 	},
-	[config.Medium] = {
+	[Config.Medium] = {
 		minHeight = 601,
 		maxHeight = 1140,
-		Key = config.Medium,
-		size = config.Medium
+		Key = Config.Medium,
+		size = Config.Medium
 	},
-	[config.Large] = {
+	[Config.Large] = {
 		minHeight = 1141,
 		maxHeight = 1520,
-		Key = config.Large,
-		size = config.Large
+		Key = Config.Large,
+		size = Config.Large
 	},
-	[config.XLarge] = {
+	[Config.XLarge] = {
 		minHeight = 1521,
 		maxHeight = 1920,
-		Key = config.XLarge,
-		size = config.XLarge
+		Key = Config.XLarge,
+		size = Config.XLarge
 	},
-	[config.X2Large] = {
+	[Config.X2Large] = {
 		minHeight = 1920,
 		maxHeight = 4096,
-		Key = config.X2Large,
-		size = config.X2Large
+		Key = Config.X2Large,
+		size = Config.X2Large
 	}
 }
-local SizesY = {
-	[config.XSmall] = {
+local Map3 = {
+	[Config.XSmall] = {
 		maxHeight = 360,
-		Key = config.XSmall,
-		size = config.XSmall
+		Key = Config.XSmall,
+		size = Config.XSmall
 	},
-	[config.Small] = { maxHeight = 600, Key = config.Small, size = config.Small },
-	[config.Medium] = {
+	[Config.Small] = { maxHeight = 600, Key = Config.Small, size = Config.Small },
+	[Config.Medium] = {
 		maxHeight = 1140,
-		Key = config.Medium,
-		size = config.Medium
+		Key = Config.Medium,
+		size = Config.Medium
 	},
-	[config.Large] = {
+	[Config.Large] = {
 		maxHeight = 1520,
-		Key = config.Large,
-		size = config.Large
+		Key = Config.Large,
+		size = Config.Large
 	},
-	[config.XLarge] = {
+	[Config.XLarge] = {
 		maxHeight = 1920,
-		Key = config.XLarge,
-		size = config.XLarge
+		Key = Config.XLarge,
+		size = Config.XLarge
 	},
-	[config.X2Large] = {
+	[Config.X2Large] = {
 		maxHeight = 4096,
-		Key = config.X2Large,
-		size = config.X2Large
+		Key = Config.X2Large,
+		size = Config.X2Large
 	}
 }
 local Orientation = {
-	{ minRatio = 1, Key = config.Landscape },
-	{ minRatio = 0, Key = config.Portrait }
+	{ minRatio = 1, Key = Config.Landscape },
+	{ minRatio = 0, Key = Config.Portrait }
 }
 local Default = {
-	Sizes[config.XSmall], Sizes[config.Small], Sizes[config.Medium],
-	Sizes[config.Large], Sizes[config.XLarge], Sizes[config.X2Large]
+	Map1[Config.XSmall], Map1[Config.Small], Map1[Config.Medium],
+	Map1[Config.Large], Map1[Config.XLarge], Map1[Config.X2Large]
 }
-local list = {
-	SizesY[config.XSmall], SizesY[config.Small], SizesY[config.Medium],
-	SizesY[config.Large], SizesY[config.XLarge], SizesY[config.X2Large]
+local List = {
+	Map3[Config.XSmall], Map3[Config.Small], Map3[Config.Medium],
+	Map3[Config.Large], Map3[Config.XLarge], Map3[Config.X2Large]
 }
 local KeyIndex = {}
 
-for i, value in Default do
-	KeyIndex[value.Key] = i
+for i, Value in Default do
+	KeyIndex[Value.Key] = i
 end
 return {
-	Enum = config,
-	sizes = Sizes,
-	sizesMinMax = SizesMinMax,
-	sizesY = SizesY,
-	sizesMinMaxY = SizesMinMaxY,
-	rules = { default = Default, Y = list, Orientation = Orientation },
+	Enum = Config,
+	sizes = Map1,
+	sizesMinMax = Map,
+	sizesY = Map3,
+	sizesMinMaxY = Map2,
+	rules = { default = Default, Y = List, Orientation = Orientation },
 	keyIndex = KeyIndex,
 	getMinWidthFor = function(p1)
-		-- upvalues: SizesMinMax (copy)
-		local SizesMinMaxEntry = SizesMinMax[p1]
+		-- upvalues: Map (copy)
+		local Entry = Map[p1]
 		
-		return if SizesMinMaxEntry == nil then 0 else SizesMinMaxEntry.minWidth
+		return if Entry == nil then 0 else Entry.minWidth
 	end,
 	getMinHeightFor = function(p1)
-		-- upvalues: SizesMinMaxY (copy)
-		local SizesMinMaxYEntry = SizesMinMaxY[p1]
+		-- upvalues: Map2 (copy)
+		local Entry = Map2[p1]
 		
-		return if SizesMinMaxYEntry == nil then 0 else SizesMinMaxYEntry.minHeight
+		return if Entry == nil then 0 else Entry.minHeight
 	end
 }

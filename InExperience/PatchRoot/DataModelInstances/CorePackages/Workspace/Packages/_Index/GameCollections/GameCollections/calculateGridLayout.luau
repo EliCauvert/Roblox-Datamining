@@ -1,20 +1,23 @@
-﻿local Parent = script:FindFirstAncestor("GameCollections").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
+
+local Parent = script:FindFirstAncestor("GameCollections").Parent
 local _ = require(Parent.DiscoveryTypes)
 local ReportWarningFunction = require(Parent.DiscoveryAnalytics).Points.reportWarning
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 
-local function removeFromAvailableCells(List, X, Key)
+local function removeFromAvailableCells(List, A, Key)
 	for i = 1, #List do
-		local Entry = List[i]
+		local Item = List[i]
 		
-		if Entry.X == X and Entry.Y == Key then
+		if Item.X == A and Item.Y == Key then
 			table.remove(List, i)
 			break
 		end
 	end
 end
 
-local function _(p1, p2: number, Key: number, p3, p4: number, p5: number, p6)
+local function markOccupiedCell(p1, p2: number, Key: number, p3, p4: number, p5: number, p6)
 	-- upvalues: removeFromAvailableCells (copy)
 	p1[Key] = p1[Key] or {}
 	p1[Key][p2] = p3
@@ -27,11 +30,12 @@ local function _(p1, p2: number, Key: number, p3, p4: number, p5: number, p6)
 	return Largest, Largest1
 end
 
-local _ = function(p1, p2, p3): boolean
+local function isCellOccupied(p1, p2, p3): boolean --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
 	return if p1[p3] then p1[p3][p2] ~= nil else false
 end
 
 local function canInsertItem(p1, X: number, LastRow: number, p2: number, p3: number, p4): boolean
+	-- upvalues: isCellOccupied (copy)
 	if p4 < X + p2 - 1 then
 		return false
 	end
@@ -40,7 +44,7 @@ local function canInsertItem(p1, X: number, LastRow: number, p2: number, p3: num
 			local NewX = X + i1
 			local NewLastRow = LastRow + i
 			
-			if if p1[NewLastRow] then p1[NewLastRow][NewX] ~= nil else false then
+			if isCellOccupied(p1, NewX, NewLastRow) then
 				return false
 			end
 		end
@@ -84,7 +88,7 @@ end
 
 local function findPinnedInsertionPointAndMarkOccupiedItem(Layout, p11, ColSpan: number, RowSpan, p12: number, Largest, Largest1, p13, p14: number, p15, Ceiled)
 	-- upvalues: ReportWarningFunction (copy), LoggingProtocolModule (copy), canInsertItem (copy), markItemCells (copy)
-	local P36 = p15 or 1
+	local p16 = p15 or 1
 	
 	if p12 < ColSpan then
 		ReportWarningFunction(LoggingProtocolModule.default, "InvalidGrid", `Item {p11} has colSpan {ColSpan} greater than itemsPerRow {p12}`)
@@ -96,83 +100,85 @@ local function findPinnedInsertionPointAndMarkOccupiedItem(Layout, p11, ColSpan:
 		
 		return Largest, Largest1, nil
 	end
-	while P36 <= Ceiled do
-		if p13.lastRow < P36 then
-			p13.lastRow = P36
+	while p16 <= Ceiled do
+		if p13.lastRow < p16 then
+			local LastRow = p13.lastRow
+			p13.lastRow = p16
 			
-			for i = p13.lastRow * p12 + 1, P36 * p12 do
+			for i = LastRow * p12 + 1, p16 * p12 do
 				table.insert(p13.availableCells, Vector2.new((i - 1) % p12 + 1, math.floor((i - 1) / p12) + 1))
 			end
 		end
-		if canInsertItem(Layout, p14, P36, ColSpan, RowSpan, p12) then
-			Largest, Largest1 = markItemCells(Layout, p14, P36, p11, ColSpan, RowSpan, Largest, Largest1, p13.availableCells)
+		if canInsertItem(Layout, p14, p16, ColSpan, RowSpan, p12) then
+			Largest, Largest1 = markItemCells(Layout, p14, p16, p11, ColSpan, RowSpan, Largest, Largest1, p13.availableCells)
 			
-			return Largest, Largest1, P36
+			return Largest, Largest1, p16
 		end
-		P36 += 1
+		p16 += 1
 	end
 	ReportWarningFunction(LoggingProtocolModule.default, "InvalidGrid", `Item {p11} at column {p14} with colSpan {ColSpan} could not be placed within allowed rows`)
 	
 	return Largest, Largest1, nil
 end
 
-local function findInsertionPointAndMarkOccupiedItem(Layout, p16, ColSpan, RowSpan, p17: number, Largest: number, Largest1, p18)
+local function findInsertionPointAndMarkOccupiedItem(Layout, p17, ColSpan, RowSpan, p18: number, Largest: number, Largest1, p19)
 	-- upvalues: ReportWarningFunction (copy), LoggingProtocolModule (copy), canInsertItem (copy), markItemCells (copy)
-	if p17 < ColSpan then
-		ReportWarningFunction(LoggingProtocolModule.default, "InvalidGrid", `Item {p16} has colSpan {ColSpan} greater than itemsPerRow {p17}`)
+	if p18 < ColSpan then
+		ReportWarningFunction(LoggingProtocolModule.default, "InvalidGrid", `Item {p17} has colSpan {ColSpan} greater than itemsPerRow {p18}`)
 		
 		return Largest, Largest1
 	end
-	if p18.lastRow < Largest + 1 then
+	if p19.lastRow < Largest + 1 then
+		local LastRow = p19.lastRow
 		local NewLargest = Largest + 1
-		p18.lastRow = NewLargest
+		p19.lastRow = NewLargest
 		
-		for i = p18.lastRow * p17 + 1, NewLargest * p17 do
-			table.insert(p18.availableCells, Vector2.new((i - 1) % p17 + 1, math.floor((i - 1) / p17) + 1))
+		for i = LastRow * p18 + 1, NewLargest * p18 do
+			table.insert(p19.availableCells, Vector2.new((i - 1) % p18 + 1, math.floor((i - 1) / p18) + 1))
 		end
 	end
-	local Count = 1
+	local Index = 1
 	local X = nil
 	local Y = nil
-	while Count <= #p18.availableCells do
-		local AvailableCell = p18.availableCells[Count]
+	while Index <= #p19.availableCells do
+		local AvailableCell = p19.availableCells[Index]
 		X = AvailableCell.X
 		Y = AvailableCell.Y
 		
-		if canInsertItem(Layout, X, Y, ColSpan, RowSpan, p17) then
-			Largest, Largest1 = markItemCells(Layout, X, Y, p16, ColSpan, RowSpan, Largest, Largest1, p18.availableCells)
+		if canInsertItem(Layout, X, Y, ColSpan, RowSpan, p18) then
+			Largest, Largest1 = markItemCells(Layout, X, Y, p17, ColSpan, RowSpan, Largest, Largest1, p19.availableCells)
 			
 			return Largest, Largest1
 		end
-		Count += 1
+		Index += 1
 	end
 	return Largest, Largest1
 end
 
-return function(p19, p20: number, p21)
+return function(p20, p21: number, p22)
 	-- upvalues: findPinnedInsertionPointAndMarkOccupiedItem (copy), findInsertionPointAndMarkOccupiedItem (copy)
-	if not p20 or p20 <= 0 then
+	if not p21 or p21 <= 0 then
 		return { totalRows = 0, totalCols = 0, layout = {} }
 	end
 	local Layout = {}
 	local Largest = 0
 	local Largest1 = 0
-	local config = { lastRow = 0, availableCells = {} }
+	local Config = { lastRow = 0, availableCells = {} }
 	local Flag = false
-	local v1 = 1
+	local A = 1
 	local Total = 0
 	
-	for i = 1, p19 do
-		local v2 = p21 and p21[i]
-		Total += (v2 and v2.colSpan or 1) * (v2 and v2.rowSpan or 1)
+	for i = 1, p20 do
+		local v1 = p22 and p22[i]
+		Total += (v1 and v1.colSpan or 1) * (v1 and v1.rowSpan or 1)
 	end
-	local Ceiled = math.ceil(Total / p20)
-	local Ceiled1: number = if Total % p20 == 0 then Ceiled else math.max(1, Ceiled - 1)
-	for i1 = 1, p19 do
-		local ColSpan = p21 and p21[i1] and p21[i1].colSpan or 1
-		local RowSpan = p21 and p21[i1] and p21[i1].rowSpan or 1
-		local AlignmentType = p21 and p21[i1] and p21[i1].alignmentType or nil
-		local MinRowPadding = p21 and p21[i1] and p21[i1].minRowPadding or 0
+	local CeiledTotal = math.ceil(Total / p21)
+	local CeiledTotal1: number = if Total % p21 == 0 then CeiledTotal else math.max(1, CeiledTotal - 1)
+	for i = 1, p20 do
+		local ColSpan = p22 and p22[i] and p22[i].colSpan or 1
+		local RowSpan = p22 and p22[i] and p22[i].rowSpan or 1
+		local AlignmentType = p22 and p22[i] and p22[i].alignmentType or nil
+		local MinRowPadding = p22 and p22[i] and p22[i].minRowPadding or 0
 		
 		if ColSpan ~= 1 or RowSpan ~= 1 or AlignmentType then
 			Flag = true
@@ -180,27 +186,27 @@ return function(p19, p20: number, p21)
 		if Flag then
 			if AlignmentType == "RightPin" then
 				local PinnedInsertionPointAndMarkOccupiedItem3
-				Largest, Largest1, PinnedInsertionPointAndMarkOccupiedItem3 = findPinnedInsertionPointAndMarkOccupiedItem(Layout, i1, ColSpan, RowSpan, p20, Largest, Largest1, config, p20 - ColSpan + 1, v1, Ceiled1)
+				Largest, Largest1, PinnedInsertionPointAndMarkOccupiedItem3 = findPinnedInsertionPointAndMarkOccupiedItem(Layout, i, ColSpan, RowSpan, p21, Largest, Largest1, Config, p21 - ColSpan + 1, A, CeiledTotal1)
 				
 				if PinnedInsertionPointAndMarkOccupiedItem3 and MinRowPadding and MinRowPadding > 0 then
-					v1 = PinnedInsertionPointAndMarkOccupiedItem3 + MinRowPadding
+					A = PinnedInsertionPointAndMarkOccupiedItem3 + MinRowPadding
 				end
 			elseif AlignmentType == "LeftPin" then
 				local PinnedInsertionPointAndMarkOccupiedItem3_1
-				Largest, Largest1, PinnedInsertionPointAndMarkOccupiedItem3_1 = findPinnedInsertionPointAndMarkOccupiedItem(Layout, i1, ColSpan, RowSpan, p20, Largest, Largest1, config, 1, v1, Ceiled)
+				Largest, Largest1, PinnedInsertionPointAndMarkOccupiedItem3_1 = findPinnedInsertionPointAndMarkOccupiedItem(Layout, i, ColSpan, RowSpan, p21, Largest, Largest1, Config, 1, A, CeiledTotal)
 				
 				if PinnedInsertionPointAndMarkOccupiedItem3_1 and MinRowPadding and MinRowPadding > 0 then
-					v1 = PinnedInsertionPointAndMarkOccupiedItem3_1 + MinRowPadding
+					A = PinnedInsertionPointAndMarkOccupiedItem3_1 + MinRowPadding
 				end
 			else
-				Largest, Largest1 = findInsertionPointAndMarkOccupiedItem(Layout, i1, ColSpan, RowSpan, p20, Largest, Largest1, config)
+				Largest, Largest1 = findInsertionPointAndMarkOccupiedItem(Layout, i, ColSpan, RowSpan, p21, Largest, Largest1, Config)
 			end
 		else
-			local NewI = (i1 - 1) % p20 + 1
-			local NewFloored = math.floor((i1 - 1) / p20) + 1
-			Layout[NewFloored] = Layout[NewFloored] or {}
-			Layout[NewFloored][NewI] = i1
-			Largest = math.max(Largest, NewFloored)
+			local NewI = (i - 1) % p21 + 1
+			local NewFlooredI = math.floor((i - 1) / p21) + 1
+			Layout[NewFlooredI] = Layout[NewFlooredI] or {}
+			Layout[NewFlooredI][NewI] = i
+			Largest = math.max(Largest, NewFlooredI)
 			Largest1 = math.max(Largest1, NewI)
 		end
 	end

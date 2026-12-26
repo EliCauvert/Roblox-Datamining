@@ -1,31 +1,34 @@
-﻿local InvariantModule = require(script.Parent.invariant)
-local PageNavigationEventModule = {}
-PageNavigationEventModule.__index = PageNavigationEventModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
 
-function PageNavigationEventModule.new(PageName, Event)
-	-- upvalues: InvariantModule (copy), PageNavigationEventModule (copy)
+local InvariantModule = require(script.Parent.invariant)
+local Module = {}
+Module.__index = Module
+
+function Module.new(PageName, Event)
+	-- upvalues: InvariantModule (copy), Module (copy)
 	InvariantModule(type(PageName) == "string", "pageName should be string")
 	InvariantModule(typeof(Event) == "userdata", "event should be RoactNavigation.Event")
-	local config = { event = Event, pageName = PageName }
-	setmetatable(config, PageNavigationEventModule)
+	local Data = { event = Event, pageName = PageName }
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function PageNavigationEventModule.isPageNavigationEvent(p1): boolean
-	-- upvalues: PageNavigationEventModule (copy)
-	return getmetatable(p1).__index == PageNavigationEventModule
+function Module.isPageNavigationEvent(p1): boolean
+	-- upvalues: Module (copy)
+	return getmetatable(p1).__index == Module
 end
 
-function PageNavigationEventModule:__tostring(): string
+function Module:__tostring(): string
 	return string.format("%-15s - %s", tostring(self.event), self.pageName)
 end
 
-function PageNavigationEventModule:equalTo(p1): boolean
-	-- upvalues: InvariantModule (copy), PageNavigationEventModule (copy)
-	InvariantModule(PageNavigationEventModule.isPageNavigationEvent(p1), "should be PageNavigationEvent")
+function Module:equalTo(p1): boolean
+	-- upvalues: InvariantModule (copy), Module (copy)
+	InvariantModule(Module.isPageNavigationEvent(p1), "should be PageNavigationEvent")
 	
 	return self.pageName == p1.pageName and self.event == p1.event
 end
 
-return PageNavigationEventModule
+return Module

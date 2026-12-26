@@ -1,4 +1,7 @@
-﻿local SearchResults = script:FindFirstAncestor("SearchResults")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local SearchResults = script:FindFirstAncestor("SearchResults")
 local Parent = SearchResults.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
@@ -10,24 +13,24 @@ local GetSearchViewportSizeFunction = require(Parent.DiscoveryUtils).getSearchVi
 local GetSearchResultsPageUrlModule = require(script.Parent.getSearchResultsPageUrl)
 local GetSearchResultsPageConfigKeyModule = require(script.Parent.getSearchResultsPageConfigKey)
 local FFlagSearchEmphasisViewportSduiModule = require(SearchResults.Flags.FFlagSearchEmphasisViewportSdui)
-local self = nil
+local Meta = nil
 
 local function getViewportSnapshot(ConfigKey)
-	-- upvalues: self (ref), GetSduiApiStoreFunction (copy), GetSearchViewportSizeFunction (copy)
-	if self == nil then
-		self = setmetatable({}, { __mode = "k" })
+	-- upvalues: Meta (ref), GetSduiApiStoreFunction (copy), GetSearchViewportSizeFunction (copy)
+	if Meta == nil then
+		Meta = setmetatable({}, { __mode = "k" })
 	end
-	local v1 = self
+	local Meta1 = Meta
 	local Data = GetSduiApiStoreFunction().getData(ConfigKey)
-	local v2 = v1[Data]
+	local Entry = Meta1[Data]
 	
-	if v2 ~= nil then
-		return v2
+	if Entry ~= nil then
+		return Entry
 	end
 	local SearchViewportSize = GetSearchViewportSizeFunction()
 	
 	if SearchViewportSize ~= nil then
-		v1[Data] = SearchViewportSize
+		Meta1[Data] = SearchViewportSize
 	end
 	return SearchViewportSize
 end
@@ -39,33 +42,33 @@ local SduiSearchGuidedPillScopeModule = require(script.Parent.GuidedPill.SduiSea
 
 local function buildPostBody(SearchQuery, SessionId, GlobalSessionId, CachedRobloxComponentToTemplateId, Vector, ConfigKey)
 	-- upvalues: SduiSharedUtilitiesModule (copy), AddSystemInfoToArgsFunction (copy), FFlagSearchEmphasisViewportSduiModule (copy), FFlagSduiSearchClientTemplateCache (copy), FFlagSduiSearchGuidedPills (copy), SduiSearchGuidedPillScopeModule (copy)
-	local config = {
+	local Data = {
 		searchQuery = SearchQuery,
 		sessionId = SessionId,
 		globalSessionId = GlobalSessionId,
 		clientCapabilities = SduiSharedUtilitiesModule.SduiCapabilities.buildClientCapabilities():jsonEncode()
 	}
-	AddSystemInfoToArgsFunction(config)
+	AddSystemInfoToArgsFunction(Data)
 	
 	if FFlagSearchEmphasisViewportSduiModule and Vector ~= nil then
-		config.viewportWidth = Vector.X
-		config.viewportHeight = Vector.Y
+		Data.viewportWidth = Vector.X
+		Data.viewportHeight = Vector.Y
 	end
 	if FFlagSduiSearchClientTemplateCache and CachedRobloxComponentToTemplateId ~= nil and next(CachedRobloxComponentToTemplateId) ~= nil then
-		config.cachedRobloxComponentToTemplateId = CachedRobloxComponentToTemplateId
+		Data.cachedRobloxComponentToTemplateId = CachedRobloxComponentToTemplateId
 	end
 	if FFlagSduiSearchGuidedPills and ConfigKey ~= nil then
 		local SelectedOptionForRequest = SduiSearchGuidedPillScopeModule.getSelectedOptionForRequest(ConfigKey)
 		
 		if SelectedOptionForRequest ~= nil then
 			local SuggestionsForRequest = SduiSearchGuidedPillScopeModule.getSuggestionsForRequest(ConfigKey)
-			config.guidedSearchContext = {
+			Data.guidedSearchContext = {
 				selectedOption = SelectedOptionForRequest,
 				suggestions = if SuggestionsForRequest == nil or #SuggestionsForRequest <= 0 then nil else SuggestionsForRequest
 			}
 		end
 	end
-	return config
+	return Data
 end
 
 return function(SearchQuery, SessionId, GlobalSessionId, LoadTimer, p1)
@@ -74,6 +77,7 @@ return function(SearchQuery, SessionId, GlobalSessionId, LoadTimer, p1)
 	local SearchResultsPageUrlModule = GetSearchResultsPageUrlModule(SearchQuery, SessionId, GlobalSessionId)
 	local SearchResultsPageConfigKeyModule = GetSearchResultsPageConfigKeyModule(SessionId)
 	local ViewportSnapshot = if FFlagSearchEmphasisViewportSduiModule then getViewportSnapshot(SearchResultsPageConfigKeyModule) else nil
+	local SearchResultsPage = require(Parent.ServiceContractsProto).apppageplatform.search.search_results_page
 	GetSduiApiStoreFunction().fetchIfNeeded({
 		enableStreaming = true,
 		responseType = SduiResponseType.Protobuf,
@@ -81,7 +85,7 @@ return function(SearchQuery, SessionId, GlobalSessionId, LoadTimer, p1)
 		surfaceKey = AppPage.SearchPage,
 		configKey = SearchResultsPageConfigKeyModule,
 		loadTimer = LoadTimer,
-		apiProto = require(Parent.ServiceContractsProto).apppageplatform.search.search_results_page.GetSearchResultsPageResponse,
+		apiProto = SearchResultsPage.GetSearchResultsPageResponse,
 		enableTemplateCache = if FFlagSduiSearchClientTemplateCache then true else nil,
 		mergeStrategy = SduiSharedUtilitiesModule.streamingFeedMergeStrategy,
 		postConfig = {

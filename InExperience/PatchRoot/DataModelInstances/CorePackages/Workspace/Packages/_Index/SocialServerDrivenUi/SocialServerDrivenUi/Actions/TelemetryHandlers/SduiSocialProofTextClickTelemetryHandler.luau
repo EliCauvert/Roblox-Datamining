@@ -1,4 +1,7 @@
-﻿local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
 local SduiCoreSystemModule = require(SocialServerDrivenUi.Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local GetActionTelemetryFieldValueFunction = SduiCoreSystemModule.getActionTelemetryFieldValue
@@ -22,8 +25,6 @@ return function(p1, p2, p3)
 		p3.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			message = "SocialProofTextClick telemetry missing `universeId`"
 		}, p3.appPage)
-		
-		return
 	else
 		SendSocialProofTextClickedEventModule(SocialProofTextEventParamsModule)
 	end

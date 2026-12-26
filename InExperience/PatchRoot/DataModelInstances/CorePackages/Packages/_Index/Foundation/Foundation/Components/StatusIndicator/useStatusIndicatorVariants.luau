@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local StatusIndicatorSizeModule = require(Foundation.Enums.StatusIndicatorSize)
 local StatusIndicatorVariantModule = require(Foundation.Enums.StatusIndicatorVariant)
 local StatusIndicatorShapeModule = require(Foundation.Enums.StatusIndicatorShape)
@@ -23,7 +26,7 @@ function variantsFactory(p1)
 		},
 		stroke = { Thickness = GetStatusIndicatorMaskWidthModule(p1) }
 	}
-	local Variants = {
+	local Map = {
 		[StatusIndicatorVariantModule.Alert] = {
 			container = { tag = "bg-system-alert" },
 			content = { style = p1.DarkMode.Content.Emphasis }
@@ -56,7 +59,7 @@ function variantsFactory(p1)
 			container = { backgroundStyle = p1.Color.Extended.Orange.Orange_600 }
 		}
 	}
-	local Shape = {
+	local Map1 = {
 		[StatusIndicatorShapeModule.Circle] = {
 			container = { tag = "radius-circle" },
 			stroke = { LineJoinMode = Enum.LineJoinMode.Round }
@@ -72,7 +75,7 @@ function variantsFactory(p1)
 		}
 	}
 	
-	local function _(p2, p3, p4): UDim2
+	local function squareSize(p2, p3, p4): UDim2
 		-- upvalues: GetStatusIndicatorSizeModule (upval), p1 (copy)
 		local ScaledStatusIndicatorSizeModule = GetStatusIndicatorSizeModule(p1, p2, p3) * (p4 or 1)
 		
@@ -85,7 +88,7 @@ function variantsFactory(p1)
 		size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule, ScaledStatusIndicatorSizeModule)
 	}
 	local ScaledStatusIndicatorSizeModule1 = GetStatusIndicatorSizeModule(p1, StatusIndicatorSizeModule.XXSmall, false) * 0.5
-	local config = {
+	local Data = {
 		container = Container,
 		ring = {
 			size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule1, ScaledStatusIndicatorSizeModule1)
@@ -97,7 +100,7 @@ function variantsFactory(p1)
 		size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule2, ScaledStatusIndicatorSizeModule2)
 	}
 	local ScaledStatusIndicatorSizeModule3 = GetStatusIndicatorSizeModule(p1, StatusIndicatorSizeModule.XSmall, false) * 0.5
-	local config1 = {
+	local Data1 = {
 		container = Container1,
 		ring = {
 			size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule3, ScaledStatusIndicatorSizeModule3)
@@ -109,7 +112,7 @@ function variantsFactory(p1)
 		size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule4, ScaledStatusIndicatorSizeModule4)
 	}
 	local ScaledStatusIndicatorSizeModule5 = GetStatusIndicatorSizeModule(p1, StatusIndicatorSizeModule.Small, false) * 0.5
-	local config2 = {
+	local Data2 = {
 		container = Container2,
 		ring = {
 			size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule5, ScaledStatusIndicatorSizeModule5)
@@ -121,7 +124,7 @@ function variantsFactory(p1)
 		size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule6, ScaledStatusIndicatorSizeModule6)
 	}
 	local ScaledStatusIndicatorSizeModule7 = GetStatusIndicatorSizeModule(p1, StatusIndicatorSizeModule.Medium, false) * 0.5
-	local config3 = {
+	local Data3 = {
 		container = Container3,
 		ring = {
 			size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule7, ScaledStatusIndicatorSizeModule7)
@@ -133,7 +136,7 @@ function variantsFactory(p1)
 		size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule8, ScaledStatusIndicatorSizeModule8)
 	}
 	local ScaledStatusIndicatorSizeModule9 = GetStatusIndicatorSizeModule(p1, StatusIndicatorSizeModule.Large, false) * 0.5
-	local config4 = {
+	local Data4 = {
 		container = Container4,
 		ring = {
 			size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule9, ScaledStatusIndicatorSizeModule9)
@@ -145,12 +148,12 @@ function variantsFactory(p1)
 		size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule10, ScaledStatusIndicatorSizeModule10)
 	}
 	local ScaledStatusIndicatorSizeModule11 = GetStatusIndicatorSizeModule(p1, StatusIndicatorSizeModule.Pictogram, false) * 0.5
-	local Sizes = {
-		[XXSmall] = config,
-		[XSmall] = config1,
-		[Small] = config2,
-		[Medium] = config3,
-		[Large] = config4,
+	local Map2 = {
+		[XXSmall] = Data,
+		[XSmall] = Data1,
+		[Small] = Data2,
+		[Medium] = Data3,
+		[Large] = Data4,
 		[Pictogram] = {
 			container = Container5,
 			ring = {
@@ -159,13 +162,13 @@ function variantsFactory(p1)
 		}
 	}
 	local ScaledStatusIndicatorSizeModule12 = GetStatusIndicatorSizeModule(p1, StatusIndicatorSizeModule.Small, true) * 1
-	local config5 = {
+	local Data5 = {
 		container = {
 			size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule12, ScaledStatusIndicatorSizeModule12)
 		}
 	}
 	local ScaledStatusIndicatorSizeModule13 = GetStatusIndicatorSizeModule(p1, StatusIndicatorSizeModule.Large, true) * 1
-	local config51 = {
+	local Data51 = {
 		container = {
 			size = UDim2.fromOffset(ScaledStatusIndicatorSizeModule13, ScaledStatusIndicatorSizeModule13)
 		},
@@ -174,7 +177,7 @@ function variantsFactory(p1)
 	
 	return {
 		common = Common,
-		variants = Variants,
+		variants = Map,
 		hasValue = {
 			[true] = {
 				container = {
@@ -182,15 +185,15 @@ function variantsFactory(p1)
 				}
 			}
 		},
-		shape = Shape,
-		sizes = Sizes,
+		shape = Map1,
+		sizes = Map2,
 		numericSizes = {
-			[StatusIndicatorSizeModule.XXSmall] = config5,
-			[StatusIndicatorSizeModule.XSmall] = config5,
-			[StatusIndicatorSizeModule.Small] = config5,
-			[StatusIndicatorSizeModule.Medium] = config5,
-			[StatusIndicatorSizeModule.Large] = config51,
-			[StatusIndicatorSizeModule.Pictogram] = config51
+			[StatusIndicatorSizeModule.XXSmall] = Data5,
+			[StatusIndicatorSizeModule.XSmall] = Data5,
+			[StatusIndicatorSizeModule.Small] = Data5,
+			[StatusIndicatorSizeModule.Medium] = Data5,
+			[StatusIndicatorSizeModule.Large] = Data51,
+			[StatusIndicatorSizeModule.Pictogram] = Data51
 		}
 	}
 end

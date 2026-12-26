@@ -1,9 +1,12 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local Parent = script:FindFirstAncestor("SponsoredTilesTelemetry").Parent
 local GetPlatformTargetFunction = require(Parent.Analytics).getPlatformTarget
 local TModule = require(Parent.t)
 local DiscoveryEventErrorLogger = require(Parent.DiscoveryUtils).DiscoveryEventErrorLogger
-local config = {
+local Data = {
 	eventName = "adClickout",
 	description = "Fires when the user activates a sponsored ad clickout CTA",
 	links = "https://github.rbx.com/Roblox/proto-schemas/blob/master/production/eventstream/ads/ads_clickout_event.proto",
@@ -18,7 +21,7 @@ local StrictInterfaceResult = TModule.strictInterface({
 })
 
 return function(EncryptedTrackingData, TileType, ClickoutUrl)
-	-- upvalues: StrictInterfaceResult (copy), DiscoveryEventErrorLogger (copy), TelemetryService (copy), config (copy), GetPlatformTargetFunction (copy)
+	-- upvalues: StrictInterfaceResult (copy), DiscoveryEventErrorLogger (copy), TelemetryService (copy), Data (copy), GetPlatformTargetFunction (copy)
 	local CustomFields = {
 		encryptedTrackingData = EncryptedTrackingData,
 		tileType = TileType,
@@ -29,7 +32,7 @@ return function(EncryptedTrackingData, TileType, ClickoutUrl)
 	if not StrictInterfaceResultResult then
 		DiscoveryEventErrorLogger.reportError("AdClickoutInvalidInterface", StrictInterfaceResultResult2)
 	end
-	TelemetryService:LogEvent(config, {
+	TelemetryService:LogEvent(Data, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddSessionInfo,
 			Enum.TelemetryStandardizedField.AddOsInfo

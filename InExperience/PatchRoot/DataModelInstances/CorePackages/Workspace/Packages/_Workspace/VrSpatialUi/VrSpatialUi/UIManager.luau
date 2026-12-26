@@ -1,4 +1,7 @@
-﻿local VrSpatialUi = script:FindFirstAncestor("VrSpatialUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.8ms ]]
+
+local VrSpatialUi = script:FindFirstAncestor("VrSpatialUi")
 local Parent = VrSpatialUi.Parent
 local ObservableModule = require(Parent.Observable)
 local VRService = game:GetService("VRService")
@@ -31,29 +34,29 @@ local _CFrame: CFrame = if IsInExperienceUIVREnabled then CFrame.new(0, 0, math.
 local _Vector2 = Vector2.new(2.666666666666667, 1.866666666666667)
 local DefaultGroupHeadRotation: CFrame = _CFrame * (if IsInExperienceUIVREnabled then CFrame.Angles(0, 0, 0) else CFrame.Angles(-0.3141592653589793, 0.17453292519943295, 0))
 
-local function _(CF): CFrame
+local function getZAxisStablizedCFrame(CF): CFrame
 	local Rx, Ry, _ = CF:ToOrientation()
 	
 	return CFrame.new(CF.Position) * CFrame.fromOrientation(Rx, Ry, 0)
 end
 
-local _ = function(p1, p2)
+local function getCameraOffsetFromHeadRotationWithZAxisStabl(p1, p2)
 	-- upvalues: VRService (copy)
-	local P2 = p2 or workspace.CurrentCamera.CFrame
-	local WorldPoint = (P2 * VRService:GetUserCFrame(Enum.UserCFrame.Head)):ToWorldSpace(p1)
+	local p3 = p2 or workspace.CurrentCamera.CFrame
+	local WorldPoint = (p3 * VRService:GetUserCFrame(Enum.UserCFrame.Head)):ToWorldSpace(p1)
 	local Rx, Ry, _ = WorldPoint:ToOrientation()
 	
-	return P2:ToObjectSpace(CFrame.new(WorldPoint.Position) * CFrame.fromOrientation(Rx, Ry, 0))
+	return p3:ToObjectSpace(CFrame.new(WorldPoint.Position) * CFrame.fromOrientation(Rx, Ry, 0))
 end
 
-local _ = function(p1)
+local function getPanelPart(UiElement) --[[ Line: 77 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: SpatialUIType (copy)
-	return if p1.uiType == SpatialUIType.SpatialUI or p1.uiType == SpatialUIType.SpatialUIRoact then p1.panelObject.Adornee elseif p1.uiType == SpatialUIType.SpatialUIPartOnly then p1.panelObject else nil
+	return if UiElement.uiType == SpatialUIType.SpatialUI or UiElement.uiType == SpatialUIType.SpatialUIRoact then UiElement.panelObject.Adornee elseif UiElement.uiType == SpatialUIType.SpatialUIPartOnly then UiElement.panelObject else nil
 end
 
-local _ = function(p1): boolean
+local function panelExistsInSpace(UiElement): boolean --[[ Line: 88 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: SpatialUIType (copy)
-	return p1 ~= nil and (p1.panelObject ~= nil and p1.uiType ~= SpatialUIType.ScreenUI)
+	return UiElement ~= nil and (UiElement.panelObject ~= nil and UiElement.uiType ~= SpatialUIType.ScreenUI)
 end
 
 function createUIGroup(p1, p2, p3)
@@ -69,11 +72,11 @@ function createUIGroup(p1, p2, p3)
 	}, p1.uiElements, p3)
 end
 
-local UIManager = {}
+local Module = {}
 local NewResult = nil
-UIManager.__index = UIManager
+Module.__index = Module
 
-function UIManager:removeRoactPanel(p1)
+function Module:removeRoactPanel(p1)
 	-- upvalues: IsInExperienceUIVREnabled (copy)
 	if IsInExperienceUIVREnabled then
 		self:disconnectPanelVisibility(p1)
@@ -81,7 +84,7 @@ function UIManager:removeRoactPanel(p1)
 	self.uiElements[p1] = nil
 end
 
-function UIManager:registerRoactPanel(p1, p2, p3)
+function Module:registerRoactPanel(p1, p2, p3)
 	-- upvalues: IsInExperienceUIVREnabled (copy), InExperienceUIVRIXP (copy), ObservableModule (copy)
 	self.uiElements[p1] = p2
 	
@@ -113,7 +116,7 @@ function UIManager:registerRoactPanel(p1, p2, p3)
 	end
 end
 
-function UIManager:createUI(p1)
+function Module:createUI(p1)
 	-- upvalues: CreateCompatPanelModule (copy)
 	local CompatPanelModule = CreateCompatPanelModule(p1)
 	
@@ -130,18 +133,18 @@ function UIManager:createUI(p1)
 	end
 end
 
-function UIManager:getPanelObject(p1)
+function Module:getPanelObject(p1)
 	local UiElement = self.uiElements[p1]
 	
 	return if UiElement then UiElement.panelObject else nil
 end
 
-function UIManager:getPanelSizeInPixel(p1)
+function Module:getPanelSizeInPixel(p1)
 	-- upvalues: ConstantsModule (copy)
 	return self:getScaledPartSizeInPixel(p1) * ConstantsModule.VR_PANEL_RESOLUTION_MULTIPLIER
 end
 
-function UIManager:getScaledPartSizeInPixel(BottomBar)
+function Module:getScaledPartSizeInPixel(BottomBar)
 	-- upvalues: PanelType (copy), ConstantsModule (copy)
 	if BottomBar == PanelType.BottomBar then
 		return ConstantsModule.BOTTOM_BAR_SIZE
@@ -157,22 +160,22 @@ function UIManager:getScaledPartSizeInPixel(BottomBar)
 	end
 end
 
-function UIManager:connectTopBarVisibility(p1)
+function Module:connectTopBarVisibility(p1)
 	self.uiGroupHelper:setTopBarVisible(p1, function()
 		-- upvalues: self (copy)
 		self.uiGroupHelper:updateAllElements(self.uiElements, self.uiGroups)
 	end)
 end
 
-function UIManager:connectPanelVisibility(p1, NewResult)
+function Module:connectPanelVisibility(p1, NewResult)
 	self.uiGroupHelper:connectPanelVisibility(p1, NewResult, self.uiElements, self.uiGroups)
 end
 
-function UIManager:disconnectPanelVisibility(p1)
+function Module:disconnectPanelVisibility(p1)
 	self.uiGroupHelper:disconnectPanelVisibility(p1, self.uiElements, self.uiGroups)
 end
 
-function UIManager:updateUIGroupForCurHeadCFrame(p1, p2)
+function Module:updateUIGroupForCurHeadCFrame(p1, p2)
 	-- upvalues: VRService (copy)
 	local UiGroup = self.uiGroups[p1]
 	local CurrentCameraCFrame = workspace.CurrentCamera.CFrame
@@ -180,89 +183,84 @@ function UIManager:updateUIGroupForCurHeadCFrame(p1, p2)
 	local Rx, Ry, _ = WorldPoint:ToOrientation()
 	local ObjectSpace = CurrentCameraCFrame:ToObjectSpace(CFrame.new(WorldPoint.Position) * CFrame.fromOrientation(Rx, Ry, 0))
 	UiGroup.positionProps.uiGroupCameraOffSet = ObjectSpace
-	local P31 = p2 or false
+	local p3 = p2 or false
 	
-	if UiGroup.draggable and UiGroup.dragBar and not P31 then
+	if UiGroup.draggable and UiGroup.dragBar and not p3 then
 		UiGroup.dragBar:setCFrame(workspace.CurrentCamera.CFrame * ObjectSpace:ToWorldSpace(UiGroup.dragBarOffset))
 	end
 	self:updatePanelsInUIGroupForCurHeadCFrame(p1)
 end
 
-function UIManager:updateUIGroupsForCurHeadCFrame()
+function Module:updateUIGroupsForCurHeadCFrame()
 	for i, _ in pairs(self.uiGroups) do
 		self:updateUIGroupForCurHeadCFrame(i)
 	end
 end
 
-function UIManager:updatePanelForCurHeadCFrame(PanelType)
-	-- upvalues: SpatialUIType (copy), VRService (copy)
+function Module:updatePanelForCurHeadCFrame(PanelType)
+	-- upvalues: SpatialUIType (copy), VRService (copy), panelExistsInSpace (copy), getPanelPart (copy)
 	local UiElement = self.uiElements[PanelType]
 	
-	if UiElement ~= nil and (UiElement.panelObject ~= nil and UiElement.uiType ~= SpatialUIType.ScreenUI) and UiElement.panelPositionProps and UiElement.panelPositionProps.cameraFixedPanelProp then
+	if panelExistsInSpace(UiElement) and UiElement.panelPositionProps and UiElement.panelPositionProps.cameraFixedPanelProp then
 		local PanelPositionProps = UiElement.panelPositionProps
 		local CameraFixedPanelProp = PanelPositionProps.cameraFixedPanelProp
 		local CurrentCameraCFrame = workspace.CurrentCamera.CFrame
 		local WorldPoint = (CurrentCameraCFrame * VRService:GetUserCFrame(Enum.UserCFrame.Head)):ToWorldSpace(self.uiGroups[PanelPositionProps.uiGroup].positionProps.uiGroupHeadRotation)
 		local Rx, Ry, _ = WorldPoint:ToOrientation()
 		local ObjectSpace = CurrentCameraCFrame:ToObjectSpace(CFrame.new(WorldPoint.Position) * CFrame.fromOrientation(Rx, Ry, 0))
-		local Adornee = if UiElement.uiType == SpatialUIType.SpatialUI or UiElement.uiType == SpatialUIType.SpatialUIRoact then UiElement.panelObject.Adornee elseif UiElement.uiType == SpatialUIType.SpatialUIPartOnly then UiElement.panelObject else nil
+		local PanelPart = getPanelPart(UiElement)
 		
-		if Adornee == nil then return end
-		Adornee.CFrame = workspace.CurrentCamera.CFrame * ObjectSpace
-		Adornee.CFrame = Adornee.CFrame:ToWorldSpace(CameraFixedPanelProp.uiGroupElementOffset)
+		if PanelPart == nil then return end
+		PanelPart.CFrame = workspace.CurrentCamera.CFrame * ObjectSpace
+		PanelPart.CFrame = PanelPart.CFrame:ToWorldSpace(CameraFixedPanelProp.uiGroupElementOffset)
 	end
 end
 
-function UIManager:updatePanelsInUIGroupForCurHeadCFrame(UiGroup)
-	for i, uiElement in pairs(self.uiElements) do
-		if uiElement.panelPositionProps and uiElement.panelPositionProps.uiGroup == UiGroup then
+function Module:updatePanelsInUIGroupForCurHeadCFrame(UiGroup)
+	for i, UiElement in pairs(self.uiElements) do
+		if UiElement.panelPositionProps and UiElement.panelPositionProps.uiGroup == UiGroup then
 			self:updatePanelForCurHeadCFrame(i)
 		end
 	end
 end
 
-function UIManager:updatePanelsForCurHeadCFrame()
+function Module:updatePanelsForCurHeadCFrame()
 	for i, _ in pairs(self.uiElements) do
 		self:updatePanelForCurHeadCFrame(i)
 	end
 end
 
-function UIManager:dragUiGroupStart(MainUIGroup)
+function Module:dragUiGroupStart(MainUIGroup)
 	if self.uiGroups[MainUIGroup].draggable ~= false then
 		local DragBar = self.uiGroups[MainUIGroup].dragBar
-		DragBar:startDrag((DragBar:getCFrame():ToObjectSpace((workspace.CurrentCamera.CFrame:ToWorldSpace(self.uiGroups[MainUIGroup].positionProps.uiGroupCameraOffSet)))))
-		
-		return
+		local WorldPoint = workspace.CurrentCamera.CFrame:ToWorldSpace(self.uiGroups[MainUIGroup].positionProps.uiGroupCameraOffSet)
+		DragBar:startDrag((DragBar:getCFrame():ToObjectSpace(WorldPoint)))
 	end
 end
 
-function UIManager:dragUiGroupEnd(MainUIGroup)
+function Module:dragUiGroupEnd(MainUIGroup)
 	if self.uiGroups[MainUIGroup].draggable ~= false then
 		self.uiGroups[MainUIGroup].dragBar:dragEnd()
-		
-		return
 	end
 end
 
-function UIManager:dragUiGroupStep(MainUIGroup)
+function Module:dragUiGroupStep(MainUIGroup)
 	-- upvalues: VRService (copy)
 	if self.uiGroups[MainUIGroup].draggable ~= false then
 		local DragBar = self.uiGroups[MainUIGroup].dragBar
 		local ScaledUserCFrame = workspace.CurrentCamera.CFrame * VRService:GetUserCFrame(Enum.UserCFrame.Head)
 		local _CFrame = DragBar:getCFrame()
-		local Rx, Ry, _ = (CFrame.lookAt(_CFrame.Position, (Vector3.new(ScaledUserCFrame.Position.X, ScaledUserCFrame.Position.Y - 0.6666666666666667, ScaledUserCFrame.Position.Z))) * CFrame.Angles(0, 3.141592653589793, 0)):ToEulerAnglesXYZ()
+		local Rx, Ry, _ = (CFrame.lookAt(_CFrame.Position, (Vector3.new(ScaledUserCFrame.Position.X, ScaledUserCFrame.Position.Y - 0.6666666666666667, ScaledUserCFrame.Position.Z))) * CFrame.Angles(0, math.pi, 0)):ToEulerAnglesXYZ()
 		local _, _, Rz = _CFrame:ToEulerAnglesXYZ()
 		local CF = CFrame.new(_CFrame.Position) * CFrame.Angles(Rx, Ry, Rz)
 		local Rx1, Ry1, _ = CF:ToOrientation()
 		DragBar:setCFrame(CFrame.new(CF.Position) * CFrame.fromOrientation(Rx1, Ry1, 0))
 		self.uiGroups[MainUIGroup].positionProps.uiGroupHeadRotation = ScaledUserCFrame:ToObjectSpace((DragBar:getCFrame():ToWorldSpace(DragBar.uiGroupOffSet)))
 		self:updateUIGroupForCurHeadCFrame(MainUIGroup, true)
-		
-		return
 	end
 end
 
-function UIManager:setUpUiGroups(p1)
+function Module:setUpUiGroups(p1)
 	-- upvalues: IsInExperienceUIVREnabled (copy), ConstantsModule (copy), CreateUIGroupDragBarModule (copy), DefaultGroupHeadRotation (copy), VRService (copy), _Vector2 (copy), PanelType (copy)
 	if IsInExperienceUIVREnabled then
 		createUIGroup(self, ConstantsModule.SpatialUIGroupType.MainUIGroup, p1)
@@ -270,8 +268,6 @@ function UIManager:setUpUiGroups(p1)
 		createUIGroup(self, ConstantsModule.SpatialUIGroupType.ChatUIGroup, p1)
 		createUIGroup(self, ConstantsModule.SpatialUIGroupType.ChromeSubMenuUIGroup, p1)
 		self.uiGroupHelper:updateAllDragBar(self.uiElements, self.uiGroups)
-		
-		return
 	else
 		local MainUIGroup = CreateUIGroupDragBarModule({
 			name = "MainUIGroup",
@@ -306,18 +302,18 @@ function UIManager:setUpUiGroups(p1)
 	end
 end
 
-function UIManager:step()
-	-- upvalues: VRService (copy), SpatialUIType (copy), PanelType (copy), IsInExperienceUIVREnabled (copy), SpatialUIDisableBottomBarFading (copy), SpatialUIEnablePanelsRefocusing (copy), FIntUIResetDelayInSec (copy)
+function Module:step()
+	-- upvalues: VRService (copy), SpatialUIType (copy), PanelType (copy), IsInExperienceUIVREnabled (copy), SpatialUIDisableBottomBarFading (copy), SpatialUIEnablePanelsRefocusing (copy), FIntUIResetDelayInSec (copy), panelExistsInSpace (copy)
 	if not VRService.VREnabled then return end
-	for i, uiElement in pairs(self.uiElements) do
-		if uiElement ~= nil and (uiElement.panelObject ~= nil and uiElement.uiType ~= SpatialUIType.ScreenUI) and i == PanelType.RobloxGui then
-			local Rx, Ry, _ = (if uiElement.uiType == SpatialUIType.SpatialUI then uiElement.panelObject.Adornee else uiElement.panelObject).CFrame:ToOrientation()
+	for i, UiElement in pairs(self.uiElements) do
+		if panelExistsInSpace(UiElement) and i == PanelType.RobloxGui then
+			local Rx, Ry, _ = (if UiElement.uiType == SpatialUIType.SpatialUI then UiElement.panelObject.Adornee else UiElement.panelObject).CFrame:ToOrientation()
 			local Rx1, Ry1, _ = (workspace.CurrentCamera.CFrame * VRService:GetUserCFrame(Enum.UserCFrame.Head)):ToOrientation()
 			
 			if IsInExperienceUIVREnabled and not SpatialUIDisableBottomBarFading and self.uiGroupHelper then
 				self.uiGroupHelper:animateBottomBarOnHeadMoveIfNeeded(self.uiElements, Vector2.new(Rx, Ry), Vector2.new(Rx1, Ry1))
 			end
-			if not IsInExperienceUIVREnabled or not SpatialUIEnablePanelsRefocusing or math.abs(Ry - Ry1) <= 1.7453292519943295 and math.abs(Rx - Rx1) <= 1.7453292519943295 then
+			if not (IsInExperienceUIVREnabled and SpatialUIEnablePanelsRefocusing and (math.abs(Ry - Ry1) > 1.7453292519943295 or math.abs(Rx - Rx1) > 1.7453292519943295)) then
 				self.uiGroupsOutOfViewTimeStamp = nil
 			elseif not self.uiGroupsOutOfViewTimeStamp then
 				self.uiGroupsOutOfViewTimeStamp = os.clock()
@@ -329,86 +325,85 @@ function UIManager:step()
 	end
 end
 
-function UIManager:prepareGuiToggleAnimationState()
+function Module:prepareGuiToggleAnimationState()
 	if self.uiGroupHelper:isTopBarVisible() then
 		self.uiGroupHelper:prepareGuiToggleAnimationState(self.uiElements)
 	end
 end
 
-function UIManager.onShowTopBarChanged(p1)
+function Module.onShowTopBarChanged(p1)
 	-- upvalues: IsInExperienceUIVREnabled (copy), VRService (copy), VRHub (ref), SpatialUIType (copy)
 	if IsInExperienceUIVREnabled then return end
 	if not VRService.VREnabled then return end
 	if VRHub and VRHub.ShowTopBar then
-		for _, uiGroup in pairs(p1.uiGroups) do
-			if uiGroup.draggable and uiGroup.dragBar then
-				uiGroup.dragBar:show()
+		for _, UiGroup in pairs(p1.uiGroups) do
+			if UiGroup.draggable and UiGroup.dragBar then
+				UiGroup.dragBar:show()
 			end
 		end
-		for _, uiElement in pairs(p1.uiElements) do
-			if uiElement.uiType == SpatialUIType.SpatialUI or uiElement.uiType == SpatialUIType.SpatialUIRoact then
-				local PanelObject = uiElement.panelObject
+		for _, UiElement in pairs(p1.uiElements) do
+			if UiElement.uiType == SpatialUIType.SpatialUI or UiElement.uiType == SpatialUIType.SpatialUIRoact then
+				local PanelObject = UiElement.panelObject
 				PanelObject.Enabled = true
 				PanelObject.Adornee.Parent = workspace
-			elseif uiElement.uiType == SpatialUIType.SpatialUIPartOnly then
-				uiElement.panelObject.Parent = workspace
+			elseif UiElement.uiType == SpatialUIType.SpatialUIPartOnly then
+				UiElement.panelObject.Parent = workspace
 			end
 		end
-		return
 	else
-		for _, uiGroup1 in pairs(p1.uiGroups) do
-			if uiGroup1.draggable and uiGroup1.dragBar then
-				uiGroup1.dragBar:hide()
+		for _, UiGroup in pairs(p1.uiGroups) do
+			if UiGroup.draggable and UiGroup.dragBar then
+				UiGroup.dragBar:hide()
 			end
 		end
-		for _, uiElement1 in pairs(p1.uiElements) do
-			if uiElement1.uiType == SpatialUIType.SpatialUI or uiElement1.uiType == SpatialUIType.SpatialUIRoact then
-				local PanelObject = uiElement1.panelObject
+		for _, UiElement in pairs(p1.uiElements) do
+			if UiElement.uiType == SpatialUIType.SpatialUI or UiElement.uiType == SpatialUIType.SpatialUIRoact then
+				local PanelObject = UiElement.panelObject
 				PanelObject.Enabled = false
 				PanelObject.Adornee.Parent = nil
-			elseif uiElement1.uiType == SpatialUIType.SpatialUIPartOnly then
-				uiElement1.panelObject.Parent = nil
+			elseif UiElement.uiType == SpatialUIType.SpatialUIPartOnly then
+				UiElement.panelObject.Parent = nil
 			end
 		end
 	end
 end
 
-function UIManager:updateUIGroupsForCurCamera(p2, CurrentStableCameraCFrame)
-	-- upvalues: VRService (copy), SpatialUIType (copy), IsInExperienceUIVREnabled (copy), InExperienceUIVRIXP (copy)
+function Module:updateUIGroupsForCurCamera(p2, CurrentStableCameraCFrame)
+	-- upvalues: VRService (copy), SpatialUIType (copy), IsInExperienceUIVREnabled (copy), InExperienceUIVRIXP (copy), panelExistsInSpace (copy), getPanelPart (copy)
 	if not VRService.VREnabled then return end
-	for i, uiGroup in pairs(self.uiGroups) do
-		if p2 == nil and uiGroup.draggable then
-			uiGroup.dragBar:setCFrame((CurrentStableCameraCFrame or workspace.CurrentCamera.CFrame) * uiGroup.positionProps.uiGroupCameraOffSet:ToWorldSpace(uiGroup.dragBarOffset))
+	for i, UiGroup in pairs(self.uiGroups) do
+		if p2 == nil and UiGroup.draggable then
+			UiGroup.dragBar:setCFrame((CurrentStableCameraCFrame or workspace.CurrentCamera.CFrame) * UiGroup.positionProps.uiGroupCameraOffSet:ToWorldSpace(UiGroup.dragBarOffset))
 		end
 	end
-	for i, uiElement in pairs(self.uiElements) do
-		if (p2 == nil or p2 == i) and (uiElement ~= nil and (uiElement.panelObject ~= nil and uiElement.uiType ~= SpatialUIType.ScreenUI) and uiElement.panelPositionProps and uiElement.panelPositionProps.cameraFixedPanelProp) then
-			local PanelPositionProps = uiElement.panelPositionProps
+	for i, UiElement in pairs(self.uiElements) do
+		if (p2 == nil or p2 == i) and (panelExistsInSpace(UiElement) and UiElement.panelPositionProps and UiElement.panelPositionProps.cameraFixedPanelProp) then
+			local PanelPositionProps = UiElement.panelPositionProps
 			local CameraFixedPanelProp = PanelPositionProps.cameraFixedPanelProp
-			local Adornee = if uiElement.uiType == SpatialUIType.SpatialUI or uiElement.uiType == SpatialUIType.SpatialUIRoact then uiElement.panelObject.Adornee elseif uiElement.uiType == SpatialUIType.SpatialUIPartOnly then uiElement.panelObject else nil
+			local PanelPart = getPanelPart(UiElement)
 			
-			if Adornee == nil then break end
-			Adornee.CFrame = (if CurrentStableCameraCFrame then if IsInExperienceUIVREnabled and not InExperienceUIVRIXP:isSpatialUICameraTypeFixEnabled() then self.uiGroupHelper:getGroupCameraCFrameIfPossible(i, self.uiElements) else CurrentStableCameraCFrame elseif IsInExperienceUIVREnabled and not InExperienceUIVRIXP:isSpatialUICameraTypeFixEnabled() then self.uiGroupHelper:getGroupCameraCFrameIfPossible(i, self.uiElements) else workspace.CurrentCamera.CFrame) * self.uiGroups[PanelPositionProps.uiGroup].positionProps.uiGroupCameraOffSet:ToWorldSpace(CameraFixedPanelProp.uiGroupElementOffset)
+			if PanelPart == nil then break end
+			PanelPart.CFrame = (if CurrentStableCameraCFrame then if IsInExperienceUIVREnabled and not InExperienceUIVRIXP:isSpatialUICameraTypeFixEnabled() then self.uiGroupHelper:getGroupCameraCFrameIfPossible(i, self.uiElements) else CurrentStableCameraCFrame elseif IsInExperienceUIVREnabled and not InExperienceUIVRIXP:isSpatialUICameraTypeFixEnabled() then self.uiGroupHelper:getGroupCameraCFrameIfPossible(i, self.uiElements) else workspace.CurrentCamera.CFrame) * self.uiGroups[PanelPositionProps.uiGroup].positionProps.uiGroupCameraOffSet:ToWorldSpace(CameraFixedPanelProp.uiGroupElementOffset)
 		end
 	end
 end
 
-function UIManager.onMouseTargetChanged(p3, Part)
-	for _, uiGroup in pairs(p3.uiGroups) do
-		if uiGroup.draggable then
-			if uiGroup.dragBar and uiGroup.dragBar.part == Part then
-				uiGroup.dragBar:startHover()
-			elseif uiGroup.dragBar and uiGroup.dragBar.part ~= Part then
-				uiGroup.dragBar:hoverEnd()
+function Module.onMouseTargetChanged(p3, Part)
+	for _, UiGroup in pairs(p3.uiGroups) do
+		if UiGroup.draggable then
+			if UiGroup.dragBar and UiGroup.dragBar.part == Part then
+				UiGroup.dragBar:startHover()
+			elseif UiGroup.dragBar and UiGroup.dragBar.part ~= Part then
+				UiGroup.dragBar:hoverEnd()
 			end
 		end
 	end
 end
 
-function UIManager:resetDragAndDrop()
-	for _, uiGroup in pairs(self.uiGroups) do
-		if uiGroup.draggable and uiGroup.dragBar then
-			uiGroup.dragBar:hide()
+function Module:resetDragAndDrop()
+	for _, UiGroup in pairs(self.uiGroups) do
+		if UiGroup.draggable and UiGroup.dragBar then
+			UiGroup.dragBar:hide()
 		end
 	end
 	self:setUpUiGroups(true)
@@ -416,58 +411,57 @@ function UIManager:resetDragAndDrop()
 	self:updateUIGroupsForCurCamera()
 end
 
-function UIManager:getAdditionalCameraScaleIfNeeded()
+function Module:getAdditionalCameraScaleIfNeeded()
 	-- upvalues: VRService (copy)
 	return if VRService.VREnabled then workspace.CurrentCamera.HeadScale else 1
 end
 
-function UIManager.rescaleUIForCurrentHeadScale(p4, CheckAndGetUIGroupTypeForTempPanelResult, p5)
-	-- upvalues: IsInExperienceUIVREnabled (copy), VRSpatialUIGuardNilHeadScale (copy), UtilsModule (copy), SpatialUIType (copy)
+function Module.rescaleUIForCurrentHeadScale(p4, CheckAndGetUIGroupTypeForTempPanelResult, p5)
+	-- upvalues: IsInExperienceUIVREnabled (copy), VRSpatialUIGuardNilHeadScale (copy), UtilsModule (copy), SpatialUIType (copy), getPanelPart (copy)
 	local AdditionalCameraScaleIfNeeded = if IsInExperienceUIVREnabled then p4:getAdditionalCameraScaleIfNeeded() else workspace.CurrentCamera.HeadScale
-	for _, uiGroup in pairs(p4.uiGroups) do
+	
+	for _, UiGroup in pairs(p4.uiGroups) do
 		if CheckAndGetUIGroupTypeForTempPanelResult == nil then
-			local AdditionalCameraScaleIfNeededRatio = AdditionalCameraScaleIfNeeded / (if VRSpatialUIGuardNilHeadScale then uiGroup.headScale or AdditionalCameraScaleIfNeeded else uiGroup.headScale)
-			uiGroup.positionProps.uiGroupHeadRotation = UtilsModule.rescaleCFramePosition(uiGroup.positionProps.uiGroupHeadRotation, AdditionalCameraScaleIfNeededRatio)
-			uiGroup.positionProps.uiGroupCameraOffSet = UtilsModule.rescaleCFramePosition(uiGroup.positionProps.uiGroupCameraOffSet, AdditionalCameraScaleIfNeededRatio)
-			uiGroup.positionProps.defaultGroupHeadRotation = UtilsModule.rescaleCFramePosition(uiGroup.positionProps.defaultGroupHeadRotation, AdditionalCameraScaleIfNeededRatio)
+			local AdditionalCameraScaleIfNeededRatio = AdditionalCameraScaleIfNeeded / (if VRSpatialUIGuardNilHeadScale then UiGroup.headScale or AdditionalCameraScaleIfNeeded else UiGroup.headScale)
+			UiGroup.positionProps.uiGroupHeadRotation = UtilsModule.rescaleCFramePosition(UiGroup.positionProps.uiGroupHeadRotation, AdditionalCameraScaleIfNeededRatio)
+			UiGroup.positionProps.uiGroupCameraOffSet = UtilsModule.rescaleCFramePosition(UiGroup.positionProps.uiGroupCameraOffSet, AdditionalCameraScaleIfNeededRatio)
+			UiGroup.positionProps.defaultGroupHeadRotation = UtilsModule.rescaleCFramePosition(UiGroup.positionProps.defaultGroupHeadRotation, AdditionalCameraScaleIfNeededRatio)
 			
-			if uiGroup.draggable then
-				uiGroup.dragBarOffset = UtilsModule.rescaleCFramePosition(uiGroup.dragBarOffset, AdditionalCameraScaleIfNeededRatio)
-				uiGroup.dragBar:rescale(AdditionalCameraScaleIfNeededRatio)
+			if UiGroup.draggable then
+				UiGroup.dragBarOffset = UtilsModule.rescaleCFramePosition(UiGroup.dragBarOffset, AdditionalCameraScaleIfNeededRatio)
+				UiGroup.dragBar:rescale(AdditionalCameraScaleIfNeededRatio)
 			end
-			uiGroup.headScale = AdditionalCameraScaleIfNeeded
+			UiGroup.headScale = AdditionalCameraScaleIfNeeded
 			
 			if IsInExperienceUIVREnabled then
-				uiGroup.lastCameraCFrame = workspace.CurrentCamera.CFrame
+				UiGroup.lastCameraCFrame = workspace.CurrentCamera.CFrame
 			end
 		end
 	end
-	for i, uiElement in pairs(p4.uiElements) do
+	for i, UiElement in pairs(p4.uiElements) do
 		if p5 == nil or p5 == i then
-			local AdditionalCameraScaleIfNeededRatio = AdditionalCameraScaleIfNeeded / (if VRSpatialUIGuardNilHeadScale then uiElement.headScale or AdditionalCameraScaleIfNeeded else uiElement.headScale)
-			local IsUiTypeMatch = uiElement.uiType == SpatialUIType.SpatialUIRoact
-			local Adornee = nil
+			local AdditionalCameraScaleIfNeededRatio = AdditionalCameraScaleIfNeeded / (if VRSpatialUIGuardNilHeadScale then UiElement.headScale or AdditionalCameraScaleIfNeeded else UiElement.headScale)
 			
-			if not IsUiTypeMatch then
-				Adornee = if uiElement.uiType == SpatialUIType.SpatialUI or uiElement.uiType == SpatialUIType.SpatialUIRoact then uiElement.panelObject.Adornee elseif uiElement.uiType == SpatialUIType.SpatialUIPartOnly then uiElement.panelObject else nil
-				IsUiTypeMatch = Adornee == nil
+			if UiElement.uiType ~= SpatialUIType.SpatialUIRoact then
+				local PanelPart = getPanelPart(UiElement)
+				
+				if PanelPart ~= nil then
+					PanelPart.Size *= AdditionalCameraScaleIfNeededRatio
+				end
 			end
-			if not IsUiTypeMatch then
-				Adornee.Size *= AdditionalCameraScaleIfNeededRatio
-			end
-			local PanelPositionProps = uiElement.panelPositionProps
+			local PanelPositionProps = UiElement.panelPositionProps
 			
 			if PanelPositionProps and PanelPositionProps.cameraFixedPanelProp then
 				PanelPositionProps.cameraFixedPanelProp.uiGroupElementOffset = UtilsModule.rescaleCFramePosition(PanelPositionProps.cameraFixedPanelProp.uiGroupElementOffset, AdditionalCameraScaleIfNeededRatio)
 			end
-			uiElement.headScale = AdditionalCameraScaleIfNeeded
+			UiElement.headScale = AdditionalCameraScaleIfNeeded
 		end
 	end
 end
 
-function UIManager.new()
-	-- upvalues: IsInExperienceUIVREnabled (copy), UIGroupHelperModule (ref), StableCameraCacheModule (ref), UIManager (copy), RunService (copy), VRHub (ref), InExperienceUIVRIXP (copy), Players (copy)
-	local config = {
+function Module.new()
+	-- upvalues: IsInExperienceUIVREnabled (copy), UIGroupHelperModule (ref), StableCameraCacheModule (ref), Module (copy), RunService (copy), VRHub (ref), InExperienceUIVRIXP (copy), Players (copy)
+	local Config = {
 		currentMouseTarget = nil,
 		uiGroupsOutOfViewTimeStamp = nil,
 		uiElements = {},
@@ -477,72 +471,74 @@ function UIManager.new()
 	}
 	
 	if IsInExperienceUIVREnabled then
-		config.uiGroupHelper = UIGroupHelperModule.new(false)
-		config.stableCameraCache = StableCameraCacheModule.new()
+		Config.uiGroupHelper = UIGroupHelperModule.new(false)
+		Config.stableCameraCache = StableCameraCacheModule.new()
 	end
-	setmetatable(config, UIManager)
-	config:setUpUiGroups()
-	config:rescaleUIForCurrentHeadScale()
-	config:updateUIGroupsForCurCamera()
+	setmetatable(Config, Module)
+	Config:setUpUiGroups()
+	Config:rescaleUIForCurrentHeadScale()
+	Config:updateUIGroupsForCurCamera()
 	RunService:BindToRenderStep("UIManagerRenderStep", Enum.RenderPriority.Last.Value, function()
-		-- upvalues: config (copy)
-		config:step()
+		-- upvalues: Config (copy)
+		Config:step()
 	end)
 	
 	if not IsInExperienceUIVREnabled and VRHub then
 		VRHub.ShowTopBarChanged.Event:connect(function()
-			-- upvalues: config (copy)
-			config:onShowTopBarChanged()
+			-- upvalues: Config (copy)
+			Config:onShowTopBarChanged()
 		end)
 	end
 	local CurrentCamera = workspace.CurrentCamera
 	CurrentCamera:GetPropertyChangedSignal("CFrame"):Connect(function()
-		-- upvalues: IsInExperienceUIVREnabled (upval), InExperienceUIVRIXP (upval), config (copy)
+		-- upvalues: IsInExperienceUIVREnabled (upval), InExperienceUIVRIXP (upval), Config (copy)
 		if not IsInExperienceUIVREnabled or not InExperienceUIVRIXP:isSpatialUICameraTypeFixEnabled() then
-			config:updateUIGroupsForCurCamera()
-		elseif config.stableCameraCache:updateAndCheckCameraMoved() then
-			config:updateUIGroupsForCurCamera(nil, (config.stableCameraCache:getCurrentStableCameraCFrame()))
-			
-			return
+			Config:updateUIGroupsForCurCamera()
+		elseif Config.stableCameraCache:updateAndCheckCameraMoved() then
+			Config:updateUIGroupsForCurCamera(nil, (Config.stableCameraCache:getCurrentStableCameraCFrame()))
 		end
 	end)
 	CurrentCamera:GetPropertyChangedSignal("HeadScale"):Connect(function()
-		-- upvalues: config (copy)
-		config:rescaleUIForCurrentHeadScale()
-		config:updateUIGroupsForCurHeadCFrame()
+		-- upvalues: Config (copy)
+		Config:rescaleUIForCurrentHeadScale()
+		Config:updateUIGroupsForCurHeadCFrame()
 	end)
 	local Mouse = Players.LocalPlayer:GetMouse()
 	
 	if Mouse then
 		Mouse.Move:Connect(function()
-			-- upvalues: Players (upval), config (copy)
+			-- upvalues: Players (upval), Config (copy)
 			local Mouse = Players.LocalPlayer:GetMouse()
 			
-			if Mouse.Target ~= config.currentMouseTarget then
-				config:onMouseTargetChanged(Mouse.Target)
-				config.currentMouseTarget = Mouse.Target
+			if Mouse.Target ~= Config.currentMouseTarget then
+				Config:onMouseTargetChanged(Mouse.Target)
+				Config.currentMouseTarget = Mouse.Target
 			end
 		end)
 	end
-	return config
+	return Config
 end
 
-function UIManager.getBottomBarVisibility(p6)
+function Module:getBottomBarVisibility()
 	-- upvalues: SpatialUIDisableBottomBarInteractionOnAnimating (copy)
-	return if SpatialUIDisableBottomBarInteractionOnAnimating then nil else p6.uiGroupHelper:getBottomBarVisibility()
+	if SpatialUIDisableBottomBarInteractionOnAnimating then
+		return nil
+	else
+		return self.uiGroupHelper:getBottomBarVisibility()
+	end
 end
 
-function UIManager:isBottomBarInteractionOnAnimationSupported()
+function Module:isBottomBarInteractionOnAnimationSupported()
 	-- upvalues: SpatialUIDisableBottomBarInteractionOnAnimating (copy)
 	return not SpatialUIDisableBottomBarInteractionOnAnimating and self.uiGroupHelper:getBottomBarVisibility():get()
 end
 
-function UIManager.getInstance()
-	-- upvalues: NewResult (ref), UIManager (copy)
+function Module.getInstance()
+	-- upvalues: NewResult (ref), Module (copy)
 	if NewResult == nil then
-		NewResult = UIManager.new()
+		NewResult = Module.new()
 	end
 	return NewResult
 end
 
-return UIManager
+return Module

@@ -1,15 +1,18 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local Players = game:GetService("Players")
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
 local MomentsGetMomentsUserStoreModule = require(Parent.DataHydration.MomentsGetMomentsUserStore)
 
-local function _(List, AssetId)
+local function findByAssetId(List, AssetId)
 	if List == nil then
 		return nil
 	end
-	for _, value in List do
-		if value.assetId == AssetId then
-			return value
+	for _, Value in List do
+		if Value.assetId == AssetId then
+			return Value
 		end
 	end
 	return nil
@@ -17,18 +20,18 @@ end
 
 return function(AssetId, p1)
 	-- upvalues: MomentsGetMomentsUserStoreModule (copy), Players (copy)
-	local P3 = p1 or {}
-	local MomentsGetMomentsUserStoreModuleResult = if P3.userStore == nil then MomentsGetMomentsUserStoreModule(false) else P3.userStore
-	local Wait: (any) -> () = P3.wait or function(Duration)
+	local p2 = p1 or {}
+	local MomentsGetMomentsUserStoreModuleResult = if p2.userStore == nil then MomentsGetMomentsUserStoreModule(false) else p2.userStore
+	local Wait: (any) -> () = p2.wait or function(Duration)
 		task.wait(Duration)
 	end
 	local LocalUserId = nil
 	
-	if P3.getLocalUserId == nil then
+	if p2.getLocalUserId == nil then
 		local LocalPlayer = Players.LocalPlayer
 		LocalUserId = if LocalPlayer == nil then nil else LocalPlayer.UserId
 	else
-		LocalUserId = P3.getLocalUserId()
+		LocalUserId = p2.getLocalUserId()
 	end
 	if LocalUserId == nil then
 		return nil
@@ -49,9 +52,9 @@ return function(AssetId, p1)
 			else
 				v1 = nil
 				
-				for _, moment in Moments do
-					if moment.assetId == AssetId then
-						v1 = moment
+				for _, Moment in Moments do
+					if Moment.assetId == AssetId then
+						v1 = Moment
 						break
 					end
 				end

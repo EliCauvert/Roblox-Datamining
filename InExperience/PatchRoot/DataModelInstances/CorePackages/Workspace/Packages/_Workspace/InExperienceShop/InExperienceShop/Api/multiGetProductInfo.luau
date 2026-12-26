@@ -1,4 +1,7 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local PromiseModule = require(InExperienceShop.Parent.Promise)
 local GetProductInfoModule = require(script.Parent.getProductInfo)
 local ShopDebugLoggerModule = require(InExperienceShop.Internal.ShopDebugLogger)
@@ -27,8 +30,8 @@ return function(List)
 			local Count = 0
 			local Count1 = 0
 			
-			for _, value in ipairs(List) do
-				if value.ok then
+			for _, Value in ipairs(List) do
+				if Value.ok then
 					Count += 1
 				else
 					Count1 += 1

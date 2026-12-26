@@ -1,7 +1,10 @@
-﻿local EasingModule = require(script.Parent.Easing)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local EasingModule = require(script.Parent.Easing)
 local _ = require(script.Parent.ItemAnchors)
 local ViewportProjectionModule = require(script.Parent.ViewportProjection)
-local ItemVisibilityModule = {
+local Module = {
 	anchorPosition = function(p1)
 		return p1.part.CFrame:PointToWorldSpace(p1.offset)
 	end,
@@ -9,28 +12,34 @@ local ItemVisibilityModule = {
 		-- upvalues: EasingModule (copy)
 		local Normal = p1.normal
 		
-		return if Normal then EasingModule.smoothstep(math.cos((math.rad(p1.zeroDegrees))), math.cos((math.rad(p1.fullDegrees))), (CF:VectorToWorldSpace(Normal):Dot((Position - AnchorPositionResult).Unit))) * p1.weight else p1.weight
+		if Normal then
+			local DotProduct = CF:VectorToWorldSpace(Normal):Dot((Position - AnchorPositionResult).Unit)
+			
+			return EasingModule.smoothstep(math.cos((math.rad(p1.zeroDegrees))), math.cos((math.rad(p1.fullDegrees))), DotProduct) * p1.weight
+		else
+			return p1.weight
+		end
 	end
 }
 
-function ItemVisibilityModule.evaluate(List, p1, Callback)
-	-- upvalues: ItemVisibilityModule (copy), ViewportProjectionModule (copy)
+function Module.evaluate(List, p1, Callback)
+	-- upvalues: Module (copy), ViewportProjectionModule (copy)
 	local Position = p1.cameraCFrame.Position
 	local List1 = {}
 	
-	for _, value in List do
+	for _, Value in List do
 		local v1 = nil
 		
-		for _, anchor in value.anchors do
-			local AnchorPositionResult = ItemVisibilityModule.anchorPosition(anchor)
-			local FacingWeightResult: number = ItemVisibilityModule.facingWeight(anchor, p1.rootCFrame, Position, AnchorPositionResult)
+		for _, Anchor in Value.anchors do
+			local AnchorPositionResult = Module.anchorPosition(Anchor)
+			local FacingWeightResult: number = Module.facingWeight(Anchor, p1.rootCFrame, Position, AnchorPositionResult)
 			local WorldToViewportResult, WorldToViewportResult2 = ViewportProjectionModule.worldToViewport(p1.cameraCFrame, p1.fieldOfView, p1.viewportSize, AnchorPositionResult)
-			local CallbackResult = FacingWeightResult > 0 and WorldToViewportResult2 > 0 and (ViewportProjectionModule.isInsideViewport(WorldToViewportResult, p1.viewportSize, -4) and Callback(Position, AnchorPositionResult, anchor))
+			local CallbackResult = FacingWeightResult > 0 and WorldToViewportResult2 > 0 and (ViewportProjectionModule.isInsideViewport(WorldToViewportResult, p1.viewportSize, -4) and Callback(Position, AnchorPositionResult, Anchor))
 			local FacingWeightResult1: number = if CallbackResult then FacingWeightResult else 0
 			
 			if v1 == nil or v1.weight < FacingWeightResult1 then
 				v1 = {
-					itemId = value.itemId,
+					itemId = Value.itemId,
 					position = WorldToViewportResult,
 					facing = FacingWeightResult,
 					weight = FacingWeightResult1
@@ -44,29 +53,29 @@ function ItemVisibilityModule.evaluate(List, p1, Callback)
 	return List1
 end
 
-function ItemVisibilityModule.visibleCharacterParams(World, Object)
-	local List = {}
+function Module.visibleCharacterParams(World, Object)
+	local FilterDescendantsInstances = {}
 	
-	for _, child in World:GetChildren() do
-		if child ~= Object then
-			table.insert(List, child)
+	for _, Child in World:GetChildren() do
+		if Child ~= Object then
+			table.insert(FilterDescendantsInstances, Child)
 		end
 	end
 	for _, Part in Object:GetDescendants() do
 		if Part:IsA("BasePart") and Part.Transparency >= 1 then
-			table.insert(List, Part)
+			table.insert(FilterDescendantsInstances, Part)
 		end
 	end
 	local RaycastParams1 = RaycastParams.new()
 	RaycastParams1.FilterType = Enum.RaycastFilterType.Exclude
-	RaycastParams1.FilterDescendantsInstances = List
+	RaycastParams1.FilterDescendantsInstances = FilterDescendantsInstances
 	
 	return RaycastParams1
 end
 
-function ItemVisibilityModule.createRaycastCheck(World, p2)
-	-- upvalues: ItemVisibilityModule (copy)
-	local VisibleCharacterParamsResult = ItemVisibilityModule.visibleCharacterParams(World, p2)
+function Module.createRaycastCheck(World, p2)
+	-- upvalues: Module (copy)
+	local VisibleCharacterParamsResult = Module.visibleCharacterParams(World, p2)
 	
 	return function(Origin, p3, p4): boolean
 		-- upvalues: World (copy), VisibleCharacterParamsResult (copy)
@@ -77,4 +86,4 @@ function ItemVisibilityModule.createRaycastCheck(World, p2)
 	end
 end
 
-return ItemVisibilityModule
+return Module

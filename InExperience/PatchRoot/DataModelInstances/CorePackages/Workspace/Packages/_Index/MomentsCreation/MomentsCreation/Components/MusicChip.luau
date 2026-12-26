@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -34,7 +37,7 @@ return function(p1)
 		MusicTitle = ReactModule.createElement(Text, {
 			tag = "auto-xy text-caption-medium text-align-x-left text-align-y-center text-truncate-split content-action-standard",
 			LayoutOrder = 2,
-			sizeConstraint = { MaxSize = Vector2.new(100, 1e999) },
+			sizeConstraint = { MaxSize = Vector2.new(100, math.huge) },
 			Text = UseMusicInfoModuleResult and UseMusicInfoModuleResult.Title or ""
 		}),
 		RemoveButton = if p1.onRemove then ReactModule.createElement(View, {

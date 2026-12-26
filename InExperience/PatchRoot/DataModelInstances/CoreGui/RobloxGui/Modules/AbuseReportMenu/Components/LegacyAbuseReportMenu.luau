@@ -1,4 +1,7 @@
-﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.2ms ]]
+
+local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local IXPService = game:GetService("IXPService")
@@ -58,10 +61,10 @@ local FFlagAddTakeItDownReportLinkToSurfaces = SharedFlagsModule.FFlagAddTakeItD
 local IsShowSelectInSceneReportMenuModule = require(AbuseReportMenu.Utility.isShowSelectInSceneReportMenu)
 local GetHighlightModeVariantFunction = require(CorePackages.Workspace.Packages.InGameAssetReporting).getHighlightModeVariant
 local SegmentedControl = require(CorePackages.Packages.UIBlox).App.Control.SegmentedControl
-local list = { ReportModes.Classic, ReportModes.SelectInScene }
-local list1 = { ReportTypes.Person, ReportTypes.Experience }
+local List = { ReportModes.Classic, ReportModes.SelectInScene }
+local List1 = { ReportTypes.Person, ReportTypes.Experience }
 
-local function _()
+local function isInSelectInSceneExperiment() --[[ Line: 98 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: IXPService (copy), FStringReportMenuIXPLayer (copy), FStringSelectInSceneIXPField (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: IXPService (upval), FStringReportMenuIXPLayer (upval)
@@ -78,7 +81,7 @@ local function _()
 end
 
 local function v55(p1)
-	-- upvalues: ReactModule (copy), AnalyticsReducerModule (copy), ConstantsModule (copy), list (copy), list1 (copy), CreateCleanupModule (copy), UseReportAnythingWithScreenshotModule (copy), GetMenuItemSizingsModule (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), IsAbuseReportMenuOpenCloseSignalEnabledModule (copy), SafetyService (copy), AnnotationModalModule (copy), ModalBasedSelectorDialogControllerModule (copy), AbuseReportTabClearCapturedScreenshotOnCloseFix (copy), SetTimeoutFunction (copy), ReportAbuseAnalyticsModule (copy), FIntAbuseReportTabClearCapturedScreenshotOnCloseFixDelayModule (copy), Players (copy), IsShowSelectInSceneReportMenuModule (copy), IXPService (copy), FStringReportMenuIXPLayer (copy), FStringSelectInSceneIXPField (copy), FFlagReportFocusNavIEMButtonsModule (copy), GuiService (copy), FFlagIEMTabFocusNav (copy), FFlagHideShortcutsOnReportDropdownModule (copy), ReportAnythingAnalyticsModule (copy), ReportTypes (copy), ReportPersonMenuItemsContainerModule (copy), ReportExperienceMenuItemsContainerModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), IEMReportScrollingFix (copy), SegmentedControl (copy), ReportModes (copy), SelectInSceneReportMenuModule (copy), FFlagHighlightModePreciseSelectionEnabled (copy), GetHighlightModeVariantFunction (copy), ReportTypeSelectorModule (copy), View (copy), Text (copy), IsShowUKOSAIllegalContentReportingLinkFunction (copy), FFlagMigrateAllOsaMessagingToCentralService (copy), IsShowEUDSAIllegalContentReportingLinkFunction (copy), DSAReportLink (copy), OSAReportLink (copy), IsShowGenericIllegalContentReportingLinkFunction (copy), GenericReportLink (copy), FFlagAddTakeItDownReportLinkToSurfaces (copy), GetTakeItDownReportLinkVisibilityFunction (copy), TakeItDownReportLink (copy)
+	-- upvalues: ReactModule (copy), AnalyticsReducerModule (copy), ConstantsModule (copy), List (copy), List1 (copy), CreateCleanupModule (copy), UseReportAnythingWithScreenshotModule (copy), GetMenuItemSizingsModule (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), IsAbuseReportMenuOpenCloseSignalEnabledModule (copy), SafetyService (copy), AnnotationModalModule (copy), ModalBasedSelectorDialogControllerModule (copy), AbuseReportTabClearCapturedScreenshotOnCloseFix (copy), SetTimeoutFunction (copy), ReportAbuseAnalyticsModule (copy), FIntAbuseReportTabClearCapturedScreenshotOnCloseFixDelayModule (copy), Players (copy), IsShowSelectInSceneReportMenuModule (copy), IXPService (copy), FStringReportMenuIXPLayer (copy), FStringSelectInSceneIXPField (copy), FFlagReportFocusNavIEMButtonsModule (copy), GuiService (copy), FFlagIEMTabFocusNav (copy), FFlagHideShortcutsOnReportDropdownModule (copy), ReportAnythingAnalyticsModule (copy), ReportTypes (copy), ReportPersonMenuItemsContainerModule (copy), ReportExperienceMenuItemsContainerModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), IEMReportScrollingFix (copy), SegmentedControl (copy), ReportModes (copy), SelectInSceneReportMenuModule (copy), FFlagHighlightModePreciseSelectionEnabled (copy), GetHighlightModeVariantFunction (copy), ReportTypeSelectorModule (copy), View (copy), Text (copy), IsShowUKOSAIllegalContentReportingLinkFunction (copy), FFlagMigrateAllOsaMessagingToCentralService (copy), IsShowEUDSAIllegalContentReportingLinkFunction (copy), DSAReportLink (copy), OSAReportLink (copy), IsShowGenericIllegalContentReportingLinkFunction (copy), GenericReportLink (copy), FFlagAddTakeItDownReportLinkToSurfaces (copy), GetTakeItDownReportLinkVisibilityFunction (copy), TakeItDownReportLink (copy), isInSelectInSceneExperiment (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(1)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(1)
@@ -92,9 +95,10 @@ local function v55(p1)
 	local UseStateResult9, UseStateResult2_8 = ReactModule.useState({ width = 0, height = 0 })
 	local IsWidthBelow: boolean = UseStateResult9.width < UseStateResult9.height and UseStateResult9.width < 700
 	local UseReducerResult, UseReducerResult2 = ReactModule.useReducer(AnalyticsReducerModule, ConstantsModule.AnalyticsInitialState)
-	local Entry = list[UseStateResult1]
-	local Entry1 = list1[UseStateResult3]
-	local UseReportAnythingWithScreenshotModuleResult, UseReportAnythingWithScreenshotModuleResult2 = UseReportAnythingWithScreenshotModule(UseStateResult, p1.hideReportTab, p1.showReportTab, (ReactModule.useCallback(CreateCleanupModule(UseReducerResult, UseReducerResult2, UseStateResult2_3, Entry1), { UseReducerResult, UseStateResult3 })))
+	local Item = List[UseStateResult1]
+	local Item1 = List1[UseStateResult3]
+	local UseResult = ReactModule.useCallback(CreateCleanupModule(UseReducerResult, UseReducerResult2, UseStateResult2_3, Item1), { UseReducerResult, UseStateResult3 })
+	local UseReportAnythingWithScreenshotModuleResult, UseReportAnythingWithScreenshotModuleResult2 = UseReportAnythingWithScreenshotModule(UseStateResult, p1.hideReportTab, p1.showReportTab, UseResult)
 	local MenuItemSizingsModule = GetMenuItemSizingsModule()
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction(ConstantsModule.localizationKeys)
@@ -133,8 +137,6 @@ local function v55(p1)
 					-- upvalues: ReportAbuseAnalyticsModule (upval), UseReportAnythingWithScreenshotModuleResult2 (upval), ConstantsModule (upval)
 					if ReportAbuseAnalyticsModule:getAbuseReportSessionEntryPoint() == "" then
 						UseReportAnythingWithScreenshotModuleResult2({ type = ConstantsModule.ReportAnythingActions.ClearAll })
-						
-						return
 					end
 				end, FIntAbuseReportTabClearCapturedScreenshotOnCloseFixDelayModule)
 				
@@ -157,15 +159,13 @@ local function v55(p1)
 		if #Players:GetPlayers() <= 1 then
 			UseStateResult2_5(true)
 			UseStateResult2_2(2)
-			
-			return
 		else
 			UseStateResult2_2(1)
 			UseStateResult2_5(false)
 		end
 	end, { UseStateResult })
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult (copy), UseReducerResult2 (copy), ConstantsModule (upval), ReportAbuseAnalyticsModule (upval), IsShowSelectInSceneReportMenuModule (upval), IXPService (upval), FStringReportMenuIXPLayer (upval), FStringSelectInSceneIXPField (upval), UseStateResult2_6 (copy), UseStateResult2_8 (copy)
+		-- upvalues: UseStateResult (copy), UseReducerResult2 (copy), ConstantsModule (upval), ReportAbuseAnalyticsModule (upval), IsShowSelectInSceneReportMenuModule (upval), IXPService (upval), FStringReportMenuIXPLayer (upval), FStringSelectInSceneIXPField (upval), UseStateResult2_6 (copy), UseStateResult2_8 (copy), isInSelectInSceneExperiment (upval)
 		if UseStateResult then
 			UseReducerResult2({
 				type = ConstantsModule.AnalyticsActions.SetMenuOpenedTimestamp,
@@ -174,19 +174,8 @@ local function v55(p1)
 			ReportAbuseAnalyticsModule:startAbuseReportSession("ReportPage")
 			
 			if IsShowSelectInSceneReportMenuModule(UseReducerResult2) then
-				local Success, Result = pcall(function()
-					-- upvalues: IXPService (upval), FStringReportMenuIXPLayer (upval)
-					return IXPService:GetUserLayerVariables(FStringReportMenuIXPLayer)
-				end)
-				local v1 = nil
-				
-				if Success and Result and Result[FStringSelectInSceneIXPField] ~= nil then
-					IXPService:LogUserLayerExposure(FStringReportMenuIXPLayer)
-					v1 = Result[FStringSelectInSceneIXPField]
-				else
-					v1 = false
-				end
-				if v1 then
+				local IsInSelectInSceneExperiment = isInSelectInSceneExperiment()
+				if IsInSelectInSceneExperiment then
 					UseStateResult2_6(true)
 				end
 			end
@@ -208,7 +197,7 @@ local function v55(p1)
 		ReactModule.useEffect(function()
 			-- upvalues: UseStateResult (copy), p1 (copy), GuiService (upval), UseStateResult2_7 (copy)
 			if not UseStateResult then return end
-			local function _()
+			local function isMenuSelected() --[[ Line: 252 | Recovered 2 calls inlined by the compiler ]]
 				-- upvalues: p1 (upval), GuiService (upval)
 				local GetSettingsHubRefFunction = p1.getSettingsHubRef
 				local SettingsHubRef = GetSettingsHubRefFunction and GetSettingsHubRefFunction()
@@ -217,16 +206,13 @@ local function v55(p1)
 				return GuiService.SelectedCoreObject ~= nil and (MenuContainer ~= nil and GuiService.SelectedCoreObject:IsDescendantOf(MenuContainer))
 			end
 			
-			local GetSettingsHubRefFunction = p1.getSettingsHubRef
-			local SettingsHubRef = GetSettingsHubRefFunction and GetSettingsHubRefFunction()
-			local MenuContainer = SettingsHubRef and SettingsHubRef.MenuContainer
-			UseStateResult2_7(not (GuiService.SelectedCoreObject ~= nil and (MenuContainer ~= nil and GuiService.SelectedCoreObject:IsDescendantOf(MenuContainer))))
+			
+			
+			
+			UseStateResult2_7(not isMenuSelected())
 			local Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
-				-- upvalues: UseStateResult2_7 (upval), p1 (upval), GuiService (upval)
-				local GetSettingsHubRefFunction = p1.getSettingsHubRef
-				local SettingsHubRef = GetSettingsHubRefFunction and GetSettingsHubRefFunction()
-				local MenuContainer = SettingsHubRef and SettingsHubRef.MenuContainer
-				UseStateResult2_7(not (GuiService.SelectedCoreObject ~= nil and (MenuContainer ~= nil and GuiService.SelectedCoreObject:IsDescendantOf(MenuContainer))))
+				-- upvalues: UseStateResult2_7 (upval), p1 (upval), GuiService (upval), isMenuSelected (copy)
+				UseStateResult2_7(not isMenuSelected())
 			end)
 			
 			return function()
@@ -276,12 +262,12 @@ local function v55(p1)
 		setLastSelectableObjects = if FFlagReportFocusNavIEMButtonsModule then p1.setLastSelectableObjects else nil
 	}
 	
-	if Entry1 == ReportTypes.Person then
+	if Item1 == ReportTypes.Person then
 		Element = ReactModule.createElement(ReportPersonMenuItemsContainerModule, {
 			utilityProps = UtilityProps,
 			isSmallPortraitViewport = IsWidthBelow
 		})
-	elseif Entry1 == ReportTypes.Experience then
+	elseif Item1 == ReportTypes.Experience then
 		Element = ReactModule.createElement(ReportExperienceMenuItemsContainerModule, {
 			utilityProps = UtilityProps,
 			isSmallPortraitViewport = IsWidthBelow
@@ -345,10 +331,10 @@ local function v55(p1)
 							ref = if FFlagIEMTabFocusNav then UseRefResult else nil
 						})
 					}) else nil,
-					Menu = if Entry == ReportModes.SelectInScene then ReactModule.createElement(SelectInSceneReportMenuModule, {
+					Menu = if Item == ReportModes.SelectInScene then ReactModule.createElement(SelectInSceneReportMenuModule, {
 						hideReportTab = p1.hideReportTab,
 						variant = if FFlagHighlightModePreciseSelectionEnabled then GetHighlightModeVariantFunction() else nil
-					}) elseif Entry == ReportModes.Classic then ReactModule.createElement("Frame", {
+					}) elseif Item == ReportModes.Classic then ReactModule.createElement("Frame", {
 						BackgroundTransparency = 1,
 						LayoutOrder = 1,
 						AutomaticSize = Enum.AutomaticSize.Y,
@@ -362,30 +348,30 @@ local function v55(p1)
 						ReportTypeSelector = ReactModule.createElement(ReportTypeSelectorModule, {
 							layoutOrder = 0,
 							label = UseLocalizationResult.ReportType,
-							abuseType = UseLocalizationResult[list1[UseStateResult3]],
+							abuseType = UseLocalizationResult[List1[UseStateResult3]],
 							utilityProps = UtilityProps,
 							isSelectionDisabled = UseStateResult6,
 							menuWidth = UseStateResult5,
 							isSmallPortraitViewport = IsWidthBelow,
 							onClickLeft = function()
-								-- upvalues: UseReportAnythingWithScreenshotModuleResult2 (copy), ConstantsModule (upval), UseReducerResult2 (copy), UseStateResult2_2 (copy), UseStateResult3 (copy), list1 (upval)
+								-- upvalues: UseReportAnythingWithScreenshotModuleResult2 (copy), ConstantsModule (upval), UseReducerResult2 (copy), UseStateResult2_2 (copy), UseStateResult3 (copy), List1 (upval)
 								UseReportAnythingWithScreenshotModuleResult2({
 									type = ConstantsModule.ReportAnythingActions.ClearAnnotationFlowProperties
 								})
 								UseReducerResult2({
 									type = ConstantsModule.AnalyticsActions.IncrementExperiencePersonChanged
 								})
-								UseStateResult2_2((UseStateResult3 - 1 - 1) % #list1 + 1)
+								UseStateResult2_2((UseStateResult3 - 1 - 1) % #List1 + 1)
 							end,
 							onClickRight = function()
-								-- upvalues: UseReportAnythingWithScreenshotModuleResult2 (copy), ConstantsModule (upval), UseReducerResult2 (copy), UseStateResult2_2 (copy), UseStateResult3 (copy), list1 (upval)
+								-- upvalues: UseReportAnythingWithScreenshotModuleResult2 (copy), ConstantsModule (upval), UseReducerResult2 (copy), UseStateResult2_2 (copy), UseStateResult3 (copy), List1 (upval)
 								UseReportAnythingWithScreenshotModuleResult2({
 									type = ConstantsModule.ReportAnythingActions.ClearAnnotationFlowProperties
 								})
 								UseReducerResult2({
 									type = ConstantsModule.AnalyticsActions.IncrementExperiencePersonChanged
 								})
-								UseStateResult2_2((UseStateResult3 - 1 + 1) % #list1 + 1)
+								UseStateResult2_2((UseStateResult3 - 1 + 1) % #List1 + 1)
 							end
 						}),
 						MenuItemsContainer = ReactModule.createElement("Frame", {

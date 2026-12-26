@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 20.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ModelUtilsModule = require(script.Parent.Parent.Utils.ModelUtils)
 local UserInputService = game:GetService("UserInputService")
 local FaceAnimatorService = game:FindService("FaceAnimatorService")
@@ -12,11 +15,11 @@ local DebugSelfViewPerfBenchmark = game:DefineFastFlag("DebugSelfViewPerfBenchma
 local GetFFlagSelfViewVisibilityFixFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagSelfViewVisibilityFix
 local RunService = game:GetService("RunService")
 local Y = 1.31
-local Total = 0
+local A = 0
 local Connection = nil
 local CharacterAddedConnection = nil
 local StoppedConnections = {}
-local t = {}
+local T = {}
 local Animator = nil
 local AnimationTracks = {}
 local AnimationTracks1 = {}
@@ -24,7 +27,7 @@ local Color = nil
 local Size = nil
 local Viewport = nil
 local Camera = nil
-local VectorDelta: vector = vector.create(1.1720999479293823, 1.1811000108718872, 1.1577999591827393)
+local VectorDelta: vector = Vector3.new(1.1720999479293823, 1.1811000108718872, 1.1577999591827393)
 local Object = nil
 local Copy = nil
 local Head = nil
@@ -36,8 +39,8 @@ local v1 = nil
 local Object2 = nil
 local Flag = false
 local Count = 0
-local Player = {}
-local config = {
+local StateChangedConnections = {}
+local Config = {
 	AnimationPlayed = "AnimationPlayed",
 	AnimationPlayedCoreScript = "AnimationPlayedCoreScript",
 	DescendantAdded = "DescendantAdded",
@@ -58,13 +61,11 @@ local LocalPlayer = Players.LocalPlayer
 local Flag1 = false
 
 function setCloneDirty(p1)
-	-- upvalues: Total (ref)
+	-- upvalues: A (ref)
 	if p1 then
-		Total = 0.35
-		
-		return
+		A = 0.35
 	else
-		Total = 0
+		A = 0
 	end
 end
 
@@ -79,11 +80,11 @@ function createCloneAnchor()
 	Object = WorldModel
 end
 
-local function _(Key)
-	-- upvalues: Player (copy)
-	if Player[Key] then
-		Player[Key]:Disconnect()
-		Player[Key] = nil
+local function clearObserver(Key) --[[ Line: 112 | Recovered 19 calls inlined by the compiler ]]
+	-- upvalues: StateChangedConnections (copy)
+	if StateChangedConnections[Key] then
+		StateChangedConnections[Key]:Disconnect()
+		StateChangedConnections[Key] = nil
 	end
 end
 
@@ -108,20 +109,13 @@ function clearCloneCharacter()
 end
 
 local function clearClone()
-	-- upvalues: Player (copy), AnimationTracks (ref), StreamAnimationV2 (ref), Animator (ref)
+	-- upvalues: StateChangedConnections (copy), AnimationTracks (ref), StreamAnimationV2 (ref), Animator (ref), clearObserver (copy)
 	stopRenderStepped()
-	
-	if Player.AnimationPlayed then
-		Player.AnimationPlayed:Disconnect()
-		Player.AnimationPlayed = nil
-	end
-	if Player.AnimationPlayedCoreScript then
-		Player.AnimationPlayedCoreScript:Disconnect()
-		Player.AnimationPlayedCoreScript = nil
-	end
-	for _, animationTrack in AnimationTracks do
-		if animationTrack then
-			animationTrack:Stop(0)
+	clearObserver("AnimationPlayed")
+	clearObserver("AnimationPlayedCoreScript")
+	for _, AnimationTrack in AnimationTracks do
+		if AnimationTrack then
+			AnimationTrack:Stop(0)
 		end
 	end
 	if StreamAnimationV2 then
@@ -165,17 +159,17 @@ local function syncTrack(Animator, Key)
 	end
 end
 
-local function updateClone(Player1: Player)
-	-- upvalues: clearClone (copy), ModelUtilsModule (copy), Copy (ref), t (copy), Object (ref), Camera (ref), CFrameUtility (copy), CharacterUtility (copy), VectorDelta (ref), Y (ref), Copy1 (ref), Neck (ref), _CFrame (ref), Animator (ref), SelfViewRestorePoseSynchronization (copy), TrackerStreamAnimation (ref), syncTrack (copy), Player (copy)
+local function updateClone(Player: Player)
+	-- upvalues: clearClone (copy), ModelUtilsModule (copy), Copy (ref), T (copy), Object (ref), Camera (ref), CFrameUtility (copy), CharacterUtility (copy), VectorDelta (ref), Y (ref), Copy1 (ref), Neck (ref), _CFrame (ref), Animator (ref), SelfViewRestorePoseSynchronization (copy), TrackerStreamAnimation (ref), syncTrack (copy), StateChangedConnections (copy)
 	clearClone()
 	
-	if not Player1 then return end
-	assert(Player1 ~= nil)
-	startRenderStepped(Player1)
-	local _ = Player1.Character
+	if not Player then return end
+	assert(Player ~= nil)
+	startRenderStepped(Player)
+	local _ = Player.Character
 	
-	if not Player1 or not Player1.Character then return end
-	local Character = Player1.Character
+	if not Player or not Player.Character then return end
+	local Character = Player.Character
 	
 	if not Character then return end
 	assert(Character ~= nil)
@@ -191,7 +185,7 @@ local function updateClone(Player1: Player)
 	if Copy == nil then return end
 	assert(Copy ~= nil)
 	ModelUtilsModule.resetPartOrientation(Copy)
-	ModelUtilsModule.updateTransparency(Copy, t)
+	ModelUtilsModule.updateTransparency(Copy, T)
 	ModelUtilsModule.removeTags(Copy)
 	Copy.Name = "SelfAvatar"
 	ModelUtilsModule.removeScripts(Copy)
@@ -201,7 +195,7 @@ local function updateClone(Player1: Player)
 	local HumanoidRootPart = Copy:FindFirstChild("HumanoidRootPart")
 	
 	if HumanoidRootPart then
-		HumanoidRootPart.CFrame = CFrame.new(vector.create(0, 0, 0))
+		HumanoidRootPart.CFrame = CFrame.new(Vector3.new(0, 0, 0))
 		assert(Camera ~= nil)
 		
 		if Head then
@@ -210,15 +204,17 @@ local function updateClone(Player1: Player)
 			if Head1 then
 				assert(Head1 ~= nil)
 				local HeadExtents, HeadExtents2 = CharacterUtility.CalculateHeadExtents(Copy, (CFrameUtility.CalculateTargetCFrame(Head1.CFrame)))
-				VectorDelta = Vector3.new(HeadExtents2.X, HeadExtents2.Y, HeadExtents2.Z) - Vector3.new(HeadExtents.X, HeadExtents.Y, HeadExtents.Z)
+				local _Vector3 = Vector3.new(HeadExtents.X, HeadExtents.Y, HeadExtents.Z)
+				VectorDelta = Vector3.new(HeadExtents2.X, HeadExtents2.Y, HeadExtents2.Z) - _Vector3
 				assert(VectorDelta ~= nil)
 				Y = Head1.Size.Y
 				local _ = math.min(VectorDelta.X, VectorDelta.Y)
 				local Smallest = math.min(VectorDelta.X, VectorDelta.Z)
 				local Model = Instance.new("Model")
 				Model.Parent = Copy
+				local Head2 = ModelUtilsModule.getHead(Copy)
 				Character.Archivable = true
-				Copy1 = ModelUtilsModule.getHead(Copy):Clone()
+				Copy1 = Head2:Clone()
 				assert(Copy1 ~= nil)
 				Copy1.CanCollide = false
 				Copy1.Parent = Model
@@ -226,14 +222,14 @@ local function updateClone(Player1: Player)
 				_CFrame = Copy1.CFrame
 				Copy1:Destroy()
 				assert(_CFrame ~= nil)
-				Camera.CFrame = CFrame.lookAt(_CFrame.Position + _CFrame.LookVector * (Smallest * 2) + vector.create(0, 0.10499999672174454, -0.25), _CFrame.Position)
+				Camera.CFrame = CFrame.lookAt(_CFrame.Position + _CFrame.LookVector * (Smallest * 2) + Vector3.new(0, 0.10499999672174454, -0.25), _CFrame.Position)
 				Camera.Focus = _CFrame
 				Character.Archivable = Archivable
 				Model:Destroy()
 			end
 		else
-			Camera.CFrame = CFrame.lookAt(HumanoidRootPart.Position + HumanoidRootPart.CFrame.LookVector * 2.5 + vector.create(0, 1.5, 0), HumanoidRootPart.Position)
-			Camera.CFrame = CFrame.new(Camera.CFrame.Position) * CFrame.Angles(-0.0006981317007977319, 3.141592653589793, 0)
+			Camera.CFrame = CFrame.lookAt(HumanoidRootPart.Position + HumanoidRootPart.CFrame.LookVector * 2.5 + Vector3.new(0, 1.5, 0), HumanoidRootPart.Position)
+			Camera.CFrame = CFrame.new(Camera.CFrame.Position) * CFrame.Angles(-0.0006981317007977319, math.pi, 0)
 		end
 	end
 	if Copy == nil then return end
@@ -246,18 +242,19 @@ local function updateClone(Player1: Player)
 	
 	if Animator then
 		if not SelfViewRestorePoseSynchronization then
+			local Tracks = Animator:GetPlayingAnimationTracks()
 			local PlayingAnimationTracksCoreScript = Animator:GetPlayingAnimationTracksCoreScript()
 			
-			for _, playingAnimationTrack in ipairs((Animator:GetPlayingAnimationTracks())) do
-				if playingAnimationTrack ~= nil then
-					playingAnimationTrack:Stop(0)
-					playingAnimationTrack:Destroy()
+			for _, Value in ipairs(Tracks) do
+				if Value ~= nil then
+					Value:Stop(0)
+					Value:Destroy()
 				end
 			end
-			for _, value1 in ipairs(PlayingAnimationTracksCoreScript) do
-				if value1 ~= nil then
-					value1:Stop(0)
-					value1:Destroy()
+			for _, Value in ipairs(PlayingAnimationTracksCoreScript) do
+				if Value ~= nil then
+					Value:Stop(0)
+					Value:Destroy()
 				end
 			end
 			if TrackerStreamAnimation then
@@ -269,22 +266,20 @@ local function updateClone(Player1: Player)
 			if SelfViewRestorePoseSynchronization then
 				Animator:SynchronizeWith(Animator1)
 			else
-				for _, value in ipairs(Animator1:GetPlayingAnimationTracksCoreScript()) do
-					syncTrack(Animator, value)
+				for _, Value1 in ipairs(Animator1:GetPlayingAnimationTracksCoreScript()) do
+					syncTrack(Animator, Value1)
 				end
-				Player.AnimationPlayedCoreScript = Animator1.AnimationPlayedCoreScript:Connect(function(AnimationTrack)
+				StateChangedConnections.AnimationPlayedCoreScript = Animator1.AnimationPlayedCoreScript:Connect(function(AnimationTrack)
 					-- upvalues: syncTrack (upval), Animator (upval)
 					syncTrack(Animator, AnimationTrack)
 				end)
 			end
 			setCloneDirty(false)
-			
-			return
 		end
 	end
 end
 
-local _ = function(p1, p2)
+local function hasProperty(p1, p2)
 	local _ = p1[p2]
 end
 
@@ -308,11 +303,11 @@ function updateCachedHeadColor(p1)
 	end
 end
 
-local _ = function(Humanoid)
-	-- upvalues: Player (copy)
+local function addHumanoidStateChangedObserver(Humanoid)
+	-- upvalues: StateChangedConnections (copy)
 	if not Humanoid then return end
-	if not Player.HumanoidStateChanged then
-		Player.HumanoidStateChanged = Humanoid.StateChanged:Connect(function(OldState, NewState)
+	if not StateChangedConnections.HumanoidStateChanged then
+		StateChangedConnections.HumanoidStateChanged = Humanoid.StateChanged:Connect(function(OldState, NewState)
 			if OldState == Enum.HumanoidStateType.PlatformStanding and NewState == Enum.HumanoidStateType.Running then
 				setCloneDirty(true)
 			end
@@ -323,42 +318,29 @@ local _ = function(Humanoid)
 	end
 end
 
-local _ = function(FaceControls)
-	-- upvalues: Player (copy)
-	if not Player.FaceControlsChanged then
-		Player.FaceControlsChanged = FaceControls.InternalFacsOverrideChanged:Connect(function()
+local function addFaceControlsObserver(FaceControls)
+	-- upvalues: StateChangedConnections (copy)
+	if not StateChangedConnections.FaceControlsChanged then
+		StateChangedConnections.FaceControlsChanged = FaceControls.InternalFacsOverrideChanged:Connect(function()
 			setCloneDirty(true)
 		end)
 	end
 end
 
 local function characterAdded(Character)
-	-- upvalues: Viewport (ref), Object1 (ref), Head (ref), ModelUtilsModule (copy), Player (copy), config (copy), Flag (ref)
+	-- upvalues: Viewport (ref), Object1 (ref), Head (ref), ModelUtilsModule (copy), StateChangedConnections (copy), Config (copy), Flag (ref), clearObserver (copy)
 	if Viewport == nil or Object1 == nil then return end
 	if not Character then return end
 	Head = ModelUtilsModule.getHead(Character)
 	updateCachedHeadColor(Head)
-	
-	if Player.DescendantAdded then
-		Player.DescendantAdded:Disconnect()
-		Player.DescendantAdded = nil
-	end
-	if Player.DescendantRemoving then
-		Player.DescendantRemoving:Disconnect()
-		Player.DescendantRemoving = nil
-	end
-	if Player.HeadSize then
-		Player.HeadSize:Disconnect()
-		Player.HeadSize = nil
-	end
-	if Player.Color then
-		Player.Color:Disconnect()
-		Player.Color = nil
-	end
+	clearObserver("DescendantAdded")
+	clearObserver("DescendantRemoving")
+	clearObserver("HeadSize")
+	clearObserver("Color")
 	local Humanoid = Character:FindFirstChildWhichIsA("Humanoid")
 	
-	if Humanoid and Humanoid and not Player[config.HumanoidStateChanged] then
-		Player[config.HumanoidStateChanged] = Humanoid.StateChanged:Connect(function(OldState, NewState)
+	if Humanoid and Humanoid and not StateChangedConnections[Config.HumanoidStateChanged] then
+		StateChangedConnections[Config.HumanoidStateChanged] = Humanoid.StateChanged:Connect(function(OldState, NewState)
 			if OldState == Enum.HumanoidStateType.PlatformStanding and NewState == Enum.HumanoidStateType.Running then
 				setCloneDirty(true)
 			end
@@ -369,20 +351,20 @@ local function characterAdded(Character)
 	end
 	local FaceControls = Character:FindFirstChildWhichIsA("FaceControls", true)
 	
-	if FaceControls and not Player[config.FaceControlsChanged] then
-		Player[config.FaceControlsChanged] = FaceControls.InternalFacsOverrideChanged:Connect(function()
+	if FaceControls and not StateChangedConnections[Config.FaceControlsChanged] then
+		StateChangedConnections[Config.FaceControlsChanged] = FaceControls.InternalFacsOverrideChanged:Connect(function()
 			setCloneDirty(true)
 		end)
 	end
-	Player.DescendantAdded = Character.DescendantAdded:Connect(function(Descendant: Humanoid)
-		-- upvalues: Viewport (upval), Object1 (upval), Head (upval), ModelUtilsModule (upval), Character (copy), Player (upval), config (upval)
+	StateChangedConnections.DescendantAdded = Character.DescendantAdded:Connect(function(Descendant: Humanoid)
+		-- upvalues: Viewport (upval), Object1 (upval), Head (upval), ModelUtilsModule (upval), Character (copy), StateChangedConnections (upval), Config (upval)
 		if Viewport == nil or Object1 == nil then return end
 		if Descendant.Name == "Head" then
 			Head = ModelUtilsModule.getHead(Character)
 			updateCachedHeadColor(Head)
 		end
-		if Descendant:IsA("Humanoid") and Descendant and not Player[config.HumanoidStateChanged] then
-			Player[config.HumanoidStateChanged] = Descendant.StateChanged:Connect(function(OldState, NewState)
+		if Descendant:IsA("Humanoid") and Descendant and not StateChangedConnections[Config.HumanoidStateChanged] then
+			StateChangedConnections[Config.HumanoidStateChanged] = Descendant.StateChanged:Connect(function(OldState, NewState)
 				if OldState == Enum.HumanoidStateType.PlatformStanding and NewState == Enum.HumanoidStateType.Running then
 					setCloneDirty(true)
 				end
@@ -391,8 +373,8 @@ local function characterAdded(Character)
 				end
 			end)
 		end
-		if Descendant:IsA("FaceControls") and not Player[config.FaceControlsChanged] then
-			Player[config.FaceControlsChanged] = Descendant.InternalFacsOverrideChanged:Connect(function()
+		if Descendant:IsA("FaceControls") and not StateChangedConnections[Config.FaceControlsChanged] then
+			StateChangedConnections[Config.FaceControlsChanged] = Descendant.InternalFacsOverrideChanged:Connect(function()
 				setCloneDirty(true)
 			end)
 		end
@@ -400,7 +382,7 @@ local function characterAdded(Character)
 			setCloneDirty(true)
 		end
 	end)
-	Player.DescendantRemoving = Character.DescendantRemoving:Connect(function(Descendant)
+	StateChangedConnections.DescendantRemoving = Character.DescendantRemoving:Connect(function(Descendant)
 		-- upvalues: Viewport (upval), Object1 (upval), ModelUtilsModule (upval)
 		if Viewport == nil or Object1 == nil then return end
 		if Descendant and (Descendant:IsA("MeshPart") or Descendant:IsA("Accessory")) then
@@ -426,7 +408,7 @@ local function createViewport()
 	Viewport.Parent = Object1
 	Viewport.Ambient = Color3.new(0.7529411765, 0.7098039216, 0.7137254902)
 	Viewport.LightColor = Color3.new(1, 0.9960784314, 0.9960784314)
-	Viewport.LightDirection = vector.create(9.5, -12, 7.5)
+	Viewport.LightDirection = Vector3.new(9.5, -12, 7.5)
 	Viewport.IsMirrored = true
 	local _ = Instance.new("UICorner")
 	Instance.new("UICorner").Parent = Viewport
@@ -442,35 +424,28 @@ local function createViewport()
 	Camera.Parent = Viewport
 end
 
-function ReInit(Player1: Player)
-	-- upvalues: GetFFlagSelfViewVisibilityFixFunction (copy), Object2 (ref), Flag1 (ref), Head (ref), ModelUtilsModule (copy), Player (copy), clearClone (copy), createViewport (copy)
-	assert(Player1.Character ~= nil)
+function ReInit(Player: Player)
+	-- upvalues: GetFFlagSelfViewVisibilityFixFunction (copy), Object2 (ref), Flag1 (ref), Head (ref), ModelUtilsModule (copy), StateChangedConnections (copy), clearClone (copy), createViewport (copy), clearObserver (copy)
+	assert(Player.Character ~= nil)
 	
 	if GetFFlagSelfViewVisibilityFixFunction() and Object2 and not Object2.Visible then
 		Flag1 = false
 		
 		return
 	end
-	Head = ModelUtilsModule.getHead(Player1.Character)
+	Head = ModelUtilsModule.getHead(Player.Character)
 	updateCachedHeadColor(Head)
 	setCloneDirty(false)
-	
-	if Player.CharacterAdded then
-		Player.CharacterAdded:Disconnect()
-		Player.CharacterAdded = nil
-	end
-	if Player.CharacterRemoving then
-		Player.CharacterRemoving:Disconnect()
-		Player.CharacterRemoving = nil
-	end
+	clearObserver("CharacterAdded")
+	clearObserver("CharacterRemoving")
 	clearClone()
 	createViewport()
-	playerAdded(Player1)
-	startRenderStepped(Player1)
+	playerAdded(Player)
+	startRenderStepped(Player)
 end
 
 local function onCharacterAdded(Character)
-	-- upvalues: CharacterAddedConnection (ref), Flag (ref), characterAdded (copy), LocalPlayer (copy), Player (copy), config (copy)
+	-- upvalues: CharacterAddedConnection (ref), Flag (ref), characterAdded (copy), LocalPlayer (copy), StateChangedConnections (copy), Config (copy), clearObserver (copy)
 	if CharacterAddedConnection then
 		CharacterAddedConnection:Disconnect()
 	end
@@ -479,28 +454,22 @@ local function onCharacterAdded(Character)
 	else
 		characterAdded(Character)
 	end
-	if Player.HumanoidStateChanged then
-		Player.HumanoidStateChanged:Disconnect()
-		Player.HumanoidStateChanged = nil
-	end
+	clearObserver("HumanoidStateChanged")
 	local Humanoid = Character:FindFirstChildWhichIsA("Humanoid")
 	
-	if Humanoid then
-		if not Humanoid then return end
-		if not Player[config.HumanoidStateChanged] then
-			Player[config.HumanoidStateChanged] = Humanoid.StateChanged:Connect(function(OldState, NewState)
-				if OldState == Enum.HumanoidStateType.PlatformStanding and NewState == Enum.HumanoidStateType.Running then
-					setCloneDirty(true)
-				end
-				if NewState == Enum.HumanoidStateType.GettingUp then
-					setCloneDirty(true)
-				end
-			end)
-		end
+	if Humanoid and not StateChangedConnections[Config.HumanoidStateChanged] then
+		StateChangedConnections[Config.HumanoidStateChanged] = Humanoid.StateChanged:Connect(function(OldState, NewState)
+			if OldState == Enum.HumanoidStateType.PlatformStanding and NewState == Enum.HumanoidStateType.Running then
+				setCloneDirty(true)
+			end
+			if NewState == Enum.HumanoidStateType.GettingUp then
+				setCloneDirty(true)
+			end
+		end)
 	end
 end
 
-local _ = function(AncestorName)
+local function FindInParents(AncestorName)
 	-- upvalues: Object1 (ref)
 	if not AncestorName then
 		return nil
@@ -530,58 +499,36 @@ local function onOuterContainerVisibilityChanged()
 			Flag1 = false
 		elseif Flag then
 			Flag1 = true
-			
-			return
 		else
 			return
 		end
 	end
 end
 
-function playerAdded(Player1: Player)
-	-- upvalues: LocalPlayer (copy), CharacterAddedConnection (ref), Player (copy), onCharacterAdded (copy), characterAdded (copy), clearClone (copy)
-	if Player1 ~= nil and Player1 == LocalPlayer then
+function playerAdded(Player: Player)
+	-- upvalues: LocalPlayer (copy), CharacterAddedConnection (ref), StateChangedConnections (copy), onCharacterAdded (copy), characterAdded (copy), clearClone (copy), clearObserver (copy)
+	if Player ~= nil and Player == LocalPlayer then
 		if CharacterAddedConnection ~= nil then
 			CharacterAddedConnection:Disconnect()
 			CharacterAddedConnection = nil
-			
-			if Player.CharacterAdded then
-				Player.CharacterAdded:Disconnect()
-				Player.CharacterAdded = nil
-			end
+			clearObserver("CharacterAdded")
 		end
-		local _ = Player1.Character
-		local Character = Player1.Character
-		CharacterAddedConnection = Player1.CharacterAdded:Connect(onCharacterAdded)
+		local _ = Player.Character
+		local Character = Player.Character
+		CharacterAddedConnection = Player.CharacterAdded:Connect(onCharacterAdded)
 		
 		if Character then
 			characterAdded(Character)
 		end
-		Player.CharacterAdded = Player1.CharacterAdded:Connect(characterAdded)
-		Player.CharacterRemoving = Player1.CharacterRemoving:Connect(function()
-			-- upvalues: Player (upval), clearClone (upval)
-			if Player.DescendantAdded then
-				Player.DescendantAdded:Disconnect()
-				Player.DescendantAdded = nil
-			end
-			if Player.DescendantRemoving then
-				Player.DescendantRemoving:Disconnect()
-				Player.DescendantRemoving = nil
-			end
-			if Player.HeadSize then
-				Player.HeadSize:Disconnect()
-				Player.HeadSize = nil
-			end
-			if Player.Color then
-				Player.Color:Disconnect()
-				Player.Color = nil
-			end
+		StateChangedConnections.CharacterAdded = Player.CharacterAdded:Connect(characterAdded)
+		StateChangedConnections.CharacterRemoving = Player.CharacterRemoving:Connect(function()
+			-- upvalues: StateChangedConnections (upval), clearClone (upval), clearObserver (upval)
+			clearObserver("DescendantAdded")
+			clearObserver("DescendantRemoving")
+			clearObserver("HeadSize")
+			clearObserver("Color")
 			clearClone()
-			
-			if Player.CharacterRemoving then
-				Player.CharacterRemoving:Disconnect()
-				Player.CharacterRemoving = nil
-			end
+			clearObserver("CharacterRemoving")
 		end)
 	end
 end
@@ -622,22 +569,21 @@ function updateClonePartsColor(p1)
 end
 
 function startRenderStepped(Player)
-	-- upvalues: DebugSelfViewPerfBenchmark (copy), RunService (copy), Connection (ref), GetFFlagSelfViewVisibilityFixFunction (copy), Copy (ref), Object2 (ref), Flag1 (ref), Animator (ref), LocalPlayer (copy), Head (ref), ModelUtilsModule (copy), AnimationTracks1 (ref), AnimationTracks (ref), UserInputService (copy), Count (ref), Copy1 (ref), Neck (ref), _CFrame (ref), Camera (ref), VectorDelta (ref), FaceAnimatorService (copy), PlayerViewRemoteEventSupportEngineFeature (copy), Y (ref), Size (ref), Color (ref), Total (ref), updateClone (copy)
+	-- upvalues: DebugSelfViewPerfBenchmark (copy), RunService (copy), Connection (ref), GetFFlagSelfViewVisibilityFixFunction (copy), Copy (ref), Object2 (ref), Flag1 (ref), Animator (ref), LocalPlayer (copy), Head (ref), ModelUtilsModule (copy), AnimationTracks1 (ref), AnimationTracks (ref), UserInputService (copy), Count (ref), Copy1 (ref), Neck (ref), _CFrame (ref), Camera (ref), VectorDelta (ref), FaceAnimatorService (copy), PlayerViewRemoteEventSupportEngineFeature (copy), Y (ref), Size (ref), Color (ref), A (ref), updateClone (copy)
 	stopRenderStepped()
-	Connection = (if DebugSelfViewPerfBenchmark then RunService.Heartbeat else RunService.RenderStepped):Connect(function(Amount: number)
-		-- upvalues: DebugSelfViewPerfBenchmark (upval), GetFFlagSelfViewVisibilityFixFunction (upval), Copy (upval), Object2 (upval), Flag1 (upval), Animator (upval), LocalPlayer (upval), Head (upval), ModelUtilsModule (upval), AnimationTracks1 (upval), AnimationTracks (upval), UserInputService (upval), Count (upval), Copy1 (upval), Neck (upval), _CFrame (upval), Camera (upval), VectorDelta (upval), FaceAnimatorService (upval), PlayerViewRemoteEventSupportEngineFeature (upval), Y (upval), Size (upval), Color (upval), Total (upval), updateClone (upval), Player (copy)
+	Connection = (if DebugSelfViewPerfBenchmark then RunService.Heartbeat else RunService.RenderStepped):Connect(function(B: number)
+		-- upvalues: DebugSelfViewPerfBenchmark (upval), GetFFlagSelfViewVisibilityFixFunction (upval), Copy (upval), Object2 (upval), Flag1 (upval), Animator (upval), LocalPlayer (upval), Head (upval), ModelUtilsModule (upval), AnimationTracks1 (upval), AnimationTracks (upval), UserInputService (upval), Count (upval), Copy1 (upval), Neck (upval), _CFrame (upval), Camera (upval), VectorDelta (upval), FaceAnimatorService (upval), PlayerViewRemoteEventSupportEngineFeature (upval), Y (upval), Size (upval), Color (upval), A (upval), updateClone (upval), Player (copy)
 		if DebugSelfViewPerfBenchmark then
 			debug.profilebegin("faceclone")
 		end
 		if GetFFlagSelfViewVisibilityFixFunction() and Copy and Object2 and not Flag1 then
 			if Animator ~= nil then
-				for _, playingAnimationTrack in pairs((Animator:GetPlayingAnimationTracks())) do
-					if playingAnimationTrack ~= nil then
-						playingAnimationTrack:Stop(0)
+				for _, PlayingAnimationTrack in pairs((Animator:GetPlayingAnimationTracks())) do
+					if PlayingAnimationTrack ~= nil then
+						PlayingAnimationTrack:Stop(0)
 					end
 				end
 			end
-			return
 		else
 			if LocalPlayer then
 				local Character = LocalPlayer.Character
@@ -654,18 +600,18 @@ function startRenderStepped(Player)
 					if Animator ~= nil and Animator1 ~= nil then
 						assert(Animator ~= nil)
 						
-						for _, playingAnimationTrack1 in pairs((Animator:GetPlayingAnimationTracks())) do
-							if playingAnimationTrack1 ~= nil then
-								playingAnimationTrack1:Stop(0)
+						for _, PlayingAnimationTrack in pairs((Animator:GetPlayingAnimationTracks())) do
+							if PlayingAnimationTrack ~= nil then
+								PlayingAnimationTrack:Stop(0)
 							end
 						end
 						AnimationTracks1 = {}
 						
-						for _, playingAnimationTrack2 in ipairs((Animator1:GetPlayingAnimationTracks())) do
-							local Animation = playingAnimationTrack2.Animation
+						for _, PlayingAnimationTrack in ipairs((Animator1:GetPlayingAnimationTracks())) do
+							local Animation = PlayingAnimationTrack.Animation
 							
 							if Animation and Animation:IsA("Animation") and Animation.AnimationId ~= "" then
-								AnimationTracks1[Animation.AnimationId] = playingAnimationTrack2
+								AnimationTracks1[Animation.AnimationId] = PlayingAnimationTrack
 								
 								if not AnimationTracks[Animation.AnimationId] then
 									AnimationTracks[Animation.AnimationId] = Animator:LoadAnimation(Animation)
@@ -673,32 +619,32 @@ function startRenderStepped(Player)
 								local AnimationTrack = AnimationTracks[Animation.AnimationId]
 								assert(AnimationTrack ~= nil)
 								AnimationTrack:Play()
-								AnimationTrack.TimePosition = playingAnimationTrack2.TimePosition
-								AnimationTrack.Priority = playingAnimationTrack2.Priority
-								AnimationTrack:AdjustWeight(playingAnimationTrack2.WeightCurrent, 0.1)
+								AnimationTrack.TimePosition = PlayingAnimationTrack.TimePosition
+								AnimationTrack.Priority = PlayingAnimationTrack.Priority
+								AnimationTrack:AdjustWeight(PlayingAnimationTrack.WeightCurrent, 0.1)
 							end
 						end
-						for animationTrack in AnimationTracks do
-							local AnimationTrack = AnimationTracks[animationTrack]
+						for AnimationTrack1 in AnimationTracks do
+							local AnimationTrack = AnimationTracks[AnimationTrack1]
 							
 							if AnimationTrack then
 								local Animation = AnimationTrack.Animation
 								
 								if Animation and not AnimationTracks1[Animation.AnimationId] then
-									local AnimationTrack1 = AnimationTracks[Animation.AnimationId]
+									local AnimationTrack2 = AnimationTracks[Animation.AnimationId]
 									
-									if AnimationTrack1 ~= nil then
-										AnimationTrack1:Stop(0)
+									if AnimationTrack2 ~= nil then
+										AnimationTrack2:Stop(0)
 									end
 									AnimationTracks[Animation.AnimationId] = nil
 								end
 							end
 						end
 						for _, AnimationTrack in ipairs(Animator1:GetPlayingAnimationTracksCoreScript()) do
-							for _, AnimationTrack1 in pairs((Animator:GetPlayingAnimationTracksCoreScript())) do
-								if AnimationTrack1.Animation:IsA("TrackerStreamAnimation") then
-									AnimationTrack1.Priority = AnimationTrack.Priority
-									AnimationTrack1:AdjustWeight(AnimationTrack.WeightCurrent, 0)
+							for _, AnimationTrack2 in pairs((Animator:GetPlayingAnimationTracksCoreScript())) do
+								if AnimationTrack2.Animation:IsA("TrackerStreamAnimation") then
+									AnimationTrack2.Priority = AnimationTrack.Priority
+									AnimationTrack2:AdjustWeight(AnimationTrack.WeightCurrent, 0)
 								end
 							end
 						end
@@ -708,10 +654,10 @@ function startRenderStepped(Player)
 				local Platform = UserInputService:GetPlatform()
 				
 				if (Platform == Enum.Platform.IOS or Platform == Enum.Platform.Android) and Animator ~= nil then
-					for _, value in pairs((Animator:GetPlayingAnimationTracksCoreScript())) do
-						if value.Animation:IsA("TrackerStreamAnimation") then
+					for _, Value in pairs((Animator:GetPlayingAnimationTracksCoreScript())) do
+						if Value.Animation:IsA("TrackerStreamAnimation") then
 							local _, _
-							_, CF, _ = value:GetTrackerData()
+							_, CF, _ = Value:GetTrackerData()
 						end
 					end
 				end
@@ -800,12 +746,12 @@ function startRenderStepped(Player)
 					end
 				end
 			end
-			if Total > 0 then
-				Total -= Amount
+			if A > 0 then
+				A -= B
 				
-				if Total <= 0 then
+				if A <= 0 then
 					updateClone(Player)
-					Total = 0
+					A = 0
 				end
 			end
 			if DebugSelfViewPerfBenchmark then
@@ -816,7 +762,7 @@ function startRenderStepped(Player)
 end
 
 return function(p2, p3, p4)
-	-- upvalues: Object1 (ref), GetFFlagSelfViewVisibilityFixFunction (copy), v1 (ref), Object2 (ref), onOuterContainerVisibilityChanged (copy), createViewport (copy), Players (copy), LocalPlayer (copy), Player (copy), clearClone (copy)
+	-- upvalues: Object1 (ref), GetFFlagSelfViewVisibilityFixFunction (copy), v1 (ref), Object2 (ref), onOuterContainerVisibilityChanged (copy), createViewport (copy), Players (copy), LocalPlayer (copy), StateChangedConnections (copy), clearClone (copy), clearObserver (copy)
 	if not p3 then return end
 	Object1 = p3
 	if GetFFlagSelfViewVisibilityFixFunction() and p4 then
@@ -844,25 +790,13 @@ return function(p2, p3, p4)
 	createViewport()
 	playerAdded(p2)
 	Players.PlayerAdded:Connect(playerAdded)
-	Players.PlayerRemoving:Connect(function(Player1)
-		-- upvalues: LocalPlayer (upval), Player (upval), clearClone (upval)
-		if Player1 == LocalPlayer then
-			if Player.HumanoidStateChanged then
-				Player.HumanoidStateChanged:Disconnect()
-				Player.HumanoidStateChanged = nil
-			end
-			if Player.CharacterAdded then
-				Player.CharacterAdded:Disconnect()
-				Player.CharacterAdded = nil
-			end
-			if Player.CharacterRemoving then
-				Player.CharacterRemoving:Disconnect()
-				Player.CharacterRemoving = nil
-			end
-			if Player.FaceControlsChanged then
-				Player.FaceControlsChanged:Disconnect()
-				Player.FaceControlsChanged = nil
-			end
+	Players.PlayerRemoving:Connect(function(Player)
+		-- upvalues: LocalPlayer (upval), StateChangedConnections (upval), clearClone (upval), clearObserver (upval)
+		if Player == LocalPlayer then
+			clearObserver("HumanoidStateChanged")
+			clearObserver("CharacterAdded")
+			clearObserver("CharacterRemoving")
+			clearObserver("FaceControlsChanged")
 			clearClone()
 		end
 	end)

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent.Parent
 local ReactModule = require(Parent.Parent.React)
 local PanelContentHeightStoreModule = require(Parent.Common.PanelContentHeightStore)
 
@@ -6,35 +9,29 @@ return function(p1)
 	-- upvalues: ReactModule (copy), PanelContentHeightStoreModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	
-	return ReactModule.useCallback(function(ScrollFrame)
+	return ReactModule.useCallback(function(Object)
 		-- upvalues: UseRefResult (copy), PanelContentHeightStoreModule (upval), p1 (copy)
 		if UseRefResult.current then
 			UseRefResult.current:Disconnect()
 			UseRefResult.current = nil
 		end
-		if ScrollFrame == nil then return end
-		local function report()
-			-- upvalues: ScrollFrame (copy), PanelContentHeightStoreModule (upval), p1 (upval)
-			local UIListLayout = ScrollFrame:FindFirstChildOfClass("UIListLayout")
+		if Object == nil then return end
+		local function report() --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
+			-- upvalues: Object (copy), PanelContentHeightStoreModule (upval), p1 (upval)
+			local UIListLayout = Object:FindFirstChildOfClass("UIListLayout")
 			
 			if UIListLayout then
 				local Y = UIListLayout.AbsoluteContentSize.Y
-				ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, Y)
+				Object.CanvasSize = UDim2.new(0, 0, 0, Y)
 				PanelContentHeightStoreModule.setBodyContentHeight(p1 + Y)
 			end
 		end
 		
-		local UIListLayout = ScrollFrame:FindFirstChildOfClass("UIListLayout")
+		local UIListLayout = Object:FindFirstChildOfClass("UIListLayout")
 		
 		if UIListLayout then
 			UseRefResult.current = UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(report)
 		end
-		local UIListLayout1 = ScrollFrame:FindFirstChildOfClass("UIListLayout")
-		
-		if UIListLayout1 then
-			local Y = UIListLayout1.AbsoluteContentSize.Y
-			ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, Y)
-			PanelContentHeightStoreModule.setBodyContentHeight(p1 + Y)
-		end
+		report()
 	end, { p1 })
 end

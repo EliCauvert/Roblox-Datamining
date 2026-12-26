@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
@@ -8,16 +11,16 @@ local GetFIntUGCValidateTriangleLimitToleranceModule = require(Parent.flags.getF
 
 local function runAccessoryCheck(p1, p2)
 	-- upvalues: ConstantsModule (copy), UGCValidationService (copy), ErrorSourceStringsModule (copy)
-	local MAXHATTRIANGLES = ConstantsModule.MAX_HAT_TRIANGLES
+	local MaxHatTriangles = ConstantsModule.MAX_HAT_TRIANGLES
 	
-	for MeshName, value in p2.renderMeshesData do
-		local EditableMeshTriCount = UGCValidationService:GetEditableMeshTriCount(value.editable)
+	for MeshName, Value in p2.renderMeshesData do
+		local EditableMeshTriCount = UGCValidationService:GetEditableMeshTriCount(Value.editable)
 		
-		if MAXHATTRIANGLES < EditableMeshTriCount then
+		if MaxHatTriangles < EditableMeshTriCount then
 			p1:fail(ErrorSourceStringsModule.Keys.MeshGeometry_TriangleCountExceeded, {
 				meshName = MeshName,
 				triangleCount = tostring(EditableMeshTriCount),
-				maxTriangles = tostring(MAXHATTRIANGLES)
+				maxTriangles = tostring(MaxHatTriangles)
 			})
 		end
 	end
@@ -26,19 +29,19 @@ end
 local function runBodyPartCheck(p3, p4)
 	-- upvalues: ConstantsModule (copy), UGCValidationService (copy), GetFIntUGCValidateTriangleLimitToleranceModule (copy), ErrorSourceStringsModule (copy)
 	local Name = p4.uploadEnum.assetType.Name
-	local ASSETRENDERMESHMAXTRIANGLE = ConstantsModule.ASSET_RENDER_MESH_MAX_TRIANGLES[Name]
+	local AssetRenderMeshMaxTriangle = ConstantsModule.ASSET_RENDER_MESH_MAX_TRIANGLES[Name]
 	
-	if not ASSETRENDERMESHMAXTRIANGLE then return end
+	if not AssetRenderMeshMaxTriangle then return end
 	local NewEditableMeshTriCount = 0
 	
-	for _, value in p4.renderMeshesData do
-		NewEditableMeshTriCount += UGCValidationService:GetEditableMeshTriCount(value.editable)
+	for _, Value in p4.renderMeshesData do
+		NewEditableMeshTriCount += UGCValidationService:GetEditableMeshTriCount(Value.editable)
 	end
-	if ASSETRENDERMESHMAXTRIANGLE + ASSETRENDERMESHMAXTRIANGLE * (GetFIntUGCValidateTriangleLimitToleranceModule() / 100) < NewEditableMeshTriCount then
+	if AssetRenderMeshMaxTriangle + AssetRenderMeshMaxTriangle * (GetFIntUGCValidateTriangleLimitToleranceModule() / 100) < NewEditableMeshTriCount then
 		p3:fail(ErrorSourceStringsModule.Keys.MeshGeometry_TotalTriangleCountExceeded, {
 			triangleCount = tostring(NewEditableMeshTriCount),
 			assetTypeName = Name,
-			maxTriangles = tostring(ASSETRENDERMESHMAXTRIANGLE)
+			maxTriangles = tostring(AssetRenderMeshMaxTriangle)
 		})
 	end
 end
@@ -57,8 +60,6 @@ return {
 		-- upvalues: ValidationEnumsModule (copy), runBodyPartCheck (copy), runAccessoryCheck (copy)
 		if p6.uploadCategory == ValidationEnumsModule.UploadCategory.TORSO_AND_LIMBS or p6.uploadCategory == ValidationEnumsModule.UploadCategory.DYNAMIC_HEAD then
 			runBodyPartCheck(p5, p6)
-			
-			return
 		else
 			runAccessoryCheck(p5, p6)
 		end

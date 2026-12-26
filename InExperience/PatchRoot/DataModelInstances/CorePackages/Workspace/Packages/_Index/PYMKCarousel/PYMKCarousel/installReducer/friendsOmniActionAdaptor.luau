@@ -1,4 +1,7 @@
-﻿local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
 local DependenciesModule = require(PYMKCarousel.dependencies)
 local RoduxFriends = DependenciesModule.RoduxFriends
 local Players = DependenciesModule.Players
@@ -11,18 +14,17 @@ local SocialCommon = DependenciesModule.SocialCommon
 local RecommendationSourceEnum = SocialCommon.Enums.RecommendationSourceEnum
 local ContextualInfoTypes = SocialCommon.Enums.ContextualInfoTypes
 
-local function _(p1): boolean
+local function v12(ContextType): boolean --[[ Line: 16 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: RecommendationContextType (copy)
-	local FromRawValueResult = RecommendationContextType.fromRawValue(p1)
+	local FromRawValueResult = RecommendationContextType.fromRawValue(ContextType)
 	
 	return FromRawValueResult and FromRawValueResult ~= RecommendationContextType.None
 end
 
 local function v13(p1, p2, p3)
-	-- upvalues: RecommendationContextType (copy), ContextualInfoTypes (copy), ConstantsModule (copy)
-	local FromRawValueResult = RecommendationContextType.fromRawValue(p1.contextType)
-	local IsNotFromRawValueResultMatch: boolean = FromRawValueResult and FromRawValueResult ~= RecommendationContextType.None
-	local ContextType = if IsNotFromRawValueResultMatch then p1.contextType else p3.contextType
+	-- upvalues: RecommendationContextType (copy), ContextualInfoTypes (copy), ConstantsModule (copy), v12 (copy)
+	local Enabled: boolean = v12(p1.contextType)
+	local ContextType = if Enabled then p1.contextType else p3.contextType
 	local Number: number = p3.mutualFriendsCount and tonumber(p3.mutualFriendsCount) or 0
 	
 	if ContextType == RecommendationContextType.MutualFriends.rawValue() and Number == 0 then

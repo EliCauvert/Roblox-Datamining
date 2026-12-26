@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local LuaUtils = Parent.luaUtils
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
@@ -46,8 +49,8 @@ local function astFromValue(List, OfType)
 		end
 		local Values = {}
 		
-		for _, value in pairs(List) do
-			local AstFromValueResult = astFromValue(value, OfType1)
+		for _, Value in pairs(List) do
+			local AstFromValueResult = astFromValue(Value, OfType1)
 			
 			if IsNotNillishFunction(AstFromValueResult) then
 				table.insert(Values, AstFromValueResult)
@@ -60,13 +63,13 @@ local function astFromValue(List, OfType)
 		end
 		local Fields = {}
 		
-		for _, value1 in ipairs(OfType:getFields():values()) do
-			local AstFromValueResult = astFromValue(List[value1.name], value1.type)
+		for _, Value1 in ipairs(OfType:getFields():values()) do
+			local AstFromValueResult = astFromValue(List[Value1.name], Value1.type)
 			
 			if IsNotNillishFunction(AstFromValueResult) then
 				table.insert(Fields, {
 					kind = Kind.OBJECT_FIELD,
-					name = { kind = Kind.NAME, value = value1.name },
+					name = { kind = Kind.NAME, value = Value1.name },
 					value = AstFromValueResult
 				})
 			end

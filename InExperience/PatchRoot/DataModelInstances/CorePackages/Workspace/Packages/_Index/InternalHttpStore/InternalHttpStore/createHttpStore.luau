@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local SignalsModule = require(Parent1.Signals)
 local FFlagDisableLegacyReportToDiagModule = require(Parent1.SharedFlags.FFlagDisableLegacyReportToDiag)
@@ -8,15 +11,15 @@ local CreateCancelRequestHandlerModule = require(Parent.GlobalHandlers.createCan
 local CreateNetworkStatsHandlerModule = require(Parent.GlobalHandlers.createNetworkStatsHandler)
 local CreateGrafanaLoggingHandlerModule = require(Parent.GlobalHandlers.createGrafanaLoggingHandler)
 local _ = require(Parent.HttpStoreTypes)
-local t = {}
+local T = {}
 
 return function()
-	-- upvalues: t (ref), CreateFetchSignalModule (copy), CreateCancelRequestHandlerModule (copy), FFlagDisableLegacyReportToDiagModule (copy), CreateNetworkStatsHandlerModule (copy), CreateGrafanaLoggingHandlerModule (copy), SignalsModule (copy), HttpSessionTrackerModule (copy)
+	-- upvalues: T (ref), CreateFetchSignalModule (copy), CreateCancelRequestHandlerModule (copy), FFlagDisableLegacyReportToDiagModule (copy), CreateNetworkStatsHandlerModule (copy), CreateGrafanaLoggingHandlerModule (copy), SignalsModule (copy), HttpSessionTrackerModule (copy)
 	return {
 		fetch = function(Key, p1)
-			-- upvalues: t (upval), CreateFetchSignalModule (upval), CreateCancelRequestHandlerModule (upval), FFlagDisableLegacyReportToDiagModule (upval), CreateNetworkStatsHandlerModule (upval), CreateGrafanaLoggingHandlerModule (upval), SignalsModule (upval)
-			if Key and t[Key] then
-				return t[Key].getFetchSignal, t[Key].cancelRequest
+			-- upvalues: T (upval), CreateFetchSignalModule (upval), CreateCancelRequestHandlerModule (upval), FFlagDisableLegacyReportToDiagModule (upval), CreateNetworkStatsHandlerModule (upval), CreateGrafanaLoggingHandlerModule (upval), SignalsModule (upval)
+			if Key and T[Key] then
+				return T[Key].getFetchSignal, T[Key].cancelRequest
 			end
 			local FetchSignalModule, FetchSignalModule2 = CreateFetchSignalModule(p1)
 			local CancelRequestHandlerModule = CreateCancelRequestHandlerModule(FetchSignalModule)
@@ -34,16 +37,16 @@ return function()
 			
 			if Key then
 				local Effect = SignalsModule.createEffect(function(p2)
-					-- upvalues: CancelRequestHandlerModule (ref), t (upval), Key (copy)
+					-- upvalues: CancelRequestHandlerModule (ref), T (upval), Key (copy)
 					local CancelRequestHandlerModuleResult = CancelRequestHandlerModule(p2)
 					
 					if CancelRequestHandlerModuleResult.status == "Success" or CancelRequestHandlerModuleResult.status == "Failed" then
-						t[Key] = nil
+						T[Key] = nil
 					end
 				end)
 				
 				CancelRequest = function()
-					-- upvalues: Effect (copy), NetworkStatsHandlerModule (copy), GrafanaLoggingHandlerModule (copy), FetchSignalModule2 (copy), t (upval), Key (copy)
+					-- upvalues: Effect (copy), NetworkStatsHandlerModule (copy), GrafanaLoggingHandlerModule (copy), FetchSignalModule2 (copy), T (upval), Key (copy)
 					Effect()
 					
 					if NetworkStatsHandlerModule then
@@ -51,10 +54,10 @@ return function()
 					end
 					GrafanaLoggingHandlerModule()
 					FetchSignalModule2()
-					t[Key] = nil
+					T[Key] = nil
 				end
 				
-				t[Key] = {
+				T[Key] = {
 					getFetchSignal = CancelRequestHandlerModule,
 					cancelRequest = CancelRequest
 				}
@@ -62,11 +65,11 @@ return function()
 			return CancelRequestHandlerModule, CancelRequest
 		end,
 		cancelAll = function()
-			-- upvalues: t (upval), HttpSessionTrackerModule (upval)
-			for _, value in t do
-				value.cancelRequest()
+			-- upvalues: T (upval), HttpSessionTrackerModule (upval)
+			for _, Value in T do
+				Value.cancelRequest()
 			end
-			t = {}
+			T = {}
 			HttpSessionTrackerModule.cancelAll()
 		end
 	}

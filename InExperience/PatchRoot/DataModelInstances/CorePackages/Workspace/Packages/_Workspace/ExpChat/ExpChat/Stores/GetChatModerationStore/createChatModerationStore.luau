@@ -1,4 +1,7 @@
-﻿local Chat = game:GetService("Chat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Chat = game:GetService("Chat")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local SignalsModule = require(script:FindFirstAncestor("ExpChat").Parent.Signals)
 local CreateSignalFunction = SignalsModule.createSignal

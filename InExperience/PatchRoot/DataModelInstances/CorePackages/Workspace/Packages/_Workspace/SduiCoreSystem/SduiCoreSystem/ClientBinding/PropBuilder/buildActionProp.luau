@@ -1,4 +1,7 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local _ = require(Parent.Signals)
 local SduiErrorsModule = require(SduiCoreSystem.SduiErrors)
@@ -24,8 +27,9 @@ local function mergeTemplateParamsWithOverrides(Tbl, List)
 		return Tbl
 	end
 	local Copy = if Tbl then table.clone(Tbl) else {}
-	for i, value in List do
-		Copy[i] = value
+	
+	for i, Value in List do
+		Copy[i] = Value
 	end
 	return Copy
 end
@@ -61,7 +65,7 @@ local function buildActionProp(p1, p2, p3, p4, p5, p6)
 					Copy.logger = CreateSduiErrorLoggerModule(Dependencies.logger, p5.errorContext, MapActionTypeToLuaResult)
 					Dependencies = Copy
 				end
-				local config = {
+				local Data = {
 					dependencies = Dependencies,
 					appPage = AppPage,
 					configKey = p5.configKey
@@ -87,7 +91,7 @@ local function buildActionProp(p1, p2, p3, p4, p5, p6)
 					end
 				end
 				local ActionParams = Value and Value.action_params
-				local config1 = {
+				local Data1 = {
 					actionType = MapActionTypeToLuaResult,
 					telemetryHandler = TelemetryHandler,
 					skipUnifiedLogging = SkipUnifiedLogging
@@ -98,17 +102,17 @@ local function buildActionProp(p1, p2, p3, p4, p5, p6)
 					local PropTable, PropTable2 = BuildPropTableFunction(ActionParams, p3, p4, p5, p6)
 					
 					if PropTable2 then
-						for i, value in PropTable2 do
-							PropTable[i] = value(false).data
+						for i, Value1 in PropTable2 do
+							PropTable[i] = Value1(false).data
 						end
 					end
 					v1 = PropTable
 				end
-				config1.actionParams = mergeTemplateParamsWithOverrides(v1, p8)
-				LogActionTelemetryModule(TelemetryHandler, ActionHandlerConfig, config1, p6, config)
+				Data1.actionParams = mergeTemplateParamsWithOverrides(v1, p8)
+				LogActionTelemetryModule(TelemetryHandler, ActionHandlerConfig, Data1, p6, Data)
 				
 				if not ActionHandlerConfig.handler then return end
-				return ActionHandlerConfig.handler(config1, p6, config, p7)
+				return ActionHandlerConfig.handler(Data1, p6, Data, p7)
 			end
 		end)
 		
@@ -124,17 +128,10 @@ local function buildActionProp(p1, p2, p3, p4, p5, p6)
 				})
 			end, PropResultCategory.Failed, Result
 		end
-	elseif p1 ~= "conditional" then
-		local MapActionTypeToLuaResult: (any) -> () = error
-		MapActionTypeToLuaResult(`Could not build prop. Unknown propDefinitionType: {p1}`)
-		
-		return
+	elseif p1 == "conditional" then
+		return SduiPropUtilsModule.generateConditionalPropValue(p2, p3, p5, p6, p4, buildActionProp), PropResultCategory.PropSignal
 	else
-		local MapActionTypeToLuaResult = SduiPropUtilsModule
-		MapActionTypeToLuaResult = MapActionTypeToLuaResult.generateConditionalPropValue
-		MapActionTypeToLuaResult = MapActionTypeToLuaResult(p2, p3, p5, p6, p4, buildActionProp)
-		
-		return MapActionTypeToLuaResult, PropResultCategory.PropSignal
+		error(`Could not build prop. Unknown propDefinitionType: {p1}`)
 	end
 end
 

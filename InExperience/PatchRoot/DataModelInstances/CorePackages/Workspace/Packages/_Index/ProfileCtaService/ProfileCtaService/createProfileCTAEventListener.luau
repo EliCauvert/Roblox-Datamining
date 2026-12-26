@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Players = game:GetService("Players")
 local Parent = script:FindFirstAncestor("ProfileCtaService").Parent
 local NewResult = require(Parent.RealtimeDelivery).RobloxEventReceiver.new((game:GetService("NotificationService")))
 local GetLocalPlayerUserIdFunction = require(Parent.DataHydration).DataHydrationUtils.getLocalPlayerUserId
@@ -19,8 +22,6 @@ return function(Callback)
 		-- upvalues: LocalPlayerUserId (ref), Callback (copy)
 		if p1.EventArgs and p1.EventArgs.UserId1 and p1.EventArgs.UserId2 then
 			Callback(if tostring(LocalPlayerUserId) == tostring(p1.EventArgs.UserId1) then tostring(p1.EventArgs.UserId2) else tostring(p1.EventArgs.UserId1))
-			
-			return
 		end
 	end)
 	local ObserveEventResult1 = NewResult:observeEvent(ConstantsModule.PRESENCE_BULK_NOTIFICATIONS, function(List)

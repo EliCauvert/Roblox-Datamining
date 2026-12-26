@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local RunService = game:GetService("RunService")
 local FoundationModule = require(Parent.Foundation)
@@ -10,12 +13,12 @@ local function toScreenPoint(Input): Vector2
 	return Vector2.new(Input.Position.X, Input.Position.Y)
 end
 
-local function _(Input): boolean
+local function isPress(Input): boolean --[[ Line: 37 | Recovered 2 calls inlined by the compiler ]]
 	return Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.MouseButton1
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FoundationModule (copy), RunService (copy), JoystickMathModule (copy), toScreenPoint (copy)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), RunService (copy), JoystickMathModule (copy), toScreenPoint (copy), isPress (copy)
 	local TouchInput = p1.touchInput
 	local StickRadius = p1.stickRadius
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(Vector2.zero)
@@ -75,33 +78,27 @@ return function(p1)
 		if Current ~= nil and Current.center ~= nil then
 			TouchInput.setMove(JoystickMathModule.getMoveVector(Current.center, p2, StickRadius, 0.15))
 			UseBindingResult2(JoystickMathModule.getKnobOffset(Current.center, p2, StickRadius))
-			
-			return
 		end
 	end
 	
 	local function OnStickInputBegan(Frame: Frame, Input)
-		-- upvalues: p1 (copy), UseRefResult (copy), moveStick (copy), toScreenPoint (upval)
-		if p1.isVisible and UseRefResult.current == nil and (Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.MouseButton1) then
+		-- upvalues: p1 (copy), UseRefResult (copy), moveStick (copy), toScreenPoint (upval), isPress (upval)
+		if p1.isVisible and UseRefResult.current == nil and isPress(Input) then
 			UseRefResult.current = {
 				input = Input,
 				center = Frame.AbsolutePosition + Frame.AbsoluteSize / 2
 			}
 			moveStick(toScreenPoint(Input))
-			
-			return
 		end
 	end
 	
-	local function _(p2)
-		-- upvalues: p1 (copy), UseRefResult1 (copy), TouchInput (copy)
+	local function beginElevate(p2)
+		-- upvalues: p1 (copy), UseRefResult1 (copy), TouchInput (copy), isPress (upval)
 		return function(_, Input)
-			-- upvalues: p1 (upval), UseRefResult1 (upval), TouchInput (upval), p2 (copy)
-			if p1.isVisible and UseRefResult1.current == nil and (Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.MouseButton1) then
+			-- upvalues: p1 (upval), UseRefResult1 (upval), TouchInput (upval), p2 (copy), isPress (upval)
+			if p1.isVisible and UseRefResult1.current == nil and isPress(Input) then
 				UseRefResult1.current = { input = Input }
 				TouchInput.setElevate(p2)
-				
-				return
 			end
 		end
 	end
@@ -111,7 +108,7 @@ return function(p1)
 		if p1.isVisible then
 			local UserInputService = p1.userInputService or game:GetService("UserInputService")
 			
-			local function _(Input): boolean
+			local function isStickMove(Input): boolean --[[ Line: 121 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: UseRefResult (upval)
 				local Current = UseRefResult.current
 				
@@ -119,10 +116,8 @@ return function(p1)
 			end
 			
 			local InputChangedConnection = UserInputService.InputChanged:Connect(function(Input)
-				-- upvalues: UseRefResult (upval), moveStick (upval), toScreenPoint (upval)
-				local Current = UseRefResult.current
-				
-				if Current ~= nil and (Input == Current.input or Current.input.UserInputType == Enum.UserInputType.MouseButton1 and Input.UserInputType == Enum.UserInputType.MouseMovement) then
+				-- upvalues: UseRefResult (upval), moveStick (upval), toScreenPoint (upval), isStickMove (copy)
+				if isStickMove(Input) then
 					moveStick(toScreenPoint(Input))
 				end
 			end)
@@ -162,19 +157,17 @@ return function(p1)
 		UseResult,
 		UseResult1
 	})
-	local v1 = 1
+	local A = 1
 	
 	local function OnRaiseInputBegan(_, Input)
-		-- upvalues: p1 (copy), UseRefResult1 (copy), TouchInput (copy), v1 (copy)
-		if p1.isVisible and UseRefResult1.current == nil and (Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.MouseButton1) then
+		-- upvalues: p1 (copy), UseRefResult1 (copy), TouchInput (copy), A (copy)
+		if p1.isVisible and UseRefResult1.current == nil and isPress(Input) then
 			UseRefResult1.current = { input = Input }
-			TouchInput.setElevate(v1)
-			
-			return
+			TouchInput.setElevate(A)
 		end
 	end
 	
-	local v2 = -1
+	local B = -1
 	
 	return {
 		knobOffset = UseBindingResult,
@@ -182,12 +175,10 @@ return function(p1)
 		onStickInputBegan = OnStickInputBegan,
 		onRaiseInputBegan = OnRaiseInputBegan,
 		onLowerInputBegan = function(_, Input)
-			-- upvalues: p1 (copy), UseRefResult1 (copy), TouchInput (copy), v2 (copy)
-			if p1.isVisible and UseRefResult1.current == nil and (Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.MouseButton1) then
+			-- upvalues: p1 (copy), UseRefResult1 (copy), TouchInput (copy), B (copy)
+			if p1.isVisible and UseRefResult1.current == nil and isPress(Input) then
 				UseRefResult1.current = { input = Input }
-				TouchInput.setElevate(v2)
-				
-				return
+				TouchInput.setElevate(B)
 			end
 		end
 	}

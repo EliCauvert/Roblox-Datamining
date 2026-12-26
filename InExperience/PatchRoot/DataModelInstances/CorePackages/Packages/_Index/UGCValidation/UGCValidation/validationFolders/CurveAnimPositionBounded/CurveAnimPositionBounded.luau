@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -21,22 +24,22 @@ local function validateCurveAnimClip(p1, p2)
 	local FullName = p2.animation and p2.animation:GetFullName()
 	local AsNumberResults = {}
 	
-	for _, positionMagnitudeFrame in p2.positionMagnitudeFrames do
-		for BodyPart, value in positionMagnitudeFrame do
+	for _, PositionMagnitudeFrame in p2.positionMagnitudeFrames do
+		for BodyPart, Value in PositionMagnitudeFrame do
 			if BodyPart ~= ConstantsModule.NAMED_R15_BODY_PARTS.LowerTorso then
 				if not AsNumberResults[BodyPart] then
 					AsNumberResults[BodyPart] = GetFStringUGCValidateMaxAnimationMovementPerPartModule.asNumber(BodyPart)
 				end
-				if AsNumberResults[BodyPart] < value then
-					local config = {
+				if AsNumberResults[BodyPart] < Value then
+					local Data = {
 						bodyPart = BodyPart,
 						maxMovement = tostring(AsNumberResults[BodyPart])
 					}
 					
 					if FullName then
-						config.animationName = FullName
+						Data.animationName = FullName
 					end
-					p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_PositionSeparation, config, p2.animation)
+					p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_PositionSeparation, Data, p2.animation)
 					break
 				end
 			end
@@ -51,8 +54,8 @@ return {
 	prereqTests = PrereqTests,
 	run = function(p3, p4)
 		-- upvalues: validateCurveAnimClip (copy)
-		for _, curveAnimComputedFrame in p4.curveAnimComputedFrames do
-			validateCurveAnimClip(p3, curveAnimComputedFrame)
+		for _, CurveAnimComputedFrame in p4.curveAnimComputedFrames do
+			validateCurveAnimClip(p3, CurveAnimComputedFrame)
 		end
 	end
 }

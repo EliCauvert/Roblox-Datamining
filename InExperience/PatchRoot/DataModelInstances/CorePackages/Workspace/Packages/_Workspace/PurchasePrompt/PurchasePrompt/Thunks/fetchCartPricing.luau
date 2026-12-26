@@ -1,4 +1,7 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local HttpService = game:GetService("HttpService")
 local PromiseModule = require(PurchasePrompt.Promise)
 local NetworkModule = require(PurchasePrompt.Services.Network)
@@ -13,13 +16,13 @@ local DisableInExpMarketplaceOffersTemp = game:DefineFastFlag("DisableInExpMarke
 local SetCartPricingFetchingModule = require(PurchasePrompt.Actions.SetCartPricingFetching)
 local SetCartPricingResponseModule = require(PurchasePrompt.Actions.SetCartPricingResponse)
 local SetCartPricingFetchFailedModule = require(PurchasePrompt.Actions.SetCartPricingFetchFailed)
-local list = { NetworkModule }
+local List = { NetworkModule }
 
-local function _(p1)
-	local ProductInfo = p1.productInfo
+local function resolveCollectibleItemId(State) --[[ Line: 36 | Recovered 2 calls inlined by the compiler ]]
+	local ProductInfo = State.productInfo
 	
 	if ProductInfo == nil or type(ProductInfo.collectibleItemId) ~= "string" or ProductInfo.collectibleItemId == "" then
-		local PromptRequest = p1.promptRequest
+		local PromptRequest = State.promptRequest
 		local CollectibleItemId = PromptRequest and PromptRequest.collectibleItemId
 		
 		return if type(CollectibleItemId) == "string" and CollectibleItemId ~= "" then CollectibleItemId else nil
@@ -28,12 +31,12 @@ local function _(p1)
 	end
 end
 
-return function(p1, CollectibleItemId)
-	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), FFlagEnableFetchCartPricingDuringInExperience (copy), GetCartPricingRequestedItemsForCartPricingModule (copy), PromiseModule (copy), GetProductTypeFromRequestTypeModule (copy), HttpService (copy), SetCartPricingFetchingModule (copy), PostCartPricingModule (copy), DisableInExpMarketplaceOffersTemp (copy), SetCartPricingFetchFailedModule (copy), SetCartPricingResponseModule (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy)
-	return ThunkModule.new(script.Name, list, function(p2, p3)
-		-- upvalues: NetworkModule (upval), FFlagEnableFetchCartPricingDuringInExperience (upval), GetCartPricingRequestedItemsForCartPricingModule (upval), CollectibleItemId (copy), PromiseModule (upval), GetProductTypeFromRequestTypeModule (upval), HttpService (upval), SetCartPricingFetchingModule (upval), PostCartPricingModule (upval), p1 (copy), DisableInExpMarketplaceOffersTemp (upval), SetCartPricingFetchFailedModule (upval), SetCartPricingResponseModule (upval), LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval)
-		local v1 = p3[NetworkModule]
-		local State = p2:getState()
+return function(p1, p2)
+	-- upvalues: ThunkModule (copy), List (copy), NetworkModule (copy), FFlagEnableFetchCartPricingDuringInExperience (copy), GetCartPricingRequestedItemsForCartPricingModule (copy), PromiseModule (copy), GetProductTypeFromRequestTypeModule (copy), HttpService (copy), SetCartPricingFetchingModule (copy), PostCartPricingModule (copy), DisableInExpMarketplaceOffersTemp (copy), SetCartPricingFetchFailedModule (copy), SetCartPricingResponseModule (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy), resolveCollectibleItemId (copy)
+	return ThunkModule.new(script.Name, List, function(p3, p4)
+		-- upvalues: NetworkModule (upval), FFlagEnableFetchCartPricingDuringInExperience (upval), GetCartPricingRequestedItemsForCartPricingModule (upval), p2 (copy), PromiseModule (upval), GetProductTypeFromRequestTypeModule (upval), HttpService (upval), SetCartPricingFetchingModule (upval), PostCartPricingModule (upval), p1 (copy), DisableInExpMarketplaceOffersTemp (upval), SetCartPricingFetchFailedModule (upval), SetCartPricingResponseModule (upval), LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), resolveCollectibleItemId (upval)
+		local v1 = p4[NetworkModule]
+		local State = p3:getState()
 		
 		if not FFlagEnableFetchCartPricingDuringInExperience then
 			local PurchaseOptions = State.purchaseOptions
@@ -42,79 +45,64 @@ return function(p1, CollectibleItemId)
 				return nil
 			end
 		end
-		local CollectibleItemId1 = nil
+		local v2 = nil
 		if FFlagEnableFetchCartPricingDuringInExperience then
-			CollectibleItemId1 = CollectibleItemId
+			v2 = p2
 			
-			if not CollectibleItemId1 then
-				local ProductInfo1 = State.productInfo
-				
-				if ProductInfo1 == nil or type(ProductInfo1.collectibleItemId) ~= "string" or ProductInfo1.collectibleItemId == "" then
-					local PromptRequest = State.promptRequest
-					local CollectibleItemId2 = PromptRequest and PromptRequest.collectibleItemId
-					CollectibleItemId1 = if type(CollectibleItemId2) == "string" and CollectibleItemId2 ~= "" then CollectibleItemId2 else nil
-				else
-					CollectibleItemId1 = ProductInfo1.collectibleItemId
-				end
+			if not v2 then
+				v2 = resolveCollectibleItemId(State)
 			end
 		else
-			local ProductInfo = State.productInfo
-			
-			if ProductInfo == nil or type(ProductInfo.collectibleItemId) ~= "string" or ProductInfo.collectibleItemId == "" then
-				local PromptRequest = State.promptRequest
-				local CollectibleItemId3 = PromptRequest and PromptRequest.collectibleItemId
-				CollectibleItemId1 = if type(CollectibleItemId3) == "string" and CollectibleItemId3 ~= "" then CollectibleItemId3 else nil
-			else
-				CollectibleItemId1 = ProductInfo.collectibleItemId
-			end
+			v2 = resolveCollectibleItemId(State)
 		end
-		local CartPricingRequestedItemsForCartPricingModule = GetCartPricingRequestedItemsForCartPricingModule(CollectibleItemId1, State.productPayload, State.productInfo)
+		local CartPricingRequestedItemsForCartPricingModule = GetCartPricingRequestedItemsForCartPricingModule(v2, State.productPayload, State.productInfo)
 		
-		if CartPricingRequestedItemsForCartPricingModule == nil or #CartPricingRequestedItemsForCartPricingModule == 0 then
-			return if FFlagEnableFetchCartPricingDuringInExperience then PromiseModule.resolve(nil) else nil
-		else
+		if CartPricingRequestedItemsForCartPricingModule ~= nil and #CartPricingRequestedItemsForCartPricingModule ~= 0 then
 			local PurchaseAnalyticsMetadata = State.purchaseAnalyticsMetadata
 			local Surface = PurchaseAnalyticsMetadata and PurchaseAnalyticsMetadata.surface
 			local ProductTypeFromRequestTypeModule = GetProductTypeFromRequestTypeModule(State.promptRequest.requestType)
 			local Guid = HttpService:GenerateGUID(false)
-			p2:dispatch(SetCartPricingFetchingModule(Guid))
+			p3:dispatch(SetCartPricingFetchingModule(Guid))
 			
-			local function _(): boolean
-				-- upvalues: p2 (copy), Guid (copy)
-				local CartPricing = p2:getState().cartPricing
+			local function isCurrentRequest(): boolean --[[ Line: 92 | Recovered 1 call inlined by the compiler ]]
+				-- upvalues: p3 (copy), Guid (copy)
+				local CartPricing = p3:getState().cartPricing
 				
 				return CartPricing ~= nil and CartPricing.requestId == Guid
 			end
 			
 			return PostCartPricingModule(v1, CartPricingRequestedItemsForCartPricingModule, p1, Surface, ProductTypeFromRequestTypeModule):andThen(function(Result)
-				-- upvalues: DisableInExpMarketplaceOffersTemp (upval), CollectibleItemId (upval), p2 (copy), SetCartPricingFetchFailedModule (upval), Guid (copy), SetCartPricingResponseModule (upval)
-				if DisableInExpMarketplaceOffersTemp and CollectibleItemId then
-					p2:dispatch(SetCartPricingFetchFailedModule())
+				-- upvalues: DisableInExpMarketplaceOffersTemp (upval), p2 (upval), p3 (copy), SetCartPricingFetchFailedModule (upval), Guid (copy), SetCartPricingResponseModule (upval)
+				if DisableInExpMarketplaceOffersTemp and p2 then
+					p3:dispatch(SetCartPricingFetchFailedModule())
 					
 					return nil
 				end
-				local CartPricing = p2:getState().cartPricing
+				local CartPricing = p3:getState().cartPricing
 				
 				if CartPricing == nil or CartPricing.requestId ~= Guid then
 					return nil
 				elseif Result == nil then
-					p2:dispatch(SetCartPricingFetchFailedModule())
+					p3:dispatch(SetCartPricingFetchFailedModule())
 					
 					return nil
 				else
-					p2:dispatch(SetCartPricingResponseModule(Result))
+					p3:dispatch(SetCartPricingResponseModule(Result))
 					
 					return Result
 				end
 			end):catch(function()
-				-- upvalues: LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), Surface (copy), ProductTypeFromRequestTypeModule (copy), p2 (copy), Guid (copy), SetCartPricingFetchFailedModule (upval)
+				-- upvalues: LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), Surface (copy), ProductTypeFromRequestTypeModule (copy), p3 (copy), Guid (copy), SetCartPricingFetchFailedModule (upval), isCurrentRequest (copy)
 				LogUnifiedPurchaseTelemetryCounterModule(UnifiedPurchaseTelemetryModule.UnifiedCartPricingHandlerErrorCounter, Surface, ProductTypeFromRequestTypeModule)
-				local CartPricing = p2:getState().cartPricing
 				
-				if CartPricing ~= nil and CartPricing.requestId == Guid then
-					p2:dispatch(SetCartPricingFetchFailedModule())
+				if isCurrentRequest() then
+					p3:dispatch(SetCartPricingFetchFailedModule())
 				end
 			end)
+		elseif FFlagEnableFetchCartPricingDuringInExperience then
+			return PromiseModule.resolve(nil)
+		else
+			return nil
 		end
 	end)
 end

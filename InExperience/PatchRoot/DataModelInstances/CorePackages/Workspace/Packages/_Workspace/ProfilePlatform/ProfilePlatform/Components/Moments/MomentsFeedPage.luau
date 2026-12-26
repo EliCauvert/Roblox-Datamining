@@ -1,5 +1,9 @@
-﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+
+local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local NavigationModule = require(Parent.Navigation)
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local RoactUtilsModule = require(Parent.RoactUtils)
@@ -20,7 +24,7 @@ local FFlagProfileRenderAvatarMoments = SharedFlagsModule.FFlagProfileRenderAvat
 local FFlagProfileMomentsFeedAboveSplitPane = SharedFlagsModule.FFlagProfileMomentsFeedAboveSplitPane
 local SplitPaneStore = if FFlagProfileMomentsFeedAboveSplitPane then require(Parent.SplitPane).SplitPaneStore else nil
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
-local View = require(Parent.Foundation).View
+local View = FoundationModule.View
 local UseScreenSizeFunction = RobloxAppHooksModule.useScreenSize
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local AbuseVector = GenericAbuseReportingModule.Enums.AbuseVector
@@ -50,18 +54,16 @@ return function()
 	local UseResult1 = ReactModule.useCallback(function(p1)
 		-- upvalues: FFlagMomentsServeEDPVideos (upval), UseDispatchResult (copy), CloseCentralOverlayFunction (upval), OpenGameDetailsFunction (upval), UseNavigationResult (copy), OpenDynamicAbuseReportFunction (upval), AbuseVector (upval), FFlagAbuseReportAttributes (upval), ReportEdpVideo (upval), ReportMomentFunction (upval), FFlagAbuseReportSubmissionTargetV4 (upval)
 		if FFlagMomentsServeEDPVideos and p1.isEdpVideo then
-			local Flag = false
+			local Flag1 = false
 			UseDispatchResult(OpenDynamicAbuseReportFunction({
 				abuseVector = AbuseVector.MomentsFeed,
 				targetId = if FFlagAbuseReportAttributes then nil else p1.feedItemId,
 				attributes = if FFlagAbuseReportAttributes then { isEdpVideo = true, targetId = p1.feedItemId } else nil,
 				analyticsTargetId = if FFlagAbuseReportAttributes then p1.feedItemId else nil,
 				onSubmit = function()
-					-- upvalues: Flag (ref), p1 (copy)
-					if not Flag then
+					-- upvalues: Flag1 (ref), p1 (copy)
+					if not Flag1 then
 						p1.onSubmit()
-						
-						return
 					end
 				end,
 				onClose = function()
@@ -72,8 +74,8 @@ return function()
 				clientActionHandlers = {
 					["moments-edp-video"] = ReportEdpVideo,
 					["moments-edp-video-ip"] = function(_)
-						-- upvalues: Flag (ref), p1 (copy), UseDispatchResult (upval), CloseCentralOverlayFunction (upval), OpenGameDetailsFunction (upval), UseNavigationResult (upval)
-						Flag = true
+						-- upvalues: Flag1 (ref), p1 (copy), UseDispatchResult (upval), CloseCentralOverlayFunction (upval), OpenGameDetailsFunction (upval), UseNavigationResult (upval)
+						Flag1 = true
 						p1.onClose()
 						UseDispatchResult(CloseCentralOverlayFunction())
 						
@@ -87,8 +89,6 @@ return function()
 					end
 				}
 			}))
-			
-			return
 		else
 			local Flag = false
 			
@@ -96,34 +96,24 @@ return function()
 				-- upvalues: Flag (ref), p1 (copy), UseDispatchResult (upval), CloseCentralOverlayFunction (upval), ReportMomentFunction (upval)
 				Flag = true
 				
-				local function _(p2)
+				local function showConfirmation(ReportCode) --[[ Line: 152 | Recovered 2 calls inlined by the compiler ]]
 					-- upvalues: p1 (upval), UseDispatchResult (upval), CloseCentralOverlayFunction (upval)
-					p1.onClose()
-					UseDispatchResult(CloseCentralOverlayFunction())
-					
-					if p1.onIpReportCode then
-						p1.onIpReportCode(p2)
-					end
-				end
-				
-				return ReportMomentFunction(p1.feedItemId, "IntellectualProperty"):andThen(function(Result)
-					-- upvalues: p1 (upval), UseDispatchResult (upval), CloseCentralOverlayFunction (upval)
-					local ReportCode = Result.reportCode
 					p1.onClose()
 					UseDispatchResult(CloseCentralOverlayFunction())
 					
 					if p1.onIpReportCode then
 						p1.onIpReportCode(ReportCode)
 					end
+				end
+				
+				return ReportMomentFunction(p1.feedItemId, "IntellectualProperty"):andThen(function(Result)
+					-- upvalues: p1 (upval), UseDispatchResult (upval), CloseCentralOverlayFunction (upval), showConfirmation (copy)
+					local ReportCode = Result.reportCode
+					showConfirmation(ReportCode)
 					return Result
 				end, function()
-					-- upvalues: p1 (upval), UseDispatchResult (upval), CloseCentralOverlayFunction (upval)
-					p1.onClose()
-					UseDispatchResult(CloseCentralOverlayFunction())
-					
-					if p1.onIpReportCode then
-						p1.onIpReportCode(nil)
-					end
+					-- upvalues: p1 (upval), UseDispatchResult (upval), CloseCentralOverlayFunction (upval), showConfirmation (copy)
+					showConfirmation(nil)
 				end)
 			end
 			
@@ -134,8 +124,6 @@ return function()
 					-- upvalues: Flag (ref), p1 (copy)
 					if not Flag then
 						p1.onSubmit()
-						
-						return
 					end
 				end,
 				onClose = function()
@@ -145,7 +133,11 @@ return function()
 				end,
 				onCustomSubmit = if FFlagAbuseReportSubmissionTargetV4 then nil else function(p2)
 					-- upvalues: submitMomentsIp (copy)
-					return if p2.endpoint == "moments-ip" then submitMomentsIp(p2) else nil
+					if p2.endpoint == "moments-ip" then
+						return submitMomentsIp(p2)
+					else
+						return nil
+					end
 				end,
 				clientActionHandlers = if FFlagAbuseReportSubmissionTargetV4 then { ["moments-ip"] = submitMomentsIp } else nil
 			}))
@@ -154,6 +146,23 @@ return function()
 		UseDispatchResult,
 		if FFlagMomentsServeEDPVideos then UseNavigationResult else false
 	})
+	local UseResult2 = if FFlagEnableMomentsCommentReporting then ReactModule.useCallback(function(p1)
+		-- upvalues: UseDispatchResult (copy), OpenDynamicAbuseReportFunction (upval), AbuseVector (upval), CloseCentralOverlayFunction (upval)
+		UseDispatchResult(OpenDynamicAbuseReportFunction({
+			abuseVector = AbuseVector.MomentComment,
+			attributes = {
+				targetId = p1.commentId,
+				channelId = p1.channelId,
+				reportedUserId = p1.reportedUserId
+			},
+			analyticsTargetId = p1.commentId,
+			onClose = function()
+				-- upvalues: UseDispatchResult (upval), CloseCentralOverlayFunction (upval)
+				UseDispatchResult(CloseCentralOverlayFunction())
+			end
+		}))
+	end, { UseDispatchResult }) else nil
+	local UseOpenBlockingModalModuleResult = if FFlagEnableMomentsCommentBlocking then UseOpenBlockingModalModule(UseNavigationResult) else nil
 	local UseScreenSizeResult = UseScreenSizeFunction()
 	local UseSignalStateResult = if FFlagProfileMomentsFeedAboveSplitPane then UseSignalStateFunction(SplitPaneStore.getStore().getIsSplitPaneActive) else false
 	
@@ -170,23 +179,8 @@ return function()
 			initialMomentId = InitialMomentId,
 			onBack = UseResult,
 			openMomentsFeedReport = UseResult1,
-			openMomentCommentReport = if FFlagEnableMomentsCommentReporting then ReactModule.useCallback(function(p1)
-				-- upvalues: UseDispatchResult (copy), OpenDynamicAbuseReportFunction (upval), AbuseVector (upval), CloseCentralOverlayFunction (upval)
-				UseDispatchResult(OpenDynamicAbuseReportFunction({
-					abuseVector = AbuseVector.MomentComment,
-					attributes = {
-						targetId = p1.commentId,
-						channelId = p1.channelId,
-						reportedUserId = p1.reportedUserId
-					},
-					analyticsTargetId = p1.commentId,
-					onClose = function()
-						-- upvalues: UseDispatchResult (upval), CloseCentralOverlayFunction (upval)
-						UseDispatchResult(CloseCentralOverlayFunction())
-					end
-				}))
-			end, { UseDispatchResult }) else nil,
-			openBlockUser = if FFlagEnableMomentsCommentBlocking then UseOpenBlockingModalModule(UseNavigationResult) else nil
+			openMomentCommentReport = UseResult2,
+			openBlockUser = UseOpenBlockingModalModuleResult
 		})
 	})
 end

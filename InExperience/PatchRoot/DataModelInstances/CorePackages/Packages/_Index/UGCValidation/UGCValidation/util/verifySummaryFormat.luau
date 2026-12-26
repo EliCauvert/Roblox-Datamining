@@ -1,19 +1,22 @@
-﻿return function(List, List1): boolean
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+return function(List, List1): boolean
 	if List == nil or typeof(List) ~= "table" then
 		return false
 	end
-	local t = {}
+	local T = {}
 	
-	for _, value in List1 do
-		t[value] = true
+	for _, Value in List1 do
+		T[Value] = true
 	end
-	for _, value1 in List1 do
-		if List[value1] == nil or typeof(List[value1]) ~= "number" then
+	for _, Value1 in List1 do
+		if List[Value1] == nil or typeof(List[Value1]) ~= "number" then
 			return false
 		end
 	end
 	for i, _ in List do
-		if not t[i] then
+		if not T[i] then
 			return false
 		end
 	end

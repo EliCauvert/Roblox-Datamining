@@ -1,4 +1,7 @@
-﻿local MusicPicker = script:FindFirstAncestor("MusicPicker")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local MusicPicker = script:FindFirstAncestor("MusicPicker")
 local ReactModule = require(MusicPicker.Parent.React)
 local MusicPickerContextModule = require(MusicPicker.Context.MusicPickerContext)
 local MusicPickerViewModule = require(MusicPicker.Components.MusicPickerView)
@@ -35,25 +38,26 @@ end
 
 return function(p1)
 	-- upvalues: ReactModule (copy), MusicPickerContextModule (copy), UseMusicPickerAnalyticsModule (copy), MusicPickerBase (copy)
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: p1 (copy)
+		local T = {}
+		
+		for _, Tab in p1.tabs do
+			for _, Item in Tab.content.items do
+				T[Item.id] = Item
+			end
+		end
+		for _, Item1 in p1.searchContent.items do
+			T[Item1.id] = Item1
+		end
+		return T
+	end, { p1.tabs, p1.searchContent })
 	local UseContextResult = ReactModule.useContext(MusicPickerContextModule)
 	local UseMusicPickerAnalyticsModuleResult = UseMusicPickerAnalyticsModule({
 		source = p1.source,
 		previewingId = UseContextResult.previewingId,
 		savedIds = UseContextResult.savedIds,
-		itemsById = ReactModule.useMemo(function()
-			-- upvalues: p1 (copy)
-			local t = {}
-			
-			for _, tab in p1.tabs do
-				for _, item in tab.content.items do
-					t[item.id] = item
-				end
-			end
-			for _, item1 in p1.searchContent.items do
-				t[item1.id] = item1
-			end
-			return t
-		end, { p1.tabs, p1.searchContent })
+		itemsById = UseMemoResult
 	})
 	
 	return ReactModule.createElement(MusicPickerContextModule.Provider, {

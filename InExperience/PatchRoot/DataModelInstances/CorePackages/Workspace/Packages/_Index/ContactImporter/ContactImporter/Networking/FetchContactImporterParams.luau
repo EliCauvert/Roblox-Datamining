@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script.Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local NetworkingUserSettings = DependenciesModule.NetworkingUserSettings
 local NetworkingAccountInformation = DependenciesModule.NetworkingAccountInformation
@@ -41,8 +44,8 @@ return function(p1, p2, p3)
 			-- upvalues: Llama (upval), ContactImporterModalInfoModule (upval), p3 (upval), p1 (upval), ConstantsModule (upval), p4 (copy), SetContactImporterDisplayLogicModule (upval), ContactImporterOSPermissionsModule (upval)
 			local JoinResult = {}
 			
-			for _, value in Result do
-				JoinResult = Llama.Dictionary.join(JoinResult, value)
+			for _, Value in Result do
+				JoinResult = Llama.Dictionary.join(JoinResult, Value)
 			end
 			local IsUserOptedInLocalStorage = ContactImporterModalInfoModule:isUserOptedInLocalStorage(p3, p1)
 			JoinResult[ConstantsModule.SHOULD_SHOW_CONTACT_IMPORTER_UPSELL_AGAIN] = ContactImporterModalInfoModule:shouldUserSeeModalPotentiallyAgain(p3, p1)

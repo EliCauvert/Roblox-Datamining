@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local Players = game:GetService("Players")
 local Parent = script.Parent.Parent.Parent
 local TextKeysModule = require(Parent.Common.TextKeys)
 local DependenciesModule = require(Parent.dependencies)
@@ -18,14 +21,14 @@ local RadioButtonList = UIBlox.App.InputButton.RadioButtonList
 local Images = UIBlox.App.ImageSet.Images
 local ImageSetLabel = UIBlox.Core.ImageSet.ImageSetLabel
 local IconSize = UIBlox.App.Constant.IconSize
-local config = {
+local Map = {
 	["1"] = "Discoverable",
 	["2"] = "NotDiscoverable",
 	["nil"] = "Unset"
 }
 
 return function(p1)
-	-- upvalues: Players (copy), DiscoverabilityUpsellNonPrefillDiscoverableUserIdsWhitelistModule (copy), React (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), EventNamesModule (copy), config (copy), ImageSetLabel (copy), Images (copy), IconSize (copy), Checkbox (copy), NormalizeFontFaceFunction (copy), StyledTextLabel (copy), RadioButtonList (copy), PartialPageModal (copy), ButtonType (copy)
+	-- upvalues: Players (copy), DiscoverabilityUpsellNonPrefillDiscoverableUserIdsWhitelistModule (copy), React (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), EventNamesModule (copy), Map (copy), ImageSetLabel (copy), Images (copy), IconSize (copy), Checkbox (copy), NormalizeFontFaceFunction (copy), StyledTextLabel (copy), RadioButtonList (copy), PartialPageModal (copy), ButtonType (copy)
 	local PrefillDiscoverabilitySetting = (not Players.LocalPlayer or not DiscoverabilityUpsellNonPrefillDiscoverableUserIdsWhitelistModule.isWhitelistedUserId(Players.LocalPlayer.UserId)) and p1.prefillDiscoverabilitySetting
 	local UseStateResult, UseStateResult2 = React.useState(if PrefillDiscoverabilitySetting then 1 else nil)
 	local UseStyleResult = UseStyleFunction()
@@ -44,15 +47,15 @@ return function(p1)
 		infoTextPrefillDiscoverable = TextKeysModule.DISCOVERABILITY_INFO_PREFILL_DISCOVERABLE
 	})
 	
-	local function OnActivated(p2)
-		-- upvalues: p1 (copy), EventNamesModule (upval), config (upval), UseStateResult2 (copy)
-		p1.analytics.fireAnalyticsEvent(EventNamesModule.DiscoverabilityModalRadioButtonClick, { selected = config[tostring(p2)] })
+	local function OnActivated(p2) --[[ Line: 84 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: p1 (copy), EventNamesModule (upval), Map (upval), UseStateResult2 (copy)
+		p1.analytics.fireAnalyticsEvent(EventNamesModule.DiscoverabilityModalRadioButtonClick, { selected = Map[tostring(p2)] })
 		UseStateResult2(p2)
 	end
 	
 	local function OnActivated1()
-		-- upvalues: p1 (copy), config (upval), UseStateResult (copy)
-		p1.onActivated(config[tostring(UseStateResult)])
+		-- upvalues: p1 (copy), Map (upval), UseStateResult (copy)
+		p1.onActivated(Map[tostring(UseStateResult)])
 	end
 	local Color = nil
 	local InfoTextPrefillDiscoverable = nil
@@ -63,10 +66,9 @@ return function(p1)
 	
 	if PrefillDiscoverabilitySetting then
 		local function OnActivated2()
-			-- upvalues: UseStateResult (copy), p1 (copy), EventNamesModule (upval), config (upval), UseStateResult2 (copy)
-			local v1: number = if UseStateResult == 1 then 2 else 1
-			p1.analytics.fireAnalyticsEvent(EventNamesModule.DiscoverabilityModalRadioButtonClick, { selected = config[tostring(v1)] })
-			UseStateResult2(v1)
+			-- upvalues: UseStateResult (copy), p1 (copy), EventNamesModule (upval), Map (upval), UseStateResult2 (copy), OnActivated (copy)
+			local A: number = if UseStateResult == 1 then 2 else 1
+			OnActivated(A)
 		end
 		
 		TitleTextPrefillDiscoverable = UseLocalizationResult.titleTextPrefillDiscoverable
@@ -159,8 +161,8 @@ return function(p1)
 		title = TitleTextPrefillDiscoverable,
 		screenSize = p1.screenSize,
 		onCloseClicked = function()
-			-- upvalues: p1 (copy), config (upval), UseStateResult (copy)
-			p1.onCloseClicked(config[tostring(UseStateResult)])
+			-- upvalues: p1 (copy), Map (upval), UseStateResult (copy)
+			p1.onCloseClicked(Map[tostring(UseStateResult)])
 		end,
 		buttonStackProps = {
 			buttonHeight = 48,

@@ -1,17 +1,21 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
+local MemoFunction = ReactModule.memo
 local UIBloxModule = require(Parent.UIBlox)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
-local config = { bodyText = "" }
+local Config = { bodyText = "" }
 
-return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), ReactModule (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+return MemoFunction(function(p1)
+	-- upvalues: CryoModule (copy), Config (copy), UseStyleFunction (copy), ReactModule (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy)
+	local JoinResult = CryoModule.Dictionary.join(Config, p1)
 	local UseStyleResult = UseStyleFunction()
 	local Style = JoinResult.style or UseStyleResult
 	local Size100 = Style.Tokens.Size.Size_100

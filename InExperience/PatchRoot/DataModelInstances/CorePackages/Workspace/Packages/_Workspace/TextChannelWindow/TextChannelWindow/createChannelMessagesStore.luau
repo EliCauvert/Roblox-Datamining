@@ -1,16 +1,19 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("TextChannelWindow").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local SignalsModule = require(script:FindFirstAncestor("TextChannelWindow").Parent.Signals)
 local _ = require(script.Parent.Message)
 
 return function(p1)
 	-- upvalues: SignalsModule (copy)
-	local t = {}
+	local T = {}
 	
 	local function getOrCreate(Key)
-		-- upvalues: t (copy), SignalsModule (upval)
-		if not t[Key] then
+		-- upvalues: T (copy), SignalsModule (upval)
+		if not T[Key] then
 			local Signal, Signal2 = SignalsModule.createSignal({})
 			local Signal1, Signal2_1 = SignalsModule.createSignal({})
-			t[Key] = {
+			T[Key] = {
 				getByMessageId = Signal,
 				setByMessageId = Signal2,
 				getOrderedIds = Signal1,
@@ -21,8 +24,8 @@ return function(p1)
 					local SignalResult1 = Signal(p2)
 					local Buffer = table.create(#SignalResult)
 					
-					for _, value in SignalResult do
-						local SignalResultEntry = SignalResult1[value]
+					for _, Value in SignalResult do
+						local SignalResultEntry = SignalResult1[Value]
 						
 						if SignalResultEntry then
 							table.insert(Buffer, SignalResultEntry)
@@ -33,7 +36,7 @@ return function(p1)
 				messageGetters = {}
 			}
 		end
-		return t[Key]
+		return T[Key]
 	end
 	
 	local function upsertMessage(p2, p3)
@@ -50,8 +53,8 @@ return function(p1)
 		local List = {}
 		OrCreate.setOrderedIds(function(Tbl)
 			-- upvalues: MessageId (copy), List (copy)
-			for _, value in Tbl do
-				if value == MessageId then
+			for _, Value in Tbl do
+				if Value == MessageId then
 					return Tbl
 				end
 			end
@@ -77,19 +80,19 @@ return function(p1)
 				-- upvalues: List (copy)
 				local Copy = table.clone(Tbl)
 				
-				for _, value in List do
-					Copy[value] = nil
+				for _, Value in List do
+					Copy[Value] = nil
 				end
 				return Copy
 			end)
 			
-			for _, value in List do
-				OrCreate.messageGetters[value] = nil
+			for _, Value in List do
+				OrCreate.messageGetters[Value] = nil
 			end
 		end
 	end
 	
-	local function _(p4): boolean
+	local function isHistorical(p4): boolean
 		return p4 ~= nil and p4.isHistorical == true
 	end
 	
@@ -104,48 +107,48 @@ return function(p1)
 			local OrderedIds = OrCreate.getOrderedIds(false)
 			local Count = 0
 			
-			for _, orderedId in OrderedIds do
-				local ByMessageIdEntry = ByMessageId[orderedId]
+			for _, OrderedId in OrderedIds do
+				local ByMessageIdEntry = ByMessageId[OrderedId]
 				
 				if ByMessageIdEntry == nil or ByMessageIdEntry.isHistorical ~= true then break end
 				Count += 1
 			end
 			local Elapsed = if HistoryArm.maxAgeSeconds > 0 then workspace:GetServerTimeNow() - HistoryArm.maxAgeSeconds else nil
 			local List1 = {}
-			local t = {}
+			local T = {}
 			
-			for _, value in List do
-				local MessageId = value.messageId
+			for _, Value in List do
+				local MessageId = Value.messageId
 				
-				if ByMessageId[MessageId] == nil and not t[MessageId] then
-					t[MessageId] = true
+				if ByMessageId[MessageId] == nil and not T[MessageId] then
+					T[MessageId] = true
 					
-					if value.content ~= "" and (not Elapsed or value.timestamp.UnixTimestamp >= Elapsed) then
-						table.insert(List1, value)
+					if not (Value.content == "" or Elapsed and Value.timestamp.UnixTimestamp < Elapsed) then
+						table.insert(List1, Value)
 					end
 				end
 			end
 			if #List1 == 0 then return end
-			local v1 = #OrderedIds - Count
-			local Largest = math.max(0, (math.min(HistoryArm.maxCount, 200 - v1)))
+			local A = #OrderedIds - Count
+			local Largest = math.max(0, (math.min(HistoryArm.maxCount, 200 - A)))
 			local MoveResult = table.move(OrderedIds, 1, Count, 1, table.create(Count + #List1))
 			
-			for _, value1 in List1 do
-				table.insert(MoveResult, value1.messageId)
+			for _, Value in List1 do
+				table.insert(MoveResult, Value.messageId)
 			end
 			local Largest1 = math.max(0, #MoveResult - Largest)
 			local MoveResult1 = table.move(MoveResult, 1, Largest1, 1, table.create(Largest1))
-			local MoveResult2 = table.move(MoveResult, Largest1 + 1, #MoveResult, 1, table.create(Largest + v1))
+			local MoveResult2 = table.move(MoveResult, Largest1 + 1, #MoveResult, 1, table.create(Largest + A))
 			table.move(OrderedIds, Count + 1, #OrderedIds, #MoveResult2 + 1, MoveResult2)
 			OrCreate.setByMessageId(function(Tbl)
 				-- upvalues: List1 (copy), MoveResult1 (copy)
 				local Copy = table.clone(Tbl)
 				
-				for _, value in List1 do
-					Copy[value.messageId] = value
+				for _, Value in List1 do
+					Copy[Value.messageId] = Value
 				end
-				for _, value1 in MoveResult1 do
-					Copy[value1] = nil
+				for _, Value1 in MoveResult1 do
+					Copy[Value1] = nil
 				end
 				return Copy
 			end)
@@ -154,8 +157,8 @@ return function(p1)
 				return MoveResult2
 			end)
 			
-			for _, value2 in MoveResult1 do
-				OrCreate.messageGetters[value2] = nil
+			for _, Value1 in MoveResult1 do
+				OrCreate.messageGetters[Value1] = nil
 			end
 			if p1 and p1.logHistoryExposure then
 				p1.logHistoryExposure()
@@ -194,17 +197,15 @@ return function(p1)
 			-- upvalues: getOrCreate (copy), upsertMessage (copy)
 			if getOrCreate(p5).getByMessageId(false)[p6.messageId] == nil then
 				upsertMessage(p5, p6)
-				
-				return
 			end
 		end,
 		removeChannelEntry = function(Key)
-			-- upvalues: t (copy)
-			t[Key] = nil
+			-- upvalues: T (copy)
+			T[Key] = nil
 		end,
 		clearChannel = function(p5)
-			-- upvalues: t (copy)
-			local Entry = t[p5]
+			-- upvalues: T (copy)
+			local Entry = T[p5]
 			
 			if Entry then
 				Entry.setByMessageId(function()
@@ -214,8 +215,6 @@ return function(p1)
 					return {}
 				end)
 				table.clear(Entry.messageGetters)
-				
-				return
 			end
 		end,
 		getMessagesForChannel = function(p5)

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
@@ -104,7 +107,7 @@ end
 function SideNavigation.newRender(p1)
 	-- upvalues: Roact (copy), SystemMenuButtonModule (copy), ConstantsModule (copy), HomeButtonModule (copy), ZonePortalModule (copy), DirectionModule (copy), WithFoundationOrUIBloxStyleFunction (copy), Interactable (copy)
 	local CurrentPage = p1.props.currentPage
-	local config = {
+	local Data = {
 		Padding = Roact.createElement("UIPadding", { PaddingTop = UDim.new(0, 1) }),
 		Content = Roact.createElement("Frame", {
 			BackgroundTransparency = 1,
@@ -148,7 +151,7 @@ function SideNavigation.newRender(p1)
 			}
 		}
 	end, function(p2)
-		-- upvalues: Roact (upval), Interactable (upval), p1 (copy), config (copy)
+		-- upvalues: Roact (upval), Interactable (upval), p1 (copy), Data (copy)
 		return Roact.createElement(Interactable, {
 			onStateChanged = p1.controlStateUpdated,
 			AutoButtonColor = false,
@@ -159,13 +162,21 @@ function SideNavigation.newRender(p1)
 			Visible = p1.props.open,
 			Selectable = false,
 			[Roact.Ref] = p1.onContainerRendered
-		}, config)
+		}, Data)
 	end)
 end
 
 function SideNavigation.render(p1)
-	return if p1.props.enableInGameHomeIcon then p1:newRender() else p1:oldRender()
+	if p1.props.enableInGameHomeIcon then
+		return p1:newRender()
+	else
+		return p1:oldRender()
+	end
 end
+
+local v1 = InGameMenuPolicyModule.connect(function(p1, _)
+	return { enableInGameHomeIcon = p1.enableInGameHomeIcon() }
+end)(SideNavigation)
 
 return RoactRodux.UNSTABLE_connect2(function(p1, _)
 	-- upvalues: ConstantsModule (copy), GetFFlagIGMGamepadSelectionHistoryModule (copy)
@@ -191,6 +202,4 @@ end, function(Callback)
 			Callback(SetCurrentPageModule(ConstantsModule.LeaveToAppPromptPageKey))
 		end
 	}
-end)((InGameMenuPolicyModule.connect(function(p1, _)
-	return { enableInGameHomeIcon = p1.enableInGameHomeIcon() }
-end)(SideNavigation)))
+end)(v1)

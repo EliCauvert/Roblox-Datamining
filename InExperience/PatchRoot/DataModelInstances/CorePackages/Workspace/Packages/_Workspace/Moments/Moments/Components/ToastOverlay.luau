@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.2ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -7,7 +10,7 @@ local ReactRobloxModule = require(Parent.ReactRoblox)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsReactModule = require(Parent.SignalsReact)
 local FoundationProvider = FoundationModule.FoundationProvider
-local SnackbarDEPRECATED = FoundationModule.Snackbar_DEPRECATED
+local SnackbarDeprecated = FoundationModule.Snackbar_DEPRECATED
 local Toast = FoundationModule.Toast
 local View = FoundationModule.View
 local ColorMode = FoundationModule.Enums.ColorMode
@@ -31,7 +34,7 @@ local GetExperienceDetailsSheetStoreModule = if FFlagMomentsToastOverlayAboveShe
 local GetCommentsSheetStoreModule = if FFlagMomentsToastOverlayAboveSheetsModule and FFlagMomentsComments then require(Moments.Components.Comments.Sheet.getCommentsSheetStore) else nil
 
 local function ToastItem(p1)
-	-- upvalues: ReactModule (copy), SnackbarDEPRECATED (copy), ThumbnailToastModule (copy), Toast (copy)
+	-- upvalues: ReactModule (copy), SnackbarDeprecated (copy), ThumbnailToastModule (copy), Toast (copy)
 	local Entry = p1.entry
 	local OnDismissFunction = p1.onDismiss
 	ReactModule.useEffect(function()
@@ -48,7 +51,7 @@ local function ToastItem(p1)
 	end, { Entry.id, Entry.data.duration, OnDismissFunction })
 	
 	if Entry.data.variant == "snackbar" then
-		return ReactModule.createElement(SnackbarDEPRECATED, { title = Entry.data.title, LayoutOrder = Entry.id })
+		return ReactModule.createElement(SnackbarDeprecated, { title = Entry.data.title, LayoutOrder = Entry.id })
 	end
 	local Thumbnail = Entry.data.thumbnail
 	
@@ -67,8 +70,8 @@ local function ToastItem(p1)
 	if Entry.data.actions ~= nil then
 		local List = {}
 		
-		for _, action in Entry.data.actions do
-			table.insert(List, { text = action.text, onActivated = action.onActivated })
+		for _, Action in Entry.data.actions do
+			table.insert(List, { text = Action.text, onActivated = Action.onActivated })
 		end
 		Actions = List
 	end
@@ -124,9 +127,10 @@ local function TopToastStack(p2)
 	local UseOverlayResult = FoundationModule.Hooks.useOverlay()
 	local UseTokensResult = UseTokensFunction()
 	local UseSignalStateResult = GetExperienceDetailsSheetStoreModule ~= nil and SignalsReactModule.useSignalState(GetExperienceDetailsSheetStoreModule(false).getIsOpen)
+	local UseSignalStateResult1 = if FFlagMomentsComments and GetCommentsSheetStoreModule ~= nil then SignalsReactModule.useSignalState(GetCommentsSheetStoreModule(false).getIsOpen) else false
 	local UseRefResult = ReactModule.useRef(false)
 	
-	if (if FFlagMomentsComments and GetCommentsSheetStoreModule ~= nil then SignalsReactModule.useSignalState(GetCommentsSheetStoreModule(false).getIsOpen) else false) or UseSignalStateResult then
+	if UseSignalStateResult1 or UseSignalStateResult then
 		UseRefResult.current = true
 	end
 	if p2.isTopShell == false or UseOverlayResult == nil then
@@ -146,7 +150,11 @@ local function TopToastStack(p2)
 		}
 	}, p2.children)
 	
-	return if HasUseOverlayResult and UseOverlayResult ~= nil then ReactRobloxModule.createPortal(Element, UseOverlayResult) else Element
+	if HasUseOverlayResult and UseOverlayResult ~= nil then
+		return ReactRobloxModule.createPortal(Element, UseOverlayResult)
+	else
+		return Element
+	end
 end
 
 local function PlacedToastStacks(p2)
@@ -160,22 +168,22 @@ local function PlacedToastStacks(p2)
 	local Flag1 = false
 	local Flag2 = false
 	
-	for _, toast in p2.toasts do
+	for _, Toast in p2.toasts do
 		local Element = ReactModule.createElement(ToastItem, {
-			entry = toast,
+			entry = Toast,
 			onDismiss = p2.onDismiss,
 			toastWidth = p2.toastWidth
 		})
 		
-		if toast.data.placement == "bottom" then
+		if Toast.data.placement == "bottom" then
 			Flag1 = true
-			Children1["Toast_" .. tostring(toast.id)] = Element
-		elseif toast.data.placement == "belowHeader" then
+			Children1["Toast_" .. tostring(Toast.id)] = Element
+		elseif Toast.data.placement == "belowHeader" then
 			Flag2 = true
-			Children2["Toast_" .. tostring(toast.id)] = Element
+			Children2["Toast_" .. tostring(Toast.id)] = Element
 		else
 			Flag = true
-			Children["Toast_" .. tostring(toast.id)] = Element
+			Children["Toast_" .. tostring(Toast.id)] = Element
 		end
 	end
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
@@ -196,21 +204,21 @@ end
 local function noop() end
 
 local function SwipeToastCard(p3)
-	-- upvalues: ReactModule (copy), SnackbarDEPRECATED (copy), noop (copy), ThumbnailToastModule (copy), Toast (copy)
+	-- upvalues: ReactModule (copy), SnackbarDeprecated (copy), noop (copy), ThumbnailToastModule (copy), Toast (copy)
 	local Data = p3.entry.data
 	
 	if Data.variant == "snackbar" then
-		return ReactModule.createElement(SnackbarDEPRECATED, { title = Data.title })
+		return ReactModule.createElement(SnackbarDeprecated, { title = Data.title })
 	end
 	local Actions = nil
 	
 	if Data.actions ~= nil then
 		local List = {}
 		
-		for _, action in Data.actions do
+		for _, Action in Data.actions do
 			table.insert(List, {
-				text = action.text,
-				onActivated = if p3.isExiting then noop else action.onActivated
+				text = Action.text,
+				onActivated = if p3.isExiting then noop else Action.onActivated
 			})
 		end
 		Actions = List
@@ -231,8 +239,8 @@ local function SwipeToastCard(p3)
 	if Actions ~= nil then
 		local List = {}
 		
-		for _, action1 in Actions do
-			table.insert(List, { text = action1.text, onActivated = action1.onActivated })
+		for _, Action1 in Actions do
+			table.insert(List, { text = Action1.text, onActivated = Action1.onActivated })
 		end
 		Actions1 = List
 	end
@@ -251,33 +259,33 @@ local function SwipeToastLayer(p4)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.zero)
 	local UseRefResult = ReactModule.useRef({})
 	local _, UseStateResult2_1 = ReactModule.useState(0)
-	local t = {}
+	local T = {}
 	
-	for _, entry in p4.entries do
-		t[entry.id] = true
+	for _, Entry in p4.entries do
+		T[Entry.id] = true
 	end
-	local t1 = {}
+	local T1 = {}
 	
-	for _, value in UseRefResult.current do
-		t1[value.id] = true
+	for _, Value in UseRefResult.current do
+		T1[Value.id] = true
 	end
-	for _, entry1 in p4.entries do
-		if not t1[entry1.id] then
-			table.insert(UseRefResult.current, entry1)
+	for _, Entry1 in p4.entries do
+		if not T1[Entry1.id] then
+			table.insert(UseRefResult.current, Entry1)
 		end
 	end
 	local UseResult = ReactModule.useCallback(function(Id)
 		-- upvalues: UseRefResult (copy), UseStateResult2_1 (copy)
 		local Current = {}
 		
-		for _, value in UseRefResult.current do
-			if value.id ~= Id then
-				table.insert(Current, value)
+		for _, Value in UseRefResult.current do
+			if Value.id ~= Id then
+				table.insert(Current, Value)
 			end
 		end
 		UseRefResult.current = Current
-		UseStateResult2_1(function(p5: number): number
-			return p5 + 1
+		UseStateResult2_1(function(A: number): number
+			return A + 1
 		end)
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function(Frame)
@@ -287,19 +295,19 @@ local function SwipeToastLayer(p4)
 	local Elements = {}
 	
 	if UseStateResult.X > 0 then
-		for _, Entry in UseRefResult.current do
-			local Id = Entry.id
-			local Inverted = not t[Id]
+		for _, Entry2 in UseRefResult.current do
+			local Id = Entry2.id
+			local Inverted = not T[Id]
 			Elements["Toast_" .. tostring(Id)] = ReactModule.createElement(SwipeableToastContainerModule, {
 				card = ReactModule.createElement(SwipeToastCard, {
-					entry = Entry,
+					entry = Entry2,
 					toastWidth = p4.toastWidth,
 					isExiting = Inverted
 				}),
 				width = p4.toastWidth.Offset,
 				hostSize = UseStateResult,
 				restTop = NewUseStatusBarHeightResult,
-				duration = Entry.data.duration or 3,
+				duration = Entry2.data.duration or 3,
 				isExiting = Inverted,
 				onDismiss = function()
 					-- upvalues: p4 (copy), Id (copy)
@@ -326,8 +334,8 @@ local function SwipeToastOverlay(p5)
 	local Toasts = {}
 	local Entries = {}
 	
-	for _, toast in p5.toasts do
-		table.insert(if toast.data.placement == "belowHeader" then Entries else Toasts, toast)
+	for _, Toast in p5.toasts do
+		table.insert(if Toast.data.placement == "belowHeader" then Entries else Toasts, Toast)
 	end
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Stacks = if #Toasts > 0 then ReactModule.createElement(PlacedToastStacks, {
@@ -382,16 +390,20 @@ return function(p6)
 	for _, Entry in UseSignalStateResult do
 		Children["Toast_" .. tostring(Entry.id)] = ReactModule.createElement(ToastItem, { entry = Entry, onDismiss = UseResult, toastWidth = _UDim })
 	end
-	return if FFlagMomentsToastOverlayAboveSheetsModule then ReactModule.createElement(TopToastStack, {
-		children = Children,
-		isTopShell = if p6 == nil then nil else p6.isTopShell
-	}) else ReactModule.createElement(View, {
-		tag = "col gap-small position-top-center anchor-top-center auto-xy",
-		ZIndex = ConstantsModule.ZIndex.Toasts,
-		padding = {
-			top = UDim.new(0, UseDeviceInsetsResult.top + UseTokensResult.Padding.Large),
-			left = UDim.new(0, UseDeviceInsetsResult.left + UseTokensResult.Padding.Large),
-			right = UDim.new(0, UseDeviceInsetsResult.right + UseTokensResult.Padding.Large)
-		}
-	}, Children)
+	if FFlagMomentsToastOverlayAboveSheetsModule then
+		return ReactModule.createElement(TopToastStack, {
+			children = Children,
+			isTopShell = if p6 == nil then nil else p6.isTopShell
+		})
+	else
+		return ReactModule.createElement(View, {
+			tag = "col gap-small position-top-center anchor-top-center auto-xy",
+			ZIndex = ConstantsModule.ZIndex.Toasts,
+			padding = {
+				top = UDim.new(0, UseDeviceInsetsResult.top + UseTokensResult.Padding.Large),
+				left = UDim.new(0, UseDeviceInsetsResult.left + UseTokensResult.Padding.Large),
+				right = UDim.new(0, UseDeviceInsetsResult.right + UseTokensResult.Padding.Large)
+			}
+		}, Children)
+	end
 end

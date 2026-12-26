@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppShortcutBar").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local Parent = script:FindFirstAncestor("AppShortcutBar").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local MotionModule = require(Parent.Motion)
@@ -27,6 +30,7 @@ end
 local function CircularProgress(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy)
 	local UseTokensResult = UseTokensFunction()
+	local Size = p1.size
 	local Progress = p1.progress
 	local UseMemoResult = ReactModule.useMemo(function(): NumberSequence
 		-- upvalues: UseTokensResult (copy)
@@ -46,8 +50,20 @@ local function CircularProgress(p1)
 			ColorSequenceKeypoint.new(1, UseTokensResult.Color.Content.Muted.Color3)
 		})
 	end, { UseTokensResult })
+	local UseMemoResult2 = ReactModule.useMemo(function()
+		-- upvalues: Progress (copy)
+		return if Progress then Progress:map(function(Scale: number): number
+			return (math.clamp(Scale * 360, 180, 360))
+		end) else 180
+	end, { Progress })
+	local UseMemoResult3 = ReactModule.useMemo(function()
+		-- upvalues: Progress (copy)
+		return if Progress then Progress:map(function(Scale: number): number
+			return (math.clamp(Scale * 360, 0, 180))
+		end) else 0
+	end, { Progress })
 	
-	return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = p1.size }, {
+	return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = Size }, {
 		Left = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			ClipsDescendants = true,
@@ -61,12 +77,7 @@ local function CircularProgress(p1)
 				Gradient = ReactModule.createElement("UIGradient", {
 					Transparency = UseMemoResult,
 					Color = UseMemoResult1,
-					Rotation = ReactModule.useMemo(function()
-						-- upvalues: Progress (copy)
-						return if Progress then Progress:map(function(p2: number): number
-							return (math.clamp(p2 * 360, 180, 360))
-						end) else 180
-					end, { Progress })
+					Rotation = UseMemoResult2
 				})
 			})
 		}),
@@ -85,12 +96,7 @@ local function CircularProgress(p1)
 				Gradient = ReactModule.createElement("UIGradient", {
 					Transparency = UseMemoResult,
 					Color = UseMemoResult1,
-					Rotation = ReactModule.useMemo(function()
-						-- upvalues: Progress (copy)
-						return if Progress then Progress:map(function(p2: number): number
-							return (math.clamp(p2 * 360, 0, 180))
-						end) else 0
-					end, { Progress })
+					Rotation = UseMemoResult3
 				})
 			})
 		})

@@ -1,4 +1,7 @@
-﻿local v1 = script
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local v1 = script
 local Parent = v1.Parent
 local PurchasePromptDepsModule = require(Parent.PurchasePromptDeps)
 local PurchasePromptLiteModule = require(Parent.PurchasePromptLite)
@@ -30,6 +33,7 @@ local FFlagAXMISWithBlackbird = SharedFlagsModule.FFlagAXMISWithBlackbird
 local FFlagKeepSideSheetOpenBesideMenu = SharedFlagsModule.FFlagKeepSideSheetOpenBesideMenu
 local WindowStateModule = require(v1.Enums.WindowState)
 local PromptStateModule = require(v1.Enums.PromptState)
+local PublishAssetAnalyticsModule = require(v1.Utils.PublishAssetAnalytics)
 local PurchasePromptApp = nil
 local NewResult = nil
 local NewResult1 = nil
@@ -38,10 +42,11 @@ local BindableEvent1 = Instance.new("BindableEvent")
 
 local function createStore()
 	-- upvalues: ABTestModule (copy), NetworkModule (copy), NewResult1 (ref), AnalyticsModule (copy), PlatformInterfaceModule (copy), ExternalSettingsModule (copy), PublicBindablesModule (copy), BindableEvent (copy), NewResult (ref), Rodux (copy), ReducerModule (copy), ThunkModule (copy), WindowStateModule (copy), PromptStateModule (copy), BindableEvent1 (copy), PurchasePromptLiteModule (copy)
+	local NewABTest = ABTestModule.new()
 	NewResult1 = NetworkModule.new()
 	NewResult = Rodux.Store.new(ReducerModule, {}, {
 		ThunkModule.middleware({
-			[ABTestModule] = ABTestModule.new(),
+			[ABTestModule] = NewABTest,
 			[NetworkModule] = NewResult1,
 			[AnalyticsModule] = AnalyticsModule.new(),
 			[PlatformInterfaceModule] = PlatformInterfaceModule.new(),
@@ -121,7 +126,7 @@ return {
 	Utils = if FFlagAXMISWithBlackbird then {
 		getBlackbirdUpsellBannerProductInfo = require(v1.Utils.getBlackbirdUpsellBannerProductInfo)
 	} else {},
-	PublishAssetAnalytics = require(v1.Utils.PublishAssetAnalytics),
+	PublishAssetAnalytics = PublishAssetAnalyticsModule,
 	UnifiedPurchasePromptContainer = function(p1)
 		-- upvalues: createStore (copy), Roact (copy), UnifiedPurchasePromptModule (copy), NewResult (ref), NewResult1 (ref), FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow (copy), FFlagPurchasePromptSubtitleForTimedOptions (copy)
 		createStore()

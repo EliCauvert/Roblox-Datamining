@@ -1,6 +1,9 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 25.2ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
-local t = {}
+local T = {}
 local PropTypesModule = require(script.Parent.prop_types)
 local Module = {}
 Module.__index = Module
@@ -29,34 +32,34 @@ function Module:encode()
 end
 
 function Module.decode(Buf)
-	-- upvalues: Module (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v21 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v21 = ProtoModule.readVarInt(Buf, v1)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v21 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.kind = {
 					type = "literal",
-					value = t.GenericShareLinkData_GenericShareLinkLiteralData.decode(Buffer1)
+					value = T.GenericShareLinkData_GenericShareLinkLiteralData.decode(Buffer1)
 				}
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v21 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v21 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -65,22 +68,22 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.kind ~= nil and self.kind.type == "literal" then
-		t.literal = self.kind.value:jsonEncode()
+		T.literal = self.kind.value:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
-	-- upvalues: Module (copy), t (copy)
+	-- upvalues: Module (copy), T (copy)
 	local NewModule = Module.new()
 	
 	if self.literal ~= nil then
 		NewModule.kind = {
 			type = "literal",
-			value = t.GenericShareLinkData_GenericShareLinkLiteralData.jsonDecode(self.literal)
+			value = T.GenericShareLinkData_GenericShareLinkLiteralData.jsonDecode(self.literal)
 		}
 	end
 	return NewModule
@@ -90,8 +93,8 @@ Module.descriptor = {
 	name = "GenericShareLinkData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.GenericShareLinkData"
 }
-t.GenericShareLinkData = Module
-TypeRegistryModule.default:register(t.GenericShareLinkData)
+T.GenericShareLinkData = Module
+TypeRegistryModule.default:register(T.GenericShareLinkData)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -127,33 +130,33 @@ end
 function Module1.decode(Buf)
 	-- upvalues: Module1 (copy), ProtoModule (copy), PropTypesModule (copy)
 	local NewModule = Module1.new()
-	local v2 = 0
-	while v2 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v41 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v41 = ProtoModule.readVarInt(Buf, v2)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v41 = ProtoModule.readBuffer(Buf, v2)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.url = PropTypesModule.StringProp.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v41 = ProtoModule.readBuffer(Buf, v2)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.share_url_context = PropTypesModule.StringProp.decode(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
-				v2 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v41 = ProtoModule.readFixed32(Buf, v2)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v41 = ProtoModule.readFixed64(Buf, v2)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -162,15 +165,15 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.url ~= nil then
-		t.url = self.url:jsonEncode()
+		T.url = self.url:jsonEncode()
 	end
 	if self.share_url_context ~= nil then
-		t.shareUrlContext = self.share_url_context:jsonEncode()
+		T.shareUrlContext = self.share_url_context:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module1:jsonDecode()
@@ -193,8 +196,8 @@ Module1.descriptor = {
 	name = "GenericShareLinkData_GenericShareLinkLiteralData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.GenericShareLinkLiteralData"
 }
-t.GenericShareLinkData_GenericShareLinkLiteralData = Module1
-TypeRegistryModule.default:register(t.GenericShareLinkData_GenericShareLinkLiteralData)
+T.GenericShareLinkData_GenericShareLinkLiteralData = Module1
+TypeRegistryModule.default:register(T.GenericShareLinkData_GenericShareLinkLiteralData)
 local Module2 = {}
 Module2.__index = Module2
 
@@ -222,34 +225,34 @@ function Module2:encode()
 end
 
 function Module2.decode(Buf)
-	-- upvalues: Module2 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module2 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module2.new()
-	local v3 = 0
-	while v3 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v59 = ProtoModule.readTag(Buf, v3)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v59 = ProtoModule.readVarInt(Buf, v3)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v59 = ProtoModule.readBuffer(Buf, v3)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.kind = {
 					type = "literal",
-					value = t.ShareLinkFetchData_ShareLinkFetchLiteralData.decode(Buffer1)
+					value = T.ShareLinkFetchData_ShareLinkFetchLiteralData.decode(Buffer1)
 				}
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
-				v3 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v59 = ProtoModule.readFixed32(Buf, v3)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v59 = ProtoModule.readFixed64(Buf, v3)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -258,22 +261,22 @@ function Module2.decode(Buf)
 end
 
 function Module2:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.kind ~= nil and self.kind.type == "literal" then
-		t.literal = self.kind.value:jsonEncode()
+		T.literal = self.kind.value:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module2:jsonDecode()
-	-- upvalues: Module2 (copy), t (copy)
+	-- upvalues: Module2 (copy), T (copy)
 	local NewModule = Module2.new()
 	
 	if self.literal ~= nil then
 		NewModule.kind = {
 			type = "literal",
-			value = t.ShareLinkFetchData_ShareLinkFetchLiteralData.jsonDecode(self.literal)
+			value = T.ShareLinkFetchData_ShareLinkFetchLiteralData.jsonDecode(self.literal)
 		}
 	end
 	return NewModule
@@ -283,8 +286,8 @@ Module2.descriptor = {
 	name = "ShareLinkFetchData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ShareLinkFetchData"
 }
-t.ShareLinkFetchData = Module2
-TypeRegistryModule.default:register(t.ShareLinkFetchData)
+T.ShareLinkFetchData = Module2
+TypeRegistryModule.default:register(T.ShareLinkFetchData)
 local Module3 = {}
 Module3.__index = Module3
 
@@ -324,39 +327,39 @@ function Module3:encode()
 end
 
 function Module3.decode(Buf)
-	-- upvalues: Module3 (copy), ProtoModule (copy), PropTypesModule (copy), t (copy)
+	-- upvalues: Module3 (copy), ProtoModule (copy), PropTypesModule (copy), T (copy)
 	local NewModule = Module3.new()
-	local v4 = 0
-	while v4 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v82 = ProtoModule.readTag(Buf, v4)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v82 = ProtoModule.readVarInt(Buf, v4)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v82 = ProtoModule.readBuffer(Buf, v4)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.share_url_context = PropTypesModule.StringProp.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v82 = ProtoModule.readBuffer(Buf, v4)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.link_type = PropTypesModule.StringProp.decode(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v82 = ProtoModule.readBuffer(Buf, v4)
-				NewModule.link_data = t.ShareLinkPayload.decode(Buffer3)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.link_data = T.ShareLinkPayload.decode(Buffer3)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
-				v4 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v82 = ProtoModule.readFixed32(Buf, v4)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v82 = ProtoModule.readFixed64(Buf, v4)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -365,22 +368,22 @@ function Module3.decode(Buf)
 end
 
 function Module3:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.share_url_context ~= nil then
-		t.shareUrlContext = self.share_url_context:jsonEncode()
+		T.shareUrlContext = self.share_url_context:jsonEncode()
 	end
 	if self.link_type ~= nil then
-		t.linkType = self.link_type:jsonEncode()
+		T.linkType = self.link_type:jsonEncode()
 	end
 	if self.link_data ~= nil then
-		t.linkData = self.link_data:jsonEncode()
+		T.linkData = self.link_data:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module3:jsonDecode()
-	-- upvalues: Module3 (copy), PropTypesModule (copy), t (copy)
+	-- upvalues: Module3 (copy), PropTypesModule (copy), T (copy)
 	local NewModule = Module3.new()
 	
 	if self.share_url_context ~= nil then
@@ -396,10 +399,10 @@ function Module3:jsonDecode()
 		NewModule.link_type = PropTypesModule.StringProp.jsonDecode(self.linkType)
 	end
 	if self.link_data ~= nil then
-		NewModule.link_data = t.ShareLinkPayload.jsonDecode(self.link_data)
+		NewModule.link_data = T.ShareLinkPayload.jsonDecode(self.link_data)
 	end
 	if self.linkData ~= nil then
-		NewModule.link_data = t.ShareLinkPayload.jsonDecode(self.linkData)
+		NewModule.link_data = T.ShareLinkPayload.jsonDecode(self.linkData)
 	end
 	return NewModule
 end
@@ -408,8 +411,8 @@ Module3.descriptor = {
 	name = "ShareLinkFetchData_ShareLinkFetchLiteralData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ShareLinkFetchLiteralData"
 }
-t.ShareLinkFetchData_ShareLinkFetchLiteralData = Module3
-TypeRegistryModule.default:register(t.ShareLinkFetchData_ShareLinkFetchLiteralData)
+T.ShareLinkFetchData_ShareLinkFetchLiteralData = Module3
+TypeRegistryModule.default:register(T.ShareLinkFetchData_ShareLinkFetchLiteralData)
 local Module4 = {}
 Module4.__index = Module4
 
@@ -447,48 +450,48 @@ function Module4:encode()
 end
 
 function Module4.decode(Buf)
-	-- upvalues: Module4 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module4 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module4.new()
-	local v5 = 0
-	while v5 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v107 = ProtoModule.readTag(Buf, v5)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v107 = ProtoModule.readVarInt(Buf, v5)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v107 = ProtoModule.readBuffer(Buf, v5)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "experience_share_link_payload",
-					value = t.ExperienceShareLinkPayload.decode(Buffer1)
+					value = T.ExperienceShareLinkPayload.decode(Buffer1)
 				}
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v107 = ProtoModule.readBuffer(Buf, v5)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "event_share_link_payload",
-					value = t.EventShareLinkPayload.decode(Buffer2)
+					value = T.EventShareLinkPayload.decode(Buffer2)
 				}
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v107 = ProtoModule.readBuffer(Buf, v5)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "landing_page_share_link_payload",
-					value = t.LandingPageShareLinkPayload.decode(Buffer3)
+					value = T.LandingPageShareLinkPayload.decode(Buffer3)
 				}
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v5)
-				v5 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v107 = ProtoModule.readFixed32(Buf, v5)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v107 = ProtoModule.readFixed64(Buf, v5)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -497,64 +500,64 @@ function Module4.decode(Buf)
 end
 
 function Module4:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.oneof_prop ~= nil then
 		if self.oneof_prop.type == "experience_share_link_payload" then
-			t.experienceShareLinkPayload = self.oneof_prop.value:jsonEncode()
+			T.experienceShareLinkPayload = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "event_share_link_payload" then
-			t.eventShareLinkPayload = self.oneof_prop.value:jsonEncode()
+			T.eventShareLinkPayload = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "landing_page_share_link_payload" then
-			t.landingPageShareLinkPayload = self.oneof_prop.value:jsonEncode()
+			T.landingPageShareLinkPayload = self.oneof_prop.value:jsonEncode()
 		end
 	end
-	return t
+	return T
 end
 
 function Module4:jsonDecode()
-	-- upvalues: Module4 (copy), t (copy)
+	-- upvalues: Module4 (copy), T (copy)
 	local NewModule = Module4.new()
 	
 	if self.experience_share_link_payload ~= nil then
 		NewModule.oneof_prop = {
 			type = "experience_share_link_payload",
-			value = t.ExperienceShareLinkPayload.jsonDecode(self.experience_share_link_payload)
+			value = T.ExperienceShareLinkPayload.jsonDecode(self.experience_share_link_payload)
 		}
 	end
 	if self.experienceShareLinkPayload ~= nil then
 		NewModule.oneof_prop = {
 			type = "experience_share_link_payload",
-			value = t.ExperienceShareLinkPayload.jsonDecode(self.experienceShareLinkPayload)
+			value = T.ExperienceShareLinkPayload.jsonDecode(self.experienceShareLinkPayload)
 		}
 	end
 	if self.event_share_link_payload ~= nil then
 		NewModule.oneof_prop = {
 			type = "event_share_link_payload",
-			value = t.EventShareLinkPayload.jsonDecode(self.event_share_link_payload)
+			value = T.EventShareLinkPayload.jsonDecode(self.event_share_link_payload)
 		}
 	end
 	if self.eventShareLinkPayload ~= nil then
 		NewModule.oneof_prop = {
 			type = "event_share_link_payload",
-			value = t.EventShareLinkPayload.jsonDecode(self.eventShareLinkPayload)
+			value = T.EventShareLinkPayload.jsonDecode(self.eventShareLinkPayload)
 		}
 	end
 	if self.landing_page_share_link_payload ~= nil then
 		NewModule.oneof_prop = {
 			type = "landing_page_share_link_payload",
-			value = t.LandingPageShareLinkPayload.jsonDecode(self.landing_page_share_link_payload)
+			value = T.LandingPageShareLinkPayload.jsonDecode(self.landing_page_share_link_payload)
 		}
 	end
 	if self.landingPageShareLinkPayload ~= nil then
 		NewModule.oneof_prop = {
 			type = "landing_page_share_link_payload",
-			value = t.LandingPageShareLinkPayload.jsonDecode(self.landingPageShareLinkPayload)
+			value = T.LandingPageShareLinkPayload.jsonDecode(self.landingPageShareLinkPayload)
 		}
 	end
 	return NewModule
@@ -564,8 +567,8 @@ Module4.descriptor = {
 	name = "ShareLinkPayload",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ShareLinkPayload"
 }
-t.ShareLinkPayload = Module4
-TypeRegistryModule.default:register(t.ShareLinkPayload)
+T.ShareLinkPayload = Module4
+TypeRegistryModule.default:register(T.ShareLinkPayload)
 local Module5 = {}
 Module5.__index = Module5
 
@@ -593,34 +596,34 @@ function Module5:encode()
 end
 
 function Module5.decode(Buf)
-	-- upvalues: Module5 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module5 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module5.new()
-	local v6 = 0
-	while v6 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v126 = ProtoModule.readTag(Buf, v6)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v126 = ProtoModule.readVarInt(Buf, v6)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v126 = ProtoModule.readBuffer(Buf, v6)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.kind = {
 					type = "literal",
-					value = t.ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload.decode(Buffer1)
+					value = T.ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload.decode(Buffer1)
 				}
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v6)
-				v6 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v126 = ProtoModule.readFixed32(Buf, v6)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v126 = ProtoModule.readFixed64(Buf, v6)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -629,22 +632,22 @@ function Module5.decode(Buf)
 end
 
 function Module5:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.kind ~= nil and self.kind.type == "literal" then
-		t.literal = self.kind.value:jsonEncode()
+		T.literal = self.kind.value:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module5:jsonDecode()
-	-- upvalues: Module5 (copy), t (copy)
+	-- upvalues: Module5 (copy), T (copy)
 	local NewModule = Module5.new()
 	
 	if self.literal ~= nil then
 		NewModule.kind = {
 			type = "literal",
-			value = t.ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload.jsonDecode(self.literal)
+			value = T.ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload.jsonDecode(self.literal)
 		}
 	end
 	return NewModule
@@ -654,8 +657,8 @@ Module5.descriptor = {
 	name = "ExperienceShareLinkPayload",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ExperienceShareLinkPayload"
 }
-t.ExperienceShareLinkPayload = Module5
-TypeRegistryModule.default:register(t.ExperienceShareLinkPayload)
+T.ExperienceShareLinkPayload = Module5
+TypeRegistryModule.default:register(T.ExperienceShareLinkPayload)
 local Module6 = {}
 Module6.__index = Module6
 
@@ -685,29 +688,29 @@ end
 function Module6.decode(Buf)
 	-- upvalues: Module6 (copy), ProtoModule (copy), PropTypesModule (copy)
 	local NewModule = Module6.new()
-	local v7 = 0
-	while v7 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v143 = ProtoModule.readTag(Buf, v7)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v143 = ProtoModule.readVarInt(Buf, v7)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v143 = ProtoModule.readBuffer(Buf, v7)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.universe_id = PropTypesModule.StringProp.decode(Buffer1)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v7)
-				v7 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v143 = ProtoModule.readFixed32(Buf, v7)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v143 = ProtoModule.readFixed64(Buf, v7)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -716,12 +719,12 @@ function Module6.decode(Buf)
 end
 
 function Module6:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.universe_id ~= nil then
-		t.universeId = self.universe_id:jsonEncode()
+		T.universeId = self.universe_id:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module6:jsonDecode()
@@ -741,8 +744,8 @@ Module6.descriptor = {
 	name = "ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ExperienceShareLinkLiteralPayload"
 }
-t.ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload = Module6
-TypeRegistryModule.default:register(t.ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload)
+T.ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload = Module6
+TypeRegistryModule.default:register(T.ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload)
 local Module7 = {}
 Module7.__index = Module7
 
@@ -770,34 +773,34 @@ function Module7:encode()
 end
 
 function Module7.decode(Buf)
-	-- upvalues: Module7 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module7 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module7.new()
-	local v8 = 0
-	while v8 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v160 = ProtoModule.readTag(Buf, v8)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v160 = ProtoModule.readVarInt(Buf, v8)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v160 = ProtoModule.readBuffer(Buf, v8)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.kind = {
 					type = "literal",
-					value = t.EventShareLinkPayload_EventShareLinkLiteralPayload.decode(Buffer1)
+					value = T.EventShareLinkPayload_EventShareLinkLiteralPayload.decode(Buffer1)
 				}
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v8)
-				v8 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v160 = ProtoModule.readFixed32(Buf, v8)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v160 = ProtoModule.readFixed64(Buf, v8)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -806,22 +809,22 @@ function Module7.decode(Buf)
 end
 
 function Module7:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.kind ~= nil and self.kind.type == "literal" then
-		t.literal = self.kind.value:jsonEncode()
+		T.literal = self.kind.value:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module7:jsonDecode()
-	-- upvalues: Module7 (copy), t (copy)
+	-- upvalues: Module7 (copy), T (copy)
 	local NewModule = Module7.new()
 	
 	if self.literal ~= nil then
 		NewModule.kind = {
 			type = "literal",
-			value = t.EventShareLinkPayload_EventShareLinkLiteralPayload.jsonDecode(self.literal)
+			value = T.EventShareLinkPayload_EventShareLinkLiteralPayload.jsonDecode(self.literal)
 		}
 	end
 	return NewModule
@@ -831,8 +834,8 @@ Module7.descriptor = {
 	name = "EventShareLinkPayload",
 	fullName = "roblox.apppageplatform.shared.v1beta1.EventShareLinkPayload"
 }
-t.EventShareLinkPayload = Module7
-TypeRegistryModule.default:register(t.EventShareLinkPayload)
+T.EventShareLinkPayload = Module7
+TypeRegistryModule.default:register(T.EventShareLinkPayload)
 local Module8 = {}
 Module8.__index = Module8
 
@@ -862,29 +865,29 @@ end
 function Module8.decode(Buf)
 	-- upvalues: Module8 (copy), ProtoModule (copy), PropTypesModule (copy)
 	local NewModule = Module8.new()
-	local v9 = 0
-	while v9 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v177 = ProtoModule.readTag(Buf, v9)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v177 = ProtoModule.readVarInt(Buf, v9)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v177 = ProtoModule.readBuffer(Buf, v9)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.event_id = PropTypesModule.StringProp.decode(Buffer1)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v9)
-				v9 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v177 = ProtoModule.readFixed32(Buf, v9)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v177 = ProtoModule.readFixed64(Buf, v9)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -893,12 +896,12 @@ function Module8.decode(Buf)
 end
 
 function Module8:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.event_id ~= nil then
-		t.eventId = self.event_id:jsonEncode()
+		T.eventId = self.event_id:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module8:jsonDecode()
@@ -918,8 +921,8 @@ Module8.descriptor = {
 	name = "EventShareLinkPayload_EventShareLinkLiteralPayload",
 	fullName = "roblox.apppageplatform.shared.v1beta1.EventShareLinkLiteralPayload"
 }
-t.EventShareLinkPayload_EventShareLinkLiteralPayload = Module8
-TypeRegistryModule.default:register(t.EventShareLinkPayload_EventShareLinkLiteralPayload)
+T.EventShareLinkPayload_EventShareLinkLiteralPayload = Module8
+TypeRegistryModule.default:register(T.EventShareLinkPayload_EventShareLinkLiteralPayload)
 local Module9 = {}
 Module9.__index = Module9
 
@@ -947,34 +950,34 @@ function Module9:encode()
 end
 
 function Module9.decode(Buf)
-	-- upvalues: Module9 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module9 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module9.new()
-	local v10 = 0
-	while v10 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v194 = ProtoModule.readTag(Buf, v10)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v194 = ProtoModule.readVarInt(Buf, v10)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v194 = ProtoModule.readBuffer(Buf, v10)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.kind = {
 					type = "literal",
-					value = t.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload.decode(Buffer1)
+					value = T.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload.decode(Buffer1)
 				}
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v10)
-				v10 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v194 = ProtoModule.readFixed32(Buf, v10)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v194 = ProtoModule.readFixed64(Buf, v10)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -983,22 +986,22 @@ function Module9.decode(Buf)
 end
 
 function Module9:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.kind ~= nil and self.kind.type == "literal" then
-		t.literal = self.kind.value:jsonEncode()
+		T.literal = self.kind.value:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module9:jsonDecode()
-	-- upvalues: Module9 (copy), t (copy)
+	-- upvalues: Module9 (copy), T (copy)
 	local NewModule = Module9.new()
 	
 	if self.literal ~= nil then
 		NewModule.kind = {
 			type = "literal",
-			value = t.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload.jsonDecode(self.literal)
+			value = T.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload.jsonDecode(self.literal)
 		}
 	end
 	return NewModule
@@ -1008,8 +1011,8 @@ Module9.descriptor = {
 	name = "LandingPageShareLinkPayload",
 	fullName = "roblox.apppageplatform.shared.v1beta1.LandingPageShareLinkPayload"
 }
-t.LandingPageShareLinkPayload = Module9
-TypeRegistryModule.default:register(t.LandingPageShareLinkPayload)
+T.LandingPageShareLinkPayload = Module9
+TypeRegistryModule.default:register(T.LandingPageShareLinkPayload)
 local Module10 = {}
 Module10.__index = Module10
 
@@ -1039,29 +1042,29 @@ end
 function Module10.decode(Buf)
 	-- upvalues: Module10 (copy), ProtoModule (copy), PropTypesModule (copy)
 	local NewModule = Module10.new()
-	local v11 = 0
-	while v11 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v211 = ProtoModule.readTag(Buf, v11)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v211 = ProtoModule.readVarInt(Buf, v11)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v211 = ProtoModule.readBuffer(Buf, v11)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.page = PropTypesModule.StringProp.decode(Buffer1)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v11)
-				v11 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v211 = ProtoModule.readFixed32(Buf, v11)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v211 = ProtoModule.readFixed64(Buf, v11)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1070,12 +1073,12 @@ function Module10.decode(Buf)
 end
 
 function Module10:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.page ~= nil then
-		t.page = self.page:jsonEncode()
+		T.page = self.page:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module10:jsonDecode()
@@ -1092,19 +1095,19 @@ Module10.descriptor = {
 	name = "LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload",
 	fullName = "roblox.apppageplatform.shared.v1beta1.LandingPageShareLinkLiteralPayload"
 }
-t.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload = Module10
-TypeRegistryModule.default:register(t.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload)
+T.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload = Module10
+TypeRegistryModule.default:register(T.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload)
 
 return {
-	GenericShareLinkData = t.GenericShareLinkData,
-	GenericShareLinkData_GenericShareLinkLiteralData = t.GenericShareLinkData_GenericShareLinkLiteralData,
-	ShareLinkFetchData = t.ShareLinkFetchData,
-	ShareLinkFetchData_ShareLinkFetchLiteralData = t.ShareLinkFetchData_ShareLinkFetchLiteralData,
-	ShareLinkPayload = t.ShareLinkPayload,
-	ExperienceShareLinkPayload = t.ExperienceShareLinkPayload,
-	ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload = t.ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload,
-	EventShareLinkPayload = t.EventShareLinkPayload,
-	EventShareLinkPayload_EventShareLinkLiteralPayload = t.EventShareLinkPayload_EventShareLinkLiteralPayload,
-	LandingPageShareLinkPayload = t.LandingPageShareLinkPayload,
-	LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload = t.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload
+	GenericShareLinkData = T.GenericShareLinkData,
+	GenericShareLinkData_GenericShareLinkLiteralData = T.GenericShareLinkData_GenericShareLinkLiteralData,
+	ShareLinkFetchData = T.ShareLinkFetchData,
+	ShareLinkFetchData_ShareLinkFetchLiteralData = T.ShareLinkFetchData_ShareLinkFetchLiteralData,
+	ShareLinkPayload = T.ShareLinkPayload,
+	ExperienceShareLinkPayload = T.ExperienceShareLinkPayload,
+	ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload = T.ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload,
+	EventShareLinkPayload = T.EventShareLinkPayload,
+	EventShareLinkPayload_EventShareLinkLiteralPayload = T.EventShareLinkPayload_EventShareLinkLiteralPayload,
+	LandingPageShareLinkPayload = T.LandingPageShareLinkPayload,
+	LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload = T.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload
 }

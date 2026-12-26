@@ -1,10 +1,13 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local ReactModule = require(ProfilePlatform.Parent.React)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local InsertServiceLoadAssetModule = require(ProfilePlatform.Utils.insertServiceLoadAsset)
 local UseProfileJsonComponentModule = require(ProfilePlatform.Hooks.useProfileJsonComponent)
 
-local function _(p1): number?
+local function parseAssetId(p1): number?
 	if p1 == nil then
 		return nil
 	end
@@ -40,8 +43,8 @@ local function findInnerImageId(Object): number?
 			return nil
 		end
 		local Value = nil
-		for _, descendant in ipairs(Object:GetDescendants()) do
-			local ImageId = descendant:FindFirstChild("ImageId")
+		for _, Descendant in ipairs(Object:GetDescendants()) do
+			local ImageId = Descendant:FindFirstChild("ImageId")
 			
 			if ImageId ~= nil and (ImageId:IsA("IntValue") or ImageId:IsA("NumberValue")) then
 				Value = ImageId.Value
@@ -59,27 +62,33 @@ return function()
 	-- upvalues: UseProfileJsonComponentModule (copy), EnumsModule (copy), ReactModule (copy), InsertServiceLoadAssetModule (copy), findInnerImageId (copy)
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(EnumsModule.Components.ProfileBackground)
 	local v1 = nil
-	repeat
-		if UseProfileJsonComponentModuleResult == nil then
-			v1 = nil
-			break
-		end
+	
+	if UseProfileJsonComponentModuleResult == nil then
+		v1 = nil
+	else
 		local AssetId: number = UseProfileJsonComponentModuleResult.assetId
 		
 		if type(AssetId) == "number" and AssetId > 0 then
 			v1 = AssetId
-			break
-		end
-		if type(AssetId) == "string" then
-			local Number: number? = tonumber(AssetId)
+		else
+			local Flag = false
 			
-			if Number and Number > 0 then
-				v1 = Number
-				break
+			if type(AssetId) == "string" then
+				local Number: number? = tonumber(AssetId)
+				
+				if Number and Number > 0 then
+					v1 = Number
+				else
+					Flag = true
+				end
+			else
+				Flag = true
+			end
+			if Flag then
+				v1 = nil
 			end
 		end
-		v1 = nil
-	until true
+	end
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	ReactModule.useEffect(function()
 		-- upvalues: v1 (copy), UseStateResult2 (copy), InsertServiceLoadAssetModule (upval), findInnerImageId (upval)
@@ -102,8 +111,6 @@ return function()
 				if Flag then return end
 				if InnerImageId == nil then
 					UseStateResult2(nil)
-					
-					return
 				else
 					UseStateResult2("rbxassetid://" .. tostring(InnerImageId))
 				end

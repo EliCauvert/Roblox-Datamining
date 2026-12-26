@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local GuiService = game:GetService("GuiService")
 local ReactModule = require(game:GetService("CorePackages").Packages.React)
 
 return function(Callback, p1)
@@ -13,12 +16,12 @@ return function(Callback, p1)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult (copy), UseStateResult2_1 (copy), GuiService (upval)
 		if UseStateResult then
-			local function updateIsSelected()
+			local function updateIsSelected() --[[ Line: 35 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: UseStateResult2_1 (upval), GuiService (upval), UseStateResult (upval)
 				UseStateResult2_1(GuiService.SelectedCoreObject == UseStateResult)
 			end
 			
-			UseStateResult2_1(GuiService.SelectedCoreObject == UseStateResult)
+			updateIsSelected()
 			local Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(updateIsSelected)
 			
 			return function()

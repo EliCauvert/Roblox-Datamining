@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local PromiseModule = require(Parent.Promise)
 local PerformFetch = require(Parent.Http).PerformFetch
@@ -7,13 +10,13 @@ local CountryCodeModule = require(AuthCommon.Models.CountryCode)
 local SetCountryCodeListModule = require(AuthCommon.Actions.SetCountryCodeList)
 local FFlagUseSignalsForCountryCodeList = require(Parent.SharedFlags).FFlagUseSignalsForCountryCodeList
 local GetCountryCodeListStoreModule = require(AuthCommon.Stores.GetCountryCodeListStore)
-local ApiFetchCountryCodesModule = {
+local Module = {
 	_updateStoreWithCountryCodes = function(p1, p2)
 		-- upvalues: CountryCodeModule (copy), FFlagUseSignalsForCountryCodeList (copy), GetCountryCodeListStoreModule (copy), SetCountryCodeListModule (copy), PromiseModule (copy)
 		local FromJSONResults = {}
 		
-		for i, value in pairs(p2.responseBody) do
-			FromJSONResults[i] = CountryCodeModule.fromJSON(value)
+		for i, Value in pairs(p2.responseBody) do
+			FromJSONResults[i] = CountryCodeModule.fromJSON(Value)
 		end
 		if FFlagUseSignalsForCountryCodeList then
 			GetCountryCodeListStoreModule(false).setCountryCodeList(FromJSONResults)
@@ -24,20 +27,24 @@ local ApiFetchCountryCodesModule = {
 	end
 }
 
-function ApiFetchCountryCodesModule.Fetch(p3)
-	-- upvalues: PerformFetch (copy), GetCountryCodesModule (copy), ApiFetchCountryCodesModule (copy), PromiseModule (copy)
+function Module.Fetch(p3)
+	-- upvalues: PerformFetch (copy), GetCountryCodesModule (copy), Module (copy), PromiseModule (copy)
 	return PerformFetch.Single("luaapp.countriesapi.countrycodes", function(p4)
-		-- upvalues: GetCountryCodesModule (upval), p3 (copy), ApiFetchCountryCodesModule (upval), PromiseModule (upval)
+		-- upvalues: GetCountryCodesModule (upval), p3 (copy), Module (upval), PromiseModule (upval)
 		return GetCountryCodesModule(p3):andThen(function(Result)
-			-- upvalues: ApiFetchCountryCodesModule (upval), p4 (copy), PromiseModule (upval)
-			return if Result and Result.responseBody then ApiFetchCountryCodesModule._updateStoreWithCountryCodes(p4, Result) else PromiseModule.reject()
+			-- upvalues: Module (upval), p4 (copy), PromiseModule (upval)
+			if Result and Result.responseBody then
+				return Module._updateStoreWithCountryCodes(p4, Result)
+			else
+				return PromiseModule.reject()
+			end
 		end)
 	end)
 end
 
-function ApiFetchCountryCodesModule.GetFetchingStatus(p3)
+function Module.GetFetchingStatus(p3)
 	-- upvalues: PerformFetch (copy)
 	return PerformFetch.GetStatus(p3, "luaapp.countriesapi.countrycodes")
 end
 
-return ApiFetchCountryCodesModule
+return Module

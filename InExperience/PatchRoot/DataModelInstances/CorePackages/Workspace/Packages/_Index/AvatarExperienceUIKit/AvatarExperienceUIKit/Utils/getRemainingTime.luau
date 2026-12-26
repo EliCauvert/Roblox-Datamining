@@ -1,4 +1,7 @@
-﻿local function convertSecondsToTimeFrames(Value: number)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local function convertSecondsToTimeFrames(Value: number)
 	return if Value >= 86400 then {
 		unit = "days",
 		value = math.floor(Value / 86400),

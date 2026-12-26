@@ -1,10 +1,15 @@
-﻿local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
 local Parent = SocialServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local FoundationModule = require(Parent.Foundation)
+local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SignalsReactModule = require(Parent.SignalsReact)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local FirePlayerFriendAddTelemetryModule = require(SocialServerDrivenUi.Analytics.firePlayerFriendAddTelemetry)
 local SduiRequestFriendshipActionModule = require(SocialServerDrivenUi.Actions.SduiRequestFriendshipAction)
 local GetCurrentUserIdModule = require(SocialServerDrivenUi.Common.getCurrentUserId)
@@ -12,7 +17,7 @@ local FriendsStore = require(Parent.DataHydration).Friends.FriendsStore
 local FriendsStoreChallengeNetworkModule = require(SocialServerDrivenUi.Networking.friendsStoreChallengeNetwork)
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local Enums = require(Parent.FriendsNetworking).Enums
-local SduiActionType = require(Parent.SduiCoreSystem).SduiActionType
+local SduiActionType = SduiCoreSystemModule.SduiActionType
 local IconButton = FoundationModule.IconButton
 local Enums1 = FoundationModule.Enums
 local FFlagSduiSearchPeoplePlayerTileTelemetry = SharedFlagsModule.FFlagSduiSearchPeoplePlayerTileTelemetry
@@ -59,20 +64,26 @@ return ReactModule.memo(function(p1)
 		p1.analyticsContext, p1.sduiContext
 	})
 	
-	return if UseSignalStateResult == nil or UseSignalStateResult == Enum.FriendStatus.Friend then nil elseif FFlagSduiFriendRequestButtonHideForSelfModule and UserId ~= nil and UserId == GetCurrentUserIdModule() then nil else ReactModule.createElement("TextButton", {
-		BackgroundTransparency = 1,
-		Text = "",
-		AutomaticSize = Enum.AutomaticSize.XY,
-		LayoutOrder = p1.layoutOrder,
-		Visible = p1.visible == nil or p1.visible
-	}, {
-		Button = ReactModule.createElement(IconButton, {
-			icon = "icons/common/plus_small",
-			isCircular = true,
-			variant = Enums1.ButtonVariant.OverMedia,
-			isDisabled = IsUseSignalStateResultMatch,
-			size = p1.size or Small,
-			onActivated = UseResult
+	if UseSignalStateResult == nil or UseSignalStateResult == Enum.FriendStatus.Friend then
+		return nil
+	elseif FFlagSduiFriendRequestButtonHideForSelfModule and UserId ~= nil and UserId == GetCurrentUserIdModule() then
+		return nil
+	else
+		return ReactModule.createElement("TextButton", {
+			BackgroundTransparency = 1,
+			Text = "",
+			AutomaticSize = Enum.AutomaticSize.XY,
+			LayoutOrder = p1.layoutOrder,
+			Visible = p1.visible == nil or p1.visible
+		}, {
+			Button = ReactModule.createElement(IconButton, {
+				icon = "icons/common/plus_small",
+				isCircular = true,
+				variant = Enums1.ButtonVariant.OverMedia,
+				isDisabled = IsUseSignalStateResultMatch,
+				size = p1.size or Small,
+				onActivated = UseResult
+			})
 		})
-	})
+	end
 end)

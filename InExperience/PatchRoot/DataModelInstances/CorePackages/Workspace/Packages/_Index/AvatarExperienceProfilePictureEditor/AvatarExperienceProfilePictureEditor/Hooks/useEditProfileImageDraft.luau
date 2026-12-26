@@ -1,4 +1,7 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local FFlagEditProfileFramesEnabled = require(Parent.SharedFlags).FFlagEditProfileFramesEnabled
 local ReactModule = require(Parent.React)
@@ -31,8 +34,6 @@ return function(p1)
 		
 		if FFlagEditProfileFramesEnabled and ShowFrames then
 			UseStateResult2_1(SavedFrameAssetId or ConstantsModule.ProfileFrameNoneId)
-			
-			return
 		else
 			UseStateResult2_1(nil)
 		end
@@ -66,8 +67,6 @@ return function(p1)
 			UseRefResult1.current = true
 			UseRefResult2.current = InitialFrameSelectionRequestId
 			UseStateResult2_1(if InitialFrameAssetId == nil or not IsInitialFrameAvailable then SavedFrameAssetId or ConstantsModule.ProfileFrameNoneId else InitialFrameAssetId)
-			
-			return
 		end
 	end, {
 		InitialFrameAssetId, InitialFrameSelectionRequestId,

@@ -1,43 +1,46 @@
-﻿local GetMockNameModule = require(script.Parent.getMockName)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local GetMockNameModule = require(script.Parent.getMockName)
 local _ = require(script.Parent.Parent.Types.ContactTypes)
 local DashModule = require(script.Parent.Parent.Parent.Dash)
-local DeviceContactModule = {}
+local Module = {}
 
-function DeviceContactModule.new(JoinResult)
-	-- upvalues: DeviceContactModule (copy)
-	DeviceContactModule.__index = DeviceContactModule
-	local config = {
+function Module.new(JoinResult)
+	-- upvalues: Module (copy)
+	Module.__index = Module
+	local Data = {
 		id = JoinResult.id,
 		phoneNumbers = JoinResult.phoneNumbers,
 		contactName = JoinResult.contactName
 	}
-	setmetatable(config, DeviceContactModule)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function DeviceContactModule.mock(p1)
-	-- upvalues: GetMockNameModule (copy), DashModule (copy), DeviceContactModule (copy)
+function Module.mock(p1)
+	-- upvalues: GetMockNameModule (copy), DashModule (copy), Module (copy)
 	local MockNameModule = GetMockNameModule()
 	
-	return DeviceContactModule.new((DashModule.join({
+	return Module.new((DashModule.join({
 		id = MockNameModule,
 		contactName = MockNameModule,
 		phoneNumbers = { "123456" }
 	}, p1)))
 end
 
-function DeviceContactModule.formatFromDevice(p1)
-	-- upvalues: DeviceContactModule (copy)
-	return DeviceContactModule.new({
-		id = DeviceContactModule.generateId(p1),
+function Module.formatFromDevice(p1)
+	-- upvalues: Module (copy)
+	return Module.new({
+		id = Module.generateId(p1),
 		contactName = (p1.firstname or "") .. " " .. (p1.lastname or ""),
 		phoneNumbers = p1.phonenumber
 	})
 end
 
-function DeviceContactModule.generateId(p1): string
+function Module.generateId(p1): string
 	return (p1.firstname or "") .. (p1.lastname or "") .. tostring(p1.phonenumber[1])
 end
 
-return DeviceContactModule
+return Module

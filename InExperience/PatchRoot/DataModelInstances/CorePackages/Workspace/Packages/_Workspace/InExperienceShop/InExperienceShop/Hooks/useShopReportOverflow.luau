@@ -1,4 +1,7 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.GenericAbuseReporting.AbuseVector)
@@ -10,7 +13,7 @@ return {
 		-- upvalues: ReactModule (copy), FFlagEnableContentPersonalizationForExperienceShopModule (copy), ShopOverflowConstantsModule (copy), Parent (copy)
 		local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 		local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
-		local config = {
+		local Data = {
 			isOverflowMenuOpen = UseStateResult,
 			reportSession = UseStateResult1,
 			isReportingEnabled = p1.isReportingEnabled,
@@ -37,8 +40,6 @@ return {
 				if tostring(p2) ~= ShopOverflowConstantsModule.REPORT_MENU_ITEM_ID then return end
 				if p1.isReportingEnabled then
 					UseStateResult2_1(p1.buildReportSession())
-					
-					return
 				end
 			end, {
 				p1.isReportingEnabled,
@@ -52,8 +53,8 @@ return {
 		}
 		
 		if FFlagEnableContentPersonalizationForExperienceShopModule then
-			config.isContentPersonalizationEnabled = p1.isContentPersonalizationEnabled == true
+			Data.isContentPersonalizationEnabled = p1.isContentPersonalizationEnabled == true
 		end
-		return config
+		return Data
 	end
 }

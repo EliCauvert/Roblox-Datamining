@@ -1,13 +1,16 @@
-﻿game:DefineFastString("UGCValidateAnimationHeightTol", "-3.1")
-local GetFStringUGCValidateAnimationHeightTolModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+game:DefineFastString("UGCValidateAnimationHeightTol", "-3.1")
+local Module = {
 	asString = function()
 		return game:GetFastString("UGCValidateAnimationHeightTol")
 	end
 }
 
-function GetFStringUGCValidateAnimationHeightTolModule.asNumber(): number
-	-- upvalues: GetFStringUGCValidateAnimationHeightTolModule (copy)
-	return (tonumber(GetFStringUGCValidateAnimationHeightTolModule.asString()))
+function Module.asNumber(): number
+	-- upvalues: Module (copy)
+	return (tonumber(Module.asString()))
 end
 
-return GetFStringUGCValidateAnimationHeightTolModule
+return Module

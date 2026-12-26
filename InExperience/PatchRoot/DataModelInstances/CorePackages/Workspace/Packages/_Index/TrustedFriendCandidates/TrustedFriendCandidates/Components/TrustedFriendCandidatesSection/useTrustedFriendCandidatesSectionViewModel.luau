@@ -1,8 +1,13 @@
-﻿local TrustedFriendCandidates = script:FindFirstAncestor("TrustedFriendCandidates")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local TrustedFriendCandidates = script:FindFirstAncestor("TrustedFriendCandidates")
 local Parent = TrustedFriendCandidates.Parent
 local AppCommonLibModule = require(Parent.AppCommonLib)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
+local DataHydrationModule = require(Parent.DataHydration)
+local UserListModule = require(Parent.UserList)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local EventNamesModule = require(TrustedFriendCandidates.Analytics.EventNames)
 local TrustedFriendCandidateRowModule = require(TrustedFriendCandidates.Components.TrustedFriendCandidateRow)
@@ -10,9 +15,9 @@ local ReadCandidateProfileInsightModule = require(TrustedFriendCandidates.Compon
 local FireAnalyticsEventModule = require(TrustedFriendCandidates.Analytics.fireAnalyticsEvent)
 local UseFireRowSeenEventModule = require(TrustedFriendCandidates.Analytics.useFireRowSeenEvent)
 local _ = require(script.Parent.TrustedFriendCandidatesSectionView)
-local TrustedConnectionsStore = require(Parent.DataHydration).TrustedConnections.TrustedConnectionsStore
+local TrustedConnectionsStore = DataHydrationModule.TrustedConnections.TrustedConnectionsStore
 local FFlagFriendsLandingRefreshKeepsFilter = require(Parent.SharedFlags).FFlagFriendsLandingRefreshKeepsFilter
-local User = require(Parent.UserList).Enums.EntityType.User
+local User = UserListModule.Enums.EntityType.User
 
 return function(p1)
 	-- upvalues: ReactModule (copy), TrustedConnectionsStore (copy), SignalsReactModule (copy), UseLocalizationFunction (copy), User (copy), AppCommonLibModule (copy), UseFireRowSeenEventModule (copy), FireAnalyticsEventModule (copy), EventNamesModule (copy), FFlagFriendsLandingRefreshKeepsFilter (copy), ReadCandidateProfileInsightModule (copy), TrustedFriendCandidateRowModule (copy)
@@ -26,8 +31,8 @@ return function(p1)
 		local List = {}
 		
 		if UseSignalStateResult then
-			for _, candidate in UseSignalStateResult.candidates do
-				table.insert(List, { id = candidate.id, type = User })
+			for _, Candidate in UseSignalStateResult.candidates do
+				table.insert(List, { id = Candidate.id, type = User })
 			end
 		end
 		return List
@@ -62,8 +67,8 @@ return function(p1)
 			-- upvalues: TrustedConnectionsStore (upval), UseMemoResult (upval), ReadCandidateProfileInsightModule (upval)
 			TrustedConnectionsStore.get().refetchTrustedFriendCandidates()
 			
-			for _, value in UseMemoResult do
-				ReadCandidateProfileInsightModule(value.id)
+			for _, Value in UseMemoResult do
+				ReadCandidateProfileInsightModule(Value.id)
 			end
 		end else TrustedConnectionsStore.get().refetchTrustedFriendCandidates)
 		

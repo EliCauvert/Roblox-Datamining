@@ -1,34 +1,37 @@
-﻿local AppFontsModule = {}
-AppFontsModule.__index = AppFontsModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
 
-function AppFontsModule.new(_enableNewFont)
-	-- upvalues: AppFontsModule (copy)
-	local config = { _enableNewFont = _enableNewFont }
-	setmetatable(config, AppFontsModule)
+local Module = {}
+Module.__index = Module
+
+function Module.new(_enableNewFont)
+	-- upvalues: Module (copy)
+	local Data = { _enableNewFont = _enableNewFont }
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function AppFontsModule.getDefault(p1)
+function Module.getDefault(p1)
 	return if p1._enableNewFont then Enum.Font.BuilderSans else Enum.Font.Gotham
 end
 
-function AppFontsModule.getMedium(p1)
+function Module.getMedium(p1)
 	return if p1._enableNewFont then Enum.Font.BuilderSansMedium else Enum.Font.GothamMedium
 end
 
-function AppFontsModule.getBlack(p1)
+function Module.getBlack(p1)
 	return if p1._enableNewFont then Enum.Font.BuilderSansExtraBold else Enum.Font.GothamBlack
 end
 
-function AppFontsModule.getBold(p1)
+function Module.getBold(p1)
 	return if p1._enableNewFont then Enum.Font.BuilderSansBold else Enum.Font.GothamBold
 end
 
-function AppFontsModule.getSemibold(p1)
+function Module.getSemibold(p1)
 	return if p1._enableNewFont then Enum.Font.BuilderSansMedium else Enum.Font.GothamMedium
 end
 
-AppFontsModule.default = AppFontsModule.new(true)
+Module.default = Module.new(true)
 
-return AppFontsModule
+return Module

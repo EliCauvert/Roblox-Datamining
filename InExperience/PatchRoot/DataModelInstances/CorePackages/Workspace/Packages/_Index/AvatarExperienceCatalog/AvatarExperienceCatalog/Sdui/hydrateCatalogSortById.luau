@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local _ = require(Parent.AvatarExperienceRodux)
 local DataHydrationModule = require(Parent.DataHydration)
@@ -17,35 +20,37 @@ return function(Callback, p1, Callback1, p2, p3, p4)
 	if not DataResult or not DataResult.content then
 		return PromiseModule.resolve()
 	end
-	local t = {}
-	CollectDedupedHydrationContentModule(DataResult.content, t, {}, nil)
+	local T = {}
+	CollectDedupedHydrationContentModule(DataResult.content, T, {}, nil)
 	local List = nil
 	
 	if p4 then
 		List = {}
 		
-		for _, value in t do
-			local v1 = p4[tostring(value.type)]
+		for _, Value in T do
+			local v1 = p4[tostring(Value.type)]
 			
-			if not v1 or not v1[tostring(value.id)] then
-				table.insert(List, value)
+			if not v1 or not v1[tostring(Value.id)] then
+				table.insert(List, Value)
 			end
 		end
 	else
-		List = t
+		List = T
 	end
-	return if #List == 0 then PromiseModule.resolve() else p2.HydrateWidgetContent(p1, List):andThen(function(Result)
-		-- upvalues: BuildHydrationReduxPayloadModule (upval), List (ref), Callback (copy), Callback1 (copy)
-		local ResponseBody = if Result then Result.responseBody else nil
-		local HydratedContent = if ResponseBody then ResponseBody.hydratedContent else nil
-		
-		if HydratedContent ~= nil then
-			Callback(Callback1((BuildHydrationReduxPayloadModule(HydratedContent, List))))
+	if #List == 0 then
+		return PromiseModule.resolve()
+	else
+		return p2.HydrateWidgetContent(p1, List):andThen(function(Result)
+			-- upvalues: BuildHydrationReduxPayloadModule (upval), List (ref), Callback (copy), Callback1 (copy)
+			local ResponseBody = if Result then Result.responseBody else nil
+			local HydratedContent = if ResponseBody then ResponseBody.hydratedContent else nil
 			
-			return
-		end
-	end):catch(function(Err)
-		-- upvalues: Logging (upval), p3 (copy)
-		Logging.warn("hydrateCatalogSortById: HydrateWidgetContent failed for sort " .. p3 .. ": " .. tostring(Err))
-	end)
+			if HydratedContent ~= nil then
+				Callback(Callback1((BuildHydrationReduxPayloadModule(HydratedContent, List))))
+			end
+		end):catch(function(Err)
+			-- upvalues: Logging (upval), p3 (copy)
+			Logging.warn("hydrateCatalogSortById: HydrateWidgetContent failed for sort " .. p3 .. ": " .. tostring(Err))
+		end)
+	end
 end

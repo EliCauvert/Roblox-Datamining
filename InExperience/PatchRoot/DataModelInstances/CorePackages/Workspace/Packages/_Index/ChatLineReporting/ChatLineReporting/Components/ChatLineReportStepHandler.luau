@@ -1,4 +1,7 @@
-﻿local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
+
+local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
 local Players = game:GetService("Players")
 local Parent = ChatLineReporting.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -28,14 +31,14 @@ local SSUIMetaLuaEngineFeature = game:GetEngineFeature("SSUIMetaLua")
 local FFlagEnableGlobalChatAbuseReporting = require(Parent.SharedFlags).FFlagEnableGlobalChatAbuseReporting
 local FFlagGenericAbuseReportingGranularExports = require(Parent.SharedFlags).FFlagGenericAbuseReportingGranularExports
 local FFlagEnableChatReportingTextChannelTag = require(Parent.SharedFlags).FFlagEnableChatReportingTextChannelTag
-local config = { stiffness = 400, damping = 40, mass = 1 }
-local EventMap = {
+local Config = { stiffness = 400, damping = 40, mass = 1 }
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ConstantsModule (copy), AnalyticsReducerModule (copy), GuiService (copy), UseLocalizationFunction (copy), UseTokensFunction (copy), IsSystemMessageModule (copy), FFlagEnableGlobalChatAbuseReporting (copy), SSUIMetaLuaEngineFeature (copy), ReactOtterModule (copy), NotificationModalsManagerModule (copy), Images (copy), config (copy), ChatLineReportAnalyticsModule (copy), FFlagEnableChatReportingTextChannelTag (copy), BuildReportModule (copy), Players (copy), CryoModule (copy), ChatLineReportSelectionModalOldModule (copy), DefaultReportDialogModule (copy), ChatLineReportVerbatimModule (copy), FFlagGenericAbuseReportingGranularExports (copy), ReportCategoriesModule (copy), ChatLineReportCompleteModalModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusRoot (copy), EventMap (copy), FocusNavigableSurfaceIdentifierEnum (copy)
+	-- upvalues: ReactModule (copy), ConstantsModule (copy), AnalyticsReducerModule (copy), GuiService (copy), UseLocalizationFunction (copy), UseTokensFunction (copy), IsSystemMessageModule (copy), FFlagEnableGlobalChatAbuseReporting (copy), SSUIMetaLuaEngineFeature (copy), ReactOtterModule (copy), NotificationModalsManagerModule (copy), Images (copy), Config (copy), ChatLineReportAnalyticsModule (copy), FFlagEnableChatReportingTextChannelTag (copy), BuildReportModule (copy), Players (copy), CryoModule (copy), ChatLineReportSelectionModalOldModule (copy), DefaultReportDialogModule (copy), ChatLineReportVerbatimModule (copy), FFlagGenericAbuseReportingGranularExports (copy), ReportCategoriesModule (copy), ChatLineReportCompleteModalModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusRoot (copy), Map (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(ConstantsModule.ReportSteps.SELECT)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local UseReducerResult, UseReducerResult2 = ReactModule.useReducer(AnalyticsReducerModule, ConstantsModule.AnalyticsInitialState)
@@ -80,11 +83,11 @@ return function(p1)
 		local Selectable_chat_history_size = 0
 		local Num_non_general_channel_chats = 0
 		
-		for _, message in ipairs(p1.messages) do
-			if not IsSystemMessageModule(message) then
+		for _, Message in ipairs(p1.messages) do
+			if not IsSystemMessageModule(Message) then
 				Selectable_chat_history_size += 1
 				
-				if if FFlagEnableGlobalChatAbuseReporting then message.textChannel and message.textChannel.Name ~= ConstantsModule.ChannelTypes.General else message.textChannel.Name ~= ConstantsModule.ChannelTypes.General then
+				if if FFlagEnableGlobalChatAbuseReporting then Message.textChannel and Message.textChannel.Name ~= ConstantsModule.ChannelTypes.General else Message.textChannel.Name ~= ConstantsModule.ChannelTypes.General then
 					Num_non_general_channel_chats += 1
 				end
 			end
@@ -121,8 +124,6 @@ return function(p1)
 				
 				if UseStateResult3 then
 					SafetyService:ReportChatLineReportingOpen()
-					
-					return
 				else
 					SafetyService:ReportChatLineReportingClose()
 				end
@@ -165,8 +166,8 @@ return function(p1)
 		return if UseStateResult3 then 0 else 1
 	end, { UseStateResult3 })
 	ReactModule.useEffect(function()
-		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseMemoResult (copy), config (upval)
-		UseAnimatedBindingResult2(ReactOtterModule.spring(UseMemoResult, config))
+		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseMemoResult (copy), Config (upval)
+		UseAnimatedBindingResult2(ReactOtterModule.spring(UseMemoResult, Config))
 	end, { UseMemoResult })
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult1 (copy), UseStateResult2 (copy), ConstantsModule (upval)
@@ -221,8 +222,6 @@ return function(p1)
 			UseStateResult2_6(p2.args.RBX_NAME)
 			UseStateResult2_4(true)
 			UseStateResult2_2(false)
-			
-			return
 		else
 			ChatLineReportAnalyticsModule(UseReducerResult, 1, false)
 			UseStateResult2_2(false)
@@ -234,6 +233,63 @@ return function(p1)
 		UseStateResult2_2(false)
 	end, { UseReducerResult })
 	local Callback = if UseStateResult == ConstantsModule.ReportSteps.COMPLETE then UseResult5 else UseResult1
+	local TextButton = ReactModule.createElement("TextButton", {
+		Active = UseAnimatedBindingResult:map(function(p2): boolean
+			return p2 == 0
+		end),
+		AutoButtonColor = false,
+		BorderSizePixel = 0,
+		BackgroundTransparency = UseAnimatedBindingResult:map(function(A: number): number
+			return A + 0.3
+		end),
+		BackgroundColor3 = Color3.fromHex("#000000"),
+		Text = "",
+		Selectable = false,
+		Size = UDim2.new(1, 0, 1, 0),
+		Position = UDim2.fromScale(0.5, 0.5),
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		[ReactModule.Event.Activated] = Callback,
+		ZIndex = 10
+	}, {
+		Frame = ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			Size = UDim2.new(1, 0, 1, 0),
+			Position = UseAnimatedBindingResult:map(function(YScale): UDim2
+				-- upvalues: UseStateResult4 (copy)
+				if UseStateResult4 then
+					return UDim2.new(0, 0, -YScale, 0)
+				else
+					return UDim2.new(0, 0, YScale, 0)
+				end
+			end)
+		}, {
+			ChatLineReportStep = if UseStateResult == ConstantsModule.ReportSteps.SELECT then ReactModule.createElement(ChatLineReportSelectionModalOldModule, {
+				onContinue = UseResult,
+				onBack = UseResult1,
+				messages = p1.messages,
+				selectedMessage = UseStateResult1,
+				setSelectedMessage = UseStateResult2_1,
+				analyticsDispatch = UseReducerResult2
+			}) elseif UseStateResult == ConstantsModule.ReportSteps.SUBMIT then ReactModule.createElement(DefaultReportDialogModule, {
+				analyticsContext = "ReportViaChatLine",
+				topCustomComponent = ReactModule.createElement(ChatLineReportVerbatimModule, { selectedMessage = UseStateResult1 }),
+				onSubmitProps = { hasNextSteps = true, onProceedToNextStep = UseResult3 },
+				localizationKeys = if FFlagGenericAbuseReportingGranularExports then ConstantsModule.SubmitDialogLocalizationKeys else ConstantsModule.GenericAbuseReportingLocalizationKeys,
+				onCloseProps = {
+					hasPreviousSteps = true,
+					onBackToPreviousStep = UseResult2
+				},
+				reportCategories = ReportCategoriesModule,
+				onBeforeSubmitAnalytics = function(p2)
+					return p2
+				end
+			}) elseif UseStateResult == ConstantsModule.ReportSteps.COMPLETE then ReactModule.createElement(ChatLineReportCompleteModalModule, {
+				localizationKeys = if FFlagGenericAbuseReportingGranularExports then ConstantsModule.CompleteDialogLocalizationKeys else ConstantsModule.GenericAbuseReportingLocalizationKeys,
+				onDismiss = UseResult4,
+				selectedMessage = UseStateResult1
+			}) else nil
+		})
+	})
 	
 	return ReactModule.createElement(FocusRoot, {
 		isAutoFocusRoot = true,
@@ -250,61 +306,7 @@ return function(p1)
 				}
 			}
 		end, { Callback }),
-		eventMap = EventMap,
+		eventMap = Map,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp
-	}, {
-		ChatLineReportStepHandler = ReactModule.createElement("TextButton", {
-			Active = UseAnimatedBindingResult:map(function(p2): boolean
-				return p2 == 0
-			end),
-			AutoButtonColor = false,
-			BorderSizePixel = 0,
-			BackgroundTransparency = UseAnimatedBindingResult:map(function(p2: number): number
-				return p2 + 0.3
-			end),
-			BackgroundColor3 = Color3.fromHex("#000000"),
-			Text = "",
-			Selectable = false,
-			Size = UDim2.new(1, 0, 1, 0),
-			Position = UDim2.fromScale(0.5, 0.5),
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			[ReactModule.Event.Activated] = Callback,
-			ZIndex = 10
-		}, {
-			Frame = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				Size = UDim2.new(1, 0, 1, 0),
-				Position = UseAnimatedBindingResult:map(function(YScale): UDim2
-					-- upvalues: UseStateResult4 (copy)
-					return if UseStateResult4 then UDim2.new(0, 0, -YScale, 0) else UDim2.new(0, 0, YScale, 0)
-				end)
-			}, {
-				ChatLineReportStep = if UseStateResult == ConstantsModule.ReportSteps.SELECT then ReactModule.createElement(ChatLineReportSelectionModalOldModule, {
-					onContinue = UseResult,
-					onBack = UseResult1,
-					messages = p1.messages,
-					selectedMessage = UseStateResult1,
-					setSelectedMessage = UseStateResult2_1,
-					analyticsDispatch = UseReducerResult2
-				}) elseif UseStateResult == ConstantsModule.ReportSteps.SUBMIT then ReactModule.createElement(DefaultReportDialogModule, {
-					analyticsContext = "ReportViaChatLine",
-					topCustomComponent = ReactModule.createElement(ChatLineReportVerbatimModule, { selectedMessage = UseStateResult1 }),
-					onSubmitProps = { hasNextSteps = true, onProceedToNextStep = UseResult3 },
-					localizationKeys = if FFlagGenericAbuseReportingGranularExports then ConstantsModule.SubmitDialogLocalizationKeys else ConstantsModule.GenericAbuseReportingLocalizationKeys,
-					onCloseProps = {
-						hasPreviousSteps = true,
-						onBackToPreviousStep = UseResult2
-					},
-					reportCategories = ReportCategoriesModule,
-					onBeforeSubmitAnalytics = function(p2)
-						return p2
-					end
-				}) elseif UseStateResult == ConstantsModule.ReportSteps.COMPLETE then ReactModule.createElement(ChatLineReportCompleteModalModule, {
-					localizationKeys = if FFlagGenericAbuseReportingGranularExports then ConstantsModule.CompleteDialogLocalizationKeys else ConstantsModule.GenericAbuseReportingLocalizationKeys,
-					onDismiss = UseResult4,
-					selectedMessage = UseStateResult1
-				}) else nil
-			})
-		})
-	})
+	}, { ChatLineReportStepHandler = TextButton })
 end

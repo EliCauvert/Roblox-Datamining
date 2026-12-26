@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -27,7 +30,7 @@ local Computed = SignalsModule.createComputed(function()
 	return nil
 end)
 
-local function _(p1): string
+local function outfitIdToString(p1): string
 	return string.format("%.0f", p1)
 end
 
@@ -95,7 +98,11 @@ return function()
 	end, {})
 	ReactModule.useEffect(function()
 		-- upvalues: UniverseIdModule (copy), Text (copy), UseSignalStateResult1 (copy)
-		return if UniverseIdModule == nil or Text ~= nil then function() end else UseSignalStateResult1.fetchRemainingPages()
+		if UniverseIdModule == nil or Text ~= nil then
+			return function() end
+		else
+			return UseSignalStateResult1.fetchRemainingPages()
+		end
 	end, {
 		UniverseIdModule,
 		UseSignalStateResult1,
@@ -109,8 +116,6 @@ return function()
 				testId = "avatar-workshop-pin-avatar-toast",
 				title = Title
 			})
-			
-			return
 		end
 	end, { UseShowToastModuleResult })
 	local UseResult1 = ReactModule.useCallback(function(Callback, p1, p2)
@@ -155,17 +160,11 @@ return function()
 				end
 				if UseGameNameResult == nil then
 					UseResult(UseLocalizationResult.pinErrorText)
-					
-					return
 				else
 					UseStateResult2(true)
-					
-					return
 				end
 			elseif UseGameNameResult == nil then
 				UseResult(UseLocalizationResult.pinErrorText)
-				
-				return
 			else
 				UseStateResult2_1(true)
 			end
@@ -188,8 +187,6 @@ return function()
 					-- upvalues: UseSignalStateResult (upval), UniverseIdModule (upval), Text (upval)
 					return UseSignalStateResult.pinOutfit(UniverseIdModule, Text)
 				end, UseLocalizationResult.pinnedText, UseLocalizationResult.pinErrorText)
-				
-				return
 			end
 		end, {
 			UniverseIdModule, Text, UseSignalStateResult, UseResult1,

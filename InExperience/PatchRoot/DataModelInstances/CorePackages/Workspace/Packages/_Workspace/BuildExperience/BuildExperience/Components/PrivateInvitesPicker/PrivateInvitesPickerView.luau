@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -17,6 +20,22 @@ local InputSize = FoundationModule.Enums.InputSize
 return function(p1)
 	-- upvalues: ReactModule (copy), View (copy), Button (copy), ButtonVariant (copy), InputSize (copy), Sheet (copy), IconButton (copy), IconName (copy), SearchInput (copy), UserPickerListModule (copy), PrivateInviteAddErrorDialogModule (copy), PrivateInviteAddRejectedDialogModule (copy)
 	local TestId = p1.testId or "private-invites-picker"
+	local Element = ReactModule.createElement(View, {
+		tag = "col gap-small size-full-0 auto-y",
+		testId = `{TestId}-submit`
+	}, {
+		Send = ReactModule.createElement(Button, {
+			LayoutOrder = 1,
+			text = p1.sendButtonText,
+			onActivated = p1.submit,
+			isLoading = p1.isSubmitting,
+			isDisabled = not p1.hasSelection,
+			variant = ButtonVariant.Emphasis,
+			size = InputSize.Medium,
+			width = UDim.new(1, 0),
+			testId = `{TestId}-send`
+		})
+	})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Sheet = ReactModule.createElement(Sheet.Root, {
@@ -58,24 +77,7 @@ return function(p1)
 					testId = TestId
 				})
 			}),
-			Actions = ReactModule.createElement(Sheet.Actions, nil, {
-				Footer = ReactModule.createElement(View, {
-					tag = "col gap-small size-full-0 auto-y",
-					testId = `{TestId}-submit`
-				}, {
-					Send = ReactModule.createElement(Button, {
-						LayoutOrder = 1,
-						text = p1.sendButtonText,
-						onActivated = p1.submit,
-						isLoading = p1.isSubmitting,
-						isDisabled = not p1.hasSelection,
-						variant = ButtonVariant.Emphasis,
-						size = InputSize.Medium,
-						width = UDim.new(1, 0),
-						testId = `{TestId}-send`
-					})
-				})
-			})
+			Actions = ReactModule.createElement(Sheet.Actions, nil, { Footer = Element })
 		}),
 		AddErrorDialog = if p1.hasAddError then ReactModule.createElement(PrivateInviteAddErrorDialogModule, { onDismiss = p1.onDismissAddError }) else nil,
 		AddRejectedDialog = if #p1.rejectedInviteUserIds > 0 then ReactModule.createElement(PrivateInviteAddRejectedDialogModule, {

@@ -1,10 +1,13 @@
-﻿local Chat = game:GetService("Chat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Chat = game:GetService("Chat")
 local ServerScriptService = game:GetService("ServerScriptService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local ServerUtilModule = require(RobloxGui.Modules.Server.ServerUtil)
 local SendChatAnalyticsModule = require(RobloxGui.Modules.Server.SendChatAnalytics)
 
-local function _(ChildName, Parent)
+local function LoadScript(ChildName, Parent) --[[ Line: 11 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ServerUtilModule (copy)
 	local Script1 = Instance.new("Script")
 	Script1.Name = ChildName
@@ -14,20 +17,20 @@ local function _(ChildName, Parent)
 	return Script1
 end
 
-local _ = function(Object, ChildName, Parent)
+local function LoadModule(Parent, Name, ChatServiceRunner) --[[ Line: 20 | Recovered 6 calls inlined by the compiler ]]
 	-- upvalues: ServerUtilModule (copy)
 	local Module = Instance.new("ModuleScript")
-	Module.Name = ChildName
-	Module.Source = ServerUtilModule.getSourceForServerScript((Object:WaitForChild(ChildName)))
-	Module.Parent = Parent
+	Module.Name = Name
+	Module.Source = ServerUtilModule.getSourceForServerScript((Parent:WaitForChild(Name)))
+	Module.Parent = ChatServiceRunner
 	
 	return Module
 end
 
-local _ = function(Object, ChildName, p1)
-	local ChildName1 = Object:FindFirstChild(ChildName)
+local function GetBoolValue(ChatModules, ChildName, Enabled) --[[ Line: 29 | Recovered 1 call inlined by the compiler ]]
+	local ChildName1 = ChatModules:FindFirstChild(ChildName)
 	
-	return if ChildName1 and ChildName1:IsA("BoolValue") then ChildName1.Value else p1
+	return if ChildName1 and ChildName1:IsA("BoolValue") then ChildName1.Value else Enabled
 end
 
 local function makeDefaultLocalizationTable(Parent)
@@ -41,8 +44,8 @@ local function makeDefaultLocalizationTable(Parent)
 end
 
 return function()
-	-- upvalues: Chat (copy), makeDefaultLocalizationTable (copy), ServerUtilModule (copy), ServerScriptService (copy), SendChatAnalyticsModule (copy)
-	local t = {}
+	-- upvalues: Chat (copy), makeDefaultLocalizationTable (copy), ServerUtilModule (copy), ServerScriptService (copy), SendChatAnalyticsModule (copy), LoadScript (copy), LoadModule (copy), GetBoolValue (copy)
+	local T = {}
 	local ChatLocalization = Chat:FindFirstChild("ChatLocalization")
 	
 	if ChatLocalization then
@@ -56,29 +59,14 @@ return function()
 	local ChatServiceRunner = Chat:FindFirstChild("ChatServiceRunner")
 	
 	if ChatServiceRunner then
-		t.ChatServiceRunner = "True"
+		T.ChatServiceRunner = "True"
 	else
 		Archivable = false
-		ChatServiceRunner = Instance.new("Script")
-		ChatServiceRunner.Name = "ChatServiceRunner"
-		ChatServiceRunner.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild("ChatServiceRunner")))
-		ChatServiceRunner.Parent = Chat
-		local ChatService = Instance.new("ModuleScript")
-		ChatService.Name = "ChatService"
-		ChatService.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild("ChatService")))
-		ChatService.Parent = ChatServiceRunner
-		local ChatChannel = Instance.new("ModuleScript")
-		ChatChannel.Name = "ChatChannel"
-		ChatChannel.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild("ChatChannel")))
-		ChatChannel.Parent = ChatServiceRunner
-		local Speaker = Instance.new("ModuleScript")
-		Speaker.Name = "Speaker"
-		Speaker.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild("Speaker")))
-		Speaker.Parent = ChatServiceRunner
-		local Util = Instance.new("ModuleScript")
-		Util.Name = "Util"
-		Util.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild("Util")))
-		Util.Parent = ChatServiceRunner
+		ChatServiceRunner = LoadScript("ChatServiceRunner", Chat)
+		local _ = LoadModule(script.Parent, "ChatService", ChatServiceRunner)
+		local _ = LoadModule(script.Parent, "ChatChannel", ChatServiceRunner)
+		local _ = LoadModule(script.Parent, "Speaker", ChatServiceRunner)
+		local _ = LoadModule(script.Parent, "Util", ChatServiceRunner)
 	end
 	local ChatModules = Chat:FindFirstChild("ChatModules")
 	
@@ -93,9 +81,8 @@ return function()
 		ChatModules.Parent = Chat
 	end
 	assert(ChatModules, "")
-	local InsertDefaultModules = ChatModules:FindFirstChild("InsertDefaultModules")
 	
-	if if InsertDefaultModules and InsertDefaultModules:IsA("BoolValue") then InsertDefaultModules.Value else false then
+	if GetBoolValue(ChatModules, "InsertDefaultModules", false) then
 		if not ChatModules:FindFirstChild("Utility") then
 			local Utility = Instance.new("Folder")
 			Utility.Name = "Utility"
@@ -106,26 +93,20 @@ return function()
 		for i = 1, #Children do
 			if Children.className == "Folder" or ChatModules:FindFirstChild(Children[i].Name) then
 				if Children.className ~= "Folder" then
-					t[Children[i].Name] = "True"
+					T[Children[i].Name] = "True"
 				end
 			else
 				local Name = Children[i].Name
-				local Module = Instance.new("ModuleScript")
-				Module.Name = Name
-				Module.Source = ServerUtilModule.getSourceForServerScript((script.Parent.DefaultChatModules:WaitForChild(Name)))
-				Module.Parent = ChatModules
+				local _ = LoadModule(script.Parent.DefaultChatModules, Name, ChatModules)
 			end
 		end
-		for _, child in pairs(script.Parent.DefaultChatModules.Utility:GetChildren()) do
-			if ChatModules.Utility:FindFirstChild(child.Name) then
-				t[child.Name] = "True"
+		for _, Child in pairs(script.Parent.DefaultChatModules.Utility:GetChildren()) do
+			if ChatModules.Utility:FindFirstChild(Child.Name) then
+				T[Child.Name] = "True"
 			else
-				local Name = child.Name
+				local Name = Child.Name
 				local Utility = ChatModules.Utility
-				local Module = Instance.new("ModuleScript")
-				Module.Name = Name
-				Module.Source = ServerUtilModule.getSourceForServerScript((script.Parent.DefaultChatModules.Utility:WaitForChild(Name)))
-				Module.Parent = Utility
+				local _ = LoadModule(script.Parent.DefaultChatModules.Utility, Name, Utility)
 			end
 		end
 	end
@@ -135,5 +116,5 @@ return function()
 		ChatServiceRunnerClone.Parent = ServerScriptService
 	end
 	ChatServiceRunner.Archivable = Archivable
-	SendChatAnalyticsModule("LoadServerDefaultChatForkedModules", t)
+	SendChatAnalyticsModule("LoadServerDefaultChatForkedModules", T)
 end

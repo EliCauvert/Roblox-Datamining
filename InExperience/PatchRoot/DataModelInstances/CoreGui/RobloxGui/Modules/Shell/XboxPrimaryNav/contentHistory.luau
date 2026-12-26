@@ -1,6 +1,9 @@
-﻿local GetFFlagXboxFixPrimaryNavABEventsModule = require(game:GetService("CoreGui"):FindFirstChild("RobloxGui"):FindFirstChild("Modules"):FindFirstChild("Shell").Flags.GetFFlagXboxFixPrimaryNavABEvents)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
 
-return ((function()
+local GetFFlagXboxFixPrimaryNavABEventsModule = require(game:GetService("CoreGui"):FindFirstChild("RobloxGui"):FindFirstChild("Modules"):FindFirstChild("Shell").Flags.GetFFlagXboxFixPrimaryNavABEvents)
+
+local function contentHistory()
 	-- upvalues: GetFFlagXboxFixPrimaryNavABEventsModule (copy)
 	local LastSelectedContent = nil
 	
@@ -13,11 +16,17 @@ return ((function()
 			-- upvalues: GetFFlagXboxFixPrimaryNavABEventsModule (upval), LastSelectedContent (ref)
 			local Success, Result = pcall(function()
 				-- upvalues: GetFFlagXboxFixPrimaryNavABEventsModule (upval), LastSelectedContent (upval)
-				return if GetFFlagXboxFixPrimaryNavABEventsModule() then LastSelectedContent:GetId() else LastSelectedContent:GetName()
+				if GetFFlagXboxFixPrimaryNavABEventsModule() then
+					return LastSelectedContent:GetId()
+				else
+					return LastSelectedContent:GetName()
+				end
 			end)
 			
 			if not Success then return end
 			return Result
 		end
 	}
-end)())
+end
+
+return (contentHistory())

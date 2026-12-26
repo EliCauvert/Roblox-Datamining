@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SharedExperimentDefinition").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script:FindFirstAncestor("SharedExperimentDefinition").Parent
 local ExperimentCacheManager = require(Parent.ExperimentCacheManager).ExperimentCacheManager
 local LuaAppIECVRLayerName = game:DefineFastString("LuaAppIECVRLayerName", "PlatformExcellence.VR.SpatialUI")
 local LuaAppIECVRVariantKey = game:DefineFastString("LuaAppIECVRVariantKey", "spatial_ui_type")
@@ -19,10 +22,10 @@ Module.__index = Module
 
 function Module.new()
 	-- upvalues: Module (copy)
-	local config = { _layer_data = nil }
-	setmetatable(config, Module)
+	local Config = { _layer_data = nil }
+	setmetatable(Config, Module)
 	
-	return config
+	return Config
 end
 
 function Module:getIXPVariant()

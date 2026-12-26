@@ -1,8 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local _DateTime = require(Parent.Time).DateTime
 local GenerateStringIdFunction = require(Parent.AppCommonLib).GenerateStringId
 local MessageModelModule = require(script.Parent.MessageModel)
-local MockMessageModelModule = {
+local Module = {
 	mock = function(List)
 		-- upvalues: MessageModelModule (copy), GenerateStringIdFunction (copy), _DateTime (copy)
 		local NewMessageModel = MessageModelModule.new()
@@ -18,13 +21,13 @@ local MockMessageModelModule = {
 		NewMessageModel.filteredForReceivers = false
 		
 		if List ~= nil then
-			for i, value in pairs(List) do
-				NewMessageModel[i] = value
+			for i, Value in pairs(List) do
+				NewMessageModel[i] = Value
 			end
 		end
 		return NewMessageModel
 	end
 }
-setmetatable(MockMessageModelModule, { __index = MessageModelModule })
+setmetatable(Module, { __index = MessageModelModule })
 
-return MockMessageModelModule
+return Module

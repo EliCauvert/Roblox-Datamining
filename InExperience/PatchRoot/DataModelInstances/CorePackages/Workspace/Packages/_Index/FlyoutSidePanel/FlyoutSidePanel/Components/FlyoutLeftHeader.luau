@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -25,6 +28,25 @@ return function(p1)
 	local IsNotUseAppPolicyResultMatch: boolean = UseAppPolicyResult and UseAppPolicyResult ~= ""
 	local AlwaysShowLogo = p1.alwaysShowLogo or (p1.routeName == AppPage.Home or FFlagAppIaHomeSubTab and p1.routeName == NavigationRoduxModule.Constants.HomeContainerName)
 	local IsUseNavBarPlacementResultMatch1: boolean = p1.isFlyoutEntrypointEnabled and IsUseNavBarPlacementResultMatch
+	local Element = if AlwaysShowLogo and IsNotUseAppPolicyResultMatch then ReactModule.createElement(FoundationModule.View, {
+		tag = "auto-xy padding-x-xsmall padding-y-xxsmall radius-small bg-system-contrast",
+		LayoutOrder = 3
+	}, {
+		Text = ReactModule.createElement(FoundationModule.Text, {
+			tag = "auto-xy text-title-small",
+			Text = UseAppPolicyResult,
+			textStyle = UseTokensResult.Color.Surface.Surface_0
+		})
+	}) else nil
+	local Element1 = if EnableHomeBetaBadge and p1.isRobloxLogoEnabled and AlwaysShowLogo then ReactModule.createElement(FoundationModule.View, {
+		LayoutOrder = 4,
+		tag = "auto-xy padding-xxsmall stroke-standard stroke-emphasis radius-small"
+	}, {
+		Text = ReactModule.createElement(FoundationModule.Text, {
+			Text = "Beta",
+			tag = "auto-xy text-body-small content-emphasis"
+		})
+	}) else nil
 	
 	return ReactModule.createElement(FoundationModule.View, { tag = "auto-xy row align-x-left align-y-center" }, {
 		FlyoutHamburgerButton = if IsUseNavBarPlacementResultMatch1 then ReactModule.createElement(FlyoutHamburgerButtonModule, {
@@ -46,26 +68,6 @@ return function(p1)
 		Badges = ReactModule.createElement(FoundationModule.View, {
 			tag = "row align-y-center gap-xsmall auto-xy padding-left-xsmall",
 			LayoutOrder = 3
-		}, {
-			CoreContentBadge = if AlwaysShowLogo and IsNotUseAppPolicyResultMatch then ReactModule.createElement(FoundationModule.View, {
-				tag = "auto-xy padding-x-xsmall padding-y-xxsmall radius-small bg-system-contrast",
-				LayoutOrder = 3
-			}, {
-				Text = ReactModule.createElement(FoundationModule.Text, {
-					tag = "auto-xy text-title-small",
-					Text = UseAppPolicyResult,
-					textStyle = UseTokensResult.Color.Surface.Surface_0
-				})
-			}) else nil,
-			BetaBadge = if EnableHomeBetaBadge and p1.isRobloxLogoEnabled and AlwaysShowLogo then ReactModule.createElement(FoundationModule.View, {
-				LayoutOrder = 4,
-				tag = "auto-xy padding-xxsmall stroke-standard stroke-emphasis radius-small"
-			}, {
-				Text = ReactModule.createElement(FoundationModule.Text, {
-					Text = "Beta",
-					tag = "auto-xy text-body-small content-emphasis"
-				})
-			}) else nil
-		})
+		}, { CoreContentBadge = Element, BetaBadge = Element1 })
 	})
 end

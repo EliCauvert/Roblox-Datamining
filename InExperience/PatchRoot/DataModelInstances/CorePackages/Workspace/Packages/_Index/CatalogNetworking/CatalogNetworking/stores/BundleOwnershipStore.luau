@@ -1,4 +1,7 @@
-﻿local CatalogNetworking = script:FindFirstAncestor("CatalogNetworking")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local CatalogNetworking = script:FindFirstAncestor("CatalogNetworking")
 local Parent = CatalogNetworking.Parent
 local SignalsModule = require(Parent.Signals)
 local PromiseModule = require(Parent.Promise)
@@ -13,25 +16,29 @@ return {
 		local SignalResult = Signal(false)
 		local List1 = {}
 		
-		for _, value in List do
-			if SignalResult[tostring(value)] == nil then
-				table.insert(List1, value)
+		for _, Value in List do
+			if SignalResult[tostring(Value)] == nil then
+				table.insert(List1, Value)
 			end
 		end
-		return if #List1 == 0 then PromiseModule.resolve() else PromiseModule.all((DashModule.map(List1, function(p2)
-			-- upvalues: FetchBundleOwnershipModule (upval), p1 (copy)
-			return FetchBundleOwnershipModule(p1, p2)
-		end))):andThen(function(Result)
-			-- upvalues: Signal (upval), Signal2 (upval)
-			local Copy = table.clone(Signal(false))
-			
-			for _, value in Result do
-				if value then
-					Copy[value.id] = value.owned
+		if #List1 == 0 then
+			return PromiseModule.resolve()
+		else
+			return PromiseModule.all((DashModule.map(List1, function(p2)
+				-- upvalues: FetchBundleOwnershipModule (upval), p1 (copy)
+				return FetchBundleOwnershipModule(p1, p2)
+			end))):andThen(function(Result)
+				-- upvalues: Signal (upval), Signal2 (upval)
+				local Copy = table.clone(Signal(false))
+				
+				for _, Value in Result do
+					if Value then
+						Copy[Value.id] = Value.owned
+					end
 				end
-			end
-			Signal2(Copy)
-		end)
+				Signal2(Copy)
+			end)
+		end
 	end,
 	isOwned = function(p2)
 		-- upvalues: Signal (copy)
@@ -45,8 +52,8 @@ return {
 		-- upvalues: Signal (copy), Signal2 (copy)
 		local Copy = table.clone(Signal(false))
 		
-		for _, value in List do
-			Copy[value] = true
+		for _, Value in List do
+			Copy[Value] = true
 		end
 		Signal2(Copy)
 	end

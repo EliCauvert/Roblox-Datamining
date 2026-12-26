@@ -1,15 +1,17 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
+local AbstractBlockParserModule = require(CommonMark.parser.block.AbstractBlockParser)
 local BlockContinueModule = require(CommonMark.parser.block.BlockContinue)
 local _ = require(CommonMark.node.Node)
 local NodesModule = require(CommonMark.node.Nodes)
 local _ = require(CommonMark.parser.block.ParserState)
-local self = setmetatable({}, {
-	__index = require(CommonMark.parser.block.AbstractBlockParser)
-})
-self.__index = self
+local Meta = setmetatable({}, { __index = AbstractBlockParserModule })
+Meta.__index = Meta
 
-function self.new(MarkerIndent, ContentIndent)
-	-- upvalues: NodesModule (copy), self (copy)
+function Meta.new(MarkerIndent, ContentIndent)
+	-- upvalues: NodesModule (copy), Meta (copy)
 	local ListItemResult = NodesModule.ListItem()
 	ListItemResult.markerIndent = MarkerIndent
 	ListItemResult.contentIndent = ContentIndent
@@ -18,14 +20,14 @@ function self.new(MarkerIndent, ContentIndent)
 		_hadBlankLine = false,
 		_block = ListItemResult,
 		_contentIndent = ContentIndent
-	}, self))
+	}, Meta))
 end
 
-function self:isContainer(): boolean
+function Meta:isContainer(): boolean
 	return true
 end
 
-function self:canContain(_): boolean
+function Meta:canContain(_): boolean
 	if self._hadBlankLine then
 		local Parent = self._block:getParent()
 		
@@ -36,14 +38,20 @@ function self:canContain(_): boolean
 	return true
 end
 
-function self:getBlock()
+function Meta:getBlock()
 	return self._block
 end
 
-function self:tryContinue(p1)
+function Meta:tryContinue(p1)
 	-- upvalues: BlockContinueModule (copy)
 	if not p1:isBlank() then
-		return if self._contentIndent <= p1:getIndent() then BlockContinueModule.atColumn(p1:getColumn() + self._contentIndent) else BlockContinueModule.none()
+		local Indent = p1:getIndent()
+		
+		if self._contentIndent <= Indent then
+			return BlockContinueModule.atColumn(p1:getColumn() + self._contentIndent)
+		else
+			return BlockContinueModule.none()
+		end
 	elseif self._block:getFirstChild() == nil then
 		return BlockContinueModule.none()
 	else
@@ -54,4 +62,4 @@ function self:tryContinue(p1)
 	end
 end
 
-return self
+return Meta

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script.Parent.Parent
 local RoactModule = require(Parent.Roact)
 local UIBloxModule = require(Parent.UIBlox)
 local CryoModule = require(Parent.Cryo)
@@ -63,13 +66,15 @@ end
 
 return function(p1)
 	-- upvalues: UseStyle (copy), CryoModule (copy), RoactModule (copy), CoreScriptsRootProvider (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), InteractiveAlert1 (copy)
+	local JoinResult = CryoModule.Dictionary.join(p1, { style = UseStyle() })
+	
 	return RoactModule.createElement(CoreScriptsRootProvider, {}, {
 		FocusNavigationCoreScriptsWrapper = RoactModule.createElement(FocusRoot, {
 			isIsolated = true,
 			isAutoFocusRoot = true,
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay
 		}, {
-			WrappedEuDsaPrompt = RoactModule.createElement(InteractiveAlert1, (CryoModule.Dictionary.join(p1, { style = UseStyle() })))
+			WrappedEuDsaPrompt = RoactModule.createElement(InteractiveAlert1, JoinResult)
 		})
 	})
 end

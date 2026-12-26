@@ -1,34 +1,39 @@
-﻿local function _(p1: number, p2: number, p3: number): number
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local function clamp(p1: number, p2: number, p3: number): number --[[ Line: 52 | Recovered 3 calls inlined by the compiler ]]
 	return (math.max(p2, (math.min(p3, p1))))
 end
 
-local _ = function(p1, p2, p3)
-	return p1 + (p2 - p1) * p3
+local function lerp(p1, p2, Alpha)
+	return p1 + (p2 - p1) * Alpha
 end
 
-local _ = function(p1: number): number
-	return 1 - (1 - p1) ^ 5
+local function easeOutQuint(A: number): number --[[ Line: 60 | Recovered 1 call inlined by the compiler ]]
+	return 1 - (1 - A) ^ 5
 end
 
-local _ = function(p1: number): number
-	return 1 - (1 - p1) ^ 2
+local function easeOutQuad(A: number): number --[[ Line: 64 | Recovered 2 calls inlined by the compiler ]]
+	return 1 - (1 - A) ^ 2
 end
 
-local _ = function(p1)
-	return p1 * p1
+local function easeInQuad(Scale)
+	return Scale * Scale
 end
 
-local _ = function(p1: number): number
-	return if p1 <= 0 then 0 elseif p1 < 0.15 then (1 - (1 - p1 / 0.15) ^ 2) * 1.15 + 0 elseif p1 < 0.35 then (p1 - 0.15) / 0.19999999999999998 * -0.1499999999999999 + 1.15 else 1
+local function popScale(A: number): number --[[ Line: 73 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: easeOutQuad (copy)
+	return if A <= 0 then 0 elseif A < 0.15 then easeOutQuad(A / 0.15) * 1.15 + 0 elseif A < 0.35 then (A - 0.15) / 0.19999999999999998 * -0.1499999999999999 + 1.15 else 1
 end
 
-local _ = function(p1: number): number
-	if p1 <= 0.55 then
+local function fadeTransparency(A: number): number --[[ Line: 85 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: clamp (copy)
+	if A <= 0.55 then
 		return 0
 	else
-		local v1 = (p1 - 0.55) / 0.44999999999999996
+		local B = (A - 0.55) / 0.44999999999999996
 		
-		return (math.max(0, (math.min(1, v1 * v1))))
+		return clamp(B * B, 0, 1)
 	end
 end
 
@@ -51,25 +56,19 @@ return {
 	FADE_START = 0.55,
 	OVERSHOOT = 1.15,
 	solveParticle = function(p1: number, p2)
-		local Largest = math.max(0, (math.min(1, p1)))
-		local ScaledReach = p2.reach * (1 - (1 - Largest) ^ 5)
+		-- upvalues: clamp (copy), easeOutQuint (copy), easeOutQuad (copy), fadeTransparency (copy), popScale (copy)
+		local ClampResult: number = clamp(p1, 0, 1)
+		local ScaledReach = p2.reach * easeOutQuint(ClampResult)
 		local ScaledSine = math.sin(p2.angle) * ScaledReach
-		local config = {
+		local Data = {
 			x = math.cos(p2.angle) * ScaledReach * 1.4,
-			y = ScaledSine * (if ScaledSine >= 0 then 1.5 else 0.6) + Largest * 170 * Largest,
-			rotation = p2.spin * Largest,
-			scale = p2.sizeScale * (if Largest <= 0 then 0 elseif Largest < 0.15 then (1 - (1 - Largest / 0.15) ^ 2) * 1.15 + 0 elseif Largest < 0.35 then (Largest - 0.15) / 0.19999999999999998 * -0.1499999999999999 + 1.15 else 1)
+			y = ScaledSine * (if ScaledSine >= 0 then 1.5 else 0.6) + ClampResult * 170 * ClampResult,
+			rotation = p2.spin * ClampResult,
+			scale = p2.sizeScale * popScale(ClampResult)
 		}
-		local Largest1 = nil
+		local FadeTransparencyResult: number = fadeTransparency(ClampResult)
+		Data.transparency = FadeTransparencyResult
 		
-		if Largest <= 0.55 then
-			Largest1 = 0
-		else
-			local LargestRatio = (Largest - 0.55) / 0.44999999999999996
-			Largest1 = math.max(0, (math.min(1, LargestRatio * LargestRatio)))
-		end
-		config.transparency = Largest1
-		
-		return config
+		return Data
 	end
 }

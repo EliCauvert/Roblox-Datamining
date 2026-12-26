@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -6,9 +9,13 @@ local ViewRecyclerModule = require(Parent.ViewRecycler)
 local ConversationMessageSkeletonListModule = require(AppChat.Components.ChatConversation.ConversationMessageSkeletonList)
 local MessageListContextModule = require(script.Parent.MessageListContext)
 
-local function _(p1)
+local function renderLoading(p1)
 	-- upvalues: ReactModule (copy), ConversationMessageSkeletonListModule (copy)
-	return if p1 then ReactModule.createElement(ConversationMessageSkeletonListModule, { size = UDim2.fromScale(1, 1) }) else nil
+	if p1 then
+		return ReactModule.createElement(ConversationMessageSkeletonListModule, { size = UDim2.fromScale(1, 1) })
+	else
+		return nil
+	end
 end
 
 return ReactModule.memo(function(p1)

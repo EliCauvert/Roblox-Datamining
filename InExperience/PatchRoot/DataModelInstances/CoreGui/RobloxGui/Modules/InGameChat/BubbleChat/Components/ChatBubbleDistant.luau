@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local OtterModule = require(CorePackages.Packages.Otter)
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
@@ -21,7 +24,7 @@ ChatBubbleDistant.validateProps = TModule.strictInterface({
 })
 ChatBubbleDistant.defaultProps = { width = 32, height = 16 }
 
-local function _(p1)
+local function getFullHeight(p1) --[[ Line: 41 | Recovered 2 calls inlined by the compiler ]]
 	local Height = p1.height
 	
 	if p1.renderInsert then
@@ -31,24 +34,25 @@ local function _(p1)
 end
 
 function ChatBubbleDistant.init(p1, p2)
-	-- upvalues: RoactModule (copy), OtterModule (copy)
-	p1.width, p1.updateWidth = RoactModule.createBinding(0)
+	-- upvalues: RoactModule (copy), OtterModule (copy), getFullHeight (copy)
+	local Binding, Binding2 = RoactModule.createBinding(0)
+	p1.width = Binding
+	p1.updateWidth = Binding2
 	p1.widthMotor = OtterModule.createSingleMotor(0)
 	p1.widthMotor:onStep(function(Value: number)
 		-- upvalues: p1 (copy)
 		p1.updateWidth((math.round(Value)))
 	end)
 	local CreateBindingFunction = RoactModule.createBinding
-	local Height = p2.height
-	
-	if p2.renderInsert then
-		Height = math.max(Height, p2.insertSize.Y)
-	end
-	p1.height, p1.updateHeight = CreateBindingFunction(Height + p2.chatSettings.Padding * 2)
+	local Binding1, Binding2_1 = CreateBindingFunction(getFullHeight(p2))
+	p1.height = Binding1
+	p1.updateHeight = Binding2_1
 	p1.frameSize = RoactModule.joinBindings({ p1.width, p1.height }):map(function(Entry): UDim2
 		return UDim2.fromOffset(Entry[1], Entry[2])
 	end)
-	p1.transparency, p1.updateTransparency = RoactModule.createBinding(1)
+	local Binding3, Binding2_2 = RoactModule.createBinding(1)
+	p1.transparency = Binding3
+	p1.updateTransparency = Binding2_2
 	p1.transparencyMotor = OtterModule.createSingleMotor(1)
 	p1.transparencyMotor:onStep(p1.updateTransparency)
 	
@@ -58,16 +62,12 @@ function ChatBubbleDistant.init(p1, p2)
 end
 
 function ChatBubbleDistant.getDerivedStateFromProps(p1, p2)
+	-- upvalues: getFullHeight (copy)
 	local ChatSettings = p1.chatSettings
 	local NewWidth = if p1.renderInsert then p1.width + p1.insertSize.X + ChatSettings.Padding * 2 else p1.width + ChatSettings.Padding * 2
-	local Height = p1.height
+	local FullHeight: number = getFullHeight(p1)
 	
-	if p1.renderInsert then
-		Height = math.max(Height, p1.insertSize.Y)
-	end
-	local NewHeight = Height + p1.chatSettings.Padding * 2
-	
-	return if NewWidth == p2.fullWidth and NewHeight == p2.fullHeight then nil else { fullWidth = NewWidth, fullHeight = NewHeight }
+	return if NewWidth == p2.fullWidth and FullHeight == p2.fullHeight then nil else { fullWidth = NewWidth, fullHeight = FullHeight }
 end
 
 function ChatBubbleDistant.render(p1)

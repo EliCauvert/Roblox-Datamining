@@ -1,5 +1,11 @@
-﻿local CollectionViewTypesModule = require(script.CollectionViewTypes)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local CollectionViewTypesModule = require(script.CollectionViewTypes)
 local CalculateSpanAwareGridsModule = require(script.calculateSpanAwareGrids)
+local CalculateSpanAwareGrids = CalculateSpanAwareGridsModule.calculateSpanAwareGrids
+local ProcessOneGrid = CalculateSpanAwareGridsModule.processOneGrid
+local FFlagLuaAppLayoutParamsInContext = require(script.Parent.SharedFlags).FFlagLuaAppLayoutParamsInContext
 
 return {
 	["jest.config"] = script["jest.config"],
@@ -11,7 +17,7 @@ return {
 	calculateItemWidth = require(script.calculateItemWidth),
 	calculateNumColumns = require(script.calculateNumColumns),
 	useCollectionLayoutParams = require(script.useCollectionLayoutParams),
-	useCollectionLayoutConfig = if require(script.Parent.SharedFlags).FFlagLuaAppLayoutParamsInContext then require(script.useCollectionLayoutConfig) else nil,
+	useCollectionLayoutConfig = if FFlagLuaAppLayoutParamsInContext then require(script.useCollectionLayoutConfig) else nil,
 	useCollectionImpressionsSignal = require(script.useCollectionImpressionsSignal),
 	usePageSideMargin = require(script.usePageSideMargin),
 	useCollectionSizeBindings = require(script.useCollectionSizeBindings),
@@ -26,6 +32,6 @@ return {
 	createColumnSpanCollectionLayoutStore = require(script.CollectionLayoutStore.createColumnSpanCollectionLayoutStore),
 	getItemsPerRow = require(script.CollectionLayoutStore.CollectionBreakpointConfig).getItemsPerRow,
 	getMainCollectionLayoutStore = require(script.CollectionLayoutStore.getMainCollectionLayoutStore),
-	calculateSpanAwareGrids = CalculateSpanAwareGridsModule.calculateSpanAwareGrids,
-	processOneGrid = CalculateSpanAwareGridsModule.processOneGrid
+	calculateSpanAwareGrids = CalculateSpanAwareGrids,
+	processOneGrid = ProcessOneGrid
 }

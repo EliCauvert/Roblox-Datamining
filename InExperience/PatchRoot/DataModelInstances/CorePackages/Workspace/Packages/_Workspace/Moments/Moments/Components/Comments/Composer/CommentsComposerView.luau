@@ -1,16 +1,20 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local ComposerModule = require(Parent.AppBlox.Composer)
 local FoundationModule = require(Parent.Foundation)
+local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local IconName = FoundationModule.Enums.IconName
 local InputSize = FoundationModule.Enums.InputSize
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
-local config = { placeholder = "Feature.Moments.Label.WriteComment" }
+local Config = { placeholder = "Feature.Moments.Label.WriteComment" }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), ComposerModule (copy), InputSize (copy), FoundationModule (copy), StateLayerAffordance (copy), IconName (copy), ButtonVariant (copy)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy), ComposerModule (copy), InputSize (copy), FoundationModule (copy), StateLayerAffordance (copy), IconName (copy), ButtonVariant (copy)
 	return ReactModule.createElement(ComposerModule, {
 		minLines = 1,
 		maxLines = 5,
@@ -18,7 +22,7 @@ return function(p1)
 		testId = "moments-comments-composer",
 		width = UDim.new(1, 0),
 		size = InputSize.Medium,
-		placeholder = UseLocalizationFunction(config).placeholder,
+		placeholder = UseLocalizationFunction(Config).placeholder,
 		text = p1.text,
 		hint = p1.errorMessage,
 		hasError = p1.errorMessage ~= nil,

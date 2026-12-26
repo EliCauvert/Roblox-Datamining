@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local UIBlox = InGameMenuDependenciesModule.UIBlox
@@ -16,7 +19,7 @@ local FFlagCoreUiMigrateUIBloxToFoundation = require(CorePackages.Workspace.Pack
 local WithCursorMigration = if FFlagCoreUiMigrateUIBloxToFoundation then FoundationModule.UNSTABLE.withCursorMigration else UIBlox.App.SelectionImage.withSelectionCursorProvider
 local CursorType = if FFlagCoreUiMigrateUIBloxToFoundation then FoundationModule.Enums.CursorType else UIBlox.App.SelectionImage.CursorKind
 local OpenTypeSupport = UIBlox.Utility.OpenTypeSupport
-local config = {
+local Properties = {
 	AnchorPoint = Vector2.new(0, 0.5),
 	Position = UDim2.new(0, 24, 0.5, 0),
 	Size = UDim2.new(0, 44, 0, 44)
@@ -61,7 +64,7 @@ function PlayerLabel.renderButtons(p1)
 end
 
 function PlayerLabel.renderWithSelectionCursor(p1, Callback)
-	-- upvalues: WithFoundationOrUIBloxStyleFunction (copy), FFlagLuaMenuPerfImprovementsModule (copy), Roact (copy), CursorType (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), Image (copy), Cryo (copy), config (copy), AssetsModule (copy), ImageSetLabel (copy), ThemedTextLabelModule (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), GetFFlagLuaAppEnableOpenTypeIGMFixFunction (copy), OpenTypeSupport (copy)
+	-- upvalues: WithFoundationOrUIBloxStyleFunction (copy), FFlagLuaMenuPerfImprovementsModule (copy), Roact (copy), CursorType (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), Image (copy), Cryo (copy), Properties (copy), AssetsModule (copy), ImageSetLabel (copy), ThemedTextLabelModule (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), GetFFlagLuaAppEnableOpenTypeIGMFixFunction (copy), OpenTypeSupport (copy)
 	local Props = p1.props
 	
 	return WithFoundationOrUIBloxStyleFunction(function(p2)
@@ -82,12 +85,12 @@ function PlayerLabel.renderWithSelectionCursor(p1, Callback)
 			}
 		}
 	end, function(p2)
-		-- upvalues: p1 (copy), FFlagLuaMenuPerfImprovementsModule (upval), Roact (upval), Props (copy), Callback (copy), CursorType (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), Image (upval), Cryo (upval), config (upval), AssetsModule (upval), ImageSetLabel (upval), ThemedTextLabelModule (upval), GetFFlagLuaAppEnableOpenTypeSupportFunction (upval), GetFFlagLuaAppEnableOpenTypeIGMFixFunction (upval), OpenTypeSupport (upval)
-		local Config = if p1.props.isSelected then { Transparency = 0, Color = Color3.fromRGB(48, 50, 52) } else p2.Theme.BackgroundContrast
+		-- upvalues: p1 (copy), FFlagLuaMenuPerfImprovementsModule (upval), Roact (upval), Props (copy), Callback (copy), CursorType (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), Image (upval), Cryo (upval), Properties (upval), AssetsModule (upval), ImageSetLabel (upval), ThemedTextLabelModule (upval), GetFFlagLuaAppEnableOpenTypeSupportFunction (upval), GetFFlagLuaAppEnableOpenTypeIGMFixFunction (upval), OpenTypeSupport (upval)
+		local Properties1 = if p1.props.isSelected then { Transparency = 0, Color = Color3.fromRGB(48, 50, 52) } else p2.Theme.BackgroundContrast
 		
 		return Roact.createElement("TextButton", {
-			BackgroundTransparency = Config.Transparency,
-			BackgroundColor3 = Config.Color,
+			BackgroundTransparency = Properties1.Transparency,
+			BackgroundColor3 = Properties1.Color,
 			BorderSizePixel = 0,
 			LayoutOrder = Props.LayoutOrder,
 			Size = UDim2.new(1, 0, 0, 70),
@@ -99,25 +102,25 @@ function PlayerLabel.renderWithSelectionCursor(p1, Callback)
 			[Roact.Ref] = p1.props.forwardRef,
 			SelectionImageObject = Callback(CursorType.Square)
 		}, {
-			PlayerCutout = if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, Cryo.Dictionary.join(config, {
+			PlayerCutout = if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, Cryo.Dictionary.join(Properties, {
 				ZIndex = 3,
 				Image = AssetsModule.Images.CircleCutout,
-				imageStyle = { Transparency = 0, Color3 = Config.Color }
-			})) else Roact.createElement(ImageSetLabel, Cryo.Dictionary.join(config, {
+				imageStyle = { Transparency = 0, Color3 = Properties1.Color }
+			})) else Roact.createElement(ImageSetLabel, Cryo.Dictionary.join(Properties, {
 				BackgroundTransparency = 1,
 				ZIndex = 3,
 				Image = AssetsModule.Images.CircleCutout,
-				ImageColor3 = Config.Color
+				ImageColor3 = Properties1.Color
 			})),
-			PlayerIcon = if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, Cryo.Dictionary.join(config, {
+			PlayerIcon = if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, Cryo.Dictionary.join(Properties, {
 				ZIndex = 2,
 				Image = Props.userId > 0 and "rbxthumb://type=AvatarHeadShot&id=" .. Props.userId .. "&w=48&h=48" or ""
-			})) else Roact.createElement(ImageSetLabel, Cryo.Dictionary.join(config, {
+			})) else Roact.createElement(ImageSetLabel, Cryo.Dictionary.join(Properties, {
 				BackgroundTransparency = 1,
 				ZIndex = 2,
 				Image = Props.userId > 0 and "rbxthumb://type=AvatarHeadShot&id=" .. Props.userId .. "&w=48&h=48" or ""
 			})),
-			PlayerBackground = Roact.createElement("Frame", Cryo.Dictionary.join(config, {
+			PlayerBackground = Roact.createElement("Frame", Cryo.Dictionary.join(Properties, {
 				BackgroundTransparency = 0,
 				BorderSizePixel = 0,
 				BackgroundColor3 = p2.Theme.UIDefault.Color

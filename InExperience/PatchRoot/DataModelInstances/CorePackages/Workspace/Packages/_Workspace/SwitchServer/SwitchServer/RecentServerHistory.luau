@@ -1,87 +1,90 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local HttpService = game:GetService("HttpService")
 local MemStorageService = game:GetService("MemStorageService")
 local SwitchServer = script:FindFirstAncestor("SwitchServer")
 local FFlagUseMultipleServerIdsForSwitchServerModule = require(SwitchServer.Flags.FFlagUseMultipleServerIdsForSwitchServer)
 local FIntSwitchServerMaxRecentServersModule = require(SwitchServer.Flags.FIntSwitchServerMaxRecentServers)
 local FIntSwitchServerRecentServerWindowSecondsModule = require(SwitchServer.Flags.FIntSwitchServerRecentServerWindowSeconds)
-local RecentServerHistoryModule = {}
-RecentServerHistoryModule.__index = RecentServerHistoryModule
+local Module = {}
+Module.__index = Module
 
-local function _(p1, p2): boolean
+local function isFresh(p1, Timestamp): boolean --[[ Line: 50 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: FIntSwitchServerRecentServerWindowSecondsModule (copy)
-	return p2 - p1.joinedAt <= FIntSwitchServerRecentServerWindowSecondsModule
+	return Timestamp - p1.joinedAt <= FIntSwitchServerRecentServerWindowSecondsModule
 end
 
-function RecentServerHistoryModule.new(_historyKey)
-	-- upvalues: RecentServerHistoryModule (copy), MemStorageService (copy), HttpService (copy)
-	local config = { _connections = {}, _historyKey = "", _history = {} }
+function Module.new(_historyKey)
+	-- upvalues: Module (copy), MemStorageService (copy), HttpService (copy)
+	local Config = { _connections = {}, _historyKey = "", _history = {} }
 	
 	if _historyKey == nil or _historyKey == "" then
-		return (setmetatable(config, RecentServerHistoryModule))
+		return (setmetatable(Config, Module))
 	end
-	config._historyKey = _historyKey
-	local self = setmetatable(config, RecentServerHistoryModule)
+	Config._historyKey = _historyKey
+	local Meta = setmetatable(Config, Module)
 	
 	local function initHistory()
-		-- upvalues: MemStorageService (upval), config (copy), HttpService (upval), self (copy)
-		local Item = MemStorageService:GetItem(config._historyKey)
+		-- upvalues: MemStorageService (upval), Config (copy), HttpService (upval), Meta (copy)
+		local Item = MemStorageService:GetItem(Config._historyKey)
 		
 		if Item and Item ~= "" then
 			local Data = HttpService:JSONDecode(Item)
 			
 			if typeof(Data) == "table" then
-				config._history = Data
+				Config._history = Data
 			end
 		end
-		self:recordServer(tostring(game.PlaceId), (tostring(game.JobId)))
-		self:writeHistory()
+		Meta:recordServer(tostring(game.PlaceId), (tostring(game.JobId)))
+		Meta:writeHistory()
 	end
 	
 	if game:IsLoaded() then
 		initHistory()
 		
-		return self
+		return Meta
 	else
-		table.insert(config._connections, game.Loaded:Connect(function()
+		table.insert(Config._connections, game.Loaded:Connect(function()
 			-- upvalues: initHistory (copy)
 			initHistory()
 		end))
 		
-		return self
+		return Meta
 	end
 end
 
-function RecentServerHistoryModule:recordServer(PlaceId, ServerId)
-	-- upvalues: FIntSwitchServerMaxRecentServersModule (copy), FIntSwitchServerRecentServerWindowSecondsModule (copy)
+function Module:recordServer(PlaceId, ServerId)
+	-- upvalues: FIntSwitchServerMaxRecentServersModule (copy), FIntSwitchServerRecentServerWindowSecondsModule (copy), isFresh (copy)
 	local Timestamp = os.time()
 	local List = {}
-	local config = { serverId = ServerId, joinedAt = Timestamp }
+	local Data = { serverId = ServerId, joinedAt = Timestamp }
 	
 	if self._history.placeId ~= PlaceId then
-		self._history = { placeId = PlaceId, serverEntries = { config } }
+		self._history = { placeId = PlaceId, serverEntries = { Data } }
 		
 		return
 	end
-	table.insert(List, config)
+	table.insert(List, Data)
 	
-	for _, serverEntry in self._history.serverEntries do
+	for _, ServerEntry in self._history.serverEntries do
 		if FIntSwitchServerMaxRecentServersModule <= #List then break end
-		if Timestamp - serverEntry.joinedAt <= FIntSwitchServerRecentServerWindowSecondsModule then
-			table.insert(List, serverEntry)
+		if isFresh(ServerEntry, Timestamp) then
+			table.insert(List, ServerEntry)
 		end
 	end
 	self._history.serverEntries = List
 end
 
-function RecentServerHistoryModule:getRecentServerIds()
-	-- upvalues: FIntSwitchServerRecentServerWindowSecondsModule (copy)
+function Module:getRecentServerIds()
+	-- upvalues: FIntSwitchServerRecentServerWindowSecondsModule (copy), isFresh (copy)
 	local Timestamp = os.time()
 	local List = {}
 	
 	if self._history.serverEntries then
-		for _, serverEntry in self._history.serverEntries do
-			if Timestamp - serverEntry.joinedAt <= FIntSwitchServerRecentServerWindowSecondsModule then
-				table.insert(List, serverEntry.serverId)
+		for _, ServerEntry in self._history.serverEntries do
+			if isFresh(ServerEntry, Timestamp) then
+				table.insert(List, ServerEntry.serverId)
 			end
 		end
 	end
@@ -93,28 +96,26 @@ function RecentServerHistoryModule:getRecentServerIds()
 	return List
 end
 
-function RecentServerHistoryModule:writeHistory()
+function Module:writeHistory()
 	-- upvalues: MemStorageService (copy), HttpService (copy)
 	if self._historyKey ~= "" then
 		MemStorageService:SetItem(self._historyKey, HttpService:JSONEncode(self._history))
-		
-		return
 	end
 end
 
-function RecentServerHistoryModule:disconnect()
-	for _, connection in self._connections do
-		connection:Disconnect()
+function Module:disconnect()
+	for _, Connection in self._connections do
+		Connection:Disconnect()
 	end
 	self._connections = {}
 end
 
 if FFlagUseMultipleServerIdsForSwitchServerModule then
-	RecentServerHistoryModule.default = RecentServerHistoryModule.new("RecentServerHistory")
+	Module.default = Module.new("RecentServerHistory")
 	
-	return RecentServerHistoryModule
+	return Module
 else
-	RecentServerHistoryModule.default = RecentServerHistoryModule.new("")
+	Module.default = Module.new("")
 	
-	return RecentServerHistoryModule
+	return Module
 end

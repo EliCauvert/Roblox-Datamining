@@ -1,4 +1,7 @@
-﻿local EditProfileBackground = script:FindFirstAncestor("EditProfileBackground")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local EditProfileBackground = script:FindFirstAncestor("EditProfileBackground")
 local Parent = EditProfileBackground.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -32,7 +35,7 @@ return function(p1)
 			UseStateResult2(true)
 			UseStateResult2_1(false)
 			
-			local function _(Succeeded, CompositionTimedOut)
+			local function reportLoad(Succeeded, CompositionTimedOut) --[[ Line: 86 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: p1 (upval), FFlagProfileAvatarLoadTelemetry (upval), ClockTime (copy)
 				local OnAvatarLoadFinishedFunction: (any) -> () = p1.onAvatarLoadFinished
 				
@@ -46,7 +49,7 @@ return function(p1)
 			end
 			
 			task.defer(function()
-				-- upvalues: Flag (ref), FFlagProfileAvatarStandInBodyShape (upval), AvatarModelPrefetchModule (upval), UserId (upval), PromiseModule (upval), GetCharacterAppearanceInfoAsyncModule (upval), CryoModule (upval), InsertService (upval), p1 (upval), ErrorTypes (upval), UseStateResult2_1 (upval), UseStateResult2 (upval), FFlagProfileAvatarLoadTelemetry (upval), ClockTime (copy), LocalUserId (upval), Current (ref), WorldModelRef (copy), CharacterRef (copy), AvatarSceneModule (upval), CameraRef (copy), FFlagProfileInspectAvatarSpin (upval), FFlagProfileInspectAvatarShopChip (upval), ViewportFrameRef (copy)
+				-- upvalues: Flag (ref), FFlagProfileAvatarStandInBodyShape (upval), AvatarModelPrefetchModule (upval), UserId (upval), PromiseModule (upval), GetCharacterAppearanceInfoAsyncModule (upval), CryoModule (upval), InsertService (upval), p1 (upval), ErrorTypes (upval), UseStateResult2_1 (upval), UseStateResult2 (upval), FFlagProfileAvatarLoadTelemetry (upval), ClockTime (copy), LocalUserId (upval), Current (ref), WorldModelRef (copy), CharacterRef (copy), AvatarSceneModule (upval), CameraRef (copy), FFlagProfileInspectAvatarSpin (upval), FFlagProfileInspectAvatarShopChip (upval), ViewportFrameRef (copy), reportLoad (copy)
 				if Flag then return end
 				local Promise = (if FFlagProfileAvatarStandInBodyShape then AvatarModelPrefetchModule.getAppearanceInfo(UserId) else PromiseModule.new(function(Callback: (any) -> ())
 					-- upvalues: GetCharacterAppearanceInfoAsyncModule (upval), UserId (upval)
@@ -99,7 +102,7 @@ return function(p1)
 					CharacterRef.current = Character
 					AvatarSceneModule.place(Character, CameraRef.current, p1.cameraDistanceScale)
 					
-					local function _()
+					local function reportAnimationFailure() --[[ Line: 175 | Recovered 2 calls inlined by the compiler ]]
 						-- upvalues: p1 (upval), ErrorTypes (upval)
 						local Analytics = p1.analytics
 						
@@ -121,11 +124,7 @@ return function(p1)
 							v2 = Result
 							AssetId = Result3
 						else
-							local Analytics = p1.analytics
-							
-							if Analytics then
-								Analytics.fireAnalyticsEvent("EditProfileBackgroundFailure", { errorType = ErrorTypes.CharacterAnimationFailed })
-							end
+							reportAnimationFailure()
 						end
 					end
 					local NewPromise = if AssetId then PromiseModule.new(function(Callback: (any) -> ())
@@ -154,15 +153,7 @@ return function(p1)
 					AvatarSceneModule.place(Character, CameraRef.current, p1.cameraDistanceScale)
 					UseStateResult2(false)
 					local CompositionTimedOut: boolean = Flag1
-					local OnAvatarLoadFinishedFunction1: (any) -> () = p1.onAvatarLoadFinished
-					
-					if FFlagProfileAvatarLoadTelemetry and OnAvatarLoadFinishedFunction1 then
-						OnAvatarLoadFinishedFunction1({
-							succeeded = true,
-							loadTimeMs = (os.clock() - ClockTime) * 1000,
-							compositionTimedOut = CompositionTimedOut
-						})
-					end
+					reportLoad(true, CompositionTimedOut)
 					if FFlagProfileInspectAvatarSpin or FFlagProfileInspectAvatarShopChip then
 						local OnSceneReadyFunction: (any) -> () = p1.onSceneReady
 						
@@ -176,18 +167,12 @@ return function(p1)
 						end
 					end
 					NewPromise:andThen(function(Result)
-						-- upvalues: Flag (upval), AvatarSceneModule (upval), Character (copy), v2 (ref), p1 (upval), ErrorTypes (upval)
+						-- upvalues: Flag (upval), AvatarSceneModule (upval), Character (copy), v2 (ref), p1 (upval), ErrorTypes (upval), reportAnimationFailure (copy)
 						if Flag or not Result then return end
 						if not pcall(AvatarSceneModule.playEmote, Character, Result, v2) then
-							local Analytics = p1.analytics
-							
-							if Analytics then
-								Analytics.fireAnalyticsEvent("EditProfileBackgroundFailure", { errorType = ErrorTypes.CharacterAnimationFailed })
-							end
+							reportAnimationFailure()
 						end
 					end)
-					
-					return
 				else
 					local Analytics = p1.analytics
 					

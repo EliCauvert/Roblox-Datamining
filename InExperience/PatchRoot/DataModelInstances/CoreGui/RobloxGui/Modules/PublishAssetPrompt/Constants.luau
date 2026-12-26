@@ -1,6 +1,9 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+return {
 	PromptSidePadding = 24,
-	ViewportLightDirection = vector.create(9.5, -12, 7.5),
+	ViewportLightDirection = Vector3.new(9.5, -12, 7.5),
 	ItemCardWidthLandscape = 150,
 	ItemCardWidthPortrait = 100,
 	ViewportLightColor = Color3.fromRGB(240, 240, 240),

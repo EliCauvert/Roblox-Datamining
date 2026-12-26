@@ -1,13 +1,16 @@
-﻿game:DefineFastString("UGCValidateMaxAnimationMovement", "0.3")
-local GetFStringUGCValidateMaxAnimationMovementModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+game:DefineFastString("UGCValidateMaxAnimationMovement", "0.3")
+local Module = {
 	asString = function()
 		return game:GetFastString("UGCValidateMaxAnimationMovement")
 	end
 }
 
-function GetFStringUGCValidateMaxAnimationMovementModule.asNumber(): number
-	-- upvalues: GetFStringUGCValidateMaxAnimationMovementModule (copy)
-	return (tonumber(GetFStringUGCValidateMaxAnimationMovementModule.asString()))
+function Module.asNumber(): number
+	-- upvalues: Module (copy)
+	return (tonumber(Module.asString()))
 end
 
-return GetFStringUGCValidateMaxAnimationMovementModule
+return Module

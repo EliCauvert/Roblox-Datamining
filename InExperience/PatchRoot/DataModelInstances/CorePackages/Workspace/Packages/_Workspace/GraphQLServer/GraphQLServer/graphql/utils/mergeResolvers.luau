@@ -1,4 +1,7 @@
-﻿local LuauPolyfillModule = require(script:FindFirstAncestor("GraphQLServer").Parent.LuauPolyfill)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local LuauPolyfillModule = require(script:FindFirstAncestor("GraphQLServer").Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
 local MergeDeepModule = require(script.Parent.mergeDeep)
@@ -16,19 +19,19 @@ local function mergeResolvers(Entry, p1)
 	end
 	local List = {}
 	
-	for _, value in Entry do
-		if Array.isArray(value) then
-			value = mergeResolvers(value)
+	for _, Value in Entry do
+		if Array.isArray(Value) then
+			Value = mergeResolvers(Value)
 		end
-		if type(value) == "table" and value then
-			table.insert(List, value)
+		if type(Value) == "table" and Value then
+			table.insert(List, Value)
 		end
 	end
 	local MergeDeepModuleResult = MergeDeepModule(List, true)
 	
 	if p1 and p1.exclusions then
-		for _, exclusion in p1.exclusions do
-			local Unpacked, Unpacked2 = table.unpack(exclusion:split("."), 1, 2)
+		for _, Exclusion in p1.exclusions do
+			local Unpacked, Unpacked2 = table.unpack(Exclusion:split("."), 1, 2)
 			
 			if not Unpacked2 or Unpacked2 == "*" then
 				MergeDeepModuleResult[tostring(Unpacked)] = nil

@@ -1,5 +1,8 @@
-﻿return {
-	rescaleCFramePosition = function(p1, p2)
-		return p1.Rotation + p1.Position * p2
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+return {
+	rescaleCFramePosition = function(p1, Scale)
+		return p1.Rotation + p1.Position * Scale
 	end
 }

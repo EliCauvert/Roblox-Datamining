@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent.Parent
 local ParseFunction = require(Parent.GraphQL).parse
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Map = LuauPolyfillModule.Map
@@ -17,7 +20,7 @@ local function normalize(Text: string)
 	return String.trim((Text:gsub(",+%s+", " ")))
 end
 
-local function _(p1)
+local function cacheKeyFromLoc(p1)
 	-- upvalues: normalize (copy)
 	return normalize(p1.source.body:sub(p1.start, p1._end))
 end
@@ -30,27 +33,27 @@ local function processFragments(p1)
 	for i = 1, #p1.definitions do
 		local Definition = p1.definitions[i]
 		
-		if Definition.kind ~= "FragmentDefinition" then
-			table.insert(Definitions, Definition)
-			continue
-		end
-		local Value = Definition.name.value
-		local Loc = Definition.loc
-		local TrimResult = String.trim((Loc.source.body:sub(Loc.start, Loc._end):gsub(",+%s+", " ")))
-		local GetResult = NewMap1:get(Value)
-		
-		if GetResult and not GetResult:has(TrimResult) then
-			if Flag then
-				Console.warn("Warning: fragment with name " .. Value .. " already exists.\n" .. "graphql-tag enforces all fragment names across your application to be unique; read more about\n" .. "this in the docs: http://dev.apollodata.com/core/fragments.html#unique-names")
+		if Definition.kind == "FragmentDefinition" then
+			local Value = Definition.name.value
+			local Loc = Definition.loc
+			local TrimResult = String.trim((Loc.source.body:sub(Loc.start, Loc._end):gsub(",+%s+", " ")))
+			local GetResult = NewMap1:get(Value)
+			
+			if GetResult and not GetResult:has(TrimResult) then
+				if Flag then
+					Console.warn("Warning: fragment with name " .. Value .. " already exists.\n" .. "graphql-tag enforces all fragment names across your application to be unique; read more about\n" .. "this in the docs: http://dev.apollodata.com/core/fragments.html#unique-names")
+				end
+			elseif not GetResult then
+				GetResult = Set.new()
+				NewMap1:set(Value, GetResult)
 			end
-		elseif not GetResult then
-			GetResult = Set.new()
-			NewMap1:set(Value, GetResult)
-		end
-		GetResult:add(TrimResult)
-		
-		if not NewSet:has(TrimResult) then
-			NewSet:add(TrimResult)
+			GetResult:add(TrimResult)
+			
+			if not NewSet:has(TrimResult) then
+				NewSet:add(TrimResult)
+				table.insert(Definitions, Definition)
+			end
+		else
 			table.insert(Definitions, Definition)
 		end
 	end
@@ -133,7 +136,7 @@ function disableExperimentalFragmentVariables()
 	ExperimentalFragmentVariables = false
 end
 
-local config = {
+local Data = {
 	gql = gql,
 	resetCaches = resetCaches,
 	disableFragmentWarnings = disableFragmentWarnings,
@@ -144,8 +147,8 @@ local config = {
 return {
 	default = gql,
 	gql = gql,
-	resetCaches = config.resetCaches,
-	disableFragmentWarnings = config.disableFragmentWarnings,
-	enableExperimentalFragmentVariables = config.enableExperimentalFragmentVariables,
-	disableExperimentalFragmentVariables = config.disableExperimentalFragmentVariables
+	resetCaches = Data.resetCaches,
+	disableFragmentWarnings = Data.disableFragmentWarnings,
+	enableExperimentalFragmentVariables = Data.enableExperimentalFragmentVariables,
+	disableExperimentalFragmentVariables = Data.disableExperimentalFragmentVariables
 }

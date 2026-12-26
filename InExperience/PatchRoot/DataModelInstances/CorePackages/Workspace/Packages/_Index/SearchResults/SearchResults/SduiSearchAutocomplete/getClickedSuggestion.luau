@@ -1,4 +1,7 @@
-﻿return function(p1, Callback, Prefix, SearchQuery, p2)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+return function(p1, Callback, Prefix, SearchQuery, p2)
 	if p1 == nil or p1.prefix ~= Prefix then
 		return nil
 	end

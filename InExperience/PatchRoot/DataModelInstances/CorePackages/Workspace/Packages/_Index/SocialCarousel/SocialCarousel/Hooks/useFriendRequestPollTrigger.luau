@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("SocialCarousel").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("SocialCarousel").Parent.React)
 local Largest = math.max(game:DefineFastInt("SocialCarouselFriendRequestPresencePollInterval", 60), 1)
 
 return function(Callback1, Callback, p1, p2)
@@ -14,10 +17,8 @@ return function(Callback1, Callback, p1, p2)
 		if not Callback1() then return end
 		local Current = UseRefResult.current
 		
-		if not Current or os.clock() - Current >= Largest then
+		if not (Current and os.clock() - Current < Largest) then
 			UseResult()
-			
-			return
 		end
 	end, { Callback1, UseResult })
 	ReactModule.useEffect(function()

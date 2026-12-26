@@ -1,6 +1,10 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+local AvatarExperienceModelModule = require(AvatarExperienceCommon.Parent.AvatarExperienceModel)
 local FFlagAXTryOnBackgroundRespectsSelection = require(AvatarExperienceCommon.Parent.AvatarExperienceFlags).FFlagAXTryOnBackgroundRespectsSelection
-local ItemTypeEnum = require(AvatarExperienceCommon.Parent.AvatarExperienceModel).Enums.ItemTypeEnum
+local ItemTypeEnum = AvatarExperienceModelModule.Enums.ItemTypeEnum
 local AvatarBackground = require(AvatarExperienceCommon.Constants).ASSET_TYPE_NAME_TO_ID_STRING.AvatarBackground
 
 return function(p1): number?
@@ -13,9 +17,9 @@ return function(p1): number?
 		return nil
 	end
 	local Number = nil
-	for _, tryOnItem in TryOnItems do
-		if not tryOnItem.isUnequipped and (not FFlagAXTryOnBackgroundRespectsSelection or tryOnItem.selectedInTryOnManager ~= false or tryOnItem.lookId == nil) and (tryOnItem.itemType == ItemTypeEnum.Asset and tryOnItem.itemSubType == AvatarBackground) then
-			Number = tonumber(tryOnItem.itemId)
+	for _, TryOnItem in TryOnItems do
+		if not TryOnItem.isUnequipped and (not FFlagAXTryOnBackgroundRespectsSelection or TryOnItem.selectedInTryOnManager ~= false or TryOnItem.lookId == nil) and (TryOnItem.itemType == ItemTypeEnum.Asset and TryOnItem.itemSubType == AvatarBackground) then
+			Number = tonumber(TryOnItem.itemId)
 			
 			if Number then
 				return Number

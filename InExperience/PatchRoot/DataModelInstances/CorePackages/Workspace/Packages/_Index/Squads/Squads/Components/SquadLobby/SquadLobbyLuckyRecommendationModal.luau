@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.9ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local FFlagSquadsEnableFoundationTestIdsModule = require(Squads.Flags.FFlagSquadsEnableFoundationTestIds)
 local DependenciesModule = require(Squads.dependencies)
@@ -40,10 +43,10 @@ local FFlagUseSignalsForSquadExperienceInvite = DependenciesModule.SharedFlags.F
 local GetSquadExperienceInviteStoreFunction = require(Parent.SquadsCore.Stores).GetSquadExperienceInviteStore
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local EventNamesModule = require(Parent.SquadsCore.EventNames)
-local SQUADLOBBYMODALDISPLAYORDER = require(Squads.Common.Constants).SQUAD_LOBBY_MODAL_DISPLAY_ORDER
+local SquadLobbyModalDisplayOrder = require(Squads.Common.Constants).SQUAD_LOBBY_MODAL_DISPLAY_ORDER
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseDispatchFunction (copy), React (copy), SquadExternalContractContext (copy), UseLuckyRecommendationFunction (copy), UseLuckyRecommendationAnalyticsFunction (copy), UseLocalizationFunction (copy), SquadLuckyRecommendationPhase (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), UseSelectorFunction (copy), FFlagUseSignalsForSquadExperienceInvite (copy), UseSignalStateFunction (copy), GetSquadExperienceInviteStoreFunction (copy), UseIsExperienceInviteRetryBlockedFunction (copy), EventNamesModule (copy), CreateExperienceInviteModule (copy), SquadExperienceInviteSource (copy), SetTimeoutFunction (copy), ClearTimeoutFunction (copy), ReactOtterModule (copy), Text (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), View (copy), Image (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), OverlayProvider (copy), SQUADLOBBYMODALDISPLAYORDER (copy), Dialog (copy), DialogSize (copy), Button (copy), ButtonVariant (copy), Icon (copy), IconSize (copy)
+	-- upvalues: UseTokensFunction (copy), UseDispatchFunction (copy), React (copy), SquadExternalContractContext (copy), UseLuckyRecommendationFunction (copy), UseLuckyRecommendationAnalyticsFunction (copy), UseLocalizationFunction (copy), SquadLuckyRecommendationPhase (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), UseSelectorFunction (copy), FFlagUseSignalsForSquadExperienceInvite (copy), UseSignalStateFunction (copy), GetSquadExperienceInviteStoreFunction (copy), UseIsExperienceInviteRetryBlockedFunction (copy), EventNamesModule (copy), CreateExperienceInviteModule (copy), SquadExperienceInviteSource (copy), SetTimeoutFunction (copy), ClearTimeoutFunction (copy), ReactOtterModule (copy), Text (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), View (copy), Image (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), OverlayProvider (copy), SquadLobbyModalDisplayOrder (copy), Dialog (copy), DialogSize (copy), Button (copy), ButtonVariant (copy), Icon (copy), IconSize (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local Size300 = UseTokensResult.Size.Size_300
@@ -110,8 +113,6 @@ return function(p1)
 					})
 				end
 			end)
-			
-			return
 		end
 	end, {
 		UseDispatchResult,
@@ -172,7 +173,7 @@ return function(p1)
 			UseAnimatedBindingResult2(ReactOtterModule.ease(100, { duration = 0 }))
 		end
 	end, { IsPhaseMatch, IsPhaseMatch1_1, UseAnimatedBindingResult2 })
-	local Config = if IsPhaseMatch1 then {
+	local Data = if IsPhaseMatch1 then {
 		title = UseLocalizationResult.revealedTitle,
 		subtitle = UseLocalizationResult.revealedSubtitle,
 		actionText = UseLocalizationResult.joinText,
@@ -188,32 +189,32 @@ return function(p1)
 		actionText = UseLocalizationResult.cancelText,
 		onAction = UseResult1
 	}
-	local config = {
+	local Data1 = {
 		Title = React.createElement(Text, {
 			tag = "size-full-0 auto-y text-heading-small text-align-x-left content-emphasis",
 			LayoutOrder = 1,
-			Text = Config.title,
+			Text = Data.title,
 			testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lucky-recommendation-dialog--title" else nil
 		})
 	}
 	
-	if Config.subtitle ~= nil then
-		config.Subtitle = React.createElement(Text, {
+	if Data.subtitle ~= nil then
+		Data1.Subtitle = React.createElement(Text, {
 			tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
 			LayoutOrder = 2,
-			Text = Config.subtitle,
+			Text = Data.subtitle,
 			testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lucky-recommendation-dialog--subtitle" else nil
 		})
 	end
-	local config1 = {
+	local Data2 = {
 		Header = React.createElement(View, {
 			tag = "col gap-small size-full-0 auto-y",
 			LayoutOrder = 1
-		}, config)
+		}, Data1)
 	}
 	
 	if Recommendation then
-		config1.GameResult = React.createElement(View, {
+		Data2.GameResult = React.createElement(View, {
 			tag = "row align-y-center gap-medium size-full-0 auto-y padding-large stroke-standard stroke-position-inner stroke-default radius-medium bg-surface-200",
 			LayoutOrder = 2
 		}, {
@@ -239,7 +240,7 @@ return function(p1)
 		})
 	end
 	if not IsPhaseMatch1_1 then
-		config1.ProgressBar = React.createElement(View, {
+		Data2.ProgressBar = React.createElement(View, {
 			tag = "row align-y-center size-full-0",
 			LayoutOrder = 3,
 			Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_500)
@@ -253,7 +254,7 @@ return function(p1)
 			})
 		})
 	end
-	return (React.createElement(OverlayProvider, { DisplayOrder = SQUADLOBBYMODALDISPLAYORDER }, {
+	return (React.createElement(OverlayProvider, { DisplayOrder = SquadLobbyModalDisplayOrder }, {
 		Dialog = React.createElement(Dialog.Root, {
 			onClose = UseResult1,
 			size = DialogSize.Small,
@@ -271,14 +272,14 @@ return function(p1)
 					Body = React.createElement(View, {
 						tag = "col gap-large size-full-0 auto-y padding-bottom-large",
 						LayoutOrder = 1
-					}, config1),
+					}, Data2),
 					ActionButton = React.createElement(Button, {
 						LayoutOrder = 2,
-						onActivated = Config.onAction,
-						text = Config.actionText,
+						onActivated = Data.onAction,
+						text = Data.actionText,
 						variant = ButtonVariant.Standard,
 						width = UDim.new(1, 0),
-						isDisabled = Config.isActionDisabled,
+						isDisabled = Data.isActionDisabled,
 						testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lucky-recommendation-dialog--action-button" else nil
 					})
 				}),

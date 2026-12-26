@@ -1,4 +1,7 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local HttpModule = require(Parent.Http)
 local HttpService = game:GetService("HttpService")
@@ -18,12 +21,12 @@ local function extractWidgetContent(WidgetListInfo)
 	if Widgets == nil then
 		return List
 	end
-	for _, widget in pairs(Widgets) do
-		local Content = widget.content
+	for _, Widget in pairs(Widgets) do
+		local Content = Widget.content
 		
 		if Content ~= nil then
-			for _, value in Content do
-				table.insert(List, { type = value.type, id = value.id })
+			for _, Value in Content do
+				table.insert(List, { type = Value.type, id = Value.id })
 			end
 		end
 	end
@@ -32,30 +35,38 @@ end
 
 local function hydrateWidgetContent(Callback, Content)
 	-- upvalues: HttpService (copy), HttpModule (copy), EnumsModule (copy)
-	return if #Content == 0 then nil else Callback(`{HttpModule.Url.APIS_URL}marketplace-widgets/v1/widgets/hydrate`, EnumsModule.RequestMethods.POST, { postBody = HttpService:JSONEncode({ Content = Content }) }):andThen(function(Result)
-		return Result.responseBody
-	end)
+	if #Content == 0 then
+		return nil
+	else
+		return Callback(`{HttpModule.Url.APIS_URL}marketplace-widgets/v1/widgets/hydrate`, EnumsModule.RequestMethods.POST, { postBody = HttpService:JSONEncode({ Content = Content }) }):andThen(function(Result)
+			return Result.responseBody
+		end)
+	end
 end
 
 local function processWidgetsResponseAndHydrate(p1, WidgetListInfo)
 	-- upvalues: extractWidgetContent (copy), PromiseModule (copy), hydrateWidgetContent (copy)
 	local ExtractWidgetContentResult = extractWidgetContent(WidgetListInfo)
 	
-	return if #ExtractWidgetContentResult == 0 then PromiseModule.resolve({
-		hydrateResponseBody = nil,
-		widgetListInfo = WidgetListInfo,
-		widgetContent = ExtractWidgetContentResult
-	}) else hydrateWidgetContent(p1, ExtractWidgetContentResult):andThen(function(Result)
-		-- upvalues: WidgetListInfo (copy), ExtractWidgetContentResult (copy)
-		return {
+	if #ExtractWidgetContentResult == 0 then
+		return PromiseModule.resolve({
+			hydrateResponseBody = nil,
 			widgetListInfo = WidgetListInfo,
-			hydrateResponseBody = Result,
 			widgetContent = ExtractWidgetContentResult
-		}
-	end)
+		})
+	else
+		return hydrateWidgetContent(p1, ExtractWidgetContentResult):andThen(function(Result)
+			-- upvalues: WidgetListInfo (copy), ExtractWidgetContentResult (copy)
+			return {
+				widgetListInfo = WidgetListInfo,
+				hydrateResponseBody = Result,
+				widgetContent = ExtractWidgetContentResult
+			}
+		end)
+	end
 end
 
-local function _(p1)
+local function toGetWidgetListInfoRequestImpl(p1)
 	return function(p2, p3)
 		-- upvalues: p1 (copy)
 		return p1(p2, p3)

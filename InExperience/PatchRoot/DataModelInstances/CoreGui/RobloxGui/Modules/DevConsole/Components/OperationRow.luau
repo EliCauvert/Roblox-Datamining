@@ -1,7 +1,10 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local _UDim = UDim.new(0, 3)
-local config = {
+local Config = {
 	snt = {
 		background = Color3.fromRGB(16, 32, 16),
 		text = Color3.fromRGB(120, 220, 110)
@@ -17,8 +20,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: config (copy), RoactModule (copy), ConstantsModule (copy), _UDim (copy)
-	local Entry = config[p1.tag]
+	-- upvalues: Config (copy), RoactModule (copy), ConstantsModule (copy), _UDim (copy)
+	local Setting = Config[p1.tag]
 	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -45,7 +48,7 @@ return function(p1)
 			LayoutOrder = 2,
 			BorderSizePixel = 0,
 			Size = UDim2.new(0, 30, 0, 16),
-			BackgroundColor3 = Entry.background
+			BackgroundColor3 = Setting.background
 		}, {
 			Corner = RoactModule.createElement("UICorner", { CornerRadius = _UDim }),
 			Label = RoactModule.createElement("TextLabel", {
@@ -54,7 +57,7 @@ return function(p1)
 				Size = UDim2.new(1, 0, 1, 0),
 				Font = ConstantsModule.Font.MainWindow,
 				TextSize = ConstantsModule.DefaultFontSize.MainWindow + -3,
-				TextColor3 = Entry.text,
+				TextColor3 = Setting.text,
 				TextXAlignment = Enum.TextXAlignment.Center
 			})
 		}),

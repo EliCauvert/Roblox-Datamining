@@ -1,4 +1,7 @@
-﻿local SecondsToTimeStrModule = require(script.Parent.SecondsToTimeStr)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local SecondsToTimeStrModule = require(script.Parent.SecondsToTimeStr)
 
 return {
 	createScrubber = function(p1)
@@ -71,8 +74,6 @@ return {
 				
 				if XRatio > 0.75 then
 					p1.ScrubberTimeLabel.AnchorPoint = Vector2.new(1, 1)
-					
-					return
 				else
 					p1.ScrubberTimeLabel.AnchorPoint = Vector2.new(0.5, 1)
 				end
@@ -91,8 +92,6 @@ return {
 				-- upvalues: p1 (copy)
 				p1.ScrubberTimeLabel.Visible = false
 			end)
-			
-			return
 		else
 			warn("No ScrubberControlBar found")
 		end

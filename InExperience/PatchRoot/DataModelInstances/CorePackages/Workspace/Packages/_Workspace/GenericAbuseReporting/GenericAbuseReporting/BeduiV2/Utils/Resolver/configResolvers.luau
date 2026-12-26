@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local _ = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.AbuseSheetFlowTypes)
 local _ = require(script.Parent.ResolverTypes)
 local TransformJsonLeafFirstModule = require(script.Parent.transformJsonLeafFirst)
@@ -7,11 +10,11 @@ local _ = require(GenericAbuseReporting.BeduiV2.Types)
 local function getByPath(Attribute, Text: string)
 	local Attribute1 = Attribute
 	
-	for _, value in ipairs((string.split(Text, "."))) do
+	for _, Value in ipairs((string.split(Text, "."))) do
 		if type(Attribute1) ~= "table" or Attribute1 == nil then
 			return nil
 		end
-		Attribute1 = Attribute1[value]
+		Attribute1 = Attribute1[Value]
 		
 		if Attribute1 == nil then
 			return nil
@@ -20,11 +23,11 @@ local function getByPath(Attribute, Text: string)
 	return Attribute1
 end
 
-local function _(Enabled): boolean
+local function isTruthy(Enabled): boolean --[[ Line: 47 | Recovered 1 call inlined by the compiler ]]
 	return Enabled ~= nil and (Enabled ~= false and Enabled ~= "")
 end
 
-local config = {
+local Map = {
 	["$attribute"] = {
 		is = function(p1): boolean
 			return type(p1) == "table" and (p1["$attribute"] ~= nil and type(p1["$attribute"]) == "string")
@@ -49,14 +52,15 @@ local config = {
 			return type(p1) == "table" and (p1["$switch"] ~= nil and type(p1["$switch"]) == "table")
 		end,
 		resolve = function(p1, _)
-			for _, value in ipairs(p1["$switch"]) do
-				if type(value) == "string" then
-					return value
-				elseif type(value) == "table" and value.condition then
-					local Condition = value.condition
+			-- upvalues: isTruthy (copy)
+			for _, Value in ipairs(p1["$switch"]) do
+				if type(Value) == "string" then
+					return Value
+				elseif type(Value) == "table" and Value.condition then
+					local Condition = Value.condition
 					
-					if Condition ~= nil and (Condition ~= false and Condition ~= "") then
-						return value.value
+					if isTruthy(Condition) then
+						return Value.value
 					end
 				end
 			end
@@ -76,25 +80,25 @@ local config = {
 
 return {
 	resolveArConfig = function(p2, p3)
-		-- upvalues: config (copy), TransformJsonLeafFirstModule (copy)
-		local config1 = {
+		-- upvalues: Map (copy), TransformJsonLeafFirstModule (copy)
+		local Data = {
 			attribute = p2.attributes,
 			resources = {},
 			store = p3.store
 		}
-		local config2 = {
+		local Data1 = {
 			attribute = p2.attributes,
 			resources = TransformJsonLeafFirstModule(p2.resources, function(p4)
-				-- upvalues: config (upval), config1 (copy)
+				-- upvalues: Map (upval), Data (copy)
 				if type(p4) == "table" then
-					if config["$attribute"].is(p4) then
-						return config["$attribute"].resolve(p4, config1)
-					elseif config["$resource"].is(p4) then
-						return config["$resource"].resolve(p4, config1)
-					elseif config["$switch"].is(p4) then
-						return config["$switch"].resolve(p4, config1)
-					elseif config["$store"].is(p4) then
-						return config["$store"].resolve(p4, config1)
+					if Map["$attribute"].is(p4) then
+						return Map["$attribute"].resolve(p4, Data)
+					elseif Map["$resource"].is(p4) then
+						return Map["$resource"].resolve(p4, Data)
+					elseif Map["$switch"].is(p4) then
+						return Map["$switch"].resolve(p4, Data)
+					elseif Map["$store"].is(p4) then
+						return Map["$store"].resolve(p4, Data)
 					end
 				end
 				return p4
@@ -103,34 +107,34 @@ return {
 		}
 		
 		return (TransformJsonLeafFirstModule(p2, function(p4)
-			-- upvalues: config (upval), config2 (copy)
+			-- upvalues: Map (upval), Data1 (copy)
 			if type(p4) == "table" then
-				if config["$attribute"].is(p4) then
-					return config["$attribute"].resolve(p4, config2)
-				elseif config["$resource"].is(p4) then
-					return config["$resource"].resolve(p4, config2)
-				elseif config["$switch"].is(p4) then
-					return config["$switch"].resolve(p4, config2)
-				elseif config["$store"].is(p4) then
-					return config["$store"].resolve(p4, config2)
+				if Map["$attribute"].is(p4) then
+					return Map["$attribute"].resolve(p4, Data1)
+				elseif Map["$resource"].is(p4) then
+					return Map["$resource"].resolve(p4, Data1)
+				elseif Map["$switch"].is(p4) then
+					return Map["$switch"].resolve(p4, Data1)
+				elseif Map["$store"].is(p4) then
+					return Map["$store"].resolve(p4, Data1)
 				end
 			end
 			return p4
 		end))
 	end,
 	resolveConfig = function(p2, p3)
-		-- upvalues: config (copy), TransformJsonLeafFirstModule (copy)
+		-- upvalues: Map (copy), TransformJsonLeafFirstModule (copy)
 		return (TransformJsonLeafFirstModule(p2, function(p4)
-			-- upvalues: config (upval), p3 (copy)
+			-- upvalues: Map (upval), p3 (copy)
 			if type(p4) == "table" then
-				if config["$attribute"].is(p4) then
-					return config["$attribute"].resolve(p4, p3)
-				elseif config["$resource"].is(p4) then
-					return config["$resource"].resolve(p4, p3)
-				elseif config["$switch"].is(p4) then
-					return config["$switch"].resolve(p4, p3)
-				elseif config["$store"].is(p4) then
-					return config["$store"].resolve(p4, p3)
+				if Map["$attribute"].is(p4) then
+					return Map["$attribute"].resolve(p4, p3)
+				elseif Map["$resource"].is(p4) then
+					return Map["$resource"].resolve(p4, p3)
+				elseif Map["$switch"].is(p4) then
+					return Map["$switch"].resolve(p4, p3)
+				elseif Map["$store"].is(p4) then
+					return Map["$store"].resolve(p4, p3)
 				end
 			end
 			return p4

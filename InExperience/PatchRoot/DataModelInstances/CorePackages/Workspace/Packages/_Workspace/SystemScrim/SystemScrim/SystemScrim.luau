@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SystemScrim").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script:FindFirstAncestor("SystemScrim").Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 
@@ -13,9 +16,10 @@ return function(p1)
 			p1.store.setVisibility(false)
 		end
 	end, { UseSignalStateResult })
+	local UseSignalStateResult1 = SignalsReactModule.useSignalState(p1.store.visible)
 	local UseSignalBindingResult = SignalsReactModule.useSignalBinding(p1.store.transparency)
 	
-	return if SignalsReactModule.useSignalState(p1.store.visible) then ReactModule.createElement("TextButton", {
+	return if UseSignalStateResult1 then ReactModule.createElement("TextButton", {
 		Size = UDim2.fromScale(1, 1),
 		Visible = true,
 		BackgroundTransparency = UseSignalBindingResult,

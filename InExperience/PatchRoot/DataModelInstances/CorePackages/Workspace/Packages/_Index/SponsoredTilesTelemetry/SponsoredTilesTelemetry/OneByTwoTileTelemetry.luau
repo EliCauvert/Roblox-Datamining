@@ -1,29 +1,32 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local FFlagLuaAppEnableOneByTwoTileFunnelTelemetry = require(script:FindFirstAncestor("SponsoredTilesTelemetry").Parent.SharedFlags).FFlagLuaAppEnableOneByTwoTileFunnelTelemetry
 local List = if FFlagLuaAppEnableOneByTwoTileFunnelTelemetry then {
 	Enum.TelemetryStandardizedField.AddOsInfo,
 	Enum.TelemetryStandardizedField.AddSessionInfo
 } else nil
 local T = if FFlagLuaAppEnableOneByTwoTileFunnelTelemetry then {} else nil
-local config = {
+local Config = {
 	eventName = "OneByTwoTileActivated",
 	description = "Counter for OneByTwoTileActivated events.",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 8, 5 }
 }
-local config1 = {
+local Config1 = {
 	eventName = "OneByTwoTileCtaActivated",
 	description = "Counter for OneByTwoTileCtaActivated events.",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 8, 5 }
 }
-local config2 = {
+local Config2 = {
 	eventName = "OneByTwoTileGameJoinInitiated",
 	description = "Counter for OneByTwoTileGameJoinInitiated events.",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 8, 5 }
 }
-local config3 = {
+local Data = {
 	eventName = "OneByTwoTileVideoLoaded",
 	description = "Fired when OneByTwoTile VideoDisplay LoadAsync succeeds.",
 	backends = { "EventIngest", "Points" },
@@ -47,35 +50,33 @@ local OneByTwoTilePlaced = if FFlagLuaAppEnableOneByTwoTileFunnelTelemetry then 
 local OneByTwoTileSkipped = if FFlagLuaAppEnableOneByTwoTileFunnelTelemetry then makeFunnelConfig("OneByTwoTileSkipped", "Fired when a OneByTwoTile cannot be placed into any grid.") else nil
 local OneByTwoTileRendered = if FFlagLuaAppEnableOneByTwoTileFunnelTelemetry then makeFunnelConfig("OneByTwoTileRendered", "Fired when a OneByTwoTile component mounts.") else nil
 
-local function _(Config, CustomFields)
+local function logFunnelEvent(Config, CustomFields)
 	-- upvalues: T (copy), TelemetryService (copy), List (copy)
 	local Text: string = `{Config.eventName}:{CustomFields.oneByTwoTileFlowId}`
 	
 	if not T[Text] then
 		T[Text] = true
 		TelemetryService:LogEvent(Config, { standardizedFields = List, customFields = CustomFields })
-		
-		return
 	end
 end
 
 return {
 	CtaType = { GameJoin = "GameJoin", Clickout = "Clickout" },
 	logOneByTwoTileActivated = function()
-		-- upvalues: TelemetryService (copy), config (copy)
-		TelemetryService:LogCounter(config, {}, 1)
+		-- upvalues: TelemetryService (copy), Config (copy)
+		TelemetryService:LogCounter(Config, {}, 1)
 	end,
 	logOneByTwoTileCtaActivated = function(CtaType)
-		-- upvalues: TelemetryService (copy), config1 (copy)
-		TelemetryService:LogCounter(config1, { customFields = { CtaType = CtaType } }, 1)
+		-- upvalues: TelemetryService (copy), Config1 (copy)
+		TelemetryService:LogCounter(Config1, { customFields = { CtaType = CtaType } }, 1)
 	end,
 	logOneByTwoTileGameJoinInitiated = function()
-		-- upvalues: TelemetryService (copy), config2 (copy)
-		TelemetryService:LogCounter(config2, {}, 1)
+		-- upvalues: TelemetryService (copy), Config2 (copy)
+		TelemetryService:LogCounter(Config2, {}, 1)
 	end,
 	logOneByTwoTileVideoLoaded = function(VideoLengthSec, LoadDurationSec, NativeAdData)
-		-- upvalues: TelemetryService (copy), config3 (copy)
-		TelemetryService:LogEvent(config3, {
+		-- upvalues: TelemetryService (copy), Data (copy)
+		TelemetryService:LogEvent(Data, {
 			standardizedFields = {
 				Enum.TelemetryStandardizedField.AddOsInfo,
 				Enum.TelemetryStandardizedField.AddSessionInfo
@@ -94,8 +95,6 @@ return {
 		if not T[Text] then
 			T[Text] = true
 			TelemetryService:LogEvent(OneByTwoTileResponseReceived, { standardizedFields = List, customFields = CustomFields })
-			
-			return
 		end
 	end,
 	logOneByTwoTilePlaced = function(CustomFields)
@@ -105,8 +104,6 @@ return {
 		if not T[Text] then
 			T[Text] = true
 			TelemetryService:LogEvent(OneByTwoTilePlaced, { standardizedFields = List, customFields = CustomFields })
-			
-			return
 		end
 	end,
 	logOneByTwoTileSkipped = function(CustomFields)
@@ -116,8 +113,6 @@ return {
 		if not T[Text] then
 			T[Text] = true
 			TelemetryService:LogEvent(OneByTwoTileSkipped, { standardizedFields = List, customFields = CustomFields })
-			
-			return
 		end
 	end,
 	logOneByTwoTileRendered = function(CustomFields)
@@ -127,8 +122,6 @@ return {
 		if not T[Text] then
 			T[Text] = true
 			TelemetryService:LogEvent(OneByTwoTileRendered, { standardizedFields = List, customFields = CustomFields })
-			
-			return
 		end
 	end
 }

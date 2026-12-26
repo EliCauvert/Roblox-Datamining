@@ -1,4 +1,7 @@
-﻿local Groups = script:FindFirstAncestor("Groups")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -26,7 +29,7 @@ return ReactModule.memo(function(p1)
 				right = UDim.new(0, UseTokensResult.Size.Size_800)
 			},
 			sizeConstraint = {
-				MaxSize = Vector2.new(ConstantsModule.COMMUNITY_CONTENT_MAX_WIDTH + 2 * UseTokensResult.Size.Size_800, 1e999)
+				MaxSize = Vector2.new(ConstantsModule.COMMUNITY_CONTENT_MAX_WIDTH + 2 * UseTokensResult.Size.Size_800, math.huge)
 			}
 		}, {
 			Identity = ReactModule.createElement(View, {

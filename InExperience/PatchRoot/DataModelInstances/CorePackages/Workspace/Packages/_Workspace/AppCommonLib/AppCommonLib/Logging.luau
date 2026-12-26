@@ -1,32 +1,35 @@
-﻿game:DefineFastFlag("LoggingRethrowUsingError", false)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
 
-local function _()
+game:DefineFastFlag("LoggingRethrowUsingError", false)
+
+local function GetFFlagLoggingRethrowUsingError()
 	return game:GetFastFlag("LoggingRethrowUsingError")
 end
 
 local Flag = true
-local t = {}
+local T = {}
 
 local function createLogInfo()
-	local config = { warnings = {} }
-	setmetatable(config, {
+	local Config = { warnings = {} }
+	setmetatable(Config, {
 		__tostring = function(p1): string
 			return ("LogInfo\n\tWarnings (%d):\n\t\t%s"):format(#p1.warnings, table.concat(p1.warnings, "\n\t\t"))
 		end
 	})
 	
-	return config
+	return Config
 end
 
 return {
 	capture = function(p1)
-		-- upvalues: createLogInfo (copy), Flag (ref), t (copy)
+		-- upvalues: createLogInfo (copy), Flag (ref), T (copy)
 		local LogInfo = createLogInfo()
 		local Flag1: boolean = Flag
 		Flag = false
-		t[LogInfo] = true
+		T[LogInfo] = true
 		local Success, Result = pcall(p1)
-		t[LogInfo] = nil
+		T[LogInfo] = nil
 		Flag = Flag1
 		
 		if not game:GetFastFlag("LoggingRethrowUsingError") then
@@ -39,8 +42,8 @@ return {
 		return LogInfo
 	end,
 	warn = function(p1)
-		-- upvalues: t (copy), Flag (ref)
-		for i in pairs(t) do
+		-- upvalues: T (copy), Flag (ref)
+		for i in pairs(T) do
 			table.insert(i.warnings, p1)
 		end
 		if Flag then

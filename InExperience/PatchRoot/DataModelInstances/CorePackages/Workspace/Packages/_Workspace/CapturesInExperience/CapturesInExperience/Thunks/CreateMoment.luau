@@ -1,13 +1,18 @@
-﻿local CaptureService = game:GetService("CaptureService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local CaptureService = game:GetService("CaptureService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ToastTriggeredModule = require(Parent.Actions.ToastTriggered)
 local CapturesToastTypeModule = require(Parent.Enums.CapturesToastType)
+local FFlagCapturesInExpUseMomentsCreationModule = require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation)
 local FFlagCapturesInExpMomentFailedToastModule = require(Parent.Flags.FFlagCapturesInExpMomentFailedToast)
 
-if require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation) then
+if FFlagCapturesInExpUseMomentsCreationModule then
+	local MomentsCreationModule = require(Parent1.MomentsCreation)
 	local _ = require(Parent1.MomentsTypes)
-	local PublishMomentWithTagsFunction = require(Parent1.MomentsCreation).publishMomentWithTags
+	local PublishMomentWithTagsFunction = MomentsCreationModule.publishMomentWithTags
 	
 	return function(p1, p2, p3, p4, p5, p6)
 		-- upvalues: FFlagCapturesInExpMomentFailedToastModule (copy), ToastTriggeredModule (copy), CapturesToastTypeModule (copy), PublishMomentWithTagsFunction (copy)
@@ -24,9 +29,10 @@ if require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation) then
 else
 	local _ = require(Parent1.MomentsCreationFlow)
 	local MomentsCreationModule = require(Parent1.MomentsCreation)
+	local MomentsCommonModule = require(Parent1.MomentsCommon)
 	local _ = require(Parent1.MomentsTypes)
 	local NormalizeMomentMetadataModule = require(Parent.Utils.normalizeMomentMetadata)
-	local GetFFlagMomentsUseUploadPostAsyncFunction = require(Parent1.MomentsCommon).Flags.GetFFlagMomentsUseUploadPostAsync
+	local GetFFlagMomentsUseUploadPostAsyncFunction = MomentsCommonModule.Flags.GetFFlagMomentsUseUploadPostAsync
 	local MakePostMetadataFunction = MomentsCreationModule.makePostMetadata
 	
 	return function(Capture, p1, FeedRegistrationInfo, p2)

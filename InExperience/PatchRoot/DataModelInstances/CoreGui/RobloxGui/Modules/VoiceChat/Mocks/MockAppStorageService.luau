@@ -1,28 +1,31 @@
-﻿local MockAppStorageService = {}
-MockAppStorageService.__index = MockAppStorageService
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
 
-function MockAppStorageService.new(Tbl)
-	-- upvalues: MockAppStorageService (copy)
-	return (setmetatable({ _privateValues = table.clone(Tbl) }, MockAppStorageService))
+local Module = {}
+Module.__index = Module
+
+function Module.new(Tbl)
+	-- upvalues: Module (copy)
+	return (setmetatable({ _privateValues = table.clone(Tbl) }, Module))
 end
 
-function MockAppStorageService:GetItem(p1)
+function Module:GetItem(p1)
 	return self._privateValues[p1]
 end
 
-function MockAppStorageService:SetItem(p1, p2)
+function Module:SetItem(p1, p2)
 	self._privateValues[p1] = p2
 end
 
-function MockAppStorageService:Flush() end
+function Module:Flush() end
 
-function MockAppStorageService:_DeepEquals(List): boolean
-	for i, value in List do
-		if self._privateValues[i] ~= value then
+function Module:_DeepEquals(List): boolean
+	for i, Value in List do
+		if self._privateValues[i] ~= Value then
 			return false
 		end
 	end
 	return true
 end
 
-return MockAppStorageService
+return Module

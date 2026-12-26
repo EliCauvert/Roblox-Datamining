@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
+
+local Players = game:GetService("Players")
 local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local ReactModule = require(Parent.React)
@@ -16,7 +19,7 @@ local FFlagFriendsChatMessageListHeaderFadeModule = require(script.Parent.Parent
 local FFlagFriendsChatPaginateOlderMessagesModule = require(script.Parent.Parent.Flags.FFlagFriendsChatPaginateOlderMessages)
 local FIntFriendsChatBubbleMaxMessagesModule = require(script.Parent.Parent.Flags.FIntFriendsChatBubbleMaxMessages)
 local FFlagFriendsChatConversationListFocusNav = SharedFlagsModule.FFlagFriendsChatConversationListFocusNav
-local FFlagFriendsCallingClientGateDEV = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
+local FFlagFriendsCallingClientGateDev = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
 local FStringDebugFriendsChatConversationIdModule = require(script.Parent.Parent.Flags.FStringDebugFriendsChatConversationId)
 local UseInterpolatedClientSettingsModule = require(Parent.ExpChatIntegration.useInterpolatedClientSettings)
 local UseChatWindowSettingsModule = require(Parent.ExpChatIntegration.useChatWindowSettings)
@@ -37,7 +40,7 @@ local LayoutConstantsModule = require(FriendsChat.LayoutConstants)
 local UseFriendsChatConversationTelemetryModule = require(script.Parent.Parent.Telemetry.ChatConversation.useFriendsChatConversationTelemetry)
 
 return function(p1)
-	-- upvalues: UseChatWindowSettingsModule (copy), ReactModule (copy), UseInterpolatedClientSettingsModule (copy), FFlagDebugFriendsChatModule (copy), FStringDebugFriendsChatConversationIdModule (copy), Players (copy), ExpChatConversationListAdapterModule (copy), SignalsModule (copy), GetConversationStoreModule (copy), SignalsReactModule (copy), AppChatNetworkingModule (copy), FriendsChatOsaAcknowledgementModule (copy), UseConversationHeaderPropsModule (copy), UseConversationModerationTypeModule (copy), UseFetchNewestMessagePageModule (copy), FFlagFriendsChatBubbleMessagesModule (copy), FFlagFriendsChatPaginateOlderMessagesModule (copy), FIntFriendsChatBubbleMaxMessagesModule (copy), UseFetchAllOlderMessagesModule (copy), GetConversationMessageListStoreModule (copy), UseFriendsChatConversationTelemetryModule (copy), UseConversationHeaderFadeLayoutModule (copy), FFlagFriendsChatConversationListFocusNav (copy), UseFocusInputBarOnWindowEnterModule (copy), FriendsChatConversationHeaderBarModule (copy), FFlagFriendsCallingClientGateDEV (copy), FriendsChatBubbleMessageListContainerModule (copy), FFlagFriendsChatMessageListHeaderFadeModule (copy), ChatUIPrimitivesModule (copy), FriendsChatChatWindowSlotModule (copy), ResolveFadeModule (copy), LayoutConstantsModule (copy), FriendsChatInputBarHostModule (copy)
+	-- upvalues: UseChatWindowSettingsModule (copy), ReactModule (copy), UseInterpolatedClientSettingsModule (copy), FFlagDebugFriendsChatModule (copy), FStringDebugFriendsChatConversationIdModule (copy), Players (copy), ExpChatConversationListAdapterModule (copy), SignalsModule (copy), GetConversationStoreModule (copy), SignalsReactModule (copy), AppChatNetworkingModule (copy), FriendsChatOsaAcknowledgementModule (copy), UseConversationHeaderPropsModule (copy), UseConversationModerationTypeModule (copy), UseFetchNewestMessagePageModule (copy), FFlagFriendsChatBubbleMessagesModule (copy), FFlagFriendsChatPaginateOlderMessagesModule (copy), FIntFriendsChatBubbleMaxMessagesModule (copy), UseFetchAllOlderMessagesModule (copy), GetConversationMessageListStoreModule (copy), UseFriendsChatConversationTelemetryModule (copy), UseConversationHeaderFadeLayoutModule (copy), FFlagFriendsChatConversationListFocusNav (copy), UseFocusInputBarOnWindowEnterModule (copy), FriendsChatConversationHeaderBarModule (copy), FFlagFriendsCallingClientGateDev (copy), FriendsChatBubbleMessageListContainerModule (copy), FFlagFriendsChatMessageListHeaderFadeModule (copy), ChatUIPrimitivesModule (copy), FriendsChatChatWindowSlotModule (copy), ResolveFadeModule (copy), LayoutConstantsModule (copy), FriendsChatInputBarHostModule (copy)
 	local UseChatWindowSettingsModuleResult = UseChatWindowSettingsModule()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseChatWindowSettingsModuleResult (copy)
@@ -113,6 +116,56 @@ return function(p1)
 	local UseRefResult3 = if FFlagFriendsChatConversationListFocusNav then UseRefResult2 else nil
 	local UseRefResult4 = if FFlagFriendsChatConversationListFocusNav then UseRefResult21 else nil
 	UseFocusInputBarOnWindowEnterModule(UseRefResult2, UseRefResult21)
+	local Element = ReactModule.createElement(FriendsChatConversationHeaderBarModule, {
+		layoutOrder = 1,
+		suppressBackground = true,
+		zIndex = 2,
+		backButtonRef = UseRefResult1,
+		localUserId = UserId,
+		participantUserIds = if UseConversationHeaderPropsModuleResult then UseConversationHeaderPropsModuleResult.participantUserIds else nil,
+		titleText = if UseConversationHeaderPropsModuleResult then UseConversationHeaderPropsModuleResult.titleText else nil,
+		chatWindowSettings = ChatWindowSettings,
+		transparencyValue = p1.transparencyValue,
+		onHovered = p1.onHovered,
+		onUnhovered = p1.onUnhovered,
+		onBack = p1.onBack,
+		conversationId = if FFlagFriendsCallingClientGateDev and IsNotConversationIdMatch then ConversationId else nil,
+		onActivated = if p1.onOpenDetails and NoIsFriendPlaceholder then UseResult else nil,
+		onAbsoluteSizeChanged = UseConversationHeaderFadeLayoutModuleResult.onHeaderAbsoluteSizeChanged,
+		interactable = UseConversationHeaderFadeLayoutModuleResult.headerInteractable
+	})
+	local Element1 = if FFlagFriendsChatBubbleMessagesModule then ReactModule.createElement(FriendsChatBubbleMessageListContainerModule, {
+		layoutOrder = 2,
+		conversationId = ConversationId,
+		hasConversationId = IsNotConversationIdMatch,
+		isRealConversation = NoIsFriendPlaceholder,
+		hasLoadedNewestPage = UseFetchNewestMessagePageModuleResult and NoFFlagFriendsChatPaginateOlderMessagesModule,
+		shouldOpenToOsaSystemMessage = Inverted,
+		topInset = if FFlagFriendsChatMessageListHeaderFadeModule and ChatUIPrimitivesModule.Flags.FFlagExpChatMessageListScrollParity then UseConversationHeaderFadeLayoutModuleResult.headerVisibleHeight else UseConversationHeaderFadeLayoutModuleResult.headerHeight,
+		chatWindowSettings = ChatWindowSettings,
+		isSpatialUIEnabled = p1.isSpatialUIEnabled,
+		textTransparency = p1.textTransparency,
+		onHovered = p1.onHovered,
+		onUnhovered = p1.onUnhovered,
+		onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged,
+		onAbsolutePositionChanged = p1.onAbsolutePositionChanged
+	}) else ReactModule.createElement(FriendsChatChatWindowSlotModule, {
+		layoutOrder = 2,
+		conversationId = ConversationId,
+		hasConversationId = IsNotConversationIdMatch,
+		fadeLayout = UseConversationHeaderFadeLayoutModuleResult,
+		hostChatWindowSettings = p1.chatWindowSettings,
+		chatWindowSettings = ChatWindowSettings,
+		transparencyValue = p1.transparencyValue,
+		textTransparency = p1.textTransparency,
+		isSpatialUIEnabled = p1.isSpatialUIEnabled,
+		isChannelBarVisible = p1.isChannelBarVisible,
+		shouldOpenToOsaSystemMessage = Inverted,
+		onHovered = p1.onHovered,
+		onUnhovered = p1.onUnhovered,
+		onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged,
+		onAbsolutePositionChanged = p1.onAbsolutePositionChanged
+	})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		friendsChatHeaderWindow = ReactModule.createElement("Frame", {
@@ -130,56 +183,8 @@ return function(p1)
 				Padding = UseConversationHeaderFadeLayoutModuleResult.headerLayoutPadding,
 				SortOrder = Enum.SortOrder.LayoutOrder
 			}),
-			header = ReactModule.createElement(FriendsChatConversationHeaderBarModule, {
-				layoutOrder = 1,
-				suppressBackground = true,
-				zIndex = 2,
-				backButtonRef = UseRefResult1,
-				localUserId = UserId,
-				participantUserIds = if UseConversationHeaderPropsModuleResult then UseConversationHeaderPropsModuleResult.participantUserIds else nil,
-				titleText = if UseConversationHeaderPropsModuleResult then UseConversationHeaderPropsModuleResult.titleText else nil,
-				chatWindowSettings = ChatWindowSettings,
-				transparencyValue = p1.transparencyValue,
-				onHovered = p1.onHovered,
-				onUnhovered = p1.onUnhovered,
-				onBack = p1.onBack,
-				conversationId = if FFlagFriendsCallingClientGateDEV and IsNotConversationIdMatch then ConversationId else nil,
-				onActivated = if p1.onOpenDetails and NoIsFriendPlaceholder then UseResult else nil,
-				onAbsoluteSizeChanged = UseConversationHeaderFadeLayoutModuleResult.onHeaderAbsoluteSizeChanged,
-				interactable = UseConversationHeaderFadeLayoutModuleResult.headerInteractable
-			}),
-			windowSlot = if FFlagFriendsChatBubbleMessagesModule then ReactModule.createElement(FriendsChatBubbleMessageListContainerModule, {
-				layoutOrder = 2,
-				conversationId = ConversationId,
-				hasConversationId = IsNotConversationIdMatch,
-				isRealConversation = NoIsFriendPlaceholder,
-				hasLoadedNewestPage = UseFetchNewestMessagePageModuleResult and NoFFlagFriendsChatPaginateOlderMessagesModule,
-				shouldOpenToOsaSystemMessage = Inverted,
-				topInset = if FFlagFriendsChatMessageListHeaderFadeModule and ChatUIPrimitivesModule.Flags.FFlagExpChatMessageListScrollParity then UseConversationHeaderFadeLayoutModuleResult.headerVisibleHeight else UseConversationHeaderFadeLayoutModuleResult.headerHeight,
-				chatWindowSettings = ChatWindowSettings,
-				isSpatialUIEnabled = p1.isSpatialUIEnabled,
-				textTransparency = p1.textTransparency,
-				onHovered = p1.onHovered,
-				onUnhovered = p1.onUnhovered,
-				onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged,
-				onAbsolutePositionChanged = p1.onAbsolutePositionChanged
-			}) else ReactModule.createElement(FriendsChatChatWindowSlotModule, {
-				layoutOrder = 2,
-				conversationId = ConversationId,
-				hasConversationId = IsNotConversationIdMatch,
-				fadeLayout = UseConversationHeaderFadeLayoutModuleResult,
-				hostChatWindowSettings = p1.chatWindowSettings,
-				chatWindowSettings = ChatWindowSettings,
-				transparencyValue = p1.transparencyValue,
-				textTransparency = p1.textTransparency,
-				isSpatialUIEnabled = p1.isSpatialUIEnabled,
-				isChannelBarVisible = p1.isChannelBarVisible,
-				shouldOpenToOsaSystemMessage = Inverted,
-				onHovered = p1.onHovered,
-				onUnhovered = p1.onUnhovered,
-				onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged,
-				onAbsolutePositionChanged = p1.onAbsolutePositionChanged
-			})
+			header = Element,
+			windowSlot = Element1
 		}),
 		friendsChatInput = ReactModule.createElement(FriendsChatInputBarHostModule, {
 			LayoutOrder = ParentLayoutOrder + 1,

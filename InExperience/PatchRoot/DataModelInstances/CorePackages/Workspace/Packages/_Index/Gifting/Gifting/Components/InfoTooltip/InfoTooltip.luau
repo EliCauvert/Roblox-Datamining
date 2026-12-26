@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Gifting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("Gifting").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Coachmark = FoundationModule.Coachmark
@@ -14,6 +17,16 @@ return ReactModule.memo(function(Frame)
 	-- upvalues: ReactModule (copy), View (copy), Text (copy), IconButton (copy), IconName (copy), InputSize (copy), Coachmark (copy), PopoverSide (copy), PopoverAlign (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseRefResult = ReactModule.useRef(nil)
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy)
+		UseStateResult2(false)
+	end, {})
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy)
+		UseStateResult2(function(p1): boolean
+			return not p1
+		end)
+	end, {})
 	
 	return ReactModule.createElement(View, {
 		tag = "row align-y-center gap-none auto-xy padding-y-xxsmall",
@@ -29,12 +42,7 @@ return ReactModule.memo(function(Frame)
 			LayoutOrder = 2,
 			icon = IconName.CircleI,
 			size = InputSize.XSmall,
-			onActivated = ReactModule.useCallback(function()
-				-- upvalues: UseStateResult2 (copy)
-				UseStateResult2(function(p1): boolean
-					return not p1
-				end)
-			end, {}),
+			onActivated = UseResult1,
 			ref = UseRefResult,
 			testId = `{Frame.testId}-info`
 		}),
@@ -43,10 +51,7 @@ return ReactModule.memo(function(Frame)
 			text = Frame.tooltipText,
 			isOpen = UseStateResult,
 			anchorRef = UseRefResult,
-			onPressedOutside = ReactModule.useCallback(function()
-				-- upvalues: UseStateResult2 (copy)
-				UseStateResult2(false)
-			end, {}),
+			onPressedOutside = UseResult,
 			side = PopoverSide.Top,
 			align = PopoverAlign.Center,
 			testId = `{Frame.testId}-tooltip`

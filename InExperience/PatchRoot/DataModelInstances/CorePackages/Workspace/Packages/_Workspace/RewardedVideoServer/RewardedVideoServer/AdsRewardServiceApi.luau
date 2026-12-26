@@ -1,4 +1,7 @@
-﻿local HttpRbxApiService = game:GetService("HttpRbxApiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 local TelemetryService = game:GetService("TelemetryService")
@@ -6,19 +9,19 @@ local Url = require(script.Parent.Parent.CoreScriptsCommon).Url
 local ValidateRewardAndPlacementName: string = `{Url.APIS_URL}ads-reward-service/v1/validateRewardAndPlacement`
 local ValidateRewardAndPlacementStudioName: string = `{Url.APIS_URL}ads-reward-service/v1/validateRewardAndPlacementStudio`
 local GrantAdRewardName: string = `{Url.APIS_URL}ads-reward-service/v1/grantAdReward`
-local config = {
+local Config = {
 	eventName = "AdsRewardServiceHttpValidateCounter",
 	description = "Counter for ValidateReward http calls",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 2026, 10, 27 }
 }
-local config1 = {
+local Config1 = {
 	eventName = "AdsRewardServiceHttpGrantAdCounter",
 	description = "Counter for GrantAd http calls",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 2026, 10, 27 }
 }
-local config2 = {
+local Data = {
 	eventName = "AdsRewardServiceHttpError",
 	description = "This event is sent whenever a ads-reward-service error occurs",
 	backends = { "Points" },
@@ -27,8 +30,8 @@ local config2 = {
 }
 
 local function reportHttpError(Endpoint, UnixTimestampMillis, Message)
-	-- upvalues: TelemetryService (copy), config2 (copy)
-	TelemetryService:LogEvent(config2, {
+	-- upvalues: TelemetryService (copy), Data (copy)
+	TelemetryService:LogEvent(Data, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddUniverseId,
 			Enum.TelemetryStandardizedField.AddPlaceId
@@ -48,10 +51,10 @@ end
 
 return {
 	validateRewardAndPlacement = function(ProductId, PlacementId)
-		-- upvalues: RunService (copy), ValidateRewardAndPlacementStudioName (copy), ValidateRewardAndPlacementName (copy), reportHttpStatusCounter (copy), config (copy), HttpService (copy), HttpRbxApiService (copy), reportHttpError (copy)
+		-- upvalues: RunService (copy), ValidateRewardAndPlacementStudioName (copy), ValidateRewardAndPlacementName (copy), reportHttpStatusCounter (copy), Config (copy), HttpService (copy), HttpRbxApiService (copy), reportHttpError (copy)
 		local ValidateRewardAndPlacementStudioName1 = if RunService:IsStudio() then ValidateRewardAndPlacementStudioName else ValidateRewardAndPlacementName
 		local UnixTimestampMillis = DateTime.now().UnixTimestampMillis
-		reportHttpStatusCounter(config, "called")
+		reportHttpStatusCounter(Config, "called")
 		local Success, Result = pcall(function()
 			-- upvalues: HttpService (upval), ProductId (copy), PlacementId (copy), HttpRbxApiService (upval), ValidateRewardAndPlacementStudioName1 (copy)
 			return HttpRbxApiService:PostAsyncFullUrl(ValidateRewardAndPlacementStudioName1, HttpService:JSONEncode({
@@ -62,7 +65,7 @@ return {
 		end)
 		
 		if not Success then
-			reportHttpStatusCounter(config, "failed")
+			reportHttpStatusCounter(Config, "failed")
 			reportHttpError(ValidateRewardAndPlacementStudioName1, UnixTimestampMillis, `Validate Ad Reward failed: {Result}`)
 			
 			return nil, `Validate Ad Reward failed: {Result}`
@@ -79,7 +82,7 @@ return {
 		end)
 		
 		if Success1 and type(Result1) == "table" then
-			reportHttpStatusCounter(config, "success")
+			reportHttpStatusCounter(Config, "success")
 			local RewardDetails = Result1.rewardDetails
 			
 			return {
@@ -90,16 +93,16 @@ return {
 				imageAssetIdString = RewardDetails.imageAssetIdString
 			}, nil
 		else
-			reportHttpStatusCounter(config, "failed")
+			reportHttpStatusCounter(Config, "failed")
 			reportHttpError(ValidateRewardAndPlacementStudioName1, UnixTimestampMillis, `Validate Ad Reward failed to parse response: {Result}`)
 			
 			return nil, `Validate Ad Reward failed to parse response: {Result}`
 		end
 	end,
 	grantAdReward = function(UserId, ProductId, EncryptedAdTrackingData, EncryptionMetadata)
-		-- upvalues: reportHttpStatusCounter (copy), config1 (copy), HttpService (copy), HttpRbxApiService (copy), GrantAdRewardName (copy), reportHttpError (copy)
+		-- upvalues: reportHttpStatusCounter (copy), Config1 (copy), HttpService (copy), HttpRbxApiService (copy), GrantAdRewardName (copy), reportHttpError (copy)
 		local UnixTimestampMillis = DateTime.now().UnixTimestampMillis
-		reportHttpStatusCounter(config1, "called")
+		reportHttpStatusCounter(Config1, "called")
 		local Success, Result = pcall(function()
 			-- upvalues: HttpService (upval), EncryptionMetadata (copy), EncryptedAdTrackingData (copy), ProductId (copy), UserId (copy), HttpRbxApiService (upval), GrantAdRewardName (upval)
 			return HttpRbxApiService:PostAsyncFullUrl(GrantAdRewardName, HttpService:JSONEncode({
@@ -111,11 +114,11 @@ return {
 		end)
 		
 		if Success then
-			reportHttpStatusCounter(config1, "success")
+			reportHttpStatusCounter(Config1, "success")
 			
 			return true, nil
 		else
-			reportHttpStatusCounter(config1, "failed")
+			reportHttpStatusCounter(Config1, "failed")
 			reportHttpError(GrantAdRewardName, UnixTimestampMillis, `Grant Ad Reward failed: {Result}`)
 			
 			return false, `Grant Ad Reward failed: {Result}`

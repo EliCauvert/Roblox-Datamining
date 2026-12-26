@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -16,9 +19,9 @@ local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local LocalizationRoactContext = LocalizationModule.LocalizationRoactContext
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 
-local function _(List, List1): boolean
-	for i, value in List do
-		if List1[i] ~= value then
+local function haveSameLabels(List, List1): boolean
+	for i, Value in List do
+		if List1[i] ~= Value then
 			return false
 		end
 	end
@@ -30,22 +33,26 @@ local function _(List, List1): boolean
 	return true
 end
 
-local _ = function(Callback)
-	return if typeof(Callback) == "function" then Callback(false) else Callback
+local function read(Callback)
+	if typeof(Callback) == "function" then
+		return Callback(false)
+	else
+		return Callback
+	end
 end
 
 local function getCallsWorkWentOn(p1)
-	local t = {}
+	local T = {}
 	local ActivityItems = p1.activityItems
 	
 	for i = 1, #ActivityItems - 1 do
 		local ActivityItem = ActivityItems[i]
 		
 		if ActivityItem.kind == "tool_call" then
-			t[ActivityItem.toolCallId] = true
+			T[ActivityItem.toolCallId] = true
 		end
 	end
-	return t
+	return T
 end
 
 local function isPromptForUser(Tbl, p2, ToolCall)
@@ -91,9 +98,9 @@ local function getHeaderLabel(ActiveTurnState, SessionId, p2, p3, UseContextResu
 	end
 	local v1 = nil
 	
-	for _, value in TurnProjectionModule.projectActiveTurnSegments(WithAnsweredPromptsCompletedResult, { sessionId = SessionId }) do
-		if value.kind == "turn_work" then
-			v1 = value
+	for _, Value in TurnProjectionModule.projectActiveTurnSegments(WithAnsweredPromptsCompletedResult, { sessionId = SessionId }) do
+		if Value.kind == "turn_work" then
+			v1 = Value
 		end
 	end
 	if v1 == nil then
@@ -101,19 +108,19 @@ local function getHeaderLabel(ActiveTurnState, SessionId, p2, p3, UseContextResu
 	end
 	local SegmentsFunction = v1.segments
 	local SegmentsResult = if typeof(SegmentsFunction) == "function" then SegmentsFunction(false) else SegmentsFunction
-	local t = {}
+	local T = {}
 	local NamedSteps = {}
 	
-	for _, value1 in SegmentsResult do
-		if value1.kind == "activity_summary" then
-			local ActivityItemsFunction = value1.activityItems
-			local IsLoading = value1.isLoading or false
-			local StepRows = UseStepRowsModule.buildStepRows(if typeof(ActivityItemsFunction) == "function" then ActivityItemsFunction(false) else ActivityItemsFunction, if typeof(IsLoading) == "function" then IsLoading(false) else IsLoading, value1.summaryKind == "completed", value1.localToolSteps, p3, UseContextResult)
-			t[value1.key] = StepRows
-			local NamedStep = UseStepRowsModule.getNamedStep(value1.key, StepRows)
+	for _, Value in SegmentsResult do
+		if Value.kind == "activity_summary" then
+			local ActivityItemsFunction = Value.activityItems
+			local IsLoading = Value.isLoading or false
+			local StepRows = UseStepRowsModule.buildStepRows(if typeof(ActivityItemsFunction) == "function" then ActivityItemsFunction(false) else ActivityItemsFunction, if typeof(IsLoading) == "function" then IsLoading(false) else IsLoading, Value.summaryKind == "completed", Value.localToolSteps, p3, UseContextResult)
+			T[Value.key] = StepRows
+			local NamedStep = UseStepRowsModule.getNamedStep(Value.key, StepRows)
 			
 			if NamedStep ~= nil then
-				NamedSteps[value1.key] = NamedStep
+				NamedSteps[Value.key] = NamedStep
 			end
 		end
 	end
@@ -126,7 +133,7 @@ local function getHeaderLabel(ActiveTurnState, SessionId, p2, p3, UseContextResu
 		local Label = HeaderSegment.label or ""
 		local IsLoading = HeaderSegment.isLoading or false
 		
-		return (UseActivitySummaryLabelModule.getActivitySummaryLabel(HeaderSegment, if typeof(Label) == "function" then Label(false) else Label, if typeof(IsLoading) == "function" then IsLoading(false) else IsLoading, t[HeaderSegment.key], HeaderStretch.otherStep, p2, UseContextResult))
+		return (UseActivitySummaryLabelModule.getActivitySummaryLabel(HeaderSegment, if typeof(Label) == "function" then Label(false) else Label, if typeof(IsLoading) == "function" then IsLoading(false) else IsLoading, T[HeaderSegment.key], HeaderStretch.otherStep, p2, UseContextResult))
 	end
 end
 
@@ -138,11 +145,11 @@ local function getLastUpdateAt(ActiveTurnState, ActiveTurnSequenceIds)
 	end
 	local v2 = nil
 	
-	for _, activeTurnSequenceId in ActiveTurnSequenceIds do
-		local EventMetaBySequenceIdEntry = EventMetaBySequenceId[activeTurnSequenceId]
+	for _, ActiveTurnSequenceId in ActiveTurnSequenceIds do
+		local EventMetaBySequenceIdEntry = EventMetaBySequenceId[ActiveTurnSequenceId]
 		
-		if EventMetaBySequenceIdEntry ~= nil and EventMetaBySequenceIdEntry.emittedTime ~= nil and (v2 == nil or v2 < activeTurnSequenceId) then
-			v2 = activeTurnSequenceId
+		if EventMetaBySequenceIdEntry ~= nil and EventMetaBySequenceIdEntry.emittedTime ~= nil and (v2 == nil or v2 < ActiveTurnSequenceId) then
+			v2 = ActiveTurnSequenceId
 		end
 	end
 	return if v2 == nil then nil else EventMetaBySequenceId[v2].emittedTime
@@ -152,37 +159,37 @@ local function getStringsKey(List): string
 	-- upvalues: LocalizationModule (copy)
 	local List1 = {}
 	
-	for i, value in List do
-		if typeof(i) == "string" and typeof(value) == "string" then
+	for i, Value in List do
+		if typeof(i) == "string" and typeof(Value) == "string" then
 			table.insert(List1, i)
 		end
 	end
 	table.sort(List1)
 	local List2 = {}
 	
-	for _, value1 in List1 do
-		table.insert(List2, `{value1}={List[value1]}`)
+	for _, Value1 in List1 do
+		table.insert(List2, `{Value1}={List[Value1]}`)
 	end
 	table.insert(List2, `locale={List[LocalizationModule.RobloxLocaleIdKey]}`)
 	
 	return table.concat(List2, "\n")
 end
 
-local _ = function(p4, p5, p6): boolean
-	if p6 == nil then
-		return p5 == nil
-	elseif p4 == nil then
+local function isNewerThanList(LastUpdateAt, SessionStatus, SessionStatusUpdatedAt): boolean --[[ Line: 225 | Recovered 1 call inlined by the compiler ]]
+	if SessionStatusUpdatedAt == nil then
+		return SessionStatus == nil
+	elseif LastUpdateAt == nil then
 		return false
 	else
-		local _DateTime = DateTime.fromIsoDate(p4)
-		local _DateTime1 = DateTime.fromIsoDate(p6)
+		local _DateTime = DateTime.fromIsoDate(LastUpdateAt)
+		local _DateTime1 = DateTime.fromIsoDate(SessionStatusUpdatedAt)
 		
 		return _DateTime ~= nil and _DateTime1 ~= nil and _DateTime1.UnixTimestampMillis < _DateTime.UnixTimestampMillis
 	end
 end
 
 return function(p4, p5, p6)
-	-- upvalues: UseLocalizationFunction (copy), UseActivitySummaryLabelModule (copy), UseStepRowsModule (copy), ReactModule (copy), LocalizationRoactContext (copy), getStringsKey (copy), SignalsModule (copy), ActivityLabelHelpersModule (copy), ParseSessionStreamModule (copy), getHeaderLabel (copy), getLastUpdateAt (copy), UseSignalStateFunction (copy)
+	-- upvalues: UseLocalizationFunction (copy), UseActivitySummaryLabelModule (copy), UseStepRowsModule (copy), ReactModule (copy), LocalizationRoactContext (copy), getStringsKey (copy), SignalsModule (copy), ActivityLabelHelpersModule (copy), ParseSessionStreamModule (copy), getHeaderLabel (copy), getLastUpdateAt (copy), UseSignalStateFunction (copy), isNewerThanList (copy)
 	local UseLocalizationResult = UseLocalizationFunction(UseActivitySummaryLabelModule.LABEL_STRINGS)
 	local UseLocalizationResult1 = UseLocalizationFunction(UseStepRowsModule.STEP_ROW_STRINGS)
 	local UseContextResult = ReactModule.useContext(LocalizationRoactContext)
@@ -211,7 +218,7 @@ return function(p4, p5, p6)
 	end, { StringsKey, StringsKey1, UseContextResult })
 	
 	return UseSignalStateFunction((ReactModule.useCallback(function(Callback: (any) -> ())
-		-- upvalues: ActivityLabelHelpersModule (upval), UseMemoResult (copy), p6 (copy), UseRefResult (copy), p5 (copy), p4 (copy), UseMemoResult1 (copy), ParseSessionStreamModule (upval), getHeaderLabel (upval), UseLocalizationResult (copy), UseLocalizationResult1 (copy), UseContextResult (copy), getLastUpdateAt (upval), UseRefResult1 (copy)
+		-- upvalues: ActivityLabelHelpersModule (upval), UseMemoResult (copy), p6 (copy), UseRefResult (copy), p5 (copy), p4 (copy), UseMemoResult1 (copy), ParseSessionStreamModule (upval), getHeaderLabel (upval), UseLocalizationResult (copy), UseLocalizationResult1 (copy), UseContextResult (copy), getLastUpdateAt (upval), UseRefResult1 (copy), isNewerThanList (upval)
 		if typeof(Callback) == "function" then
 			Callback(ActivityLabelHelpersModule.constantSource)
 		end
@@ -224,52 +231,42 @@ return function(p4, p5, p6)
 		local Current1 = {}
 		local Flag = false
 		
-		for _, value in p5 do
-			local ChatSession = p4.findChatSession(value.sessionId, Callback)
+		for _, Value in p5 do
+			local ChatSession = p4.findChatSession(Value.sessionId, Callback)
 			
 			if ChatSession ~= nil then
 				local MergedHistory = ChatSession.getMergedHistory(Callback)
-				local CurrentEntry = UseMemoResult1.current[value.sessionId]
+				local CurrentEntry = UseMemoResult1.current[Value.sessionId]
 				local Inverted: boolean = not ChatSession.hasLoadedHistory() or ChatSession.getNextHistoryPageToken() ~= nil
 				local NoCurrentEntry: boolean = CurrentEntry == nil or (CurrentEntry.history ~= MergedHistory or CurrentEntry.startedMidTurn ~= Inverted)
 				
 				if NoCurrentEntry and CurrentEntry ~= nil and CurrentEntry.startedMidTurn == Inverted and os.clock() - CurrentEntry.parsedAt < 1 then
 					Flag = true
 				elseif NoCurrentEntry then
-					local ParseSessionStreamModuleResult = ParseSessionStreamModule(MergedHistory, { sessionId = value.sessionId, startsMidTurn = Inverted })
+					local ParseSessionStreamModuleResult = ParseSessionStreamModule(MergedHistory, { sessionId = Value.sessionId, startsMidTurn = Inverted })
 					local ActiveTurnState = ParseSessionStreamModuleResult.activeTurnState
 					CurrentEntry = {
 						history = MergedHistory,
 						startedMidTurn = Inverted,
 						parsedAt = os.clock(),
-						label = if ActiveTurnState == nil then nil else getHeaderLabel(ActiveTurnState, value.sessionId, UseLocalizationResult, UseLocalizationResult1, UseContextResult),
+						label = if ActiveTurnState == nil then nil else getHeaderLabel(ActiveTurnState, Value.sessionId, UseLocalizationResult, UseLocalizationResult1, UseContextResult),
 						lastUpdateAt = if ActiveTurnState == nil then nil else getLastUpdateAt(ActiveTurnState, ParseSessionStreamModuleResult.activeTurnSequenceIds)
 					}
 				end
 				local CurrentEntry1 = CurrentEntry
-				Current1[value.sessionId] = CurrentEntry1
+				Current1[Value.sessionId] = CurrentEntry1
 				
 				if CurrentEntry1.label ~= nil then
-					if value.sessionStatus ~= "working" then
+					if Value.sessionStatus ~= "working" then
 						local LastUpdateAt = CurrentEntry1.lastUpdateAt
-						local SessionStatus = value.sessionStatus
-						local SessionStatusUpdatedAt = value.sessionStatusUpdatedAt
-						local NoSessionStatus = nil
-						
-						if SessionStatusUpdatedAt == nil then
-							NoSessionStatus = SessionStatus == nil
-						elseif LastUpdateAt == nil then
-							NoSessionStatus = false
-						else
-							local _DateTime = DateTime.fromIsoDate(LastUpdateAt)
-							local _DateTime1 = DateTime.fromIsoDate(SessionStatusUpdatedAt)
-							NoSessionStatus = _DateTime ~= nil and _DateTime1 ~= nil and _DateTime.UnixTimestampMillis > _DateTime1.UnixTimestampMillis
-						end
-						if not NoSessionStatus then
+						local SessionStatus = Value.sessionStatus
+						local SessionStatusUpdatedAt = Value.sessionStatusUpdatedAt
+						local IsNewerThanList: boolean = isNewerThanList(LastUpdateAt, SessionStatus, SessionStatusUpdatedAt)
+						if not IsNewerThanList then
 							continue
 						end
 					end
-					Current[value.sessionId] = CurrentEntry1.label
+					Current[Value.sessionId] = CurrentEntry1.label
 				end
 			end
 		end
@@ -285,8 +282,8 @@ return function(p4, p5, p6)
 		local Current2 = UseRefResult.current
 		local Flag1 = nil
 		
-		for i1, value1 in Current do
-			if Current2[i1] ~= value1 then
+		for i1, Value in Current do
+			if Current2[i1] ~= Value then
 				Flag1 = false
 				if Flag1 then
 					return UseRefResult.current
@@ -304,6 +301,13 @@ return function(p4, p5, p6)
 				Flag1 = false
 				break
 			end
+		end
+		if Flag1 then
+			return UseRefResult.current
+		else
+			UseRefResult.current = Current
+			
+			return Current
 		end
 	end, {
 		p4, p5, p6, UseMemoResult, UseMemoResult1, StringsKey, StringsKey1,

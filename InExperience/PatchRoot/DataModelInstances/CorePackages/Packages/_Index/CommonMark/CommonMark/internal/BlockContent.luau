@@ -1,17 +1,20 @@
-﻿local BlockContentModule = {}
-BlockContentModule.__index = BlockContentModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
 
-function BlockContentModule.new()
-	-- upvalues: BlockContentModule (copy)
-	return (setmetatable({ _lineCount = 0, _sb = {} }, BlockContentModule))
+local Module = {}
+Module.__index = Module
+
+function Module.new()
+	-- upvalues: Module (copy)
+	return (setmetatable({ _lineCount = 0, _sb = {} }, Module))
 end
 
-function BlockContentModule.newString(p1)
-	-- upvalues: BlockContentModule (copy)
-	return (setmetatable({ _lineCount = 0, _sb = { p1 } }, BlockContentModule))
+function Module.newString(p1)
+	-- upvalues: Module (copy)
+	return (setmetatable({ _lineCount = 0, _sb = { p1 } }, Module))
 end
 
-function BlockContentModule:add(p1)
+function Module:add(p1)
 	if self._lineCount ~= 0 then
 		table.insert(self._sb, "\n")
 	end
@@ -19,8 +22,8 @@ function BlockContentModule:add(p1)
 	self._lineCount += 1
 end
 
-function BlockContentModule:getString(): string
+function Module:getString(): string
 	return table.concat(self._sb)
 end
 
-return BlockContentModule
+return Module

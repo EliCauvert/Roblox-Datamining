@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
@@ -22,12 +25,12 @@ local UseActivationOnFocusFunction = require(Parent.FocusNavigationUtils).useAct
 local UseConversationRowActivationModule = require(script.Parent.useConversationRowActivation)
 local NormalizeConversationForTelemetryModule = require(script.Parent.normalizeConversationForTelemetry)
 
-local function _(p1, p2, Enabled)
-	return Enabled == true and (p1 and p2)
+local function isShowingSquadButton(HasConversation, UseSignalStateResult, Enabled) --[[ Line: 66 | Recovered 1 call inlined by the compiler ]]
+	return Enabled == true and (HasConversation and UseSignalStateResult)
 end
 
 return function(p1)
-	-- upvalues: GetConversationStoreModule (copy), GetConversationViewModelStoreModule (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), UseChatPagePaddingModule (copy), ChatPlacementContextModule (copy), UseThemeBackgroundFunction (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), UseRelativeTimestampBindingModule (copy), UseLocalizationFunction (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), UseConversationRowActivationModule (copy), FFlagAppChatUseActivationOnFocus (copy), UseActivationOnFocusFunction (copy), ConversationFocusActivationDelaySecondsModule (copy), ReactFocusNavigationModule (copy), NormalizeConversationForTelemetryModule (copy)
+	-- upvalues: GetConversationStoreModule (copy), GetConversationViewModelStoreModule (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), UseChatPagePaddingModule (copy), ChatPlacementContextModule (copy), UseThemeBackgroundFunction (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), UseRelativeTimestampBindingModule (copy), UseLocalizationFunction (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), UseConversationRowActivationModule (copy), FFlagAppChatUseActivationOnFocus (copy), UseActivationOnFocusFunction (copy), ConversationFocusActivationDelaySecondsModule (copy), ReactFocusNavigationModule (copy), NormalizeConversationForTelemetryModule (copy), isShowingSquadButton (copy)
 	local ConversationStoreModule = GetConversationStoreModule(false)
 	local ConversationViewModelStoreModule = GetConversationViewModelStoreModule(false)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -86,8 +89,8 @@ return function(p1)
 		fireClickEvent = p1.fireClickEvent,
 		telemetry = UseTelemetryModuleResult
 	})
-	local UseSignalStateResult5_1 = p1.isSquadEnabled == true and (HasUseSignalStateResult and UseSignalStateResult5)
-	local NoUseSignalStateResult5_1 = not UseSignalStateResult5_1
+	local IsShowingSquadButton = isShowingSquadButton(HasUseSignalStateResult, UseSignalStateResult5, p1.isSquadEnabled)
+	local NoIsShowingSquadButton = not IsShowingSquadButton
 	local NoUseSignalStateResult3: boolean = HasUseSignalStateResult and (UseSignalStateResult4 and not UseSignalStateResult3)
 	local PendingSubtitleText = if HasUseSignalStateResult and UseSignalStateResult3 then UseLocalizationResult.pendingSubtitleText elseif HasUseSignalStateResult then UseSignalStateResult2 else ""
 	local UseRefResult = ReactModule.useRef(nil)
@@ -135,8 +138,6 @@ return function(p1)
 		if Conversation ~= nil then
 			UseRefResult2.current = p1.conversationId
 			UseRefResult1.current(NormalizeConversationForTelemetryModule(Conversation))
-			
-			return
 		end
 	end, {
 		p1.conversationId,
@@ -156,8 +157,8 @@ return function(p1)
 		timestampText = UseRelativeTimestampBindingModuleResult,
 		subtitleText = PendingSubtitleText,
 		showSubscriptionBadge = UseIsRobloxSubscriberResult,
-		showSquadButton = UseSignalStateResult5_1,
-		showTimestamp = NoUseSignalStateResult5_1,
+		showSquadButton = IsShowingSquadButton,
+		showTimestamp = NoIsShowingSquadButton,
 		showUnread = NoUseSignalStateResult3,
 		showBackground = if p1.showBackground == nil then not ChatPlacementContextModule.isPlacementInExperience(UseChatPlacementContextResult.chatPlacement) and not HasUseThemeBackgroundResult else p1.showBackground,
 		squadLocation = UseChatPlacementContextResult.chatPlacement,

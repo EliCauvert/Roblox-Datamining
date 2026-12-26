@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperiencePlaytestLaunch").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperiencePlaytestLaunch").Parent
 local CentralOverlayModule = require(Parent.CentralOverlay)
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -6,8 +9,9 @@ local NavigationModule = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
+local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
-local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
+local UseAppPolicyFunction = UniversalAppPolicyModule.useAppPolicy
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseNavigationFunction = NavigationModule.useNavigation
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization

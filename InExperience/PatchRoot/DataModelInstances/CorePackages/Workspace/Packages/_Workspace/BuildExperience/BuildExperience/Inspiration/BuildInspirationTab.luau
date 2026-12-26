@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -30,7 +33,11 @@ return ReactModule.memo(function(p1)
 	end, { p1.isActive, UseStateResult })
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult (copy), CreateBuildInspirationPageTimerModule (upval), ConfigKey (copy), BuildInspirationConstantsModule (upval)
-		return if UseStateResult then CreateBuildInspirationPageTimerModule(ConfigKey, BuildInspirationConstantsModule.SurfaceLoadTimeEventName, "mount") else nil
+		if UseStateResult then
+			return CreateBuildInspirationPageTimerModule(ConfigKey, BuildInspirationConstantsModule.SurfaceLoadTimeEventName, "mount")
+		else
+			return nil
+		end
 	end, { ConfigKey, UseStateResult })
 	ReactModule.useEffect(function()
 		-- upvalues: UseMemoResult (copy), FetchBuildInspirationPageModule (upval)
@@ -45,16 +52,20 @@ return ReactModule.memo(function(p1)
 		return FetchBuildInspirationPageModule(Refresh, true):finally(Refresh.logRefreshComplete)
 	end, { ConfigKey })
 	
-	return if UseMemoResult == nil then nil else ReactModule.createElement(SduiPageEntryPoint, {
-		includeNavigationHeaderBar = false,
-		appPage = AppPage.Build,
-		routeName = BuildNavigationParamsModule.BUILD_HOME_SCREEN,
-		configKey = ConfigKey,
-		pageTimer = UseMemoResult,
-		refresh = UseResult,
-		feedTopMargin = UseTokensResult.Gap.XLarge,
-		layoutTag = CompositionTags.Layout.Detail,
-		contentTag = CompositionTags.ContentRegion.Body,
-		scrollPerformanceIntervalName = BuildInspirationConstantsModule.ScrollPerformanceIntervalName
-	})
+	if UseMemoResult == nil then
+		return nil
+	else
+		return ReactModule.createElement(SduiPageEntryPoint, {
+			includeNavigationHeaderBar = false,
+			appPage = AppPage.Build,
+			routeName = BuildNavigationParamsModule.BUILD_HOME_SCREEN,
+			configKey = ConfigKey,
+			pageTimer = UseMemoResult,
+			refresh = UseResult,
+			feedTopMargin = UseTokensResult.Gap.XLarge,
+			layoutTag = CompositionTags.Layout.Detail,
+			contentTag = CompositionTags.ContentRegion.Body,
+			scrollPerformanceIntervalName = BuildInspirationConstantsModule.ScrollPerformanceIntervalName
+		})
+	end
 end)

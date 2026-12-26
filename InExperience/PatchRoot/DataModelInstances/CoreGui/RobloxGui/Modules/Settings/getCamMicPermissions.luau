@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local RunService = game:GetService("RunService")
@@ -49,28 +52,34 @@ local function requestPermissions(p1, Callback: (any) -> (), Callback1: () -> ()
 	local HasFindResult2 = CryoModule.List.find(RemovePermissionsBasedOnUserSettingResult, Default.Permissions.CAMERA_ACCESS) ~= nil
 	local HasFindResult3 = CryoModule.List.find(RemovePermissionsBasedOnUserSettingResult, Default.Permissions.MICROPHONE_ACCESS) ~= nil
 	
-	if RemovePermissionsBasedOnUserSettingResult and #RemovePermissionsBasedOnUserSettingResult > 0 then
-		return if Enabled == true then PromiseModule.new(function(Callback2: (any) -> (), _)
+	if not RemovePermissionsBasedOnUserSettingResult or #RemovePermissionsBasedOnUserSettingResult <= 0 then
+		Callback({ hasCameraPermissions = false, hasMicPermissions = false })
+		Flag1 = false
+		Callback1()
+	elseif Enabled == true then
+		return PromiseModule.new(function(Callback2: (any) -> (), _)
 			-- upvalues: RemovePermissionsBasedOnUserSettingResult (copy), Default (upval), Callback (copy), Flag1 (upval), Callback1 (copy)
-			local t = {}
+			local T = {}
 			
-			for _, value in ipairs(RemovePermissionsBasedOnUserSettingResult) do
-				local v1, v2 = Default:hasPermissions({ value }):await()
+			for _, Value in ipairs(RemovePermissionsBasedOnUserSettingResult) do
+				local v1, v2 = Default:hasPermissions({ Value }):await()
 				
 				if v1 then
-					t[value] = v2.status == Default.Status.AUTHORIZED
+					T[Value] = v2.status == Default.Status.AUTHORIZED
 				else
-					t[value] = false
+					T[Value] = false
 				end
 			end
 			Callback({
-				hasCameraPermissions = t[Default.Permissions.CAMERA_ACCESS] or false,
-				hasMicPermissions = t[Default.Permissions.MICROPHONE_ACCESS] or false
+				hasCameraPermissions = T[Default.Permissions.CAMERA_ACCESS] or false,
+				hasMicPermissions = T[Default.Permissions.MICROPHONE_ACCESS] or false
 			})
 			Flag1 = false
 			Callback1()
-			Callback2(t)
-		end) else Default:hasPermissions(RemovePermissionsBasedOnUserSettingResult):andThen(function(Result)
+			Callback2(T)
+		end)
+	else
+		return Default:hasPermissions(RemovePermissionsBasedOnUserSettingResult):andThen(function(Result)
 			-- upvalues: Default (upval), HasFindResult2 (copy), HasFindResult3 (copy), Callback (copy), Flag1 (upval), Callback1 (copy), UiContext (copy), MicrophoneDevicePermissionsLoggingModule (upval), RemovePermissionsBasedOnUserSettingResult (copy), CryoModule (upval), Flag (upval), HasFindResult (copy), DidAuthorize (upval), HasFindResult1 (copy), CameraDevicePermissionGrantedSignalModule (upval), GetFFlagEnableAnalyticsForCameraDevicePermissionsModule (upval), RunService (upval), RbxAnalyticsService (upval)
 			if Result.status == Default.Status.AUTHORIZED then
 				Callback({
@@ -104,7 +113,7 @@ local function requestPermissions(p1, Callback: (any) -> (), Callback1: () -> ()
 						Flag = false
 						DidAuthorize = false
 					end
-					local config = {
+					local Data = {
 						hasCameraPermissions = Flag or false,
 						hasMicPermissions = DidAuthorize or false
 					}
@@ -115,7 +124,7 @@ local function requestPermissions(p1, Callback: (any) -> (), Callback1: () -> ()
 					if HasFindResult3 and UiContext then
 						MicrophoneDevicePermissionsLoggingModule:logPromptInteraction({ didAuthorize = DidAuthorize, uiContext = UiContext })
 					end
-					Callback(config)
+					Callback(Data)
 					Flag1 = false
 					Callback1()
 					
@@ -123,14 +132,10 @@ local function requestPermissions(p1, Callback: (any) -> (), Callback1: () -> ()
 				end)
 			end
 		end)
-	else
-		Callback({ hasCameraPermissions = false, hasMicPermissions = false })
-		Flag1 = false
-		Callback1()
 	end
 end
 
-local function tryGetCachedResults(CAMERAACCESSes)
+local function tryGetCachedResults(CameraAccesses)
 	-- upvalues: DebugSkipVoicePermissionCheck (copy), DidAuthorize (ref), Flag (ref), Default (copy)
 	if DebugSkipVoicePermissionCheck then
 		DidAuthorize = true
@@ -140,8 +145,8 @@ local function tryGetCachedResults(CAMERAACCESSes)
 	end
 	local Flag1 = false
 	
-	for _, cAMERAACCESS in CAMERAACCESSes do
-		if cAMERAACCESS ~= Default.Permissions.MICROPHONE_ACCESS and cAMERAACCESS ~= Default.Permissions.CAMERA_ACCESS then
+	for _, CameraAccess in CameraAccesses do
+		if CameraAccess ~= Default.Permissions.MICROPHONE_ACCESS and CameraAccess ~= Default.Permissions.CAMERA_ACCESS then
 			Flag1 = true
 		end
 	end
@@ -159,12 +164,12 @@ local function getCamMicPermissions(Callback: (any) -> (), PermissionsToRequest,
 		Default.Permissions.CAMERA_ACCESS
 	}
 	
-	local function invokeNextRequest()
+	local function invokeNextRequest() --[[ Line: 326 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: List (upval), getCamMicPermissions (upval)
 		if List[1] then
-			local Entry = List[1]
+			local Item = List[1]
 			table.remove(List, 1)
-			getCamMicPermissions(Entry.callback, Entry.permissionsToRequest, Entry.shouldNotRequestPerms, Entry.context, Entry.getRawPermission)
+			getCamMicPermissions(Item.callback, Item.permissionsToRequest, Item.shouldNotRequestPerms, Item.context, Item.getRawPermission)
 		end
 	end
 	
@@ -173,12 +178,7 @@ local function getCamMicPermissions(Callback: (any) -> (), PermissionsToRequest,
 		
 		if TryGetCachedResultsResult then
 			Callback(TryGetCachedResultsResult)
-			
-			if List[1] then
-				local Entry = List[1]
-				table.remove(List, 1)
-				getCamMicPermissions(Entry.callback, Entry.permissionsToRequest, Entry.shouldNotRequestPerms, Entry.context, Entry.getRawPermission)
-			end
+			invokeNextRequest()
 			return
 		end
 	end
@@ -195,42 +195,41 @@ local function getCamMicPermissions(Callback: (any) -> (), PermissionsToRequest,
 	end
 	Flag1 = true
 	
-	return if GetRawPermission then Default:hasPermissions(PermissionsToRequest1):andThen(function(Result)
-		-- upvalues: Callback (copy), Flag1 (upval), List (upval), getCamMicPermissions (upval)
-		Callback(Result)
-		Flag1 = false
-		
-		if List[1] then
-			local Entry = List[1]
-			table.remove(List, 1)
-			getCamMicPermissions(Entry.callback, Entry.permissionsToRequest, Entry.shouldNotRequestPerms, Entry.context, Entry.getRawPermission)
-		end
-	end) elseif GetFFlagAvatarChatServiceEnabledFunction() then PromiseModule.new(function(Callback: (any) -> (), _)
-		-- upvalues: AvatarChatService (upval)
-		if AvatarChatService.ClientFeaturesInitialized then
-			Callback({
-				isVoiceEnabled = AvatarChatService:IsEnabled(AvatarChatService.ClientFeatures, Enum.AvatarChatServiceFeature.UserAudio),
-				isCameraEnabled = AvatarChatService:IsEnabled(AvatarChatService.ClientFeatures, Enum.AvatarChatServiceFeature.UserVideo)
-			})
-			
-			return
-		else
-			local Connection = nil
-			Connection = AvatarChatService:GetPropertyChangedSignal("ClientFeatures"):Connect(function()
-				-- upvalues: Connection (ref), AvatarChatService (upval), Callback (copy)
-				Connection:Disconnect()
+	if GetRawPermission then
+		return Default:hasPermissions(PermissionsToRequest1):andThen(function(Result)
+			-- upvalues: Callback (copy), Flag1 (upval), List (upval), getCamMicPermissions (upval), invokeNextRequest (copy)
+			Callback(Result)
+			Flag1 = false
+			invokeNextRequest()
+		end)
+	elseif GetFFlagAvatarChatServiceEnabledFunction() then
+		return PromiseModule.new(function(Callback: (any) -> (), _)
+			-- upvalues: AvatarChatService (upval)
+			if AvatarChatService.ClientFeaturesInitialized then
 				Callback({
 					isVoiceEnabled = AvatarChatService:IsEnabled(AvatarChatService.ClientFeatures, Enum.AvatarChatServiceFeature.UserAudio),
 					isCameraEnabled = AvatarChatService:IsEnabled(AvatarChatService.ClientFeatures, Enum.AvatarChatServiceFeature.UserVideo)
 				})
-			end)
-		end
-	end):andThen(function(Result)
-		-- upvalues: requestPermissions (upval), Callback (copy), invokeNextRequest (copy), PermissionsToRequest1 (ref), ShouldNotRequestPerms (copy), Context (copy)
-		requestPermissions(Result, Callback, invokeNextRequest, PermissionsToRequest1, ShouldNotRequestPerms, Context)
-	end) else PromiseModule.new(function(Callback: (any) -> (), _)
-		Callback({ isVoiceEnabled = false, isCameraEnabled = false })
-	end)
+			else
+				local Connection = nil
+				Connection = AvatarChatService:GetPropertyChangedSignal("ClientFeatures"):Connect(function()
+					-- upvalues: Connection (ref), AvatarChatService (upval), Callback (copy)
+					Connection:Disconnect()
+					Callback({
+						isVoiceEnabled = AvatarChatService:IsEnabled(AvatarChatService.ClientFeatures, Enum.AvatarChatServiceFeature.UserAudio),
+						isCameraEnabled = AvatarChatService:IsEnabled(AvatarChatService.ClientFeatures, Enum.AvatarChatServiceFeature.UserVideo)
+					})
+				end)
+			end
+		end):andThen(function(Result)
+			-- upvalues: requestPermissions (upval), Callback (copy), invokeNextRequest (copy), PermissionsToRequest1 (ref), ShouldNotRequestPerms (copy), Context (copy)
+			requestPermissions(Result, Callback, invokeNextRequest, PermissionsToRequest1, ShouldNotRequestPerms, Context)
+		end)
+	else
+		return PromiseModule.new(function(Callback: (any) -> (), _)
+			Callback({ isVoiceEnabled = false, isCameraEnabled = false })
+		end)
+	end
 end
 
 return getCamMicPermissions

@@ -1,13 +1,16 @@
-﻿local _ = require(script.Parent.AppLaunchTrackerTypes)
-local RoduxPerfTrackerModule = { __className = "Devtools" }
-RoduxPerfTrackerModule.__index = RoduxPerfTrackerModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
 
-local function _()
+local _ = require(script.Parent.AppLaunchTrackerTypes)
+local Module = { __className = "Devtools" }
+Module.__index = Module
+
+local function createTable() --[[ Line: 43 | Recovered 8 calls inlined by the compiler ]]
 	return (table.create(100))
 end
 
-function RoduxPerfTrackerModule.new(ReportTopAction, ReportTopThunk, StartImmediately)
-	-- upvalues: RoduxPerfTrackerModule (copy)
+function Module.new(ReportTopAction, ReportTopThunk, StartImmediately)
+	-- upvalues: Module (copy), createTable (copy)
 	return (setmetatable({
 		shouldTrack = false,
 		flushCount = 0,
@@ -20,14 +23,14 @@ function RoduxPerfTrackerModule.new(ReportTopAction, ReportTopThunk, StartImmedi
 		reportTopAction = ReportTopAction,
 		reportTopThunk = ReportTopThunk,
 		startImmediately = StartImmediately,
-		actionCounts = if ReportTopAction then table.create(100) else nil,
-		actionTotalTimes = if ReportTopAction then table.create(100) else nil,
-		thunkCounts = if ReportTopThunk then table.create(100) else nil,
-		thunkTotalTimes = if ReportTopThunk then table.create(100) else nil
-	}, RoduxPerfTrackerModule))
+		actionCounts = if ReportTopAction then createTable() else nil,
+		actionTotalTimes = if ReportTopAction then createTable() else nil,
+		thunkCounts = if ReportTopThunk then createTable() else nil,
+		thunkTotalTimes = if ReportTopThunk then createTable() else nil
+	}, Module))
 end
 
-function RoduxPerfTrackerModule:_hookIntoStore(Store)
+function Module:_hookIntoStore(Store)
 	self.store = Store
 	self.originalReducer = Store._reducer
 	self.originalFlushHandler = Store._flushHandler
@@ -37,10 +40,11 @@ function RoduxPerfTrackerModule:_hookIntoStore(Store)
 	end
 end
 
-function RoduxPerfTrackerModule:trackingReducer(p1, p2)
+function Module:trackingReducer(p1, p2)
 	assert(self.originalReducer, "self.originalReducer must exist")
+	local ClockTime = os.clock()
 	local OriginalReducerResult = self.originalReducer(p1, p2)
-	local ScaledClockTime = (os.clock() - os.clock()) * 1000
+	local ScaledClockTime = (os.clock() - ClockTime) * 1000
 	self.totalReduceTimeMs += ScaledClockTime
 	self.reduceCount += 1
 	
@@ -55,7 +59,7 @@ function RoduxPerfTrackerModule:trackingReducer(p1, p2)
 	return OriginalReducerResult
 end
 
-function RoduxPerfTrackerModule:trackingFlush(...)
+function Module:trackingFlush(...)
 	local ClockTime = os.clock()
 	self.originalFlushHandler(...)
 	self.totalFlushTimeMs += (os.clock() - ClockTime) * 1000
@@ -67,7 +71,7 @@ function RoduxPerfTrackerModule:trackingFlush(...)
 	end
 end
 
-function RoduxPerfTrackerModule:startTracking()
+function Module:startTracking()
 	function self.store._flushHandler(...)
 		-- upvalues: self (copy)
 		return self:trackingFlush(...)
@@ -81,7 +85,7 @@ function RoduxPerfTrackerModule:startTracking()
 	self.shouldTrack = true
 end
 
-function RoduxPerfTrackerModule:stopTracking()
+function Module:stopTracking()
 	if self.shouldTrack then
 		self.shouldTrack = false
 		self.store._flushHandler = self.originalFlushHandler
@@ -89,7 +93,8 @@ function RoduxPerfTrackerModule:stopTracking()
 	end
 end
 
-function RoduxPerfTrackerModule:clear()
+function Module:clear()
+	-- upvalues: createTable (copy)
 	self.flushCount = 0
 	self.totalFlushTimeMs = 0
 	self.reduceCount = 0
@@ -99,12 +104,12 @@ function RoduxPerfTrackerModule:clear()
 	self.thunkCount = 0
 	
 	if self.reportTopAction then
-		self.actionCounts = table.create(100)
-		self.actionTotalTimes = table.create(100)
+		self.actionCounts = createTable()
+		self.actionTotalTimes = createTable()
 	end
 	if self.reportTopThunk then
-		self.thunkCounts = table.create(100)
-		self.thunkTotalTimes = table.create(100)
+		self.thunkCounts = createTable()
+		self.thunkTotalTimes = createTable()
 	end
 end
 
@@ -122,14 +127,18 @@ local function getRelevantLineFromTrace(Text: string): string?
 	return nil
 end
 
-local _ = function(p1)
+local function getThunkName(p1)
 	-- upvalues: getRelevantLineFromTrace (copy)
 	local RelevantLineFromTrace = getRelevantLineFromTrace(debug.traceback())
 	
-	return if RelevantLineFromTrace then RelevantLineFromTrace else debug.info(p1, "slf")
+	if RelevantLineFromTrace then
+		return RelevantLineFromTrace
+	else
+		return debug.info(p1, "slf")
+	end
 end
 
-function RoduxPerfTrackerModule.makeThunkMiddleware(p1, p2)
+function Module.makeThunkMiddleware(p1, p2)
 	-- upvalues: getRelevantLineFromTrace (copy)
 	local function tracebackReporter(Err)
 		return debug.traceback(Err)
@@ -147,8 +156,9 @@ function RoduxPerfTrackerModule.makeThunkMiddleware(p1, p2)
 				if not p1.shouldTrack then
 					return Callback1(p3, p2)
 				end
+				local ClockTime = os.clock()
 				local CallbackResult = Callback1(p3, p2)
-				local ScaledClockTime = (os.clock() - os.clock()) * 1000
+				local ScaledClockTime = (os.clock() - ClockTime) * 1000
 				p1.totalThunkTimeMs += ScaledClockTime
 				p1.thunkCount += 1
 				
@@ -172,24 +182,24 @@ function RoduxPerfTrackerModule.makeThunkMiddleware(p1, p2)
 	end
 end
 
-local _ = function(List)
+local function getTopValue(List)
 	local v1 = nil
 	local v2 = nil
 	
-	for i, value in List do
-		if (v1 or -1) < value then
-			v1 = value
+	for i, Value in List do
+		if (v1 or -1) < Value then
+			v1 = Value
 			v2 = i
 		end
 	end
 	return v2, v1
 end
 
-local _ = function(Text: string)
+local function fixThunkName(Text: string)
 	return Text:gsub("CoreGui.RobloxGui.Modules.", ""):gsub("CorePackages.Workspace.Packages._Workspace.", "")
 end
 
-function RoduxPerfTrackerModule:getStats()
+function Module:getStats()
 	local TopActionName = nil
 	local TopActionDurationMs = nil
 	local ActionCount = nil
@@ -201,9 +211,9 @@ function RoduxPerfTrackerModule:getStats()
 		local v3 = nil
 		local v4 = nil
 		
-		for i, actionTotalTime in self.actionTotalTimes do
-			if (v3 or -1) < actionTotalTime then
-				v3 = actionTotalTime
+		for i, ActionTotalTime in self.actionTotalTimes do
+			if (v3 or -1) < ActionTotalTime then
+				v3 = ActionTotalTime
 				v4 = i
 			end
 		end
@@ -218,10 +228,10 @@ function RoduxPerfTrackerModule:getStats()
 		local v5 = nil
 		local v6 = nil
 		
-		for i1, thunkTotalTime in self.thunkTotalTimes do
-			if (v5 or -1) < thunkTotalTime then
-				v5 = thunkTotalTime
-				v6 = i1
+		for i, ThunkTotalTime in self.thunkTotalTimes do
+			if (v5 or -1) < ThunkTotalTime then
+				v5 = ThunkTotalTime
+				v6 = i
 			end
 		end
 		Text = v6
@@ -249,4 +259,4 @@ function RoduxPerfTrackerModule:getStats()
 	}
 end
 
-return RoduxPerfTrackerModule
+return Module

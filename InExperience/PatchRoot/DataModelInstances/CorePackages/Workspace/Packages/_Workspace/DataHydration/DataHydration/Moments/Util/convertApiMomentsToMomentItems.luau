@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.8ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local MomentsTypesModule = require(Parent.MomentsTypes)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -18,18 +21,18 @@ local _Color3 = Color3.new(0, 0, 0)
 local Center = Enum.TextXAlignment.Center
 local _UDim2 = UDim2.fromScale(0.5, 0.5)
 
-local function _(p1)
-	return if p1 == "Screenshot" then Enum.CaptureType.Screenshot else Enum.CaptureType.Video
+local function toCaptureType(CaptureType) --[[ Line: 35 | Recovered 1 call inlined by the compiler ]]
+	return if CaptureType == "Screenshot" then Enum.CaptureType.Screenshot else Enum.CaptureType.Video
 end
 
-local _ = function(Deleted)
+local function toMomentStatus(Status) --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: MomentStatus (copy)
-	return if Deleted == MomentStatus.Deleted then MomentStatus.Deleted else MomentStatus.Public
+	return if Status == MomentStatus.Deleted then MomentStatus.Deleted else MomentStatus.Public
 end
 
-local _ = function(p1)
+local function toMomentEntityType(EntityType) --[[ Line: 51 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FFlagMomentsServeEDPVideos (copy)
-	return if p1 == "experience" or p1 == "ad" then p1 elseif FFlagMomentsServeEDPVideos and p1 == "edpVideo" then p1 else nil
+	return if EntityType == "experience" or EntityType == "ad" then EntityType elseif FFlagMomentsServeEDPVideos and EntityType == "edpVideo" then EntityType else nil
 end
 
 local function toEnumItem(TextXAlignment, Text: string, BuilderSansMedium)
@@ -52,14 +55,20 @@ local function toColor3(Entry)
 	-- upvalues: _Color3 (copy)
 	if typeof(Entry) == "Color3" then
 		return Entry
-	elseif type(Entry) == "table" then
+	elseif type(Entry) ~= "table" then
+		return _Color3
+	else
 		local R = Entry.R or (Entry.r or (Entry.Red or (Entry.red or Entry[1])))
 		local G = Entry.G or (Entry.g or (Entry.Green or (Entry.green or Entry[2])))
 		local B = Entry.B or (Entry.b or (Entry.Blue or (Entry.blue or Entry[3])))
 		
-		return if type(R) == "number" and type(G) == "number" and type(B) == "number" then if R > 1 or G > 1 or B > 1 then Color3.fromRGB(R, G, B) else Color3.new(R, G, B) else _Color3
-	else
-		return _Color3
+		if type(R) ~= "number" or type(G) ~= "number" or type(B) ~= "number" then
+			return _Color3
+		elseif R > 1 or G > 1 or B > 1 then
+			return Color3.fromRGB(R, G, B)
+		else
+			return Color3.new(R, G, B)
+		end
 	end
 end
 
@@ -75,7 +84,11 @@ local function toUDim2(Entry)
 		local X = Entry.X or Entry.x
 		local Y = Entry.Y or Entry.y
 		
-		return if type(X) == "table" and type(Y) == "table" then UDim2.new(X.Scale or (X.scale or 0), X.Offset or (X.offset or 0), Y.Scale or (Y.scale or 0), Y.Offset or (Y.offset or 0)) else UDim2.new(Entry.XScale or (Entry.xScale or (Entry.scaleX or (Entry[1] or 0.5))), Entry.XOffset or (Entry.xOffset or (Entry.offsetX or (Entry[2] or 0))), Entry.YScale or (Entry.yScale or (Entry.scaleY or (Entry[3] or 0.5))), Entry.YOffset or (Entry.yOffset or (Entry.offsetY or (Entry[4] or 0))))
+		if type(X) == "table" and type(Y) == "table" then
+			return UDim2.new(X.Scale or (X.scale or 0), X.Offset or (X.offset or 0), Y.Scale or (Y.scale or 0), Y.Offset or (Y.offset or 0))
+		else
+			return UDim2.new(Entry.XScale or (Entry.xScale or (Entry.scaleX or (Entry[1] or 0.5))), Entry.XOffset or (Entry.xOffset or (Entry.offsetX or (Entry[2] or 0))), Entry.YScale or (Entry.yScale or (Entry.scaleY or (Entry[3] or 0.5))), Entry.YOffset or (Entry.yOffset or (Entry.offsetY or (Entry[4] or 0))))
+		end
 	end
 end
 
@@ -140,8 +153,8 @@ local function normalizeCaptureEdits(ScreenshotCaptureEdits)
 	if type(ScreenshotCaptureEdits.textOverlays) == "table" then
 		local List = {}
 		
-		for _, textOverlay in ScreenshotCaptureEdits.textOverlays do
-			local NormalizeTextOverlayEditResult = normalizeTextOverlayEdit(textOverlay)
+		for _, TextOverlay in ScreenshotCaptureEdits.textOverlays do
+			local NormalizeTextOverlayEditResult = normalizeTextOverlayEdit(TextOverlay)
 			
 			if NormalizeTextOverlayEditResult ~= nil then
 				table.insert(List, NormalizeTextOverlayEditResult)
@@ -156,8 +169,8 @@ local function normalizeCaptureEdits(ScreenshotCaptureEdits)
 	if FFlagMomentsStickerOverlayNormalizationModule() and type(ScreenshotCaptureEdits.stickerOverlays) == "table" then
 		local List = {}
 		
-		for _, stickerOverlay in ScreenshotCaptureEdits.stickerOverlays do
-			local NormalizeStickerOverlayEditResult = normalizeStickerOverlayEdit(stickerOverlay)
+		for _, StickerOverlay in ScreenshotCaptureEdits.stickerOverlays do
+			local NormalizeStickerOverlayEditResult = normalizeStickerOverlayEdit(StickerOverlay)
 			
 			if NormalizeStickerOverlayEditResult ~= nil then
 				table.insert(List, NormalizeStickerOverlayEditResult)
@@ -172,8 +185,8 @@ local function normalizeCaptureEdits(ScreenshotCaptureEdits)
 	if type(ScreenshotCaptureEdits.ttsAudios) == "table" then
 		local List = {}
 		
-		for _, ttsAudio in ScreenshotCaptureEdits.ttsAudios do
-			local NormalizeTtsEditResult = normalizeTtsEdit(ttsAudio)
+		for _, TtsAudio in ScreenshotCaptureEdits.ttsAudios do
+			local NormalizeTtsEditResult = normalizeTtsEdit(TtsAudio)
 			
 			if NormalizeTtsEditResult ~= nil then
 				table.insert(List, NormalizeTtsEditResult)
@@ -192,42 +205,43 @@ local function normalizeCaptureEdits(ScreenshotCaptureEdits)
 	}
 end
 
-local _ = function(p1): number?
-	if p1 == nil or p1.counts == nil then
+local function reactionTotal(Reactions): number? --[[ Line: 248 | Recovered 1 call inlined by the compiler ]]
+	if Reactions == nil or Reactions.counts == nil then
 		return nil
 	end
 	local Total = 0
 	
-	for _, count in p1.counts do
-		Total += count
+	for _, Count in Reactions.counts do
+		Total += Count
 	end
 	return Total
 end
 
-local function convertApiMomentToMomentItem(p2)
-	-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsServeEDPVideos (copy), normalizeCaptureEdits (copy), MomentStatus (copy), FFlagEnableMomentsCommentReporting (copy), GetFFlagMomentsRenderPostAssetsModule (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsIxpEnabled (copy), ConvertApiMomentCommentsModule (copy), FFlagProfileMomentSceneOutfitPoster (copy)
-	local CaptionedAssetMoment = p2.captionedAssetMoment
-	local PostAssetId = if FFlagMomentsRenderAvatarPostsInFeed then if p2.postAsset == nil then nil else p2.postAsset.postAssetId else nil
-	local IsPostAssetIdAbove: boolean = FFlagMomentsRenderAvatarPostsInFeed and (if CaptionedAssetMoment == nil or CaptionedAssetMoment.captureType ~= "Avatar" then p2.entityType == "avatar" and (typeof(PostAssetId) == "number" and PostAssetId > 0) else typeof(PostAssetId) == "number" and PostAssetId > 0)
+local function convertApiMomentToMomentItem(p1)
+	-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsServeEDPVideos (copy), normalizeCaptureEdits (copy), MomentStatus (copy), FFlagEnableMomentsCommentReporting (copy), GetFFlagMomentsRenderPostAssetsModule (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsIxpEnabled (copy), ConvertApiMomentCommentsModule (copy), FFlagProfileMomentSceneOutfitPoster (copy), reactionTotal (copy), toMomentStatus (copy), toCaptureType (copy), toMomentEntityType (copy)
+	local CaptionedAssetMoment = p1.captionedAssetMoment
+	local PostAssetId = if FFlagMomentsRenderAvatarPostsInFeed then if p1.postAsset == nil then nil else p1.postAsset.postAssetId else nil
+	local IsPostAssetIdAbove: boolean = FFlagMomentsRenderAvatarPostsInFeed and (if CaptionedAssetMoment == nil or CaptionedAssetMoment.captureType ~= "Avatar" then p1.entityType == "avatar" and (typeof(PostAssetId) == "number" and PostAssetId > 0) else typeof(PostAssetId) == "number" and PostAssetId > 0)
 	
 	if FFlagMomentsRenderAvatarPostsInFeed and CaptionedAssetMoment == nil and IsPostAssetIdAbove then
 		CaptionedAssetMoment = { assetId = 0, captureType = "Avatar" }
 	end
-	local Owner = p2.owner
-	local IsEdpVideo = if FFlagMomentsServeEDPVideos then p2.entityType == "edpVideo" else nil
-	local Id = if FFlagMomentsServeEDPVideos and IsEdpVideo then p2.id or (if CaptionedAssetMoment == nil or CaptionedAssetMoment.assetId == nil then nil else tostring(CaptionedAssetMoment.assetId)) else p2.entityId or p2.id
-	local FeedItemId = p2.feedItemId
+	local Owner = p1.owner
+	local IsEdpVideo = if FFlagMomentsServeEDPVideos then p1.entityType == "edpVideo" else nil
+	local Id = if FFlagMomentsServeEDPVideos and IsEdpVideo then p1.id or (if CaptionedAssetMoment == nil or CaptionedAssetMoment.assetId == nil then nil else tostring(CaptionedAssetMoment.assetId)) else p1.entityId or p1.id
+	local FeedItemId = p1.feedItemId
 	
 	if CaptionedAssetMoment == nil or CaptionedAssetMoment.assetId == nil or (not FFlagMomentsServeEDPVideos or not IsEdpVideo) and (Owner == nil or Owner.id == nil) or (Id == nil or FeedItemId == nil or FeedItemId == "") then
 		return nil
 	end
-	local ExperienceCta = if p2.primaryCta == nil then nil else p2.primaryCta.experienceCta
-	local Number = if FFlagMomentsServeEDPVideos then if ExperienceCta == nil then if IsEdpVideo then tonumber(p2.entityId) else nil else ExperienceCta.experienceId else nil
-	local Status = CaptionedAssetMoment.status or p2.status
-	local Deleted = if Status == MomentStatus.Deleted then MomentStatus.Deleted else MomentStatus.Public
-	local config = {
+	local ExperienceCta = if p1.primaryCta == nil then nil else p1.primaryCta.experienceCta
+	local Number = if FFlagMomentsServeEDPVideos then if ExperienceCta == nil then if IsEdpVideo then tonumber(p1.entityId) else nil else ExperienceCta.experienceId else nil
+	local NormalizeCaptureEditsResult = normalizeCaptureEdits(if CaptionedAssetMoment.captureType == "Screenshot" then CaptionedAssetMoment.screenshotCaptureEdits else CaptionedAssetMoment.videoCaptureEdits)
+	local Status = CaptionedAssetMoment.status or p1.status
+	local MomentStatus1 = toMomentStatus(Status)
+	local Data = {
 		assetId = CaptionedAssetMoment.assetId,
-		channelId = if FFlagEnableMomentsCommentReporting and type(p2.channelId) == "string" and p2.channelId ~= "" then p2.channelId else nil,
+		channelId = if FFlagEnableMomentsCommentReporting and type(p1.channelId) == "string" and p1.channelId ~= "" then p1.channelId else nil,
 		creatorId = if FFlagMomentsServeEDPVideos and (Owner == nil or Owner.id == nil) then 0 else Owner.id,
 		isModerated = CaptionedAssetMoment.isModerated
 	}
@@ -235,62 +249,51 @@ local function convertApiMomentToMomentItem(p2)
 		assetToken = CaptionedAssetMoment.assetToken,
 		assetTotalDuration = CaptionedAssetMoment.assetTotalDuration,
 		assetAccessContext = CaptionedAssetMoment.assetAccessContext,
-		captureType = if CaptionedAssetMoment.captureType == "Screenshot" then Enum.CaptureType.Screenshot else Enum.CaptureType.Video,
+		captureType = toCaptureType(CaptionedAssetMoment.captureType),
 		description = CaptionedAssetMoment.caption,
-		edits = normalizeCaptureEdits(if CaptionedAssetMoment.captureType == "Screenshot" then CaptionedAssetMoment.screenshotCaptureEdits else CaptionedAssetMoment.videoCaptureEdits),
+		edits = NormalizeCaptureEditsResult,
 		experienceName = if ExperienceCta == nil then nil else ExperienceCta.experienceName
 	}
-	local Reactions = p2.reactions
-	local LikeCount = nil
-	
-	if Reactions == nil or Reactions.counts == nil then
-		LikeCount = nil
-	else
-		local Total = 0
-		
-		for _, count in Reactions.counts do
-			Total += count
-		end
-		LikeCount = Total
-	end
-	Metadata.likeCount = LikeCount
+	local Reactions = p1.reactions
+	local ReactionTotalResult: number? = reactionTotal(Reactions)
+	Metadata.likeCount = ReactionTotalResult
 	Metadata.partnerUploadType = CaptionedAssetMoment.partnerUploadType
 	Metadata.placeId = if ExperienceCta == nil then nil else ExperienceCta.placeId
 	Metadata.universeId = if FFlagMomentsServeEDPVideos then Number elseif ExperienceCta == nil then nil else ExperienceCta.experienceId
-	config.metadata = Metadata
-	local EntityType1 = nil
+	Data.metadata = Metadata
+	local MomentEntityType = nil
 	
 	if FFlagMomentsServeEDPVideos then
-		local EntityType = p2.entityType
-		EntityType1 = if EntityType == "experience" or EntityType == "ad" then EntityType elseif FFlagMomentsServeEDPVideos and EntityType == "edpVideo" then EntityType else nil
+		local EntityType = p1.entityType
+		MomentEntityType = toMomentEntityType(EntityType)
 	else
-		EntityType1 = nil
+		MomentEntityType = nil
 	end
-	config.entityType = EntityType1
-	config.momentId = Id
-	config.postAsset = if FFlagMomentsRenderAvatarPostsInFeed and IsPostAssetIdAbove then { isAvatar = true, postAssetId = PostAssetId } elseif GetFFlagMomentsRenderPostAssetsModule() and p2.postAsset ~= nil and p2.postAsset.postAssetId ~= nil then { postAssetId = p2.postAsset.postAssetId } else nil
-	config.recommendationMetadata = { feedItemId = FeedItemId, tracingId = p2.feedSessionId }
-	config.status = Deleted
+	Data.entityType = MomentEntityType
+	Data.momentId = Id
+	Data.postAsset = if FFlagMomentsRenderAvatarPostsInFeed and IsPostAssetIdAbove then { isAvatar = true, postAssetId = PostAssetId } elseif GetFFlagMomentsRenderPostAssetsModule() and p1.postAsset ~= nil and p1.postAsset.postAssetId ~= nil then { postAssetId = p1.postAsset.postAssetId } else nil
+	Data.recommendationMetadata = { feedItemId = FeedItemId, tracingId = p1.feedSessionId }
+	Data.status = MomentStatus1
 	
-	if type(p2.feedCreatedTime) == "string" and p2.feedCreatedTime ~= "" then
-		config.createdAt = p2.feedCreatedTime
+	if type(p1.feedCreatedTime) == "string" and p1.feedCreatedTime ~= "" then
+		Data.createdAt = p1.feedCreatedTime
 	end
 	if FFlagMomentsComments or FFlagMomentsCommentsIxpEnabled then
-		local ConvertApiMomentCommentsModuleResult = ConvertApiMomentCommentsModule(p2.comments)
+		local ConvertApiMomentCommentsModuleResult = ConvertApiMomentCommentsModule(p1.comments)
 		
 		if ConvertApiMomentCommentsModuleResult ~= nil then
-			config.comments = ConvertApiMomentCommentsModuleResult
+			Data.comments = ConvertApiMomentCommentsModuleResult
 		end
 	end
 	if FFlagProfileMomentSceneOutfitPoster and CaptionedAssetMoment.captureType == "Avatar" then
-		config.metadata.isMomentScene = true
-		local PostAsset = p2.postAsset
+		Data.metadata.isMomentScene = true
+		local PostAsset = p1.postAsset
 		
-		if config.postAsset == nil and PostAsset ~= nil and PostAsset.postAssetId ~= nil then
-			config.postAsset = { postAssetId = PostAsset.postAssetId }
+		if Data.postAsset == nil and PostAsset ~= nil and PostAsset.postAssetId ~= nil then
+			Data.postAsset = { postAssetId = PostAsset.postAssetId }
 		end
 	end
-	return config
+	return Data
 end
 
 return function(List)
@@ -300,8 +303,8 @@ return function(List)
 	if List == nil then
 		return List1
 	end
-	for _, value in ipairs(List) do
-		local ConvertApiMomentToMomentItemResult = convertApiMomentToMomentItem(value)
+	for _, Value in ipairs(List) do
+		local ConvertApiMomentToMomentItemResult = convertApiMomentToMomentItem(Value)
 		
 		if ConvertApiMomentToMomentItemResult ~= nil then
 			table.insert(List1, ConvertApiMomentToMomentItemResult)

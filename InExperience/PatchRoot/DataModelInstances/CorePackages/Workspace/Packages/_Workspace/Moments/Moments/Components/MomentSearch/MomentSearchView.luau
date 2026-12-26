@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.5ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -20,18 +23,18 @@ local Text = FoundationModule.Text
 local ScrollView = FoundationModule.ScrollView
 local Enums = FoundationModule.Enums
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
-local config = { dampingRatio = 1, frequency = 4 }
-local EventMap = {
+local Config = { dampingRatio = 1, frequency = 4 }
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
 }
 
 if not FFlagMomentsSearchInterfaceModule then
-	EventMap[Enum.KeyCode.Escape] = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
+	Map[Enum.KeyCode.Escape] = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
 end
 local function noop() end
 
 return function(p1)
-	-- upvalues: UsePreferencesFunction (copy), FoundationModule (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), View (copy), MomentSearchTileViewModule (copy), MomentSearchExperienceCaptionModule (copy), FFlagMomentsSearchInterfaceModule (copy), MomentsBackHeaderModule (copy), Text (copy), BuilderIconsModule (copy), Enums (copy), MomentSearchRecommendationsSwimlaneModule (copy), ScrollView (copy), MomentSearchDesktopPopoverModule (copy), FocusNavigationUtilsModule (copy), EventMap (copy), noop (copy), MomentOverlayInsetContextModule (copy), MomentsFeedSurfaceModule (copy)
+	-- upvalues: UsePreferencesFunction (copy), FoundationModule (copy), ReactModule (copy), ReactOtterModule (copy), Config (copy), View (copy), MomentSearchTileViewModule (copy), MomentSearchExperienceCaptionModule (copy), FFlagMomentsSearchInterfaceModule (copy), MomentsBackHeaderModule (copy), Text (copy), BuilderIconsModule (copy), Enums (copy), MomentSearchRecommendationsSwimlaneModule (copy), ScrollView (copy), MomentSearchDesktopPopoverModule (copy), FocusNavigationUtilsModule (copy), Map (copy), noop (copy), MomentOverlayInsetContextModule (copy), MomentsFeedSurfaceModule (copy)
 	local IsPopover = p1.presentation == "popover"
 	local OnCancel = p1.onCancel or p1.onBack
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
@@ -39,7 +42,7 @@ return function(p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if IsPopover then 0 else 1)
 	ReactModule.useEffect(function()
-		-- upvalues: IsPopover (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), ReducedMotion (copy), config (upval)
+		-- upvalues: IsPopover (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), ReducedMotion (copy), Config (upval)
 		if not IsPopover then
 			UseAnimatedBindingResult2(ReactOtterModule.instant(1))
 			
@@ -47,10 +50,8 @@ return function(p1)
 		end
 		if ReducedMotion then
 			UseAnimatedBindingResult2(ReactOtterModule.instant(1))
-			
-			return
 		else
-			UseAnimatedBindingResult2(ReactOtterModule.spring(1, config))
+			UseAnimatedBindingResult2(ReactOtterModule.spring(1, Config))
 		end
 	end, { IsPopover, ReducedMotion, UseAnimatedBindingResult2 })
 	local MapResult = UseAnimatedBindingResult:map(function(XScale: number): UDim2
@@ -58,19 +59,19 @@ return function(p1)
 	end)
 	local Elements = {}
 	
-	for LayoutOrder, recommendation in p1.recommendations do
-		Elements[recommendation.id] = ReactModule.createElement(View, {
+	for LayoutOrder, Recommendation in p1.recommendations do
+		Elements[Recommendation.id] = ReactModule.createElement(View, {
 			tag = "col gap-small",
 			LayoutOrder = LayoutOrder,
 			Size = UDim2.fromOffset(110, 194)
 		}, {
 			Tile = ReactModule.createElement(View, { LayoutOrder = 1, Size = UDim2.fromOffset(110, 154) }, {
-				Content = ReactModule.createElement(MomentSearchTileViewModule, recommendation)
+				Content = ReactModule.createElement(MomentSearchTileViewModule, Recommendation)
 			}),
 			Title = ReactModule.createElement(MomentSearchExperienceCaptionModule, {
 				LayoutOrder = 2,
-				title = recommendation.title,
-				universeId = recommendation.universeId
+				title = Recommendation.title,
+				universeId = Recommendation.universeId
 			})
 		})
 	end
@@ -88,10 +89,10 @@ return function(p1)
 			Elements1[`loading-{i}`] = ReactModule.createElement(FoundationModule.Skeleton, { LayoutOrder = i, Size = p1.cellSize })
 		end
 	else
-		for LayoutOrder1, result in p1.results do
-			local Copy = table.clone(result)
+		for LayoutOrder1, Result in p1.results do
+			local Copy = table.clone(Result)
 			Copy.LayoutOrder = LayoutOrder1
-			Elements1[result.id] = ReactModule.createElement(MomentSearchTileViewModule, Copy)
+			Elements1[Result.id] = ReactModule.createElement(MomentSearchTileViewModule, Copy)
 		end
 	end
 	local IsError = p1.status == "error"
@@ -102,12 +103,12 @@ return function(p1)
 	local Elements2 = {}
 	
 	if ShowLanding and #p1.recommendations == 0 then
-		for i1 = 1, 5 do
-			Elements2[`placeholder-{i1}`] = ReactModule.createElement(View, {
+		for i = 1, 5 do
+			Elements2[`placeholder-{i}`] = ReactModule.createElement(View, {
 				tag = "col gap-small",
-				LayoutOrder = i1,
+				LayoutOrder = i,
 				Size = UDim2.fromOffset(110, 194),
-				testId = `--moments-search-recommended-placeholder-{i1}`
+				testId = `--moments-search-recommended-placeholder-{i}`
 			}, {
 				Tile = ReactModule.createElement(FoundationModule.Skeleton, { LayoutOrder = 1, Size = UDim2.fromOffset(110, 154) }),
 				Title = ReactModule.createElement(FoundationModule.Skeleton, { LayoutOrder = 2, Size = UDim2.fromOffset(110, 16) })
@@ -115,9 +116,9 @@ return function(p1)
 		end
 	end
 	local Element = if p1.selectedSource == nil then nil else ReactModule.createElement(MomentsBackHeaderModule, { onBack = p1.onCloseViewer })
-	local v1: boolean = not FFlagMomentsSearchInterfaceModule and #p1.recommendations > 0
+	local Enabled: boolean = not FFlagMomentsSearchInterfaceModule and #p1.recommendations > 0
 	local ShowLanding1 = FFlagMomentsSearchInterfaceModule and (IsPopover and ShowLanding)
-	local config1 = {
+	local Data = {
 		RecommendedTitle = if ShowLanding then ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			testId = "--moments-search-recommended",
@@ -126,14 +127,14 @@ return function(p1)
 				["padding-y-medium"] = IsPopover1,
 				["padding-medium"] = not IsPopover1
 			},
-			onActivated = if v1 then p1.onOpenRecommendations else nil
+			onActivated = if Enabled then p1.onOpenRecommendations else nil
 		}, {
 			Title = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
 				tag = "auto-xy text-heading-small content-emphasis",
 				Text = p1.labels.recommended
 			}),
-			Chevron = if v1 then ReactModule.createElement(FoundationModule.Icon, {
+			Chevron = if Enabled then ReactModule.createElement(FoundationModule.Icon, {
 				LayoutOrder = 2,
 				name = BuilderIconsModule.Icon.ChevronSmallRight,
 				size = Enums.IconSize.Small
@@ -179,7 +180,30 @@ return function(p1)
 			})
 		}) else nil
 	}
-	local Element1 = ReactModule.createElement(View, {
+	local Element1 = if IsPopover then ReactModule.createElement(View, {
+		LayoutOrder = 2,
+		tag = "col size-full-0 auto-y",
+		testId = "--moments-search-scroll"
+	}, Data) else ReactModule.createElement(ScrollView, {
+		LayoutOrder = 2,
+		tag = "fill size-full-0",
+		testId = "--moments-search-scroll",
+		scrollingFrameRef = p1.scrollRef,
+		onAbsoluteSizeChanged = p1.onSizeChanged,
+		onCanvasPositionChanged = p1.onScrolled,
+		onAbsoluteCanvasSizeChanged = p1.onLayoutChanged,
+		onAbsoluteWindowSizeChanged = p1.onLayoutChanged,
+		scroll = {
+			AutomaticCanvasSize = Enum.AutomaticSize.Y,
+			CanvasSize = UDim2.new(),
+			ScrollingDirection = Enum.ScrollingDirection.Y
+		},
+		layout = {
+			FillDirection = Enum.FillDirection.Vertical,
+			SortOrder = Enum.SortOrder.LayoutOrder
+		}
+	}, Data)
+	local Element2 = ReactModule.createElement(View, {
 		testId = "--moments-search-content",
 		tag = {
 			["col size-full-0 auto-y"] = IsPopover,
@@ -236,36 +260,19 @@ return function(p1)
 				onActivated = OnCancel
 			}) else nil
 		}),
-		Body = if IsPopover then ReactModule.createElement(View, {
-			LayoutOrder = 2,
-			tag = "col size-full-0 auto-y",
-			testId = "--moments-search-scroll"
-		}, config1) else ReactModule.createElement(ScrollView, {
-			LayoutOrder = 2,
-			tag = "fill size-full-0",
-			testId = "--moments-search-scroll",
-			scrollingFrameRef = p1.scrollRef,
-			onAbsoluteSizeChanged = p1.onSizeChanged,
-			onCanvasPositionChanged = p1.onScrolled,
-			onAbsoluteCanvasSizeChanged = p1.onLayoutChanged,
-			onAbsoluteWindowSizeChanged = p1.onLayoutChanged,
-			scroll = {
-				AutomaticCanvasSize = Enum.AutomaticSize.Y,
-				CanvasSize = UDim2.new(),
-				ScrollingDirection = Enum.ScrollingDirection.Y
-			},
-			layout = {
-				FillDirection = Enum.FillDirection.Vertical,
-				SortOrder = Enum.SortOrder.LayoutOrder
-			}
-		}, config1)
+		Body = Element1
 	})
+	local Element3 = if IsPopover then ReactModule.createElement(MomentSearchDesktopPopoverModule, {
+		fillAvailable = false,
+		onDismiss = OnCancel,
+		contentHeight = if p1.showLanding then math.max(UseStateResult, 296) else UseStateResult
+	}, Element2) else Element2
 	
 	return ReactModule.createElement(FocusNavigationUtilsModule.FocusRoot, {
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.CentralOverlay,
 		isFocusable = p1.isFocusable,
-		eventMap = EventMap,
+		eventMap = Map,
 		eventHandlers = p1.backEventHandlers
 	}, {
 		Page = ReactModule.createElement(View, {
@@ -283,13 +290,7 @@ return function(p1)
 				ZIndex = 2,
 				testId = "--moments-search-page-content",
 				Visible = p1.selectedSource == nil
-			}, {
-				Search = if IsPopover then ReactModule.createElement(MomentSearchDesktopPopoverModule, {
-					fillAvailable = false,
-					onDismiss = OnCancel,
-					contentHeight = if p1.showLanding then math.max(UseStateResult, 296) else UseStateResult
-				}, Element1) else Element1
-			}),
+			}, { Search = Element3 }),
 			Viewer = if p1.selectedSource == nil then nil else ReactModule.createElement(View, { tag = "size-full bg-surface-0", ZIndex = 3 }, {
 				Inset = ReactModule.createElement(MomentOverlayInsetContextModule.Context.Provider, { value = p1.bottomInset }, {
 					Feed = ReactModule.createElement(MomentsFeedSurfaceModule, {

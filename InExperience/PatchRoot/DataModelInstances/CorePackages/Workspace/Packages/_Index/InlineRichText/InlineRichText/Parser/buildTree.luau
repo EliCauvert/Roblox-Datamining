@@ -1,12 +1,16 @@
-﻿local InlineRichText = script:FindFirstAncestor("InlineRichText")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local InlineRichText = script:FindFirstAncestor("InlineRichText")
+local Parent = InlineRichText.Parent
 local _ = require(InlineRichText.Types)
 local NewResult = require(InlineRichText.Logger):new(script.Name)
-local CryoModule = require(InlineRichText.Parent.Cryo)
+local CryoModule = require(Parent.Cryo)
 local NodeConfigModule = require(InlineRichText.NodeConfig)
 local NodeStackModule = require(InlineRichText.Parser.NodeStack)
 local NodeTypeModule = require(InlineRichText.Enums.NodeType)
 local TokenNameModule = require(InlineRichText.Enums.TokenName)
-local config = {
+local Methods = {
 	[TokenNameModule.Text] = function(p1, p2, _)
 		-- upvalues: NodeTypeModule (copy), NewResult (copy)
 		local PeekResult = p1:peek()
@@ -25,30 +29,30 @@ local config = {
 	end,
 	[TokenNameModule.Break] = function(p1, _, _)
 		-- upvalues: NodeTypeModule (copy), NewResult (copy), CryoModule (copy), NodeConfigModule (copy)
-		local BREAK, BREAK2 = p1:push({
+		local Break, Break2 = p1:push({
 			name = "BREAK",
 			text = "",
 			type = NodeTypeModule.InlineCustom,
 			children = {},
 			attributes = {}
 		})
-		local _, BREAK2_1 = p1:findAndClose("BREAK")
+		local _, Break2_1 = p1:findAndClose("BREAK")
 		
-		if not BREAK2 or not BREAK2_1 then
+		if not Break2 or not Break2_1 then
 			NewResult:error("Failed to push break node")
 			
 			return nil
 		end
-		for _, value in CryoModule.List.reverse(BREAK) do
+		for _, Value in CryoModule.List.reverse(Break) do
 			local PeekResult = p1:peek()
 			local ByNode = PeekResult and NodeConfigModule.getByNode(PeekResult)
 			
 			if not ByNode then break end
-			if ByNode.children[value.type] then
-				local _, PushResult2 = p1:push(value)
+			if ByNode.children[Value.type] then
+				local _, PushResult2 = p1:push(Value)
 				
 				if not PushResult2 then
-					NewResult:error(`Failed to re-open node {value.name} after break`)
+					NewResult:error(`Failed to re-open node {Value.name} after break`)
 					
 					return nil
 				end
@@ -100,16 +104,16 @@ local config = {
 }
 
 return function(List, p2)
-	-- upvalues: NodeStackModule (copy), config (copy), NewResult (copy)
+	-- upvalues: NodeStackModule (copy), Methods (copy), NewResult (copy)
 	local NewNodeStack = NodeStackModule.new()
 	
-	for _, value in List do
-		local Entry: (any, any, any) -> () = config[value.name]
+	for _, Value in List do
+		local Method: (any, any, any) -> () = Methods[Value.name]
 		
-		if Entry then
-			Entry(NewNodeStack, value, p2)
+		if Method then
+			Method(NewNodeStack, Value, p2)
 		else
-			NewResult:error(`No processor for token name {value.name}`)
+			NewResult:error(`No processor for token name {Value.name}`)
 		end
 	end
 	return NewNodeStack:buildRoot()

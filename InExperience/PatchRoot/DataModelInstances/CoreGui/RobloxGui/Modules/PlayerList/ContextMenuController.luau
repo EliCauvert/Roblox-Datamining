@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -17,7 +20,7 @@ local CircleSlash = BuilderIconFunction("circle-slash")
 local SpeechBubbleExclamation = BuilderIconFunction("speech-bubble-exclamation")
 local MagnifyingGlassPlus = BuilderIconFunction("magnifying-glass-plus")
 
-local function _(p1, p2)
+local function translate(p1, p2)
 	-- upvalues: RobloxTranslatorModule (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: RobloxTranslatorModule (upval), p1 (copy)
@@ -30,41 +33,41 @@ end
 local function getFriendLabelAndIcon(FriendStatus)
 	-- upvalues: RobloxTranslatorModule (copy), PersonTrashCan (copy), PersonPlus (copy)
 	if FriendStatus == Enum.FriendStatus.Friend then
-		local v1 = "InGame.PlayerDropDown.Unfriend"
+		local Str = "InGame.PlayerDropDown.Unfriend"
 		local Success, Result = pcall(function()
-			-- upvalues: RobloxTranslatorModule (upval), v1 (copy)
-			return RobloxTranslatorModule:FormatByKey(v1)
+			-- upvalues: RobloxTranslatorModule (upval), Str (copy)
+			return RobloxTranslatorModule:FormatByKey(Str)
 		end)
 		
 		return if Success and Result and Result ~= "" then Result else "Unfriend", PersonTrashCan
 	elseif FriendStatus == Enum.FriendStatus.FriendRequestSent then
-		local v2 = "InGame.PlayerDropDown.CancelRequest"
+		local Str1 = "InGame.PlayerDropDown.CancelRequest"
 		local Success1, Result1 = pcall(function()
-			-- upvalues: RobloxTranslatorModule (upval), v2 (copy)
-			return RobloxTranslatorModule:FormatByKey(v2)
+			-- upvalues: RobloxTranslatorModule (upval), Str1 (copy)
+			return RobloxTranslatorModule:FormatByKey(Str1)
 		end)
 		
 		return if Success1 and Result1 and Result1 ~= "" then Result1 else "Cancel request", PersonPlus
 	elseif FriendStatus == Enum.FriendStatus.FriendRequestReceived then
-		local v3 = "InGame.PlayerDropDown.Accept"
+		local Str2 = "InGame.PlayerDropDown.Accept"
 		local Success2, Result2 = pcall(function()
-			-- upvalues: RobloxTranslatorModule (upval), v3 (copy)
-			return RobloxTranslatorModule:FormatByKey(v3)
+			-- upvalues: RobloxTranslatorModule (upval), Str2 (copy)
+			return RobloxTranslatorModule:FormatByKey(Str2)
 		end)
 		
 		return if Success2 and Result2 and Result2 ~= "" then Result2 else "Accept request", PersonPlus
 	else
-		local v4 = "InGame.PlayerDropDown.Action.ConnectionRequest"
+		local Str3 = "InGame.PlayerDropDown.Action.ConnectionRequest"
 		local Success3, Result3 = pcall(function()
-			-- upvalues: RobloxTranslatorModule (upval), v4 (copy)
-			return RobloxTranslatorModule:FormatByKey(v4)
+			-- upvalues: RobloxTranslatorModule (upval), Str3 (copy)
+			return RobloxTranslatorModule:FormatByKey(Str3)
 		end)
 		
 		return if Success3 and Result3 and Result3 ~= "" then Result3 else "Friend request", PersonPlus
 	end
 end
 
-local _ = function(FriendStatus): string
+local function getFriendTelemetryAction(FriendStatus): string --[[ Line: 69 | Recovered 1 call inlined by the compiler ]]
 	return if FriendStatus == Enum.FriendStatus.Friend then "friend_remove" elseif FriendStatus == Enum.FriendStatus.FriendRequestSent then "friend_cancel" elseif FriendStatus == Enum.FriendStatus.FriendRequestReceived then "friend_accept" else "friend_send"
 end
 
@@ -72,50 +75,48 @@ local function openReportDialog(Player)
 	-- upvalues: RobloxGui (copy)
 	if require(RobloxGui.Modules.isNewInGameMenuEnabled)() then
 		require(RobloxGui.Modules.InGameMenuInit).openReportDialog(Player, "PlayerListReskin")
-		
-		return
 	else
 		require(RobloxGui.Modules.Settings.Pages.ReportAbuseMenuContainerPage):ReportPlayer(Player, "PlayerListReskin")
 	end
 end
 
 local function assembleMenuItems(p1)
-	-- upvalues: getFriendLabelAndIcon (copy), RobloxTranslatorModule (copy), PersonTrashCan (copy), MagnifyingGlassPlus (copy), CircleSlash (copy), SpeechBubbleExclamation (copy)
+	-- upvalues: getFriendLabelAndIcon (copy), RobloxTranslatorModule (copy), PersonTrashCan (copy), MagnifyingGlassPlus (copy), CircleSlash (copy), SpeechBubbleExclamation (copy), getFriendTelemetryAction (copy)
 	local List = {}
 	
 	if not p1.isSelf and not p1.isBlocked then
 		local FriendLabelAndIcon, FriendLabelAndIcon2 = getFriendLabelAndIcon(p1.friendStatus)
 		local IsFriendStatusMatch = p1.friendStatus == Enum.FriendStatus.Friend
 		local FriendStatus = p1.friendStatus
-		local config = {
+		local Data = {
 			key = "friend",
 			onceGroup = "friending",
 			label = FriendLabelAndIcon,
 			icon = FriendLabelAndIcon2,
 			onActivated = p1.actions.onFriend,
-			telemetryAction = if FriendStatus == Enum.FriendStatus.Friend then "friend_remove" elseif FriendStatus == Enum.FriendStatus.FriendRequestSent then "friend_cancel" elseif FriendStatus == Enum.FriendStatus.FriendRequestReceived then "friend_accept" else "friend_send",
+			telemetryAction = getFriendTelemetryAction(FriendStatus),
 			requiresConfirm = if IsFriendStatusMatch then true else nil
 		}
 		local Result1 = nil
 		
 		if IsFriendStatusMatch then
-			local v1 = "InGame.PlayerDropDown.ConfirmUnfriend"
+			local Str = "InGame.PlayerDropDown.ConfirmUnfriend"
 			local Success, Result = pcall(function()
-				-- upvalues: RobloxTranslatorModule (upval), v1 (copy)
-				return RobloxTranslatorModule:FormatByKey(v1)
+				-- upvalues: RobloxTranslatorModule (upval), Str (copy)
+				return RobloxTranslatorModule:FormatByKey(Str)
 			end)
 			Result1 = if Success and Result and Result ~= "" then Result else "Tap to confirm unfriend"
 		else
 			Result1 = nil
 		end
-		config.confirmLabel = Result1
-		table.insert(List, config)
+		Data.confirmLabel = Result1
+		table.insert(List, Data)
 		
 		if p1.friendStatus == Enum.FriendStatus.FriendRequestReceived then
-			local v2 = "InGame.PlayerDropDown.Decline"
+			local Str1 = "InGame.PlayerDropDown.Decline"
 			local Success1, Result2 = pcall(function()
-				-- upvalues: RobloxTranslatorModule (upval), v2 (copy)
-				return RobloxTranslatorModule:FormatByKey(v2)
+				-- upvalues: RobloxTranslatorModule (upval), Str1 (copy)
+				return RobloxTranslatorModule:FormatByKey(Str1)
 			end)
 			table.insert(List, {
 				key = "decline",
@@ -128,10 +129,10 @@ local function assembleMenuItems(p1)
 		end
 	end
 	if p1.inspectMenuEnabled then
-		local v3 = "InGame.PlayerDropDown.Examine"
+		local Str2 = "InGame.PlayerDropDown.Examine"
 		local Success2, Result3 = pcall(function()
-			-- upvalues: RobloxTranslatorModule (upval), v3 (copy)
-			return RobloxTranslatorModule:FormatByKey(v3)
+			-- upvalues: RobloxTranslatorModule (upval), Str2 (copy)
+			return RobloxTranslatorModule:FormatByKey(Str2)
 		end)
 		table.insert(List, {
 			key = "examine",
@@ -142,33 +143,33 @@ local function assembleMenuItems(p1)
 		})
 	end
 	if not p1.isSelf then
-		local config = { key = "block" }
+		local Config = { key = "block" }
 		local Result5 = nil
 		
 		if p1.isBlocked then
-			local v4 = "InGame.PlayerDropDown.UnBlock"
+			local Str3 = "InGame.PlayerDropDown.UnBlock"
 			local Success3, Result4 = pcall(function()
-				-- upvalues: RobloxTranslatorModule (upval), v4 (copy)
-				return RobloxTranslatorModule:FormatByKey(v4)
+				-- upvalues: RobloxTranslatorModule (upval), Str3 (copy)
+				return RobloxTranslatorModule:FormatByKey(Str3)
 			end)
 			Result5 = if Success3 and Result4 and Result4 ~= "" then Result4 else "Unblock"
 		else
-			local v5 = "InGame.PlayerDropDown.Block"
+			local Str4 = "InGame.PlayerDropDown.Block"
 			local Success4, Result6 = pcall(function()
-				-- upvalues: RobloxTranslatorModule (upval), v5 (copy)
-				return RobloxTranslatorModule:FormatByKey(v5)
+				-- upvalues: RobloxTranslatorModule (upval), Str4 (copy)
+				return RobloxTranslatorModule:FormatByKey(Str4)
 			end)
 			Result5 = if Success4 and Result6 and Result6 ~= "" then Result6 else "Block"
 		end
-		config.label = Result5
-		config.icon = CircleSlash
-		config.onActivated = p1.actions.onBlock
-		config.telemetryAction = if p1.isBlocked then "user_unblock" else "user_block"
-		table.insert(List, config)
-		local v6 = "InGame.PlayerDropDown.Report"
+		Config.label = Result5
+		Config.icon = CircleSlash
+		Config.onActivated = p1.actions.onBlock
+		Config.telemetryAction = if p1.isBlocked then "user_unblock" else "user_block"
+		table.insert(List, Config)
+		local Str5 = "InGame.PlayerDropDown.Report"
 		local Success5, Result7 = pcall(function()
-			-- upvalues: RobloxTranslatorModule (upval), v6 (copy)
-			return RobloxTranslatorModule:FormatByKey(v6)
+			-- upvalues: RobloxTranslatorModule (upval), Str5 (copy)
+			return RobloxTranslatorModule:FormatByKey(Str5)
 		end)
 		table.insert(List, {
 			key = "report",
@@ -225,8 +226,6 @@ return {
 						end
 						if Unknown == Enum.FriendStatus.FriendRequestReceived then
 							RequestFriendshipModule(Player, true)()
-							
-							return
 						else
 							RequestFriendshipModule(Player)()
 						end

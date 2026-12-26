@@ -1,8 +1,11 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local EnumerateFunction = require(PurchasePrompt.Parent.PurchasePromptDeps).enumerate
 local AddRawValueMethodToEnumModule: (any, any) -> () = require(PurchasePrompt.Utils.addRawValueMethodToEnum)
-local config = { None = "None", EnablePurchase = "EnablePurchase" }
-local EnumerateResult = EnumerateFunction(script.Name, config)
-AddRawValueMethodToEnumModule(EnumerateResult, config)
+local Config = { None = "None", EnablePurchase = "EnablePurchase" }
+local EnumerateResult = EnumerateFunction(script.Name, Config)
+AddRawValueMethodToEnumModule(EnumerateResult, Config)
 
 return EnumerateResult

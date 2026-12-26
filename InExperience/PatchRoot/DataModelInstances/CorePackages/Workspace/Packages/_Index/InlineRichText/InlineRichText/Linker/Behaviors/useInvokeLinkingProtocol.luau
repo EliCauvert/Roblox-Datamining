@@ -1,4 +1,7 @@
-﻿local InlineRichText = script:FindFirstAncestor("InlineRichText")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local InlineRichText = script:FindFirstAncestor("InlineRichText")
 local Parent = InlineRichText.Parent
 local ReactModule = require(Parent.React)
 local LinkingProtocolModule = require(Parent.LinkingProtocol)
@@ -27,8 +30,6 @@ return function(_)
 			end
 			if Default:isInternalDlicEnabled() then
 				Default:detectDeeplinkIntent((Default:createInternalDlic(p1, DeepLinkSource.LuaInternal)))
-				
-				return
 			else
 				Default:detectURL(p1)
 			end

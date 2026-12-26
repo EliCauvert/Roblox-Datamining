@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local Parent = script:FindFirstAncestor("AppBlox").Parent
 local ContentPositionModule = require(script.Parent.ContentPosition)
 local GetPlatformConfigModule = require(script.Parent.getPlatformConfig)
 local DetailsPageTitleContentModule = require(script.Parent.DetailsPageTitleContent)
@@ -33,15 +36,13 @@ function DetailsPageBody.init(p1)
 				-- upvalues: Frame (copy)
 				return if p2.containerWidth == Frame.AbsoluteSize.x then nil else { containerWidth = Frame.AbsoluteSize.x }
 			end)
-			
-			return
 		end
 	end
 end
 
 function DetailsPageBody.renderSinglePanel(p1)
 	-- upvalues: RoactModule (copy)
-	local config = {
+	local Data = {
 		Layout = RoactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			FillDirection = Enum.FillDirection.Vertical,
@@ -49,17 +50,19 @@ function DetailsPageBody.renderSinglePanel(p1)
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
 			Padding = UDim.new(0, 24)
 		}),
-		UISizeConstraint = if p1.props.maxContentWidth then RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(p1.props.maxContentWidth, 1e999) }) else nil
+		UISizeConstraint = if p1.props.maxContentWidth then RoactModule.createElement("UISizeConstraint", {
+			MaxSize = Vector2.new(p1.props.maxContentWidth, math.huge)
+		}) else nil
 	}
 	
-	for i, value in pairs(p1.props.componentList) do
-		config[i .. "Container"] = RoactModule.createElement("Frame", {
+	for i, Value in pairs(p1.props.componentList) do
+		Data[i .. "Container"] = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
-			LayoutOrder = value.portraitLayoutOrder,
-			ZIndex = value.portraitZIndex
-		}, { [i] = value.renderComponent() })
+			LayoutOrder = Value.portraitLayoutOrder,
+			ZIndex = Value.portraitZIndex
+		}, { [i] = Value.renderComponent() })
 	end
 	return {
 		Panel = RoactModule.createElement("Frame", {
@@ -69,14 +72,14 @@ function DetailsPageBody.renderSinglePanel(p1)
 			Position = UDim2.fromScale(0.5, 0),
 			Size = UDim2.fromScale(1, 0),
 			AutomaticSize = Enum.AutomaticSize.Y
-		}, config)
+		}, Data)
 	}
 end
 
 function DetailsPageBody.renderDualPanel(p2)
 	-- upvalues: RoactModule (copy), ContentPositionModule (copy)
 	local Offset: number = if p2.state.containerWidth < 1920 then 48 else 96
-	local config = {
+	local Data = {
 		Layout = RoactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			FillDirection = Enum.FillDirection.Vertical,
@@ -85,7 +88,7 @@ function DetailsPageBody.renderDualPanel(p2)
 			Padding = UDim.new(0, 24)
 		})
 	}
-	local config1 = {
+	local Data1 = {
 		Layout = RoactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			FillDirection = Enum.FillDirection.Vertical,
@@ -95,13 +98,13 @@ function DetailsPageBody.renderDualPanel(p2)
 		})
 	}
 	
-	for i, value in pairs(p2.props.componentList) do
-		(if value.landscapePosition == ContentPositionModule.Right then config1 else config)[i .. "Container"] = RoactModule.createElement("Frame", {
+	for i, Value in pairs(p2.props.componentList) do
+		(if Value.landscapePosition == ContentPositionModule.Right then Data1 else Data)[i .. "Container"] = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
-			LayoutOrder = value.landscapeLayoutOrder
-		}, { [i] = value.renderComponent() })
+			LayoutOrder = Value.landscapeLayoutOrder
+		}, { [i] = Value.renderComponent() })
 	end
 	return {
 		Layout = RoactModule.createElement("UIListLayout", {
@@ -117,21 +120,27 @@ function DetailsPageBody.renderDualPanel(p2)
 			LayoutOrder = 1,
 			Size = UDim2.new(0.5, -Offset / 2, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y
-		}, config),
+		}, Data),
 		RightPanel = RoactModule.createElement("Frame", {
 			ClipsDescendants = false,
 			BackgroundTransparency = 1,
 			LayoutOrder = 2,
 			Size = UDim2.new(0.5, -Offset / 2, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y
-		}, config1)
+		}, Data1)
 	}
 end
 
 function DetailsPageBody.renderBodyContent(p3)
 	local DualPanelBreakpoint = p3.props.dualPanelBreakpoint or 1280
 	
-	return if p3.state.containerWidth and p3.props.componentList then if p3.state.containerWidth < DualPanelBreakpoint then p3:renderSinglePanel() else p3:renderDualPanel() else {}
+	if not p3.state.containerWidth or not p3.props.componentList then
+		return {}
+	elseif p3.state.containerWidth < DualPanelBreakpoint then
+		return p3:renderSinglePanel()
+	else
+		return p3:renderDualPanel()
+	end
 end
 
 function DetailsPageBody.render(p3)

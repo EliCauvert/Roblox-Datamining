@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiCoreSystem").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script:FindFirstAncestor("SduiCoreSystem").Parent
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
 local GetInputModeStoreFunction = ResponsiveModule.GetInputModeStore

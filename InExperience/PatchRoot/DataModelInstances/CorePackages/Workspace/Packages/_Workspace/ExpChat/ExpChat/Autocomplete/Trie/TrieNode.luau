@@ -1,15 +1,18 @@
-﻿local TrieNodeModule = {}
-TrieNodeModule.__index = TrieNodeModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
 
-function TrieNodeModule.new(Data)
-	-- upvalues: TrieNodeModule (copy)
-	local t = {}
-	setmetatable(t, TrieNodeModule)
-	t.children = {}
-	t.isEndOfWord = false
-	t.data = Data
+local Module = {}
+Module.__index = Module
+
+function Module.new(Data)
+	-- upvalues: Module (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T.children = {}
+	T.isEndOfWord = false
+	T.data = Data
 	
-	return t
+	return T
 end
 
-return TrieNodeModule
+return Module

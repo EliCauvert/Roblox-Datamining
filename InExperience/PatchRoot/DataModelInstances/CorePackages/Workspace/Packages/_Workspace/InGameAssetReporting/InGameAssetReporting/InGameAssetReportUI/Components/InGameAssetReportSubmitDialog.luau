@@ -1,11 +1,15 @@
-﻿local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
 local Parent = InGameAssetReporting.Parent
+local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local View = require(Parent.Foundation).View
 local DsaIllegalContentReportingModule = require(Parent.DsaIllegalContentReporting)
 local IsShowUKOSAIllegalContentReportingLinkFunction = DsaIllegalContentReportingModule.isShowUKOSAIllegalContentReportingLink
 local OSAReportLink = DsaIllegalContentReportingModule.OSAReportLink
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local DefaultDualDropdownDialogModule = require(Parent.GenericAbuseReporting.DefaultDualDropdownDialog)
 local DefaultDualDropdownDialogV2Module = require(Parent.GenericAbuseReporting.DefaultDualDropdownDialogV2)
 local ConstantsModule = require(InGameAssetReporting.InGameAssetReportUI.Resources.Constants)
@@ -62,6 +66,119 @@ return function(p1)
 			end
 		end, { SurfaceAvatar })
 		local UseMemoResult = ReactModule.useMemo(function()
+			-- upvalues: FFlagDropUnroutableMultiReportOptions (upval), UseLocalizationResult (ref)
+			return if FFlagDropUnroutableMultiReportOptions then {
+				{
+					value = "bullying",
+					label = UseLocalizationResult.problemBullying,
+					description = UseLocalizationResult.problemBullyingDesc
+				},
+				{
+					value = "dating",
+					label = UseLocalizationResult.problemDating,
+					description = UseLocalizationResult.problemDatingDesc
+				},
+				{
+					value = "hate",
+					label = UseLocalizationResult.problemHate,
+					description = UseLocalizationResult.problemHateDesc
+				},
+				{
+					value = "offsite links",
+					label = UseLocalizationResult.problemLinks,
+					description = UseLocalizationResult.problemLinksDesc
+				},
+				{
+					value = "personal question",
+					label = UseLocalizationResult.problemPersonal,
+					description = UseLocalizationResult.problemPersonalDesc
+				},
+				{
+					value = "swearing",
+					label = UseLocalizationResult.problemSwearing,
+					description = UseLocalizationResult.problemSwearingDesc
+				},
+				{
+					value = "violence",
+					label = UseLocalizationResult.problemViolence,
+					description = UseLocalizationResult.problemViolenceDesc
+				},
+				{
+					value = "ip infringement",
+					label = UseLocalizationResult.problemIPInfringement,
+					description = UseLocalizationResult.problemIPInfringementDesc
+				}
+			} else {
+				{
+					value = "bullying",
+					label = UseLocalizationResult.problemBullying,
+					description = UseLocalizationResult.problemBullyingDesc
+				},
+				{
+					value = "exploiting",
+					label = UseLocalizationResult.problemCheating,
+					description = UseLocalizationResult.problemCheatingDesc
+				},
+				{
+					value = "dating",
+					label = UseLocalizationResult.problemDating,
+					description = UseLocalizationResult.problemDatingDesc
+				},
+				{
+					value = "hate",
+					label = UseLocalizationResult.problemHate,
+					description = UseLocalizationResult.problemHateDesc
+				},
+				{
+					value = "offsite links",
+					label = UseLocalizationResult.problemLinks,
+					description = UseLocalizationResult.problemLinksDesc
+				},
+				{
+					value = "personal question",
+					label = UseLocalizationResult.problemPersonal,
+					description = UseLocalizationResult.problemPersonalDesc
+				},
+				{
+					value = "scamming",
+					label = UseLocalizationResult.problemScamming,
+					description = UseLocalizationResult.problemScammingDesc
+				},
+				{
+					value = "swearing",
+					label = UseLocalizationResult.problemSwearing,
+					description = UseLocalizationResult.problemSwearingDesc
+				},
+				{
+					value = "violence",
+					label = UseLocalizationResult.problemViolence,
+					description = UseLocalizationResult.problemViolenceDesc
+				},
+				{
+					value = "ip infringement",
+					label = UseLocalizationResult.problemIPInfringement,
+					description = UseLocalizationResult.problemIPInfringementDesc
+				}
+			}
+		end, {
+			UseLocalizationResult.problemBullying,
+			UseLocalizationResult.problemBullyingDesc,
+			UseLocalizationResult.problemCheating,
+			UseLocalizationResult.problemCheatingDesc, UseLocalizationResult.problemDating,
+			UseLocalizationResult.problemDatingDesc, UseLocalizationResult.problemHate,
+			UseLocalizationResult.problemHateDesc, UseLocalizationResult.problemLinks,
+			UseLocalizationResult.problemLinksDesc, UseLocalizationResult.problemPersonal,
+			UseLocalizationResult.problemPersonalDesc,
+			UseLocalizationResult.problemScamming,
+			UseLocalizationResult.problemScammingDesc,
+			UseLocalizationResult.problemSwearing,
+			UseLocalizationResult.problemSwearingDesc,
+			UseLocalizationResult.problemViolence,
+			UseLocalizationResult.problemViolenceDesc,
+			UseLocalizationResult.problemIPInfringement,
+			UseLocalizationResult.problemIPInfringementDesc
+		})
+		local UseMemoResult1 = ReactModule.useMemo(function()
 			-- upvalues: FFlagDropUnroutableMultiReportOptions (upval), UseLocalizationResult (ref)
 			return if FFlagDropUnroutableMultiReportOptions then {
 				{
@@ -127,128 +244,16 @@ return function(p1)
 		
 		return ReactModule.createElement(DefaultDualDropdownDialogV2Module, {
 			title = UseLocalizationResult.title,
-			problems = ReactModule.useMemo(function()
-				-- upvalues: FFlagDropUnroutableMultiReportOptions (upval), UseLocalizationResult (ref)
-				return if FFlagDropUnroutableMultiReportOptions then {
-					{
-						value = "bullying",
-						label = UseLocalizationResult.problemBullying,
-						description = UseLocalizationResult.problemBullyingDesc
-					},
-					{
-						value = "dating",
-						label = UseLocalizationResult.problemDating,
-						description = UseLocalizationResult.problemDatingDesc
-					},
-					{
-						value = "hate",
-						label = UseLocalizationResult.problemHate,
-						description = UseLocalizationResult.problemHateDesc
-					},
-					{
-						value = "offsite links",
-						label = UseLocalizationResult.problemLinks,
-						description = UseLocalizationResult.problemLinksDesc
-					},
-					{
-						value = "personal question",
-						label = UseLocalizationResult.problemPersonal,
-						description = UseLocalizationResult.problemPersonalDesc
-					},
-					{
-						value = "swearing",
-						label = UseLocalizationResult.problemSwearing,
-						description = UseLocalizationResult.problemSwearingDesc
-					},
-					{
-						value = "violence",
-						label = UseLocalizationResult.problemViolence,
-						description = UseLocalizationResult.problemViolenceDesc
-					},
-					{
-						value = "ip infringement",
-						label = UseLocalizationResult.problemIPInfringement,
-						description = UseLocalizationResult.problemIPInfringementDesc
-					}
-				} else {
-					{
-						value = "bullying",
-						label = UseLocalizationResult.problemBullying,
-						description = UseLocalizationResult.problemBullyingDesc
-					},
-					{
-						value = "exploiting",
-						label = UseLocalizationResult.problemCheating,
-						description = UseLocalizationResult.problemCheatingDesc
-					},
-					{
-						value = "dating",
-						label = UseLocalizationResult.problemDating,
-						description = UseLocalizationResult.problemDatingDesc
-					},
-					{
-						value = "hate",
-						label = UseLocalizationResult.problemHate,
-						description = UseLocalizationResult.problemHateDesc
-					},
-					{
-						value = "offsite links",
-						label = UseLocalizationResult.problemLinks,
-						description = UseLocalizationResult.problemLinksDesc
-					},
-					{
-						value = "personal question",
-						label = UseLocalizationResult.problemPersonal,
-						description = UseLocalizationResult.problemPersonalDesc
-					},
-					{
-						value = "scamming",
-						label = UseLocalizationResult.problemScamming,
-						description = UseLocalizationResult.problemScammingDesc
-					},
-					{
-						value = "swearing",
-						label = UseLocalizationResult.problemSwearing,
-						description = UseLocalizationResult.problemSwearingDesc
-					},
-					{
-						value = "violence",
-						label = UseLocalizationResult.problemViolence,
-						description = UseLocalizationResult.problemViolenceDesc
-					},
-					{
-						value = "ip infringement",
-						label = UseLocalizationResult.problemIPInfringement,
-						description = UseLocalizationResult.problemIPInfringementDesc
-					}
-				}
-			end, {
-				UseLocalizationResult.problemBullying,
-				UseLocalizationResult.problemBullyingDesc,
-				UseLocalizationResult.problemCheating,
-				UseLocalizationResult.problemCheatingDesc, UseLocalizationResult.problemDating,
-				UseLocalizationResult.problemDatingDesc, UseLocalizationResult.problemHate,
-				UseLocalizationResult.problemHateDesc, UseLocalizationResult.problemLinks,
-				UseLocalizationResult.problemLinksDesc, UseLocalizationResult.problemPersonal,
-				UseLocalizationResult.problemPersonalDesc,
-				UseLocalizationResult.problemScamming,
-				UseLocalizationResult.problemScammingDesc,
-				UseLocalizationResult.problemSwearing,
-				UseLocalizationResult.problemSwearingDesc,
-				UseLocalizationResult.problemViolence,
-				UseLocalizationResult.problemViolenceDesc,
-				UseLocalizationResult.problemIPInfringement,
-				UseLocalizationResult.problemIPInfringementDesc
-			}),
-			surfaces = UseMemoResult,
+			problems = UseMemoResult,
+			surfaces = UseMemoResult1,
 			preselected = ReactModule.useMemo(function()
-				-- upvalues: PreselectedSurfaceValueModule (copy), UseMemoResult (copy)
+				-- upvalues: PreselectedSurfaceValueModule (copy), UseMemoResult1 (copy)
 				local Surface = nil
 				
-				if PreselectedSurfaceValueModule ~= nil and UseMemoResult ~= nil then
+				if PreselectedSurfaceValueModule ~= nil and UseMemoResult1 ~= nil then
 					local UseMemoResultEntry = nil
-					for i = 1, #UseMemoResult do
-						UseMemoResultEntry = UseMemoResult[i]
+					for i = 1, #UseMemoResult1 do
+						UseMemoResultEntry = UseMemoResult1[i]
 						
 						if not UseMemoResultEntry or UseMemoResultEntry.value ~= PreselectedSurfaceValueModule then
 							continue
@@ -258,7 +263,7 @@ return function(p1)
 					end
 				end
 				return { surface = Surface }
-			end, { PreselectedSurfaceValueModule, UseMemoResult }),
+			end, { PreselectedSurfaceValueModule, UseMemoResult1 }),
 			onClose = p1.onBack,
 			onSubmit = p1.onSubmit
 		})
@@ -288,7 +293,11 @@ return function(p1)
 				onCloseProps = { hasPreviousSteps = false, onAbandon = p1.onBack },
 				footerContent = function()
 					-- upvalues: IsShowUKOSAIllegalContentReportingLinkFunction (upval), ReactModule (upval), View (upval), OSAReportLink (upval)
-					return if IsShowUKOSAIllegalContentReportingLinkFunction() then ReactModule.createElement(View, { tag = "size-full-0 auto-y" }, { OSALink = ReactModule.createElement(OSAReportLink) }) else nil
+					if IsShowUKOSAIllegalContentReportingLinkFunction() then
+						return ReactModule.createElement(View, { tag = "size-full-0 auto-y" }, { OSALink = ReactModule.createElement(OSAReportLink) })
+					else
+						return nil
+					end
 				end,
 				reportProblems = if FFlagDropUnroutableMultiReportOptions then {
 					{

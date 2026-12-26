@@ -1,13 +1,17 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script.Parent.Parent
 local NotificationModalsManagerModule = require(Parent.NotificationModalsManager)
 local NotificationsUpsellModalModule = require(script.Parent.Components.NotificationsUpsellModal)
 local GetGameNameAndDescriptionFunction = require(Parent.GameDetailRodux).GetGameNameAndDescription
+local FFlagLuaAppDefaultHttpRetry = require(Parent.SharedFlags).FFlagLuaAppDefaultHttpRetry
 local SendEventDeferredFunction = require(Parent.NotificationsCommon).sendEventDeferred
 local ModalEventConstantsModule = require(script.Parent.Analytics.ModalEventConstants)
 local HttpRequestModule = require(Parent.HttpRequest)
 local ConfigResult = HttpRequestModule.config({
 	requestFunction = HttpRequestModule.requestFunctions.HttpRbxApi,
-	maxRetryCount = if require(Parent.SharedFlags).FFlagLuaAppDefaultHttpRetry then game:DefineFastInt("SetupNotificationsUpsellHttpRetryCount", 4) else nil
+	maxRetryCount = if FFlagLuaAppDefaultHttpRetry then game:DefineFastInt("SetupNotificationsUpsellHttpRetryCount", 4) else nil
 })
 local NotificationsUpsellDisableBackgroundDismiss = game:DefineFastFlag("NotificationsUpsellDisableBackgroundDismiss", false)
 
@@ -27,11 +31,11 @@ local function openModal(ExperienceId)
 		NotificationModalsManagerModule.CloseModal("UENUpsell")
 	end
 	
-	local v1 = false
-	local v2 = nil
+	local Enabled = false
+	local v1 = nil
 	
 	if ExperienceId ~= "0" and ExperienceId ~= "" then
-		v1, v11 = GetGameNameAndDescriptionFunction(ConfigResult, ExperienceId):andThen(function(Result)
+		Enabled, v12 = GetGameNameAndDescriptionFunction(ConfigResult, ExperienceId):andThen(function(Result)
 			return Result and Result.Name
 		end, function()
 			return nil
@@ -46,7 +50,7 @@ local function openModal(ExperienceId)
 		Props = {
 			CloseModal = CloseModal,
 			ExperienceId = ExperienceId,
-			ExperienceName = if v1 then v2 else nil
+			ExperienceName = if Enabled then v1 else nil
 		},
 		DisableBackgroundDismiss = if NotificationsUpsellDisableBackgroundDismiss then true else nil
 	})

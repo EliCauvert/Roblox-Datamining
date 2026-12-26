@@ -1,4 +1,7 @@
-﻿local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
 local Parent = AvatarExperienceControlBar.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -8,62 +11,62 @@ local _ = require(AvatarExperienceControlBar.ControlBarTypes)
 local IconTextButtonModule = require(AvatarExperienceControlBar.Components.Buttons.IconTextButton)
 local ColorTextButtonModule = require(AvatarExperienceControlBar.Components.Buttons.ColorTextButton)
 local AXDisableControlBarMenuAnimation = game:DefineFastFlag("AXDisableControlBarMenuAnimation", false)
-local config = { dampingRatio = 1, frequency = 5 }
+local Config = { dampingRatio = 1, frequency = 5 }
 
 return function(Frame: Frame)
-	-- upvalues: UseSemanticTokensModule (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), IconTextButtonModule (copy), ColorTextButtonModule (copy), FoundationModule (copy), AXDisableControlBarMenuAnimation (copy)
+	-- upvalues: UseSemanticTokensModule (copy), ReactModule (copy), ReactOtterModule (copy), Config (copy), IconTextButtonModule (copy), ColorTextButtonModule (copy), FoundationModule (copy), AXDisableControlBarMenuAnimation (copy)
 	local UseSemanticTokensModuleResult = UseSemanticTokensModule()
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
-	local v1 = #Frame.items > 0
+	local Enabled = #Frame.items > 0
 	local UseRefResult = ReactModule.useRef(nil)
 	local Radius = Frame.radius or UseSemanticTokensModuleResult.defaultIconTextMenuRadius
 	local UseResult = ReactModule.useCallback(function(Frame)
-		-- upvalues: UseBindingResult2 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), v1 (copy), config (upval)
+		-- upvalues: UseBindingResult2 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Enabled (copy), Config (upval)
 		local AbsoluteSize = Frame.AbsoluteSize
 		UseBindingResult2(AbsoluteSize.X)
-		UseAnimatedBindingResult2(ReactOtterModule.spring(if v1 then AbsoluteSize.Y else 0, config))
-	end, { v1 })
+		UseAnimatedBindingResult2(ReactOtterModule.spring(if Enabled then AbsoluteSize.Y else 0, Config))
+	end, { Enabled })
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Frame (copy), ReactModule (upval), IconTextButtonModule (upval), ColorTextButtonModule (upval)
 		local Elements = {}
 		
-		for LayoutOrder, item in Frame.items do
-			if item.type == "icon" then
-				Elements[`IconTextMenuItem-{item.id}`] = ReactModule.createElement(IconTextButtonModule, {
-					icon = item.icon,
-					text = item.text,
-					iconSize = item.iconSize,
-					disabled = item.disabled,
+		for LayoutOrder, Item in Frame.items do
+			if Item.type == "icon" then
+				Elements[`IconTextMenuItem-{Item.id}`] = ReactModule.createElement(IconTextButtonModule, {
+					icon = Item.icon,
+					text = Item.text,
+					iconSize = Item.iconSize,
+					disabled = Item.disabled,
 					onActivated = function()
-						-- upvalues: Frame (upval), item (copy)
+						-- upvalues: Frame (upval), Item (copy)
 						if Frame.onItemActivated then
-							Frame.onItemActivated(item.id)
+							Frame.onItemActivated(Item.id)
 						end
-						if item.onActivated then
-							item.onActivated()
+						if Item.onActivated then
+							Item.onActivated()
 						end
 					end,
-					Visible = item.visible,
+					Visible = Item.visible,
 					LayoutOrder = LayoutOrder
 				})
-			elseif item.type == "color" then
-				Elements[`IconTextMenuItem-{item.id}`] = ReactModule.createElement(ColorTextButtonModule, {
-					colors = item.colors,
-					colorSize = item.colorSize,
-					size = item.size,
-					text = item.text,
-					disabled = item.disabled,
+			elseif Item.type == "color" then
+				Elements[`IconTextMenuItem-{Item.id}`] = ReactModule.createElement(ColorTextButtonModule, {
+					colors = Item.colors,
+					colorSize = Item.colorSize,
+					size = Item.size,
+					text = Item.text,
+					disabled = Item.disabled,
 					onActivated = function()
-						-- upvalues: Frame (upval), item (copy)
+						-- upvalues: Frame (upval), Item (copy)
 						if Frame.onItemActivated then
-							Frame.onItemActivated(item.id)
+							Frame.onItemActivated(Item.id)
 						end
-						if item.onActivated then
-							item.onActivated()
+						if Item.onActivated then
+							Item.onActivated()
 						end
 					end,
-					Visible = item.visible,
+					Visible = Item.visible,
 					LayoutOrder = LayoutOrder
 				})
 			end

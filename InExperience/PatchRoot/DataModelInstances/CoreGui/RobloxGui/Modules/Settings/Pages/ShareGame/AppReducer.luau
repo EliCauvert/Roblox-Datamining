@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ShareGame = game:GetService("CoreGui").RobloxGui.Modules.Settings.Pages.ShareGame
 local ReducerDependencies = require(CorePackages.Workspace.Packages.NotificationsCommon).ReducerDependencies
 local PlaceInfosReducerFunction = require(CorePackages.Workspace.Packages.PlaceInfoRodux).Reducers.PlaceInfosReducer
@@ -18,20 +21,20 @@ local InstallReducerResult1 = ShareLinksRodux.installReducer()
 
 return function(p1, p2)
 	-- upvalues: ConversationsSearchModule (copy), DeviceInfoModule (copy), InvitesModule (copy), PageModule (copy), PlaceInfosReducerFunction (copy), ToastsModule (copy), UserReducerFunction (copy), FriendsFunction (copy), FFlagRemoveUnusedFriendCountRoduxSlice (copy), FriendCountFunction (copy), InstallReducerResult1 (copy), GameInfoModule (copy), InstallReducerResult (copy)
-	local P0 = p1 or {}
+	local p3 = p1 or {}
 	
 	return {
-		ConversationsSearch = ConversationsSearchModule(P0.ConversationsSearch, p2),
-		DeviceInfo = DeviceInfoModule(P0.DeviceInfo, p2),
-		Invites = InvitesModule(P0.Invites, p2),
-		Page = PageModule(P0.Page, p2),
-		PlaceInfos = PlaceInfosReducerFunction(P0.PlaceInfos, p2),
-		Toasts = ToastsModule(P0.Toasts, p2),
-		Users = UserReducerFunction(P0.Users, p2),
-		Friends = FriendsFunction(P0.Friends, p2),
-		FriendCount = if FFlagRemoveUnusedFriendCountRoduxSlice then nil else FriendCountFunction(P0.FriendCount, p2),
-		ShareLinks = InstallReducerResult1(P0.ShareLinks, p2),
-		GameInfo = GameInfoModule(P0.GameInfo, p2),
-		NetworkStatus = InstallReducerResult(P0.NetworkStatus, p2)
+		ConversationsSearch = ConversationsSearchModule(p3.ConversationsSearch, p2),
+		DeviceInfo = DeviceInfoModule(p3.DeviceInfo, p2),
+		Invites = InvitesModule(p3.Invites, p2),
+		Page = PageModule(p3.Page, p2),
+		PlaceInfos = PlaceInfosReducerFunction(p3.PlaceInfos, p2),
+		Toasts = ToastsModule(p3.Toasts, p2),
+		Users = UserReducerFunction(p3.Users, p2),
+		Friends = FriendsFunction(p3.Friends, p2),
+		FriendCount = if FFlagRemoveUnusedFriendCountRoduxSlice then nil else FriendCountFunction(p3.FriendCount, p2),
+		ShareLinks = InstallReducerResult1(p3.ShareLinks, p2),
+		GameInfo = GameInfoModule(p3.GameInfo, p2),
+		NetworkStatus = InstallReducerResult(p3.NetworkStatus, p2)
 	}
 end

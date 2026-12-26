@@ -1,11 +1,14 @@
-﻿local function splitStringWithMarks(p1, List)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local function splitStringWithMarks(p1, List)
 	if type(p1) ~= "string" or type(List) ~= "table" then
 		return p1, ""
 	end
 	local FindResult = nil
 	local FindResult2 = nil
-	for _, value in ipairs(List) do
-		FindResult, FindResult2 = p1.find(p1, value, nil, true)
+	for _, Value in ipairs(List) do
+		FindResult, FindResult2 = p1.find(p1, Value, nil, true)
 		
 		if FindResult ~= nil then
 			return p1.sub(p1, 1, FindResult - 1), (p1.sub(p1, FindResult2 + 1))
@@ -14,20 +17,24 @@
 	return p1, ""
 end
 
-local function _(Text: string): string
-	return if type(Text) == "string" then string.match(Text, "([^.]*)$") else ""
+local function findFileNameFromPath(Text: string): string
+	if type(Text) == "string" then
+		return string.match(Text, "([^.]*)$")
+	else
+		return ""
+	end
 end
 
 return function(Text2: string, Count: number)
 	-- upvalues: splitStringWithMarks (copy)
 	local List = {}
-	local t = {}
+	local T = {}
 	
 	if not Count then
 		Count = 0
 	end
 	if type(Text2) ~= "string" then
-		return List, t
+		return List, T
 	end
 	for i in Text2:gmatch("[^\r\n]+") do
 		local Text1, SplitStringWithMarksResult2 = splitStringWithMarks(i, { ", line ", ", Line ", ":" })
@@ -50,12 +57,12 @@ return function(Text2: string, Count: number)
 			if FoundAt3 ~= nil then
 				Text1 = FoundAt3
 			end
-			local Entry = t[Text1]
+			local Entry = T[Text1]
 			
 			if Entry == nil then
 				Count += 1
 				Entry = Count
-				t[Text1] = Entry
+				T[Text1] = Entry
 			end
 			if SplitStringWithMarksResult2_1 == "" then
 				SplitStringWithMarksResult2_1 = if type(Text1) == "string" then string.match(Text1, "([^.]*)$") else ""
@@ -67,10 +74,10 @@ return function(Text2: string, Count: number)
 			})
 		end
 	end
-	local t1 = {}
+	local T1 = {}
 	
-	for Path, value in pairs(t) do
-		t1[tostring(value)] = { path = Path }
+	for Path, Value in pairs(T) do
+		T1[tostring(Value)] = { path = Path }
 	end
-	return List, t1, Count
+	return List, T1, Count
 end

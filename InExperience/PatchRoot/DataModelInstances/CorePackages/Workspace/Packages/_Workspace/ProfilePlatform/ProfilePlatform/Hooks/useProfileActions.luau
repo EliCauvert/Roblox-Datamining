@@ -1,14 +1,19 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.2ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local RoactUtilsModule = require(Parent.RoactUtils)
+local NavigationModule = require(Parent.Navigation)
+local SocialExperienceJoinModule = require(Parent.SocialExperienceJoin)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagEnableFriendsWidgetDeepLink = SharedFlagsModule.FFlagEnableFriendsWidgetDeepLink
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
-local UseNavigationFunction = require(Parent.Navigation).useNavigation
+local UseNavigationFunction = NavigationModule.useNavigation
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local UseJoinUserInExperienceFunction = require(Parent.SocialExperienceJoin).useJoinUserInExperience
+local UseJoinUserInExperienceFunction = SocialExperienceJoinModule.useJoinUserInExperience
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local ProfileShareLinksModule = require(Parent.ProfileShareLinks)
 local Contexts = require(Parent.SocialLuaAnalytics).Analytics.Enums.Contexts
@@ -23,8 +28,8 @@ local UseProfileShareLinkFunction = ProfileShareLinksModule.Hooks.useProfileShar
 local UseShortUrlFunction = ProfileShareLinksModule.Hooks.useShortUrl
 local UseGetOrGenerateLinkUrlFunction = ProfileShareLinksModule.Hooks.useGetOrGenerateLinkUrl
 local UseEffectOnceFunction = RoactUtilsModule.Hooks.useEffectOnce
-local FFlagFriendsCallingClientGateDEV = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
-local UseIsCallButtonDisabledModule = if FFlagFriendsCallingClientGateDEV then require(Parent.FriendsCalling.useIsCallButtonDisabled) else nil
+local FFlagFriendsCallingClientGateDev = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
+local UseIsCallButtonDisabledModule = if FFlagFriendsCallingClientGateDev then require(Parent.FriendsCalling.useIsCallButtonDisabled) else nil
 local FFlagProfilePlatformAddTC = SharedFlagsModule.FFlagProfilePlatformAddTC
 local FFlagEnablePlatformProfileContextualMenuOption = require(Parent.SharedFlags).FFlagEnablePlatformProfileContextualMenuOption
 local FFlagProfilePlatformNewProfileHeader = SharedFlagsModule.FFlagProfilePlatformNewProfileHeader
@@ -43,10 +48,10 @@ local ProfileActionsModule = require(ProfilePlatform.Components.CTARow.ProfileAc
 local _ = require(Parent.GenericAbuseReporting.AbuseVector)
 local FFlagProfilePlatformEnableUserFollowModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableUserFollow)
 local Text = tostring(DateTime.now().UnixTimestampMillis)
-local config = { skipFetch = true }
+local Flags = { skipFetch = true }
 
 return function(ButtonSurface)
-	-- upvalues: UseLocalUserIdFunction (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), UseShortUrlFunction (copy), UseGetOrGenerateLinkUrlFunction (copy), UseEffectOnceFunction (copy), ReactModule (copy), Text (copy), TextKeysModule (copy), UseLocalizationFunction (copy), EnumsModule (copy), FFlagProfilePlatformAddTC (copy), FFlagProfilePlatformEnableEditAppearanceMenuModule (copy), FFlagProfilePlatformEditBackgroundMenuItemModule (copy), FFlagProfilePlatformEnableEditLookModule (copy), FFlagJoinabilityCTAContextCopy (copy), FFlagJoinabilityCTARefactor (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagEnablePlatformProfileContextualMenuOption (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), FFlagProfilePlatformEnableUserFollowModule (copy), UseGetPresenceByUserIdFunction (copy), config (copy), UseAboutSectionsModule (copy), FFlagProfileAboutDetailsUseSheet (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), UseActionsComponentRequestModule (copy), FFlagHideLeaveFromOpenCommunityOwnerModule (copy), UseProfileJsonModule (copy), ViewerOwnsOpenCommunityModule (copy), FFlagEnableFriendsWidgetDeepLink (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonDisabledModule (copy), UseJoinUserInExperienceFunction (copy), UseProfileShareLinkFunction (copy), Contexts (copy), ProfileActionsModule (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), UseShortUrlFunction (copy), UseGetOrGenerateLinkUrlFunction (copy), UseEffectOnceFunction (copy), ReactModule (copy), Text (copy), TextKeysModule (copy), UseLocalizationFunction (copy), EnumsModule (copy), FFlagProfilePlatformAddTC (copy), FFlagProfilePlatformEnableEditAppearanceMenuModule (copy), FFlagProfilePlatformEditBackgroundMenuItemModule (copy), FFlagProfilePlatformEnableEditLookModule (copy), FFlagJoinabilityCTAContextCopy (copy), FFlagJoinabilityCTARefactor (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagEnablePlatformProfileContextualMenuOption (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), FFlagProfilePlatformEnableUserFollowModule (copy), UseGetPresenceByUserIdFunction (copy), Flags (copy), UseAboutSectionsModule (copy), FFlagProfileAboutDetailsUseSheet (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), UseActionsComponentRequestModule (copy), FFlagHideLeaveFromOpenCommunityOwnerModule (copy), UseProfileJsonModule (copy), ViewerOwnsOpenCommunityModule (copy), FFlagEnableFriendsWidgetDeepLink (copy), FFlagFriendsCallingClientGateDev (copy), UseIsCallButtonDisabledModule (copy), UseJoinUserInExperienceFunction (copy), UseProfileShareLinkFunction (copy), Contexts (copy), ProfileActionsModule (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
@@ -138,7 +143,7 @@ return function(ButtonSurface)
 	})
 	local ProfileId = UseProfileWrapperContextModuleResult.profileId
 	local ProfileType = UseProfileWrapperContextModuleResult.profileType
-	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(ProfileId, config)
+	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(ProfileId, Flags)
 	local AboutSections = nil
 	local ProfileName = nil
 	
@@ -151,7 +156,7 @@ return function(ButtonSurface)
 	local UseProfileJsonModuleResult = if FFlagHideLeaveFromOpenCommunityOwnerModule then UseProfileJsonModule() else nil
 	local ViewerOwnsOpenCommunityModuleResult = if FFlagHideLeaveFromOpenCommunityOwnerModule and ProfileType == EnumsModule.ProfileTypes.Community then ViewerOwnsOpenCommunityModule(UseProfileJsonModuleResult, UseLocalUserIdResult) else false
 	local IsSourceMatch: boolean = FFlagEnableFriendsWidgetDeepLink and UseProfileWrapperContextModuleResult.sourceInfo.source == EnumsModule.Sources.FriendsWidget
-	local UseIsCallButtonDisabledModuleResult = if FFlagFriendsCallingClientGateDEV then UseIsCallButtonDisabledModule() else false
+	local UseIsCallButtonDisabledModuleResult = if FFlagFriendsCallingClientGateDev then UseIsCallButtonDisabledModule() else false
 	local UseJoinUserInExperienceResult = UseJoinUserInExperienceFunction(ProfileId, {
 		isHomePageCarousel = UseProfileWrapperContextModuleResult.sourceInfo.source == EnumsModule.Sources.HomepageFriendsCarousel,
 		homepageCarouselAbsolutePosition = UseProfileWrapperContextModuleResult.sourceInfo.homepageCarouselAbsolutePosition,
@@ -165,7 +170,7 @@ return function(ButtonSurface)
 	local EditEmotes = if FFlagProfilePlatformEnableEditAppearanceMenuModule then UseProfileWrapperContextModuleResult.navigateTo.editEmotes else nil
 	local SwitchAvatar = if FFlagProfilePlatformEnableEditAppearanceMenuModule then UseProfileWrapperContextModuleResult.navigateTo.switchAvatar else nil
 	local EditAvatar = UseProfileWrapperContextModuleResult.navigateTo.editAvatar
-	local config1 = {
+	local Data = {
 		localized = UseLocalizationResult,
 		analytics = UseProfileAnalyticsContextModuleResult,
 		buttonSurface = ButtonSurface,
@@ -183,21 +188,21 @@ return function(ButtonSurface)
 		aboutProfileName = if FFlagProfileAboutDetailsUseSheet then ProfileName else nil,
 		actionsComponentRequest = if FFlagProfilePlatformRefreshActionsRespectPoliciesModule then UseActionsComponentRequestModuleResult else nil,
 		viewerOwnsOpenCommunity = ViewerOwnsOpenCommunityModuleResult,
-		isCallButtonDisabled = if FFlagFriendsCallingClientGateDEV then UseIsCallButtonDisabledModuleResult else nil
+		isCallButtonDisabled = if FFlagFriendsCallingClientGateDev then UseIsCallButtonDisabledModuleResult else nil
 	}
 	
 	return (ReactModule.useMemo(function()
-		-- upvalues: ProfileActionsModule (upval), config1 (copy)
-		local t = {}
+		-- upvalues: ProfileActionsModule (upval), Data (copy)
+		local T = {}
 		
-		for i, value in ProfileActionsModule do
-			local v1 = value(config1)
+		for i, Value in ProfileActionsModule do
+			local v1 = Value(Data)
 			
 			if v1 ~= nil then
-				t[i] = v1
+				T[i] = v1
 			end
 		end
-		return t
+		return T
 	end, {
 		UseDispatchResult, ProfileId, UseProfileWrapperContextModuleResult,
 		if FFlagProfilePlatformEnableCurrencyTransfer then NavigateToTransfer else nil,
@@ -211,7 +216,7 @@ return function(ButtonSurface)
 		EditAvatar,
 		if FFlagProfilePlatformEnableEditAppearanceMenuModule then EditEmotes else nil,
 		if FFlagProfilePlatformEnableEditAppearanceMenuModule then SwitchAvatar else nil,
-		UseMemoResult, UseJoinUserInExperienceResult.isInExperience, config1,
+		UseMemoResult, UseJoinUserInExperienceResult.isInExperience, Data,
 		if FFlagProfilePlatformRefreshActionsRespectPoliciesModule then UseActionsComponentRequestModuleResult else nil,
 		ViewerOwnsOpenCommunityModuleResult
 	}))

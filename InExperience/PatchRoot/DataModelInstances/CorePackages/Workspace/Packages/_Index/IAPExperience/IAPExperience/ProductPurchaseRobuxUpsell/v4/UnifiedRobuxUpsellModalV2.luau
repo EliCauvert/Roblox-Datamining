@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 18.7ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local SharedFlagsModule = require(Parent1.SharedFlags)
@@ -51,13 +54,13 @@ local function UpsellProductDetailsLegacyImpl(p1, p2)
 	-- upvalues: BadgeTypeModule (copy), ReactModule (copy), View (copy), Text (copy), FormatNumberModule (copy), LocalizationService (copy), YellowBadgeModule (copy)
 	local Popular = if p1.badgeType == BadgeTypeModule.Popular then p2.Popular elseif p1.badgeType == BadgeTypeModule.LastPurchased then p2.LastPurchased else nil
 	local FireFill = if p1.badgeType == BadgeTypeModule.Popular then "icons/menu/fire_fill" else nil
-	local v1 = "size-full-1400 radius-medium padding-x-large row"
+	local Str = "size-full-1400 radius-medium padding-x-large row"
 	local AutoXyTextTitleSmallContentMutedTextAlignXLeft: string = if p1.isCompact then "auto-xy text-title-small content-muted text-align-x-left" else "auto-xy text-title-large content-muted text-align-x-left"
 	
 	return ReactModule.createElement(View, {
 		LayoutOrder = p1.layoutOrder,
 		onActivated = p1.onSelected,
-		tag = if p1.selected then v1 .. " bg-surface-200 stroke-system-contrast stroke-thick" else v1 .. " bg-surface-300 stroke-emphasis stroke-standard",
+		tag = if p1.selected then Str .. " bg-surface-200 stroke-system-contrast stroke-thick" else Str .. " bg-surface-300 stroke-emphasis stroke-standard",
 		Size = if p1.isCompact then UDim2.new(1, 0, 0, 40) else nil
 	}, {
 		LeftSide = ReactModule.createElement(View, {
@@ -104,13 +107,13 @@ local function UpsellProductDetailsMultiDisplayImpl(p1, p2)
 		Text1 = if p1.badgeType == BadgeTypeModule.Popular then p2.Popular elseif p1.badgeType == BadgeTypeModule.LastPurchased then p2.LastPurchased elseif p1.badgeType == BadgeTypeModule.ForYou then p2.ForYouItem elseif p1.badgeType == BadgeTypeModule.BetterValue then p2.BetterValue else nil
 		Icon = if p1.badgeType == BadgeTypeModule.Popular then Enums.IconName.Flame elseif p1.badgeType == BadgeTypeModule.ForYou then Enums.IconName.CircleStar elseif p1.badgeType == BadgeTypeModule.BetterValue then Enums.IconName.Tag else nil
 	end
-	local v1 = "size-full-1400 radius-medium padding-x-large row"
+	local Str = "size-full-1400 radius-medium padding-x-large row"
 	local AutoXyTextTitleSmallContentMutedTextAlignXLeft: string = if p1.isCompact then "auto-xy text-title-small content-muted text-align-x-left" else "auto-xy text-title-large content-muted text-align-x-left"
 	
 	return ReactModule.createElement(View, {
 		LayoutOrder = p1.layoutOrder,
 		onActivated = p1.onSelected,
-		tag = if p1.selected then v1 .. " bg-surface-200 stroke-system-contrast stroke-thick" else v1 .. " bg-surface-300 stroke-emphasis stroke-standard",
+		tag = if p1.selected then Str .. " bg-surface-200 stroke-system-contrast stroke-thick" else Str .. " bg-surface-300 stroke-emphasis stroke-standard",
 		Size = if p1.isCompact then UDim2.new(1, 0, 0, 40) else nil
 	}, {
 		LeftSide = ReactModule.createElement(View, {
@@ -156,14 +159,18 @@ local function UpsellProductDetails(p1)
 		BestValue = "IAPExperience.RobuxUpsell.Text.BestValue"
 	})
 	
-	return if GetFFlagIAPExperienceEnableMultiDisplayUpsellModule() then UpsellProductDetailsMultiDisplayImpl(p1, UseLocalizationResult) else UpsellProductDetailsLegacyImpl(p1, UseLocalizationResult)
+	if GetFFlagIAPExperienceEnableMultiDisplayUpsellModule() then
+		return UpsellProductDetailsMultiDisplayImpl(p1, UseLocalizationResult)
+	else
+		return UpsellProductDetailsLegacyImpl(p1, UseLocalizationResult)
+	end
 end
 
-local function _(p1)
+local function getFocusRootFocusable(p1)
 	return if p1 then not p1.isActive else nil
 end
 
-local _ = function(p1)
+local function getManageRecommendationsMenuProps(p1)
 	return if p1 then p1.viewProps else nil
 end
 
@@ -230,26 +237,16 @@ local function UnifiedRobuxUpsellModalV2(p1)
 			if FFlagAXMISWithBlackbird then
 				if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements and p1.product.itemName ~= "RobuxUpsell" then
 					UseStateResult2_1(UseLocalizationResult.BuyRobuxAndAvatar)
-					
-					return
 				else
 					UseStateResult2_1(UseLocalizationResult.BuyRobuxOnly)
-					
-					return
 				end
 			elseif FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then
 				UseStateResult2_1(UseLocalizationResult.BuyRobuxAndAvatar)
-				
-				return
 			else
 				UseStateResult2_1(UseLocalizationResult.BuyRobuxAndItems)
-				
-				return
 			end
 		elseif PurchaseModalType == UnifiedPurchaseModalTypeEnumModule.Experience then
 			UseStateResult2_1(UseLocalizationResult.BuyRobuxAndExperience)
-			
-			return
 		else
 			UseStateResult2_1(UseLocalizationResult.BuyRobuxAndItem)
 		end
@@ -265,9 +262,9 @@ local function UnifiedRobuxUpsellModalV2(p1)
 	local UseFocusNavigationRefsModuleResult, UseFocusNavigationRefsModuleResult2 = UseFocusNavigationRefsModule(p1.buttons.cancelPurchaseActivated, p1.onBuyItemButtonMounted, if FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule and UseManageRecommendationsMenuViewModelModuleResult then not UseManageRecommendationsMenuViewModelModuleResult.isActive else nil)
 	ReactModule.useEffect(function() end, { p1.upsellSuggestions })
 	
-	local function _(p2)
+	local function v76(A) --[[ Line: 467 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: p1 (copy)
-		p1.onUpsellSuggestionsSelected(p2)
+		p1.onUpsellSuggestionsSelected(A)
 	end
 	
 	local Parts = string.split(UseLocalizationResult.DisclosureTermsURL, " {termsofuse} ")
@@ -280,7 +277,11 @@ local function UnifiedRobuxUpsellModalV2(p1)
 	local PerMonth = if IsPurchaseModalTypeMatch then UseLocalizationResult.PerMonth else nil
 	local Subscribe = if IsPurchaseModalTypeMatch then UseLocalizationResult.Subscribe else UseLocalizationResult.Buy
 	local IsBuyItemDisabled: boolean = p1.buttons.buyItemDisabled == true or p1.isCartPricingLoading == true
-	local config = {
+	local CartPricingOfferCheckboxesModule = BuildCartPricingOfferCheckboxesModule({
+		cartPricing = UseCartPricingModuleResult,
+		isDisabled = IsBuyItemDisabled
+	})
+	local Data = {
 		text = Subscribe,
 		variant = ButtonVariant.Emphasis,
 		onActivated = UseResult,
@@ -288,33 +289,28 @@ local function UnifiedRobuxUpsellModalV2(p1)
 		ref = UseFocusNavigationRefsModuleResult2,
 		inputDelay = if p1.buttons.buyItemEnableInputDelayed and not IsBuyItemDisabled then 2.5 else 0
 	}
-	local Actions = { config }
+	local Actions = { Data }
 	local CountCartPricingOffers: number = if UseCartPricingModuleResult.showCartOfferUi then #UseCartPricingModuleResult.cartPricingOffers else 0
-	local Copy = table.clone((BuildCartPricingOfferCheckboxesModule({
-		cartPricing = UseCartPricingModuleResult,
-		isDisabled = IsBuyItemDisabled
-	})))
-	
-	for i, value in pairs((ReactModule.useMemo(function()
+	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult (copy), ReactModule (upval), Checkbox (upval), CountCartPricingOffers (copy), IsBuyItemDisabled (copy), UseStateResult2 (copy)
 		local Elements = {}
 		
-		for i, value in UseStateResult do
-			Elements[value.actionKey] = ReactModule.createElement(Checkbox, {
+		for i, Value in UseStateResult do
+			Elements[Value.actionKey] = ReactModule.createElement(Checkbox, {
 				size = "XSmall",
 				LayoutOrder = CountCartPricingOffers + i,
-				label = value.label,
-				isChecked = value.isActionSelected,
+				label = Value.label,
+				isChecked = Value.isActionSelected,
 				isDisabled = IsBuyItemDisabled,
 				onActivated = function()
-					-- upvalues: UseStateResult2 (upval), i (copy), value (copy)
+					-- upvalues: UseStateResult2 (upval), i (copy), Value (copy)
 					UseStateResult2(function(Tbl)
-						-- upvalues: i (upval), value (upval)
+						-- upvalues: i (upval), Value (upval)
 						local Copy = table.clone(Tbl)
 						Copy[i] = {
-							label = value.label,
-							isActionSelected = not value.isActionSelected,
-							actionKey = value.actionKey
+							label = Value.label,
+							isActionSelected = not Value.isActionSelected,
+							actionKey = Value.actionKey
 						}
 						
 						return Copy
@@ -327,10 +323,17 @@ local function UnifiedRobuxUpsellModalV2(p1)
 		UseStateResult,
 		IsBuyItemDisabled,
 		CountCartPricingOffers
-	}))) do
-		Copy[i] = value
+	})
+	local Copy = table.clone(CartPricingOfferCheckboxesModule)
+	
+	for i, Value in pairs(UseMemoResult1) do
+		Copy[i] = Value
 	end
-	local Element = ReactModule.createElement(ProductDetailsContainerModule, {
+	local Element = if next(Copy) then ReactModule.createElement(View, {
+		tag = "col gap-medium size-full-0 auto-y",
+		LayoutOrder = 3
+	}, Copy) else nil
+	local Element1 = ReactModule.createElement(ProductDetailsContainerModule, {
 		purchaseModalType = p1.purchaseModalType,
 		product = UseMemoResult,
 		isCompact = IsYBelow,
@@ -343,25 +346,25 @@ local function UnifiedRobuxUpsellModalV2(p1)
 	})
 	local CreateElementFunction = ReactModule.createElement
 	local Root = Dialog.Root
-	local config1 = {
+	local Data1 = {
 		disablePortal = false,
 		size = DialogSize.Medium,
 		onClose = p1.buttons.cancelPurchaseActivated,
 		ref = UseFocusNavigationRefsModuleResult
 	}
-	local config2 = {
+	local Data2 = {
 		DialogTitle = ReactModule.createElement(Dialog.Title, { text = UseStateResult1 })
 	}
 	local CreateElementFunction3 = ReactModule.createElement
 	local Content = Dialog.Content
 	local v1 = nil
-	local t = {}
+	local T = {}
 	local CreateElementFunction2 = ReactModule.createElement
-	local config3 = {
+	local Config = {
 		tag = "col align-x-center align-y-top gap-medium size-full-0 auto-y"
 	}
-	local config4 = {
-		ProductDetailsContainer = if Element then Element else ReactModule.createElement(View, {
+	local Data3 = {
+		ProductDetailsContainer = if Element1 then Element1 else ReactModule.createElement(View, {
 			tag = "col align-x-center align-y-center gap-medium size-full-0",
 			LayoutOrder = 1
 		}, {
@@ -380,13 +383,10 @@ local function UnifiedRobuxUpsellModalV2(p1)
 			})
 		}),
 		CartPricingLoading = ReactModule.createElement(CartPricingLoadingModule, { isLoading = p1.isCartPricingLoading }),
-		PostPurchaseActions = if next(Copy) then ReactModule.createElement(View, {
-			tag = "col gap-medium size-full-0 auto-y",
-			LayoutOrder = 3
-		}, Copy) else nil
+		PostPurchaseActions = Element
 	}
 	local CreateElementFunction1 = ReactModule.createElement
-	local config5 = {
+	local Config1 = {
 		LayoutOrder = 3,
 		tag = "col align-x-center align-y-center gap-medium size-full-0 auto-y padding-x-xsmall padding-bottom-xxlarge padding-top-small"
 	}
@@ -395,17 +395,17 @@ local function UnifiedRobuxUpsellModalV2(p1)
 	if GetFFlagIAPExperienceEnableMultiDisplayUpsellModule() then
 		Elements = {}
 		
-		for LayoutOrder, upsellSuggestion in ipairs(p1.upsellSuggestions) do
+		for LayoutOrder, UpsellSuggestion in ipairs(p1.upsellSuggestions) do
 			Elements["UpsellPackage" .. tostring(LayoutOrder)] = ReactModule.createElement(UpsellProductDetails, {
 				layoutOrder = LayoutOrder,
-				product = upsellSuggestion,
+				product = UpsellSuggestion,
 				selected = p1.selectedUpsellIndex == LayoutOrder,
 				isCompact = IsYBelow,
 				onSelected = function()
-					-- upvalues: LayoutOrder (copy), p1 (copy)
-					p1.onUpsellSuggestionsSelected(LayoutOrder)
+					-- upvalues: LayoutOrder (copy), p1 (copy), v76 (copy)
+					v76(LayoutOrder)
 				end,
-				badgeType = upsellSuggestion.badgeType
+				badgeType = UpsellSuggestion.badgeType
 			})
 		end
 	else
@@ -416,8 +416,8 @@ local function UnifiedRobuxUpsellModalV2(p1)
 				selected = p1.selectedUpsellIndex == 1,
 				isCompact = IsYBelow,
 				onSelected = function()
-					-- upvalues: p1 (copy)
-					p1.onUpsellSuggestionsSelected(1)
+					-- upvalues: p1 (copy), v76 (copy)
+					v76(1)
 				end
 			}),
 			UpsellPackage2 = if #p1.upsellSuggestions > 1 then ReactModule.createElement(UpsellProductDetails, {
@@ -426,26 +426,26 @@ local function UnifiedRobuxUpsellModalV2(p1)
 				selected = p1.selectedUpsellIndex == 2,
 				isCompact = IsYBelow,
 				onSelected = function()
-					-- upvalues: p1 (copy)
-					p1.onUpsellSuggestionsSelected(2)
+					-- upvalues: p1 (copy), v76 (copy)
+					v76(2)
 				end,
 				badgeType = p1.upsellSuggestions[2].badgeType
 			}) else nil
 		}
 	end
-	config4.UpsellSuggestions = CreateElementFunction1(View, config5, Elements)
-	t.ContentView = CreateElementFunction2(View, config3, config4)
-	config2.DialogContent = CreateElementFunction3(Content, v1, t)
-	config2.DialogActions = if OnRobloxPlusButtonActivated then ReactModule.createElement(ButtonGroup, {
+	Data3.UpsellSuggestions = CreateElementFunction1(View, Config1, Elements)
+	T.ContentView = CreateElementFunction2(View, Config, Data3)
+	Data2.DialogContent = CreateElementFunction3(Content, v1, T)
+	Data2.DialogActions = if OnRobloxPlusButtonActivated then ReactModule.createElement(ButtonGroup, {
 		LayoutOrder = 4,
 		orientation = Orientation.Vertical,
 		buttons = {
-			config,
+			Data,
 			{
 				text = UseLocalizationResult.GetTenPercentOff,
 				variant = ButtonVariant.Standard,
 				onActivated = OnRobloxPlusButtonActivated,
-				isDisabled = config.isDisabled,
+				isDisabled = Data.isDisabled,
 				icon = Enums.IconName.RobloxPlus
 			}
 		}
@@ -454,7 +454,7 @@ local function UnifiedRobuxUpsellModalV2(p1)
 		orientation = Orientation.Horizontal,
 		actions = Actions
 	})
-	config2.DisclosureTerms = ReactModule.createElement(View, {
+	Data2.DisclosureTerms = ReactModule.createElement(View, {
 		LayoutOrder = 5,
 		tag = "row wrap align-x-center align-y-center gap-xxsmall size-full-0 auto-y"
 	}, {
@@ -482,7 +482,7 @@ local function UnifiedRobuxUpsellModalV2(p1)
 		})
 	})
 	
-	return CreateElementFunction(Root, config1, config2)
+	return CreateElementFunction(Root, Data1, Data2)
 end
 
 return function(p2)

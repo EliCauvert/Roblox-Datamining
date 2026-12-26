@@ -1,12 +1,16 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
+local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local _ = require(Parent.SduiCoreSystem)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local CreateProfileCompletionPromptsConfigFunction = require(Parent.ProfilePlatformCommon).Utils.createProfileCompletionPromptsConfig
 local ServerTriggeredModalsModule = require(Parent.ServerTriggeredModals)
-local GetSduiApiStoreFunction = require(Parent.SduiSharedUtilities).getSduiApiStore
+local GetSduiApiStoreFunction = SduiSharedUtilitiesModule.getSduiApiStore
 local FetchPromptsFunction = ServerTriggeredModalsModule.fetchPrompts
 
 return function()
@@ -19,6 +23,10 @@ return function()
 		-- upvalues: FetchPromptsFunction (upval), UseMemoResult (copy)
 		FetchPromptsFunction(UseMemoResult, true)
 	end, { UseMemoResult })
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: FetchPromptsFunction (upval), CreateProfileCompletionPromptsConfigFunction (upval)
+		FetchPromptsFunction(CreateProfileCompletionPromptsConfigFunction(), true)
+	end, {})
 	
 	return SignalsReactModule.useSignalState((ReactModule.useCallback(function(p1)
 		-- upvalues: GetSduiApiStoreFunction (upval), EnumsModule (upval)
@@ -28,21 +36,18 @@ return function()
 			return nil
 		end
 		local v1 = nil
-		local v2 = 0
+		local A = 0
 		
-		for _, value in DataResult do
-			if value and value.config then
-				local DataUpdatedTimestamp = value.dataUpdatedTimestamp or 0
+		for _, Value in DataResult do
+			if Value and Value.config then
+				local DataUpdatedTimestamp = Value.dataUpdatedTimestamp or 0
 				
-				if not v1 or v2 < DataUpdatedTimestamp then
-					v1 = value.config
-					v2 = DataUpdatedTimestamp
+				if not v1 or A < DataUpdatedTimestamp then
+					v1 = Value.config
+					A = DataUpdatedTimestamp
 				end
 			end
 		end
 		return v1
-	end, {}))), (ReactModule.useCallback(function()
-		-- upvalues: FetchPromptsFunction (upval), CreateProfileCompletionPromptsConfigFunction (upval)
-		FetchPromptsFunction(CreateProfileCompletionPromptsConfigFunction(), true)
-	end, {}))
+	end, {}))), UseResult
 end

@@ -1,4 +1,7 @@
-﻿local ExperienceLoadingScript = script:FindFirstAncestor("ExperienceLoadingScript")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local ExperienceLoadingScript = script:FindFirstAncestor("ExperienceLoadingScript")
 local Parent = ExperienceLoadingScript.Parent
 local ExperienceService = game:GetService("ExperienceService")
 local ReactModule = require(Parent.React)
@@ -49,7 +52,7 @@ return function(p1)
 	local RatingDisplay = if FFlagLoadingScreenRatingBadge then p1.ratingDisplay else nil
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult2 (copy), Game1 (upval), RatingDisplay (copy)
-		local function startFadeOut()
+		local function startFadeOut() --[[ Line: 66 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: UseStateResult2 (upval)
 			UseStateResult2(true)
 		end
@@ -58,10 +61,8 @@ return function(p1)
 			-- upvalues: RatingDisplay (upval), startFadeOut (copy), UseStateResult2 (upval)
 			if RatingDisplay then
 				RatingDisplay.requestDismiss(startFadeOut)
-				
-				return
 			else
-				UseStateResult2(true)
+				startFadeOut()
 			end
 		end)
 		
@@ -72,22 +73,22 @@ return function(p1)
 	end, { RatingDisplay })
 	ReactModule.useEffect(function()
 		-- upvalues: QueueExperimentation (upval), ExperienceService (upval), UseSelectorResult (copy), PlaceLauncherState (upval)
-		if not QueueExperimentation.isInExperiment() or ExperienceService:GetFollowUserId() <= 0 or UseSelectorResult <= 0 then return end
-		if ExperienceService:GetPlaceJoinState() == PlaceLauncherState.Queued then
-			QueueExperimentation.logExposure()
-			
+		if not (QueueExperimentation.isInExperiment() and ExperienceService:GetFollowUserId() > 0 and UseSelectorResult > 0) then
 			return
-		end
-		local PlaceJoinStateChangedConnection = ExperienceService.PlaceJoinStateChanged:Connect(function(Queued)
-			-- upvalues: PlaceLauncherState (upval), QueueExperimentation (upval)
-			if Queued == PlaceLauncherState.Queued then
-				QueueExperimentation.logExposure()
+		elseif ExperienceService:GetPlaceJoinState() == PlaceLauncherState.Queued then
+			QueueExperimentation.logExposure()
+		else
+			local PlaceJoinStateChangedConnection = ExperienceService.PlaceJoinStateChanged:Connect(function(Queued)
+				-- upvalues: PlaceLauncherState (upval), QueueExperimentation (upval)
+				if Queued == PlaceLauncherState.Queued then
+					QueueExperimentation.logExposure()
+				end
+			end)
+			
+			return function()
+				-- upvalues: PlaceJoinStateChangedConnection (copy)
+				PlaceJoinStateChangedConnection:Disconnect()
 			end
-		end)
-		
-		return function()
-			-- upvalues: PlaceJoinStateChangedConnection (copy)
-			PlaceJoinStateChangedConnection:Disconnect()
 		end
 	end, { UseSelectorResult })
 	

@@ -1,4 +1,7 @@
-﻿local AssignModule = require(script.Parent.assign)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local AssignModule = require(script.Parent.assign)
 local AbsFunction = math.abs
 local ExpFunction = math.exp
 local SinFunction = math.sin
@@ -8,7 +11,7 @@ local SqrtFunction = math.sqrt
 local function step(p1, p2, p3)
 	-- upvalues: ExpFunction (copy), SqrtFunction (copy), CosFunction (copy), SinFunction (copy), AbsFunction (copy)
 	local DampingRatio: number = p1.__dampingRatio
-	local ScaledFrequency = p1.__frequency * 2 * 3.141592653589793
+	local ScaledFrequency = p1.__frequency * 2 * math.pi
 	local GoalPosition = p1.__goalPosition
 	local RestingVelocityLimit = p1.__restingVelocityLimit
 	local RestingPositionLimit = p1.__restingPositionLimit
@@ -69,7 +72,7 @@ end
 return function(p1, p2)
 	-- upvalues: AssignModule (copy), step (copy)
 	assert(typeof(p1) == "number")
-	local config = {
+	local Config = {
 		dampingRatio = 1,
 		frequency = 1,
 		restingVelocityLimit = 0.001,
@@ -78,12 +81,12 @@ return function(p1, p2)
 	
 	if p2 ~= nil then
 		assert(typeof(p2) == "table")
-		AssignModule(config, p2)
+		AssignModule(Config, p2)
 	end
-	local DampingRatio = config.dampingRatio
-	local Frequency = config.frequency
-	local RestingVelocityLimit: number = config.restingVelocityLimit
-	local RestingPositionLimit: number = config.restingPositionLimit
+	local DampingRatio = Config.dampingRatio
+	local Frequency = Config.frequency
+	local RestingVelocityLimit: number = Config.restingVelocityLimit
+	local RestingPositionLimit: number = Config.restingPositionLimit
 	assert(typeof(DampingRatio) == "number")
 	assert(typeof(Frequency) == "number")
 	assert(typeof(RestingVelocityLimit) == "number")

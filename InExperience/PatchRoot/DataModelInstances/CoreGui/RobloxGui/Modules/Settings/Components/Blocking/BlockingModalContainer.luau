@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Modules = game:GetService("CoreGui").RobloxGui.Modules
 local ReactModule = require(CorePackages.Packages.React)
 local UseLocalizationFunction = require(CorePackages.Workspace.Packages.Localization).Hooks.useLocalization
@@ -44,8 +47,6 @@ return function(p1)
 		
 		if IsNewInGameMenuEnabledModule() then
 			require(Modules.InGameMenuInit).openReportDialog(Player, Source1)
-			
-			return
 		else
 			require(Modules.Settings.Pages.ReportAbuseMenuContainerPage):ReportPlayer(Player, Source1)
 		end
@@ -62,32 +63,36 @@ return function(p1)
 		}
 	})
 	
-	return if UseStateResult1 then ReactModule.createElement(Toast, {
-		duration = 3,
-		show = UseStateResult1,
-		toastContent = {
-			toastTitle = UseLocalizationResult.blockingFailed,
-			onDismissed = CloseModalFunction
-		}
-	}) else ReactModule.createElement("Frame", {
-		Size = UDim2.new(1, 0, 1, 0),
-		BackgroundTransparency = 1,
-		ZIndex = 2,
-		[ReactModule.Change.AbsoluteSize] = function(Frame)
-			-- upvalues: UseStateResult2 (copy)
-			UseStateResult2(Frame.AbsoluteSize)
-		end
-	}, {
-		BlockingModal = ReactModule.createElement(ActionModalModule, {
-			screenSize = UseStateResult,
-			title = UseLocalizationResult.titleKey,
-			body = UseLocalizationResult.bodyKey,
-			blockText = UseLocalizationResult.blockTextKey,
-			blockAndReportText = UseLocalizationResult.blockAndReportTextKey,
-			cancelText = UseLocalizationResult.cancelTextKey,
-			cancel = CloseModalFunction,
-			block = UseResult,
-			blockAndReport = UseResult1
+	if UseStateResult1 then
+		return ReactModule.createElement(Toast, {
+			duration = 3,
+			show = UseStateResult1,
+			toastContent = {
+				toastTitle = UseLocalizationResult.blockingFailed,
+				onDismissed = CloseModalFunction
+			}
 		})
-	})
+	else
+		return ReactModule.createElement("Frame", {
+			Size = UDim2.new(1, 0, 1, 0),
+			BackgroundTransparency = 1,
+			ZIndex = 2,
+			[ReactModule.Change.AbsoluteSize] = function(Frame)
+				-- upvalues: UseStateResult2 (copy)
+				UseStateResult2(Frame.AbsoluteSize)
+			end
+		}, {
+			BlockingModal = ReactModule.createElement(ActionModalModule, {
+				screenSize = UseStateResult,
+				title = UseLocalizationResult.titleKey,
+				body = UseLocalizationResult.bodyKey,
+				blockText = UseLocalizationResult.blockTextKey,
+				blockAndReportText = UseLocalizationResult.blockAndReportTextKey,
+				cancelText = UseLocalizationResult.cancelTextKey,
+				cancel = CloseModalFunction,
+				block = UseResult,
+				blockAndReport = UseResult1
+			})
+		})
+	end
 end

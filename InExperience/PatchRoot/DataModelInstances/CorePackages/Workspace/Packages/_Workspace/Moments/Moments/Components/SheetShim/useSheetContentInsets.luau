@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("Moments").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("Moments").Parent.React)
 local _ = require(script.Parent.SheetShimTypes)
 local _ = require(script.Parent.getSheetStructure)
 local ReadSheetContentInsetsModule = require(script.Parent.readSheetContentInsets)
@@ -30,16 +33,15 @@ return function(p1, Current)
 		end
 		UseRefResult2.current = false
 		
-		local function sample()
+		local function sample() --[[ Line: 51 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: UseRefResult2 (upval), UseResult (upval), ReadSheetContentInsetsModule (upval), p1 (upval)
 			if not UseRefResult2.current then
 				UseResult(ReadSheetContentInsetsModule(p1))
 			end
 		end
 		
-		if not UseRefResult2.current then
-			UseResult(ReadSheetContentInsetsModule(p1))
-		end
+		
+		sample()
 		local Connections = {
 			(if p1.scroller == nil then p1.sheet:GetPropertyChangedSignal("Position") else p1.scroller:GetPropertyChangedSignal("CanvasPosition")):Connect(sample),
 			RunService.RenderStepped:Connect(sample)
@@ -47,8 +49,8 @@ return function(p1, Current)
 		
 		return function()
 			-- upvalues: Connections (copy), UseResult (upval), Frozen (upval)
-			for _, connection in Connections do
-				connection:Disconnect()
+			for _, Connection in Connections do
+				Connection:Disconnect()
 			end
 			UseResult(Frozen)
 		end

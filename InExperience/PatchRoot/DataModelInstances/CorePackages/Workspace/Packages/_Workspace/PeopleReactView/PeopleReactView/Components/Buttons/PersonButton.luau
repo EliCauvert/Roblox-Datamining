@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("PeopleReactView").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local Parent = script:FindFirstAncestor("PeopleReactView").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -30,7 +33,7 @@ local function useIconName(Frame, p1, p2)
 	})
 end
 
-local function _(IsDisabled, p1)
+local function useTransparency(IsDisabled, p1)
 	-- upvalues: ReactModule (copy)
 	return ReactModule.useMemo(function()
 		-- upvalues: IsDisabled (copy), p1 (copy)
@@ -38,11 +41,15 @@ local function _(IsDisabled, p1)
 	end, { IsDisabled })
 end
 
-local _ = function(p1, p2)
+local function useButtonSize(p1, p2)
 	-- upvalues: ReactModule (copy)
 	return ReactModule.useMemo(function(): UDim2
 		-- upvalues: p1 (copy), p2 (copy)
-		return if p1 then UDim2.fromOffset(p2.Size.Size_1800 * 2, p2.Size.Size_1000) else UDim2.fromOffset(p2.Size.Size_1000, p2.Size.Size_1000)
+		if p1 then
+			return UDim2.fromOffset(p2.Size.Size_1800 * 2, p2.Size.Size_1000)
+		else
+			return UDim2.fromOffset(p2.Size.Size_1000, p2.Size.Size_1000)
+		end
 	end, { p1 })
 end
 
@@ -82,16 +89,20 @@ local function MemoizedIconElement(Frame: Frame)
 	})
 end
 
-local _ = function(Text, p1, p2, OnActivated, LayoutOrder)
+local function createTextElement(Text, p1, p2, OnActivated, LayoutOrder)
 	-- upvalues: ReactModule (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy)
-	return if Text then ReactModule.createElement(Button, {
-		Selectable = false,
-		text = Text,
-		fillBehavior = FillBehavior.Fill,
-		variant = if p1 then ButtonVariant.Text else p2,
-		onActivated = OnActivated,
-		LayoutOrder = LayoutOrder
-	}) else nil
+	if Text then
+		return ReactModule.createElement(Button, {
+			Selectable = false,
+			text = Text,
+			fillBehavior = FillBehavior.Fill,
+			variant = if p1 then ButtonVariant.Text else p2,
+			onActivated = OnActivated,
+			LayoutOrder = LayoutOrder
+		})
+	else
+		return nil
+	end
 end
 
 return function(Frame: Frame)
@@ -101,7 +112,28 @@ return function(Frame: Frame)
 	local UseSignalStateResult1 = UseSignalStateFunction(type(Frame.text) == "function" and Frame.text or SignalsModule.createSignal(Frame.text))
 	local UseSignalStateResult2 = UseSignalStateFunction(type(Frame.buttonVariant) == "function" and Frame.buttonVariant or SignalsModule.createSignal(Frame.buttonVariant))
 	local HasText = Frame.text ~= nil
+	local UseMemoResult = ReactModule.useMemo(function(): UDim2
+		-- upvalues: HasText (copy), UseTokensResult (copy)
+		if HasText then
+			return UDim2.fromOffset(UseTokensResult.Size.Size_1800 * 2, UseTokensResult.Size.Size_1000)
+		else
+			return UDim2.fromOffset(UseTokensResult.Size.Size_1000, UseTokensResult.Size.Size_1000)
+		end
+	end, { HasText })
+	local UseCursorResult = UseCursorFunction({
+		radius = UDim.new(0, UseTokensResult.Radius.Medium),
+		offset = UseTokensResult.Size.Size_150,
+		borderWidth = UseTokensResult.Stroke.Thicker
+	})
 	local OnActivated = Frame.onActivated
+	local Element = if UseSignalStateResult1 then ReactModule.createElement(Button, {
+		Selectable = false,
+		LayoutOrder = 2,
+		text = UseSignalStateResult1,
+		fillBehavior = FillBehavior.Fill,
+		variant = if UseSignalStateResult then ButtonVariant.Text else UseSignalStateResult2,
+		onActivated = OnActivated
+	}) else nil
 	
 	return ReactModule.createElement(View, {
 		tag = if GetFFlagAddPeoplePageCardLayoutFunction() then {
@@ -111,20 +143,11 @@ return function(Frame: Frame)
 			["radius-medium row align-y-center align-x-center"] = Frame.text ~= nil,
 			["radius-medium row align-y-center align-x-center bg-action-standard"] = Frame.text == nil
 		},
-		Size = ReactModule.useMemo(function(): UDim2
-			-- upvalues: HasText (copy), UseTokensResult (copy)
-			return if HasText then UDim2.fromOffset(UseTokensResult.Size.Size_1800 * 2, UseTokensResult.Size.Size_1000) else UDim2.fromOffset(UseTokensResult.Size.Size_1000, UseTokensResult.Size.Size_1000)
-		end, { HasText }),
+		Size = UseMemoResult,
 		LayoutOrder = Frame.LayoutOrder,
 		onActivated = Frame.onActivated,
 		isDisabled = UseSignalStateResult,
-		selection = {
-			SelectionImageObject = UseCursorFunction({
-				radius = UDim.new(0, UseTokensResult.Radius.Medium),
-				offset = UseTokensResult.Size.Size_150,
-				borderWidth = UseTokensResult.Stroke.Thicker
-			})
-		},
+		selection = { SelectionImageObject = UseCursorResult },
 		ref = Frame.onMount
 	}, {
 		Icon = ReactModule.createElement(MemoizedIconElement, {
@@ -137,13 +160,6 @@ return function(Frame: Frame)
 			onActivated = Frame.onActivated,
 			onMount = Frame.onMount
 		}),
-		Text = if UseSignalStateResult1 then ReactModule.createElement(Button, {
-			Selectable = false,
-			LayoutOrder = 2,
-			text = UseSignalStateResult1,
-			fillBehavior = FillBehavior.Fill,
-			variant = if UseSignalStateResult then ButtonVariant.Text else UseSignalStateResult2,
-			onActivated = OnActivated
-		}) else nil
+		Text = Element
 	})
 end

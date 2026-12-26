@@ -1,8 +1,11 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 game:DefineFastInt("ExperienceChatUserProfileApiRollout_v1", 0)
 game:DefineFastFlag("ExperienceChatUserProfileApiEnabledForAll_v1", false)
 
-local function _(p1)
+local function v1(p1) --[[ Line: 8 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: AppStorageService (copy)
 	local AppInstallationIdItem: string = (if p1 then p1 else AppStorageService):GetItem("AppInstallationId")
 	local ValueType = typeof(AppInstallationIdItem)
@@ -10,23 +13,19 @@ local function _(p1)
 	return if ValueType == "number" then AppInstallationIdItem elseif ValueType == "string" then if string.len(AppInstallationIdItem) <= 0 then nil else tonumber((string.sub(AppInstallationIdItem, -2))) else nil
 end
 
-local _ = function(Callback, p1): boolean
-	-- upvalues: AppStorageService (copy)
+local function _(Callback, p1): boolean
+	-- upvalues: AppStorageService (copy), v1 (copy)
 	local CallbackResult: number = Callback()
-	local AppInstallationIdItem: string = (if p1 then p1 else AppStorageService):GetItem("AppInstallationId")
-	local ValueType = typeof(AppInstallationIdItem)
-	local AppInstallationIdItem1 = if ValueType == "number" then AppInstallationIdItem elseif ValueType == "string" then if string.len(AppInstallationIdItem) <= 0 then nil else tonumber((string.sub(AppInstallationIdItem, -2))) else nil
+	local v1 = v1(p1)
 	
-	return if AppInstallationIdItem1 == nil then CallbackResult >= 100 else AppInstallationIdItem1 % 100 + 1 <= CallbackResult
+	return if v1 == nil then CallbackResult >= 100 else v1 % 100 + 1 <= CallbackResult
 end
 
 local _ = function(Callback, p1)
-	-- upvalues: AppStorageService (copy)
+	-- upvalues: AppStorageService (copy), v1 (copy)
 	local CallbackResult: number = Callback()
-	local AppInstallationIdItem: string = (if p1 then p1 else AppStorageService):GetItem("AppInstallationId")
-	local ValueType = typeof(AppInstallationIdItem)
-	local AppInstallationIdItem1 = if ValueType == "number" then AppInstallationIdItem elseif ValueType == "string" then if string.len(AppInstallationIdItem) <= 0 then nil else tonumber((string.sub(AppInstallationIdItem, -2))) else nil
-	local IsCallbackResultAbove: boolean = if AppInstallationIdItem1 == nil then CallbackResult >= 100 else AppInstallationIdItem1 % 100 + 1 <= CallbackResult
+	local v1 = v1(p1)
+	local IsCallbackResultAbove: boolean = if v1 == nil then CallbackResult >= 100 else v1 % 100 + 1 <= CallbackResult
 	
 	return function()
 		-- upvalues: IsCallbackResultAbove (copy)

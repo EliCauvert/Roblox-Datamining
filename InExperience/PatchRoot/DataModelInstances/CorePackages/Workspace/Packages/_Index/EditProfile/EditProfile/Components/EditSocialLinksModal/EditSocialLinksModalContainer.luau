@@ -1,13 +1,17 @@
-﻿local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local EditProfile = script:FindFirstAncestor("EditProfile")
 local HttpService = game:GetService("HttpService")
 local EditSocialLinksModalModule = require(script.Parent.EditSocialLinksModal)
 local Parent = EditProfile.Parent
 local ReactModule = require(Parent.React)
+local LuaSocialLibrariesDepsModule = require(Parent.LuaSocialLibrariesDeps)
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local AppPage = require(Parent.RobloxAppEnums).AppPage
-local GetDeepValueFunction = require(Parent.LuaSocialLibrariesDeps).SocialLibraries.config({}).Dictionary.getDeepValue
+local GetDeepValueFunction = LuaSocialLibrariesDepsModule.SocialLibraries.config({}).Dictionary.getDeepValue
 local SocialLinksNetworkingModule = require(EditProfile.Networking.SocialLinksNetworking)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
@@ -27,17 +31,15 @@ return function()
 	
 	local function openEditSocialNetworksErrorModal(ErrorCode)
 		-- upvalues: AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
-		local config = {
+		local Data = {
 			name = AppPage.EditSocialNetworksError,
 			extraProps = { errorCode = ErrorCode }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-			
-			return
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			UseDispatchResult(NavigateDownFunction(config))
+			UseDispatchResult(NavigateDownFunction(Data))
 		end
 	end
 	

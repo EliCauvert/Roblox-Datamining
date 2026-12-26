@@ -1,4 +1,7 @@
-﻿local AvatarPreviewConstantsModule = require(script.Parent.AvatarPreviewConstants)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AvatarPreviewConstantsModule = require(script.Parent.AvatarPreviewConstants)
 
 return function(Signal, Callback1, p1, Callback)
 	-- upvalues: AvatarPreviewConstantsModule (copy)

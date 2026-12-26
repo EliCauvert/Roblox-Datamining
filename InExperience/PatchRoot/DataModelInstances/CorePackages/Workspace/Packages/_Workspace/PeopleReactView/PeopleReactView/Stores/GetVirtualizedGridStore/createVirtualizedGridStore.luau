@@ -1,4 +1,7 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("PeopleReactView").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local SignalsModule = require(script:FindFirstAncestor("PeopleReactView").Parent.Signals)
 local PeoplePageVirtualizedGridBuffer = game:DefineFastInt("PeoplePageVirtualizedGridBuffer", 200)
 
 return function()
@@ -13,10 +16,10 @@ return function()
 			-- upvalues: Signal1 (copy), Signal (copy)
 			return Signal1(p1) - Signal(p1) + 1
 		end),
-		calculateVirtualizedGridLimits = function(p1: number, p2, _, p3, p4, p5)
+		calculateVirtualizedGridLimits = function(p1: number, p2, _, p3, Scale, p4)
 			-- upvalues: PeoplePageVirtualizedGridBuffer (upval), Signal2 (copy), Signal2_1 (copy)
-			local NewFloored = math.floor((p1 - PeoplePageVirtualizedGridBuffer) / (p3 + p5)) * p4 + 1
-			local NewFlooredDelta = NewFloored + math.ceil((p2 + 2 * PeoplePageVirtualizedGridBuffer) / (p3 + p5)) * p4 - 1
+			local NewFloored = math.floor((p1 - PeoplePageVirtualizedGridBuffer) / (p3 + p4)) * Scale + 1
+			local NewFlooredDelta = NewFloored + math.ceil((p2 + 2 * PeoplePageVirtualizedGridBuffer) / (p3 + p4)) * Scale - 1
 			Signal2((math.max(1, NewFloored)))
 			Signal2_1(NewFlooredDelta)
 		end

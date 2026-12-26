@@ -1,12 +1,14 @@
-﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local TelemetryService = game:GetService("TelemetryService")
+local LoggingProtocolModule = require(script:FindFirstAncestor("InExperienceSideSheetStore").Parent.LoggingProtocol)
 local TelemetryServicePlaySessionInfoEnabledEngineFeature = game:GetEngineFeature("TelemetryServicePlaySessionInfoEnabled")
-local config = {
+local Data = {
 	eventName = "sidesheet_closed",
 	description = "Fires when the sidesheet is closed",
-	backends = {
-		require(script:FindFirstAncestor("InExperienceSideSheetStore").Parent.LoggingProtocol).TelemetryBackends.EventIngest
-	},
+	backends = { LoggingProtocolModule.TelemetryBackends.EventIngest },
 	throttlingPercentage = game:DefineFastInt("SidesheetClosedEventThrottleHundredthsPercent", 10000),
 	lastUpdated = { 2026, 4, 8 }
 }
@@ -20,22 +22,22 @@ function _logEventWithStandardizedFields(Config, p1)
 		Enum.TelemetryStandardizedField.AddOsInfo,
 		Enum.TelemetryStandardizedField.AddMemoryInfo
 	}
-	local P1 = p1 or {}
+	local p2 = p1 or {}
 	
 	if TelemetryServicePlaySessionInfoEnabledEngineFeature then
 		table.insert(StandardizedFields, Enum.TelemetryStandardizedField.AddPlaySessionId)
 	else
-		P1.playsessionid = RbxAnalyticsService:GetPlaySessionId()
+		p2.playsessionid = RbxAnalyticsService:GetPlaySessionId()
 	end
 	TelemetryService:LogEvent(Config, {
 		standardizedFields = StandardizedFields,
-		customFields = P1
+		customFields = p2
 	})
 end
 
 function logSidesheetClosed(Source)
-	-- upvalues: config (copy)
-	_logEventWithStandardizedFields(config, { source = Source })
+	-- upvalues: Data (copy)
+	_logEventWithStandardizedFields(Data, { source = Source })
 end
 
 return { logSidesheetClosed = logSidesheetClosed }

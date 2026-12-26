@@ -1,4 +1,7 @@
-﻿local SignalsExperimentalModule = require(script.Parent.Parent.SignalsExperimental)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local SignalsExperimentalModule = require(script.Parent.Parent.SignalsExperimental)
 
 return {
 	create = function()
@@ -17,12 +20,10 @@ return {
 		if v1 and #v1 > 0 then
 			SignalsExperimentalModule.batch(function()
 				-- upvalues: v1 (copy), p2 (copy)
-				for _, value in v1 do
-					value(p2)
+				for _, Value in v1 do
+					Value(p2)
 				end
 			end)
-			
-			return
 		end
 	end
 }

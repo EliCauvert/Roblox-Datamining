@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GraphQLServer").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local Parent = script:FindFirstAncestor("GraphQLServer").Parent
 local HttpService = game:GetService("HttpService")
 local CryoModule = require(Parent.Cryo)
 local _ = require(script.Parent.Parent.generatedTypes)
@@ -9,9 +12,9 @@ local FindProfileInsightsByUserIdsFeedFunction = ProfileInsightsConnectorModule.
 local FFlagPlayerSearchEnableOnlineFrequents = require(Parent.SharedFlags).FFlagPlayerSearchEnableOnlineFrequents
 
 local function _(p1, p2)
-	for _, profileInsight in p1.profileInsights do
-		if profileInsight[p2] then
-			return profileInsight[p2]
+	for _, ProfileInsight in p1.profileInsights do
+		if ProfileInsight[p2] then
+			return ProfileInsight[p2]
 		end
 	end
 	return {}
@@ -25,105 +28,131 @@ return {
 		mutualFriends = function(p3)
 			-- upvalues: CryoModule (copy)
 			local MutualFriendInsight = nil
-			for _, profileInsight in p3.profileInsights do
-				if profileInsight.mutualFriendInsight then
-					MutualFriendInsight = profileInsight.mutualFriendInsight
-					local MutualFriends = if MutualFriendInsight then MutualFriendInsight.mutualFriends else {}
+			local MutualFriends = nil
+			for _, ProfileInsight in p3.profileInsights do
+				if ProfileInsight.mutualFriendInsight then
+					MutualFriendInsight = ProfileInsight.mutualFriendInsight
+					MutualFriends = if MutualFriendInsight then MutualFriendInsight.mutualFriends else {}
 					
-					return if MutualFriends then CryoModule.List.foldLeft(CryoModule.Dictionary.keys(MutualFriends), function(List, Id)
-						-- upvalues: MutualFriends (copy)
-						local MutualFriend = MutualFriends[Id]
-						table.insert(List, {
-							id = Id,
-							username = MutualFriend.username,
-							displayName = MutualFriend.displayName
-						})
-						
-						return List
-					end, {}) else {}
+					if MutualFriends then
+						return CryoModule.List.foldLeft(CryoModule.Dictionary.keys(MutualFriends), function(List, Id)
+							-- upvalues: MutualFriends (copy)
+							local MutualFriend = MutualFriends[Id]
+							table.insert(List, {
+								id = Id,
+								username = MutualFriend.username,
+								displayName = MutualFriend.displayName
+							})
+							
+							return List
+						end, {})
+					else
+						return {}
+					end
 				end
 			end
 			MutualFriendInsight = {}
+			MutualFriends = if MutualFriendInsight then MutualFriendInsight.mutualFriends else {}
+			
+			if MutualFriends then
+				return CryoModule.List.foldLeft(CryoModule.Dictionary.keys(MutualFriends), function(List, Id)
+					-- upvalues: MutualFriends (copy)
+					local MutualFriend = MutualFriends[Id]
+					table.insert(List, {
+						id = Id,
+						username = MutualFriend.username,
+						displayName = MutualFriend.displayName
+					})
+					
+					return List
+				end, {})
+			else
+				return {}
+			end
 		end,
 		isOfflineFrequents = function(p4): boolean
 			-- upvalues: FFlagPlayerSearchEnableOnlineFrequents (copy)
+			local Flag = false
 			local OfflineFrequentsInsight = nil
-			for _, profileInsight in p4.profileInsights do
-				if profileInsight.offlineFrequentsInsight then
-					OfflineFrequentsInsight = profileInsight.offlineFrequentsInsight
-					local PlayedTogetherInsight = nil
-					if FFlagPlayerSearchEnableOnlineFrequents then
-						for _, profileInsight1 in p4.profileInsights do
-							if profileInsight1.playedTogetherInsight then
-								PlayedTogetherInsight = profileInsight1.playedTogetherInsight
-							else
-								continue
-							end
-						end
-						PlayedTogetherInsight = {}
-					else
-						PlayedTogetherInsight = nil
-					end
-					if not FFlagPlayerSearchEnableOnlineFrequents then
-						return if OfflineFrequentsInsight and OfflineFrequentsInsight.havePlayedTogether then true else false
-					elseif OfflineFrequentsInsight and OfflineFrequentsInsight.havePlayedTogether or PlayedTogetherInsight and PlayedTogetherInsight.havePlayedTogether then
-						return true
-					else
-						return false
-					end
+			
+			for _, ProfileInsight in p4.profileInsights do
+				if ProfileInsight.offlineFrequentsInsight then
+					OfflineFrequentsInsight = ProfileInsight.offlineFrequentsInsight
+					Flag = true
+					break
 				end
 			end
-			OfflineFrequentsInsight = {}
+			if not Flag then
+				OfflineFrequentsInsight = {}
+			end
+			local PlayedTogetherInsight = nil
+			if FFlagPlayerSearchEnableOnlineFrequents then
+				for _, ProfileInsight in p4.profileInsights do
+					if ProfileInsight.playedTogetherInsight then
+						PlayedTogetherInsight = ProfileInsight.playedTogetherInsight
+						return if FFlagPlayerSearchEnableOnlineFrequents then if OfflineFrequentsInsight and OfflineFrequentsInsight.havePlayedTogether or PlayedTogetherInsight and PlayedTogetherInsight.havePlayedTogether then true else false elseif OfflineFrequentsInsight and OfflineFrequentsInsight.havePlayedTogether then true else false
+					end
+				end
+				PlayedTogetherInsight = {}
+			else
+				PlayedTogetherInsight = nil
+			end
+			return if FFlagPlayerSearchEnableOnlineFrequents then if OfflineFrequentsInsight and OfflineFrequentsInsight.havePlayedTogether or PlayedTogetherInsight and PlayedTogetherInsight.havePlayedTogether then true else false elseif OfflineFrequentsInsight and OfflineFrequentsInsight.havePlayedTogether then true else false
 		end,
 		friendshipAgeUnixSeconds = function(p5)
 			local FriendshipAgeInsight = nil
-			for _, profileInsight in p5.profileInsights do
-				if profileInsight.friendshipAgeInsight then
-					FriendshipAgeInsight = profileInsight.friendshipAgeInsight
+			for _, ProfileInsight in p5.profileInsights do
+				if ProfileInsight.friendshipAgeInsight then
+					FriendshipAgeInsight = ProfileInsight.friendshipAgeInsight
 					return FriendshipAgeInsight.friendsSinceDateTime and FriendshipAgeInsight.friendsSinceDateTime.seconds or -1
 				end
 			end
 			FriendshipAgeInsight = {}
+			return FriendshipAgeInsight.friendsSinceDateTime and FriendshipAgeInsight.friendsSinceDateTime.seconds or -1
 		end,
 		friendRequestOriginSource = function(p6)
 			local FriendRequestOriginInsight = nil
-			for _, profileInsight in p6.profileInsights do
-				if profileInsight.friendRequestOriginInsight then
-					FriendRequestOriginInsight = profileInsight.friendRequestOriginInsight
+			for _, ProfileInsight in p6.profileInsights do
+				if ProfileInsight.friendRequestOriginInsight then
+					FriendRequestOriginInsight = ProfileInsight.friendRequestOriginInsight
 					return FriendRequestOriginInsight.friendRequestOriginSource or -1
 				end
 			end
 			FriendRequestOriginInsight = {}
+			return FriendRequestOriginInsight.friendRequestOriginSource or -1
 		end,
 		accountCreationDateUnixSeconds = function(p7)
 			local AccountCreationDateInsight = nil
-			for _, profileInsight in p7.profileInsights do
-				if profileInsight.accountCreationDateInsight then
-					AccountCreationDateInsight = profileInsight.accountCreationDateInsight
+			for _, ProfileInsight in p7.profileInsights do
+				if ProfileInsight.accountCreationDateInsight then
+					AccountCreationDateInsight = ProfileInsight.accountCreationDateInsight
 					return AccountCreationDateInsight.accountCreatedDateTime and AccountCreationDateInsight.accountCreatedDateTime.seconds or -1
 				end
 			end
 			AccountCreationDateInsight = {}
+			return AccountCreationDateInsight.accountCreatedDateTime and AccountCreationDateInsight.accountCreatedDateTime.seconds or -1
 		end,
 		localizedCountryName = function(p8)
 			local AccountLocationInsight = nil
-			for _, profileInsight in p8.profileInsights do
-				if profileInsight.accountLocationInsight then
-					AccountLocationInsight = profileInsight.accountLocationInsight
+			for _, ProfileInsight in p8.profileInsights do
+				if ProfileInsight.accountLocationInsight then
+					AccountLocationInsight = ProfileInsight.accountLocationInsight
 					return AccountLocationInsight and AccountLocationInsight.localizedCountryName or ""
 				end
 			end
 			AccountLocationInsight = {}
+			return AccountLocationInsight and AccountLocationInsight.localizedCountryName or ""
 		end,
 		userAgeVerifiedBracket = function(p9): string
 			local UserAgeVerifiedInsight = nil
-			for _, profileInsight in p9.profileInsights do
-				if profileInsight.userAgeVerifiedInsight then
-					UserAgeVerifiedInsight = profileInsight.userAgeVerifiedInsight
+			for _, ProfileInsight in p9.profileInsights do
+				if ProfileInsight.userAgeVerifiedInsight then
+					UserAgeVerifiedInsight = ProfileInsight.userAgeVerifiedInsight
 					return if UserAgeVerifiedInsight and UserAgeVerifiedInsight.namespace and UserAgeVerifiedInsight.verifiedAgeBandLabel then `{UserAgeVerifiedInsight.namespace}.{UserAgeVerifiedInsight.verifiedAgeBandLabel}` else ""
 				end
 			end
 			UserAgeVerifiedInsight = {}
+			return if UserAgeVerifiedInsight and UserAgeVerifiedInsight.namespace and UserAgeVerifiedInsight.verifiedAgeBandLabel then `{UserAgeVerifiedInsight.namespace}.{UserAgeVerifiedInsight.verifiedAgeBandLabel}` else ""
 		end
 	},
 	ProfileInsightsPages = {

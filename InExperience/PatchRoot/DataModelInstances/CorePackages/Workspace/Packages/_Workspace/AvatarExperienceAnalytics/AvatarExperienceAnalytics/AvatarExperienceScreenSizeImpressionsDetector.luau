@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
 local RoactModule = require(Parent.Roact)
 local RoactRoduxModule = require(Parent.RoactRodux)
 local TModule = require(Parent.t)

@@ -1,4 +1,7 @@
-﻿local ReactModule = require(game:GetService("CorePackages").Packages.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local ReactModule = require(game:GetService("CorePackages").Packages.React)
 
 return function(p1, Current, MaxValue, p2, _)
 	-- upvalues: ReactModule (copy)
@@ -38,13 +41,13 @@ return function(p1, Current, MaxValue, p2, _)
 			local CurrentDelta = Current - UseRefResult.current
 			
 			if CurrentDelta > 0 then
-				local v1 = true
+				local Enabled = true
 				DelayedThread = task.delay(CurrentDelta, function()
-					-- upvalues: Flag (ref), DelayedThread (ref), UseRefResult (upval), Current (copy), UseStateResult2_1 (upval), v1 (copy)
+					-- upvalues: Flag (ref), DelayedThread (ref), UseRefResult (upval), Current (copy), UseStateResult2_1 (upval), Enabled (copy)
 					Flag = true
 					DelayedThread = nil
 					UseRefResult.current = Current
-					UseStateResult2_1(v1)
+					UseStateResult2_1(Enabled)
 				end)
 			elseif UseStateResult1 ~= true then
 				Flag = true
@@ -54,13 +57,13 @@ return function(p1, Current, MaxValue, p2, _)
 			local CurrentDelta1 = UseRefResult.current - p1
 			
 			if CurrentDelta1 > 0 then
-				local v2 = false
+				local Enabled1 = false
 				DelayedThread = task.delay(CurrentDelta1, function()
-					-- upvalues: Flag (ref), DelayedThread (ref), UseRefResult (upval), p1 (copy), UseStateResult2_1 (upval), v2 (copy)
+					-- upvalues: Flag (ref), DelayedThread (ref), UseRefResult (upval), p1 (copy), UseStateResult2_1 (upval), Enabled1 (copy)
 					Flag = true
 					DelayedThread = nil
 					UseRefResult.current = p1
-					UseStateResult2_1(v2)
+					UseStateResult2_1(Enabled1)
 				end)
 			elseif UseStateResult1 ~= false then
 				Flag = true

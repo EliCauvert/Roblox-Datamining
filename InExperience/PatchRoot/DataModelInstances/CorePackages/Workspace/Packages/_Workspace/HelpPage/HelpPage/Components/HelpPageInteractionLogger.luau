@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local RobloxAppHooksModule = require(Parent1.RobloxAppHooks)
@@ -14,10 +17,10 @@ return function(p1)
 	local Abilities_unavailable_count = 0
 	
 	if UseAbilitiesModuleResult ~= nil then
-		for _, value in UseAbilitiesModuleResult do
+		for _, Value in UseAbilitiesModuleResult do
 			Abilities_shown += 1
 			
-			if value.disabled == true then
+			if Value.disabled == true then
 				Abilities_unavailable_count += 1
 			end
 		end

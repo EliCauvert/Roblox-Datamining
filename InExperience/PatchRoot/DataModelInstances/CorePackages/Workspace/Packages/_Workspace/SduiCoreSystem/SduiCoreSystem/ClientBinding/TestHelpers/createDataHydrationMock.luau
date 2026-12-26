@@ -1,4 +1,7 @@
-﻿local SduiDataBinderTransformUtilsModule = require(script:FindFirstAncestor("SduiCoreSystem").ClientBinding.SduiDataBinderTransformUtils)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local SduiDataBinderTransformUtilsModule = require(script:FindFirstAncestor("SduiCoreSystem").ClientBinding.SduiDataBinderTransformUtils)
 local SnakeToCamel = SduiDataBinderTransformUtilsModule.snakeToCamel
 local ProtobufTimestampToLocalTimeString = SduiDataBinderTransformUtilsModule.protobufTimestampToLocalTimeString
 local DataHydrationTypes = {
@@ -12,7 +15,7 @@ local DataHydrationTypes = {
 return {
 	createDataHydrationMock = function(p1)
 		-- upvalues: DataHydrationTypes (copy)
-		local config = {
+		local Data = {
 			Badges = p1 and p1.Badges or {
 				getBadgeInfoStore = function()
 					return {
@@ -97,11 +100,11 @@ return {
 		}
 		
 		if p1 and p1.extraFields then
-			for i, extraField in p1.extraFields do
-				config[i] = extraField
+			for i, ExtraField in p1.extraFields do
+				Data[i] = ExtraField
 			end
 		end
-		return config
+		return Data
 	end,
 	createSduiDataBinderTransformUtilsMock = function()
 		-- upvalues: SnakeToCamel (copy), ProtobufTimestampToLocalTimeString (copy)

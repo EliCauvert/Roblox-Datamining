@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint = require(ExpChat.Parent.SharedFlags).EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint
 local _ = require(ExpChat.Stores.GetPresetChatStore.createPresetChatStore)
 local ConstantsModule = require(ExpChat.PresetChat.Constants)
@@ -12,15 +15,14 @@ local function flatten(CategoryGroups)
 	local LowerValues = {}
 	local PresetIdByValue = {}
 	
-	for _, categoryGroup in CategoryGroups do
-		for _, category in categoryGroup.categories do
-			local Contents = if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint then category.contents else category.messages
-			for _, content in Contents do
-				if not EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint or content.kind ~= "Emoji" then
-					local Text = if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint then content.text else content.value
+	for _, CategoryGroup in CategoryGroups do
+		for _, Category in CategoryGroup.categories do
+			for _, Value in if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint then Category.contents else Category.messages do
+				if not EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint or Value.kind ~= "Emoji" then
+					local Text = if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint then Value.text else Value.value
 					
 					if PresetIdByValue[Text] == nil then
-						PresetIdByValue[Text] = content.presetId
+						PresetIdByValue[Text] = Value.presetId
 						table.insert(Values, Text)
 						table.insert(LowerValues, string.lower(Text))
 					end
@@ -91,8 +93,8 @@ return {
 		local GetWordStartRank = if p2 and p2.mode == SearchMode.WordStart then getWordStartRank else getRank
 		local List = {}
 		
-		for Index, lowerValue in Catalog.lowerValues do
-			local WordStartRank = GetWordStartRank(lowerValue, Lowered)
+		for Index, LowerValue in Catalog.lowerValues do
+			local WordStartRank = GetWordStartRank(LowerValue, Lowered)
 			
 			if WordStartRank ~= nil then
 				table.insert(List, { rank = WordStartRank, index = Index })
@@ -103,8 +105,8 @@ return {
 		end)
 		local Buffer = table.create(#List)
 		
-		for _, value in List do
-			table.insert(Buffer, Catalog.values[value.index])
+		for _, Value in List do
+			table.insert(Buffer, Catalog.values[Value.index])
 		end
 		return Buffer
 	end,

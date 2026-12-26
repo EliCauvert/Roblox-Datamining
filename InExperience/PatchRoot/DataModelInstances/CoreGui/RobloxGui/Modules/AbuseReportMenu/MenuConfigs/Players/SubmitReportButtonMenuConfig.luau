@@ -1,4 +1,7 @@
-﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local Players = game:GetService("Players")
 local RobloxGui = game:GetService("CoreGui").RobloxGui
 local _ = require(AbuseReportMenu.Components.Types)
@@ -59,7 +62,7 @@ return {
 					-- upvalues: CreateVoiceAbuseReportRequestModule (upval), Players (upval), Default (upval), AllegedAbuserId (copy), p1 (copy), AbuseReason (copy), MenuOpenedUnixTimestampMilliseconds (copy), CryoModule (upval), ConstantsModule (upval), p2 (copy), AllegedAbuser (copy)
 					task.spawn(function()
 						-- upvalues: CreateVoiceAbuseReportRequestModule (upval), Players (upval), Default (upval), AllegedAbuserId (upval), p1 (upval), AbuseReason (upval), MenuOpenedUnixTimestampMilliseconds (upval), CryoModule (upval), ConstantsModule (upval), p2 (upval), AllegedAbuser (upval)
-						Players:ReportAbuseV3(Players.LocalPlayer, (CreateVoiceAbuseReportRequestModule(Players, Default, {
+						local VoiceAbuseReportRequestModule = CreateVoiceAbuseReportRequestModule(Players, Default, {
 							localUserId = Players.LocalPlayer.UserId,
 							abuserUserId = AllegedAbuserId,
 							abuseComment = p1.comment,
@@ -69,15 +72,14 @@ return {
 								return Player.UserId
 							end),
 							abuseVector = ConstantsModule.AbuseVector.Voice
-						})))
+						})
+						Players:ReportAbuseV3(Players.LocalPlayer, VoiceAbuseReportRequestModule)
 						p2.analyticsDispatch({
 							type = ConstantsModule.AnalyticsActions.SetSubmissionCompleted
 						})
 						p2.showReportSentPage(AllegedAbuser)
 					end)
 				end)
-				
-				return
 			end
 		elseif MethodOfAbuse == ConstantsModule.AbuseMethods.TextChat or MethodOfAbuse == ConstantsModule.AbuseMethods.Other and not TnSIXPWrapperModule.getReportAnythingAvatarEnabled() or MethodOfAbuse == nil then
 			if isEligibleForTextSubmit(p1) then
@@ -89,8 +91,6 @@ return {
 					type = ConstantsModule.AnalyticsActions.SetSubmissionCompleted
 				})
 				p2.onReportComplete((GetToastMessageFromAbuseReasonModule(AbuseReason)))
-				
-				return
 			end
 		elseif (MethodOfAbuse == ConstantsModule.AbuseMethods.Other or MethodOfAbuse == ConstantsModule.AbuseMethods.Avatar) and isEligibleForRAOtherSubmit(p1) then
 			pcall(function()

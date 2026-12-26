@@ -1,5 +1,9 @@
-﻿local EnableVRUpdate3EngineFeature = game:GetEngineFeature("EnableVRUpdate3")
-local VRService = require(script:FindFirstAncestor("VrCommon").Parent.MockableProxyServices).VRService
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local MockableProxyServicesModule = require(script:FindFirstAncestor("VrCommon").Parent.MockableProxyServices)
+local EnableVRUpdate3EngineFeature = game:GetEngineFeature("EnableVRUpdate3")
+local VRService = MockableProxyServicesModule.VRService
 
 return {
 	RayPlaneIntersection = function(Direction, p1, p2)

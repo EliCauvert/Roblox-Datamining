@@ -1,6 +1,10 @@
-﻿local CreateUserSettingsStoreModule = require(script.Parent.createUserSettingsStore)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
 
-return require(script:FindFirstAncestor("DataHydration").Parent.Signals).createComputed(function()
+local SignalsModule = require(script:FindFirstAncestor("DataHydration").Parent.Signals)
+local CreateUserSettingsStoreModule = require(script.Parent.createUserSettingsStore)
+
+return SignalsModule.createComputed(function()
 	-- upvalues: CreateUserSettingsStoreModule (copy)
 	return CreateUserSettingsStoreModule()
 end)

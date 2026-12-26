@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SponsoredTiles").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script:FindFirstAncestor("SponsoredTiles").Parent
 local ReactModule = require(Parent.React)
 local UseOverflowMenuOpenFunction = require(Parent.AppBlox).useOverflowMenuOpen
 local GameTileOverflowMenuActionFunction = require(Parent.DiscoveryAnalytics).Events.gameTileOverflowMenuAction
@@ -55,31 +58,34 @@ return function(p1)
 			UseRefResult.current = false
 		end
 	end, { UseOverflowMenuOpenResult, UseMemoResult, UseResult })
-	local HasNextEntry: boolean = if p1.isHovered or p1.isSelected then next(p1.availableMenuItems) ~= nil else UseOverflowMenuOpenResult and next(p1.availableMenuItems) ~= nil
 	
-	return if HasNextEntry then ReactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		Size = UDim2.fromScale(1, 1),
-		ZIndex = p1.zIndex
-	}, {
-		OverflowMenu = ReactModule.createElement(if FFlagLuaAppGameTileNotInterestedDirectAction then GameTileContextualActions else GameTileOverflowMenu, {
-			isHovered = p1.isHovered,
-			isSelected = p1.isSelected,
-			universeId = tostring(p1.universeId or ""),
-			placeId = p1.placeId,
-			collectionId = p1.topicId,
-			appPage = p1.appPage,
-			setGameHidden = p1.setGameHidden,
-			menuKey = HoverKey,
-			menuOpen = UseOverflowMenuOpenResult,
-			onMenuOpenChanged = UseResult1,
-			parentRef = p1.parentRef,
-			isSponsored = p1.isSponsored,
-			payerName = p1.payerName,
-			sponsoredUserCohort = p1.sponsoredUserCohort,
-			adId = p1.adId,
-			availableMenuItems = p1.availableMenuItems,
-			contentType = if FFlagLuaAppEnableNxMRoduxApportioning then p1.contentType else nil
+	if if p1.isHovered or p1.isSelected then next(p1.availableMenuItems) ~= nil else UseOverflowMenuOpenResult and next(p1.availableMenuItems) ~= nil then
+		return ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			Size = UDim2.fromScale(1, 1),
+			ZIndex = p1.zIndex
+		}, {
+			OverflowMenu = ReactModule.createElement(if FFlagLuaAppGameTileNotInterestedDirectAction then GameTileContextualActions else GameTileOverflowMenu, {
+				isHovered = p1.isHovered,
+				isSelected = p1.isSelected,
+				universeId = tostring(p1.universeId or ""),
+				placeId = p1.placeId,
+				collectionId = p1.topicId,
+				appPage = p1.appPage,
+				setGameHidden = p1.setGameHidden,
+				menuKey = HoverKey,
+				menuOpen = UseOverflowMenuOpenResult,
+				onMenuOpenChanged = UseResult1,
+				parentRef = p1.parentRef,
+				isSponsored = p1.isSponsored,
+				payerName = p1.payerName,
+				sponsoredUserCohort = p1.sponsoredUserCohort,
+				adId = p1.adId,
+				availableMenuItems = p1.availableMenuItems,
+				contentType = if FFlagLuaAppEnableNxMRoduxApportioning then p1.contentType else nil
+			})
 		})
-	}) else nil
+	else
+		return nil
+	end
 end

@@ -1,4 +1,7 @@
-﻿local Achievements = script:FindFirstAncestor("Achievements")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local Achievements = script:FindFirstAncestor("Achievements")
 local Parent = Achievements.Parent
 local SignalModule = require(Parent.Signal)
 local AchievementModule = require(Achievements.Achievement.Achievement)
@@ -38,7 +41,7 @@ pcall(function()
 	-- upvalues: PlatformService (ref)
 	PlatformService = game:GetService("PlatformService")
 end)
-local InExpAchievementManager = {
+local Module = {
 	startUp = function(p1)
 		-- upvalues: SignalModule (copy), TimeRefresherModule (copy), FriendCountRefresherModule (copy), AchievementModule (copy), FFlagInExpAchievementsIsolateStartUpErrorsModule (copy), LoggerModule (copy)
 		local ReadableSignal, ReadableSignal2 = SignalModule.createReadableSignal(0)
@@ -64,8 +67,6 @@ local InExpAchievementManager = {
 			
 			if not Success1 then
 				LoggerModule:warning("Failed to check join experience achievements: " .. tostring(Result1))
-				
-				return
 			end
 		else
 			p1:_checkStrengthInNumbers(ReadableSignal2_2)
@@ -83,8 +84,6 @@ local InExpAchievementManager = {
 					p1.platformCloudStorageService:SetUserDataAsync("ExperiencesPlayed", { data = Data })
 				end
 				Callback(#Data)
-				
-				return
 			else
 				GetUserRecentExperiencesModule(p1.requestImpl):andThen(function(Result)
 					-- upvalues: Callback (copy)
@@ -107,16 +106,16 @@ local InExpAchievementManager = {
 	end
 }
 
-function InExpAchievementManager.new(ACHIEVEMENTEXPLORER, p1, AchievementService1, p2, p3, p4)
-	-- upvalues: ConfigResult (copy), PlatformFriendsService (ref), PlatformCloudStorageService (ref), AchievementService (ref), Players (copy), PlatformService (ref), InExpAchievementManager (copy)
+function Module.new(AchievementExplorer, p1, AchievementService1, p2, p3, p4)
+	-- upvalues: ConfigResult (copy), PlatformFriendsService (ref), PlatformCloudStorageService (ref), AchievementService (ref), Players (copy), PlatformService (ref), Module (copy)
 	return (setmetatable({
-		requestImpl = if ACHIEVEMENTEXPLORER then ACHIEVEMENTEXPLORER else ConfigResult,
+		requestImpl = if AchievementExplorer then AchievementExplorer else ConfigResult,
 		platformFriendsService = p1 or PlatformFriendsService,
 		platformCloudStorageService = AchievementService1 or PlatformCloudStorageService,
 		achievementService = if p2 then p2 else AchievementService,
 		playersService = if p3 then p3 else Players,
 		platformService = if p4 then p4 else PlatformService
-	}, { __index = InExpAchievementManager }))
+	}, { __index = Module }))
 end
 
-return InExpAchievementManager
+return Module

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("TextChannelWindow").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local Parent = script:FindFirstAncestor("TextChannelWindow").Parent
 local SharedFlagsModule = require(Parent.SharedFlags)
 local MessageModule = require(script.Parent.Message)
 local TextChannelWindowAnalyticsModule = require(script.Parent.TextChannelWindowAnalytics)
@@ -20,11 +23,11 @@ end
 
 return function(Service, p1, p2, p3)
 	-- upvalues: FFlagExpChatTextChannelWindowChannelSystemMessagesModule (copy), GetFFlagExpChatUseChatMuteStoreModule (copy), IsTextSourceMutedModule (copy), TextChatServiceIntegrationModule (copy), TextChannelWindowPerfTracker (copy), TextChannelWindowAnalyticsModule (copy), getMessageStatus (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), FFlagExpChatTextChannelWindowHistoryReplayModule (copy), ConnectHistoryReplayModule (copy), MessageModule (copy)
-	local t = {}
+	local T = {}
 	
 	local function connectChannel(TextChannel)
-		-- upvalues: t (copy), FFlagExpChatTextChannelWindowChannelSystemMessagesModule (upval), GetFFlagExpChatUseChatMuteStoreModule (upval), IsTextSourceMutedModule (upval), TextChatServiceIntegrationModule (upval), p1 (copy), p2 (copy), TextChannelWindowPerfTracker (upval), TextChannelWindowAnalyticsModule (upval), getMessageStatus (upval)
-		if not t[TextChannel] then
+		-- upvalues: T (copy), FFlagExpChatTextChannelWindowChannelSystemMessagesModule (upval), GetFFlagExpChatUseChatMuteStoreModule (upval), IsTextSourceMutedModule (upval), TextChatServiceIntegrationModule (upval), p1 (copy), p2 (copy), TextChannelWindowPerfTracker (upval), TextChannelWindowAnalyticsModule (upval), getMessageStatus (upval)
+		if not T[TextChannel] then
 			local IsRBXSystem = TextChannel.Name == "RBXSystem"
 			local DestroyingConnections = {
 				(TextChannel.MessageReceived:Connect(function(p4)
@@ -47,13 +50,13 @@ return function(Service, p1, p2, p3)
 					})
 				end))
 			}
-			t[TextChannel] = DestroyingConnections
+			T[TextChannel] = DestroyingConnections
 			table.insert(DestroyingConnections, TextChannel.Destroying:Connect(function()
-				-- upvalues: DestroyingConnections (copy), t (upval), TextChannel (copy)
-				for _, destroyingConnection in DestroyingConnections do
-					destroyingConnection:Disconnect()
+				-- upvalues: DestroyingConnections (copy), T (upval), TextChannel (copy)
+				for _, DestroyingConnection in DestroyingConnections do
+					DestroyingConnection:Disconnect()
 				end
-				t[TextChannel] = nil
+				T[TextChannel] = nil
 			end))
 			TextChannel.ChildRemoved:Connect(function(Child)
 				-- upvalues: p1 (upval), p2 (upval), TextChannel (copy)
@@ -61,8 +64,6 @@ return function(Service, p1, p2, p3)
 					p2.clearChannel(TextChannel)
 				end
 			end)
-			
-			return
 		end
 	end
 	
@@ -75,8 +76,6 @@ return function(Service, p1, p2, p3)
 		if TextChannel then
 			TextChannelWindowPerfTracker.startSendInterval(TextChatMessage.MessageId, TextChannel.Name)
 			p2.insertIfAbsent(TextChannel, (TextChatServiceIntegrationModule.mapSendingMessage(TextChatMessage, p1)))
-			
-			return
 		end
 	end)
 	
@@ -103,24 +102,24 @@ return function(Service, p1, p2, p3)
 			-- upvalues: ConnectHistoryReplayModule (upval), GetFFlagExpChatUseChatMuteStoreModule (upval), IsTextSourceMutedModule (upval), TextChatServiceIntegrationModule (upval), p1 (copy), MessageModule (upval), p2 (copy), Service (copy), p3 (copy)
 			ConnectHistoryReplayModule(function(List1)
 				-- upvalues: GetFFlagExpChatUseChatMuteStoreModule (upval), IsTextSourceMutedModule (upval), TextChatServiceIntegrationModule (upval), p1 (upval), MessageModule (upval), p2 (upval)
-				local t = {}
+				local T = {}
 				
-				for _, value in List1 do
-					local TextChannel = value.TextChannel
-					local TextSource = value.TextSource
+				for _, Value in List1 do
+					local TextChannel = Value.TextChannel
+					local TextSource = Value.TextSource
 					
 					if TextChannel and TextSource and (not GetFFlagExpChatUseChatMuteStoreModule() or not IsTextSourceMutedModule(TextSource)) then
-						local MapTextChatMessageResult = TextChatServiceIntegrationModule.mapTextChatMessage(value, p1)
+						local MapTextChatMessageResult = TextChatServiceIntegrationModule.mapTextChatMessage(Value, p1)
 						
 						if MapTextChatMessageResult.content ~= "" then
-							local List = t[TextChannel] or {}
-							t[TextChannel] = List
+							local List = T[TextChannel] or {}
+							T[TextChannel] = List
 							table.insert(List, MessageModule.markHistorical(MapTextChatMessageResult))
 						end
 					end
 				end
-				for i, value1 in t do
-					p2.insertHistorical(i, value1)
+				for i, Value in T do
+					p2.insertHistorical(i, Value)
 				end
 			end, { service = Service, defer = if p3 then p3.defer else nil })
 		end

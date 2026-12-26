@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local UIBloxModule = require(Parent1.UIBlox)
@@ -23,6 +26,10 @@ local TooExpensiveUpsellShownCounter = require(Parent.Generic.Events.TooExpensiv
 
 local function MiddleContent(p1)
 	-- upvalues: UseLocalizationFunction (copy), FormatNumberModule (copy), LocalizationService (copy), ReactModule (copy), View (copy), ProductDetailsModule (copy), Text (copy)
+	local Robux = UseLocalizationFunction({
+		DontHaveEnough = "IAPExperience.InsufficientRobux.Text.BuyRobux"
+	}).DontHaveEnough:gsub("{robux}", utf8.char(57346) .. " " .. FormatNumberModule(LocalizationService.RobloxLocaleId, p1.product.itemRobuxCost - p1.balanceAmount))
+	
 	return ReactModule.createElement(View, {
 		tag = "col gap-xxlarge auto-y size-full-0 align-x-center align-y-center"
 	}, {
@@ -37,9 +44,7 @@ local function MiddleContent(p1)
 		BuyRobuxDetails = ReactModule.createElement(Text, {
 			LayoutOrder = 2,
 			tag = "auto-xy text-label-medium content-emphasis text-align-x-center size-full-0",
-			Text = UseLocalizationFunction({
-				DontHaveEnough = "IAPExperience.InsufficientRobux.Text.BuyRobux"
-			}).DontHaveEnough:gsub("{robux}", utf8.char(57346) .. " " .. FormatNumberModule(LocalizationService.RobloxLocaleId, p1.product.itemRobuxCost - p1.balanceAmount)),
+			Text = Robux,
 			padding = { bottom = UDim.new(0, -12) }
 		})
 	})

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("CollectionViews").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script:FindFirstAncestor("CollectionViews").Parent
 local ReactModule = require(Parent.React)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
 local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle

@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.1ms ]]
+
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local StatsService = game:GetService("Stats")
 local UserInputService = game:GetService("UserInputService")
@@ -6,14 +9,14 @@ local ReactModule = require(script.Parent.Parent.React)
 local FormatModule = require(script.Parent.format)
 local GameplayModule = require(script.Parent.gameplay)
 local IsToggleChordModule = require(script.Parent.isToggleChord)
-local list = {
+local List = {
 	"RRakRecvToAppPop",
 	"RAppPopToDeserialize",
 	"RDeserializeToPBQ",
 	"RQToS",
 	"RBscQ"
 }
-local list1 = {
+local List1 = {
 	"LQToS",
 	"LBcsQ",
 	"LRakRecvToAppPop",
@@ -21,8 +24,8 @@ local list1 = {
 	"LDeserializeToProcess"
 }
 
-local function _(Object, ChildName)
-	local ChildName1 = Object:FindFirstChild(ChildName)
+local function stageValue(StatsService, ChildName) --[[ Line: 31 | Recovered 8 calls inlined by the compiler ]]
+	local ChildName1 = StatsService:FindFirstChild(ChildName)
 	
 	if ChildName1 then
 		local Success, Result = pcall(function()
@@ -36,31 +39,21 @@ local function _(Object, ChildName)
 	end
 end
 
-local function sumStages(Object, ChildNames, p1): number
+local function sumStages(p1, List, MeasuredTotal): number
+	-- upvalues: stageValue (copy)
 	local Total = 0
 	
-	for _, childName in ChildNames do
-		local Child = Object:FindFirstChild(childName)
-		local Amount = nil
-		
-		if Child then
-			local Success, Result = pcall(function()
-				-- upvalues: Child (copy)
-				return Child:GetValue()
-			end)
-			Amount = if Success and typeof(Result) == "number" then Result else nil
-		else
-			Amount = nil
-		end
-		if Amount and Amount >= 0 and Amount <= p1 then
-			Total += Amount
+	for _, Value in List do
+		local StageValueResult = stageValue(p1, Value)
+		if StageValueResult and StageValueResult >= 0 and StageValueResult <= MeasuredTotal then
+			Total += StageValueResult
 		end
 	end
 	return Total
 end
 
 local function readSplit(p2)
-	-- upvalues: sumStages (copy), list (copy), list1 (copy)
+	-- upvalues: sumStages (copy), List (copy), List1 (copy), stageValue (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: p2 (copy)
 		return p2.Network.ServerStatsItem.DataPingDetails
@@ -69,43 +62,32 @@ local function readSplit(p2)
 	if not Success or not Result then
 		return nil, nil, nil, nil
 	end
-	local MeasuredTotal = Result:FindFirstChild("MeasuredTotal")
-	local v1 = nil
-	
-	if MeasuredTotal then
-		local Success1, Result1 = pcall(function()
-			-- upvalues: MeasuredTotal (copy)
-			return MeasuredTotal:GetValue()
-		end)
-		v1 = if Success1 and typeof(Result1) == "number" then Result1 else nil
-	else
-		v1 = nil
-	end
-	if not v1 or v1 <= 0 then
+	local MeasuredTotal = stageValue(Result, "MeasuredTotal")
+	if not MeasuredTotal or MeasuredTotal <= 0 then
 		return nil, nil, nil, nil
 	end
-	local v2: number = v1
-	local SumStagesResult = sumStages(Result, list, v1)
-	local SumStagesResult1 = sumStages(Result, list1, v1)
+	local MeasuredTotal1: number = MeasuredTotal
+	local SumStagesResult = sumStages(Result, List, MeasuredTotal)
+	local SumStagesResult1 = sumStages(Result, List1, MeasuredTotal)
 	local RakPing = Result:FindFirstChild("RakPing")
 	
 	if not RakPing then
-		return v2, SumStagesResult, SumStagesResult1, nil
+		return MeasuredTotal1, SumStagesResult, SumStagesResult1, nil
 	end
-	local Success2, Result2 = pcall(function()
+	local Success1, Result1 = pcall(function()
 		-- upvalues: RakPing (copy)
 		return RakPing:GetValue()
 	end)
 	
-	if Success2 and typeof(Result2) == "number" then
-		return v2, SumStagesResult, SumStagesResult1, Result2
+	if Success1 and typeof(Result1) == "number" then
+		return MeasuredTotal1, SumStagesResult, SumStagesResult1, Result1
 	else
-		return v2, SumStagesResult, SumStagesResult1, nil
+		return MeasuredTotal1, SumStagesResult, SumStagesResult1, nil
 	end
 end
 
 local function readPings(Stats)
-	-- upvalues: readSplit (copy), Players (copy), GameplayModule (copy)
+	-- upvalues: readSplit (copy), Players (copy), GameplayModule (copy), stageValue (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: Stats (copy)
 		return Stats.Network.ServerStatsItem["Data Ping"]:GetValue()
@@ -117,127 +99,67 @@ local function readPings(Stats)
 	end)
 	local ServerStatsItem = Stats.Network:FindFirstChild("ServerStatsItem")
 	local StatsService = if ServerStatsItem then ServerStatsItem:FindFirstChild("Stats") else nil
-	local v1 = nil
+	local IsLimitedByCongestionControl = nil
 	
 	if StatsService then
-		local IsLimitedByCongestionControl = StatsService:FindFirstChild("isLimitedByCongestionControl")
-		
-		if IsLimitedByCongestionControl then
-			local Success2, Result2 = pcall(function()
-				-- upvalues: IsLimitedByCongestionControl (copy)
-				return IsLimitedByCongestionControl:GetValue()
-			end)
-			v1 = if Success2 and typeof(Result2) == "number" then Result2 else nil
-		else
-			v1 = nil
-		end
+		IsLimitedByCongestionControl = stageValue(StatsService, "isLimitedByCongestionControl")
 	else
-		v1 = nil
+		IsLimitedByCongestionControl = nil
 	end
-	local v2 = nil
+	local PacketlossLastSecond = nil
 	if StatsService then
-		local PacketlossLastSecond = StatsService:FindFirstChild("packetlossLastSecond")
-		
-		if PacketlossLastSecond then
-			local Success3, Result3 = pcall(function()
-				-- upvalues: PacketlossLastSecond (copy)
-				return PacketlossLastSecond:GetValue()
-			end)
-			v2 = if Success3 and typeof(Result3) == "number" then Result3 else nil
-		else
-			v2 = nil
-		end
+		PacketlossLastSecond = stageValue(StatsService, "packetlossLastSecond")
 	else
-		v2 = nil
+		PacketlossLastSecond = nil
 	end
-	local v3 = nil
+	local MessagesInResendQueue = nil
 	if StatsService then
-		local MessagesInResendQueue = StatsService:FindFirstChild("messagesInResendQueue")
-		
-		if MessagesInResendQueue then
-			local Success4, Result4 = pcall(function()
-				-- upvalues: MessagesInResendQueue (copy)
-				return MessagesInResendQueue:GetValue()
-			end)
-			v3 = if Success4 and typeof(Result4) == "number" then Result4 else nil
-		else
-			v3 = nil
-		end
+		MessagesInResendQueue = stageValue(StatsService, "messagesInResendQueue")
 	else
-		v3 = nil
+		MessagesInResendQueue = nil
 	end
-	local PeerStatsPlausibleResult = GameplayModule.peerStatsPlausible(v2, v3)
-	local config = {
+	local PeerStatsPlausibleResult = GameplayModule.peerStatsPlausible(PacketlossLastSecond, MessagesInResendQueue)
+	local Data = {
 		dataMs = if Success and typeof(Result) == "number" then Result else nil,
 		rakMs = if Success1 and typeof(Result1) == "number" and Result1 >= 0 then Result1 * 1000 else nil,
 		lastMs = Split,
 		serverMs = Split2,
 		clientMs = Split3,
 		splitRakMs = if PeerStatsPlausibleResult then Split4 else nil,
-		loss = if PeerStatsPlausibleResult then v2 else nil,
-		resendMsgs = if PeerStatsPlausibleResult then v3 else nil
+		loss = if PeerStatsPlausibleResult then PacketlossLastSecond else nil,
+		resendMsgs = if PeerStatsPlausibleResult then MessagesInResendQueue else nil
 	}
-	local ResendBytes = nil
+	local BytesInResendQueue = nil
 	
 	if StatsService and PeerStatsPlausibleResult then
-		local BytesInResendQueue = StatsService:FindFirstChild("bytesInResendQueue")
-		
-		if BytesInResendQueue then
-			local Success5, Result5 = pcall(function()
-				-- upvalues: BytesInResendQueue (copy)
-				return BytesInResendQueue:GetValue()
-			end)
-			ResendBytes = if Success5 and typeof(Result5) == "number" then Result5 else nil
-		else
-			ResendBytes = nil
-		end
+		BytesInResendQueue = stageValue(StatsService, "bytesInResendQueue")
 	else
-		ResendBytes = nil
+		BytesInResendQueue = nil
 	end
-	config.resendBytes = ResendBytes
-	local SendKbps = nil
+	Data.resendBytes = BytesInResendQueue
+	local SendKBps = nil
 	
 	if ServerStatsItem then
-		local SendKBps = ServerStatsItem:FindFirstChild("Send kBps")
-		
-		if SendKBps then
-			local Success6, Result6 = pcall(function()
-				-- upvalues: SendKBps (copy)
-				return SendKBps:GetValue()
-			end)
-			SendKbps = if Success6 and typeof(Result6) == "number" then Result6 else nil
-		else
-			SendKbps = nil
-		end
+		SendKBps = stageValue(ServerStatsItem, "Send kBps")
 	else
-		SendKbps = nil
+		SendKBps = nil
 	end
-	config.sendKbps = SendKbps
-	local ReceiveKbps = nil
+	Data.sendKbps = SendKBps
+	local ReceiveKBps = nil
 	
 	if ServerStatsItem then
-		local ReceiveKBps = ServerStatsItem:FindFirstChild("Receive kBps")
-		
-		if ReceiveKBps then
-			local Success7, Result7 = pcall(function()
-				-- upvalues: ReceiveKBps (copy)
-				return ReceiveKBps:GetValue()
-			end)
-			ReceiveKbps = if Success7 and typeof(Result7) == "number" then Result7 else nil
-		else
-			ReceiveKbps = nil
-		end
+		ReceiveKBps = stageValue(ServerStatsItem, "Receive kBps")
 	else
-		ReceiveKbps = nil
+		ReceiveKBps = nil
 	end
-	config.receiveKbps = ReceiveKbps
-	config.congested = if v1 and PeerStatsPlausibleResult then v1 ~= 0 else nil
-	config.peerStatsInvalid = not PeerStatsPlausibleResult
+	Data.receiveKbps = ReceiveKBps
+	Data.congested = if IsLimitedByCongestionControl and PeerStatsPlausibleResult then IsLimitedByCongestionControl ~= 0 else nil
+	Data.peerStatsInvalid = not PeerStatsPlausibleResult
 	
-	return config
+	return Data
 end
 
-local _ = function()
+local function readAuthorityMode()
 	local Success, Result = pcall(function()
 		return workspace.AuthorityMode
 	end)
@@ -260,7 +182,7 @@ return function(p2)
 		local InputBeganConnection = UserInputService1.InputBegan:Connect(function(Input)
 			-- upvalues: IsToggleChordModule (upval), UserInputService1 (upval), UseStateResult2 (upval), AuthorizeToggleFunction (upval)
 			if not IsToggleChordModule(Input, UserInputService1) or UserInputService1:GetFocusedTextBox() ~= nil then return end
-			local function _()
+			local function toggle()
 				-- upvalues: UseStateResult2 (upval)
 				UseStateResult2(function(p3): boolean
 					return not p3
@@ -276,8 +198,6 @@ return function(p2)
 						end)
 					end
 				end)
-				
-				return
 			else
 				UseStateResult2(function(p3): boolean
 					return not p3
@@ -305,13 +225,13 @@ return function(p2)
 			Count += 1
 			Largest = math.max(Largest, DeltaTime)
 		end)
-		local t = {}
+		local T = {}
 		local List = {}
 		local Elapsed = os.clock() - 1
 		task.spawn(function()
-			-- upvalues: readPings (upval), Stats (upval), ExperienceService (upval), GameplayModule (upval), t (copy), List (copy), FormatModule (upval), Elapsed (ref), Flag (ref), Count (ref), Largest (ref), UseStateResult2_1 (upval)
+			-- upvalues: readPings (upval), Stats (upval), ExperienceService (upval), GameplayModule (upval), T (copy), List (copy), FormatModule (upval), Elapsed (ref), Flag (ref), Count (ref), Largest (ref), UseStateResult2_1 (upval)
 			local function poll()
-				-- upvalues: readPings (upval), Stats (upval), ExperienceService (upval), GameplayModule (upval), t (upval), List (upval), FormatModule (upval), Elapsed (upval), Flag (upval), Count (upval), Largest (upval), UseStateResult2_1 (upval)
+				-- upvalues: readPings (upval), Stats (upval), ExperienceService (upval), GameplayModule (upval), T (upval), List (upval), FormatModule (upval), Elapsed (upval), Flag (upval), Count (upval), Largest (upval), UseStateResult2_1 (upval)
 				local ClockTime = os.clock()
 				local Pings = readPings(Stats)
 				local Success, Result = pcall(function()
@@ -338,13 +258,13 @@ return function(p2)
 				Pings.probeDown = if RecentProbeResult then RecentProbeResult.allSilent else nil
 				local ProbeTargets = {}
 				
-				for _, value in Result3 do
-					local PopCode: string = value.popCode
+				for _, Value in Result3 do
+					local PopCode: string = Value.popCode
 					
 					if CurrentRegionResult and typeof(PopCode) == "string" and string.upper((string.sub(PopCode, 1, 3))) == CurrentRegionResult then
 						table.insert(ProbeTargets, PopCode)
-						local LastSampleEpochMs: number = value.lastSampleEpochMs
-						local Entry: number = t[PopCode]
+						local LastSampleEpochMs: number = Value.lastSampleEpochMs
+						local Entry: number = T[PopCode]
 						
 						if typeof(LastSampleEpochMs) == "number" and LastSampleEpochMs > 0 and LastSampleEpochMs ~= Entry then
 							if Entry and Entry < LastSampleEpochMs then
@@ -354,7 +274,7 @@ return function(p2)
 									table.remove(List, 1)
 								end
 							end
-							t[PopCode] = LastSampleEpochMs
+							T[PopCode] = LastSampleEpochMs
 						end
 					end
 				end
@@ -399,36 +319,40 @@ return function(p2)
 		end
 	end, { UseStateResult })
 	
-	return if UseStateResult then ReactModule.createElement("Frame", {
-		Name = "GameplayPopOverlay",
-		BackgroundTransparency = 0.15,
-		BorderSizePixel = 0,
-		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.new(1, -12, 0, 64),
-		Size = UDim2.fromOffset(460, 0),
-		AutomaticSize = Enum.AutomaticSize.Y,
-		BackgroundColor3 = FormatModule.COLOR_BG
-	}, {
-		Corner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 6) }),
-		Stroke = ReactModule.createElement("UIStroke", { Thickness = 1, Color = FormatModule.COLOR_BORDER }),
-		Padding = ReactModule.createElement("UIPadding", {
-			PaddingTop = UDim.new(0, 8),
-			PaddingBottom = UDim.new(0, 8),
-			PaddingLeft = UDim.new(0, 10),
-			PaddingRight = UDim.new(0, 10)
-		}),
-		Panel = ReactModule.createElement("TextLabel", {
-			BackgroundTransparency = 1,
-			RichText = true,
-			TextWrapped = true,
-			Size = UDim2.fromScale(1, 0),
+	if UseStateResult then
+		return ReactModule.createElement("Frame", {
+			Name = "GameplayPopOverlay",
+			BackgroundTransparency = 0.15,
+			BorderSizePixel = 0,
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.new(1, -12, 0, 64),
+			Size = UDim2.fromOffset(460, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
-			Font = Enum.Font.Code,
-			TextSize = FormatModule.TEXT_SIZE,
-			TextColor3 = FormatModule.COLOR_HEADER,
-			TextXAlignment = Enum.TextXAlignment.Left,
-			TextYAlignment = Enum.TextYAlignment.Top,
-			Text = UseStateResult1
+			BackgroundColor3 = FormatModule.COLOR_BG
+		}, {
+			Corner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 6) }),
+			Stroke = ReactModule.createElement("UIStroke", { Thickness = 1, Color = FormatModule.COLOR_BORDER }),
+			Padding = ReactModule.createElement("UIPadding", {
+				PaddingTop = UDim.new(0, 8),
+				PaddingBottom = UDim.new(0, 8),
+				PaddingLeft = UDim.new(0, 10),
+				PaddingRight = UDim.new(0, 10)
+			}),
+			Panel = ReactModule.createElement("TextLabel", {
+				BackgroundTransparency = 1,
+				RichText = true,
+				TextWrapped = true,
+				Size = UDim2.fromScale(1, 0),
+				AutomaticSize = Enum.AutomaticSize.Y,
+				Font = Enum.Font.Code,
+				TextSize = FormatModule.TEXT_SIZE,
+				TextColor3 = FormatModule.COLOR_HEADER,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextYAlignment = Enum.TextYAlignment.Top,
+				Text = UseStateResult1
+			})
 		})
-	}) else nil
+	else
+		return nil
+	end
 end

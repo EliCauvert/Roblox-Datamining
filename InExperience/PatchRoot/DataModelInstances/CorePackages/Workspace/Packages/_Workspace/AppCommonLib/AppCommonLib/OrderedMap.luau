@@ -1,123 +1,134 @@
-﻿local OrderedMapModule = {}
-OrderedMapModule.__index = OrderedMapModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
 
-function OrderedMapModule.new(GetId, SortPredicate, ...)
-	-- upvalues: OrderedMapModule (copy)
-	local config = {
+local Module = {}
+Module.__index = Module
+
+function Module.new(GetId, SortPredicate, ...)
+	-- upvalues: Module (copy)
+	local Data = {
 		keys = {},
 		values = {},
 		getId = GetId,
 		sortPredicate = SortPredicate
 	}
-	setmetatable(config, OrderedMapModule)
-	OrderedMapModule._InsertInPlace(config, ...)
+	setmetatable(Data, Module)
+	Module._InsertInPlace(Data, ...)
 	
-	return config
+	return Data
 end
 
-function OrderedMapModule:Get(Key)
+function Module:Get(Key)
 	return self.values[Key]
 end
 
-function OrderedMapModule:GetByIndex(p1)
+function Module:GetByIndex(p1)
 	local Key = self.keys[p1]
 	
 	return if Key == nil then nil else self.values[Key]
 end
 
-function OrderedMapModule:GetIds()
+function Module:GetIds()
 	return self.keys
 end
 
-function OrderedMapModule:Length(): number
+function Module:Length(): number
 	return #self.keys
 end
 
-function OrderedMapModule:Delete(...)
-	-- upvalues: OrderedMapModule (copy)
-	local NewOrderedMap = OrderedMapModule.new(self.getId, self.sortPredicate)
+function Module:Delete(...)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new(self.getId, self.sortPredicate)
 	local Selected = select("#", ...)
 	
-	for i, value in pairs(self.values) do
-		NewOrderedMap.values[i] = value
+	for i, Value in pairs(self.values) do
+		NewModule.values[i] = Value
 	end
 	for i1 = 1, Selected do
-		NewOrderedMap.values[select(i1, ...)] = nil
+		NewModule.values[select(i1, ...)] = nil
 	end
-	for _, key in ipairs(self.keys) do
-		if NewOrderedMap.values[key] ~= nil then
-			NewOrderedMap.keys[#NewOrderedMap.keys + 1] = key
+	for _, Key in ipairs(self.keys) do
+		if NewModule.values[Key] ~= nil then
+			NewModule.keys[#NewModule.keys + 1] = Key
 		end
 	end
-	return NewOrderedMap
+	return NewModule
 end
 
-function OrderedMapModule:Insert(...)
-	-- upvalues: OrderedMapModule (copy)
+function Module:Insert(...)
+	-- upvalues: Module (copy)
 	local CopyResult = self:_Copy()
-	OrderedMapModule._InsertInPlace(CopyResult, ...)
+	Module._InsertInPlace(CopyResult, ...)
 	
 	return CopyResult
 end
 
-function OrderedMapModule.First(p1)
-	return if p1.keys[1] then p1:Get(p1.keys[1]) else nil
+function Module:First()
+	if self.keys[1] then
+		return self:Get(self.keys[1])
+	else
+		return nil
+	end
 end
 
-function OrderedMapModule:Last()
+function Module:Last()
 	local CountKeys = #self.keys
 	
-	return if self.keys[CountKeys] then self:Get(self.keys[CountKeys]) else nil
+	if self.keys[CountKeys] then
+		return self:Get(self.keys[CountKeys])
+	else
+		return nil
+	end
 end
 
-function OrderedMapModule:CreateIterator()
-	local Count = 0
+function Module:CreateIterator()
+	local Index = 0
 	local CountKeys = #self.keys
 	
 	return function()
-		-- upvalues: Count (ref), CountKeys (copy), self (copy)
-		Count += 1
+		-- upvalues: Index (ref), CountKeys (copy), self (copy)
+		Index += 1
 		
-		if Count <= CountKeys then
-			local Key = self.keys[Count]
+		if Index <= CountKeys then
+			local Key = self.keys[Index]
 			
-			return Key, self.values[Key], Count
+			return Key, self.values[Key], Index
 		else
 			return nil, nil, nil
 		end
 	end
 end
 
-function OrderedMapModule:CreateReverseIterator()
-	local Count = #self.keys + 1
+function Module:CreateReverseIterator()
+	local A = #self.keys + 1
 	
 	return function()
-		-- upvalues: Count (ref), self (copy)
-		Count -= 1
+		-- upvalues: A (ref), self (copy)
+		A -= 1
 		
-		if Count > 0 then
-			local Key = self.keys[Count]
+		if A > 0 then
+			local Key = self.keys[A]
 			
-			return Key, self.values[Key], Count
+			return Key, self.values[Key], A
 		else
 			return nil, nil, nil
 		end
 	end
 end
 
-function OrderedMapModule:Map(Callback)
-	-- upvalues: OrderedMapModule (copy)
-	local NewOrderedMap = OrderedMapModule.new(self.getId, self.sortPredicate)
+function Module:Map(Callback)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new(self.getId, self.sortPredicate)
 	
-	for i, value in self:CreateIterator() do
-		NewOrderedMap:_InsertInPlaceUnsorted(Callback(value, i))
+	for i, Value in self:CreateIterator() do
+		NewModule:_InsertInPlaceUnsorted(Callback(Value, i))
 	end
-	NewOrderedMap:_Sort()
+	NewModule:_Sort()
 	
-	return NewOrderedMap
+	return NewModule
 end
 
-function OrderedMapModule:Merge(...)
+function Module:Merge(...)
 	local CopyResult = nil
 	
 	for i = 1, select("#", ...) do
@@ -127,8 +138,8 @@ function OrderedMapModule:Merge(...)
 			if not CopyResult then
 				CopyResult = self:_Copy()
 			end
-			for _, value in Selected:CreateIterator() do
-				CopyResult:_InsertInPlaceUnsorted(value)
+			for _, Value in Selected:CreateIterator() do
+				CopyResult:_InsertInPlaceUnsorted(Value)
 			end
 		end
 	end
@@ -141,20 +152,20 @@ function OrderedMapModule:Merge(...)
 	end
 end
 
-function OrderedMapModule:_Copy()
-	-- upvalues: OrderedMapModule (copy)
-	local NewOrderedMap = OrderedMapModule.new(self.getId, self.sortPredicate)
+function Module:_Copy()
+	-- upvalues: Module (copy)
+	local NewModule = Module.new(self.getId, self.sortPredicate)
 	
-	for i, key in ipairs(self.keys) do
-		NewOrderedMap.keys[i] = key
+	for i, Key in ipairs(self.keys) do
+		NewModule.keys[i] = Key
 	end
-	for i1, value in pairs(self.values) do
-		NewOrderedMap.values[i1] = value
+	for i1, Value in pairs(self.values) do
+		NewModule.values[i1] = Value
 	end
-	return NewOrderedMap
+	return NewModule
 end
 
-function OrderedMapModule:_InsertInPlaceUnsorted(...)
+function Module:_InsertInPlaceUnsorted(...)
 	for i = 1, select("#", ...) do
 		local Selected = select(i, ...)
 		local Id = self.getId(Selected)
@@ -166,16 +177,16 @@ function OrderedMapModule:_InsertInPlaceUnsorted(...)
 	end
 end
 
-function OrderedMapModule:_Sort()
+function Module:_Sort()
 	table.sort(self.keys, function(A, B)
 		-- upvalues: self (copy)
 		return self.sortPredicate(self.values[A], self.values[B])
 	end)
 end
 
-function OrderedMapModule:_InsertInPlace(...)
+function Module:_InsertInPlace(...)
 	self:_InsertInPlaceUnsorted(...)
 	self:_Sort()
 end
 
-return OrderedMapModule
+return Module

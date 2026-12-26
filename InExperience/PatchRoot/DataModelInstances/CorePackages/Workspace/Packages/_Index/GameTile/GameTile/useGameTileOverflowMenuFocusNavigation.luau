@@ -1,26 +1,30 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Parent = script:FindFirstAncestor("GameTile").Parent
+local AppBloxModule = require(Parent.AppBlox)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local InputHandlersModule = require(Parent.InputHandlers)
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local ResponsiveModule = require(Parent.Responsive)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local GetOverflowMenuSignalStoreFunction = require(Parent.AppBlox).getOverflowMenuSignalStore
+local GetOverflowMenuSignalStoreFunction = AppBloxModule.getOverflowMenuSignalStore
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local GetInputModeStoreFunction = ResponsiveModule.GetInputModeStore
 local FFlagLuaAppFixExplicitFeedbackConsoleTelemetry = SharedFlagsModule.FFlagLuaAppFixExplicitFeedbackConsoleTelemetry
 local FFlagLuaAppGameTileOverflowMenuFocusTransferFix = SharedFlagsModule.FFlagLuaAppGameTileOverflowMenuFocusTransferFix
-local config = {
+local Map = {
 	[Enum.KeyCode.ButtonStart] = FocusNavigationEventNameEnum.OpenQuickMenu
 }
-local config1 = {
+local Map1 = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
 return function(p1, Current, p2, Callback)
-	-- upvalues: ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), GetOverflowMenuSignalStoreFunction (copy), FFlagLuaAppFixExplicitFeedbackConsoleTelemetry (copy), ReactFocusNavigationModule (copy), config (copy), config1 (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), GuiService (copy), FFlagLuaAppGameTileOverflowMenuFocusTransferFix (copy)
+	-- upvalues: ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), GetOverflowMenuSignalStoreFunction (copy), FFlagLuaAppFixExplicitFeedbackConsoleTelemetry (copy), ReactFocusNavigationModule (copy), Map (copy), Map1 (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), GuiService (copy), FFlagLuaAppGameTileOverflowMenuFocusTransferFix (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseRefResult = ReactModule.useRef(false)
 	local UseMemoResult, UseMemoResult2 = ReactModule.useMemo(function()
@@ -52,8 +56,10 @@ return function(p1, Current, p2, Callback)
 		p1,
 		if FFlagLuaAppFixExplicitFeedbackConsoleTelemetry then Callback else nil
 	})
-	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(UseMemoResult, (ReactFocusNavigationModule.useEventMap(config)))
-	local UseEventHandlerMapResult1 = ReactFocusNavigationModule.useEventHandlerMap(UseMemoResult2, (ReactFocusNavigationModule.useEventMap(config1)))
+	local UseEventMapResult = ReactFocusNavigationModule.useEventMap(Map)
+	local UseEventMapResult1 = ReactFocusNavigationModule.useEventMap(Map1)
+	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(UseMemoResult, UseEventMapResult)
+	local UseEventHandlerMapResult1 = ReactFocusNavigationModule.useEventHandlerMap(UseMemoResult2, UseEventMapResult1)
 	ReactModule.useEffect(function()
 		-- upvalues: UseEventHandlerMapResult (copy), p2 (copy)
 		if UseEventHandlerMapResult and p2 then

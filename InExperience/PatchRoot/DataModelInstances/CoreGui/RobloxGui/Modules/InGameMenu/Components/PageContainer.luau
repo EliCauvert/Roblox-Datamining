@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local GuiService = game:GetService("GuiService")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local RoactRodux = InGameMenuDependenciesModule.RoactRodux
@@ -10,8 +13,8 @@ local PagesModule = require(script.Parent.Pages)
 local ConstantsModule = require(script.Parent.Parent.Resources.Constants)
 local ComponentModules = {}
 
-for i, value in pairs(PagesModule.pagesByKey) do
-	ComponentModules[i] = require(value.component)
+for i, Value in pairs(PagesModule.pagesByKey) do
+	ComponentModules[i] = require(Value.component)
 end
 local WithLocalizationModule = require(Parent.Localization.withLocalization)
 local PageContainer = Roact.PureComponent:extend("PageContainer")
@@ -37,55 +40,61 @@ function PageContainer.init(p1, p2)
 		return Text .. "_IGMPageSelectionGroup"
 	end
 	
-	local t = {}
-	local t1 = {}
-	local t2 = {}
+	local T = {}
+	local T1 = {}
+	local T2 = {}
 	p1.pagePositions = {}
 	p1.pageVisibilities = {}
 	
 	for i, _ in pairs(PagesModule.pagesByKey) do
-		local v1: number = if p2.currentPage == i then 1 else 0
-		t[i], t1[i] = Roact.createBinding(v1)
-		t2[i] = v1
-		p1.pagePositions[i] = t[i]:map(function(p3: number): UDim2
-			return UDim2.new(p3 - 1, 0, 0, 0)
+		local A: number = if p2.currentPage == i then 1 else 0
+		local Binding2
+		T[i], Binding2 = Roact.createBinding(A)
+		T1[i] = Binding2
+		T2[i] = A
+		p1.pagePositions[i] = T[i]:map(function(A: number): UDim2
+			return UDim2.new(A - 1, 0, 0, 0)
 		end)
-		p1.pageVisibilities[i] = t[i]:map(function(p3): boolean
+		p1.pageVisibilities[i] = T[i]:map(function(p3): boolean
 			return p3 ~= 0 and p3 ~= 1.25
 		end)
 	end
-	p1.pageMotor = Otter.createGroupMotor(t2)
+	p1.pageMotor = Otter.createGroupMotor(T2)
 	p1.pageMotor:onStep(function(List)
-		-- upvalues: t1 (copy)
-		for i, value in pairs(List) do
-			t1[i](value)
+		-- upvalues: T1 (copy)
+		for i, Value in pairs(List) do
+			T1[i](Value)
 		end
 	end)
 end
 
 function PageContainer.render(p3)
 	-- upvalues: PagesModule (copy), WithLocalizationModule (copy), Roact (copy), ComponentModules (copy), BlurredModalPortalModule (copy), ConstantsModule (copy)
-	local t = {}
+	local T = {}
 	
-	for i, value in pairs(PagesModule.pagesByKey) do
+	for i, Value in pairs(PagesModule.pagesByKey) do
 		local PageVisibility = p3.pageVisibilities[i]
-		t[i] = WithLocalizationModule({ title = value.title })(function(p4)
-			-- upvalues: value (copy), Roact (upval), p3 (copy), i (copy), PageVisibility (copy), ComponentModules (upval), BlurredModalPortalModule (upval)
-			return if value.isModal then Roact.createElement(BlurredModalPortalModule, { Enabled = p3.props.currentPage == i }, {
-				ModalPageContent = Roact.createElement(ComponentModules[i], { pageTitle = p4.title })
-			}) else Roact.createElement("Frame", {
-				Size = UDim2.new(1, 0, 1, 0),
-				Position = p3.pagePositions[i],
-				BackgroundTransparency = 1,
-				ZIndex = value.navigationDepth,
-				Visible = PageVisibility,
-				[Roact.Ref] = function(p5)
-					-- upvalues: p3 (upval), i (upval)
-					p3.onContainerRendered(p5, i)
-				end
-			}, {
-				Page = Roact.createElement(ComponentModules[i], { pageTitle = value.title and p4.title })
-			})
+		T[i] = WithLocalizationModule({ title = Value.title })(function(p4)
+			-- upvalues: Value (copy), Roact (upval), p3 (copy), i (copy), PageVisibility (copy), ComponentModules (upval), BlurredModalPortalModule (upval)
+			if Value.isModal then
+				return Roact.createElement(BlurredModalPortalModule, { Enabled = p3.props.currentPage == i }, {
+					ModalPageContent = Roact.createElement(ComponentModules[i], { pageTitle = p4.title })
+				})
+			else
+				return Roact.createElement("Frame", {
+					Size = UDim2.new(1, 0, 1, 0),
+					Position = p3.pagePositions[i],
+					BackgroundTransparency = 1,
+					ZIndex = Value.navigationDepth,
+					Visible = PageVisibility,
+					[Roact.Ref] = function(p5)
+						-- upvalues: p3 (upval), i (upval)
+						p3.onContainerRendered(p5, i)
+					end
+				}, {
+					Page = Roact.createElement(ComponentModules[i], { pageTitle = Value.title and p4.title })
+				})
+			end
 		end)
 	end
 	return Roact.createElement("Frame", {
@@ -94,7 +103,7 @@ function PageContainer.render(p3)
 		Size = UDim2.new(0, 400, 1, p3.props.controllerBarCount > 0 and -1 * ConstantsModule.ControllerBarHeight or nil),
 		Position = UDim2.new(0, 64, 0, 0),
 		Visible = p3.props.visible
-	}, t)
+	}, T)
 end
 
 function PageContainer.didUpdate(p4, p5, _)
@@ -128,8 +137,8 @@ end
 
 function PageContainer.willUnmount(p6)
 	-- upvalues: PagesModule (copy), GuiService (copy)
-	for i, value in pairs(PagesModule.pagesByKey) do
-		if not value.isModal then
+	for i, Value in pairs(PagesModule.pagesByKey) do
+		if not Value.isModal then
 			GuiService:RemoveSelectionGroup((p6.getSelectionParentNameFromKey(i)))
 		end
 	end

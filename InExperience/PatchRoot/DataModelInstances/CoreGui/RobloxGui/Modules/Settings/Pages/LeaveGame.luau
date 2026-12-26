@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
@@ -55,7 +58,7 @@ local function LeaveButtonsContainer(p1)
 	end
 	local UseRefResult1 = if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule then ReactModule.useRef(false) else nil
 	
-	local function _(Current)
+	local function setLeaving(Current) --[[ Line: 96 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: UseRefResult1 (copy), Callback (ref)
 		UseRefResult1.current = Current
 		Callback(Current)
@@ -74,8 +77,6 @@ local function LeaveButtonsContainer(p1)
 		-- upvalues: UseLastInputResult (copy), Input (upval), UseFocusGuiObjectResult (copy), UseRefResult (copy)
 		if UseLastInputResult == Input.Touch then
 			UseFocusGuiObjectResult(nil)
-			
-			return
 		else
 			UseFocusGuiObjectResult(UseRefResult.current)
 		end
@@ -84,15 +85,14 @@ local function LeaveButtonsContainer(p1)
 	if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule then
 		local SetShowLeavingFunction = p1.setShowLeaving
 		ReactModule.useEffect(function()
-			-- upvalues: SetShowLeavingFunction (copy), UseRefResult1 (copy), Callback (ref), UseFocusGuiObjectResult (copy), UseRefResult (copy)
+			-- upvalues: SetShowLeavingFunction (copy), UseRefResult1 (copy), Callback (ref), UseFocusGuiObjectResult (copy), UseRefResult (copy), setLeaving (copy)
 			if SetShowLeavingFunction then
 				SetShowLeavingFunction(function(Current): boolean
-					-- upvalues: UseRefResult1 (upval), Callback (upval), UseFocusGuiObjectResult (upval), UseRefResult (upval)
+					-- upvalues: UseRefResult1 (upval), Callback (upval), UseFocusGuiObjectResult (upval), UseRefResult (upval), setLeaving (upval)
 					if Current and UseRefResult1.current then
 						return false
 					end
-					UseRefResult1.current = Current
-					Callback(Current)
+					setLeaving(Current)
 					
 					if Current then
 						UseFocusGuiObjectResult(UseRefResult.current)
@@ -109,6 +109,35 @@ local function LeaveButtonsContainer(p1)
 			end
 		end, { SetShowLeavingFunction, UseFocusGuiObjectResult })
 	end
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: FFlagLeaveGameButtonKeepsFocusWhileLeavingModule (upval), UseRefResult1 (copy), Callback (ref), FFlagPioneerLeaveLogsOut (upval), IsPioneerLaunchFunction (upval), LeaveGameModule (upval), PioneerLeaveReason (upval), setLeaving (copy)
+		if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule then
+			if UseRefResult1.current then return end
+			setLeaving(true)
+		end
+		if FFlagPioneerLeaveLogsOut and IsPioneerLaunchFunction() then
+			LeaveGameModule(false, {
+				inhibitAppRating = true,
+				leaveReason = PioneerLeaveReason.Logout,
+				keepSelection = if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule then true else nil
+			})
+		elseif IsPioneerLaunchFunction() then
+			LeaveGameModule(false, {
+				shouldNativeExit = true,
+				keepSelection = if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule then true else nil
+			})
+		else
+			LeaveGameModule(true, if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule then { keepSelection = true } else nil)
+		end
+		if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule and IsPioneerLaunchFunction() then
+			setLeaving(false)
+		end
+	end, { LeaveGameModule })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: p1 (copy), UtilityModule (upval)
+		p1.dontLeaveFromButton(UtilityModule:IsUsingGamepad())
+	end, { UtilityModule, p1.dontLeaveFromButton })
+	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y col",
 		Position = UDim2.new(0, 0, 0, if NoFFlagResponsiveUnitsDeprecateTenFoot then 100 else 0)
@@ -135,32 +164,7 @@ local function LeaveButtonsContainer(p1)
 				variant = ButtonVariant.SoftEmphasis,
 				width = UDim.new(0, if NoFFlagResponsiveUnitsDeprecateTenFoot then 300 else 200),
 				ref = UseRefResult,
-				onActivated = ReactModule.useCallback(function()
-					-- upvalues: FFlagLeaveGameButtonKeepsFocusWhileLeavingModule (upval), UseRefResult1 (copy), Callback (ref), FFlagPioneerLeaveLogsOut (upval), IsPioneerLaunchFunction (upval), LeaveGameModule (upval), PioneerLeaveReason (upval)
-					if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule then
-						if UseRefResult1.current then return end
-						UseRefResult1.current = true
-						Callback(true)
-					end
-					if FFlagPioneerLeaveLogsOut and IsPioneerLaunchFunction() then
-						LeaveGameModule(false, {
-							inhibitAppRating = true,
-							leaveReason = PioneerLeaveReason.Logout,
-							keepSelection = if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule then true else nil
-						})
-					elseif IsPioneerLaunchFunction() then
-						LeaveGameModule(false, {
-							shouldNativeExit = true,
-							keepSelection = if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule then true else nil
-						})
-					else
-						LeaveGameModule(true, if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule then { keepSelection = true } else nil)
-					end
-					if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule and IsPioneerLaunchFunction() then
-						UseRefResult1.current = false
-						Callback(false)
-					end
-				end, { LeaveGameModule }),
+				onActivated = UseResult,
 				isLoading = if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule then v2 else nil,
 				testId = if FFlagPioneerLogoutButtonLabel then "--leave-game-page-button-leave" else nil
 			}),
@@ -170,10 +174,7 @@ local function LeaveButtonsContainer(p1)
 				size = InputSize.Large,
 				variant = ButtonVariant.Subtle,
 				width = UDim.new(0, if NoFFlagResponsiveUnitsDeprecateTenFoot then 300 else 200),
-				onActivated = ReactModule.useCallback(function()
-					-- upvalues: p1 (copy), UtilityModule (upval)
-					p1.dontLeaveFromButton(UtilityModule:IsUsingGamepad())
-				end, { UtilityModule, p1.dontLeaveFromButton }),
+				onActivated = UseResult1,
 				testId = if FFlagPioneerLogoutButtonLabel then "--leave-game-page-button-dont-leave" else nil
 			})
 		})
@@ -193,7 +194,7 @@ local function LeaveGameContainer(p1)
 	})
 end
 
-v1 = (function()
+local function Initialize()
 	-- upvalues: RobloxGui (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), ConstantsModule1 (copy), ReactRobloxModule (copy), ReactModule (copy), LeaveGameContainer (copy), FFlagLeaveGameButtonKeepsFocusWhileLeavingModule (copy)
 	local NewPage = require(RobloxGui.Modules.Settings.SettingsPageFactory):CreateNewPage()
 	NewPage.playsessionid = ""
@@ -257,7 +258,9 @@ v1 = (function()
 	NewPage.Page.Size = UDim2.new(1, 0, 0, 0)
 	
 	return NewPage
-end)()
+end
+
+v1 = Initialize()
 v1.Displayed.Event:connect(function()
 	-- upvalues: v1 (ref), FFlagEnableConsoleExpControls (copy), EnabledResult (copy), FFlagChromeShortcutRemoveRespawnOnLeavePage (copy), ServiceModule (copy), ConstantsModule (copy), ContextActionService (copy)
 	v1.RenderPage()
@@ -267,12 +270,8 @@ v1.Displayed.Event:connect(function()
 	elseif EnabledResult then
 		if FFlagChromeShortcutRemoveRespawnOnLeavePage then
 			ServiceModule:setShortcutBar(ConstantsModule.TILTMENU_LEAVE_DIALOG_SHORTCUTBAR_ID)
-			
-			return
 		else
 			ServiceModule:setShortcutBar(ConstantsModule.TILTMENU_DIALOG_SHORTCUTBAR_ID)
-			
-			return
 		end
 	end
 end)

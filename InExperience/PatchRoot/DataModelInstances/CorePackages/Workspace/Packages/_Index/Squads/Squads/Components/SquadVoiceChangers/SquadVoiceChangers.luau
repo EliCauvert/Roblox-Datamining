@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local FFlagSquadsEnableFoundationTestIdsModule = require(Squads.Flags.FFlagSquadsEnableFoundationTestIds)
 local FoundationModule = require(Parent.Foundation)
@@ -15,7 +18,7 @@ local VoicePackButtonModule = require(script.Parent.VoicePackButton)
 local Enums = FoundationModule.Enums
 local IconSize = Enums.IconSize
 local InputSize = Enums.InputSize
-local config = {
+local Data = {
 	enableTestingTheme = false,
 	closeCentralOverlayThunk = function()
 		return { type = "CloseCentralOverlay" }
@@ -23,8 +26,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: Cryo (copy), config (copy), UseNavigationFunction (copy), UseLocalUserIdFunction (copy), UseParticipantFunction (copy), ReactModule (copy), VoicePackButtonModule (copy), CrossExperienceVoiceManager (copy), FoundationModule (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), BuilderIconsModule (copy), IconSize (copy), Enums (copy), InputSize (copy)
-	local JoinResult = Cryo.Dictionary.join(config, p1)
+	-- upvalues: Cryo (copy), Data (copy), UseNavigationFunction (copy), UseLocalUserIdFunction (copy), UseParticipantFunction (copy), ReactModule (copy), VoicePackButtonModule (copy), CrossExperienceVoiceManager (copy), FoundationModule (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), BuilderIconsModule (copy), IconSize (copy), Enums (copy), InputSize (copy)
+	local JoinResult = Cryo.Dictionary.join(Data, p1)
 	local UseNavigationResult = UseNavigationFunction()
 	local Number: number = tonumber(UseLocalUserIdFunction()) or -1
 	local UseParticipantResult = UseParticipantFunction(Number)
@@ -32,15 +35,15 @@ return function(p1)
 	local IsVoiceChangerActive = if UseParticipantResult then UseParticipantResult.isVoiceChangerActive else nil
 	local IsVoiceChangerHearMyselfActive = if UseParticipantResult then UseParticipantResult.isVoiceChangerHearMyselfActive else nil
 	local WideModeScreenProps = UseNavigationResult.getScreenProps("wideMode", false)
-	local v1 = "bg-surface-0"
-	local v2 = "bg-surface-0"
+	local Str = "bg-surface-0"
+	local Str1 = "bg-surface-0"
 	
 	if JoinResult.enableTestingTheme then
-		v1 = "bg-system-alert"
-		v2 = "bg-system-warning"
+		Str = "bg-system-alert"
+		Str1 = "bg-system-warning"
 	end
-	local t = {}
-	local list = {
+	local T = {}
+	local List = {
 		{ name = "None" },
 		{ name = "Basic" },
 		{ name = "Chipmunk" },
@@ -53,9 +56,9 @@ return function(p1)
 	}
 	
 	local function makeButton(Text, LayoutOrder)
-		-- upvalues: list (copy), JoinResult (copy), ReactModule (upval), VoicePackButtonModule (upval), IsVoiceChangerActive (copy), SelectedVoicePack (copy), CrossExperienceVoiceManager (upval), Number (copy)
-		local Entry = list[Text] or { name = "Voicepack " .. Text }
-		local Name = if JoinResult.fillListWithExtraVoicePacks then Entry.name or "Voicepack " .. Text else Entry.name
+		-- upvalues: List (copy), JoinResult (copy), ReactModule (upval), VoicePackButtonModule (upval), IsVoiceChangerActive (copy), SelectedVoicePack (copy), CrossExperienceVoiceManager (upval), Number (copy)
+		local Item = List[Text] or { name = "Voicepack " .. Text }
+		local Name = if JoinResult.fillListWithExtraVoicePacks then Item.name or "Voicepack " .. Text else Item.name
 		
 		return ReactModule.createElement(VoicePackButtonModule, {
 			LayoutOrder = LayoutOrder,
@@ -78,18 +81,18 @@ return function(p1)
 		})
 	end
 	
-	for i = 1, #list + (if JoinResult.fillListWithExtraVoicePacks then 25 else 0) do
-		t["VoicePackButton_" .. i] = makeButton(i, i)
+	for i = 1, #List + (if JoinResult.fillListWithExtraVoicePacks then 25 else 0) do
+		T["VoicePackButton_" .. i] = makeButton(i, i)
 	end
 	return ReactModule.createElement(FoundationModule.View, {
-		tag = "size-full-full col align-x-center align-y-top gap-large padding-large radius-medium stroke-emphasis " .. v1,
+		tag = "size-full-full col align-x-center align-y-top gap-large padding-large radius-medium stroke-emphasis " .. Str,
 		testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-voice-changers" else nil
 	}, {
 		TopBar = if WideModeScreenProps then ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", LayoutOrder = 1 }, {
 			Title = ReactModule.createElement(FoundationModule.Text, {
 				Text = "Choose voice pack",
 				LayoutOrder = 1,
-				tag = "position-center-center anchor-center-center text-align-x-center text-align-y-center size-full-0 auto-xy text-heading-small radius-medium " .. v2,
+				tag = "position-center-center anchor-center-center text-align-x-center text-align-y-center size-full-0 auto-xy text-heading-small radius-medium " .. Str1,
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-voice-changers--title" else nil
 			}),
 			CloseButton = ReactModule.createElement(FoundationModule.View, {
@@ -115,7 +118,7 @@ return function(p1)
 			Title = ReactModule.createElement(FoundationModule.Text, {
 				Text = "Choose voice pack",
 				LayoutOrder = 1,
-				tag = "position-center-left anchor-center-left text-align-x-left text-align-y-center size-full-0 auto-xy text-heading-small radius-medium " .. v2,
+				tag = "position-center-left anchor-center-left text-align-x-left text-align-y-center size-full-0 auto-xy text-heading-small radius-medium " .. Str1,
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-voice-changers--title" else nil
 			}),
 			CloseButton = ReactModule.createElement(FoundationModule.View, {
@@ -157,8 +160,6 @@ return function(p1)
 						-- upvalues: IsVoiceChangerHearMyselfActive (copy), CrossExperienceVoiceManager (upval), Number (copy)
 						if IsVoiceChangerHearMyselfActive then
 							CrossExperienceVoiceManager.default:disableHearMyself(Number)
-							
-							return
 						else
 							CrossExperienceVoiceManager.default:enableHearMyself(Number)
 						end
@@ -170,7 +171,7 @@ return function(p1)
 		}),
 		ButtonsView = ReactModule.createElement(FoundationModule.View, {
 			LayoutOrder = 4,
-			tag = "fill padding-left-medium padding-right-medium padding-bottom-medium radius-medium size-full-full auto-y col align-x-center align-y-top " .. v2
+			tag = "fill padding-left-medium padding-right-medium padding-bottom-medium radius-medium size-full-full auto-y col align-x-center align-y-top " .. Str1
 		}, {
 			ButtonsScroller = ReactModule.createElement(FoundationModule.ScrollView, {
 				tag = "size-full-0 fill bg-action-subtle",
@@ -182,7 +183,7 @@ return function(p1)
 			}, {
 				Buttons = ReactModule.createElement(FoundationModule.View, {
 					tag = "size-full-0 auto-y col align-x-center align-y-top padding-medium fill"
-				}, t)
+				}, T)
 			})
 		}),
 		BottomDoneButton = if WideModeScreenProps then nil else ReactModule.createElement(FoundationModule.Text, {

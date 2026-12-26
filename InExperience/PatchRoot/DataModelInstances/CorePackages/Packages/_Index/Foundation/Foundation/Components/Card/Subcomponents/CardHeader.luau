@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local _ = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -23,6 +26,62 @@ return function(p1)
 	local Name = if typeof(p1.icon) == "table" then p1.icon.name else p1.icon
 	local Variant = if typeof(p1.icon) == "table" then p1.icon.variant else nil
 	local ScaledLineHeight = if p1.descriptionLineClamp == nil then nil else UseCardHeaderVariantsModuleResult.description.lineHeight * p1.descriptionLineClamp
+	local Element = ReactModule.createElement(ViewModule, {
+		LayoutOrder = 1,
+		tag = UseCardHeaderVariantsModuleResult.headerText.tag,
+		testId = `{p1.testId}--header-content`
+	}, {
+		Badge = if Badge then ReactModule.createElement(ViewModule, {
+			LayoutOrder = 1,
+			tag = UseCardHeaderVariantsModuleResult.badge.tag,
+			testId = `{p1.testId}--badge-container`
+		}, {
+			Badge = ReactModule.createElement(BadgeModule, {
+				text = Badge.text,
+				icon = Badge.icon,
+				variant = Badge.variant,
+				size = UseCardHeaderVariantsModuleResult.badge.size,
+				testId = `{p1.testId}--badge`
+			})
+		}) else nil,
+		Eyebrow = if HasTitle then ReactModule.createElement(TextModule, {
+			LayoutOrder = 2,
+			Text = p1.eyebrow,
+			tag = UseCardHeaderVariantsModuleResult.eyebrow.tag,
+			testId = `{p1.testId}--eyebrow`
+		}) else nil,
+		TitleRow = if p1.title == nil then nil else ReactModule.createElement(ViewModule, {
+			LayoutOrder = 3,
+			tag = UseCardHeaderVariantsModuleResult.titleRow.tag,
+			layout = if Gap then {
+				FillDirection = Enum.FillDirection.Horizontal,
+				Padding = UDim.new(0, Gap)
+			} else nil,
+			testId = `{p1.testId}--title-row`
+		}, {
+			Icon = if Name then ReactModule.createElement(IconModule, {
+				LayoutOrder = 1,
+				name = Name,
+				variant = Variant,
+				size = UseCardHeaderVariantsModuleResult.icon.size,
+				testId = `{p1.testId}--icon`
+			}) else nil,
+			Title = if p1.title then ReactModule.createElement(TextModule, {
+				LayoutOrder = 2,
+				Text = p1.title,
+				tag = UseCardHeaderVariantsModuleResult.title.tag,
+				testId = `{p1.testId}--title`
+			}) else nil
+		}),
+		Description = if p1.description then ReactModule.createElement(TextModule, {
+			LayoutOrder = 4,
+			Text = p1.description,
+			TextTruncate = if ScaledLineHeight then Enum.TextTruncate.AtEnd else nil,
+			sizeConstraint = if ScaledLineHeight then { MaxSize = Vector2.new(math.huge, ScaledLineHeight) } else nil,
+			tag = UseCardHeaderVariantsModuleResult.description.tag,
+			testId = `{p1.testId}--description`
+		}) else nil
+	})
 	
 	return ReactModule.createElement(ViewModule, {
 		LayoutOrder = 1,
@@ -31,63 +90,5 @@ return function(p1)
 			MinSize = Vector2.new(0, GetSharedVariantsModule(UseTokensModuleResult).sizes[InputSizeModule.Small].container.height)
 		},
 		testId = `{p1.testId}--header`
-	}, {
-		Text = ReactModule.createElement(ViewModule, {
-			LayoutOrder = 1,
-			tag = UseCardHeaderVariantsModuleResult.headerText.tag,
-			testId = `{p1.testId}--header-content`
-		}, {
-			Badge = if Badge then ReactModule.createElement(ViewModule, {
-				LayoutOrder = 1,
-				tag = UseCardHeaderVariantsModuleResult.badge.tag,
-				testId = `{p1.testId}--badge-container`
-			}, {
-				Badge = ReactModule.createElement(BadgeModule, {
-					text = Badge.text,
-					icon = Badge.icon,
-					variant = Badge.variant,
-					size = UseCardHeaderVariantsModuleResult.badge.size,
-					testId = `{p1.testId}--badge`
-				})
-			}) else nil,
-			Eyebrow = if HasTitle then ReactModule.createElement(TextModule, {
-				LayoutOrder = 2,
-				Text = p1.eyebrow,
-				tag = UseCardHeaderVariantsModuleResult.eyebrow.tag,
-				testId = `{p1.testId}--eyebrow`
-			}) else nil,
-			TitleRow = if p1.title == nil then nil else ReactModule.createElement(ViewModule, {
-				LayoutOrder = 3,
-				tag = UseCardHeaderVariantsModuleResult.titleRow.tag,
-				layout = if Gap then {
-					FillDirection = Enum.FillDirection.Horizontal,
-					Padding = UDim.new(0, Gap)
-				} else nil,
-				testId = `{p1.testId}--title-row`
-			}, {
-				Icon = if Name then ReactModule.createElement(IconModule, {
-					LayoutOrder = 1,
-					name = Name,
-					variant = Variant,
-					size = UseCardHeaderVariantsModuleResult.icon.size,
-					testId = `{p1.testId}--icon`
-				}) else nil,
-				Title = if p1.title then ReactModule.createElement(TextModule, {
-					LayoutOrder = 2,
-					Text = p1.title,
-					tag = UseCardHeaderVariantsModuleResult.title.tag,
-					testId = `{p1.testId}--title`
-				}) else nil
-			}),
-			Description = if p1.description then ReactModule.createElement(TextModule, {
-				LayoutOrder = 4,
-				Text = p1.description,
-				TextTruncate = if ScaledLineHeight then Enum.TextTruncate.AtEnd else nil,
-				sizeConstraint = if ScaledLineHeight then { MaxSize = Vector2.new(1e999, ScaledLineHeight) } else nil,
-				tag = UseCardHeaderVariantsModuleResult.description.tag,
-				testId = `{p1.testId}--description`
-			}) else nil
-		}),
-		Actions = p1.actions
-	})
+	}, { Text = Element, Actions = p1.actions })
 end

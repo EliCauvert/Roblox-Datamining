@@ -1,4 +1,7 @@
-﻿local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local EditProfile = script:FindFirstAncestor("EditProfile")
 local Parent = EditProfile.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -70,8 +73,6 @@ return function(p1)
 		if MaxDisplayNameCharacters < Length then
 			UseStateResult2_2(UseDisplayNameTextModuleResult.nameTooLongError)
 			UseStateResult2_1(true)
-			
-			return
 		else
 			UseStateResult2_3(true)
 			UseRefResult.current = SetTimeoutFunction(function()

@@ -1,38 +1,41 @@
-﻿return function()
-	local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+return function()
+	local T = {}
 	
 	return {
 		Connect = function(_, p1)
-			-- upvalues: t (copy)
-			local config = { Connected = true }
-			t[config] = p1
+			-- upvalues: T (copy)
+			local Flags = { Connected = true }
+			T[Flags] = p1
 			
-			function config.Disconnect()
-				-- upvalues: config (copy), t (upval)
-				config.Connected = false
-				t[config] = nil
+			function Flags.Disconnect()
+				-- upvalues: Flags (copy), T (upval)
+				Flags.Connected = false
+				T[Flags] = nil
 			end
 			
-			return config
+			return Flags
 		end,
 		Fire = function(_, ...)
-			-- upvalues: t (copy)
-			local t1 = {}
+			-- upvalues: T (copy)
+			local T1 = {}
 			
-			for i, value in t do
-				t1[i] = value
+			for i, Value in T do
+				T1[i] = Value
 			end
-			for i1, value1 in t1 do
+			for i1, Value1 in T1 do
 				if i1.Connected then
-					value1(...)
+					Value1(...)
 				end
 			end
 		end,
 		getListenerCount = function(_): number
-			-- upvalues: t (copy)
+			-- upvalues: T (copy)
 			local Count = 0
 			
-			for _ in t do
+			for _ in T do
 				Count += 1
 			end
 			return Count

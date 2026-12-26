@@ -1,7 +1,10 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local Parent = AvatarExperienceCommon.Parent
 local MutedErrorFunction = require(Parent.Loggers).mutedError
-local HUMANOIDDESCRIPTIONSCALETONAME = require(AvatarExperienceCommon.Constants).HUMANOID_DESCRIPTION_SCALE_TO_NAME
+local HumanoidDescriptionScaleToName = require(AvatarExperienceCommon.Constants).HUMANOID_DESCRIPTION_SCALE_TO_NAME
 local SetHumanoidDescriptionColorsFromBodyColor3sModule = require(script.Parent.setHumanoidDescriptionColorsFromBodyColor3s)
 local SetMakeupDescriptionsModule = require(script.Parent.setMakeupDescriptions)
 local CreateHumanoidDescriptionAccessoryInfoModule = require(script.Parent.createHumanoidDescriptionAccessoryInfo)
@@ -15,7 +18,7 @@ local FFlagAXSpawnEffectSaveRoundTrip = AvatarExperienceFlagsModule.FFlagAXSpawn
 local _ = require(AvatarExperienceCommon.Types.CategoryTypes.CategoryTypes)
 
 return function(p1, p2)
-	-- upvalues: IsValidAssetTypeForOutfitTypeModule (copy), ConstantsModule (copy), CreateHumanoidDescriptionAccessoryInfoModule (copy), FFlagHeadRefinementFacialAnimationToggle (copy), IsMakeupAssetTypeModule (copy), FFlagAXSpawnEffectSaveRoundTrip (copy), IsSpawnEffectAssetTypeModule (copy), MutedErrorFunction (copy), SetMakeupDescriptionsModule (copy), HUMANOIDDESCRIPTIONSCALETONAME (copy), SetHumanoidDescriptionColorsFromBodyColor3sModule (copy)
+	-- upvalues: IsValidAssetTypeForOutfitTypeModule (copy), ConstantsModule (copy), CreateHumanoidDescriptionAccessoryInfoModule (copy), FFlagHeadRefinementFacialAnimationToggle (copy), IsMakeupAssetTypeModule (copy), FFlagAXSpawnEffectSaveRoundTrip (copy), IsSpawnEffectAssetTypeModule (copy), MutedErrorFunction (copy), SetMakeupDescriptionsModule (copy), HumanoidDescriptionScaleToName (copy), SetHumanoidDescriptionColorsFromBodyColor3sModule (copy)
 	local HumanoidDescription = Instance.new("HumanoidDescription")
 	local EquippedAssets = p1.AvatarEditor.Character.EquippedAssets
 	local AvatarScales = p1.AvatarEditor.Character.AvatarScales
@@ -26,34 +29,34 @@ return function(p1, p2)
 		local EquippedAssetEntry = nil
 		local HeadShape = nil
 		
-		for i, equippedAsset in EquippedAssets do
+		for i, EquippedAsset in EquippedAssets do
 			if IsValidAssetTypeForOutfitTypeModule(i, p2) then
 				local List1 = {}
-				local ASSETTYPETOACCESSORYTYPEEntry = ConstantsModule.ASSET_TYPE_TO_ACCESSORY_TYPE[i]
+				local AssetTypeToAccessoryTypeEntry = ConstantsModule.ASSET_TYPE_TO_ACCESSORY_TYPE[i]
 				
-				for i1, value in equippedAsset do
-					if ASSETTYPETOACCESSORYTYPEEntry then
-						table.insert(List, CreateHumanoidDescriptionAccessoryInfoModule(i, i1, value))
+				for i1, Value in EquippedAsset do
+					if AssetTypeToAccessoryTypeEntry then
+						table.insert(List, CreateHumanoidDescriptionAccessoryInfoModule(i, i1, Value))
 					else
 						table.insert(List1, i1)
 					end
 				end
-				if ASSETTYPETOACCESSORYTYPEEntry == nil and #List1 > 0 then
-					local ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry = ConstantsModule.ASSET_TYPE_ID_STRING_TO_HUMANOID_DESCRIPTION_PROP[i]
+				if AssetTypeToAccessoryTypeEntry == nil and #List1 > 0 then
+					local AssetTypeIdStringToHumanoidDescriptionPropEntry = ConstantsModule.ASSET_TYPE_ID_STRING_TO_HUMANOID_DESCRIPTION_PROP[i]
 					local Joined = table.concat(List1, ",")
 					
-					if ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry then
-						if ConstantsModule.BODY_PART_NAME_TO_ENUM[ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry] then
+					if AssetTypeIdStringToHumanoidDescriptionPropEntry then
+						if ConstantsModule.BODY_PART_NAME_TO_ENUM[AssetTypeIdStringToHumanoidDescriptionPropEntry] then
 							local BodyPartDescription = Instance.new("BodyPartDescription")
 							BodyPartDescription.AssetId = List1[1]
 							BodyPartDescription.Parent = HumanoidDescription
-							BodyPartDescription.BodyPart = ConstantsModule.BODY_PART_NAME_TO_ENUM[ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry]
+							BodyPartDescription.BodyPart = ConstantsModule.BODY_PART_NAME_TO_ENUM[AssetTypeIdStringToHumanoidDescriptionPropEntry]
 							
 							if i == ConstantsModule.ASSET_TYPE_NAME_TO_ID_STRING.DynamicHead then
 								HeadShape = nil
 								
-								for _, value1 in List1 do
-									EquippedAssetEntry = equippedAsset[value1]
+								for _, Value in List1 do
+									EquippedAssetEntry = EquippedAsset[Value]
 									
 									if FFlagHeadRefinementFacialAnimationToggle and EquippedAssetEntry and EquippedAssetEntry.staticFacialAnimation ~= nil then
 										StaticFacialAnimation = EquippedAssetEntry.staticFacialAnimation
@@ -68,7 +71,7 @@ return function(p1, p2)
 								end
 							end
 						else
-							HumanoidDescription[ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry] = Joined
+							HumanoidDescription[AssetTypeIdStringToHumanoidDescriptionPropEntry] = Joined
 						end
 					elseif i ~= ConstantsModule.ASSET_TYPE_NAME_TO_ID_STRING.Gear and not IsMakeupAssetTypeModule(i) and (not FFlagAXSpawnEffectSaveRoundTrip or not IsSpawnEffectAssetTypeModule(i)) then
 						MutedErrorFunction(string.format("assetTypeId: %s not recognized as member of humanoidDescription", (tostring(i))))
@@ -84,8 +87,8 @@ return function(p1, p2)
 		end
 	end
 	if AvatarScales then
-		for i2, avatarScale in AvatarScales do
-			HumanoidDescription[HUMANOIDDESCRIPTIONSCALETONAME[i2]] = avatarScale
+		for i, AvatarScale in AvatarScales do
+			HumanoidDescription[HumanoidDescriptionScaleToName[i]] = AvatarScale
 		end
 	end
 	SetHumanoidDescriptionColorsFromBodyColor3sModule(HumanoidDescription, p1.AvatarEditor.Character.BodyColor3s)

@@ -1,4 +1,7 @@
-﻿local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local _ = require(BulkPurchaseApp.Store.Types)
 local _ = require(script.Parent.Parent.BulkPurchaseRequestItem)
 local GetThumbnailUrlModule = require(BulkPurchaseApp.Utils.getThumbnailUrl)
@@ -6,11 +9,11 @@ local FFlagBulkPurchaseEnablePurchaseOptionsModule = require(BulkPurchaseApp.Fla
 local FFlagBulkPurchaseUsesPurchaseOptionDiscountModule = require(BulkPurchaseApp.Flags.FFlagBulkPurchaseUsesPurchaseOptionDiscount)
 
 local function getTimedOptionDays(PurchaseOptions)
-	for _, purchaseOption in PurchaseOptions do
-		if purchaseOption.purchaseOptionType == "timedOption" and purchaseOption.durationInSeconds then
-			local Floored = math.floor(purchaseOption.durationInSeconds / 86400)
+	for _, PurchaseOption in PurchaseOptions do
+		if PurchaseOption.purchaseOptionType == "timedOption" and PurchaseOption.durationInSeconds then
+			local FlooredDurationInSeconds = math.floor(PurchaseOption.durationInSeconds / 86400)
 			
-			return if Floored > 0 then Floored else nil
+			return if FlooredDurationInSeconds > 0 then FlooredDurationInSeconds else nil
 		end
 	end
 	return nil

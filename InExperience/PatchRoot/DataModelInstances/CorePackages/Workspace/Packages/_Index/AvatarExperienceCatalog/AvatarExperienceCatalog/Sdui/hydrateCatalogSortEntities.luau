@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local _ = require(Parent.AvatarExperienceRodux)
 local DataHydrationModule = require(Parent.DataHydration)
@@ -23,8 +26,8 @@ local function getSortedEntries(p1: number)
 	end
 	local List = {}
 	
-	for Id, lastReceivedSort in LastReceivedSorts do
-		table.insert(List, { id = Id, data = lastReceivedSort })
+	for Id, LastReceivedSort in LastReceivedSorts do
+		table.insert(List, { id = Id, data = LastReceivedSort })
 	end
 	table.sort(List, function(A, B): boolean
 		return (A.data.hydrationPriority or 0) < (B.data.hydrationPriority or 0)
@@ -43,31 +46,31 @@ end
 
 local function collectContent(List)
 	-- upvalues: CollectDedupedHydrationContentModule (copy)
-	local t = {}
-	local t1 = {}
+	local T = {}
+	local T1 = {}
 	
-	for _, value in List do
-		local Content = value.data.content
+	for _, Value in List do
+		local Content = Value.data.content
 		
 		if Content then
-			CollectDedupedHydrationContentModule(Content, t, t1, value.data.hydrationCount)
+			CollectDedupedHydrationContentModule(Content, T, T1, Value.data.hydrationCount)
 		end
 	end
-	return t
+	return T
 end
 
 local function groupContentByType(List)
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
-		local Text = tostring(value.type)
+	for _, Value in List do
+		local Text = tostring(Value.type)
 		
-		if not t[Text] then
-			t[Text] = {}
+		if not T[Text] then
+			T[Text] = {}
 		end
-		table.insert(t[Text], value)
+		table.insert(T[Text], Value)
 	end
-	return t
+	return T
 end
 
 return function(Callback, p2, Callback1, p3, p4)
@@ -84,16 +87,14 @@ return function(Callback, p2, Callback1, p3, p4)
 	end
 	local List = {}
 	
-	for _, value in groupContentByType(CollectContentResult) do
-		table.insert(List, (p3.HydrateWidgetContent(p2, value):andThen(function(Result)
-			-- upvalues: BuildHydrationReduxPayloadModule (upval), value (copy), Callback (copy), Callback1 (copy)
+	for _, Value in groupContentByType(CollectContentResult) do
+		table.insert(List, (p3.HydrateWidgetContent(p2, Value):andThen(function(Result)
+			-- upvalues: BuildHydrationReduxPayloadModule (upval), Value (copy), Callback (copy), Callback1 (copy)
 			local ResponseBody = if Result then Result.responseBody else nil
 			local HydratedContent = if ResponseBody then ResponseBody.hydratedContent else nil
 			
 			if HydratedContent ~= nil then
-				Callback(Callback1((BuildHydrationReduxPayloadModule(HydratedContent, value))))
-				
-				return
+				Callback(Callback1((BuildHydrationReduxPayloadModule(HydratedContent, Value))))
 			end
 		end):catch(function(Err)
 			-- upvalues: Logging (upval)

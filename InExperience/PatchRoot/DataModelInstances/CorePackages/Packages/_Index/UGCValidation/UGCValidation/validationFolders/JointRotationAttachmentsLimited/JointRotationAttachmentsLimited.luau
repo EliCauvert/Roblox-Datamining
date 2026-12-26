@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -13,16 +16,16 @@ local Categories = {
 local RequiredData = { ValidationEnumsModule.SharedDataMember.rootInstance }
 local UGCValidationJointRotationMaximumHundredthPositionOffset = game:DefineFastInt("UGCValidationJointRotationMaximumHundredthPositionOffset", 1)
 local UGCValidationJointRotationMaximumDegreeOrientationOffset = game:DefineFastInt("UGCValidationJointRotationMaximumDegreeOrientationOffset", 1)
-local config = {
+local Map = {
 	[Enum.AssetType.Torso] = {
 		RightShoulderRigAttachment = CFrame.fromOrientation(0, 0, 0),
-		LeftShoulderRigAttachment = CFrame.fromOrientation(0, 3.141592653589793, 0)
+		LeftShoulderRigAttachment = CFrame.fromOrientation(0, math.pi, 0)
 	},
 	[Enum.AssetType.RightArm] = {
-		RightShoulderRigAttachment = CFrame.fromOrientation(0, 0, -1.5707963267948966)
+		RightShoulderRigAttachment = CFrame.fromOrientation(0, 0, -(math.pi / 2))
 	},
 	[Enum.AssetType.LeftArm] = {
-		LeftShoulderRigAttachment = CFrame.fromOrientation(0, 3.141592653589793, -1.5707963267948966)
+		LeftShoulderRigAttachment = CFrame.fromOrientation(0, math.pi, -(math.pi / 2))
 	}
 }
 
@@ -31,8 +34,8 @@ return {
 	requiredData = RequiredData,
 	fflag = R15plusUtilsModule.checkFlagEnabledForAllowHrd,
 	run = function(p1, p2)
-		-- upvalues: GetAllInstancesWithNameModule (copy), R15plusUtilsModule (copy), ErrorSourceStringsModule (copy), config (copy), GetDiffBetweenOrientationsModule (copy), UGCValidationJointRotationMaximumDegreeOrientationOffset (copy), ValueToStringModule (copy), UGCValidationJointRotationMaximumHundredthPositionOffset (copy)
-		local config1 = {
+		-- upvalues: GetAllInstancesWithNameModule (copy), R15plusUtilsModule (copy), ErrorSourceStringsModule (copy), Map (copy), GetDiffBetweenOrientationsModule (copy), UGCValidationJointRotationMaximumDegreeOrientationOffset (copy), ValueToStringModule (copy), UGCValidationJointRotationMaximumHundredthPositionOffset (copy)
+		local Config = {
 			LeftShoulderRigAttachment = 0,
 			RightShoulderRigAttachment = 0
 		}
@@ -45,16 +48,16 @@ return {
 				p1:fail(ErrorSourceStringsModule.Keys.JointRotAtt_WrongInstanceClass, { instPath = Attachment:GetFullName() })
 				continue
 			end
-			if config1[Parent.Name] == nil then
+			if Config[Parent.Name] == nil then
 				p1:fail(ErrorSourceStringsModule.Keys.JointRotAtt_UnrecognizedParent, { parentPath = Parent:GetFullName() })
-			elseif config1[Parent.Name] == 1 then
+			elseif Config[Parent.Name] == 1 then
 				p1:fail(ErrorSourceStringsModule.Keys.JointRotAtt_MultipleAttachments, { parentPath = Parent:GetFullName() })
 			else
 				local Name = Parent.Name
-				config1[Name] += 1
+				Config[Name] += 1
 				
-				if config[p2.uploadEnum.assetType] ~= nil and config[p2.uploadEnum.assetType][Parent.Name] ~= nil then
-					local Entry = config[p2.uploadEnum.assetType][Parent.Name]
+				if Map[p2.uploadEnum.assetType] ~= nil and Map[p2.uploadEnum.assetType][Parent.Name] ~= nil then
+					local Entry = Map[p2.uploadEnum.assetType][Parent.Name]
 					local AttachmentCFrame = Attachment.CFrame
 					
 					if UGCValidationJointRotationMaximumDegreeOrientationOffset < GetDiffBetweenOrientationsModule(Entry, AttachmentCFrame) then
@@ -64,10 +67,10 @@ return {
 							expectedOrientation = ValueToStringModule((Vector3.new(math.deg(_Vector3.X), math.deg(_Vector3.Y), (math.deg(_Vector3.Z)))))
 						})
 					end
-					if UGCValidationJointRotationMaximumHundredthPositionOffset / 100 < (AttachmentCFrame.Position - vector.create(0, 0, 0)).Magnitude then
+					if UGCValidationJointRotationMaximumHundredthPositionOffset / 100 < (AttachmentCFrame.Position - Vector3.new(0, 0, 0)).Magnitude then
 						p1:fail(ErrorSourceStringsModule.Keys.JointRotAtt_Moved, {
 							instPath = Attachment:GetFullName(),
-							expectedPosition = ValueToStringModule(vector.create(0, 0, 0))
+							expectedPosition = ValueToStringModule(Vector3.new(0, 0, 0))
 						})
 					end
 				end

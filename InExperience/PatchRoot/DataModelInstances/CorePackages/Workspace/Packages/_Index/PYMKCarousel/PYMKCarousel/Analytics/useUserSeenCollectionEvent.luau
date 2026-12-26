@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script.Parent.Parent
 local ConstantsModule = require(Parent.Common.Constants)
 local DependenciesModule = require(Parent.dependencies)
@@ -25,15 +28,15 @@ local Frozen = table.freeze({})
 local GetResult = DataHydrationModule.Presence.PresenceStore.get()
 local GetResult1 = if FFlagMigrateFriendshipStatusesPYMKModule then DataHydrationModule.Friends.FriendsStore.get() else nil
 
-local function _(p1)
+local function getHydratedFriendshipStatus(UserId) --[[ Line: 64 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: GetResult1 (copy)
-	local FriendshipStatus = GetResult1.GetFriendshipStatus(p1, { skipFetch = true })
+	local FriendshipStatus = GetResult1.GetFriendshipStatus(UserId, { skipFetch = true })
 	
 	return if FriendshipStatus then FriendshipStatus.data(false) else nil
 end
 
 return function(Callback, p1)
-	-- upvalues: FFlagMigrateFriendshipStatusesPYMKModule (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), ConstantsModule (copy), FFlagPYMKCarouselStableSelectorsModule (copy), Frozen (copy), FFlagLuaAppEnableSduiHomePage (copy), React (copy), BuildUserSeenCollectionPayloadFunction (copy), EventNamesModule (copy), FFlagLuaAppUserSeenCollectionUnifiedFields (copy), HttpService (copy), RepeatValueFunction (copy), GetResult (copy), GetFriendStatusModule (copy), GetResult1 (copy), FFlagPymkCarouselExtendProps (copy), FormatRecommendationContextTypeFunction (copy), UseBatchedImpressionsFunction (copy), FIntUserSeenCollectionBatchTimeMs (copy)
+	-- upvalues: FFlagMigrateFriendshipStatusesPYMKModule (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), ConstantsModule (copy), FFlagPYMKCarouselStableSelectorsModule (copy), Frozen (copy), FFlagLuaAppEnableSduiHomePage (copy), React (copy), BuildUserSeenCollectionPayloadFunction (copy), EventNamesModule (copy), FFlagLuaAppUserSeenCollectionUnifiedFields (copy), HttpService (copy), RepeatValueFunction (copy), GetResult (copy), GetFriendStatusModule (copy), GetResult1 (copy), FFlagPymkCarouselExtendProps (copy), FormatRecommendationContextTypeFunction (copy), UseBatchedImpressionsFunction (copy), FIntUserSeenCollectionBatchTimeMs (copy), getHydratedFriendshipStatus (copy)
 	local UseSelectorResult = if FFlagMigrateFriendshipStatusesPYMKModule then nil else UseSelectorFunction(function(p2)
 		-- upvalues: GetDeepValueFunction (upval), ConstantsModule (upval), FFlagPYMKCarouselStableSelectorsModule (upval), Frozen (upval)
 		local DeepValue = GetDeepValueFunction(p2, string.format("%s.Friends.friendshipStatus", ConstantsModule.RODUX_KEY))
@@ -61,32 +64,31 @@ return function(Callback, p1)
 	local UseBatchedImpressionsResult = UseBatchedImpressionsFunction({
 		batchTimeMs = FIntUserSeenCollectionBatchTimeMs,
 		mapItem = React.useCallback(function(UserId, p2, p3)
-			-- upvalues: GetResult (upval), GetFriendStatusModule (upval), FFlagMigrateFriendshipStatusesPYMKModule (upval), GetResult1 (upval), UseSelectorResult (ref), FFlagPymkCarouselExtendProps (upval), FFlagLuaAppEnableSduiHomePage (upval), UseSelectorResult1 (ref), FormatRecommendationContextTypeFunction (upval)
+			-- upvalues: GetResult (upval), GetFriendStatusModule (upval), FFlagMigrateFriendshipStatusesPYMKModule (upval), GetResult1 (upval), UseSelectorResult (ref), FFlagPymkCarouselExtendProps (upval), FFlagLuaAppEnableSduiHomePage (upval), UseSelectorResult1 (ref), FormatRecommendationContextTypeFunction (upval), getHydratedFriendshipStatus (upval)
 			if not p3 or p3.isButtonTile or p3.isTooltip then
 				return nil
 			end
 			local DataResult = GetResult.GetPresenceByUserId(tostring(UserId), { skipFetch = true }).data(false) or {}
 			local UniverseId = if DataResult.universeId == nil or tostring(DataResult.universeId) == "" then -1 else DataResult.universeId
-			local config = {
+			local Data = {
 				isRecommendation = true,
 				userId = UserId,
 				index = p3.absolutePosition or p2,
 				presence = DataResult.userPresenceType or "Offline"
 			}
-			local DataResult1 = nil
+			local HydratedFriendshipStatus = nil
 			
 			if FFlagMigrateFriendshipStatusesPYMKModule then
-				local FriendshipStatus = GetResult1.GetFriendshipStatus(UserId, { skipFetch = true })
-				DataResult1 = if FriendshipStatus then FriendshipStatus.data(false) else nil
+				HydratedFriendshipStatus = getHydratedFriendshipStatus(UserId)
 			else
-				DataResult1 = UseSelectorResult[UserId]
+				HydratedFriendshipStatus = UseSelectorResult[UserId]
 			end
-			config.friendStatus = GetFriendStatusModule(DataResult1, if FFlagPymkCarouselExtendProps then if FFlagLuaAppEnableSduiHomePage or p3.hasIncomingFriendRequest ~= nil then p3.hasIncomingFriendRequest else UseSelectorResult1[UserId] elseif FFlagLuaAppEnableSduiHomePage then p3.hasIncomingFriendRequest else UseSelectorResult1[UserId])
-			config.recommendationContextType = if p3.recommendationContextType then FormatRecommendationContextTypeFunction(p3.recommendationContextType) else "None"
-			config.recommendationRank = p3.recommendationRank or -1
-			config.universeId = UniverseId
+			Data.friendStatus = GetFriendStatusModule(HydratedFriendshipStatus, if FFlagPymkCarouselExtendProps then if FFlagLuaAppEnableSduiHomePage or p3.hasIncomingFriendRequest ~= nil then p3.hasIncomingFriendRequest else UseSelectorResult1[UserId] elseif FFlagLuaAppEnableSduiHomePage then p3.hasIncomingFriendRequest else UseSelectorResult1[UserId])
+			Data.recommendationContextType = if p3.recommendationContextType then FormatRecommendationContextTypeFunction(p3.recommendationContextType) else "None"
+			Data.recommendationRank = p3.recommendationRank or -1
+			Data.universeId = UniverseId
 			
-			return config
+			return Data
 		end, {
 			if FFlagMigrateFriendshipStatusesPYMKModule then nil else UseSelectorResult,
 			UseSelectorResult1

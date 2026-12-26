@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -12,15 +15,15 @@ local CreateBuildHomeTabStoreModule = require(BuildExperience.Stores.GetBuildHom
 local _ = require(script.Parent.useBuildHomeTabsViewModel)
 local View = FoundationModule.View
 local CreateNextOrderFunction = ReactUtilsModule.createNextOrder
-local BUILDHOMETAB = CreateBuildHomeTabStoreModule.BUILD_HOME_TAB
+local BuildHomeTab = CreateBuildHomeTabStoreModule.BUILD_HOME_TAB
 
-local function _(p1, p2, p3)
-	return p3 or math.abs(p1 - p2) < 1
+local function isPageShown(TabOrderEntry, p1, IsActiveTabMatch) --[[ Line: 41 | Recovered 3 calls inlined by the compiler ]]
+	return IsActiveTabMatch or math.abs(TabOrderEntry - p1) < 1
 end
 
 local function renderInspirationPage(Frame, Content)
-	-- upvalues: BUILDHOMETAB (copy), ReactModule (copy), View (copy)
-	local Inspiration = BUILDHOMETAB.Inspiration
+	-- upvalues: BuildHomeTab (copy), ReactModule (copy), View (copy), isPageShown (copy)
+	local Inspiration = BuildHomeTab.Inspiration
 	local TabOrderEntry = Frame.tabOrder[Inspiration]
 	
 	return ReactModule.createElement(View, {
@@ -34,8 +37,8 @@ local function renderInspirationPage(Frame, Content)
 		Content = ReactModule.createElement(View, {
 			tag = "size-full",
 			Visible = Frame.pageOffset:map(function(p1): boolean
-				-- upvalues: TabOrderEntry (copy), Frame (copy), Inspiration (copy)
-				return Frame.activeTab == Inspiration or math.abs(TabOrderEntry - p1) < 1
+				-- upvalues: TabOrderEntry (copy), Frame (copy), Inspiration (copy), isPageShown (upval)
+				return isPageShown(TabOrderEntry, p1, Frame.activeTab == Inspiration)
 			end),
 			testId = `BuildHomeTabs.{Inspiration}Content`
 		}, { Content = Content })
@@ -43,7 +46,7 @@ local function renderInspirationPage(Frame, Content)
 end
 
 return function(Frame)
-	-- upvalues: CreateNextOrderFunction (copy), ReactModule (copy), View (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceFoundationTabsModule (copy), FoundationModule (copy), FFlagSubTabSizeSmall (copy), BuildTabStripModule (copy), BUILDHOMETAB (copy), FFlagBuildInspirationTabModule (copy), renderInspirationPage (copy)
+	-- upvalues: CreateNextOrderFunction (copy), ReactModule (copy), View (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceFoundationTabsModule (copy), FoundationModule (copy), FFlagSubTabSizeSmall (copy), BuildTabStripModule (copy), BuildHomeTab (copy), FFlagBuildInspirationTabModule (copy), renderInspirationPage (copy), isPageShown (copy)
 	local TabOrder = Frame.tabOrder
 	local PageOffset = Frame.pageOffset
 	local NextOrder = CreateNextOrderFunction()
@@ -83,18 +86,18 @@ return function(Frame)
 				tag = "size-full",
 				testId = "BuildHomeTabs.GamesPage",
 				Position = PageOffset:map(function(p1): UDim2
-					-- upvalues: TabOrder (copy), BUILDHOMETAB (upval)
-					return UDim2.fromScale(TabOrder[BUILDHOMETAB.Games] - p1, 0)
+					-- upvalues: TabOrder (copy), BuildHomeTab (upval)
+					return UDim2.fromScale(TabOrder[BuildHomeTab.Games] - p1, 0)
 				end)
 			}, {
 				Content = ReactModule.createElement(View, {
 					tag = "size-full",
 					testId = "BuildHomeTabs.GamesContent",
 					Visible = PageOffset:map(function(p1): boolean
-						-- upvalues: TabOrder (copy), BUILDHOMETAB (upval), Frame (copy)
-						local TabOrderEntry = TabOrder[BUILDHOMETAB.Games]
+						-- upvalues: TabOrder (copy), BuildHomeTab (upval), Frame (copy), isPageShown (upval)
+						local TabOrderEntry = TabOrder[BuildHomeTab.Games]
 						
-						return Frame.activeTab == BUILDHOMETAB.Games or math.abs(TabOrderEntry - p1) < 1
+						return isPageShown(TabOrderEntry, p1, Frame.activeTab == BuildHomeTab.Games)
 					end)
 				}, { Content = Frame.gamesContent })
 			}),
@@ -102,22 +105,22 @@ return function(Frame)
 				tag = "size-full",
 				testId = "BuildHomeTabs.PreviewsPage",
 				Position = PageOffset:map(function(p1): UDim2
-					-- upvalues: TabOrder (copy), BUILDHOMETAB (upval)
-					return UDim2.fromScale(TabOrder[BUILDHOMETAB.Previews] - p1, 0)
+					-- upvalues: TabOrder (copy), BuildHomeTab (upval)
+					return UDim2.fromScale(TabOrder[BuildHomeTab.Previews] - p1, 0)
 				end)
 			}, {
 				Content = ReactModule.createElement(View, {
 					tag = "size-full",
 					testId = "BuildHomeTabs.PreviewsContent",
 					Visible = PageOffset:map(function(p1): boolean
-						-- upvalues: TabOrder (copy), BUILDHOMETAB (upval), Frame (copy)
-						local TabOrderEntry = TabOrder[BUILDHOMETAB.Previews]
+						-- upvalues: TabOrder (copy), BuildHomeTab (upval), Frame (copy), isPageShown (upval)
+						local TabOrderEntry = TabOrder[BuildHomeTab.Previews]
 						
-						return Frame.activeTab == BUILDHOMETAB.Previews or math.abs(TabOrderEntry - p1) < 1
+						return isPageShown(TabOrderEntry, p1, Frame.activeTab == BuildHomeTab.Previews)
 					end)
 				}, { Content = Frame.previewsContent })
 			}),
-			InspirationPage = if FFlagBuildInspirationTabModule and Frame.inspirationContent and TabOrder[BUILDHOMETAB.Inspiration] ~= nil then renderInspirationPage(Frame, Frame.inspirationContent) else nil
+			InspirationPage = if FFlagBuildInspirationTabModule and Frame.inspirationContent and TabOrder[BuildHomeTab.Inspiration] ~= nil then renderInspirationPage(Frame, Frame.inspirationContent) else nil
 		})
 	})
 end

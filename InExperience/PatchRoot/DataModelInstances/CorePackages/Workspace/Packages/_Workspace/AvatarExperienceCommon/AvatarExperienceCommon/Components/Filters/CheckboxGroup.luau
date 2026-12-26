@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local View = require(Parent.Foundation).View
@@ -16,8 +19,8 @@ local function CheckboxGroup(Gui)
 		-- upvalues: Gui (copy), UseRefCacheResult1 (copy), UseBindingResult2 (copy)
 		local Total = 0
 		
-		for _, item in Gui.items do
-			Total += UseRefCacheResult1[item.id].current or 0
+		for _, Item in Gui.items do
+			Total += UseRefCacheResult1[Item.id].current or 0
 		end
 		UseBindingResult2(Total)
 		
@@ -30,27 +33,27 @@ local function CheckboxGroup(Gui)
 		UseBindingResult2,
 		Gui.onHeightChanged
 	})
-	local config = {
+	local Data = {
 		layout = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			Padding = UDim.new(0, 1)
 		})
 	}
 	
-	for LayoutOrder, item in Gui.items do
-		local HasFoundIndex: boolean = if Gui.selectedValue then table.find(Gui.selectedValue, item.id) ~= nil else false
+	for LayoutOrder, Item in Gui.items do
+		local HasFoundIndex: boolean = if Gui.selectedValue then table.find(Gui.selectedValue, Item.id) ~= nil else false
 		local UseRefCacheResultEntry = UseRefCacheResult["defaultChild-" .. LayoutOrder]
-		config["checkboxItem" .. item.id] = ReactModule.createElement(Focusable[CheckboxButtonItemModule], {
-			id = item.id,
-			text = item.text,
+		Data["checkboxItem" .. Item.id] = ReactModule.createElement(Focusable[CheckboxButtonItemModule], {
+			id = Item.id,
+			text = Item.text,
 			onActivated = Gui.onActivated,
 			isSelected = HasFoundIndex,
-			isDisabled = item.isDisabled,
+			isDisabled = Item.isDisabled,
 			layoutOrder = LayoutOrder,
 			itemHeight = Gui.itemHeight,
-			customView = item.customView,
-			expandedView = item.expandedView,
-			expandedViewHeight = item.expandedViewHeight,
+			customView = Item.customView,
+			expandedView = Item.expandedView,
+			expandedViewHeight = Item.expandedViewHeight,
 			useDefaultControlState = Gui.useDefaultControlState,
 			hideDivider = Gui.hideDividers or LayoutOrder == #Gui.items,
 			ref = UseRefCacheResult[LayoutOrder],
@@ -60,17 +63,17 @@ local function CheckboxGroup(Gui)
 			NextSelectionUp = if LayoutOrder > 1 then UseRefCacheResult[LayoutOrder - 1] else nil,
 			NextSelectionDown = if LayoutOrder < #Gui.items then UseRefCacheResult[LayoutOrder + 1] else nil,
 			onHeightChanged = ReactModule.useCallback(function(Current)
-				-- upvalues: UseRefCacheResult1 (copy), item (copy), UseResult (copy)
-				UseRefCacheResult1[item.id].current = Current
+				-- upvalues: UseRefCacheResult1 (copy), Item (copy), UseResult (copy)
+				UseRefCacheResult1[Item.id].current = Current
 				UseResult()
-			end, { item.id, UseRefCacheResult1, UseResult })
+			end, { Item.id, UseRefCacheResult1, UseResult })
 		})
 	end
-	local v1: boolean = Gui.items and #Gui.items > 0
+	local Enabled: boolean = Gui.items and #Gui.items > 0
 	
-	return ReactModule.createElement(v1 and Focusable[View] or View, {
+	return ReactModule.createElement(Enabled and Focusable[View] or View, {
 		BackgroundTransparency = 1,
-		defaultChild = v1 and UseRefCacheResult[1] or nil,
+		defaultChild = Enabled and UseRefCacheResult[1] or nil,
 		Size = UseBindingResult:map(function(YOffset): UDim2
 			return UDim2.new(1, 0, 0, YOffset)
 		end),
@@ -79,9 +82,9 @@ local function CheckboxGroup(Gui)
 		NextSelectionRight = Gui.NextSelectionRight,
 		NextSelectionDown = Gui.NextSelectionDown,
 		NextSelectionUp = Gui.NextSelectionUp,
-		restorePreviousChildFocus = v1 or nil,
+		restorePreviousChildFocus = Enabled or nil,
 		ref = Gui.frameRef
-	}, config)
+	}, Data)
 end
 
 return ReactModule.forwardRef(function(p1, FrameRef)

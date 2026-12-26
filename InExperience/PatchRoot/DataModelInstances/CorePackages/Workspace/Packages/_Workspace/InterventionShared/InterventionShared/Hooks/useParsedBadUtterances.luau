@@ -1,4 +1,7 @@
-﻿local InterventionShared = script:FindFirstAncestor("InterventionShared")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local InterventionShared = script:FindFirstAncestor("InterventionShared")
 local Parent = InterventionShared.Parent
 local LocalPlayer = game:GetService("Players").LocalPlayer
 local CryoModule = require(Parent.Cryo)
@@ -11,28 +14,28 @@ return function(List, p1)
 	local LabelTranslationKey = if p1 then p1.labelTranslationKey else nil
 	local ShouldAddPlayerName = if p1 then p1.shouldAddPlayerName else nil
 	local FeatureInExperienceInterventionLabelPlayers = {}
-	local t = {}
+	local T = {}
 	
 	if LabelTranslationKey and LabelTranslationKey ~= "" then
-		t[LabelTranslationKey] = "Feature.NotApproved." .. LabelTranslationKey
+		T[LabelTranslationKey] = "Feature.NotApproved." .. LabelTranslationKey
 	end
-	for _, value in List do
-		local UtteranceText = value.utteranceText
+	for _, Value in List do
+		local UtteranceText = Value.utteranceText
 		table.insert(FeatureInExperienceInterventionLabelPlayers, if LocalPlayer and ShouldAddPlayerName then NewResult:Format("Feature.InExperienceIntervention.Label.Player", { username = LocalPlayer.Name, evidence = UtteranceText }) else UtteranceText)
-		t[value.labelTranslationKey] = "Feature.NotApproved." .. value.labelTranslationKey
+		T[Value.labelTranslationKey] = "Feature.NotApproved." .. Value.labelTranslationKey
 	end
-	local UseLocalizationResult = UseLocalizationFunction(t)
-	local t1 = {}
+	local UseLocalizationResult = UseLocalizationFunction(T)
+	local T1 = {}
 	
-	for i, _ in t do
+	for i, _ in T do
 		local UseLocalizationResultEntry = UseLocalizationResult[i]
 		
 		if UseLocalizationResultEntry and UseLocalizationResultEntry ~= "" then
-			t1[UseLocalizationResultEntry] = true
+			T1[UseLocalizationResultEntry] = true
 		end
 	end
 	return {
 		textItems = CryoModule.List.reverse(FeatureInExperienceInterventionLabelPlayers),
-		abuseTypes = CryoModule.Dictionary.keys(t1)
+		abuseTypes = CryoModule.Dictionary.keys(T1)
 	}
 end

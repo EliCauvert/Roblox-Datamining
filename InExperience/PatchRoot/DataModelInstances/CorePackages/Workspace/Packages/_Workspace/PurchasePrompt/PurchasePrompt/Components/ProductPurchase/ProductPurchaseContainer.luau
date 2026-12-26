@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 40.4ms ]]
+
+local GuiService = game:GetService("GuiService")
 local ContextActionService = game:GetService("ContextActionService")
 local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
@@ -116,26 +119,26 @@ local function isRelevantRequestType(RequestType, PurchaseFlow, InitializingPurc
 	return FFlagUnifiedPurchaseAddSkeleton and InitializingPurchase == PromptStateModule.InitializingPurchase and PurchaseFlow == PurchaseFlowModule.RobuxUpsellV2 or PurchaseFlow ~= PurchaseFlowModule.RobuxUpsellV2 and PurchaseFlow ~= PurchaseFlowModule.LargeRobuxUpsell and (RequestType == RequestTypeModule.Asset or (RequestType == RequestTypeModule.Bundle or (RequestType == RequestTypeModule.GamePass or (RequestType == RequestTypeModule.Product or (RequestType == RequestTypeModule.AvatarCreationFee or (RequestType == RequestTypeModule.Experience or (RequestType == RequestTypeModule.Look or (FFlagEnableUnifiedPurchaseFlowForDevSubs and RequestType == RequestTypeModule.DeveloperSubscription or FFlagLuaAppsEnablePromptVIPServerPurchase and RequestType == RequestTypeModule.VIPServer))))))))
 end
 
-local function _(p1): boolean
+local function isShowingVIPServerPostPurchase(Props): boolean --[[ Line: 199 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: PromptStateModule (copy), RequestTypeModule (copy)
-	return p1.promptState == PromptStateModule.PurchaseComplete and p1.requestType == RequestTypeModule.VIPServer
+	return Props.promptState == PromptStateModule.PurchaseComplete and Props.requestType == RequestTypeModule.VIPServer
 end
 
-local _ = function(DeveloperSubscription, p1, p2): boolean
+local function getIsFiatProduct(RequestType, ProductInfo, ProductPrice): boolean --[[ Line: 203 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), RequestTypeModule (copy)
-	return if FFlagEnableUnifiedPurchaseFlowForDevSubs and DeveloperSubscription == RequestTypeModule.DeveloperSubscription then p1.displayPrice ~= nil and p2 == 0 else false
+	return if FFlagEnableUnifiedPurchaseFlowForDevSubs and RequestType == RequestTypeModule.DeveloperSubscription then ProductInfo.displayPrice ~= nil and ProductPrice == 0 else false
 end
 
-local _ = function(p1)
+local function promptStateToViewName(PromptState) --[[ Line: 211 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: PromptStateModule (copy)
 	return ({
 		[PromptStateModule.RobuxUpsell] = "PurchaseModal",
 		[PromptStateModule.UpsellInProgress] = "RobuxPurchasePending"
-	})[p1]
+	})[PromptState]
 end
 
 function ExtendResult.init(p1)
-	-- upvalues: HttpService (copy), FFlagEnablePurchaseFlowUUIDMigrationModule (copy), LoggingProtocolModule (copy), PurchaseFlowUUIDTelemetryModule (copy), CachedPolicyServiceModule (copy), PromptStateModule (copy), FFlagPurchasePromptUnifiedEventsUseOfferAdjustedPrice (copy), SendUnifiedPurchaseEventLogModule (copy), RemoveDelayedInputForUnifiedPurchaseModal (copy), FFlagSkipBuyDelayForExperienceShopModule (copy), AppContextModule (copy), Players (copy), isRelevantRequestType (copy), FFlagPurchasePromptIgnoreConfirmWhilePurchaseInProgressModule (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy), UnifiedPurchaseEventNameEnumModule (copy), PurchaseErrorModule (copy), IsGenericChallengeResponseModule (copy), RequestTypeModule (copy), PublishAssetAnalyticsModule (copy), ExperienceService (copy), WindowStateModule (copy), ContextActionService (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), VPCModalTypeModule (copy), FFlagAddPerformanceMetricsToUnifiedPurchaseModal (copy), EmitPerformanceMetricsModule (copy), ConstantsModule (copy)
+	-- upvalues: HttpService (copy), FFlagEnablePurchaseFlowUUIDMigrationModule (copy), LoggingProtocolModule (copy), PurchaseFlowUUIDTelemetryModule (copy), CachedPolicyServiceModule (copy), PromptStateModule (copy), FFlagPurchasePromptUnifiedEventsUseOfferAdjustedPrice (copy), SendUnifiedPurchaseEventLogModule (copy), RemoveDelayedInputForUnifiedPurchaseModal (copy), FFlagSkipBuyDelayForExperienceShopModule (copy), AppContextModule (copy), Players (copy), isRelevantRequestType (copy), FFlagPurchasePromptIgnoreConfirmWhilePurchaseInProgressModule (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy), UnifiedPurchaseEventNameEnumModule (copy), PurchaseErrorModule (copy), IsGenericChallengeResponseModule (copy), RequestTypeModule (copy), PublishAssetAnalyticsModule (copy), ExperienceService (copy), WindowStateModule (copy), ContextActionService (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), VPCModalTypeModule (copy), FFlagAddPerformanceMetricsToUnifiedPurchaseModal (copy), EmitPerformanceMetricsModule (copy), ConstantsModule (copy), promptStateToViewName (copy), isShowingVIPServerPostPurchase (copy)
 	p1.state = {
 		isLuobu = false,
 		screenSize = Vector2.new(0, 0),
@@ -154,17 +157,14 @@ function ExtendResult.init(p1)
 	end)()
 	
 	function p1.emitPurchaseFlowEvent(Purchase_event_type, Input_type)
-		-- upvalues: p1 (copy), PromptStateModule (upval), HttpService (upval)
-		local Entry = ({
-			[PromptStateModule.RobuxUpsell] = "PurchaseModal",
-			[PromptStateModule.UpsellInProgress] = "RobuxPurchasePending"
-		})[p1.props.promptState]
+		-- upvalues: p1 (copy), PromptStateModule (upval), HttpService (upval), promptStateToViewName (upval)
+		local PromptStateToViewNameResult = promptStateToViewName(p1.props.promptState)
 		
-		if Entry then
+		if PromptStateToViewNameResult then
 			p1.props.onAnalyticEvent("UserPurchaseFlow", {
 				purchase_flow = "InGameRobuxUpsell",
 				purchase_flow_uuid = p1.props.purchaseFlowUUID,
-				view_name = Entry,
+				view_name = PromptStateToViewNameResult,
 				purchase_event_type = Purchase_event_type,
 				input_type = Input_type,
 				event_metadata = HttpService:JSONEncode({
@@ -176,8 +176,6 @@ function ExtendResult.init(p1)
 					package_robux_amount = tostring(p1.props.robuxPurchaseAmount) or nil
 				})
 			})
-			
-			return
 		end
 	end
 	
@@ -324,14 +322,14 @@ function ExtendResult.init(p1)
 	end
 	
 	function p1.configContextActionService(WindowState)
-		-- upvalues: WindowStateModule (upval), ContextActionService (upval), FFlagLuaAppsEnablePromptVIPServerPurchase (upval), p1 (copy), PromptStateModule (upval), RequestTypeModule (upval)
+		-- upvalues: WindowStateModule (upval), ContextActionService (upval), FFlagLuaAppsEnablePromptVIPServerPurchase (upval), p1 (copy), PromptStateModule (upval), RequestTypeModule (upval), isShowingVIPServerPostPurchase (upval)
 		if WindowState == WindowStateModule.Shown then
 			ContextActionService:BindCoreAction("ProductPurchaseConfirmButtonBind", function(_, UserInputState, _)
-				-- upvalues: FFlagLuaAppsEnablePromptVIPServerPurchase (upval), p1 (upval), PromptStateModule (upval), RequestTypeModule (upval)
+				-- upvalues: FFlagLuaAppsEnablePromptVIPServerPurchase (upval), p1 (upval), PromptStateModule (upval), RequestTypeModule (upval), isShowingVIPServerPostPurchase (upval)
 				if FFlagLuaAppsEnablePromptVIPServerPurchase then
 					local Props = p1.props
 					
-					if Props.promptState == PromptStateModule.PurchaseComplete and Props.requestType == RequestTypeModule.VIPServer then
+					if isShowingVIPServerPostPurchase(Props) then
 						return Enum.ContextActionResult.Pass
 					end
 				end
@@ -340,11 +338,11 @@ function ExtendResult.init(p1)
 				end
 			end, false, Enum.KeyCode.ButtonA)
 			ContextActionService:BindCoreAction("ProductPurchaseCancelButtonBind", function(_, UserInputState, _)
-				-- upvalues: FFlagLuaAppsEnablePromptVIPServerPurchase (upval), p1 (upval), PromptStateModule (upval), RequestTypeModule (upval)
+				-- upvalues: FFlagLuaAppsEnablePromptVIPServerPurchase (upval), p1 (upval), PromptStateModule (upval), RequestTypeModule (upval), isShowingVIPServerPostPurchase (upval)
 				if FFlagLuaAppsEnablePromptVIPServerPurchase then
 					local Props = p1.props
 					
-					if Props.promptState == PromptStateModule.PurchaseComplete and Props.requestType == RequestTypeModule.VIPServer then
+					if isShowingVIPServerPostPurchase(Props) then
 						return Enum.ContextActionResult.Pass
 					end
 				end
@@ -352,8 +350,6 @@ function ExtendResult.init(p1)
 					p1.cancelButtonPressed()
 				end
 			end, false, Enum.KeyCode.ButtonB)
-			
-			return
 		else
 			ContextActionService:UnbindCoreAction("ProductPurchaseConfirmButtonBind")
 			ContextActionService:UnbindCoreAction("ProductPurchaseCancelButtonBind")
@@ -362,7 +358,11 @@ function ExtendResult.init(p1)
 	
 	function p1.getVPCModalType(PromptState)
 		-- upvalues: PromptStateModule (upval), VPCModalTypeModule (upval)
-		return if PromptState == PromptStateModule.EnablePurchaseVPCModal then VPCModalTypeModule.toRawValue(VPCModalTypeModule.EnablePurchase) else VPCModalTypeModule.toRawValue(VPCModalTypeModule.None)
+		if PromptState == PromptStateModule.EnablePurchaseVPCModal then
+			return VPCModalTypeModule.toRawValue(VPCModalTypeModule.EnablePurchase)
+		else
+			return VPCModalTypeModule.toRawValue(VPCModalTypeModule.None)
+		end
 	end
 	
 	function p1.onBuyItemButtonMounted(p2)
@@ -486,7 +486,9 @@ function ExtendResult.getMessageKeysFromPromptState(p1)
 			okText = { key = "CoreScripts.PurchasePrompt.Button.OK" },
 			titleText = { key = "CoreScripts.PurchasePrompt.Title.BuyItem" }
 		}
-	elseif PromptState ~= PromptStateModule.Error then return end
+	elseif PromptState ~= PromptStateModule.Error then
+		return
+	end
 	return if PurchaseError == PurchaseErrorModule.UnknownFailure then {
 		messageText = {
 			key = LocalizationServiceModule.getErrorKey(PurchaseError),
@@ -513,7 +515,7 @@ function ExtendResult.getMessageKeysFromPromptState(p1)
 end
 
 function ExtendResult.determinePrompt(p1)
-	-- upvalues: WindowStateModule (copy), PromptStateModule (copy), isRelevantRequestType (copy), FFlagUnifiedPurchaseAddSkeleton (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), RequestTypeModule (copy), PurchaseClientSessionIdType (copy), SurfaceName (copy), FFlagVIPServerPlusUpsellUsePrivateServerUpsellSurfaceModule (copy), RobloxSubscriptionPurchaseAppModule (copy), RobloxSubscriptionFlowCompleteReason (copy), FFlagAddOnRobloxSubscriptionUpsellSuccessCallbackToUnifiedPurchaseModal (copy), AppContextModule (copy), SurfaceContext (copy), DeriveCartPricingViewFunction (copy), GetUnifiedPurchaseModalTypeModule (copy), UnifiedPurchaseModalTypeEnum (copy), ShouldShowBlackbirdUpsellModule (copy), FFlagBlackbirdUpsellGateResaleAndTimedOptionModule (copy), GetBlackbirdUpsellBannerProductInfoModule (copy), FFlagEnableSubscriptionUpsellUnifiedPurchaseEventTelemetry (copy), UnifiedPurchaseEventNameEnumModule (copy), FFlagEnableBlackbirdUpsellImpressionGating (copy), BlackbirdUpsellImpressionTrackerModule (copy), FFlagAddCenterDialogForUnifiedPurchaseModal (copy), Roact (copy), UnifiedProductPurchaseModalV2 (copy), FFlagPurchasePromptSubtitleForTimedOptions (copy), FFlagSkipBuyDelayForExperienceShopModule (copy), UnifiedProductPurchaseModal (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (copy), ProductPurchaseSurface (copy), DesktopUpsellExperiment (copy), ProductPurchaseModal (copy), ProductPurchase (copy), RobuxUpsellModal (copy), ProductPurchaseRobuxUpsell (copy), GetFFlagOpenVngTosForVngRobuxUpsellFunction (copy), GetAppFeaturePoliciesFunction (copy), LeaveRobloxAlert (copy), ReactModule (copy), VIPServerPostPurchaseContainerModule (copy), InteractiveAlert (copy), RobloxTranslatorModule (copy), ButtonType (copy), PurchaseErrorModule (copy), IsGenericChallengeResponseModule (copy), ProductPurchasePromptModule (copy), Images (copy), FFlagAddSurfaceAndProductTypeToPromptCounterModule (copy), Animator (copy), VerifiedParentalConsentDialog (copy), RobuxUpsellModalTooExpensiveFallback (copy), FFlagPurchaseModalTimedOptionExtension (copy)
+	-- upvalues: WindowStateModule (copy), PromptStateModule (copy), isRelevantRequestType (copy), FFlagUnifiedPurchaseAddSkeleton (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), RequestTypeModule (copy), PurchaseClientSessionIdType (copy), SurfaceName (copy), FFlagVIPServerPlusUpsellUsePrivateServerUpsellSurfaceModule (copy), RobloxSubscriptionPurchaseAppModule (copy), RobloxSubscriptionFlowCompleteReason (copy), FFlagAddOnRobloxSubscriptionUpsellSuccessCallbackToUnifiedPurchaseModal (copy), AppContextModule (copy), SurfaceContext (copy), DeriveCartPricingViewFunction (copy), GetUnifiedPurchaseModalTypeModule (copy), UnifiedPurchaseModalTypeEnum (copy), ShouldShowBlackbirdUpsellModule (copy), FFlagBlackbirdUpsellGateResaleAndTimedOptionModule (copy), GetBlackbirdUpsellBannerProductInfoModule (copy), FFlagEnableSubscriptionUpsellUnifiedPurchaseEventTelemetry (copy), UnifiedPurchaseEventNameEnumModule (copy), FFlagEnableBlackbirdUpsellImpressionGating (copy), BlackbirdUpsellImpressionTrackerModule (copy), FFlagAddCenterDialogForUnifiedPurchaseModal (copy), Roact (copy), UnifiedProductPurchaseModalV2 (copy), FFlagPurchasePromptSubtitleForTimedOptions (copy), FFlagSkipBuyDelayForExperienceShopModule (copy), UnifiedProductPurchaseModal (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (copy), ProductPurchaseSurface (copy), DesktopUpsellExperiment (copy), ProductPurchaseModal (copy), ProductPurchase (copy), RobuxUpsellModal (copy), ProductPurchaseRobuxUpsell (copy), GetFFlagOpenVngTosForVngRobuxUpsellFunction (copy), GetAppFeaturePoliciesFunction (copy), LeaveRobloxAlert (copy), ReactModule (copy), VIPServerPostPurchaseContainerModule (copy), InteractiveAlert (copy), RobloxTranslatorModule (copy), ButtonType (copy), PurchaseErrorModule (copy), IsGenericChallengeResponseModule (copy), ProductPurchasePromptModule (copy), Images (copy), FFlagAddSurfaceAndProductTypeToPromptCounterModule (copy), Animator (copy), VerifiedParentalConsentDialog (copy), RobuxUpsellModalTooExpensiveFallback (copy), FFlagPurchaseModalTimedOptionExtension (copy), getIsFiatProduct (copy), isShowingVIPServerPostPurchase (copy)
 	local PurchaseFlow = p1.props.purchaseFlow
 	local PromptState = p1.props.promptState
 	local RequestType = p1.props.requestType
@@ -529,8 +531,114 @@ function ExtendResult.determinePrompt(p1)
 		return nil
 	end
 	if PromptState ~= PromptStateModule.PromptPurchase and PromptState ~= PromptStateModule.PurchaseInProgress and (not FFlagUnifiedPurchaseAddSkeleton or PromptState ~= PromptStateModule.InitializingPurchase) then
-		if PromptState == PromptStateModule.RobuxUpsell or PromptState == PromptStateModule.UpsellInProgress then
-			return if DesktopUpsellExperiment.shouldShowNewModal() then Roact.createElement(RobuxUpsellModal, {
+		if PromptState ~= PromptStateModule.RobuxUpsell and PromptState ~= PromptStateModule.UpsellInProgress then
+			if PromptState == PromptStateModule.LeaveRobloxWarning then
+				return Roact.createElement(LeaveRobloxAlert, {
+					screenSize = p1.state.screenSize,
+					cancelActivated = p1.cancelButtonPressed,
+					continueActivated = p1.confirmButtonPressed
+				})
+			end
+			if FFlagLuaAppsEnablePromptVIPServerPurchase then
+				local Props = p1.props
+				
+				if isShowingVIPServerPostPurchase(Props) then
+					return ReactModule.createElement(VIPServerPostPurchaseContainerModule, { onClose = p1.props.hideWindow })
+				end
+			end
+			if PromptState == PromptStateModule.PurchaseComplete and RequestType == RequestTypeModule.AvatarCreationFee then
+				return Roact.createElement(InteractiveAlert, {
+					bodyText = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAvatarPrompt.PurchaseCompleteDescription"),
+					buttonStackInfo = {
+						buttons = {
+							{
+								buttonType = ButtonType.PrimarySystem,
+								props = {
+									onActivated = p1.confirmButtonPressed,
+									text = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.ResultModalOk"),
+									inputIcon = if p1.props.isGamepadEnabled then "rbxasset://textures/ui/Controls/DesignSystem/ButtonA.png" else nil
+								}
+							}
+						}
+					},
+					screenSize = p1.state.screenSize,
+					title = RobloxTranslatorModule:FormatByKey("CoreScripts.BulkPurchasePrompt.CompletedPrompt.SuccessHeading")
+				})
+			elseif PromptState == PromptStateModule.Error and PurchaseError == PurchaseErrorModule.TwoFactorNeededSettings or IsGenericChallengeResponseModule(PurchaseError) then
+				return ReactModule.createElement(ProductPurchasePromptModule, {
+					includeCancelButton = true,
+					screenSize = p1.state.screenSize,
+					titleIcon = Images["icons/status/error_large"],
+					promptState = PromptState,
+					productInfo = ProductInfo,
+					purchaseError = PurchaseError,
+					economicRestrictionError = p1.props.economicRestrictionError or {},
+					isGamepadEnabled = p1.props.isGamepadEnabled,
+					cancelButtonPressed = p1.cancelButtonPressed,
+					confirmButtonPressed = p1.confirmButtonPressed,
+					isGenericChallengeResponse = IsGenericChallengeResponseModule,
+					useUnifiedPurchaseCompletionModal = p1.props.isUserEligibleForUnifiedPurchaseFlow,
+					surface = if FFlagAddSurfaceAndProductTypeToPromptCounterModule then p1.props.purchaseAnalyticsMetadata and p1.props.purchaseAnalyticsMetadata.surface else nil,
+					productType = if FFlagAddSurfaceAndProductTypeToPromptCounterModule then p1.props.purchaseAnalyticsMetadata and p1.props.purchaseAnalyticsMetadata.productType else nil
+				})
+			elseif PromptState == PromptStateModule.EnablePurchaseVPCModal then
+				return Roact.createElement(Animator, {
+					shouldAnimate = true,
+					shouldShow = PromptState == PromptStateModule.EnablePurchaseVPCModal,
+					renderChildren = function()
+						-- upvalues: Roact (upval), VerifiedParentalConsentDialog (upval), p1 (copy), PromptState (copy)
+						return Roact.createElement(VerifiedParentalConsentDialog, {
+							isActionable = false,
+							screenSize = p1.state.screenSize,
+							modalType = p1.getVPCModalType(PromptState),
+							onDismiss = function()
+								-- upvalues: p1 (upval)
+								p1.confirmButtonPressed()
+							end
+						})
+					end
+				})
+			elseif PromptState == PromptStateModule.Error and PurchaseError == PurchaseErrorModule.NotEnoughRobuxXbox and DesktopUpsellExperiment.shouldShowNewModal() then
+				return Roact.createElement(RobuxUpsellModalTooExpensiveFallback, {
+					screenSize = p1.state.screenSize,
+					product = {
+						itemIcon = ProductInfo.imageUrl,
+						itemName = ProductInfo.name,
+						itemRobuxCost = p1.props.productPrice
+					},
+					balanceAmount = AccountInfo.balance,
+					doneActivated = function()
+						-- upvalues: p1 (copy)
+						p1.cancelButtonPressed()
+						p1.emitPurchaseFlowEvent("UserInput", "Cancel")
+					end
+				})
+			else
+				local HasLaunchAfterPurchaseRootPlaceId: boolean = PromptState == PromptStateModule.PurchaseComplete and p1.props.launchAfterPurchaseRootPlaceId ~= nil
+				
+				return ReactModule.createElement(ProductPurchasePromptModule, {
+					includeCancelButton = false,
+					screenSize = p1.state.screenSize,
+					promptState = PromptState,
+					productInfo = ProductInfo,
+					purchaseError = PurchaseError,
+					economicRestrictionError = p1.props.economicRestrictionError or {},
+					isGamepadEnabled = p1.props.isGamepadEnabled,
+					cancelButtonPressed = p1.cancelButtonPressed,
+					confirmButtonPressed = p1.confirmButtonPressed,
+					isGenericChallengeResponse = IsGenericChallengeResponseModule,
+					useUnifiedPurchaseCompletionModal = p1.props.isUserEligibleForUnifiedPurchaseFlow,
+					isMultiItem = GetUnifiedPurchaseModalTypeModule(p1.props.requestType) == UnifiedPurchaseModalTypeEnum.MultiItem,
+					timedOptionDays = if FFlagPurchasePromptSubtitleForTimedOptions then p1.props.timedOptionDays else nil,
+					completionMessage = if FFlagPurchaseModalTimedOptionExtension then p1.props.completionMessage else nil,
+					launchAfterPurchaseButtonPressed = if HasLaunchAfterPurchaseRootPlaceId then p1.launchAfterPurchaseButtonPressed else nil,
+					launchAfterPurchaseButtonShown = if HasLaunchAfterPurchaseRootPlaceId then p1.launchAfterPurchaseButtonShown else nil,
+					surface = if FFlagAddSurfaceAndProductTypeToPromptCounterModule then p1.props.purchaseAnalyticsMetadata and p1.props.purchaseAnalyticsMetadata.surface else nil,
+					productType = if FFlagAddSurfaceAndProductTypeToPromptCounterModule then p1.props.purchaseAnalyticsMetadata and p1.props.purchaseAnalyticsMetadata.productType else nil
+				})
+			end
+		elseif DesktopUpsellExperiment.shouldShowNewModal() then
+			return Roact.createElement(RobuxUpsellModal, {
 				screenSize = p1.state.screenSize,
 				product = {
 					model = p1.props.humanoidModel,
@@ -562,7 +670,9 @@ function ExtendResult.determinePrompt(p1)
 					cancelControllerIcon = if p1.props.isGamepadEnabled then "rbxasset://textures/ui/Controls/DesignSystem/ButtonB.png" else nil,
 					opensBuyRobuxPage = DesktopUpsellExperiment.getVariant() == DesktopUpsellExperiment.variants.OpenRobuxStore
 				}
-			}) else Roact.createElement(ProductPurchaseRobuxUpsell, {
+			})
+		else
+			return Roact.createElement(ProductPurchaseRobuxUpsell, {
 				screenSize = p1.state.screenSize,
 				isDisabled = PromptState == PromptStateModule.UpsellInProgress,
 				model = p1.props.humanoidModel,
@@ -590,114 +700,9 @@ function ExtendResult.determinePrompt(p1)
 				isVng = GetFFlagOpenVngTosForVngRobuxUpsellFunction() and GetAppFeaturePoliciesFunction().getShowVNGTosForRobuxUpsell()
 			})
 		end
-		if PromptState == PromptStateModule.LeaveRobloxWarning then
-			return Roact.createElement(LeaveRobloxAlert, {
-				screenSize = p1.state.screenSize,
-				cancelActivated = p1.cancelButtonPressed,
-				continueActivated = p1.confirmButtonPressed
-			})
-		end
-		if FFlagLuaAppsEnablePromptVIPServerPurchase then
-			local Props = p1.props
-			
-			if Props.promptState == PromptStateModule.PurchaseComplete and Props.requestType == RequestTypeModule.VIPServer then
-				return ReactModule.createElement(VIPServerPostPurchaseContainerModule, { onClose = p1.props.hideWindow })
-			end
-		end
-		if PromptState == PromptStateModule.PurchaseComplete and RequestType == RequestTypeModule.AvatarCreationFee then
-			return Roact.createElement(InteractiveAlert, {
-				bodyText = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAvatarPrompt.PurchaseCompleteDescription"),
-				buttonStackInfo = {
-					buttons = {
-						{
-							buttonType = ButtonType.PrimarySystem,
-							props = {
-								onActivated = p1.confirmButtonPressed,
-								text = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.ResultModalOk"),
-								inputIcon = if p1.props.isGamepadEnabled then "rbxasset://textures/ui/Controls/DesignSystem/ButtonA.png" else nil
-							}
-						}
-					}
-				},
-				screenSize = p1.state.screenSize,
-				title = RobloxTranslatorModule:FormatByKey("CoreScripts.BulkPurchasePrompt.CompletedPrompt.SuccessHeading")
-			})
-		elseif PromptState == PromptStateModule.Error and PurchaseError == PurchaseErrorModule.TwoFactorNeededSettings or IsGenericChallengeResponseModule(PurchaseError) then
-			return ReactModule.createElement(ProductPurchasePromptModule, {
-				includeCancelButton = true,
-				screenSize = p1.state.screenSize,
-				titleIcon = Images["icons/status/error_large"],
-				promptState = PromptState,
-				productInfo = ProductInfo,
-				purchaseError = PurchaseError,
-				economicRestrictionError = p1.props.economicRestrictionError or {},
-				isGamepadEnabled = p1.props.isGamepadEnabled,
-				cancelButtonPressed = p1.cancelButtonPressed,
-				confirmButtonPressed = p1.confirmButtonPressed,
-				isGenericChallengeResponse = IsGenericChallengeResponseModule,
-				useUnifiedPurchaseCompletionModal = p1.props.isUserEligibleForUnifiedPurchaseFlow,
-				surface = if FFlagAddSurfaceAndProductTypeToPromptCounterModule then p1.props.purchaseAnalyticsMetadata and p1.props.purchaseAnalyticsMetadata.surface else nil,
-				productType = if FFlagAddSurfaceAndProductTypeToPromptCounterModule then p1.props.purchaseAnalyticsMetadata and p1.props.purchaseAnalyticsMetadata.productType else nil
-			})
-		elseif PromptState == PromptStateModule.EnablePurchaseVPCModal then
-			return Roact.createElement(Animator, {
-				shouldAnimate = true,
-				shouldShow = PromptState == PromptStateModule.EnablePurchaseVPCModal,
-				renderChildren = function()
-					-- upvalues: Roact (upval), VerifiedParentalConsentDialog (upval), p1 (copy), PromptState (copy)
-					return Roact.createElement(VerifiedParentalConsentDialog, {
-						isActionable = false,
-						screenSize = p1.state.screenSize,
-						modalType = p1.getVPCModalType(PromptState),
-						onDismiss = function()
-							-- upvalues: p1 (upval)
-							p1.confirmButtonPressed()
-						end
-					})
-				end
-			})
-		elseif PromptState == PromptStateModule.Error and PurchaseError == PurchaseErrorModule.NotEnoughRobuxXbox and DesktopUpsellExperiment.shouldShowNewModal() then
-			return Roact.createElement(RobuxUpsellModalTooExpensiveFallback, {
-				screenSize = p1.state.screenSize,
-				product = {
-					itemIcon = ProductInfo.imageUrl,
-					itemName = ProductInfo.name,
-					itemRobuxCost = p1.props.productPrice
-				},
-				balanceAmount = AccountInfo.balance,
-				doneActivated = function()
-					-- upvalues: p1 (copy)
-					p1.cancelButtonPressed()
-					p1.emitPurchaseFlowEvent("UserInput", "Cancel")
-				end
-			})
-		else
-			local HasLaunchAfterPurchaseRootPlaceId: boolean = PromptState == PromptStateModule.PurchaseComplete and p1.props.launchAfterPurchaseRootPlaceId ~= nil
-			
-			return ReactModule.createElement(ProductPurchasePromptModule, {
-				includeCancelButton = false,
-				screenSize = p1.state.screenSize,
-				promptState = PromptState,
-				productInfo = ProductInfo,
-				purchaseError = PurchaseError,
-				economicRestrictionError = p1.props.economicRestrictionError or {},
-				isGamepadEnabled = p1.props.isGamepadEnabled,
-				cancelButtonPressed = p1.cancelButtonPressed,
-				confirmButtonPressed = p1.confirmButtonPressed,
-				isGenericChallengeResponse = IsGenericChallengeResponseModule,
-				useUnifiedPurchaseCompletionModal = p1.props.isUserEligibleForUnifiedPurchaseFlow,
-				isMultiItem = GetUnifiedPurchaseModalTypeModule(p1.props.requestType) == UnifiedPurchaseModalTypeEnum.MultiItem,
-				timedOptionDays = if FFlagPurchasePromptSubtitleForTimedOptions then p1.props.timedOptionDays else nil,
-				completionMessage = if FFlagPurchaseModalTimedOptionExtension then p1.props.completionMessage else nil,
-				launchAfterPurchaseButtonPressed = if HasLaunchAfterPurchaseRootPlaceId then p1.launchAfterPurchaseButtonPressed else nil,
-				launchAfterPurchaseButtonShown = if HasLaunchAfterPurchaseRootPlaceId then p1.launchAfterPurchaseButtonShown else nil,
-				surface = if FFlagAddSurfaceAndProductTypeToPromptCounterModule then p1.props.purchaseAnalyticsMetadata and p1.props.purchaseAnalyticsMetadata.surface else nil,
-				productType = if FFlagAddSurfaceAndProductTypeToPromptCounterModule then p1.props.purchaseAnalyticsMetadata and p1.props.purchaseAnalyticsMetadata.productType else nil
-			})
-		end
 	elseif p1.props.isUserEligibleForUnifiedPurchaseFlow then
 		local ProductPrice = p1.props.productPrice
-		local IsProductPriceMatch: boolean = if FFlagEnableUnifiedPurchaseFlowForDevSubs and RequestType == RequestTypeModule.DeveloperSubscription then ProductInfo.displayPrice ~= nil and ProductPrice == 0 else false
+		local IsFiatProduct: boolean = getIsFiatProduct(RequestType, ProductInfo, ProductPrice)
 		
 		local function OnBlackbirdUpsellActivated()
 			-- upvalues: p1 (copy), PromptStateModule (upval), WindowStateModule (upval), PurchaseClientSessionIdType (upval), SurfaceName (upval), FFlagVIPServerPlusUpsellUsePrivateServerUpsellSurfaceModule (upval), RequestType (copy), RequestTypeModule (upval), RobloxSubscriptionPurchaseAppModule (upval), RobloxSubscriptionFlowCompleteReason (upval), FFlagAddOnRobloxSubscriptionUpsellSuccessCallbackToUnifiedPurchaseModal (upval), AppContextModule (upval), SurfaceContext (upval)
@@ -705,7 +710,7 @@ function ExtendResult.determinePrompt(p1)
 			p1.props.setWindowState(WindowStateModule.Suspended)
 			local PurchaseFlowUUID = p1.props.purchaseFlowUUID
 			local PurchaseFlowUUID1 = if PurchaseFlowUUID and PurchaseFlowUUID ~= "" then PurchaseFlowUUID else nil
-			local Config = if PurchaseFlowUUID1 then {
+			local Data = if PurchaseFlowUUID1 then {
 				clientSessionIdType = PurchaseClientSessionIdType.PurchaseFlowUUID,
 				clientSessionId = PurchaseFlowUUID1
 			} else nil
@@ -717,17 +722,11 @@ function ExtendResult.determinePrompt(p1)
 							p1.props.purchaseCallbacks.onRobloxSubscriptionUpsellSuccess()
 						end
 						p1.props.retryPurchaseAfterUpsell()
-						
-						return
 					elseif UpsellDismissed == RobloxSubscriptionFlowCompleteReason.UpsellDismissed then
 						p1.props.completeRequest()
-						
-						return
 					else
 						if UpsellDismissed == RobloxSubscriptionFlowCompleteReason.UpsellPurchaseFailed then
 							p1.props.completeRequest()
-							
-							return
 						else
 							p1.props.completeRequest()
 						end
@@ -738,14 +737,14 @@ function ExtendResult.determinePrompt(p1)
 					p1.props.setPromptState(PromptStateModule.PromptPurchase)
 					p1.props.setWindowState(WindowStateModule.Shown)
 				end
-			}, nil, if FFlagVIPServerPlusUpsellUsePrivateServerUpsellSurfaceModule and RequestType == RequestTypeModule.VIPServer then SurfaceName.PrivateServerUpsell else SurfaceName.UnifiedProductPurchaseModal, if AppContextModule.get() == AppContextModule.Enum.IN_APP then SurfaceContext.InApp else SurfaceContext.InGame, nil, if Config then { clientSessionId = Config } else nil)
+			}, nil, if FFlagVIPServerPlusUpsellUsePrivateServerUpsellSurfaceModule and RequestType == RequestTypeModule.VIPServer then SurfaceName.PrivateServerUpsell else SurfaceName.UnifiedProductPurchaseModal, if AppContextModule.get() == AppContextModule.Enum.IN_APP then SurfaceContext.InApp else SurfaceContext.InGame, nil, if Data then { clientSessionId = Data } else nil)
 		end
 		
-		local Price = if IsProductPriceMatch then nil else p1.props.price
+		local Price = if IsFiatProduct then nil else p1.props.price
 		local DeriveCartPricingViewResult = DeriveCartPricingViewFunction(p1.props.cartPricingResponse)
 		local UnifiedPurchaseModalTypeModule = GetUnifiedPurchaseModalTypeModule(RequestType)
-		local ProductPrice1 = if IsProductPriceMatch or DeriveCartPricingViewResult == nil or UnifiedPurchaseModalTypeModule ~= UnifiedPurchaseModalTypeEnum.MultiItem then p1.props.productPrice else DeriveCartPricingViewResult.priceAfterDiscount
-		local BlackbirdUpsellBannerProductInfoModule = if ShouldShowBlackbirdUpsellModule(Price, p1.props.requestType, IsProductPriceMatch, if FFlagBlackbirdUpsellGateResaleAndTimedOptionModule then p1.props.productPayload else nil) and p1.props.robloxSubscriptionProducts then GetBlackbirdUpsellBannerProductInfoModule(p1.props.robloxSubscriptionProducts) else nil
+		local ProductPrice1 = if IsFiatProduct or DeriveCartPricingViewResult == nil or UnifiedPurchaseModalTypeModule ~= UnifiedPurchaseModalTypeEnum.MultiItem then p1.props.productPrice else DeriveCartPricingViewResult.priceAfterDiscount
+		local BlackbirdUpsellBannerProductInfoModule = if ShouldShowBlackbirdUpsellModule(Price, p1.props.requestType, IsFiatProduct, if FFlagBlackbirdUpsellGateResaleAndTimedOptionModule then p1.props.productPayload else nil) and p1.props.robloxSubscriptionProducts then GetBlackbirdUpsellBannerProductInfoModule(p1.props.robloxSubscriptionProducts) else nil
 		
 		local function v149(p2)
 			-- upvalues: p1 (copy), FFlagEnableSubscriptionUpsellUnifiedPurchaseEventTelemetry (upval), BlackbirdUpsellBannerProductInfoModule (copy), UnifiedPurchaseEventNameEnumModule (upval), FFlagEnableBlackbirdUpsellImpressionGating (upval), BlackbirdUpsellImpressionTrackerModule (upval)
@@ -775,66 +774,70 @@ function ExtendResult.determinePrompt(p1)
 			end
 		end
 		
-		return if FFlagAddCenterDialogForUnifiedPurchaseModal and AppContextModule.get() == AppContextModule.Enum.IN_APP then Roact.createElement(UnifiedProductPurchaseModalV2, {
-			product = {
-				itemIcon = ProductInfo.imageUrl,
-				itemName = ProductInfo.name,
-				itemRobuxCost = if IsProductPriceMatch then nil else ProductPrice1,
-				itemDisplayPrice = if IsProductPriceMatch then ProductInfo.displayPrice else nil,
-				itemPrice = Price,
-				model = p1.props.humanoidModel
-			},
-			subtitleView = if FFlagPurchasePromptSubtitleForTimedOptions then p1.props.subtitleView else nil,
-			buttons = {
-				buyItemActivated = p1.confirmButtonPressed,
-				buyItemEnableInputDelayed = p1.isWindowShowAndDoneAnimating() and (p1.buyButtonUsesFoundationInputDelay and not (FFlagSkipBuyDelayForExperienceShopModule and p1.isFromShopSkip())),
-				cancelActivated = p1.cancelButtonPressed,
-				isDisabled = PromptState == PromptStateModule.PurchaseInProgress
-			},
-			postPurchaseActions = p1.props.postPurchaseActions,
-			setPostPurchaseActions = p1.props.setPostPurchaseActions,
-			onBuyItemButtonMounted = OnBuyItemButtonMounted,
-			purchaseModalType = GetUnifiedPurchaseModalTypeModule(p1.props.requestType),
-			robuxBalanceAmount = AccountInfo.balance,
-			isTestPurchase = IsTestPurchase,
-			isLoading = if FFlagUnifiedPurchaseAddSkeleton then PromptState == PromptStateModule.InitializingPurchase else nil,
-			isCartPricingLoading = p1.props.isCartPricingLoading,
-			onBlackbirdUpsellActivated = OnBlackbirdUpsellActivated,
-			BlackbirdUpsellBannerProductInfo = BlackbirdUpsellBannerProductInfoModule,
-			cartPricingResponse = p1.props.cartPricingResponse,
-			onCartOfferAppliedChanged = OnCartOfferAppliedChanged
-		}) else Roact.createElement(UnifiedProductPurchaseModal, {
-			product = {
-				itemIcon = ProductInfo.imageUrl,
-				itemName = ProductInfo.name,
-				itemRobuxCost = if IsProductPriceMatch then nil else p1.props.productPrice,
-				itemDisplayPrice = if IsProductPriceMatch then ProductInfo.displayPrice else nil,
-				itemPrice = Price,
-				model = p1.props.humanoidModel
-			},
-			buttons = {
-				buyItemActivated = p1.confirmButtonPressed,
-				buyItemEnableInputDelayed = p1.isWindowShowAndDoneAnimating() and (p1.buyButtonUsesFoundationInputDelay and not (FFlagSkipBuyDelayForExperienceShopModule and p1.isFromShopSkip())),
-				cancelActivated = p1.cancelButtonPressed,
-				isDisabled = PromptState == PromptStateModule.PurchaseInProgress
-			},
-			postPurchaseActions = p1.props.postPurchaseActions,
-			setPostPurchaseActions = p1.props.setPostPurchaseActions,
-			onBuyItemButtonMounted = OnBuyItemButtonMounted,
-			purchaseModalType = GetUnifiedPurchaseModalTypeModule(p1.props.requestType),
-			robuxBalanceAmount = AccountInfo.balance,
-			isTestPurchase = IsTestPurchase,
-			isMonthlyPrice = if FFlagLuaAppsEnablePromptVIPServerPurchase then ProductInfo.isMonthlyPrice else nil,
-			isFreeWithRobloxPlus = if FFlagLuaAppsEnablePromptVIPServerPurchase then ProductInfo.isFreeWithRobloxPlus else nil,
-			isCartPricingLoading = p1.props.isCartPricingLoading,
-			onBlackbirdUpsellActivated = OnBlackbirdUpsellActivated,
-			BlackbirdUpsellBannerProductInfo = BlackbirdUpsellBannerProductInfoModule,
-			cartPricingResponse = p1.props.cartPricingResponse,
-			onCartOfferAppliedChanged = OnCartOfferAppliedChanged,
-			hideUserRobuxBalance = IsProductPriceMatch or (if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then p1.props.purchaseAnalyticsMetadata and p1.props.purchaseAnalyticsMetadata.surface == ProductPurchaseSurface.Catalog else nil)
-		})
-	else
-		return if DesktopUpsellExperiment.shouldShowNewModal() then Roact.createElement(ProductPurchaseModal, {
+		if FFlagAddCenterDialogForUnifiedPurchaseModal and AppContextModule.get() == AppContextModule.Enum.IN_APP then
+			return Roact.createElement(UnifiedProductPurchaseModalV2, {
+				product = {
+					itemIcon = ProductInfo.imageUrl,
+					itemName = ProductInfo.name,
+					itemRobuxCost = if IsFiatProduct then nil else ProductPrice1,
+					itemDisplayPrice = if IsFiatProduct then ProductInfo.displayPrice else nil,
+					itemPrice = Price,
+					model = p1.props.humanoidModel
+				},
+				subtitleView = if FFlagPurchasePromptSubtitleForTimedOptions then p1.props.subtitleView else nil,
+				buttons = {
+					buyItemActivated = p1.confirmButtonPressed,
+					buyItemEnableInputDelayed = p1.isWindowShowAndDoneAnimating() and (p1.buyButtonUsesFoundationInputDelay and not (FFlagSkipBuyDelayForExperienceShopModule and p1.isFromShopSkip())),
+					cancelActivated = p1.cancelButtonPressed,
+					isDisabled = PromptState == PromptStateModule.PurchaseInProgress
+				},
+				postPurchaseActions = p1.props.postPurchaseActions,
+				setPostPurchaseActions = p1.props.setPostPurchaseActions,
+				onBuyItemButtonMounted = OnBuyItemButtonMounted,
+				purchaseModalType = GetUnifiedPurchaseModalTypeModule(p1.props.requestType),
+				robuxBalanceAmount = AccountInfo.balance,
+				isTestPurchase = IsTestPurchase,
+				isLoading = if FFlagUnifiedPurchaseAddSkeleton then PromptState == PromptStateModule.InitializingPurchase else nil,
+				isCartPricingLoading = p1.props.isCartPricingLoading,
+				onBlackbirdUpsellActivated = OnBlackbirdUpsellActivated,
+				BlackbirdUpsellBannerProductInfo = BlackbirdUpsellBannerProductInfoModule,
+				cartPricingResponse = p1.props.cartPricingResponse,
+				onCartOfferAppliedChanged = OnCartOfferAppliedChanged
+			})
+		else
+			return Roact.createElement(UnifiedProductPurchaseModal, {
+				product = {
+					itemIcon = ProductInfo.imageUrl,
+					itemName = ProductInfo.name,
+					itemRobuxCost = if IsFiatProduct then nil else p1.props.productPrice,
+					itemDisplayPrice = if IsFiatProduct then ProductInfo.displayPrice else nil,
+					itemPrice = Price,
+					model = p1.props.humanoidModel
+				},
+				buttons = {
+					buyItemActivated = p1.confirmButtonPressed,
+					buyItemEnableInputDelayed = p1.isWindowShowAndDoneAnimating() and (p1.buyButtonUsesFoundationInputDelay and not (FFlagSkipBuyDelayForExperienceShopModule and p1.isFromShopSkip())),
+					cancelActivated = p1.cancelButtonPressed,
+					isDisabled = PromptState == PromptStateModule.PurchaseInProgress
+				},
+				postPurchaseActions = p1.props.postPurchaseActions,
+				setPostPurchaseActions = p1.props.setPostPurchaseActions,
+				onBuyItemButtonMounted = OnBuyItemButtonMounted,
+				purchaseModalType = GetUnifiedPurchaseModalTypeModule(p1.props.requestType),
+				robuxBalanceAmount = AccountInfo.balance,
+				isTestPurchase = IsTestPurchase,
+				isMonthlyPrice = if FFlagLuaAppsEnablePromptVIPServerPurchase then ProductInfo.isMonthlyPrice else nil,
+				isFreeWithRobloxPlus = if FFlagLuaAppsEnablePromptVIPServerPurchase then ProductInfo.isFreeWithRobloxPlus else nil,
+				isCartPricingLoading = p1.props.isCartPricingLoading,
+				onBlackbirdUpsellActivated = OnBlackbirdUpsellActivated,
+				BlackbirdUpsellBannerProductInfo = BlackbirdUpsellBannerProductInfoModule,
+				cartPricingResponse = p1.props.cartPricingResponse,
+				onCartOfferAppliedChanged = OnCartOfferAppliedChanged,
+				hideUserRobuxBalance = IsFiatProduct or (if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then p1.props.purchaseAnalyticsMetadata and p1.props.purchaseAnalyticsMetadata.surface == ProductPurchaseSurface.Catalog else nil)
+			})
+		end
+	elseif DesktopUpsellExperiment.shouldShowNewModal() then
+		return Roact.createElement(ProductPurchaseModal, {
 			screenSize = p1.state.screenSize,
 			product = {
 				itemIcon = ProductInfo.imageUrl,
@@ -851,7 +854,9 @@ function ExtendResult.determinePrompt(p1)
 				buyItemEnableInputDelayed = p1.isWindowShowAndDoneAnimating(),
 				cancelActivated = p1.cancelButtonPressed
 			}
-		}) else Roact.createElement(ProductPurchase, {
+		})
+	else
+		return Roact.createElement(ProductPurchase, {
 			screenSize = p1.state.screenSize,
 			isDisabled = PromptState == PromptStateModule.PurchaseInProgress,
 			model = p1.props.humanoidModel,
@@ -994,8 +999,6 @@ end, function(Callback)
 			-- upvalues: Callback (copy), OpenSecuritySettingsModule (upval)
 			if p1 then
 				Callback(OpenSecuritySettingsModule(p1))
-				
-				return
 			else
 				Callback(OpenSecuritySettingsModule())
 			end

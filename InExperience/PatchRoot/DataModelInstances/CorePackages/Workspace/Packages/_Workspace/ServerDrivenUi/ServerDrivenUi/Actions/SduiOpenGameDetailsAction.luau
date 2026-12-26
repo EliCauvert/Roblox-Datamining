@@ -1,4 +1,7 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local CryoModule = require(Parent.Cryo)
 local GetInputModeStoreFunction = require(Parent.Responsive).GetInputModeStore
@@ -18,14 +21,14 @@ local FFlagLuaAppSduiPassSortSubId = require(Parent.SharedFlags).FFlagLuaAppSdui
 local FFlagSduiFixSearchTelemetry = require(Parent.SharedFlags).FFlagSduiFixSearchTelemetry
 local FFlagLuaAppSduiSponsoredTwoByOneTile = require(Parent.SharedFlags).FFlagLuaAppSduiSponsoredTwoByOneTile
 local FFlagSduiForwardAnalyticsDataToGameClick = require(Parent.SharedFlags).FFlagSduiForwardAnalyticsDataToGameClick
-local t = {}
+local T = {}
 
 return function(p1, p2, p3)
-	-- upvalues: SduiErrors (copy), GetInputModeStoreFunction (copy), t (copy), FindAnalyticsFieldInAncestorsFunction (copy), IntervalPerformanceTracker (copy), FFlagSduiFixSearchTelemetry (copy), SduiParsers (copy), FFlagLuaAppSduiSponsoredTwoByOneTile (copy), CryoModule (copy), SponsoredGamesRecordClickFunction (copy), CalculateRowPositionFieldsFunction (copy), FFlagLuaAppSduiPassSortSubId (copy), FFlagSduiForwardAnalyticsDataToGameClick (copy), FilterAndStringifyAnalyticsDataModule (copy), OpenGameDetailsFunction (copy), FFlagLuaAppEdpBottomSheetPeekViewEvents (copy), FFlagEnableExperienceDetailsBottomSheet (copy), AppPage (copy)
+	-- upvalues: SduiErrors (copy), GetInputModeStoreFunction (copy), T (copy), FindAnalyticsFieldInAncestorsFunction (copy), IntervalPerformanceTracker (copy), FFlagSduiFixSearchTelemetry (copy), SduiParsers (copy), FFlagLuaAppSduiSponsoredTwoByOneTile (copy), CryoModule (copy), SponsoredGamesRecordClickFunction (copy), CalculateRowPositionFieldsFunction (copy), FFlagLuaAppSduiPassSortSubId (copy), FFlagSduiForwardAnalyticsDataToGameClick (copy), FilterAndStringifyAnalyticsDataModule (copy), OpenGameDetailsFunction (copy), FFlagLuaAppEdpBottomSheetPeekViewEvents (copy), FFlagEnableExperienceDetailsBottomSheet (copy), AppPage (copy)
 	p3.dependencies.logger.reportCounter(SduiErrors.SduiCounterName.OpenGameDetailsAction, {
 		name = GetInputModeStoreFunction(false).getLastInputType(false)
 	}, true)
-	local ActionParams = p1 and p1.actionParams or t
+	local ActionParams = p1 and p1.actionParams or T
 	local ItemComponentType = FindAnalyticsFieldInAncestorsFunction("itemComponentType", p2)
 	
 	if ItemComponentType == "Tile" or ItemComponentType == "GameTile" then
@@ -48,7 +51,7 @@ return function(p1, p2, p3)
 	if FFlagLuaAppSduiSponsoredTwoByOneTile then
 		PlaceIdOverride = ActionParams.placeIdOverride
 		TileType = FindAnalyticsFieldInAncestorsFunction("tileType", p2)
-		JoinResult = CryoModule.Dictionary.join(ActionParams.experienceJoinData or t, { nativeAdData = NativeAdData, tileType = TileType })
+		JoinResult = CryoModule.Dictionary.join(ActionParams.experienceJoinData or T, { nativeAdData = NativeAdData, tileType = TileType })
 	end
 	local NavigationUniverseId = FindAnalyticsFieldInAncestorsFunction("navigationUniverseId", p2, UniverseId)
 	local CollectionPosition = nil
@@ -79,14 +82,16 @@ return function(p1, p2, p3)
 	local RowPositionFields = CalculateRowPositionFieldsFunction(ItemPosition, ItemsPerRow, StartRowNumber)
 	local AppliedFilters = FindAnalyticsFieldInAncestorsFunction("appliedFilters", p2)
 	local SortSubId = if FFlagLuaAppSduiPassSortSubId then FindAnalyticsFieldInAncestorsFunction("sortSubId", p2) else nil
-	local FilterAndStringifyAnalyticsDataModuleResult = if FFlagSduiForwardAnalyticsDataToGameClick then FilterAndStringifyAnalyticsDataModule(CryoModule.Dictionary.join(CollectionData or t, p2.ancestorAnalyticsData or t, p2.analyticsData or t)) else nil
+	local FilterAndStringifyAnalyticsDataModuleResult = if FFlagSduiForwardAnalyticsDataToGameClick then FilterAndStringifyAnalyticsDataModule(CryoModule.Dictionary.join(CollectionData or T, p2.ancestorAnalyticsData or T, p2.analyticsData or T)) else nil
 	
 	if ActionParams.inheritReferralSession == true then
-		Dependencies.gameAnalytics.reportOpenGameDetailFromGameDetail(if FFlagLuaAppSduiSponsoredTwoByOneTile and PlaceIdOverride then PlaceIdOverride else PlaceId, ItemPosition, TotalNumberOfItems1, SafeParseBooleanResult, NativeAdData, tostring(UniverseId), p3.appPage, (FindAnalyticsFieldInAncestorsFunction("hostUniverseId", p2)))
+		local HostUniverseId = FindAnalyticsFieldInAncestorsFunction("hostUniverseId", p2)
+		Dependencies.gameAnalytics.reportOpenGameDetailFromGameDetail(if FFlagLuaAppSduiSponsoredTwoByOneTile and PlaceIdOverride then PlaceIdOverride else PlaceId, ItemPosition, TotalNumberOfItems1, SafeParseBooleanResult, NativeAdData, tostring(UniverseId), p3.appPage, HostUniverseId)
 	else
 		Dependencies.gameAnalytics.reportOpenGameDetailWithId(if FFlagLuaAppSduiSponsoredTwoByOneTile and PlaceIdOverride then PlaceIdOverride else PlaceId, tostring(CollectionId1), GameSetTargetId, CollectionPosition1, ItemPosition, TotalNumberOfItems1, SafeParseBooleanResult, NativeAdData, tostring(UniverseId), p3.appPage, tostring(NavigationUniverseId), AppliedFilters, TopicDataPosition, true, RowPositionFields.positionInRow, RowPositionFields.rowInSort, RowPositionFields.rowOnPage, HeroUnitId, nil, if FFlagLuaAppSduiSponsoredTwoByOneTile and TileType then TileType else nil, if FFlagLuaAppSduiPassSortSubId and SortSubId then tostring(SortSubId) else nil, if FFlagSduiForwardAnalyticsDataToGameClick then FilterAndStringifyAnalyticsDataModuleResult else nil, Number)
 	end
-	Dependencies.dispatch(OpenGameDetailsFunction(tostring(NavigationUniverseId), Dependencies.getNavigation(), {
+	local Navigation = Dependencies.getNavigation()
+	Dependencies.dispatch(OpenGameDetailsFunction(tostring(NavigationUniverseId), Navigation, {
 		index = ItemPosition,
 		placeIdOverride = if FFlagLuaAppSduiSponsoredTwoByOneTile and PlaceIdOverride then PlaceIdOverride else nil,
 		experienceJoinData = if FFlagLuaAppSduiSponsoredTwoByOneTile and JoinResult then JoinResult else nil,

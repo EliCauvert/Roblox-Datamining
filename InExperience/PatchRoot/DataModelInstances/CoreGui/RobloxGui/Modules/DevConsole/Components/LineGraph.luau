@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.9ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local LineGraphHoverDisplayModule = require(script.Parent.LineGraphHoverDisplay)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local Text = ConstantsModule.Color.Text
@@ -28,8 +31,6 @@ function LineGraph.init(p1)
 		if Input.UserInputType == Enum.UserInputType.MouseMovement then
 			if not p1.state.holdPos then
 				p1:setState({ inputPosition = false })
-				
-				return
 			end
 		elseif Input.UserInputType == Enum.UserInputType.MouseButton1 then
 			p1:setState({ holdPos = not p1.state.holdPos })
@@ -104,11 +105,11 @@ function LineGraph.render(p1)
 			if ScaledX ~= ScaledX1 then
 				local X = ScaledX - ScaledX1
 				local Y = ScaledY - ScaledY1
-				local SquareRoot = math.sqrt(X * X + Y * Y)
+				local SquareRootX = math.sqrt(X * X + Y * Y)
 				table.insert(Frames, RoactModule.createElement("Frame", {
 					BorderSizePixel = 0,
-					Size = UDim2.new(0, SquareRoot, 0, LineWidth),
-					Position = UDim2.new(0, (ScaledX + ScaledX1) / 2 - SquareRoot / 2, 1 - InnerPaddingY, -((ScaledY + ScaledY1) / 2)),
+					Size = UDim2.new(0, SquareRootX, 0, LineWidth),
+					Position = UDim2.new(0, (ScaledX + ScaledX1) / 2 - SquareRootX / 2, 1 - InnerPaddingY, -((ScaledY + ScaledY1) / 2)),
 					BackgroundColor3 = HighlightBlue,
 					Rotation = -math.deg((math.atan2(Y, X)))
 				}))

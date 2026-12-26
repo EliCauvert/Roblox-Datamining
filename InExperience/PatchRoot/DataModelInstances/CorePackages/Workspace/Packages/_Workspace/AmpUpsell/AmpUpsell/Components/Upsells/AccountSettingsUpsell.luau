@@ -1,4 +1,7 @@
-﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local UIBloxModule = require(Parent.UIBlox)
 local ReactModule = require(Parent.React)
@@ -20,6 +23,65 @@ function AccountSettingsUpsell(p1)
 	local UseLocalizationResult = UseLocalizationFunction(p1.localizationStrings)
 	local UseStyleResult = UseStyleFunction()
 	local AnalyticsService = if p1.analyticsService then p1.analyticsService else AnalyticsServiceModule.EventStream
+	local Element = ReactModule.createElement(PartialPageModal, {
+		title = UseLocalizationResult.title,
+		screenSize = p1.screenSize,
+		onCloseClicked = function()
+			-- upvalues: SendButtonClickEventModule (upval), AnalyticsService (copy), AppScreensModule (upval), FeatureName (copy), OnCloseModalFunction1 (copy)
+			SendButtonClickEventModule(AnalyticsService, AppScreensModule.AccountSettingsUpsell, FeatureName, "CloseModal")
+			OnCloseModalFunction1()
+		end,
+		buttonStackProps = {
+			buttonHeight = 48,
+			forcedFillDirection = Enum.FillDirection.Horizontal,
+			buttons = {
+				{
+					buttonType = ButtonType.Secondary,
+					props = {
+						isDisabled = false,
+						onActivated = function()
+							-- upvalues: SendButtonClickEventModule (upval), AnalyticsService (copy), AppScreensModule (upval), FeatureName (copy), OnCloseModalFunction (copy)
+							SendButtonClickEventModule(AnalyticsService, AppScreensModule.AccountSettingsUpsell, FeatureName, "Cancelled")
+							OnCloseModalFunction()
+						end,
+						text = UseLocalizationResult.buttonCancel
+					}
+				},
+				{
+					buttonType = ButtonType.PrimarySystem,
+					props = {
+						isDisabled = false,
+						onActivated = function()
+							-- upvalues: SendButtonClickEventModule (upval), AnalyticsService (copy), AppScreensModule (upval), FeatureName (copy), p1 (copy), UseLocalizationResult (copy)
+							SendButtonClickEventModule(AnalyticsService, AppScreensModule.AccountSettingsUpsell, FeatureName, "OpenAccountSettings")
+							p1.openAccountSettings(UseLocalizationResult.buttonSettings)
+						end,
+						text = UseLocalizationResult.buttonSettings
+					}
+				}
+			}
+		}
+	}, {
+		ViewFrame = ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			AutomaticSize = Enum.AutomaticSize.XY
+		}, {
+			UIPadding = ReactModule.createElement("UIPadding", {
+				PaddingTop = UDim.new(0, 24),
+				PaddingBottom = UDim.new(0, 24)
+			}),
+			Text = ReactModule.createElement(StyledTextLabel, {
+				fluidSizing = false,
+				fontStyle = UseStyleResult.Font.Body,
+				colorStyle = UseStyleResult.Theme.TextEmphasis,
+				size = UDim2.new(1, 0, 0, 0),
+				textXAlignment = Enum.TextXAlignment.Left,
+				textYAlignment = Enum.TextYAlignment.Center,
+				automaticSize = Enum.AutomaticSize.Y,
+				text = UseLocalizationResult.message
+			})
+		})
+	})
 	
 	return ReactModule.createElement("ImageButton", {
 		AutoButtonColor = false,
@@ -33,67 +95,7 @@ function AccountSettingsUpsell(p1)
 			BorderSizePixel = 0,
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 1, 0)
-		}, {
-			Content = ReactModule.createElement(PartialPageModal, {
-				title = UseLocalizationResult.title,
-				screenSize = p1.screenSize,
-				onCloseClicked = function()
-					-- upvalues: SendButtonClickEventModule (upval), AnalyticsService (copy), AppScreensModule (upval), FeatureName (copy), OnCloseModalFunction1 (copy)
-					SendButtonClickEventModule(AnalyticsService, AppScreensModule.AccountSettingsUpsell, FeatureName, "CloseModal")
-					OnCloseModalFunction1()
-				end,
-				buttonStackProps = {
-					buttonHeight = 48,
-					forcedFillDirection = Enum.FillDirection.Horizontal,
-					buttons = {
-						{
-							buttonType = ButtonType.Secondary,
-							props = {
-								isDisabled = false,
-								onActivated = function()
-									-- upvalues: SendButtonClickEventModule (upval), AnalyticsService (copy), AppScreensModule (upval), FeatureName (copy), OnCloseModalFunction (copy)
-									SendButtonClickEventModule(AnalyticsService, AppScreensModule.AccountSettingsUpsell, FeatureName, "Cancelled")
-									OnCloseModalFunction()
-								end,
-								text = UseLocalizationResult.buttonCancel
-							}
-						},
-						{
-							buttonType = ButtonType.PrimarySystem,
-							props = {
-								isDisabled = false,
-								onActivated = function()
-									-- upvalues: SendButtonClickEventModule (upval), AnalyticsService (copy), AppScreensModule (upval), FeatureName (copy), p1 (copy), UseLocalizationResult (copy)
-									SendButtonClickEventModule(AnalyticsService, AppScreensModule.AccountSettingsUpsell, FeatureName, "OpenAccountSettings")
-									p1.openAccountSettings(UseLocalizationResult.buttonSettings)
-								end,
-								text = UseLocalizationResult.buttonSettings
-							}
-						}
-					}
-				}
-			}, {
-				ViewFrame = ReactModule.createElement("Frame", {
-					BackgroundTransparency = 1,
-					AutomaticSize = Enum.AutomaticSize.XY
-				}, {
-					UIPadding = ReactModule.createElement("UIPadding", {
-						PaddingTop = UDim.new(0, 24),
-						PaddingBottom = UDim.new(0, 24)
-					}),
-					Text = ReactModule.createElement(StyledTextLabel, {
-						fluidSizing = false,
-						fontStyle = UseStyleResult.Font.Body,
-						colorStyle = UseStyleResult.Theme.TextEmphasis,
-						size = UDim2.new(1, 0, 0, 0),
-						textXAlignment = Enum.TextXAlignment.Left,
-						textYAlignment = Enum.TextYAlignment.Center,
-						automaticSize = Enum.AutomaticSize.Y,
-						text = UseLocalizationResult.message
-					})
-				})
-			})
-		})
+		}, { Content = Element })
 	})
 end
 

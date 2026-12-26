@@ -1,5 +1,9 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script.Parent.Parent
+local Parent1 = Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local Promise = DependenciesModule.Promise
 local UrlBuilder = DependenciesModule.UrlBuilder
@@ -8,6 +12,7 @@ local Fetch = DependenciesModule.Fetch
 local FetchFunction = Fetch.fetch
 local Response = Fetch.Response
 local UserSettingModule = require(Parent.Enums.UserSetting)
+local FFlagLuaAppSduiUpdateUserSettingsAction = require(Parent1.SharedFlags).FFlagLuaAppSduiUpdateUserSettingsAction
 local NewUrlBuilder = UrlBuilder.new({
 	path = "user-settings-api/v1/user-settings",
 	base = UrlBase.APIS
@@ -51,8 +56,6 @@ local function updateUserSettings(List, p1)
 		end
 		if Result.ok then
 			Callback1(Result)
-			
-			return
 		else
 			Callback(`Got update user setting HTTP Response: {Result.status} - {Result.statusText}`)
 		end
@@ -89,14 +92,12 @@ return {
 			end
 			if Result.ok then
 				Callback1()
-				
-				return
 			else
 				Callback((string.format("Got update user setting HTTP Response: %d - %s", Result.status, Result.statusText)))
 			end
 		end)
 	end,
-	updateUserSettings = if require(Parent.Parent.SharedFlags).FFlagLuaAppSduiUpdateUserSettingsAction then updateUserSettings else nil,
+	updateUserSettings = if FFlagLuaAppSduiUpdateUserSettingsAction then updateUserSettings else nil,
 	updateUserSettingV2 = function(p2, p3, p4)
 		-- upvalues: UserSettingModule (copy), Promise (copy), NewUrlBuilder1 (copy), FetchFunction (copy), HttpService (copy), Response (copy)
 		if UserSettingModule[p2] then
@@ -127,8 +128,6 @@ return {
 				end
 				if Result.ok then
 					Callback1()
-					
-					return
 				else
 					Callback({
 						statusCode = Result.status,

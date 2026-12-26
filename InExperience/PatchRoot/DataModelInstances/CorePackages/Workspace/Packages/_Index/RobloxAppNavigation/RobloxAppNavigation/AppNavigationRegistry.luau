@@ -1,9 +1,12 @@
-﻿local Parent = script:FindFirstAncestor("RobloxAppNavigation").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("RobloxAppNavigation").Parent
 local _ = require(Parent.Navigation)
 local _ = require(Parent.Signals)
 local v1 = nil
 local Flag = false
-local config = {
+local Methods = {
 	dispatch = function(): boolean
 		-- upvalues: Flag (ref)
 		if not Flag then
@@ -24,19 +27,19 @@ return {
 		v1 = p1
 	end,
 	get = function()
-		-- upvalues: v1 (ref), config (copy)
-		return v1 or config
+		-- upvalues: v1 (ref), Methods (copy)
+		return v1 or Methods
 	end,
 	isRegistered = function(): boolean
 		-- upvalues: v1 (ref)
 		return v1 ~= nil
 	end,
 	isNavigationLocked = function(p1)
-		-- upvalues: v1 (ref), config (copy)
-		local V3 = v1 or config
-		local GetIsPendingFunction = V3.getIsPending
+		-- upvalues: v1 (ref), Methods (copy)
+		local v2 = v1 or Methods
+		local GetIsPendingFunction = v2.getIsPending
 		
-		return V3.getIsNavigating(p1) or GetIsPendingFunction ~= nil and GetIsPendingFunction(p1)
+		return v2.getIsNavigating(p1) or GetIsPendingFunction ~= nil and GetIsPendingFunction(p1)
 	end,
 	_resetForTest = function()
 		-- upvalues: v1 (ref)

@@ -1,4 +1,7 @@
-﻿local RoduxSquads = script:FindFirstAncestor("RoduxSquads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local RoduxSquads = script:FindFirstAncestor("RoduxSquads")
 local Parent = RoduxSquads.Parent
 local CryoModule = require(Parent.Cryo)
 local RoduxModule = require(Parent.Rodux)
@@ -27,25 +30,27 @@ return function(p1)
 				if p2.parentChannelId ~= FormatResult.parentChannelId then
 					return FormatResult
 				end
-				local SortResult = CryoModule.List.sort(CryoModule.List.map(p2.invitees, function(p3): string
+				local SortResult = CryoModule.List.sort(CryoModule.List.map(p2.members, function(p3)
+					return p3.userId
+				end))
+				local SortResult1 = CryoModule.List.sort(CryoModule.List.map(FormatResult.members, function(p3)
+					return p3.userId
+				end))
+				local SortResult2 = CryoModule.List.sort(CryoModule.List.map(p2.invitees, function(p3): string
 					return tostring(p3.userId) .. tostring(p3.invitedAtTimestampMs)
 				end))
-				local SortResult1 = CryoModule.List.sort(CryoModule.List.map(FormatResult.invitees, function(p3): string
+				local SortResult3 = CryoModule.List.sort(CryoModule.List.map(FormatResult.invitees, function(p3): string
 					return tostring(p3.userId) .. tostring(p3.invitedAtTimestampMs)
 				end))
 				
-				if not CryoModule.List.equals(CryoModule.List.sort(CryoModule.List.map(p2.members, function(p3)
-					return p3.userId
-				end)), (CryoModule.List.sort(CryoModule.List.map(FormatResult.members, function(p3)
-					return p3.userId
-				end)))) or not CryoModule.List.equals(SortResult, SortResult1) then
+				if not CryoModule.List.equals(SortResult, SortResult1) or not CryoModule.List.equals(SortResult2, SortResult3) then
 					return FormatResult
 				end
 				if FFlagEnableSquadRegroupExperimentation then
 					local SelfPermissions = p2.selfPermissions
 					local SelfPermissions1 = FormatResult.selfPermissions
 					
-					if SelfPermissions == nil ~= (SelfPermissions1 == nil) then
+					if (SelfPermissions == nil) ~= (SelfPermissions1 == nil) then
 						return FormatResult
 					elseif SelfPermissions and SelfPermissions1 and not CryoModule.Dictionary.equals(SelfPermissions, SelfPermissions1) then
 						return FormatResult

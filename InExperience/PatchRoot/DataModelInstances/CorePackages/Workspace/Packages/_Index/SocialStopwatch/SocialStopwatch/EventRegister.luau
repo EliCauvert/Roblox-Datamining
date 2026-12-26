@@ -1,4 +1,7 @@
-﻿local EventsModule = require(script.Parent.Events)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local EventsModule = require(script.Parent.Events)
 local EventModesModule = require(script.Parent.EventModes)
 
 return {

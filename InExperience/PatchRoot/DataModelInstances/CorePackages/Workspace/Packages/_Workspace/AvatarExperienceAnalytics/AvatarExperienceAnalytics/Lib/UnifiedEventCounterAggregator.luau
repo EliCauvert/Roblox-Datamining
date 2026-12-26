@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.5ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
 local UnifiedEventLogEnumsModule = require(script.Parent.Parent.UnifiedEventLogEnums)
 local _ = require(script.Parent.Parent.Generated.UnifiedEventTypes)
 local MarketplaceUnifiedAction = UnifiedEventLogEnumsModule.MarketplaceUnifiedAction
@@ -13,11 +16,11 @@ local FIntAXUnifiedEventCounterMaxKeys = AvatarExperienceFlagsModule.FIntAXUnifi
 local FIntAXUnifiedEventCounterIdleSeconds = AvatarExperienceFlagsModule.FIntAXUnifiedEventCounterIdleSeconds
 local FFlagAXUnifiedEventCounterDebugLogs = AvatarExperienceFlagsModule.FFlagAXUnifiedEventCounterDebugLogs
 local FFlagAXUnifiedEventStrictPayloads = AvatarExperienceFlagsModule.FFlagAXUnifiedEventStrictPayloads
-local config = {
+local Set = {
 	[MarketplaceUnifiedAction.PURCHASE_ATTEMPT] = true,
 	[MarketplaceUnifiedAction.PURCHASE_SUCCESS] = true
 }
-local config1 = {
+local Set1 = {
 	[MarketplaceUnifiedAction.ITEM_IMPRESSION] = true,
 	[MarketplaceUnifiedAction.WIDGET_IMPRESSION] = true,
 	[MarketplaceUnifiedAction.UI_ELEMENT_IMPRESSION] = true,
@@ -41,52 +44,53 @@ end
 local Short = newWindow("short", FIntAXUnifiedEventCounterFlushSeconds, false)
 local Long = newWindow("long", FIntAXUnifiedEventCounterImpressionFlushSeconds, true)
 local NavigationOpaquePage = nil
-local t = {}
+local T = {}
 
 local function invertEnum(MarketplaceUnifiedSurfaceNumbers)
-	local t = {}
+	local T = {}
 	
-	for i, marketplaceUnifiedSurfaceNumber in MarketplaceUnifiedSurfaceNumbers do
-		t[tostring(marketplaceUnifiedSurfaceNumber)] = tostring(i)
+	for i, MarketplaceUnifiedSurfaceNumber in MarketplaceUnifiedSurfaceNumbers do
+		T[tostring(MarketplaceUnifiedSurfaceNumber)] = tostring(i)
 	end
-	return t
+	return T
 end
 
 local InvertEnumResult = invertEnum(if FFlagAXUnifiedEventStrictPayloads then MarketplaceUnifiedActionNumbers else MarketplaceUnifiedAction)
 local InvertEnumResult1 = invertEnum(UnifiedEventEnumsModule.MarketplaceUnifiedSurfaceNumbers)
 
-local function _(p1): string
-	return if p1 == nil or p1 == "" then "Unknown" else tostring(p1)
+local function toDimensionString(NavigationPage): string --[[ Line: 137 | Recovered 2 calls inlined by the compiler ]]
+	return if NavigationPage == nil or NavigationPage == "" then "Unknown" else tostring(NavigationPage)
 end
 
 local function toElementNameDimension(ElementName): string
-	local Unknown: string = if ElementName == nil or ElementName == "" then "Unknown" else tostring(ElementName)
+	-- upvalues: toDimensionString (copy)
+	local DimensionString: string = toDimensionString(ElementName)
 	while true do
-		local Replaced = string.gsub(Unknown, "[_:%-]%d+$", "")
-		if Replaced == Unknown or Replaced == "" then
+		local Replaced = string.gsub(DimensionString, "[_:%-]%d+$", "")
+		if Replaced == DimensionString or Replaced == "" then
 			break
 		end
-		Unknown = Replaced
+		DimensionString = Replaced
 	end
-	return Unknown
+	return DimensionString
 end
 
-local _ = function(p1, p2)
+local function toEnumName(Action, p1) --[[ Line: 161 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: FFlagAXUnifiedEventStrictPayloads (copy)
 	if FFlagAXUnifiedEventStrictPayloads then
-		local Text: string = if p1 == nil then "" else tostring(p1)
+		local Text: string = if Action == nil then "" else tostring(Action)
 		
-		return if Text == "" then "Unknown" else p2[Text] or Text
-	elseif p1 == nil or p1 == "" then
+		return if Text == "" then "Unknown" else p1[Text] or Text
+	elseif Action == nil or Action == "" then
 		return "Unknown"
 	else
-		local Text = tostring(p1)
+		local Text = tostring(Action)
 		
-		return p2[Text] or Text
+		return p1[Text] or Text
 	end
 end
 
-local _ = function()
+local function debugEnabled() --[[ Line: 182 | Recovered 5 calls inlined by the compiler ]]
 	-- upvalues: FFlagAXUnifiedEventCounterDebugLogs (copy), IsRunningInStudioFunction (copy)
 	return FFlagAXUnifiedEventCounterDebugLogs and IsRunningInStudioFunction()
 end
@@ -103,46 +107,47 @@ local function bucketKey(Dimensions): string
 	}, "|")
 end
 
-local _ = function(p1): string
-	-- upvalues: t (ref)
-	return if t[p1] then "Continued" else "Initial"
+local function peekPhase(Key): string --[[ Line: 213 | Recovered 3 calls inlined by the compiler ]]
+	-- upvalues: T (ref)
+	return if T[Key] then "Continued" else "Initial"
 end
 
-local _ = function(Key): string
-	-- upvalues: t (ref)
-	t[Key] = true
+local function takePhase(Key): string --[[ Line: 219 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: T (ref), peekPhase (copy)
+	local PeekPhaseResult: string = peekPhase(Key)
+	T[Key] = true
 	
-	return if t[Key] then "Continued" else "Initial"
+	return PeekPhaseResult
 end
 
 local function emit(Dimensions, Count, Phase)
-	-- upvalues: FFlagAXUnifiedEventCounterDebugLogs (copy), IsRunningInStudioFunction (copy), describe (copy), SendAXCounterV2Module (copy)
-	local config = {
+	-- upvalues: FFlagAXUnifiedEventCounterDebugLogs (copy), IsRunningInStudioFunction (copy), describe (copy), SendAXCounterV2Module (copy), debugEnabled (copy)
+	local Data = {
 		action = Dimensions.action,
 		surface = Dimensions.surface,
 		navigationPage = Dimensions.navigationPage
 	}
 	
 	if Dimensions.elementName ~= nil then
-		config.elementName = Dimensions.elementName
+		Data.elementName = Dimensions.elementName
 	end
 	if Dimensions.filterPass ~= nil then
-		config.filterPass = Dimensions.filterPass
+		Data.filterPass = Dimensions.filterPass
 	end
 	if Dimensions.conforms ~= nil then
-		config.conforms = Dimensions.conforms
+		Data.conforms = Dimensions.conforms
 	end
 	if Phase ~= nil then
-		config.phase = Phase
+		Data.phase = Phase
 	end
-	if FFlagAXUnifiedEventCounterDebugLogs and IsRunningInStudioFunction() then
+	if debugEnabled() then
 		print(string.format("%s SEND increment=%d phase=%s %s", "[AXUnifiedEventCounters]", Count, Phase or "-", describe(Dimensions)))
 	end
-	SendAXCounterV2Module("AXUnifiedEventSent", config, Count)
+	SendAXCounterV2Module("AXUnifiedEventSent", Data, Count)
 end
 
 local function flushWindow(Window)
-	-- upvalues: FFlagAXUnifiedEventCounterDebugLogs (copy), IsRunningInStudioFunction (copy), emit (copy), t (ref)
+	-- upvalues: FFlagAXUnifiedEventCounterDebugLogs (copy), IsRunningInStudioFunction (copy), emit (copy), T (ref), debugEnabled (copy), peekPhase (copy), takePhase (copy)
 	if Window.pendingFlush ~= nil then
 		task.cancel(Window.pendingFlush)
 		Window.pendingFlush = nil
@@ -153,48 +158,46 @@ local function flushWindow(Window)
 	Window.keyCount = 0
 	Window.waitedSeconds = 0
 	
-	if FFlagAXUnifiedEventCounterDebugLogs and IsRunningInStudioFunction() and KeyCount > 0 then
+	if debugEnabled() and KeyCount > 0 then
 		print(string.format("%s FLUSH %s %d key(s)", "[AXUnifiedEventCounters]", Window.label, KeyCount))
 	end
-	for i, bucket in Buckets do
-		local Dimensions = bucket.dimensions
-		local Count = bucket.count
-		local Continued = nil
+	for i, Bucket in Buckets do
+		local Dimensions = Bucket.dimensions
+		local Count = Bucket.count
+		local TakePhaseResult = nil
 		
 		if Window.tracksPhase then
-			Continued = if t[i] then "Continued" else "Initial"
-			t[i] = true
+			TakePhaseResult = takePhase(i)
 		else
-			Continued = nil
+			TakePhaseResult = nil
 		end
-		emit(Dimensions, Count, Continued)
+		emit(Dimensions, Count, TakePhaseResult)
 	end
 end
 
 local function scheduleFlush(Window)
-	-- upvalues: FIntAXUnifiedEventCounterIdleSeconds (copy), FFlagAXUnifiedEventCounterDebugLogs (copy), IsRunningInStudioFunction (copy), flushWindow (copy), scheduleFlush (copy)
+	-- upvalues: FIntAXUnifiedEventCounterIdleSeconds (copy), FFlagAXUnifiedEventCounterDebugLogs (copy), IsRunningInStudioFunction (copy), flushWindow (copy), scheduleFlush (copy), debugEnabled (copy)
 	if Window.pendingFlush ~= nil then return end
 	local Largest = math.max(FIntAXUnifiedEventCounterIdleSeconds, 1)
 	
-	if FFlagAXUnifiedEventCounterDebugLogs and IsRunningInStudioFunction() and Window.waitedSeconds == 0 then
+	if debugEnabled() and Window.waitedSeconds == 0 then
 		print(string.format("%s SCHEDULE %s idle=%ds max=%ds", "[AXUnifiedEventCounters]", Window.label, Largest, Window.maxSeconds))
 	end
 	Window.armedAtCount = Window.recordCount
 	Window.pendingFlush = task.delay(Largest, function()
-		-- upvalues: Window (copy), Largest (copy), FFlagAXUnifiedEventCounterDebugLogs (upval), IsRunningInStudioFunction (upval), flushWindow (upval), scheduleFlush (upval)
+		-- upvalues: Window (copy), Largest (copy), FFlagAXUnifiedEventCounterDebugLogs (upval), IsRunningInStudioFunction (upval), flushWindow (upval), scheduleFlush (upval), debugEnabled (upval)
 		Window.pendingFlush = nil
 		Window.waitedSeconds += Largest
 		local IsRecordCountMatch = Window.recordCount == Window.armedAtCount
 		
-		if not IsRecordCountMatch and Window.maxSeconds > Window.waitedSeconds then
+		if IsRecordCountMatch or Window.maxSeconds <= Window.waitedSeconds then
+			if debugEnabled() then
+				print(string.format("%s CLOSE %s after %ds (%s)", "[AXUnifiedEventCounters]", Window.label, Window.waitedSeconds, if IsRecordCountMatch then "idle" else "max"))
+			end
+			flushWindow(Window)
+		else
 			scheduleFlush(Window)
-			
-			return
 		end
-		if FFlagAXUnifiedEventCounterDebugLogs and IsRunningInStudioFunction() then
-			print(string.format("%s CLOSE %s after %ds (%s)", "[AXUnifiedEventCounters]", Window.label, Window.waitedSeconds, if IsRecordCountMatch then "idle" else "max"))
-		end
-		flushWindow(Window)
 	end)
 end
 
@@ -205,7 +208,7 @@ return {
 		flushWindow(Long)
 	end,
 	record = function(Dimensions, p1, Enabled)
-		-- upvalues: NavigationOpaquePage (ref), t (ref), InvertEnumResult (copy), FFlagAXUnifiedEventStrictPayloads (copy), InvertEnumResult1 (copy), MarketplaceUnifiedAction (copy), toElementNameDimension (copy), config (copy), emit (copy), config1 (copy), Long (copy), Short (copy), bucketKey (copy), FFlagAXUnifiedEventCounterDebugLogs (copy), IsRunningInStudioFunction (copy), describe (copy), FIntAXUnifiedEventCounterMaxKeys (copy), flushWindow (copy), scheduleFlush (copy)
+		-- upvalues: NavigationOpaquePage (ref), T (ref), InvertEnumResult (copy), FFlagAXUnifiedEventStrictPayloads (copy), InvertEnumResult1 (copy), MarketplaceUnifiedAction (copy), toElementNameDimension (copy), Set (copy), emit (copy), Set1 (copy), Long (copy), Short (copy), bucketKey (copy), FFlagAXUnifiedEventCounterDebugLogs (copy), IsRunningInStudioFunction (copy), describe (copy), FIntAXUnifiedEventCounterMaxKeys (copy), flushWindow (copy), scheduleFlush (copy), toEnumName (copy), toDimensionString (copy), debugEnabled (copy), peekPhase (copy)
 		local Action = Dimensions.action
 		
 		if Action == nil then return end
@@ -213,46 +216,26 @@ return {
 		
 		if NavigationOpaquePage1 ~= nil and NavigationOpaquePage1 ~= NavigationOpaquePage then
 			NavigationOpaquePage = NavigationOpaquePage1
-			t = {}
+			T = {}
 		end
 		local Dimensions1 = {}
-		local Unknown = nil
-		
-		if FFlagAXUnifiedEventStrictPayloads then
-			local Text: string = if Action == nil then "" else tostring(Action)
-			Unknown = if Text == "" then "Unknown" else InvertEnumResult[Text] or Text
-		elseif Action == nil or Action == "" then
-			Unknown = "Unknown"
-		else
-			local Text = tostring(Action)
-			Unknown = InvertEnumResult[Text] or Text
-		end
-		Dimensions1.action = Unknown
+		local EnumName = toEnumName(Action, InvertEnumResult)
+		Dimensions1.action = EnumName
 		local Surface = Dimensions.surface
-		local Unknown1 = nil
-		
-		if FFlagAXUnifiedEventStrictPayloads then
-			local Text: string = if Surface == nil then "" else tostring(Surface)
-			Unknown1 = if Text == "" then "Unknown" else InvertEnumResult1[Text] or Text
-		elseif Surface == nil or Surface == "" then
-			Unknown1 = "Unknown"
-		else
-			local Text = tostring(Surface)
-			Unknown1 = InvertEnumResult1[Text] or Text
-		end
-		Dimensions1.surface = Unknown1
+		local EnumName1 = toEnumName(Surface, InvertEnumResult1)
+		Dimensions1.surface = EnumName1
 		local NavigationPage = Dimensions.navigationPage
-		Dimensions1.navigationPage = if NavigationPage == nil or NavigationPage == "" then "Unknown" else tostring(NavigationPage)
+		Dimensions1.navigationPage = toDimensionString(NavigationPage)
 		Dimensions1.elementName = if Action == MarketplaceUnifiedAction.UI_ELEMENT_CLICK then toElementNameDimension(Dimensions.elementName) else nil
 		Dimensions1.filterPass = if p1 == nil then nil else tostring(p1)
 		Dimensions1.conforms = if FFlagAXUnifiedEventStrictPayloads and Enabled == false then "false" else nil
 		
-		if config[Action] then
+		if Set[Action] then
 			emit(Dimensions1, 1)
 			
 			return
 		end
-		local Long1 = if config1[Action] then Long else Short
+		local Long1 = if Set1[Action] then Long else Short
 		Long1.recordCount += 1
 		local BucketKeyResult = bucketKey(Dimensions1)
 		local Bucket = Long1.buckets[BucketKeyResult]
@@ -261,16 +244,14 @@ return {
 			Long1.buckets[BucketKeyResult] = { count = 1, dimensions = Dimensions1 }
 			Long1.keyCount += 1
 			
-			if FFlagAXUnifiedEventCounterDebugLogs and IsRunningInStudioFunction() then
-				print(string.format("%s OPEN %s bucket (%d open) phase=%s %s", "[AXUnifiedEventCounters]", Long1.label, Long1.keyCount, if Long1.tracksPhase then if t[BucketKeyResult] then "Continued" else "Initial" else "-", describe(Dimensions1)))
+			if debugEnabled() then
+				print(string.format("%s OPEN %s bucket (%d open) phase=%s %s", "[AXUnifiedEventCounters]", Long1.label, Long1.keyCount, if Long1.tracksPhase then peekPhase(BucketKeyResult) else "-", describe(Dimensions1)))
 			end
 		else
 			Bucket.count += 1
 		end
 		if FIntAXUnifiedEventCounterMaxKeys <= Long1.keyCount then
 			flushWindow(Long1)
-			
-			return
 		else
 			scheduleFlush(Long1)
 		end

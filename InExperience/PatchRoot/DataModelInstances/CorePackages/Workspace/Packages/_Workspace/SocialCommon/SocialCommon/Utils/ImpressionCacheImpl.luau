@@ -1,4 +1,7 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
 local CryoModule = require(script:FindFirstAncestor("SocialCommon").Parent.Cryo)
@@ -11,18 +14,18 @@ return function(p1)
 	local PlayersService = p1.PlayersService or Players
 	local AppStorageService1 = p1.AppStorageService or AppStorageService
 	
-	local function _()
+	local function getLocalUserId() --[[ Line: 31 | Recovered 5 calls inlined by the compiler ]]
 		-- upvalues: PlayersService (copy)
 		local LocalPlayer = PlayersService.LocalPlayer
 		
 		return if LocalPlayer and LocalPlayer.UserId and LocalPlayer.UserId > 0 then tostring(LocalPlayer.UserId) else nil
 	end
 	
-	local _ = function(p2)
+	local function updateStoredValue(JoinResult) --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: HttpService (upval), AppStorageService1 (copy), AppStorageKey (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: HttpService (upval), p2 (copy)
-			return HttpService:JSONEncode(p2)
+			-- upvalues: HttpService (upval), JoinResult (copy)
+			return HttpService:JSONEncode(JoinResult)
 		end)
 		
 		if Success then
@@ -31,7 +34,7 @@ return function(p1)
 		end
 	end
 	
-	local _ = function()
+	local function getStoredValue()
 		-- upvalues: AppStorageService1 (copy), AppStorageKey (copy), HttpService (upval)
 		local Item = AppStorageService1:GetItem(AppStorageKey) or ""
 		local Success, Result = pcall(function()
@@ -42,26 +45,18 @@ return function(p1)
 		return if Success and type(Result) == "table" then Result else nil
 	end
 	
-	local function setImpressionCountPerUser(p2, DismissedValue)
-		-- upvalues: AppStorageService1 (copy), AppStorageKey (copy), HttpService (upval), CryoModule (upval)
+	local function setImpressionCountPerUser(p2, p3)
+		-- upvalues: AppStorageService1 (copy), AppStorageKey (copy), HttpService (upval), CryoModule (upval), updateStoredValue (copy)
 		local Item = AppStorageService1:GetItem(AppStorageKey) or ""
 		local Success, Result = pcall(function()
 			-- upvalues: HttpService (upval), Item (copy)
 			return HttpService:JSONDecode(Item)
 		end)
-		local JoinResult = CryoModule.Dictionary.join((if Success and type(Result) == "table" then Result else nil) or {}, { [p2] = DismissedValue })
-		local Success1, Result1 = pcall(function()
-			-- upvalues: HttpService (upval), JoinResult (copy)
-			return HttpService:JSONEncode(JoinResult)
-		end)
-		
-		if Success1 then
-			AppStorageService1:SetItem(AppStorageKey, Result1)
-			AppStorageService1:Flush()
-		end
+		local JoinResult = CryoModule.Dictionary.join((if Success and type(Result) == "table" then Result else nil) or {}, { [p2] = p3 })
+		updateStoredValue(JoinResult)
 	end
 	
-	local _ = function(p2): number
+	local function getImpressionCountPerUser(p2): number
 		-- upvalues: AppStorageService1 (copy), AppStorageKey (copy), HttpService (upval)
 		local Item = AppStorageService1:GetItem(AppStorageKey) or ""
 		local Success, Result = pcall(function()
@@ -73,23 +68,21 @@ return function(p1)
 		return Result1 and Result1[p2] and tonumber(Result1[p2]) or 0
 	end
 	
-	local _ = function(p2)
-		-- upvalues: PlayersService (copy), IsKeyAvailableInEngine (copy), setImpressionCountPerUser (copy)
-		local LocalPlayer = PlayersService.LocalPlayer
-		local Text = if LocalPlayer and LocalPlayer.UserId and LocalPlayer.UserId > 0 then tostring(LocalPlayer.UserId) else nil
+	local function setValue(DismissedValue) --[[ Line: 76 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: PlayersService (copy), IsKeyAvailableInEngine (copy), setImpressionCountPerUser (copy), getLocalUserId (copy)
+		local LocalUserId = getLocalUserId()
 		
-		if IsKeyAvailableInEngine and Text then
-			setImpressionCountPerUser(Text, p2)
+		if IsKeyAvailableInEngine and LocalUserId then
+			setImpressionCountPerUser(LocalUserId, DismissedValue)
 		end
 	end
 	
 	return {
 		getValue = function()
-			-- upvalues: PlayersService (copy), IsKeyAvailableInEngine (copy), AppStorageService1 (copy), AppStorageKey (copy), HttpService (upval), DismissedValue (copy)
-			local LocalPlayer = PlayersService.LocalPlayer
-			local Text = if LocalPlayer and LocalPlayer.UserId and LocalPlayer.UserId > 0 then tostring(LocalPlayer.UserId) else nil
+			-- upvalues: PlayersService (copy), IsKeyAvailableInEngine (copy), AppStorageService1 (copy), AppStorageKey (copy), HttpService (upval), DismissedValue (copy), getLocalUserId (copy)
+			local LocalUserId = getLocalUserId()
 			
-			if IsKeyAvailableInEngine and Text then
+			if IsKeyAvailableInEngine and LocalUserId then
 				local Item = AppStorageService1:GetItem(AppStorageKey) or ""
 				local Success, Result = pcall(function()
 					-- upvalues: HttpService (upval), Item (copy)
@@ -97,44 +90,33 @@ return function(p1)
 				end)
 				local Result1 = if Success and type(Result) == "table" then Result else nil
 				
-				return Result1 and Result1[Text] and tonumber(Result1[Text]) or 0
+				return Result1 and Result1[LocalUserId] and tonumber(Result1[LocalUserId]) or 0
 			else
 				return DismissedValue
 			end
 		end,
 		incrementValue = function()
-			-- upvalues: PlayersService (copy), IsKeyAvailableInEngine (copy), AppStorageService1 (copy), AppStorageKey (copy), HttpService (upval), DismissedValue (copy), setImpressionCountPerUser (copy)
-			local LocalPlayer = PlayersService.LocalPlayer
-			local Text = if LocalPlayer and LocalPlayer.UserId and LocalPlayer.UserId > 0 then tostring(LocalPlayer.UserId) else nil
+			-- upvalues: PlayersService (copy), IsKeyAvailableInEngine (copy), AppStorageService1 (copy), AppStorageKey (copy), HttpService (upval), DismissedValue (copy), setImpressionCountPerUser (copy), getLocalUserId (copy), setValue (copy)
+			local LocalUserId = getLocalUserId()
 			local Number = nil
 			
-			if IsKeyAvailableInEngine and Text then
+			if IsKeyAvailableInEngine and LocalUserId then
 				local Item = AppStorageService1:GetItem(AppStorageKey) or ""
 				local Success, Result = pcall(function()
 					-- upvalues: HttpService (upval), Item (copy)
 					return HttpService:JSONDecode(Item)
 				end)
 				local Result1 = if Success and type(Result) == "table" then Result else nil
-				Number = Result1 and Result1[Text] and tonumber(Result1[Text]) or 0
+				Number = Result1 and Result1[LocalUserId] and tonumber(Result1[LocalUserId]) or 0
 			else
 				Number = DismissedValue
 			end
 			local NewNumber = Number + 1
-			local LocalPlayer1 = PlayersService.LocalPlayer
-			local Text1 = if LocalPlayer1 and LocalPlayer1.UserId and LocalPlayer1.UserId > 0 then tostring(LocalPlayer1.UserId) else nil
-			
-			if IsKeyAvailableInEngine and Text1 then
-				setImpressionCountPerUser(Text1, NewNumber)
-			end
+			setValue(NewNumber)
 		end,
 		dismissValue = function()
-			-- upvalues: DismissedValue (copy), PlayersService (copy), IsKeyAvailableInEngine (copy), setImpressionCountPerUser (copy)
-			local LocalPlayer = PlayersService.LocalPlayer
-			local Text = if LocalPlayer and LocalPlayer.UserId and LocalPlayer.UserId > 0 then tostring(LocalPlayer.UserId) else nil
-			
-			if IsKeyAvailableInEngine and Text then
-				setImpressionCountPerUser(Text, DismissedValue)
-			end
+			-- upvalues: DismissedValue (copy), PlayersService (copy), IsKeyAvailableInEngine (copy), setImpressionCountPerUser (copy), getLocalUserId (copy), setValue (copy)
+			setValue(DismissedValue)
 		end
 	}
 end

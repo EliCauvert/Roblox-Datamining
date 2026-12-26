@@ -1,4 +1,7 @@
-﻿local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.2ms ]]
+
+local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
 local Parent = InGameAssetReporting.Parent
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
@@ -139,9 +142,9 @@ return function(p1)
 			end
 			local Contents = {}
 			
-			for i, extractedAsset in pairs(UseStateResult5.extractedAssets) do
-				for _, value in ipairs(extractedAsset) do
-					local Id = if i == "Package" then value.id else value
+			for i, ExtractedAsset in pairs(UseStateResult5.extractedAssets) do
+				for _, Value in ipairs(ExtractedAsset) do
+					local Id = if i == "Package" then Value.id else Value
 					
 					if Id then
 						local Match: string? = string.match(Id, "%d+")
@@ -173,12 +176,8 @@ return function(p1)
 						if Success and Result and Result.code then
 							UseStateResult2_11(Result.code)
 							UseStateResult2_2(true)
-							
-							return
 						else
 							UseStateResult2_12(ConstantsModule.IpErrorCodes.Unknown)
-							
-							return
 						end
 					else
 						local Unknown = ConstantsModule.IpErrorCodes.Unknown
@@ -190,12 +189,8 @@ return function(p1)
 						UseStateResult2_12(Unknown)
 					end
 				end)
-				
-				return
 			else
 				UseStateResult2_12(ConstantsModule.IpErrorCodes.ClientNoAssetsExtracted)
-				
-				return
 			end
 		else
 			UseStateResult2(false)
@@ -248,8 +243,6 @@ return function(p1)
 		-- upvalues: UseStateResult6 (copy), UseStateResult2_5 (copy), UseReducerResult2 (copy), ConstantsModule (upval)
 		if UseStateResult6 then
 			UseStateResult2_5(false)
-			
-			return
 		else
 			UseReducerResult2({
 				did_user_resize = true,

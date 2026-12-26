@@ -1,8 +1,12 @@
-﻿local AppBlox = script:FindFirstAncestor("AppBlox")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local AppBlox = script:FindFirstAncestor("AppBlox")
 local Parent = AppBlox.Parent
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local ReactRobloxModule = require(Parent.Dev.ReactRoblox)
-local FoundationProvider = require(Parent.Foundation).FoundationProvider
+local FoundationProvider = FoundationModule.FoundationProvider
 
 return {
 	name = AppBlox.Name,

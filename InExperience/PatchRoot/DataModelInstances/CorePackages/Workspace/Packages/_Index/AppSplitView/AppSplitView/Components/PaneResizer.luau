@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local Parent = script:FindFirstAncestor("AppSplitView").Parent
 local ReactModule = require(Parent.React)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
@@ -48,6 +51,55 @@ local function InteractivePaneResizer(p1)
 		-- upvalues: UseBindingResult2 (copy), UseRefResult3 (copy), UseRefResult4 (copy)
 		UseBindingResult2(UseRefResult3.current or UseRefResult4.current)
 	end, {})
+	local UseResult1 = ReactModule.useCallback(function(_, Input)
+		-- upvalues: UseRefResult3 (copy), UseResult (copy), UseRefResult1 (copy), UserInputService (upval), UseRefResult (copy), UseRefResult2 (copy)
+		if Input.UserInputType ~= Enum.UserInputType.MouseButton1 and Input.UserInputType ~= Enum.UserInputType.Touch then return end
+		local Position = Input.Position
+		UseRefResult3.current = true
+		UseResult()
+		
+		if UseRefResult1.current then
+			UseRefResult1.current()
+		end
+		local InputChangedConnection = nil
+		local Connection = nil
+		InputChangedConnection = UserInputService.InputChanged:Connect(function(Input)
+			-- upvalues: UseRefResult (upval), Position (ref)
+			if Input.UserInputType ~= Enum.UserInputType.MouseMovement and Input.UserInputType ~= Enum.UserInputType.Touch then return end
+			if UseRefResult.current then
+				local PositionDelta = Input.Position - Position
+				Position = Input.Position
+				UseRefResult.current(Vector2.new(PositionDelta.X, PositionDelta.Y))
+			end
+		end)
+		Connection = Input.Changed:Connect(function(p2)
+			-- upvalues: Input (copy), InputChangedConnection (ref), Connection (ref), UseRefResult3 (upval), UseResult (upval), UseRefResult2 (upval)
+			if p2 == "UserInputState" and Input.UserInputState == Enum.UserInputState.End then
+				if InputChangedConnection then
+					InputChangedConnection:Disconnect()
+				end
+				if Connection then
+					Connection:Disconnect()
+				end
+				UseRefResult3.current = false
+				UseResult()
+				
+				if UseRefResult2.current then
+					UseRefResult2.current()
+				end
+			end
+		end)
+	end, { UseResult })
+	local UseResult2 = ReactModule.useCallback(function(_, _)
+		-- upvalues: UseRefResult4 (copy), UseResult (copy)
+		UseRefResult4.current = true
+		UseResult()
+	end, { UseResult })
+	local UseResult3 = ReactModule.useCallback(function(_, _)
+		-- upvalues: UseRefResult4 (copy), UseResult (copy)
+		UseRefResult4.current = false
+		UseResult()
+	end, { UseResult })
 	
 	return ReactModule.createElement("TextButton", {
 		Name = Name,
@@ -59,55 +111,9 @@ local function InteractivePaneResizer(p1)
 		Position = p1.position,
 		Size = UDim2.new(0, p1.hitWidth, 1, 0),
 		ZIndex = p1.ZIndex,
-		[ReactModule.Event.InputBegan] = ReactModule.useCallback(function(_, Input)
-			-- upvalues: UseRefResult3 (copy), UseResult (copy), UseRefResult1 (copy), UserInputService (upval), UseRefResult (copy), UseRefResult2 (copy)
-			if Input.UserInputType ~= Enum.UserInputType.MouseButton1 and Input.UserInputType ~= Enum.UserInputType.Touch then return end
-			local Position = Input.Position
-			UseRefResult3.current = true
-			UseResult()
-			
-			if UseRefResult1.current then
-				UseRefResult1.current()
-			end
-			local InputChangedConnection = nil
-			local Connection = nil
-			InputChangedConnection = UserInputService.InputChanged:Connect(function(Input)
-				-- upvalues: UseRefResult (upval), Position (ref)
-				if Input.UserInputType ~= Enum.UserInputType.MouseMovement and Input.UserInputType ~= Enum.UserInputType.Touch then return end
-				if UseRefResult.current then
-					local PositionDelta = Input.Position - Position
-					Position = Input.Position
-					UseRefResult.current(Vector2.new(PositionDelta.X, PositionDelta.Y))
-				end
-			end)
-			Connection = Input.Changed:Connect(function(p2)
-				-- upvalues: Input (copy), InputChangedConnection (ref), Connection (ref), UseRefResult3 (upval), UseResult (upval), UseRefResult2 (upval)
-				if p2 == "UserInputState" and Input.UserInputState == Enum.UserInputState.End then
-					if InputChangedConnection then
-						InputChangedConnection:Disconnect()
-					end
-					if Connection then
-						Connection:Disconnect()
-					end
-					UseRefResult3.current = false
-					UseResult()
-					
-					if UseRefResult2.current then
-						UseRefResult2.current()
-					end
-				end
-			end)
-		end, { UseResult }),
-		[ReactModule.Event.MouseEnter] = ReactModule.useCallback(function(_, _)
-			-- upvalues: UseRefResult4 (copy), UseResult (copy)
-			UseRefResult4.current = true
-			UseResult()
-		end, { UseResult }),
-		[ReactModule.Event.MouseLeave] = ReactModule.useCallback(function(_, _)
-			-- upvalues: UseRefResult4 (copy), UseResult (copy)
-			UseRefResult4.current = false
-			UseResult()
-		end, { UseResult })
+		[ReactModule.Event.InputBegan] = UseResult1,
+		[ReactModule.Event.MouseEnter] = UseResult2,
+		[ReactModule.Event.MouseLeave] = UseResult3
 	}, {
 		Line = ReactModule.createElement("Frame", {
 			Name = "Line",
@@ -130,5 +136,9 @@ end
 
 return ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), VisualPaneResizer (copy), InteractivePaneResizer (copy)
-	return if p1.interactive == false then ReactModule.createElement(VisualPaneResizer, p1) else ReactModule.createElement(InteractivePaneResizer, p1)
+	if p1.interactive == false then
+		return ReactModule.createElement(VisualPaneResizer, p1)
+	else
+		return ReactModule.createElement(InteractivePaneResizer, p1)
+	end
 end)

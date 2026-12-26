@@ -1,8 +1,11 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Players = game:GetService("Players")
 local Parent = script.Parent.Parent
 local ReactModule = require(Parent.React)
 local UseEventConnectionFunction = require(Parent.ReactUtils).useEventConnection
-local config = {
+local Config = {
 	GeoBlocked = "geoBlocked",
 	SettingsDisabled = "settingsOff",
 	SettingsDisabledVpc = "parentalConsent",
@@ -13,7 +16,7 @@ local config = {
 	Ineligible = "viewOnly",
 	NoOne = "viewOnly"
 }
-local config1 = {
+local Config1 = {
 	geoBlocked = {
 		key = "CoreScripts.TextChat.ChatWindow.ChatDisabled.RegionUnavailable",
 		fallback = "You can only view system messages here. Chat is not available in your region."
@@ -45,7 +48,7 @@ local Context = ReactModule.createContext({
 return {
 	Context = Context,
 	Provider = function(p1)
-		-- upvalues: Players (copy), ReactModule (copy), UseEventConnectionFunction (copy), config (copy), config1 (copy), Context (copy)
+		-- upvalues: Players (copy), ReactModule (copy), UseEventConnectionFunction (copy), Config (copy), Config1 (copy), Context (copy)
 		local SubjectPlayer = p1.subjectPlayer or Players.LocalPlayer
 		local UseStateResult, UseStateResult2 = ReactModule.useState(function()
 			-- upvalues: p1 (copy), SubjectPlayer (copy)
@@ -66,29 +69,29 @@ return {
 		
 		return ReactModule.createElement(Context.Provider, {
 			value = ReactModule.useMemo(function()
-				-- upvalues: UseStateResult (copy), config (upval), config1 (upval)
-				local Entry = config[UseStateResult]
-				local Entry1 = if Entry then config1[Entry] else nil
+				-- upvalues: UseStateResult (copy), Config (upval), Config1 (upval)
+				local Setting = Config[UseStateResult]
+				local Setting1 = if Setting then Config1[Setting] else nil
 				
 				return {
-					canChat = Entry == nil,
-					reason = Entry,
-					messageKey = if Entry1 then Entry1.key else nil,
-					messageFallback = if Entry1 then Entry1.fallback else nil
+					canChat = Setting == nil,
+					reason = Setting,
+					messageKey = if Setting1 then Setting1.key else nil,
+					messageFallback = if Setting1 then Setting1.fallback else nil
 				}
 			end, { UseStateResult })
 		}, p1.children)
 	end,
 	resolve = function(p1)
-		-- upvalues: config (copy), config1 (copy)
-		local Entry = config[p1]
-		local Entry1 = if Entry then config1[Entry] else nil
+		-- upvalues: Config (copy), Config1 (copy)
+		local Setting = Config[p1]
+		local Setting1 = if Setting then Config1[Setting] else nil
 		
 		return {
-			canChat = Entry == nil,
-			reason = Entry,
-			messageKey = if Entry1 then Entry1.key else nil,
-			messageFallback = if Entry1 then Entry1.fallback else nil
+			canChat = Setting == nil,
+			reason = Setting,
+			messageKey = if Setting1 then Setting1.key else nil,
+			messageFallback = if Setting1 then Setting1.fallback else nil
 		}
 	end,
 	useLocalUserChatAvailability = function()

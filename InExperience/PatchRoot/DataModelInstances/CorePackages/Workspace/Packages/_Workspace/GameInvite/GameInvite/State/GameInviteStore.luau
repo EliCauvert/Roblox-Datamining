@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+local Parent = script.Parent
 local RoduxModule = require(Parent.Parent.Parent.Rodux)
 
 return RoduxModule.Store.new(require(Parent.Reducers.GameInviteReducer), nil, { RoduxModule.thunkMiddleware })

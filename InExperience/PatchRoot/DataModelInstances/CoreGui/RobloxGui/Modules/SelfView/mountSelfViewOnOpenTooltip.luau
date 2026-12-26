@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local CoreGui = game:GetService("CoreGui")
 local AppStyleProvider = require(CorePackages.Packages.UIBlox).App.Style.AppStyleProvider
@@ -13,7 +16,7 @@ return function(p1)
 	SelfViewTooltipOnOpenGui.DisplayOrder = -1
 	SelfViewTooltipOnOpenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	SelfViewTooltipOnOpenGui.Parent = CoreGui
-	local SelfViewTooltipOnOpenGui1 = RoactModule.mount(RoactModule.createElement(AppStyleProvider, { style = { themeName = Dark } }, {
+	local Element = RoactModule.createElement(AppStyleProvider, { style = { themeName = Dark } }, {
 		frame = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 0,
 			Visible = false,
@@ -40,7 +43,8 @@ return function(p1)
 				})
 			})
 		})
-	}), SelfViewTooltipOnOpenGui, "SelfViewTooltipOnOpenGui")
+	})
+	local SelfViewTooltipOnOpenGui1 = RoactModule.mount(Element, SelfViewTooltipOnOpenGui, "SelfViewTooltipOnOpenGui")
 	
 	local function Unmount()
 		-- upvalues: RoactModule (upval), SelfViewTooltipOnOpenGui1 (copy)

@@ -1,9 +1,13 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+local Modules = game:GetService("CoreGui").RobloxGui.Modules
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local RoactAppPolicy = require(CorePackages.Workspace.Packages.UniversalAppPolicy).RoactAppPolicy
-local ShareGame = game:GetService("CoreGui").RobloxGui.Modules.Settings.Pages.ShareGame
+local ShareGame = Modules.Settings.Pages.ShareGame
 local ConstantsModule = require(ShareGame.Constants)
 local AppFeaturePolicies = require(CorePackages.Workspace.Packages.UniversalAppPolicy).AppFeaturePolicies
 local EventStream = require(CorePackages.Workspace.Packages.Analytics).AnalyticsReporters.EventStream
@@ -21,14 +25,14 @@ end
 function App.render(p1)
 	-- upvalues: RoactModule (copy), ShareGameContainerModule (copy), ConstantsModule (copy), wrapWithProviders (copy)
 	local Analytics = p1.props.analytics
+	local PageTarget = p1.props.pageTarget
+	local Element = if p1.props.isPageOpen then RoactModule.createElement(ShareGameContainerModule, {
+		analytics = Analytics,
+		zIndex = ConstantsModule.SHARE_GAME_Z_INDEX
+	}) else nil
 	
 	return wrapWithProviders({
-		RoactModule.createElement(RoactModule.Portal, { target = p1.props.pageTarget }, {
-			ShareGamePageFrame = if p1.props.isPageOpen then RoactModule.createElement(ShareGameContainerModule, {
-				analytics = Analytics,
-				zIndex = ConstantsModule.SHARE_GAME_Z_INDEX
-			}) else nil
-		})
+		RoactModule.createElement(RoactModule.Portal, { target = PageTarget }, { ShareGamePageFrame = Element })
 	})
 end
 

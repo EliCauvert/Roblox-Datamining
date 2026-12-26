@@ -1,4 +1,7 @@
-﻿local Shell = game:GetService("CoreGui"):FindFirstChild("RobloxGui"):FindFirstChild("Modules"):FindFirstChild("Shell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local Shell = game:GetService("CoreGui"):FindFirstChild("RobloxGui"):FindFirstChild("Modules"):FindFirstChild("Shell")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local GlobalSettingsModule = require(Shell:FindFirstChild("GlobalSettings"))
@@ -61,7 +64,7 @@ return function()
 	
 	local ClosedEvent = Instance.new("BindableEvent")
 	ClosedEvent.Name = "ClosedEvent"
-	local config = {
+	local Data = {
 		Closed = ClosedEvent.Event,
 		GetAnalyticsInfo = function(_)
 			-- upvalues: AnalyticsModule (upval)
@@ -71,8 +74,8 @@ return function()
 		end
 	}
 	
-	function config:AddItem(Text, Callback)
-		-- upvalues: CreateFunction (upval), GlobalSettingsModule (upval), SelectionImageObject (copy), Parent1 (copy), SoundManagerModule (upval), ScreenManagerModule (upval), config (copy), ClosedEvent (copy), Buttons (copy), recalcPositions (copy)
+	function Data:AddItem(Text, Callback)
+		-- upvalues: CreateFunction (upval), GlobalSettingsModule (upval), SelectionImageObject (copy), Parent1 (copy), SoundManagerModule (upval), ScreenManagerModule (upval), Data (copy), ClosedEvent (copy), Buttons (copy), recalcPositions (copy)
 		local Button = CreateFunction("TextButton")({
 			Name = "SortButton",
 			Size = UDim2.new(1, 0, 0, 75),
@@ -99,9 +102,9 @@ return function()
 			Parent = Button
 		})
 		Button.MouseButton1Click:connect(function()
-			-- upvalues: SoundManagerModule (upval), ScreenManagerModule (upval), config (upval), ClosedEvent (upval), Callback (copy)
+			-- upvalues: SoundManagerModule (upval), ScreenManagerModule (upval), Data (upval), ClosedEvent (upval), Callback (copy)
 			SoundManagerModule:Play("ButtonPress")
-			ScreenManagerModule:CloseCurrent(config)
+			ScreenManagerModule:CloseCurrent(Data)
 			ClosedEvent:Fire()
 			Callback()
 		end)
@@ -119,49 +122,47 @@ return function()
 		recalcPositions()
 	end
 	
-	function config:SetText(Text)
+	function Data:SetText(Text)
 		-- upvalues: v1 (copy), Parent1 (copy)
 		v1.Text = Text
 		v1.Parent = Parent1
 	end
 	
-	function config:ResetText()
+	function Data:ResetText()
 		-- upvalues: v1 (copy)
 		v1.Text = ""
 		v1.Parent = nil
 	end
 	
-	function config:RemoveAllItems()
-		-- upvalues: config (copy), Buttons (copy)
-		config:ResetText()
+	function Data:RemoveAllItems()
+		-- upvalues: Data (copy), Buttons (copy)
+		Data:ResetText()
 		
-		for i, button in pairs(Buttons) do
-			button:Destroy()
+		for i, Button in pairs(Buttons) do
+			Button:Destroy()
 			Buttons[i] = nil
 		end
 	end
 	
-	function config:SetSelectedObject(p1, Enabled)
+	function Data:SetSelectedObject(p1, Enabled)
 		-- upvalues: Buttons (copy), SelectedCoreObject (ref), Flag (ref), GuiService (upval)
 		if #Buttons > 0 then
 			SelectedCoreObject = p1 and Buttons[p1] or Buttons[1]
 			
 			if Enabled == true and SelectedCoreObject and Flag then
 				GuiService.SelectedCoreObject = SelectedCoreObject
-				
-				return
 			end
 		else
 			SelectedCoreObject = nil
 		end
 	end
 	
-	function config:GetPriority()
+	function Data:GetPriority()
 		-- upvalues: GlobalSettingsModule (upval)
 		return GlobalSettingsModule.OverlayPriority
 	end
 	
-	function config.Show(p1)
+	function Data.Show(p1)
 		-- upvalues: Parent (copy), ScreenManagerModule (upval), UtilityModule (upval), GlobalSettingsModule (upval), Parent1 (copy), SoundManagerModule (upval)
 		Parent.Parent = ScreenManagerModule:GetScreenGuiByPriority(p1:GetPriority())
 		local _ = UtilityModule.PropertyTweener(Parent, "BackgroundTransparency", 1, GlobalSettingsModule.ModalBackgroundTransparency, 0.25, UtilityModule.EaseInOutQuad, true, nil)
@@ -169,7 +170,7 @@ return function()
 		SoundManagerModule:Play("SideMenuSlideIn")
 	end
 	
-	function config:Hide()
+	function Data:Hide()
 		-- upvalues: UtilityModule (upval), Parent (copy), Parent1 (copy)
 		local _ = UtilityModule.PropertyTweener(Parent, "BackgroundTransparency", 0.3, 1, 0.25, UtilityModule.EaseInOutQuad, true, function()
 			-- upvalues: Parent (upval)
@@ -178,13 +179,13 @@ return function()
 		Parent1:TweenPositionInternal(UDim2.new(1, 0, 0, 0), Enum.EasingDirection.InOut, Enum.EasingStyle.Sine, 0.25, true)
 	end
 	
-	function config:IsFocused()
+	function Data:IsFocused()
 		-- upvalues: Flag (ref)
 		return Flag
 	end
 	
-	function config.Focus(p1)
-		-- upvalues: Flag (ref), GuiService (upval), Parent1 (copy), SelectedCoreObject (ref), UtilityModule (upval), ContextActionService (upval), ScreenManagerModule (upval), config (copy), ClosedEvent (copy)
+	function Data.Focus(p1)
+		-- upvalues: Flag (ref), GuiService (upval), Parent1 (copy), SelectedCoreObject (ref), UtilityModule (upval), ContextActionService (upval), ScreenManagerModule (upval), Data (copy), ClosedEvent (copy)
 		Flag = true
 		GuiService:AddSelectionParent("SideBar", Parent1)
 		
@@ -195,15 +196,15 @@ return function()
 			UtilityModule.SetSelectedCoreObject(SelectedCoreObject)
 		end
 		ContextActionService:BindCoreAction("CloseSideBar", function(_, UserInputState, _)
-			-- upvalues: ScreenManagerModule (upval), config (upval), ClosedEvent (upval)
+			-- upvalues: ScreenManagerModule (upval), Data (upval), ClosedEvent (upval)
 			if UserInputState == Enum.UserInputState.End then
-				ScreenManagerModule:CloseCurrent(config)
+				ScreenManagerModule:CloseCurrent(Data)
 				ClosedEvent:Fire()
 			end
 		end, false, Enum.KeyCode.ButtonB)
 	end
 	
-	function config:RemoveFocus()
+	function Data:RemoveFocus()
 		-- upvalues: Flag (ref), GuiService (upval), ContextActionService (upval), SelectedCoreObject (ref)
 		Flag = false
 		GuiService:RemoveSelectionGroup("SideBar")
@@ -211,5 +212,5 @@ return function()
 		SelectedCoreObject = nil
 	end
 	
-	return config
+	return Data
 end

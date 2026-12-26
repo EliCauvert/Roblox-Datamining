@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -13,6 +16,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ItemSlotsLayoutContextModule (copy), SkinColorSwatchModule (copy), View (copy), Divider (copy), SkinColorSliderModule (copy), VirtualizedGridModule (copy)
+	local UseTokensResult = UseTokensFunction()
 	local UseContextResult = ReactModule.useContext(ItemSlotsLayoutContextModule)
 	
 	return ReactModule.createElement(View, { tag = "size-full", testId = "SkinColorContentView" }, {
@@ -26,7 +30,7 @@ return function(p1)
 				onGridWidthChanged = p1.onGridWidthChanged,
 				rowGap = p1.rowGap,
 				columnGap = p1.columnGap,
-				contentPaddingTop = UseTokensFunction().Padding.XSmall + UseContextResult.contentInsetTop,
+				contentPaddingTop = UseTokensResult.Padding.XSmall + UseContextResult.contentInsetTop,
 				onScroll = UseContextResult.onContentScrolled,
 				renderItem = function(p2, _)
 					-- upvalues: ReactModule (upval), SkinColorSwatchModule (upval)

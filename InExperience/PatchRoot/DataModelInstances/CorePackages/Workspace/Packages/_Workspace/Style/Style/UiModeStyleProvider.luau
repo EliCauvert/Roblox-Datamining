@@ -1,4 +1,7 @@
-﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local Parent = script:FindFirstAncestor("Style").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -17,28 +20,28 @@ local EnableDisplaySizeEngineFeature = game:DefineFastFlag("LuaAppEnableWindowsH
 local FFlagAppNavBarPerItemThemeOverride = require(Parent.SharedFlags).FFlagAppNavBarPerItemThemeOverride
 local UiModeBrandThemeContextModule = if FFlagAppNavBarPerItemThemeOverride then require(script.Parent.UiModeBrandThemeContext) else nil
 local FFlagAppClassicThemeGreenButtonColorsModule = require(script.Parent.FFlagAppClassicThemeGreenButtonColors)
-local config = {
+local Map = {
 	["Color.ActionEmphasis.Background.Color3"] = Color3.fromHex("#137F1F"),
 	["Color.ActionSoftEmphasis.Background.Color3"] = Color3.fromHex("#137F1F"),
 	["Color.ActionSoftEmphasis.Foreground.Color3"] = Color3.fromHex("#E2F8E3")
 }
-local config1 = {
+local Map1 = {
 	["Color.ActionEmphasis.Background.Color3"] = Color3.fromHex("#12891D"),
 	["Color.ActionEmphasis.Foreground.Color3"] = Color3.fromHex("#FFFFFF"),
 	["Color.ActionSoftEmphasis.Background.Color3"] = Color3.fromHex("#12891D"),
 	["Color.ActionSoftEmphasis.Foreground.Color3"] = Color3.fromHex("#022708")
 }
-local config2 = { dark = ColorMode.Dark, light = ColorMode.Light }
+local Data = { dark = ColorMode.Dark, light = ColorMode.Light }
 
-local function _()
+local function useTokenScale() --[[ Line: 73 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: SignalsReactModule (copy), GetUIScale (copy)
 	return (SignalsReactModule.useSignalState(GetUIScale))
 end
 
 local function UiModeStyleProvider(p1)
-	-- upvalues: UseDeviceTypeFunction (copy), EnableDisplaySizeEngineFeature (copy), SignalsReactModule (copy), GetUIScale (copy), ReactModule (copy), UserGameSettings (copy), CryoModule (copy), FFlagAppClassicThemeGreenButtonColorsModule (copy), ThemeName (copy), config2 (copy), ColorMode (copy), config1 (copy), config (copy), FoundationProvider (copy), SceneOverridesRegistryModule (copy), AppStyleProvider (copy)
+	-- upvalues: UseDeviceTypeFunction (copy), EnableDisplaySizeEngineFeature (copy), SignalsReactModule (copy), GetUIScale (copy), ReactModule (copy), UserGameSettings (copy), CryoModule (copy), FFlagAppClassicThemeGreenButtonColorsModule (copy), ThemeName (copy), Data (copy), ColorMode (copy), Map1 (copy), Map (copy), FoundationProvider (copy), SceneOverridesRegistryModule (copy), AppStyleProvider (copy), useTokenScale (copy)
 	local UseDeviceTypeResult = UseDeviceTypeFunction()
-	local UseSignalStateResult = if EnableDisplaySizeEngineFeature then SignalsReactModule.useSignalState(GetUIScale) else nil
+	local UseTokenScaleResult = if EnableDisplaySizeEngineFeature then useTokenScale() else nil
 	local UseStateResult, UseStateResult2 = ReactModule.useState({
 		preferredTransparency = UserGameSettings.PreferredTransparency,
 		reducedMotion = UserGameSettings.ReducedMotion,
@@ -68,26 +71,26 @@ local function UiModeStyleProvider(p1)
 	end, {})
 	local Style = p1.style
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: CryoModule (upval), Style (copy), UseDeviceTypeResult (copy), EnableDisplaySizeEngineFeature (upval), UseStateResult (copy), UseSignalStateResult (ref)
+		-- upvalues: CryoModule (upval), Style (copy), UseDeviceTypeResult (copy), EnableDisplaySizeEngineFeature (upval), UseStateResult (copy), UseTokenScaleResult (ref)
 		return CryoModule.Dictionary.join({ deviceType = Style.deviceType or UseDeviceTypeResult }, Style, {
-			settings = if EnableDisplaySizeEngineFeature then CryoModule.Dictionary.join(UseStateResult, { scale = UseSignalStateResult }) else UseStateResult
+			settings = if EnableDisplaySizeEngineFeature then CryoModule.Dictionary.join(UseStateResult, { scale = UseTokenScaleResult }) else UseStateResult
 		})
 	end, {
 		Style,
 		UseDeviceTypeResult,
 		UseStateResult,
-		UseSignalStateResult
+		UseTokenScaleResult
 	})
 	local HasFoundationThemeName = UseMemoResult.foundationThemeName ~= nil
 	local TokenOverrides = nil
 	
 	if FFlagAppClassicThemeGreenButtonColorsModule and UseMemoResult.foundationThemeName == ThemeName.Classic then
-		local IsEntryMatch = config2[UseMemoResult.themeName:lower()] == ColorMode.Light
-		TokenOverrides = if IsEntryMatch then config1 else config
+		local IsEntryMatch = Data[UseMemoResult.themeName:lower()] == ColorMode.Light
+		TokenOverrides = if IsEntryMatch then Map1 else Map
 	end
 	return ReactModule.createElement(FoundationProvider, {
 		device = UseMemoResult.deviceType,
-		colorMode = config2[UseMemoResult.themeName:lower()],
+		colorMode = Data[UseMemoResult.themeName:lower()],
 		themeName = UseMemoResult.foundationThemeName,
 		preferences = UseMemoResult.settings,
 		tokenOverrides = TokenOverrides
@@ -107,7 +110,11 @@ return function(Tbl)
 		value = { theme = ThemeName, setTheme = UseStateResult2 }
 	}, ReactModule.createElement(UiModeStyleProvider, Copy))
 	
-	return if FFlagAppNavBarPerItemThemeOverride then ReactModule.createElement(UiModeBrandThemeContextModule.Provider, {
-		value = { foundationThemeName = Tbl.foundationThemeName }
-	}, Element) else Element
+	if FFlagAppNavBarPerItemThemeOverride then
+		return ReactModule.createElement(UiModeBrandThemeContextModule.Provider, {
+			value = { foundationThemeName = Tbl.foundationThemeName }
+		}, Element)
+	else
+		return Element
+	end
 end

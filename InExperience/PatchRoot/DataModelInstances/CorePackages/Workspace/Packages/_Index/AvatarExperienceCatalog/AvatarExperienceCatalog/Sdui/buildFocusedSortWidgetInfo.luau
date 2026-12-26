@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local HttpService = game:GetService("HttpService")
 local DataHydrationModule = require(Parent.DataHydration)
@@ -15,25 +18,25 @@ local function mapCardFootersToItemFooters(CardFooters)
 	end
 	local List = {}
 	
-	for _, cardFooter in CardFooters do
-		table.insert(List, { contentType = cardFooter.contentType })
+	for _, CardFooter in CardFooters do
+		table.insert(List, { contentType = CardFooter.contentType })
 	end
 	return List
 end
 
-local function _(p1)
-	return if p1 then { thumbnailAspectRatio = p1.thumbnailAspectRatio } else nil
+local function mapCardStyle(CardStyle) --[[ Line: 60 | Recovered 1 call inlined by the compiler ]]
+	return if CardStyle then { thumbnailAspectRatio = CardStyle.thumbnailAspectRatio } else nil
 end
 
 local function buildTemplate(Template, Template1)
-	-- upvalues: FFlagAXSduiSeeAllResponsiveColumns (copy), mapCardFootersToItemFooters (copy)
+	-- upvalues: FFlagAXSduiSeeAllResponsiveColumns (copy), mapCardFootersToItemFooters (copy), mapCardStyle (copy)
 	local Title = Template1.title or Template.title
 	local Description = Template1.description or Template.description
-	local Config = if Template.previewColumns then { default = Template.previewColumns } else nil
+	local Data = if Template.previewColumns then { default = Template.previewColumns } else nil
 	
 	if FFlagAXSduiSeeAllResponsiveColumns then
 		local PreviewColumnsByScreenSize = Template.previewColumnsByScreenSize
-		Config = if PreviewColumnsByScreenSize and next(PreviewColumnsByScreenSize) ~= nil then PreviewColumnsByScreenSize else nil
+		Data = if PreviewColumnsByScreenSize and next(PreviewColumnsByScreenSize) ~= nil then PreviewColumnsByScreenSize else nil
 	end
 	local CardStyle = Template.cardStyle
 	
@@ -44,8 +47,8 @@ local function buildTemplate(Template, Template1)
 		localizedTitle = Title,
 		localizedDescription = Description,
 		itemFooters = mapCardFootersToItemFooters(Template.cardFooters),
-		cardStyle = if CardStyle then { thumbnailAspectRatio = CardStyle.thumbnailAspectRatio } else nil,
-		previewColumns = Config,
+		cardStyle = mapCardStyle(CardStyle),
+		previewColumns = Data,
 		previewRows = { default = 1 }
 	}
 end

@@ -1,4 +1,7 @@
-﻿local ContactImporter = script:FindFirstAncestor("ContactImporter")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local ContactImporter = script:FindFirstAncestor("ContactImporter")
 local DependenciesModule = require(ContactImporter.dependencies)
 local UseDispatchFunction = DependenciesModule.useDispatch
 local ShareLinksNetworking = DependenciesModule.ShareLinksNetworking
@@ -17,7 +20,11 @@ local function _(p1)
 		-- upvalues: p1 (copy), Promise (upval)
 		return p1.smsProtocol:supportsSMS():andThen(function(Result1)
 			-- upvalues: p1 (upval), Result (copy), Promise (upval)
-			return if Result1 then p1.smsProtocol:sendSMS({ address = p1.address, message = Result }) else Promise.reject()
+			if Result1 then
+				return p1.smsProtocol:sendSMS({ address = p1.address, message = Result })
+			else
+				return Promise.reject()
+			end
 		end)
 	end
 end
@@ -69,7 +76,11 @@ return function(p1)
 				-- upvalues: p1 (copy), Promise (upval)
 				return p1.smsProtocol:supportsSMS():andThen(function(Result1)
 					-- upvalues: p1 (upval), Result (copy), Promise (upval)
-					return if Result1 then p1.smsProtocol:sendSMS({ address = p1.address, message = Result }) else Promise.reject()
+					if Result1 then
+						return p1.smsProtocol:sendSMS({ address = p1.address, message = Result })
+					else
+						return Promise.reject()
+					end
 				end)
 			end):andThen(UseDispatchResult(RoduxContacts.Actions.RequestSent({ id = p1.deviceContactId }))):andThen(v17):catch(v14)
 		end,

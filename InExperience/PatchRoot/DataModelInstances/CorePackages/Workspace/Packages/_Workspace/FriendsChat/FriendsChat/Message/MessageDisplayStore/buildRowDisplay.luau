@@ -1,4 +1,7 @@
-﻿local ChatUIPrimitivesModule = require(script:FindFirstAncestor("FriendsChat").Parent.ChatUIPrimitives)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local ChatUIPrimitivesModule = require(script:FindFirstAncestor("FriendsChat").Parent.ChatUIPrimitives)
 local ComputeNameColorFunction = ChatUIPrimitivesModule.Utils.computeNameColor
 local FormatInlineIconFunction = ChatUIPrimitivesModule.Utils.formatInlineIcon
 local EscapeRichTextFunction = ChatUIPrimitivesModule.Utils.escapeRichText
@@ -8,7 +11,7 @@ local RowCopyModule = require(script.Parent.rowCopy)
 local _ = require(script.Parent.Parent.Parent.Utils.useLocalize)
 local _Color3 = Color3.fromRGB(255, 255, 255)
 
-local function _(Value: number): number
+local function ceilToEven(Value: number): number --[[ Line: 74 | Recovered 1 call inlined by the compiler ]]
 	local Ceiled = math.ceil(Value)
 	
 	if Ceiled % 2 == 1 then
@@ -18,15 +21,14 @@ local function _(Value: number): number
 end
 
 local function getSystemIconAttributes(SystemTextSize: number)
+	-- upvalues: ceilToEven (copy)
 	if SystemTextSize == nil then
 		return { weight = "600" }
 	end
-	local Ceiled = math.ceil(SystemTextSize * 3 / 4)
-	
-	if Ceiled % 2 == 1 then
-		Ceiled += 1
-	end
-	return { weight = "600", size = tostring((math.max(0, Ceiled))) }
+	return {
+		weight = "600",
+		size = tostring(ceilToEven(SystemTextSize * 3 / 4))
+	}
 end
 
 local function makeSystemRow(SystemRow)

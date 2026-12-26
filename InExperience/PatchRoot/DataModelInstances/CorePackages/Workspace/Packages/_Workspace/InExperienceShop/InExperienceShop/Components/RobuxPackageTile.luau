@@ -1,4 +1,7 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -12,20 +15,21 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local InputSize = FoundationModule.Enums.InputSize
 local IconSize = FoundationModule.Enums.IconSize
 local FormatPriceModule = require(InExperienceShop.Utils.formatPrice)
-local MEDIAHEIGHTSCALEFALLBACK = require(InExperienceShop.Components.computeShopRowTileWidths).MEDIA_HEIGHT_SCALE_FALLBACK
+local MediaHeightScaleFallback = require(InExperienceShop.Components.computeShopRowTileWidths).MEDIA_HEIGHT_SCALE_FALLBACK
 local _UDim2 = UDim2.fromOffset(50, 50)
-local config = {
+local Config = {
 	buy = "Feature.Catalog.Action.Buy",
 	bonusItem = "Feature.InExperienceShop.Label.BonusItem",
 	robux = "Feature.Home.Robux"
 }
 
-local function _(p1, p2, p3)
-	return if p1 then `{p2} + {p3}` else p2
+local function getTitleText(HasBonusItem, Robux, BonusItem) --[[ Line: 46 | Recovered 1 call inlined by the compiler ]]
+	return if HasBonusItem then `{Robux} + {BonusItem}` else Robux
 end
 
 local function renderMediaContent(Frame)
 	-- upvalues: FormatPriceModule (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy), Text (copy), Image (copy), _UDim2 (copy)
+	local FormatPriceModuleResult = FormatPriceModule(Frame.robuxAmount)
 	local IsHasBonusItem = Frame.hasBonusItem == true
 	
 	return {
@@ -44,7 +48,7 @@ local function renderMediaContent(Frame)
 				tag = "auto-xy text-heading-medium content-emphasis",
 				testId = "RobuxPackageTile-MediaRobuxAmount",
 				LayoutOrder = 2,
-				Text = FormatPriceModule(Frame.robuxAmount)
+				Text = FormatPriceModuleResult
 			})
 		}),
 		PlusSign = if IsHasBonusItem and Frame.bonusItemThumbnail then ReactModule.createElement(Text, {
@@ -65,10 +69,11 @@ local function renderMediaContent(Frame)
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), MEDIAHEIGHTSCALEFALLBACK (copy), ReactModule (copy), View (copy), renderMediaContent (copy), Text (copy), Button (copy), ButtonVariant (copy), InputSize (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), MediaHeightScaleFallback (copy), ReactModule (copy), View (copy), renderMediaContent (copy), Text (copy), Button (copy), ButtonVariant (copy), InputSize (copy), getTitleText (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local Robux = UseLocalizationResult.robux
 	local BonusItem = UseLocalizationResult.bonusItem
+	local TitleText = getTitleText(Frame.hasBonusItem, Robux, BonusItem)
 	
 	return ReactModule.createElement(View, {
 		tag = "col fill size-full-0 auto-y radius-medium clip bg-shift-200",
@@ -80,7 +85,7 @@ return ReactModule.memo(function(Frame)
 			tag = "row align-x-center align-y-center gap-small size-full-0 bg-shift-200",
 			testId = "RobuxPackageTile-MediaWrapper",
 			LayoutOrder = 1,
-			Size = UDim2.fromScale(1, Frame.mediaHeightScale or MEDIAHEIGHTSCALEFALLBACK),
+			Size = UDim2.fromScale(1, Frame.mediaHeightScale or MediaHeightScaleFallback),
 			SizeConstraint = Enum.SizeConstraint.RelativeXX
 		}, (renderMediaContent(Frame))),
 		TileContent = ReactModule.createElement(View, {
@@ -92,7 +97,7 @@ return ReactModule.memo(function(Frame)
 					tag = "size-full-0 auto-y text-title-medium text-align-x-left text-truncate-end content-emphasis",
 					testId = "RobuxPackageTile-Title",
 					LayoutOrder = 1,
-					Text = if Frame.hasBonusItem then `{Robux} + {BonusItem}` else Robux
+					Text = TitleText
 				}),
 				RobuxAmount = ReactModule.createElement(View, {
 					tag = "row align-y-center auto-xy",

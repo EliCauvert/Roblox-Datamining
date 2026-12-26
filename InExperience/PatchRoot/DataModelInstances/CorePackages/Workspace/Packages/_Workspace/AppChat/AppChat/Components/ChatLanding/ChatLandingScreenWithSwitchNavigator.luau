@@ -1,8 +1,12 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.4ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local ReactModule = require(Parent.React)
 local RoactModule = require(Parent.Roact)
+local UIBloxModule = require(Parent.UIBlox)
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local FocusBehaviorsModule = require(Parent.FocusBehaviors)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
@@ -33,7 +37,7 @@ local FFlagAppChatFixInExpSearchRowLayoutOrderModule = require(AppChat.Flags.FFl
 local ChatLandingContainerModule = require(script.Parent.ChatLandingContainer)
 local LoggerModule = require(script.Parent.Logger)
 local GetCurrentRouteModule = require(script.Parent.Utils.getCurrentRoute)
-local WithStyleFunction = require(Parent.UIBlox).Style.withStyle
+local WithStyleFunction = UIBloxModule.Style.withStyle
 local ProviderModule = require(AppChat.Contexts.ChatPagePadding.Provider)
 local ContextModule = require(AppChat.Contexts.ChatWideModeFocus.Context)
 local UseGetAndSetRefModule = require(AppChat.Hooks.useGetAndSetRef)
@@ -46,34 +50,33 @@ local FFlagAppChatFoundationHeaderBarModule = require(AppChat.Flags.FFlagAppChat
 local function LeftContainerTelemetryProviders(p1)
 	-- upvalues: UseGetAndSetRefModule (copy), ReactModule (copy), FFlagAppChatWideAlwaysVisibleSearchBoxModule (copy), UseIsChatSearchAllowedModule (copy), ChatLandingTelemetryStateModule (copy), ChatLandingTelemetryLayerModule (copy)
 	local UseGetAndSetRefModuleResult, UseGetAndSetRefModuleResult2 = UseGetAndSetRefModule({})
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseGetAndSetRefModuleResult (copy)
+		local UseGetAndSetRefModuleResultResult = UseGetAndSetRefModuleResult()
+		
+		return {
+			chatLandingListCount = UseGetAndSetRefModuleResultResult.chatLandingListCount,
+			pendingConversationCount = UseGetAndSetRefModuleResultResult.pendingConversationCount,
+			unfilteredConversationCount = UseGetAndSetRefModuleResultResult.unfilteredConversationCount,
+			searchSessionId = UseGetAndSetRefModuleResultResult.searchSessionId,
+			activeFilters = UseGetAndSetRefModuleResultResult.activeFilters
+		}
+	end, { UseGetAndSetRefModuleResult })
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: UseGetAndSetRefModuleResult (copy), UseGetAndSetRefModuleResult2 (copy)
+		return {
+			get = UseGetAndSetRefModuleResult,
+			set = UseGetAndSetRefModuleResult2
+		}
+	end, {
+		UseGetAndSetRefModuleResult,
+		UseGetAndSetRefModuleResult2
+	})
 	local UseIsChatSearchAllowedModuleResult = if FFlagAppChatWideAlwaysVisibleSearchBoxModule then UseIsChatSearchAllowedModule() else false
+	local RenderChildrenResult = if p1.renderChildren then p1.renderChildren(UseIsChatSearchAllowedModuleResult) else p1.children
 	
-	return ReactModule.createElement(ChatLandingTelemetryStateModule.Provider, {
-		value = ReactModule.useMemo(function()
-			-- upvalues: UseGetAndSetRefModuleResult (copy), UseGetAndSetRefModuleResult2 (copy)
-			return {
-				get = UseGetAndSetRefModuleResult,
-				set = UseGetAndSetRefModuleResult2
-			}
-		end, {
-			UseGetAndSetRefModuleResult,
-			UseGetAndSetRefModuleResult2
-		})
-	}, {
-		ReactModule.createElement(ChatLandingTelemetryLayerModule.Provider, {
-			value = ReactModule.useCallback(function()
-				-- upvalues: UseGetAndSetRefModuleResult (copy)
-				local UseGetAndSetRefModuleResultResult = UseGetAndSetRefModuleResult()
-				
-				return {
-					chatLandingListCount = UseGetAndSetRefModuleResultResult.chatLandingListCount,
-					pendingConversationCount = UseGetAndSetRefModuleResultResult.pendingConversationCount,
-					unfilteredConversationCount = UseGetAndSetRefModuleResultResult.unfilteredConversationCount,
-					searchSessionId = UseGetAndSetRefModuleResultResult.searchSessionId,
-					activeFilters = UseGetAndSetRefModuleResultResult.activeFilters
-				}
-			end, { UseGetAndSetRefModuleResult })
-		}, if p1.renderChildren then p1.renderChildren(UseIsChatSearchAllowedModuleResult) else p1.children)
+	return ReactModule.createElement(ChatLandingTelemetryStateModule.Provider, { value = UseMemoResult }, {
+		ReactModule.createElement(ChatLandingTelemetryLayerModule.Provider, { value = UseResult }, RenderChildrenResult)
 	})
 end
 
@@ -92,44 +95,42 @@ local function RightContainerTelemetryProviders(p1)
 	end, { UseGetAndSetRefModuleResult })
 	local _ = p1.children
 	local UseGetAndSetRefModuleResult1, UseGetAndSetRefModuleResult2_1 = UseGetAndSetRefModule({})
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseGetAndSetRefModuleResult1 (copy)
+		local UseGetAndSetRefModuleResultResult = UseGetAndSetRefModuleResult1()
+		
+		return {
+			participantsCount = UseGetAndSetRefModuleResultResult.participantsCount,
+			isGroupOwner = UseGetAndSetRefModuleResultResult.isGroupOwner
+		}
+	end, {
+		UseGetAndSetRefModuleResult1,
+		UseGetAndSetRefModuleResult
+	})
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: UseGetAndSetRefModuleResult1 (copy), UseGetAndSetRefModuleResult2_1 (copy)
+		return {
+			get = UseGetAndSetRefModuleResult1,
+			set = UseGetAndSetRefModuleResult2_1
+		}
+	end, {
+		UseGetAndSetRefModuleResult1,
+		UseGetAndSetRefModuleResult2_1
+	})
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: UseGetAndSetRefModuleResult (copy), UseGetAndSetRefModuleResult2 (copy)
+		return {
+			get = UseGetAndSetRefModuleResult,
+			set = UseGetAndSetRefModuleResult2
+		}
+	end, {
+		UseGetAndSetRefModuleResult,
+		UseGetAndSetRefModuleResult2
+	})
+	local Element = ReactModule.createElement(ChatDetailsTelemetryStateModule.Provider, { value = UseMemoResult }, ReactModule.createElement(ChatDetailsTelemetryLayerModule.Provider, { value = UseResult1 }, p1.children))
 	
-	return ReactModule.createElement(ChatConversationTelemetryStateModule.Provider, {
-		value = ReactModule.useMemo(function()
-			-- upvalues: UseGetAndSetRefModuleResult (copy), UseGetAndSetRefModuleResult2 (copy)
-			return {
-				get = UseGetAndSetRefModuleResult,
-				set = UseGetAndSetRefModuleResult2
-			}
-		end, {
-			UseGetAndSetRefModuleResult,
-			UseGetAndSetRefModuleResult2
-		})
-	}, {
-		ReactModule.createElement(ChatConversationTelemetryLayerModule.Provider, { value = UseResult }, (ReactModule.createElement(ChatDetailsTelemetryStateModule.Provider, {
-			value = ReactModule.useMemo(function()
-				-- upvalues: UseGetAndSetRefModuleResult1 (copy), UseGetAndSetRefModuleResult2_1 (copy)
-				return {
-					get = UseGetAndSetRefModuleResult1,
-					set = UseGetAndSetRefModuleResult2_1
-				}
-			end, {
-				UseGetAndSetRefModuleResult1,
-				UseGetAndSetRefModuleResult2_1
-			})
-		}, ReactModule.createElement(ChatDetailsTelemetryLayerModule.Provider, {
-			value = ReactModule.useCallback(function()
-				-- upvalues: UseGetAndSetRefModuleResult1 (copy)
-				local UseGetAndSetRefModuleResultResult = UseGetAndSetRefModuleResult1()
-				
-				return {
-					participantsCount = UseGetAndSetRefModuleResultResult.participantsCount,
-					isGroupOwner = UseGetAndSetRefModuleResultResult.isGroupOwner
-				}
-			end, {
-				UseGetAndSetRefModuleResult1,
-				UseGetAndSetRefModuleResult
-			})
-		}, p1.children))))
+	return ReactModule.createElement(ChatConversationTelemetryStateModule.Provider, { value = UseMemoResult1 }, {
+		ReactModule.createElement(ChatConversationTelemetryLayerModule.Provider, { value = UseResult }, Element)
 	})
 end
 
@@ -170,8 +171,6 @@ function ChatLandingScreenWithSwitchNavigator.init(p1)
 		if NavigateToLuaAppPagesScreenProp then
 			LoggerModule:info("Navigate To Notifications from {screen}")
 			NavigateToLuaAppPagesScreenProp()
-			
-			return
 		else
 			LoggerModule:warning("Notifications page was not set in navigateToLuaAppPages screenProps")
 		end
@@ -184,8 +183,6 @@ function ChatLandingScreenWithSwitchNavigator.init(p1)
 		if NavigateToLuaAppPagesScreenProp then
 			LoggerModule:info("Navigate To PrivacySettings from {screen}")
 			NavigateToLuaAppPagesScreenProp()
-			
-			return
 		else
 			LoggerModule:warning("PrivacySettings page was not set in navigateToLuaAppPages screenProps")
 		end
@@ -203,8 +200,6 @@ function ChatLandingScreenWithSwitchNavigator.init(p1)
 		end
 		if FFlagEnablePartyQuickStartButton then
 			ResetForSquadLobbyForWideModeModule(p1.props.navigation, ConversationId)
-			
-			return
 		else
 			p1.props.navigation.navigate(EnumScreensModule.ChatLanding, nil, RoactNavigationModule.StackActions.reset({
 				index = 2,
@@ -261,16 +256,33 @@ function ChatLandingScreenWithSwitchNavigator.render(p1)
 				LeftContainerProviders = RoactModule.createElement(LeftContainerTelemetryProviders, {
 					renderChildren = function(p3)
 						-- upvalues: FFlagAppChatWideAlwaysVisibleSearchBoxModule (upval), IsInExperienceScreenProps (upval), ShowSearchRowScreenProps (upval), RoactModule (upval), TopBarProviderModule (upval), EnumScreensModule (upval), ArgCheckModule (upval), ChatLandingSearchRowModule (upval), TopBarHeightScreenProps (upval), NavigationInChatLandingScreenWithSwitchNavigator (upval), ChatSearchBoxModule (upval), FFlagAppChatFixInExpSearchRowLayoutOrderModule (upval), FFlagAppChatConsoleFocusFixesModule (upval), p1 (upval), ChatLandingTopBarModule (upval), ProviderModule (upval), p2 (copy), ChatLandingContainerModule (upval), KeyParam (upval)
-						local P9 = FFlagAppChatWideAlwaysVisibleSearchBoxModule and (not IsInExperienceScreenProps and p3)
-						local ShowSearchRowScreenProps1 = ShowSearchRowScreenProps or P9
+						local p4 = FFlagAppChatWideAlwaysVisibleSearchBoxModule and (not IsInExperienceScreenProps and p3)
+						local ShowSearchRowScreenProps1 = ShowSearchRowScreenProps or p4
 						
 						return {
 							LeftContainer = RoactModule.createElement(TopBarProviderModule, {
 								screenName = EnumScreensModule.ChatLanding,
-								render = function(p4)
-									-- upvalues: EnumScreensModule (upval), ArgCheckModule (upval), ShowSearchRowScreenProps1 (copy), P9 (copy), RoactModule (upval), ChatLandingSearchRowModule (upval), TopBarHeightScreenProps (upval), NavigationInChatLandingScreenWithSwitchNavigator (upval), ChatSearchBoxModule (upval), FFlagAppChatFixInExpSearchRowLayoutOrderModule (upval), FFlagAppChatConsoleFocusFixesModule (upval), p1 (upval), ChatLandingTopBarModule (upval), ProviderModule (upval), p2 (upval), ChatLandingContainerModule (upval), KeyParam (upval)
-									local ScreenTopBar = p4.getScreenTopBar(EnumScreensModule.ChatLanding)
+								render = function(p5)
+									-- upvalues: EnumScreensModule (upval), ArgCheckModule (upval), ShowSearchRowScreenProps1 (copy), p4 (copy), RoactModule (upval), ChatLandingSearchRowModule (upval), TopBarHeightScreenProps (upval), NavigationInChatLandingScreenWithSwitchNavigator (upval), ChatSearchBoxModule (upval), FFlagAppChatFixInExpSearchRowLayoutOrderModule (upval), FFlagAppChatConsoleFocusFixesModule (upval), p1 (upval), ChatLandingTopBarModule (upval), ProviderModule (upval), p2 (upval), ChatLandingContainerModule (upval), KeyParam (upval)
+									local ScreenTopBar = p5.getScreenTopBar(EnumScreensModule.ChatLanding)
 									ArgCheckModule.isType(ScreenTopBar, "table", "screenTopBar")
+									local ShouldRenderCenter = ScreenTopBar.shouldRenderCenter or ShowSearchRowScreenProps1
+									local Element = if ShowSearchRowScreenProps1 then if p4 then RoactModule.createElement(ChatLandingSearchRowModule, {
+										hasExit = false,
+										LayoutOrder = 0,
+										testId = "ChatInlineSearch",
+										reportFocusAsSearchEntry = true,
+										height = TopBarHeightScreenProps,
+										paddingHorizontal = NavigationInChatLandingScreenWithSwitchNavigator.getScreenProps("appChatOuterPadding", 12)
+									}) else RoactModule.createElement(ChatSearchBoxModule, {
+										height = TopBarHeightScreenProps,
+										initialText = ScreenTopBar.filterText,
+										onFilter = function(FilterText)
+											-- upvalues: p5 (copy), EnumScreensModule (upval)
+											p5.setScreenTopBar(EnumScreensModule.ChatLanding, { filterText = FilterText })
+										end,
+										layoutOrder = if FFlagAppChatFixInExpSearchRowLayoutOrderModule then 0 else nil
+									}) else nil
 									
 									return RoactModule.createElement("Frame", {
 										Size = UDim2.new(0.37, 0, 1, 0),
@@ -287,22 +299,7 @@ function ChatLandingScreenWithSwitchNavigator.render(p1)
 											screenName = EnumScreensModule.ChatLanding,
 											navigation = NavigationInChatLandingScreenWithSwitchNavigator
 										}),
-										filterBox = if ShowSearchRowScreenProps1 then if P9 then RoactModule.createElement(ChatLandingSearchRowModule, {
-											hasExit = false,
-											LayoutOrder = 0,
-											testId = "ChatInlineSearch",
-											reportFocusAsSearchEntry = true,
-											height = TopBarHeightScreenProps,
-											paddingHorizontal = NavigationInChatLandingScreenWithSwitchNavigator.getScreenProps("appChatOuterPadding", 12)
-										}) else RoactModule.createElement(ChatSearchBoxModule, {
-											height = TopBarHeightScreenProps,
-											initialText = ScreenTopBar.filterText,
-											onFilter = function(FilterText)
-												-- upvalues: p4 (copy), EnumScreensModule (upval)
-												p4.setScreenTopBar(EnumScreensModule.ChatLanding, { filterText = FilterText })
-											end,
-											layoutOrder = if FFlagAppChatFixInExpSearchRowLayoutOrderModule then 0 else nil
-										}) else nil,
+										filterBox = Element,
 										content = RoactModule.createElement(ProviderModule, {
 											value = {
 												left = NavigationInChatLandingScreenWithSwitchNavigator.getScreenProps("appChatOuterPadding", 12),
@@ -316,7 +313,7 @@ function ChatLandingScreenWithSwitchNavigator.render(p1)
 												BackgroundTransparency = p2.Tokens.Color.None.Transparency
 											}, {
 												RoactModule.createElement(ChatLandingContainerModule, {
-													isShowingFilterBox = ScreenTopBar.shouldRenderCenter or ShowSearchRowScreenProps1,
+													isShowingFilterBox = ShouldRenderCenter,
 													filterText = ScreenTopBar.filterText,
 													navigateToConversation = p1.navigateToConversation,
 													navigateToCreateChat = p1.navigateToCreateChat,
@@ -375,14 +372,22 @@ function ChatLandingScreenWithSwitchNavigator.didMount(p1)
 	-- upvalues: LoggerModule (copy), GetFFlagEnableAppChatInExperienceFunction (copy), SharedFlagsModule (copy), UniversalAppPolicyModule (copy), FocusBehaviorsModule (copy)
 	LoggerModule:info("{screen} mounted")
 	local Navigation = p1.props.navigation
+	local NavigateToRootStackScreenProps = Navigation.getScreenProps("navigateToRootStack", nil)
 	local IsInExperienceScreenProps = Navigation.getScreenProps("isInExperience", false)
-	local v1: boolean = if Navigation.getScreenProps("navigateToRootStack", nil) then true else false
+	local Enabled: boolean = if NavigateToRootStackScreenProps then true else false
 	local IsInExperienceScreenProps1 = GetFFlagEnableAppChatInExperienceFunction() and IsInExperienceScreenProps
 	local AppChatInnerPaddingScreenProps = Navigation.getScreenProps("appChatInnerPadding", 12)
 	
 	if SharedFlagsModule.FFlagEnableHeaderBarButtonsUpdate then
 		AppChatInnerPaddingScreenProps -= Navigation.getScreenProps("topBarUtilityIconSideMargin", 0)
 	end
+	local Config = if UniversalAppPolicyModule.getAppFeaturePolicies().getCanSeeChatTerminology() then {
+		raw = "CommonUI.Features.Label.Chat",
+		shouldLocalize = true
+	} else {
+		raw = "Feature.Squads.Label.Party",
+		shouldLocalize = true
+	}
 	p1.setScreenTopBar({
 		shouldRenderCenter = false,
 		filterText = "",
@@ -390,14 +395,8 @@ function ChatLandingScreenWithSwitchNavigator.didMount(p1)
 		isRoot = true,
 		isTitleLeftAligned = true,
 		shouldBoldHeader = true,
-		headerText = if UniversalAppPolicyModule.getAppFeaturePolicies().getCanSeeChatTerminology() then {
-			raw = "CommonUI.Features.Label.Chat",
-			shouldLocalize = true
-		} else {
-			raw = "Feature.Squads.Label.Party",
-			shouldLocalize = true
-		},
-		closeButtonEnabled = IsInExperienceScreenProps1 and v1,
+		headerText = Config,
+		closeButtonEnabled = IsInExperienceScreenProps1 and Enabled,
 		leftPaddingOverride = Navigation.getScreenProps("appChatOuterPadding", 12),
 		rightPaddingOverride = AppChatInnerPaddingScreenProps
 	})

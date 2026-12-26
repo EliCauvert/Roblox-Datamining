@@ -1,4 +1,8 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
+local MomentsTypesModule = require(Moments.Parent.MomentsTypes)
 local RecommendationConfigTypeModule = require(Moments.Enums.RecommendationConfigType)
 
 return {
@@ -14,7 +18,7 @@ return {
 	PostOutcomeToastNotificationType = "MomentPostOutcome",
 	DisplayOrder = { Feed = 100, FeedTopBar = 101, Modals = 400 },
 	ZIndex = { PostStatusCard = 9, Toasts = 10, Dialog = 20 },
-	MaxSize = { BottomUI = Vector2.new(600, 1e999) },
+	MaxSize = { BottomUI = Vector2.new(600, math.huge) },
 	RecommendationConfig = {
 		[RecommendationConfigTypeModule.Default] = { ConfigName = "RecentlyAdded", LocationId = "Trending" },
 		[RecommendationConfigTypeModule.Trending] = { ConfigName = "MaximizeJoins", LocationId = "Trending" },
@@ -28,7 +32,7 @@ return {
 		}
 	},
 	ImmersiveFeedKind = { Trending = "trending", User = "user" },
-	DefaultReaction = require(Moments.Parent.MomentsTypes).Enums.ReactionType.ThumbsUp,
+	DefaultReaction = MomentsTypesModule.Enums.ReactionType.ThumbsUp,
 	PlaceholderTracingId = {
 		DeepLinked = "deep-linked-placeholder",
 		RecentlyUploaded = "recently-uploaded-placeholder"

@@ -1,4 +1,7 @@
-﻿local CaptureService = game:GetService("CaptureService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.1ms ]]
+
+local CaptureService = game:GetService("CaptureService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
@@ -104,18 +107,24 @@ return function(p1)
 	local UseExperienceShareFlowModuleResult = if FFlagBuildExperiencePrivateInvitesModule then UseExperienceShareFlowModule(p1.universeId, p1.placeId) else nil
 	local OnShare = if UseExperienceShareFlowModuleResult == nil then nil else UseExperienceShareFlowModuleResult.onShare
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: FFlagBuildExperiencePrivateInvitesModule (upval), UniverseConfigurationModule (upval), p1 (copy)
-		return if FFlagBuildExperiencePrivateInvitesModule then UniverseConfigurationModule.getUniverseConfigurationStore().getAndFetchSummary(p1.universeId) else nil
-	end, { p1.universeId })
-	local UseSignalStateResult = SignalsReactModule.useSignalState(ReactModule.useMemo(function()
 		-- upvalues: UniverseConfigurationModule (upval), p1 (copy)
 		return UniverseConfigurationModule.getUniverseConfigurationStore().getAndFetchConfiguration(p1.universeId)
-	end, { p1.universeId }).data)
-	local UseSignalStateResult1 = SignalsReactModule.useSignalState(if UseMemoResult == nil then Signal else UseMemoResult.data)
-	local UseSignalStateResult2 = SignalsReactModule.useSignalState(ReactModule.useMemo(function()
+	end, { p1.universeId })
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: FFlagBuildExperiencePrivateInvitesModule (upval), UniverseConfigurationModule (upval), p1 (copy)
+		if FFlagBuildExperiencePrivateInvitesModule then
+			return UniverseConfigurationModule.getUniverseConfigurationStore().getAndFetchSummary(p1.universeId)
+		else
+			return nil
+		end
+	end, { p1.universeId })
+	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: ExperienceGuidelinesModule (upval), p1 (copy)
 		return ExperienceGuidelinesModule.getExperienceGuidelinesStore().getAndFetchDetailedGuidelines(p1.universeId)
-	end, { p1.universeId }).data)
+	end, { p1.universeId })
+	local UseSignalStateResult = SignalsReactModule.useSignalState(UseMemoResult.data)
+	local UseSignalStateResult1 = SignalsReactModule.useSignalState(if UseMemoResult1 == nil then Signal else UseMemoResult1.data)
+	local UseSignalStateResult2 = SignalsReactModule.useSignalState(UseMemoResult2.data)
 	local IsGroup: boolean = UseSignalStateResult1 ~= nil and UseSignalStateResult1.creatorType == "Group"
 	local Audience1 = if UseSignalStateResult then GameConfigurationLabelsModule.getAudience(UseSignalStateResult) else nil
 	local Loading1 = nil
@@ -125,18 +134,18 @@ return function(p1)
 		-- upvalues: UniverseActivationModule (upval), p1 (copy)
 		return UniverseActivationModule.getUniverseActivationStore().getAndFetchEligibility(p1.universeId)
 	end, { p1.universeId }).data)
-	local UseMemoResult1 = ReactModule.useMemo(function()
+	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: ContentMaturityUtilsModule (upval), p1 (copy)
 		return ContentMaturityUtilsModule.isSealBroken(p1.universeId)
 	end, { UseSignalStateResult3, p1.universeId })
-	local UseMemoResult11 = ReactModule.useMemo(function()
+	local UseMemoResult31 = ReactModule.useMemo(function()
 		-- upvalues: ContentMaturityUtilsModule (upval), p1 (copy)
 		return ContentMaturityUtilsModule.isContentUnrated(p1.universeId)
 	end, { UseSignalStateResult3, p1.universeId })
 	local ProvisionalRating = if UseSignalStateResult3 then UseSignalStateResult3.provisionalRating else nil
-	local NoUseMemoResult: boolean = UseMemoResult11 and not UseMemoResult1
+	local NoUseMemoResult: boolean = UseMemoResult31 and not UseMemoResult3
 	
-	if UseMemoResult1 and UseMemoResult11 then
+	if UseMemoResult3 and UseMemoResult31 then
 		Text1 = QuestionnaireRequiredBanner
 	end
 	local ContentMaturityText = GameConfigurationLabelsModule.getContentMaturityText(UseSignalStateResult2, ProvisionalRating, NoUseMemoResult) or Loading
@@ -151,7 +160,7 @@ return function(p1)
 			RefreshPublishEligibilityModule(p1.universeId)
 		end)
 	end, { CreatorHub, UseOpenWebViewResult, p1.universeId })
-	local UseMemoResult2 = ReactModule.useMemo(function()
+	local UseMemoResult4 = ReactModule.useMemo(function()
 		-- upvalues: IconAndThumbnails (copy), CaptureServiceStartUploadCoreScriptBypassEngineFeature (upval), IconName (upval), p1 (copy), UseResult (copy), NoFFlagBuildCheckGamePermissionsModule2 (copy), TitleAndDescription (copy)
 		return {
 			{
@@ -177,34 +186,38 @@ return function(p1)
 	local OnOpenPlaytestPicker = p1.onOpenPlaytestPicker
 	local OnOpenPlaytestManagement = p1.onOpenPlaytestManagement
 	local NoIsGroup: boolean = FFlagBuildExperiencePrivateInvitesModule and (OnOpenPlaytestPicker ~= nil and (OnOpenPlaytestManagement ~= nil and not IsGroup))
-	local UseMemoResult21 = ReactModule.useMemo(function()
+	local UseMemoResult41 = ReactModule.useMemo(function()
 		-- upvalues: NoIsGroup (copy), GetPrivatePlaytestersStoreFunction (upval), p1 (copy)
-		return if NoIsGroup then GetPrivatePlaytestersStoreFunction(false).getAndFetchInvitedPlayers(p1.universeId) else nil
+		if NoIsGroup then
+			return GetPrivatePlaytestersStoreFunction(false).getAndFetchInvitedPlayers(p1.universeId)
+		else
+			return nil
+		end
 	end, { NoIsGroup, p1.universeId })
 	local UseSignalStateResult4: number = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), UseMemoResult21 (copy)
+		-- upvalues: SignalsModule (upval), UseMemoResult41 (copy)
 		return SignalsModule.createComputed(function(p2): number
-			-- upvalues: UseMemoResult21 (upval)
-			return if UseMemoResult21 == nil then 0 else #UseMemoResult21.players(p2)
+			-- upvalues: UseMemoResult41 (upval)
+			return if UseMemoResult41 == nil then 0 else #UseMemoResult41.players(p2)
 		end)
-	end, { UseMemoResult21 })))
+	end, { UseMemoResult41 })))
 	local UseSignalStateResult31 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), UseMemoResult21 (copy)
+		-- upvalues: SignalsModule (upval), UseMemoResult41 (copy)
 		return SignalsModule.createComputed(function(p2)
-			-- upvalues: UseMemoResult21 (upval)
-			return if UseMemoResult21 == nil then "NotReady" else UseMemoResult21.status(p2)
+			-- upvalues: UseMemoResult41 (upval)
+			return if UseMemoResult41 == nil then "NotReady" else UseMemoResult41.status(p2)
 		end)
-	end, { UseMemoResult21 })))
-	local MAXINVITES = GetPrivatePlaytestersStoreFunction(false).MAX_INVITES
-	local Config = nil
+	end, { UseMemoResult41 })))
+	local MaxInvites = GetPrivatePlaytestersStoreFunction(false).MAX_INVITES
+	local Data = nil
 	
 	if NoIsGroup then
 		if UseSignalStateResult31 == "Ready" then
 			local FormatResult = if UseSignalStateResult4 > 0 then UseContextResult:Format(LocalizationStringsModule.PRIVATE_INVITES_SENT, {
 				INVITED_COUNT = UseSignalStateResult4,
-				MAX_INVITES = MAXINVITES
+				MAX_INVITES = MaxInvites
 			}) else nil
-			Config = if UseSignalStateResult4 > 0 then {
+			Data = if UseSignalStateResult4 > 0 then {
 				id = "playtest",
 				trailingIcon = nil,
 				title = PrivateInvitesRowTitle,
@@ -218,7 +231,7 @@ return function(p1)
 				onActivated = OnOpenPlaytestPicker
 			}
 		else
-			Config = {
+			Data = {
 				id = "playtest",
 				trailingIcon = nil,
 				onActivated = nil,
@@ -227,8 +240,8 @@ return function(p1)
 			}
 		end
 	end
-	local UseMemoResult3 = ReactModule.useMemo(function()
-		-- upvalues: Audience (copy), Loading1 (ref), p1 (copy), NoFFlagBuildCheckGamePermissionsModule (copy), Config (ref), PrivateInvitesShareLink (copy), OnShare (copy), ContentRating (copy), ContentMaturityText (copy), IconName (upval), UseResult1 (copy)
+	local UseMemoResult5 = ReactModule.useMemo(function()
+		-- upvalues: Audience (copy), Loading1 (ref), p1 (copy), NoFFlagBuildCheckGamePermissionsModule (copy), Data (ref), PrivateInvitesShareLink (copy), OnShare (copy), ContentRating (copy), ContentMaturityText (copy), IconName (upval), UseResult1 (copy)
 		local List = {
 			{
 				id = "audience",
@@ -240,8 +253,8 @@ return function(p1)
 			}
 		}
 		
-		if Config ~= nil then
-			table.insert(List, Config)
+		if Data ~= nil then
+			table.insert(List, Data)
 			table.insert(List, {
 				id = "playtest-share-link",
 				trailingIcon = nil,
@@ -260,10 +273,10 @@ return function(p1)
 		return List
 	end, {
 		Loading1, NoFFlagBuildCheckGamePermissionsModule, ContentMaturityText,
-		UseResult1, Config, OnShare, p1.onOpenAudiencePage, Audience, ContentRating,
+		UseResult1, Data, OnShare, p1.onOpenAudiencePage, Audience, ContentRating,
 		PrivateInvitesShareLink
 	})
-	local UseMemoResult4 = ReactModule.useMemo(function()
+	local UseMemoResult6 = ReactModule.useMemo(function()
 		-- upvalues: CreatorHub (copy), CreatorHubDescription (copy), IconName (upval), UseResult (copy), NoFFlagBuildCheckGamePermissionsModule2 (copy)
 		return {
 			{
@@ -299,6 +312,17 @@ return function(p1)
 			sessionId = p1.sessionId
 		}, p2)
 	end, { p1.universeId, p1.placeId, p1.sessionId }) else nil
+	local UseResult3 = ReactModule.useCallback(function()
+		-- upvalues: FFlagBuildExperienceConfigurationRowTelemetryModule (upval), UseResult2 (copy), UseArchiveGameFlowModuleResult (copy), p1 (copy)
+		if FFlagBuildExperienceConfigurationRowTelemetryModule and UseResult2 ~= nil then
+			UseResult2("archive-game")
+		end
+		UseArchiveGameFlowModuleResult.requestArchive(p1.universeId)
+	end, {
+		UseArchiveGameFlowModuleResult.requestArchive,
+		p1.universeId,
+		UseResult2
+	})
 	
 	return ReactModule.createElement(View, {
 		tag = "col gap-xlarge size-full-0 auto-y padding-y-large",
@@ -309,7 +333,7 @@ return function(p1)
 			layoutOrder = 1,
 			title = GameDetails,
 			body = GameDetailsBody,
-			rows = UseMemoResult2,
+			rows = UseMemoResult4,
 			onRowActivated = UseResult2,
 			testId = `{TestId}-game-details`
 		}),
@@ -321,7 +345,7 @@ return function(p1)
 				layoutOrder = 1,
 				title = if NoIsGroup then AccessAndSharing else Access,
 				body = AccessBody,
-				rows = UseMemoResult3,
+				rows = UseMemoResult5,
 				onRowActivated = UseResult2,
 				testId = `{TestId}-access`
 			}),
@@ -338,24 +362,14 @@ return function(p1)
 		CreatorHub = ReactModule.createElement(GameConfigurationListModule, {
 			layoutOrder = if FFlagBuildExperienceMonetizationNativeUIModule then 4 else 3,
 			title = if FFlagBuildExperienceUpdateVerbiageModule then UseLocalizationResult.moreSettings else CreatorHub,
-			rows = UseMemoResult4,
+			rows = UseMemoResult6,
 			onRowActivated = UseResult2,
 			testId = `{TestId}-creator-hub`
 		}),
 		ArchiveGame = ReactModule.createElement(View, {
 			tag = "row align-y-center size-full-0 auto-y padding-large stroke-standard stroke-default radius-large bg-surface-0",
 			LayoutOrder = if FFlagBuildExperienceMonetizationNativeUIModule then 5 else 4,
-			onActivated = ReactModule.useCallback(function()
-				-- upvalues: FFlagBuildExperienceConfigurationRowTelemetryModule (upval), UseResult2 (copy), UseArchiveGameFlowModuleResult (copy), p1 (copy)
-				if FFlagBuildExperienceConfigurationRowTelemetryModule and UseResult2 ~= nil then
-					UseResult2("archive-game")
-				end
-				UseArchiveGameFlowModuleResult.requestArchive(p1.universeId)
-			end, {
-				UseArchiveGameFlowModuleResult.requestArchive,
-				p1.universeId,
-				UseResult2
-			}),
+			onActivated = UseResult3,
 			stateLayer = {},
 			testId = `{TestId}-archive-game`
 		}, {

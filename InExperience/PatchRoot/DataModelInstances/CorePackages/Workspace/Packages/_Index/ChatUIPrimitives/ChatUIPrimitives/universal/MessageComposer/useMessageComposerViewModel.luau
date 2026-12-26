@@ -1,4 +1,7 @@
-﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.6ms ]]
+
+local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -106,15 +109,20 @@ return function(p1)
 	})
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: IsNotNone (copy), ReactModule (upval), ModerationTimeoutModule (upval), ModerationTimeout (copy), Transparency (copy)
-		return if IsNotNone then ReactModule.createElement(ModerationTimeoutModule, { state = ModerationTimeout, transparency = Transparency }) else nil
+		if IsNotNone then
+			return ReactModule.createElement(ModerationTimeoutModule, { state = ModerationTimeout, transparency = Transparency })
+		else
+			return nil
+		end
 	end, { IsNotNone, ModerationTimeout, Transparency })
+	local TextBoxRef = p1.textBoxRef
 	local NavigationTargetRef = p1.navigationTargetRef
 	local UseRefResult1 = ReactModule.useRef(nil)
-	local TextBoxRef = p1.textBoxRef or UseRefResult1
+	local TextBoxRef1 = TextBoxRef or UseRefResult1
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: NoIsNotNone (copy), NavigationTargetRef (copy), TextBoxRef (copy)
+		-- upvalues: NoIsNotNone (copy), NavigationTargetRef (copy), TextBoxRef1 (copy)
 		if not NoIsNotNone or NavigationTargetRef == nil then return end
-		local Current = TextBoxRef.current
+		local Current = TextBoxRef1.current
 		
 		if Current == nil then return end
 		NavigationTargetRef.current = Current
@@ -125,7 +133,7 @@ return function(p1)
 				NavigationTargetRef.current = nil
 			end
 		end
-	end, { NavigationTargetRef, TextBoxRef, NoIsNotNone })
+	end, { NavigationTargetRef, TextBoxRef1, NoIsNotNone })
 	local UseMemoResult3 = if UseMemoResult2 then UseMemoResult2 elseif NoIsNotNone then nil else p1.chatAvailability.upsell
 	local Callback = nil
 	local UseMemoResult4 = nil
@@ -147,55 +155,59 @@ return function(p1)
 		end, { NoIsNotNone })
 		local MaximumCharacterLimit = p1.maximumCharacterLimit
 		local UseResult4 = ReactModule.useCallback(function(p2)
-			-- upvalues: GetTextLengthIfValidUtf8Module (upval), MaximumCharacterLimit (copy), UseResult (copy), TextBoxRef (copy), UseStateResult2 (copy)
+			-- upvalues: GetTextLengthIfValidUtf8Module (upval), MaximumCharacterLimit (copy), UseResult (copy), TextBoxRef1 (copy), UseStateResult2 (copy)
 			if p2 == "" then return end
 			local TextLengthIfValidUtf8Module = GetTextLengthIfValidUtf8Module(p2)
 			
 			if MaximumCharacterLimit ~= nil and TextLengthIfValidUtf8Module ~= nil and MaximumCharacterLimit < TextLengthIfValidUtf8Module then return end
 			UseResult(p2)
-			local Current = TextBoxRef.current
+			local Current = TextBoxRef1.current
 			
 			if Current then
 				Current.Text = ""
 			end
 			UseStateResult2(true)
-		end, { UseResult, TextBoxRef, MaximumCharacterLimit })
-		local UseChatInputBarDictationModuleResult, UseChatInputBarDictationModuleResult2, UseChatInputBarDictationModuleResult3 = UseChatInputBarDictationModule(p1.dictation, TextBoxRef, UseResult4, UseStateResult, NoIsNotNone)
+		end, { UseResult, TextBoxRef1, MaximumCharacterLimit })
+		local UseChatInputBarDictationModuleResult, UseChatInputBarDictationModuleResult2, UseChatInputBarDictationModuleResult3 = UseChatInputBarDictationModule(p1.dictation, TextBoxRef1, UseResult4, UseStateResult, NoIsNotNone)
 		local NoIsNotNone2: boolean = UseChatInputBarDictationModuleResult and NoIsNotNone
 		local UseResult5 = ReactModule.useCallback(function()
-			-- upvalues: TextBoxRef (copy), UseResult4 (copy)
-			local Current = TextBoxRef.current
+			-- upvalues: TextBoxRef1 (copy), UseResult4 (copy)
+			local Current = TextBoxRef1.current
 			UseResult4(if Current then Current.Text else "")
-		end, { UseResult4, TextBoxRef })
+		end, { UseResult4, TextBoxRef1 })
 		local Dictation = UseChatInputBarDictationModuleResult2.dictation
 		local IsMicVisible = UseChatInputBarDictationModuleResult2.isMicVisible
 		local IsSubmitVisible = UseChatInputBarDictationModuleResult2.isSubmitVisible
 		local DictationInputModeModule = GetDictationInputModeModule(if p1.dictation then p1.dictation.handsFreeEnabled else nil)
 		UseMemoResult4 = ReactModule.useMemo(function()
 			-- upvalues: NoIsNotNone2 (copy), ReactModule (upval), FoundationModule (upval), IsSubmitVisible (copy), UseStateResult (copy), UseResult5 (copy), IsMicVisible (copy), ComponentsModule (upval), Dictation (copy), DictationInputModeModule (copy)
-			return if NoIsNotNone2 then ReactModule.createElement(ReactModule.Fragment, nil, {
-				SendButton = ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", Visible = IsSubmitVisible }, {
-					Content = ReactModule.createElement(FoundationModule.IconButton, {
-						testId = "--social-exp-chat-iconbutton-dictation-send",
-						isCircular = true,
-						icon = FoundationModule.Enums.IconName.ArrowMediumUp,
-						variant = if UseStateResult then FoundationModule.Enums.ButtonVariant.Standard else FoundationModule.Enums.ButtonVariant.Emphasis,
-						size = FoundationModule.Enums.InputSize.Small,
-						isDisabled = UseStateResult,
-						onActivated = UseResult5
-					})
-				}),
-				DictationMic = ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", Visible = IsMicVisible }, {
-					Content = ReactModule.createElement(ComponentsModule.MicButton, {
-						getDictationState = Dictation.getDictationState,
-						getIsMicInUseElsewhere = Dictation.getIsMicInUseElsewhere,
-						onStart = Dictation.startDictation,
-						onStop = Dictation.stopDictation,
-						countdownProgress = Dictation.bindings.countdownProgress,
-						inputMode = DictationInputModeModule
+			if NoIsNotNone2 then
+				return ReactModule.createElement(ReactModule.Fragment, nil, {
+					SendButton = ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", Visible = IsSubmitVisible }, {
+						Content = ReactModule.createElement(FoundationModule.IconButton, {
+							testId = "--social-exp-chat-iconbutton-dictation-send",
+							isCircular = true,
+							icon = FoundationModule.Enums.IconName.ArrowMediumUp,
+							variant = if UseStateResult then FoundationModule.Enums.ButtonVariant.Standard else FoundationModule.Enums.ButtonVariant.Emphasis,
+							size = FoundationModule.Enums.InputSize.Small,
+							isDisabled = UseStateResult,
+							onActivated = UseResult5
+						})
+					}),
+					DictationMic = ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", Visible = IsMicVisible }, {
+						Content = ReactModule.createElement(ComponentsModule.MicButton, {
+							getDictationState = Dictation.getDictationState,
+							getIsMicInUseElsewhere = Dictation.getIsMicInUseElsewhere,
+							onStart = Dictation.startDictation,
+							onStop = Dictation.stopDictation,
+							countdownProgress = Dictation.bindings.countdownProgress,
+							inputMode = DictationInputModeModule
+						})
 					})
 				})
-			}) else nil
+			else
+				return nil
+			end
 		end, {
 			NoIsNotNone2, IsMicVisible, IsSubmitVisible, Dictation.getDictationState,
 			Dictation.getIsMicInUseElsewhere, Dictation.startDictation,
@@ -281,7 +293,7 @@ return function(p1)
 		maximumCharacterLimit = p1.maximumCharacterLimit,
 		textWrapped = if FFlagExpChatComposerTextWrap then p1.textWrapped else nil,
 		autocompleteOptions = UseMemoResult,
-		textBoxRef = TextBoxRef,
+		textBoxRef = TextBoxRef1,
 		selectionImageObject = UseCursorResult,
 		fontFace = p1.fontFace,
 		transparencyValue = Transparency,

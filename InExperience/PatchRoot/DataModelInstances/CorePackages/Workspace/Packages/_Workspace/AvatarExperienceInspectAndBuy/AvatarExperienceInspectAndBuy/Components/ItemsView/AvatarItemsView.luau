@@ -1,4 +1,7 @@
-﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -35,30 +38,10 @@ return (ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: p1 (copy), ViewTypeModule (upval), UseTokensResult (copy)
 		return if p1.view == ViewTypeModule.Wide then UseTokensResult.Size.Size_2500 else UseTokensResult.Size.Size_2000
 	end, { p1.view, UseTokensResult })
-	
-	return ReactModule.createElement("ScrollingFrame", {
-		ScrollBarThickness = 0,
-		BackgroundTransparency = 1,
-		BorderSizePixel = 0,
-		LayoutOrder = 2,
-		Size = ReactModule.useMemo(function(): UDim2
-			-- upvalues: p1 (copy), ViewTypeModule (upval), HeaderHeightOffset (copy), UseTokensResult (copy), ActionBarHeightOffset (copy)
-			return if p1.view == ViewTypeModule.Compact then UDim2.new(1, 0, 1, -HeaderHeightOffset - UseTokensResult.Padding.Small - ActionBarHeightOffset) else UDim2.new(1, 0, 1, -HeaderHeightOffset - UseTokensResult.Padding.Small)
-		end, {
-			p1.view,
-			HeaderHeightOffset,
-			UseTokensResult,
-			ActionBarHeightOffset
-		}),
-		Position = UDim2.new(0, 0, 0, HeaderHeightOffset),
-		CanvasSize = UDim2.new(1, 0, 0, 0),
-		AutomaticCanvasSize = Enum.AutomaticSize.Y,
-		ScrollingDirection = Enum.ScrollingDirection.Y,
-		ref = Ref
-	}, ReactModule.useCallback(function()
+	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: v8 (upval), p1 (copy), UseTokensResult (copy), ReactModule (upval), ItemCardRowContainerModule (upval), UseMemoResult (copy), Skeleton (upval)
 		local v1 = v8(p1.view, UseTokensResult)
-		local config = {
+		local Data = {
 			UIListLayout = ReactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				FillDirection = Enum.FillDirection.Vertical,
@@ -73,19 +56,19 @@ return (ReactModule.forwardRef(function(p1, Ref)
 		}
 		
 		if p1.items and #p1.items > 0 then
-			for LayoutOrder, item in p1.items do
-				config["Item" .. LayoutOrder] = ReactModule.createElement(ItemCardRowContainerModule, {
-					item = item,
+			for LayoutOrder, Item in p1.items do
+				Data["Item" .. LayoutOrder] = ReactModule.createElement(ItemCardRowContainerModule, {
+					item = Item,
 					view = p1.view,
 					LayoutOrder = LayoutOrder,
 					onItemCardActivated = p1.onItemCardActivated,
 					itemCardWidth = UseMemoResult
 				})
 			end
-			return config
+			return Data
 		else
 			for i = 1, 5 do
-				config["Skeleton" .. i] = ReactModule.createElement("Frame", {
+				Data["Skeleton" .. i] = ReactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(1, 0, 0, UseMemoResult),
 					LayoutOrder = i
@@ -93,12 +76,37 @@ return (ReactModule.forwardRef(function(p1, Ref)
 					Skeleton = ReactModule.createElement(Skeleton, { Size = UDim2.new(1, 0, 1, 0) })
 				})
 			end
-			return config
+			return Data
 		end
 	end, {
 		p1.items,
 		p1.view,
 		ActionBarHeightOffset,
 		UseTokensResult
-	})())
+	})
+	
+	return ReactModule.createElement("ScrollingFrame", {
+		ScrollBarThickness = 0,
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		LayoutOrder = 2,
+		Size = ReactModule.useMemo(function(): UDim2
+			-- upvalues: p1 (copy), ViewTypeModule (upval), HeaderHeightOffset (copy), UseTokensResult (copy), ActionBarHeightOffset (copy)
+			if p1.view == ViewTypeModule.Compact then
+				return UDim2.new(1, 0, 1, -HeaderHeightOffset - UseTokensResult.Padding.Small - ActionBarHeightOffset)
+			else
+				return UDim2.new(1, 0, 1, -HeaderHeightOffset - UseTokensResult.Padding.Small)
+			end
+		end, {
+			p1.view,
+			HeaderHeightOffset,
+			UseTokensResult,
+			ActionBarHeightOffset
+		}),
+		Position = UDim2.new(0, 0, 0, HeaderHeightOffset),
+		CanvasSize = UDim2.new(1, 0, 0, 0),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		ScrollingDirection = Enum.ScrollingDirection.Y,
+		ref = Ref
+	}, UseResult())
 end))

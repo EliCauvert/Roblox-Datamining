@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.9ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -152,20 +155,30 @@ return ReactModule.memo(function(p1)
 	end
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FeedKind (copy), ImmersiveFeedKind (upval), CreateUserMomentsFeedSourceModule (upval), TargetUserId (copy), InitialIndex (copy), InitialMomentId (copy), StatsFeedItemId (copy), OnStatsTargetUnavailable (copy), IsStudioModule (upval), GetFFlagArgusStudioMockFeedModule (upval), CreateMockFeedSourceFunction (upval), CreateMomentsFeedSourceModule (upval), Current (copy), Current1 (copy)
-		return if FeedKind == ImmersiveFeedKind.User then CreateUserMomentsFeedSourceModule(TargetUserId or 0, {
-			initialIndex = InitialIndex,
-			initialMomentId = InitialMomentId,
-			statsFeedItemId = StatsFeedItemId,
-			onStatsTargetUnavailable = OnStatsTargetUnavailable
-		}) elseif IsStudioModule() and GetFFlagArgusStudioMockFeedModule() then CreateMockFeedSourceFunction() else CreateMomentsFeedSourceModule(Current.getMomentsSessionId, { signalTracker = Current1 })
+		if FeedKind == ImmersiveFeedKind.User then
+			return CreateUserMomentsFeedSourceModule(TargetUserId or 0, {
+				initialIndex = InitialIndex,
+				initialMomentId = InitialMomentId,
+				statsFeedItemId = StatsFeedItemId,
+				onStatsTargetUnavailable = OnStatsTargetUnavailable
+			})
+		elseif IsStudioModule() and GetFFlagArgusStudioMockFeedModule() then
+			return CreateMockFeedSourceFunction()
+		else
+			return CreateMomentsFeedSourceModule(Current.getMomentsSessionId, { signalTracker = Current1 })
+		end
 	end, List)
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: FeedKind (copy), ImmersiveFeedKind (upval), FFlagEnableArgus (upval), CreateRecommendationTelemetryFunction (upval), Current (copy), Current1 (copy), MomentsFeedTypeModule (upval)
-		return if FeedKind == ImmersiveFeedKind.Trending and FFlagEnableArgus then CreateRecommendationTelemetryFunction({
-			getMomentsSessionId = Current.getMomentsSessionId,
-			signalTracker = Current1,
-			feedType = MomentsFeedTypeModule.Trending
-		}) else nil
+		if FeedKind == ImmersiveFeedKind.Trending and FFlagEnableArgus then
+			return CreateRecommendationTelemetryFunction({
+				getMomentsSessionId = Current.getMomentsSessionId,
+				signalTracker = Current1,
+				feedType = MomentsFeedTypeModule.Trending
+			})
+		else
+			return nil
+		end
 	end, { FeedKind, Current, Current1 })
 	local SessionSource = p1.sessionSource
 	ReactModule.useEffect(function()
@@ -284,7 +297,7 @@ return ReactModule.memo(function(p1)
 		end
 	end, { OpenOwnMomentsFunction, UseResult1 })
 	local IsFeedKindMatch: boolean = MomentsImmersiveNavigationMenu and FeedKind == ImmersiveFeedKind.Trending
-	local Element = ReactModule.createElement(PushedFeedSafeAreaProvider, nil, (ReactModule.createElement(MomentsFeedSurfaceModule, {
+	local Element = ReactModule.createElement(MomentsFeedSurfaceModule, {
 		source = UseMemoResult,
 		telemetry = UseMemoResult1,
 		inactiveDestination = if FFlagMomentsNavigationEventModule then if IsCreating then NavigationDestinationTypeModule.Create elseif UseSignalStateResult2 then NavigationDestinationTypeModule.Report else nil else nil,
@@ -306,24 +319,16 @@ return ReactModule.memo(function(p1)
 			UseResult6, UseResult7
 		}),
 		controllerRef = UseRefResult
-	})))
-	
-	return ReactModule.createElement(MomentsHostShellModule, {
-		sessionStore = Current,
-		openProfile = p1.openProfile,
-		openOwnMoments = p1.openOwnMoments,
-		openMomentsFeedReport = p1.openMomentsFeedReport,
-		openAvatarLookTryOn = if FFlagMomentsAvatarLookTryOn then p1.openAvatarLookTryOn else nil,
-		openMomentCommentReport = p1.openMomentCommentReport,
-		openBlockUser = p1.openBlockUser
-	}, if IsCreationEnabled1 then ReactModule.createElement(View, {
+	})
+	local Element1 = ReactModule.createElement(PushedFeedSafeAreaProvider, nil, Element)
+	local Element2 = if IsCreationEnabled1 then ReactModule.createElement(View, {
 		backgroundStyle = if FFlagMomentsRenderAvatarPostsInFeed then { Transparency = 1 } else nil,
 		tag = {
 			["size-full"] = FFlagMomentsRenderAvatarPostsInFeed,
 			["size-full bg-surface-0"] = not FFlagMomentsRenderAvatarPostsInFeed
 		}
 	}, {
-		Feed = Element,
+		Feed = Element1,
 		CreationFlowOverlay = if IsCreating then ReactModule.createElement(View, {
 			tag = "size-full",
 			ZIndex = ConstantsModule.DisplayOrder.Modals
@@ -336,5 +341,15 @@ return ReactModule.memo(function(p1)
 		}, {
 			Screen = ReactModule.createElement(FTUXEducationScreenModule, { onClose = UseCreationEntryModuleResult.onExitFtux })
 		}) else nil
-	}) else Element)
+	}) else Element1
+	
+	return ReactModule.createElement(MomentsHostShellModule, {
+		sessionStore = Current,
+		openProfile = p1.openProfile,
+		openOwnMoments = p1.openOwnMoments,
+		openMomentsFeedReport = p1.openMomentsFeedReport,
+		openAvatarLookTryOn = if FFlagMomentsAvatarLookTryOn then p1.openAvatarLookTryOn else nil,
+		openMomentCommentReport = p1.openMomentCommentReport,
+		openBlockUser = p1.openBlockUser
+	}, Element2)
 end)

@@ -1,64 +1,57 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.node.Node)
 local _ = require(CommonMark.parser.beta.Position)
-local LinkResultModule = {}
-LinkResultModule.__index = LinkResultModule
-LinkResultModule.Type = table.freeze({ WRAP = "WRAP", REPLACE = "REPLACE" })
+local Module = {}
+Module.__index = Module
+Module.Type = table.freeze({ WRAP = "WRAP", REPLACE = "REPLACE" })
 
-local function _(_type, _node, _position)
-	-- upvalues: LinkResultModule (copy)
+local function new(_type, Node, Position) --[[ Line: 42 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		_includeMarker = false,
 		_type = _type,
-		_node = _node,
-		_position = _position
-	}, LinkResultModule))
+		_node = Node,
+		_position = Position
+	}, Module))
 end
 
-function LinkResultModule.none()
+function Module.none()
 	return nil
 end
 
-function LinkResultModule.wrapTextIn(_node, _position)
-	-- upvalues: LinkResultModule (copy)
-	return (setmetatable({
-		_includeMarker = false,
-		_type = LinkResultModule.Type.WRAP,
-		_node = _node,
-		_position = _position
-	}, LinkResultModule))
+function Module.wrapTextIn(Node, Position)
+	-- upvalues: Module (copy), new (copy)
+	return new(Module.Type.WRAP, Node, Position)
 end
 
-function LinkResultModule.replaceWith(_node, _position)
-	-- upvalues: LinkResultModule (copy)
-	return (setmetatable({
-		_includeMarker = false,
-		_type = LinkResultModule.Type.REPLACE,
-		_node = _node,
-		_position = _position
-	}, LinkResultModule))
+function Module.replaceWith(Node, Position)
+	-- upvalues: Module (copy), new (copy)
+	return new(Module.Type.REPLACE, Node, Position)
 end
 
-function LinkResultModule.includeMarker(p1)
+function Module.includeMarker(p1)
 	p1._includeMarker = true
 	
 	return p1
 end
 
-function LinkResultModule.getType(p1)
+function Module.getType(p1)
 	return p1._type
 end
 
-function LinkResultModule.getNode(p1)
+function Module.getNode(p1)
 	return p1._node
 end
 
-function LinkResultModule.getPosition(p1)
+function Module.getPosition(p1)
 	return p1._position
 end
 
-function LinkResultModule.isIncludeMarker(p1)
+function Module.isIncludeMarker(p1)
 	return p1._includeMarker
 end
 
-return LinkResultModule
+return Module

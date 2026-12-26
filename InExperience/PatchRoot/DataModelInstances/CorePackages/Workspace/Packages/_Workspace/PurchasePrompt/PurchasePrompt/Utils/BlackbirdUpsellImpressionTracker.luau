@@ -1,6 +1,9 @@
-﻿local BlackbirdUpsellBannerMaxSessionImpressions = game:DefineFastInt("BlackbirdUpsellBannerMaxSessionImpressions", 50)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local BlackbirdUpsellBannerMaxSessionImpressions = game:DefineFastInt("BlackbirdUpsellBannerMaxSessionImpressions", 50)
 local MemStorageService = game:GetService("MemStorageService")
-local BlackbirdUpsellImpressionTrackerModule = {
+local Module = {
 	getImpressionCount = function(): number
 		-- upvalues: MemStorageService (copy)
 		local Success, Result = pcall(function()
@@ -12,18 +15,18 @@ local BlackbirdUpsellImpressionTrackerModule = {
 	end
 }
 
-function BlackbirdUpsellImpressionTrackerModule.incrementImpressionCount()
-	-- upvalues: BlackbirdUpsellImpressionTrackerModule (copy), MemStorageService (copy)
-	local ImpressionCount = BlackbirdUpsellImpressionTrackerModule.getImpressionCount()
+function Module.incrementImpressionCount()
+	-- upvalues: Module (copy), MemStorageService (copy)
+	local ImpressionCount = Module.getImpressionCount()
 	pcall(function()
 		-- upvalues: MemStorageService (upval), ImpressionCount (copy)
 		MemStorageService:SetItem("BlackbirdUpsellBannerImpressionCount", (tostring(ImpressionCount + 1)))
 	end)
 end
 
-function BlackbirdUpsellImpressionTrackerModule.hasReachedMaxImpressions(): boolean
-	-- upvalues: BlackbirdUpsellBannerMaxSessionImpressions (copy), BlackbirdUpsellImpressionTrackerModule (copy)
-	return BlackbirdUpsellBannerMaxSessionImpressions ~= 0 and BlackbirdUpsellBannerMaxSessionImpressions <= BlackbirdUpsellImpressionTrackerModule.getImpressionCount()
+function Module.hasReachedMaxImpressions(): boolean
+	-- upvalues: BlackbirdUpsellBannerMaxSessionImpressions (copy), Module (copy)
+	return BlackbirdUpsellBannerMaxSessionImpressions ~= 0 and BlackbirdUpsellBannerMaxSessionImpressions <= Module.getImpressionCount()
 end
 
-return BlackbirdUpsellImpressionTrackerModule
+return Module

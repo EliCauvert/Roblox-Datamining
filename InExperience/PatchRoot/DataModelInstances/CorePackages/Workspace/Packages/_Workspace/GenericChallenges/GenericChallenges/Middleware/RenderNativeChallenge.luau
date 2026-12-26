@@ -1,4 +1,7 @@
-﻿local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
 local GenericTypeModule = require(GenericChallenges.Types.GenericType)
 local MountRoCaptchaChallengeModule = require(script.Parent.Challenges.RoCaptcha.mountRoCaptchaChallenge)
 local MountDeniedChallengeModule = require(script.Parent.Challenges.Denied.mountDeniedChallenge)
@@ -35,12 +38,8 @@ return {
 						GenericChallengeService1:SignalChallengeAbandoned(ChallengeId)
 					end
 				})
-				
-				return
 			else
 				GenericChallengeService1:SignalChallengeLoaded(ChallengeId, false)
-				
-				return
 			end
 		elseif p1.challengeType == GenericTypeModule.toRawValue(GenericTypeModule.RoCaptcha) then
 			MountRoCaptchaChallengeModule({

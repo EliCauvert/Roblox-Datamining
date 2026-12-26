@@ -1,7 +1,11 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.9ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
+local SignalsReactModule = require(Parent.SignalsReact)
 local _ = require(MomentsCommon.Media.MediaTypes)
 local _ = require(MomentsCommon.Media.mediaNodeRegistry)
 local GetFitSizeModule = require(MomentsCommon.Utils.getFitSize)
@@ -9,7 +13,7 @@ local FFlagMomentsPreloadVideoPlayerInstanceModule = require(MomentsCommon.Flags
 local FFlagMomentsVideoPermissionContextFixModule = require(MomentsCommon.Flags.FFlagMomentsVideoPermissionContextFix)
 local FFlagMomentsVideoLoadAsyncLoadingFixModule = require(MomentsCommon.Flags.FFlagMomentsVideoLoadAsyncLoadingFix)
 local FFlagMomentsOptimisticProfilePending = require(Parent.SharedFlags).FFlagMomentsOptimisticProfilePending
-local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
+local UseSignalStateFunction = SignalsReactModule.useSignalState
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
 local Signal = CreateSignalFunction(Enum.ScaleType.Crop)
@@ -25,10 +29,11 @@ local function VideoSurface(p1)
 			return GetResolutionFunction(p2)
 		end)
 	end, { GetResolutionFunction })))
+	local UseSignalStateResult2 = UseSignalStateFunction(p1.getScaleType or Signal)
 	local _UDim2 = UDim2.fromScale(1, 1)
 	local Stretch = Enum.ScaleType.Stretch
 	
-	if UseSignalStateFunction(p1.getScaleType or Signal) == Enum.ScaleType.Fit then
+	if UseSignalStateResult2 == Enum.ScaleType.Fit then
 		if UseSignalStateResult1 ~= nil and UseSignalStateResult1.X > 0 and UseSignalStateResult1.Y > 0 then
 			_UDim2 = GetFitSizeModule(UseSignalStateResult, UseSignalStateResult1)
 		end
@@ -87,7 +92,7 @@ return {
 			return p3:LoadAsync()
 		end
 		
-		local function _()
+		local function getRegionStart() --[[ Line: 221 | Recovered 7 calls inlined by the compiler ]]
 			-- upvalues: Signal (copy)
 			local SignalResult = Signal(false)
 			
@@ -110,51 +115,53 @@ return {
 			-- upvalues: Signal (copy), Signal8 (copy)
 			local SignalResult = Signal(p3)
 			
-			return if SignalResult == nil then Signal8(p3) else SignalResult.endTime - SignalResult.startTime
+			if SignalResult == nil then
+				return Signal8(p3)
+			else
+				return SignalResult.endTime - SignalResult.startTime
+			end
 		end)
 		local Object = nil
 		local Object1 = nil
 		local Surface = nil
-		local List = {}
+		local Connections = {}
 		local v1 = nil
 		local ConnectResult = nil
 		local RenderSteppedConnection = nil
-		local v2 = false
+		local Enabled = false
 		local Flag = false
 		local Flag1 = false
 		local Flag2 = false
 		local Flag3 = false
 		local Flag4 = false
 		local Flag5 = false
-		local v3 = nil
+		local v2 = nil
 		local Flag6 = false
 		local Flag7 = false
 		local Count = 0
 		local Flag8 = false
 		
-		local _ = function()
+		local function regionEnd() --[[ Line: 286 | Recovered 3 calls inlined by the compiler ]]
 			-- upvalues: Signal (copy), Signal8 (copy)
 			local SignalResult = Signal(false)
 			
 			return if SignalResult == nil then Signal8(false) else SignalResult.endTime
 		end
 		
-		local _ = function()
-			-- upvalues: Object (ref), Signal (copy), Signal8 (copy), v2 (ref)
+		local function applyLoopingMode() --[[ Line: 293 | Recovered 2 calls inlined by the compiler ]]
+			-- upvalues: Object (ref), Signal (copy), Signal8 (copy), Enabled (ref)
 			local Object1 = Object
 			
 			if Object1 then
 				local SignalResult = Signal(false)
 				local SignalResult1: number = Signal8(false)
 				local NoSignalResult: boolean = SignalResult == nil or SignalResult1 > 0 and SignalResult.startTime <= 0.05 and SignalResult1 - 0.05 <= SignalResult.endTime
-				v2 = NoSignalResult
+				Enabled = NoSignalResult
 				Object1.Looping = NoSignalResult
-				
-				return
 			end
 		end
 		
-		local _ = function()
+		local function ensureWire() --[[ Line: 306 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Object (ref), Surface (ref), Flag (ref), Object1 (ref)
 			local Parent = Object
 			local TargetInstance = Surface
@@ -165,12 +172,10 @@ return {
 				Wire.TargetInstance = TargetInstance
 				Wire.Parent = Parent
 				Object1 = Wire
-				
-				return
 			end
 		end
 		
-		local _ = function()
+		local function tearWire() --[[ Line: 321 | Recovered 3 calls inlined by the compiler ]]
 			-- upvalues: Object1 (ref)
 			if Object1 then
 				Object1:Destroy()
@@ -179,35 +184,30 @@ return {
 		end
 		
 		local function onStep()
-			-- upvalues: Object (ref), Signal (copy), v2 (ref), Signal8 (copy), Signal2_8 (copy)
+			-- upvalues: Object (ref), Signal (copy), Enabled (ref), Signal8 (copy), Signal2_8 (copy), getRegionStart (copy), regionEnd (copy)
 			local Object1 = Object
 			
 			if not Object1 then return end
-			local SignalResult = Signal(false)
-			local StartTime = if SignalResult == nil then 0 else SignalResult.startTime
+			local RegionStart = getRegionStart()
 			local TimePosition = Object1.TimePosition
 			
-			if not v2 then
-				local SignalResult1 = Signal(false)
-				
-				if (if SignalResult1 == nil then Signal8(false) else SignalResult1.endTime) - 0.05 <= TimePosition then
-					TimePosition = StartTime
-					Object1.TimePosition = StartTime
+			if not Enabled then
+				if regionEnd() - 0.05 <= TimePosition then
+					TimePosition = RegionStart
+					Object1.TimePosition = RegionStart
 				end
 			end
-			Signal2_8(TimePosition - StartTime)
+			Signal2_8(TimePosition - RegionStart)
 		end
 		
-		local _ = function()
+		local function startPlaybackLoop()
 			-- upvalues: RenderSteppedConnection (ref), RunService (copy), onStep (copy)
 			if not RenderSteppedConnection then
 				RenderSteppedConnection = RunService.RenderStepped:Connect(onStep)
-				
-				return
 			end
 		end
 		
-		local _ = function()
+		local function stopPlaybackLoop() --[[ Line: 349 | Recovered 3 calls inlined by the compiler ]]
 			-- upvalues: RenderSteppedConnection (ref)
 			if RenderSteppedConnection then
 				RenderSteppedConnection:Disconnect()
@@ -225,13 +225,11 @@ return {
 			
 			if not RenderSteppedConnection then
 				RenderSteppedConnection = RunService.RenderStepped:Connect(onStep)
-				
-				return
 			end
 		end
 		
-		local _ = function()
-			-- upvalues: Content (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Signal (copy), Parent (copy), Object (ref)
+		local function createPlayer()
+			-- upvalues: Content (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Signal (copy), Parent (copy), Object (ref), getRegionStart (copy)
 			local VideoPlayer = Instance.new("VideoPlayer")
 			VideoPlayer.Name = "VideoPlayer"
 			VideoPlayer.Looping = false
@@ -239,8 +237,7 @@ return {
 			VideoPlayer.VideoContent = Content
 			
 			if FFlagMomentsPreloadVideoPlayerInstanceModule then
-				local SignalResult = Signal(false)
-				VideoPlayer.TimePosition = if SignalResult == nil then 0 else SignalResult.startTime
+				VideoPlayer.TimePosition = getRegionStart()
 			end
 			VideoPlayer.Parent = Parent
 			Object = VideoPlayer
@@ -276,38 +273,32 @@ return {
 			
 			if Flag1 and not Flag2 then
 				Flag7 = true
-				
-				return
 			else
 				runLoad(p3, p4, true)
 			end
 		end
 		
 		local function startLoadIfReady()
-			-- upvalues: Object (ref), v1 (ref), Flag8 (ref), Flag (ref), Flag3 (ref), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag1 (ref), Flag2 (ref), Flag6 (ref), v3 (ref), startLoadIfReady (copy), Flag4 (ref), runLoad (copy)
+			-- upvalues: Object (ref), v1 (ref), Flag8 (ref), Flag (ref), Flag3 (ref), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag1 (ref), Flag2 (ref), Flag6 (ref), v2 (ref), startLoadIfReady (copy), Flag4 (ref), runLoad (copy)
 			local Object1 = Object
-			local v4 = v1
+			local v3 = v1
 			
-			if Flag8 or not Flag or Flag3 or Object1 == nil or v4 == nil then return end
+			if Flag8 or not Flag or Flag3 or Object1 == nil or v3 == nil then return end
 			if not FFlagMomentsPreloadVideoPlayerInstanceModule or not Flag1 or Flag2 or Flag6 then
-				v3 = nil
+				v2 = nil
 				Flag3 = true
 				Flag4 = false
-				task.spawn(runLoad, Object1, v4, false)
-				
-				return
-			elseif v3 == nil then
-				v3 = v4
+				task.spawn(runLoad, Object1, v3, false)
+			elseif v2 == nil then
+				v2 = v3
 				task.delay(2, function()
-					-- upvalues: v3 (upval), v4 (copy), Flag8 (upval), Flag (upval), Object (upval), Object1 (copy), v1 (upval), Flag6 (upval), startLoadIfReady (upval)
-					if v3 ~= v4 then return end
-					v3 = nil
+					-- upvalues: v2 (upval), v3 (copy), Flag8 (upval), Flag (upval), Object (upval), Object1 (copy), v1 (upval), Flag6 (upval), startLoadIfReady (upval)
+					if v2 ~= v3 then return end
+					v2 = nil
 					
-					if not Flag8 and Flag and Object == Object1 and v1 == v4 then
+					if not Flag8 and Flag and Object == Object1 and v1 == v3 then
 						Flag6 = true
 						startLoadIfReady()
-						
-						return
 					end
 				end)
 			end
@@ -324,7 +315,7 @@ return {
 				return { PreloadContent }
 			end,
 			download = function()
-				-- upvalues: Count (ref), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Object (ref), Content (copy), Signal (copy), Parent (copy), Flag1 (ref), ContentProvider (copy), Flag8 (ref), Flag2 (ref), FFlagMomentsVideoLoadAsyncLoadingFixModule (upval), Flag7 (ref), v1 (ref), Flag (ref), runLoad (copy), FFlagMomentsOptimisticProfilePending (upval), PreloadContent (ref), Signal2_1 (copy), startLoadIfReady (copy)
+				-- upvalues: Count (ref), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Object (ref), Content (copy), Signal (copy), Parent (copy), Flag1 (ref), ContentProvider (copy), Flag8 (ref), Flag2 (ref), FFlagMomentsVideoLoadAsyncLoadingFixModule (upval), Flag7 (ref), v1 (ref), Flag (ref), runLoad (copy), FFlagMomentsOptimisticProfilePending (upval), PreloadContent (ref), Signal2_1 (copy), startLoadIfReady (copy), getRegionStart (copy)
 				local Count1 = Count
 				
 				if FFlagMomentsPreloadVideoPlayerInstanceModule then
@@ -338,8 +329,7 @@ return {
 						VideoPlayer.VideoContent = Content
 						
 						if FFlagMomentsPreloadVideoPlayerInstanceModule then
-							local SignalResult = Signal(false)
-							VideoPlayer.TimePosition = if SignalResult == nil then 0 else SignalResult.startTime
+							VideoPlayer.TimePosition = getRegionStart()
 						end
 						VideoPlayer.Parent = Parent
 						Object = VideoPlayer
@@ -355,10 +345,10 @@ return {
 					
 					if FFlagMomentsVideoLoadAsyncLoadingFixModule and Flag7 then
 						Flag7 = false
-						local v4 = v1
+						local v3 = v1
 						
-						if Flag and v4 ~= nil and not v4.getIsLoaded() then
-							task.spawn(runLoad, VideoPlayer, v4, true)
+						if Flag and v3 ~= nil and not v3.getIsLoaded() then
+							task.spawn(runLoad, VideoPlayer, v3, true)
 						end
 					end
 				elseif not FFlagMomentsOptimisticProfilePending or PreloadContent.Uri ~= nil then
@@ -367,12 +357,10 @@ return {
 				if not Flag8 and Count1 == Count then
 					Signal2_1(true)
 					startLoadIfReady()
-					
-					return
 				end
 			end,
 			decode = function()
-				-- upvalues: Flag8 (ref), Flag (ref), Signal2_5 (copy), Object (ref), Content (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Signal (copy), Parent (copy), ObserveLoaded (copy), v1 (ref), Signal2_4 (copy), ConnectResult (ref), startPlayerPlaybackIfReady (copy), Signal2_6 (copy), List (copy), Signal2_7 (copy), Signal8 (copy), v2 (ref), Surface (ref), Object1 (ref), startLoadIfReady (copy), Signal2_2 (copy)
+				-- upvalues: Flag8 (ref), Flag (ref), Signal2_5 (copy), Object (ref), Content (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Signal (copy), Parent (copy), ObserveLoaded (copy), v1 (ref), Signal2_4 (copy), ConnectResult (ref), startPlayerPlaybackIfReady (copy), Signal2_6 (copy), Connections (copy), Signal2_7 (copy), Signal8 (copy), Enabled (ref), Surface (ref), Object1 (ref), startLoadIfReady (copy), Signal2_2 (copy), applyLoopingMode (copy), ensureWire (copy), getRegionStart (copy)
 				if Flag8 or Flag then return end
 				Signal2_5(nil)
 				local VideoPlayer = Object
@@ -385,8 +373,7 @@ return {
 					VideoPlayer.VideoContent = Content
 					
 					if FFlagMomentsPreloadVideoPlayerInstanceModule then
-						local SignalResult = Signal(false)
-						VideoPlayer.TimePosition = if SignalResult == nil then 0 else SignalResult.startTime
+						VideoPlayer.TimePosition = getRegionStart()
 					end
 					VideoPlayer.Parent = Parent
 					Object = VideoPlayer
@@ -403,18 +390,17 @@ return {
 					end
 				end)
 				
-				local function readResolution()
+				local function readResolution() --[[ Line: 515 | Recovered 1 call inlined by the compiler ]]
 					-- upvalues: VideoPlayer (copy), Signal2_6 (upval)
 					local Resolution = VideoPlayer.Resolution
 					Signal2_6(if Resolution.X > 0 and Resolution.Y > 0 then Resolution else nil)
 				end
 				
-				local Resolution = VideoPlayer.Resolution
-				Signal2_6(if Resolution.X > 0 and Resolution.Y > 0 then Resolution else nil)
-				table.insert(List, VideoPlayer:GetPropertyChangedSignal("Resolution"):Connect(readResolution))
+				readResolution()
+				table.insert(Connections, VideoPlayer:GetPropertyChangedSignal("Resolution"):Connect(readResolution))
 				Signal2_7(VideoPlayer.TimeLength)
-				table.insert(List, VideoPlayer:GetPropertyChangedSignal("TimeLength"):Connect(function()
-					-- upvalues: Signal2_7 (upval), VideoPlayer (copy), Object (upval), Signal (upval), Signal8 (upval), v2 (upval)
+				table.insert(Connections, VideoPlayer:GetPropertyChangedSignal("TimeLength"):Connect(function()
+					-- upvalues: Signal2_7 (upval), VideoPlayer (copy), Object (upval), Signal (upval), Signal8 (upval), Enabled (upval)
 					Signal2_7(VideoPlayer.TimeLength)
 					local Object1 = Object
 					
@@ -422,65 +408,38 @@ return {
 						local SignalResult = Signal(false)
 						local SignalResult1: number = Signal8(false)
 						local NoSignalResult: boolean = SignalResult == nil or SignalResult1 > 0 and SignalResult.startTime <= 0.05 and SignalResult1 - 0.05 <= SignalResult.endTime
-						v2 = NoSignalResult
+						Enabled = NoSignalResult
 						Object1.Looping = NoSignalResult
-						
-						return
 					end
 				end))
 				Flag = true
-				local Object2 = Object
-				
-				if Object2 then
-					local SignalResult = Signal(false)
-					local SignalResult1: number = Signal8(false)
-					local NoSignalResult: boolean = SignalResult == nil or SignalResult1 > 0 and SignalResult.startTime <= 0.05 and SignalResult1 - 0.05 <= SignalResult.endTime
-					v2 = NoSignalResult
-					Object2.Looping = NoSignalResult
-				end
-				local Parent1 = Object
-				local TargetInstance = Surface
-				
-				if Flag and Parent1 and TargetInstance and not Object1 then
-					local Wire = Instance.new("Wire")
-					Wire.SourceInstance = Parent1
-					Wire.TargetInstance = TargetInstance
-					Wire.Parent = Parent1
-					Object1 = Wire
-				end
+				applyLoopingMode()
+				ensureWire()
 				startLoadIfReady()
 				Signal2_2(true)
 			end,
 			releaseDecoder = function()
-				-- upvalues: Object (ref), Flag (ref), v3 (ref), Flag7 (ref), Flag5 (ref), RenderSteppedConnection (ref), Signal2_3 (copy), Object1 (ref), ConnectResult (ref), v1 (ref), List (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag1 (ref), Flag2 (ref), Flag3 (ref), Flag4 (ref), Signal2_2 (copy), Signal2_4 (copy), Signal2_5 (copy), Signal2_8 (copy)
+				-- upvalues: Object (ref), Flag (ref), v2 (ref), Flag7 (ref), Flag5 (ref), RenderSteppedConnection (ref), Signal2_3 (copy), Object1 (ref), ConnectResult (ref), v1 (ref), Connections (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag1 (ref), Flag2 (ref), Flag3 (ref), Flag4 (ref), Signal2_2 (copy), Signal2_4 (copy), Signal2_5 (copy), Signal2_8 (copy), tearWire (copy), stopPlaybackLoop (copy)
 				local Object2 = Object
 				
 				if not Object2 or not Flag then return end
 				Flag = false
-				v3 = nil
+				v2 = nil
 				Flag7 = false
 				Flag5 = false
-				
-				if RenderSteppedConnection then
-					RenderSteppedConnection:Disconnect()
-					RenderSteppedConnection = nil
-				end
+				stopPlaybackLoop()
 				Signal2_3(false)
-				
-				if Object1 then
-					Object1:Destroy()
-					Object1 = nil
-				end
+				tearWire()
 				if ConnectResult then
 					ConnectResult()
 					ConnectResult = nil
 				end
 				v1 = nil
 				
-				for _, Connection in List do
+				for _, Connection in Connections do
 					Connection:Disconnect()
 				end
-				table.clear(List)
+				table.clear(Connections)
 				
 				if not FFlagMomentsPreloadVideoPlayerInstanceModule or (not Flag1 or (Flag2 or Flag3)) then
 					Object = nil
@@ -514,12 +473,11 @@ return {
 				})
 			end,
 			play = function()
-				-- upvalues: Object (ref), Flag (ref), Signal (copy), Signal2_8 (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag5 (ref), startPlayerPlaybackIfReady (copy), Signal2_3 (copy), RenderSteppedConnection (ref), RunService (copy), onStep (copy)
+				-- upvalues: Object (ref), Flag (ref), Signal (copy), Signal2_8 (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag5 (ref), startPlayerPlaybackIfReady (copy), Signal2_3 (copy), RenderSteppedConnection (ref), RunService (copy), onStep (copy), getRegionStart (copy)
 				local Object1 = Object
 				
 				if not Object1 or not Flag then return end
-				local SignalResult = Signal(false)
-				Object1.TimePosition = if SignalResult == nil then 0 else SignalResult.startTime
+				Object1.TimePosition = getRegionStart()
 				Signal2_8(0)
 				
 				if FFlagMomentsPreloadVideoPlayerInstanceModule then
@@ -533,12 +491,10 @@ return {
 				
 				if not RenderSteppedConnection then
 					RenderSteppedConnection = RunService.RenderStepped:Connect(onStep)
-					
-					return
 				end
 			end,
 			pause = function()
-				-- upvalues: Object (ref), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag5 (ref), Flag (ref), Signal4 (copy), Signal2_3 (copy), RenderSteppedConnection (ref)
+				-- upvalues: Object (ref), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag5 (ref), Flag (ref), Signal4 (copy), Signal2_3 (copy), RenderSteppedConnection (ref), stopPlaybackLoop (copy)
 				local Object1 = Object
 				
 				if FFlagMomentsPreloadVideoPlayerInstanceModule then
@@ -553,82 +509,57 @@ return {
 					Object1:Pause()
 				end
 				Signal2_3(false)
-				
-				if RenderSteppedConnection then
-					RenderSteppedConnection:Disconnect()
-					RenderSteppedConnection = nil
-				end
+				stopPlaybackLoop()
 			end,
-			seek = function(p3: number)
-				-- upvalues: Object (ref), Signal (copy), Signal8 (copy), Signal2_8 (copy)
+			seek = function(A: number)
+				-- upvalues: Object (ref), Signal (copy), Signal8 (copy), Signal2_8 (copy), getRegionStart (copy), regionEnd (copy)
 				local Object1 = Object
 				
 				if Object1 then
-					local SignalResult = Signal(false)
-					local StartTime = if SignalResult == nil then 0 else SignalResult.startTime
-					local Value = StartTime + p3
-					local SignalResult1 = Signal(false)
-					local ClampedValue = math.clamp(Value, StartTime, if SignalResult1 == nil then Signal8(false) else SignalResult1.endTime)
+					local RegionStart = getRegionStart()
+					local Value = RegionStart + A
+					local ClampedValue = math.clamp(Value, RegionStart, regionEnd())
 					Object1.TimePosition = ClampedValue
-					Signal2_8(ClampedValue - StartTime)
-					
-					return
+					Signal2_8(ClampedValue - RegionStart)
 				end
 			end,
 			setRegion = function(p3)
-				-- upvalues: Signal2 (copy), Object (ref), Signal (copy), Signal8 (copy), v2 (ref), Signal2_8 (copy)
+				-- upvalues: Signal2 (copy), Object (ref), Signal (copy), Signal8 (copy), Enabled (ref), Signal2_8 (copy), applyLoopingMode (copy), getRegionStart (copy), regionEnd (copy)
 				Signal2(p3)
+				applyLoopingMode()
 				local Object1 = Object
 				
-				if Object1 then
-					local SignalResult = Signal(false)
-					local SignalResult1: number = Signal8(false)
-					local NoSignalResult: boolean = SignalResult == nil or SignalResult1 > 0 and SignalResult.startTime <= 0.05 and SignalResult1 - 0.05 <= SignalResult.endTime
-					v2 = NoSignalResult
-					Object1.Looping = NoSignalResult
-				end
-				local Object2 = Object
-				
-				if Object2 ~= nil then
-					local SignalResult = Signal(false)
-					local StartTime = if SignalResult == nil then 0 else SignalResult.startTime
-					local TimePosition: number = Object2.TimePosition
-					local SignalResult2 = Signal(false)
-					local ClampedValue = math.clamp(TimePosition, StartTime, if SignalResult2 == nil then Signal8(false) else SignalResult2.endTime)
-					Object2.TimePosition = ClampedValue
-					Signal2_8(ClampedValue - StartTime)
+				if Object1 ~= nil then
+					local RegionStart = getRegionStart()
+					local TimePosition: number = Object1.TimePosition
+					local ClampedTimePosition = math.clamp(TimePosition, RegionStart, regionEnd())
+					Object1.TimePosition = ClampedTimePosition
+					Signal2_8(ClampedTimePosition - RegionStart)
 				end
 			end,
 			dispose = function()
-				-- upvalues: Flag8 (ref), Count (ref), Flag (ref), v3 (ref), Flag7 (ref), Flag3 (ref), Flag4 (ref), Flag5 (ref), RenderSteppedConnection (ref), Object1 (ref), ConnectResult (ref), v1 (ref), List (copy), Object (ref), Surface (ref)
+				-- upvalues: Flag8 (ref), Count (ref), Flag (ref), v2 (ref), Flag7 (ref), Flag3 (ref), Flag4 (ref), Flag5 (ref), RenderSteppedConnection (ref), Object1 (ref), ConnectResult (ref), v1 (ref), Connections (copy), Object (ref), Surface (ref), tearWire (copy), stopPlaybackLoop (copy)
 				if Flag8 then return end
 				Flag8 = true
 				Count += 1
 				Flag = false
-				v3 = nil
+				v2 = nil
 				Flag7 = false
 				Flag3 = false
 				Flag4 = false
 				Flag5 = false
-				
-				if RenderSteppedConnection then
-					RenderSteppedConnection:Disconnect()
-					RenderSteppedConnection = nil
-				end
-				if Object1 then
-					Object1:Destroy()
-					Object1 = nil
-				end
+				stopPlaybackLoop()
+				tearWire()
 				if ConnectResult then
 					ConnectResult()
 					ConnectResult = nil
 				end
 				v1 = nil
 				
-				for _, Connection in List do
+				for _, Connection in Connections do
 					Connection:Disconnect()
 				end
-				table.clear(List)
+				table.clear(Connections)
 				
 				if Object then
 					Object:Destroy()
@@ -647,12 +578,9 @@ return {
 				return not FFlagMomentsPreloadVideoPlayerInstanceModule or Signal5(false)
 			end,
 			setSurface = function(Value)
-				-- upvalues: Surface (ref), Object1 (ref), Object (ref), Flag (ref)
+				-- upvalues: Surface (ref), Object1 (ref), Object (ref), Flag (ref), tearWire (copy)
 				if Value == Surface then return end
-				if Object1 then
-					Object1:Destroy()
-					Object1 = nil
-				end
+				tearWire()
 				Surface = Value
 				local Parent = Object
 				local TargetInstance = Surface

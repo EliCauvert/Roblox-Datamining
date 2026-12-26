@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local _ = require(script.Parent.custom_options)
 local Module = {}
@@ -39,39 +42,39 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v15 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 3 then
 				local VarInt
-				VarInt, v15 = ProtoModule.readVarInt(Buf, v1)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.contains = VarInt ~= 0
 			else
 				local _
-				_, v15 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v15 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.name = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v15 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.display_name = buffer.tostring(Buffer2)
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v15 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v15 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -80,18 +83,18 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.name ~= nil and self.name ~= "" then
-		t.name = self.name
+		T.name = self.name
 	end
 	if self.display_name ~= nil and self.display_name ~= "" then
-		t.displayName = self.display_name
+		T.displayName = self.display_name
 	end
 	if self.contains then
-		t.contains = self.contains
+		T.contains = self.contains
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -117,8 +120,8 @@ Module.descriptor = {
 	name = "AgeRecommendationDescriptor",
 	fullName = "roblox.apppageplatform.shared.v1beta1.AgeRecommendationDescriptor"
 }
-local config = { AgeRecommendationDescriptor = Module }
-TypeRegistryModule.default:register(config.AgeRecommendationDescriptor)
+local Data = { AgeRecommendationDescriptor = Module }
+TypeRegistryModule.default:register(Data.AgeRecommendationDescriptor)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -156,8 +159,8 @@ function Module1:encode()
 		Buf, Count = ProtoModule.writeString(WriteTagResult4, WriteTagResult2_3, self.igrs_rating_display_message)
 	end
 	if self.descriptors ~= nil and #self.descriptors > 0 then
-		for _, descriptor in self.descriptors do
-			local EncodeResult = descriptor:encode()
+		for _, Descriptor in self.descriptors do
+			local EncodeResult = Descriptor:encode()
 			local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 5, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult5, WriteTagResult2_4, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -173,51 +176,51 @@ function Module1:encode()
 end
 
 function Module1.decode(Buf)
-	-- upvalues: Module1 (copy), ProtoModule (copy), config (copy)
+	-- upvalues: Module1 (copy), ProtoModule (copy), Data (copy)
 	local NewModule = Module1.new()
-	local v2 = 0
-	while v2 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v44 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v44 = ProtoModule.readVarInt(Buf, v2)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v44 = ProtoModule.readBuffer(Buf, v2)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.display_name = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v44 = ProtoModule.readBuffer(Buf, v2)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.display_name_with_header_short = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v44 = ProtoModule.readBuffer(Buf, v2)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.igrs_rating = buffer.tostring(Buffer3)
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, v44 = ProtoModule.readBuffer(Buf, v2)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.igrs_rating_display_message = buffer.tostring(Buffer4)
 			elseif Tag == 5 then
 				local Buffer5
-				Buffer5, v44 = ProtoModule.readBuffer(Buf, v2)
-				table.insert(NewModule.descriptors, config.AgeRecommendationDescriptor.decode(Buffer5))
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
+				table.insert(NewModule.descriptors, Data.AgeRecommendationDescriptor.decode(Buffer5))
 			elseif Tag == 6 then
 				local Buffer6
-				Buffer6, v44 = ProtoModule.readBuffer(Buf, v2)
+				Buffer6, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.minimum_age_display = buffer.tostring(Buffer6)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
-				v2 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v44 = ProtoModule.readFixed32(Buf, v2)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v44 = ProtoModule.readFixed64(Buf, v2)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -226,36 +229,36 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.display_name ~= nil and self.display_name ~= "" then
-		t.displayName = self.display_name
+		T.displayName = self.display_name
 	end
 	if self.display_name_with_header_short ~= nil and self.display_name_with_header_short ~= "" then
-		t.displayNameWithHeaderShort = self.display_name_with_header_short
+		T.displayNameWithHeaderShort = self.display_name_with_header_short
 	end
 	if self.igrs_rating ~= nil and self.igrs_rating ~= "" then
-		t.igrsRating = self.igrs_rating
+		T.igrsRating = self.igrs_rating
 	end
 	if self.igrs_rating_display_message ~= nil and self.igrs_rating_display_message ~= "" then
-		t.igrsRatingDisplayMessage = self.igrs_rating_display_message
+		T.igrsRatingDisplayMessage = self.igrs_rating_display_message
 	end
 	if self.descriptors ~= nil and #self.descriptors > 0 then
 		local Descriptors = {}
 		
-		for _, descriptor in self.descriptors do
-			table.insert(Descriptors, descriptor:jsonEncode())
+		for _, Descriptor in self.descriptors do
+			table.insert(Descriptors, Descriptor:jsonEncode())
 		end
-		t.descriptors = Descriptors
+		T.descriptors = Descriptors
 	end
 	if self.minimum_age_display ~= nil then
-		t.minimumAgeDisplay = self.minimum_age_display
+		T.minimumAgeDisplay = self.minimum_age_display
 	end
-	return t
+	return T
 end
 
 function Module1:jsonDecode()
-	-- upvalues: Module1 (copy), config (copy)
+	-- upvalues: Module1 (copy), Data (copy)
 	local NewModule = Module1.new()
 	
 	if self.display_name ~= nil then
@@ -285,8 +288,8 @@ function Module1:jsonDecode()
 	if self.descriptors ~= nil then
 		local Descriptors = {}
 		
-		for _, descriptor in self.descriptors do
-			table.insert(Descriptors, config.AgeRecommendationDescriptor.jsonDecode(descriptor))
+		for _, Descriptor in self.descriptors do
+			table.insert(Descriptors, Data.AgeRecommendationDescriptor.jsonDecode(Descriptor))
 		end
 		NewModule.descriptors = Descriptors
 	end
@@ -303,10 +306,10 @@ Module1.descriptor = {
 	name = "AgeRecommendationData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.AgeRecommendationData"
 }
-config.AgeRecommendationData = Module1
-TypeRegistryModule.default:register(config.AgeRecommendationData)
+Data.AgeRecommendationData = Module1
+TypeRegistryModule.default:register(Data.AgeRecommendationData)
 
 return {
-	AgeRecommendationDescriptor = config.AgeRecommendationDescriptor,
-	AgeRecommendationData = config.AgeRecommendationData
+	AgeRecommendationDescriptor = Data.AgeRecommendationDescriptor,
+	AgeRecommendationData = Data.AgeRecommendationData
 }

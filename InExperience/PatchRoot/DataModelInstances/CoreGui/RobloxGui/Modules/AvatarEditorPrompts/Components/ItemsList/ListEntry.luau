@@ -1,11 +1,15 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local _ = game:GetService("CoreGui").RobloxGui.Modules
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
+local FoundationModule = require(CorePackages.Packages.Foundation)
 local GetTextSizeFunction = require(CorePackages.Workspace.Packages.Style).GetTextSize
-local NormalizeFontFaceFunction = require(CorePackages.Packages.Foundation).Utility.normalizeFontFace
+local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local FFlagFontFaceAX = require(CorePackages.Workspace.Packages.SharedFlags).FFlagFontFaceAX
 local RoactFitComponents = require(CorePackages.Packages.AvatarExperienceDeps).RoactFitComponents
 local FitTextLabel = RoactFitComponents.FitTextLabel

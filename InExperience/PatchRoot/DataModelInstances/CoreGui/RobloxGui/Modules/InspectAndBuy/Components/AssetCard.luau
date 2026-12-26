@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Parent = script.Parent.Parent
 local Images = require(CorePackages.Packages.UIBlox).App.ImageSet.Images
 local RoactModule = require(CorePackages.Packages.Roact)

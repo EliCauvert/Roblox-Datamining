@@ -1,6 +1,10 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+local Parent = PurchasePrompt.Parent
 local PurchaseErrorModule = require(PurchasePrompt.Enums.PurchaseError)
-local IsErrorReasonPrefixWithEconomicRestrictionsFunction = require(PurchasePrompt.Parent.IAPExperience).Utility.isErrorReasonPrefixWithEconomicRestrictions
+local IsErrorReasonPrefixWithEconomicRestrictionsFunction = require(Parent.IAPExperience).Utility.isErrorReasonPrefixWithEconomicRestrictions
 
 return function(p1)
 	-- upvalues: PurchaseErrorModule (copy), IsErrorReasonPrefixWithEconomicRestrictionsFunction (copy)

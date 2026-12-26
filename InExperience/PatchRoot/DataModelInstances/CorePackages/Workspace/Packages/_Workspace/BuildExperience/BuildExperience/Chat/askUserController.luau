@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.4ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local SignalsModule = require(Parent.Signals)
 local _ = require(script.Parent.chatTypes)
@@ -19,13 +22,13 @@ local function getSelectedOptionId(GgleOptionInSelection)
 	end
 	local Ids = {}
 	
-	for _, option in GgleOptionInSelection.options do
-		table.insert(Ids, option.id)
+	for _, Option in GgleOptionInSelection.options do
+		table.insert(Ids, Option.id)
 	end
 	return Ids
 end
 
-local function _(OptimisticAskUserTool, p1)
+local function makeAnswerStackPrompt(OptimisticAskUserTool, p1)
 	-- upvalues: getSelectedOptionId (copy)
 	return {
 		question = OptimisticAskUserTool.questions[OptimisticAskUserTool.currentIndex],
@@ -41,10 +44,10 @@ local function buildOptimisticAskUserTool(AnswerFlow, p1)
 	-- upvalues: getSelectedOptionId (copy)
 	local Selections = {}
 	
-	for i, selection in AnswerFlow.selections do
+	for i, Selection in AnswerFlow.selections do
 		Selections[i] = {
-			selectedOptionId = getSelectedOptionId(selection),
-			customResponseText = selection.customResponseText
+			selectedOptionId = getSelectedOptionId(Selection),
+			customResponseText = Selection.customResponseText
 		}
 	end
 	return {
@@ -61,11 +64,11 @@ local function toggleOptionInSelection(Selection, Option)
 	local List = {}
 	local Flag = false
 	
-	for _, value in if Selection == nil or Selection.options == nil then {} else Selection.options do
-		if value.id == Option.id then
+	for _, Value in if Selection == nil or Selection.options == nil then {} else Selection.options do
+		if Value.id == Option.id then
 			Flag = true
 		else
-			table.insert(List, value)
+			table.insert(List, Value)
 		end
 	end
 	if not Flag then
@@ -74,20 +77,20 @@ local function toggleOptionInSelection(Selection, Option)
 	return { option = nil, customResponseText = nil, options = List }
 end
 
-local _ = function(p2, p3, GetSubmittedToolCallIds)
+local function createAnswerStackSync(p2, p3, GetSubmittedToolCallIds)
 	-- upvalues: StudioAskUserTool (copy), Debug (copy), GetToolCallOrderFunction (copy), SignalsModule (copy)
 	local SessionId = nil
 	local v1 = nil
-	local v2 = false
+	local Enabled = false
 	
 	return function(p4): boolean
-		-- upvalues: StudioAskUserTool (upval), GetSubmittedToolCallIds (copy), v2 (ref), Debug (upval), SessionId (ref), v1 (ref), p2 (copy), p3 (copy), GetToolCallOrderFunction (upval), SignalsModule (upval)
+		-- upvalues: StudioAskUserTool (upval), GetSubmittedToolCallIds (copy), Enabled (ref), Debug (upval), SessionId (ref), v1 (ref), p2 (copy), p3 (copy), GetToolCallOrderFunction (upval), SignalsModule (upval)
 		local QuestionsInTurnState, QuestionsInTurnState2, _, QuestionsInTurnState4, QuestionsInTurnState5 = StudioAskUserTool.findQuestionsInTurnState(p4, GetSubmittedToolCallIds())
 		
 		if QuestionsInTurnState == nil or QuestionsInTurnState2 == nil then
-			if v2 then
+			if Enabled then
 				Debug.log("info", "ask_user answer stack cleared", { turn = Debug.formatTurnState(p4) })
-				v2 = false
+				Enabled = false
 				SessionId = nil
 				v1 = nil
 				p2(nil)
@@ -95,12 +98,12 @@ local _ = function(p2, p3, GetSubmittedToolCallIds)
 			end
 			return false
 		else
-			v2 = true
+			Enabled = true
 			
 			if p4.sessionId ~= SessionId or QuestionsInTurnState2 ~= v1 then
 				SessionId = p4.sessionId
 				v1 = QuestionsInTurnState2
-				local config = {
+				local Data = {
 					currentIndex = 1,
 					submitted = false,
 					sessionId = p4.sessionId,
@@ -113,19 +116,19 @@ local _ = function(p2, p3, GetSubmittedToolCallIds)
 				}
 				local Drafts = {}
 				
-				for _, question in config.questions do
+				for _, Question in Data.questions do
 					local Signal, Signal2 = SignalsModule.createSignal(nil)
-					Drafts[question.id] = { getText = Signal, setText = Signal2 }
+					Drafts[Question.id] = { getText = Signal, setText = Signal2 }
 				end
-				config.drafts = Drafts
-				p3(config)
+				Data.drafts = Drafts
+				p3(Data)
 				p2({
 					customResponseText = nil,
-					question = config.questions[config.currentIndex],
+					question = Data.questions[Data.currentIndex],
 					selectedOptionId = nil,
-					toolCallId = config.toolCallId,
-					callOrder = config.callOrder,
-					isLastQuestion = #config.questions <= config.currentIndex
+					toolCallId = Data.toolCallId,
+					callOrder = Data.callOrder,
+					isLastQuestion = #Data.questions <= Data.currentIndex
 				})
 				Debug.log("info", "ask_user answer stack displayed", {
 					toolCallId = QuestionsInTurnState2,
@@ -153,8 +156,8 @@ return function(p4, p5, p6, Callback)
 			local Drafts = AnswerFlow.drafts
 			
 			if Drafts ~= nil then
-				for _, draft in Drafts do
-					draft.setText(nil)
+				for _, Draft in Drafts do
+					Draft.setText(nil)
 				end
 			end
 		end
@@ -170,7 +173,6 @@ return function(p4, p5, p6, Callback)
 				p6.removeAskUserTool(AnswerFlow1.toolCallId)
 				p6.removeAnswerAction(AnswerFlow1.toolCallId)
 			end
-			return
 		elseif AnswerFlow1 ~= nil then
 			p6.setAskUserTool((buildOptimisticAskUserTool(AnswerFlow1)))
 			p6.setAnswerAction(AnswerFlow1.toolCallId, OnAnswerSelectedImpl, OnAnswerConfirmedImpl, OnAnswerBackImpl)
@@ -182,7 +184,7 @@ return function(p4, p5, p6, Callback)
 		return p5
 	end
 	
-	local function _(p7)
+	local function resetFailedSubmission(p7) --[[ Line: 232 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: p6 (copy), buildOptimisticAskUserTool (upval)
 		p7.submitted = false
 		p6.setAskUserTool((buildOptimisticAskUserTool(p7)))
@@ -190,10 +192,8 @@ return function(p4, p5, p6, Callback)
 	end
 	
 	local function recoverFailedSubmission(OptimisticAskUserTool, ErrorCode)
-		-- upvalues: p6 (copy), buildOptimisticAskUserTool (upval), Callback (copy)
-		OptimisticAskUserTool.submitted = false
-		p6.setAskUserTool((buildOptimisticAskUserTool(OptimisticAskUserTool)))
-		p6.clearSubmitted(OptimisticAskUserTool.toolCallId)
+		-- upvalues: p6 (copy), buildOptimisticAskUserTool (upval), Callback (copy), resetFailedSubmission (copy)
+		resetFailedSubmission(OptimisticAskUserTool)
 		
 		if Callback ~= nil then
 			local Selection = OptimisticAskUserTool.selections[OptimisticAskUserTool.currentIndex]
@@ -201,23 +201,21 @@ return function(p4, p5, p6, Callback)
 			OptimisticAskUserTool.selections[OptimisticAskUserTool.currentIndex] = nil
 			p6.setAskUserTool((buildOptimisticAskUserTool(OptimisticAskUserTool)))
 			Callback(CustomResponseText, ErrorCode)
-			
-			return
 		end
 	end
 	
 	local SessionId = nil
 	local ToolCallId = nil
-	local v3 = false
+	local Enabled = false
 	
 	local function v42(p7): boolean
-		-- upvalues: StudioAskUserTool (upval), getSubmittedToolCallIds (copy), v3 (ref), Debug (upval), SessionId (ref), ToolCallId (ref), setCurrentAnswerStackPrompt (copy), setAnswerFlow (copy), GetToolCallOrderFunction (upval), SignalsModule (upval)
+		-- upvalues: StudioAskUserTool (upval), getSubmittedToolCallIds (copy), Enabled (ref), Debug (upval), SessionId (ref), ToolCallId (ref), setCurrentAnswerStackPrompt (copy), setAnswerFlow (copy), GetToolCallOrderFunction (upval), SignalsModule (upval)
 		local QuestionsInTurnState, QuestionsInTurnState2, _, QuestionsInTurnState4, QuestionsInTurnState5 = StudioAskUserTool.findQuestionsInTurnState(p7, getSubmittedToolCallIds())
 		
 		if QuestionsInTurnState == nil or QuestionsInTurnState2 == nil then
-			if v3 then
+			if Enabled then
 				Debug.log("info", "ask_user answer stack cleared", { turn = Debug.formatTurnState(p7) })
-				v3 = false
+				Enabled = false
 				SessionId = nil
 				ToolCallId = nil
 				setCurrentAnswerStackPrompt(nil)
@@ -225,12 +223,12 @@ return function(p4, p5, p6, Callback)
 			end
 			return false
 		else
-			v3 = true
+			Enabled = true
 			
 			if p7.sessionId ~= SessionId or QuestionsInTurnState2 ~= ToolCallId then
 				SessionId = p7.sessionId
 				ToolCallId = QuestionsInTurnState2
-				local config = {
+				local Data = {
 					currentIndex = 1,
 					submitted = false,
 					sessionId = p7.sessionId,
@@ -243,19 +241,19 @@ return function(p4, p5, p6, Callback)
 				}
 				local Drafts = {}
 				
-				for _, question in config.questions do
+				for _, Question in Data.questions do
 					local Signal, Signal2 = SignalsModule.createSignal(nil)
-					Drafts[question.id] = { getText = Signal, setText = Signal2 }
+					Drafts[Question.id] = { getText = Signal, setText = Signal2 }
 				end
-				config.drafts = Drafts
-				setAnswerFlow(config)
+				Data.drafts = Drafts
+				setAnswerFlow(Data)
 				setCurrentAnswerStackPrompt({
 					customResponseText = nil,
-					question = config.questions[config.currentIndex],
+					question = Data.questions[Data.currentIndex],
 					selectedOptionId = nil,
-					toolCallId = config.toolCallId,
-					callOrder = config.callOrder,
-					isLastQuestion = #config.questions <= config.currentIndex
+					toolCallId = Data.toolCallId,
+					callOrder = Data.callOrder,
+					isLastQuestion = #Data.questions <= Data.currentIndex
 				})
 				Debug.log("info", "ask_user answer stack displayed", {
 					toolCallId = QuestionsInTurnState2,
@@ -275,12 +273,12 @@ return function(p4, p5, p6, Callback)
 		-- upvalues: StudioAskUserTool (upval), Debug (upval), p4 (copy), recoverFailedSubmission (copy), AwaitRequestStateFunction (upval), ChatConstantsModule (upval), p5 (copy), p6 (copy), buildOptimisticAskUserTool (upval), AnswerFlow (ref)
 		local List = {}
 		
-		for i, question in p8.questions do
+		for i, Question in p8.questions do
 			local Selection = p8.selections[i]
 			
 			if Selection == nil then return end
 			table.insert(List, {
-				question = question,
+				question = Question,
 				option = Selection.option,
 				options = Selection.options,
 				customResponseText = Selection.customResponseText
@@ -304,7 +302,7 @@ return function(p4, p5, p6, Callback)
 			return
 		end
 		local AwaitRequestStateResult = AwaitRequestStateFunction(SubmitActiveToolResultResult.state, os.clock() + ChatConstantsModule.CAS_RPC_TIMEOUT_SECONDS)
-		local Floored = math.floor((os.clock() - ClockTime) * 1000 + 0.5)
+		local FlooredClockTime = math.floor((os.clock() - ClockTime) * 1000 + 0.5)
 		
 		if AwaitRequestStateResult.status ~= "succeeded" then
 			recoverFailedSubmission(p8, AwaitRequestStateResult.errorCode)
@@ -313,7 +311,7 @@ return function(p4, p5, p6, Callback)
 				toolCallId = p8.toolCallId,
 				turnId = p8.turnId,
 				referenceId = p8.referenceId,
-				durationMs = Floored,
+				durationMs = FlooredClockTime,
 				state = Debug.formatRequestState(AwaitRequestStateResult)
 			})
 			
@@ -325,7 +323,7 @@ return function(p4, p5, p6, Callback)
 			turnId = p8.turnId,
 			referenceId = p8.referenceId,
 			questionCount = #p8.questions,
-			durationMs = Floored
+			durationMs = FlooredClockTime
 		})
 		p5[p8.toolCallId] = true
 		p6.markSubmitted(p8.toolCallId)
@@ -336,8 +334,8 @@ return function(p4, p5, p6, Callback)
 			local Drafts = AnswerFlow.drafts
 			
 			if Drafts ~= nil then
-				for _, draft in Drafts do
-					draft.setText(nil)
+				for _, Draft in Drafts do
+					Draft.setText(nil)
 				end
 			end
 		end
@@ -360,8 +358,8 @@ return function(p4, p5, p6, Callback)
 			local Drafts = AnswerFlow.drafts
 			
 			if Drafts ~= nil then
-				for _, draft in Drafts do
-					draft.setText(nil)
+				for _, Draft in Drafts do
+					Draft.setText(nil)
 				end
 			end
 		end
@@ -370,14 +368,12 @@ return function(p4, p5, p6, Callback)
 		
 		if SubmitActiveToolResultResult == nil then
 			Debug.log("warn", "ask_user cancel aborted (no active session)", { toolCallId = AnswerFlow1.toolCallId })
-			
-			return
 		else
 			AwaitRequestStateFunction(SubmitActiveToolResultResult.state, os.clock() + ChatConstantsModule.CAS_RPC_TIMEOUT_SECONDS)
 		end
 	end
 	
-	local _ = function(p9): boolean
+	local function advanceToNextQuestion(p9): boolean --[[ Line: 338 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: p6 (copy), buildOptimisticAskUserTool (upval)
 		if #p9.questions <= p9.currentIndex then
 			return false
@@ -393,29 +389,20 @@ return function(p4, p5, p6, Callback)
 		-- upvalues: AnswerFlow (ref), p6 (copy), buildOptimisticAskUserTool (upval), Debug (upval)
 		local OptimisticAskUserTool = AnswerFlow
 		
-		if OptimisticAskUserTool ~= nil and not OptimisticAskUserTool.submitted and OptimisticAskUserTool.currentIndex > 1 then
+		if not (OptimisticAskUserTool == nil or OptimisticAskUserTool.submitted or OptimisticAskUserTool.currentIndex <= 1) then
 			OptimisticAskUserTool.currentIndex -= 1
 			p6.setAskUserTool((buildOptimisticAskUserTool(OptimisticAskUserTool)))
 			Debug.log("info", "ask_user went back to previous question", {
 				toolCallId = OptimisticAskUserTool.toolCallId,
 				questionIndex = OptimisticAskUserTool.currentIndex
 			})
-			
-			return
 		end
 	end
 	
 	local function commitCurrentSelectionAndAdvance(AnswerFlow)
-		-- upvalues: p6 (copy), buildOptimisticAskUserTool (upval), submitAskUserResponses (copy)
-		local Flag = nil
-		if #AnswerFlow.questions <= AnswerFlow.currentIndex then
-			Flag = false
-		else
-			AnswerFlow.currentIndex += 1
-			p6.setAskUserTool((buildOptimisticAskUserTool(AnswerFlow)))
-			Flag = true
-		end
-		if not Flag then
+		-- upvalues: p6 (copy), buildOptimisticAskUserTool (upval), submitAskUserResponses (copy), advanceToNextQuestion (copy)
+		local AdvanceToNextQuestionResult: boolean = advanceToNextQuestion(AnswerFlow)
+		if not AdvanceToNextQuestionResult then
 			AnswerFlow.submitted = true
 			p6.setAskUserTool((buildOptimisticAskUserTool(AnswerFlow)))
 			p6.markSubmitted(AnswerFlow.toolCallId)
@@ -423,8 +410,6 @@ return function(p4, p5, p6, Callback)
 				-- upvalues: submitAskUserResponses (upval), AnswerFlow (copy)
 				submitAskUserResponses(AnswerFlow)
 			end)
-			
-			return
 		end
 	end
 	
@@ -490,13 +475,11 @@ return function(p4, p5, p6, Callback)
 				selectedCount = CountOptions
 			})
 			commitCurrentSelectionAndAdvance(OptimisticAskUserTool)
-			
-			return
 		end
 	end
 	
 	local function submitCustomAnswer(AnswerFlow, Question, Text: string): boolean
-		-- upvalues: Debug (upval), p6 (copy), buildOptimisticAskUserTool (upval), submitAskUserResponses (copy)
+		-- upvalues: Debug (upval), p6 (copy), buildOptimisticAskUserTool (upval), submitAskUserResponses (copy), advanceToNextQuestion (copy)
 		local Match: string = string.match(Text, "^%s*(.-)%s*$") or ""
 		
 		if Match == "" then
@@ -509,16 +492,8 @@ return function(p4, p5, p6, Callback)
 		})
 		AnswerFlow.selections[AnswerFlow.currentIndex] = { option = nil, options = nil, customResponseText = Match }
 		p6.setAskUserTool((buildOptimisticAskUserTool(AnswerFlow)))
-		local Flag = nil
-		
-		if #AnswerFlow.questions <= AnswerFlow.currentIndex then
-			Flag = false
-		else
-			AnswerFlow.currentIndex += 1
-			p6.setAskUserTool((buildOptimisticAskUserTool(AnswerFlow)))
-			Flag = true
-		end
-		if Flag then
+		local AdvanceToNextQuestionResult: boolean = advanceToNextQuestion(AnswerFlow)
+		if AdvanceToNextQuestionResult then
 			return true
 		else
 			AnswerFlow.submitted = true

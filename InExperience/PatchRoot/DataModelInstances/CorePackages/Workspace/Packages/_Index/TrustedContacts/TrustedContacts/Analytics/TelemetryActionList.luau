@@ -1,4 +1,7 @@
-﻿local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.4ms ]]
+
+local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
 local SocialLuaAnalyticsModule = require(TrustedContacts.Parent.SocialLuaAnalytics)
 local SupportedTelemetryBackends = SocialLuaAnalyticsModule.Analytics.Enums.SupportedTelemetryBackends
 local EventTypes = SocialLuaAnalyticsModule.Analytics.Enums.EventTypes

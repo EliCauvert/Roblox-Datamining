@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local AssetService = game:GetService("AssetService")
 local Players = game:GetService("Players")
 local HttpClientModule = require(Parent.HttpClient)
@@ -70,17 +73,21 @@ return function(Url, p1, CropSquare, p2)
 	if LocalPlayer then
 		local function getImageContent()
 			-- upvalues: CropSquare (copy), cropToSquareAsync (upval), Url (copy), FetchFunction (upval), AsPromiseFunction (upval)
-			return if CropSquare then cropToSquareAsync(Url) else AsPromiseFunction((FetchFunction({
-				method = "GET",
-				analyticsKey = "build-experience.download-thumbnail",
-				responseEncoding = "protobuf",
-				url = Url,
-				decode = function(p3)
-					return p3
-				end
-			}))):andThen(function(Buf): string
-				return buffer.tostring(Buf)
-			end)
+			if CropSquare then
+				return cropToSquareAsync(Url)
+			else
+				return AsPromiseFunction((FetchFunction({
+					method = "GET",
+					analyticsKey = "build-experience.download-thumbnail",
+					responseEncoding = "protobuf",
+					url = Url,
+					decode = function(p3)
+						return p3
+					end
+				}))):andThen(function(Buf): string
+					return buffer.tostring(Buf)
+				end)
+			end
 		end
 		
 		Debug.log("info", "create_image_asset starting", { cropSquare = CropSquare })
@@ -89,14 +96,14 @@ return function(Url, p1, CropSquare, p2)
 			-- upvalues: CropSquare (copy), GetAssetUserAuthStoreFunction (upval), p1 (copy), p2 (copy), LocalPlayer (copy)
 			local Bmp: string = if CropSquare then "image/bmp" else "image/png"
 			local AssetUserAuthStore = GetAssetUserAuthStoreFunction()
-			local config = { displayName = p1 or "Game Thumbnail" }
+			local Data = { displayName = p1 or "Game Thumbnail" }
 			
 			if p2 and p2.creatorType == "Group" then
-				config.groupId = tostring(p2.creatorTargetId)
+				Data.groupId = tostring(p2.creatorTargetId)
 			else
-				config.userId = tostring(LocalPlayer.UserId)
+				Data.userId = tostring(LocalPlayer.UserId)
 			end
-			return AssetUserAuthStore.createImageAsset(Result, Bmp, config)
+			return AssetUserAuthStore.createImageAsset(Result, Bmp, Data)
 		end):andThen(function(Result)
 			-- upvalues: GetAssetUserAuthStoreFunction (upval)
 			return GetAssetUserAuthStoreFunction().pollUntilDone(Result)

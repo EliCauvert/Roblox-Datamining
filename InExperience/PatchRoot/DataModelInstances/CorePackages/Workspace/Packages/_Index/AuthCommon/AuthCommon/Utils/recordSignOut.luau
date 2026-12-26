@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local AppStorageUtilitiesModule = require(AuthCommon.Utils.AppStorageUtilities)
 local _ = require(AuthCommon.Utils.PreviousAccountEntry)
 local UserModule = require(AuthCommon.Thunks.User)
@@ -7,11 +10,11 @@ local PrunePreviousAccountsListModule = require(AuthCommon.Utils.prunePreviousAc
 
 return function(p1, p2): boolean?
 	-- upvalues: UserModule (copy), AppStorageUtilitiesModule (copy), CryoModule (copy), PrunePreviousAccountsListModule (copy)
-	local P1 = p2 or true
-	local config = nil
+	local p3 = p2 or true
+	local Data = nil
 	
 	if p1 then
-		config = {
+		Data = {
 			userId = p1.user_id,
 			username = p1.username,
 			displayName = p1.display_name
@@ -21,19 +24,19 @@ return function(p1, p2): boolean?
 		
 		if FromLocalStorageResult == nil or FromLocalStorageResult.userId == -1 then return end
 		if FromLocalStorageResult.username == nil or FromLocalStorageResult.username == "" then return end
-		config = FromLocalStorageResult
+		Data = FromLocalStorageResult
 	end
 	local PreviousAccountsList = AppStorageUtilitiesModule.getPreviousAccountsList()
-	local Text = tostring(config.userId)
+	local Text = tostring(Data.userId)
 	local PreviousAccounts = PreviousAccountsList[Text]
 	
 	if PreviousAccounts then
 		PreviousAccountsList[Text] = CryoModule.Dictionary.join(PreviousAccounts, {
 			userId = Text,
-			username = config.username,
-			displayName = if config.displayName and config.displayName ~= "nil" then config.displayName else "",
+			username = Data.username,
+			displayName = if Data.displayName and Data.displayName ~= "nil" then Data.displayName else "",
 			signOutTimestamp = os.time(),
-			showInAccountPicker = P1
+			showInAccountPicker = p3
 		})
 		AppStorageUtilitiesModule.setPreviousAccountsList(PreviousAccountsList)
 		PrunePreviousAccountsListModule()
@@ -44,11 +47,11 @@ return function(p1, p2): boolean?
 			loginMethod = nil,
 			signInTimestamp = nil,
 			userId = Text,
-			username = config.username,
-			userIdentifier = config.username,
-			displayName = if config.displayName and config.displayName ~= "nil" then config.displayName else "",
+			username = Data.username,
+			userIdentifier = Data.username,
+			displayName = if Data.displayName and Data.displayName ~= "nil" then Data.displayName else "",
 			signOutTimestamp = os.time(),
-			showInAccountPicker = P1
+			showInAccountPicker = p3
 		}
 		AppStorageUtilitiesModule.setPreviousAccountsList(PreviousAccountsList)
 		PrunePreviousAccountsListModule()

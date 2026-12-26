@@ -1,9 +1,13 @@
-﻿local Songbird = script:FindFirstAncestor("Songbird")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Songbird = script:FindFirstAncestor("Songbird")
 local ReactModule = require(Songbird.Parent.React)
+local ReactUtilsModule = require(Songbird.Parent.ReactUtils)
 local TryLoadRbxthumbAsyncModule = require(Songbird.Common.tryLoadRbxthumbAsync)
-local UseAsyncFunction = require(Songbird.Parent.ReactUtils).useAsync
+local UseAsyncFunction = ReactUtilsModule.useAsync
 local UseMemoFunction = ReactModule.useMemo
-local list = {
+local List = {
 	"rbxasset://textures/ui/LuaApp/graphic/album_art_fallback_blue.png",
 	"rbxasset://textures/ui/LuaApp/graphic/album_art_fallback_green.png",
 	"rbxasset://textures/ui/LuaApp/graphic/album_art_fallback_magenta.png",
@@ -13,49 +17,49 @@ local list = {
 	"rbxasset://textures/ui/LuaApp/graphic/album_art_fallback_turquoise.png",
 	"rbxasset://textures/ui/LuaApp/graphic/album_art_fallback_yellow.png"
 }
-local config = {
+local Config = {
 	Icon = Vector2.new(420, 420),
 	Masthead = Vector2.new(1440, 456)
 }
 
-local function _(p1)
-	-- upvalues: list (copy)
+local function getFallbackMusicThumbnail(p1)
+	-- upvalues: List (copy)
 	if p1 then
 		local Number = if typeof(p1) == "string" then tonumber((p1:match("(%d+)$"))) else p1
 		
 		if Number then
-			return list[Number % #list + 1]
+			return List[Number % #List + 1]
 		end
 	end
 	return "rbxasset://textures/ui/LuaApp/graphic/album_art_fallback_gray.png"
 end
 
 return function(p1, p2)
-	-- upvalues: UseMemoFunction (copy), list (copy), UseAsyncFunction (copy), config (copy), TryLoadRbxthumbAsyncModule (copy)
-	local P2 = p2 or "Icon"
+	-- upvalues: UseMemoFunction (copy), List (copy), UseAsyncFunction (copy), Config (copy), TryLoadRbxthumbAsyncModule (copy)
+	local p3 = p2 or "Icon"
 	local UseMemoResult = UseMemoFunction(function()
-		-- upvalues: p1 (copy), list (upval)
+		-- upvalues: p1 (copy), List (upval)
 		if p1 then
 			local Number = if typeof(p1) == "string" then tonumber((p1:match("(%d+)$"))) else p1
 			
 			if Number then
-				return list[Number % #list + 1]
+				return List[Number % #List + 1]
 			end
 		end
 		return "rbxasset://textures/ui/LuaApp/graphic/album_art_fallback_gray.png"
 	end, { p1 })
 	local UseAsyncResult = UseAsyncFunction(function(): string?
-		-- upvalues: p1 (copy), config (upval), P2 (copy), TryLoadRbxthumbAsyncModule (upval)
+		-- upvalues: p1 (copy), Config (upval), p3 (copy), TryLoadRbxthumbAsyncModule (upval)
 		if p1 then
-			local Entry = config[P2]
-			local RbxthumbName: string = `rbxthumb://type=Asset&id={p1}&w={Entry.X}&h={Entry.Y}`
+			local Setting = Config[p3]
+			local RbxthumbName: string = `rbxthumb://type=Asset&id={p1}&w={Setting.X}&h={Setting.Y}`
 			
 			if pcall(TryLoadRbxthumbAsyncModule, RbxthumbName) then
 				return RbxthumbName
 			end
 		end
 		return nil
-	end, { P2, p1 })
+	end, { p3, p1 })
 	
 	return {
 		status = UseAsyncResult.status,

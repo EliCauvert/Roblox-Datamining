@@ -1,59 +1,59 @@
-﻿local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
 local UserModel = DependenciesModule.UserModel
 local T = DependenciesModule.t
 local PresenceType = DependenciesModule.RoduxPresence.Enums.PresenceType
-local config = {
+local Map = {
 	[PresenceType.InGame.rawValue()] = 3,
 	[PresenceType.Online.rawValue()] = 2,
 	[PresenceType.InStudio.rawValue()] = 1,
 	[PresenceType.Offline.rawValue()] = 0
 }
-local config1 = {
+local Map1 = {
 	[UserModel.PresenceType.IN_GAME] = 3,
 	[UserModel.PresenceType.ONLINE] = 2,
 	[UserModel.PresenceType.IN_STUDIO] = 1,
 	[UserModel.PresenceType.OFFLINE] = 0
 }
 
-local function _(p1)
-	-- upvalues: T (copy), config (copy), PresenceType (copy)
-	return T.number(p1) and config[p1] or config[PresenceType.Offline]
+local function v6(RawValueResult) --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: T (copy), Map (copy), PresenceType (copy)
+	return T.number(RawValueResult) and Map[RawValueResult] or Map[PresenceType.Offline]
 end
 
-local _ = function(p1)
-	-- upvalues: T (copy), config1 (copy), UserModel (copy)
-	return T.string(p1) and config1[p1] or config1[UserModel.PresenceType.OFFLINE]
+local function v7(Presence) --[[ Line: 48 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: T (copy), Map1 (copy), UserModel (copy)
+	return T.string(Presence) and Map1[Presence] or Map1[UserModel.PresenceType.OFFLINE]
 end
 
 local function v8(p1, p2)
-	-- upvalues: T (copy), config (copy), PresenceType (copy), config1 (copy), UserModel (copy)
+	-- upvalues: T (copy), Map (copy), PresenceType (copy), Map1 (copy), UserModel (copy), v6 (copy), v7 (copy)
 	local v1 = 0
 	local v2 = 0
-	repeat
-		if p1.userPresenceType and p2.userPresenceType then
-			local RawValueResult = p1.userPresenceType.rawValue()
-			v1 = T.number(RawValueResult) and config[RawValueResult] or config[PresenceType.Offline]
-			local RawValueResult1 = p2.userPresenceType.rawValue()
-			
-			if T.number(RawValueResult1) then
-				v2 = config[RawValueResult1]
-				
-				if v2 then break end
-			end
-			v2 = config[PresenceType.Offline]
+	
+	if p1.userPresenceType and p2.userPresenceType then
+		local RawValueResult = p1.userPresenceType.rawValue()
+		v1 = v6(RawValueResult)
+		local RawValueResult1 = p2.userPresenceType.rawValue()
+		v2 = if T.number(RawValueResult1) then Map[RawValueResult1] else nil
+		
+		if not v2 then
+			v2 = Map[PresenceType.Offline]
 			
 			return v1, v2
 		end
-		if not p1.presence or not p2.presence then break end
+	elseif p1.presence and p2.presence then
 		local Presence = p1.presence
-		v1 = T.string(Presence) and config1[Presence] or config1[UserModel.PresenceType.OFFLINE]
+		v1 = v7(Presence)
 		local Presence1 = p2.presence
-		v2 = T.string(Presence1) and config1[Presence1] or config1[UserModel.PresenceType.OFFLINE]
-	until true
+		v2 = v7(Presence1)
+	end
 	return v1, v2
 end
 
-local _ = function(p1, p2)
+local function _(p1, p2)
 	return p1.username or (p1.name or ""), p2.username or (p2.name or "")
 end
 

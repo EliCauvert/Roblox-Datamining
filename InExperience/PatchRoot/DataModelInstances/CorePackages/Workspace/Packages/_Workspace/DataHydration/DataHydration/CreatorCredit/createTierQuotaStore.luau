@@ -1,102 +1,96 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local HttpClientModule = require(DataHydration.Parent.HttpClient)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
 local _ = require(DataHydration.DataHydrationTypes)
 local ResponseDecodersModule = require(script.Parent.responseDecoders)
 local _ = require(script.Parent.types)
-local config = {
+local Config = {
 	default = "MODEL_TIER_DEFAULT",
 	advanced = "MODEL_TIER_ADVANCED"
 }
 
 return function(p1)
-	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), HttpClientModule (copy), config (copy), ResponseDecodersModule (copy)
+	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), HttpClientModule (copy), Config (copy), ResponseDecodersModule (copy)
 	local DataCacheModule = CreateDataCacheModule(p1.ttlSeconds, p1.ttlSeconds)
-	local t = {}
+	local T = {}
 	local Flag = false
-	local v1: string = if string.find(p1.quotaSummaryUrl, "?", 1, true) then "&" else "?"
+	local Str: string = if string.find(p1.quotaSummaryUrl, "?", 1, true) then "&" else "?"
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
 		replaceItems = true,
 		ignoreResponsesAfterTimeout = true,
 		cache = DataCacheModule,
 		onBeforeClear = function()
-			-- upvalues: t (ref)
-			t = {}
+			-- upvalues: T (ref)
+			T = {}
 		end,
 		fetchFn = function(Text: string)
-			-- upvalues: HttpClientModule (upval), p1 (copy), v1 (copy), config (upval), ResponseDecodersModule (upval)
+			-- upvalues: HttpClientModule (upval), p1 (copy), Str (copy), Config (upval), ResponseDecodersModule (upval)
 			local Match, Match2 = string.match(Text, "^([^:]+):([^:]+)$")
 			
 			return HttpClientModule.asPromise(HttpClientModule.fetch({
 				method = "GET",
 				analyticsKey = "creator-credit.get-quota-summary",
-				url = `{p1.quotaSummaryUrl}{v1}product={Match}&modelTier={config[Match2]}`,
+				url = `{p1.quotaSummaryUrl}{Str}product={Match}&modelTier={Config[Match2]}`,
 				network = p1.network,
 				decode = ResponseDecodersModule.decodeTierQuotaSummary
 			}))
 		end
 	})
 	
-	local function _(p2, p3): string
-		-- upvalues: Flag (ref), config (upval)
+	local function getKey(p2, p3): string --[[ Line: 58 | Recovered 3 calls inlined by the compiler ]]
+		-- upvalues: Flag (ref), Config (upval)
 		assert(not Flag, "Creator Credit tier store is disposed")
 		assert(p2 == "PRODUCT_BUILD" or p2 == "PRODUCT_BUILD_IN_STUDIO", "Invalid quota product")
-		assert(config[p3] ~= nil, "Invalid model tier")
+		assert(Config[p3] ~= nil, "Invalid model tier")
 		
 		return `{p2}:{p3}`
 	end
 	
 	return {
 		getTierQuotaSummary = function(p2, p3)
-			-- upvalues: Flag (ref), config (upval), p1 (copy), DataResolverModule (copy), t (ref)
-			assert(not Flag, "Creator Credit tier store is disposed")
-			assert(p2 == "PRODUCT_BUILD" or p2 == "PRODUCT_BUILD_IN_STUDIO", "Invalid quota product")
-			assert(config[p3] ~= nil, "Invalid model tier")
-			local Text: string = `{p2}:{p3}`
+			-- upvalues: Flag (ref), Config (upval), p1 (copy), DataResolverModule (copy), T (ref), getKey (copy)
+			local Key: string = getKey(p2, p3)
 			
 			if p1.getLocalPlayerUserId() == nil then
-				return DataResolverModule.getCachedItem(Text)
+				return DataResolverModule.getCachedItem(Key)
 			else
-				t[Text] = true
+				T[Key] = true
 				
-				return DataResolverModule.getAndFetchItem(Text)
+				return DataResolverModule.getAndFetchItem(Key)
 			end
 		end,
 		getTierQuotaSummarySignals = function(p2, p3)
-			-- upvalues: DataResolverModule (copy), Flag (ref), config (upval)
+			-- upvalues: DataResolverModule (copy), Flag (ref), Config (upval), getKey (copy)
 			local GetCachedItemFunction = DataResolverModule.getCachedItem
-			assert(not Flag, "Creator Credit tier store is disposed")
-			assert(p2 == "PRODUCT_BUILD" or p2 == "PRODUCT_BUILD_IN_STUDIO", "Invalid quota product")
-			assert(config[p3] ~= nil, "Invalid model tier")
 			
-			return GetCachedItemFunction(`{p2}:{p3}`)
+			return GetCachedItemFunction(getKey(p2, p3))
 		end,
 		refreshTierQuotaSummary = function(p2, p3)
-			-- upvalues: Flag (ref), config (upval), p1 (copy), DataResolverModule (copy), t (ref)
-			assert(not Flag, "Creator Credit tier store is disposed")
-			assert(p2 == "PRODUCT_BUILD" or p2 == "PRODUCT_BUILD_IN_STUDIO", "Invalid quota product")
-			assert(config[p3] ~= nil, "Invalid model tier")
-			local Text: string = `{p2}:{p3}`
+			-- upvalues: Flag (ref), Config (upval), p1 (copy), DataResolverModule (copy), T (ref), getKey (copy)
+			local Key: string = getKey(p2, p3)
 			
 			if p1.getLocalPlayerUserId() == nil then
-				return DataResolverModule.getCachedItem(Text)
+				return DataResolverModule.getCachedItem(Key)
 			else
-				t[Text] = true
+				T[Key] = true
 				
-				return DataResolverModule.fetchItem(Text)
+				return DataResolverModule.fetchItem(Key)
 			end
 		end,
 		invalidate = function()
-			-- upvalues: t (ref), DataResolverModule (copy), p1 (copy)
-			local t1 = t
+			-- upvalues: T (ref), DataResolverModule (copy), p1 (copy)
+			local T1 = T
 			DataResolverModule.clear()
 			
 			if p1.getLocalPlayerUserId() ~= nil then
-				t = t1
+				T = T1
 				
-				for i in t1 do
+				for i in T1 do
 					DataResolverModule.fetchItem(i)
 				end
 			end
@@ -107,8 +101,6 @@ return function(p1)
 			if not Flag then
 				Flag = true
 				DataResolverModule.dispose()
-				
-				return
 			end
 		end
 	}

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
 local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
 local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
@@ -19,7 +22,7 @@ local AssetDescriptionTextBoxModule = require(script.Parent.AssetDescriptionText
 local ImagePreviewModule = require(script.Parent.ImagePreview)
 local ObjectViewportModule = require(script.Parent.ObjectViewport)
 local CloseOpenPromptModule = require(script.Parent.Parent.Actions.CloseOpenPrompt)
-local config = {
+local Set = {
 	[Enum.AssetType.TShirtAccessory] = true,
 	[Enum.AssetType.ShirtAccessory] = true,
 	[Enum.AssetType.PantsAccessory] = true,
@@ -45,7 +48,11 @@ PublishAssetPromptSingleStep.validateProps = TModule.strictInterface({
 
 function PublishAssetPromptSingleStep.getDefaultText(p1)
 	-- upvalues: RobloxTranslatorModule (copy), LocalPlayer (copy)
-	return if p1.props.assetType == Enum.AssetType.Model then RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.PackagesDefaultName", { RBX_NAME = LocalPlayer and LocalPlayer.Name or "" }) else ""
+	if p1.props.assetType == Enum.AssetType.Model then
+		return RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.PackagesDefaultName", { RBX_NAME = LocalPlayer and LocalPlayer.Name or "" })
+	else
+		return ""
+	end
 end
 
 function PublishAssetPromptSingleStep.init(p1)
@@ -76,8 +83,6 @@ function PublishAssetPromptSingleStep.init(p1)
 				assetDescription = p1.assetDescription
 			})
 			p1.closePrompt()
-			
-			return
 		end
 	end
 	
@@ -222,14 +227,14 @@ function PublishAssetPromptSingleStep.renderAlertLocalized(p1, p2)
 	}))
 end
 
-local function _(p1): boolean
-	-- upvalues: config (copy)
-	return config[p1] == true
+local function IsLayeredClothingType(AssetType): boolean --[[ Line: 294 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Set (copy)
+	return Set[AssetType] == true
 end
 
 local function GetLocalizedStringsForAssetType(AssetType)
-	-- upvalues: RobloxTranslatorModule (copy), config (copy)
-	local config1 = {
+	-- upvalues: RobloxTranslatorModule (copy), Set (copy), IsLayeredClothingType (copy)
+	local Data = {
 		name = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.Name"),
 		description = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.Description"),
 		invalidName = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.InvalidName"),
@@ -238,35 +243,35 @@ local function GetLocalizedStringsForAssetType(AssetType)
 		submit = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.Submit")
 	}
 	
-	if config[AssetType] == true then
-		config1.title = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.TitleTextClothing")
-		config1.disclaimer = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.DisclaimerAvatar")
+	if IsLayeredClothingType(AssetType) then
+		Data.title = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.TitleTextClothing")
+		Data.disclaimer = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.DisclaimerAvatar")
 		
-		return config1
+		return Data
 	end
 	if AssetType == Enum.AssetType.EmoteAnimation then
-		config1.title = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.TitleTextEmote")
-		config1.disclaimer = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.DisclaimerEmote")
+		Data.title = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.TitleTextEmote")
+		Data.disclaimer = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.DisclaimerEmote")
 		
-		return config1
+		return Data
 	end
 	if AssetType == Enum.AssetType.Model then
-		config1.title = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.TitleTextModel")
-		config1.disclaimer = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.DisclaimerModel")
+		Data.title = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.TitleTextModel")
+		Data.disclaimer = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.DisclaimerModel")
 		
-		return config1
+		return Data
 	end
 	if AssetType == Enum.AssetType.Package then
-		config1.title = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.TitleTextPackage")
-		config1.disclaimer = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.DisclaimerModel")
+		Data.title = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.TitleTextPackage")
+		Data.disclaimer = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.DisclaimerModel")
 		
-		return config1
+		return Data
 	end
 	if AssetType == Enum.AssetType.Image then
-		config1.title = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.TitleTextImage")
-		config1.disclaimer = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.DisclaimerImage")
+		Data.title = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.TitleTextImage")
+		Data.disclaimer = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.DisclaimerImage")
 	end
-	return config1
+	return Data
 end
 
 function PublishAssetPromptSingleStep.render(p1)

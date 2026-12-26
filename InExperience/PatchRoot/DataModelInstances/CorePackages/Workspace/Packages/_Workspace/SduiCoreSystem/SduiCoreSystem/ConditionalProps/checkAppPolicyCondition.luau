@@ -1,8 +1,11 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local _ = require(SduiCoreSystem.Parent.UniversalAppPolicy)
 local ResolveSduiPolicyFieldModule = require(SduiCoreSystem.ClientBinding.resolveSduiPolicyField)
 
-local function _(p1, p2): boolean
+local function checkSingleField(p1, p2): boolean --[[ Line: 19 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ResolveSduiPolicyFieldModule (copy)
 	if type(p2) ~= "string" then
 		return false
@@ -19,28 +22,16 @@ local function _(p1, p2): boolean
 end
 
 return function(p1, List): boolean
-	-- upvalues: ResolveSduiPolicyFieldModule (copy)
+	-- upvalues: ResolveSduiPolicyFieldModule (copy), checkSingleField (copy)
 	if p1 == nil or type(List) ~= "table" then
 		return false
 	end
 	if #List == 0 then
 		return false
 	end
-	for _, value in List do
-		local Inverted = nil
-		if type(value) == "string" then
-			local ResolveSduiPolicyFieldModuleResult, ResolveSduiPolicyFieldModuleResult2 = ResolveSduiPolicyFieldModule(p1, value)
-			
-			if ResolveSduiPolicyFieldModuleResult then
-				Inverted = not not ResolveSduiPolicyFieldModuleResult2
-			else
-				local RawPolicy = p1.getRawPolicy()
-				Inverted = RawPolicy ~= nil and not not RawPolicy[value]
-			end
-		else
-			Inverted = false
-		end
-		if not Inverted then
+	for _, Value in List do
+		local CheckSingleFieldResult: boolean = checkSingleField(p1, Value)
+		if not CheckSingleFieldResult then
 			return false
 		end
 	end

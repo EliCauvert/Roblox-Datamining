@@ -1,4 +1,7 @@
-﻿local PromiseModule = require(script:FindFirstAncestor("PeopleService").Parent.Promise)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local PromiseModule = require(script:FindFirstAncestor("PeopleService").Parent.Promise)
 
 return function(Player: Player, p1, p2, Source, _, p3)
 	-- upvalues: PromiseModule (copy)

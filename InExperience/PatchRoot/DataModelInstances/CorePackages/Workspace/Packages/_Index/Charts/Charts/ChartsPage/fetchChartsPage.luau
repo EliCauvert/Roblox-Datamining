@@ -1,4 +1,7 @@
-﻿local Charts = script:FindFirstAncestor("Charts")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local Charts = script:FindFirstAncestor("Charts")
 local Parent = Charts.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
@@ -22,12 +25,12 @@ local FFlagSduiChartsRequestPlaceholders = SharedFlagsModule.FFlagSduiChartsRequ
 local FFlagSduiChartsPlaceholderMergeStrategySupport = SharedFlagsModule.FFlagSduiChartsPlaceholderMergeStrategySupport
 local FFlagChartsHydrationStreaming = SharedFlagsModule.FFlagChartsHydrationStreaming
 
-local function _()
+local function getCurrentFilterSelections()
 	-- upvalues: GetSduiClientPageScopeFunction (copy), ChartsConstantsModule (copy), ChartsPageScopeFieldsModule (copy)
 	return GetSduiClientPageScopeFunction(ChartsConstantsModule.ConfigKey).get(ChartsPageScopeFieldsModule.FilterSelections)
 end
 
-local _ = function()
+local function getCurrentPageType() --[[ Line: 34 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FFlagEnableTopSongsSort (copy), GetFStringTopSongsSortExploreApiPageTypeFunction (copy)
 	return if FFlagEnableTopSongsSort then GetFStringTopSongsSortExploreApiPageTypeFunction() else nil
 end
@@ -39,11 +42,11 @@ local function extractNextFeedPageToken(p1)
 		return nil
 	end
 	local NextPageToken = nil
-	for _, pageEntry in PageEntries do
-		local PageEntry = pageEntry.page_entry
+	for _, PageEntry in PageEntries do
+		local PageEntry1 = PageEntry.page_entry
 		
-		if PageEntry and PageEntry.identifier == "charts_feed" then
-			local InputData = pageEntry.input_data
+		if PageEntry1 and PageEntry1.identifier == "charts_feed" then
+			local InputData = PageEntry.input_data
 			local Kind = InputData and InputData.kind
 			local Value = Kind and Kind.value
 			NextPageToken = Value and Value.next_page_token
@@ -57,7 +60,7 @@ local function extractNextFeedPageToken(p1)
 end
 
 return function(LoadTimer, p2)
-	-- upvalues: ChartsConstantsModule (copy), GetSduiApiStoreFunction (copy), ChartsPageSessionModule (copy), FFlagChartsHydrationStreaming (copy), GetChartsPageStreamUrlModule (copy), GetChartsPagePostUrlModule (copy), Parent (copy), SduiCapabilities (copy), BuildChartsPageRequestModule (copy), GetSduiClientPageScopeFunction (copy), ChartsPageScopeFieldsModule (copy), FFlagEnableTopSongsSort (copy), GetFStringTopSongsSortExploreApiPageTypeFunction (copy), FFlagSduiChartsRequestPlaceholders (copy), GetSduiTemplateStoreFunction (copy), AppPage (copy), SduiResponseType (copy), FFlagSduiChartsPlaceholderMergeStrategySupport (copy), ChartsMergeStrategyModule (copy), SduiApiStorePostConfigContentType (copy), extractNextFeedPageToken (copy)
+	-- upvalues: ChartsConstantsModule (copy), GetSduiApiStoreFunction (copy), ChartsPageSessionModule (copy), FFlagChartsHydrationStreaming (copy), GetChartsPageStreamUrlModule (copy), GetChartsPagePostUrlModule (copy), Parent (copy), SduiCapabilities (copy), BuildChartsPageRequestModule (copy), GetSduiClientPageScopeFunction (copy), ChartsPageScopeFieldsModule (copy), FFlagEnableTopSongsSort (copy), GetFStringTopSongsSortExploreApiPageTypeFunction (copy), FFlagSduiChartsRequestPlaceholders (copy), GetSduiTemplateStoreFunction (copy), AppPage (copy), SduiResponseType (copy), FFlagSduiChartsPlaceholderMergeStrategySupport (copy), ChartsMergeStrategyModule (copy), SduiApiStorePostConfigContentType (copy), extractNextFeedPageToken (copy), getCurrentPageType (copy)
 	local ConfigKey = ChartsConstantsModule.ConfigKey
 	local SduiApiStore = GetSduiApiStoreFunction()
 	local _, Data2 = SduiApiStore.getData(ConfigKey)
@@ -70,12 +73,12 @@ return function(LoadTimer, p2)
 	local ClientCapabilities = SduiCapabilities.buildClientCapabilities()
 	
 	local function buildBody(FeedPageToken)
-		-- upvalues: BuildChartsPageRequestModule (upval), ChartsPage (copy), ChartsPageSessionModule (upval), GetSduiClientPageScopeFunction (upval), ChartsConstantsModule (upval), ChartsPageScopeFieldsModule (upval), FFlagEnableTopSongsSort (upval), GetFStringTopSongsSortExploreApiPageTypeFunction (upval), FFlagSduiChartsRequestPlaceholders (upval), FFlagChartsHydrationStreaming (upval), GetSduiTemplateStoreFunction (upval), AppPage (upval), ClientCapabilities (copy)
+		-- upvalues: BuildChartsPageRequestModule (upval), ChartsPage (copy), ChartsPageSessionModule (upval), GetSduiClientPageScopeFunction (upval), ChartsConstantsModule (upval), ChartsPageScopeFieldsModule (upval), FFlagEnableTopSongsSort (upval), GetFStringTopSongsSortExploreApiPageTypeFunction (upval), FFlagSduiChartsRequestPlaceholders (upval), FFlagChartsHydrationStreaming (upval), GetSduiTemplateStoreFunction (upval), AppPage (upval), ClientCapabilities (copy), getCurrentPageType (upval)
 		return BuildChartsPageRequestModule(ChartsPage, {
 			feedPageToken = FeedPageToken,
 			sessionId = ChartsPageSessionModule:Get(),
 			filterSelections = GetSduiClientPageScopeFunction(ChartsConstantsModule.ConfigKey).get(ChartsPageScopeFieldsModule.FilterSelections),
-			pageType = if FFlagEnableTopSongsSort then GetFStringTopSongsSortExploreApiPageTypeFunction() else nil,
+			pageType = getCurrentPageType(),
 			includePlaceholders = if FFlagSduiChartsRequestPlaceholders then true else nil,
 			hydrationStreamEnabled = if FFlagChartsHydrationStreaming then true else nil,
 			cachedRobloxComponentToTemplateId = GetSduiTemplateStoreFunction().getCachedRobloxComponentToTemplateId(AppPage.Games),
@@ -107,7 +110,11 @@ return function(LoadTimer, p2)
 			-- upvalues: extractNextFeedPageToken (upval), buildBody (copy)
 			local ExtractNextFeedPageTokenResult = extractNextFeedPageToken(p3)
 			
-			return if ExtractNextFeedPageTokenResult then buildBody(ExtractNextFeedPageTokenResult) else nil
+			if ExtractNextFeedPageTokenResult then
+				return buildBody(ExtractNextFeedPageTokenResult)
+			else
+				return nil
+			end
 		end,
 		buildRefreshUrl = function()
 			-- upvalues: SduiApiStore (copy), ConfigKey (copy), ChartsPageSessionModule (upval), ChartsPageStreamUrlModule (copy)

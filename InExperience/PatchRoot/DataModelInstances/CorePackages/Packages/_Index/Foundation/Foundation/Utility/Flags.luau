@@ -1,9 +1,12 @@
-﻿local SafeFlagsModule = require(script:FindFirstAncestor("Foundation").Parent.SafeFlags)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local SafeFlagsModule = require(script:FindFirstAncestor("Foundation").Parent.SafeFlags)
 local FoundationEducationalTooltipRefresh = SafeFlagsModule.createGetFFlag("FoundationEducationalTooltipRefresh3")()
 local v1 = SafeFlagsModule.createGetFFlag("FoundationSliderRebuild2")()
 local FoundationSliderAutoSizeFix = v1 and SafeFlagsModule.createGetFFlag("FoundationSliderAutoSizeFix")()
 local FoundationSliderCapture = SafeFlagsModule.createGetFFlag("FoundationSliderCapture")() or FoundationSliderAutoSizeFix
-local V2 = FoundationSliderCapture and v1
+local v2 = FoundationSliderCapture and v1
 
 return {
 	FoundationUsePath2DSpinner = SafeFlagsModule.createGetFFlag("FoundationUsePath2DSpinner")(),
@@ -19,7 +22,7 @@ return {
 	FoundationPluginShadowSize = SafeFlagsModule.createGetFFlag("FoundationPluginShadowSize")(),
 	FoundationRemoveDeprecatedSemanticTokens = SafeFlagsModule.createGetFFlag("FoundationRemoveDeprecatedSemanticTokens")(),
 	FoundationFixTabsFitGap = SafeFlagsModule.createGetFFlag("FoundationFixTabsFitGap")(),
-	FoundationSliderRebuild = V2,
+	FoundationSliderRebuild = v2,
 	FoundationAlertUseLink = SafeFlagsModule.createGetFFlag("FoundationAlertUseLink")(),
 	FoundationBadgeOverMediaAdaptive = SafeFlagsModule.createGetFFlag("FoundationBadgeOverMediaAdaptive")(),
 	FoundationBottomSheetInternalBackdrop = SafeFlagsModule.createGetFFlag("FoundationBottomSheetInternalBackdrop")(),
@@ -41,7 +44,7 @@ return {
 	FoundationSharedViewportBreakpoint = SafeFlagsModule.createGetFFlag("FoundationSharedViewportBreakpoint")(),
 	FoundationColorPickerSliderRebuild = SafeFlagsModule.createGetFFlag("FoundationColorPickerSliderRebuild")(),
 	FoundationPopoverClampOffscreenAnchor = SafeFlagsModule.createGetFFlag("FoundationPopoverClampOffscreenAnchor")(),
-	FoundationSliderSharedPieces = V2 and SafeFlagsModule.createGetFFlag("FoundationSliderSharedPieces")(),
+	FoundationSliderSharedPieces = v2 and SafeFlagsModule.createGetFFlag("FoundationSliderSharedPieces")(),
 	FoundationNumberInputBetterFormatting = SafeFlagsModule.createGetFFlag("FoundationNumberInputBetterFormatting")(),
 	FoundationPopoverPluginSettleRenders = SafeFlagsModule.createGetFFlag("FoundationPopoverPluginSettleRenders")(),
 	FoundationScrimLayerPixelSnap = SafeFlagsModule.createGetFFlag("FoundationScrimLayerPixelSnap")(),

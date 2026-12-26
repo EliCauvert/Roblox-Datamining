@@ -1,11 +1,14 @@
-﻿local AppPageShell = script:FindFirstAncestor("AppPageShell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local AppPageShell = script:FindFirstAncestor("AppPageShell")
 local Parent = AppPageShell.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(AppPageShell.PageTypes)
 local View = FoundationModule.View
 
-local function _(Ref, ZIndex)
+local function useHostZIndex(Ref, ZIndex)
 	-- upvalues: ReactModule (copy)
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: Ref (copy), ZIndex (copy)
@@ -37,8 +40,6 @@ local function _(Ref, ZIndex)
 							Object.ZIndex = ZIndex
 						end
 					end)
-					
-					return
 				end
 			end
 			
@@ -91,8 +92,6 @@ return ReactModule.memo(function(p1)
 							Object.ZIndex = ZIndex
 						end
 					end)
-					
-					return
 				end
 			end
 			
@@ -115,7 +114,7 @@ return ReactModule.memo(function(p1)
 		tag = "size-full-0 auto-y",
 		padding = ReactModule.useMemo(function()
 			-- upvalues: PaddingTop (copy)
-			return if PaddingTop == nil or PaddingTop <= 0 then nil else table.freeze({ top = UDim.new(0, PaddingTop) })
+			return if PaddingTop == nil or not (PaddingTop > 0) then nil else table.freeze({ top = UDim.new(0, PaddingTop) })
 		end, { PaddingTop }),
 		ref = UseRefResult
 	}, {

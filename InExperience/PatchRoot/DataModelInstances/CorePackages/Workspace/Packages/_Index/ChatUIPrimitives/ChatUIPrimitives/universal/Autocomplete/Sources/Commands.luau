@@ -1,24 +1,27 @@
-﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local SignalsModule = require(Parent.Signals)
 local _ = require(script.Parent.Parent.AutocompleteTypes)
 local Utf8RangeModule = require(script.Parent.Parent.utf8Range)
 
-local function _(p1): boolean
+local function isWordBoundary(p1): boolean
 	return p1 == " " or p1 == "\n"
 end
 
-local function matchCommandTrigger(Text, p1: number)
+local function matchCommandTrigger(Text, A: number)
 	-- upvalues: Utf8RangeModule (copy)
 	local Length = utf8.len(Text)
 	
-	if Length == nil or p1 < 2 or Length + 1 < p1 then
+	if Length == nil or A < 2 or Length + 1 < A then
 		return nil
 	end
-	local v1 = 1
+	local B = 1
 	
-	for i = p1 - 1, 1, -1 do
+	for i = A - 1, 1, -1 do
 		local CharAtResult = Utf8RangeModule.charAt(Text, i)
 		
 		if CharAtResult == nil then
@@ -26,35 +29,35 @@ local function matchCommandTrigger(Text, p1: number)
 		elseif CharAtResult ~= " " and CharAtResult ~= "\n" then
 			continue
 		else
-			v1 = i + 1
+			B = i + 1
 			break
 		end
 	end
-	if v1 == 1 and Utf8RangeModule.charAt(Text, 1) == "/" then
-		local SliceResult = Utf8RangeModule.slice(Text, 1, p1 - 1)
+	if B == 1 and Utf8RangeModule.charAt(Text, 1) == "/" then
+		local SliceResult = Utf8RangeModule.slice(Text, 1, A - 1)
 		
 		return if SliceResult == nil or SliceResult == "" then nil else {
 			replaceStart = 1,
 			query = SliceResult,
-			replaceFinish = p1 - 1
+			replaceFinish = A - 1
 		}
 	else
 		return nil
 	end
 end
 
-local function buildSortedAliases(GetCommandSets, p2)
-	local t = {}
+local function buildSortedAliases(GetCommandSets, p1)
+	local T = {}
 	local List = {}
 	
-	for _, getCommandSet in GetCommandSets do
-		for _, value in getCommandSet(p2) do
-			if value.autocompleteVisible ~= false then
-				for _, alias in value.aliases do
-					local Lowered = string.lower(alias)
+	for _, GetCommandSet in GetCommandSets do
+		for _, Value in GetCommandSet(p1) do
+			if Value.autocompleteVisible ~= false then
+				for _, Alias in Value.aliases do
+					local Lowered = string.lower(Alias)
 					
-					if not t[Lowered] then
-						t[Lowered] = true
+					if not T[Lowered] then
+						T[Lowered] = true
 						table.insert(List, Lowered)
 					end
 				end
@@ -69,20 +72,20 @@ end
 local function searchSortedAliases(IsNotIdMatch, Text: string)
 	local Lowered = string.lower(Text)
 	local CountLowered = #Lowered
-	local v2 = 1
-	local v3 = #IsNotIdMatch + 1
-	while v2 < v3 do
-		local v4 = (v2 + v3) // 2
+	local A = 1
+	local B = #IsNotIdMatch + 1
+	while A < B do
+		local C = (A + B) // 2
 		
-		if IsNotIdMatch[v4] < Lowered then
-			v2 = v4 + 1
+		if IsNotIdMatch[C] < Lowered then
+			A = C + 1
 		else
-			v3 = v4
+			B = C
 		end
 	end
 	local List = {}
 	
-	for i = v2, #IsNotIdMatch do
+	for i = A, #IsNotIdMatch do
 		local Text1: string = IsNotIdMatch[i]
 		
 		if string.sub(Text1, 1, CountLowered) ~= Lowered then break end
@@ -106,36 +109,34 @@ local function renderCommandEntry(Text, _)
 	})
 end
 
-return function(p3)
+return function(p2)
 	-- upvalues: searchSortedAliases (copy), SignalsModule (copy), buildSortedAliases (copy), matchCommandTrigger (copy), selectCommand (copy), renderCommandEntry (copy)
-	local t: boolean = type(p3.id) == "string" and p3.id ~= ""
-	assert(t, "AutocompleteSources.commands requires an id")
-	assert(type(p3.getCommandSets) == "table", "AutocompleteSources.commands requires getCommandSets")
-	local GetCommandSets = p3.getCommandSets
-	t = {}
+	local T: boolean = type(p2.id) == "string" and p2.id ~= ""
+	assert(T, "AutocompleteSources.commands requires an id")
+	assert(type(p2.getCommandSets) == "table", "AutocompleteSources.commands requires getCommandSets")
+	local GetCommandSets = p2.getCommandSets
+	T = {}
 	
 	return {
-		id = p3.id,
+		id = p2.id,
 		matchTrigger = matchCommandTrigger,
-		search = function(p4)
-			-- upvalues: searchSortedAliases (upval), t (ref)
-			return (searchSortedAliases(t, p4))
+		search = function(p3)
+			-- upvalues: searchSortedAliases (upval), T (ref)
+			return (searchSortedAliases(T, p3))
 		end,
 		select = selectCommand,
 		renderEntry = renderCommandEntry,
-		maxResults = p3.maxResults,
+		maxResults = p2.maxResults,
 		subscribe = function(Callback)
-			-- upvalues: SignalsModule (upval), t (ref), buildSortedAliases (upval), GetCommandSets (copy)
+			-- upvalues: SignalsModule (upval), T (ref), buildSortedAliases (upval), GetCommandSets (copy)
 			local Flag = false
 			local Flag1 = false
-			local Effect = SignalsModule.createEffect(function(p4)
-				-- upvalues: t (upval), buildSortedAliases (upval), GetCommandSets (upval), Flag (ref), Flag1 (ref), Callback (copy)
-				t = buildSortedAliases(GetCommandSets, p4)
+			local Effect = SignalsModule.createEffect(function(p3)
+				-- upvalues: T (upval), buildSortedAliases (upval), GetCommandSets (upval), Flag (ref), Flag1 (ref), Callback (copy)
+				T = buildSortedAliases(GetCommandSets, p3)
 				
 				if Flag or not Flag1 then
 					Flag1 = true
-					
-					return
 				else
 					Callback()
 				end

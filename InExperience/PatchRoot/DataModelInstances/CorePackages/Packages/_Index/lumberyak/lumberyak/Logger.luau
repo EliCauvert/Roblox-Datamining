@@ -1,41 +1,44 @@
-﻿local CryoModule = require(script.Parent.Parent.Cryo)
-local LoggerModule = {}
-LoggerModule.__index = LoggerModule
-LoggerModule.Levels = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local CryoModule = require(script.Parent.Parent.Cryo)
+local Module = {}
+Module.__index = Module
+Module.Levels = {
 	Error = "Error",
 	Warning = "Warning",
 	Info = "Info",
 	Debug = "Debug",
 	Trace = "Trace"
 }
-local list = {
-	LoggerModule.Levels.Error,
-	LoggerModule.Levels.Warning,
-	LoggerModule.Levels.Info,
-	LoggerModule.Levels.Debug,
-	LoggerModule.Levels.Trace
+local List = {
+	Module.Levels.Error,
+	Module.Levels.Warning,
+	Module.Levels.Info,
+	Module.Levels.Debug,
+	Module.Levels.Trace
 }
-local t = {}
+local T = {}
 
-for i, value in pairs(list) do
-	t[value] = i
+for i, Value in pairs(List) do
+	T[Value] = i
 end
-function LoggerModule.Levels.fromString(Text: string): string?
-	-- upvalues: list (copy)
+function Module.Levels.fromString(Text: string): string?
+	-- upvalues: List (copy)
 	if type(Text) ~= "string" then
 		return nil
 	end
-	for _, value in pairs(list) do
-		if string.lower(value) == string.lower(Text) then
-			return value
+	for _, Value in pairs(List) do
+		if string.lower(Value) == string.lower(Text) then
+			return Value
 		end
 	end
 	return nil
 end
 
-function LoggerModule.new(Parent, Name)
-	-- upvalues: LoggerModule (copy)
-	local config = {
+function Module.new(Parent, Name)
+	-- upvalues: Module (copy)
+	local Data = {
 		dirty = true,
 		name = Name,
 		sinks = {},
@@ -46,36 +49,36 @@ function LoggerModule.new(Parent, Name)
 		cache = { sinks = {}, context = {} }
 	}
 	
-	for i, _ in pairs(LoggerModule.Levels) do
+	for i, _ in pairs(Module.Levels) do
 		if Parent then
-			config.active[i] = Parent.active[i]
+			Data.active[i] = Parent.active[i]
 		else
-			config.active[i] = false
+			Data.active[i] = false
 		end
 	end
 	if Parent then
-		Parent.children[config] = true
+		Parent.children[Data] = true
 	end
-	setmetatable(config, LoggerModule)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
 local function setActive(MaxLevel, p1)
-	-- upvalues: t (copy), list (copy), setActive (copy)
-	local Entry = t[MaxLevel]
+	-- upvalues: T (copy), List (copy), setActive (copy)
+	local Entry = T[MaxLevel]
 	
 	if Entry then
 		for i = 1, Entry do
-			p1.active[list[i]] = true
+			p1.active[List[i]] = true
 		end
-		for i1, _ in pairs(p1.children) do
-			setActive(MaxLevel, i1)
+		for i, _ in pairs(p1.children) do
+			setActive(MaxLevel, i)
 		end
 	end
 end
 
-local function setDirty(p2)
+local function setDirty(p2) --[[ Line: 85 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: setDirty (copy)
 	p2.dirty = true
 	
@@ -104,8 +107,8 @@ local function updateCache(Parent)
 	Parent.dirty = false
 end
 
-function LoggerModule:setParent(Parent)
-	-- upvalues: updateCache (copy), t (copy), setActive (copy), list (copy), setDirty (copy)
+function Module:setParent(Parent)
+	-- upvalues: updateCache (copy), T (copy), setActive (copy), List (copy), setDirty (copy)
 	if self.parent then
 		self.parent.children[self] = nil
 	end
@@ -114,136 +117,114 @@ function LoggerModule:setParent(Parent)
 	self.parent.children[self] = true
 	local Largest = -1
 	
-	for _, sink in pairs(Parent.cache.sinks) do
-		if t[sink.maxLevel] then
-			Largest = math.max(Largest, t[sink.maxLevel])
+	for _, Sink in pairs(Parent.cache.sinks) do
+		if T[Sink.maxLevel] then
+			Largest = math.max(Largest, T[Sink.maxLevel])
 		end
 	end
 	if Largest > -1 then
-		setActive(list[Largest], self)
+		setActive(List[Largest], self)
 	end
-	self.dirty = true
-	
-	for i, _ in pairs(self.children) do
-		setDirty(i)
-	end
+	setDirty(self)
 end
 
-function LoggerModule:addSink(p3)
+function Module:addSink(p3)
 	-- upvalues: setActive (copy), setDirty (copy)
 	setActive(p3.maxLevel, self)
 	table.insert(self.sinks, p3)
-	self.dirty = true
-	
-	for i, _ in pairs(self.children) do
-		setDirty(i)
-	end
+	setDirty(self)
 end
 
-function LoggerModule:setContext(Context)
+function Module:setContext(Context)
 	-- upvalues: setDirty (copy)
 	self.context = Context
-	self.dirty = true
-	
-	for i, _ in pairs(self.children) do
-		setDirty(i)
-	end
+	setDirty(self)
 end
 
-local function log(Level, p4, Entry)
-	-- upvalues: updateCache (copy), t (copy)
-	if p4.dirty then
-		updateCache(p4)
+local function log(Level, p3, Entry)
+	-- upvalues: updateCache (copy), T (copy)
+	if p3.dirty then
+		updateCache(p3)
 	end
-	local config = { level = Level, rawMessage = Entry, loggerName = p4.name }
+	local Data = { level = Level, rawMessage = Entry, loggerName = p3.name }
 	
-	for i, value in pairs(p4.cache.context) do
-		if type(value) == "function" then
-			config[i] = value()
+	for i, Value in pairs(p3.cache.context) do
+		if type(Value) == "function" then
+			Data[i] = Value()
 		else
-			config[i] = value
+			Data[i] = Value
 		end
 	end
-	local LUMBERYAKINTERNALNoLogMessageGiven = if Entry.n == 0 then "LUMBERYAK INTERNAL: No log message given" else Entry[1]
+	local LumberyakInternalNoLogMessageGiven = if Entry.n == 0 then "LUMBERYAK INTERNAL: No log message given" else Entry[1]
 	
-	if config.prefix then
-		LUMBERYAKINTERNALNoLogMessageGiven = config.prefix .. LUMBERYAKINTERNALNoLogMessageGiven
+	if Data.prefix then
+		LumberyakInternalNoLogMessageGiven = Data.prefix .. LumberyakInternalNoLogMessageGiven
 	end
-	if LUMBERYAKINTERNALNoLogMessageGiven:find("{") then
-		local Count = 1
-		LUMBERYAKINTERNALNoLogMessageGiven = LUMBERYAKINTERNALNoLogMessageGiven:gsub("{(.-)}", function(p5)
-			-- upvalues: Count (ref), Entry (copy), config (copy)
-			if p5 == "" then
-				Count += 1
+	if LumberyakInternalNoLogMessageGiven:find("{") then
+		local Index = 1
+		LumberyakInternalNoLogMessageGiven = LumberyakInternalNoLogMessageGiven:gsub("{(.-)}", function(p4)
+			-- upvalues: Index (ref), Entry (copy), Data (copy)
+			if p4 == "" then
+				Index += 1
 				
-				return (tostring(Entry[Count]))
+				return (tostring(Entry[Index]))
 			else
-				local Entry1 = config[p5]
+				local Entry1 = Data[p4]
 				
 				return Entry1 and tostring(Entry1)
 			end
 		end)
 		
-		if Count < Entry.n then
-			LUMBERYAKINTERNALNoLogMessageGiven ..= "\nLUMBERYAK INTERNAL: Too many arguments given for format string"
-		elseif Entry.n < Count then
-			LUMBERYAKINTERNALNoLogMessageGiven ..= "\nLUMBERYAK INTERNAL: Too few arguments given for format string"
+		if Index < Entry.n then
+			LumberyakInternalNoLogMessageGiven ..= "\nLUMBERYAK INTERNAL: Too many arguments given for format string"
+		elseif Entry.n < Index then
+			LumberyakInternalNoLogMessageGiven ..= "\nLUMBERYAK INTERNAL: Too few arguments given for format string"
 		end
 	elseif Entry.n > 1 then
-		LUMBERYAKINTERNALNoLogMessageGiven ..= "\nLUMBERYAK INTERNAL: Too many arguments given for format string"
+		LumberyakInternalNoLogMessageGiven ..= "\nLUMBERYAK INTERNAL: Too many arguments given for format string"
 	end
-	local Entry1 = t[Level]
+	local Entry1 = T[Level]
 	
-	for _, sink in pairs(p4.cache.sinks) do
-		if t[sink.maxLevel] and Entry1 <= t[sink.maxLevel] then
-			sink:log(LUMBERYAKINTERNALNoLogMessageGiven, config)
+	for _, Sink in pairs(p3.cache.sinks) do
+		if T[Sink.maxLevel] and Entry1 <= T[Sink.maxLevel] then
+			Sink:log(LumberyakInternalNoLogMessageGiven, Data)
 		end
 	end
 end
 
-function LoggerModule:error(...)
-	-- upvalues: LoggerModule (copy), log (copy)
-	if self.active[LoggerModule.Levels.Error] then
-		log(LoggerModule.Levels.Error, self, table.pack(...))
-		
-		return
+function Module:error(...)
+	-- upvalues: Module (copy), log (copy)
+	if self.active[Module.Levels.Error] then
+		log(Module.Levels.Error, self, table.pack(...))
 	end
 end
 
-function LoggerModule:warning(...)
-	-- upvalues: LoggerModule (copy), log (copy)
-	if self.active[LoggerModule.Levels.Warning] then
-		log(LoggerModule.Levels.Warning, self, table.pack(...))
-		
-		return
+function Module:warning(...)
+	-- upvalues: Module (copy), log (copy)
+	if self.active[Module.Levels.Warning] then
+		log(Module.Levels.Warning, self, table.pack(...))
 	end
 end
 
-function LoggerModule:info(...)
-	-- upvalues: LoggerModule (copy), log (copy)
-	if self.active[LoggerModule.Levels.Info] then
-		log(LoggerModule.Levels.Info, self, table.pack(...))
-		
-		return
+function Module:info(...)
+	-- upvalues: Module (copy), log (copy)
+	if self.active[Module.Levels.Info] then
+		log(Module.Levels.Info, self, table.pack(...))
 	end
 end
 
-function LoggerModule:debug(...)
-	-- upvalues: LoggerModule (copy), log (copy)
-	if self.active[LoggerModule.Levels.Debug] then
-		log(LoggerModule.Levels.Debug, self, table.pack(...))
-		
-		return
+function Module:debug(...)
+	-- upvalues: Module (copy), log (copy)
+	if self.active[Module.Levels.Debug] then
+		log(Module.Levels.Debug, self, table.pack(...))
 	end
 end
 
-function LoggerModule:trace(...)
-	-- upvalues: LoggerModule (copy), log (copy)
-	if self.active[LoggerModule.Levels.Trace] then
-		log(LoggerModule.Levels.Trace, self, table.pack(...))
-		
-		return
+function Module:trace(...)
+	-- upvalues: Module (copy), log (copy)
+	if self.active[Module.Levels.Trace] then
+		log(Module.Levels.Trace, self, table.pack(...))
 	end
 end
 
-return LoggerModule
+return Module

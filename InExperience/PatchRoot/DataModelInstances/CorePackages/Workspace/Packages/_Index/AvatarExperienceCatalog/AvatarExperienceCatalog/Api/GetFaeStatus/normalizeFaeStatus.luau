@@ -1,4 +1,7 @@
-﻿return function(p1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+return function(p1)
 	if type(p1) ~= "table" then
 		return nil, `Type table required, got {type(p1)}.`
 	end
@@ -9,11 +12,11 @@
 	end
 	local Features1 = {}
 	
-	for _, feature in Features do
-		if type(feature) == "table" and type(feature.featureName) == "string" and type(feature.access) == "string" then
+	for _, Feature in Features do
+		if type(Feature) == "table" and type(Feature.featureName) == "string" and type(Feature.access) == "string" then
 			table.insert(Features1, {
-				featureName = feature.featureName,
-				access = feature.access
+				featureName = Feature.featureName,
+				access = Feature.access
 			})
 		end
 	end

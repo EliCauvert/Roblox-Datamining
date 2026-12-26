@@ -1,4 +1,7 @@
-﻿local _ = require(script:FindFirstAncestor("ProgressLoading").Parent.DataHydration.ExperienceGuidelines)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local _ = require(script:FindFirstAncestor("ProgressLoading").Parent.DataHydration.ExperienceGuidelines)
 local _ = require(script.Parent.RatingBadgeView)
 
 local function toIcon(MinimizedIconVariant)
@@ -10,9 +13,9 @@ end
 
 local function appendStrings(List, InteractiveElementsStrings)
 	if type(InteractiveElementsStrings) ~= "table" then return end
-	for _, interactiveElementsString in InteractiveElementsStrings do
-		if type(interactiveElementsString) == "string" and interactiveElementsString ~= "" then
-			table.insert(List, interactiveElementsString)
+	for _, InteractiveElementsString in InteractiveElementsStrings do
+		if type(InteractiveElementsString) == "string" and InteractiveElementsString ~= "" then
+			table.insert(List, InteractiveElementsString)
 		end
 	end
 end

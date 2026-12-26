@@ -1,4 +1,7 @@
-﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local RobloxSubscriptionStoreModule = require(RobloxSubscriptionPurchaseApp.Store.RobloxSubscriptionStore)
 local _ = require(RobloxSubscriptionPurchaseApp.Models.GetRobloxSubscriptionProductsModel)
@@ -13,8 +16,9 @@ local LogRobloxSubscriptionUpsellCounterModule = require(RobloxSubscriptionPurch
 local RobloxSubscriptionUpsellTelemetryModule = require(RobloxSubscriptionPurchaseApp.Events.RobloxSubscriptionUpsellTelemetry)
 local LogSubscriptionPurchaseFlowEventModule = require(RobloxSubscriptionPurchaseApp.Utils.logSubscriptionPurchaseFlowEvent)
 local FFlagEnableSubscriptionPurchaseFlowEventIngestModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagEnableSubscriptionPurchaseFlowEventIngest)
+local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
 local FFlagEnableBuyRobuxSdui = require(Parent.SharedFlags).FFlagEnableBuyRobuxSdui
-local GetAppFeaturePoliciesFunction = require(Parent.UniversalAppPolicy).getAppFeaturePolicies
+local GetAppFeaturePoliciesFunction = UniversalAppPolicyModule.getAppFeaturePolicies
 local _ = require(RobloxSubscriptionPurchaseApp.Enums.RobloxSubscriptionFlowCompleteReason)
 local ConstantsModule = require(RobloxSubscriptionPurchaseApp.Constants)
 
@@ -57,9 +61,10 @@ return function(p1)
 		GetResult.setEntryContext(EntryContext)
 	end
 	LogRobloxSubscriptionUpsellCounterModule(RobloxSubscriptionUpsellTelemetryModule.RobloxSubscriptionUpsellModalInitiatedCounter)
+	local DisableBlackbirdEntrypoints = GetAppFeaturePoliciesFunction().getDisableBlackbirdEntrypoints()
 	local RenderResult = RobloxSubscriptionHeadlessOverlayControllerModule.render()
 	
-	if GetAppFeaturePoliciesFunction().getDisableBlackbirdEntrypoints() then
+	if DisableBlackbirdEntrypoints then
 		TransitionToErrorModule(ErrorReasonModule.UnsupportedPlatform, "startRobloxSubscriptionPurchaseFromUpsell")
 		
 		return RenderResult

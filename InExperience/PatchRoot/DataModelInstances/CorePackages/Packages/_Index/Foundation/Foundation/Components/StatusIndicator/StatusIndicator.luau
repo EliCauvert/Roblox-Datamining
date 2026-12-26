@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -15,8 +18,8 @@ local StatusIndicatorSizeModule = require(Foundation.Enums.StatusIndicatorSize)
 local StatusIndicatorVariantModule = require(Foundation.Enums.StatusIndicatorVariant)
 local StatusIndicatorShapeModule = require(Foundation.Enums.StatusIndicatorShape)
 local ValidNumericVariantsModule = require(script.Parent.ValidNumericVariants)
-local config = {
-	max = 1e999,
+local Data = {
+	max = math.huge,
 	testId = "--foundation-status-indicator",
 	variant = StatusIndicatorVariantModule.Standard,
 	shape = StatusIndicatorShapeModule.Circle,
@@ -24,8 +27,8 @@ local config = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), StatusIndicatorShapeModule (copy), DevAssertModule (copy), ValidNumericVariantsModule (copy), DashModule (copy), UseTokensModule (copy), UseStatusIndicatorVariantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), TextModule (copy), ReactIsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), StatusIndicatorShapeModule (copy), DevAssertModule (copy), ValidNumericVariantsModule (copy), DashModule (copy), UseTokensModule (copy), UseStatusIndicatorVariantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), TextModule (copy), ReactIsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local Circle = if WithDefaultsModuleResult.value then StatusIndicatorShapeModule.Circle else WithDefaultsModuleResult.shape
 	
 	if WithDefaultsModuleResult.value ~= nil then

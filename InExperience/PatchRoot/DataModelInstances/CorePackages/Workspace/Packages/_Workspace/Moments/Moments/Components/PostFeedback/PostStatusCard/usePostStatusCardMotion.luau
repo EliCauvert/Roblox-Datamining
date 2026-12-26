@@ -1,15 +1,19 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
-local UsePreferencesFunction = require(Parent.Foundation).Hooks.usePreferences
-local config = { dampingRatio = 1, frequency = 3 }
+local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
+local Config = { dampingRatio = 1, frequency = 3 }
 
 return function(p1)
-	-- upvalues: UsePreferencesFunction (copy), ReactModule (copy), ReactOtterModule (copy), config (copy)
+	-- upvalues: UsePreferencesFunction (copy), ReactModule (copy), ReactOtterModule (copy), Config (copy)
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
 	local UseRefResult = ReactModule.useRef(nil)
 	
-	local function finishHiding()
+	local function finishHiding() --[[ Line: 34 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: UseRefResult (copy)
 		local CurrentFunction: () -> () = UseRefResult.current
 		UseRefResult.current = nil
@@ -19,25 +23,15 @@ return function(p1)
 		end
 	end
 	
-	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0, (ReactModule.useCallback(function(p2: number)
-		-- upvalues: UseRefResult (copy)
-		if p2 <= 0 then
-			local CurrentFunction: () -> () = UseRefResult.current
-			UseRefResult.current = nil
-			
-			if CurrentFunction ~= nil then
-				CurrentFunction()
-			end
+	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0, (ReactModule.useCallback(function(A: number)
+		-- upvalues: UseRefResult (copy), finishHiding (copy)
+		if A <= 0 then
+			finishHiding()
 		end
 	end, {})))
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), p1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), ReducedMotion (copy), config (upval)
-		local CurrentFunction: () -> () = UseRefResult.current
-		UseRefResult.current = nil
-		
-		if CurrentFunction ~= nil then
-			CurrentFunction()
-		end
+		-- upvalues: UseRefResult (copy), p1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), ReducedMotion (copy), Config (upval), finishHiding (copy)
+		finishHiding()
 		if p1 == nil then
 			UseAnimatedBindingResult2(ReactOtterModule.instant(0))
 			
@@ -45,10 +39,8 @@ return function(p1)
 		end
 		if ReducedMotion then
 			UseAnimatedBindingResult2(ReactOtterModule.instant(1))
-			
-			return
 		else
-			UseAnimatedBindingResult2(ReactOtterModule.spring(1, config))
+			UseAnimatedBindingResult2(ReactOtterModule.spring(1, Config))
 		end
 	end, { p1, ReducedMotion })
 	ReactModule.useEffect(function()
@@ -59,14 +51,12 @@ return function(p1)
 	return {
 		shown = UseAnimatedBindingResult,
 		hide = ReactModule.useCallback(function(Callback: () -> ())
-			-- upvalues: ReducedMotion (copy), UseRefResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval)
+			-- upvalues: ReducedMotion (copy), UseRefResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config (upval)
 			if ReducedMotion then
 				Callback()
-				
-				return
 			else
 				UseRefResult.current = Callback
-				UseAnimatedBindingResult2(ReactOtterModule.spring(0, config))
+				UseAnimatedBindingResult2(ReactOtterModule.spring(0, Config))
 			end
 		end, { ReducedMotion, UseAnimatedBindingResult2 })
 	}

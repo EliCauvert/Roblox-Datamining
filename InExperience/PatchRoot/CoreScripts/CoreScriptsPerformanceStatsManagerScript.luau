@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local Players = game:GetService("Players")
 local GameSettings = UserSettings().GameSettings
 local CoreGui = game:GetService("CoreGui")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
@@ -20,8 +23,8 @@ if not v1 then
 	Singleton = StatsAggregatorManagerModule.getSingleton()
 	NewResult = StatsViewerModule.new()
 	
-	for _, allStatType in ipairs(StatsUtilsModule.AllStatTypes) do
-		NewResults[allStatType] = StatsButtonModule.new(allStatType)
+	for _, AllStatType in ipairs(StatsUtilsModule.AllStatTypes) do
+		NewResults[AllStatType] = StatsButtonModule.new(AllStatType)
 	end
 end
 function ShowMasterFrame()
@@ -49,8 +52,8 @@ end
 
 function ConfigureStatButtonsInMasterFrame()
 	-- upvalues: StatsUtilsModule (copy)
-	for i, allStatType in ipairs(StatsUtilsModule.AllStatTypes) do
-		AddButton(allStatType, i)
+	for i, AllStatType in ipairs(StatsUtilsModule.AllStatTypes) do
+		AddButton(AllStatType, i)
 	end
 end
 
@@ -63,8 +66,8 @@ end
 
 function UpdateButtonSelectedStates()
 	-- upvalues: StatsUtilsModule (copy), NewResults (ref), Label (ref)
-	for _, allStatType in ipairs(StatsUtilsModule.AllStatTypes) do
-		NewResults[allStatType]:SetIsSelected(allStatType == Label)
+	for _, AllStatType in ipairs(StatsUtilsModule.AllStatTypes) do
+		NewResults[AllStatType]:SetIsSelected(AllStatType == Label)
 	end
 end
 
@@ -88,8 +91,6 @@ function UpdateViewerVisibility()
 	elseif NewResult:GetIsVisible() then
 		NewResult:SetVisible(false)
 		NewResult:SetStatsAggregator(nil)
-		
-		return
 	end
 end
 
@@ -118,8 +119,8 @@ if v1 then
 		PerformanceStats.Name = "PerformanceStats"
 		NewResults = {}
 		
-		for _, allStatType in StatsUtilsModule.AllStatTypes do
-			NewResults[allStatType] = StatsButtonModule.new(allStatType)
+		for _, AllStatType in StatsUtilsModule.AllStatTypes do
+			NewResults[AllStatType] = StatsButtonModule.new(AllStatType)
 		end
 		NewResult = StatsViewerModule.new()
 		Label = nil
@@ -136,8 +137,8 @@ if v1 then
 		if NewResult then
 			NewResult:OnPerformanceStatsShouldBeVisibleChanged()
 		end
-		for _, allStatType in ipairs(StatsUtilsModule.AllStatTypes) do
-			local NewResult1 = NewResults[allStatType]
+		for _, AllStatType in ipairs(StatsUtilsModule.AllStatTypes) do
+			local NewResult1 = NewResults[AllStatType]
 			
 			if NewResult1 then
 				NewResult1:OnPerformanceStatsShouldBeVisibleChanged()
@@ -191,8 +192,8 @@ else
 		end
 		NewResult:OnPerformanceStatsShouldBeVisibleChanged()
 		
-		for _, allStatType in ipairs(StatsUtilsModule.AllStatTypes) do
-			NewResults[allStatType]:OnPerformanceStatsShouldBeVisibleChanged()
+		for _, AllStatType in ipairs(StatsUtilsModule.AllStatTypes) do
+			NewResults[AllStatType]:OnPerformanceStatsShouldBeVisibleChanged()
 		end
 		RbxAnalyticsService:TrackEvent("Game", if PerformanceStatsShouldBeVisibleResult then "Show PerfStats" else "Hide PerfStats", "", 0)
 		

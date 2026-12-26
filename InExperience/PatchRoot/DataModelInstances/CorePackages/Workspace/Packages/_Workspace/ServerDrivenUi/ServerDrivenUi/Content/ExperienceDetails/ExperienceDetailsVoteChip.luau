@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local Players = game:GetService("Players")
 local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -22,12 +25,12 @@ local UseOptimisticUpdateStatusModule = require(script.Parent.Hooks.useOptimisti
 local GetFFlagEdpPlayerFeedbackEnabledFunction = SharedFlagsModule.GetFFlagEdpPlayerFeedbackEnabled
 local FFlagLuaAppAddUniverseIdToEngagementEvents = SharedFlagsModule.FFlagLuaAppAddUniverseIdToEngagementEvents
 
-local function _(Enabled): string
+local function convertBooleanToVoteForAnalytics(Enabled): string --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
 	return if Enabled == true then "UpVoted" elseif Enabled == false then "DownVoted" else "NotVoted"
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseDispatchFunction (copy), SignalsReactModule (copy), Game1 (copy), ReactModule (copy), SetCurrentToastMessageFunction (copy), ToastType (copy), GetFFlagEdpPlayerFeedbackEnabledFunction (copy), UseOptimisticUpdateStatusModule (copy), Players (copy), GameVoteFunction (copy), FFlagLuaAppAddUniverseIdToEngagementEvents (copy), VotesUtils (copy), IconVariant (copy), UseAppPolicyFunction (copy), SduiDualActionChip (copy), FoundationModule (copy)
+	-- upvalues: UseDispatchFunction (copy), SignalsReactModule (copy), Game1 (copy), ReactModule (copy), SetCurrentToastMessageFunction (copy), ToastType (copy), GetFFlagEdpPlayerFeedbackEnabledFunction (copy), UseOptimisticUpdateStatusModule (copy), Players (copy), GameVoteFunction (copy), FFlagLuaAppAddUniverseIdToEngagementEvents (copy), VotesUtils (copy), IconVariant (copy), UseAppPolicyFunction (copy), SduiDualActionChip (copy), FoundationModule (copy), convertBooleanToVoteForAnalytics (copy)
 	local LayoutOrder = p1.layoutOrder
 	local UniverseId = p1.universeId
 	local UseDispatchResult = UseDispatchFunction()
@@ -56,8 +59,6 @@ return ReactModule.memo(function(p1)
 				toastType = ToastType.NetworkingError,
 				toastMessage = ToastMessage
 			}))
-			
-			return
 		elseif p2.type == "success" then
 			local UserVote = p2.userVote
 			
@@ -67,7 +68,7 @@ return ReactModule.memo(function(p1)
 		end
 	end, { RootPlaceId, UseDispatchResult })))
 	local UseResult = ReactModule.useCallback(function(UserVote)
-		-- upvalues: UseSignalStateResult1 (copy), RootPlaceId (copy), Players (upval), GameVoteFunction (upval), FFlagLuaAppAddUniverseIdToEngagementEvents (upval), UniverseId (copy), GetFFlagEdpPlayerFeedbackEnabledFunction (upval), Game1 (upval), UseOptimisticUpdateStatusModuleResult (copy)
+		-- upvalues: UseSignalStateResult1 (copy), RootPlaceId (copy), Players (upval), GameVoteFunction (upval), FFlagLuaAppAddUniverseIdToEngagementEvents (upval), UniverseId (copy), GetFFlagEdpPlayerFeedbackEnabledFunction (upval), Game1 (upval), UseOptimisticUpdateStatusModuleResult (copy), convertBooleanToVoteForAnalytics (upval)
 		local UserVote1 = UseSignalStateResult1 and UseSignalStateResult1.userVote
 		local UserVote2 = if UserVote1 == UserVote then nil else UserVote
 		
@@ -75,8 +76,8 @@ return ReactModule.memo(function(p1)
 			GameVoteFunction({
 				uid = tostring(Players.LocalPlayer and Players.LocalPlayer.UserId),
 				placeId = RootPlaceId,
-				vote = if UserVote2 == true then "UpVoted" elseif UserVote2 == false then "DownVoted" else "NotVoted",
-				prevVote = if UserVote1 == true then "UpVoted" elseif UserVote1 == false then "DownVoted" else "NotVoted",
+				vote = convertBooleanToVoteForAnalytics(UserVote2),
+				prevVote = convertBooleanToVoteForAnalytics(UserVote1),
 				targetId = if FFlagLuaAppAddUniverseIdToEngagementEvents then UniverseId else nil
 			}, "ExperienceDetailsVoteChip")
 		end
@@ -112,16 +113,20 @@ return ReactModule.memo(function(p1)
 		return if UseSignalStateResult1 and UseSignalStateResult1.userVote == false then IconVariant.Filled else IconVariant.Regular
 	end, { UseSignalStateResult1 })
 	
-	return if UseAppPolicyFunction(function(p2)
+	if UseAppPolicyFunction(function(p2)
 		return p2.getGamePlaysAndRatings()
-	end) then ReactModule.createElement(SduiDualActionChip, {
-		text = UseMemoResult,
-		leadingIconName = FoundationModule.Enums.IconName.ThumbUp,
-		leadingIconVariant = UseMemoResult1,
-		leadingOnActivated = UseResult1,
-		trailingIconName = FoundationModule.Enums.IconName.ThumbDown,
-		trailingIconVariant = UseMemoResult2,
-		trailingOnActivated = UseResult2,
-		layoutOrder = LayoutOrder
-	}) else nil
+	end) then
+		return ReactModule.createElement(SduiDualActionChip, {
+			text = UseMemoResult,
+			leadingIconName = FoundationModule.Enums.IconName.ThumbUp,
+			leadingIconVariant = UseMemoResult1,
+			leadingOnActivated = UseResult1,
+			trailingIconName = FoundationModule.Enums.IconName.ThumbDown,
+			trailingIconVariant = UseMemoResult2,
+			trailingOnActivated = UseResult2,
+			layoutOrder = LayoutOrder
+		})
+	else
+		return nil
+	end
 end)

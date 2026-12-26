@@ -1,7 +1,11 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
+local Parent = AppChat.Parent
 local NewResult = require(AppChat.Logger):new(script.Name)
 local GetDeepValue2Module = require(AppChat.Utils.getDeepValue2)
-local AppChatNetworkingModule = require(AppChat.Parent.AppChatNetworking)
+local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local _ = require(AppChat.Models.ConversationChannels)
 local GetOtherParticipantsModule = require(AppChat.Conversations.getOtherParticipants)
 local SeedConversationTopModalFromRequestModule = require(AppChat.Sdui.seedConversationTopModalFromRequest)
@@ -50,8 +54,6 @@ return function(p1, IsInExperience)
 				-- upvalues: NewResult (upval)
 				NewResult:warning(`refreshConversationUnfilteredThreadsDetails: Error in GetModalSequence -> conversationOverlay request. Error: {tostring(Err)}`)
 			end)
-			
-			return
 		else
 			NewResult:warning(`refreshConversationUnfilteredThreadsDetails: Conversation {p1} has invalid source {DeepValue2Module.source}`)
 		end

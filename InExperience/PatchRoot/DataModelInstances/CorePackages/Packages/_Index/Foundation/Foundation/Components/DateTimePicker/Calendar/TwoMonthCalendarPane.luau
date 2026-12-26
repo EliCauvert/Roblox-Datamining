@@ -1,10 +1,13 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local DateTimeUtilitiesModule = require(script.Parent.Parent.DateTimeUtilities)
 local RangeCalendarDayCellModule = require(script.Parent.RangeCalendarDayCell)
 local TextModule = require(Foundation.Components.Text)
 local ViewModule = require(Foundation.Components.View)
-local DAYSPERWEEK = require(script.Parent.Parent.Utilities.DateTimeCalendarConstants).DAYS_PER_WEEK
+local DaysPerWeek = require(script.Parent.Parent.Utilities.DateTimeCalendarConstants).DAYS_PER_WEEK
 local BuildTwoMonthPaneCellConfigsFunction = require(script.Parent.Parent.Utilities.DateTimeCalendarDayConfigUtilities).buildTwoMonthPaneCellConfigs
 
 local function EmptyCell(Frame)
@@ -16,7 +19,7 @@ local function EmptyCell(Frame)
 end
 
 return function(Frame: Frame)
-	-- upvalues: ReactModule (copy), BuildTwoMonthPaneCellConfigsFunction (copy), DAYSPERWEEK (copy), DateTimeUtilitiesModule (copy), TextModule (copy), EmptyCell (copy), RangeCalendarDayCellModule (copy), ViewModule (copy)
+	-- upvalues: ReactModule (copy), BuildTwoMonthPaneCellConfigsFunction (copy), DaysPerWeek (copy), DateTimeUtilitiesModule (copy), TextModule (copy), EmptyCell (copy), RangeCalendarDayCellModule (copy), ViewModule (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: BuildTwoMonthPaneCellConfigsFunction (upval), Frame (copy)
 		return BuildTwoMonthPaneCellConfigsFunction(Frame.month, Frame.year)
@@ -27,7 +30,7 @@ return function(Frame: Frame)
 			CellPadding = UDim2.fromOffset(0, 0),
 			CellSize = UDim2.fromOffset(Frame.cellSize, Frame.cellSize),
 			FillDirection = Enum.FillDirection.Horizontal,
-			FillDirectionMaxCells = DAYSPERWEEK,
+			FillDirectionMaxCells = DaysPerWeek,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			VerticalAlignment = Enum.VerticalAlignment.Center
@@ -35,12 +38,12 @@ return function(Frame: Frame)
 	}
 	local LayoutOrder = 1
 	
-	for _, weekday in DateTimeUtilitiesModule.weekdays do
+	for _, Weekday in DateTimeUtilitiesModule.weekdays do
 		table.insert(Elements, ReactModule.createElement(TextModule, {
 			tag = "text-body-small text-align-x-center text-align-y-center",
-			key = `weekday-{weekday}`,
+			key = `weekday-{Weekday}`,
 			LayoutOrder = LayoutOrder,
-			Text = weekday
+			Text = Weekday
 		}))
 		LayoutOrder += 1
 	end

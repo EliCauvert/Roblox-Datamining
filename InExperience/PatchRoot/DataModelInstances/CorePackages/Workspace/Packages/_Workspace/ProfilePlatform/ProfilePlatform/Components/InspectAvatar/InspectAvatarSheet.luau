@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.9ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -71,14 +74,14 @@ return function(p1)
 	})
 	local Elements = {}
 	
-	for Index, displayItem in p1.displayItems do
-		local Id = displayItem.id
+	for Index, DisplayItem in p1.displayItems do
+		local Id = DisplayItem.id
 		Elements[`item_{Id}`] = ReactModule.createElement(CatalogItemRowCardContainerModule, {
 			rowHeight = 72,
-			asset = displayItem,
+			asset = DisplayItem,
 			index = Index,
 			isChecked = p1.selectedItems[Id] == true,
-			isPurchasable = IsItemPurchasableFunction(displayItem),
+			isPurchasable = IsItemPurchasableFunction(DisplayItem),
 			localizedStrings = UseMemoResult,
 			priceStatusLocalized = UseLocalizationResult1,
 			onToggleItem = p1.onToggleItem,
@@ -93,7 +96,7 @@ return function(p1)
 			p1.onClose()
 		end)
 	end, { p1.onClose }) else nil
-	local config = {
+	local Data = {
 		Scrim = ReactModule.createElement("TextButton", {
 			Size = UDim2.new(1, -p1.cardWidth, 1, 0),
 			BackgroundTransparency = 1,
@@ -105,11 +108,11 @@ return function(p1)
 		})
 	}
 	local CreateElementFunction2 = ReactModule.createElement
-	local config1 = {
+	local Data1 = {
 		tag = "col position-top-right anchor-top-right margin-bottom-small padding-x-xlarge bg-surface-0",
 		Size = UDim2.new(0, p1.cardWidth, 1, 0)
 	}
-	local config2 = {
+	local Data2 = {
 		StatusBarSpacer = if p1.topOffset > 0 then ReactModule.createElement(View, {
 			tag = "bg-surface-0",
 			LayoutOrder = 0,
@@ -187,11 +190,11 @@ return function(p1)
 		})
 	}
 	local CreateElementFunction6 = ReactModule.createElement
-	local config3 = { tag = "fill size-full-0", LayoutOrder = 3 }
-	local t = {}
+	local Config = { tag = "fill size-full-0", LayoutOrder = 3 }
+	local T = {}
 	local CreateElementFunction5 = ReactModule.createElement
-	local v1 = "ScrollingFrame"
-	local config4 = {
+	local Str = "ScrollingFrame"
+	local Properties = {
 		ScrollBarThickness = 0,
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
@@ -199,7 +202,7 @@ return function(p1)
 		AutomaticCanvasSize = Enum.AutomaticSize.Y,
 		CanvasSize = UDim2.new(0, 0, 0, 0)
 	}
-	local config5 = {
+	local Data3 = {
 		ItemList = if p1.isLoading then nil else ReactModule.createElement(View, {
 			tag = "col gap-large size-full-0 auto-y padding-bottom-large padding-top-medium"
 		}, Elements)
@@ -208,21 +211,21 @@ return function(p1)
 	
 	if p1.isLoading then
 		local CreateElementFunction4 = ReactModule.createElement
-		local config6 = { tag = "col size-full-0 auto-y" }
+		local Config1 = { tag = "col size-full-0 auto-y" }
 		local Elements1 = {}
 		
 		for i = 1, 4 do
 			Elements1[`Shimmer{i}`] = ReactModule.createElement(Skeleton, { Size = UDim2.new(1, 0, 0, 72), LayoutOrder = i })
 		end
-		LoadingShimmer = CreateElementFunction4(View, config6, Elements1)
+		LoadingShimmer = CreateElementFunction4(View, Config1, Elements1)
 	else
 		LoadingShimmer = nil
 	end
-	config5.LoadingShimmer = LoadingShimmer
-	t.ScrollContent = CreateElementFunction5(v1, config4, config5)
-	config2.ScrollWrapper = CreateElementFunction6(View, config3, t)
-	config2.FooterDivider = ReactModule.createElement(Divider, { LayoutOrder = 4, Size = UDim2.new(1, 0, 0, 1) })
-	config2.Footer = ReactModule.createElement(View, { tag = "size-full-2500 bg-surface-0", LayoutOrder = 5 }, {
+	Data3.LoadingShimmer = LoadingShimmer
+	T.ScrollContent = CreateElementFunction5(Str, Properties, Data3)
+	Data2.ScrollWrapper = CreateElementFunction6(View, Config, T)
+	Data2.FooterDivider = ReactModule.createElement(Divider, { LayoutOrder = 4, Size = UDim2.new(1, 0, 0, 1) })
+	Data2.Footer = ReactModule.createElement(View, { tag = "size-full-2500 bg-surface-0", LayoutOrder = 5 }, {
 		ActionBar = ReactModule.createElement(BuyActionBar, {
 			priceLabel = {
 				leftLabel = UseLocalizationResult.buyHeader,
@@ -236,11 +239,11 @@ return function(p1)
 			}
 		})
 	})
-	config.Sheet = CreateElementFunction2(View, config1, config2)
+	Data.Sheet = CreateElementFunction2(View, Data1, Data2)
 	local SlideIn = p1.slideIn
 	
 	if FFlagProfileInspectAvatarSlideIn and SlideIn and OnBuyItem then
-		local config7 = {
+		local Data4 = {
 			Title = ReactModule.createElement(Text, {
 				tag = "size-full-0 auto-y padding-y-small text-heading-small text-align-x-left",
 				LayoutOrder = 2,
@@ -248,10 +251,10 @@ return function(p1)
 			})
 		}
 		local CreateElementFunction3 = ReactModule.createElement
-		local config71 = { tag = "fill size-full-0", LayoutOrder = 3 }
-		local t1 = {}
+		local Config2 = { tag = "fill size-full-0", LayoutOrder = 3 }
+		local T1 = {}
 		local CreateElementFunction = ReactModule.createElement
-		local config8 = {
+		local Data5 = {
 			tag = "size-full",
 			scroll = {
 				AutomaticCanvasSize = Enum.AutomaticSize.Y,
@@ -260,7 +263,7 @@ return function(p1)
 				scrollBarVisibility = ScrollBarVisibility.None
 			}
 		}
-		local config9 = {
+		local Data6 = {
 			ItemList = if p1.isLoading then nil else ReactModule.createElement(View, {
 				tag = "col gap-large size-full-0 auto-y padding-bottom-large padding-top-medium"
 			}, Elements)
@@ -269,21 +272,21 @@ return function(p1)
 		
 		if p1.isLoading then
 			local CreateElementFunction1 = ReactModule.createElement
-			local config10 = { tag = "col size-full-0 auto-y" }
+			local Config21 = { tag = "col size-full-0 auto-y" }
 			local Elements2 = {}
 			
-			for i1 = 1, 4 do
-				Elements2[`Shimmer{i1}`] = ReactModule.createElement(Skeleton, { Size = UDim2.new(1, 0, 0, 72), LayoutOrder = i1 })
+			for i = 1, 4 do
+				Elements2[`Shimmer{i}`] = ReactModule.createElement(Skeleton, { Size = UDim2.new(1, 0, 0, 72), LayoutOrder = i })
 			end
-			LoadingShimmer1 = CreateElementFunction1(View, config10, Elements2)
+			LoadingShimmer1 = CreateElementFunction1(View, Config21, Elements2)
 		else
 			LoadingShimmer1 = nil
 		end
-		config9.LoadingShimmer = LoadingShimmer1
-		t1.ScrollContent = CreateElementFunction(ScrollView, config8, config9)
-		config7.ScrollWrapper = CreateElementFunction3(View, config71, t1)
-		config7.FooterDivider = ReactModule.createElement(Divider, { LayoutOrder = 4, Size = UDim2.new(1, 0, 0, 1) })
-		config7.Footer = ReactModule.createElement(View, { tag = "size-full-2500 bg-surface-0", LayoutOrder = 5 }, {
+		Data6.LoadingShimmer = LoadingShimmer1
+		T1.ScrollContent = CreateElementFunction(ScrollView, Data5, Data6)
+		Data4.ScrollWrapper = CreateElementFunction3(View, Config2, T1)
+		Data4.FooterDivider = ReactModule.createElement(Divider, { LayoutOrder = 4, Size = UDim2.new(1, 0, 0, 1) })
+		Data4.Footer = ReactModule.createElement(View, { tag = "size-full-2500 bg-surface-0", LayoutOrder = 5 }, {
 			ActionBar = ReactModule.createElement(BuyActionBar, {
 				priceLabel = {
 					leftLabel = UseLocalizationResult.buyHeader,
@@ -297,8 +300,8 @@ return function(p1)
 				}
 			})
 		})
-		config = {
-			Scrim = config.Scrim,
+		Data = {
+			Scrim = Data.Scrim,
 			SlideInRoot = ReactModule.createElement(View, { tag = "size-full", ZIndex = 2, ref = SlideIn.rootRef }, {
 				Hero = ReactModule.createElement(View, {
 					ZIndex = 1,
@@ -355,16 +358,20 @@ return function(p1)
 							Size = UDim2.fromOffset(36, 4)
 						})
 					})
-				}, config7))
+				}, Data4))
 			})
 		}
 	end
-	return if FFlagSocialEnableProfileInspectAndBuyConsoleFocusNav then ReactModule.createElement(AppFocusRoot, {
-		isAutoFocusRoot = true,
-		isIsolated = true,
-		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-		customEventHandlers = {
-			[FocusNavigationEventNameEnum.NavigateBack] = { handler = UseMemoResult1 }
-		}
-	}, config) else ReactModule.createElement(View, { Size = UDim2.fromScale(1, 1) }, config)
+	if FFlagSocialEnableProfileInspectAndBuyConsoleFocusNav then
+		return ReactModule.createElement(AppFocusRoot, {
+			isAutoFocusRoot = true,
+			isIsolated = true,
+			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
+			customEventHandlers = {
+				[FocusNavigationEventNameEnum.NavigateBack] = { handler = UseMemoResult1 }
+			}
+		}, Data)
+	else
+		return ReactModule.createElement(View, { Size = UDim2.fromScale(1, 1) }, Data)
+	end
 end

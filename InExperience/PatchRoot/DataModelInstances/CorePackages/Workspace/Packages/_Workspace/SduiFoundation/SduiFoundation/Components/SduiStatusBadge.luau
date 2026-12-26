@@ -1,6 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("SduiFoundation").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Parent = script:FindFirstAncestor("SduiFoundation").Parent
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local StatusBadge = require(Parent.Foundation).StatusBadge
+local StatusBadge = FoundationModule.StatusBadge
 
 return ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), StatusBadge (copy)

@@ -1,10 +1,14 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local LoggersModule = require(Parent.Loggers)
+local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local RobloxAppToastsRoduxModule = require(Parent.RobloxAppToastsRodux)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local UserSignalsModule = require(Parent.UserSignals)
-local Default = require(Parent.LoggingProtocol).default
+local Default = LoggingProtocolModule.default
 local PostSendUserSignalFunction = UserSignalsModule.PostSendUserSignal
 local SetNetworkingErrorToastFunction = RobloxAppToastsRoduxModule.Thunks.SetNetworkingErrorToast
 local UserSignalTypes = UserSignalsModule.UserSignalTypes

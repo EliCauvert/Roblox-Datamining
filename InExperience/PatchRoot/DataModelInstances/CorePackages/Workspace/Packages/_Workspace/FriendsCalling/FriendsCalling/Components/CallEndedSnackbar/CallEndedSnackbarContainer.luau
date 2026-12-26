@@ -1,4 +1,7 @@
-﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
 local Parent = FriendsCalling.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -24,13 +27,17 @@ return function(p1)
 		end
 	end, { CallEndedMessageModule, FriendsCallingStoreModule })
 	
-	return if CallEndedMessageModule == nil or CallEndedReason == nil then nil else ReactModule.createElement("ScreenGui", {
-		DisplayOrder = p1.displayOrder,
-		IgnoreGuiInset = true,
-		ResetOnSpawn = false,
-		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
-		[ReactModule.Tag] = "data-testid=friends-calling-call-ended-screen"
-	}, {
-		Snackbar = ReactModule.createElement(CallEndedSnackbarModule, { endReason = CallEndedReason })
-	})
+	if CallEndedMessageModule == nil or CallEndedReason == nil then
+		return nil
+	else
+		return ReactModule.createElement("ScreenGui", {
+			DisplayOrder = p1.displayOrder,
+			IgnoreGuiInset = true,
+			ResetOnSpawn = false,
+			ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+			[ReactModule.Tag] = "data-testid=friends-calling-call-ended-screen"
+		}, {
+			Snackbar = ReactModule.createElement(CallEndedSnackbarModule, { endReason = CallEndedReason })
+		})
+	end
 end

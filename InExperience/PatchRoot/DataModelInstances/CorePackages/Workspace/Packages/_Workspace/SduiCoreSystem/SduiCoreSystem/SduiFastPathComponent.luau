@@ -1,12 +1,16 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local SduiBuilderModule = require(SduiCoreSystem.SduiBuilder)
+local SduiBuilderTypesModule = require(SduiCoreSystem.SduiBuilderTypes)
 local _ = require(SduiCoreSystem.SduiComponentType)
 local _ = require(SduiCoreSystem.SduiConfigTypes)
 local SduiErrorType = require(SduiCoreSystem.SduiErrors).SduiErrorType
-local SduiBuilderProcessingPhase = require(SduiCoreSystem.SduiBuilderTypes).SduiBuilderProcessingPhase
+local SduiBuilderProcessingPhase = SduiBuilderTypesModule.SduiBuilderProcessingPhase
 local CompareSduiPropsModule = require(SduiCoreSystem.compareSduiProps)
 local CompareSduiAnalyticsContextModule = require(SduiCoreSystem.compareSduiAnalyticsContext)
 local ParsePropsModule = require(SduiCoreSystem.parseProps)
@@ -19,10 +23,10 @@ local function SduiErrorComponent(_)
 	})
 end
 
-local t = {}
+local T = {}
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), SduiBuilderModule (copy), CompareSduiAnalyticsContextModule (copy), t (copy), ParsePropsModule (copy), SduiBuilderProcessingPhase (copy), CryoModule (copy), SduiErrorType (copy), SduiErrorComponent (copy)
+	-- upvalues: ReactModule (copy), SduiBuilderModule (copy), CompareSduiAnalyticsContextModule (copy), T (copy), ParsePropsModule (copy), SduiBuilderProcessingPhase (copy), CryoModule (copy), SduiErrorType (copy), SduiErrorComponent (copy)
 	local ComponentConfig = p1.componentConfig
 	local ComponentType = ComponentConfig.componentType
 	local SduiContext = p1.sduiContext
@@ -42,7 +46,7 @@ return ReactModule.memo(function(p1)
 		end
 	end
 	local Current = UseRefResult.current
-	local Copy = table.clone(ComponentConfig.props or t)
+	local Copy = table.clone(ComponentConfig.props or T)
 	ParsePropsModule(ComponentType, Copy, DebugName, SduiContext, Current, nil, SduiBuilderProcessingPhase.Render)
 	
 	if ExtraLocalProps then

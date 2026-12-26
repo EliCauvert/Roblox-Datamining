@@ -1,4 +1,7 @@
-﻿local GetFFlagEnableUnifiedWebViewsFunction = require(script:FindFirstAncestor("WebViewUtils").Parent.SharedFlags).GetFFlagEnableUnifiedWebViews
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local GetFFlagEnableUnifiedWebViewsFunction = require(script:FindFirstAncestor("WebViewUtils").Parent.SharedFlags).GetFFlagEnableUnifiedWebViews
 local BrowserService = game:GetService("BrowserService")
 local HttpService = game:GetService("HttpService")
 local WebViewService = game:GetService("WebViewService")
@@ -8,7 +11,7 @@ local function openUnified(Url, Title, Callback)
 	local Connection = nil
 	local Flag = false
 	
-	local function stopListening()
+	local function stopListening() --[[ Line: 29 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Connection (ref)
 		if Connection ~= nil then
 			Connection:Disconnect()
@@ -16,29 +19,17 @@ local function openUnified(Url, Title, Callback)
 		end
 	end
 	
-	local function close()
-		-- upvalues: Flag (ref), Connection (ref), WebViewService (upval)
+	local function close() --[[ Line: 38 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: Flag (ref), Connection (ref), WebViewService (upval), stopListening (copy)
 		if Flag then return end
 		Flag = true
-		
-		if Connection ~= nil then
-			Connection:Disconnect()
-			Connection = nil
-		end
+		stopListening()
 		WebViewService:CloseWindow()
 	end
 	
 	Connection = WebViewService.OnWindowClosed:Connect(function()
-		-- upvalues: Flag (ref), Connection (ref), WebViewService (upval), Callback (copy)
-		if not Flag then
-			Flag = true
-			
-			if Connection ~= nil then
-				Connection:Disconnect()
-				Connection = nil
-			end
-			WebViewService:CloseWindow()
-		end
+		-- upvalues: Flag (ref), Connection (ref), WebViewService (upval), Callback (copy), stopListening (copy), close (copy)
+		close()
 		if Callback then
 			Callback()
 		end
@@ -53,7 +44,7 @@ local function openBrowser(Url, Title, Callback)
 	local Connection = nil
 	local Flag = false
 	
-	local function stopListening()
+	local function stopListening() --[[ Line: 64 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Connection (ref)
 		if Connection ~= nil then
 			Connection:Disconnect()
@@ -63,13 +54,9 @@ local function openBrowser(Url, Title, Callback)
 	
 	if Callback then
 		Connection = BrowserService.BrowserWindowClosed:Connect(function()
-			-- upvalues: Flag (ref), Connection (ref), Callback (copy)
+			-- upvalues: Flag (ref), Connection (ref), Callback (copy), stopListening (copy)
 			Flag = true
-			
-			if Connection ~= nil then
-				Connection:Disconnect()
-				Connection = nil
-			end
+			stopListening()
 			Callback()
 		end)
 	end
@@ -83,19 +70,19 @@ local function openBrowser(Url, Title, Callback)
 	}))
 	
 	return function()
-		-- upvalues: Flag (ref), Connection (ref), BrowserService (upval)
+		-- upvalues: Flag (ref), Connection (ref), BrowserService (upval), stopListening (copy)
 		if Flag then return end
 		Flag = true
-		
-		if Connection ~= nil then
-			Connection:Disconnect()
-			Connection = nil
-		end
+		stopListening()
 		BrowserService:CloseBrowserWindow()
 	end, stopListening
 end
 
 return function(Url, Title, p1)
 	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy), openUnified (copy), openBrowser (copy)
-	return if GetFFlagEnableUnifiedWebViewsFunction() then openUnified(Url, Title, p1) else openBrowser(Url, Title, p1)
+	if GetFFlagEnableUnifiedWebViewsFunction() then
+		return openUnified(Url, Title, p1)
+	else
+		return openBrowser(Url, Title, p1)
+	end
 end

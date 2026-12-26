@@ -1,8 +1,11 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ShadowPresetModule = require(Foundation.Enums.ShadowPreset)
 local _ = require(Foundation.Providers.Style.Tokens)
 local _ = require(script.Parent.Types)
-local list = {
+local List = {
 	{
 		name = ShadowPresetModule.Raised100,
 		layers = {
@@ -37,15 +40,16 @@ local list = {
 	}
 }
 
-local function _(p1): string
-	return `Size_{p1}`
+local function sizeTokenField(Blur): string --[[ Line: 70 | Recovered 2 calls inlined by the compiler ]]
+	return `Size_{Blur}`
 end
 
-local _ = function(p1, p2): string
+local function shadowAttributeName(p1, p2): string
 	return `Shadow{p1}Size{p2}`
 end
 
 local function layerRule(ShadowName, p1, p2, Size, ShadowColor)
+	-- upvalues: sizeTokenField (copy)
 	local ShadowBlurSizeName: string = `ShadowBlurSize{p1.blur}`
 	local Floored = math.floor((tonumber(p1.spread)))
 	local Properties = {
@@ -58,7 +62,7 @@ local function layerRule(ShadowName, p1, p2, Size, ShadowColor)
 	local Attributes = {
 		{
 			name = ShadowBlurSizeName,
-			value = UDim.new(0, Size[`Size_{p1.blur}`])
+			value = UDim.new(0, Size[sizeTokenField(p1.blur)])
 		}
 	}
 	
@@ -69,7 +73,7 @@ local function layerRule(ShadowName, p1, p2, Size, ShadowColor)
 		Properties.Offset = "$" .. ShadowOffsetSizeName
 		table.insert(Attributes, {
 			name = ShadowOffsetSizeName,
-			value = UDim2.fromOffset(0, Size[`Size_{p1.offsetY}`])
+			value = UDim2.fromOffset(0, Size[sizeTokenField(p1.offsetY)])
 		})
 	end
 	return {
@@ -82,14 +86,14 @@ local function layerRule(ShadowName, p1, p2, Size, ShadowColor)
 end
 
 return function(p1)
-	-- upvalues: list (copy), layerRule (copy)
+	-- upvalues: List (copy), layerRule (copy)
 	local Size = p1.Size
 	local ShadowColor3 = p1.Color.Common.Shadow.Color3
-	local List = {}
+	local List1 = {}
 	
-	for _, value in list do
-		local ShadowName: string = `shadow-{value.name}`
-		local Layers = value.layers
+	for _, Value in List do
+		local ShadowName: string = `shadow-{Value.name}`
+		local Layers = Value.layers
 		local LayerRuleResult = layerRule(ShadowName, Layers[1], 1, Size, ShadowColor3)
 		
 		if #Layers > 1 then
@@ -100,7 +104,7 @@ return function(p1)
 			end
 			LayerRuleResult.children = Children
 		end
-		table.insert(List, LayerRuleResult)
+		table.insert(List1, LayerRuleResult)
 	end
-	return List
+	return List1
 end

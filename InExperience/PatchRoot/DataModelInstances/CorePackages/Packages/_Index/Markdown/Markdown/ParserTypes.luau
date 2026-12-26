@@ -1,6 +1,10 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local Parent = script.Parent
+local Parent1 = Parent.Parent
 local _ = require(Parent.Adapter)
-local _ = require(Parent.Parent.CommonMark)
+local _ = require(Parent1.CommonMark)
 local _ = require(Parent.Parsers.FormattingTags.FormattingTag)
 local _ = require(Parent.Parsers.RobloxMarkdown.Mention.Mention)
 local _ = require(Parent.Parsers.RobloxMarkdown.Underline.Underline)

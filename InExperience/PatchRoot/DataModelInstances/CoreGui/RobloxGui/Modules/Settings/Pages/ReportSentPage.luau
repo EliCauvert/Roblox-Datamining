@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local Players = game:GetService("Players")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local CorePackages = game:GetService("CorePackages")
 local Modules = game:GetService("CoreGui"):WaitForChild("RobloxGui"):WaitForChild("Modules")
@@ -19,7 +22,7 @@ local NewBlockingAnalytics = BlockingAnalyticsModule.new(LocalPlayer.UserId, { E
 local TextSizeResult = ThemeModule.textSize(36)
 local TextSizeResult1 = ThemeModule.textSize(24)
 local TextSizeResult2 = ThemeModule.textSize(16)
-local v1 = (function()
+local function Initialize()
 	-- upvalues: SettingsPageFactoryModule (copy), CreateFunction (copy), ThemeModule (copy), UtilityModule (copy), RobloxTranslatorModule (copy), TextSizeResult (copy), TextSizeResult1 (copy), TextSizeResult2 (copy)
 	local NewPage = SettingsPageFactoryModule:CreateNewPage()
 	NewPage.TabHeader = nil
@@ -63,7 +66,7 @@ local v1 = (function()
 		})
 	end
 	
-	local function _(p1, p2, LayoutOrder, p3)
+	local function createButton(p1, p2, LayoutOrder, p3)
 		-- upvalues: UtilityModule (upval), NewPage (copy)
 		local StyledButton, StyledButton2 = UtilityModule:MakeStyledButton(p1, p2, UDim2.new(1, 0, 0, 50), p3)
 		StyledButton.LayoutOrder = LayoutOrder
@@ -105,7 +108,9 @@ local v1 = (function()
 	NewPage.DoneButton = DoneButton
 	
 	return NewPage
-end)()
+end
+
+local v1 = Initialize()
 
 function v1.UpdateActions(p1)
 	-- upvalues: BlockingUtilityModule (copy), RobloxTranslatorModule (copy)
@@ -117,8 +122,6 @@ function v1.UpdateActions(p1)
 			DISPLAY_NAME = p1.ReportedPlayer.DisplayName,
 			RBX_NAME = p1.ReportedPlayer.Name
 		})
-		
-		return
 	else
 		p1.TopSpacer.Visible = false
 		p1.ActionHeader.Visible = false

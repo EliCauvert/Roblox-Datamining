@@ -1,23 +1,32 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+local MomentsCommonModule = require(MomentsCreation.Parent.MomentsCommon)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
+local TrimToolModule = require(MomentsCreation.Tools.trimTool)
+local MusicToolModule = require(MomentsCreation.Tools.musicTool)
+local TextToolModule = require(MomentsCreation.Tools.textTool)
+local GenerateTextToolModule = require(MomentsCreation.Tools.generateTextTool)
 local StickerToolModule = require(MomentsCreation.Tools.stickerTool)
 local VoiceToolModule = require(MomentsCreation.Tools.voiceTool)
+local GetFFlagMomentsStickerButtonFunction = MomentsCommonModule.Flags.GetFFlagMomentsStickerButton
 local GetFFlagMomentsTTSAudioOverlayModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSAudioOverlay)
 local FFlagMomentsReframeToolModule = require(MomentsCreation.Flags.FFlagMomentsReframeTool)
-local DefaultCreationToolsModule = {
-	require(MomentsCreation.Tools.trimTool),
-	require(MomentsCreation.Tools.musicTool),
-	require(MomentsCreation.Tools.textTool),
-	(require(MomentsCreation.Tools.generateTextTool))
+local Module = {
+	TrimToolModule,
+	MusicToolModule,
+	TextToolModule,
+	GenerateTextToolModule
 }
 
-if require(MomentsCreation.Parent.MomentsCommon).Flags.GetFFlagMomentsStickerButton() then
-	table.insert(DefaultCreationToolsModule, StickerToolModule)
+if GetFFlagMomentsStickerButtonFunction() then
+	table.insert(Module, StickerToolModule)
 end
 if GetFFlagMomentsTTSAudioOverlayModule and game:GetEngineFeature("TextToSpeechPlatformPreview") then
-	table.insert(DefaultCreationToolsModule, VoiceToolModule)
+	table.insert(Module, VoiceToolModule)
 end
 if FFlagMomentsReframeToolModule then
-	table.insert(DefaultCreationToolsModule, require(MomentsCreation.Tools.reframeTool))
+	table.insert(Module, require(MomentsCreation.Tools.reframeTool))
 end
-return DefaultCreationToolsModule
+return Module

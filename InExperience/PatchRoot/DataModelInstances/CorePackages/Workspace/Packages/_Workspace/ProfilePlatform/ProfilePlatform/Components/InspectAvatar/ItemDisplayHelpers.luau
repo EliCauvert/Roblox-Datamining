@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local UserLibModule = require(Parent.UserLib)
@@ -11,7 +14,7 @@ local GetRbxthumbWithTypeSizeAndOptionsFunction = UserLibModule.Utils.getRbxthum
 local _ = require(ProfilePlatform.Common.Types)
 local Asset = Constants1.RbxthumbTypes.Asset
 local BundleThumbnail = Constants1.RbxthumbTypes.BundleThumbnail
-local config = {
+local Config = {
 	Shirt = "Classic Shirt",
 	Pants = "Classic Pants",
 	TShirt = "Classic T-Shirt",
@@ -19,13 +22,13 @@ local config = {
 	DressSkirtAccessory = "Dresses & Skirts"
 }
 
-local function _(p1): boolean
+local function isBundle(p1): boolean --[[ Line: 38 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: EnumsModule (copy)
 	return p1.itemType == EnumsModule.ItemTypes.Bundle or p1.itemType == "Bundle"
 end
 
 local function getAssetTypeDisplayName(ItemSubType, AssetTypeNames)
-	-- upvalues: config (copy)
+	-- upvalues: Config (copy)
 	if not ItemSubType then
 		return ""
 	end
@@ -35,11 +38,11 @@ local function getAssetTypeDisplayName(ItemSubType, AssetTypeNames)
 	local Number: number? = tonumber(ItemSubType)
 	
 	if not Number then
-		return config[ItemSubType] or ItemSubType
+		return Config[ItemSubType] or ItemSubType
 	end
-	for _, enumItem in Enum.AvatarAssetType:GetEnumItems() do
-		if enumItem.Value == Number then
-			return config[enumItem.Name] or enumItem.Name:gsub("(%l)(%u)", "%1 %2")
+	for _, EnumItem in Enum.AvatarAssetType:GetEnumItems() do
+		if EnumItem.Value == Number then
+			return Config[EnumItem.Name] or EnumItem.Name:gsub("(%l)(%u)", "%1 %2")
 		end
 	end
 	return ""
@@ -56,10 +59,10 @@ return {
 	end,
 	PriceStatusEnum = PriceStatus,
 	getThumbnailUrl = function(p1)
-		-- upvalues: EnumsModule (copy), BundleThumbnail (copy), Asset (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy)
-		local IsItemTypeMatch: boolean = p1.itemType == EnumsModule.ItemTypes.Bundle or p1.itemType == "Bundle"
+		-- upvalues: EnumsModule (copy), BundleThumbnail (copy), Asset (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), isBundle (copy)
+		local IsBundle: boolean = isBundle(p1)
 		
-		return GetRbxthumbWithTypeSizeAndOptionsFunction(p1.id, if IsItemTypeMatch then BundleThumbnail else Asset, 150)
+		return GetRbxthumbWithTypeSizeAndOptionsFunction(p1.id, if IsBundle then BundleThumbnail else Asset, 150)
 	end,
 	getItemTypeDisplayName = function(p1, p2)
 		-- upvalues: EnumsModule (copy), getAssetTypeDisplayName (copy)
@@ -76,11 +79,7 @@ return {
 		-- upvalues: GetPriceStatusInShopFunction (copy), PriceStatus (copy)
 		local PriceStatusInShop = GetPriceStatusInShopFunction(p1)
 		
-		if p1.isOwned or PriceStatusInShop ~= PriceStatus.Free and (PriceStatusInShop ~= PriceStatus.PurchaseFromRoblox and PriceStatusInShop ~= PriceStatus.PurchaseFromResale) then
-			return false
-		else
-			return p1.bundlePartsCount ~= nil and p1.bundlePartsCount > 0
-		end
+		return not p1.isOwned and (PriceStatusInShop == PriceStatus.Free or (PriceStatusInShop == PriceStatus.PurchaseFromRoblox or PriceStatusInShop == PriceStatus.PurchaseFromResale)) and (p1.bundlePartsCount ~= nil and p1.bundlePartsCount > 0)
 	end,
 	ASSET_TYPE_LOCALIZATION_KEYS = Constants.AssetLocalizationKeys,
 	BUNDLE_TYPE_LOCALIZATION_KEYS = Constants.BundleLocalizationKeys,

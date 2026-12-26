@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
@@ -15,6 +18,10 @@ return function(p1)
 	-- upvalues: ReactModule (copy), FFlagGameInviteInExpJoinCta3 (copy), IsGameInviteJoinForPioneerEnabledModule (copy), RobloxTranslatorModule (copy), EnableToastNotificationsDeeplinkConfirmationModalHeightFix (copy), GuiService (copy), ReactRobloxModule (copy), InteractiveAlert (copy), ButtonType (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.new(800, 600))
 	local FFlagGameInviteInExpJoinCta3_1 = FFlagGameInviteInExpJoinCta3 or IsGameInviteJoinForPioneerEnabledModule
+	local FormatByKeyResult = RobloxTranslatorModule:FormatByKey(FFlagGameInviteInExpJoinCta3_1 and p1.titleKey or "Notifications.ToastNotifications.Title.LeavingExperience")
+	local FormatByKeyResult1 = RobloxTranslatorModule:FormatByKey(FFlagGameInviteInExpJoinCta3_1 and p1.bodyKey or "Notifications.ToastNotifications.Label.LeaveExperienceConfirmation")
+	local InGameInspectMenuActionCancel = RobloxTranslatorModule:FormatByKey("InGame.InspectMenu.Action.Cancel")
+	local InGameInspectMenuActionConfirm = RobloxTranslatorModule:FormatByKey("InGame.InspectMenu.Action.Confirm")
 	
 	return ReactModule.createElement("Frame", {
 		Active = true,
@@ -29,8 +36,8 @@ return function(p1)
 	}, {
 		Alert = ReactModule.createElement(InteractiveAlert, {
 			screenSize = UseStateResult,
-			title = RobloxTranslatorModule:FormatByKey(FFlagGameInviteInExpJoinCta3_1 and p1.titleKey or "Notifications.ToastNotifications.Title.LeavingExperience"),
-			bodyText = RobloxTranslatorModule:FormatByKey(FFlagGameInviteInExpJoinCta3_1 and p1.bodyKey or "Notifications.ToastNotifications.Label.LeaveExperienceConfirmation"),
+			title = FormatByKeyResult,
+			bodyText = FormatByKeyResult1,
 			buttonStackInfo = {
 				buttons = {
 					{
@@ -39,7 +46,7 @@ return function(p1)
 								-- upvalues: p1 (copy)
 								p1.closeCallback(false)
 							end,
-							text = RobloxTranslatorModule:FormatByKey("InGame.InspectMenu.Action.Cancel")
+							text = InGameInspectMenuActionCancel
 						}
 					},
 					{
@@ -49,7 +56,7 @@ return function(p1)
 								-- upvalues: p1 (copy)
 								p1.closeCallback(true)
 							end,
-							text = RobloxTranslatorModule:FormatByKey("InGame.InspectMenu.Action.Confirm")
+							text = InGameInspectMenuActionConfirm
 						}
 					}
 				}

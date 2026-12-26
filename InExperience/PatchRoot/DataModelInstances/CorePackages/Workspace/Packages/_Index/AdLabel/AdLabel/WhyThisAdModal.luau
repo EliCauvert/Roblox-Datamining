@@ -1,10 +1,14 @@
-﻿local WebViewService = game:GetService("WebViewService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local WebViewService = game:GetService("WebViewService")
 local BrowserService = game:GetService("BrowserService")
 local HttpService = game:GetService("HttpService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
+local LocalizationModule = require(Parent1.Localization)
 local Dialog = FoundationModule.Dialog
 local View = FoundationModule.View
 local Text = FoundationModule.Text
@@ -12,7 +16,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local AdDisclosureTelemetryModule = require(Parent.AdDisclosureTelemetry)
 local FStringLuaAppAdPreferencesUrl = require(Parent1.SharedFlags).FStringLuaAppAdPreferencesUrl
 local GetFFlagEnableUnifiedWebViewsFunction = require(Parent1.SharedFlags).GetFFlagEnableUnifiedWebViews
-local UseLocalizationFunction = require(Parent1.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
 return ReactModule.memo(function(p1)
 	-- upvalues: UseLocalizationFunction (copy), UseTokensFunction (copy), ReactModule (copy), Dialog (copy), View (copy), Text (copy), AdDisclosureTelemetryModule (copy), GetFFlagEnableUnifiedWebViewsFunction (copy), WebViewService (copy), FStringLuaAppAdPreferencesUrl (copy), HttpService (copy), BrowserService (copy)
@@ -53,18 +57,14 @@ return ReactModule.memo(function(p1)
 								end
 							end)
 							WebViewService:OpenWindow(FStringLuaAppAdPreferencesUrl, UseLocalizationResult.adPreferences, true)
-							
-							return
 						else
-							local Connection = HttpService
-							Connection = Connection:JSONEncode({
+							BrowserService:SendCommand((HttpService:JSONEncode({
 								command = "open",
 								visible = true,
 								isGenericWebview = true,
 								url = FStringLuaAppAdPreferencesUrl,
 								title = UseLocalizationResult.adPreferences
-							})
-							BrowserService:SendCommand(Connection)
+							})))
 						end
 					end
 				}) else nil

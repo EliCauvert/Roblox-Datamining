@@ -1,10 +1,13 @@
-﻿local Parent = script:FindFirstAncestor("UserList").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("UserList").Parent
 local SignalsModule = require(Parent.Signals)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local UserProfilesModule = require(Parent.UserProfiles)
 local ReactModule = require(Parent.React)
 
-local function _(p1, p2, p3)
+local function createUserProfileNameGetter(p1, p2, p3)
 	-- upvalues: SignalsModule (copy)
 	return SignalsModule.createComputed(function(p4)
 		-- upvalues: p2 (copy), p1 (copy), p3 (copy)
@@ -29,9 +32,10 @@ return function(p1)
 	local UseSignalStateResult = UseSignalStateFunction(Computed)
 	
 	local function v10(p2)
+		local DisplayName = p2.getDisplayName(false)
 		local Username = p2.getUsername(false)
 		
-		return p2.getDisplayName(false) or Username
+		return DisplayName or Username
 	end
 	
 	local UseSignalStateResult1 = UseSignalStateFunction((SignalsModule.createComputed(function(p2)

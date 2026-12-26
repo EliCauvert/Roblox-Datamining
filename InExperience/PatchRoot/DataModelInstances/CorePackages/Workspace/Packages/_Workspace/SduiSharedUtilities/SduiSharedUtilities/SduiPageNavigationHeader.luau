@@ -1,4 +1,7 @@
-﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local Parent = SduiSharedUtilities.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -16,8 +19,9 @@ local UseScrollAwayHeaderPositionModule = require(SduiSharedUtilities.useScrollA
 local function calculateSize(p1): UDim2
 	-- upvalues: GetDisplayStoreFunction (copy)
 	local DisplayStore = GetDisplayStoreFunction(p1)
+	local GuiInset = DisplayStore.getGuiInset(p1)
 	
-	return UDim2.new(1, 0, 0, DisplayStore.getTopBarHeight(p1) - DisplayStore.getGuiInset(p1).top or 0)
+	return UDim2.new(1, 0, 0, DisplayStore.getTopBarHeight(p1) - GuiInset.top or 0)
 end
 
 return ReactModule.memo(function(p1)

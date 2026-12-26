@@ -1,12 +1,15 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script.Parent.Parent
 local CryoModule = require(Parent.Parent.Cryo)
 local GetFFlagUGCValidationEyebrowEyelashSupportModule = require(Parent.flags.getFFlagUGCValidationEyebrowEyelashSupport)
 local UGCValidationValueToStringVector3Precision = game:DefineFastFlag("UGCValidationValueToStringVector3Precision", false)
 
-local function _(p1, p2): number
-	local v1 = 10 ^ (p2 or 0)
+local function round(Scale, p1): number
+	local A = 10 ^ (p1 or 0)
 	
-	return math.floor(p1 * v1 + 0.5) / v1
+	return math.floor(Scale * A + 0.5) / A
 end
 
 local function valueToString(Entry): string

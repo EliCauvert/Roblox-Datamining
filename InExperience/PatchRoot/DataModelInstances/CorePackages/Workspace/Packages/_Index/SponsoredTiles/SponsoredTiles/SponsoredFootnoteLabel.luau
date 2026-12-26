@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SponsoredTiles").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("SponsoredTiles").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -25,6 +28,8 @@ return function(p1)
 		TextXAlignment = p1.textXAlignment or Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.SplitWord
 	}, {
-		UISizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(p1.maxWidth or 1e999, Size400 * 2) })
+		UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
+			MaxSize = Vector2.new(p1.maxWidth or math.huge, Size400 * 2)
+		})
 	})
 end

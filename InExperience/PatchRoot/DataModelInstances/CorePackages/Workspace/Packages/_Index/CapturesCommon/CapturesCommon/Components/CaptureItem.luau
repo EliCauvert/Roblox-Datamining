@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script.Parent.Parent
 local ReactModule = require(Parent.Parent.React)
 local CaptureTypeModule = require(Parent.Enums.CaptureType)
 local MediaPlayerModule = require(Parent.Components.MediaPlayer)
@@ -24,8 +27,6 @@ return function(p1)
 		-- upvalues: p1 (copy), UseStateResult2_2 (copy), GetFitSizeModule (upval), UseStateResult (copy), UseStateResult1 (copy), GetCropSizeModule (upval)
 		if p1.scaleType == Enum.ScaleType.Fit then
 			UseStateResult2_2(GetFitSizeModule(UseStateResult, UseStateResult1))
-			
-			return
 		else
 			UseStateResult2_2(GetCropSizeModule(UseStateResult, UseStateResult1))
 		end

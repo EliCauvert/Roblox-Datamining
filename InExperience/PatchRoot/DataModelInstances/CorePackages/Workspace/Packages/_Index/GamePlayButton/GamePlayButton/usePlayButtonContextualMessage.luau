@@ -1,4 +1,7 @@
-﻿local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
 local Parent = GamePlayButton.Parent
 local PlayButtonStatesModule = require(GamePlayButton.PlayButtonStates)
 local _ = require(Parent.PlayabilityRodux)
@@ -13,27 +16,27 @@ local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local ExperienceDetailsNoticeType = require(Parent.DiscoveryTypes).ExperienceDetailsNoticeType
 
-local function v9(RootPlaceId, p1, p2)
+local function v9(p1, p2, p3)
 	-- upvalues: PlayabilityStatusEnum (copy), GetAppFeaturePoliciesFunction (copy), LaunchErrorLocalizationKeys (copy)
-	if not p1 then
+	if not p2 then
 		return nil
 	end
-	if RootPlaceId == nil or (p1.playabilityStatus == PlayabilityStatusEnum.PurchaseRequired or p1.playabilityStatus == PlayabilityStatusEnum.FiatPurchaseRequired) and (p2 == nil or p2.isForSale == false) then
+	if p1 == nil or (p2.playabilityStatus == PlayabilityStatusEnum.PurchaseRequired or p2.playabilityStatus == PlayabilityStatusEnum.FiatPurchaseRequired) and (p3 == nil or p3.isForSale == false) then
 		return "Feature.ExperienceDetails.UnplayableError.UnplayableOther"
 	end
-	if p1.playabilityStatus == PlayabilityStatusEnum.DeviceRestricted then
+	if p2.playabilityStatus == PlayabilityStatusEnum.DeviceRestricted then
 		local PlatformDisplayName = GetAppFeaturePoliciesFunction().getPlatformDisplayName() or ""
 		
 		if PlatformDisplayName ~= "" then
 			return "Feature.ExperienceDetails.UnplayableError.DeviceRestrictedCustom", { device = PlatformDisplayName }
 		end
 	end
-	return LaunchErrorLocalizationKeys[p1.playabilityStatus]
+	return LaunchErrorLocalizationKeys[p2.playabilityStatus]
 end
 
-local function _(p1, p2, p3)
+local function v10(RootPlaceId, p1, p2) --[[ Line: 59 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: v9 (copy)
-	local v1, Tbl = v9(p1, p2, p3)
+	local v1, Tbl = v9(RootPlaceId, p1, p2)
 	
 	if v1 == nil then
 		return nil
@@ -48,7 +51,7 @@ local function _(p1, p2, p3)
 end
 
 return function(p1, UnplayableOther, p2)
-	-- upvalues: UseAppPolicyFunction (copy), UseSelectorFunction (copy), GameHydrationReactModule (copy), UseGameProductInfoSelectorFunction (copy), UseLocalizationFunction (copy), PlayButtonStatesModule (copy), v9 (copy), ExperienceDetailsNoticeType (copy), FFlagEnableGameJoinEarlyAccess (copy), PlayabilityStatusEnum (copy)
+	-- upvalues: UseAppPolicyFunction (copy), UseSelectorFunction (copy), GameHydrationReactModule (copy), UseGameProductInfoSelectorFunction (copy), UseLocalizationFunction (copy), PlayButtonStatesModule (copy), v9 (copy), ExperienceDetailsNoticeType (copy), FFlagEnableGameJoinEarlyAccess (copy), PlayabilityStatusEnum (copy), v10 (copy)
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p3)
 		return {
 			experienceDetailsNoticeType = p3.getExperienceDetailsNoticeType()
@@ -65,32 +68,18 @@ return function(p1, UnplayableOther, p2)
 	local UseGameInfoResult = GameHydrationReactModule.useGameInfo(p1)
 	local RootPlaceId = UseSelectorResult1 and UseSelectorResult1.rootPlaceId or (UseGameInfoResult and UseGameInfoResult.rootPlaceId or nil)
 	local UseGameProductInfoSelectorResult = UseGameProductInfoSelectorFunction(p1)
-	local config = {
+	local Config = {
 		agreeToNotice = "Feature.ExperienceDetails.PlayButtonMessage.AgreeToNotice"
 	}
 	local UnplayableOtherFallback = nil
 	
 	if UnplayableOther == PlayButtonStatesModule.UnplayableOther then
-		local v1, Tbl = v9(RootPlaceId, p2, UseGameProductInfoSelectorResult)
-		
-		if v1 == nil then
-			UnplayableOtherFallback = nil
-		elseif Tbl then
-			local Copy = table.clone(Tbl)
-			Copy[1] = v1
-			UnplayableOtherFallback = Copy
-		else
-			UnplayableOtherFallback = v1
-		end
+		UnplayableOtherFallback = v10(RootPlaceId, p2, UseGameProductInfoSelectorResult)
 	else
 		UnplayableOtherFallback = nil
 	end
-	config.unplayableOtherFallback = UnplayableOtherFallback
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	Config.unplayableOtherFallback = UnplayableOtherFallback
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	
-	if (UnplayableOther == PlayButtonStatesModule.Playable or UnplayableOther == PlayButtonStatesModule.PlayableWithParty or UnplayableOther == PlayButtonStatesModule.WaitingForParty) and UseAppPolicyResult.experienceDetailsNoticeType == ExperienceDetailsNoticeType.InExperiencePurchase then
-		return UseLocalizationResult.agreeToNotice
-	else
-		return if FFlagEnableGameJoinEarlyAccess and p2 ~= nil and p2.playabilityStatus == PlayabilityStatusEnum.PlusSubscriptionRequired then nil elseif UseSelectorResult and UseSelectorResult ~= "" then UseSelectorResult elseif UnplayableOther == PlayButtonStatesModule.UnplayableOther then UseLocalizationResult.unplayableOtherFallback else nil
-	end
+	return if (UnplayableOther == PlayButtonStatesModule.Playable or UnplayableOther == PlayButtonStatesModule.PlayableWithParty or UnplayableOther == PlayButtonStatesModule.WaitingForParty) and UseAppPolicyResult.experienceDetailsNoticeType == ExperienceDetailsNoticeType.InExperiencePurchase then UseLocalizationResult.agreeToNotice elseif FFlagEnableGameJoinEarlyAccess and p2 ~= nil and p2.playabilityStatus == PlayabilityStatusEnum.PlusSubscriptionRequired then nil elseif UseSelectorResult and UseSelectorResult ~= "" then UseSelectorResult elseif UnplayableOther == PlayButtonStatesModule.UnplayableOther then UseLocalizationResult.unplayableOtherFallback else nil
 end

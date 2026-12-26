@@ -1,4 +1,7 @@
-﻿local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
 local Parent = MomentsCreationFlow.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -27,17 +30,21 @@ return function(p1)
 	local UseContextResult = ReactModule.useContext(CreationFlowContextModule)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UDim2.fromScale(1, 0))
-	local UseResult = ReactModule.useCallback(function()
+	local UseResult = ReactModule.useCallback(function(Frame)
+		-- upvalues: UseBindingResult2 (copy)
+		UseBindingResult2(UDim2.new(0, 1.5 * Frame.AbsoluteSize.X, 1, 0))
+	end, {})
+	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: UseDispatchResult (copy), CreationFlowStateUpdatedModule (upval), CreationFlowStateModule (upval), UseContextResult (copy), EventNamesModule (upval)
 		UseDispatchResult(CreationFlowStateUpdatedModule(CreationFlowStateModule.Trimming))
 		UseContextResult.fireEvent(EventNamesModule.EditingFlowTrimButtonPressed)
 	end)
-	local UseResult1 = ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseDispatchResult (copy), CreationFlowStateUpdatedModule (upval), CreationFlowStateModule (upval), UseContextResult (copy), EventNamesModule (upval)
 		UseDispatchResult(CreationFlowStateUpdatedModule(CreationFlowStateModule.Music))
 		UseContextResult.fireEvent(EventNamesModule.EditingFlowMusicButtonPressed)
 	end)
-	local UseResult2 = ReactModule.useCallback(function()
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: UseDispatchResult (copy), CreationFlowStateUpdatedModule (upval), CreationFlowStateModule (upval), UseContextResult (copy), EventNamesModule (upval)
 		UseDispatchResult(CreationFlowStateUpdatedModule(CreationFlowStateModule.TextOverlay))
 		UseContextResult.fireEvent(EventNamesModule.EditingFlowTextOverlayButtonPressed)
@@ -54,10 +61,7 @@ return function(p1)
 		}),
 		EditCTABar = ReactModule.createElement(View, {
 			tag = "align-x-right align-y-center anchor-center-right auto-x col gap-small position-center-right size-0-full",
-			onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-				-- upvalues: UseBindingResult2 (copy)
-				UseBindingResult2(UDim2.new(0, 1.5 * Frame.AbsoluteSize.X, 1, 0))
-			end, {})
+			onAbsoluteSizeChanged = UseResult
 		}, {
 			Padding = ReactModule.createElement("UIPadding", {
 				PaddingLeft = UDim.new(0, UseTokensResult.Padding.Large),
@@ -66,7 +70,7 @@ return function(p1)
 			TrimCTAButton = if p1.captureType == Enum.CaptureType.Video then ReactModule.createElement(View, {
 				LayoutOrder = 1,
 				tag = "align-x-right align-y-center auto-xy row gap-medium padding-xsmall radius-medium",
-				onActivated = UseResult
+				onActivated = UseResult1
 			}, {
 				Icon = ReactModule.createElement(Icon, {
 					LayoutOrder = 2,
@@ -82,7 +86,7 @@ return function(p1)
 			MusicCTAButton = if p1.captureType == Enum.CaptureType.Video or p1.captureType == Enum.CaptureType.Screenshot then ReactModule.createElement(View, {
 				LayoutOrder = 2,
 				tag = "align-x-right align-y-center auto-xy row gap-medium padding-xsmall radius-medium",
-				onActivated = UseResult1
+				onActivated = UseResult2
 			}, {
 				Icon = ReactModule.createElement(Icon, {
 					LayoutOrder = 2,
@@ -98,7 +102,7 @@ return function(p1)
 			TextOverlayCTAButton = if p1.captureType == Enum.CaptureType.Video then ReactModule.createElement(View, {
 				LayoutOrder = 3,
 				tag = "align-x-right align-y-center auto-xy row gap-medium padding-xsmall radius-medium",
-				onActivated = UseResult2
+				onActivated = UseResult3
 			}, {
 				Icon = ReactModule.createElement(Icon, {
 					LayoutOrder = 2,

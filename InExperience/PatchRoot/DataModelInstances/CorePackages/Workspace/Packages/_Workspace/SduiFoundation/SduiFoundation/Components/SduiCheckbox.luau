@@ -1,6 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("SduiFoundation").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("SduiFoundation").Parent
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local Checkbox = require(Parent.Foundation).Checkbox
+local Checkbox = FoundationModule.Checkbox
 
 return ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), Checkbox (copy)

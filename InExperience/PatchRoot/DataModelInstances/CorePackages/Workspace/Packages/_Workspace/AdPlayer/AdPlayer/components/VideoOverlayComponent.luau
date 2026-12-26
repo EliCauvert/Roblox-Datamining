@@ -1,4 +1,7 @@
-﻿local AdPlayer = script:FindFirstAncestor("AdPlayer")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local AdPlayer = script:FindFirstAncestor("AdPlayer")
 local Parent = AdPlayer.Parent
 local ReactModule = require(Parent.React)
 local AdGuiInteractivityModule = require(Parent.AdGuiInteractivity)
@@ -38,11 +41,11 @@ local function TimerComponent(p1)
 	return ReactModule.createElement(Text, {
 		tag = "size-0-500 auto-x content-emphasis",
 		LayoutOrder = 2,
-		Text = p1.alpha:map(function(p2: number): string
+		Text = p1.alpha:map(function(A: number): string
 			-- upvalues: p1 (copy)
-			local Ceiled = math.ceil((1 - p2) * p1.totalDuration)
+			local CeiledTotalDuration = math.ceil((1 - A) * p1.totalDuration)
 			
-			return string.format("%02i:%02i", Ceiled // 60, Ceiled % 60)
+			return string.format("%02i:%02i", CeiledTotalDuration // 60, CeiledTotalDuration % 60)
 		end),
 		fontStyle = { FontSize = 14, Font = _Font }
 	})
@@ -54,7 +57,10 @@ local function ScrimComponent(p1)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval)
-		if not p1.showScrim then
+		if p1.showScrim then
+			UseAnimatedBindingResult2(ReactOtterModule.instant(0))
+			return nil
+		else
 			local Flag = false
 			task.delay(2, function()
 				-- upvalues: Flag (ref), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval)
@@ -68,10 +74,6 @@ local function ScrimComponent(p1)
 				Flag = true
 			end
 		end
-		UseAnimatedBindingResult2(ReactOtterModule.instant(0))
-		local Flag = nil
-		
-		return Flag
 	end, { p1.showScrim })
 	local Copy = table.clone(p1.children or {})
 	Copy.scrim = ReactModule.createElement(View, {
@@ -115,7 +117,7 @@ return (ReactModule.forwardRef(function(p1, p2)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseTokensResult = UseTokensFunction()
 	
-	local function dismissModals()
+	local function dismissModals() --[[ Line: 135 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: p1 (copy), UseStateResult2 (copy)
 		p1.setPaused(false)
 		p1.dismissModals()
@@ -123,10 +125,8 @@ return (ReactModule.forwardRef(function(p1, p2)
 	end
 	
 	local function handleToggleAdsModal()
-		-- upvalues: p1 (copy), UseStateResult2 (copy), UseStateResult (copy)
-		p1.setPaused(false)
-		p1.dismissModals()
-		UseStateResult2(false)
+		-- upvalues: p1 (copy), UseStateResult2 (copy), UseStateResult (copy), dismissModals (copy)
+		dismissModals()
 		
 		if not UseStateResult then
 			p1.setPaused(true)
@@ -148,10 +148,8 @@ return (ReactModule.forwardRef(function(p1, p2)
 	return ReactModule.createElement(View, {
 		tag = "size-full",
 		onActivated = function()
-			-- upvalues: p1 (copy), UseStateResult2 (copy), UseStateResult2_1 (copy)
-			p1.setPaused(false)
-			p1.dismissModals()
-			UseStateResult2(false)
+			-- upvalues: p1 (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), dismissModals (copy)
+			dismissModals()
 			UseStateResult2_1(true)
 		end,
 		stateLayer = { affordance = StateLayerAffordance.None }

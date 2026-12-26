@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -41,13 +44,13 @@ return function(p1)
 	local UniverseId = p1.universeId or CurrentExperienceProjectModule.universeId
 	local ChatPermissions = nil
 	local NoCanEditOnBuild = false
-	local v1 = false
+	local Enabled = false
 	
 	if FFlagBuildCheckGamePermissionsModule then
 		local UseGamePermissionsModuleResult, UseGamePermissionsModuleResult2 = UseGamePermissionsModule({ universeId = UniverseId })
 		ChatPermissions = UseGamePermissionsModuleResult
 		NoCanEditOnBuild = not UseGamePermissionsModuleResult.canEditOnBuild
-		v1 = UseGamePermissionsModuleResult2
+		Enabled = UseGamePermissionsModuleResult2
 	end
 	local UseChatSessionCoreModuleResult = UseChatSessionCoreModule({
 		autoFocusComposer = false,
@@ -117,7 +120,7 @@ return function(p1)
 		clockBinding = UseChatSessionCoreModuleResult.clockBinding,
 		onPlaytest = ChatSheetPlaytestCta.onPlaytest,
 		isPlaytestLoading = ChatSheetPlaytestCta.isPlaytestLoading,
-		isHistoryLoading = UseChatSessionCoreModuleResult.isHistoryLoading or v1,
+		isHistoryLoading = UseChatSessionCoreModuleResult.isHistoryLoading or Enabled,
 		scrollingFrameRef = UseChatSessionCoreModuleResult.setScrollingFrame,
 		anchorScrollToInstance = UseChatSessionCoreModuleResult.anchorScrollToInstance,
 		modelPicker = UseBuildModelSelectionModuleResult,
@@ -167,16 +170,16 @@ return function(p1)
 		reservesHandleSpace = true,
 		onSend = ReactModule.useCallback(function(p2)
 			-- upvalues: ComposerResourceAttachments (copy), ChatTypesModule (upval), SendMessage (copy), PromptQueue (ref), GetLibraryStoreModule (upval)
-			local List = {}
+			local ResourceAttachmentUris = {}
 			
-			for _, composerResourceAttachment in ComposerResourceAttachments do
-				table.insert(List, ChatTypesModule.getResourceAttachmentUri(composerResourceAttachment))
+			for _, ComposerResourceAttachment in ComposerResourceAttachments do
+				table.insert(ResourceAttachmentUris, ChatTypesModule.getResourceAttachmentUri(ComposerResourceAttachment))
 			end
 			local SendMessageResult = SendMessage(p2)
 			local WasLastSendQueuedResult = PromptQueue ~= nil and (PromptQueue.wasLastSendQueued ~= nil and PromptQueue.wasLastSendQueued())
 			
-			if SendMessageResult and not WasLastSendQueuedResult and #List > 0 then
-				GetLibraryStoreModule().reportChipEvent("Sent", List)
+			if SendMessageResult and not WasLastSendQueuedResult and #ResourceAttachmentUris > 0 then
+				GetLibraryStoreModule().reportChipEvent("Sent", ResourceAttachmentUris)
 			end
 			return SendMessageResult
 		end, { ComposerResourceAttachments, SendMessage, PromptQueue }),

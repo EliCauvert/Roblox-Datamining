@@ -1,4 +1,7 @@
-﻿local Chat = game:GetService("Chat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local Chat = game:GetService("Chat")
 local ClientChatModules = Chat:WaitForChild("ClientChatModules")
 local ChatModules = Chat:WaitForChild("ChatModules")
 local ChatConstantsModule = require(ClientChatModules:WaitForChild("ChatConstants"))
@@ -18,13 +21,13 @@ if not ChatLocalizationModule.FormatMessageToSend or not ChatLocalizationModule.
 		return Formatted
 	end
 end
-local config = {
+local Data = {
 	ChatColor = ChatSettingsModule.ErrorMessageTextColor or Color3.fromRGB(245, 50, 50)
 }
 
 return function(p1)
-	-- upvalues: ChatSettingsModule (copy), DisplayNameHelpersModule (copy), ChatLocalizationModule (ref), config (copy), ChatConstantsModule (copy)
-	local function _(Text: string): string
+	-- upvalues: ChatSettingsModule (copy), DisplayNameHelpersModule (copy), ChatLocalizationModule (ref), Data (copy), ChatConstantsModule (copy)
+	local function GetSpeakerNameFromMessage(Text: string): string
 		local Segment: string = Text
 		
 		if string.sub(Text, 1, 1) == "\"" then
@@ -46,7 +49,7 @@ return function(p1)
 	end
 	
 	local function DoMuteCommand(p2, Text: string, p3)
-		-- upvalues: p1 (copy), ChatSettingsModule (upval), DisplayNameHelpersModule (upval), ChatLocalizationModule (upval), config (upval)
+		-- upvalues: p1 (copy), ChatSettingsModule (upval), DisplayNameHelpersModule (upval), ChatLocalizationModule (upval), Data (upval)
 		local Segment: string = Text
 		
 		if string.sub(Text, 1, 1) == "\"" then
@@ -75,19 +78,19 @@ return function(p1)
 			local Speaker1 = p1:GetSpeaker(UserNameFromChattedName)
 			
 			if UserNameFromChattedName2 == DisplayNameHelpersModule.CommandErrorCodes.ChattingToSelf then
-				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_DoMuteCommand_CannotMuteSelf", "You cannot mute yourself."), p3, config)
+				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_DoMuteCommand_CannotMuteSelf", "You cannot mute yourself."), p3, Data)
 				
 				return
 			end
 			if UserNameFromChattedName2 == DisplayNameHelpersModule.CommandErrorCodes.NoMatches then
-				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_MuteSpeaker_SpeakerDoesNotExist", string.format("Speaker '%s' does not exist.", (tostring(Segment))), "RBX_NAME", (tostring(UserNameFromChattedName))), p3, config)
+				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_MuteSpeaker_SpeakerDoesNotExist", string.format("Speaker '%s' does not exist.", (tostring(Segment))), "RBX_NAME", (tostring(UserNameFromChattedName))), p3, Data)
 				
 				return
 			end
 			if UserNameFromChattedName2 == DisplayNameHelpersModule.CommandErrorCodes.MultipleMatches then
 				local UsersWithDisplayNameString = DisplayNameHelpersModule.getUsersWithDisplayNameString(Segment, p2)
-				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("InGame.Chat.Response.DisplayNameMultipleMatches", "Warning: The following users have this display name: "), p3, config)
-				Speaker:SendSystemMessage(UsersWithDisplayNameString, p3, config)
+				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("InGame.Chat.Response.DisplayNameMultipleMatches", "Warning: The following users have this display name: "), p3, Data)
+				Speaker:SendSystemMessage(UsersWithDisplayNameString, p3, Data)
 				
 				return
 			end
@@ -100,7 +103,7 @@ return function(p1)
 	end
 	
 	local function DoUnmuteCommand(p2, Text: string, p3)
-		-- upvalues: p1 (copy), ChatSettingsModule (upval), DisplayNameHelpersModule (upval), ChatLocalizationModule (upval), config (upval)
+		-- upvalues: p1 (copy), ChatSettingsModule (upval), DisplayNameHelpersModule (upval), ChatLocalizationModule (upval), Data (upval)
 		local Segment: string = Text
 		
 		if string.sub(Text, 1, 1) == "\"" then
@@ -129,19 +132,19 @@ return function(p1)
 			local Speaker1 = p1:GetSpeaker(UserNameFromChattedName)
 			
 			if UserNameFromChattedName2 == DisplayNameHelpersModule.CommandErrorCodes.ChattingToSelf then
-				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_DoMuteCommand_CannotMuteSelf", "You cannot mute yourself."), p3, config)
+				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_DoMuteCommand_CannotMuteSelf", "You cannot mute yourself."), p3, Data)
 				
 				return
 			end
 			if UserNameFromChattedName2 == DisplayNameHelpersModule.CommandErrorCodes.NoMatches then
-				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_MuteSpeaker_SpeakerDoesNotExist", string.format("Speaker '%s' does not exist.", (tostring(UserNameFromChattedName))), "RBX_NAME", (tostring(UserNameFromChattedName))), p3, config)
+				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_MuteSpeaker_SpeakerDoesNotExist", string.format("Speaker '%s' does not exist.", (tostring(UserNameFromChattedName))), "RBX_NAME", (tostring(UserNameFromChattedName))), p3, Data)
 				
 				return
 			end
 			if UserNameFromChattedName2 == DisplayNameHelpersModule.CommandErrorCodes.MultipleMatches then
 				local UsersWithDisplayNameString = DisplayNameHelpersModule.getUsersWithDisplayNameString(Segment, p2)
-				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("InGame.Chat.Response.DisplayNameMultipleMatches", "Warning: The following users have this display name: "), p3, config)
-				Speaker:SendSystemMessage(UsersWithDisplayNameString, p3, config)
+				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("InGame.Chat.Response.DisplayNameMultipleMatches", "Warning: The following users have this display name: "), p3, Data)
+				Speaker:SendSystemMessage(UsersWithDisplayNameString, p3, Data)
 				
 				return
 			end
@@ -149,8 +152,6 @@ return function(p1)
 				Speaker:RemoveMutedSpeaker(Speaker1.Name)
 				local NameForDisplay = if ChatSettingsModule.PlayerDisplayNamesEnabled then Speaker1:GetNameForDisplay() else UserNameFromChattedName
 				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatMain_SpeakerHasBeenUnMuted", string.format("Speaker '%s' has been unmuted.", NameForDisplay), "RBX_NAME", NameForDisplay), p3)
-				
-				return
 			end
 		end
 	end

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(script.Parent["ReactRobloxHostTypes.roblox"])
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local _ = require(Parent.ReactReconciler)
@@ -18,31 +21,31 @@ local BlockingRoot = ReactReconcilerRobloxModule.ReactRootTags.BlockingRoot
 local ConcurrentRoot = ReactReconcilerRobloxModule.ReactRootTags.ConcurrentRoot
 local LegacyRoot = ReactReconcilerRobloxModule.ReactRootTags.LegacyRoot
 local Callback = nil
-local Module = {}
-Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
-function Module.new(p1, p2)
-	-- upvalues: Module (copy), Callback (ref), ConcurrentRoot (copy)
-	local self = setmetatable({}, Module)
-	self._internalRoot = Callback(p1, ConcurrentRoot, p2)
+function Module1.new(p1, p2)
+	-- upvalues: Module1 (copy), Callback (ref), ConcurrentRoot (copy)
+	local Meta = setmetatable({}, Module1)
+	Meta._internalRoot = Callback(p1, ConcurrentRoot, p2)
 	
-	return self
+	return Meta
 end
 
-local function _(p1, p2, p3)
-	-- upvalues: Module (copy), Callback (ref)
-	local self = setmetatable({}, Module)
-	self._internalRoot = Callback(p1, p2, p3)
+local function createBlockingRoot(p1, BlockingRoot, p2) --[[ Line: 73 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: Module1 (copy), Callback (ref)
+	local Meta = setmetatable({}, Module1)
+	Meta._internalRoot = Callback(p1, BlockingRoot, p2)
 	
-	return self
+	return Meta
 end
 
-function Module:render(p1)
+function Module1:render(p1)
 	-- upvalues: UpdateContainerFunction (copy)
 	UpdateContainerFunction(p1, self._internalRoot, nil)
 end
 
-function Module:unmount()
+function Module1:unmount()
 	-- upvalues: FlushSyncFunction (copy), UpdateContainerFunction (copy), UnmarkContainerAsRootFunction (copy), FlushPassiveEffectsFunction (copy)
 	local InternalRoot = self._internalRoot
 	local ContainerInfo = InternalRoot.containerInfo
@@ -56,45 +59,40 @@ function Module:unmount()
 	FlushPassiveEffectsFunction()
 end
 
-Callback = function(p1, BlockingRoot, p2)
+Callback = function(p1, ConcurrentRoot, p2)
 	-- upvalues: CreateContainerFunction (copy), MarkContainerAsRootFunction (copy), EnableEagerRootListeners (copy)
 	local IsHydrate: boolean = p2 ~= nil and p2.hydrate == true
 	local HydrationOptions = if p2 == nil then nil else p2.hydrationOptions
 	
 	if p2 == nil or p2.hydrationOptions == nil or p2.hydrationOptions.mutableSources then
 	end
-	local Container = CreateContainerFunction(p1, BlockingRoot, IsHydrate, HydrationOptions)
+	local Container = CreateContainerFunction(p1, ConcurrentRoot, IsHydrate, HydrationOptions)
 	MarkContainerAsRootFunction(Container.current, p1)
 	
 	return Container
 end
 
-local ReactRobloxRootModule = {
+local Module = {
 	isValidContainer = function(p1): boolean
 		return typeof(p1) == "Instance"
 	end,
 	createRoot = function(p1, p2)
-		-- upvalues: InvariantFunction (copy), Module (copy)
+		-- upvalues: InvariantFunction (copy), Module1 (copy)
 		InvariantFunction(typeof(p1) == "Instance", "createRoot(...): Target container is not a Roblox Instance.")
 		warnIfReactDOMContainerInDEV(p1)
 		
-		return Module.new(p1, p2)
+		return Module1.new(p1, p2)
 	end,
 	createBlockingRoot = function(p1, p2)
-		-- upvalues: InvariantFunction (copy), BlockingRoot (copy), Module (copy), Callback (ref)
+		-- upvalues: InvariantFunction (copy), BlockingRoot (copy), Module1 (copy), Callback (ref), createBlockingRoot (copy)
 		InvariantFunction(typeof(p1) == "Instance", "createRoot(...): Target container is not a Roblox Instance.")
 		warnIfReactDOMContainerInDEV(p1)
-		local self = setmetatable({}, Module)
-		self._internalRoot = Callback(p1, BlockingRoot, p2)
 		
-		return self
+		return createBlockingRoot(p1, BlockingRoot, p2)
 	end,
 	createLegacyRoot = function(p1, p2)
-		-- upvalues: LegacyRoot (copy), Module (copy), Callback (ref)
-		local self = setmetatable({}, Module)
-		self._internalRoot = Callback(p1, LegacyRoot, p2)
-		
-		return self
+		-- upvalues: LegacyRoot (copy), Module1 (copy), Callback (ref), createBlockingRoot (copy)
+		return createBlockingRoot(p1, LegacyRoot, p2)
 	end
 }
 
@@ -103,4 +101,4 @@ function warnIfReactDOMContainerInDEV(_)
 	local _ = ReactGlobalsModule.__DEV__
 end
 
-return ReactRobloxRootModule
+return Module

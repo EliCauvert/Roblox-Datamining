@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ShareSheet").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local Parent = script:FindFirstAncestor("ShareSheet").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local UserTileModule = require(Parent.UserTile)
@@ -29,7 +32,7 @@ return {
 		local Size1400 = UseTokensResult.Size.Size_1400
 		local Small: number = UseTokensResult.Padding.Small
 		local XSmall: number = UseTokensResult.Padding.XSmall
-		local config = {
+		local Data = {
 			avatarSize = Size1400,
 			rowVerticalPadding = Small,
 			wrapperVerticalPadding = XSmall,
@@ -43,15 +46,15 @@ return {
 			Wrapper = ReactModule.createElement(View, {
 				tag = "size-full-0 auto-y",
 				padding = {
-					top = UDim.new(0, config.wrapperVerticalPadding),
-					bottom = UDim.new(0, config.wrapperVerticalPadding)
+					top = UDim.new(0, Data.wrapperVerticalPadding),
+					bottom = UDim.new(0, Data.wrapperVerticalPadding)
 				}
 			}, {
 				Row = ReactModule.createElement(View, {
 					tag = "row align-y-center gap-medium size-full-0 auto-y radius-medium",
 					padding = {
-						top = UDim.new(0, config.rowVerticalPadding),
-						bottom = UDim.new(0, config.rowVerticalPadding)
+						top = UDim.new(0, Data.rowVerticalPadding),
+						bottom = UDim.new(0, Data.rowVerticalPadding)
 					},
 					onActivated = if IsIsLoading then nil else p1.onActivated,
 					selection = { Selectable = not IsIsLoading },
@@ -59,7 +62,7 @@ return {
 				}, {
 					Leading = ReactModule.createElement(View, {
 						LayoutOrder = 1,
-						Size = UDim2.fromOffset(config.avatarSize, config.avatarSize),
+						Size = UDim2.fromOffset(Data.avatarSize, Data.avatarSize),
 						testId = if Leading.secondUserId then `{TestId}--avatar-pile` else `{TestId}--avatar`
 					}, {
 						Tile = if IsIsLoading then ReactModule.createElement(Skeleton, {

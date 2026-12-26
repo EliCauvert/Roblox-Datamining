@@ -1,11 +1,16 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
+local FFlagLuaAppDefaultHttpRetry = require(Parent.SharedFlags).FFlagLuaAppDefaultHttpRetry
 local _ = require(AppChat.types)
 local ConstantsModule = require(AppChat.Constants)
 local ConstructGameThumbnailUrlModule = require(AppChat.Utils.constructGameThumbnailUrl)
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local SignalsModule = require(Parent.Signals)
+local EventStream = require(Parent.Analytics).AnalyticsReporters.EventStream
 local MemoFunction = ReactModule.memo
 local UseCallbackFunction = ReactModule.useCallback
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -18,6 +23,7 @@ local Logger = require(Parent.Loggers).Logger
 local GameCardContainer1 = Logger.new(Logger, "GameCardContainer")
 local WithLocalizationFunction = require(Parent.Localization).withLocalization
 local GameParams = require(Parent.ExperienceService).GameParams
+local EventIngest = require(Parent.Analytics).AnalyticsReporters.EventIngest
 local ApiFetchGameDetails = require(Parent.GameDetailRodux).GameDetails.ApiFetchGameDetails
 local ApiFetchPlayabilityStatus = require(Parent.PlayabilityRodux).PlayabilityStatus.ApiFetchPlayabilityStatus
 local ReportAnEventModule = require(script.Parent.ReportAnEvent)
@@ -37,25 +43,26 @@ local AppGame = RoactServices.AppGame
 local ExperienceService = require(Parent.ExperienceService).ExperienceService
 local SetGamePlaySessionFunction = require(Parent.RobloxAppSessionization).SetGamePlaySession
 local HttpRequestModule = require(Parent.HttpRequest)
+local ConfigResult = HttpRequestModule.config({
+	requestFunction = function(p1, p2, p3)
+		-- upvalues: GameCardContainer1 (copy), HttpRequestModule (copy)
+		GameCardContainer1:info("Fetching: {}", string.format("[ requestMethod = %q, url = %q ]", p2, p1))
+		
+		return HttpRequestModule.requestFunctions.HttpRbxApi(p1, p2, p3)
+	end,
+	maxRetryCount = if FFlagLuaAppDefaultHttpRetry then game:DefineFastInt("GameCardContainerHttpRetryCount", 4) else nil
+})
 local EnumScreensModule = require(AppChat.EnumScreens)
 local AppChatShutdownBeforeLaunch = game:DefineFastFlag("AppChatShutdownBeforeLaunch", false)
 local FFlagAppChatEarlyTestingLinksModule = require(AppChat.Flags.FFlagAppChatEarlyTestingLinks)
-local config = {
+local Data = {
 	placeId = nil,
 	universeId = nil,
 	conversationId = nil,
 	luaChatPlayTogetherEnabled = nil,
-	networkImpl = HttpRequestModule.config({
-		requestFunction = function(p1, p2, p3)
-			-- upvalues: GameCardContainer1 (copy), HttpRequestModule (copy)
-			GameCardContainer1:info("Fetching: {}", string.format("[ requestMethod = %q, url = %q ]", p2, p1))
-			
-			return HttpRequestModule.requestFunctions.HttpRbxApi(p1, p2, p3)
-		end,
-		maxRetryCount = if require(Parent.SharedFlags).FFlagLuaAppDefaultHttpRetry then game:DefineFastInt("GameCardContainerHttpRetryCount", 4) else nil
-	}),
-	eventStream = require(Parent.Analytics).AnalyticsReporters.EventStream.new((game:GetService("RbxAnalyticsService"))),
-	eventIngest = require(Parent.Analytics).AnalyticsReporters.EventIngest.new((game:GetService("EventIngestService"))),
+	networkImpl = ConfigResult,
+	eventStream = EventStream.new((game:GetService("RbxAnalyticsService"))),
+	eventIngest = EventIngest.new((game:GetService("EventIngestService"))),
 	onDetailsOpened = function() end,
 	onPlayButtonActivated = function(JoinResult)
 		-- upvalues: SetGamePlaySessionFunction (copy), SessionType (copy), ReportAnEventModule (copy), CryoModule (copy), FFlagAppChatEarlyTestingLinksModule (copy), GameParams (copy), AppChatShutdownBeforeLaunch (copy), ExperienceService (copy)
@@ -65,7 +72,7 @@ local config = {
 		ReportAnEventModule(JoinResult, "clickBtnFromLinkCardInChat", "touch")
 		
 		if PlaceId then
-			local function v38(JoinAttemptId)
+			local function v42(JoinAttemptId)
 				-- upvalues: JoinResult (ref), CryoModule (upval), ReportAnEventModule (upval)
 				JoinResult = CryoModule.Dictionary.join(JoinResult, { joinAttemptId = JoinAttemptId })
 				ReportAnEventModule(JoinResult, "gamePlayIntent", "PlayGameFromLinkCard")
@@ -76,7 +83,7 @@ local config = {
 			if AppChatShutdownBeforeLaunch then
 				game:Shutdown()
 			end
-			ExperienceService:LaunchExperience(FromParamsResult, "PlayGameFromLinkCard", v38)
+			ExperienceService:LaunchExperience(FromParamsResult, "PlayGameFromLinkCard", v42)
 		end
 	end,
 	openDetails = function(JoinResult)
@@ -94,28 +101,28 @@ local config = {
 	end
 }
 
-local function _(p1, p2)
-	return p1.GameDetails[p2] or {}
+local function getGameDetails(p1, UniverseId) --[[ Line: 167 | Recovered 1 call inlined by the compiler ]]
+	return p1.GameDetails[UniverseId] or {}
 end
 
-local _ = function(p1, p2)
-	return p1.PlayabilityStatus[p2] or {}
+local function getGamePlayabilityStatus(p1, UniverseId) --[[ Line: 171 | Recovered 1 call inlined by the compiler ]]
+	return p1.PlayabilityStatus[UniverseId] or {}
 end
 
 function GameCardContainer(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseSelectorFunction (copy), UseCallbackFunction (copy), ConstructGameThumbnailUrlModule (copy), ConstantsModule (copy), UseIsExternalNavigationAvailableModule (copy), EnumScreensModule (copy), UseDispatchFunction (copy), ApiFetchGameDetails (copy), ApiFetchPlayabilityStatus (copy), DataHydrationModule (copy), SignalsModule (copy), UseMemoFunction (copy), UseSignalStateFunction (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), UseEffectFunction (copy), ChatConversationTelemetryEventsModule (copy), ReactModule (copy), GameAssetCardModule (copy), FFlagAppChatEarlyTestingLinksModule (copy), RoundedVariantModule (copy), GameCardGroupableModule (copy), WithLocalizationFunction (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Data (copy), UseSelectorFunction (copy), UseCallbackFunction (copy), ConstructGameThumbnailUrlModule (copy), ConstantsModule (copy), UseIsExternalNavigationAvailableModule (copy), EnumScreensModule (copy), UseDispatchFunction (copy), ApiFetchGameDetails (copy), ApiFetchPlayabilityStatus (copy), DataHydrationModule (copy), SignalsModule (copy), UseMemoFunction (copy), UseSignalStateFunction (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), UseEffectFunction (copy), ChatConversationTelemetryEventsModule (copy), ReactModule (copy), GameAssetCardModule (copy), FFlagAppChatEarlyTestingLinksModule (copy), RoundedVariantModule (copy), GameCardGroupableModule (copy), WithLocalizationFunction (copy), getGameDetails (copy), getGamePlayabilityStatus (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	
 	if not JoinResult.universeId then
 		assert("universeId does not exist", "universeId does not exist")
 	end
 	local UseSelectorResult = UseSelectorFunction(UseCallbackFunction(function(p2)
-		-- upvalues: JoinResult (copy)
-		return p2.GameDetails[JoinResult.universeId] or {}
+		-- upvalues: JoinResult (copy), getGameDetails (upval)
+		return getGameDetails(p2, JoinResult.universeId)
 	end, { JoinResult.universeId }))
 	local UseSelectorResult1 = UseSelectorFunction(UseCallbackFunction(function(p2)
-		-- upvalues: JoinResult (copy)
-		return p2.PlayabilityStatus[JoinResult.universeId] or {}
+		-- upvalues: JoinResult (copy), getGamePlayabilityStatus (upval)
+		return getGamePlayabilityStatus(p2, JoinResult.universeId)
 	end, { JoinResult.universeId }))
 	local ConstructGameThumbnailUrlModuleResult = ConstructGameThumbnailUrlModule(JoinResult.placeId, ConstantsModule.GameCard.THUMBNAIL_WIDTH, ConstantsModule.GameCard.THUMBNAIL_HEIGHT)
 	local RbxthumbName: string = `rbxthumb://type=GameIcon&id={JoinResult.universeId}&w={150}&h={150}`
@@ -159,8 +166,6 @@ function GameCardContainer(p1)
 		
 		if UniverseId then
 			FetchGameData(JoinResult.networkImpl, UniverseId)
-			
-			return
 		end
 	end, { JoinResult.universeId, JoinResult.networkImpl })
 	local UseCallbackResult = UseCallbackFunction(function()
@@ -202,38 +207,42 @@ function GameCardContainer(p1)
 		local UseCallbackResult4 = if JoinResult.onPlayButtonActivated then UseCallbackResult1 else nil
 		local UseCallbackResult5 = if JoinResult.openDetails then UseCallbackResult2 else nil
 		
-		return if JoinResult.groupShape then ReactModule.createElement(GameAssetCardModule, {
-			gameName = JoinResult.gameName,
-			gameThumbnail = JoinResult.gameThumbnail,
-			gameRating = JoinResult.gameRating,
-			gamePlayerCount = JoinResult.gamePlayerCount,
-			isLoading = NoUniverseId,
-			onPlayButtonActivated = UseCallbackResult4,
-			playButtonLabel = JoinResult.playButtonLabel,
-			onThumbnailActivated = UseCallbackResult3,
-			onMetadataActivated = UseCallbackResult5,
-			groupShape = JoinResult.groupShape,
-			mediaRef = JoinResult.mediaRef,
-			LayoutOrder = JoinResult.layoutOrder
-		}) else ReactModule.createElement(GameCardGroupableModule, {
-			thumbnailAspectRatio = 1.7777777777777777,
-			gameName = JoinResult.gameName,
-			gameDescription = JoinResult.gameDescription,
-			gameThumbnail = JoinResult.gameThumbnail,
-			gameRating = JoinResult.gameRating,
-			gamePlayerCount = JoinResult.gamePlayerCount,
-			thumbnailRoundedVariant = if JoinResult.isStartOfGroup then RoundedVariantModule.Top elseif JoinResult.isIncoming then RoundedVariantModule.TopRight else RoundedVariantModule.TopLeft,
-			shouldShowPlayButton = if JoinResult.isPlayButtonEnabled and JoinResult.playabilityStatus then if FFlagAppChatEarlyTestingLinksModule and JoinResult.isPlayButtonEnabled and JoinResult.isEarlyTesting then true else JoinResult.playabilityStatus.isPlayable == true elseif FFlagAppChatEarlyTestingLinksModule and JoinResult.isPlayButtonEnabled and JoinResult.isEarlyTesting then true else false,
-			onPlayButtonActivated = UseCallbackResult4,
-			playButtonLabel = JoinResult.playButtonLabel,
-			onThumbnailActivated = UseCallbackResult3,
-			onMetadataActivated = UseCallbackResult5,
-			isRepliedTo = JoinResult.isRepliedTo,
-			isIncoming = JoinResult.isIncoming,
-			isPending = JoinResult.isPending,
-			isLoading = NoUniverseId,
-			LayoutOrder = JoinResult.layoutOrder
-		})
+		if JoinResult.groupShape then
+			return ReactModule.createElement(GameAssetCardModule, {
+				gameName = JoinResult.gameName,
+				gameThumbnail = JoinResult.gameThumbnail,
+				gameRating = JoinResult.gameRating,
+				gamePlayerCount = JoinResult.gamePlayerCount,
+				isLoading = NoUniverseId,
+				onPlayButtonActivated = UseCallbackResult4,
+				playButtonLabel = JoinResult.playButtonLabel,
+				onThumbnailActivated = UseCallbackResult3,
+				onMetadataActivated = UseCallbackResult5,
+				groupShape = JoinResult.groupShape,
+				mediaRef = JoinResult.mediaRef,
+				LayoutOrder = JoinResult.layoutOrder
+			})
+		else
+			return ReactModule.createElement(GameCardGroupableModule, {
+				thumbnailAspectRatio = 1.7777777777777777,
+				gameName = JoinResult.gameName,
+				gameDescription = JoinResult.gameDescription,
+				gameThumbnail = JoinResult.gameThumbnail,
+				gameRating = JoinResult.gameRating,
+				gamePlayerCount = JoinResult.gamePlayerCount,
+				thumbnailRoundedVariant = if JoinResult.isStartOfGroup then RoundedVariantModule.Top elseif JoinResult.isIncoming then RoundedVariantModule.TopRight else RoundedVariantModule.TopLeft,
+				shouldShowPlayButton = if JoinResult.isPlayButtonEnabled and JoinResult.playabilityStatus then if FFlagAppChatEarlyTestingLinksModule and JoinResult.isPlayButtonEnabled and JoinResult.isEarlyTesting then true else JoinResult.playabilityStatus.isPlayable == true elseif FFlagAppChatEarlyTestingLinksModule and JoinResult.isPlayButtonEnabled and JoinResult.isEarlyTesting then true else false,
+				onPlayButtonActivated = UseCallbackResult4,
+				playButtonLabel = JoinResult.playButtonLabel,
+				onThumbnailActivated = UseCallbackResult3,
+				onMetadataActivated = UseCallbackResult5,
+				isRepliedTo = JoinResult.isRepliedTo,
+				isIncoming = JoinResult.isIncoming,
+				isPending = JoinResult.isPending,
+				isLoading = NoUniverseId,
+				LayoutOrder = JoinResult.layoutOrder
+			})
+		end
 	end
 	
 	return WithLocalizationFunction({

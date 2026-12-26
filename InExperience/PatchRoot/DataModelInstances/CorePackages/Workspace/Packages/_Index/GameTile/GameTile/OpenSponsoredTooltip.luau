@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GameTile").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("GameTile").Parent
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local CentralOverlayType = RobloxAppEnumsModule.CentralOverlayType
 local AppPage = RobloxAppEnumsModule.AppPage
@@ -17,14 +20,12 @@ return function(Touch)
 			
 			return
 		end
-		local config = { name = AppPage.SponsoredTooltipPeekView }
+		local Data = { name = AppPage.SponsoredTooltipPeekView }
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-			
-			return
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			p1:dispatch(NavigateDownFunction(config))
+			p1:dispatch(NavigateDownFunction(Data))
 		end
 	end
 end

@@ -1,12 +1,15 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.internal.Delimiter)
 local _ = require(CommonMark.parser.beta.Position)
 local _ = require(CommonMark.node.Text)
-local BracketModule = {}
-BracketModule.__index = BracketModule
+local Module = {}
+Module.__index = Module
 
-local function _(MarkerNode, MarkerPosition, BracketNode, BracketPosition, ContentPosition, Previous, PreviousDelimiter)
-	-- upvalues: BracketModule (copy)
+local function new(MarkerNode, MarkerPosition, BracketNode, BracketPosition, ContentPosition, Previous, PreviousDelimiter) --[[ Line: 47 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		allowed = true,
 		bracketAfter = false,
@@ -18,11 +21,11 @@ local function _(MarkerNode, MarkerPosition, BracketNode, BracketPosition, Conte
 		contentPosition = ContentPosition,
 		previous = Previous,
 		previousDelimiter = PreviousDelimiter
-	}, BracketModule))
+	}, Module))
 end
 
-function BracketModule.link(BracketNode, BracketPosition, ContentPosition, Previous, PreviousDelimiter)
-	-- upvalues: BracketModule (copy)
+function Module.link(BracketNode, BracketPosition, ContentPosition, Previous, PreviousDelimiter)
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		markerNode = nil,
 		markerPosition = nil,
@@ -34,23 +37,12 @@ function BracketModule.link(BracketNode, BracketPosition, ContentPosition, Previ
 		contentPosition = ContentPosition,
 		previous = Previous,
 		previousDelimiter = PreviousDelimiter
-	}, BracketModule))
+	}, Module))
 end
 
-function BracketModule.withMarker(MarkerNode, MarkerPosition, BracketNode, BracketPosition, ContentPosition, Previous, PreviousDelimiter)
-	-- upvalues: BracketModule (copy)
-	return (setmetatable({
-		allowed = true,
-		bracketAfter = false,
-		contentNestingDepth = 0,
-		markerNode = MarkerNode,
-		markerPosition = MarkerPosition,
-		bracketNode = BracketNode,
-		bracketPosition = BracketPosition,
-		contentPosition = ContentPosition,
-		previous = Previous,
-		previousDelimiter = PreviousDelimiter
-	}, BracketModule))
+function Module.withMarker(MarkerNode, MarkerPosition, BracketNode, BracketPosition, ContentPosition, Previous, PreviousDelimiter)
+	-- upvalues: Module (copy), new (copy)
+	return new(MarkerNode, MarkerPosition, BracketNode, BracketPosition, ContentPosition, Previous, PreviousDelimiter)
 end
 
-return BracketModule
+return Module

@@ -1,23 +1,26 @@
-﻿local SduiConditionKey = require(script:FindFirstAncestor("SduiCoreSystem").ConditionalProps.SduiConditionalPropTypes).SduiConditionKey
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local SduiConditionKey = require(script:FindFirstAncestor("SduiCoreSystem").ConditionalProps.SduiConditionalPropTypes).SduiConditionKey
 
 return function(List, p1)
 	-- upvalues: SduiConditionKey (copy)
-	local t = {}
+	local T = {}
 	
 	if not List then
-		return t
+		return T
 	end
 	assert(List, "allConditionalProps must exist")
 	local Flag = nil
 	
-	for i, value in List do
+	for i, Value in List do
 		Flag = nil
 		
-		if value.conditions then
-			for i1, condition in value.conditions do
+		if Value.conditions then
+			for i1, Condition in Value.conditions do
 				if i1 == SduiConditionKey.friendInGame then
 					Flag = true
-					local v1 = p1[tostring(condition)]
+					local v1 = p1[tostring(Condition)]
 					
 					if v1 then
 						for _ in v1 do
@@ -26,12 +29,10 @@ return function(List, p1)
 						end
 					end
 					if Flag then break end
-				else
-					continue
 				end
 			end
 		end
-		t[i] = Flag
+		T[i] = Flag
 	end
-	return t
+	return T
 end

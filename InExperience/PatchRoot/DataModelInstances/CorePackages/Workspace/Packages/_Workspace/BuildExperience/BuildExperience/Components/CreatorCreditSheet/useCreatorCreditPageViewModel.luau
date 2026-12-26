@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
+
+local HttpService = game:GetService("HttpService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local DataHydrationModule = require(Parent.DataHydration)
@@ -17,7 +20,7 @@ local GetBuildCreatorCreditRefreshStoreModule = require(BuildExperience.Stores.G
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local DataStatus = DataHydrationModule.DataStatus
 
-local function _(): string
+local function getIsInExperience(): string --[[ Line: 28 | Recovered 8 calls inlined by the compiler ]]
 	return if game.GameId == 0 then "false" else "true"
 end
 
@@ -36,48 +39,49 @@ local function addSaveFailureParameters(p1, p2)
 end
 
 local function getLimitParameters(p1, p2, p3)
-	-- upvalues: addSaveFailureParameters (copy)
-	local config = {
-		isInExperience = if game.GameId == 0 then "false" else "true",
+	-- upvalues: addSaveFailureParameters (copy), getIsInExperience (copy)
+	local Data = {
+		isInExperience = getIsInExperience(),
 		limitType = if p1 == nil then "none" else "custom",
 		previousLimitType = if p2.dailyLimitSet then "custom" else "none"
 	}
 	
 	if p1 ~= nil then
-		config.dailyLimit = tostring(p1)
+		Data.dailyLimit = tostring(p1)
 	end
 	if p2.dailyLimitSet then
-		config.previousDailyLimit = tostring(p2.dailyLimit)
+		Data.previousDailyLimit = tostring(p2.dailyLimit)
 	end
-	addSaveFailureParameters(config, p3)
+	addSaveFailureParameters(Data, p3)
 	
-	return config
+	return Data
 end
 
-local _ = function(p1, p2)
-	-- upvalues: addSaveFailureParameters (copy)
-	local config = {
-		isInExperience = if game.GameId == 0 then "false" else "true",
-		enabled = if p1 then "true" else "false"
+local function getToggleParameters(AdditionalUsageEnabled, p1) --[[ Line: 67 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: addSaveFailureParameters (copy), getIsInExperience (copy)
+	local Data = {
+		isInExperience = getIsInExperience(),
+		enabled = if AdditionalUsageEnabled then "true" else "false"
 	}
-	addSaveFailureParameters(config, p2)
+	addSaveFailureParameters(Data, p1)
 	
-	return config
+	return Data
 end
 
 return function()
-	-- upvalues: CreatorCreditModule (copy), ReactModule (copy), SignalsReactModule (copy), DataStatus (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), SendBuildExperienceEventModule (copy), addSaveFailureParameters (copy), getLimitParameters (copy), FFlagBuildExperienceModelPickerModule (copy), GetBuildCreatorCreditRefreshStoreModule (copy), UseOpenBuyRobuxWebViewModule (copy), HttpService (copy), UseRefreshCreatorCreditOnUnhideModule (copy), GetHoursUntilResetModule (copy), CreatorCreditConfigModule (copy)
+	-- upvalues: CreatorCreditModule (copy), ReactModule (copy), SignalsReactModule (copy), DataStatus (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), SendBuildExperienceEventModule (copy), addSaveFailureParameters (copy), getLimitParameters (copy), FFlagBuildExperienceModelPickerModule (copy), GetBuildCreatorCreditRefreshStoreModule (copy), UseOpenBuyRobuxWebViewModule (copy), HttpService (copy), UseRefreshCreatorCreditOnUnhideModule (copy), GetHoursUntilResetModule (copy), CreatorCreditConfigModule (copy), getIsInExperience (copy), getToggleParameters (copy)
 	local CreatorCreditStore = CreatorCreditModule.getCreatorCreditStore(false)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CreatorCreditStore (copy)
+		return CreatorCreditStore.getQuotaSummary()
+	end, { CreatorCreditStore })
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: CreatorCreditStore (copy)
 		return CreatorCreditStore.getDailyLimit()
 	end, { CreatorCreditStore })
-	local UseSignalStateResult = SignalsReactModule.useSignalState(ReactModule.useMemo(function()
-		-- upvalues: CreatorCreditStore (copy)
-		return CreatorCreditStore.getQuotaSummary()
-	end, { CreatorCreditStore }).data)
-	local UseSignalStateResult1 = SignalsReactModule.useSignalState(UseMemoResult.data)
-	local UseSignalStateResult2 = SignalsReactModule.useSignalState(UseMemoResult.status)
+	local UseSignalStateResult = SignalsReactModule.useSignalState(UseMemoResult.data)
+	local UseSignalStateResult1 = SignalsReactModule.useSignalState(UseMemoResult1.data)
+	local UseSignalStateResult2 = SignalsReactModule.useSignalState(UseMemoResult1.status)
 	local UseSignalStateResult1_1 = UseSignalStateResult1 or (if UseSignalStateResult then UseSignalStateResult.limitSettings else nil)
 	local RobuxBalance = if UseSignalStateResult then UseSignalStateResult.robuxBalance else 0
 	local RobuxSpentToday = if UseSignalStateResult then UseSignalStateResult.robuxSpentToday else 0
@@ -102,16 +106,14 @@ return function()
 		if UseRefResult.current == Current then
 			UseStateResult2_1(false)
 			UseStateResult2_2(p1)
-			
-			return
 		end
 	end, {})
 	local UseResult2 = ReactModule.useCallback(function(AdditionalUsageEnabled)
-		-- upvalues: HasUseSignalStateResult1 (copy), UseStateResult1 (copy), UseSignalStateResult1_1 (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), SendBuildExperienceEventModule (upval), UseResult (copy), CreatorCreditStore (copy), UseResult1 (copy), addSaveFailureParameters (upval)
+		-- upvalues: HasUseSignalStateResult1 (copy), UseStateResult1 (copy), UseSignalStateResult1_1 (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), SendBuildExperienceEventModule (upval), UseResult (copy), CreatorCreditStore (copy), UseResult1 (copy), addSaveFailureParameters (upval), getIsInExperience (upval), getToggleParameters (upval)
 		if not HasUseSignalStateResult1 or UseStateResult1 or UseSignalStateResult1_1 == nil then return end
 		if FFlagBuildExperienceAdsAndRobuxTelemetryModule then
 			SendBuildExperienceEventModule("CREATOR_CREDIT_ADDITIONAL_USAGE_TOGGLE", {}, {
-				isInExperience = if game.GameId == 0 then "false" else "true",
+				isInExperience = getIsInExperience(),
 				enabled = if AdditionalUsageEnabled then "true" else "false"
 			})
 		end
@@ -121,25 +123,20 @@ return function()
 			dailyLimitSet = UseSignalStateResult1_1.dailyLimitSet,
 			dailyLimit = UseSignalStateResult1_1.dailyLimit
 		}):andThen(function()
-			-- upvalues: FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), SendBuildExperienceEventModule (upval), AdditionalUsageEnabled (copy), UseResult1 (upval), UseResultResult (copy)
+			-- upvalues: FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), SendBuildExperienceEventModule (upval), AdditionalUsageEnabled (copy), UseResult1 (upval), UseResultResult (copy), getIsInExperience (upval)
 			if FFlagBuildExperienceAdsAndRobuxTelemetryModule then
 				SendBuildExperienceEventModule("CREATOR_CREDIT_ADDITIONAL_USAGE_TOGGLE_SUCCESS", {}, {
-					isInExperience = if game.GameId == 0 then "false" else "true",
+					isInExperience = getIsInExperience(),
 					enabled = if AdditionalUsageEnabled then "true" else "false"
 				})
 			end
 			UseResult1(UseResultResult, false)
 		end):catch(function(Err)
-			-- upvalues: FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), SendBuildExperienceEventModule (upval), AdditionalUsageEnabled (copy), addSaveFailureParameters (upval), UseResult1 (upval), UseResultResult (copy)
+			-- upvalues: FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), SendBuildExperienceEventModule (upval), AdditionalUsageEnabled (copy), addSaveFailureParameters (upval), UseResult1 (upval), UseResultResult (copy), getIsInExperience (upval), getToggleParameters (upval)
 			if FFlagBuildExperienceAdsAndRobuxTelemetryModule then
-				local v1 = "CREATOR_CREDIT_ADDITIONAL_USAGE_TOGGLE_FAILURE"
-				local t = {}
-				local config = {
-					isInExperience = if game.GameId == 0 then "false" else "true",
-					enabled = if AdditionalUsageEnabled then "true" else "false"
-				}
-				addSaveFailureParameters(config, Err)
-				SendBuildExperienceEventModule(v1, t, config)
+				local Str = "CREATOR_CREDIT_ADDITIONAL_USAGE_TOGGLE_FAILURE"
+				local T = {}
+				SendBuildExperienceEventModule(Str, T, getToggleParameters(AdditionalUsageEnabled, Err))
 			end
 			UseResult1(UseResultResult, true)
 		end)
@@ -148,11 +145,11 @@ return function()
 		UseSignalStateResult1_1, HasUseSignalStateResult1
 	})
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: HasUseSignalStateResult1 (copy), UseStateResult1 (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), SendBuildExperienceEventModule (upval), DailyLimit (copy), UseStateResult2_2 (copy), UseStateResult2 (copy)
+		-- upvalues: HasUseSignalStateResult1 (copy), UseStateResult1 (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), SendBuildExperienceEventModule (upval), DailyLimit (copy), UseStateResult2_2 (copy), UseStateResult2 (copy), getIsInExperience (upval)
 		if HasUseSignalStateResult1 and not UseStateResult1 then
 			if FFlagBuildExperienceAdsAndRobuxTelemetryModule then
 				SendBuildExperienceEventModule("CREATOR_CREDIT_LIMIT_SHEET_OPEN", {}, {
-					isInExperience = if game.GameId == 0 then "false" else "true",
+					isInExperience = getIsInExperience(),
 					mode = if DailyLimit == nil then "set" else "manage"
 				})
 			end
@@ -188,19 +185,15 @@ return function()
 				end
 				UseResult1(UseResultResult, true)
 			end)
-			
-			return
 		end
 	end, {
 		UseResult, CreatorCreditStore, UseResult1, UseStateResult1,
 		UseSignalStateResult1_1, HasUseSignalStateResult1
 	})
 	local UseResult5 = ReactModule.useCallback(function()
-		-- upvalues: FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), UseStateResult1 (copy), SendBuildExperienceEventModule (upval), UseStateResult2 (copy)
+		-- upvalues: FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), UseStateResult1 (copy), SendBuildExperienceEventModule (upval), UseStateResult2 (copy), getIsInExperience (upval)
 		if FFlagBuildExperienceAdsAndRobuxTelemetryModule and not UseStateResult1 then
-			SendBuildExperienceEventModule("CREATOR_CREDIT_LIMIT_SHEET_CANCEL", {}, {
-				isInExperience = if game.GameId == 0 then "false" else "true"
-			})
+			SendBuildExperienceEventModule("CREATOR_CREDIT_LIMIT_SHEET_CANCEL", {}, { isInExperience = getIsInExperience() })
 		end
 		UseStateResult2(false)
 	end, {
@@ -210,19 +203,17 @@ return function()
 		-- upvalues: FFlagBuildExperienceModelPickerModule (upval), GetBuildCreatorCreditRefreshStoreModule (upval), CreatorCreditStore (copy)
 		if FFlagBuildExperienceModelPickerModule then
 			GetBuildCreatorCreditRefreshStoreModule(false).refresh()
-			
-			return
 		else
 			CreatorCreditStore.refreshQuotaSummary():catch(function() end)
 		end
 	end, { CreatorCreditStore })
 	local UseOpenBuyRobuxWebViewModuleResult = UseOpenBuyRobuxWebViewModule(UseResult6)
 	local UseResult7 = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then ReactModule.useCallback(function()
-		-- upvalues: HttpService (upval), SendBuildExperienceEventModule (upval), UseOpenBuyRobuxWebViewModuleResult (copy)
+		-- upvalues: HttpService (upval), SendBuildExperienceEventModule (upval), UseOpenBuyRobuxWebViewModuleResult (copy), getIsInExperience (upval)
 		local Guid = HttpService:GenerateGUID(false)
 		SendBuildExperienceEventModule("BUY_ROBUX_CLICK", {}, {
 			context = "creator_credit_page",
-			isInExperience = if game.GameId == 0 then "false" else "true",
+			isInExperience = getIsInExperience(),
 			buyRobuxAttemptId = Guid
 		})
 		UseOpenBuyRobuxWebViewModuleResult({ context = "creator_credit_page", id = Guid })

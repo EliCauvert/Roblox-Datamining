@@ -1,13 +1,17 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 17.6ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local _ = require(Parent1.Parent.LuauPolyfill)
 local _ = require(Parent1.error)
+local TokenKindModule = require(Parent.tokenKind)
 local Location = require(Parent.ast).Location
 local Source = require(Parent.source).Source
 local LexerModule = require(Parent.lexer)
 local Lexer = LexerModule.Lexer
 local IsPunctuatorTokenKindFunction = LexerModule.isPunctuatorTokenKind
-local TokenKind = require(Parent.tokenKind).TokenKind
+local TokenKind = TokenKindModule.TokenKind
 local DirectiveLocation = require(Parent.directiveLocation).DirectiveLocation
 local Kind = require(Parent.kinds).Kind
 local SyntaxErrorFunction = require(script.Parent.Parent.error.syntaxError).syntaxError
@@ -43,10 +47,9 @@ end
 
 function Module.new(NewResult, Options)
 	-- upvalues: Source (copy), Lexer (copy), Module (copy)
-	return (setmetatable({
-		_lexer = Lexer.new(if typeof(NewResult) == "string" then Source.new(NewResult) else NewResult),
-		_options = Options
-	}, Module))
+	local NewSource = if typeof(NewResult) == "string" then Source.new(NewResult) else NewResult
+	
+	return (setmetatable({ _lexer = Lexer.new(NewSource), _options = Options }, Module))
 end
 
 function Module:parseName()
@@ -171,9 +174,13 @@ function Module:parseSelectionSet()
 	}
 end
 
-function Module.parseSelection(p1)
+function Module:parseSelection()
 	-- upvalues: TokenKind (copy)
-	return if p1:peek(TokenKind.SPREAD) then p1:parseFragment() else p1:parseField()
+	if self:peek(TokenKind.SPREAD) then
+		return self:parseFragment()
+	else
+		return self:parseField()
+	end
 end
 
 function Module:parseField()
@@ -390,11 +397,11 @@ end
 
 function Module:parseDirectives(p1)
 	-- upvalues: TokenKind (copy)
-	local List = {}
+	local ParseDirectiveResults = {}
 	while self:peek(TokenKind.AT) do
-		table.insert(List, self:parseDirective(p1))
+		table.insert(ParseDirectiveResults, self:parseDirective(p1))
 	end
-	return List
+	return ParseDirectiveResults
 end
 
 function Module:parseDirective(p2)
@@ -541,9 +548,13 @@ function Module:parseObjectTypeDefinition()
 	}
 end
 
-function Module.parseImplementsInterfaces(p2)
+function Module:parseImplementsInterfaces()
 	-- upvalues: TokenKind (copy)
-	return if p2:expectOptionalKeyword("implements") then p2:delimitedMany(TokenKind.AMP, p2.parseNamedType) else {}
+	if self:expectOptionalKeyword("implements") then
+		return self:delimitedMany(TokenKind.AMP, self.parseNamedType)
+	else
+		return {}
+	end
 end
 
 function Module:parseFieldsDefinition()
@@ -628,15 +639,15 @@ end
 
 function Module:parseUnionMemberTypes()
 	-- upvalues: TokenKind (copy)
-	local List = {}
+	local ParseNamedTypeResults = {}
 	
 	if self:expectOptionalToken(TokenKind.EQUALS) then
 		self:expectOptionalToken(TokenKind.PIPE)
 		repeat
-			table.insert(List, self:parseNamedType())
+			table.insert(ParseNamedTypeResults, self:parseNamedType())
 		until not self:expectOptionalToken(TokenKind.PIPE)
 	end
-	return List
+	return ParseNamedTypeResults
 end
 
 function Module:parseEnumTypeDefinition()
@@ -890,11 +901,11 @@ end
 function Module:parseDirectiveLocations()
 	-- upvalues: TokenKind (copy)
 	self:expectOptionalToken(TokenKind.PIPE)
-	local List = {}
+	local ParseDirectiveLocationResults = {}
 	repeat
-		table.insert(List, self:parseDirectiveLocation())
+		table.insert(ParseDirectiveLocationResults, self:parseDirectiveLocation())
 	until not self:expectOptionalToken(TokenKind.PIPE)
-	return List
+	return ParseDirectiveLocationResults
 end
 
 function Module:parseDirectiveLocation()
@@ -904,8 +915,6 @@ function Module:parseDirectiveLocation()
 	
 	if DirectiveLocation[ParseNameResult.value] == nil then
 		error(self:unexpected(Token))
-		
-		return
 	else
 		return ParseNameResult
 	end
@@ -913,21 +922,23 @@ end
 
 function Module:loc(Token)
 	-- upvalues: Location (copy)
-	local NoLocation = self._options and self._options.noLocation
-	
-	return if NoLocation == true then nil else Location.new(Token, self._lexer.lastToken, self._lexer.source)
+	if (self._options and self._options.noLocation) == true then
+		return nil
+	else
+		return Location.new(Token, self._lexer.lastToken, self._lexer.source)
+	end
 end
 
-function Module:peek(BRACEL): boolean
-	return self._lexer.token.kind == BRACEL
+function Module:peek(BraceL): boolean
+	return self._lexer.token.kind == BraceL
 end
 
-function Module:expectToken(COLON)
+function Module:expectToken(Colon)
 	-- upvalues: SyntaxErrorFunction (copy), Callback (ref), Callback1 (ref)
 	local Token = self._lexer.token
 	
-	if Token.kind ~= COLON then
-		error(SyntaxErrorFunction(self._lexer.source, Token.start, "Expected " .. Callback(COLON) .. ", found " .. Callback1(Token) .. "."))
+	if Token.kind ~= Colon then
+		error(SyntaxErrorFunction(self._lexer.source, Token.start, "Expected " .. Callback(Colon) .. ", found " .. Callback1(Token) .. "."))
 		
 		return
 	end
@@ -936,10 +947,10 @@ function Module:expectToken(COLON)
 	return Token
 end
 
-function Module:expectOptionalToken(PIPE)
+function Module:expectOptionalToken(Pipe)
 	local Token = self._lexer.token
 	
-	if Token.kind == PIPE then
+	if Token.kind == Pipe then
 		self._lexer:advance()
 		
 		return Token
@@ -954,8 +965,6 @@ function Module:expectKeyword(Text)
 	
 	if Token.kind == TokenKind.NAME and Token.value == Text then
 		self._lexer:advance()
-		
-		return
 	else
 		error(SyntaxErrorFunction(self._lexer.source, Token.start, "Expected \"" .. Text .. "\", found " .. Callback1(Token) .. "."))
 	end
@@ -981,41 +990,41 @@ function Module:unexpected(LookaheadResult)
 	return SyntaxErrorFunction(self._lexer.source, Token.start, "Unexpected " .. Callback1(Token) .. ".")
 end
 
-function Module:any(BRACEL, Callback, BRACER)
-	self:expectToken(BRACEL)
+function Module:any(BraceL, Callback, BraceR)
+	self:expectToken(BraceL)
 	local List = {}
-	while not self:expectOptionalToken(BRACER) do
+	while not self:expectOptionalToken(BraceR) do
 		table.insert(List, Callback(self))
 	end
 	return List
 end
 
-function Module:optionalMany(BRACEL, Callback, BRACER)
-	if not self:expectOptionalToken(BRACEL) then
+function Module:optionalMany(BraceL, Callback, BraceR)
+	if not self:expectOptionalToken(BraceL) then
 		return {}
 	end
 	local List = {}
 	repeat
 		table.insert(List, Callback(self))
-	until self:expectOptionalToken(BRACER)
+	until self:expectOptionalToken(BraceR)
 	return List
 end
 
-function Module:many(BRACEL, Callback, BRACER)
-	self:expectToken(BRACEL)
+function Module:many(BraceL, Callback, BraceR)
+	self:expectToken(BraceL)
 	local List = {}
 	repeat
 		table.insert(List, Callback(self))
-	until self:expectOptionalToken(BRACER)
+	until self:expectOptionalToken(BraceR)
 	return List
 end
 
-function Module:delimitedMany(AMP, Callback)
-	self:expectOptionalToken(AMP)
+function Module:delimitedMany(Amp, Callback)
+	self:expectOptionalToken(Amp)
 	local List = {}
 	repeat
 		table.insert(List, Callback(self))
-	until not self:expectOptionalToken(AMP)
+	until not self:expectOptionalToken(Amp)
 	return List
 end
 

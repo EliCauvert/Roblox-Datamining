@@ -1,4 +1,7 @@
-﻿local ApolloLinkModule = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local Module = {}
 local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -13,61 +16,74 @@ local UtilsModule = require(script.Parent.Parent.utils)
 local ValidateOperationFunction = UtilsModule.validateOperation
 local CreateOperationFunction = UtilsModule.createOperation
 local TransformOperationFunction = UtilsModule.transformOperation
-local Module = {}
-Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
 local function passthrough(_, p1, Callback)
 	-- upvalues: Boolean (copy), Observable (copy)
-	return if Boolean.toJSBoolean(Callback) then Callback(p1) else Observable.of()
+	if Boolean.toJSBoolean(Callback) then
+		return (Callback(p1))
+	else
+		return Observable.of()
+	end
 end
 
 local function toLink(Request)
-	-- upvalues: Module (copy)
-	return if typeof(Request) == "function" then Module.new(Request) else Request
+	-- upvalues: Module1 (copy)
+	if typeof(Request) == "function" then
+		return Module1.new(Request)
+	else
+		return Request
+	end
 end
 
-local function _(p1): boolean
+local function isTerminating(p1): boolean
 	local DebugInfo, _ = debug.info(p1.request, "a")
 	
 	return DebugInfo <= 2
 end
 
-local self = setmetatable({}, { __index = Error1 })
-self.__index = self
+local Meta = setmetatable({}, { __index = Error1 })
+Meta.__index = Meta
 
-function self.new(p1, Link)
-	-- upvalues: Error1 (copy), self (copy)
+function Meta.new(p1, Link)
+	-- upvalues: Error1 (copy), Meta (copy)
 	local NewError = Error1.new(p1)
 	NewError.link = Link
 	
-	return (setmetatable(NewError, self))
+	return (setmetatable(NewError, Meta))
 end
 
-function Module.empty()
-	-- upvalues: Module (copy), Observable (copy)
-	return Module.new(function(_)
+function Module1.empty()
+	-- upvalues: Module1 (copy), Observable (copy)
+	return Module1.new(function(_)
 		-- upvalues: Observable (upval)
 		return Observable.of()
 	end)
 end
 
-function Module.from(p1)
-	-- upvalues: Module (copy), Array (copy), toLink (copy)
-	return if #p1 == 0 then Module.empty() else Array.reduce(Array.map(p1, toLink, nil), function(p2, p3)
-		return p2:concat(p3)
-	end)
+function Module1.from(p1)
+	-- upvalues: Module1 (copy), Array (copy), toLink (copy)
+	if #p1 == 0 then
+		return Module1.empty()
+	else
+		return (Array.reduce(Array.map(p1, toLink, nil), function(p2, p3)
+			return p2:concat(p3)
+		end))
+	end
 end
 
-function Module.split_(Callback, Request, Request1)
-	-- upvalues: Module (copy), Boolean (copy), passthrough (copy), Observable (copy)
-	local NewModule = if typeof(Request) == "function" then Module.new(Request) else Request
+function Module1.split_(Callback, Request, Request1)
+	-- upvalues: Module1 (copy), Boolean (copy), passthrough (copy), Observable (copy)
+	local NewModule = if typeof(Request) == "function" then Module1.new(Request) else Request
+	local _ = nil
 	local NewModule2 = nil
 	
 	if Boolean.toJSBoolean(Request1) and Request1 ~= nil then
-		NewModule2 = if typeof(Request1) == "function" then Module.new(Request1) else Request1
+		NewModule2 = if typeof(Request1) == "function" then Module1.new(Request1) else Request1
 	else
-		local NewModule1 = Module.new(passthrough)
-		NewModule2 = if typeof(NewModule1) == "function" then Module.new(NewModule1) else NewModule1
+		local NewModule1 = Module1.new(passthrough)
+		NewModule2 = if typeof(NewModule1) == "function" then Module1.new(NewModule1) else NewModule1
 	end
 	local DebugInfo, _ = debug.info(NewModule.request, "a")
 	
@@ -75,7 +91,7 @@ function Module.split_(Callback, Request, Request1)
 		local DebugInfo1, _ = debug.info(NewModule2.request, "a")
 		
 		if DebugInfo1 <= 2 then
-			return Module.new(function(_, p1)
+			return Module1.new(function(_, p1)
 				-- upvalues: Callback (copy), NewModule (copy), Boolean (upval), Observable (upval), NewModule2 (ref)
 				if Callback(p1) then
 					local RequestResult = NewModule:request(p1)
@@ -89,7 +105,7 @@ function Module.split_(Callback, Request, Request1)
 			end)
 		end
 	end
-	return Module.new(function(_, p1, p2)
+	return Module1.new(function(_, p1, p2)
 		-- upvalues: Callback (copy), NewModule (copy), Boolean (upval), Observable (upval), NewModule2 (ref)
 		if Callback(p1) then
 			local RequestResult = NewModule:request(p1, p2)
@@ -103,27 +119,28 @@ function Module.split_(Callback, Request, Request1)
 	end)
 end
 
-function Module:execute(p1)
+function Module1:execute(p1)
 	-- upvalues: CreateOperationFunction (copy), TransformOperationFunction (copy), ValidateOperationFunction (copy), Boolean (copy), Observable (copy)
 	local RequestResult = self:request(CreateOperationFunction(p1.context, TransformOperationFunction(ValidateOperationFunction(p1))))
 	
 	return Boolean.toJSBoolean(RequestResult) and RequestResult or Observable.of()
 end
 
-function Module.concat_(Request, Request1)
-	-- upvalues: Module (copy), Invariant (copy), self (copy), Boolean (copy), Observable (copy)
-	local NewModule = if typeof(Request) == "function" then Module.new(Request) else Request
+function Module1.concat_(Request, Request1)
+	-- upvalues: Module1 (copy), Invariant (copy), Meta (copy), Boolean (copy), Observable (copy)
+	local NewModule = if typeof(Request) == "function" then Module1.new(Request) else Request
 	local DebugInfo, _ = debug.info(NewModule.request, "a")
 	
 	if DebugInfo <= 2 then
-		Invariant.warn(self.new("You are calling concat on a terminating link, which will have no effect", NewModule))
+		Invariant.warn(Meta.new("You are calling concat on a terminating link, which will have no effect", NewModule))
 		
 		return NewModule
-	else
-		local NewModule1 = if typeof(Request1) == "function" then Module.new(Request1) else Request1
-		local DebugInfo1, _ = debug.info(NewModule1.request, "a")
-		
-		return if DebugInfo1 <= 2 then Module.new(function(_, p1)
+	end
+	local NewModule1 = if typeof(Request1) == "function" then Module1.new(Request1) else Request1
+	local DebugInfo1, _ = debug.info(NewModule1.request, "a")
+	
+	if DebugInfo1 <= 2 then
+		return Module1.new(function(_, p1)
 			-- upvalues: NewModule (copy), NewModule1 (copy), Boolean (upval), Observable (upval)
 			local RequestResult = NewModule:request(p1, function(p2)
 				-- upvalues: NewModule1 (upval), Boolean (upval), Observable (upval)
@@ -133,7 +150,9 @@ function Module.concat_(Request, Request1)
 			end)
 			
 			return Boolean.toJSBoolean(RequestResult) and RequestResult or Observable.of()
-		end) else Module.new(function(_, p1, p2)
+		end)
+	else
+		return Module1.new(function(_, p1, p2)
 			-- upvalues: NewModule (copy), NewModule1 (copy), Boolean (upval), Observable (upval)
 			local RequestResult = NewModule:request(p1, function(p3)
 				-- upvalues: NewModule1 (upval), p2 (copy), Boolean (upval), Observable (upval)
@@ -147,32 +166,32 @@ function Module.concat_(Request, Request1)
 	end
 end
 
-function Module.new(Request)
-	-- upvalues: Boolean (copy), Module (copy)
-	local t = {}
+function Module1.new(Request)
+	-- upvalues: Boolean (copy), Module1 (copy)
+	local T = {}
 	
 	if Boolean.toJSBoolean(Request) then
-		t.request = Request
+		T.request = Request
 	end
-	return (setmetatable(t, Module))
+	return (setmetatable(T, Module1))
 end
 
-function Module:split(p1, p2, p3)
-	-- upvalues: Module (copy), Boolean (copy), passthrough (copy)
-	return self:concat(Module.split_(p1, p2, Boolean.toJSBoolean(p3) and p3 or Module.new(passthrough)))
+function Module1:split(p1, p2, p3)
+	-- upvalues: Module1 (copy), Boolean (copy), passthrough (copy)
+	return self:concat(Module1.split_(p1, p2, Boolean.toJSBoolean(p3) and p3 or Module1.new(passthrough)))
 end
 
-function Module.concat(p1, Split_Result)
-	-- upvalues: Module (copy)
-	return Module.concat_(p1, Split_Result)
+function Module1.concat(p1, Split_Result)
+	-- upvalues: Module1 (copy)
+	return Module1.concat_(p1, Split_Result)
 end
 
-function Module:request(_, _)
+function Module1:request(_, _)
 	-- upvalues: InvariantError (copy)
 	error(InvariantError.new("request is not implemented"))
 end
 
-function Module:onError(p1, p2): boolean?
+function Module1:onError(p1, p2): boolean?
 	-- upvalues: Boolean (copy)
 	if not Boolean.toJSBoolean(p2) or p2 == nil or not Boolean.toJSBoolean(p2.error) then
 		error(p1)
@@ -184,12 +203,12 @@ function Module:onError(p1, p2): boolean?
 	return false
 end
 
-function Module:setOnError(OnError)
+function Module1:setOnError(OnError)
 	self.onError = OnError
 	
 	return self
 end
 
-ApolloLinkModule.ApolloLink = Module
+Module.ApolloLink = Module1
 
-return ApolloLinkModule
+return Module

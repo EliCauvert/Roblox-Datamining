@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
@@ -10,7 +13,19 @@ return function(p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState("")
 	local UseCursorResult = UseCursorFunction()
 	local UseStyleResult = UseStyleFunction()
+	local BaseSize = UseStyleResult.Font.BaseSize
 	local Theme = UseStyleResult.Theme
+	local UseResult = ReactModule.useCallback(function(p2)
+		-- upvalues: UseStateResult2 (copy), p1 (copy), UseStateResult (copy)
+		local Text = p2.Text
+		
+		if p2.TextFits then
+			UseStateResult2(Text)
+			p1.onUpdate(Text)
+		else
+			p2.Text = UseStateResult
+		end
+	end)
 	
 	return ReactModule.createElement("Frame", {
 		Size = UDim2.new(1, 0, 0, 60),
@@ -36,7 +51,7 @@ return function(p1)
 			FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.BodyLarge.Font),
 			SelectionImageObject = UseCursorResult,
 			Text = p1.text,
-			TextSize = UseStyleResult.Font.BaseSize,
+			TextSize = BaseSize,
 			TextColor3 = Theme.TextDefault.Color,
 			TextTransparency = Theme.TextDefault.Transparency,
 			TextXAlignment = p1.textXAlignment or Enum.TextXAlignment.Left,
@@ -52,19 +67,7 @@ return function(p1)
 			OverlayNativeInput = true,
 			ClipsDescendants = true,
 			Interactable = p1.interactable,
-			[ReactModule.Change.Text] = ReactModule.useCallback(function(p2)
-				-- upvalues: UseStateResult2 (copy), p1 (copy), UseStateResult (copy)
-				local Text = p2.Text
-				
-				if p2.TextFits then
-					UseStateResult2(Text)
-					p1.onUpdate(Text)
-					
-					return
-				else
-					p2.Text = UseStateResult
-				end
-			end)
+			[ReactModule.Change.Text] = UseResult
 		})
 	})
 end

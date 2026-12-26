@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local GuiService = game:GetService("GuiService")
 local AppStorageService = game:GetService("AppStorageService")
@@ -103,8 +106,6 @@ function FullscreenTitleBar1.init(p1)
 		
 		if p1.props.isEducationalPopupEnabled then
 			p1.props.openEducationalPopup(p1.guiService, UserLocalStoreModule.new(), p1.props.maxDisplayCount)
-			
-			return
 		else
 			p1.props.startLeavingGame()
 		end
@@ -185,6 +186,13 @@ function FullscreenTitleBar1.willUnmount(p1)
 	end
 end
 
+local v1 = InGameMenuPolicyModule.connect(function(p1, _)
+	return {
+		isEducationalPopupEnabled = p1.enableEducationalPopup(),
+		maxDisplayCount = p1.educationalPopupMaxDisplayCount()
+	}
+end)(FullscreenTitleBar1)
+
 return RoactRodux.UNSTABLE_connect2(function(p1, _)
 	return { isMenuOpen = p1.isMenuOpen }
 end, function(Callback)
@@ -199,9 +207,4 @@ end, function(Callback)
 			Callback(StartLeavingGameModule())
 		end
 	}
-end)((InGameMenuPolicyModule.connect(function(p1, _)
-	return {
-		isEducationalPopupEnabled = p1.enableEducationalPopup(),
-		maxDisplayCount = p1.educationalPopupMaxDisplayCount()
-	}
-end)(FullscreenTitleBar1)))
+end)(v1)

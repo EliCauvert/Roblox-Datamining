@@ -1,13 +1,19 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local DisplayModule = require(Parent.Display)
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local ResponsiveModule = require(Parent.Responsive)
+local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
-local View = require(Parent.Foundation).View
-local GetSduiComponentWrapperFunction = require(Parent.SduiCoreSystem).getSduiComponentWrapper
-local UseFocusGuiObjectFunction = require(Parent.ReactFocusNavigation).useFocusGuiObject
+local View = FoundationModule.View
+local GetSduiComponentWrapperFunction = SduiCoreSystemModule.getSduiComponentWrapper
+local UseFocusGuiObjectFunction = ReactFocusNavigationModule.useFocusGuiObject
 local FFlagLuaAppNotInterestedTileFeedbackButton = require(Parent.SharedFlags).FFlagLuaAppNotInterestedTileFeedbackButton
 local FFlagLuaAppNotInterestedMobileSnackbar = require(Parent.SharedFlags).FFlagLuaAppNotInterestedMobileSnackbar
 
@@ -19,7 +25,9 @@ return ReactModule.memo(function(p1)
 		-- upvalues: SignalsModule (upval), DisplayModule (upval), ResponsiveModule (upval)
 		return SignalsModule.createComputed(function(p2)
 			-- upvalues: DisplayModule (upval), ResponsiveModule (upval)
-			return ResponsiveModule.getIsCompactTouch(DisplayModule.GetDisplayStore(p2).getViewportSize(p2), (ResponsiveModule.GetInputModeStore(p2).getPreferredInputType(p2)))
+			local ViewportSize = DisplayModule.GetDisplayStore(p2).getViewportSize(p2)
+			
+			return ResponsiveModule.getIsCompactTouch(ViewportSize, (ResponsiveModule.GetInputModeStore(p2).getPreferredInputType(p2)))
 		end)
 	end, {}))) else nil
 	local UseResult = ReactModule.useCallback(function()

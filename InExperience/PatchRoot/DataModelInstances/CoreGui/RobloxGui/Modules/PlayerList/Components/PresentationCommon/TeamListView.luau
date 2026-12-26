@@ -1,9 +1,14 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Parent = script.Parent.Parent.Parent
 local ReactModule = require(CorePackages.Packages.React)
+local UIBloxModule = require(CorePackages.Packages.UIBlox)
+local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local _ = require(CorePackages.Workspace.Packages.LeaderboardStore)
-local UseLayoutValuesFunction = require(CorePackages.Workspace.Packages.PlayerList).Common.useLayoutValues
-local UseStyleFunction = require(CorePackages.Packages.UIBlox).Core.Style.useStyle
+local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
+local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local PlayerEntryContainerModule = require(Parent.Components.Container.PlayerEntryContainer)
 local TeamEntryContainerModule = require(Parent.Components.Container.TeamEntryContainer)
 local FFlagReplacePlayerIconRoduxWithSignal = require(CorePackages.Workspace.Packages.SharedFlags).FFlagReplacePlayerIconRoduxWithSignal

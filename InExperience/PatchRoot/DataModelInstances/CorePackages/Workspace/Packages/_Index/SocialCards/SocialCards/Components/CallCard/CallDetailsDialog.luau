@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SocialCards").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script:FindFirstAncestor("SocialCards").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local SignalsModule = require(Parent.Signals)
@@ -21,22 +24,22 @@ return function(p1)
 			-- upvalues: NamesByUserIds (copy)
 			local CombinedNames = {}
 			
-			for _, entry in NamesByUserIds(p2).data do
-				CombinedNames[entry.userId] = entry.names.getCombinedName(p2)
+			for _, Entry in NamesByUserIds(p2).data do
+				CombinedNames[Entry.userId] = Entry.names.getCombinedName(p2)
 			end
 			return CombinedNames
 		end)
 	end, { p1.participantIds })))
 	local Elements = {}
 	
-	for LayoutOrder, participantId in p1.participantIds do
-		Elements[participantId] = ReactModule.createElement(List.Item, {
+	for LayoutOrder, ParticipantId in p1.participantIds do
+		Elements[ParticipantId] = ReactModule.createElement(List.Item, {
 			LayoutOrder = LayoutOrder,
 			leading = {
 				type = AccessoryType.Avatar,
-				userId = tonumber(participantId)
+				userId = tonumber(ParticipantId)
 			},
-			title = UseSignalStateResult[participantId]
+			title = UseSignalStateResult[ParticipantId]
 		})
 	end
 	local UseSignalStateResultEntry = UseSignalStateResult[p1.participantIds[1]]

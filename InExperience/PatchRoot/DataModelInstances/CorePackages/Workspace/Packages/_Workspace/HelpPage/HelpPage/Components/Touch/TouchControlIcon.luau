@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script.Parent.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 
@@ -10,7 +13,7 @@ return ReactModule.memo(function(Frame: Frame)
 	local NoAssetId: boolean = Frame.showBackground ~= false and Frame.assetId == nil
 	local Surface100 = if NoAssetId and not Frame.inverted then UseTokensResult.Color.Surface.Surface_100 else UseTokensResult.Color.Content.Emphasis
 	local Surface100_1 = if Frame.inverted then UseTokensResult.Color.Surface.Surface_100 else UseTokensResult.Color.Content.Muted
-	local v1: number = if Frame.disabled then 0.5 else 1
+	local A: number = if Frame.disabled then 0.5 else 1
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		Size = UDim2.fromOffset(Diameter, Diameter),
@@ -24,7 +27,7 @@ return ReactModule.memo(function(Frame: Frame)
 		},
 		backgroundStyle = if NoAssetId then {
 			Color3 = Surface100_1.Color3,
-			Transparency = 1 - (1 - Surface100_1.Transparency) * v1
+			Transparency = 1 - (1 - Surface100_1.Transparency) * A
 		} else UseTokensResult.Color.None,
 		testId = Frame.testId .. "Container"
 	}, {
@@ -40,7 +43,7 @@ return ReactModule.memo(function(Frame: Frame)
 			Position = UDim2.fromScale(0.5, 0.5),
 			BackgroundTransparency = 1,
 			Image = Frame.assetId,
-			ImageTransparency = 1 - v1,
+			ImageTransparency = 1 - A,
 			ScaleType = Enum.ScaleType.Fit,
 			[ReactModule.Tag] = "data-testid=" .. Frame.testId
 		})

@@ -1,10 +1,13 @@
-﻿local SignalModule = require(script.Parent.Parent.Parent.Signal)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local SignalModule = require(script.Parent.Parent.Parent.Signal)
 local ChartHeaderNames = require(script.Parent.Parent.Parent.Constants).DebugVisualizationsFormatting.ChartHeaderNames
 local DebugVisualizationsStaticContentModule = require(script.Parent.DebugVisualizationsStaticContent)
 local SlimDevConsole2 = game:DefineFastFlag("SlimDevConsole2", false)
 local SlimTintModeTelemetry = game:DefineFastFlag("SlimTintModeTelemetry", false)
 local DebugVisualizationsTelemetryModule = require(script.Parent.DebugVisualizationsTelemetry)
-local config = {
+local Methods = {
 	[ChartHeaderNames[1]] = function(p1, p2): boolean
 		return p1.name < p2.name
 	end,
@@ -18,63 +21,58 @@ local config = {
 		return p1.name < p2.name
 	end
 }
-local DebugVisualizationsDataModule = {}
-DebugVisualizationsDataModule.__index = DebugVisualizationsDataModule
+local Module = {}
+Module.__index = Module
 
-function DebugVisualizationsDataModule.new()
-	-- upvalues: DebugVisualizationsDataModule (copy), SignalModule (copy), ChartHeaderNames (copy)
-	local t = {}
-	setmetatable(t, DebugVisualizationsDataModule)
-	t._visualizationsUpdated = SignalModule.new()
-	t._visualizationsData = {}
-	t._visualizationCounter = 0
-	t._sortedVisualizationData = {}
-	t._sortType = ChartHeaderNames[3]
-	t._isRunning = false
+function Module.new()
+	-- upvalues: Module (copy), SignalModule (copy), ChartHeaderNames (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T._visualizationsUpdated = SignalModule.new()
+	T._visualizationsData = {}
+	T._visualizationCounter = 0
+	T._sortedVisualizationData = {}
+	T._sortType = ChartHeaderNames[3]
+	T._isRunning = false
 	
-	return t
+	return T
 end
 
-function DebugVisualizationsDataModule:setSortType(_sortType)
-	-- upvalues: config (copy)
-	if config[_sortType] then
+function Module:setSortType(_sortType)
+	-- upvalues: Methods (copy)
+	if Methods[_sortType] then
 		self._sortType = _sortType
-		table.sort(self._sortedVisualizationData, config[self._sortType])
+		table.sort(self._sortedVisualizationData, Methods[self._sortType])
 		self._visualizationsUpdated:Fire(self._sortedVisualizationData)
-		
-		return
 	else
 		error(string.format("attempted to pass invalid sortType: %s", (tostring(_sortType))), 2)
 	end
 end
 
-function DebugVisualizationsDataModule:getSortType()
+function Module:getSortType()
 	return self._sortType
 end
 
-function DebugVisualizationsDataModule:Signal()
+function Module:Signal()
 	return self._visualizationsUpdated
 end
 
-function DebugVisualizationsDataModule:getCurrentData()
+function Module:getCurrentData()
 	return self._sortedVisualizationData
 end
 
-function DebugVisualizationsDataModule:updateDebugVisualizationDataEntry(Name, ConstructInfoResult)
+function Module:updateDebugVisualizationDataEntry(Name, ConstructInfoResult)
 	if ConstructInfoResult == nil then
 		self._visualizationsData[Name] = nil
 		
-		for i, value in pairs(self._sortedVisualizationData) do
-			if value.name == Name then
+		for i, Value in pairs(self._sortedVisualizationData) do
+			if Value.name == Name then
 				table.remove(self._sortedVisualizationData, i)
 				break
 			end
 		end
-		return
 	elseif self._visualizationsData[Name] then
 		self._visualizationsData[Name] = ConstructInfoResult
-		
-		return
 	else
 		self._visualizationCounter += 1
 		self._visualizationsData[Name] = ConstructInfoResult
@@ -90,12 +88,12 @@ function DebugVisualizationsDataModule:updateDebugVisualizationDataEntry(Name, C
 	end
 end
 
-function DebugVisualizationsDataModule:isRunning()
+function Module:isRunning()
 	return self._isRunning
 end
 
-function DebugVisualizationsDataModule:_toggleValue(Key, Value)
-	-- upvalues: SlimDevConsole2 (copy), SlimTintModeTelemetry (copy), DebugVisualizationsTelemetryModule (copy), config (copy)
+function Module:_toggleValue(Key, Value)
+	-- upvalues: SlimDevConsole2 (copy), SlimTintModeTelemetry (copy), DebugVisualizationsTelemetryModule (copy), Methods (copy)
 	if SlimDevConsole2 then
 		local Visualizations = self._visualizationsData[Key]
 		
@@ -107,7 +105,7 @@ function DebugVisualizationsDataModule:_toggleValue(Key, Value)
 			if SlimTintModeTelemetry and Key == "SlimTintMode" then
 				DebugVisualizationsTelemetryModule.logSlimTintModeSelected(Value)
 			end
-			table.sort(self._sortedVisualizationData, config[self._sortType])
+			table.sort(self._sortedVisualizationData, Methods[self._sortType])
 			self._visualizationsUpdated:Fire(self._sortedVisualizationData)
 			
 			return
@@ -117,16 +115,16 @@ function DebugVisualizationsDataModule:_toggleValue(Key, Value)
 	
 	if Physics[Key] ~= nil then
 		if Value and self._visualizationsData[Key].Type == "Box" then
-			for _, value in pairs(self._visualizationsData) do
-				if value.Type == "Box" and Physics[value.Name] ~= nil then
-					Physics[value.Name] = false
-					self._visualizationsData[value.Name].Value = false
+			for _, Value1 in pairs(self._visualizationsData) do
+				if Value1.Type == "Box" and Physics[Value1.Name] ~= nil then
+					Physics[Value1.Name] = false
+					self._visualizationsData[Value1.Name].Value = false
 				end
 			end
 		end
 		Physics[Key] = Value
 		self._visualizationsData[Key].Value = Value
-		table.sort(self._sortedVisualizationData, config[self._sortType])
+		table.sort(self._sortedVisualizationData, Methods[self._sortType])
 		self._visualizationsUpdated:Fire(self._sortedVisualizationData)
 	end
 end
@@ -148,9 +146,9 @@ function _constructInfo(p1, p2)
 			EnumItems = {}
 			DropDownList = {}
 			
-			for i, availableTintMode in ipairs((Result:GetAvailableTintModes(Enum.SlimViewContext.Player, true))) do
-				EnumItems[i] = Enum.SlimTintMode[availableTintMode]
-				DropDownList[i] = availableTintMode
+			for i, AvailableTintMode in ipairs((Result:GetAvailableTintModes(Enum.SlimViewContext.Player, true))) do
+				EnumItems[i] = Enum.SlimTintMode[AvailableTintMode]
+				DropDownList[i] = AvailableTintMode
 			end
 		end
 	else
@@ -159,10 +157,10 @@ function _constructInfo(p1, p2)
 	end
 	local Tagstring = ""
 	
-	for i1, tag in ipairs(p2.tags) do
-		Tagstring = (Tagstring .. tag) .. (if i1 == #p2.tags then "" else ", ")
+	for i1, Tag in ipairs(p2.tags) do
+		Tagstring = (Tagstring .. Tag) .. (if i1 == #p2.tags then "" else ", ")
 	end
-	local config = {
+	local Data = {
 		Name = p2.name,
 		Value = Value,
 		Type = p2.type,
@@ -174,25 +172,25 @@ function _constructInfo(p1, p2)
 	}
 	
 	if SlimDevConsole2 and p2.kind == "Dropdown" then
-		config.DropDownList = DropDownList
-		config.EnumItems = EnumItems
-		config.Service = p2.service
-		config.Setter = p2.setter
+		Data.DropDownList = DropDownList
+		Data.EnumItems = EnumItems
+		Data.Service = p2.service
+		Data.Setter = p2.setter
 	end
-	return config
+	return Data
 end
 
-function DebugVisualizationsDataModule:start()
-	-- upvalues: DebugVisualizationsStaticContentModule (copy), config (copy)
-	for i, value in pairs(DebugVisualizationsStaticContentModule) do
-		self:updateDebugVisualizationDataEntry(i, _constructInfo(i, value))
+function Module:start()
+	-- upvalues: DebugVisualizationsStaticContentModule (copy), Methods (copy)
+	for i, Value in pairs(DebugVisualizationsStaticContentModule) do
+		self:updateDebugVisualizationDataEntry(i, _constructInfo(i, Value))
 	end
-	table.sort(self._sortedVisualizationData, config[self._sortType])
+	table.sort(self._sortedVisualizationData, Methods[self._sortType])
 	self._isRunning = true
 end
 
-function DebugVisualizationsDataModule:stop()
+function Module:stop()
 	self._isRunning = false
 end
 
-return DebugVisualizationsDataModule
+return Module

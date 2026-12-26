@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local GameTileModule = require(Parent.GameTile)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -6,7 +9,7 @@ local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local GetGameTileHiddenStoreFunction = GameTileModule.getGameTileHiddenStore
 local UndoGameNotInterestedFunction = GameTileModule.undoGameNotInterested
 
-local function _(p1, Message, PropName)
+local function reportInvalidParam(p1, Message, PropName)
 	-- upvalues: SduiErrorType (copy), SduiActionType (copy)
 	p1.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 		name = SduiActionType.UndoGameTileNotInterested,
@@ -50,8 +53,6 @@ return function(p1, _, p2)
 			setGameHidden = GetGameTileHiddenStoreFunction(CollectionId).setGameHidden,
 			universeId = UniverseId
 		})
-		
-		return
 	else
 		p2.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			message = "Missing or invalid actionParam: collectionId",

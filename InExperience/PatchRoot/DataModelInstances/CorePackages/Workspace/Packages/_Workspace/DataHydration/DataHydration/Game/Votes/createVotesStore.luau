@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local CryoModule = require(Parent.Cryo)
 local DashModule = require(Parent.Dash)
@@ -16,14 +19,15 @@ local DiscoveryEventErrorLogger = DiscoveryUtilsModule.DiscoveryEventErrorLogger
 local FetchVotesModule = require(script.Parent.fetchVotes)
 local FetchUserVoteModule = require(script.Parent.fetchUserVote)
 local RequestUserVoteUpdateModule = require(script.Parent.requestUserVoteUpdate)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local ReasonNotVoteable = VotesStoreTypesModule.ReasonNotVoteable
 local FFlagLuaAppInExperienceDetailsPrompt = require(Parent.SharedFlags).FFlagLuaAppInExperienceDetailsPrompt
-local FFlagLuaAppDataHydrationUpdateItem = require(Parent.SharedFlags).FFlagLuaAppDataHydrationUpdateItem
+local FFlagLuaAppDataHydrationUpdateItem = SharedFlagsModule.FFlagLuaAppDataHydrationUpdateItem
 local GetGameInfoStoreModule = require(DataHydration.Game.GameInfo.getGameInfoStore)
-local USERVOTECACHETTLSECONDS = game:DefineFastInt("USER_VOTE_CACHE_TTL_SECONDS", 600)
+local UserVoteCacheTtlSeconds = game:DefineFastInt("USER_VOTE_CACHE_TTL_SECONDS", 600)
 
 return function()
-	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), DashModule (copy), FetchVotesModule (copy), FFlagLuaAppInExperienceDetailsPrompt (copy), VotesUtilsModule (copy), USERVOTECACHETTLSECONDS (copy), LogResponseErrorFunction (copy), FetchUserVoteModule (copy), VotesStoreTypesModule (copy), DiscoveryEventErrorLogger (copy), SignalsModule (copy), CryoModule (copy), GetGameInfoStoreModule (copy), RequestUserVoteUpdateModule (copy), HttpService (copy), ReasonNotVoteable (copy), StatusCodes (copy), FFlagLuaAppDataHydrationUpdateItem (copy)
+	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), DashModule (copy), FetchVotesModule (copy), FFlagLuaAppInExperienceDetailsPrompt (copy), VotesUtilsModule (copy), UserVoteCacheTtlSeconds (copy), LogResponseErrorFunction (copy), FetchUserVoteModule (copy), VotesStoreTypesModule (copy), DiscoveryEventErrorLogger (copy), SignalsModule (copy), CryoModule (copy), GetGameInfoStoreModule (copy), RequestUserVoteUpdateModule (copy), HttpService (copy), ReasonNotVoteable (copy), StatusCodes (copy), FFlagLuaAppDataHydrationUpdateItem (copy)
 	local DataCacheModule = CreateDataCacheModule()
 	local DataResolverModule = CreateDataResolverModule({
 		cache = DataCacheModule,
@@ -41,9 +45,9 @@ return function()
 						error(`Response Code: {Result.reponseCode}`)
 					end
 				end
-				local t = {}
+				local T = {}
 				DashModule.forEach(Result.responseBody.data, function(p2)
-					-- upvalues: VotesUtilsModule (upval), t (copy)
+					-- upvalues: VotesUtilsModule (upval), T (copy)
 					local Rating = nil
 					local UpVotes = p2.upVotes
 					local DownVotes = p2.downVotes
@@ -51,20 +55,20 @@ return function()
 					if typeof(UpVotes) == "number" and typeof(DownVotes) == "number" then
 						Rating = VotesUtilsModule.calculateRating(UpVotes, DownVotes)
 					end
-					t[tostring(p2.id)] = {
+					T[tostring(p2.id)] = {
 						upVotes = UpVotes,
 						downVotes = DownVotes,
 						rating = Rating
 					}
 				end)
 				
-				return t
+				return T
 			end):catch(function(Err)
 				error(`Error requesting votes: {Err}`)
 			end)
 		end
 	})
-	local DataCacheModule1 = CreateDataCacheModule(USERVOTECACHETTLSECONDS)
+	local DataCacheModule1 = CreateDataCacheModule(UserVoteCacheTtlSeconds)
 	local DataResolverModule1 = CreateDataResolverModule({
 		supportsMultiGet = false,
 		supportsMutations = true,
@@ -123,8 +127,9 @@ return function()
 			})
 			
 			if DataResult1 then
+				local NewDownVotes = DataResult1.downVotes + ((if Enabled == false then 1 else 0) - (if UserVote == false then 1 else 0))
 				local Largest = math.max(0, DataResult1.upVotes + ((if Enabled == true then 1 else 0) - (if UserVote == true then 1 else 0)))
-				local Largest1 = math.max(0, DataResult1.downVotes + ((if Enabled == false then 1 else 0) - (if UserVote == false then 1 else 0)))
+				local Largest1 = math.max(0, NewDownVotes)
 				DataCacheModule.updateItem(UniverseId, {
 					upVotes = Largest,
 					downVotes = Largest1,
@@ -157,8 +162,8 @@ return function()
 					end)
 					
 					if Success and Result and Result.errors then
-						for _, _error in ipairs(Result.errors) do
-							if _error.code == VotesStoreTypesModule.PLAY_GAME_ERROR_CODE then
+						for _, Error1 in ipairs(Result.errors) do
+							if Error1.code == VotesStoreTypesModule.PLAY_GAME_ERROR_CODE then
 								FloodCheckThresholdMet = ReasonNotVoteable.PlayGame
 							end
 						end
@@ -191,16 +196,16 @@ return function()
 		end else nil,
 		updateVoteItems = function(List)
 			-- upvalues: VotesUtilsModule (upval), DataCacheModule (copy)
-			local t = {}
+			local T = {}
 			
-			for i, value in List do
-				t[i] = {
-					upVotes = value.upVotes,
-					downVotes = value.downVotes,
-					rating = VotesUtilsModule.calculateRating(value.upVotes, value.downVotes)
+			for i, Value in List do
+				T[i] = {
+					upVotes = Value.upVotes,
+					downVotes = Value.downVotes,
+					rating = VotesUtilsModule.calculateRating(Value.upVotes, Value.downVotes)
 				}
 			end
-			DataCacheModule.updateItems(t)
+			DataCacheModule.updateItems(T)
 		end,
 		updateUserVoteItem = if FFlagLuaAppDataHydrationUpdateItem then DataCacheModule1.updateItem else nil,
 		updateUserVoteItems = DataCacheModule1.updateItems,

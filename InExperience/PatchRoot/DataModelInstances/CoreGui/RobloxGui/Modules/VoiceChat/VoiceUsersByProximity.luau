@@ -1,53 +1,53 @@
-﻿local _ = require(script.Parent.VoiceChatServiceManager)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
 
-local function _(Player: Player)
+local _ = require(script.Parent.VoiceChatServiceManager)
+
+local function getPlayerPrimaryPart(Player: Player) --[[ Line: 4 | Recovered 7 calls inlined by the compiler ]]
 	return Player and (Player.Character and Player.Character.PrimaryPart)
 end
 
-local _ = function(Player: Player, p1)
-	local PrimaryPart = Player and (Player.Character and Player.Character.PrimaryPart)
+local function getPlayerDistanceFrom(Player, p1) --[[ Line: 8 | Recovered 3 calls inlined by the compiler ]]
+	-- upvalues: getPlayerPrimaryPart (copy)
+	local PlayerPrimaryPart = getPlayerPrimaryPart(Player)
 	
-	return if PrimaryPart then (PrimaryPart.Position - p1).Magnitude else nil
+	return if PlayerPrimaryPart then (PlayerPrimaryPart.Position - p1).Magnitude else nil
 end
 
 return {
 	getComparator = function(p1)
-		return function(Player: Player, Player1: Player): boolean
-			-- upvalues: p1 (copy)
-			local PrimaryPart = Player and (Player.Character and Player.Character.PrimaryPart)
-			local PrimaryPart1 = Player1 and (Player1.Character and Player1.Character.PrimaryPart)
+		-- upvalues: getPlayerPrimaryPart (copy), getPlayerDistanceFrom (copy)
+		return function(A, B): boolean
+			-- upvalues: p1 (copy), getPlayerPrimaryPart (upval), getPlayerDistanceFrom (upval)
+			local v1 = getPlayerPrimaryPart(A)
+			local v2 = getPlayerPrimaryPart(B)
 			
-			if not PrimaryPart and not PrimaryPart1 then
-				return Player.Name:lower() < Player1.Name:lower()
-			elseif PrimaryPart and not PrimaryPart1 then
+			if not v1 and not v2 then
+				return A.Name:lower() < B.Name:lower()
+			elseif v1 and not v2 then
 				return true
-			elseif PrimaryPart or not PrimaryPart1 then
-				local PrimaryPart2 = Player and (Player.Character and Player.Character.PrimaryPart)
-				local PrimaryPart21 = Player1 and (Player1.Character and Player1.Character.PrimaryPart)
-				
-				return (if PrimaryPart2 then (PrimaryPart2.Position - p1).Magnitude else nil) < (if PrimaryPart21 then (PrimaryPart21.Position - p1).Magnitude else nil)
+			elseif v1 or not v2 then
+				return getPlayerDistanceFrom(A, p1) < getPlayerDistanceFrom(B, p1)
 			else
 				return false
 			end
 		end
 	end,
 	getSortedPlayers = function(Players, p1, p2, p3, p4, Player, p5)
+		-- upvalues: getPlayerPrimaryPart (copy), getPlayerDistanceFrom (copy)
 		local List = {}
 		
-		local function v9(Player: Player, Player1: Player): boolean
+		local function v7(A, B): boolean
 			-- upvalues: p2 (copy)
-			local PrimaryPart = Player and (Player.Character and Player.Character.PrimaryPart)
-			local PrimaryPart1 = Player1 and (Player1.Character and Player1.Character.PrimaryPart)
+			local v1 = getPlayerPrimaryPart(A)
+			local v2 = getPlayerPrimaryPart(B)
 			
-			if not PrimaryPart and not PrimaryPart1 then
-				return Player.Name:lower() < Player1.Name:lower()
-			elseif PrimaryPart and not PrimaryPart1 then
+			if not v1 and not v2 then
+				return A.Name:lower() < B.Name:lower()
+			elseif v1 and not v2 then
 				return true
-			elseif PrimaryPart or not PrimaryPart1 then
-				local PrimaryPart2 = Player and (Player.Character and Player.Character.PrimaryPart)
-				local PrimaryPart21 = Player1 and (Player1.Character and Player1.Character.PrimaryPart)
-				
-				return (if PrimaryPart2 then (PrimaryPart2.Position - p2).Magnitude else nil) < (if PrimaryPart21 then (PrimaryPart21.Position - p2).Magnitude else nil)
+			elseif v1 or not v2 then
+				return getPlayerDistanceFrom(A, p2) < getPlayerDistanceFrom(B, p2)
 			else
 				return false
 			end
@@ -56,11 +56,9 @@ return {
 		for UserId, _ in pairs(p1.participants) do
 			local Player1 = Players:GetPlayerByUserId(UserId)
 			
-			if Player1 and Player ~= Player1 and (p5 or Player1 and (Player1.Character and Player1.Character.PrimaryPart)) then
+			if Player1 and Player ~= Player1 and (p5 or getPlayerPrimaryPart(Player1)) then
 				if p3 and Player1 then
-					local PrimaryPart = Player1 and (Player1.Character and Player1.Character.PrimaryPart)
-					
-					if p3 < (if PrimaryPart then (PrimaryPart.Position - p2).Magnitude else nil) then
+					if p3 < getPlayerDistanceFrom(Player1, p2) then
 						continue
 					end
 				end
@@ -69,7 +67,7 @@ return {
 				end
 			end
 		end
-		table.sort(List, v9)
+		table.sort(List, v7)
 		
 		return List
 	end

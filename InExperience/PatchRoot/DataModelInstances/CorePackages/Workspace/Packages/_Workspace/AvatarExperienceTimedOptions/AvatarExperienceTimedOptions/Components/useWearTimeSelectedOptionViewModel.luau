@@ -1,16 +1,22 @@
-﻿local LocalizationService = game:GetService("LocalizationService")
-local Parent = script:FindFirstAncestor("AvatarExperienceTimedOptions").Parent
-local ReactModule = require(Parent.React)
-local Localization = require(Parent.RobloxAppLocales).Localization
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
-local _ = require(Parent.AvatarExperienceCommon)
-local FFlagAXDurablesForMIS = require(Parent.AvatarExperienceFlags).FFlagAXDurablesForMIS
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
 
-local function _(List)
-	for _, value in List do
-		if value.days == 0 then
-			return value.price
+local LocalizationService = game:GetService("LocalizationService")
+local Parent = script:FindFirstAncestor("AvatarExperienceTimedOptions").Parent
+local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
+local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
+local LocalizationModule = require(Parent.Localization)
+local Localization = require(Parent.RobloxAppLocales).Localization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseTokensFunction = FoundationModule.Hooks.useTokens
+local _ = require(Parent.AvatarExperienceCommon)
+local FFlagAXDurablesForMIS = AvatarExperienceFlagsModule.FFlagAXDurablesForMIS
+
+local function getPermanentPrice(List)
+	for _, Value in List do
+		if Value.days == 0 then
+			return Value.price
 		end
 	end
 	return 0
@@ -31,8 +37,8 @@ return function(p1)
 			
 			return
 		end
-		for i, option in p1.options do
-			if option.selected then
+		for i, Option in p1.options do
+			if Option.selected then
 				UseStateResult2(i)
 				break
 			end
@@ -68,9 +74,9 @@ return function(p1)
 	else
 		Price = 0
 		
-		for _, option in p1.options do
-			if option.days == 0 then
-				Price = option.price
+		for _, Option1 in p1.options do
+			if Option1.days == 0 then
+				Price = Option1.price
 				break
 			end
 		end
@@ -112,17 +118,17 @@ return function(p1)
 		end, { p1.onOptionActivated }),
 		updatedOptions = ReactModule.useMemo(function()
 			-- upvalues: p1 (copy), UseStateResult (copy)
-			local t = {}
+			local T = {}
 			
-			for i, option in p1.options do
-				t[i] = {
-					days = option.days,
-					price = option.price,
+			for i, Option in p1.options do
+				T[i] = {
+					days = Option.days,
+					price = Option.price,
 					selected = i == UseStateResult,
-					discountInformation = option.discountInformation
+					discountInformation = Option.discountInformation
 				}
 			end
-			return t
+			return T
 		end, { p1.options, UseStateResult }),
 		disableOptionSelection = p1.disableOptionSelection
 	}

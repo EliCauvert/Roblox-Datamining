@@ -1,14 +1,23 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
+local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local CryoModule = require(Parent.Cryo)
+local RoduxModule = require(Parent.Rodux)
 local RetrievalStatus = require(Parent.Http).Enum.RetrievalStatus
 
 local function checkRetrievals(UnionResult)
 	-- upvalues: CryoModule (copy), RetrievalStatus (copy)
-	return if UnionResult.accountChatRetrieved and UnionResult.thirdPartyPrivacySettingsRetrieved then CryoModule.Dictionary.union(UnionResult, {
-		chatEnabled = UnionResult.accountChatEnabled and UnionResult.thirdPartyPrivacySettingsEnabled,
-		retrievalStatus = RetrievalStatus.Done
-	}) else UnionResult
+	if UnionResult.accountChatRetrieved and UnionResult.thirdPartyPrivacySettingsRetrieved then
+		return CryoModule.Dictionary.union(UnionResult, {
+			chatEnabled = UnionResult.accountChatEnabled and UnionResult.thirdPartyPrivacySettingsEnabled,
+			retrievalStatus = RetrievalStatus.Done
+		})
+	else
+		return UnionResult
+	end
 end
 
 local function handleGetMetadataSucceeded(p1, p2)
@@ -25,7 +34,7 @@ local function handleGetMetadataSucceeded(p1, p2)
 	}))
 end
 
-return require(Parent.Rodux).createReducer({
+return RoduxModule.createReducer({
 	accountChatRetrieved = false,
 	accountChatEnabled = false,
 	chatEnabled = false,
@@ -43,7 +52,7 @@ return require(Parent.Rodux).createReducer({
 			thirdPartyPrivacySettingsEnabled = p2.status == Enum.ChatRestrictionStatus.NotRestricted
 		}))
 	end,
-	[require(Parent.AppChatNetworking).rodux.GetMetadata.Succeeded.name] = function(p1, p2)
+	[AppChatNetworkingModule.rodux.GetMetadata.Succeeded.name] = function(p1, p2)
 		-- upvalues: handleGetMetadataSucceeded (copy)
 		return handleGetMetadataSucceeded(p1, p2)
 	end,

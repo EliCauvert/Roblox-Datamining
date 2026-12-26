@@ -1,4 +1,7 @@
-﻿local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 16.9ms ]]
+
+local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
 local Parent = RecycledInlineLayout.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -19,16 +22,18 @@ local Frozen = table.freeze({})
 local function createSpanStore(Definition)
 	-- upvalues: SignalsModule (copy)
 	local Getters = {}
-	local t = {}
+	local T = {}
 	
-	for i, value in Definition.state do
-		Getters[i], t[i] = SignalsModule.createSignal(value)
+	for i, Value in Definition.state do
+		local Signal2
+		Getters[i], Signal2 = SignalsModule.createSignal(Value)
+		T[i] = Signal2
 	end
 	return {
 		getters = Getters,
 		set = function(p1, p2)
-			-- upvalues: t (copy), Definition (copy)
-			local Entry: (any) -> () = t[p1]
+			-- upvalues: T (copy), Definition (copy)
+			local Entry: (any) -> () = T[p1]
 			assert(Entry ~= nil, `{Definition.name} has no Span state "{p1}"`)
 			Entry(p2)
 		end
@@ -40,67 +45,63 @@ local function createLayoutController(Inputs, UseRectPlacementResult, Callback)
 	local Signal, Signal2 = SignalsModule.createSignal(0)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(0)
 	local SubscribeToBindingResults = {}
-	local t = {}
-	local t1 = {}
-	local t2 = {}
-	local t3 = {}
-	local t4 = {}
-	local t5 = {}
+	local T = {}
+	local T1 = {}
+	local T2 = {}
+	local T3 = {}
+	local T4 = {}
+	local T5 = {}
 	local ReportSizes = {}
 	local Tbl = {}
 	local Sizes = {}
 	local Signal3, Signal2_2 = SignalsModule.createSignal(0)
 	local Flag = false
-	local Config = nil
+	local Data = nil
 	
-	local function sameLayoutProps(Props, Props1, Props2): boolean
-		for i, prop in Props do
-			if prop.layout ~= "none" and not prop.equals(Props1[i], Props2[i]) then
+	local function sameLayoutProps(Props, Props1, p1): boolean
+		for i, Prop in Props do
+			if Prop.layout ~= "none" and not Prop.equals(Props1[i], p1[i]) then
 				return false
 			end
 		end
 		return true
 	end
 	
-	local function reportedSize(p1, p2)
-		-- upvalues: t5 (copy), Tbl (copy), sameLayoutProps (copy)
-		local Entry = t5[p1]
-		local Entry1 = Tbl[p1]
+	local function reportedSize(p2, p3) --[[ Line: 148 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: T5 (copy), Tbl (copy), sameLayoutProps (copy)
+		local Entry = T5[p2]
+		local Entry1 = Tbl[p2]
 		
-		return if Entry == nil or Entry1 == nil or not sameLayoutProps(Entry1.definition.props, Entry.props, p2) then nil else Entry.size
+		return if Entry == nil or Entry1 == nil or not sameLayoutProps(Entry1.definition.props, Entry.props, p3) then nil else Entry.size
 	end
 	
-	local function _()
+	local function scheduleRelayout()
 		-- upvalues: Flag (ref), Signal2_2 (copy)
 		if not Flag then
 			Flag = true
 			task.defer(function()
 				-- upvalues: Flag (upval), Signal2_2 (upval)
 				Flag = false
-				Signal2_2(function(p1: number): number
-					return p1 + 1
+				Signal2_2(function(A: number): number
+					return A + 1
 				end)
 			end)
-			
-			return
 		end
 	end
 	
-	local _ = function(Key)
-		-- upvalues: ReportSizes (copy), Tbl (copy), t5 (copy), sameLayoutProps (copy), Sizes (copy), Flag (ref), Signal2_2 (copy)
+	local function reporterFor(Key)
+		-- upvalues: ReportSizes (copy), Tbl (copy), T5 (copy), sameLayoutProps (copy), Sizes (copy), Flag (ref), Signal2_2 (copy), reportedSize (copy)
 		local ReportSize: (any) -> () = ReportSizes[Key]
 		
 		if ReportSize == nil then
 			ReportSize = function(Size)
-				-- upvalues: Tbl (upval), Key (copy), t5 (upval), sameLayoutProps (upval), Sizes (upval), Flag (upval), Signal2_2 (upval)
+				-- upvalues: Tbl (upval), Key (copy), T5 (upval), sameLayoutProps (upval), Sizes (upval), Flag (upval), Signal2_2 (upval), reportedSize (upval)
 				local v1 = Tbl[Key]
 				
 				if v1 == nil then return end
 				local Props = v1.props
-				local v2 = t5[Key]
-				local v3 = Tbl[Key]
-				local Size1 = if v2 == nil or v3 == nil or not sameLayoutProps(v3.definition.props, v2.props, Props) then nil else v2.size
-				t5[Key] = { size = Size, props = v1.props }
+				local Size1 = reportedSize(Key, Props)
+				T5[Key] = { size = Size, props = v1.props }
 				
 				if Size1 == Size or Size1 == nil and Sizes[Key] == Size then return end
 				if not Flag then
@@ -108,12 +109,10 @@ local function createLayoutController(Inputs, UseRectPlacementResult, Callback)
 					task.defer(function()
 						-- upvalues: Flag (upval), Signal2_2 (upval)
 						Flag = false
-						Signal2_2(function(p1: number): number
-							return p1 + 1
+						Signal2_2(function(A: number): number
+							return A + 1
 						end)
 					end)
-					
-					return
 				end
 			end
 			
@@ -128,104 +127,96 @@ local function createLayoutController(Inputs, UseRectPlacementResult, Callback)
 			if SubscribeToBindingResults[i] == nil then
 				SubscribeToBindingResults[i] = ReactModule.__subscribeToBinding(i, function()
 					-- upvalues: Signal2_1 (upval)
-					Signal2_1(function(p1: number): number
-						return p1 + 1
+					Signal2_1(function(A: number): number
+						return A + 1
 					end)
 				end)
 			end
 		end
-		for i1, subscribeToBindingResult in SubscribeToBindingResults do
-			if not List[i1] then
-				subscribeToBindingResult()
-				SubscribeToBindingResults[i1] = nil
+		for i, SubscribeToBindingResult in SubscribeToBindingResults do
+			if not List[i] then
+				SubscribeToBindingResult()
+				SubscribeToBindingResults[i] = nil
 			end
 		end
 	end
 	
-	local _ = function(Key)
-		-- upvalues: t4 (copy), t3 (copy)
-		local Entry = t4[Key]
+	local function trampolineFor(Key) --[[ Line: 209 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: T4 (copy), T3 (copy)
+		local Entry = T4[Key]
 		
 		if Entry == nil then
 			Entry = function(...)
-				-- upvalues: t3 (upval), Key (copy)
-				local Callback = t3[Key]
+				-- upvalues: T3 (upval), Key (copy)
+				local Entry = T3[Key]
 				
-				return if Callback == nil then nil else Callback(...)
+				if Entry == nil then
+					return nil
+				else
+					return Entry(...)
+				end
 			end
 			
-			t4[Key] = Entry
+			T4[Key] = Entry
 		end
 		return Entry
 	end
 	
 	local function withTrampolines(Key, Props, Tbl)
-		-- upvalues: t4 (copy), t3 (copy)
+		-- upvalues: T4 (copy), T3 (copy), trampolineFor (copy)
 		local v1 = nil
 		
-		for i, prop in Props do
-			if prop.delivery == "callback" and Tbl[i] ~= nil then
+		for i, Prop in Props do
+			if Prop.delivery == "callback" and Tbl[i] ~= nil then
 				v1 = v1 or table.clone(Tbl)
 				local Text: string = `{Key}\0{i}`
-				local Entry = t4[Text]
-				
-				if Entry == nil then
-					Entry = function(...)
-						-- upvalues: t3 (upval), Text (copy)
-						local Callback = t3[Text]
-						
-						return if Callback == nil then nil else Callback(...)
-					end
-					
-					t4[Text] = Entry
-				end
-				v1[i] = Entry
+				v1[i] = trampolineFor(Text)
 			end
 		end
 		return v1 or Tbl
 	end
 	
 	local function recordCallbacks(Items)
-		-- upvalues: t3 (copy), t4 (copy)
-		local t = {}
+		-- upvalues: T3 (copy), T4 (copy)
+		local T = {}
 		
 		local function record(Key, Props, Props1)
-			-- upvalues: t3 (upval), t (copy)
-			for i, prop in Props do
-				if prop.delivery == "callback" then
+			-- upvalues: T3 (upval), T (copy)
+			for i, Prop in Props do
+				if Prop.delivery == "callback" then
 					local Text: string = `{Key}\0{i}`
-					t3[Text] = Props1[i]
-					t[Text] = true
+					T3[Text] = Props1[i]
+					T[Text] = true
 				end
 			end
 		end
 		
-		for i, item in Items do
-			if item.type == "Leaf" then
-				record(item.key, item.definition.props, item.props)
+		for i, Item in Items do
+			if Item.type == "Leaf" then
+				record(Item.key, Item.definition.props, Item.props)
 				
-				for _, span in item.spans do
-					record(span.key, span.definition.props, span.props)
+				for _, Span in Item.spans do
+					record(Span.key, Span.definition.props, Span.props)
 				end
 			end
 		end
-		for i in t3 do
-			if not t[i] then
-				t3[i] = nil
-				t4[i] = nil
+		for i in T3 do
+			if not T[i] then
+				T3[i] = nil
+				T4[i] = nil
 			end
 		end
 	end
 	
-	local function rowsFor(Key, Rows, p1)
-		-- upvalues: t2 (copy), ReactModule (upval)
-		p1[Key] = true
-		local Entry = t2[Key]
+	local function rowsFor(Key, Rows, p2)
+		-- upvalues: T2 (copy), ReactModule (upval)
+		p2[Key] = true
+		local Entry = T2[Key]
 		
 		if Entry == nil then
 			local Binding, Binding2 = ReactModule.createBinding(Rows)
 			Entry = { capacity = 0, binding = Binding, set = Binding2 }
-			t2[Key] = Entry
+			T2[Key] = Entry
 		else
 			Entry.set(Rows)
 		end
@@ -234,39 +225,39 @@ local function createLayoutController(Inputs, UseRectPlacementResult, Callback)
 		return Entry
 	end
 	
-	local _ = function(p1, p2)
-		-- upvalues: t (copy), createSpanStore (upval)
-		p2[p1.key] = true
-		local Entry = t[p1.key]
+	local function spanStoreFor(p2, p3)
+		-- upvalues: T (copy), createSpanStore (upval)
+		p3[p2.key] = true
+		local Entry = T[p2.key]
 		
 		if Entry == nil then
-			Entry = createSpanStore(p1.definition)
-			t[p1.key] = Entry
+			Entry = createSpanStore(p2.definition)
+			T[p2.key] = Entry
 		end
 		return Entry
 	end
 	
-	local _ = function(List, p1, p2): boolean
-		for i, value in List do
-			if not value.equals(p1[i], p2[i]) then
+	local function sameProps(List, p2, p3): boolean
+		for i, Value in List do
+			if not Value.equals(p2[i], p3[i]) then
 				return false
 			end
 		end
 		return true
 	end
 	
-	local function cachedItem(Key, p3, p4)
-		-- upvalues: t1 (copy)
-		p4[Key] = true
-		local Entry = t1[Key]
+	local function cachedItem(Key, p4, p5)
+		-- upvalues: T1 (copy)
+		p5[Key] = true
+		local Entry = T1[Key]
 		
-		if Entry ~= nil and Entry.specs == p3.specs and Entry.spanState == p3.spanState and Entry.rows == p3.rows and Entry.rowCapacity == p3.rowCapacity and Entry.reportSize == p3.reportSize then
+		if Entry ~= nil and Entry.specs == p4.specs and Entry.spanState == p4.spanState and Entry.rows == p4.rows and Entry.rowCapacity == p4.rowCapacity and Entry.reportSize == p4.reportSize then
 			local Props = Entry.props
-			local Props1 = p3.props
+			local Props1 = p4.props
 			local Flag = true
 			
-			for i, spec in p3.specs do
-				if not spec.equals(Props[i], Props1[i]) then
+			for i, Spec in p4.specs do
+				if not Spec.equals(Props[i], Props1[i]) then
 					Flag = false
 					break
 				end
@@ -275,36 +266,36 @@ local function createLayoutController(Inputs, UseRectPlacementResult, Callback)
 				return Entry
 			end
 		end
-		t1[Key] = p3
+		T1[Key] = p4
 		
-		return p3
+		return p4
 	end
 	
 	local function toSlots(RebindResult)
-		-- upvalues: t (copy), createSpanStore (upval), rowsFor (copy), ViewTypesModule (upval), cachedItem (copy), withTrampolines (copy), Inputs (copy), Tbl (copy), ReportSizes (copy), t5 (copy), sameLayoutProps (copy), Sizes (copy), Flag (ref), Signal2_2 (copy), t1 (copy), t2 (copy)
+		-- upvalues: T (copy), createSpanStore (upval), rowsFor (copy), ViewTypesModule (upval), cachedItem (copy), withTrampolines (copy), Inputs (copy), Tbl (copy), ReportSizes (copy), T5 (copy), sameLayoutProps (copy), Sizes (copy), Flag (ref), Signal2_2 (copy), T1 (copy), T2 (copy)
 		local Buffer = table.create(#RebindResult.fragments + #RebindResult.decorations)
-		local t6 = {}
-		local t7 = {}
-		local t8 = {}
+		local T3 = {}
+		local T4 = {}
+		local T6 = {}
 		
-		for _, decoration in RebindResult.decorations do
-			local Span = decoration.span
-			t7[Span.key] = true
-			local Entry = t[Span.key]
+		for _, Decoration in RebindResult.decorations do
+			local Span = Decoration.span
+			T4[Span.key] = true
+			local Entry = T[Span.key]
 			
 			if Entry == nil then
 				Entry = createSpanStore(Span.definition)
-				t[Span.key] = Entry
+				T[Span.key] = Entry
 			end
-			local RowsForResult = rowsFor(decoration.key, decoration.rows, t8)
-			local Span1 = decoration.span
+			local RowsForResult = rowsFor(Decoration.key, Decoration.rows, T6)
+			local Span1 = Decoration.span
 			table.insert(Buffer, {
 				zIndex = 1,
-				key = decoration.key,
-				viewType = ViewTypesModule.getViewType(decoration.definition),
-				item = cachedItem(decoration.key, {
-					key = decoration.key,
-					kind = decoration.definition.name,
+				key = Decoration.key,
+				viewType = ViewTypesModule.getViewType(Decoration.definition),
+				item = cachedItem(Decoration.key, {
+					key = Decoration.key,
+					kind = Decoration.definition.name,
 					specs = Span1.definition.props,
 					props = withTrampolines(Span1.key, Span1.definition.props, Span1.props),
 					spanState = Entry.getters,
@@ -312,40 +303,39 @@ local function createLayoutController(Inputs, UseRectPlacementResult, Callback)
 					rows = RowsForResult.binding,
 					rowCapacity = RowsForResult.capacity,
 					diagnostics = Inputs.emit
-				}, t6),
-				position = decoration.position,
-				size = decoration.size
+				}, T3),
+				position = Decoration.position,
+				size = Decoration.size
 			})
 		end
-		for _, fragment in RebindResult.fragments do
-			local config = {
+		for _, Fragment in RebindResult.fragments do
+			local Data = {
 				zIndex = 2,
-				key = fragment.key,
-				viewType = ViewTypesModule.getViewType(fragment.definition)
+				key = Fragment.key,
+				viewType = ViewTypesModule.getViewType(Fragment.definition)
 			}
-			local Key = fragment.key
-			local config1 = {
-				key = fragment.key,
-				kind = fragment.definition.name,
-				specs = fragment.definition.props,
-				props = withTrampolines(fragment.leafKey, fragment.definition.props, fragment.props)
+			local Key = Fragment.key
+			local Data1 = {
+				key = Fragment.key,
+				kind = Fragment.definition.name,
+				specs = Fragment.definition.props,
+				props = withTrampolines(Fragment.leafKey, Fragment.definition.props, Fragment.props)
 			}
+			local ReportSize = nil
 			
-			if fragment.definition.split == nil and Tbl[fragment.leafKey] ~= nil then
-				local LeafKey = fragment.leafKey
-				local ReportSize: ((any) -> ())? = ReportSizes[LeafKey]
+			if Fragment.definition.split == nil and Tbl[Fragment.leafKey] ~= nil then
+				local LeafKey = Fragment.leafKey
+				ReportSize = ReportSizes[LeafKey]
 				
 				if ReportSize == nil then
 					ReportSize = function(Size)
-						-- upvalues: Tbl (upval), LeafKey (copy), t5 (upval), sameLayoutProps (upval), Sizes (upval), Flag (upval), Signal2_2 (upval)
+						-- upvalues: Tbl (upval), LeafKey (copy), T5 (upval), sameLayoutProps (upval), Sizes (upval), Flag (upval), Signal2_2 (upval)
 						local v2 = Tbl[LeafKey]
 						
 						if v2 == nil then return end
 						local Props = v2.props
-						local v3 = t5[LeafKey]
-						local v4 = Tbl[LeafKey]
-						local Size1 = if v3 == nil or v4 == nil or not sameLayoutProps(v4.definition.props, v3.props, Props) then nil else v3.size
-						t5[LeafKey] = { size = Size, props = v2.props }
+						local Size1 = reportedSize(LeafKey, Props)
+						T5[LeafKey] = { size = Size, props = v2.props }
 						
 						if Size1 == Size or Size1 == nil and Sizes[LeafKey] == Size then return end
 						if not Flag then
@@ -353,80 +343,80 @@ local function createLayoutController(Inputs, UseRectPlacementResult, Callback)
 							task.defer(function()
 								-- upvalues: Flag (upval), Signal2_2 (upval)
 								Flag = false
-								Signal2_2(function(p5: number): number
-									return p5 + 1
+								Signal2_2(function(A: number): number
+									return A + 1
 								end)
 							end)
-							
-							return
 						end
 					end
 					
 					ReportSizes[LeafKey] = ReportSize
 				end
 			else
-				local ReportSize: ((any) -> ())? = nil
+				ReportSize = nil
 			end
-			config1.reportSize = ReportSize
-			config1.diagnostics = Inputs.emit
-			config.item = cachedItem(Key, config1, t6)
-			config.position = fragment.position
-			config.size = fragment.size
-			table.insert(Buffer, config)
+			Data1.reportSize = ReportSize
+			Data1.diagnostics = Inputs.emit
+			Data.item = cachedItem(Key, Data1, T3)
+			Data.position = Fragment.position
+			Data.size = Fragment.size
+			table.insert(Buffer, Data)
 		end
-		for i in t1 do
-			if not t6[i] then
-				t1[i] = nil
-			end
-		end
-		for i1 in t do
-			if not t7[i1] then
-				t[i1] = nil
+		for i in T1 do
+			if not T3[i] then
+				T1[i] = nil
 			end
 		end
-		for i2 in t2 do
-			if not t8[i2] then
-				t2[i2] = nil
+		for i in T do
+			if not T4[i] then
+				T[i] = nil
+			end
+		end
+		for i in T2 do
+			if not T6[i] then
+				T2[i] = nil
 			end
 		end
 		return Buffer
 	end
 	
 	return {
-		run = function(p5, Small, Tokens)
-			-- upvalues: Inputs (copy), Signal1 (copy), Signal3 (copy), ReactiveModule (upval), FlattenModule (upval), Tbl (copy), t5 (copy), ReportSizes (copy), Signal (copy), syncSubscriptions (copy), Config (ref), recordCallbacks (copy), ReconcileModule (upval), LayoutModule (upval), reportedSize (copy), Sizes (copy), UseRectPlacementResult (copy), toSlots (copy), Callback (copy)
-			local ElementsResult = Inputs.elements(p5)
-			local SizingResult = Inputs.sizing(p5)
-			local AlignmentResult = Inputs.alignment(p5)
-			local PaddingResult = Inputs.padding(p5)
-			Signal1(p5)
-			local SignalResult = Signal3(p5)
-			local t = {}
+		run = function(p6, Small, Tokens)
+			-- upvalues: Inputs (copy), Signal1 (copy), Signal3 (copy), ReactiveModule (upval), FlattenModule (upval), Tbl (copy), T5 (copy), ReportSizes (copy), Signal (copy), syncSubscriptions (copy), Data (ref), recordCallbacks (copy), ReconcileModule (upval), LayoutModule (upval), reportedSize (copy), Sizes (copy), UseRectPlacementResult (copy), toSlots (copy), Callback (copy)
+			local ElementsResult = Inputs.elements(p6)
+			local SizingResult = Inputs.sizing(p6)
+			local AlignmentResult = Inputs.alignment(p6)
+			local PaddingResult = Inputs.padding(p6)
+			Signal1(p6)
+			local SignalResult = Signal3(p6)
+			local T = {}
 			local FlattenModuleResult = FlattenModule(ElementsResult, function(Callback)
-				-- upvalues: ReactiveModule (upval), t (copy), p5 (copy)
+				-- upvalues: ReactiveModule (upval), T (copy), p6 (copy)
 				if ReactiveModule.isBinding(Callback) then
-					t[Callback] = true
+					T[Callback] = true
 					
 					return Callback:getValue()
+				elseif ReactiveModule.isSignal(Callback) then
+					return Callback(p6)
 				else
-					return if ReactiveModule.isSignal(Callback) then Callback(p5) else Callback
+					return Callback
 				end
 			end)
 			table.clear(Tbl)
 			
-			for _, value in FlattenModuleResult do
-				if value.type == "Leaf" then
-					Tbl[value.key] = value
+			for _, Value in FlattenModuleResult do
+				if Value.type == "Leaf" then
+					Tbl[Value.key] = Value
 				end
 			end
-			for i in t5 do
+			for i in T5 do
 				if Tbl[i] == nil then
-					t5[i] = nil
+					T5[i] = nil
 				end
 			end
-			for reportSize in ReportSizes do
-				if Tbl[reportSize] == nil then
-					ReportSizes[reportSize] = nil
+			for ReportSize in ReportSizes do
+				if Tbl[ReportSize] == nil then
+					ReportSizes[ReportSize] = nil
 				end
 			end
 			local SignalResult1 = nil
@@ -435,32 +425,32 @@ local function createLayoutController(Inputs, UseRectPlacementResult, Callback)
 				local Value = nil
 				
 				if ReactiveModule.isBinding(MaxWidthFunction) then
-					t[MaxWidthFunction] = true
+					T[MaxWidthFunction] = true
 					Value = MaxWidthFunction:getValue()
 				else
-					Value = if ReactiveModule.isSignal(MaxWidthFunction) then MaxWidthFunction(p5) else MaxWidthFunction
+					Value = if ReactiveModule.isSignal(MaxWidthFunction) then MaxWidthFunction(p6) else MaxWidthFunction
 				end
 				SignalResult1 = Value or 0
 			else
-				SignalResult1 = Signal(p5)
+				SignalResult1 = Signal(p6)
 			end
-			syncSubscriptions(t)
+			syncSubscriptions(T)
 			
 			if SignalResult1 <= 0 then return end
 			local Offset = if PaddingResult then PaddingResult.Offset else Small
-			local IsWidthMatch = Config ~= nil and (Config.width == SignalResult1 or not Config.result.wrapped and (Config.result.naturalWidth <= SignalResult1 and (SizingResult.fit or (AlignmentResult == nil or AlignmentResult == Enum.HorizontalAlignment.Left))))
-			local IsReportVersionMatch: boolean = Config ~= nil and (IsWidthMatch and (Config.fit == SizingResult.fit and (Config.mergeText == SizingResult.mergeText and (Config.alignment == AlignmentResult and Config.padding == Offset)) and Config.reportVersion == SignalResult))
+			local IsWidthMatch = Data ~= nil and (Data.width == SignalResult1 or not Data.result.wrapped and (Data.result.naturalWidth <= SignalResult1 and (SizingResult.fit or (AlignmentResult == nil or AlignmentResult == Enum.HorizontalAlignment.Left))))
+			local IsReportVersionMatch: boolean = Data ~= nil and (IsWidthMatch and (Data.fit == SizingResult.fit and (Data.mergeText == SizingResult.mergeText and (Data.alignment == AlignmentResult and Data.padding == Offset)) and Data.reportVersion == SignalResult))
 			recordCallbacks(FlattenModuleResult)
 			
-			if IsReportVersionMatch and ReconcileModule.sameContent(Config.items, FlattenModuleResult) then
-				Config.items = FlattenModuleResult
-				Config.width = SignalResult1
+			if IsReportVersionMatch and ReconcileModule.sameContent(Data.items, FlattenModuleResult) then
+				Data.items = FlattenModuleResult
+				Data.width = SignalResult1
 				
 				return
 			end
 			local RebindResult = nil
-			if IsReportVersionMatch and not SizingResult.mergeText and not ReconcileModule.needsRelayout(Config.items, FlattenModuleResult) then
-				RebindResult = ReconcileModule.rebind(Config.result, FlattenModuleResult)
+			if IsReportVersionMatch and not SizingResult.mergeText and not ReconcileModule.needsRelayout(Data.items, FlattenModuleResult) then
+				RebindResult = ReconcileModule.rebind(Data.result, FlattenModuleResult)
 			else
 				RebindResult = LayoutModule(FlattenModuleResult, SignalResult1, {
 					HorizontalAlignment = AlignmentResult,
@@ -475,8 +465,8 @@ local function createLayoutController(Inputs, UseRectPlacementResult, Callback)
 				Inputs.emit({ type = "layoutPass" })
 				table.clear(Sizes)
 				
-				for _, fragment in RebindResult.fragments do
-					Sizes[fragment.leafKey] = fragment.size
+				for _, Fragment in RebindResult.fragments do
+					Sizes[Fragment.leafKey] = Fragment.size
 				end
 			end
 			UseRectPlacementResult.sync((toSlots(RebindResult)))
@@ -485,7 +475,7 @@ local function createLayoutController(Inputs, UseRectPlacementResult, Callback)
 				width = RebindResult.contentWidth,
 				height = RebindResult.height
 			})
-			Config = {
+			Data = {
 				items = FlattenModuleResult,
 				result = RebindResult,
 				width = SignalResult1,
@@ -499,24 +489,24 @@ local function createLayoutController(Inputs, UseRectPlacementResult, Callback)
 		setWidth = Signal2,
 		destroy = function()
 			-- upvalues: SubscribeToBindingResults (copy)
-			for _, subscribeToBindingResult in SubscribeToBindingResults do
-				subscribeToBindingResult()
+			for _, SubscribeToBindingResult in SubscribeToBindingResults do
+				SubscribeToBindingResult()
 			end
 			table.clear(SubscribeToBindingResults)
 		end
 	}
 end
 
-local function _(Frame)
+local function offsetWidth(Frame) --[[ Line: 504 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: UiScaleModule (copy)
 	local UiScaleModuleResult = UiScaleModule(Frame)
 	
 	return if UiScaleModuleResult == 0 then 0 else Frame.AbsoluteSize.X / UiScaleModuleResult
 end
 
-local MemoResult = ReactModule.memo(function(p6)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), ViewRecyclerReactModule (copy), createLayoutController (copy), UiScaleModule (copy), RunService (copy), SignalsModule (copy)
-	local Inputs = p6.inputs
+local MemoResult = ReactModule.memo(function(p7)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), ViewRecyclerReactModule (copy), createLayoutController (copy), UiScaleModule (copy), RunService (copy), SignalsModule (copy), offsetWidth (copy)
+	local Inputs = p7.inputs
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRectPlacementResult = ViewRecyclerReactModule.useRectPlacement(UseRefResult)
@@ -524,40 +514,38 @@ local MemoResult = ReactModule.memo(function(p6)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local Small = UseTokensResult.Gap.Small
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: createLayoutController (upval), Inputs (copy), UseRectPlacementResult (copy), UseBindingResult2 (copy), UseRefResult1 (copy), UseRefResult (copy), UiScaleModule (upval), RunService (upval), SignalsModule (upval), Small (copy), UseTokensResult (copy)
+		-- upvalues: createLayoutController (upval), Inputs (copy), UseRectPlacementResult (copy), UseBindingResult2 (copy), UseRefResult1 (copy), UseRefResult (copy), UiScaleModule (upval), RunService (upval), SignalsModule (upval), Small (copy), UseTokensResult (copy), offsetWidth (upval)
 		local LayoutController = createLayoutController(Inputs, UseRectPlacementResult, UseBindingResult2)
 		UseRefResult1.current = LayoutController
 		local Current = UseRefResult.current
 		local Connection = nil
 		
 		if Current ~= nil then
-			local UiScaleModuleResult = UiScaleModule(Current)
-			local XRatio = if UiScaleModuleResult == 0 then 0 else Current.AbsoluteSize.X / UiScaleModuleResult
-			LayoutController.setWidth(XRatio)
+			local OffsetWidthResult = offsetWidth(Current)
+			LayoutController.setWidth(OffsetWidthResult)
 			
-			if XRatio == 0 and not Current:IsDescendantOf(game) and not Inputs.sizing(false).fit then
+			if OffsetWidthResult == 0 and not Current:IsDescendantOf(game) and not Inputs.sizing(false).fit then
 				local Count = 0
 				local Connection1 = nil
 				Connection1 = RunService.Heartbeat:Connect(function()
-					-- upvalues: Current (copy), UiScaleModule (upval), Count (ref), Connection1 (ref), Connection (ref), LayoutController (copy)
-					local UiScaleModuleResult = UiScaleModule(Current)
-					local XRatio = if UiScaleModuleResult == 0 then 0 else Current.AbsoluteSize.X / UiScaleModuleResult
+					-- upvalues: Current (copy), UiScaleModule (upval), Count (ref), Connection1 (ref), Connection (ref), LayoutController (copy), offsetWidth (upval)
+					local OffsetWidthResult = offsetWidth(Current)
 					
 					if Current:IsDescendantOf(game) then
 						Count += 1
 					end
-					if XRatio > 0 or Count > 60 then
+					if OffsetWidthResult > 0 or Count > 60 then
 						Connection1:Disconnect()
 						Connection = nil
-						LayoutController.setWidth(XRatio)
+						LayoutController.setWidth(OffsetWidthResult)
 					end
 				end)
 				Connection = Connection1
 			end
 		end
-		local Effect = SignalsModule.createEffect(function(p7)
+		local Effect = SignalsModule.createEffect(function(p8)
 			-- upvalues: LayoutController (copy), Small (upval), UseTokensResult (upval)
-			LayoutController.run(p7, Small, UseTokensResult)
+			LayoutController.run(p8, Small, UseTokensResult)
 		end)
 		
 		return function()
@@ -574,36 +562,36 @@ local MemoResult = ReactModule.memo(function(p6)
 		-- upvalues: Inputs (copy)
 		Inputs.emit({ type = "hostRender" })
 	end)
+	local UseResult = ReactModule.useCallback(function(Frame)
+		-- upvalues: UseRefResult1 (copy), UiScaleModule (upval), offsetWidth (upval)
+		local Current = UseRefResult1.current
+		
+		if Current ~= nil then
+			local SetWidthFunction: (any) -> () = Current.setWidth
+			SetWidthFunction(offsetWidth(Frame))
+		end
+	end, {})
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
-		Size = UseBindingResult:map(function(p7): UDim2
-			return if p7.fit then UDim2.fromOffset(math.ceil(p7.width), p7.height) else UDim2.new(1, 0, 0, p7.height)
+		Size = UseBindingResult:map(function(p8): UDim2
+			return if p8.fit then UDim2.fromOffset(math.ceil(p8.width), p8.height) else UDim2.new(1, 0, 0, p8.height)
 		end),
 		ref = UseRefResult,
-		[ReactModule.Change.AbsoluteSize] = ReactModule.useCallback(function(Frame)
-			-- upvalues: UseRefResult1 (copy), UiScaleModule (upval)
-			local Current = UseRefResult1.current
-			
-			if Current ~= nil then
-				local SetWidthFunction: (any) -> () = Current.setWidth
-				local UiScaleModuleResult = UiScaleModule(Frame)
-				SetWidthFunction(if UiScaleModuleResult == 0 then 0 else Frame.AbsoluteSize.X / UiScaleModuleResult)
-			end
-		end, {})
+		[ReactModule.Change.AbsoluteSize] = UseResult
 	})
 end)
 
-local _ = function(p6)
+local function poolKind(ItemViewType) --[[ Line: 586 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ViewTypesModule (copy)
-	return ViewTypesModule.getName(p6) or "unknown"
+	return ViewTypesModule.getName(ItemViewType) or "unknown"
 end
 
-return function(p6)
-	-- upvalues: WarnOnceModule (copy), Frozen (copy), ReactModule (copy), SignalsModule (copy), MeasureTextModule (copy), ViewTypesModule (copy), ViewRecyclerReactModule (copy), MemoResult (copy)
-	local Elements = p6.elements
+return function(p7)
+	-- upvalues: WarnOnceModule (copy), Frozen (copy), ReactModule (copy), SignalsModule (copy), MeasureTextModule (copy), ViewTypesModule (copy), ViewRecyclerReactModule (copy), MemoResult (copy), poolKind (copy)
+	local Elements = p7.elements
 	
-	if p6.Elements == nil then
+	if p7.Elements == nil then
 		if Elements == nil then
 			WarnOnceModule("RecycledInlineLayout: InlineLayout has no `elements`, so it shows nothing")
 		end
@@ -612,20 +600,20 @@ return function(p6)
 	end
 	local Elements1 = Elements or Frozen
 	local UseStateResult = ReactModule.useState(function()
-		-- upvalues: SignalsModule (upval), Elements1 (ref), p6 (copy), MeasureTextModule (upval)
+		-- upvalues: SignalsModule (upval), Elements1 (ref), p7 (copy), MeasureTextModule (upval)
 		local Signal, Signal2 = SignalsModule.createSignal(Elements1)
-		local Signal1, Signal2_1 = SignalsModule.createSignal(p6.HorizontalAlignment)
-		local Signal3, Signal2_2 = SignalsModule.createSignal(p6.VerticalPadding)
+		local Signal1, Signal2_1 = SignalsModule.createSignal(p7.HorizontalAlignment)
+		local Signal3, Signal2_2 = SignalsModule.createSignal(p7.VerticalPadding)
 		local Signal4, Signal2_3 = SignalsModule.createSignal({
-			fit = p6.width == "fit",
-			maxWidth = p6.maxWidth,
-			mergeText = p6.mergeText == true
-		}, function(p7, p8): boolean
-			return p7.fit == p8.fit and p7.maxWidth == p8.maxWidth and p7.mergeText == p8.mergeText
+			fit = p7.width == "fit",
+			maxWidth = p7.maxWidth,
+			mergeText = p7.mergeText == true
+		}, function(p8, p9): boolean
+			return p8.fit == p9.fit and p8.maxWidth == p9.maxWidth and p8.mergeText == p9.mergeText
 		end)
 		local Latest = {
-			diagnostics = p6.__diagnostics,
-			measureText = p6.__measureText or MeasureTextModule
+			diagnostics = p7.__diagnostics,
+			measureText = p7.__measureText or MeasureTextModule
 		}
 		
 		return {
@@ -638,40 +626,40 @@ return function(p6)
 			sizing = Signal4,
 			setSizing = Signal2_3,
 			latest = Latest,
-			emit = function(p7)
+			emit = function(HostRenderInfo)
 				-- upvalues: Latest (copy)
 				local DiagnosticsFunction: (any) -> () = Latest.diagnostics
 				
 				if DiagnosticsFunction ~= nil then
-					DiagnosticsFunction(p7)
+					DiagnosticsFunction(HostRenderInfo)
 				end
 			end
 		}
 	end)
-	UseStateResult.latest.diagnostics = p6.__diagnostics
+	UseStateResult.latest.diagnostics = p7.__diagnostics
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: UseStateResult (copy), p6 (copy), MeasureTextModule (upval), Elements1 (ref)
-		UseStateResult.latest.measureText = p6.__measureText or MeasureTextModule
-		UseStateResult.setAlignment(p6.HorizontalAlignment)
-		UseStateResult.setPadding(p6.VerticalPadding)
+		-- upvalues: UseStateResult (copy), p7 (copy), MeasureTextModule (upval), Elements1 (ref)
+		UseStateResult.latest.measureText = p7.__measureText or MeasureTextModule
+		UseStateResult.setAlignment(p7.HorizontalAlignment)
+		UseStateResult.setPadding(p7.VerticalPadding)
 		UseStateResult.setSizing({
-			fit = p6.width == "fit",
-			maxWidth = p6.maxWidth,
-			mergeText = p6.mergeText == true
+			fit = p7.width == "fit",
+			maxWidth = p7.maxWidth,
+			mergeText = p7.mergeText == true
 		})
 		UseStateResult.setElements(Elements1)
 	end)
-	local UseResult = ReactModule.useCallback(function(p7)
-		-- upvalues: UseStateResult (copy), ViewTypesModule (upval)
-		if p7.kind == "poolChanged" then
+	local UseResult = ReactModule.useCallback(function(p8)
+		-- upvalues: UseStateResult (copy), ViewTypesModule (upval), poolKind (upval)
+		if p8.kind == "poolChanged" then
 			UseStateResult.emit({
 				type = "pool",
-				action = p7.action,
-				kind = ViewTypesModule.getName(p7.itemViewType) or "unknown"
+				action = p8.action,
+				kind = poolKind(p8.itemViewType)
 			})
 		end
 	end, {})
-	local MaxPoolSize = p6.maxPoolSize or 8
+	local MaxPoolSize = p7.maxPoolSize or 8
 	
 	return (ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval), ViewRecyclerReactModule (upval), MaxPoolSize (copy), UseResult (copy), MemoResult (upval), UseStateResult (copy)

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -23,7 +26,7 @@ local function PillGroup(Gui)
 	local NoIsRoactGamepadEnabled1 = UseIsGamepadModule() and NoIsRoactGamepadEnabled
 	local UseRefResult = ReactModule.useRef(nil)
 	
-	local function _()
+	local function scrollToStart() --[[ Line: 66 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseRefResult (copy)
 		local Current = UseRefResult.current
 		
@@ -54,16 +57,16 @@ local function PillGroup(Gui)
 		-- upvalues: Gui (copy), CryoModule (upval), SelectedPills (copy)
 		local List = {}
 		
-		for _, pill in Gui.pills do
-			if not CryoModule.List.find(SelectedPills, pill) then
-				table.insert(List, pill)
+		for _, Pill in Gui.pills do
+			if not CryoModule.List.find(SelectedPills, Pill) then
+				table.insert(List, Pill)
 			end
 		end
 		return CryoModule.List.join(SelectedPills, List)
 	end, { Gui.pills, SelectedPills })
-	local v1 = #SelectedPills > 1
+	local Enabled = #SelectedPills > 1
 	local Elements = {
-		ClearButton = v1 and ReactModule.createElement(IconButtonModule, {
+		ClearButton = Enabled and ReactModule.createElement(IconButtonModule, {
 			layoutOrder = 1,
 			key = "0",
 			size = UDim2.fromOffset(24, 24),
@@ -78,16 +81,12 @@ local function PillGroup(Gui)
 	
 	for i, Text in UseMemoResult do
 		local function onActivated()
-			-- upvalues: CryoModule (upval), SelectedPills (copy), Text (copy), UseRefResult (copy), Gui (copy)
+			-- upvalues: CryoModule (upval), SelectedPills (copy), Text (copy), UseRefResult (copy), Gui (copy), scrollToStart (copy)
 			local HasFindResult = CryoModule.List.find(SelectedPills, Text) ~= nil
 			local RemoveValueResult = if HasFindResult then CryoModule.List.removeValue(SelectedPills, Text) else CryoModule.List.join(SelectedPills, { Text })
 			
 			if not HasFindResult then
-				local Current = UseRefResult.current
-				
-				if Current then
-					Current:ScrollToTop()
-				end
+				scrollToStart()
 			end
 			if Gui.onSelectionChanged then
 				Gui.onSelectionChanged(RemoveValueResult)
@@ -110,7 +109,7 @@ local function PillGroup(Gui)
 			isLoading = Gui.isLoading and not IsSelected,
 			onActivated = onActivated,
 			ref = UseRefCacheResult[i],
-			NextSelectionLeft = if i > 1 or v1 then UseRefCacheResult[i - 1] else nil,
+			NextSelectionLeft = if i > 1 or Enabled then UseRefCacheResult[i - 1] else nil,
 			NextSelectionRight = if i < #UseMemoResult then UseRefCacheResult[i + 1] else nil
 		})
 	end
@@ -139,8 +138,8 @@ local function PillGroup(Gui)
 	
 	local ButtonRefs = {}
 	
-	for i1 = 1, #UseMemoResult do
-		ButtonRefs[i1] = UseRefCacheResult[i1]
+	for i = 1, #UseMemoResult do
+		ButtonRefs[i] = UseRefCacheResult[i]
 	end
 	return ReactModule.createElement(if NoIsRoactGamepadEnabled then Focusable.Frame else "Frame", {
 		BorderSizePixel = 0,

@@ -1,4 +1,7 @@
-﻿return function(p1, p2)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+return function(p1, p2)
 	local ValueType = type(p1)
 	assert(ValueType == "table", "expected a table for first argument, got " .. ValueType)
 	assert(p2 ~= nil, "expected second argument to be anything but nil, got nil")

@@ -1,5 +1,8 @@
-﻿local ConstantsModule = require(script.Parent.Parent.TopBar.Constants)
-local CompactViewModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local ConstantsModule = require(script.Parent.Parent.TopBar.Constants)
+local Module = {
 	ContainerBackgroundTransparency = 0,
 	UseContainerAspectRatio = false,
 	ContainerAspectRatio = nil,
@@ -12,14 +15,14 @@ local CompactViewModule = {
 	BorderPaddingSize = 20,
 	AssetTextMaxSize = 14,
 	ContainerBackgroundColor = require(script.Parent.Colors).Carbon,
-	ContainerSize = function(p1): UDim2
+	ContainerSize = function(Scale): UDim2
 		-- upvalues: ConstantsModule (copy)
-		return UDim2.new(1, 0, 1, -ConstantsModule.TopBarHeight * p1)
+		return UDim2.new(1, 0, 1, -ConstantsModule.TopBarHeight * Scale)
 	end,
 	ContainerAnchorPoint = Vector2.new(0.5, 0),
-	ContainerPosition = function(p1): UDim2
+	ContainerPosition = function(Scale): UDim2
 		-- upvalues: ConstantsModule (copy)
-		return UDim2.new(0.5, 0, 0, ConstantsModule.TopBarHeight * p1)
+		return UDim2.new(0.5, 0, 0, ConstantsModule.TopBarHeight * Scale)
 	end,
 	PlayerViewportSize = UDim2.new(1, 0, 0.41, 0),
 	AssetListSize = UDim2.new(1, 0, 0.59, -42),
@@ -37,11 +40,11 @@ local CompactViewModule = {
 	TryOnPosition = UDim2.new(0, 0, 0, 15),
 	TryOnSize = UDim2.new(1, 0, 0.4, 0)
 }
-setmetatable(CompactViewModule, {
+setmetatable(Module, {
 	__newindex = function(_, _, _) end,
 	__index = function(_, p1)
 		error("CompactView table has no value: " .. tostring(p1))
 	end
 })
 
-return CompactViewModule
+return Module

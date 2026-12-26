@@ -1,4 +1,7 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local ReactModule = require(Parent.React)
@@ -17,11 +20,12 @@ local FFlagAccountUpgradeHideAccountOnSignOutModule = require(AccountUpgrade.Fla
 local FFlagAccountUpgradeOAuthDialogFitsContentModule = require(AccountUpgrade.Flags.FFlagAccountUpgradeOAuthDialogFitsContent)
 local FFlagAccountUpgradeDialogDarkThemeModule = require(AccountUpgrade.Flags.FFlagAccountUpgradeDialogDarkTheme)
 local AccountUpgradeAppShellFlowModule = require(AccountUpgrade.AppShell.AccountUpgradeAppShellFlow)
+local AccountUpgradeFlowModule = require(AccountUpgrade.AccountUpgradeFlow)
 local AccountUpgradePageModule = require(AccountUpgrade.MobilePage.AccountUpgradePage)
 local FFlagAccountUpgradeFullPageOnPhoneModule = require(AccountUpgrade.MobilePage.FFlagAccountUpgradeFullPageOnPhone)
 local UseMobilePageModule = require(AccountUpgrade.MobilePage.useMobilePage)
 local _ = require(AccountUpgrade.Components.useAccountUpgradeViewModel)
-local OAuth = require(AccountUpgrade.AccountUpgradeFlow).OAuth
+local OAuth = AccountUpgradeFlowModule.OAuth
 local View = FoundationModule.View
 local Style = {
 	themeName = FoundationModule.Enums.ColorMode.Dark,
@@ -101,8 +105,6 @@ return function(p1)
 			-- upvalues: UseOpenDisclaimerLinksResult (copy)
 			if p2 == "terms" then
 				UseOpenDisclaimerLinksResult.openTerms()
-				
-				return
 			else
 				UseOpenDisclaimerLinksResult.openPrivacy()
 			end

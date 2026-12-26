@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.4ms ]]
+
+local RunService = game:GetService("RunService")
 local Parent = script:FindFirstAncestor("VideoUtils").Parent
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local ReactModule = require(Parent.React)
@@ -130,17 +133,17 @@ return function(Image)
 			if Image.shouldStartPlayback and (FFlagLuaAppEdpMediaGalleryAutoAdvance and Image.onVideoProgressChanged or FFlagLuaAppEdpMediaGalleryFullScreen and Image.showProgressBar) and Current then
 				local RenderSteppedConnection = RunService.RenderStepped:Connect(function()
 					-- upvalues: FFlagLuaAppVideoPlayerTrimAndMusic (upval), v1 (upval), GetVideoEditsModule (upval), Current (copy), FFlagLuaAppEdpMediaGalleryAutoAdvance (upval), Image (upval), FFlagLuaAppEdpMediaGalleryFullScreen (upval), Callback (upval)
-					local ClampedValue: number? = nil
+					local ClampedTimePosition: number? = nil
 					
 					if FFlagLuaAppVideoPlayerTrimAndMusic and v1 and v1.trim then
 						local PlaybackRange, PlaybackRange2 = GetVideoEditsModule.getPlaybackRange(Current.TimeLength, v1.trim)
-						ClampedValue = if PlaybackRange < PlaybackRange2 then math.clamp((Current.TimePosition - PlaybackRange) / (PlaybackRange2 - PlaybackRange), 0, 1) else 0
+						ClampedTimePosition = if PlaybackRange < PlaybackRange2 then math.clamp((Current.TimePosition - PlaybackRange) / (PlaybackRange2 - PlaybackRange), 0, 1) else 0
 					end
 					if FFlagLuaAppEdpMediaGalleryAutoAdvance and Image.onVideoProgressChanged then
-						Image.onVideoProgressChanged(if FFlagLuaAppVideoPlayerTrimAndMusic and ClampedValue ~= nil then ClampedValue elseif Current.TimeLength > 0 then Current.TimePosition / Current.TimeLength else 0)
+						Image.onVideoProgressChanged(if FFlagLuaAppVideoPlayerTrimAndMusic and ClampedTimePosition ~= nil then ClampedTimePosition elseif Current.TimeLength > 0 then Current.TimePosition / Current.TimeLength else 0)
 					end
 					if FFlagLuaAppEdpMediaGalleryFullScreen and Image.showProgressBar then
-						Callback(if FFlagLuaAppVideoPlayerTrimAndMusic and ClampedValue ~= nil then ClampedValue elseif Current.TimeLength > 0 then Current.TimePosition / Current.TimeLength else 0)
+						Callback(if FFlagLuaAppVideoPlayerTrimAndMusic and ClampedTimePosition ~= nil then ClampedTimePosition elseif Current.TimeLength > 0 then Current.TimePosition / Current.TimeLength else 0)
 					end
 				end)
 				
@@ -284,9 +287,9 @@ return function(Image)
 			end
 			return function()
 				-- upvalues: List (copy)
-				for _, value in List do
-					if value then
-						value:disconnect()
+				for _, Value in List do
+					if Value then
+						Value:disconnect()
 					end
 				end
 			end
@@ -300,8 +303,6 @@ return function(Image)
 			-- upvalues: Image (copy), Callback1 (ref)
 			if Image.onVideoPlayerActivated then
 				Image.onVideoPlayerActivated()
-				
-				return
 			else
 				Callback1()
 			end

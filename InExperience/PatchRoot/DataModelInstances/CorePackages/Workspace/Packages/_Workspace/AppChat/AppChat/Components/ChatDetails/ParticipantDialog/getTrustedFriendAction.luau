@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local PromiseModule = require(Parent.Promise)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -6,7 +9,7 @@ local Sources = require(Parent.SocialLuaAnalytics).Analytics.Enums.Sources
 local GetProfileTrustedFriendActionsModule = require(AppChat.Http.getProfileTrustedFriendActions)
 local FFlagProfilePlatformAddTC = SharedFlagsModule.FFlagProfilePlatformAddTC
 
-local function _(RawActionType, ActionType, IsDisabled, ModalVariantOverride)
+local function createTrustedFriendAction(RawActionType, ActionType, IsDisabled, ModalVariantOverride)
 	return {
 		rawActionType = RawActionType,
 		actionType = ActionType,
@@ -79,10 +82,14 @@ end
 
 return function(p1)
 	-- upvalues: PromiseModule (copy), GetProfileTrustedFriendActionsModule (copy), normalizeTrustedFriendAction (copy)
-	return if p1 == "" then PromiseModule.resolve(nil) else GetProfileTrustedFriendActionsModule(p1):andThen(function(Result)
-		-- upvalues: normalizeTrustedFriendAction (upval)
-		return (normalizeTrustedFriendAction(Result))
-	end):catch(function()
-		return nil
-	end)
+	if p1 == "" then
+		return PromiseModule.resolve(nil)
+	else
+		return GetProfileTrustedFriendActionsModule(p1):andThen(function(Result)
+			-- upvalues: normalizeTrustedFriendAction (upval)
+			return (normalizeTrustedFriendAction(Result))
+		end):catch(function()
+			return nil
+		end)
+	end
 end

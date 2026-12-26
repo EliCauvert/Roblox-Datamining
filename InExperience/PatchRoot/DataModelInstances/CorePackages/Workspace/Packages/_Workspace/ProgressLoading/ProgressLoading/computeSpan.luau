@@ -1,9 +1,12 @@
-﻿return function(p1, p2, p3, p4, p5): number
-	local P4 = p5 or 0
-	local Smallest = p1 - p3 * p2 * 2
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+return function(p1, Scale, Scale1, p2, p3): number
+	local p4 = p3 or 0
+	local Smallest = p1 - Scale1 * Scale * 2
 	
-	if p4 then
-		Smallest = math.min(Smallest, p4 * p2)
+	if p2 then
+		Smallest = math.min(Smallest, p2 * Scale)
 	end
-	return (math.max(Smallest, P4))
+	return (math.max(Smallest, p4))
 end

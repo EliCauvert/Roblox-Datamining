@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local TooltipOrientation = UIBloxModule.App.Dialog.Enum.TooltipOrientation
 local WithTooltipFunction = UIBloxModule.App.Dialog.TooltipV2.withTooltip

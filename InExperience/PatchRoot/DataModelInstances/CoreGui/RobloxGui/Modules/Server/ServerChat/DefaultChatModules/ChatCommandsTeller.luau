@@ -1,4 +1,7 @@
-﻿local ClientChatModules = game:GetService("Chat"):WaitForChild("ClientChatModules")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local ClientChatModules = game:GetService("Chat"):WaitForChild("ClientChatModules")
 local ChatSettingsModule = require(ClientChatModules:WaitForChild("ChatSettings"))
 local ChatConstantsModule = require(ClientChatModules:WaitForChild("ChatConstants"))
 local ChatLocalizationModule = nil
@@ -17,13 +20,13 @@ if not ChatLocalizationModule.FormatMessageToSend or not ChatLocalizationModule.
 end
 return function(p1)
 	-- upvalues: ChatSettingsModule (copy), ChatLocalizationModule (ref), ChatConstantsModule (copy)
-	local function _()
+	local function ShowJoinAndLeaveCommands() --[[ Line: 22 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: ChatSettingsModule (upval)
 		return ChatSettingsModule.ShowJoinAndLeaveHelpText ~= nil and ChatSettingsModule.ShowJoinAndLeaveHelpText
 	end
 	
 	p1:RegisterProcessCommandsFunction("chat_commands_inquiry", function(p2, Text: string, p3): boolean
-		-- upvalues: p1 (copy), ChatLocalizationModule (upval), ChatSettingsModule (upval)
+		-- upvalues: p1 (copy), ChatLocalizationModule (upval), ChatSettingsModule (upval), ShowJoinAndLeaveCommands (copy)
 		if Text:lower() ~= "/?" and Text:lower() ~= "/help" then
 			return false
 		end
@@ -35,7 +38,7 @@ return function(p1)
 		end
 		Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatCommandsTeller_SwitchChannelCommand", "/c <channel> : switch channel menu tabs."), p3)
 		
-		if ChatSettingsModule.ShowJoinAndLeaveHelpText ~= nil and ChatSettingsModule.ShowJoinAndLeaveHelpText then
+		if ShowJoinAndLeaveCommands() then
 			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatCommandsTeller_JoinChannelCommand", "/join <channel> or /j <channel> : join channel."), p3)
 			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatCommandsTeller_LeaveChannelCommand", "/leave <channel> or /l <channel> : leave channel. (leaves current if none specified)"), p3)
 		end

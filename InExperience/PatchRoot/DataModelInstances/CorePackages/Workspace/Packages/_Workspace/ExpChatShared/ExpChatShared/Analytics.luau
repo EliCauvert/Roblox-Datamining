@@ -1,4 +1,7 @@
-﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local TelemetryService = game:GetService("TelemetryService")
 local TextChatService = game:GetService("TextChatService")
 local ExpChatShared = script:FindFirstAncestor("ExpChatShared")
@@ -30,7 +33,7 @@ local function sendEventDeferred(Target, EventContext, EventName, p1)
 	end
 end
 
-local AnalyticsModule = {
+local Module = {
 	with = function(p1)
 		-- upvalues: RbxAnalyticsService1 (ref), RbxAnalyticsService (copy)
 		RbxAnalyticsService1 = p1 or RbxAnalyticsService
@@ -45,16 +48,16 @@ local AnalyticsModule = {
 	end
 }
 
-function AnalyticsModule.reportHistoryReplayed(ReceivedCount, KeptCount, LatencyMs)
-	-- upvalues: AnalyticsModule (copy)
-	AnalyticsModule.FireClientAnalyticsWithEventName("HistoryReplayed", {
+function Module.reportHistoryReplayed(ReceivedCount, KeptCount, LatencyMs)
+	-- upvalues: Module (copy)
+	Module.FireClientAnalyticsWithEventName("HistoryReplayed", {
 		receivedCount = ReceivedCount,
 		keptCount = KeptCount,
 		latencyMs = LatencyMs
 	})
 end
 
-function AnalyticsModule.reportCounter(CounterName, p1)
+function Module.reportCounter(CounterName, p1)
 	-- upvalues: RbxAnalyticsService1 (ref), NewResult (copy)
 	if RbxAnalyticsService1 then
 		NewResult:debug("Counter: {}", CounterName)
@@ -62,7 +65,7 @@ function AnalyticsModule.reportCounter(CounterName, p1)
 	end
 end
 
-AnalyticsModule.ExpChatChatEnabledUserCountFetchConfig = {
+Module.ExpChatChatEnabledUserCountFetchConfig = {
 	eventName = "ExpChatChatEnabledUserCountFetch",
 	description = "Counts successful and failed attempts to fetch the local chat-enabled system message user count.",
 	links = "",
@@ -70,19 +73,19 @@ AnalyticsModule.ExpChatChatEnabledUserCountFetchConfig = {
 	lastUpdated = { 2026, 7, 22 }
 }
 
-function AnalyticsModule.reportChatEnabledUserCountFetchResult(p1)
-	-- upvalues: TelemetryService (copy), AnalyticsModule (copy)
-	TelemetryService:LogCounter(AnalyticsModule.ExpChatChatEnabledUserCountFetchConfig, {
+function Module.reportChatEnabledUserCountFetchResult(p1)
+	-- upvalues: TelemetryService (copy), Module (copy)
+	TelemetryService:LogCounter(Module.ExpChatChatEnabledUserCountFetchConfig, {
 		customFields = { result = if p1 then "success" else "failure" }
 	}, 1)
 end
 
-function AnalyticsModule.FireRccAnalyticsDeferred(p1, p2)
+function Module.FireRccAnalyticsDeferred(p1, p2)
 	-- upvalues: sendEventDeferred (copy)
 	sendEventDeferred("RCC", "experienceChat", p1, p2)
 end
 
-function AnalyticsModule:TelemetryLogEvent(Config, CustomFields, StandardizedFields)
+function Module:TelemetryLogEvent(Config, CustomFields, StandardizedFields)
 	-- upvalues: TelemetryService (copy)
 	TelemetryService:LogEvent(Config, {
 		customFields = CustomFields,
@@ -90,20 +93,20 @@ function AnalyticsModule:TelemetryLogEvent(Config, CustomFields, StandardizedFie
 	})
 end
 
-AnalyticsModule.DefaultStandardizedFields = {
+Module.DefaultStandardizedFields = {
 	Enum.TelemetryStandardizedField.AddOsInfo,
 	Enum.TelemetryStandardizedField.AddSessionInfo,
 	Enum.TelemetryStandardizedField.AddUniverseId,
 	Enum.TelemetryStandardizedField.AddPlaceId
 }
 
-function AnalyticsModule.reportTextChatCommandClientSent(p1, CommandName)
+function Module.reportTextChatCommandClientSent(p1, CommandName)
 	-- upvalues: TextChatService (copy)
 	TextChatService:SendTextChatCommandClientSent(CommandName)
 	p1.FireClientAnalyticsWithEventName("CommandSent", { commandName = CommandName })
 end
 
-AnalyticsModule.RewriteDropdownToggledConfig = {
+Module.RewriteDropdownToggledConfig = {
 	eventName = "RewriteDropdownToggled",
 	description = "When a user activates the AI rewrite dropdown toggle on a rewritten chat message.",
 	links = "",
@@ -111,7 +114,7 @@ AnalyticsModule.RewriteDropdownToggledConfig = {
 	throttlingPercentage = game:DefineFastInt("ExpChatRewriteDropdownToggledThrottlePerMyriad", 10000),
 	lastUpdated = { 26, 4, 21 }
 }
-AnalyticsModule.ExpChatGlobalChatTabClickedConfig = {
+Module.ExpChatGlobalChatTabClickedConfig = {
 	eventName = "ExpChatGlobalChatTabClicked",
 	description = "When a user selects the Global channel tab in the experience chat channel bar.",
 	links = "",
@@ -119,7 +122,7 @@ AnalyticsModule.ExpChatGlobalChatTabClickedConfig = {
 	throttlingPercentage = game:DefineFastInt("ExpChatGlobalChatTabClickedThrottlePerMyriad", 0),
 	lastUpdated = { 26, 5, 13 }
 }
-AnalyticsModule.ExpChatTabClickedConfig = {
+Module.ExpChatTabClickedConfig = {
 	eventName = "ExpChatTabClicked",
 	description = "When a user clicks any tab in the experience chat channel bar.",
 	links = "https://roblox.atlassian.net/wiki/spaces/SOCIAL/pages/4777640083/Friends+Chat+In+Exp+Tech+Spec#Experience-Chat-Tab-Events-Proposal",
@@ -127,7 +130,7 @@ AnalyticsModule.ExpChatTabClickedConfig = {
 	throttlingPercentage = game:DefineFastInt("ExpChatTabClickedThrottlePerMyriad", 10000),
 	lastUpdated = { 26, 8, 12 }
 }
-AnalyticsModule.ExpChatTabImpressionConfig = {
+Module.ExpChatTabImpressionConfig = {
 	eventName = "ExpChatTabImpression",
 	description = "When an experience chat tab is rendered or a tracked field (index, overflow, visibility, badge count) changes.",
 	links = "https://roblox.atlassian.net/wiki/spaces/SOCIAL/pages/4777640083/Friends+Chat+In+Exp+Tech+Spec#Experience-Chat-Tab-Events-Proposal",
@@ -135,7 +138,7 @@ AnalyticsModule.ExpChatTabImpressionConfig = {
 	throttlingPercentage = game:DefineFastInt("ExpChatTabImpressionThrottlePerMyriad", 10000),
 	lastUpdated = { 26, 7, 27 }
 }
-AnalyticsModule.ExpChatPresetActionConfig = {
+Module.ExpChatPresetActionConfig = {
 	eventName = "ExpChatPresetAction",
 	description = "When a user interacts with the preset chat UI.",
 	links = "https://roblox.atlassian.net/browse/EXPCHAT-1243",
@@ -143,7 +146,7 @@ AnalyticsModule.ExpChatPresetActionConfig = {
 	throttlingPercentage = game:DefineFastInt("ExpChatPresetActionThrottlePerMyriad", 10000),
 	lastUpdated = { 26, 6, 1 }
 }
-AnalyticsModule.ExpChatTabStabilizedConfig = {
+Module.ExpChatTabStabilizedConfig = {
 	eventName = "ExpChatTabStabilized",
 	description = "Once per play session, when the selected chat tab stabilizes after join or the sticky tab time limit runs out. Logs the intended tab and the stabilized tab.",
 	links = "https://docs.google.com/document/d/1cme2Fmmf7CM1A8MuOnsnsErn_MSlWCuGy8-1RgZYmds/edit?tab=t.ctakky1uch8n#heading=h.lkwbj74uj15v",
@@ -152,4 +155,4 @@ AnalyticsModule.ExpChatTabStabilizedConfig = {
 	lastUpdated = { 26, 11, 13 }
 }
 
-return AnalyticsModule
+return Module

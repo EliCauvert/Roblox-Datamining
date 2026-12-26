@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RunService = game:GetService("RunService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
@@ -29,7 +32,7 @@ local _UDim2 = UDim2.new(0.4, 50, 0.15, 10)
 local _UDim2_1 = UDim2.new(0.5, 0, 1, 0)
 local ObjectViewport = RoactModule.PureComponent:extend("ObjectViewport")
 
-local function _()
+local function getReviewingCreationText()
 	-- upvalues: RobloxTranslatorModule (copy)
 	local Success, Result = pcall(RobloxTranslatorModule.FormatByKey, RobloxTranslatorModule, "CoreScripts.PublishCommon.ReviewingCreation")
 	
@@ -64,44 +67,44 @@ function ObjectViewport.init(p1)
 	p1.isMounted = false
 end
 
-local _ = function(Degrees: number, Vector): number
-	local Z: number = Vector.Z
+local function getCameraDistance(Degrees: number, Size): number --[[ Line: 80 | Recovered 1 call inlined by the compiler ]]
+	local Z: number = Size.Z
 	
-	return math.max(Vector.X, Vector.Y, Z) / 2 * (1 / math.tan(math.rad(Degrees) / 2)) + Z / 2
+	return math.max(Size.X, Size.Y, Z) / 2 * (1 / math.tan(math.rad(Degrees) / 2)) + Z / 2
 end
 
 function ObjectViewport.setupViewportForAsset(p1)
-	-- upvalues: MakeupPreviewUtilsModule (copy)
+	-- upvalues: MakeupPreviewUtilsModule (copy), getCameraDistance (copy)
 	if not p1.props.model then return end
 	local Model = p1.props.model:Clone()
 	Model.Parent = p1.worldModelRef:getValue()
-	local V36 = nil
-	local V37 = nil
+	local v1 = nil
+	local v2 = nil
 	
 	if Model:IsA("Model") then
-		Model:MoveTo(vector.create(0, 0, 0))
-		local v1 = nil
-		local v2 = nil
+		Model:MoveTo(Vector3.new(0, 0, 0))
+		local v3 = nil
+		local v4 = nil
 		
 		if p1.props.isMakeupPreview then
-			v1, v37 = MakeupPreviewUtilsModule.getHeadPreviewCameraData(Model)
+			v3, v37 = MakeupPreviewUtilsModule.getHeadPreviewCameraData(Model)
 		end
-		V36 = v1 or Model:GetModelCFrame()
-		V37 = v2 or Model:GetExtentsSize()
+		v1 = v3 or Model:GetModelCFrame()
+		v2 = v4 or Model:GetExtentsSize()
 	else
 		local MeshPart = Model:FindFirstChildWhichIsA("MeshPart", true)
 		
 		if not MeshPart then return end
 		MeshPart.CFrame = CFrame.new(0, 0, 0)
-		V36 = MeshPart.CFrame
-		V37 = MeshPart.Size
+		v1 = MeshPart.CFrame
+		v2 = MeshPart.Size
 	end
+	local LookVector = v1.lookVector
 	local Camera = p1:createCamera()
 	local FieldOfView = if p1.props.fieldOfView then p1.props.fieldOfView else 30
-	local Z: number = V37.Z
-	local NewLargest = math.max(V37.X, V37.Y, Z) / 2 * (1 / math.tan(math.rad(FieldOfView) / 2)) + Z / 2
+	local CameraDistance = getCameraDistance(FieldOfView, v2)
 	local _Vector2 = Vector2.new(5, 20)
-	Camera.CFrame = CFrame.new(V36.Position + CFrame.fromAxisAngle(vector.create(0, 1, 0), (math.rad(_Vector2.Y))):VectorToWorldSpace((CFrame.fromAxisAngle(vector.create(1, 0, 0), (math.rad(_Vector2.X))):VectorToWorldSpace(V36.lookVector))) * NewLargest, V36.Position)
+	Camera.CFrame = CFrame.new(v1.Position + CFrame.fromAxisAngle(Vector3.new(0, 1, 0), (math.rad(_Vector2.Y))):VectorToWorldSpace((CFrame.fromAxisAngle(Vector3.new(1, 0, 0), (math.rad(_Vector2.X))):VectorToWorldSpace(LookVector))) * CameraDistance, v1.Position)
 	Camera.FieldOfView = FieldOfView
 	p1.updateCamera(Camera)
 end
@@ -111,7 +114,7 @@ function ObjectViewport.setupViewport(p1)
 	local Model = p1.props.model:Clone()
 	assert(Model.PrimaryPart, "The Model should have a PrimaryPart for setting up Camera")
 	Model.Parent = p1.worldModelRef:getValue()
-	Model:MoveTo(vector.create(0, 0, 0))
+	Model:MoveTo(Vector3.new(0, 0, 0))
 	local UseFullBodyCameraSettings = p1.props.useFullBodyCameraSettings
 	
 	if UseFullBodyCameraSettings then
@@ -130,7 +133,7 @@ function ObjectViewport.setupViewport(p1)
 		NewTargetCFrame = Model.PrimaryPart.CFrame
 	end
 	local ModelExtents, ModelExtents2 = CharacterUtility.CalculateModelExtents(Model, NewTargetCFrame)
-	local config = {
+	local Data = {
 		extentScale = 1,
 		optFieldOfView = if p1.props.fieldOfView then p1.props.fieldOfView else 30,
 		targetCFrame = NewTargetCFrame,
@@ -139,13 +142,13 @@ function ObjectViewport.setupViewport(p1)
 	}
 	
 	if UseFullBodyCameraSettings then
-		config.optCameraXRot = CameraUtility.XRotForFullBody
-		config.optCameraDistanceScale = CameraUtility.DistanceScaleForFullBody
-		config.extentScale = CameraUtility.DefaultBodyMarginScale
+		Data.optCameraXRot = CameraUtility.XRotForFullBody
+		Data.optCameraDistanceScale = CameraUtility.DistanceScaleForFullBody
+		Data.extentScale = CameraUtility.DefaultBodyMarginScale
 	else
-		config.optCameraYRot = 25
+		Data.optCameraYRot = 25
 	end
-	CameraUtility.SetupCamera(Camera, config)
+	CameraUtility.SetupCamera(Camera, Data)
 	p1.updateCamera(Camera)
 end
 
@@ -170,8 +173,6 @@ function ObjectViewport.didUpdate(p1, p2)
 			-- upvalues: p1 (copy)
 			if p1.props.isHumanoidModel then
 				p1:setupViewport()
-				
-				return
 			else
 				p1:setupViewportForAsset()
 			end
@@ -237,28 +238,28 @@ function ObjectViewport.render(p1)
 			})
 		elseif FFlagIECPublishValidationLoadingUIModule then
 			local CreateElementFunction = RoactModule.createElement
-			local v1 = "CanvasGroup"
-			local config = {
+			local Str = "CanvasGroup"
+			local Properties = {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, 240),
 				LayoutOrder = p1.props.LayoutOrder
 			}
 			local CreateElementFunction1 = RoactModule.createElement
-			local config1 = {
+			local Config = {
 				tag = "col align-x-center align-y-center gap-medium size-full"
 			}
 			local CreateElementFunction2 = RoactModule.createElement
-			local config2 = {
+			local Config1 = {
 				tag = "row align-x-center align-y-center size-0-800 auto-x radius-circle clip bg-action-utility",
 				testId = "reviewing-creation-status"
 			}
 			local CreateElementFunction3 = RoactModule.createElement
 			local Success, Result = pcall(RobloxTranslatorModule.FormatByKey, RobloxTranslatorModule, "CoreScripts.PublishCommon.ReviewingCreation")
 			
-			return (CreateElementFunction(v1, config, {
-				Content = CreateElementFunction1(View, config1, {
+			return (CreateElementFunction(Str, Properties, {
+				Content = CreateElementFunction1(View, Config, {
 					ProgressCircle = RoactModule.createElement(Progress, { shape = ProgressShape.Circle, size = ProgressSize.Large }),
-					Status = CreateElementFunction2(View, config2, {
+					Status = CreateElementFunction2(View, Config1, {
 						Text = CreateElementFunction3(Text, {
 							tag = "shrink size-0-full auto-x padding-x-medium text-label-medium text-truncate-end content-action-utility",
 							Text = if Success then Result else "Reviewing your creation..."

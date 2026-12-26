@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local HttpService = game:GetService("HttpService")
 local CryoModule = require(script:FindFirstAncestor("SocialLuaAnalytics").Parent.Cryo)
 
 return function(p1)

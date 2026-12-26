@@ -1,4 +1,7 @@
-﻿local TModule = require(game:GetService("CorePackages").Packages.t)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local TModule = require(game:GetService("CorePackages").Packages.t)
 local TypesModule = require(script.Parent.Parent.Types)
 local MaybeAssertModule = require(script.Parent.maybeAssert)
 local _ = script.Parent.Parent.Parent.Parent.Flags

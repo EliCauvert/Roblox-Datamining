@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script.Parent.Parent
 local GetEngineFeatureEngineSplitHumanoidRigDescriptionInUploadModule = require(Parent.flags.getEngineFeatureEngineSplitHumanoidRigDescriptionInUpload)
 local GetFFlagUGCValidationStripAccessoryHandleAttributesModule = require(Parent.flags.getFFlagUGCValidationStripAccessoryHandleAttributes)
 local SplitHumanoidRigDescriptionForUploadModule = require(Parent.util.SplitHumanoidRigDescriptionForUpload)
@@ -13,23 +16,23 @@ return function(Object)
 	local Descendants = ObjectClone:GetDescendants()
 	table.insert(Descendants, ObjectClone)
 	
-	for _, descendant in Descendants do
-		if descendant.Parent ~= nil and (descendant:IsA("Motor6D") or descendant.Name == "OriginalSize" or descendant.Name == "OriginalPosition" or descendant:IsA("Weld") and descendant.Name == "AccessoryWeld" or GetEngineFeatureEngineSplitHumanoidRigDescriptionInUploadModule() and (descendant:IsA("Constraint") or descendant:isA("NoCollisionConstraint"))) then
-			descendant:Destroy()
+	for _, Descendant in Descendants do
+		if Descendant.Parent ~= nil and (Descendant:IsA("Motor6D") or Descendant.Name == "OriginalSize" or Descendant.Name == "OriginalPosition" or Descendant:IsA("Weld") and Descendant.Name == "AccessoryWeld" or GetEngineFeatureEngineSplitHumanoidRigDescriptionInUploadModule() and (Descendant:IsA("Constraint") or Descendant:isA("NoCollisionConstraint"))) then
+			Descendant:Destroy()
 			continue
 		end
-		if descendant:IsA("BasePart") then
-			descendant.Velocity = vector.create(0, 0, 0)
-			descendant.RotVelocity = vector.create(0, 0, 0)
+		if Descendant:IsA("BasePart") then
+			Descendant.Velocity = Vector3.new(0, 0, 0)
+			Descendant.RotVelocity = Vector3.new(0, 0, 0)
 		end
-		local IsAccessory = if descendant.Parent then descendant.Parent:IsA("Accessory") else false
+		local IsAccessory = if Descendant.Parent then Descendant.Parent:IsA("Accessory") else false
 		
-		if descendant:IsA("MeshPart") and not IsAccessory and descendant.TextureID == "" and not descendant:FindFirstChildWhichIsA("SurfaceAppearance") then
-			Instance.new("SurfaceAppearance").Parent = descendant
+		if Descendant:IsA("MeshPart") and not IsAccessory and Descendant.TextureID == "" and not Descendant:FindFirstChildWhichIsA("SurfaceAppearance") then
+			Instance.new("SurfaceAppearance").Parent = Descendant
 		end
-		if GetFFlagUGCValidationStripAccessoryHandleAttributesModule() and (descendant:IsA("MeshPart") or descendant:IsA("Part")) and (descendant.Name == "Handle" and IsAccessory) then
-			for attribute in descendant:GetAttributes() do
-				descendant:SetAttribute(attribute, nil)
+		if GetFFlagUGCValidationStripAccessoryHandleAttributesModule() and (Descendant:IsA("MeshPart") or Descendant:IsA("Part")) and (Descendant.Name == "Handle" and IsAccessory) then
+			for Attribute in Descendant:GetAttributes() do
+				Descendant:SetAttribute(Attribute, nil)
 			end
 		end
 	end

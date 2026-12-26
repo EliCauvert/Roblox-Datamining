@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -10,6 +13,7 @@ local Signal = SignalsModule.createSignal(true)
 return function(Frame)
 	-- upvalues: UseFeedFunction (copy), SignalsReactModule (copy), Signal (copy), ReactModule (copy), MomentsEndStateViewModule (copy)
 	local UseFeedResult = UseFeedFunction()
+	local UseSignalStateResult = SignalsReactModule.useSignalState(UseFeedResult.getCanLoadMoreBeyondLimit or Signal)
 	local LoadMoreBeyondLimitFunction = UseFeedResult.loadMoreBeyondLimit
 	
 	return ReactModule.createElement(MomentsEndStateViewModule, {
@@ -20,6 +24,6 @@ return function(Frame)
 				LoadMoreBeyondLimitFunction()
 			end
 		end, { LoadMoreBeyondLimitFunction }),
-		showLoadMore = SignalsReactModule.useSignalState(UseFeedResult.getCanLoadMoreBeyondLimit or Signal)
+		showLoadMore = UseSignalStateResult
 	})
 end

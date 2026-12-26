@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
 local CollectionService = game:GetService("CollectionService")
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -27,12 +30,12 @@ end
 
 local function getImpressionDedupKey(Object)
 	-- upvalues: UnifiedEventLogConstantsModule (copy), FFlagAXCatalogUseViewRecycler (copy), ViewRecyclerImpressionsUtilsModule (copy)
-	local ATTRIBUTEPREFIX = UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX
-	local Attribute = Object:GetAttribute(ATTRIBUTEPREFIX .. "widgetId")
-	local Attribute1 = Object:GetAttribute(ATTRIBUTEPREFIX .. "itemId")
+	local AttributePrefix = UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX
+	local Attribute = Object:GetAttribute(AttributePrefix .. "widgetId")
+	local Attribute1 = Object:GetAttribute(AttributePrefix .. "itemId")
 	
 	if Attribute1 ~= nil then
-		return string.format("item|%s|%s|%s|%s|%s", tostring(Attribute), tostring(Attribute1), tostring(Object:GetAttribute(ATTRIBUTEPREFIX .. "gridPositionRow")), tostring(Object:GetAttribute(ATTRIBUTEPREFIX .. "gridPositionColumn")), (tostring(Object:GetAttribute(ATTRIBUTEPREFIX .. "itemPosition"))))
+		return string.format("item|%s|%s|%s|%s|%s", tostring(Attribute), tostring(Attribute1), tostring(Object:GetAttribute(AttributePrefix .. "gridPositionRow")), tostring(Object:GetAttribute(AttributePrefix .. "gridPositionColumn")), (tostring(Object:GetAttribute(AttributePrefix .. "itemPosition"))))
 	end
 	if Attribute ~= nil then
 		return "widget|" .. tostring(Attribute)
@@ -68,17 +71,17 @@ return function(p1)
 		-- upvalues: FFlagAXUnifiedImpressionsOnThumbnail (upval), SeenImpressionsStoreModule (upval), UnifiedImpressions (upval), getImpressionDedupKey (upval), UseRefResult (copy), FFlagAXItemDetailsIxpExposure (upval), UseRefResult1 (ref), AvatarScreenProperties (upval), v1 (ref), SendUnifiedEventLogForInstanceModule (upval), CryoModule (upval), Callback (ref), UnifiedEventLogEnumsModule (upval), Callback1 (ref), p1 (copy)
 		local VisibleInstances = {}
 		
-		for _, value in List do
-			local FullName = value:GetFullName()
+		for _, Value in List do
+			local FullName = Value:GetFullName()
 			
-			if not (if FFlagAXUnifiedImpressionsOnThumbnail then SeenImpressionsStoreModule.hasSeen(UnifiedImpressions, getImpressionDedupKey(value)) else UseRefResult.current[FullName]) then
+			if not (if FFlagAXUnifiedImpressionsOnThumbnail then SeenImpressionsStoreModule.hasSeen(UnifiedImpressions, getImpressionDedupKey(Value)) else UseRefResult.current[FullName]) then
 				if FFlagAXItemDetailsIxpExposure then
-					VisibleInstances[FullName] = value
+					VisibleInstances[FullName] = Value
 					
 					if not FFlagAXUnifiedImpressionsOnThumbnail and not UseRefResult1.current[FullName] then
-						UseRefResult1.current[FullName] = value.AncestryChanged:Connect(function()
-							-- upvalues: value (copy), UseRefResult (upval), FullName (copy), UseRefResult1 (upval)
-							if not value.Parent then
+						UseRefResult1.current[FullName] = Value.AncestryChanged:Connect(function()
+							-- upvalues: Value (copy), UseRefResult (upval), FullName (copy), UseRefResult1 (upval)
+							if not Value.Parent then
 								UseRefResult.current[FullName] = nil
 								
 								if UseRefResult1.current[FullName] then
@@ -90,7 +93,7 @@ return function(p1)
 					end
 				else
 					local AvatarScreenProperty = AvatarScreenProperties[v1.current.name]
-					SendUnifiedEventLogForInstanceModule(value, CryoModule.Dictionary.join(Callback(false), {
+					SendUnifiedEventLogForInstanceModule(Value, CryoModule.Dictionary.join(Callback(false), {
 						action = UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.ITEM_IMPRESSION,
 						surface = if AvatarScreenProperty and AvatarScreenProperty.analyticsData then AvatarScreenProperty.analyticsData.unifiedLoggingSurface else nil,
 						keyword = Callback1(false)
@@ -100,16 +103,16 @@ return function(p1)
 					})
 				end
 				if FFlagAXUnifiedImpressionsOnThumbnail then
-					SeenImpressionsStoreModule.markSeen(UnifiedImpressions, getImpressionDedupKey(value))
+					SeenImpressionsStoreModule.markSeen(UnifiedImpressions, getImpressionDedupKey(Value))
 				else
 					UseRefResult.current[FullName] = true
 				end
 			end
 		end
 		if FFlagAXItemDetailsIxpExposure and next(VisibleInstances) and p1.extensions then
-			for _, visibleInstance in VisibleInstances do
-				for _, extension in p1.extensions do
-					extension({ visibleInstance = visibleInstance })
+			for _, VisibleInstance in VisibleInstances do
+				for _, Extension in p1.extensions do
+					Extension({ visibleInstance = VisibleInstance })
 				end
 			end
 		end
@@ -147,9 +150,9 @@ return function(p1)
 			end
 			local List = {}
 			
-			for _, value in Tagged do
-				if value:IsDescendantOf(Ancestor) then
-					table.insert(List, value)
+			for _, Value in Tagged do
+				if Value:IsDescendantOf(Ancestor) then
+					table.insert(List, Value)
 				end
 			end
 			return List

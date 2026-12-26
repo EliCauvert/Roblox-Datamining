@@ -1,4 +1,7 @@
-﻿local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local TextChatService = game:GetService("TextChatService")
 local Parent = script:FindFirstAncestor("ExpChatServer").Parent
 local List = require(Parent.llama).List
@@ -7,14 +10,14 @@ local MarkTextChannelAsDefaultFunction = ExpChatSharedModule.markTextChannelAsDe
 local FFlagExpChatWhisperSetDirectChatRequester = require(Parent.SharedFlags).FFlagExpChatWhisperSetDirectChatRequester
 local NewResult = ExpChatSharedModule.Logger:new("ExpChat/" .. script.Name)
 
-local function _(p1, p2)
+local function canUsersTalkToEachOther(UserId, Number) --[[ Line: 14 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: TextChatService (copy), NewResult (copy)
-	if p1 == p2 then
+	if UserId == Number then
 		return false
 	else
 		local Success, Result = pcall(function()
-			-- upvalues: TextChatService (upval), p1 (copy), p2 (copy)
-			return TextChatService:CanUsersWhisperAsync(p1, p2)
+			-- upvalues: TextChatService (upval), UserId (copy), Number (copy)
+			return TextChatService:CanUsersWhisperAsync(UserId, Number)
 		end)
 		local Result1 = Success and Result
 		NewResult:debug("CanUsersChat: {}", (tostring(Result1)))
@@ -23,7 +26,7 @@ local function _(p1, p2)
 	end
 end
 
-local _ = function(p1, p2)
+local function whisperChannelAlreadyExists(p1, p2)
 	-- upvalues: TextChatService (copy)
 	return (TextChatService:FindFirstChild("TextChannels") or TextChatService):FindFirstChild((string.format("RBXWhisper:%d_%d", p1 < p2 and p1 or p2, p2 < p1 and p1 or p2)))
 end
@@ -54,8 +57,8 @@ local function createWhisperChannel(Player, UserId, Number)
 	return TextChannel
 end
 
-local _ = function(p1, Name, Parent)
-	local NewInstance = Instance.new(p1)
+local function createInstance(Str, Name, Parent) --[[ Line: 69 | Recovered 2 calls inlined by the compiler ]]
+	local NewInstance = Instance.new(Str)
 	NewInstance.Name = Name
 	NewInstance.Parent = Parent
 	
@@ -63,24 +66,20 @@ local _ = function(p1, Name, Parent)
 end
 
 return function()
-	-- upvalues: RobloxReplicatedStorage (copy), NewResult (copy), TextChatService (copy), createWhisperChannel (copy)
+	-- upvalues: RobloxReplicatedStorage (copy), NewResult (copy), TextChatService (copy), createWhisperChannel (copy), createInstance (copy), canUsersTalkToEachOther (copy)
 	local ExperienceChat = RobloxReplicatedStorage:FindFirstChild("ExperienceChat")
 	
 	if not ExperienceChat then
-		ExperienceChat = Instance.new("Folder")
-		ExperienceChat.Name = "ExperienceChat"
-		ExperienceChat.Parent = RobloxReplicatedStorage
+		ExperienceChat = createInstance("Folder", "ExperienceChat", RobloxReplicatedStorage)
 	end
 	local WhisperChat = ExperienceChat:FindFirstChild("WhisperChat")
 	
 	if not WhisperChat then
-		WhisperChat = Instance.new("RemoteFunction")
-		WhisperChat.Name = "WhisperChat"
-		WhisperChat.Parent = ExperienceChat
+		WhisperChat = createInstance("RemoteFunction", "WhisperChat", ExperienceChat)
 	end
 	if WhisperChat:IsA("RemoteFunction") then
 		function WhisperChat.OnServerInvoke(Player, p1)
-			-- upvalues: NewResult (upval), TextChatService (upval), createWhisperChannel (upval)
+			-- upvalues: NewResult (upval), TextChatService (upval), createWhisperChannel (upval), canUsersTalkToEachOther (upval)
 			NewResult:trace("WhisperChat remote invoked with: {}", (tostring(p1)))
 			local Number: number? = tonumber(p1)
 			local UserId = Player.UserId
@@ -93,19 +92,8 @@ return function()
 					
 					return Child
 				end
-				local v1 = nil
-				if UserId == Number then
-					v1 = false
-				else
-					local Success, Result = pcall(function()
-						-- upvalues: TextChatService (upval), UserId (copy), Number (copy)
-						return TextChatService:CanUsersWhisperAsync(UserId, Number)
-					end)
-					local Result1 = Success and Result
-					NewResult:debug("CanUsersChat: {}", (tostring(Result1)))
-					v1 = Result1
-				end
-				if v1 then
+				local CanUsersTalkToEachOther: boolean = canUsersTalkToEachOther(UserId, Number)
+				if CanUsersTalkToEachOther then
 					NewResult:trace("Creating whisper TextChannel")
 					
 					return (createWhisperChannel(Player, UserId, Number))

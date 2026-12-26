@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script.Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local ReactModule = require(script.Parent.React)
 local Players = game:GetService("Players")
 local ContentProvider = game:GetService("ContentProvider")
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
@@ -29,13 +32,13 @@ local function useAdminAuthorization()
 	local UseRefResult = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
 		-- upvalues: ObserveAdminStatusModule (upval), Players (upval), isUserAdmin (upval), UseStateResult2 (copy), UseRefResult (copy)
-		local ObserveAdminStatusModuleResult2
-		UseRefResult.current, ObserveAdminStatusModuleResult2 = ObserveAdminStatusModule(Players, isUserAdmin, function()
+		local ObserveAdminStatusModuleResult, ObserveAdminStatusModuleResult2 = ObserveAdminStatusModule(Players, isUserAdmin, function()
 			-- upvalues: UseStateResult2 (upval)
-			UseStateResult2(function(p1: number): number
-				return p1 + 1
+			UseStateResult2(function(A: number): number
+				return A + 1
 			end)
 		end)
+		UseRefResult.current = ObserveAdminStatusModuleResult
 		
 		return function()
 			-- upvalues: UseRefResult (upval), ObserveAdminStatusModuleResult2 (copy)

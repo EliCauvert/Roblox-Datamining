@@ -1,4 +1,7 @@
-﻿local NavigationRodux = script:FindFirstAncestor("NavigationRodux")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local NavigationRodux = script:FindFirstAncestor("NavigationRodux")
 local Parent = NavigationRodux.Parent
 local NavigationModule = require(Parent.Navigation)
 local GetCurrentRouteStateFunction = NavigationModule.getCurrentRouteState
@@ -29,13 +32,13 @@ local function createMockRouteStateFromPages(List)
 	-- upvalues: CreateMockScreenStateFunction (copy), CreateMockStackStateFunction (copy)
 	local List1 = {}
 	
-	for _, value in List do
-		table.insert(List1, CreateMockScreenStateFunction(value.name, value))
+	for _, Value in List do
+		table.insert(List1, CreateMockScreenStateFunction(Value.name, Value))
 	end
 	return CreateMockStackStateFunction("StackRouterRoot", List1)
 end
 
-local config = {
+local Set = {
 	[AppPage.Home] = true,
 	[AppPage.Games] = true,
 	[AppPage.Moments] = true,
@@ -45,14 +48,14 @@ local config = {
 }
 
 local function navigateToRoute(p1, List)
-	-- upvalues: Actions (copy), config (copy), ConstantsModule (copy), StackActions (copy)
+	-- upvalues: Actions (copy), Set (copy), ConstantsModule (copy), StackActions (copy)
 	local Actions1 = {}
 	
 	for _, RouteName in List do
-		local Config = if typeof(RouteName) == "string" then { routeName = RouteName } else RouteName
-		local NavigateResult = Actions.navigate(Config)
+		local Data = if typeof(RouteName) == "string" then { routeName = RouteName } else RouteName
+		local NavigateResult = Actions.navigate(Data)
 		
-		if config[Config.routeName] then
+		if Set[Data.routeName] then
 			NavigateResult = Actions.navigate({
 				routeName = ConstantsModule.TempRnSwitchNavigatorName,
 				action = NavigateResult,
@@ -84,8 +87,6 @@ return {
 			p2.dispatch({
 				type = "RESET_NAVIGATION_FOR_TESTING_ONLY__DO_NOT_USE_IN_PRODUCTION"
 			})
-			
-			return
 		else
 			navigateToRoute(p2, p3)
 			p2.notifyEvents()

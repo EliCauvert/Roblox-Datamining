@@ -1,8 +1,14 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local DashModule = require(Parent1.Dash)
 local RoduxModule = require(Parent1.Rodux)
 local CapturesToastTypeModule = require(Parent.Enums.CapturesToastType)
+local ToastDismissedModule = require(Parent.Actions.ToastDismissed)
+local ToastTriggeredModule = require(Parent.Actions.ToastTriggered)
+local ToastVanishedModule = require(Parent.Actions.ToastVanished)
 local _ = require(Parent.Types)
 
 return RoduxModule.createReducer({
@@ -10,18 +16,24 @@ return RoduxModule.createReducer({
 	ToastConfig = nil,
 	ToastType = CapturesToastTypeModule.None
 }, {
-	[require(Parent.Actions.ToastVanished).name] = function(p1, _)
+	[ToastVanishedModule.name] = function(p1, _)
 		-- upvalues: CapturesToastTypeModule (copy)
 		return if p1.ToastType == CapturesToastTypeModule.None then p1 else {
 			IsDismissed = false,
 			ToastType = CapturesToastTypeModule.None
 		}
 	end,
-	[require(Parent.Actions.ToastDismissed).name] = function(p1, _)
+	[ToastDismissedModule.name] = function(p1, _)
 		-- upvalues: CapturesToastTypeModule (copy), DashModule (copy)
-		return if p1.IsDismissed then p1 elseif p1.ToastType == CapturesToastTypeModule.None then p1 else DashModule.join(p1, { IsDismissed = true })
+		if p1.IsDismissed then
+			return p1
+		elseif p1.ToastType == CapturesToastTypeModule.None then
+			return p1
+		else
+			return DashModule.join(p1, { IsDismissed = true })
+		end
 	end,
-	[require(Parent.Actions.ToastTriggered).name] = function(p1, p2)
+	[ToastTriggeredModule.name] = function(p1, p2)
 		-- upvalues: DashModule (copy)
 		local ShallowEqualResult = DashModule.shallowEqual(p1.ToastConfig, p2.toastConfig)
 		

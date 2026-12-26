@@ -1,4 +1,7 @@
-﻿local DateTimeUtilitiesModule = require(script.Parent.Parent.DateTimeUtilities)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local DateTimeUtilitiesModule = require(script.Parent.Parent.DateTimeUtilities)
 
 return {
 	areDatesEqual = function(Entry, Entry1): boolean
@@ -10,7 +13,7 @@ return {
 			local Entry2 = Entry[1]
 			local Entry3 = Entry1[1]
 			
-			if Entry2 == nil ~= (Entry3 == nil) then
+			if (Entry2 == nil) ~= (Entry3 == nil) then
 				return false
 			elseif Entry2 and Entry3 and Entry2.UnixTimestamp ~= Entry3.UnixTimestamp then
 				return false
@@ -18,7 +21,7 @@ return {
 				local Entry4 = Entry[2]
 				local Entry5 = Entry1[2]
 				
-				return Entry4 == nil == (Entry5 == nil) and (not Entry4 or not Entry5 or Entry4.UnixTimestamp == Entry5.UnixTimestamp)
+				return (Entry4 == nil) == (Entry5 == nil) and (not Entry4 or not Entry5 or Entry4.UnixTimestamp == Entry5.UnixTimestamp)
 			end
 		end
 	end,

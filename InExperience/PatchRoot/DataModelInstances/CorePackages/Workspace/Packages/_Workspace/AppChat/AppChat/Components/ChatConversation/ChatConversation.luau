@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 21.3ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -127,8 +130,6 @@ function ChatConversation.init(p1)
 					scrolledAwayFromLatestConversationId = if ConversationId == nil then RoactModule.None else ConversationId
 				}
 			end)
-			
-			return
 		end
 	end
 	
@@ -222,10 +223,10 @@ function ChatConversation.init(p1)
 		})
 	end
 	
-	p1.onSendChat = MemoizeFunction(function(Callback, p2, Callback3, p3, p4, Callback1, Callback2, p5)
+	p1.onSendChat = MemoizeFunction(function(Callback2, p2, Callback, p3, p4, Callback1, Callback3, p5)
 		-- upvalues: NewResult (upval), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), p1 (copy), StatusCodes (upval), SendMessageErrorModule (upval), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
 		return function(p6)
-			-- upvalues: p4 (copy), NewResult (upval), p2 (ref), Callback1 (copy), p3 (copy), Callback2 (copy), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), p1 (upval), Callback (copy), StatusCodes (upval), Callback3 (copy), SendMessageErrorModule (upval), p5 (copy), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
+			-- upvalues: p4 (copy), NewResult (upval), p2 (ref), Callback1 (copy), p3 (copy), Callback3 (copy), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), p1 (upval), Callback2 (copy), StatusCodes (upval), Callback (copy), SendMessageErrorModule (upval), p5 (copy), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
 			if p4 and p4.source == "friends" then
 				NewResult:info("Creating a conversation for friend conversation {} via onSendChat", p2)
 				local v1, v2 = Callback1(p2, p3):await()
@@ -237,7 +238,7 @@ function ChatConversation.init(p1)
 				end
 				NewResult:debug("Created conversation {} for friend conversation {} via onSendChat", v2.id, p2)
 				p2 = v2.id
-				Callback2(v2.id)
+				Callback3(v2.id)
 			end
 			NewResult:info("Sending message '{}' to conversationId {} via onSendChat", p6, p2)
 			
@@ -249,25 +250,25 @@ function ChatConversation.init(p1)
 					AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageSendToFinalRender, { conversationId = tostring(p2) })
 				end
 			end
-			local CallbackResult = Callback(p2, p6, if p1.props.replyingToMessageId then { id = p1.props.replyingToMessageId } else nil)
+			local CallbackResult = Callback2(p2, p6, if p1.props.replyingToMessageId then { id = p1.props.replyingToMessageId } else nil)
 			
 			if CallbackResult then
 				CallbackResult:andThen(function(Result)
-					-- upvalues: StatusCodes (upval), p1 (upval), Callback3 (upval), p2 (upval)
+					-- upvalues: StatusCodes (upval), p1 (upval), Callback (upval), p2 (upval)
 					if Result and Result.StatusCode == StatusCodes.CONFLICT then
 						p1.showNetworkErrorToast()
 						
 						return
 					end
-					if Callback3 then
-						Callback3(p2)
+					if Callback then
+						Callback(p2)
 					end
 				end)
-			elseif Callback3 then
-				Callback3(p2)
+			elseif Callback then
+				Callback(p2)
 			end
 			p1.closeReplying()
-			local config = {
+			local Data = {
 				messageSentResult = SendMessageErrorModule.OtherFailure,
 				recipientIds = p1.props.recipientIdsSerialized
 			}
@@ -321,13 +322,11 @@ function ChatConversation.init(p1)
 						targetMessageLength = CountContent
 					})
 				end):catch(function()
-					-- upvalues: p5 (upval), ChatConversationTelemetryEventsModule (upval), config (copy)
-					p5.emit(ChatConversationTelemetryEventsModule.ConversationMessageSent, config)
+					-- upvalues: p5 (upval), ChatConversationTelemetryEventsModule (upval), Data (copy)
+					p5.emit(ChatConversationTelemetryEventsModule.ConversationMessageSent, Data)
 				end)
-				
-				return
 			else
-				p5.emit(ChatConversationTelemetryEventsModule.ConversationMessageSent, config)
+				p5.emit(ChatConversationTelemetryEventsModule.ConversationMessageSent, Data)
 			end
 		end
 	end)
@@ -344,9 +343,9 @@ function ChatConversation.init(p1)
 		return p1.props.moreMenuEnabled
 	end
 	
-	p1.reportInputBarReady = if FFlagAppChatPerfTrackingModule then function(p2: number)
+	p1.reportInputBarReady = if FFlagAppChatPerfTrackingModule then function(A: number)
 		-- upvalues: p1 (copy)
-		if p1.props.onChatInputBarReady and p1.props.shouldShowChatInputBar and p2 > 0 then
+		if p1.props.onChatInputBarReady and p1.props.shouldShowChatInputBar and A > 0 then
 			p1.props.onChatInputBarReady()
 		end
 	end else nil
@@ -432,11 +431,12 @@ function ChatConversation.didMount(p1)
 	-- upvalues: FFlagAppChatConsoleFocusFixesModule (copy), FocusBehaviorsModule (copy), AppChatNewChatInputBarIxpEnabled (copy), IXPService (copy), AppChatNewChatInputBarIxpLayer (copy), FFlagAppChatEnableReactions (copy), GetEmojiSetsStoreModule (copy)
 	p1.isMounted = true
 	p1.markAsRead(p1.props.markConversationAsRead, p1.props.conversationId)()
-	local Value = p1.inputBarRef:getValue()
-	p1.focusNavigationService:registerFocusBehavior(p1.conversationViewRef:getValue(), if FFlagAppChatConsoleFocusFixesModule then FocusBehaviorsModule.default(Value) else FocusBehaviorsModule.mostRecentOrDefault(Value))
+	local Value = p1.conversationViewRef:getValue()
+	local Value1 = p1.inputBarRef:getValue()
+	p1.focusNavigationService:registerFocusBehavior(Value, if FFlagAppChatConsoleFocusFixesModule then FocusBehaviorsModule.default(Value1) else FocusBehaviorsModule.mostRecentOrDefault(Value1))
 	
 	if not p1.props.wideMode and p1.focusNavigationService.focusedGuiObject:getValue() ~= nil then
-		p1.focusNavigationService:focusGuiObject(Value)
+		p1.focusNavigationService:focusGuiObject(Value1)
 	end
 	if AppChatNewChatInputBarIxpEnabled and p1.props.shouldShowChatInputBar then
 		IXPService:LogFlagLinkedUserLayerExposure(AppChatNewChatInputBarIxpLayer)
@@ -572,6 +572,15 @@ function ChatConversation.render(p1)
 			-- upvalues: WithChatPagePaddingModule (upval), p1 (upval), RoactModule (upval), KeyboardOffsetEventHandlerModule (upval), FFlagAppChatEnableReactions (upval), MessageReactionsSheetModule (upval), MessageReactionPickerModule (upval), ConversationTopModalContainerModule (upval), Element (upval), Text (upval), MessageListModule (upval), IsFriends (upval), OnScrolledAwayFromLatestChanged (upval), ScrollToLatestRef (upval), Element1 (upval), DisplayNamesAvailable (upval), UserTypingIndicatorModule (upval), ReactModule (upval), FoundationModule (upval), FFlagAppChatSmartSuggestionsModule (upval), SmartSuggestionsChipRowContainerModule (upval), ReplyComposeBarContainerModule (upval), ChatConversationMoreMenuModule (upval), ChatInputBarModule (upval), p2 (copy), ConversationBottomModalContainerModule (upval)
 			return WithChatPagePaddingModule(function(p4)
 				-- upvalues: p1 (upval), RoactModule (upval), p3 (copy), KeyboardOffsetEventHandlerModule (upval), FFlagAppChatEnableReactions (upval), MessageReactionsSheetModule (upval), MessageReactionPickerModule (upval), ConversationTopModalContainerModule (upval), Element (upval), Text (upval), MessageListModule (upval), IsFriends (upval), OnScrolledAwayFromLatestChanged (upval), ScrollToLatestRef (upval), Element1 (upval), DisplayNamesAvailable (upval), UserTypingIndicatorModule (upval), ReactModule (upval), FoundationModule (upval), FFlagAppChatSmartSuggestionsModule (upval), SmartSuggestionsChipRowContainerModule (upval), ReplyComposeBarContainerModule (upval), ChatConversationMoreMenuModule (upval), ChatInputBarModule (upval), p2 (upval), ConversationBottomModalContainerModule (upval)
+				local Right: UDim? = nil
+				
+				if p1.isMoreMenuEnabled() then
+					Right = UDim.new(0, (math.max(p4.right - 6, 0)))
+					
+					if p1.props.shouldDisableChatInputBar then
+						Right = UDim.new(0, p4.right)
+					end
+				end
 				return RoactModule.createElement("TextButton", {
 					AutoButtonColor = false,
 					BackgroundColor3 = p3.Theme.BackgroundDefault.Color,
@@ -656,10 +665,7 @@ function ChatConversation.render(p1)
 							["bg-surface-100"] = p1.props.replyingToMessageId ~= nil
 						},
 						onAbsoluteSizeChanged = p1.onHeightChanged,
-						padding = {
-							left = UDim.new(0, p4.left),
-							right = if p1.isMoreMenuEnabled() then if p1.props.shouldDisableChatInputBar then UDim.new(0, p4.right) else UDim.new(0, (math.max(p4.right - 6, 0))) else nil
-						}
+						padding = { left = UDim.new(0, p4.left), right = Right }
 					}, {
 						SmartSuggestionsChipRow = if FFlagAppChatSmartSuggestionsModule then ReactModule.createElement(SmartSuggestionsChipRowContainerModule, {
 							LayoutOrder = 0,

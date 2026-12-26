@@ -1,6 +1,9 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 17.1ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
-local t = {}
+local T = {}
 local ClientCapabilitiesModule = require(script.Parent.Parent.Parent.shared.v1beta1.client_capabilities)
 local HydrationContentModule = require(script.Parent.Parent.Parent.shared.v1beta1.hydration_content)
 local PageEntryContentModule = require(script.Parent.Parent.Parent.shared.v1beta1.page_entry_content)
@@ -37,11 +40,11 @@ function Module:encode()
 		Buf, Count = ProtoModule.writeBuffer(WriteTagResult3, WriteTagResult2_2, EncodeResult, buffer.len(EncodeResult))
 	end
 	if self.page_parameters ~= nil and next(self.page_parameters) ~= nil then
-		for i, pageParameter in self.page_parameters do
+		for i, PageParameter in self.page_parameters do
 			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(buffer.create(0), 0, 1, ProtoModule.wireTypes.lengthDelimited)
 			local WriteStringResult, WriteStringResult2 = ProtoModule.writeString(WriteTagResult4, WriteTagResult2_3, i)
 			local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(WriteStringResult, WriteStringResult2, 2, ProtoModule.wireTypes.lengthDelimited)
-			local WriteStringResult1, WriteStringResult2_1 = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, pageParameter)
+			local WriteStringResult1, WriteStringResult2_1 = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, PageParameter)
 			local WriteTagResult6, WriteTagResult2_5 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult6, WriteTagResult2_5, WriteStringResult1, WriteStringResult2_1)
 		end
@@ -53,44 +56,44 @@ function Module:encode()
 end
 
 function Module.decode(Buf)
-	-- upvalues: Module (copy), ProtoModule (copy), ClientCapabilitiesModule (copy), t (copy)
+	-- upvalues: Module (copy), ProtoModule (copy), ClientCapabilitiesModule (copy), T (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v32 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v32 = ProtoModule.readVarInt(Buf, v1)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v32 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.spotlight_collection_id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v32 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.session_id = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v32 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.client_capabilities = ClientCapabilitiesModule.ClientCapabilities.decode(Buffer3)
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, v32 = ProtoModule.readBuffer(Buf, v1)
-				local DecodeResult = t.SpotlightCollectionPageRequest_PageParametersEntry.decode(Buffer4)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
+				local DecodeResult = T.SpotlightCollectionPageRequest_PageParametersEntry.decode(Buffer4)
 				NewModule.page_parameters[DecodeResult.key or ""] = DecodeResult.value or ""
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v32 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v32 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -99,26 +102,26 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.spotlight_collection_id ~= nil and self.spotlight_collection_id ~= "" then
-		t.spotlightCollectionId = self.spotlight_collection_id
+		T.spotlightCollectionId = self.spotlight_collection_id
 	end
 	if self.session_id ~= nil and self.session_id ~= "" then
-		t.sessionId = self.session_id
+		T.sessionId = self.session_id
 	end
 	if self.client_capabilities ~= nil then
-		t.clientCapabilities = self.client_capabilities:jsonEncode()
+		T.clientCapabilities = self.client_capabilities:jsonEncode()
 	end
 	if self.page_parameters ~= nil and next(self.page_parameters) ~= nil then
 		local PageParameters = {}
 		
-		for i, pageParameter in self.page_parameters do
-			PageParameters[i] = pageParameter
+		for i, PageParameter in self.page_parameters do
+			PageParameters[i] = PageParameter
 		end
-		t.pageParameters = PageParameters
+		T.pageParameters = PageParameters
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -146,16 +149,16 @@ function Module:jsonDecode()
 	if self.page_parameters ~= nil then
 		local Page_parameters = {}
 		
-		for i, pageParameter in self.page_parameters do
-			Page_parameters[i] = pageParameter
+		for i, PageParameter in self.page_parameters do
+			Page_parameters[i] = PageParameter
 		end
 		NewModule.page_parameters = Page_parameters
 	end
 	if self.pageParameters ~= nil then
 		local Page_parameters = {}
 		
-		for i1, pageParameter1 in self.pageParameters do
-			Page_parameters[i1] = pageParameter1
+		for i1, PageParameter1 in self.pageParameters do
+			Page_parameters[i1] = PageParameter1
 		end
 		NewModule.page_parameters = Page_parameters
 	end
@@ -166,8 +169,8 @@ Module.descriptor = {
 	name = "SpotlightCollectionPageRequest",
 	fullName = "roblox.apppageplatform.spotlightcollection.v1beta1.SpotlightCollectionPageRequest"
 }
-t.SpotlightCollectionPageRequest = Module
-TypeRegistryModule.default:register(t.SpotlightCollectionPageRequest)
+T.SpotlightCollectionPageRequest = Module
+TypeRegistryModule.default:register(T.SpotlightCollectionPageRequest)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -201,33 +204,33 @@ end
 function Module1.decode(Buf)
 	-- upvalues: Module1 (copy), ProtoModule (copy)
 	local NewModule = Module1.new()
-	local v2 = 0
-	while v2 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v57 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v57 = ProtoModule.readVarInt(Buf, v2)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v57 = ProtoModule.readBuffer(Buf, v2)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.key = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v57 = ProtoModule.readBuffer(Buf, v2)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.value = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
-				v2 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v57 = ProtoModule.readFixed32(Buf, v2)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v57 = ProtoModule.readFixed64(Buf, v2)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -236,15 +239,15 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.key ~= nil and self.key ~= "" then
-		t.key = self.key
+		T.key = self.key
 	end
 	if self.value ~= nil and self.value ~= "" then
-		t.value = self.value
+		T.value = self.value
 	end
-	return t
+	return T
 end
 
 function Module1:jsonDecode()
@@ -264,8 +267,8 @@ Module1.descriptor = {
 	name = "SpotlightCollectionPageRequest_PageParametersEntry",
 	fullName = "roblox.apppageplatform.spotlightcollection.v1beta1.PageParametersEntry"
 }
-t.SpotlightCollectionPageRequest_PageParametersEntry = Module1
-TypeRegistryModule.default:register(t.SpotlightCollectionPageRequest_PageParametersEntry)
+T.SpotlightCollectionPageRequest_PageParametersEntry = Module1
+TypeRegistryModule.default:register(T.SpotlightCollectionPageRequest_PageParametersEntry)
 local Module2 = {}
 Module2.__index = Module2
 
@@ -285,8 +288,8 @@ function Module2:encode()
 	local Count = 0
 	
 	if self.page_entries ~= nil and #self.page_entries > 0 then
-		for _, pageEntry in self.page_entries do
-			local EncodeResult = pageEntry:encode()
+		for _, PageEntry in self.page_entries do
+			local EncodeResult = PageEntry:encode()
 			local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult, WriteTagResult2, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -297,10 +300,10 @@ function Module2:encode()
 		Buf, Count = ProtoModule.writeBuffer(WriteTagResult1, WriteTagResult2_1, EncodeResult, buffer.len(EncodeResult))
 	end
 	if self.templates ~= nil and next(self.templates) ~= nil then
-		for i, template in self.templates do
+		for i, Template in self.templates do
 			local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(buffer.create(0), 0, 1, ProtoModule.wireTypes.lengthDelimited)
 			local WriteStringResult, WriteStringResult2 = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, i)
-			local EncodeResult = template:encode()
+			local EncodeResult = Template:encode()
 			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(WriteStringResult, WriteStringResult2, 2, ProtoModule.wireTypes.lengthDelimited)
 			local WriteBufferResult, WriteBufferResult2 = ProtoModule.writeBuffer(WriteTagResult4, WriteTagResult2_3, EncodeResult, buffer.len(EncodeResult))
 			local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
@@ -308,11 +311,11 @@ function Module2:encode()
 		end
 	end
 	if self.localized_literals ~= nil and next(self.localized_literals) ~= nil then
-		for i1, localizedLiteral in self.localized_literals do
+		for i1, LocalizedLiteral in self.localized_literals do
 			local WriteTagResult6, WriteTagResult2_5 = ProtoModule.writeTag(buffer.create(0), 0, 1, ProtoModule.wireTypes.lengthDelimited)
 			local WriteStringResult1, WriteStringResult2_1 = ProtoModule.writeString(WriteTagResult6, WriteTagResult2_5, i1)
 			local WriteTagResult7, WriteTagResult2_6 = ProtoModule.writeTag(WriteStringResult1, WriteStringResult2_1, 2, ProtoModule.wireTypes.lengthDelimited)
-			local WriteStringResult3, WriteStringResult2_2 = ProtoModule.writeString(WriteTagResult7, WriteTagResult2_6, localizedLiteral)
+			local WriteStringResult3, WriteStringResult2_2 = ProtoModule.writeString(WriteTagResult7, WriteTagResult2_6, LocalizedLiteral)
 			local WriteTagResult8, WriteTagResult2_7 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult8, WriteTagResult2_7, WriteStringResult3, WriteStringResult2_2)
 		end
@@ -324,46 +327,46 @@ function Module2:encode()
 end
 
 function Module2.decode(Buf)
-	-- upvalues: Module2 (copy), ProtoModule (copy), PageEntryContentModule (copy), HydrationContentModule (copy), t (copy), TemplateEntryModule (copy)
+	-- upvalues: Module2 (copy), ProtoModule (copy), PageEntryContentModule (copy), HydrationContentModule (copy), T (copy), TemplateEntryModule (copy)
 	local NewModule = Module2.new()
-	local v3 = 0
-	while v3 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v99 = ProtoModule.readTag(Buf, v3)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v99 = ProtoModule.readVarInt(Buf, v3)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v99 = ProtoModule.readBuffer(Buf, v3)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				table.insert(NewModule.page_entries, PageEntryContentModule.UniversalPageEntry.decode(Buffer1))
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v99 = ProtoModule.readBuffer(Buf, v3)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.hydration_data = HydrationContentModule.HydrationContent.decode(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v99 = ProtoModule.readBuffer(Buf, v3)
-				local DecodeResult = t.SpotlightCollectionPageResponse_TemplatesEntry.decode(Buffer3)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				local DecodeResult = T.SpotlightCollectionPageResponse_TemplatesEntry.decode(Buffer3)
 				local NewResult = TemplateEntryModule.TemplateEntry.new()
 				NewModule.templates[DecodeResult.key or ""] = DecodeResult.value or NewResult
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, v99 = ProtoModule.readBuffer(Buf, v3)
-				local DecodeResult = t.SpotlightCollectionPageResponse_LocalizedLiteralsEntry.decode(Buffer4)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
+				local DecodeResult = T.SpotlightCollectionPageResponse_LocalizedLiteralsEntry.decode(Buffer4)
 				NewModule.localized_literals[DecodeResult.key or ""] = DecodeResult.value or ""
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
-				v3 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v99 = ProtoModule.readFixed32(Buf, v3)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v99 = ProtoModule.readFixed64(Buf, v3)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -372,36 +375,36 @@ function Module2.decode(Buf)
 end
 
 function Module2:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.page_entries ~= nil and #self.page_entries > 0 then
 		local PageEntries = {}
 		
-		for _, pageEntry in self.page_entries do
-			table.insert(PageEntries, pageEntry:jsonEncode())
+		for _, PageEntry in self.page_entries do
+			table.insert(PageEntries, PageEntry:jsonEncode())
 		end
-		t.pageEntries = PageEntries
+		T.pageEntries = PageEntries
 	end
 	if self.hydration_data ~= nil then
-		t.hydrationData = self.hydration_data:jsonEncode()
+		T.hydrationData = self.hydration_data:jsonEncode()
 	end
 	if self.templates ~= nil and next(self.templates) ~= nil then
 		local Templates = {}
 		
-		for i, template in self.templates do
-			Templates[i] = template:jsonEncode()
+		for i, Template in self.templates do
+			Templates[i] = Template:jsonEncode()
 		end
-		t.templates = Templates
+		T.templates = Templates
 	end
 	if self.localized_literals ~= nil and next(self.localized_literals) ~= nil then
 		local LocalizedLiterals = {}
 		
-		for i1, localizedLiteral in self.localized_literals do
-			LocalizedLiterals[i1] = localizedLiteral
+		for i1, LocalizedLiteral in self.localized_literals do
+			LocalizedLiterals[i1] = LocalizedLiteral
 		end
-		t.localizedLiterals = LocalizedLiterals
+		T.localizedLiterals = LocalizedLiterals
 	end
-	return t
+	return T
 end
 
 function Module2:jsonDecode()
@@ -411,16 +414,16 @@ function Module2:jsonDecode()
 	if self.page_entries ~= nil then
 		local Page_entries = {}
 		
-		for _, pageEntry in self.page_entries do
-			table.insert(Page_entries, PageEntryContentModule.UniversalPageEntry.jsonDecode(pageEntry))
+		for _, PageEntry in self.page_entries do
+			table.insert(Page_entries, PageEntryContentModule.UniversalPageEntry.jsonDecode(PageEntry))
 		end
 		NewModule.page_entries = Page_entries
 	end
 	if self.pageEntries ~= nil then
 		local Page_entries = {}
 		
-		for _, pageEntry1 in self.pageEntries do
-			table.insert(Page_entries, PageEntryContentModule.UniversalPageEntry.jsonDecode(pageEntry1))
+		for _, PageEntry1 in self.pageEntries do
+			table.insert(Page_entries, PageEntryContentModule.UniversalPageEntry.jsonDecode(PageEntry1))
 		end
 		NewModule.page_entries = Page_entries
 	end
@@ -433,24 +436,24 @@ function Module2:jsonDecode()
 	if self.templates ~= nil then
 		local Templates = {}
 		
-		for i, template in self.templates do
-			Templates[i] = TemplateEntryModule.TemplateEntry.jsonDecode(template)
+		for i, Template in self.templates do
+			Templates[i] = TemplateEntryModule.TemplateEntry.jsonDecode(Template)
 		end
 		NewModule.templates = Templates
 	end
 	if self.localized_literals ~= nil then
 		local Localized_literals = {}
 		
-		for i1, localizedLiteral in self.localized_literals do
-			Localized_literals[i1] = localizedLiteral
+		for i1, LocalizedLiteral in self.localized_literals do
+			Localized_literals[i1] = LocalizedLiteral
 		end
 		NewModule.localized_literals = Localized_literals
 	end
 	if self.localizedLiterals ~= nil then
 		local Localized_literals = {}
 		
-		for i2, localizedLiteral1 in self.localizedLiterals do
-			Localized_literals[i2] = localizedLiteral1
+		for i2, LocalizedLiteral1 in self.localizedLiterals do
+			Localized_literals[i2] = LocalizedLiteral1
 		end
 		NewModule.localized_literals = Localized_literals
 	end
@@ -461,8 +464,8 @@ Module2.descriptor = {
 	name = "SpotlightCollectionPageResponse",
 	fullName = "roblox.apppageplatform.spotlightcollection.v1beta1.SpotlightCollectionPageResponse"
 }
-t.SpotlightCollectionPageResponse = Module2
-TypeRegistryModule.default:register(t.SpotlightCollectionPageResponse)
+T.SpotlightCollectionPageResponse = Module2
+TypeRegistryModule.default:register(T.SpotlightCollectionPageResponse)
 local Module3 = {}
 Module3.__index = Module3
 
@@ -497,33 +500,33 @@ end
 function Module3.decode(Buf)
 	-- upvalues: Module3 (copy), ProtoModule (copy), TemplateEntryModule (copy)
 	local NewModule = Module3.new()
-	local v4 = 0
-	while v4 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v132 = ProtoModule.readTag(Buf, v4)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v132 = ProtoModule.readVarInt(Buf, v4)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v132 = ProtoModule.readBuffer(Buf, v4)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.key = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v132 = ProtoModule.readBuffer(Buf, v4)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.value = TemplateEntryModule.TemplateEntry.decode(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
-				v4 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v132 = ProtoModule.readFixed32(Buf, v4)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v132 = ProtoModule.readFixed64(Buf, v4)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -532,15 +535,15 @@ function Module3.decode(Buf)
 end
 
 function Module3:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.key ~= nil and self.key ~= "" then
-		t.key = self.key
+		T.key = self.key
 	end
 	if self.value ~= nil then
-		t.value = self.value:jsonEncode()
+		T.value = self.value:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module3:jsonDecode()
@@ -560,8 +563,8 @@ Module3.descriptor = {
 	name = "SpotlightCollectionPageResponse_TemplatesEntry",
 	fullName = "roblox.apppageplatform.spotlightcollection.v1beta1.TemplatesEntry"
 }
-t.SpotlightCollectionPageResponse_TemplatesEntry = Module3
-TypeRegistryModule.default:register(t.SpotlightCollectionPageResponse_TemplatesEntry)
+T.SpotlightCollectionPageResponse_TemplatesEntry = Module3
+TypeRegistryModule.default:register(T.SpotlightCollectionPageResponse_TemplatesEntry)
 local Module4 = {}
 Module4.__index = Module4
 
@@ -595,33 +598,33 @@ end
 function Module4.decode(Buf)
 	-- upvalues: Module4 (copy), ProtoModule (copy)
 	local NewModule = Module4.new()
-	local v5 = 0
-	while v5 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v151 = ProtoModule.readTag(Buf, v5)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v151 = ProtoModule.readVarInt(Buf, v5)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v151 = ProtoModule.readBuffer(Buf, v5)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.key = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v151 = ProtoModule.readBuffer(Buf, v5)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.value = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v5)
-				v5 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v151 = ProtoModule.readFixed32(Buf, v5)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v151 = ProtoModule.readFixed64(Buf, v5)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -630,15 +633,15 @@ function Module4.decode(Buf)
 end
 
 function Module4:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.key ~= nil and self.key ~= "" then
-		t.key = self.key
+		T.key = self.key
 	end
 	if self.value ~= nil and self.value ~= "" then
-		t.value = self.value
+		T.value = self.value
 	end
-	return t
+	return T
 end
 
 function Module4:jsonDecode()
@@ -658,10 +661,10 @@ Module4.descriptor = {
 	name = "SpotlightCollectionPageResponse_LocalizedLiteralsEntry",
 	fullName = "roblox.apppageplatform.spotlightcollection.v1beta1.LocalizedLiteralsEntry"
 }
-t.SpotlightCollectionPageResponse_LocalizedLiteralsEntry = Module4
-TypeRegistryModule.default:register(t.SpotlightCollectionPageResponse_LocalizedLiteralsEntry)
+T.SpotlightCollectionPageResponse_LocalizedLiteralsEntry = Module4
+TypeRegistryModule.default:register(T.SpotlightCollectionPageResponse_LocalizedLiteralsEntry)
 
 return {
-	SpotlightCollectionPageRequest = t.SpotlightCollectionPageRequest,
-	SpotlightCollectionPageResponse = t.SpotlightCollectionPageResponse
+	SpotlightCollectionPageRequest = T.SpotlightCollectionPageRequest,
+	SpotlightCollectionPageResponse = T.SpotlightCollectionPageResponse
 }

@@ -1,7 +1,11 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent.Parent
 local Players = game:GetService("Players")
+local FFlagLuaAppDefaultHttpRetry = require(Parent.SharedFlags).FFlagLuaAppDefaultHttpRetry
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local UIBloxModule = require(Parent.UIBlox)
@@ -18,7 +22,7 @@ local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local HttpRequestModule = require(Parent.HttpRequest)
 local ConfigResult = HttpRequestModule.config({
 	requestFunction = HttpRequestModule.requestFunctions.HttpRbxApi,
-	maxRetryCount = if require(Parent.SharedFlags).FFlagLuaAppDefaultHttpRetry then game:DefineFastInt("NotificationsUpsellModalHttpRetryCount", 4) else nil
+	maxRetryCount = if FFlagLuaAppDefaultHttpRetry then game:DefineFastInt("NotificationsUpsellModalHttpRetryCount", 4) else nil
 })
 local FollowingsPostFollowModule = require(script.Parent.Parent.Requests.FollowingsPostFollow)
 local SendEventDeferredFunction = require(Parent.NotificationsCommon).sendEventDeferred

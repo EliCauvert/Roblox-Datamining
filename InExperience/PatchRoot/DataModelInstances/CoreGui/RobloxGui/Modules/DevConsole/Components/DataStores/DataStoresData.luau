@@ -1,32 +1,35 @@
-﻿local CircularBufferModule = require(script.Parent.Parent.Parent.CircularBuffer)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local CircularBufferModule = require(script.Parent.Parent.Parent.CircularBuffer)
 local SignalModule = require(script.Parent.Parent.Parent.Signal)
 local Number: number? = tonumber(settings():GetFVariable("NewDevConsoleMaxGraphCount"))
 local GetClientReplicatorModule = require(script.Parent.Parent.Parent.Util.getClientReplicator)
-local DataStoresDataModule = {}
-DataStoresDataModule.__index = DataStoresDataModule
+local Module = {}
+Module.__index = Module
 
-function DataStoresDataModule.new()
-	-- upvalues: DataStoresDataModule (copy), SignalModule (copy)
-	local t = {}
-	setmetatable(t, DataStoresDataModule)
-	t._dataStoresUpdated = SignalModule.new()
-	t._dataStoresData = {}
-	t._dataStoresDataCount = 0
-	t._lastUpdateTime = 0
-	t._isRunning = false
+function Module.new()
+	-- upvalues: Module (copy), SignalModule (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T._dataStoresUpdated = SignalModule.new()
+	T._dataStoresData = {}
+	T._dataStoresDataCount = 0
+	T._lastUpdateTime = 0
+	T._isRunning = false
 	
-	return t
+	return T
 end
 
-function DataStoresDataModule:Signal()
+function Module:Signal()
 	return self._dataStoresUpdated
 end
 
-function DataStoresDataModule:getCurrentData()
+function Module:getCurrentData()
 	return self._dataStoresData, self._dataStoresDataCount
 end
 
-function DataStoresDataModule:updateValue(p1, Value)
+function Module:updateValue(p1, Value)
 	-- upvalues: CircularBufferModule (copy), Number (copy)
 	if not self._dataStoresData[p1] then
 		local NewCircularBuffer = CircularBufferModule.new(Number)
@@ -63,11 +66,11 @@ function DataStoresDataModule:updateValue(p1, Value)
 	self._dataStoresData[p1].min = Min < Value and Min or Value
 end
 
-function DataStoresDataModule:isRunning()
+function Module:isRunning()
 	return self._isRunning
 end
 
-function DataStoresDataModule:start()
+function Module:start()
 	-- upvalues: GetClientReplicatorModule (copy)
 	local ClientReplicatorModule = GetClientReplicatorModule()
 	
@@ -80,9 +83,9 @@ function DataStoresDataModule:start()
 			if DataStoreBudget then
 				local _dataStoresDataCount = 0
 				
-				for i, value in pairs(DataStoreBudget) do
-					if type(value) == "number" then
-						self:updateValue(i, value)
+				for i, Value in pairs(DataStoreBudget) do
+					if type(Value) == "number" then
+						self:updateValue(i, Value)
 						_dataStoresDataCount += 1
 					end
 				end
@@ -95,7 +98,7 @@ function DataStoresDataModule:start()
 	end
 end
 
-function DataStoresDataModule:stop()
+function Module:stop()
 	if self._statsListenerConnection then
 		self._statsListenerConnection:Disconnect()
 		self._statsListenerConnection = nil
@@ -103,4 +106,4 @@ function DataStoresDataModule:stop()
 	self._isRunning = false
 end
 
-return DataStoresDataModule
+return Module

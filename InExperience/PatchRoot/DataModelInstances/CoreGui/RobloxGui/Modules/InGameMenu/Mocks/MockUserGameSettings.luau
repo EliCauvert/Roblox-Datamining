@@ -1,10 +1,13 @@
-﻿local MockUserGameSettingsModule = {}
-MockUserGameSettingsModule.__index = MockUserGameSettingsModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
 
-function MockUserGameSettingsModule.new()
-	-- upvalues: MockUserGameSettingsModule (copy)
+local Module = {}
+Module.__index = Module
+
+function Module.new()
+	-- upvalues: Module (copy)
 	local BindableEvent = Instance.new("BindableEvent")
-	local config = {
+	local Data = {
 		FullscreenChanged = {
 			Connect = function(_, Callback)
 				-- upvalues: BindableEvent (copy)
@@ -16,13 +19,13 @@ function MockUserGameSettingsModule.new()
 			end
 		}
 	}
-	setmetatable(config, { __index = MockUserGameSettingsModule })
+	setmetatable(Data, { __index = Module })
 	
-	return config
+	return Data
 end
 
-function MockUserGameSettingsModule:InFullScreen(): boolean
+function Module:InFullScreen(): boolean
 	return false
 end
 
-return MockUserGameSettingsModule
+return Module

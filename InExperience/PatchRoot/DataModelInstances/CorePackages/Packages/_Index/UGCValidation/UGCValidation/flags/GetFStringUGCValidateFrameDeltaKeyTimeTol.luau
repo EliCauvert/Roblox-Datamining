@@ -1,13 +1,16 @@
-﻿game:DefineFastString("UGCValidateFrameDeltaKeyTimeTol", "0.85")
-local GetFStringUGCValidateFrameDeltaKeyTimeTolModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+game:DefineFastString("UGCValidateFrameDeltaKeyTimeTol", "0.85")
+local Module = {
 	asString = function()
 		return game:GetFastString("UGCValidateFrameDeltaKeyTimeTol")
 	end
 }
 
-function GetFStringUGCValidateFrameDeltaKeyTimeTolModule.asNumber(): number
-	-- upvalues: GetFStringUGCValidateFrameDeltaKeyTimeTolModule (copy)
-	return (tonumber(GetFStringUGCValidateFrameDeltaKeyTimeTolModule.asString()))
+function Module.asNumber(): number
+	-- upvalues: Module (copy)
+	return (tonumber(Module.asString()))
 end
 
-return GetFStringUGCValidateFrameDeltaKeyTimeTolModule
+return Module

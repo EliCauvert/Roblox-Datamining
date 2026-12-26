@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local RenderWithCoreScriptsStyleProviderModule = require(CoreGui:WaitForChild("RobloxGui").Modules.Common.renderWithCoreScriptsStyleProvider)
@@ -19,7 +22,7 @@ Module.__index = Module
 
 function Module.new()
 	-- upvalues: Module (copy), RoactGlobalConfigModule (copy), RoactModule (copy), RoduxModule (copy), ReducerModule (copy), GetGameNameModule (copy), RoactRoduxModule (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), FoundationModule (copy), AvatarEditorPromptsPolicyModule (copy), RenderWithCoreScriptsStyleProviderModule (copy), AvatarEditorPromptsAppModule (copy), CoreGui (copy), ConnectAvatarEditorServiceEventsModule (copy)
-	local self = setmetatable({}, Module)
+	local Meta = setmetatable({}, Module)
 	
 	if RoactGlobalConfigModule.propValidation then
 		RoactModule.setGlobalConfig({ propValidation = true })
@@ -27,9 +30,9 @@ function Module.new()
 	if RoactGlobalConfigModule.elementTracing then
 		RoactModule.setGlobalConfig({ elementTracing = true })
 	end
-	self.store = RoduxModule.Store.new(ReducerModule, nil, { RoduxModule.thunkMiddleware })
-	self.store:dispatch(GetGameNameModule)
-	self.root = RoactModule.createElement("Folder", { Name = "AvatarEditorPromptsApp" }, (RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = self.store }, {
+	Meta.store = RoduxModule.Store.new(ReducerModule, nil, { RoduxModule.thunkMiddleware })
+	Meta.store:dispatch(GetGameNameModule)
+	local Element = RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = Meta.store }, {
 		LocalizationProvider = RoactModule.createElement(LocalizationProvider, {
 			localization = Localization.new(LocalizationService.RobloxLocaleId)
 		}, {
@@ -41,11 +44,12 @@ function Module.new()
 				})
 			})
 		})
-	})))
-	self.element = RoactModule.mount(self.root, CoreGui, "AvatarEditorPrompts")
-	self.serviceConnections = ConnectAvatarEditorServiceEventsModule(self.store)
+	})
+	Meta.root = RoactModule.createElement("Folder", { Name = "AvatarEditorPromptsApp" }, Element)
+	Meta.element = RoactModule.mount(Meta.root, CoreGui, "AvatarEditorPrompts")
+	Meta.serviceConnections = ConnectAvatarEditorServiceEventsModule(Meta.store)
 	
-	return self
+	return Meta
 end
 
 return Module.new()

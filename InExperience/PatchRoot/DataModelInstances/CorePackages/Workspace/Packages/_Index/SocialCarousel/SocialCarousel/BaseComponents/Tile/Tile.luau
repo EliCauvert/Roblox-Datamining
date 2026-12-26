@@ -1,4 +1,7 @@
-﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.3ms ]]
+
+local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
 local Parent = SocialCarousel.Parent
 local FoundationModule = require(Parent.Foundation)
 local GetTextSizeFunction = require(Parent.Style).GetTextSize
@@ -51,7 +54,11 @@ return function(p1)
 	local IsLoading = FFlagSocialCarouselShowLoadingSkeletonModule and p1.isLoading
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), GetTextSizeFunction (upval), Title (copy)
-		return if p1.title then GetTextSizeFunction(p1.title, Title.FontSize, Title.Font, Vector2.new(500, 500), { addTemporaryPadding = false }) else Vector2.new(0, 0)
+		if p1.title then
+			return GetTextSizeFunction(p1.title, Title.FontSize, Title.Font, Vector2.new(500, 500), { addTemporaryPadding = false })
+		else
+			return Vector2.new(0, 0)
+		end
 	end, {
 		p1.title,
 		if FFlagSocialCarouselXSmallTileTextModule or FFlagSocialCarouselXXSmallTilesModule then Title else nil
@@ -69,20 +76,28 @@ return function(p1)
 	end, { p1.titleIcon, p1.presenceIconEnabled })
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: FFlagSocialCarouselXXSmallTilesModule (upval), v2 (ref), ReactModule (upval), UseMemoResult1 (copy), p1 (copy), UseMemoResult (copy), TileRef (copy)
-		return if FFlagSocialCarouselXXSmallTilesModule and v2 then ReactModule.createElement("UISizeConstraint", {
-			MaxSize = v2:map(function(p2): Vector2
-				-- upvalues: UseMemoResult1 (upval), p1 (upval), UseMemoResult (upval)
-				return Vector2.new(math.max(0, p2 - (if UseMemoResult1 then 16 else 0) + 2 * (p1.titleOverhang or 0)), UseMemoResult.Y)
-			end)
-		}) elseif TileRef.current then ReactModule.createElement("UISizeConstraint", {
-			MaxSize = Vector2.new(if UseMemoResult1 then TileRef.current.AbsoluteSize.X - 16 else TileRef.current.AbsoluteSize.X, UseMemoResult.Y)
-		}) else nil
+		if FFlagSocialCarouselXXSmallTilesModule and v2 then
+			return ReactModule.createElement("UISizeConstraint", {
+				MaxSize = v2:map(function(p2): Vector2
+					-- upvalues: UseMemoResult1 (upval), p1 (upval), UseMemoResult (upval)
+					return Vector2.new(math.max(0, p2 - (if UseMemoResult1 then 16 else 0) + 2 * (p1.titleOverhang or 0)), UseMemoResult.Y)
+				end)
+			})
+		else
+			return if TileRef.current then ReactModule.createElement("UISizeConstraint", {
+				MaxSize = Vector2.new(if UseMemoResult1 then TileRef.current.AbsoluteSize.X - 16 else TileRef.current.AbsoluteSize.X, UseMemoResult.Y)
+			}) else nil
+		end
 	end, {
 		UseMemoResult,
 		if FFlagSocialCarouselXXSmallTilesModule then p1.titleOverhang else nil,
 		if FFlagSocialCarouselXXSmallTilesModule then v2 else nil,
 		if FFlagSocialCarouselXXSmallTilesModule then UseMemoResult1 else nil
 	})
+	local UseResult2 = ReactModule.useCallback(function(Hover)
+		-- upvalues: UseStateResult2 (copy), Enums (upval)
+		UseStateResult2(Hover == Enums.ControlState.Hover or Hover == Enums.ControlState.Pressed)
+	end, {})
 	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), ReactModule (upval), Text (upval), Label (copy)
 		return if p1.subtitle then ReactModule.createElement(Text, {
@@ -113,10 +128,7 @@ return function(p1)
 		LayoutOrder = p1.index,
 		ref = TileRef,
 		onAbsoluteSizeChanged = UseResult1,
-		onStateChanged = ReactModule.useCallback(function(Hover)
-			-- upvalues: UseStateResult2 (copy), Enums (upval)
-			UseStateResult2(Hover == Enums.ControlState.Hover or Hover == Enums.ControlState.Pressed)
-		end, {}),
+		onStateChanged = UseResult2,
 		onActivated = if IsLoading then nil else p1.onActivated,
 		stateLayer = { affordance = Enums.StateLayerAffordance.None },
 		selection = if FFlagSocialCarouselUnselectableSkeletonModule and IsLoading then { Selectable = false } elseif IsLoading or not p1.selectionOrder then nil else {

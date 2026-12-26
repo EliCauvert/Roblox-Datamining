@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local Parent = script.Parent.Parent
 local _ = require(Parent.Enums.ColorMode)
 local DeviceModule = require(Parent.Enums.Device)
 local ThemeNameModule = require(Parent.Enums.ThemeName)
@@ -15,8 +18,8 @@ Folder.Name = "FoundationStyleSheets" .. game:GetService("HttpService"):Generate
 local MainGuiModule = GetMainGuiModule()
 DevAssertModule(MainGuiModule ~= nil, "MainGui not found")
 Folder.Parent = MainGuiModule
-local t = {}
-local t1 = {}
+local T = {}
+local T1 = {}
 local Flag = false
 
 local function createStyleSheet(ColorMode, Device, Scale, TokenOverrides, ThemeName)
@@ -67,140 +70,136 @@ end
 local function applyAttributes(StyleSheet, Attributes)
 	-- upvalues: FlagsModule (copy), ScaleValueModule (copy)
 	if not Attributes then return end
-	for _, attribute in Attributes do
-		if not StyleSheet.attributes[attribute.name] then
-			local OverrideAttribute = StyleSheet.overrideAttributes[attribute.name]
-			local Value = if OverrideAttribute == nil then attribute.value else OverrideAttribute
-			StyleSheet.attributes[attribute.name] = true
-			StyleSheet.instance:SetAttribute(attribute.name, if FlagsModule.FoundationDisableTokenScaling then Value else ScaleValueModule(Value, StyleSheet.scale))
+	for _, Attribute in Attributes do
+		if not StyleSheet.attributes[Attribute.name] then
+			local OverrideAttribute = StyleSheet.overrideAttributes[Attribute.name]
+			local Value = if OverrideAttribute == nil then Attribute.value else OverrideAttribute
+			local Value1 = if FlagsModule.FoundationDisableTokenScaling then Value else ScaleValueModule(Value, StyleSheet.scale)
+			StyleSheet.attributes[Attribute.name] = true
+			StyleSheet.instance:SetAttribute(Attribute.name, Value1)
 		end
 	end
 end
 
 local function addRegisteredStyleSheetTags(StyleSheet, List)
 	-- upvalues: createStyleRule (copy), applyAttributes (copy)
-	for _, value in List do
-		if not StyleSheet.tags[value] then
-			local Rule = StyleSheet.rules[value]
+	for _, Value in List do
+		if not StyleSheet.tags[Value] then
+			local Rule = StyleSheet.rules[Value]
 			
 			if Rule then
-				createStyleRule(Rule, value).Parent = StyleSheet.instance
+				createStyleRule(Rule, Value).Parent = StyleSheet.instance
 				applyAttributes(StyleSheet, Rule.attributes)
 				
 				if Rule.children then
-					for _, child in Rule.children do
-						createStyleRule(child, child.tag).Parent = StyleSheet.instance
-						applyAttributes(StyleSheet, child.attributes)
+					for _, Child in Rule.children do
+						createStyleRule(Child, Child.tag).Parent = StyleSheet.instance
+						applyAttributes(StyleSheet, Child.attributes)
 					end
 				end
-				StyleSheet.tags[value] = true
+				StyleSheet.tags[Value] = true
 			end
 		end
 	end
 end
 
 local function resolveStyleSheet(ColorMode, p1, p2, TokenOverrides, p3)
-	-- upvalues: DeviceModule (copy), ThemeNameModule (copy), t (copy), t1 (copy), createStyleSheet (copy)
-	local P12 = p1 or DeviceModule.Desktop
-	local P13 = p2 or 1
-	local P15 = p3 or ThemeNameModule.Default
-	for i, StyleSheet in t do
-		if StyleSheet.themeName == P15 and StyleSheet.colorMode == ColorMode and StyleSheet.device == P12 and StyleSheet.scale == P13 and StyleSheet.tokenOverrides == TokenOverrides then
-			t1[i] = nil
+	-- upvalues: DeviceModule (copy), ThemeNameModule (copy), T (copy), T1 (copy), createStyleSheet (copy)
+	local p4 = p1 or DeviceModule.Desktop
+	local p5 = p2 or 1
+	local p6 = p3 or ThemeNameModule.Default
+	
+	for i, StyleSheet in T do
+		if StyleSheet.themeName == p6 and StyleSheet.colorMode == ColorMode and StyleSheet.device == p4 and StyleSheet.scale == p5 and StyleSheet.tokenOverrides == TokenOverrides then
+			T1[i] = nil
 			
 			return i
 		end
 	end
-	local StyleSheet1 = createStyleSheet(ColorMode, P12, P13, TokenOverrides, P15)
-	t[StyleSheet1.instance] = StyleSheet1
+	local StyleSheet1 = createStyleSheet(ColorMode, p4, p5, TokenOverrides, p6)
+	T[StyleSheet1.instance] = StyleSheet1
 	
 	return StyleSheet1.instance
 end
 
-local function _(Key)
-	-- upvalues: t (copy)
-	local Entry = t[Key]
+local function destroyStyleSheet(Key)
+	-- upvalues: T (copy)
+	local Entry = T[Key]
 	
-	if Entry ~= nil and Entry.refCount <= 0 then
-		t[Key] = nil
+	if not (Entry == nil or Entry.refCount > 0) then
+		T[Key] = nil
 		Key:Destroy()
-		
-		return
 	end
 end
 
 local function flushPendingCleanup()
-	-- upvalues: Flag (ref), t1 (copy), t (copy)
+	-- upvalues: Flag (ref), T1 (copy), T (copy)
 	Flag = false
 	
-	for i in t1 do
-		t1[i] = nil
-		local Entry = t[i]
+	for i in T1 do
+		T1[i] = nil
+		local Entry = T[i]
 		
-		if Entry ~= nil and Entry.refCount <= 0 then
-			t[i] = nil
+		if not (Entry == nil or Entry.refCount > 0) then
+			T[i] = nil
 			i:Destroy()
 		end
 	end
 end
 
-local _ = function(Key)
-	-- upvalues: t1 (copy), Flag (ref), flushPendingCleanup (copy)
-	t1[Key] = true
+local function scheduleCleanup(Key)
+	-- upvalues: T1 (copy), Flag (ref), flushPendingCleanup (copy)
+	T1[Key] = true
 	
 	if not Flag then
 		Flag = true
 		task.delay(5, flushPendingCleanup)
-		
-		return
 	end
 end
 
 return {
 	resolveStyleSheet = resolveStyleSheet,
-	getStyleSheet = function(ColorMode, p4, p5, TokenOverrides, p6)
-		-- upvalues: resolveStyleSheet (copy), t (copy), t1 (copy)
-		local ResolveStyleSheetResult = resolveStyleSheet(ColorMode, p4, p5, TokenOverrides, p6)
-		local Entry = t[ResolveStyleSheetResult]
+	getStyleSheet = function(ColorMode, p7, p8, TokenOverrides, p9)
+		-- upvalues: resolveStyleSheet (copy), T (copy), T1 (copy)
+		local ResolveStyleSheetResult = resolveStyleSheet(ColorMode, p7, p8, TokenOverrides, p9)
+		local Entry = T[ResolveStyleSheetResult]
 		
 		if Entry == nil then
 			return ResolveStyleSheetResult
 		else
 			Entry.refCount += 1
-			t1[ResolveStyleSheetResult] = nil
+			T1[ResolveStyleSheetResult] = nil
 			
 			return ResolveStyleSheetResult
 		end
 	end,
-	addStyleTags = function(p4, p5)
-		-- upvalues: t (copy), addRegisteredStyleSheetTags (copy)
-		local Entry = t[p4]
+	addStyleTags = function(p7, p8)
+		-- upvalues: T (copy), addRegisteredStyleSheetTags (copy)
+		local Entry = T[p7]
 		
 		if not Entry then
 			error("StyleSheet not found in registry")
 		end
-		addRegisteredStyleSheetTags(Entry, p5)
+		addRegisteredStyleSheetTags(Entry, p8)
 	end,
 	acquireStyleSheet = function(Key)
-		-- upvalues: t (copy), t1 (copy)
-		local Entry = t[Key]
+		-- upvalues: T (copy), T1 (copy)
+		local Entry = T[Key]
 		
 		if Entry ~= nil then
 			Entry.refCount += 1
-			t1[Key] = nil
-			
-			return
+			T1[Key] = nil
 		end
 	end,
 	releaseStyleSheet = function(Key)
-		-- upvalues: t (copy), t1 (copy), Flag (ref), flushPendingCleanup (copy)
-		local Entry = t[Key]
+		-- upvalues: T (copy), T1 (copy), Flag (ref), flushPendingCleanup (copy)
+		local Entry = T[Key]
 		
 		if Entry == nil or Entry.refCount == 0 then return end
 		Entry.refCount -= 1
 		
 		if Entry.refCount == 0 then
-			t1[Key] = true
+			T1[Key] = true
 			
 			if Flag then return end
 			Flag = true

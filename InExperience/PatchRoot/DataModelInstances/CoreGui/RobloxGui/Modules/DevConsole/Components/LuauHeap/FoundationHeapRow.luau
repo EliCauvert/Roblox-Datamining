@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local FoundationHeapCellModule = require(script.Parent.FoundationHeapCell)
@@ -15,7 +18,7 @@ return function(p1)
 		}
 	})
 	local Values = p1.values or {}
-	local config = {
+	local Data = {
 		Name = ReactModule.createElement(FoundationHeapCellModule, { column = 1, columnCount = #Values + 1 }, {
 			Content = ReactModule.createElement(FoundationModule.View, { tag = "row align-y-center size-full" }, {
 				Indent = if p1.depth and p1.depth > 0 then ReactModule.createElement(FoundationModule.View, {
@@ -48,8 +51,8 @@ return function(p1)
 		})
 	}
 	
-	for i, value in Values do
-		config[tostring(i)] = ReactModule.createElement(FoundationHeapCellModule, { column = i + 1, columnCount = #Values + 1, text = value })
+	for i, Value in Values do
+		Data[tostring(i)] = ReactModule.createElement(FoundationHeapCellModule, { column = i + 1, columnCount = #Values + 1, text = Value })
 	end
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "col size-full-500",
@@ -63,6 +66,6 @@ return function(p1)
 			onActivated = p1.onActivated,
 			selection = { Selectable = p1.onActivated ~= nil },
 			stateLayer = {}
-		}, config)
+		}, Data)
 	})
 end

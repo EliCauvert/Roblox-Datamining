@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Chrome = game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Chrome
 local ReactModule = require(CorePackages.Packages.React)
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
@@ -51,8 +54,6 @@ local function handleShopGlobalIconActivated()
 	if FFlagCenterInExperienceShopWindow then
 		if ToggleInExperienceShopWindow then
 			ToggleInExperienceShopWindow()
-			
-			return
 		end
 	elseif ServiceModule and ConstantsModule then
 		ServiceModule:toggleWindow(ConstantsModule.IN_EXPERIENCE_SHOP_ID)
@@ -73,21 +74,25 @@ return function(p1)
 	end)(if UseSignalStateResult then NewResult1 else nil)
 	local UseObservableValueModuleResult = UseObservableValueModule(if GamepadConnectorModule == nil then NewResult else GamepadConnectorModule:getShowTopBar())
 	
-	return if EnabledResult1 and UseSignalStateResult and ShopGlobalIcon then ReactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		Size = UDim2.fromOffset(0, p1.buttonSize),
-		AutomaticSize = Enum.AutomaticSize.X,
-		LayoutOrder = p1.layoutOrder
-	}, {
-		Icon = ReactModule.createElement(ShopGlobalIcon, {
-			buttonSize = p1.buttonSize,
-			leftGap = p1.leftGap,
-			hidden = UseObservableValueModuleResult == false,
-			showStatusIndicator = UseSignalStateResult1,
-			onActivated = handleShopGlobalIconActivated,
-			onAreaChanged = p1.onAreaChanged,
-			isActive = IsActive,
-			icon = if FFlagExperienceShopNewIconography or not CommonIconModule or not NewResult1 then nil else CommonIconModule("BuildingStore", nil, NewResult1)
+	if EnabledResult1 and UseSignalStateResult and ShopGlobalIcon then
+		return ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			Size = UDim2.fromOffset(0, p1.buttonSize),
+			AutomaticSize = Enum.AutomaticSize.X,
+			LayoutOrder = p1.layoutOrder
+		}, {
+			Icon = ReactModule.createElement(ShopGlobalIcon, {
+				buttonSize = p1.buttonSize,
+				leftGap = p1.leftGap,
+				hidden = UseObservableValueModuleResult == false,
+				showStatusIndicator = UseSignalStateResult1,
+				onActivated = handleShopGlobalIconActivated,
+				onAreaChanged = p1.onAreaChanged,
+				isActive = IsActive,
+				icon = if FFlagExperienceShopNewIconography or not CommonIconModule or not NewResult1 then nil else CommonIconModule("BuildingStore", nil, NewResult1)
+			})
 		})
-	}) else nil
+	else
+		return nil
+	end
 end

@@ -1,4 +1,7 @@
-﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact08
 local _ = require(script:FindFirstAncestor("ViewRecyclerRoblox").Parent.ViewRecycler)
 
@@ -8,10 +11,10 @@ return {
 		local Flag = true
 		local Flag1 = false
 		local v1 = nil
-		local self = setmetatable({}, { __mode = "k" })
+		local Meta = setmetatable({}, { __mode = "k" })
 		
 		local function check()
-			-- upvalues: v1 (ref), Flag (ref), Flag1 (ref), self (copy), Callback (copy)
+			-- upvalues: v1 (ref), Flag (ref), Flag1 (ref), Meta (copy), Callback (copy)
 			local v2 = v1
 			
 			if not Flag or Flag1 or v2 == nil then return end
@@ -20,11 +23,11 @@ return {
 			if VisibleRange.lastIndex < VisibleRange.firstIndex then return end
 			local Count = 0
 			
-			for _, mountedView in v2.mountedViews do
-				local Index = mountedView.state.index
+			for _, MountedView in v2.mountedViews do
+				local Index = MountedView.state.index
 				
 				if Index ~= nil and VisibleRange.firstIndex <= Index and Index <= VisibleRange.lastIndex then
-					if self[mountedView.itemView] ~= mountedView.state.assignment then return end
+					if Meta[MountedView.itemView] ~= MountedView.state.assignment then return end
 					Count += 1
 				end
 			end
@@ -72,15 +75,13 @@ return {
 				end
 				if p2 == 0 then
 					Flag = true
-					
-					return
 				else
 					check()
 				end
 			end,
 			presentationChanged = function(Key, p1)
-				-- upvalues: self (copy), check (copy)
-				self[Key] = p1
+				-- upvalues: Meta (copy), check (copy)
+				Meta[Key] = p1
 				check()
 			end
 		}

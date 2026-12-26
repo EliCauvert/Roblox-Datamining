@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local CoreGui = game:GetService("CoreGui")
 local ConstantsModule = require(CoreGui:WaitForChild("RobloxGui").Modules.TopBar.Constants)
@@ -15,7 +18,7 @@ return function(p1)
 	SelfViewTooltipOnCloseGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	SelfViewTooltipOnCloseGui.Parent = CoreGui
 	local UseDisplayScaleStateResult = ConstantsModule.useDisplayScaleState(ConstantsModule.TopBarButtonHeight)
-	local SelfViewTooltipOnClose = RoactModule.mount(RoactModule.createElement(AppStyleProvider, { style = { themeName = Dark } }, {
+	local Element = RoactModule.createElement(AppStyleProvider, { style = { themeName = Dark } }, {
 		frame = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 0,
 			Visible = false,
@@ -28,7 +31,8 @@ return function(p1)
 				tooltipLifetime = p1.tooltipLifetime
 			})
 		})
-	}), SelfViewTooltipOnCloseGui, "SelfViewTooltipOnClose")
+	})
+	local SelfViewTooltipOnClose = RoactModule.mount(Element, SelfViewTooltipOnCloseGui, "SelfViewTooltipOnClose")
 	PromiseModule.delay(p1.tooltipLifetime + 5):andThen(function()
 		-- upvalues: RoactModule (upval), SelfViewTooltipOnClose (copy)
 		pcall(function()

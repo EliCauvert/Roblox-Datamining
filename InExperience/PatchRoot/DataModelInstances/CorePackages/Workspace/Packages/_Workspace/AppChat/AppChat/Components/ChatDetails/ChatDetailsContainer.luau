@@ -1,7 +1,11 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.0ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
+local UIBloxModule = require(Parent.UIBlox)
 local PromiseModule = require(Parent.Promise)
 local GetDeepValueModule = require(AppChat.Utils.getDeepValue)
 local UserProfilesModule = require(Parent.UserProfiles)
@@ -11,7 +15,7 @@ local UseEffectFunction = ReactModule.useEffect
 local UseEffectOnMountFunction = require(Parent.RoactUtils).Hooks.useEffectOnMount
 local UseIsGroupChatEnabledModule = require(AppChat.Hooks.useIsGroupChatEnabled)
 local UseStateFunction = ReactModule.useState
-local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
+local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local ConversationModule = require(AppChat.Models.Conversation)
@@ -41,7 +45,7 @@ local FFlagAppChatUseUserProfileHydrationModule = require(AppChat.Flags.FFlagApp
 local UseProfileNamesModule = require(AppChat.Hooks.useProfileNames)
 local GetCombinedNameFromProfileNamesModule = require(AppChat.Users.getCombinedNameFromProfileNames)
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
-local config = {
+local Data = {
 	topBarHeight = 0,
 	wideMode = false,
 	participants = nil,
@@ -59,23 +63,23 @@ local config = {
 
 local function getParticipantProfiles(p1, Participants)
 	-- upvalues: GetCombinedNameFromProfileNamesModule (copy)
-	local t = {}
+	local T = {}
 	
-	for i, participant in Participants do
-		local CombinedNameFromProfileNamesModule = GetCombinedNameFromProfileNamesModule(p1, participant)
+	for i, Participant in Participants do
+		local CombinedNameFromProfileNamesModule = GetCombinedNameFromProfileNamesModule(p1, Participant)
 		
 		if CombinedNameFromProfileNamesModule then
-			t[i] = {
+			T[i] = {
 				names = { combinedName = CombinedNameFromProfileNamesModule }
 			}
 		end
 	end
-	return t
+	return T
 end
 
 return function(p2)
-	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), GetFFlagIsSquadEnabledFunction (copy), ReactModule (copy), LuaAppNavigationContextModule (copy), UseDispatchFunction (copy), UseStateFunction (copy), UseNavigationFunction (copy), UseIsGroupChatEnabledModule (copy), UseIsChatEnabledModule (copy), UseEffectFunction (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), ConversationModule (copy), AppChatNetworkingModule (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNamesModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesCombinedNameAndUsernameByUserIds (copy), UseTelemetryModule (copy), ChatDetailsTelemetryLayerModule (copy), SelectChatUserEntryModelListModule (copy), getParticipantProfiles (copy), GetConversationTitleModule (copy), UseIsUserPendingModule (copy), ConversationChannelsModule (copy), PromiseModule (copy), GenericDialogTypeModule (copy), ChatDetailsTelemetryEventsModule (copy), UseCallbackFunction (copy), UseAppPolicyFunction (copy), UseChatPlacementContextFunction (copy), IsPlacementInExperienceFunction (copy), ChatConversationTelemetryStateModule (copy), ChatDetailsTelemetryStateModule (copy), UseEffectOnMountFunction (copy), ChatDetailsPageModule (copy), ParticipantDialogContainerModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p2 or {})
+	-- upvalues: CryoModule (copy), Data (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), GetFFlagIsSquadEnabledFunction (copy), ReactModule (copy), LuaAppNavigationContextModule (copy), UseDispatchFunction (copy), UseStateFunction (copy), UseNavigationFunction (copy), UseIsGroupChatEnabledModule (copy), UseIsChatEnabledModule (copy), UseEffectFunction (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), ConversationModule (copy), AppChatNetworkingModule (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNamesModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesCombinedNameAndUsernameByUserIds (copy), UseTelemetryModule (copy), ChatDetailsTelemetryLayerModule (copy), SelectChatUserEntryModelListModule (copy), getParticipantProfiles (copy), GetConversationTitleModule (copy), UseIsUserPendingModule (copy), ConversationChannelsModule (copy), PromiseModule (copy), GenericDialogTypeModule (copy), ChatDetailsTelemetryEventsModule (copy), UseCallbackFunction (copy), UseAppPolicyFunction (copy), UseChatPlacementContextFunction (copy), IsPlacementInExperienceFunction (copy), ChatConversationTelemetryStateModule (copy), ChatDetailsTelemetryStateModule (copy), UseEffectOnMountFunction (copy), ChatDetailsPageModule (copy), ParticipantDialogContainerModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p2 or {})
 	local UseStyleResult = UseStyleFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		generalText = "Feature.Chat.Label.General",
@@ -131,8 +135,6 @@ return function(p2)
 			UseDispatchResult(AppChatNetworkingModule.rodux.GetConversationsParticipantsMetadata.API({ JoinResult.conversationId })):catch(function()
 				warn("Error in ChatDetailsContainer -> GetConversationsParticipantsMetadata")
 			end)
-			
-			return
 		end
 	end, {
 		JoinResult.conversationId,
@@ -172,8 +174,8 @@ return function(p2)
 		TitleNotSetText = GetConversationTitleModule(UseSelectorResult)
 		
 		if UseSelectorResult1 then
-			for i, participant in Participants do
-				Participants[i] = CryoModule.Dictionary.join(participant, { metadata = UseSelectorResult1[i] })
+			for i, Participant in Participants do
+				Participants[i] = CryoModule.Dictionary.join(Participant, { metadata = UseSelectorResult1[i] })
 			end
 		end
 		v3 = UseIsUserPendingModule(UseSelectorResult)
@@ -196,8 +198,6 @@ return function(p2)
 			-- upvalues: p3 (copy)
 			if #p3.participants > 5 then
 				Callback()
-				
-				return
 			else
 				Callback1()
 			end
@@ -211,9 +211,10 @@ return function(p2)
 	
 	local function OnLeaveGroupCellActivated()
 		-- upvalues: UseNavigationResult (copy), JoinResult (copy), GenericDialogTypeModule (upval), UseTelemetryModuleResult (copy), ChatDetailsTelemetryEventsModule (upval)
+		local IsRootedParam = if UseNavigationResult then UseNavigationResult.getParam("isRooted", false) else false
 		JoinResult.navigateToDialog(GenericDialogTypeModule.LeaveGroupDialog, {
 			conversationId = JoinResult.conversationId,
-			isRooted = if UseNavigationResult then UseNavigationResult.getParam("isRooted", false) else false
+			isRooted = IsRootedParam
 		})
 		UseTelemetryModuleResult.emit(ChatDetailsTelemetryEventsModule.ChatDetailsLeaveGroupBtnClicked, {})
 	end
@@ -222,8 +223,6 @@ return function(p2)
 		-- upvalues: UseNavigationResult (copy), UseContextResult (copy)
 		if UseNavigationResult then
 			UseContextResult.navigateToUnfilteredThreadsLearnMore(UseNavigationResult.navigate)
-			
-			return
 		else
 			UseContextResult.navigateToUnfilteredThreadsLearnMore()
 		end
@@ -239,8 +238,6 @@ return function(p2)
 			
 			if Id then
 				JoinResult.navigateToConversation(Id)
-				
-				return
 			else
 				JoinResult.navigateToToast({
 					toastProps = {
@@ -265,42 +262,37 @@ return function(p2)
 		CountParticipants, IsGroupOwner, UseTelemetryModuleResult
 	})
 	
-	local function OnDismiss()
+	local function OnDismiss() --[[ Line: 290 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseStateResult2_1 (copy), UseStateResult2_2 (copy)
 		UseStateResult2_1(nil)
 		UseStateResult2_2(nil)
 	end
 	
 	local function OnParticipantCellActivated(p3, p4)
-		-- upvalues: UseStateResult1 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy)
+		-- upvalues: UseStateResult1 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), OnDismiss (copy)
 		local Text = tostring(p3)
 		
 		if UseStateResult1 == Text then
-			UseStateResult2_1(nil)
-			UseStateResult2_2(nil)
-			
-			return
+			OnDismiss()
 		else
 			UseStateResult2_1(Text)
 			UseStateResult2_2(p4)
 		end
 	end
 	
-	local function v69(ToastTitle)
+	local function v70(ToastTitle)
 		-- upvalues: JoinResult (copy)
 		JoinResult.navigateToToast({
 			toastProps = { toastContent = { toastTitle = ToastTitle } }
 		})
 	end
 	
-	local function v70(ToastTitle)
-		-- upvalues: UseSelectorResult (copy), PromiseModule (upval), JoinResult (copy), v69 (copy), UseTelemetryModuleResult (copy), ChatDetailsTelemetryEventsModule (upval)
+	local function v71(ToastTitle)
+		-- upvalues: UseSelectorResult (copy), PromiseModule (upval), JoinResult (copy), v70 (copy), UseTelemetryModuleResult (copy), ChatDetailsTelemetryEventsModule (upval)
 		PromiseModule.new(function(Callback1: () -> (), Callback: () -> ())
 			-- upvalues: UseSelectorResult (copy)
 			if #UseSelectorResult.participants > 5 then
 				Callback()
-				
-				return
 			else
 				Callback1()
 			end
@@ -308,8 +300,8 @@ return function(p2)
 			-- upvalues: JoinResult (upval), UseSelectorResult (upval)
 			JoinResult.navigateToEditChatMembers(UseSelectorResult)
 		end, function()
-			-- upvalues: v69 (upval), ToastTitle (copy)
-			v69(ToastTitle)
+			-- upvalues: v70 (upval), ToastTitle (copy)
+			v70(ToastTitle)
 		end)
 		UseTelemetryModuleResult.emit(ChatDetailsTelemetryEventsModule.ChatDetailsAddFriendsBtnClicked, {})
 	end
@@ -354,8 +346,8 @@ return function(p2)
 		onLeaveGroupCellActivated = OnLeaveGroupCellActivated,
 		onParticipantCellActivated = OnParticipantCellActivated,
 		onAddFriendsCellActivated = function()
-			-- upvalues: v70 (copy), UseLocalizationResult (copy)
-			return v70(UseLocalizationResult.tooManyPeopleText)
+			-- upvalues: v71 (copy), UseLocalizationResult (copy)
+			return v71(UseLocalizationResult.tooManyPeopleText)
 		end,
 		onConversationTypeIconActivated = UseCallbackResult,
 		onCreateUnfilteredChatCellActivated = UseCallbackResult1,

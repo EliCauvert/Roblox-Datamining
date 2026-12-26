@@ -1,9 +1,13 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
+local SignalsReactModule = require(Parent.SignalsReact)
 local ReactOtterModule = require(Parent.ReactOtter)
 local FFlagMomentsFeedHeartReactionsModule = require(Moments.Flags.FFlagMomentsFeedHeartReactions)
 local FFlagMomentsUseSharedReactionsModule = require(Moments.Flags.FFlagMomentsUseSharedReactions)
@@ -15,7 +19,7 @@ local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local PopoverSide = FoundationModule.Enums.PopoverSide
 local Radius = FoundationModule.Enums.Radius
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
+local UseSignalStateFunction = SignalsReactModule.useSignalState
 local ReactionModule = if FFlagMomentsUseSharedReactionsModule then require(Parent.Reactions.Reaction) else MomentsCommonModule.Components.Reaction
 local ReactionPickerPopoverModule = if FFlagMomentsUseSharedReactionsModule then require(Parent.Reactions.ReactionPickerPopover) else nil
 local ReactionSize = MomentsCommonModule.Enums.ReactionSize
@@ -31,12 +35,12 @@ local GetColorStyleWithTransparencyModule = require(Moments.Utils.getColorStyleW
 local UsePreferredInputModule = require(Moments.Hooks.usePreferredInput)
 local FFlagLuaSupportMicroGamepadPreferredInput = require(Parent.SharedFlags).FFlagLuaSupportMicroGamepadPreferredInput
 local Heart = if FFlagMomentsFeedHeartReactionsModule then BuilderIconsModule.Icon.Heart else BuilderIconsModule.Icon.ThumbUp
-local config = { Transparency = 0, Color3 = Color3.new(1, 1, 1) }
+local Properties = { Transparency = 0, Color3 = Color3.new(1, 1, 1) }
 
-local function v32() end
+local function v33() end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), UsePreferredInputModule (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), MomentContextModule (copy), UseReactionCommitModule (copy), UseSignalStateFunction (copy), FFlagMomentsFeedHeartReactionsModule (copy), ReactionTruthTableModule (copy), ReactModule (copy), ReactOtterModule (copy), ReactionType (copy), UseMomentGesturesModule (copy), FFlagMomentsUseSharedReactionsModule (copy), UsePickerReactionsModule (copy), GetColorStyleWithTransparencyModule (copy), config (copy), RailItemModule (copy), v32 (copy), View (copy), Icon (copy), Heart (copy), IconSize (copy), ReactionModule (copy), ReactionPickerPopoverModule (copy), ReactionSize (copy), PopoverSide (copy), PopoverAlign (copy), Popover (copy), Radius (copy), ReactionPickerModule (copy)
+	-- upvalues: UseTokensFunction (copy), UsePreferredInputModule (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), MomentContextModule (copy), UseReactionCommitModule (copy), UseSignalStateFunction (copy), FFlagMomentsFeedHeartReactionsModule (copy), ReactionTruthTableModule (copy), ReactModule (copy), ReactOtterModule (copy), ReactionType (copy), UseMomentGesturesModule (copy), FFlagMomentsUseSharedReactionsModule (copy), UsePickerReactionsModule (copy), GetColorStyleWithTransparencyModule (copy), Properties (copy), RailItemModule (copy), v33 (copy), View (copy), Icon (copy), Heart (copy), IconSize (copy), ReactionModule (copy), ReactionPickerPopoverModule (copy), ReactionSize (copy), PopoverSide (copy), PopoverAlign (copy), Popover (copy), Radius (copy), ReactionPickerModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UsePreferredInputModuleResult = UsePreferredInputModule()
 	local IsUsePreferredInputModuleResultMatch: boolean = UsePreferredInputModuleResult == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and UsePreferredInputModuleResult == Enum.PreferredInput.MicroGamepad
@@ -93,36 +97,38 @@ return ReactModule.memo(function(Frame)
 			return if NormalizeDisplayReactionResult == nil then nil else { [NormalizeDisplayReactionResult] = true }
 		end, { NormalizeDisplayReactionResult })
 	end
+	local MapResult = ReactModule.joinBindings({
+		transition = UseAnimatedBindingResult,
+		scrub = Frame.animationRatio
+	}):map(function(p1)
+		-- upvalues: GetColorStyleWithTransparencyModule (upval), UseTokensResult (copy)
+		return GetColorStyleWithTransparencyModule(UseTokensResult.Color.Content.Emphasis, 1 - (1 - p1.transition) * (1 - p1.scrub))
+	end)
+	local MapResult1 = ReactModule.joinBindings({
+		transition = UseAnimatedBindingResult,
+		scrub = Frame.animationRatio
+	}):map(function(p1)
+		-- upvalues: GetColorStyleWithTransparencyModule (upval), Properties (upval)
+		return GetColorStyleWithTransparencyModule(Properties, 1 - p1.transition * (1 - p1.scrub))
+	end)
 	local Element = ReactModule.createElement(RailItemModule, {
 		animationRatio = Frame.animationRatio,
 		isDisabled = Frame.isDisabled,
-		onActivated = if IsUsePreferredInputModuleResultMatch then UseResult1 else v32,
+		onActivated = if IsUsePreferredInputModuleResultMatch then UseResult1 else v33,
 		LayoutOrder = Frame.LayoutOrder,
 		nativeRef = if FFlagMomentsUseSharedReactionsModule then UseRefResult1 else UseMomentGesturesModuleResult.ref,
 		slot = ReactModule.createElement(View, { tag = "size-800-800" }, {
 			Thumb = ReactModule.createElement(Icon, {
 				name = Heart,
 				size = IconSize.Large,
-				style = ReactModule.joinBindings({
-					transition = UseAnimatedBindingResult,
-					scrub = Frame.animationRatio
-				}):map(function(p1)
-					-- upvalues: GetColorStyleWithTransparencyModule (upval), UseTokensResult (copy)
-					return GetColorStyleWithTransparencyModule(UseTokensResult.Color.Content.Emphasis, 1 - (1 - p1.transition) * (1 - p1.scrub))
-				end),
+				style = MapResult,
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				Position = UDim2.fromScale(0.5, 0.5)
 			}),
 			Reacted = ReactModule.createElement(ReactionModule, {
 				reactionType = NormalizeDisplayReactionResult1,
 				size = IconSize.Medium,
-				imageStyle = ReactModule.joinBindings({
-					transition = UseAnimatedBindingResult,
-					scrub = Frame.animationRatio
-				}):map(function(p1)
-					-- upvalues: GetColorStyleWithTransparencyModule (upval), config (upval)
-					return GetColorStyleWithTransparencyModule(config, 1 - p1.transition * (1 - p1.scrub))
-				end),
+				imageStyle = MapResult1,
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				Position = UDim2.fromScale(0.5, 0.5)
 			})

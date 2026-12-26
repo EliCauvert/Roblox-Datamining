@@ -1,4 +1,7 @@
-﻿local Leaderboards = script:FindFirstAncestor("Leaderboards")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Leaderboards = script:FindFirstAncestor("Leaderboards")
 local Parent = Leaderboards.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
@@ -9,14 +12,14 @@ local SduiApiStorePostConfigContentType = SduiSharedUtilitiesModule.SduiApiStore
 local SduiCapabilities = SduiSharedUtilitiesModule.SduiCapabilities
 local GetExperienceLeaderboardSeeAllUrlModule = require(Leaderboards.ExperienceLeaderboardSeeAllPage.getExperienceLeaderboardSeeAllUrl)
 local GetExperienceLeaderboardSeeAllPageKeyModule = require(Leaderboards.ExperienceLeaderboardSeeAllPage.getExperienceLeaderboardSeeAllPageKey)
-local t = {}
+local T = {}
 
 return function(p1, Initial_tab, LoadTimer, p2)
-	-- upvalues: GetExperienceLeaderboardSeeAllUrlModule (copy), GetExperienceLeaderboardSeeAllPageKeyModule (copy), t (copy), Parent (copy), GetSduiApiStoreFunction (copy), SduiResponseType (copy), AppPage (copy), SduiApiStorePostConfigContentType (copy), SduiCapabilities (copy), GetSduiTemplateStoreFunction (copy)
+	-- upvalues: GetExperienceLeaderboardSeeAllUrlModule (copy), GetExperienceLeaderboardSeeAllPageKeyModule (copy), T (copy), Parent (copy), GetSduiApiStoreFunction (copy), SduiResponseType (copy), AppPage (copy), SduiApiStorePostConfigContentType (copy), SduiCapabilities (copy), GetSduiTemplateStoreFunction (copy)
 	local ExperienceLeaderboardSeeAllUrlModule = GetExperienceLeaderboardSeeAllUrlModule()
 	local ExperienceLeaderboardSeeAllPageKeyModule = GetExperienceLeaderboardSeeAllPageKeyModule(p1)
-	local IsNotEntryMatch: boolean = Initial_tab ~= nil and t[ExperienceLeaderboardSeeAllPageKeyModule] ~= Initial_tab
-	t[ExperienceLeaderboardSeeAllPageKeyModule] = Initial_tab or false
+	local IsNotEntryMatch: boolean = Initial_tab ~= nil and T[ExperienceLeaderboardSeeAllPageKeyModule] ~= Initial_tab
+	T[ExperienceLeaderboardSeeAllPageKeyModule] = Initial_tab or false
 	local SeeAll = require(Parent.ServiceContractsProto).apppageplatform.experienceleaderboard.see_all
 	GetSduiApiStoreFunction().fetchIfNeeded({
 		enableTemplateCache = true,

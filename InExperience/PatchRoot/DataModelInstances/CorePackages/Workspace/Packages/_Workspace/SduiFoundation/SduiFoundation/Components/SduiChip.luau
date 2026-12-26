@@ -1,7 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("SduiFoundation").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("SduiFoundation").Parent
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local _ = require(Parent.SduiCompat)
-local Chip = require(Parent.Foundation).Chip
+local Chip = FoundationModule.Chip
 local FFlagSduiChipAccessoryProps = require(Parent.SharedFlags).FFlagSduiChipAccessoryProps
 local FFlagSduiChipSizeAndVariant = require(Parent.SharedFlags).FFlagSduiChipSizeAndVariant
 

@@ -1,4 +1,7 @@
-﻿local Module = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Module = {}
 Module.__index = Module
 local ClientChatModules = game:GetService("Chat"):WaitForChild("ClientChatModules")
 local CommandModules = ClientChatModules:WaitForChild("CommandModules")
@@ -51,11 +54,11 @@ end
 return {
 	new = function()
 		-- upvalues: Module (copy)
-		local self = setmetatable({}, Module)
-		self.CompletedMessageProcessors = {}
-		self.InProgressMessageProcessors = {}
-		self:SetupCommandProcessors()
+		local Meta = setmetatable({}, Module)
+		Meta.CompletedMessageProcessors = {}
+		Meta.InProgressMessageProcessors = {}
+		Meta:SetupCommandProcessors()
 		
-		return self
+		return Meta
 	end
 }

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -24,41 +27,29 @@ end)
 local MemoResult1 = ReactModule.memo(function(Frame)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ExtraKeysEnumModule (copy), ConstantsModule (copy), View (copy), Icon (copy), Enums (copy), FFlagHelpPageCCLModule (copy)
 	local UseTokensResult = UseTokensFunction()
-	local Config = if Frame.isDisabled then {
+	local Properties = if Frame.isDisabled then {
 		Transparency = 0.5,
 		Color3 = UseTokensResult.Color.Content.Default.Color3
 	} else nil
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Frame (copy), ExtraKeysEnumModule (upval), ConstantsModule (upval)
-		local GAMEPADICONMAPPLAYSTATIONEntries = {}
+		local GamepadIconMapPlaystationEntries = {}
 		
-		for _, button in ipairs(Frame.buttons) do
-			if button ~= ExtraKeysEnumModule.TouchPad then
-				GAMEPADICONMAPPLAYSTATIONEntries[button] = if Frame.isSpatial then ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_SPATIAL[button] elseif ConstantsModule.HELP_PAGE.GAMEPAD_PLAYSTATION_PLATFORMS[Frame.platform] then if Frame.platform == Enum.Platform.PS5 and ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_PLAYSTATION_5[button] ~= nil then ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_PLAYSTATION_5[button] else ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_PLAYSTATION[button] else ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_XBOX[button]
+		for _, Button in ipairs(Frame.buttons) do
+			if Button ~= ExtraKeysEnumModule.TouchPad then
+				GamepadIconMapPlaystationEntries[Button] = if Frame.isSpatial then ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_SPATIAL[Button] elseif ConstantsModule.HELP_PAGE.GAMEPAD_PLAYSTATION_PLATFORMS[Frame.platform] then if Frame.platform == Enum.Platform.PS5 and ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_PLAYSTATION_5[Button] ~= nil then ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_PLAYSTATION_5[Button] else ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_PLAYSTATION[Button] else ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_XBOX[Button]
 			elseif ConstantsModule.HELP_PAGE.GAMEPAD_PLAYSTATION_PLATFORMS[Frame.platform] then
-				if Frame.platform == Enum.Platform.PS5 and ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_PLAYSTATION_5[button] ~= nil then
-					GAMEPADICONMAPPLAYSTATIONEntries[button] = ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_PLAYSTATION_5[button]
+				if Frame.platform == Enum.Platform.PS5 and ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_PLAYSTATION_5[Button] ~= nil then
+					GamepadIconMapPlaystationEntries[Button] = ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_PLAYSTATION_5[Button]
 				else
-					GAMEPADICONMAPPLAYSTATIONEntries[button] = ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_PLAYSTATION[button]
+					GamepadIconMapPlaystationEntries[Button] = ConstantsModule.HELP_PAGE.GAMEPAD_ICON_MAP_PLAYSTATION[Button]
 				end
 			end
 		end
-		return GAMEPADICONMAPPLAYSTATIONEntries
+		return GamepadIconMapPlaystationEntries
 	end, { Frame.buttons, Frame.isSpatial, Frame.platform })
-	local v1 = #Frame.buttons + (if Frame.addBlankIcon and Frame.layoutOrderReversed then 1 else 0)
-	local NewSize = UseTokensResult.Size.Size_600 * v1 + UseTokensResult.Gap.XSmall * (v1 - 1)
-	
-	return ReactModule.createElement(View, {
-		tag = {
-			["row align-x-center align-y-center gap-xsmall auto-xy"] = not FFlagHelpPageCCLModule,
-			["row align-x-right align-y-center gap-xsmall auto-y"] = FFlagHelpPageCCLModule and not Frame.layoutOrderReversed,
-			["row align-x-left align-y-center gap-xsmall auto-y"] = FFlagHelpPageCCLModule and Frame.layoutOrderReversed
-		},
-		Size = if FFlagHelpPageCCLModule then UDim2.fromOffset(NewSize, 0) else nil,
-		LayoutOrder = Frame.LayoutOrder,
-		testId = Frame.testId .. "Container"
-	}, (ReactModule.useMemo(function()
-		-- upvalues: Frame (copy), ReactModule (upval), View (upval), UseTokensResult (copy), UseMemoResult (copy), ConstantsModule (upval), Icon (upval), Enums (upval), Config (copy)
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: Frame (copy), ReactModule (upval), View (upval), UseTokensResult (copy), UseMemoResult (copy), ConstantsModule (upval), Icon (upval), Enums (upval), Properties (copy)
 		local Elements = {}
 		
 		if Frame.addBlankIcon and Frame.layoutOrderReversed then
@@ -78,27 +69,40 @@ local MemoResult1 = ReactModule.memo(function(Frame)
 				Icon = ReactModule.createElement(Icon, {
 					name = Name,
 					size = Enums.IconSize.Large,
-					style = Config,
+					style = Properties,
 					testId = Frame.testId
 				})
 			}))
 		end
 		return Elements
 	end, {
-		UseMemoResult, Frame.addBlankIcon, Frame.layoutOrderReversed, Config,
+		UseMemoResult, Frame.addBlankIcon, Frame.layoutOrderReversed, Properties,
 		Frame.testId, UseTokensResult.Size.Size_600
-	})))
+	})
+	local A = #Frame.buttons + (if Frame.addBlankIcon and Frame.layoutOrderReversed then 1 else 0)
+	local NewSize = UseTokensResult.Size.Size_600 * A + UseTokensResult.Gap.XSmall * (A - 1)
+	
+	return ReactModule.createElement(View, {
+		tag = {
+			["row align-x-center align-y-center gap-xsmall auto-xy"] = not FFlagHelpPageCCLModule,
+			["row align-x-right align-y-center gap-xsmall auto-y"] = FFlagHelpPageCCLModule and not Frame.layoutOrderReversed,
+			["row align-x-left align-y-center gap-xsmall auto-y"] = FFlagHelpPageCCLModule and Frame.layoutOrderReversed
+		},
+		Size = if FFlagHelpPageCCLModule then UDim2.fromOffset(NewSize, 0) else nil,
+		LayoutOrder = Frame.LayoutOrder,
+		testId = Frame.testId .. "Container"
+	}, UseMemoResult1)
 end)
 local MemoResult2 = ReactModule.memo(function(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ControlActionRowModule (copy), MemoResult1 (copy)
 	local UseTokensResult = UseTokensFunction()
 	local LayoutOrder: number = if p1.layoutOrderReversed then 1 else 2
-	local v2 = #p1.buttons + (if p1.addBlankIcon and p1.layoutOrderReversed then 1 else 0)
-	local NewSize = UseTokensResult.Size.Size_600 * v2 + UseTokensResult.Gap.XSmall * (v2 - 1)
+	local A = #p1.buttons + (if p1.addBlankIcon and p1.layoutOrderReversed then 1 else 0)
+	local NewSize = UseTokensResult.Size.Size_600 * A + UseTokensResult.Gap.XSmall * (A - 1)
 	local IsDisabled = true
 	
-	for _, actionLabel in ipairs(p1.actionLabels) do
-		if not actionLabel.disabled then
+	for _, ActionLabel in ipairs(p1.actionLabels) do
+		if not ActionLabel.disabled then
 			IsDisabled = false
 			break
 		end
@@ -130,26 +134,26 @@ return ReactModule.memo((ReactModule.memo(function(p2)
 		local Elements1 = {}
 		local Elements2 = {}
 		
-		for TestId, control in p2.controls do
-			if control.gamepadInput then
-				local GamepadInput = control.gamepadInput
+		for TestId, Control in p2.controls do
+			if Control.gamepadInput then
+				local GamepadInput = Control.gamepadInput
 				local Input = GamepadInput.input
 				
 				if Input == nil then
 					Input = if p2.isSpatial then GamepadInput.spatialGamepadInput elseif ConstantsModule.HELP_PAGE.GAMEPAD_PLAYSTATION_PLATFORMS[p2.platform] then GamepadInput.playstationInput else GamepadInput.xboxInput
 				end
 				if Input ~= nil and #Input > 0 then
-					local GAMEPADLAYOUTORDEREntry = ConstantsModule.HELP_PAGE.GAMEPAD_LAYOUT_ORDER[Input[1]]
+					local GamepadLayoutOrderEntry = ConstantsModule.HELP_PAGE.GAMEPAD_LAYOUT_ORDER[Input[1]]
 					
 					if p2.layoutOrderReversed then
-						GAMEPADLAYOUTORDEREntry = -GAMEPADLAYOUTORDEREntry
+						GamepadLayoutOrderEntry = -GamepadLayoutOrderEntry
 					end
 					if FFlagHelpPageCCLModule then
 						table.insert(Elements2, ReactModule.createElement(MemoResult2, {
-							actionLabels = control.actionLabels or { { label = control.label } },
+							actionLabels = Control.actionLabels or { { label = Control.label } },
 							buttons = Input,
 							platform = p2.platform,
-							layoutOrder = GAMEPADLAYOUTORDEREntry,
+							layoutOrder = GamepadLayoutOrderEntry,
 							layoutOrderReversed = p2.layoutOrderReversed,
 							addBlankIcon = p2.addBlankIcon,
 							isSpatial = p2.isSpatial,
@@ -159,17 +163,17 @@ return ReactModule.memo((ReactModule.memo(function(p2)
 					else
 						table.insert(Elements, ReactModule.createElement(View, {
 							tag = "col align-y-center size-0-1000 auto-x",
-							LayoutOrder = GAMEPADLAYOUTORDEREntry,
+							LayoutOrder = GamepadLayoutOrderEntry,
 							key = "Text-" .. TestId
 						}, {
 							ActionText = ReactModule.createElement(MemoResult, {
-								action = control.label,
+								action = Control.label,
 								testId = "GamepadActionText-" .. TestId
 							})
 						}))
 						table.insert(Elements1, ReactModule.createElement(View, {
 							tag = "col align-y-center size-0-1000 auto-x",
-							LayoutOrder = GAMEPADLAYOUTORDEREntry,
+							LayoutOrder = GamepadLayoutOrderEntry,
 							key = "Icon-" .. TestId
 						}, {
 							IconContainer = ReactModule.createElement(MemoResult1, {
@@ -194,14 +198,18 @@ return ReactModule.memo((ReactModule.memo(function(p2)
 		p2.isSpatial
 	})
 	
-	return if FFlagHelpPageCCLModule then ReactModule.createElement(View, { tag = "col gap-small size-full-0 auto-y" }, UseMemoResult3) else ReactModule.createElement(View, { tag = "row gap-small auto-xy" }, {
-		TextCol = ReactModule.createElement(View, {
-			tag = {
-				["col align-x-right auto-xy"] = not p2.layoutOrderReversed,
-				["col align-x-left auto-xy"] = p2.layoutOrderReversed
-			},
-			LayoutOrder = if p2.layoutOrderReversed then 3 else 1
-		}, UseMemoResult),
-		IconCol = ReactModule.createElement(View, { tag = "col auto-xy", LayoutOrder = 2 }, UseMemoResult2)
-	})
+	if FFlagHelpPageCCLModule then
+		return ReactModule.createElement(View, { tag = "col gap-small size-full-0 auto-y" }, UseMemoResult3)
+	else
+		return ReactModule.createElement(View, { tag = "row gap-small auto-xy" }, {
+			TextCol = ReactModule.createElement(View, {
+				tag = {
+					["col align-x-right auto-xy"] = not p2.layoutOrderReversed,
+					["col align-x-left auto-xy"] = p2.layoutOrderReversed
+				},
+				LayoutOrder = if p2.layoutOrderReversed then 3 else 1
+			}, UseMemoResult),
+			IconCol = ReactModule.createElement(View, { tag = "col auto-xy", LayoutOrder = 2 }, UseMemoResult2)
+		})
+	end
 end)))

@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local DashModule = require(Foundation.Parent.Dash)
 local ColorNamespaceModule = require(Foundation.Enums.ColorNamespace)
 local InputSizeModule = require(Foundation.Enums.InputSize)
@@ -15,23 +18,25 @@ local function v12(p1)
 	-- upvalues: GetSharedVariantsModule (copy), InputSizeModule (copy), IconSizeModule (copy), ActionAffordanceVariantModule (copy), DashModule (copy), ColorNamespaceModule (copy), ConstantsModule (copy)
 	local SharedVariantsModule = GetSharedVariantsModule(p1)
 	
-	local function _(p2): UDim2
+	local function squareSize(p2): UDim2
 		-- upvalues: SharedVariantsModule (copy)
 		local Height = SharedVariantsModule.sizes[p2].container.height
 		
 		return UDim2.fromOffset(Height, Height)
 	end
 	
+	local XSmall = InputSizeModule.XSmall
 	local Height = SharedVariantsModule.sizes[InputSizeModule.XSmall].container.height
-	local config = {
+	local Data = {
 		container = {
 			size = UDim2.fromOffset(Height, Height),
 			padding = UDim.new(0, p1.Size.Size_100)
 		},
 		content = { iconSize = IconSizeModule.Small }
 	}
+	local Small = InputSizeModule.Small
 	local Height1 = SharedVariantsModule.sizes[InputSizeModule.Small].container.height
-	local config1 = {
+	local Data1 = {
 		container = {
 			size = UDim2.fromOffset(Height1, Height1),
 			padding = UDim.new(0, p1.Size.Size_150)
@@ -39,7 +44,33 @@ local function v12(p1)
 		content = { iconSize = IconSizeModule.Medium }
 	}
 	local Height2 = SharedVariantsModule.sizes[InputSizeModule.Medium].container.height
-	local MapResult = DashModule.map(ColorNamespaceModule, function(p2)
+	local Map = {
+		[true] = {
+			[XSmall] = Data,
+			[Small] = Data1,
+			[InputSizeModule.Medium] = {
+				container = {
+					size = UDim2.fromOffset(Height2, Height2),
+					padding = UDim.new(0, p1.Size.Size_200)
+				},
+				content = { iconSize = IconSizeModule.Large }
+			}
+		},
+		[false] = {
+			[InputSizeModule.XSmall] = { content = { iconSize = IconSizeModule.XSmall } },
+			[InputSizeModule.Small] = { content = { iconSize = IconSizeModule.Small } },
+			[InputSizeModule.Medium] = { content = { iconSize = IconSizeModule.Large } }
+		}
+	}
+	local OverMedia = ActionAffordanceVariantModule.OverMedia
+	local MapResult = DashModule.map(ColorNamespaceModule, function()
+		-- upvalues: p1 (copy)
+		return {
+			container = { tag = "bg-over-media-0" },
+			content = { style = p1.Color.Content.Emphasis }
+		}
+	end)
+	local MapResult1 = DashModule.map(ColorNamespaceModule, function(p2)
 		-- upvalues: ConstantsModule (upval), p1 (copy)
 		return {
 			container = {
@@ -56,34 +87,11 @@ local function v12(p1)
 			container = { tag = "row align-x-center align-y-center auto-xy clip" }
 		},
 		types = {
-			[ActionAffordanceVariantModule.OverMedia] = DashModule.map(ColorNamespaceModule, function()
-				-- upvalues: p1 (copy)
-				return {
-					container = { tag = "bg-over-media-0" },
-					content = { style = p1.Color.Content.Emphasis }
-				}
-			end),
-			[ActionAffordanceVariantModule.Utility] = MapResult,
-			[ActionAffordanceVariantModule.UtilityCompact] = MapResult
+			[OverMedia] = MapResult,
+			[ActionAffordanceVariantModule.Utility] = MapResult1,
+			[ActionAffordanceVariantModule.UtilityCompact] = MapResult1
 		},
-		sizes = {
-			[true] = {
-				[InputSizeModule.XSmall] = config,
-				[InputSizeModule.Small] = config1,
-				[InputSizeModule.Medium] = {
-					container = {
-						size = UDim2.fromOffset(Height2, Height2),
-						padding = UDim.new(0, p1.Size.Size_200)
-					},
-					content = { iconSize = IconSizeModule.Large }
-				}
-			},
-			[false] = {
-				[InputSizeModule.XSmall] = { content = { iconSize = IconSizeModule.XSmall } },
-				[InputSizeModule.Small] = { content = { iconSize = IconSizeModule.Small } },
-				[InputSizeModule.Medium] = { content = { iconSize = IconSizeModule.Large } }
-			}
-		},
+		sizes = Map,
 		padding = {
 			[true] = { container = { radius = p1.Radius.Medium } },
 			[false] = { container = { radius = p1.Radius.XSmall } }

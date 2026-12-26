@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TModule = require(CorePackages.Packages.t)
@@ -51,9 +54,7 @@ function CreateOutfitPrompt.render(p1)
 	})
 end
 
-return (AvatarEditorPromptsPolicyModule.connect(function(p1, _)
-	return { showCustomOutfitNames = p1.getCustomOutfitNames() }
-end)((RoactRoduxModule.connect(function(p1)
+local v1 = RoactRoduxModule.connect(function(p1)
 	return {
 		humanoidDescription = p1.promptInfo.humanoidDescription,
 		rigType = p1.promptInfo.rigType
@@ -74,4 +75,8 @@ end, function(Callback)
 			return Callback(PerformCreateOutfitModule(""))
 		end
 	}
-end)(CreateOutfitPrompt))))
+end)(CreateOutfitPrompt)
+
+return (AvatarEditorPromptsPolicyModule.connect(function(p1, _)
+	return { showCustomOutfitNames = p1.getCustomOutfitNames() }
+end)(v1))

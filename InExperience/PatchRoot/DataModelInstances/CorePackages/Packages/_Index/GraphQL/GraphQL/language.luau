@@ -1,4 +1,7 @@
-﻿local PrintLocationModule = require(script.printLocation)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local PrintLocationModule = require(script.printLocation)
 local ParserModule = require(script.parser)
 local VisitorModule = require(script.visitor)
 local AstModule = require(script.ast)

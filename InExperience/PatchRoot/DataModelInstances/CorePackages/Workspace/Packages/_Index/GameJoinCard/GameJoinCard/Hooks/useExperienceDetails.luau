@@ -1,9 +1,13 @@
-﻿local Parent = script:FindFirstAncestor("GameJoinCard").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("GameJoinCard").Parent
 local SignalsModule = require(Parent.Signals)
+local SignalsReactModule = require(Parent.SignalsReact)
 local DataHydrationModule = require(Parent.DataHydration)
 local GameGetGameInfoStoreModule = require(Parent.DataHydration.GameGetGameInfoStore)
 local GameGetPlayabilityStoreModule = require(Parent.DataHydration.GameGetPlayabilityStore)
-local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
+local UseSignalStateFunction = SignalsReactModule.useSignalState
 local CreateComputedFunction = SignalsModule.createComputed
 local DataStatus = DataHydrationModule.DataStatus
 local Computed = CreateComputedFunction(function()

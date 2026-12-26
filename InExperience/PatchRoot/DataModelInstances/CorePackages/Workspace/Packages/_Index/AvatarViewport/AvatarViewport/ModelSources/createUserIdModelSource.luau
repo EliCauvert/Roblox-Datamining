@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Players = game:GetService("Players")
 local _ = require(script.Parent.Parent.Types)
 local FinishModelSetupModule = require(script.Parent.finishModelSetup)
 
@@ -16,12 +19,15 @@ return function(p1)
 			return Players:CreateHumanoidModelFromUserIdAsync(Number)
 		end)
 		
-		if not p2.isCancelled() then
-			return if Success and Result then FinishModelSetupModule(Result) else nil
+		if p2.isCancelled() then
+			if Success and Result then
+				Result:Destroy()
+			end
+			return nil
+		elseif Success and Result then
+			return FinishModelSetupModule(Result)
+		else
+			return nil
 		end
-		if Success and Result then
-			Result:Destroy()
-		end
-		return nil
 	end
 end

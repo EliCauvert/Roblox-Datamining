@@ -1,4 +1,7 @@
-﻿local SocialContextToasts = script:FindFirstAncestor("SocialContextToasts")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local SocialContextToasts = script:FindFirstAncestor("SocialContextToasts")
 local Parent = SocialContextToasts.Parent
 local ToastWrapperModule = require(SocialContextToasts.ToastWrapper)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
@@ -18,8 +21,46 @@ return function(p1)
 	if UseSelectorResult.toastType == ToastTypesModule.None then
 		return nil
 	end
-	if UseSelectorResult.toastType ~= ToastTypesModule.YouJoinedFriends then
-		return if UseSelectorResult.toastType == ToastTypesModule.FriendJoinedYou then ReactModule.createElement(ToastWrapperModule, {
+	if UseSelectorResult.toastType == ToastTypesModule.YouJoinedFriends then
+		local ToastStrings = nil
+		local UserList = UseSelectorResult.userList
+		
+		if #UserList == 1 then
+			ToastStrings = {
+				label = {
+					"Feature.SocialContextToast.Message.YouJoinedOneFriend",
+					FRIEND_NAME = UserList[1].name
+				}
+			}
+		elseif #UserList == 2 then
+			ToastStrings = {
+				label = {
+					"Feature.SocialContextToast.Message.YouJoinedTwoFriends",
+					FRIEND_NAME_ONE = UserList[1].name,
+					FRIEND_NAME_TWO = UserList[2].name
+				}
+			}
+		elseif #UserList > 2 then
+			ToastStrings = {
+				label = {
+					"Feature.SocialContextToast.Message.YouJoinedManyFriends",
+					FRIEND_NAME = UserList[1].name,
+					FRIEND_COUNT = #UserList - 1
+				}
+			}
+		end
+		local UserIdList = {}
+		
+		for i, _ in UserList do
+			table.insert(UserIdList, UserList[i].userId)
+		end
+		return ReactModule.createElement(ToastWrapperModule, {
+			toastStrings = ToastStrings,
+			userIdList = UserIdList,
+			analyticsProps = JoinResult
+		})
+	elseif UseSelectorResult.toastType == ToastTypesModule.FriendJoinedYou then
+		return ReactModule.createElement(ToastWrapperModule, {
 			toastStrings = {
 				label = {
 					"Feature.SocialContextToast.Message.FriendJoinedYou",
@@ -28,7 +69,9 @@ return function(p1)
 			},
 			userIdList = { UseSelectorResult.joinerUserId },
 			analyticsProps = JoinResult
-		}) elseif UseSelectorResult.toastType == ToastTypesModule.FriendInNonRootPlace then ReactModule.createElement(ToastWrapperModule, {
+		})
+	elseif UseSelectorResult.toastType == ToastTypesModule.FriendInNonRootPlace then
+		return ReactModule.createElement(ToastWrapperModule, {
 			toastStrings = {
 				label = {
 					"Feature.SocialContextToast.Message.FriendInNonRootPlace",
@@ -37,7 +80,9 @@ return function(p1)
 			},
 			userIdList = { UseSelectorResult.joinerUserId },
 			analyticsProps = JoinResult
-		}) elseif UseSelectorResult.toastType == ToastTypesModule.FollowYourFriend then ReactModule.createElement(ToastWrapperModule, {
+		})
+	elseif UseSelectorResult.toastType == ToastTypesModule.FollowYourFriend then
+		return ReactModule.createElement(ToastWrapperModule, {
 			toastStrings = {
 				button = "Feature.SocialContextToast.Action.JoinFriend",
 				label = {
@@ -50,7 +95,9 @@ return function(p1)
 			onActivated = UseSelectorResult.onActivated,
 			buttonType = ButtonType.PrimaryContextual,
 			analyticsProps = JoinResult
-		}) elseif UseSelectorResult.toastType == ToastTypesModule.InviteBack then ReactModule.createElement(ToastWrapperModule, {
+		})
+	elseif UseSelectorResult.toastType == ToastTypesModule.InviteBack then
+		return ReactModule.createElement(ToastWrapperModule, {
 			areUsersActive = false,
 			toastStrings = {
 				button = "Feature.SocialContextToast.Action.InviteBack",
@@ -62,17 +109,23 @@ return function(p1)
 			userIdList = { UseSelectorResult.joinerUserId },
 			onActivated = UseSelectorResult.onActivated,
 			analyticsProps = JoinResult
-		}) elseif UseSelectorResult.toastType == ToastTypesModule.InviteSuccess then ReactModule.createElement(ToastWrapperModule, {
+		})
+	elseif UseSelectorResult.toastType == ToastTypesModule.InviteSuccess then
+		return ReactModule.createElement(ToastWrapperModule, {
 			toastStrings = {
 				label = "Feature.SocialContextToast.Message.InvitationConfirmation"
 			},
 			analyticsProps = JoinResult
-		}) elseif UseSelectorResult.toastType == ToastTypesModule.InviteFailure then ReactModule.createElement(ToastWrapperModule, {
+		})
+	elseif UseSelectorResult.toastType == ToastTypesModule.InviteFailure then
+		return ReactModule.createElement(ToastWrapperModule, {
 			toastStrings = {
 				label = "Feature.SocialContextToast.Message.InvitationFailure"
 			},
 			analyticsProps = JoinResult
-		}) elseif GetFFlagEnableReferredPlayerJoinRemoteEventFunction() and UseSelectorResult.toastType == ToastTypesModule.InviteeJoinedYou then ReactModule.createElement(ToastWrapperModule, {
+		})
+	elseif GetFFlagEnableReferredPlayerJoinRemoteEventFunction() and UseSelectorResult.toastType == ToastTypesModule.InviteeJoinedYou then
+		return ReactModule.createElement(ToastWrapperModule, {
 			toastStrings = {
 				label = {
 					"Feature.SocialContextToast.Message.InviteeJoinedYou",
@@ -81,43 +134,8 @@ return function(p1)
 			},
 			userIdList = { UseSelectorResult.joinerUserId },
 			analyticsProps = JoinResult
-		}) else nil
+		})
+	else
+		return nil
 	end
-	local ToastStrings = nil
-	local UserList = UseSelectorResult.userList
-	
-	if #UserList == 1 then
-		ToastStrings = {
-			label = {
-				"Feature.SocialContextToast.Message.YouJoinedOneFriend",
-				FRIEND_NAME = UserList[1].name
-			}
-		}
-	elseif #UserList == 2 then
-		ToastStrings = {
-			label = {
-				"Feature.SocialContextToast.Message.YouJoinedTwoFriends",
-				FRIEND_NAME_ONE = UserList[1].name,
-				FRIEND_NAME_TWO = UserList[2].name
-			}
-		}
-	elseif #UserList > 2 then
-		ToastStrings = {
-			label = {
-				"Feature.SocialContextToast.Message.YouJoinedManyFriends",
-				FRIEND_NAME = UserList[1].name,
-				FRIEND_COUNT = #UserList - 1
-			}
-		}
-	end
-	local UserIdList = {}
-	
-	for i, _ in UserList do
-		table.insert(UserIdList, UserList[i].userId)
-	end
-	return ReactModule.createElement(ToastWrapperModule, {
-		toastStrings = ToastStrings,
-		userIdList = UserIdList,
-		analyticsProps = JoinResult
-	})
 end

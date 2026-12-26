@@ -1,4 +1,7 @@
-﻿local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
 local Parent = GameJoinCard.Parent
 local ResponsiveModule = require(Parent.Responsive)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
@@ -20,15 +23,9 @@ local function resolveJoinCardSurface(p1)
 	local UseConsoleGameJoinCard = if FFlagSocialCarouselUseConsolePolicyForCta or FFlagMobileGameJoinCardGamepadSupport then (not FFlagDesktopGameJoinCardGamepadSupport or DeviceType1 ~= DeviceType.Desktop) and p1.useConsoleGameJoinCard else (not FFlagDesktopGameJoinCardGamepadSupport or DeviceType1 ~= DeviceType.Desktop) and IsPreferredInputMatch
 	local IsDeviceTypeMatch: boolean = DeviceType1 == DeviceType.Phone or DeviceType1 == DeviceType.Tablet
 	local IsDeviceTypeMatch1 = FFlagMobileGameJoinCardGamepadSupport and IsDeviceTypeMatch or p1.preferredInput == ResponsiveModule.Input.Touch or FFlagConsoleOpenMobileGameJoinCard and UseConsoleGameJoinCard
-	local DesktopPopover = JoinCardSurfaceModule.DesktopPopover
 	
-	if UseConsoleGameJoinCard and (not FFlagConsoleOpenMobileGameJoinCard or not IsDeviceTypeMatch1) and not FFlagConsoleOpenGameJoinCard then
-		DesktopPopover = JoinCardSurfaceModule.ConsoleMenu
-	elseif IsDeviceTypeMatch1 then
-		DesktopPopover = JoinCardSurfaceModule.MobileSheet
-	end
 	return {
-		surface = DesktopPopover,
+		surface = if UseConsoleGameJoinCard and (not FFlagConsoleOpenMobileGameJoinCard or not IsDeviceTypeMatch1) and not FFlagConsoleOpenGameJoinCard then JoinCardSurfaceModule.ConsoleMenu elseif IsDeviceTypeMatch1 then JoinCardSurfaceModule.MobileSheet else JoinCardSurfaceModule.DesktopPopover,
 		preferredInput = p1.preferredInput,
 		isPhoneOrTablet = IsDeviceTypeMatch,
 		isDirectionalInput = IsPreferredInputMatch,

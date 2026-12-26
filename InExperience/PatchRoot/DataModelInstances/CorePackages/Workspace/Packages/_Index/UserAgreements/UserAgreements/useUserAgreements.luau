@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("UserAgreements").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local Parent = script:FindFirstAncestor("UserAgreements").Parent
 local ReactModule = require(Parent.React)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -29,9 +32,9 @@ local function showOverlay(Callback: (any) -> (), VNGUserAgreementsPopup, Agreem
 	}, { DisableBackButtonClose = true }))
 end
 
-local function _(List): boolean
-	for _, value in List do
-		if value.action == "ConvertToVngUser" then
+local function shouldShowVngOverlay(List): boolean
+	for _, Value in List do
+		if Value.action == "ConvertToVngUser" then
 			return true
 		end
 	end
@@ -46,24 +49,28 @@ local function useFetchAndHandle()
 	local UseAppPolicyResult = if GetFFlagUseUpdatedVNGAgreementsWorkflowFunction() then UseAppPolicyFunction(function(p1)
 		return p1.getVNGFormRequired()
 	end) else nil
-	local Callback = if GetFFlagUseUpdatedVNGAgreementsWorkflowFunction() and UseAppPolicyResult then function()
-		-- upvalues: UseDispatchResult (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval)
-		UseDispatchResult(SetCentralOverlayFunction(CentralOverlayType.VngContactInfoFormWebviewPopup, {}, { DisableBackButtonClose = true }))
-	end else function() end
 	
+	local function AgreementAccepted() end
+	
+	if GetFFlagUseUpdatedVNGAgreementsWorkflowFunction() and UseAppPolicyResult then
+		AgreementAccepted = function()
+			-- upvalues: UseDispatchResult (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval)
+			UseDispatchResult(SetCentralOverlayFunction(CentralOverlayType.VngContactInfoFormWebviewPopup, {}, { DisableBackButtonClose = true }))
+		end
+	end
 	return ReactModule.useCallback(function()
-		-- upvalues: UseRoactServiceResult (copy), UseRoactServiceResult1 (copy), UseDispatchResult (copy), GetFFlagUseUpdatedVNGAgreementsWorkflowFunction (upval), UseAppPolicyResult (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), FetchUpdatedUserAgreementsModule (upval), Callback (ref), showOverlay (upval)
+		-- upvalues: UseRoactServiceResult (copy), UseRoactServiceResult1 (copy), UseDispatchResult (copy), GetFFlagUseUpdatedVNGAgreementsWorkflowFunction (upval), UseAppPolicyResult (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), FetchUpdatedUserAgreementsModule (upval), AgreementAccepted (ref), showOverlay (upval)
 		if not UseRoactServiceResult or not UseRoactServiceResult1 or not UseDispatchResult then return end
 		if GetFFlagUseUpdatedVNGAgreementsWorkflowFunction() and UseAppPolicyResult then
 			UseDispatchResult(SetCentralOverlayFunction(CentralOverlayType.VngComplianceLoadingPopup, {}, { DisableBackButtonClose = true }))
 		end
 		FetchUpdatedUserAgreementsModule(UseRoactServiceResult, UseRoactServiceResult1):andThen(function(Result)
-			-- upvalues: GetFFlagUseUpdatedVNGAgreementsWorkflowFunction (upval), Callback (upval), showOverlay (upval), UseDispatchResult (upval), CentralOverlayType (upval), SetCentralOverlayFunction (upval)
+			-- upvalues: GetFFlagUseUpdatedVNGAgreementsWorkflowFunction (upval), AgreementAccepted (upval), showOverlay (upval), UseDispatchResult (upval), CentralOverlayType (upval), SetCentralOverlayFunction (upval)
 			if Result and #Result ~= 0 then
 				local Flag = false
 				
-				for _, value in Result do
-					if value.action == "ConvertToVngUser" then
+				for _, Value in Result do
+					if Value.action == "ConvertToVngUser" then
 						Flag = true
 						break
 					end
@@ -74,24 +81,20 @@ local function useFetchAndHandle()
 					return
 				end
 				if GetFFlagUseUpdatedVNGAgreementsWorkflowFunction() then
-					showOverlay(UseDispatchResult, CentralOverlayType.VNGUserAgreementsPopup, Result, Callback)
-					
-					return
+					showOverlay(UseDispatchResult, CentralOverlayType.VNGUserAgreementsPopup, Result, AgreementAccepted)
 				else
 					showOverlay(UseDispatchResult, CentralOverlayType.VNGUserAgreementsPopup, Result, function(_)
 						-- upvalues: UseDispatchResult (upval), SetCentralOverlayFunction (upval), CentralOverlayType (upval)
 						UseDispatchResult(SetCentralOverlayFunction(CentralOverlayType.VngContactInfoFormWebviewPopup, {}))
 					end)
-					
-					return
 				end
 			elseif GetFFlagUseUpdatedVNGAgreementsWorkflowFunction() then
-				Callback()
+				AgreementAccepted()
 			end
 		end, function(_)
-			-- upvalues: GetFFlagUseUpdatedVNGAgreementsWorkflowFunction (upval), Callback (upval)
+			-- upvalues: GetFFlagUseUpdatedVNGAgreementsWorkflowFunction (upval), AgreementAccepted (upval)
 			if GetFFlagUseUpdatedVNGAgreementsWorkflowFunction() then
-				Callback()
+				AgreementAccepted()
 			end
 		end)
 	end, {

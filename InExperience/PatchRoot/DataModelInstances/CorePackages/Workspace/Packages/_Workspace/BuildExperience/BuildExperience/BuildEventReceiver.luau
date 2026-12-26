@@ -1,8 +1,12 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local HttpService = game:GetService("HttpService")
 local MessageBusService = game:GetService("MessageBusService")
 local NotificationService = game:GetService("NotificationService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
+local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local ReactModule = require(Parent.React)
 local RealtimeDeliveryModule = require(Parent.RealtimeDelivery)
 local ToastNotificationModule = require(Parent.ToastNotification)
@@ -15,16 +19,17 @@ local OpenDeepLinkModule = require(Parent.BuildExperiencePlaytestLaunch.openDeep
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local FFlagBuildExperienceHomeTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceHomeTelemetry)
 local FFlagBuildAdUpsell = require(Parent.SharedFlags).FFlagBuildAdUpsell
+local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
 local FFlagConnectionRelaunchBuildPlaytest = require(Parent.SharedFlags).FFlagConnectionRelaunchBuildPlaytest
-local PlaytestRejoinModule = if require(Parent.SharedFlags).FFlagBuildExperienceLibrary or FFlagConnectionRelaunchBuildPlaytest then require(Parent.BuildExperiencePlaytestLaunch.PlaytestRejoin) else nil
+local PlaytestRejoinModule = if FFlagBuildExperienceLibrary or FFlagConnectionRelaunchBuildPlaytest then require(Parent.BuildExperiencePlaytestLaunch.PlaytestRejoin) else nil
 local FFlagBuildExperienceLibraryAppTheme = require(Parent.SharedFlags).FFlagBuildExperienceLibraryAppTheme
 local UseReportAppThemeToBuildLaunchModule = if FFlagBuildExperienceLibraryAppTheme then require(BuildExperience.utils.useReportAppThemeToBuildLaunch) else nil
-local ResumeNotification = require(Parent.DataHydration.CreatorAgentChat).ResumeNotification
+local ResumeNotification = CreatorAgentChatModule.ResumeNotification
 local LifecycleEvents = ToastNotificationModule.LifecycleEvents
 local Default = ToastNotificationsProtocolModule.ToastNotificationProtocol.default
 local ToastNotificationProtocolConstants = ToastNotificationsProtocolModule.ToastNotificationProtocolConstants
 
-local function _(Connection)
+local function disconnect(Connection)
 	if Connection == nil then return end
 	if typeof(Connection.Disconnect) == "function" then
 		Connection:Disconnect()
@@ -69,9 +74,9 @@ local function decodeActionParams(p1)
 	end
 end
 
-local _ = function(p1)
+local function publishToast(ClassifyRtnDetailResult) --[[ Line: 93 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: MessageBusService (copy), ToastNotificationProtocolConstants (copy), ResumeNotification (copy)
-	MessageBusService:Publish(ToastNotificationProtocolConstants.MESSAGE_DISPLAY_TOAST_NOTIF, ResumeNotification.buildToastNotification(p1))
+	MessageBusService:Publish(ToastNotificationProtocolConstants.MESSAGE_DISPLAY_TOAST_NOTIF, ResumeNotification.buildToastNotification(ClassifyRtnDetailResult))
 end
 
 local function sendResumeNotificationClick(p1, p2, Destination, PlaceId)
@@ -115,7 +120,7 @@ local function routeToBuildChat(p1, IsIsInExperience, IsIsBuildModeActive)
 end
 
 return function(p1)
-	-- upvalues: GetCreatorAgentResumeStoreModule (copy), ReactModule (copy), RealtimeDeliveryModule (copy), NotificationService (copy), FFlagBuildExperienceLibraryAppTheme (copy), UseReportAppThemeToBuildLaunchModule (copy), PlaytestRejoinModule (copy), FFlagBuildAdUpsell (copy), AdsCampaignNotificationModule (copy), LifecycleEvents (copy), OpenDeepLinkModule (copy), Default (copy), ResumeNotification (copy), MessageBusService (copy), ToastNotificationProtocolConstants (copy), decodeActionParams (copy), routeToBuildChat (copy)
+	-- upvalues: GetCreatorAgentResumeStoreModule (copy), ReactModule (copy), RealtimeDeliveryModule (copy), NotificationService (copy), FFlagBuildExperienceLibraryAppTheme (copy), UseReportAppThemeToBuildLaunchModule (copy), PlaytestRejoinModule (copy), FFlagBuildAdUpsell (copy), AdsCampaignNotificationModule (copy), LifecycleEvents (copy), OpenDeepLinkModule (copy), Default (copy), ResumeNotification (copy), MessageBusService (copy), ToastNotificationProtocolConstants (copy), decodeActionParams (copy), routeToBuildChat (copy), publishToast (copy)
 	local CreatorAgentResumeStoreModule = GetCreatorAgentResumeStoreModule()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), RealtimeDeliveryModule (upval), NotificationService (upval)
@@ -145,16 +150,14 @@ return function(p1)
 		end, { IsIsInExperience })
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: UseMemoResult (copy), ResumeNotification (upval), CreatorAgentResumeStoreModule (copy), MessageBusService (upval), ToastNotificationProtocolConstants (upval)
+		-- upvalues: UseMemoResult (copy), ResumeNotification (upval), CreatorAgentResumeStoreModule (copy), MessageBusService (upval), ToastNotificationProtocolConstants (upval), publishToast (upval)
 		local ObserveEventResult = UseMemoResult:observeEvent(ResumeNotification.CapRtnNamespace, function(p2)
-			-- upvalues: ResumeNotification (upval), CreatorAgentResumeStoreModule (upval), MessageBusService (upval), ToastNotificationProtocolConstants (upval)
+			-- upvalues: ResumeNotification (upval), CreatorAgentResumeStoreModule (upval), MessageBusService (upval), ToastNotificationProtocolConstants (upval), publishToast (upval)
 			local ClassifyRtnDetailResult = ResumeNotification.classifyRtnDetail(p2)
 			
 			if ClassifyRtnDetailResult == nil then return end
 			if not ResumeNotification.targetMatchesNotification(CreatorAgentResumeStoreModule.getActiveTarget(false), ClassifyRtnDetailResult) then
-				MessageBusService:Publish(ToastNotificationProtocolConstants.MESSAGE_DISPLAY_TOAST_NOTIF, ResumeNotification.buildToastNotification(ClassifyRtnDetailResult))
-				
-				return
+				publishToast(ClassifyRtnDetailResult)
 			end
 		end)
 		
@@ -181,8 +184,6 @@ return function(p1)
 			if DecodeActionParamsResult ~= nil then
 				Default:dismissNotification(p2.notificationData.id)
 				routeToBuildChat(DecodeActionParamsResult, IsIsInExperience, IsIsBuildModeActive)
-				
-				return
 			end
 		end)
 		

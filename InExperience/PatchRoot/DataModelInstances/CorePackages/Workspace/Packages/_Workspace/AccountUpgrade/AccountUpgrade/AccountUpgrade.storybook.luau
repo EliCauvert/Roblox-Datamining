@@ -1,4 +1,7 @@
-﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -18,17 +21,17 @@ local function validationEndpoint(p1)
 	return PromiseModule.resolve(MockHttpResponse.new(p1, { code = 0 }, 0, StatusCodes.OK))
 end
 
-local config = {
+local Config = {
 	Default = { themeName = "Dark", fontName = "Gotham" },
 	Dark = { themeName = "Dark", fontName = "Gotham" },
 	Light = { themeName = "Light", fontName = "Gotham" }
 }
-local config1 = {
+local Data = {
 	Default = ColorMode.Dark,
 	Dark = ColorMode.Dark,
 	Light = ColorMode.Light
 }
-local config2 = {
+local Config1 = {
 	Default = "Desktop",
 	Desktop = "Desktop",
 	Phone = "Phone",
@@ -41,23 +44,23 @@ return {
 	roact = ReactModule,
 	reactRoblox = ReactRobloxModule,
 	mapStory = function(p1)
-		-- upvalues: config (copy), config2 (copy), config1 (copy), MockServicesFunction (copy), ReactModule (copy), FoundationProvider (copy), Device (copy), RoactNetworking (copy), validationEndpoint (copy)
+		-- upvalues: Config (copy), Config1 (copy), Data (copy), MockServicesFunction (copy), ReactModule (copy), FoundationProvider (copy), Device (copy), RoactNetworking (copy), validationEndpoint (copy)
 		return function(p2)
-			-- upvalues: config (upval), config2 (upval), config1 (upval), MockServicesFunction (upval), ReactModule (upval), FoundationProvider (upval), Device (upval), p1 (copy), RoactNetworking (upval), validationEndpoint (upval)
-			local Entry = p2 and config[p2.theme] or config.Default
+			-- upvalues: Config (upval), Config1 (upval), Data (upval), MockServicesFunction (upval), ReactModule (upval), FoundationProvider (upval), Device (upval), p1 (copy), RoactNetworking (upval), validationEndpoint (upval)
+			local Setting = p2 and Config[p2.theme] or Config.Default
 			
 			return MockServicesFunction({
 				FoundationProvider = ReactModule.createElement(FoundationProvider, {
-					colorMode = p2 and config1[p2.theme] or config1.Default,
+					colorMode = p2 and Data[p2.theme] or Data.Default,
 					device = p2 and Device[p2.platform] or Device.Desktop,
 					overlayGui = p2 and p2.focus
 				}, { Story = ReactModule.createElement(p1, p2) })
 			}, {
 				includeStoreProvider = true,
 				appStyle = {
-					themeName = Entry.themeName,
-					fontName = Entry.fontName,
-					deviceType = p2 and config2[p2.platform] or "Desktop"
+					themeName = Setting.themeName,
+					fontName = Setting.fontName,
+					deviceType = p2 and Config1[p2.platform] or "Desktop"
 				},
 				extraServices = { [RoactNetworking] = validationEndpoint }
 			})

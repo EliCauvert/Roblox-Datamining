@@ -1,12 +1,16 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local View = FoundationModule.View
 local ShopItemTileModule = require(InExperienceShop.Components.ShopItemTile)
+local ComputeShopRowTileWidthsModule = require(InExperienceShop.Components.computeShopRowTileWidths)
 local _ = require(InExperienceShop.Types)
-local ComputeShopRowTileWidthsFunction = require(InExperienceShop.Components.computeShopRowTileWidths).computeShopRowTileWidths
+local ComputeShopRowTileWidthsFunction = ComputeShopRowTileWidthsModule.computeShopRowTileWidths
 
 local function defaultRenderTile(p1, GridPositionColumn, _, UseMemoResult, OnItemActivated, CategoryId, ShopPageType)
 	-- upvalues: ReactModule (copy), ShopItemTileModule (copy)
@@ -31,8 +35,8 @@ local function buildTileLayoutContext(Items, ColumnCount, RowWidth, Gap, GridPos
 	-- upvalues: ComputeShopRowTileWidthsFunction (copy)
 	local Flag = false
 	
-	for i, item in Items do
-		if Callback(item, i) then
+	for i, Item in Items do
+		if Callback(Item, i) then
 			Flag = true
 			break
 		end
@@ -49,12 +53,12 @@ local function buildTileLayoutContext(Items, ColumnCount, RowWidth, Gap, GridPos
 	}
 end
 
-local function _(p1): string
+local function makeChildKey(p1): string --[[ Line: 102 | Recovered 1 call inlined by the compiler ]]
 	return "Item:" .. tostring(p1.itemType) .. ":" .. p1.id
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), buildTileLayoutContext (copy), defaultRenderTile (copy), View (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), buildTileLayoutContext (copy), defaultRenderTile (copy), View (copy), makeChildKey (copy)
 	local Medium = UseTokensFunction().Gap.Medium
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseResult = ReactModule.useCallback(function(Frame)
@@ -63,8 +67,6 @@ return ReactModule.memo(function(Frame)
 		
 		if X ~= 0 then
 			UseStateResult2(X)
-			
-			return
 		end
 	end, {})
 	local IsFeaturedDoubleWidthRobux = Frame.isFeaturedDoubleWidthRobux or function(_, _): boolean
@@ -80,18 +82,18 @@ return ReactModule.memo(function(Frame)
 	local IsUseStateResultAbove: boolean = Frame.renderTile ~= nil and UseStateResult > 0
 	local Elements = {}
 	
-	for i, item in Frame.items do
-		local Text = "Item:" .. tostring(item.itemType) .. ":" .. item.id
+	for i, Item in Frame.items do
+		local ChildKey: string = makeChildKey(Item)
 		
 		if Frame.renderTile then
-			Elements[Text] = Frame.renderTile(item, i, UseMemoResult)
+			Elements[ChildKey] = Frame.renderTile(Item, i, UseMemoResult)
 		else
-			Elements[Text] = defaultRenderTile(item, i, Frame.columnCount, UseMemoResult, Frame.onItemActivated, Frame.sectionId, Frame.shopPageType)
+			Elements[ChildKey] = defaultRenderTile(Item, i, Frame.columnCount, UseMemoResult, Frame.onItemActivated, Frame.sectionId, Frame.shopPageType)
 		end
 	end
 	if not IsUseStateResultAbove then
-		for i1 = #Frame.items + 1, Frame.columnCount do
-			Elements["Filler" .. i1] = ReactModule.createElement(View, { tag = "size-full-0", LayoutOrder = i1 })
+		for i = #Frame.items + 1, Frame.columnCount do
+			Elements["Filler" .. i] = ReactModule.createElement(View, { tag = "size-full-0", LayoutOrder = i })
 		end
 	end
 	return ReactModule.createElement(View, {

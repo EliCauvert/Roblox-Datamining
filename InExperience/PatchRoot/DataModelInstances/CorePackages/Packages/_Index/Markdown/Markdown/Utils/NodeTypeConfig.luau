@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Utils").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("Utils").Parent
 local Parent1 = Parent.Parent
 local NodeTypeModule = require(Parent.Enums.NodeType)
 local DashModule = require(Parent1.Dash)

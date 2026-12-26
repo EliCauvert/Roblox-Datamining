@@ -1,26 +1,29 @@
-﻿local ThumbnailModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Module = {
 	new = function()
 		return {}
 	end
 }
 
-function ThumbnailModule.fromThumbnailData(p1, Size)
-	-- upvalues: ThumbnailModule (copy)
-	local NewThumbnail = ThumbnailModule.new()
-	NewThumbnail.universeId = tostring(p1.targetId)
-	NewThumbnail.state = p1.state
-	NewThumbnail.url = p1.imageUrl
-	NewThumbnail.size = Size
+function Module.fromThumbnailData(p1, Size)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
+	NewModule.universeId = tostring(p1.targetId)
+	NewModule.state = p1.state
+	NewModule.url = p1.imageUrl
+	NewModule.size = Size
 	
-	return NewThumbnail
+	return NewModule
 end
 
-function ThumbnailModule.isCompleteThumbnailData(p1): boolean
+function Module.isCompleteThumbnailData(p1): boolean
 	return type(p1) == "table" and (type(p1.targetId) == "number" and type(p1.state) == "string") and (type(p1.imageUrl) == "string" or p1.imageUrl == nil)
 end
 
-function ThumbnailModule.checkStateIsFinal(p1): boolean
+function Module.checkStateIsFinal(p1): boolean
 	return p1 ~= "Pending"
 end
 
-return ThumbnailModule
+return Module

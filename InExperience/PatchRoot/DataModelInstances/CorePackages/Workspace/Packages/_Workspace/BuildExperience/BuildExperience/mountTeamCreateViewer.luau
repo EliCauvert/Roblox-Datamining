@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local RunService = game:GetService("RunService")
 local StarterGui = game:GetService("StarterGui")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
@@ -24,7 +27,8 @@ return function(p1, p2)
 	Flag1 = true
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.All, false)
 	local WorldTouchInputModule = if FFlagBuildExperienceWorldJoystick then CreateWorldTouchInputModule() else nil
-	RunService.RenderStepped:Connect((if WorldTouchInputModule == nil then CreateTeamCreateFreeCameraModule(workspace.CurrentCamera, p2, GetLibraryStoreModule()) else CreateTeamCreateFreeCameraModule(workspace.CurrentCamera, p2, GetLibraryStoreModule(), nil, nil, WorldTouchInputModule)).step)
+	local TeamCreateFreeCameraModule = if WorldTouchInputModule == nil then CreateTeamCreateFreeCameraModule(workspace.CurrentCamera, p2, GetLibraryStoreModule()) else CreateTeamCreateFreeCameraModule(workspace.CurrentCamera, p2, GetLibraryStoreModule(), nil, nil, WorldTouchInputModule)
+	RunService.RenderStepped:Connect(TeamCreateFreeCameraModule.step)
 	MountChatSheetModule()
 	
 	if WorldTouchInputModule ~= nil then

@@ -1,4 +1,7 @@
-﻿local FriendsCallingService = game:GetService("FriendsCallingService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local FriendsCallingService = game:GetService("FriendsCallingService")
 local EphemeralSessionCoordinator = script:FindFirstAncestor("EphemeralSessionCoordinator")
 local Parent = EphemeralSessionCoordinator.Parent
 local ReactModule = require(Parent.React)
@@ -14,7 +17,7 @@ local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalCont
 local LoggerModule = require(EphemeralSessionCoordinator.Logger)
 local NetworkingSquads = HttpModule.NetworkingSquads
 local NetworkStatus = HttpModule.RoduxNetworking.Enum.NetworkStatus
-local config = { Call = "Call", Squad = "Squad", None = "None" }
+local Config = { Call = "Call", Squad = "Squad", None = "None" }
 
 local function selectIsSquadPaused(p1)
 	local Squad = p1.Squad and p1.Squad.Squad
@@ -27,7 +30,7 @@ local function selectIsJoiningSquad(p1): boolean
 	return p1.Squad ~= nil and (NetworkingSquads.JoinSquad.getStatus(p1, {}) == NetworkStatus.Fetching or (NetworkingSquads.CreateOrJoinSquad.getStatus(p1, {}) == NetworkStatus.Fetching or NetworkingSquads.ActOnPartyNudge.getStatus(p1, {}) == NetworkStatus.Fetching))
 end
 
-local function _(CallId)
+local function endCall(CallId) --[[ Line: 69 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FriendsCallingService (copy), LoggerModule (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: FriendsCallingService (upval), CallId (copy)
@@ -50,7 +53,7 @@ local function isCallLive(CallId): boolean
 	return false
 end
 
-local _ = function(Current, CallId, SquadId, p1): string
+local function pickWinner(Current, CallId, SquadId, p1): string
 	if Current == nil then
 		return "Call"
 	else
@@ -61,7 +64,7 @@ local _ = function(Current, CallId, SquadId, p1): string
 end
 
 local function resolveConflict(Current, CallId, SquadId, Current1)
-	-- upvalues: config (copy), LoggerModule (copy), FriendsCallingService (copy), isCallLive (copy)
+	-- upvalues: Config (copy), LoggerModule (copy), FriendsCallingService (copy), isCallLive (copy), endCall (copy)
 	if CallId == nil or SquadId == nil then
 		return "None", false
 	end
@@ -70,22 +73,14 @@ local function resolveConflict(Current, CallId, SquadId, Current1)
 	end
 	local Call = nil
 	if Current == nil then
-		Call = config.Call
+		Call = Config.Call
 	else
-		local IsNotSquadIdMatch = if Current.callId == CallId then SquadId ~= Current1 or Current.isJoiningSquad else Current.winner == config.Squad and Current.squadId == SquadId
-		Call = if IsNotSquadIdMatch then config.Squad else config.Call
+		local IsNotSquadIdMatch = if Current.callId == CallId then SquadId ~= Current1 or Current.isJoiningSquad else Current.winner == Config.Squad and Current.squadId == SquadId
+		Call = if IsNotSquadIdMatch then Config.Squad else Config.Call
 	end
 	if Call == "Squad" then
 		LoggerModule:info("Squad {} is newer than call {}, ending the call", SquadId, CallId)
-		local Success, Result = pcall(function()
-			-- upvalues: FriendsCallingService (upval), CallId (copy)
-			FriendsCallingService:EndCall(CallId, "LuaEndAction")
-		end)
-		
-		if not Success then
-			LoggerModule:warning("FriendsCallingService:EndCall failed for {}: {}", CallId, (tostring(Result)))
-		end
-		if not Success then
+		if not endCall(CallId) then
 			Call = if isCallLive(CallId) then "Call" else "None"
 		end
 	end

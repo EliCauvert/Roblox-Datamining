@@ -1,24 +1,26 @@
-﻿local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
 local ExpChatPresetChatEmojiEffectExperimentLayer = game:DefineFastString("ExpChatPresetChatEmojiEffectExperimentLayer", "UniverseChat.PresetChat.Emojis.Experiment1")
 local ExpChatPresetChatEmojiEffectChatWindowEnlargeVariable = game:DefineFastString("ExpChatPresetChatEmojiEffectChatWindowEnlargeVariable", "hasChatWindowEnlargeEffect")
 local ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable = game:DefineFastString("ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable", "hasBorderlessBubbleChatEffect")
 local ExpChatPresetChatEmojiEffectExperimentEnabled = game:DefineFastFlag("ExpChatPresetChatEmojiEffectExperimentEnabled", false)
 local Flag = false
 
-local function _(p1)
+local function getAssignment(ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable) --[[ Line: 21 | Recovered 5 calls inlined by the compiler ]]
 	-- upvalues: ExperimentCacheManager (copy), ExpChatPresetChatEmojiEffectExperimentLayer (copy)
 	local LayerVariables = ExperimentCacheManager.default:getLayerVariables(ExpChatPresetChatEmojiEffectExperimentLayer)
 	
-	return if LayerVariables and LayerVariables[p1] ~= nil then LayerVariables[p1] else nil
+	return if LayerVariables and LayerVariables[ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable] ~= nil then LayerVariables[ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable] else nil
 end
 
-local _ = function(p1): boolean
-	-- upvalues: ExpChatPresetChatEmojiEffectExperimentEnabled (copy), ExperimentCacheManager (copy), ExpChatPresetChatEmojiEffectExperimentLayer (copy)
+local function getIsTreatment(p1): boolean
+	-- upvalues: ExpChatPresetChatEmojiEffectExperimentEnabled (copy), ExperimentCacheManager (copy), ExpChatPresetChatEmojiEffectExperimentLayer (copy), getAssignment (copy)
 	if ExpChatPresetChatEmojiEffectExperimentEnabled then
-		local LayerVariables = ExperimentCacheManager.default:getLayerVariables(ExpChatPresetChatEmojiEffectExperimentLayer)
-		local LayerVariable = if LayerVariables and LayerVariables[p1] ~= nil then LayerVariables[p1] else nil
+		local Assignment = getAssignment(p1)
 		
-		return LayerVariable == true or LayerVariable == 1
+		return Assignment == true or Assignment == 1
 	else
 		return false
 	end
@@ -26,36 +28,30 @@ end
 
 return {
 	getHasChatWindowEnlargeEffect = function(): boolean
-		-- upvalues: ExpChatPresetChatEmojiEffectChatWindowEnlargeVariable (copy), ExpChatPresetChatEmojiEffectExperimentEnabled (copy), ExperimentCacheManager (copy), ExpChatPresetChatEmojiEffectExperimentLayer (copy)
+		-- upvalues: ExpChatPresetChatEmojiEffectChatWindowEnlargeVariable (copy), ExpChatPresetChatEmojiEffectExperimentEnabled (copy), ExperimentCacheManager (copy), ExpChatPresetChatEmojiEffectExperimentLayer (copy), getAssignment (copy)
 		if ExpChatPresetChatEmojiEffectExperimentEnabled then
-			local LayerVariables = ExperimentCacheManager.default:getLayerVariables(ExpChatPresetChatEmojiEffectExperimentLayer)
-			local LayerVariable = if LayerVariables and LayerVariables[ExpChatPresetChatEmojiEffectChatWindowEnlargeVariable] ~= nil then LayerVariables[ExpChatPresetChatEmojiEffectChatWindowEnlargeVariable] else nil
+			local Assignment = getAssignment(ExpChatPresetChatEmojiEffectChatWindowEnlargeVariable)
 			
-			return LayerVariable == true or LayerVariable == 1
+			return Assignment == true or Assignment == 1
 		else
 			return false
 		end
 	end,
 	getHasBorderlessBubbleChatEffect = function(): boolean
-		-- upvalues: ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable (copy), ExpChatPresetChatEmojiEffectExperimentEnabled (copy), ExperimentCacheManager (copy), ExpChatPresetChatEmojiEffectExperimentLayer (copy)
+		-- upvalues: ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable (copy), ExpChatPresetChatEmojiEffectExperimentEnabled (copy), ExperimentCacheManager (copy), ExpChatPresetChatEmojiEffectExperimentLayer (copy), getAssignment (copy)
 		if ExpChatPresetChatEmojiEffectExperimentEnabled then
-			local LayerVariables = ExperimentCacheManager.default:getLayerVariables(ExpChatPresetChatEmojiEffectExperimentLayer)
-			local LayerVariable = if LayerVariables and LayerVariables[ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable] ~= nil then LayerVariables[ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable] else nil
+			local Assignment = getAssignment(ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable)
 			
-			return LayerVariable == true or LayerVariable == 1
+			return Assignment == true or Assignment == 1
 		else
 			return false
 		end
 	end,
 	logExposure = function()
-		-- upvalues: ExpChatPresetChatEmojiEffectExperimentEnabled (copy), Flag (ref), ExpChatPresetChatEmojiEffectChatWindowEnlargeVariable (copy), ExperimentCacheManager (copy), ExpChatPresetChatEmojiEffectExperimentLayer (copy), ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable (copy)
+		-- upvalues: ExpChatPresetChatEmojiEffectExperimentEnabled (copy), Flag (ref), ExpChatPresetChatEmojiEffectChatWindowEnlargeVariable (copy), ExperimentCacheManager (copy), ExpChatPresetChatEmojiEffectExperimentLayer (copy), ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable (copy), getAssignment (copy)
 		if not ExpChatPresetChatEmojiEffectExperimentEnabled or Flag then return end
-		local LayerVariables = ExperimentCacheManager.default:getLayerVariables(ExpChatPresetChatEmojiEffectExperimentLayer)
-		
-		if (if LayerVariables and LayerVariables[ExpChatPresetChatEmojiEffectChatWindowEnlargeVariable] ~= nil then LayerVariables[ExpChatPresetChatEmojiEffectChatWindowEnlargeVariable] else nil) == nil then
-			local LayerVariables1 = ExperimentCacheManager.default:getLayerVariables(ExpChatPresetChatEmojiEffectExperimentLayer)
-			
-			if (if LayerVariables1 and LayerVariables1[ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable] ~= nil then LayerVariables1[ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable] else nil) == nil then return end
+		if getAssignment(ExpChatPresetChatEmojiEffectChatWindowEnlargeVariable) == nil then
+			if getAssignment(ExpChatPresetChatEmojiEffectBorderlessBubbleChatVariable) == nil then return end
 		end
 		Flag = true
 		pcall(function()

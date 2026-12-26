@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("TrustedFriendCandidates").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("TrustedFriendCandidates").Parent
 local ProfileInsightsModule = require(Parent.ProfileInsights)
 local SocialCommonModule = require(Parent.SocialCommon)
 local GetMutualFriendsTextFunction = SocialCommonModule.Utils.getMutualFriendsText

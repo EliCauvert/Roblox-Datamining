@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ExpChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("ExpChat").Parent
 local Signal = require(Parent.AppCommonLib).Signal
 local NewResult = require(Parent.ExpChatShared).Logger:new("ExpChat/" .. script.Name)
 

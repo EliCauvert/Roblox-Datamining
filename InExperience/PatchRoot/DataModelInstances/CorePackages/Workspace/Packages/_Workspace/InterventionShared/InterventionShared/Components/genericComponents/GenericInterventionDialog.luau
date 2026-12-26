@@ -1,4 +1,7 @@
-﻿local InterventionShared = script:FindFirstAncestor("InterventionShared")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.5ms ]]
+
+local InterventionShared = script:FindFirstAncestor("InterventionShared")
 local Parent = InterventionShared.Parent
 local VRService = game:GetService("VRService")
 local ReactModule = require(Parent.React)
@@ -44,32 +47,32 @@ local FFlagInterventionDialogBlockExperienceInputModule = require(InterventionSh
 local FFlagUFRSupportDisclaimerVariantModule = require(InterventionShared.Flags.FFlagUFRSupportDisclaimerVariant)
 local IconsActionsAccept = Images["icons/actions/accept"]
 
-local function _(p1)
-	return if p1 == "" then nil else p1
+local function getNonEmptyString(DsaMessage) --[[ Line: 92 | Recovered 7 calls inlined by the compiler ]]
+	return if DsaMessage == "" then nil else DsaMessage
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseRefFunction (copy), UseInterventionPlacementModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UrlBuilder (copy), UseWebViewModule (copy), LinkingProtocol (copy), UseInterventionFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagInterventionDialogBlockExperienceInputModule (copy), UseSinkCoreShortcutsModule (copy), UseEffectFunction (copy), InterventionAnalyticsModule (copy), UseCallbackFunction (copy), PostDismissInterventionModule (copy), NotificationModalsManagerModule (copy), IconsActionsAccept (copy), VRService (copy), ReactModule (copy), Text (copy), View (copy), Divider (copy), EvidenceFieldModule (copy), Badge (copy), BadgeVariant (copy), IconName (copy), IconPosition (copy), IconVariant (copy), CryoModule (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy), Dialog (copy), DialogSize (copy), InterventionDialogLoadingSkeletonModule (copy), InterventionDialogFooterModule (copy), FFlagUFRSupportDisclaimerVariantModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseRefFunction (copy), UseInterventionPlacementModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UrlBuilder (copy), UseWebViewModule (copy), LinkingProtocol (copy), UseInterventionFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagInterventionDialogBlockExperienceInputModule (copy), UseSinkCoreShortcutsModule (copy), UseEffectFunction (copy), InterventionAnalyticsModule (copy), UseCallbackFunction (copy), PostDismissInterventionModule (copy), NotificationModalsManagerModule (copy), IconsActionsAccept (copy), VRService (copy), ReactModule (copy), Text (copy), View (copy), Divider (copy), EvidenceFieldModule (copy), Badge (copy), BadgeVariant (copy), IconName (copy), IconPosition (copy), IconVariant (copy), CryoModule (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy), Dialog (copy), DialogSize (copy), InterventionDialogLoadingSkeletonModule (copy), InterventionDialogFooterModule (copy), FFlagUFRSupportDisclaimerVariantModule (copy), getNonEmptyString (copy)
 	local UseTokensResult = UseTokensFunction()
 	local InterventionId = p1.interventionId
-	local InterventionId1 = if InterventionId == "" then nil else InterventionId
+	local NonEmptyString = getNonEmptyString(InterventionId)
 	local DsaMessage = p1.dsaMessage
-	local DsaMessage1 = if DsaMessage == "" then nil else DsaMessage
+	local NonEmptyString1 = getNonEmptyString(DsaMessage)
 	local Evidence = p1.evidence
-	local Evidence1 = if Evidence == "" then nil else Evidence
+	local NonEmptyString2 = getNonEmptyString(Evidence)
 	local FormattedEndDate = p1.formattedEndDate
-	local FormattedEndDate1 = if FormattedEndDate == "" then nil else FormattedEndDate
+	local NonEmptyString3 = getNonEmptyString(FormattedEndDate)
 	local UserNote = p1.userNote
-	local UserNote1 = if UserNote == "" then nil else UserNote
+	local NonEmptyString4 = getNonEmptyString(UserNote)
 	local ViolationReason = p1.violationReason
-	local ViolationReason1 = if ViolationReason == "" then nil else ViolationReason
+	local NonEmptyString5 = getNonEmptyString(ViolationReason)
 	local ViolationUid = p1.violationUid
-	local ViolationUid1 = if ViolationUid == "" then nil else ViolationUid
+	local NonEmptyString6 = getNonEmptyString(ViolationUid)
 	local UseRefResult = UseRefFunction(DateTime.now().UnixTimestampMillis)
 	local UseInterventionPlacementModuleResult = UseInterventionPlacementModule()
 	local UseLocalizationResult = UseLocalizationFunction(ConstantsModule.localizationKeys)
 	local IsUsePreferredInputResultMatch = UsePreferredInputFunction() == ResponsiveModule.Input.Directional
-	local ViolationResult = if ViolationUid1 then UrlBuilder.static.safetyDashboard.violation({ id = ViolationUid1 }) else UrlBuilder.static.safetyDashboard.violations()
+	local ViolationResult = if NonEmptyString6 then UrlBuilder.static.safetyDashboard.violation({ id = NonEmptyString6 }) else UrlBuilder.static.safetyDashboard.violations()
 	local UseWebViewModuleResult = UseWebViewModule(ViolationResult, UseLocalizationResult.AccountStatusTitleText)
 	local Default = LinkingProtocol.default
 	local UseInterventionFocusRootModuleResult = UseInterventionFocusRootModule({
@@ -95,10 +98,10 @@ return ReactModule.memo(function(p1)
 		})
 	end, { UseRefResult })
 	local UseCallbackResult = UseCallbackFunction(function()
-		-- upvalues: p1 (copy), InterventionId1 (copy), PostDismissInterventionModule (upval), InterventionAnalyticsModule (upval), UseInterventionPlacementModuleResult (copy), UseRefResult (copy)
-		if p1.acknowledgeable and InterventionId1 then
+		-- upvalues: p1 (copy), NonEmptyString (copy), PostDismissInterventionModule (upval), InterventionAnalyticsModule (upval), UseInterventionPlacementModuleResult (copy), UseRefResult (copy)
+		if p1.acknowledgeable and NonEmptyString then
 			local Flag = false
-			PostDismissInterventionModule(InterventionId1):andThen(function(_)
+			PostDismissInterventionModule(NonEmptyString):andThen(function(_)
 				-- upvalues: Flag (ref), InterventionAnalyticsModule (upval), p1 (upval), UseInterventionPlacementModuleResult (upval), UseRefResult (upval)
 				Flag = true
 				InterventionAnalyticsModule.sendAnalyticsEvent(InterventionAnalyticsModule.TelemetryConfigs.DialogInterventionDismissSuccess, {
@@ -133,7 +136,7 @@ return ReactModule.memo(function(p1)
 			end)
 		end
 	end, {
-		p1.acknowledgeable, InterventionId1, p1.interventionTypeForAnalytics,
+		p1.acknowledgeable, NonEmptyString, p1.interventionTypeForAnalytics,
 		UseInterventionPlacementModuleResult, UseRefResult.current, p1.eventId,
 		p1.abuseVectorForAnalytics, p1.onAcknowledgementSuccess,
 		p1.onAcknowledgementFailure
@@ -154,7 +157,7 @@ return ReactModule.memo(function(p1)
 	end, {
 		p1.onDismiss, p1.interventionTypeForAnalytics,
 		UseInterventionPlacementModuleResult, UseRefResult.current, p1.eventId,
-		p1.abuseVectorForAnalytics, p1.acknowledgeable, InterventionId1,
+		p1.abuseVectorForAnalytics, p1.acknowledgeable, NonEmptyString,
 		UseCallbackResult, p1.onAcknowledgementSuccess
 	})
 	local UseCallbackResult2 = UseCallbackFunction(function()
@@ -191,8 +194,6 @@ return ReactModule.memo(function(p1)
 		end
 		if VRService.VREnabled or IsUsePreferredInputResultMatch then
 			Default:openURL(ViolationResult)
-			
-			return
 		else
 			UseWebViewModuleResult()
 		end
@@ -200,16 +201,16 @@ return ReactModule.memo(function(p1)
 		UseWebViewModuleResult, Default, VRService.VREnabled,
 		IsUsePreferredInputResultMatch, p1.interventionTypeForAnalytics,
 		UseInterventionPlacementModuleResult, UseRefResult.current, ViolationResult,
-		p1.abuseVectorForAnalytics, p1.acknowledgeable, InterventionId1, p1.eventId,
+		p1.abuseVectorForAnalytics, p1.acknowledgeable, NonEmptyString, p1.eventId,
 		UseLocalizationResult.FeedbackHelpsText, UseLocalizationResult.TakeALookText,
 		p1.onAppeal, p1.shouldOpenAppealsPortal, p1.onDismiss, p1.useDetailedLayout,
 		UseTokensResult.Color.System.Success.Color3, UseCallbackResult
 	})
-	local t = {}
+	local T = {}
 	local UseDetailedLayout = p1.useDetailedLayout
 	
 	if p1.bodyText and p1.bodyText ~= "" then
-		t.BodyText = ReactModule.createElement(Text, {
+		T.BodyText = ReactModule.createElement(Text, {
 			tag = "auto-xy text-body-medium content-default text-align-x-left text-wrap",
 			testId = "dialog-body-text",
 			LayoutOrder = 1,
@@ -217,11 +218,11 @@ return ReactModule.memo(function(p1)
 		})
 	end
 	if UseDetailedLayout then
-		local t1 = {}
-		local ViolationReason1_1 = ViolationReason1 or (UserNote1 or FormattedEndDate1)
+		local T1 = {}
+		local NonEmptyString5_1 = NonEmptyString5 or (NonEmptyString4 or NonEmptyString3)
 		
-		if Evidence1 then
-			t1.EvidenceItem = ReactModule.createElement(View, {
+		if NonEmptyString2 then
+			T1.EvidenceItem = ReactModule.createElement(View, {
 				tag = "size-full-0 auto-y padding-x-medium",
 				testId = "dialog-evidence-item",
 				LayoutOrder = 1
@@ -229,40 +230,40 @@ return ReactModule.memo(function(p1)
 				EvidenceText = ReactModule.createElement(Text, {
 					tag = "auto-xy text-body-medium text-align-x-left text-wrap",
 					RichText = true,
-					Text = Evidence1
+					Text = NonEmptyString2
 				})
 			})
 			
-			if ViolationReason1_1 then
-				t1.DividerBelowEvidence = ReactModule.createElement(Divider, { LayoutOrder = 2 })
+			if NonEmptyString5_1 then
+				T1.DividerBelowEvidence = ReactModule.createElement(Divider, { LayoutOrder = 2 })
 			end
 		end
-		if ViolationReason1 then
-			t1.ReasonItem = ReactModule.createElement(View, {
+		if NonEmptyString5 then
+			T1.ReasonItem = ReactModule.createElement(View, {
 				tag = "size-full-0 auto-y padding-x-medium",
 				testId = "dialog-reason-item",
 				LayoutOrder = 3
 			}, {
 				ReasonField = ReactModule.createElement(EvidenceFieldModule, {
 					fieldLabel = UseLocalizationResult.ReasonText,
-					fieldValue = ViolationReason1
+					fieldValue = NonEmptyString5
 				})
 			})
 		end
-		if UserNote1 then
-			t1.NoteItem = ReactModule.createElement(View, {
+		if NonEmptyString4 then
+			T1.NoteItem = ReactModule.createElement(View, {
 				tag = "size-full-0 auto-y padding-x-medium",
 				testId = "dialog-note-item",
 				LayoutOrder = 4
 			}, {
 				NoteText = ReactModule.createElement(EvidenceFieldModule, {
 					fieldLabel = UseLocalizationResult.ModeratorNoteLabel,
-					fieldValue = UserNote1
+					fieldValue = NonEmptyString4
 				})
 			})
 		end
-		if FormattedEndDate1 then
-			t1.EndingOnItem = ReactModule.createElement(View, {
+		if NonEmptyString3 then
+			T1.EndingOnItem = ReactModule.createElement(View, {
 				tag = "size-full-0 auto-y row padding-x-medium align-y-center",
 				testId = "dialog-ending-on-item",
 				LayoutOrder = 5
@@ -271,7 +272,7 @@ return ReactModule.memo(function(p1)
 					EvidenceField = ReactModule.createElement(EvidenceFieldModule, {
 						hasColon = false,
 						fieldLabel = UseLocalizationResult.EndsOnText,
-						fieldValue = FormattedEndDate1
+						fieldValue = NonEmptyString3
 					})
 				}),
 				CountdownBadge = ReactModule.createElement(Badge, {
@@ -286,34 +287,34 @@ return ReactModule.memo(function(p1)
 				})
 			})
 		end
-		if not CryoModule.isEmpty(t1) then
-			t.DetailedList = ReactModule.createElement(View, {
+		if not CryoModule.isEmpty(T1) then
+			T.DetailedList = ReactModule.createElement(View, {
 				tag = "size-full-0 auto-y padding-top-xxsmall padding-x-xxsmall padding-bottom-medium",
 				testId = "dialog-detailed-list",
 				LayoutOrder = 2
 			}, ReactModule.createElement(View, {
 				tag = "col gap-medium size-full-0 auto-y padding-y-large stroke-standard stroke-default radius-large bg-shift-100"
-			}, t1))
+			}, T1))
 		end
-	elseif Evidence1 or ViolationReason1 or p1.isAppealable then
-		t.Evidence = ReactModule.createElement(View, {
+	elseif NonEmptyString2 or NonEmptyString5 or p1.isAppealable then
+		T.Evidence = ReactModule.createElement(View, {
 			tag = "size-full-0 auto-y padding-xxsmall",
 			LayoutOrder = 2
 		}, {
 			ReactModule.createElement(View, {
 				tag = "size-full-0 auto-y col gap-small padding-medium radius-medium bg-surface-200 stroke-standard stroke-default"
 			}, {
-				EvidenceText = Evidence1 and ReactModule.createElement(Text, {
+				EvidenceText = NonEmptyString2 and ReactModule.createElement(Text, {
 					tag = "auto-xy text-body-medium text-align-x-left text-wrap",
 					RichText = true,
 					LayoutOrder = 1,
-					Text = Evidence1
+					Text = NonEmptyString2
 				}),
-				Reason = ViolationReason1 and ReactModule.createElement(Text, {
+				Reason = NonEmptyString5 and ReactModule.createElement(Text, {
 					tag = "auto-xy text-body-medium text-align-x-left text-wrap",
 					RichText = true,
 					LayoutOrder = 2,
-					Text = `<b>{UseLocalizationResult.ReasonText}:</b>\n{ViolationReason1}`
+					Text = `<b>{UseLocalizationResult.ReasonText}:</b>\n{NonEmptyString5}`
 				}),
 				AppealButton = p1.isAppealable and ReactModule.createElement(Button, {
 					LayoutOrder = 3,
@@ -326,11 +327,11 @@ return ReactModule.memo(function(p1)
 			})
 		})
 	end
-	if DsaMessage1 and not UseDetailedLayout then
-		t.DsaMessage = ReactModule.createElement(Text, {
+	if NonEmptyString1 and not UseDetailedLayout then
+		T.DsaMessage = ReactModule.createElement(Text, {
 			tag = "auto-xy text-caption-small content-default text-align-x-left text-wrap",
 			LayoutOrder = 3,
-			Text = DsaMessage1
+			Text = NonEmptyString1
 		})
 	end
 	local Actions = {
@@ -350,7 +351,7 @@ return ReactModule.memo(function(p1)
 		disablePortal = UseInterventionPlacementModuleResult ~= ConstantsModule.InterventionPlacementType.InExperience
 	}, {
 		DialogTitle = not p1.isLoading and ReactModule.createElement(Dialog.Title, { text = p1.titleText }),
-		DialogContent = ReactModule.createElement(Dialog.Content, if UseDetailedLayout then { LayoutOrder = 2 } else nil, if p1.isLoading then ReactModule.createElement(InterventionDialogLoadingSkeletonModule) else ReactModule.createElement(View, { tag = "size-full-0 auto-y col gap-medium" }, t)),
+		DialogContent = ReactModule.createElement(Dialog.Content, if UseDetailedLayout then { LayoutOrder = 2 } else nil, if p1.isLoading then ReactModule.createElement(InterventionDialogLoadingSkeletonModule) else ReactModule.createElement(View, { tag = "size-full-0 auto-y col gap-medium" }, T)),
 		DialogFooter = not p1.isLoading and (UseDetailedLayout and ReactModule.createElement(InterventionDialogFooterModule, {
 			ctaText = UseLocalizationResult.OkText,
 			disclaimerVariant = if FFlagUFRSupportDisclaimerVariantModule then p1.disclaimerVariant else nil,

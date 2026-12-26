@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local GetTextSizeFunction = require(Parent1.Style).GetTextSize
@@ -71,7 +74,7 @@ local function ProductPurchaseModal(p1)
 	end, { p1 })
 	UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CaptionSmall (copy), GetTextSizeFunction (upval), Robux (ref), UseStateResult (ref)
-		return CaptionSmall.LineHeight * GetTextSizeFunction(Robux, CaptionSmall.FontSize, CaptionSmall.Font, Vector2.new(UseStateResult, 1e999), { addTemporaryPadding = false }).Y
+		return CaptionSmall.LineHeight * GetTextSizeFunction(Robux, CaptionSmall.FontSize, CaptionSmall.Font, Vector2.new(UseStateResult, math.huge), { addTemporaryPadding = false }).Y
 	end, { UseStateResult, UseTextSizeOffsetResult, Robux })
 	
 	return ReactModule.createElement(InteractiveAlert, {
@@ -117,12 +120,16 @@ local function ProductPurchaseModal(p1)
 		},
 		footerContent = function()
 			-- upvalues: p1 (copy), ReactModule (upval), Text (upval), Robux (ref), UseMemoResult (ref), UseResult (ref)
-			return if p1.balanceAmountValid then ReactModule.createElement(Text, {
-				tag = "content-muted text-caption-small align-x-center text-wrap",
-				Text = Robux,
-				Size = UDim2.new(1, 0, 0, UseMemoResult),
-				onAbsoluteSizeChanged = UseResult
-			}) else ReactModule.None
+			if p1.balanceAmountValid then
+				return ReactModule.createElement(Text, {
+					tag = "content-muted text-caption-small align-x-center text-wrap",
+					Text = Robux,
+					Size = UDim2.new(1, 0, 0, UseMemoResult),
+					onAbsoluteSizeChanged = UseResult
+				})
+			else
+				return ReactModule.None
+			end
 		end
 	})
 end

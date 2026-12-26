@@ -1,4 +1,7 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -19,27 +22,27 @@ local UseRotatableOrbitViewportFunction = AvatarViewportModule.useRotatableOrbit
 local AvatarViewportScene = AvatarViewportModule.AvatarViewportScene
 local ViewportInteractionOverlay = AvatarViewportModule.ViewportInteractionOverlay
 
-local function _(p1)
-	if not p1 then return end
-	for _, playingAnimationTrack in p1:GetPlayingAnimationTracks() do
-		playingAnimationTrack:Stop(0)
+local function stopAnimatorTracks(Animator) --[[ Line: 55 | Recovered 1 call inlined by the compiler ]]
+	if not Animator then return end
+	for _, PlayingAnimationTrack in Animator:GetPlayingAnimationTracks() do
+		PlayingAnimationTrack:Stop(0)
 	end
 end
 
-return function(p2)
-	-- upvalues: UseTokensFunction (copy), CameraMath (copy), FFlagEditProfileImageCameraControlBarModule (copy), UseRotatableAvatarPreviewViewModelModule (copy), ReactModule (copy), FrameCloseupPreviewCameraModule (copy), FFlagEditProfileImageRigTypeOverride (copy), AvatarViewportModule (copy), UseRotatableOrbitViewportFunction (copy), ApplyCloseupPreviewPoseModule (copy), View (copy), AvatarViewportScene (copy), PreviewCutoutOverlayModule (copy), Loading (copy), IconSize (copy), ProfilePictureCameraControlBarModule (copy), ViewportInteractionOverlay (copy)
+return function(p1)
+	-- upvalues: UseTokensFunction (copy), CameraMath (copy), FFlagEditProfileImageCameraControlBarModule (copy), UseRotatableAvatarPreviewViewModelModule (copy), ReactModule (copy), FrameCloseupPreviewCameraModule (copy), FFlagEditProfileImageRigTypeOverride (copy), AvatarViewportModule (copy), UseRotatableOrbitViewportFunction (copy), ApplyCloseupPreviewPoseModule (copy), View (copy), AvatarViewportScene (copy), PreviewCutoutOverlayModule (copy), Loading (copy), IconSize (copy), ProfilePictureCameraControlBarModule (copy), ViewportInteractionOverlay (copy), stopAnimatorTracks (copy)
 	local UseTokensResult = UseTokensFunction()
-	local CutoutSize = p2.cutoutSize
-	local Width = p2.width
-	local Height = p2.height
-	local CutoutTopOffset = p2.cutoutTopOffset
-	local ClampDistanceScaleResult = CameraMath.clampDistanceScale(p2.distanceScale)
+	local CutoutSize = p1.cutoutSize
+	local Width = p1.width
+	local Height = p1.height
+	local CutoutTopOffset = p1.cutoutTopOffset
+	local ClampDistanceScaleResult = CameraMath.clampDistanceScale(p1.distanceScale)
 	local UseRotatableAvatarPreviewViewModelModuleResult = if FFlagEditProfileImageCameraControlBarModule then UseRotatableAvatarPreviewViewModelModule({
-		isDisabled = p2.isCameraControlBarDisabled,
+		isDisabled = p1.isCameraControlBarDisabled,
 		distanceScale = ClampDistanceScaleResult,
-		committedYRotDeg = p2.committedYRotDeg,
-		onDistanceScaleChanged = p2.onDistanceScaleChanged,
-		onYRotDegChanged = p2.onYRotDegChanged
+		committedYRotDeg = p1.committedYRotDeg,
+		onDistanceScaleChanged = p1.onDistanceScaleChanged,
+		onYRotDegChanged = p1.onYRotDegChanged
 	}) else nil
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Height (copy), CutoutTopOffset (copy), CutoutSize (copy)
@@ -49,61 +52,59 @@ return function(p2)
 			cutoutDiameter = CutoutSize
 		}
 	end, { Height, CutoutTopOffset, CutoutSize })
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: FrameCloseupPreviewCameraModule (upval), UseMemoResult (copy)
+		return function(p2)
+			-- upvalues: FrameCloseupPreviewCameraModule (upval), UseMemoResult (upval)
+			return FrameCloseupPreviewCameraModule({
+				character = p2.character,
+				yRotDeg = p2.yRotDeg,
+				distanceScale = p2.distanceScale,
+				layout = UseMemoResult,
+				fieldOfViewDeg = p2.config.fieldOfViewDeg,
+				fieldOfViewForDistanceScaleDeg = p2.config.fieldOfViewForDistanceScaleDeg
+			})
+		end
+	end, { UseMemoResult })
 	local UseRefResult = ReactModule.useRef(0)
 	local UseRotatableOrbitViewportResult = UseRotatableOrbitViewportFunction({
 		gamepadActionName = "EditProfileRotatableAvatarPreviewOrbit",
 		modelSource = ReactModule.useMemo(function()
-			-- upvalues: FFlagEditProfileImageRigTypeOverride (upval), p2 (copy), AvatarViewportModule (upval)
-			return if FFlagEditProfileImageRigTypeOverride and p2.rigTypeOverride then AvatarViewportModule.ModelSources.fromUserIdWithRigType(p2.userId, p2.rigTypeOverride) else AvatarViewportModule.ModelSources.fromUserId(p2.userId)
+			-- upvalues: FFlagEditProfileImageRigTypeOverride (upval), p1 (copy), AvatarViewportModule (upval)
+			if FFlagEditProfileImageRigTypeOverride and p1.rigTypeOverride then
+				return AvatarViewportModule.ModelSources.fromUserIdWithRigType(p1.userId, p1.rigTypeOverride)
+			else
+				return AvatarViewportModule.ModelSources.fromUserId(p1.userId)
+			end
 		end, {
-			p2.userId,
-			if FFlagEditProfileImageRigTypeOverride then p2.rigTypeOverride or false else nil
+			p1.userId,
+			if FFlagEditProfileImageRigTypeOverride then p1.rigTypeOverride or false else nil
 		}),
 		distanceScale = ClampDistanceScaleResult,
-		fieldOfViewDeg = p2.fieldOfViewDeg,
-		fieldOfViewForDistanceScaleDeg = p2.fieldOfViewForDistanceScaleDeg,
-		committedYRotDeg = p2.committedYRotDeg,
-		onYRotDegChanged = p2.onYRotDegChanged,
-		onDistanceScaleChanged = p2.onDistanceScaleChanged,
+		fieldOfViewDeg = p1.fieldOfViewDeg,
+		fieldOfViewForDistanceScaleDeg = p1.fieldOfViewForDistanceScaleDeg,
+		committedYRotDeg = p1.committedYRotDeg,
+		onYRotDegChanged = p1.onYRotDegChanged,
+		onDistanceScaleChanged = p1.onDistanceScaleChanged,
 		layout = UseMemoResult,
-		frameCloseupPreviewCamera = ReactModule.useMemo(function()
-			-- upvalues: FrameCloseupPreviewCameraModule (upval), UseMemoResult (copy)
-			return function(p3)
-				-- upvalues: FrameCloseupPreviewCameraModule (upval), UseMemoResult (upval)
-				return FrameCloseupPreviewCameraModule({
-					character = p3.character,
-					yRotDeg = p3.yRotDeg,
-					distanceScale = p3.distanceScale,
-					layout = UseMemoResult,
-					fieldOfViewDeg = p3.config.fieldOfViewDeg,
-					fieldOfViewForDistanceScaleDeg = p3.config.fieldOfViewForDistanceScaleDeg
-				})
-			end
-		end, { UseMemoResult })
+		frameCloseupPreviewCamera = UseMemoResult1
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: UseRotatableOrbitViewportResult (copy), UseRefResult (copy), p2 (copy), ApplyCloseupPreviewPoseModule (upval)
+		-- upvalues: UseRotatableOrbitViewportResult (copy), UseRefResult (copy), p1 (copy), ApplyCloseupPreviewPoseModule (upval), stopAnimatorTracks (upval)
 		if not UseRotatableOrbitViewportResult.modelLoader.isReady or not UseRotatableOrbitViewportResult.modelLoader.model then return end
 		UseRefResult.current += 1
 		local Current = UseRefResult.current
 		local Model = UseRotatableOrbitViewportResult.modelLoader.model
-		local EmoteAssetId = p2.emoteAssetId
+		local EmoteAssetId = p1.emoteAssetId
 		task.spawn(function()
-			-- upvalues: Model (copy), ApplyCloseupPreviewPoseModule (upval), EmoteAssetId (copy), UseRefResult (upval), Current (copy), UseRotatableOrbitViewportResult (upval)
+			-- upvalues: Model (copy), ApplyCloseupPreviewPoseModule (upval), EmoteAssetId (copy), UseRefResult (upval), Current (copy), UseRotatableOrbitViewportResult (upval), stopAnimatorTracks (upval)
 			local Humanoid = Model:FindFirstChildOfClass("Humanoid")
 			local Animator = if Humanoid then Humanoid:FindFirstChildOfClass("Animator") else nil
-			
-			if Animator then
-				for _, playingAnimationTrack in Animator:GetPlayingAnimationTracks() do
-					playingAnimationTrack:Stop(0)
-				end
-			end
+			stopAnimatorTracks(Animator)
 			ApplyCloseupPreviewPoseModule(Model, EmoteAssetId)
 			
 			if UseRefResult.current == Current then
 				UseRotatableOrbitViewportResult.frameCamera({ tween = true })
-				
-				return
 			end
 		end)
 		
@@ -112,7 +113,7 @@ return function(p2)
 			UseRefResult.current += 1
 		end
 	end, {
-		p2.emoteAssetId,
+		p1.emoteAssetId,
 		UseRotatableOrbitViewportResult.modelLoader.isReady,
 		UseRotatableOrbitViewportResult.modelLoader.model,
 		UseRotatableOrbitViewportResult.frameCamera
@@ -120,7 +121,7 @@ return function(p2)
 	local Surface300 = UseTokensResult.Color.Surface.Surface_300
 	
 	return ReactModule.createElement(View, {
-		Size = if p2.fillContainer then UDim2.fromScale(1, 1) else UDim2.fromOffset(Width, Height),
+		Size = if p1.fillContainer then UDim2.fromScale(1, 1) else UDim2.fromOffset(Width, Height),
 		backgroundStyle = Surface300
 	}, {
 		Viewport = ReactModule.createElement(AvatarViewportScene, {
@@ -134,7 +135,7 @@ return function(p2)
 			height = Height,
 			cutoutSize = CutoutSize,
 			cutoutTopOffset = CutoutTopOffset,
-			frameImage = p2.frameImage
+			frameImage = p1.frameImage
 		}),
 		LoadingSpinner = if UseRotatableOrbitViewportResult.modelLoader.isLoading then ReactModule.createElement(View, {
 			tag = "align-x-center align-y-center size-full",

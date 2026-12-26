@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local ReactModule = require(CorePackages.Packages.React)
 local TModule = require(CorePackages.Packages.t)
@@ -41,4 +44,8 @@ function CellExtender.render(p1)
 	})
 end
 
-return if FFlagPlayerListReduceRerendersModule then ReactModule.memo(CellExtender, CreateShallowEqualAndTablesModule({ "backgroundStyle" })) else CellExtender
+if FFlagPlayerListReduceRerendersModule then
+	return ReactModule.memo(CellExtender, CreateShallowEqualAndTablesModule({ "backgroundStyle" }))
+else
+	return CellExtender
+end

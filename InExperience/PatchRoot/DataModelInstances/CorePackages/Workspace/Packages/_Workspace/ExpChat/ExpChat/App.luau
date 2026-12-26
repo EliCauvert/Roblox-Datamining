@@ -1,14 +1,18 @@
-﻿local TextChatService = game:GetService("TextChatService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local TextChatService = game:GetService("TextChatService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local RoactModule = require(Parent.Roact)
 local RoactRoduxModule = require(Parent.RoactRodux)
+local ExpChatSharedModule = require(Parent.ExpChatShared)
 local LocalizationModule = require(script.Parent.Localization)
 local GameLocalizationModule = require(script.Parent.GameLocalization)
 local AppContainerModule = require(script.Parent.AppContainer)
 local GetPresetChatStoreModule = require(ExpChat.Stores.GetPresetChatStore)
 local ConstantsModule = require(ExpChat.PresetChat.Constants)
-local FFlagExpChatPresetChatEnabled = require(Parent.ExpChatShared).Flags.FFlagExpChatPresetChatEnabled
+local FFlagExpChatPresetChatEnabled = ExpChatSharedModule.Flags.FFlagExpChatPresetChatEnabled
 local FFlagExpChatUniverseChatPresetEnabledModule = require(ExpChat.Flags.FFlagExpChatUniverseChatPresetEnabled)
 local ExpChatPresetChatLoadAnalyticsTimeoutMs = game:DefineFastInt("ExpChatPresetChatLoadAnalyticsTimeoutMs", 20000)
 local ExpChatEventReceiverModule = require(script.Parent.ExpChatEventReceiver)
@@ -30,9 +34,9 @@ local function computePresetBitmap(AllTextChannels): number
 	end
 	local Value = 0
 	
-	for allTextChannel in pairs(AllTextChannels) do
-		if allTextChannel ~= "RBXSystem" then
-			if allTextChannel == "RBXGeneral" then
+	for AllTextChannel in pairs(AllTextChannels) do
+		if AllTextChannel ~= "RBXSystem" then
+			if AllTextChannel == "RBXGeneral" then
 				Value = bit32.bor(Value, 1)
 			else
 				Value = bit32.bor(Value, 4)
@@ -115,8 +119,6 @@ if GetFFlagExpChatTelemetryEventTriggerModule() then
 						preset_bitmap = computePresetBitmap(State.TextChannels and State.TextChannels.allTextChannels or {})
 					})
 				end)
-				
-				return
 			else
 				TextChatService:SendExpChatLoadSuccess(os.clock() - ExpChatLoadStartTime)
 			end

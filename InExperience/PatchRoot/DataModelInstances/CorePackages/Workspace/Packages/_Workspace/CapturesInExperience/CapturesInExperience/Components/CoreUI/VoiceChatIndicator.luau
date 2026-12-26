@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local RoactUtilsModule = require(Parent1.RoactUtils)
@@ -42,45 +45,53 @@ return function(p1)
 		UseStateResult2(false)
 	end, {})
 	
-	return if Default:UserVoiceEnabled() and Default:IsInitialized() and (UseSelectorResult == CaptureTriggerTypeModule.UserCapture or UseSelectorResult == CaptureTriggerTypeModule.DeveloperCapture) then if game:GetEngineFeature("ReenableMomentsVoice") then nil else ReactModule.createElement(View, {
-		tag = "anchor-center-center clip position-center-center radius-circle size-700-700",
-		LayoutOrder = p1.layoutOrder,
-		onStateChanged = UseResult
-	}, {
-		Popover = ReactModule.createElement(Popover.Root, { isOpen = UseStateResult }, {
-			Anchor = ReactModule.createElement(Popover.Anchor, {
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.fromScale(0.5, 0.5)
-			}, {
-				DeafenIcon = ReactModule.createElement(Icon, {
-					name = "icons/controls/headphoneDeafen_small",
-					size = FoundationModule.Enums.IconSize.Small,
-					style = UseTokensResult.Color.Content.Emphasis
-				})
-			}),
-			Content = ReactModule.createElement(Popover.Content, {
-				hasArrow = false,
-				align = PopoverAlign.Center,
-				onPressedOutside = UseResult1,
-				side = {
-					offset = UseTokensResult.Size.Size_500,
-					position = p1.popoverSide
-				}
-			}, {
-				Tooltip = ReactModule.createElement(View, {
-					tag = "auto-xy col gap-xsmall padding-y-small padding-x-medium",
-					sizeConstraint = { MaxSize = Vector2.new(UseScaledValueResult, 1e999) }
+	if not Default:UserVoiceEnabled() or not Default:IsInitialized() then
+		return nil
+	elseif UseSelectorResult ~= CaptureTriggerTypeModule.UserCapture and UseSelectorResult ~= CaptureTriggerTypeModule.DeveloperCapture then
+		return nil
+	elseif game:GetEngineFeature("ReenableMomentsVoice") then
+		return nil
+	else
+		return ReactModule.createElement(View, {
+			tag = "anchor-center-center clip position-center-center radius-circle size-700-700",
+			LayoutOrder = p1.layoutOrder,
+			onStateChanged = UseResult
+		}, {
+			Popover = ReactModule.createElement(Popover.Root, { isOpen = UseStateResult }, {
+				Anchor = ReactModule.createElement(Popover.Anchor, {
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.fromScale(0.5, 0.5)
 				}, {
-					Title = ReactModule.createElement(Text, {
-						tag = "size-full-0 auto-y text-truncate-end text-align-x-left text-title-small",
-						Text = UseLocalizationResult.voiceChatMutedTitle
-					}),
-					Subtitle = ReactModule.createElement(Text, {
-						tag = "size-full-0 auto-y text-wrap text-align-x-left text-body-small",
-						Text = UseLocalizationResult.voiceChatMutedLabel
+					DeafenIcon = ReactModule.createElement(Icon, {
+						name = "icons/controls/headphoneDeafen_small",
+						size = FoundationModule.Enums.IconSize.Small,
+						style = UseTokensResult.Color.Content.Emphasis
+					})
+				}),
+				Content = ReactModule.createElement(Popover.Content, {
+					hasArrow = false,
+					align = PopoverAlign.Center,
+					onPressedOutside = UseResult1,
+					side = {
+						offset = UseTokensResult.Size.Size_500,
+						position = p1.popoverSide
+					}
+				}, {
+					Tooltip = ReactModule.createElement(View, {
+						tag = "auto-xy col gap-xsmall padding-y-small padding-x-medium",
+						sizeConstraint = { MaxSize = Vector2.new(UseScaledValueResult, math.huge) }
+					}, {
+						Title = ReactModule.createElement(Text, {
+							tag = "size-full-0 auto-y text-truncate-end text-align-x-left text-title-small",
+							Text = UseLocalizationResult.voiceChatMutedTitle
+						}),
+						Subtitle = ReactModule.createElement(Text, {
+							tag = "size-full-0 auto-y text-wrap text-align-x-left text-body-small",
+							Text = UseLocalizationResult.voiceChatMutedLabel
+						})
 					})
 				})
 			})
 		})
-	}) else nil
+	end
 end

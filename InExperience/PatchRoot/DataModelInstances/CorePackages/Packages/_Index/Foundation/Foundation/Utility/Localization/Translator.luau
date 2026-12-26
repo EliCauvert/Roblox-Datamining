@@ -1,11 +1,16 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local LocalizationService = require(Parent.Utility.Wrappers).Services.LocalizationService
 local ConstantsModule = require(script.Parent.Constants)
 local GeneratedTranslationsModule = require(Parent.Generated.Translations.GeneratedTranslations)
 local DevAssertModule: (any, any) -> () = require(Parent.Utility.devAssert)
 local Parent1 = require(Parent.Utility.getMainGui)()
 DevAssertModule(Parent1 ~= nil, "MainGui not found")
-local Text = ConstantsModule.LOCALIZATION_TABLE_NAME .. game:GetService("HttpService"):GenerateGUID(false)
+local LocalizationTableName = ConstantsModule.LOCALIZATION_TABLE_NAME
+local Guid = game:GetService("HttpService"):GenerateGUID(false)
+local Text = LocalizationTableName .. Guid
 
 local function createFoundationLocalizationTable(Parent)
 	-- upvalues: Text (copy), GeneratedTranslationsModule (copy)
@@ -48,7 +53,7 @@ local function getTranslatorForLocale(RobloxLocaleId)
 	end
 end
 
-local function _()
+local function getTranslator() --[[ Line: 59 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: getTranslatorForLocale (copy), LocalizationService (copy)
 	return (getTranslatorForLocale(LocalizationService.RobloxLocaleId))
 end
@@ -60,13 +65,19 @@ local function formatByKeyWithFallback(Key, p1, Translator)
 		return Translator:FormatByKey(Key, p1)
 	end)
 	
-	return if Success then Result elseif Translator.LocaleId == "zh-cjv" then "" else getTranslatorForLocale("en-us"):FormatByKey(Key, p1)
+	if Success then
+		return Result
+	elseif Translator.LocaleId == "zh-cjv" then
+		return ""
+	else
+		return getTranslatorForLocale("en-us"):FormatByKey(Key, p1)
+	end
 end
 
 return {
 	FormatByKey = function(_, Key, p1)
-		-- upvalues: formatByKeyWithFallback (copy), getTranslatorForLocale (copy), LocalizationService (copy)
-		return formatByKeyWithFallback(Key, p1, (getTranslatorForLocale(LocalizationService.RobloxLocaleId)))
+		-- upvalues: formatByKeyWithFallback (copy), getTranslatorForLocale (copy), LocalizationService (copy), getTranslator (copy)
+		return formatByKeyWithFallback(Key, p1, getTranslator())
 	end,
 	FormatByKeyForLocale = function(_, p1, p2, p3)
 		-- upvalues: formatByKeyWithFallback (copy), getTranslatorForLocale (copy)

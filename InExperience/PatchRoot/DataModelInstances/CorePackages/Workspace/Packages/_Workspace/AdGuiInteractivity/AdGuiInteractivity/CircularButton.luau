@@ -1,10 +1,18 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script.Parent.Parent
 local RoactModule = require(Parent.Roact)
 local ImageSetLabel = require(Parent.UIBlox).Core.ImageSet.ImageSetLabel
 local CircularButton = RoactModule.Component:extend("CircularButton")
 
 function CircularButton.render(p1)
 	-- upvalues: RoactModule (copy), ImageSetLabel (copy)
+	local MapResult = if typeof(p1.props.Transparency) == "table" then p1.props.Transparency:map(function(A: number)
+		-- upvalues: p1 (copy)
+		return A < 1 and p1.props.Visible
+	end) else p1.props.Visible and p1.props.Transparency < 1
+	
 	return RoactModule.createElement("TextButton", {
 		Size = UDim2.fromScale(p1.props.HorizontalScale, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
@@ -13,10 +21,7 @@ function CircularButton.render(p1)
 		BackgroundColor3 = Color3.fromRGB(17, 18, 19),
 		Transparency = p1.props.Transparency,
 		Text = "",
-		Visible = if typeof(p1.props.Transparency) == "table" then p1.props.Transparency:map(function(p2: number)
-			-- upvalues: p1 (copy)
-			return p2 < 1 and p1.props.Visible
-		end) else p1.props.Visible and p1.props.Transparency < 1,
+		Visible = MapResult,
 		AutoButtonColor = p1.props.AutoButtonColor,
 		[RoactModule.Event.Activated] = p1.props.onActivated
 	}, {

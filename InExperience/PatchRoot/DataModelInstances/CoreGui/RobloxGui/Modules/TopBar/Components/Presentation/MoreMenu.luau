@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local VRService = game:GetService("VRService")
 local StarterGui = game:GetService("StarterGui")
@@ -186,8 +189,6 @@ function MoreMenu.renderWithStyle(p1, p2)
 					
 					if p1.analytics then
 						p1.analytics:onInventoryActivated(Features.getVisibility(Features.FeatureName.Backpack))
-						
-						return
 					end
 				else
 					BackpackScriptModule:OpenClose()
@@ -202,7 +203,11 @@ function MoreMenu.renderWithStyle(p1, p2)
 		Flag = true
 	end
 	local ScreenSize = if FFlagTopBarSignalizeScreenSize then p1.state.screenSize else p1.props.screenSize
-	local _UDim2: UDim2 = if ScreenSize.X < 450 then UDim2.new(0, ScreenSize.X - 24, 0, ScreenSize.Y) else UDim2.new(0, 324, 0, ScreenSize.Y)
+	local _UDim2 = UDim2.new(0, 324, 0, ScreenSize.Y)
+	
+	if ScreenSize.X < 450 then
+		_UDim2 = UDim2.new(0, ScreenSize.X - 24, 0, ScreenSize.Y)
+	end
 	local MoreOnPng: string = if p1.props.moreMenuOpen then "rbxasset://textures/ui/TopBar/moreOn.png" else "rbxasset://textures/ui/TopBar/moreOff.png"
 	local NoVREnabled: boolean = not TenFootInterfaceModule:IsEnabled() and (p1.props.topBarEnabled and (Flag and not VRService.VREnabled))
 	
@@ -211,17 +216,11 @@ function MoreMenu.renderWithStyle(p1, p2)
 		if NoVREnabled and Frame then
 			if FFlagTopBarSignalizeKeepOutAreas then
 				p1.keepOutAreasStore.setKeepOutArea(ConstantsModule.MoreMenuKeepOutAreaId, Frame.AbsolutePosition, Frame.AbsoluteSize)
-				
-				return
 			else
 				p1.props.setKeepOutArea(ConstantsModule.MoreMenuKeepOutAreaId, Frame.AbsolutePosition, Frame.AbsoluteSize)
-				
-				return
 			end
 		elseif FFlagTopBarSignalizeKeepOutAreas then
 			p1.keepOutAreasStore.removeKeepOutArea(ConstantsModule.MoreMenuKeepOutAreaId)
-			
-			return
 		else
 			p1.props.removeKeepOutArea(ConstantsModule.MoreMenuKeepOutAreaId)
 		end

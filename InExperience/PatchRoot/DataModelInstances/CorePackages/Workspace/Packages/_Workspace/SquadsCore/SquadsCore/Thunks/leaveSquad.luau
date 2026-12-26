@@ -1,9 +1,13 @@
-﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local SquadsCore = script:FindFirstAncestor("SquadsCore")
+local Parent = SquadsCore.Parent
 local LoggerModule = require(SquadsCore.Logger)
 local SquadLocationEnumModule = require(SquadsCore.Enums.SquadLocationEnum)
 local _ = require(SquadsCore.Enums.SquadPromptType)
 local SquadRccEventManagerModule = require(SquadsCore.ServiceManager.SquadRccEventManager)
-local PromiseModule = require(SquadsCore.Parent.Promise)
+local PromiseModule = require(Parent.Promise)
 local CurrentSquadUpdatedFunction = require(SquadsCore.RoduxSquads).Actions.CurrentSquadUpdated
 local NetworkingSquadsModule = require(SquadsCore.Http.NetworkingSquads)
 local GetExperienceInviteRetryAfterStoreModule = require(SquadsCore.Stores.GetExperienceInviteRetryAfterStore)

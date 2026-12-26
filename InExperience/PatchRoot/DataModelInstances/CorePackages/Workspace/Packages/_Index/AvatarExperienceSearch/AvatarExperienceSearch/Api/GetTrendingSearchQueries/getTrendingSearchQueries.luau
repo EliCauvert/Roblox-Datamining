@@ -1,6 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceSearch").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceSearch").Parent
+local HttpModule = require(Parent.Http)
 local _ = require(Parent.LuauPolyfill)
-local Url = require(Parent.Http).Url
+local Url = HttpModule.Url
 
 local function normalizeQueries(ResponseBody)
 	if ResponseBody == nil or ResponseBody.error ~= nil or type(ResponseBody.queries) ~= "table" then
@@ -8,9 +12,9 @@ local function normalizeQueries(ResponseBody)
 	end
 	local List = {}
 	
-	for _, query in ResponseBody.queries do
-		if type(query) == "string" and query ~= "" then
-			table.insert(List, query)
+	for _, Query in ResponseBody.queries do
+		if type(Query) == "string" and Query ~= "" then
+			table.insert(List, Query)
 		end
 	end
 	return List
@@ -18,10 +22,10 @@ end
 
 return function(Callback)
 	-- upvalues: Url (copy), normalizeQueries (copy)
-	local POST, POST2 = Callback(`{Url.CATALOG_URL}v1/topic/get-topics`, "POST", { postBody = "{}" })
+	local Post, Post2 = Callback(`{Url.CATALOG_URL}v1/topic/get-topics`, "POST", { postBody = "{}" })
 	
-	return POST:andThen(function(Result)
+	return Post:andThen(function(Result)
 		-- upvalues: normalizeQueries (upval)
 		return (normalizeQueries(Result.responseBody))
-	end), POST2
+	end), Post2
 end

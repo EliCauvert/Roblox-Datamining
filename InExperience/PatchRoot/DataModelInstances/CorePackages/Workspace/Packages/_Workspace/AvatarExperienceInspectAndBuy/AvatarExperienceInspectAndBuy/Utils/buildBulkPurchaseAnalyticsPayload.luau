@@ -1,6 +1,10 @@
-﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+local Parent = AvatarExperienceInspectAndBuy.Parent
 local _ = require(AvatarExperienceInspectAndBuy.Types)
-local ItemTypeEnum = require(AvatarExperienceInspectAndBuy.Parent.AvatarExperienceModel).Enums.ItemTypeEnum
+local ItemTypeEnum = require(Parent.AvatarExperienceModel).Enums.ItemTypeEnum
 local _ = require(AvatarExperienceInspectAndBuy.Stores.createItemSelectionStore)
 local ConvertAssetInfoToItemDataModule = require(AvatarExperienceInspectAndBuy.Utils.convertAssetInfoToItemData)
 local ConvertBundleInfoToItemDataModule = require(AvatarExperienceInspectAndBuy.Utils.convertBundleInfoToItemData)
@@ -28,10 +32,10 @@ return function(p1)
 		AssetTypeId = Assets.assetTypeId
 		
 		if StoredData and StoredData.timedOptions then
-			for _, timedOption in StoredData.timedOptions do
-				if timedOption.selected then
-					Days = timedOption.days
-					PriceInRobux = timedOption.price
+			for _, TimedOption in StoredData.timedOptions do
+				if TimedOption.selected then
+					Days = TimedOption.days
+					PriceInRobux = TimedOption.price
 					break
 				end
 			end

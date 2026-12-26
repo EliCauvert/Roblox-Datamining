@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Types)
 local UseBindableModule = require(Foundation.Utility.useBindable)
@@ -46,8 +49,6 @@ return function(p1, p2, p3)
 				if p1.onValueChanged then
 					local Value = UseBindableModuleResult1:getValue()
 					p1.onValueChanged(if p4 == 1 then NumberRange.new(MinValue, Value.Max) else NumberRange.new(Value.Min, MinValue))
-					
-					return
 				end
 			elseif p1.onValueChanged then
 				p1.onValueChanged(MinValue)

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -12,7 +15,7 @@ local View = FoundationModule.View
 local InputSize = FoundationModule.Enums.InputSize
 local Radius = FoundationModule.Enums.Radius
 
-local function _(Text: string): string
+local function trim(Text: string): string --[[ Line: 41 | Recovered 1 call inlined by the compiler ]]
 	return (string.gsub(Text, "^%s*(.-)%s*$", "%1"))
 end
 
@@ -44,7 +47,7 @@ local function renderSkeletonRow(LayoutOrder, TestId)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), renderSkeletonRow (copy), ReactModule (copy), View (copy), Text (copy), UserPickerRowModule (copy), List (copy), InputSize (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), renderSkeletonRow (copy), ReactModule (copy), View (copy), Text (copy), UserPickerRowModule (copy), List (copy), InputSize (copy), trim (copy)
 	local NoResults = UseLocalizationFunction({
 		noResults = LocalizationStringsModule.USER_PICKER_NO_RESULTS
 	}).noResults
@@ -52,19 +55,19 @@ return function(p1)
 	local UserIds = p1.userIds
 	
 	if #UserIds == 0 and p1.isLoading then
-		local t = {}
+		local T = {}
 		
 		for i = 1, 6 do
-			t[`skeleton-{i}`] = renderSkeletonRow(i, `{TestId}-skeleton-{i}`)
+			T[`skeleton-{i}`] = renderSkeletonRow(i, `{TestId}-skeleton-{i}`)
 		end
 		return ReactModule.createElement(View, {
 			tag = "col gap-small size-full-0 auto-y",
 			LayoutOrder = p1.layoutOrder,
 			testId = `{TestId}-loading`
-		}, t)
+		}, T)
 	else
 		if #UserIds == 0 and not p1.isLoading then
-			local EmptyText = if string.gsub(p1.searchText, "^%s*(.-)%s*$", "%1") == "" then p1.emptyText else NoResults
+			local EmptyText = if trim(p1.searchText) == "" then p1.emptyText else NoResults
 			
 			if EmptyText ~= nil then
 				return ReactModule.createElement(View, {
@@ -81,17 +84,17 @@ return function(p1)
 		end
 		local Elements = {}
 		
-		for LayoutOrder, userId in UserIds do
-			Elements[`row-{userId}`] = ReactModule.createElement(UserPickerRowModule, {
-				userId = userId,
-				isSelected = p1.isSelected(userId),
-				isDisabled = not p1.canSelect(userId),
+		for LayoutOrder, UserId in UserIds do
+			Elements[`row-{UserId}`] = ReactModule.createElement(UserPickerRowModule, {
+				userId = UserId,
+				isSelected = p1.isSelected(UserId),
+				isDisabled = not p1.canSelect(UserId),
 				onToggle = function()
-					-- upvalues: p1 (copy), userId (copy)
-					p1.toggleSelected(userId)
+					-- upvalues: p1 (copy), UserId (copy)
+					p1.toggleSelected(UserId)
 				end,
 				layoutOrder = LayoutOrder,
-				testId = `{TestId}-user-{userId}`
+				testId = `{TestId}-user-{UserId}`
 			})
 		end
 		return ReactModule.createElement(List.Root, {

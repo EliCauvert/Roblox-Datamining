@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GraphQLServer").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script:FindFirstAncestor("GraphQLServer").Parent
 local PromiseModule = require(Parent.Promise)
 local Array = require(Parent.LuauPolyfill).Array
 local _ = require(script.Parent.Parent.generatedTypes)
@@ -9,11 +12,15 @@ return {
 			-- upvalues: PromiseModule (copy)
 			local Thumbnails = p2.dataLoaders.thumbnails
 			
-			return if Thumbnails then Thumbnails:load(p1.universeId):andThen(function(Result)
-				return if Result then { { url = Result.imageUrl } } else {}
-			end):catch(function()
-				return {}
-			end) else PromiseModule.resolve({})
+			if Thumbnails then
+				return (Thumbnails:load(p1.universeId):andThen(function(Result)
+					return if Result then { { url = Result.imageUrl } } else {}
+				end):catch(function()
+					return {}
+				end))
+			else
+				return PromiseModule.resolve({})
+			end
 		end
 	},
 	Query = {

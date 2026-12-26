@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local FoundationModule = require(Parent.Foundation)
@@ -21,42 +24,42 @@ local PopoverSide = FoundationModule.Enums.PopoverSide
 local SubagentTaskStatus = CreatorAgentChatModule.SubagentTaskStatus
 local BuildAgentDetailsStatusMenuWidth = game:DefineFastInt("BuildAgentDetailsStatusMenuWidth", 172)
 
-local function _(List, Status)
-	for _, value in List do
-		if value.status == Status then
-			return value.text
+local function getStatusFilterText(List, Status)
+	for _, Value in List do
+		if Value.status == Status then
+			return Value.text
 		end
 	end
 	return Status or "All"
 end
 
-local _ = function(p1, p2)
+local function taskMatchesSearch(p1, SearchQuery) --[[ Line: 59 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: MatchesSearchQueryModule (copy)
-	return MatchesSearchQueryModule(p1.text, p2) or MatchesSearchQueryModule(p1.description, p2)
+	return MatchesSearchQueryModule(p1.text, SearchQuery) or MatchesSearchQueryModule(p1.description, SearchQuery)
 end
 
-local _ = function(p1, Status): boolean
+local function taskMatchesStatus(p1, Status): boolean --[[ Line: 63 | Recovered 1 call inlined by the compiler ]]
 	return Status == nil or p1.status == Status
 end
 
-local _ = function(p1, p2)
-	-- upvalues: MatchesSearchQueryModule (copy)
+local function shouldIncludeTask(p1, p2)
+	-- upvalues: MatchesSearchQueryModule (copy), taskMatchesSearch (copy)
 	local SearchQuery = p2.searchQuery
-	local MatchesSearchQueryModuleResult = MatchesSearchQueryModule(p1.text, SearchQuery) or MatchesSearchQueryModule(p1.description, SearchQuery)
+	local TaskMatchesSearchResult = taskMatchesSearch(p1, SearchQuery)
 	
-	if MatchesSearchQueryModuleResult then
+	if TaskMatchesSearchResult then
 		local Status = p2.status
 		
 		if Status == nil then
 			return true
 		end
-		MatchesSearchQueryModuleResult = p1.status == Status
+		TaskMatchesSearchResult = p1.status == Status
 	end
-	return MatchesSearchQueryModuleResult
+	return TaskMatchesSearchResult
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: ReactModule (copy), UseScaledValueFunction (copy), BuildAgentDetailsStatusMenuWidth (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), SubagentTaskStatus (copy), MatchesSearchQueryModule (copy), View (copy), SearchInput (copy), Menu (copy), PopoverAlign (copy), PopoverSide (copy), InputSize (copy), Chip (copy), IconName (copy), ChipVariant (copy), ChipSize (copy), TodoListModule (copy)
+	-- upvalues: ReactModule (copy), UseScaledValueFunction (copy), BuildAgentDetailsStatusMenuWidth (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), SubagentTaskStatus (copy), MatchesSearchQueryModule (copy), View (copy), SearchInput (copy), Menu (copy), PopoverAlign (copy), PopoverSide (copy), InputSize (copy), Chip (copy), IconName (copy), ChipVariant (copy), ChipSize (copy), TodoListModule (copy), taskMatchesSearch (copy), taskMatchesStatus (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState("")
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
@@ -73,7 +76,7 @@ return ReactModule.memo(function(Frame)
 	})
 	local SearchTasks = UseLocalizationResult.searchTasks
 	local _ = UseLocalizationResult.version
-	local list = {
+	local List = {
 		{
 			id = "All",
 			status = nil,
@@ -105,45 +108,70 @@ return ReactModule.memo(function(Frame)
 			text = UseLocalizationResult.deleted
 		}
 	}
-	local config = { searchQuery = UseStateResult, status = UseStateResult1 }
+	local Data = { searchQuery = UseStateResult, status = UseStateResult1 }
 	local Items = {}
 	
-	for i, _task in Frame.group.tasks do
-		local SearchQuery = config.searchQuery
-		local MatchesSearchQueryModuleResult = MatchesSearchQueryModule(_task.text, SearchQuery) or MatchesSearchQueryModule(_task.description, SearchQuery)
+	for i, Task in Frame.group.tasks do
+		local SearchQuery = Data.searchQuery
+		local TaskMatchesSearchResult = taskMatchesSearch(Task, SearchQuery)
 		
-		if MatchesSearchQueryModuleResult then
-			local Status = config.status
-			MatchesSearchQueryModuleResult = Status == nil or _task.status == Status
+		if TaskMatchesSearchResult then
+			local Status = Data.status
+			TaskMatchesSearchResult = taskMatchesStatus(Task, Status)
 		end
-		if MatchesSearchQueryModuleResult then
+		if TaskMatchesSearchResult then
 			table.insert(Items, {
-				title = _task.text,
-				description = _task.description,
-				status = _task.status,
+				title = Task.text,
+				description = Task.description,
+				status = Task.status,
 				testId = `{Frame.testId or "build-agent-details-list"}-item-{i}`
 			})
 		end
 	end
+	local function buildStatusMenuItems()
+		-- upvalues: List (copy), UseStateResult1 (copy)
+		local List1 = {}
+		
+		for _, Value in List do
+			table.insert(List1, {
+				isDisabled = false,
+				id = Value.id,
+				text = Value.text,
+				isChecked = UseStateResult1 == Value.status
+			})
+		end
+		return List1
+	end
+	
+	local Items1 = buildStatusMenuItems()
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_2 (copy)
 		UseStateResult2_2(function(p1): boolean
 			return not p1
 		end)
 	end, {})
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2_2 (copy)
+		UseStateResult2_2(false)
+	end, {})
+	local UseResult2 = ReactModule.useCallback(function(p1)
+		-- upvalues: UseStateResult2_1 (copy), UseStateResult2_2 (copy)
+		UseStateResult2_1(if p1 == "All" then nil else p1)
+		UseStateResult2_2(false)
+	end, {})
 	local CreateElementFunction4 = ReactModule.createElement
-	local config1 = {
+	local Data1 = {
 		tag = "col gap-xxlarge size-full-0 auto-y padding-y-small",
 		LayoutOrder = Frame.LayoutOrder,
 		testId = Frame.testId or "build-agent-details-list"
 	}
-	local t = {}
+	local T = {}
 	local CreateElementFunction3 = ReactModule.createElement
-	local config11 = {
+	local Config = {
 		LayoutOrder = 1,
 		tag = "col gap-small size-full-0 auto-y"
 	}
-	local config2 = {
+	local Data11 = {
 		Search = ReactModule.createElement(SearchInput, {
 			LayoutOrder = 1,
 			text = UseStateResult,
@@ -154,65 +182,58 @@ return ReactModule.memo(function(Frame)
 		})
 	}
 	local CreateElementFunction2 = ReactModule.createElement
-	local config3 = {
+	local Config1 = {
 		LayoutOrder = 2,
 		tag = "row align-y-center gap-small size-full-0 auto-y"
 	}
-	local config4 = { VersionChip = nil }
+	local Config2 = { VersionChip = nil }
 	local CreateElementFunction1 = ReactModule.createElement
-	local config5 = {
+	local Data2 = {
 		LayoutOrder = 2,
 		align = PopoverAlign.Start,
 		isOpen = UseStateResult3,
-		items = (function()
-			-- upvalues: list (copy), UseStateResult1 (copy)
-			local List = {}
-			
-			for _, value in list do
-				table.insert(List, {
-					isDisabled = false,
-					id = value.id,
-					text = value.text,
-					isChecked = UseStateResult1 == value.status
-				})
-			end
-			return List
-		end)(),
-		onActivated = ReactModule.useCallback(function(p1)
-			-- upvalues: UseStateResult2_1 (copy), UseStateResult2_2 (copy)
-			UseStateResult2_1(if p1 == "All" then nil else p1)
-			UseStateResult2_2(false)
-		end, {}),
-		onPressedOutside = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2_2 (copy)
-			UseStateResult2_2(false)
-		end, {}),
+		items = Items1,
+		onActivated = UseResult2,
+		onPressedOutside = UseResult1,
 		side = PopoverSide.Bottom,
 		size = InputSize.Medium,
 		width = UDim.new(0, UseScaledValueResult)
 	}
-	local t1 = {}
+	local T1 = {}
 	local CreateElementFunction = ReactModule.createElement
-	local config6 = { LayoutOrder = 1 }
+	local Config3 = { LayoutOrder = 1 }
 	local Text = nil
 	
-	for _, value in list do
-		if value.status == UseStateResult1 then
-			Text = value.text
-			config6.text = Text
-			config6.trailing = IconName.ChevronLargeDown
-			config6.variant = ChipVariant.Standard
-			config6.size = ChipSize.Medium
-			config6.onActivated = UseResult
-			config6.testId = `{Frame.testId or "build-agent-details-list"}-status-filter-chip`
-			t1.StatusChip = CreateElementFunction(Chip, config6)
-			config4.StatusMenu = CreateElementFunction1(Menu, config5, t1)
-			config2.Chips = CreateElementFunction2(View, config3, config4)
-			t.Filters = CreateElementFunction3(View, config11, config2)
-			t.List = ReactModule.createElement(TodoListModule, { layoutOrder = 2, items = Items })
+	for _, Value in List do
+		if Value.status == UseStateResult1 then
+			Text = Value.text
+			Config3.text = Text
+			Config3.trailing = IconName.ChevronLargeDown
+			Config3.variant = ChipVariant.Standard
+			Config3.size = ChipSize.Medium
+			Config3.onActivated = UseResult
+			Config3.testId = `{Frame.testId or "build-agent-details-list"}-status-filter-chip`
+			T1.StatusChip = CreateElementFunction(Chip, Config3)
+			Config2.StatusMenu = CreateElementFunction1(Menu, Data2, T1)
+			Data11.Chips = CreateElementFunction2(View, Config1, Config2)
+			T.Filters = CreateElementFunction3(View, Config, Data11)
+			T.List = ReactModule.createElement(TodoListModule, { layoutOrder = 2, items = Items })
 			
-			return CreateElementFunction4(View, config1, t)
+			return CreateElementFunction4(View, Data1, T)
 		end
 	end
 	Text = UseStateResult1 or "All"
+	Config3.text = Text
+	Config3.trailing = IconName.ChevronLargeDown
+	Config3.variant = ChipVariant.Standard
+	Config3.size = ChipSize.Medium
+	Config3.onActivated = UseResult
+	Config3.testId = `{Frame.testId or "build-agent-details-list"}-status-filter-chip`
+	T1.StatusChip = CreateElementFunction(Chip, Config3)
+	Config2.StatusMenu = CreateElementFunction1(Menu, Data2, T1)
+	Data11.Chips = CreateElementFunction2(View, Config1, Config2)
+	T.Filters = CreateElementFunction3(View, Config, Data11)
+	T.List = ReactModule.createElement(TodoListModule, { layoutOrder = 2, items = Items })
+	
+	return CreateElementFunction4(View, Data1, T)
 end)

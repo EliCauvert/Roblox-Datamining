@@ -1,4 +1,7 @@
-﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local ReactModule = require(VirtualEvents.Parent.React)
 local FoundationModule = require(VirtualEvents.Parent.Foundation)
 local GetTextSizeFunction = require(VirtualEvents.Parent.Style).GetTextSize
@@ -12,18 +15,18 @@ return function(p1)
 	local BodyLarge = UseTokensResult.Typography.BodyLarge
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	
-	local function _(X, p2)
+	local function updateDescriptionHeight(X, Description) --[[ Line: 27 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: GetTextSizeFunction (upval), BodyLarge (copy), UseStateResult2 (copy)
-		UseStateResult2(GetTextSizeFunction(p2, BodyLarge.FontSize, BodyLarge.Font, Vector2.new(X, 1e999)).Y)
+		UseStateResult2(GetTextSizeFunction(Description, BodyLarge.FontSize, BodyLarge.Font, Vector2.new(X, math.huge)).Y)
 	end
 	
 	local UseResult = ReactModule.useCallback(function(Frame)
-		-- upvalues: p1 (copy), GetTextSizeFunction (upval), BodyLarge (copy), UseStateResult2 (copy)
-		UseStateResult2(GetTextSizeFunction(p1.description, BodyLarge.FontSize, BodyLarge.Font, Vector2.new(Frame.AbsoluteSize.X, 1e999)).Y)
+		-- upvalues: p1 (copy), GetTextSizeFunction (upval), BodyLarge (copy), UseStateResult2 (copy), updateDescriptionHeight (copy)
+		updateDescriptionHeight(Frame.AbsoluteSize.X, p1.description)
 	end, { p1.description })
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), GetTextSizeFunction (upval), BodyLarge (copy), UseStateResult2 (copy)
-		UseStateResult2(GetTextSizeFunction(p1.description, BodyLarge.FontSize, BodyLarge.Font, Vector2.new(p1.width, 1e999)).Y)
+		-- upvalues: p1 (copy), GetTextSizeFunction (upval), BodyLarge (copy), UseStateResult2 (copy), updateDescriptionHeight (copy)
+		updateDescriptionHeight(p1.width, p1.description)
 	end, { p1.description, p1.width })
 	local Smallest: number = p1.isExpanded and math.min(UseStateResult, p1.maxHeight) or math.min(UseStateResult, 40)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(Smallest)

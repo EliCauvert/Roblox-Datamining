@@ -1,6 +1,10 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script.Parent.Parent
+local Parent1 = Parent.Parent
 local UserInputService = game:GetService("UserInputService")
-local Default = require(Parent.Parent.PermissionsProtocol).PermissionsProtocol.default
+local Default = require(Parent1.PermissionsProtocol).PermissionsProtocol.default
 local SaveCaptureToExternalStorageModule = require(Parent.Thunks.SaveCaptureToExternalStorage)
 local SaveCapturesToExternalStorageModule = require(Parent.Thunks.SaveCapturesToExternalStorage)
 local _ = require(Parent.Types)
@@ -18,7 +22,6 @@ return function(p1, Callback, Callback1)
 				
 				return
 			end
-			return
 		elseif not IsStatusMatch then
 			Default:requestPermissions({ Default.Permissions.WRITE_MEDIA_STORAGE }):andThen(function(Result)
 				-- upvalues: Default (upval), p1 (upval), Callback1 (upval), SaveCapturesToExternalStorageModule (upval), SaveCaptureToExternalStorageModule (upval)
@@ -31,13 +34,9 @@ return function(p1, Callback, Callback1)
 					Callback1(SaveCaptureToExternalStorageModule(p1))
 				end
 			end):catch(function() end)
-			
-			return
 		else
 			if #p1 > 0 then
 				Callback1(SaveCapturesToExternalStorageModule(p1))
-				
-				return
 			else
 				Callback1(SaveCaptureToExternalStorageModule(p1))
 			end
@@ -48,8 +47,6 @@ return function(p1, Callback, Callback1)
 		if Callback then
 			assert(Callback ~= nil, "openPermissionModal is not nil")
 			Callback()
-			
-			return
 		end
 	end)
 	

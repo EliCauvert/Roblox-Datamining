@@ -1,77 +1,74 @@
-﻿local ConstantsModule = require(script.Parent.Parent.Resources.Constants)
-local VoiceAnalyticsModule = {}
-VoiceAnalyticsModule.__index = VoiceAnalyticsModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
 
-function VoiceAnalyticsModule.new(_eventStreamImpl, p1)
-	-- upvalues: VoiceAnalyticsModule (copy)
-	local config = {
+local ConstantsModule = require(script.Parent.Parent.Resources.Constants)
+local Module = {}
+Module.__index = Module
+
+function Module.new(_eventStreamImpl, p1)
+	-- upvalues: Module (copy)
+	local Data = {
 		_target = "EventIngest",
 		_eventStreamImpl = _eventStreamImpl,
 		_context = p1 or "SettingsHub"
 	}
-	setmetatable(config, VoiceAnalyticsModule)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function VoiceAnalyticsModule:onToggleMuteAll(p1)
+function Module:onToggleMuteAll(p1)
 	if p1 then
 		self:onMuteAll()
-		
-		return
 	else
 		self:onUnmuteAll()
 	end
 end
 
-function VoiceAnalyticsModule:onToggleMuteSelf(p1)
+function Module:onToggleMuteSelf(p1)
 	if p1 then
 		self:onMuteSelf()
-		
-		return
 	else
 		self:onUnmuteSelf()
 	end
 end
 
-function VoiceAnalyticsModule:onToggleMutePlayer(MutedUserId, p1)
+function Module:onToggleMutePlayer(MutedUserId, p1)
 	if p1 then
 		self:onMutePlayer(MutedUserId)
-		
-		return
 	else
 		self:onUnmutePlayer(MutedUserId)
 	end
 end
 
-function VoiceAnalyticsModule:onMuteSelf()
+function Module:onMuteSelf()
 	-- upvalues: ConstantsModule (copy)
 	self._eventStreamImpl:setRBXEventStream(self._target, self._context, ConstantsModule.VoiceAnalytics.MuteSelf, {})
 end
 
-function VoiceAnalyticsModule:onUnmuteSelf()
+function Module:onUnmuteSelf()
 	-- upvalues: ConstantsModule (copy)
 	self._eventStreamImpl:setRBXEventStream(self._target, self._context, ConstantsModule.VoiceAnalytics.UnmuteSelf, {})
 end
 
-function VoiceAnalyticsModule:onMuteAll()
+function Module:onMuteAll()
 	-- upvalues: ConstantsModule (copy)
 	self._eventStreamImpl:setRBXEventStream(self._target, self._context, ConstantsModule.VoiceAnalytics.MuteAll, {})
 end
 
-function VoiceAnalyticsModule:onUnmuteAll()
+function Module:onUnmuteAll()
 	-- upvalues: ConstantsModule (copy)
 	self._eventStreamImpl:setRBXEventStream(self._target, self._context, ConstantsModule.VoiceAnalytics.UnmuteAll, {})
 end
 
-function VoiceAnalyticsModule:onMutePlayer(MutedUserId)
+function Module:onMutePlayer(MutedUserId)
 	-- upvalues: ConstantsModule (copy)
 	self._eventStreamImpl:setRBXEventStream(self._target, self._context, ConstantsModule.VoiceAnalytics.MutePlayer, { mutedUserId = MutedUserId })
 end
 
-function VoiceAnalyticsModule:onUnmutePlayer(MutedUserId)
+function Module:onUnmutePlayer(MutedUserId)
 	-- upvalues: ConstantsModule (copy)
 	self._eventStreamImpl:setRBXEventStream(self._target, self._context, ConstantsModule.VoiceAnalytics.UnmutePlayer, { mutedUserId = MutedUserId })
 end
 
-return VoiceAnalyticsModule
+return Module

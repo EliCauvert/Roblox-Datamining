@@ -1,10 +1,14 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local DashModule = require(Parent.Dash)
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local UseCallbackFunction = ReactModule.useCallback
 local UseMemoFunction = ReactModule.useMemo
-local View = require(Parent.Foundation).View
+local View = FoundationModule.View
 local TextOverlayModule = require(MomentsCommon.Components.TextOverlay)
 local ClampOverlayPositionModule = require(MomentsCommon.Utils.clampOverlayPosition)
 local GetCropSizeModule = require(MomentsCommon.Utils.getCropSize)
@@ -56,9 +60,13 @@ return function(p1)
 	end, { UseMemoResult1, p1.itemSize })
 	local UseCallbackResult = UseCallbackFunction(function(p2)
 		-- upvalues: TextOverlayEdit (copy), p1 (copy), ClampOverlayPositionModule (upval), UseMemoResult1 (copy), UseStateResult (copy), UseMemoResult3 (copy), UseMemoResult2_1 (copy), DashModule (upval)
-		return if TextOverlayEdit then DashModule.joinDeep(TextOverlayEdit, {
-			position = if p1.clampToBoundsEnabled == true then ClampOverlayPositionModule(p2, UseMemoResult1, UseStateResult, UseMemoResult3, UseMemoResult2_1) else p2
-		}) else nil
+		if TextOverlayEdit then
+			local ClampOverlayPositionModuleResult = if p1.clampToBoundsEnabled == true then ClampOverlayPositionModule(p2, UseMemoResult1, UseStateResult, UseMemoResult3, UseMemoResult2_1) else p2
+			
+			return DashModule.joinDeep(TextOverlayEdit, { position = ClampOverlayPositionModuleResult })
+		else
+			return nil
+		end
 	end, {
 		TextOverlayEdit, p1.clampToBoundsEnabled, UseMemoResult1, UseStateResult,
 		UseMemoResult3, UseMemoResult2_1
@@ -70,8 +78,6 @@ return function(p1)
 		
 		if UseCallbackResultResult then
 			p1.onTextOverlayDragEnd({ UseCallbackResultResult })
-			
-			return
 		end
 	end, { p1.onTextOverlayDragEnd, UseCallbackResult })
 	local UseCallbackResult2 = UseCallbackFunction(function(Frame)
@@ -82,8 +88,6 @@ return function(p1)
 				-- upvalues: AbsoluteSize (copy)
 				return if AbsoluteSize1 == AbsoluteSize then AbsoluteSize1 else AbsoluteSize
 			end)
-			
-			return
 		end
 	end, { p1.clampToBoundsEnabled })
 	ReactModule.useEffect(function()
@@ -95,8 +99,6 @@ return function(p1)
 			p1.onTextOverlayDragEnd({
 				DashModule.joinDeep(TextOverlayEdit, { position = ClampOverlayPositionModuleResult })
 			})
-			
-			return
 		end
 	end, {
 		p1.clampToBoundsEnabled, p1.onTextOverlayDragEnd, TextOverlayEdit,
@@ -109,9 +111,9 @@ return function(p1)
 			local VisualScale = p1.visualScale
 			
 			return ReactModule.createElement(TextOverlayModule, {
-				additionalScale = if VisualScale == nil then UseMemoResult2 elseif typeof(VisualScale) == "number" then UseMemoResult2 * VisualScale else VisualScale:map(function(p2)
+				additionalScale = if VisualScale == nil then UseMemoResult2 elseif typeof(VisualScale) == "number" then UseMemoResult2 * VisualScale else VisualScale:map(function(Scale)
 					-- upvalues: UseMemoResult2 (upval)
-					return UseMemoResult2 * p2
+					return UseMemoResult2 * Scale
 				end),
 				boundingUI = if p1.unboundedDragEnabled == true then nil elseif IsClampToBoundsEnabled then UseRefResult1.current else UseRefResult.current,
 				containerRef = UseRefResult2,
@@ -139,20 +141,24 @@ return function(p1)
 		UseCallbackResult1
 	})
 	
-	return if p1.textOverlayEdits and #p1.textOverlayEdits ~= 0 then ReactModule.createElement(View, {
-		tag = "position-center-center anchor-center-center",
-		ref = UseRefResult,
-		Size = UseMemoResult,
-		ZIndex = p1.zIndex or 1
-	}, {
-		VisibleBounds = if p1.clampToBoundsEnabled == true then ReactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			AnchorPoint = Vector2.zero,
-			Position = UDim2.fromOffset(UseMemoResult3.X, UseMemoResult3.Y),
-			ref = UseRefResult1,
-			Size = UDim2.fromOffset(UseMemoResult2_1.X, UseMemoResult2_1.Y)
-		}) else nil,
-		TextOverlay = UseCallbackResult3(TextOverlayEdit)
-	}) else nil
+	if p1.textOverlayEdits and #p1.textOverlayEdits ~= 0 then
+		return ReactModule.createElement(View, {
+			tag = "position-center-center anchor-center-center",
+			ref = UseRefResult,
+			Size = UseMemoResult,
+			ZIndex = p1.zIndex or 1
+		}, {
+			VisibleBounds = if p1.clampToBoundsEnabled == true then ReactModule.createElement("Frame", {
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				AnchorPoint = Vector2.zero,
+				Position = UDim2.fromOffset(UseMemoResult3.X, UseMemoResult3.Y),
+				ref = UseRefResult1,
+				Size = UDim2.fromOffset(UseMemoResult2_1.X, UseMemoResult2_1.Y)
+			}) else nil,
+			TextOverlay = UseCallbackResult3(TextOverlayEdit)
+		})
+	else
+		return nil
+	end
 end

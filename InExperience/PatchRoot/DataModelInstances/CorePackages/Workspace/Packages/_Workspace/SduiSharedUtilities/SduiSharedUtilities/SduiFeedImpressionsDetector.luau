@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.AppCommonLib)
 local PageContext = require(Parent.AppPageShell).PageContext
@@ -23,23 +26,22 @@ return function(p1)
 		local List2 = {}
 		local List3 = {}
 		
-		for _, value in List do
-			if value > 0 then
-				local CurrentEntry = Current and Current[value]
-				
-				if CurrentEntry == nil then
-					SduiContext.dependencies.logger.reportError(SduiErrorType.FailedToLogFeedImpressions, {
-						name = "SduiFeedImpressionsDetector",
-						message = `feed item index {value} detected with no matching componentConfig`
-					}, SduiContext.appPage)
-				else
-					local ComponentType = FindAnalyticsFieldFunction("componentType", CurrentEntry.analyticsData) or (SduiBuilder.getComponentType(CurrentEntry, SduiContext) or "unknown")
-					local CollectionId = FindAnalyticsFieldFunction("collectionId", CurrentEntry.analyticsData)
-					local Text: string = if CollectionId == nil then "" else tostring(CollectionId)
-					table.insert(List1, value)
-					table.insert(List2, Text)
-					table.insert(List3, (tostring(ComponentType)))
-				end
+		for _, Value in List do
+			if Value <= 0 then continue end
+			local CurrentEntry = Current and Current[Value]
+			
+			if CurrentEntry == nil then
+				SduiContext.dependencies.logger.reportError(SduiErrorType.FailedToLogFeedImpressions, {
+					name = "SduiFeedImpressionsDetector",
+					message = `feed item index {Value} detected with no matching componentConfig`
+				}, SduiContext.appPage)
+			else
+				local ComponentType = FindAnalyticsFieldFunction("componentType", CurrentEntry.analyticsData) or (SduiBuilder.getComponentType(CurrentEntry, SduiContext) or "unknown")
+				local CollectionId = FindAnalyticsFieldFunction("collectionId", CurrentEntry.analyticsData)
+				local Text: string = if CollectionId == nil then "" else tostring(CollectionId)
+				table.insert(List1, Value)
+				table.insert(List2, Text)
+				table.insert(List3, (tostring(ComponentType)))
 			end
 		end
 		if #List1 > 0 then

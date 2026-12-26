@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local Parent = script.Parent.Parent
 local Workspace = game:GetService("Workspace")
 local _ = require(Parent.types)
 local SetPromptStateModule = require(Parent.Actions.SetPromptState)
@@ -20,7 +23,8 @@ return function(p1)
 	-- upvalues: ThunkModule (copy), Workspace (copy), PurchaseCompleteRecievedModule (copy), InExperienceOffersModule (copy), FFlagRefetchBothOfferKeysAfterPurchaseModule (copy), GetFeatureKeyForSurfaceModule (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy), SendUnifiedPurchaseEventLogModule (copy), UnifiedPurchaseEventNameEnumModule (copy), FFlagCompletePurchaseLogProductUniverseIdModule (copy), FFlagSkipCompletionModalForMarketplace (copy), SetPromptStateModule (copy), PromptStateModule (copy), CompleteRequestModule (copy)
 	return ThunkModule.new(script.Name, {}, function(p2, _)
 		-- upvalues: Workspace (upval), PurchaseCompleteRecievedModule (upval), InExperienceOffersModule (upval), FFlagRefetchBothOfferKeysAfterPurchaseModule (upval), GetFeatureKeyForSurfaceModule (upval), p1 (copy), LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), SendUnifiedPurchaseEventLogModule (upval), UnifiedPurchaseEventNameEnumModule (upval), FFlagCompletePurchaseLogProductUniverseIdModule (upval), FFlagSkipCompletionModalForMarketplace (upval), SetPromptStateModule (upval), PromptStateModule (upval), CompleteRequestModule (upval)
-		local DistributedGameTimeDelta = Workspace.DistributedGameTime - p2:getState().purchasingStartTime
+		local PurchasingStartTime = p2:getState().purchasingStartTime
+		local DistributedGameTimeDelta = Workspace.DistributedGameTime - PurchasingStartTime
 		p2:dispatch(PurchaseCompleteRecievedModule())
 		p2:flush()
 		local PurchaseAnalyticsMetadata = p2:getState().purchaseAnalyticsMetadata
@@ -32,10 +36,10 @@ return function(p1)
 			local GetOffersForKeyFunction = InExperienceOffersModule.Utils.getOffersForKey
 			
 			if FFlagRefetchBothOfferKeysAfterPurchaseModule then
-				local list = { FeatureKeys.RobloxShop, FeatureKeys.DeveloperShop }
+				local List = { FeatureKeys.RobloxShop, FeatureKeys.DeveloperShop }
 				
-				if InExperienceOffersModule.Utils.hasOfferForAnyKey(Offers, list) then
-					OffersStore.fetchOffers(list)
+				if InExperienceOffersModule.Utils.hasOfferForAnyKey(Offers, List) then
+					OffersStore.fetchOffers(List)
 				end
 			elseif GetFeatureKeyForSurfaceModule(PurchaseAnalyticsMetadata.surface) == FeatureKeys.RobloxShop then
 				if GetOffersForKeyFunction(Offers, FeatureKeys.RobloxShop) ~= nil then
@@ -51,9 +55,9 @@ return function(p1)
 			local PostPurchaseActionsState = State.postPurchaseActionsState or {}
 			
 			if PostPurchaseActions then
-				for _, postPurchaseAction in ipairs(PostPurchaseActions) do
-					if postPurchaseAction and postPurchaseAction.actionKey and postPurchaseAction.isActionSelected ~= nil then
-						PostPurchaseActionsState[postPurchaseAction.actionKey] = postPurchaseAction.isActionSelected
+				for _, PostPurchaseAction in ipairs(PostPurchaseActions) do
+					if PostPurchaseAction and PostPurchaseAction.actionKey and PostPurchaseAction.isActionSelected ~= nil then
+						PostPurchaseActionsState[PostPurchaseAction.actionKey] = PostPurchaseAction.isActionSelected
 					end
 				end
 			end

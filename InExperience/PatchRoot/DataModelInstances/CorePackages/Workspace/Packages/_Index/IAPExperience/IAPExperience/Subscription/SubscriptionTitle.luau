@@ -1,11 +1,15 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local UIBloxModule = require(Parent.UIBlox)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
 local ReactModule = require(Parent.React)
 local WithStyleFunction = UIBloxModule.Style.withStyle
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
+local RoactModule = require(Parent.Roact)
 local TModule = require(Parent.t)
-local SubscriptionTitle = require(Parent.Roact).PureComponent:extend("SubscriptionTitle")
+local SubscriptionTitle = RoactModule.PureComponent:extend("SubscriptionTitle")
 SubscriptionTitle.validateProps = TModule.strictInterface({
 	name = TModule.string,
 	displayPrice = TModule.string,
@@ -17,7 +21,7 @@ SubscriptionTitle.validateProps = TModule.strictInterface({
 	itemIcon = TModule.any
 })
 
-local function _(p1, p2)
+local function createSubscriptionInfo(p1, p2)
 	-- upvalues: WithStyleFunction (copy), ReactModule (copy), NormalizeFontFaceFunction (copy)
 	return WithStyleFunction(function(p3)
 		-- upvalues: ReactModule (upval), p1 (copy), p2 (copy), NormalizeFontFaceFunction (upval)
@@ -121,7 +125,7 @@ end
 
 local function createCompactSubscriptionTitle(Props)
 	-- upvalues: ReactModule (copy), ImageSetLabel (copy), WithStyleFunction (copy), NormalizeFontFaceFunction (copy)
-	local v1 = true
+	local Enabled = true
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -144,7 +148,7 @@ local function createCompactSubscriptionTitle(Props)
 			Image = Props.itemIcon
 		}),
 		SubscriptionInfo = WithStyleFunction(function(p1)
-			-- upvalues: ReactModule (upval), Props (copy), v1 (copy), NormalizeFontFaceFunction (upval)
+			-- upvalues: ReactModule (upval), Props (copy), Enabled (copy), NormalizeFontFaceFunction (upval)
 			local Theme = p1.Theme
 			
 			return ReactModule.createElement("Frame", {
@@ -155,7 +159,7 @@ local function createCompactSubscriptionTitle(Props)
 			}, {
 				Layout = ReactModule.createElement("UIListLayout", {
 					SortOrder = Enum.SortOrder.LayoutOrder,
-					HorizontalAlignment = v1 and Enum.HorizontalAlignment.Left or Enum.HorizontalAlignment.Center,
+					HorizontalAlignment = Enabled and Enum.HorizontalAlignment.Left or Enum.HorizontalAlignment.Center,
 					Padding = UDim.new(0, 8)
 				})
 			}, {
@@ -168,7 +172,7 @@ local function createCompactSubscriptionTitle(Props)
 					TextColor3 = Theme.TextEmphasis.Color,
 					TextTransparency = Theme.TextEmphasis.Transparency,
 					FontFace = NormalizeFontFaceFunction(p1.Tokens.Typography.BodyLarge.Font),
-					TextXAlignment = v1 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
+					TextXAlignment = Enabled and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
 					LayoutOrder = Props.layoutOrder
 				})
 			}, {
@@ -181,7 +185,7 @@ local function createCompactSubscriptionTitle(Props)
 					TextColor3 = Theme.TextEmphasis.Color,
 					TextTransparency = Theme.TextEmphasis.Transparency,
 					FontFace = NormalizeFontFaceFunction(p1.Tokens.Typography.BodyLarge.Font),
-					TextXAlignment = v1 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
+					TextXAlignment = Enabled and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
 					LayoutOrder = Props.layoutOrder + 1
 				})
 			}, {
@@ -195,7 +199,7 @@ local function createCompactSubscriptionTitle(Props)
 				}, {
 					Layout = ReactModule.createElement("UIListLayout", {
 						SortOrder = Enum.SortOrder.LayoutOrder,
-						HorizontalAlignment = v1 and Enum.HorizontalAlignment.Left or Enum.HorizontalAlignment.Center,
+						HorizontalAlignment = Enabled and Enum.HorizontalAlignment.Left or Enum.HorizontalAlignment.Center,
 						FillDirection = Enum.FillDirection.Horizontal
 					}),
 					Price = ReactModule.createElement("TextLabel", {
@@ -208,7 +212,7 @@ local function createCompactSubscriptionTitle(Props)
 						TextColor3 = Theme.TextEmphasis.Color,
 						TextTransparency = Theme.TextDefault.Transparency,
 						FontFace = NormalizeFontFaceFunction(p1.Tokens.Typography.BodyLarge.Font),
-						TextXAlignment = v1 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
+						TextXAlignment = Enabled and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
 						LayoutOrder = Props.layoutOrder + 1,
 						AutomaticSize = Enum.AutomaticSize.X
 					}),
@@ -222,7 +226,7 @@ local function createCompactSubscriptionTitle(Props)
 						TextColor3 = Theme.TextDefault.Color,
 						TextTransparency = Theme.TextDefault.Transparency,
 						FontFace = NormalizeFontFaceFunction(p1.Tokens.Typography.BodyLarge.Font),
-						TextXAlignment = v1 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
+						TextXAlignment = Enabled and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
 						LayoutOrder = Props.layoutOrder + 1,
 						AutomaticSize = Enum.AutomaticSize.X
 					})
@@ -236,7 +240,7 @@ local function createCompactSubscriptionTitle(Props)
 					Text = Props.disclaimerText,
 					TextColor3 = Theme.TextDefault.Color,
 					FontFace = NormalizeFontFaceFunction(p1.Tokens.Typography.BodyLarge.Font),
-					TextXAlignment = v1 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
+					TextXAlignment = Enabled and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
 					LayoutOrder = Props.layoutOrder + 3
 				})
 			})
@@ -246,7 +250,7 @@ end
 
 local function createNormalSubscriptionTitle(Props)
 	-- upvalues: ReactModule (copy), ImageSetLabel (copy), WithStyleFunction (copy), NormalizeFontFaceFunction (copy)
-	local v1 = false
+	local Enabled = false
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -269,7 +273,7 @@ local function createNormalSubscriptionTitle(Props)
 			Image = Props.itemIcon
 		}),
 		SubscriptionInfo = WithStyleFunction(function(p1)
-			-- upvalues: ReactModule (upval), Props (copy), v1 (copy), NormalizeFontFaceFunction (upval)
+			-- upvalues: ReactModule (upval), Props (copy), Enabled (copy), NormalizeFontFaceFunction (upval)
 			local Theme = p1.Theme
 			
 			return ReactModule.createElement("Frame", {
@@ -280,7 +284,7 @@ local function createNormalSubscriptionTitle(Props)
 			}, {
 				Layout = ReactModule.createElement("UIListLayout", {
 					SortOrder = Enum.SortOrder.LayoutOrder,
-					HorizontalAlignment = v1 and Enum.HorizontalAlignment.Left or Enum.HorizontalAlignment.Center,
+					HorizontalAlignment = Enabled and Enum.HorizontalAlignment.Left or Enum.HorizontalAlignment.Center,
 					Padding = UDim.new(0, 8)
 				})
 			}, {
@@ -293,7 +297,7 @@ local function createNormalSubscriptionTitle(Props)
 					TextColor3 = Theme.TextEmphasis.Color,
 					TextTransparency = Theme.TextEmphasis.Transparency,
 					FontFace = NormalizeFontFaceFunction(p1.Tokens.Typography.BodyLarge.Font),
-					TextXAlignment = v1 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
+					TextXAlignment = Enabled and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
 					LayoutOrder = Props.layoutOrder
 				})
 			}, {
@@ -306,7 +310,7 @@ local function createNormalSubscriptionTitle(Props)
 					TextColor3 = Theme.TextEmphasis.Color,
 					TextTransparency = Theme.TextEmphasis.Transparency,
 					FontFace = NormalizeFontFaceFunction(p1.Tokens.Typography.BodyLarge.Font),
-					TextXAlignment = v1 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
+					TextXAlignment = Enabled and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
 					LayoutOrder = Props.layoutOrder + 1
 				})
 			}, {
@@ -320,7 +324,7 @@ local function createNormalSubscriptionTitle(Props)
 				}, {
 					Layout = ReactModule.createElement("UIListLayout", {
 						SortOrder = Enum.SortOrder.LayoutOrder,
-						HorizontalAlignment = v1 and Enum.HorizontalAlignment.Left or Enum.HorizontalAlignment.Center,
+						HorizontalAlignment = Enabled and Enum.HorizontalAlignment.Left or Enum.HorizontalAlignment.Center,
 						FillDirection = Enum.FillDirection.Horizontal
 					}),
 					Price = ReactModule.createElement("TextLabel", {
@@ -333,7 +337,7 @@ local function createNormalSubscriptionTitle(Props)
 						TextColor3 = Theme.TextEmphasis.Color,
 						TextTransparency = Theme.TextDefault.Transparency,
 						FontFace = NormalizeFontFaceFunction(p1.Tokens.Typography.BodyLarge.Font),
-						TextXAlignment = v1 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
+						TextXAlignment = Enabled and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
 						LayoutOrder = Props.layoutOrder + 1,
 						AutomaticSize = Enum.AutomaticSize.X
 					}),
@@ -347,7 +351,7 @@ local function createNormalSubscriptionTitle(Props)
 						TextColor3 = Theme.TextDefault.Color,
 						TextTransparency = Theme.TextDefault.Transparency,
 						FontFace = NormalizeFontFaceFunction(p1.Tokens.Typography.BodyLarge.Font),
-						TextXAlignment = v1 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
+						TextXAlignment = Enabled and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
 						LayoutOrder = Props.layoutOrder + 1,
 						AutomaticSize = Enum.AutomaticSize.X
 					})
@@ -361,7 +365,7 @@ local function createNormalSubscriptionTitle(Props)
 					Text = Props.disclaimerText,
 					TextColor3 = Theme.TextDefault.Color,
 					FontFace = NormalizeFontFaceFunction(p1.Tokens.Typography.BodyLarge.Font),
-					TextXAlignment = v1 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
+					TextXAlignment = Enabled and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
 					LayoutOrder = Props.layoutOrder + 3
 				})
 			})
@@ -369,13 +373,17 @@ local function createNormalSubscriptionTitle(Props)
 	})
 end
 
-function SubscriptionTitle:getTitleHeight(p1: number): number
-	return if p1 > 216 then 216 else 96
+function SubscriptionTitle:getTitleHeight(A: number): number
+	return if A > 216 then 216 else 96
 end
 
 function SubscriptionTitle.render(p1)
 	-- upvalues: createNormalSubscriptionTitle (copy), createCompactSubscriptionTitle (copy)
-	return if p1.props.contentHeight > 216 then createNormalSubscriptionTitle(p1.props) else createCompactSubscriptionTitle(p1.props)
+	if p1.props.contentHeight > 216 then
+		return createNormalSubscriptionTitle(p1.props)
+	else
+		return createCompactSubscriptionTitle(p1.props)
+	end
 end
 
 return SubscriptionTitle

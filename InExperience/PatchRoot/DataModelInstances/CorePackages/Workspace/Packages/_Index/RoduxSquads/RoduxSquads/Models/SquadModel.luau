@@ -1,17 +1,20 @@
-﻿local Parent = script:FindFirstAncestor("RoduxSquads").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script:FindFirstAncestor("RoduxSquads").Parent
 local SquadInviteeModelModule = require(script.Parent.SquadInviteeModel)
 local SquadMemberModelModule = require(script.Parent.SquadMemberModel)
 local SquadSelfPermissionsModelModule = require(script.Parent.SquadSelfPermissionsModel)
 local CryoModule = require(Parent.Cryo)
 local TModule = require(Parent.t)
 local FFlagEnableSquadRegroupExperimentation = require(Parent.SharedFlags).FFlagEnableSquadRegroupExperimentation
-local SquadModelModule = {}
+local Module = {}
 
-function SquadModelModule.new(p1)
-	-- upvalues: SquadModelModule (copy)
-	assert(SquadModelModule.isValid(p1))
-	SquadModelModule.__index = SquadModelModule
-	setmetatable(p1, SquadModelModule)
+function Module.new(p1)
+	-- upvalues: Module (copy)
+	assert(Module.isValid(p1))
+	Module.__index = Module
+	setmetatable(p1, Module)
 	
 	return p1
 end
@@ -20,36 +23,38 @@ function tryGetSquadId(p1)
 	return p1.groupUpId or p1.squadId
 end
 
-function SquadModelModule.mock(p1)
-	-- upvalues: CryoModule (copy), SquadMemberModelModule (copy), SquadInviteeModelModule (copy), SquadModelModule (copy), FFlagEnableSquadRegroupExperimentation (copy)
-	local P2 = p1 or {}
-	local config = {
+function Module.mock(p1)
+	-- upvalues: CryoModule (copy), SquadMemberModelModule (copy), SquadInviteeModelModule (copy), Module (copy), FFlagEnableSquadRegroupExperimentation (copy)
+	local p2 = p1 or {}
+	local MapResult = CryoModule.List.map(p2.members or { { userId = 1234 } }, function(p3)
+		-- upvalues: SquadMemberModelModule (upval)
+		return SquadMemberModelModule.mock(p3)
+	end)
+	local MapResult1 = CryoModule.List.map(p2.invitees or { { userId = 2345, invitedAtTimestampMs = 3333333 } }, function(p3)
+		-- upvalues: SquadInviteeModelModule (upval)
+		return SquadInviteeModelModule.mock(p3)
+	end)
+	local Flags = {
 		canSeeRegroupPromptToast = false,
 		canSeeRegroupJoinButton = false
 	}
 	
-	return (SquadModelModule.new({
-		squadId = tryGetSquadId(P2) or "12345",
-		initiatorId = P2.initiatorId or 54321,
-		createdAtTime = P2.createdAtTime or "2024-07-19T21:02:47.777+00:00",
-		updatedAtTime = P2.updatedAtTime or "2024-07-19T21:02:47.777+00:00",
-		deletedAtTime = P2.deletedAtTime,
-		parentChannelId = P2.parentChannelId or "23456",
-		members = CryoModule.List.map(P2.members or { { userId = 1234 } }, function(p2)
-			-- upvalues: SquadMemberModelModule (upval)
-			return SquadMemberModelModule.mock(p2)
-		end),
-		invitees = CryoModule.List.map(P2.invitees or { { userId = 2345, invitedAtTimestampMs = 3333333 } }, function(p2)
-			-- upvalues: SquadInviteeModelModule (upval)
-			return SquadInviteeModelModule.mock(p2)
-		end),
-		selfPermissions = if FFlagEnableSquadRegroupExperimentation then P2.selfPermissions or config else nil
+	return (Module.new({
+		squadId = tryGetSquadId(p2) or "12345",
+		initiatorId = p2.initiatorId or 54321,
+		createdAtTime = p2.createdAtTime or "2024-07-19T21:02:47.777+00:00",
+		updatedAtTime = p2.updatedAtTime or "2024-07-19T21:02:47.777+00:00",
+		deletedAtTime = p2.deletedAtTime,
+		parentChannelId = p2.parentChannelId or "23456",
+		members = MapResult,
+		invitees = MapResult1,
+		selfPermissions = if FFlagEnableSquadRegroupExperimentation then p2.selfPermissions or Flags else nil
 	}))
 end
 
-function SquadModelModule.format(p1)
-	-- upvalues: CryoModule (copy), SquadMemberModelModule (copy), SquadInviteeModelModule (copy), SquadModelModule (copy), FFlagEnableSquadRegroupExperimentation (copy)
-	return (SquadModelModule.new({
+function Module.format(p1)
+	-- upvalues: CryoModule (copy), SquadMemberModelModule (copy), SquadInviteeModelModule (copy), Module (copy), FFlagEnableSquadRegroupExperimentation (copy)
+	return (Module.new({
 		createdAtTime = p1.createdAtTime,
 		deletedAtTime = p1.deletedAtTime,
 		initiatorId = p1.initiatorId,
@@ -68,7 +73,7 @@ function SquadModelModule.format(p1)
 	}))
 end
 
-SquadModelModule.isValid = TModule.strictInterface({
+Module.isValid = TModule.strictInterface({
 	createdAtTime = TModule.string,
 	deletedAtTime = TModule.optional(TModule.string),
 	initiatorId = TModule.number,
@@ -80,4 +85,4 @@ SquadModelModule.isValid = TModule.strictInterface({
 	selfPermissions = if FFlagEnableSquadRegroupExperimentation then TModule.optional(SquadSelfPermissionsModelModule.isValid) else TModule.none
 })
 
-return SquadModelModule
+return Module

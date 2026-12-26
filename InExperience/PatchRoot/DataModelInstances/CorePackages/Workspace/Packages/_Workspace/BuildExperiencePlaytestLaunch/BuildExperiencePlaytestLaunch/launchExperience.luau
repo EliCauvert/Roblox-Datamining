@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperiencePlaytestLaunch").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperiencePlaytestLaunch").Parent
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagBuildExperienceLibrary = SharedFlagsModule.FFlagBuildExperienceLibrary
 local FFlagConnectionRelaunchBuildPlaytest = SharedFlagsModule.FFlagConnectionRelaunchBuildPlaytest
@@ -7,11 +10,12 @@ local FFlagEnableDeferredAssetManagerService = SharedFlagsModule.FFlagEnableDefe
 local FFlagLuaAppPrivatePlaytestEarlyTesting = SharedFlagsModule.FFlagLuaAppPrivatePlaytestEarlyTesting
 local FFlagLuaAppPrivatePlaytestWithoutBuildMode = SharedFlagsModule.FFlagLuaAppPrivatePlaytestWithoutBuildMode
 local FFlagLuaAppPlayButtonShowedMaturityRating = SharedFlagsModule.FFlagLuaAppPlayButtonShowedMaturityRating
+local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local ExperienceServiceModule = require(Parent.ExperienceService)
 local ExperienceService = ExperienceServiceModule.ExperienceService
 local GameParams = ExperienceServiceModule.GameParams
 local BuildModeLaunchModule = require(script.Parent.BuildModeLaunch)
-local Debug = require(Parent.DataHydration.CreatorAgentChat).debug
+local Debug = CreatorAgentChatModule.debug
 
 return function(JoiningPlaceId, Source, p1, p2, p3, Enabled)
 	-- upvalues: FFlagLuaAppPrivatePlaytestEarlyTesting (copy), FFlagLuaAppPrivatePlaytestWithoutBuildMode (copy), BuildModeLaunchModule (copy), FFlagConnectionRelaunchBuildPlaytest (copy), GameParams (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy), FFlagBuildExperienceLibrary (copy), Parent (copy), FFlagDeferInExperienceRbxmDownload (copy), FFlagEnableDeferredAssetManagerService (copy), Debug (copy), ExperienceService (copy)

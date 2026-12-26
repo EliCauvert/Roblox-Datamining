@@ -1,4 +1,7 @@
-﻿return function(p1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.1ms ]]
+
+return function(p1)
 	local Parent = script.Parent.Parent
 	local ReactGlobalsModule = require(Parent.ReactGlobals)
 	local SharedModule = require(Parent.Shared)
@@ -7,29 +10,29 @@
 	local SchedulerFeatureFlagsModule = require(script.Parent.SchedulerFeatureFlags)
 	local EnableSchedulerDebugging = SchedulerFeatureFlagsModule.enableSchedulerDebugging
 	local EnableProfiling = SchedulerFeatureFlagsModule.enableProfiling
-	local P0 = p1 or require(script.Parent.SchedulerHostConfig)
-	local RequestHostCallbackFunction = P0.requestHostCallback
-	local RequestHostTimeoutFunction = P0.requestHostTimeout
-	local CancelHostTimeoutFunction = P0.cancelHostTimeout
-	local ShouldYieldToHost = P0.shouldYieldToHost
-	local GetCurrentTimeFunction = P0.getCurrentTime
-	local ForceFrameRate = P0.forceFrameRate
-	local RequestPaint = P0.requestPaint
-	local SetSchedulerFlags = P0.setSchedulerFlags
-	local GetSchedulerFlags = P0.getSchedulerFlags
+	local p2 = p1 or require(script.Parent.SchedulerHostConfig)
+	local RequestHostCallbackFunction = p2.requestHostCallback
+	local RequestHostTimeoutFunction = p2.requestHostTimeout
+	local CancelHostTimeoutFunction = p2.cancelHostTimeout
+	local ShouldYieldToHost = p2.shouldYieldToHost
+	local GetCurrentTimeFunction = p2.getCurrentTime
+	local ForceFrameRate = p2.forceFrameRate
+	local RequestPaint = p2.requestPaint
+	local SetSchedulerFlags = p2.setSchedulerFlags
+	local GetSchedulerFlags = p2.getSchedulerFlags
 	local NoYieldModule = require(script.Parent.NoYield)
 	local Callback2 = nil
 	local Callback = nil
 	local Callback1 = nil
 	
-	local function _(p2, p3)
+	local function v15(p3, p4) --[[ Line: 51 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: Callback (ref)
-		local v1 = #p2 + 1
-		p2[v1] = p3
-		Callback(p2, p3, v1)
+		local A = #p3 + 1
+		p3[A] = p4
+		Callback(p3, p4, A)
 	end
 	
-	local _ = function(Entry)
+	local function _(Entry)
 		return Entry[1]
 	end
 	
@@ -50,48 +53,48 @@
 		return Entry1
 	end
 	
-	Callback = function(p2, p3, Floored: number)
+	Callback = function(p3, p4, Floored: number)
 		-- upvalues: Callback2 (ref)
 		while true do
 			local Floored1 = math.floor(Floored / 2)
-			local v1 = p2[Floored1]
-			if v1 == nil or Callback2(v1, p3) <= 0 then return end
-			p2[Floored1] = p3
-			p2[Floored] = v1
+			local v1 = p3[Floored1]
+			if v1 == nil or not (Callback2(v1, p4) > 0) then return end
+			p3[Floored1] = p4
+			p3[Floored] = v1
 			Floored = Floored1
 		end
 	end
 	
-	Callback1 = function(p4, p5, Key: number)
+	Callback1 = function(p5, p6, Key: number)
 		-- upvalues: Callback2 (ref)
-		local CountP6 = #p4
+		local CountP6 = #p5
 		while Key < CountP6 do
 			local ScaledKey = Key * 2
-			local v2 = p4[ScaledKey]
+			local v2 = p5[ScaledKey]
 			local NewScaledKey = ScaledKey + 1
-			local v3 = p4[NewScaledKey]
+			local v3 = p5[NewScaledKey]
 			
-			if v2 == nil or Callback2(v2, p5) >= 0 then
-				if v3 == nil or Callback2(v3, p5) >= 0 then break end
-				p4[Key] = v3
-				p4[NewScaledKey] = p5
+			if v2 == nil or not (Callback2(v2, p6) < 0) then
+				if v3 == nil or not (Callback2(v3, p6) < 0) then break end
+				p5[Key] = v3
+				p5[NewScaledKey] = p6
 				Key = NewScaledKey
-			elseif v3 == nil or Callback2(v3, v2) >= 0 then
-				p4[Key] = v2
-				p4[ScaledKey] = p5
+			elseif v3 == nil or not (Callback2(v3, v2) < 0) then
+				p5[Key] = v2
+				p5[ScaledKey] = p6
 				Key = ScaledKey
 			else
-				p4[Key] = v3
-				p4[NewScaledKey] = p5
+				p5[Key] = v3
+				p5[NewScaledKey] = p6
 				Key = NewScaledKey
 			end
 		end
 	end
 	
-	Callback2 = function(p6, p7)
-		local SortIndexDelta = p6.sortIndex - p7.sortIndex
+	Callback2 = function(p7, p8)
+		local SortIndexDelta = p7.sortIndex - p8.sortIndex
 		
-		return if SortIndexDelta == 0 then p6.id - p7.id else SortIndexDelta
+		return if SortIndexDelta == 0 then p7.id - p8.id else SortIndexDelta
 	end
 	
 	local SchedulerPrioritiesModule = require(script.Parent.SchedulerPriorities)
@@ -111,8 +114,8 @@
 	local MarkTaskStartFunction = SchedulerProfilingModule.markTaskStart
 	local StopLoggingProfilingEvents = SchedulerProfilingModule.stopLoggingProfilingEvents
 	local StartLoggingProfilingEvents = SchedulerProfilingModule.startLoggingProfilingEvents
-	local t = {}
-	local t1 = {}
+	local T = {}
+	local T1 = {}
 	local Id = 1
 	local Flag = false
 	local v4 = nil
@@ -124,77 +127,71 @@
 	local v5 = nil
 	local Callback3 = nil
 	
-	local function advanceTimers(p6)
-		-- upvalues: t1 (copy), Callback1 (ref), t (copy), Callback (ref), EnableProfiling (copy), MarkTaskStartFunction (copy)
-		local Entry = t1[1]
+	local function advanceTimers(p7)
+		-- upvalues: T1 (copy), Callback1 (ref), T (copy), Callback (ref), EnableProfiling (copy), MarkTaskStartFunction (copy), v15 (copy)
+		local Entry = T1[1]
 		while Entry ~= nil do
 			if Entry.callback == nil then
-				local Entry1 = t1[1]
-				local NoEntry = Entry1 == nil
-				local Entry2 = nil
+				local Entry1 = T1[1]
 				
-				if not NoEntry then
-					Entry2 = t1[#t1]
-					t1[#t1] = nil
-					NoEntry = Entry2 == Entry1
-				end
-				if not NoEntry then
-					t1[1] = Entry2
-					Callback1(t1, Entry2, 1)
+				if Entry1 ~= nil then
+					local Entry2 = T1[#T1]
+					T1[#T1] = nil
+					
+					if Entry2 ~= Entry1 then
+						T1[1] = Entry2
+						Callback1(T1, Entry2, 1)
+					end
 				end
 			else
-				if Entry.startTime > p6 then break end
-				local Entry3 = t1[1]
-				local NoEntry1 = Entry3 == nil
-				local Entry4 = nil
+				if not (Entry.startTime <= p7) then break end
+				local Entry3 = T1[1]
 				
-				if not NoEntry1 then
-					Entry4 = t1[#t1]
-					t1[#t1] = nil
-					NoEntry1 = Entry4 == Entry3
-				end
-				if not NoEntry1 then
-					t1[1] = Entry4
-					Callback1(t1, Entry4, 1)
+				if Entry3 ~= nil then
+					local Entry4 = T1[#T1]
+					T1[#T1] = nil
+					
+					if Entry4 ~= Entry3 then
+						T1[1] = Entry4
+						Callback1(T1, Entry4, 1)
+					end
 				end
 				Entry.sortIndex = Entry.expirationTime
-				local v6 = #t + 1
-				t[v6] = Entry
-				Callback(t, Entry, v6)
+				v15(T, Entry)
 				
 				if EnableProfiling then
-					MarkTaskStartFunction(Entry, p6)
+					MarkTaskStartFunction(Entry, p7)
 					Entry.isQueued = true
 				end
 			end
-			Entry = t1[1]
+			Entry = T1[1]
 		end
 	end
 	
-	local function v39(p7)
-		-- upvalues: Flag3 (ref), advanceTimers (copy), Flag2 (ref), t (copy), RequestHostCallbackFunction (copy), v5 (ref), t1 (copy), RequestHostTimeoutFunction (copy), v39 (ref)
+	local function v39(p8)
+		-- upvalues: Flag3 (ref), advanceTimers (copy), Flag2 (ref), T (copy), RequestHostCallbackFunction (copy), v5 (ref), T1 (copy), RequestHostTimeoutFunction (copy), v39 (ref)
 		Flag3 = false
-		advanceTimers(p7)
+		advanceTimers(p8)
 		
 		if not Flag2 then
-			if t[1] ~= nil then
+			if T[1] ~= nil then
 				Flag2 = true
 				RequestHostCallbackFunction(v5)
 				
 				return
 			end
-			local Entry = t1[1]
+			local Entry = T1[1]
 			
 			if Entry ~= nil then
-				RequestHostTimeoutFunction(v39, Entry.startTime - p7)
+				RequestHostTimeoutFunction(v39, Entry.startTime - p8)
 			end
 		end
 	end
 	
-	v5 = function(p7, p8)
+	v5 = function(p8, p9)
 		-- upvalues: EnableProfiling (copy), MarkSchedulerUnsuspendedFunction (copy), Flag2 (ref), Flag3 (ref), CancelHostTimeoutFunction (copy), Flag1 (ref), PriorityLevel (ref), ReactGlobalsModule (copy), Callback3 (ref), DescribeError (copy), v4 (ref), GetCurrentTimeFunction (copy), MarkTaskErroredFunction (copy), MarkSchedulerSuspendedFunction (copy)
 		if EnableProfiling then
-			MarkSchedulerUnsuspendedFunction(p8)
+			MarkSchedulerUnsuspendedFunction(p9)
 		end
 		Flag2 = false
 		
@@ -209,9 +206,9 @@
 		
 		if ReactGlobalsModule.__YOLO__ then
 			Flag = true
-			CallbackResult = Callback3(p7, p8)
+			CallbackResult = Callback3(p8, p9)
 		elseif EnableProfiling then
-			Flag, CallbackResult = xpcall(Callback3, DescribeError, p7, p8)
+			Flag, CallbackResult = xpcall(Callback3, DescribeError, p8, p9)
 			
 			if not Flag and v4 ~= nil then
 				MarkTaskErroredFunction(v4, (GetCurrentTimeFunction()))
@@ -219,7 +216,7 @@
 			end
 		else
 			Flag = true
-			CallbackResult = Callback3(p7, p8)
+			CallbackResult = Callback3(p8, p9)
 		end
 		v4 = nil
 		PriorityLevel = PriorityLevel1
@@ -234,72 +231,68 @@
 		return CallbackResult
 	end
 	
-	Callback3 = function(p7, p8): boolean
-		-- upvalues: ReactGlobalsModule (copy), ReactFeatureFlags (copy), advanceTimers (copy), v4 (ref), t (copy), EnableSchedulerDebugging (copy), Flag (ref), ShouldYieldToHost (copy), PriorityLevel (ref), MarkTaskRunFunction (copy), NoYieldModule (copy), GetCurrentTimeFunction (copy), MarkTaskYieldFunction (copy), EnableProfiling (copy), MarkTaskCompletedFunction (copy), Callback1 (ref), t1 (copy), RequestHostTimeoutFunction (copy), v39 (ref)
+	Callback3 = function(p8, p9): boolean
+		-- upvalues: ReactGlobalsModule (copy), ReactFeatureFlags (copy), advanceTimers (copy), v4 (ref), T (copy), EnableSchedulerDebugging (copy), Flag (ref), ShouldYieldToHost (copy), PriorityLevel (ref), MarkTaskRunFunction (copy), NoYieldModule (copy), GetCurrentTimeFunction (copy), MarkTaskYieldFunction (copy), EnableProfiling (copy), MarkTaskCompletedFunction (copy), Callback1 (ref), T1 (copy), RequestHostTimeoutFunction (copy), v39 (ref)
 		local CatchYieldingInDEV = ReactGlobalsModule.__DEV__ and ReactFeatureFlags.catchYieldingInDEV
-		local v7 = p8
-		advanceTimers(v7)
-		v4 = t[1]
-		while v4 ~= nil and (not EnableSchedulerDebugging or not Flag) and (v7 >= v4.expirationTime or p7 and not ShouldYieldToHost()) do
+		local v6 = p9
+		advanceTimers(v6)
+		v4 = T[1]
+		while not (v4 == nil or EnableSchedulerDebugging and Flag or v6 < v4.expirationTime and (not p8 or ShouldYieldToHost())) do
 			local CallbackFunction = v4.callback
 			
 			if typeof(CallbackFunction) == "function" then
 				v4.callback = nil
 				PriorityLevel = v4.priorityLevel
-				local IsExpirationTimeBelow = v4.expirationTime <= v7
-				MarkTaskRunFunction(v4, v7)
+				local IsExpirationTimeBelow = v4.expirationTime <= v6
+				MarkTaskRunFunction(v4, v6)
 				local NoYieldModuleResult = if CatchYieldingInDEV then NoYieldModule(CallbackFunction, IsExpirationTimeBelow) else CallbackFunction(IsExpirationTimeBelow)
-				v7 = GetCurrentTimeFunction()
+				v6 = GetCurrentTimeFunction()
 				
 				if typeof(NoYieldModuleResult) == "function" then
 					v4.callback = NoYieldModuleResult
-					MarkTaskYieldFunction(v4, v7)
+					MarkTaskYieldFunction(v4, v6)
 				else
 					if EnableProfiling then
-						MarkTaskCompletedFunction(v4, v7)
+						MarkTaskCompletedFunction(v4, v6)
 						v4.isQueued = false
 					end
-					if v4 == t[1] then
-						local Entry1 = t[1]
-						local NoEntry1 = Entry1 == nil
-						local Entry2 = nil
+					if v4 == T[1] then
+						local Entry1 = T[1]
 						
-						if not NoEntry1 then
-							Entry2 = t[#t]
-							t[#t] = nil
-							NoEntry1 = Entry2 == Entry1
-						end
-						if not NoEntry1 then
-							t[1] = Entry2
-							Callback1(t, Entry2, 1)
+						if Entry1 ~= nil then
+							local Entry2 = T[#T]
+							T[#T] = nil
+							
+							if Entry2 ~= Entry1 then
+								T[1] = Entry2
+								Callback1(T, Entry2, 1)
+							end
 						end
 					end
 				end
-				advanceTimers(v7)
+				advanceTimers(v6)
 			else
-				local Entry = t[1]
-				local NoEntry = Entry == nil
-				local Entry3 = nil
+				local Entry = T[1]
 				
-				if not NoEntry then
-					Entry3 = t[#t]
-					t[#t] = nil
-					NoEntry = Entry3 == Entry
-				end
-				if not NoEntry then
-					t[1] = Entry3
-					Callback1(t, Entry3, 1)
+				if Entry ~= nil then
+					local Entry3 = T[#T]
+					T[#T] = nil
+					
+					if Entry3 ~= Entry then
+						T[1] = Entry3
+						Callback1(T, Entry3, 1)
+					end
 				end
 			end
-			v4 = t[1]
+			v4 = T[1]
 		end
 		if v4 ~= nil then
 			return true
 		end
-		local Entry = t1[1]
+		local Entry = T1[1]
 		
 		if Entry ~= nil then
-			RequestHostTimeoutFunction(v39, Entry.startTime - v7)
+			RequestHostTimeoutFunction(v39, Entry.startTime - v6)
 		end
 		return false
 	end
@@ -353,19 +346,19 @@
 			end
 			return Result
 		end,
-		unstable_scheduleCallback = function(PriorityLevel, Callback1, p9)
-			-- upvalues: GetCurrentTimeFunction (copy), ImmediatePriority (copy), UserBlockingPriority (copy), IdlePriority (copy), LowPriority (copy), Id (ref), EnableProfiling (copy), t1 (copy), Callback (ref), t (copy), Flag3 (ref), CancelHostTimeoutFunction (copy), RequestHostTimeoutFunction (copy), v39 (ref), MarkTaskStartFunction (copy), Flag2 (ref), Flag1 (ref), RequestHostCallbackFunction (copy), v5 (ref)
+		unstable_scheduleCallback = function(PriorityLevel, Callback1, p10)
+			-- upvalues: GetCurrentTimeFunction (copy), ImmediatePriority (copy), UserBlockingPriority (copy), IdlePriority (copy), LowPriority (copy), Id (ref), EnableProfiling (copy), T1 (copy), Callback (ref), T (copy), Flag3 (ref), CancelHostTimeoutFunction (copy), RequestHostTimeoutFunction (copy), v39 (ref), MarkTaskStartFunction (copy), Flag2 (ref), Flag1 (ref), RequestHostCallbackFunction (copy), v5 (ref), v15 (copy)
 			local CurrentTime: number = GetCurrentTimeFunction()
 			local NewCurrentTime = nil
 			
-			if typeof(p9) == "table" then
-				local Delay: number = p9.delay
+			if typeof(p10) == "table" then
+				local Delay: number = p10.delay
 				NewCurrentTime = if typeof(Delay) == "number" and Delay > 0 then CurrentTime + Delay else CurrentTime
 			else
 				NewCurrentTime = CurrentTime
 			end
 			local NewNewCurrentTime = NewCurrentTime + (if PriorityLevel == ImmediatePriority then -1 elseif PriorityLevel == UserBlockingPriority then 250 elseif PriorityLevel == IdlePriority then 1073741823 elseif PriorityLevel == LowPriority then 10000 else 5000)
-			local config = {
+			local Data = {
 				sortIndex = -1,
 				id = Id,
 				callback = Callback1,
@@ -376,15 +369,13 @@
 			Id += 1
 			
 			if EnableProfiling then
-				config.isQueued = false
+				Data.isQueued = false
 			end
 			if CurrentTime < NewCurrentTime then
-				config.sortIndex = NewCurrentTime
-				local v8 = #t1 + 1
-				t1[v8] = config
-				Callback(t1, config, v8)
+				Data.sortIndex = NewCurrentTime
+				v15(T1, Data)
 				
-				if #t == 0 and config == t1[1] then
+				if #T == 0 and Data == T1[1] then
 					if Flag3 then
 						CancelHostTimeoutFunction()
 					else
@@ -392,32 +383,30 @@
 					end
 					RequestHostTimeoutFunction(v39, NewCurrentTime - CurrentTime)
 					
-					return config
+					return Data
 				end
 			else
-				config.sortIndex = NewNewCurrentTime
-				local v9 = #t + 1
-				t[v9] = config
-				Callback(t, config, v9)
+				Data.sortIndex = NewNewCurrentTime
+				v15(T, Data)
 				
 				if EnableProfiling then
-					MarkTaskStartFunction(config, CurrentTime)
-					config.isQueued = true
+					MarkTaskStartFunction(Data, CurrentTime)
+					Data.isQueued = true
 				end
 				if not Flag2 and not Flag1 then
 					Flag2 = true
 					RequestHostCallbackFunction(v5)
 				end
 			end
-			return config
+			return Data
 		end,
-		unstable_cancelCallback = function(p9)
+		unstable_cancelCallback = function(p10)
 			-- upvalues: EnableProfiling (copy), GetCurrentTimeFunction (copy), MarkTaskCanceledFunction (copy)
-			if EnableProfiling and p9.isQueued then
-				MarkTaskCanceledFunction(p9, (GetCurrentTimeFunction()))
-				p9.isQueued = false
+			if EnableProfiling and p10.isQueued then
+				MarkTaskCanceledFunction(p10, (GetCurrentTimeFunction()))
+				p10.isQueued = false
 			end
-			p9.callback = nil
+			p10.callback = nil
 		end,
 		unstable_wrapCallback = function(Callback)
 			-- upvalues: PriorityLevel (ref), ReactGlobalsModule (copy), DescribeError (copy)
@@ -464,8 +453,8 @@
 			Flag = true
 		end,
 		unstable_getFirstCallbackNode = function()
-			-- upvalues: t (copy)
-			return t[1]
+			-- upvalues: T (copy)
+			return T[1]
 		end,
 		unstable_now = GetCurrentTimeFunction,
 		unstable_forceFrameRate = ForceFrameRate,

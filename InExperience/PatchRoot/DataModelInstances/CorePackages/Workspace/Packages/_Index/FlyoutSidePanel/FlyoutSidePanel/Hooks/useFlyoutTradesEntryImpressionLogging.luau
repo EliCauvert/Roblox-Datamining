@@ -1,4 +1,7 @@
-﻿local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
 local Parent = FlyoutSidePanel.Parent
 local ReactModule = require(Parent.React)
 local UseDrawerVisibleFunction = require(Parent.Drawer).Hooks.useDrawerVisible
@@ -11,8 +14,8 @@ return function(List)
 	local UseRefResult = ReactModule.useRef(false)
 	local Flag = false
 	
-	for _, value in List do
-		if value.itemType == FlyoutContentSettingsModule.ItemType.Trades then
+	for _, Value in List do
+		if Value.itemType == FlyoutContentSettingsModule.ItemType.Trades then
 			Flag = true
 			break
 		end

@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local CalendarGridDayLabelModule = require(script.Parent.CalendarGridDayLabel)
 local _ = require(script.Parent.Parent.Utilities.DateTimeCalendarViewUtilities)
@@ -7,7 +10,7 @@ local TextModule = require(Foundation.Components.Text)
 local ViewModule = require(Foundation.Components.View)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local BuildCalendarDayConfigsFunction = require(script.Parent.Parent.Utilities.DateTimeCalendarDayConfigUtilities).buildCalendarDayConfigs
-local DAYSPERWEEK = require(script.Parent.Parent.Utilities.DateTimeCalendarConstants).DAYS_PER_WEEK
+local DaysPerWeek = require(script.Parent.Parent.Utilities.DateTimeCalendarConstants).DAYS_PER_WEEK
 local GetDayCellAppearanceFunction = require(script.Parent.Parent.Utilities.DateTimeCalendarDayAppearanceUtilities).getDayCellAppearance
 local MemoResult = ReactModule.memo(function(Frame)
 	-- upvalues: UseTokensModule (copy), ReactModule (copy), ViewModule (copy), CalendarGridDayLabelModule (copy)
@@ -57,7 +60,7 @@ end)
 
 return {
 	CalendarGrid = function(Frame)
-		-- upvalues: UseTokensModule (copy), ReactModule (copy), BuildCalendarDayConfigsFunction (copy), GetDayCellAppearanceFunction (copy), DAYSPERWEEK (copy), DateTimeUtilitiesModule (copy), TextModule (copy), MemoResult (copy), ViewModule (copy)
+		-- upvalues: UseTokensModule (copy), ReactModule (copy), BuildCalendarDayConfigsFunction (copy), GetDayCellAppearanceFunction (copy), DaysPerWeek (copy), DateTimeUtilitiesModule (copy), TextModule (copy), MemoResult (copy), ViewModule (copy)
 		local None = UseTokensModule().Padding.None
 		local UseRefResult = ReactModule.useRef(nil)
 		ReactModule.useEffect(function()
@@ -79,12 +82,12 @@ return {
 		end, { Frame.currViewDate })
 		local UseMemoResult1 = ReactModule.useMemo(function()
 			-- upvalues: UseMemoResult (copy), GetDayCellAppearanceFunction (upval), Frame (copy)
-			local t = {}
+			local T = {}
 			
-			for _, value in UseMemoResult do
-				t[`{value.keyPrefix}-{value.day}`] = GetDayCellAppearanceFunction(DateTime.fromLocalTime(value.year, value.month, value.day), Frame.localSelectedDateTimes, Frame.highlightDates, Frame.isDateRange, Frame.selectableDateRange)
+			for _, Value in UseMemoResult do
+				T[`{Value.keyPrefix}-{Value.day}`] = GetDayCellAppearanceFunction(DateTime.fromLocalTime(Value.year, Value.month, Value.day), Frame.localSelectedDateTimes, Frame.highlightDates, Frame.isDateRange, Frame.selectableDateRange)
 			end
-			return t
+			return T
 		end, {
 			UseMemoResult,
 			Frame.highlightDates,
@@ -96,9 +99,9 @@ return {
 			ReactModule.createElement("UIGridLayout", {
 				key = "layout",
 				CellPadding = UDim2.fromOffset(None, None),
-				CellSize = UDim2.fromOffset(Frame.scaledCalendarWidth / DAYSPERWEEK, Frame.scaledCalendarWidth / DAYSPERWEEK),
+				CellSize = UDim2.fromOffset(Frame.scaledCalendarWidth / DaysPerWeek, Frame.scaledCalendarWidth / DaysPerWeek),
 				FillDirection = Enum.FillDirection.Horizontal,
-				FillDirectionMaxCells = DAYSPERWEEK,
+				FillDirectionMaxCells = DaysPerWeek,
 				HorizontalAlignment = Enum.HorizontalAlignment.Left,
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				VerticalAlignment = Enum.VerticalAlignment.Center
@@ -106,12 +109,12 @@ return {
 		}
 		local LayoutOrder = 1
 		
-		for _, weekday in DateTimeUtilitiesModule.weekdays do
+		for _, Weekday in DateTimeUtilitiesModule.weekdays do
 			table.insert(Elements, ReactModule.createElement(TextModule, {
 				tag = "text-body-small text-align-x-center text-align-y-center",
-				key = weekday,
+				key = Weekday,
 				LayoutOrder = LayoutOrder,
-				Text = weekday
+				Text = Weekday
 			}))
 			LayoutOrder += 1
 		end

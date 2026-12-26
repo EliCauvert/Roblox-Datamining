@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+return {
 	SHOP_ITEM_MEDIA_HEIGHT_SCALE = 0.85,
 	MEDIA_HEIGHT_SCALE_FALLBACK = 0.425,
 	computeShopRowTileWidths = function(p1: number, p2, p3: number, p4)
@@ -20,9 +23,9 @@
 		if p1 <= 0 then
 			return 0.425
 		else
-			local v1 = p1 * 2 + p2
+			local A = p1 * 2 + p2
 			
-			return if v1 <= 0 then 0.425 else p1 * 0.85 / v1
+			return if A <= 0 then 0.425 else p1 * 0.85 / A
 		end
 	end
 }

@@ -1,9 +1,13 @@
-﻿local RemoveTemporaryGlobalsFunction: () -> () = require(script.graphql).removeTemporaryGlobals
-local GlobalsModule = {
-	DEV = require(script.DEV).default,
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local Default = require(script.DEV).default
+local RemoveTemporaryGlobalsFunction: () -> () = require(script.graphql).removeTemporaryGlobals
+local Module = {
+	DEV = Default,
 	removeTemporaryGlobals = RemoveTemporaryGlobalsFunction,
 	NULL = require(script.null).NULL
 }
 RemoveTemporaryGlobalsFunction()
 
-return GlobalsModule
+return Module

@@ -1,4 +1,7 @@
-﻿local UserTile = script:FindFirstAncestor("UserTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 33.4ms ]]
+
+local UserTile = script:FindFirstAncestor("UserTile")
 local Parent = UserTile.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -28,11 +31,11 @@ local FFlagUserTileTitleStackAddExtraInfo = require(Parent.SharedFlags).FFlagUse
 local FFlagSocialCarouselInGameTitleMarquee = require(Parent.SharedFlags).FFlagSocialCarouselInGameTitleMarquee
 local FFlagProfilePlatformUniformIdentityBadgeSize = require(Parent.SharedFlags).FFlagProfilePlatformUniformIdentityBadgeSize
 local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
-local config = { layoutOrder = 2 }
+local Config = { layoutOrder = 2 }
 
 return function(p1)
-	-- upvalues: Llama (copy), config (copy), UseTokensFunction (copy), LayoutModeModule (copy), ReactModule (copy), Image (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagUserTileTitleStackAddExtraInfo (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), ConstantsModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagTrustedFriendStarEnabled (copy), IconSize (copy), IdentityIndicatorSize (copy), View (copy), Skeleton (copy), Radius (copy), FFlagProfilePlatformNewProfileHeader (copy), Text (copy), FFlagUserTileShowBadges (copy), VerifiedBadgeModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), StateLayerAffordance (copy), Icon (copy)
-	local JoinResult = Llama.Dictionary.join(config, p1 or {})
+	-- upvalues: Llama (copy), Config (copy), UseTokensFunction (copy), LayoutModeModule (copy), ReactModule (copy), Image (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagUserTileTitleStackAddExtraInfo (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), ConstantsModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagTrustedFriendStarEnabled (copy), IconSize (copy), IdentityIndicatorSize (copy), View (copy), Skeleton (copy), Radius (copy), FFlagProfilePlatformNewProfileHeader (copy), Text (copy), FFlagUserTileShowBadges (copy), VerifiedBadgeModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), StateLayerAffordance (copy), Icon (copy)
+	local JoinResult = Llama.Dictionary.join(Config, p1 or {})
 	local UseTokensResult = UseTokensFunction()
 	local AlignXCenter: string = if JoinResult.layoutMode == LayoutModeModule.compact then "align-x-center" else "align-x-left"
 	local Element = if JoinResult.titleIcon then ReactModule.createElement(Image, {
@@ -84,7 +87,7 @@ return function(p1)
 	local IsNotSubtitleMatch: boolean = Subtitle ~= nil and Subtitle ~= ""
 	local OnTitleStackActivated = if FFlagTrustedFriendStarEnabled then JoinResult.onTitleStackActivated else nil
 	local OnSubtitleClicked = if FFlagTrustedFriendStarEnabled and OnTitleStackActivated then nil else JoinResult.onSubtitleClicked
-	local config1 = {
+	local Data = {
 		Title = if FFlagUserTileShowShimmerWhenLoadingModule and JoinResult.isTitleLoading then ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = `size-full-0 auto-y padding-xsmall {AlignXCenter1}`
@@ -294,19 +297,19 @@ return function(p1)
 	}
 	
 	if FFlagTrustedFriendStarEnabled and OnTitleStackActivated then
-		config1.TitleStackButton = ReactModule.createElement(View, {
+		Data.TitleStackButton = ReactModule.createElement(View, {
 			tag = "size-full-0 auto-y col",
 			LayoutOrder = 1,
 			testId = "--title-stack-button",
 			onActivated = OnTitleStackActivated,
 			selection = { Selectable = true },
 			stateLayer = { affordance = StateLayerAffordance.None }
-		}, { Title = config1.Title, Subtitle = config1.Subtitle })
-		config1.Title = nil
-		config1.Subtitle = nil
+		}, { Title = Data.Title, Subtitle = Data.Subtitle })
+		Data.Title = nil
+		Data.Subtitle = nil
 	end
 	return ReactModule.createElement(View, {
 		tag = `{SizeFull} auto-y col`,
 		LayoutOrder = JoinResult.layoutOrder
-	}, config1)
+	}, Data)
 end

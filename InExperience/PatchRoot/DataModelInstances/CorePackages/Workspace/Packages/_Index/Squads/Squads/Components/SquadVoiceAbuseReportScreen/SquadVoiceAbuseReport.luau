@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local HttpService = game:GetService("HttpService")
 local AbuseReportingModule = require(Squads.Parent.AbuseReporting)
 local _ = require(Squads.Common.ModelTypes)

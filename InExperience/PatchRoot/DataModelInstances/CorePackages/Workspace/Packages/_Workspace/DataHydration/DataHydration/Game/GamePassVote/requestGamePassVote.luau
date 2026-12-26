@@ -1,10 +1,14 @@
-﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("DataHydration").Parent
+local HttpModule = require(Parent.Http)
 local HttpRequestModule = require(Parent.HttpRequest)
 local PromiseModule = require(Parent.Promise)
 local HttpService = game:GetService("HttpService")
 local NewResult = require(Parent.UrlBuilder).UrlBuilder.new({
 	path = "voting-api/vote/game-pass/{gamePassId}",
-	base = require(Parent.Http).Url.APIS_URL
+	base = HttpModule.Url.APIS_URL
 })
 local ConfigResult = HttpRequestModule.config({
 	maxRetryCount = 0,
@@ -30,12 +34,15 @@ return function(GamePassId, p1)
 				refused = true,
 				reasonForNotVoteable = ResponseBody.modalType
 			})
+		end
+		local Model = if type(ResponseBody) == "table" and ResponseBody.success == true then ResponseBody.model else nil
+		local Number = if type(Model) == "table" then tonumber(Model.upVotes) else nil
+		local Number1 = if type(Model) == "table" then tonumber(Model.downVotes) else nil
+		
+		if Number == nil or Number1 == nil then
+			return PromiseModule.reject({})
 		else
-			local Model = if type(ResponseBody) == "table" and ResponseBody.success == true then ResponseBody.model else nil
-			local Number = if type(Model) == "table" then tonumber(Model.upVotes) else nil
-			local Number1 = if type(Model) == "table" then tonumber(Model.downVotes) else nil
-			
-			return if Number == nil or Number1 == nil then PromiseModule.reject({}) else { upVotes = Number, downVotes = Number1 }
+			return { upVotes = Number, downVotes = Number1 }
 		end
 	end)
 end

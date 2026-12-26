@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local LocalPlayer = game:GetService("Players").LocalPlayer
 local TelemetryService = game:GetService("TelemetryService")
@@ -6,7 +9,7 @@ local ArgCheckModule = require(Parent.ArgCheck)
 local DashModule = require(Parent.Dash)
 local AbuseEntrypointModule = require(GenericAbuseReporting.Enums.AbuseEntrypoint)
 local _ = require(GenericAbuseReporting.Enums.AbuseVector)
-local config = {
+local Data = {
 	eventName = "DynamicAbuseReportEvent",
 	description = "Event to track dynamic abuse report",
 	links = "https://github.rbx.com/Roblox/proto-schemas/pull/6068",
@@ -28,10 +31,10 @@ end
 
 return {
 	sendAnalyticsEvent = function(p1)
-		-- upvalues: ArgCheckModule (copy), TelemetryService (copy), config (copy), buildCustomFields (copy)
+		-- upvalues: ArgCheckModule (copy), TelemetryService (copy), Data (copy), buildCustomFields (copy)
 		ArgCheckModule.assert(p1.context, "customFields must be provided")
 		ArgCheckModule.assert(p1.context.abuseVector, "customFields.abuse_vector must be provided")
-		TelemetryService:LogEvent(config, { customFields = buildCustomFields(p1) })
+		TelemetryService:LogEvent(Data, { customFields = buildCustomFields(p1) })
 	end,
 	TelemetryEventType = {
 		Abandoned = "EVENT_ABANDONED",

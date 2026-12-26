@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiCoreSystem").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Parent = script:FindFirstAncestor("SduiCoreSystem").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 
@@ -20,5 +23,9 @@ return function(Callback)
 		end)
 	end, { Callback })
 	
-	return if UseRefResult.current == Callback then UseStateResult else Callback(false)
+	if UseRefResult.current == Callback then
+		return UseStateResult
+	else
+		return Callback(false)
+	end
 end

@@ -1,5 +1,9 @@
-﻿local DataHydrationTypesModule = require(script.DataHydrationTypes)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local DataHydrationTypesModule = require(script.DataHydrationTypes)
 local SharedFlagsModule = require(script.Parent.SharedFlags)
+local FFlagSduiLeaderboardComponent = SharedFlagsModule.FFlagSduiLeaderboardComponent
 local FFlagSduiBuyRobuxHydration = SharedFlagsModule.FFlagSduiBuyRobuxHydration
 local LeaderboardStatsModule = require(script.LeaderboardStats)
 local BuyRobuxModule = require(script.BuyRobux)
@@ -34,6 +38,6 @@ return {
 	UserProfile = require(script.UserProfile),
 	Group = require(script.Group),
 	NotificationBadge = require(script.NotificationBadge),
-	LeaderboardStats = if SharedFlagsModule.FFlagSduiLeaderboardComponent then LeaderboardStatsModule else nil,
+	LeaderboardStats = if FFlagSduiLeaderboardComponent then LeaderboardStatsModule else nil,
 	BuyRobux = if FFlagSduiBuyRobuxHydration then BuyRobuxModule else nil
 }

@@ -1,9 +1,12 @@
-﻿local _ = require(script:FindFirstAncestor("InExperienceShop").Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+local _ = require(script:FindFirstAncestor("InExperienceShop").Types)
 
 return function(List, Id)
-	for _, value in List do
-		if value.id == Id then
-			return value
+	for _, Value in List do
+		if Value.id == Id then
+			return Value
 		end
 	end
 	return nil

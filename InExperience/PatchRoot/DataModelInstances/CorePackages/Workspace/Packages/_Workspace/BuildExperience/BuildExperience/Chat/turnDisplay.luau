@@ -1,12 +1,15 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local CreatorAgentChatModule = require(BuildExperience.Parent.DataHydration.CreatorAgentChat)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local StudioAskUserTool = CreatorAgentChatModule.StudioAskUserTool
 local StudioProposePlanTool = CreatorAgentChatModule.StudioProposePlanTool
 
-local function _(p1)
-	if typeof(p1) == "string" and p1 ~= "" then
-		local _DateTime = DateTime.fromIsoDate(p1)
+local function parseEmittedTimeMillis(EmittedTime) --[[ Line: 20 | Recovered 2 calls inlined by the compiler ]]
+	if typeof(EmittedTime) == "string" and EmittedTime ~= "" then
+		local _DateTime = DateTime.fromIsoDate(EmittedTime)
 		
 		return if _DateTime == nil then nil else _DateTime.UnixTimestampMillis
 	else
@@ -14,12 +17,12 @@ local function _(p1)
 	end
 end
 
-local _ = function(p1): boolean
+local function toolCallIsLocalPrompt(ToolCall): boolean --[[ Line: 28 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: StudioProposePlanTool (copy), StudioAskUserTool (copy)
-	return StudioProposePlanTool.extractPlanFromToolCall(p1) ~= nil or StudioAskUserTool.extractQuestionsFromToolCall(p1) ~= nil
+	return StudioProposePlanTool.extractPlanFromToolCall(ToolCall) ~= nil or StudioAskUserTool.extractQuestionsFromToolCall(ToolCall) ~= nil
 end
 
-local _ = function(p1): boolean
+local function isActiveToolActivity(p1): boolean --[[ Line: 69 | Recovered 1 call inlined by the compiler ]]
 	return p1.kind == "tool_call" and (p1.status == "pending" or (p1.status == "in_progress" or p1.status == nil))
 end
 
@@ -28,8 +31,8 @@ return {
 	countToolCalls = function(List): number
 		local Count = 0
 		
-		for _, value in List do
-			if value.kind == "tool_call" then
+		for _, Value in List do
+			if Value.kind == "tool_call" then
 				Count += 1
 			end
 		end
@@ -40,7 +43,7 @@ return {
 		return if p2 == 0 then LocalizationStringsModule.CHAT_QUESTION_COMPOSER_ANSWER elseif p1 == 1 then LocalizationStringsModule.CHAT_QUESTION_SINGLE else LocalizationStringsModule.CHAT_QUESTION_MULTIPLE
 	end,
 	getLocalToolWaitSeconds = function(p1): number
-		-- upvalues: StudioProposePlanTool (copy), StudioAskUserTool (copy)
+		-- upvalues: StudioProposePlanTool (copy), StudioAskUserTool (copy), parseEmittedTimeMillis (copy), toolCallIsLocalPrompt (copy)
 		local EventMetaBySequenceId = p1.eventMetaBySequenceId
 		
 		if EventMetaBySequenceId == nil then
@@ -48,34 +51,20 @@ return {
 		end
 		local Total = 0
 		
-		for i, activitySlot in p1.activitySlots do
-			if activitySlot.kind == "tool_call" then
-				local ToolCall = p1.toolCalls[activitySlot.toolCallId]
+		for i, ActivitySlot in p1.activitySlots do
+			if ActivitySlot.kind == "tool_call" then
+				local ToolCall = p1.toolCalls[ActivitySlot.toolCallId]
 				
-				if ToolCall ~= nil and (StudioProposePlanTool.extractPlanFromToolCall(ToolCall) ~= nil or StudioAskUserTool.extractQuestionsFromToolCall(ToolCall) ~= nil) then
+				if ToolCall ~= nil and toolCallIsLocalPrompt(ToolCall) then
 					local IDelta = i - 1
 					local EventMetaBySequenceIdEntry = EventMetaBySequenceId[IDelta]
 					local EventMetaBySequenceIdEntry1 = EventMetaBySequenceId[IDelta + 1]
 					local EmittedTime = if EventMetaBySequenceIdEntry then EventMetaBySequenceIdEntry.emittedTime else nil
-					local UnixTimestampMillis = nil
-					
-					if typeof(EmittedTime) == "string" and EmittedTime ~= "" then
-						local _DateTime = DateTime.fromIsoDate(EmittedTime)
-						UnixTimestampMillis = if _DateTime == nil then nil else _DateTime.UnixTimestampMillis
-					else
-						UnixTimestampMillis = nil
-					end
+					local ParseEmittedTimeMillisResult = parseEmittedTimeMillis(EmittedTime)
 					local EmittedTime1 = if EventMetaBySequenceIdEntry1 then EventMetaBySequenceIdEntry1.emittedTime else nil
-					local UnixTimestampMillis1 = nil
-					
-					if typeof(EmittedTime1) == "string" and EmittedTime1 ~= "" then
-						local _DateTime = DateTime.fromIsoDate(EmittedTime1)
-						UnixTimestampMillis1 = if _DateTime == nil then nil else _DateTime.UnixTimestampMillis
-					else
-						UnixTimestampMillis1 = nil
-					end
-					if UnixTimestampMillis ~= nil and UnixTimestampMillis1 ~= nil and UnixTimestampMillis < UnixTimestampMillis1 then
-						Total += UnixTimestampMillis1 - UnixTimestampMillis
+					local ParseEmittedTimeMillisResult1 = parseEmittedTimeMillis(EmittedTime1)
+					if ParseEmittedTimeMillisResult ~= nil and ParseEmittedTimeMillisResult1 ~= nil and ParseEmittedTimeMillisResult < ParseEmittedTimeMillisResult1 then
+						Total += ParseEmittedTimeMillisResult1 - ParseEmittedTimeMillisResult
 					end
 				end
 			end
@@ -83,27 +72,28 @@ return {
 		return Total / 1000
 	end,
 	getSummaryToolActivity = function(List, p2)
+		-- upvalues: isActiveToolActivity (copy)
 		if p2 == "active" then
-			local Entry = nil
+			local Item = nil
 			for i = #List, 1, -1 do
-				Entry = List[i]
+				Item = List[i]
 				
-				if Entry.kind == "tool_call" and (Entry.status == "pending" or (Entry.status == "in_progress" or Entry.status == nil)) then
-					return Entry
+				if isActiveToolActivity(Item) then
+					return Item
 				end
 			end
 		else
 			local Count = 0
 			
-			for _, value in List do
-				if value.kind == "tool_call" then
+			for _, Value in List do
+				if Value.kind == "tool_call" then
 					Count += 1
 				end
 			end
 			if Count == 1 then
-				for _, value1 in List do
-					if value1.kind == "tool_call" then
-						return value1
+				for _, Value1 in List do
+					if Value1.kind == "tool_call" then
+						return Value1
 					end
 				end
 			end

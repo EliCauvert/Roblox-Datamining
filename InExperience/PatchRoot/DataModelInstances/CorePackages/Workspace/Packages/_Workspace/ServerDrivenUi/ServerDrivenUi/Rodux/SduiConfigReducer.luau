@@ -1,4 +1,7 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local CryoModule = require(Parent.Cryo)
@@ -13,14 +16,14 @@ return {
 	key = "SduiConfigKey",
 	reducer = function(p1, p2)
 		-- upvalues: ArgCheckModule (copy), AddSduiRootConfigModule (copy), SduiLogger (copy), SduiErrors (copy), GetItemCollectionKeyModule (copy), CryoModule (copy), RemoveSduiRootConfigModule (copy)
-		local P0 = p1 or {}
-		assert(P0, "state must exist")
-		ArgCheckModule.assert(typeof(P0) == "table", "state must be a table")
+		local p3 = p1 or {}
+		assert(p3, "state must exist")
+		ArgCheckModule.assert(typeof(p3) == "table", "state must be a table")
 		
 		if p2.type == AddSduiRootConfigModule.name then
 			local CustomFeedStoreKey = p2.customFeedStoreKey or p2.page
-			local Entry = P0[CustomFeedStoreKey]
-			local config = {
+			local Entry = p3[CustomFeedStoreKey]
+			local Data = {
 				rootConfig = p2.rootConfig,
 				dataUpdatedTimestamp = p2.dataUpdatedTimestamp,
 				itemCollections = Entry and Entry.itemCollections or {}
@@ -32,15 +35,15 @@ return {
 					message = `Invalid sdui.feed in response of type {typeof(Feed)}`
 				}, p2.page)
 				
-				return P0
+				return p3
 			end
 			local FeedItems = Feed.props and Feed.props.feedItems or nil
 			
 			if FeedItems then
 				local TopicId = nil
 				local SortIndex = nil
-				for _, feedItem in FeedItems do
-					local FeedItemKey = feedItem.feedItemKey
+				for _, FeedItem in FeedItems do
+					local FeedItemKey = FeedItem.feedItemKey
 					
 					if not FeedItemKey then
 						SduiLogger.reportError(SduiErrors.SduiErrorType.NilFeedItemKey, {
@@ -48,14 +51,14 @@ return {
 						}, p2.page)
 						continue
 					end
-					if config.itemCollections[FeedItemKey] ~= nil then
+					if Data.itemCollections[FeedItemKey] ~= nil then
 						SduiLogger.reportError(SduiErrors.SduiErrorType.DuplicateFeedItemKey, {
 							message = `Multiple item collections with same feedItemKey {FeedItemKey}`
 						}, p2.page)
 					end
 					if not p2.expectedSduiFeedItems then
-						config.itemCollections[FeedItemKey] = {
-							sduiConfig = feedItem,
+						Data.itemCollections[FeedItemKey] = {
+							sduiConfig = FeedItem,
 							dataUpdatedTimestamp = p2.dataUpdatedTimestamp
 						}
 						continue
@@ -63,10 +66,10 @@ return {
 					TopicId = nil
 					SortIndex = nil
 					
-					for _, expectedSduiFeedItem in p2.expectedSduiFeedItems do
-						if expectedSduiFeedItem.feedItemKey == FeedItemKey then
-							TopicId = expectedSduiFeedItem.topicId
-							SortIndex = expectedSduiFeedItem.sortIndex
+					for _, ExpectedSduiFeedItem in p2.expectedSduiFeedItems do
+						if ExpectedSduiFeedItem.feedItemKey == FeedItemKey then
+							TopicId = ExpectedSduiFeedItem.topicId
+							SortIndex = ExpectedSduiFeedItem.sortIndex
 							break
 						end
 					end
@@ -75,8 +78,8 @@ return {
 							message = `Missing topicId or sortIndex for {FeedItemKey} in ConfigReducer. sortIndex = {SortIndex} topicId = {TopicId}`
 						}, p2.page)
 					end
-					config.itemCollections[GetItemCollectionKeyModule(TopicId, SortIndex)] = {
-						sduiConfig = feedItem,
+					Data.itemCollections[GetItemCollectionKeyModule(TopicId, SortIndex)] = {
+						sduiConfig = FeedItem,
 						dataUpdatedTimestamp = p2.dataUpdatedTimestamp,
 						topicId = TopicId,
 						sortIndex = SortIndex
@@ -84,27 +87,29 @@ return {
 				end
 			end
 			if p2.expectedSduiFeedItems then
-				for _, expectedSduiFeedItem1 in p2.expectedSduiFeedItems do
-					if config.itemCollections[GetItemCollectionKeyModule(expectedSduiFeedItem1.topicId, expectedSduiFeedItem1.sortIndex)] == nil then
+				for _, ExpectedSduiFeedItem in p2.expectedSduiFeedItems do
+					local ItemCollectionKeyModule = GetItemCollectionKeyModule(ExpectedSduiFeedItem.topicId, ExpectedSduiFeedItem.sortIndex)
+					
+					if Data.itemCollections[ItemCollectionKeyModule] == nil then
 						SduiLogger.reportError(SduiErrors.SduiErrorType.NilItemCollection, {
-							message = `Missing item collection data for an sdui feed item for topic: {expectedSduiFeedItem1.topicId} sortIndex: {expectedSduiFeedItem1.sortIndex}`,
-							name = expectedSduiFeedItem1.topicId
+							message = `Missing item collection data for an sdui feed item for topic: {ExpectedSduiFeedItem.topicId} sortIndex: {ExpectedSduiFeedItem.sortIndex}`,
+							name = ExpectedSduiFeedItem.topicId
 						}, p2.page)
 					end
 				end
 			end
-			P0 = CryoModule.Dictionary.union(P0, { [CustomFeedStoreKey] = config })
+			p3 = CryoModule.Dictionary.union(p3, { [CustomFeedStoreKey] = Data })
 			
-			return P0
+			return p3
 		else
 			if p2.type == RemoveSduiRootConfigModule.name then
 				local FeedStoreKey = p2.feedStoreKey
 				
-				if P0[FeedStoreKey] then
-					P0 = CryoModule.Dictionary.omit(P0, FeedStoreKey)
+				if p3[FeedStoreKey] then
+					p3 = CryoModule.Dictionary.omit(p3, FeedStoreKey)
 				end
 			end
-			return P0
+			return p3
 		end
 	end
 }

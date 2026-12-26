@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local TextChatService = game:GetService("TextChatService")
 local StarterGui = game:GetService("StarterGui")
@@ -32,15 +35,17 @@ local GameTranslatorModule = require(RobloxGui.Modules.GameTranslator)
 local ApolloClientModule = require(RobloxGui.Modules.ApolloClient)
 local ExpChatModule = require(CorePackages.Workspace.Packages.ExpChat)
 local GetFFlagAddApolloClientToExperienceChatModule = require(RobloxGui.Modules.Flags.getFFlagAddApolloClientToExperienceChat)
+local EnabledResult = require(CorePackages.Workspace.Packages.Chrome).Enabled()
+local IsSpatialRobloxGuiEnabledModule = require(RobloxGui.Modules.VR.IsSpatialRobloxGuiEnabled)
 local GetFFlagExpChatAlwaysRunTCSFunction = require(CorePackages.Workspace.Packages.SharedFlags).getFFlagExpChatAlwaysRunTCS
 local GetIconVoiceIndicatorModule = require(RobloxGui.Modules.VoiceChat.Components.getIconVoiceIndicator)
 local OnClickedVoiceIndicatorModule = require(RobloxGui.Modules.VoiceChat.Components.onClickedVoiceIndicator)
-local GetPermissionsModule = if require(CorePackages.Workspace.Packages.Chrome).Enabled() then require(RobloxGui.Modules.VoiceChat.Components.getPermissions) else nil
+local GetPermissionsModule = if EnabledResult then require(RobloxGui.Modules.VoiceChat.Components.getPermissions) else nil
 local v1 = nil
 local ExperienceChat = nil
 
-if require(RobloxGui.Modules.VR.IsSpatialRobloxGuiEnabled) then
-	local config = {
+if IsSpatialRobloxGuiEnabledModule then
+	local Data = {
 		panelType = PanelType.Chat,
 		screenGuiProps = {
 			Name = "ExperienceChat",
@@ -49,18 +54,19 @@ if require(RobloxGui.Modules.VR.IsSpatialRobloxGuiEnabled) then
 			ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 		}
 	}
-	local UI = UIManager.getInstance():createUI(config)
+	local UI = UIManager.getInstance():createUI(Data)
 	ExperienceChat = UI.panelObject
 	v1 = UI
 	
 	if IsInExperienceUIVREnabled then
+		local ObservableModule = require(CorePackages.Workspace.Packages.Observable)
 		local ChatSelectorModule = require(CoreGui.RobloxGui.Modules.ChatSelector)
-		local NewResult = require(CorePackages.Workspace.Packages.Observable).ObservableValue.new(ChatSelectorModule:GetVisibility())
+		local NewResult = ObservableModule.ObservableValue.new(ChatSelectorModule:GetVisibility())
 		ChatSelectorModule.VisibilityStateChanged:connect(function(p1)
 			-- upvalues: NewResult (copy)
 			NewResult:set(p1)
 		end)
-		UIManager.getInstance():connectPanelVisibility(config.panelType, NewResult)
+		UIManager.getInstance():connectPanelVisibility(Data.panelType, NewResult)
 	end
 else
 	ExperienceChat = Instance.new("ScreenGui")

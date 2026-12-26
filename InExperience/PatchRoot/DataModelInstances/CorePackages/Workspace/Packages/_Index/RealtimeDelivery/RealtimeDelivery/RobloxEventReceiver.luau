@@ -1,9 +1,12 @@
-﻿local Signal = require(script:FindFirstAncestor("RealtimeDelivery").Parent.AppCommonLib).Signal
-local HttpService = game:GetService("HttpService")
-local RobloxEventReceiverModule = {}
-RobloxEventReceiverModule.__index = RobloxEventReceiverModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
 
-function RobloxEventReceiverModule:observeEvent(p1, Callback)
+local Signal = require(script:FindFirstAncestor("RealtimeDelivery").Parent.AppCommonLib).Signal
+local HttpService = game:GetService("HttpService")
+local Module = {}
+Module.__index = Module
+
+function Module:observeEvent(p1, Callback)
 	-- upvalues: Signal (copy)
 	assert(type(p1) == "string", "Expected namespace to be a string")
 	assert(type(Callback) == "function", "Expected callback to be a function")
@@ -16,31 +19,31 @@ function RobloxEventReceiverModule:observeEvent(p1, Callback)
 	return Namespace:connect(Callback)
 end
 
-function RobloxEventReceiverModule.new(NotificationService)
-	-- upvalues: RobloxEventReceiverModule (copy), HttpService (copy)
-	local config = { namespaceTable = {} }
-	setmetatable(config, RobloxEventReceiverModule)
-	config.connections = {
+function Module.new(NotificationService)
+	-- upvalues: Module (copy), HttpService (copy)
+	local Config = { namespaceTable = {} }
+	setmetatable(Config, Module)
+	Config.connections = {
 		NotificationService.RobloxEventReceived:Connect(function(EventData)
-			-- upvalues: config (copy), HttpService (upval)
-			local Namespace = config.namespaceTable[EventData.namespace]
+			-- upvalues: Config (copy), HttpService (upval)
+			local Namespace = Config.namespaceTable[EventData.namespace]
 			
 			if Namespace == nil then return end
-			local t = nil
+			local T = nil
 			if EventData.detail and EventData.detail ~= "" then
 				local Success, Result = pcall(function()
 					-- upvalues: HttpService (upval), EventData (copy)
 					return HttpService:JSONDecode(EventData.detail)
 				end)
-				t = Success and Result or EventData.detail
+				T = Success and Result or EventData.detail
 			else
-				t = {}
+				T = {}
 			end
-			Namespace:fire(t, EventData.detailType)
+			Namespace:fire(T, EventData.detailType)
 		end),
 		NotificationService.RobloxConnectionChanged:Connect(function(ConnectionName, ConnectionState, SequenceNumber, NamespaceSequenceNumbers)
-			-- upvalues: config (copy), HttpService (upval)
-			local Namespace = config.namespaceTable[ConnectionName]
+			-- upvalues: Config (copy), HttpService (upval)
+			local Namespace = Config.namespaceTable[ConnectionName]
 			
 			if Namespace == nil then return end
 			local v1 = nil
@@ -56,7 +59,7 @@ function RobloxEventReceiverModule.new(NotificationService)
 		end)
 	}
 	
-	return config
+	return Config
 end
 
-return RobloxEventReceiverModule
+return Module

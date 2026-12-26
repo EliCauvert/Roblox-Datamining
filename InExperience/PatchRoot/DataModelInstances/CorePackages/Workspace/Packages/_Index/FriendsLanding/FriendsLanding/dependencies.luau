@@ -1,8 +1,16 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script.Parent.Parent
 local LuaSocialLibrariesDepsModule = require(Parent.LuaSocialLibrariesDeps)
+local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local _ = require(Parent.React)
 local FriendsLanding = require(Parent.Lumberyak).Logger.new(nil, "FriendsLanding")
 local FriendsLandingNetworking = FriendsLanding:new("FriendsLanding Networking")
+local OtterModule = require(Parent.Otter)
+local GetFStringSocialAddFriendsPageLayer = require(Parent.SharedFlags).getFStringSocialAddFriendsPageLayer
+local GetFStringSocialFriendsLandingLayer = require(Parent.SharedFlags).getFStringSocialFriendsLandingLayer
+local GetFStringSocialFriendsLayer = require(Parent.SharedFlags).getFStringSocialFriendsLayer
 local ChallengeRequestWrapperFunction = require(Parent.GenericChallenges).Middleware.ChallengeRequestWrapper
 local HttpRequest = LuaSocialLibrariesDepsModule.httpRequest
 local ConfigResult = HttpRequest.config({
@@ -22,6 +30,7 @@ local ConfigResult1 = LuaSocialLibrariesDepsModule.RoduxNetworking.config({
 	keyPath = "FriendsLanding.NetworkStatus",
 	networkImpl = if game:DefineFastFlag("EnableFriendsLandingChallengeInterceptor", false) then ChallengeRequestWrapperFunction(ConfigResult) else ConfigResult
 })
+local RoduxPresence = LuaSocialLibrariesDepsModule.RoduxPresence
 local ContactImporterModule = require(Parent.ContactImporter)
 
 return {
@@ -45,7 +54,7 @@ return {
 	Lumberyak = require(Parent.Lumberyak),
 	FormFactor = require(Parent.FormFactor).Enums.FormFactor,
 	SocialLibraries = LuaSocialLibrariesDepsModule.SocialLibraries.config({}),
-	SocialLuaAnalytics = require(Parent.SocialLuaAnalytics),
+	SocialLuaAnalytics = SocialLuaAnalyticsModule,
 	ProfileQRCode = require(Parent.ProfileQRCode),
 	SocialCommon = require(Parent.SocialCommon),
 	ReactFocusNavigation = require(Parent.ReactFocusNavigation),
@@ -59,18 +68,18 @@ return {
 	RoduxNetworking = ConfigResult1,
 	RoduxFriends = require(Parent.FriendsRodux).config({ keyPath = "FriendsLanding.Friends" }),
 	Dash = require(Parent.Dash),
-	RoduxPresence = LuaSocialLibrariesDepsModule.RoduxPresence.config({ keyPath = "FriendsLanding.Presence" }),
+	RoduxPresence = RoduxPresence.config({ keyPath = "FriendsLanding.Presence" }),
 	CoreGui = game:GetService("CoreGui"),
 	Players = game:GetService("Players"),
 	LocalizationService = game:GetService("LocalizationService"),
 	TextService = game:GetService("TextService"),
 	NetworkingFriendsEnums = require(Parent.FriendsNetworking).Enums,
 	FriendsNetworking = require(Parent.FriendsNetworking).config({ roduxNetworking = ConfigResult1 }),
-	Otter = require(Parent.Otter),
+	Otter = OtterModule,
 	CollisionMatchers = LuaSocialLibrariesDepsModule.CollisionMatchers,
-	getFStringSocialAddFriendsPageLayer = require(Parent.SharedFlags).getFStringSocialAddFriendsPageLayer,
-	getFStringSocialFriendsLandingLayer = require(Parent.SharedFlags).getFStringSocialFriendsLandingLayer,
-	getFStringSocialFriendsLayer = require(Parent.SharedFlags).getFStringSocialFriendsLayer,
+	getFStringSocialAddFriendsPageLayer = GetFStringSocialAddFriendsPageLayer,
+	getFStringSocialFriendsLandingLayer = GetFStringSocialFriendsLandingLayer,
+	getFStringSocialFriendsLayer = GetFStringSocialFriendsLayer,
 	FindFriendsModal = ContactImporterModule.FindFriendsModal,
 	ContactsList = ContactImporterModule.ContactsList,
 	ContactsRevokedAccessDialog = ContactImporterModule.ContactsRevokedAccessDialog,

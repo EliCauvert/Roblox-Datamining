@@ -1,18 +1,21 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent
 local SignalsModule = require(Parent.Parent.Signals)
 local _ = require(Parent.HttpStoreTypes)
 
 return function()
 	-- upvalues: SignalsModule (copy)
-	local t = {}
+	local T = {}
 	
 	local function getOrCreateResponse(Key, Config)
-		-- upvalues: t (ref), SignalsModule (upval)
-		if not t[Key] then
+		-- upvalues: T (ref), SignalsModule (upval)
+		if not T[Key] then
 			local Signal, Signal2 = SignalsModule.createSignal({ status = "NotStarted", config = Config })
-			t[Key] = { get = Signal, set = Signal2 }
+			T[Key] = { get = Signal, set = Signal2 }
 		end
-		return t[Key]
+		return T[Key]
 	end
 	
 	return {
@@ -22,19 +25,17 @@ return function()
 		end,
 		cancelAll = function() end,
 		setResponse = function(Key, p1)
-			-- upvalues: t (ref), SignalsModule (upval)
-			if t[Key] then
-				t[Key].set(p1)
-				
-				return
+			-- upvalues: T (ref), SignalsModule (upval)
+			if T[Key] then
+				T[Key].set(p1)
 			else
 				local Signal, Signal2 = SignalsModule.createSignal(p1)
-				t[Key] = { get = Signal, set = Signal2 }
+				T[Key] = { get = Signal, set = Signal2 }
 			end
 		end,
 		reset = function()
-			-- upvalues: t (ref)
-			t = {}
+			-- upvalues: T (ref)
+			T = {}
 		end
 	}
 end

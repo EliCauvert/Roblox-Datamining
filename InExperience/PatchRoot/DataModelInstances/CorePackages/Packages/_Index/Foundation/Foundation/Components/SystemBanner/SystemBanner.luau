@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
@@ -28,21 +31,21 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local UseSystemBannerVariantsModule = require(script.Parent.useSystemBannerVariants)
-local SEVERITYTOICON = AlertConstantsModule.SEVERITY_TO_ICON
-local config = {
+local SeverityToIcon = AlertConstantsModule.SEVERITY_TO_ICON
+local Data = {
 	testId = "--foundation-system-banner",
 	variant = AlertVariantModule.Standard
 }
-local config1 = {
+local Map = {
 	[AlertVariantModule.System] = AlertVariantModule.Standard,
 	[AlertVariantModule.Feedback] = AlertVariantModule.Standard
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), config1 (copy), UseSystemBannerVariantsModule (copy), ReactModule (copy), ReactUtilsModule (copy), UseBreakpointModule (copy), BreakpointModule (copy), AlertActionsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), PresentationContextModule (copy), IconModule (copy), SEVERITYTOICON (copy), IconSizeModule (copy), IconVariant (copy), TextModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), InputSizeModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), Map (copy), UseSystemBannerVariantsModule (copy), ReactModule (copy), ReactUtilsModule (copy), UseBreakpointModule (copy), BreakpointModule (copy), AlertActionsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), PresentationContextModule (copy), IconModule (copy), SeverityToIcon (copy), IconSizeModule (copy), IconVariant (copy), TextModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), InputSizeModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseTokensModuleResult = UseTokensModule()
-	local UseSystemBannerVariantsModuleResult = UseSystemBannerVariantsModule(UseTokensModuleResult, config1[WithDefaultsModuleResult.variant] or WithDefaultsModuleResult.variant, WithDefaultsModuleResult.severity)
+	local UseSystemBannerVariantsModuleResult = UseSystemBannerVariantsModule(UseTokensModuleResult, Map[WithDefaultsModuleResult.variant] or WithDefaultsModuleResult.variant, WithDefaultsModuleResult.severity)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseComposedRefResult = ReactUtilsModule.useComposedRef(p2, UseStateResult2)
 	local IsUseBreakpointModuleResultMatch = UseBreakpointModule(UseStateResult) == BreakpointModule.XSmall
@@ -65,6 +68,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		IsUseBreakpointModuleResultMatch,
 		UseTokensModuleResult.Gap.Small
 	})
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: UseSystemBannerVariantsModuleResult (copy)
+		return {
+			colorNamespace = UseSystemBannerVariantsModuleResult.container.colorNamespace
+		}
+	end, {
+		UseSystemBannerVariantsModuleResult.container.colorNamespace
+	})
 	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		tag = {
@@ -73,19 +84,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			["align-y-top"] = WithDefaultsModuleResult.title ~= "" and WithDefaultsModuleResult.description ~= nil
 		},
 		ref = UseComposedRefResult
-	}), ReactModule.createElement(PresentationContextModule.Provider, {
-		value = ReactModule.useMemo(function()
-			-- upvalues: UseSystemBannerVariantsModuleResult (copy)
-			return {
-				colorNamespace = UseSystemBannerVariantsModuleResult.container.colorNamespace
-			}
-		end, {
-			UseSystemBannerVariantsModuleResult.container.colorNamespace
-		})
-	}, {
+	}), ReactModule.createElement(PresentationContextModule.Provider, { value = UseMemoResult1 }, {
 		Icon = ReactModule.createElement(IconModule, {
 			LayoutOrder = 1,
-			name = SEVERITYTOICON[WithDefaultsModuleResult.severity],
+			name = SeverityToIcon[WithDefaultsModuleResult.severity],
 			size = IconSizeModule.Large,
 			variant = IconVariant.Filled,
 			style = UseSystemBannerVariantsModuleResult.icon.style,

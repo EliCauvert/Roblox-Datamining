@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local SocialLibrariesModule = require(AppChat.SocialLibraries)
@@ -8,11 +11,11 @@ local ReactModule = require(Parent.React)
 local MemoFunction = ReactModule.memo
 local ResponseIndicator = SocialLibrariesModule.Components.ResponseIndicator
 local RemoveUserDialogModule = require(script.Parent.RemoveUserDialog)
-local t = {}
+local T = {}
 
 function RemoveUserDialogLayout(p1)
-	-- upvalues: CryoModule (copy), t (copy), UseStyleFunction (copy), ReactModule (copy), RemoveUserDialogModule (copy), ResponseIndicator (copy)
-	local JoinResult = CryoModule.Dictionary.join(t, p1)
+	-- upvalues: CryoModule (copy), T (copy), UseStyleFunction (copy), ReactModule (copy), RemoveUserDialogModule (copy), ResponseIndicator (copy)
+	local JoinResult = CryoModule.Dictionary.join(T, p1)
 	local UseStyleResult = UseStyleFunction()
 	
 	return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {

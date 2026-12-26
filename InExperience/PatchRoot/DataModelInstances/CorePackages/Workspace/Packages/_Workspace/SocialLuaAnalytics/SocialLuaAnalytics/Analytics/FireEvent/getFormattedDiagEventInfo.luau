@@ -1,30 +1,33 @@
-﻿local DiagEventTypes = require(script:FindFirstAncestor("SocialLuaAnalytics").Analytics.Enums).DiagEventTypes
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local DiagEventTypes = require(script:FindFirstAncestor("SocialLuaAnalytics").Analytics.Enums).DiagEventTypes
 local _ = require(script.Parent.Parent.Types)
 
-local function _(Callback, p1)
+local function formatValue(Callback, p1) --[[ Line: 7 | Recovered 3 calls inlined by the compiler ]]
 	return if type(Callback) == "function" then Callback(p1) else Callback
 end
 
 return function()
-	-- upvalues: DiagEventTypes (copy)
+	-- upvalues: DiagEventTypes (copy), formatValue (copy)
 	return function(p1, p2)
-		-- upvalues: DiagEventTypes (upval)
-		local NameFunction = p1.name
-		local NameResult = if type(NameFunction) == "function" then NameFunction(p2) else NameFunction
+		-- upvalues: DiagEventTypes (upval), formatValue (upval)
+		local Name = p1.name
+		local FormatValueResult = formatValue(Name, p2)
 		local Type = p1.type or DiagEventTypes.Counter
-		local StatsResult = nil
+		local FormatValueResult1 = nil
 		
 		if Type == DiagEventTypes.Stats then
-			local StatsFunction = p1.stats
-			StatsResult = (if type(StatsFunction) == "function" then StatsFunction(p2) else StatsFunction) or 0
+			local Stats = p1.stats
+			FormatValueResult1 = formatValue(Stats, p2) or 0
 		else
-			local CountFunction = p1.count
-			StatsResult = (if type(CountFunction) == "function" then CountFunction(p2) else CountFunction) or 1
+			local Count = p1.count
+			FormatValueResult1 = formatValue(Count, p2) or 1
 		end
 		return {
 			type = Type,
-			name = NameResult,
-			value = StatsResult,
+			name = FormatValueResult,
+			value = FormatValueResult1,
 			platformSpecificity = p1.platformSpecificity
 		}
 	end

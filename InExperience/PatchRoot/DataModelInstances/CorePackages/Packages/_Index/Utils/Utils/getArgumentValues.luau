@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -27,10 +30,10 @@ return {
 			return Object.assign({}, p4, { [tostring(p5.name.value)] = p5 })
 		end, {})
 		
-		for _, arg in p1.args do
-			local Name = arg.name
-			local Type = arg.type
-			local DefaultValue = arg.defaultValue
+		for _, Arg in p1.args do
+			local Name = Arg.name
+			local Type = Arg.type
+			local DefaultValue = Arg.defaultValue
 			local ReduceResultEntry = ReduceResult1[tostring(Name)]
 			
 			if Boolean.toJSBoolean(ReduceResultEntry) then
@@ -45,10 +48,8 @@ return {
 					else
 						if DefaultValue ~= nil then
 							DefaultValues[tostring(Name)] = DefaultValue
-							continue
 						elseif Boolean.toJSBoolean(IsNonNullTypeFunction(Type)) then
 							error(CreateGraphQLErrorFunction(("Argument \"%s\" of required type \"%s\" "):format(tostring(Name), (tostring(InspectFunction(Type)))) .. ("was provided the variable \"$%s\" which was not provided a runtime value."):format((tostring(Value1))), { nodes = { Value } }))
-							continue
 						end
 						continue
 					end
@@ -62,10 +63,12 @@ return {
 					error(CreateGraphQLErrorFunction(("Argument \"%s\" has invalid value %s."):format(tostring(Name), (tostring(PrintFunction(Value)))), { nodes = { Value } }))
 				end
 				DefaultValues[tostring(Name)] = ValueFromASTResult
-			elseif DefaultValue ~= nil then
-				DefaultValues[tostring(Name)] = DefaultValue
-			elseif Boolean.toJSBoolean(IsNonNullTypeFunction(Type)) then
-				error(CreateGraphQLErrorFunction(("Argument \"%s\" of required type \"%s\" "):format(tostring(Name), (tostring(InspectFunction(Type)))) .. "was not provided.", { nodes = { p2 } }))
+			else
+				if DefaultValue ~= nil then
+					DefaultValues[tostring(Name)] = DefaultValue
+				elseif Boolean.toJSBoolean(IsNonNullTypeFunction(Type)) then
+					error(CreateGraphQLErrorFunction(("Argument \"%s\" of required type \"%s\" "):format(tostring(Name), (tostring(InspectFunction(Type)))) .. "was not provided.", { nodes = { p2 } }))
+				end
 			end
 		end
 		return DefaultValues

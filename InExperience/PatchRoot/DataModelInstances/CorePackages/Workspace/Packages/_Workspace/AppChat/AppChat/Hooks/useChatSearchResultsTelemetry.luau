@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local ReactModule = require(AppChat.Parent.React)
 local ChatLandingTelemetryEventsModule = require(AppChat.Components.ChatLanding.ChatLandingTelemetryEvents)
 local ChatLandingTelemetryLayerModule = require(AppChat.Telemetry.Layers.ChatLandingTelemetryLayer)
@@ -42,7 +45,6 @@ return function(p1, p2)
 				
 				return
 			end
-			return
 		elseif DebouncedQuery == "" then
 			UseRefResult1.current = nil
 		end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script:FindFirstAncestor("SplitPane").Parent
 local _ = require(Parent.Navigation)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local IsSupportPaneScreenModule = require(script.Parent.isSupportPaneScreen)

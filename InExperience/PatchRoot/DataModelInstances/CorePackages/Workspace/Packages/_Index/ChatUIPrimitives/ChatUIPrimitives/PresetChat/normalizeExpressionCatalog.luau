@@ -1,4 +1,7 @@
-﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint = require(ChatUIPrimitives.Parent.SharedFlags).EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint
 local _ = require(ChatUIPrimitives.UniversalMessage.Types)
 
@@ -6,43 +9,43 @@ local function mapPreset(PresetId, Text, PresetVersion)
 	if type(PresetId) ~= "string" or PresetId == "" or type(Text) ~= "string" then
 		return nil
 	end
-	local Content = { kind = "preset", presetId = PresetId, text = Text }
+	local PresetInfo = { kind = "preset", presetId = PresetId, text = Text }
 	
 	if type(PresetVersion) == "string" then
-		Content.presetVersion = PresetVersion
+		PresetInfo.presetVersion = PresetVersion
 	end
-	return { content = Content }
+	return { content = PresetInfo }
 end
 
-local function mapEmoji(Content)
-	local EmoteId = Content.emoteId
+local function mapEmoji(EmojiInfo)
+	local EmoteId = EmojiInfo.emoteId
 	
 	if type(EmoteId) ~= "string" or EmoteId == "" then
 		return nil
 	end
-	local Content1 = { kind = "emoji", emojiId = EmoteId }
+	local EmojiInfo1 = { kind = "emoji", emojiId = EmoteId }
 	
-	if type(Content.unicode) == "string" then
-		Content1.unicode = Content.unicode
+	if type(EmojiInfo.unicode) == "string" then
+		EmojiInfo1.unicode = EmojiInfo.unicode
 	end
-	if type(Content.name) == "string" then
-		Content1.name = Content.name
+	if type(EmojiInfo.name) == "string" then
+		EmojiInfo1.name = EmojiInfo.name
 	end
-	return { content = Content1 }
+	return { content = EmojiInfo1 }
 end
 
-local function _(Content)
+local function mapContentsItem(PresetInfo) --[[ Line: 55 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: mapPreset (copy), mapEmoji (copy)
-	return if type(Content) == "table" then if Content.kind == "Preset" then mapPreset(Content.presetId, Content.text, Content.presetVersion) elseif Content.kind == "Emoji" then mapEmoji(Content) else nil else nil
+	return if type(PresetInfo) == "table" then if PresetInfo.kind == "Preset" then mapPreset(PresetInfo.presetId, PresetInfo.text, PresetInfo.presetVersion) elseif PresetInfo.kind == "Emoji" then mapEmoji(PresetInfo) else nil else nil
 end
 
-local _ = function(p1)
+local function mapMessageItem(p1) --[[ Line: 68 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: mapPreset (copy)
 	return if type(p1) == "table" then mapPreset(p1.presetId, p1.value, nil) else nil
 end
 
 local function mapCategory(p1)
-	-- upvalues: EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (copy), mapPreset (copy), mapEmoji (copy)
+	-- upvalues: EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (copy), mapPreset (copy), mapEmoji (copy), mapContentsItem (copy), mapMessageItem (copy)
 	if type(p1) ~= "table" then
 		return nil
 	end
@@ -58,23 +61,23 @@ local function mapCategory(p1)
 	end
 	local Items = {}
 	
-	for _, content in Contents do
-		local MapPresetResult = if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint then if type(content) == "table" then if content.kind == "Preset" then mapPreset(content.presetId, content.text, content.presetVersion) elseif content.kind == "Emoji" then mapEmoji(content) else nil else nil elseif type(content) == "table" then mapPreset(content.presetId, content.value, nil) else nil
+	for _, Content in Contents do
+		local MapContentsItemResult = if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint then mapContentsItem(Content) else mapMessageItem(Content)
 		
-		if MapPresetResult ~= nil then
-			table.insert(Items, MapPresetResult)
+		if MapContentsItemResult ~= nil then
+			table.insert(Items, MapContentsItemResult)
 		end
 	end
 	if #Items == 0 then
 		return nil
 	end
-	local config = { categoryId = CategoryId, items = Items }
+	local Data = { categoryId = CategoryId, items = Items }
 	local Name = p1.name
 	
 	if type(Name) == "string" then
-		config.name = Name
+		Data.name = Name
 	end
-	return config
+	return Data
 end
 
 local function mapGroup(p2)
@@ -92,8 +95,8 @@ local function mapGroup(p2)
 	end
 	local Categories = {}
 	
-	for _, category in p2.categories do
-		local MapCategoryResult = mapCategory(category)
+	for _, Category in p2.categories do
+		local MapCategoryResult = mapCategory(Category)
 		
 		if MapCategoryResult ~= nil then
 			table.insert(Categories, MapCategoryResult)
@@ -102,29 +105,29 @@ local function mapGroup(p2)
 	if #Categories == 0 then
 		return nil
 	end
-	local config = {
+	local Data = {
 		categoryGroupId = CategoryGroupId,
 		categories = Categories
 	}
 	local Name = p2.name
 	
 	if type(Name) == "string" then
-		config.name = Name
+		Data.name = Name
 	end
 	local FooterText = p2.footerText
 	
 	if type(FooterText) == "string" and FooterText ~= "" then
-		config.footerText = FooterText
+		Data.footerText = FooterText
 	end
-	return config
+	return Data
 end
 
-local _ = function(p3)
-	return if p3 == "Enabled" then "enabled" elseif p3 == "ReadOnly" or p3 == "Disabled" then "disabled" else nil
+local function statusFromAccessLevel(Status) --[[ Line: 151 | Recovered 1 call inlined by the compiler ]]
+	return if Status == "Enabled" then "enabled" elseif Status == "ReadOnly" or Status == "Disabled" then "disabled" else nil
 end
 
 return function(p3)
-	-- upvalues: EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (copy), mapGroup (copy)
+	-- upvalues: EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (copy), mapGroup (copy), statusFromAccessLevel (copy)
 	if type(p3) ~= "table" then
 		return nil
 	end
@@ -133,9 +136,9 @@ return function(p3)
 	if type(Status) ~= "string" then
 		return nil
 	end
-	local Enabled = if Status == "Enabled" then "enabled" elseif Status == "ReadOnly" or Status == "Disabled" then "disabled" else nil
+	local StatusFromAccessLevelResult = statusFromAccessLevel(Status)
 	
-	if Enabled == nil then
+	if StatusFromAccessLevelResult == nil then
 		return nil
 	end
 	local Version = p3.version
@@ -146,8 +149,8 @@ return function(p3)
 	local CategoryGroups = {}
 	
 	if type(p3.categoryGroups) == "table" then
-		for _, categoryGroup in p3.categoryGroups do
-			local MapGroupResult = mapGroup(categoryGroup)
+		for _, CategoryGroup in p3.categoryGroups do
+			local MapGroupResult = mapGroup(CategoryGroup)
 			
 			if MapGroupResult ~= nil then
 				table.insert(CategoryGroups, MapGroupResult)
@@ -155,7 +158,7 @@ return function(p3)
 		end
 	end
 	return {
-		status = Enabled,
+		status = StatusFromAccessLevelResult,
 		categoryGroups = CategoryGroups,
 		version = if type(Version) == "string" then Version else ""
 	}

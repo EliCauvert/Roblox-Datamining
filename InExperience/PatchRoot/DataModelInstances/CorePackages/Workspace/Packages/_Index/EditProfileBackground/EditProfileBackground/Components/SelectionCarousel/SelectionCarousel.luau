@@ -1,4 +1,7 @@
-﻿local EditProfileBackground = script:FindFirstAncestor("EditProfileBackground")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local EditProfileBackground = script:FindFirstAncestor("EditProfileBackground")
 local Parent = EditProfileBackground.Parent
 local ReactModule = require(Parent.React)
 local View = require(Parent.Foundation).View
@@ -14,7 +17,7 @@ return function(p1)
 			UseStateResult2(p1.currentBackgroundId)
 		end
 	end, { p1.currentBackgroundId })
-	local BACKGROUNDASSETIDS = ConstantsModule.BACKGROUND_ASSET_IDS
+	local BackgroundAssetIds = ConstantsModule.BACKGROUND_ASSET_IDS
 	local ButtonsPerRow = p1.buttonsPerRow
 	local NumRows = p1.numRows
 	local ButtonSize = p1.buttonSize
@@ -30,7 +33,7 @@ return function(p1)
 	end, { p1.onBackgroundSelected })
 	
 	local function renderRow(LayoutOrder, Total, ButtonsPerRow)
-		-- upvalues: ReactModule (upval), BACKGROUNDASSETIDS (copy), UseStateResult (copy), ProfileBackgroundButtonModule (upval), UseResult (copy), ButtonSize (copy), View (upval), ButtonSize (copy)
+		-- upvalues: ReactModule (upval), BackgroundAssetIds (copy), UseStateResult (copy), ProfileBackgroundButtonModule (upval), UseResult (copy), ButtonSize (copy), View (upval), ButtonSize (copy)
 		local List = {}
 		table.insert(List, ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
@@ -44,11 +47,11 @@ return function(p1)
 		}))
 		
 		for i = Total, Total + ButtonsPerRow - 1 do
-			local BACKGROUNDASSETID = BACKGROUNDASSETIDS[i]
+			local BackgroundAssetId = BackgroundAssetIds[i]
 			table.insert(List, ReactModule.createElement(ProfileBackgroundButtonModule, {
 				LayoutOrder = i,
-				profileBackgroundId = BACKGROUNDASSETID,
-				selected = UseStateResult == BACKGROUNDASSETID,
+				profileBackgroundId = BackgroundAssetId,
+				selected = UseStateResult == BackgroundAssetId,
 				onActivated = UseResult,
 				buttonSize = ButtonSize
 			}))
@@ -59,10 +62,7 @@ return function(p1)
 		}, List)
 	end
 	
-	return ReactModule.createElement(View, {
-		tag = "bg-surface-0",
-		Size = UDim2.new(1, 0, 0, p1.height)
-	}, (ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval), View (upval), NumRows (copy), renderRow (copy), ButtonsPerRow (copy)
 		local List = {}
 		table.insert(List, ReactModule.createElement("UIListLayout", {
@@ -80,5 +80,10 @@ return function(p1)
 			Total += ButtonsPerRow
 		end
 		return List
-	end, { UseStateResult })))
+	end, { UseStateResult })
+	
+	return ReactModule.createElement(View, {
+		tag = "bg-surface-0",
+		Size = UDim2.new(1, 0, 0, p1.height)
+	}, UseMemoResult)
 end

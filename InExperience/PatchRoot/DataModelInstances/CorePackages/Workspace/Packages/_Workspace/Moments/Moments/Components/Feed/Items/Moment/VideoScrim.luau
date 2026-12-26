@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -17,9 +20,9 @@ return ReactModule.memo(function(p1)
 		BorderSizePixel = 0,
 		Size = UDim2.fromScale(1, 1),
 		BackgroundColor3 = UseTokensResult.Color.Common.Scrim.Color3,
-		BackgroundTransparency = UseMomentResult.animationRatio:map(function(p2: number)
+		BackgroundTransparency = UseMomentResult.animationRatio:map(function(A: number)
 			-- upvalues: GetColorStyleWithTransparencyModule (upval), UseTokensResult (copy)
-			return GetColorStyleWithTransparencyModule(UseTokensResult.Color.Common.Scrim, 1 - p2).Transparency or 0
+			return GetColorStyleWithTransparencyModule(UseTokensResult.Color.Common.Scrim, 1 - A).Transparency or 0
 		end),
 		Active = UseSignalStateFunction(UseMomentResult.store.getIsScrubbing),
 		ZIndex = p1.ZIndex

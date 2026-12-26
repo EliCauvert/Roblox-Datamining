@@ -1,21 +1,25 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local Players = game:GetService("Players")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local Parent = script.Parent
+local Parent1 = Parent.Parent
 local PlatformLeaderboardTypesModule = require(Parent.PlatformLeaderboardTypes)
 local PlatformLeaderboardCacheModule = require(Parent.PlatformLeaderboardCache)
 local _ = require(Parent.PlatformLeaderboardConfigService)
-local SharedFlagsModule = require(Parent.Parent.SharedFlags)
+local SharedFlagsModule = require(Parent1.SharedFlags)
 local EventType = PlatformLeaderboardTypesModule.EventType
 local LeaderboardType = PlatformLeaderboardTypesModule.LeaderboardType
 local RemoteEventName = PlatformLeaderboardTypesModule.RemoteEventName
 local PlatformLeaderboardTabEventRateLimit = game:DefineFastInt("PlatformLeaderboardTabEventRateLimit", 20)
 local PlatformLeaderboardTabEventRateWindowSeconds = game:DefineFastInt("PlatformLeaderboardTabEventRateWindowSeconds", 10)
 local FFlagPlatformLeaderboardDebugLogging = SharedFlagsModule.FFlagPlatformLeaderboardDebugLogging
-local PlatformLeaderboardController = {}
-PlatformLeaderboardController.__index = PlatformLeaderboardController
+local Module = {}
+Module.__index = Module
 
-function PlatformLeaderboardController.new(_configService, _fetcher)
-	-- upvalues: PlatformLeaderboardController (copy)
+function Module.new(_configService, _fetcher)
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		_cache = nil,
 		_pushEvent = nil,
@@ -24,10 +28,10 @@ function PlatformLeaderboardController.new(_configService, _fetcher)
 		_conns = {},
 		_playerTabs = {},
 		_rateLimits = {}
-	}, PlatformLeaderboardController))
+	}, Module))
 end
 
-function PlatformLeaderboardController:_onConfigChanged(p1, Config)
+function Module:_onConfigChanged(p1, Config)
 	-- upvalues: EventType (copy)
 	self:_pushToAll({ type = EventType.ConfigUpdate, config = Config })
 	
@@ -37,12 +41,8 @@ function PlatformLeaderboardController:_onConfigChanged(p1, Config)
 			self._cache = nil
 		end
 		table.clear(self._playerTabs)
-		
-		return
 	elseif not self._cache then
 		self:_initializeCache(Config)
-		
-		return
 	else
 		if p1 then
 			self._cache:forceRefresh(Config, not (p1.leaderboardId == Config.leaderboardId))
@@ -50,7 +50,7 @@ function PlatformLeaderboardController:_onConfigChanged(p1, Config)
 	end
 end
 
-function PlatformLeaderboardController:_initializeCache(Fetcher)
+function Module:_initializeCache(Fetcher)
 	-- upvalues: PlatformLeaderboardCacheModule (copy), EventType (copy), Players (copy)
 	self._cache = PlatformLeaderboardCacheModule.new(self._fetcher, Fetcher)
 	local Cache = self._cache
@@ -91,7 +91,7 @@ function PlatformLeaderboardController:_initializeCache(Fetcher)
 	end))
 end
 
-function PlatformLeaderboardController:initialize()
+function Module:initialize()
 	-- upvalues: RemoteEventName (copy), RobloxReplicatedStorage (copy), EventType (copy), Players (copy)
 	self._pushEvent = Instance.new("RemoteEvent")
 	self._pushEvent.Name = RemoteEventName.Push
@@ -150,7 +150,7 @@ function PlatformLeaderboardController:initialize()
 	end))
 end
 
-function PlatformLeaderboardController:_isRateLimited(UserId): boolean
+function Module:_isRateLimited(UserId): boolean
 	-- upvalues: PlatformLeaderboardTabEventRateWindowSeconds (copy), PlatformLeaderboardTabEventRateLimit (copy)
 	local ClockTime = os.clock()
 	local RateLimit = self._rateLimits[UserId]
@@ -168,7 +168,7 @@ function PlatformLeaderboardController:_isRateLimited(UserId): boolean
 	end
 end
 
-function PlatformLeaderboardController:_validateTabPayload(Player, p1)
+function Module:_validateTabPayload(Player, p1)
 	if typeof(p1) ~= "table" then
 		return nil
 	end
@@ -183,7 +183,7 @@ function PlatformLeaderboardController:_validateTabPayload(Player, p1)
 	end
 end
 
-function PlatformLeaderboardController:_removePlayerFromAllTabs(UserId)
+function Module:_removePlayerFromAllTabs(UserId)
 	if self._cache then
 		self._cache:cleanupForUserId(UserId)
 	end
@@ -191,7 +191,7 @@ function PlatformLeaderboardController:_removePlayerFromAllTabs(UserId)
 	self._rateLimits[UserId] = nil
 end
 
-function PlatformLeaderboardController:_onTabOpened(Player: Player, ValidateTabPayloadResult)
+function Module:_onTabOpened(Player: Player, ValidateTabPayloadResult)
 	-- upvalues: LeaderboardType (copy), EventType (copy), FFlagPlatformLeaderboardDebugLogging (copy)
 	local Cache = self._cache
 	
@@ -219,8 +219,6 @@ function PlatformLeaderboardController:_onTabOpened(Player: Player, ValidateTabP
 					userId = Player.UserId,
 					entry = UserScore
 				})
-				
-				return
 			end
 		end
 	elseif ValidateTabPayloadResult.tabType == LeaderboardType.Friends then
@@ -235,8 +233,6 @@ function PlatformLeaderboardController:_onTabOpened(Player: Player, ValidateTabP
 					userId = Player.UserId,
 					data = FriendsData
 				})
-				
-				return
 			end
 		end
 	elseif FFlagPlatformLeaderboardDebugLogging then
@@ -244,7 +240,7 @@ function PlatformLeaderboardController:_onTabOpened(Player: Player, ValidateTabP
 	end
 end
 
-function PlatformLeaderboardController:_onTabClosed(Player: Player, ValidateTabPayloadResult)
+function Module:_onTabClosed(Player: Player, ValidateTabPayloadResult)
 	-- upvalues: LeaderboardType (copy)
 	if not self._cache then return end
 	local Cache = self._cache
@@ -262,36 +258,36 @@ function PlatformLeaderboardController:_onTabClosed(Player: Player, ValidateTabP
 	end
 end
 
-function PlatformLeaderboardController:_pushToAll(p1)
+function Module:_pushToAll(p1)
 	if self._pushEvent then
 		self._pushEvent:FireAllClients(p1)
 	end
 end
 
-function PlatformLeaderboardController:_pushToGlobalViewers(p1)
+function Module:_pushToGlobalViewers(p1)
 	-- upvalues: Players (copy)
 	if not self._pushEvent then return end
-	for _, player in Players:GetPlayers() do
-		local PlayerTab = self._playerTabs[player.UserId]
+	for _, Player in Players:GetPlayers() do
+		local PlayerTab = self._playerTabs[Player.UserId]
 		
 		if PlayerTab and PlayerTab.global then
-			self._pushEvent:FireClient(player, p1)
+			self._pushEvent:FireClient(Player, p1)
 		end
 	end
 end
 
-function PlatformLeaderboardController:_pushToPlayer(Player, p2)
+function Module:_pushToPlayer(Player, p2)
 	if self._pushEvent then
 		self._pushEvent:FireClient(Player, p2)
 	end
 end
 
-function PlatformLeaderboardController:destroy()
-	for _, conn in self._conns do
-		if typeof(conn) == "table" and conn.disconnect then
-			conn:disconnect()
-		elseif typeof(conn) == "RBXScriptConnection" then
-			conn:Disconnect()
+function Module:destroy()
+	for _, Conn in self._conns do
+		if typeof(Conn) == "table" and Conn.disconnect then
+			Conn:disconnect()
+		elseif typeof(Conn) == "RBXScriptConnection" then
+			Conn:Disconnect()
 		end
 	end
 	table.clear(self._conns)
@@ -305,4 +301,4 @@ function PlatformLeaderboardController:destroy()
 	end
 end
 
-return PlatformLeaderboardController
+return Module

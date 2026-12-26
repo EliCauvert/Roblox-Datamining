@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Icon = FoundationModule.Icon
@@ -20,7 +23,7 @@ return function(p1)
 	local ArrowWideShortUp = if p1.isDeltaPositive then IconName.ArrowWideShortUp else IconName.ArrowWideShortDown
 	local IsLeftMatch = (p1.statIconPosition or IconPosition.Left) == IconPosition.Left
 	local IsLeftMatch1 = (p1.deltaIconPosition or IconPosition.Left) == IconPosition.Left
-	local Config = if p1.isDeltaPositive then {
+	local Properties = if p1.isDeltaPositive then {
 		Color3 = UseTokensResult.Color.System.Success.Color3,
 		Transparency = UseTokensResult.Color.Shift.Shift_300.Transparency
 	} else nil
@@ -78,7 +81,7 @@ return function(p1)
 					["row align-y-center gap-xxsmall auto-xy padding-y-xxsmall padding-left-xsmall padding-right-small radius-small"] = true,
 					["bg-shift-200"] = not p1.isDeltaPositive
 				},
-				backgroundStyle = Config,
+				backgroundStyle = Properties,
 				testId = `{TestId}-delta`
 			}, {
 				Arrow = ReactModule.createElement(Icon, {

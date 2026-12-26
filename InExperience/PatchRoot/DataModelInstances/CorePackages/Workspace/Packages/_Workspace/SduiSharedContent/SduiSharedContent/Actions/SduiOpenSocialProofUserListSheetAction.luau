@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Players = game:GetService("Players")
 local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local GameConnectionsPlayedChipClickedFunction = require(Parent.DiscoveryAnalytics).Events.gameConnectionsPlayedChipClicked
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -45,8 +48,8 @@ return function(p1, _, p2, _)
 	end
 	local UserIds1 = {}
 	
-	for _, userId in UserIds do
-		local Number: number? = tonumber(if typeof(userId) == "table" then userId.userId else userId)
+	for _, UserId in UserIds do
+		local Number: number? = tonumber(if typeof(UserId) == "table" then UserId.userId else UserId)
 		
 		if Number then
 			table.insert(UserIds1, Number)

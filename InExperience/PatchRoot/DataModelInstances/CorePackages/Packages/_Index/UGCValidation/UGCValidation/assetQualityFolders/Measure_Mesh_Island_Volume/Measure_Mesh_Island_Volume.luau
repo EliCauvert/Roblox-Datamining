@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -16,47 +19,44 @@ return {
 		local MeasureMeshIslandVolume = p2.aqsSummaryData.Measure_Mesh_Island_Volume
 		
 		if MeasureMeshIslandVolume ~= nil then
-			for PartName, value in MeasureMeshIslandVolume do
+			for PartName, Value in MeasureMeshIslandVolume do
 				if PartName ~= "measurement_score" then
-					if value == nil or value.score == nil then
+					if Value == nil or Value.score == nil then
 						p1:warn(ErrorSourceStringsModule.Keys.AQSWarn_MissingData, { measureName = "Measure_Mesh_Island_Volume" })
 						break
 					end
-					local Number: number = tonumber(value.num_disconnected_components) or 0
+					local Number: number = tonumber(Value.num_disconnected_components) or 0
 					
 					if UGCValidationMeshIslandVolumeMaxComponents < Number then
-						local config = {
+						local Data = {
 							partName = PartName,
 							num_disconnected_components = tostring(Number),
 							max_disconnected_components = tostring(UGCValidationMeshIslandVolumeMaxComponents)
 						}
 						
 						if GetFFlagUGCValidateAQMeshQualityBlockUploadModule() then
-							p1:fail(ErrorSourceStringsModule.Keys.AQSFail_TooManyDisconnectedComponents, config)
+							p1:fail(ErrorSourceStringsModule.Keys.AQSFail_TooManyDisconnectedComponents, Data)
 						else
-							p1:warn(ErrorSourceStringsModule.Keys.AQSFail_TooManyDisconnectedComponents, config)
+							p1:warn(ErrorSourceStringsModule.Keys.AQSFail_TooManyDisconnectedComponents, Data)
 						end
 					end
-					if tonumber(value.score) ~= 100 then
-						local config = {
+					if tonumber(Value.score) ~= 100 then
+						local Data = {
 							partName = PartName,
-							num_small_volume_islands = value.num_small_volume_islands or "unknown",
-							num_disconnected_components = value.num_disconnected_components or "unknown"
+							num_small_volume_islands = Value.num_small_volume_islands or "unknown",
+							num_disconnected_components = Value.num_disconnected_components or "unknown"
 						}
 						
 						if GetFFlagUGCValidateAQMeshQualityBlockUploadModule() then
-							p1:fail(ErrorSourceStringsModule.Keys.AQSWarn_MeshIslandVolume, config)
+							p1:fail(ErrorSourceStringsModule.Keys.AQSWarn_MeshIslandVolume, Data)
 						else
-							p1:warn(ErrorSourceStringsModule.Keys.AQSWarn_MeshIslandVolume, config)
+							p1:warn(ErrorSourceStringsModule.Keys.AQSWarn_MeshIslandVolume, Data)
 						end
 					end
 				end
 			end
-			return
 		elseif GetFFlagUGCValidateAQMeshQualityBlockUploadModule() then
 			error("Measure_Mesh_Island_Volume: AQS summary data is nil")
-			
-			return
 		else
 			p1:warn(ErrorSourceStringsModule.Keys.AQSWarn_MissingData, { measureName = "Measure_Mesh_Island_Volume" })
 		end

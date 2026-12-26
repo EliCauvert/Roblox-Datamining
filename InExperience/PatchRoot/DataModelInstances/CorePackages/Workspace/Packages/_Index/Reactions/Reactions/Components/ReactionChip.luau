@@ -1,4 +1,7 @@
-﻿local Reactions = script:FindFirstAncestor("Reactions")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Reactions = script:FindFirstAncestor("Reactions")
 local Parent = Reactions.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -35,18 +38,18 @@ return function(p1)
 		return nil
 	end
 	local _UDim2 = UDim2.fromOffset(UseTokensResult.Size.Size_400, UseTokensResult.Size.Size_400)
-	local v1: boolean = p1.userIds ~= nil and #p1.userIds > 0
+	local Enabled: boolean = p1.userIds ~= nil and #p1.userIds > 0
 	local Elements = {}
 	
-	for LayoutOrder, reaction in UseMemoResult.reactions do
-		Elements[reaction] = ReactModule.createElement(ReactionModule, {
-			reactionType = reaction,
+	for LayoutOrder, Reaction in UseMemoResult.reactions do
+		Elements[Reaction] = ReactModule.createElement(ReactionModule, {
+			reactionType = Reaction,
 			Size = _UDim2,
 			LayoutOrder = LayoutOrder,
 			testId = `{TestId}--reaction`
 		})
 	end
-	if v1 then
+	if Enabled then
 		local UserIds = p1.userIds
 		
 		for i = 1, math.min(2, #UserIds) do

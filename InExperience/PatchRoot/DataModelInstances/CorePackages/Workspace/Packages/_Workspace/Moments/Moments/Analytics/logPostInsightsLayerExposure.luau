@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local Players = game:GetService("Players")
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -13,7 +16,5 @@ return function(p1, Profile)
 	
 	if LocalPlayer ~= nil and p1.creatorId == LocalPlayer.UserId then
 		MomentsCommonModule.Utils.logMomentsLayerExposure(FStringMomentsPostInsightsIxpLayerModule)
-		
-		return
 	end
 end

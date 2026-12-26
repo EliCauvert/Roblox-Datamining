@@ -1,9 +1,13 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local Players = game:GetService("Players")
 local AvatarEditorService = game:GetService("AvatarEditorService")
+local Parent = script:FindFirstAncestor("AvatarSwitcher").Parent
 local AvatarSwitcherEmoteIds = game:DefineFastString("AvatarSwitcherEmoteIds", "3344650532,3344585679,5911729486")
-local FFlagAvatarSwitcherAccurateAvatarWarning = require(script:FindFirstAncestor("AvatarSwitcher").Parent.AvatarExperienceFlags).FFlagAvatarSwitcherAccurateAvatarWarning
+local FFlagAvatarSwitcherAccurateAvatarWarning = require(Parent.AvatarExperienceFlags).FFlagAvatarSwitcherAccurateAvatarWarning
 local AvatarSwitcherMakeupSupport = game:DefineFastFlag("AvatarSwitcherMakeupSupport", false)
-local OutfitViewportUtils = {
+local Module = {
 	buildOutfitModel = function(OutfitId, RigType)
 		-- upvalues: Players (copy), AvatarEditorService (copy), FFlagAvatarSwitcherAccurateAvatarWarning (copy)
 		local ConformToAvatarRulesAsyncResult = AvatarEditorService:ConformToAvatarRulesAsync((Players:GetHumanoidDescriptionFromOutfitIdAsync(OutfitId)))
@@ -15,10 +19,10 @@ local OutfitViewportUtils = {
 			return HumanoidModelFromDescriptionAsync
 		end
 	end,
-	getCameraDistance = function(Model: Model, p1: number)
+	getCameraDistance = function(Model: Model, A: number)
 		local _, BoundingSize = Model:GetBoundingBox()
 		
-		return (BoundingSize / 2).Magnitude / math.sin((math.rad(p1 / 2)))
+		return (BoundingSize / 2).Magnitude / math.sin((math.rad(A / 2)))
 	end,
 	loadIdleAnimationForAvatar = function(Object)
 		local Humanoid = Object:FindFirstChildOfClass("Humanoid")
@@ -64,8 +68,8 @@ local OutfitViewportUtils = {
 }
 local v1 = nil
 
-function OutfitViewportUtils.playRandomEmote(Object)
-	-- upvalues: AvatarSwitcherEmoteIds (copy), v1 (ref), OutfitViewportUtils (copy)
+function Module.playRandomEmote(Object)
+	-- upvalues: AvatarSwitcherEmoteIds (copy), v1 (ref), Module (copy)
 	local Humanoid = Object:FindFirstChildOfClass("Humanoid")
 	local IsRigTypeMatch: boolean = Humanoid and Humanoid.RigType == Enum.HumanoidRigType.R15
 	local AnimationTrackForAvatar = nil
@@ -79,18 +83,18 @@ function OutfitViewportUtils.playRandomEmote(Object)
 		repeat
 			Entry = Result[math.random(#Result)]
 		until Entry ~= v1 or #Result == 1
-		AnimationTrackForAvatar = OutfitViewportUtils.loadAnimationTrackForAvatar(Entry, Object)
+		AnimationTrackForAvatar = Module.loadAnimationTrackForAvatar(Entry, Object)
 		v1 = Entry
 	end
 	task.spawn(function()
-		-- upvalues: AnimationTrackForAvatar (ref), Object (copy), OutfitViewportUtils (upval)
+		-- upvalues: AnimationTrackForAvatar (ref), Object (copy), Module (upval)
 		if AnimationTrackForAvatar then
 			AnimationTrackForAvatar.Looped = false
 			AnimationTrackForAvatar:Play()
 			AnimationTrackForAvatar.Stopped:Wait()
 		end
 		if Object.Parent == nil then return end
-		local IdleAnimationForAvatar = OutfitViewportUtils.loadIdleAnimationForAvatar(Object)
+		local IdleAnimationForAvatar = Module.loadIdleAnimationForAvatar(Object)
 		
 		if IdleAnimationForAvatar then
 			IdleAnimationForAvatar.Looped = true
@@ -99,56 +103,58 @@ function OutfitViewportUtils.playRandomEmote(Object)
 	end)
 end
 
-function OutfitViewportUtils.hasMissingAccessoriesInHumanoid(Humanoid: Humanoid, Humanoid1: Humanoid): boolean
-	return #Humanoid:GetAccessories() < #Humanoid1:GetAccessories(true)
+function Module.hasMissingAccessoriesInHumanoid(Humanoid: Humanoid, Humanoid1: Humanoid): boolean
+	local Accessories = Humanoid1:GetAccessories(true)
+	
+	return #Humanoid:GetAccessories() < #Accessories
 end
 
 local function getAssetIdsInHumanoidDescription(Character)
 	-- upvalues: AvatarSwitcherMakeupSupport (copy)
-	local t = {}
+	local T = {}
 	
-	for _, accessory in Character:GetAccessories(true) do
-		t[accessory.AssetId] = true
+	for _, Accessory in Character:GetAccessories(true) do
+		T[Accessory.AssetId] = true
 	end
-	t[Character.Face] = true
-	t[Character.Head] = true
-	t[Character.Torso] = true
-	t[Character.LeftArm] = true
-	t[Character.RightArm] = true
-	t[Character.LeftLeg] = true
-	t[Character.RightLeg] = true
-	t[Character.GraphicTShirt] = true
-	t[Character.Pants] = true
-	t[Character.Shirt] = true
-	t[Character.ClimbAnimation] = true
-	t[Character.FallAnimation] = true
-	t[Character.IdleAnimation] = true
-	t[Character.JumpAnimation] = true
-	t[Character.MoodAnimation] = true
-	t[Character.RunAnimation] = true
-	t[Character.SwimAnimation] = true
-	t[Character.WalkAnimation] = true
+	T[Character.Face] = true
+	T[Character.Head] = true
+	T[Character.Torso] = true
+	T[Character.LeftArm] = true
+	T[Character.RightArm] = true
+	T[Character.LeftLeg] = true
+	T[Character.RightLeg] = true
+	T[Character.GraphicTShirt] = true
+	T[Character.Pants] = true
+	T[Character.Shirt] = true
+	T[Character.ClimbAnimation] = true
+	T[Character.FallAnimation] = true
+	T[Character.IdleAnimation] = true
+	T[Character.JumpAnimation] = true
+	T[Character.MoodAnimation] = true
+	T[Character.RunAnimation] = true
+	T[Character.SwimAnimation] = true
+	T[Character.WalkAnimation] = true
 	
 	if AvatarSwitcherMakeupSupport then
 		for _, MakeupDescription in Character:GetChildren() do
 			if MakeupDescription:IsA("MakeupDescription") then
-				t[MakeupDescription.AssetId] = true
+				T[MakeupDescription.AssetId] = true
 			end
 		end
 	end
-	return t
+	return T
 end
 
-function OutfitViewportUtils.hasMissingAssetsInDescription(Character, List): boolean
+function Module.hasMissingAssetsInDescription(Character, List): boolean
 	-- upvalues: getAssetIdsInHumanoidDescription (copy)
 	local AssetIdsInHumanoidDescription = getAssetIdsInHumanoidDescription(Character)
 	
-	for _, value in List do
-		if not AssetIdsInHumanoidDescription[value] then
+	for _, Value in List do
+		if not AssetIdsInHumanoidDescription[Value] then
 			return true
 		end
 	end
 	return false
 end
 
-return OutfitViewportUtils
+return Module

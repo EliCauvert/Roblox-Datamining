@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
@@ -116,47 +119,51 @@ function ReportList.render(p2)
 	-- upvalues: IsShowEUDSAIllegalContentReportingLinkFunction (copy), WithLocalizationModule (copy), Roact (copy), BarOnTopScrollingFrameModule (copy), ThemedTextLabelModule (copy)
 	local YOffset = #p2.props.players * 71 + 70
 	
-	return if IsShowEUDSAIllegalContentReportingLinkFunction() then WithLocalizationModule({
-		DSAFooterText = "CoreScripts.InGameMenu.Report.DSAFooter"
-	})(function(p3)
-		-- upvalues: Roact (upval), BarOnTopScrollingFrameModule (upval), YOffset (copy), p2 (copy), ThemedTextLabelModule (upval)
-		return Roact.createElement("Frame", {
-			BackgroundTransparency = 1,
-			Position = UDim2.new(0, 0, 0, 0),
-			Size = UDim2.new(1, 0, 1, -50)
-		}, {
-			ScrollingFrame = Roact.createElement(BarOnTopScrollingFrameModule, {
-				Position = UDim2.new(0, 0, 0, 0),
-				Size = UDim2.new(1, 0, 1, -50),
-				CanvasSize = UDim2.new(1, 0, 0, YOffset)
-			}, p2:renderListEntries()),
-			EUWarning = Roact.createElement("Frame", {
+	if IsShowEUDSAIllegalContentReportingLinkFunction() then
+		return WithLocalizationModule({
+			DSAFooterText = "CoreScripts.InGameMenu.Report.DSAFooter"
+		})(function(p3)
+			-- upvalues: Roact (upval), BarOnTopScrollingFrameModule (upval), YOffset (copy), p2 (copy), ThemedTextLabelModule (upval)
+			return Roact.createElement("Frame", {
 				BackgroundTransparency = 1,
-				Size = UDim2.new(1, 0, 0, 50),
-				Position = UDim2.new(0, 0, 1, -50)
+				Position = UDim2.new(0, 0, 0, 0),
+				Size = UDim2.new(1, 0, 1, -50)
 			}, {
-				Padding = Roact.createElement("UIPadding", {
-					PaddingLeft = UDim.new(0, 30),
-					PaddingRight = UDim.new(0, 30),
-					PaddingTop = UDim.new(0, 20)
-				}),
-				TextLabel = Roact.createElement(ThemedTextLabelModule, {
-					fontKey = "Footer",
-					themeKey = "TextEmphasis",
-					TextWrapped = true,
-					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.new(0.5, 0, 0.5, 0),
-					Size = UDim2.new(1, 0, 1, 0),
-					Text = p3.DSAFooterText,
-					TextXAlignment = Enum.TextXAlignment.Center
+				ScrollingFrame = Roact.createElement(BarOnTopScrollingFrameModule, {
+					Position = UDim2.new(0, 0, 0, 0),
+					Size = UDim2.new(1, 0, 1, -50),
+					CanvasSize = UDim2.new(1, 0, 0, YOffset)
+				}, p2:renderListEntries()),
+				EUWarning = Roact.createElement("Frame", {
+					BackgroundTransparency = 1,
+					Size = UDim2.new(1, 0, 0, 50),
+					Position = UDim2.new(0, 0, 1, -50)
+				}, {
+					Padding = Roact.createElement("UIPadding", {
+						PaddingLeft = UDim.new(0, 30),
+						PaddingRight = UDim.new(0, 30),
+						PaddingTop = UDim.new(0, 20)
+					}),
+					TextLabel = Roact.createElement(ThemedTextLabelModule, {
+						fontKey = "Footer",
+						themeKey = "TextEmphasis",
+						TextWrapped = true,
+						AnchorPoint = Vector2.new(0.5, 0.5),
+						Position = UDim2.new(0.5, 0, 0.5, 0),
+						Size = UDim2.new(1, 0, 1, 0),
+						Text = p3.DSAFooterText,
+						TextXAlignment = Enum.TextXAlignment.Center
+					})
 				})
 			})
-		})
-	end) else Roact.createElement(BarOnTopScrollingFrameModule, {
-		Position = UDim2.new(0, 0, 0, 0),
-		Size = UDim2.new(1, 0, 1, 0),
-		CanvasSize = UDim2.new(1, 0, 0, YOffset)
-	}, p2:renderListEntries())
+		end)
+	else
+		return Roact.createElement(BarOnTopScrollingFrameModule, {
+			Position = UDim2.new(0, 0, 0, 0),
+			Size = UDim2.new(1, 0, 1, 0),
+			CanvasSize = UDim2.new(1, 0, 0, YOffset)
+		}, p2:renderListEntries())
+	end
 end
 
 return RoactRodux.UNSTABLE_connect2(function(p2, _)

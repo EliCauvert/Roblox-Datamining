@@ -1,9 +1,12 @@
-﻿local MockIXPService = {}
-MockIXPService.__index = MockIXPService
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
 
-function MockIXPService.new(_browserTrackerLayerData, _userLayerData, p1, p2, p3)
-	-- upvalues: MockIXPService (copy)
-	local config = {
+local Module = {}
+Module.__index = Module
+
+function Module.new(_browserTrackerLayerData, _userLayerData, p1, p2, p3)
+	-- upvalues: Module (copy)
+	local Data = {
 		_browserTrackerLoadingStatus = Enum.IXPLoadingStatus.Initialized,
 		_userLoadingStatus = p1 and Enum.IXPLoadingStatus.Initialized or Enum.IXPLoadingStatus.None,
 		_userId = p3 or 0,
@@ -13,22 +16,22 @@ function MockIXPService.new(_browserTrackerLayerData, _userLayerData, p1, p2, p3
 		_exposureEventsFired = {},
 		_browserTrackerBindableEvent = Instance.new("BindableEvent")
 	}
-	config.OnBrowserTrackerLayerLoadingStatusChanged = config._browserTrackerBindableEvent.Event
-	config._userBindableEvent = Instance.new("BindableEvent")
-	config.OnUserLayerLoadingStatusChanged = config._userBindableEvent.Event
-	setmetatable(config, MockIXPService)
+	Data.OnBrowserTrackerLayerLoadingStatusChanged = Data._browserTrackerBindableEvent.Event
+	Data._userBindableEvent = Instance.new("BindableEvent")
+	Data.OnUserLayerLoadingStatusChanged = Data._userBindableEvent.Event
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function MockIXPService:_SetBrowserTrackerIXPLoadingStatus(_browserTrackerLoadingStatus)
+function Module:_SetBrowserTrackerIXPLoadingStatus(_browserTrackerLoadingStatus)
 	if self._browserTrackerLoadingStatus ~= _browserTrackerLoadingStatus then
 		self._browserTrackerLoadingStatus = _browserTrackerLoadingStatus
 		self._browserTrackerBindableEvent:Fire(_browserTrackerLoadingStatus)
 	end
 end
 
-function MockIXPService:_SetUserIXPLoadingStatus(_userLoadingStatus, UserId)
+function Module:_SetUserIXPLoadingStatus(_userLoadingStatus, UserId)
 	if self._userLoadingStatus ~= _userLoadingStatus or self._userId ~= UserId then
 		self._userLoadingStatus = _userLoadingStatus
 		self._userId = UserId
@@ -36,9 +39,9 @@ function MockIXPService:_SetUserIXPLoadingStatus(_userLoadingStatus, UserId)
 	end
 end
 
-function MockIXPService:RegisterUserLayers(_) end
+function Module:RegisterUserLayers(_) end
 
-function MockIXPService:InitializeUserLayers(UserId)
+function Module:InitializeUserLayers(UserId)
 	if self._userLoadingStatus ~= Enum.IXPLoadingStatus.Initialized or self._userId ~= 0 and UserId ~= self._userId then
 		self:_SetUserIXPLoadingStatus(Enum.IXPLoadingStatus.Pending, UserId)
 		spawn(function()
@@ -49,42 +52,42 @@ function MockIXPService:InitializeUserLayers(UserId)
 	end
 end
 
-function MockIXPService.GetBrowserTrackerLayerVariables(p1, p2)
+function Module.GetBrowserTrackerLayerVariables(p1, p2)
 	return if p1._browserTrackerLoadingStatus == Enum.IXPLoadingStatus.Initialized then p1._browserTrackerLayerData[p2] else {}
 end
 
-function MockIXPService.GetUserLayerVariables(p1, p2)
+function Module.GetUserLayerVariables(p1, p2)
 	return if p1._userLoadingStatus == Enum.IXPLoadingStatus.Initialized then p1._userLayerData[p2] else {}
 end
 
-function MockIXPService:ClearUserLayers()
+function Module:ClearUserLayers()
 	self._userLoadingStatus = Enum.IXPLoadingStatus.None
 	self._userId = 0
 	self._userBindableEvent:Fire(self._userLoadingStatus, self._userId)
 end
 
-function MockIXPService:GetBrowserTrackerLayerLoadingStatus()
+function Module:GetBrowserTrackerLayerLoadingStatus()
 	return self._browserTrackerLoadingStatus
 end
 
-function MockIXPService:GetUserLayerLoadingStatus()
+function Module:GetUserLayerLoadingStatus()
 	return self._userLoadingStatus
 end
 
-function MockIXPService:GetBrowserTrackerStatusForLayer(_)
+function Module:GetBrowserTrackerStatusForLayer(_)
 	return self._browserTrackerLoadingStatus
 end
 
-function MockIXPService:GetUserStatusForLayer(_)
+function Module:GetUserStatusForLayer(_)
 	return self._userLoadingStatus
 end
 
-function MockIXPService:LogUserLayerExposure(p1)
+function Module:LogUserLayerExposure(p1)
 	table.insert(self._exposureEventsFired, p1)
 end
 
-function MockIXPService:LogBrowserTrackerLayerExposure(p1)
+function Module:LogBrowserTrackerLayerExposure(p1)
 	table.insert(self._exposureEventsFired, p1)
 end
 
-return MockIXPService
+return Module

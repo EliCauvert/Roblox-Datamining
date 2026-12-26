@@ -1,4 +1,7 @@
-﻿local HttpRbxApiService = game:GetService("HttpRbxApiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
 local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
@@ -9,41 +12,37 @@ local ShopDebugLoggerModule = require(InExperienceShop.Internal.ShopDebugLogger)
 local FIntRedeemBonusTokenTimeoutMsModule = require(InExperienceShop.Flags.FIntRedeemBonusTokenTimeoutMs)
 local Text = Url.APIS_URL .. "payments-bonus-service/v1/redeem-bonus-token"
 
-local function _(p1): number
-	return (tonumber(string.match(tostring(p1), "HTTP (%d%d%d)")))
+local function httpStatusCodeFromError(Input): number --[[ Line: 18 | Recovered 1 call inlined by the compiler ]]
+	return (tonumber(string.match(tostring(Input), "HTTP (%d%d%d)")))
 end
 
 return function(BonusJwt, UniverseId)
-	-- upvalues: PromiseModule (copy), FIntRedeemBonusTokenTimeoutMsModule (copy), ShopDebugLoggerModule (copy), ErrorsModule (copy), HttpRbxApiService (copy), Text (copy), HttpService (copy)
-	return PromiseModule.new(function(Callback1, Callback)
-		-- upvalues: FIntRedeemBonusTokenTimeoutMsModule (upval), ShopDebugLoggerModule (upval), ErrorsModule (upval), BonusJwt (copy), UniverseId (copy), HttpRbxApiService (upval), Text (upval), HttpService (upval)
+	-- upvalues: PromiseModule (copy), FIntRedeemBonusTokenTimeoutMsModule (copy), ShopDebugLoggerModule (copy), ErrorsModule (copy), HttpRbxApiService (copy), Text (copy), HttpService (copy), httpStatusCodeFromError (copy)
+	return PromiseModule.new(function(Callback, Callback1)
+		-- upvalues: FIntRedeemBonusTokenTimeoutMsModule (upval), ShopDebugLoggerModule (upval), ErrorsModule (upval), BonusJwt (copy), UniverseId (copy), HttpRbxApiService (upval), Text (upval), HttpService (upval), httpStatusCodeFromError (upval)
 		task.spawn(function()
-			-- upvalues: Callback1 (copy), Callback (copy), FIntRedeemBonusTokenTimeoutMsModule (upval), ShopDebugLoggerModule (upval), ErrorsModule (upval), BonusJwt (upval), UniverseId (upval), HttpRbxApiService (upval), Text (upval), HttpService (upval)
+			-- upvalues: Callback (copy), Callback1 (copy), FIntRedeemBonusTokenTimeoutMsModule (upval), ShopDebugLoggerModule (upval), ErrorsModule (upval), BonusJwt (upval), UniverseId (upval), HttpRbxApiService (upval), Text (upval), HttpService (upval), httpStatusCodeFromError (upval)
 			local Flag = false
 			
-			local function _(p1)
-				-- upvalues: Flag (ref), Callback1 (upval)
-				if not Flag then
-					Flag = true
-					Callback1(p1)
-					
-					return
-				end
-			end
-			
-			local _ = function(p1)
+			local function settleResolve(PaymentSessionId) --[[ Line: 26 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: Flag (ref), Callback (upval)
 				if not Flag then
 					Flag = true
-					Callback(p1)
-					
-					return
+					Callback(PaymentSessionId)
+				end
+			end
+			
+			local function settleReject(RedeemBonusTokenHttp) --[[ Line: 33 | Recovered 4 calls inlined by the compiler ]]
+				-- upvalues: Flag (ref), Callback1 (upval)
+				if not Flag then
+					Flag = true
+					Callback1(RedeemBonusTokenHttp)
 				end
 			end
 			
 			if FIntRedeemBonusTokenTimeoutMsModule > 0 then
 				task.delay(FIntRedeemBonusTokenTimeoutMsModule / 1000, function()
-					-- upvalues: Flag (ref), ShopDebugLoggerModule (upval), FIntRedeemBonusTokenTimeoutMsModule (upval), ErrorsModule (upval), Callback (upval)
+					-- upvalues: Flag (ref), ShopDebugLoggerModule (upval), FIntRedeemBonusTokenTimeoutMsModule (upval), ErrorsModule (upval), Callback1 (upval)
 					if Flag then return end
 					ShopDebugLoggerModule.logLazy(function(): string
 						-- upvalues: FIntRedeemBonusTokenTimeoutMsModule (upval)
@@ -53,21 +52,19 @@ return function(BonusJwt, UniverseId)
 					
 					if not Flag then
 						Flag = true
-						Callback(RedeemBonusTokenTimedOut)
-						
-						return
+						Callback1(RedeemBonusTokenTimedOut)
 					end
 				end)
 			end
-			local config = { bonusJwt = BonusJwt, universeId = UniverseId }
+			local Data = { bonusJwt = BonusJwt, universeId = UniverseId }
 			ShopDebugLoggerModule.logLazy(function(): string
 				-- upvalues: UniverseId (upval)
 				return "redeemBonusToken: POST universeId=" .. UniverseId
 			end)
 			local StartTimerResult = ShopDebugLoggerModule.startTimer()
 			local Success, Result = pcall(function()
-				-- upvalues: HttpRbxApiService (upval), Text (upval), HttpService (upval), config (copy)
-				return HttpRbxApiService:PostAsyncFullUrl(Text, HttpService:JSONEncode(config))
+				-- upvalues: HttpRbxApiService (upval), Text (upval), HttpService (upval), Data (copy)
+				return HttpRbxApiService:PostAsyncFullUrl(Text, HttpService:JSONEncode(Data))
 			end)
 			
 			if Success then
@@ -82,34 +79,19 @@ return function(BonusJwt, UniverseId)
 					
 					if typeof(PaymentSessionId) == "string" and PaymentSessionId ~= "" then
 						ShopDebugLoggerModule.log("redeemBonusToken: success")
-						
-						if not Flag then
-							Flag = true
-							Callback1(PaymentSessionId)
-						end
-						return
+						settleResolve(PaymentSessionId)
 					else
 						ShopDebugLoggerModule.log("redeemBonusToken: schema error, missing paymentSessionId")
 						local RedeemBonusTokenMalformedResponseExpectedPaymentSessionIdString = ErrorsModule.schemaError("redeemBonusToken: malformed response, expected { paymentSessionId = string }", Result1)
-						
-						if not Flag then
-							Flag = true
-							Callback(RedeemBonusTokenMalformedResponseExpectedPaymentSessionIdString)
-						end
-						return
+						settleReject(RedeemBonusTokenMalformedResponseExpectedPaymentSessionIdString)
 					end
 				else
 					ShopDebugLoggerModule.logLazy(function(): string
 						-- upvalues: Result1 (copy)
 						return "redeemBonusToken: JSON parse error=" .. tostring(Result1)
 					end)
-					local RedeemBonusTokenResponseBodyIsNotValidJSON = ErrorsModule.parseError("redeemBonusToken: response body is not valid JSON", Result1)
-					
-					if not Flag then
-						Flag = true
-						Callback(RedeemBonusTokenResponseBodyIsNotValidJSON)
-					end
-					return
+					local RedeemBonusTokenResponseBodyIsNotValidJson = ErrorsModule.parseError("redeemBonusToken: response body is not valid JSON", Result1)
+					settleReject(RedeemBonusTokenResponseBodyIsNotValidJson)
 				end
 			else
 				ShopDebugLoggerModule.logElapsed("redeemBonusToken: HTTP error", StartTimerResult)
@@ -118,21 +100,12 @@ return function(BonusJwt, UniverseId)
 					return "redeemBonusToken: HTTP error detail=" .. tostring(Result)
 				end)
 				
-				if tonumber(string.match(tostring(Result), "HTTP (%d%d%d)")) == 400 then
-					local RedeemBonusTokenHTTP400 = ErrorsModule.badRequestError("redeemBonusToken: HTTP 400", Result)
-					
-					if not Flag then
-						Flag = true
-						Callback(RedeemBonusTokenHTTP400)
-					end
-					return
+				if httpStatusCodeFromError(Result) == 400 then
+					local RedeemBonusTokenHttp400 = ErrorsModule.badRequestError("redeemBonusToken: HTTP 400", Result)
+					settleReject(RedeemBonusTokenHttp400)
 				else
-					local RedeemBonusTokenHTTPRequestFailed = ErrorsModule.networkError("redeemBonusToken: HTTP request failed", Result)
-					
-					if not Flag then
-						Flag = true
-						Callback(RedeemBonusTokenHTTPRequestFailed)
-					end
+					local RedeemBonusTokenHttpRequestFailed = ErrorsModule.networkError("redeemBonusToken: HTTP request failed", Result)
+					settleReject(RedeemBonusTokenHttpRequestFailed)
 				end
 			end
 		end)

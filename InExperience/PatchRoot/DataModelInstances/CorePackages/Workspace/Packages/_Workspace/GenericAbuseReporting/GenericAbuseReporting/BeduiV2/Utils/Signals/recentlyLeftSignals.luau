@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Players = game:GetService("Players")
 local SignalsModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.Signals)
 
 local function createRecentlyLeftStore(p1)
@@ -7,26 +10,26 @@ local function createRecentlyLeftStore(p1)
 	local Signal, Signal2 = SignalsModule.createSignal({})
 	local Computed = SignalsModule.createComputed(function(p2)
 		-- upvalues: Signal (copy)
-		local t = {}
+		local T = {}
 		
 		for i in Signal(p2) do
-			t[i] = true
+			T[i] = true
 		end
-		return t
+		return T
 	end)
 	local Flag = false
 	
 	local function prune(List)
 		-- upvalues: Callback (copy)
 		local CallbackResult = Callback()
-		local t = {}
+		local T = {}
 		
-		for i, value in List do
-			if CallbackResult - value.leftAtClock <= 120 then
-				t[i] = value
+		for i, Value in List do
+			if CallbackResult - Value.leftAtClock <= 120 then
+				T[i] = Value
 			end
 		end
-		return t
+		return T
 	end
 	
 	local function handlePlayerRemoving(Player: Player)
@@ -42,8 +45,6 @@ local function createRecentlyLeftStore(p1)
 				leftAtClock = Callback()
 			}
 			Signal2((prune(Copy)))
-			
-			return
 		end
 	end
 	
@@ -55,8 +56,6 @@ local function createRecentlyLeftStore(p1)
 			local Copy = table.clone(SignalResult)
 			Copy[tostring(Player.UserId)] = nil
 			Signal2((prune(Copy)))
-			
-			return
 		end
 	end
 	
@@ -67,19 +66,17 @@ local function createRecentlyLeftStore(p1)
 				Flag = true
 				Players.PlayerRemoving:Connect(handlePlayerRemoving)
 				Players.PlayerAdded:Connect(handlePlayerAdded)
-				
-				return
 			end
 		end,
 		getRecentlyLeft = function()
 			-- upvalues: prune (copy), Signal (copy)
 			local List = {}
 			
-			for _, value in prune(Signal(false)) do
+			for _, Value in prune(Signal(false)) do
 				table.insert(List, {
-					userId = value.userId,
-					username = value.username,
-					displayName = value.displayName
+					userId = Value.userId,
+					username = Value.username,
+					displayName = Value.displayName
 				})
 			end
 			return List

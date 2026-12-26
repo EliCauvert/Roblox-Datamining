@@ -1,6 +1,10 @@
-﻿local AppSplitView = script:FindFirstAncestor("AppSplitView")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
+
+local AppSplitView = script:FindFirstAncestor("AppSplitView")
 local Parent = AppSplitView.Parent
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local AppCompositionModule = require(Parent.AppComposition)
 local SignalsModule = require(Parent.Signals)
 local DisplayModule = require(Parent.Display)
@@ -9,13 +13,13 @@ local PaneResizerModule = require(AppSplitView.Components.PaneResizer)
 local UseSplitViewResizeModule = require(AppSplitView.Hooks.useSplitViewResize)
 local EnumsModule = require(AppSplitView.Common.Enums)
 local SignalsReactModule = require(Parent.SignalsReact)
-local View = require(Parent.Foundation).View
+local View = FoundationModule.View
 local CompositionStyleSheet = AppCompositionModule.CompositionStyleSheet
 local CompositionTags = AppCompositionModule.CompositionTags
 local GetRegionOverridesFunction = AppCompositionModule.getRegionOverrides
 local RegionName = AppCompositionModule.RegionName
 
-local function _(p1)
+local function getPlatformScale(p1) --[[ Line: 24 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DisplayModule (copy)
 	local DisplayStore = DisplayModule.GetDisplayStore(p1)
 	
@@ -23,12 +27,11 @@ local function _(p1)
 end
 
 local Computed = SignalsModule.createComputed(function(p1)
-	-- upvalues: GetRegionOverridesFunction (copy), RegionName (copy), DisplayModule (copy)
+	-- upvalues: GetRegionOverridesFunction (copy), RegionName (copy), DisplayModule (copy), getPlatformScale (copy)
 	local RegionOverrides = if GetRegionOverridesFunction and RegionName then GetRegionOverridesFunction(RegionName.NavigationRegion) else nil
 	local WidthScale = if RegionOverrides and RegionOverrides.widthScale then RegionOverrides.widthScale else 0
-	local DisplayStore = DisplayModule.GetDisplayStore(p1)
 	
-	return WidthScale * (if DisplayStore.getPlatformScale then DisplayStore.getPlatformScale(p1) else 1)
+	return WidthScale * getPlatformScale(p1)
 end)
 local Computed1 = SignalsModule.createComputed(function(p1)
 	-- upvalues: GetRegionOverridesFunction (copy), RegionName (copy), DisplayModule (copy)
@@ -36,10 +39,10 @@ local Computed1 = SignalsModule.createComputed(function(p1)
 	
 	return DisplayModule.GetDisplayStore(p1).getViewportSize(p1).X * (if RegionOverrides and RegionOverrides.widthScale then RegionOverrides.widthScale else 0)
 end)
-local BackgroundStyle = { Transparency = 1 }
+local Properties = { Transparency = 1 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: SignalsReactModule (copy), Computed (copy), Computed1 (copy), EnumsModule (copy), UseSplitViewResizeModule (copy), ReactModule (copy), CompositionTags (copy), FFlagFixSplitPaneGamepadLayoutJitter (copy), CompositionStyleSheet (copy), View (copy), BackgroundStyle (copy), PaneResizerModule (copy)
+	-- upvalues: SignalsReactModule (copy), Computed (copy), Computed1 (copy), EnumsModule (copy), UseSplitViewResizeModule (copy), ReactModule (copy), CompositionTags (copy), FFlagFixSplitPaneGamepadLayoutJitter (copy), CompositionStyleSheet (copy), View (copy), Properties (copy), PaneResizerModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(Computed)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(Computed1)
 	local UseSignalStateResult2 = if p1.navigationPane then if p1.navigationPane.width == nil then UseSignalStateResult else p1.navigationPane.width else 0
@@ -97,7 +100,7 @@ return ReactModule.memo(function(p1)
 			tag = CompositionTags.NavigationRegion.Root,
 			Size = UDim2.new(0, UseSignalStateResult2, 1, 0),
 			Interactable = NoIsSupportPaneModeMatch,
-			backgroundStyle = BackgroundStyle
+			backgroundStyle = Properties
 		}, { Slot = p1.navigationPane.element }) else nil,
 		ContentPane = ReactModule.createElement(View, {
 			ZIndex = 1,
@@ -105,7 +108,7 @@ return ReactModule.memo(function(p1)
 			Position = UseSplitViewResizeModuleResult.contentPosition,
 			Size = UseSplitViewResizeModuleResult.contentSize,
 			Interactable = NoIsSupportPaneModeMatch,
-			backgroundStyle = BackgroundStyle,
+			backgroundStyle = Properties,
 			onAbsoluteSizeChanged = p1.onContentRegionRectChanged,
 			onAbsolutePositionChanged = p1.onContentRegionRectChanged
 		}, p1.children),
@@ -114,7 +117,7 @@ return ReactModule.memo(function(p1)
 			Position = _UDim2,
 			Size = _UDim2_1,
 			ZIndex = ZIndex,
-			backgroundStyle = BackgroundStyle,
+			backgroundStyle = Properties,
 			onAbsoluteSizeChanged = UseResult,
 			onAbsolutePositionChanged = p1.onSupportRegionRectChanged
 		}, { Slot = p1.supportPane.element }) else nil,

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -21,18 +24,18 @@ return {
 			
 			return
 		end
-		local config = { Head = true, Head_Geo = true, Head_OuterCage = true }
+		local Set = { Head = true, Head_Geo = true, Head_OuterCage = true }
 		
-		for PartName, value in MeasureMeshWatertight do
+		for PartName, Value in MeasureMeshWatertight do
 			if PartName ~= "measurement_score" then
-				if value == nil or value.boundary_edges_percent == nil then
+				if Value == nil or Value.boundary_edges_percent == nil then
 					p1:warn(ErrorSourceStringsModule.Keys.AQSWarn_MissingData, { measureName = "Measure_Mesh_Watertight" })
 					break
 				end
-				if not config[PartName] and (tonumber(value.boundary_edges_percent) or 0) > 0 then
+				if not Set[PartName] and (tonumber(Value.boundary_edges_percent) or 0) > 0 then
 					p1:warn(ErrorSourceStringsModule.Keys.AQSWarn_MeshNotWatertight, {
 						partName = PartName,
-						boundary_edges_percent = string.format("%.2f", (tonumber(value.boundary_edges_percent) or 0) * 100)
+						boundary_edges_percent = string.format("%.2f", (tonumber(Value.boundary_edges_percent) or 0) * 100)
 					})
 				end
 			end

@@ -1,4 +1,7 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -57,7 +60,11 @@ return ReactModule.memo(function(p1)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(SubmitFreeTrialTooltipsModule.getActiveTooltip)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(function(p2)
 		-- upvalues: FFlagEnableExperienceShopGlobalIconModule (upval), GetShopGlobalIconStoreModule (upval)
-		return if FFlagEnableExperienceShopGlobalIconModule then GetShopGlobalIconStoreModule(p2).getIconInstance(p2) else nil
+		if FFlagEnableExperienceShopGlobalIconModule then
+			return GetShopGlobalIconStoreModule(p2).getIconInstance(p2)
+		else
+			return nil
+		end
 	end)
 	local UseRefResult = ReactModule.useRef(UseSignalStateResult1)
 	UseRefResult.current = UseSignalStateResult1
@@ -83,8 +90,6 @@ return ReactModule.memo(function(p1)
 		
 		if Action == "promptGamePassPurchase" and GamePassId ~= nil then
 			require(InExperienceShop.initiateShopItemPurchase)(GamePassId, "GamePass", nil, nil, if FFlagEnableNotificationsBuyModalSurfaceModule then require(Parent.PurchasePromptLite).Enums.ProductPurchaseSurface.Tooltip else nil)
-			
-			return
 		else
 			p1.onOpenShop()
 		end
@@ -103,7 +108,7 @@ return ReactModule.memo(function(p1)
 	local HasUseSignalStateResult: boolean = UseSignalStateResult ~= nil and (UseStateResult and not UseStateResult1)
 	HasUseSignalStateResult = if IsEducationTooltipOnShopIcon then HasUseSignalStateResult and UseSignalStateResult1 ~= nil else HasUseSignalStateResult and p1.visible == true
 	local TooltipQueue = p1.tooltipQueue
-	local IsTRIALAVAILABLETOOLTIP: boolean = TooltipQueue ~= nil and TooltipQueue.isCurrentTooltip("TRIAL_AVAILABLE_TOOLTIP") == true
+	local IsTrialAvailableTooltip: boolean = TooltipQueue ~= nil and TooltipQueue.isCurrentTooltip("TRIAL_AVAILABLE_TOOLTIP") == true
 	local UseRefResult2 = ReactModule.useRef(TooltipQueue)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult2 (copy), TooltipQueue (copy)
@@ -130,32 +135,38 @@ return ReactModule.memo(function(p1)
 	})
 	local UseRefResult21 = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult21 (copy), IsTRIALAVAILABLETOOLTIP (copy), HasUseSignalStateResult (ref), UseResult (copy)
-		if UseRefResult21.current and not IsTRIALAVAILABLETOOLTIP and HasUseSignalStateResult then
+		-- upvalues: UseRefResult21 (copy), IsTrialAvailableTooltip (copy), HasUseSignalStateResult (ref), UseResult (copy)
+		if UseRefResult21.current and not IsTrialAvailableTooltip and HasUseSignalStateResult then
 			UseResult("timeout")
 		end
-		UseRefResult21.current = IsTRIALAVAILABLETOOLTIP
+		UseRefResult21.current = IsTrialAvailableTooltip
 	end, {
-		IsTRIALAVAILABLETOOLTIP,
+		IsTrialAvailableTooltip,
 		HasUseSignalStateResult,
 		UseResult
 	})
-	local IsTRIALAVAILABLETOOLTIP1: boolean = HasUseSignalStateResult == true and IsTRIALAVAILABLETOOLTIP
+	local IsTrialAvailableTooltip1: boolean = HasUseSignalStateResult == true and IsTrialAvailableTooltip
 	ReactModule.useEffect(function()
-		-- upvalues: IsTRIALAVAILABLETOOLTIP1 (copy), SubmitFreeTrialTooltipsModule (upval)
-		if IsTRIALAVAILABLETOOLTIP1 then
+		-- upvalues: IsTrialAvailableTooltip1 (copy), SubmitFreeTrialTooltipsModule (upval)
+		if IsTrialAvailableTooltip1 then
 			SubmitFreeTrialTooltipsModule.reportMounted()
 			SubmitFreeTrialTooltipsModule.reportViewed()
-			
-			return
 		end
-	end, { IsTRIALAVAILABLETOOLTIP1 })
+	end, { IsTrialAvailableTooltip1 })
 	
-	return if IsTRIALAVAILABLETOOLTIP1 and UseSignalStateResult ~= nil then if FFlagFixFreeTrialTooltipLocalizationModule then if UseSignalStateResult.title == "" or UseSignalStateResult.actionText == "" then nil else ReactModule.createElement(ShownFreeTrialToolTip, {
-		anchorRef = UseRefResult1,
-		titleKey = UseSignalStateResult.title,
-		actionTextKey = UseSignalStateResult.actionText,
-		onActionActivated = UseResult1,
-		dismiss = UseResult
-	}) else createShownTooltip(UseRefResult1, Title, ActionText, UseResult1, UseResult) else nil
+	if not IsTrialAvailableTooltip1 or UseSignalStateResult == nil then
+		return nil
+	elseif not FFlagFixFreeTrialTooltipLocalizationModule then
+		return createShownTooltip(UseRefResult1, Title, ActionText, UseResult1, UseResult)
+	elseif UseSignalStateResult.title == "" or UseSignalStateResult.actionText == "" then
+		return nil
+	else
+		return ReactModule.createElement(ShownFreeTrialToolTip, {
+			anchorRef = UseRefResult1,
+			titleKey = UseSignalStateResult.title,
+			actionTextKey = UseSignalStateResult.actionText,
+			onActionActivated = UseResult1,
+			dismiss = UseResult
+		})
+	end
 end)

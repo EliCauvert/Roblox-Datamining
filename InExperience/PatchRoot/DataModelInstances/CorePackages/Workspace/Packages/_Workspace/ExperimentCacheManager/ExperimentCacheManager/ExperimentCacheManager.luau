@@ -1,4 +1,7 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 local IXPService = game:GetService("IXPService")
 local HttpService = game:GetService("HttpService")
 local EventIngestService = game:GetService("EventIngestService")
@@ -10,12 +13,12 @@ local MutedErrorFunction = require(Parent.Loggers).mutedError
 local LocalStorageKey = require(Parent.LocalStorage).Enums.LocalStorageKey
 local GetExperimentCacheLayersModule = require(script.Parent.GetExperimentCacheLayers)
 local EnableAppStorageJsonDecodeCache = game:DefineFastFlag("EnableAppStorageJsonDecodeCache", false)
-local ExperimentCacheManager = {}
-ExperimentCacheManager.__index = ExperimentCacheManager
+local Module = {}
+Module.__index = Module
 
-function ExperimentCacheManager.new(EventIngestService1, p1, p2)
-	-- upvalues: IXPService (copy), EventIngest (copy), EventIngestService (copy), GetExperimentCacheLayersModule (copy), ExperimentCacheManager (copy)
-	local config = {
+function Module.new(EventIngestService1, p1, p2)
+	-- upvalues: IXPService (copy), EventIngest (copy), EventIngestService (copy), GetExperimentCacheLayersModule (copy), Module (copy)
+	local Data = {
 		_loadingStatusChanged = nil,
 		_hasLoggedMissingLayerError = nil,
 		_ixpService = EventIngestService1 or IXPService,
@@ -24,12 +27,12 @@ function ExperimentCacheManager.new(EventIngestService1, p1, p2)
 		_layersToCache = p2 or GetExperimentCacheLayersModule(),
 		_exposureLoggingTable = {}
 	}
-	setmetatable(config, ExperimentCacheManager)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function ExperimentCacheManager:_getCachedVariables()
+function Module:_getCachedVariables()
 	-- upvalues: EnableAppStorageJsonDecodeCache (copy), AppStorageJsonCacheUtils (copy), LocalStorageKey (copy), AppStorageService (copy), HttpService (copy)
 	if EnableAppStorageJsonDecodeCache then
 		local CachedJsonForKey = AppStorageJsonCacheUtils.default:getCachedJsonForKey(LocalStorageKey.ExperimentCache, true)
@@ -54,7 +57,7 @@ function ExperimentCacheManager:_getCachedVariables()
 	return {}
 end
 
-function ExperimentCacheManager:_flushToCache(Input)
+function Module:_flushToCache(Input)
 	-- upvalues: HttpService (copy), AppStorageService (copy), LocalStorageKey (copy)
 	assert(type(Input) == "table", "expected table type for cache to persist")
 	local Success, Result = pcall(function()
@@ -75,7 +78,7 @@ function ExperimentCacheManager:_flushToCache(Input)
 	end
 end
 
-function ExperimentCacheManager:_onIXPInitialized()
+function Module:_onIXPInitialized()
 	local UserLayerLoadingStatus = self._ixpService:GetUserLayerLoadingStatus()
 	
 	if UserLayerLoadingStatus ~= Enum.IXPLoadingStatus.Pending and self._loadingStatusChanged then
@@ -83,31 +86,31 @@ function ExperimentCacheManager:_onIXPInitialized()
 		self._loadingStatusChanged = nil
 	end
 	if UserLayerLoadingStatus == Enum.IXPLoadingStatus.Initialized then
-		local t = {}
+		local T = {}
 		
-		for _, value in ipairs(self._layersToCache) do
+		for _, Value in ipairs(self._layersToCache) do
 			local UserLayerVariables = nil
 			pcall(function()
-				-- upvalues: UserLayerVariables (ref), self (copy), value (copy)
-				UserLayerVariables = self._ixpService:GetUserLayerVariables(value)
+				-- upvalues: UserLayerVariables (ref), self (copy), Value (copy)
+				UserLayerVariables = self._ixpService:GetUserLayerVariables(Value)
 			end)
-			t[value] = UserLayerVariables
+			T[Value] = UserLayerVariables
 		end
-		self:_flushToCache(t)
+		self:_flushToCache(T)
 	end
 end
 
-function ExperimentCacheManager:_logCustomExposure(LayerName)
+function Module:_logCustomExposure(LayerName)
 	assert(type(LayerName) == "string", "expected layerName to be a string")
 	self._eventIngest:setRBXEventStream("experimentCacheManager", "exposureLog", { layerName = LayerName })
 end
 
-function ExperimentCacheManager._containsLayer(p1, p2)
+function Module._containsLayer(p1, p2)
 	-- upvalues: MemoizeFunction (copy)
 	return MemoizeFunction(function(p3): boolean
 		-- upvalues: p1 (copy)
-		for _, value in ipairs(p1._layersToCache) do
-			if value == p3 then
+		for _, Value in ipairs(p1._layersToCache) do
+			if Value == p3 then
 				return true
 			end
 		end
@@ -115,13 +118,11 @@ function ExperimentCacheManager._containsLayer(p1, p2)
 	end)(p2)
 end
 
-function ExperimentCacheManager:initialize()
+function Module:initialize()
 	self._cache = self:_getCachedVariables()
 	
 	if self._ixpService:GetUserLayerLoadingStatus() == Enum.IXPLoadingStatus.Initialized then
 		self:_onIXPInitialized()
-		
-		return
 	else
 		self._loadingStatusChanged = self._ixpService.OnUserLayerLoadingStatusChanged:Connect(function(Status)
 			-- upvalues: self (copy)
@@ -132,7 +133,7 @@ function ExperimentCacheManager:initialize()
 	end
 end
 
-function ExperimentCacheManager:getLayerVariables(Text, _)
+function Module:getLayerVariables(Text, _)
 	-- upvalues: MutedErrorFunction (copy)
 	assert(type(Text) == "string", "expected layerName to be a string")
 	
@@ -143,7 +144,7 @@ function ExperimentCacheManager:getLayerVariables(Text, _)
 	return self._cache[Text] or nil
 end
 
-function ExperimentCacheManager:clearCache()
+function Module:clearCache()
 	-- upvalues: AppStorageService (copy), LocalStorageKey (copy)
 	self._cache = {}
 	self._exposureLoggingTable = {}
@@ -154,17 +155,17 @@ function ExperimentCacheManager:clearCache()
 	end)
 end
 
-function ExperimentCacheManager:sendCustomExposureLog(LayerName)
+function Module:sendCustomExposureLog(LayerName)
 	if self._exposureLoggingTable[LayerName] == nil then
 		self:_logCustomExposure(LayerName)
 		self._exposureLoggingTable[LayerName] = true
 	end
 end
 
-function ExperimentCacheManager:logLayerExposure(LayerName)
+function Module:logLayerExposure(LayerName)
 	self._ixpService:LogUserLayerExposure(LayerName)
 end
 
-ExperimentCacheManager.default = ExperimentCacheManager.new()
+Module.default = Module.new()
 
-return ExperimentCacheManager
+return Module

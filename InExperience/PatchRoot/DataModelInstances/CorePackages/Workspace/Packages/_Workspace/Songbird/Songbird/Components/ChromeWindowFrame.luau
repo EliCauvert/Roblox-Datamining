@@ -1,4 +1,7 @@
-﻿local Songbird = script:FindFirstAncestor("Songbird")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.1ms ]]
+
+local Songbird = script:FindFirstAncestor("Songbird")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local RunService = game:GetService("RunService")
@@ -19,7 +22,7 @@ local UseEffectFunction = ReactModule.useEffect
 local UseRefFunction = ReactModule.useRef
 local UseStateFunction = ReactModule.useState
 
-local function _(p1)
+local function useUnfocusKeybind(p1)
 	-- upvalues: UseEffectFunction (copy), GuiService (copy), ContextActionService (copy)
 	UseEffectFunction(function()
 		-- upvalues: p1 (copy), GuiService (upval), ContextActionService (upval)
@@ -45,7 +48,7 @@ local function _(p1)
 	end, { p1 })
 end
 
-local config = {
+local Data = {
 	autoCollapseSeconds = 3,
 	isSubMenuOpen = false,
 	isFocused = false,
@@ -53,8 +56,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), FoundationModule (copy), UseRefFunction (copy), ResponsiveModule (copy), GetFFlagChromeMusicWindowTopbarReappearsOnGamepadFunction (copy), UsePreviousFunction (copy), GetFFlagSongbirdPopoverSubmenuModule (copy), ConstantsModule (copy), CreateNextOrderFunction (copy), UseStateFunction (copy), UseCallbackFunction (copy), UseEffectFunction (copy), RunService (copy), GuiService (copy), ContextActionService (copy), ReactModule (copy), CollapsibleFrameModule (copy), FFlagAlignSideSheetWindowCloseRight (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Data (copy), FoundationModule (copy), UseRefFunction (copy), ResponsiveModule (copy), GetFFlagChromeMusicWindowTopbarReappearsOnGamepadFunction (copy), UsePreviousFunction (copy), GetFFlagSongbirdPopoverSubmenuModule (copy), ConstantsModule (copy), CreateNextOrderFunction (copy), UseStateFunction (copy), UseCallbackFunction (copy), UseEffectFunction (copy), RunService (copy), GuiService (copy), ContextActionService (copy), ReactModule (copy), CollapsibleFrameModule (copy), FFlagAlignSideSheetWindowCloseRight (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseRefResult = UseRefFunction(nil)
 	local UseRefResult1 = UseRefFunction(nil)
@@ -98,7 +101,7 @@ return function(p1)
 			return nil
 		end
 	end, { JoinResult.autoCollapseSeconds, UseLastInputResult })
-	local UseStateResult1, UseStateResult2_1 = UseStateFunction(Vector2.new(1e999, 1e999))
+	local UseStateResult1, UseStateResult2_1 = UseStateFunction(Vector2.new(math.huge, math.huge))
 	local UseCallbackResult2 = UseCallbackFunction(function(Frame)
 		-- upvalues: UseStateResult2_1 (copy)
 		UseStateResult2_1(Frame.AbsoluteSize)
@@ -161,7 +164,9 @@ return function(p1)
 			end
 		end, { UseLastInputResult, UsePreviousResult })
 	end
-	return ReactModule.createElement(FoundationModule.View, {
+	local CreateElementFunction1 = ReactModule.createElement
+	local View = FoundationModule.View
+	local Data1 = {
 		tag = "auto-xy",
 		sizeConstraint = {
 			MaxSize = if JoinResult.maxSize then JoinResult.maxSize else nil
@@ -177,112 +182,128 @@ return function(p1)
 		},
 		onStateChanged = UseCallbackResult1,
 		ref = if GetFFlagSongbirdPopoverSubmenuModule() then UseRefResult1 else nil
-	}, {
-		WindowFrame = ReactModule.createElement(FoundationModule.View, {
-			tag = "size-full-0 auto-y bg-over-media-100 radius-medium col gap-xxsmall stroke-emphasis"
-		}, {
-			CollapsibleTitleBar = ReactModule.createElement(CollapsibleFrameModule, {
-				isCollapsed = not UseStateResult,
-				LayoutOrder = NextOrder()
-			}, if FFlagAlignSideSheetWindowCloseRight then {
-				TitleBar = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y row flex-between items-center" }, {
-					Actions = ReactModule.createElement(FoundationModule.View, {
-						tag = "auto-xy row",
-						LayoutOrder = NextOrder(),
-						onAbsoluteSizeChanged = UseCallbackResult2
-					}, {
-						CloseButton = ReactModule.createElement(FoundationModule.IconButton, {
-							icon = FoundationModule.Enums.IconName.X,
-							layoutOrder = NextOrder(),
-							size = FoundationModule.Enums.IconSize.Medium,
-							onActivated = UseCallbackResult,
-							ref = UseRefResult
-						})
-					}),
-					CenterAlignedTitle = ReactModule.createElement(FoundationModule.View, {
-						tag = "size-full-0 shrink auto-y",
-						LayoutOrder = NextOrder()
-					}, {
-						Title = ReactModule.createElement(FoundationModule.Text, {
-							tag = "size-full-0 text-title-medium content-emphasis",
-							Text = JoinResult.title,
-							fontStyle = UseTokensResult.Typography.TitleMedium,
-							Position = UDim2.new(0, UseStateResult1.X / 2, 0, 0)
-						})
-					})
-				})
-			} else {
-				TitleBar = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y row flex-between items-center" }, {
-					Actions = ReactModule.createElement(FoundationModule.View, {
-						tag = "auto-xy row",
-						LayoutOrder = NextOrder(),
-						onAbsoluteSizeChanged = UseCallbackResult2
-					}, {
-						CloseButton = ReactModule.createElement(FoundationModule.IconButton, {
-							icon = FoundationModule.Enums.IconName.X,
-							layoutOrder = NextOrder(),
-							size = FoundationModule.Enums.IconSize.Medium,
-							onActivated = UseCallbackResult,
-							ref = UseRefResult
-						})
-					}),
-					CenterAlignedTitle = ReactModule.createElement(FoundationModule.View, {
-						tag = "size-full-0 shrink auto-y",
-						LayoutOrder = NextOrder()
-					}, {
-						Title = ReactModule.createElement(FoundationModule.Text, {
-							tag = "size-full-0 text-title-medium content-emphasis",
-							Text = JoinResult.title,
-							fontStyle = UseTokensResult.Typography.TitleMedium,
-							Position = UDim2.new(0, -UseStateResult1.X / 2, 0, 0)
-						})
-					})
-				})
-			}),
-			Divider = if UseStateResult then ReactModule.createElement(FoundationModule.View, {
-				backgroundStyle = UseTokensResult.Color.Stroke.Emphasis,
-				Size = UDim2.new(1, 0, 0, 1),
-				LayoutOrder = NextOrder()
-			}) else nil,
-			Content = ReactModule.createElement(FoundationModule.View, {
-				tag = "size-full-0 auto-y row flex-between items-center padding-left-small padding-y-small",
-				LayoutOrder = NextOrder()
-			}, {
-				Body = ReactModule.createElement(FoundationModule.View, {
-					tag = "size-full-0 auto-y shrink clip",
-					LayoutOrder = NextOrder()
-				}, JoinResult.children),
+	}
+	local T = {}
+	local CreateElementFunction2 = ReactModule.createElement
+	local View1 = FoundationModule.View
+	local Config = {
+		tag = "size-full-0 auto-y bg-over-media-100 radius-medium col gap-xxsmall stroke-emphasis"
+	}
+	local T1 = {}
+	local CreateElementFunction = ReactModule.createElement
+	local Data2 = {
+		isCollapsed = not UseStateResult,
+		LayoutOrder = NextOrder()
+	}
+	local Data3 = nil
+	
+	if FFlagAlignSideSheetWindowCloseRight then
+		local NextOrderResult = NextOrder()
+		local NextOrderResult1 = NextOrder()
+		Data3 = {
+			TitleBar = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y row flex-between items-center" }, {
 				Actions = ReactModule.createElement(FoundationModule.View, {
-					tag = "auto-xy row flex-between items-center",
-					LayoutOrder = NextOrder()
+					tag = "auto-xy row",
+					LayoutOrder = NextOrder(),
+					onAbsoluteSizeChanged = UseCallbackResult2
 				}, {
-					CustomActions = if JoinResult.actions then ReactModule.createElement(FoundationModule.View, { tag = "row auto-xy", LayoutOrder = NextOrder() }, JoinResult.actions) else nil,
-					OverflowButton = if GetFFlagSongbirdPopoverSubmenuModule() then if JoinResult.menuItems and UseLastInputResult ~= ResponsiveModule.Input.Directional then ReactModule.createElement(FoundationModule.IconButton, {
-						icon = "icons/common/overflow",
+					CloseButton = ReactModule.createElement(FoundationModule.IconButton, {
+						icon = FoundationModule.Enums.IconName.X,
+						layoutOrder = NextOrderResult1,
 						size = FoundationModule.Enums.IconSize.Medium,
-						onActivated = JoinResult.onToggleSubMenu,
-						LayoutOrder = NextOrder()
-					}) else nil elseif JoinResult.submenu and UseLastInputResult ~= ResponsiveModule.Input.Directional then ReactModule.createElement(FoundationModule.IconButton, {
-						icon = "icons/common/overflow",
-						size = FoundationModule.Enums.IconSize.Medium,
-						onActivated = JoinResult.onToggleSubMenu,
-						LayoutOrder = NextOrder(),
-						ref = JoinResult.overflowButtonRef
-					}) else nil
+						onActivated = UseCallbackResult,
+						ref = UseRefResult
+					})
+				}),
+				CenterAlignedTitle = ReactModule.createElement(FoundationModule.View, {
+					tag = "size-full-0 shrink auto-y",
+					LayoutOrder = NextOrderResult
+				}, {
+					Title = ReactModule.createElement(FoundationModule.Text, {
+						tag = "size-full-0 text-title-medium content-emphasis",
+						Text = JoinResult.title,
+						fontStyle = UseTokensResult.Typography.TitleMedium,
+						Position = UDim2.new(0, UseStateResult1.X / 2, 0, 0)
+					})
 				})
 			})
-		}),
-		SubMenu = if GetFFlagSongbirdPopoverSubmenuModule() then nil elseif JoinResult.submenu and JoinResult.isSubMenuOpen then ReactModule.createElement(FoundationModule.View, {
-			tag = "auto-xy bg-over-media-200 radius-medium padding-small",
-			Position = if IsXBelow then UDim2.fromScale(1, 0) + UDim2.fromOffset(UseTokensResult.Gap.Small, 0) else UDim2.new(1, -ConstantsModule.SUBMENU_WIDTH - ConstantsModule.ICON_BUTTON_WIDTH / 2, 1, 0) + UDim2.fromOffset(UseTokensResult.Gap.Small / 2, UseTokensResult.Gap.Small)
-		}, JoinResult.submenu) else nil,
-		OverflowMenu = if GetFFlagSongbirdPopoverSubmenuModule() and JoinResult.menuItems then ReactModule.createElement(FoundationModule.Menu, {
-			isOpen = JoinResult.isSubMenuOpen,
-			items = JoinResult.menuItems,
-			side = FoundationModule.Enums.PopoverSide.Right,
-			align = FoundationModule.Enums.PopoverAlign.Center,
-			anchorRef = UseRefResult1,
-			onPressedOutside = JoinResult.onToggleSubMenu
-		}) else nil
+		}
+	else
+		Data3 = {
+			TitleBar = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y row flex-between items-center" }, {
+				Actions = ReactModule.createElement(FoundationModule.View, {
+					tag = "auto-xy row",
+					LayoutOrder = NextOrder(),
+					onAbsoluteSizeChanged = UseCallbackResult2
+				}, {
+					CloseButton = ReactModule.createElement(FoundationModule.IconButton, {
+						icon = FoundationModule.Enums.IconName.X,
+						layoutOrder = NextOrder(),
+						size = FoundationModule.Enums.IconSize.Medium,
+						onActivated = UseCallbackResult,
+						ref = UseRefResult
+					})
+				}),
+				CenterAlignedTitle = ReactModule.createElement(FoundationModule.View, {
+					tag = "size-full-0 shrink auto-y",
+					LayoutOrder = NextOrder()
+				}, {
+					Title = ReactModule.createElement(FoundationModule.Text, {
+						tag = "size-full-0 text-title-medium content-emphasis",
+						Text = JoinResult.title,
+						fontStyle = UseTokensResult.Typography.TitleMedium,
+						Position = UDim2.new(0, -UseStateResult1.X / 2, 0, 0)
+					})
+				})
+			})
+		}
+	end
+	T1.CollapsibleTitleBar = CreateElementFunction(CollapsibleFrameModule, Data2, Data3)
+	T1.Divider = if UseStateResult then ReactModule.createElement(FoundationModule.View, {
+		backgroundStyle = UseTokensResult.Color.Stroke.Emphasis,
+		Size = UDim2.new(1, 0, 0, 1),
+		LayoutOrder = NextOrder()
+	}) else nil
+	T1.Content = ReactModule.createElement(FoundationModule.View, {
+		tag = "size-full-0 auto-y row flex-between items-center padding-left-small padding-y-small",
+		LayoutOrder = NextOrder()
+	}, {
+		Body = ReactModule.createElement(FoundationModule.View, {
+			tag = "size-full-0 auto-y shrink clip",
+			LayoutOrder = NextOrder()
+		}, JoinResult.children),
+		Actions = ReactModule.createElement(FoundationModule.View, {
+			tag = "auto-xy row flex-between items-center",
+			LayoutOrder = NextOrder()
+		}, {
+			CustomActions = if JoinResult.actions then ReactModule.createElement(FoundationModule.View, { tag = "row auto-xy", LayoutOrder = NextOrder() }, JoinResult.actions) else nil,
+			OverflowButton = if GetFFlagSongbirdPopoverSubmenuModule() then if JoinResult.menuItems and UseLastInputResult ~= ResponsiveModule.Input.Directional then ReactModule.createElement(FoundationModule.IconButton, {
+				icon = "icons/common/overflow",
+				size = FoundationModule.Enums.IconSize.Medium,
+				onActivated = JoinResult.onToggleSubMenu,
+				LayoutOrder = NextOrder()
+			}) else nil elseif JoinResult.submenu and UseLastInputResult ~= ResponsiveModule.Input.Directional then ReactModule.createElement(FoundationModule.IconButton, {
+				icon = "icons/common/overflow",
+				size = FoundationModule.Enums.IconSize.Medium,
+				onActivated = JoinResult.onToggleSubMenu,
+				LayoutOrder = NextOrder(),
+				ref = JoinResult.overflowButtonRef
+			}) else nil
+		})
 	})
+	T.WindowFrame = CreateElementFunction2(View1, Config, T1)
+	T.SubMenu = if GetFFlagSongbirdPopoverSubmenuModule() then nil elseif JoinResult.submenu and JoinResult.isSubMenuOpen then ReactModule.createElement(FoundationModule.View, {
+		tag = "auto-xy bg-over-media-200 radius-medium padding-small",
+		Position = if IsXBelow then UDim2.fromScale(1, 0) + UDim2.fromOffset(UseTokensResult.Gap.Small, 0) else UDim2.new(1, -ConstantsModule.SUBMENU_WIDTH - ConstantsModule.ICON_BUTTON_WIDTH / 2, 1, 0) + UDim2.fromOffset(UseTokensResult.Gap.Small / 2, UseTokensResult.Gap.Small)
+	}, JoinResult.submenu) else nil
+	T.OverflowMenu = if GetFFlagSongbirdPopoverSubmenuModule() and JoinResult.menuItems then ReactModule.createElement(FoundationModule.Menu, {
+		isOpen = JoinResult.isSubMenuOpen,
+		items = JoinResult.menuItems,
+		side = FoundationModule.Enums.PopoverSide.Right,
+		align = FoundationModule.Enums.PopoverAlign.Center,
+		anchorRef = UseRefResult1,
+		onPressedOutside = JoinResult.onToggleSubMenu
+	}) else nil
+	
+	return CreateElementFunction1(View, Data1, T)
 end

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local MicroProfilerService = game:GetService("MicroProfilerService")
 local TelemetryService = game:GetService("TelemetryService")
 local BoxButtonModule = require(script.Parent.Parent.BoxButton)
@@ -13,7 +16,7 @@ local AppendRecentDumpPathModule = require(Actions.AppendRecentDumpPath)
 local SetRCCProfilerStateModule = require(Actions.SetRCCProfilerState)
 local GetClientReplicatorModule = require(script.Parent.Parent.Parent.Util.getClientReplicator)
 local RecordAndDumpView = RoactModule.Component:extend("RecordAndDumpView")
-local config = {
+local Config = {
 	eventName = "DevConsoleMpRecordAndDumpCounter",
 	description = "\t\tCounter to track the action of using the Developer Console to record and save MicroProfiler\n\t\tdumps for either the client or server.\n\t",
 	backends = { "RobloxTelemetryCounter" },
@@ -21,8 +24,8 @@ local config = {
 }
 
 function RecordAndDumpView.logRecordAndDumpAction(p1, Context)
-	-- upvalues: TelemetryService (copy), config (copy)
-	TelemetryService:LogCounter(config, {
+	-- upvalues: TelemetryService (copy), Config (copy)
+	TelemetryService:LogCounter(Config, {
 		customFields = {
 			context = Context,
 			secondsToDelay = p1.state[`{Context}SecondsToDelay`],
@@ -98,8 +101,6 @@ function RecordAndDumpView.recordAndDumpRows(p1, p2)
 				-- upvalues: IsClient (copy), p1 (copy), GameSettings (upval)
 				if IsClient then
 					p1:setState({ ClientFramesToRecord = ClientFramesToRecord })
-					
-					return
 				else
 					GameSettings.RCCProfilerRecordFrameRate = ClientFramesToRecord
 					p1:setState({ ServerFramesToRecord = ClientFramesToRecord })
@@ -116,8 +117,6 @@ function RecordAndDumpView.recordAndDumpRows(p1, p2)
 				-- upvalues: IsClient (copy), p1 (copy), GameSettings (upval)
 				if IsClient then
 					p1:setState({ ClientSecondsToDelay = ClientSecondsToDelay })
-					
-					return
 				else
 					GameSettings.RCCProfilerRecordTimeFrame = ClientSecondsToDelay
 					p1:setState({ ServerSecondsToDelay = ClientSecondsToDelay })
@@ -187,8 +186,6 @@ function RecordAndDumpView.render(p1)
 								end)
 								p1.RecordingTasks.Client = nil
 							end)
-							
-							return
 						end
 					end
 				})
@@ -210,8 +207,6 @@ function RecordAndDumpView.render(p1)
 							p1:logRecordAndDumpAction("Server")
 							ClientReplicatorModule:RequestRCCProfilerData(p1.state.ServerFramesToRecord, p1.state.ServerSecondsToDelay)
 							p1.props.dispatchSetRCCProfilerState(true)
-							
-							return
 						end
 					end
 				})

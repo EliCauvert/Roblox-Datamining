@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local SquadQuickStartExperimentation = require(Parent.SocialExperiments).SquadQuickStartExperimentation
@@ -12,7 +15,7 @@ local GetFFlagAppChatRemoveDynamicRequiresModule = require(AppChat.Flags.getFFla
 local FFlagEnablePartyQuickStartButton = require(Parent.SharedFlags).FFlagEnablePartyQuickStartButton
 local FFlagAppChatDisableAbsorbInputSelectableModule = require(AppChat.Flags.FFlagAppChatDisableAbsorbInputSelectable)
 
-local function _(p1, p2)
+local function wrapScreenInOverlayNavigator(p1, p2)
 	-- upvalues: CreateOverlayTopBarStackNavigatorWithFocusModule (copy)
 	return CreateOverlayTopBarStackNavigatorWithFocusModule({ { [p1] = p2 } })
 end

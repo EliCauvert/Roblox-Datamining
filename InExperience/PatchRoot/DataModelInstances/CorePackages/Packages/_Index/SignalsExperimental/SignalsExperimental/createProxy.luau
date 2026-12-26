@@ -1,10 +1,13 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local Parent = script.Parent.Parent
 local SignalsModule = require(Parent.Signals)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
 local BatchFunction = require(Parent.SignalsScheduler).batch
 
-local function _(p1)
+local function createWrappedSignal(p1)
 	-- upvalues: CreateSignalFunction (copy)
 	local Signal, Signal2 = CreateSignalFunction(function()
 		-- upvalues: p1 (copy)
@@ -16,25 +19,25 @@ end
 
 return function(List)
 	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), BatchFunction (copy)
-	local t = {}
+	local T = {}
 	
-	for i, value in List do
+	for i, Value in List do
 		local Signal, Signal2 = CreateSignalFunction(function()
-			-- upvalues: value (copy)
-			return value
+			-- upvalues: Value (copy)
+			return Value
 		end)
-		t[i] = { getter = Signal, setter = Signal2 }
+		T[i] = { getter = Signal, setter = Signal2 }
 	end
 	local Signal1, Signal2_1 = CreateSignalFunction(nil, function(): boolean
 		return false
 	end)
 	local Computed = CreateComputedFunction(function(p1): number
-		-- upvalues: Signal1 (copy), t (copy)
+		-- upvalues: Signal1 (copy), T (copy)
 		Signal1(p1)
 		local Count = 0
 		
-		for _, value in ipairs(t) do
-			if value.getter(false) ~= nil then
+		for _, Value in ipairs(T) do
+			if Value.getter(false) ~= nil then
 				Count += 1
 			end
 		end
@@ -49,15 +52,12 @@ return function(List)
 			Key, Value = next(p2, p3)
 			if Key == nil then
 				return nil
-			end
-			local NoValue = Value == nil
-			
-			if not NoValue then
+			elseif Value ~= nil then
 				Ter = Value.getter(false)
-				NoValue = Ter == nil
-			end
-			if not NoValue then
-				return Key, Ter
+				
+				if Ter ~= nil then
+					return Key, Ter
+				end
 			end
 			p3 = Key
 		end
@@ -70,7 +70,7 @@ return function(List)
 			return Computed(false)
 		end,
 		__call = function(_, p4)
-			-- upvalues: Computed (copy), Signal1 (copy), t (copy), CreateSignalFunction (upval)
+			-- upvalues: Computed (copy), Signal1 (copy), T (copy), CreateSignalFunction (upval)
 			local function nextSignal(p5, p6)
 				-- upvalues: p4 (copy)
 				local Key = nil
@@ -80,15 +80,12 @@ return function(List)
 					Key, Value = next(p5, p6)
 					if Key == nil then
 						return nil
-					end
-					local NoValue = Value == nil
-					
-					if not NoValue then
+					elseif Value ~= nil then
 						Ter = Value.getter(p4)
-						NoValue = Ter == nil
-					end
-					if not NoValue then
-						return Key, Ter
+						
+						if Ter ~= nil then
+							return Key, Ter
+						end
 					end
 					p6 = Key
 				end
@@ -101,14 +98,14 @@ return function(List)
 					return Computed(p4)
 				end,
 				__iter = function()
-					-- upvalues: Signal1 (upval), p4 (copy), nextSignal (copy), t (upval)
+					-- upvalues: Signal1 (upval), p4 (copy), nextSignal (copy), T (upval)
 					Signal1(p4)
 					
-					return nextSignal, t
+					return nextSignal, T
 				end,
 				__index = function(_, Key)
-					-- upvalues: t (upval), p4 (copy), CreateSignalFunction (upval)
-					local Entry = t[Key]
+					-- upvalues: T (upval), p4 (copy), CreateSignalFunction (upval)
+					local Entry = T[Key]
 					
 					if Entry == nil then
 						if p4 == nil then
@@ -120,7 +117,7 @@ return function(List)
 							return v1
 						end)
 						Entry = { getter = Signal, setter = Signal2 }
-						t[Key] = Entry
+						T[Key] = Entry
 					end
 					return Entry.getter(p4)
 				end,
@@ -130,18 +127,22 @@ return function(List)
 			}))))
 		end,
 		__iter = function()
-			-- upvalues: nextSignal (copy), t (copy)
-			return nextSignal, t
+			-- upvalues: nextSignal (copy), T (copy)
+			return nextSignal, T
 		end,
 		__index = function(_, p5)
-			-- upvalues: t (copy)
-			local Entry = t[p5]
+			-- upvalues: T (copy)
+			local Entry = T[p5]
 			
-			return if Entry == nil then nil else Entry.getter(false)
+			if Entry == nil then
+				return nil
+			else
+				return Entry.getter(false)
+			end
 		end,
 		__newindex = function(_, Key, Ter)
-			-- upvalues: t (copy), CreateSignalFunction (upval), Signal2_1 (copy), BatchFunction (upval)
-			local Entry = t[Key]
+			-- upvalues: T (copy), CreateSignalFunction (upval), Signal2_1 (copy), BatchFunction (upval)
+			local Entry = T[Key]
 			
 			if Entry ~= nil then
 				local Ter1 = Entry.getter(false)
@@ -164,7 +165,7 @@ return function(List)
 					-- upvalues: Ter (copy)
 					return Ter
 				end)
-				t[Key] = { getter = Signal, setter = Signal2 }
+				T[Key] = { getter = Signal, setter = Signal2 }
 				Signal2_1()
 			end
 		end

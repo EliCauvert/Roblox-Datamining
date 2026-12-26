@@ -1,14 +1,19 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local HttpService = game:GetService("HttpService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
+local ChatPlacementContextModule = require(AppChat.Contexts.ChatPlacementContext)
 local EventNamesModule = require(AppChat.Analytics.EventNames)
 local UseAnalyticsModule = require(AppChat.Analytics.useAnalytics)
-local UseChatPlacementContextFunction = require(AppChat.Contexts.ChatPlacementContext).useChatPlacementContext
+local UseChatPlacementContextFunction = ChatPlacementContextModule.useChatPlacementContext
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
+local UIBloxModule = require(Parent.UIBlox)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
-local Images = require(Parent.UIBlox).App.ImageSet.Images
+local Images = UIBloxModule.App.ImageSet.Images
 local IconName = FoundationModule.Enums.IconName
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
 local CustomConversationListEntryModule = require(script.Parent.CustomConversationListEntry)
@@ -45,21 +50,25 @@ function PartyQuickStartContainer(p1)
 	})
 	local StartParty = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatLandingConversationListHeader("startParty") else nil
 	
-	return if FFlagAppChatUseFoundationCustomConversationListRowModule then ReactModule.createElement(CustomConversationListRowModule, {
-		entryHeight = p1.entryHeight,
-		entryIcon = IconName.PersonPlay,
-		onActivated = UseResult,
-		titleText = UseLocalizationResult.titleText,
-		subTitleText = UseLocalizationResult.subTitleText,
-		testId = StartParty
-	}) else ReactModule.createElement(CustomConversationListEntryModule, {
-		entryHeight = p1.entryHeight,
-		entryIcon = Images["icons/actions/friends/friendsplaying"],
-		onActivated = UseResult,
-		titleText = UseLocalizationResult.titleText,
-		subTitleText = UseLocalizationResult.subTitleText,
-		testId = StartParty
-	})
+	if FFlagAppChatUseFoundationCustomConversationListRowModule then
+		return ReactModule.createElement(CustomConversationListRowModule, {
+			entryHeight = p1.entryHeight,
+			entryIcon = IconName.PersonPlay,
+			onActivated = UseResult,
+			titleText = UseLocalizationResult.titleText,
+			subTitleText = UseLocalizationResult.subTitleText,
+			testId = StartParty
+		})
+	else
+		return ReactModule.createElement(CustomConversationListEntryModule, {
+			entryHeight = p1.entryHeight,
+			entryIcon = Images["icons/actions/friends/friendsplaying"],
+			onActivated = UseResult,
+			titleText = UseLocalizationResult.titleText,
+			subTitleText = UseLocalizationResult.subTitleText,
+			testId = StartParty
+		})
+	end
 end
 
 return PartyQuickStartContainer

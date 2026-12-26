@@ -1,10 +1,14 @@
-﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local GamepadService = game:GetService("GamepadService")
 local GuiService = game:GetService("GuiService")
 local TweenService = game:GetService("TweenService")
 local AppBlox = script:FindFirstAncestor("AppBlox")
+local Parent = AppBlox.Parent
 local CenterOnFocusScrollModule = require(AppBlox.CenterOnFocusScroll)
-local FFlagLuaAppMediaGalleryGamepadSupport = require(AppBlox.Parent.SharedFlags).FFlagLuaAppMediaGalleryGamepadSupport
+local FFlagLuaAppMediaGalleryGamepadSupport = require(Parent.SharedFlags).FFlagLuaAppMediaGalleryGamepadSupport
 local AnimateScrollViewIgnoreStaleSelection = game:DefineFastFlag("AnimateScrollViewIgnoreStaleSelection", false)
 
 function AnimateScrollViewToSelectionHelper(Frame: Frame, Duration, Callback, p1)

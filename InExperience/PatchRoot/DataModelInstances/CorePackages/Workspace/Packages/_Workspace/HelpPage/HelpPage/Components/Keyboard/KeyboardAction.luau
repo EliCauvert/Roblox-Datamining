@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
@@ -13,7 +16,7 @@ local View = FoundationModule.View
 local Text = FoundationModule.Text
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local KEYCODEORDER = ConstantsModule.HELP_PAGE.KEYCODE_ORDER
+local KeycodeOrder = ConstantsModule.HELP_PAGE.KEYCODE_ORDER
 
 local function getKeyCodeName(KeyCode)
 	-- upvalues: ConstantsModule (copy), UserInputService (copy)
@@ -29,9 +32,9 @@ local function getKeyCodeName(KeyCode)
 	}
 end
 
-local function _(DPad)
-	-- upvalues: KEYCODEORDER (copy), ExtraKeysEnumModule (copy)
-	return if KEYCODEORDER[DPad] then KEYCODEORDER[DPad] elseif DPad == ExtraKeysEnumModule.DPad or DPad == ExtraKeysEnumModule.TouchPad then 1e999 else DPad.Value
+local function getKeycodeLayoutOrder(DPad) --[[ Line: 70 | Recovered 4 calls inlined by the compiler ]]
+	-- upvalues: KeycodeOrder (copy), ExtraKeysEnumModule (copy)
+	return if KeycodeOrder[DPad] then KeycodeOrder[DPad] elseif DPad == ExtraKeysEnumModule.DPad or DPad == ExtraKeysEnumModule.TouchPad then math.huge else DPad.Value
 end
 
 local function getDisplayableKeyCodes(Combo)
@@ -74,13 +77,16 @@ local function KeyCodeComboComponent(p1)
 	-- upvalues: UseTokensFunction (copy), getDisplayableKeyCodes (copy), ReactModule (copy), View (copy), Text (copy), FFlagHelpPageCCLModule (copy), ConstantsModule (copy), KeyCodeComponent (copy)
 	local UseTokensResult = UseTokensFunction()
 	local DisplayableKeyCodes = getDisplayableKeyCodes(p1.combo)
-	
-	return ReactModule.createElement(View, { tag = "row wrap auto-xy" }, (ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), ReactModule (upval), View (upval), Text (upval), FFlagHelpPageCCLModule (upval), UseTokensResult (copy), ConstantsModule (upval), DisplayableKeyCodes (copy), KeyCodeComponent (upval)
 		local Elements = {}
 		
 		if p1.addSeparator then
-			table.insert(Elements, ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = -1e999, key = "separator" }, {
+			table.insert(Elements, ReactModule.createElement(View, {
+				tag = "auto-xy",
+				LayoutOrder = -math.huge,
+				key = "separator"
+			}, {
 				Separator = ReactModule.createElement(Text, {
 					tag = "auto-xy text-body-small text-align-x-left text-truncate-end",
 					textStyle = if FFlagHelpPageCCLModule and p1.disabled then UseTokensResult.Color.Extended.White.White_50 else UseTokensResult.Color.Extended.White.White_100,
@@ -88,10 +94,10 @@ local function KeyCodeComboComponent(p1)
 				})
 			}))
 		end
-		for Key, displayableKeyCode in ipairs(DisplayableKeyCodes) do
+		for Key, DisplayableKeyCode in ipairs(DisplayableKeyCodes) do
 			table.insert(Elements, ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = Key, key = Key }, {
 				KeyCodeComponent = ReactModule.createElement(KeyCodeComponent, {
-					keyCode = displayableKeyCode,
+					keyCode = DisplayableKeyCode,
 					addSeparator = Key ~= 1,
 					disabled = p1.disabled
 				})
@@ -104,21 +110,23 @@ local function KeyCodeComboComponent(p1)
 		p1.disabled,
 		UseTokensResult.Color.Extended.White.White_50,
 		UseTokensResult.Color.Extended.White.White_100
-	})))
+	})
+	
+	return ReactModule.createElement(View, { tag = "row wrap auto-xy" }, UseMemoResult)
 end
 
 local function InputComponent(p2)
-	-- upvalues: ReactModule (copy), KEYCODEORDER (copy), ExtraKeysEnumModule (copy), getDisplayableKeyCodes (copy), View (copy), KeyCodeComboComponent (copy)
-	return ReactModule.createElement(View, { tag = "row wrap auto-xy" }, (ReactModule.useMemo(function()
-		-- upvalues: p2 (copy), KEYCODEORDER (upval), ExtraKeysEnumModule (upval), getDisplayableKeyCodes (upval), ReactModule (upval), View (upval), KeyCodeComboComponent (upval)
-		for _, value in ipairs(p2.input) do
-			table.sort(value, function(A, B): boolean
-				-- upvalues: KEYCODEORDER (upval), ExtraKeysEnumModule (upval)
-				return (if KEYCODEORDER[A] then KEYCODEORDER[A] elseif A == ExtraKeysEnumModule.DPad or A == ExtraKeysEnumModule.TouchPad then 1e999 else A.Value) < (if KEYCODEORDER[B] then KEYCODEORDER[B] elseif B == ExtraKeysEnumModule.DPad or B == ExtraKeysEnumModule.TouchPad then 1e999 else B.Value)
+	-- upvalues: ReactModule (copy), KeycodeOrder (copy), ExtraKeysEnumModule (copy), getDisplayableKeyCodes (copy), View (copy), KeyCodeComboComponent (copy), getKeycodeLayoutOrder (copy)
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: p2 (copy), KeycodeOrder (upval), ExtraKeysEnumModule (upval), getDisplayableKeyCodes (upval), ReactModule (upval), View (upval), KeyCodeComboComponent (upval), getKeycodeLayoutOrder (upval)
+		for _, Value in ipairs(p2.input) do
+			table.sort(Value, function(A, B): boolean
+				-- upvalues: KeycodeOrder (upval), ExtraKeysEnumModule (upval), getKeycodeLayoutOrder (upval)
+				return getKeycodeLayoutOrder(A) < getKeycodeLayoutOrder(B)
 			end)
 		end
 		table.sort(p2.input, function(A, B): boolean
-			-- upvalues: KEYCODEORDER (upval), ExtraKeysEnumModule (upval)
+			-- upvalues: KeycodeOrder (upval), ExtraKeysEnumModule (upval), getKeycodeLayoutOrder (upval)
 			if #A ~= #B then
 				return #A < #B
 			end
@@ -127,7 +135,7 @@ local function InputComponent(p2)
 					local Entry = A[i]
 					local Entry1 = B[i]
 					
-					return (if KEYCODEORDER[Entry] then KEYCODEORDER[Entry] elseif Entry == ExtraKeysEnumModule.DPad or Entry == ExtraKeysEnumModule.TouchPad then 1e999 else Entry.Value) < (if KEYCODEORDER[Entry1] then KEYCODEORDER[Entry1] elseif Entry1 == ExtraKeysEnumModule.DPad or Entry1 == ExtraKeysEnumModule.TouchPad then 1e999 else Entry1.Value)
+					return getKeycodeLayoutOrder(Entry) < getKeycodeLayoutOrder(Entry1)
 				end
 			end
 			return false
@@ -151,7 +159,9 @@ local function InputComponent(p2)
 			end
 		end
 		return Elements
-	end, { p2.input, p2.disabled })))
+	end, { p2.input, p2.disabled })
+	
+	return ReactModule.createElement(View, { tag = "row wrap auto-xy" }, UseMemoResult)
 end
 
 return ReactModule.memo(function(p3)

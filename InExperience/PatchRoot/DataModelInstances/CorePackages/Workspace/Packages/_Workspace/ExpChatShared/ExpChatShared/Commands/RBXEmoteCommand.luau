@@ -1,7 +1,10 @@
-﻿local StarterPlayer = game:GetService("StarterPlayer")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local StarterPlayer = game:GetService("StarterPlayer")
 local _ = require(script.Parent.types)
 local Emote = require(script:FindFirstAncestor("ExpChatShared").Logger):new("ExpChat/Command/Emote")
-local config = {
+local Set = {
 	wave = true,
 	point = true,
 	dance = true,
@@ -12,7 +15,7 @@ local config = {
 	cheer = true
 }
 
-local function _(Object): string
+local function getDanceBasedOnRigType(Object): string
 	local v1: string? = nil
 	local Humanoid = Object:FindFirstChildOfClass("Humanoid")
 	
@@ -64,8 +67,6 @@ local function handleLegacyEmote(Lowered, Object)
 	
 	if Success and Result then
 		Emote:debug("Playing legacy emote successfully")
-		
-		return
 	else
 		return {
 			key = "InGame.EmotesMenu.ErrorMessageNotSupported",
@@ -110,7 +111,7 @@ return {
 	name = script.Name,
 	alias = { "/emote", "/e" },
 	clientRun = function(p1, _, Text: string)
-		-- upvalues: Emote (copy), config (copy), handleLegacyEmote (copy), StarterPlayer (copy), getValidEmoteOrResponse (copy)
+		-- upvalues: Emote (copy), Set (copy), handleLegacyEmote (copy), StarterPlayer (copy), getValidEmoteOrResponse (copy)
 		local Text1: string? = nil
 		
 		if string.sub(Text, 1, 3):lower() == "/e " then
@@ -129,7 +130,7 @@ return {
 		local Lowered = string.lower(Text1)
 		local LocalCharacter = p1:getState().LocalCharacter
 		
-		if config[Lowered] then
+		if Set[Lowered] then
 			Emote:trace("Legacy emote found")
 			
 			return handleLegacyEmote(Lowered, LocalCharacter)

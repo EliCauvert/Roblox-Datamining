@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("CollectionViews").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("CollectionViews").Parent.React)
 
 return function(p1, p2, p3, p4)
 	-- upvalues: ReactModule (copy)
@@ -13,12 +16,8 @@ return function(p1, p2, p3, p4)
 			
 			if NewX > 0 then
 				UseStateResult2((math.max(1, (math.floor(X / NewX)))))
-				
-				return
 			else
 				UseStateResult2(1)
-				
-				return
 			end
 		end
 	end, { p4, p1, p2, p3 })
@@ -31,16 +30,16 @@ return function(p1, p2, p3, p4)
 		if not p4 then
 			return nil
 		end
-		local List = {}
+		local Connections = {}
 		
 		if p1.current ~= nil then
 			UseResult()
-			table.insert(List, p1.current:GetPropertyChangedSignal("CanvasPosition"):Connect(UseResult))
-			table.insert(List, p1.current:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(UseResult))
+			table.insert(Connections, p1.current:GetPropertyChangedSignal("CanvasPosition"):Connect(UseResult))
+			table.insert(Connections, p1.current:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(UseResult))
 		end
 		return function()
-			-- upvalues: List (copy)
-			for _, Connection in List do
+			-- upvalues: Connections (copy)
+			for _, Connection in Connections do
 				Connection:Disconnect()
 			end
 		end

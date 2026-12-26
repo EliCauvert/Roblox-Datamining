@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent.Parent
 local Parent3 = Parent2.Parent
@@ -36,13 +39,13 @@ local function renderContentWithPadding(InteractableModule, BottomContentPadding
 	})
 end
 
-local function _(p1, p2)
+local function getFinalAspectRatioMode(ThumbnailAspectRatioOverride, NoReducedMotion) --[[ Line: 106 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: AspectRatioModeModule (copy)
-	return if p1 == nil then if p2 then AspectRatioModeModule.Wide else AspectRatioModeModule.Square elseif p2 then AspectRatioModeModule.Wide else p1
+	return if ThumbnailAspectRatioOverride == nil then if NoReducedMotion then AspectRatioModeModule.Wide else AspectRatioModeModule.Square elseif NoReducedMotion then AspectRatioModeModule.Wide else ThumbnailAspectRatioOverride
 end
 
 return function(p1)
-	-- upvalues: UseStyleModule (copy), SetDefaultModule (copy), ConstantsModule (copy), CryoModule (copy), ReactModule (copy), AspectRatioModeModule (copy), GetAspectRatioModule (copy), renderContentWithPadding (copy), VerticalTileThumbnailModule (copy), RoactModule (copy), TileContentPanelModule (copy), ExperienceActionRowModule (copy), UseControlStateModule (copy), UseCursorModule (copy), GetControlStateColorModule (copy), InteractableModule (copy), VerticalTileModule (copy)
+	-- upvalues: UseStyleModule (copy), SetDefaultModule (copy), ConstantsModule (copy), CryoModule (copy), ReactModule (copy), AspectRatioModeModule (copy), GetAspectRatioModule (copy), renderContentWithPadding (copy), VerticalTileThumbnailModule (copy), RoactModule (copy), TileContentPanelModule (copy), ExperienceActionRowModule (copy), UseControlStateModule (copy), UseCursorModule (copy), GetControlStateColorModule (copy), InteractableModule (copy), VerticalTileModule (copy), getFinalAspectRatioMode (copy)
 	local UseStyleModuleResult = UseStyleModule()
 	local SetDefaultModuleResult = SetDefaultModule(p1.footerHeight, ConstantsModule.DEFAULT_FOOTER_HEIGHT)
 	local SetDefaultModuleResult1 = SetDefaultModule(p1.isHoverEnabled, false)
@@ -59,11 +62,11 @@ return function(p1)
 	local ContentTitleFont = JoinResult.contentTitleFont
 	local SetDefaultModuleResult3 = SetDefaultModule(p1.contentTextLineCount, ConstantsModule.DEFAULT_TEXT_LINE_COUNT)
 	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: UseStyleModuleResult (copy), p1 (copy), AspectRatioModeModule (upval), GetAspectRatioModule (upval), renderContentWithPadding (upval), TopContentPadding (copy), ReactModule (upval), VerticalTileThumbnailModule (upval), Border (copy), SetDefaultModuleResult2 (copy), RoactModule (upval)
+		-- upvalues: UseStyleModuleResult (copy), p1 (copy), AspectRatioModeModule (upval), GetAspectRatioModule (upval), renderContentWithPadding (upval), TopContentPadding (copy), ReactModule (upval), VerticalTileThumbnailModule (upval), Border (copy), SetDefaultModuleResult2 (copy), RoactModule (upval), getFinalAspectRatioMode (upval)
 		local NoReducedMotion: boolean = p2 and not UseStyleModuleResult.Settings.ReducedMotion
 		local ThumbnailAspectRatioOverride = p1.thumbnailAspectRatioOverride
-		local Wide = if ThumbnailAspectRatioOverride == nil then if NoReducedMotion then AspectRatioModeModule.Wide else AspectRatioModeModule.Square elseif NoReducedMotion then AspectRatioModeModule.Wide else ThumbnailAspectRatioOverride
-		local AspectRatioModule = GetAspectRatioModule(Wide)
+		local FinalAspectRatioMode = getFinalAspectRatioMode(ThumbnailAspectRatioOverride, NoReducedMotion)
+		local AspectRatioModule = GetAspectRatioModule(FinalAspectRatioMode)
 		
 		return renderContentWithPadding("Frame", TopContentPadding, {
 			ZIndex = 3,
@@ -75,7 +78,7 @@ return function(p1)
 				aspectRatio = AspectRatioModule,
 				border = Border,
 				isBottomRounded = not SetDefaultModuleResult2,
-				thumbnail = if Wide == AspectRatioModeModule.Wide then p1.wideThumbnail else p1.thumbnail
+				thumbnail = if FinalAspectRatioMode == AspectRatioModeModule.Wide then p1.wideThumbnail else p1.thumbnail
 			}),
 			TopContentOverlay = if p1.renderTopContentOverlay == nil then nil else RoactModule.createFragment((p1.renderTopContentOverlay(NoReducedMotion, Border)))
 		})
@@ -86,19 +89,25 @@ return function(p1)
 	})
 	local UseResult1 = ReactModule.useCallback(function(p2)
 		-- upvalues: SetDefaultModuleResult3 (copy), ContentTitleFont (copy), UseStyleModuleResult (copy), ContentTitlePadding (copy), SetDefaultModuleResult (copy), BottomContentPadding (copy), p1 (copy), renderContentWithPadding (upval), Border (copy), ReactModule (upval), TileContentPanelModule (upval)
-		local NewFloored = math.floor(SetDefaultModuleResult3 * ContentTitleFont.RelativeSize * UseStyleModuleResult.Font.BaseSize + ContentTitlePadding) + SetDefaultModuleResult + BottomContentPadding.Top + BottomContentPadding.Bottom
+		local NewFlooredSetDefaultModuleResult = math.floor(SetDefaultModuleResult3 * ContentTitleFont.RelativeSize * UseStyleModuleResult.Font.BaseSize + ContentTitlePadding) + SetDefaultModuleResult + BottomContentPadding.Top + BottomContentPadding.Bottom
 		
-		return if p1.renderBottomContent == nil then ReactModule.createElement(TileContentPanelModule, {
-			hasSidePadding = true,
-			contentTitle = p1.experienceName,
-			panelHeight = UDim.new(0, NewFloored),
-			outerPadding = BottomContentPadding,
-			footerHeight = UDim.new(0, SetDefaultModuleResult),
-			textLineCount = SetDefaultModuleResult3,
-			titleFont = ContentTitleFont,
-			titlePadding = ContentTitlePadding,
-			contentFooter = if p2 then p1.footer else nil
-		}) else renderContentWithPadding("Frame", BottomContentPadding, { Size = UDim2.new(1, 0, 0, NewFloored) }, { BottomContent = p1.renderBottomContent(p2, Border) })
+		if p1.renderBottomContent == nil then
+			return ReactModule.createElement(TileContentPanelModule, {
+				hasSidePadding = true,
+				contentTitle = p1.experienceName,
+				panelHeight = UDim.new(0, NewFlooredSetDefaultModuleResult),
+				outerPadding = BottomContentPadding,
+				footerHeight = UDim.new(0, SetDefaultModuleResult),
+				textLineCount = SetDefaultModuleResult3,
+				titleFont = ContentTitleFont,
+				titlePadding = ContentTitlePadding,
+				contentFooter = if p2 then p1.footer else nil
+			})
+		else
+			return renderContentWithPadding("Frame", BottomContentPadding, {
+				Size = UDim2.new(1, 0, 0, NewFlooredSetDefaultModuleResult)
+			}, { BottomContent = p1.renderBottomContent(p2, Border) })
+		end
 	end, {
 		p1.experienceName, p1.renderBottomContent, p1.footer, SetDefaultModuleResult3,
 		ContentTitlePadding, BottomContentPadding, SetDefaultModuleResult,
@@ -106,19 +115,27 @@ return function(p1)
 	})
 	local UseResult2 = ReactModule.useCallback(function(p2)
 		-- upvalues: p1 (copy), ReactModule (upval), ExperienceActionRowModule (upval), SetDefaultModuleResult (copy), BottomContentPadding (copy), renderContentWithPadding (upval)
-		return if p1.renderBottomContent == nil then if p2 then if p1.renderActionRow == nil then ReactModule.createElement(ExperienceActionRowModule, p1.actionRowProps) else p1.renderActionRow() else renderContentWithPadding("Frame", BottomContentPadding, {
-			Size = UDim2.new(1, 0, 0, SetDefaultModuleResult + BottomContentPadding.Top + BottomContentPadding.Bottom),
-			Position = UDim2.new(0, 0, 1, 0),
-			AnchorPoint = Vector2.new(0, 1)
-		}, {
-			FooterContent = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				Size = UDim2.new(1, 0, 0, 0),
+		if p1.renderBottomContent ~= nil then
+			return nil
+		elseif not p2 then
+			return renderContentWithPadding("Frame", BottomContentPadding, {
+				Size = UDim2.new(1, 0, 0, SetDefaultModuleResult + BottomContentPadding.Top + BottomContentPadding.Bottom),
 				Position = UDim2.new(0, 0, 1, 0),
-				AnchorPoint = Vector2.new(0, 1),
-				AutomaticSize = Enum.AutomaticSize.Y
-			}, { Footer = p1.footer })
-		}) else nil
+				AnchorPoint = Vector2.new(0, 1)
+			}, {
+				FooterContent = ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					Size = UDim2.new(1, 0, 0, 0),
+					Position = UDim2.new(0, 0, 1, 0),
+					AnchorPoint = Vector2.new(0, 1),
+					AutomaticSize = Enum.AutomaticSize.Y
+				}, { Footer = p1.footer })
+			})
+		elseif p1.renderActionRow == nil then
+			return ReactModule.createElement(ExperienceActionRowModule, p1.actionRowProps)
+		else
+			return p1.renderActionRow()
+		end
 	end, {
 		p1.footer, p1.actionRowProps, p1.renderBottomContent, p1.renderActionRow,
 		BottomContentPadding, SetDefaultModuleResult

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local HttpService = game:GetService("HttpService")
 local ReactModule = require(Parent1.React)
@@ -23,23 +26,23 @@ end
 return {
 	createApp = function()
 		-- upvalues: v9 (copy), ReactModule (copy), GroupInExperiencePromptsModule (copy), RoactCompatModule (copy)
-		local config = { _coreUiHandle = nil }
+		local Config = { _coreUiHandle = nil }
 		
-		function config.mountCoreUI(p1)
-			-- upvalues: config (copy), v9 (upval), ReactModule (upval), GroupInExperiencePromptsModule (upval)
-			config._coreUiHandle = v9(p1, {
+		function Config.mountCoreUI(p1)
+			-- upvalues: Config (copy), v9 (upval), ReactModule (upval), GroupInExperiencePromptsModule (upval)
+			Config._coreUiHandle = v9(p1, {
 				GroupInExperiencePrompts = ReactModule.createElement(GroupInExperiencePromptsModule)
 			})
 		end
 		
-		function config.unMountCoreUI()
-			-- upvalues: config (copy), RoactCompatModule (upval)
-			if config._coreUiHandle then
-				RoactCompatModule.unmount(config._coreUiHandle)
-				config._coreUiHandle = nil
+		function Config.unMountCoreUI()
+			-- upvalues: Config (copy), RoactCompatModule (upval)
+			if Config._coreUiHandle then
+				RoactCompatModule.unmount(Config._coreUiHandle)
+				Config._coreUiHandle = nil
 			end
 		end
 		
-		return config
+		return Config
 	end
 }

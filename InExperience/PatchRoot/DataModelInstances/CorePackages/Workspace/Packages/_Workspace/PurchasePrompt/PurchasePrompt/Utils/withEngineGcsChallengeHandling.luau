@@ -1,4 +1,7 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local CryoModule = require(Parent.Cryo)
 local PromiseModule = require(Parent.Promise)
@@ -37,8 +40,6 @@ return function(p1, p2, p3)
 					local Headers1 = Result.gcsChallenge.Headers
 					ReportEngineGcsChallengeModule(if Headers then "ChallengedAgain" else "Shown", Headers1 and Headers1["rblx-challenge-type"])
 					Callback(Result.gcsChallenge)
-					
-					return
 				else
 					Callback1(Result)
 				end
@@ -54,8 +55,6 @@ return function(p1, p2, p3)
 				local Inverted: boolean = p5.kind == ErrorKind.Invalidated and not (p5.data and p5.data.errorCode)
 				ReportEngineGcsChallengeModule(if Inverted then "Cancelled" else "Failed", p5.data and p5.data.challengeType)
 				Callback(if Inverted then PurchaseErrorModule.ChallengeCancelled else p5)
-				
-				return
 			else
 				Callback(p5)
 			end

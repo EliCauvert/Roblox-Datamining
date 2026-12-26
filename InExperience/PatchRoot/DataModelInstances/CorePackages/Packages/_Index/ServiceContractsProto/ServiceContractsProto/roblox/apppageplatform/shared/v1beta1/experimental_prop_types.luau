@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 39.5ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local PropTypesModule = require(script.Parent.prop_types)
 local PropTypesEngineModule = require(script.Parent.prop_types_engine)
@@ -182,288 +185,288 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy), PropTypesModule (copy), PropTypesEngineModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v122 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v122 = ProtoModule.readVarInt(Buf, v1)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer2
-				Buffer2, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "string_prop",
 					value = PropTypesModule.StringProp.decode(Buffer2)
 				}
 			elseif Tag == 2 then
 				local Buffer4
-				Buffer4, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "int32_prop",
 					value = PropTypesModule.Int32Prop.decode(Buffer4)
 				}
 			elseif Tag == 3 then
 				local Buffer5
-				Buffer5, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "int64_prop",
 					value = PropTypesModule.Int64Prop.decode(Buffer5)
 				}
 			elseif Tag == 4 then
 				local Buffer6
-				Buffer6, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer6, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "float_prop",
 					value = PropTypesModule.FloatProp.decode(Buffer6)
 				}
 			elseif Tag == 5 then
 				local Buffer7
-				Buffer7, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer7, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "double_prop",
 					value = PropTypesModule.DoubleProp.decode(Buffer7)
 				}
 			elseif Tag == 6 then
 				local Buffer8
-				Buffer8, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer8, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "bool_prop",
 					value = PropTypesModule.BoolProp.decode(Buffer8)
 				}
 			elseif Tag == 7 then
 				local Buffer9
-				Buffer9, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer9, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "struct_prop",
 					value = PropTypesModule.StructProp.decode(Buffer9)
 				}
 			elseif Tag == 8 then
 				local Buffer10
-				Buffer10, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer10, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "array_of_struct_prop",
 					value = PropTypesModule.ArrayOfStructProp.decode(Buffer10)
 				}
 			elseif Tag == 9 then
 				local Buffer11
-				Buffer11, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer11, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "string_array_prop",
 					value = PropTypesModule.StringArrayProp.decode(Buffer11)
 				}
 			elseif Tag == 10 then
 				local Buffer14
-				Buffer14, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer14, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "image_string_prop",
 					value = PropTypesModule.ImageStringProp.decode(Buffer14)
 				}
 			elseif Tag == 11 then
 				local Buffer15
-				Buffer15, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer15, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "image_set_prop",
 					value = PropTypesModule.ImageSetProp.decode(Buffer15)
 				}
 			elseif Tag == 12 then
 				local Buffer17
-				Buffer17, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer17, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "icon_prop",
 					value = PropTypesModule.IconProp.decode(Buffer17)
 				}
 			elseif Tag == 13 then
 				local Buffer18
-				Buffer18, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer18, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "icon_size_prop",
 					value = PropTypesModule.IconSizeProp.decode(Buffer18)
 				}
 			elseif Tag == 14 then
 				local Buffer19
-				Buffer19, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer19, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "foundation_icon_config_prop",
 					value = PropTypesModule.FoundationIconConfigProp.decode(Buffer19)
 				}
 			elseif Tag == 15 then
 				local Buffer20
-				Buffer20, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer20, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "color_prop",
 					value = PropTypesModule.ColorProp.decode(Buffer20)
 				}
 			elseif Tag == 16 then
 				local Buffer21
-				Buffer21, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer21, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "color_style_prop",
 					value = PropTypesModule.ColorStyleProp.decode(Buffer21)
 				}
 			elseif Tag == 17 then
 				local Buffer22
-				Buffer22, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer22, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "gradient_prop",
 					value = PropTypesModule.GradientProp.decode(Buffer22)
 				}
 			elseif Tag == 18 then
 				local Buffer23
-				Buffer23, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer23, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "typography_prop",
 					value = PropTypesModule.TypographyProp.decode(Buffer23)
 				}
 			elseif Tag == 19 then
 				local Buffer24
-				Buffer24, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer24, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "typography_font_prop",
 					value = PropTypesModule.TypographyFontProp.decode(Buffer24)
 				}
 			elseif Tag == 20 then
 				local Buffer25
-				Buffer25, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer25, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "udim_prop",
 					value = PropTypesModule.UDimProp.decode(Buffer25)
 				}
 			elseif Tag == 21 then
 				local Buffer26
-				Buffer26, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer26, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "udim2_prop",
 					value = PropTypesModule.UDim2Prop.decode(Buffer26)
 				}
 			elseif Tag == 22 then
 				local Buffer27
-				Buffer27, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer27, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "vector2_prop",
 					value = PropTypesModule.Vector2Prop.decode(Buffer27)
 				}
 			elseif Tag == 23 then
 				local Buffer28
-				Buffer28, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer28, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "ui_scaled_float_prop",
 					value = PropTypesModule.UiScaledFloatProp.decode(Buffer28)
 				}
 			elseif Tag == 24 then
 				local Buffer13
-				Buffer13, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer13, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "ui_scaled_udim_prop",
 					value = PropTypesModule.UiScaledUDimProp.decode(Buffer13)
 				}
 			elseif Tag == 25 then
 				local Buffer29
-				Buffer29, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer29, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "ui_scaled_udim2_prop",
 					value = PropTypesModule.UiScaledUDim2Prop.decode(Buffer29)
 				}
 			elseif Tag == 26 then
 				local Buffer12
-				Buffer12, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer12, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "fill_behavior_prop",
 					value = PropTypesModule.FillBehaviorProp.decode(Buffer12)
 				}
 			elseif Tag == 27 then
 				local Buffer30
-				Buffer30, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer30, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "input_size_prop",
 					value = PropTypesModule.InputSizeProp.decode(Buffer30)
 				}
 			elseif Tag == 28 then
 				local Buffer16
-				Buffer16, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer16, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "automatic_size_prop",
 					value = PropTypesEngineModule.AutomaticSizeProp.decode(Buffer16)
 				}
 			elseif Tag == 29 then
 				local Buffer31
-				Buffer31, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer31, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "text_truncate_prop",
 					value = PropTypesEngineModule.TextTruncateProp.decode(Buffer31)
 				}
 			elseif Tag == 30 then
 				local Buffer32
-				Buffer32, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer32, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "text_x_alignment_prop",
 					value = PropTypesEngineModule.TextXAlignmentProp.decode(Buffer32)
 				}
 			elseif Tag == 31 then
 				local Buffer33
-				Buffer33, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer33, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "text_y_alignment_prop",
 					value = PropTypesEngineModule.TextYAlignmentProp.decode(Buffer33)
 				}
 			elseif Tag == 32 then
 				local Buffer1
-				Buffer1, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "ui_flex_mode_prop",
 					value = PropTypesEngineModule.UIFlexModeProp.decode(Buffer1)
 				}
 			elseif Tag == 33 then
 				local Buffer34
-				Buffer34, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer34, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "scale_type_prop",
 					value = PropTypesEngineModule.ScaleTypeProp.decode(Buffer34)
 				}
 			elseif Tag == 34 then
 				local Buffer35
-				Buffer35, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer35, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "resampler_mode_prop",
 					value = PropTypesEngineModule.ResamplerModeProp.decode(Buffer35)
 				}
 			elseif Tag == 35 then
 				local Buffer36
-				Buffer36, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer36, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "size_constraint_prop",
 					value = PropTypesEngineModule.SizeConstraintProp.decode(Buffer36)
 				}
 			elseif Tag == 36 then
 				local Buffer37
-				Buffer37, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer37, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "selection_behavior_prop",
 					value = PropTypesEngineModule.SelectionBehaviorProp.decode(Buffer37)
 				}
 			elseif Tag == 37 then
 				local Buffer38
-				Buffer38, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer38, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.oneof_prop = {
 					type = "key_code_prop",
 					value = PropTypesEngineModule.KeyCodeProp.decode(Buffer38)
 				}
 			elseif Tag == 1000 then
 				local Buffer3
-				Buffer3, v122 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.prop_builder = buffer.tostring(Buffer3)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v122 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v122 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -472,197 +475,197 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.prop_builder ~= nil then
-		t.propBuilder = self.prop_builder
+		T.propBuilder = self.prop_builder
 	end
 	if self.oneof_prop ~= nil then
 		if self.oneof_prop.type == "string_prop" then
-			t.stringProp = self.oneof_prop.value:jsonEncode()
+			T.stringProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "int32_prop" then
-			t.int32Prop = self.oneof_prop.value:jsonEncode()
+			T.int32Prop = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "int64_prop" then
-			t.int64Prop = self.oneof_prop.value:jsonEncode()
+			T.int64Prop = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "float_prop" then
-			t.floatProp = self.oneof_prop.value:jsonEncode()
+			T.floatProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "double_prop" then
-			t.doubleProp = self.oneof_prop.value:jsonEncode()
+			T.doubleProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "bool_prop" then
-			t.boolProp = self.oneof_prop.value:jsonEncode()
+			T.boolProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "struct_prop" then
-			t.structProp = self.oneof_prop.value:jsonEncode()
+			T.structProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "array_of_struct_prop" then
-			t.arrayOfStructProp = self.oneof_prop.value:jsonEncode()
+			T.arrayOfStructProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "string_array_prop" then
-			t.stringArrayProp = self.oneof_prop.value:jsonEncode()
+			T.stringArrayProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "image_string_prop" then
-			t.imageStringProp = self.oneof_prop.value:jsonEncode()
+			T.imageStringProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "image_set_prop" then
-			t.imageSetProp = self.oneof_prop.value:jsonEncode()
+			T.imageSetProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "icon_prop" then
-			t.iconProp = self.oneof_prop.value:jsonEncode()
+			T.iconProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "icon_size_prop" then
-			t.iconSizeProp = self.oneof_prop.value:jsonEncode()
+			T.iconSizeProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "foundation_icon_config_prop" then
-			t.foundationIconConfigProp = self.oneof_prop.value:jsonEncode()
+			T.foundationIconConfigProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "color_prop" then
-			t.colorProp = self.oneof_prop.value:jsonEncode()
+			T.colorProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "color_style_prop" then
-			t.colorStyleProp = self.oneof_prop.value:jsonEncode()
+			T.colorStyleProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "gradient_prop" then
-			t.gradientProp = self.oneof_prop.value:jsonEncode()
+			T.gradientProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "typography_prop" then
-			t.typographyProp = self.oneof_prop.value:jsonEncode()
+			T.typographyProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "typography_font_prop" then
-			t.typographyFontProp = self.oneof_prop.value:jsonEncode()
+			T.typographyFontProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "udim_prop" then
-			t.udimProp = self.oneof_prop.value:jsonEncode()
+			T.udimProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "udim2_prop" then
-			t.udim2Prop = self.oneof_prop.value:jsonEncode()
+			T.udim2Prop = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "vector2_prop" then
-			t.vector2Prop = self.oneof_prop.value:jsonEncode()
+			T.vector2Prop = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "ui_scaled_float_prop" then
-			t.uiScaledFloatProp = self.oneof_prop.value:jsonEncode()
+			T.uiScaledFloatProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "ui_scaled_udim_prop" then
-			t.uiScaledUdimProp = self.oneof_prop.value:jsonEncode()
+			T.uiScaledUdimProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "ui_scaled_udim2_prop" then
-			t.uiScaledUdim2Prop = self.oneof_prop.value:jsonEncode()
+			T.uiScaledUdim2Prop = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "fill_behavior_prop" then
-			t.fillBehaviorProp = self.oneof_prop.value:jsonEncode()
+			T.fillBehaviorProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "input_size_prop" then
-			t.inputSizeProp = self.oneof_prop.value:jsonEncode()
+			T.inputSizeProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "automatic_size_prop" then
-			t.automaticSizeProp = self.oneof_prop.value:jsonEncode()
+			T.automaticSizeProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "text_truncate_prop" then
-			t.textTruncateProp = self.oneof_prop.value:jsonEncode()
+			T.textTruncateProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "text_x_alignment_prop" then
-			t.textXAlignmentProp = self.oneof_prop.value:jsonEncode()
+			T.textXAlignmentProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "text_y_alignment_prop" then
-			t.textYAlignmentProp = self.oneof_prop.value:jsonEncode()
+			T.textYAlignmentProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "ui_flex_mode_prop" then
-			t.uiFlexModeProp = self.oneof_prop.value:jsonEncode()
+			T.uiFlexModeProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "scale_type_prop" then
-			t.scaleTypeProp = self.oneof_prop.value:jsonEncode()
+			T.scaleTypeProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "resampler_mode_prop" then
-			t.resamplerModeProp = self.oneof_prop.value:jsonEncode()
+			T.resamplerModeProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "size_constraint_prop" then
-			t.sizeConstraintProp = self.oneof_prop.value:jsonEncode()
+			T.sizeConstraintProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "selection_behavior_prop" then
-			t.selectionBehaviorProp = self.oneof_prop.value:jsonEncode()
+			T.selectionBehaviorProp = self.oneof_prop.value:jsonEncode()
 			
-			return t
+			return T
 		end
 		if self.oneof_prop.type == "key_code_prop" then
-			t.keyCodeProp = self.oneof_prop.value:jsonEncode()
+			T.keyCodeProp = self.oneof_prop.value:jsonEncode()
 		end
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -1126,7 +1129,7 @@ Module.descriptor = {
 	name = "ExperimentalProp",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ExperimentalProp"
 }
-local config = { ExperimentalProp = Module }
-TypeRegistryModule.default:register(config.ExperimentalProp)
+local Data = { ExperimentalProp = Module }
+TypeRegistryModule.default:register(Data.ExperimentalProp)
 
-return { ExperimentalProp = config.ExperimentalProp }
+return { ExperimentalProp = Data.ExperimentalProp }

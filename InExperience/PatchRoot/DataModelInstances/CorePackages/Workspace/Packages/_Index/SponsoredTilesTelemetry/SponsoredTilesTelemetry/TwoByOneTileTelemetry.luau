@@ -1,27 +1,30 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local StandardizedFields = {
 	Enum.TelemetryStandardizedField.AddOsInfo,
 	Enum.TelemetryStandardizedField.AddSessionInfo
 }
-local config = {
+local Config = {
 	eventName = "TwoByOneTileActivated",
 	description = "Counter for TwoByOneTileActivated events.",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 1, 16 }
 }
-local config1 = {
+local Config1 = {
 	eventName = "TwoByOneTileCtaActivated",
 	description = "Counter for TwoByOneTileCtaActivated events.",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 2, 23 }
 }
-local config2 = {
+local Config2 = {
 	eventName = "TwoByOneTileGameJoinInitiated",
 	description = "Counter for TwoByOneTileGameJoinInitiated events.",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 1, 16 }
 }
-local config3 = {
+local Config3 = {
 	eventName = "TwoByOneTileViewGameDetailsActivated",
 	description = "Counter for TwoByOneTileViewGameDetailsActivated events.",
 	backends = { "RobloxTelemetryCounter" },
@@ -30,29 +33,29 @@ local config3 = {
 
 return {
 	logTwoByOneTileActivated = function()
-		-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
-		TelemetryService:LogCounter(config, {
+		-- upvalues: TelemetryService (copy), Config (copy), StandardizedFields (copy)
+		TelemetryService:LogCounter(Config, {
 			standardizedFields = StandardizedFields,
 			customFields = {}
 		}, 1)
 	end,
 	logTwoByOneTileCtaActivated = function()
-		-- upvalues: TelemetryService (copy), config1 (copy), StandardizedFields (copy)
-		TelemetryService:LogCounter(config1, {
+		-- upvalues: TelemetryService (copy), Config1 (copy), StandardizedFields (copy)
+		TelemetryService:LogCounter(Config1, {
 			standardizedFields = StandardizedFields,
 			customFields = {}
 		}, 1)
 	end,
 	logTwoByOneTileGameJoinInitiated = function()
-		-- upvalues: TelemetryService (copy), config2 (copy), StandardizedFields (copy)
-		TelemetryService:LogCounter(config2, {
+		-- upvalues: TelemetryService (copy), Config2 (copy), StandardizedFields (copy)
+		TelemetryService:LogCounter(Config2, {
 			standardizedFields = StandardizedFields,
 			customFields = {}
 		}, 1)
 	end,
 	logTwoByOneTileViewGameDetailsActivated = function()
-		-- upvalues: TelemetryService (copy), config3 (copy), StandardizedFields (copy)
-		TelemetryService:LogCounter(config3, {
+		-- upvalues: TelemetryService (copy), Config3 (copy), StandardizedFields (copy)
+		TelemetryService:LogCounter(Config3, {
 			standardizedFields = StandardizedFields,
 			customFields = {}
 		}, 1)

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -18,42 +21,43 @@ return ReactModule.memo(function()
 		if Controls == nil or Groups == nil then
 			return nil
 		end
-		local t = {}
+		local T = {}
 		
-		for i, group in Groups do
-			t[group.id] = { controls = {}, group = group }
+		for i, Group in Groups do
+			T[Group.id] = { controls = {}, group = Group }
 		end
-		for i, control in Controls do
-			local NoKeyboardInput = control.keyboardInput == nil
-			local Group = nil
-			
-			if not NoKeyboardInput then
-				Group = control.keyboardInput.group
-				NoKeyboardInput = t[Group.id] == nil
-			end
-			if not NoKeyboardInput then
-				t[Group.id].controls[i] = control
+		for i, Control in Controls do
+			if Control.keyboardInput ~= nil then
+				local Group1 = Control.keyboardInput.group
+				
+				if T[Group1.id] ~= nil then
+					T[Group1.id].controls[i] = Control
+				end
 			end
 		end
 		local Elements = {}
 		
-		for _, value in t do
-			if next(value.controls) ~= nil then
+		for _, Value in T do
+			if next(Value.controls) ~= nil then
 				table.insert(Elements, ReactModule.createElement(View, {
 					tag = "auto-y padding-xxsmall",
-					LayoutOrder = value.group.layoutOrder,
-					Size = UDim2.new(0.3333333333333333, -1, 0, 0),
-					key = value.group.id
-				}, ReactModule.createElement(KeyboardGroupModule, value)))
+					LayoutOrder = Value.group.layoutOrder,
+					Size = UDim2.new(1 / 3, -1, 0, 0),
+					key = Value.group.id
+				}, ReactModule.createElement(KeyboardGroupModule, Value)))
 			end
 		end
 		return Elements
 	end, { Controls, Groups })
 	
-	return if UseMemoResult == nil then nil else ReactModule.createElement(View, {
-		tag = {
-			["col wrap align-x-left align-y-top size-full-0 auto-y"] = FFlagHelpPageCCLModule,
-			["row wrap align-x-left align-y-top size-full-0 auto-y"] = not FFlagHelpPageCCLModule
-		}
-	}, UseMemoResult)
+	if UseMemoResult == nil then
+		return nil
+	else
+		return ReactModule.createElement(View, {
+			tag = {
+				["col wrap align-x-left align-y-top size-full-0 auto-y"] = FFlagHelpPageCCLModule,
+				["row wrap align-x-left align-y-top size-full-0 auto-y"] = not FFlagHelpPageCCLModule
+			}
+		}, UseMemoResult)
+	end
 end)

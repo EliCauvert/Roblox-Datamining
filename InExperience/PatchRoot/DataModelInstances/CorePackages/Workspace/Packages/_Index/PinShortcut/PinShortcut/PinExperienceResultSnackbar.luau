@@ -1,5 +1,9 @@
-﻿local Parent = script:FindFirstAncestor("PinShortcut").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script:FindFirstAncestor("PinShortcut").Parent
 local AppBloxModule = require(Parent.AppBlox)
+local CentralOverlayModule = require(Parent.CentralOverlay)
 local LocalizationModule = require(Parent.Localization)
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local FoundationModule = require(Parent.Foundation)
@@ -7,7 +11,7 @@ local ReactModule = require(Parent.React)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
-local CloseCentralOverlayFunction = require(Parent.CentralOverlay).Thunks.CloseCentralOverlay
+local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
 local Enums = FoundationModule.Enums
 local GetAppFeaturePoliciesFunction = UniversalAppPolicyModule.getAppFeaturePolicies
 local SnackbarWrapper = AppBloxModule.SnackbarWrapper

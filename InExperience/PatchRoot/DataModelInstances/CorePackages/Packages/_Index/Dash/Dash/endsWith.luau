@@ -1,3 +1,6 @@
-﻿return function(Text: string, Text1): boolean
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+return function(Text: string, Text1): boolean
 	return Text:sub(-Text1:len()) == Text1
 end

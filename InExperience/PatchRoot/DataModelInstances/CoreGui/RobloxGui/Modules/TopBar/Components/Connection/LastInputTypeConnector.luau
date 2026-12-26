@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -7,7 +10,7 @@ local EventConnectionModule = require(Parent.Parent.Common.EventConnection)
 local SetInputTypeModule = require(Parent.Actions.SetInputType)
 local InputType = require(Parent.Constants).InputType
 local LastInputTypeConnector = RoactModule.PureComponent:extend("LastInputTypeConnector")
-local config = {
+local Map = {
 	[Enum.UserInputType.MouseButton2] = InputType.MouseAndKeyBoard,
 	[Enum.UserInputType.MouseButton3] = InputType.MouseAndKeyBoard,
 	[Enum.UserInputType.MouseWheel] = InputType.MouseAndKeyBoard,
@@ -25,8 +28,8 @@ local config = {
 }
 
 function LastInputTypeConnector.didMount(p1)
-	-- upvalues: config (copy), UserInputService (copy)
-	local Entry = config[UserInputService:GetLastInputType()]
+	-- upvalues: Map (copy), UserInputService (copy)
+	local Entry = Map[UserInputService:GetLastInputType()]
 	
 	if Entry then
 		p1.props.setInputType(Entry)
@@ -34,12 +37,12 @@ function LastInputTypeConnector.didMount(p1)
 end
 
 function LastInputTypeConnector.render(p1)
-	-- upvalues: RoactModule (copy), EventConnectionModule (copy), UserInputService (copy), config (copy)
+	-- upvalues: RoactModule (copy), EventConnectionModule (copy), UserInputService (copy), Map (copy)
 	return RoactModule.createElement(EventConnectionModule, {
 		event = UserInputService.LastInputTypeChanged,
 		callback = function(p2)
-			-- upvalues: config (upval), p1 (copy)
-			local Entry = config[p2]
+			-- upvalues: Map (upval), p1 (copy)
+			local Entry = Map[p2]
 			
 			if Entry then
 				p1.props.setInputType(Entry)

@@ -1,4 +1,7 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("ProfilePlatform").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local SignalsModule = require(script:FindFirstAncestor("ProfilePlatform").Parent.Signals)
 local InspectAvatarTooltipImpressionCacheModule = require(script.Parent.InspectAvatarTooltipImpressionCache)
 local ProfilePlatformInspectAvatarTooltipMaxImpressions = game:DefineFastInt("ProfilePlatformInspectAvatarTooltipMaxImpressions", 3)
 
@@ -14,8 +17,6 @@ return function()
 			
 			if Value < 0 or ProfilePlatformInspectAvatarTooltipMaxImpressions <= Value then
 				Signal2(false)
-				
-				return
 			else
 				InspectAvatarTooltipImpressionCacheModule.incrementValue()
 				Signal2(true)

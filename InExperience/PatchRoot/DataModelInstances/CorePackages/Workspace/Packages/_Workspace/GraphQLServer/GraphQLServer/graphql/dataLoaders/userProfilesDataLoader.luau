@@ -1,37 +1,40 @@
-﻿local Parent = script:FindFirstAncestor("GraphQLServer").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script:FindFirstAncestor("GraphQLServer").Parent
 local DataLoader = require(Parent.DataLoader).DataLoader
 local CryoModule = require(Parent.Cryo)
 local FFlagUserProfilePlatformProfile = require(Parent.SharedFlags).FFlagUserProfilePlatformProfile
 local FetchProfilesByIdsFunction = require(script.Parent.Parent.connectors.UserProfileConnector).fetchProfilesByIds
-local UserProfilesDataLoaderModule = {}
-UserProfilesDataLoaderModule.__index = UserProfilesDataLoaderModule
+local Module = {}
+Module.__index = Module
 local UserProfilesDataLoaderClearTimeV1 = game:DefineFastInt("UserProfilesDataLoaderClearTime_v1", 15)
 local GetFFlagRemoveDataLoaderTimerFunction = require(Parent.SharedFlags).getFFlagRemoveDataLoaderTimer
 
-function UserProfilesDataLoaderModule.new()
-	-- upvalues: UserProfilesDataLoaderModule (copy)
-	local config = {
+function Module.new()
+	-- upvalues: Module (copy)
+	local Config = {
 		loader = nil,
 		lastTime = 0,
 		fieldsSet = {},
 		loadersByFields = {},
 		dataLoaderOptions = { batchSize = 50, batchDelay = 0 }
 	}
-	setmetatable(config, UserProfilesDataLoaderModule)
+	setmetatable(Config, Module)
 	
-	return config
+	return Config
 end
 
 function convertToSet(List)
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
-		t[value] = true
+	for _, Value in List do
+		T[Value] = true
 	end
-	return t
+	return T
 end
 
-function UserProfilesDataLoaderModule.getFields(p1)
+function Module.getFields(p1)
 	local List = {}
 	
 	for i, _ in p1.fieldsSet do
@@ -40,25 +43,25 @@ function UserProfilesDataLoaderModule.getFields(p1)
 	return List
 end
 
-function UserProfilesDataLoaderModule:makeDataLoader(p2, p3, p4)
+function Module:makeDataLoader(p2, p3, p4)
 	-- upvalues: CryoModule (copy), DataLoader (copy), FetchProfilesByIdsFunction (copy), FFlagUserProfilePlatformProfile (copy)
 	self.fieldsSet = CryoModule.Dictionary.join(self.fieldsSet, convertToSet(p3))
-	local P5 = p4 or self.dataLoaderOptions
+	local p5 = p4 or self.dataLoaderOptions
 	
-	return DataLoader.new(function(p5)
+	return DataLoader.new(function(p6)
 		-- upvalues: FetchProfilesByIdsFunction (upval), FFlagUserProfilePlatformProfile (upval), p3 (copy), self (copy), p2 (copy)
-		return FetchProfilesByIdsFunction(p5, if FFlagUserProfilePlatformProfile then p3 else self:getFields(), p2)
+		return FetchProfilesByIdsFunction(p6, if FFlagUserProfilePlatformProfile then p3 else self:getFields(), p2)
 	end, {
 		cache = true,
-		maxBatchSize = P5.batchSize,
-		batchScheduleFn = function(p5)
-			-- upvalues: P5 (copy)
-			task.delay(P5.batchDelay, p5)
+		maxBatchSize = p5.batchSize,
+		batchScheduleFn = function(p6)
+			-- upvalues: p5 (copy)
+			task.delay(p5.batchDelay, p6)
 		end
 	})
 end
 
-function UserProfilesDataLoaderModule:getLoader(p2, Tbl, p3)
+function Module:getLoader(p2, Tbl, p3)
 	-- upvalues: FFlagUserProfilePlatformProfile (copy), GetFFlagRemoveDataLoaderTimerFunction (copy), UserProfilesDataLoaderClearTimeV1 (copy), CryoModule (copy)
 	if FFlagUserProfilePlatformProfile then
 		local Copy = table.clone(Tbl)
@@ -67,7 +70,7 @@ function UserProfilesDataLoaderModule:getLoader(p2, Tbl, p3)
 		local ClockTime = os.clock()
 		local LoadersByField = self.loadersByFields[Joined]
 		
-		if LoadersByField and (GetFFlagRemoveDataLoaderTimerFunction() or UserProfilesDataLoaderClearTimeV1 >= ClockTime - LoadersByField.lastTime) then
+		if LoadersByField and (GetFFlagRemoveDataLoaderTimerFunction() or not (UserProfilesDataLoaderClearTimeV1 < ClockTime - LoadersByField.lastTime)) then
 			return LoadersByField.loader
 		else
 			local DataLoader = self:makeDataLoader(p2, Copy, p3)
@@ -88,4 +91,4 @@ function UserProfilesDataLoaderModule:getLoader(p2, Tbl, p3)
 	end
 end
 
-return UserProfilesDataLoaderModule
+return Module

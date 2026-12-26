@@ -1,18 +1,23 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Parent = script.Parent.Parent.Parent
 local ReactModule = require(CorePackages.Packages.React)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
+local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local _ = require(CorePackages.Workspace.Packages.LeaderboardStore)
-local UseLeaderboardStoreFunction = require(CorePackages.Workspace.Packages.PlayerList).Hooks.useLeaderboardStore
+local UseLeaderboardStoreFunction = PlayerListModule.Hooks.useLeaderboardStore
 local PlayerListDisplayViewModule = require(Parent.Components.PresentationCommon.PlayerListDisplayView)
 local SetPlayerListVisibilityModule = require(Parent.Actions.SetPlayerListVisibility)
 
 local function PlayerListDisplayContainer(p1)
 	-- upvalues: UseLeaderboardStoreFunction (copy), SignalsReactModule (copy), ReactModule (copy), PlayerListDisplayViewModule (copy)
 	local UseLeaderboardStoreResult = UseLeaderboardStoreFunction()
+	local GameStatsList = UseLeaderboardStoreResult.getGameStatsList()
 	local TeamList = UseLeaderboardStoreResult.getTeamList()
-	local UseSignalStateResult = SignalsReactModule.useSignalState(UseLeaderboardStoreResult.getGameStatsList().getCount)
+	local UseSignalStateResult = SignalsReactModule.useSignalState(GameStatsList.getCount)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(TeamList.getCount)
 	
 	return if UseLeaderboardStoreResult then ReactModule.createElement(ReactModule.Fragment, nil, ReactModule.createElement(PlayerListDisplayViewModule, {

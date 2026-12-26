@@ -1,11 +1,14 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local ViewRecyclerModule = require(Parent.ViewRecycler)
 local FIntAppChatMessageListV2EstimatedRowHeightModule = require(AppChat.Flags.FIntAppChatMessageListV2EstimatedRowHeight)
 local Frozen = table.freeze({ accepted = false, geometryChanged = false })
 
-local function _(Tbl, p1)
+local function rejectEmptyMeasurements(Tbl, p1)
 	-- upvalues: Frozen (copy)
 	local Copy = table.clone(Tbl)
 	
@@ -47,8 +50,6 @@ return function(Current)
 						CurrentFunction()
 					end
 				end)
-				
-				return
 			end
 		end
 		

@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local HttpService = game:GetService("HttpService")
 local _ = require(script.Parent.chatTypes)
 
 return {
@@ -20,8 +23,8 @@ return {
 		return if p1.type == "resource" and string.sub(p1.resource.uri, 1, 12) == "pasted-text:" then string.sub(p1.resource.uri, 13) else nil
 	end,
 	hasPastedText = function(List): boolean
-		for _, value in List do
-			if (if value.type == "resource" and string.sub(value.resource.uri, 1, 12) == "pasted-text:" then value.resource.text else nil) ~= nil then
+		for _, Value in List do
+			if (if Value.type == "resource" and string.sub(Value.resource.uri, 1, 12) == "pasted-text:" then Value.resource.text else nil) ~= nil then
 				return true
 			end
 		end

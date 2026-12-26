@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
@@ -10,41 +13,41 @@ local _ = require(script.Parent.FollowingStoreTypes)
 local ClassifyFollowingErrorModule = require(script.Parent.classifyFollowingError)
 game:DefineFastInt("FollowingStoreProcessDelaySec", 1)
 
-local function _()
+local function getFIntFollowingStoreProcessDelaySec()
 	return game:GetFastInt("FollowingStoreProcessDelaySec")
 end
 
-local _ = function(p1)
+local function normalizeId(p1) --[[ Line: 41 | Recovered 1 call inlined by the compiler ]]
 	return if p1 == nil then nil else tostring(p1)
 end
 
 return function()
-	-- upvalues: CreateDataCacheModule (copy), RequestsModule (copy), CreateDataResolverModule (copy), CryoModule (copy), PromiseModule (copy), ClassifyFollowingErrorModule (copy)
+	-- upvalues: CreateDataCacheModule (copy), RequestsModule (copy), CreateDataResolverModule (copy), CryoModule (copy), PromiseModule (copy), ClassifyFollowingErrorModule (copy), normalizeId (copy)
 	local DataCacheModule = CreateDataCacheModule()
 	local DataCacheModule1 = CreateDataCacheModule()
 	
-	local function _(p1)
-		-- upvalues: RequestsModule (upval)
+	local function fetchFollowingExists(p1)
+		-- upvalues: RequestsModule (upval), normalizeId (upval)
 		return RequestsModule.GetFollowingExists(p1):andThen(function(Result)
-			-- upvalues: p1 (copy)
+			-- upvalues: p1 (copy), normalizeId (upval)
 			local IsFollowing = {}
 			local IsFollowed = {}
 			
-			for _, value in if Result and Result.followings then Result.followings else {} do
-				local UserId = value.userId
-				local Text = if UserId == nil then nil else tostring(UserId)
+			for _, Value in if Result and Result.followings then Result.followings else {} do
+				local UserId = Value.userId
+				local v1 = normalizeId(UserId)
 				
-				if Text then
-					IsFollowing[Text] = value.isFollowing == true
-					IsFollowed[Text] = value.isFollowed == true
+				if v1 then
+					IsFollowing[v1] = Value.isFollowing == true
+					IsFollowed[v1] = Value.isFollowed == true
 				end
 			end
-			for _, value1 in p1 do
-				if IsFollowing[value1] == nil then
-					IsFollowing[value1] = false
+			for _, Value in p1 do
+				if IsFollowing[Value] == nil then
+					IsFollowing[Value] = false
 				end
-				if IsFollowed[value1] == nil then
-					IsFollowed[value1] = false
+				if IsFollowed[Value] == nil then
+					IsFollowed[Value] = false
 				end
 			end
 			return { isFollowing = IsFollowing, isFollowed = IsFollowed }
@@ -65,21 +68,21 @@ return function()
 				local IsFollowing = {}
 				local IsFollowed = {}
 				
-				for _, value in if Result and Result.followings then Result.followings else {} do
-					local UserId = value.userId
-					local Text = if UserId == nil then nil else tostring(UserId)
+				for _, Value in if Result and Result.followings then Result.followings else {} do
+					local UserId = Value.userId
+					local v2 = normalizeId(UserId)
 					
-					if Text then
-						IsFollowing[Text] = value.isFollowing == true
-						IsFollowed[Text] = value.isFollowed == true
+					if v2 then
+						IsFollowing[v2] = Value.isFollowing == true
+						IsFollowed[v2] = Value.isFollowed == true
 					end
 				end
-				for _, value1 in KeysResult do
-					if IsFollowing[value1] == nil then
-						IsFollowing[value1] = false
+				for _, Value in KeysResult do
+					if IsFollowing[Value] == nil then
+						IsFollowing[Value] = false
 					end
-					if IsFollowed[value1] == nil then
-						IsFollowed[value1] = false
+					if IsFollowed[Value] == nil then
+						IsFollowed[Value] = false
 					end
 				end
 				return { isFollowing = IsFollowing, isFollowed = IsFollowed }
@@ -105,21 +108,21 @@ return function()
 				local IsFollowing = {}
 				local IsFollowed = {}
 				
-				for _, value in if Result and Result.followings then Result.followings else {} do
-					local UserId = value.userId
-					local Text = if UserId == nil then nil else tostring(UserId)
+				for _, Value in if Result and Result.followings then Result.followings else {} do
+					local UserId = Value.userId
+					local v3 = normalizeId(UserId)
 					
-					if Text then
-						IsFollowing[Text] = value.isFollowing == true
-						IsFollowed[Text] = value.isFollowed == true
+					if v3 then
+						IsFollowing[v3] = Value.isFollowing == true
+						IsFollowed[v3] = Value.isFollowed == true
 					end
 				end
-				for _, value1 in KeysResult do
-					if IsFollowing[value1] == nil then
-						IsFollowing[value1] = false
+				for _, Value in KeysResult do
+					if IsFollowing[Value] == nil then
+						IsFollowing[Value] = false
 					end
-					if IsFollowed[value1] == nil then
-						IsFollowed[value1] = false
+					if IsFollowed[Value] == nil then
+						IsFollowed[Value] = false
 					end
 				end
 				return { isFollowing = IsFollowing, isFollowed = IsFollowed }
@@ -156,11 +159,23 @@ return function()
 	return {
 		GetIsFollowing = function(p4, p5)
 			-- upvalues: GetOptimisticCachedItemFunction1 (copy), DataResolverModule1 (copy), GetOptimisticAndFetchItemFunction (copy)
-			return if p5 and p5.skipFetch then GetOptimisticCachedItemFunction1(p4) elseif DataResolverModule1.isRequestInQueueOrInFlight(p4) then GetOptimisticCachedItemFunction1(p4) else GetOptimisticAndFetchItemFunction(p4)
+			if p5 and p5.skipFetch then
+				return GetOptimisticCachedItemFunction1(p4)
+			elseif DataResolverModule1.isRequestInQueueOrInFlight(p4) then
+				return GetOptimisticCachedItemFunction1(p4)
+			else
+				return GetOptimisticAndFetchItemFunction(p4)
+			end
 		end,
 		GetIsFollowed = function(p4, p5)
 			-- upvalues: GetOptimisticCachedItemFunction (copy), DataResolverModule (copy), GetOptimisticAndFetchItemFunction1 (copy)
-			return if p5 and p5.skipFetch then GetOptimisticCachedItemFunction(p4) elseif DataResolverModule.isRequestInQueueOrInFlight(p4) then GetOptimisticCachedItemFunction(p4) else GetOptimisticAndFetchItemFunction1(p4)
+			if p5 and p5.skipFetch then
+				return GetOptimisticCachedItemFunction(p4)
+			elseif DataResolverModule.isRequestInQueueOrInFlight(p4) then
+				return GetOptimisticCachedItemFunction(p4)
+			else
+				return GetOptimisticAndFetchItemFunction1(p4)
+			end
 		end,
 		Follow = function(p4, p5)
 			-- upvalues: writeFollowing (copy), RequestsModule (upval)

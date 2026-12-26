@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Types)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
@@ -9,10 +12,10 @@ local PresentationContextModule = require(Foundation.Providers.Style.Presentatio
 local _ = require(Foundation.Enums.InputSize)
 local CalculateSliderFractionModule = require(script.Parent.calculateSliderFraction)
 local GetGuiInputPositionModule = require(script.Parent.getGuiInputPosition)
-local config = { colorNamespace = ColorNamespaceModule.Inverse }
+local Data = { colorNamespace = ColorNamespaceModule.Inverse }
 
 return function(Frame: Frame)
-	-- upvalues: ReactModule (copy), CalculateSliderFractionModule (copy), GetGuiInputPositionModule (copy), KnobModule (copy), ViewModule (copy), WithCommonPropsModule (copy), PresentationContextModule (copy), config (copy)
+	-- upvalues: ReactModule (copy), CalculateSliderFractionModule (copy), GetGuiInputPositionModule (copy), KnobModule (copy), ViewModule (copy), WithCommonPropsModule (copy), PresentationContextModule (copy), Data (copy)
 	local UseRefResult = ReactModule.useRef(Frame.fraction:getValue())
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult (copy), Frame (copy)
@@ -29,11 +32,11 @@ return function(Frame: Frame)
 		if not Current then return end
 		local SliderFractionModule: number = CalculateSliderFractionModule(GetGuiInputPositionModule(p1, Current), Current, Frame.isVertical)
 		local Bounds, Bounds2 = Frame.getBounds()
-		local ClampedValue = math.clamp(SliderFractionModule, Bounds, Bounds2)
+		local ClampedSliderFractionModule = math.clamp(SliderFractionModule, Bounds, Bounds2)
 		
-		if ClampedValue ~= UseRefResult.current then
-			UseRefResult.current = ClampedValue
-			Frame.onSeek(ClampedValue)
+		if ClampedSliderFractionModule ~= UseRefResult.current then
+			UseRefResult.current = ClampedSliderFractionModule
+			Frame.onSeek(ClampedSliderFractionModule)
 		end
 	end, {
 		Frame.trackRef,
@@ -89,6 +92,6 @@ return function(Frame: Frame)
 		Knob = if Frame.knob then ReactModule.createElement(ViewModule, {
 			tag = "size-0-0 auto-xy",
 			testId = `{Frame.testId}--custom-knob`
-		}, Frame.knob) else ReactModule.createElement(PresentationContextModule.Provider, { value = config }, { Knob = Element })
+		}, Frame.knob) else ReactModule.createElement(PresentationContextModule.Provider, { value = Data }, { Knob = Element })
 	})
 end

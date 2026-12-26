@@ -1,4 +1,7 @@
-﻿local AppBlox = script:FindFirstAncestor("AppBlox")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
+
+local AppBlox = script:FindFirstAncestor("AppBlox")
 local Parent = AppBlox.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -19,7 +22,7 @@ local DetailsPageLayoutUtilsModule = require(script.Parent.DetailsPageLayoutUtil
 local FFlagDetailsPageLayoutUseMeasuredSizeForInitialScrollModule = require(AppBlox.Flags.FFlagDetailsPageLayoutUseMeasuredSizeForInitialScroll)
 local FFlagLuaAppMediaGalleryGamepadSupport = SharedFlagsModule.FFlagLuaAppMediaGalleryGamepadSupport
 local FFlagLuaAppEdpDirectionalGradientMidTransparency = SharedFlagsModule.FFlagLuaAppEdpDirectionalGradientMidTransparency
-local config = {
+local Config = {
 	testId = "app-blox-details-page",
 	fullBleedAspectRatio = 1.7777777777777777,
 	fullBleedOverlapOffset = 180,
@@ -27,13 +30,13 @@ local config = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), WithDefaultsFunction (copy), config (copy), CompositionTags (copy), ReactModule (copy), ResponsiveModule (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), UseNavBarSizeFunction (copy), UseNavBarPlacementFunction (copy), DisplayModule (copy), AppNavBarModule (copy), DetailsPageLayoutUtilsModule (copy), FFlagDetailsPageLayoutUseMeasuredSizeForInitialScrollModule (copy), FFlagLuaAppEdpDirectionalGradientMidTransparency (copy), DetailsPageLayoutContextModule (copy), View (copy), StateLayerAffordance (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), WithDefaultsFunction (copy), Config (copy), CompositionTags (copy), ReactModule (copy), ResponsiveModule (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), UseNavBarSizeFunction (copy), UseNavBarPlacementFunction (copy), DisplayModule (copy), AppNavBarModule (copy), DetailsPageLayoutUtilsModule (copy), FFlagDetailsPageLayoutUseMeasuredSizeForInitialScrollModule (copy), FFlagLuaAppEdpDirectionalGradientMidTransparency (copy), DetailsPageLayoutContextModule (copy), View (copy), StateLayerAffordance (copy)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
-	local WithDefaultsResult = WithDefaultsFunction(p1, config)
+	local WithDefaultsResult = WithDefaultsFunction(p1, Config)
 	local CompositionLayoutTag = WithDefaultsResult.compositionLayoutTag or CompositionTags.Layout.Detail
 	local FullBleedAspectRatio: number = WithDefaultsResult.fullBleedAspectRatio
-	local FullBleedAspectRatio1 = if FullBleedAspectRatio == nil or FullBleedAspectRatio <= 0 then 1.7777777777777777 else FullBleedAspectRatio
+	local FullBleedAspectRatio1 = if FullBleedAspectRatio == nil or not (FullBleedAspectRatio > 0) then 1.7777777777777777 else FullBleedAspectRatio
 	local NoIsFullscreen: boolean = WithDefaultsResult.fullBleedContent ~= nil and not WithDefaultsResult.isFullscreen
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(false)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(false)
@@ -84,7 +87,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	end)
 	local MapResult2 = UseBindingResult4:map(function(p2)
 		-- upvalues: NoIsFullscreen (copy), DetailsPageLayoutUtilsModule (upval), FullBleedAspectRatio1 (copy), NewTop (copy)
-		return if NoIsFullscreen then DetailsPageLayoutUtilsModule.computeContentTopOffset(p2.X, FullBleedAspectRatio1, NewTop) else 0
+		if NoIsFullscreen then
+			return DetailsPageLayoutUtilsModule.computeContentTopOffset(p2.X, FullBleedAspectRatio1, NewTop)
+		else
+			return 0
+		end
 	end)
 	local MapResult3 = ReactModule.joinBindings({ MapResult2, UseBindingResult5 }):map(function(Entry): UDim2
 		-- upvalues: NewTop (copy)
@@ -148,49 +155,48 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			UseStateResult2_2(DetailsPageLayoutUtilsModule.shouldShowStickyBar(Y, Value, HeaderFadeParams, HeaderFadeParams2))
 		end
 	end, { NoIsFullscreen, ScaledFullBleedOverlapOffset })
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: NoIsFullscreen (copy), UseBindingResult (copy), UseBindingResult2 (copy), UseBindingResult1 (copy), UseBindingResult2_1 (copy), WithDefaultsResult (copy), NewTop (copy), UseBindingResult3 (copy), UseBindingResult2_2 (copy), UseResult2 (copy), MapResult2 (copy), ScaledFullBleedOverlapOffset (copy), ScaledGradientTopBleedOffset (copy), FFlagLuaAppEdpDirectionalGradientMidTransparency (upval), UseStateResult4 (copy), UseStateResult5 (copy), FFlagLuaAppMediaGalleryGamepadSupport (upval), MapResult (copy), MapResult4 (copy), NoNoIsFullscreen (copy), UseResult1 (copy), HasUseStateResult (copy), UseStateResult2 (copy), UseStateResult1 (copy), UseStateResult2_1 (copy)
+		return {
+			hasFullBleed = NoIsFullscreen,
+			hasHeader = UseBindingResult,
+			setHasHeader = UseBindingResult2,
+			hasActions = UseBindingResult1,
+			setHasActions = UseBindingResult2_1,
+			isFullscreen = WithDefaultsResult.isFullscreen,
+			headerBarHeight = NewTop,
+			actionBarHeight = UseBindingResult3,
+			setActionBarHeight = UseBindingResult2_2,
+			onCanvasPositionChanged = UseResult2,
+			contentTopOffset = MapResult2,
+			fullBleedOverlapOffset = ScaledFullBleedOverlapOffset,
+			gradientTopBleedOffset = ScaledGradientTopBleedOffset,
+			gradientMidTransparency = if FFlagLuaAppEdpDirectionalGradientMidTransparency then WithDefaultsResult.gradientMidTransparency else nil,
+			initialScrollY = UseStateResult4,
+			hasValidContainerSize = UseStateResult5,
+			disableFocusNavEngineScroll = if FFlagLuaAppMediaGalleryGamepadSupport then WithDefaultsResult.disableFocusNavEngineScroll else nil,
+			containerHeight = MapResult,
+			headerOpacity = MapResult4,
+			stickyHeaderActive = NoNoIsFullscreen,
+			onClose = WithDefaultsResult.onClose,
+			testId = WithDefaultsResult.testId,
+			onCanvasSizeChanged = UseResult1,
+			isFullscreenOverlay = HasUseStateResult,
+			setFullscreenContent = UseStateResult2,
+			onExitFullscreenOverlay = UseStateResult1,
+			setOnExitFullscreenOverlay = UseStateResult2_1
+		}
+	end, {
+		NoIsFullscreen, WithDefaultsResult.isFullscreen, NewTop,
+		ScaledFullBleedOverlapOffset, ScaledGradientTopBleedOffset,
+		if FFlagLuaAppEdpDirectionalGradientMidTransparency then WithDefaultsResult.gradientMidTransparency else nil,
+		UseStateResult4, UseStateResult5, NoNoIsFullscreen, WithDefaultsResult.onClose,
+		WithDefaultsResult.testId, MapResult, MapResult4, UseResult2, UseResult1,
+		HasUseStateResult, UseStateResult1,
+		if FFlagLuaAppMediaGalleryGamepadSupport then WithDefaultsResult.disableFocusNavEngineScroll else nil
+	})
 	
-	return ReactModule.createElement(DetailsPageLayoutContextModule.Provider, {
-		value = ReactModule.useMemo(function()
-			-- upvalues: NoIsFullscreen (copy), UseBindingResult (copy), UseBindingResult2 (copy), UseBindingResult1 (copy), UseBindingResult2_1 (copy), WithDefaultsResult (copy), NewTop (copy), UseBindingResult3 (copy), UseBindingResult2_2 (copy), UseResult2 (copy), MapResult2 (copy), ScaledFullBleedOverlapOffset (copy), ScaledGradientTopBleedOffset (copy), FFlagLuaAppEdpDirectionalGradientMidTransparency (upval), UseStateResult4 (copy), UseStateResult5 (copy), FFlagLuaAppMediaGalleryGamepadSupport (upval), MapResult (copy), MapResult4 (copy), NoNoIsFullscreen (copy), UseResult1 (copy), HasUseStateResult (copy), UseStateResult2 (copy), UseStateResult1 (copy), UseStateResult2_1 (copy)
-			return {
-				hasFullBleed = NoIsFullscreen,
-				hasHeader = UseBindingResult,
-				setHasHeader = UseBindingResult2,
-				hasActions = UseBindingResult1,
-				setHasActions = UseBindingResult2_1,
-				isFullscreen = WithDefaultsResult.isFullscreen,
-				headerBarHeight = NewTop,
-				actionBarHeight = UseBindingResult3,
-				setActionBarHeight = UseBindingResult2_2,
-				onCanvasPositionChanged = UseResult2,
-				contentTopOffset = MapResult2,
-				fullBleedOverlapOffset = ScaledFullBleedOverlapOffset,
-				gradientTopBleedOffset = ScaledGradientTopBleedOffset,
-				gradientMidTransparency = if FFlagLuaAppEdpDirectionalGradientMidTransparency then WithDefaultsResult.gradientMidTransparency else nil,
-				initialScrollY = UseStateResult4,
-				hasValidContainerSize = UseStateResult5,
-				disableFocusNavEngineScroll = if FFlagLuaAppMediaGalleryGamepadSupport then WithDefaultsResult.disableFocusNavEngineScroll else nil,
-				containerHeight = MapResult,
-				headerOpacity = MapResult4,
-				stickyHeaderActive = NoNoIsFullscreen,
-				onClose = WithDefaultsResult.onClose,
-				testId = WithDefaultsResult.testId,
-				onCanvasSizeChanged = UseResult1,
-				isFullscreenOverlay = HasUseStateResult,
-				setFullscreenContent = UseStateResult2,
-				onExitFullscreenOverlay = UseStateResult1,
-				setOnExitFullscreenOverlay = UseStateResult2_1
-			}
-		end, {
-			NoIsFullscreen, WithDefaultsResult.isFullscreen, NewTop,
-			ScaledFullBleedOverlapOffset, ScaledGradientTopBleedOffset,
-			if FFlagLuaAppEdpDirectionalGradientMidTransparency then WithDefaultsResult.gradientMidTransparency else nil,
-			UseStateResult4, UseStateResult5, NoNoIsFullscreen, WithDefaultsResult.onClose,
-			WithDefaultsResult.testId, MapResult, MapResult4, UseResult2, UseResult1,
-			HasUseStateResult, UseStateResult1,
-			if FFlagLuaAppMediaGalleryGamepadSupport then WithDefaultsResult.disableFocusNavEngineScroll else nil
-		})
-	}, ReactModule.createElement(View, {
+	return ReactModule.createElement(DetailsPageLayoutContextModule.Provider, { value = UseMemoResult1 }, ReactModule.createElement(View, {
 		tag = `size-full clip bg-surface-0 {CompositionLayoutTag}`,
 		stateLayer = { affordance = StateLayerAffordance.None },
 		onAbsoluteSizeChanged = UseResult,

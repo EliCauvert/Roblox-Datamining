@@ -1,56 +1,59 @@
-﻿local SortedPrefixIndexModule = {}
-SortedPrefixIndexModule.__index = SortedPrefixIndexModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
 
-function SortedPrefixIndexModule.new()
-	-- upvalues: SortedPrefixIndexModule (copy)
-	return (setmetatable({ isSorted = false, keys = {} }, SortedPrefixIndexModule))
+local Module = {}
+Module.__index = Module
+
+function Module.new()
+	-- upvalues: Module (copy)
+	return (setmetatable({ isSorted = false, keys = {} }, Module))
 end
 
-function SortedPrefixIndexModule:insert(p1)
+function Module:insert(p1)
 	table.insert(self.keys, p1)
 	self.isSorted = false
 end
 
-function SortedPrefixIndexModule:setKeys(Keys)
+function Module:setKeys(Keys)
 	self.keys = Keys
 	self.isSorted = false
 end
 
-function SortedPrefixIndexModule:finalize()
+function Module:finalize()
 	if self.isSorted then return end
 	table.sort(self.keys)
-	local Count = 0
+	local Index = 0
 	local v1 = nil
 	
-	for _, key in self.keys do
-		if key ~= v1 then
-			Count += 1
-			self.keys[Count] = key
-			v1 = key
+	for _, Key in self.keys do
+		if Key ~= v1 then
+			Index += 1
+			self.keys[Index] = Key
+			v1 = Key
 		end
 	end
-	for i = Count + 1, #self.keys do
+	for i = Index + 1, #self.keys do
 		self.keys[i] = nil
 	end
 	self.isSorted = true
 end
 
 local function findFirstAtOrAfter(Keys, Segment): number
-	local v2 = 1
-	local v3 = #Keys + 1
-	while v2 < v3 do
-		local Floored = math.floor((v2 + v3) / 2)
+	local A = 1
+	local B = #Keys + 1
+	while A < B do
+		local Floored = math.floor((A + B) / 2)
 		
 		if Keys[Floored] < Segment then
-			v2 = Floored + 1
+			A = Floored + 1
 		else
-			v3 = Floored
+			B = Floored
 		end
 	end
-	return v2
+	return A
 end
 
-function SortedPrefixIndexModule:autocomplete(Segment)
+function Module:autocomplete(Segment)
 	-- upvalues: findFirstAtOrAfter (copy)
 	self:finalize()
 	local Keys = {}
@@ -64,4 +67,4 @@ function SortedPrefixIndexModule:autocomplete(Segment)
 	return Keys
 end
 
-return SortedPrefixIndexModule
+return Module

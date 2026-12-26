@@ -1,5 +1,9 @@
-﻿local CollectionService = game:GetService("CollectionService")
-local ItemIndex = require(script:FindFirstAncestor("AvatarExperienceAnalytics").Parent.Impressions).Constants.ItemIndex
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+local CollectionService = game:GetService("CollectionService")
+local ItemIndex = require(Parent.Impressions).Constants.ItemIndex
 
 return function(Tag)
 	-- upvalues: CollectionService (copy), ItemIndex (copy)

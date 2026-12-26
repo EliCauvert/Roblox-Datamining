@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.5ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local MomentsCommonModule = require(Parent1.MomentsCommon)
 local ReactModule = require(Parent1.React)
@@ -37,9 +40,9 @@ local _UDim = UDim.new(0.12, 0)
 local _UDim2 = UDim2.fromOffset(36, 36)
 local _UDim1 = UDim.new(0, 8)
 local CapturesCarousel = MomentsCommonModule.Analytics.FunnelEventNames.CreationIntentSource.CapturesCarousel
-local list = { 0, -1, 1 }
+local List = { 0, -1, 1 }
 
-local function _(Sound): boolean
+local function canCreateMomentFromCapture(Sound): boolean --[[ Line: 65 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: FIntMomentsInExperienceMinCaptureSecondsModule (copy)
 	if Sound == nil then
 		return false
@@ -55,7 +58,7 @@ end
 return (CapturesPolicyModule.connect(function(p1)
 	return { enableShareCaptureCTA = p1.enableShareCaptureCTA() }
 end)(function(Frame)
-	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseRefFunction (copy), UseSelectorFunction (copy), ConstantsModule (copy), FFlagCapturesCarouselMomentsButtonModule (copy), FFlagCreateMomentsToastModule (copy), ReactModule (copy), CanCreateMomentsModule (copy), SignalsModule (copy), GetMomentsCapabilitiesFunction (copy), list (copy), GetCaptureObjectModule (copy), FIntMomentsInExperienceMinCaptureSecondsModule (copy), CheckMomentsEligibilityModule (copy), IsEligibleForMomentsModule (copy), GetSaveToStoragePermissionModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), EventNamesModule (copy), SocialStopwatchModule (copy), ShareCaptureModule (copy), ExternalShareSourceTypeModule (copy), StartMomentsCreationFlowModule (copy), CapturesCarousel (copy), GetIsDeleteWarningModalOptedOutModule (copy), DeleteWarningModalOpenedModule (copy), _UDim1 (copy), _UDim (copy), IconButton (copy), Images (copy), _UDim2 (copy)
+	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseRefFunction (copy), UseSelectorFunction (copy), ConstantsModule (copy), FFlagCapturesCarouselMomentsButtonModule (copy), FFlagCreateMomentsToastModule (copy), ReactModule (copy), CanCreateMomentsModule (copy), SignalsModule (copy), GetMomentsCapabilitiesFunction (copy), List (copy), GetCaptureObjectModule (copy), FIntMomentsInExperienceMinCaptureSecondsModule (copy), CheckMomentsEligibilityModule (copy), IsEligibleForMomentsModule (copy), GetSaveToStoragePermissionModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), EventNamesModule (copy), SocialStopwatchModule (copy), ShareCaptureModule (copy), ExternalShareSourceTypeModule (copy), StartMomentsCreationFlowModule (copy), CapturesCarousel (copy), GetIsDeleteWarningModalOptedOutModule (copy), DeleteWarningModalOpenedModule (copy), _UDim1 (copy), _UDim (copy), IconButton (copy), Images (copy), _UDim2 (copy), canCreateMomentFromCapture (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseStyleResult = UseStyleFunction()
@@ -73,11 +76,11 @@ end)(function(Frame)
 		-- upvalues: ConstantsModule (upval)
 		return p1[ConstantsModule.RoduxKey].Carousel.SelectedCaptureIndex
 	end) else nil
-	local v1 = false
+	local Enabled = false
 	
 	if FFlagCreateMomentsToastModule1 then
 		local UseStateResult2 = nil
-		v1, UseStateResult2 = ReactModule.useState(function()
+		Enabled, UseStateResult2 = ReactModule.useState(function()
 			-- upvalues: CanCreateMomentsModule (upval)
 			return CanCreateMomentsModule()
 		end)
@@ -92,27 +95,19 @@ end)(function(Frame)
 	end
 	if FFlagCreateMomentsToastModule1 then
 		ReactModule.useEffect(function()
-			-- upvalues: UseSelectorResult1 (copy), UseSelectorResult2 (copy), v1 (ref), list (upval), GetCaptureObjectModule (upval), FIntMomentsInExperienceMinCaptureSecondsModule (upval), UseDispatchResult (copy), CheckMomentsEligibilityModule (upval)
-			if UseSelectorResult1 == nil or UseSelectorResult2 == nil or not v1 then return end
+			-- upvalues: UseSelectorResult1 (copy), UseSelectorResult2 (copy), Enabled (ref), List (upval), GetCaptureObjectModule (upval), FIntMomentsInExperienceMinCaptureSecondsModule (upval), UseDispatchResult (copy), CheckMomentsEligibilityModule (upval), canCreateMomentFromCapture (upval)
+			if UseSelectorResult1 == nil or UseSelectorResult2 == nil or not Enabled then return end
 			if UseSelectorResult1[UseSelectorResult2] == nil then return end
-			local t = {}
+			local T = {}
 			
-			for _, value in list do
-				local UseSelectorResultEntry = UseSelectorResult1[UseSelectorResult2 + value]
+			for _, Value in List do
+				local UseSelectorResultEntry = UseSelectorResult1[UseSelectorResult2 + Value]
 				local CaptureObjectModule = if UseSelectorResultEntry then GetCaptureObjectModule(UseSelectorResultEntry) else nil
 				
 				if CaptureObjectModule then
-					local Flag = nil
-					if CaptureObjectModule == nil then
-						Flag = false
-					elseif CaptureObjectModule.CaptureType == Enum.CaptureType.Video then
-						local TimeLength = CaptureObjectModule.TimeLength
-						Flag = type(TimeLength) == "number" and TimeLength >= FIntMomentsInExperienceMinCaptureSecondsModule
-					else
-						Flag = true
-					end
-					if Flag and not t[CaptureObjectModule.SourceUniverseId] then
-						t[CaptureObjectModule.SourceUniverseId] = true
+					local CanCreateMomentFromCapture: boolean = canCreateMomentFromCapture(CaptureObjectModule)
+					if CanCreateMomentFromCapture and not T[CaptureObjectModule.SourceUniverseId] then
+						T[CaptureObjectModule.SourceUniverseId] = true
 						UseDispatchResult(CheckMomentsEligibilityModule(CaptureObjectModule.SourceUniverseId))
 					end
 				end
@@ -120,18 +115,26 @@ end)(function(Frame)
 		end, {
 			UseSelectorResult1,
 			UseSelectorResult2,
-			v1,
+			Enabled,
 			UseDispatchResult
 		})
 	end
 	local UseMemoResult = if FFlagCreateMomentsToastModule1 then ReactModule.useMemo(function()
 		-- upvalues: UseSelectorResult (copy), GetCaptureObjectModule (upval)
-		return if UseSelectorResult == nil then nil else GetCaptureObjectModule(UseSelectorResult)
+		if UseSelectorResult == nil then
+			return nil
+		else
+			return GetCaptureObjectModule(UseSelectorResult)
+		end
 	end, { UseSelectorResult }) else nil
 	local SourceUniverseId = if UseMemoResult then UseMemoResult.SourceUniverseId else nil
 	local UseSelectorResult3 = if FFlagCreateMomentsToastModule1 then UseSelectorFunction(function(p1)
 		-- upvalues: SourceUniverseId (copy), IsEligibleForMomentsModule (upval), ConstantsModule (upval)
-		return SourceUniverseId ~= nil and IsEligibleForMomentsModule(p1[ConstantsModule.RoduxKey].MomentsEligibility, SourceUniverseId)
+		if SourceUniverseId == nil then
+			return false
+		else
+			return IsEligibleForMomentsModule(p1[ConstantsModule.RoduxKey].MomentsEligibility, SourceUniverseId)
+		end
 	end) else false
 	local UseMemoResult1 = if UseSelectorResult3 then UseMemoResult else nil
 	local UseResult = ReactModule.useCallback(function(): boolean
@@ -150,8 +153,6 @@ end)(function(Frame)
 		
 		if if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then UseSelectorResult.CaptureType == Enum.CaptureType.Video else UseSelectorResult.type == CaptureTypeModule.Video then
 			UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesCarouselVideoSaveToExternalStorageActivated)
-			
-			return
 		else
 			UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesCarouselSaveToExternalStorageActivated)
 		end
@@ -189,8 +190,6 @@ end)(function(Frame)
 			UseDispatchResult(StartMomentsCreationFlowModule(UseMemoResult1, Guid, CapturesCarousel))
 			UseAnalyticsModuleResult.fireEvent(EventNamesModule.XExpMomentCreationStarted, { creationSessionId = Guid, source = CapturesCarousel })
 			UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesCarouselCreateMomentActivated)
-			
-			return
 		end
 	end, {
 		UseMemoResult1,
@@ -212,8 +211,6 @@ end)(function(Frame)
 		if GetIsDeleteWarningModalOptedOutModule() then
 			assert(Frame.deleteItem ~= nil, "props.deleteItem should not be nil")
 			Frame.deleteItem()
-			
-			return
 		else
 			UseDispatchResult(DeleteWarningModalOpenedModule())
 		end
@@ -225,8 +222,8 @@ end)(function(Frame)
 		UseResult1
 	})
 	local CreateElementFunction = ReactModule.createElement
-	local v2 = "Frame"
-	local config = {
+	local Str = "Frame"
+	local Properties = {
 		BorderSizePixel = 0,
 		AutomaticSize = Enum.AutomaticSize.None,
 		BackgroundColor3 = UseStyleResult.Theme.BackgroundContrast.Color,
@@ -235,7 +232,7 @@ end)(function(Frame)
 		Size = UDim2.new(1, 0, 0, Frame.height),
 		ZIndex = Frame.ZIndex
 	}
-	local config1 = {
+	local Data = {
 		UICorner = ReactModule.createElement("UICorner", { CornerRadius = _UDim1 }),
 		UIPadding = ReactModule.createElement("UIPadding", {
 			PaddingLeft = UDim.new(0, 12),
@@ -249,34 +246,31 @@ end)(function(Frame)
 			VerticalAlignment = Enum.VerticalAlignment.Center
 		})
 	}
+	local Flag = false
 	local Element = nil
-	repeat
-		if FFlagCapturesCarouselMomentsButtonModule and UseResult4 and UseMemoResult1 then
-			local Flag = nil
-			if UseMemoResult1 == nil then
-				Flag = false
-			elseif UseMemoResult1.CaptureType == Enum.CaptureType.Video then
-				local TimeLength = UseMemoResult1.TimeLength
-				Flag = type(TimeLength) == "number" and TimeLength >= FIntMomentsInExperienceMinCaptureSecondsModule
-			else
-				Flag = true
-			end
-			if Flag then
-				Element = ReactModule.createElement(IconButton, {
-					layoutOrder = 0,
-					showBackground = false,
-					backgroundColor = UseStyleResult.Theme.BackgroundUIContrast,
-					icon = Images["icons/brands/moments"],
-					onActivated = UseResult4,
-					size = _UDim2
-				})
-				break
-			end
+	
+	if FFlagCapturesCarouselMomentsButtonModule and UseResult4 and UseMemoResult1 then
+		local CanCreateMomentFromCapture: boolean = canCreateMomentFromCapture(UseMemoResult1)
+		if CanCreateMomentFromCapture then
+			Element = ReactModule.createElement(IconButton, {
+				layoutOrder = 0,
+				showBackground = false,
+				backgroundColor = UseStyleResult.Theme.BackgroundUIContrast,
+				icon = Images["icons/brands/moments"],
+				onActivated = UseResult4,
+				size = _UDim2
+			})
+		else
+			Flag = true
 		end
+	else
+		Flag = true
+	end
+	if Flag then
 		Element = nil
-	until true
-	config1.CreateMomentButton = Element
-	config1.SaveButton = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then ReactModule.createElement(IconButton, {
+	end
+	Data.CreateMomentButton = Element
+	Data.SaveButton = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then ReactModule.createElement(IconButton, {
 		layoutOrder = 1,
 		showBackground = false,
 		backgroundColor = UseStyleResult.Theme.BackgroundUIContrast,
@@ -291,7 +285,7 @@ end)(function(Frame)
 		onActivated = UseResult2,
 		size = _UDim2
 	})
-	config1.ShareButton = Frame.enableShareCaptureCTA and ReactModule.createElement(IconButton, {
+	Data.ShareButton = Frame.enableShareCaptureCTA and ReactModule.createElement(IconButton, {
 		layoutOrder = 2,
 		showBackground = false,
 		backgroundColor = UseStyleResult.Theme.BackgroundUIContrast,
@@ -299,7 +293,7 @@ end)(function(Frame)
 		onActivated = UseResult3,
 		size = _UDim2
 	})
-	config1.DeleteButton = ReactModule.createElement(IconButton, {
+	Data.DeleteButton = ReactModule.createElement(IconButton, {
 		layoutOrder = 4,
 		showBackground = false,
 		icon = Images["icons/actions/edit/delete"],
@@ -307,5 +301,5 @@ end)(function(Frame)
 		size = _UDim2
 	})
 	
-	return CreateElementFunction(v2, config, config1)
+	return CreateElementFunction(Str, Properties, Data)
 end))

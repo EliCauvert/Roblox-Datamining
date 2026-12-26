@@ -1,14 +1,17 @@
-﻿local AppPage = require(script:FindFirstAncestor("SplitPane").Parent.RobloxAppEnums).AppPage
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
 
-local function _(p1)
-	local ExtraProps = if p1 == nil then nil else p1.extraProps
+local AppPage = require(script:FindFirstAncestor("SplitPane").Parent.RobloxAppEnums).AppPage
+
+local function getProfileType(Params) --[[ Line: 17 | Recovered 2 calls inlined by the compiler ]]
+	local ExtraProps = if Params == nil then nil else Params.extraProps
 	local ProfileType = if ExtraProps == nil then nil else ExtraProps.profileType
 	
 	return if ProfileType == nil then "User" else ProfileType
 end
 
 return function(p1, ProfilePlatform, p2): boolean
-	-- upvalues: AppPage (copy)
+	-- upvalues: AppPage (copy), getProfileType (copy)
 	if p1.routeName ~= ProfilePlatform then
 		return false
 	end
@@ -18,12 +21,7 @@ return function(p1, ProfilePlatform, p2): boolean
 		return false
 	end
 	if ProfilePlatform == AppPage.ProfilePlatform then
-		local ExtraProps = if p2 == nil then nil else p2.extraProps
-		local ProfileType = if ExtraProps == nil then nil else ExtraProps.profileType
-		local ExtraProps1 = if Params == nil then nil else Params.extraProps
-		local ProfileType1 = if ExtraProps1 == nil then nil else ExtraProps1.profileType
-		
-		if (if ProfileType == nil then "User" else ProfileType) ~= (if ProfileType1 == nil then "User" else ProfileType1) then
+		if getProfileType(p2) ~= getProfileType(Params) then
 			return false
 		end
 	end

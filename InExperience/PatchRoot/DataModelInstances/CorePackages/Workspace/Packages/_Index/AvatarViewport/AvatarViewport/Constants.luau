@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+return {
 	SliderMax = 20,
 	YRotMaxDeg = 60,
 	ZoomMinScale = 0.5,
@@ -8,7 +11,7 @@
 	GamepadThumbstickDeadzone = 0.2,
 	GamepadZoomAxisThreshold = 0.5,
 	GamepadOrbitActionName = "AvatarViewportGamepadOrbit",
-	DefaultLightDirection = vector.create(-0.5, 0.20000000298023224, 0.20000000298023224),
+	DefaultLightDirection = Vector3.new(-0.5, 0.20000000298023224, 0.20000000298023224),
 	DefaultOrbitBaseDistance = 2.8,
 	DefaultOrbitFieldOfViewDeg = 70,
 	DefaultFocusPartName = "Head",

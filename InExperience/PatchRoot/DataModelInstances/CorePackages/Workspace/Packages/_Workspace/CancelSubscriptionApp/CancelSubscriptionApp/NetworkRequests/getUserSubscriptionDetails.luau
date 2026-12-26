@@ -1,4 +1,7 @@
-﻿local PromiseModule = require(script:FindFirstAncestor("CancelSubscriptionApp").Parent.Promise)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local PromiseModule = require(script:FindFirstAncestor("CancelSubscriptionApp").Parent.Promise)
 local MarketplaceService = game:GetService("MarketplaceService")
 
 return function(_, SubscriptionId)
@@ -12,8 +15,6 @@ return function(_, SubscriptionId)
 		
 		if Success then
 			Callback(Result)
-			
-			return
 		else
 			Callback1(Result)
 		end

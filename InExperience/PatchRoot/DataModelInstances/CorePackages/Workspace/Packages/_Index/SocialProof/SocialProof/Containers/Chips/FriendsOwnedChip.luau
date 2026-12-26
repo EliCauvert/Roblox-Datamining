@@ -1,4 +1,7 @@
-﻿local SocialProof = script:FindFirstAncestor("SocialProof")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local SocialProof = script:FindFirstAncestor("SocialProof")
 local Parent = SocialProof.Parent
 local FoundationModule = require(Parent.Foundation)
 local Chip = FoundationModule.Chip
@@ -31,7 +34,7 @@ return ReactModule.forwardRef(function(Gui, Ref)
 	local TotalConnections = UseEntityConnectionsPaginationModuleResult.totalConnections or 0
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: AppPage (upval), ItemId (copy), ItemType (copy), FromProfile (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
-		local config = {
+		local Data = {
 			name = AppPage.FriendsOwnedUserList,
 			extraProps = {
 				entityId = ItemId,
@@ -41,11 +44,9 @@ return ReactModule.forwardRef(function(Gui, Ref)
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-			
-			return
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			UseDispatchResult(NavigateDownFunction(config))
+			UseDispatchResult(NavigateDownFunction(Data))
 		end
 	end, { UseDispatchResult, ItemId, ItemType, FromProfile })
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -65,22 +66,26 @@ return ReactModule.forwardRef(function(Gui, Ref)
 			end
 		end, { TotalConnections, Gui.chipIsRenderedCallback })
 	end
-	return if TotalConnections == 0 then nil else ReactModule.createElement(Chip, {
-		LayoutOrder = Gui.layoutOrder or 0,
-		text = SingleConnectionOwns,
-		onActivated = UseResult,
-		leading = {
-			type = "AvatarGroup",
-			props = {
-				max = 2,
-				avatars = Avatars,
-				type = AvatarGroupType.Stacked
-			}
-		},
-		ref = Ref,
-		NextSelectionUp = Gui.NextSelectionUp,
-		NextSelectionDown = Gui.NextSelectionDown,
-		NextSelectionRight = Gui.NextSelectionRight,
-		NextSelectionLeft = Gui.NextSelectionLeft
-	})
+	if TotalConnections == 0 then
+		return nil
+	else
+		return ReactModule.createElement(Chip, {
+			LayoutOrder = Gui.layoutOrder or 0,
+			text = SingleConnectionOwns,
+			onActivated = UseResult,
+			leading = {
+				type = "AvatarGroup",
+				props = {
+					max = 2,
+					avatars = Avatars,
+					type = AvatarGroupType.Stacked
+				}
+			},
+			ref = Ref,
+			NextSelectionUp = Gui.NextSelectionUp,
+			NextSelectionDown = Gui.NextSelectionDown,
+			NextSelectionRight = Gui.NextSelectionRight,
+			NextSelectionLeft = Gui.NextSelectionLeft
+		})
+	end
 end)

@@ -1,4 +1,7 @@
-﻿game:DefineFastString("PCGDKFilteredNotificationTypes", "ExperienceInvitation,SquadExperienceInvitation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+game:DefineFastString("PCGDKFilteredNotificationTypes", "ExperienceInvitation,SquadExperienceInvitation")
 
 return function()
 	local PCGDKFilteredNotificationTypesFastString: string = game:GetFastString("PCGDKFilteredNotificationTypes")
@@ -6,14 +9,14 @@ return function()
 	if PCGDKFilteredNotificationTypesFastString == "" then
 		return {}
 	end
-	local t = {}
+	local T = {}
 	
-	for _, value in ipairs((string.split(PCGDKFilteredNotificationTypesFastString, ","))) do
-		local SS = value:match("^%s*(.-)%s*$")
+	for _, Value in ipairs((string.split(PCGDKFilteredNotificationTypesFastString, ","))) do
+		local SS = Value:match("^%s*(.-)%s*$")
 		
 		if SS ~= "" then
-			t[SS] = true
+			T[SS] = true
 		end
 	end
-	return t
+	return T
 end

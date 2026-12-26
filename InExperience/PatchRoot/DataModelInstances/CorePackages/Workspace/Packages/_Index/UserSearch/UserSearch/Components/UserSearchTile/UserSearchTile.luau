@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.9ms ]]
+
+local HttpService = game:GetService("HttpService")
 local UserSearch = script:FindFirstAncestor("UserSearch")
 local Parent = UserSearch.Parent
 local ReactModule = require(Parent.React)
@@ -24,6 +27,7 @@ local ProfileInsightsStore = require(Parent.DataHydration.ProfileInsights).Profi
 local EventNamesModule = require(UserSearch.Analytics.EventNames)
 local _ = require(UserSearch.Common.LocalTypes)
 local RoundCTAButtonModule = require(UserSearch.Components.RoundCTAButton)
+local ConstantsModule = require(UserSearch.Common.Constants)
 local _ = require(Parent.GraphQLServer)
 local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
 local GetFFlagLuaAppEnableOpenTypeSupportFunction = require(Parent.SharedFlags).GetFFlagLuaAppEnableOpenTypeSupport
@@ -38,17 +42,21 @@ local FFlagUserSearchUsePreviousUsernameMatch = require(Parent.SharedFlags).FFla
 local FFlagUserSearchClassmatesInsight = require(Parent.SharedFlags).FFlagUserSearchClassmatesInsight
 local FFlagSocialPlayIarcRatingLogo = require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo
 local UseSearchTileJoinCardModule = if FFlagSocialPlayIarcRatingLogo then require(script.Parent.useSearchTileJoinCard) else nil
-local RODUXKEY = require(UserSearch.Common.Constants).RODUX_KEY
+local RoduxKey = ConstantsModule.RODUX_KEY
 local PresenceHelpersModule = require(UserSearch.Utils.PresenceHelpers)
 local UserTileEventHandlers = require(Parent.UserTile).UserTileEventHandlers
 
 local function _(p1, p2)
 	-- upvalues: GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), FFlagUserSearchUseProfileFrameThumbnailModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy)
-	return if p2 then GetStandardSizeAvatarHeadShotRbxthumbFunction(tostring(p1), FFlagUserSearchUseProfileFrameThumbnailModule) else GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(p1), Constants.RbxthumbTypes.Avatar, 720)
+	if p2 then
+		return GetStandardSizeAvatarHeadShotRbxthumbFunction(tostring(p1), FFlagUserSearchUseProfileFrameThumbnailModule)
+	else
+		return GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(p1), Constants.RbxthumbTypes.Avatar, 720)
+	end
 end
 
 return function(p1)
-	-- upvalues: FFlagUserSearchAddFocusActionsSupport (copy), ReactModule (copy), UseStyleFunction (copy), FFlagSduiUserSearchTile (copy), FFlagPlayerSearchEnableOnlineFrequentsForAll (copy), ProfileInsightsStore (copy), FFlagUserSearchClassmatesInsight (copy), SignalsReactModule (copy), UseUserExperimentFunction (copy), AppUserLayers (copy), UseLastInputModeFunction (copy), FFlagUserSearchPresenceStoreMigrationModule (copy), UseGetPresenceByUserIdFunction (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), RODUXKEY (copy), UseContextualInfoModule (copy), FFlagUserSearchUsePreviousUsernameMatch (copy), ResponsiveModule (copy), CryoModule (copy), FFlagLuaAppSearchPeopleUnifiedSchemaFields (copy), HttpService (copy), EventNamesModule (copy), FFlagSocialPlayIarcRatingLogo (copy), UseSearchTileJoinCardModule (copy), UseSearchTileButtonsModule (copy), UseProfileNamesModule (copy), PresenceHelpersModule (copy), PlayerTile (copy), FFlagBlendedSerpUserPresenceInLineEnabled (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), FFlagUserSearchUseProfileFrameThumbnailModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), UserTileEventHandlers (copy), RoundCTAButtonModule (copy)
+	-- upvalues: FFlagUserSearchAddFocusActionsSupport (copy), ReactModule (copy), UseStyleFunction (copy), FFlagSduiUserSearchTile (copy), FFlagPlayerSearchEnableOnlineFrequentsForAll (copy), ProfileInsightsStore (copy), FFlagUserSearchClassmatesInsight (copy), SignalsReactModule (copy), UseUserExperimentFunction (copy), AppUserLayers (copy), UseLastInputModeFunction (copy), FFlagUserSearchPresenceStoreMigrationModule (copy), UseGetPresenceByUserIdFunction (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), RoduxKey (copy), UseContextualInfoModule (copy), FFlagUserSearchUsePreviousUsernameMatch (copy), ResponsiveModule (copy), CryoModule (copy), FFlagLuaAppSearchPeopleUnifiedSchemaFields (copy), HttpService (copy), EventNamesModule (copy), FFlagSocialPlayIarcRatingLogo (copy), UseSearchTileJoinCardModule (copy), UseSearchTileButtonsModule (copy), UseProfileNamesModule (copy), PresenceHelpersModule (copy), PlayerTile (copy), FFlagBlendedSerpUserPresenceInLineEnabled (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), FFlagUserSearchUseProfileFrameThumbnailModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), UserTileEventHandlers (copy), RoundCTAButtonModule (copy)
 	local UseRefResult = if FFlagUserSearchAddFocusActionsSupport then ReactModule.useRef(nil) else nil
 	local UseRefResult2 = nil
 	local UseRefResult1 = ReactModule.useRef(false)
@@ -59,6 +67,15 @@ return function(p1)
 	end, {})
 	local User = p1.user
 	local UseStyleResult = UseStyleFunction()
+	local UseSignalStateResult = if FFlagSduiUserSearchTile then SignalsReactModule.useSignalState(ReactModule.useMemo(function()
+		-- upvalues: FFlagPlayerSearchEnableOnlineFrequentsForAll (upval), ProfileInsightsStore (upval), User (copy), FFlagUserSearchClassmatesInsight (upval)
+		local ProfileInfoBoost = if FFlagPlayerSearchEnableOnlineFrequentsForAll then "profile_info_boost" else nil
+		
+		return ProfileInsightsStore.get().GetProfileInsight(User.id, {
+			rankingStrategy = ProfileInfoBoost,
+			count = if FFlagUserSearchClassmatesInsight and ProfileInfoBoost then 3 else nil
+		})
+	end, { User.id }).data) else p1.profileInsight
 	local NoShouldUseCompactTiles: boolean = p1.enablePresenceIndicator and not p1.shouldUseCompactTiles
 	local Size250 = UseStyleResult.Tokens.Size.Size_250
 	local UseUserExperimentResult = UseUserExperimentFunction({ AppUserLayers.OmniSearchResultsPageUXExposureLayer }, function(p2): boolean
@@ -67,29 +84,21 @@ return function(p1)
 	end, false)
 	local UseLastInputModeResult = UseLastInputModeFunction()
 	local UseGetPresenceByUserIdResult = if FFlagUserSearchPresenceStoreMigrationModule then UseGetPresenceByUserIdFunction((tostring(User.id))) else UseSelectorFunction(function(p2)
-		-- upvalues: GetDeepValueFunction (upval), RODUXKEY (upval), User (copy)
-		return GetDeepValueFunction(p2, string.format("%s.Presence.byUserId.%s", RODUXKEY, User.id)) or {}
+		-- upvalues: GetDeepValueFunction (upval), RoduxKey (upval), User (copy)
+		return GetDeepValueFunction(p2, string.format("%s.Presence.byUserId.%s", RoduxKey, User.id)) or {}
 	end)
 	local UseContextualInfoModuleResult, UseContextualInfoModuleResult2 = UseContextualInfoModule({
 		userId = User.id,
 		previousUsernames = if FFlagUserSearchUsePreviousUsernameMatch then nil else User.previousUsernames,
 		isPreviousUsernameMatch = if FFlagUserSearchUsePreviousUsernameMatch then User.isPreviousUsernameMatch else nil,
 		searchKeyword = p1.searchParameters.searchKeyword,
-		profileInsight = if FFlagSduiUserSearchTile then SignalsReactModule.useSignalState(ReactModule.useMemo(function()
-			-- upvalues: FFlagPlayerSearchEnableOnlineFrequentsForAll (upval), ProfileInsightsStore (upval), User (copy), FFlagUserSearchClassmatesInsight (upval)
-			local ProfileInfoBoost = if FFlagPlayerSearchEnableOnlineFrequentsForAll then "profile_info_boost" else nil
-			
-			return ProfileInsightsStore.get().GetProfileInsight(User.id, {
-				rankingStrategy = ProfileInfoBoost,
-				count = if FFlagUserSearchClassmatesInsight and ProfileInfoBoost then 3 else nil
-			})
-		end, { User.id }).data) else p1.profileInsight,
+		profileInsight = UseSignalStateResult,
 		shouldUseCompactTiles = p1.shouldUseCompactTiles,
 		userPresence = UseGetPresenceByUserIdResult
 	})
 	local IsUsePreferredInputResultMatch = if FFlagUserSearchAddFocusActionsSupport then ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Directional else nil
 	
-	local function v50(PlayerTileClick, p2)
+	local function v52(PlayerTileClick, p2)
 		-- upvalues: p1 (copy), CryoModule (upval), User (copy), UseContextualInfoModuleResult2 (copy), FFlagLuaAppSearchPeopleUnifiedSchemaFields (upval), HttpService (upval)
 		if p1.fireAnalyticsEvent then
 			p1.fireAnalyticsEvent(PlayerTileClick, CryoModule.Dictionary.join({
@@ -106,11 +115,9 @@ return function(p1)
 	end
 	
 	local function OnActivated()
-		-- upvalues: UseRefResult2 (ref), p1 (copy), User (copy), UseContextualInfoModuleResult2 (copy), UseContextualInfoModuleResult (copy), v50 (copy), EventNamesModule (upval)
+		-- upvalues: UseRefResult2 (ref), p1 (copy), User (copy), UseContextualInfoModuleResult2 (copy), UseContextualInfoModuleResult (copy), v52 (copy), EventNamesModule (upval)
 		if UseRefResult2.current then
 			UseRefResult2.current = false
-			
-			return
 		else
 			p1.luaAppNavigation.navigateToUserInfo({
 				userId = User.id,
@@ -119,7 +126,7 @@ return function(p1)
 				contextualInfoType = UseContextualInfoModuleResult2,
 				contextualInfoDisplay = UseContextualInfoModuleResult
 			})
-			v50(EventNamesModule.PlayerTileClick)
+			v52(EventNamesModule.PlayerTileClick)
 		end
 	end
 	
@@ -137,8 +144,8 @@ return function(p1)
 		subpage = p1.subpage,
 		shouldAddFocusEventName = if FFlagUserSearchAddFocusActionsSupport then IsUsePreferredInputResultMatch else nil,
 		onPlayActivated = if UseSearchTileJoinCardModuleResult then UseSearchTileJoinCardModuleResult.onPlayActivated else nil
-	}, v50)
-	local Config = UseContextualInfoModuleResult and {
+	}, v52)
+	local Data = UseContextualInfoModuleResult and {
 		text = UseContextualInfoModuleResult.text,
 		fontStyle = UseStyleResult.Font.CaptionBody,
 		icon = if p1.shouldUseCompactTiles then nil else UseContextualInfoModuleResult.icon,
@@ -147,7 +154,7 @@ return function(p1)
 	} or nil
 	local UseProfileNamesModuleResult = UseProfileNamesModule({ userId = User.id })
 	
-	local function v56(UserPresence, p2)
+	local function getCombinedName(UserPresence, p2)
 		-- upvalues: PresenceHelpersModule (upval), UseStyleResult (copy)
 		if not p2 or not p2.combinedName then
 			return ""
@@ -176,12 +183,12 @@ return function(p1)
 				ref = if UseSearchTileJoinCardModuleResult then UseSearchTileJoinCardModuleResult.anchorRef else nil,
 				buttonRef = if FFlagUserSearchAddFocusActionsSupport then UseRefResult else nil,
 				tileSize = p1.size,
-				title = if NoShouldUseCompactTiles or UseUserExperimentResult or FFlagBlendedSerpUserPresenceInLineEnabled then v56(UseGetPresenceByUserIdResult, UseProfileNamesModuleResult) else UseProfileNamesModuleResult and UseProfileNamesModuleResult.combinedName,
+				title = if NoShouldUseCompactTiles or UseUserExperimentResult or FFlagBlendedSerpUserPresenceInLineEnabled then getCombinedName(UseGetPresenceByUserIdResult, UseProfileNamesModuleResult) else UseProfileNamesModuleResult and UseProfileNamesModuleResult.combinedName,
 				subtitle = UseProfileNamesModuleResult and UseProfileNamesModuleResult.username,
 				thumbnail = if p1.shouldUseCompactTiles then GetStandardSizeAvatarHeadShotRbxthumbFunction(tostring(Id), FFlagUserSearchUseProfileFrameThumbnailModule) else GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(Id), Constants.RbxthumbTypes.Avatar, 720),
 				onActivated = OnActivated,
 				buttons = if FFlagUserSearchAddFocusActionsSupport then if IsUsePreferredInputResultMatch or p1.shouldUseCompactTiles then nil else UseSearchTileButtonsModuleResult elseif p1.shouldUseCompactTiles or UseLastInputModeResult == "Focus" then nil else UseSearchTileButtonsModuleResult,
-				relevancyInfo = Config,
+				relevancyInfo = Data,
 				horizontalAlignment = if p1.shouldUseCompactTiles then Enum.HorizontalAlignment.Center else nil,
 				isCircular = p1.shouldUseCompactTiles,
 				thumbnailFrameSize = if p1.shouldUseCompactTiles then UDim2.new(1, -Size250, 1, -Size250) else nil,

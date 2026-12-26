@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -21,12 +24,12 @@ return function(p1)
 	local GoalId = p1.goalId
 	local UniverseId = p1.universeId
 	
-	local function _(p2)
+	local function getEligibleHandler(Primary) --[[ Line: 41 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: p1 (copy)
-		if p2 == nil or p1.actionHandlers == nil then
+		if Primary == nil or p1.actionHandlers == nil then
 			return nil
 		else
-			local ActionHandler = p1.actionHandlers[p2.id]
+			local ActionHandler = p1.actionHandlers[Primary.id]
 			
 			return if ActionHandler == nil or not ActionHandler.isEligible then nil else ActionHandler
 		end
@@ -40,26 +43,12 @@ return function(p1)
 	if Actions ~= nil then
 		Primary = Actions.primary
 		local Primary1 = Actions.primary
-		local v3 = nil
-		
-		if Primary1 == nil or p1.actionHandlers == nil then
-			v3 = nil
-		else
-			local ActionHandler = p1.actionHandlers[Primary1.id]
-			v3 = if ActionHandler == nil or not ActionHandler.isEligible then nil else ActionHandler
-		end
-		v1 = v3
+		local Eligible = getEligibleHandler(Primary1)
+		v1 = Eligible
 		Secondary = Actions.secondary
 		local Secondary1 = Actions.secondary
-		local v4 = nil
-		
-		if Secondary1 == nil or p1.actionHandlers == nil then
-			v4 = nil
-		else
-			local ActionHandler = p1.actionHandlers[Secondary1.id]
-			v4 = if ActionHandler == nil or not ActionHandler.isEligible then nil else ActionHandler
-		end
-		v2 = v4
+		local Eligible1 = getEligibleHandler(Secondary1)
+		v2 = Eligible1
 		
 		if v1 == nil then
 			Primary = Secondary
@@ -68,24 +57,24 @@ return function(p1)
 			v2 = nil
 		end
 	end
-	local config = { message = Locked.messageKey }
+	local Data = { message = Locked.messageKey }
 	local Id = nil
 	local Id1 = nil
 	
 	if Primary ~= nil and v1 ~= nil then
-		config.primary = Primary.textKey
+		Data.primary = Primary.textKey
 		Id = Primary.id
 	end
 	if Secondary ~= nil and v2 ~= nil then
-		config.secondary = Secondary.textKey
+		Data.secondary = Secondary.textKey
 		Id1 = Secondary.id
 	end
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Data)
 	local UseGoalLockedTelemetryModuleResult = UseGoalLockedTelemetryModule(UniverseId, GoalId, Id, Id1)
-	local t = {}
+	local T = {}
 	
 	if Primary ~= nil and v1 ~= nil then
-		t.Primary = ReactModule.createElement(Button, {
+		T.Primary = ReactModule.createElement(Button, {
 			LayoutOrder = 1,
 			text = UseLocalizationResult.primary,
 			size = InputSize.Small,
@@ -101,7 +90,7 @@ return function(p1)
 		})
 		
 		if Secondary ~= nil and v2 ~= nil then
-			t.Secondary = ReactModule.createElement(Button, {
+			T.Secondary = ReactModule.createElement(Button, {
 				LayoutOrder = 2,
 				text = UseLocalizationResult.secondary,
 				size = InputSize.Small,
@@ -132,6 +121,6 @@ return function(p1)
 			LayoutOrder = 2,
 			tag = "row gap-small size-full-0 auto-y",
 			testId = `{TestId}.Actions`
-		}, t)
+		}, T)
 	})
 end

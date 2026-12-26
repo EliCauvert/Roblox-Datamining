@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local _ = require(BuildExperience.Chat.chatTypes)
 local UseStepRowsFunction = require(script.Parent.useStepRows).useStepRows
@@ -40,20 +43,20 @@ return function(p1)
 	local StartIndex = p1.startIndex or 0
 	local Rows = {}
 	
-	for i1, value in UseStepRowsResult do
-		local Text: string = `{Key}:{value.key}`
+	for i, Value in UseStepRowsResult do
+		local Text: string = `{Key}:{Value.key}`
 		local OpenRow = if OpenRows == nil then nil else OpenRows[Text]
 		local IsTextMatch = if OpenRow == nil then Text == AutoOpenRowId else OpenRow
 		table.insert(Rows, {
-			key = value.key,
-			index = StartIndex + i1,
-			title = value.title,
-			body = value.body,
-			markdown = value.markdown,
-			answers = value.answers,
-			isRunning = value.isRunning == true or Text == LoadingRowId,
-			isFailed = value.isFailed == true,
-			isLast = p1.isLastList and i1 == CountUseStepRowsResult,
+			key = Value.key,
+			index = StartIndex + i,
+			title = Value.title,
+			body = Value.body,
+			markdown = Value.markdown,
+			answers = Value.answers,
+			isRunning = Value.isRunning == true or Text == LoadingRowId,
+			isFailed = Value.isFailed == true,
+			isLast = p1.isLastList and i == CountUseStepRowsResult,
 			isExpanded = IsTextMatch,
 			onToggle = function()
 				-- upvalues: OnToggleRowFunction (copy), Text (copy), IsTextMatch (copy)

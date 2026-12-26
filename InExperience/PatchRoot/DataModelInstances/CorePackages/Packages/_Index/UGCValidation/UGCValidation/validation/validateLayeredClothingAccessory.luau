@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local AnalyticsModule = require(Parent.Analytics)
 local ConstantsModule = require(Parent.Constants)
@@ -36,7 +39,7 @@ return function(p1)
 			string.format("Asset type '%s' is not a layered clothing category. It can only be used with rigid accessories.", AssetTypeEnum.Name)
 		}
 	end
-	local ASSETTYPE = ConstantsModule.ASSET_TYPE_INFO[AssetTypeEnum]
+	local AssetType = ConstantsModule.ASSET_TYPE_INFO[AssetTypeEnum]
 	local ValidateSingleInstanceModuleResult, ValidateSingleInstanceModuleResult2 = ValidateSingleInstanceModule(Instances, p1)
 	
 	if not ValidateSingleInstanceModuleResult then
@@ -44,7 +47,7 @@ return function(p1)
 	end
 	local InstancesEntry = Instances[1]
 	local IsAssetTypeEnumMatch: boolean = if GetFFlagUGCValidateEyebrowEyelashThumbnailSchemaModule() then AssetTypeEnum == Enum.AssetType.EyebrowAccessory or AssetTypeEnum == Enum.AssetType.EyelashAccessory else false
-	local ValidateInstanceTreeModuleResult, ValidateInstanceTreeModuleResult2 = ValidateInstanceTreeModule(if IsAssetTypeEnumMatch then CreateEyebrowEyelashSchemaModule(ASSETTYPE.attachmentNames) else CreateLayeredClothingSchemaModule(ASSETTYPE.attachmentNames), InstancesEntry, p1)
+	local ValidateInstanceTreeModuleResult, ValidateInstanceTreeModuleResult2 = ValidateInstanceTreeModule(if IsAssetTypeEnumMatch then CreateEyebrowEyelashSchemaModule(AssetType.attachmentNames) else CreateLayeredClothingSchemaModule(AssetType.attachmentNames), InstancesEntry, p1)
 	
 	if not ValidateInstanceTreeModuleResult then
 		return false, ValidateInstanceTreeModuleResult2
@@ -64,19 +67,19 @@ return function(p1)
 	local Flag = true
 	local List = {}
 	local Handle = InstancesEntry:FindFirstChild("Handle")
-	local config = {
+	local Data = {
 		fieldName = "MeshId",
 		fullName = Handle:GetFullName(),
 		contentId = Handle.MeshId,
 		context = InstancesEntry.Name
 	}
 	
-	if config.contentId == nil or config.contentId == "" then
+	if Data.contentId == nil or Data.contentId == "" then
 	end
 	local MeshId, MeshId2 = GetEditableMeshFromContextModule(Handle, "MeshId", p1)
 	
 	if not MeshId then
-		if config.contentId then
+		if Data.contentId then
 			AnalyticsModule.reportFailure(AnalyticsModule.ErrorType.validateLayeredClothingAccessory_FailedToLoadMesh, nil, p1)
 			
 			return false, {
@@ -89,10 +92,10 @@ return function(p1)
 			string.format("Missing meshId on layered clothing accessory '%s'. Make sure you are using a valid meshId and try again.\n", InstancesEntry.Name)
 		})
 	end
-	config.editableMesh = MeshId2
-	local v1 = true
+	Data.editableMesh = MeshId2
+	local Enabled = true
 	local TextureID = Handle.TextureID
-	local config1 = {
+	local Data1 = {
 		fieldName = "TextureID",
 		fullName = Handle:GetFullName(),
 		contentId = TextureID
@@ -106,11 +109,11 @@ return function(p1)
 				string.format("Failed to load texture for layered clothing accessory '%s'. Make sure texture exists and try again.", InstancesEntry.Name)
 			}
 		end
-		config1.editableImage = TextureID2
+		Data1.editableImage = TextureID2
 	end
 	local PcallDeferredModuleResult, PcallDeferredModuleResult2 = PcallDeferredModule(function()
-		-- upvalues: GetMeshSizeModule (upval), config (copy)
-		return GetMeshSizeModule(config)
+		-- upvalues: GetMeshSizeModule (upval), Data (copy)
+		return GetMeshSizeModule(Data)
 	end, p1)
 	
 	if not PcallDeferredModuleResult then
@@ -120,7 +123,7 @@ return function(p1)
 			string.format("Failed to load mesh for layered clothing accessory '%s'. Make sure mesh exists and try again.", InstancesEntry.Name)
 		}
 	end
-	if not (GetExpectedPartSizeModule(Handle, p1) / PcallDeferredModuleResult2):FuzzyEq(vector.create(1, 1, 1), GetFIntUGCValidationLCHandleScaleOffsetMaximumModule() / 1000) then
+	if not (GetExpectedPartSizeModule(Handle, p1) / PcallDeferredModuleResult2):FuzzyEq(Vector3.new(1, 1, 1), GetFIntUGCValidationLCHandleScaleOffsetMaximumModule() / 1000) then
 		AnalyticsModule.reportFailure(AnalyticsModule.ErrorType.validateLayeredClothingAccessory_HandleIsScaled, nil, p1)
 		table.insert(List, string.format("%s has been scaled, but mesh parts with wrap layers do not support scaling. You need to change the Size property to match the MeshSize property.", Handle.Name))
 		Flag = false
@@ -136,7 +139,7 @@ return function(p1)
 		table.insert(List, string.format("Missing WrapLayer on layered clothing accessory %s. You need to create a child WrapLayer and try again.", InstancesEntry.Name))
 		Flag = false
 	end
-	if v1 then
+	if Enabled then
 		local ValidateSingleMeshPartResult, ValidateSingleMeshPartResult2 = ValidateMeshSizePropertyModule.validateSingleMeshPart(Handle, p1)
 		
 		if not ValidateSingleMeshPartResult then
@@ -144,11 +147,11 @@ return function(p1)
 			Flag = false
 		end
 	end
-	local ValidateLCCageQualityModuleResult, ValidateLCCageQualityModuleResult2 = ValidateLCCageQualityModule(InstancesEntry, config, p1)
+	local ValidateLCCageQualityModuleResult, ValidateLCCageQualityModuleResult2 = ValidateLCCageQualityModule(InstancesEntry, Data, p1)
 	
 	if not ValidateLCCageQualityModuleResult then
-		for _, value in ValidateLCCageQualityModuleResult2 do
-			table.insert(List, value)
+		for _, Value in ValidateLCCageQualityModuleResult2 do
+			table.insert(List, Value)
 		end
 		Flag = false
 	end

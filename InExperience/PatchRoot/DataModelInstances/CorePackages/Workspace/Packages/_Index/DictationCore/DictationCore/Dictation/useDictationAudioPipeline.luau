@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local Players = game:GetService("Players")
 local DictationCore = script:FindFirstAncestor("DictationCore")
 local Parent = DictationCore.Parent
@@ -16,14 +19,14 @@ local FFlagDictationStreamingAudioModule = require(DictationCore.Flags.FFlagDict
 local FFlagDictationMaxRecordingSecondsModule = require(DictationCore.Flags.FFlagDictationMaxRecordingSeconds)
 local SetDictationUsageTypeModule = require(script.Parent.setDictationUsageType)
 
-local function _(AudioSpeechToText, p1)
+local function connectTranscriptionFinished(AudioSpeechToText, Callback) --[[ Line: 75 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: EngineFeatureAudioSpeechToTextTranscriptionFinishedModule (copy)
 	if EngineFeatureAudioSpeechToTextTranscriptionFinishedModule then
 		local Success, Result = pcall(function()
-			-- upvalues: AudioSpeechToText (copy), p1 (copy)
-			return AudioSpeechToText.TranscriptionFinished:Connect(function(p2, _, p3)
-				-- upvalues: p1 (upval)
-				p1(p2, p3)
+			-- upvalues: AudioSpeechToText (copy), Callback (copy)
+			return AudioSpeechToText.TranscriptionFinished:Connect(function(p1, _, p2)
+				-- upvalues: Callback (upval)
+				Callback(p1, p2)
 			end)
 		end)
 		
@@ -33,79 +36,51 @@ local function _(AudioSpeechToText, p1)
 	end
 end
 
-local _ = function(p1)
-	if p1.current then
-		p1.current:Destroy()
-		p1.current = nil
-	end
-end
-
-local _ = function(p1)
-	if p1.current then
-		p1.current:Disconnect()
-		p1.current = nil
-	end
-end
-
-local function teardownInstances(UseMemoResult)
-	-- upvalues: FFlagDictationTranscriptionFinished (copy)
-	local TextConnection = UseMemoResult.textConnection
-	
-	if TextConnection.current then
-		TextConnection.current:Disconnect()
-		TextConnection.current = nil
-	end
-	local VadConnection = UseMemoResult.vadConnection
-	
-	if VadConnection.current then
-		VadConnection.current:Disconnect()
-		VadConnection.current = nil
-	end
-	if FFlagDictationTranscriptionFinished then
-		local StatusConnection = UseMemoResult.statusConnection
-		
-		if StatusConnection.current then
-			StatusConnection.current:Disconnect()
-			StatusConnection.current = nil
-		end
-	end
-	local Wire = UseMemoResult.wire
-	
-	if Wire.current then
-		Wire.current:Destroy()
-		Wire.current = nil
-	end
-	local AudioSTT = UseMemoResult.audioSTT
-	
-	if AudioSTT.current then
-		AudioSTT.current:Destroy()
-		AudioSTT.current = nil
-	end
-	local AudioDeviceInput = UseMemoResult.audioDeviceInput
-	
+local function destroyIfExists(AudioDeviceInput) --[[ Line: 93 | Recovered 4 calls inlined by the compiler ]]
 	if AudioDeviceInput.current then
 		AudioDeviceInput.current:Destroy()
 		AudioDeviceInput.current = nil
 	end
-	local Container = UseMemoResult.container
-	
-	if Container.current then
-		Container.current:Destroy()
-		Container.current = nil
+end
+
+local function disconnectIfExists(StatusConnection) --[[ Line: 100 | Recovered 5 calls inlined by the compiler ]]
+	if StatusConnection.current then
+		StatusConnection.current:Disconnect()
+		StatusConnection.current = nil
 	end
+end
+
+local function teardownInstances(UseMemoResult)
+	-- upvalues: FFlagDictationTranscriptionFinished (copy), destroyIfExists (copy), disconnectIfExists (copy)
+	local TextConnection = UseMemoResult.textConnection
+	disconnectIfExists(TextConnection)
+	local VadConnection = UseMemoResult.vadConnection
+	disconnectIfExists(VadConnection)
+	if FFlagDictationTranscriptionFinished then
+		local StatusConnection = UseMemoResult.statusConnection
+		disconnectIfExists(StatusConnection)
+	end
+	local Wire = UseMemoResult.wire
+	destroyIfExists(Wire)
+	local AudioSTT = UseMemoResult.audioSTT
+	destroyIfExists(AudioSTT)
+	local AudioDeviceInput = UseMemoResult.audioDeviceInput
+	destroyIfExists(AudioDeviceInput)
+	local Container = UseMemoResult.container
+	destroyIfExists(Container)
 end
 
 local function teardownPending(Current)
 	-- upvalues: teardownInstances (copy)
-	for i, value in Current do
-		pcall(task.cancel, value)
+	for i, Value in Current do
+		pcall(task.cancel, Value)
 		teardownInstances(i)
 		Current[i] = nil
 	end
 end
 
 return function()
-	-- upvalues: ReactModule (copy), FFlagDictationTranscriptionFinished (copy), teardownInstances (copy), teardownPending (copy), EngineFeatureAudioSpeechToTextTranscriptionFinishedModule (copy), Players (copy), CoreGui (copy), FFlagDictationAudioDeviceInputEnabled (copy), FFlagDictationStreamingAudioModule (copy), FFlagDictationSendUsageTypeModule (copy), SetDictationUsageTypeModule (copy), FFlagDictationExplicitFinishModule (copy), PrepareDictationInputModule (copy), FFlagDictationMaxRecordingSecondsModule (copy), DisableDictationVoiceDetectionModule (copy), FinishDictationInputModule (copy)
+	-- upvalues: ReactModule (copy), FFlagDictationTranscriptionFinished (copy), teardownInstances (copy), teardownPending (copy), EngineFeatureAudioSpeechToTextTranscriptionFinishedModule (copy), Players (copy), CoreGui (copy), FFlagDictationAudioDeviceInputEnabled (copy), FFlagDictationStreamingAudioModule (copy), FFlagDictationSendUsageTypeModule (copy), SetDictationUsageTypeModule (copy), FFlagDictationExplicitFinishModule (copy), PrepareDictationInputModule (copy), FFlagDictationMaxRecordingSecondsModule (copy), DisableDictationVoiceDetectionModule (copy), FinishDictationInputModule (copy), connectTranscriptionFinished (copy), disconnectIfExists (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseRefResult = ReactModule.useRef({})
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -137,8 +112,8 @@ return function()
 		UseStateResult2(nil)
 	end, { UseMemoResult })
 	local UseResult1 = ReactModule.useCallback(function(Delay)
-		-- upvalues: UseMemoResult (copy), FFlagDictationTranscriptionFinished (upval), UseRefResult (copy), teardownInstances (upval), EngineFeatureAudioSpeechToTextTranscriptionFinishedModule (upval), UseStateResult2 (copy)
-		local config = {
+		-- upvalues: UseMemoResult (copy), FFlagDictationTranscriptionFinished (upval), UseRefResult (copy), teardownInstances (upval), EngineFeatureAudioSpeechToTextTranscriptionFinishedModule (upval), UseStateResult2 (copy), connectTranscriptionFinished (upval), disconnectIfExists (upval)
+		local Data = {
 			audioDeviceInput = { current = UseMemoResult.audioDeviceInput.current },
 			audioSTT = { current = UseMemoResult.audioSTT.current },
 			wire = { current = UseMemoResult.wire.current },
@@ -157,61 +132,42 @@ return function()
 		if FFlagDictationTranscriptionFinished then
 			UseMemoResult.statusConnection.current = nil
 		end
-		local VadConnection = config.vadConnection
-		
-		if VadConnection.current then
-			VadConnection.current:Disconnect()
-			VadConnection.current = nil
-		end
-		UseRefResult.current[config] = task.delay(Delay, function()
-			-- upvalues: UseRefResult (upval), config (copy), teardownInstances (upval)
-			UseRefResult.current[config] = nil
-			teardownInstances(config)
+		local VadConnection = Data.vadConnection
+		disconnectIfExists(VadConnection)
+		UseRefResult.current[Data] = task.delay(Delay, function()
+			-- upvalues: UseRefResult (upval), Data (copy), teardownInstances (upval)
+			UseRefResult.current[Data] = nil
+			teardownInstances(Data)
 		end)
 		
 		if FFlagDictationTranscriptionFinished then
-			local StatusConnection = config.statusConnection
-			
-			if StatusConnection.current then
-				StatusConnection.current:Disconnect()
-				StatusConnection.current = nil
-			end
-			local Current = config.audioSTT.current
+			local StatusConnection = Data.statusConnection
+			disconnectIfExists(StatusConnection)
+			local Current = Data.audioSTT.current
 			
 			if Current then
-				local StatusConnection1 = config.statusConnection
+				local StatusConnection1 = Data.statusConnection
 				
 				local function v50(_, p1)
-					-- upvalues: UseRefResult (upval), config (copy), teardownInstances (upval)
-					local CurrentEntry = UseRefResult.current[config]
+					-- upvalues: UseRefResult (upval), Data (copy), teardownInstances (upval)
+					local CurrentEntry = UseRefResult.current[Data]
 					
 					if p1 == 0 and CurrentEntry then
 						pcall(task.cancel, CurrentEntry)
-						UseRefResult.current[config] = nil
-						teardownInstances(config)
+						UseRefResult.current[Data] = nil
+						teardownInstances(Data)
 					end
 				end
-				local Current1 = nil
 				
-				if EngineFeatureAudioSpeechToTextTranscriptionFinishedModule then
-					local Success, Result = pcall(function()
-						-- upvalues: Current (copy), v50 (copy)
-						return Current.TranscriptionFinished:Connect(function(p1, _, p2)
-							-- upvalues: v50 (upval)
-							v50(p1, p2)
-						end)
-					end)
-					Current1 = if Success then Result else nil
-				else
-					Current1 = nil
-				end
-				StatusConnection1.current = Current1
+				
+				local ConnectTranscriptionFinishedResult = connectTranscriptionFinished(Current, v50)
+				StatusConnection1.current = ConnectTranscriptionFinishedResult
 			end
 		end
 		UseStateResult2(nil)
 	end, { UseMemoResult })
 	local UseResult2 = ReactModule.useCallback(function(p1, p2)
-		-- upvalues: Players (upval), teardownInstances (upval), UseMemoResult (copy), CoreGui (upval), FFlagDictationAudioDeviceInputEnabled (upval), FFlagDictationStreamingAudioModule (upval), FFlagDictationSendUsageTypeModule (upval), SetDictationUsageTypeModule (upval), FFlagDictationExplicitFinishModule (upval), PrepareDictationInputModule (upval), FFlagDictationMaxRecordingSecondsModule (upval), DisableDictationVoiceDetectionModule (upval), FFlagDictationTranscriptionFinished (upval), EngineFeatureAudioSpeechToTextTranscriptionFinishedModule (upval), UseStateResult2 (copy)
+		-- upvalues: Players (upval), teardownInstances (upval), UseMemoResult (copy), CoreGui (upval), FFlagDictationAudioDeviceInputEnabled (upval), FFlagDictationStreamingAudioModule (upval), FFlagDictationSendUsageTypeModule (upval), SetDictationUsageTypeModule (upval), FFlagDictationExplicitFinishModule (upval), PrepareDictationInputModule (upval), FFlagDictationMaxRecordingSecondsModule (upval), DisableDictationVoiceDetectionModule (upval), FFlagDictationTranscriptionFinished (upval), EngineFeatureAudioSpeechToTextTranscriptionFinishedModule (upval), UseStateResult2 (copy), connectTranscriptionFinished (upval)
 		local LocalPlayer = Players.LocalPlayer
 		
 		if not LocalPlayer then
@@ -219,8 +175,9 @@ return function()
 		end
 		teardownInstances(UseMemoResult)
 		local IsContinuous: boolean = p2 ~= nil and p2.continuous == true
+		local ExpChatDictation = if p2 == nil or p2.containerName == nil then "ExpChatDictation" else p2.containerName
 		local Folder = Instance.new("Folder")
-		Folder.Name = if p2 == nil or p2.containerName == nil then "ExpChatDictation" else p2.containerName
+		Folder.Name = ExpChatDictation
 		Folder.Parent = CoreGui
 		UseMemoResult.container.current = Folder
 		local AudioDeviceInput = Instance.new("AudioDeviceInput")
@@ -275,22 +232,9 @@ return function()
 		
 		if FFlagDictationTranscriptionFinished and p1.onTranscriptionFinished then
 			local StatusConnection = UseMemoResult.statusConnection
-			local OnTranscriptionFinishedFunction = p1.onTranscriptionFinished
-			local Current = nil
-			
-			if EngineFeatureAudioSpeechToTextTranscriptionFinishedModule then
-				local Success, Result = pcall(function()
-					-- upvalues: AudioSpeechToText (copy), OnTranscriptionFinishedFunction (copy)
-					return AudioSpeechToText.TranscriptionFinished:Connect(function(p3, _, p4)
-						-- upvalues: OnTranscriptionFinishedFunction (upval)
-						OnTranscriptionFinishedFunction(p3, p4)
-					end)
-				end)
-				Current = if Success then Result else nil
-			else
-				Current = nil
-			end
-			StatusConnection.current = Current
+			local OnTranscriptionFinished = p1.onTranscriptionFinished
+			local ConnectTranscriptionFinishedResult = connectTranscriptionFinished(AudioSpeechToText, OnTranscriptionFinished)
+			StatusConnection.current = ConnectTranscriptionFinishedResult
 		end
 		if p1.onSpeechStarted then
 			local OnSpeechStartedFunction = p1.onSpeechStarted

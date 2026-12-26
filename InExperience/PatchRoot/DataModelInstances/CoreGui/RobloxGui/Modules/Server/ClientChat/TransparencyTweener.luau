@@ -1,6 +1,9 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local RunService = game:GetService("RunService")
 local _ = script.Parent
-local config = {
+local Metatable = {
 	__ClassName = "TransparencyTweener",
 	__tostring = function(p1): string
 		return p1.__ClassName .. ": " .. p1.MemoryLocation
@@ -8,12 +11,12 @@ local config = {
 	__metatable = "The metatable is locked"
 }
 
-function config.__index(p1, Text, _)
-	-- upvalues: config (copy)
+function Metatable.__index(p1, Text, _)
+	-- upvalues: Metatable (copy)
 	if rawget(p1, Text) then
 		return (rawget(p1, Text))
-	elseif rawget(config, Text) then
-		return (rawget(config, Text))
+	elseif rawget(Metatable, Text) then
+		return (rawget(Metatable, Text))
 	elseif Text == "Transparency" then
 		return (rawget(p1, "InternalLastTweenPercentage"))
 	else
@@ -21,21 +24,19 @@ function config.__index(p1, Text, _)
 	end
 end
 
-function config.__newindex(p1, Text, InternalLastTweenPercentage)
+function Metatable.__newindex(p1, Text, InternalLastTweenPercentage)
 	if Text == "Transparency" then
 		p1.InternalLastTweenPercentage = InternalLastTweenPercentage
 		p1:SetPropertiesToTweenPercentage(InternalLastTweenPercentage)
-		
-		return
 	else
 		error(Text .. " is not a valid member of " .. p1.__ClassName)
 	end
 end
 
-function config.Dump(p1): string
+function Metatable.Dump(p1): string
 	local Text = tostring(p1)
 	
-	for i, tweenObject in pairs(p1.TweenObjects) do
+	for i, TweenObject in pairs(p1.TweenObjects) do
 		local Text1 = " | "
 		
 		if type(i) == "table" then
@@ -43,53 +44,53 @@ function config.Dump(p1): string
 		elseif type(i) == "userdata" then
 			Text1 ..= i.Name .. "/" .. i:GetFullName()
 		end
-		for i1, value in pairs(tweenObject) do
-			Text1 ..= " [" .. i1 .. "=" .. string.sub(tostring(value), 1, 4) .. "]"
+		for i1, Value in pairs(TweenObject) do
+			Text1 ..= " [" .. i1 .. "=" .. string.sub(tostring(Value), 1, 4) .. "]"
 		end
 		Text ..= Text1
 	end
 	return Text
 end
 
-function config.OutputTest(p2)
+function Metatable.OutputTest(p2)
 	print("Test Output for {={" .. p2:Dump() .. "}=}")
 	
-	for i, tweenObject in pairs(p2.TweenObjects) do
+	for i, TweenObject in pairs(p2.TweenObjects) do
 		print("TweenObject:", i)
 		
-		for i1, value in pairs(tweenObject) do
-			print("\t[" .. i1 .. "=" .. string.sub(tostring(value), 1, 4) .. "] Actual:" .. i[i1])
+		for i1, Value in pairs(TweenObject) do
+			print("\t[" .. i1 .. "=" .. string.sub(tostring(Value), 1, 4) .. "] Actual:" .. i[i1])
 		end
 	end
 end
 
-function config.RegisterTweenObjectProperty(p3, p4, p5, p6)
-	local P12 = p6 or p4[p5]
+function Metatable.RegisterTweenObjectProperty(p3, p4, p5, p6)
+	local p7 = p6 or p4[p5]
 	
 	if not p3.TweenObjects[p4] then
 		p3.TweenObjects[p4] = {}
 	end
-	p3.TweenObjects[p4][p5] = P12
-	p3:SetObjectPropertyToPercentValue(p4, p5, P12, p3.InternalLastTweenPercentage)
+	p3.TweenObjects[p4][p5] = p7
+	p3:SetObjectPropertyToPercentValue(p4, p5, p7, p3.InternalLastTweenPercentage)
 end
 
-function config.UnregisterTweenObject(p3, p4)
+function Metatable.UnregisterTweenObject(p3, p4)
 	p3.TweenObjects[p4] = nil
 end
 
-function config:SetObjectPropertyToPercentValue(p3, Key, p4: number, InternalLastTweenPercentage)
+function Metatable:SetObjectPropertyToPercentValue(p3, Key, p4: number, InternalLastTweenPercentage)
 	p3[Key] = p4 + (1 - p4) * InternalLastTweenPercentage
 end
 
-function config.SetPropertiesToTweenPercentage(p3, InternalLastTweenPercentage)
-	for i, tweenObject in pairs(p3.TweenObjects) do
-		for i1, value in pairs(tweenObject) do
-			p3:SetObjectPropertyToPercentValue(i, i1, value, InternalLastTweenPercentage)
+function Metatable.SetPropertiesToTweenPercentage(p3, InternalLastTweenPercentage)
+	for i, TweenObject in pairs(p3.TweenObjects) do
+		for i1, Value in pairs(TweenObject) do
+			p3:SetObjectPropertyToPercentValue(i, i1, Value, InternalLastTweenPercentage)
 		end
 	end
 end
 
-function config.Tween(p4, p5: number, InternalLastTweenPercentage, InternalLastTweenPercentage1)
+function Metatable.Tween(p4, p5: number, InternalLastTweenPercentage, InternalLastTweenPercentage1)
 	-- upvalues: RunService (copy)
 	if p4.Tweening then
 		p4.QueuedTween = {
@@ -143,23 +144,23 @@ function config.Tween(p4, p5: number, InternalLastTweenPercentage, InternalLastT
 	end)
 end
 
-function config.CancelTween(p6)
+function Metatable.CancelTween(p6)
 	p6.Canceled = true
 end
 
 return {
 	new = function()
-		-- upvalues: config (copy)
-		local t = {}
-		t.MemoryLocation = tostring(t):match("[0123456789ABCDEF]+")
-		t.TweenObjects = setmetatable({}, { __mode = "k" })
-		t.Transparency = nil
-		t.InternalLastTweenPercentage = 0
-		t.Tweening = false
-		t.Canceled = false
-		t.TweenIsQueued = false
-		t.QueuedTween = {}
+		-- upvalues: Metatable (copy)
+		local T = {}
+		T.MemoryLocation = tostring(T):match("[0123456789ABCDEF]+")
+		T.TweenObjects = setmetatable({}, { __mode = "k" })
+		T.Transparency = nil
+		T.InternalLastTweenPercentage = 0
+		T.Tweening = false
+		T.Canceled = false
+		T.TweenIsQueued = false
+		T.QueuedTween = {}
 		
-		return (setmetatable(t, config))
+		return (setmetatable(T, Metatable))
 	end
 }

@@ -1,4 +1,7 @@
-﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local LeaveSquadModule = require(script.Parent.leaveSquad)
 local LogInExpCoplayTelemetryModule = require(SquadsCore.Analytics.logInExpCoplayTelemetry)
@@ -45,8 +48,8 @@ return function(SquadId, Callback, p1, SquadLocation, p2)
 			})
 			
 			return PromiseModule.resolve({})
-		else
-			return if SquadId1 then p3:dispatch(LeaveSquadModule(SquadPromptTypeModule.JoinAnotherSquad, Callback, function()
+		elseif SquadId1 then
+			return p3:dispatch(LeaveSquadModule(SquadPromptTypeModule.JoinAnotherSquad, Callback, function()
 				-- upvalues: p3 (copy), SquadId (upval), Callback (upval), p1 (upval), SquadLocation (upval), NetworkingSquadsModule (upval), LogInExpCoplayTelemetryModule (upval), SquadCoplayJoinModule (upval), SquadPromptTypeModule (upval)
 				p3:dispatch(function(p4)
 					-- upvalues: NetworkingSquadsModule (upval), SquadId (copy), SquadLocation (copy), LogInExpCoplayTelemetryModule (upval), SquadCoplayJoinModule (upval), p1 (copy), Callback (copy), SquadPromptTypeModule (upval)
@@ -70,7 +73,9 @@ return function(SquadId, Callback, p1, SquadLocation, p2)
 						})
 					end)
 				end)
-			end, SquadLocation, not FFlagPartyDevAPIToRespectThirdPartySettingsEnabled or p2)) else p3:dispatch(function(p4)
+			end, SquadLocation, not FFlagPartyDevAPIToRespectThirdPartySettingsEnabled or p2))
+		else
+			return p3:dispatch(function(p4)
 				-- upvalues: NetworkingSquadsModule (upval), SquadId (copy), SquadLocation (copy), LogInExpCoplayTelemetryModule (upval), SquadCoplayJoinModule (upval), p1 (copy), Callback (copy), SquadPromptTypeModule (upval)
 				return p4:dispatch(NetworkingSquadsModule.JoinSquad.API({
 					leaveExisting = true,

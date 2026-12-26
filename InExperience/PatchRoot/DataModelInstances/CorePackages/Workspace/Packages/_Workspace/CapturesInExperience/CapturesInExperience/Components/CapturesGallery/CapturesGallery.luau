@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local CapturesCommonModule = require(Parent1.CapturesCommon)
 local LocalizationModule = require(Parent1.Localization)
@@ -76,7 +79,7 @@ return function(Frame)
 			TextTransparency = Transparency,
 			TextXAlignment = Enum.TextXAlignment.Center
 		}, {
-			MaxSize = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(312, 1e999) })
+			MaxSize = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(312, math.huge) })
 		}),
 		GalleryGridView = if NoNoNextEntry then if FFlagUseCaptureCommonComponentsModule then ReactModule.createElement(CaptureGridView, {
 			shouldShowShowMoreButton = true,

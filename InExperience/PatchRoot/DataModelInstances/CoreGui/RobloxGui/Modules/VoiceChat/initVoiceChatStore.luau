@@ -1,6 +1,10 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local Players = game:GetService("Players")
+local FFlagEnableVoiceChatStorybookFixModule = require(RobloxGui.Modules.Flags.FFlagEnableVoiceChatStorybookFix)
 local GetFFlagLocalMutedNilFix = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagLocalMutedNilFix
 local VoiceEnabledChangedModule = require(script.Parent.Actions.VoiceEnabledChanged)
 local VoiceStateChangedModule = require(script.Parent.Actions.VoiceStateChanged)
@@ -11,50 +15,49 @@ local Default = require(script.Parent.VoiceChatServiceManager).default
 local Constants = require(CorePackages.Workspace.Packages.VoiceChat).Constants
 local BlockingUtilityModule = require(CorePackages.Workspace.Packages.BlockingUtility)
 local v1 = require(RobloxGui.Modules.VoiceChat.Logger)(script.Name)
-local VOICESTATE = nil
-VOICESTATE = if require(RobloxGui.Modules.Flags.FFlagEnableVoiceChatStorybookFix)() then Constants.VOICE_STATE else Default.VOICE_STATE
+local VoiceState = nil
+VoiceState = if FFlagEnableVoiceChatStorybookFixModule() then Constants.VOICE_STATE else Default.VOICE_STATE
 
-local function _(p1): string
-	return "..." .. string.sub(tostring(p1), -4)
+local function shorten(UserId): string --[[ Line: 28 | Recovered 3 calls inlined by the compiler ]]
+	return "..." .. string.sub(tostring(UserId), -4)
 end
 
-local Config = nil
+local Map = nil
 
 local function setVoiceEnabled(VoiceChatState, p1)
-	-- upvalues: Players (copy), VoiceEnabledChangedModule (copy), Config (ref), v1 (copy), VoiceStateChangedModule (copy), VOICESTATE (ref), GetFFlagLocalMutedNilFix (copy), Default (copy)
+	-- upvalues: Players (copy), VoiceEnabledChangedModule (copy), Map (ref), v1 (copy), VoiceStateChangedModule (copy), VoiceState (ref), GetFFlagLocalMutedNilFix (copy), Default (copy)
 	local Text = tostring(Players.LocalPlayer.UserId)
 	p1:dispatch(VoiceEnabledChangedModule(VoiceChatState ~= Enum.VoiceChatState.Ended))
 	
-	if Config[VoiceChatState] then
-		p1:dispatch(VoiceStateChangedModule(Text, Config[VoiceChatState]))
+	if Map[VoiceChatState] then
+		p1:dispatch(VoiceStateChangedModule(Text, Map[VoiceChatState]))
 	else
 		v1:warning("LOCAL_STATE_MAP does not exist for {} state", VoiceChatState)
-		p1:dispatch(VoiceStateChangedModule(Text, VOICESTATE.MUTED))
+		p1:dispatch(VoiceStateChangedModule(Text, VoiceState.MUTED))
 	end
 	if VoiceChatState == Enum.VoiceChatState.Failed then
-		for _, player in pairs(Players:GetPlayers()) do
-			local Text1 = tostring(player.UserId)
+		for _, Player in pairs(Players:GetPlayers()) do
+			local Text1 = tostring(Player.UserId)
 			
-			if player ~= Players.LocalPlayer then
-				p1:dispatch(VoiceStateChangedModule(Text1, VOICESTATE.HIDDEN))
+			if Player ~= Players.LocalPlayer then
+				p1:dispatch(VoiceStateChangedModule(Text1, VoiceState.HIDDEN))
 			end
 		end
-		return
 	elseif VoiceChatState == Enum.VoiceChatState.Joined and (if GetFFlagLocalMutedNilFix then Default.localMuted == false else not Default.localMuted) then
-		p1:dispatch(VoiceStateChangedModule(Text, VOICESTATE.INACTIVE))
+		p1:dispatch(VoiceStateChangedModule(Text, VoiceState.INACTIVE))
 	end
 end
 
-local function v18(p2)
-	-- upvalues: Config (ref), VOICESTATE (ref), Default (copy), v1 (copy), Players (copy), ParticipantAddedModule (copy), PlayerRemovedModule (copy), ParticipantRemovedModule (copy), VoiceStateChangedModule (copy), BlockingUtilityModule (copy), setVoiceEnabled (copy)
-	Config = {
-		[Enum.VoiceChatState.Idle] = VOICESTATE.HIDDEN,
-		[Enum.VoiceChatState.Joining] = VOICESTATE.CONNECTING,
-		[Enum.VoiceChatState.JoiningRetry] = VOICESTATE.CONNECTING,
-		[Enum.VoiceChatState.Joined] = VOICESTATE.MUTED,
-		[Enum.VoiceChatState.Leaving] = VOICESTATE.MUTED,
-		[Enum.VoiceChatState.Ended] = VOICESTATE.HIDDEN,
-		[Enum.VoiceChatState.Failed] = VOICESTATE.ERROR
+local function v19(p2)
+	-- upvalues: Map (ref), VoiceState (ref), Default (copy), v1 (copy), Players (copy), ParticipantAddedModule (copy), PlayerRemovedModule (copy), ParticipantRemovedModule (copy), VoiceStateChangedModule (copy), BlockingUtilityModule (copy), setVoiceEnabled (copy), shorten (copy)
+	Map = {
+		[Enum.VoiceChatState.Idle] = VoiceState.HIDDEN,
+		[Enum.VoiceChatState.Joining] = VoiceState.CONNECTING,
+		[Enum.VoiceChatState.JoiningRetry] = VoiceState.CONNECTING,
+		[Enum.VoiceChatState.Joined] = VoiceState.MUTED,
+		[Enum.VoiceChatState.Leaving] = VoiceState.MUTED,
+		[Enum.VoiceChatState.Ended] = VoiceState.HIDDEN,
+		[Enum.VoiceChatState.Failed] = VoiceState.ERROR
 	}
 	local Service = Default:getService()
 	
@@ -65,51 +68,47 @@ local function v18(p2)
 	end
 	local UserId = Players.LocalPlayer.UserId
 	
-	for _, player in pairs(Players:GetPlayers()) do
-		v1:trace("Adding existing player {}", "..." .. string.sub(tostring(player.UserId), -4))
-		p2:dispatch(ParticipantAddedModule((tostring(player.UserId))))
+	for _, Player in pairs(Players:GetPlayers()) do
+		v1:trace("Adding existing player {}", shorten(Player.UserId))
+		p2:dispatch(ParticipantAddedModule((tostring(Player.UserId))))
 	end
 	Players.PlayerAdded:Connect(function(Player)
-		-- upvalues: v1 (upval), p2 (copy), ParticipantAddedModule (upval)
-		v1:trace("Adding joining player {}", "..." .. string.sub(tostring(Player.UserId), -4))
+		-- upvalues: v1 (upval), p2 (copy), ParticipantAddedModule (upval), shorten (upval)
+		v1:trace("Adding joining player {}", shorten(Player.UserId))
 		p2:dispatch(ParticipantAddedModule((tostring(Player.userId))))
 	end)
 	Players.PlayerRemoving:Connect(function(Player)
-		-- upvalues: v1 (upval), p2 (copy), PlayerRemovedModule (upval), ParticipantRemovedModule (upval)
-		v1:trace("Removing player {}", "..." .. string.sub(tostring(Player.UserId), -4))
+		-- upvalues: v1 (upval), p2 (copy), PlayerRemovedModule (upval), ParticipantRemovedModule (upval), shorten (upval)
+		v1:trace("Removing player {}", shorten(Player.UserId))
 		p2:dispatch(PlayerRemovedModule((tostring(Player.userId))))
 		p2:dispatch(ParticipantRemovedModule((tostring(Player.userId))))
 	end)
-	p2:dispatch(VoiceStateChangedModule(UserId, VOICESTATE.HIDDEN))
+	p2:dispatch(VoiceStateChangedModule(UserId, VoiceState.HIDDEN))
 	Default.muteChanged.Event:Connect(function(p3)
-		-- upvalues: v1 (upval), VOICESTATE (upval), p2 (copy), VoiceStateChangedModule (upval), UserId (copy)
+		-- upvalues: v1 (upval), VoiceState (upval), p2 (copy), VoiceStateChangedModule (upval), UserId (copy)
 		v1:debug("Mute changed to {}", p3)
-		p2:dispatch(VoiceStateChangedModule(UserId, p3 and VOICESTATE.MUTED or VOICESTATE.INACTIVE))
+		p2:dispatch(VoiceStateChangedModule(UserId, p3 and VoiceState.MUTED or VoiceState.INACTIVE))
 	end)
 	Default.participantsUpdate.Event:Connect(function(List)
-		-- upvalues: VOICESTATE (upval), v1 (upval), p2 (copy), VoiceStateChangedModule (upval)
-		for i, value in pairs(List) do
-			local ERROR = if value.subscriptionFailed then VOICESTATE.ERROR elseif value.subscriptionCompleted then if value.isMutedLocally then VOICESTATE.LOCAL_MUTED elseif value.isMuted then VOICESTATE.MUTED elseif value.isSignalActive then VOICESTATE.TALKING else VOICESTATE.INACTIVE else VOICESTATE.CONNECTING
-			v1:trace("Participant update for {}, voice state {}", i, ERROR)
-			p2:dispatch(VoiceStateChangedModule(i, ERROR))
+		-- upvalues: VoiceState (upval), v1 (upval), p2 (copy), VoiceStateChangedModule (upval)
+		for i, Value in pairs(List) do
+			local Error = if Value.subscriptionFailed then VoiceState.ERROR elseif Value.subscriptionCompleted then if Value.isMutedLocally then VoiceState.LOCAL_MUTED elseif Value.isMuted then VoiceState.MUTED elseif Value.isSignalActive then VoiceState.TALKING else VoiceState.INACTIVE else VoiceState.CONNECTING
+			v1:trace("Participant update for {}, voice state {}", i, Error)
+			p2:dispatch(VoiceStateChangedModule(i, Error))
 		end
 	end)
 	Default.talkingChanged.Event:Connect(function(p3)
-		-- upvalues: p2 (copy), VoiceStateChangedModule (upval), UserId (copy), VOICESTATE (upval)
+		-- upvalues: p2 (copy), VoiceStateChangedModule (upval), UserId (copy), VoiceState (upval)
 		if p3 then
-			p2:dispatch(VoiceStateChangedModule(UserId, VOICESTATE.TALKING))
-			
-			return
+			p2:dispatch(VoiceStateChangedModule(UserId, VoiceState.TALKING))
 		else
-			p2:dispatch(VoiceStateChangedModule(UserId, VOICESTATE.INACTIVE))
+			p2:dispatch(VoiceStateChangedModule(UserId, VoiceState.INACTIVE))
 		end
 	end)
 	BlockingUtilityModule:GetBlockedStatusChangedEvent():Connect(function(p3, p4)
 		-- upvalues: p2 (copy), ParticipantRemovedModule (upval), ParticipantAddedModule (upval)
 		if p4 then
 			p2:dispatch(ParticipantRemovedModule((tostring(p3))))
-			
-			return
 		else
 			p2:dispatch(ParticipantAddedModule((tostring(p3))))
 		end
@@ -124,12 +123,12 @@ local function v18(p2)
 end
 
 return function(p3)
-	-- upvalues: Default (copy), v18 (copy), v1 (copy)
+	-- upvalues: Default (copy), v19 (copy), v1 (copy)
 	if game:GetEngineFeature("VoiceChatSupported") then
 		Default:asyncInit():andThen(function()
-			-- upvalues: Default (upval), v18 (upval), p3 (copy)
+			-- upvalues: Default (upval), v19 (upval), p3 (copy)
 			Default:SetupParticipantListeners()
-			v18(p3)
+			v19(p3)
 		end):catch(function()
 			-- upvalues: v1 (upval)
 			v1:warning("Failed to init VoiceChatServiceManager")

@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local UrlBase = require(Parent.UrlBuilder).UrlBase
@@ -8,7 +11,7 @@ local GetDefaultAuthHeadersModule = require(script.Parent.Parent.Acp.getDefaultA
 local ResolveAcpUrlModule = require(script.Parent.Parent.Env.resolveAcpUrl)
 local WithCsrfRetryModule = require(DataHydration.withCsrfRetry)
 
-local function _(): string
+local function resolveBuildSuggestionsUrl(): string --[[ Line: 28 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ResolveAcpUrlModule (copy), UrlBase (copy)
 	local SitetestNumber = ResolveAcpUrlModule.resolveCreatorAgentAcp().sitetestNumber
 	
@@ -16,26 +19,25 @@ local function _(): string
 end
 
 return function(p1)
-	-- upvalues: GetDefaultAuthHeadersModule (copy), ResolveAcpUrlModule (copy), UrlBase (copy), FFlagBuildFTUXChipInfiniteScroll (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), DecodeBuildSuggestionsResponseModule (copy)
+	-- upvalues: GetDefaultAuthHeadersModule (copy), ResolveAcpUrlModule (copy), UrlBase (copy), FFlagBuildFTUXChipInfiniteScroll (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), DecodeBuildSuggestionsResponseModule (copy), resolveBuildSuggestionsUrl (copy)
 	local GetAuthHeaders = p1.getAuthHeaders or GetDefaultAuthHeadersModule
-	local Config = if p1.selectedChip == nil then nil else { value = p1.selectedChip }
-	local config = { method = "POST", analyticsKey = "cas.build-suggestions" }
+	local Data = if p1.selectedChip == nil then nil else { value = p1.selectedChip }
+	local Config = { method = "POST", analyticsKey = "cas.build-suggestions" }
 	local Url = p1.url
 	
 	if not Url then
-		local SitetestNumber = ResolveAcpUrlModule.resolveCreatorAgentAcp().sitetestNumber
-		Url = if SitetestNumber == nil then UrlBase.APIS .. "/creator-agents-service/v1/build/suggestions" else `https://apis.sitetest{SitetestNumber}.robloxlabs.com/creator-agents-service/v1/build/suggestions`
+		Url = resolveBuildSuggestionsUrl()
 	end
-	config.url = Url
-	config.headers = GetAuthHeaders()
-	config.body = {
+	Config.url = Url
+	Config.headers = GetAuthHeaders()
+	Config.body = {
 		prompt = p1.prompt,
-		selected_chip = Config,
+		selected_chip = Data,
 		seed = if FFlagBuildFTUXChipInfiniteScroll then p1.seed else nil,
 		cursor = if FFlagBuildFTUXChipInfiniteScroll then p1.cursor else nil
 	}
-	config.network = p1.network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())
-	config.decode = DecodeBuildSuggestionsResponseModule
+	Config.network = p1.network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())
+	Config.decode = DecodeBuildSuggestionsResponseModule
 	
-	return HttpClientModule.fetch(config)
+	return HttpClientModule.fetch(Config)
 end

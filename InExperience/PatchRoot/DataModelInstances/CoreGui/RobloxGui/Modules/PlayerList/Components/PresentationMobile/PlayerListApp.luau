@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
@@ -12,8 +15,9 @@ local AppFonts = require(CorePackages.Workspace.Packages.Style).AppFonts
 local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
 local Constants = PlayerListModule.Common.Constants
+local Modules = game:GetService("CoreGui").RobloxGui.Modules
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
-local ConstantsModule = require(game:GetService("CoreGui").RobloxGui.Modules.TopBar.Constants)
+local ConstantsModule = require(Modules.TopBar.Constants)
 local EnabledResult = require(CorePackages.Workspace.Packages.Chrome).Enabled()
 local UseTokensFunction = require(CorePackages.Packages.Foundation).Hooks.useTokens
 local Parent = script.Parent
@@ -27,9 +31,9 @@ local EventConnectionsModule = require(Connection.EventConnections)
 local ContextActionsBinderModule = require(Connection.ContextActionsBinder)
 local WithLayoutValuesFunction = require(Connection.LayoutValues).WithLayoutValues
 local FFlagPlayerListFixMobileScrollingModule = require(Parent1.Flags.FFlagPlayerListFixMobileScrolling)
-local config = { dampingRatio = 1, frequency = 4 }
+local Config = { dampingRatio = 1, frequency = 4 }
 
-local function _(p1, p2, p3, p4, p5)
+local function map(p1, p2, p3, p4, p5)
 	return (p1 - p2) * (p5 - p4) / (p3 - p2) + p4
 end
 
@@ -52,7 +56,7 @@ local function playerListSizeFromViewportSize(p1, Vector, PlayerListSizeMin, Pla
 	return UDim2.fromOffset(XOffset, YOffset)
 end
 
-local _ = function(List): boolean
+local function shouldShowNeutralTeam(List): boolean
 	for _, Player in ipairs(List) do
 		if Player.Team == nil then
 			return true
@@ -62,20 +66,20 @@ local _ = function(List): boolean
 end
 
 local function getTeamCount(Teams, Players): number
-	local t = {}
+	local T = {}
 	local Count = 0
 	
-	for _, team in pairs(Teams) do
-		if not t[team.TeamColor.Number] then
-			t[team.TeamColor.Number] = true
+	for _, Team in pairs(Teams) do
+		if not T[Team.TeamColor.Number] then
+			T[Team.TeamColor.Number] = true
 			Count += 1
 		end
 	end
 	if Count > 0 then
 		local Flag = false
 		
-		for _, player in ipairs(Players) do
-			if player.Team == nil then
+		for _, Player in ipairs(Players) do
+			if Player.Team == nil then
 				Flag = true
 				break
 			end
@@ -96,12 +100,14 @@ function PlayerListApp.init(p1)
 			UiScale = DisplayModule.GetDisplayStore(p2).getUIScale(p2)
 		})
 	end)
-	p1.bodyTransparency, p1.updateBodyTransparency = RoactModule.createBinding(0.5)
+	local Binding, Binding2 = RoactModule.createBinding(0.5)
+	p1.bodyTransparency = Binding
+	p1.updateBodyTransparency = Binding2
 	p1.bodyTransparencyMotor = OtterModule.createSingleMotor(1)
-	p1.bodyTransparencyMotor:onStep(function(p2: number)
+	p1.bodyTransparencyMotor:onStep(function(A: number)
 		-- upvalues: p1 (copy)
-		p1.updateBodyTransparency(p2)
-		p1.props.setLayerCollectorEnabled(p2 < 0.99 or p1.props.displayOptions.isVisible)
+		p1.updateBodyTransparency(A)
+		p1.props.setLayerCollectorEnabled(A < 0.99 or p1.props.displayOptions.isVisible)
 	end)
 	p1.bodyTransparencyMotor:onComplete(function()
 		-- upvalues: p1 (copy)
@@ -109,10 +115,14 @@ function PlayerListApp.init(p1)
 			p1:setState({ visible = false })
 		end
 	end)
-	p1.bgTransparency, p1.updateBgTransparency = RoactModule.createBinding(0)
+	local Binding1, Binding2_1 = RoactModule.createBinding(0)
+	p1.bgTransparency = Binding1
+	p1.updateBgTransparency = Binding2_1
 	p1.bgTransparencyMotor = OtterModule.createSingleMotor(1)
 	p1.bgTransparencyMotor:onStep(p1.updateBgTransparency)
-	p1.frameScale, p1.updateFrameScale = RoactModule.createBinding(1)
+	local Binding3, Binding2_2 = RoactModule.createBinding(1)
+	p1.frameScale = Binding3
+	p1.updateFrameScale = Binding2_2
 	p1.frameScaleMotor = OtterModule.createSingleMotor(0)
 	p1.frameScaleMotor:onStep(function(p2)
 		-- upvalues: p1 (copy)
@@ -173,68 +183,72 @@ end
 
 function PlayerListApp.render(p1)
 	-- upvalues: RoactModule (copy), ContextActionsBinderModule (copy), WithLayoutValuesFunction (copy), Players (copy), getTeamCount (copy), ConstantsModule (copy), PlayerListDisplayContainerModule (copy), EventConnectionsModule (copy), FFlagPlayerListFixMobileScrollingModule (copy), PlayerDropDownModule (copy), EnabledResult (copy), playerListSizeFromViewportSize (copy)
-	return if p1.state.visible then WithLayoutValuesFunction(function()
-		-- upvalues: p1 (copy), Players (upval), getTeamCount (upval), ConstantsModule (upval), RoactModule (upval), PlayerListDisplayContainerModule (upval), EventConnectionsModule (upval), ContextActionsBinderModule (upval), FFlagPlayerListFixMobileScrollingModule (upval), PlayerDropDownModule (upval), EnabledResult (upval), playerListSizeFromViewportSize (upval)
-		local LayoutValues = p1.props.layoutValues
-		local EntrySizeX = nil
-		
-		if LayoutValues.IsTenFoot then
-			EntrySizeX = LayoutValues.EntrySizeX
-		else
-			EntrySizeX = LayoutValues.EntryBaseSizeX + 4 * LayoutValues.EntrySizeIncreasePerStat
-			local NewContainerPadding = LayoutValues.ContainerPadding * 2 + (LayoutValues.PlayerDropDownSizeXMobile + LayoutValues.PlayerDropDownOffset)
+	if p1.state.visible then
+		return WithLayoutValuesFunction(function()
+			-- upvalues: p1 (copy), Players (upval), getTeamCount (upval), ConstantsModule (upval), RoactModule (upval), PlayerListDisplayContainerModule (upval), EventConnectionsModule (upval), ContextActionsBinderModule (upval), FFlagPlayerListFixMobileScrollingModule (upval), PlayerDropDownModule (upval), EnabledResult (upval), playerListSizeFromViewportSize (upval)
+			local LayoutValues = p1.props.layoutValues
+			local EntrySizeX = nil
 			
-			if p1.props.screenSizeX - NewContainerPadding < EntrySizeX then
-				EntrySizeX = p1.props.screenSizeX - NewContainerPadding
+			if LayoutValues.IsTenFoot then
+				EntrySizeX = LayoutValues.EntrySizeX
+			else
+				EntrySizeX = LayoutValues.EntryBaseSizeX + 4 * LayoutValues.EntrySizeIncreasePerStat
+				local NewContainerPadding = LayoutValues.ContainerPadding * 2 + (LayoutValues.PlayerDropDownSizeXMobile + LayoutValues.PlayerDropDownOffset)
+				
+				if p1.props.screenSizeX - NewContainerPadding < EntrySizeX then
+					EntrySizeX = p1.props.screenSizeX - NewContainerPadding
+				end
 			end
-		end
-		local NewMaxPlayers = if Players.MaxPlayers >= 6 and Players.MaxPlayers <= 12 then Players.MaxPlayers * 26 + getTeamCount(p1.props.teams, p1.props.players) * 20 else 1e999
-		local ScaledTopBarHeight = ConstantsModule.TopBarHeight * p1.state.UiScale
-		local t = {}
-		
-		if p1.state.visible then
-			t.PlayerScrollList = RoactModule.createElement(PlayerListDisplayContainerModule, {
-				screenSizeY = p1.props.screenSizeY,
-				entrySize = EntrySizeX,
-				isVisible = p1.props.displayOptions.isVisible
-			})
-		end
-		t.EventConnections = RoactModule.createElement(EventConnectionsModule)
-		t.ContextActionsBindings = RoactModule.createElement(ContextActionsBinderModule)
-		
-		return RoactModule.createElement("ImageButton", {
-			Active = p1.props.displayOptions.isVisible,
-			Size = UDim2.new(1, 0, 1, 0),
-			Position = UDim2.new(0, 0, 0, 0),
-			BackgroundColor3 = Color3.fromRGB(17, 18, 20),
-			BackgroundTransparency = p1.bgTransparency,
-			BorderColor3 = Color3.fromRGB(0, 0, 0),
-			BorderSizePixel = 0,
-			AutoLocalize = false,
-			AutoButtonColor = false,
-			Selectable = not FFlagPlayerListFixMobileScrollingModule,
-			Image = "",
-			[RoactModule.Event.Activated] = function()
-				-- upvalues: p1 (upval)
-				p1.props.setPlayerListVisible(false)
+			local NewMaxPlayers = if Players.MaxPlayers >= 6 and Players.MaxPlayers <= 12 then Players.MaxPlayers * 26 + getTeamCount(p1.props.teams, p1.props.players) * 20 else math.huge
+			local ScaledTopBarHeight = ConstantsModule.TopBarHeight * p1.state.UiScale
+			local T = {}
+			
+			if p1.state.visible then
+				T.PlayerScrollList = RoactModule.createElement(PlayerListDisplayContainerModule, {
+					screenSizeY = p1.props.screenSizeY,
+					entrySize = EntrySizeX,
+					isVisible = p1.props.displayOptions.isVisible
+				})
 			end
-		}, {
-			PlayerDropDown = RoactModule.createElement(PlayerDropDownModule, {
-				contentsVisible = true,
-				selectedPlayer = p1.props.dropDownPlayer
-			}),
-			BodyPadding = if EnabledResult and p1.props.screenSizeY < p1.props.screenSizeX then RoactModule.createElement("UIPadding", { PaddingTop = UDim.new(0, ScaledTopBarHeight) }) else nil,
-			BodyBackground = RoactModule.createElement("Frame", {
-				BorderSizePixel = 0,
-				Size = playerListSizeFromViewportSize(p1, Vector2.new(p1.props.screenSizeX, p1.props.screenSizeY), LayoutValues.PlayerListSizeMin, LayoutValues.PlayerListSizeMax),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
+			T.EventConnections = RoactModule.createElement(EventConnectionsModule)
+			T.ContextActionsBindings = RoactModule.createElement(ContextActionsBinderModule)
+			
+			return RoactModule.createElement("ImageButton", {
+				Active = p1.props.displayOptions.isVisible,
+				Size = UDim2.new(1, 0, 1, 0),
+				Position = UDim2.new(0, 0, 0, 0),
 				BackgroundColor3 = Color3.fromRGB(17, 18, 20),
-				BackgroundTransparency = p1.bodyTransparency,
-				BorderColor3 = Color3.fromRGB(0, 0, 0)
-			}, p1:renderBodyChildren(NewMaxPlayers, t))
-		})
-	end) else RoactModule.createElement(ContextActionsBinderModule)
+				BackgroundTransparency = p1.bgTransparency,
+				BorderColor3 = Color3.fromRGB(0, 0, 0),
+				BorderSizePixel = 0,
+				AutoLocalize = false,
+				AutoButtonColor = false,
+				Selectable = not FFlagPlayerListFixMobileScrollingModule,
+				Image = "",
+				[RoactModule.Event.Activated] = function()
+					-- upvalues: p1 (upval)
+					p1.props.setPlayerListVisible(false)
+				end
+			}, {
+				PlayerDropDown = RoactModule.createElement(PlayerDropDownModule, {
+					contentsVisible = true,
+					selectedPlayer = p1.props.dropDownPlayer
+				}),
+				BodyPadding = if EnabledResult and p1.props.screenSizeY < p1.props.screenSizeX then RoactModule.createElement("UIPadding", { PaddingTop = UDim.new(0, ScaledTopBarHeight) }) else nil,
+				BodyBackground = RoactModule.createElement("Frame", {
+					BorderSizePixel = 0,
+					Size = playerListSizeFromViewportSize(p1, Vector2.new(p1.props.screenSizeX, p1.props.screenSizeY), LayoutValues.PlayerListSizeMin, LayoutValues.PlayerListSizeMax),
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.new(0.5, 0, 0.5, 0),
+					BackgroundColor3 = Color3.fromRGB(17, 18, 20),
+					BackgroundTransparency = p1.bodyTransparency,
+					BorderColor3 = Color3.fromRGB(0, 0, 0)
+				}, p1:renderBodyChildren(NewMaxPlayers, T))
+			})
+		end)
+	else
+		return RoactModule.createElement(ContextActionsBinderModule)
+	end
 end
 
 function PlayerListApp.didMount(p1)
@@ -251,7 +265,7 @@ function PlayerListApp.willUnmount(p1)
 end
 
 function PlayerListApp.didUpdate(p1, p2, _)
-	-- upvalues: GuiService (copy), Constants (copy), UserInputService (copy), OtterModule (copy), config (copy)
+	-- upvalues: GuiService (copy), Constants (copy), UserInputService (copy), OtterModule (copy), Config (copy)
 	local IsVisible = p1.props.displayOptions.isVisible
 	local IsDropDownVisible = p1.props.isDropDownVisible
 	
@@ -262,12 +276,13 @@ function PlayerListApp.didUpdate(p1, p2, _)
 		p1:setState({ visible = true })
 	end
 	if IsVisible ~= p2.displayOptions.isVisible and IsVisible then
-		p1.props.setIsUsingGamepad(UserInputService:GetLastInputType().Name:find("Gamepad") ~= nil)
+		local HasGamepad = UserInputService:GetLastInputType().Name:find("Gamepad") ~= nil
+		p1.props.setIsUsingGamepad(HasGamepad)
 	end
-	p1.bgTransparencyMotor:setGoal(OtterModule.spring(if IsDropDownVisible or IsVisible then 0.7 else 1, config))
+	p1.bgTransparencyMotor:setGoal(OtterModule.spring(if IsDropDownVisible or IsVisible then 0.7 else 1, Config))
 	local IsVisible1 = IsDropDownVisible and IsVisible
-	p1.frameScaleMotor:setGoal(OtterModule.spring(if IsVisible1 then 0.95 elseif IsVisible then 1 else 1.25, config))
-	p1.bodyTransparencyMotor:setGoal(OtterModule.spring(if IsVisible1 then 0.8 * p1.props.preferredTransparency elseif IsVisible then 0.2 * p1.props.preferredTransparency else 1, config))
+	p1.frameScaleMotor:setGoal(OtterModule.spring(if IsVisible1 then 0.95 elseif IsVisible then 1 else 1.25, Config))
+	p1.bodyTransparencyMotor:setGoal(OtterModule.spring(if IsVisible1 then 0.8 * p1.props.preferredTransparency elseif IsVisible then 0.2 * p1.props.preferredTransparency else 1, Config))
 end
 
 return RoactRoduxModule.connect(function(p1)

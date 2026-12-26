@@ -1,4 +1,7 @@
-﻿local CoreScriptsProfilerModule = require(script.Parent.CoreScriptsProfiler)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local CoreScriptsProfilerModule = require(script.Parent.CoreScriptsProfiler)
 local ProfilerDataParserModule = require(script.Parent.ProfilerDataParser)
 local TelemetryService = game:GetService("TelemetryService")
 local DeviceTier = require(script:FindFirstAncestor("CoreScriptsProfiler").Parent.Devices).DeviceTier
@@ -8,7 +11,7 @@ local CoreScriptsProfilerDurationSeconds = game:DefineFastInt("CoreScriptsProfil
 local CoreScriptsProfilerTelemetryLimit = game:DefineFastInt("CoreScriptsProfilerTelemetryLimit", 20)
 
 if math.random(0, 10000) <= game:GetFastInt("CoreScriptsProfilerSamplingHundredthsPercentv1") then
-	local config = {
+	local Config = {
 		eventName = "CorescriptPackageStats",
 		description = "Task stats for each corescript package, all in milliseconds",
 		links = "https://roblox.atlassian.net/wiki/spaces/APEX/pages/4084400405/Lua+time+break-down+CoreScriptsProfiler",
@@ -50,8 +53,6 @@ if math.random(0, 10000) <= game:GetFastInt("CoreScriptsProfilerSamplingHundredt
 				-- upvalues: self (copy)
 				self:stopProfilingSession()
 			end)
-			
-			return
 		end
 	end
 	
@@ -60,19 +61,17 @@ if math.random(0, 10000) <= game:GetFastInt("CoreScriptsProfilerSamplingHundredt
 		if self.profiler then
 			self.profiler:ClientStop()
 			self.profilingActive = false
-			
-			return
 		end
 	end
 	
 	local function sortPackageStatsByDuration(PackageStatistics)
 		local List = {}
 		
-		for PackageName, packageStatistic in PackageStatistics do
+		for PackageName, PackageStatistic in PackageStatistics do
 			table.insert(List, {
 				packageName = PackageName,
-				count = packageStatistic.count,
-				totalDuration = packageStatistic.totalDuration
+				count = PackageStatistic.count,
+				totalDuration = PackageStatistic.totalDuration
 			})
 		end
 		table.sort(List, function(A, B): boolean
@@ -83,13 +82,13 @@ if math.random(0, 10000) <= game:GetFastInt("CoreScriptsProfilerSamplingHundredt
 	end
 	
 	function Module:reportResults(Context)
-		-- upvalues: ProfilerDataParserModule (copy), sortPackageStatsByDuration (copy), CoreScriptsProfilerTelemetryLimit (copy), DeviceTier (copy), TelemetryService (copy), config (copy)
+		-- upvalues: ProfilerDataParserModule (copy), sortPackageStatsByDuration (copy), CoreScriptsProfilerTelemetryLimit (copy), DeviceTier (copy), TelemetryService (copy), Config (copy)
 		local SortPackageStatsByDurationResult = sortPackageStatsByDuration((ProfilerDataParserModule.new(Context):getPackageStatistics()))
 		local DeviceMemoryTier = DeviceTier.GetDeviceMemoryTier()
 		
 		for i = 1, math.min(#SortPackageStatsByDurationResult, CoreScriptsProfilerTelemetryLimit) do
 			local SortPackageStatsByDurationResultEntry = SortPackageStatsByDurationResult[i]
-			TelemetryService:LogStat(config, {
+			TelemetryService:LogStat(Config, {
 				customFields = {
 					packageName = SortPackageStatsByDurationResultEntry.packageName,
 					context = self.context,

@@ -1,16 +1,19 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("DataHydration").Parent
 local HttpModule = require(Parent.Http)
 local HttpClientModule = require(Parent.HttpClient)
 local PromiseModule = require(Parent.Promise)
 local FFlagMomentsRenderAvatarPostsInFeed = require(Parent.SharedFlags).FFlagMomentsRenderAvatarPostsInFeed
 
-local function _(p1)
-	return if type(p1) == "string" and p1 ~= "" then p1 else nil
+local function nonEmptyString(Description) --[[ Line: 76 | Recovered 4 calls inlined by the compiler ]]
+	return if type(Description) == "string" and Description ~= "" then Description else nil
 end
 
 local function normalizeLookByOutfit(p1)
-	-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (copy)
+	-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (copy), nonEmptyString (copy)
 	if type(p1) ~= "table" then
 		return nil, `Type table required, got {type(p1)}.`
 	end
@@ -29,21 +32,21 @@ local function normalizeLookByOutfit(p1)
 		Copy.lookId = LookId
 		Copy.outfitId = if type(Look.outfitId) == "number" then Look.outfitId else nil
 		local Name = Look.name
-		Copy.name = if type(Name) == "string" and Name ~= "" then Name else nil
+		Copy.name = nonEmptyString(Name)
 		local Description = Look.description
-		Copy.description = if type(Description) == "string" and Description ~= "" then Description else nil
+		Copy.description = nonEmptyString(Description)
 		Copy.totalPrice = if type(Look.totalPrice) == "number" then Look.totalPrice else nil
 		Copy.items = if type(Look.items) == "table" then Look.items else {}
 		Copy.itemCount = #Copy.items
 	else
 		local Name = Look.name
-		local Name1 = if type(Name) == "string" and Name ~= "" then Name else nil
+		local NonEmptyStringResult = nonEmptyString(Name)
 		local Description = Look.description
 		Copy = {
 			lookId = LookId,
 			outfitId = if type(Look.outfitId) == "number" then Look.outfitId else nil,
-			name = Name1,
-			description = if type(Description) == "string" and Description ~= "" then Description else nil,
+			name = NonEmptyStringResult,
+			description = nonEmptyString(Description),
 			totalPrice = if type(Look.totalPrice) == "number" then Look.totalPrice else nil,
 			itemCount = if type(Look.items) == "table" then #Look.items else 0
 		}
@@ -80,24 +83,29 @@ end
 
 return function(p1, p2)
 	-- upvalues: HttpModule (copy), HttpClientModule (copy), normalizeLookByOutfit (copy), isLookNotFound (copy), PromiseModule (copy)
-	local P4 = p2 or {}
-	
-	return HttpClientModule.asPromise((HttpClientModule.fetch({
+	local p3 = p2 or {}
+	local FetchResult = HttpClientModule.fetch({
 		method = "GET",
 		analyticsKey = "look-api.get-by-outfit",
-		network = P4.network,
-		url = (P4.baseUrl or HttpModule.Url.APIS_URL) .. "look-api/v2/looks/by-outfit/" .. tostring(p1),
-		decode = function(p3)
+		network = p3.network,
+		url = (p3.baseUrl or HttpModule.Url.APIS_URL) .. "look-api/v2/looks/by-outfit/" .. tostring(p1),
+		decode = function(p4)
 			-- upvalues: normalizeLookByOutfit (upval)
-			local NormalizeLookByOutfitResult, _ = normalizeLookByOutfit(p3)
+			local NormalizeLookByOutfitResult, _ = normalizeLookByOutfit(p4)
 			
 			if not NormalizeLookByOutfitResult then
 				NormalizeLookByOutfitResult = {}
 			end
 			return NormalizeLookByOutfitResult
 		end
-	}))):catch(function(Err)
+	})
+	
+	return HttpClientModule.asPromise(FetchResult):catch(function(Err)
 		-- upvalues: isLookNotFound (upval), PromiseModule (upval)
-		return if isLookNotFound(Err) then {} else PromiseModule.reject(Err)
+		if isLookNotFound(Err) then
+			return {}
+		else
+			return PromiseModule.reject(Err)
+		end
 	end)
 end

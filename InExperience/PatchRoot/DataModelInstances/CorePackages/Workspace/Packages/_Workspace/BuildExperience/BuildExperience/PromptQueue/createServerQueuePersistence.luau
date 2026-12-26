@@ -1,86 +1,92 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.0ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local HttpService = game:GetService("HttpService")
-local _ = require(BuildExperience.Parent.DataHydration.CreatorAgentChat)
+local _ = require(Parent.DataHydration.CreatorAgentChat)
 local BuildAppStorageModule = require(BuildExperience.Storage.BuildAppStorage)
 local _ = require(script.Parent.PromptQueueTypes)
 
-local function _(p1, p2): string
-	return `{p1}:{p2}`
+local function entryKey(UserId, SessionId): string --[[ Line: 61 | Recovered 1 call inlined by the compiler ]]
+	return `{UserId}:{SessionId}`
 end
 
-local _ = function(p1: number): boolean
-	return type(p1) == "number" and (p1 == p1 and p1 > -1e999) and p1 < 1e999
+local function isFiniteNumber(A: number): boolean
+	return type(A) == "number" and (A == A and A > -math.huge) and A < math.huge
 end
 
-local _ = function(Text: string): boolean
+local function isValidId(Text: string): boolean
 	return type(Text) == "string" and (#Text >= 1 and #Text <= 64) and string.match(Text, "^[%w_%-]+$") ~= nil
 end
 
-local _ = function(Text, p1)
-	return if type(Text) == "string" and utf8.len(Text) ~= nil and utf8.len(Text) <= p1 then Text else nil
+local function validString(Text, A) --[[ Line: 76 | Recovered 9 calls inlined by the compiler ]]
+	return if type(Text) == "string" and utf8.len(Text) ~= nil and utf8.len(Text) <= A then Text else nil
 end
 
 local function sanitizeImages(Images)
+	-- upvalues: validString (copy)
 	if type(Images) ~= "table" then
 		return nil
 	end
 	local List = {}
 	
-	for _, image in Images do
-		local Uri1 = nil
-		if type(image) == "table" then
-			local Uri = image.uri
-			Uri1 = if type(Uri) == "string" and utf8.len(Uri) ~= nil and utf8.len(Uri) <= 20000 then Uri else nil
+	for _, Image in Images do
+		local ValidStringResult = nil
+		if type(Image) == "table" then
+			local Uri = Image.uri
+			ValidStringResult = validString(Uri, 20000)
 		else
-			Uri1 = nil
+			ValidStringResult = nil
 		end
-		if Uri1 ~= nil and Uri1 ~= "" and #List < 8 then
-			table.insert(List, { uri = Uri1 })
+		if ValidStringResult ~= nil and ValidStringResult ~= "" and #List < 8 then
+			table.insert(List, { uri = ValidStringResult })
 		end
 	end
 	return if #List > 0 then List else nil
 end
 
 local function sanitizeResources(Resources)
+	-- upvalues: validString (copy)
 	if type(Resources) ~= "table" then
 		return nil
 	end
 	local List = {}
 	
-	for _, resource in Resources do
-		if type(resource) == "table" and #List < 16 then
-			local Type1 = resource.type
-			local Type2 = if type(Type1) == "string" and utf8.len(Type1) ~= nil and utf8.len(Type1) <= 100 then Type1 else nil
+	for _, Resource in Resources do
+		if type(Resource) == "table" and #List < 16 then
+			local Type1 = Resource.type
+			local ValidStringResult = validString(Type1, 100)
 			
-			if Type2 == "resource_link" then
-				local Uri = resource.uri
-				local Uri1 = if type(Uri) == "string" and utf8.len(Uri) ~= nil and utf8.len(Uri) <= 20000 then Uri else nil
-				
-				if Uri1 ~= nil then
-					local Name = resource.name
-					local MimeType = resource.mimeType
-					table.insert(List, {
-						type = Type2,
-						uri = Uri1,
-						name = (if type(Name) == "string" and utf8.len(Name) ~= nil and utf8.len(Name) <= 20000 then Name else nil) or Uri1,
-						mimeType = if type(MimeType) == "string" and utf8.len(MimeType) ~= nil and utf8.len(MimeType) <= 200 then MimeType else nil
-					})
-				end
-			elseif Type2 == "resource" and type(resource.resource) == "table" then
-				local Resource = resource.resource
+			if ValidStringResult == "resource_link" then
 				local Uri = Resource.uri
-				local Uri2 = if type(Uri) == "string" and utf8.len(Uri) ~= nil and utf8.len(Uri) <= 20000 then Uri else nil
-				local Text = Resource.text
-				local Text1 = if type(Text) == "string" and utf8.len(Text) ~= nil and utf8.len(Text) <= 40000 then Text else nil
+				local ValidStringResult1 = validString(Uri, 20000)
 				
-				if Uri2 ~= nil and Text1 ~= nil then
+				if ValidStringResult1 ~= nil then
+					local Name = Resource.name
 					local MimeType = Resource.mimeType
 					table.insert(List, {
-						type = Type2,
+						type = ValidStringResult,
+						uri = ValidStringResult1,
+						name = validString(Name, 20000) or ValidStringResult1,
+						mimeType = validString(MimeType, 200)
+					})
+				end
+			elseif ValidStringResult == "resource" and type(Resource.resource) == "table" then
+				local Resource1 = Resource.resource
+				local Uri = Resource1.uri
+				local ValidStringResult2 = validString(Uri, 20000)
+				local Text = Resource1.text
+				local ValidStringResult3 = validString(Text, 40000)
+				
+				if ValidStringResult2 ~= nil and ValidStringResult3 ~= nil then
+					local MimeType = Resource1.mimeType
+					table.insert(List, {
+						type = ValidStringResult,
 						resource = {
-							uri = Uri2,
-							text = Text1,
-							mimeType = if type(MimeType) == "string" and utf8.len(MimeType) ~= nil and utf8.len(MimeType) <= 200 then MimeType else nil
+							uri = ValidStringResult2,
+							text = ValidStringResult3,
+							mimeType = validString(MimeType, 200)
 						}
 					})
 				end
@@ -91,7 +97,7 @@ local function sanitizeResources(Resources)
 end
 
 local function sanitizeOp(Op)
-	-- upvalues: sanitizeImages (copy), sanitizeResources (copy)
+	-- upvalues: sanitizeImages (copy), sanitizeResources (copy), validString (copy)
 	if type(Op) ~= "table" then
 		return nil
 	end
@@ -104,20 +110,20 @@ local function sanitizeOp(Op)
 			local Id: string = Item.id
 			
 			if type(Id) == "string" and (#Id >= 1 and (#Id <= 64 and string.match(Id, "^[%w_%-]+$") ~= nil)) then
-				local Text1 = nil
+				local ValidStringResult = nil
 				if Item.text == nil then
-					Text1 = nil
+					ValidStringResult = nil
 				else
 					local Text = Item.text
-					Text1 = if type(Text) == "string" and utf8.len(Text) ~= nil and utf8.len(Text) <= 100000 then Text else nil
+					ValidStringResult = validString(Text, 100000)
 				end
-				if Item.text ~= nil and Text1 == nil then
+				if Item.text ~= nil and ValidStringResult == nil then
 					return nil
 				end
 				local SanitizeImagesResult = sanitizeImages(Item.images)
 				local SanitizeResourcesResult = sanitizeResources(Item.resources)
 				
-				if (Text1 == nil or Text1 == "") and (SanitizeImagesResult == nil and SanitizeResourcesResult == nil) then
+				if (ValidStringResult == nil or ValidStringResult == "") and (SanitizeImagesResult == nil and SanitizeResourcesResult == nil) then
 					return nil
 				end
 				local List = nil
@@ -125,15 +131,15 @@ local function sanitizeOp(Op)
 				if SanitizeImagesResult ~= nil then
 					List = {}
 					
-					for _, value in SanitizeImagesResult do
-						table.insert(List, { uri = value.uri })
+					for _, Value in SanitizeImagesResult do
+						table.insert(List, { uri = Value.uri })
 					end
 				end
 				return {
 					op = "add",
 					item = {
 						id = Item.id,
-						text = Text1,
+						text = ValidStringResult,
 						resources = SanitizeResourcesResult,
 						images = List
 					}
@@ -154,7 +160,7 @@ local function sanitizeOp(Op)
 			if type(Id) == "string" and (#Id >= 1 and (#Id <= 64 and string.match(Id, "^[%w_%-]+$") ~= nil)) then
 				local ToIndex: number = Op.toIndex
 				
-				if type(ToIndex) == "number" and (ToIndex == ToIndex and (ToIndex > -1e999 and ToIndex < 1e999)) and Op.toIndex >= 1 and Op.toIndex <= 1000 then
+				if type(ToIndex) == "number" and (ToIndex == ToIndex and (ToIndex > -math.huge and ToIndex < math.huge)) and Op.toIndex >= 1 and Op.toIndex <= 1000 then
 					return {
 						op = "move",
 						id = Op.id,
@@ -176,24 +182,24 @@ end
 local function sanitizeOutbox(Outbox, p1, ExpiryMs)
 	-- upvalues: sanitizeOp (copy)
 	local List = {}
-	local v1 = 0
+	local A = 0
 	
 	if type(Outbox) ~= "table" then
 		return List, 0
 	end
 	local Smallest = math.min(#Outbox, 200)
-	local NewSmallest = v1 + (#Outbox - Smallest)
-	local t = {}
+	local NewSmallest = A + (#Outbox - Smallest)
+	local T = {}
 	
 	for i = 1, Smallest do
 		local OutboxEntry = Outbox[i]
 		local SanitizeOpResult = if type(OutboxEntry) == "table" then sanitizeOp(OutboxEntry.op) else nil
 		
-		if SanitizeOpResult ~= nil and type(OutboxEntry.key) == "string" and OutboxEntry.key ~= "" and #OutboxEntry.key <= 100 and not t[OutboxEntry.key] then
+		if SanitizeOpResult ~= nil and type(OutboxEntry.key) == "string" and OutboxEntry.key ~= "" and #OutboxEntry.key <= 100 and not T[OutboxEntry.key] then
 			local AddedAtMs: number = OutboxEntry.addedAtMs
 			
-			if type(AddedAtMs) == "number" and (AddedAtMs == AddedAtMs and (AddedAtMs > -1e999 and AddedAtMs < 1e999)) and ExpiryMs >= p1 - OutboxEntry.addedAtMs then
-				t[OutboxEntry.key] = true
+			if type(AddedAtMs) == "number" and (AddedAtMs == AddedAtMs and (AddedAtMs > -math.huge and AddedAtMs < math.huge)) and not (ExpiryMs < p1 - OutboxEntry.addedAtMs) then
+				T[OutboxEntry.key] = true
 				table.insert(List, {
 					key = OutboxEntry.key,
 					op = SanitizeOpResult,
@@ -236,7 +242,7 @@ local function dropNewest(List): number
 end
 
 return function(p2)
-	-- upvalues: HttpService (copy), BuildAppStorageModule (copy), sanitizeOutbox (copy), dropNewest (copy)
+	-- upvalues: HttpService (copy), BuildAppStorageModule (copy), sanitizeOutbox (copy), dropNewest (copy), entryKey (copy)
 	local AppStorageService = p2.appStorageService or game:GetService("AppStorageService")
 	local BuildAppStorageKeyEngineFeature = if p2.enabled == nil then game:GetEngineFeature("BuildAppStorageKey") else p2.enabled
 	local NowMs = p2.nowMs or function()
@@ -254,7 +260,7 @@ return function(p2)
 		return HttpService:JSONDecode(Input)
 	end
 	local Log = p2.log or function(_) end
-	local Text: string = `{p2.userId}:{p2.sessionId}`
+	local EntryKeyResult: string = entryKey(p2.userId, p2.sessionId)
 	
 	local function readAll()
 		-- upvalues: AppStorageService (copy), BuildAppStorageModule (upval), Decode (copy)
@@ -278,8 +284,8 @@ return function(p2)
 		end
 	end
 	
-	local function _()
-		-- upvalues: BuildAppStorageKeyEngineFeature (copy), readAll (copy), Text (copy)
+	local function readEntry() --[[ Line: 281 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: BuildAppStorageKeyEngineFeature (copy), readAll (copy), EntryKeyResult (copy)
 		if not BuildAppStorageKeyEngineFeature then
 			return nil
 		end
@@ -289,7 +295,7 @@ return function(p2)
 			return nil
 		else
 			local ServerPromptQueues = All.serverPromptQueues
-			local ServerPromptQueue = if type(ServerPromptQueues) == "table" then ServerPromptQueues[Text] else nil
+			local ServerPromptQueue = if type(ServerPromptQueues) == "table" then ServerPromptQueues[EntryKeyResult] else nil
 			
 			return if type(ServerPromptQueue) == "table" then ServerPromptQueue else nil
 		end
@@ -299,10 +305,10 @@ return function(p2)
 		-- upvalues: ExpiryMs (copy), MaxEntries (copy)
 		local List = {}
 		
-		for Key, serverPromptQueue in ServerPromptQueues do
-			local SavedAtMs1 = if type(serverPromptQueue) == "table" then serverPromptQueue.savedAtMs else nil
+		for Key, ServerPromptQueue in ServerPromptQueues do
+			local SavedAtMs1 = if type(ServerPromptQueue) == "table" then ServerPromptQueue.savedAtMs else nil
 			
-			if type(SavedAtMs1) == "number" and (SavedAtMs1 == SavedAtMs1 and (SavedAtMs1 > -1e999 and SavedAtMs1 < 1e999)) and ExpiryMs >= SavedAtMs - SavedAtMs1 then
+			if type(SavedAtMs1) == "number" and (SavedAtMs1 == SavedAtMs1 and (SavedAtMs1 > -math.huge and SavedAtMs1 < math.huge)) and not (ExpiryMs < SavedAtMs - SavedAtMs1) then
 				table.insert(List, { key = Key, savedAtMs = SavedAtMs1 })
 			else
 				ServerPromptQueues[Key] = nil
@@ -318,7 +324,7 @@ return function(p2)
 	end
 	
 	local function update(Callback): boolean
-		-- upvalues: BuildAppStorageKeyEngineFeature (copy), readAll (copy), Log (copy), Text (copy), NowMs (copy), pruneEntries (copy), Encode (copy), AppStorageService (copy), BuildAppStorageModule (upval)
+		-- upvalues: BuildAppStorageKeyEngineFeature (copy), readAll (copy), Log (copy), EntryKeyResult (copy), NowMs (copy), pruneEntries (copy), Encode (copy), AppStorageService (copy), BuildAppStorageModule (upval)
 		if not BuildAppStorageKeyEngineFeature then
 			return false
 		end
@@ -330,7 +336,7 @@ return function(p2)
 			return false
 		end
 		local ServerPromptQueues = if type(All.serverPromptQueues) == "table" then All.serverPromptQueues else {}
-		local ServerPromptQueue = ServerPromptQueues[Text]
+		local ServerPromptQueue = ServerPromptQueues[EntryKeyResult]
 		local ServerPromptQueue1 = if type(ServerPromptQueue) == "table" then ServerPromptQueue else {}
 		
 		if not Callback(ServerPromptQueue1) then
@@ -338,8 +344,8 @@ return function(p2)
 		end
 		local NowMsResult = NowMs()
 		ServerPromptQueue1.savedAtMs = NowMsResult
-		local v2: boolean = type(ServerPromptQueue1.outbox) == "table" and #ServerPromptQueue1.outbox > 0
-		ServerPromptQueues[Text] = if v2 then ServerPromptQueue1 else nil
+		local Enabled: boolean = type(ServerPromptQueue1.outbox) == "table" and #ServerPromptQueue1.outbox > 0
+		ServerPromptQueues[EntryKeyResult] = if Enabled then ServerPromptQueue1 else nil
 		pruneEntries(ServerPromptQueues, NowMsResult)
 		All.serverPromptQueues = if next(ServerPromptQueues) == nil then nil else ServerPromptQueues
 		local Success, Result = pcall(Encode, All)
@@ -361,77 +367,64 @@ return function(p2)
 		end
 	end
 	
-	local _ = function(p3): number
+	local function entrySize(p3): number
 		-- upvalues: Encode (copy)
 		local Success, Result = pcall(Encode, p3)
 		
-		return if Success and type(Result) == "string" then #Result else 1e999
+		return if Success and type(Result) == "string" then #Result else math.huge
 	end
 	
-	local t = {}
+	local T = {}
 	
 	return {
 		load = function()
-			-- upvalues: BuildAppStorageKeyEngineFeature (copy), readAll (copy), Text (copy), sanitizeOutbox (upval), NowMs (copy), ExpiryMs (copy), Log (copy), t (copy)
-			local v2 = nil
-			if BuildAppStorageKeyEngineFeature then
-				local All = readAll()
-				
-				if All == nil then
-					v2 = nil
-				else
-					local ServerPromptQueues = All.serverPromptQueues
-					local ServerPromptQueue = if type(ServerPromptQueues) == "table" then ServerPromptQueues[Text] else nil
-					v2 = if type(ServerPromptQueue) == "table" then ServerPromptQueue else nil
-				end
-			else
-				v2 = nil
-			end
-			if v2 == nil then
+			-- upvalues: BuildAppStorageKeyEngineFeature (copy), readAll (copy), EntryKeyResult (copy), sanitizeOutbox (upval), NowMs (copy), ExpiryMs (copy), Log (copy), T (copy), readEntry (copy)
+			local Entry = readEntry()
+			if Entry == nil then
 				return {}
 			end
-			local SanitizeOutboxResult, SanitizeOutboxResult2 = sanitizeOutbox(v2.outbox, NowMs(), ExpiryMs)
+			local SanitizeOutboxResult, SanitizeOutboxResult2 = sanitizeOutbox(Entry.outbox, NowMs(), ExpiryMs)
 			
 			if SanitizeOutboxResult2 > 0 then
 				Log(`[ServerQueue] outbox restore dropped={SanitizeOutboxResult2}`)
 			end
-			for _, value in SanitizeOutboxResult do
-				t[value.key] = true
+			for _, Value in SanitizeOutboxResult do
+				T[Value.key] = true
 			end
 			return SanitizeOutboxResult
 		end,
 		save = function(Tbl)
-			-- upvalues: update (copy), sanitizeOutbox (upval), NowMs (copy), ExpiryMs (copy), t (copy), Encode (copy), MaxEntryBytes (copy), dropNewest (upval), Log (copy)
+			-- upvalues: update (copy), sanitizeOutbox (upval), NowMs (copy), ExpiryMs (copy), T (copy), Encode (copy), MaxEntryBytes (copy), dropNewest (upval), Log (copy)
 			update(function(p3): boolean
-				-- upvalues: Tbl (copy), sanitizeOutbox (upval), NowMs (upval), ExpiryMs (upval), t (upval), Encode (upval), MaxEntryBytes (upval), dropNewest (upval), Log (upval)
+				-- upvalues: Tbl (copy), sanitizeOutbox (upval), NowMs (upval), ExpiryMs (upval), T (upval), Encode (upval), MaxEntryBytes (upval), dropNewest (upval), Log (upval)
 				local Copy = table.clone(Tbl)
 				
-				for _, value in sanitizeOutbox(p3.outbox, NowMs(), ExpiryMs) do
-					if not t[value.key] then
-						table.insert(Copy, value)
+				for _, Value in sanitizeOutbox(p3.outbox, NowMs(), ExpiryMs) do
+					if not T[Value.key] then
+						table.insert(Copy, Value)
 					end
 				end
-				for _, value1 in Tbl do
-					t[value1.key] = true
+				for _, Value in Tbl do
+					T[Value.key] = true
 				end
-				local t1 = {}
+				local T1 = {}
 				
-				for i, value2 in Copy do
-					t1[value2] = i
+				for i, Value1 in Copy do
+					T1[Value1] = i
 				end
 				table.sort(Copy, function(A, B): boolean
-					-- upvalues: t1 (copy)
-					return if A.addedAtMs == B.addedAtMs then t1[A] < t1[B] else A.addedAtMs < B.addedAtMs
+					-- upvalues: T1 (copy)
+					return if A.addedAtMs == B.addedAtMs then T1[A] < T1[B] else A.addedAtMs < B.addedAtMs
 				end)
 				local Outbox = {}
 				
-				for _, value3 in Copy do
+				for _, Value2 in Copy do
 					table.insert(Outbox, {
-						key = value3.key,
-						op = value3.op,
-						optimistic = value3.optimistic,
-						addedAtMs = value3.addedAtMs,
-						attempted = value3.attempted
+						key = Value2.key,
+						op = Value2.op,
+						optimistic = Value2.optimistic,
+						addedAtMs = Value2.addedAtMs,
+						attempted = Value2.attempted
 					})
 				end
 				p3.outbox = Outbox
@@ -439,7 +432,7 @@ return function(p2)
 				while #Outbox > 0 do
 					local Success, Result = pcall(Encode, p3)
 					
-					if MaxEntryBytes >= (if Success and type(Result) == "string" then #Result else 1e999) then break end
+					if not (MaxEntryBytes < (if Success and type(Result) == "string" then #Result else math.huge)) then break end
 					Total += dropNewest(Outbox)
 				end
 				if Total > 0 then

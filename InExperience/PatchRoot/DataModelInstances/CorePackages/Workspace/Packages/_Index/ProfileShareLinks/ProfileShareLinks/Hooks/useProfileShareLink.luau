@@ -1,4 +1,7 @@
-﻿local ProfileShareLinks = script:FindFirstAncestor("ProfileShareLinks")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local ProfileShareLinks = script:FindFirstAncestor("ProfileShareLinks")
 local Parent = ProfileShareLinks.Parent
 local Default = require(Parent.ExternalContentSharingProtocol).ExternalContentSharingProtocol.default
 local ReactModule = require(Parent.React)

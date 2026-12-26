@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local _ = require(Parent.AnalyticsMetricChart)
@@ -17,7 +20,7 @@ local _ = require(BuildExperience.Analytics.metricUnitTemplate)
 local ScaleValueToUnitModule = require(BuildExperience.Analytics.scaleValueToUnit)
 local FFlagBuildAnalyticsGoalsModule = require(BuildExperience.Flags.FFlagBuildAnalyticsGoals)
 local NoDataPlaceholderModule = require(BuildExperience.Components.Analytics.noDataPlaceholder)
-local list = {
+local List = {
 	AnalyticsKeysModule.ANALYTICS_MONTH_JAN,
 	AnalyticsKeysModule.ANALYTICS_MONTH_FEB,
 	AnalyticsKeysModule.ANALYTICS_MONTH_MAR,
@@ -33,27 +36,27 @@ local list = {
 }
 
 return function(p1)
-	-- upvalues: LocalizationService (copy), AnalyticsKeysModule (copy), FFlagBuildAnalyticsGoalsModule (copy), AnalyticsUnitModule (copy), list (copy), UseLocalizationFunction (copy), ReactModule (copy), FillMetricSeriesGapsModule (copy), ScaleValueToUnitModule (copy), FormatMetricValueModule (copy), NoDataPlaceholderModule (copy), MetricValueRoundsToZeroModule (copy), FormatMetricTimestampModule (copy)
+	-- upvalues: LocalizationService (copy), AnalyticsKeysModule (copy), FFlagBuildAnalyticsGoalsModule (copy), AnalyticsUnitModule (copy), List (copy), UseLocalizationFunction (copy), ReactModule (copy), FillMetricSeriesGapsModule (copy), ScaleValueToUnitModule (copy), FormatMetricValueModule (copy), NoDataPlaceholderModule (copy), MetricValueRoundsToZeroModule (copy), FormatMetricTimestampModule (copy)
 	local RobloxLocaleId = LocalizationService.RobloxLocaleId
 	local Metric = p1.metric
 	local Unit = Metric.unit
-	local config = {
+	local Data = {
 		title = Metric.titleKey,
 		percent = AnalyticsKeysModule.ANALYTICS_PERCENT_TEMPLATE,
 		duration = if FFlagBuildAnalyticsGoalsModule and Unit == AnalyticsUnitModule.Minutes then AnalyticsKeysModule.ANALYTICS_DURATION_MINUTES_TEMPLATE else AnalyticsKeysModule.ANALYTICS_DURATION_TEMPLATE
 	}
 	
-	for i, value in list do
-		config["month" .. i] = value
+	for i, Value in List do
+		Data["month" .. i] = Value
 	end
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Data)
 	local Title = UseLocalizationResult.title
-	local t = {}
+	local T = {}
 	
-	for i1, _ in list do
-		t[i1] = UseLocalizationResult["month" .. i1]
+	for i1, _ in List do
+		T[i1] = UseLocalizationResult["month" .. i1]
 	end
-	local config1 = {
+	local Data1 = {
 		percent = UseLocalizationResult.percent,
 		duration = UseLocalizationResult.duration
 	}
@@ -76,7 +79,7 @@ return function(p1)
 	local DataPoints = if UseMemoResult == nil then nil else UseMemoResult.dataPoints
 	local None = if UseMemoResult == nil then "None" else UseMemoResult.granularity
 	local ScaleValueToUnitModuleResult: number = ScaleValueToUnitModule(p1.latest or 0, Unit)
-	local FormatMetricValueModuleResult = if p1.hasData and p1.latest ~= nil then FormatMetricValueModule(ScaleValueToUnitModuleResult, Unit, RobloxLocaleId, config1) else NoDataPlaceholderModule
+	local FormatMetricValueModuleResult = if p1.hasData and p1.latest ~= nil then FormatMetricValueModule(ScaleValueToUnitModuleResult, Unit, RobloxLocaleId, Data1) else NoDataPlaceholderModule
 	local ScaleValueToUnitModuleResult1 = if p1.priorValue == nil then nil else ScaleValueToUnitModule(p1.priorValue, Unit)
 	local NoScaleValueToUnitModuleResult: boolean = ScaleValueToUnitModuleResult1 == nil or not MetricValueRoundsToZeroModule(ScaleValueToUnitModuleResult1, Unit, nil, RobloxLocaleId)
 	local DeltaText = nil
@@ -85,11 +88,11 @@ return function(p1)
 	if p1.hasData then
 		if NoScaleValueToUnitModuleResult then
 			if not MetricValueRoundsToZeroModule(p1.trendPct, AnalyticsUnitModule.Percent, nil, RobloxLocaleId) then
-				DeltaText = FormatMetricValueModule(math.abs(p1.trendPct), AnalyticsUnitModule.Percent, RobloxLocaleId, config1)
+				DeltaText = FormatMetricValueModule(math.abs(p1.trendPct), AnalyticsUnitModule.Percent, RobloxLocaleId, Data1)
 				IsTrendPctAbove = p1.trendPct > 0
 			end
 		elseif not MetricValueRoundsToZeroModule(ScaleValueToUnitModuleResult, Unit, nil, RobloxLocaleId) then
-			DeltaText = FormatMetricValueModule(ScaleValueToUnitModuleResult, Unit, RobloxLocaleId, config1)
+			DeltaText = FormatMetricValueModule(ScaleValueToUnitModuleResult, Unit, RobloxLocaleId, Data1)
 			IsTrendPctAbove = ScaleValueToUnitModuleResult > 0
 		end
 	end
@@ -105,21 +108,21 @@ return function(p1)
 		deltaText = DeltaText,
 		isDeltaPositive = IsTrendPctAbove,
 		yAxisFormatter = function(p2)
-			-- upvalues: FormatMetricValueModule (upval), ScaleValueToUnitModule (upval), Unit (copy), RobloxLocaleId (copy), config1 (copy)
-			return FormatMetricValueModule(ScaleValueToUnitModule(p2.value, Unit), Unit, RobloxLocaleId, config1)
+			-- upvalues: FormatMetricValueModule (upval), ScaleValueToUnitModule (upval), Unit (copy), RobloxLocaleId (copy), Data1 (copy)
+			return FormatMetricValueModule(ScaleValueToUnitModule(p2.value, Unit), Unit, RobloxLocaleId, Data1)
 		end,
 		xAxisFormatter = function(p2)
-			-- upvalues: FormatMetricTimestampModule (upval), None (copy), t (copy)
-			return FormatMetricTimestampModule(p2.value, None, t)
+			-- upvalues: FormatMetricTimestampModule (upval), None (copy), T (copy)
+			return FormatMetricTimestampModule(p2.value, None, T)
 		end,
 		tooltipFormatters = {
 			formatXForPoint = function(p2)
-				-- upvalues: FormatMetricTimestampModule (upval), None (copy), t (copy)
-				return FormatMetricTimestampModule(p2, None, t)
+				-- upvalues: FormatMetricTimestampModule (upval), None (copy), T (copy)
+				return FormatMetricTimestampModule(p2, None, T)
 			end,
 			formatSeriesValueForPoint = function(p2)
-				-- upvalues: FormatMetricValueModule (upval), ScaleValueToUnitModule (upval), Unit (copy), RobloxLocaleId (copy), config1 (copy)
-				return FormatMetricValueModule(ScaleValueToUnitModule(p2.y, Unit), Unit, RobloxLocaleId, config1, "Full")
+				-- upvalues: FormatMetricValueModule (upval), ScaleValueToUnitModule (upval), Unit (copy), RobloxLocaleId (copy), Data1 (copy)
+				return FormatMetricValueModule(ScaleValueToUnitModule(p2.y, Unit), Unit, RobloxLocaleId, Data1, "Full")
 			end
 		}
 	}

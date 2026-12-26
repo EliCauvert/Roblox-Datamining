@@ -1,4 +1,7 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local _ = require(SduiCoreSystem.Parent.ServiceContractsProto)
 local TryGetPathFromDataModule = require(SduiCoreSystem.ClientBinding.tryGetPathFromData)
 local SplitDottedPathModule = require(SduiCoreSystem.ClientBinding.splitDottedPath)
@@ -9,27 +12,27 @@ local DefaultHydrationIdPathsModule = require(SduiCoreSystem.ClientBinding.defau
 
 return function(p1, List)
 	-- upvalues: ProtoVariableMapperModule (copy), SplitDottedPathModule (copy), TryGetPathFromDataModule (copy), DefaultHydrationIdPathsModule (copy)
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
-		local MapHydrationContentTypeToLuaResult = ProtoVariableMapperModule.mapHydrationContentTypeToLua(value.content_type)
+	for _, Value in List do
+		local MapHydrationContentTypeToLuaResult = ProtoVariableMapperModule.mapHydrationContentTypeToLua(Value.content_type)
 		
 		if not MapHydrationContentTypeToLuaResult then
-			error(`Unsupported contentType {value.content_type}`)
+			error(`Unsupported contentType {Value.content_type}`)
 		end
-		local Type = value.id_binding and (value.id_binding.kind and value.id_binding.kind.type)
-		local Value = value.id_binding and (value.id_binding.kind and value.id_binding.kind.value)
+		local Type = Value.id_binding and (Value.id_binding.kind and Value.id_binding.kind.type)
+		local Value1 = Value.id_binding and (Value.id_binding.kind and Value.id_binding.kind.value)
 		local Id = nil
 		
-		if Type == "literal" and Value then
-			Id = Value
-		elseif Type == "input_path" and Value then
-			local TryGetPathFromDataModuleResult, TryGetPathFromDataModuleResult2 = TryGetPathFromDataModule(p1, (SplitDottedPathModule(Value)))
+		if Type == "literal" and Value1 then
+			Id = Value1
+		elseif Type == "input_path" and Value1 then
+			local TryGetPathFromDataModuleResult, TryGetPathFromDataModuleResult2 = TryGetPathFromDataModule(p1, (SplitDottedPathModule(Value1)))
 			
 			if TryGetPathFromDataModuleResult and TryGetPathFromDataModuleResult2 ~= nil then
 				Id = TryGetPathFromDataModuleResult2
 			else
-				error(`Unable to resolve path from inputPath: {Value} in data`)
+				error(`Unable to resolve path from inputPath: {Value1} in data`)
 			end
 		else
 			local DefaultHydrationIdPathsModuleEntry = DefaultHydrationIdPathsModule[MapHydrationContentTypeToLuaResult]
@@ -46,11 +49,11 @@ return function(p1, List)
 				error(`Unable to find default for unknown contentType: {MapHydrationContentTypeToLuaResult}`)
 			end
 		end
-		t[if value.alias and value.alias ~= "" then value.alias else MapHydrationContentTypeToLuaResult] = {
+		T[if Value.alias and Value.alias ~= "" then Value.alias else MapHydrationContentTypeToLuaResult] = {
 			contentType = MapHydrationContentTypeToLuaResult,
 			id = Id,
-			fetchIfMissing = value.client_fetch
+			fetchIfMissing = Value.client_fetch
 		}
 	end
-	return t
+	return T
 end

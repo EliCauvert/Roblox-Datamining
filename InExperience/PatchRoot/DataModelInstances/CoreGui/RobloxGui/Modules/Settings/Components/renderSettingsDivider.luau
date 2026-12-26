@@ -1,10 +1,14 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
 local FoundationModule = require(CorePackages.Packages.Foundation)
+local CoreScriptsCommonModule = require(CorePackages.Workspace.Packages.CoreScriptsCommon)
 local InExperienceMenuReactModule = require(script.Parent.Parent.InExperienceMenuReact)
 local CreateFunction = require(CorePackages.Workspace.Packages.AppCommonLib).Create
-local SettingsShowSignal = require(CorePackages.Workspace.Packages.CoreScriptsCommon).SettingsShowSignal
+local SettingsShowSignal = CoreScriptsCommonModule.SettingsShowSignal
 local View = FoundationModule.View
 local Divider = FoundationModule.Divider
 local DividerOrientation = FoundationModule.Enums.DividerOrientation

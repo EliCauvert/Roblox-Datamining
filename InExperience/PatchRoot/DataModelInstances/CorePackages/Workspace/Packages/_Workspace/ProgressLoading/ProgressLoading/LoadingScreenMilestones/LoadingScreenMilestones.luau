@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProgressLoading").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
+
+local Parent = script:FindFirstAncestor("ProgressLoading").Parent
 local FFlagTTIEventStreamPlaySessionContext = require(Parent.SharedFlags).FFlagTTIEventStreamPlaySessionContext
 local RbxAnalyticsService = if FFlagTTIEventStreamPlaySessionContext and game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId") then game:GetService("RbxAnalyticsService") else nil
 local ConstantsModule = require(script.Parent.Constants)
@@ -11,7 +14,7 @@ local Outcome = ConstantsModule.Outcome
 local Milestone = ConstantsModule.Milestone
 local v1 = nil
 
-local function _(p1): string
+local function getTreatmentSubcategory(p1): string --[[ Line: 29 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ConstantsModule (copy)
 	return (if p1.host == ConstantsModule.Host.DeferredJoin then "DeferredJoin_" else "") .. (if p1.reducedMotion then "ReducedMotion_" else "") .. (if p1.holdEnabled then "HoldOn" else "HoldOff")
 end
@@ -41,41 +44,45 @@ end
 
 return {
 	start = function(p1)
-		-- upvalues: v1 (ref), AbortReason (copy), ConstantsModule (copy), LoadingMilestoneTrackerModule (copy), LoadingMilestoneTelemetryModule (copy), Outcome (copy), Milestone (copy), FFlagTTIEventStreamPlaySessionContext (copy), readPlaySessionContext (copy), TryMilestoneOperationModule (copy), Parent (copy)
+		-- upvalues: v1 (ref), AbortReason (copy), ConstantsModule (copy), LoadingMilestoneTrackerModule (copy), LoadingMilestoneTelemetryModule (copy), Outcome (copy), Milestone (copy), FFlagTTIEventStreamPlaySessionContext (copy), readPlaySessionContext (copy), TryMilestoneOperationModule (copy), Parent (copy), getTreatmentSubcategory (copy)
 		if v1 then
 			v1.abort(AbortReason.Replaced)
 		end
 		local v2 = nil
 		local v3 = nil
 		local NormalReady = nil
-		local t = {}
-		local Text = (if p1.host == ConstantsModule.Host.DeferredJoin then "DeferredJoin_" else "") .. (if p1.reducedMotion then "ReducedMotion_" else "") .. (if p1.holdEnabled then "HoldOn" else "HoldOff")
+		local T = {}
+		local TreatmentSubcategory: string = getTreatmentSubcategory(p1)
 		local Page = p1.page
 		local MilestoneSessionMetadata = {
 			category = ConstantsModule.CATEGORY,
 			page = Page,
-			subcategory = Text
+			subcategory = TreatmentSubcategory
 		}
 		
-		local function _()
+		local function discard()
 			-- upvalues: v2 (ref), LoadingMilestoneTrackerModule (upval)
 			local v4 = v2
 			v2 = nil
 			
-			return not v4 or LoadingMilestoneTrackerModule.discardMilestoneTracker(v4)
+			if v4 then
+				return LoadingMilestoneTrackerModule.discardMilestoneTracker(v4)
+			else
+				return true
+			end
 		end
 		
-		local _ = function(p2)
+		local function reportOutcome(InstrumentationError) --[[ Line: 79 | Recovered 6 calls inlined by the compiler ]]
 			-- upvalues: LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref)
-			LoadingMilestoneTelemetryModule.countMilestonesOutcome(MilestoneSessionMetadata, p2)
+			LoadingMilestoneTelemetryModule.countMilestonesOutcome(MilestoneSessionMetadata, InstrumentationError)
 		end
 		
-		local _ = function(Text, Text1)
-			-- upvalues: v1 (upval), v3 (ref), t (copy), v2 (ref), LoadingMilestoneTrackerModule (upval), Outcome (upval), LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref)
+		local function record(Text, Text1)
+			-- upvalues: v1 (upval), v3 (ref), T (copy), v2 (ref), LoadingMilestoneTrackerModule (upval), Outcome (upval), LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref), reportOutcome (copy)
 			local Text2 = if Text1 then Text .. "/" .. Text1 else Text
 			
-			if v1 ~= v3 or t[Text2] then return end
-			t[Text2] = true
+			if v1 ~= v3 or T[Text2] then return end
+			T[Text2] = true
 			local v4 = v2
 			
 			if v4 and not LoadingMilestoneTrackerModule.recordMilestone(v4, Text, Text1) then
@@ -86,13 +93,13 @@ return {
 				if v5 then
 					local _ = LoadingMilestoneTrackerModule.discardMilestoneTracker(v5)
 				end
-				LoadingMilestoneTelemetryModule.countMilestonesOutcome(MilestoneSessionMetadata, Outcome.InstrumentationError)
+				reportOutcome(Outcome.InstrumentationError)
 			end
 		end
 		
 		v3 = {
 			dismissRequested = function(Text)
-				-- upvalues: v1 (upval), v3 (ref), NormalReady (ref), Milestone (upval), t (copy), v2 (ref), LoadingMilestoneTrackerModule (upval), Outcome (upval), LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref)
+				-- upvalues: v1 (upval), v3 (ref), NormalReady (ref), Milestone (upval), T (copy), v2 (ref), LoadingMilestoneTrackerModule (upval), Outcome (upval), LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref), reportOutcome (copy)
 				if v1 == v3 then
 					NormalReady = NormalReady or Text
 				end
@@ -100,8 +107,8 @@ return {
 				local Text1 = if Text then DismissRequested .. "/" .. Text else DismissRequested
 				
 				if v1 == v3 then
-					if t[Text1] then return end
-					t[Text1] = true
+					if T[Text1] then return end
+					T[Text1] = true
 					local v4 = v2
 					
 					if v4 and not LoadingMilestoneTrackerModule.recordMilestone(v4, DismissRequested, Text) then
@@ -112,19 +119,19 @@ return {
 						if v5 then
 							local _ = LoadingMilestoneTrackerModule.discardMilestoneTracker(v5)
 						end
-						LoadingMilestoneTelemetryModule.countMilestonesOutcome(MilestoneSessionMetadata, Outcome.InstrumentationError)
+						reportOutcome(Outcome.InstrumentationError)
 					end
 				end
 			end,
 			contentVisible = function(Text)
-				-- upvalues: t (copy), Milestone (upval), v1 (upval), v3 (ref), v2 (ref), LoadingMilestoneTrackerModule (upval), Outcome (upval), LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref)
-				if not t[Milestone.ScreenVisible] or t[Milestone.DismissStarted] then return end
+				-- upvalues: T (copy), Milestone (upval), v1 (upval), v3 (ref), v2 (ref), LoadingMilestoneTrackerModule (upval), Outcome (upval), LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref), reportOutcome (copy)
+				if not T[Milestone.ScreenVisible] or T[Milestone.DismissStarted] then return end
 				local ContentVisible = Milestone.ContentVisible
 				local Text1 = if Text then ContentVisible .. "/" .. Text else ContentVisible
 				
 				if v1 == v3 then
-					if t[Text1] then return end
-					t[Text1] = true
+					if T[Text1] then return end
+					T[Text1] = true
 					local v4 = v2
 					
 					if v4 and not LoadingMilestoneTrackerModule.recordMilestone(v4, ContentVisible, Text) then
@@ -135,15 +142,15 @@ return {
 						if v5 then
 							local _ = LoadingMilestoneTrackerModule.discardMilestoneTracker(v5)
 						end
-						LoadingMilestoneTelemetryModule.countMilestonesOutcome(MilestoneSessionMetadata, Outcome.InstrumentationError)
+						reportOutcome(Outcome.InstrumentationError)
 					end
 				end
 			end,
 			record = function(Key)
-				-- upvalues: v1 (upval), v3 (ref), t (copy), v2 (ref), LoadingMilestoneTrackerModule (upval), Outcome (upval), LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref)
+				-- upvalues: v1 (upval), v3 (ref), T (copy), v2 (ref), LoadingMilestoneTrackerModule (upval), Outcome (upval), LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref), reportOutcome (copy)
 				if v1 == v3 then
-					if t[Key] then return end
-					t[Key] = true
+					if T[Key] then return end
+					T[Key] = true
 					local v4 = v2
 					
 					if v4 and not LoadingMilestoneTrackerModule.recordMilestone(v4, Key, nil) then
@@ -154,25 +161,26 @@ return {
 						if v5 then
 							local _ = LoadingMilestoneTrackerModule.discardMilestoneTracker(v5)
 						end
-						LoadingMilestoneTelemetryModule.countMilestonesOutcome(MilestoneSessionMetadata, Outcome.InstrumentationError)
+						reportOutcome(Outcome.InstrumentationError)
 					end
 				end
 			end,
 			complete = function()
-				-- upvalues: v1 (upval), v3 (ref), Outcome (upval), v2 (ref), FFlagTTIEventStreamPlaySessionContext (upval), readPlaySessionContext (upval), p1 (copy), LoadingMilestoneTrackerModule (upval), NormalReady (ref), t (copy), Milestone (upval), Text (copy), ConstantsModule (upval), LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref)
+				-- upvalues: v1 (upval), v3 (ref), Outcome (upval), v2 (ref), FFlagTTIEventStreamPlaySessionContext (upval), readPlaySessionContext (upval), p1 (copy), LoadingMilestoneTrackerModule (upval), NormalReady (ref), T (copy), Milestone (upval), TreatmentSubcategory (copy), ConstantsModule (upval), LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref), reportOutcome (copy)
 				if v1 ~= v3 then return end
 				v1 = nil
 				local Completed = Outcome.Completed
 				local v4 = v2
 				
 				if v4 then
-					local CompleteMilestoneTrackerResult, CompleteMilestoneTrackerResult2, CompleteMilestoneTrackerResult3 = LoadingMilestoneTrackerModule.completeMilestoneTracker(v4, NormalReady ~= nil and t[Milestone.DismissStarted] == true, NormalReady, Text == "HoldOn" and NormalReady == ConstantsModule.DismissSource.NormalReady, if FFlagTTIEventStreamPlaySessionContext then readPlaySessionContext(p1) else nil)
+					local PlaySessionContext = if FFlagTTIEventStreamPlaySessionContext then readPlaySessionContext(p1) else nil
+					local CompleteMilestoneTrackerResult, CompleteMilestoneTrackerResult2, CompleteMilestoneTrackerResult3 = LoadingMilestoneTrackerModule.completeMilestoneTracker(v4, NormalReady ~= nil and T[Milestone.DismissStarted] == true, NormalReady, TreatmentSubcategory == "HoldOn" and NormalReady == ConstantsModule.DismissSource.NormalReady, PlaySessionContext)
 					
 					if CompleteMilestoneTrackerResult and CompleteMilestoneTrackerResult2 ~= nil and NormalReady then
 						CompleteMilestoneTrackerResult = LoadingMilestoneTelemetryModule.reportAddedWait(MilestoneSessionMetadata, CompleteMilestoneTrackerResult2, NormalReady)
 					end
-					if CompleteMilestoneTrackerResult and t[Milestone.ScreenVisible] and t[Milestone.DismissStarted] then
-						CompleteMilestoneTrackerResult = LoadingMilestoneTelemetryModule.reportContentVisibility(MilestoneSessionMetadata, t[Milestone.ContentVisible .. "/" .. ConstantsModule.ContentId.Title] == true, t[Milestone.ContentVisible .. "/" .. ConstantsModule.ContentId.Creator] == true, t[Milestone.ContentVisible .. "/" .. ConstantsModule.ContentId.Thumbnail] == true)
+					if CompleteMilestoneTrackerResult and T[Milestone.ScreenVisible] and T[Milestone.DismissStarted] then
+						CompleteMilestoneTrackerResult = LoadingMilestoneTelemetryModule.reportContentVisibility(MilestoneSessionMetadata, T[Milestone.ContentVisible .. "/" .. ConstantsModule.ContentId.Title] == true, T[Milestone.ContentVisible .. "/" .. ConstantsModule.ContentId.Creator] == true, T[Milestone.ContentVisible .. "/" .. ConstantsModule.ContentId.Thumbnail] == true)
 					end
 					if CompleteMilestoneTrackerResult and CompleteMilestoneTrackerResult3 ~= nil then
 						CompleteMilestoneTrackerResult = LoadingMilestoneTelemetryModule.reportHoldGateHit(MilestoneSessionMetadata, CompleteMilestoneTrackerResult3)
@@ -188,18 +196,16 @@ return {
 					end
 				end
 				v2 = nil
-				LoadingMilestoneTelemetryModule.countMilestonesOutcome(MilestoneSessionMetadata, Completed)
+				reportOutcome(Completed)
 			end,
 			abort = function(InitializationFailed)
-				-- upvalues: v1 (upval), v3 (ref), v2 (ref), LoadingMilestoneTrackerModule (upval), Outcome (upval), LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref)
+				-- upvalues: v1 (upval), v3 (ref), v2 (ref), LoadingMilestoneTrackerModule (upval), Outcome (upval), LoadingMilestoneTelemetryModule (upval), MilestoneSessionMetadata (ref), reportOutcome (copy)
 				if v1 == v3 then
 					v1 = nil
 					local v4 = v2
 					v2 = nil
-					local NoV52 = not v4 or LoadingMilestoneTrackerModule.discardMilestoneTracker(v4)
-					LoadingMilestoneTelemetryModule.countMilestonesOutcome(MilestoneSessionMetadata, if NoV52 then InitializationFailed else Outcome.InstrumentationError)
-					
-					return
+					local NoV53 = not v4 or LoadingMilestoneTrackerModule.discardMilestoneTracker(v4)
+					reportOutcome(if NoV53 then InitializationFailed else Outcome.InstrumentationError)
 				end
 			end
 		}
@@ -207,15 +213,13 @@ return {
 		local StartMilestoneTrackerResult = false
 		
 		if TryMilestoneOperationModule(function()
-			-- upvalues: MilestoneSessionMetadata (ref), LoadingMilestoneTelemetryModule (upval), Text (copy), Page (copy), Parent (upval), v2 (ref), StartMilestoneTrackerResult (ref), LoadingMilestoneTrackerModule (upval)
-			MilestoneSessionMetadata = LoadingMilestoneTelemetryModule.getMilestoneSessionMetadata(Text, Page)
+			-- upvalues: MilestoneSessionMetadata (ref), LoadingMilestoneTelemetryModule (upval), TreatmentSubcategory (copy), Page (copy), Parent (upval), v2 (ref), StartMilestoneTrackerResult (ref), LoadingMilestoneTrackerModule (upval)
+			MilestoneSessionMetadata = LoadingMilestoneTelemetryModule.getMilestoneSessionMetadata(TreatmentSubcategory, Page)
 			
 			if LoadingMilestoneTelemetryModule.countMilestonesStarted(MilestoneSessionMetadata) then
 				local TimeToInteractiveTracker = require(Parent.TimeToInteractiveTracker).TimeToInteractiveTracker
 				v2 = TimeToInteractiveTracker
 				StartMilestoneTrackerResult = LoadingMilestoneTrackerModule.startMilestoneTracker(TimeToInteractiveTracker, MilestoneSessionMetadata)
-				
-				return
 			end
 		end) and StartMilestoneTrackerResult then
 			return v3

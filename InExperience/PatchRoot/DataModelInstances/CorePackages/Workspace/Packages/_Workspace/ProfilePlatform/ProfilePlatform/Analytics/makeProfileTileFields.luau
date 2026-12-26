@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
 
@@ -12,7 +15,7 @@ local function buildTileFields(p1, SurfaceId, ParentEntity, p2, InteractionType)
 		
 		return nil
 	end
-	local config = {
+	local Data = {
 		surface = "profile",
 		parentEntity = ParentEntity,
 		surfaceId = SurfaceId,
@@ -21,9 +24,9 @@ local function buildTileFields(p1, SurfaceId, ParentEntity, p2, InteractionType)
 	}
 	
 	if InteractionType ~= nil then
-		config.interactionType = InteractionType
+		Data.interactionType = InteractionType
 	end
-	return config
+	return Data
 end
 
 return {

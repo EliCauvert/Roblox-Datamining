@@ -1,4 +1,7 @@
-﻿local LoggingProtocolModule = require(script:FindFirstAncestor("CurrencyTransfers").Parent.LoggingProtocol)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local LoggingProtocolModule = require(script:FindFirstAncestor("CurrencyTransfers").Parent.LoggingProtocol)
 local CurrencyTransferTelemetryCounterThrottleHundredthsPercent = game:DefineFastInt("CurrencyTransferTelemetryCounterThrottleHundredthsPercent", 0)
 
 return {

@@ -1,4 +1,7 @@
-﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -19,23 +22,23 @@ return function(Frame)
 	local IsViewMatch1 = Frame.view == ViewTypeModule.Compact
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(Vector2.new(0, 0))
 	local Elements = {}
-	local v1: number = if IsViewMatch or IsViewMatch1 then 4 else 6
+	local A: number = if IsViewMatch or IsViewMatch1 then 4 else 6
 	
 	if ItemData.assetsInBundle then
-		for i, value in ItemData.assetsInBundle do
+		for i, Value in ItemData.assetsInBundle do
 			Elements["AssetItemCard" .. i] = ReactModule.createElement(ItemCard, {
 				Size = UseBindingResult:map(function(p1): UDim2
-					-- upvalues: GetItemWidthFunction (upval), v1 (copy), UseTokensResult (copy)
-					return UDim2.new(0, GetItemWidthFunction(p1.X, v1, UseTokensResult.Gap.Medium), 1, 0)
+					-- upvalues: GetItemWidthFunction (upval), A (copy), UseTokensResult (copy)
+					return UDim2.new(0, GetItemWidthFunction(p1.X, A, UseTokensResult.Gap.Medium), 1, 0)
 				end),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				headerSlot = ReactModule.createElement(ItemCardHeader, { LayoutOrder = 1 }, ReactModule.createElement(ItemCardThumbnail, {
-					url = "rbxthumb://type=Asset&id=" .. value.id .. "&w=420&h=420"
+					url = "rbxthumb://type=Asset&id=" .. Value.id .. "&w=420&h=420"
 				})),
-				footerSlot = if value.name then ReactModule.createElement(FoundationModule.Text, {
+				footerSlot = if Value.name then ReactModule.createElement(FoundationModule.Text, {
 					tag = "auto-y text-body-small content-emphasis text-truncate-split text-align-x-left size-full-0 text-wrap",
 					LayoutOrder = 2,
-					Text = value.name
+					Text = Value.name
 				}) else nil
 			})
 		end

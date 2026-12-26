@@ -1,4 +1,7 @@
-﻿local CollectionService = game:GetService("CollectionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local CollectionService = game:GetService("CollectionService")
 local Parent = script:FindFirstAncestor("SearchResults").Parent
 local VideoUtilsModule = require(Parent.VideoUtils)
 local ReadingOrderPosition = VideoUtilsModule.ReadingOrderPosition
@@ -18,7 +21,7 @@ local function getFirstTwoAnchors(ScrollingFrame, Largest)
 			local AbsolutePosition = Frame.AbsolutePosition
 			local AbsoluteSize = Frame.AbsoluteSize
 			
-			if AbsoluteSize.X > 0 and AbsoluteSize.Y > 0 then
+			if not (AbsoluteSize.X <= 0 or AbsoluteSize.Y <= 0) then
 				local GetResult = ReadingOrderPosition.get(AbsolutePosition.Y, AbsolutePosition.X, AbsoluteSize.Y, Largest)
 				
 				if v2 == nil or GetResult < v2 then

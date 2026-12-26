@@ -1,4 +1,7 @@
-﻿local IAPExperience = script:FindFirstAncestor("IAPExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local IAPExperience = script:FindFirstAncestor("IAPExperience")
 local CheckUserPurchaseSettingsFailureReasonModule = require(IAPExperience.Enums.CheckUserPurchaseSettingsFailureReason)
 local EconomicRestrictionsViolationTypeModule = require(IAPExperience.Enums.EconomicRestrictionsViolationType)
 

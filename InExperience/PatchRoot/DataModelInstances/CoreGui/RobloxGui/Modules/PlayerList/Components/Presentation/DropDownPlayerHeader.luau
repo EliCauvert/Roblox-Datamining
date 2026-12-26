@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
@@ -64,6 +67,7 @@ function DropDownPlayerHeader.render(p1)
 		end, function(p3)
 			-- upvalues: p1 (upval), FFlagEnableVerifiedBadgeStore (upval), UserLibModule (upval), CryoModule (upval), FFlagPlayerListFixDropDownVerifiedBadgeSizeModule (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), RoactModule (upval), p2 (copy), EmojiTextLabel (upval), Emoji (upval), NormalizeFontFaceFunction (upval)
 			local Player = p1.props.player
+			local ShowVerifiedBadge = if FFlagEnableVerifiedBadgeStore then p1.props.showVerifiedBadge else UserLibModule.Utils.isPlayerVerified(Player)
 			local JoinResult = CryoModule.Dictionary.join(p3.Font.Header2, {
 				Font = p3.Tokens.Typography.TitleLarge.Font,
 				RelativeSize = if FFlagPlayerListFixDropDownVerifiedBadgeSizeModule and FFlagCoreUiMigrateUIBloxToFoundation then CryoModule.None else nil
@@ -95,7 +99,7 @@ function DropDownPlayerHeader.render(p1)
 							Padding = UDim.new(0, 0),
 							VerticalAlignment = Enum.VerticalAlignment.Center
 						}),
-						DisplayName = (if FFlagEnableVerifiedBadgeStore then p1.props.showVerifiedBadge else UserLibModule.Utils.isPlayerVerified(Player)) and RoactModule.createElement(EmojiTextLabel, {
+						DisplayName = ShowVerifiedBadge and RoactModule.createElement(EmojiTextLabel, {
 							fluidSizing = false,
 							LayoutOrder = 1,
 							BackgroundTransparency = 1,

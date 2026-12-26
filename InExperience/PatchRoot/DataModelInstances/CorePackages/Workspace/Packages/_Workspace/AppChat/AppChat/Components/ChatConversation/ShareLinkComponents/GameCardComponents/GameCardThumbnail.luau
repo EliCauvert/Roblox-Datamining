@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -8,8 +11,8 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local RoundedVariantModule = require(AppChat.Enums.RoundedVariant)
 local GetGameCardThumbnailCornerRadiiModule = require(script.Parent.getGameCardThumbnailCornerRadii)
 local FFlagAppChatNativeFoundationCornerRadiiModule = require(AppChat.Flags.FFlagAppChatNativeFoundationCornerRadii)
-local config = { LayoutOrder = 0, aspectRatio = 1, Visible = true }
-local list = {
+local Config = { LayoutOrder = 0, aspectRatio = 1, Visible = true }
+local Keypoints = {
 	NumberSequenceKeypoint.new(0, 1),
 	NumberSequenceKeypoint.new(0.1, 1),
 	NumberSequenceKeypoint.new(0.4, 0),
@@ -17,8 +20,8 @@ local list = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), FFlagAppChatNativeFoundationCornerRadiiModule (copy), ReactModule (copy), Image (copy), GetGameCardThumbnailCornerRadiiModule (copy), RoundedVariantModule (copy), list (copy)
-	local UnionResult = CryoModule.Dictionary.union(config, p1)
+	-- upvalues: CryoModule (copy), Config (copy), UseTokensFunction (copy), FFlagAppChatNativeFoundationCornerRadiiModule (copy), ReactModule (copy), Image (copy), GetGameCardThumbnailCornerRadiiModule (copy), RoundedVariantModule (copy), Keypoints (copy)
+	local UnionResult = CryoModule.Dictionary.union(Config, p1)
 	local Size500 = UseTokensFunction().Size.Size_500
 	
 	if FFlagAppChatNativeFoundationCornerRadiiModule then
@@ -47,6 +50,13 @@ return ReactModule.memo(function(p1)
 				[RoundedVariantModule.TopRight] = 180 - Degrees
 			}
 		end, { UnionResult.aspectRatio })
+		local UseMemoResult1 = ReactModule.useMemo(function()
+			-- upvalues: ReactModule (upval), UnionResult (copy), UseMemoResult (copy), Keypoints (upval)
+			return ReactModule.createElement("UIGradient", {
+				Rotation = if UnionResult.roundedVariant then UseMemoResult[UnionResult.roundedVariant] else 0,
+				Transparency = NumberSequence.new(Keypoints)
+			})
+		end, { UnionResult.roundedVariant, UseMemoResult })
 		
 		return ReactModule.createElement(Image, {
 			ZIndex = 0,
@@ -66,15 +76,7 @@ return ReactModule.memo(function(p1)
 				tag = "size-full",
 				Image = UnionResult.gameThumbnail,
 				Visible = UnionResult.Visible
-			}, {
-				TransparencyGradient = ReactModule.useMemo(function()
-					-- upvalues: ReactModule (upval), UnionResult (copy), UseMemoResult (copy), list (upval)
-					return ReactModule.createElement("UIGradient", {
-						Rotation = if UnionResult.roundedVariant then UseMemoResult[UnionResult.roundedVariant] else 0,
-						Transparency = NumberSequence.new(list)
-					})
-				end, { UnionResult.roundedVariant, UseMemoResult })
-			})
+			}, { TransparencyGradient = UseMemoResult1 })
 		})
 	end
 end)

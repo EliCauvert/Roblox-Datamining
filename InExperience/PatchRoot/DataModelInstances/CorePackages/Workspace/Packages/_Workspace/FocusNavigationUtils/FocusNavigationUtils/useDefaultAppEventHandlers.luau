@@ -1,4 +1,7 @@
-﻿local FocusNavigationUtils = script:FindFirstAncestor("FocusNavigationUtils")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local FocusNavigationUtils = script:FindFirstAncestor("FocusNavigationUtils")
 local Parent = FocusNavigationUtils.Parent
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
@@ -13,11 +16,17 @@ local FocusNavigableSurfaceIdentifierEnumModule = require(FocusNavigationUtils.F
 local UseDescendantHasFocusModule = require(FocusNavigationUtils.useDescendantHasFocus)
 local UseRegistryEntryFunction = require(FocusNavigationUtils.FocusNavigableSurfaceRegistry).useRegistryEntry
 
-local function _(ScrollingFrame)
-	return if ScrollingFrame == nil then nil elseif ScrollingFrame:IsA("ScrollingFrame") then ScrollingFrame else ScrollingFrame:FindFirstAncestorWhichIsA("ScrollingFrame")
+local function getScrollableAncestor(ScrollingFrame)
+	if ScrollingFrame == nil then
+		return nil
+	elseif ScrollingFrame:IsA("ScrollingFrame") then
+		return ScrollingFrame
+	else
+		return ScrollingFrame:FindFirstAncestorWhichIsA("ScrollingFrame")
+	end
 end
 
-local _ = function(ScrollFrame, Y: number)
+local function scrollTo(ScrollFrame, Y: number)
 	if ScrollFrame ~= nil then
 		local YDelta = ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y
 		
@@ -51,10 +60,10 @@ function useDefaultAppEventHandlers()
 	
 	return (ReactModule.useMemo(function()
 		-- upvalues: UseDescendantHasFocusModuleResult (copy), FocusNavigationEventNameEnumModule (upval), InputHandlersModule (upval), CanGoBackFunction (upval), UseNavigationResult (copy), UseSelectorResult (copy), UseFocusRegistryEntryResult1 (copy), FFlagFixDoubleBackNav (upval), UseFocusRegistryEntryResult (copy), UseRegistryEntryResult (copy), HasUseFocusedGuiObjectResult (copy), UseFocusedGuiObjectResult1 (copy)
-		local t = {}
+		local T = {}
 		
 		if not UseDescendantHasFocusModuleResult then
-			t[FocusNavigationEventNameEnumModule.NavigateBack] = {
+			T[FocusNavigationEventNameEnumModule.NavigateBack] = {
 				handler = InputHandlersModule.onRelease(function(p1)
 					-- upvalues: CanGoBackFunction (upval), UseNavigationResult (upval), UseSelectorResult (upval), UseFocusRegistryEntryResult1 (upval), FFlagFixDoubleBackNav (upval)
 					if CanGoBackFunction(UseNavigationResult) then
@@ -70,7 +79,7 @@ function useDefaultAppEventHandlers()
 			}
 		end
 		if UseFocusRegistryEntryResult and UseRegistryEntryResult ~= nil then
-			t[FocusNavigationEventNameEnumModule.Search] = {
+			T[FocusNavigationEventNameEnumModule.Search] = {
 				handler = InputHandlersModule.onRelease(function(_)
 					-- upvalues: UseFocusRegistryEntryResult (upval), UseRegistryEntryResult (upval)
 					UseFocusRegistryEntryResult()
@@ -86,7 +95,7 @@ function useDefaultAppEventHandlers()
 			}
 		end
 		if HasUseFocusedGuiObjectResult then
-			t[FocusNavigationEventNameEnumModule.ScrollDown] = {
+			T[FocusNavigationEventNameEnumModule.ScrollDown] = {
 				handler = InputHandlersModule.onRelease(function(_)
 					-- upvalues: UseFocusedGuiObjectResult1 (upval)
 					if UseFocusedGuiObjectResult1 ~= nil then
@@ -101,7 +110,7 @@ function useDefaultAppEventHandlers()
 					end
 				end)
 			}
-			t[FocusNavigationEventNameEnumModule.ScrollUp] = {
+			T[FocusNavigationEventNameEnumModule.ScrollUp] = {
 				handler = InputHandlersModule.onRelease(function(_)
 					-- upvalues: UseFocusedGuiObjectResult1 (upval)
 					if UseFocusedGuiObjectResult1 ~= nil then
@@ -117,7 +126,7 @@ function useDefaultAppEventHandlers()
 				end)
 			}
 		end
-		return t
+		return T
 	end, {
 		UseNavigationResult, UseRegistryEntryResult, UseFocusRegistryEntryResult,
 		UseFocusRegistryEntryResult1, UseDescendantHasFocusModuleResult,

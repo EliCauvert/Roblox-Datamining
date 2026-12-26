@@ -1,10 +1,14 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local HttpService = game:GetService("HttpService")
 local SessionService = game:GetService("SessionService")
 local UserSignals = script:FindFirstAncestor("UserSignals")
 local Parent = UserSignals.Parent
 local SessionType = require(Parent.RobloxAppSessionization).SessionType
+local HttpModule = require(Parent.Http)
 local _ = require(Parent.RobloxAppEnums)
-local Url = require(Parent.Http).Url
+local Url = HttpModule.Url
 local _ = require(UserSignals.UserSignalTypes)
 local FFlagLuaAppAddSessionIdToUserSignals = require(Parent.SharedFlags).FFlagLuaAppAddSessionIdToUserSignals
 
@@ -14,13 +18,13 @@ return function(Callback, List)
 	local Text = tostring(DateTime.now().UnixTimestampMillis)
 	local UserSignalEvents = {}
 	
-	for _, value in List do
+	for _, Value in List do
 		table.insert(UserSignalEvents, {
-			signalValue = value.signalValue,
+			signalValue = Value.signalValue,
 			timestampMs = Text,
-			signalValueType = value.signalValueType,
-			signalEntity = value.signalEntity,
-			signalType = value.signalType,
+			signalValueType = Value.signalValueType,
+			signalEntity = Value.signalEntity,
+			signalType = Value.signalType,
 			omniSessionId = Metadata
 		})
 	end

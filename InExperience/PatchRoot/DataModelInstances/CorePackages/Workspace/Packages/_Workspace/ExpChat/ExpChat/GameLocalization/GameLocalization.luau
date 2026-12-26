@@ -1,8 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("ExpChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("ExpChat").Parent
 local ReactModule = require(Parent.React)
 local Dictionary = require(Parent.llama).Dictionary
 
-local function _(p1)
+local function getConnect(p1)
 	-- upvalues: Dictionary (copy), ReactModule (copy)
 	return function(Callback)
 		-- upvalues: Dictionary (upval), ReactModule (upval), p1 (copy)

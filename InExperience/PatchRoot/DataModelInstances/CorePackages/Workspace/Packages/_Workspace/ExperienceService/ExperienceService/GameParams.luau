@@ -1,54 +1,57 @@
-﻿local _ = require(script.Parent.GameProtocolTypes)
-local GameParamsModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local _ = require(script.Parent.GameProtocolTypes)
+local Module = {
 	new = function()
 		return { referralPage = "LuaChat" }
 	end
 }
 
-function GameParamsModule.fromPlaceId(PlaceId, IsTeamTest)
-	-- upvalues: GameParamsModule (copy)
-	local NewGameParams = GameParamsModule.new()
-	NewGameParams.placeId = PlaceId
-	NewGameParams.isTeamTest = IsTeamTest
+function Module.fromPlaceId(PlaceId, IsTeamTest)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
+	NewModule.placeId = PlaceId
+	NewModule.isTeamTest = IsTeamTest
 	
-	return NewGameParams
+	return NewModule
 end
 
-function GameParamsModule.fromUserId(UserId, PlaceId)
-	-- upvalues: GameParamsModule (copy)
-	local NewGameParams = GameParamsModule.new()
-	NewGameParams.userId = UserId
-	NewGameParams.placeId = PlaceId
+function Module.fromUserId(UserId, PlaceId)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
+	NewModule.userId = UserId
+	NewModule.placeId = PlaceId
 	
-	return NewGameParams
+	return NewModule
 end
 
-function GameParamsModule.fromPlaceInstance(PlaceId, GameInstanceId)
-	-- upvalues: GameParamsModule (copy)
-	local NewGameParams = GameParamsModule.new()
-	NewGameParams.placeId = PlaceId
-	NewGameParams.gameInstanceId = GameInstanceId
+function Module.fromPlaceInstance(PlaceId, GameInstanceId)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
+	NewModule.placeId = PlaceId
+	NewModule.gameInstanceId = GameInstanceId
 	
-	return NewGameParams
+	return NewModule
 end
 
-function GameParamsModule.fromConversationId(PlaceId, ConversationId)
-	-- upvalues: GameParamsModule (copy)
-	local NewGameParams = GameParamsModule.new()
-	NewGameParams.placeId = PlaceId
-	NewGameParams.conversationId = ConversationId
+function Module.fromConversationId(PlaceId, ConversationId)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
+	NewModule.placeId = PlaceId
+	NewModule.conversationId = ConversationId
 	
-	return NewGameParams
+	return NewModule
 end
 
-function GameParamsModule.fromParams(List)
-	-- upvalues: GameParamsModule (copy)
-	local NewGameParams = GameParamsModule.new()
+function Module.fromParams(List)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
 	
-	for i, value in pairs(List) do
-		NewGameParams[i] = value
+	for i, Value in pairs(List) do
+		NewModule[i] = Value
 	end
-	return NewGameParams
+	return NewModule
 end
 
-return GameParamsModule
+return Module

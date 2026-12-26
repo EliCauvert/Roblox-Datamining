@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local SignalsModule = require(Parent.Signals)
 local TutilsModule = require(Parent.tutils)
@@ -9,7 +12,7 @@ local DefaultSettingsModule = require(ExpChat.installReducer.BubbleChat.DefaultS
 return function()
 	-- upvalues: DefaultSettingsModule (copy), ExpChat (copy), CreateSignalFunction (copy), TutilsModule (copy), CreateComputedFunction (copy)
 	local ConfigModule = require(ExpChat.Config)
-	local config = {
+	local Data = {
 		HeightScale = 1,
 		WidthScale = 1,
 		FontFace = ConfigModule.ChatWindowFont,
@@ -21,7 +24,7 @@ return function()
 		BackgroundTransparency = ConfigModule.ChatWindowBackgroundTransparency,
 		SpatialPanelTextSize = ConfigModule.ChatWindowSpatialPanelTextSize
 	}
-	local config1 = {
+	local Data1 = {
 		BackgroundTransparency = ConfigModule.ChatInputBarBackgroundTransparency,
 		BackgroundColor3 = ConfigModule.ChatInputBarBackgroundColor,
 		TextSize = ConfigModule.ChatInputBarTextSize,
@@ -34,7 +37,7 @@ return function()
 		KeyboardKeyCode = ConfigModule.ChatInputBarDefaultFocusKeyCode,
 		AutocompleteEnabled = ConfigModule.ChatInputBarDefaultAutocompleteEnabled
 	}
-	local config2 = {
+	local Properties = {
 		BackgroundTransparency = ConfigModule.ChannelTabsSettings.BackgroundTransparency,
 		BackgroundColor3 = ConfigModule.ChannelTabsSettings.BackgroundColor3,
 		HoverBackgroundColor3 = ConfigModule.ChannelTabsSettings.HoverBackgroundColor3,
@@ -46,9 +49,9 @@ return function()
 		TextStrokeTransparency = ConfigModule.ChannelTabsSettings.TextStrokeTransparency
 	}
 	local Signal, Signal2 = CreateSignalFunction(table.clone(DefaultSettingsModule), TutilsModule.deepEqual)
-	local Signal1, Signal2_1 = CreateSignalFunction(config, TutilsModule.deepEqual)
-	local Signal3, Signal2_2 = CreateSignalFunction(config1, TutilsModule.deepEqual)
-	local Signal4, Signal2_3 = CreateSignalFunction(config2, TutilsModule.deepEqual)
+	local Signal1, Signal2_1 = CreateSignalFunction(Data, TutilsModule.deepEqual)
+	local Signal3, Signal2_2 = CreateSignalFunction(Data1, TutilsModule.deepEqual)
+	local Signal4, Signal2_3 = CreateSignalFunction(Properties, TutilsModule.deepEqual)
 	
 	return {
 		getBubbleChatSettings = Signal,
@@ -65,8 +68,8 @@ return function()
 				-- upvalues: p1 (copy)
 				local Copy = table.clone(Tbl)
 				
-				for i, value in pairs(p1) do
-					Copy[i] = value
+				for i, Value in pairs(p1) do
+					Copy[i] = Value
 				end
 				return Copy
 			end)
@@ -77,8 +80,8 @@ return function()
 				-- upvalues: p2 (copy)
 				local Copy = table.clone(Tbl)
 				
-				for i, value in pairs(p2) do
-					Copy[i] = value
+				for i, Value in pairs(p2) do
+					Copy[i] = Value
 				end
 				return Copy
 			end)
@@ -89,8 +92,8 @@ return function()
 				-- upvalues: p3 (copy)
 				local Copy = table.clone(Tbl)
 				
-				for i, value in pairs(p3) do
-					Copy[i] = value
+				for i, Value in pairs(p3) do
+					Copy[i] = Value
 				end
 				return Copy
 			end)
@@ -101,8 +104,8 @@ return function()
 				-- upvalues: p4 (copy)
 				local Copy = table.clone(Tbl)
 				
-				for i, value in pairs(p4) do
-					Copy[i] = value
+				for i, Value in pairs(p4) do
+					Copy[i] = Value
 				end
 				return Copy
 			end)

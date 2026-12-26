@@ -1,18 +1,24 @@
-﻿local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.7ms ]]
+
+local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
 local Parent = AvatarExperienceControlBar.Parent
 local ReactModule = require(Parent.React)
 local UserLibModule = require(Parent.UserLib)
+local NavigationModule = require(Parent.Navigation)
 local AvatarExperienceNavigationModule = require(Parent.AvatarExperienceNavigation)
+local LocalizationModule = require(Parent.Localization)
 local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
+local AvatarExperienceAnalyticsModule = require(Parent.AvatarExperienceAnalytics)
 local FoundationModule = require(Parent.Foundation)
 local SelectColorAdjustmentButtonColor = AvatarExperienceCommonModule.State.Selectors.selectColorAdjustmentButtonColor
 local SelectHasDynamicHead = AvatarExperienceCommonModule.State.Selectors.selectHasDynamicHead
-local SlotBasedEditorAnalytics = require(Parent.AvatarExperienceAnalytics).Surfaces.SlotBasedEditorAnalytics
+local SlotBasedEditorAnalytics = AvatarExperienceAnalyticsModule.Surfaces.SlotBasedEditorAnalytics
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
-local UseNavigationFunction = require(Parent.Navigation).useNavigation
+local UseNavigationFunction = NavigationModule.useNavigation
 local UseAvatarRouteFunction = AvatarExperienceNavigationModule.AvatarRoute.Hooks.useAvatarRoute
 local UseSemanticTokensModule = require(AvatarExperienceControlBar.Hooks.useSemanticTokens)
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseUndoRedoBarViewModelModule = require(script.Parent.UndoRedoBar.useUndoRedoBarViewModel)
 local IconName = FoundationModule.Enums.IconName
 local PopoverAlign = FoundationModule.Enums.PopoverAlign
@@ -35,7 +41,7 @@ local FFlagControlBarUseProfileFrameThumbnail = AvatarExperienceFlagsModule.FFla
 local FFlagAXPPEReturnToEntrySurface = require(Parent.SharedFlags).FFlagAXPPEReturnToEntrySurface
 local FFlagEditProfileImageV2Enabled = require(Parent.SharedFlags).FFlagEditProfileImageV2Enabled
 local AvatarHeadShot = Constants.RbxthumbTypes.AvatarHeadShot
-local config = {
+local Set = {
 	[AvatarScreen.Catalog] = true,
 	[AvatarScreen.AvatarEditor] = true,
 	[AvatarScreen.MySharedAvatars] = true,
@@ -49,14 +55,14 @@ local function selectUserId(p1)
 end
 
 return function(p1)
-	-- upvalues: UseSemanticTokensModule (copy), UseNavigationFunction (copy), FFlagAXUseProfileIconEntryPoint (copy), FFlagAXPPEReturnToEntrySurface (copy), UseAvatarRouteFunction (copy), AvatarScreen (copy), UseSelectorFunction (copy), SelectColorAdjustmentButtonColor (copy), selectUserId (copy), FFlagMeProfileEntryTooltipEnabled (copy), UseMeProfileEntryTooltipModule (copy), config (copy), UseLocalizationFunction (copy), FFlagAXAvatarSharingEntryPoint (copy), ReactModule (copy), SlotBasedEditorAnalytics (copy), MenuItemEnumModule (copy), FFlagEditProfileImageV2Enabled (copy), FFlagAXFavoritesManagerNavEntry (copy), FFlagAXHideHeadAdjustmentForDefaultHead (copy), SelectHasDynamicHead (copy), FFlagAXResetAvatarButton (copy), UseUndoRedoBarViewModelModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), AvatarHeadShot (copy), FFlagControlBarUseProfileFrameThumbnail (copy), FFlagMeProfileEntryTooltipVerticalCenter (copy), PopoverAlign (copy), FFlagAXMigrateBuilderIcons (copy), IconName (copy)
+	-- upvalues: UseSemanticTokensModule (copy), UseNavigationFunction (copy), FFlagAXUseProfileIconEntryPoint (copy), FFlagAXPPEReturnToEntrySurface (copy), UseAvatarRouteFunction (copy), AvatarScreen (copy), UseSelectorFunction (copy), SelectColorAdjustmentButtonColor (copy), selectUserId (copy), FFlagMeProfileEntryTooltipEnabled (copy), UseMeProfileEntryTooltipModule (copy), Set (copy), UseLocalizationFunction (copy), FFlagAXAvatarSharingEntryPoint (copy), ReactModule (copy), SlotBasedEditorAnalytics (copy), MenuItemEnumModule (copy), FFlagEditProfileImageV2Enabled (copy), FFlagAXFavoritesManagerNavEntry (copy), FFlagAXHideHeadAdjustmentForDefaultHead (copy), SelectHasDynamicHead (copy), FFlagAXResetAvatarButton (copy), UseUndoRedoBarViewModelModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), AvatarHeadShot (copy), FFlagControlBarUseProfileFrameThumbnail (copy), FFlagMeProfileEntryTooltipVerticalCenter (copy), PopoverAlign (copy), FFlagAXMigrateBuilderIcons (copy), IconName (copy)
 	local UseSemanticTokensModuleResult = UseSemanticTokensModule()
 	local UseNavigationResult = UseNavigationFunction()
 	local UseAvatarRouteResult = if FFlagAXUseProfileIconEntryPoint or FFlagAXPPEReturnToEntrySurface then UseAvatarRouteFunction() else nil
 	local IsNameMatch: boolean = FFlagAXUseProfileIconEntryPoint and (UseAvatarRouteResult ~= nil and UseAvatarRouteResult.opaque.name == AvatarScreen.Profile)
 	local UseSelectorResult = UseSelectorFunction(SelectColorAdjustmentButtonColor)
 	local UseSelectorResult1 = UseSelectorFunction(selectUserId)
-	local UseMeProfileEntryTooltipModuleResult = if FFlagMeProfileEntryTooltipEnabled then UseMeProfileEntryTooltipModule(UseAvatarRouteResult ~= nil and (UseAvatarRouteResult.isVisible and (not UseAvatarRouteResult.isOverlayVisible and (UseAvatarRouteResult.current.key == UseNavigationResult.state.key and config[UseAvatarRouteResult.current.name] == true))), if UseAvatarRouteResult then UseAvatarRouteResult.current.key else nil) else nil
+	local UseMeProfileEntryTooltipModuleResult = if FFlagMeProfileEntryTooltipEnabled then UseMeProfileEntryTooltipModule(UseAvatarRouteResult ~= nil and (UseAvatarRouteResult.isVisible and (not UseAvatarRouteResult.isOverlayVisible and (UseAvatarRouteResult.current.key == UseNavigationResult.state.key and Set[UseAvatarRouteResult.current.name] == true))), if UseAvatarRouteResult then UseAvatarRouteResult.current.key else nil) else nil
 	local UseLocalizationResult = UseLocalizationFunction({
 		adjustAccessory = "Feature.Avatar.Label.Title.AccessoryAdjustment",
 		bodyShape = "Feature.Avatar.Label.Title.BodyShape",
@@ -117,13 +123,13 @@ return function(p1)
 		end, { UseNavigationResult })
 	end
 	local UseResult8 = ReactModule.useCallback(function()
-		-- upvalues: UseNavigationResult (copy), FFlagEditProfileImageV2Enabled (upval), UseAvatarRouteResult (ref), FFlagAXUseProfileIconEntryPoint (upval), config (upval), AvatarScreen (upval), FFlagMeProfileEntryTooltipEnabled (upval), UseMeProfileEntryTooltipModuleResult (ref), FFlagAXPPEReturnToEntrySurface (upval), SlotBasedEditorAnalytics (upval), MenuItemEnumModule (upval)
+		-- upvalues: UseNavigationResult (copy), FFlagEditProfileImageV2Enabled (upval), UseAvatarRouteResult (ref), FFlagAXUseProfileIconEntryPoint (upval), Set (upval), AvatarScreen (upval), FFlagMeProfileEntryTooltipEnabled (upval), UseMeProfileEntryTooltipModuleResult (ref), FFlagAXPPEReturnToEntrySurface (upval), SlotBasedEditorAnalytics (upval), MenuItemEnumModule (upval)
 		local Key = if UseNavigationResult.state and UseNavigationResult.state.key then UseNavigationResult.state.key else nil
 		
 		if FFlagEditProfileImageV2Enabled then
 			local Name = if UseAvatarRouteResult then UseAvatarRouteResult.opaque.name else Key
 			
-			if FFlagAXUseProfileIconEntryPoint and config[Name] then
+			if FFlagAXUseProfileIconEntryPoint and Set[Name] then
 				UseNavigationResult.navigate(AvatarScreen.Profile, {
 					entryOrigin = {
 						screenName = Name,
@@ -146,7 +152,7 @@ return function(p1)
 			end
 		else
 			local Name1 = if UseAvatarRouteResult then UseAvatarRouteResult.opaque.name else Key
-			local Profile = if FFlagAXUseProfileIconEntryPoint and config[Name1] then AvatarScreen.Profile else AvatarScreen.ProfilePictureEditorEmotes
+			local Profile = if FFlagAXUseProfileIconEntryPoint and Set[Name1] then AvatarScreen.Profile else AvatarScreen.ProfilePictureEditorEmotes
 			UseNavigationResult.navigate(Profile, if Profile == AvatarScreen.Profile then {
 				entryOrigin = {
 					screenName = Name1,
@@ -302,8 +308,8 @@ return function(p1)
 					id = MenuItemEnumModule.UndoRedoDivider
 				})
 				
-				for _, item in UseUndoRedoBarViewModelModuleResult.items do
-					table.insert(List, item)
+				for _, Item in UseUndoRedoBarViewModelModuleResult.items do
+					table.insert(List, Item)
 				end
 			end
 			return List

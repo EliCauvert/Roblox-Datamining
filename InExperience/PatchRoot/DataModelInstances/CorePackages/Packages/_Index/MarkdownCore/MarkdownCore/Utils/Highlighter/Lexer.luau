@@ -1,12 +1,15 @@
-﻿local LanguageModule = require(script.Language)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local LanguageModule = require(script.Language)
 local Keyword = LanguageModule.keyword
 local Builtin = LanguageModule.builtin
 local Libraries = LanguageModule.libraries
-local LexerModule = { language = LanguageModule }
+local Module = { language = LanguageModule }
 local Patterns = {}
-local t = {}
+local T = {}
 
-for i, value in {
+for i, Value in {
 	{ "^[%c%s]*[%a_][%w_]*[%c%s]*", "var" },
 	{ "^[%c%s]*0[xX][%da-fA-F_]+[%c%s]*", "number" },
 	{ "^[%c%s]*0[bB][01_]+[%c%s]*", "number" },
@@ -34,11 +37,11 @@ for i, value in {
 	},
 	{ "^.", "iden" }
 } do
-	Patterns[i] = value[1]
-	t[i] = value[2]
+	Patterns[i] = Value[1]
+	T[i] = Value[2]
 end
-function LexerModule.scan(Text)
-	-- upvalues: Patterns (copy), t (copy), Keyword (copy), Builtin (copy), Libraries (copy), LexerModule (copy)
+function Module.scan(Text)
+	-- upvalues: Patterns (copy), T (copy), Keyword (copy), Builtin (copy), Libraries (copy), Module (copy)
 	local Init = 1
 	local CountText = #Text
 	local Text1 = ""
@@ -46,7 +49,7 @@ function LexerModule.scan(Text)
 	local Text3 = ""
 	local v1 = ""
 	local Thread = coroutine.create(function()
-		-- upvalues: Init (ref), CountText (copy), Patterns (upval), Text (copy), t (upval), Keyword (upval), Builtin (upval), Text1 (ref), v1 (ref), Text2 (ref), Libraries (upval), Text3 (ref), LexerModule (upval)
+		-- upvalues: Init (ref), CountText (copy), Patterns (upval), Text (copy), T (upval), Keyword (upval), Builtin (upval), Text1 (ref), v1 (ref), Text2 (ref), Libraries (upval), Text3 (ref), Module (upval)
 		local Init1 = nil
 		local Builtin1 = nil
 		local Segment = nil
@@ -55,14 +58,14 @@ function LexerModule.scan(Text)
 			local StartIndex = nil
 			local EndIndex = nil
 			
-			for i, pattern in ipairs(Patterns) do
-				StartIndex, EndIndex = string.find(Text, pattern, Init)
+			for i, Pattern in ipairs(Patterns) do
+				StartIndex, EndIndex = string.find(Text, Pattern, Init)
 				
 				if StartIndex ~= nil then
 					Init = EndIndex + 1
 					Flag = true
 					Segment = string.sub(Text, StartIndex, EndIndex)
-					local Entry = t[i]
+					local Entry = T[i]
 					Builtin1 = Entry
 					
 					if Entry == "var" then
@@ -98,8 +101,8 @@ function LexerModule.scan(Text)
 								else
 									Init1 = EndIndex1
 									
-									for i1, value in LexerModule.scan((string.sub(Segment, StartIndex1, EndIndex1 - 1))) do
-										coroutine.yield(i1, value)
+									for i1, Value in Module.scan((string.sub(Segment, StartIndex1, EndIndex1 - 1))) do
+										coroutine.yield(i1, Value)
 									end
 									Flag1 = true
 								end
@@ -116,8 +119,6 @@ function LexerModule.scan(Text)
 					if not Builtin1 then break end
 					coroutine.yield(Builtin1, Segment)
 					break
-				else
-					continue
 				end
 			end
 			if not Flag then break end
@@ -134,9 +135,9 @@ function LexerModule.scan(Text)
 	end
 end
 
-function LexerModule.navigator()
-	-- upvalues: LexerModule (copy)
-	local config = {
+function Module.navigator()
+	-- upvalues: Module (copy)
+	local Data = {
 		Source = "",
 		_RealIndex = 0,
 		_UserIndex = 0,
@@ -150,56 +151,59 @@ function LexerModule.navigator()
 			p1._ScanThread = nil
 		end,
 		SetSource = function(p1, Source)
-			-- upvalues: LexerModule (upval)
+			-- upvalues: Module (upval)
 			p1.Source = Source
 			p1._RealIndex = 0
 			p1._UserIndex = 0
 			table.clear(p1.TokenCache)
 			p1._ScanThread = coroutine.create(function()
-				-- upvalues: LexerModule (upval), p1 (copy)
-				for i, value in LexerModule.scan(p1.Source) do
+				-- upvalues: Module (upval), p1 (copy)
+				for i, Value in Module.scan(p1.Source) do
 					p1._RealIndex += 1
-					p1.TokenCache[p1._RealIndex] = { i, value }
-					coroutine.yield(i, value)
+					p1.TokenCache[p1._RealIndex] = { i, Value }
+					coroutine.yield(i, Value)
 				end
 			end)
 		end
 	}
 	
-	function config.Next()
-		-- upvalues: config (copy)
-		config._UserIndex += 1
+	function Data.Next()
+		-- upvalues: Data (copy)
+		Data._UserIndex += 1
 		
-		if config._UserIndex <= config._RealIndex then
-			return table.unpack(config.TokenCache[config._UserIndex])
-		elseif coroutine.status(config._ScanThread) == "dead" then return end
-		local Success, Result, Resumed3 = coroutine.resume(config._ScanThread)
+		if Data._UserIndex <= Data._RealIndex then
+			return table.unpack(Data.TokenCache[Data._UserIndex])
+		elseif coroutine.status(Data._ScanThread) == "dead" then
+			return
+		end
+		local Success, Result, Resumed3 = coroutine.resume(Data._ScanThread)
 		
 		if not Success or not Result then return end
 		return Result, Resumed3
 	end
 	
-	function config.Peek(p2)
-		-- upvalues: config (copy)
-		local NewUserIndex = config._UserIndex + p2
+	function Data.Peek(p2)
+		-- upvalues: Data (copy)
+		local NewUserIndex = Data._UserIndex + p2
 		
-		if NewUserIndex > config._RealIndex then
-			if coroutine.status(config._ScanThread) == "dead" then return end
+		if not (NewUserIndex <= Data._RealIndex) then
+			if coroutine.status(Data._ScanThread) == "dead" then return end
 			local v2 = nil
 			local v3 = nil
 			
-			for _ = 1, NewUserIndex - config._RealIndex do
+			for _ = 1, NewUserIndex - Data._RealIndex do
 				local Success
-				Success, v2, v30 = coroutine.resume(config._ScanThread)
+				Success, v2, v30 = coroutine.resume(Data._ScanThread)
 				
 				if not Success and not v2 then break end
 			end
 			return v2, v3
-		elseif NewUserIndex <= 0 then return end
-		return table.unpack(config.TokenCache[NewUserIndex])
+		elseif NewUserIndex > 0 then
+			return table.unpack(Data.TokenCache[NewUserIndex])
+		end
 	end
 	
-	return config
+	return Data
 end
 
-return LexerModule
+return Module

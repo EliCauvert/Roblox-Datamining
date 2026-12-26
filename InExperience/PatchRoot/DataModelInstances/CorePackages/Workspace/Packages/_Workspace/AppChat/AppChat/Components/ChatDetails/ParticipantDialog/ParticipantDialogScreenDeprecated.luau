@@ -1,8 +1,12 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local EnumScreensModule = require(AppChat.EnumScreens)
 local ReactModule = require(Parent.React)
 local RoactRoduxModule = require(Parent.RoactRodux)
+local SocialCommonModule = require(Parent.SocialCommon)
 local GenericDialogTypeModule = require(script.Parent.Parent.Dialogs.GenericDialogType)
 local LoggerModule = require(script.Parent.Logger)
 local ParticipantDialogContainerDeprecatedModule = require(script.Parent.ParticipantDialogContainerDeprecated)
@@ -10,7 +14,7 @@ local ConnectAnalyticsModule = require(AppChat.LegacyAnalytics.connectAnalytics)
 local RoactChatAnalyticsModule = require(AppChat.LegacyAnalytics.RoactChatAnalytics)
 local CreateConversationModule = require(AppChat.Conversations.Thunks.createConversation)
 local ParseCreateConversationErrorsModule = require(AppChat.Conversations.Thunks.parseCreateConversationErrors)
-local ChatEntryPointNames = require(Parent.SocialCommon).Enums.ChatEntryPointNames
+local ChatEntryPointNames = SocialCommonModule.Enums.ChatEntryPointNames
 local EnteredChatFromEntryPointFunction = require(AppChat.Actions).EnteredChatFromEntryPoint
 local FFlagDisableBlockAndReport = require(Parent.SharedFlags).FFlagDisableBlockAndReport
 local ParticipantDialogScreenDeprecated = ReactModule.PureComponent:extend("ParticipantDialogScreenDeprecated")
@@ -40,8 +44,6 @@ function ParticipantDialogScreenDeprecated.init(p1)
 			LoggerModule:info("Navigate To UserProfile from {screen}")
 			p1.props.analytics:navigate(RoactChatAnalyticsModule.NavigationEvents.ChatDetailsProfile)
 			NavigateToLuaAppPagesScreenProp(p2, {})
-			
-			return
 		else
 			LoggerModule:warning("UserProfile page was not set in navigateToLuaAppPages screenProps")
 		end
@@ -58,11 +60,10 @@ function ParticipantDialogScreenDeprecated.init(p1)
 		end):catch(function(Err)
 			-- upvalues: LoggerModule (upval), p2 (copy), ParseCreateConversationErrorsModule (upval), p1 (upval), EnumScreensModule (upval)
 			LoggerModule:warning("Error creating 1:1 conversation for userId {}: {}", p2, (tostring(Err)))
+			local FeatureChatMessagePartyUnavailableWithUser: string = if ParseCreateConversationErrorsModule(Err) == "participant_chat_disabled" then "Feature.Chat.Message.PartyUnavailableWithUser" else "Feature.Toast.NetworkingError.SomethingIsWrong"
 			p1.props.navigation.navigate(EnumScreensModule.RoactChatToast, {
 				toastProps = {
-					toastContent = {
-						toastTitle = if ParseCreateConversationErrorsModule(Err) == "participant_chat_disabled" then "Feature.Chat.Message.PartyUnavailableWithUser" else "Feature.Toast.NetworkingError.SomethingIsWrong"
-					}
+					toastContent = { toastTitle = FeatureChatMessagePartyUnavailableWithUser }
 				}
 			})
 		end)
@@ -129,8 +130,10 @@ function ParticipantDialogScreenDeprecated:didMount()
 	LoggerModule:info("{screen} mounted")
 end
 
+local v1 = ConnectAnalyticsModule(function(Analytics)
+	return { analytics = Analytics }
+end)(ParticipantDialogScreenDeprecated)
+
 return (RoactRoduxModule.connect(nil, function(Dispatch)
 	return { dispatch = Dispatch }
-end)((ConnectAnalyticsModule(function(Analytics)
-	return { analytics = Analytics }
-end)(ParticipantDialogScreenDeprecated))))
+end)(v1))

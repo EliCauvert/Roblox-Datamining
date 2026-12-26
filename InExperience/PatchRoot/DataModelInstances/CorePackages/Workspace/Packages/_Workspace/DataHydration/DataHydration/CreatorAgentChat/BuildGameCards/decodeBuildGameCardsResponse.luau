@@ -1,12 +1,15 @@
-﻿local function decodeChips(ChipsUsedForGeneration)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local function decodeChips(ChipsUsedForGeneration)
 	local List = {}
 	
 	if typeof(ChipsUsedForGeneration) ~= "table" then
 		return List
 	end
-	for _, value in ChipsUsedForGeneration do
-		if typeof(value) == "string" and value ~= "" then
-			table.insert(List, value)
+	for _, Value in ChipsUsedForGeneration do
+		if typeof(Value) == "string" and Value ~= "" then
+			table.insert(List, Value)
 		end
 	end
 	return List
@@ -49,8 +52,8 @@ return function(p1)
 	end
 	local GameCards1 = {}
 	
-	for _, gameCard in GameCards do
-		local DecodeCardResult = decodeCard(gameCard)
+	for _, GameCard in GameCards do
+		local DecodeCardResult = decodeCard(GameCard)
 		
 		if DecodeCardResult ~= nil then
 			table.insert(GameCards1, DecodeCardResult)

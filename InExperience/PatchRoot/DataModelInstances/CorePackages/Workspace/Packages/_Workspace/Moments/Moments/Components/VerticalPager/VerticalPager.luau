@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.5ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -60,15 +63,15 @@ return function(Frame: Frame)
 	local KeyExtractorFunction = Frame.keyExtractor
 	local Analytics = Frame.analytics
 	local Tuning = Frame.tuning or {}
-	local DEFAULTSNAPSENSITIVITY = ConstantsModule.DEFAULT_SNAP_SENSITIVITY
-	local DEFAULTANIMATIONSPEED = ConstantsModule.DEFAULT_ANIMATION_SPEED
+	local DefaultSnapSensitivity = ConstantsModule.DEFAULT_SNAP_SENSITIVITY
+	local DefaultAnimationSpeed = ConstantsModule.DEFAULT_ANIMATION_SPEED
 	
 	if FFlagMomentsFeedSwipeSensitivityConfigModule then
-		DEFAULTSNAPSENSITIVITY = FIntMomentsFeedSnapSensitivityMilliModule / 1000
-		DEFAULTANIMATIONSPEED = FIntMomentsFeedAnimationSpeedModule
+		DefaultSnapSensitivity = FIntMomentsFeedSnapSensitivityMilliModule / 1000
+		DefaultAnimationSpeed = FIntMomentsFeedAnimationSpeedModule
 	end
-	local SnapSensitivity = Tuning.snapSensitivity or DEFAULTSNAPSENSITIVITY
-	local AnimationSpeed = Tuning.animationSpeed or DEFAULTANIMATIONSPEED
+	local SnapSensitivity = Tuning.snapSensitivity or DefaultSnapSensitivity
+	local AnimationSpeed = Tuning.animationSpeed or DefaultAnimationSpeed
 	local Overscan = Tuning.overscan or ConstantsModule.DEFAULT_OVERSCAN
 	local OnEndReachedFunction = Frame.onEndReached
 	local EndReachedThreshold = Tuning.endReachedThreshold or ConstantsModule.DEFAULT_END_REACHED_THRESHOLD
@@ -77,9 +80,9 @@ return function(Frame: Frame)
 	local InitialIndex = Frame.initialIndex
 	local KeyboardNavigation = Tuning.keyboardNavigation or "global"
 	
-	local function _(p1, p2)
+	local function keyOf(Item, Index) --[[ Line: 134 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: KeyExtractorFunction (copy)
-		return if KeyExtractorFunction == nil then tostring(p2) else KeyExtractorFunction(p1, p2)
+		return if KeyExtractorFunction == nil then tostring(Index) else KeyExtractorFunction(Item, Index)
 	end
 	
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
@@ -134,20 +137,18 @@ return function(Frame: Frame)
 		OnEndReachedFunction
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: Analytics (copy), UseSignalStateResult (copy), UseSignalStateResult1 (copy), UseSignalStateResult2 (copy), KeyExtractorFunction (copy), UseRefResult1 (copy)
+		-- upvalues: Analytics (copy), UseSignalStateResult (copy), UseSignalStateResult1 (copy), UseSignalStateResult2 (copy), KeyExtractorFunction (copy), UseRefResult1 (copy), keyOf (copy)
 		local OnItemImpression: (any, any) -> () = if Analytics == nil then nil else Analytics.onItemImpression
 		
 		if OnItemImpression == nil or UseSignalStateResult <= 0 then return end
 		local UseSignalStateResultEntry = UseSignalStateResult1[UseSignalStateResult2]
 		
 		if UseSignalStateResultEntry == nil then return end
-		local Text = if KeyExtractorFunction == nil then tostring(UseSignalStateResult2) else KeyExtractorFunction(UseSignalStateResultEntry, UseSignalStateResult2)
+		local KeyOfResult = keyOf(UseSignalStateResultEntry, UseSignalStateResult2)
 		
-		if not UseRefResult1.current[Text] then
-			UseRefResult1.current[Text] = true
+		if not UseRefResult1.current[KeyOfResult] then
+			UseRefResult1.current[KeyOfResult] = true
 			OnItemImpression(UseSignalStateResult2, UseSignalStateResultEntry)
-			
-			return
 		end
 	end, {
 		UseSignalStateResult2,
@@ -206,7 +207,7 @@ return function(Frame: Frame)
 			
 			if UseSignalStateResultEntry ~= nil then
 				table.insert(Elements, ReactModule.createElement(MemoResult, {
-					key = if KeyExtractorFunction == nil then tostring(i) else KeyExtractorFunction(UseSignalStateResultEntry, i),
+					key = keyOf(UseSignalStateResultEntry, i),
 					index = i,
 					item = UseSignalStateResultEntry,
 					itemHeight = UseStateResult1,

@@ -1,27 +1,30 @@
-﻿local _ = require(script.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local _ = require(script.Parent.types)
 local DefaultFunction = require(script.Parent.assetSource).default
-local t = {}
+local T = {}
 
 return {
 	load = function(Key)
-		-- upvalues: t (ref), DefaultFunction (copy)
-		local Entry = t[Key]
+		-- upvalues: T (ref), DefaultFunction (copy)
+		local Entry = T[Key]
 		
 		if Entry then
 			return Entry
 		else
 			local v1 = DefaultFunction(Key):catch(function(Err)
-				-- upvalues: t (upval), Key (copy)
-				t[Key] = nil
+				-- upvalues: T (upval), Key (copy)
+				T[Key] = nil
 				error(Err)
 			end)
-			t[Key] = v1
+			T[Key] = v1
 			
 			return v1
 		end
 	end,
 	clearCache = function()
-		-- upvalues: t (ref)
-		t = {}
+		-- upvalues: T (ref)
+		T = {}
 	end
 }

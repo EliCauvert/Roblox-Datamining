@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -27,38 +30,46 @@ return function(p1)
 	
 	if UseFormFactorResult == FormFactor.MobileLandscape then
 		return nil
-	else
-		local IsUsePreferredInputModuleResultMatch: boolean = UsePreferredInputModuleResult == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and UsePreferredInputModuleResult == Enum.PreferredInput.MicroGamepad
-		
-		return if (UsePreferredInputModuleResult == Enum.PreferredInput.KeyboardAndMouse or IsUsePreferredInputModuleResultMatch) and p1.active then ReactModule.createElement(View, {
-			tag = "size-full",
-			padding = {
-				right = UDim.new(0, if FFlagMomentsAlignFeedNavArrowsWithHeaderModule then require(script.Parent.resolveFeedRightChromeInset)(UseDeviceInsetsResult, if UseCompositionLayoutResult == nil then nil else UseCompositionLayoutResult.margin, UseTokensResult.Padding.XLarge) else math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.XLarge))
-			},
-			ZIndex = p1.zIndex
-		}, {
-			NavControls = ReactModule.createElement(View, {
-				tag = "col align-x-center align-y-center position-center-right anchor-center-right auto-xy radius-circle clip bg-over-media-0"
-			}, {
-				PreviousButton = ReactModule.createElement(IconButton, {
-					isCircular = true,
-					LayoutOrder = 1,
-					icon = ChevronLargeUp,
-					isDisabled = p1.currentIndex == 1,
-					onActivated = p1.onScrollToPrevious,
-					size = FoundationModule.Enums.IconSize.Medium,
-					testId = if FFlagLuaAppAddTestIdsForArrow then "--moments-feed-nav-previous" else nil
-				}),
-				NextButton = ReactModule.createElement(IconButton, {
-					isCircular = true,
-					LayoutOrder = 2,
-					icon = ChevronLargeDown,
-					isDisabled = p1.currentIndex == p1.numItems,
-					onActivated = p1.onScrollToNext,
-					size = FoundationModule.Enums.IconSize.Medium,
-					testId = if FFlagLuaAppAddTestIdsForArrow then "--moments-feed-nav-next" else nil
-				})
-			})
-		}) else nil
 	end
+	local IsUsePreferredInputModuleResultMatch: boolean = UsePreferredInputModuleResult == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and UsePreferredInputModuleResult == Enum.PreferredInput.MicroGamepad
+	
+	if UsePreferredInputModuleResult ~= Enum.PreferredInput.KeyboardAndMouse and not IsUsePreferredInputModuleResultMatch then
+		return nil
+	end
+	if not p1.active then
+		return nil
+	end
+	local Largest = math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.XLarge)
+	
+	if FFlagMomentsAlignFeedNavArrowsWithHeaderModule then
+		Largest = require(script.Parent.resolveFeedRightChromeInset)(UseDeviceInsetsResult, if UseCompositionLayoutResult == nil then nil else UseCompositionLayoutResult.margin, UseTokensResult.Padding.XLarge)
+	end
+	return ReactModule.createElement(View, {
+		tag = "size-full",
+		padding = { right = UDim.new(0, Largest) },
+		ZIndex = p1.zIndex
+	}, {
+		NavControls = ReactModule.createElement(View, {
+			tag = "col align-x-center align-y-center position-center-right anchor-center-right auto-xy radius-circle clip bg-over-media-0"
+		}, {
+			PreviousButton = ReactModule.createElement(IconButton, {
+				isCircular = true,
+				LayoutOrder = 1,
+				icon = ChevronLargeUp,
+				isDisabled = p1.currentIndex == 1,
+				onActivated = p1.onScrollToPrevious,
+				size = FoundationModule.Enums.IconSize.Medium,
+				testId = if FFlagLuaAppAddTestIdsForArrow then "--moments-feed-nav-previous" else nil
+			}),
+			NextButton = ReactModule.createElement(IconButton, {
+				isCircular = true,
+				LayoutOrder = 2,
+				icon = ChevronLargeDown,
+				isDisabled = p1.currentIndex == p1.numItems,
+				onActivated = p1.onScrollToNext,
+				size = FoundationModule.Enums.IconSize.Medium,
+				testId = if FFlagLuaAppAddTestIdsForArrow then "--moments-feed-nav-next" else nil
+			})
+		})
+	})
 end

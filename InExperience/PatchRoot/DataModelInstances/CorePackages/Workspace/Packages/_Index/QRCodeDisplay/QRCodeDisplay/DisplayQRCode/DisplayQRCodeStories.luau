@@ -1,6 +1,10 @@
-﻿local QRCodeDisplay = script:FindFirstAncestor("QRCodeDisplay")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local QRCodeDisplay = script:FindFirstAncestor("QRCodeDisplay")
+local Parent = QRCodeDisplay.Parent
 local DisplayQRCodeModule = require(script.Parent.DisplayQRCode)
-local ReactModule = require(QRCodeDisplay.Parent.React)
+local ReactModule = require(Parent.React)
 local ECLevelsModule = require(QRCodeDisplay.Common.ECLevels)
 
 return {

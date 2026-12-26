@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local RoduxModule = require(Parent.Rodux)
 local RoactRoduxModule = require(Parent.RoactRodux)
@@ -14,7 +17,7 @@ local Style = {
 	fontName = require(Parent.Style).Constants.FontName.Gotham,
 	Tokens = { Global = { Size_350 = 28, Size_500 = 40 } }
 }
-local config = {
+local Config = {
 	ScreenSize = Vector2.new(500, 500),
 	SetAlias = { Aliases = { byUserId = { ["1"] = "foo" } } }
 }
@@ -30,9 +33,9 @@ local EnUs = Localization.new("en-us")
 
 return {
 	mockServices = function(p1)
-		-- upvalues: ReactModule (copy), RoactRoduxModule (copy), v13 (copy), config (copy), FoundationProvider (copy), ColorMode (copy), AppStyleProvider (copy), Style (copy), LocalizationProvider (copy), EnUs (copy), RoactServices (copy)
+		-- upvalues: ReactModule (copy), RoactRoduxModule (copy), v13 (copy), Config (copy), FoundationProvider (copy), ColorMode (copy), AppStyleProvider (copy), Style (copy), LocalizationProvider (copy), EnUs (copy), RoactServices (copy)
 		return (ReactModule.createElement(RoactServices.ServiceProvider, {}, {
-			storeProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = v13(config) }, {
+			storeProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = v13(Config) }, {
 				foundationProvider = ReactModule.createElement(FoundationProvider, { colorMode = ColorMode.Dark }, {
 					styleProvider = ReactModule.createElement(AppStyleProvider, { style = Style }, {
 						localizationProvider = ReactModule.createElement(LocalizationProvider, { localization = EnUs }, p1)

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local LocalizationService = game:GetService("LocalizationService")
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -20,6 +23,12 @@ return function(p1)
 		buyAction = "IAPExperience.PurchasePrompt.Action.Buy",
 		totalPrice = "IAPExperience.PurchasePrompt.Label.TotalPriceV2"
 	})
+	local UseMemoResult = ReactModule.useMemo(function(): string
+		-- upvalues: NumberLocalization (upval), p1 (copy), LocalizationService (upval), GetIconRichTextFunction (upval), IconName (upval)
+		local LocalizeResult = NumberLocalization.localize(p1.totalPrice, LocalizationService.RobloxLocaleId)
+		
+		return `{GetIconRichTextFunction(IconName.Robux)} {LocalizeResult}`
+	end, { p1.totalPrice, LocalizationService.RobloxLocaleId })
 	
 	return ReactModule.createElement(Dialog.Root, {
 		hasBackdrop = true,
@@ -29,8 +38,6 @@ return function(p1)
 			-- upvalues: p1 (copy)
 			if not p1.isPurchasing then
 				p1.onCancel()
-				
-				return
 			end
 		end, { p1.isPurchasing, p1.onCancel })
 	}, {
@@ -62,10 +69,7 @@ return function(p1)
 							LayoutOrder = 1,
 							tag = "auto-xy padding-y-xsmall text-title-medium text-align-x-right content-emphasis",
 							RichText = true,
-							Text = ReactModule.useMemo(function(): string
-								-- upvalues: NumberLocalization (upval), p1 (copy), LocalizationService (upval), GetIconRichTextFunction (upval), IconName (upval)
-								return `{GetIconRichTextFunction(IconName.Robux)} {NumberLocalization.localize(p1.totalPrice, LocalizationService.RobloxLocaleId)}`
-							end, { p1.totalPrice, LocalizationService.RobloxLocaleId })
+							Text = UseMemoResult
 						})
 					})
 				})

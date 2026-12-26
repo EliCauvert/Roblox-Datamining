@@ -1,8 +1,12 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
+local FoundationModule = require(Parent.Foundation)
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
 local SocialCountEnableKeys = require(ProfilePlatform.Common.Enums).SocialCountEnableKeys
-local AvatarGroupType = require(Parent.Foundation).Enums.AvatarGroupType
+local AvatarGroupType = FoundationModule.Enums.AvatarGroupType
 local FFlagEnableSocialTabsPage = require(Parent.SharedFlags).FFlagEnableSocialTabsPage
 
 return {

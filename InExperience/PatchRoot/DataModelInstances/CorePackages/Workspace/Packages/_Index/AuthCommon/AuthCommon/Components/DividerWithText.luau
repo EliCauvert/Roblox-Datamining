@@ -1,11 +1,14 @@
-﻿local Parent = script:FindFirstAncestor("AuthCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("AuthCommon").Parent
 local ReactModule = require(Parent.React)
 local GetTextSizeFunction = require(Parent.Style).GetTextSize
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
 
 return function(p1)
 	-- upvalues: GetTextSizeFunction (copy), ReactModule (copy), NormalizeFontFaceFunction (copy)
-	local X: number = GetTextSizeFunction(p1.text, p1.fontSize, p1.font, Vector2.new(1e999, p1.fontSize), { addTemporaryPadding = false }).X
+	local X: number = GetTextSizeFunction(p1.text, p1.fontSize, p1.font, Vector2.new(math.huge, p1.fontSize), { addTemporaryPadding = false }).X
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,

@@ -1,4 +1,7 @@
-﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local ReactModule = require(Parent.React)
 local ExpChatSharedModule = require(Parent.ExpChatShared)
@@ -8,7 +11,7 @@ local GetConversationMessageListStoreModule = require(Parent.AppChat.GetConversa
 local FFlagFriendsChatPaginateOlderMessagesModule = require(FriendsChat.Flags.FFlagFriendsChatPaginateOlderMessages)
 local NewResult = ExpChatSharedModule.Logger:new(script.Name)
 
-local function _(p1)
+local function hasStartedPagination(p1) --[[ Line: 24 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: GetConversationMessageListStoreModule (copy)
 	local Metadata = GetConversationMessageListStoreModule(false).getMetadata(p1, false)
 	
@@ -16,24 +19,27 @@ local function _(p1)
 end
 
 return function(p1, p2, p3): boolean
-	-- upvalues: ReactModule (copy), FFlagFriendsChatPaginateOlderMessagesModule (copy), GetConversationMessageListStoreModule (copy), FetchOlderMessagesModule (copy), FetchMessagePageModule (copy), NewResult (copy)
+	-- upvalues: ReactModule (copy), FFlagFriendsChatPaginateOlderMessagesModule (copy), GetConversationMessageListStoreModule (copy), FetchOlderMessagesModule (copy), FetchMessagePageModule (copy), NewResult (copy), hasStartedPagination (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: p2 (copy), FFlagFriendsChatPaginateOlderMessagesModule (upval), p1 (copy), GetConversationMessageListStoreModule (upval), FetchOlderMessagesModule (upval), FetchMessagePageModule (upval), NewResult (upval), p3 (copy), UseStateResult2 (copy)
+		-- upvalues: p2 (copy), FFlagFriendsChatPaginateOlderMessagesModule (upval), p1 (copy), GetConversationMessageListStoreModule (upval), FetchOlderMessagesModule (upval), FetchMessagePageModule (upval), NewResult (upval), p3 (copy), UseStateResult2 (copy), hasStartedPagination (upval)
 		if not p2 then return end
 		local Flag = false
+		local Flag1 = false
 		local MessagePageModule = nil
-		repeat
-			if FFlagFriendsChatPaginateOlderMessagesModule then
-				local Metadata = GetConversationMessageListStoreModule(false).getMetadata(p1, false)
-				
-				if Metadata == nil or not Metadata.isLoading and (Metadata.nextPageCursor == nil and not Metadata.fetchedOldest) then
-					MessagePageModule = FetchOlderMessagesModule(p1)
-					break
-				end
+		
+		if FFlagFriendsChatPaginateOlderMessagesModule then
+			if hasStartedPagination(p1) then
+				Flag1 = true
+			else
+				MessagePageModule = FetchOlderMessagesModule(p1)
 			end
+		else
+			Flag1 = true
+		end
+		if Flag1 then
 			MessagePageModule = FetchMessagePageModule(p1, nil)
-		until true
+		end
 		MessagePageModule:catch(function(Err)
 			-- upvalues: Flag (ref), NewResult (upval), p1 (upval)
 			if not Flag then

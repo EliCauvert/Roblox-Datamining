@@ -1,16 +1,20 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.0ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.MomentsTypes)
 
-local function _(p1)
+local function selectedEmoteId(p1) --[[ Line: 90 | Recovered 6 calls inlined by the compiler ]]
 	return if p1 == nil or p1.userReaction == nil then nil else p1.userReaction.emoteId
 end
 
-local _ = function(p1, EmoteId): boolean
-	return (if p1 == nil or p1.userReaction == nil then nil else p1.userReaction.emoteId) == EmoteId
+local function selectionsAgree(p1, p2): boolean
+	-- upvalues: selectedEmoteId (copy)
+	return selectedEmoteId(p1) == p2
 end
 
-local _ = function(p1, FeedItemId, p2)
+local function restrictionFromState(p1, FeedItemId, p2)
 	local CommentRestrictionsByCommentIdEntry = p1.commentRestrictionsByCommentId[p2]
 	local GlobalRestriction = p1.globalRestriction
 	
@@ -27,23 +31,23 @@ local _ = function(p1, FeedItemId, p2)
 	return GlobalRestriction
 end
 
-local _ = function(Key, Key1)
-	local t = {}
+local function transitionDeltas(Key, DesiredEmoteId) --[[ Line: 107 | Recovered 4 calls inlined by the compiler ]]
+	local T = {}
 	
-	if Key ~= nil and Key ~= Key1 then
-		t[Key] = -1
+	if Key ~= nil and Key ~= DesiredEmoteId then
+		T[Key] = -1
 	end
-	if Key1 ~= nil and Key1 ~= Key then
-		t[Key1] = (t[Key1] or 0) + 1
+	if DesiredEmoteId ~= nil and DesiredEmoteId ~= Key then
+		T[DesiredEmoteId] = (T[DesiredEmoteId] or 0) + 1
 	end
-	return t
+	return T
 end
 
 local function combineDeltas(Tbl, List)
 	local Copy = table.clone(Tbl)
 	
-	for i, value in List do
-		local v1 = (Copy[i] or 0) + value
+	for i, Value in List do
+		local v1 = (Copy[i] or 0) + Value
 		
 		if v1 == 0 then
 			Copy[i] = nil
@@ -56,18 +60,18 @@ end
 
 local function projectReactions(p1, RollbackState)
 	local Buffer = table.create(#p1.counts)
-	local t = {}
+	local T = {}
 	
-	for EmoteId, count in p1.counts do
+	for EmoteId, Count in p1.counts do
 		table.insert(Buffer, {
-			emoteId = count.emoteId,
-			count = math.max(0, count.count + (RollbackState.countDeltas[count.emoteId] or 0))
+			emoteId = Count.emoteId,
+			count = math.max(0, Count.count + (RollbackState.countDeltas[Count.emoteId] or 0))
 		})
-		t[count.emoteId] = true
+		T[Count.emoteId] = true
 	end
-	for EmoteId, countDelta in RollbackState.countDeltas do
-		if not t[EmoteId] and countDelta > 0 then
-			table.insert(Buffer, { emoteId = EmoteId, count = countDelta })
+	for EmoteId, CountDelta in RollbackState.countDeltas do
+		if not T[EmoteId] and CountDelta > 0 then
+			table.insert(Buffer, { emoteId = EmoteId, count = CountDelta })
 		end
 	end
 	return {
@@ -77,7 +81,7 @@ local function projectReactions(p1, RollbackState)
 end
 
 return function()
-	-- upvalues: SignalsModule (copy), projectReactions (copy), combineDeltas (copy)
+	-- upvalues: SignalsModule (copy), projectReactions (copy), combineDeltas (copy), transitionDeltas (copy), selectedEmoteId (copy)
 	local Signal, Signal2 = SignalsModule.createSignal({
 		globalRestriction = nil,
 		cooldownUntilMs = 0,
@@ -88,21 +92,21 @@ return function()
 	local Signal1, Signal2_1 = SignalsModule.createSignal(0)
 	local Flag = false
 	
-	local function _(Callback)
+	local function updateState(Callback)
 		-- upvalues: Flag (ref), Signal2 (copy), Signal (copy)
 		if not Flag then
 			Signal2(Callback(Signal(false)))
 		end
 	end
 	
-	local _ = function(p2, Generation, Status): boolean
+	local function updateIntentStatus(p2, Generation, Status): boolean
 		-- upvalues: Signal (copy), Flag (ref), Signal2 (copy)
 		local IntentsByCommentIdEntry = Signal(false).intentsByCommentId[p2]
 		
 		if Flag or IntentsByCommentIdEntry == nil or IntentsByCommentIdEntry.generation ~= Generation then
 			return false
 		end
-		local function v41(p3)
+		local function v40(p3)
 			-- upvalues: IntentsByCommentIdEntry (copy), Status (copy), p2 (copy)
 			local Copy = table.clone(p3.intentsByCommentId)
 			local Copy1 = table.clone(IntentsByCommentIdEntry)
@@ -123,7 +127,7 @@ return function()
 		end
 		
 		if not Flag then
-			Signal2((v41(Signal(false))))
+			Signal2((v40(Signal(false))))
 		end
 		return true
 	end
@@ -139,8 +143,6 @@ return function()
 				feedRestrictionsByFeedItemId = {},
 				commentRestrictionsByCommentId = {}
 			})
-			
-			return
 		end
 	end
 	
@@ -186,7 +188,7 @@ return function()
 			}
 		end,
 		beginIntent = function(FeedItemId, p2, p3, DesiredEmoteId)
-			-- upvalues: Flag (ref), Signal1 (copy), Signal2_1 (copy), combineDeltas (upval), Signal2 (copy), Signal (copy)
+			-- upvalues: Flag (ref), Signal1 (copy), Signal2_1 (copy), combineDeltas (upval), Signal2 (copy), Signal (copy), transitionDeltas (upval), selectedEmoteId (upval)
 			if Flag then
 				return Signal1(false)
 			end
@@ -194,15 +196,15 @@ return function()
 			Signal2_1(NewSignalResult)
 			
 			local function v31(p4)
-				-- upvalues: p2 (copy), p3 (copy), FeedItemId (copy), DesiredEmoteId (copy), combineDeltas (upval), NewSignalResult (copy)
+				-- upvalues: p2 (copy), p3 (copy), FeedItemId (copy), DesiredEmoteId (copy), combineDeltas (upval), NewSignalResult (copy), transitionDeltas (upval), selectedEmoteId (upval)
 				local Copy = table.clone(p4.intentsByCommentId)
 				local Entry = Copy[p2]
-				local EmoteId = if p3 == nil or p3.userReaction == nil then nil else p3.userReaction.emoteId
+				local SelectedEmoteIdResult = selectedEmoteId(p3)
 				local CountDeltas = {}
 				local RollbackState = nil
 				
 				if Entry ~= nil then
-					EmoteId = Entry.desiredEmoteId
+					SelectedEmoteIdResult = Entry.desiredEmoteId
 					CountDeltas = Entry.countDeltas
 					
 					if Entry.rollbackState == nil then
@@ -219,24 +221,16 @@ return function()
 						}
 					end
 				end
-				local config = {
+				local Data = {
 					status = "Pending",
 					feedItemId = FeedItemId,
 					desiredEmoteId = DesiredEmoteId
 				}
 				local CountDeltas1 = CountDeltas
-				local t = {}
-				
-				if EmoteId ~= nil and EmoteId ~= DesiredEmoteId then
-					t[EmoteId] = -1
-				end
-				if DesiredEmoteId ~= nil and DesiredEmoteId ~= EmoteId then
-					t[DesiredEmoteId] = (t[DesiredEmoteId] or 0) + 1
-				end
-				config.countDeltas = combineDeltas(CountDeltas1, t)
-				config.generation = NewSignalResult
-				config.rollbackState = RollbackState
-				Copy[p2] = config
+				Data.countDeltas = combineDeltas(CountDeltas1, transitionDeltas(SelectedEmoteIdResult, DesiredEmoteId))
+				Data.generation = NewSignalResult
+				Data.rollbackState = RollbackState
+				Copy[p2] = Data
 				
 				return {
 					intentsByCommentId = Copy,
@@ -260,6 +254,74 @@ return function()
 				return false
 			end
 			local Status = "Pending"
+			
+			local function v85(p3)
+				-- upvalues: IntentsByCommentIdEntry (copy), Status (copy), p2 (copy)
+				local Copy = table.clone(p3.intentsByCommentId)
+				local Copy1 = table.clone(IntentsByCommentIdEntry)
+				Copy1.status = Status
+				
+				if Status == "LocallyConfirmed" then
+					Copy1.rollbackState = nil
+				end
+				Copy[p2] = Copy1
+				
+				return {
+					intentsByCommentId = Copy,
+					globalRestriction = p3.globalRestriction,
+					feedRestrictionsByFeedItemId = p3.feedRestrictionsByFeedItemId,
+					commentRestrictionsByCommentId = p3.commentRestrictionsByCommentId,
+					cooldownUntilMs = p3.cooldownUntilMs
+				}
+			end
+			
+			if not Flag then
+				Signal2((v85(Signal(false))))
+			end
+			return true
+		end,
+		markUncertain = function(p2, Generation): boolean
+			-- upvalues: Signal (copy), Flag (ref), Signal2 (copy)
+			local IntentsByCommentIdEntry = Signal(false).intentsByCommentId[p2]
+			
+			if Flag or IntentsByCommentIdEntry == nil or IntentsByCommentIdEntry.generation ~= Generation then
+				return false
+			end
+			local Status = "Uncertain"
+			
+			local function v88(p3)
+				-- upvalues: IntentsByCommentIdEntry (copy), Status (copy), p2 (copy)
+				local Copy = table.clone(p3.intentsByCommentId)
+				local Copy1 = table.clone(IntentsByCommentIdEntry)
+				Copy1.status = Status
+				
+				if Status == "LocallyConfirmed" then
+					Copy1.rollbackState = nil
+				end
+				Copy[p2] = Copy1
+				
+				return {
+					intentsByCommentId = Copy,
+					globalRestriction = p3.globalRestriction,
+					feedRestrictionsByFeedItemId = p3.feedRestrictionsByFeedItemId,
+					commentRestrictionsByCommentId = p3.commentRestrictionsByCommentId,
+					cooldownUntilMs = p3.cooldownUntilMs
+				}
+			end
+			
+			if not Flag then
+				Signal2((v88(Signal(false))))
+			end
+			return true
+		end,
+		markLocallyConfirmed = function(p2, Generation): boolean
+			-- upvalues: Signal (copy), Flag (ref), Signal2 (copy)
+			local IntentsByCommentIdEntry = Signal(false).intentsByCommentId[p2]
+			
+			if Flag or IntentsByCommentIdEntry == nil or IntentsByCommentIdEntry.generation ~= Generation then
+				return false
+			end
+			local Status = "LocallyConfirmed"
 			
 			local function v91(p3)
 				-- upvalues: IntentsByCommentIdEntry (copy), Status (copy), p2 (copy)
@@ -286,96 +348,20 @@ return function()
 			end
 			return true
 		end,
-		markUncertain = function(p2, Generation): boolean
-			-- upvalues: Signal (copy), Flag (ref), Signal2 (copy)
-			local IntentsByCommentIdEntry = Signal(false).intentsByCommentId[p2]
-			
-			if Flag or IntentsByCommentIdEntry == nil or IntentsByCommentIdEntry.generation ~= Generation then
-				return false
-			end
-			local Status = "Uncertain"
-			
-			local function v94(p3)
-				-- upvalues: IntentsByCommentIdEntry (copy), Status (copy), p2 (copy)
-				local Copy = table.clone(p3.intentsByCommentId)
-				local Copy1 = table.clone(IntentsByCommentIdEntry)
-				Copy1.status = Status
-				
-				if Status == "LocallyConfirmed" then
-					Copy1.rollbackState = nil
-				end
-				Copy[p2] = Copy1
-				
-				return {
-					intentsByCommentId = Copy,
-					globalRestriction = p3.globalRestriction,
-					feedRestrictionsByFeedItemId = p3.feedRestrictionsByFeedItemId,
-					commentRestrictionsByCommentId = p3.commentRestrictionsByCommentId,
-					cooldownUntilMs = p3.cooldownUntilMs
-				}
-			end
-			
-			if not Flag then
-				Signal2((v94(Signal(false))))
-			end
-			return true
-		end,
-		markLocallyConfirmed = function(p2, Generation): boolean
-			-- upvalues: Signal (copy), Flag (ref), Signal2 (copy)
-			local IntentsByCommentIdEntry = Signal(false).intentsByCommentId[p2]
-			
-			if Flag or IntentsByCommentIdEntry == nil or IntentsByCommentIdEntry.generation ~= Generation then
-				return false
-			end
-			local Status = "LocallyConfirmed"
-			
-			local function v97(p3)
-				-- upvalues: IntentsByCommentIdEntry (copy), Status (copy), p2 (copy)
-				local Copy = table.clone(p3.intentsByCommentId)
-				local Copy1 = table.clone(IntentsByCommentIdEntry)
-				Copy1.status = Status
-				
-				if Status == "LocallyConfirmed" then
-					Copy1.rollbackState = nil
-				end
-				Copy[p2] = Copy1
-				
-				return {
-					intentsByCommentId = Copy,
-					globalRestriction = p3.globalRestriction,
-					feedRestrictionsByFeedItemId = p3.feedRestrictionsByFeedItemId,
-					commentRestrictionsByCommentId = p3.commentRestrictionsByCommentId,
-					cooldownUntilMs = p3.cooldownUntilMs
-				}
-			end
-			
-			if not Flag then
-				Signal2((v97(Signal(false))))
-			end
-			return true
-		end,
 		confirmAndRebase = function(p2, Generation, p3): boolean
-			-- upvalues: Signal (copy), Flag (ref), Signal2 (copy)
+			-- upvalues: Signal (copy), Flag (ref), Signal2 (copy), transitionDeltas (upval), selectedEmoteId (upval)
 			local IntentsByCommentIdEntry = Signal(false).intentsByCommentId[p2]
 			
 			if Flag or IntentsByCommentIdEntry == nil or IntentsByCommentIdEntry.generation ~= Generation then
 				return false
 			end
-			local function v45(p4)
-				-- upvalues: IntentsByCommentIdEntry (copy), p3 (copy), p2 (copy)
+			local function v44(p4)
+				-- upvalues: IntentsByCommentIdEntry (copy), p3 (copy), p2 (copy), transitionDeltas (upval), selectedEmoteId (upval)
 				local Copy = table.clone(p4.intentsByCommentId)
 				local Copy1 = table.clone(IntentsByCommentIdEntry)
-				local EmoteId = if p3 == nil or p3.userReaction == nil then nil else p3.userReaction.emoteId
+				local SelectedEmoteIdResult = selectedEmoteId(p3)
 				local DesiredEmoteId = IntentsByCommentIdEntry.desiredEmoteId
-				local CountDeltas = {}
-				
-				if EmoteId ~= nil and EmoteId ~= DesiredEmoteId then
-					CountDeltas[EmoteId] = -1
-				end
-				if DesiredEmoteId ~= nil and DesiredEmoteId ~= EmoteId then
-					CountDeltas[DesiredEmoteId] = (CountDeltas[DesiredEmoteId] or 0) + 1
-				end
-				Copy1.countDeltas = CountDeltas
+				Copy1.countDeltas = transitionDeltas(SelectedEmoteIdResult, DesiredEmoteId)
 				Copy1.rollbackState = nil
 				Copy1.status = "LocallyConfirmed"
 				Copy[p2] = Copy1
@@ -390,7 +376,7 @@ return function()
 			end
 			
 			if not Flag then
-				Signal2((v45(Signal(false))))
+				Signal2((v44(Signal(false))))
 			end
 			return true
 		end,
@@ -401,7 +387,7 @@ return function()
 			if Flag or IntentsByCommentIdEntry == nil or IntentsByCommentIdEntry.generation ~= Generation then
 				return false
 			end
-			local function v52(p3)
+			local function v50(p3)
 				-- upvalues: IntentsByCommentIdEntry (copy), p2 (copy), ErrorCode (copy)
 				local Copy = table.clone(p3.intentsByCommentId)
 				
@@ -438,54 +424,45 @@ return function()
 			end
 			
 			if not Flag then
-				Signal2((v52(Signal(false))))
+				Signal2((v50(Signal(false))))
 			end
 			return true
 		end,
-		expireIntent = function(Key, Generation): boolean
+		expireIntent = function(p2, Generation): boolean
 			-- upvalues: Signal (copy), Flag (ref), Signal2 (copy)
-			local IntentsByCommentIdEntry = Signal(false).intentsByCommentId[Key]
+			local IntentsByCommentIdEntry = Signal(false).intentsByCommentId[p2]
 			
 			if Flag or IntentsByCommentIdEntry == nil or IntentsByCommentIdEntry.generation ~= Generation then
 				return false
 			end
-			local function _(p2)
-				-- upvalues: Key (copy)
-				local Copy = table.clone(p2.intentsByCommentId)
-				Copy[Key] = nil
+			local function v54(p3) --[[ Line: 352 | Recovered 1 call inlined by the compiler ]]
+				-- upvalues: p2 (copy)
+				local Copy = table.clone(p3.intentsByCommentId)
+				Copy[p2] = nil
 				
 				return {
 					intentsByCommentId = Copy,
-					globalRestriction = p2.globalRestriction,
-					feedRestrictionsByFeedItemId = p2.feedRestrictionsByFeedItemId,
-					commentRestrictionsByCommentId = p2.commentRestrictionsByCommentId,
-					cooldownUntilMs = p2.cooldownUntilMs
+					globalRestriction = p3.globalRestriction,
+					feedRestrictionsByFeedItemId = p3.feedRestrictionsByFeedItemId,
+					commentRestrictionsByCommentId = p3.commentRestrictionsByCommentId,
+					cooldownUntilMs = p3.cooldownUntilMs
 				}
 			end
 			
 			if not Flag then
-				local SignalResult = Signal(false)
-				local Copy = table.clone(SignalResult.intentsByCommentId)
-				Copy[Key] = nil
-				Signal2({
-					intentsByCommentId = Copy,
-					globalRestriction = SignalResult.globalRestriction,
-					feedRestrictionsByFeedItemId = SignalResult.feedRestrictionsByFeedItemId,
-					commentRestrictionsByCommentId = SignalResult.commentRestrictionsByCommentId,
-					cooldownUntilMs = SignalResult.cooldownUntilMs
-				})
+				Signal2(v54((Signal(false))))
 			end
 			return true
 		end,
 		reconcile = function(FeedItemId, p2, p3, p4): boolean
-			-- upvalues: Flag (ref), Signal2 (copy), Signal (copy)
+			-- upvalues: Flag (ref), Signal2 (copy), Signal (copy), transitionDeltas (upval), selectedEmoteId (upval)
 			if p3 == nil then
 				return false
 			end
 			local Flag1 = false
 			
-			local function v61(p5)
-				-- upvalues: p2 (copy), FeedItemId (copy), p4 (copy), p3 (copy), Flag1 (ref)
+			local function v57(p5)
+				-- upvalues: p2 (copy), FeedItemId (copy), p4 (copy), p3 (copy), Flag1 (ref), transitionDeltas (upval), selectedEmoteId (upval)
 				local Copy = table.clone(p5.commentRestrictionsByCommentId)
 				local Entry = Copy[p2]
 				
@@ -496,38 +473,22 @@ return function()
 				local Copy1 = table.clone(p5.intentsByCommentId)
 				
 				if IntentsByCommentIdEntry ~= nil then
-					if (if p3 == nil or p3.userReaction == nil then nil else p3.userReaction.emoteId) == IntentsByCommentIdEntry.desiredEmoteId then
+					if selectedEmoteId(p3) == IntentsByCommentIdEntry.desiredEmoteId then
 						Copy1[p2] = nil
 						Flag1 = true
 					elseif IntentsByCommentIdEntry.generation <= p4 then
 						local Copy2 = table.clone(IntentsByCommentIdEntry)
-						local EmoteId = if p3 == nil or p3.userReaction == nil then nil else p3.userReaction.emoteId
+						local SelectedEmoteIdResult = selectedEmoteId(p3)
 						local DesiredEmoteId = IntentsByCommentIdEntry.desiredEmoteId
-						local CountDeltas = {}
-						
-						if EmoteId ~= nil and EmoteId ~= DesiredEmoteId then
-							CountDeltas[EmoteId] = -1
-						end
-						if DesiredEmoteId ~= nil and DesiredEmoteId ~= EmoteId then
-							CountDeltas[DesiredEmoteId] = (CountDeltas[DesiredEmoteId] or 0) + 1
-						end
-						Copy2.countDeltas = CountDeltas
+						Copy2.countDeltas = transitionDeltas(SelectedEmoteIdResult, DesiredEmoteId)
 						
 						if IntentsByCommentIdEntry.rollbackState ~= nil then
 							local RollbackState = {
 								desiredEmoteId = IntentsByCommentIdEntry.rollbackState.desiredEmoteId
 							}
-							local EmoteId1 = if p3 == nil or p3.userReaction == nil then nil else p3.userReaction.emoteId
+							local SelectedEmoteIdResult1 = selectedEmoteId(p3)
 							local DesiredEmoteId1 = IntentsByCommentIdEntry.rollbackState.desiredEmoteId
-							local CountDeltas1 = {}
-							
-							if EmoteId1 ~= nil and EmoteId1 ~= DesiredEmoteId1 then
-								CountDeltas1[EmoteId1] = -1
-							end
-							if DesiredEmoteId1 ~= nil and DesiredEmoteId1 ~= EmoteId1 then
-								CountDeltas1[DesiredEmoteId1] = (CountDeltas1[DesiredEmoteId1] or 0) + 1
-							end
-							RollbackState.countDeltas = CountDeltas1
+							RollbackState.countDeltas = transitionDeltas(SelectedEmoteIdResult1, DesiredEmoteId1)
 							Copy2.rollbackState = RollbackState
 						end
 						Copy1[p2] = Copy2
@@ -543,7 +504,7 @@ return function()
 			end
 			
 			if not Flag then
-				Signal2((v61(Signal(false))))
+				Signal2((v57(Signal(false))))
 			end
 			return Flag1
 		end,
@@ -573,7 +534,7 @@ return function()
 		end,
 		setFeedRestriction = function(p2, p3)
 			-- upvalues: Flag (ref), Signal2 (copy), Signal (copy)
-			local function v76(p4)
+			local function v70(p4)
 				-- upvalues: p3 (copy), p2 (copy)
 				local Copy = table.clone(p4.feedRestrictionsByFeedItemId)
 				
@@ -592,12 +553,12 @@ return function()
 			end
 			
 			if not Flag then
-				Signal2((v76(Signal(false))))
+				Signal2((v70(Signal(false))))
 			end
 		end,
 		setCommentRestriction = function(FeedItemId, p2, ErrorCode, Generation)
 			-- upvalues: Flag (ref), Signal2 (copy), Signal (copy)
-			local function v78(p3)
+			local function v72(p3)
 				-- upvalues: ErrorCode (copy), p2 (copy), FeedItemId (copy), Generation (copy)
 				local Copy = table.clone(p3.commentRestrictionsByCommentId)
 				
@@ -620,19 +581,19 @@ return function()
 			end
 			
 			if not Flag then
-				Signal2((v78(Signal(false))))
+				Signal2((v72(Signal(false))))
 			end
 		end,
-		setCooldownUntilMs = function(p2: number)
+		setCooldownUntilMs = function(A: number)
 			-- upvalues: Flag (ref), Signal2 (copy), Signal (copy)
-			local function _(p3)
-				-- upvalues: p2 (copy)
+			local function _(p2)
+				-- upvalues: A (copy)
 				return {
-					intentsByCommentId = p3.intentsByCommentId,
-					globalRestriction = p3.globalRestriction,
-					feedRestrictionsByFeedItemId = p3.feedRestrictionsByFeedItemId,
-					commentRestrictionsByCommentId = p3.commentRestrictionsByCommentId,
-					cooldownUntilMs = math.max(0, p2)
+					intentsByCommentId = p2.intentsByCommentId,
+					globalRestriction = p2.globalRestriction,
+					feedRestrictionsByFeedItemId = p2.feedRestrictionsByFeedItemId,
+					commentRestrictionsByCommentId = p2.commentRestrictionsByCommentId,
+					cooldownUntilMs = math.max(0, A)
 				}
 			end
 			
@@ -643,13 +604,13 @@ return function()
 					globalRestriction = SignalResult.globalRestriction,
 					feedRestrictionsByFeedItemId = SignalResult.feedRestrictionsByFeedItemId,
 					commentRestrictionsByCommentId = SignalResult.commentRestrictionsByCommentId,
-					cooldownUntilMs = math.max(0, p2)
+					cooldownUntilMs = math.max(0, A)
 				})
 			end
 		end,
 		clearComment = function(p2)
 			-- upvalues: Flag (ref), Signal2 (copy), Signal (copy)
-			local function v82(p3)
+			local function v76(p3)
 				-- upvalues: p2 (copy)
 				local Copy = table.clone(p3.intentsByCommentId)
 				Copy[p2] = nil
@@ -666,17 +627,17 @@ return function()
 			end
 			
 			if not Flag then
-				Signal2((v82(Signal(false))))
+				Signal2((v76(Signal(false))))
 			end
 		end,
 		clearFeed = function(FeedItemId)
 			-- upvalues: Flag (ref), Signal2 (copy), Signal (copy)
-			local function v85(p2)
+			local function v79(p2)
 				-- upvalues: FeedItemId (copy)
 				local Copy = table.clone(p2.intentsByCommentId)
 				
-				for i, value in Copy do
-					if value.feedItemId == FeedItemId then
+				for i, Value in Copy do
+					if Value.feedItemId == FeedItemId then
 						Copy[i] = nil
 					end
 				end
@@ -684,9 +645,9 @@ return function()
 				Copy1[FeedItemId] = nil
 				local Copy2 = table.clone(p2.commentRestrictionsByCommentId)
 				
-				for i1, value1 in Copy2 do
-					if value1.feedItemId == FeedItemId then
-						Copy2[i1] = nil
+				for i, Value1 in Copy2 do
+					if Value1.feedItemId == FeedItemId then
+						Copy2[i] = nil
 					end
 				end
 				return {
@@ -699,7 +660,7 @@ return function()
 			end
 			
 			if not Flag then
-				Signal2((v85(Signal(false))))
+				Signal2((v79(Signal(false))))
 			end
 		end,
 		clear = clear,
@@ -708,8 +669,6 @@ return function()
 			if not Flag then
 				clear()
 				Flag = true
-				
-				return
 			end
 		end
 	}

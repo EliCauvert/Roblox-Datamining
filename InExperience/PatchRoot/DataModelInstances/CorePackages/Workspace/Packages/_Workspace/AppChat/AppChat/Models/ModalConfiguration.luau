@@ -1,5 +1,8 @@
-﻿local _ = require(script:FindFirstAncestor("AppChat").Parent.AppChatNetworking)
-local ModalConfigurationModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+local _ = require(script:FindFirstAncestor("AppChat").Parent.AppChatNetworking)
+local Module = {
 	default = {
 		modal_variant = "none",
 		modal_layout = {
@@ -9,11 +12,11 @@ local ModalConfigurationModule = {
 		}
 	}
 }
-local ModalLayout = ModalConfigurationModule.default.modal_layout
-ModalConfigurationModule.defaultChatLandingModal = { modal_variant = "none", modal_layout = ModalLayout }
-ModalConfigurationModule.defaultConversationTopModal = { modal_variant = "none", modal_layout = ModalLayout }
-ModalConfigurationModule.defaultConversationOverlay = { modal_variant = "none", modal_layout = ModalLayout }
-ModalConfigurationModule.defaultConversationBottomModal = { modal_variant = "none", modal_layout = ModalLayout }
-ModalConfigurationModule.defaultPendingStateModal = { modal_variant = "none", modal_layout = ModalLayout }
+local ModalLayout = Module.default.modal_layout
+Module.defaultChatLandingModal = { modal_variant = "none", modal_layout = ModalLayout }
+Module.defaultConversationTopModal = { modal_variant = "none", modal_layout = ModalLayout }
+Module.defaultConversationOverlay = { modal_variant = "none", modal_layout = ModalLayout }
+Module.defaultConversationBottomModal = { modal_variant = "none", modal_layout = ModalLayout }
+Module.defaultPendingStateModal = { modal_variant = "none", modal_layout = ModalLayout }
 
-return ModalConfigurationModule
+return Module

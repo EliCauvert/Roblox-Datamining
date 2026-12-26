@@ -1,4 +1,7 @@
-﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local T = InGameMenuDependenciesModule.t
@@ -14,12 +17,12 @@ local SliderEntryModule = require(script.Parent.SliderEntry)
 local SendAnalyticsModule = require(Parent.Utility.SendAnalytics)
 local ConstantsModule = require(Parent.Resources.Constants)
 
-local function _(p1: number): number
-	return (math.clamp(if p1 <= 5 then 0.198 * p1 + 0.01 else 0.6 * p1 - 2, 0, 10))
+local function guiToEngineSensitivity(A: number): number --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
+	return (math.clamp(if A <= 5 then 0.198 * A + 0.01 else 0.6 * A - 2, 0, 10))
 end
 
-local _ = function(p1: number): number
-	return (math.clamp(math.floor((if p1 <= 1 then (p1 - 0.01) / 0.198 else (p1 + 2) / 0.6) / 0.01 + 0.5) * 0.01, 0, 10))
+local function engineToGuiSensitivity(EngineSensitivity: number): number --[[ Line: 41 | Recovered 1 call inlined by the compiler ]]
+	return (math.clamp(math.floor((if EngineSensitivity <= 1 then (EngineSensitivity - 0.01) / 0.198 else (EngineSensitivity + 2) / 0.6) / 0.01 + 0.5) * 0.01, 0, 10))
 end
 
 local CameraSensitivityEntry = Roact.PureComponent:extend("CameraSensitivityEntry")
@@ -42,9 +45,9 @@ function CameraSensitivityEntry.init(p1)
 end
 
 function CameraSensitivityEntry.render(p1)
-	-- upvalues: Roact (copy), SliderEntryModule (copy), UserGameSettings (copy), SendAnalyticsModule (copy), ConstantsModule (copy), Events (copy), ExternalEventConnectionModule (copy)
+	-- upvalues: Roact (copy), SliderEntryModule (copy), UserGameSettings (copy), SendAnalyticsModule (copy), ConstantsModule (copy), Events (copy), ExternalEventConnectionModule (copy), engineToGuiSensitivity (copy), guiToEngineSensitivity (copy)
 	local EngineSensitivity: number = p1.state.engineSensitivity
-	local config = {
+	local Data = {
 		CameraSensitivityMouseSlider = Roact.createElement(SliderEntryModule, {
 			labelKey = "CoreScripts.InGameMenu.GameSettings.CameraSensitivity",
 			min = 0,
@@ -52,11 +55,11 @@ function CameraSensitivityEntry.render(p1)
 			stepInterval = 1,
 			keyboardInputStepInterval = 0.01,
 			LayoutOrder = p1.props.LayoutOrder,
-			value = math.clamp(math.floor((if EngineSensitivity <= 1 then (EngineSensitivity - 0.01) / 0.198 else (EngineSensitivity + 2) / 0.6) / 0.01 + 0.5) * 0.01, 0, 10),
-			valueChanged = function(p2: number)
-				-- upvalues: UserGameSettings (upval), SendAnalyticsModule (upval), ConstantsModule (upval)
-				local ClampedValue = math.clamp(if p2 <= 5 then 0.198 * p2 + 0.01 else 0.6 * p2 - 2, 0, 10)
-				local _Vector2 = Vector2.new(ClampedValue, ClampedValue)
+			value = engineToGuiSensitivity(EngineSensitivity),
+			valueChanged = function(A: number)
+				-- upvalues: UserGameSettings (upval), SendAnalyticsModule (upval), ConstantsModule (upval), guiToEngineSensitivity (upval)
+				local GuiToEngineSensitivityResult: number = guiToEngineSensitivity(A)
+				local _Vector2 = Vector2.new(GuiToEngineSensitivityResult, GuiToEngineSensitivityResult)
 				UserGameSettings.MouseSensitivityFirstPerson = _Vector2
 				UserGameSettings.MouseSensitivityThirdPerson = _Vector2
 				SendAnalyticsModule(ConstantsModule.AnalyticsSettingsChangeName, nil, {}, true)
@@ -66,10 +69,10 @@ function CameraSensitivityEntry.render(p1)
 		})
 	}
 	
-	for _, event in ipairs(Events) do
-		config[tostring(event) .. "CameraSensitivityControlConnection"] = Roact.createElement(ExternalEventConnectionModule, { event = event, callback = p1.onSensitivityChanged })
+	for _, Event in ipairs(Events) do
+		Data[tostring(Event) .. "CameraSensitivityControlConnection"] = Roact.createElement(ExternalEventConnectionModule, { event = Event, callback = p1.onSensitivityChanged })
 	end
-	return Roact.createFragment(config)
+	return Roact.createFragment(Data)
 end
 
 return CameraSensitivityEntry

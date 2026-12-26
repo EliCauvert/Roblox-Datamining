@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local SortFriendsByCorrectedPresenceAndRank = require(CorePackages.Packages.LuaSocialLibrariesDeps).SocialLibraries.config({}).User.sortFriendsByCorrectedPresenceAndRank
@@ -31,15 +34,15 @@ local RetrievalStatus = require(CorePackages.Workspace.Packages.Http).Enum.Retri
 local GetFFlagInviteListRerankFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagInviteListRerank
 local Translator = require(ShareGame.getTranslator)()
 local FontResult = ThemeModule.font(Enum.Font.SourceSans)
-local GRAY3 = ConstantsModule.Color.GRAY3
+local Gray3 = ConstantsModule.Color.GRAY3
 local TextSizeResult = ThemeModule.textSize(19)
-local config = {
+local Map = {
 	[UserModel.PresenceType.ONLINE] = 3,
 	[UserModel.PresenceType.IN_GAME] = 2,
 	[UserModel.PresenceType.IN_STUDIO] = 1,
 	[UserModel.PresenceType.OFFLINE] = 0
 }
-local config1 = {
+local Config = {
 	SORT_BY_FREQUENCY = 1,
 	SORT_BY_PRESENCE_AND_FREQUENCY = 2
 }
@@ -57,9 +60,9 @@ function ConversationList.init(p1)
 end
 
 function ConversationList.render(p1)
-	-- upvalues: RoactModule (copy), GetFFlagEnableNewInviteSendEndpointModule (copy), GetFFlagEnableNewInviteMenuModule (copy), PlayerSearchPredicateModule (copy), InviteListEntryModule (copy), UserInputService (copy), ConversationEntryModule (copy), RetrievalStatus (copy), LoadingFriendsPageModule (copy), NoFriendsPageModule (copy), FriendsErrorPageModule (copy), FontResult (copy), Translator (copy), GRAY3 (copy), TextSizeResult (copy)
+	-- upvalues: RoactModule (copy), GetFFlagEnableNewInviteSendEndpointModule (copy), GetFFlagEnableNewInviteMenuModule (copy), PlayerSearchPredicateModule (copy), InviteListEntryModule (copy), UserInputService (copy), ConversationEntryModule (copy), RetrievalStatus (copy), LoadingFriendsPageModule (copy), NoFriendsPageModule (copy), FriendsErrorPageModule (copy), FontResult (copy), Translator (copy), Gray3 (copy), TextSizeResult (copy)
 	local Analytics = p1.props.analytics
-	local Prop = p1.props[RoactModule.Children] or {}
+	local Property = p1.props[RoactModule.Children] or {}
 	local EntryHeight = p1.props.entryHeight
 	local EntryPadding = p1.props.entryPadding
 	local Friends = p1.props.friends
@@ -76,7 +79,7 @@ function ConversationList.render(p1)
 		InviteUser = p1.inviteUser
 	end
 	local FFlagEnableNewInviteMenuModule = GetFFlagEnableNewInviteMenuModule()
-	Prop.RowListLayout = RoactModule.createElement("UIListLayout", {
+	Property.RowListLayout = RoactModule.createElement("UIListLayout", {
 		FillDirection = Enum.FillDirection.Vertical,
 		HorizontalAlignment = Enum.HorizontalAlignment.Center,
 		VerticalAlignment = Enum.VerticalAlignment.Top,
@@ -85,70 +88,76 @@ function ConversationList.render(p1)
 	})
 	local Count = 0
 	
-	for LayoutOrder1, friend in ipairs(Friends) do
-		local PlayerSearchPredicateModuleResult = PlayerSearchPredicateModule(SearchText, friend.name, friend.displayName)
+	for LayoutOrder1, Friend in ipairs(Friends) do
+		local PlayerSearchPredicateModuleResult = PlayerSearchPredicateModule(SearchText, Friend.name, Friend.displayName)
 		
 		if FFlagEnableNewInviteMenuModule then
-			Prop["User-" .. tostring(LayoutOrder1)] = RoactModule.createElement(InviteListEntryModule, {
+			Property["User-" .. tostring(LayoutOrder1)] = RoactModule.createElement(InviteListEntryModule, {
 				analytics = Analytics,
-				user = friend,
+				user = Friend,
 				visible = PlayerSearchPredicateModuleResult,
 				layoutOrder = LayoutOrder1,
 				inviteUser = InviteUser,
-				inviteStatus = Invites[friend.id],
+				inviteStatus = Invites[Friend.id],
 				isFullRowActivatable = UserInputService.GamepadEnabled,
 				trigger = p1.props.trigger,
 				inviteMessageId = p1.props.inviteMessageId,
 				launchData = p1.props.launchData
 			})
 		else
-			Prop["User-" .. tostring(LayoutOrder1)] = RoactModule.createElement(ConversationEntryModule, {
+			Property["User-" .. tostring(LayoutOrder1)] = RoactModule.createElement(ConversationEntryModule, {
 				analytics = Analytics,
 				visible = PlayerSearchPredicateModuleResult,
 				size = UDim2.new(1, 0, 0, EntryHeight),
 				layoutOrder = LayoutOrder1,
 				zIndex = ZIndex,
-				title = friend.displayName,
-				subtitle = "@" .. friend.name,
-				presence = friend.presence,
-				users = { friend },
+				title = Friend.displayName,
+				subtitle = "@" .. Friend.name,
+				presence = Friend.presence,
+				users = { Friend },
 				inviteUser = InviteUser,
-				inviteStatus = Invites[friend.id]
+				inviteStatus = Invites[Friend.id]
 			})
 		end
 		if PlayerSearchPredicateModuleResult then
 			Count += 1
 		end
 	end
-	return if #Friends == 0 or FriendsRetrievalStatus == RetrievalStatus.Fetching then RoactModule.createElement(if FriendsRetrievalStatus == RetrievalStatus.Done then NoFriendsPageModule elseif FriendsRetrievalStatus == RetrievalStatus.Failed then FriendsErrorPageModule else LoadingFriendsPageModule, {
-		BorderSizePixel = 0,
-		LayoutOrder = LayoutOrder,
-		Position = UDim2.new(0, 0, 0, TopPadding),
-		ZIndex = ZIndex
-	}) elseif Count == 0 then RoactModule.createElement("TextLabel", {
-		BackgroundTransparency = 1,
-		TextTransparency = 0.22,
-		LayoutOrder = LayoutOrder,
-		Font = FontResult,
-		Size = UDim2.new(1, 0, 0, EntryHeight),
-		Text = Translator:FormatByKey("Feature.SettingsHub.Label.InviteSearchNoResults"),
-		TextColor3 = GRAY3,
-		TextSize = TextSizeResult,
-		ZIndex = ZIndex,
-		Position = UDim2.new(0, 0, 0, TopPadding)
-	}) else RoactModule.createElement("ScrollingFrame", {
-		BackgroundTransparency = 1,
-		LayoutOrder = LayoutOrder,
-		Size = Size,
-		BorderSizePixel = 0,
-		Position = UDim2.new(0, 0, 0, TopPadding),
-		CanvasSize = if FFlagEnableNewInviteMenuModule then UDim2.new() else UDim2.new(0, 0, 0, Count * (EntryHeight + EntryPadding)),
-		AutomaticCanvasSize = if FFlagEnableNewInviteMenuModule then Enum.AutomaticSize.Y else nil,
-		ScrollBarThickness = 0,
-		ZIndex = ZIndex,
-		Selectable = false,
-		[RoactModule.Ref] = p1.scrollingRef
-	}, Prop)
+	if #Friends == 0 or FriendsRetrievalStatus == RetrievalStatus.Fetching then
+		return RoactModule.createElement(if FriendsRetrievalStatus == RetrievalStatus.Done then NoFriendsPageModule elseif FriendsRetrievalStatus == RetrievalStatus.Failed then FriendsErrorPageModule else LoadingFriendsPageModule, {
+			BorderSizePixel = 0,
+			LayoutOrder = LayoutOrder,
+			Position = UDim2.new(0, 0, 0, TopPadding),
+			ZIndex = ZIndex
+		})
+	elseif Count == 0 then
+		return RoactModule.createElement("TextLabel", {
+			BackgroundTransparency = 1,
+			TextTransparency = 0.22,
+			LayoutOrder = LayoutOrder,
+			Font = FontResult,
+			Size = UDim2.new(1, 0, 0, EntryHeight),
+			Text = Translator:FormatByKey("Feature.SettingsHub.Label.InviteSearchNoResults"),
+			TextColor3 = Gray3,
+			TextSize = TextSizeResult,
+			ZIndex = ZIndex,
+			Position = UDim2.new(0, 0, 0, TopPadding)
+		})
+	else
+		return RoactModule.createElement("ScrollingFrame", {
+			BackgroundTransparency = 1,
+			LayoutOrder = LayoutOrder,
+			Size = Size,
+			BorderSizePixel = 0,
+			Position = UDim2.new(0, 0, 0, TopPadding),
+			CanvasSize = if FFlagEnableNewInviteMenuModule then UDim2.new() else UDim2.new(0, 0, 0, Count * (EntryHeight + EntryPadding)),
+			AutomaticCanvasSize = if FFlagEnableNewInviteMenuModule then Enum.AutomaticSize.Y else nil,
+			ScrollBarThickness = 0,
+			ZIndex = ZIndex,
+			Selectable = false,
+			[RoactModule.Ref] = p1.scrollingRef
+		}, Property)
+	end
 end
 
 local function handleBinding(p2)
@@ -183,20 +192,20 @@ else
 	ConversationList.didMount = handleBinding
 end
 local MemoizeResult = MemoizeFunction(function(List)
-	-- upvalues: config (copy)
+	-- upvalues: Map (copy)
 	local List1 = {}
 	
 	local function friendPreference(A, B): boolean
-		-- upvalues: config (upval)
-		local Entry = config[A.presence]
-		local Entry1 = config[B.presence]
+		-- upvalues: Map (upval)
+		local Entry = Map[A.presence]
+		local Entry1 = Map[B.presence]
 		
 		return if Entry == Entry1 then A.name:lower() < B.name:lower() else Entry1 < Entry
 	end
 	
-	for _, value in pairs(List) do
-		if value.isFriend then
-			List1[#List1 + 1] = value
+	for _, Value in pairs(List) do
+		if Value.isFriend then
+			List1[#List1 + 1] = Value
 		end
 	end
 	table.sort(List1, friendPreference)
@@ -207,9 +216,9 @@ local MemoizeResult1 = MemoizeFunction(function(List)
 	-- upvalues: SortFriendsByCorrectedPresenceAndRank (copy)
 	local List1 = {}
 	
-	for _, value in pairs(List) do
-		if value.isFriend then
-			List1[#List1 + 1] = value
+	for _, Value in pairs(List) do
+		if Value.isFriend then
+			List1[#List1 + 1] = Value
 		end
 	end
 	table.sort(List1, SortFriendsByCorrectedPresenceAndRank)
@@ -226,9 +235,9 @@ local MemoizeResult2 = MemoizeFunction(function(List)
 		return if Number == Number1 then A.name:lower() < B.name:lower() else Number < Number1
 	end
 	
-	for _, value in pairs(List) do
-		if value.isFriend then
-			List1[#List1 + 1] = value
+	for _, Value in pairs(List) do
+		if Value.isFriend then
+			List1[#List1 + 1] = Value
 		end
 	end
 	table.sort(List1, friendPreference)
@@ -244,12 +253,12 @@ local function _()
 end
 
 return RoactRoduxModule.UNSTABLE_connect2(function(p3, _)
-	-- upvalues: MemoizeResult (copy), GetFFlagInviteListRerankFunction (copy), NewInviteMenuExperimentManagerModule (copy), config1 (copy), MemoizeResult2 (copy), MemoizeResult1 (copy), Players (copy)
+	-- upvalues: MemoizeResult (copy), GetFFlagInviteListRerankFunction (copy), NewInviteMenuExperimentManagerModule (copy), Config (copy), MemoizeResult2 (copy), MemoizeResult1 (copy), Players (copy)
 	local Callback = MemoizeResult
 	
 	if GetFFlagInviteListRerankFunction() then
 		local InviteListSortOrder = NewInviteMenuExperimentManagerModule.default:getInviteListSortOrder() or 0
-		Callback = if InviteListSortOrder == config1.SORT_BY_FREQUENCY then MemoizeResult2 elseif InviteListSortOrder == config1.SORT_BY_PRESENCE_AND_FREQUENCY then MemoizeResult1 else MemoizeResult
+		Callback = if InviteListSortOrder == Config.SORT_BY_FREQUENCY then MemoizeResult2 elseif InviteListSortOrder == Config.SORT_BY_PRESENCE_AND_FREQUENCY then MemoizeResult1 else MemoizeResult
 	end
 	return {
 		friends = Callback(p3.Users),
@@ -264,7 +273,11 @@ end, function(Callback)
 			local HttpRequestModuleResult = HttpRequestModule(HttpRbxApiService)
 			local Text = tostring(game.PlaceId)
 			
-			return if GetFFlagEnableNewInviteSendEndpointModule() then Callback(InviteUserIdToPlaceIdCustomizedModule(HttpRequestModuleResult, p3, Text, p4, p5, p6, p7)) else Callback(InviteUserIdToPlaceIdModule(HttpRequestModuleResult, p3, Text))
+			if GetFFlagEnableNewInviteSendEndpointModule() then
+				return Callback(InviteUserIdToPlaceIdCustomizedModule(HttpRequestModuleResult, p3, Text, p4, p5, p6, p7))
+			else
+				return Callback(InviteUserIdToPlaceIdModule(HttpRequestModuleResult, p3, Text))
+			end
 		end
 	}
 end)(ConversationList)

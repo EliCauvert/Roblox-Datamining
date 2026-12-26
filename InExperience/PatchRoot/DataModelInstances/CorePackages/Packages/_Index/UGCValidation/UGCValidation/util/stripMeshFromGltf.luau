@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local HttpService = game:GetService("HttpService")
 
 return function(Input)
 	-- upvalues: HttpService (copy)
@@ -11,56 +14,56 @@ return function(Input)
 	
 	if Data.nodes then
 		local Nodes = {}
-		local t = {}
-		local t1 = {}
+		local T = {}
+		local T1 = {}
 		
-		for i, node in ipairs(Data.nodes) do
-			if node.name and string.find(node.name, "_Geo$") then
-				t1[i] = true
+		for i, Node in ipairs(Data.nodes) do
+			if Node.name and string.find(Node.name, "_Geo$") then
+				T1[i] = true
 			end
 		end
 		local Count = 0
 		
-		for i1, node1 in ipairs(Data.nodes) do
-			if not t1[i1] then
-				node1.mesh = nil
-				node1.skin = nil
+		for i, Node1 in ipairs(Data.nodes) do
+			if not T1[i] then
+				Node1.mesh = nil
+				Node1.skin = nil
 				
-				if node1.children then
+				if Node1.children then
 					local List = {}
 					
-					for _, child in ipairs(node1.children) do
-						if not t1[child + 1] then
-							table.insert(List, child)
+					for _, Child in ipairs(Node1.children) do
+						if not T1[Child + 1] then
+							table.insert(List, Child)
 						end
 					end
-					node1.children = if #List > 0 then List else nil
+					Node1.children = if #List > 0 then List else nil
 				end
-				table.insert(Nodes, node1)
-				t[i1] = Count
+				table.insert(Nodes, Node1)
+				T[i] = Count
 				Count += 1
 			end
 		end
-		for _, node2 in ipairs(Nodes) do
-			if node2.children then
-				for i2, child1 in ipairs(node2.children) do
-					local v1 = child1 + 1
+		for _, Node2 in ipairs(Nodes) do
+			if Node2.children then
+				for i, Child in ipairs(Node2.children) do
+					local A = Child + 1
 					
-					if t[v1] then
-						node2.children[i2] = t[v1]
+					if T[A] then
+						Node2.children[i] = T[A]
 					end
 				end
 			end
 		end
 		if Data.animations then
-			for _, animation in ipairs(Data.animations) do
-				if animation.channels then
-					for _, channel in ipairs(animation.channels) do
-						if channel.target and channel.target.node then
-							local NewNode = channel.target.node + 1
+			for _, Animation in ipairs(Data.animations) do
+				if Animation.channels then
+					for _, Channel in ipairs(Animation.channels) do
+						if Channel.target and Channel.target.node then
+							local NewNode = Channel.target.node + 1
 							
-							if t[NewNode] then
-								channel.target.node = t[NewNode]
+							if T[NewNode] then
+								Channel.target.node = T[NewNode]
 							end
 						end
 					end
@@ -68,18 +71,18 @@ return function(Input)
 			end
 		end
 		if Data.scenes then
-			for _, scene in ipairs(Data.scenes) do
-				if scene.nodes then
+			for _, Scene in ipairs(Data.scenes) do
+				if Scene.nodes then
 					local Nodes1 = {}
 					
-					for _, node3 in ipairs(scene.nodes) do
-						local v2 = node3 + 1
+					for _, Node3 in ipairs(Scene.nodes) do
+						local B = Node3 + 1
 						
-						if t[v2] then
-							table.insert(Nodes1, t[v2])
+						if T[B] then
+							table.insert(Nodes1, T[B])
 						end
 					end
-					scene.nodes = Nodes1
+					Scene.nodes = Nodes1
 				end
 			end
 		end

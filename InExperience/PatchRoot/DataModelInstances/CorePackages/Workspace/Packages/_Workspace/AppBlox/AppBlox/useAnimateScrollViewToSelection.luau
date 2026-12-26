@@ -1,4 +1,7 @@
-﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local TweenService = game:GetService("TweenService")
 local AppBlox = script:FindFirstAncestor("AppBlox")
 local Parent = AppBlox.Parent
@@ -22,8 +25,8 @@ return function(p1, Duration, p2)
 			end
 			return function()
 				-- upvalues: Connections (ref), v1 (ref)
-				for _, connection in Connections do
-					connection:Disconnect()
+				for _, Connection in Connections do
+					Connection:Disconnect()
 				end
 				if v1 then
 					v1:Cancel()
@@ -34,8 +37,6 @@ return function(p1, Duration, p2)
 			Duration,
 			if FFlagLuaAppMediaGalleryGamepadSupport then p2 else nil
 		})
-		
-		return
 	else
 		ReactModule.useEffect(function()
 			-- upvalues: p1 (copy), GamepadService (upval), UserGameSettings (upval), TweenService (upval), Duration (copy)

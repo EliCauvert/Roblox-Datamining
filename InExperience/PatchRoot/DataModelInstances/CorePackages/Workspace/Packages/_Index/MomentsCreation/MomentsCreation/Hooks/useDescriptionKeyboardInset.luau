@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local ReactModule = require(MomentsCreation.Parent.React)
 local UserInputService = game:GetService("UserInputService")
 local ComputeKeyboardInsetModule = require(MomentsCreation.Utils.computeKeyboardInset)
@@ -30,8 +33,8 @@ return function(p1)
 		
 		return function()
 			-- upvalues: Connections (copy)
-			for _, connection in Connections do
-				connection:Disconnect()
+			for _, Connection in Connections do
+				Connection:Disconnect()
 			end
 		end
 	end, { p1, UseResult })

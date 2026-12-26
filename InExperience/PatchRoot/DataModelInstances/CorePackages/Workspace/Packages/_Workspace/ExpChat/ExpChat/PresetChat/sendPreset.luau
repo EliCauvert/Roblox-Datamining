@@ -1,7 +1,10 @@
-﻿local TextChatService = game:GetService("TextChatService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local TextChatService = game:GetService("TextChatService")
 local FFlagExpChatUniverseChatPresetEnabledModule = require(script:FindFirstAncestor("ExpChat").Flags.FFlagExpChatUniverseChatPresetEnabled)
 
-local function _()
+local function getRBXGeneralChannel() --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: TextChatService (copy)
 	local RBXGeneral = TextChatService:FindFirstChild("RBXGeneral", true)
 	
@@ -9,12 +12,11 @@ local function _()
 end
 
 return function(PresetId, TextChannel): string
-	-- upvalues: TextChatService (copy), FFlagExpChatUniverseChatPresetEnabledModule (copy)
+	-- upvalues: TextChatService (copy), FFlagExpChatUniverseChatPresetEnabledModule (copy), getRBXGeneralChannel (copy)
 	local TextChannel1 = TextChannel
 	
 	if TextChannel1 ~= nil and TextChannel1.Name ~= "RBXGeneral" then
-		local RBXGeneral = TextChatService:FindFirstChild("RBXGeneral", true)
-		TextChannel1 = if RBXGeneral and RBXGeneral:IsA("TextChannel") then RBXGeneral else nil
+		TextChannel1 = getRBXGeneralChannel()
 	end
 	return if TextChannel1 then if pcall(function()
 		-- upvalues: TextChannel1 (ref), PresetId (copy)

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GameJoinCard").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("GameJoinCard").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -14,8 +17,7 @@ return function(p1)
 			-- upvalues: UserProfilesModule (upval), p1 (copy)
 			return UserProfilesModule.Stores.UserProfileStore.get().fetchNamesByUserIds({ p1 })
 		end, { p1 })
-		
-		return SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		local UseMemoResult1 = ReactModule.useMemo(function()
 			-- upvalues: SignalsModule (upval), UseMemoResult (copy)
 			return SignalsModule.createComputed(function(p2)
 				-- upvalues: UseMemoResult (upval)
@@ -24,7 +26,9 @@ return function(p1)
 				
 				return if Entry and Entry.names then Entry.names.getCombinedName(p2) else nil
 			end)
-		end, { UseMemoResult }))) or ""
+		end, { UseMemoResult })
+		
+		return SignalsReactModule.useSignalState(UseMemoResult1) or ""
 	else
 		local UseUserProfilesFetchResult = UserProfilesModule.Hooks.useUserProfilesFetch({
 			userIds = { p1 },

@@ -1,4 +1,7 @@
-﻿local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local Parent = BulkPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local DiscountType = require(Parent.IAPExperience).DiscountType
@@ -14,12 +17,12 @@ return function(p1, PriceInRobux, p2)
 		end
 		local Discounts = {}
 		
-		for _, discount in p1.discounts do
+		for _, Discount in p1.discounts do
 			table.insert(Discounts, {
-				type = DiscountType[discount.discountCampaign] or DiscountType.Uncategorized,
-				amountInRobux = discount.robuxDiscountAmount or 0,
-				percent = discount.robuxDiscountPercentage or 0,
-				localizedDiscountAttribution = discount.localizedDiscountAttribution
+				type = DiscountType[Discount.discountCampaign] or DiscountType.Uncategorized,
+				amountInRobux = Discount.robuxDiscountAmount or 0,
+				percent = Discount.robuxDiscountPercentage or 0,
+				localizedDiscountAttribution = Discount.localizedDiscountAttribution
 			})
 		end
 		return {

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GraphQLServer").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script:FindFirstAncestor("GraphQLServer").Parent
 local HttpService = game:GetService("HttpService")
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local UrlBase = require(Parent.UrlBuilder).UrlBase
@@ -48,8 +51,6 @@ return {
 			
 			if v2 then
 				Callback1(v2.userInsights)
-				
-				return
 			else
 				Callback(GraphQLError.new(string.format("Failed to decode HTTP response as JSON for profile insights: %s.", HttpService:JSONEncode(UserIds))))
 			end
@@ -89,8 +90,6 @@ return {
 			
 			if v2 then
 				Callback1(v2.userInsights)
-				
-				return
 			else
 				Callback(GraphQLError.new(string.format("Failed to decode HTTP response as JSON for profile insights: %s.", HttpService:JSONEncode(UserIds))))
 			end

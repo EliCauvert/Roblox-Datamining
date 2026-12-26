@@ -1,11 +1,15 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
+local Parent = Squads.Parent
 local FFlagSquadsEnableFoundationTestIdsModule = require(Squads.Flags.FFlagSquadsEnableFoundationTestIds)
-local FoundationModule = require(Squads.Parent.Foundation)
+local FoundationModule = require(Parent.Foundation)
 local DependenciesModule = require(Squads.dependencies)
 local React = DependenciesModule.React
 local Cryo = DependenciesModule.Cryo
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local config = {
+local Data = {
 	voicePackName = "",
 	LayoutOrder = 1,
 	isSelected = false,
@@ -13,13 +17,13 @@ local config = {
 	onActivated = function() end
 }
 
-local function _(Text: string): string
+local function getVoicePackSlug(Text: string): string
 	return string.lower((string.gsub(Text, "%s+", "-")))
 end
 
 return function(p1)
-	-- upvalues: Cryo (copy), config (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), UseTokensFunction (copy), React (copy), FoundationModule (copy)
-	local JoinResult = Cryo.Dictionary.join(config, p1)
+	-- upvalues: Cryo (copy), Data (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), UseTokensFunction (copy), React (copy), FoundationModule (copy)
+	local JoinResult = Cryo.Dictionary.join(Data, p1)
 	local TestId = if FFlagSquadsEnableFoundationTestIdsModule then JoinResult.testId or `--social-squad-voice-changers--voice-pack-{string.lower((string.gsub(JoinResult.voicePackName, "%s+", "-")))}` else nil
 	local Size = UseTokensFunction().Size
 	local Size600 = Size.Size_600

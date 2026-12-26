@@ -1,8 +1,12 @@
-﻿local TiltLoadingScreen = script:FindFirstAncestor("TiltLoadingScreen")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
+
+local TiltLoadingScreen = script:FindFirstAncestor("TiltLoadingScreen")
 local Parent = TiltLoadingScreen.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
+local LocalizationModule = require(Parent1.Localization)
 local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local RunService = game:GetService("RunService")
@@ -15,30 +19,30 @@ local Progress = FoundationModule.Progress
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local Enums = FoundationModule.Enums
-local UseLocalizationFunction = require(Parent1.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local SharedFlagsModule = require(Parent1.SharedFlags)
 local FIntAutoJoinNewServerTimeMs = SharedFlagsModule.FIntAutoJoinNewServerTimeMs
 local FFlagLoadingScreenRatingBadge = SharedFlagsModule.FFlagLoadingScreenRatingBadge
 local IsPioneerLaunchFunction = require(Parent1.PioneerUtils).isPioneerLaunch
 
-local function _(p1)
+local function localizeUiMessage(StatusText) --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: CoreGui (copy), LocalizationService (copy)
 	local CoreScriptLocalization = CoreGui:FindFirstChild("CoreScriptLocalization")
 	
 	if CoreScriptLocalization then
 		local Success, Result = pcall(function()
-			-- upvalues: CoreScriptLocalization (copy), LocalizationService (upval), CoreGui (upval), p1 (copy)
-			return CoreScriptLocalization:GetTranslator(LocalizationService.RobloxLocaleId):Translate(CoreGui, p1)
+			-- upvalues: CoreScriptLocalization (copy), LocalizationService (upval), CoreGui (upval), StatusText (copy)
+			return CoreScriptLocalization:GetTranslator(LocalizationService.RobloxLocaleId):Translate(CoreGui, StatusText)
 		end)
 		
-		return if Success then Result else p1
+		return if Success then Result else StatusText
 	else
-		return p1
+		return StatusText
 	end
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), FIntAutoJoinNewServerTimeMs (copy), RunService (copy), ConstantsModule (copy), FFlagLoadingScreenRatingBadge (copy), Text (copy), CoreGui (copy), LocalizationService (copy), View (copy), RatingBadgeSlotModule (copy), IsPioneerLaunchFunction (copy), Enums (copy), Progress (copy), Button (copy), FooterModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), FIntAutoJoinNewServerTimeMs (copy), RunService (copy), ConstantsModule (copy), FFlagLoadingScreenRatingBadge (copy), Text (copy), CoreGui (copy), LocalizationService (copy), View (copy), RatingBadgeSlotModule (copy), IsPioneerLaunchFunction (copy), Enums (copy), Progress (copy), Button (copy), FooterModule (copy), localizeUiMessage (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		antiAddictionText = "Authentication.Login.WeChat.AntiAddictionText",
 		dontWantToWait = "InGame.ConnectionError.Description.DontWantToWait",
@@ -55,7 +59,7 @@ return ReactModule.memo(function(Frame)
 			POSITION = tostring(Frame.queuePosition or "")
 		}
 	})
-	local UseRefResult = ReactModule.useRef(-1e999)
+	local UseRefResult = ReactModule.useRef(-math.huge)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -77,16 +81,14 @@ return ReactModule.memo(function(Frame)
 			local FIntAutoJoinNewServerTimeMsRatio = FIntAutoJoinNewServerTimeMs / 1000
 			UseRefResult1.current = RunService.Heartbeat:Connect(function()
 				-- upvalues: ClockTime (copy), FIntAutoJoinNewServerTimeMsRatio (copy), UseBindingResult2 (upval), UseResult (upval), Frame (upval)
-				local ClampedValue = math.clamp((os.clock() - ClockTime) / FIntAutoJoinNewServerTimeMsRatio * 100, 0, 100)
-				UseBindingResult2(ClampedValue)
+				local ClampedClockTime = math.clamp((os.clock() - ClockTime) / FIntAutoJoinNewServerTimeMsRatio * 100, 0, 100)
+				UseBindingResult2(ClampedClockTime)
 				
-				if ClampedValue >= 100 then
+				if ClampedClockTime >= 100 then
 					UseResult()
 					Frame.onAutoJoinNewServer()
 				end
 			end)
-			
-			return
 		end
 	end, { Frame.onAutoJoinNewServer, UseResult })
 	ReactModule.useEffect(function()
@@ -117,9 +119,7 @@ return ReactModule.memo(function(Frame)
 		
 		if ClockTime - UseRefResult.current <= ConstantsModule.DOUBLE_TAP_WINDOW_SECONDS then
 			Frame.onShowConnectionHealth()
-			UseRefResult.current = -1e999
-			
-			return
+			UseRefResult.current = -math.huge
 		else
 			UseRefResult.current = ClockTime
 		end
@@ -164,17 +164,7 @@ return ReactModule.memo(function(Frame)
 		StatusQueued = Entry
 	else
 		local StatusText = Frame.statusText
-		local CoreScriptLocalization = CoreGui:FindFirstChild("CoreScriptLocalization")
-		
-		if CoreScriptLocalization then
-			local Success, Result = pcall(function()
-				-- upvalues: CoreScriptLocalization (copy), LocalizationService (upval), CoreGui (upval), StatusText (copy)
-				return CoreScriptLocalization:GetTranslator(LocalizationService.RobloxLocaleId):Translate(CoreGui, StatusText)
-			end)
-			StatusQueued = if Success then Result else StatusText
-		else
-			StatusQueued = StatusText
-		end
+		StatusQueued = localizeUiMessage(StatusText)
 	end
 	return ReactModule.createElement(View, {
 		tag = "col align-x-center align-y-bottom gap-large size-full-0 auto-y padding-x-xlarge padding-bottom-xlarge",

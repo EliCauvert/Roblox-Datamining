@@ -1,22 +1,28 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
+local Parent = Foundation.Parent
 local _ = require(Foundation.Enums.Breakpoint)
 local _ = require(Foundation.Enums.BreakpointShortName)
-local ReactModule = require(Foundation.Parent.React)
+local ReactModule = require(Parent.React)
 local _ = require(Foundation.Providers.Responsive.ResponsiveContext)
 local StyleRuleModule = require(Foundation.StyleSheet.StyleRule)
 
-local function createGridStyleRule(p1, ShortName)
+local function createGridStyleRule(A, ShortName)
 	-- upvalues: ReactModule (copy), StyleRuleModule (copy)
+	local Text: string = if ShortName then `.{ShortName}-col-{A}` else `.col-{A}`
+	
 	return ReactModule.createElement(StyleRuleModule, {
-		Selector = `{if ShortName then `.{ShortName}-col-{p1}` else `.col-{p1}`} ::UISizeConstraint`,
-		properties = { MinSize = `$ColMin{p1}`, MaxSize = `$ColMax{p1}` }
+		Selector = `{Text} ::UISizeConstraint`,
+		properties = { MinSize = `$ColMin{A}`, MaxSize = `$ColMax{A}` }
 	})
 end
 
-return function(p2)
+return function(p1)
 	-- upvalues: createGridStyleRule (copy), ReactModule (copy), StyleRuleModule (copy)
-	local Breakpoint = p2.breakpoint
-	local Grid = p2.grid
+	local Breakpoint = p1.breakpoint
+	local Grid = p1.grid
 	local RulesByBreakpoint = {}
 	local BaseRules = {}
 	
@@ -27,21 +33,21 @@ return function(p2)
 			BaseRules.ColVisible0 = ReactModule.createElement(StyleRuleModule, { Selector = ".col-0", properties = { Visible = false } })
 		end
 	end
-	for _, value in Breakpoint.order do
-		local ShortName = Breakpoint.shortNames[value]
+	for _, Value in Breakpoint.order do
+		local ShortName = Breakpoint.shortNames[Value]
 		local Elements = {}
 		
-		for i1 = 0, Grid.columns[value] do
-			Elements[`{value}Col{i1}`] = createGridStyleRule(i1, ShortName)
+		for i = 0, Grid.columns[Value] do
+			Elements[`{Value}Col{i}`] = createGridStyleRule(i, ShortName)
 			
-			if i1 == 0 then
-				Elements[`{value}ColVisible0`] = ReactModule.createElement(StyleRuleModule, {
+			if i == 0 then
+				Elements[`{Value}ColVisible0`] = ReactModule.createElement(StyleRuleModule, {
 					Selector = `.{ShortName}-col-0`,
 					properties = { Visible = false }
 				})
 			end
 		end
-		RulesByBreakpoint[value] = Elements
+		RulesByBreakpoint[Value] = Elements
 	end
 	return {
 		baseRules = BaseRules,

@@ -1,4 +1,7 @@
-﻿local function findRowRoot(Parent, Ancestor)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local function findRowRoot(Parent, Ancestor)
 	local Parent1 = Parent
 	while Parent1 ~= nil and Parent1 ~= Ancestor do
 		if Parent1:GetAttribute("RecycledFeedRowKey") ~= nil then

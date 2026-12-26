@@ -1,8 +1,11 @@
-﻿local ViewRecyclerRoblox = script:FindFirstAncestor("ViewRecyclerRoblox")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local ViewRecyclerRoblox = script:FindFirstAncestor("ViewRecyclerRoblox")
 local _ = require(ViewRecyclerRoblox.Parent.ViewRecycler)
 local ScrollbarOverlayModule = require(ViewRecyclerRoblox.RobloxAdapter.ScrollbarOverlay)
 
-local function _(Name, Parent)
+local function createFrame(Name, Parent) --[[ Line: 20 | Recovered 3 calls inlined by the compiler ]]
 	local Frame = Instance.new("Frame")
 	Frame.Name = Name
 	Frame.Active = false
@@ -16,31 +19,13 @@ end
 
 return {
 	new = function(Frame: Frame, p1)
-		-- upvalues: ScrollbarOverlayModule (copy)
+		-- upvalues: ScrollbarOverlayModule (copy), createFrame (copy)
 		local ViewRecyclerOverlayContainer = Instance.new("Folder")
 		ViewRecyclerOverlayContainer.Name = "ViewRecyclerOverlayContainer"
-		local ViewRecyclerOverlayBounds = Instance.new("Frame")
-		ViewRecyclerOverlayBounds.Name = "ViewRecyclerOverlayBounds"
-		ViewRecyclerOverlayBounds.Active = false
-		ViewRecyclerOverlayBounds.BackgroundTransparency = 1
-		ViewRecyclerOverlayBounds.BorderSizePixel = 0
-		ViewRecyclerOverlayBounds.Selectable = false
-		ViewRecyclerOverlayBounds.Parent = ViewRecyclerOverlayContainer
+		local ViewRecyclerOverlayBounds = createFrame("ViewRecyclerOverlayBounds", ViewRecyclerOverlayContainer)
 		ViewRecyclerOverlayBounds.Size = UDim2.fromScale(1, 1)
-		local ViewRecyclerOverlayWindow = Instance.new("Frame")
-		ViewRecyclerOverlayWindow.Name = "ViewRecyclerOverlayWindow"
-		ViewRecyclerOverlayWindow.Active = false
-		ViewRecyclerOverlayWindow.BackgroundTransparency = 1
-		ViewRecyclerOverlayWindow.BorderSizePixel = 0
-		ViewRecyclerOverlayWindow.Selectable = false
-		ViewRecyclerOverlayWindow.Parent = ViewRecyclerOverlayBounds
-		local ViewRecyclerOverlay = Instance.new("Frame")
-		ViewRecyclerOverlay.Name = "ViewRecyclerOverlay"
-		ViewRecyclerOverlay.Active = false
-		ViewRecyclerOverlay.BackgroundTransparency = 1
-		ViewRecyclerOverlay.BorderSizePixel = 0
-		ViewRecyclerOverlay.Selectable = false
-		ViewRecyclerOverlay.Parent = ViewRecyclerOverlayWindow
+		local ViewRecyclerOverlayWindow = createFrame("ViewRecyclerOverlayWindow", ViewRecyclerOverlayBounds)
+		local ViewRecyclerOverlay = createFrame("ViewRecyclerOverlay", ViewRecyclerOverlayWindow)
 		ViewRecyclerOverlay.ClipsDescendants = true
 		local ConnectResult = ScrollbarOverlayModule.connect(Frame, ViewRecyclerOverlay, p1)
 		local Flag = false
@@ -74,8 +59,6 @@ return {
 				if not Flag then
 					ViewRecyclerOverlayContainer.Parent = Frame.Parent
 					synchronize()
-					
-					return
 				end
 			end),
 			ViewRecyclerOverlayWindow:GetPropertyChangedSignal("AbsolutePosition"):Connect(synchronize),
@@ -93,8 +76,8 @@ return {
 				if Flag then return end
 				Flag = true
 				
-				for _, connection in Connections do
-					connection:Disconnect()
+				for _, Connection in Connections do
+					Connection:Disconnect()
 				end
 				ConnectResult()
 				ViewRecyclerOverlayContainer:Destroy()

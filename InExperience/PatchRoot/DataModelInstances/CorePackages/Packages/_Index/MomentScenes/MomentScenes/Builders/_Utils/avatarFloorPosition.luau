@@ -1,4 +1,7 @@
-﻿local function heightForCharacter(Object)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local function heightForCharacter(Object)
 	local Humanoid = Object:FindFirstChildOfClass("Humanoid")
 	local HumanoidRootPart = Object:FindFirstChild("HumanoidRootPart")
 	
@@ -21,18 +24,16 @@ return {
 	heightForCharacter = heightForCharacter,
 	positionOnFloor = function(Object, X, p1)
 		-- upvalues: heightForCharacter (copy)
-		local P2 = p1 or CFrame.new()
+		local p2 = p1 or CFrame.new()
 		local HeightForCharacterResult = heightForCharacter(Object)
 		
 		if HeightForCharacterResult == nil then
-			Object:PivotTo(P2 * CFrame.new(X, 0, 0) * CFrame.Angles(0, 3.141592653589793, 0))
-			
-			return
+			Object:PivotTo(p2 * CFrame.new(X, 0, 0) * CFrame.Angles(0, math.pi, 0))
 		else
 			local HumanoidRootPart = Object:FindFirstChild("HumanoidRootPart")
 			HumanoidRootPart.Anchored = true
 			Object.PrimaryPart = HumanoidRootPart
-			Object:PivotTo(P2 * CFrame.new(X, HeightForCharacterResult, 0) * CFrame.Angles(0, 3.141592653589793, 0))
+			Object:PivotTo(p2 * CFrame.new(X, HeightForCharacterResult, 0) * CFrame.Angles(0, math.pi, 0))
 		end
 	end
 }

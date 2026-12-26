@@ -1,22 +1,26 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
-local ReactModule = require(Parent.React)
-local View = require(Parent.Foundation).View
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
 
-local function renderPanel(p1, Hole, Color, Callback, Callback1)
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
+local FoundationModule = require(Parent.Foundation)
+local ReactModule = require(Parent.React)
+local View = FoundationModule.View
+
+local function renderPanel(Str, Hole, Color, Callback, Callback1)
 	-- upvalues: ReactModule (copy), View (copy)
-	local _UDim2: UDim2 = if p1 == "Top" then UDim2.fromScale(1, 1) else UDim2.new()
+	local _UDim2: UDim2 = if Str == "Top" then UDim2.fromScale(1, 1) else UDim2.new()
 	
 	return ReactModule.createElement(View, {
-		Position = if Hole == nil then nil else Hole:map(function(p2)
+		Position = if Hole == nil then nil else Hole:map(function(p1)
 			-- upvalues: Callback (copy)
-			return if p2 == nil then UDim2.new() else Callback(p2)
+			return if p1 == nil then UDim2.new() else Callback(p1)
 		end),
-		Size = if Hole == nil then _UDim2 else Hole:map(function(p2)
+		Size = if Hole == nil then _UDim2 else Hole:map(function(p1)
 			-- upvalues: Callback1 (copy), _UDim2 (copy)
-			return if p2 == nil then _UDim2 else Callback1(p2)
+			return if p1 == nil then _UDim2 else Callback1(p1)
 		end),
 		backgroundStyle = { Transparency = 0, Color3 = Color },
-		testId = `Library.WorldBackdrop.{p1}`
+		testId = `Library.WorldBackdrop.{Str}`
 	})
 end
 

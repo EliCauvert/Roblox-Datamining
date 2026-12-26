@@ -1,5 +1,8 @@
-﻿local _ = require(script.Parent.ReactionAnimation)
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local _ = require(script.Parent.ReactionAnimation)
+local Map = {
 	crying = {
 		name = "sob",
 		frameCount = 91,
@@ -94,6 +97,6 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: config (copy)
-	return config[p1]
+	-- upvalues: Map (copy)
+	return Map[p1]
 end

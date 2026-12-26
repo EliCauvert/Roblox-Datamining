@@ -1,4 +1,7 @@
-﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -20,6 +23,7 @@ local UseMessageListViewModelModule = require(script.Parent.useMessageListViewMo
 local function MessageListContent(p1)
 	-- upvalues: UseMessageListViewModelModule (copy), FFlagExpChatMessageListInlineMetricsModule (copy), DisplayModule (copy), ReactModule (copy), SizingModule (copy), MessageListClockModule (copy), HeaderItemModule (copy), FoundationModule (copy), ResponsiveModule (copy), FFlagExpChatMessageListFinishIntervalsModule (copy), MessageRenderedContextModule (copy), MessageListViewModule (copy), ObservingUserContextModule (copy), FFlagExpChatMessageListTranslationAndRephraseModule (copy), TranslationSettingContextModule (copy)
 	local UseMessageListViewModelModuleResult = UseMessageListViewModelModule(p1)
+	local ObservingUserId = if p1.observingUserId == "" then nil else p1.observingUserId
 	local Element = ReactModule.createElement(SizingModule.Context.Provider, { value = UseMessageListViewModelModuleResult.sizing }, {
 		Clock = ReactModule.createElement(MessageListClockModule, {
 			enabled = (if FFlagExpChatMessageListInlineMetricsModule then DisplayModule.getMode(p1.display, p1.displayMode) else p1.displayMode) == "discussion"
@@ -39,9 +43,7 @@ local function MessageListContent(p1)
 		})
 	})
 	
-	return ReactModule.createElement(ObservingUserContextModule.Context.Provider, {
-		value = if p1.observingUserId == "" then nil else p1.observingUserId
-	}, {
+	return ReactModule.createElement(ObservingUserContextModule.Context.Provider, { value = ObservingUserId }, {
 		Content = if FFlagExpChatMessageListTranslationAndRephraseModule then ReactModule.createElement(TranslationSettingContextModule.Context.Provider, { value = p1.isTranslationSettingEnabled == true }, { Sizing = Element }) else Element
 	})
 end

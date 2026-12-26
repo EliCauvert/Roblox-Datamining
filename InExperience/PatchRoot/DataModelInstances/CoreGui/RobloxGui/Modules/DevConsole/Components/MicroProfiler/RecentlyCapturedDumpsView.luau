@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local MicroProfilerPanelModule = require(script.Parent.MicroProfilerPanel)
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -11,7 +14,7 @@ function RecentlyCapturedDumpsView.render(p1)
 	end
 	local List = {}
 	
-	for _, recentDumpPath in ipairs(p1.props.RecentDumpPaths) do
+	for _, RecentDumpPath in ipairs(p1.props.RecentDumpPaths) do
 		table.insert(List, {
 			DumpPathLabel = RoactModule.createElement("TextBox", {
 				TextSize = 14,
@@ -20,7 +23,7 @@ function RecentlyCapturedDumpsView.render(p1)
 				ClearTextOnFocus = false,
 				ClipsDescendants = true,
 				Font = ConstantsModule.Font.Log,
-				Text = recentDumpPath,
+				Text = RecentDumpPath,
 				TextColor3 = ConstantsModule.Color.Text,
 				TextXAlignment = Enum.TextXAlignment.Left,
 				Size = UDim2.fromScale(1, 1)

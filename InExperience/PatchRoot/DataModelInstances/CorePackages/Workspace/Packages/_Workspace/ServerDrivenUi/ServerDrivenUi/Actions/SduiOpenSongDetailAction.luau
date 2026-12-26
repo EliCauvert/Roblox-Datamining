@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local OpenSongDetailFunction = require(Parent.DiscoveryRouting).OpenSongDetail
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -21,8 +24,6 @@ return function(p1, _, p2, _)
 	
 	if typeof(SongId) == "string" and SongId ~= "" then
 		p2.dependencies.dispatch(OpenSongDetailFunction(SongId))
-		
-		return
 	else
 		p2.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			propName = "songId",

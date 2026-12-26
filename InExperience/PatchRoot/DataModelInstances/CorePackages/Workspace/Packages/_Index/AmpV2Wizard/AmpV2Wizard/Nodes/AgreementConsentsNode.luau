@@ -1,4 +1,7 @@
-﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -57,23 +60,27 @@ end
 
 local function renderSection(p1, Text, IsRequired, LayoutOrder)
 	-- upvalues: renderRow (copy), ReactModule (copy), View (copy), InputLabel (copy)
-	local t = {}
+	local T = {}
 	
-	for i, row in p1.rows do
-		if row.isRequired == IsRequired then
-			t[`Row_{i}`] = renderRow(p1, i)
+	for i, Row in p1.rows do
+		if Row.isRequired == IsRequired then
+			T[`Row_{i}`] = renderRow(p1, i)
 		end
 	end
-	return if next(t) == nil then nil else ReactModule.createElement(View, {
-		tag = "col gap-large size-full-0 auto-y",
-		LayoutOrder = LayoutOrder
-	}, {
-		SectionLabel = ReactModule.createElement(InputLabel, { LayoutOrder = 1, Text = Text }),
-		Rows = ReactModule.createElement(View, {
-			tag = "col gap-medium size-full-0 auto-y",
-			LayoutOrder = 2
-		}, t)
-	})
+	if next(T) == nil then
+		return nil
+	else
+		return ReactModule.createElement(View, {
+			tag = "col gap-large size-full-0 auto-y",
+			LayoutOrder = LayoutOrder
+		}, {
+			SectionLabel = ReactModule.createElement(InputLabel, { LayoutOrder = 1, Text = Text }),
+			Rows = ReactModule.createElement(View, {
+				tag = "col gap-medium size-full-0 auto-y",
+				LayoutOrder = 2
+			}, T)
+		})
+	end
 end
 
 return function(p2)
@@ -87,13 +94,13 @@ return function(p2)
 	local Count1 = 0
 	local Count2 = 0
 	
-	for i, row in Rows do
+	for i, Row in Rows do
 		local IsUseStateResultEntry = UseStateResult[i] == true
 		
 		if IsUseStateResultEntry then
 			Count2 += 1
 		end
-		if row.isRequired then
+		if Row.isRequired then
 			Count += 1
 			
 			if IsUseStateResultEntry then
@@ -102,32 +109,55 @@ return function(p2)
 		end
 	end
 	local IsCountMatch: boolean = #Rows > 0 and Count2 == #Rows
+	local IsCountMatch1 = Count1 == Count
 	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: IsCountMatch (copy), Rows (copy), UseStateResult2 (copy)
+		local NoIsCountMatch = not IsCountMatch
+		local T = {}
+		
+		for Row in Rows do
+			T[Row] = NoIsCountMatch
+		end
+		UseStateResult2(T)
+	end, { IsCountMatch, Rows })
+	local UseResult1 = ReactModule.useCallback(function(p3)
+		-- upvalues: UseStateResult2 (copy)
+		UseStateResult2(function(Tbl)
+			-- upvalues: p3 (copy)
+			local Copy = table.clone(Tbl)
+			Copy[p3] = not Tbl[p3]
+			
+			return Copy
+		end)
+	end, {})
+	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: Rows (copy), UseStateResult (copy), ReportFunction (copy)
+		local AcceptedRows = {}
+		
+		for i, Row in Rows do
+			if UseStateResult[i] then
+				table.insert(AcceptedRows, { id = Row.id, target = Row.target })
+			end
+		end
+		ReportFunction("Agree", { acceptedRows = AcceptedRows })
+	end, { Rows, UseStateResult, ReportFunction })
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: ReportFunction (copy)
 		ReportFunction("Back")
 	end, { ReportFunction })
-	local config = {
+	local Data = {
 		rows = Rows,
 		labels = ReactModule.useMemo(function()
 			-- upvalues: Rows (copy), PrepareRichTextCopyFunction (upval)
-			local t = {}
+			local T = {}
 			
-			for i, row in Rows do
-				t[i] = if type(row.label) == "string" then PrepareRichTextCopyFunction(row.label) else ""
+			for i, Row in Rows do
+				T[i] = if type(Row.label) == "string" then PrepareRichTextCopyFunction(Row.label) else ""
 			end
-			return t
+			return T
 		end, { Rows }),
 		checked = UseStateResult,
-		toggleRow = ReactModule.useCallback(function(p3)
-			-- upvalues: UseStateResult2 (copy)
-			UseStateResult2(function(Tbl)
-				-- upvalues: p3 (copy)
-				local Copy = table.clone(Tbl)
-				Copy[p3] = not Tbl[p3]
-				
-				return Copy
-			end)
-		end, {}),
+		toggleRow = UseResult1,
 		linkerOptions = ReactModule.useMemo(function()
 			-- upvalues: LinkBehavior (upval)
 			return {
@@ -141,83 +171,63 @@ return function(p2)
 		fontStyle = UseTokensResult.Typography.BodyMedium
 	}
 	local HasBack: boolean = p2.transitions ~= nil and p2.transitions.Back ~= nil
-	
-	return ReactModule.createElement(FullPageChromeModule, {
-		title = Props.headerTitle,
-		onBack = if HasBack then UseResult else nil
-	}, {
-		Content = ReactModule.createElement(View, { tag = "col size-full" }, {
-			Body = ReactModule.createElement(ScrollView, {
-				LayoutOrder = 1,
-				flexItem = { FlexMode = Enum.UIFlexMode.Fill },
-				Size = UDim2.fromScale(1, 0),
-				scroll = {
-					ScrollingDirection = Enum.ScrollingDirection.Y,
-					AutomaticCanvasSize = Enum.AutomaticSize.Y,
-					CanvasSize = UDim2.fromScale(0, 1)
-				}
+	local Element = ReactModule.createElement(View, { tag = "col size-full" }, {
+		Body = ReactModule.createElement(ScrollView, {
+			LayoutOrder = 1,
+			flexItem = { FlexMode = Enum.UIFlexMode.Fill },
+			Size = UDim2.fromScale(1, 0),
+			scroll = {
+				ScrollingDirection = Enum.ScrollingDirection.Y,
+				AutomaticCanvasSize = Enum.AutomaticSize.Y,
+				CanvasSize = UDim2.fromScale(0, 1)
+			}
+		}, {
+			Content = ReactModule.createElement(View, {
+				tag = "col gap-xlarge size-full-0 auto-y padding-x-xlarge padding-y-xlarge"
 			}, {
-				Content = ReactModule.createElement(View, {
-					tag = "col gap-xlarge size-full-0 auto-y padding-x-xlarge padding-y-xlarge"
-				}, {
-					Intro = ReactModule.createElement(View, { tag = "col gap-none size-full-0 auto-y", LayoutOrder = 1 }, {
-						Title = ReactModule.createElement(Text, {
-							tag = "size-full-0 auto-y text-heading-medium text-wrap text-align-x-left text-align-y-top content-emphasis",
-							LayoutOrder = 1,
-							Text = Props.title
-						}),
-						Description = ReactModule.createElement(Text, {
-							tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-left text-align-y-top content-default",
-							LayoutOrder = 2,
-							Text = Props.description
-						})
+				Intro = ReactModule.createElement(View, { tag = "col gap-none size-full-0 auto-y", LayoutOrder = 1 }, {
+					Title = ReactModule.createElement(Text, {
+						tag = "size-full-0 auto-y text-heading-medium text-wrap text-align-x-left text-align-y-top content-emphasis",
+						LayoutOrder = 1,
+						Text = Props.title
 					}),
-					ConsentToAll = ReactModule.createElement(Checkbox, {
-						testId = "amp-v2-wizard-consent-all",
+					Description = ReactModule.createElement(Text, {
+						tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-left text-align-y-top content-default",
 						LayoutOrder = 2,
-						label = Props.consentToAllLabel,
-						isChecked = IsCountMatch,
-						onActivated = ReactModule.useCallback(function()
-							-- upvalues: IsCountMatch (copy), Rows (copy), UseStateResult2 (copy)
-							local NoIsCountMatch = not IsCountMatch
-							local t = {}
-							
-							for row in Rows do
-								t[row] = NoIsCountMatch
-							end
-							UseStateResult2(t)
-						end, { IsCountMatch, Rows }),
-						size = InputSize.Medium
-					}),
-					Separator = ReactModule.createElement(Divider, { LayoutOrder = 3 }),
-					Required = renderSection(config, Props.requiredSectionLabel, true, 4),
-					Optional = renderSection(config, Props.optionalSectionLabel, false, 5)
-				})
-			}),
-			Footer = ReactModule.createElement(View, {
-				tag = "col gap-small size-full-0 auto-y padding-x-xlarge padding-bottom-large",
-				LayoutOrder = 2
-			}, {
-				Agree = ReactModule.createElement(Button, {
-					LayoutOrder = 1,
-					text = Props.agreeLabel,
-					onActivated = ReactModule.useCallback(function()
-						-- upvalues: Rows (copy), UseStateResult (copy), ReportFunction (copy)
-						local AcceptedRows = {}
-						
-						for i, row in Rows do
-							if UseStateResult[i] then
-								table.insert(AcceptedRows, { id = row.id, target = row.target })
-							end
-						end
-						ReportFunction("Agree", { acceptedRows = AcceptedRows })
-					end, { Rows, UseStateResult, ReportFunction }),
-					isDisabled = not (Count1 == Count),
-					variant = ButtonVariant.Emphasis,
-					size = InputSize.Medium,
-					width = UDim.new(1, 0)
-				})
+						Text = Props.description
+					})
+				}),
+				ConsentToAll = ReactModule.createElement(Checkbox, {
+					testId = "amp-v2-wizard-consent-all",
+					LayoutOrder = 2,
+					label = Props.consentToAllLabel,
+					isChecked = IsCountMatch,
+					onActivated = UseResult,
+					size = InputSize.Medium
+				}),
+				Separator = ReactModule.createElement(Divider, { LayoutOrder = 3 }),
+				Required = renderSection(Data, Props.requiredSectionLabel, true, 4),
+				Optional = renderSection(Data, Props.optionalSectionLabel, false, 5)
+			})
+		}),
+		Footer = ReactModule.createElement(View, {
+			tag = "col gap-small size-full-0 auto-y padding-x-xlarge padding-bottom-large",
+			LayoutOrder = 2
+		}, {
+			Agree = ReactModule.createElement(Button, {
+				LayoutOrder = 1,
+				text = Props.agreeLabel,
+				onActivated = UseResult2,
+				isDisabled = not IsCountMatch1,
+				variant = ButtonVariant.Emphasis,
+				size = InputSize.Medium,
+				width = UDim.new(1, 0)
 			})
 		})
 	})
+	
+	return ReactModule.createElement(FullPageChromeModule, {
+		title = Props.headerTitle,
+		onBack = if HasBack then UseResult3 else nil
+	}, { Content = Element })
 end

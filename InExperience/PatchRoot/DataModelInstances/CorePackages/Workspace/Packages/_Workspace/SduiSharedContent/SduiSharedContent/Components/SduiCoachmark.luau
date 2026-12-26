@@ -1,6 +1,10 @@
-﻿local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
 local Parent = SduiSharedContent.Parent
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local NavigationModule = require(Parent.Navigation)
 local DrawerModule = require(Parent.Drawer)
 local RoactUtilsModule = require(Parent.RoactUtils)
@@ -15,7 +19,7 @@ local LuaAppHideSduiCoachmarkWhenCentralOverlayOpen = game:DefineFastFlag("LuaAp
 local LuaAppHideSduiCoachmarkWhenNotificationStreamOpen = game:DefineFastFlag("LuaAppHideSduiCoachmarkWhenNotificationStreamOpen", false)
 local FFlagEnableOnScreenAPIIntegration = require(Parent.SharedFlags).FFlagEnableOnScreenAPIIntegration
 local UseIsRouteOnScreenFunction = require(Parent.RobloxAppNavigation).useIsRouteOnScreen
-local Coachmark = require(Parent.Foundation).Coachmark
+local Coachmark = FoundationModule.Coachmark
 local UseNavigationFocusFunction = NavigationModule.useNavigationFocus
 local UseDrawerVisibleFunction = DrawerModule.Hooks.useDrawerVisible
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
@@ -41,8 +45,6 @@ return ReactModule.memo(function(p1)
 			if Tagged:IsA("GuiObject") then
 				UseRefResult.current = Tagged
 				UseStateResult2_1(true)
-				
-				return
 			end
 		end
 		
@@ -58,8 +60,6 @@ return ReactModule.memo(function(p1)
 				UseRefResult.current = Gui
 				UseStateResult2_1(true)
 				break
-			else
-				continue
 			end
 		end
 		local Connection = CollectionService:GetInstanceAddedSignal(p1.collectionServiceAnchorTag):Connect(onTagAdded)

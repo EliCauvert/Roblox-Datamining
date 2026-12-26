@@ -1,20 +1,25 @@
-﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script:FindFirstAncestor("SplitPane").Parent
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local _ = require(Parent.Navigation)
 local AppNavigationRegistry = require(Parent.RobloxAppNavigation).AppNavigationRegistry
 
-local function _(p1)
+local function readNavState(p1)
 	-- upvalues: FFlagSignalsNavP3Dispatch (copy), AppNavigationRegistry (copy)
-	if FFlagSignalsNavP3Dispatch then
-		return if AppNavigationRegistry.isRegistered() then AppNavigationRegistry.get().getState(false) else nil
-	else
+	if not FFlagSignalsNavP3Dispatch then
 		local Navigation = p1:getState().Navigation
 		
 		return if Navigation == nil then nil else Navigation.roactNavigationState
+	elseif AppNavigationRegistry.isRegistered() then
+		return AppNavigationRegistry.get().getState(false)
+	else
+		return nil
 	end
 end
 
-local _ = function(p1, p2): boolean
+local function matchesIdentity(p1, p2): boolean
 	if p1.routeName == p2.name then
 		local Params = p1.params
 		
@@ -64,17 +69,17 @@ return {
 	end,
 	snapshotRouteKeys = function(p1)
 		-- upvalues: FFlagSignalsNavP3Dispatch (copy), AppNavigationRegistry (copy)
-		local t = {}
+		local T = {}
 		
 		local function visit(p2)
-			-- upvalues: t (copy), visit (copy)
+			-- upvalues: T (copy), visit (copy)
 			if p2 == nil then return end
 			if p2.key ~= nil then
-				t[p2.key] = true
+				T[p2.key] = true
 			end
 			if p2.routes ~= nil then
-				for _, route in p2.routes do
-					visit(route)
+				for _, Route in p2.routes do
+					visit(Route)
 				end
 			end
 		end
@@ -87,16 +92,16 @@ return {
 			State = if Navigation == nil then nil else Navigation.roactNavigationState
 		end
 		if State == nil then
-			return t
+			return T
 		end
 		if State.key ~= nil then
-			t[State.key] = true
+			T[State.key] = true
 		end
 		if State.routes ~= nil then
-			for _, route in State.routes do
-				visit(route)
+			for _, Route in State.routes do
+				visit(Route)
 			end
 		end
-		return t
+		return T
 	end
 }

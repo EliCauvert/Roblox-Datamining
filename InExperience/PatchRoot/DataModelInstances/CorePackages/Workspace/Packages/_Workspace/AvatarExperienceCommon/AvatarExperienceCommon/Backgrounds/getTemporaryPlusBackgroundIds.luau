@@ -1,9 +1,12 @@
-﻿local FStringAXPlusExclusiveBackgroundIdsFunction = require(script:FindFirstAncestor("AvatarExperienceCommon").Parent.AvatarExperienceFlags).FStringAXPlusExclusiveBackgroundIds
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local FStringAXPlusExclusiveBackgroundIdsFunction = require(script:FindFirstAncestor("AvatarExperienceCommon").Parent.AvatarExperienceFlags).FStringAXPlusExclusiveBackgroundIds
 local v1 = nil
 local Frozen = table.freeze({})
 local Flag = false
 
-local function _(Text: string): boolean
+local function isNumericId(Text: string): boolean
 	return string.match(Text, "^%d+$") ~= nil
 end
 
@@ -30,8 +33,8 @@ return function()
 	end
 	local Tbl = {}
 	
-	for _, value in string.split(FStringAXPlusExclusiveBackgroundIdsResult, ",") do
-		local Replaced = string.gsub(value, "^%s*(.-)%s*$", "%1")
+	for _, Value in string.split(FStringAXPlusExclusiveBackgroundIdsResult, ",") do
+		local Replaced = string.gsub(Value, "^%s*(.-)%s*$", "%1")
 		
 		if Replaced ~= "" then
 			if string.match(Replaced, "^%d+$") == nil then

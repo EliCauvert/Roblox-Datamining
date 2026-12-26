@@ -1,4 +1,7 @@
-﻿local Songbird = script:FindFirstAncestor("Songbird")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Songbird = script:FindFirstAncestor("Songbird")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local AssetFavoritesModule = require(Songbird.Parent.AssetFavorites)
@@ -27,7 +30,7 @@ local ReportCategories = {
 
 local function buildReport(p1)
 	-- upvalues: AbuseEntrypointModule (copy), AbuseCategoryModule (copy), HttpService (copy)
-	local config = {
+	local Data = {
 		tags = {
 			ENTRY_POINT = { valueList = { { data = AbuseEntrypointModule.APP } } },
 			SUBMITTER_USER_ID = { valueList = { { data = tostring(p1.userId) } } },
@@ -43,8 +46,8 @@ local function buildReport(p1)
 		}
 	}
 	local Success, Result = pcall(function()
-		-- upvalues: HttpService (upval), config (copy)
-		return HttpService:JSONEncode(config)
+		-- upvalues: HttpService (upval), Data (copy)
+		return HttpService:JSONEncode(Data)
 	end)
 	
 	return if Success then Result else nil

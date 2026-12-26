@@ -1,8 +1,11 @@
-﻿local t = {}
-local t1 = {}
-local t2 = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
 
-local function _(p1, Key, Value)
+local T = {}
+local T1 = {}
+local T2 = {}
+
+local function add(p1, Key, Value) --[[ Line: 16 | Recovered 3 calls inlined by the compiler ]]
 	local List = p1[Key]
 	
 	if not List then
@@ -24,137 +27,79 @@ local function _(p1, Key, Value)
 	end
 end
 
-local _ = function(p1, p2)
+local function latest(p1, p2) --[[ Line: 34 | Recovered 4 calls inlined by the compiler ]]
 	local v1 = if p2 then p1[p2] else nil
 	
 	return if v1 then v1[#v1] else nil
 end
 
-local _ = function(p1)
-	-- upvalues: t1 (copy), t (copy)
-	local Entry = if p1 then t1[p1] else nil
+local function linkedHandler(p1)
+	-- upvalues: T1 (copy), T (copy), latest (copy)
+	local Entry = if p1 then T1[p1] else nil
 	
 	if not Entry then
 		return nil
 	end
-	local Entry2 = nil
+	local LatestResult = nil
 	for i = #Entry, 1, -1 do
 		local Entry1 = Entry[i]
-		local Entry3 = if Entry1 then t[Entry1] else nil
-		Entry2 = if Entry3 then Entry3[#Entry3] else nil
+		LatestResult = latest(T, Entry1)
 		
-		if Entry2 then
-			return Entry2
+		if LatestResult then
+			return LatestResult
 		end
 	end
 	return nil
 end
 
 return {
-	register = function(Key, Value)
-		-- upvalues: t (copy)
-		local Entry = t[Key]
-		
-		if not Entry then
-			Entry = {}
-			t[Key] = Entry
-		end
-		table.insert(Entry, Value)
-		
-		return function()
-			-- upvalues: Entry (ref), Value (copy), t (copy), Key (copy)
-			local FoundIndex: number? = table.find(Entry, Value)
-			
-			if FoundIndex then
-				table.remove(Entry, FoundIndex)
-			end
-			if #Entry == 0 and t[Key] == Entry then
-				t[Key] = nil
-			end
-		end
+	register = function(p2, p3)
+		-- upvalues: T (copy), add (copy)
+		return add(T, p2, p3)
 	end,
-	link = function(Key, Value)
-		-- upvalues: t1 (copy)
-		local Entry = t1[Key]
-		
-		if not Entry then
-			Entry = {}
-			t1[Key] = Entry
-		end
-		table.insert(Entry, Value)
-		
-		return function()
-			-- upvalues: Entry (ref), Value (copy), t1 (copy), Key (copy)
-			local FoundIndex: number? = table.find(Entry, Value)
-			
-			if FoundIndex then
-				table.remove(Entry, FoundIndex)
-			end
-			if #Entry == 0 and t1[Key] == Entry then
-				t1[Key] = nil
-			end
-		end
+	link = function(p2, p3)
+		-- upvalues: T1 (copy), add (copy)
+		return add(T1, p2, p3)
 	end,
 	openGroup = function(p2, p3, p4, p5, p6)
-		-- upvalues: t (copy), t1 (copy)
-		local Entry = if p2 then t[p2] else nil
-		local Callback: (any, any, any, any) -> () = if Entry then Entry[#Entry] else nil
+		-- upvalues: T (copy), T1 (copy), latest (copy)
+		local LatestResult: (any, any, any, any) -> () = latest(T, p2)
 		
-		if not Callback then
-			local Entry1 = if p2 then t1[p2] else nil
+		if not LatestResult then
+			local Entry = if p2 then T1[p2] else nil
 			
-			if Entry1 then
-				Callback = nil
-				local Entry2 = nil
+			if Entry then
+				LatestResult = nil
+				local LatestResult1 = nil
 				
-				for i = #Entry1, 1, -1 do
-					local Entry11 = Entry1[i]
-					local Entry3 = if Entry11 then t[Entry11] else nil
-					Entry2 = if Entry3 then Entry3[#Entry3] else nil
+				for i = #Entry, 1, -1 do
+					local Entry1 = Entry[i]
+					LatestResult1 = latest(T, Entry1)
 					
-					if not Entry2 then
+					if not LatestResult1 then
 						continue
 					end
-					Callback = Entry2
+					LatestResult = LatestResult1
 					break
 				end
 			else
-				Callback = nil
+				LatestResult = nil
 			end
 		end
-		if Callback then
-			Callback(p3, p4, p5, p6)
+		if LatestResult then
+			LatestResult(p3, p4, p5, p6)
 		end
 	end,
-	registerExplore = function(Key, Value)
-		-- upvalues: t2 (copy)
-		local Entry = t2[Key]
-		
-		if not Entry then
-			Entry = {}
-			t2[Key] = Entry
-		end
-		table.insert(Entry, Value)
-		
-		return function()
-			-- upvalues: Entry (ref), Value (copy), t2 (copy), Key (copy)
-			local FoundIndex: number? = table.find(Entry, Value)
-			
-			if FoundIndex then
-				table.remove(Entry, FoundIndex)
-			end
-			if #Entry == 0 and t2[Key] == Entry then
-				t2[Key] = nil
-			end
-		end
+	registerExplore = function(p7, p8)
+		-- upvalues: T2 (copy), add (copy)
+		return add(T2, p7, p8)
 	end,
 	exploreClicked = function(p7)
-		-- upvalues: t2 (copy)
-		local Entry = if p7 then t2[p7] else nil
-		local Callback: () -> () = if Entry then Entry[#Entry] else nil
+		-- upvalues: T2 (copy), latest (copy)
+		local LatestResult: () -> () = latest(T2, p7)
 		
-		if Callback then
-			Callback()
+		if LatestResult then
+			LatestResult()
 		end
 	end
 }

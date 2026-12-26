@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.0ms ]]
+
+local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
 local Chat = game:GetService("Chat")
 local RunService = game:GetService("RunService")
@@ -24,23 +27,23 @@ while not LocalPlayer do
 	Players.PlayerAdded:wait()
 	LocalPlayer = Players.LocalPlayer
 end
-local config = {
+local Set = {
 	[Enum.AvatarContextMenuOption.Chat] = true,
 	[Enum.AvatarContextMenuOption.Friend] = true,
 	[Enum.AvatarContextMenuOption.Emote] = true,
 	[Enum.AvatarContextMenuOption.InspectMenu] = true
 }
-local t = {}
+local T = {}
 local LayoutOrder = 0
 local Module = {}
 Module.__index = Module
 
 function Module:UpdateInspectMenuEnabled()
-	-- upvalues: GuiService (copy), config (copy)
+	-- upvalues: GuiService (copy), Set (copy)
 	local InspectMenuEnabled = GuiService:GetInspectMenuEnabled()
 	
-	if InspectMenuEnabled ~= config[Enum.AvatarContextMenuOption.InspectMenu] then
-		config[Enum.AvatarContextMenuOption.InspectMenu] = InspectMenuEnabled
+	if InspectMenuEnabled ~= Set[Enum.AvatarContextMenuOption.InspectMenu] then
+		Set[Enum.AvatarContextMenuOption.InspectMenu] = InspectMenuEnabled
 	end
 end
 
@@ -55,14 +58,14 @@ function Module:ClearMenuItems()
 end
 
 function Module:AddCustomAvatarMenuItem(Key, Event)
-	-- upvalues: LayoutOrder (ref), t (copy)
+	-- upvalues: LayoutOrder (ref), T (copy)
 	LayoutOrder += 1
-	t[Key] = { event = Event, layoutOrder = LayoutOrder }
+	T[Key] = { event = Event, layoutOrder = LayoutOrder }
 end
 
 function Module:RemoveCustomAvatarMenuItem(Key)
-	-- upvalues: t (copy)
-	t[Key] = nil
+	-- upvalues: T (copy)
+	T[Key] = nil
 end
 
 function Module:IsContextAvatarEnumItem(p1): boolean
@@ -77,13 +80,13 @@ function Module:IsContextAvatarEnumItem(p1): boolean
 end
 
 function Module:EnableDefaultMenuItem(InspectMenu)
-	-- upvalues: config (copy)
-	config[InspectMenu] = true
+	-- upvalues: Set (copy)
+	Set[InspectMenu] = true
 end
 
 function Module:RemoveDefaultMenuItem(InspectMenu)
-	-- upvalues: config (copy)
-	config[InspectMenu] = false
+	-- upvalues: Set (copy)
+	Set[InspectMenu] = false
 end
 
 function Module.RegisterCoreMethods(p2)
@@ -100,22 +103,14 @@ function Module.RegisterCoreMethods(p2)
 			end
 			if Entry[2] and typeof(Entry[2]) == "Instance" and Entry[2].ClassName == "BindableEvent" then
 				p2:AddCustomAvatarMenuItem(v1, Entry[2])
-				
-				return
 			else
 				error("AddAvatarContextMenuOption second table entry must be a BindableEvent")
-				
-				return
 			end
 		elseif typeof(Entry) ~= "EnumItem" then
 			error("AddAvatarContextMenuOption first argument must be a table or Enum.AvatarContextMenuOption")
-			
-			return
 		else
 			if p2:IsContextAvatarEnumItem(Entry) then
 				p2:EnableDefaultMenuItem(Entry)
-				
-				return
 			else
 				error("AddAvatarContextMenuOption given EnumItem is not valid")
 			end
@@ -135,8 +130,6 @@ function Module.RegisterCoreMethods(p2)
 		end
 		if p2:IsContextAvatarEnumItem(p3) then
 			p2:RemoveDefaultMenuItem(p3)
-			
-			return
 		else
 			error("RemoveAvatarContextMenuOption given EnumItem is not valid")
 		end
@@ -144,18 +137,18 @@ function Module.RegisterCoreMethods(p2)
 end
 
 function Module:CreateCustomMenuItems()
-	-- upvalues: t (copy), RbxAnalyticsService (copy), GameTranslatorModule (copy), ContextMenuUtilModule (copy), ThemeHandlerModule (copy)
-	for i, value in pairs(t) do
+	-- upvalues: T (copy), RbxAnalyticsService (copy), GameTranslatorModule (copy), ContextMenuUtilModule (copy), ThemeHandlerModule (copy)
+	for i, Value in pairs(T) do
 		RbxAnalyticsService:TrackEvent("Game", "AvatarContextMenuCustomButton", "name: " .. tostring(i))
 		local CustomButton = ContextMenuUtilModule:MakeStyledButton("CustomButton", GameTranslatorModule:TranslateGameText(self.MenuItemFrame, i), UDim2.new(0.96, 0, 0, 52), function()
-			-- upvalues: self (copy), value (copy)
+			-- upvalues: self (copy), Value (copy)
 			if self.CloseMenuFunc then
 				self:CloseMenuFunc()
 			end
-			value.event:Fire(self.SelectedPlayer)
+			Value.event:Fire(self.SelectedPlayer)
 		end, ThemeHandlerModule:GetTheme())
 		CustomButton.Name = "CustomButton"
-		CustomButton.LayoutOrder = value.layoutOrder
+		CustomButton.LayoutOrder = Value.layoutOrder
 		CustomButton.Parent = self.MenuItemFrame
 	end
 end
@@ -221,16 +214,14 @@ function Module:UpdateFriendButton(FriendStatus, p2)
 end
 
 function Module:CreateInspectAndBuyButton()
-	-- upvalues: config (copy), GuiService (copy), ContextMenuUtilModule (copy), RobloxTranslatorModule (copy), ThemeHandlerModule (copy), LayoutOrder (ref)
+	-- upvalues: Set (copy), GuiService (copy), ContextMenuUtilModule (copy), RobloxTranslatorModule (copy), ThemeHandlerModule (copy), LayoutOrder (ref)
 	local View = ContextMenuUtilModule:MakeStyledButton("View", RobloxTranslatorModule:FormatByKey("InGame.InspectMenu.Action.View"), UDim2.new(0.96, 0, 0, 52), function()
-		-- upvalues: self (copy), config (upval), GuiService (upval)
+		-- upvalues: self (copy), Set (upval), GuiService (upval)
 		if self.CloseMenuFunc then
 			self:CloseMenuFunc()
 		end
-		if config[Enum.AvatarContextMenuOption.InspectMenu] then
+		if Set[Enum.AvatarContextMenuOption.InspectMenu] then
 			GuiService:InspectPlayerFromUserIdWithCtx(self.SelectedPlayer.UserId, "avatarContextMenu")
-			
-			return
 		else
 			warn("The Inspect Menu is not currently available.")
 		end
@@ -259,7 +250,7 @@ local function findFirstTextChannel()
 	return nil
 end
 
-local function _(p2): boolean
+local function isExperienceChatOn(p2): boolean
 	local Success, _ = pcall(function()
 		local _ = Enum.ChatVersion.LegacyChatService
 	end)
@@ -318,42 +309,52 @@ function Module:CreateChatButton(p2)
 		end
 		RbxAnalyticsService:ReportCounter("AvatarContextMenu-Chat")
 		RbxAnalyticsService:TrackEvent("Game", "AvatarContextMenuChat", "placeId: " .. tostring(game.PlaceId))
-		repeat
-			if FFlagWhisperEmoteOnAvatarContextMenuWithExpChatModule then
-				local TextChatService = self.TextChatService
-				local Success, _ = pcall(function()
-					local _ = Enum.ChatVersion.LegacyChatService
-				end)
+		local Flag1 = false
+		
+		if FFlagWhisperEmoteOnAvatarContextMenuWithExpChatModule then
+			local TextChatService = self.TextChatService
+			local Success, _ = pcall(function()
+				local _ = Enum.ChatVersion.LegacyChatService
+			end)
+			
+			if Success and TextChatService.ChatVersion == Enum.ChatVersion.TextChatService or false then
+				local FirstTextChannel = findFirstTextChannel()
 				
-				if Success and TextChatService.ChatVersion == Enum.ChatVersion.TextChatService or false then
-					local FirstTextChannel = findFirstTextChannel()
-					
-					if not FirstTextChannel then break end
+				if FirstTextChannel then
 					task.spawn(function()
 						-- upvalues: FirstTextChannel (copy), self (upval)
 						FirstTextChannel:SendAsync("/w @" .. self.SelectedPlayer.Name)
 					end)
 					
-					if not ExpChatModule.Events or not ExpChatModule.Events.AvatarContextMenuWhisperSelected then break end
-					ExpChatModule.Events.AvatarContextMenuWhisperSelected()
-					break
+					if ExpChatModule.Events and ExpChatModule.Events.AvatarContextMenuWhisperSelected then
+						ExpChatModule.Events.AvatarContextMenuWhisperSelected()
+						
+						return
+					end
 				end
+			else
+				Flag1 = true
 			end
+		else
+			Flag1 = true
+		end
+		if Flag1 then
 			local ChatSelectorModule = require(RobloxGui.Modules.ChatSelector)
 			ChatSelectorModule:SetVisible(true)
 			
-			if ChatSelectorModule:EnterWhisperState(self.SelectedPlayer) then break end
-			local ChatBar = nil
-			pcall(function()
-				-- upvalues: ChatBar (ref), LocalPlayer (upval)
-				ChatBar = LocalPlayer.PlayerGui.Chat.Frame.ChatBarParentFrame.Frame.BoxFrame.Frame.ChatBar
-			end)
-			
-			if ChatBar then
-				ChatBar.Text = "/w " .. self.SelectedPlayer.Name
+			if not ChatSelectorModule:EnterWhisperState(self.SelectedPlayer) then
+				local ChatBar = nil
+				pcall(function()
+					-- upvalues: ChatBar (ref), LocalPlayer (upval)
+					ChatBar = LocalPlayer.PlayerGui.Chat.Frame.ChatBarParentFrame.Frame.BoxFrame.Frame.ChatBar
+				end)
+				
+				if ChatBar then
+					ChatBar.Text = "/w " .. self.SelectedPlayer.Name
+				end
+				ChatSelectorModule:FocusChatBar()
 			end
-			ChatSelectorModule:FocusChatBar()
-		until true
+		end
 	end, ThemeHandlerModule:GetTheme())
 	ChatStatus.LayoutOrder = LayoutOrder + 3
 	local LocalPlayerChatEnabled = nil
@@ -406,23 +407,23 @@ function Module.RemoveLastButtonUnderline(p2)
 end
 
 function Module:BuildContextMenuItems(Player, p3)
-	-- upvalues: ContextMenuUtilModule (copy), BlockingUtilityModule (copy), config (copy)
+	-- upvalues: ContextMenuUtilModule (copy), BlockingUtilityModule (copy), Set (copy)
 	if not Player then return end
 	local FriendStatus = ContextMenuUtilModule:GetFriendStatus(Player)
 	local IsPlayerBlockedByUserId = BlockingUtilityModule:IsPlayerBlockedByUserId(Player.UserId)
 	self:ClearMenuItems()
 	self:SetSelectedPlayer(Player)
 	
-	if config[Enum.AvatarContextMenuOption.Friend] then
+	if Set[Enum.AvatarContextMenuOption.Friend] then
 		self:CreateFriendButton(FriendStatus, IsPlayerBlockedByUserId)
 	end
-	if config[Enum.AvatarContextMenuOption.Chat] then
+	if Set[Enum.AvatarContextMenuOption.Chat] then
 		self:CreateChatButton(p3)
 	end
-	if config[Enum.AvatarContextMenuOption.Emote] then
+	if Set[Enum.AvatarContextMenuOption.Emote] then
 		self:CreateEmoteButton()
 	end
-	if config[Enum.AvatarContextMenuOption.InspectMenu] then
+	if Set[Enum.AvatarContextMenuOption.InspectMenu] then
 		self:CreateInspectAndBuyButton()
 	end
 	self:CreateCustomMenuItems()
@@ -439,22 +440,20 @@ end
 
 function Module.new(MenuItemFrame, p3)
 	-- upvalues: Module (copy), TextChatService (copy)
-	local self = setmetatable({}, Module)
-	self.MenuItemFrame = MenuItemFrame
-	self.SelectedPlayer = nil
-	self.TextChatService = p3 and p3.TextChatService or TextChatService
-	self:RegisterCoreMethods()
+	local Meta = setmetatable({}, Module)
+	Meta.MenuItemFrame = MenuItemFrame
+	Meta.SelectedPlayer = nil
+	Meta.TextChatService = p3 and p3.TextChatService or TextChatService
+	Meta:RegisterCoreMethods()
 	Module:UpdateInspectMenuEnabled()
 	
-	return self
+	return Meta
 end
 
 GuiService.InspectMenuEnabledChangedSignal:Connect(function(Enabled)
 	-- upvalues: Module (copy)
 	if Enabled then
 		Module:EnableDefaultMenuItem(Enum.AvatarContextMenuOption.InspectMenu)
-		
-		return
 	else
 		Module:RemoveDefaultMenuItem(Enum.AvatarContextMenuOption.InspectMenu)
 	end

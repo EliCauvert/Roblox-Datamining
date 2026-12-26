@@ -1,4 +1,7 @@
-﻿local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local ReactModule = require(Parent.React)
@@ -17,14 +20,14 @@ local function v11(p1)
 	return { assets = p1.assets, bundles = p1.bundles }
 end
 
-local function v12(p1)
+local function getCollectibleResellableInstances(p1)
 	return p1.collectibleResellableInstances
 end
 
 return function(p1, p2)
-	-- upvalues: UseSelectorFunction (copy), v11 (copy), TutilsModule (copy), v12 (copy), UseItemSelectionStoreFunction (copy), UseSignalStateFunction (copy), ReactModule (copy), BulkPurchaseUtilsModule (copy), RobloxReplicatedStorage (copy), ItemTypeEnum (copy), BuildBulkPurchaseAnalyticsPayloadModule (copy), FIntBulkPurchaseRequestLimit (copy)
+	-- upvalues: UseSelectorFunction (copy), v11 (copy), TutilsModule (copy), getCollectibleResellableInstances (copy), UseItemSelectionStoreFunction (copy), UseSignalStateFunction (copy), ReactModule (copy), BulkPurchaseUtilsModule (copy), RobloxReplicatedStorage (copy), ItemTypeEnum (copy), BuildBulkPurchaseAnalyticsPayloadModule (copy), FIntBulkPurchaseRequestLimit (copy)
 	local UseSelectorResult = UseSelectorFunction(v11, TutilsModule.deepEqual)
-	local UseSelectorResult1 = UseSelectorFunction(v12, TutilsModule.deepEqual)
+	local UseSelectorResult1 = UseSelectorFunction(getCollectibleResellableInstances, TutilsModule.deepEqual)
 	local UseSignalStateResult = UseSignalStateFunction(UseItemSelectionStoreFunction().getItemDataMap)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: BulkPurchaseUtilsModule (upval), p1 (copy), UseSelectorResult (copy), UseSignalStateResult (copy)
@@ -35,11 +38,11 @@ return function(p1, p2)
 		-- upvalues: RobloxReplicatedStorage (upval), UseMemoResult (copy), ItemTypeEnum (upval), UseSignalStateResult (copy), BuildBulkPurchaseAnalyticsPayloadModule (upval), UseSelectorResult (copy), UseSelectorResult1 (copy), p2 (copy)
 		coroutine.wrap(function()
 			-- upvalues: RobloxReplicatedStorage (upval), UseMemoResult (upval), ItemTypeEnum (upval), UseSignalStateResult (upval), BuildBulkPurchaseAnalyticsPayloadModule (upval), UseSelectorResult (upval), UseSelectorResult1 (upval), p2 (upval)
-			RobloxReplicatedStorage:WaitForChild("ServerSideBulkPurchaseEvent", 1e999):FireServer(UseMemoResult.requestedItems)
+			RobloxReplicatedStorage:WaitForChild("ServerSideBulkPurchaseEvent", math.huge):FireServer(UseMemoResult.requestedItems)
 			
-			for _, requestedItem in UseMemoResult.requestedItems do
-				local Asset = if requestedItem.itemType == Enum.AvatarItemType.Asset.Value then ItemTypeEnum.Asset else ItemTypeEnum.Bundle
-				local Text = tostring(requestedItem.id)
+			for _, RequestedItem in UseMemoResult.requestedItems do
+				local Asset = if RequestedItem.itemType == Enum.AvatarItemType.Asset.Value then ItemTypeEnum.Asset else ItemTypeEnum.Bundle
+				local Text = tostring(RequestedItem.id)
 				local BulkPurchaseAnalyticsPayloadModule = BuildBulkPurchaseAnalyticsPayloadModule({
 					itemId = Text,
 					itemType = Asset,

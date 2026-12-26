@@ -1,27 +1,30 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent.Parent
 local MessageBus = require(Parent.MessageBus).MessageBus
 local TModule = require(Parent.t)
 local _ = require(script.Parent.PrefetchProtocolTypes)
-local PrefetchProtocolModule = {
+local Module = {
 	POP_GUID_DESCRIPTOR = {
 		fid = MessageBus.getMessageId("Prefetch", "popPendingPrefetchGuid"),
 		validateParams = TModule.table
 	}
 }
-PrefetchProtocolModule.__index = PrefetchProtocolModule
+Module.__index = Module
 
-function PrefetchProtocolModule.new(p1)
-	-- upvalues: MessageBus (copy), PrefetchProtocolModule (copy)
-	local config = { messageBus = p1 or MessageBus }
-	setmetatable(config, PrefetchProtocolModule)
+function Module.new(p1)
+	-- upvalues: MessageBus (copy), Module (copy)
+	local Data = { messageBus = p1 or MessageBus }
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function PrefetchProtocolModule:popPendingPrefetchGuid()
+function Module:popPendingPrefetchGuid()
 	return self.messageBus.call(self.POP_GUID_DESCRIPTOR, {})
 end
 
-PrefetchProtocolModule.default = PrefetchProtocolModule.new()
+Module.default = Module.new()
 
-return PrefetchProtocolModule
+return Module

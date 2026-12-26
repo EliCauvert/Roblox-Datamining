@@ -1,4 +1,7 @@
-﻿local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
 local PresenceTypes = require(GameJoinCard.Parent.SocialCommon).Enums.PresenceTypes
 local UniverseSourceModule = require(GameJoinCard.Enums.UniverseSource)
 

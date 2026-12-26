@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
@@ -28,7 +31,7 @@ local ImageSetLabel = UIBlox.Core.ImageSet.ImageSetLabel
 local Image = require(CorePackages.Packages.Foundation).Image
 local FFlagCoreUiMigrateUIBloxToFoundation = require(CorePackages.Workspace.Packages.SharedFlags).FFlagCoreUiMigrateUIBloxToFoundation
 local ReportDialog = Roact.PureComponent:extend("ReportDialog")
-local list = {
+local List = {
 	"Swearing", "Inappropriate Username", "Bullying", "Scamming", "Dating",
 	"Cheating/Exploiting", "Personal Question", "Offsite Links"
 }
@@ -98,7 +101,7 @@ function ReportDialog.renderTextEntryField(p1, p2, p3, Size)
 end
 
 function ReportDialog.renderButtons(p1, _, p2, p3)
-	-- upvalues: list (copy), Roact (copy), Button (copy), ButtonType (copy), FFlagIGMDialogButtonsUseUIBloxButtonModule (copy)
+	-- upvalues: List (copy), Roact (copy), Button (copy), ButtonType (copy), FFlagIGMDialogButtonsUseUIBloxButtonModule (copy)
 	local Length = utf8.len(utf8.nfcnormalize(p1.state.abuseDescription))
 	local IsLengthBelow: boolean = Length >= 0 and Length <= 160
 	local IsTypeOfAbuseIndexAbove: boolean = p1.state.typeOfAbuseIndex > 0 or p1.props.userId == nil
@@ -129,8 +132,8 @@ function ReportDialog.renderButtons(p1, _, p2, p3)
 			isDisabled = not (IsLengthBelow and IsTypeOfAbuseIndexAbove),
 			text = p2.report,
 			onActivated = function()
-				-- upvalues: p1 (copy), list (upval)
-				p1.props.dispatchSendReport(if p1.props.userId == nil then "Inappropriate Content" else list[p1.state.typeOfAbuseIndex], p1.state.abuseDescription, p1.props.userId)
+				-- upvalues: p1 (copy), List (upval)
+				p1.props.dispatchSendReport(if p1.props.userId == nil then "Inappropriate Content" else List[p1.state.typeOfAbuseIndex], p1.state.abuseDescription, p1.props.userId)
 				p1.props.dispatchCloseReportDialog()
 			end,
 			DO_NOT_USE_useUIBloxButton = if FFlagIGMDialogButtonsUseUIBloxButtonModule then true else nil
@@ -141,7 +144,7 @@ end
 function ReportDialog.renderReportPlayer(p1, p2, p3, p4)
 	-- upvalues: Roact (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), Image (copy), AssetsModule (copy), ImageSetLabel (copy), Cryo (copy), ThemedTextLabelModule (copy), DropDownSelectionModule (copy), Selections (copy)
 	p1:renderReportTitle(p2, p4, p3.reportPlayerTitle)
-	local Frame = {
+	local Properties = {
 		AnchorPoint = Vector2.new(0, 0.5),
 		Position = UDim2.new(0.5, -140, 0.5, 0),
 		Size = UDim2.new(0, 44, 0, 44)
@@ -154,30 +157,30 @@ function ReportDialog.renderReportPlayer(p1, p2, p3, p4)
 	}, {
 		PlayerCutout = if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, {
 			ZIndex = 2,
-			AnchorPoint = Frame.AnchorPoint,
-			Position = Frame.Position,
-			Size = Frame.Size,
+			AnchorPoint = Properties.AnchorPoint,
+			Position = Properties.Position,
+			Size = Properties.Size,
 			Image = AssetsModule.Images.CircleCutout,
 			imageStyle = {
 				Transparency = 0,
 				Color3 = p2.Theme.BackgroundUIDefault.Color
 			}
-		}) else Roact.createElement(ImageSetLabel, Cryo.Dictionary.join(Frame, {
+		}) else Roact.createElement(ImageSetLabel, Cryo.Dictionary.join(Properties, {
 			BackgroundTransparency = 1,
 			ZIndex = 2,
 			Image = AssetsModule.Images.CircleCutout,
 			ImageColor3 = p2.Theme.BackgroundUIDefault.Color
 		})),
 		PlayerIcon = if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, {
-			AnchorPoint = Frame.AnchorPoint,
-			Position = Frame.Position,
-			Size = Frame.Size,
+			AnchorPoint = Properties.AnchorPoint,
+			Position = Properties.Position,
+			Size = Properties.Size,
 			Image = UserId > 0 and "rbxthumb://type=AvatarHeadShot&id=" .. UserId .. "&w=48&h=48" or ""
-		}) else Roact.createElement(ImageSetLabel, Cryo.Dictionary.join(Frame, {
+		}) else Roact.createElement(ImageSetLabel, Cryo.Dictionary.join(Properties, {
 			BackgroundTransparency = 1,
 			Image = UserId > 0 and "rbxthumb://type=AvatarHeadShot&id=" .. UserId .. "&w=48&h=48" or ""
 		})),
-		PlayerBackground = Roact.createElement("Frame", Cryo.Dictionary.join(Frame, {
+		PlayerBackground = Roact.createElement("Frame", Cryo.Dictionary.join(Properties, {
 			BackgroundTransparency = 0,
 			BorderSizePixel = 0,
 			ZIndex = 0,
@@ -296,7 +299,7 @@ function ReportDialog.render(p1)
 			}
 		})(function(p3)
 			-- upvalues: Roact (upval), p1 (upval), p2 (copy), FFlagCoreUiMigrateUIBloxToFoundation (upval), Image (upval), AssetsModule (upval), ImageSetLabel (upval), GetFFlagIGMGamepadSelectionHistoryModule (upval), FocusHandlerModule (upval), GuiService (upval)
-			local config = {
+			local Data = {
 				Padding = Roact.createElement("UIPadding", {
 					PaddingBottom = UDim.new(0, 24),
 					PaddingLeft = UDim.new(0, 24),
@@ -310,9 +313,9 @@ function ReportDialog.render(p1)
 			}
 			
 			if p1.props.userId == nil then
-				p1:renderReportGame(p2, p3, config)
+				p1:renderReportGame(p2, p3, Data)
 			else
-				p1:renderReportPlayer(p2, p3, config)
+				p1:renderReportPlayer(p2, p3, Data)
 			end
 			return Roact.createElement("Frame", {
 				Size = UDim2.new(1, 0, 1, 0),
@@ -340,7 +343,7 @@ function ReportDialog.render(p1)
 					Position = UDim2.new(0.5, 0, 0.5, 0),
 					Size = UDim2.new(0, 600, 0, 450),
 					slice = { center = Rect.new(8, 8, 9, 9) }
-				}, config) else Roact.createElement(ImageSetLabel, {
+				}, Data) else Roact.createElement(ImageSetLabel, {
 					BackgroundTransparency = 1,
 					AnchorPoint = Vector2.new(0.5, 0.5),
 					Image = AssetsModule.Images.RoundedRect.Image,
@@ -350,7 +353,7 @@ function ReportDialog.render(p1)
 					ScaleType = AssetsModule.Images.RoundedRect.ScaleType,
 					Size = UDim2.new(0, 600, 0, 450),
 					SliceCenter = AssetsModule.Images.RoundedRect.SliceCenter
-				}, config),
+				}, Data),
 				FocusHandler = GetFFlagIGMGamepadSelectionHistoryModule() and Roact.createElement(FocusHandlerModule, {
 					isFocused = p1.props.canCaptureFocus and p1.props.isGamepadLastInput,
 					shouldForgetPreviousSelection = not p1.props.isOpen,
@@ -400,8 +403,6 @@ function ReportDialog.didUpdate(p1, p2)
 	end
 	if p1.props.isOpen then
 		p1:bindActions()
-		
-		return
 	else
 		p1:unbindActions()
 	end

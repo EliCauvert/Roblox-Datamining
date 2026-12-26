@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local Text = require(Parent1.Foundation).Text
@@ -10,16 +13,16 @@ return (ReactModule.memo(function(Frame)
 	local ActionLabels = Frame.actionLabels
 	local Labels = {}
 	
-	for i, actionLabel in ipairs(ActionLabels) do
-		Labels[tostring(i)] = actionLabel.label
+	for i, ActionLabel in ipairs(ActionLabels) do
+		Labels[tostring(i)] = ActionLabel.label
 	end
 	local UseLocalizedLabelsModuleResult = UseLocalizedLabelsModule(Labels)
 	local List = {}
 	
-	for i1, actionLabel1 in ipairs(ActionLabels) do
+	for i1, ActionLabel1 in ipairs(ActionLabels) do
 		local EscapeRichTextModuleResult = EscapeRichTextModule(UseLocalizedLabelsModuleResult[tostring(i1)])
 		
-		if actionLabel1.disabled then
+		if ActionLabel1.disabled then
 			EscapeRichTextModuleResult = "<font transparency=\"0.5\">" .. EscapeRichTextModuleResult .. "</font>"
 		end
 		table.insert(List, EscapeRichTextModuleResult)

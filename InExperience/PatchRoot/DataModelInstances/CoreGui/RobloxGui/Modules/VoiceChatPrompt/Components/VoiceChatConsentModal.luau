@@ -1,8 +1,12 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local ReactModule = require(CorePackages.Packages.React)
 local TModule = require(CorePackages.Packages.t)
 local ArgCheckModule = require(CorePackages.Workspace.Packages.ArgCheck)
+local VoiceChatModule = require(CorePackages.Workspace.Packages.VoiceChat)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local Checkbox = require(CorePackages.Packages.Foundation).Checkbox
 local GetTextSizeFunction = require(CorePackages.Workspace.Packages.Style).GetTextSize
@@ -11,7 +15,7 @@ local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local _ = UIBloxModule.App.ImageSet.Images
 local AssetsModule = require(script.Parent.Parent.Parent.InGameMenu.Resources.Assets)
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
-local GetFFlagSupportGamepadNavInVoiceModalsFunction = require(CorePackages.Workspace.Packages.VoiceChat).Flags.GetFFlagSupportGamepadNavInVoiceModals
+local GetFFlagSupportGamepadNavInVoiceModalsFunction = VoiceChatModule.Flags.GetFFlagSupportGamepadNavInVoiceModals
 local GetFFlagDisablePVUpsellDataConsentFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagDisablePVUpsellDataConsent
 local FeatureSettingsHubActionTurnOn = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Action.TurnOn")
 local FeatureSettingsHubActionNotNow = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Action.NotNow")
@@ -31,9 +35,9 @@ local function VoiceChatConsentModal(p1, p2)
 	-- upvalues: WrapResult (copy), ReactModule (copy), GetTextSizeFunction (copy), FeatureSettingsHubPromptSubtitleSelectingTurnOn (copy), GetFFlagSupportGamepadNavInVoiceModalsFunction (copy), RoactModule (copy), UIBloxModule (copy), AssetsModule (copy), GetFFlagDisablePVUpsellDataConsentFunction (copy), Checkbox (copy), Button (copy), ButtonType (copy), FeatureSettingsHubActionNotNow (copy), FeatureSettingsHubActionTurnOn (copy)
 	assert(WrapResult(p1))
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local NewY = 20 + GetTextSizeFunction(p1.titleText, p1.promptStyle.Font.Header1.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.Header1.Font, Vector2.new(325, 1e999), { addTemporaryPadding = false }).Y
-	local NewY1 = 20 + GetTextSizeFunction(p1.bodyText, p1.promptStyle.Font.Body.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.Body.Font, Vector2.new(325, 1e999), { addTemporaryPadding = false }).Y
-	local NewY2 = 20 + GetTextSizeFunction(FeatureSettingsHubPromptSubtitleSelectingTurnOn, p1.promptStyle.Font.CaptionHeader.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.CaptionHeader.Font, Vector2.new(325, 1e999), { addTemporaryPadding = false }).Y
+	local NewY = 20 + GetTextSizeFunction(p1.titleText, p1.promptStyle.Font.Header1.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.Header1.Font, Vector2.new(325, math.huge), { addTemporaryPadding = false }).Y
+	local NewY1 = 20 + GetTextSizeFunction(p1.bodyText, p1.promptStyle.Font.Body.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.Body.Font, Vector2.new(325, math.huge), { addTemporaryPadding = false }).Y
+	local NewY2 = 20 + GetTextSizeFunction(FeatureSettingsHubPromptSubtitleSelectingTurnOn, p1.promptStyle.Font.CaptionHeader.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.CaptionHeader.Font, Vector2.new(325, math.huge), { addTemporaryPadding = false }).Y
 	local Stop = if GetFFlagSupportGamepadNavInVoiceModalsFunction() then Enum.SelectionBehavior.Stop else nil
 	local Selectable = if GetFFlagSupportGamepadNavInVoiceModalsFunction() then true else nil
 	

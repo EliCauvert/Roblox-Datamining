@@ -1,4 +1,7 @@
-﻿local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Map = {
 	["en-us"] = ",",
 	["en-gb"] = ",",
 	["es-mx"] = ",",
@@ -29,6 +32,6 @@ local function addGroupDelimiters(Text: string, p1): string
 end
 
 return function(p1, p2)
-	-- upvalues: config (copy), addGroupDelimiters (copy)
-	return (addGroupDelimiters(p2, config[p1] or ","))
+	-- upvalues: Map (copy), addGroupDelimiters (copy)
+	return (addGroupDelimiters(p2, Map[p1] or ","))
 end

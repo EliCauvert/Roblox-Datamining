@@ -1,22 +1,25 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local FFlagEditProfileFramesEnabled = require(AvatarExperienceProfilePictureEditor.Parent.SharedFlags).FFlagEditProfileFramesEnabled
 local ConstantsModule = require(AvatarExperienceProfilePictureEditor.Constants)
 local EnumsModule = require(AvatarExperienceProfilePictureEditor.Common.Enums)
 
-local function _(ProfileFrameNoneId)
+local function toProfileFrameAssetId(SelectedFrameId) --[[ Line: 27 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: ConstantsModule (copy)
-	return if ProfileFrameNoneId == nil then nil elseif ProfileFrameNoneId == ConstantsModule.ProfileFrameNoneId then 0 else tonumber(ProfileFrameNoneId)
+	return if SelectedFrameId == nil then nil elseif SelectedFrameId == ConstantsModule.ProfileFrameNoneId then 0 else tonumber(SelectedFrameId)
 end
 
 return {
 	buildSavePayloadForActiveView = function(p1, p2)
-		-- upvalues: ConstantsModule (copy)
+		-- upvalues: ConstantsModule (copy), toProfileFrameAssetId (copy)
 		if p1 == "frames" then
 			local SelectedFrameId = p2.selectedFrameId
 			
 			return {
 				emoteAssetId = p2.savedEmoteAssetId,
-				profileFrameAssetId = if SelectedFrameId == nil then nil elseif SelectedFrameId == ConstantsModule.ProfileFrameNoneId then 0 else tonumber(SelectedFrameId)
+				profileFrameAssetId = toProfileFrameAssetId(SelectedFrameId)
 			}
 		end
 		if p1 == "emotes" then
@@ -25,18 +28,18 @@ return {
 				emoteAssetId = p2.selectedEmoteId
 			}
 		end
-		local config = { emoteAssetId = p2.selectedEmoteId }
-		local Number = nil
+		local Data = { emoteAssetId = p2.selectedEmoteId }
+		local ProfileFrameAssetId = nil
 		
 		if p2.showFrames then
 			local SelectedFrameId = p2.selectedFrameId
-			Number = if SelectedFrameId == nil then nil elseif SelectedFrameId == ConstantsModule.ProfileFrameNoneId then 0 else tonumber(SelectedFrameId)
+			ProfileFrameAssetId = toProfileFrameAssetId(SelectedFrameId)
 		else
-			Number = nil
+			ProfileFrameAssetId = nil
 		end
-		config.profileFrameAssetId = Number
+		Data.profileFrameAssetId = ProfileFrameAssetId
 		
-		return config
+		return Data
 	end,
 	getInitialActiveView = function(FramesOnly): string
 		-- upvalues: FFlagEditProfileFramesEnabled (copy), EnumsModule (copy)

@@ -1,9 +1,13 @@
-﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local ReactModule = require(Parent.React)
+local ExpChatSharedModule = require(Parent.ExpChatShared)
 local PromiseModule = require(Parent.Promise)
 local FetchOlderMessagesModule = require(Parent.AppChat.fetchOlderMessages)
 local FIntAppChatGetAllMessagesDepthModule = require(Parent.AppChat.FIntAppChatGetAllMessagesDepth)
-local NewResult = require(Parent.ExpChatShared).Logger:new(script.Name)
+local NewResult = ExpChatSharedModule.Logger:new(script.Name)
 
 return function(p1, p2): boolean
 	-- upvalues: ReactModule (copy), FIntAppChatGetAllMessagesDepthModule (copy), PromiseModule (copy), FetchOlderMessagesModule (copy), NewResult (copy)
@@ -13,22 +17,34 @@ return function(p1, p2): boolean
 		if not p2 then return end
 		local Flag = false
 		
-		local function fetchFrom(p3)
+		local function fetchFrom(A)
 			-- upvalues: Flag (ref), FIntAppChatGetAllMessagesDepthModule (upval), PromiseModule (upval), FetchOlderMessagesModule (upval), p1 (upval), fetchFrom (copy)
-			return if Flag or FIntAppChatGetAllMessagesDepthModule <= p3 then PromiseModule.resolve() else FetchOlderMessagesModule(p1):andThen(function(Result)
-				-- upvalues: fetchFrom (upval), p3 (copy)
-				return if Result.response == nil then nil else fetchFrom(p3 + 1)
-			end)
+			if Flag or FIntAppChatGetAllMessagesDepthModule <= A then
+				return PromiseModule.resolve()
+			else
+				return FetchOlderMessagesModule(p1):andThen(function(Result)
+					-- upvalues: fetchFrom (upval), A (copy)
+					if Result.response == nil then
+						return nil
+					else
+						return fetchFrom(A + 1)
+					end
+				end)
+			end
 		end
 		local ResolveResult = nil
 		
 		if Flag or FIntAppChatGetAllMessagesDepthModule <= 0 then
 			ResolveResult = PromiseModule.resolve()
 		else
-			local v1 = 0
+			local A = 0
 			ResolveResult = FetchOlderMessagesModule(p1):andThen(function(Result)
-				-- upvalues: fetchFrom (copy), v1 (copy)
-				return if Result.response == nil then nil else fetchFrom(v1 + 1)
+				-- upvalues: fetchFrom (copy), A (copy)
+				if Result.response == nil then
+					return nil
+				else
+					return fetchFrom(A + 1)
+				end
 			end)
 		end
 		ResolveResult:catch(function(Err)

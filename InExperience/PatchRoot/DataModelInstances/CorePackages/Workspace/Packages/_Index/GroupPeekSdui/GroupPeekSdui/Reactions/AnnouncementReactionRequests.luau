@@ -1,4 +1,7 @@
-﻿local GroupPeekSdui = script:FindFirstAncestor("GroupPeekSdui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local GroupPeekSdui = script:FindFirstAncestor("GroupPeekSdui")
 local HttpClientModule = require(GroupPeekSdui.Parent.HttpClient)
 local GetAnnouncementReactionUrlModule = require(GroupPeekSdui.Reactions.getAnnouncementReactionUrl)
 

@@ -1,4 +1,7 @@
-﻿local SharedFlagsModule = require(script.Parent.SharedFlags)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local SharedFlagsModule = require(script.Parent.SharedFlags)
 local SduiV2Module = require(script.SduiV2)
 local FFlagLuaAppsServerTriggeredModals = SharedFlagsModule.FFlagLuaAppsServerTriggeredModals
 local FFlagEnableProfileCompletion = SharedFlagsModule.FFlagEnableProfileCompletion

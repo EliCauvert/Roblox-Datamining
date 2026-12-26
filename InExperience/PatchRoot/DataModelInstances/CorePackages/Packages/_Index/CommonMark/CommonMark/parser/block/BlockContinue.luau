@@ -1,52 +1,55 @@
-﻿local BlockContinueModule = {}
-BlockContinueModule.__index = BlockContinueModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
 
-local function _(_newIndex, _newColumn, _finalize)
-	-- upvalues: BlockContinueModule (copy)
+local Module = {}
+Module.__index = Module
+
+local function new(_newIndex, _newColumn, _finalize) --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		_newIndex = _newIndex,
 		_newColumn = _newColumn,
 		_finalize = _finalize
-	}, BlockContinueModule))
+	}, Module))
 end
 
-function BlockContinueModule.none()
+function Module.none()
 	return nil
 end
 
-function BlockContinueModule.atIndex(_newIndex)
-	-- upvalues: BlockContinueModule (copy)
+function Module.atIndex(_newIndex)
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		_newColumn = -1,
 		_finalize = false,
 		_newIndex = _newIndex
-	}, BlockContinueModule))
+	}, Module))
 end
 
-function BlockContinueModule.atColumn(_newColumn)
-	-- upvalues: BlockContinueModule (copy)
+function Module.atColumn(_newColumn)
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		_newIndex = -1,
 		_finalize = false,
 		_newColumn = _newColumn
-	}, BlockContinueModule))
+	}, Module))
 end
 
-function BlockContinueModule.finished()
-	-- upvalues: BlockContinueModule (copy)
-	return (setmetatable({ _newIndex = -1, _newColumn = -1, _finalize = true }, BlockContinueModule))
+function Module.finished()
+	-- upvalues: Module (copy), new (copy)
+	return new(-1, -1, true)
 end
 
-function BlockContinueModule.getNewIndex(p1)
+function Module.getNewIndex(p1)
 	return p1._newIndex
 end
 
-function BlockContinueModule.getNewColumn(p1)
+function Module.getNewColumn(p1)
 	return p1._newColumn
 end
 
-function BlockContinueModule.isFinalize(p1)
+function Module.isFinalize(p1)
 	return p1._finalize
 end
 
-return BlockContinueModule
+return Module

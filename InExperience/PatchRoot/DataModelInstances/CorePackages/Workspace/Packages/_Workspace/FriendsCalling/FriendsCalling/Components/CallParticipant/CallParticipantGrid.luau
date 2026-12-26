@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FriendsCalling").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsCalling").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local CallParticipantCardModule = require(script.Parent.CallParticipantCard)
@@ -15,12 +18,12 @@ local function useContainerSize()
 		local Current = UseRefResult.current
 		
 		if Current == nil then return end
-		local function update()
+		local function update() --[[ Line: 28 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: UseStateResult2 (upval), Current (copy)
 			UseStateResult2(Current.AbsoluteSize)
 		end
 		
-		UseStateResult2(Current.AbsoluteSize)
+		update()
 		local Connection = Current:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
 		
 		return function()

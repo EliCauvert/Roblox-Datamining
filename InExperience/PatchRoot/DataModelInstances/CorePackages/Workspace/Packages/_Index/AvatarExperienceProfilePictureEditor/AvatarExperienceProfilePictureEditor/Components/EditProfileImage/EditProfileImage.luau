@@ -1,4 +1,7 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.6ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
@@ -46,6 +49,8 @@ end
 
 local function createSplitLayout(p1, YOffset)
 	-- upvalues: ReactModule (copy), View (copy), ConstantsModule (copy)
+	local Element = ReactModule.createElement(View, { tag = "col grow size-full-0", LayoutOrder = 2 }, { [p1.activeView] = p1.options })
+	
 	return {
 		Preview = ReactModule.createElement(View, {
 			tag = "align-x-center position-top-right anchor-top-right",
@@ -59,7 +64,7 @@ local function createSplitLayout(p1, YOffset)
 			Size = UDim2.fromScale(ConstantsModule.SplitControlsPaneWidthScale, 1)
 		}, {
 			Header = p1.header,
-			Options = ReactModule.createElement(View, { tag = "col grow size-full-0", LayoutOrder = 2 }, { [p1.activeView] = p1.options }),
+			Options = Element,
 			Footer = p1.footer
 		}),
 		CloseButton = if p1.header then nil else p1.closeButton
@@ -115,14 +120,14 @@ local function EditProfileImageBody(p1)
 	-- upvalues: UseTokensFunction (copy), UseGuiInsetFunction (copy), TextKeysModule (copy), FFlagProfileFramesUpsellFreeTrialModule (copy), UseLocalizationFunction (copy), UseEditProfileImageLayoutFunction (copy), FFlagSplitPaneProfileEditFillPane (copy), UseEditProfileImageViewModelModule (copy), FFlagEditProfileImageR15UpgradePrompt (copy), ReactModule (copy), EditProfileImageAnalyticsModule (copy), EnumsModule (copy), RobloxPlusUpsellBanner (copy), renderFramesPlusUpsellBanner (copy), FramesPlusUpsellBarModule (copy), ConstantsModule (copy), AssetGridScrollSectionModule (copy), IconName (copy), View (copy), ExpandedEmotesGridContentModule (copy), CombinedCarouselsContentModule (copy), EditProfileImageFooterModule (copy), RotatableAvatarPreviewModule (copy), IconButton (copy), IconSize (copy), ButtonVariant (copy), FoundationModule (copy), Text (copy), createSplitLayout (copy), createStackedLayout (copy), FocusNavigatorWrapperModule (copy), RoactNavigationModule (copy), FFlagAXEnableProfileTab (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseGuiInsetResult = UseGuiInsetFunction()
-	local config = { editProfilePicture = TextKeysModule.EditProfilePicture }
+	local Data = { editProfilePicture = TextKeysModule.EditProfilePicture }
 	
 	if FFlagProfileFramesUpsellFreeTrialModule then
-		config.profileFramesUnlockBanner = TextKeysModule.ProfileFramesUnlockBanner
-		config.subscribe = TextKeysModule.Subscribe
-		config.tryItForFree = TextKeysModule.TryItForFree
+		Data.profileFramesUnlockBanner = TextKeysModule.ProfileFramesUnlockBanner
+		Data.subscribe = TextKeysModule.Subscribe
+		Data.tryItForFree = TextKeysModule.TryItForFree
 	end
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Data)
 	local IsShowCloseButton = p1.showCloseButton ~= false
 	local UseEditProfileImageLayoutResult = UseEditProfileImageLayoutFunction({
 		guiInset = UseGuiInsetResult,
@@ -156,8 +161,6 @@ local function EditProfileImageBody(p1)
 					-- upvalues: Emotes (upval), SelectedEmoteId (copy)
 					Emotes.onSelect(SelectedEmoteId)
 				end)
-				
-				return
 			else
 				Emotes.onSelect(SelectedEmoteId)
 			end
@@ -201,7 +204,7 @@ local function EditProfileImageBody(p1)
 	local VisiblePreviewHeight = UseEditProfileImageLayoutResult.visiblePreviewHeight
 	local PreviewWidth = UseEditProfileImageLayoutResult.previewWidth
 	local IsSplit = UseEditProfileImageLayoutResult.mode == "split"
-	local Floored = if IsSplit then math.floor(UseEditProfileImageLayoutResult.safeWidth * ConstantsModule.SplitControlsPaneWidthScale + 0.5) else UseEditProfileImageLayoutResult.safeWidth
+	local FlooredSafeWidth = if IsSplit then math.floor(UseEditProfileImageLayoutResult.safeWidth * ConstantsModule.SplitControlsPaneWidthScale + 0.5) else UseEditProfileImageLayoutResult.safeWidth
 	local CloseButtonTopOffset = UseEditProfileImageLayoutResult.closeButtonTopOffset
 	local UseResult1 = if IsModeMatch then if IsSplit then UseResult else nil else Navigation.onTitleBack
 	local Element1 = if ActiveView == "frames" then if Frames.show then ReactModule.createElement(AssetGridScrollSectionModule, {
@@ -219,12 +222,12 @@ local function EditProfileImageBody(p1)
 			bannerComponent = Element,
 			selectedId = Frames.selectedFrameId,
 			onSelect = Frames.onSelect,
-			containerWidth = Floored
+			containerWidth = FlooredSafeWidth
 		}
 	}) else ReactModule.createElement(View, { tag = "size-full-0", LayoutOrder = 3 }) elseif ActiveView == "emotes" then ReactModule.createElement(ExpandedEmotesGridContentModule, {
 		layoutOrder = 3,
 		tileSize = 96,
-		containerWidth = Floored,
+		containerWidth = FlooredSafeWidth,
 		onTitleBack = UseResult1,
 		useInternalScroll = IsSplit,
 		ownedEmoteItems = Emotes.ownedItems,
@@ -259,7 +262,18 @@ local function EditProfileImageBody(p1)
 		onExpandFrames = Navigation.onExpandFrames,
 		framesBannerComponent = Element
 	})
-	local Element2 = ReactModule.createElement(RotatableAvatarPreviewModule, {
+	local Element2 = ReactModule.createElement(EditProfileImageFooterModule, {
+		layoutOrder = 4,
+		footerCta = Footer.cta,
+		isSaving = Footer.isSaving,
+		localizedSubscribeLabel = Footer.subscribeLabel,
+		localizedSaveLabel = Footer.saveLabel,
+		selectedEmoteId = Emotes.selectedEmoteId,
+		onSave = Footer.onSave,
+		onOpenProfileFramesSubscriptionUpsell = Frames.onOpenSubscriptionUpsell,
+		renderRecommendedEmotePurchaseFooter = p1.renderRecommendedEmotePurchaseFooter
+	})
+	local Element21 = ReactModule.createElement(RotatableAvatarPreviewModule, {
 		fillContainer = false,
 		userId = Preview.localUserId or "",
 		width = PreviewWidth,
@@ -279,14 +293,14 @@ local function EditProfileImageBody(p1)
 	})
 	local NoOnTitleBack: boolean = not IsModeMatch and not Navigation.onTitleBack
 	local NoOnTitleBack1: boolean = IsShowCloseButton and (not IsSplit and (NoOnTitleBack or IsModeMatch))
-	local Element21 = ReactModule.createElement(IconButton, {
+	local Element3 = ReactModule.createElement(IconButton, {
 		isCircular = true,
 		icon = if IsModeMatch then IconName.ChevronLargeLeft else IconName.X,
 		size = IconSize.Medium,
 		variant = ButtonVariant.Utility,
 		onActivated = UseResult
 	})
-	local Element3 = if NoOnTitleBack1 then ReactModule.createElement(View, {
+	local Element4 = if NoOnTitleBack1 then ReactModule.createElement(View, {
 		tag = "position-top-left auto-xy",
 		ZIndex = 10,
 		Position = if IsSplit then UDim2.fromScale(ConstantsModule.SplitControlsPaneWidthScale, 0) else nil,
@@ -295,12 +309,12 @@ local function EditProfileImageBody(p1)
 			top = UDim.new(0, CloseButtonTopOffset),
 			left = UDim.new(0, UseTokensResult.Padding.XLarge)
 		}
-	}, { Button = Element21 }) else nil
+	}, { Button = Element3 }) else nil
 	local HeaderBar = FoundationModule.HeaderBar
-	local config1 = {
+	local Data1 = {
 		activeView = ActiveView,
-		avatarPreview = Element2,
-		closeButton = Element3,
+		avatarPreview = Element21,
+		closeButton = Element4,
 		header = if IsSplit and NoOnTitleBack and IsShowCloseButton then ReactModule.createElement(View, {
 			tag = "size-full-0 auto-y",
 			LayoutOrder = 1,
@@ -320,19 +334,10 @@ local function EditProfileImageBody(p1)
 				})
 			})
 		}) else nil,
-		footer = ReactModule.createElement(EditProfileImageFooterModule, {
-			layoutOrder = 4,
-			footerCta = Footer.cta,
-			isSaving = Footer.isSaving,
-			localizedSubscribeLabel = Footer.subscribeLabel,
-			localizedSaveLabel = Footer.saveLabel,
-			selectedEmoteId = Emotes.selectedEmoteId,
-			onSave = Footer.onSave,
-			onOpenProfileFramesSubscriptionUpsell = Frames.onOpenSubscriptionUpsell,
-			renderRecommendedEmotePurchaseFooter = p1.renderRecommendedEmotePurchaseFooter
-		}),
+		footer = Element2,
 		options = Element1
 	}
+	local SplitLayout = if IsSplit then createSplitLayout(Data1, PreviewHeight) else createStackedLayout(Data1, PreviewWidth, VisiblePreviewHeight)
 	
 	return ReactModule.createElement(FocusNavigatorWrapperModule, { onClose = Navigation.onBack }, {
 		NavigationEvents = ReactModule.createElement(RoactNavigationModule.NavigationEvents, { onDidFocus = Navigation.onDidFocus }),
@@ -341,7 +346,7 @@ local function EditProfileImageBody(p1)
 				["bg-surface-0"] = not IsSplit,
 				["size-full-full"] = true
 			} elseif IsSplit then "size-full-full" else "size-full-full bg-surface-0"
-		}, if IsSplit then createSplitLayout(config1, PreviewHeight) else createStackedLayout(config1, PreviewWidth, VisiblePreviewHeight))
+		}, SplitLayout)
 	})
 end
 

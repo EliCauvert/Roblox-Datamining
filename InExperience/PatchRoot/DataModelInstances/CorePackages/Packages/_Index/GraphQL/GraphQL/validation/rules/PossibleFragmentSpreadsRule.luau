@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local InspectFunction = require(Parent.jsutils.inspect).inspect
 local GraphQLError = require(Parent.error.GraphQLError).GraphQLError
 local IsCompositeTypeFunction = require(Parent.type.definition).isCompositeType
@@ -6,7 +9,7 @@ local Utilities = Parent.utilities
 local TypeFromASTFunction = require(Utilities.typeFromAST).typeFromAST
 local DoTypesOverlapFunction = require(Utilities.typeComparators).doTypesOverlap
 local Callback = nil
-local PossibleFragmentSpreadsRuleModule = {
+local Module = {
 	PossibleFragmentSpreadsRule = function(p1)
 		-- upvalues: IsCompositeTypeFunction (copy), DoTypesOverlapFunction (copy), InspectFunction (copy), GraphQLError (copy), Callback (ref)
 		return {
@@ -47,4 +50,4 @@ Callback = function(p1, p2)
 	return nil
 end
 
-return PossibleFragmentSpreadsRuleModule
+return Module

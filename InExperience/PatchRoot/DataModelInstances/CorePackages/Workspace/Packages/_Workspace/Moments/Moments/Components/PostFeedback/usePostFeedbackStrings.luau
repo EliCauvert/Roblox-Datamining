@@ -1,5 +1,8 @@
-﻿local UseLocalizationFunction = require(script:FindFirstAncestor("Moments").Parent.Localization).Hooks.useLocalization
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local UseLocalizationFunction = require(script:FindFirstAncestor("Moments").Parent.Localization).Hooks.useLocalization
+local Config = {
 	postingSnackbar = "Feature.Moments.Label.PostFeedbackPostingSnackbar",
 	postingTitle = "Feature.Moments.Label.PostFeedbackPostingTitle",
 	postingBody = "Feature.Moments.Label.PostFeedbackPostingBody",
@@ -16,8 +19,8 @@ local config = {
 }
 
 return function()
-	-- upvalues: UseLocalizationFunction (copy), config (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	
 	return {
 		postingSnackbar = UseLocalizationResult.postingSnackbar,

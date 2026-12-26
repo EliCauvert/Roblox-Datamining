@@ -1,4 +1,7 @@
-﻿local Home = script:FindFirstAncestor("Home")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Home = script:FindFirstAncestor("Home")
 local Parent = Home.Parent
 local SignalsModule = require(Parent.Signals)
 local CollectionViewsModule = require(Parent.CollectionViews)
@@ -38,8 +41,6 @@ return function()
 					WriteHomePageSduiCollectionLayoutModule(MeasureHomeCollectionLayoutModuleResult)
 				end
 			end)
-			
-			return
 		end
 	end)
 end

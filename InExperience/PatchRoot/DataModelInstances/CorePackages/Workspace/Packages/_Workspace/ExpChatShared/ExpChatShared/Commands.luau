@@ -1,10 +1,14 @@
-﻿local RBXConsoleCommandModule = require(script.RBXConsoleCommand)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local RBXConsoleCommandModule = require(script.RBXConsoleCommand)
 local RBXHelpCommandModule = require(script.RBXHelpCommand)
 local RBXMuteCommandModule = require(script.RBXMuteCommand)
 local RBXUnmuteCommandModule = require(script.RBXUnmuteCommand)
 local RBXVersionCommandModule = require(script.RBXVersionCommand)
 local RBXEmoteCommandModule = require(script.RBXEmoteCommand)
 local RBXTeamCommandModule = require(script.RBXTeamCommand)
+local RBXWhisperCommand = require(script.Whisper).RBXWhisperCommand
 local RBXClearCommandModule = require(script.RBXClearCommand)
 local RBXOnlineCommandModule = require(script.RBXOnlineCommand)
 local ExpChatLocalUserCountEnabledEngineFeature = game:GetEngineFeature("ExpChatLocalUserCountEnabled")
@@ -15,17 +19,16 @@ return {
 	enabledCommands = {
 		RBXConsoleCommandModule, RBXHelpCommandModule, RBXMuteCommandModule,
 		RBXUnmuteCommandModule, RBXVersionCommandModule, RBXEmoteCommandModule,
-		RBXTeamCommandModule, require(script.Whisper).RBXWhisperCommand,
-		RBXClearCommandModule
+		RBXTeamCommandModule, RBXWhisperCommand, RBXClearCommandModule
 	},
 	getVirtualLocalEnabledCommands = function()
 		-- upvalues: ExpChatLocalUserCountEnabledEngineFeature (copy), ExpChatEnableVirtualLocalOnlineCommand (copy), RBXOnlineCommandModule (copy)
-		local List = {}
+		local RBXOnlineCommandModules = {}
 		
 		if ExpChatLocalUserCountEnabledEngineFeature and ExpChatEnableVirtualLocalOnlineCommand then
-			table.insert(List, RBXOnlineCommandModule)
+			table.insert(RBXOnlineCommandModules, RBXOnlineCommandModule)
 		end
-		return List
+		return RBXOnlineCommandModules
 	end,
 	autoCastCommand = require(script.autoCastCommand),
 	RBXClearCommand = RBXClearCommandModule,

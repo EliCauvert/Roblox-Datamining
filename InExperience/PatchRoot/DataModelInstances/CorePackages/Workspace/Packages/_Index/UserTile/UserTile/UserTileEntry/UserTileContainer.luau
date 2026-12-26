@@ -1,4 +1,7 @@
-﻿local UserTile = script:FindFirstAncestor("UserTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local UserTile = script:FindFirstAncestor("UserTile")
 local Parent = UserTile.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Foundation)
@@ -20,9 +23,10 @@ return function(p1)
 			return if p1.userId and p1.userId ~= "" then GetResult.getIsTrustedConnection(p1.userId).data(p2) else nil
 		end)
 	end, { p1.userId })))
-	
-	return ReactModule.createElement(UserTileModule, (ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CryoModule (upval), p1 (copy), UseSignalStateResult (ref)
 		return CryoModule.Dictionary.join(p1 or {}, { isTrustedConnection = UseSignalStateResult })
-	end, { p1, UseSignalStateResult })))
+	end, { p1, UseSignalStateResult })
+	
+	return ReactModule.createElement(UserTileModule, UseMemoResult)
 end

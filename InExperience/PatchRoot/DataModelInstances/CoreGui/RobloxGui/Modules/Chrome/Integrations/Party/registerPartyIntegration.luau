@@ -1,10 +1,14 @@
-﻿local Chrome = script:FindFirstAncestor("Chrome")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local PartyIconModule = require(script.Parent.PartyIcon)
 local ServiceModule = require(Chrome.Service)
 local ChromeIntegrationUtilsModule = require(Chrome.Integrations.ChromeIntegrationUtils)
 local GetFStringConnectTooltipLocalStorageKeyModule = require(Chrome.Flags.GetFStringConnectTooltipLocalStorageKey)
 local LocalStoreModule = require(Chrome.ChromeShared.Service.LocalStore)
+local MappedSignal = require(Chrome.ChromeShared.Service.ChromeUtils).MappedSignal
 local FocusUtils = require(CorePackages.Workspace.Packages.Chrome).FocusUtils
 local ChromeModule = require(CorePackages.Workspace.Packages.Chrome)
 local InExperienceAppChatModalModule = require(CorePackages.Workspace.Packages.AppChat.InExperienceAppChatModal)
@@ -18,13 +22,13 @@ local FFlagKeepSideSheetOpenBesideMenu = require(CorePackages.Workspace.Packages
 local SideSheetOpenBehavior = ChromeModule.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromeModule.Enums.SideSheetPlacement
 local FFlagShowPartyEntrypointInSideSheetModule = require(Chrome.Flags.FFlagShowPartyEntrypointInSideSheet)
-local NewResult = require(Chrome.ChromeShared.Service.ChromeUtils).MappedSignal.new(InExperienceAppChatModalModule.default.visibilitySignal.Event, function()
+local NewMappedSignal = MappedSignal.new(InExperienceAppChatModalModule.default.visibilitySignal.Event, function()
 	-- upvalues: InExperienceAppChatModalModule (copy)
 	return InExperienceAppChatModalModule:getVisible()
 end)
 
 return function(Id, InitialAvailability)
-	-- upvalues: ServiceModule (copy), FFlagShowPartyEntrypointInSideSheetModule (copy), SideSheetPlacement (copy), FFlagKeepSideSheetOpenBesideMenu (copy), SideSheetOpenBehavior (copy), InExperienceAppChatModalModule (copy), ChromeIntegrationUtilsModule (copy), ResponsiveModule (copy), FocusUtils (copy), FFlagAppChatDistinctUnibarEntryPoint (copy), ChatEntryPointNames (copy), LocalStoreModule (copy), GetFStringConnectTooltipLocalStorageKeyModule (copy), NewResult (copy), ReactModule (copy), PartyIconModule (copy), Symbol (copy), MouseIconOverrideService (copy)
+	-- upvalues: ServiceModule (copy), FFlagShowPartyEntrypointInSideSheetModule (copy), SideSheetPlacement (copy), FFlagKeepSideSheetOpenBesideMenu (copy), SideSheetOpenBehavior (copy), InExperienceAppChatModalModule (copy), ChromeIntegrationUtilsModule (copy), ResponsiveModule (copy), FocusUtils (copy), FFlagAppChatDistinctUnibarEntryPoint (copy), ChatEntryPointNames (copy), LocalStoreModule (copy), GetFStringConnectTooltipLocalStorageKeyModule (copy), NewMappedSignal (copy), ReactModule (copy), PartyIconModule (copy), Symbol (copy), MouseIconOverrideService (copy)
 	local RegisterResult = ServiceModule:register({
 		label = "Feature.Squads.Label.Party",
 		id = Id,
@@ -42,8 +46,6 @@ return function(Id, InitialAvailability)
 					end
 					if FFlagAppChatDistinctUnibarEntryPoint then
 						InExperienceAppChatModalModule.default:setVisible(true, ChatEntryPointNames.ChromeUnibar)
-						
-						return
 					else
 						InExperienceAppChatModalModule.default:setVisible(true)
 					end
@@ -51,7 +53,7 @@ return function(Id, InitialAvailability)
 			end
 			LocalStoreModule.storeForLocalPlayer(GetFStringConnectTooltipLocalStorageKeyModule(), true)
 		end,
-		isActivated = NewResult,
+		isActivated = NewMappedSignal,
 		components = {
 			Icon = function(p1)
 				-- upvalues: ReactModule (upval), PartyIconModule (upval), Id (copy)
@@ -65,8 +67,6 @@ return function(Id, InitialAvailability)
 		-- upvalues: MouseIconOverrideService (upval), InExperienceRobloxParty (copy)
 		if p1 then
 			MouseIconOverrideService.push(InExperienceRobloxParty, Enum.OverrideMouseIconBehavior.ForceShow)
-			
-			return
 		else
 			MouseIconOverrideService.pop(InExperienceRobloxParty)
 		end

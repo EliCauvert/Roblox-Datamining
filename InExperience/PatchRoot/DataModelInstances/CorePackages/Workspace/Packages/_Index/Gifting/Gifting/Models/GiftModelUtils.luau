@@ -1,8 +1,11 @@
-﻿local Gifting = script:FindFirstAncestor("Gifting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Gifting = script:FindFirstAncestor("Gifting")
 local TModule = require(Gifting.Parent.t)
 local ItemTypeModule = require(Gifting.Enums.ItemType)
 local _ = require(Gifting.Types)
-local GiftModelUtils = {
+local Module = {
 	invalidField = function(p1, ItemType): string
 		return `invalid {p1}: {tostring(ItemType)}`
 	end,
@@ -10,7 +13,7 @@ local GiftModelUtils = {
 		return p1 ~= "", "non-empty string expected, got empty string"
 	end)
 }
-local InterfaceResult = TModule.interface({ itemId = GiftModelUtils.nonEmptyString })
+local InterfaceResult = TModule.interface({ itemId = Module.nonEmptyString })
 local InterfaceResult1 = TModule.interface({
 	year = TModule.number,
 	month = TModule.number,
@@ -23,7 +26,7 @@ local InterfaceResult3 = TModule.interface({
 	userAccountSinceYear = TModule.number
 })
 
-function GiftModelUtils.formatList(p1, List, Callback)
+function Module.formatList(p1, List, Callback)
 	-- upvalues: TModule (copy)
 	local v1, v2 = TModule.table(List)
 	
@@ -33,9 +36,9 @@ function GiftModelUtils.formatList(p1, List, Callback)
 	local List1 = {}
 	local CallbackResult2 = nil
 	
-	for i, value in List do
+	for i, Value in List do
 		local CallbackResult
-		CallbackResult, CallbackResult2 = Callback(value)
+		CallbackResult, CallbackResult2 = Callback(Value)
 		
 		if CallbackResult == nil then
 			return nil, `{p1}[{i}]: {CallbackResult2}`
@@ -45,8 +48,8 @@ function GiftModelUtils.formatList(p1, List, Callback)
 	return List1
 end
 
-function GiftModelUtils.formatItem(p2)
-	-- upvalues: InterfaceResult (copy), ItemTypeModule (copy), GiftModelUtils (copy)
+function Module.formatItem(p2)
+	-- upvalues: InterfaceResult (copy), ItemTypeModule (copy), Module (copy)
 	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult(p2)
 	
 	if not InterfaceResultResult then
@@ -55,13 +58,13 @@ function GiftModelUtils.formatItem(p2)
 	local FromValueResult = ItemTypeModule.fromValue(p2.itemType)
 	
 	if FromValueResult == nil or FromValueResult == ItemTypeModule.Invalid then
-		return nil, GiftModelUtils.invalidField("itemType", p2.itemType)
+		return nil, Module.invalidField("itemType", p2.itemType)
 	else
 		return { itemType = FromValueResult, itemId = p2.itemId }
 	end
 end
 
-function GiftModelUtils.formatDateInfo(FriendSinceDate)
+function Module.formatDateInfo(FriendSinceDate)
 	-- upvalues: InterfaceResult1 (copy)
 	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult1(FriendSinceDate)
 	
@@ -76,7 +79,7 @@ function GiftModelUtils.formatDateInfo(FriendSinceDate)
 	end
 end
 
-function GiftModelUtils.formatGiftSenderInfo(p2)
+function Module.formatGiftSenderInfo(p2)
 	-- upvalues: InterfaceResult2 (copy)
 	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult2(p2)
 	
@@ -91,8 +94,8 @@ function GiftModelUtils.formatGiftSenderInfo(p2)
 	end
 end
 
-function GiftModelUtils.formatUserRelationshipDetail(p2)
-	-- upvalues: InterfaceResult3 (copy), GiftModelUtils (copy), TModule (copy)
+function Module.formatUserRelationshipDetail(p2)
+	-- upvalues: InterfaceResult3 (copy), Module (copy), TModule (copy)
 	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult3(p2)
 	
 	if not InterfaceResultResult then
@@ -102,7 +105,7 @@ function GiftModelUtils.formatUserRelationshipDetail(p2)
 	
 	if p2.friendSinceDate ~= nil then
 		local FormatDateInfoResult2
-		FriendSinceDate, FormatDateInfoResult2 = GiftModelUtils.formatDateInfo(p2.friendSinceDate)
+		FriendSinceDate, FormatDateInfoResult2 = Module.formatDateInfo(p2.friendSinceDate)
 		
 		if FriendSinceDate == nil then
 			return nil, `userRelationshipDetail.friendSinceDate: {FormatDateInfoResult2}`
@@ -117,4 +120,4 @@ function GiftModelUtils.formatUserRelationshipDetail(p2)
 	}
 end
 
-return GiftModelUtils
+return Module

@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local PromiseModule = require(Parent.Promise)
 local LogoutAllLoggedInUsersRequestModule = require(AuthCommon.Http.Requests.LogoutAllLoggedInUsersRequest)
@@ -12,10 +15,10 @@ local function recordSignOutOnLogoutAll(p1, p2)
 	local v1, v2 = GetLoggedInUsersMetadataRequestModule(p1, p2):await()
 	
 	if v1 and v2 and v2.responseBody and v2.responseBody.logged_in_users_metadata then
-		for _, value in ipairs(v2.responseBody.logged_in_users_metadata) do
+		for _, Value in ipairs(v2.responseBody.logged_in_users_metadata) do
 			pcall(function()
-				-- upvalues: RecordSignOutModule (upval), value (copy)
-				RecordSignOutModule(value, true)
+				-- upvalues: RecordSignOutModule (upval), Value (copy)
+				RecordSignOutModule(Value, true)
 			end)
 		end
 	end
@@ -34,7 +37,13 @@ return function(p3, _)
 			return PromiseModule.resolve(Result.responseBody)
 		end):catch(function(Err)
 			-- upvalues: PromiseModule (upval)
-			return if Err.data then PromiseModule.reject(Err.data.errorCode) elseif Err.StatusCode then PromiseModule.reject({ Err.StatusCode }) else PromiseModule.reject()
+			if Err.data then
+				return PromiseModule.reject(Err.data.errorCode)
+			elseif Err.StatusCode then
+				return PromiseModule.reject({ Err.StatusCode })
+			else
+				return PromiseModule.reject()
+			end
 		end)
 	else
 		return PromiseModule.resolve()

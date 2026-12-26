@@ -1,4 +1,7 @@
-﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local _ = require(VirtualEvents.Parent.GraphQLServer)
 local ConstantsModule = require(VirtualEvents.constants)
 local _ = require(VirtualEvents.Parent.AppBlox)
@@ -9,11 +12,11 @@ return function(List)
 	local List1 = {}
 	
 	if List then
-		for _, value in List do
-			if value.assetType == "Image" and value.imageId then
+		for _, Value in List do
+			if Value.assetType == "Image" and Value.imageId then
 				table.insert(List1, {
 					isYouTubeVideo = false,
-					imageId = ("rbxassetid://%s"):format(value.imageId)
+					imageId = ("rbxassetid://%s"):format(Value.imageId)
 				})
 			end
 		end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local CryoModule = require(Parent.Cryo)
 local PromiseModule = require(Parent.Promise)
@@ -12,10 +15,10 @@ return function(p1)
 			return PromiseModule.resolve({})
 		end
 		local DispatchResults = {}
-		local GETCONVERSATIONS: number = AppChatNetworkingModule.Constants.PageSize.GET_CONVERSATIONS
+		local GetConversations: number = AppChatNetworkingModule.Constants.PageSize.GET_CONVERSATIONS
 		
-		for i = 1, #p1, GETCONVERSATIONS do
-			table.insert(DispatchResults, p2:dispatch(AppChatNetworkingModule.rodux.MultiGetConversationDetails.API((CryoModule.List.getRange(p1, i, i + GETCONVERSATIONS - 1)))))
+		for i = 1, #p1, GetConversations do
+			table.insert(DispatchResults, p2:dispatch(AppChatNetworkingModule.rodux.MultiGetConversationDetails.API((CryoModule.List.getRange(p1, i, i + GetConversations - 1)))))
 		end
 		return PromiseModule.all(DispatchResults):andThen(function(Result)
 			-- upvalues: CryoModule (upval)
@@ -23,7 +26,11 @@ return function(p1)
 				-- upvalues: CryoModule (upval)
 				local Conversations = p4 and (p4.responseBody and p4.responseBody.conversations)
 				
-				return if Conversations then CryoModule.List.join(p3, Conversations) else p3
+				if Conversations then
+					return CryoModule.List.join(p3, Conversations)
+				else
+					return p3
+				end
 			end, {})
 		end):tap(function(p3)
 			-- upvalues: p2 (copy), ProcessConversationsModule (upval)

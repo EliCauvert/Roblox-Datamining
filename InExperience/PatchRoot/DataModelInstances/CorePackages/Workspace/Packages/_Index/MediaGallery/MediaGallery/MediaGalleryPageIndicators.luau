@@ -1,11 +1,14 @@
-﻿local MediaGallery = script:FindFirstAncestor("MediaGallery")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.3ms ]]
+
+local MediaGallery = script:FindFirstAncestor("MediaGallery")
 local Parent = MediaGallery.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.ReactOtter)
 local _ = require(Parent.AppCommonLib)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local UseIndicatorScrollAnimationModule = require(MediaGallery.Hooks.useIndicatorScrollAnimation)
-local MAXVISIBLEINDICATORS = require(MediaGallery.MediaGalleryConstants).MAX_VISIBLE_INDICATORS
+local MaxVisibleIndicators = require(MediaGallery.MediaGalleryConstants).MAX_VISIBLE_INDICATORS
 local FFlagLuaAppMediaGalleryPageIndicatorOpacity = require(Parent.SharedFlags).FFlagLuaAppMediaGalleryPageIndicatorOpacity
 
 local function getDotAnchorPointAtIndex(CurrentItemIndex, PreviousItemIndex, CurrentItemIndex1): Vector2
@@ -43,7 +46,7 @@ local function getDotPositionAtIndex(CurrentItemIndex, PreviousItemIndex, Curren
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), FFlagLuaAppMediaGalleryPageIndicatorOpacity (copy), UseIndicatorScrollAnimationModule (copy), MAXVISIBLEINDICATORS (copy), ReactModule (copy), getDotAnchorPointAtIndex (copy), getDotPositionAtIndex (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagLuaAppMediaGalleryPageIndicatorOpacity (copy), UseIndicatorScrollAnimationModule (copy), MaxVisibleIndicators (copy), ReactModule (copy), getDotAnchorPointAtIndex (copy), getDotPositionAtIndex (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Size100 = UseTokensResult.Size.Size_100
 	local Size150 = UseTokensResult.Size.Size_150
@@ -62,7 +65,7 @@ return ReactModule.memo(function(Frame)
 		indicatorSize = Size200,
 		indicatorPadding = Size150_1
 	})
-	local Smallest = math.min(Frame.numberOfItems, MAXVISIBLEINDICATORS)
+	local Smallest = math.min(Frame.numberOfItems, MaxVisibleIndicators)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Smallest (copy), Size200 (copy), Size150_1 (copy), Size600 (copy)
 		return (Smallest - 1) * (Size200 + Size150_1) + Size600
@@ -121,7 +124,11 @@ return ReactModule.memo(function(Frame)
 					Position = getDotPositionAtIndex(i, UseIndicatorScrollAnimationModuleResult.previousItemIndex, UseIndicatorScrollAnimationModuleResult.currentItemIndex),
 					Size = UseIndicatorScrollAnimationModuleResult.animationProgressBinding:map(function(Alpha)
 						-- upvalues: CurrentEntry (copy), UseResultResult (copy)
-						return if CurrentEntry == nil then UseResultResult else CurrentEntry:Lerp(UseResultResult, Alpha)
+						if CurrentEntry == nil then
+							return UseResultResult
+						else
+							return CurrentEntry:Lerp(UseResultResult, Alpha)
+						end
 					end),
 					BackgroundColor3 = Muted1.Color3,
 					BackgroundTransparency = Muted1.Transparency
@@ -129,9 +136,9 @@ return ReactModule.memo(function(Frame)
 					UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(1, 0) }),
 					ProgressBar = if i == UseIndicatorScrollAnimationModuleResult.currentItemIndex and Frame.currentItemProgressBinding then ReactModule.createElement("Frame", {
 						BorderSizePixel = 0,
-						Size = Frame.currentItemProgressBinding:map(function(p1): UDim2
+						Size = Frame.currentItemProgressBinding:map(function(Alpha): UDim2
 							-- upvalues: Size200 (upval), Size600 (upval)
-							return UDim2.fromOffset(Size200 + p1 * (Size600 - Size200), Size200)
+							return UDim2.fromOffset(Size200 + Alpha * (Size600 - Size200), Size200)
 						end),
 						BackgroundColor3 = Emphasis.Color3,
 						BackgroundTransparency = Emphasis.Transparency

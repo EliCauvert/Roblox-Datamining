@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local ImpressionsTagUtility = require(Parent.Impressions).ImpressionsTagUtility
@@ -77,8 +80,8 @@ return ReactModule.memo(function(p1)
 	if p1.minHeightBinding then
 		Children = CryoModule.Dictionary.join(Children or {}, {
 			SizeConstraint = ReactModule.createElement("UISizeConstraint", {
-				MinSize = p1.minHeightBinding:map(function(p2: number): Vector2
-					return Vector2.new(0, if p2 and p2 > 0 then p2 else 0)
+				MinSize = p1.minHeightBinding:map(function(A: number): Vector2
+					return Vector2.new(0, if A and A > 0 then A else 0)
 				end)
 			})
 		})

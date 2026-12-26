@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SearchResults").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local Parent = script:FindFirstAncestor("SearchResults").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -12,12 +15,12 @@ local GetTopmostFocusableDescendantModule = require(script.Parent.getTopmostFocu
 local SearchAutocompleteSurfaceModule = require(script.Parent.SearchAutocompleteSurface)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
-local function _(p1, p2, p3, p4)
-	return if p2 == "" then "" elseif p1 == "" or p3 == "Error" or p3 == "Resolved" and not p4 then p2 else p1
+local function getDisplayedPrefix(Current, Prefix, p1, p2) --[[ Line: 21 | Recovered 1 call inlined by the compiler ]]
+	return if Prefix == "" then "" elseif Current == "" or p1 == "Error" or p1 == "Resolved" and not p2 then Prefix else Current
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(Frame, Callback)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), GetSearchAutocompleteConfigKeyModule (copy), UseUiStatusFunction (copy), GetSduiApiStoreFunction (copy), SignalsReactModule (copy), GetTopmostFocusableDescendantModule (copy), RoactGamepadModule (copy), SduiFeatureEntryPoint (copy), SearchAutocompleteSurfaceModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), GetSearchAutocompleteConfigKeyModule (copy), UseUiStatusFunction (copy), GetSduiApiStoreFunction (copy), SignalsReactModule (copy), GetTopmostFocusableDescendantModule (copy), RoactGamepadModule (copy), SduiFeatureEntryPoint (copy), SearchAutocompleteSurfaceModule (copy), getDisplayedPrefix (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
@@ -37,18 +40,18 @@ return ReactModule.memo(ReactModule.forwardRef(function(Frame, Callback)
 	local UseRefResult1 = ReactModule.useRef("")
 	local Current = UseRefResult1.current
 	local Prefix = Frame.prefix
-	UseRefResult1.current = if Prefix == "" then "" elseif Current == "" or UseUiStatusResult == "Error" or UseUiStatusResult == "Resolved" and not Data2 then Prefix else Current
+	UseRefResult1.current = getDisplayedPrefix(Current, Prefix, UseUiStatusResult, Data2)
 	local Current1 = UseRefResult1.current
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult (copy), GetTopmostFocusableDescendantModule (upval), Frame (copy), UseRefResult (copy), Callback (copy), UseStateResult2_2 (copy)
 		if UseStateResult == nil then return end
-		local t = {}
+		local T = {}
 		local Current = nil
 		local NextSelectionUp = nil
 		local Flag = false
 		local Flag1 = false
 		
-		local function _()
+		local function unlinkRow() --[[ Line: 82 | Recovered 2 calls inlined by the compiler ]]
 			-- upvalues: Current (ref), NextSelectionUp (ref)
 			if Current then
 				Current.NextSelectionUp = NextSelectionUp
@@ -58,16 +61,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(Frame, Callback)
 		end
 		
 		local function updateFocusable()
-			-- upvalues: Flag (ref), GetTopmostFocusableDescendantModule (upval), UseStateResult (upval), Current (ref), NextSelectionUp (ref), Frame (upval), UseRefResult (upval), Callback (upval)
+			-- upvalues: Flag (ref), GetTopmostFocusableDescendantModule (upval), UseStateResult (upval), Current (ref), NextSelectionUp (ref), Frame (upval), UseRefResult (upval), Callback (upval), unlinkRow (copy)
 			Flag = false
 			local TopmostFocusableDescendantModule = GetTopmostFocusableDescendantModule(UseStateResult)
 			
 			if Current ~= TopmostFocusableDescendantModule then
-				if Current then
-					Current.NextSelectionUp = NextSelectionUp
-					Current = nil
-					NextSelectionUp = nil
-				end
+				unlinkRow()
 				if TopmostFocusableDescendantModule then
 					Current = TopmostFocusableDescendantModule
 					NextSelectionUp = TopmostFocusableDescendantModule.NextSelectionUp
@@ -98,47 +97,43 @@ return ReactModule.memo(ReactModule.forwardRef(function(Frame, Callback)
 						updateFocusable()
 					end
 				end)
-				
-				return
 			end
 		end
 		
 		local function trackRow(Object)
-			-- upvalues: t (copy), requestUpdate (copy)
-			if Object:IsA("GuiObject") and not t[Object] then
-				t[Object] = {
+			-- upvalues: T (copy), requestUpdate (copy)
+			if Object:IsA("GuiObject") and not T[Object] then
+				T[Object] = {
 					Object.AncestryChanged:Connect(requestUpdate),
 					Object:GetPropertyChangedSignal("Selectable"):Connect(requestUpdate),
 					Object:GetPropertyChangedSignal("Visible"):Connect(requestUpdate),
 					Object:GetPropertyChangedSignal("AbsolutePosition"):Connect(requestUpdate)
 				}
-				
-				return
 			end
 		end
 		
-		local _ = function(Key)
-			-- upvalues: t (copy)
-			local Entry = t[Key]
+		local function untrackRow(Key) --[[ Line: 131 | Recovered 1 call inlined by the compiler ]]
+			-- upvalues: T (copy)
+			local Entry = T[Key]
 			
 			if Entry then
 				for _, Connection in Entry do
 					Connection:Disconnect()
 				end
-				t[Key] = nil
+				T[Key] = nil
 			end
 		end
 		
-		local function updateContentHeight()
+		local function updateContentHeight() --[[ Line: 140 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: UseStateResult2_2 (upval), UseStateResult (upval)
 			UseStateResult2_2(UseStateResult.AbsoluteSize.Y)
 		end
 		
-		for _, descendant in UseStateResult:GetDescendants() do
-			trackRow(descendant)
+		for _, Descendant in UseStateResult:GetDescendants() do
+			trackRow(Descendant)
 		end
 		updateFocusable()
-		UseStateResult2_2(UseStateResult.AbsoluteSize.Y)
+		updateContentHeight()
 		local DescendantAddedConnection = UseStateResult.DescendantAdded:Connect(function(Descendant)
 			-- upvalues: trackRow (copy), Flag (ref), Flag1 (ref), updateFocusable (copy)
 			trackRow(Descendant)
@@ -151,20 +146,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(Frame, Callback)
 						updateFocusable()
 					end
 				end)
-				
-				return
 			end
 		end)
 		local DescendantRemovingConnection = UseStateResult.DescendantRemoving:Connect(function(Descendant)
-			-- upvalues: t (copy), Flag (ref), Flag1 (ref), updateFocusable (copy)
-			local Entry = t[Descendant]
-			
-			if Entry then
-				for _, Connection in Entry do
-					Connection:Disconnect()
-				end
-				t[Descendant] = nil
-			end
+			-- upvalues: T (copy), Flag (ref), Flag1 (ref), updateFocusable (copy), untrackRow (copy)
+			untrackRow(Descendant)
 			if not Flag then
 				Flag = true
 				task.defer(function()
@@ -173,34 +159,28 @@ return ReactModule.memo(ReactModule.forwardRef(function(Frame, Callback)
 						updateFocusable()
 					end
 				end)
-				
-				return
 			end
 		end)
 		local Connection = UseStateResult:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateContentHeight)
 		
 		return function()
-			-- upvalues: Flag1 (ref), DescendantAddedConnection (copy), DescendantRemovingConnection (copy), Connection (copy), t (copy), Current (ref), NextSelectionUp (ref), UseRefResult (upval), Callback (upval)
+			-- upvalues: Flag1 (ref), DescendantAddedConnection (copy), DescendantRemovingConnection (copy), Connection (copy), T (copy), Current (ref), NextSelectionUp (ref), UseRefResult (upval), Callback (upval), unlinkRow (copy)
 			Flag1 = true
 			DescendantAddedConnection:Disconnect()
 			DescendantRemovingConnection:Disconnect()
 			Connection:Disconnect()
 			
-			for i in t do
-				local Entry = t[i]
+			for i in T do
+				local Entry = T[i]
 				
 				if Entry then
 					for _, Connection1 in Entry do
 						Connection1:Disconnect()
 					end
-					t[i] = nil
+					T[i] = nil
 				end
 			end
-			if Current then
-				Current.NextSelectionUp = NextSelectionUp
-				Current = nil
-				NextSelectionUp = nil
-			end
+			unlinkRow()
 			UseRefResult.current = nil
 			
 			if typeof(Callback) == "function" then
@@ -216,12 +196,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(Frame, Callback)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult1 (copy), Frame (copy)
 		if UseStateResult1 == nil or Frame.onAbsoluteSizeChange == nil then return end
-		local function reportSize()
+		local function reportSize() --[[ Line: 179 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Frame (upval), UseStateResult1 (upval)
 			Frame.onAbsoluteSizeChange(UseStateResult1)
 		end
 		
-		Frame.onAbsoluteSizeChange(UseStateResult1)
+		reportSize()
 		local Connection = UseStateResult1:GetPropertyChangedSignal("AbsoluteSize"):Connect(reportSize)
 		
 		return function()

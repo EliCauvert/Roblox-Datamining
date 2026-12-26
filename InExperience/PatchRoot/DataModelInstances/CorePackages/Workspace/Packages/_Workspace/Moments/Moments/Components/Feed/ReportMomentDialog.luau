@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
@@ -7,7 +10,7 @@ local RadioGroup = FoundationModule.RadioGroup
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local config = {
+local Config = {
 	report = "Feature.Moments.Action.Report",
 	cancel = "Feature.Moments.Action.Cancel",
 	["continue"] = "Feature.Moments.Action.Continue",
@@ -21,8 +24,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), Dialog (copy), FoundationModule (copy), View (copy), Text (copy), RadioGroup (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy), Dialog (copy), FoundationModule (copy), View (copy), Text (copy), RadioGroup (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local Safety, Safety2 = ReactModule.useState("Safety")
@@ -61,8 +64,6 @@ return function(p1)
 		-- upvalues: UseStateResult1 (copy), p1 (copy)
 		if not UseStateResult1 then
 			p1.onClose()
-			
-			return
 		end
 	end, { UseStateResult1, p1.onClose })
 	local UseResult2 = ReactModule.useCallback(function()
@@ -71,84 +72,90 @@ return function(p1)
 		p1.onClose()
 	end, { p1.onClose })
 	
-	return if UseStateResult then ReactModule.createElement(Dialog.Root, {
-		disablePortal = false,
-		hasBackdrop = true,
-		onClose = UseResult2,
-		size = FoundationModule.Enums.DialogSize.Medium
-	}, {
-		DialogTitle = ReactModule.createElement(Dialog.Title, {
-			LayoutOrder = 1,
-			text = UseLocalizationResult.ipReportSubmittedTitle
-		}),
-		DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
-			ReportCodeContent = ReactModule.createElement(View, { tag = "col align-x-center gap-small size-full-0 auto-y" }, {
-				ReportCodeLabel = ReactModule.createElement(Text, {
-					tag = "auto-xy text-title-medium text-align-x-center content-default",
-					LayoutOrder = 1,
-					Text = UseLocalizationResult.ipReportCodeLabel
-				}),
-				ReportCode = ReactModule.createElement(Text, {
-					tag = "auto-xy text-heading-medium text-align-x-center content-emphasis",
-					LayoutOrder = 2,
-					Text = Text1
-				}),
-				ReportSubmittedBody = ReactModule.createElement(Text, {
-					tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-center content-default",
-					RichText = true,
-					LayoutOrder = 3,
-					Text = UseLocalizationResult.ipReportSubmittedBody
+	if UseStateResult then
+		return ReactModule.createElement(Dialog.Root, {
+			disablePortal = false,
+			hasBackdrop = true,
+			onClose = UseResult2,
+			size = FoundationModule.Enums.DialogSize.Medium
+		}, {
+			DialogTitle = ReactModule.createElement(Dialog.Title, {
+				LayoutOrder = 1,
+				text = UseLocalizationResult.ipReportSubmittedTitle
+			}),
+			DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
+				ReportCodeContent = ReactModule.createElement(View, { tag = "col align-x-center gap-small size-full-0 auto-y" }, {
+					ReportCodeLabel = ReactModule.createElement(Text, {
+						tag = "auto-xy text-title-medium text-align-x-center content-default",
+						LayoutOrder = 1,
+						Text = UseLocalizationResult.ipReportCodeLabel
+					}),
+					ReportCode = ReactModule.createElement(Text, {
+						tag = "auto-xy text-heading-medium text-align-x-center content-emphasis",
+						LayoutOrder = 2,
+						Text = Text1
+					}),
+					ReportSubmittedBody = ReactModule.createElement(Text, {
+						tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-center content-default",
+						RichText = true,
+						LayoutOrder = 3,
+						Text = UseLocalizationResult.ipReportSubmittedBody
+					})
 				})
-			})
-		}),
-		DialogActions = ReactModule.createElement(Dialog.Actions, {
-			LayoutOrder = 3,
-			actions = {
-				{
-					text = UseLocalizationResult.ipReportSubmittedClose,
-					variant = FoundationModule.Enums.ButtonVariant.Emphasis,
-					onActivated = UseResult2
+			}),
+			DialogActions = ReactModule.createElement(Dialog.Actions, {
+				LayoutOrder = 3,
+				actions = {
+					{
+						text = UseLocalizationResult.ipReportSubmittedClose,
+						variant = FoundationModule.Enums.ButtonVariant.Emphasis,
+						onActivated = UseResult2
+					}
 				}
-			}
+			})
 		})
-	}) elseif p1.isOpen then ReactModule.createElement(Dialog.Root, {
-		disablePortal = false,
-		hasBackdrop = true,
-		onClose = UseResult1,
-		size = FoundationModule.Enums.DialogSize.Medium
-	}, {
-		DialogTitle = ReactModule.createElement(Dialog.Title, {
-			LayoutOrder = 1,
-			text = UseLocalizationResult.reportDialogTitle
-		}),
-		DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
-			ReportReasons = ReactModule.createElement(RadioGroup.Root, { value = Safety, onValueChanged = Safety2 }, {
-				BreaksRules = ReactModule.createElement(RadioGroup.Item, {
-					value = "Safety",
-					label = UseLocalizationResult.reportReasonBreaksRules
-				}),
-				IntellectualProperty = ReactModule.createElement(RadioGroup.Item, {
-					value = "IntellectualProperty",
-					label = UseLocalizationResult.reportReasonIntellectualProperty
+	elseif p1.isOpen then
+		return ReactModule.createElement(Dialog.Root, {
+			disablePortal = false,
+			hasBackdrop = true,
+			onClose = UseResult1,
+			size = FoundationModule.Enums.DialogSize.Medium
+		}, {
+			DialogTitle = ReactModule.createElement(Dialog.Title, {
+				LayoutOrder = 1,
+				text = UseLocalizationResult.reportDialogTitle
+			}),
+			DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
+				ReportReasons = ReactModule.createElement(RadioGroup.Root, { value = Safety, onValueChanged = Safety2 }, {
+					BreaksRules = ReactModule.createElement(RadioGroup.Item, {
+						value = "Safety",
+						label = UseLocalizationResult.reportReasonBreaksRules
+					}),
+					IntellectualProperty = ReactModule.createElement(RadioGroup.Item, {
+						value = "IntellectualProperty",
+						label = UseLocalizationResult.reportReasonIntellectualProperty
+					})
 				})
-			})
-		}),
-		DialogActions = ReactModule.createElement(Dialog.Actions, {
-			LayoutOrder = 3,
-			actions = {
-				{
-					text = if Safety == "IntellectualProperty" then UseLocalizationResult["continue"] else UseLocalizationResult.report,
-					variant = FoundationModule.Enums.ButtonVariant.Emphasis,
-					onActivated = UseResult,
-					isDisabled = UseStateResult1
-				},
-				{
-					text = UseLocalizationResult.cancel,
-					variant = FoundationModule.Enums.ButtonVariant.Standard,
-					onActivated = UseResult1,
-					isDisabled = UseStateResult1
+			}),
+			DialogActions = ReactModule.createElement(Dialog.Actions, {
+				LayoutOrder = 3,
+				actions = {
+					{
+						text = if Safety == "IntellectualProperty" then UseLocalizationResult["continue"] else UseLocalizationResult.report,
+						variant = FoundationModule.Enums.ButtonVariant.Emphasis,
+						onActivated = UseResult,
+						isDisabled = UseStateResult1
+					},
+					{
+						text = UseLocalizationResult.cancel,
+						variant = FoundationModule.Enums.ButtonVariant.Standard,
+						onActivated = UseResult1,
+						isDisabled = UseStateResult1
+					}
 				}
-			}
+			})
 		})
-	}) else nil
+	else
+		return nil
+	end
 end

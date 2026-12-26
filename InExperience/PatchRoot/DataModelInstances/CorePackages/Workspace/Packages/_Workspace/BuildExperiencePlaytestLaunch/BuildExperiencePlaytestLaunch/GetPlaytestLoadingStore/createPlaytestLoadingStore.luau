@@ -1,12 +1,15 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("BuildExperiencePlaytestLaunch").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local SignalsModule = require(script:FindFirstAncestor("BuildExperiencePlaytestLaunch").Parent.Signals)
 
 return function()
 	-- upvalues: SignalsModule (copy)
-	local t = {}
+	local T = {}
 	
 	local function getLoadingSignal(Key)
-		-- upvalues: t (copy), SignalsModule (upval)
-		local Entry = t[Key]
+		-- upvalues: T (copy), SignalsModule (upval)
+		local Entry = T[Key]
 		
 		if Entry == nil then
 			local Idle, Idle2 = SignalsModule.createSignal("Idle")
@@ -25,7 +28,7 @@ return function()
 					return Idle1(p1) == "Loading"
 				end)
 			}
-			t[Key] = Entry
+			T[Key] = Entry
 		end
 		return Entry
 	end
@@ -62,8 +65,6 @@ return function()
 			if LoadingSignal.getStatus() == "Completed" then
 				LoadingSignal.setAgentStatus("Idle")
 				LoadingSignal.setPlaytestStatus("Idle")
-				
-				return
 			end
 		end
 	}

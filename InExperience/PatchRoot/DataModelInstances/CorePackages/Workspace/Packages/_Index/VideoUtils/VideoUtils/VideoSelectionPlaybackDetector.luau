@@ -1,4 +1,7 @@
-﻿local VideoUtils = script:FindFirstAncestor("VideoUtils")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local VideoUtils = script:FindFirstAncestor("VideoUtils")
 local Parent = VideoUtils.Parent
 local ReactModule = require(Parent.React)
 local VideoEndReason = require(VideoUtils.Analytics.Enums).VideoEndReason
@@ -13,8 +16,6 @@ return function(p1)
 			p1.cancelVideoPlayback(VideoEndReason.Unselected)
 		elseif not FFlagPromptsVideoSheetSupport or not VideoPlaybackCoordinatorModule.isExclusiveHeld() then
 			p1.requestVideoPlayback(false)
-			
-			return
 		end
 	end, {
 		p1.isSelected,

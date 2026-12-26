@@ -1,4 +1,7 @@
-﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local Parent = ProgressLoading.Parent
 local ExperienceService = game:GetService("ExperienceService")
 local GuiService = game:GetService("GuiService")
@@ -21,8 +24,6 @@ return function()
 			-- upvalues: LoadingScreenTelemetryModule (upval)
 			if type(p1) == "table" then
 				LoadingScreenTelemetryModule.countPlayerLocalizationChoiceFailed({ responseCode = p1.responseCode, errorType = p1.errorType })
-				
-				return
 			else
 				LoadingScreenTelemetryModule.countPlayerLocalizationChoiceFailed({ errorType = "PlayerLocalizationChoiceFetchError" })
 			end

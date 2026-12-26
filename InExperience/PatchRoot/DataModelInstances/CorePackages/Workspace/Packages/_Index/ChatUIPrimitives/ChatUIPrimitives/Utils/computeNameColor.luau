@@ -1,4 +1,7 @@
-﻿local list = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local List = {
 	Color3.new(0.9921568627450981, 0.1607843137254902, 0.2627450980392157),
 	Color3.new(0.00392156862745098, 0.6352941176470588, 1),
 	Color3.new(0.00784313725490196, 0.7215686274509804, 0.3411764705882353),
@@ -27,6 +30,6 @@ local function HashNameToColor(Text: string): number
 end
 
 return function(p1)
-	-- upvalues: list (copy), HashNameToColor (copy)
-	return list[(HashNameToColor(p1) + 0) % #list + 1]
+	-- upvalues: List (copy), HashNameToColor (copy)
+	return List[(HashNameToColor(p1) + 0) % #List + 1]
 end

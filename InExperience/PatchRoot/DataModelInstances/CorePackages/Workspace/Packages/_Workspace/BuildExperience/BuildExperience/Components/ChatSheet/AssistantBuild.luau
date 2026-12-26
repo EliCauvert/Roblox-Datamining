@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FFlagBuildExperienceInGameShell = require(Parent.SharedFlags).FFlagBuildExperienceInGameShell
 local FFlagBuildExperienceInGameShellComposer = require(Parent.SharedFlags).FFlagBuildExperienceInGameShellComposer
@@ -32,8 +35,6 @@ return ReactModule.memo(function(p1)
 		-- upvalues: UseSignalStateResult (copy), AssistantBuildStoreModule (copy), UseSignalStateResult1 (copy), PlayButtonStoreModule (copy)
 		if UseSignalStateResult then
 			AssistantBuildStoreModule.setIsDisabledTooltipOpen(not UseSignalStateResult1)
-			
-			return
 		else
 			AssistantBuildStoreModule.setIsDisabledTooltipOpen(false)
 			PlayButtonStoreModule.setIsActive(true)
@@ -52,8 +53,6 @@ return ReactModule.memo(function(p1)
 		-- upvalues: UseSignalStateResult (copy), PlayButtonStoreModule (copy), AssistantBuildStoreModule (copy)
 		if UseSignalStateResult then
 			PlayButtonStoreModule.setIsActive(false)
-			
-			return
 		else
 			AssistantBuildStoreModule.setIsDisabledTooltipOpen(false)
 		end

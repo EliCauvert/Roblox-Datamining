@@ -1,4 +1,7 @@
-﻿return function(Name, p1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+return function(Name, p1)
 	local Success, Result = pcall(function()
 		-- upvalues: Name (copy), p1 (copy)
 		game:DefineFastFlag(Name, if p1 then p1 else false)

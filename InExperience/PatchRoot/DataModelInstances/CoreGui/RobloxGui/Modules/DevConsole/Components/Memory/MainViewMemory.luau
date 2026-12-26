@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local StatsService = game:GetService("Stats")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -20,7 +23,7 @@ function LogButton.init(p1)
 		-- upvalues: p1 (copy)
 		local Text = "\n"
 		
-		local function _(Text1)
+		local function line(Text1)
 			-- upvalues: Text (ref)
 			Text ..= Text1 .. "\n"
 		end
@@ -33,8 +36,8 @@ function LogButton.init(p1)
 			Text ..= string.format("%s %s %s %3d   %3d", string.rep(" ", Count), p2, string.rep(" ", 40 - Count - #p2), Memory.min, Memory.max) .. "\n"
 			
 			if Memory.children then
-				for i, child in pairs(Memory.children) do
-					recurseMemoryTree(i, child, Count + 2)
+				for i, Child in pairs(Memory.children) do
+					recurseMemoryTree(i, Child, Count + 2)
 				end
 			end
 		end
@@ -80,8 +83,6 @@ function MainViewMemory.init(p2)
 		-- upvalues: p2 (copy)
 		if p2.state.isClientView then
 			p2.props.dispatchClientMemoryUpdateSearchFilter(p3, {})
-			
-			return
 		else
 			p2.props.dispatchServerMemoryUpdateSearchFilter(p3, {})
 		end
@@ -103,19 +104,20 @@ function MainViewMemory.didUpdate(p2)
 	end
 end
 
-local function _(): boolean
+local function shouldDisplayMemoryWarning(): boolean --[[ Line: 120 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: StatsService (copy)
 	return not StatsService.MemoryTrackingEnabled
 end
 
 function MainViewMemory.render(p2)
-	-- upvalues: DevConsoleMemoryTrackingAlert (copy), StatsService (copy), RoactModule (copy), MainRowPadding (copy), UtilAndTabModule (copy), ClientMemoryData (ref), ConstantsModule (copy), ClientMemoryModule (copy), ServerMemoryModule (copy)
+	-- upvalues: DevConsoleMemoryTrackingAlert (copy), StatsService (copy), RoactModule (copy), MainRowPadding (copy), UtilAndTabModule (copy), ClientMemoryData (ref), ConstantsModule (copy), ClientMemoryModule (copy), ServerMemoryModule (copy), shouldDisplayMemoryWarning (copy)
 	local Size = p2.props.size
 	local IsDeveloperView = p2.props.isDeveloperView
 	local UtilTabHeight: number = p2.state.utilTabHeight
 	local IsClientView = p2.state.isClientView
 	local ClientSearchTerm = IsClientView and p2.props.clientSearchTerm or p2.props.serverSearchTerm
-	local config = {
+	local ShouldDisplayMemoryWarning: boolean = if DevConsoleMemoryTrackingAlert then shouldDisplayMemoryWarning() else false
+	local Data = {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			Padding = UDim.new(0, MainRowPadding)
@@ -137,8 +139,8 @@ function MainViewMemory.render(p2)
 		})
 	}
 	
-	if if DevConsoleMemoryTrackingAlert then not StatsService.MemoryTrackingEnabled else false then
-		config.MemoryHeader = RoactModule.createElement("TextLabel", {
+	if ShouldDisplayMemoryWarning then
+		Data.MemoryHeader = RoactModule.createElement("TextLabel", {
 			Text = "Memory category counters are disabled. Restart the client with the MicroProfiler on to guarantee counters are enabled.",
 			LayoutOrder = 2,
 			Size = UDim2.new(1, 0, 0, 20),
@@ -149,13 +151,13 @@ function MainViewMemory.render(p2)
 	end
 	if UtilTabHeight > 0 then
 		if IsClientView then
-			config.ClientMemory = RoactModule.createElement(ClientMemoryModule, {
+			Data.ClientMemory = RoactModule.createElement(ClientMemoryModule, {
 				layoutOrder = 3,
 				size = UDim2.new(1, 0, 1, -UtilTabHeight),
 				searchTerm = ClientSearchTerm
 			})
 		else
-			config.ServerMemory = RoactModule.createElement(ServerMemoryModule, {
+			Data.ServerMemory = RoactModule.createElement(ServerMemoryModule, {
 				layoutOrder = 3,
 				size = UDim2.new(1, 0, 1, -UtilTabHeight),
 				searchTerm = ClientSearchTerm
@@ -167,7 +169,7 @@ function MainViewMemory.render(p2)
 		LayoutOrder = 4,
 		Size = Size,
 		BackgroundColor3 = ConstantsModule.Color.BaseGray
-	}, config)
+	}, Data)
 end
 
 return RoactRoduxModule.UNSTABLE_connect2(function(p2, _)

@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+return {
 	Black = Color3.fromRGB(0, 0, 0),
 	White = Color3.fromRGB(255, 255, 255),
 	Green = Color3.fromRGB(0, 176, 111),

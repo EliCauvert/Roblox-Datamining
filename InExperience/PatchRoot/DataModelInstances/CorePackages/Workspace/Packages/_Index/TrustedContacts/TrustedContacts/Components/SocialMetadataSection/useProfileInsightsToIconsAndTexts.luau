@@ -1,4 +1,7 @@
-﻿local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
 local Parent = TrustedContacts.Parent
 local FriendRequestOriginSource = require(Parent.ProfileInsights).Enums.FriendRequestOriginSource
 local LocalizationService = game:GetService("LocalizationService")
@@ -7,7 +10,7 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local Icon = require(Parent.BuilderIcons).Icon
 local FFlagTFNonFriendsPermittedModule = require(TrustedContacts.Flags.FFlagTFNonFriendsPermitted)
 local FFlagTFClassmatesProfileInsight = require(Parent.SharedFlags).FFlagTFClassmatesProfileInsight
-local config = {
+local Data = {
 	mutualFriends = Icon.TwoPeople,
 	friendshipAgeUnixSeconds = Icon.Calendar,
 	qrCode = Icon.SquaresGridQr,
@@ -20,9 +23,9 @@ local config = {
 	noMutualFriends = if FFlagTFNonFriendsPermittedModule then Icon.TriangleExclamation else nil
 }
 
-local function _(p1, PhoneContactImporter)
-	-- upvalues: FriendRequestOriginSource (copy), config (copy)
-	return if p1 == "friendRequestOriginSource" then config[if PhoneContactImporter == FriendRequestOriginSource.QrCode then "qrCode" elseif PhoneContactImporter == FriendRequestOriginSource.PhoneContactImporter then "contacts" elseif PhoneContactImporter == FriendRequestOriginSource.PlayerSearch then "search" else nil] else config[p1]
+local function v9(p1, PhoneContactImporter) --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: FriendRequestOriginSource (copy), Data (copy)
+	return if p1 == "friendRequestOriginSource" then Data[if PhoneContactImporter == FriendRequestOriginSource.QrCode then "qrCode" elseif PhoneContactImporter == FriendRequestOriginSource.PhoneContactImporter then "contacts" elseif PhoneContactImporter == FriendRequestOriginSource.PlayerSearch then "search" else nil] else Data[p1]
 end
 
 local function v10(p2, PhoneContactImporter, p3)
@@ -75,8 +78,8 @@ local function v10(p2, PhoneContactImporter, p3)
 	return FromContacts
 end
 
-return function(PhoneContactImporters)
-	-- upvalues: ReactModule (copy), LocalizationService (copy), UseLocalizationFunction (copy), FFlagTFClassmatesProfileInsight (copy), FFlagTFNonFriendsPermittedModule (copy), FriendRequestOriginSource (copy), config (copy), v10 (copy)
+return function(p2)
+	-- upvalues: ReactModule (copy), LocalizationService (copy), UseLocalizationFunction (copy), FFlagTFClassmatesProfileInsight (copy), FFlagTFNonFriendsPermittedModule (copy), FriendRequestOriginSource (copy), Data (copy), v10 (copy), v9 (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		singularMutualConnection = "Feature.Friends.Label.MutualFriendTitle",
 		fromQrCode = "Feature.Friends.Description.FromQrCode",
@@ -84,28 +87,34 @@ return function(PhoneContactImporters)
 		fromSearch = "Feature.PlayerSearchResults.Label.FromSearch",
 		mutualConnections = {
 			"Feature.Friends.Label.MutualFriendsTitle",
-			numConnections = PhoneContactImporters.mutualFriends and #PhoneContactImporters.mutualFriends or 0
+			numConnections = p2.mutualFriends and #p2.mutualFriends or 0
 		},
 		joinedInYear = {
 			"Feature.Friends.Label.JoinedInYear",
-			year = DateTime.fromUnixTimestamp(PhoneContactImporters.accountCreationDateUnixSeconds or 0):FormatLocalTime("YYYY", LocalizationService.RobloxLocaleId)
+			year = DateTime.fromUnixTimestamp(p2.accountCreationDateUnixSeconds or 0):FormatLocalTime("YYYY", LocalizationService.RobloxLocaleId)
 		},
 		connectedDuration = ReactModule.useMemo(function()
-			-- upvalues: PhoneContactImporters (copy)
-			if PhoneContactImporters.friendshipAgeUnixSeconds then
-				local UnixTimestampDelta = DateTime.now().UnixTimestamp - PhoneContactImporters.friendshipAgeUnixSeconds or 0
-				local Floored = math.floor(UnixTimestampDelta / 31536000)
-				local Floored1 = math.floor(UnixTimestampDelta / 2592000)
-				local Floored2 = math.floor(UnixTimestampDelta / 86400)
+			-- upvalues: p2 (copy)
+			if p2.friendshipAgeUnixSeconds then
+				local UnixTimestampDelta = DateTime.now().UnixTimestamp - p2.friendshipAgeUnixSeconds or 0
+				local FlooredUnixTimestampDelta = math.floor(UnixTimestampDelta / 31536000)
+				local FlooredUnixTimestampDelta1 = math.floor(UnixTimestampDelta / 2592000)
+				local FlooredUnixTimestampDelta2 = math.floor(UnixTimestampDelta / 86400)
 				
-				return if Floored > 1 then { "Feature.Friends.Label.ConnectedNumYears", num = Floored } elseif Floored == 1 then "Feature.Friends.Label.ConnectedOneYear" elseif Floored1 > 1 then {
+				return if FlooredUnixTimestampDelta > 1 then {
+					"Feature.Friends.Label.ConnectedNumYears",
+					num = FlooredUnixTimestampDelta
+				} elseif FlooredUnixTimestampDelta == 1 then "Feature.Friends.Label.ConnectedOneYear" elseif FlooredUnixTimestampDelta1 > 1 then {
 					"Feature.Friends.Label.ConnectedNumMonths",
-					num = Floored1
-				} elseif Floored1 == 1 then "Feature.Friends.Label.ConnectedOneMonth" elseif Floored2 > 1 then { "Feature.Friends.Label.ConnectedNumDays", num = Floored2 } elseif Floored2 == 1 then "Feature.Friends.Label.ConnectedOneDay" else "Feature.Friends.Label.NewFriend"
+					num = FlooredUnixTimestampDelta1
+				} elseif FlooredUnixTimestampDelta1 == 1 then "Feature.Friends.Label.ConnectedOneMonth" elseif FlooredUnixTimestampDelta2 > 1 then {
+					"Feature.Friends.Label.ConnectedNumDays",
+					num = FlooredUnixTimestampDelta2
+				} elseif FlooredUnixTimestampDelta2 == 1 then "Feature.Friends.Label.ConnectedOneDay" else "Feature.Friends.Label.NewFriend"
 			else
 				return nil
 			end
-		end, { PhoneContactImporters.friendshipAgeUnixSeconds }),
+		end, { p2.friendshipAgeUnixSeconds }),
 		classmates = if FFlagTFClassmatesProfileInsight then "Feature.Schools.Label.Classmates" else nil,
 		notAFriend = if FFlagTFNonFriendsPermittedModule then "Feature.Friends.Description.NotAFriend" else nil,
 		noMutualFriends = if FFlagTFNonFriendsPermittedModule then "Feature.Friends.Description.NoMutualFriends" else nil
@@ -113,29 +122,29 @@ return function(PhoneContactImporters)
 	local List = {}
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: PhoneContactImporters (copy), FriendRequestOriginSource (upval), config (upval), v10 (upval), UseLocalizationResult (copy), List (copy), FFlagTFNonFriendsPermittedModule (upval)
-		for i, phoneContactImporter in PhoneContactImporters do
-			local Entry = if i == "friendRequestOriginSource" then config[if phoneContactImporter == FriendRequestOriginSource.QrCode then "qrCode" elseif phoneContactImporter == FriendRequestOriginSource.PhoneContactImporter then "contacts" elseif phoneContactImporter == FriendRequestOriginSource.PlayerSearch then "search" else nil] else config[i]
-			local Text = v10(i, phoneContactImporter, UseLocalizationResult)
+		-- upvalues: p2 (copy), FriendRequestOriginSource (upval), Data (upval), v10 (upval), UseLocalizationResult (copy), List (copy), FFlagTFNonFriendsPermittedModule (upval), v9 (upval)
+		for i, Value in p2 do
+			local Icon = v9(i, Value)
+			local Text = v10(i, Value, UseLocalizationResult)
 			
-			if Entry and Text then
-				table.insert(List, { icon = Entry, text = Text })
+			if Icon and Text then
+				table.insert(List, { icon = Icon, text = Text })
 			end
 		end
 		if FFlagTFNonFriendsPermittedModule then
-			if PhoneContactImporters.friendshipAgeUnixSeconds == nil then
+			if p2.friendshipAgeUnixSeconds == nil then
 				table.insert(List, {
-					icon = config.notAFriend,
+					icon = Data.notAFriend,
 					text = UseLocalizationResult.notAFriend
 				})
 			end
-			if PhoneContactImporters.mutualFriends == nil or next(PhoneContactImporters.mutualFriends) == nil then
+			if p2.mutualFriends == nil or next(p2.mutualFriends) == nil then
 				table.insert(List, {
-					icon = config.noMutualFriends,
+					icon = Data.noMutualFriends,
 					text = UseLocalizationResult.noMutualFriends
 				})
 			end
 		end
 		return List
-	end, { UseLocalizationResult, PhoneContactImporters })
+	end, { UseLocalizationResult, p2 })
 end

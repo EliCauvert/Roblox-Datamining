@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Error = LuauPolyfillModule.Error
 local InspectFunction = LuauPolyfillModule.util.inspect
@@ -19,8 +22,8 @@ local function getReactPackagePrefixes()
 	end
 	local Games = {}
 	
-	for _, childName in ChildNames do
-		local Child = Parent.Parent:FindFirstChild(childName)
+	for _, ChildName in ChildNames do
+		local Child = Parent.Parent:FindFirstChild(ChildName)
 		
 		if Child then
 			table.insert(Games, (Child:GetFullName():gsub("^game%.", "")))
@@ -31,25 +34,25 @@ local function getReactPackagePrefixes()
 	return Games
 end
 
-local function _(Text: string): boolean
+local function isInternalFrame(Text: string): boolean
 	-- upvalues: getReactPackagePrefixes (copy)
-	for _, value in getReactPackagePrefixes() do
-		if string.sub(Text, 1, #value) == value then
+	for _, Value in getReactPackagePrefixes() do
+		if string.sub(Text, 1, #Value) == Value then
 			return true
 		end
 	end
 	return false
 end
 
-local function buildStackString(p1: number): string
+local function buildStackString(A: number): string
 	-- upvalues: getReactPackagePrefixes (copy)
 	local Text = ""
 	local Flag = false
-	local v2 = false
+	local Enabled = false
 	local Flag1 = nil
 	local Flag2 = nil
 	
-	for i = p1 + 1, 1e999 do
+	for i = A + 1, math.huge do
 		local DebugInfo, DebugInfo2, DebugInfo3 = debug.info(i, "sln")
 		
 		if not DebugInfo then break end
@@ -57,20 +60,20 @@ local function buildStackString(p1: number): string
 			if not Flag then
 				Flag2 = false
 				
-				for _, value in getReactPackagePrefixes() do
-					if string.sub(DebugInfo, 1, #value) == value then
+				for _, Value in getReactPackagePrefixes() do
+					if string.sub(DebugInfo, 1, #Value) == Value then
 						Flag2 = true
 						break
 					end
 				end
-				v2 = not Flag2
+				Enabled = not Flag2
 				Flag = true
 			end
-			if v2 then
+			if Enabled then
 				Flag1 = false
 				
-				for _, value1 in getReactPackagePrefixes() do
-					if string.sub(DebugInfo, 1, #value1) == value1 then
+				for _, Value1 in getReactPackagePrefixes() do
+					if string.sub(DebugInfo, 1, #Value1) == Value1 then
 						Flag1 = true
 						break
 					end
@@ -105,9 +108,9 @@ return {
 			return NewResult
 		end
 	end,
-	errorToString = function(p2)
+	errorToString = function(p1)
 		-- upvalues: InspectFunction (copy)
-		return if typeof(p2) == "table" and (p2.message and p2.stack) then "\n------ Error caught by React ------\n" .. p2.message .. "\n------ Error caught by React ------\n" .. tostring(p2.stack) else InspectFunction(p2)
+		return if typeof(p1) == "table" and (p1.message and p1.stack) then "\n------ Error caught by React ------\n" .. p1.message .. "\n------ Error caught by React ------\n" .. tostring(p1.stack) else InspectFunction(p1)
 	end,
 	parseReactError = function(Text: string)
 		-- upvalues: Error (copy)

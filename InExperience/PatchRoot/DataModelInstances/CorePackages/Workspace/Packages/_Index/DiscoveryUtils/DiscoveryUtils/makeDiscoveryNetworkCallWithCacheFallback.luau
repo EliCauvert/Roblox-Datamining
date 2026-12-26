@@ -1,4 +1,7 @@
-﻿local DiscoveryUtils = script:FindFirstAncestor("DiscoveryUtils")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local DiscoveryUtils = script:FindFirstAncestor("DiscoveryUtils")
 local Parent = DiscoveryUtils.Parent
 local _ = require(Parent.LuauPolyfill)
 local PromiseModule = require(Parent.Promise)
@@ -15,6 +18,12 @@ return function(Promise, p1, p2)
 			return DiscoveryClientAppStorageModule.getJsonStorageData(p1, p2)
 		end)
 		
-		return if Success then if Result then PromiseModule.resolve({ isFromCache = true, responseBody = Result }) else PromiseModule.reject(Err) else PromiseModule.reject(Result)
+		if not Success then
+			return PromiseModule.reject(Result)
+		elseif Result then
+			return PromiseModule.resolve({ isFromCache = true, responseBody = Result })
+		else
+			return PromiseModule.reject(Err)
+		end
 	end)
 end

@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
@@ -6,7 +9,7 @@ local Constants = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Con
 local Modules = CoreGui.RobloxGui.Modules
 local ShareGame = Modules.Settings.Pages.ShareGame
 local PromiseModule = require(CorePackages.Packages.Promise)
-local UtilityModule = require(CoreGui:WaitForChild("RobloxGui", 1e999).Modules.Settings.Utility)
+local UtilityModule = require(CoreGui:WaitForChild("RobloxGui", math.huge).Modules.Settings.Utility)
 local GetFFlagEnableNewInviteMenuModule = require(Modules.Flags.GetFFlagEnableNewInviteMenu)
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -19,11 +22,11 @@ local ShareInviteLinkModule = require(ShareGame.Components.ShareInviteLink)
 local GetGameNameAndDescriptionFunction = require(CorePackages.Workspace.Packages.GameDetailRodux).GetGameNameAndDescription
 local BackButtonModule = require(ShareGame.Components.BackButton)
 local SetGameInfoCreatedModule = require(ShareGame.Actions.SetGameInfoCreated)
-local v1 = 10
+local A = 10
 local YOffset = 44
 
 if GetFFlagEnableNewInviteMenuModule() then
-	v1 = 16
+	A = 16
 	YOffset = 52
 end
 local ShareGamePageFrame = RoactModule.PureComponent:extend("ShareGamePageFrame")
@@ -45,7 +48,7 @@ function ShareGamePageFrame.didMount(p1)
 	if p1.state.serverType == nil then
 		PromiseModule.try(function()
 			-- upvalues: RobloxReplicatedStorage (upval)
-			return RobloxReplicatedStorage:WaitForChild("GetServerType", 1e999):InvokeServer()
+			return RobloxReplicatedStorage:WaitForChild("GetServerType", math.huge):InvokeServer()
 		end):andThen(function(Result)
 			-- upvalues: p1 (copy)
 			p1:setState({ serverType = Result })
@@ -54,7 +57,7 @@ function ShareGamePageFrame.didMount(p1)
 end
 
 function ShareGamePageFrame.render(p1)
-	-- upvalues: ConstantsModule (copy), BackButtonModule (copy), YOffset (ref), RoactModule (copy), CoreGui (copy), ErrorToasterModule (copy), HeaderModule (copy), ShareInviteLinkModule (copy), ConversationListModule (copy), v1 (ref)
+	-- upvalues: ConstantsModule (copy), BackButtonModule (copy), YOffset (ref), RoactModule (copy), CoreGui (copy), ErrorToasterModule (copy), HeaderModule (copy), ShareInviteLinkModule (copy), ConversationListModule (copy), A (ref)
 	local Analytics = p1.props.analytics
 	local DeviceLayout = p1.props.deviceLayout
 	local ZIndex = p1.props.zIndex
@@ -62,17 +65,17 @@ function ShareGamePageFrame.render(p1)
 	local SearchAreaActive = p1.props.searchAreaActive
 	local SearchText = p1.props.searchText
 	local LayoutSpecificEntry = ConstantsModule.LayoutSpecific[DeviceLayout]
-	local HEADERHEIGHT = LayoutSpecificEntry.HEADER_HEIGHT
+	local HeaderHeight = LayoutSpecificEntry.HEADER_HEIGHT
 	local IsDeviceLayoutMatch = DeviceLayout == ConstantsModule.DeviceLayout.DESKTOP
 	local None = if IsDeviceLayoutMatch then BackButtonModule.IconType.None else BackButtonModule.IconType.Arrow or BackButtonModule.IconType.None
 	local NoIsDeviceLayoutMatch = not IsDeviceLayoutMatch
 	local IsVisible = p1.props.isVisible
 	local ShouldShowInviteLink = p1:shouldShowInviteLink(p1.props.gameInfo)
-	local Total = 0
+	local B = 0
 	local YOffset1 = 0
 	
 	if ShouldShowInviteLink then
-		Total -= YOffset
+		B -= YOffset
 		YOffset1 = 10
 	end
 	return RoactModule.createElement("Frame", {
@@ -86,8 +89,8 @@ function ShareGamePageFrame.render(p1)
 		Header = RoactModule.createElement(HeaderModule, {
 			layoutOrder = 0,
 			deviceLayout = DeviceLayout,
-			size = UDim2.new(1, 0, 0, HEADERHEIGHT),
-			position = UDim2.new(0, 0, 0, -HEADERHEIGHT),
+			size = UDim2.new(1, 0, 0, HeaderHeight),
+			position = UDim2.new(0, 0, 0, -HeaderHeight),
 			zIndex = ZIndex,
 			closePage = ClosePage,
 			searchAreaActive = SearchAreaActive,
@@ -106,8 +109,8 @@ function ShareGamePageFrame.render(p1)
 		ConversationList = RoactModule.createElement(ConversationListModule, {
 			trigger = "GameMenu",
 			analytics = Analytics,
-			size = UDim2.new(1, 0, 1, LayoutSpecificEntry.EXTEND_BOTTOM_SIZE - v1 + Total),
-			topPadding = ShouldShowInviteLink and v1 + YOffset + YOffset1 or v1,
+			size = UDim2.new(1, 0, 1, LayoutSpecificEntry.EXTEND_BOTTOM_SIZE - A + B),
+			topPadding = ShouldShowInviteLink and A + YOffset + YOffset1 or A,
 			layoutOrder = if ShouldShowInviteLink then 2 else 1,
 			zIndex = ZIndex,
 			searchText = SearchText,
@@ -116,11 +119,7 @@ function ShareGamePageFrame.render(p1)
 	})
 end
 
-return (RoactAppPolicy.connect(function(p1)
-	return {
-		experienceInviteShareLinkEnabled = p1.getExperienceInviteShareLinkEnabled()
-	}
-end)((RoactRoduxModule.connect(function(p1)
+local v1 = RoactRoduxModule.connect(function(p1)
 	return { gameInfo = p1.GameInfo }
 end, function(Callback)
 	-- upvalues: HttpRequestModule (copy), HttpRbxApiService (copy), GetGameNameAndDescriptionFunction (copy), SetGameInfoCreatedModule (copy)
@@ -133,4 +132,10 @@ end, function(Callback)
 			end)
 		end
 	}
-end)(ShareGamePageFrame))))
+end)(ShareGamePageFrame)
+
+return (RoactAppPolicy.connect(function(p1)
+	return {
+		experienceInviteShareLinkEnabled = p1.getExperienceInviteShareLinkEnabled()
+	}
+end)(v1))

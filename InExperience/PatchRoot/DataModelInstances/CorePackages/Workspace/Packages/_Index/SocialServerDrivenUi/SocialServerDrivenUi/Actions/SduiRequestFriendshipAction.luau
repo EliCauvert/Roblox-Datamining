@@ -1,4 +1,7 @@
-﻿local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
 local Parent = SocialServerDrivenUi.Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
@@ -6,9 +9,10 @@ local SduiActionType = SduiCoreSystemModule.SduiActionType
 local FriendsStore = require(Parent.DataHydration).Friends.FriendsStore
 local FriendsStoreChallengeNetworkModule = require(SocialServerDrivenUi.Networking.friendsStoreChallengeNetwork)
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
+local Enums = require(Parent.FriendsNetworking).Enums
 local FirePlayerFriendAddTelemetryModule = require(SocialServerDrivenUi.Analytics.firePlayerFriendAddTelemetry)
 local FFlagSduiSearchPeoplePlayerTileTelemetry = require(Parent.SharedFlags).FFlagSduiSearchPeoplePlayerTileTelemetry
-local RawValueResult = require(Parent.FriendsNetworking).Enums.FriendshipOriginSourceType.PlayerSearch.rawValue()
+local RawValueResult = Enums.FriendshipOriginSourceType.PlayerSearch.rawValue()
 
 return function(p1, p2, p3)
 	-- upvalues: SduiErrorType (copy), SduiActionType (copy), RawValueResult (copy), FriendsStore (copy), FriendsStoreChallengeNetworkModule (copy), SetCurrentToastMessageFunction (copy), FFlagSduiSearchPeoplePlayerTileTelemetry (copy), FirePlayerFriendAddTelemetryModule (copy)

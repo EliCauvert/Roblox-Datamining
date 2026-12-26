@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local RoduxModule = require(Parent.Rodux)
 local Dictionary = require(Parent.llama).Dictionary
@@ -9,20 +12,20 @@ local ChatLayoutOffsetsChangedModule = require(Actions.ChatLayoutOffsetsChanged)
 local ChatLayoutOffsetsResetModule = require(Actions.ChatLayoutOffsetsReset)
 local FFlagExpChatWindowLayoutRulesModule = require(ExpChat.Flags.FFlagExpChatWindowLayoutRules)
 local Y = game:GetService("GuiService"):GetGuiInset().Y
-local config = {
+local Properties = {
 	Position = UDim2.new(0, 8, 0, 4),
 	AnchorPoint = Vector2.new(0, 0),
 	UIListLayoutVerticalAlignment = Enum.VerticalAlignment.Top
 }
 
 if FFlagExpChatWindowLayoutRulesModule then
-	config.HorizontalAlignment = Enum.HorizontalAlignment.Left
-	config.VerticalAlignment = Enum.VerticalAlignment.Top
-	config.HorizontalOffset = 8
-	config.VerticalOffset = 4
+	Properties.HorizontalAlignment = Enum.HorizontalAlignment.Left
+	Properties.VerticalAlignment = Enum.VerticalAlignment.Top
+	Properties.HorizontalOffset = 8
+	Properties.VerticalOffset = 4
 end
 local Callback = nil
-Callback = RoduxModule.createReducer(config, {
+Callback = RoduxModule.createReducer(Properties, {
 	[ChatLayoutHorizontalAlignmentChangedModule.name] = function(Frame, p1)
 		-- upvalues: FFlagExpChatWindowLayoutRulesModule (copy), Dictionary (copy)
 		local Position = Frame.Position

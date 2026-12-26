@@ -1,4 +1,7 @@
-﻿local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
 local Parent = StreamNotifications.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -16,9 +19,9 @@ return function(Frame)
 	local List = {}
 	
 	if UseSignalStateResult then
-		for _, value in UseSignalStateResult do
-			if value.identifier and value.identifier ~= "" and value.identifier ~= ContentPageConstantsModule.FeedEntryIdentifier and value.config then
-				table.insert(List, value)
+		for _, Value in UseSignalStateResult do
+			if Value.identifier and Value.identifier ~= "" and Value.identifier ~= ContentPageConstantsModule.FeedEntryIdentifier and Value.config then
+				table.insert(List, Value)
 			end
 		end
 	end
@@ -27,12 +30,12 @@ return function(Frame)
 	end)
 	local Elements = {}
 	
-	for LayoutOrder, value1 in List do
-		Elements[value1.identifier] = ReactModule.createElement(SduiFeatureEntryPoint, {
+	for LayoutOrder, Value in List do
+		Elements[Value.identifier] = ReactModule.createElement(SduiFeatureEntryPoint, {
 			shouldDisplayLoading = false,
 			shouldDisplayError = false,
 			configKey = ConfigKey,
-			identifier = value1.identifier,
+			identifier = Value.identifier,
 			appPage = ConfigKey,
 			LayoutOrder = LayoutOrder
 		})

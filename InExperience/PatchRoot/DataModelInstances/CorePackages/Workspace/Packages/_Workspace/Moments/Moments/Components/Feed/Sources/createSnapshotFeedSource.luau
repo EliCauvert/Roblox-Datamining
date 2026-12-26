@@ -1,7 +1,10 @@
-﻿local _ = require(script:FindFirstAncestor("Moments").Components.Feed.FeedTypes)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local _ = require(script:FindFirstAncestor("Moments").Components.Feed.FeedTypes)
 
 return function(Tbl, p1)
-	local P0 = p1 or {}
+	local p2 = p1 or {}
 	local Copy = table.clone(Tbl)
 	
 	return {
@@ -9,7 +12,7 @@ return function(Tbl, p1)
 			-- upvalues: Copy (copy)
 			return { nextCursor = nil, items = table.clone(Copy) }
 		end,
-		id = P0.id or "snapshot",
-		recommendationSource = P0.recommendationSource
+		id = p2.id or "snapshot",
+		recommendationSource = p2.recommendationSource
 	}
 end

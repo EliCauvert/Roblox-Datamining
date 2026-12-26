@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Array = require(Parent.LuauPolyfill).Array
 local RegExpModule = require(Parent.RegExp)
 
@@ -13,7 +16,7 @@ local function stringMatch(Joined, AFAF)
 	return List
 end
 
-local function _(p1)
+local function TypeError(p1)
 	return p1
 end
 
@@ -25,7 +28,7 @@ local function decodeURIComponent(Character): string
 	local Character1: string = Character
 	
 	if ExecResult then
-		local List = {}
+		local Numbers = {}
 		
 		for i in ExecResult[1]:gmatch("%%(%x%x)") do
 			local Number: number? = tonumber(i, 16)
@@ -33,9 +36,9 @@ local function decodeURIComponent(Character): string
 			if Number >= 128 then
 				error("malformed URI sequence")
 			end
-			table.insert(List, Number)
+			table.insert(Numbers, Number)
 		end
-		Character1 = utf8.char(unpack(List))
+		Character1 = utf8.char(unpack(Numbers))
 	end
 	return Character1
 end
@@ -43,7 +46,7 @@ end
 local AFAF092_1 = RegExpModule("%[a-fA-F0-9]{2}", "i")
 local AFAF092_2 = RegExpModule("(%[a-fA-F0-9]{2})+", "i")
 
-local function decodeComponents(List, Count)
+local function decodeComponents(List, Index)
 	-- upvalues: decodeURIComponent (copy), Array (copy), decodeComponents (copy)
 	local Success, Result = pcall(decodeURIComponent, table.concat(List, ""))
 	
@@ -52,9 +55,11 @@ local function decodeComponents(List, Count)
 	elseif #List == 1 then
 		return List
 	else
-		local Count1 = Count or 1
+		local Index1 = Index or 1
+		local SliceResult = Array.slice(List, 1, Index1 + 1)
+		local SliceResult1 = Array.slice(List, Index1 + 1)
 		
-		return Array.concat(decodeComponents((Array.slice(List, 1, Count1 + 1))), decodeComponents((Array.slice(List, Count1 + 1))))
+		return Array.concat(decodeComponents(SliceResult), decodeComponents(SliceResult1))
 	end
 end
 
@@ -66,23 +71,23 @@ local function decode(p1: string)
 		return Result
 	end
 	local StringMatchResult = stringMatch(p1, AFAF092_1)
-	local Count = 2
-	while StringMatchResult[Count] do
-		p1 = table.concat(decodeComponents(StringMatchResult, Count), "")
+	local Index = 2
+	while StringMatchResult[Index] do
+		p1 = table.concat(decodeComponents(StringMatchResult, Index), "")
 		StringMatchResult = stringMatch(p1, AFAF092_1)
-		Count += 1
+		Index += 1
 	end
 	return p1
 end
 
-local _ = function(Text: string): string
+local function escapePercent(Text: string): string --[[ Line: 107 | Recovered 2 calls inlined by the compiler ]]
 	return (Text:gsub("%%", "%%%%"))
 end
 
 local function customDecodeURIComponent(Text: string): string
-	-- upvalues: AFAF092_2 (copy), decodeURIComponent (copy), decode (copy)
+	-- upvalues: AFAF092_2 (copy), decodeURIComponent (copy), decode (copy), escapePercent (copy)
 	local Character = utf8.char(65533)
-	local config = {
+	local Map = {
 		["%FE%FF"] = Character .. Character,
 		["%FF%FE"] = Character .. Character
 	}
@@ -91,30 +96,30 @@ local function customDecodeURIComponent(Text: string): string
 	while ExecResult do
 		local ExecResultEntry = ExecResult[1]
 		local Success, Result = xpcall(decodeURIComponent, function(_)
-			-- upvalues: decode (upval), ExecResultEntry (copy), config (copy), List (copy)
+			-- upvalues: decode (upval), ExecResultEntry (copy), Map (copy), List (copy)
 			local DecodeResult = decode(ExecResultEntry)
 			
 			if DecodeResult ~= ExecResultEntry then
-				if config[ExecResultEntry] == nil then
+				if Map[ExecResultEntry] == nil then
 					table.insert(List, ExecResultEntry)
 				end
-				config[ExecResultEntry] = DecodeResult
+				Map[ExecResultEntry] = DecodeResult
 			end
 		end, ExecResultEntry)
 		
 		if Success then
-			if config[ExecResultEntry] == nil then
+			if Map[ExecResultEntry] == nil then
 				table.insert(List, ExecResultEntry)
 			end
-			config[ExecResultEntry] = Result
+			Map[ExecResultEntry] = Result
 		end
 		ExecResult = AFAF092_2:exec((ExecResult.input:sub(ExecResult.index + ExecResultEntry:len())))
 	end
-	config["%C2"] = Character
+	Map["%C2"] = Character
 	table.insert(List, "%C2")
 	
-	for _, Text1 in List do
-		Text = string.gsub(Text, Text1:gsub("%%", "%%%%"), (config[Text1]:gsub("%%", "%%%%")))
+	for _, Value in List do
+		Text = string.gsub(Text, escapePercent(Value), escapePercent(Map[Value]))
 	end
 	return Text
 end

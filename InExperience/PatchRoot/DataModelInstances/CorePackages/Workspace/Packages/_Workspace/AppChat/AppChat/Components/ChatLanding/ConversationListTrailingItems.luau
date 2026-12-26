@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local _ = require(Parent.DataHydration.FriendsRequests)
 local _ = require(Parent.React)
 local ConversationListItemKindModule = require(script.Parent.ConversationListItemKind)

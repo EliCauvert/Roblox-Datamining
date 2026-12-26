@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
@@ -11,14 +14,14 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local IconButton = FoundationModule.IconButton
 local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
-local config = {
+local Data = {
 	shouldShowDots = false,
 	onDotsActivated = function() end
 }
 
 function ParticipantEntryRightFrame(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), ReactModule (copy), LabelModule (copy), IconButton (copy), IconName (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), IconSize (copy), ButtonVariant (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Data (copy), UseStyleFunction (copy), ReactModule (copy), LabelModule (copy), IconButton (copy), IconName (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), IconSize (copy), ButtonVariant (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	local UseStyleResult = UseStyleFunction()
 	local Style = JoinResult.style or UseStyleResult
 	

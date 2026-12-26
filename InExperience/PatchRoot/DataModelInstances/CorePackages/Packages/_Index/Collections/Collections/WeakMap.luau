@@ -1,24 +1,27 @@
-﻿local _ = require(script.Parent.Parent.ES7Types)
-local WeakMapModule = {}
-WeakMapModule.__index = WeakMapModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
 
-function WeakMapModule.new()
-	-- upvalues: WeakMapModule (copy)
-	return (setmetatable({ _weakMap = setmetatable({}, { __mode = "k" }) }, WeakMapModule))
+local _ = require(script.Parent.Parent.ES7Types)
+local Module = {}
+Module.__index = Module
+
+function Module.new()
+	-- upvalues: Module (copy)
+	return (setmetatable({ _weakMap = setmetatable({}, { __mode = "k" }) }, Module))
 end
 
-function WeakMapModule:get(p1)
+function Module:get(p1)
 	return self._weakMap[p1]
 end
 
-function WeakMapModule:set(p1, p2)
+function Module:set(p1, p2)
 	self._weakMap[p1] = p2
 	
 	return self
 end
 
-function WeakMapModule:has(p1): boolean
+function Module:has(p1): boolean
 	return self._weakMap[p1] ~= nil
 end
 
-return WeakMapModule
+return Module

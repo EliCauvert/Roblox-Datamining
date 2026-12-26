@@ -1,4 +1,7 @@
-﻿local TweenService = game:GetService("TweenService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local TweenService = game:GetService("TweenService")
 local AvatarViewport = script:FindFirstAncestor("AvatarViewport")
 local ReactModule = require(AvatarViewport.Parent.React)
 local ComputeOrbitHeadCFrameModule = require(AvatarViewport.Camera.computeOrbitHeadCFrame)
@@ -70,8 +73,6 @@ return function(p1)
 				end
 			end)
 			Tween:Play()
-			
-			return
 		else
 			UseResult()
 			Current.CFrame = CurrentResult

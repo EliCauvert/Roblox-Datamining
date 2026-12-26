@@ -1,4 +1,7 @@
-﻿local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
 local _ = require(ExperienceStoreServerDrivenUi.Parent.DataHydration)
 local GameItemDetailsMissingFieldCounterModule = require(ExperienceStoreServerDrivenUi.Events.GameItemDetailsMissingFieldCounter)
 local GameItemTypeModule = require(ExperienceStoreServerDrivenUi.Utils.GameItemType)
@@ -18,7 +21,7 @@ local function getRequiredFields(p1, p2)
 		if GamePassEntry == nil then
 			return nil
 		end
-		local List = {
+		local PriceInfos = {
 			{ name = "displayName", value = GamePassEntry.displayName },
 			{
 				name = "displayIconImageAssetId",
@@ -27,9 +30,9 @@ local function getRequiredFields(p1, p2)
 		}
 		
 		if GamePassEntry.isPurchasable then
-			table.insert(List, { name = "price", value = GamePassEntry.price })
+			table.insert(PriceInfos, { name = "price", value = GamePassEntry.price })
 		end
-		return List
+		return PriceInfos
 	else
 		if p1.itemType ~= GameItemTypeModule.DeveloperProduct then
 			local GameSubscription = HydrationData.gameSubscription
@@ -53,7 +56,7 @@ local function getRequiredFields(p1, p2)
 		if GameDeveloperProductEntry == nil then
 			return nil
 		end
-		local List = {
+		local PriceInRobuxInfos = {
 			{ name = "name", value = GameDeveloperProductEntry.name },
 			{
 				name = "imageAssetId",
@@ -62,26 +65,26 @@ local function getRequiredFields(p1, p2)
 		}
 		
 		if GameDeveloperProductEntry.isPurchasable then
-			table.insert(List, {
+			table.insert(PriceInRobuxInfos, {
 				name = "priceInRobux",
 				value = GameDeveloperProductEntry.priceInRobux
 			})
 		end
-		return List
+		return PriceInRobuxInfos
 	end
 end
 
-local function _(p1): boolean
+local function isMissing(p1): boolean --[[ Line: 77 | Recovered 1 call inlined by the compiler ]]
 	return p1 == nil or (p1 == "" or (p1 == 0 or p1 == "0"))
 end
 
-local _ = function(ItemType, Field)
+local function logMissingField(ItemType, Field) --[[ Line: 82 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: LogCounterModule (copy), GameItemDetailsMissingFieldCounterModule (copy)
 	LogCounterModule(GameItemDetailsMissingFieldCounterModule, 1, { itemType = ItemType, field = Field })
 end
 
 return function(p1, p2)
-	-- upvalues: getRequiredFields (copy), LogCounterModule (copy), GameItemDetailsMissingFieldCounterModule (copy)
+	-- upvalues: getRequiredFields (copy), LogCounterModule (copy), GameItemDetailsMissingFieldCounterModule (copy), logMissingField (copy), isMissing (copy)
 	if p2 == nil then return end
 	local RequiredFields = getRequiredFields(p1, p2)
 	
@@ -90,11 +93,11 @@ return function(p1, p2)
 		
 		return
 	end
-	for _, requiredField in RequiredFields do
-		local Value = requiredField.value
+	for _, RequiredField in RequiredFields do
+		local Value = RequiredField.value
 		
-		if Value == nil or (Value == "" or (Value == 0 or Value == "0")) then
-			LogCounterModule(GameItemDetailsMissingFieldCounterModule, 1, { itemType = p1.itemType, field = requiredField.name })
+		if isMissing(Value) then
+			logMissingField(p1.itemType, RequiredField.name)
 		end
 	end
 end

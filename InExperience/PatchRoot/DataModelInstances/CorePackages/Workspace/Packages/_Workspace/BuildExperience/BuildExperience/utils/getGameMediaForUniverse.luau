@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local GetGameMediaStoreFunction = require(Parent.DataHydration).Game.getGameMediaStore
@@ -31,26 +34,26 @@ return function(p1)
 			end
 			local List = {}
 			
-			for _, value in UseStateResult do
+			for _, Value in UseStateResult do
 				local MediaType = "image"
-				local Text = tostring(value.videoId or value.imageId)
+				local Text = tostring(Value.videoId or Value.imageId)
 				local Text1 = nil
 				
-				if not value.videoId then
-					if value.imageId then
-						Text1 = "rbxassetid://" .. tostring(value.imageId)
+				if not Value.videoId then
+					if Value.imageId then
+						Text1 = "rbxassetid://" .. tostring(Value.imageId)
 					else
 						continue
 					end
 				else
 					MediaType = "video"
-					Text1 = "rbxassetid://" .. tostring(value.videoId)
+					Text1 = "rbxassetid://" .. tostring(Value.videoId)
 				end
 				table.insert(List, {
 					id = Text,
 					mediaType = MediaType,
 					assetSource = Text1,
-					assetResourceName = if value.imageId then `assets/{value.imageId}` else nil
+					assetResourceName = if Value.imageId then `assets/{Value.imageId}` else nil
 				})
 			end
 			return List

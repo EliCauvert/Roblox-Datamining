@@ -1,4 +1,7 @@
-﻿local CustomForms = script:FindFirstAncestor("CustomForms")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local CustomForms = script:FindFirstAncestor("CustomForms")
 local Parent = CustomForms.Parent
 local PromiseModule = require(Parent.Promise)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
@@ -7,35 +10,36 @@ local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local CustomFormEntryModule = require(CustomForms.Sdui.customFormEntry)
 local GetSduiCustomFormVerticalRegistryModule = require(CustomForms.Sdui.getSduiCustomFormVerticalRegistry)
 
-local function _(p1): boolean
-	return type(p1) == "string" and p1 ~= ""
+local function isId(CfVertical): boolean --[[ Line: 19 | Recovered 5 calls inlined by the compiler ]]
+	return type(CfVertical) == "string" and CfVertical ~= ""
 end
 
 local function readAnswers(Response)
+	-- upvalues: isId (copy)
 	if type(Response) ~= "table" or type(Response.answers) ~= "table" then
 		return nil
 	end
 	local List = {}
 	
-	for _, answer in Response.answers do
-		if type(answer) == "table" then
-			local FieldId = answer.fieldId
+	for _, Answer in Response.answers do
+		if type(Answer) == "table" then
+			local FieldId = Answer.fieldId
 			
-			if type(FieldId) == "string" and FieldId ~= "" and type(answer.optionIds) == "table" then
-				if answer.fieldType ~= "Radio" and answer.fieldType ~= "Checkbox" then
+			if isId(FieldId) and type(Answer.optionIds) == "table" then
+				if Answer.fieldType ~= "Radio" and Answer.fieldType ~= "Checkbox" then
 					return nil
 				end
 				local OptionIds = {}
 				
-				for _, optionId in answer.optionIds do
-					if type(optionId) ~= "string" or optionId == "" then
+				for _, OptionId in Answer.optionIds do
+					if type(OptionId) ~= "string" or OptionId == "" then
 						return nil
 					end
-					table.insert(OptionIds, optionId)
+					table.insert(OptionIds, OptionId)
 				end
 				table.insert(List, {
-					fieldId = answer.fieldId,
-					fieldType = answer.fieldType,
+					fieldId = Answer.fieldId,
+					fieldType = Answer.fieldType,
 					optionIds = OptionIds
 				})
 				continue
@@ -57,24 +61,24 @@ local function reportInvalid(p1, Message)
 end
 
 return function(p1, _, p2)
-	-- upvalues: readAnswers (copy), reportInvalid (copy), GetSduiCustomFormVerticalRegistryModule (copy), CustomFormEntryModule (copy), PromiseModule (copy), SduiErrorType (copy), SduiActionType (copy)
+	-- upvalues: readAnswers (copy), reportInvalid (copy), GetSduiCustomFormVerticalRegistryModule (copy), CustomFormEntryModule (copy), PromiseModule (copy), SduiErrorType (copy), SduiActionType (copy), isId (copy)
 	local ActionParams = if p1 and p1.actionParams then p1.actionParams else {}
 	local Answers = readAnswers(ActionParams.response)
 	local ConfigKey = p2.configKey
 	local EntityId = ActionParams.entityId
 	
-	if type(EntityId) == "string" and EntityId ~= "" then
+	if isId(EntityId) then
 		local FormId = ActionParams.formId
 		
-		if type(FormId) == "string" and FormId ~= "" then
+		if isId(FormId) then
 			local CfVertical = ActionParams.cfVertical
 			
-			if type(CfVertical) == "string" and CfVertical ~= "" and Answers and (type(ConfigKey) == "string" and ConfigKey ~= "") then
+			if isId(CfVertical) and Answers and isId(ConfigKey) then
 				assert(Answers and ConfigKey, "checked above")
 				local Vertical = GetSduiCustomFormVerticalRegistryModule().getVertical(ActionParams.cfVertical)
 				
 				if Vertical then
-					local config = {
+					local Data = {
 						entityId = ActionParams.entityId,
 						formId = ActionParams.formId,
 						cfVertical = ActionParams.cfVertical,
@@ -83,7 +87,7 @@ return function(p1, _, p2)
 					}
 					local FetchResults = Vertical.fetchResults
 					
-					return PromiseModule.try(Vertical.submit, config):catch(function(Err)
+					return PromiseModule.try(Vertical.submit, Data):catch(function(Err)
 						-- upvalues: p2 (copy), SduiErrorType (upval), SduiActionType (upval), PromiseModule (upval)
 						p2.dependencies.logger.reportError(SduiErrorType.FailedToExecuteAction, {
 							name = SduiActionType.SubmitCustomFormResponse,
@@ -92,34 +96,38 @@ return function(p1, _, p2)
 						
 						return PromiseModule.reject(Err)
 					end):andThen(function()
-						-- upvalues: FetchResults (copy), PromiseModule (upval), config (copy), p2 (copy), SduiErrorType (upval), SduiActionType (upval)
-						return if FetchResults then PromiseModule.try(FetchResults, config):catch(function(Err)
-							-- upvalues: p2 (upval), SduiErrorType (upval), SduiActionType (upval)
-							p2.dependencies.logger.reportError(SduiErrorType.FailedToExecuteAction, {
-								name = SduiActionType.SubmitCustomFormResponse,
-								message = `Results after submit failed: {tostring(Err)}`
-							}, p2.appPage)
-							
+						-- upvalues: FetchResults (copy), PromiseModule (upval), Data (copy), p2 (copy), SduiErrorType (upval), SduiActionType (upval)
+						if FetchResults then
+							return PromiseModule.try(FetchResults, Data):catch(function(Err)
+								-- upvalues: p2 (upval), SduiErrorType (upval), SduiActionType (upval)
+								p2.dependencies.logger.reportError(SduiErrorType.FailedToExecuteAction, {
+									name = SduiActionType.SubmitCustomFormResponse,
+									message = `Results after submit failed: {tostring(Err)}`
+								}, p2.appPage)
+								
+								return nil
+							end)
+						else
 							return nil
-						end) else nil
+						end
 					end):andThen(function(Result)
-						-- upvalues: CustomFormEntryModule (upval), config (copy), p2 (copy), SduiErrorType (upval), SduiActionType (upval), ConfigKey (copy), Answers (copy)
-						if Result ~= nil and not CustomFormEntryModule.isFormData(Result, config.formId) then
+						-- upvalues: CustomFormEntryModule (upval), Data (copy), p2 (copy), SduiErrorType (upval), SduiActionType (upval), ConfigKey (copy), Answers (copy)
+						if Result ~= nil and not CustomFormEntryModule.isFormData(Result, Data.formId) then
 							p2.dependencies.logger.reportError(SduiErrorType.FailedToUpdateDataStores, {
 								name = SduiActionType.SubmitCustomFormResponse,
-								message = `Fresh data for form {config.formId} is for another form`
+								message = `Fresh data for form {Data.formId} is for another form`
 							}, p2.appPage)
 							Result = nil
 						end
-						if not CustomFormEntryModule.updateForm(ConfigKey, config.formId, function(Tbl)
+						if not CustomFormEntryModule.updateForm(ConfigKey, Data.formId, function(Tbl)
 							-- upvalues: Result (ref), Answers (upval)
 							if Result ~= nil then
 								return Result
 							end
 							local Answers1 = {}
 							
-							for _, answer in Answers do
-								table.insert(Answers1, { field_id = answer.fieldId, option_ids = answer.optionIds })
+							for _, Answer in Answers do
+								table.insert(Answers1, { field_id = Answer.fieldId, option_ids = Answer.optionIds })
 							end
 							local Copy = table.clone(Tbl)
 							Copy.viewer_response = { answers = Answers1 }
@@ -129,7 +137,7 @@ return function(p1, _, p2)
 						end) then
 							p2.dependencies.logger.reportError(SduiErrorType.FailedToUpdateDataStores, {
 								name = SduiActionType.SubmitCustomFormResponse,
-								message = `No form {config.formId} under {ConfigKey} to show the response`
+								message = `No form {Data.formId} under {ConfigKey} to show the response`
 							}, p2.appPage)
 						end
 					end)

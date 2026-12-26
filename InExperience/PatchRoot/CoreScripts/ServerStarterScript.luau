@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
+
+local RunService = game:GetService("RunService")
 while not RunService:IsRunning() do
 	wait()
 end
@@ -16,10 +19,11 @@ local FFlagPlatformLeaderboardRccEnabled = require(CorePackages.Workspace.Packag
 local FFlagLuaAppsEnablePromptVIPServerPurchase = require(CorePackages.Workspace.Packages.SharedFlags).FFlagLuaAppsEnablePromptVIPServerPurchase
 local DebugServerPlatformLeaderboardDevMock = game:DefineFastFlag("DebugServerPlatformLeaderboardDevMock", false)
 local EmoteSkinningDisableEnabled = game:DefineFastFlag("EmoteSkinningDisableEnabled", false)
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui", 1e999)
+local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui", math.huge)
 assert(RobloxGui ~= nil, "RobloxGui should exist")
+local ServerUtilModule = require(RobloxGui.Modules.Server.ServerUtil)
 local GetServerArchitectureSuffixModule = require(RobloxGui.Modules.Server.getServerArchitectureSuffix)
-require(RobloxGui.Modules.Server.ServerUtil).initSourceCodeFolder()
+ServerUtilModule.initSourceCodeFolder()
 require(RobloxGui.Modules.Server.RemoteAllowList)()
 ScriptContext:AddCoreScriptLocal("ServerCoreScripts/OpenCloud/OpenCloudV2", script.Parent)
 ScriptContext:AddCoreScriptLocal("ServerCoreScripts/OpenCloud/OpenCloudClientLibraryCoreScript", script.Parent)
@@ -65,25 +69,28 @@ end
 function GetServerVersion.OnServerInvoke()
 	-- upvalues: RunService (copy), RunServiceGetRobloxArchitectureEnabledEngineFeature (copy), GetServerArchitectureSuffixModule (copy)
 	local RobloxVersion = RunService:GetRobloxVersion()
-	local DEBUGSERVER = if RobloxVersion == "?" then "DEBUG_SERVER" elseif RunService:IsStudio() then "ROBLOX Studio" else RobloxVersion
+	local DebugServer = if RobloxVersion == "?" then "DEBUG_SERVER" elseif RunService:IsStudio() then "ROBLOX Studio" else RobloxVersion
 	
 	if RunService:IsStudio() then
-		return DEBUGSERVER
+		return DebugServer
+	end
+	local ClientGitHash = RunService.ClientGitHash
+	
+	if RunServiceGetRobloxArchitectureEnabledEngineFeature then
+		return string.format("%s%s (%.6s)", DebugServer, GetServerArchitectureSuffixModule(RunService), ClientGitHash)
 	else
-		local ClientGitHash = RunService.ClientGitHash
-		
-		return if RunServiceGetRobloxArchitectureEnabledEngineFeature then string.format("%s%s (%.6s)", DEBUGSERVER, GetServerArchitectureSuffixModule(RunService), ClientGitHash) else string.format("%s (%.6s)", DEBUGSERVER, ClientGitHash)
+		return string.format("%s (%.6s)", DebugServer, ClientGitHash)
 	end
 end
 
 if GetFFlagDisplayServerChannelFunction() then
 	GetServerChannel.OnServerInvoke = getServerChannel
 end
-local function _(): boolean
+local function shouldLoadLuaChat(): boolean --[[ Line: 132 | Recovered 1 call inlined by the compiler ]]
 	return game:GetService("Chat").LoadDefaultChat and game:GetService("TextChatService").ChatVersion == Enum.ChatVersion.LegacyChatService
 end
 
-if game:GetService("Chat").LoadDefaultChat and game:GetService("TextChatService").ChatVersion == Enum.ChatVersion.LegacyChatService then
+if shouldLoadLuaChat() then
 	require(game:GetService("CoreGui").RobloxGui.Modules.Server.ClientChat.ChatWindowInstaller)()
 	require(game:GetService("CoreGui").RobloxGui.Modules.Server.ServerChat.ChatServiceInstaller)()
 else

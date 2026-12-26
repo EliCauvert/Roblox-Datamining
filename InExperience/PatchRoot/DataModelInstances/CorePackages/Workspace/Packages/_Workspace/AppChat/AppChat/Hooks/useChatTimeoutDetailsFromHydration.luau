@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
@@ -23,33 +26,37 @@ return function(p1)
 	-- upvalues: ReactModule (copy), FFlagAppChatReactiveFeatureRestrictions (copy), CreateCurrentTimeSignalFunction (copy), GetChatModerationStatusDataHydrationModule (copy), NewResult (copy), SignalsModule (copy), GetEffectiveChatTimeoutDetailsModule (copy), DataHydrationModule (copy), ToTimeoutEntryModule (copy), areChatTimeoutDetailsEqual (copy), ClearTimeoutFunction (copy), SetTimeoutFunction (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FFlagAppChatReactiveFeatureRestrictions (upval), CreateCurrentTimeSignalFunction (upval)
-		return if FFlagAppChatReactiveFeatureRestrictions then function()
-			return DateTime.now().UnixTimestamp
-		end else CreateCurrentTimeSignalFunction(1)
+		if FFlagAppChatReactiveFeatureRestrictions then
+			return function()
+				return DateTime.now().UnixTimestamp
+			end
+		else
+			return CreateCurrentTimeSignalFunction(1)
+		end
 	end, {})
 	local ChatModerationStatusDataHydrationModule = GetChatModerationStatusDataHydrationModule(false)
 	local CachedUserStatus = nil
-	local v1 = false
+	local Enabled = false
 	
 	if FFlagAppChatReactiveFeatureRestrictions then
-		CachedUserStatus, v16 = ChatModerationStatusDataHydrationModule.getCachedUserStatus()
+		CachedUserStatus, Enabled = ChatModerationStatusDataHydrationModule.getCachedUserStatus()
 	else
 		CachedUserStatus = ChatModerationStatusDataHydrationModule.getUserStatus()
 	end
 	local ConversationId = p1.conversationId
 	local ConversationStatus = CachedUserStatus
-	local v2 = false
+	local Enabled1 = false
 	
 	if ConversationId then
 		if FFlagAppChatReactiveFeatureRestrictions then
-			ConversationStatus, v20 = ChatModerationStatusDataHydrationModule.getCachedConversationStatus(ConversationId)
+			ConversationStatus, Enabled1 = ChatModerationStatusDataHydrationModule.getCachedConversationStatus(ConversationId)
 		else
 			ConversationStatus = ChatModerationStatusDataHydrationModule.getConversationStatus(ConversationId)
 		end
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagAppChatReactiveFeatureRestrictions (upval), v1 (ref), v2 (ref), ChatModerationStatusDataHydrationModule (copy), ConversationId (copy), NewResult (upval)
-		if FFlagAppChatReactiveFeatureRestrictions and (v1 or v2) then
+		-- upvalues: FFlagAppChatReactiveFeatureRestrictions (upval), Enabled (ref), Enabled1 (ref), ChatModerationStatusDataHydrationModule (copy), ConversationId (copy), NewResult (upval)
+		if FFlagAppChatReactiveFeatureRestrictions and (Enabled or Enabled1) then
 			ChatModerationStatusDataHydrationModule.refreshStatuses(if ConversationId then { ConversationId } else nil):catch(function()
 				-- upvalues: NewResult (upval)
 				NewResult:warning("Failed to fetch Party Chat moderation status")
@@ -57,19 +64,20 @@ return function(p1)
 		end
 	end, {
 		ConversationId,
-		v2,
+		Enabled1,
 		ChatModerationStatusDataHydrationModule,
-		v1
+		Enabled
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), CachedUserStatus (ref), ConversationStatus (ref), GetEffectiveChatTimeoutDetailsModule (upval), DataHydrationModule (upval), ToTimeoutEntryModule (upval), ConversationId (copy), p1 (copy), UseMemoResult (copy), areChatTimeoutDetailsEqual (upval)
 		return SignalsModule.createComputed(function(p2)
 			-- upvalues: CachedUserStatus (upval), ConversationStatus (upval), GetEffectiveChatTimeoutDetailsModule (upval), DataHydrationModule (upval), ToTimeoutEntryModule (upval), ConversationId (upval), p1 (upval), UseMemoResult (upval)
 			local DataResult = CachedUserStatus.data(p2)
+			local StatusResult = CachedUserStatus.status(p2)
 			local DataResult1 = ConversationStatus.data(p2)
-			local StatusResult = ConversationStatus.status(p2)
+			local StatusResult1 = ConversationStatus.status(p2)
 			
-			return GetEffectiveChatTimeoutDetailsModule(if CachedUserStatus.status(p2) == DataHydrationModule.DataStatus.Failed then nil else ToTimeoutEntryModule(DataResult), if ConversationId and StatusResult ~= DataHydrationModule.DataStatus.Failed then ToTimeoutEntryModule(DataResult1) else nil, p1.conversationModerationType, UseMemoResult(p2))
+			return GetEffectiveChatTimeoutDetailsModule(if StatusResult == DataHydrationModule.DataStatus.Failed then nil else ToTimeoutEntryModule(DataResult), if ConversationId and StatusResult1 ~= DataHydrationModule.DataStatus.Failed then ToTimeoutEntryModule(DataResult1) else nil, p1.conversationModerationType, UseMemoResult(p2))
 		end, areChatTimeoutDetailsEqual)
 	end, {
 		ConversationId, ConversationStatus.data, ConversationStatus.status,
@@ -80,22 +88,22 @@ return function(p1)
 	if FFlagAppChatReactiveFeatureRestrictions then
 		ReactModule.useEffect(function()
 			-- upvalues: SignalsModule (upval), ClearTimeoutFunction (upval), UseMemoResult1 (copy), SetTimeoutFunction (upval), ChatModerationStatusDataHydrationModule (copy), ConversationId (copy), NewResult (upval)
-			local v3 = nil
+			local v1 = nil
 			local Effect = SignalsModule.createEffect(function(p2)
-				-- upvalues: v3 (ref), ClearTimeoutFunction (upval), UseMemoResult1 (upval), SetTimeoutFunction (upval), ChatModerationStatusDataHydrationModule (upval), ConversationId (upval), NewResult (upval)
-				local v4 = v3
+				-- upvalues: v1 (ref), ClearTimeoutFunction (upval), UseMemoResult1 (upval), SetTimeoutFunction (upval), ChatModerationStatusDataHydrationModule (upval), ConversationId (upval), NewResult (upval)
+				local v2 = v1
 				
-				if v4 then
-					ClearTimeoutFunction(v4)
-					v3 = nil
+				if v2 then
+					ClearTimeoutFunction(v2)
+					v1 = nil
 				end
 				local UseMemoResultResult = UseMemoResult1(p2)
 				local UnixTimestamp = DateTime.now().UnixTimestamp
 				
 				if UseMemoResultResult.isTimedOut and UnixTimestamp < UseMemoResultResult.timeoutEndTimestamp then
-					v3 = SetTimeoutFunction(function()
-						-- upvalues: v3 (upval), ChatModerationStatusDataHydrationModule (upval), ConversationId (upval), NewResult (upval)
-						v3 = nil
+					v1 = SetTimeoutFunction(function()
+						-- upvalues: v1 (upval), ChatModerationStatusDataHydrationModule (upval), ConversationId (upval), NewResult (upval)
+						v1 = nil
 						ChatModerationStatusDataHydrationModule.refreshStatuses(if ConversationId then { ConversationId } else nil):catch(function()
 							-- upvalues: NewResult (upval)
 							NewResult:warning("Failed to refresh expired Party Chat restriction")
@@ -105,11 +113,11 @@ return function(p1)
 			end)
 			
 			return function()
-				-- upvalues: v3 (ref), ClearTimeoutFunction (upval), Effect (copy)
-				local v4 = v3
+				-- upvalues: v1 (ref), ClearTimeoutFunction (upval), Effect (copy)
+				local v2 = v1
 				
-				if v4 then
-					ClearTimeoutFunction(v4)
+				if v2 then
+					ClearTimeoutFunction(v2)
 				end
 				Effect()
 			end

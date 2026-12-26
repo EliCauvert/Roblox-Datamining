@@ -1,4 +1,7 @@
-﻿local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
 local Parent = SocialTabsPage.Parent
 local ReactModule = require(Parent.React)
 local DashModule = require(Parent.Dash)
@@ -65,16 +68,22 @@ return function()
 			UseCTAActionHandlersModuleResult
 		})
 	end
-	return if Loading1 and #UseMemoResult == 0 then ReactModule.createElement(View, { tag = "col align-x-center align-y-center size-full" }, { LoadingIndicator = ReactModule.createElement(Loading) }) elseif Loading1 or #UseMemoResult ~= 0 then ReactModule.createElement(View, { tag = "col size-full padding-x-xlarge" }, {
-		FriendsList = ReactModule.createElement(UserListLayoutAdaptor, {
-			isScrollEnabled = true,
-			entities = UseMemoResult,
-			layoutMode = LayoutMode.Vertical,
-			hasMore = HasMore,
-			onLoadMore = if HasMore then FetchMore else nil,
-			renderRow = UseResult,
-			ctaConfig = if FFlagUserListCtaIntegrationEnabled then SocialTabsCtaConfigModule.Friends else nil,
-			rowSelectionConfig = SocialTabsCtaConfigModule.RowSelection
+	if Loading1 and #UseMemoResult == 0 then
+		return ReactModule.createElement(View, { tag = "col align-x-center align-y-center size-full" }, { LoadingIndicator = ReactModule.createElement(Loading) })
+	elseif Loading1 or #UseMemoResult ~= 0 then
+		return ReactModule.createElement(View, { tag = "col size-full padding-x-xlarge" }, {
+			FriendsList = ReactModule.createElement(UserListLayoutAdaptor, {
+				isScrollEnabled = true,
+				entities = UseMemoResult,
+				layoutMode = LayoutMode.Vertical,
+				hasMore = HasMore,
+				onLoadMore = if HasMore then FetchMore else nil,
+				renderRow = UseResult,
+				ctaConfig = if FFlagUserListCtaIntegrationEnabled then SocialTabsCtaConfigModule.Friends else nil,
+				rowSelectionConfig = SocialTabsCtaConfigModule.RowSelection
+			})
 		})
-	}) else ReactModule.createElement(SocialTabsEmptyStateModule, { text = UseLocalizationResult.emptyText })
+	else
+		return (ReactModule.createElement(SocialTabsEmptyStateModule, { text = UseLocalizationResult.emptyText }))
+	end
 end

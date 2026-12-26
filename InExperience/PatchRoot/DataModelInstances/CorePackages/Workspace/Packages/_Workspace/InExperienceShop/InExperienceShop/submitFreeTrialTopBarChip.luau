@@ -1,4 +1,7 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.4ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local SignalsModule = require(Parent.Signals)
 local NotificationsOrchestratorModule = require(Parent.NotificationsOrchestrator)
@@ -44,7 +47,7 @@ local Count1 = nil
 local GamePassId = nil
 local GamePassId1 = nil
 
-local function _()
+local function cancelUpsellTimer() --[[ Line: 66 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: DelayedThread (ref)
 	local DelayedThread1 = DelayedThread
 	
@@ -54,7 +57,7 @@ local function _()
 	end
 end
 
-local _ = function()
+local function cancelBuyDismissTimer() --[[ Line: 74 | Recovered 4 calls inlined by the compiler ]]
 	-- upvalues: DelayedThread1 (ref)
 	local DelayedThread = DelayedThread1
 	
@@ -64,7 +67,7 @@ local _ = function()
 	end
 end
 
-local function isChipShowing(p1): boolean
+local function isChipShowing(p1): boolean --[[ Line: 82 | Recovered 8 calls inlined by the compiler ]]
 	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy)
 	local SignalResult = Signal(p1)
 	
@@ -78,76 +81,47 @@ local function isChipShowing(p1): boolean
 end
 
 local function chipImage(p1)
-	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), FFlagFreeTrialChipBuyAnimationModule (copy), Signal1 (ref), Signal3 (ref)
-	local SignalResult = Signal(p1)
-	local IsHandleMatch = nil
-	
-	if SignalResult == nil then
-		IsHandleMatch = false
-	else
+	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), FFlagFreeTrialChipBuyAnimationModule (copy), Signal1 (ref), Signal3 (ref), isChipShowing (copy)
+	local IsChipShowing: boolean = isChipShowing(p1)
+	if IsChipShowing then
 		local v4 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(p1)
-		IsHandleMatch = v4 ~= nil and (v4.payload.slot == "FreeTrialTopBarChip" and v4.handle == SignalResult)
-	end
-	if IsHandleMatch then
-		local v5 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(p1)
 		
-		return if v5 == nil or v5.payload.slot ~= "FreeTrialTopBarChip" then nil else v5.payload.image
+		return if v4 == nil or v4.payload.slot ~= "FreeTrialTopBarChip" then nil else v4.payload.image
+	elseif FFlagFreeTrialChipBuyAnimationModule and Signal1(p1) then
+		return Signal3(p1)
 	else
-		return if FFlagFreeTrialChipBuyAnimationModule and Signal1(p1) then Signal3(p1) else nil
+		return nil
 	end
 end
 
-local function report(p1)
-	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), v2 (ref), v3 (ref)
+local function report(DismissedInfo)
+	-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), v2 (ref), v3 (ref), isChipShowing (copy)
+	local IsChipShowing: boolean = isChipShowing(false)
+	if not IsChipShowing then return end
 	local SignalResult = Signal(false)
-	local IsHandleMatch = nil
 	
-	if SignalResult == nil then
-		IsHandleMatch = false
-	else
-		local v4 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-		IsHandleMatch = v4 ~= nil and (v4.payload.slot == "FreeTrialTopBarChip" and v4.handle == SignalResult)
+	if SignalResult == nil then return end
+	if DismissedInfo.type == "mounted" then
+		if v2 == SignalResult then return end
+		v2 = SignalResult
+	elseif DismissedInfo.type == "viewed" then
+		if v3 == SignalResult then return end
+		v3 = SignalResult
 	end
-	if not IsHandleMatch then return end
-	local SignalResult1 = Signal(false)
-	
-	if SignalResult1 == nil then return end
-	if p1.type == "mounted" then
-		if v2 == SignalResult1 then return end
-		v2 = SignalResult1
-	elseif p1.type == "viewed" then
-		if v3 == SignalResult1 then return end
-		v3 = SignalResult1
-	end
-	NotificationsOrchestratorModule.report(FreeTrialTopBarChip, SignalResult1, p1)
+	NotificationsOrchestratorModule.report(FreeTrialTopBarChip, SignalResult, DismissedInfo)
 end
 
 local function dismissActiveForPurchasedGamePass(GamePassId, p1)
-	-- upvalues: GamePassId1 (ref), Active (copy), Count1 (ref), Count (ref), FFlagFreeTrialChipBuyAnimationModule (copy), Signal2_1 (ref), Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), DelayedThread (ref), report (copy)
+	-- upvalues: GamePassId1 (ref), Active (copy), Count1 (ref), Count (ref), FFlagFreeTrialChipBuyAnimationModule (copy), Signal2_1 (ref), Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), DelayedThread (ref), report (copy), cancelUpsellTimer (copy), isChipShowing (copy)
 	if not p1 or GamePassId1 ~= GamePassId or Active(false) ~= "active" then return end
 	if Count1 == nil or Count1 ~= Count then
-		local SignalResult = Signal(false)
-		local IsHandleMatch = nil
-		
-		if SignalResult == nil then
-			IsHandleMatch = false
-		else
-			local v4 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-			IsHandleMatch = v4 ~= nil and (v4.payload.slot == "FreeTrialTopBarChip" and v4.handle == SignalResult)
-		end
-		if not IsHandleMatch then return end
-		local DelayedThread1 = DelayedThread
-		
-		if DelayedThread1 ~= nil then
-			task.cancel(DelayedThread1)
-			DelayedThread = nil
-		end
+		local IsChipShowing: boolean = isChipShowing(false)
+		if not IsChipShowing then return end
+		cancelUpsellTimer()
 		if FFlagFreeTrialChipBuyAnimationModule then
 			Signal2_1(false)
 		end
 		report({ type = "dismissed", reason = "other" })
-		
-		return
 	else
 		Count1 = nil
 		Count += 1
@@ -158,46 +132,31 @@ local function dismissActiveForPurchasedGamePass(GamePassId, p1)
 	end
 end
 
-local _ = function()
+local function buyAutoDismissAfterMs() --[[ Line: 200 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FIntFreeTrialUpsellAutoDismissAfterSecsModule (copy)
 	return if FIntFreeTrialUpsellAutoDismissAfterSecsModule <= 0 then nil else FIntFreeTrialUpsellAutoDismissAfterSecsModule * 1000
 end
 
-local _ = function(p1)
-	-- upvalues: DelayedThread1 (ref), FIntFreeTrialUpsellAutoDismissAfterSecsModule (copy), Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), report (copy)
-	local DelayedThread = DelayedThread1
-	
-	if DelayedThread ~= nil then
-		task.cancel(DelayedThread)
-		DelayedThread1 = nil
-	end
-	if FIntFreeTrialUpsellAutoDismissAfterSecsModule > 0 then
+local function scheduleBuyAutoDismiss(p1)
+	-- upvalues: DelayedThread1 (ref), FIntFreeTrialUpsellAutoDismissAfterSecsModule (copy), Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), report (copy), cancelBuyDismissTimer (copy), isChipShowing (copy)
+	cancelBuyDismissTimer()
+	if not (FIntFreeTrialUpsellAutoDismissAfterSecsModule <= 0) then
 		DelayedThread1 = task.delay(FIntFreeTrialUpsellAutoDismissAfterSecsModule, function()
-			-- upvalues: DelayedThread1 (upval), Signal (upval), p1 (copy), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval)
+			-- upvalues: DelayedThread1 (upval), Signal (upval), p1 (copy), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval), isChipShowing (upval)
 			DelayedThread1 = nil
 			
 			if Signal(false) == p1 then
-				local Handle = Signal(false)
-				local IsHandleMatch = nil
-				
-				if Handle == nil then
-					IsHandleMatch = false
-				else
-					local v4 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-					IsHandleMatch = v4 ~= nil and (v4.payload.slot == "FreeTrialTopBarChip" and v4.handle == Handle)
-				end
-				if IsHandleMatch then
+				local Enabled: boolean = isChipShowing(false)
+				if Enabled then
 					report({ type = "dismissed", reason = "timeout" })
 				end
 			end
 		end)
-		
-		return
 	end
 end
 
 local function submitNotification(p1, p2)
-	-- upvalues: GetInExperienceShopStoreModule (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), Active2 (copy), GamePassId1 (ref), GamePassId (ref), FIntFreeTrialUpsellAutoDismissAfterSecsModule (copy), FFlagTrialNotificationTopBarChipOnStudioModule (copy), MarketplaceUnifiedItemType (copy), Signal2 (copy)
+	-- upvalues: GetInExperienceShopStoreModule (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), Active2 (copy), GamePassId1 (ref), GamePassId (ref), FIntFreeTrialUpsellAutoDismissAfterSecsModule (copy), FFlagTrialNotificationTopBarChipOnStudioModule (copy), MarketplaceUnifiedItemType (copy), Signal2 (copy), buyAutoDismissAfterMs (copy)
 	if not GetInExperienceShopStoreModule(false).getNotificationFreeTrialTopBarChip(false) then
 		NotificationsOrchestratorModule.report(FreeTrialTopBarChip, if p1 == "upsell" then "free-trial-top-bar-upsell-chip" else "free-trial-top-bar-chip", { type = "suppressed" })
 		
@@ -209,7 +168,7 @@ local function submitNotification(p1, p2)
 		GamePassId1 = p2.gamePassId
 	end
 	GamePassId = if p1 == "upsell" then p2.gamePassId else nil
-	local ScaledFIntFreeTrialUpsellAutoDismissAfterSecsModule = if p1 == "upsell" then if FIntFreeTrialUpsellAutoDismissAfterSecsModule <= 0 then nil else FIntFreeTrialUpsellAutoDismissAfterSecsModule * 1000 else nil
+	local BuyAutoDismissAfterMsResult = if p1 == "upsell" then buyAutoDismissAfterMs() else nil
 	local SubmitResult = NotificationsOrchestratorModule.submit({
 		priority = 0,
 		slotId = FreeTrialTopBarChip,
@@ -217,9 +176,7 @@ local function submitNotification(p1, p2)
 		lifecycleKey = if p1 == "upsell" then "free-trial-top-bar-upsell-chip" else "free-trial-top-bar-chip",
 		lifecyclePolicy = {
 			frequency = {},
-			visibility = if ScaledFIntFreeTrialUpsellAutoDismissAfterSecsModule == nil then nil else {
-				autoDismissAfterMs = ScaledFIntFreeTrialUpsellAutoDismissAfterSecsModule
-			}
+			visibility = if BuyAutoDismissAfterMsResult == nil then nil else { autoDismissAfterMs = BuyAutoDismissAfterMsResult }
 		},
 		source = if p1 == "upsell" then "GamePassFreeTrialUpsellTopBarChip" else "GamePassFreeTrialActiveTopBarChip",
 		itemId = p2.gamePassId,
@@ -234,33 +191,20 @@ local function submitNotification(p1, p2)
 	return SubmitResult
 end
 
-local _ = function(p1)
-	-- upvalues: submitNotification (copy), DelayedThread1 (ref), FIntFreeTrialUpsellAutoDismissAfterSecsModule (copy), Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), report (copy)
+local function submitUpsell(p1) --[[ Line: 266 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: submitNotification (copy), DelayedThread1 (ref), FIntFreeTrialUpsellAutoDismissAfterSecsModule (copy), Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), report (copy), cancelBuyDismissTimer (copy)
 	local Upsell = submitNotification("upsell", p1)
 	
 	if Upsell ~= nil then
-		local DelayedThread = DelayedThread1
-		
-		if DelayedThread ~= nil then
-			task.cancel(DelayedThread)
-			DelayedThread1 = nil
-		end
+		cancelBuyDismissTimer()
 		if FIntFreeTrialUpsellAutoDismissAfterSecsModule <= 0 then return end
 		DelayedThread1 = task.delay(FIntFreeTrialUpsellAutoDismissAfterSecsModule, function()
 			-- upvalues: DelayedThread1 (upval), Signal (upval), Upsell (copy), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval)
 			DelayedThread1 = nil
 			
 			if Signal(false) == Upsell then
-				local Handle = Signal(false)
-				local IsHandleMatch = nil
-				
-				if Handle == nil then
-					IsHandleMatch = false
-				else
-					local v4 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-					IsHandleMatch = v4 ~= nil and (v4.payload.slot == "FreeTrialTopBarChip" and v4.handle == Handle)
-				end
-				if IsHandleMatch then
+				local Enabled: boolean = isChipShowing(false)
+				if Enabled then
 					report({ type = "dismissed", reason = "timeout" })
 				end
 			end
@@ -268,44 +212,23 @@ local _ = function(p1)
 	end
 end
 
-local _ = function(p1, p2)
-	-- upvalues: DelayedThread (ref), Count (ref), FIntFreeTrialUpsellTimerSecsModule (copy), Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), FFlagFreeTrialChipBuyAnimationModule (copy), Signal2_2 (ref), chipImage (copy), Signal2_1 (ref), report (copy), GetInExperienceShopStoreModule (copy), Count1 (ref), submitNotification (copy), DelayedThread1 (ref), FIntFreeTrialUpsellAutoDismissAfterSecsModule (copy)
-	local DelayedThread2 = DelayedThread
-	
-	if DelayedThread2 ~= nil then
-		task.cancel(DelayedThread2)
-		DelayedThread = nil
-	end
+local function scheduleUpsellTimer(p1, p2)
+	-- upvalues: DelayedThread (ref), Count (ref), FIntFreeTrialUpsellTimerSecsModule (copy), Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), FFlagFreeTrialChipBuyAnimationModule (copy), Signal2_2 (ref), chipImage (copy), Signal2_1 (ref), report (copy), GetInExperienceShopStoreModule (copy), Count1 (ref), submitNotification (copy), DelayedThread1 (ref), FIntFreeTrialUpsellAutoDismissAfterSecsModule (copy), cancelUpsellTimer (copy), isChipShowing (copy), cancelBuyDismissTimer (copy), submitUpsell (copy)
+	cancelUpsellTimer()
 	Count += 1
 	local Count2: number = Count
 	DelayedThread = task.delay(FIntFreeTrialUpsellTimerSecsModule, function()
-		-- upvalues: DelayedThread (upval), Count2 (copy), Count (upval), Signal (upval), p1 (copy), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_2 (upval), chipImage (upval), Signal2_1 (upval), report (upval), GetInExperienceShopStoreModule (upval), Count1 (upval), p2 (copy), submitNotification (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval)
+		-- upvalues: DelayedThread (upval), Count2 (copy), Count (upval), Signal (upval), p1 (copy), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_2 (upval), chipImage (upval), Signal2_1 (upval), report (upval), GetInExperienceShopStoreModule (upval), Count1 (upval), p2 (copy), submitNotification (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval), isChipShowing (upval), cancelBuyDismissTimer (upval), submitUpsell (upval)
 		DelayedThread = nil
 		
 		if Count2 ~= Count then return end
 		if Signal(false) ~= p1 then
-			local Handle = Signal(false)
-			local IsHandleMatch = nil
-			
-			if Handle == nil then
-				IsHandleMatch = false
-			else
-				local v4 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-				IsHandleMatch = v4 ~= nil and (v4.payload.slot == "FreeTrialTopBarChip" and v4.handle == Handle)
-			end
-			if IsHandleMatch then return end
+			local Enabled: boolean = isChipShowing(false)
+			if Enabled then return end
 		end
 		if Signal(false) == p1 then
-			local Handle = Signal(false)
-			local IsHandleMatch = nil
-			
-			if Handle == nil then
-				IsHandleMatch = false
-			else
-				local v5 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-				IsHandleMatch = v5 ~= nil and (v5.payload.slot == "FreeTrialTopBarChip" and v5.handle == Handle)
-			end
-			if IsHandleMatch then
+			local Enabled1: boolean = isChipShowing(false)
+			if Enabled1 then
 				if FFlagFreeTrialChipBuyAnimationModule then
 					Signal2_2(chipImage(false))
 					Signal2_1(true)
@@ -313,90 +236,29 @@ local _ = function(p1, p2)
 				report({ type = "dismissed", reason = "timeout" })
 			end
 		end
-		local v6 = GetInExperienceShopStoreModule(false)
+		local v4 = GetInExperienceShopStoreModule(false)
 		
 		local function submitBuyUnlessReplaced(Result)
-			-- upvalues: Count2 (upval), Count (upval), Count1 (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_1 (upval), p2 (upval), submitNotification (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval), Signal (upval), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval)
+			-- upvalues: Count2 (upval), Count (upval), Count1 (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_1 (upval), p2 (upval), submitNotification (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval), Signal (upval), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval), cancelBuyDismissTimer (upval), submitUpsell (upval)
 			if Count2 ~= Count then return end
 			Count1 = nil
 			
 			if not Result then
-				local Upsell = submitNotification("upsell", p2)
-				
-				if Upsell ~= nil then
-					local DelayedThread = DelayedThread1
-					
-					if DelayedThread ~= nil then
-						task.cancel(DelayedThread)
-						DelayedThread1 = nil
-					end
-					if FIntFreeTrialUpsellAutoDismissAfterSecsModule > 0 then
-						DelayedThread1 = task.delay(FIntFreeTrialUpsellAutoDismissAfterSecsModule, function()
-							-- upvalues: DelayedThread1 (upval), Signal (upval), Upsell (copy), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval)
-							DelayedThread1 = nil
-							
-							if Signal(false) == Upsell then
-								local Handle = Signal(false)
-								local IsHandleMatch = nil
-								
-								if Handle == nil then
-									IsHandleMatch = false
-								else
-									local v7 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-									IsHandleMatch = v7 ~= nil and (v7.payload.slot == "FreeTrialTopBarChip" and v7.handle == Handle)
-								end
-								if IsHandleMatch then
-									report({ type = "dismissed", reason = "timeout" })
-								end
-							end
-						end)
-					end
-				end
+				submitUpsell(p2)
 				if FFlagFreeTrialChipBuyAnimationModule then
 					Signal2_1(false)
 				end
-				return
 			elseif FFlagFreeTrialChipBuyAnimationModule then
 				Signal2_1(false)
 			end
 		end
 		
 		Count1 = Count2
-		v6.currentlyOwnsGamePass(p2.gamePassId):andThen(submitBuyUnlessReplaced):catch(function()
-			-- upvalues: Count2 (upval), Count (upval), Count1 (upval), p2 (upval), submitNotification (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval), Signal (upval), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_1 (upval)
+		v4.currentlyOwnsGamePass(p2.gamePassId):andThen(submitBuyUnlessReplaced):catch(function()
+			-- upvalues: Count2 (upval), Count (upval), Count1 (upval), p2 (upval), submitNotification (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval), Signal (upval), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_1 (upval), cancelBuyDismissTimer (upval), submitUpsell (upval)
 			if Count2 ~= Count then return end
 			Count1 = nil
-			local Upsell = submitNotification("upsell", p2)
-			
-			if Upsell ~= nil then
-				local DelayedThread = DelayedThread1
-				
-				if DelayedThread ~= nil then
-					task.cancel(DelayedThread)
-					DelayedThread1 = nil
-				end
-				if FIntFreeTrialUpsellAutoDismissAfterSecsModule > 0 then
-					DelayedThread1 = task.delay(FIntFreeTrialUpsellAutoDismissAfterSecsModule, function()
-						-- upvalues: DelayedThread1 (upval), Signal (upval), Upsell (copy), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval)
-						DelayedThread1 = nil
-						
-						if Signal(false) == Upsell then
-							local Handle = Signal(false)
-							local IsHandleMatch = nil
-							
-							if Handle == nil then
-								IsHandleMatch = false
-							else
-								local v7 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-								IsHandleMatch = v7 ~= nil and (v7.payload.slot == "FreeTrialTopBarChip" and v7.handle == Handle)
-							end
-							if IsHandleMatch then
-								report({ type = "dismissed", reason = "timeout" })
-							end
-						end
-					end)
-				end
-			end
+			submitUpsell(p2)
 			if FFlagFreeTrialChipBuyAnimationModule then
 				Signal2_1(false)
 			end
@@ -405,70 +267,41 @@ local _ = function(p1, p2)
 end
 
 local function start()
-	-- upvalues: Flag (ref), GetInExperienceShopStoreModule (copy), SignalsModule (copy), Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), submitNotification (copy), FIntFreeTrialUpsellTimerSecsModule (copy), DelayedThread (ref), Count (ref), FFlagFreeTrialChipBuyAnimationModule (copy), Signal2_2 (ref), chipImage (copy), Signal2_1 (ref), report (copy), Count1 (ref), DelayedThread1 (ref), FIntFreeTrialUpsellAutoDismissAfterSecsModule (copy), dismissActiveForPurchasedGamePass (copy), v1 (ref)
+	-- upvalues: Flag (ref), GetInExperienceShopStoreModule (copy), SignalsModule (copy), Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), submitNotification (copy), FIntFreeTrialUpsellTimerSecsModule (copy), DelayedThread (ref), Count (ref), FFlagFreeTrialChipBuyAnimationModule (copy), Signal2_2 (ref), chipImage (copy), Signal2_1 (ref), report (copy), Count1 (ref), DelayedThread1 (ref), FIntFreeTrialUpsellAutoDismissAfterSecsModule (copy), dismissActiveForPurchasedGamePass (copy), v1 (ref), cancelUpsellTimer (copy), isChipShowing (copy)
 	if not Flag then
 		Flag = true
 		local TrialRedeemThumbnail = nil
 		local InExperienceShopStoreModule = GetInExperienceShopStoreModule(false)
 		local Effect = SignalsModule.createEffect(function(p1)
-			-- upvalues: InExperienceShopStoreModule (copy), TrialRedeemThumbnail (ref), Signal (upval), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), submitNotification (upval), FIntFreeTrialUpsellTimerSecsModule (upval), DelayedThread (upval), Count (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_2 (upval), chipImage (upval), Signal2_1 (upval), report (upval), GetInExperienceShopStoreModule (upval), Count1 (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval)
+			-- upvalues: InExperienceShopStoreModule (copy), TrialRedeemThumbnail (ref), Signal (upval), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), submitNotification (upval), FIntFreeTrialUpsellTimerSecsModule (upval), DelayedThread (upval), Count (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_2 (upval), chipImage (upval), Signal2_1 (upval), report (upval), GetInExperienceShopStoreModule (upval), Count1 (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval), cancelUpsellTimer (upval), isChipShowing (upval)
 			local TrialRedeemThumbnail1 = InExperienceShopStoreModule.getTrialRedeemThumbnail(p1)
 			
 			if TrialRedeemThumbnail1 == nil or TrialRedeemThumbnail1 == TrialRedeemThumbnail then return end
 			TrialRedeemThumbnail = TrialRedeemThumbnail1
-			local SignalResult = Signal(false)
-			local IsHandleMatch = nil
-			
-			if SignalResult == nil then
-				IsHandleMatch = false
-			else
-				local v4 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-				IsHandleMatch = v4 ~= nil and (v4.payload.slot == "FreeTrialTopBarChip" and v4.handle == SignalResult)
-			end
-			if IsHandleMatch then return end
-			local config = {
+			local IsChipShowing: boolean = isChipShowing(false)
+			if IsChipShowing then return end
+			local Data = {
 				image = TrialRedeemThumbnail1.image,
 				gamePassId = TrialRedeemThumbnail1.gamePassId
 			}
-			local Active = submitNotification("active", config)
+			local Active = submitNotification("active", Data)
 			
 			if Active ~= nil and FIntFreeTrialUpsellTimerSecsModule > 0 then
-				local DelayedThread2 = DelayedThread
-				
-				if DelayedThread2 ~= nil then
-					task.cancel(DelayedThread2)
-					DelayedThread = nil
-				end
+				cancelUpsellTimer()
 				Count += 1
 				local Count2: number = Count
 				DelayedThread = task.delay(FIntFreeTrialUpsellTimerSecsModule, function()
-					-- upvalues: DelayedThread (upval), Count2 (copy), Count (upval), Signal (upval), Active (copy), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_2 (upval), chipImage (upval), Signal2_1 (upval), report (upval), GetInExperienceShopStoreModule (upval), Count1 (upval), config (copy), submitNotification (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval)
+					-- upvalues: DelayedThread (upval), Count2 (copy), Count (upval), Signal (upval), Active (copy), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_2 (upval), chipImage (upval), Signal2_1 (upval), report (upval), GetInExperienceShopStoreModule (upval), Count1 (upval), Data (copy), submitNotification (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval)
 					DelayedThread = nil
 					
 					if Count2 ~= Count then return end
 					if Signal(false) ~= Active then
-						local Handle = Signal(false)
-						local IsHandleMatch = nil
-						
-						if Handle == nil then
-							IsHandleMatch = false
-						else
-							local v5 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-							IsHandleMatch = v5 ~= nil and (v5.payload.slot == "FreeTrialTopBarChip" and v5.handle == Handle)
-						end
-						if IsHandleMatch then return end
+						local Enabled: boolean = isChipShowing(false)
+						if Enabled then return end
 					end
 					if Signal(false) == Active then
-						local Handle = Signal(false)
-						local IsHandleMatch = nil
-						
-						if Handle == nil then
-							IsHandleMatch = false
-						else
-							local v6 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-							IsHandleMatch = v6 ~= nil and (v6.payload.slot == "FreeTrialTopBarChip" and v6.handle == Handle)
-						end
-						if IsHandleMatch then
+						local Enabled1: boolean = isChipShowing(false)
+						if Enabled1 then
 							if FFlagFreeTrialChipBuyAnimationModule then
 								Signal2_2(chipImage(false))
 								Signal2_1(true)
@@ -476,90 +309,29 @@ local function start()
 							report({ type = "dismissed", reason = "timeout" })
 						end
 					end
-					local v7 = GetInExperienceShopStoreModule(false)
+					local v4 = GetInExperienceShopStoreModule(false)
 					
 					local function submitBuyUnlessReplaced(Result)
-						-- upvalues: Count2 (upval), Count (upval), Count1 (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_1 (upval), config (upval), submitNotification (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval), Signal (upval), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval)
+						-- upvalues: Count2 (upval), Count (upval), Count1 (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_1 (upval), Data (upval), submitNotification (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval), Signal (upval), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval), cancelBuyDismissTimer (upval), submitUpsell (upval)
 						if Count2 ~= Count then return end
 						Count1 = nil
 						
 						if not Result then
-							local Upsell = submitNotification("upsell", config)
-							
-							if Upsell ~= nil then
-								local DelayedThread = DelayedThread1
-								
-								if DelayedThread ~= nil then
-									task.cancel(DelayedThread)
-									DelayedThread1 = nil
-								end
-								if FIntFreeTrialUpsellAutoDismissAfterSecsModule > 0 then
-									DelayedThread1 = task.delay(FIntFreeTrialUpsellAutoDismissAfterSecsModule, function()
-										-- upvalues: DelayedThread1 (upval), Signal (upval), Upsell (copy), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval)
-										DelayedThread1 = nil
-										
-										if Signal(false) == Upsell then
-											local Handle = Signal(false)
-											local IsHandleMatch = nil
-											
-											if Handle == nil then
-												IsHandleMatch = false
-											else
-												local v8 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-												IsHandleMatch = v8 ~= nil and (v8.payload.slot == "FreeTrialTopBarChip" and v8.handle == Handle)
-											end
-											if IsHandleMatch then
-												report({ type = "dismissed", reason = "timeout" })
-											end
-										end
-									end)
-								end
-							end
+							submitUpsell(Data)
 							if FFlagFreeTrialChipBuyAnimationModule then
 								Signal2_1(false)
 							end
-							return
 						elseif FFlagFreeTrialChipBuyAnimationModule then
 							Signal2_1(false)
 						end
 					end
 					
 					Count1 = Count2
-					v7.currentlyOwnsGamePass(config.gamePassId):andThen(submitBuyUnlessReplaced):catch(function()
-						-- upvalues: Count2 (upval), Count (upval), Count1 (upval), config (upval), submitNotification (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval), Signal (upval), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_1 (upval)
+					v4.currentlyOwnsGamePass(Data.gamePassId):andThen(submitBuyUnlessReplaced):catch(function()
+						-- upvalues: Count2 (upval), Count (upval), Count1 (upval), Data (upval), submitNotification (upval), DelayedThread1 (upval), FIntFreeTrialUpsellAutoDismissAfterSecsModule (upval), Signal (upval), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval), FFlagFreeTrialChipBuyAnimationModule (upval), Signal2_1 (upval), cancelBuyDismissTimer (upval), submitUpsell (upval)
 						if Count2 ~= Count then return end
 						Count1 = nil
-						local Upsell = submitNotification("upsell", config)
-						
-						if Upsell ~= nil then
-							local DelayedThread = DelayedThread1
-							
-							if DelayedThread ~= nil then
-								task.cancel(DelayedThread)
-								DelayedThread1 = nil
-							end
-							if FIntFreeTrialUpsellAutoDismissAfterSecsModule > 0 then
-								DelayedThread1 = task.delay(FIntFreeTrialUpsellAutoDismissAfterSecsModule, function()
-									-- upvalues: DelayedThread1 (upval), Signal (upval), Upsell (copy), NotificationsOrchestratorModule (upval), FreeTrialTopBarChip (upval), report (upval)
-									DelayedThread1 = nil
-									
-									if Signal(false) == Upsell then
-										local Handle = Signal(false)
-										local IsHandleMatch = nil
-										
-										if Handle == nil then
-											IsHandleMatch = false
-										else
-											local v8 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(false)
-											IsHandleMatch = v8 ~= nil and (v8.payload.slot == "FreeTrialTopBarChip" and v8.handle == Handle)
-										end
-										if IsHandleMatch then
-											report({ type = "dismissed", reason = "timeout" })
-										end
-									end
-								end)
-							end
-						end
+						submitUpsell(Data)
 						if FFlagFreeTrialChipBuyAnimationModule then
 							Signal2_1(false)
 						end
@@ -573,8 +345,6 @@ local function start()
 			
 			if PurchasedOwnedGamePass ~= nil then
 				dismissActiveForPurchasedGamePass(PurchasedOwnedGamePass.gamePassId, true)
-				
-				return
 			end
 		end)
 		
@@ -583,25 +353,19 @@ local function start()
 			Effect()
 			Effect1()
 		end
-		
-		return
 	end
 end
 
 return (setmetatable({
 	isShowing = isChipShowing,
 	isPresented = function(p1)
-		-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), Signal1 (ref)
-		local SignalResult = Signal(p1)
-		local IsHandleMatch = nil
-		
-		if SignalResult == nil then
-			IsHandleMatch = false
+		-- upvalues: Signal (copy), NotificationsOrchestratorModule (copy), FreeTrialTopBarChip (copy), Signal1 (ref), isChipShowing (copy)
+		local IsChipShowing: boolean = isChipShowing(p1)
+		if IsChipShowing then
+			return true
 		else
-			local v4 = NotificationsOrchestratorModule.getActiveForSlot(FreeTrialTopBarChip)(p1)
-			IsHandleMatch = v4 ~= nil and (v4.payload.slot == "FreeTrialTopBarChip" and v4.handle == SignalResult)
+			return Signal1(p1 or false)
 		end
-		return if IsHandleMatch then true else Signal1(p1 or false)
 	end,
 	handle = Signal,
 	image = chipImage,
@@ -625,8 +389,6 @@ return (setmetatable({
 		
 		if GamePassId1 ~= nil and GamePassId1 ~= "" then
 			require(InExperienceShop.initiateShopItemPurchase)(GamePassId1, "GamePass", nil, nil, if FFlagEnableNotificationsBuyModalSurfaceModule then require(Parent.PurchasePromptLite).Enums.ProductPurchaseSurface.TopBarChip else nil)
-			
-			return
 		end
 	end,
 	dismissActiveForPurchasedGamePass = dismissActiveForPurchasedGamePass,

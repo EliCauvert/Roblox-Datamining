@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+return {
 	Filter = function(p1, Callback)
 		local List = {}
 		
@@ -12,20 +15,20 @@
 		return List
 	end,
 	Map = function(p2, Callback)
-		local t = {}
+		local T = {}
 		
 		for i = 1, #p2 do
-			t[i] = Callback(p2[i], i)
+			T[i] = Callback(p2[i], i)
 		end
-		return t
+		return T
 	end,
 	MapReverse = function(p3, Callback)
-		local t = {}
+		local T = {}
 		
 		for i = #p3, 1, -1 do
-			t[i] = Callback(p3[i], i)
+			T[i] = Callback(p3[i], i)
 		end
-		return t
+		return T
 	end,
 	FilterMap = function(p4, Callback)
 		local List = {}
@@ -50,28 +53,28 @@
 	FoldDictionary = function(List, p7, Callback)
 		local v3 = p7
 		
-		for i, value in pairs(List) do
-			v3 = Callback(v3, i, value)
+		for i, Value in pairs(List) do
+			v3 = Callback(v3, i, Value)
 		end
 		return v3
 	end,
 	Take = function(p8, p9, p10)
-		local P10 = p10 or 1
-		local NewP = p9 + (P10 - 1)
+		local p11 = p10 or 1
+		local NewP = p9 + (p11 - 1)
 		
 		if #p8 < NewP then
 			NewP = #p8
 		end
-		local t = {}
+		local T = {}
 		
-		for i = P10, NewP do
-			t[i - (P10 - 1)] = p8[i]
+		for i = p11, NewP do
+			T[i - (p11 - 1)] = p8[i]
 		end
-		return t
+		return T
 	end,
-	Find = function(List, p11)
-		for i, value in ipairs(List) do
-			if value == p11 then
+	Find = function(List, p12)
+		for i, Value in ipairs(List) do
+			if Value == p12 then
 				return i
 			end
 		end

@@ -1,4 +1,7 @@
-﻿local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
 local Parent = GameJoinCard.Parent
 local HttpService = game:GetService("HttpService")
 local ReactModule = require(Parent.React)
@@ -41,8 +44,6 @@ return function(p1)
 		if VideoPlaybackCoordinator1.playingVideoKey ~= Text then
 			VideoPlaybackCoordinator1:reset(VideoEndReason.OverlayTakeover)
 			VideoPlaybackCoordinator1:requestPlayback(Text, false, 0)
-			
-			return
 		end
 	end, { VideoPlaybackCoordinator1, Text })
 	local UseResult1 = ReactModule.useCallback(function()
@@ -66,8 +67,6 @@ return function(p1)
 							UseResult()
 						end
 					end)
-					
-					return
 				end
 			end)
 			

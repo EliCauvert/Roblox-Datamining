@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -18,17 +21,17 @@ return function(p1)
 		return PrivatePlaytestersStore.getAndFetchInvitedPlayers(p1.universeId)
 	end, { PrivatePlaytestersStore, p1.universeId }).players)
 	local CountUseSignalStateResult = #UseSignalStateResult
-	local MAXINVITES = PrivatePlaytestersStore.MAX_INVITES
+	local MaxInvites = PrivatePlaytestersStore.MAX_INVITES
 	local UseLocalizationResult = UseLocalizationFunction({
 		count = {
 			LocalizationStringsModule.PRIVATE_INVITES_COUNT,
 			COUNT = CountUseSignalStateResult,
-			MAX_INVITES = MAXINVITES
+			MAX_INVITES = MaxInvites
 		},
 		inviteButton = LocalizationStringsModule.PRIVATE_INVITES_INVITE_BUTTON,
 		subtitle = {
 			LocalizationStringsModule.PRIVATE_INVITES_SUBTITLE,
-			MAX_INVITES = MAXINVITES
+			MAX_INVITES = MaxInvites
 		},
 		title = LocalizationStringsModule.PRIVATE_INVITES_TITLE
 	})
@@ -43,8 +46,6 @@ return function(p1)
 		if not UseRefResult.current then
 			UseRefResult.current = true
 			SendBuildExperienceEventModule("PLAYTEST_MANAGEMENT_IMPRESSION", { universeId = UniverseId })
-			
-			return
 		end
 	end, { UniverseId })
 	
@@ -83,7 +84,7 @@ return function(p1)
 				end)
 			end)
 		end, { PrivatePlaytestersStore, UniverseId }),
-		isInviteDisabled = MAXINVITES <= CountUseSignalStateResult,
+		isInviteDisabled = MaxInvites <= CountUseSignalStateResult,
 		onOpenInvitePicker = ReactModule.useCallback(function()
 			-- upvalues: SendBuildExperienceEventModule (upval), UniverseId (copy), p1 (copy)
 			SendBuildExperienceEventModule("ADD_TO_PLAYTEST_CLICK", { universeId = UniverseId }, { source = "management_page" })

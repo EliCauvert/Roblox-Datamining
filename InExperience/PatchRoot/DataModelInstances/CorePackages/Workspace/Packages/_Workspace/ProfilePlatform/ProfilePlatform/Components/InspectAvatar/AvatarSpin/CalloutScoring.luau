@@ -1,6 +1,9 @@
-﻿local _ = require(script.Parent.ItemAnchors)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local _ = require(script.Parent.ItemAnchors)
 local ItemVisibilityModule = require(script.Parent.ItemVisibility)
-local config = { purchasable = 3, resale = 3, owned = 2, unavailable = 1 }
+local Config = { purchasable = 3, resale = 3, owned = 2, unavailable = 1 }
 
 return {
 	APPEAR_WEIGHT = 0.45,
@@ -11,12 +14,12 @@ return {
 		local Count = 0
 		
 		for i = 0, 71 do
-			local Angle = i / 72 * 2 * 3.141592653589793
+			local Angle = i / 72 * 2 * math.pi
 			local _Vector3 = Vector3.new(math.sin(Angle), 0, -math.cos(Angle))
 			local Largest = 0
 			
-			for _, value in List do
-				Largest = math.max(Largest, ItemVisibilityModule.facingWeight(value, CFrame.identity, _Vector3, vector.create(0, 0, 0)))
+			for _, Value in List do
+				Largest = math.max(Largest, ItemVisibilityModule.facingWeight(Value, CFrame.identity, _Vector3, Vector3.new(0, 0, 0)))
 			end
 			if Largest >= 0.6 then
 				Count += 1
@@ -26,30 +29,30 @@ return {
 	end,
 	priceRanks = function(List)
 		local List1 = {}
-		local t = {}
+		local T = {}
 		
-		for _, value in List do
-			if not t[value] then
-				t[value] = true
-				table.insert(List1, value)
+		for _, Value in List do
+			if not T[Value] then
+				T[Value] = true
+				table.insert(List1, Value)
 			end
 		end
 		table.sort(List1)
-		local t1 = {}
+		local T1 = {}
 		
-		for i, value1 in List1 do
-			t1[value1] = i - 1
+		for i, Value in List1 do
+			T1[Value] = i - 1
 		end
-		local t2 = {}
+		local T11 = {}
 		
-		for i1, value2 in List do
-			t2[i1] = t1[value2]
+		for i1, Value1 in List do
+			T11[i1] = T1[Value1]
 		end
-		return t2
+		return T11
 	end,
-	score = function(p1, p2, p3: number, p4: number): number
-		-- upvalues: config (copy)
-		return config[p2] * 10000 + p4 * 2 + p1 * ((1 - p3) * 0.8 + 1)
+	score = function(Scale, p1, p2: number, Scale1: number): number
+		-- upvalues: Config (copy)
+		return Config[p1] * 10000 + Scale1 * 2 + Scale * ((1 - p2) * 0.8 + 1)
 	end,
 	isLastResort = function(p1): boolean
 		return p1 == "unavailable"

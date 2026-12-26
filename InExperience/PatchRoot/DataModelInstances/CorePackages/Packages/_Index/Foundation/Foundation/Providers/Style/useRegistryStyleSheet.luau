@@ -1,7 +1,11 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
+local Parent = Foundation.Parent
 local _ = require(Foundation.Enums.ColorMode)
 local _ = require(Foundation.Enums.Device)
-local ReactModule = require(Foundation.Parent.React)
+local ReactModule = require(Parent.React)
 local _ = require(Foundation.Enums.ThemeName)
 local _ = require(Foundation.Providers.Style.Tokens)
 local StyleSheetRegistryModule = require(Foundation.StyleSheet.StyleSheetRegistry)
@@ -23,8 +27,8 @@ return function(p1, p2, p3, p4, p5)
 	UseRefResult1.current = UseMemoResult
 	local UseResult = ReactModule.useCallback(function(List)
 		-- upvalues: UseRefResult (copy), StyleSheetRegistryModule (upval), UseRefResult1 (copy)
-		for _, value in List do
-			UseRefResult.current[value] = true
+		for _, Value in List do
+			UseRefResult.current[Value] = true
 		end
 		StyleSheetRegistryModule.addStyleTags(UseRefResult1.current, List)
 	end, {})

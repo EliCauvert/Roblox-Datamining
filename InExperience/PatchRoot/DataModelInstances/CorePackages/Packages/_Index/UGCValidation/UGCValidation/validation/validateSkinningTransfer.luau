@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent
 local AnalyticsModule = require(Parent.Analytics)
 local ConstantsInterfaceModule = require(Parent.ConstantsInterface)
@@ -63,8 +66,8 @@ return function(Object, p1)
 			string.format("No Skinning Transfer joints found in '%s'. Accessories of type %s are required to use Skinning Transfer with RBX_Leader and RBX_Follower joints.", Object:GetFullName(), AssetTypeEnum.Name)
 		}
 	end
-	for i1, value in PcallDeferredModuleResult2 do
-		if not value then
+	for i1, Value in PcallDeferredModuleResult2 do
+		if not Value then
 			AnalyticsModule.reportFailure(AnalyticsModule.ErrorType.validateSkinningTransfer_Weights, nil, p1)
 			
 			return false, {

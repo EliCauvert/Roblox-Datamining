@@ -1,16 +1,21 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
+local LocalizationModule = require(Moments.Parent.Localization)
 local UseIsPersonalizedFeedModule = require(Moments.Hooks.useIsPersonalizedFeed)
-local UseLocalizationFunction = require(Moments.Parent.Localization).Hooks.useLocalization
-local config = {
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local Config = {
 	recommended = "Feature.Moments.Label.FeedRecommended",
 	trending = "Feature.Moments.Label.FeedTrending"
 }
-local config1 = { recommended = "Recommended", trending = "Trending" }
+local Config1 = { recommended = "Recommended", trending = "Trending" }
 
 return function()
-	-- upvalues: UseLocalizationFunction (copy), config (copy), UseIsPersonalizedFeedModule (copy), config1 (copy)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), UseIsPersonalizedFeedModule (copy), Config1 (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local Recommended: string = if UseIsPersonalizedFeedModule() then "recommended" else "trending"
-	local UseLocalizationResultEntry = UseLocalizationFunction(config)[Recommended]
+	local UseLocalizationResultEntry = UseLocalizationResult[Recommended]
 	
-	return if UseLocalizationResultEntry == nil or UseLocalizationResultEntry == "" then config1[Recommended] else UseLocalizationResultEntry
+	return if UseLocalizationResultEntry == nil or UseLocalizationResultEntry == "" then Config1[Recommended] else UseLocalizationResultEntry
 end

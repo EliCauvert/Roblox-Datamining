@@ -1,18 +1,21 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local _ = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local _ = require(script.Parent.CommentRowView)
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local config = {
+local Config = {
 	report = "Feature.Moments.Action.Report",
 	block = "Feature.Moments.Action.Block",
 	delete = "Feature.Moments.Action.Delete"
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local Report = UseLocalizationResult.report
 	local Block = UseLocalizationResult.block
 	local Delete = UseLocalizationResult.delete
@@ -32,6 +35,21 @@ return function(p1)
 	local HasOnBlockCommentAuthorFunction: boolean = not p1.isAuthoredByViewer and (AuthorUserId ~= nil and OnBlockCommentAuthorFunction ~= nil)
 	local HasOnDeleteCommentFunction: boolean = p1.isAuthoredByViewer and OnDeleteCommentFunction ~= nil
 	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy), CommentId (copy)
+		UseStateResult2(CommentId)
+	end, { CommentId })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy)
+		UseStateResult2(nil)
+	end, {})
+	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy), CommentId (copy)
+		UseStateResult2(function(CommentId1)
+			-- upvalues: CommentId (upval)
+			return if CommentId1 == CommentId then nil else CommentId
+		end)
+	end, { CommentId })
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy), OnReportCommentFunction (copy), AuthorUserId (copy), CommentId (copy)
 		UseStateResult2(nil)
 		
@@ -39,7 +57,7 @@ return function(p1)
 			OnReportCommentFunction(CommentId, AuthorUserId)
 		end
 	end, { OnReportCommentFunction, CommentId, AuthorUserId })
-	local UseResult1 = ReactModule.useCallback(function()
+	local UseResult4 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy), OnBlockCommentAuthorFunction (copy), AuthorUserId (copy), CommentId (copy)
 		UseStateResult2(nil)
 		
@@ -47,12 +65,12 @@ return function(p1)
 			OnBlockCommentAuthorFunction(CommentId, AuthorUserId)
 		end
 	end, { OnBlockCommentAuthorFunction, CommentId, AuthorUserId })
-	local UseResult2 = ReactModule.useCallback(function()
+	local UseResult5 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), CommentId (copy)
 		UseStateResult2(nil)
 		UseStateResult2_1(CommentId)
 	end, { CommentId })
-	local UseResult3 = ReactModule.useCallback(function()
+	local UseResult6 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_1 (copy), OnDeleteCommentFunction (copy), UseStateResult1 (copy)
 		UseStateResult2_1(nil)
 		
@@ -60,47 +78,35 @@ return function(p1)
 			OnDeleteCommentFunction(UseStateResult1)
 		end
 	end, { OnDeleteCommentFunction, UseStateResult1 })
-	local UseResult4 = ReactModule.useCallback(function()
+	local UseResult7 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_1 (copy)
 		UseStateResult2_1(nil)
 	end, {})
 	
 	return {
 		items = ReactModule.useMemo(function()
-			-- upvalues: HasOnReportCommentFunction (copy), Report (copy), UseResult (copy), HasOnBlockCommentAuthorFunction (copy), Block (copy), UseResult1 (copy), HasOnDeleteCommentFunction (copy), Delete (copy), UseResult2 (copy)
+			-- upvalues: HasOnReportCommentFunction (copy), Report (copy), UseResult3 (copy), HasOnBlockCommentAuthorFunction (copy), Block (copy), UseResult4 (copy), HasOnDeleteCommentFunction (copy), Delete (copy), UseResult5 (copy)
 			local List = {}
 			
 			if HasOnReportCommentFunction then
-				table.insert(List, { id = "report", text = Report, onActivated = UseResult })
+				table.insert(List, { id = "report", text = Report, onActivated = UseResult3 })
 			end
 			if HasOnBlockCommentAuthorFunction then
-				table.insert(List, { id = "block", text = Block, onActivated = UseResult1 })
+				table.insert(List, { id = "block", text = Block, onActivated = UseResult4 })
 			end
 			if HasOnDeleteCommentFunction then
-				table.insert(List, { id = "delete", text = Delete, onActivated = UseResult2 })
+				table.insert(List, { id = "delete", text = Delete, onActivated = UseResult5 })
 			end
 			return List
 		end, {
 			HasOnReportCommentFunction, HasOnBlockCommentAuthorFunction,
-			HasOnDeleteCommentFunction, UseResult, UseResult1, UseResult2, Report, Block,
+			HasOnDeleteCommentFunction, UseResult3, UseResult4, UseResult5, Report, Block,
 			Delete
 		}),
 		isOpen = UseStateResult == CommentId,
-		openMenu = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2 (copy), CommentId (copy)
-			UseStateResult2(CommentId)
-		end, { CommentId }),
-		closeMenu = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2 (copy)
-			UseStateResult2(nil)
-		end, {}),
-		toggleMenu = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2 (copy), CommentId (copy)
-			UseStateResult2(function(CommentId1)
-				-- upvalues: CommentId (upval)
-				return if CommentId1 == CommentId then nil else CommentId
-			end)
-		end, { CommentId }),
-		deleteConfirmation = if HasOnDeleteCommentFunction and UseStateResult1 == CommentId then { onConfirm = UseResult3, onCancel = UseResult4 } else nil
+		openMenu = UseResult,
+		closeMenu = UseResult1,
+		toggleMenu = UseResult2,
+		deleteConfirmation = if HasOnDeleteCommentFunction and UseStateResult1 == CommentId then { onConfirm = UseResult6, onCancel = UseResult7 } else nil
 	}
 end

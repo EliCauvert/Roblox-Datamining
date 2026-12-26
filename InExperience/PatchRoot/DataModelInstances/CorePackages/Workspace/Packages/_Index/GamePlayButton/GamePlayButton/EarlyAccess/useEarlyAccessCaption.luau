@@ -1,6 +1,10 @@
-﻿local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
+local Parent = GamePlayButton.Parent
 local UseCountdownTextModule = require(GamePlayButton.EarlyAccess.useCountdownText)
-local UseLocalizationFunction = require(GamePlayButton.Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 
 return function(p1)
 	-- upvalues: UseCountdownTextModule (copy), UseLocalizationFunction (copy)

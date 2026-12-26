@@ -1,8 +1,11 @@
-﻿local GetCallsModule = require(script.Parent.getCalls)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local GetCallsModule = require(script.Parent.getCalls)
 local CmpLiteralArgsModule = require(script.Parent.cmpLiteralArgs)
 local CmpPredicateArgsModule = require(script.Parent.cmpPredicateArgs)
 local FmtArgsModule = require(script.Parent.fmtArgs)
-local AnyCallMatchesModule = {
+local Module = {
 	args = function(p1, Callback)
 		-- upvalues: GetCallsModule (copy), FmtArgsModule (copy)
 		local CallsModule = GetCallsModule(p1)
@@ -31,24 +34,24 @@ local AnyCallMatchesModule = {
 	end
 }
 
-function AnyCallMatchesModule.literals(p2, ...)
-	-- upvalues: AnyCallMatchesModule (copy), CmpLiteralArgsModule (copy)
+function Module.literals(p2, ...)
+	-- upvalues: Module (copy), CmpLiteralArgsModule (copy)
 	local Packed = table.pack(...)
 	
-	return AnyCallMatchesModule.args(p2, function(p3)
+	return Module.args(p2, function(p3)
 		-- upvalues: CmpLiteralArgsModule (upval), Packed (copy)
 		return CmpLiteralArgsModule(Packed, p3)
 	end)
 end
 
-function AnyCallMatchesModule.predicates(p2, ...)
-	-- upvalues: AnyCallMatchesModule (copy), CmpPredicateArgsModule (copy)
+function Module.predicates(p2, ...)
+	-- upvalues: Module (copy), CmpPredicateArgsModule (copy)
 	local Packed = table.pack(...)
 	
-	return AnyCallMatchesModule.args(p2, function(p3)
+	return Module.args(p2, function(p3)
 		-- upvalues: CmpPredicateArgsModule (upval), Packed (copy)
 		return CmpPredicateArgsModule(Packed, p3)
 	end)
 end
 
-return AnyCallMatchesModule
+return Module

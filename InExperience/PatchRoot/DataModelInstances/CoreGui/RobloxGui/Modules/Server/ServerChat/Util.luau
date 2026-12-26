@@ -1,21 +1,24 @@
-﻿local StandardPriority = require(game:GetService("Chat"):WaitForChild("ClientChatModules"):WaitForChild("ChatConstants")).StandardPriority
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local StandardPriority = require(game:GetService("Chat"):WaitForChild("ClientChatModules"):WaitForChild("ChatConstants")).StandardPriority
 
 if StandardPriority == nil then
 	StandardPriority = 10
 end
-local Util = {}
-Util.__index = Util
 local Module = {}
 Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
-function Module.RebuildProcessCommandsPriorities(p1)
+function Module1.RebuildProcessCommandsPriorities(p1)
 	p1.RegisteredPriorites = {}
 	local Flag = nil
 	
-	for i, value in pairs(p1.FunctionMap) do
+	for i, Value in pairs(p1.FunctionMap) do
 		Flag = true
 		
-		for _, _ in pairs(value) do
+		for _, _ in pairs(Value) do
 			Flag = false
 			break
 		end
@@ -28,17 +31,18 @@ function Module.RebuildProcessCommandsPriorities(p1)
 	end)
 end
 
-function Module.HasFunction(p2, p3): boolean
+function Module1.HasFunction(p2, p3): boolean
 	return p2.RegisteredFunctions[p3] ~= nil
 end
 
-function Module.RemoveFunction(p2, p3)
+function Module1.RemoveFunction(p2, p3)
+	local RegisteredFunction = p2.RegisteredFunctions[p3]
 	p2.RegisteredFunctions[p3] = nil
-	p2.FunctionMap[p2.RegisteredFunctions[p3]][p3] = nil
+	p2.FunctionMap[RegisteredFunction][p3] = nil
 	p2:RebuildProcessCommandsPriorities()
 end
 
-function Module.AddFunction(p2, Text, p3, StandardPriority1)
+function Module1.AddFunction(p2, Text, p3, StandardPriority1)
 	-- upvalues: StandardPriority (ref)
 	if StandardPriority1 == nil then
 		StandardPriority1 = StandardPriority
@@ -55,42 +59,42 @@ function Module.AddFunction(p2, Text, p3, StandardPriority1)
 	p2:RebuildProcessCommandsPriorities()
 end
 
-function Module.GetIterator(p2)
-	local Count = 1
+function Module1.GetIterator(p2)
+	local Index = 1
 	local v1 = nil
 	local v2 = nil
 	
 	return function()
-		-- upvalues: Count (ref), p2 (copy), v1 (ref), v2 (ref)
+		-- upvalues: Index (ref), p2 (copy), v1 (ref), v2 (ref)
 		local RegisteredPriorite = nil
 		while true do
-			if #p2.RegisteredPriorites < Count then return end
-			RegisteredPriorite = p2.RegisteredPriorites[Count]
-			v1, v6 = next(p2.FunctionMap[RegisteredPriorite], v1)
+			if #p2.RegisteredPriorites < Index then return end
+			RegisteredPriorite = p2.RegisteredPriorites[Index]
+			v1, v7 = next(p2.FunctionMap[RegisteredPriorite], v1)
 			
 			if v1 ~= nil then
 				return v1, v2, RegisteredPriorite
 			end
-			Count += 1
+			Index += 1
 		end
 	end
 end
 
-local config = {
+local Methods = {
 	new = function()
-		-- upvalues: Module (copy)
-		local self = setmetatable({}, Module)
-		self.RegisteredFunctions = {}
-		self.RegisteredPriorites = {}
-		self.FunctionMap = {}
+		-- upvalues: Module1 (copy)
+		local Meta = setmetatable({}, Module1)
+		Meta.RegisteredFunctions = {}
+		Meta.RegisteredPriorites = {}
+		Meta.FunctionMap = {}
 		
-		return self
+		return Meta
 	end
 }
 
-function Util:NewSortedFunctionContainer()
-	-- upvalues: config (copy)
-	return config.new()
+function Module:NewSortedFunctionContainer()
+	-- upvalues: Methods (copy)
+	return Methods.new()
 end
 
-return Util
+return Module

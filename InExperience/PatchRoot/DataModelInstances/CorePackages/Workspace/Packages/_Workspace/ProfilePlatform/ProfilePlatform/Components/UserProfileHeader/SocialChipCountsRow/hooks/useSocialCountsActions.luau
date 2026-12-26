@@ -1,13 +1,18 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
+local NavigationRoduxModule = require(Parent.NavigationRodux)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local Url = require(Parent.Http).Url
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
-local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
+local NavigateDownFunction = NavigationRoduxModule.Thunks.NavigateDown
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
 local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseProfileFormFactorModule = require(ProfilePlatform.Hooks.useProfileFormFactor)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local FFlagEnableSocialTabsPage = require(Parent.SharedFlags).FFlagEnableSocialTabsPage
@@ -52,7 +57,7 @@ return function(ProfileId, p1, p2, MutualFriendIds, Title, p3)
 					IXPServiceWrapper:LogFlagLinkedUserLayerExposure(FStringSocialTabsPageIxpLayerModule)
 				end
 				if FFlagEnableSocialTabsPage and not p1 then
-					local config1 = {
+					local Data1 = {
 						name = AppPage.SocialTabsPage,
 						extraProps = {
 							source = "ProfilePage",
@@ -65,61 +70,51 @@ return function(ProfileId, p1, p2, MutualFriendIds, Title, p3)
 					}
 					
 					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(config1))
-						
-						return
+						NavigationCommands.down(NavigationCommands.fromLegacyPage(Data1))
 					else
-						UseDispatchResult(NavigateDownFunction(config1))
-						
-						return
+						UseDispatchResult(NavigateDownFunction(Data1))
 					end
 				else
-					local config = {
+					local Data = {
 						name = AppPage.MutualConnectionList,
 						extraProps = { mutualFriendIds = MutualFriendIds }
 					}
 					
 					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-						
-						return
+						NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 					else
-						UseDispatchResult(NavigateDownFunction(config))
+						UseDispatchResult(NavigateDownFunction(Data))
 					end
 				end
 			end,
 			followersCount = function()
 				-- upvalues: p2 (upval), EventNamesModule (upval), AppPage (upval), Url (upval), ProfileId (upval), TextKeysModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (upval), NavigateDownFunction (upval)
 				p2.fireAnalyticsEvent(EventNamesModule.FollowersButton)
-				local config = {
+				local Data = {
 					name = AppPage.GenericWebPage,
 					detail = `{Url.BASE_URL}users/{ProfileId}/friends#!/followers`,
 					extraProps = { titleKey = TextKeysModule.Followers }
 				}
 				
 				if FFlagSignalsNavP3Dispatch then
-					NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-					
-					return
+					NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 				else
-					UseDispatchResult(NavigateDownFunction(config))
+					UseDispatchResult(NavigateDownFunction(Data))
 				end
 			end,
 			followingsCount = function()
 				-- upvalues: p2 (upval), EventNamesModule (upval), AppPage (upval), Url (upval), ProfileId (upval), TextKeysModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (upval), NavigateDownFunction (upval)
 				p2.fireAnalyticsEvent(EventNamesModule.FollowingsButton)
-				local config = {
+				local Data = {
 					name = AppPage.GenericWebPage,
 					detail = `{Url.BASE_URL}users/{ProfileId}/friends#!/following`,
 					extraProps = { titleKey = TextKeysModule.Following }
 				}
 				
 				if FFlagSignalsNavP3Dispatch then
-					NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-					
-					return
+					NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 				else
-					UseDispatchResult(NavigateDownFunction(config))
+					UseDispatchResult(NavigateDownFunction(Data))
 				end
 			end,
 			friendsCount = function()
@@ -135,7 +130,7 @@ return function(ProfileId, p1, p2, MutualFriendIds, Title, p3)
 					return
 				end
 				if FFlagEnableSocialTabsPage then
-					local config = {
+					local Data = {
 						name = AppPage.SocialTabsPage,
 						extraProps = {
 							source = "ProfilePage",
@@ -148,27 +143,21 @@ return function(ProfileId, p1, p2, MutualFriendIds, Title, p3)
 					}
 					
 					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-						
-						return
+						NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 					else
-						UseDispatchResult(NavigateDownFunction(config))
-						
-						return
+						UseDispatchResult(NavigateDownFunction(Data))
 					end
 				else
-					local config1 = {
+					local Data1 = {
 						name = AppPage.GenericWebPage,
 						detail = UrlBuilder.user.friends({ userId = ProfileId }),
 						extraProps = { titleKey = TextKeysModule.Friends }
 					}
 					
 					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(config1))
-						
-						return
+						NavigationCommands.down(NavigationCommands.fromLegacyPage(Data1))
 					else
-						UseDispatchResult(NavigateDownFunction(config1))
+						UseDispatchResult(NavigateDownFunction(Data1))
 					end
 				end
 			end

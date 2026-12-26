@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local ReactModule = require(AvatarWorkshop.Parent.React)
 local InventoryGridViewModule = require(AvatarWorkshop.Components.Inventory.InventoryGrid.InventoryGridView)
 local ItemSlotsLayoutModule = require(AvatarWorkshop.Components.Layouts.ItemSlotsLayout)

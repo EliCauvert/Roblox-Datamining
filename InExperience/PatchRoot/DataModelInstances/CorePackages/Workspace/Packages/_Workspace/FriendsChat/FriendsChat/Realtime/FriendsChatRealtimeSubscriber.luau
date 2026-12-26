@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local Players = game:GetService("Players")
 local ReactModule = require(Parent.React)
 local RealtimeDeliveryModule = require(Parent.RealtimeDelivery)
@@ -18,13 +21,13 @@ local function fetchNewerMessagesSafe(ActiveConversationId, Callback)
 	-- upvalues: ExpChatConversationListAdapterModule (copy), GetConversationMessageListStoreModule (copy), FetchNewerMessagesModule (copy), GetFriendsChatRealtimeStoreModule (copy), Players (copy), NewResult (copy)
 	local Conversation = ExpChatConversationListAdapterModule.getConversationStore().getConversation(ActiveConversationId, false)
 	local LastUpdated = Conversation and Conversation.lastUpdated
-	local t = {}
+	local T = {}
 	
-	for _, value in GetConversationMessageListStoreModule(false).getOrderedIds(ActiveConversationId, false) do
-		t[value] = true
+	for _, Value in GetConversationMessageListStoreModule(false).getOrderedIds(ActiveConversationId, false) do
+		T[Value] = true
 	end
 	FetchNewerMessagesModule(ActiveConversationId):andThen(function(Result)
-		-- upvalues: GetFriendsChatRealtimeStoreModule (upval), Players (upval), ActiveConversationId (copy), ExpChatConversationListAdapterModule (upval), LastUpdated (copy), Callback (copy), t (copy)
+		-- upvalues: GetFriendsChatRealtimeStoreModule (upval), Players (upval), ActiveConversationId (copy), ExpChatConversationListAdapterModule (upval), LastUpdated (copy), Callback (copy), T (copy)
 		local Response = Result and Result.response
 		local ResponseBody = Response and Response.responseBody
 		local Messages = if ResponseBody then ResponseBody.messages or {} else {}
@@ -49,8 +52,8 @@ local function fetchNewerMessagesSafe(ActiveConversationId, Callback)
 				local Flag = false
 				
 				if IngestedIds ~= nil then
-					for _, ingestedId in IngestedIds do
-						if not t[ingestedId] then
+					for _, IngestedId in IngestedIds do
+						if not T[IngestedId] then
 							Flag = true
 							break
 						end
@@ -67,7 +70,7 @@ local function fetchNewerMessagesSafe(ActiveConversationId, Callback)
 	end)
 end
 
-local function _(p1)
+local function getFirstConversationResponse(p1) --[[ Line: 125 | Recovered 2 calls inlined by the compiler ]]
 	local ResponseBody = if p1 == nil then nil else p1.responseBody or p1
 	local Conversations = ResponseBody and ResponseBody.conversations
 	
@@ -75,29 +78,24 @@ local function _(p1)
 end
 
 local function updateSelectedFriendPlaceholder(p1, p2)
-	-- upvalues: ConversationChannelsModule (copy), GetFriendsChatNavigationStoreModule (copy)
-	local ResponseBody = if p2 == nil then nil else p2.responseBody or p2
-	local Conversations = ResponseBody and ResponseBody.conversations
-	local Conversation = if Conversations == nil then nil else Conversations[1]
+	-- upvalues: ConversationChannelsModule (copy), GetFriendsChatNavigationStoreModule (copy), getFirstConversationResponse (copy)
+	local FirstConversationResponse = getFirstConversationResponse(p2)
 	
-	if Conversation == nil or Conversation.source ~= ConversationChannelsModule.Source.Channels or Conversation.type ~= ConversationChannelsModule.Type.OneToOne or Conversation.participant_user_ids == nil then return end
-	local FriendConversationId = ConversationChannelsModule.getFriendConversationId(Conversation.participant_user_ids)
+	if FirstConversationResponse == nil or FirstConversationResponse.source ~= ConversationChannelsModule.Source.Channels or FirstConversationResponse.type ~= ConversationChannelsModule.Type.OneToOne or FirstConversationResponse.participant_user_ids == nil then return end
+	local FriendConversationId = ConversationChannelsModule.getFriendConversationId(FirstConversationResponse.participant_user_ids)
 	local FriendsChatNavigationStoreModule = GetFriendsChatNavigationStoreModule(false)
 	
 	if FriendsChatNavigationStoreModule.getSelectedConversationId(false) == FriendConversationId then
-		FriendsChatNavigationStoreModule.setSelectedConversationId(Conversation.id or p1)
+		FriendsChatNavigationStoreModule.setSelectedConversationId(FirstConversationResponse.id or p1)
 	end
 end
 
 local function fetchConversationDetailsSafe(ChannelId, IsAddedToChannel, Callback)
-	-- upvalues: ExpChatConversationListAdapterModule (copy), updateSelectedFriendPlaceholder (copy), NewResult (copy)
+	-- upvalues: ExpChatConversationListAdapterModule (copy), updateSelectedFriendPlaceholder (copy), NewResult (copy), getFirstConversationResponse (copy)
 	ExpChatConversationListAdapterModule.fetchConversationDetailsToSignals(ChannelId):andThen(function(Result)
-		-- upvalues: IsAddedToChannel (copy), Callback (copy), ChannelId (copy), updateSelectedFriendPlaceholder (upval)
+		-- upvalues: IsAddedToChannel (copy), Callback (copy), ChannelId (copy), updateSelectedFriendPlaceholder (upval), getFirstConversationResponse (upval)
 		if IsAddedToChannel then
-			local ResponseBody = if Result == nil then nil else Result.responseBody or Result
-			local Conversations = ResponseBody and ResponseBody.conversations
-			
-			if (if Conversations == nil then nil else Conversations[1]) == nil then
+			if getFirstConversationResponse(Result) == nil then
 				Callback(`new conversation {ChannelId}`)
 				
 				return
@@ -110,7 +108,7 @@ local function fetchConversationDetailsSafe(ChannelId, IsAddedToChannel, Callbac
 	end)
 end
 
-local _ = function(SelectedConversationId)
+local function handleRemove(SelectedConversationId)
 	-- upvalues: ExpChatConversationListAdapterModule (copy), GetFriendsChatNavigationStoreModule (copy)
 	ExpChatConversationListAdapterModule.removeConversation(SelectedConversationId)
 	local FriendsChatNavigationStoreModule = GetFriendsChatNavigationStoreModule(false)
@@ -132,22 +130,18 @@ return function(p1)
 		UseRefResult1.current += 1
 		local Current = UseRefResult1.current
 		
-		local function attempt(p3: number)
+		local function attempt(A: number)
 			-- upvalues: UseRefResult1 (upval), Current (copy), ExpChatConversationListAdapterModule (upval), UseRefResult (upval), NewResult (upval), p2 (copy), attempt (copy)
 			if UseRefResult1.current ~= Current then return end
 			if ExpChatConversationListAdapterModule.getConversationStore().getListStatus(false).isFetchingConversations == true then
-				if p3 <= 0 then
+				if A <= 0 then
 					UseRefResult.current = false
 					NewResult:warning(`Gave up refreshing conversation list after {p2}: fetch still in flight`)
-					
-					return
 				else
 					task.delay(1, function()
-						-- upvalues: attempt (upval), p3 (copy)
-						attempt(p3 - 1)
+						-- upvalues: attempt (upval), A (copy)
+						attempt(A - 1)
 					end)
-					
-					return
 				end
 			elseif UseRefResult.current then
 				UseRefResult.current = false
@@ -155,9 +149,6 @@ return function(p1)
 					-- upvalues: NewResult (upval), p2 (upval)
 					NewResult:warning(`Failed to refresh conversation list after {p2}: {tostring(Err)}`)
 				end)
-				
-				return
-			else
 			end
 		end
 		
@@ -181,8 +172,6 @@ return function(p1)
 			
 			if FriendsChatNavigationStoreModule.getSelectedConversationId(false) == ChannelId then
 				FriendsChatNavigationStoreModule.setSelectedConversationId(nil)
-				
-				return
 			end
 		elseif ClassifyCommunicationChannelsEventModuleResult.kind == "fetchConversationDetails" then
 			fetchConversationDetailsSafe(ChannelId, p2.Type == "AddedToChannel" or p2.Type == "ChannelCreated", requestConversationListRefresh)
@@ -204,40 +193,31 @@ return function(p1)
 			UseRefResult.current = true
 			UseRefResult1.current += 1
 			local Current = UseRefResult1.current
-			local v1 = "friendship update"
+			local Str = "friendship update"
 			
-			local function attempt(p3: number)
-				-- upvalues: UseRefResult1 (upval), Current (copy), ExpChatConversationListAdapterModule (upval), UseRefResult (upval), NewResult (upval), v1 (copy), attempt (copy)
+			local function attempt(A: number)
+				-- upvalues: UseRefResult1 (upval), Current (copy), ExpChatConversationListAdapterModule (upval), UseRefResult (upval), NewResult (upval), Str (copy), attempt (copy)
 				if UseRefResult1.current ~= Current then return end
 				if ExpChatConversationListAdapterModule.getConversationStore().getListStatus(false).isFetchingConversations == true then
-					if p3 <= 0 then
+					if A <= 0 then
 						UseRefResult.current = false
-						NewResult:warning(`Gave up refreshing conversation list after {v1}: fetch still in flight`)
-						
-						return
+						NewResult:warning(`Gave up refreshing conversation list after {Str}: fetch still in flight`)
 					else
 						task.delay(1, function()
-							-- upvalues: attempt (upval), p3 (copy)
-							attempt(p3 - 1)
+							-- upvalues: attempt (upval), A (copy)
+							attempt(A - 1)
 						end)
-						
-						return
 					end
 				elseif UseRefResult.current then
 					UseRefResult.current = false
 					ExpChatConversationListAdapterModule.fetchConversationListPageToSignals():catch(function(Err)
-						-- upvalues: NewResult (upval), v1 (upval)
-						NewResult:warning(`Failed to refresh conversation list after {v1}: {tostring(Err)}`)
+						-- upvalues: NewResult (upval), Str (upval)
+						NewResult:warning(`Failed to refresh conversation list after {Str}: {tostring(Err)}`)
 					end)
-					
-					return
-				else
 				end
 			end
 			
 			attempt(3)
-			
-			return
 		end
 	end, {})
 	ReactModule.useEffect(function()

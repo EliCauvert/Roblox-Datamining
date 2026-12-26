@@ -1,54 +1,57 @@
-﻿local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
 local Console = LuauPolyfillModule.console
 local Array = LuauPolyfillModule.Array
 local Object = LuauPolyfillModule.Object
-local Module = {}
-Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
-function Module.new()
-	-- upvalues: Module (copy)
-	local self = setmetatable({}, Module)
-	self.any_blank_count = 0
-	self.any_blank_ms = 0
-	self.any_blank_speed_sum = 0
-	self.mostly_blank_count = 0
-	self.mostly_blank_ms = 0
-	self.pixels_blank = 0
-	self.pixels_sampled = 0
-	self.pixels_scrolled = 0
-	self.total_time_spent = 0
-	self.sample_count = 0
+function Module1.new()
+	-- upvalues: Module1 (copy)
+	local Meta = setmetatable({}, Module1)
+	Meta.any_blank_count = 0
+	Meta.any_blank_ms = 0
+	Meta.any_blank_speed_sum = 0
+	Meta.mostly_blank_count = 0
+	Meta.mostly_blank_ms = 0
+	Meta.pixels_blank = 0
+	Meta.pixels_sampled = 0
+	Meta.pixels_scrolled = 0
+	Meta.total_time_spent = 0
+	Meta.sample_count = 0
 	
-	return self
+	return Meta
 end
 
 local FilterResult = {}
 local MinSampleCount = 10
 local SampleRate = nil
-local FillRateHelper = {}
-FillRateHelper.__index = FillRateHelper
+local Module = {}
+Module.__index = Module
 
-function FillRateHelper.new(_getFrameMetrics)
-	-- upvalues: FillRateHelper (copy), Module (copy), SampleRate (ref)
-	local self = setmetatable({}, FillRateHelper)
-	self._anyBlankStartTime = nil
-	self._enabled = false
-	self._info = Module.new()
-	self._mostlyBlankStartTime = nil
-	self._samplesStartTime = nil
-	self._getFrameMetrics = _getFrameMetrics
+function Module.new(_getFrameMetrics)
+	-- upvalues: Module (copy), Module1 (copy), SampleRate (ref)
+	local Meta = setmetatable({}, Module)
+	Meta._anyBlankStartTime = nil
+	Meta._enabled = false
+	Meta._info = Module1.new()
+	Meta._mostlyBlankStartTime = nil
+	Meta._samplesStartTime = nil
+	Meta._getFrameMetrics = _getFrameMetrics
 	
 	if SampleRate then
-		self._enabled = math.random() < SampleRate
+		Meta._enabled = math.random() < SampleRate
 	else
-		self._enabled = math.random() < 0
+		Meta._enabled = math.random() < 0
 	end
-	self:_resetData()
+	Meta:_resetData()
 	
-	return self
+	return Meta
 end
 
-function FillRateHelper.addListener(p1)
+function Module.addListener(p1)
 	-- upvalues: SampleRate (ref), Console (copy), FilterResult (ref), Array (copy)
 	if SampleRate == nil then
 		Console.warn("Call `FillRateHelper.setSampleRate` before `addListener`.")
@@ -66,23 +69,23 @@ function FillRateHelper.addListener(p1)
 	}
 end
 
-function FillRateHelper.setSampleRate(Value)
+function Module.setSampleRate(Value)
 	-- upvalues: SampleRate (ref)
 	SampleRate = Value
 end
 
-function FillRateHelper.setMinSampleCount(Value)
+function Module.setMinSampleCount(Value)
 	-- upvalues: MinSampleCount (ref)
 	MinSampleCount = Value
 end
 
-function FillRateHelper:activate()
+function Module:activate()
 	if self._enabled and self._samplesStartTime == nil then
 		self._samplesStartTime = os.clock()
 	end
 end
 
-function FillRateHelper:deactivateAndFlush()
+function Module:deactivateAndFlush()
 	-- upvalues: MinSampleCount (ref), Object (copy), Array (copy), FilterResult (ref)
 	if not self._enabled then return end
 	local SamplesStartTime = self._samplesStartTime
@@ -90,8 +93,6 @@ function FillRateHelper:deactivateAndFlush()
 	if SamplesStartTime == nil then return end
 	if self._info.sample_count < MinSampleCount then
 		self:_resetData()
-		
-		return
 	else
 		local AssignResult = Object.assign({}, self._info, { total_time_spent = os.clock() - SamplesStartTime })
 		Array.forEach(FilterResult, function(Callback)
@@ -102,7 +103,7 @@ function FillRateHelper:deactivateAndFlush()
 	end
 end
 
-function FillRateHelper:computeBlankness(p1, p2, p3): number
+function Module:computeBlankness(p1, p2, p3): number
 	if not self._enabled or p1.getItemCount(p1.data) == 0 or self._samplesStartTime == nil then
 		return 0
 	end
@@ -150,41 +151,41 @@ function FillRateHelper:computeBlankness(p1, p2, p3): number
 	if FrameMetrics1 and Last < p1.getItemCount(p1.data) then
 		Smallest1 = math.min(VisibleLength, (math.max(0, Offset + VisibleLength - (FrameMetrics1.offset + FrameMetrics1.length))))
 	end
-	local Rounded1 = math.round(Smallest + Smallest1)
-	local RoundedRatio = Rounded1 / VisibleLength
+	local RoundedSmallest = math.round(Smallest + Smallest1)
+	local RoundedSmallestRatio = RoundedSmallest / VisibleLength
 	
-	if RoundedRatio > 0 then
+	if RoundedSmallestRatio > 0 then
 		self._anyBlankStartTime = ScaledClockTime
 		local Info5 = self._info
 		Info5.any_blank_speed_sum += Rounded
 		local Info6 = self._info
 		Info6.any_blank_count += 1
 		local Info7 = self._info
-		Info7.pixels_blank += Rounded1
+		Info7.pixels_blank += RoundedSmallest
 		
-		if RoundedRatio > 0.5 then
+		if RoundedSmallestRatio > 0.5 then
 			self._mostlyBlankStartTime = ScaledClockTime
 			local Info8 = self._info
 			Info8.mostly_blank_count += 1
 			
-			return RoundedRatio
+			return RoundedSmallestRatio
 		end
 	elseif Rounded < 0.01 or math.abs(DOffset or 0) < 1 then
 		self:deactivateAndFlush()
 	end
-	return RoundedRatio
+	return RoundedSmallestRatio
 end
 
-function FillRateHelper:enabled()
+function Module:enabled()
 	return self._enabled
 end
 
-function FillRateHelper:_resetData()
-	-- upvalues: Module (copy)
+function Module:_resetData()
+	-- upvalues: Module1 (copy)
 	self._anyBlankStartTime = nil
-	self._info = Module.new()
+	self._info = Module1.new()
 	self._mostlyBlankStartTime = nil
 	self._samplesStartTime = nil
 end
 
-return FillRateHelper
+return Module

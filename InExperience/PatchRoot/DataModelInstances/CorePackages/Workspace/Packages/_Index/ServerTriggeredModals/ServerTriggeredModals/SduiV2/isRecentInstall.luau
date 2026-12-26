@@ -1,4 +1,7 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 local HttpService = game:GetService("HttpService")
 local FIntEdpGameLeavePromptsRecentInstallWindowDays = require(script:FindFirstAncestor("ServerTriggeredModals").Parent.SharedFlags).FIntEdpGameLeavePromptsRecentInstallWindowDays
 local IsAppFirstLaunchTimestampsSupportedModule = require(script.Parent.isAppFirstLaunchTimestampsSupported)

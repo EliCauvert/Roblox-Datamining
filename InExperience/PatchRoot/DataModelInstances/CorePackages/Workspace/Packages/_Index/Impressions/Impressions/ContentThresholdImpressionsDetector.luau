@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Impressions").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script:FindFirstAncestor("Impressions").Parent
 local ReactModule = require(Parent.React)
 local UseViewportBoundsFunction = require(Parent.ViewportUtils).useViewportBounds
 
@@ -14,9 +17,9 @@ return function(p1)
 		local Current = p1.containerRef.current
 		
 		if not Current then return end
-		local Floored = math.floor(p1.fullContentHeight)
+		local FlooredFullContentHeight = math.floor(p1.fullContentHeight)
 		
-		if Floored <= 0 then return end
+		if FlooredFullContentHeight <= 0 then return end
 		if Current.AbsoluteSize.Y == 0 then return end
 		local Y = Current.AbsolutePosition.Y
 		local NewY = Y + Current.AbsoluteSize.Y
@@ -26,17 +29,17 @@ return function(p1)
 		} else UseViewportBoundsResult).max.Y
 		
 		if Y1 <= 0 then return end
-		UseRefResult1.current = math.max(UseRefResult1.current, math.clamp(math.min(NewY, Y1) - Y, 0, Floored) / Floored)
-		local List = {}
+		UseRefResult1.current = math.max(UseRefResult1.current, math.clamp(math.min(NewY, Y1) - Y, 0, FlooredFullContentHeight) / FlooredFullContentHeight)
+		local Thresholds = {}
 		
-		for i, threshold in p1.thresholds do
-			if not UseRefResult.current[i] and threshold <= UseRefResult1.current then
+		for i, Threshold in p1.thresholds do
+			if not UseRefResult.current[i] and Threshold <= UseRefResult1.current then
 				UseRefResult.current[i] = true
-				table.insert(List, p1.thresholds[i])
+				table.insert(Thresholds, p1.thresholds[i])
 			end
 		end
-		if #List > 0 then
-			p1.sendImpressions(List)
+		if #Thresholds > 0 then
+			p1.sendImpressions(Thresholds)
 		end
 	end, {
 		p1.containerRef, p1.fullContentHeight, p1.thresholds, p1.viewportBoundsOffset,

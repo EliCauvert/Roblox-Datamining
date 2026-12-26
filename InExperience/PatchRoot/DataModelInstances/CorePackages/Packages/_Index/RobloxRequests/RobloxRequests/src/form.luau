@@ -1,14 +1,17 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script.Parent.Parent
 local Lib = Parent.lib
 local _ = Parent.src
 local HttpService = game:GetService("HttpService")
 local MimetypesModule = require(Lib.mimetypes)
 local B64Module = require(Lib.b64)
 
-local function randomString(p1): string
+local function randomString(A): string
 	local Text = ""
 	
-	for _ = 1, p1 do
+	for _ = 1, A do
 		Text ..= string.char(math.random(97, 122))
 	end
 	return Text
@@ -19,28 +22,28 @@ Module.__index = Module
 
 function Module.new(...)
 	-- upvalues: Module (copy), MimetypesModule (copy)
-	local self = setmetatable({}, Module)
-	self.__IsFile = true
-	self.name = "unknown"
-	self.content = ""
-	self.content_type = nil
-	local list = { ... }
+	local Meta = setmetatable({}, Module)
+	Meta.__IsFile = true
+	Meta.name = "unknown"
+	Meta.content = ""
+	Meta.content_type = nil
+	local List = { ... }
 	
-	if #list == 1 then
-		self.content = list[1]
-	elseif #list >= 2 then
-		self.name = list[1]
-		self.content = list[2]
-		self.content_type = list[3]
+	if #List == 1 then
+		Meta.content = List[1]
+	elseif #List >= 2 then
+		Meta.name = List[1]
+		Meta.content = List[2]
+		Meta.content_type = List[3]
 	end
-	if not self.content_type then
-		local v1 = self.name:split(".")
-		self.content_type = MimetypesModule[v1[#v1]:lower()] or "text/plain"
+	if not Meta.content_type then
+		local v1 = Meta.name:split(".")
+		Meta.content_type = MimetypesModule[v1[#v1]:lower()] or "text/plain"
 	end
-	if type(self.content) ~= "string" then
-		error(("[http] Invalid file content for file %s"):format(self.name))
+	if type(Meta.content) ~= "string" then
+		error(("[http] Invalid file content for file %s"):format(Meta.name))
 	end
-	return self
+	return Meta
 end
 
 function Module:__tostring(): string
@@ -50,19 +53,19 @@ end
 local Module1 = {}
 Module1.__index = Module1
 
-function Module1.new(p2)
+function Module1.new(p1)
 	-- upvalues: Module1 (copy), randomString (copy)
-	local self = setmetatable({}, Module1)
-	self.__FormData = true
-	local P2 = p2 or {}
-	self.boundary = "--FormBoundary-" .. randomString(28)
-	self.content_type = "application/x-www-form-urlencoded"
-	self.fields = {}
+	local Meta = setmetatable({}, Module1)
+	Meta.__FormData = true
+	local p2 = p1 or {}
+	Meta.boundary = "--FormBoundary-" .. randomString(28)
+	Meta.content_type = "application/x-www-form-urlencoded"
+	Meta.fields = {}
 	
-	for i, value in pairs(P2) do
-		self:AddField(i, value)
+	for i, Value in pairs(p2) do
+		Meta:AddField(i, Value)
 	end
-	return self
+	return Meta
 end
 
 function Module1:AddField(Name, Value)
@@ -77,38 +80,38 @@ function Module1:build(): string
 	local Text = ""
 	
 	if self.content_type == "application/x-www-form-urlencoded" then
-		for _, field in ipairs(self.fields) do
-			if field.Value.__IsFile then
+		for _, Field in ipairs(self.fields) do
+			if Field.Value.__IsFile then
 				error("[http] URL encoded forms cannot contain any files")
 			end
-			if field.Name:find("=") or field.Name:find("&") then
+			if Field.Name:find("=") or Field.Name:find("&") then
 				error("[http] Form field names must not contain '=' or '&'")
 			end
-			if type(field.Value) == "table" then
-				for _, value in ipairs(field.Value) do
+			if type(Field.Value) == "table" then
+				for _, Value in ipairs(Field.Value) do
 					if #Text > 0 then
 						Text ..= "&"
 					end
-					Text ..= field.Name .. "=" .. HttpService:UrlEncode(value)
+					Text ..= Field.Name .. "=" .. HttpService:UrlEncode(Value)
 				end
 			else
 				if #Text > 0 then
 					Text ..= "&"
 				end
-				Text ..= field.Name .. "=" .. HttpService:UrlEncode(field.Value)
+				Text ..= Field.Name .. "=" .. HttpService:UrlEncode(Field.Value)
 			end
 		end
 		return Text
 	else
-		for _, field1 in pairs(self.fields) do
-			local Value = field1.Value
-			local Text1 = (Text .. "--" .. self.boundary .. "\r\n") .. ("Content-Disposition: form-data; name=\"%s\""):format(field1.Name)
+		for _, Field in pairs(self.fields) do
+			local Value = Field.Value
+			local Text1 = (Text .. "--" .. self.boundary .. "\r\n") .. ("Content-Disposition: form-data; name=\"%s\""):format(Field.Name)
 			
-			if field1.Value.__IsFile then
-				Value = field1.Value.content
-				Text1 = (Text1 .. ("; filename=\"%s\""):format(field1.Value.name)) .. "\r\nContent-Type: " .. field1.Value.content_type
+			if Field.Value.__IsFile then
+				Value = Field.Value.content
+				Text1 = (Text1 .. ("; filename=\"%s\""):format(Field.Value.name)) .. "\r\nContent-Type: " .. Field.Value.content_type
 				
-				if field1.Value.content_type:sub(1, 5) ~= "text/" then
+				if Field.Value.content_type:sub(1, 5) ~= "text/" then
 					Value = B64Module.encode(Value)
 					Text1 ..= "\r\nContent-Transfer-Encoding: base64"
 				end

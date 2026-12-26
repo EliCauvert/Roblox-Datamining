@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -35,7 +38,7 @@ local function fieldAlreadyExists(ConcatResult, p1, p2): boolean
 	return not not Boolean.toJSBoolean(FindResult)
 end
 
-local FieldsModule = {
+local Module = {
 	mergeFields = function(p1, List, p2, p3)
 		-- upvalues: Array (copy), Boolean (copy), fieldAlreadyExists (copy), Callback1 (ref), IsNonNullTypeNodeFunction (copy), MergeArgumentsFunction (copy), MergeDirectivesFunction (copy), CompareNodes (copy)
 		local ConcatResult = {}
@@ -44,32 +47,32 @@ local FieldsModule = {
 			ConcatResult = Array.concat(ConcatResult, p2)
 		end
 		if List ~= nil then
-			for _, value in List do
-				if not Boolean.toJSBoolean((fieldAlreadyExists(ConcatResult, value, p3))) then
-					table.insert(ConcatResult, value)
+			for _, Value in List do
+				if not Boolean.toJSBoolean((fieldAlreadyExists(ConcatResult, Value, p3))) then
+					table.insert(ConcatResult, Value)
 					continue
 				end
 				local FindResult = Array.find(ConcatResult, function(p4): boolean
-					-- upvalues: value (copy)
-					return p4.name.value == value.name.value
+					-- upvalues: Value (copy)
+					return p4.name.value == Value.name.value
 				end)
 				
 				if not p3 or not Boolean.toJSBoolean(p3.ignoreFieldConflicts) then
 					if p3 and Boolean.toJSBoolean(p3.throwOnConflict) then
-						Callback1(p1, FindResult, value, false)
+						Callback1(p1, FindResult, Value, false)
 					else
-						Callback1(p1, FindResult, value, true)
+						Callback1(p1, FindResult, Value, true)
 					end
 					local ToJSBooleanFunction = Boolean.toJSBoolean
-					local IsNonNullTypeNode = IsNonNullTypeNodeFunction(value.type)
+					local IsNonNullTypeNode = IsNonNullTypeNodeFunction(Value.type)
 					
 					if ToJSBooleanFunction(if Boolean.toJSBoolean(IsNonNullTypeNode) then not Boolean.toJSBoolean(IsNonNullTypeNodeFunction(FindResult.type)) else IsNonNullTypeNode) then
-						FindResult.type = value.type
+						FindResult.type = Value.type
 					end
 				end
-				FindResult.arguments = MergeArgumentsFunction(if Boolean.toJSBoolean(value.arguments) then value.arguments else {}, if Boolean.toJSBoolean(FindResult.arguments) then FindResult.arguments else {}, p3)
-				FindResult.directives = MergeDirectivesFunction(value.directives, FindResult.directives, p3)
-				FindResult.description = if Boolean.toJSBoolean(value.description) then value.description else FindResult.description
+				FindResult.arguments = MergeArgumentsFunction(if Boolean.toJSBoolean(Value.arguments) then Value.arguments else {}, if Boolean.toJSBoolean(FindResult.arguments) then FindResult.arguments else {}, p3)
+				FindResult.directives = MergeDirectivesFunction(Value.directives, FindResult.directives, p3)
+				FindResult.description = if Boolean.toJSBoolean(Value.description) then Value.description else FindResult.description
 			end
 		end
 		if p3 and Boolean.toJSBoolean(p3.sort) then
@@ -90,20 +93,30 @@ local FieldsModule = {
 
 Callback1 = function(p4, FindResult, p5, p6)
 	-- upvalues: PrintTypeNodeFunction (copy), Boolean (copy), Callback (ref), Error1 (copy)
-	local P13 = p6 ~= nil and p6
+	local p7 = p6 ~= nil and p6
 	local PrintTypeNodeResult = PrintTypeNodeFunction(FindResult.type)
 	local PrintTypeNodeResult1 = PrintTypeNodeFunction(p5.type)
 	
-	if PrintTypeNodeResult ~= PrintTypeNodeResult1 and not Boolean.toJSBoolean(Callback(FindResult.type, p5.type, P13)) then
+	if PrintTypeNodeResult ~= PrintTypeNodeResult1 and not Boolean.toJSBoolean(Callback(FindResult.type, p5.type, p7)) then
 		error(Error1.new(("Field '%s.%s' changed type from '%s' to '%s'"):format(tostring(p4.name.value), tostring(FindResult.name.value), tostring(PrintTypeNodeResult), (tostring(PrintTypeNodeResult1)))))
 	end
 end
 
 Callback = function(Type, Type1, p4)
 	-- upvalues: Boolean (copy), IsWrappingTypeNodeFunction (copy), IsNonNullTypeNodeFunction (copy), Callback (ref), IsListTypeNodeFunction (copy)
-	local P16 = p4 ~= nil and p4
+	local p5 = p4 ~= nil and p4
 	
-	return if Boolean.toJSBoolean(IsWrappingTypeNodeFunction(Type)) or Boolean.toJSBoolean(IsWrappingTypeNodeFunction(Type1)) then if Boolean.toJSBoolean(IsNonNullTypeNodeFunction(Type1)) then Callback(if Boolean.toJSBoolean(IsNonNullTypeNodeFunction(Type)) then Type.type else Type, Type1.type) elseif Boolean.toJSBoolean(IsNonNullTypeNodeFunction(Type)) then Callback(Type1, Type, P16) elseif Boolean.toJSBoolean(IsListTypeNodeFunction(Type)) then IsListTypeNodeFunction(Type1) and Callback(Type.type, Type1.type) or IsNonNullTypeNodeFunction(Type1) and Callback(Type, Type1.type) else false else typeof(Type) == "table" and #Type == 0 and typeof(Type1) == "table" and #Type1 == 0 or tostring(Type) == tostring(Type1)
+	if not Boolean.toJSBoolean(IsWrappingTypeNodeFunction(Type)) and not Boolean.toJSBoolean(IsWrappingTypeNodeFunction(Type1)) then
+		return typeof(Type) == "table" and #Type == 0 and typeof(Type1) == "table" and #Type1 == 0 or tostring(Type) == tostring(Type1)
+	elseif Boolean.toJSBoolean(IsNonNullTypeNodeFunction(Type1)) then
+		local Type2 = if Boolean.toJSBoolean(IsNonNullTypeNodeFunction(Type)) then Type.type else Type
+		
+		return Callback(Type2, Type1.type)
+	elseif Boolean.toJSBoolean(IsNonNullTypeNodeFunction(Type)) then
+		return Callback(Type1, Type, p5)
+	else
+		return if Boolean.toJSBoolean(IsListTypeNodeFunction(Type)) then IsListTypeNodeFunction(Type1) and Callback(Type.type, Type1.type) or IsNonNullTypeNodeFunction(Type1) and Callback(Type, Type1.type) else false
+	end
 end
 
-return FieldsModule
+return Module

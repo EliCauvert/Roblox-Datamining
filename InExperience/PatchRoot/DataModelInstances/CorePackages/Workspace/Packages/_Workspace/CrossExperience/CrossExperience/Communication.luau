@@ -1,4 +1,7 @@
-﻿local CrossExperience = script:FindFirstAncestor("CrossExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local CrossExperience = script:FindFirstAncestor("CrossExperience")
 local ExperienceService = game:GetService("ExperienceService")
 local HttpService = game:GetService("HttpService")
 local LogEventFunction = require(CrossExperience.Analytics.CrossExperienceAnalytics).logEvent
@@ -11,11 +14,11 @@ local FFlagFixCrossExperienceVoiceExecutePrint = require(CrossExperience.depende
 
 local function v9() end
 
-local function Execute(ADDOBSERVER, p1, Callback1, Callback: (any) -> ())
+local function Execute(AddObserver, p1, Callback1, Callback: (any) -> ())
 	-- upvalues: ExperienceService (copy), FFlagFixCrossExperienceVoiceExecutePrint (copy), LoggerModule (copy)
 	local Success, Result = pcall(function()
-		-- upvalues: ExperienceService (upval), ADDOBSERVER (copy), p1 (copy), Callback1 (copy), FFlagFixCrossExperienceVoiceExecutePrint (upval), LoggerModule (upval), Callback (copy)
-		ExperienceService:ExecuteCrossExperienceCall(ADDOBSERVER, p1, function(p2)
+		-- upvalues: ExperienceService (upval), AddObserver (copy), p1 (copy), Callback1 (copy), FFlagFixCrossExperienceVoiceExecutePrint (upval), LoggerModule (upval), Callback (copy)
+		ExperienceService:ExecuteCrossExperienceCall(AddObserver, p1, function(p2)
 			-- upvalues: Callback1 (upval)
 			if Callback1 then
 				Callback1(p2)
@@ -35,9 +38,9 @@ local function Execute(ADDOBSERVER, p1, Callback1, Callback: (any) -> ())
 	
 	if not Success then
 		if FFlagFixCrossExperienceVoiceExecutePrint then
-			LoggerModule:warning("Error executing call pcall: {} {}", ADDOBSERVER, Result)
+			LoggerModule:warning("Error executing call pcall: {} {}", AddObserver, Result)
 		else
-			print("[CrossExperience] Error executing call pcall", ADDOBSERVER, Result)
+			print("[CrossExperience] Error executing call pcall", AddObserver, Result)
 		end
 		if Callback then
 			Callback("[CrossExperience] Error executing call pcall")

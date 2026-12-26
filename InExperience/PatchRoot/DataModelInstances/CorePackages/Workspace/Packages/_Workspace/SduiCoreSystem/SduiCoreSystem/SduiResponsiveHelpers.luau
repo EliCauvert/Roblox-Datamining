@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
@@ -9,7 +12,7 @@ local SduiConditionKey = require(SduiCoreSystem.ConditionalProps.SduiConditional
 local SduiErrorsModule = require(SduiCoreSystem.SduiErrors)
 local SduiForcePerfLevel = game:DefineFastString("SduiForcePerfLevel", "")
 local SduiForceImageQualityLevel = game:DefineFastString("SduiForceImageQualityLevel", "")
-local config = {
+local Config = {
 	low = 1,
 	Low = 1,
 	medium = 2,
@@ -17,7 +20,7 @@ local config = {
 	high = 3,
 	High = 3
 }
-local config1 = {
+local Map = {
 	[Enum.DeviceLevel.Low] = 1,
 	[Enum.DeviceLevel.Medium] = 2,
 	[Enum.DeviceLevel.High] = 3
@@ -25,21 +28,21 @@ local config1 = {
 local DeviceLevelValueForTests = nil
 local ResolutionScale = nil
 
-local function _()
-	-- upvalues: DeviceLevelValueForTests (ref), SduiForcePerfLevel (copy), config (copy), UserInputService (copy), config1 (copy)
+local function getDevicePerformanceValue()
+	-- upvalues: DeviceLevelValueForTests (ref), SduiForcePerfLevel (copy), Config (copy), UserInputService (copy), Map (copy)
 	if DeviceLevelValueForTests == nil then
-		DeviceLevelValueForTests = (if SduiForcePerfLevel == "" then config1[UserInputService:GetDeviceLevel()] else config[SduiForcePerfLevel]) or 3
+		DeviceLevelValueForTests = (if SduiForcePerfLevel == "" then Map[UserInputService:GetDeviceLevel()] else Config[SduiForcePerfLevel]) or 3
 	end
 	return DeviceLevelValueForTests
 end
 
 local function getImageQualityValue()
-	-- upvalues: SduiForceImageQualityLevel (copy), config (copy), DeviceLevelValueForTests (ref), SduiForcePerfLevel (copy), UserInputService (copy), config1 (copy), ResolutionScale (ref), GuiService (copy), ArgCheckModule (copy)
+	-- upvalues: SduiForceImageQualityLevel (copy), Config (copy), DeviceLevelValueForTests (ref), SduiForcePerfLevel (copy), UserInputService (copy), Map (copy), ResolutionScale (ref), GuiService (copy), ArgCheckModule (copy)
 	if SduiForceImageQualityLevel ~= "" then
-		return config[SduiForceImageQualityLevel] or 3
+		return Config[SduiForceImageQualityLevel] or 3
 	end
 	if DeviceLevelValueForTests == nil then
-		DeviceLevelValueForTests = (if SduiForcePerfLevel == "" then config1[UserInputService:GetDeviceLevel()] else config[SduiForcePerfLevel]) or config.High
+		DeviceLevelValueForTests = (if SduiForcePerfLevel == "" then Map[UserInputService:GetDeviceLevel()] else Config[SduiForcePerfLevel]) or Config.High
 	end
 	local DeviceLevelValueForTests1 = DeviceLevelValueForTests
 	
@@ -67,16 +70,16 @@ return {
 		return p1 ~= "imageQualityLevel" and p1 ~= "performanceLevel"
 	end,
 	shouldFailConditionEarly = function(Name, Value, p1): boolean
-		-- upvalues: DeviceLevelValueForTests (ref), SduiForcePerfLevel (copy), config (copy), UserInputService (copy), config1 (copy), SduiErrorsModule (copy), getImageQualityValue (copy)
+		-- upvalues: DeviceLevelValueForTests (ref), SduiForcePerfLevel (copy), Config (copy), UserInputService (copy), Map (copy), SduiErrorsModule (copy), getImageQualityValue (copy)
 		if Name == "performanceLevel" then
 			if DeviceLevelValueForTests == nil then
-				DeviceLevelValueForTests = (if SduiForcePerfLevel == "" then config1[UserInputService:GetDeviceLevel()] else config[SduiForcePerfLevel]) or config.High
+				DeviceLevelValueForTests = (if SduiForcePerfLevel == "" then Map[UserInputService:GetDeviceLevel()] else Config[SduiForcePerfLevel]) or Config.High
 			end
 			local DeviceLevelValueForTests1 = DeviceLevelValueForTests
-			local Entry = config[Value]
+			local Setting = Config[Value]
 			
-			if Entry then
-				return DeviceLevelValueForTests1 ~= Entry
+			if Setting then
+				return DeviceLevelValueForTests1 ~= Setting
 			else
 				p1.dependencies.logger.reportError(SduiErrorsModule.SduiErrorType.InvalidResponsiveCondition, { name = Name, value = Value }, p1.appPage)
 				
@@ -86,10 +89,10 @@ return {
 			return false
 		else
 			local ImageQualityValue = getImageQualityValue()
-			local Entry = config[Value]
+			local Setting = Config[Value]
 			
-			if Entry then
-				return ImageQualityValue ~= Entry
+			if Setting then
+				return ImageQualityValue ~= Setting
 			else
 				p1.dependencies.logger.reportError(SduiErrorsModule.SduiErrorType.InvalidResponsiveCondition, { name = Name, value = Value }, p1.appPage)
 				
@@ -139,20 +142,20 @@ return {
 		return p1, p2
 	end,
 	checkResponsiveConditions = function(List, Vector, p1, p2, p3, p4)
-		-- upvalues: SduiConditionKey (copy), getImageQualityValue (copy), config (copy), SduiErrorsModule (copy), DeviceLevelValueForTests (ref), SduiForcePerfLevel (copy), UserInputService (copy), config1 (copy)
-		local t = {}
+		-- upvalues: SduiConditionKey (copy), getImageQualityValue (copy), Config (copy), SduiErrorsModule (copy), DeviceLevelValueForTests (ref), SduiForcePerfLevel (copy), UserInputService (copy), Map (copy)
+		local T = {}
 		
 		if not List then
-			return t
+			return T
 		end
 		assert(List, "allConditionalProps must exist")
 		local Flag = nil
 		
-		for i, value in List do
+		for i, Value in List do
 			Flag = nil
 			
-			if value.conditions then
-				for Name, condition in value.conditions do
+			if Value.conditions then
+				for Name, Condition in Value.conditions do
 					if Name ~= SduiConditionKey.minScreenWidth then
 						if Name ~= SduiConditionKey.maxScreenWidth then
 							if Name ~= SduiConditionKey.isPortrait then
@@ -161,68 +164,68 @@ return {
 										if Name ~= SduiConditionKey.isSpatial then
 											if Name == SduiConditionKey.imageQualityLevel then
 												local ImageQualityValue = getImageQualityValue()
-												local Entry = config[condition]
+												local Setting = Config[Condition]
 												
-												if Entry then
-													if ImageQualityValue ~= Entry then
+												if Setting then
+													if ImageQualityValue ~= Setting then
 														Flag = true
 														break
 													end
 												else
-													p4.dependencies.logger.reportError(SduiErrorsModule.SduiErrorType.InvalidResponsiveCondition, { name = Name, value = condition }, p4.appPage)
+													p4.dependencies.logger.reportError(SduiErrorsModule.SduiErrorType.InvalidResponsiveCondition, { name = Name, value = Condition }, p4.appPage)
 													Flag = true
 													break
 												end
 											elseif Name == SduiConditionKey.performanceLevel then
 												if DeviceLevelValueForTests == nil then
-													DeviceLevelValueForTests = (if SduiForcePerfLevel == "" then config1[UserInputService:GetDeviceLevel()] else config[SduiForcePerfLevel]) or config.High
+													DeviceLevelValueForTests = (if SduiForcePerfLevel == "" then Map[UserInputService:GetDeviceLevel()] else Config[SduiForcePerfLevel]) or Config.High
 												end
 												local DeviceLevelValueForTests1 = DeviceLevelValueForTests
-												local Entry = config[condition]
+												local Setting = Config[Condition]
 												
-												if Entry then
-													if DeviceLevelValueForTests1 ~= Entry then
+												if Setting then
+													if DeviceLevelValueForTests1 ~= Setting then
 														Flag = true
 														break
 													end
 												else
-													p4.dependencies.logger.reportError(SduiErrorsModule.SduiErrorType.InvalidResponsiveCondition, { name = Name, value = condition }, p4.appPage)
+													p4.dependencies.logger.reportError(SduiErrorsModule.SduiErrorType.InvalidResponsiveCondition, { name = Name, value = Condition }, p4.appPage)
 													Flag = true
 													break
 												end
 											end
-										elseif not p3 and condition or p3 and not condition then
+										elseif not p3 and Condition or p3 and not Condition then
 											Flag = true
 											break
 										end
-									elseif condition ~= p2 then
+									elseif Condition ~= p2 then
 										Flag = true
 										break
 									end
-								elseif condition ~= p1 then
+								elseif Condition ~= p1 then
 									Flag = true
 									break
 								end
-							elseif condition and Vector.Y < Vector.X then
+							elseif Condition and Vector.Y < Vector.X then
 								Flag = true
 								break
-							elseif not condition and Vector.X < Vector.Y then
+							elseif not Condition and Vector.X < Vector.Y then
 								Flag = true
 								break
 							end
-						elseif condition < Vector.X then
+						elseif Condition < Vector.X then
 							Flag = true
 							break
 						end
-					elseif Vector.X < condition then
+					elseif Vector.X < Condition then
 						Flag = true
 						break
 					end
 				end
 			end
-			t[i] = Flag
+			T[i] = Flag
 		end
-		return t
+		return T
 	end,
 	isPortraitOrientation = function(): boolean
 		-- upvalues: GetDisplayStoreFunction (copy)

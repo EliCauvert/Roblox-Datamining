@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local TelemetryService = game:GetService("TelemetryService")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
@@ -22,10 +25,10 @@ local AppPage = require(Parent.RobloxAppEnums).AppPage
 local UseTextSizeOffsetFunction = require(Parent.Foundation).Hooks.useTextSizeOffset
 local CommunityProfileAffiliatedExperienceTelemetryThrottlePermyriad = game:DefineFastInt("CommunityProfileAffiliatedExperienceTelemetryThrottlePermyriad", 0)
 
-local function _(p1)
-	return function(p2: number): number
+local function getTextSizeAdjustedSquareExperienceTileHeight(p1)
+	return function(A: number): number
 		-- upvalues: p1 (copy)
-		return p2 + 80 + p1 * 3
+		return A + 80 + p1 * 3
 	end
 end
 
@@ -38,9 +41,9 @@ return function(p1)
 		-- upvalues: UseTextSizeOffsetResult (ref)
 		local UseTextSizeOffsetResult1 = UseTextSizeOffsetResult
 		
-		return function(p2: number): number
+		return function(A: number): number
 			-- upvalues: UseTextSizeOffsetResult1 (copy)
-			return p2 + 80 + UseTextSizeOffsetResult1 * 3
+			return A + 80 + UseTextSizeOffsetResult1 * 3
 		end
 	end, { UseTextSizeOffsetResult })
 	local UseProfileAnalyticsContextModuleResult = UseProfileAnalyticsContextModule()

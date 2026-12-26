@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -48,14 +51,20 @@ return function(p1)
 	end, { p1.title, p1.isError })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), UseLocalizationResult (copy), FormatTextWithParamsModule (upval)
-		return if p1.bodyText then p1.bodyText elseif p1.isError then UseLocalizationResult.GenericErrorBody elseif p1.isMultiItem then UseLocalizationResult.MultiItemPurchaseCompleteBody else FormatTextWithParamsModule(UseLocalizationResult.PurchaseCompleteBody, { ITEM_NAME = p1.itemName or "" })
+		if p1.bodyText then
+			return p1.bodyText
+		elseif p1.isError then
+			return UseLocalizationResult.GenericErrorBody
+		elseif p1.isMultiItem then
+			return UseLocalizationResult.MultiItemPurchaseCompleteBody
+		else
+			return FormatTextWithParamsModule(UseLocalizationResult.PurchaseCompleteBody, { ITEM_NAME = p1.itemName or "" })
+		end
 	end, { p1.bodyText, p1.isError, p1.isMultiItem, p1.itemName })
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseStateResult2 (copy), FoundationModule (upval)
 		if p1.isError then
 			UseStateResult2(FoundationModule.Enums.IconName.TriangleExclamation)
-			
-			return
 		else
 			UseStateResult2(FoundationModule.Enums.IconName.CircleCheck)
 		end

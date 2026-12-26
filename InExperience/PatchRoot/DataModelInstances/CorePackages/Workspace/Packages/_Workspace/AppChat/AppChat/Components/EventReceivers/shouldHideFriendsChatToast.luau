@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local HttpService = game:GetService("HttpService")
 
 local function isOneToOneChatToast(p1): boolean
 	local Content = p1.content
@@ -13,8 +16,8 @@ local function isOneToOneChatToast(p1): boolean
 	end
 	local Count = 0
 	
-	for _, visualItem in State.visualItems do
-		if visualItem.thumbnail ~= nil then
+	for _, VisualItem in State.visualItems do
+		if VisualItem.thumbnail ~= nil then
 			Count += 1
 		end
 	end

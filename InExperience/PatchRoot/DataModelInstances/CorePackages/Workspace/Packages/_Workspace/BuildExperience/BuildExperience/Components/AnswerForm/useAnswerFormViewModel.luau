@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -87,25 +90,25 @@ return function(Frame)
 	local SelectedOptionId = State.selectedOptionId
 	local Options = {}
 	
-	for _, option in Question.options do
+	for _, Option in Question.options do
 		table.insert(Options, {
-			id = option.id,
-			title = option.title,
-			description = option.description,
-			isSelected = not IsCustom and (if typeof(SelectedOptionId) == "table" then table.find(SelectedOptionId, option.id) ~= nil else SelectedOptionId == option.id),
+			id = Option.id,
+			title = Option.title,
+			description = Option.description,
+			isSelected = not IsCustom and (if typeof(SelectedOptionId) == "table" then table.find(SelectedOptionId, Option.id) ~= nil else SelectedOptionId == Option.id),
 			onActivated = function()
-				-- upvalues: State (copy), IsIsReadOnly (copy), SetText (copy), Actions (copy), IsCustom (copy), Question (copy), option (copy)
+				-- upvalues: State (copy), IsIsReadOnly (copy), SetText (copy), Actions (copy), IsCustom (copy), Question (copy), Option (copy)
 				if State.isSubmitting or IsIsReadOnly then return end
 				SetText(nil)
 				local OnAnswerSelectedByToolCallIdEntry: (any, any, any) -> () = Actions.onAnswerSelectedByToolCallId[State.toolCallId]
 				
 				if OnAnswerSelectedByToolCallIdEntry ~= nil then
 					if IsCustom then
-						OnAnswerSelectedByToolCallIdEntry(Question, option, true)
+						OnAnswerSelectedByToolCallIdEntry(Question, Option, true)
 						
 						return
 					end
-					OnAnswerSelectedByToolCallIdEntry(Question, option)
+					OnAnswerSelectedByToolCallIdEntry(Question, Option)
 				end
 			end
 		})

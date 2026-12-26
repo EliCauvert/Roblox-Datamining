@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local Players = game:GetService("Players")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local SignalsModule = require(Parent1.Signals)
@@ -6,20 +9,24 @@ local PeopleUtilityModule = require(Parent.PeopleUtility)
 local ButtonVariant = require(Parent1.Foundation).Enums.ButtonVariant
 local PeopleBlockStatusStoreModule = require(script.Parent.PeopleBlockStatusStore)
 
-return ((function()
+local function createFriendStatusStore()
 	-- upvalues: Players (copy), SignalsModule (copy), PeopleUtilityModule (copy), PeopleBlockStatusStoreModule (copy), ButtonVariant (copy)
 	local LocalPlayer = Players.LocalPlayer
-	local t = {}
+	local T = {}
 	local FriendStatusChangedConnection = nil
 	
-	local function _(UserId)
+	local function getCurrentFriendStatus(UserId) --[[ Line: 42 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: LocalPlayer (copy), Players (upval)
 		if UserId and LocalPlayer then
 			local Success, Result = pcall(function()
 				-- upvalues: Players (upval), UserId (copy), LocalPlayer (upval)
 				local Player = Players:GetPlayerByUserId(UserId)
 				
-				return if Player then LocalPlayer:GetFriendStatus(Player) else Enum.FriendStatus.Unknown
+				if Player then
+					return LocalPlayer:GetFriendStatus(Player)
+				else
+					return Enum.FriendStatus.Unknown
+				end
 			end)
 			
 			return Success and Result or Enum.FriendStatus.Unknown
@@ -29,35 +36,24 @@ return ((function()
 	end
 	
 	local function getFriendStatusSignal(UserId)
-		-- upvalues: SignalsModule (upval), t (ref), LocalPlayer (copy), Players (upval)
+		-- upvalues: SignalsModule (upval), T (ref), LocalPlayer (copy), Players (upval), getCurrentFriendStatus (copy)
 		if not UserId then
 			return SignalsModule.createSignal(Enum.FriendStatus.Unknown)
 		end
-		if t[UserId] then
-			return t[UserId].getter
+		if T[UserId] then
+			return T[UserId].getter
 		end
-		local Unknown = nil
-		if UserId and LocalPlayer then
-			local Success, Result = pcall(function()
-				-- upvalues: Players (upval), UserId (copy), LocalPlayer (upval)
-				local Player = Players:GetPlayerByUserId(UserId)
-				
-				return if Player then LocalPlayer:GetFriendStatus(Player) else Enum.FriendStatus.Unknown
-			end)
-			Unknown = Success and Result or Enum.FriendStatus.Unknown
-		else
-			Unknown = Enum.FriendStatus.Unknown
-		end
-		local Signal, Signal2 = SignalsModule.createSignal(Unknown)
-		t[UserId] = { getter = Signal, setter = Signal2 }
+		local CurrentFriendStatus = getCurrentFriendStatus(UserId)
+		local Signal, Signal2 = SignalsModule.createSignal(CurrentFriendStatus)
+		T[UserId] = { getter = Signal, setter = Signal2 }
 		
 		return Signal
 	end
 	
 	local function onFriendStatusChanged(Player: Player, FriendStatus)
-		-- upvalues: t (ref)
-		if t[Player.UserId] then
-			t[Player.UserId].setter(FriendStatus)
+		-- upvalues: T (ref)
+		if T[Player.UserId] then
+			T[Player.UserId].setter(FriendStatus)
 		end
 	end
 	
@@ -69,62 +65,80 @@ return ((function()
 		end)
 	end
 	
-	local function getFriendButtonText(UserId, p1)
+	local function getFriendButtonText(p1, p2)
 		-- upvalues: SignalsModule (upval), getFriendStatusSignal (copy)
-		return if UserId then SignalsModule.createComputed(function(p2)
-			-- upvalues: getFriendStatusSignal (upval), UserId (copy), p1 (copy)
-			local FriendStatus = getFriendStatusSignal(UserId)(p2)
-			
-			return if FriendStatus == Enum.FriendStatus.Friend then p1.isFriend elseif FriendStatus == Enum.FriendStatus.FriendRequestSent then p1.requestSent else p1.addPerson
-		end) else SignalsModule.createSignal(p1.addPerson)
+		if p1 then
+			return SignalsModule.createComputed(function(p3)
+				-- upvalues: getFriendStatusSignal (upval), p1 (copy), p2 (copy)
+				local FriendStatus = getFriendStatusSignal(p1)(p3)
+				
+				return if FriendStatus == Enum.FriendStatus.Friend then p2.isFriend elseif FriendStatus == Enum.FriendStatus.FriendRequestSent then p2.requestSent else p2.addPerson
+			end)
+		else
+			return SignalsModule.createSignal(p2.addPerson)
+		end
 	end
 	
-	local function getFriendButtonVariant(UserId)
+	local function getFriendButtonVariant(p1)
 		-- upvalues: SignalsModule (upval), ButtonVariant (upval), getFriendStatusSignal (copy)
-		return if UserId then SignalsModule.createComputed(function(p1)
-			-- upvalues: getFriendStatusSignal (upval), UserId (copy), ButtonVariant (upval)
-			local FriendStatus = getFriendStatusSignal(UserId)(p1)
-			
-			return if FriendStatus == Enum.FriendStatus.Friend or FriendStatus == Enum.FriendStatus.FriendRequestSent then ButtonVariant.Text else ButtonVariant.Subtle
-		end) else SignalsModule.createSignal(ButtonVariant.Subtle)
+		if p1 then
+			return SignalsModule.createComputed(function(p2)
+				-- upvalues: getFriendStatusSignal (upval), p1 (copy), ButtonVariant (upval)
+				local FriendStatus = getFriendStatusSignal(p1)(p2)
+				
+				return if FriendStatus == Enum.FriendStatus.Friend or FriendStatus == Enum.FriendStatus.FriendRequestSent then ButtonVariant.Text else ButtonVariant.Subtle
+			end)
+		else
+			return SignalsModule.createSignal(ButtonVariant.Subtle)
+		end
 	end
 	
-	local function getFriendStatus(UserId)
+	local function getFriendStatus(p1)
 		-- upvalues: SignalsModule (upval), getFriendStatusSignal (copy)
-		return if UserId then SignalsModule.createComputed(function(p1): boolean
-			-- upvalues: getFriendStatusSignal (upval), UserId (copy)
-			return getFriendStatusSignal(UserId)(p1) == Enum.FriendStatus.Friend
-		end) else SignalsModule.createSignal(false)
+		if p1 then
+			return SignalsModule.createComputed(function(p2): boolean
+				-- upvalues: getFriendStatusSignal (upval), p1 (copy)
+				return getFriendStatusSignal(p1)(p2) == Enum.FriendStatus.Friend
+			end)
+		else
+			return SignalsModule.createSignal(false)
+		end
 	end
 	
-	local function getIsFriendButtonDisabled(UserId)
+	local function getIsFriendButtonDisabled(p1)
 		-- upvalues: SignalsModule (upval), getFriendStatusSignal (copy)
-		return if UserId then SignalsModule.createComputed(function(p1): boolean
-			-- upvalues: getFriendStatusSignal (upval), UserId (copy)
-			local FriendStatus = getFriendStatusSignal(UserId)(p1)
-			
-			return FriendStatus == Enum.FriendStatus.Friend or FriendStatus == Enum.FriendStatus.FriendRequestSent
-		end) else SignalsModule.createSignal(false)
+		if p1 then
+			return SignalsModule.createComputed(function(p2): boolean
+				-- upvalues: getFriendStatusSignal (upval), p1 (copy)
+				local FriendStatus = getFriendStatusSignal(p1)(p2)
+				
+				return FriendStatus == Enum.FriendStatus.Friend or FriendStatus == Enum.FriendStatus.FriendRequestSent
+			end)
+		else
+			return SignalsModule.createSignal(false)
+		end
 	end
 	
-	local function getIsFriendButtonGrayedOut(UserId)
+	local function getIsFriendButtonGrayedOut(p1)
 		-- upvalues: SignalsModule (upval), getFriendStatusSignal (copy)
-		return if UserId then SignalsModule.createComputed(function(p1): boolean
-			-- upvalues: getFriendStatusSignal (upval), UserId (copy)
-			return getFriendStatusSignal(UserId)(p1) == Enum.FriendStatus.FriendRequestSent
-		end) else SignalsModule.createSignal(false)
+		if p1 then
+			return SignalsModule.createComputed(function(p2): boolean
+				-- upvalues: getFriendStatusSignal (upval), p1 (copy)
+				return getFriendStatusSignal(p1)(p2) == Enum.FriendStatus.FriendRequestSent
+			end)
+		else
+			return SignalsModule.createSignal(false)
+		end
 	end
 	
 	local function sendFriendRequest(Player)
 		-- upvalues: LocalPlayer (copy)
 		if Player and LocalPlayer then
 			LocalPlayer:RequestFriendship(Player)
-			
-			return
 		end
 	end
 	
-	local _ = function()
+	local function initializeFriendStatusListener() --[[ Line: 192 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: LocalPlayer (copy), FriendStatusChangedConnection (ref), onFriendStatusChanged (copy)
 		if LocalPlayer then
 			FriendStatusChangedConnection = LocalPlayer.FriendStatusChanged:Connect(onFriendStatusChanged)
@@ -132,17 +146,16 @@ return ((function()
 	end
 	
 	local function cleanup()
-		-- upvalues: FriendStatusChangedConnection (ref), t (ref)
+		-- upvalues: FriendStatusChangedConnection (ref), T (ref)
 		if FriendStatusChangedConnection then
 			FriendStatusChangedConnection:Disconnect()
 			FriendStatusChangedConnection = nil
 		end
-		t = {}
+		T = {}
 	end
 	
-	if LocalPlayer then
-		FriendStatusChangedConnection = LocalPlayer.FriendStatusChanged:Connect(onFriendStatusChanged)
-	end
+	
+	initializeFriendStatusListener()
 	return {
 		getShouldShowFriendButton = getShouldShowFriendButton,
 		getFriendButtonText = getFriendButtonText,
@@ -153,4 +166,6 @@ return ((function()
 		sendFriendRequest = sendFriendRequest,
 		cleanup = cleanup
 	}
-end)())
+end
+
+return (createFriendStatusStore())

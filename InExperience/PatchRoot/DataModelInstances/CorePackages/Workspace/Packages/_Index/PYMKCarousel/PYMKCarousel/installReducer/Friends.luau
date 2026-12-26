@@ -1,10 +1,13 @@
-﻿local DependenciesModule = require(script:FindFirstAncestor("PYMKCarousel").dependencies)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local DependenciesModule = require(script:FindFirstAncestor("PYMKCarousel").dependencies)
 local RoduxFriends = DependenciesModule.RoduxFriends
 local ConvertActionsFunction = DependenciesModule.convertActions
 local FriendsActionAdaptorFunction = DependenciesModule.friendsActionAdaptor
 local Llama = DependenciesModule.llama
 local FriendsOmniActionAdaptorModule = require(script.Parent.friendsOmniActionAdaptor)
-local config = {
+local Config = {
 	countsByUserId = {},
 	byUserId = {},
 	requests = {
@@ -27,6 +30,6 @@ local function _(p1)
 end
 
 return function(p1)
-	-- upvalues: ConvertActionsFunction (copy), InstallReducerResult (copy), Llama (copy), FriendsActionAdaptorFunction (copy), RoduxFriends (copy), FriendsOmniActionAdaptorModule (copy), config (copy)
-	return ConvertActionsFunction(InstallReducerResult, Llama.Dictionary.join(FriendsActionAdaptorFunction(RoduxFriends), FriendsOmniActionAdaptorModule(p1)), config)
+	-- upvalues: ConvertActionsFunction (copy), InstallReducerResult (copy), Llama (copy), FriendsActionAdaptorFunction (copy), RoduxFriends (copy), FriendsOmniActionAdaptorModule (copy), Config (copy)
+	return ConvertActionsFunction(InstallReducerResult, Llama.Dictionary.join(FriendsActionAdaptorFunction(RoduxFriends), FriendsOmniActionAdaptorModule(p1)), Config)
 end

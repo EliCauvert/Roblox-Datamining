@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -22,6 +25,7 @@ return function(Frame)
 		testId = Frame.testId
 	})
 	local UseRefResult = ReactModule.useRef(nil)
+	local UseScaledValueResult = UseScaledValueFunction(BuildChatAttachmentOverflowMenuWidth)
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Chip = ReactModule.createElement(Chip, {
@@ -42,7 +46,7 @@ return function(Frame)
 			onPressedOutside = UseChatAttachmentMenuViewModelModuleResult.onClose,
 			side = PopoverSide.Bottom,
 			size = InputSize.Medium,
-			width = UDim.new(0, (UseScaledValueFunction(BuildChatAttachmentOverflowMenuWidth))),
+			width = UDim.new(0, UseScaledValueResult),
 			testId = `{Frame.testId}.Menu`
 		})
 	})

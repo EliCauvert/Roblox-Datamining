@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
@@ -37,7 +40,7 @@ return function(p1, _, p2)
 	local Localization = p2.dependencies.localization
 	local ActionParams = FFlagRobloxPlusUpsellRefreshOnComplete and (p1 and p1.actionParams) or nil
 	local PromptType = if FFlagRobloxPlusUpsellRefreshOnComplete then ActionParams and ActionParams.promptType else nil
-	local config = {
+	local Data = {
 		name = AppPage.RobloxSubscriptionUpsell,
 		extraProps = {
 			purchaseUIOptions = {
@@ -54,18 +57,16 @@ return function(p1, _, p2)
 				-- upvalues: AppPage (upval), NewResult (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), DispatchFunction (copy), NavigateDownFunction (upval), ClaimTrialFunction (upval), SubscriptionGrantType (upval), FFlagRobloxPlusUpsellRefreshOnComplete (upval), GetSduiApiStoreFunction (upval), FFlagSduiDismissPromptPageScope (upval), PromptType (copy), p2 (copy), SetPromptDismissedInPageScopeFunction (upval), SduiErrorType (upval), SduiActionType (upval), SduiParseHelpers (upval), StartFacialAgeEstimationFunction (upval)
 				local function openConfirmationWebview(OnClose)
 					-- upvalues: AppPage (upval), NewResult (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), DispatchFunction (upval), NavigateDownFunction (upval)
-					local config = {
+					local Data = {
 						name = AppPage.GenericWebPage,
 						detail = NewResult({ t = tostring(os.time()) }),
 						extraProps = { title = "", onClose = OnClose }
 					}
 					
 					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-						
-						return
+						NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 					else
-						DispatchFunction(NavigateDownFunction(config))
+						DispatchFunction(NavigateDownFunction(Data))
 					end
 				end
 				
@@ -108,10 +109,8 @@ return function(p1, _, p2)
 	}
 	
 	if FFlagSignalsNavP3Dispatch then
-		NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-		
-		return
+		NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 	else
-		DispatchFunction(NavigateDownFunction(config))
+		DispatchFunction(NavigateDownFunction(Data))
 	end
 end

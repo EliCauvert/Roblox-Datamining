@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 17.6ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local _ = require(Parent.HttpClient)
@@ -19,13 +22,13 @@ return function(p1)
 	local SessionScopedSignal, SessionScopedSignal2 = SignalsUtilsModule.createSessionScopedSignal({})
 	local SessionScopedSignal1, SessionScopedSignal2_1 = SignalsUtilsModule.createSessionScopedSignal(nil)
 	local SessionScopedSignal3, SessionScopedSignal2_2 = SignalsUtilsModule.createSessionScopedSignal({})
-	local t = {}
+	local T = {}
 	local Count = 0;
 	(p1 and p1.observeLocalPlayerUserId or DataHydrationUtilsModule.observeLocalPlayerUserId)(function()
 		-- upvalues: Count (ref)
 		Count += 1
 	end)
-	local t1 = {}
+	local T1 = {}
 	
 	local function isRatingListedAsUnread(p2, UniverseId): boolean
 		local DataResult = p2.getCategory("game").data(false)
@@ -35,8 +38,8 @@ return function(p1)
 		end
 		local Text = tostring(UniverseId)
 		
-		for _, entry in DataResult.entries do
-			if entry.universeId == Text and entry.reasons ~= nil and table.find(entry.reasons, "content_rating") ~= nil then
+		for _, Entry in DataResult.entries do
+			if Entry.universeId == Text and Entry.reasons ~= nil and table.find(Entry.reasons, "content_rating") ~= nil then
 				return true
 			end
 		end
@@ -44,15 +47,15 @@ return function(p1)
 	end
 	
 	local function observe(RequestApplyResult, Callback: (any) -> ())
-		-- upvalues: t1 (copy), SignalsModule (upval)
+		-- upvalues: T1 (copy), SignalsModule (upval)
 		local Flag = false
 		local Callback1 = nil
 		local _ = nil
 		
 		local function v40()
-			-- upvalues: Flag (ref), t1 (upval), v40 (ref), Callback1 (ref), RequestApplyResult (copy)
+			-- upvalues: Flag (ref), T1 (upval), v40 (ref), Callback1 (ref), RequestApplyResult (copy)
 			Flag = true
-			t1[v40] = nil
+			T1[v40] = nil
 			
 			if Callback1 ~= nil then
 				Callback1()
@@ -60,20 +63,18 @@ return function(p1)
 			RequestApplyResult.dispose()
 		end
 		
-		local function _(p3)
+		local function settle(StateResult) --[[ Line: 160 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Flag (ref), v40 (ref), Callback (copy)
-			if not Flag and p3.status ~= "pending" then
+			if not Flag and StateResult.status ~= "pending" then
 				v40()
-				Callback(p3)
-				
-				return
+				Callback(StateResult)
 			end
 		end
 		
 		local StateResult = RequestApplyResult.state(false)
 		
 		if StateResult.status == "pending" then
-			t1[v40] = true
+			T1[v40] = true
 			Callback1 = SignalsModule.createEffect(function(p3)
 				-- upvalues: RequestApplyResult (copy), Flag (ref), v40 (ref), Callback (copy)
 				local StateResult = RequestApplyResult.state(p3)
@@ -87,16 +88,13 @@ return function(p1)
 			
 			return v40
 		end
-		if not Flag and StateResult.status ~= "pending" then
-			v40()
-			Callback(StateResult)
-		end
+		settle(StateResult)
 		return v40
 	end
 	
 	local function getTrack(UniverseId)
-		-- upvalues: t (copy)
-		local Entry = t[UniverseId]
+		-- upvalues: T (copy)
+		local Entry = T[UniverseId]
 		
 		if Entry == nil then
 			Entry = {
@@ -116,12 +114,12 @@ return function(p1)
 				hasReadUnreadWithoutList = false,
 				watchRequests = {}
 			}
-			t[UniverseId] = Entry
+			T[UniverseId] = Entry
 		end
 		return Entry
 	end
 	
-	local function _(Key, p3)
+	local function setAccepting(Key, p3)
 		-- upvalues: SessionScopedSignal (copy), SessionScopedSignal2 (copy)
 		local Copy = table.clone(SessionScopedSignal(false))
 		
@@ -133,7 +131,7 @@ return function(p1)
 		SessionScopedSignal2(Copy)
 	end
 	
-	local _ = function(p3)
+	local function getLatestRating(p3)
 		-- upvalues: DataCacheModule (copy)
 		return DataCacheModule.getItem((tostring(p3))).data(false)
 	end
@@ -186,7 +184,6 @@ return function(p1)
 					local StatusCode = if p3.response == nil then nil else p3.response.statusCode
 					Callback(DataCacheModule.getItem((tostring(UniverseId))).data(false), p3.status ~= "succeeded" and (StatusCode ~= nil and (StatusCode >= 400 and StatusCode < 500 and (StatusCode ~= 408 and StatusCode ~= 429))))
 				end
-				return
 			elseif not IsRating and getTrack(UniverseId).watchers == 0 then
 				requestRating(UniverseId, false, nil)
 			end
@@ -198,7 +195,7 @@ return function(p1)
 		end else ObserveResult
 	end
 	
-	local _ = function(p3)
+	local function cancelPollTimers(p3) --[[ Line: 311 | Recovered 5 calls inlined by the compiler ]]
 		if p3.pollThread ~= nil then
 			task.cancel(p3.pollThread)
 			p3.pollThread = nil
@@ -209,38 +206,32 @@ return function(p1)
 		end
 	end
 	
-	local _ = function(p3)
-		if p3.pollThread ~= nil then
-			task.cancel(p3.pollThread)
-			p3.pollThread = nil
-		end
-		if p3.capThread ~= nil then
-			task.cancel(p3.capThread)
-			p3.capThread = nil
-		end
+	local function stopPolling(p3) --[[ Line: 323 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: cancelPollTimers (copy)
+		cancelPollTimers(p3)
 		p3.pollGeneration += 1
 		
-		for watchRequest in p3.watchRequests do
-			watchRequest()
+		for WatchRequest in p3.watchRequests do
+			WatchRequest()
 		end
 		table.clear(p3.watchRequests)
 	end
 	
 	local Callback = nil
 	
-	local _ = function(p4, p5): boolean
+	local function isAwaitingNewRun(p4, p5): boolean --[[ Line: 335 | Recovered 2 calls inlined by the compiler ]]
 		return if p4.isExpecting then p5.state == "none" or p5.runId ~= nil and p5.runId == p4.staleRunId else false
 	end
 	
-	local _ = function(p4): boolean
+	local function isObserved(p4): boolean --[[ Line: 345 | Recovered 4 calls inlined by the compiler ]]
 		return p4.watchers > 0 or p4.chatObservers > 0
 	end
 	
 	local function scheduleNextPoll(UniverseId, p4)
-		-- upvalues: getTrack (copy), Callback (ref)
+		-- upvalues: getTrack (copy), Callback (ref), cancelPollTimers (copy), isAwaitingNewRun (copy), isObserved (copy)
 		local Track = getTrack(UniverseId)
 		
-		if p4 ~= nil and not (if Track.isExpecting then p4.state == "none" or p4.runId ~= nil and p4.runId == Track.staleRunId else false) then
+		if p4 ~= nil and not isAwaitingNewRun(Track, p4) then
 			Track.isExpecting = false
 		end
 		local IsWatchersAbove = Track.watchers > 0
@@ -249,9 +240,9 @@ return function(p1)
 		if p4 ~= nil and not IsRunIdMatch then
 			Track.rejectedRunId = nil
 		end
-		local v1: boolean = p4 == nil or (p4.state == "rating" or (p4.state == "applying" or (IsWatchersAbove and p4.state == "ready" and not p4.viewed or ((if Track.isExpecting then p4.state == "none" or p4.runId ~= nil and p4.runId == Track.staleRunId else false) or IsWatchersAbove and IsRunIdMatch))))
+		local Enabled: boolean = p4 == nil or (p4.state == "rating" or (p4.state == "applying" or (IsWatchersAbove and p4.state == "ready" and not p4.viewed or (isAwaitingNewRun(Track, p4) or IsWatchersAbove and IsRunIdMatch))))
 		
-		if (Track.watchers > 0 or Track.chatObservers > 0) and not Track.isPollCapped and v1 then
+		if isObserved(Track) and not Track.isPollCapped and Enabled then
 			Track.pollThread = task.delay(5, function()
 				-- upvalues: Track (copy), Callback (upval), UniverseId (copy)
 				Track.pollThread = nil
@@ -260,14 +251,7 @@ return function(p1)
 			
 			return
 		end
-		if Track.pollThread ~= nil then
-			task.cancel(Track.pollThread)
-			Track.pollThread = nil
-		end
-		if Track.capThread ~= nil then
-			task.cancel(Track.capThread)
-			Track.capThread = nil
-		end
+		cancelPollTimers(Track)
 	end
 	
 	Callback = function(UniverseId)
@@ -292,8 +276,6 @@ return function(p1)
 				if Track.capThread ~= nil then
 					task.cancel(Track.capThread)
 					Track.capThread = nil
-					
-					return
 				end
 			else
 				scheduleNextPoll(UniverseId, p4)
@@ -306,39 +288,31 @@ return function(p1)
 	end
 	
 	local function startPolling(UniverseId, p4)
-		-- upvalues: getTrack (copy), scheduleNextPoll (copy), Callback (ref)
+		-- upvalues: getTrack (copy), scheduleNextPoll (copy), Callback (ref), cancelPollTimers (copy), isObserved (copy)
 		local Track = getTrack(UniverseId)
 		
-		if Track.watchers <= 0 and Track.chatObservers <= 0 then return end
-		if Track.pollThread ~= nil then
-			task.cancel(Track.pollThread)
-			Track.pollThread = nil
-		end
-		if Track.capThread ~= nil then
-			task.cancel(Track.capThread)
-			Track.capThread = nil
-		end
-		Track.pollGeneration += 1
-		Track.isPollCapped = false
-		Track.capThread = task.delay(180, function()
-			-- upvalues: Track (copy)
-			Track.capThread = nil
-			Track.isPollCapped = true
-			Track.isExpecting = false
-			Track.rejectedRunId = nil
+		if isObserved(Track) then
+			cancelPollTimers(Track)
+			Track.pollGeneration += 1
+			Track.isPollCapped = false
+			Track.capThread = task.delay(180, function()
+				-- upvalues: Track (copy)
+				Track.capThread = nil
+				Track.isPollCapped = true
+				Track.isExpecting = false
+				Track.rejectedRunId = nil
+				
+				if Track.pollThread ~= nil then
+					task.cancel(Track.pollThread)
+					Track.pollThread = nil
+				end
+			end)
 			
-			if Track.pollThread ~= nil then
-				task.cancel(Track.pollThread)
-				Track.pollThread = nil
+			if p4 == nil then
+				Callback(UniverseId)
+			else
+				scheduleNextPoll(UniverseId, p4)
 			end
-		end)
-		
-		if p4 == nil then
-			Callback(UniverseId)
-			
-			return
-		else
-			scheduleNextPoll(UniverseId, p4)
 		end
 	end
 	
@@ -355,12 +329,12 @@ return function(p1)
 		end,
 		getIsForbidden = SessionScopedSignal3,
 		refresh = function(UniverseId, Callback)
-			-- upvalues: requestRating (copy), getTrack (copy), startPolling (copy)
+			-- upvalues: requestRating (copy), getTrack (copy), startPolling (copy), isObserved (copy)
 			return (requestRating(UniverseId, false, function(p4, p5)
-				-- upvalues: getTrack (upval), UniverseId (copy), startPolling (upval), Callback (copy)
+				-- upvalues: getTrack (upval), UniverseId (copy), startPolling (upval), Callback (copy), isObserved (upval)
 				local Track = getTrack(UniverseId)
 				
-				if (p4 ~= nil or Track.isExpecting) and not p5 and ((Track.watchers > 0 or Track.chatObservers > 0) and Track.pollThread == nil and next(Track.watchRequests) == nil) then
+				if (p4 ~= nil or Track.isExpecting) and not p5 and (isObserved(Track) and Track.pollThread == nil and next(Track.watchRequests) == nil) then
 					local NoViewed: boolean = Track.watchers > 0 and (p4 ~= nil and (p4.state == "ready" and not p4.viewed))
 					startPolling(UniverseId, if NoViewed then nil else p4)
 				end
@@ -380,12 +354,13 @@ return function(p1)
 		takeAppliedAfterAccept = function(p4)
 			-- upvalues: getTrack (copy)
 			local Track = getTrack(p4)
+			local IsAppliedUnconsumed = Track.isAppliedUnconsumed
 			Track.isAppliedUnconsumed = false
 			
-			return Track.isAppliedUnconsumed
+			return IsAppliedUnconsumed
 		end,
 		watch = function(UniverseId)
-			-- upvalues: getTrack (copy), startPolling (copy), SessionScopedSignal1 (copy), SessionScopedSignal2_1 (copy)
+			-- upvalues: getTrack (copy), startPolling (copy), SessionScopedSignal1 (copy), SessionScopedSignal2_1 (copy), cancelPollTimers (copy), stopPolling (copy)
 			local Track = getTrack(UniverseId)
 			Track.watchers += 1
 			
@@ -395,26 +370,13 @@ return function(p1)
 			local Flag = false
 			
 			return function()
-				-- upvalues: Flag (ref), Track (copy), SessionScopedSignal1 (upval), UniverseId (copy), SessionScopedSignal2_1 (upval)
+				-- upvalues: Flag (ref), Track (copy), SessionScopedSignal1 (upval), UniverseId (copy), SessionScopedSignal2_1 (upval), cancelPollTimers (upval), stopPolling (upval)
 				if Flag then return end
 				Flag = true
 				Track.watchers -= 1
 				
 				if Track.watchers > 0 then return end
-				if Track.pollThread ~= nil then
-					task.cancel(Track.pollThread)
-					Track.pollThread = nil
-				end
-				if Track.capThread ~= nil then
-					task.cancel(Track.capThread)
-					Track.capThread = nil
-				end
-				Track.pollGeneration += 1
-				
-				for watchRequest in Track.watchRequests do
-					watchRequest()
-				end
-				table.clear(Track.watchRequests)
+				stopPolling(Track)
 				local SessionScopedSignalResult = SessionScopedSignal1(false)
 				
 				if SessionScopedSignalResult ~= nil and SessionScopedSignalResult.universeId == UniverseId then
@@ -423,32 +385,19 @@ return function(p1)
 			end
 		end,
 		observeInChat = function(p4)
-			-- upvalues: getTrack (copy)
+			-- upvalues: getTrack (copy), cancelPollTimers (copy), isObserved (copy), stopPolling (copy)
 			local Track = getTrack(p4)
 			Track.chatObservers += 1
 			local Flag = false
 			
 			return function()
-				-- upvalues: Flag (ref), Track (copy)
+				-- upvalues: Flag (ref), Track (copy), cancelPollTimers (upval), isObserved (upval), stopPolling (upval)
 				if Flag then return end
 				Flag = true
 				Track.chatObservers -= 1
 				
-				if Track.watchers > 0 or Track.chatObservers > 0 then return end
-				if Track.pollThread ~= nil then
-					task.cancel(Track.pollThread)
-					Track.pollThread = nil
-				end
-				if Track.capThread ~= nil then
-					task.cancel(Track.capThread)
-					Track.capThread = nil
-				end
-				Track.pollGeneration += 1
-				
-				for watchRequest in Track.watchRequests do
-					watchRequest()
-				end
-				table.clear(Track.watchRequests)
+				if isObserved(Track) then return end
+				stopPolling(Track)
 			end
 		end,
 		accept = function(UniverseId, Callback)
@@ -461,7 +410,7 @@ return function(p1)
 				SessionScopedSignal2(Copy)
 				getTrack(UniverseId).isExpecting = false
 				
-				local function _(Outcome, p5, p6)
+				local function settle(Outcome, p4, p5)
 					-- upvalues: UniverseId (copy), SessionScopedSignal (upval), SessionScopedSignal2 (upval), getTrack (upval), SessionScopedSignal2_1 (upval), Callback (copy), startPolling (upval)
 					local Copy = table.clone(SessionScopedSignal(false))
 					Copy[UniverseId] = nil
@@ -471,10 +420,10 @@ return function(p1)
 						SessionScopedSignal2_1({ universeId = UniverseId, outcome = Outcome })
 					end
 					if Callback ~= nil then
-						Callback(Outcome, p5)
+						Callback(Outcome, p4)
 					end
-					if p6 ~= nil then
-						startPolling(UniverseId, p6)
+					if p5 ~= nil then
+						startPolling(UniverseId, p5)
 					end
 				end
 				
@@ -483,11 +432,11 @@ return function(p1)
 					universeId = UniverseId,
 					runId = DataResult.runId,
 					network = Network
-				}), function(p5)
+				}), function(p4)
 					-- upvalues: Count1 (copy), Count (upval), DataResult (copy), getTrack (upval), UniverseId (copy), DataCacheModule (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (copy), startPolling (upval), requestRating (upval), DataHydrationTypesModule (upval), SessionScopedSignal2_1 (upval), SessionScopedSignal3 (upval), SessionScopedSignal2_2 (upval)
 					if Count1 ~= Count then return end
-					if p5.status == "succeeded" then
-						local config = {
+					if p4.status == "succeeded" then
+						local Data = {
 							state = "applying",
 							viewed = true,
 							runId = DataResult.runId,
@@ -497,7 +446,7 @@ return function(p1)
 						Track.issuedSeq += 1
 						Track.appliedSeq = Track.issuedSeq
 						Track.isApplyPending = true
-						DataCacheModule.replaceItem(tostring(UniverseId), config)
+						DataCacheModule.replaceItem(tostring(UniverseId), Data)
 						local Copy = table.clone(SessionScopedSignal(false))
 						Copy[UniverseId] = nil
 						SessionScopedSignal2(Copy)
@@ -505,22 +454,21 @@ return function(p1)
 						if Callback ~= nil then
 							Callback("accepted", nil)
 						end
-						if config ~= nil then
-							startPolling(UniverseId, config)
+						if Data ~= nil then
+							startPolling(UniverseId, Data)
 						end
-						return
 					else
-						local StatusCode = if p5.response == nil then nil else p5.response.statusCode
+						local StatusCode = if p4.response == nil then nil else p4.response.statusCode
 						
 						if StatusCode == 504 or StatusCode == nil then
-							local function reconcile(p6)
+							local function reconcile(A)
 								-- upvalues: requestRating (upval), UniverseId (upval), getTrack (upval), Count1 (upval), Count (upval), DataCacheModule (upval), DataHydrationTypesModule (upval), StatusCode (copy), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), startPolling (upval), reconcile (copy), SessionScopedSignal2_1 (upval)
-								requestRating(UniverseId, getTrack(UniverseId).watchers > 0, function(p7)
-									-- upvalues: Count1 (upval), Count (upval), DataCacheModule (upval), UniverseId (upval), DataHydrationTypesModule (upval), StatusCode (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), startPolling (upval), p6 (copy), reconcile (upval), getTrack (upval), SessionScopedSignal2_1 (upval)
+								requestRating(UniverseId, getTrack(UniverseId).watchers > 0, function(p5)
+									-- upvalues: Count1 (upval), Count (upval), DataCacheModule (upval), UniverseId (upval), DataHydrationTypesModule (upval), StatusCode (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), startPolling (upval), A (copy), reconcile (upval), getTrack (upval), SessionScopedSignal2_1 (upval)
 									if Count1 ~= Count then return end
 									local IsStatusResultMatch = DataCacheModule.getItem((tostring(UniverseId))).status(false) == DataHydrationTypesModule.DataStatus.Ready
 									
-									if IsStatusResultMatch and p7 ~= nil and (p7.state == "applying" or p7.state == "applied") then
+									if IsStatusResultMatch and p5 ~= nil and (p5.state == "applying" or p5.state == "applied") then
 										local Copy = table.clone(SessionScopedSignal(false))
 										Copy[UniverseId] = nil
 										SessionScopedSignal2(Copy)
@@ -528,19 +476,15 @@ return function(p1)
 										if Callback ~= nil then
 											Callback("accepted", StatusCode)
 										end
-										if p7 ~= nil then
-											startPolling(UniverseId, p7)
-											
-											return
+										if p5 ~= nil then
+											startPolling(UniverseId, p5)
 										end
 									else
-										if not IsStatusResultMatch and p6 < 3 then
+										if not IsStatusResultMatch and A < 3 then
 											task.delay(5, function()
-												-- upvalues: Count1 (upval), Count (upval), reconcile (upval), p6 (upval)
+												-- upvalues: Count1 (upval), Count (upval), reconcile (upval), A (upval)
 												if Count1 == Count then
-													reconcile(p6 + 1)
-													
-													return
+													reconcile(A + 1)
 												end
 											end)
 											
@@ -564,13 +508,13 @@ return function(p1)
 							end
 							
 							getTrack(UniverseId).isApplyPending = true
-							local v1 = 1
-							requestRating(UniverseId, getTrack(UniverseId).watchers > 0, function(p6)
-								-- upvalues: Count1 (upval), Count (upval), DataCacheModule (upval), UniverseId (upval), DataHydrationTypesModule (upval), StatusCode (copy), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), startPolling (upval), v1 (copy), reconcile (copy), getTrack (upval), SessionScopedSignal2_1 (upval)
+							local A = 1
+							requestRating(UniverseId, getTrack(UniverseId).watchers > 0, function(p5)
+								-- upvalues: Count1 (upval), Count (upval), DataCacheModule (upval), UniverseId (upval), DataHydrationTypesModule (upval), StatusCode (copy), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), startPolling (upval), A (copy), reconcile (copy), getTrack (upval), SessionScopedSignal2_1 (upval)
 								if Count1 ~= Count then return end
 								local IsStatusResultMatch = DataCacheModule.getItem((tostring(UniverseId))).status(false) == DataHydrationTypesModule.DataStatus.Ready
 								
-								if IsStatusResultMatch and p6 ~= nil and (p6.state == "applying" or p6.state == "applied") then
+								if IsStatusResultMatch and p5 ~= nil and (p5.state == "applying" or p5.state == "applied") then
 									local Copy = table.clone(SessionScopedSignal(false))
 									Copy[UniverseId] = nil
 									SessionScopedSignal2(Copy)
@@ -578,19 +522,15 @@ return function(p1)
 									if Callback ~= nil then
 										Callback("accepted", StatusCode)
 									end
-									if p6 ~= nil then
-										startPolling(UniverseId, p6)
-										
-										return
+									if p5 ~= nil then
+										startPolling(UniverseId, p5)
 									end
 								else
-									if not IsStatusResultMatch and v1 < 3 then
+									if not IsStatusResultMatch and A < 3 then
 										task.delay(5, function()
-											-- upvalues: Count1 (upval), Count (upval), reconcile (upval), v1 (upval)
+											-- upvalues: Count1 (upval), Count (upval), reconcile (upval), A (upval)
 											if Count1 == Count then
-												reconcile(v1 + 1)
-												
-												return
+												reconcile(A + 1)
 											end
 										end)
 										
@@ -627,8 +567,6 @@ return function(p1)
 								Callback("stale", StatusCode)
 							end
 							startPolling(UniverseId, nil)
-							
-							return
 						else
 							if StatusCode == 403 then
 								local Copy = table.clone(SessionScopedSignal3(false))
@@ -643,8 +581,6 @@ return function(p1)
 								end
 								if Callback ~= nil then
 									Callback("forbidden", StatusCode)
-									
-									return
 								end
 							else
 								local Copy = table.clone(SessionScopedSignal(false))
@@ -661,8 +597,6 @@ return function(p1)
 						end
 					end
 				end)
-				
-				return
 			end
 		end
 	}

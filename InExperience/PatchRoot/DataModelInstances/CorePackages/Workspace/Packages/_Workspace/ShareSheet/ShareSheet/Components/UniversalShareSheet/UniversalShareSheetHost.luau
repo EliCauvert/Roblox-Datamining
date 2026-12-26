@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ShareSheet").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script:FindFirstAncestor("ShareSheet").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -35,7 +38,7 @@ return ReactModule.memo(function()
 		end
 	end, { UseStateResult, UseResult })
 	local Action = if UseStateResult then UseStateResult.action else nil
-	local Config = if Action then {
+	local Data = if Action then {
 		onActivated = function()
 			-- upvalues: UseResult (copy), Action (copy)
 			UseResult()
@@ -61,7 +64,7 @@ return ReactModule.memo(function()
 		ShareSendResultSnackbar = if UseStateResult and UseOverlayResult then ReactRobloxModule.createPortal(ReactModule.createElement(FoundationModule.Snackbar_DEPRECATED, {
 			testId = "share-sheet-snackbar",
 			ZIndex = 999,
-			action = Config,
+			action = Data,
 			AnchorPoint = Vector2.new(0.5, 1),
 			Position = UDim2.new(0.5, 0, 1, -UseTokensResult.Padding.XLarge),
 			title = UseStateResult.title

@@ -1,4 +1,7 @@
-﻿local Groups = script:FindFirstAncestor("Groups")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -49,6 +52,13 @@ return ReactModule.memo(function(p1)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ShowOverview = p1.showOverview
 	local SelectedId = p1.selectedId
+	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		-- upvalues: SignalsModule (upval), GetSidebarEntryIdentifierModule (upval), p1 (copy)
+		return SignalsModule.createComputed(function(p2)
+			-- upvalues: GetSidebarEntryIdentifierModule (upval), p1 (upval)
+			return GetSidebarEntryIdentifierModule(p1.configKey, p2)
+		end)
+	end, { p1.configKey })))
 	local Element = ReactModule.createElement(FoundationModule.View, {
 		testId = "GroupSidebarPage.Sidebar",
 		LayoutOrder = 1,
@@ -65,13 +75,7 @@ return ReactModule.memo(function(p1)
 			isCompactTouch = p1.isCompactTouch
 		}),
 		Content = ReactModule.createElement(FoundationModule.View, { tag = "fill size-full-0", LayoutOrder = 2 }, {
-			Entry = sidebarEntry(p1, SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-				-- upvalues: SignalsModule (upval), GetSidebarEntryIdentifierModule (upval), p1 (copy)
-				return SignalsModule.createComputed(function(p2)
-					-- upvalues: GetSidebarEntryIdentifierModule (upval), p1 (upval)
-					return GetSidebarEntryIdentifierModule(p1.configKey, p2)
-				end)
-			end, { p1.configKey }))), ReactModule.createElement(GroupSidebarSkeletonModule))
+			Entry = sidebarEntry(p1, UseSignalStateResult, ReactModule.createElement(GroupSidebarSkeletonModule))
 		})
 	})
 	local Element1 = if ShowOverview then ReactModule.createElement(FoundationModule.View, {
@@ -81,22 +85,21 @@ return ReactModule.memo(function(p1)
 	}, {
 		Content = if SelectedId and SelectedId ~= "" then if FFlagEnableGroupHeader then communityPage(p1, SelectedId) else ReactModule.createElement(GroupOverviewPaneModule, { source = "communitySidebar", groupId = SelectedId }) else nil
 	}) else nil
+	local Element2 = if ShowOverview then ReactModule.createElement(FoundationModule.View, { tag = "row size-full" }, {
+		Sidebar = Element,
+		Divider = ReactModule.createElement(FoundationModule.Divider, {
+			LayoutOrder = 2,
+			testId = "GroupSidebarPage.Divider",
+			orientation = FoundationModule.Enums.Orientation.Vertical
+		}),
+		Overview = Element1
+	}) else Element
 	
 	return ReactModule.createElement(AppBloxModule.FullscreenPageWithSafeArea, {
 		includeStatusBar = true,
 		BackgroundColor3 = UseTokensResult.Color.Surface.Surface_0.Color3,
 		BackgroundTransparency = UseTokensResult.Color.Surface.Surface_0.Transparency
 	}, {
-		Layout = ReactModule.createElement(FoundationModule.View, { tag = "size-full", testId = "GroupSidebarPage" }, {
-			Content = if ShowOverview then ReactModule.createElement(FoundationModule.View, { tag = "row size-full" }, {
-				Sidebar = Element,
-				Divider = ReactModule.createElement(FoundationModule.Divider, {
-					LayoutOrder = 2,
-					testId = "GroupSidebarPage.Divider",
-					orientation = FoundationModule.Enums.Orientation.Vertical
-				}),
-				Overview = Element1
-			}) else Element
-		})
+		Layout = ReactModule.createElement(FoundationModule.View, { tag = "size-full", testId = "GroupSidebarPage" }, { Content = Element2 })
 	})
 end)

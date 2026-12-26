@@ -1,6 +1,9 @@
-﻿local UniverseActivationModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.UniverseActivation)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
 
-local function _(p1)
+local UniverseActivationModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.UniverseActivation)
+
+local function getEligibility(p1)
 	-- upvalues: UniverseActivationModule (copy)
 	return UniverseActivationModule.getUniverseActivationStore().getAndFetchEligibility(p1).data()
 end

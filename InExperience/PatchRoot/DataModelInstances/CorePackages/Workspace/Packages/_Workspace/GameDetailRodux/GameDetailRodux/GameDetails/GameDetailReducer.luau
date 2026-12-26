@@ -1,13 +1,16 @@
-﻿local GameDetailRodux = script:FindFirstAncestor("GameDetailRodux")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local GameDetailRodux = script:FindFirstAncestor("GameDetailRodux")
 local Immutable = require(GameDetailRodux.Parent.AppCommonLib).Immutable
 local AddGameDetailsModule = require(GameDetailRodux.GameDetails.AddGameDetails)
 
 return function(p1, p2)
 	-- upvalues: AddGameDetailsModule (copy), Immutable (copy)
-	local P0 = p1 or {}
+	local p3 = p1 or {}
 	
 	if p2.type == AddGameDetailsModule.name then
-		P0 = Immutable.JoinDictionaries(P0, p2.gameDetails)
+		p3 = Immutable.JoinDictionaries(p3, p2.gameDetails)
 	end
-	return P0
+	return p3
 end

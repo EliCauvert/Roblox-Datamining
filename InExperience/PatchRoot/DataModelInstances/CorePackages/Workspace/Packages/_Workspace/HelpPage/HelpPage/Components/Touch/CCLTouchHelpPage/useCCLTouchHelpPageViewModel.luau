@@ -1,4 +1,7 @@
-﻿local HelpPage = script:FindFirstAncestor("HelpPage")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local HelpPage = script:FindFirstAncestor("HelpPage")
 local Parent = HelpPage.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -17,7 +20,7 @@ local DeviceOrientationMode = RobloxAppEnumsModule.DeviceOrientationMode
 local function createMockLayout(UseTokensResult, SmallButtonSize: number)
 	local SmallButtonSizeRatio = SmallButtonSize / UseTokensResult.Size.Size_400
 	local ScaledSize = UseTokensResult.Size.Size_700 * SmallButtonSizeRatio
-	local Y = ScaledSize / 1.4142135623730951
+	local Y = ScaledSize / math.sqrt2
 	local X = SmallButtonSize * 20
 	local _Vector2 = Vector2.new(X, X / 2.1621621621621623)
 	local ScaledXSmall = UseTokensResult.Gap.XSmall * SmallButtonSizeRatio
@@ -112,14 +115,15 @@ return function()
 	end
 	local List = { AbilityAction1 }
 	
-	for _, slot in ipairs(Slots) do
-		table.insert(List, slot)
+	for _, Slot in ipairs(Slots) do
+		table.insert(List, Slot)
 	end
 	table.insert(List, {
 		id = "MoreActions",
 		label = "InGame.HelpMenu.GenericAction",
 		icon = FoundationModule.Enums.IconName.DiamondSimplified
 	})
+	local MockLayout = createMockLayout(UseTokensResult, UseTokensResult.Size.Size_500)
 	local IsXBelow: boolean = UseDeviceOrientationResult == DeviceOrientationMode.Portrait and (UseSignalStateResult.X < ConstantsModule.HELP_PAGE.TOUCH_OFFSETS.SMALL_SCREEN_CUTOFF_X or UseSignalStateResult.Y < ConstantsModule.HELP_PAGE.TOUCH_OFFSETS.SMALL_SCREEN_CUTOFF_Y)
 	local UseStateResult4 = if IsXBelow then UseStateResult else math.max(0, UseStateResult * 0.5 - 2 * UseTokensResult.Gap.Large)
 	local Y = UseStateResult4 / 2.1621621621621623
@@ -147,6 +151,6 @@ return function()
 		onSizeChanged = UseResult,
 		onLeftSizeChanged = UseResult1,
 		onRightSizeChanged = UseResult2,
-		mockLayout = createMockLayout(UseTokensResult, UseTokensResult.Size.Size_500)
+		mockLayout = MockLayout
 	}
 end

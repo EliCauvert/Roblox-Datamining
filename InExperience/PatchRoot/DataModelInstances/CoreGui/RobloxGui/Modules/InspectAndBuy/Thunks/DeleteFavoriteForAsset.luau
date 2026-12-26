@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local PromiseModule = require(CorePackages.Packages.Promise)
 local PerformFetch = require(CorePackages.Workspace.Packages.Http).PerformFetch
 local Parent = script.Parent.Parent
@@ -11,12 +14,12 @@ local AssetInfoModule = require(Parent.Models.AssetInfo)
 local CreateInspectAndBuyKeyMapperModule = require(Parent.createInspectAndBuyKeyMapper)
 local SendCounterModule = require(Parent.Thunks.SendCounter)
 local ConstantsModule = require(Parent.Constants)
-local list = { NetworkModule, AnalyticsModule }
+local List = { NetworkModule, AnalyticsModule }
 local DeleteFavoriteForAsset = CreateInspectAndBuyKeyMapperModule("deleteFavoriteForAsset")
 
 return function(p1)
-	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), AnalyticsModule (copy), DeleteFavoriteForAsset (copy), PerformFetch (copy), SetFavoriteAssetModule (copy), AssetInfoModule (copy), SetAssetsModule (copy), SendCounterModule (copy), ConstantsModule (copy), PromiseModule (copy)
-	return ThunkModule.new(script.Name, list, function(p2, p3)
+	-- upvalues: ThunkModule (copy), List (copy), NetworkModule (copy), AnalyticsModule (copy), DeleteFavoriteForAsset (copy), PerformFetch (copy), SetFavoriteAssetModule (copy), AssetInfoModule (copy), SetAssetsModule (copy), SendCounterModule (copy), ConstantsModule (copy), PromiseModule (copy)
+	return ThunkModule.new(script.Name, List, function(p2, p3)
 		-- upvalues: NetworkModule (upval), AnalyticsModule (upval), DeleteFavoriteForAsset (upval), p1 (copy), PerformFetch (upval), SetFavoriteAssetModule (upval), AssetInfoModule (upval), SetAssetsModule (upval), SendCounterModule (upval), ConstantsModule (upval), PromiseModule (upval)
 		local v1 = p3[NetworkModule]
 		local v2 = p3[AnalyticsModule]

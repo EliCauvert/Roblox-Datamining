@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -18,7 +21,7 @@ local Skeleton = FoundationModule.Skeleton
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
-local function _(p1)
+local function getIconName(p1) --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: IconName (copy)
 	return if p1.value == "2D" then IconName.SquareCheck elseif p1.value == "3D" then IconName.CubeVertexes else IconName.PlusLarge
 end
@@ -102,19 +105,19 @@ local function useChipExhaustionListener(Frame)
 end
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), useChipExhaustionListener (copy), IconName (copy), ReactModule (copy), Skeleton (copy), Radius (copy), View (copy), FFlagBuildFTUXChipFullBleedModule (copy), FFlagBuildExperienceFTUXChipLoadInAnimationModule (copy), AnimatedChipGroupContainerModule (copy), ChipGroup (copy), ChipSize (copy), ChipGroupVariant (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), useChipExhaustionListener (copy), IconName (copy), ReactModule (copy), Skeleton (copy), Radius (copy), View (copy), FFlagBuildFTUXChipFullBleedModule (copy), FFlagBuildExperienceFTUXChipLoadInAnimationModule (copy), AnimatedChipGroupContainerModule (copy), ChipGroup (copy), ChipSize (copy), ChipGroupVariant (copy), getIconName (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseChipExhaustionListenerResult = if FFlagBuildExperienceFTUXChipExhaustedTelemetryModule or FFlagBuildFTUXChipInfiniteScrollModule then useChipExhaustionListener(Frame) else nil
 	local Chips = {}
 	
-	for i, promptChip in Frame.promptChips do
+	for i, PromptChip in Frame.promptChips do
 		local OnActivatedFunction = Frame.onActivated
 		Chips[i] = {
-			text = promptChip.value,
-			leading = if promptChip.value == "2D" then IconName.SquareCheck elseif promptChip.value == "3D" then IconName.CubeVertexes else IconName.PlusLarge,
+			text = PromptChip.value,
+			leading = getIconName(PromptChip),
 			onActivated = if OnActivatedFunction == nil then nil else function()
-				-- upvalues: OnActivatedFunction (copy), promptChip (copy)
-				OnActivatedFunction(promptChip)
+				-- upvalues: OnActivatedFunction (copy), PromptChip (copy)
+				OnActivatedFunction(PromptChip)
 			end
 		}
 	end

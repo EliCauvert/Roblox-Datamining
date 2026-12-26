@@ -1,4 +1,7 @@
-﻿local IXPServiceWrapper = require(script.Parent.Parent.Parent.Parent.IXPServiceWrapper).IXPServiceWrapper
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local IXPServiceWrapper = require(script.Parent.Parent.Parent.Parent.IXPServiceWrapper).IXPServiceWrapper
 local NewUpsellModalExperimentForDesktopV2 = game:DefineFastFlag("NewUpsellModalExperimentForDesktopV2", false)
 local DesktopUpsellIXPLayer = game:DefineFastString("DesktopUpsellIXPLayer", "Payments.Optimization.InExperienceUpsell.Desktop.UI")
 local Variants = { Control = 0, OpenRobuxStore = 1, OpenPaymentsPage = 2 }
@@ -19,8 +22,6 @@ return {
 		-- upvalues: NewUpsellModalExperimentForDesktopV2 (copy), IXPServiceWrapper (copy), DesktopUpsellIXPLayer (copy)
 		if NewUpsellModalExperimentForDesktopV2 then
 			IXPServiceWrapper:LogUserLayerExposure(DesktopUpsellIXPLayer)
-			
-			return
 		end
 	end,
 	shouldShowNewModal = function(): boolean

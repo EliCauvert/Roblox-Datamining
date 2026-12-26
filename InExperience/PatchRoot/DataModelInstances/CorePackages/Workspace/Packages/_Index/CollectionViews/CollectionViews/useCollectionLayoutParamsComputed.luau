@@ -1,4 +1,7 @@
-﻿local CollectionViews = script:FindFirstAncestor("CollectionViews")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local CollectionViews = script:FindFirstAncestor("CollectionViews")
 local Parent = CollectionViews.Parent
 local ReactModule = require(Parent.React)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
@@ -12,11 +15,11 @@ local DiscoveryTypesModule = require(Parent.DiscoveryTypes)
 local LuaAppFixComputedSideMarginResponsiveBreakpoint = game:DefineFastFlag("LuaAppFixComputedSideMarginResponsiveBreakpoint", false)
 local CollectionLayoutCalculatorsModule = require(CollectionViews.CollectionLayoutCalculators)
 local _ = require(CollectionViews.CollectionViewTypes)
-local GAMECAROUSELSIDECOMPACTPADDING = DiscoveryTypesModule.Constants.GAME_CAROUSEL_SIDE_COMPACT_PADDING
-local GAMECAROUSELSIDEWIDEPADDING = DiscoveryTypesModule.Constants.GAME_CAROUSEL_SIDE_WIDE_PADDING
+local GameCarouselSideCompactPadding = DiscoveryTypesModule.Constants.GAME_CAROUSEL_SIDE_COMPACT_PADDING
+local GameCarouselSideWidePadding = DiscoveryTypesModule.Constants.GAME_CAROUSEL_SIDE_WIDE_PADDING
 
 return function(Frame: Frame, p1)
-	-- upvalues: CollectionLayoutCalculatorsModule (copy), UseTokensFunction (copy), UsePreferredInputFunction (copy), UseAppPolicyFunction (copy), ReactModule (copy), SignalsModule (copy), UseBreakpointXOrSmallerFunction (copy), LuaAppFixComputedSideMarginResponsiveBreakpoint (copy), ResponsiveModule (copy), DisplayModule (copy), GAMECAROUSELSIDECOMPACTPADDING (copy), GAMECAROUSELSIDEWIDEPADDING (copy)
+	-- upvalues: CollectionLayoutCalculatorsModule (copy), UseTokensFunction (copy), UsePreferredInputFunction (copy), UseAppPolicyFunction (copy), ReactModule (copy), SignalsModule (copy), UseBreakpointXOrSmallerFunction (copy), LuaAppFixComputedSideMarginResponsiveBreakpoint (copy), ResponsiveModule (copy), DisplayModule (copy), GameCarouselSideCompactPadding (copy), GameCarouselSideWidePadding (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UsePreferredInputResult = UsePreferredInputFunction()
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
@@ -41,10 +44,18 @@ return function(Frame: Frame, p1)
 		return SignalsModule.createSignal((UseMemoResult1(false)))
 	end, {})
 	local UseMemoResult4 = ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), p1 (copy), UseAppPolicyResult (copy), UseMemoResult (copy), GAMECAROUSELSIDECOMPACTPADDING (upval), GAMECAROUSELSIDEWIDEPADDING (upval), UseMemoResult1 (copy), UseMemoResult3 (copy), CollectionLayoutCalculatorsModule (copy), UseTokensResult (copy)
+		-- upvalues: SignalsModule (upval), p1 (copy), UseAppPolicyResult (copy), UseMemoResult (copy), GameCarouselSideCompactPadding (upval), GameCarouselSideWidePadding (upval), UseMemoResult1 (copy), UseMemoResult3 (copy), CollectionLayoutCalculatorsModule (copy), UseTokensResult (copy)
 		return SignalsModule.createComputed(function(p2)
-			-- upvalues: p1 (upval), UseAppPolicyResult (upval), UseMemoResult (upval), GAMECAROUSELSIDECOMPACTPADDING (upval), GAMECAROUSELSIDEWIDEPADDING (upval), UseMemoResult1 (upval), UseMemoResult3 (upval), CollectionLayoutCalculatorsModule (upval), UseTokensResult (upval)
-			return if p1 then p1 elseif UseAppPolicyResult then CollectionLayoutCalculatorsModule.calculateSideMargin(UseMemoResult3(p2), UseTokensResult, (UseMemoResult1(p2))) elseif UseMemoResult(p2) then GAMECAROUSELSIDECOMPACTPADDING else GAMECAROUSELSIDEWIDEPADDING
+			-- upvalues: p1 (upval), UseAppPolicyResult (upval), UseMemoResult (upval), GameCarouselSideCompactPadding (upval), GameCarouselSideWidePadding (upval), UseMemoResult1 (upval), UseMemoResult3 (upval), CollectionLayoutCalculatorsModule (upval), UseTokensResult (upval)
+			if p1 then
+				return p1
+			elseif UseAppPolicyResult then
+				local UseMemoResultResult = UseMemoResult1(p2)
+				
+				return CollectionLayoutCalculatorsModule.calculateSideMargin(UseMemoResult3(p2), UseTokensResult, UseMemoResultResult)
+			else
+				return if UseMemoResult(p2) then GameCarouselSideCompactPadding else GameCarouselSideWidePadding
+			end
 		end)
 	end, {
 		UseMemoResult1, UseMemoResult3, UseMemoResult, p1,
@@ -54,7 +65,9 @@ return function(Frame: Frame, p1)
 		-- upvalues: SignalsModule (upval), UseMemoResult1 (copy), UseMemoResult3 (copy), CollectionLayoutCalculatorsModule (copy), UseTokensResult (copy)
 		return SignalsModule.createComputed(function(p2)
 			-- upvalues: UseMemoResult1 (upval), UseMemoResult3 (upval), CollectionLayoutCalculatorsModule (upval), UseTokensResult (upval)
-			return CollectionLayoutCalculatorsModule.calculateColumnGap(UseMemoResult3(p2), UseTokensResult, (UseMemoResult1(p2)))
+			local UseMemoResultResult = UseMemoResult1(p2)
+			
+			return CollectionLayoutCalculatorsModule.calculateColumnGap(UseMemoResult3(p2), UseTokensResult, UseMemoResultResult)
 		end)
 	end, {
 		UseMemoResult1,
@@ -66,7 +79,10 @@ return function(Frame: Frame, p1)
 		-- upvalues: SignalsModule (upval), UseMemoResult3 (copy), UseMemoResult4 (copy), UseMemoResult5 (copy), CollectionLayoutCalculatorsModule (copy), UseTokensResult (copy)
 		return SignalsModule.createComputed(function(p3)
 			-- upvalues: UseMemoResult3 (upval), UseMemoResult4 (upval), UseMemoResult5 (upval), CollectionLayoutCalculatorsModule (upval), p2 (copy), UseTokensResult (upval)
-			return CollectionLayoutCalculatorsModule.calculateNumColumns(UseMemoResult3(p3), UseMemoResult4(p3), UseMemoResult5(p3), p2, UseTokensResult)
+			local UseMemoResultResult = UseMemoResult3(p3)
+			local UseMemoResultResult1 = UseMemoResult4(p3)
+			
+			return CollectionLayoutCalculatorsModule.calculateNumColumns(UseMemoResultResult, UseMemoResultResult1, UseMemoResult5(p3), p2, UseTokensResult)
 		end)
 	end, {
 		UseMemoResult3,

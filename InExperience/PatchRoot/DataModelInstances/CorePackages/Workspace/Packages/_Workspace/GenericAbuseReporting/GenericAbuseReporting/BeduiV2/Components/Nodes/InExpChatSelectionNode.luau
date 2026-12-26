@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.6ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local DashModule = require(Parent.Dash)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -40,7 +43,7 @@ local UseAbuseReportAnalyticsFunction = AbuseReportAnalyticsContextModule.useAbu
 local UseLayoutSlotsFunction = LayoutSlotsModule.useLayoutSlots
 local FixChatSelectorDropdownPadding = game:DefineFastFlag("FixChatSelectorDropdownPadding", false)
 
-local function _(Id, p1)
+local function useScrollToSelected(Id, p1)
 	-- upvalues: ReactModule (copy), ScrollToItemModule (copy)
 	ReactModule.useEffect(function()
 		-- upvalues: Id (copy), p1 (copy), ScrollToItemModule (upval)
@@ -52,31 +55,27 @@ local function _(Id, p1)
 		
 		if not ScrollingFrame then return end
 		local Flag = false
-		local config = { current = ScrollingFrame.Parent }
-		local config1 = { current = CurrentEntry }
+		local Data = { current = ScrollingFrame.Parent }
+		local Data1 = { current = CurrentEntry }
 		
-		local function _()
-			-- upvalues: Flag (ref), ScrollToItemModule (upval), config (copy), config1 (copy)
+		local function performScroll() --[[ Line: 75 | Recovered 1 call inlined by the compiler ]]
+			-- upvalues: Flag (ref), ScrollToItemModule (upval), Data (copy), Data1 (copy)
 			if not Flag then
-				ScrollToItemModule(config, config1)
-				
-				return
+				ScrollToItemModule(Data, Data1)
 			end
 		end
 		
 		if CurrentEntry.AbsoluteSize.Y > 0 then
-			if not Flag then
-				ScrollToItemModule(config, config1)
-			end
+			performScroll()
 		else
 			local Connection = nil
 			Connection = CurrentEntry:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-				-- upvalues: CurrentEntry (copy), Connection (ref), Flag (ref), ScrollToItemModule (upval), config (copy), config1 (copy)
+				-- upvalues: CurrentEntry (copy), Connection (ref), Flag (ref), ScrollToItemModule (upval), Data (copy), Data1 (copy)
 				if CurrentEntry.AbsoluteSize.Y > 0 then
 					Connection:Disconnect()
 					
 					if Flag then return end
-					ScrollToItemModule(config, config1)
+					ScrollToItemModule(Data, Data1)
 				end
 			end)
 			task.delay(2, function()
@@ -93,7 +92,7 @@ local function _(Id, p1)
 	end, { Id })
 end
 
-local REPORTMESSAGENOTSHOWNITEMID = UseInExpCustomSubmitModule.REPORT_MESSAGE_NOT_SHOWN_ITEM_ID
+local ReportMessageNotShownItemId = UseInExpCustomSubmitModule.REPORT_MESSAGE_NOT_SHOWN_ITEM_ID
 
 local function LoadingContent()
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), Sheet (copy), View (copy), DashModule (copy), Skeleton (copy), Radius (copy)
@@ -135,7 +134,7 @@ local function ErrorContent(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), UseArTranslationFunction (copy), UseAbuseReportAnalyticsFunction (copy), UseLayoutSlotsFunction (copy), UseGroupedListLoaderFunction (copy), ScrollToItemModule (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy), FormatErrorDetailForAnalyticsFunction (copy), DashModule (copy), REPORTMESSAGENOTSHOWNITEMID (copy), UseInExpFocusNavigationRefsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), LoadingContent (copy), ErrorContent (copy), Sheet (copy), View (copy), TextWithTranslationModule (copy), Text (copy), FixChatSelectorDropdownPadding (copy), InExpDropdownWithPopoverModule (copy), List (copy), Icon (copy), IconName (copy), IconVariant (copy), ListItemInputType (copy), FooterModule (copy), DialogSize (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
+	-- upvalues: ReactModule (copy), UseArTranslationFunction (copy), UseAbuseReportAnalyticsFunction (copy), UseLayoutSlotsFunction (copy), UseGroupedListLoaderFunction (copy), ScrollToItemModule (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy), FormatErrorDetailForAnalyticsFunction (copy), DashModule (copy), ReportMessageNotShownItemId (copy), UseInExpFocusNavigationRefsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), LoadingContent (copy), ErrorContent (copy), Sheet (copy), View (copy), TextWithTranslationModule (copy), Text (copy), FixChatSelectorDropdownPadding (copy), InExpDropdownWithPopoverModule (copy), List (copy), Icon (copy), IconName (copy), IconVariant (copy), ListItemInputType (copy), FooterModule (copy), DialogSize (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(p1.initialValue or nil)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
@@ -162,31 +161,27 @@ return ReactModule.memo(function(p1)
 		
 		if not ScrollingFrame then return end
 		local Flag = false
-		local config = { current = ScrollingFrame.Parent }
-		local config1 = { current = CurrentEntry }
+		local Data = { current = ScrollingFrame.Parent }
+		local Data1 = { current = CurrentEntry }
 		
-		local function _()
-			-- upvalues: Flag (ref), ScrollToItemModule (upval), config (copy), config1 (copy)
+		local function performScroll() --[[ Line: 75 | Recovered 1 call inlined by the compiler ]]
+			-- upvalues: Flag (ref), ScrollToItemModule (upval), Data (copy), Data1 (copy)
 			if not Flag then
-				ScrollToItemModule(config, config1)
-				
-				return
+				ScrollToItemModule(Data, Data1)
 			end
 		end
 		
 		if CurrentEntry.AbsoluteSize.Y > 0 then
-			if not Flag then
-				ScrollToItemModule(config, config1)
-			end
+			performScroll()
 		else
 			local Connection = nil
 			Connection = CurrentEntry:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-				-- upvalues: CurrentEntry (copy), Connection (ref), Flag (ref), ScrollToItemModule (upval), config (copy), config1 (copy)
+				-- upvalues: CurrentEntry (copy), Connection (ref), Flag (ref), ScrollToItemModule (upval), Data (copy), Data1 (copy)
 				if CurrentEntry.AbsoluteSize.Y > 0 then
 					Connection:Disconnect()
 					
 					if Flag then return end
-					ScrollToItemModule(config, config1)
+					ScrollToItemModule(Data, Data1)
 				end
 			end)
 			task.delay(2, function()
@@ -209,7 +204,7 @@ return ReactModule.memo(function(p1)
 		local ScrollingFrame = Current:FindFirstChildWhichIsA("ScrollingFrame", true)
 		
 		if not ScrollingFrame then return end
-		local function checkScrollbar()
+		local function checkScrollbar() --[[ Line: 224 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: UseRefResult3 (upval), ScrollingFrame (copy)
 			UseRefResult3.current = ScrollingFrame.AbsoluteWindowSize.Y < ScrollingFrame.AbsoluteCanvasSize.Y
 		end
@@ -221,7 +216,7 @@ return ReactModule.memo(function(p1)
 			end
 		end
 		
-		UseRefResult3.current = ScrollingFrame.AbsoluteWindowSize.Y < ScrollingFrame.AbsoluteCanvasSize.Y
+		checkScrollbar()
 		local Connection = ScrollingFrame:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(checkScrollbar)
 		local Connection1 = ScrollingFrame:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(checkScrollbar)
 		local Connection2 = ScrollingFrame:GetPropertyChangedSignal("CanvasPosition"):Connect(onScroll)
@@ -245,17 +240,17 @@ return ReactModule.memo(function(p1)
 			})
 		end
 	end, { UseGroupedListLoaderResult.error, SendEventFunction })
-	local v1 = #Data > 1
+	local Enabled = #Data > 1
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult1 (copy), UseStateResult (copy), Data (copy)
 		if UseStateResult1 then
 			return UseStateResult1
 		end
 		if UseStateResult then
-			for _, entry in ipairs(Data) do
-				for _, item in ipairs(entry.items) do
-					if item.id == UseStateResult then
-						return entry.id
+			for _, Entry in ipairs(Data) do
+				for _, Item in ipairs(Entry.items) do
+					if Item.id == UseStateResult then
+						return Entry.id
 					end
 				end
 			end
@@ -263,7 +258,7 @@ return ReactModule.memo(function(p1)
 		return Data[1] and Data[1].id or nil
 	end, { UseStateResult1, UseStateResult, Data })
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: Data (copy), DashModule (upval), UseMemoResult (copy), p1 (copy), REPORTMESSAGENOTSHOWNITEMID (upval)
+		-- upvalues: Data (copy), DashModule (upval), UseMemoResult (copy), p1 (copy), ReportMessageNotShownItemId (upval)
 		if #Data == 0 then
 			return {}
 		end
@@ -273,14 +268,13 @@ return ReactModule.memo(function(p1)
 		end)
 		local List = if p1.reportMessageNotShownText and p1.reportMessageNotShownText ~= "" then {
 			{
-				id = REPORTMESSAGENOTSHOWNITEMID,
+				id = ReportMessageNotShownItemId,
 				label = p1.reportMessageNotShownText
 			}
 		} else {}
-		local Iterator = ipairs
-		local Items = FindResult and FindResult.items or {}
-		for _, value in Iterator(Items) do
-			table.insert(List, value)
+		
+		for _, Value in ipairs(FindResult and FindResult.items or {}) do
+			table.insert(List, Value)
 		end
 		return List
 	end, { Data, UseMemoResult, p1.reportMessageNotShownText })
@@ -294,19 +288,15 @@ return ReactModule.memo(function(p1)
 		if not CurrentEntry then return end
 		local Flag = false
 		
-		local function _()
+		local function performScroll() --[[ Line: 317 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Flag (ref), ScrollToItemModule (upval), UseRefResult5 (upval), CurrentEntry (copy)
 			if not Flag then
 				ScrollToItemModule(UseRefResult5, { current = CurrentEntry })
-				
-				return
 			end
 		end
 		
 		if CurrentEntry.AbsoluteSize.Y > 0 then
-			if not Flag then
-				ScrollToItemModule(UseRefResult5, { current = CurrentEntry })
-			end
+			performScroll()
 		else
 			local Connection = nil
 			Connection = CurrentEntry:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
@@ -360,14 +350,125 @@ return ReactModule.memo(function(p1)
 		end)
 	end, { Data })
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy), REPORTMESSAGENOTSHOWNITEMID (upval), UseRefResult (copy), p1 (copy), UseResult (copy)
-		UseStateResult2(REPORTMESSAGENOTSHOWNITEMID)
+		-- upvalues: UseStateResult2 (copy), ReportMessageNotShownItemId (upval), UseRefResult (copy), p1 (copy), UseResult (copy)
+		UseStateResult2(ReportMessageNotShownItemId)
 		UseRefResult.current = {
-			id = REPORTMESSAGENOTSHOWNITEMID,
+			id = ReportMessageNotShownItemId,
 			label = p1.reportMessageNotShownText
 		}
 		UseResult()
 	end, { UseResult })
+	local Element = if UseGroupedListLoaderResult.loading then ReactModule.createElement(LoadingContent) elseif UseGroupedListLoaderResult.error then ReactModule.createElement(ErrorContent, {
+		retry = UseGroupedListLoaderResult.retry,
+		errorText = p1.errorText,
+		retryButtonText = p1.retryButtonText
+	}) elseif #UseMemoResult1 == 0 then ReactModule.createElement(Sheet.Content, nil, {
+		Empty = ReactModule.createElement(View, {
+			tag = "col align-x-center align-y-center gap-medium size-full"
+		}, {
+			Empty = ReactModule.createElement(TextWithTranslationModule, { tag = "auto-xy", LayoutOrder = 1, input = p1.emptyText }),
+			ReportAMessageNotShown = ReactModule.createElement(Text, {
+				RichText = true,
+				tag = "auto-xy padding-small text-wrap text-align-x-center radius-medium",
+				LayoutOrder = 2,
+				Text = `<u>{TranslateIntoStringFunction(p1.reportMessageNotShownText)}</u>`,
+				onActivated = UseResult2
+			})
+		})
+	}) else ReactModule.createElement(Sheet.Content, { isContentFullBleed = true, ref = UseRefResult5 }, {
+		ChannelDropdown = if FixChatSelectorDropdownPadding and Enabled then ReactModule.createElement(View, {
+			tag = "auto-xy padding-x-xlarge padding-top-xsmall",
+			LayoutOrder = 1
+		}, ReactModule.createElement(InExpDropdownWithPopoverModule, {
+			LayoutOrder = 1,
+			value = UseMemoResult,
+			items = UseMemoResult2,
+			onOpenChange = UseStateResult2_3,
+			onItemChanged = function(p2)
+				-- upvalues: UseMemoResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), SendEventFunction (copy), TelemetryEventType (upval), Data (copy)
+				local UseMemoResult1 = UseMemoResult or ""
+				local Text = tostring(p2)
+				UseStateResult2(nil)
+				UseStateResult2_1(Text)
+				SendEventFunction({
+					sub_event_type = TelemetryEventType.TextChannelSwitch,
+					text_channel_switch_detail = {
+						previous_channel_name = UseMemoResult1,
+						new_channel_name = Text,
+						channel_count = #Data
+					}
+				})
+			end
+		})) elseif Enabled then ReactModule.createElement(InExpDropdownWithPopoverModule, {
+			LayoutOrder = 1,
+			value = UseMemoResult,
+			items = UseMemoResult2,
+			onOpenChange = UseStateResult2_3,
+			onItemChanged = function(p2)
+				-- upvalues: UseMemoResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), SendEventFunction (copy), TelemetryEventType (upval), Data (copy)
+				local UseMemoResult1 = UseMemoResult or ""
+				local Text = tostring(p2)
+				UseStateResult2(nil)
+				UseStateResult2_1(Text)
+				SendEventFunction({
+					sub_event_type = TelemetryEventType.TextChannelSwitch,
+					text_channel_switch_detail = {
+						previous_channel_name = UseMemoResult1,
+						new_channel_name = Text,
+						channel_count = #Data
+					}
+				})
+			end
+		}) else nil,
+		ItemList = ReactModule.createElement(List.Root, {
+			LayoutOrder = 2,
+			hasDivider = { hasDivider = true, isInset = false },
+			isContained = { isContained = false, hasMargin = true }
+		}, {
+			DashModule.map(UseMemoResult1, function(Current, LayoutOrder)
+				-- upvalues: ReactModule (upval), Icon (upval), IconName (upval), IconVariant (upval), List (upval), TranslateIntoStringFunction (copy), UseStateResult2 (copy), UseRefResult (copy), SendEventFunction (copy), TelemetryEventType (upval), UseMemoResult1 (copy), UseRefResult3 (copy), UseRefResult4 (copy), ListItemInputType (upval), UseStateResult (copy), UseRefResult1 (copy)
+				local Element = if Current.meta and Current.meta.presetId and Current.meta.presetId ~= "" then ReactModule.createElement(Icon, {
+					name = IconName.LightningBolt,
+					variant = IconVariant.Filled
+				}) else nil
+				
+				return ReactModule.createElement(List.Item, {
+					description = TranslateIntoStringFunction(Current.label),
+					trailing = Element,
+					onActivated = {
+						onActivated = function()
+							-- upvalues: UseStateResult2 (upval), Current (copy), UseRefResult (upval), SendEventFunction (upval), TelemetryEventType (upval), LayoutOrder (copy), UseMemoResult1 (upval), UseRefResult3 (upval), UseRefResult4 (upval)
+							UseStateResult2(Current.id)
+							UseRefResult.current = Current
+							SendEventFunction({
+								sub_event_type = TelemetryEventType.SelectItem,
+								select_item_detail = {
+									selected_index = LayoutOrder,
+									selected_id = Current.id,
+									list_length = #UseMemoResult1,
+									has_scroll = UseRefResult3.current,
+									did_scroll = UseRefResult4.current
+								}
+							})
+						end,
+						inputType = ListItemInputType.Radio,
+						isChecked = UseStateResult == Current.id
+					},
+					LayoutOrder = LayoutOrder,
+					ref = function(p2)
+						-- upvalues: UseRefResult1 (upval), Current (copy)
+						UseRefResult1.current[Current.id] = p2
+					end,
+					key = Current.id
+				})
+			end)
+		}),
+		Footer = p1.footerItems and ReactModule.createElement(FooterModule, {
+			additionalTag = "padding-top-medium",
+			layoutOrder = 3,
+			footerItems = p1.footerItems
+		})
+	})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Content = ReactModule.createElement(Layout, { body = nil, actions = nil }),
@@ -385,8 +486,6 @@ return ReactModule.memo(function(p1)
 					
 					if p1.onNext then
 						p1.onNext(UseStateResult, UseRefResult.current)
-						
-						return
 					end
 				elseif p1.goBack then
 					p1.goBack()
@@ -399,116 +498,8 @@ return ReactModule.memo(function(p1)
 					Text = TranslateIntoStringFunction(p1.title)
 				})
 			}),
-			SheetContent = if UseGroupedListLoaderResult.loading then ReactModule.createElement(LoadingContent) elseif UseGroupedListLoaderResult.error then ReactModule.createElement(ErrorContent, {
-				retry = UseGroupedListLoaderResult.retry,
-				errorText = p1.errorText,
-				retryButtonText = p1.retryButtonText
-			}) elseif #UseMemoResult1 == 0 then ReactModule.createElement(Sheet.Content, nil, {
-				Empty = ReactModule.createElement(View, {
-					tag = "col align-x-center align-y-center gap-medium size-full"
-				}, {
-					Empty = ReactModule.createElement(TextWithTranslationModule, { tag = "auto-xy", LayoutOrder = 1, input = p1.emptyText }),
-					ReportAMessageNotShown = ReactModule.createElement(Text, {
-						RichText = true,
-						tag = "auto-xy padding-small text-wrap text-align-x-center radius-medium",
-						LayoutOrder = 2,
-						Text = `<u>{TranslateIntoStringFunction(p1.reportMessageNotShownText)}</u>`,
-						onActivated = UseResult2
-					})
-				})
-			}) else ReactModule.createElement(Sheet.Content, { isContentFullBleed = true, ref = UseRefResult5 }, {
-				ChannelDropdown = if FixChatSelectorDropdownPadding and v1 then ReactModule.createElement(View, {
-					tag = "auto-xy padding-x-xlarge padding-top-xsmall",
-					LayoutOrder = 1
-				}, ReactModule.createElement(InExpDropdownWithPopoverModule, {
-					LayoutOrder = 1,
-					value = UseMemoResult,
-					items = UseMemoResult2,
-					onOpenChange = UseStateResult2_3,
-					onItemChanged = function(p2)
-						-- upvalues: UseMemoResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), SendEventFunction (copy), TelemetryEventType (upval), Data (copy)
-						local UseMemoResult1 = UseMemoResult or ""
-						local Text = tostring(p2)
-						UseStateResult2(nil)
-						UseStateResult2_1(Text)
-						SendEventFunction({
-							sub_event_type = TelemetryEventType.TextChannelSwitch,
-							text_channel_switch_detail = {
-								previous_channel_name = UseMemoResult1,
-								new_channel_name = Text,
-								channel_count = #Data
-							}
-						})
-					end
-				})) elseif v1 then ReactModule.createElement(InExpDropdownWithPopoverModule, {
-					LayoutOrder = 1,
-					value = UseMemoResult,
-					items = UseMemoResult2,
-					onOpenChange = UseStateResult2_3,
-					onItemChanged = function(p2)
-						-- upvalues: UseMemoResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), SendEventFunction (copy), TelemetryEventType (upval), Data (copy)
-						local UseMemoResult1 = UseMemoResult or ""
-						local Text = tostring(p2)
-						UseStateResult2(nil)
-						UseStateResult2_1(Text)
-						SendEventFunction({
-							sub_event_type = TelemetryEventType.TextChannelSwitch,
-							text_channel_switch_detail = {
-								previous_channel_name = UseMemoResult1,
-								new_channel_name = Text,
-								channel_count = #Data
-							}
-						})
-					end
-				}) else nil,
-				ItemList = ReactModule.createElement(List.Root, {
-					LayoutOrder = 2,
-					hasDivider = { hasDivider = true, isInset = false },
-					isContained = { isContained = false, hasMargin = true }
-				}, {
-					DashModule.map(UseMemoResult1, function(Current, LayoutOrder)
-						-- upvalues: ReactModule (upval), Icon (upval), IconName (upval), IconVariant (upval), List (upval), TranslateIntoStringFunction (copy), UseStateResult2 (copy), UseRefResult (copy), SendEventFunction (copy), TelemetryEventType (upval), UseMemoResult1 (copy), UseRefResult3 (copy), UseRefResult4 (copy), ListItemInputType (upval), UseStateResult (copy), UseRefResult1 (copy)
-						return ReactModule.createElement(List.Item, {
-							description = TranslateIntoStringFunction(Current.label),
-							trailing = if Current.meta and Current.meta.presetId and Current.meta.presetId ~= "" then ReactModule.createElement(Icon, {
-								name = IconName.LightningBolt,
-								variant = IconVariant.Filled
-							}) else nil,
-							onActivated = {
-								onActivated = function()
-									-- upvalues: UseStateResult2 (upval), Current (copy), UseRefResult (upval), SendEventFunction (upval), TelemetryEventType (upval), LayoutOrder (copy), UseMemoResult1 (upval), UseRefResult3 (upval), UseRefResult4 (upval)
-									UseStateResult2(Current.id)
-									UseRefResult.current = Current
-									SendEventFunction({
-										sub_event_type = TelemetryEventType.SelectItem,
-										select_item_detail = {
-											selected_index = LayoutOrder,
-											selected_id = Current.id,
-											list_length = #UseMemoResult1,
-											has_scroll = UseRefResult3.current,
-											did_scroll = UseRefResult4.current
-										}
-									})
-								end,
-								inputType = ListItemInputType.Radio,
-								isChecked = UseStateResult == Current.id
-							},
-							LayoutOrder = LayoutOrder,
-							ref = function(p2)
-								-- upvalues: UseRefResult1 (upval), Current (copy)
-								UseRefResult1.current[Current.id] = p2
-							end,
-							key = Current.id
-						})
-					end)
-				}),
-				Footer = p1.footerItems and ReactModule.createElement(FooterModule, {
-					additionalTag = "padding-top-medium",
-					layoutOrder = 3,
-					footerItems = p1.footerItems
-				})
-			}),
-			SheetActions = if UseGroupedListLoaderResult.loading or UseGroupedListLoaderResult.error or UseStateResult == nil or UseStateResult == REPORTMESSAGENOTSHOWNITEMID and #UseMemoResult1 <= 0 then nil else ReactModule.createElement(Sheet.Actions, nil, {
+			SheetContent = Element,
+			SheetActions = if UseGroupedListLoaderResult.loading or UseGroupedListLoaderResult.error or UseStateResult == nil or UseStateResult == ReportMessageNotShownItemId and #UseMemoResult1 <= 0 then nil else ReactModule.createElement(Sheet.Actions, nil, {
 				Button = ReactModule.createElement(Button, {
 					variant = ButtonVariant.Emphasis,
 					text = TranslateIntoStringFunction(p1.nextButtonText),

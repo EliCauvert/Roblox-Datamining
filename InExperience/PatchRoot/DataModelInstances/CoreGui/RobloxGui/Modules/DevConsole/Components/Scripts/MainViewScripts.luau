@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local Components = script.Parent.Parent.Parent.Components
@@ -53,13 +56,13 @@ function MainViewScripts.render(p1)
 	local ServerSearchTerm = p1.props.serverSearchTerm
 	local OrderedCheckboxState = {}
 	
-	for i, name in ipairs(Names) do
-		local ServerTypeFilter = ServerTypeFilters[name]
+	for i, Name in ipairs(Names) do
+		local ServerTypeFilter = ServerTypeFilters[Name]
 		
 		if ServerTypeFilter == nil then
 			ServerTypeFilter = true
 		end
-		OrderedCheckboxState[i] = { name = name, state = ServerTypeFilter }
+		OrderedCheckboxState[i] = { name = Name, state = ServerTypeFilter }
 	end
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,

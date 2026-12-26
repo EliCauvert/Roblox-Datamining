@@ -1,7 +1,11 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local HttpService = game:GetService("HttpService")
 local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+local Parent = PurchasePrompt.Parent
 local _ = require(PurchasePrompt.types)
-local FFlagEnableNotificationsBuyModalSurface = require(PurchasePrompt.Parent.SharedFlags).FFlagEnableNotificationsBuyModalSurface
+local FFlagEnableNotificationsBuyModalSurface = require(Parent.SharedFlags).FFlagEnableNotificationsBuyModalSurface
 
 local function appendDiscountsToObjectText(Text: string, Discounts): string?
 	-- upvalues: HttpService (copy)
@@ -28,22 +32,22 @@ return function(p1, p2)
 	end
 	local Discounts = {}
 	
-	for _, offer in p2.Offers do
-		if type(offer) == "table" and type(offer.Id) == "string" and offer.Id ~= "" then
-			table.insert(Discounts, { source = "Offer", discountId = offer.Id })
+	for _, Offer in p2.Offers do
+		if type(Offer) == "table" and type(Offer.Id) == "string" and Offer.Id ~= "" then
+			table.insert(Discounts, { source = "Offer", discountId = Offer.Id })
 		end
 	end
 	if #Discounts == 0 then
 		return p1
 	end
-	local t = nil
+	local T = nil
 	if type(p1) == "string" and p1 ~= "" then
 		local Success, Result = pcall(HttpService.JSONDecode, HttpService, p1)
 		
 		if not Success or type(Result) ~= "table" then
 			return p1
 		end
-		t = Result
+		T = Result
 		
 		if FFlagEnableNotificationsBuyModalSurface and Result.discounts == nil then
 			local AppendDiscountsToObjectTextResult = appendDiscountsToObjectText(p1, Discounts)
@@ -53,10 +57,10 @@ return function(p1, p2)
 			end
 		end
 	else
-		t = {}
+		T = {}
 	end
-	t.discounts = Discounts
-	local Success1, Result1 = pcall(HttpService.JSONEncode, HttpService, t)
+	T.discounts = Discounts
+	local Success1, Result1 = pcall(HttpService.JSONEncode, HttpService, T)
 	
 	return if Success1 and type(Result1) == "string" then Result1 else p1
 end

@@ -1,4 +1,7 @@
-﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local DependenciesModule = require(FriendsLanding.dependencies)
 local Parent = FriendsLanding.Parent
 local IXPServiceWrapper = require(Parent.IXPServiceWrapper).IXPServiceWrapper
@@ -24,8 +27,8 @@ local FFlagFriendsPageUserListCtaEnabledModule = require(FriendsLanding.Flags.FF
 local EntityType = if FFlagFriendsPageUserListCtaEnabledModule then require(Parent.UserList).Enums.EntityType else nil
 local FFlagFriendsDeepLinkScrollToCandidates = require(Parent.SharedFlags).FFlagFriendsDeepLinkScrollToCandidates
 local FriendsLandingPageSize = game:DefineFastInt("FriendsLandingPageSize", 50)
-local config = { skipFetch = true }
-local config1 = {
+local Flags = { skipFetch = true }
+local Map = {
 	[PresenceType1.Offline] = PresenceType.Offline,
 	[PresenceType1.Online] = PresenceType.Online,
 	[PresenceType1.InGame] = PresenceType.InGame,
@@ -33,7 +36,7 @@ local config1 = {
 }
 
 function FriendsLandingContainer(_)
-	-- upvalues: ReactModule (copy), IXPServiceWrapper (copy), AppUserLayers (copy), FFlagFriendsLandingLayerExposureModule (copy), UseLocalUserIdFunction (copy), UseGetFriendsCountByUserIdFunction (copy), config (copy), UseAppPolicyFunction (copy), FriendsLandingContextModule (copy), UseFriendsListOrderedByPresenceFunction (copy), FriendsLandingPageSize (copy), FFlagConnectionManagementChips (copy), FFlagFriendsDeepLinkScrollToCandidates (copy), UseDecoratedTrustedConnectionsFunction (copy), FilterStatesModule (copy), CryoModule (copy), PresenceType1 (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), UserLibConstants (copy), config1 (copy), PresenceType (copy), FFlagFriendsPageUserListCtaEnabledModule (copy), EntityType (copy), FriendsLandingPageModule (copy)
+	-- upvalues: ReactModule (copy), IXPServiceWrapper (copy), AppUserLayers (copy), FFlagFriendsLandingLayerExposureModule (copy), UseLocalUserIdFunction (copy), UseGetFriendsCountByUserIdFunction (copy), Flags (copy), UseAppPolicyFunction (copy), FriendsLandingContextModule (copy), UseFriendsListOrderedByPresenceFunction (copy), FriendsLandingPageSize (copy), FFlagConnectionManagementChips (copy), FFlagFriendsDeepLinkScrollToCandidates (copy), UseDecoratedTrustedConnectionsFunction (copy), FilterStatesModule (copy), CryoModule (copy), PresenceType1 (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), UserLibConstants (copy), Map (copy), PresenceType (copy), FFlagFriendsPageUserListCtaEnabledModule (copy), EntityType (copy), FriendsLandingPageModule (copy)
 	ReactModule.useEffect(function()
 		-- upvalues: IXPServiceWrapper (upval), AppUserLayers (upval), FFlagFriendsLandingLayerExposureModule (upval)
 		IXPServiceWrapper:LogFlagLinkedUserLayerExposure(AppUserLayers.ConnectionsHubExposureLayer)
@@ -43,7 +46,7 @@ function FriendsLandingContainer(_)
 		end
 	end, {})
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
-	local UseGetFriendsCountByUserIdResult = UseGetFriendsCountByUserIdFunction(if UseLocalUserIdResult then tostring(UseLocalUserIdResult) else nil, config) or 0
+	local UseGetFriendsCountByUserIdResult = UseGetFriendsCountByUserIdFunction(if UseLocalUserIdResult then tostring(UseLocalUserIdResult) else nil, Flags) or 0
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p1)
 		return p1.getShowDisplayName()
 	end)
@@ -98,15 +101,15 @@ function FriendsLandingContainer(_)
 		UseFriendsListOrderedByPresenceResult.offlineFriends
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: CryoModule (upval), UseMemoResult (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), UserLibConstants (upval), config1 (upval), PresenceType (upval), FFlagFriendsPageUserListCtaEnabledModule (upval), EntityType (upval)
+		-- upvalues: CryoModule (upval), UseMemoResult (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), UserLibConstants (upval), Map (upval), PresenceType (upval), FFlagFriendsPageUserListCtaEnabledModule (upval), EntityType (upval)
 		return CryoModule.List.map(UseMemoResult, function(p1, _)
-			-- upvalues: GetRbxthumbWithTypeSizeAndOptionsFunction (upval), UserLibConstants (upval), config1 (upval), PresenceType (upval), FFlagFriendsPageUserListCtaEnabledModule (upval), EntityType (upval)
+			-- upvalues: GetRbxthumbWithTypeSizeAndOptionsFunction (upval), UserLibConstants (upval), Map (upval), PresenceType (upval), FFlagFriendsPageUserListCtaEnabledModule (upval), EntityType (upval)
 			return {
 				username = "",
 				id = p1.id,
 				type = if FFlagFriendsPageUserListCtaEnabledModule then EntityType.User else nil,
 				thumbnail = GetRbxthumbWithTypeSizeAndOptionsFunction(p1.id, UserLibConstants.RbxthumbTypes.Avatar, 352),
-				userPresenceType = if p1.presence then config1[p1.presence.userPresenceType] else PresenceType.Offline,
+				userPresenceType = if p1.presence then Map[p1.presence.userPresenceType] else PresenceType.Offline,
 				universeId = p1.presence and p1.presence.universeId or nil,
 				lastLocation = if p1.presence then p1.presence.lastLocation else nil
 			}

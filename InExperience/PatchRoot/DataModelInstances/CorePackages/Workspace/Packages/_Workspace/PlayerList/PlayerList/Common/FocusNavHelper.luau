@@ -1,17 +1,20 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.Signals)
 local _ = require(Parent.LeaderboardStore)
 
 local function getSortedPlayerInstances(List)
 	local List1 = {}
 	
-	for _, value in List do
-		for _, player in value.players do
+	for _, Value in List do
+		for _, Player in Value.players do
 			table.insert(List1, {
-				teamId = value.teamId,
-				teamOrder = value.order(false),
-				playerOrder = player.order(false),
-				playerInstance = player
+				teamId = Value.teamId,
+				teamOrder = Value.order(false),
+				playerOrder = Player.order(false),
+				playerInstance = Player
 			})
 		end
 	end
@@ -28,18 +31,18 @@ return {
 		local SortedPlayerInstances = getSortedPlayerInstances(p1)
 		local PlayerInstance = nil
 		
-		for i, sortedPlayerInstance in SortedPlayerInstances do
-			if sortedPlayerInstance.playerInstance.userId == p2.userId then
-				if sortedPlayerInstance.playerInstance.object ~= p2.object then
-					return sortedPlayerInstance.playerInstance
+		for i, SortedPlayerInstance in SortedPlayerInstances do
+			if SortedPlayerInstance.playerInstance.userId == p2.userId then
+				if SortedPlayerInstance.playerInstance.object ~= p2.object then
+					return SortedPlayerInstance.playerInstance
 				end
-				local SortedPlayerInstance = if i - 1 > 0 then SortedPlayerInstances[i - 1] else nil
-				local SortedPlayerInstance1 = if i + 1 <= #SortedPlayerInstances then SortedPlayerInstances[i + 1] else nil
+				local SortedPlayerInstance1 = if i - 1 > 0 then SortedPlayerInstances[i - 1] else nil
+				local SortedPlayerInstance2 = if i + 1 <= #SortedPlayerInstances then SortedPlayerInstances[i + 1] else nil
 				
-				if SortedPlayerInstance1 then
-					PlayerInstance = if SortedPlayerInstance1.teamId == TeamId or not SortedPlayerInstance or SortedPlayerInstance.teamId ~= TeamId then SortedPlayerInstance1.playerInstance else SortedPlayerInstance.playerInstance
-				elseif SortedPlayerInstance then
-					PlayerInstance = SortedPlayerInstance.playerInstance
+				if SortedPlayerInstance2 then
+					PlayerInstance = if SortedPlayerInstance2.teamId == TeamId or not SortedPlayerInstance1 or SortedPlayerInstance1.teamId ~= TeamId then SortedPlayerInstance2.playerInstance else SortedPlayerInstance1.playerInstance
+				elseif SortedPlayerInstance1 then
+					PlayerInstance = SortedPlayerInstance1.playerInstance
 				end
 			end
 		end
@@ -47,17 +50,17 @@ return {
 	end,
 	getFirstPlayerInstance = function(List)
 		local v1 = nil
-		local v2 = 1e999
+		local A = math.huge
 		
-		for _, value in List do
-			if next(value.players) then
-				local OrderResult = value.order(false)
+		for _, Value in List do
+			if next(Value.players) then
+				local OrderResult = Value.order(false)
 				
-				if not v1 or v2 >= OrderResult then
-					for _, player in value.players do
-						if not v1 or player.order(false) < v1.order(false) then
-							v1 = player
-							v2 = OrderResult
+				if not (v1 and A < OrderResult) then
+					for _, Player in Value.players do
+						if not v1 or Player.order(false) < v1.order(false) then
+							v1 = Player
+							A = OrderResult
 						end
 					end
 				end

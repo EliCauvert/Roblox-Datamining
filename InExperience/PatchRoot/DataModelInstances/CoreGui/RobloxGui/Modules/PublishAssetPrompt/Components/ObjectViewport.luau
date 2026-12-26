@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
 local ExternalEventConnection = require(CorePackages.Workspace.Packages.RoactUtils).ExternalEventConnection
@@ -6,13 +9,13 @@ local RunService = game:GetService("RunService")
 local ObjectViewport = RoactModule.PureComponent:extend("ObjectViewport")
 ObjectViewport.validateProps = TModule.strictInterface({ model = TModule.instanceOf("Model") })
 
-local function _(Degrees: number, Vector): number
+local function getCameraDistance(Degrees: number, Vector): number
 	local Z: number = Vector.Z
 	
 	return math.max(Vector.X, Vector.Y, Z) / 2 * (1 / math.tan(math.rad(Degrees) / 2)) + Z / 2
 end
 
-local _ = function(p1, Angle, Axis)
+local function rotateVectorAround(p1, Angle, Axis)
 	return CFrame.fromAxisAngle(Axis, Angle):VectorToWorldSpace(p1)
 end
 
@@ -52,7 +55,7 @@ function ObjectViewport.render(p1)
 		}),
 		ViewportFrame = RoactModule.createElement("ViewportFrame", {
 			BackgroundTransparency = 0,
-			LightDirection = vector.create(1, 1, 1),
+			LightDirection = Vector3.new(1, 1, 1),
 			BackgroundColor3 = Color3.new(0, 0, 0),
 			Size = UDim2.fromScale(1, 1),
 			Position = UDim2.fromScale(0.5, 0.5),
@@ -74,7 +77,7 @@ function ObjectViewport.render(p1)
 				callback = function()
 					-- upvalues: p1 (copy)
 					p1.updateCameraRotationBinding(p1.cameraRotationBinding:getValue() + 0.01)
-					p1.updateCameraCFrameBinding((CFrame.new(p1.modelCFrame.p + CFrame.fromAxisAngle(vector.create(0, 1, 0), (p1.cameraRotationBinding:getValue())):VectorToWorldSpace(p1.initialLookVector) * p1.cameraDistance, p1.modelCFrame.p)))
+					p1.updateCameraCFrameBinding((CFrame.new(p1.modelCFrame.p + CFrame.fromAxisAngle(Vector3.new(0, 1, 0), (p1.cameraRotationBinding:getValue())):VectorToWorldSpace(p1.initialLookVector) * p1.cameraDistance, p1.modelCFrame.p)))
 				end
 			})
 		})

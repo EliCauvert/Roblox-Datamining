@@ -1,4 +1,7 @@
-﻿local _ = game:GetService("CoreGui").RobloxGui
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local _ = game:GetService("CoreGui").RobloxGui
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local CheckboxDropdown = RoactModule.Component:extend("CheckboxDropdown")

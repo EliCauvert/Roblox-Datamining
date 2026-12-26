@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
@@ -10,7 +13,7 @@ local _ = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy)
 local Formatted = string.format("https://develop.%s", Url.DOMAIN)
 local InspectAndBuyFeature = game:DefineFastString("InspectAndBuyFeature", "InspectAndBuy")
 
-local function _(Options, p1, p2, p3)
+local function request(Options, p1, p2, p3)
 	-- upvalues: HttpService (copy)
 	return HttpService:RequestInternal(Options):Start(function(p4, p5)
 		-- upvalues: p1 (copy), HttpService (upval), p2 (copy), p3 (copy)
@@ -19,52 +22,48 @@ local function _(Options, p1, p2, p3)
 			
 			return
 		end
-		local v1 = true
+		local Enabled = true
 		local Body = nil
 		
 		if p1 and p5.Body ~= "null" then
-			v1, Body = pcall(HttpService.JSONDecode, HttpService, p5.Body)
+			Enabled, Body = pcall(HttpService.JSONDecode, HttpService, p5.Body)
 		else
 			Body = p5.Body
 		end
-		if v1 then
+		if Enabled then
 			p2(Body)
-			
-			return
 		else
 			p3("Could not parse JSON.")
 		end
 	end)
 end
 
-local function createYieldingPromise(Options, p1)
+local function createYieldingPromise(Options, Enabled)
 	-- upvalues: InspectAndBuyFeature (copy), PromiseModule (copy), HttpService (copy)
 	Options.Headers = Options.Headers or {}
 	Options.Headers["rbx-client-feature"] = InspectAndBuyFeature
 	
 	return PromiseModule.new(function(Callback1, Callback)
-		-- upvalues: Options (copy), p1 (copy), HttpService (upval)
+		-- upvalues: Options (copy), Enabled (copy), HttpService (upval)
 		coroutine.wrap(function()
-			-- upvalues: Options (upval), p1 (upval), Callback1 (copy), Callback (copy), HttpService (upval)
-			local _ = HttpService:RequestInternal(Options):Start(function(p2, p3)
-				-- upvalues: p1 (copy), HttpService (upval), Callback1 (copy), Callback (copy)
-				if not p2 or p3.StatusCode ~= 200 then
-					Callback(p3)
+			-- upvalues: Options (upval), Enabled (upval), Callback1 (copy), Callback (copy), HttpService (upval)
+			local _ = HttpService:RequestInternal(Options):Start(function(p1, p2)
+				-- upvalues: Enabled (copy), HttpService (upval), Callback1 (copy), Callback (copy)
+				if not p1 or p2.StatusCode ~= 200 then
+					Callback(p2)
 					
 					return
 				end
-				local v1 = true
+				local Enabled1 = true
 				local Body = nil
 				
-				if p1 and p3.Body ~= "null" then
-					v1, Body = pcall(HttpService.JSONDecode, HttpService, p3.Body)
+				if Enabled and p2.Body ~= "null" then
+					Enabled1, Body = pcall(HttpService.JSONDecode, HttpService, p2.Body)
 				else
-					Body = p3.Body
+					Body = p2.Body
 				end
-				if v1 then
+				if Enabled1 then
 					Callback1(Body)
-					
-					return
 				else
 					Callback("Could not parse JSON.")
 				end
@@ -94,8 +93,6 @@ local function getProductInfo(AssetId)
 		
 		if Success then
 			Callback(Result)
-			
-			return
 		else
 			Callback1("Failure in getProductInfo: ", (tostring(Result)))
 		end
@@ -113,8 +110,6 @@ local function getBatchItemDetails(ItemIds, ItemType)
 		
 		if Success then
 			Callback(Result)
-			
-			return
 		else
 			Callback1("Failure in batchGetItemDetails: ", (tostring(Result)))
 		end
@@ -142,8 +137,6 @@ local function getItemDetails(ItemId, ItemType)
 		
 		if Success then
 			Callback(Result)
-			
-			return
 		else
 			Callback1("Failure in getItemDetails: ", (tostring(Result)))
 		end
@@ -161,8 +154,6 @@ local function getPlayerName(UserId)
 		
 		if Success then
 			Callback(Result)
-			
-			return
 		else
 			Callback1("Failure in getPlayerName: ", (tostring(Result)))
 		end
@@ -276,8 +267,6 @@ local function getModelFromUserId(UserId)
 			
 			if HumanoidModelFromUserIdAsync then
 				Callback(HumanoidModelFromUserIdAsync)
-				
-				return
 			else
 				Callback1("Failure in getModelFromUserId")
 			end
@@ -287,14 +276,16 @@ end
 
 local function getCollectibleResellableInstances(p1, p2)
 	-- upvalues: Url (copy), createYieldingPromise (copy)
+	local QueryString = Url:makeQueryString({
+		ownerType = "User",
+		cursor = "",
+		limit = 500,
+		ownerId = tostring(p2)
+	})
+	
 	return createYieldingPromise({
 		Method = "GET",
-		Url = string.format("%smarketplace-sales/v1/item/%s/resellable-instances?%s", Url.APIS_URL, p1, (Url:makeQueryString({
-			ownerType = "User",
-			cursor = "",
-			limit = 500,
-			ownerId = tostring(p2)
-		})))
+		Url = string.format("%smarketplace-sales/v1/item/%s/resellable-instances?%s", Url.APIS_URL, p1, QueryString)
 	}, true)
 end
 
@@ -325,7 +316,7 @@ end
 return {
 	new = function()
 		-- upvalues: getProductInfo (copy), getEconomyProductInfo (copy), getPlayerName (copy), getAssetBundles (copy), getHumanoidDescriptionFromCostumeId (copy), getAssetFavoriteCount (copy), getBundleFavoriteCount (copy), getFavoriteForAsset (copy), getFavoriteForBundle (copy), createFavoriteForAsset (copy), deleteFavoriteForAsset (copy), createFavoriteForBundle (copy), deleteFavoriteForBundle (copy), getModelFromUserId (copy), getCollectibleResellableInstances (copy), getVersionInfo (copy), getExperiencePlayability (copy), getExperienceInfo (copy), getItemDetails (copy), getPreviewAvatar (copy), getBatchItemDetails (copy), getBatchItemDetailsV2 (copy)
-		local config = {
+		local Data = {
 			getProductInfo = getProductInfo,
 			getEconomyProductInfo = getEconomyProductInfo,
 			getPlayerName = getPlayerName,
@@ -349,12 +340,12 @@ return {
 			getBatchItemDetails = getBatchItemDetails,
 			getBatchItemDetailsV2 = getBatchItemDetailsV2
 		}
-		setmetatable(config, {
+		setmetatable(Data, {
 			__tostring = function(): string
 				return "Service(Network)"
 			end
 		})
 		
-		return config
+		return Data
 	end
 }

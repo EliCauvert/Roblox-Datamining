@@ -1,4 +1,7 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local ReactModule = require(Parent.React)
 local StyleModule = require(Parent.Style)
@@ -19,7 +22,7 @@ local FFlagLuaAppNarrowTileHideRating = require(Parent.SharedFlags).FFlagLuaAppN
 local FFlagLuaAppNarrowTileHidePlayerCount = require(Parent.SharedFlags).FFlagLuaAppNarrowTileHidePlayerCount
 local IconsStatusGamesRatingSmall = Images["icons/status/games/rating_small"]
 local IconsStatusGamesPeoplePlayingSmall = Images["icons/status/games/people-playing_small"]
-local _Vector2 = Vector2.new(1e999, 1e999)
+local _Vector2 = Vector2.new(math.huge, math.huge)
 
 return function(Frame)
 	-- upvalues: UseDesignTokensFunction (copy), UseTextSizeOffsetFunction (copy), UseTokensFunction (copy), FFlagLuaAppFixSmallScreenFooterStatsOverlap (copy), UseBreakpointXOrSmallerFunction (copy), ResponsiveModule (copy), GameTileTypesModule (copy), GetGameTileMetadataFontModule (copy), ReactModule (copy), FFlagLuaAppNarrowTileHideRating (copy), StyleModule (copy), _Vector2 (copy), ImageSetLabel (copy), IconsStatusGamesRatingSmall (copy), NormalizeFontFaceFunction (copy), FFlagLuaAppNarrowTileHidePlayerCount (copy), IconsStatusGamesPeoplePlayingSmall (copy)

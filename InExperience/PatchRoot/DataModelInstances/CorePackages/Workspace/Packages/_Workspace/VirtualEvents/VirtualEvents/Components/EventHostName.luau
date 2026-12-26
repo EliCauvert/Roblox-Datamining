@@ -1,4 +1,7 @@
-﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local ReactModule = require(VirtualEvents.Parent.React)
 local UIBloxModule = require(VirtualEvents.Parent.UIBlox)
 local _ = require(VirtualEvents.Parent.VirtualEventsState)
@@ -11,6 +14,10 @@ return function(p1)
 	local UseStyleResult = UseStyleFunction()
 	local Verified = if p1.host.hasVerifiedBadge then Emoji.Verified else nil
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
+	local UseResult = ReactModule.useCallback(function(Label)
+		-- upvalues: UseStateResult2 (copy)
+		UseStateResult2(Label.TextSize)
+	end, { UseStateResult2 })
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -37,10 +44,7 @@ return function(p1)
 			emoji = Verified,
 			fontStyle = UseStyleResult.Font.Header2,
 			colorStyle = UseStyleResult.Theme.TextEmphasis,
-			[ReactModule.Change.AbsoluteSize] = ReactModule.useCallback(function(Label)
-				-- upvalues: UseStateResult2 (copy)
-				UseStateResult2(Label.TextSize)
-			end, { UseStateResult2 })
+			[ReactModule.Change.AbsoluteSize] = UseResult
 		}),
 		EmojiToArrowMargin = if Verified then ReactModule.createElement("Frame", {
 			LayoutOrder = 3,

@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -25,9 +28,9 @@ return ReactModule.memo(function(Frame)
 			
 			return string.format("%s / %s", string.format("%d:%02d", math.floor(Largest / 60), (math.floor(Largest % 60))), formatTime(p1.duration))
 		end),
-		textStyle = Frame.animationRatio:map(function(p1: number)
+		textStyle = Frame.animationRatio:map(function(A: number)
 			-- upvalues: GetColorStyleWithTransparencyModule (upval), UseTokensResult (copy)
-			return GetColorStyleWithTransparencyModule(UseTokensResult.Color.Content.Emphasis, 1 - p1)
+			return GetColorStyleWithTransparencyModule(UseTokensResult.Color.Content.Emphasis, 1 - A)
 		end),
 		LayoutOrder = Frame.LayoutOrder
 	})

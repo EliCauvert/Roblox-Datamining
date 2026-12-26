@@ -1,4 +1,7 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local SignalsReactModule = require(Parent.SignalsReact)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -6,13 +9,13 @@ local GetInExperienceShopStoreModule = require(InExperienceShop.Stores.getInExpe
 local InitiateShopItemPurchaseModule = require(InExperienceShop.initiateShopItemPurchase)
 local GetTrialRedemptionErrorKeysModule = require(script.Parent.getTrialRedemptionErrorKeys)
 local _ = require(InExperienceShop.Types)
-local config = {
+local Set = {
 	FreeTrialAlreadyRedeemed = true,
 	GamePassTrialNotEnabled = true
 }
 
 return function()
-	-- upvalues: SignalsReactModule (copy), GetInExperienceShopStoreModule (copy), GetTrialRedemptionErrorKeysModule (copy), UseLocalizationFunction (copy), config (copy), InitiateShopItemPurchaseModule (copy)
+	-- upvalues: SignalsReactModule (copy), GetInExperienceShopStoreModule (copy), GetTrialRedemptionErrorKeysModule (copy), UseLocalizationFunction (copy), Set (copy), InitiateShopItemPurchaseModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetInExperienceShopStoreModule)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(UseSignalStateResult.getTrialRedemptionError)
 	local ErrorCode = if UseSignalStateResult1 == nil then nil else UseSignalStateResult1.errorCode
@@ -29,7 +32,7 @@ return function()
 	end
 	local DismissTrialRedemptionErrorFunction = UseSignalStateResult.dismissTrialRedemptionError
 	
-	if ErrorCode == nil or not config[ErrorCode] then
+	if ErrorCode == nil or not Set[ErrorCode] then
 		return {
 			title = UseLocalizationResult.title,
 			body = UseLocalizationResult.body,

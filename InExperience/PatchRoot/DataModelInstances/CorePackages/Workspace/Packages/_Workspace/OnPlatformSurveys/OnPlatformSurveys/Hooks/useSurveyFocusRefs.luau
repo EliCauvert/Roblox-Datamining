@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("OnPlatformSurveys").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script:FindFirstAncestor("OnPlatformSurveys").Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local InputHandlersModule = require(Parent.InputHandlers)
 local ReactModule = require(Parent.React)
@@ -9,7 +12,7 @@ local UseAppFocusRootFunction = FocusNavigationUtilsModule.useAppFocusRoot
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local UseDefaultFocusBehaviorFunction = ReactFocusNavigationModule.useDefaultFocusBehavior
 local UseFocusedGuiObjectFunction = ReactFocusNavigationModule.useFocusedGuiObject
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.PageUp] = FocusNavigationEventNameEnum.ScrollUp,
@@ -18,11 +21,17 @@ local EventMap = {
 	[Enum.KeyCode.RightBracket] = FocusNavigationEventNameEnum.ScrollDown
 }
 
-local function _(ScrollingFrame)
-	return if ScrollingFrame == nil then nil elseif ScrollingFrame:IsA("ScrollingFrame") then ScrollingFrame else ScrollingFrame:FindFirstAncestorWhichIsA("ScrollingFrame")
+local function getScrollableAncestor(ScrollingFrame)
+	if ScrollingFrame == nil then
+		return nil
+	elseif ScrollingFrame:IsA("ScrollingFrame") then
+		return ScrollingFrame
+	else
+		return ScrollingFrame:FindFirstAncestorWhichIsA("ScrollingFrame")
+	end
 end
 
-local _ = function(ScrollFrame, Y: number)
+local function scrollTo(ScrollFrame, Y: number)
 	local YDelta = ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y
 	
 	if Y > 0 and YDelta - 350 <= ScrollFrame.CanvasPosition.Y then
@@ -32,14 +41,12 @@ local _ = function(ScrollFrame, Y: number)
 	end
 	if Y < 0 and ScrollFrame.CanvasPosition.Y <= 350 then
 		ScrollFrame.CanvasPosition = Vector2.new(0, 0)
-		
-		return
 	else
 		ScrollFrame.CanvasPosition += Vector2.new(0, Y)
 	end
 end
 
-local _ = function(p1, p2)
+local function mergeRefs(p1, p2)
 	return function(Current)
 		-- upvalues: p1 (copy), p2 (copy)
 		if type(p1) == "function" then
@@ -59,7 +66,7 @@ local _ = function(p1, p2)
 end
 
 return function(SurfaceIdentifier, p1)
-	-- upvalues: UseDefaultFocusBehaviorFunction (copy), InlineSurveyFocusRoot (copy), UseFocusedGuiObjectFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), EventMap (copy), UseAppFocusRootFunction (copy)
+	-- upvalues: UseDefaultFocusBehaviorFunction (copy), InlineSurveyFocusRoot (copy), UseFocusedGuiObjectFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), Map (copy), UseAppFocusRootFunction (copy)
 	local UseDefaultFocusBehaviorResult = UseDefaultFocusBehaviorFunction()
 	local UseFocusRootResult = nil
 	
@@ -71,43 +78,39 @@ return function(SurfaceIdentifier, p1)
 			surfaceIdentifier = SurfaceIdentifier,
 			eventHandlers = ReactModule.useMemo(function()
 				-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), p1 (copy), UseFocusedGuiObjectResult1 (copy)
-				local config = {
+				local Map = {
 					[FocusNavigationEventNameEnum.NavigateBack] = { handler = InputHandlersModule.onRelease(p1) }
 				}
 				
 				if UseFocusedGuiObjectResult1 then
-					config[FocusNavigationEventNameEnum.ScrollUp] = {
+					Map[FocusNavigationEventNameEnum.ScrollUp] = {
 						handler = InputHandlersModule.onRelease(function()
 							-- upvalues: UseFocusedGuiObjectResult1 (upval)
 							local _ = UseFocusedGuiObjectResult1.AbsoluteCanvasSize.Y - UseFocusedGuiObjectResult1.AbsoluteWindowSize.Y
 							
 							if UseFocusedGuiObjectResult1.CanvasPosition.Y <= 350 then
 								UseFocusedGuiObjectResult1.CanvasPosition = Vector2.new(0, 0)
-								
-								return
 							else
 								UseFocusedGuiObjectResult1.CanvasPosition += Vector2.new(0, -300)
 							end
 						end)
 					}
-					config[FocusNavigationEventNameEnum.ScrollDown] = {
+					Map[FocusNavigationEventNameEnum.ScrollDown] = {
 						handler = InputHandlersModule.onRelease(function()
 							-- upvalues: UseFocusedGuiObjectResult1 (upval)
 							local YDelta = UseFocusedGuiObjectResult1.AbsoluteCanvasSize.Y - UseFocusedGuiObjectResult1.AbsoluteWindowSize.Y
 							
 							if YDelta - 350 <= UseFocusedGuiObjectResult1.CanvasPosition.Y then
 								UseFocusedGuiObjectResult1.CanvasPosition = Vector2.new(0, YDelta)
-								
-								return
 							else
 								UseFocusedGuiObjectResult1.CanvasPosition += Vector2.new(0, 300)
 							end
 						end)
 					}
 				end
-				return config
+				return Map
 			end, { UseFocusedGuiObjectResult1, p1 }),
-			eventMap = EventMap
+			eventMap = Map
 		})
 	else
 		UseFocusRootResult = UseAppFocusRootFunction({

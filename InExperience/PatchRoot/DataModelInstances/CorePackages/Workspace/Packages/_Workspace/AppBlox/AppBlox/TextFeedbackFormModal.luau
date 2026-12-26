@@ -1,20 +1,28 @@
-﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
+
+local Parent = script:FindFirstAncestor("AppBlox").Parent
+local CentralOverlayModule = require(Parent.CentralOverlay)
 local FoundationModule = require(Parent.Foundation)
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
+local LocalizationModule = require(Parent.Localization)
+local NavigationRoduxModule = require(Parent.NavigationRodux)
 local ReactModule = require(Parent.React)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
 local UrlBuilderModule = require(Parent.UrlBuilder)
-local CloseCentralOverlayFunction = require(Parent.CentralOverlay).Thunks.CloseCentralOverlay
+local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local Dialog = FoundationModule.Dialog
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
-local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local NavigateDownFunction = NavigationRoduxModule.Thunks.NavigateDown
+local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
 local LuaAppTextFeedbackFormModalStandardInput = game:DefineFastFlag("LuaAppTextFeedbackFormModalStandardInput", false)
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local AppPage = RobloxAppEnumsModule.AppPage
 local UseAppPolicyFunction = UniversalAppPolicyModule.useAppPolicy
 local UrlBuilder = UrlBuilderModule.UrlBuilder
@@ -56,8 +64,6 @@ return ReactModule.memo(function(p1)
 		if UseStateResult then
 			UseResult(true)
 			p1.onSubmit(UseRefResult.current)
-			
-			return
 		end
 	end, { UseStateResult, p1.onSubmit, UseResult })
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
@@ -65,16 +71,16 @@ return ReactModule.memo(function(p1)
 	end)
 	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: AppPage (upval), UrlBuilder (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), UseResult (copy)
-		local config = {
+		local Data = {
 			name = AppPage.GenericWebPage,
 			detail = UrlBuilder.static.about.terms(),
 			extraProps = { title = "" }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config), nil)
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data), nil)
 		else
-			UseDispatchResult(NavigateDownFunction(config, nil))
+			UseDispatchResult(NavigateDownFunction(Data, nil))
 		end
 		UseResult(false)
 	end, { UseDispatchResult, UseResult })
@@ -117,7 +123,7 @@ return ReactModule.memo(function(p1)
 					[ReactModule.Change.Text] = UseResult1
 				}, {
 					UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-						MaxSize = Vector2.new(1e999, UseTokensResult.Size.Size_3000)
+						MaxSize = Vector2.new(math.huge, UseTokensResult.Size.Size_3000)
 					})
 				}),
 				UIPadding = ReactModule.createElement("UIPadding", {

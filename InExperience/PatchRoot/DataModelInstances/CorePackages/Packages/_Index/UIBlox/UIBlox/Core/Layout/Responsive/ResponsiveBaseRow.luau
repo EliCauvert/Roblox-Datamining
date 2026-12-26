@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent.Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local TModule = require(Parent1.t)
@@ -104,29 +107,30 @@ function ResponsiveBaseRow.renderChildren(p1, Scrollable, MarginValue: number, O
 	end
 end
 
-local function _(p1, p2)
-	return p1.Scale * p2 + p1.Offset
+local function applyUDim(Y, WidthValue) --[[ Line: 136 | Recovered 2 calls inlined by the compiler ]]
+	return Y.Scale * WidthValue + Y.Offset
 end
 
 function ResponsiveBaseRow.getSize(p1, RelativeHeight, GutterValue, VerticalGutterValue, MarginValue: number, ColumnsValue): UDim2
+	-- upvalues: applyUDim (copy)
 	if RelativeHeight == nil then
 		return UDim2.fromScale(1, 0)
 	end
 	local ScaleRatio = RelativeHeight.Scale / ColumnsValue
-	local NewScale = RelativeHeight.Scale * ((GutterValue - 2 * MarginValue) / ColumnsValue - GutterValue) + RelativeHeight.Offset
+	local ApplyUDimResult = applyUDim(RelativeHeight, (GutterValue - 2 * MarginValue) / ColumnsValue - GutterValue)
 	
 	if p1.props.multiLine and p1.props.lines then
 		if p1.props.lines == 0 then
 			return UDim2.fromScale(1, 0)
 		end
 		ScaleRatio *= p1.props.lines
-		NewScale = NewScale * p1.props.lines + (p1.props.lines - 1) * VerticalGutterValue
+		ApplyUDimResult = ApplyUDimResult * p1.props.lines + (p1.props.lines - 1) * VerticalGutterValue
 	end
-	return UDim2.new(1, 0, ScaleRatio, NewScale)
+	return UDim2.new(1, 0, ScaleRatio, ApplyUDimResult)
 end
 
 function ResponsiveBaseRow.render(p1)
-	-- upvalues: multilineScrollingValidator (copy), RoactModule (copy), ResponsiveLayoutContextModule (copy), Object (copy), ResponsiveLayoutConfigReaderModule (copy)
+	-- upvalues: multilineScrollingValidator (copy), RoactModule (copy), ResponsiveLayoutContextModule (copy), Object (copy), ResponsiveLayoutConfigReaderModule (copy), applyUDim (copy)
 	assert(multilineScrollingValidator(p1.props))
 	local RelativeHeight = p1.props.relativeHeight
 	local Scrollable = p1.props.scrollable
@@ -135,7 +139,7 @@ function ResponsiveBaseRow.render(p1)
 	
 	return RoactModule.createElement(ResponsiveLayoutContextModule.Consumer, {
 		render = function(p2)
-			-- upvalues: Object (upval), p1 (copy), Scrollable (copy), MultiLine (copy), RelativeHeight (ref), ResponsiveLayoutConfigReaderModule (upval), RoactModule (upval), ResponsiveLayoutContextModule (upval), Formatted (copy)
+			-- upvalues: Object (upval), p1 (copy), Scrollable (copy), MultiLine (copy), RelativeHeight (ref), ResponsiveLayoutConfigReaderModule (upval), RoactModule (upval), ResponsiveLayoutContextModule (upval), Formatted (copy), applyUDim (upval)
 			local AssignResult = Object.assign({}, p2, {
 				subPixelOffset = 0,
 				kind = p1.props.kind or Object.None,
@@ -158,11 +162,11 @@ function ResponsiveBaseRow.render(p1)
 			local Size = p1:getSize(RelativeHeight, GutterValue, VerticalGutterValue, MarginValue, ColumnsValue)
 			local CreateElementFunction1 = RoactModule.createElement
 			local Provider = ResponsiveLayoutContextModule.Provider
-			local config = { value = AssignResult }
-			local t = {}
+			local Data = { value = AssignResult }
+			local T = {}
 			local CreateElementFunction2 = RoactModule.createElement
-			local v1 = "Frame"
-			local config1 = {
+			local Str = "Frame"
+			local Map = {
 				Size = Size,
 				SizeConstraint = Enum.SizeConstraint.RelativeXX,
 				AutomaticSize = if NoMultiLine then Enum.AutomaticSize.None else Enum.AutomaticSize.Y,
@@ -172,31 +176,31 @@ function ResponsiveBaseRow.render(p1)
 				[RoactModule.Ref] = p1.props.gridBasicRowRef
 			}
 			local AssignFunction = Object.assign
-			local t1 = {}
+			local T1 = {}
 			local _uiblox_grid_maxwidth_ = nil
 			
 			if WidthValue then
 				local CreateElementFunction = RoactModule.createElement
-				local v2 = "UISizeConstraint"
-				local t2 = {}
+				local Str1 = "UISizeConstraint"
+				local T2 = {}
 				local NewFunction = Vector2.new
-				local NewScale = nil
+				local ApplyUDimResult = nil
 				
 				if RelativeHeight then
 					local Y = Size.Y
-					NewScale = Y.Scale * WidthValue + Y.Offset
+					ApplyUDimResult = applyUDim(Y, WidthValue)
 				else
-					NewScale = 1e999
+					ApplyUDimResult = math.huge
 				end
-				t2.MaxSize = NewFunction(WidthValue, NewScale)
-				_uiblox_grid_maxwidth_ = CreateElementFunction(v2, t2)
+				T2.MaxSize = NewFunction(WidthValue, ApplyUDimResult)
+				_uiblox_grid_maxwidth_ = CreateElementFunction(Str1, T2)
 			else
 				_uiblox_grid_maxwidth_ = nil
 			end
-			t1._uiblox_grid_maxwidth_ = _uiblox_grid_maxwidth_
-			t[Formatted] = CreateElementFunction2(v1, config1, AssignFunction(t1, if MultiLine then p1:renderChildrenMultiline(ColumnsValue, MarginValue, GutterValue, VerticalGutterValue) else p1:renderChildren(Scrollable, MarginValue, GutterValue, VerticalGutterValue)))
+			T1._uiblox_grid_maxwidth_ = _uiblox_grid_maxwidth_
+			T[Formatted] = CreateElementFunction2(Str, Map, AssignFunction(T1, if MultiLine then p1:renderChildrenMultiline(ColumnsValue, MarginValue, GutterValue, VerticalGutterValue) else p1:renderChildren(Scrollable, MarginValue, GutterValue, VerticalGutterValue)))
 			
-			return CreateElementFunction1(Provider, config, t)
+			return CreateElementFunction1(Provider, Data, T)
 		end
 	})
 end

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local AnalyticsKeysModule = require(BuildExperience.Analytics.AnalyticsKeys)
@@ -115,8 +118,8 @@ local OverviewMetrics = {
 }
 local MetricById = {}
 
-for _, overviewMetric in OverviewMetrics do
-	MetricById[overviewMetric.id] = overviewMetric
+for _, OverviewMetric in OverviewMetrics do
+	MetricById[OverviewMetric.id] = OverviewMetric
 end
 return {
 	OverviewMetrics = OverviewMetrics,

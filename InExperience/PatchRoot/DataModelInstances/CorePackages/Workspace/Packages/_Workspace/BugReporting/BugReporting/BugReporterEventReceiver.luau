@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BugReporting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local Parent = script:FindFirstAncestor("BugReporting").Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -31,20 +34,24 @@ local Networking = DependenciesModule.networking
 local InAppBugReporterIxpEnabled = game:DefineFastFlag("InAppBugReporterIxpEnabled", false)
 local InAppBugReporterIxpBypass = game:DefineFastFlag("InAppBugReporterIxpBypass", false)
 
-local function _(p1, UserId)
+local function isVoiceEnabled(p1, UserId)
 	local Success, Result = pcall(function()
 		-- upvalues: UserId (copy), p1 (copy)
-		return if UserId then p1:IsVoiceEnabledForUserIdAsync(UserId) else false
+		if UserId then
+			return p1:IsVoiceEnabledForUserIdAsync(UserId)
+		else
+			return false
+		end
 	end)
 	
 	return Success and Result
 end
 
-local _ = function(p1, UserId, p2, p3)
+local function safeReportDeviceLogs(LogReporterService, UserId, p1, p2) --[[ Line: 58 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ReportDeviceLogsFunction (copy), MutedErrorFunction (copy)
 	local Success, Result = pcall(function()
-		-- upvalues: ReportDeviceLogsFunction (upval), p1 (copy), UserId (copy), p2 (copy), p3 (copy)
-		return ReportDeviceLogsFunction(p1, UserId, p2, p3).url
+		-- upvalues: ReportDeviceLogsFunction (upval), LogReporterService (copy), UserId (copy), p1 (copy), p2 (copy)
+		return ReportDeviceLogsFunction(LogReporterService, UserId, p1, p2).url
 	end)
 	
 	if not Success then
@@ -54,7 +61,7 @@ local _ = function(p1, UserId, p2, p3)
 end
 
 return ReactModule.memo(function()
-	-- upvalues: UseDispatchFunction (copy), GetPlaceIdFunction (copy), InAppBugReporterIxpBypass (copy), InAppBugReporterIxpEnabled (copy), UseUserExperimentFunction (copy), AppUserLayers (copy), BugReporterService (copy), ReactModule (copy), LocalPlayer (copy), VoiceChatService (copy), LogReporterService (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy), BugReporterCounterName (copy), PostBugReportApiModule (copy), Networking (copy), DashModule (copy), SetCurrentToastMessageFunction (copy), MakeLoggerFunction (copy), LoggingProtocol (copy), Signal (copy), ScreenshotManager (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), GuiService (copy), RunService (copy), UserInputService (copy), SystemInfoProtocol (copy), SharedConstantsModule (copy)
+	-- upvalues: UseDispatchFunction (copy), GetPlaceIdFunction (copy), InAppBugReporterIxpBypass (copy), InAppBugReporterIxpEnabled (copy), UseUserExperimentFunction (copy), AppUserLayers (copy), BugReporterService (copy), ReactModule (copy), LocalPlayer (copy), VoiceChatService (copy), LogReporterService (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy), BugReporterCounterName (copy), PostBugReportApiModule (copy), Networking (copy), DashModule (copy), SetCurrentToastMessageFunction (copy), MakeLoggerFunction (copy), LoggingProtocol (copy), Signal (copy), ScreenshotManager (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), GuiService (copy), RunService (copy), UserInputService (copy), SystemInfoProtocol (copy), SharedConstantsModule (copy), safeReportDeviceLogs (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local PlaceId = GetPlaceIdFunction()
 	local IsAvailable = (if InAppBugReporterIxpBypass then true elseif InAppBugReporterIxpEnabled then UseUserExperimentFunction({ AppUserLayers.ConsumerPlatformsBugReporting }, function(p1)
@@ -62,29 +69,25 @@ return ReactModule.memo(function()
 		return (p1[AppUserLayers.ConsumerPlatformsBugReporting] or {}).inAppBugReportingEnabled or nil
 	end) else nil) and (BugReporterService and BugReporterService:IsAvailable())
 	local UseResult = ReactModule.useCallback(function(p1, p2)
-		-- upvalues: LocalPlayer (upval), VoiceChatService (upval), LogReporterService (upval), PlaceId (copy), ReportDeviceLogsFunction (upval), MutedErrorFunction (upval), BugReporterCounterName (upval), PostBugReportApiModule (upval), Networking (upval), DashModule (upval), UseDispatchResult (copy), SetCurrentToastMessageFunction (upval)
+		-- upvalues: LocalPlayer (upval), VoiceChatService (upval), LogReporterService (upval), PlaceId (copy), ReportDeviceLogsFunction (upval), MutedErrorFunction (upval), BugReporterCounterName (upval), PostBugReportApiModule (upval), Networking (upval), DashModule (upval), UseDispatchResult (copy), SetCurrentToastMessageFunction (upval), safeReportDeviceLogs (upval)
 		local UserId = LocalPlayer and LocalPlayer.UserId or 0
 		local DisplayName = LocalPlayer and LocalPlayer.DisplayName or ""
 		local Success, Result = pcall(function()
 			-- upvalues: UserId (copy), VoiceChatService (copy)
-			return if UserId then VoiceChatService:IsVoiceEnabledForUserIdAsync(UserId) else false
+			if UserId then
+				return VoiceChatService:IsVoiceEnabledForUserIdAsync(UserId)
+			else
+				return false
+			end
 		end)
 		local Result1 = Success and Result
-		local Success1, Result2 = pcall(function()
-			-- upvalues: ReportDeviceLogsFunction (upval), LogReporterService (copy), UserId (copy), PlaceId (copy), Result1 (copy)
-			return ReportDeviceLogsFunction(LogReporterService, UserId, PlaceId, Result1).url
-		end)
-		
-		if not Success1 then
-			MutedErrorFunction(`Failed to report device logs: {Result2}`)
-		end
-		local Result2_1 = Success1 and Result2 or ""
+		local SafeReportDeviceLogsResult = safeReportDeviceLogs(LogReporterService, UserId, PlaceId, Result1)
 		p1.reportCounter(BugReporterCounterName.ReportSubmitted)
 		p1.reportMilestone(BugReporterCounterName.ReportSubmitted, { screen = p2.additionalInfo.screen })
 		PostBugReportApiModule(Networking, DashModule.join(p2, {
 			userId = UserId,
 			userDisplayName = DisplayName,
-			logUrl = Result2_1
+			logUrl = SafeReportDeviceLogsResult
 		})):andThen(function(Result)
 			-- upvalues: p1 (copy), BugReporterCounterName (upval), UseDispatchResult (upval), SetCurrentToastMessageFunction (upval)
 			p1.reportCounter(BugReporterCounterName.ReportSucceeded)

@@ -1,13 +1,16 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local RunService = game:GetService("RunService")
 local Parent = AvatarExperienceCommon.Parent
 local OtterModule = require(Parent.Otter)
 local ReactModule = require(Parent.React)
 local ConstantsModule = require(AvatarExperienceCommon.Constants)
-local config = { dampingRatio = 1, frequency = 3.5 }
+local Config = { dampingRatio = 1, frequency = 3.5 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), OtterModule (copy), ConstantsModule (copy), config (copy), RunService (copy)
+	-- upvalues: ReactModule (copy), OtterModule (copy), ConstantsModule (copy), Config (copy), RunService (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(0)
@@ -31,7 +34,7 @@ return function(p1)
 			error("Must set either buttonRefs or (buttonWidth and numButtons)")
 		end
 	end
-	local function disconnectHoldConn()
+	local function disconnectHoldConn() --[[ Line: 79 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: UseRefResult (copy)
 		if UseRefResult.current then
 			UseRefResult.current:Disconnect()
@@ -39,7 +42,7 @@ return function(p1)
 		end
 	end
 	
-	local function _(X): Vector2
+	local function getNewCanvasPosition(X): Vector2 --[[ Line: 86 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: p1 (copy)
 		return p1.defaultUseProps.scrollingFrameRef.current.CanvasPosition + Vector2.new(X, 0)
 	end
@@ -63,87 +66,83 @@ return function(p1)
 		end
 	end
 	
-	local function getScrollToLocation(ISLEFT): number
+	local function getScrollToLocation(IsLeft): number
 		-- upvalues: p1 (copy), ConstantsModule (upval)
-		local List = {}
+		local Offsets = {}
 		local ButtonRefs = p1.defaultUseProps.buttonRefs
 		local ButtonWidth = p1.defaultUseProps.buttonWidth
 		local NumButtons = p1.defaultUseProps.numButtons
 		
 		if ButtonWidth and NumButtons then
-			List = table.create(NumButtons, ButtonWidth)
+			Offsets = table.create(NumButtons, ButtonWidth)
 		elseif ButtonRefs then
-			for _, buttonRef in ButtonRefs do
-				if buttonRef and buttonRef.current then
-					local Offset = buttonRef.current.Size.X.Offset or 0
+			for _, ButtonRef in ButtonRefs do
+				if ButtonRef and ButtonRef.current then
+					local Offset = ButtonRef.current.Size.X.Offset or 0
 					
 					if Offset == 0 then
-						Offset = buttonRef.current.AbsoluteSize.X
+						Offset = ButtonRef.current.AbsoluteSize.X
 					end
-					table.insert(List, Offset)
+					table.insert(Offsets, Offset)
 				end
 			end
 		end
 		local Current = p1.defaultUseProps.scrollingFrameRef.current
 		local ButtonPadding = p1.defaultUseProps.buttonPadding
 		
-		if ISLEFT == ConstantsModule.NAVIGATION_DIRECTION.IS_LEFT then
-			local v1 = 0
+		if IsLeft == ConstantsModule.NAVIGATION_DIRECTION.IS_LEFT then
+			local A = 0
 			
-			for _, value in List do
-				if v1 + value + ButtonPadding > Current.CanvasPosition.X then break end
-				v1 = v1 + value + ButtonPadding
+			for _, Offset in Offsets do
+				if not (A + Offset + ButtonPadding <= Current.CanvasPosition.X) then break end
+				A = A + Offset + ButtonPadding
 			end
-			local v2: number = v1
-			local v3 = 0
+			local C: number = A
+			local D = 0
 			
-			for _, value1 in List do
-				if v3 + value1 + ButtonPadding > Current.AbsoluteSize.X * 0.8 then break end
-				v3 = v3 + value1 + ButtonPadding
-				v2 = v2 - value1 - ButtonPadding
+			for _, Offset in Offsets do
+				if not (D + Offset + ButtonPadding <= Current.AbsoluteSize.X * 0.8) then break end
+				D = D + Offset + ButtonPadding
+				C = C - Offset - ButtonPadding
 			end
-			return (math.max(0, v2))
+			return (math.max(0, C))
 		else
-			local v4 = 0
+			local B = 0
 			
-			for _, value2 in List do
-				if v4 + value2 + ButtonPadding > Current.CanvasPosition.X then break end
-				v4 = v4 + value2 + ButtonPadding
+			for _, Offset in Offsets do
+				if not (B + Offset + ButtonPadding <= Current.CanvasPosition.X) then break end
+				B = B + Offset + ButtonPadding
 			end
-			local v5: number = v4
-			local v6 = 0
+			local E: number = B
+			local F = 0
 			
-			for _, value3 in List do
-				if v6 + value3 + ButtonPadding > Current.AbsoluteSize.X * 0.8 then break end
-				v6 = v6 + value3 + ButtonPadding
-				v5 = v5 + value3 + ButtonPadding
+			for _, Offset in Offsets do
+				if not (F + Offset + ButtonPadding <= Current.AbsoluteSize.X * 0.8) then break end
+				F = F + Offset + ButtonPadding
+				E = E + Offset + ButtonPadding
 			end
-			return v5
+			return E
 		end
 	end
 	
 	local function getGoal(p2)
-		-- upvalues: OtterModule (upval), getScrollToLocation (copy), config (upval)
-		return OtterModule.spring(getScrollToLocation(p2), config)
+		-- upvalues: OtterModule (upval), getScrollToLocation (copy), Config (upval)
+		return OtterModule.spring(getScrollToLocation(p2), Config)
 	end
 	
-	local function onPressHoldInputBegan(Input, ISLEFT)
-		-- upvalues: UseRefResult2 (copy), UseRefResult (copy), RunService (upval), ConstantsModule (upval), p1 (copy)
+	local function onPressHoldInputBegan(Input, IsLeft)
+		-- upvalues: UseRefResult2 (copy), UseRefResult (copy), RunService (upval), ConstantsModule (upval), p1 (copy), disconnectHoldConn (copy), getNewCanvasPosition (copy)
 		if Input.UserInputState ~= Enum.UserInputState.Begin then return end
 		UseRefResult2.current = tick()
-		
-		if UseRefResult.current then
-			UseRefResult.current:Disconnect()
-			UseRefResult.current = nil
-		end
+		disconnectHoldConn()
 		UseRefResult.current = RunService.RenderStepped:Connect(function(DeltaTime)
-			-- upvalues: UseRefResult2 (upval), ConstantsModule (upval), ISLEFT (copy), p1 (upval)
-			p1.defaultUseProps.updateCanvasPosition(p1.defaultUseProps.scrollingFrameRef.current.CanvasPosition + Vector2.new((if ISLEFT == ConstantsModule.NAVIGATION_DIRECTION.IS_LEFT then -1 else 1) * 500 * DeltaTime * (tick() - UseRefResult2.current) ^ 2, 0))
+			-- upvalues: UseRefResult2 (upval), ConstantsModule (upval), IsLeft (copy), p1 (upval), getNewCanvasPosition (upval)
+			p1.defaultUseProps.updateCanvasPosition(getNewCanvasPosition((if IsLeft == ConstantsModule.NAVIGATION_DIRECTION.IS_LEFT then -1 else 1) * 500 * DeltaTime * (tick() - UseRefResult2.current) ^ 2))
 		end)
 	end
 	
 	local function onPressHoldInputEnded(Input, p2)
-		-- upvalues: p1 (copy), UseRefResult2 (copy), UseRefResult1 (copy), setMotor (copy), getGoal (copy), OtterModule (upval), UseRefResult (copy)
+		-- upvalues: p1 (copy), UseRefResult2 (copy), UseRefResult1 (copy), setMotor (copy), getGoal (copy), OtterModule (upval), UseRefResult (copy), disconnectHoldConn (copy)
 		if Input.UserInputState ~= Enum.UserInputState.End then return end
 		local Current = p1.defaultUseProps.scrollingFrameRef.current
 		
@@ -159,10 +158,7 @@ return function(p1)
 		elseif UseRefResult1.current then
 			UseRefResult1.current:setGoal(OtterModule.instant(Current.CanvasPosition.X))
 		end
-		if UseRefResult.current then
-			UseRefResult.current:Disconnect()
-			UseRefResult.current = nil
-		end
+		disconnectHoldConn()
 	end
 	
 	local function handleInputBegan(_, p2)
@@ -184,16 +180,13 @@ return function(p1)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), setMotor (copy), UseRefResult (copy), UseRefResult1 (copy)
+		-- upvalues: p1 (copy), setMotor (copy), UseRefResult (copy), UseRefResult1 (copy), disconnectHoldConn (copy)
 		if p1.defaultUseProps then
 			setMotor(0)
 		end
 		return function()
-			-- upvalues: UseRefResult (upval), UseRefResult1 (upval)
-			if UseRefResult.current then
-				UseRefResult.current:Disconnect()
-				UseRefResult.current = nil
-			end
+			-- upvalues: UseRefResult (upval), UseRefResult1 (upval), disconnectHoldConn (upval)
+			disconnectHoldConn()
 			if UseRefResult1.current then
 				UseRefResult1.current:destroy()
 				UseRefResult1.current = nil

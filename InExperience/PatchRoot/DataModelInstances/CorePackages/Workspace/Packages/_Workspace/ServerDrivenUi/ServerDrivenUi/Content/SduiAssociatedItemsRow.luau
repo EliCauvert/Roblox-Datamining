@@ -1,7 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
-local View = require(Parent.Foundation).View
+local View = FoundationModule.View
 local GetSduiComponentWrapperFunction = SduiCoreSystemModule.getSduiComponentWrapper
 
 return ReactModule.memo(function(p1)
@@ -9,9 +13,9 @@ return ReactModule.memo(function(p1)
 	local LayoutOrder = p1.layoutOrder
 	local Elements = {}
 	
-	for Index, item in p1.items do
-		Elements[`Item_${Index}`] = ReactModule.createElement(GetSduiComponentWrapperFunction(item), {
-			componentConfig = item,
+	for Index, Item in p1.items do
+		Elements[`Item_${Index}`] = ReactModule.createElement(GetSduiComponentWrapperFunction(Item), {
+			componentConfig = Item,
 			sduiContext = p1.sduiContext,
 			parentAnalyticsContext = p1.analyticsContext,
 			extraLocalProps = { index = Index, layoutOrder = Index },

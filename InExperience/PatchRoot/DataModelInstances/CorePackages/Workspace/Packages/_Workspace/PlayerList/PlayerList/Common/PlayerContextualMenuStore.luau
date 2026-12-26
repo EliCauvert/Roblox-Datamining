@@ -1,13 +1,17 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local Parent = script.Parent.Parent
+local Parent1 = Parent.Parent
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
-local SignalsModule = require(Parent.Parent.Signals)
+local SignalsModule = require(Parent1.Signals)
 local ResolveDisplayNameModule = require(Parent.Common.resolveDisplayName)
 local GetHeadshotThumbnailModule = require(Parent.Common.getHeadshotThumbnail)
 local _ = require(script.Parent.PlayerListContextMenuTelemetryAction)
 local PlayerListContextMenuTelemetryModule = nil
 
-local function _()
+local function getContextMenuTelemetry() --[[ Line: 15 | Recovered 5 calls inlined by the compiler ]]
 	-- upvalues: PlayerListContextMenuTelemetryModule (ref)
 	if PlayerListContextMenuTelemetryModule == nil then
 		PlayerListContextMenuTelemetryModule = require(script.Parent.PlayerListContextMenuTelemetry)
@@ -24,7 +28,7 @@ Signal1, Signal2_1 = SignalsModule.createSignal(nil)
 local Tbl = {}
 local Count = 0
 
-local _ = function(Key)
+local function consumeOnceGroup(Key)
 	-- upvalues: Count (ref), Tbl (copy)
 	Count += 1
 	local Count1: number = Count
@@ -38,17 +42,14 @@ local _ = function(Key)
 end
 
 local function setMenuData(p1)
-	-- upvalues: Signal (ref), Signal2_1 (ref), Tbl (copy), Signal2 (ref), PlayerListContextMenuTelemetryModule (ref)
+	-- upvalues: Signal (ref), Signal2_1 (ref), Tbl (copy), Signal2 (ref), PlayerListContextMenuTelemetryModule (ref), getContextMenuTelemetry (copy)
 	local NoSignalResult: boolean = p1 ~= nil and Signal(false) == nil
 	Signal2_1(nil)
 	table.clear(Tbl)
 	Signal2(p1)
 	
 	if NoSignalResult then
-		if PlayerListContextMenuTelemetryModule == nil then
-			PlayerListContextMenuTelemetryModule = require(script.Parent.PlayerListContextMenuTelemetry)
-		end
-		PlayerListContextMenuTelemetryModule.logAction("menu_open", p1.telemetry)
+		getContextMenuTelemetry().logAction("menu_open", p1.telemetry)
 	end
 end
 
@@ -58,16 +59,13 @@ local SuppressNextDismissRestore = false
 local Count1 = 0
 
 local function closeContextMenu()
-	-- upvalues: Signal (ref), Count1 (ref), Signal2_1 (ref), PlayerListContextMenuTelemetryModule (ref), Tbl (copy), Signal2 (ref), Callback (ref)
+	-- upvalues: Signal (ref), Count1 (ref), Signal2_1 (ref), PlayerListContextMenuTelemetryModule (ref), Tbl (copy), Signal2 (ref), Callback (ref), getContextMenuTelemetry (copy)
 	local SignalResult = Signal(false)
 	Count1 += 1
 	Signal2_1(nil)
 	
 	if SignalResult == nil then return end
-	if PlayerListContextMenuTelemetryModule == nil then
-		PlayerListContextMenuTelemetryModule = require(script.Parent.PlayerListContextMenuTelemetry)
-	end
-	PlayerListContextMenuTelemetryModule.logAction("menu_close", SignalResult.telemetry)
+	getContextMenuTelemetry().logAction("menu_close", SignalResult.telemetry)
 	Signal2_1(nil)
 	table.clear(Tbl)
 	Signal2(nil)
@@ -111,15 +109,11 @@ end
 local v1 = nil
 local Player = nil
 
-local _ = function(p1)
-	-- upvalues: Signal (ref), PlayerListContextMenuTelemetryModule (ref)
+local function logItemActivated(p1) --[[ Line: 247 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: Signal (ref), PlayerListContextMenuTelemetryModule (ref), getContextMenuTelemetry (copy)
 	if p1.telemetryAction ~= nil then
 		local SignalResult = Signal(false)
-		
-		if PlayerListContextMenuTelemetryModule == nil then
-			PlayerListContextMenuTelemetryModule = require(script.Parent.PlayerListContextMenuTelemetry)
-		end
-		PlayerListContextMenuTelemetryModule.logAction(p1.telemetryAction, SignalResult and SignalResult.telemetry)
+		getContextMenuTelemetry().logAction(p1.telemetryAction, SignalResult and SignalResult.telemetry)
 	end
 end
 
@@ -143,8 +137,6 @@ return {
 		
 		if Callback1 then
 			Callback1(Player, AnchorPosition, Count1, p1)
-			
-			return
 		else
 			setMenuData((fallbackMenuData(Player, AnchorPosition)))
 		end
@@ -165,8 +157,6 @@ return {
 		
 		if Callback1 then
 			Callback1(Player1, AnchorPosition, Count1, nil)
-			
-			return
 		else
 			setMenuData((fallbackMenuData(Player1, AnchorPosition)))
 		end
@@ -220,7 +210,7 @@ return {
 	end,
 	getPendingConfirmKey = Signal1,
 	activateMenuItem = function(p1)
-		-- upvalues: Tbl (copy), Signal1 (ref), Count (ref), Signal2_1 (ref), Signal (ref), PlayerListContextMenuTelemetryModule (ref)
+		-- upvalues: Tbl (copy), Signal1 (ref), Count (ref), Signal2_1 (ref), Signal (ref), PlayerListContextMenuTelemetryModule (ref), getContextMenuTelemetry (copy), logItemActivated (copy)
 		if p1.onceGroup ~= nil and Tbl[p1.onceGroup] ~= nil then return end
 		if p1.requiresConfirm then
 			if Signal1() == p1.key then
@@ -237,15 +227,7 @@ return {
 					end)
 				end
 				Signal2_1(nil)
-				
-				if p1.telemetryAction ~= nil then
-					local SignalResult = Signal(false)
-					
-					if PlayerListContextMenuTelemetryModule == nil then
-						PlayerListContextMenuTelemetryModule = require(script.Parent.PlayerListContextMenuTelemetry)
-					end
-					PlayerListContextMenuTelemetryModule.logAction(p1.telemetryAction, SignalResult and SignalResult.telemetry)
-				end
+				logItemActivated(p1)
 				if p1.onActivated then
 					p1.onActivated()
 					
@@ -254,7 +236,6 @@ return {
 			else
 				Signal2_1(p1.key)
 			end
-			return
 		else
 			if Signal1() ~= nil then
 				Signal2_1(nil)
@@ -271,14 +252,7 @@ return {
 					end
 				end)
 			end
-			if p1.telemetryAction ~= nil then
-				local SignalResult = Signal(false)
-				
-				if PlayerListContextMenuTelemetryModule == nil then
-					PlayerListContextMenuTelemetryModule = require(script.Parent.PlayerListContextMenuTelemetry)
-				end
-				PlayerListContextMenuTelemetryModule.logAction(p1.telemetryAction, SignalResult and SignalResult.telemetry)
-			end
+			logItemActivated(p1)
 			if p1.onActivated then
 				p1.onActivated()
 			end

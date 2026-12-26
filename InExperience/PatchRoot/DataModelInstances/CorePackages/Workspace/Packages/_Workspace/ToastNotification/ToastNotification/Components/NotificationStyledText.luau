@@ -1,17 +1,21 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script.Parent.Parent
+local Parent1 = Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local UseStyleFunction = DependenciesModule.UIBlox.Core.Style.useStyle
 local _ = require(Parent.type)
 local React = DependenciesModule.React
-local _ = require(Parent.Parent.Foundation)
-local config = {
+local _ = require(Parent1.Foundation)
+local Methods = {
 	highlight = function(Text): string
 		return "<b>" .. Text .. "</b>"
 	end
 }
 
 local function formatString(p1): string
-	-- upvalues: config (copy)
+	-- upvalues: Methods (copy)
 	local Text: string = p1.text
 	local StyledElements = p1.styledElements
 	local List = {
@@ -24,16 +28,16 @@ local function formatString(p1): string
 	}
 	
 	if StyledElements then
-		for _, styledElement in pairs(StyledElements) do
+		for _, StyledElement in pairs(StyledElements) do
 			table.insert(List, {
 				ReferenceCount = 1,
-				Position = styledElement.offset,
-				Format = styledElement.styledElementType
+				Position = StyledElement.offset,
+				Format = StyledElement.styledElementType
 			})
 			table.insert(List, {
 				ReferenceCount = -1,
-				Position = styledElement.offset + styledElement.length,
-				Format = styledElement.styledElementType
+				Position = StyledElement.offset + StyledElement.length,
+				Format = StyledElement.styledElementType
 			})
 		end
 	end
@@ -42,25 +46,25 @@ local function formatString(p1): string
 	end)
 	local NewReferenceCounts = {}
 	
-	for i in pairs(config) do
-		NewReferenceCounts[i] = 0
+	for Method in pairs(Methods) do
+		NewReferenceCounts[Method] = 0
 	end
 	local Text1 = ""
 	
-	for i1 = 1, #List - 1 do
-		local Entry = List[i1]
-		local Entry1 = List[i1 + 1]
+	for i = 1, #List - 1 do
+		local Item = List[i]
+		local Item1 = List[i + 1]
 		
-		if Entry.Format then
-			local Format = Entry.Format
-			NewReferenceCounts[Format] += Entry.ReferenceCount
+		if Item.Format then
+			local Format = Item.Format
+			NewReferenceCounts[Format] += Item.ReferenceCount
 		end
-		if Entry.Position ~= Entry1.Position then
-			local Segment = Text:sub(Entry.Position + 1, Entry1.Position)
+		if Item.Position ~= Item1.Position then
+			local Segment = Text:sub(Item.Position + 1, Item1.Position)
 			
-			for i2, value in pairs(config) do
-				if NewReferenceCounts[i2] > 0 then
-					Segment = value(Segment)
+			for i1, Method1 in pairs(Methods) do
+				if NewReferenceCounts[i1] > 0 then
+					Segment = Method1(Segment)
 				end
 			end
 			Text1 ..= Segment

@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+return {
 	translationExceedsThreshold = function(Object, p1)
 		local Position = Object:FindFirstChild("Position")
 		
@@ -12,20 +15,20 @@
 			local Child = Position:FindFirstChild(ChildName)
 			
 			if Child and Child:IsA("FloatCurve") then
-				for _, key in Child:GetKeys() do
-					table.insert(Times, key.Time)
+				for _, Key in Child:GetKeys() do
+					table.insert(Times, Key.Time)
 				end
 			end
 		end
-		local v1 = 0
+		local A = 0
 		
-		for _, time in Times do
-			local Distance = (Vector3.new(unpack(Position:GetValueAtTime(time))) - _Vector3).Magnitude
+		for _, Time in Times do
+			local Distance = (Vector3.new(unpack(Position:GetValueAtTime(Time))) - _Vector3).Magnitude
 			
-			if v1 < Distance then
-				v1 = Distance
+			if A < Distance then
+				A = Distance
 			end
 		end
-		return p1 < v1, v1
+		return p1 < A, A
 	end
 }

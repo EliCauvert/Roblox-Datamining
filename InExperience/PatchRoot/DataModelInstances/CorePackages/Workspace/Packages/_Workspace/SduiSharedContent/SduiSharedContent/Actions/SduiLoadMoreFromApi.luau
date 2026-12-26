@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local SduiLoadTimer = SduiSharedUtilitiesModule.SduiLoadTimer
 local GetSduiApiStoreFunction = SduiSharedUtilitiesModule.getSduiApiStore
@@ -41,8 +44,6 @@ return function(p1, _, p2)
 			-- upvalues: LoadTimer (copy)
 			LoadTimer.logRefreshComplete()
 		end)
-		
-		return
 	else
 		p2.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			propName = "surfaceKey",

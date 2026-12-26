@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local SignalsModule = require(Parent1.Signals)
@@ -6,20 +9,20 @@ local _ = require(Parent.Types)
 local SettingEnumModule = require(Parent.SettingEnum)
 local ValueChangedSignalModule = require(Parent.ValueChangedSignal)
 local Localization = require(Parent1.InExperienceLocales).Localization
-local SettingsService = {}
-SettingsService.__index = SettingsService
+local Module = {}
+Module.__index = Module
 
-function SettingsService.new()
-	-- upvalues: LocalizationService (copy), Localization (copy), SettingsService (copy)
+function Module.new()
+	-- upvalues: LocalizationService (copy), Localization (copy), Module (copy)
 	return (setmetatable({
 		_localization = Localization.new(LocalizationService.RobloxLocaleId),
 		_settings = {},
 		_signals = {},
 		_disposables = {}
-	}, SettingsService))
+	}, Module))
 end
 
-function SettingsService:registerSetting(RegisterDropdownResult)
+function Module:registerSetting(RegisterDropdownResult)
 	-- upvalues: SignalsModule (copy), SettingEnumModule (copy)
 	self._disposables[RegisterDropdownResult.id] = {}
 	
@@ -81,14 +84,14 @@ function SettingsService:registerSetting(RegisterDropdownResult)
 	return RegisterDropdownResult1
 end
 
-function SettingsService:setting(Text)
+function Module:setting(Text)
 	if not self._settings[Text] then
 		error("No setting registered with id: " .. Text)
 	end
 	return self._settings[Text]
 end
 
-function SettingsService:updateSetting(Text, p1)
+function Module:updateSetting(Text, p1)
 	assert(typeof(self:setting(Text)) == "table", "No setting registered with id: " .. Text)
 	
 	if p1.available ~= nil then
@@ -99,10 +102,10 @@ function SettingsService:updateSetting(Text, p1)
 	end
 end
 
-function SettingsService:disconnect()
-	for _, disposable in self._disposables do
-		for _, value in disposable do
-			value()
+function Module:disconnect()
+	for _, Disposable in self._disposables do
+		for _, Value in Disposable do
+			Value()
 		end
 	end
 	self._disposables = {}
@@ -110,35 +113,38 @@ function SettingsService:disconnect()
 	self._settings = {}
 end
 
-function SettingsService:_updateLocalization(Placeholder)
+function Module:_updateLocalization(Placeholder)
 	if Placeholder == nil then
 		return nil
+	end
+	local Localization = self._localization
+	
+	if typeof(Placeholder) == "string" then
+		return Localization:Format(Placeholder)
 	else
-		local Localization = self._localization
-		
-		return if typeof(Placeholder) == "string" then Localization:Format(Placeholder) else Localization:Format(Placeholder.key, Placeholder.args)
+		return Localization:Format(Placeholder.key, Placeholder.args)
 	end
 end
 
-function SettingsService:_registerToggle(RegisterDropdownResult)
+function Module:_registerToggle(RegisterDropdownResult)
 	return RegisterDropdownResult
 end
 
-function SettingsService:_registerOptions(AlreadyLocalized, Options)
-	for _, option in ipairs(Options) do
+function Module:_registerOptions(AlreadyLocalized, Options)
+	for _, Option in ipairs(Options) do
 		if not AlreadyLocalized then
-			option.text = self:_updateLocalization(option.text)
+			Option.text = self:_updateLocalization(Option.text)
 		end
-		local NoInitialAvailability = option.initialAvailability == nil or option.initialAvailability
+		local NoInitialAvailability = Option.initialAvailability == nil or Option.initialAvailability
 		
-		if option.onAvailabilityChanged then
-			option.onAvailabilityChanged(NoInitialAvailability)
+		if Option.onAvailabilityChanged then
+			Option.onAvailabilityChanged(NoInitialAvailability)
 		end
 	end
 	return Options
 end
 
-function SettingsService:_registerSlider(RegisterDropdownResult)
+function Module:_registerSlider(RegisterDropdownResult)
 	if not RegisterDropdownResult.alreadyLocalized then
 		RegisterDropdownResult.sliderLeftLabel = self:_updateLocalization(RegisterDropdownResult.sliderLeftLabel)
 		RegisterDropdownResult.sliderRightLabel = self:_updateLocalization(RegisterDropdownResult.sliderRightLabel)
@@ -146,14 +152,14 @@ function SettingsService:_registerSlider(RegisterDropdownResult)
 	return RegisterDropdownResult
 end
 
-function SettingsService:_registerTextButton(RegisterDropdownResult)
+function Module:_registerTextButton(RegisterDropdownResult)
 	if not RegisterDropdownResult.alreadyLocalized then
 		RegisterDropdownResult.text = self:_updateLocalization(RegisterDropdownResult.text)
 	end
 	return RegisterDropdownResult
 end
 
-function SettingsService:_registerDropdown(RegisterDropdownResult)
+function Module:_registerDropdown(RegisterDropdownResult)
 	-- upvalues: ValueChangedSignalModule (copy)
 	if not RegisterDropdownResult.alreadyLocalized then
 		RegisterDropdownResult.placeholder = self:_updateLocalization(RegisterDropdownResult.placeholder)
@@ -164,7 +170,7 @@ function SettingsService:_registerDropdown(RegisterDropdownResult)
 	return RegisterDropdownResult
 end
 
-function SettingsService:_registerSelector(RegisterDropdownResult)
+function Module:_registerSelector(RegisterDropdownResult)
 	if not RegisterDropdownResult.alreadyLocalized then
 		RegisterDropdownResult.placeholder = self:_updateLocalization(RegisterDropdownResult.placeholder)
 	end
@@ -173,4 +179,4 @@ function SettingsService:_registerSelector(RegisterDropdownResult)
 	return RegisterDropdownResult
 end
 
-return SettingsService
+return Module

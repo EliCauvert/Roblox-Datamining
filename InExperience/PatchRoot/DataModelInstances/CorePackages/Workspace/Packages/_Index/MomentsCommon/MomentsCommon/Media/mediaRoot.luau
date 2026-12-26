@@ -1,6 +1,9 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
 
-local function _(Parent, ChildName)
+local CoreGui = game:GetService("CoreGui")
+
+local function getOrCreateFolder(Parent, ChildName) --[[ Line: 23 | Recovered 2 calls inlined by the compiler ]]
 	local ChildName1 = Parent:FindFirstChild(ChildName)
 	
 	if ChildName1 and ChildName1:IsA("Folder") then
@@ -15,38 +18,18 @@ local function _(Parent, ChildName)
 end
 
 return function(ChildName, p1)
-	-- upvalues: CoreGui (copy)
-	local P3 = p1 or CoreGui
-	local MomentMedia = P3:FindFirstChild("MomentMedia")
-	local Folder = nil
-	
-	if MomentMedia and MomentMedia:IsA("Folder") then
-		Folder = MomentMedia
-	else
-		local MomentMedia1 = Instance.new("Folder")
-		MomentMedia1.Name = "MomentMedia"
-		MomentMedia1.Parent = P3
-		Folder = MomentMedia1
-	end
-	local ChildName1 = Folder:FindFirstChild(ChildName)
-	local Folder2 = nil
-	
-	if ChildName1 and ChildName1:IsA("Folder") then
-		Folder2 = ChildName1
-	else
-		local Folder1 = Instance.new("Folder")
-		Folder1.Name = ChildName
-		Folder1.Parent = Folder
-		Folder2 = Folder1
-	end
+	-- upvalues: CoreGui (copy), getOrCreateFolder (copy)
+	local p2 = p1 or CoreGui
+	local MomentMedia = getOrCreateFolder(p2, "MomentMedia")
+	local OrCreateFolder = getOrCreateFolder(MomentMedia, ChildName)
 	return {
-		folder = Folder2,
+		folder = OrCreateFolder,
 		dispose = function()
-			-- upvalues: Folder2 (copy), Folder (copy)
-			Folder2:Destroy()
+			-- upvalues: OrCreateFolder (copy), MomentMedia (copy)
+			OrCreateFolder:Destroy()
 			
-			if #Folder:GetChildren() == 0 then
-				Folder:Destroy()
+			if #MomentMedia:GetChildren() == 0 then
+				MomentMedia:Destroy()
 			end
 		end
 	}

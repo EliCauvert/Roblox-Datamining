@@ -1,4 +1,7 @@
-﻿local ContextActionService = game:GetService("ContextActionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local ContextActionService = game:GetService("ContextActionService")
 local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -8,7 +11,7 @@ local BlockingAnalyticsModule = require(script.Parent.Analytics.BlockingAnalytic
 local BlockingModalScreenModule = require(script.Parent.Components.Blocking.BlockingModalScreen)
 local BlockingContainer = nil
 
-local function _()
+local function v9() --[[ Line: 19 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: BlockingContainer (ref), RoactModule (copy), ContextActionService (copy)
 	if BlockingContainer ~= nil then
 		RoactModule.unmount(BlockingContainer)
@@ -18,24 +21,15 @@ local function _()
 end
 
 return function(Player: Player, p1, Source, p2)
-	-- upvalues: PromiseModule (copy), BlockingAnalyticsModule (copy), BlockingContainer (ref), RoactModule (copy), ContextActionService (copy), BlockingModalScreenModule (copy), CoreScriptsRootProvider (copy), RobloxGui (copy)
+	-- upvalues: PromiseModule (copy), BlockingAnalyticsModule (copy), BlockingContainer (ref), RoactModule (copy), ContextActionService (copy), BlockingModalScreenModule (copy), CoreScriptsRootProvider (copy), RobloxGui (copy), v9 (copy)
 	return PromiseModule.new(function(Callback)
-		-- upvalues: p1 (copy), BlockingAnalyticsModule (upval), Player (copy), Source (copy), BlockingContainer (upval), RoactModule (upval), ContextActionService (upval), p2 (copy), BlockingModalScreenModule (upval), CoreScriptsRootProvider (upval), RobloxGui (upval)
-		local P1 = p1 or BlockingAnalyticsModule.new()
-		P1:action("SettingsHub", "blockUserButtonClick", { blockeeUserId = Player.UserId, source = Source })
-		
-		if BlockingContainer ~= nil then
-			RoactModule.unmount(BlockingContainer)
-			BlockingContainer = nil
-			ContextActionService:UnbindCoreAction("BlockingModalScreen")
-		end
+		-- upvalues: p1 (copy), BlockingAnalyticsModule (upval), Player (copy), Source (copy), BlockingContainer (upval), RoactModule (upval), ContextActionService (upval), p2 (copy), BlockingModalScreenModule (upval), CoreScriptsRootProvider (upval), RobloxGui (upval), v9 (upval)
+		local p3 = p1 or BlockingAnalyticsModule.new()
+		p3:action("SettingsHub", "blockUserButtonClick", { blockeeUserId = Player.UserId, source = Source })
+		v9()
 		local function CloseModal()
-			-- upvalues: BlockingContainer (upval), RoactModule (upval), ContextActionService (upval), Callback (copy), p2 (upval)
-			if BlockingContainer ~= nil then
-				RoactModule.unmount(BlockingContainer)
-				BlockingContainer = nil
-				ContextActionService:UnbindCoreAction("BlockingModalScreen")
-			end
+			-- upvalues: BlockingContainer (upval), RoactModule (upval), ContextActionService (upval), Callback (copy), p2 (upval), v9 (upval)
+			v9()
 			Callback()
 			
 			if p2 and p2.onBlockingModalClose then
@@ -47,7 +41,7 @@ return function(Player: Player, p1, Source, p2)
 			BlockingModalScreen = RoactModule.createElement(BlockingModalScreenModule, {
 				player = Player,
 				closeModal = CloseModal,
-				analytics = P1,
+				analytics = p3,
 				source = Source,
 				onBlockingSuccess = p2 and p2.onBlockingSuccess or nil
 			})

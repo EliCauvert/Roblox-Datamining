@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.1ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -21,7 +24,7 @@ local View = FoundationModule.View
 local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
-local t = {}
+local T = {}
 
 local function createThinkingGradient(p1, Enabled)
 	-- upvalues: ReactModule (copy), ChatConstantsModule (copy)
@@ -32,9 +35,9 @@ local function createThinkingGradient(p1, Enabled)
 			NumberSequenceKeypoint.new(0.5, 0),
 			NumberSequenceKeypoint.new(1, 0.55)
 		}),
-		Offset = p1:map(function(p2): Vector2
+		Offset = p1:map(function(Scale): Vector2
 			-- upvalues: ChatConstantsModule (upval)
-			return Vector2.new(p2 * ChatConstantsModule.THINKING_GRADIENT_ANIMATION_SPEED % ChatConstantsModule.THINKING_GRADIENT_OFFSET - ChatConstantsModule.THINKING_GRADIENT_OFFSET / 2, 0)
+			return Vector2.new(Scale * ChatConstantsModule.THINKING_GRADIENT_ANIMATION_SPEED % ChatConstantsModule.THINKING_GRADIENT_OFFSET - ChatConstantsModule.THINKING_GRADIENT_OFFSET / 2, 0)
 		end)
 	})
 end
@@ -60,35 +63,39 @@ local function createActivitySummaryActionText(Text1, LayoutOrder, ClockBinding,
 	})
 end
 
-local function _(p1, p2, p3, p4, p5, p6, p7, p8, p9)
+local function getActivitySummaryActionText(p1, p2, p3, p4, p5, p6, p7, p8, p9)
 	-- upvalues: FFlagBuildExperiencePromptStallMessageModule (copy), ChatConstantsModule (copy), LocalizationStringsModule (copy)
-	return if p2 then p5:map(function(StartedAt)
-		-- upvalues: p6 (copy), p3 (copy), FFlagBuildExperiencePromptStallMessageModule (upval), p8 (copy), p9 (copy), ChatConstantsModule (upval), p7 (copy), LocalizationStringsModule (upval), p4 (copy)
-		if not p6.isThinking then
-			return p3
-		end
-		if p6.startedAt == nil then
-			p6.startedAt = StartedAt
-		end
-		local Largest = math.max(0, StartedAt - p6.startedAt)
-		
-		if FFlagBuildExperiencePromptStallMessageModule and p8 ~= nil and p9 ~= nil then
-			local LastProgressAt = p8.lastProgressAt or StartedAt
-			p8.lastProgressAt = LastProgressAt
-			
-			if ChatConstantsModule.PROMPT_STALL_SECONDS <= StartedAt - LastProgressAt then
-				return p9
+	if p2 then
+		return p5:map(function(StartedAt)
+			-- upvalues: p6 (copy), p3 (copy), FFlagBuildExperiencePromptStallMessageModule (upval), p8 (copy), p9 (copy), ChatConstantsModule (upval), p7 (copy), LocalizationStringsModule (upval), p4 (copy)
+			if not p6.isThinking then
+				return p3
 			end
-		end
-		local ASSISTANTSTATUSSWAPINTERVALSECONDS = ChatConstantsModule.ASSISTANT_STATUS_SWAP_INTERVAL_SECONDS
-		local FormatResult = if ChatConstantsModule.ASSISTANT_THINKING_DURATION_SUFFIX_DELAY_SECONDS <= Largest then p7:Format(LocalizationStringsModule.CHAT_THINKING_SECONDS, { SECONDS = math.max(0, (math.floor(Largest))) }) else p3
-		
-		return if math.floor(Largest / ASSISTANTSTATUSSWAPINTERVALSECONDS) % 2 == 0 then FormatResult else p4
-	end) else p1
+			if p6.startedAt == nil then
+				p6.startedAt = StartedAt
+			end
+			local Largest = math.max(0, StartedAt - p6.startedAt)
+			
+			if FFlagBuildExperiencePromptStallMessageModule and p8 ~= nil and p9 ~= nil then
+				local LastProgressAt = p8.lastProgressAt or StartedAt
+				p8.lastProgressAt = LastProgressAt
+				
+				if ChatConstantsModule.PROMPT_STALL_SECONDS <= StartedAt - LastProgressAt then
+					return p9
+				end
+			end
+			local AssistantStatusSwapIntervalSeconds = ChatConstantsModule.ASSISTANT_STATUS_SWAP_INTERVAL_SECONDS
+			local FormatResult = if ChatConstantsModule.ASSISTANT_THINKING_DURATION_SUFFIX_DELAY_SECONDS <= Largest then p7:Format(LocalizationStringsModule.CHAT_THINKING_SECONDS, { SECONDS = math.max(0, (math.floor(Largest))) }) else p3
+			
+			return if math.floor(Largest / AssistantStatusSwapIntervalSeconds) % 2 == 0 then FormatResult else p4
+		end)
+	else
+		return p1
+	end
 end
 
 return function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperiencePromptStallMessageModule (copy), ReactModule (copy), LocalizationRoactContext (copy), UseReactiveValueFunction (copy), t (copy), LocalizeActivityLabelFunction (copy), createActivityText (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FoundationModule (copy), ChatConstantsModule (copy), UseStallStateFunction (copy), View (copy), createActivitySummaryActionText (copy), Text (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), ScrollView (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperiencePromptStallMessageModule (copy), ReactModule (copy), LocalizationRoactContext (copy), UseReactiveValueFunction (copy), T (copy), LocalizeActivityLabelFunction (copy), createActivityText (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FoundationModule (copy), ChatConstantsModule (copy), UseStallStateFunction (copy), View (copy), createActivitySummaryActionText (copy), Text (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), ScrollView (copy)
 	local Segment = Frame.segment
 	local ActionCount: number = Segment.actionCount
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -99,7 +106,7 @@ return function(Frame)
 		questionComposerAnswer = LocalizationStringsModule.CHAT_QUESTION_COMPOSER_ANSWER,
 		questionMultiple = LocalizationStringsModule.CHAT_QUESTION_MULTIPLE,
 		questionSingle = LocalizationStringsModule.CHAT_QUESTION_SINGLE,
-		taskCount = if ActionCount == nil or ActionCount <= 1 then nil else {
+		taskCount = if ActionCount == nil or not (ActionCount > 1) then nil else {
 			LocalizationStringsModule.CHAT_TASKS_COMPLETED,
 			NUM_COMPLETED_TASKS = ActionCount
 		},
@@ -107,21 +114,25 @@ return function(Frame)
 	})
 	local UseContextResult = ReactModule.useContext(LocalizationRoactContext)
 	local UseReactiveValueResult = UseReactiveValueFunction(Segment.label or "")
-	local UseReactiveValueResult1 = UseReactiveValueFunction(Segment.activityItems or t)
+	local UseReactiveValueResult1 = UseReactiveValueFunction(Segment.activityItems or T)
 	local AssistantLoading = UseLocalizationResult.assistantLoading
 	local AssistantStillWorking = UseLocalizationResult.assistantStillWorking
-	local config = {
+	local Map = {
 		[LocalizationStringsModule.CHAT_ASSIGNING_TASKS] = UseLocalizationResult.assigningTasks,
 		[LocalizationStringsModule.CHAT_ASSISTANT_LOADING] = AssistantLoading,
 		[LocalizationStringsModule.CHAT_QUESTION_COMPOSER_ANSWER] = UseLocalizationResult.questionComposerAnswer,
 		[LocalizationStringsModule.CHAT_QUESTION_MULTIPLE] = UseLocalizationResult.questionMultiple,
 		[LocalizationStringsModule.CHAT_QUESTION_SINGLE] = UseLocalizationResult.questionSingle
 	}
-	local LocalizeActivityLabelResult = if ActionCount == nil or ActionCount <= 1 or Segment.summaryToolActivity ~= nil then LocalizeActivityLabelFunction(UseReactiveValueResult, Segment.summaryToolActivity, config, UseLocalizationResult.tool, UseContextResult) else UseLocalizationResult.taskCount
+	local LocalizeActivityLabelResult = if ActionCount == nil or not (ActionCount > 1) or Segment.summaryToolActivity ~= nil then LocalizeActivityLabelFunction(UseReactiveValueResult, Segment.summaryToolActivity, Map, UseLocalizationResult.tool, UseContextResult) else UseLocalizationResult.taskCount
 	
 	local function v38(p1, LayoutOrder)
-		-- upvalues: LocalizeActivityLabelFunction (upval), LocalizationStringsModule (upval), config (copy), UseLocalizationResult (copy), UseContextResult (copy), createActivityText (upval)
-		return if p1.kind == "tool_call" then createActivityText(LocalizeActivityLabelFunction(LocalizationStringsModule.CHAT_TOOL, p1, config, UseLocalizationResult.tool, UseContextResult), LayoutOrder) else nil
+		-- upvalues: LocalizeActivityLabelFunction (upval), LocalizationStringsModule (upval), Map (copy), UseLocalizationResult (copy), UseContextResult (copy), createActivityText (upval)
+		if p1.kind == "tool_call" then
+			return createActivityText(LocalizeActivityLabelFunction(LocalizationStringsModule.CHAT_TOOL, p1, Map, UseLocalizationResult.tool, UseContextResult), LayoutOrder)
+		else
+			return nil
+		end
 	end
 	
 	local UseReactiveValueResult2 = UseReactiveValueFunction(Segment.isLoading or false)
@@ -135,9 +146,10 @@ return function(Frame)
 		UseRefResult1 = ReactModule.useRef(nil)
 		Callback = ReactModule.useContext(ChatScrollAnchorContextModule)
 	end
+	local UseRefResult2 = ReactModule.useRef({ isThinking = false, startedAt = nil })
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local IsUseReactiveValueResultMatch = UseReactiveValueResult == ChatConstantsModule.ASSISTANT_LOADING_TEXT
-	local Current = ReactModule.useRef({ isThinking = false, startedAt = nil }).current
+	local Current = UseRefResult2.current
 	
 	if Current.isThinking ~= IsUseReactiveValueResultMatch then
 		Current.isThinking = IsUseReactiveValueResultMatch
@@ -160,12 +172,8 @@ return function(Frame)
 				-- upvalues: UseRefResult (upval), ScrollFrame (copy)
 				if UseRefResult.current == ScrollFrame then
 					ScrollFrame.CanvasPosition = Vector2.new(0, (math.max(0, ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y)))
-					
-					return
 				end
 			end)
-			
-			return
 		end
 	end, {})
 	local UseResult2 = ReactModule.useCallback(function(Current)
@@ -191,24 +199,24 @@ return function(Frame)
 		
 		return function() end
 	end, { UseResult1, UseReactiveValueResult1 })
-	local t1 = {}
+	local T1 = {}
 	local Count = 0
 	
-	for i, value in UseReactiveValueResult1 do
-		local v1 = v38(value, i)
+	for i, Value in UseReactiveValueResult1 do
+		local v1 = v38(Value, i)
 		
 		if v1 ~= nil then
-			t1[`Tool{i}`] = v1
+			T1[`Tool{i}`] = v1
 			Count += 1
 		end
 	end
-	local HasNextEntry = next(t1) ~= nil
+	local HasNextEntry = next(T1) ~= nil
 	local IsCountAbove = Count > 1
 	local Element = nil
 	
 	if UseReactiveValueResult2 then
 		local CreateElementFunction = ReactModule.createElement
-		local config1 = {
+		local Data = {
 			CurrentAction = createActivitySummaryActionText(if IsUseReactiveValueResultMatch then ClockBinding:map(function(StartedAt)
 				-- upvalues: Current (copy), AssistantLoading (copy), FFlagBuildExperiencePromptStallMessageModule (upval), UseStallStateResult (copy), AssistantTakingLonger (copy), ChatConstantsModule (upval), UseContextResult (copy), LocalizationStringsModule (upval), AssistantStillWorking (copy)
 				if not Current.isThinking then
@@ -227,15 +235,15 @@ return function(Frame)
 						return AssistantTakingLonger
 					end
 				end
-				local ASSISTANTSTATUSSWAPINTERVALSECONDS = ChatConstantsModule.ASSISTANT_STATUS_SWAP_INTERVAL_SECONDS
+				local AssistantStatusSwapIntervalSeconds = ChatConstantsModule.ASSISTANT_STATUS_SWAP_INTERVAL_SECONDS
 				local FormatResult = if ChatConstantsModule.ASSISTANT_THINKING_DURATION_SUFFIX_DELAY_SECONDS <= Largest then UseContextResult:Format(LocalizationStringsModule.CHAT_THINKING_SECONDS, { SECONDS = math.max(0, (math.floor(Largest))) }) else AssistantLoading
 				
-				return if math.floor(Largest / ASSISTANTSTATUSSWAPINTERVALSECONDS) % 2 == 0 then FormatResult else AssistantStillWorking
+				return if math.floor(Largest / AssistantStatusSwapIntervalSeconds) % 2 == 0 then FormatResult else AssistantStillWorking
 			end) else LocalizeActivityLabelResult, 1, Frame.clockBinding, Segment.isWaitingForLocalTool ~= true)
 		}
 		local ClockBinding = Frame.clockBinding
 		local AssistantTakingLonger = if FFlagBuildExperiencePromptStallMessageModule and Segment.isWaitingForLocalTool ~= true then UseLocalizationResult.assistantTakingLonger else nil
-		Element = CreateElementFunction(View, { LayoutOrder = 2, tag = "col fill gap-xxsmall auto-y" }, config1)
+		Element = CreateElementFunction(View, { LayoutOrder = 2, tag = "col fill gap-xxsmall auto-y" }, Data)
 	else
 		Element = ReactModule.createElement(Text, {
 			LayoutOrder = 2,
@@ -283,7 +291,7 @@ return function(Frame)
 		}, {
 			ActivityColumn = ReactModule.createElement(View, {
 				tag = "col gap-xsmall size-full-0 auto-y padding-left-large"
-			}, t1)
+			}, T1)
 		}) else nil
 	})
 end

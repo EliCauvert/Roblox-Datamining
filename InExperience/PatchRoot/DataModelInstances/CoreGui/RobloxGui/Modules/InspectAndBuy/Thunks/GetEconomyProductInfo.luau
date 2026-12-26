@@ -1,4 +1,7 @@
-﻿local PerformFetch = require(game:GetService("CorePackages").Workspace.Packages.Http).PerformFetch
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local PerformFetch = require(game:GetService("CorePackages").Workspace.Packages.Http).PerformFetch
 local Parent = script.Parent.Parent
 local ThunkModule = require(Parent.Thunk)
 local AssetInfoModule = require(Parent.Models.AssetInfo)
@@ -9,12 +12,12 @@ local SetBundlesModule = require(Parent.Actions.SetBundles)
 local CreateInspectAndBuyKeyMapperModule = require(Parent.createInspectAndBuyKeyMapper)
 local SendCounterModule = require(Parent.Thunks.SendCounter)
 local ConstantsModule = require(Parent.Constants)
-local list = { NetworkModule }
+local List = { NetworkModule }
 local GetEconomyProductInfo = CreateInspectAndBuyKeyMapperModule("getEconomyProductInfo")
 
 return function(p1, p2, p3)
-	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), GetEconomyProductInfo (copy), PerformFetch (copy), AssetInfoModule (copy), SetAssetsModule (copy), BundleInfoModule (copy), SetBundlesModule (copy), SendCounterModule (copy), ConstantsModule (copy)
-	return ThunkModule.new(script.Name, list, function(p4, p5)
+	-- upvalues: ThunkModule (copy), List (copy), NetworkModule (copy), GetEconomyProductInfo (copy), PerformFetch (copy), AssetInfoModule (copy), SetAssetsModule (copy), BundleInfoModule (copy), SetBundlesModule (copy), SendCounterModule (copy), ConstantsModule (copy)
+	return ThunkModule.new(script.Name, List, function(p4, p5)
 		-- upvalues: NetworkModule (upval), GetEconomyProductInfo (upval), p1 (copy), PerformFetch (upval), p2 (copy), AssetInfoModule (upval), SetAssetsModule (upval), BundleInfoModule (upval), p3 (copy), SetBundlesModule (upval), SendCounterModule (upval), ConstantsModule (upval)
 		local v1 = p5[NetworkModule]
 		

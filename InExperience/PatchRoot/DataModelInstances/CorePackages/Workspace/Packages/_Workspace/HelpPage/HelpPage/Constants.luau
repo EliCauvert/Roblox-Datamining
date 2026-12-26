@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local FoundationModule = require(Parent1.Foundation)
 local ExtraKeysEnumModule = require(Parent.Enums.ExtraKeysEnum)
@@ -7,7 +10,7 @@ local Enums = FoundationModule.Enums
 local IconName = FoundationModule.Enums.IconName
 local FFlagHelpPageCCLModule = require(Parent.Flags.FFlagHelpPageCCL)
 local FFlagRenameHelpToControls = require(Parent1.SharedFlags).FFlagRenameHelpToControls
-local config = {
+local Data = {
 	ZOOM = Enums.IconName.HandDualArrows,
 	TAP = Enums.IconName.HandHalfEllipse,
 	ROTATE = Enums.IconName.HandCurvedArrowLeft
@@ -187,17 +190,17 @@ return {
 			LEFT_COL_SCALE = if FFlagHelpPageCCLModule then 0.25 else 0.285
 		},
 		TOUCH_ENUM_TO_ICON = {
-			[TouchControlsEnumModule.TopLeft] = config.ZOOM,
-			[TouchControlsEnumModule.TopMidTap] = config.TAP,
-			[TouchControlsEnumModule.TopMidRotate] = config.ROTATE,
-			[TouchControlsEnumModule.TopRightTap] = config.TAP,
-			[TouchControlsEnumModule.TopRightRotate] = config.ROTATE,
-			[TouchControlsEnumModule.BottomLeftTap] = config.TAP,
-			[TouchControlsEnumModule.BottomLeftRotate] = config.ROTATE,
+			[TouchControlsEnumModule.TopLeft] = Data.ZOOM,
+			[TouchControlsEnumModule.TopMidTap] = Data.TAP,
+			[TouchControlsEnumModule.TopMidRotate] = Data.ROTATE,
+			[TouchControlsEnumModule.TopRightTap] = Data.TAP,
+			[TouchControlsEnumModule.TopRightRotate] = Data.ROTATE,
+			[TouchControlsEnumModule.BottomLeftTap] = Data.TAP,
+			[TouchControlsEnumModule.BottomLeftRotate] = Data.ROTATE,
 			[TouchControlsEnumModule.BottomMid] = nil,
-			[TouchControlsEnumModule.BottomRight] = config.TAP
+			[TouchControlsEnumModule.BottomRight] = Data.TAP
 		},
-		TOUCH_ICONS = config,
+		TOUCH_ICONS = Data,
 		TOUCH_OFFSETS = {
 			SMALL_SCREEN_CUTOFF_X = 700,
 			SMALL_SCREEN_CUTOFF_Y = 500,

@@ -1,6 +1,10 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
+local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local CreationFlowStateModule = require(MomentsCreation.Enums.CreationFlowState)
 local MomentTypeModule = require(MomentsCreation.Enums.MomentType)
@@ -10,7 +14,7 @@ local TextOverlayControlsModule = require(MomentsCreation.Components.TextOverlay
 local TextOverlayLayerModule = require(MomentsCreation.Components.TextOverlay.TextOverlayLayer)
 local FFlagMomentsTextOverlayOnPhotosModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayOnPhotos)
 local FFlagMomentsCreateAvatarPosts = require(Parent.SharedFlags).FFlagMomentsCreateAvatarPosts
-local EventNames = require(Parent.MomentsCommon).Analytics.EventNames
+local EventNames = MomentsCommonModule.Analytics.EventNames
 
 return {
 	kind = "text",

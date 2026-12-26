@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local TextService = game:GetService("TextService")
 local ConstantsModule = require(MomentsCreation.Constants)
 local FitTextOverlayFontSizeModule = require(MomentsCreation.Utils.fitTextOverlayFontSize)
@@ -13,31 +16,31 @@ local function measureNativeTextGrowth(Text: string, p1)
 		Replaced = "abcdefghijklmnopqrstuvwxyz"
 	end
 	local _Vector2 = Vector2.new(1000000, 1000000)
-	local t = {}
+	local T = {}
 	local Largest = 0
-	local v1 = 0
+	local A = 0
 	local Count = 0
 	
-	for _, value in utf8.codes(Replaced) do
-		local Character = utf8.char(value)
-		local Entry = t[Character]
+	for _, Value in utf8.codes(Replaced) do
+		local Character = utf8.char(Value)
+		local Entry = T[Character]
 		
 		if Entry == nil then
 			Entry = TextService:GetTextSize(Character, DefaultFontSize, p1, _Vector2).X
-			t[Character] = Entry
+			T[Character] = Entry
 		end
 		if Entry > 0 then
-			if v1 > 0 then
-				Largest = math.max(Largest, Count / v1)
+			if A > 0 then
+				Largest = math.max(Largest, Count / A)
 			end
-			v1 = Entry
+			A = Entry
 			Count = 1
 		else
 			Count += 1
 		end
 	end
-	if v1 > 0 then
-		Largest = math.max(Largest, Count / v1)
+	if A > 0 then
+		Largest = math.max(Largest, Count / A)
 	end
 	local Y: number = TextService:GetTextSize("A", DefaultFontSize, p1, _Vector2).Y
 	
@@ -54,22 +57,31 @@ return function(p2)
 	local MinFontSize: number = ConstantsModule.TextOverlay.MinFontSize
 	local KeyboardTop = p2.keyboardTop or p2.viewportHeight - p2.keyboardHeight
 	local IsNativeTextFit: boolean = FFlagMomentsTextOverlayNativeTextFitModule and p2.nativeTextFit == true
-	local v2 = 1
-	local v3 = 1
+	local A = 1
+	local B = 1
 	local X: number = Smallest
 	
 	if IsNativeTextFit then
-		v2, v21 = measureNativeTextGrowth(p2.text, p2.font)
-		X = math.floor(Smallest / v2)
+		A, B = measureNativeTextGrowth(p2.text, p2.font)
+		X = math.floor(Smallest / A)
 	end
 	local Largest = math.max(MinFontSize, KeyboardTop - p2.keyboardGap - p2.topMargin - p2.chipPadding * 2)
-	local FitTextOverlayFontSizeModuleResult: number = FitTextOverlayFontSizeModule(p2.text, p2.font, ConstantsModule.TextOverlay.DefaultFontSize, X, if IsNativeTextFit then math.max(MinFontSize, Largest / v3) else Largest, MinFontSize)
+	local FitTextOverlayFontSizeModuleResult: number = FitTextOverlayFontSizeModule(p2.text, p2.font, ConstantsModule.TextOverlay.DefaultFontSize, X, if IsNativeTextFit then math.max(MinFontSize, Largest / B) else Largest, MinFontSize)
 	local TextSize = TextService:GetTextSize(p2.text, FitTextOverlayFontSizeModuleResult, p2.font, Vector2.new(X, p2.viewportHeight))
-	local Ceiled = if IsNativeTextFit then math.ceil(TextSize.Y * v3) else TextSize.Y
+	local CeiledY = if IsNativeTextFit then math.ceil(TextSize.Y * B) else TextSize.Y
+	local XOffset: number = Smallest
 	
+	if p2.growWidthWithText and TextService:GetTextSize(p2.text, FitTextOverlayFontSizeModuleResult, p2.font, Vector2.new(X, 1000000)).Y <= TextService:GetTextSize(p2.text, FitTextOverlayFontSizeModuleResult, p2.font, Vector2.new(1000000, 1000000)).Y then
+		local NewCeiledX = math.ceil(TextService:GetTextSize(" ", FitTextOverlayFontSizeModuleResult, p2.font, Vector2.new(1000000, 1000000)).X) + math.ceil(FitTextOverlayFontSizeModuleResult * (p2.overhangFraction or 0))
+		
+		if IsNativeTextFit then
+			NewCeiledX = math.ceil(math.max(TextService:GetTextSize("W", FitTextOverlayFontSizeModuleResult, p2.font, Vector2.new(1000000, 1000000)).X, TextService:GetTextSize("😀", FitTextOverlayFontSizeModuleResult, p2.font, Vector2.new(1000000, 1000000)).X) * 2 * A) + math.ceil(FitTextOverlayFontSizeModuleResult * (p2.overhangFraction or 0))
+		end
+		XOffset = math.clamp(math.ceil(TextSize.X * A) + NewCeiledX, math.min(FitTextOverlayFontSizeModuleResult, Smallest), Smallest)
+	end
 	return {
 		fontSize = FitTextOverlayFontSizeModuleResult,
-		size = UDim2.fromOffset(if p2.growWidthWithText and TextService:GetTextSize(p2.text, FitTextOverlayFontSizeModuleResult, p2.font, Vector2.new(X, 1000000)).Y <= TextService:GetTextSize(p2.text, FitTextOverlayFontSizeModuleResult, p2.font, Vector2.new(1000000, 1000000)).Y then math.clamp(math.ceil(TextSize.X * v2) + (if IsNativeTextFit then math.ceil(math.max(TextService:GetTextSize("W", FitTextOverlayFontSizeModuleResult, p2.font, Vector2.new(1000000, 1000000)).X, TextService:GetTextSize("😀", FitTextOverlayFontSizeModuleResult, p2.font, Vector2.new(1000000, 1000000)).X) * 2 * v2) + math.ceil(FitTextOverlayFontSizeModuleResult * (p2.overhangFraction or 0)) else math.ceil(TextService:GetTextSize(" ", FitTextOverlayFontSizeModuleResult, p2.font, Vector2.new(1000000, 1000000)).X) + math.ceil(FitTextOverlayFontSizeModuleResult * (p2.overhangFraction or 0))), math.min(FitTextOverlayFontSizeModuleResult, Smallest), Smallest) else Smallest, Ceiled),
-		position = UDim2.new(0.5, 0, 0, KeyboardTop - p2.layerTopY - p2.keyboardGap - (Ceiled + p2.chipPadding * 2) / 2)
+		size = UDim2.fromOffset(XOffset, CeiledY),
+		position = UDim2.new(0.5, 0, 0, KeyboardTop - p2.layerTopY - p2.keyboardGap - (CeiledY + p2.chipPadding * 2) / 2)
 	}
 end

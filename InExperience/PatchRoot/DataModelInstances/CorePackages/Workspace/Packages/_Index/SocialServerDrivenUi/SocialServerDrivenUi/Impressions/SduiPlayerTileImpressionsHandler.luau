@@ -1,4 +1,7 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local LocalizationService = game:GetService("LocalizationService")
 local SduiErrors = require(script:FindFirstAncestor("SocialServerDrivenUi").Parent.SduiCoreSystem).SduiErrors
 local SduiPlayerTileImpressionsThrottlingHundredthsPercent = game:DefineFastInt("SduiPlayerTileImpressionsThrottlingHundredthsPercent", 10000)
@@ -20,17 +23,17 @@ return function(p1, List, p2, p3, p4)
 	local List4 = {}
 	local ItemsPerRow: number = p3.itemsPerRow
 	
-	for _, value in List do
-		local v1 = p2[value]
+	for _, Value in List do
+		local v1 = p2[Value]
 		local PlayerId = if v1 then v1.playerId else nil
 		
 		if PlayerId ~= nil then
-			table.insert(List1, value)
+			table.insert(List1, Value)
 			table.insert(List2, PlayerId)
 			table.insert(List3, v1.playerName or (v1.name or (v1.username or "")))
 			
 			if typeof(p4) == "number" and typeof(ItemsPerRow) == "number" and ItemsPerRow > 0 then
-				table.insert(List4, p4 + math.ceil(value / ItemsPerRow) - 1)
+				table.insert(List4, p4 + math.ceil(Value / ItemsPerRow) - 1)
 			end
 		end
 	end
@@ -60,7 +63,5 @@ return function(p1, List, p2, p3, p4)
 				locale = LocalizationService.RobloxLocaleId
 			}
 		})
-		
-		return
 	end
 end

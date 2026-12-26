@@ -1,16 +1,19 @@
-﻿local function deepcopy(p1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local function deepcopy(p1)
 	-- upvalues: deepcopy (copy)
 	if type(p1) ~= "table" then
 		return p1
 	end
-	local t = {}
+	local T = {}
 	
-	for i, value in next, p1 do
-		t[deepcopy(i)] = deepcopy(value)
+	for i, Value in next, p1 do
+		T[deepcopy(i)] = deepcopy(Value)
 	end
-	setmetatable(t, deepcopy((getmetatable(p1))))
+	setmetatable(T, deepcopy((getmetatable(p1))))
 	
-	return t
+	return T
 end
 
 return deepcopy

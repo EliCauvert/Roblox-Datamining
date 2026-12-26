@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
@@ -85,6 +88,14 @@ end
 function SliderWithInput.renderWithSelectionCursor(p1, Callback)
 	-- upvalues: Cryo (copy), Roact (copy), SliderModule (copy), WithFoundationOrUIBloxStyleFunction (copy), AssetImageModule (copy), NormalizeFontFaceFunction (copy), CursorType (copy), ExternalEventConnectionModule (copy), UserInputService (copy)
 	local Props = p1.props
+	local JoinResult = Cryo.Dictionary.join(Props, {
+		width = UDim.new(1, -80),
+		LayoutOrder = Cryo.None,
+		Position = Cryo.None,
+		AnchorPoint = Cryo.None,
+		keyboardInputStepInterval = Cryo.None,
+		NextSelectionRight = p1.textBoxRef
+	})
 	
 	return Roact.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -92,14 +103,7 @@ function SliderWithInput.renderWithSelectionCursor(p1, Callback)
 		Position = Props.Position,
 		LayoutOrder = Props.LayoutOrder
 	}, {
-		Slider = Roact.createElement(SliderModule, (Cryo.Dictionary.join(Props, {
-			width = UDim.new(1, -80),
-			LayoutOrder = Cryo.None,
-			Position = Cryo.None,
-			AnchorPoint = Cryo.None,
-			keyboardInputStepInterval = Cryo.None,
-			NextSelectionRight = p1.textBoxRef
-		}))),
+		Slider = Roact.createElement(SliderModule, JoinResult),
 		TextContainer = WithFoundationOrUIBloxStyleFunction(function(Tokens)
 			return {
 				Tokens = Tokens,
@@ -197,21 +201,21 @@ function SliderWithInput.renderWithSelectionCursor(p1, Callback)
 				-- upvalues: UserInputService (upval), p1 (copy), Props (copy)
 				if Input.UserInputType ~= Enum.UserInputType.Keyboard then return end
 				if UserInputService:GetFocusedTextBox() ~= p1.textBoxRef.current then return end
-				local v1 = 0
+				local A = 0
 				
 				if Input.KeyCode == Enum.KeyCode.Up then
-					v1 = 1
+					A = 1
 				elseif Input.KeyCode == Enum.KeyCode.Down then
-					v1 = -1
+					A = -1
 				end
 				if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) or UserInputService:IsKeyDown(Enum.KeyCode.RightShift) then
-					v1 *= 10
+					A *= 10
 				end
-				if v1 ~= 0 then
-					local ClampedValue = math.clamp(math.floor((Props.value + Props.stepInterval * v1) / Props.stepInterval + 0.5) * Props.stepInterval, Props.min, Props.max)
+				if A ~= 0 then
+					local ClampedStepInterval = math.clamp(math.floor((Props.value + Props.stepInterval * A) / Props.stepInterval + 0.5) * Props.stepInterval, Props.min, Props.max)
 					
-					if ClampedValue ~= Props.value then
-						Props.valueChanged(ClampedValue)
+					if ClampedStepInterval ~= Props.value then
+						Props.valueChanged(ClampedStepInterval)
 					end
 				end
 			end

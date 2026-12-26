@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local DataSliderAccessoryPlacementModule = require(Foundation.Enums.DataSliderAccessoryPlacement)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
 local _ = require(Foundation.Providers.Style.Tokens)
@@ -6,7 +9,7 @@ local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext
 
 local function variantsFactory(_)
 	-- upvalues: DataSliderAccessoryPlacementModule (copy)
-	local config = {
+	local Config = {
 		container = { tag = "fill auto-y" },
 		text = { tag = "size-full-0 auto-y text-truncate-end" }
 	}
@@ -17,8 +20,8 @@ local function variantsFactory(_)
 			text = { tag = "text-label-medium content-default" }
 		},
 		placements = {
-			[DataSliderAccessoryPlacementModule.Bottom] = config,
-			[DataSliderAccessoryPlacementModule.Top] = config,
+			[DataSliderAccessoryPlacementModule.Bottom] = Config,
+			[DataSliderAccessoryPlacementModule.Top] = Config,
 			[DataSliderAccessoryPlacementModule.Sides] = {
 				container = { tag = "auto-xy" },
 				text = { tag = "auto-xy" }

@@ -1,6 +1,10 @@
-﻿local CreateBuildPromptChipsStoreModule = require(script.createBuildPromptChipsStore)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
 
-return require(script:FindFirstAncestor("BuildExperience").Parent.Signals).createComputed(function()
+local SignalsModule = require(script:FindFirstAncestor("BuildExperience").Parent.Signals)
+local CreateBuildPromptChipsStoreModule = require(script.createBuildPromptChipsStore)
+
+return SignalsModule.createComputed(function()
 	-- upvalues: CreateBuildPromptChipsStoreModule (copy)
 	return CreateBuildPromptChipsStoreModule()
 end)

@@ -1,8 +1,11 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.2ms ]]
+
+return {
 	DEFAULT_ANIMATION_SPEED = 4,
 	POSITION_THRESHOLD = 0.5,
 	VELOCITY_THRESHOLD = 1,
-	MAX_SPRING_DELTA = 0.03333333333333333,
+	MAX_SPRING_DELTA = 1 / 30,
 	DEFAULT_SNAP_SENSITIVITY = 0.425531914893617,
 	DEFAULT_OVERSCAN = 1,
 	SETTLE_DEBOUNCE_SECONDS = 0.08,

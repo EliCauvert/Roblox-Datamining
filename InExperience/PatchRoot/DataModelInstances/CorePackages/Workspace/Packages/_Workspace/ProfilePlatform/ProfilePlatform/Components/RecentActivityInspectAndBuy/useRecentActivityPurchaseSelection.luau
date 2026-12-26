@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local DashModule = require(Parent.Dash)
@@ -17,25 +20,23 @@ return function(p1)
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), IsItemPurchasableFunction (upval), UseRefResult (copy), UseStateResult2 (copy), DashModule (upval)
 		if #p1 == 0 then return end
-		local t = {}
+		local T = {}
 		local Flag = false
 		
-		for _, value in p1 do
-			local Id = value.id
+		for _, Value in p1 do
+			local Id = Value.id
 			
-			if IsItemPurchasableFunction(value) and not UseRefResult.current[Id] then
+			if IsItemPurchasableFunction(Value) and not UseRefResult.current[Id] then
 				UseRefResult.current[Id] = true
-				t[Id] = true
+				T[Id] = true
 				Flag = true
 			end
 		end
 		if Flag then
 			UseStateResult2(function(p2)
-				-- upvalues: DashModule (upval), t (copy)
-				return DashModule.join(p2, t)
+				-- upvalues: DashModule (upval), T (copy)
+				return DashModule.join(p2, T)
 			end)
-			
-			return
 		end
 	end, { p1 })
 	
@@ -55,22 +56,22 @@ return function(p1)
 			local TotalPrice = 0
 			local Count = 0
 			
-			for _, value in p1 do
-				if value.id then
-					local Id = value.id
+			for _, Value in p1 do
+				if Value.id then
+					local Id = Value.id
 					
-					if UseStateResult[Id] and IsItemPurchasableFunction(value) then
-						local EffectivePrice: number = InspectAvatarUtilsModule.getEffectivePrice(value)
+					if UseStateResult[Id] and IsItemPurchasableFunction(Value) then
+						local EffectivePrice: number = InspectAvatarUtilsModule.getEffectivePrice(Value)
 						table.insert(LineItems, {
-							collectibleProductId = GetPriceStatusFunction(value) == PriceStatusEnum.PurchaseFromResale and value.collectibleItemDetails and value.collectibleItemDetails.collectibleLowestAvailableResaleProductId or value.collectibleProductId,
+							collectibleProductId = GetPriceStatusFunction(Value) == PriceStatusEnum.PurchaseFromResale and Value.collectibleItemDetails and Value.collectibleItemDetails.collectibleLowestAvailableResaleProductId or Value.collectibleProductId,
 							agreedPriceRobux = EffectivePrice
 						})
 						
 						if FFlagProfileUnifiedPurchaseLoggingModule and T then
 							table.insert(T, {
 								itemId = Id,
-								itemType = value.itemType,
-								itemSubType = tonumber(value.itemSubType),
+								itemType = Value.itemType,
+								itemSubType = tonumber(Value.itemSubType),
 								priceInRobux = EffectivePrice
 							})
 						end

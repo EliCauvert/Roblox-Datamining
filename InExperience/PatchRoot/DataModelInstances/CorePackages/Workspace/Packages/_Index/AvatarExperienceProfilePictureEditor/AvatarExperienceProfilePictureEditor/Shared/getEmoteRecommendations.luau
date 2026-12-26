@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
 local HttpModule = require(Parent.Http)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local Normalize = require(Parent.AvatarExperienceCommon).Utils.normalize
@@ -22,15 +25,15 @@ return {
 		end
 		local List = {}
 		
-		for _, entry in Data do
-			if typeof(entry) == "table" and entry.id ~= nil then
-				local Name = entry.name
-				local NormalizeStringResult = NormalizeStringFunction(entry.priceStatus)
+		for _, Entry in Data do
+			if typeof(Entry) == "table" and Entry.id ~= nil then
+				local Name = Entry.name
+				local NormalizeStringResult = NormalizeStringFunction(Entry.priceStatus)
 				table.insert(List, {
-					id = tostring(entry.id),
+					id = tostring(Entry.id),
 					label = if typeof(Name) == "string" then Name else "",
-					priceInRobux = NormalizeNumberFunction(entry.price),
-					lowestPrice = NormalizeNumberFunction(entry.lowestPrice),
+					priceInRobux = NormalizeNumberFunction(Entry.price),
+					lowestPrice = NormalizeNumberFunction(Entry.lowestPrice),
 					priceStatus = if NormalizeStringResult == nil or NormalizeStringResult == "" then nil else NormalizeStringResult
 				})
 			end
@@ -39,9 +42,11 @@ return {
 	end,
 	getEmoteRecommendationsUrl = function(p2): string
 		-- upvalues: ConstantsModule (copy), Url (copy), Text (copy)
-		return `{Url.CATALOG_URL}v2/recommendations/user-inventory?assetTypeId={Text}&{Url:makeQueryString({
+		local QueryString = Url:makeQueryString({
 			details = true,
 			numItems = (p2 or {}).numItems or ConstantsModule.RecommendedEmoteCount
-		})}`
+		})
+		
+		return `{Url.CATALOG_URL}v2/recommendations/user-inventory?assetTypeId={Text}&{QueryString}`
 	end
 }

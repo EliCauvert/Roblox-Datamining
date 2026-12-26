@@ -1,21 +1,25 @@
-﻿local DecodeEmojiSetsModule = require(script.Parent.decodeEmojiSets)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local MomentsTypesModule = require(script:FindFirstAncestor("DataHydration").Parent.MomentsTypes)
+local DecodeEmojiSetsModule = require(script.Parent.decodeEmojiSets)
 local ResolveEmoteIdModule = require(script.Parent.resolveEmoteId)
-local ReactionType = require(script:FindFirstAncestor("DataHydration").Parent.MomentsTypes).Enums.ReactionType
-local list = {
+local ReactionType = MomentsTypesModule.Enums.ReactionType
+local List = {
 	ReactionType.ThumbsUp, ReactionType.Heart, ReactionType.LaughJoy,
 	ReactionType.Wow, ReactionType.Cry, ReactionType.Fire, ReactionType.Skull
 }
 
 local function isValidMomentsEmojiCatalog(FlattenEmojisResult): boolean
-	-- upvalues: list (copy), ResolveEmoteIdModule (copy)
+	-- upvalues: List (copy), ResolveEmoteIdModule (copy)
 	if #FlattenEmojisResult == 0 then
 		return false
 	end
-	for i = 1, #list do
-		local Entry = list[i]
-		local ResolveEmoteIdForReactionResult: string = ResolveEmoteIdModule.resolveEmoteIdForReaction(FlattenEmojisResult, Entry)
+	for i = 1, #List do
+		local Item = List[i]
+		local ResolveEmoteIdForReactionResult: string = ResolveEmoteIdModule.resolveEmoteIdForReaction(FlattenEmojisResult, Item)
 		
-		if ResolveEmoteIdForReactionResult == Entry or string.find(ResolveEmoteIdForReactionResult, "-", 1, true) == nil then
+		if ResolveEmoteIdForReactionResult == Item or string.find(ResolveEmoteIdForReactionResult, "-", 1, true) == nil then
 			return false
 		end
 	end

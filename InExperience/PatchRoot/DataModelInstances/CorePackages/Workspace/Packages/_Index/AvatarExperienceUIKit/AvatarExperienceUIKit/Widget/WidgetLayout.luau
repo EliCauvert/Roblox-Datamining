@@ -1,9 +1,14 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
 
 return function(Frame)
 	-- upvalues: UseDesignTokensFunction (copy), ReactModule (copy)
+	local UseDesignTokensResult = UseDesignTokensFunction()
+	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
@@ -20,7 +25,7 @@ return function(Frame)
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			SortOrder = Enum.SortOrder.LayoutOrder,
-			Padding = UDim.new(0, UseDesignTokensFunction().Size.Size_300)
+			Padding = UDim.new(0, UseDesignTokensResult.Size.Size_300)
 		}),
 		TopContent = if Frame.headerSlot then ReactModule.createElement("Frame", {
 			LayoutOrder = 1,

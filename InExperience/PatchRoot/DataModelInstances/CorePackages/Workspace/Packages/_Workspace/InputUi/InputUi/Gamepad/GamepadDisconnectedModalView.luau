@@ -1,4 +1,7 @@
-﻿local MemStorageService = game:GetService("MemStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local MemStorageService = game:GetService("MemStorageService")
 local UserInputService = game:GetService("UserInputService")
 local Parent = script:FindFirstAncestor("InputUi").Parent
 local ReactModule = require(Parent.React)
@@ -38,6 +41,7 @@ return function(p1)
 		title = "Feature.GamepadDisconnect.Label.Title",
 		message = GamepadDisconnectMessageKeyItem
 	})
+	local Formatted = string.format(UseLocalizationResult.message, p1.username, UserInputService:GetStringForKeyCode(Enum.KeyCode.A))
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -129,7 +133,7 @@ return function(p1)
 						BackgroundTransparency = 1,
 						LayoutOrder = 2,
 						TextWrapped = true,
-						Text = string.format(UseLocalizationResult.message, p1.username, UserInputService:GetStringForKeyCode(Enum.KeyCode.A)),
+						Text = Formatted,
 						AutomaticSize = Enum.AutomaticSize.XY,
 						Size = UDim2.fromOffset(0, 0),
 						TextColor3 = EmphasisColor3,

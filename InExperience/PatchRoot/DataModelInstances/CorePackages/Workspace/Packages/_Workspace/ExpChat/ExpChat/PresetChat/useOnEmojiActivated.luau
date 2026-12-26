@@ -1,10 +1,14 @@
-﻿local TextChatService = game:GetService("TextChatService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local TextChatService = game:GetService("TextChatService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ExpChatSharedModule = require(Parent.ExpChatShared)
 local ReactModule = require(Parent.React)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local SignalsReactModule = require(Parent.SignalsReact)
-local UseStoreFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useStore
+local UseStoreFunction = RoactUtilsModule.Hooks.RoactRodux.useStore
 local FFlagExpChatPresetTrayDismissAnalyticsModule = require(ExpChat.Flags.FFlagExpChatPresetTrayDismissAnalytics)
 local GetPresetChatStoreModule = require(ExpChat.Stores.GetPresetChatStore)
 local EmojiUnicodeToIdModule = require(ExpChat.PresetChat.emojiUnicodeToId)
@@ -14,7 +18,7 @@ local GetFFlagTextChatEnableUniverseChatTabsFunction = ExpChatSharedModule.Flags
 local FFlagExpChatBlockExpressionTrayFromRBXWhisperModule = require(ExpChat.Flags.FFlagExpChatBlockExpressionTrayFromRBXWhisper)
 local UseOnEmojiActivated = ExpChatSharedModule.Logger:new("ExpChat/PresetChat/useOnEmojiActivated")
 
-local function _()
+local function getRBXGeneralChannel() --[[ Line: 48 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: TextChatService (copy)
 	local RBXGeneral = TextChatService:FindFirstChild("RBXGeneral", true)
 	
@@ -22,7 +26,7 @@ local function _()
 end
 
 return function(p1)
-	-- upvalues: UseStoreFunction (copy), SignalsReactModule (copy), GetMessagesStoreModule (copy), ReactModule (copy), FFlagExpChatPresetTrayDismissAnalyticsModule (copy), GetPresetChatStoreModule (copy), EmojiUnicodeToIdModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), SelectSelectedTabNameModule (copy), UseOnEmojiActivated (copy), FFlagExpChatBlockExpressionTrayFromRBXWhisperModule (copy), TextChatService (copy)
+	-- upvalues: UseStoreFunction (copy), SignalsReactModule (copy), GetMessagesStoreModule (copy), ReactModule (copy), FFlagExpChatPresetTrayDismissAnalyticsModule (copy), GetPresetChatStoreModule (copy), EmojiUnicodeToIdModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), SelectSelectedTabNameModule (copy), UseOnEmojiActivated (copy), FFlagExpChatBlockExpressionTrayFromRBXWhisperModule (copy), TextChatService (copy), getRBXGeneralChannel (copy)
 	local UseStoreResult = UseStoreFunction()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetMessagesStoreModule(false).getCanLocalUserChat)
 	local TextChannel = p1.textChannel
@@ -31,7 +35,7 @@ return function(p1)
 	local ClosePresetTrayFunction = p1.closePresetTray
 	
 	return ReactModule.useCallback(function(p2)
-		-- upvalues: FFlagExpChatPresetTrayDismissAnalyticsModule (upval), GetPresetChatStoreModule (upval), EmojiUnicodeToIdModule (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), SelectSelectedTabNameModule (upval), UseStoreResult (copy), UseSignalStateResult (copy), UseOnEmojiActivated (upval), OnSendGlobalChatFunction (copy), OnSendChatFunction (copy), FFlagExpChatBlockExpressionTrayFromRBXWhisperModule (upval), TextChannel (copy), TextChatService (upval), ClosePresetTrayFunction (copy)
+		-- upvalues: FFlagExpChatPresetTrayDismissAnalyticsModule (upval), GetPresetChatStoreModule (upval), EmojiUnicodeToIdModule (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), SelectSelectedTabNameModule (upval), UseStoreResult (copy), UseSignalStateResult (copy), UseOnEmojiActivated (upval), OnSendGlobalChatFunction (copy), OnSendChatFunction (copy), FFlagExpChatBlockExpressionTrayFromRBXWhisperModule (upval), TextChannel (copy), TextChatService (upval), ClosePresetTrayFunction (copy), getRBXGeneralChannel (upval)
 		if FFlagExpChatPresetTrayDismissAnalyticsModule then
 			local PresetChatStoreModule = GetPresetChatStoreModule(false)
 			
@@ -46,11 +50,10 @@ return function(p1)
 				OnSendGlobalChatFunction(p2)
 			elseif OnSendChatFunction then
 				if FFlagExpChatBlockExpressionTrayFromRBXWhisperModule and TextChannel and string.find(TextChannel.Name, "^RBXWhisper") then
-					local RBXGeneral = TextChatService:FindFirstChild("RBXGeneral", true)
-					local RBXGeneral1 = if RBXGeneral and RBXGeneral:IsA("TextChannel") then RBXGeneral else nil
+					local RBXGeneralChannel = getRBXGeneralChannel()
 					
-					if RBXGeneral1 then
-						OnSendChatFunction(p2, nil, nil, RBXGeneral1)
+					if RBXGeneralChannel then
+						OnSendChatFunction(p2, nil, nil, RBXGeneralChannel)
 					else
 						UseOnEmojiActivated:warning("Emoji activated on a whisper channel but there is no RBXGeneral; skipping send.")
 					end

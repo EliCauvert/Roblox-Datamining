@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("ExpChat").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("ExpChat").Parent.React)
 
 return function()
 	-- upvalues: ReactModule (copy)
@@ -16,12 +19,10 @@ return function()
 			local Current = UseRefResult.current
 			UseRefResult.current = nil
 			
-			if Current ~= nil and EndIdx >= Current then
+			if not (Current == nil or EndIdx < Current) then
 				local Copy = table.clone(UseBindingResult:getValue())
 				table.insert(Copy, { startIdx = Current, endIdx = EndIdx })
 				UseBindingResult2(Copy)
-				
-				return
 			end
 		end,
 		reset = function()

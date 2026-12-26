@@ -1,4 +1,7 @@
-﻿local CollectionViews = script:FindFirstAncestor("CollectionViews")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local CollectionViews = script:FindFirstAncestor("CollectionViews")
 local Parent = CollectionViews.Parent
 local SignalsModule = require(Parent.Signals)
 local DisplayModule = require(Parent.Display)
@@ -23,15 +26,15 @@ return function(p1, Callback1, Callback)
 	end)
 	local GetItemsPerRow = {}
 	
-	for _, value in {
+	for _, Value in {
 		CollectionItemSize.XSmall,
 		CollectionItemSize.Small,
 		CollectionItemSize.Medium,
 		CollectionItemSize.Large,
 		CollectionItemSize.XLarge
 	} do
-		local GetItemsPerRowEntry = p1.getItemsPerRow[value]
-		GetItemsPerRow[value] = SignalsModule.createComputed(function(p2): number
+		local GetItemsPerRowEntry = p1.getItemsPerRow[Value]
+		GetItemsPerRow[Value] = SignalsModule.createComputed(function(p2): number
 			-- upvalues: GetItemsPerRowEntry (copy), Callback1 (copy)
 			return (math.max(1, (math.floor(GetItemsPerRowEntry(p2) * Callback1(p2) + 0.000001))))
 		end)
@@ -42,12 +45,12 @@ return function(p1, Callback1, Callback)
 		getItemsPerRow = GetItemsPerRow,
 		getNumItemsForAllCategories = SignalsModule.createComputed(function(p2)
 			-- upvalues: GetItemsPerRow (copy)
-			local t = {}
+			local T = {}
 			
-			for i, value in GetItemsPerRow do
-				t[i] = value(p2)
+			for i, Value in GetItemsPerRow do
+				T[i] = Value(p2)
 			end
-			return t
+			return T
 		end),
 		getIsContainerMeasured = Computed
 	}

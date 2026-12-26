@@ -1,4 +1,7 @@
-﻿local MediaGallery = script:FindFirstAncestor("MediaGallery")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local MediaGallery = script:FindFirstAncestor("MediaGallery")
 local Parent = MediaGallery.Parent
 local ReactModule = require(Parent.React)
 local VideoUtilsModule = require(Parent.VideoUtils)
@@ -26,8 +29,8 @@ return function(p1, p2, AppPage)
 		local Inverted1 = UseCanDevicePlayVideoPreviewResult() and Inverted
 		local Flag = false
 		
-		for _, value in p1 do
-			if IsValidIdentifierModule(value.videoId) and not IsYouTubeVideoModule(value.assetTypeId) then
+		for _, Value in p1 do
+			if IsValidIdentifierModule(Value.videoId) and not IsYouTubeVideoModule(Value.assetTypeId) then
 				Flag = true
 				break
 			end
@@ -35,24 +38,24 @@ return function(p1, p2, AppPage)
 		local Inverted2 = Flag and Inverted
 		local List = {}
 		
-		for _, value1 in p1 do
-			if IsYouTubeVideoModule(value1.assetTypeId) then
+		for _, Value1 in p1 do
+			if IsYouTubeVideoModule(Value1.assetTypeId) then
 				if not Inverted2 and UseAppPolicyResult then
-					table.insert(List, value1)
+					table.insert(List, Value1)
 				end
-			elseif IsValidIdentifierModule(value1.videoId) then
+			elseif IsValidIdentifierModule(Value1.videoId) then
 				if Inverted1 then
-					table.insert(List, value1)
+					table.insert(List, Value1)
 				end
-			elseif IsValidIdentifierModule(value1.imageId) then
-				table.insert(List, value1)
+			elseif IsValidIdentifierModule(Value1.imageId) then
+				table.insert(List, Value1)
 			else
 				ReportWarningFunction(LoggingProtocolModule.default, "MediaGallery", "Dropping non-video MediaItem with invalid imageId", {
 					appPage = AppPage,
-					assetTypeId = tostring(value1.assetTypeId),
-					hasVideoId = tostring(IsValidIdentifierModule(value1.videoId)),
-					hasVideoHash = tostring(IsValidIdentifierModule(value1.videoHash)),
-					hasVideoTitle = tostring(value1.videoTitle ~= nil and value1.videoTitle ~= "")
+					assetTypeId = tostring(Value1.assetTypeId),
+					hasVideoId = tostring(IsValidIdentifierModule(Value1.videoId)),
+					hasVideoHash = tostring(IsValidIdentifierModule(Value1.videoHash)),
+					hasVideoTitle = tostring(Value1.videoTitle ~= nil and Value1.videoTitle ~= "")
 				})
 			end
 		end

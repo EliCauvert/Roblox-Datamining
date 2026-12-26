@@ -1,15 +1,18 @@
-﻿local function populateDictionaryFromIds(List, p1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local function populateDictionaryFromIds(List, p1)
 	-- upvalues: populateDictionaryFromIds (copy)
-	local t = {}
+	local T = {}
 	
-	for i, value in pairs(List) do
-		if type(value) == "table" then
-			t[i] = populateDictionaryFromIds(value, p1)
+	for i, Value in pairs(List) do
+		if type(Value) == "table" then
+			T[i] = populateDictionaryFromIds(Value, p1)
 		else
-			t[i] = p1[value]
+			T[i] = p1[Value]
 		end
 	end
-	return t
+	return T
 end
 
 return populateDictionaryFromIds

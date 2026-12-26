@@ -1,4 +1,7 @@
-﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local ApolloClientModule = require(VirtualEvents.Parent.ApolloClient)
 local GraphQLServerModule = require(VirtualEvents.Parent.GraphQLServer)
 local ReactModule = require(VirtualEvents.Parent.React)
@@ -23,10 +26,9 @@ local CombineReducersResult = RoduxModule.combineReducers({
 
 return function(p1, p2)
 	-- upvalues: RoduxModule (copy), CombineReducersResult (copy), ReactModule (copy), RoactRoduxModule (copy), ContentProvider (copy), MockContentProvider (copy), LocalizationModule (copy), RobloxAppLocalesModule (copy), FoundationProvider (copy), ColorMode (copy), AppStyleProvider (copy), Constants (copy), RoactNavigationModule (copy), DesignTokenProvider (copy), GraphQLServerModule (copy), ApolloClientModule (copy)
-	local config = {
-		StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, {
-			store = (if p2 then p2.store else nil) or RoduxModule.Store.new(CombineReducersResult, if p2 then p2.initialStoreState else nil, { RoduxModule.thunkMiddleware })
-		}, {
+	local Store = (if p2 then p2.store else nil) or RoduxModule.Store.new(CombineReducersResult, if p2 then p2.initialStoreState else nil, { RoduxModule.thunkMiddleware })
+	local Data = {
+		StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = Store }, {
 			ContentProvider = ReactModule.createElement(ContentProvider.Provider, { value = MockContentProvider.new() }, {
 				LocalizationProvider = ReactModule.createElement(LocalizationModule.LocalizationProvider, {
 					localization = RobloxAppLocalesModule.Localization.new("en-us")
@@ -63,7 +65,7 @@ return function(p1, p2)
 	if p2 then
 		if p2.mockResolvers then
 			local NewResult = GraphQLServerModule.GraphQLServer.new({ mockResolvers = p2.mockResolvers })
-			config = {
+			Data = {
 				ApolloProvider = ReactModule.createElement(ApolloClientModule.ApolloProvider, {
 					client = ApolloClientModule.ApolloClient.new({
 						cache = ApolloClientModule.InMemoryCache.new({}),
@@ -75,14 +77,14 @@ return function(p1, p2)
 							end
 						})
 					})
-				}, config)
+				}, Data)
 			}
 		end
 		if p2.mockNavigation then
-			config = {
-				NavigationProvider = ReactModule.createElement(RoactNavigationModule.Provider, { value = p2.mockNavigation }, config)
+			Data = {
+				NavigationProvider = ReactModule.createElement(RoactNavigationModule.Provider, { value = p2.mockNavigation }, Data)
 			}
 		end
 	end
-	return ReactModule.createElement(ReactModule.Fragment, nil, config)
+	return ReactModule.createElement(ReactModule.Fragment, nil, Data)
 end

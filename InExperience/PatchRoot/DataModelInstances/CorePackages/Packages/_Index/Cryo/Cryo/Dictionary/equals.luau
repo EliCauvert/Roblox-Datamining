@@ -1,16 +1,19 @@
-﻿local EqualObjectsModule = require(script.Parent.Parent.equalObjects)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local EqualObjectsModule = require(script.Parent.Parent.equalObjects)
 
 local function compare(List, List1): boolean
 	if type(List) ~= "table" or type(List1) ~= "table" then
 		return List == List1
 	end
-	for i, value in List do
-		if List1[i] ~= value then
+	for i, Value in List do
+		if List1[i] ~= Value then
 			return false
 		end
 	end
-	for i1, value1 in List1 do
-		if List[i1] ~= value1 then
+	for i1, Value1 in List1 do
+		if List[i1] ~= Value1 then
 			return false
 		end
 	end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script:FindFirstAncestor("AppBlox").Parent
 local ReactModule = require(Parent.React)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
 local InfoCarouselCellModule = require(script.Parent.InfoCarouselCell)
@@ -16,14 +19,14 @@ return function(Frame)
 	
 	local Elements = {}
 	
-	for i, entry in Frame.data do
+	for i, Entry in Frame.data do
 		Elements["Cell" .. i] = ReactModule.createElement(InfoCarouselCellModule, {
 			LayoutOrder = i * 2,
-			headerText = entry.headerText,
-			bodyText = entry.bodyText,
-			icon = entry.icon,
+			headerText = Entry.headerText,
+			bodyText = Entry.bodyText,
+			icon = Entry.icon,
 			iconSize = Frame.iconSize,
-			onActivated = entry.onActivated,
+			onActivated = Entry.onActivated,
 			padding = Frame.cellPadding
 		})
 		
@@ -31,8 +34,8 @@ return function(Frame)
 			Elements["Divider" .. i] = ReactModule.createElement("Frame", {
 				BorderSizePixel = 0,
 				LayoutOrder = i * 2 + 1,
-				Size = UseBindingResult:map(function(p1: number): UDim2
-					return UDim2.fromOffset(1, p1 / 2)
+				Size = UseBindingResult:map(function(A: number): UDim2
+					return UDim2.fromOffset(1, A / 2)
 				end),
 				BorderColor3 = UseDesignTokensResult.Color.Stroke.Emphasis.Color3,
 				BackgroundTransparency = UseDesignTokensResult.Color.Stroke.Emphasis.Transparency

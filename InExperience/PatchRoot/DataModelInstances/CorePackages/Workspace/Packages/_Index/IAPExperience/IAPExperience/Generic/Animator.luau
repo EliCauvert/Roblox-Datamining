@@ -1,4 +1,7 @@
-﻿local LocalizationService = game:GetService("LocalizationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local LocalizationService = game:GetService("LocalizationService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Localization = require(Parent1.RobloxAppLocales).Localization
@@ -7,10 +10,10 @@ local LocalizationProvider = require(Parent1.Localization).LocalizationProvider
 local RoactModule = require(Parent1.Roact)
 local OtterModule = require(Parent1.Otter)
 local ExtendResult = RoactModule.Component:extend(script.Name)
-local config = { dampingRatio = 1, frequency = 1.6 }
+local Config = { dampingRatio = 1, frequency = 1.6 }
 
 function ExtendResult.init(p1)
-	-- upvalues: RoactModule (copy), OtterModule (copy), config (copy)
+	-- upvalues: RoactModule (copy), OtterModule (copy), Config (copy)
 	p1.state = { shouldRenderChildren = p1.props.shouldShow }
 	local Binding, Binding2 = RoactModule.createBinding(1)
 	p1.motor = OtterModule.createSingleMotor(1)
@@ -29,37 +32,33 @@ function ExtendResult.init(p1)
 			end
 		elseif Props.onShown ~= nil then
 			Props.onShown()
-			
-			return
 		end
 	end)
-	local v1: number = if p1.props.shouldShow then 0 else 1
+	local A: number = if p1.props.shouldShow then 0 else 1
 	
 	if p1.props.skipAnimation then
-		p1.motor:setGoal(OtterModule.instant(v1))
-		
-		return
+		p1.motor:setGoal(OtterModule.instant(A))
 	else
-		p1.motor:setGoal(OtterModule.spring(v1, config))
+		p1.motor:setGoal(OtterModule.spring(A, Config))
 	end
 end
 
 function ExtendResult.didUpdate(p1, p2, _)
-	-- upvalues: OtterModule (copy), config (copy)
+	-- upvalues: OtterModule (copy), Config (copy)
 	local Props = p1.props
 	
 	if p2.shouldShow ~= Props.shouldShow then
 		if Props.shouldShow then
 			p1:setState({ shouldRenderChildren = Props.shouldShow })
 		end
-		local v1: number = if p1.props.shouldShow then 0 else 1
+		local A: number = if p1.props.shouldShow then 0 else 1
 		
 		if p1.props.skipAnimation then
-			p1.motor:setGoal(OtterModule.instant(v1))
+			p1.motor:setGoal(OtterModule.instant(A))
 			
 			return
 		end
-		p1.motor:setGoal(OtterModule.spring(v1, config))
+		p1.motor:setGoal(OtterModule.spring(A, Config))
 	end
 end
 
@@ -71,16 +70,26 @@ function ExtendResult.renderWithoutLocale(p1)
 	-- upvalues: RoactModule (copy)
 	local Props = p1.props
 	
-	return if Props.shouldAnimate then RoactModule.createElement("Frame", {
-		BorderSizePixel = 0,
-		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 1, 0),
-		Position = p1.animationProgress:map(function(p2: number): UDim2
-			-- upvalues: Props (copy)
-			return if Props.animateDown then UDim2.new(0, 0, -1 * p2, 0) else UDim2.new(0, 0, 1 * p2, 0)
-		end),
-		ZIndex = Props.ZIndex
-	}, p1.state.shouldRenderChildren and Props.renderChildren() or nil) elseif Props.shouldShow then Props.renderChildren() else nil
+	if Props.shouldAnimate then
+		return RoactModule.createElement("Frame", {
+			BorderSizePixel = 0,
+			BackgroundTransparency = 1,
+			Size = UDim2.new(1, 0, 1, 0),
+			Position = p1.animationProgress:map(function(Scale: number): UDim2
+				-- upvalues: Props (copy)
+				if Props.animateDown then
+					return UDim2.new(0, 0, -1 * Scale, 0)
+				else
+					return UDim2.new(0, 0, 1 * Scale, 0)
+				end
+			end),
+			ZIndex = Props.ZIndex
+		}, p1.state.shouldRenderChildren and Props.renderChildren() or nil)
+	elseif Props.shouldShow then
+		return Props.renderChildren()
+	else
+		return nil
+	end
 end
 
 function ExtendResult.render(p1)

@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -12,7 +15,7 @@ local Helpers = ExpChat.ChatWindow.Helpers
 local GetMessageSettingsModule = require(Helpers.getMessageSettings)
 local GetMessageTextModule = require(Helpers.getMessageText)
 local TranslatedTextMessageV2Module = require(ExpChat.ChatWindow.UI.TranslatedTextMessageV2)
-local ChatWindowSettings = {
+local Properties = {
 	FontFace = ConfigModule.ChatWindowFont,
 	TextColor3 = ConfigModule.ChatWindowTextColor3,
 	TextSize = ConfigModule.ChatWindowTextSize,
@@ -23,8 +26,8 @@ local ChatWindowSettings = {
 }
 
 local function createMessageElement(List)
-	-- upvalues: GetMessageSettingsModule (copy), ChatWindowSettings (copy), ReactModule (copy), TranslatedTextMessageV2Module (copy), GetMessageTextModule (copy)
-	local config = {
+	-- upvalues: GetMessageSettingsModule (copy), Properties (copy), ReactModule (copy), TranslatedTextMessageV2Module (copy), GetMessageTextModule (copy)
+	local Config = {
 		text = "Sample text chat message text!",
 		translation = "Exemple de texte de message de chat !",
 		useTranslation = false,
@@ -38,28 +41,28 @@ local function createMessageElement(List)
 	}
 	
 	if List then
-		for i, value in List do
-			config[i] = value
+		for i, Value in List do
+			Config[i] = Value
 		end
 	end
 	local Message = {
 		current = {
 			userId = 0,
 			messageId = "0",
-			text = config.text,
-			translation = config.translation,
-			useTranslation = config.useTranslation,
-			prefixText = config.prefixText,
-			chatWindowMessageProperties = config.chatWindowMessageProperties
+			text = Config.text,
+			translation = Config.translation,
+			useTranslation = Config.useTranslation,
+			prefixText = Config.prefixText,
+			chatWindowMessageProperties = Config.chatWindowMessageProperties
 		}
 	}
-	local MessageSettingsModule = GetMessageSettingsModule(Message.current, ChatWindowSettings)
+	local MessageSettingsModule = GetMessageSettingsModule(Message.current, Properties)
 	
 	return ReactModule.createElement(TranslatedTextMessageV2Module, {
-		chatWindowSettings = ChatWindowSettings,
+		chatWindowSettings = Properties,
 		textTransparency = ReactModule.createBinding(0),
 		onTextMessageLabelButtonActivated = function() end,
-		isSpatialUIEnabled = config.isSpatialUIEnabled,
+		isSpatialUIEnabled = Config.isSpatialUIEnabled,
 		originalBodyText = ReactModule.createBinding(GetMessageTextModule(Message.current.useTranslation, MessageSettingsModule.translation, MessageSettingsModule.text)),
 		originalPrefixText = ReactModule.createBinding(MessageSettingsModule.prefixText or ""),
 		shouldShowTranslationToggle = ReactModule.createBinding(false),
@@ -67,11 +70,11 @@ local function createMessageElement(List)
 		prefixTextProperties = ReactModule.createBinding(MessageSettingsModule.prefixTextProperties),
 		layoutOrder = ReactModule.createBinding(0),
 		visible = ReactModule.createBinding(true),
-		isUserVerified = ReactModule.createBinding(config.isUserVerified),
+		isUserVerified = ReactModule.createBinding(Config.isUserVerified),
 		message = Message,
-		isTrustedConnection = ReactModule.createBinding(config.isTrustedConnection),
-		wasRewritten = ReactModule.createBinding(config.wasRewritten),
-		isRewriteWindowOpen = ReactModule.createBinding(config.isRewriteWindowOpen),
+		isTrustedConnection = ReactModule.createBinding(Config.isTrustedConnection),
+		wasRewritten = ReactModule.createBinding(Config.wasRewritten),
+		isRewriteWindowOpen = ReactModule.createBinding(Config.isRewriteWindowOpen),
 		chatWindowTransparencyBindable = ReactModule.createBinding(0),
 		arButtonPadding = ReactModule.createBinding(UDim.new(0, 0))
 	})
@@ -79,13 +82,13 @@ end
 
 local function messageList(p1)
 	-- upvalues: createMessageElement (copy), ReactModule (copy), FoundationModule (copy)
-	local t = {}
+	local T = {}
 	
 	for i = 1, 50 do
-		t[i] = createMessageElement(p1)
+		T[i] = createMessageElement(p1)
 	end
 	return ReactModule.createElement(FoundationModule.FoundationProvider, { device = "Desktop", colorMode = "Dark" }, {
-		List = ReactModule.createElement("Frame", { Size = UDim2.fromScale(1, 1) }, t)
+		List = ReactModule.createElement("Frame", { Size = UDim2.fromScale(1, 1) }, T)
 	})
 end
 

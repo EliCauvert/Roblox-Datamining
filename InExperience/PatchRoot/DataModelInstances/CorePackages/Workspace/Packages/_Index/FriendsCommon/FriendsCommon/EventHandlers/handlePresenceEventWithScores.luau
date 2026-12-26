@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FriendsCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsCommon").Parent
 local Queries = require(Parent.ApolloLocalState).queries
 local ApolloFriendsModule = require(Parent.ApolloFriends)
 local ApolloPresenceModule = require(Parent.ApolloPresence)
@@ -22,19 +25,19 @@ local function rtnPresenceToGraphQLPresence(p1)
 end
 
 local function toUserIdToFriendMap(OnlineFriendsByUserId)
-	local t = {}
+	local T = {}
 	
-	for _, value in OnlineFriendsByUserId do
-		t[value.id] = table.clone(value)
+	for _, Value in OnlineFriendsByUserId do
+		T[Value.id] = table.clone(Value)
 	end
-	return t
+	return T
 end
 
-local function _(List)
+local function userIdFriendMapToList(List) --[[ Line: 60 | Recovered 1 call inlined by the compiler ]]
 	local List1 = {}
 	
-	for _, value in List do
-		table.insert(List1, value)
+	for _, Value in List do
+		table.insert(List1, Value)
 	end
 	return List1
 end
@@ -64,7 +67,7 @@ local FriendsSortFeRtnMessage = SocialLuaAnalyticsModule.Telemetry.new({
 })
 
 return function(p1)
-	-- upvalues: ApolloFriendsModule (copy), Queries (copy), toUserIdToFriendMap (copy), rtnPresenceToGraphQLPresence (copy), Emitter (copy), FriendsSortFeRtnMessage (copy)
+	-- upvalues: ApolloFriendsModule (copy), Queries (copy), toUserIdToFriendMap (copy), rtnPresenceToGraphQLPresence (copy), Emitter (copy), FriendsSortFeRtnMessage (copy), userIdFriendMapToList (copy)
 	local Variables = {
 		userId = p1.localUserId,
 		sort = ApolloFriendsModule.Enums.Sort.FriendshipScore
@@ -76,36 +79,33 @@ return function(p1)
 	local UserIdToFriendMap = if Query and Query.onlineFriendsByUserId then toUserIdToFriendMap(Query.onlineFriendsByUserId) else {}
 	local List = {}
 	
-	for _, updatedPresence in pairs(p1.updatedPresences) do
-		local Text = tostring(updatedPresence.userId)
+	for _, UpdatedPresence in pairs(p1.updatedPresences) do
+		local Text = tostring(UpdatedPresence.userId)
 		local UpdatedSortScore = p1.updatedSortScores[Text]
 		table.insert(List, Text)
 		
-		if updatedPresence.userPresenceType == 0 then
+		if UpdatedPresence.userPresenceType == 0 then
 			UserIdToFriendMap[Text] = nil
 		elseif UserIdToFriendMap[Text] == nil then
 			UserIdToFriendMap[Text] = {
 				__typename = "Friend",
-				id = tostring(updatedPresence.userId),
+				id = tostring(UpdatedPresence.userId),
 				targetUserId = p1.localUserId,
-				presence = rtnPresenceToGraphQLPresence(updatedPresence),
+				presence = rtnPresenceToGraphQLPresence(UpdatedPresence),
 				sortScore = UpdatedSortScore
 			}
 		else
 			local UserIdToFriend = UserIdToFriendMap[Text]
-			UserIdToFriend.presence = rtnPresenceToGraphQLPresence(updatedPresence)
+			UserIdToFriend.presence = rtnPresenceToGraphQLPresence(UpdatedPresence)
 			UserIdToFriend.sortScore = UpdatedSortScore
 		end
-	end
-	local OnlineFriendsByUserId = {}
-	
-	for _, value in UserIdToFriendMap do
-		table.insert(OnlineFriendsByUserId, value)
 	end
 	p1.apolloClient:writeQuery({
 		query = Queries.onlineFriendsByUserId,
 		variables = Variables,
-		data = { onlineFriendsByUserId = OnlineFriendsByUserId }
+		data = {
+			onlineFriendsByUserId = userIdFriendMapToList(UserIdToFriendMap)
+		}
 	})
 	
 	if p1.rtnMessageId ~= nil then

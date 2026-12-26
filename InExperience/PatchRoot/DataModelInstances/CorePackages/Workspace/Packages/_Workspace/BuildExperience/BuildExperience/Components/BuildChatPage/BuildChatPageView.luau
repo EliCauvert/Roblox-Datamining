@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 26.3ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
@@ -8,6 +11,7 @@ local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FF
 local FFlagBuildExperienceFTUXChipSendGuidanceModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXChipSendGuidance)
 local FFlagBuildExperienceFTUXChipComposerPlaceholderModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXChipComposerPlaceholder)
 local FFlagBuildEnableFTUXChipsModule = require(BuildExperience.Flags.FFlagBuildEnableFTUXChips)
+local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -31,7 +35,7 @@ local BuildEmptyStateModule = require(BuildExperience.Components.BuildEmptyState
 local BuildChatCarouselModule = require(BuildExperience.Components.BuildChatCarousel.BuildChatCarousel)
 local _ = require(BuildExperience.Components.BuildChatCarousel.BuildChatCarouselTypes)
 local FFlagBuildChatCardCarouselModule = require(BuildExperience.Flags.FFlagBuildChatCardCarousel)
-local IsEnabled = require(Parent.DataHydration.CreatorAgentChat).experimentOverride.isEnabled()
+local IsEnabled = CreatorAgentChatModule.experimentOverride.isEnabled()
 local AgentSpecDebugSheetModule = if IsEnabled then require(BuildExperience.Components.AgentSpecDebug.AgentSpecDebugSheet) else nil
 local BuildOverflowMenuButtonModule = require(BuildExperience.Components.BuildPillMenu.BuildOverflowMenuButton)
 local PlayButtonModule = require(BuildExperience.Components.PlayButton.PlayButton)
@@ -69,16 +73,16 @@ local InputSize = FoundationModule.Enums.InputSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 local function groupAdUpsellCardsByAnchorIndex(AdUpsellCards)
-	local t = {}
+	local T = {}
 	
-	for _, adUpsellCard in AdUpsellCards do
-		if adUpsellCard.anchorIndex ~= nil then
-			local List = t[adUpsellCard.anchorIndex] or {}
-			table.insert(List, adUpsellCard)
-			t[adUpsellCard.anchorIndex] = List
+	for _, AdUpsellCard in AdUpsellCards do
+		if AdUpsellCard.anchorIndex ~= nil then
+			local List = T[AdUpsellCard.anchorIndex] or {}
+			table.insert(List, AdUpsellCard)
+			T[AdUpsellCard.anchorIndex] = List
 		end
 	end
-	return t
+	return T
 end
 
 local function renderAdUpsells(p1, Tbl, ScrollingFrameRef, CongratsText)
@@ -94,16 +98,16 @@ local function renderAdUpsells(p1, Tbl, ScrollingFrameRef, CongratsText)
 		})
 	end
 	if FFlagBuildAdUpsellModule and not FFlagBuildAdUpsellPinnedModule then
-		for i, value in groupAdUpsellCardsByAnchorIndex(p1.adUpsellCards) do
+		for i, Value in groupAdUpsellCardsByAnchorIndex(p1.adUpsellCards) do
 			local Elements1 = {}
 			local List = {}
 			
-			for _, value1 in value do
-				table.insert(List, value1.id)
-				Elements1[value1.id] = ReactModule.createElement(AdUpsellMilestoneContainerModule, {
-					anchorId = value1.id,
-					order = value1.order,
-					isImpressed = value1.isImpressed,
+			for _, Value1 in Value do
+				table.insert(List, Value1.id)
+				Elements1[Value1.id] = ReactModule.createElement(AdUpsellMilestoneContainerModule, {
+					anchorId = Value1.id,
+					order = Value1.order,
+					isImpressed = Value1.isImpressed,
 					congratsText = CongratsText,
 					freePromotionsRemaining = if FFlagBuildAgentAdCampaignCardModule then p1.adUpsellFreePromotionsRemaining else nil,
 					isCreatePending = p1.isAdUpsellCreatePending,
@@ -114,10 +118,10 @@ local function renderAdUpsells(p1, Tbl, ScrollingFrameRef, CongratsText)
 					onImpression = p1.onAdUpsellImpression,
 					scrollingFrameRef = ScrollingFrameRef
 				})
-				Elements1[value1.id] = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, {
+				Elements1[Value1.id] = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, {
 					messageOrder = i * ChatConstantsModule.MESSAGE_LAYOUT_ORDER_STRIDE + 1,
-					segmentOrder = value1.order
-				}, Elements1[value1.id])
+					segmentOrder = Value1.order
+				}, Elements1[Value1.id])
 			end
 			Copy[`AdUpsellGroup:{table.concat(List, "|")}`] = ReactModule.createElement(View, {
 				tag = "col gap-medium size-full-0 auto-y",
@@ -129,11 +133,11 @@ local function renderAdUpsells(p1, Tbl, ScrollingFrameRef, CongratsText)
 	local Elements = {}
 	
 	if FFlagBuildAdUpsellModule and FFlagBuildAdUpsellPinnedModule then
-		for _, adUpsellCard in p1.adUpsellCards do
-			Elements[adUpsellCard.id] = ReactModule.createElement(AdUpsellMilestoneContainerModule, {
-				anchorId = adUpsellCard.id,
-				order = adUpsellCard.order,
-				isImpressed = adUpsellCard.isImpressed,
+		for _, AdUpsellCard in p1.adUpsellCards do
+			Elements[AdUpsellCard.id] = ReactModule.createElement(AdUpsellMilestoneContainerModule, {
+				anchorId = AdUpsellCard.id,
+				order = AdUpsellCard.order,
+				isImpressed = AdUpsellCard.isImpressed,
 				freePromotionsRemaining = if FFlagBuildAgentAdCampaignCardModule then p1.adUpsellFreePromotionsRemaining else nil,
 				isCreatePending = p1.isAdUpsellCreatePending,
 				isCreateDisabled = p1.isAdUpsellCreateDisabled,
@@ -150,11 +154,11 @@ end
 return function(p2)
 	-- upvalues: IsEnabled (copy), ReactModule (copy), UseLocalizationFunction (copy), FFlagBuildExperienceFTUXChipComposerPlaceholderModule (copy), FFlagBuildEnableFTUXChipsModule (copy), LocalizationStringsModule (copy), FFlagBuildAdUpsellModule (copy), UseTokensFunction (copy), UseScrollPerformanceTrackerModule (copy), FFlagBuildChatCardCarouselModule (copy), BuildChatCarouselModule (copy), ChatMessageListModule (copy), BuildEmptyStateModule (copy), FFlagBuildExperienceCompactEmptyStateModule (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), FFlagBuildChatHideNewGameHeaderModule (copy), ChatConstantsModule (copy), PushNotificationsUpsellCardModule (copy), renderAdUpsells (copy), AnswerFormContainerModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), View (copy), FFlagBuildAdUpsellPinnedModule (copy), BuyMoreRobuxCardModule (copy), ChatActionsModule (copy), FFlagBuildExperienceModelPickerModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceLibrary (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Text (copy), PlayButtonModule (copy), IconVariant (copy), BuildOverflowMenuButtonModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), FFlagEnableBuildAdPromotionModule (copy), Divider (copy), ScrollView (copy), AgentSpecDebugSheetModule (copy), CreateAdCampaignSheetContainerModule (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), AdCampaignCreatedToastModule (copy), ChatSessionTelemetryGranularityContextModule (copy)
 	local HasAnswerForm = p2.answerForm ~= nil
-	local v1 = false
+	local Enabled = false
 	local Callback = nil
 	
 	if IsEnabled then
-		v1, Callback = ReactModule.useState(false)
+		Enabled, Callback = ReactModule.useState(false)
 	end
 	local UseLocalizationResult = UseLocalizationFunction({
 		composerPlaceholder = if FFlagBuildExperienceFTUXChipComposerPlaceholderModule and FFlagBuildEnableFTUXChipsModule and (#p2.promptChips > 0 or p2.isPromptChipsLoading) then LocalizationStringsModule.CHAT_COMPOSER_PLACEHOLDER_ALT else LocalizationStringsModule.CHAT_COMPOSER_PLACEHOLDER,
@@ -201,18 +205,18 @@ return function(p2)
 	})
 	local Flag = false
 	
-	for _, message in p2.messages do
-		if message.kind == "user_message" then
+	for _, Message in p2.messages do
+		if Message.kind == "user_message" then
 			Flag = true
 			break
 		end
 	end
 	local NoFlag: boolean = FFlagBuildChatHideNewGameHeaderModule and (p2.isNewGameTarget and not Flag)
-	local MESSAGELAYOUTORDERSTRIDE = ChatConstantsModule.MESSAGE_LAYOUT_ORDER_STRIDE
+	local MessageLayoutOrderStride = ChatConstantsModule.MESSAGE_LAYOUT_ORDER_STRIDE
 	
 	if p2.showPushNotificationsUpsell and Flag and p2.isAssistantResponding then
 		ChatMessageListModuleResult.PushNotificationsUpsell = ReactModule.createElement(PushNotificationsUpsellCardModule, {
-			LayoutOrder = (#p2.messages + 1) * MESSAGELAYOUTORDERSTRIDE,
+			LayoutOrder = (#p2.messages + 1) * MessageLayoutOrderStride,
 			isRequestPending = p2.isPushNotificationsRequestPending,
 			shouldOpenSettings = p2.shouldOpenPushNotificationsSettings,
 			onNotifyMe = p2.onNotifyMe,
@@ -244,6 +248,62 @@ return function(p2)
 		}
 	end
 	local Element1 = ReactModule.createElement(View, {
+		testId = "BuildChatPage.ActionBody",
+		tag = {
+			["composition-content-body size-full-0 auto-y"] = true,
+			["col gap-medium"] = p2.showBuyMoreRobuxCard or FFlagBuildAdUpsellPinnedModule and #p2.adUpsellCards > 0
+		}
+	}, {
+		BuyMoreRobux = if p2.showBuyMoreRobuxCard then ReactModule.createElement(BuyMoreRobuxCardModule, {
+			LayoutOrder = 1,
+			title = p2.buyMoreRobuxCardTitle,
+			description = p2.buyMoreRobuxCardDescription,
+			primaryActionText = p2.buyMoreRobuxCardPrimaryActionText,
+			onPrimaryAction = p2.onBuyMoreRobuxCardPrimaryAction,
+			secondaryActionText = p2.buyMoreRobuxCardSecondaryActionText,
+			onSecondaryAction = p2.onBuyMoreRobuxCardSecondaryAction
+		}) else nil,
+		AdUpsells = if FFlagBuildAdUpsellModule and FFlagBuildAdUpsellPinnedModule and #p2.adUpsellCards > 0 then ReactModule.createElement(View, {
+			tag = "col gap-medium size-full-0 auto-y",
+			testId = "BuildChatPage.AdUpsells",
+			LayoutOrder = if p2.showBuyMoreRobuxCard then 2 else 1
+		}, RenderAdUpsellsResult2) else nil,
+		Footer = if HasAnswerForm then nil else ReactModule.createElement(ChatActionsModule, {
+			LayoutOrder = if p2.showBuyMoreRobuxCard then if FFlagBuildAdUpsellPinnedModule and #p2.adUpsellCards > 0 then 3 else 2 elseif FFlagBuildAdUpsellPinnedModule and #p2.adUpsellCards > 0 then 2 else nil,
+			modelPicker = if FFlagBuildExperienceModelPickerModule then p2.modelPicker else nil,
+			composerText = p2.composerText,
+			composerErrorText = p2.composerErrorText,
+			onComposerChanged = p2.onComposerChanged,
+			ftuxGuidanceText = if FFlagBuildExperienceFTUXChipSendGuidanceModule then p2.ftuxGuidanceText else nil,
+			isFtuxSendGated = if FFlagBuildExperienceFTUXChipSendGuidanceModule then p2.isFtuxSendGated else nil,
+			promptChips = p2.promptChips,
+			isPromptChipsLoading = p2.isPromptChipsLoading,
+			onPromptChipActivated = p2.onPromptChipActivated,
+			onPromptChipExhausted = p2.onPromptChipExhausted,
+			dictationSurface = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then "build_chat_page" else nil,
+			getDictationTelemetryGranularity = p2.getDictationTelemetryGranularity,
+			isDictationSurfaceVisible = p2.isDictationSurfaceVisible,
+			images = p2.composerImages,
+			onImagesChanged = p2.onComposerImagesChanged,
+			onRetryImage = p2.onRetryComposerImage,
+			isSendBlocked = p2.isComposerSendBlocked,
+			resourceAttachments = p2.composerResourceAttachments,
+			onAddPastedText = if FFlagBuildChatPasteAsAttachmentModule then p2.onAddComposerPastedText else nil,
+			onAddPickedTextFiles = if FFlagBuildChatAttachTextFilesModule then p2.onAddComposerPickedTextFiles else nil,
+			onAddPickedImages = if FFlagBuildChatAttachPhotosModule then p2.onAddComposerPickedImages else nil,
+			onRemoveResourceAttachment = p2.onRemoveComposerResourceAttachment,
+			placeholder = UseLocalizationResult.composerPlaceholder,
+			textBoxRef = p2.textBoxRef,
+			isAssistantResponding = p2.isAssistantResponding,
+			canStopAssistantResponse = p2.canStopAssistantResponse,
+			canSendWhileResponding = p2.canSendWhileResponding,
+			isReadOnly = p2.isChatReadOnly,
+			onSend = p2.onSend,
+			onStop = p2.onStop,
+			promptQueue = p2.promptQueue
+		})
+	})
+	local Element11 = ReactModule.createElement(View, {
 		tag = "col align-x-center size-full bg-surface-0",
 		onAbsolutePositionChanged = p2.onPageMetricsChanged,
 		onAbsoluteSizeChanged = p2.onPageMetricsChanged,
@@ -360,7 +420,7 @@ return function(p2)
 				}
 			}, RenderAdUpsellsResult)
 		}),
-		AgentSpecSheet = if IsEnabled and v1 then ReactModule.createElement(AgentSpecDebugSheetModule, {
+		AgentSpecSheet = if IsEnabled and Enabled then ReactModule.createElement(AgentSpecDebugSheetModule, {
 			specVersion = p2.agentSpecVersion,
 			onSave = p2.setAgentSpecVersion,
 			onClose = function()
@@ -375,64 +435,7 @@ return function(p2)
 				["composition-layout-detail"] = true,
 				["size-full-0 auto-y"] = true
 			}
-		}, {
-			ActionBody = ReactModule.createElement(View, {
-				testId = "BuildChatPage.ActionBody",
-				tag = {
-					["composition-content-body size-full-0 auto-y"] = true,
-					["col gap-medium"] = p2.showBuyMoreRobuxCard or FFlagBuildAdUpsellPinnedModule and #p2.adUpsellCards > 0
-				}
-			}, {
-				BuyMoreRobux = if p2.showBuyMoreRobuxCard then ReactModule.createElement(BuyMoreRobuxCardModule, {
-					LayoutOrder = 1,
-					title = p2.buyMoreRobuxCardTitle,
-					description = p2.buyMoreRobuxCardDescription,
-					primaryActionText = p2.buyMoreRobuxCardPrimaryActionText,
-					onPrimaryAction = p2.onBuyMoreRobuxCardPrimaryAction,
-					secondaryActionText = p2.buyMoreRobuxCardSecondaryActionText,
-					onSecondaryAction = p2.onBuyMoreRobuxCardSecondaryAction
-				}) else nil,
-				AdUpsells = if FFlagBuildAdUpsellModule and FFlagBuildAdUpsellPinnedModule and #p2.adUpsellCards > 0 then ReactModule.createElement(View, {
-					tag = "col gap-medium size-full-0 auto-y",
-					testId = "BuildChatPage.AdUpsells",
-					LayoutOrder = if p2.showBuyMoreRobuxCard then 2 else 1
-				}, RenderAdUpsellsResult2) else nil,
-				Footer = if HasAnswerForm then nil else ReactModule.createElement(ChatActionsModule, {
-					LayoutOrder = if p2.showBuyMoreRobuxCard then if FFlagBuildAdUpsellPinnedModule and #p2.adUpsellCards > 0 then 3 else 2 elseif FFlagBuildAdUpsellPinnedModule and #p2.adUpsellCards > 0 then 2 else nil,
-					modelPicker = if FFlagBuildExperienceModelPickerModule then p2.modelPicker else nil,
-					composerText = p2.composerText,
-					composerErrorText = p2.composerErrorText,
-					onComposerChanged = p2.onComposerChanged,
-					ftuxGuidanceText = if FFlagBuildExperienceFTUXChipSendGuidanceModule then p2.ftuxGuidanceText else nil,
-					isFtuxSendGated = if FFlagBuildExperienceFTUXChipSendGuidanceModule then p2.isFtuxSendGated else nil,
-					promptChips = p2.promptChips,
-					isPromptChipsLoading = p2.isPromptChipsLoading,
-					onPromptChipActivated = p2.onPromptChipActivated,
-					onPromptChipExhausted = p2.onPromptChipExhausted,
-					dictationSurface = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then "build_chat_page" else nil,
-					getDictationTelemetryGranularity = p2.getDictationTelemetryGranularity,
-					isDictationSurfaceVisible = p2.isDictationSurfaceVisible,
-					images = p2.composerImages,
-					onImagesChanged = p2.onComposerImagesChanged,
-					onRetryImage = p2.onRetryComposerImage,
-					isSendBlocked = p2.isComposerSendBlocked,
-					resourceAttachments = p2.composerResourceAttachments,
-					onAddPastedText = if FFlagBuildChatPasteAsAttachmentModule then p2.onAddComposerPastedText else nil,
-					onAddPickedTextFiles = if FFlagBuildChatAttachTextFilesModule then p2.onAddComposerPickedTextFiles else nil,
-					onAddPickedImages = if FFlagBuildChatAttachPhotosModule then p2.onAddComposerPickedImages else nil,
-					onRemoveResourceAttachment = p2.onRemoveComposerResourceAttachment,
-					placeholder = UseLocalizationResult.composerPlaceholder,
-					textBoxRef = p2.textBoxRef,
-					isAssistantResponding = p2.isAssistantResponding,
-					canStopAssistantResponse = p2.canStopAssistantResponse,
-					canSendWhileResponding = p2.canSendWhileResponding,
-					isReadOnly = p2.isChatReadOnly,
-					onSend = p2.onSend,
-					onStop = p2.onStop,
-					promptQueue = p2.promptQueue
-				})
-			})
-		}),
+		}, { ActionBody = Element1 }),
 		AdCampaignSheet = if FFlagBuildAdUpsellModule and p2.isAdUpsellVisible then ReactModule.createElement(CreateAdCampaignSheetContainerModule, {
 			waitForCreateResult = true,
 			useLocalRunDates = true,
@@ -473,5 +476,5 @@ return function(p2)
 		}) else nil
 	})
 	
-	return if FFlagBuildChatAttachmentTelemetryModule and p2.getDictationTelemetryGranularity ~= nil then ReactModule.createElement(ChatSessionTelemetryGranularityContextModule.Provider, { value = p2.getDictationTelemetryGranularity }, Element1) else Element1
+	return if FFlagBuildChatAttachmentTelemetryModule and p2.getDictationTelemetryGranularity ~= nil then ReactModule.createElement(ChatSessionTelemetryGranularityContextModule.Provider, { value = p2.getDictationTelemetryGranularity }, Element11) else Element11
 end

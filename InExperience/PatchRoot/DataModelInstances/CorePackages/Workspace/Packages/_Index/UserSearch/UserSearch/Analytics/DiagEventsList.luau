@@ -1,19 +1,22 @@
-﻿local SocialLuaAnalyticsModule = require(script:FindFirstAncestor("UserSearch").Parent.SocialLuaAnalytics)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local SocialLuaAnalyticsModule = require(script:FindFirstAncestor("UserSearch").Parent.SocialLuaAnalytics)
 local DiagEventTypes = SocialLuaAnalyticsModule.Analytics.Enums.DiagEventTypes
 local EventNamesModule = require(script.Parent.EventNames)
-local config = {
+local Data = {
 	Done = game:DefineFastString("UserSearchLoadingTimeDoneStats", "UserSearchLoadingTimeDone"),
 	Failed = game:DefineFastString("UserSearchLoadingTimeFailedStats", "UserSearchLoadingTimeFailed")
 }
-local config1 = {
+local Data1 = {
 	Done = game:DefineFastString("UserSearchLoadingTimeNextPageDoneStats", "UserSearchLoadingTimeNextPageDone"),
 	Failed = game:DefineFastString("UserSearchLoadingTimeNextPageFailedStats", "UserSearchLoadingTimeNextPageFailed")
 }
-local config2 = {
+local Config = {
 	Done = "UserSearchLoadedDone",
 	Failed = "UserSearchLoadedFailed"
 }
-local config3 = {
+local Config1 = {
 	Done = "UserSearchLoadedNextPageDone",
 	Failed = "UserSearchLoadedNextPageFailed"
 }
@@ -41,8 +44,8 @@ return {
 	[EventNamesModule.UserSearchLoadingTime] = {
 		type = DiagEventTypes.Stats,
 		name = function(p1)
-			-- upvalues: config1 (copy), config (copy)
-			return if p1.nextPage then config1[p1.status] else config[p1.status]
+			-- upvalues: Data1 (copy), Data (copy)
+			return if p1.nextPage then Data1[p1.status] else Data[p1.status]
 		end,
 		stats = function(p1)
 			return p1.loadingTime or 0
@@ -51,8 +54,8 @@ return {
 	[EventNamesModule.UserSearchLoaded] = {
 		type = DiagEventTypes.Counter,
 		name = function(p1)
-			-- upvalues: config3 (copy), config2 (copy)
-			return if p1.nextPage then config3[p1.status] else config2[p1.status]
+			-- upvalues: Config1 (copy), Config (copy)
+			return if p1.nextPage then Config1[p1.status] else Config[p1.status]
 		end,
 		platformSpecificity = SocialLuaAnalyticsModule.Analytics.Enums.PlatformSpecificity.BucketsOnly
 	}

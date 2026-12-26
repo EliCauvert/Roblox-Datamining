@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.Signals)
@@ -14,16 +17,16 @@ local function normalizeTaxonomy(Taxonomy)
 	end
 	local Buffer = table.create(#Taxonomy)
 	
-	for _, value in Taxonomy do
+	for _, Value in Taxonomy do
 		table.insert(Buffer, {
-			taxonomyId = if value.taxonomyId == nil then value.taxonomy_id else value.taxonomyId,
-			taxonomyName = if value.taxonomyName == nil then value.taxonomy_name else value.taxonomyName
+			taxonomyId = if Value.taxonomyId == nil then Value.taxonomy_id else Value.taxonomyId,
+			taxonomyName = if Value.taxonomyName == nil then Value.taxonomy_name else Value.taxonomyName
 		})
 	end
 	return Buffer
 end
 
-local function _(Tbl)
+local function normalizeAsset(Tbl)
 	-- upvalues: normalizeTaxonomy (copy)
 	if Tbl.taxonomy then
 		local Copy = table.clone(Tbl)

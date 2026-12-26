@@ -1,4 +1,7 @@
-﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local Parent = ProgressLoading.Parent
 local SignalsModule = require(Parent.Signals)
 local PlaceDetailsModule = require(Parent.DataHydration.PlaceDetails)
@@ -16,41 +19,41 @@ return function(p1: number, p2: number, p3)
 	local Connection = nil
 	local Connection1 = nil
 	local DeferredThread = nil
-	local Effect = nil
+	local Callback = nil
 	local Flag = false
 	
-	local function _(p4: number)
+	local function resolveUniverseId(A: number)
 		-- upvalues: IsGameIdAbove (ref), Connection (ref), GameId (copy), LoadingScreenTelemetryModule (upval), Signal2 (copy)
-		if IsGameIdAbove or p4 <= 0 then return end
+		if IsGameIdAbove or A <= 0 then return end
 		IsGameIdAbove = true
 		
 		if Connection then
 			Connection:Disconnect()
 			Connection = nil
 		end
-		if GameId and p4 ~= GameId then
+		if GameId and A ~= GameId then
 			LoadingScreenTelemetryModule.countJoiningUniverseIdHintMismatch()
 		end
-		Signal2(p4)
+		Signal2(A)
 	end
 	
-	local _ = function(p4: number)
-		-- upvalues: Flag (ref), IsGameIdAbove (ref), DeferredThread (ref), PlaceDetailsStore (copy), PlaceDetailsModule (upval), Effect (ref), SignalsModule (upval), FFlagDataHydrationAccountResetGenerationModule (upval), Connection (ref), GameId (copy), LoadingScreenTelemetryModule (upval), Signal2 (copy)
-		if not Flag and p4 > 0 and not IsGameIdAbove then
+	local function startLookup(Largest: number) --[[ Line: 67 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: Flag (ref), IsGameIdAbove (ref), DeferredThread (ref), PlaceDetailsStore (copy), PlaceDetailsModule (upval), Callback (ref), SignalsModule (upval), FFlagDataHydrationAccountResetGenerationModule (upval), Connection (ref), GameId (copy), LoadingScreenTelemetryModule (upval), Signal2 (copy)
+		if not (Flag or Largest <= 0 or IsGameIdAbove) then
 			Flag = true
-			local Text = tostring(p4)
+			local Text = tostring(Largest)
 			DeferredThread = task.defer(function()
-				-- upvalues: DeferredThread (upval), PlaceDetailsStore (upval), PlaceDetailsModule (upval), Effect (upval), SignalsModule (upval), IsGameIdAbove (upval), FFlagDataHydrationAccountResetGenerationModule (upval), Text (copy), Connection (upval), GameId (upval), LoadingScreenTelemetryModule (upval), Signal2 (upval)
+				-- upvalues: DeferredThread (upval), PlaceDetailsStore (upval), PlaceDetailsModule (upval), Callback (upval), SignalsModule (upval), IsGameIdAbove (upval), FFlagDataHydrationAccountResetGenerationModule (upval), Text (copy), Connection (upval), GameId (upval), LoadingScreenTelemetryModule (upval), Signal2 (upval)
 				DeferredThread = nil
 				local v1 = PlaceDetailsStore or PlaceDetailsModule.getPlaceDetailsStore(false)
 				local GetAccountResetGenerationFunction = v1.getAccountResetGeneration
-				Effect = SignalsModule.createEffect(function(p5)
+				Callback = SignalsModule.createEffect(function(p4)
 					-- upvalues: IsGameIdAbove (upval), FFlagDataHydrationAccountResetGenerationModule (upval), GetAccountResetGenerationFunction (copy), v1 (copy), Text (upval), Connection (upval), GameId (upval), LoadingScreenTelemetryModule (upval), Signal2 (upval)
 					if IsGameIdAbove then return end
 					if FFlagDataHydrationAccountResetGenerationModule and GetAccountResetGenerationFunction then
-						GetAccountResetGenerationFunction(p5)
+						GetAccountResetGenerationFunction(p4)
 					end
-					local DataResult = v1.getAndFetchPlaceDetails(Text).data(p5)
+					local DataResult = v1.getAndFetchPlaceDetails(Text).data(p4)
 					local Number = if DataResult and DataResult.universeId then tonumber(DataResult.universeId) else nil
 					
 					if Number and not IsGameIdAbove then
@@ -68,8 +71,6 @@ return function(p1: number, p2: number, p3)
 					end
 				end)
 			end)
-			
-			return
 		end
 	end
 	
@@ -93,7 +94,7 @@ return function(p1: number, p2: number, p3)
 	end
 	
 	local function onPlaceId()
-		-- upvalues: DataModel (copy), Connection1 (ref), Flag (ref), IsGameIdAbove (ref), DeferredThread (ref), PlaceDetailsStore (copy), PlaceDetailsModule (upval), Effect (ref), SignalsModule (upval), FFlagDataHydrationAccountResetGenerationModule (upval), Connection (ref), GameId (copy), LoadingScreenTelemetryModule (upval), Signal2 (copy)
+		-- upvalues: DataModel (copy), Connection1 (ref), Flag (ref), IsGameIdAbove (ref), DeferredThread (ref), PlaceDetailsStore (copy), PlaceDetailsModule (upval), Callback (ref), SignalsModule (upval), FFlagDataHydrationAccountResetGenerationModule (upval), Connection (ref), GameId (copy), LoadingScreenTelemetryModule (upval), Signal2 (copy)
 		local PlaceId: number = DataModel.PlaceId
 		
 		if PlaceId <= 0 then return end
@@ -101,16 +102,16 @@ return function(p1: number, p2: number, p3)
 			Connection1:Disconnect()
 			Connection1 = nil
 		end
-		if not Flag and PlaceId > 0 then
+		if not (Flag or PlaceId <= 0) then
 			if IsGameIdAbove then return end
 			Flag = true
 			local Text = tostring(PlaceId)
 			DeferredThread = task.defer(function()
-				-- upvalues: DeferredThread (upval), PlaceDetailsStore (upval), PlaceDetailsModule (upval), Effect (upval), SignalsModule (upval), IsGameIdAbove (upval), FFlagDataHydrationAccountResetGenerationModule (upval), Text (copy), Connection (upval), GameId (upval), LoadingScreenTelemetryModule (upval), Signal2 (upval)
+				-- upvalues: DeferredThread (upval), PlaceDetailsStore (upval), PlaceDetailsModule (upval), Callback (upval), SignalsModule (upval), IsGameIdAbove (upval), FFlagDataHydrationAccountResetGenerationModule (upval), Text (copy), Connection (upval), GameId (upval), LoadingScreenTelemetryModule (upval), Signal2 (upval)
 				DeferredThread = nil
 				local v1 = PlaceDetailsStore or PlaceDetailsModule.getPlaceDetailsStore(false)
 				local GetAccountResetGenerationFunction = v1.getAccountResetGeneration
-				Effect = SignalsModule.createEffect(function(p4)
+				Callback = SignalsModule.createEffect(function(p4)
 					-- upvalues: IsGameIdAbove (upval), FFlagDataHydrationAccountResetGenerationModule (upval), GetAccountResetGenerationFunction (copy), v1 (copy), Text (upval), Connection (upval), GameId (upval), LoadingScreenTelemetryModule (upval), Signal2 (upval)
 					if IsGameIdAbove then return end
 					if FFlagDataHydrationAccountResetGenerationModule and GetAccountResetGenerationFunction then
@@ -143,43 +144,11 @@ return function(p1: number, p2: number, p3)
 	if Largest <= 0 then
 		Connection1 = DataModel:GetPropertyChangedSignal("PlaceId"):Connect(onPlaceId)
 	end
-	if not Flag and Largest > 0 and not IsGameIdAbove then
-		Flag = true
-		local Text = tostring(Largest)
-		DeferredThread = task.defer(function()
-			-- upvalues: DeferredThread (ref), PlaceDetailsStore (copy), PlaceDetailsModule (upval), Effect (ref), SignalsModule (upval), IsGameIdAbove (ref), FFlagDataHydrationAccountResetGenerationModule (upval), Text (copy), Connection (ref), GameId (copy), LoadingScreenTelemetryModule (upval), Signal2 (copy)
-			DeferredThread = nil
-			local v1 = PlaceDetailsStore or PlaceDetailsModule.getPlaceDetailsStore(false)
-			local GetAccountResetGenerationFunction = v1.getAccountResetGeneration
-			Effect = SignalsModule.createEffect(function(p4)
-				-- upvalues: IsGameIdAbove (upval), FFlagDataHydrationAccountResetGenerationModule (upval), GetAccountResetGenerationFunction (copy), v1 (copy), Text (upval), Connection (upval), GameId (upval), LoadingScreenTelemetryModule (upval), Signal2 (upval)
-				if IsGameIdAbove then return end
-				if FFlagDataHydrationAccountResetGenerationModule and GetAccountResetGenerationFunction then
-					GetAccountResetGenerationFunction(p4)
-				end
-				local DataResult = v1.getAndFetchPlaceDetails(Text).data(p4)
-				local Number = if DataResult and DataResult.universeId then tonumber(DataResult.universeId) else nil
-				
-				if Number and not IsGameIdAbove then
-					if Number <= 0 then return end
-					IsGameIdAbove = true
-					
-					if Connection then
-						Connection:Disconnect()
-						Connection = nil
-					end
-					if GameId and Number ~= GameId then
-						LoadingScreenTelemetryModule.countJoiningUniverseIdHintMismatch()
-					end
-					Signal2(Number)
-				end
-			end)
-		end)
-	end
+	startLookup(Largest)
 	return {
 		getUniverseId = Signal,
 		destroy = function()
-			-- upvalues: Connection (ref), Connection1 (ref), DeferredThread (ref), Effect (ref)
+			-- upvalues: Connection (ref), Connection1 (ref), DeferredThread (ref), Callback (ref)
 			if Connection then
 				Connection:Disconnect()
 				Connection = nil
@@ -192,9 +161,9 @@ return function(p1: number, p2: number, p3)
 				task.cancel(DeferredThread)
 				DeferredThread = nil
 			end
-			if Effect then
-				Effect()
-				Effect = nil
+			if Callback then
+				Callback()
+				Callback = nil
 			end
 		end
 	}

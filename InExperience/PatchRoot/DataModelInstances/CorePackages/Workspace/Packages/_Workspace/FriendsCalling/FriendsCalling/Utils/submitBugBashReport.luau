@@ -1,4 +1,7 @@
-﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
 local HttpService = game:GetService("HttpService")
 local FFlagFriendsCallingDebugTraceLuaModule = require(FriendsCalling.Flags.FFlagFriendsCallingDebugTraceLua)
 local _ = require(FriendsCalling.Stores.GetRecentCallsStore.createRecentCallsStore)
@@ -10,22 +13,22 @@ local FriendsCallingTelemetrySurfaceModule = require(FriendsCalling.Enums.Friend
 local function serializeRecentCalls(RecentCalls)
 	local List = {}
 	
-	for _, recentCall in RecentCalls do
-		local Call = recentCall.call
+	for _, RecentCall in RecentCalls do
+		local Call = RecentCall.call
 		local CallInstance = nil
 		
 		if Call then
 			local Participants = {}
 			
-			for _, participant in Call.participants do
+			for _, Participant in Call.participants do
 				table.insert(Participants, {
-					userId = participant.userId,
-					status = participant.status.Name,
-					leaveReason = participant.leaveReason,
-					volume = participant.volume,
-					isLocalMuted = participant.isLocalMuted,
-					isSpeaking = participant.isSpeaking,
-					error = participant.error
+					userId = Participant.userId,
+					status = Participant.status.Name,
+					leaveReason = Participant.leaveReason,
+					volume = Participant.volume,
+					isLocalMuted = Participant.isLocalMuted,
+					isSpeaking = Participant.isSpeaking,
+					error = Participant.error
 				})
 			end
 			CallInstance = {
@@ -40,10 +43,10 @@ local function serializeRecentCalls(RecentCalls)
 			}
 		end
 		table.insert(List, {
-			callId = recentCall.callId,
-			updatedAt = recentCall.updatedAt,
+			callId = RecentCall.callId,
+			updatedAt = RecentCall.updatedAt,
 			callInstance = CallInstance,
-			callingState = recentCall.callingState
+			callingState = RecentCall.callingState
 		})
 	end
 	return List
@@ -52,8 +55,8 @@ end
 local function joinIds(CallIds): string
 	local List = {}
 	
-	for _, callId in CallIds do
-		table.insert(List, (tostring(callId)))
+	for _, CallId in CallIds do
+		table.insert(List, (tostring(CallId)))
 	end
 	return table.concat(List, ",")
 end
@@ -81,10 +84,10 @@ return function(LogReporterService, Attributes)
 	local Status = if RecentCall and RecentCall.callingState then RecentCall.callingState.status else nil
 	local CallIds = {}
 	
-	for _, recentCall in Attributes.recentCalls do
-		table.insert(CallIds, recentCall.callId)
+	for _, RecentCall1 in Attributes.recentCalls do
+		table.insert(CallIds, RecentCall1.callId)
 	end
-	local config = {
+	local Data = {
 		report_type = "friends_calling_bug_bash",
 		reportId = Lowered,
 		description = Description,
@@ -99,18 +102,18 @@ return function(LogReporterService, Attributes)
 		reportedUserIds = joinIds(Attributes.reportedUserIds)
 	}
 	local Success, Result = pcall(HttpService.JSONEncode, HttpService, (serializeRecentCalls(Attributes.recentCalls)))
-	LogReporterService:ReportMultipleLogs(Acf7a0a09d95195b4c5199480f9af1a3a0f8385c0485140f38ce5e9bc280060b, Lowered, "friends_calling_bug_bash", config, {
+	LogReporterService:ReportMultipleLogs(Acf7a0a09d95195b4c5199480f9af1a3a0f8385c0485140f38ce5e9bc280060b, Lowered, "friends_calling_bug_bash", Data, {
 		description = Attributes.description,
 		recentCalls = if Success then Result else `JSONEncode failed: {Result}`
 	}, 2)
 	
 	if FFlagFriendsCallingDebugTraceLuaModule then
-		LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.BugBashReport, FriendsCallingTelemetryEventModule.BugBashReportSubmitted, FriendsCallingTelemetryEventTypeModule.UserAction, config.callId, {
+		LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.BugBashReport, FriendsCallingTelemetryEventModule.BugBashReportSubmitted, FriendsCallingTelemetryEventTypeModule.UserAction, Data.callId, {
 			reportId = Lowered,
-			host = config.host,
-			callPhase = config.callPhase,
-			callingStatus = config.callingStatus,
-			recentCallIds = config.recentCallIds,
+			host = Data.host,
+			callPhase = Data.callPhase,
+			callingStatus = Data.callingStatus,
+			recentCallIds = Data.recentCallIds,
 			reportedUserCount = #Attributes.reportedUserIds
 		})
 	end

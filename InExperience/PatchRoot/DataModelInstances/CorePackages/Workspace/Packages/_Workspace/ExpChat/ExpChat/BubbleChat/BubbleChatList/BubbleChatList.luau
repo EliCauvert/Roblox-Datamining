@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local RoactModule = require(Parent.Roact)
 local List = require(Parent.llama).List
@@ -18,43 +21,44 @@ local IsBorderlessBubbleChatEnabledModule = require(ExpChat.isBorderlessBubbleCh
 
 function BubbleChatList.getDerivedStateFromProps(p1, p2)
 	-- upvalues: IsBorderlessBubbleChatEnabledModule (copy), List (copy), IsBorderlessBubbleChatMessageModule (copy), GetFFlagChatTranslationUIEnabledBubbleChatModule (copy), FFlagExpChatPresetChatEnabled (copy), GetFFlagExpChatUseUpdatedMessageRenderedModule (copy), GetBubbleChatDisplayTextModule (copy), GetBubbleChatStartTimeMillisModule (copy)
-	local List1 = {}
+	local Bubbles = {}
 	local Message = if IsBorderlessBubbleChatEnabledModule() then p1.messages[#p1.messages] else nil
 	
 	if p2.bubbles then
-		for _, bubble in ipairs(p2.bubbles) do
+		for _, Bubble in ipairs(p2.bubbles) do
 			if not List.findWhere(p1.messages, function(p3, _): boolean
-				-- upvalues: bubble (copy)
-				return p3.messageId == bubble.messageId
-			end) and (not IsBorderlessBubbleChatEnabledModule() or (Message == nil or not bubble.isBorderless and not IsBorderlessBubbleChatMessageModule(Message))) then
-				table.insert(List1, {
+				-- upvalues: Bubble (copy)
+				return p3.messageId == Bubble.messageId
+			end) and (not IsBorderlessBubbleChatEnabledModule() or (Message == nil or not Bubble.isBorderless and not IsBorderlessBubbleChatMessageModule(Message))) then
+				table.insert(Bubbles, {
 					fadingOut = true,
-					messageId = bubble.messageId,
-					isBorderless = if IsBorderlessBubbleChatEnabledModule() then bubble.isBorderless else nil,
-					borderlessText = if IsBorderlessBubbleChatEnabledModule() and bubble.isBorderless then bubble.borderlessText else nil,
-					borderlessReceivedAtMillis = if IsBorderlessBubbleChatEnabledModule() and bubble.isBorderless then bubble.borderlessReceivedAtMillis else nil
+					messageId = Bubble.messageId,
+					isBorderless = if IsBorderlessBubbleChatEnabledModule() then Bubble.isBorderless else nil,
+					borderlessText = if IsBorderlessBubbleChatEnabledModule() and Bubble.isBorderless then Bubble.borderlessText else nil,
+					borderlessReceivedAtMillis = if IsBorderlessBubbleChatEnabledModule() and Bubble.isBorderless then Bubble.borderlessReceivedAtMillis else nil
 				})
 			end
 		end
 	end
-	for _, message in ipairs(p1.messages) do
-		local IsBorderlessBubbleChatMessageModule1 = if IsBorderlessBubbleChatEnabledModule() then IsBorderlessBubbleChatMessageModule(message) else nil
-		table.insert(List1, {
+	for _, Message1 in ipairs(p1.messages) do
+		local Number: number? = tonumber(tostring(Message1.timestamp):sub(-9))
+		local IsBorderlessBubbleChatMessageModule1 = if IsBorderlessBubbleChatEnabledModule() then IsBorderlessBubbleChatMessageModule(Message1) else nil
+		table.insert(Bubbles, {
 			fadingOut = false,
-			messageId = message.messageId,
-			text = message.text,
-			translation = if GetFFlagChatTranslationUIEnabledBubbleChatModule() then message.translation else nil,
-			useTranslation = if GetFFlagChatTranslationUIEnabledBubbleChatModule() then message.useTranslation else nil,
-			timestamp = tonumber(tostring(message.timestamp):sub(-9)) or message.timestamp,
-			bubbleChatMessageProperties = message.bubbleChatMessageProperties,
-			presetId = if FFlagExpChatPresetChatEnabled then message.presetId else nil,
-			textChatMessageInstance = if GetFFlagExpChatUseUpdatedMessageRenderedModule() then message.textChatMessageInstance else nil,
+			messageId = Message1.messageId,
+			text = Message1.text,
+			translation = if GetFFlagChatTranslationUIEnabledBubbleChatModule() then Message1.translation else nil,
+			useTranslation = if GetFFlagChatTranslationUIEnabledBubbleChatModule() then Message1.useTranslation else nil,
+			timestamp = Number or Message1.timestamp,
+			bubbleChatMessageProperties = Message1.bubbleChatMessageProperties,
+			presetId = if FFlagExpChatPresetChatEnabled then Message1.presetId else nil,
+			textChatMessageInstance = if GetFFlagExpChatUseUpdatedMessageRenderedModule() then Message1.textChatMessageInstance else nil,
 			isBorderless = IsBorderlessBubbleChatMessageModule1,
-			borderlessText = if IsBorderlessBubbleChatMessageModule1 then GetBubbleChatDisplayTextModule(message) else nil,
-			borderlessReceivedAtMillis = if IsBorderlessBubbleChatMessageModule1 then GetBubbleChatStartTimeMillisModule(message) else nil
+			borderlessText = if IsBorderlessBubbleChatMessageModule1 then GetBubbleChatDisplayTextModule(Message1) else nil,
+			borderlessReceivedAtMillis = if IsBorderlessBubbleChatMessageModule1 then GetBubbleChatStartTimeMillisModule(Message1) else nil
 		})
 	end
-	return { bubbles = List1 }
+	return { bubbles = Bubbles }
 end
 
 function BubbleChatList.init(p3, p4)
@@ -73,8 +77,6 @@ function BubbleChatList.init(p3, p4)
 		
 		if #FilterResult == 0 and p3.props.onLastBubbleFadeOut then
 			p3.props.onLastBubbleFadeOut()
-			
-			return
 		else
 			p3:setState({ bubbles = FilterResult })
 		end
@@ -94,17 +96,17 @@ function BubbleChatList.render(p3)
 		CaretPadding = p3.props.chatSettings.TailVisible and (if GlobalFlagsModule.AvatarChatEnabled then p3.props.showCaret and RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 8) }) else RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 8) }))
 	}
 	
-	for i, bubble in ipairs(p3.state.bubbles) do
+	for i, Bubble in ipairs(p3.state.bubbles) do
 		local IsMostRecent = i == #p3.state.bubbles
 		local RenderFirstInsert = IsMostRecent and p3.props.renderFirstInsert or nil
 		local InsertSize = p3.props.insertSize
-		local Text = bubble.text
-		local Translation = bubble.translation
+		local Text = Bubble.text
+		local Translation = Bubble.translation
 		
 		if IsBorderlessBubbleChatEnabledModule() then
-			Text, Translation = ApplyBubbleChatMessagePropertiesTextModule(Text, Translation, bubble.bubbleChatMessageProperties)
-		elseif bubble.bubbleChatMessageProperties then
-			local BubbleChatMessageProperties = bubble.bubbleChatMessageProperties
+			Text, Translation = ApplyBubbleChatMessagePropertiesTextModule(Text, Translation, Bubble.bubbleChatMessageProperties)
+		elseif Bubble.bubbleChatMessageProperties then
+			local BubbleChatMessageProperties = Bubble.bubbleChatMessageProperties
 			
 			if BubbleChatMessageProperties:IsA("TextChatMessageProperties") then
 				if BubbleChatMessageProperties.Text ~= "" then
@@ -115,39 +117,39 @@ function BubbleChatList.render(p3)
 				end
 			end
 		end
-		if IsBorderlessBubbleChatEnabledModule() and bubble.isBorderless then
-			Elements["Bubble" .. bubble.messageId] = RoactModule.createElement(BorderlessBubbleChatModule, {
-				messageId = bubble.messageId,
-				text = bubble.borderlessText or "",
-				timestamp = bubble.timestamp or 0,
-				receivedAtMillis = bubble.borderlessReceivedAtMillis,
+		if IsBorderlessBubbleChatEnabledModule() and Bubble.isBorderless then
+			Elements["Bubble" .. Bubble.messageId] = RoactModule.createElement(BorderlessBubbleChatModule, {
+				messageId = Bubble.messageId,
+				text = Bubble.borderlessText or "",
+				timestamp = Bubble.timestamp or 0,
+				receivedAtMillis = Bubble.borderlessReceivedAtMillis,
 				isDistant = p3.props.isDistant,
 				distanceTransparency = p3.props.borderlessDistanceTransparency,
-				fadingOut = bubble.fadingOut,
+				fadingOut = Bubble.fadingOut,
 				onFadeOut = p3.onBubbleFadeOut,
 				chatSettings = ChatSettings,
-				textChatMessageInstance = bubble.textChatMessageInstance
+				textChatMessageInstance = Bubble.textChatMessageInstance
 			})
 		else
-			Elements["Bubble" .. bubble.messageId] = RoactModule.createElement(ChatBubbleModule, {
-				messageId = bubble.messageId,
+			Elements["Bubble" .. Bubble.messageId] = RoactModule.createElement(ChatBubbleModule, {
+				messageId = Bubble.messageId,
 				text = Text or "",
 				translation = if GetFFlagChatTranslationUIEnabledBubbleChatModule() then Translation else nil,
-				useTranslation = if GetFFlagChatTranslationUIEnabledBubbleChatModule() then bubble.useTranslation else nil,
-				timestamp = bubble.timestamp or 0,
+				useTranslation = if GetFFlagChatTranslationUIEnabledBubbleChatModule() then Bubble.useTranslation else nil,
+				timestamp = Bubble.timestamp or 0,
 				isMostRecent = IsMostRecent,
 				theme = p3.props.theme,
-				fadingOut = bubble.fadingOut,
+				fadingOut = Bubble.fadingOut,
 				onFadeOut = p3.onBubbleFadeOut,
 				chatSettings = ChatSettings,
 				renderInsert = RenderFirstInsert,
 				insertSize = InsertSize,
 				showCaret = p3.props.showCaret,
 				clientSettings = p3.props.clientSettings,
-				bubbleChatMessageProperties = bubble.bubbleChatMessageProperties,
-				presetId = if FFlagExpChatPresetChatEnabled then bubble.presetId else nil,
+				bubbleChatMessageProperties = Bubble.bubbleChatMessageProperties,
+				presetId = if FFlagExpChatPresetChatEnabled then Bubble.presetId else nil,
 				isTextChatServiceOn = p3.props.isTextChatServiceOn,
-				textChatMessageInstance = if GetFFlagExpChatUseUpdatedMessageRenderedModule() then bubble.textChatMessageInstance else nil
+				textChatMessageInstance = if GetFFlagExpChatUseUpdatedMessageRenderedModule() then Bubble.textChatMessageInstance else nil
 			})
 		end
 	end

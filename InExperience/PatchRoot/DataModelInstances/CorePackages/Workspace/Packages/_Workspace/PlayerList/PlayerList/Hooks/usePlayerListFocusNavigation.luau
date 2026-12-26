@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
@@ -20,8 +23,6 @@ return function()
 		
 		if NextPlayerInstance then
 			UseFocusGuiObjectResult(NextPlayerInstance.object)
-			
-			return
 		else
 			UseFocusGuiObjectResult(UseRefResult.current)
 		end
@@ -29,10 +30,10 @@ return function()
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult1 (copy), ConstantsModule (upval), UseRefResult2 (copy), UseFocusGuiObjectResult (copy), UseRefResult (copy), FocusNavHelperModule (upval)
 		if UseRefResult1.current and UseRefResult1.current ~= ConstantsModule.SELECTED_TITLE_PLAYER_ID then
-			for _, value in UseRefResult2.current do
-				for _, player in value.players do
-					if player.userId == UseRefResult1.current then
-						UseFocusGuiObjectResult(player.object)
+			for _, Value in UseRefResult2.current do
+				for _, Player in Value.players do
+					if Player.userId == UseRefResult1.current then
+						UseFocusGuiObjectResult(Player.object)
 						
 						return
 					end
@@ -56,8 +57,6 @@ return function()
 			-- upvalues: UseRefResult2 (upval), p1 (copy)
 			if Object and UseRefResult2.current[p1] then
 				UseRefResult2.current[p1].players[UserId] = { userId = UserId, object = Object, order = Order }
-				
-				return
 			end
 		end
 	end, {})
@@ -79,16 +78,16 @@ return function()
 	end, {})
 	local UseResult4 = ReactModule.useCallback(function(TeamId, Order)
 		-- upvalues: UseResult2 (copy), UseResult3 (copy), UseRefResult2 (copy)
-		local config = {
+		local Data = {
 			teamId = TeamId,
 			order = Order,
 			players = {},
 			registerPlayerInstance = UseResult2(TeamId),
 			unregisterPlayerInstance = UseResult3(TeamId)
 		}
-		UseRefResult2.current[TeamId] = config
+		UseRefResult2.current[TeamId] = Data
 		
-		return config
+		return Data
 	end, {})
 	local UseResult5 = ReactModule.useCallback(function(p1)
 		-- upvalues: UseRefResult2 (copy)

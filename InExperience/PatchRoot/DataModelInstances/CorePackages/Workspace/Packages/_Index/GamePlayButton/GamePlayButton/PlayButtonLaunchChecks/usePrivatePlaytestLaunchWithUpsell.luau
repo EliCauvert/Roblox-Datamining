@@ -1,4 +1,7 @@
-﻿local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
 local FetchGamePlayButtonDataModule = require(GamePlayButton.FetchGamePlayButtonData)
 local PlaytestUnlockUpsellModule = require(GamePlayButton.PlaytestUnlockUpsell)
 local PlayButtonStatesModule = require(GamePlayButton.PlayButtonStates)
@@ -62,20 +65,20 @@ return function(p1, UniverseId, Callback, p2, PageName, p3)
 	
 	return (ReactModule.useCallback(function(p4, p5)
 		-- upvalues: Callback (copy), UseResult2 (copy), PlaytestUnlockUpsellModule (upval), Type (upval), UseResult3 (copy), UseUpdatePlaytestSettingsUpsellModuleResult (copy), UseResult1 (copy), UseTrustedFriendsPlaytestUpsellModuleResult (copy), UseDispatchResult (copy), ApiFetchPlayabilityStatus (upval), UseRoactServiceResult (copy), UniverseId (copy), UseStoreResult (copy), p1 (copy)
-		local function _()
+		local function launchPrivatePlaytest() --[[ Line: 120 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Callback (upval), p4 (copy), p5 (copy)
 			Callback(p4, p5)
 		end
 		
 		local function handlePrivatePlaytestInfo(PrivatePlaytestInfo)
-			-- upvalues: UseResult2 (upval), Callback (upval), p4 (copy), p5 (copy), PlaytestUnlockUpsellModule (upval), Type (upval), UseResult3 (upval), UseUpdatePlaytestSettingsUpsellModuleResult (upval), UseResult1 (upval), UseTrustedFriendsPlaytestUpsellModuleResult (upval)
+			-- upvalues: UseResult2 (upval), Callback (upval), p4 (copy), p5 (copy), PlaytestUnlockUpsellModule (upval), Type (upval), UseResult3 (upval), UseUpdatePlaytestSettingsUpsellModuleResult (upval), UseResult1 (upval), UseTrustedFriendsPlaytestUpsellModuleResult (upval), launchPrivatePlaytest (copy)
 			if PrivatePlaytestInfo == nil then
 				UseResult2(nil)
 				
 				return
 			end
 			if PrivatePlaytestInfo.isPlayable then
-				Callback(p4, p5)
+				launchPrivatePlaytest()
 				
 				return
 			end
@@ -96,8 +99,6 @@ return function(p1, UniverseId, Callback, p2, PageName, p3)
 			if Type1 == Type.TrustedFriends then
 				UseTrustedFriendsPlaytestUpsellModuleResult()
 				UseResult1("TrustedFriendRequired", PlayabilityStatus)
-				
-				return
 			else
 				UseResult2(PlayabilityStatus)
 			end

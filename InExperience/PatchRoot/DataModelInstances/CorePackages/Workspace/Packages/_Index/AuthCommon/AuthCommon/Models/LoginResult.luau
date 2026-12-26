@@ -1,9 +1,12 @@
-﻿local Parent = script:FindFirstAncestor("AuthCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script:FindFirstAncestor("AuthCommon").Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local TModule = require(Parent.t)
 local FFlagEnableLuaAccountSwitch = require(Parent.SharedFlags).FFlagEnableLuaAccountSwitch
-local t = {}
-local LoginResultModule = { [t] = true }
+local T = {}
+local Module = { [T] = true }
 local InterfaceResult = TModule.interface({
 	user = TModule.interface({ id = TModule.number, name = TModule.string }),
 	twoStepVerificationData = TModule.optional(TModule.interface({ mediaType = TModule.string, ticket = TModule.string })),
@@ -11,77 +14,77 @@ local InterfaceResult = TModule.interface({
 	accountBlob = TModule.optional(TModule.string)
 })
 
-function LoginResultModule.new(p1)
-	-- upvalues: FFlagEnableLuaAccountSwitch (copy), LoginResultModule (copy)
-	local config = { user = { id = "0", name = "" } }
+function Module.new(p1)
+	-- upvalues: FFlagEnableLuaAccountSwitch (copy), Module (copy)
+	local Config = { user = { id = "0", name = "" } }
 	
 	if p1 and type(p1) == "table" then
 		if p1.user then
-			config.user.id = tostring(p1.user.id) or config.user.id
-			config.user.name = p1.user.name or config.user.name
+			Config.user.id = tostring(p1.user.id) or Config.user.id
+			Config.user.name = p1.user.name or Config.user.name
 		end
 		if p1.twoStepVerificationData then
-			config.twoStepVerificationData = {
+			Config.twoStepVerificationData = {
 				mediaType = p1.twoStepVerificationData.mediaType or "",
 				ticket = p1.twoStepVerificationData.ticket or ""
 			}
 		end
 		if FFlagEnableLuaAccountSwitch and p1.accountBlob then
-			config.accountBlob = p1.accountBlob
+			Config.accountBlob = p1.accountBlob
 		end
 	end
-	setmetatable(config, LoginResultModule)
+	setmetatable(Config, Module)
 	
-	return config
+	return Config
 end
 
-function LoginResultModule.mock()
-	-- upvalues: LoginResultModule (copy)
-	local NewLoginResult = LoginResultModule.new()
-	NewLoginResult.user = { id = "1", name = "ROBLOX" }
-	NewLoginResult.twoStepVerificationData = {
+function Module.mock()
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
+	NewModule.user = { id = "1", name = "ROBLOX" }
+	NewModule.twoStepVerificationData = {
 		mediaType = "Email",
 		ticket = "00000000-0000-0000-0000-000000000000"
 	}
 	
-	return NewLoginResult
+	return NewModule
 end
 
-function LoginResultModule:fromJsonData()
-	-- upvalues: LoginResultModule (copy), InterfaceResult (copy), FFlagEnableLuaAccountSwitch (copy), ArgCheckModule (copy)
-	local NewLoginResult = LoginResultModule.new()
+function Module:fromJsonData()
+	-- upvalues: Module (copy), InterfaceResult (copy), FFlagEnableLuaAccountSwitch (copy), ArgCheckModule (copy)
+	local NewModule = Module.new()
 	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult(self)
 	
 	if InterfaceResultResult then
-		NewLoginResult.user = { id = tostring(self.user.id), name = self.user.name }
+		NewModule.user = { id = tostring(self.user.id), name = self.user.name }
 		
 		if self.twoStepVerificationData then
-			NewLoginResult.twoStepVerificationData = {
+			NewModule.twoStepVerificationData = {
 				mediaType = self.twoStepVerificationData.mediaType,
 				ticket = self.twoStepVerificationData.ticket
 			}
 		end
 		if FFlagEnableLuaAccountSwitch and self.accountBlob then
-			NewLoginResult.accountBlob = self.accountBlob
+			NewModule.accountBlob = self.accountBlob
 			
-			return NewLoginResult
+			return NewModule
 		end
 	else
 		ArgCheckModule.assert(false, InterfaceResultResult2)
 	end
-	return NewLoginResult
+	return NewModule
 end
 
-function LoginResultModule:is(): boolean
-	-- upvalues: t (copy)
-	return type(self) == "table" and self[t] == true
+function Module:is(): boolean
+	-- upvalues: T (copy)
+	return type(self) == "table" and self[T] == true
 end
 
-function LoginResultModule:hasTwoStepData(): boolean
-	-- upvalues: LoginResultModule (copy)
-	return LoginResultModule.is(self) and type(self.twoStepVerificationData) == "table"
+function Module:hasTwoStepData(): boolean
+	-- upvalues: Module (copy)
+	return Module.is(self) and type(self.twoStepVerificationData) == "table"
 end
 
-LoginResultModule.__index = LoginResultModule
+Module.__index = Module
 
-return LoginResultModule
+return Module

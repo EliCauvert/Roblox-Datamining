@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local AppStorageService = game:GetService("AppStorageService")
 local HttpService = game:GetService("HttpService")
 local VRService = require(CorePackages.Workspace.Packages.MockableProxyServices).VRService
@@ -60,17 +63,21 @@ return function(p1)
 	else
 		local ShouldShowBasedOnCountInAppStorage, ShouldShowBasedOnCountInAppStorage2 = shouldShowBasedOnCountInAppStorage(p1.appStorageKey, p1.maxShownCount)
 		
-		return if ShouldShowBasedOnCountInAppStorage then ReactModule.createElement(GamepadNavigationDialogTextButton, {
-			selectButtonDismissesGamepadNavigationDialog = p1.selectButtonDismissesGamepadNavigationDialog,
-			onDismissed = function()
-				-- upvalues: p1 (copy)
-				p1.SetGamepadNavigationDialogOpen(false)
-			end,
-			onCleanup = function()
-				-- upvalues: AppStorageService (upval), p1 (copy), ShouldShowBasedOnCountInAppStorage2 (copy)
-				AppStorageService:SetItem(p1.appStorageKey, ShouldShowBasedOnCountInAppStorage2)
-				AppStorageService:Flush()
-			end
-		}) else nil
+		if ShouldShowBasedOnCountInAppStorage then
+			return ReactModule.createElement(GamepadNavigationDialogTextButton, {
+				selectButtonDismissesGamepadNavigationDialog = p1.selectButtonDismissesGamepadNavigationDialog,
+				onDismissed = function()
+					-- upvalues: p1 (copy)
+					p1.SetGamepadNavigationDialogOpen(false)
+				end,
+				onCleanup = function()
+					-- upvalues: AppStorageService (upval), p1 (copy), ShouldShowBasedOnCountInAppStorage2 (copy)
+					AppStorageService:SetItem(p1.appStorageKey, ShouldShowBasedOnCountInAppStorage2)
+					AppStorageService:Flush()
+				end
+			})
+		else
+			return nil
+		end
 	end
 end

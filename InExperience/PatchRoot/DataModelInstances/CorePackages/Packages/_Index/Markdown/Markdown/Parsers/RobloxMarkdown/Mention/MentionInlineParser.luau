@@ -1,17 +1,20 @@
-﻿local CommonMarkModule = require(script:FindFirstAncestor("Markdown").Parent.CommonMark)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CommonMarkModule = require(script:FindFirstAncestor("Markdown").Parent.CommonMark)
 local MentionModule = require(script.Parent.Mention)
 local _ = string.byte
 local BuildResult = CommonMarkModule.Text.AsciiMatcher.builder():range(48, 57):build()
 local BuildResult1 = CommonMarkModule.Text.AsciiMatcher.builder():range(65, 90):range(97, 122):range(48, 57):c(95):build()
-local MentionInlineParserModule = {}
-MentionInlineParserModule.__index = MentionInlineParserModule
+local Module = {}
+Module.__index = Module
 
-function MentionInlineParserModule.new()
-	-- upvalues: MentionInlineParserModule (copy)
-	return (setmetatable({}, MentionInlineParserModule))
+function Module.new()
+	-- upvalues: Module (copy)
+	return (setmetatable({}, Module))
 end
 
-function MentionInlineParserModule:tryParse(p1)
+function Module:tryParse(p1)
 	-- upvalues: CommonMarkModule (copy), BuildResult (copy), BuildResult1 (copy), MentionModule (copy)
 	local ScannerResult = p1:scanner()
 	ScannerResult:next()
@@ -35,26 +38,30 @@ function MentionInlineParserModule:tryParse(p1)
 		end
 		Content1 = ScannerResult:getSource(PositionResult1, ScannerResult:position()):getContent()
 	end
-	return if ScannerResult:nextChar(62) then CommonMarkModule.Parser.Beta.ParsedInline.of(MentionModule(Content, Content1), ScannerResult:position()) else CommonMarkModule.Parser.Beta.ParsedInline.none()
+	if ScannerResult:nextChar(62) then
+		return CommonMarkModule.Parser.Beta.ParsedInline.of(MentionModule(Content, Content1), ScannerResult:position())
+	else
+		return CommonMarkModule.Parser.Beta.ParsedInline.none()
+	end
 end
 
-local Module = {}
-Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({}, Module))
+function Module1.new()
+	-- upvalues: Module1 (copy)
+	return (setmetatable({}, Module1))
 end
 
-function Module:getTriggerCharacters()
+function Module1:getTriggerCharacters()
 	return { [60] = true }
 end
 
-function Module:create()
-	-- upvalues: MentionInlineParserModule (copy)
-	return MentionInlineParserModule.new()
+function Module1:create()
+	-- upvalues: Module (copy)
+	return Module.new()
 end
 
-MentionInlineParserModule.Factory = Module
+Module.Factory = Module1
 
-return MentionInlineParserModule
+return Module

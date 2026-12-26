@@ -1,4 +1,7 @@
-﻿local GameCollections = script:FindFirstAncestor("GameCollections")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local GameCollections = script:FindFirstAncestor("GameCollections")
 local Parent = GameCollections.Parent
 local ReactModule = require(Parent.React)
 local GameTileConstants = require(Parent.GameTile).GameTileConstants
@@ -12,14 +15,14 @@ local UseGetGameTileHeightModule = require(GameCollections.useGetGameTileHeight)
 local UseGameCollectionLayoutParamsModule = require(GameCollections.useGameCollectionLayoutParams)
 local GetGameTileCollectionItemSizeFunction = require(Parent.GameTile).getGameTileCollectionItemSize
 local FFlagLuaAppCompositionAlways = require(Parent.SharedFlags).FFlagLuaAppCompositionAlways
-local t = {}
+local T = {}
 
 local function renderItem(_, _, _, _)
 	return nil, "placeholder"
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseAppPolicyFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagLuaAppCompositionAlways (copy), GetGameTileCollectionItemSizeFunction (copy), ReactModule (copy), UseGameCollectionLayoutParamsModule (copy), UseCollectionLayoutFunction (copy), GameTileConstants (copy), UseGetGameTileHeightModule (copy), t (copy), CollectionGrid (copy), renderItem (copy)
+	-- upvalues: UseAppPolicyFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagLuaAppCompositionAlways (copy), GetGameTileCollectionItemSizeFunction (copy), ReactModule (copy), UseGameCollectionLayoutParamsModule (copy), UseCollectionLayoutFunction (copy), GameTileConstants (copy), UseGetGameTileHeightModule (copy), T (copy), CollectionGrid (copy), renderItem (copy)
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
 		return p2.useGridPageLayout()
 	end)
@@ -53,25 +56,25 @@ return ReactModule.memo(function(p1)
 			FFlagLuaAppCompositionAlways1
 		})
 	end
-	local ClampedValue = math.clamp(p1.numRows, 0, 4)
+	local ClampedNumRows = math.clamp(p1.numRows, 0, 4)
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		GameGrid = ReactModule.createElement(CollectionGrid, {
 			hideHeaderButton = true,
 			collectionItemSize = if FFlagLuaAppCompositionAlways1 then GameTileCollectionItemSize else nil,
-			title = if ClampedValue > 0 then p1.title else nil,
+			title = if ClampedNumRows > 0 then p1.title else nil,
 			headerComponent = p1.headerComponent,
 			containerRef = UseStateResult2,
 			verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
 			items = ReactModule.useMemo(function()
-				-- upvalues: ItemsPerRow1 (copy), ClampedValue (copy), t (upval)
+				-- upvalues: ItemsPerRow1 (copy), ClampedNumRows (copy), T (upval)
 				local List = {}
 				
-				for _ = 1, ItemsPerRow1 * ClampedValue do
-					table.insert(List, t)
+				for _ = 1, ItemsPerRow1 * ClampedNumRows do
+					table.insert(List, T)
 				end
 				return List
-			end, { ItemsPerRow1, ClampedValue }),
+			end, { ItemsPerRow1, ClampedNumRows }),
 			renderItem = renderItem,
 			getItemHeight = UseGetGameTileHeightModuleResult,
 			numColumns = if FFlagLuaAppCompositionAlways1 then nil else UseGameCollectionLayoutParamsModuleResult.numColumns,

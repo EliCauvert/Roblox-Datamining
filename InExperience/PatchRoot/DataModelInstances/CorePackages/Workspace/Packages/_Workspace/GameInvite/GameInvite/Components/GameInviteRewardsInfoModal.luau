@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GameInvite").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Parent = script:FindFirstAncestor("GameInvite").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local PartialPageModal = require(Parent.UIBlox).App.Dialog.Modal.PartialPageModal
@@ -8,7 +11,7 @@ local HttpService = game:GetService("HttpService")
 local GetFStringReferralRewardsTermsURLFunction = require(Parent.SharedFlags).GetFStringReferralRewardsTermsURL
 local EnableRewardsWebViewOverlay = game:DefineFastFlag("EnableRewardsWebViewOverlay", false)
 
-local function _()
+local function v8() --[[ Line: 27 | Recovered 1 call inlined by the compiler ]]
 	return workspace.CurrentCamera.ViewportSize
 end
 
@@ -29,7 +32,7 @@ local function v9(ExpiryUtc): string
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FoundationModule (copy), PartialPageModal (copy), v9 (copy), EnableRewardsWebViewOverlay (copy), HttpService (copy), GetFStringReferralRewardsTermsURLFunction (copy), BrowserService (copy)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), PartialPageModal (copy), v9 (copy), EnableRewardsWebViewOverlay (copy), HttpService (copy), GetFStringReferralRewardsTermsURLFunction (copy), BrowserService (copy), v8 (copy)
 	return ReactModule.createElement("ScreenGui", {
 		DisplayOrder = 100,
 		IgnoreGuiInset = true,
@@ -46,7 +49,7 @@ return function(p1)
 		}, {
 			RewardsInfoModal = ReactModule.createElement(PartialPageModal, {
 				title = p1.title,
-				screenSize = workspace.CurrentCamera.ViewportSize,
+				screenSize = v8(),
 				position = UDim2.new(0.5, 0, 0.5, 0),
 				onCloseClicked = function()
 					-- upvalues: p1 (copy)

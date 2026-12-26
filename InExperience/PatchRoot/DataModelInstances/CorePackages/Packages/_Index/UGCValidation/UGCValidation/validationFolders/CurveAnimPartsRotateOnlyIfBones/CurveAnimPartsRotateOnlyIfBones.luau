@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -26,11 +29,11 @@ return {
 		local UGCValidateLowerTorsoTranslationMaxDistanceHundredthsRatio = UGCValidateLowerTorsoTranslationMaxDistanceHundredths / 100
 		local Flag = nil
 		
-		for _, curveAnimation in p2.curveAnimations do
+		for _, CurveAnimation in p2.curveAnimations do
 			if not IsUploadCategoryMatch then
 				Flag = false
 				
-				for _, Folder in curveAnimation:GetDescendants() do
+				for _, Folder in CurveAnimation:GetDescendants() do
 					if Folder:IsA("Folder") and CurveAnimBoneHierarchyUtilsModule.isBoneFolderName(Folder.Name) then
 						Flag = true
 						break
@@ -40,7 +43,7 @@ return {
 					continue
 				end
 			end
-			for _, Folder1 in curveAnimation:GetDescendants() do
+			for _, Folder1 in CurveAnimation:GetDescendants() do
 				if Folder1:IsA("Folder") and CurveAnimationHierarchyUtilsModule.isBodyPartFolderNameValid(Folder1.Name) then
 					local UGCValidateLowerTorsoTranslationMaxDistanceHundredthsRatio1 = if Folder1.Name == "LowerTorso" then UGCValidateLowerTorsoTranslationMaxDistanceHundredthsRatio else UGCValidateBodyPartTranslationMaxDistanceHundredthsRatio
 					local TranslationExceedsThresholdResult, TranslationExceedsThresholdResult2 = CurveAnimTranslationUtilsModule.translationExceedsThreshold(Folder1, UGCValidateLowerTorsoTranslationMaxDistanceHundredthsRatio1)

@@ -1,4 +1,7 @@
-﻿local FFlagEnableExperienceInviteCard = require(script:FindFirstAncestor("FriendsChat").Parent.SharedFlags).FFlagEnableExperienceInviteCard
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local FFlagEnableExperienceInviteCard = require(script:FindFirstAncestor("FriendsChat").Parent.SharedFlags).FFlagEnableExperienceInviteCard
 
 local function isPartySystemMessage(p1): boolean
 	local Cards = p1.cards
@@ -6,11 +9,11 @@ local function isPartySystemMessage(p1): boolean
 	if type(Cards) ~= "table" then
 		return false
 	end
-	for _, card in Cards do
-		if type(card) == "table" and type(card.components) == "table" then
-			for _, component in card.components do
-				if type(component) == "table" then
-					local Type = component.type
+	for _, Card in Cards do
+		if type(Card) == "table" and type(Card.components) == "table" then
+			for _, Component in Card.components do
+				if type(Component) == "table" then
+					local Type = Component.type
 					
 					if Type == "group_up" or Type == "scheduled_group_up" then
 						return true
@@ -28,10 +31,10 @@ local function hasExperienceInviteComponent(p2): boolean
 	if type(Cards) ~= "table" then
 		return false
 	end
-	for _, card in Cards do
-		if type(card) == "table" and type(card.components) == "table" then
-			for _, component in card.components do
-				if type(component) == "table" and component.type == "experience_invite" then
+	for _, Card in Cards do
+		if type(Card) == "table" and type(Card.components) == "table" then
+			for _, Component in Card.components do
+				if type(Component) == "table" and Component.type == "experience_invite" then
 					return true
 				end
 			end
@@ -40,7 +43,7 @@ local function hasExperienceInviteComponent(p2): boolean
 	return false
 end
 
-local function _(p3)
+local function getSystemMessageBody(p3) --[[ Line: 98 | Recovered 1 call inlined by the compiler ]]
 	local Cards = p3.cards
 	local Card = if type(Cards) == "table" then Cards[1] else nil
 	
@@ -48,13 +51,10 @@ local function _(p3)
 end
 
 local function classifySystemMessage(p3)
-	-- upvalues: isPartySystemMessage (copy), FFlagEnableExperienceInviteCard (copy), hasExperienceInviteComponent (copy)
-	local Cards = p3.cards
-	local Card = if type(Cards) == "table" then Cards[1] else nil
-	
+	-- upvalues: isPartySystemMessage (copy), FFlagEnableExperienceInviteCard (copy), hasExperienceInviteComponent (copy), getSystemMessageBody (copy)
 	return {
 		kind = "systemMessage",
-		body = if type(Card) == "table" and type(Card.alt_text) == "string" and Card.alt_text ~= "" then Card.alt_text else p3.content or "",
+		body = getSystemMessageBody(p3),
 		variant = if isPartySystemMessage(p3) then "party" elseif FFlagEnableExperienceInviteCard and hasExperienceInviteComponent(p3) then "experienceInvite" else "default"
 	}
 end

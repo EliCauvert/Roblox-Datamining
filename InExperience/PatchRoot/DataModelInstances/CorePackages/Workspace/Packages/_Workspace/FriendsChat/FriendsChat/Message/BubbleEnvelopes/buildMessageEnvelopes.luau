@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local MessageEnvelopeModelModule = require(Parent.ChatUIPrimitives.MessageEnvelopeModel)
 local MessageDraftModelModule = require(Parent.ChatUIPrimitives.MessageDraftModel)
 local PlainTextContentModelModule = require(Parent.ChatUIPrimitives.PlainTextContentModel)
@@ -8,28 +11,24 @@ local ClassifyMessageModule = require(script.Parent.Parent.MessageDisplayStore.c
 local RowCopyModule = require(script.Parent.Parent.MessageDisplayStore.rowCopy)
 local _ = require(script.Parent.Parent.Parent.Utils.useLocalize)
 
-local function _(p1, p2)
-	local v1 = p1[p2]
+local function nameOf(NamesByUserId, SenderUserId) --[[ Line: 46 | Recovered 3 calls inlined by the compiler ]]
+	local NamesByUserIdEntry = NamesByUserId[SenderUserId]
 	
-	return if v1 and v1.name then v1.name else ""
+	return if NamesByUserIdEntry and NamesByUserIdEntry.name then NamesByUserIdEntry.name else ""
 end
 
-local _ = function(p1, p2)
-	local v1 = p1[p2]
-	
-	return {
-		userId = tostring(p2),
-		displayName = if v1 and v1.name then v1.name else ""
-	}
+local function authorOf(p1, p2)
+	-- upvalues: nameOf (copy)
+	return { userId = tostring(p2), displayName = nameOf(p1, p2) }
 end
 
-local function systemEnvelope(Id, SentAtUnixMilliseconds, Body, HIDDENICON)
+local function systemEnvelope(Id, SentAtUnixMilliseconds, Body, HiddenIcon)
 	-- upvalues: MessageEnvelopeModelModule (copy), SystemContentModelModule (copy)
 	return MessageEnvelopeModelModule.incoming({
 		author = nil,
 		id = Id,
 		sentAtUnixMilliseconds = SentAtUnixMilliseconds,
-		contents = { SystemContentModelModule.fromSystem(Body, HIDDENICON) }
+		contents = { SystemContentModelModule.fromSystem(Body, HiddenIcon) }
 	})
 end
 
@@ -55,49 +54,48 @@ local function repliesToOf(p1, p2)
 end
 
 return function(p1, p2)
-	-- upvalues: ClassifyMessageModule (copy), MessageEnvelopeModelModule (copy), MessageDraftModelModule (copy), RowCopyModule (copy), repliesToOf (copy), PlainTextContentModelModule (copy), NameInfoModule (copy), systemEnvelope (copy)
+	-- upvalues: ClassifyMessageModule (copy), MessageEnvelopeModelModule (copy), MessageDraftModelModule (copy), RowCopyModule (copy), repliesToOf (copy), PlainTextContentModelModule (copy), NameInfoModule (copy), systemEnvelope (copy), nameOf (copy)
 	local List = {}
 	local SentAtUnixMilliseconds = p2.sentAtUnixMilliseconds
 	local NamesByUserId = p2.namesByUserId
 	
-	for _, value in ClassifyMessageModule(p1) do
-		if value.kind == "userText" then
-			local SenderUserId = value.senderUserId
-			local NamesByUserIdEntry = NamesByUserId[SenderUserId]
+	for _, Value in ClassifyMessageModule(p1) do
+		if Value.kind == "userText" then
+			local SenderUserId = Value.senderUserId
 			local Author = {
 				userId = tostring(SenderUserId),
-				displayName = if NamesByUserIdEntry and NamesByUserIdEntry.name then NamesByUserIdEntry.name else ""
+				displayName = nameOf(NamesByUserId, SenderUserId)
 			}
 			
-			if p1.status == "Pending" and value.senderUserId == p2.localUserId then
-				table.insert(List, MessageEnvelopeModelModule.sending(p1.id, MessageDraftModelModule.fromPlainText(value.body), Author, SentAtUnixMilliseconds))
+			if p1.status == "Pending" and Value.senderUserId == p2.localUserId then
+				table.insert(List, MessageEnvelopeModelModule.sending(p1.id, MessageDraftModelModule.fromPlainText(Value.body), Author, SentAtUnixMilliseconds))
 			else
-				local config = {
+				local MaskedBodyResult = if Value.moderated then RowCopyModule.maskedBody(Value) else Value.body
+				local Data = {
 					id = p1.id,
 					sentAtUnixMilliseconds = SentAtUnixMilliseconds,
 					author = Author,
-					contents = {
-						PlainTextContentModelModule.fromText(if value.moderated then RowCopyModule.maskedBody(value) else value.body)
-					},
+					contents = { PlainTextContentModelModule.fromText(MaskedBodyResult) },
 					repliesTo = repliesToOf(p1, p2)
 				}
 				local StableKey = p1.stableKey
 				
 				if type(StableKey) == "string" and StableKey ~= p1.id then
-					table.insert(List, MessageEnvelopeModelModule.acknowledged(MessageEnvelopeModelModule.sending(StableKey, MessageDraftModelModule.fromPlainText(value.body), Author, SentAtUnixMilliseconds), config, SentAtUnixMilliseconds))
+					table.insert(List, MessageEnvelopeModelModule.acknowledged(MessageEnvelopeModelModule.sending(StableKey, MessageDraftModelModule.fromPlainText(Value.body), Author, SentAtUnixMilliseconds), Data, SentAtUnixMilliseconds))
 				else
-					table.insert(List, MessageEnvelopeModelModule.incoming(config))
+					table.insert(List, MessageEnvelopeModelModule.incoming(Data))
 				end
 			end
-		elseif value.kind == "hiddenUser" then
-			if not NameInfoModule.isNameLoading(NamesByUserId[value.senderUserId]) then
-				local NamesByUserIdEntry = NamesByUserId[value.senderUserId]
-				table.insert(List, systemEnvelope(p1.id, SentAtUnixMilliseconds, RowCopyModule.hiddenNoticeText(if NamesByUserIdEntry and NamesByUserIdEntry.name then NamesByUserIdEntry.name else "", p2.localize), RowCopyModule.HIDDEN_ICON))
+		else
+			if Value.kind == "hiddenUser" then
+				if not NameInfoModule.isNameLoading(NamesByUserId[Value.senderUserId]) then
+					table.insert(List, systemEnvelope(p1.id, SentAtUnixMilliseconds, RowCopyModule.hiddenNoticeText(nameOf(NamesByUserId, Value.senderUserId), p2.localize), RowCopyModule.HIDDEN_ICON))
+				end
+			elseif Value.kind == "systemMessage" then
+				table.insert(List, systemEnvelope(p1.id, SentAtUnixMilliseconds, Value.body, RowCopyModule.systemIcon(Value.variant)))
+			elseif Value.kind == "moderationNotice" then
+				table.insert(List, systemEnvelope(p1.id .. ":moderation", SentAtUnixMilliseconds, RowCopyModule.moderatedNoticeText(p2.localize), RowCopyModule.MODERATED_ICON))
 			end
-		elseif value.kind == "systemMessage" then
-			table.insert(List, systemEnvelope(p1.id, SentAtUnixMilliseconds, value.body, RowCopyModule.systemIcon(value.variant)))
-		elseif value.kind == "moderationNotice" then
-			table.insert(List, systemEnvelope(p1.id .. ":moderation", SentAtUnixMilliseconds, RowCopyModule.moderatedNoticeText(p2.localize), RowCopyModule.MODERATED_ICON))
 		end
 	end
 	return List

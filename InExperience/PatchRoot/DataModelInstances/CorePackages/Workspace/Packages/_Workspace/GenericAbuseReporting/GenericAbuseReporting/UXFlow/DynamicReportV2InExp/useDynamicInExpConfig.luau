@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -25,8 +28,8 @@ local function getCacheKey(InExperience, List): string
 	table.sort(List1)
 	local List2 = { InExperience }
 	
-	for _, value in ipairs(List1) do
-		table.insert(List2, value .. "=" .. tostring(List[value]))
+	for _, Value in ipairs(List1) do
+		table.insert(List2, Value .. "=" .. tostring(List[Value]))
 	end
 	return table.concat(List2, ":")
 end
@@ -67,8 +70,6 @@ return {
 					sub_event_type = TelemetryEventType.ConfigLoaded,
 					config_load_detail = { load_duration_ms = 0, cache_hit = true, retry_count = 0 }
 				})
-				
-				return
 			else
 				local NewCurrent = UseRefResult.current + 1
 				UseRefResult.current = NewCurrent
@@ -100,8 +101,6 @@ return {
 								load_duration_ms = DateTime.now().UnixTimestampMillis - UnixTimestampMillis1
 							}
 						})
-						
-						return
 					end
 				end):catch(function(Err)
 					-- upvalues: UseRefResult (upval), NewCurrent (copy), UseStateResult2_1 (upval), SendAnalyticsEventFunction (upval), InExperience (upval), ExperienceTargetId (copy), GetNewRunIdFunction (upval), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval)
@@ -120,8 +119,6 @@ return {
 								error_message = "Failed to fetch config: " .. string.sub(DashModule.pretty(Err, { depth = 2 }), 1, 256)
 							}
 						})
-						
-						return
 					end
 				end)
 			end

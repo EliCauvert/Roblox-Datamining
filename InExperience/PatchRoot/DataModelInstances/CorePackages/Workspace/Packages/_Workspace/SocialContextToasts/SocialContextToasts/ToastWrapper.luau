@@ -1,4 +1,7 @@
-﻿local SocialContextToasts = script:FindFirstAncestor("SocialContextToasts")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local SocialContextToasts = script:FindFirstAncestor("SocialContextToasts")
 local Parent = SocialContextToasts.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -13,7 +16,7 @@ local SocialContextToastEventsModule = require(SocialContextToasts.SocialContext
 local _Vector2 = Vector2.new(48, 48)
 local _Vector2_1 = Vector2.new(36, 36)
 
-local function _(Users, p1, ShowEmphasisBorder)
+local function makeCoPlayFooter(Users, p1, ShowEmphasisBorder)
 	-- upvalues: ReactModule (copy), CoPlayFooter (copy), Colors (copy)
 	return function(p2)
 		-- upvalues: Users (copy), ReactModule (upval), CoPlayFooter (upval), ShowEmphasisBorder (copy), p1 (copy), Colors (upval)
@@ -39,11 +42,11 @@ local function _(Users, p1, ShowEmphasisBorder)
 	end
 end
 
-local config = { areUsersActive = true }
+local Flags = { areUsersActive = true }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), SocialContextToastEventsModule (copy), SocialContextToastAnalyticsActionTypesModule (copy), UseStyleFunction (copy), GetLocalizedStringsFunction (copy), Toast (copy), CoPlayFooter (copy), Colors (copy), _Vector2 (copy), _Vector2_1 (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Flags (copy), ReactModule (copy), SocialContextToastEventsModule (copy), SocialContextToastAnalyticsActionTypesModule (copy), UseStyleFunction (copy), GetLocalizedStringsFunction (copy), Toast (copy), CoPlayFooter (copy), Colors (copy), _Vector2 (copy), _Vector2_1 (copy)
+	local JoinResult = CryoModule.Dictionary.join(Flags, p1)
 	local AnalyticsProps = JoinResult.analyticsProps
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: JoinResult (copy), SocialContextToastEventsModule (upval), AnalyticsProps (copy), SocialContextToastAnalyticsActionTypesModule (upval)
@@ -63,7 +66,7 @@ return function(p1)
 	local LocalizedStrings = GetLocalizedStringsFunction(JoinResult.toastStrings)
 	local UserIdList = JoinResult.userIdList
 	local CreateElementFunction = ReactModule.createElement
-	local config1 = { duration = 6 }
+	local Config = { duration = 6 }
 	local ToastContent = {}
 	local IconImage = nil
 	
@@ -101,7 +104,7 @@ return function(p1)
 	ToastContent.buttonText = LocalizedStrings.button
 	ToastContent.buttonType = JoinResult.buttonType
 	ToastContent.onTouchSwipeUp = UseResult
-	config1.toastContent = ToastContent
+	Config.toastContent = ToastContent
 	
-	return CreateElementFunction(Toast, config1)
+	return CreateElementFunction(Toast, Config)
 end

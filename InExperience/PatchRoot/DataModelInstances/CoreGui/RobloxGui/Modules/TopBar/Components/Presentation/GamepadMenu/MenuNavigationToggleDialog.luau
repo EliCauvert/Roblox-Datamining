@@ -1,18 +1,24 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local LocalizationService = game:GetService("LocalizationService")
 local UserInputService = game:GetService("UserInputService")
 local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+local ReactUtilsModule = require(CorePackages.Packages.ReactUtils)
 local ReactModule = require(CorePackages.Packages.React)
 local _ = require(CorePackages.Packages.UIBlox)
+local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local NormalizeFontFaceFunction = require(CorePackages.Packages.Foundation).Utility.normalizeFontFace
-local FFlagEnableConsoleExpControls = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableConsoleExpControls
-local UseEventConnectionFunction = require(CorePackages.Packages.ReactUtils).useEventConnection
+local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpControls
+local UseEventConnectionFunction = ReactUtilsModule.useEventConnection
 local GetTextSizeFunction = require(CorePackages.Workspace.Packages.Style).GetTextSize
 local UseDesignTokensFunction = require(CorePackages.Workspace.Packages.Style).useDesignTokens
 local Parent = script.Parent.Parent.Parent.Parent
+local Chrome = Parent.Parent.Chrome
 local EnabledResult = require(CorePackages.Workspace.Packages.Chrome).Enabled()
 local GamepadConnectorModule = if FFlagEnableConsoleExpControls and not EnabledResult then nil else require(Parent.Components.GamepadConnector)
-local UseObservableValueModule = require(Parent.Parent.Chrome.ChromeShared.Hooks.useObservableValue)
+local UseObservableValueModule = require(Chrome.ChromeShared.Hooks.useObservableValue)
 local Localization = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization
 
 return function(p1)
@@ -44,7 +50,7 @@ return function(p1)
 	end, { UseStateResult })
 	local UseMemoResult1, UseMemoResult2_1 = ReactModule.useMemo(function()
 		-- upvalues: GetTextSizeFunction (upval), UseMemoResult (ref), CaptionMedium (copy), UseMemoResult2 (ref)
-		return GetTextSizeFunction(UseMemoResult, CaptionMedium.FontSize, CaptionMedium.Font, Vector2.new(1e999, 1e999)), (GetTextSizeFunction(UseMemoResult2, CaptionMedium.FontSize, CaptionMedium.Font, Vector2.new(1e999, 1e999)))
+		return GetTextSizeFunction(UseMemoResult, CaptionMedium.FontSize, CaptionMedium.Font, Vector2.new(math.huge, math.huge)), (GetTextSizeFunction(UseMemoResult2, CaptionMedium.FontSize, CaptionMedium.Font, Vector2.new(math.huge, math.huge)))
 	end, {
 		CaptionMedium.FontSize,
 		CaptionMedium.Font,

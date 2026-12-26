@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local RoactModule = require(Parent.Roact)
 local OtterModule = require(Parent.Otter)
@@ -40,20 +43,28 @@ end
 function ChatBubbleDistant.init(p1)
 	-- upvalues: RoactModule (copy), OtterModule (copy), getFullHeight (copy)
 	p1.state = {}
-	p1.width, p1.updateWidth = RoactModule.createBinding(0)
+	local Binding, Binding2 = RoactModule.createBinding(0)
+	p1.width = Binding
+	p1.updateWidth = Binding2
 	p1.widthMotor = OtterModule.createSingleMotor(0)
 	p1.widthMotor:onStep(function(Value: number)
 		-- upvalues: p1 (copy)
 		p1.updateWidth((math.round(Value)))
 	end)
-	p1.height, p1.updateHeight = RoactModule.createBinding((getFullHeight(p1.props)))
+	local Binding1, Binding2_1 = RoactModule.createBinding((getFullHeight(p1.props)))
+	p1.height = Binding1
+	p1.updateHeight = Binding2_1
 	p1.frameSize = RoactModule.joinBindings({ p1.width, p1.height }):map(function(Entry): UDim2
 		return UDim2.fromOffset(Entry[1], Entry[2])
 	end)
-	p1.transparency, p1.updateTransparency = RoactModule.createBinding(1)
+	local Binding3, Binding2_2 = RoactModule.createBinding(1)
+	p1.transparency = Binding3
+	p1.updateTransparency = Binding2_2
 	p1.transparencyMotor = OtterModule.createSingleMotor(1)
 	p1.transparencyMotor:onStep(p1.updateTransparency)
-	p1.backgroundTransparency, p1.updateBackgroundTransparency = RoactModule.createBinding(1)
+	local Binding4, Binding2_3 = RoactModule.createBinding(1)
+	p1.backgroundTransparency = Binding4
+	p1.updateBackgroundTransparency = Binding2_3
 	p1.backgroundTransparencyMotor = OtterModule.createSingleMotor(1)
 	p1.backgroundTransparencyMotor:onStep(p1.updateBackgroundTransparency)
 	
@@ -85,8 +96,8 @@ function ChatBubbleDistant.render(p1)
 	-- upvalues: ConfigModule (copy), RoactModule (copy), Dictionary (copy)
 	local ChatSettings = p1.props.chatSettings
 	local UICorner = nil
-	local ImageLabel = nil
 	local UIPadding = nil
+	local ImageLabel = nil
 	local UIGradient = nil
 	
 	if p1.props.isTextChatServiceOn then
@@ -198,11 +209,8 @@ function ChatBubbleDistant.didUpdate(p1, p2, p3)
 		if p1.state.fullWidth ~= p3.fullWidth then
 			p1.widthMotor:setGoal(GetSpringFromSettingsModule(p1.props.chatSettings, "size")(p1.state.fullWidth))
 		end
-		return
 	elseif p1.props.fadingOut then
 		p1:fadeOut()
-		
-		return
 	else
 		p1:fadeIn()
 	end

@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.2ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
@@ -130,15 +133,20 @@ return function(p1)
 	end, { ConversationViewModelStoreModule })
 	local UseResult1 = ReactModule.useCallback(function(p2, p3)
 		-- upvalues: ConversationViewModelStoreModule (copy), PendingSubtitleText (copy)
+		local Title = ConversationViewModelStoreModule.getTitle(p2.id)
 		local IsSubtitlePending = ConversationViewModelStoreModule.getIsSubtitlePending(p2.id)
 		
-		return if ConversationViewModelStoreModule.getTitle(p2.id)(p3) == nil then "" elseif IsSubtitlePending(p3) then PendingSubtitleText else ConversationViewModelStoreModule.getSubtitle(p2.id)(p3) or ""
+		return if Title(p3) == nil then "" elseif IsSubtitlePending(p3) then PendingSubtitleText else ConversationViewModelStoreModule.getSubtitle(p2.id)(p3) or ""
 	end, { ConversationViewModelStoreModule, PendingSubtitleText })
 	local UseResult2 = ReactModule.useCallback(function(p2, p3): boolean
 		-- upvalues: ConversationViewModelStoreModule (copy)
 		return ConversationViewModelStoreModule.getTitle(p2.id)(p3) ~= nil and (ConversationViewModelStoreModule.getHasUnreadMessages(p2.id)(p3) == true and not ConversationViewModelStoreModule.getIsSubtitlePending(p2.id)(p3))
 	end, { ConversationViewModelStoreModule })
-	local UseResult3 = ReactModule.useCallback(function(p2)
+	local UseResult3 = ReactModule.useCallback(function(p2, p3)
+		-- upvalues: ConversationViewModelStoreModule (copy)
+		return ConversationViewModelStoreModule.getUnixTime(p2.id)(p3)
+	end, { ConversationViewModelStoreModule })
+	local UseResult4 = ReactModule.useCallback(function(p2)
 		return p2.id
 	end, {})
 	local UseSignalBindingResult = SignalsReactModule.useSignalBinding(function(p2)
@@ -153,15 +161,12 @@ return function(p1)
 		-- upvalues: UseResult2 (copy), p1 (copy)
 		return UseResult2(p1.itemSignal(p2), p2)
 	end)
-	local UseRelativeTimestampSignalBindingModuleResult = UseRelativeTimestampSignalBindingModule(p1.itemSignal, (ReactModule.useCallback(function(p2, p3)
-		-- upvalues: ConversationViewModelStoreModule (copy)
-		return ConversationViewModelStoreModule.getUnixTime(p2.id)(p3)
-	end, { ConversationViewModelStoreModule })))
+	local UseRelativeTimestampSignalBindingModuleResult = UseRelativeTimestampSignalBindingModule(p1.itemSignal, UseResult3)
 	local NoUseSignalStateResult7 = not UseSignalStateResult7
 	local UseSubscriptionBadgeVisibilityResult = useSubscriptionBadgeVisibility(p1.itemSignal, ConversationStoreModule)
 	local UseSignalBindingResult3 = SignalsReactModule.useSignalBinding(function(p2)
-		-- upvalues: UseResult3 (copy), p1 (copy)
-		return UseResult3(p1.itemSignal(p2))
+		-- upvalues: UseResult4 (copy), p1 (copy)
+		return UseResult4(p1.itemSignal(p2))
 	end)
 	local UseChatPagePaddingModuleResult = UseChatPagePaddingModule()
 	local UseChatPlacementContextResult = ChatPlacementContextModule.useChatPlacementContext()
@@ -243,8 +248,6 @@ return function(p1)
 			if Conversation ~= nil then
 				UseRefResult1.current = ItemSignalResult.id
 				FireImpressionEventFunction(NormalizeConversationForTelemetryModule(Conversation))
-				
-				return
 			end
 		end)
 	end, { ConversationStoreModule, p1.itemSignal })

@@ -1,7 +1,11 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
+local FoundationModule = require(Parent.Foundation)
 local SocialUpsellModule = require(Parent.SocialUpsell)
-local ButtonVariant = require(Parent.Foundation).Enums.ButtonVariant
+local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local StartFacialAgeEstimationFunction = SocialUpsellModule.Thunks.startFacialAgeEstimation
 local SocialUpsellType = SocialUpsellModule.Enums.SocialUpsellType
 local UpsellEntrySurfaceType = SocialUpsellModule.Analytics.Enum.UpsellEntrySurfaceType

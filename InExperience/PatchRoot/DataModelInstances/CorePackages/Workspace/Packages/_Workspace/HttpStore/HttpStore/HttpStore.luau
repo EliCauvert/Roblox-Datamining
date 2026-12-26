@@ -1,10 +1,14 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Parent = script.Parent.Parent
+local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.InternalHttpStore)
 local CreateHttpStoreModule = require(script.Parent.createHttpStore)
 local v1 = nil
 local Signal = nil
 local Signal2 = nil
-Signal, Signal2 = require(Parent.Signals).createSignal(nil)
+Signal, Signal2 = SignalsModule.createSignal(nil)
 
 return {
 	_create = function(p1)

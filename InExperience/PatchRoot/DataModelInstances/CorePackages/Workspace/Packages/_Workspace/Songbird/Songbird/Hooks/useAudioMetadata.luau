@@ -1,8 +1,12 @@
-﻿local Songbird = script:FindFirstAncestor("Songbird")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Songbird = script:FindFirstAncestor("Songbird")
+local ReactUtilsModule = require(Songbird.Parent.ReactUtils)
 local ReactModule = require(Songbird.Parent.React)
 local _ = require(Songbird.types)
 local GetAudioMetadataAsyncModule = require(Songbird.Requests.getAudioMetadataAsync)
-local UseAsyncFunction = require(Songbird.Parent.ReactUtils).useAsync
+local UseAsyncFunction = ReactUtilsModule.useAsync
 local UseStateFunction = ReactModule.useState
 local UseEffectFunction = ReactModule.useEffect
 local UseCallbackFunction = ReactModule.useCallback
@@ -12,7 +16,11 @@ return function(p1)
 	local UseStateResult, UseStateResult2 = UseStateFunction({})
 	local UseAsyncResult = UseAsyncFunction(function()
 		-- upvalues: p1 (copy), GetAudioMetadataAsyncModule (upval)
-		return if #p1 > 0 then GetAudioMetadataAsyncModule(p1) else {}
+		if #p1 > 0 then
+			return GetAudioMetadataAsyncModule(p1)
+		else
+			return {}
+		end
 	end, { table.unpack(p1) })
 	local UseCallbackResult = UseCallbackFunction(function()
 		-- upvalues: UseStateResult (copy)
@@ -29,8 +37,8 @@ return function(p1)
 				-- upvalues: UseAsyncResult (upval)
 				local Copy = table.clone(Tbl)
 				
-				for _, value in UseAsyncResult.value do
-					Copy[value.AssetId] = value
+				for _, Value in UseAsyncResult.value do
+					Copy[Value.AssetId] = Value
 				end
 				return Copy
 			end)

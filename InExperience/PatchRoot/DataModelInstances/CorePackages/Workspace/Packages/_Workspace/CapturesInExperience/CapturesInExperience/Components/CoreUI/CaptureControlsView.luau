@@ -1,10 +1,14 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.8ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local CaptureService = game:GetService("CaptureService")
 local ReactModule = require(Parent1.React)
 local RoactUtilsModule = require(Parent1.RoactUtils)
 local FoundationModule = require(Parent1.Foundation)
 local IXPServiceWrapper = require(Parent1.IXPServiceWrapper).IXPServiceWrapper
+local LocalizationModule = require(Parent1.Localization)
 local SocialStopwatchModule = require(Parent1.SocialStopwatch)
 local Icon = FoundationModule.Icon
 local IconName = FoundationModule.Enums.IconName
@@ -31,7 +35,7 @@ local UseCallbackFunction = ReactModule.useCallback
 local UseCaptureControlsControllerModule = require(Parent.Hooks.useCaptureControlsController)
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseEffectFunction = ReactModule.useEffect
-local UseLocalizationFunction = require(Parent1.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UsePlayShutterSoundModule = require(Parent.Hooks.usePlayShutterSound)
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local UseLatestCaptureModule = require(Parent.Hooks.useLatestCapture)
@@ -50,7 +54,7 @@ local FFlagCapturesEntrypointDraggedEventModule = require(Parent.Flags.FFlagCapt
 local Size: string = if FFlagCapturesControlsGalleryButtonModule then "size-1000-1000" else "size-1200-1200"
 local FrameCameraCenter = if FFlagCapturesControlsUseBuilderIconsModule then IconName.FrameCameraCenter else "icons/controls/screenCapture"
 local Large = if FFlagCapturesControlsUseBuilderIconsModule then IconSize.Large else nil
-local config = {
+local Map = {
 	[SnapDirectionModule.Bottom] = PopoverSide.Top,
 	[SnapDirectionModule.Left] = PopoverSide.Right,
 	[SnapDirectionModule.Right] = PopoverSide.Left,
@@ -63,7 +67,7 @@ return (CapturesPolicyModule.connect(function(p1)
 		hasVideoCaptureCapability = p1.hasVideoCaptureCapability() and CaptureService:CanCaptureVideo() or DebugOverrideCaptureControlsVideoGuacPolicy
 	}
 end)(function(p1)
-	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), FFlagCapturesControlsGalleryButtonModule (copy), UseTokensFunction (copy), ReactModule (copy), CapturesContextModule (copy), UseSystemMenuDetectionModule (copy), UseLatestCaptureModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), UseTopbarInsetModule (copy), UseEffectFunction (copy), IXPServiceWrapper (copy), FStringSocialCaptureIXPLayer (copy), UsePlayShutterSoundModule (copy), FFlagCapturesDragAreaExpandHorizontalModule (copy), FFlagCapturesDragAreaExpandVerticalModule (copy), UseScreenSizeFunction (copy), FFlagCapturesEntrypointDraggedEventModule (copy), EventNamesModule (copy), UseCaptureControlsControllerModule (copy), UseCallbackFunction (copy), SocialStopwatchModule (copy), TakeCaptureModule (copy), GetLatestCaptureStoreModule (copy), FindCaptureIndexModule (copy), CarouselOpenedModule (copy), GalleryButtonContentModule (copy), View (copy), FFlagKeepSideSheetOpenBesideMenu (copy), FoundationModule (copy), VideoCaptureControlModule (copy), config (copy), Size (copy), Tooltip (copy), PopoverAlign (copy), Icon (copy), FrameCameraCenter (copy), Large (copy), VoiceChatIndicatorModule (copy), FFlagCapturesControlsUseBuilderIconsModule (copy), IconName (copy), Image (copy)
+	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), FFlagCapturesControlsGalleryButtonModule (copy), UseTokensFunction (copy), ReactModule (copy), CapturesContextModule (copy), UseSystemMenuDetectionModule (copy), UseLatestCaptureModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), UseTopbarInsetModule (copy), UseEffectFunction (copy), IXPServiceWrapper (copy), FStringSocialCaptureIXPLayer (copy), UsePlayShutterSoundModule (copy), FFlagCapturesDragAreaExpandHorizontalModule (copy), FFlagCapturesDragAreaExpandVerticalModule (copy), UseScreenSizeFunction (copy), FFlagCapturesEntrypointDraggedEventModule (copy), EventNamesModule (copy), UseCaptureControlsControllerModule (copy), UseCallbackFunction (copy), SocialStopwatchModule (copy), TakeCaptureModule (copy), GetLatestCaptureStoreModule (copy), FindCaptureIndexModule (copy), CarouselOpenedModule (copy), GalleryButtonContentModule (copy), View (copy), FFlagKeepSideSheetOpenBesideMenu (copy), FoundationModule (copy), VideoCaptureControlModule (copy), Map (copy), Size (copy), Tooltip (copy), PopoverAlign (copy), Icon (copy), FrameCameraCenter (copy), Large (copy), VoiceChatIndicatorModule (copy), FFlagCapturesControlsUseBuilderIconsModule (copy), IconName (copy), Image (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -94,11 +98,12 @@ end)(function(p1)
 		end
 	end, { UseSelectorResult1 })
 	local UsePlayShutterSoundModuleResult = UsePlayShutterSoundModule()
-	local UseScreenSizeResult = if FFlagCapturesDragAreaExpandVerticalModule then UseScreenSizeFunction() else nil
-	local UseCaptureControlsControllerModuleResult = UseCaptureControlsControllerModule(UseSelectorResult1, ReactModule.useMemo(function(): Vector2
+	local UseMemoResult = ReactModule.useMemo(function(): Vector2
 		-- upvalues: UseTopbarInsetModuleResult (copy), UseTokensResult (copy), FFlagCapturesDragAreaExpandHorizontalModule (upval)
 		return Vector2.new(UseTopbarInsetModuleResult.Min.X - UseTokensResult.Padding.Small + (if FFlagCapturesDragAreaExpandHorizontalModule then UseTokensResult.Padding.Large else 0), UseTopbarInsetModuleResult.Height - UseTokensResult.Padding.XSmall - UseTokensResult.Padding.XXSmall)
-	end, { UseTopbarInsetModuleResult, UseTokensResult }), if FFlagCapturesDragAreaExpandVerticalModule then ReactModule.useMemo(function()
+	end, { UseTopbarInsetModuleResult, UseTokensResult })
+	local UseScreenSizeResult = if FFlagCapturesDragAreaExpandVerticalModule then UseScreenSizeFunction() else nil
+	local UseCaptureControlsControllerModuleResult = UseCaptureControlsControllerModule(UseSelectorResult1, UseMemoResult, if FFlagCapturesDragAreaExpandVerticalModule then ReactModule.useMemo(function()
 		-- upvalues: UseScreenSizeResult (copy), UseTopbarInsetModuleResult (copy), UseTokensResult (copy), FFlagCapturesDragAreaExpandHorizontalModule (upval)
 		return if UseScreenSizeResult == nil or UseScreenSizeResult.X <= UseTopbarInsetModuleResult.Max.X then nil else UseTopbarInsetModuleResult.Max.X + UseTokensResult.Padding.Small - UseTokensResult.Padding.Large - (if FFlagCapturesDragAreaExpandHorizontalModule then 0 else UseTokensResult.Padding.Large)
 	end, {
@@ -190,7 +195,7 @@ end)(function(p1)
 					ref = DragDetectorRef,
 					ResponseStyle = Enum.UIDragDetectorResponseStyle.CustomOffset
 				}),
-				VideoCaptureControl = if p1.hasVideoCaptureCapability then ReactModule.createElement(VideoCaptureControlModule, { layoutOrder = 1, popoverSide = config[SnapDirection] }) else nil,
+				VideoCaptureControl = if p1.hasVideoCaptureCapability then ReactModule.createElement(VideoCaptureControlModule, { layoutOrder = 1, popoverSide = Map[SnapDirection] }) else nil,
 				ScreenshotCTA = if UseSelectorResult2 then nil else ReactModule.createElement(View, {
 					LayoutOrder = 2,
 					tag = {
@@ -202,7 +207,7 @@ end)(function(p1)
 				}, {
 					ScreenshotIconWithTooltip = ReactModule.createElement(Tooltip, {
 						align = PopoverAlign.Center,
-						side = config[SnapDirection],
+						side = Map[SnapDirection],
 						title = UseLocalizationResult.captureScreenshot
 					}, ReactModule.createElement(View, { tag = Size }, {
 						ReactModule.createElement(Icon, {
@@ -223,13 +228,13 @@ end)(function(p1)
 					GalleryButtonContent = Element,
 					GalleryTooltip = if UseSystemMenuDetectionModuleResult then nil else ReactModule.createElement(Tooltip, {
 						align = PopoverAlign.Center,
-						side = config[SnapDirection],
+						side = Map[SnapDirection],
 						title = UseLocalizationResult.gallery
 					}, ReactModule.createElement(View, { tag = "size-1000-1000" }))
 				}) else nil,
 				VoiceChatIndicator = if UseSelectorResult2 then ReactModule.createElement(VoiceChatIndicatorModule, {
 					layoutOrder = if FFlagCapturesControlsGalleryButtonModule then 4 else 3,
-					popoverSide = config[SnapDirection]
+					popoverSide = Map[SnapDirection]
 				}) else nil,
 				DragAffordance = ReactModule.createElement(View, {
 					tag = "anchor-center-center auto-xy padding-xxsmall position-center-center",

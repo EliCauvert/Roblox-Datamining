@@ -1,13 +1,16 @@
-﻿local VRUtil = require(script:FindFirstAncestor("VrSpatialUi").Parent.VrCommon).VRUtil
-local SpatialUIHeadLookDotNoMovementThresholdRatio = game:DefineFastInt("SpatialUIHeadLookDotNoMovementThreshold", 990) / 1000
-local StableCameraCache = {}
-StableCameraCache.__index = StableCameraCache
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
 
-function StableCameraCache:getCurrentStableCameraCFrame()
+local VRUtil = require(script:FindFirstAncestor("VrSpatialUi").Parent.VrCommon).VRUtil
+local SpatialUIHeadLookDotNoMovementThresholdRatio = game:DefineFastInt("SpatialUIHeadLookDotNoMovementThreshold", 990) / 1000
+local Module = {}
+Module.__index = Module
+
+function Module:getCurrentStableCameraCFrame()
 	return self.lastCameraCFrame
 end
 
-function StableCameraCache:updateAndCheckCameraMoved(): boolean
+function Module:updateAndCheckCameraMoved(): boolean
 	-- upvalues: VRUtil (copy), SpatialUIHeadLookDotNoMovementThresholdRatio (copy)
 	local UserCFrameWorldSpace = VRUtil.GetUserCFrameWorldSpace(Enum.UserCFrame.Head)
 	
@@ -29,12 +32,12 @@ function StableCameraCache:updateAndCheckCameraMoved(): boolean
 	end
 end
 
-function StableCameraCache.new()
-	-- upvalues: StableCameraCache (copy)
-	local config = { lastUserHeadCFrame = nil, lastCameraCFrame = nil }
-	setmetatable(config, StableCameraCache)
+function Module.new()
+	-- upvalues: Module (copy)
+	local Config = { lastUserHeadCFrame = nil, lastCameraCFrame = nil }
+	setmetatable(Config, Module)
 	
-	return config
+	return Config
 end
 
-return StableCameraCache
+return Module

@@ -1,7 +1,12 @@
-﻿local Parent = script:FindFirstAncestor("SocialUpsell").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script:FindFirstAncestor("SocialUpsell").Parent
+local AppCommonLibModule = require(Parent.AppCommonLib)
+local RealtimeDeliveryModule = require(Parent.RealtimeDelivery)
 local FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace = require(Parent.SharedFlags).FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace
-local NewResult = require(Parent.RealtimeDelivery).RobloxEventReceiver.new((game:GetService("NotificationService")))
-local Signal = require(Parent.AppCommonLib).Signal
+local NewResult = RealtimeDeliveryModule.RobloxEventReceiver.new((game:GetService("NotificationService")))
+local Signal = AppCommonLibModule.Signal
 local NewResult1 = nil
 
 return function()

@@ -1,79 +1,82 @@
-﻿local JoinFunction = require(script:FindFirstAncestor("Foundation").Parent.Dash).join
-local t = {}
-local StudioUriModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local JoinFunction = require(script:FindFirstAncestor("Foundation").Parent.Dash).join
+local T = {}
+local Module = {
 	equals = function(p1, p2): boolean
 		return if rawequal(p1, p2) then true else p1.DataModel == p2.DataModel and (p1.PluginType == p2.PluginType and (p1.PluginId == p2.PluginId and p1.Category == p2.Category)) and p1.ItemId == p2.ItemId
 	end
 }
-StudioUriModule.RESTRICTED_Mt = table.freeze({
+Module.RESTRICTED_Mt = table.freeze({
 	__eq = function(p1, p2)
-		-- upvalues: StudioUriModule (copy)
-		return StudioUriModule.equals(p1, p2)
+		-- upvalues: Module (copy)
+		return Module.equals(p1, p2)
 	end
 })
 
-function StudioUriModule.wrap(Tbl)
-	-- upvalues: StudioUriModule (copy)
-	if table.isfrozen(Tbl) and getmetatable(Tbl) == StudioUriModule.RESTRICTED_Mt then
+function Module.wrap(Tbl)
+	-- upvalues: Module (copy)
+	if table.isfrozen(Tbl) and getmetatable(Tbl) == Module.RESTRICTED_Mt then
 		return Tbl
 	end
 	if table.isfrozen(Tbl) then
 		Tbl = table.clone(Tbl)
 	end
-	return table.freeze((setmetatable(Tbl, StudioUriModule.RESTRICTED_Mt)))
+	return table.freeze((setmetatable(Tbl, Module.RESTRICTED_Mt)))
 end
 
-function StudioUriModule.join(p1, p2)
-	-- upvalues: StudioUriModule (copy), JoinFunction (copy)
-	return StudioUriModule.wrap(JoinFunction(p1, p2))
+function Module.join(p1, p2)
+	-- upvalues: Module (copy), JoinFunction (copy)
+	return Module.wrap(JoinFunction(p1, p2))
 end
 
-function StudioUriModule.toString(p1): string
-	-- upvalues: t (copy)
+function Module.toString(p1): string
+	-- upvalues: T (copy)
 	local Buffer = table.create(5)
-	local P6 = p1 or t
+	local p2 = p1 or T
 	
-	if not P6 then
+	if not p2 then
 		return ""
 	end
-	if P6.DataModel then
-		table.insert(Buffer, `DataModel:{P6.DataModel}`)
+	if p2.DataModel then
+		table.insert(Buffer, `DataModel:{p2.DataModel}`)
 	end
-	if P6.PluginType then
-		table.insert(Buffer, `PluginType:{P6.PluginType}`)
+	if p2.PluginType then
+		table.insert(Buffer, `PluginType:{p2.PluginType}`)
 	end
-	if P6.PluginId then
-		table.insert(Buffer, `PluginId:{P6.PluginId}`)
+	if p2.PluginId then
+		table.insert(Buffer, `PluginId:{p2.PluginId}`)
 	end
-	if P6.Category then
-		table.insert(Buffer, `Category:{P6.Category}`)
+	if p2.Category then
+		table.insert(Buffer, `Category:{p2.Category}`)
 	end
-	if P6.ItemId then
-		table.insert(Buffer, `ItemId:{P6.ItemId}`)
+	if p2.ItemId then
+		table.insert(Buffer, `ItemId:{p2.ItemId}`)
 	end
 	return table.concat(Buffer, ", ")
 end
 
-function StudioUriModule.child(p1, p2)
-	-- upvalues: StudioUriModule (copy)
-	return StudioUriModule.join(p1, { ItemId = if p1.ItemId then `{p1.ItemId}/{p2}` else p2 })
+function Module.child(p1, p2)
+	-- upvalues: Module (copy)
+	return Module.join(p1, { ItemId = if p1.ItemId then `{p1.ItemId}/{p2}` else p2 })
 end
 
-function StudioUriModule.isNull(p1): boolean
+function Module.isNull(p1): boolean
 	return p1.DataModel == "Null"
 end
 
-function StudioUriModule.isValid(p1): boolean
+function Module.isValid(p1): boolean
 	return type(p1) == "table"
 end
 
-function StudioUriModule.isStudioUri(p1): boolean
+function Module.isStudioUri(p1): boolean
 	return type(p1) == "table" and (p1.DataModel ~= nil or (p1.PluginType ~= nil or (p1.PluginId ~= nil or p1.Category ~= nil)) or p1.ItemId ~= nil)
 end
 
-function StudioUriModule.fromAction(PluginId, ItemId)
-	-- upvalues: StudioUriModule (copy)
-	return StudioUriModule.wrap({
+function Module.fromAction(PluginId, ItemId)
+	-- upvalues: Module (copy)
+	return Module.wrap({
 		DataModel = "Standalone",
 		Category = "Actions",
 		PluginId = PluginId,
@@ -81,9 +84,9 @@ function StudioUriModule.fromAction(PluginId, ItemId)
 	})
 end
 
-function StudioUriModule.fromSetting(PluginId, ItemId)
-	-- upvalues: StudioUriModule (copy)
-	return StudioUriModule.wrap({
+function Module.fromSetting(PluginId, ItemId)
+	-- upvalues: Module (copy)
+	return Module.wrap({
 		DataModel = "Standalone",
 		Category = "Settings",
 		PluginId = PluginId,
@@ -91,9 +94,9 @@ function StudioUriModule.fromSetting(PluginId, ItemId)
 	})
 end
 
-function StudioUriModule.fromWidget(PluginId, ItemId)
-	-- upvalues: StudioUriModule (copy)
-	return StudioUriModule.wrap({
+function Module.fromWidget(PluginId, ItemId)
+	-- upvalues: Module (copy)
+	return Module.wrap({
 		DataModel = "Standalone",
 		Category = "Widgets",
 		PluginId = PluginId,
@@ -101,9 +104,9 @@ function StudioUriModule.fromWidget(PluginId, ItemId)
 	})
 end
 
-function StudioUriModule.fromPanel(PluginId, ItemId)
-	-- upvalues: StudioUriModule (copy)
-	return StudioUriModule.wrap({
+function Module.fromPanel(PluginId, ItemId)
+	-- upvalues: Module (copy)
+	return Module.wrap({
 		DataModel = "Standalone",
 		Category = "Panels",
 		PluginId = PluginId,
@@ -111,4 +114,4 @@ function StudioUriModule.fromPanel(PluginId, ItemId)
 	})
 end
 
-return StudioUriModule
+return Module

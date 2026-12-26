@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
@@ -14,13 +17,13 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local UseDefaultFocusBehaviorFunction = ReactFocusNavigationModule.useDefaultFocusBehavior
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseDefaultFocusBehaviorFunction (copy), ButtonVariant (copy), Dialog (copy), DialogSize (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), UseDefaultFocusBehaviorFunction (copy), ButtonVariant (copy), Dialog (copy), DialogSize (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		cancel = LocalizationStringsModule.CHAT_STOP_CONFIRMATION_CANCEL,
 		description = LocalizationStringsModule.CHAT_STOP_CONFIRMATION_DESCRIPTION,
@@ -32,7 +35,7 @@ return function(p1)
 		isAutoFocusRoot = true,
 		shouldRestoreFocus = false,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-		eventMap = EventMap,
+		eventMap = Map,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnCancelFunction (copy)
 			return {
@@ -46,6 +49,31 @@ return function(p1)
 			}
 		end, { OnCancelFunction })
 	})))
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: UseLocalizationResult (copy), ButtonVariant (upval), p1 (copy), OnCancelFunction (copy), UseDefaultFocusBehaviorResult (copy)
+		return {
+			LayoutOrder = 3,
+			actions = {
+				{
+					text = UseLocalizationResult.stop,
+					variant = ButtonVariant.Alert,
+					onActivated = p1.onConfirm
+				},
+				{
+					text = UseLocalizationResult.cancel,
+					variant = ButtonVariant.Standard,
+					onActivated = OnCancelFunction,
+					ref = UseDefaultFocusBehaviorResult
+				}
+			}
+		}
+	end, {
+		UseLocalizationResult.cancel,
+		UseLocalizationResult.stop,
+		OnCancelFunction,
+		p1.onConfirm,
+		UseDefaultFocusBehaviorResult
+	})
 	
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
@@ -58,30 +86,6 @@ return function(p1)
 		Content = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
 			Description = ReactModule.createElement(Dialog.Text, { Text = UseLocalizationResult.description })
 		}),
-		Actions = ReactModule.createElement(Dialog.Actions, (ReactModule.useMemo(function()
-			-- upvalues: UseLocalizationResult (copy), ButtonVariant (upval), p1 (copy), OnCancelFunction (copy), UseDefaultFocusBehaviorResult (copy)
-			return {
-				LayoutOrder = 3,
-				actions = {
-					{
-						text = UseLocalizationResult.stop,
-						variant = ButtonVariant.Alert,
-						onActivated = p1.onConfirm
-					},
-					{
-						text = UseLocalizationResult.cancel,
-						variant = ButtonVariant.Standard,
-						onActivated = OnCancelFunction,
-						ref = UseDefaultFocusBehaviorResult
-					}
-				}
-			}
-		end, {
-			UseLocalizationResult.cancel,
-			UseLocalizationResult.stop,
-			OnCancelFunction,
-			p1.onConfirm,
-			UseDefaultFocusBehaviorResult
-		})))
+		Actions = ReactModule.createElement(Dialog.Actions, UseMemoResult)
 	})
 end

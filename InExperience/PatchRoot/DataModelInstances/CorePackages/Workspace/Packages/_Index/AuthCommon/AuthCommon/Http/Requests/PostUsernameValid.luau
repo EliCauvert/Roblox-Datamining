@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local HttpService = game:GetService("HttpService")
 local UrlBuilder = require(AuthCommon.Parent.UrlBuilder).UrlBuilder
 local UsernameValidationContextModule = require(AuthCommon.Enums.UsernameValidationContext)

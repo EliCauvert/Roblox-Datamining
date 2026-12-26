@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
+
+local Players = game:GetService("Players")
 local Teams = game:GetService("Teams")
 local TextChatService = game:GetService("TextChatService")
 local ExpChatServer = script:FindFirstAncestor("ExpChatServer")
@@ -47,13 +50,13 @@ return function(p1)
 		Analytics.with(p1.analytics)
 	end
 	WatchForErrorsFunction(game:GetService("ScriptContext"), p1.script, true)
-	local TextChannels = {}
+	local List1 = {}
 	
 	if TextChatService.CreateDefaultTextChannels then
 		NewResult:trace("Creating default TextChannels")
-		local TextChannels1 = Instance.new("Folder")
-		TextChannels1.Name = "TextChannels"
-		TextChannels1.Parent = TextChatService
+		local TextChannels = Instance.new("Folder")
+		TextChannels.Name = "TextChannels"
+		TextChannels.Parent = TextChatService
 		
 		local function findChannel(Name)
 			-- upvalues: TextChatService (upval)
@@ -65,21 +68,21 @@ return function(p1)
 			return nil
 		end
 		
-		local function _(Name)
-			-- upvalues: findChannel (copy), MarkTextChannelAsDefaultFunction (upval), TextChannels1 (copy)
+		local function addChannel(Name) --[[ Line: 86 | Recovered 5 calls inlined by the compiler ]]
+			-- upvalues: findChannel (copy), MarkTextChannelAsDefaultFunction (upval), TextChannels (copy)
 			local Channel = findChannel(Name)
 			
 			if not Channel then
 				Channel = Instance.new("TextChannel")
 				Channel.Name = Name
 				MarkTextChannelAsDefaultFunction(Channel)
-				Channel.Parent = TextChannels1
+				Channel.Parent = TextChannels
 			end
 			return Channel
 		end
 		
-		local function findTextSourceFromChannelWithUserId(TextChannel, UserId)
-			for _, TextSource in pairs(TextChannel:GetChildren()) do
+		local function findTextSourceFromChannelWithUserId(Object, UserId)
+			for _, TextSource in pairs(Object:GetChildren()) do
 				if TextSource:IsA("TextSource") and TextSource.UserId == UserId then
 					return TextSource
 				end
@@ -88,50 +91,24 @@ return function(p1)
 		end
 		
 		local function createTeamChannel(Players)
-			-- upvalues: findChannel (copy), MarkTextChannelAsDefaultFunction (upval), TextChannels1 (copy), NewResult (upval), FFlagExpChatAddUserAsyncNilCheck (upval), findTextSourceFromChannelWithUserId (copy), ExpChatBackfillTeamChannels (upval), ExpChatBackfillTeamChannelsParentCheck (upval), Teams (upval)
+			-- upvalues: findChannel (copy), MarkTextChannelAsDefaultFunction (upval), TextChannels (copy), NewResult (upval), FFlagExpChatAddUserAsyncNilCheck (upval), findTextSourceFromChannelWithUserId (copy), ExpChatBackfillTeamChannels (upval), ExpChatBackfillTeamChannelsParentCheck (upval), Teams (upval), addChannel (copy)
 			local Text = "RBXTeam" .. tostring(Players.TeamColor.Name)
-			local Channel = findChannel(Text)
-			
-			if not Channel then
-				Channel = Instance.new("TextChannel")
-				Channel.Name = Text
-				MarkTextChannelAsDefaultFunction(Channel)
-				Channel.Parent = TextChannels1
-			end
-			NewResult:debug("Creating team TextChannel: {}", Channel.Name)
+			NewResult:debug("Creating team TextChannel: {}", addChannel(Text).Name)
 			Players.PlayerAdded:Connect(function(Player)
-				-- upvalues: Players (copy), findChannel (upval), MarkTextChannelAsDefaultFunction (upval), TextChannels1 (upval), FFlagExpChatAddUserAsyncNilCheck (upval)
+				-- upvalues: Players (copy), findChannel (upval), MarkTextChannelAsDefaultFunction (upval), TextChannels (upval), FFlagExpChatAddUserAsyncNilCheck (upval), addChannel (upval)
 				local Text = "RBXTeam" .. tostring(Players.TeamColor.Name)
-				local Channel = findChannel(Text)
-				
-				if not Channel then
-					Channel = Instance.new("TextChannel")
-					Channel.Name = Text
-					MarkTextChannelAsDefaultFunction(Channel)
-					Channel.Parent = TextChannels1
-				end
-				local AddUserAsyncResult = Channel:AddUserAsync(Player.UserId)
+				local AddUserAsyncResult = addChannel(Text):AddUserAsync(Player.UserId)
 				
 				if not FFlagExpChatAddUserAsyncNilCheck then
 					AddUserAsyncResult.CanSend = true
 				elseif AddUserAsyncResult ~= nil then
 					AddUserAsyncResult.CanSend = true
-					
-					return
 				end
 			end)
 			Players.PlayerRemoved:Connect(function(Player)
-				-- upvalues: Players (copy), findChannel (upval), MarkTextChannelAsDefaultFunction (upval), TextChannels1 (upval), findTextSourceFromChannelWithUserId (upval)
+				-- upvalues: Players (copy), findChannel (upval), MarkTextChannelAsDefaultFunction (upval), TextChannels (upval), findTextSourceFromChannelWithUserId (upval), addChannel (upval)
 				local Text = "RBXTeam" .. tostring(Players.TeamColor.Name)
-				local Channel = findChannel(Text)
-				
-				if not Channel then
-					Channel = Instance.new("TextChannel")
-					Channel.Name = Text
-					MarkTextChannelAsDefaultFunction(Channel)
-					Channel.Parent = TextChannels1
-				end
-				local TextSourceFromChannelWithUserId = findTextSourceFromChannelWithUserId(Channel, Player.UserId)
+				local TextSourceFromChannelWithUserId = findTextSourceFromChannelWithUserId(addChannel(Text), Player.UserId)
 				
 				if TextSourceFromChannelWithUserId then
 					TextSourceFromChannelWithUserId:Destroy()
@@ -143,17 +120,9 @@ return function(p1)
 				IsParentMatch = Players.Parent == Teams
 			end
 			if IsParentMatch then
-				for _, player in pairs(Players:GetPlayers()) do
+				for _, Player in pairs(Players:GetPlayers()) do
 					local Text1 = "RBXTeam" .. tostring(Players.TeamColor.Name)
-					local Channel1 = findChannel(Text1)
-					
-					if not Channel1 then
-						Channel1 = Instance.new("TextChannel")
-						Channel1.Name = Text1
-						MarkTextChannelAsDefaultFunction(Channel1)
-						Channel1.Parent = TextChannels1
-					end
-					local AddUserAsyncResult = Channel1:AddUserAsync(player.UserId)
+					local AddUserAsyncResult = addChannel(Text1):AddUserAsync(Player.UserId)
 					
 					if not FFlagExpChatAddUserAsyncNilCheck then
 						AddUserAsyncResult.CanSend = true
@@ -163,7 +132,7 @@ return function(p1)
 				end
 			end
 			Players:GetPropertyChangedSignal("TeamColor"):Connect(function()
-				-- upvalues: Players (copy), findChannel (upval), MarkTextChannelAsDefaultFunction (upval), TextChannels1 (upval)
+				-- upvalues: Players (copy), findChannel (upval), MarkTextChannelAsDefaultFunction (upval), TextChannels (upval)
 				local Text = "RBXTeam" .. tostring(Players.TeamColor.Name)
 				local Channel = findChannel(Text)
 				
@@ -171,15 +140,15 @@ return function(p1)
 					Channel = Instance.new("TextChannel")
 					Channel.Name = Text
 					MarkTextChannelAsDefaultFunction(Channel)
-					Channel.Parent = TextChannels1
+					Channel.Parent = TextChannels
 				end
 				Channel.Name = "RBXTeam" .. tostring(Players.TeamColor.Name)
 			end)
 		end
 		
-		for _, team in pairs(Teams:GetTeams()) do
-			if team:IsA("Team") then
-				createTeamChannel(team)
+		for _, Team in pairs(Teams:GetTeams()) do
+			if Team:IsA("Team") then
+				createTeamChannel(Team)
 			end
 		end
 		Teams.ChildAdded:Connect(function(Child)
@@ -200,41 +169,35 @@ return function(p1)
 			end
 		end)
 		
-		for Name, _ in pairs(Config.DefaultChannelNames) do
-			NewResult:trace("Creating default channel: {}", Name)
-			local Channel = findChannel(Name)
-			
-			if not Channel then
-				Channel = Instance.new("TextChannel")
-				Channel.Name = Name
-				MarkTextChannelAsDefaultFunction(Channel)
-				Channel.Parent = TextChannels1
-			end
-			table.insert(TextChannels, Channel)
+		for i, _ in pairs(Config.DefaultChannelNames) do
+			NewResult:trace("Creating default channel: {}", i)
+			table.insert(List1, addChannel(i))
 		end
 		local function addPlayerTextSourceToDefaultChannels(Player: Player)
-			-- upvalues: TextChannels (copy), NewResult (upval), FFlagExpChatAddUserAsyncNilCheck (upval)
-			for _, textChannel in ipairs(TextChannels) do
-				NewResult:trace("Adding user {} to TextChannel: {}", tostring(Player.UserId), textChannel.Name)
-				local AddUserAsyncResult = textChannel:AddUserAsync(Player.UserId)
+			-- upvalues: List1 (copy), NewResult (upval), FFlagExpChatAddUserAsyncNilCheck (upval)
+			for _, Value in ipairs(List1) do
+				NewResult:trace("Adding user {} to TextChannel: {}", tostring(Player.UserId), Value.Name)
+				local AddUserAsyncResult = Value:AddUserAsync(Player.UserId)
 				
 				if FFlagExpChatAddUserAsyncNilCheck then
-					if AddUserAsyncResult ~= nil and textChannel.Name == "RBXGeneral" then
+					if AddUserAsyncResult ~= nil and Value.Name == "RBXGeneral" then
 						AddUserAsyncResult.CanSend = true
-					elseif AddUserAsyncResult ~= nil and textChannel.Name == "RBXSystem" then
+					elseif AddUserAsyncResult ~= nil and Value.Name == "RBXSystem" then
 						AddUserAsyncResult.CanSend = false
 					end
-				elseif textChannel.Name == "RBXGeneral" then
-					AddUserAsyncResult.CanSend = true
-				elseif textChannel.Name == "RBXSystem" then
-					AddUserAsyncResult.CanSend = false
+				else
+					if Value.Name == "RBXGeneral" then
+						AddUserAsyncResult.CanSend = true
+					elseif Value.Name == "RBXSystem" then
+						AddUserAsyncResult.CanSend = false
+					end
 				end
 			end
 		end
 		
-		for _, player in pairs(Players:GetPlayers()) do
-			if player:IsA("Player") then
-				addPlayerTextSourceToDefaultChannels(player)
+		for _, Player in pairs(Players:GetPlayers()) do
+			if Player:IsA("Player") then
+				addPlayerTextSourceToDefaultChannels(Player)
 			end
 		end
 		Players.PlayerAdded:Connect(addPlayerTextSourceToDefaultChannels)
@@ -246,11 +209,11 @@ return function(p1)
 		TextChatCommands.Name = "TextChatCommands"
 		TextChatCommands.Parent = TextChatService
 		
-		for _, enabledCommand in ipairs(Commands.enabledCommands) do
+		for _, EnabledCommand in ipairs(Commands.enabledCommands) do
 			local TextChatCommand = Instance.new("TextChatCommand")
-			TextChatCommand.Name = enabledCommand.name
-			TextChatCommand.PrimaryAlias = enabledCommand.alias[1]
-			TextChatCommand.SecondaryAlias = enabledCommand.alias[2] or ""
+			TextChatCommand.Name = EnabledCommand.name
+			TextChatCommand.PrimaryAlias = EnabledCommand.alias[1]
+			TextChatCommand.SecondaryAlias = EnabledCommand.alias[2] or ""
 			TextChatCommand.Parent = TextChatCommands
 		end
 		Analytics.FireRccAnalyticsWithEventName("DefaultCommandsCreated")
@@ -325,8 +288,8 @@ return function(p1)
 		end
 	end)
 	
-	for _, player1 in pairs(Players:GetPlayers()) do
-		StoreModule:dispatch(PlayerAddedFunction(player1.UserId, player1.Name, player1.DisplayName))
+	for _, Player in pairs(Players:GetPlayers()) do
+		StoreModule:dispatch(PlayerAddedFunction(Player.UserId, Player.Name, Player.DisplayName))
 	end
 	Players.PlayerAdded:Connect(function(Player: Player)
 		-- upvalues: StoreModule (copy), PlayerAddedFunction (upval)

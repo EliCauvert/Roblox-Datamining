@@ -1,14 +1,17 @@
-﻿return function(p1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+return function(p1)
 	return function(p2, p3)
 		-- upvalues: p1 (copy)
 		if p2 == nil then
 			p2 = {}
 		end
-		local t = {}
+		local T = {}
 		
-		for i, value in pairs(p1) do
-			t[i] = value(p2[i], p3)
+		for i, Value in pairs(p1) do
+			T[i] = Value(p2[i], p3)
 		end
-		return t
+		return T
 	end
 end

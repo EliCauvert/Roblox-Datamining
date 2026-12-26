@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProgressLoading").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("ProgressLoading").Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local ProgressLoadingAssetsModule = require(script.Parent.ProgressLoadingAssets)
@@ -30,16 +33,20 @@ return ReactModule.memo(function(p1)
 		UseStateResult2(false)
 	end, {})
 	
-	return if UseStateResult then ReactModule.createElement("ScreenGui", {
-		Enabled = true,
-		ClipToDeviceSafeArea = false,
-		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
-		DisplayOrder = p1.displayOrder or ConstantsModule.DISPLAY_ORDER,
-		ScreenInsets = Enum.ScreenInsets.None
-	}, {
-		ProgressLoadingAssets = ReactModule.createElement(ProgressLoadingAssetsModule, {
-			isVisible = UseSignalStateResult,
-			onHideComplete = UseResult
+	if UseStateResult then
+		return ReactModule.createElement("ScreenGui", {
+			Enabled = true,
+			ClipToDeviceSafeArea = false,
+			ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+			DisplayOrder = p1.displayOrder or ConstantsModule.DISPLAY_ORDER,
+			ScreenInsets = Enum.ScreenInsets.None
+		}, {
+			ProgressLoadingAssets = ReactModule.createElement(ProgressLoadingAssetsModule, {
+				isVisible = UseSignalStateResult,
+				onHideComplete = UseResult
+			})
 		})
-	}) else nil
+	else
+		return nil
+	end
 end)

@@ -1,4 +1,7 @@
-﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
+
+local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local _ = require(Parent.RoduxSquads)
 local ReactModule = require(Parent.React)
@@ -55,12 +58,12 @@ return function(p1)
 	end, { p1.currentSquadMembers })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
-		local t = {}
+		local T = {}
 		
-		for _, currentSquadMember in ipairs(p1.currentSquadMembers) do
-			t[tostring(currentSquadMember.userId)] = true
+		for _, CurrentSquadMember in ipairs(p1.currentSquadMembers) do
+			T[tostring(CurrentSquadMember.userId)] = true
 		end
-		return t
+		return T
 	end, { p1.currentSquadMembers })
 	local UseSignalStateResult = UseSignalStateFunction((ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), UseMemoResult (copy), GetResult (upval)
@@ -68,8 +71,8 @@ return function(p1)
 			-- upvalues: UseMemoResult (upval), GetResult (upval)
 			local DataResults = {}
 			
-			for _, value in ipairs(UseMemoResult) do
-				local Text = tostring(value)
+			for _, Value in ipairs(UseMemoResult) do
+				local Text = tostring(Value)
 				DataResults[Text] = GetResult.GetPresenceByUserId(Text).data(p2)
 			end
 			return DataResults
@@ -77,8 +80,8 @@ return function(p1)
 	end, { UseMemoResult })))
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseMemoResult (copy), GetResult (upval)
-		for _, value in ipairs(UseMemoResult) do
-			GetResult.RefreshPresenceByUserId((tostring(value)))
+		for _, Value in ipairs(UseMemoResult) do
+			GetResult.RefreshPresenceByUserId((tostring(Value)))
 		end
 	end, { UseDispatchResult, UseMemoResult, Number })
 	local UseRefResult1 = ReactModule.useRef(true)
@@ -105,11 +108,11 @@ return function(p1)
 		UseRefResult3.current = DashModule.debounce(function(List, InitiatorId, SquadId, Icon)
 			-- upvalues: UseRefResult1 (copy), UseRefResult (copy), FFlagUseSignalsForSquadExperienceInvite (upval), GetSquadExperienceInviteStoreModule (upval), UseRefResult2 (copy), PresenceType (upval), SquadRegroupExperimentation (upval), GuiService (upval), UseLocalizationResult (copy), UseContextResult (copy), EventNamesModule (upval), RbxAnalyticsService (upval), SquadToastActionsAndStatesModule (upval), SquadRegroupEntryPointModule (upval), RegroupPromptNotificationStateModule (upval), LoggerModule (upval), SerializeTableModule (upval), UseDispatchResult (copy), SquadExperienceInviteSourceModule (upval), SetRegroupPromptShownModule (upval)
 			if not UseRefResult1.current or UseRefResult.current or (if FFlagUseSignalsForSquadExperienceInvite then GetSquadExperienceInviteStoreModule(false).getHasCurrentExperienceInvite(false) else UseRefResult2.current ~= nil) then return end
-			local Entry = List[tostring(InitiatorId)]
+			local Item = List[tostring(InitiatorId)]
 			
-			if Entry == nil then return end
-			for _, value in pairs(List) do
-				if value and (value.userPresenceType == PresenceType.Online or value.userPresenceType == PresenceType.InGame and (Entry.gameId ~= "" and (value.gameId ~= "" and Entry.gameId ~= value.gameId))) then
+			if Item == nil then return end
+			for _, Value in pairs(List) do
+				if Value and (Value.userPresenceType == PresenceType.Online or Value.userPresenceType == PresenceType.InGame and (Item.gameId ~= "" and (Value.gameId ~= "" and Item.gameId ~= Value.gameId))) then
 					SquadRegroupExperimentation.logExposure()
 					
 					if not SquadRegroupExperimentation.getSquadRegroupEnabled() then break end
@@ -123,15 +126,15 @@ return function(p1)
 								Text = UseLocalizationResult.Dismiss,
 								ButtonType = Enum.NotificationButtonType.Secondary,
 								OnActivated = function()
-									-- upvalues: UseContextResult (upval), EventNamesModule (upval), SquadId (copy), InitiatorId (copy), Entry (copy), RbxAnalyticsService (upval), SquadToastActionsAndStatesModule (upval), SquadRegroupEntryPointModule (upval), RegroupPromptNotificationStateModule (upval), SendNotificationResult (ref), UseRefResult (upval)
+									-- upvalues: UseContextResult (upval), EventNamesModule (upval), SquadId (copy), InitiatorId (copy), Item (copy), RbxAnalyticsService (upval), SquadToastActionsAndStatesModule (upval), SquadRegroupEntryPointModule (upval), RegroupPromptNotificationStateModule (upval), SendNotificationResult (ref), UseRefResult (upval)
 									UseContextResult.fireSquadAnalytics(EventNamesModule.SquadRegroupPromptClicked, {
 										clientTimestamp = os.time(),
 										squadId = SquadId,
 										initiatorId = InitiatorId,
-										gameInstanceId = Entry.gameId,
-										rootPlaceId = Entry.rootPlaceId,
-										placeId = Entry.placeId,
-										universeId = Entry.universeId,
+										gameInstanceId = Item.gameId,
+										rootPlaceId = Item.rootPlaceId,
+										placeId = Item.placeId,
+										universeId = Item.universeId,
 										playSessionId = RbxAnalyticsService:GetPlaySessionId(),
 										button = SquadToastActionsAndStatesModule.RegroupDismiss,
 										entryPoint = SquadRegroupEntryPointModule.ToastPrompt
@@ -144,24 +147,24 @@ return function(p1)
 								Text = UseLocalizationResult.Join,
 								ButtonType = Enum.NotificationButtonType.Primary,
 								OnActivated = function()
-									-- upvalues: Entry (copy), UseContextResult (upval), LoggerModule (upval), SerializeTableModule (upval), UseDispatchResult (upval), SquadExperienceInviteSourceModule (upval), EventNamesModule (upval), SquadId (copy), InitiatorId (copy), RbxAnalyticsService (upval), SquadToastActionsAndStatesModule (upval), SquadRegroupEntryPointModule (upval), RegroupPromptNotificationStateModule (upval), SendNotificationResult (ref), UseRefResult (upval)
-									local RootPlaceId = Entry.rootPlaceId
+									-- upvalues: Item (copy), UseContextResult (upval), LoggerModule (upval), SerializeTableModule (upval), UseDispatchResult (upval), SquadExperienceInviteSourceModule (upval), EventNamesModule (upval), SquadId (copy), InitiatorId (copy), RbxAnalyticsService (upval), SquadToastActionsAndStatesModule (upval), SquadRegroupEntryPointModule (upval), RegroupPromptNotificationStateModule (upval), SendNotificationResult (ref), UseRefResult (upval)
+									local RootPlaceId = Item.rootPlaceId
 									
 									if UseContextResult.createExperienceInvite == nil then
 										LoggerModule:warning("SquadRegroupEventReceiver: Join clicked but createExperienceInvite was not supplied in the external contract")
 									elseif RootPlaceId == nil or RootPlaceId == "" then
-										LoggerModule:warning("SquadRegroupEventReceiver: Join clicked but rootPlaceId is missing from local presence. localPresence={}", SerializeTableModule(Entry))
+										LoggerModule:warning("SquadRegroupEventReceiver: Join clicked but rootPlaceId is missing from local presence. localPresence={}", SerializeTableModule(Item))
 									else
 										UseDispatchResult(UseContextResult.createExperienceInvite(tostring(RootPlaceId), SquadExperienceInviteSourceModule.Regroup)):andThen(function(Result)
-											-- upvalues: UseContextResult (upval), EventNamesModule (upval), SquadId (upval), InitiatorId (upval), Entry (upval), RbxAnalyticsService (upval), SquadToastActionsAndStatesModule (upval), SquadRegroupEntryPointModule (upval)
+											-- upvalues: UseContextResult (upval), EventNamesModule (upval), SquadId (upval), InitiatorId (upval), Item (upval), RbxAnalyticsService (upval), SquadToastActionsAndStatesModule (upval), SquadRegroupEntryPointModule (upval)
 											UseContextResult.fireSquadAnalytics(EventNamesModule.SquadRegroupPromptClicked, {
 												clientTimestamp = os.time(),
 												squadId = SquadId,
 												initiatorId = InitiatorId,
-												gameInstanceId = Entry.gameId,
-												rootPlaceId = Entry.rootPlaceId,
-												placeId = Entry.placeId,
-												universeId = Entry.universeId,
+												gameInstanceId = Item.gameId,
+												rootPlaceId = Item.rootPlaceId,
+												placeId = Item.placeId,
+												universeId = Item.universeId,
 												playSessionId = RbxAnalyticsService:GetPlaySessionId(),
 												experienceInviteId = Result,
 												button = SquadToastActionsAndStatesModule.RegroupJoin,
@@ -184,10 +187,10 @@ return function(p1)
 						clientTimestamp = os.time(),
 						squadId = SquadId,
 						initiatorId = InitiatorId,
-						gameInstanceId = Entry.gameId,
-						rootPlaceId = Entry.rootPlaceId,
-						placeId = Entry.placeId,
-						universeId = Entry.universeId,
+						gameInstanceId = Item.gameId,
+						rootPlaceId = Item.rootPlaceId,
+						placeId = Item.placeId,
+						universeId = Item.universeId,
 						playSessionId = RbxAnalyticsService:GetPlaySessionId(),
 						entryPoint = SquadRegroupEntryPointModule.ToastPrompt
 					})
@@ -231,7 +234,8 @@ return function(p1)
 		if not UseRefResult.current then
 			local UseSignalStateResultEntry = UseSignalStateResult[tostring(Number)]
 			local UniverseId = UseSignalStateResultEntry and UseSignalStateResultEntry.universeId ~= "" and UseSignalStateResultEntry.universeId or (UseSignalStateResultEntry and UseSignalStateResultEntry.gameId ~= "" and UseSignalStateResultEntry.gameId or nil)
-			UseRefResult3.current(UseSignalStateResult, Number, p1.currentSquadId, if UniverseId == nil then nil else GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(UniverseId), Constants.RbxthumbTypes.GameIcon, 128, false))
+			local RbxthumbWithTypeSizeAndOptions = if UniverseId == nil then nil else GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(UniverseId), Constants.RbxthumbTypes.GameIcon, 128, false)
+			UseRefResult3.current(UseSignalStateResult, Number, p1.currentSquadId, RbxthumbWithTypeSizeAndOptions)
 		end
 	end, { UseSignalStateResult, Number, p1.currentSquadId })
 	

@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.2ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local _ = require(ProfilePlatform.Common.AssetInfo)
 local _ = require(Parent.CatalogNetworking)
@@ -9,7 +12,7 @@ local _ = require(ProfilePlatform.Common.Types)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local SalesLocationType = require(Parent.AvatarExperienceCommon).Enums.SalesLocationType
 local _ = require(ProfilePlatform.Analytics.sendProfilePurchaseEvents)
-local config = {
+local Set = {
 	[61] = true,
 	[60] = true,
 	[55] = true,
@@ -20,34 +23,34 @@ local config = {
 	[48] = true,
 	[9] = true
 }
-local t = {}
+local T = {}
 
-for _, enumItem in Enum.AvatarAssetType:GetEnumItems() do
-	if not config[enumItem.Value] then
-		t[enumItem.Value] = true
+for _, EnumItem in Enum.AvatarAssetType:GetEnumItems() do
+	if not Set[EnumItem.Value] then
+		T[EnumItem.Value] = true
 	end
 end
-local function _(p1)
+local function normalizeSaleLocationType(p1) --[[ Line: 185 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: SalesLocationType (copy)
 	return if p1.saleLocationType == SalesLocationType.ShopOnly then SalesLocationType.ShopAndAllExperiences else p1.saleLocationType
 end
 
-local _ = function(p1, p2, p3)
+local function resolveIsOwned(p1, p2, p3) --[[ Line: 194 | Recovered 1 call inlined by the compiler ]]
 	return if p2 and p2.quantityOwned ~= nil then p2.quantityOwned > 0 elseif p3 == nil then p1.owned == true else p3
 end
 
-local _ = function(p1)
+local function buildItemRestrictions(p1)
 	local ItemRestrictions = p1.itemRestrictions
 	
 	if not ItemRestrictions or #ItemRestrictions == 0 then
 		return nil
 	end
-	local t = {}
+	local T = {}
 	
-	for _, itemRestriction in ItemRestrictions do
-		t[itemRestriction] = true
+	for _, ItemRestriction in ItemRestrictions do
+		T[ItemRestriction] = true
 	end
-	return t
+	return T
 end
 
 local function buildCollectibleItemDetails(p2, p3, CollectibleLowestAvailableResaleProductId)
@@ -69,11 +72,11 @@ local function buildAssetsInBundle(p2, p3)
 	if p3 and p3.assetsInBundle then
 		local List = {}
 		
-		for _, value in p3.assetsInBundle do
+		for _, Value in p3.assetsInBundle do
 			table.insert(List, {
-				id = tostring(value.id),
-				assetType = tostring(value.assetType),
-				isIncluded = value.isIncluded
+				id = tostring(Value.id),
+				assetType = tostring(Value.assetType),
+				isIncluded = Value.isIncluded
 			})
 		end
 		v1 = List
@@ -83,11 +86,11 @@ local function buildAssetsInBundle(p2, p3)
 		if p2.bundledItems then
 			local List = {}
 			
-			for _, bundledItem in p2.bundledItems do
-				if bundledItem.type == "Asset" and bundledItem.assetType then
+			for _, BundledItem in p2.bundledItems do
+				if BundledItem.type == "Asset" and BundledItem.assetType then
 					table.insert(List, {
-						id = tostring(bundledItem.id),
-						assetType = tostring(bundledItem.assetType)
+						id = tostring(BundledItem.id),
+						assetType = tostring(BundledItem.assetType)
 					})
 				end
 			end
@@ -100,29 +103,29 @@ local function buildAssetsInBundle(p2, p3)
 end
 
 local function computeBundleParts(p4, p5, p6)
-	-- upvalues: t (copy)
+	-- upvalues: T (copy)
 	local Count = 0
 	local Ids = {}
 	
 	if p5 and p5.assetsInBundle then
-		for _, value in p5.assetsInBundle do
-			if p6[tostring(value.id)] then
+		for _, Value in p5.assetsInBundle do
+			if p6[tostring(Value.id)] then
 				Count += 1
 				
-				if t[value.assetType] == true then
-					table.insert(Ids, value.id)
+				if T[Value.assetType] == true then
+					table.insert(Ids, Value.id)
 				end
 			end
 		end
 		return Count, Ids
 	else
 		if p4.bundledItems then
-			for _, bundledItem in p4.bundledItems do
-				if bundledItem.type == "Asset" then
+			for _, BundledItem in p4.bundledItems do
+				if BundledItem.type == "Asset" then
 					Count += 1
 					
-					if bundledItem.assetType and t[bundledItem.assetType] == true then
-						table.insert(Ids, bundledItem.id)
+					if BundledItem.assetType and T[BundledItem.assetType] == true then
+						table.insert(Ids, BundledItem.id)
 					end
 				end
 			end
@@ -131,46 +134,46 @@ local function computeBundleParts(p4, p5, p6)
 	end
 end
 
-local _ = function(p7)
+local function extractTaxonomyName(p7) --[[ Line: 305 | Recovered 1 call inlined by the compiler ]]
 	return if p7.taxonomy and #p7.taxonomy > 0 then p7.taxonomy[1].taxonomyName else nil
 end
 
 return {
 	isWearableAssetType = function(p7): boolean
-		-- upvalues: t (copy)
-		return t[p7] == true
+		-- upvalues: T (copy)
+		return T[p7] == true
 	end,
 	expandBundleToAssetIds = function(p7)
 		local Ids = {}
 		
 		if p7.bundledItems then
-			for _, bundledItem in p7.bundledItems do
-				if bundledItem.type == "Asset" then
-					table.insert(Ids, bundledItem.id)
+			for _, BundledItem in p7.bundledItems do
+				if BundledItem.type == "Asset" then
+					table.insert(Ids, BundledItem.id)
 				end
 			end
 		end
 		return Ids
 	end,
 	collectBundleComponentIds = function(List, p8)
-		local t = {}
+		local T = {}
 		
-		for _, value in List do
-			local v2 = p8[value]
+		for _, Value in List do
+			local v2 = p8[Value]
 			
 			if v2 and v2.assetsInBundle then
-				for _, value1 in v2.assetsInBundle do
-					t[tostring(value1.id)] = true
+				for _, Value1 in v2.assetsInBundle do
+					T[tostring(Value1.id)] = true
 				end
 			end
 		end
-		return t
+		return T
 	end,
 	buildItemData = function(p9, p10, p11, p12, p13, CollectibleLowestAvailableResaleProductId)
-		-- upvalues: computeBundleParts (copy), SalesLocationType (copy), buildCollectibleItemDetails (copy), buildAssetsInBundle (copy)
+		-- upvalues: computeBundleParts (copy), SalesLocationType (copy), buildCollectibleItemDetails (copy), buildAssetsInBundle (copy), normalizeSaleLocationType (copy), resolveIsOwned (copy), extractTaxonomyName (copy)
 		local AssetType = p9.assetType or p9.bundleType
 		local BundleParts, BundleParts2 = computeBundleParts(p9, p10, p11)
-		local config = {
+		local Data = {
 			id = tostring(p9.id),
 			name = p9.name,
 			itemType = p9.itemType or "Asset",
@@ -181,9 +184,9 @@ return {
 				creatorName = p9.creatorName,
 				creatorHasVerifiedBadge = p9.creatorHasVerifiedBadge
 			},
-			saleLocationType = if p9.saleLocationType == SalesLocationType.ShopOnly then SalesLocationType.ShopAndAllExperiences else p9.saleLocationType,
+			saleLocationType = normalizeSaleLocationType(p9),
 			isOffSale = p9.isOffSale,
-			isOwned = if p10 and p10.quantityOwned ~= nil then p10.quantityOwned > 0 elseif p13 == nil then p9.owned == true else p13,
+			isOwned = resolveIsOwned(p9, p10, p13),
 			noPriceStatus = if p10 then p10.noPriceStatus else nil,
 			catalogPriceStatus = p9.priceStatus,
 			collectibleItemId = p9.collectibleItemId
@@ -192,24 +195,24 @@ return {
 		local ItemRestrictions1 = nil
 		
 		if ItemRestrictions and #ItemRestrictions ~= 0 then
-			local t = {}
+			local T = {}
 			
-			for _, itemRestriction in ItemRestrictions do
-				t[itemRestriction] = true
+			for _, ItemRestriction in ItemRestrictions do
+				T[ItemRestriction] = true
 			end
-			ItemRestrictions1 = t
+			ItemRestrictions1 = T
 		else
 			ItemRestrictions1 = nil
 		end
-		config.itemRestrictions = ItemRestrictions1
-		config.collectibleItemDetails = buildCollectibleItemDetails(p9, p10, CollectibleLowestAvailableResaleProductId)
-		config.assetsInBundle = buildAssetsInBundle(p9, p10)
-		config.collectibleProductId = if p10 then p10.collectibleProductId else p12
-		config.bundlePartsCount = BundleParts
-		config.bundleAssetIds = BundleParts2
-		config.taxonomyName = if p9.taxonomy and #p9.taxonomy > 0 then p9.taxonomy[1].taxonomyName else nil
+		Data.itemRestrictions = ItemRestrictions1
+		Data.collectibleItemDetails = buildCollectibleItemDetails(p9, p10, CollectibleLowestAvailableResaleProductId)
+		Data.assetsInBundle = buildAssetsInBundle(p9, p10)
+		Data.collectibleProductId = if p10 then p10.collectibleProductId else p12
+		Data.bundlePartsCount = BundleParts
+		Data.bundleAssetIds = BundleParts2
+		Data.taxonomyName = extractTaxonomyName(p9)
 		
-		return config
+		return Data
 	end,
 	isPurchasableStatus = function(Free): boolean
 		-- upvalues: PriceStatus (copy)
@@ -231,7 +234,7 @@ return {
 	end,
 	buildPurchaseRequest = function(List, p14)
 		-- upvalues: GetPriceStatusInShopFunction (copy), PriceStatus (copy), EnumsModule (copy)
-		local config = {
+		local Data = {
 			totalPrice = 0,
 			count = 0,
 			lineItems = {},
@@ -240,58 +243,59 @@ return {
 			purchasedBundleIds = {},
 			purchasedItems = if p14 then {} else nil
 		}
-		local t = {}
+		local T = {}
 		
-		for _, value in List do
-			local Id = value.id
+		for _, Value in List do
+			local Id = Value.id
 			
 			if Id then
 				local HasCollectibleProductId = nil
-				if value.isOwned then
+				if Value.isOwned then
 					HasCollectibleProductId = false
 				else
-					local PriceStatusInShop = GetPriceStatusInShopFunction(value)
-					HasCollectibleProductId = (PriceStatusInShop == PriceStatus.Free or (PriceStatusInShop == PriceStatus.PurchaseFromRoblox or PriceStatusInShop == PriceStatus.PurchaseFromResale)) and value.collectibleProductId ~= nil
+					local PriceStatusInShop = GetPriceStatusInShopFunction(Value)
+					HasCollectibleProductId = (PriceStatusInShop == PriceStatus.Free or (PriceStatusInShop == PriceStatus.PurchaseFromRoblox or PriceStatusInShop == PriceStatus.PurchaseFromResale)) and Value.collectibleProductId ~= nil
 				end
 				if HasCollectibleProductId then
-					local LowestResalePrice = (if GetPriceStatusInShopFunction(value) == PriceStatus.PurchaseFromResale then value.collectibleItemDetails and value.collectibleItemDetails.lowestResalePrice else value.priceInRobux) or 0
-					table.insert(config.lineItems, {
-						collectibleProductId = GetPriceStatusInShopFunction(value) == PriceStatus.PurchaseFromResale and value.collectibleItemDetails and value.collectibleItemDetails.collectibleLowestAvailableResaleProductId or value.collectibleProductId,
+					local LowestResalePrice = (if GetPriceStatusInShopFunction(Value) == PriceStatus.PurchaseFromResale then Value.collectibleItemDetails and Value.collectibleItemDetails.lowestResalePrice else Value.priceInRobux) or 0
+					local CollectibleLowestAvailableResaleProductId = GetPriceStatusInShopFunction(Value) == PriceStatus.PurchaseFromResale and Value.collectibleItemDetails and Value.collectibleItemDetails.collectibleLowestAvailableResaleProductId or Value.collectibleProductId
+					table.insert(Data.lineItems, {
+						collectibleProductId = CollectibleLowestAvailableResaleProductId,
 						agreedPriceRobux = LowestResalePrice
 					})
-					config.totalPrice += LowestResalePrice
-					config.count += 1
-					table.insert(config.purchasedItemIds, Id)
+					Data.totalPrice += LowestResalePrice
+					Data.count += 1
+					table.insert(Data.purchasedItemIds, Id)
 					
-					if config.purchasedItems then
-						table.insert(config.purchasedItems, {
+					if Data.purchasedItems then
+						table.insert(Data.purchasedItems, {
 							itemId = Id,
-							itemType = value.itemType,
-							itemSubType = tonumber(value.itemSubType),
+							itemType = Value.itemType,
+							itemSubType = tonumber(Value.itemSubType),
 							priceInRobux = LowestResalePrice
 						})
 					end
-					if value.itemType == EnumsModule.ItemTypes.Bundle then
-						table.insert(config.purchasedBundleIds, Id)
+					if Value.itemType == EnumsModule.ItemTypes.Bundle then
+						table.insert(Data.purchasedBundleIds, Id)
 					end
 					local Number: number? = tonumber(Id)
-					local BundleAssetIds = if #value.bundleAssetIds > 0 then value.bundleAssetIds elseif Number then { Number } else {}
-					for _, bundleAssetId in BundleAssetIds do
-						if not t[bundleAssetId] then
-							t[bundleAssetId] = true
-							table.insert(config.purchasedWearIds, bundleAssetId)
+					
+					for _, Value1 in if #Value.bundleAssetIds > 0 then Value.bundleAssetIds elseif Number then { Number } else {} do
+						if not T[Value1] then
+							T[Value1] = true
+							table.insert(Data.purchasedWearIds, Value1)
 						end
 					end
 				end
 			end
 		end
-		return config
+		return Data
 	end,
 	sortDisplayItems = function(List)
 		-- upvalues: GetPriceStatusInShopFunction (copy), PriceStatus (copy)
 		table.sort(List, function(A, B): boolean
 			-- upvalues: GetPriceStatusInShopFunction (upval), PriceStatus (upval)
-			local function _(p15): number
+			local function sortKey(p15): number --[[ Line: 353 | Recovered 2 calls inlined by the compiler ]]
 				-- upvalues: GetPriceStatusInShopFunction (upval), PriceStatus (upval)
 				local PriceStatusInShop = GetPriceStatusInShopFunction(p15)
 				local IsPriceStatusInShopMatch: boolean = PriceStatusInShop == PriceStatus.Free or (PriceStatusInShop == PriceStatus.PurchaseFromRoblox or PriceStatusInShop == PriceStatus.PurchaseFromResale)
@@ -299,13 +303,11 @@ return {
 				return if IsPriceStatusInShopMatch then 0 elseif PriceStatusInShop == PriceStatus.Owned or PriceStatusInShop == PriceStatus.QuantityLimitReached then 1 else 2
 			end
 			
-			local PriceStatusInShop = GetPriceStatusInShopFunction(A)
-			local IsPriceStatusInShopMatch: boolean = PriceStatusInShop == PriceStatus.Free or (PriceStatusInShop == PriceStatus.PurchaseFromRoblox or PriceStatusInShop == PriceStatus.PurchaseFromResale)
-			local v3: number = if IsPriceStatusInShopMatch then 0 elseif PriceStatusInShop == PriceStatus.Owned or PriceStatusInShop == PriceStatus.QuantityLimitReached then 1 else 2
-			local PriceStatusInShop1 = GetPriceStatusInShopFunction(B)
-			local IsPriceStatusInShopMatch1: boolean = PriceStatusInShop1 == PriceStatus.Free or (PriceStatusInShop1 == PriceStatus.PurchaseFromRoblox or PriceStatusInShop1 == PriceStatus.PurchaseFromResale)
 			
-			return v3 < (if IsPriceStatusInShopMatch1 then 0 elseif PriceStatusInShop1 == PriceStatus.Owned or PriceStatusInShop1 == PriceStatus.QuantityLimitReached then 1 else 2)
+			
+			local SortKeyResult: number = sortKey(A)
+			
+			return SortKeyResult < sortKey(B)
 		end)
 		
 		return List

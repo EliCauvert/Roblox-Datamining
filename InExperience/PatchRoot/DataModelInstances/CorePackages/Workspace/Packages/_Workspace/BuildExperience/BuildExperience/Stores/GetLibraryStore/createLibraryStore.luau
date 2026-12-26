@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -35,8 +38,6 @@ return function()
 				resources = Resources,
 				replacePaths = {}
 			})
-			
-			return
 		end
 	end
 	
@@ -105,8 +106,6 @@ return function()
 					replacePaths = T,
 					focusComposer = FocusComposer
 				})
-				
-				return
 			end
 		end,
 		requestRemoveFromChat = function(p1)
@@ -124,8 +123,6 @@ return function()
 					replacePaths = ReplacePaths,
 					focusComposer = FocusComposer
 				})
-				
-				return
 			end
 		end,
 		requestRemoveAllFromChat = requestRemoveAllFromChat,

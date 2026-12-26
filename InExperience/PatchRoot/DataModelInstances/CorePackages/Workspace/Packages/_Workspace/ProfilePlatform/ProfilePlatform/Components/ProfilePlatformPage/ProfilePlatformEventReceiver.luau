@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local AppNotificationService = require(Parent.RoactServiceTags).AppNotificationService
 local ConvertPresenceEnumModule = require(ProfilePlatform.Utils.convertPresenceEnum)
@@ -16,10 +19,10 @@ local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispa
 local UseRoactServiceFunction = RobloxAppHooksModule.useRoactService
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
-local config = { skipFetch = true }
+local Flags = { skipFetch = true }
 
 return function()
-	-- upvalues: UseProfileWrapperContextModule (copy), UseRoactServiceFunction (copy), AppNotificationService (copy), ReactModule (copy), RobloxEventReceiver (copy), UseDispatchFunction (copy), UseLocalUserIdFunction (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), UseActionsComponentRequestModule (copy), UseGetPresenceByUserIdFunction (copy), config (copy), ConvertPresenceEnumModule (copy), PresenceType (copy), EnumsModule (copy), RefreshProfilePlatformActionInfoModule (copy), RefreshProfilePlatformUserInfoModule (copy)
+	-- upvalues: UseProfileWrapperContextModule (copy), UseRoactServiceFunction (copy), AppNotificationService (copy), ReactModule (copy), RobloxEventReceiver (copy), UseDispatchFunction (copy), UseLocalUserIdFunction (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), UseActionsComponentRequestModule (copy), UseGetPresenceByUserIdFunction (copy), Flags (copy), ConvertPresenceEnumModule (copy), PresenceType (copy), EnumsModule (copy), RefreshProfilePlatformActionInfoModule (copy), RefreshProfilePlatformUserInfoModule (copy)
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
 	local UseRoactServiceResult = UseRoactServiceFunction(AppNotificationService)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -32,7 +35,7 @@ return function()
 	local ProfileType = UseProfileWrapperContextModuleResult.profileType
 	local UseActionsComponentRequestModuleResult = if FFlagProfilePlatformRefreshActionsRespectPoliciesModule then UseActionsComponentRequestModule() else nil
 	local ConvertPresenceEnumModuleResult = nil
-	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(ProfileId, config)
+	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(ProfileId, Flags)
 	ConvertPresenceEnumModuleResult = ConvertPresenceEnumModule(if UseGetPresenceByUserIdResult then UseGetPresenceByUserIdResult.userPresenceType else PresenceType.Offline, if UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.universeId ~= "" then tonumber(UseGetPresenceByUserIdResult.universeId) else nil)
 	local UseRefResult = ReactModule.useRef(ConvertPresenceEnumModuleResult)
 	ReactModule.useEffect(function()

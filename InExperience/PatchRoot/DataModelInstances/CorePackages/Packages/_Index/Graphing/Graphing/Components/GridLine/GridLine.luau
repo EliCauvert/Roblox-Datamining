@@ -1,4 +1,7 @@
-﻿local Graphing = script:FindFirstAncestor("Graphing")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Graphing = script:FindFirstAncestor("Graphing")
 local ReactModule = require(Graphing.Parent.React)
 local StyleUtilModule = require(Graphing.Util.StyleUtil)
 local TypesModule = require(Graphing.Types)
@@ -44,22 +47,26 @@ function GridLine(p1)
 		Thickness
 	})
 	
-	return if UseViewportVisibilityFunction(function(p2)
+	if UseViewportVisibilityFunction(function(p2)
 		-- upvalues: p1 (copy), TypesModule (upval)
 		return if p1.OppositeAxisBounds then if p1.Orientation == TypesModule.ORIENTATION_VERTICAL then p2.isRectInViewport(Rect.new(p1.Position, p1.OppositeAxisBounds.Min, p1.Position, p1.OppositeAxisBounds.Max)) else p2.isRectInViewport(Rect.new(p1.OppositeAxisBounds.Min, p1.Position, p1.OppositeAxisBounds.Max, p1.Position)) elseif p1.Orientation == TypesModule.ORIENTATION_VERTICAL then p2.isPointInViewportX(p1.Position) else p2.isPointInViewportY(p1.Position)
-	end, { p1.Orientation, p1.Position, p1.OppositeAxisBounds }) then ReactModule.createElement("Frame", {
-		BorderSizePixel = 0,
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UseViewportBindingResult:map(function(p2)
-			return p2.position
-		end),
-		Size = UseViewportBindingResult:map(function(p2)
-			return p2.size
-		end),
-		BackgroundColor3 = _Color3,
-		BackgroundTransparency = Transparency,
-		ZIndex = p1.ZIndex
-	}, p1.children) else nil
+	end, { p1.Orientation, p1.Position, p1.OppositeAxisBounds }) then
+		return ReactModule.createElement("Frame", {
+			BorderSizePixel = 0,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UseViewportBindingResult:map(function(p2)
+				return p2.position
+			end),
+			Size = UseViewportBindingResult:map(function(p2)
+				return p2.size
+			end),
+			BackgroundColor3 = _Color3,
+			BackgroundTransparency = Transparency,
+			ZIndex = p1.ZIndex
+		}, p1.children)
+	else
+		return nil
+	end
 end
 
 return GridLine

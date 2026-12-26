@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local UserInputService = game:GetService("UserInputService")
 local Default = require(CorePackages.Workspace.Packages.ExternalContentSharingProtocol).ExternalContentSharingProtocol.default
@@ -112,8 +115,6 @@ function ShareInviteLink.render(p1)
 				
 				if p1.props.shareInviteLink == nil then
 					p1.props.fetchShareInviteLink()
-					
-					return
 				else
 					p1.displayShareSheet(Props.shareInviteLink)
 				end

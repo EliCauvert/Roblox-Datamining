@@ -1,11 +1,14 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local RoactModule = require(Parent1.Parent.Roact)
 local TModule = require(Parent1.Parent.t)
 local SlidingDirectionModule = require(Parent.Enum.SlidingDirection)
 local SpringAnimatedItemModule = require(Parent1.Utility.SpringAnimatedItem)
 local SlidingContainer = RoactModule.PureComponent:extend("SlidingContainer")
-local config = {
+local Map = {
 	[SlidingDirectionModule.Up] = UDim2.new(0, 0, 1, 0),
 	[SlidingDirectionModule.Down] = UDim2.new(0, 0, -1, 0),
 	[SlidingDirectionModule.Left] = UDim2.new(1, 0, 0, 0),
@@ -22,7 +25,7 @@ SlidingContainer.validateProps = TModule.strictInterface({
 SlidingContainer.defaultProps = { springOptions = { dampingRatio = 1, frequency = 4 } }
 
 function SlidingContainer.render(p1)
-	-- upvalues: RoactModule (copy), SpringAnimatedItemModule (copy), config (copy)
+	-- upvalues: RoactModule (copy), SpringAnimatedItemModule (copy), Map (copy)
 	local Show = p1.props.show
 	local SlidingDirection = p1.props.slidingDirection
 	
@@ -30,8 +33,8 @@ function SlidingContainer.render(p1)
 		springOptions = p1.props.springOptions,
 		animatedValues = { step = if Show then 0 else 1 },
 		mapValuesToProps = function(p2)
-			-- upvalues: config (upval), SlidingDirection (copy)
-			local Entry = config[SlidingDirection]
+			-- upvalues: Map (upval), SlidingDirection (copy)
+			local Entry = Map[SlidingDirection]
 			
 			return {
 				Position = UDim2.new(Entry.X.Scale * p2.step, 0, Entry.Y.Scale * p2.step, 0)
@@ -40,7 +43,7 @@ function SlidingContainer.render(p1)
 		regularProps = {
 			BackgroundTransparency = 1,
 			LayoutOrder = p1.props.layoutOrder,
-			Position = Show and config[SlidingDirection] or UDim2.new(0, 0, 0, 0),
+			Position = Show and Map[SlidingDirection] or UDim2.new(0, 0, 0, 0),
 			Size = UDim2.new(1, 0, 1, 0)
 		},
 		onComplete = p1.props.onComplete,

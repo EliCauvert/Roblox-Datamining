@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local _ = require(Parent.Http)
 local _ = require(Parent.LuauPolyfill)
@@ -7,7 +10,7 @@ return function(Callback)
 	-- upvalues: AppChatNetworkingModule (copy)
 	local Http = AppChatNetworkingModule.http
 	
-	local function _(p1)
+	local function requestFor(p1)
 		-- upvalues: Callback (copy)
 		return if Callback == nil then nil else function(p2, p3, p4)
 			-- upvalues: Callback (upval), p1 (copy)
@@ -19,15 +22,16 @@ return function(Callback)
 		SendChatTextMessage = function(p1, p2, p3)
 			-- upvalues: Http (copy), Callback (copy)
 			local SendChatTextMessageFunction = Http.SendChatTextMessage
+			local v1 = nil
 			
 			if Callback == nil then
-				local v1: ((any, any, any) -> any)? = nil
+				v1 = nil
 			else
-				local v2 = "SendChatTextMessage"
+				local Str = "SendChatTextMessage"
 				
-				local function v1(p4, p5, p6)
-					-- upvalues: Callback (upval), v2 (copy)
-					return Callback(v2, p4, p5, p6)
+				v1 = function(p4, p5, p6)
+					-- upvalues: Callback (upval), Str (copy)
+					return Callback(Str, p4, p5, p6)
 				end
 			end
 			return SendChatTextMessageFunction(v1, p1, p2, p3)
@@ -35,15 +39,16 @@ return function(Callback)
 		GetConversationMessages = function(p1, p2)
 			-- upvalues: Http (copy), Callback (copy)
 			local GetConversationMessagesFunction = Http.GetConversationMessages
+			local v1 = nil
 			
 			if Callback == nil then
-				local v1: ((any, any, any) -> any)? = nil
+				v1 = nil
 			else
-				local v2 = "GetConversationMessages"
+				local Str = "GetConversationMessages"
 				
-				local function v1(p3, p4, p5)
-					-- upvalues: Callback (upval), v2 (copy)
-					return Callback(v2, p3, p4, p5)
+				v1 = function(p3, p4, p5)
+					-- upvalues: Callback (upval), Str (copy)
+					return Callback(Str, p3, p4, p5)
 				end
 			end
 			return GetConversationMessagesFunction(v1, p1, p2)
@@ -51,15 +56,16 @@ return function(Callback)
 		GetUserConversations = function(p1)
 			-- upvalues: Http (copy), Callback (copy)
 			local GetUserConversationsFunction = Http.GetUserConversations
+			local v1 = nil
 			
 			if Callback == nil then
-				local v1: ((any, any, any) -> any)? = nil
+				v1 = nil
 			else
-				local v2 = "GetUserConversations"
+				local Str = "GetUserConversations"
 				
-				local function v1(p2, p3, p4)
-					-- upvalues: Callback (upval), v2 (copy)
-					return Callback(v2, p2, p3, p4)
+				v1 = function(p2, p3, p4)
+					-- upvalues: Callback (upval), Str (copy)
+					return Callback(Str, p2, p3, p4)
 				end
 			end
 			return GetUserConversationsFunction(v1, p1)
@@ -67,15 +73,16 @@ return function(Callback)
 		GetConversations = function(p1, p2)
 			-- upvalues: Http (copy), Callback (copy)
 			local GetConversationsFunction = Http.GetConversations
+			local v1 = nil
 			
 			if Callback == nil then
-				local v1: ((any, any, any) -> any)? = nil
+				v1 = nil
 			else
-				local v2 = "GetConversations"
+				local Str = "GetConversations"
 				
-				local function v1(p3, p4, p5)
-					-- upvalues: Callback (upval), v2 (copy)
-					return Callback(v2, p3, p4, p5)
+				v1 = function(p3, p4, p5)
+					-- upvalues: Callback (upval), Str (copy)
+					return Callback(Str, p3, p4, p5)
 				end
 			end
 			return GetConversationsFunction(v1, p1, p2)
@@ -83,15 +90,16 @@ return function(Callback)
 		SearchConversations = function(p1, p2, p3)
 			-- upvalues: Http (copy), Callback (copy)
 			local SearchConversationsFunction = Http.SearchConversations
+			local v1 = nil
 			
 			if Callback == nil then
-				local v1: ((any, any, any) -> any)? = nil
+				v1 = nil
 			else
-				local v2 = "SearchConversations"
+				local Str = "SearchConversations"
 				
-				local function v1(p4, p5, p6)
-					-- upvalues: Callback (upval), v2 (copy)
-					return Callback(v2, p4, p5, p6)
+				v1 = function(p4, p5, p6)
+					-- upvalues: Callback (upval), Str (copy)
+					return Callback(Str, p4, p5, p6)
 				end
 			end
 			return SearchConversationsFunction(v1, p1, p2, p3)
@@ -99,15 +107,16 @@ return function(Callback)
 		CreateConversation = function(p1, p2, p3)
 			-- upvalues: Http (copy), Callback (copy)
 			local CreateConversationFunction = Http.CreateConversation
+			local v1 = nil
 			
 			if Callback == nil then
-				local v1: ((any, any, any) -> any)? = nil
+				v1 = nil
 			else
-				local v2 = "CreateConversation"
+				local Str = "CreateConversation"
 				
-				local function v1(p4, p5, p6)
-					-- upvalues: Callback (upval), v2 (copy)
-					return Callback(v2, p4, p5, p6)
+				v1 = function(p4, p5, p6)
+					-- upvalues: Callback (upval), Str (copy)
+					return Callback(Str, p4, p5, p6)
 				end
 			end
 			return CreateConversationFunction(v1, p1, p2, p3)
@@ -115,15 +124,16 @@ return function(Callback)
 		MarkConversationRead = function(p1)
 			-- upvalues: Http (copy), Callback (copy)
 			local MarkConversationReadFunction = Http.MarkConversationRead
+			local v1 = nil
 			
 			if Callback == nil then
-				local v1: ((any, any, any) -> any)? = nil
+				v1 = nil
 			else
-				local v2 = "MarkConversationRead"
+				local Str = "MarkConversationRead"
 				
-				local function v1(p2, p3, p4)
-					-- upvalues: Callback (upval), v2 (copy)
-					return Callback(v2, p2, p3, p4)
+				v1 = function(p2, p3, p4)
+					-- upvalues: Callback (upval), Str (copy)
+					return Callback(Str, p2, p3, p4)
 				end
 			end
 			return MarkConversationReadFunction(v1, p1)
@@ -131,15 +141,16 @@ return function(Callback)
 		ClearGlobalUnreadCount = function()
 			-- upvalues: Http (copy), Callback (copy)
 			local ClearGlobalUnreadCountFunction = Http.ClearGlobalUnreadCount
+			local v1 = nil
 			
 			if Callback == nil then
-				local v1: ((any, any, any) -> any)? = nil
+				v1 = nil
 			else
-				local v2 = "ClearGlobalUnreadCount"
+				local Str = "ClearGlobalUnreadCount"
 				
-				local function v1(p1, p2, p3)
-					-- upvalues: Callback (upval), v2 (copy)
-					return Callback(v2, p1, p2, p3)
+				v1 = function(p1, p2, p3)
+					-- upvalues: Callback (upval), Str (copy)
+					return Callback(Str, p1, p2, p3)
 				end
 			end
 			return ClearGlobalUnreadCountFunction(v1)
@@ -147,15 +158,16 @@ return function(Callback)
 		RecordModalSequenceResponse = function(p1)
 			-- upvalues: Http (copy), Callback (copy)
 			local RecordModalSequenceResponseFunction = Http.RecordModalSequenceResponse
+			local v1 = nil
 			
 			if Callback == nil then
-				local v1: ((any, any, any) -> any)? = nil
+				v1 = nil
 			else
-				local v2 = "RecordModalSequenceResponse"
+				local Str = "RecordModalSequenceResponse"
 				
-				local function v1(p2, p3, p4)
-					-- upvalues: Callback (upval), v2 (copy)
-					return Callback(v2, p2, p3, p4)
+				v1 = function(p2, p3, p4)
+					-- upvalues: Callback (upval), Str (copy)
+					return Callback(Str, p2, p3, p4)
 				end
 			end
 			return RecordModalSequenceResponseFunction(v1, p1)
@@ -163,15 +175,16 @@ return function(Callback)
 		GetMetadata = function()
 			-- upvalues: Http (copy), Callback (copy)
 			local GetMetadataFunction = Http.GetMetadata
+			local v1 = nil
 			
 			if Callback == nil then
-				local v1: ((any, any, any) -> any)? = nil
+				v1 = nil
 			else
-				local v2 = "GetMetadata"
+				local Str = "GetMetadata"
 				
-				local function v1(p1, p2, p3)
-					-- upvalues: Callback (upval), v2 (copy)
-					return Callback(v2, p1, p2, p3)
+				v1 = function(p1, p2, p3)
+					-- upvalues: Callback (upval), Str (copy)
+					return Callback(Str, p1, p2, p3)
 				end
 			end
 			return GetMetadataFunction(v1)

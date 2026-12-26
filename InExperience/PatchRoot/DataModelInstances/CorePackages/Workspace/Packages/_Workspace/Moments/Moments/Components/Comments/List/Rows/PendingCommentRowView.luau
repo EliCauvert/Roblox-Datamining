@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
@@ -6,7 +9,7 @@ local CommentRowViewModule = require(script.Parent.CommentRow.CommentRowView)
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local InputSize = FoundationModule.Enums.InputSize
-local config = {
+local Config = {
 	retry = "Feature.Moments.Action.Retry",
 	edit = "Feature.Moments.Action.Edit",
 	sending = "Feature.Moments.Label.CommentSending",
@@ -14,14 +17,14 @@ local config = {
 }
 
 return function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), FoundationModule (copy), InputSize (copy), ButtonVariant (copy), CommentRowViewModule (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
-	local v1: number = if Frame.status == "Sending" then 0.5 else 0
-	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(v1)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy), FoundationModule (copy), InputSize (copy), ButtonVariant (copy), CommentRowViewModule (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
+	local A: number = if Frame.status == "Sending" then 0.5 else 0
+	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(A)
 	ReactModule.useEffect(function()
-		-- upvalues: UseBindingResult2 (copy), v1 (copy)
-		UseBindingResult2(v1)
-	end, { v1 })
+		-- upvalues: UseBindingResult2 (copy), A (copy)
+		UseBindingResult2(A)
+	end, { A })
 	local Element = if Frame.status == "OutcomeUnknown" and Frame.onEdit ~= nil then ReactModule.createElement(FoundationModule.View, { tag = "row align-y-center gap-small auto-xy" }, {
 		Retry = if Frame.onRetry == nil then nil else ReactModule.createElement(FoundationModule.Button, {
 			LayoutOrder = 1,

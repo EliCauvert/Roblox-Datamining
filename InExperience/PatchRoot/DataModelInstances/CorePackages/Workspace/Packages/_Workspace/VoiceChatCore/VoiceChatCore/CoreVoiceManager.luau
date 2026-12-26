@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 84.5ms ]]
+
+local RunService = game:GetService("RunService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Players = game:GetService("Players")
@@ -44,12 +47,16 @@ local ConsoleVoiceEnabledIXPLayerValue = game:DefineFastString("ConsoleVoiceEnab
 local SendVoiceCapturedDuringVideoCaptureEvent = game:DefineFastFlag("SendVoiceCapturedDuringVideoCaptureEvent", false)
 game:DefineFastInt("VoiceRewarmReArmCount", 0)
 
-local function _(Object)
+local function findLocalVoiceChatAudioDeviceInput(Object)
 	-- upvalues: UtilsModule (copy), VoiceChatService (copy)
-	return if UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) then UtilsModule.findVoiceChatAudioDeviceInput(Object) else Object:FindFirstChildOfClass("AudioDeviceInput")
+	if UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) then
+		return UtilsModule.findVoiceChatAudioDeviceInput(Object)
+	else
+		return Object:FindFirstChildOfClass("AudioDeviceInput")
+	end
 end
 
-local _ = function(p1)
+local function isLocalVoiceChatAudioDeviceInput(p1) --[[ Line: 72 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: Players (copy), UtilsModule (copy), VoiceChatService (copy)
 	return p1.Player == Players.LocalPlayer and (not UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) or UtilsModule.isVoiceChatAudioDeviceInput(p1))
 end
@@ -96,18 +103,18 @@ local GetFFlagMicConsumerRegistryModule = require(Flags.GetFFlagMicConsumerRegis
 local FFlagMicSyncVoiceDeviceAcrossRejoinModule = require(Flags.FFlagMicSyncVoiceDeviceAcrossRejoin)
 local FFlagVoiceDeferJoinWhileAdPlayingModule = require(Flags.FFlagVoiceDeferJoinWhileAdPlaying)
 local MicInputManagerModule = if GetFFlagCoreMicManagerRefactorModule() then require(script.Parent.MicInputManager) else nil
-local WATCHEDNAMESPACES = ConstantsModule.WATCHED_NAMESPACES
-local WATCHEDMESSAGETYPES = ConstantsModule.WATCHED_MESSAGE_TYPES
-local VOICECHATAVAILABILITY = ConstantsModule.VOICE_CHAT_AVAILABILITY
-local MINVOICECHATAPIVERSIONISCONTEXTENABLED = ConstantsModule.MIN_VOICE_CHAT_API_VERSION_IS_CONTEXT_ENABLED
-local MINVOICECHATAPIVERSIONLOCALMICACTIVITY = ConstantsModule.MIN_VOICE_CHAT_API_VERSION_LOCAL_MIC_ACTIVITY
-local PERMISSIONSTATE = ConstantsModule.PERMISSION_STATE
-local VOICEJOINPROGRESS = ConstantsModule.VOICE_JOIN_PROGRESS
-local FAEENABLED = ConstantsModule.FAE_ENABLED
-local FAESETTINGSTOAST = ConstantsModule.FAE_SETTINGS_TOAST
+local WatchedNamespaces = ConstantsModule.WATCHED_NAMESPACES
+local WatchedMessageTypes = ConstantsModule.WATCHED_MESSAGE_TYPES
+local VoiceChatAvailability = ConstantsModule.VOICE_CHAT_AVAILABILITY
+local MinVoiceChatApiVersionIsContextEnabled = ConstantsModule.MIN_VOICE_CHAT_API_VERSION_IS_CONTEXT_ENABLED
+local MinVoiceChatApiVersionLocalMicActivity = ConstantsModule.MIN_VOICE_CHAT_API_VERSION_LOCAL_MIC_ACTIVITY
+local PermissionState = ConstantsModule.PERMISSION_STATE
+local VoiceJoinProgress = ConstantsModule.VOICE_JOIN_PROGRESS
+local FaeEnabled = ConstantsModule.FAE_ENABLED
+local FaeSettingsToast = ConstantsModule.FAE_SETTINGS_TOAST
 local GetShowAgeVerificationOverlayModule = require(Requests.GetShowAgeVerificationOverlay)
 local GetShowPhoneVerificationUpsellModule = require(Requests.GetShowPhoneVerificationUpsell)
-local config = {
+local Data = {
 	eventName = "VoiceCapturedDuringVideoCapture",
 	description = "Event fired when a video capture has stopped logging if voice was captured",
 	links = "",
@@ -115,7 +122,7 @@ local config = {
 	throttlingPercentage = game:DefineFastInt("VoiceCapturedDuringVideoCaptureThrottlingPercentage", 10000),
 	lastUpdated = { 26, 1, 28 }
 }
-local config1 = {
+local Data1 = {
 	available = nil,
 	canUseServicePromise = nil,
 	userEligible = false,
@@ -131,7 +138,7 @@ local config1 = {
 	permissionPromise = nil,
 	hasOptedToJoinVoiceOnAgeVerification = false,
 	_ageCheckJoinIntentPending = false,
-	permissionState = if GetFFlagJoinWithoutMicPermissionsFunction() then PERMISSIONSTATE.IDLE else nil,
+	permissionState = if GetFFlagJoinWithoutMicPermissionsFunction() then PermissionState.IDLE else nil,
 	recentUsersInteractionData = nil,
 	NotificationService = NotificationService,
 	PermissionsService = PermissionsProtocol.default,
@@ -154,7 +161,7 @@ local config1 = {
 	onPlayerMuteToggled = Instance.new("BindableEvent"),
 	setVoiceUIVisibility = Instance.new("BindableEvent"),
 	communicationPermissionsResult = nil,
-	VoiceJoinProgress = VOICEJOINPROGRESS.Idle,
+	VoiceJoinProgress = VoiceJoinProgress.Idle,
 	VoiceJoinProgressChanged = Instance.new("BindableEvent"),
 	_voiceVolumeEligibilityReported = false,
 	mutedPlayers = {},
@@ -190,30 +197,30 @@ local config1 = {
 	_voiceConsumerAwaitingDevice = false,
 	_voiceConsumerDevice = nil
 }
-local config2 = {
+local Set = {
 	localMuted = true,
 	isTalking = true,
 	permissionState = true
 }
 
-function config1.__index(p1, p2)
-	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), config2 (copy), config1 (copy)
+function Data1.__index(p1, p2)
+	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), Set (copy), Data1 (copy)
 	if GetFFlagCoreMicManagerRefactorModule() then
 		local RawValue = rawget(p1, "micManager")
 		
-		if RawValue and config2[p2] then
+		if RawValue and Set[p2] then
 			return RawValue[p2]
 		end
 	end
-	return config1[p2]
+	return Data1[p2]
 end
 
-function config1.__newindex(p1, Key, p2)
-	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), config2 (copy)
+function Data1.__newindex(p1, Key, p2)
+	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), Set (copy)
 	if GetFFlagCoreMicManagerRefactorModule() then
 		local RawValue = rawget(p1, "micManager")
 		
-		if RawValue and config2[Key] then
+		if RawValue and Set[Key] then
 			RawValue[Key] = p2
 			
 			return
@@ -222,9 +229,9 @@ function config1.__newindex(p1, Key, p2)
 	rawset(p1, Key, p2)
 end
 
-function config1.new(BlockStatusChanged, PermissionsService, HttpRbxApiService, Service, BlockStatusChanged1, NotificationService, AvatarChatService, p1, ThirdPartyUserService, CaptureService, AdService)
-	-- upvalues: UtilsModule (copy), AnalyticsModule (copy), AppStorageService (copy), config1 (copy), WATCHEDMESSAGETYPES (copy), GetFIntThrottleParticipantsUpdateMsModule (copy), Players1 (copy), NewResult (copy), IXPServiceWrapper (copy), VoicePerformanceThrottlingIXPLayerName (copy), ThrottleParticipantsUpdateIXPLayerValue (copy), GetFFlagCoreMicManagerRefactorModule (copy), MicInputManagerModule (copy), FFlagEnableVoiceChatMuteForVideoCaptures (copy), GetFFlagMicConsumerRegistryModule (copy)
-	local self = setmetatable({
+function Data1.new(BlockStatusChanged, PermissionsService, HttpRbxApiService, Service, BlockStatusChanged1, NotificationService, AvatarChatService, p1, ThirdPartyUserService, CaptureService, AdService)
+	-- upvalues: UtilsModule (copy), AnalyticsModule (copy), AppStorageService (copy), Data1 (copy), WatchedMessageTypes (copy), GetFIntThrottleParticipantsUpdateMsModule (copy), Players1 (copy), NewResult (copy), IXPServiceWrapper (copy), VoicePerformanceThrottlingIXPLayerName (copy), ThrottleParticipantsUpdateIXPLayerValue (copy), GetFFlagCoreMicManagerRefactorModule (copy), MicInputManagerModule (copy), FFlagEnableVoiceChatMuteForVideoCaptures (copy), GetFFlagMicConsumerRegistryModule (copy)
+	local Meta = setmetatable({
 		previousSessionId = nil,
 		HttpRbxApiService = HttpRbxApiService,
 		eventEmitter = UtilsModule.EventEmitter.new(),
@@ -242,22 +249,26 @@ function config1.new(BlockStatusChanged, PermissionsService, HttpRbxApiService, 
 		ThirdPartyUserService = ThirdPartyUserService,
 		CaptureService = CaptureService,
 		AdService = AdService
-	}, config1)
+	}, Data1)
 	
-	for _, wATCHEDMESSAGETYPE in WATCHEDMESSAGETYPES do
-		self.SignalREventTable[wATCHEDMESSAGETYPE] = Instance.new("BindableEvent")
+	for _, WatchedMessageType in WatchedMessageTypes do
+		Meta.SignalREventTable[WatchedMessageType] = Instance.new("BindableEvent")
 	end
-	self.shouldThrottleParticipantUpdate = false
-	self.participantsStateThrottleTime = 0
-	self.lastParticipantsStateUpdate = 0
-	self.lastStateUpdateCounter = 0
+	Meta.shouldThrottleParticipantUpdate = false
+	Meta.participantsStateThrottleTime = 0
+	Meta.lastParticipantsStateUpdate = 0
+	Meta.lastStateUpdateCounter = 0
 	
 	if GetFIntThrottleParticipantsUpdateMsModule() > 0 then
 		task.spawn(function()
 			-- upvalues: Players1 (upval), Service (copy), NewResult (upval), IXPServiceWrapper (upval), VoicePerformanceThrottlingIXPLayerName (upval)
 			local Success, Result = pcall(function()
 				-- upvalues: Players1 (upval), Service (upval)
-				return if Players1.LocalPlayer then Service:IsVoiceEnabledForUserIdAsync(Players1.LocalPlayer.UserId) else false
+				if Players1.LocalPlayer then
+					return Service:IsVoiceEnabledForUserIdAsync(Players1.LocalPlayer.UserId)
+				else
+					return false
+				end
 			end)
 			
 			if not Success then
@@ -269,124 +280,124 @@ function config1.new(BlockStatusChanged, PermissionsService, HttpRbxApiService, 
 				IXPServiceWrapper:LogUserLayerExposure(VoicePerformanceThrottlingIXPLayerName)
 			end
 		end)
-		self.participantsStateThrottleTime = GetFIntThrottleParticipantsUpdateMsModule() / 1000
+		Meta.participantsStateThrottleTime = GetFIntThrottleParticipantsUpdateMsModule() / 1000
 		local Success, Result = pcall(function()
 			-- upvalues: IXPServiceWrapper (upval), VoicePerformanceThrottlingIXPLayerName (upval)
 			return IXPServiceWrapper:GetLayerData(VoicePerformanceThrottlingIXPLayerName)
 		end)
 		
 		if Success and Result and Result[ThrottleParticipantsUpdateIXPLayerValue] then
-			self.shouldThrottleParticipantUpdate = true
+			Meta.shouldThrottleParticipantUpdate = true
 		end
 	end
 	if GetFFlagCoreMicManagerRefactorModule() then
-		self.micManager = MicInputManagerModule.new({
+		Meta.micManager = MicInputManagerModule.new({
 			log = NewResult,
 			callbacks = {
 				emitGetPermissions = function(p2, p3, p4, p5)
-					-- upvalues: self (copy)
-					self:emit("GetPermissions", p2, p3, p4, p5)
+					-- upvalues: Meta (copy)
+					Meta:emit("GetPermissions", p2, p3, p4, p5)
 				end,
 				emitOnPermissionRequested = function()
-					-- upvalues: self (copy)
-					self:emit("OnPermissionRequested")
+					-- upvalues: Meta (copy)
+					Meta:emit("OnPermissionRequested")
 				end,
 				emitOnRequestMicPermissionResolved = function()
-					-- upvalues: self (copy)
-					self:emit("OnRequestMicPermissionResolved")
+					-- upvalues: Meta (copy)
+					Meta:emit("OnRequestMicPermissionResolved")
 				end,
 				emitOnRequestMicPermissionRejected = function()
-					-- upvalues: self (copy)
-					self:emit("OnRequestMicPermissionRejected")
+					-- upvalues: Meta (copy)
+					Meta:emit("OnRequestMicPermissionRejected")
 				end,
 				emitOnShowDataConsentToast = function()
-					-- upvalues: self (copy)
-					self:emit("OnShowDataConsentToast")
+					-- upvalues: Meta (copy)
+					Meta:emit("OnShowDataConsentToast")
 				end,
 				emitOnMicPermissionDeniedToast = function()
-					-- upvalues: self (copy)
-					self:emit("OnMicPermissionDeniedToast")
+					-- upvalues: Meta (copy)
+					Meta:emit("OnMicPermissionDeniedToast")
 				end,
 				emitOnMicFirstUnmutePrivacy = function()
-					-- upvalues: self (copy)
-					self:emit("OnMicFirstUnmutePrivacy")
+					-- upvalues: Meta (copy)
+					Meta:emit("OnMicFirstUnmutePrivacy")
 				end,
 				getAudioDevices = function()
-					-- upvalues: self (copy)
-					return self.audioDevices
+					-- upvalues: Meta (copy)
+					return Meta.audioDevices
 				end,
 				getSendMuteEvent = function()
-					-- upvalues: self (copy)
-					return self:GetSendMuteEvent()
+					-- upvalues: Meta (copy)
+					return Meta:GetSendMuteEvent()
 				end,
 				isSignalActive = function(UserId)
-					-- upvalues: self (copy)
-					return self:IsSignalActive(UserId)
+					-- upvalues: Meta (copy)
+					return Meta:IsSignalActive(UserId)
 				end,
 				reportVoiceMuteSelf = function(p2)
-					-- upvalues: self (copy)
-					self.Analytics:reportVoiceMuteSelf(p2)
+					-- upvalues: Meta (copy)
+					Meta.Analytics:reportVoiceMuteSelf(p2)
 				end,
 				getJoinWithVoiceMuteData = function(p2)
-					-- upvalues: self (copy)
-					return self:JoinWithVoiceMuteData(p2)
+					-- upvalues: Meta (copy)
+					return Meta:JoinWithVoiceMuteData(p2)
 				end,
 				recordExperienceJoinMicPerm = function(p2)
-					-- upvalues: self (copy)
-					self:RecordExperienceJoinMicPermissionStatus(p2)
+					-- upvalues: Meta (copy)
+					Meta:RecordExperienceJoinMicPermissionStatus(p2)
 				end,
 				reportJoinFailed = function(p2, p3)
-					-- upvalues: self (copy), AnalyticsModule (upval)
-					self:_reportJoinFailed(p2, p3 or AnalyticsModule.ERROR)
+					-- upvalues: Meta (copy), AnalyticsModule (upval)
+					Meta:_reportJoinFailed(p2, p3 or AnalyticsModule.ERROR)
 				end,
 				requestPermissions = function(p2)
-					-- upvalues: self (copy)
-					return self.PermissionsService:requestPermissions(p2)
+					-- upvalues: Meta (copy)
+					return Meta.PermissionsService:requestPermissions(p2)
 				end,
 				getPassInitErrorInPromiseReject = function()
-					-- upvalues: self (copy)
-					return self.options.passInitErrorInPromiseReject
+					-- upvalues: Meta (copy)
+					return Meta.options.passInitErrorInPromiseReject
 				end,
 				onVoiceCapturedDuringVideoCapture = function(p2)
-					-- upvalues: FFlagEnableVoiceChatMuteForVideoCaptures (upval), self (copy)
-					if FFlagEnableVoiceChatMuteForVideoCaptures and self.CaptureService:IsCapturingVideo() then
-						self.voiceCapturedDuringVideoCapture = self.voiceCapturedDuringVideoCapture or p2
+					-- upvalues: FFlagEnableVoiceChatMuteForVideoCaptures (upval), Meta (copy)
+					if FFlagEnableVoiceChatMuteForVideoCaptures and Meta.CaptureService:IsCapturingVideo() then
+						Meta.voiceCapturedDuringVideoCapture = Meta.voiceCapturedDuringVideoCapture or p2
 					end
 				end,
 				getService = function()
-					-- upvalues: self (copy)
-					return self.service
+					-- upvalues: Meta (copy)
+					return Meta.service
 				end
 			}
 		})
-		self.muteChanged = self.micManager.muteChanged
-		self.talkingChanged = self.micManager.talkingChanged
+		Meta.muteChanged = Meta.micManager.muteChanged
+		Meta.talkingChanged = Meta.micManager.talkingChanged
 		
 		if GetFFlagMicConsumerRegistryModule() then
-			self.hasConsumersChanged = self.micManager.hasConsumersChanged
-			self.micManager:SetupDeveloperDeviceTracking()
+			Meta.hasConsumersChanged = Meta.micManager.hasConsumersChanged
+			Meta.micManager:SetupDeveloperDeviceTracking()
 		end
 	end
-	return self
+	return Meta
 end
 
-function config1:emit(p2, ...)
+function Data1:emit(p2, ...)
 	self.eventEmitter:emit(p2, ...)
 end
 
-function config1:subscribe(p2, p3)
+function Data1:subscribe(p2, p3)
 	self.eventEmitter:addListener(p2, p3)
 end
 
-function config1:unsubscribe(p2, p3)
+function Data1:unsubscribe(p2, p3)
 	self.eventEmitter:removeListener(p2, p3)
 end
 
-function config1:unsubscribeAll()
+function Data1:unsubscribeAll()
 	self.eventEmitter:removeAllListeners()
 end
 
-function config1.CheckCallStateWithPromise(p2)
+function Data1.CheckCallStateWithPromise(p2)
 	-- upvalues: Default (copy), NewResult (copy), Enums (copy)
 	return Default:getCallState():andThen(function(Result)
 		-- upvalues: NewResult (upval), Enums (upval), p2 (copy)
@@ -403,7 +414,7 @@ function config1.CheckCallStateWithPromise(p2)
 	end)
 end
 
-function config1.CheckCallState(p2)
+function Data1.CheckCallState(p2)
 	-- upvalues: NewResult (copy), Default (copy), Enums (copy)
 	NewResult:trace("Checking user call state")
 	local Success, Result = pcall(function()
@@ -428,12 +439,12 @@ function config1.CheckCallState(p2)
 	end
 end
 
-function config1._GetShowAgeVerificationOverlay(p2, p3)
+function Data1._GetShowAgeVerificationOverlay(p2, p3)
 	-- upvalues: GetShowAgeVerificationOverlayModule (copy), UtilsModule (copy)
 	return GetShowAgeVerificationOverlayModule(UtilsModule.bind(p2, "GetRequest"), tostring(game.GameId), tostring(game.PlaceId), p3)
 end
 
-function config1:FetchAgeVerificationOverlay(p2)
+function Data1:FetchAgeVerificationOverlay(p2)
 	-- upvalues: PromiseModule (copy)
 	if not self._getShowAgeVerificationOverlayResult then
 		if not self._getShowAgeVerificationOverlayPromise then
@@ -448,32 +459,32 @@ function config1:FetchAgeVerificationOverlay(p2)
 	return self._getShowAgeVerificationOverlayResult
 end
 
-function config1._GetShowPhoneVerificationUpsell(p2, p3, p4)
+function Data1._GetShowPhoneVerificationUpsell(p2, p3, p4)
 	-- upvalues: GetShowPhoneVerificationUpsellModule (copy), UtilsModule (copy)
 	return (GetShowPhoneVerificationUpsellModule(UtilsModule.bind(p2, "GetRequest"), tostring(game.GameId), p3, p4))
 end
 
-function config1:FetchPhoneVerificationUpsell(EXITCONFIRMATIONPHONEUPSELLIXPLAYER, Timestamp, p2)
+function Data1:FetchPhoneVerificationUpsell(ExitConfirmationPhoneUpsellIxpLayer, Timestamp, p2)
 	-- upvalues: PromiseModule (copy), ConstantsModule (copy)
 	if not self._getShowPhoneVerificationUpsellResult then
 		self._getShowPhoneVerificationUpsellResult = {}
 		self._getShowPhoneVerificationUpsellPromise = {}
 	end
-	if not self._getShowPhoneVerificationUpsellResult[EXITCONFIRMATIONPHONEUPSELLIXPLAYER] or p2 then
-		if not self._getShowPhoneVerificationUpsellPromise[EXITCONFIRMATIONPHONEUPSELLIXPLAYER] or p2 then
-			self._getShowPhoneVerificationUpsellPromise[EXITCONFIRMATIONPHONEUPSELLIXPLAYER] = PromiseModule.new(function(Callback: () -> (), _)
-				-- upvalues: self (copy), EXITCONFIRMATIONPHONEUPSELLIXPLAYER (copy), Timestamp (copy), ConstantsModule (upval)
-				local ShowPhoneVerificationUpsell = self:_GetShowPhoneVerificationUpsell(EXITCONFIRMATIONPHONEUPSELLIXPLAYER, Timestamp)
-				self._getShowPhoneVerificationUpsellResult[EXITCONFIRMATIONPHONEUPSELLIXPLAYER] = if type(ShowPhoneVerificationUpsell) == "table" and ShowPhoneVerificationUpsell.valueProp ~= nil then ShowPhoneVerificationUpsell.valueProp else ConstantsModule.PHONE_UPSELL_VOICE_CHAT_PROP.None
+	if not self._getShowPhoneVerificationUpsellResult[ExitConfirmationPhoneUpsellIxpLayer] or p2 then
+		if not self._getShowPhoneVerificationUpsellPromise[ExitConfirmationPhoneUpsellIxpLayer] or p2 then
+			self._getShowPhoneVerificationUpsellPromise[ExitConfirmationPhoneUpsellIxpLayer] = PromiseModule.new(function(Callback: () -> (), _)
+				-- upvalues: self (copy), ExitConfirmationPhoneUpsellIxpLayer (copy), Timestamp (copy), ConstantsModule (upval)
+				local ShowPhoneVerificationUpsell = self:_GetShowPhoneVerificationUpsell(ExitConfirmationPhoneUpsellIxpLayer, Timestamp)
+				self._getShowPhoneVerificationUpsellResult[ExitConfirmationPhoneUpsellIxpLayer] = if type(ShowPhoneVerificationUpsell) == "table" and ShowPhoneVerificationUpsell.valueProp ~= nil then ShowPhoneVerificationUpsell.valueProp else ConstantsModule.PHONE_UPSELL_VOICE_CHAT_PROP.None
 				Callback()
 			end)
 		end
-		self._getShowPhoneVerificationUpsellPromise[EXITCONFIRMATIONPHONEUPSELLIXPLAYER]:await()
+		self._getShowPhoneVerificationUpsellPromise[ExitConfirmationPhoneUpsellIxpLayer]:await()
 	end
-	return self._getShowPhoneVerificationUpsellResult[EXITCONFIRMATIONPHONEUPSELLIXPLAYER]
+	return self._getShowPhoneVerificationUpsellResult[ExitConfirmationPhoneUpsellIxpLayer]
 end
 
-function config1:DisablePhoneVerificationUpsell()
+function Data1:DisablePhoneVerificationUpsell()
 	-- upvalues: CryoModule (copy), ConstantsModule (copy)
 	self._getShowPhoneVerificationUpsellResult = CryoModule.Dictionary.map(self._getShowPhoneVerificationUpsellResult, function()
 		-- upvalues: ConstantsModule (upval)
@@ -481,12 +492,12 @@ function config1:DisablePhoneVerificationUpsell()
 	end)
 end
 
-function config1:GetNudgeAnalyticsData()
+function Data1:GetNudgeAnalyticsData()
 	-- upvalues: Players (copy)
 	return Players.LocalPlayer.UserId, self:GetSessionId()
 end
 
-function config1:avatarChatUserAndPlaceSettingsValueOfClientFeatures(p2)
+function Data1:avatarChatUserAndPlaceSettingsValueOfClientFeatures(p2)
 	-- upvalues: GetFFlagEnableVoiceSignalFunction (copy)
 	return {
 		universePlaceVoiceEnabledSettings = {
@@ -507,13 +518,17 @@ function config1:avatarChatUserAndPlaceSettingsValueOfClientFeatures(p2)
 	}
 end
 
-function config1:resolveAvatarChatUserAndPlaceSettings()
+function Data1:resolveAvatarChatUserAndPlaceSettings()
 	local Success, Result = pcall(self.AvatarChatService.GetClientFeaturesAsync, self.AvatarChatService)
 	
-	return if Success then self:avatarChatUserAndPlaceSettingsValueOfClientFeatures(Result) else nil
+	if Success then
+		return self:avatarChatUserAndPlaceSettingsValueOfClientFeatures(Result)
+	else
+		return nil
+	end
 end
 
-function config1.GetRequest(p2, ApiUrl, _)
+function Data1.GetRequest(p2, ApiUrl, _)
 	-- upvalues: HttpService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: p2 (copy), ApiUrl (copy), HttpService (upval)
@@ -523,7 +538,7 @@ function config1.GetRequest(p2, ApiUrl, _)
 	return Success and Result
 end
 
-function config1.PostUserVoiceConnectionStatus(p2, IsUserVoiceConnected)
+function Data1.PostUserVoiceConnectionStatus(p2, IsUserVoiceConnected)
 	-- upvalues: HttpService (copy), ConstantsModule (copy)
 	local Success, _ = pcall(function()
 		-- upvalues: HttpService (upval), IsUserVoiceConnected (copy), p2 (copy), ConstantsModule (upval)
@@ -533,7 +548,7 @@ function config1.PostUserVoiceConnectionStatus(p2, IsUserVoiceConnected)
 	return Success
 end
 
-function config1.GetVoiceAnalyticsData(p2)
+function Data1.GetVoiceAnalyticsData(p2)
 	-- upvalues: RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy)
 	return {
 		micAvailability = "",
@@ -544,13 +559,13 @@ function config1.GetVoiceAnalyticsData(p2)
 	}
 end
 
-function config1:RecordExperienceJoinMicPermissionStatus(p2)
-	-- upvalues: PermissionsProtocol (copy), PERMISSIONSTATE (copy)
+function Data1:RecordExperienceJoinMicPermissionStatus(p2)
+	-- upvalues: PermissionsProtocol (copy), PermissionState (copy)
 	local VoiceAnalyticsData = self:GetVoiceAnalyticsData()
 	
 	if p2 == nil or typeof(p2) ~= "table" then
 		if self.permissionState then
-			if self.permissionState == PERMISSIONSTATE.LISTEN_AND_TALK then
+			if self.permissionState == PermissionState.LISTEN_AND_TALK then
 				VoiceAnalyticsData.micAvailability = "Granted"
 			else
 				VoiceAnalyticsData.micAvailability = "Denied"
@@ -564,60 +579,64 @@ function config1:RecordExperienceJoinMicPermissionStatus(p2)
 	self.Analytics:reportVoiceEvents("experienceJoinDeviceMicPermissionEvent", VoiceAnalyticsData)
 end
 
-function config1.CheckCaptureMute(p2)
+function Data1:CheckCaptureMute()
 	-- upvalues: GetFFlagEnableVoiceChatMuteForVideoCapturesFunction (copy)
-	return if GetFFlagEnableVoiceChatMuteForVideoCapturesFunction() then p2.CaptureService:IsCapturingVideo() else false
+	if GetFFlagEnableVoiceChatMuteForVideoCapturesFunction() then
+		return self.CaptureService:IsCapturingVideo()
+	else
+		return false
+	end
 end
 
-function config1:ToggleMuteSome(List, p2, GroupType, Context)
+function Data1:ToggleMuteSome(List, p2, GroupType, Context)
 	-- upvalues: VoiceChatService (copy), EnableMutedByLocalUserEngineFeature (copy), Players (copy)
 	self:ensureInitialized("mute some players")
 	self._mutedAnyone = true
-	local t = {}
-	local P74 = p2 or self:CheckCaptureMute()
+	local T = {}
+	local p3 = p2 or self:CheckCaptureMute()
 	
-	for i, value in List do
+	for i, Value in List do
 		if VoiceChatService.UseNewAudioApi then
-			t[value] = true
-			self.mutedPlayers[value] = P74
+			T[Value] = true
+			self.mutedPlayers[Value] = p3
 		else
-			self.service:SubscribePause(value, P74)
+			self.service:SubscribePause(Value, p3)
 		end
-		local Participant = self.participants[tostring(value)]
+		local Participant = self.participants[tostring(Value)]
 		
 		if Participant then
-			Participant.isMutedLocally = P74
+			Participant.isMutedLocally = p3
 			self.participantsUpdate:Fire(self.participants)
 		end
 	end
 	if VoiceChatService.UseNewAudioApi then
 		for i in self.audioDevices do
-			if i.Player and t[i.Player.UserId] then
+			if i.Player and T[i.Player.UserId] then
 				if EnableMutedByLocalUserEngineFeature and i.Player ~= Players.LocalPlayer then
-					i.MutedByLocalUser = P74
+					i.MutedByLocalUser = p3
 				else
-					i.Active = not P74
+					i.Active = not p3
 				end
 			end
 		end
 	end
 	if GroupType and Context then
-		self.Analytics:reportVoiceMuteGroup((self:JoinWithVoiceMuteData({ groupType = GroupType, context = Context, muted = P74 })))
+		self.Analytics:reportVoiceMuteGroup((self:JoinWithVoiceMuteData({ groupType = GroupType, context = Context, muted = p3 })))
 	end
 end
 
-function config1:GetMutedAnyone()
+function Data1:GetMutedAnyone()
 	return self._mutedAnyone
 end
 
-function config1:RecordGameSettingsOpened()
+function Data1:RecordGameSettingsOpened()
 	-- upvalues: v2 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy)
 	if v2 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature and self._voiceJoinTimestampMs and not self._gameSettingsOpenedTimestampMs then
 		self._gameSettingsOpenedTimestampMs = DateTime.now().UnixTimestampMillis
 	end
 end
 
-function config1:ResetVoiceVolumeImpressionsSession()
+function Data1:ResetVoiceVolumeImpressionsSession()
 	-- upvalues: v2 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy)
 	if v2 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature then
 		self._voiceJoinTimestampMs = nil
@@ -626,24 +645,23 @@ function config1:ResetVoiceVolumeImpressionsSession()
 	end
 end
 
-function config1:ReportVoiceVolumeImpressionsIfNeeded()
+function Data1:ReportVoiceVolumeImpressionsIfNeeded()
 	-- upvalues: v2 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy)
 	if v2 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature and self._voiceJoinTimestampMs and self._voiceVolumeSliderEligibleAtJoin then
+		local HasGameSettingsOpenedTimestampMs = self._gameSettingsOpenedTimestampMs ~= nil
 		local VoiceAnalyticsData = self:GetVoiceAnalyticsData()
 		self.Analytics:reportVoiceVolumeImpressions({
 			playSessionId = VoiceAnalyticsData.playSessionId,
 			voiceSessionId = VoiceAnalyticsData.voiceSessionId,
-			sliderSeen = self._gameSettingsOpenedTimestampMs ~= nil,
+			sliderSeen = HasGameSettingsOpenedTimestampMs,
 			voiceJoinTimestampMs = self._voiceJoinTimestampMs,
 			sliderSeenTimestampMs = self._gameSettingsOpenedTimestampMs
 		})
 		self:ResetVoiceVolumeImpressionsSession()
-		
-		return
 	end
 end
 
-function config1:ToggleMutePlayer(UserId, Context)
+function Data1:ToggleMutePlayer(UserId, Context)
 	-- upvalues: VoiceChatService (copy), NewResult (copy), UtilsModule (copy), GetFFlagEnableFtuxExitOnMuteToggleModule (copy), EnableMutedByLocalUserEngineFeature (copy), Players (copy)
 	self:ensureInitialized("mute player " .. UserId)
 	self._mutedAnyone = true
@@ -656,14 +674,14 @@ function config1:ToggleMutePlayer(UserId, Context)
 	if VoiceChatService.UseNewAudioApi then
 		self.mutedPlayers[UserId] = Inverted
 		
-		for audioDevice in self.audioDevices do
-			if audioDevice.Player and audioDevice.Player.UserId == UserId then
-				if EnableMutedByLocalUserEngineFeature and audioDevice.Player ~= Players.LocalPlayer then
-					audioDevice.MutedByLocalUser = Inverted
+		for AudioDevice in self.audioDevices do
+			if AudioDevice.Player and AudioDevice.Player.UserId == UserId then
+				if EnableMutedByLocalUserEngineFeature and AudioDevice.Player ~= Players.LocalPlayer then
+					AudioDevice.MutedByLocalUser = Inverted
 				else
 					local Participant = self.participants[tostring(UserId)]
 					local NoIsMuted: boolean = Participant and not Participant.isMuted
-					audioDevice.Active = not Inverted and NoIsMuted
+					AudioDevice.Active = not Inverted and NoIsMuted
 				end
 			end
 		end
@@ -671,9 +689,9 @@ function config1:ToggleMutePlayer(UserId, Context)
 	else
 		self.service:SubscribePause(UserId, Inverted)
 	end
-	for _, participant in pairs(self.participants) do
-		if participant.userId == UserId then
-			participant.isMutedLocally = Inverted
+	for _, Participant in pairs(self.participants) do
+		if Participant.userId == UserId then
+			Participant.isMutedLocally = Inverted
 			self.participantsUpdate:Fire(self.participants)
 		end
 	end
@@ -686,64 +704,64 @@ function config1:ToggleMutePlayer(UserId, Context)
 	end
 end
 
-function config1:MuteAll(p3, Context)
+function Data1:MuteAll(p4, Context)
 	-- upvalues: VoiceChatService (copy), NewResult (copy), VoiceChatMuteAllSyncMutedPlayers (copy), Players (copy), EnableMutedByLocalUserEngineFeature (copy), ConstantsModule (copy)
 	self:ensureInitialized("mute all")
 	self._mutedAnyone = true
-	local P85 = p3 or self:CheckCaptureMute()
+	local p5 = p4 or self:CheckCaptureMute()
 	
 	if VoiceChatService.UseNewAudioApi then
-		self.muteAll = P85
-		NewResult:trace("Setting self mute all to {} context: {}", P85, Context)
+		self.muteAll = p5
+		NewResult:trace("Setting self mute all to {} context: {}", p5, Context)
 		
-		if VoiceChatMuteAllSyncMutedPlayers and not P85 then
+		if VoiceChatMuteAllSyncMutedPlayers and not p5 then
 			table.clear(self.mutedPlayers)
 		end
-		for audioDevice in self.audioDevices do
-			if audioDevice.Player and audioDevice.Player ~= Players.LocalPlayer then
-				NewResult:debug("Local muting {} to '{} = {}'", audioDevice.Player.Name, audioDevice.Active, P85)
+		for AudioDevice in self.audioDevices do
+			if AudioDevice.Player and AudioDevice.Player ~= Players.LocalPlayer then
+				NewResult:debug("Local muting {} to '{} = {}'", AudioDevice.Player.Name, AudioDevice.Active, p5)
 				
 				if EnableMutedByLocalUserEngineFeature then
-					audioDevice.MutedByLocalUser = P85
+					AudioDevice.MutedByLocalUser = p5
 					
 					if VoiceChatMuteAllSyncMutedPlayers then
-						self.mutedPlayers[audioDevice.Player.UserId] = P85
+						self.mutedPlayers[AudioDevice.Player.UserId] = p5
 					end
 				else
-					local UserId = audioDevice.Player.UserId
-					self.mutedPlayers[UserId] = P85
+					local UserId = AudioDevice.Player.UserId
+					self.mutedPlayers[UserId] = p5
 					local Participant = self.participants[tostring(UserId)]
 					local NoIsMuted: boolean = Participant and not Participant.isMuted
-					audioDevice.Active = not P85 and NoIsMuted
+					AudioDevice.Active = not p5 and NoIsMuted
 				end
 			end
 		end
 	else
-		self.service:SubscribePauseAll(P85)
+		self.service:SubscribePauseAll(p5)
 	end
-	for _, participant in pairs(self.participants) do
-		participant.isMutedLocally = P85
+	for _, Participant in pairs(self.participants) do
+		Participant.isMutedLocally = p5
 		self.participantsUpdate:Fire(self.participants)
 	end
-	self.muteAllChanged:Fire(P85)
+	self.muteAllChanged:Fire(p5)
 	
 	if Context then
 		self.Analytics:reportVoiceMuteGroup((self:JoinWithVoiceMuteData({
 			groupType = ConstantsModule.VOICE_GROUP_TYPE.ALL,
 			context = Context,
-			muted = P85
+			muted = p5
 		})))
 	end
 end
 
-function config1:FetchVoicePermissions()
+function Data1:FetchVoicePermissions()
 	if not self.communicationPermissionsResult then
 		self.communicationPermissionsResult = self:resolveAvatarChatUserAndPlaceSettings()
 	end
 	return self.communicationPermissionsResult
 end
 
-function config1:verifyUniverseAndPlaceCanUseVoice()
+function Data1:verifyUniverseAndPlaceCanUseVoice()
 	-- upvalues: GetFFlagAvatarChatServiceEnabledFunction (copy), GetFFlagVoiceChatServiceManagerUseAvatarChatModule (copy), AnalyticsModule (copy)
 	local ResolveAvatarChatUserAndPlaceSettingsResult = if GetFFlagAvatarChatServiceEnabledFunction() and GetFFlagVoiceChatServiceManagerUseAvatarChatModule() then self:resolveAvatarChatUserAndPlaceSettings() else self:FetchAgeVerificationOverlay()
 	
@@ -758,7 +776,7 @@ function config1:verifyUniverseAndPlaceCanUseVoice()
 	end
 end
 
-function config1:IsUserInFTUX(): boolean
+function Data1:IsUserInFTUX(): boolean
 	-- upvalues: GetFFlagSeamlessVoiceFTUXFunction (copy), GetFFlagCheckUniversePlaceBeforeSuspendingFunction (copy), NewResult (copy)
 	if not GetFFlagSeamlessVoiceFTUXFunction() then
 		return false
@@ -788,7 +806,7 @@ function config1:IsUserInFTUX(): boolean
 	end
 end
 
-function config1:isEnableDefaultVoiceOnForPlace()
+function Data1:isEnableDefaultVoiceOnForPlace()
 	-- upvalues: VoiceChatService (copy)
 	if not game:IsLoaded() then
 		game.Loaded:Wait()
@@ -796,7 +814,7 @@ function config1:isEnableDefaultVoiceOnForPlace()
 	return VoiceChatService.UseNewAudioApi or VoiceChatService.EnableDefaultVoice
 end
 
-function config1:verifyPlaceCanUseVoice(UniversePlaceVoiceEnabledSettings, VoiceSettings): boolean
+function Data1:verifyPlaceCanUseVoice(UniversePlaceVoiceEnabledSettings, VoiceSettings): boolean
 	-- upvalues: AnalyticsModule (copy)
 	if not UniversePlaceVoiceEnabledSettings or not VoiceSettings then
 		self:_reportJoinFailed("invalidResponse", AnalyticsModule.ERROR)
@@ -819,26 +837,26 @@ function config1:verifyPlaceCanUseVoice(UniversePlaceVoiceEnabledSettings, Voice
 	end
 end
 
-function config1:EligibleForFaeUpsell()
-	-- upvalues: FAEENABLED (copy)
+function Data1:EligibleForFaeUpsell()
+	-- upvalues: FaeEnabled (copy)
 	local AgeVerificationOverlay = self:FetchAgeVerificationOverlay()
 	
 	if AgeVerificationOverlay and type(AgeVerificationOverlay) == "table" then
 		local IsPlaceEnabledForVoice = AgeVerificationOverlay.universePlaceVoiceEnabledSettings.isPlaceEnabledForVoice
 		
-		return AgeVerificationOverlay.inExperienceFaeUpsell == FAEENABLED and IsPlaceEnabledForVoice
+		return AgeVerificationOverlay.inExperienceFaeUpsell == FaeEnabled and IsPlaceEnabledForVoice
 	else
 		return false
 	end
 end
 
-function config1:OptUserToJoinVoice()
+function Data1:OptUserToJoinVoice()
 	-- upvalues: NewResult (copy)
 	NewResult:debug("Opting user to join voice on age verification")
 	self.hasOptedToJoinVoiceOnAgeVerification = true
 end
 
-function config1:SetupFAECompleteListener()
+function Data1:SetupFAECompleteListener()
 	-- upvalues: NewResult (copy), FFlagAgeCheckJoinIntentUnmutes (copy), FFlagFaeEnablesVoiceDevice (copy)
 	NewResult:debug("Setting up FAE complete listener")
 	
@@ -873,23 +891,23 @@ function config1:SetupFAECompleteListener()
 				elseif self:_isValidAgeVerificationOverlayData(self._getShowAgeVerificationOverlayResult) then
 					self:emit("OnAgeCheckCompletedWithoutVoice")
 				end
-				return
 			end
 		end)
 	end
 end
 
-function config1:ConsumeAgeCheckJoinIntent()
+function Data1:ConsumeAgeCheckJoinIntent()
+	local AgeCheckJoinIntentPending = self._ageCheckJoinIntentPending
 	self._ageCheckJoinIntentPending = false
 	
-	return self._ageCheckJoinIntentPending
+	return AgeCheckJoinIntentPending
 end
 
-function config1:_enableVoiceThenRejoinWhenUserAudioEnabled()
+function Data1:_enableVoiceThenRejoinWhenUserAudioEnabled()
 	-- upvalues: NewResult (copy)
 	local AvatarChatService = self.AvatarChatService
 	
-	local function _()
+	local function isUserAudioEnabled()
 		-- upvalues: AvatarChatService (copy)
 		return AvatarChatService:IsEnabled(AvatarChatService.ClientFeatures, Enum.AvatarChatServiceFeature.UserAudio)
 	end
@@ -900,7 +918,7 @@ function config1:_enableVoiceThenRejoinWhenUserAudioEnabled()
 	end
 	local Flag = false
 	
-	local _ = function()
+	local function rejoin() --[[ Line: 1148 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Flag (ref), self (copy), NewResult (upval)
 		if Flag then return end
 		Flag = true
@@ -933,27 +951,18 @@ function config1:_enableVoiceThenRejoinWhenUserAudioEnabled()
 	AvatarChatService:EnableVoice()
 	
 	if AvatarChatService:IsEnabled(AvatarChatService.ClientFeatures, Enum.AvatarChatServiceFeature.UserAudio) then
-		if not Flag then
-			Flag = true
-			
-			if self._userAudioEnabledConnection then
-				self._userAudioEnabledConnection:Disconnect()
-				self._userAudioEnabledConnection = nil
-			end
-			NewResult:debug("UserAudio enabled, attempting voice rejoin")
-			self.attemptVoiceRejoin:Fire()
-		end
+		rejoin()
 	else
 		NewResult:debug("Waiting for UserAudio before voice rejoin")
 	end
 end
 
-function config1:EligibleForAgeCheckToast(): boolean
-	-- upvalues: FAESETTINGSTOAST (copy)
+function Data1:EligibleForAgeCheckToast(): boolean
+	-- upvalues: FaeSettingsToast (copy)
 	local AgeVerificationOverlay = self:FetchAgeVerificationOverlay()
 	
 	if AgeVerificationOverlay and type(AgeVerificationOverlay) == "table" then
-		local IsInExperienceFaeUpsellMatch = AgeVerificationOverlay.inExperienceFaeUpsell == FAESETTINGSTOAST
+		local IsInExperienceFaeUpsellMatch = AgeVerificationOverlay.inExperienceFaeUpsell == FaeSettingsToast
 		
 		return AgeVerificationOverlay.universePlaceVoiceEnabledSettings.isPlaceEnabledForVoice and (self:isEnableDefaultVoiceOnForPlace() and IsInExperienceFaeUpsellMatch)
 	else
@@ -961,8 +970,8 @@ function config1:EligibleForAgeCheckToast(): boolean
 	end
 end
 
-function config1:userAndPlaceCanUseVoice()
-	-- upvalues: GetFFlagAvatarChatServiceEnabledFunction (copy), GetFFlagVoiceChatServiceManagerUseAvatarChatModule (copy), GetShowAgeVerificationOverlayModule (copy), UtilsModule (copy), AnalyticsModule (copy), NewResult (copy), GetFFlagEnableVoiceSignalFunction (copy), GetFFlagEnableInExpPhoneVoiceUpsellEntrypointsFunction (copy), ConstantsModule (copy), VOICEJOINPROGRESS (copy), FFlagReactiveVoiceRestrictionsUFR (copy)
+function Data1:userAndPlaceCanUseVoice()
+	-- upvalues: GetFFlagAvatarChatServiceEnabledFunction (copy), GetFFlagVoiceChatServiceManagerUseAvatarChatModule (copy), GetShowAgeVerificationOverlayModule (copy), UtilsModule (copy), AnalyticsModule (copy), NewResult (copy), GetFFlagEnableVoiceSignalFunction (copy), GetFFlagEnableInExpPhoneVoiceUpsellEntrypointsFunction (copy), ConstantsModule (copy), VoiceJoinProgress (copy), FFlagReactiveVoiceRestrictionsUFR (copy)
 	if self.ThirdPartyUserService ~= nil and self.ThirdPartyUserService:IsChatRestrictionSupported() and self.ThirdPartyUserService:GetVoiceChatRestrictionStatus() ~= Enum.ChatRestrictionStatus.NotRestricted then
 		return false
 	end
@@ -990,16 +999,17 @@ function config1:userAndPlaceCanUseVoice()
 		local IsPhoneVerificationUpsellMatch: boolean = GetFFlagEnableInExpPhoneVoiceUpsellEntrypointsFunction() and (not self:UserVoiceEnabled() and (not VoiceSettings.isUserVerifiedForVoice and (self:FetchPhoneVerificationUpsell(ConstantsModule.IN_EXP_PHONE_UPSELL_IXP_LAYER) == ConstantsModule.PHONE_UPSELL_VOICE_CHAT_PROP.VoiceChat or Timestamp and self:FetchPhoneVerificationUpsell(ConstantsModule.EXIT_CONFIRMATION_PHONE_UPSELL_IXP_LAYER, Timestamp) == ConstantsModule.PHONE_UPSELL_VOICE_CHAT_PROP.VoiceChat)))
 		
 		if self:UserEligibleForInExperienceUpsell() or IsPhoneVerificationUpsellMatch then
-			self:ChangeVoiceJoinProgress(VOICEJOINPROGRESS.Suspended)
+			self:ChangeVoiceJoinProgress(VoiceJoinProgress.Suspended)
 		end
 		local VoiceConnectCookie = self:GetVoiceConnectCookie()
+		local IsVoiceConnectCookieMatch: boolean = self:HasSeamlessVoiceFeature(ConstantsModule.SeamlessVoiceFeatures.DeferConnection) and VoiceConnectCookie == ""
 		local IsFalse: boolean = self:IsSeamlessVoice() and VoiceConnectCookie == "false"
 		
-		if self:HasSeamlessVoiceFeature(ConstantsModule.SeamlessVoiceFeatures.DeferConnection) and VoiceConnectCookie == "" or IsFalse then
-			self:ChangeVoiceJoinProgress(VOICEJOINPROGRESS.Suspended)
+		if IsVoiceConnectCookieMatch or IsFalse then
+			self:ChangeVoiceJoinProgress(VoiceJoinProgress.Suspended)
 		elseif self:EligibleForFaeUpsell() then
 			NewResult:debug("Suspending voice join for FAE Eligible user")
-			self:ChangeVoiceJoinProgress(VOICEJOINPROGRESS.Suspended)
+			self:ChangeVoiceJoinProgress(VoiceJoinProgress.Suspended)
 			self:SetupFAECompleteListener()
 		end
 		task.spawn(function()
@@ -1017,28 +1027,28 @@ function config1:userAndPlaceCanUseVoice()
 	return VoiceSettings.isVoiceEnabled
 end
 
-function config1:voicePermissionGranted(AUTHORIZED): boolean
+function Data1:voicePermissionGranted(Authorized): boolean
 	-- upvalues: PermissionsProtocol (copy), CryoModule (copy)
-	return if typeof(AUTHORIZED) == "table" then AUTHORIZED.status == PermissionsProtocol.Status.AUTHORIZED or not CryoModule.List.find(AUTHORIZED.missingPermissions, PermissionsProtocol.Permissions.MICROPHONE_ACCESS) else AUTHORIZED == PermissionsProtocol.Status.AUTHORIZED
+	return if typeof(Authorized) == "table" then Authorized.status == PermissionsProtocol.Status.AUTHORIZED or not CryoModule.List.find(Authorized.missingPermissions, PermissionsProtocol.Permissions.MICROPHONE_ACCESS) else Authorized == PermissionsProtocol.Status.AUTHORIZED
 end
 
-function config1.RawGetPermissions(p4, p5)
+function Data1.RawGetPermissions(p6, p7)
 	-- upvalues: PromiseModule (copy)
 	return PromiseModule.new(function(Callback, _)
-		-- upvalues: p4 (copy), p5 (copy)
-		p4:emit("GetPermissions", function(p6)
+		-- upvalues: p6 (copy), p7 (copy)
+		p6:emit("GetPermissions", function(p8)
 			-- upvalues: Callback (copy)
-			Callback(p6)
-		end, p5, true, true)
+			Callback(p8)
+		end, p7, true, true)
 	end)
 end
 
-function config1:requestMicPermission()
-	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), GetFFlagDebugVoiceChatMicPermissionCliBypassModule (copy), PERMISSIONSTATE (copy), PromiseModule (copy), NewResult (copy), PermissionsProtocol (copy), AnalyticsModule (copy)
+function Data1:requestMicPermission()
+	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), GetFFlagDebugVoiceChatMicPermissionCliBypassModule (copy), PermissionState (copy), PromiseModule (copy), NewResult (copy), PermissionsProtocol (copy), AnalyticsModule (copy)
 	if GetFFlagCoreMicManagerRefactorModule() then
 		return self.micManager:RequestMicPermission()
 	elseif GetFFlagDebugVoiceChatMicPermissionCliBypassModule() then
-		self.permissionState = PERMISSIONSTATE.LISTEN_AND_TALK
+		self.permissionState = PermissionState.LISTEN_AND_TALK
 		
 		return PromiseModule.resolve()
 	elseif self.permissionPromise then
@@ -1054,12 +1064,20 @@ function config1:requestMicPermission()
 				NewResult:debug("Permission status {}", Result.status)
 				local IsStatusMatch = Result.status == PermissionsProtocol.Status.AUTHORIZED
 				
-				return if self.options.passInitErrorInPromiseReject and not IsStatusMatch then PromiseModule.reject({ code = "INIT_ERROR_PERM_NOT_GRANTED" }) else IsStatusMatch and PromiseModule.resolve() or PromiseModule.reject()
+				if self.options.passInitErrorInPromiseReject and not IsStatusMatch then
+					return PromiseModule.reject({ code = "INIT_ERROR_PERM_NOT_GRANTED" })
+				else
+					return IsStatusMatch and PromiseModule.resolve() or PromiseModule.reject()
+				end
 			else
 				NewResult:debug("No permission response, rejecting access")
 				self:_reportJoinFailed("noPermissionResponse", AnalyticsModule.ERROR)
 				
-				return if self.options.passInitErrorInPromiseReject then PromiseModule.reject({ code = "INIT_ERROR_NO_PERM_RESPONSE" }) else PromiseModule.reject()
+				if self.options.passInitErrorInPromiseReject then
+					return PromiseModule.reject({ code = "INIT_ERROR_NO_PERM_RESPONSE" })
+				else
+					return PromiseModule.reject()
+				end
 			end
 		end):andThen(function()
 			-- upvalues: self (copy), PromiseModule (upval)
@@ -1070,21 +1088,25 @@ function config1:requestMicPermission()
 			-- upvalues: self (copy), PromiseModule (upval)
 			self:emit("OnRequestMicPermissionRejected")
 			
-			return if self.options.passInitErrorInPromiseReject then PromiseModule.reject({ code = "INIT_ERROR_MIC_PERM_REJECTED" }) else PromiseModule.reject()
+			if self.options.passInitErrorInPromiseReject then
+				return PromiseModule.reject({ code = "INIT_ERROR_MIC_PERM_REJECTED" })
+			else
+				return PromiseModule.reject()
+			end
 		end)
 		
 		return self.permissionPromise
 	end
 end
 
-function config1:JoinByGroupIdToken(PreviousGroupId, PreviousMutedState)
+function Data1:JoinByGroupIdToken(PreviousGroupId, PreviousMutedState)
 	self.previousGroupId = PreviousGroupId
 	self.previousMutedState = PreviousMutedState
 	
 	return self.service:JoinByGroupIdToken(PreviousGroupId, PreviousMutedState)
 end
 
-function config1:EnableVoice()
+function Data1:EnableVoice()
 	-- upvalues: NewResult (copy)
 	NewResult:trace("Enabling voice")
 	self.AvatarChatService:GetPropertyChangedSignal("ClientFeatures"):Once(function()
@@ -1094,21 +1116,21 @@ function config1:EnableVoice()
 	self.AvatarChatService:EnableVoice()
 end
 
-function config1:ChangeVoiceJoinProgress(Suspended)
+function Data1:ChangeVoiceJoinProgress(Suspended)
 	self.VoiceJoinProgress = Suspended
 	self.VoiceJoinProgressChanged:Fire(self.VoiceJoinProgress)
 end
 
-function config1:setOptions(Options)
+function Data1:setOptions(Options)
 	self.options = Options
 end
 
-function config1:ShouldShowJoinVoiceOnDisconnect(): boolean
-	-- upvalues: VOICEJOINPROGRESS (copy)
-	return self:IsSeamlessVoice() and self.VoiceJoinProgress == VOICEJOINPROGRESS.Suspended
+function Data1:ShouldShowJoinVoiceOnDisconnect(): boolean
+	-- upvalues: VoiceJoinProgress (copy)
+	return self:IsSeamlessVoice() and self.VoiceJoinProgress == VoiceJoinProgress.Suspended
 end
 
-function config1:IsSeamlessVoice(): boolean
+function Data1:IsSeamlessVoice(): boolean
 	-- upvalues: GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (copy), GetFFlagCheckUniversePlaceBeforeSuspendingFunction (copy), ConstantsModule (copy)
 	if GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() and not self.options.allowSeamlessVoice then
 		return false
@@ -1126,7 +1148,7 @@ function config1:IsSeamlessVoice(): boolean
 	end
 end
 
-function config1:HasSeamlessVoiceFeature(Entry)
+function Data1:HasSeamlessVoiceFeature(Entry)
 	-- upvalues: GetFFlagEnableSeamlessVoiceFeatureModule (copy), UtilsModule (copy), ConstantsModule (copy)
 	if not self.options.allowSeamlessVoice or not self:verifyUniverseAndPlaceCanUseVoice() then
 		return false
@@ -1146,23 +1168,23 @@ function config1:HasSeamlessVoiceFeature(Entry)
 			Entry = { Entry }
 		end
 		if GetFFlagEnableSeamlessVoiceFeatureModule(Entry) then
-			local t = {}
+			local T = {}
 			
-			for _, value in pairs((UtilsModule.jsonDecode(SeamlessVoiceVariant))) do
-				t[value] = true
+			for _, Value in pairs((UtilsModule.jsonDecode(SeamlessVoiceVariant))) do
+				T[Value] = true
 			end
 			if #Entry == 1 and Entry[1] == ConstantsModule.SeamlessVoiceFeatures.ConnectDisconnect and SeamlessVoiceVariant == ConstantsModule.SeamlessVoiceVariants.OnlyConnectDisconnect then
 				return true
 			end
-			for _, value1 in pairs(Entry) do
-				if not t[value1] then
+			for _, Value1 in pairs(Entry) do
+				if not T[Value1] then
 					return false
 				end
 			end
 			return true
 		end
 	else
-		local Entry1 = ({
+		local Method = ({
 			[ConstantsModule.SeamlessVoiceFeatures.ConnectDisconnect] = function(Control): boolean
 				-- upvalues: ConstantsModule (upval)
 				return Control ~= ConstantsModule.SeamlessVoiceVariants.Control
@@ -1173,14 +1195,14 @@ function config1:HasSeamlessVoiceFeature(Entry)
 			end
 		})[Entry]
 		
-		if Entry1 then
-			return Entry1(SeamlessVoiceVariant)
+		if Method then
+			return Method(SeamlessVoiceVariant)
 		end
 	end
 	return false
 end
 
-function config1:IsNewSeamlessVoiceUserDisconnect(): boolean
+function Data1:IsNewSeamlessVoiceUserDisconnect(): boolean
 	-- upvalues: ConstantsModule (copy)
 	if not self.options.allowSeamlessVoice or not self:verifyUniverseAndPlaceCanUseVoice() then
 		return false
@@ -1201,11 +1223,11 @@ function config1:IsNewSeamlessVoiceUserDisconnect(): boolean
 	end
 end
 
-function config1:_isValidAgeVerificationOverlayData(AgeVerificationOverlay)
+function Data1:_isValidAgeVerificationOverlayData(AgeVerificationOverlay)
 	return type(AgeVerificationOverlay) == "table" and (AgeVerificationOverlay and AgeVerificationOverlay.voiceSettings)
 end
 
-function config1:UserInInExperienceUpsellTreatment(): boolean
+function Data1:UserInInExperienceUpsellTreatment(): boolean
 	-- upvalues: ConstantsModule (copy)
 	local AgeVerificationOverlay = self:FetchAgeVerificationOverlay()
 	
@@ -1218,7 +1240,7 @@ function config1:UserInInExperienceUpsellTreatment(): boolean
 	end
 end
 
-function config1:UserOnlyEligibleForVoice()
+function Data1:UserOnlyEligibleForVoice()
 	local CommunicationPermissionsResult = self.communicationPermissionsResult
 	
 	if not CommunicationPermissionsResult or not CommunicationPermissionsResult.voiceSettings or not CommunicationPermissionsResult.universePlaceVoiceEnabledSettings then
@@ -1228,19 +1250,19 @@ function config1:UserOnlyEligibleForVoice()
 	return CommunicationPermissionsResult.voiceSettings.isUserVerifiedForVoice and (not CommunicationPermissionsResult.voiceSettings.isVoiceEnabled and CommunicationPermissionsResult.universePlaceVoiceEnabledSettings.isPlaceEnabledForVoice)
 end
 
-function config1:UserOnlyEligibleForVoiceViaOverlay()
+function Data1:UserOnlyEligibleForVoiceViaOverlay()
 	local AgeVerificationOverlay = self:FetchAgeVerificationOverlay()
 	
 	return if self:_isValidAgeVerificationOverlayData(AgeVerificationOverlay) then AgeVerificationOverlay.voiceSettings.isVerifiedForVoice and (not AgeVerificationOverlay.voiceSettings.isVoiceEnabled and AgeVerificationOverlay.universePlaceVoiceEnabledSettings.isPlaceEnabledForVoice) else false
 end
 
-function config1:UserVoiceEnabled()
+function Data1:UserVoiceEnabled()
 	local CommunicationPermissionsResult = self.communicationPermissionsResult
 	
 	return if CommunicationPermissionsResult and CommunicationPermissionsResult.voiceSettings and CommunicationPermissionsResult.universePlaceVoiceEnabledSettings then CommunicationPermissionsResult.voiceSettings.isVoiceEnabled and CommunicationPermissionsResult.universePlaceVoiceEnabledSettings.isPlaceEnabledForVoice else false
 end
 
-function config1:UserEligibleForInExperienceUpsell()
+function Data1:UserEligibleForInExperienceUpsell()
 	-- upvalues: GetFFlagEnableVoiceSignalFunction (copy)
 	local UserOnlyEligibleForVoiceResult = self:UserOnlyEligibleForVoice()
 	
@@ -1257,129 +1279,127 @@ function config1:UserEligibleForInExperienceUpsell()
 	end
 end
 
-function config1:canUseServiceAsync()
-	-- upvalues: FFlagSkipVoiceInTeamCreateViewerModule (copy), RunService (copy), PromiseModule (copy), NewResult (copy), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (copy), GetFFlagEnableVoiceSignalFunction (copy), VOICEJOINPROGRESS (copy), VOICECHATAVAILABILITY (copy), VoiceChatService (copy), ConsoleVoiceIXPEnabled (copy), IXPServiceWrapper (copy), ConsoleVoiceIXPLayerName (copy), ConsoleVoiceEnabledIXPLayerValue (copy)
-	if FFlagSkipVoiceInTeamCreateViewerModule and RunService:IsTeamCreateViewer() then
-		return if self.options.passInitErrorInPromiseReject then PromiseModule.reject({ code = "INIT_ERROR_CONTEXT_NOT_ENABLED" }) else PromiseModule.reject()
-	end
-	if self.available ~= nil or not game:GetEngineFeature("VoiceChatSupported") then
-		NewResult:debug("Voice Chat is not Available, rejecting canUseService promise")
-		
-		return if self.options.passInitErrorInPromiseReject then PromiseModule.reject({ code = "INIT_ERROR_VOICE_NOT_SUPPORTED" }) else PromiseModule.reject()
-	end
-	if not self.canUseServicePromise then
-		self.canUseServicePromise = PromiseModule.defer(function(Callback: () -> (), Callback1: (any) -> ())
-			-- upvalues: self (copy), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), GetFFlagEnableVoiceSignalFunction (upval), VOICEJOINPROGRESS (upval), NewResult (upval), VOICECHATAVAILABILITY (upval), VoiceChatService (upval), ConsoleVoiceIXPEnabled (upval), IXPServiceWrapper (upval), ConsoleVoiceIXPLayerName (upval), ConsoleVoiceEnabledIXPLayerValue (upval)
-			local UserAndPlaceCanUseVoiceResult = self:userAndPlaceCanUseVoice()
-			
-			if GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() then
-				self.canUseServiceResult = UserAndPlaceCanUseVoiceResult
-				self:emit("OnCanUseServiceResult", UserAndPlaceCanUseVoiceResult)
-			end
-			if GetFFlagEnableVoiceSignalFunction() and self.VoiceJoinProgress == VOICEJOINPROGRESS.Suspended then
-				NewResult:debug("Place is voice enabled but user is not, delaying voice rejection")
-				self.attemptVoiceRejoin.Event:Wait()
-				NewResult:debug("Attempting voice rejoin")
-				self.communicationPermissionsResult.voiceSettings.isVoiceEnabled = true
-				self.userEligible = true
-				self.initializedPostSuspension = true
-				Callback()
-				self:ChangeVoiceJoinProgress(VOICEJOINPROGRESS.Joining)
-				
-				return
-			end
-			if UserAndPlaceCanUseVoiceResult then
-				if game:GetEngineFeature("VoiceChatEnabledRccProperties") and (not VoiceChatService.VoiceChatEnabledForUniverseOnRcc or not VoiceChatService.VoiceChatEnabledForPlaceOnRcc) then
-					NewResult:debug("Disabling voice chat due to RCC Response. Universe: {}, Place: {}", VoiceChatService.VoiceChatEnabledForUniverseOnRcc, VoiceChatService.VoiceChatEnabledForPlaceOnRcc)
+function Data1:canUseServiceAsync()
+	-- upvalues: FFlagSkipVoiceInTeamCreateViewerModule (copy), RunService (copy), PromiseModule (copy), NewResult (copy), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (copy), GetFFlagEnableVoiceSignalFunction (copy), VoiceJoinProgress (copy), VoiceChatAvailability (copy), VoiceChatService (copy), ConsoleVoiceIXPEnabled (copy), IXPServiceWrapper (copy), ConsoleVoiceIXPLayerName (copy), ConsoleVoiceEnabledIXPLayerValue (copy)
+	if not FFlagSkipVoiceInTeamCreateViewerModule or not RunService:IsTeamCreateViewer() then
+		if self.available == nil and game:GetEngineFeature("VoiceChatSupported") then
+			if not self.canUseServicePromise then
+				self.canUseServicePromise = PromiseModule.defer(function(Callback: () -> (), Callback1: (any) -> ())
+					-- upvalues: self (copy), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), GetFFlagEnableVoiceSignalFunction (upval), VoiceJoinProgress (upval), NewResult (upval), VoiceChatAvailability (upval), VoiceChatService (upval), ConsoleVoiceIXPEnabled (upval), IXPServiceWrapper (upval), ConsoleVoiceIXPLayerName (upval), ConsoleVoiceEnabledIXPLayerValue (upval)
+					local UserAndPlaceCanUseVoiceResult = self:userAndPlaceCanUseVoice()
 					
-					if VoiceChatService.VoiceChatEnabledForUniverseOnRcc then
-						if not VoiceChatService.VoiceChatEnabledForPlaceOnRcc then
-							self:_reportJoinFailed("placeNotEnabled")
+					if GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() then
+						self.canUseServiceResult = UserAndPlaceCanUseVoiceResult
+						self:emit("OnCanUseServiceResult", UserAndPlaceCanUseVoiceResult)
+					end
+					if GetFFlagEnableVoiceSignalFunction() and self.VoiceJoinProgress == VoiceJoinProgress.Suspended then
+						NewResult:debug("Place is voice enabled but user is not, delaying voice rejection")
+						self.attemptVoiceRejoin.Event:Wait()
+						NewResult:debug("Attempting voice rejoin")
+						self.communicationPermissionsResult.voiceSettings.isVoiceEnabled = true
+						self.userEligible = true
+						self.initializedPostSuspension = true
+						Callback()
+						self:ChangeVoiceJoinProgress(VoiceJoinProgress.Joining)
+						
+						return
+					end
+					if UserAndPlaceCanUseVoiceResult then
+						if game:GetEngineFeature("VoiceChatEnabledRccProperties") and (not VoiceChatService.VoiceChatEnabledForUniverseOnRcc or not VoiceChatService.VoiceChatEnabledForPlaceOnRcc) then
+							NewResult:debug("Disabling voice chat due to RCC Response. Universe: {}, Place: {}", VoiceChatService.VoiceChatEnabledForUniverseOnRcc, VoiceChatService.VoiceChatEnabledForPlaceOnRcc)
+							
+							if VoiceChatService.VoiceChatEnabledForUniverseOnRcc then
+								if not VoiceChatService.VoiceChatEnabledForPlaceOnRcc then
+									self:_reportJoinFailed("placeNotEnabled")
+								end
+							else
+								self:_reportJoinFailed("universeNotEnabled")
+							end
+							self.available = VoiceChatAvailability.PlaceNotAvailable
+							
+							if self.options.passInitErrorInPromiseReject then
+								Callback1({ code = "INIT_ERROR_PLACE_NOT_AVAILABLE" })
+							else
+								Callback1()
+							end
+						else
+							if not ConsoleVoiceIXPEnabled then
+								self.userEligible = true
+								Callback()
+								
+								return
+							end
+							IXPServiceWrapper:WaitForInitialization()
+							local Success, Result = pcall(function()
+								-- upvalues: IXPServiceWrapper (upval), ConsoleVoiceIXPLayerName (upval)
+								return IXPServiceWrapper:GetLayerData(ConsoleVoiceIXPLayerName)
+							end)
+							
+							if Success and Result and Result[ConsoleVoiceEnabledIXPLayerValue] ~= nil then
+								self.userEligible = Result[ConsoleVoiceEnabledIXPLayerValue]
+								IXPServiceWrapper:LogUserLayerExposure(ConsoleVoiceIXPLayerName)
+							end
+							if self.userEligible then
+								Callback()
+								
+								return
+							end
+							if self.options.passInitErrorInPromiseReject then
+								Callback1({ code = "INIT_ERROR_IXP_NOT_ELIGIBLE" })
+							else
+								Callback1()
+							end
 						end
 					else
-						self:_reportJoinFailed("universeNotEnabled")
-					end
-					self.available = VOICECHATAVAILABILITY.PlaceNotAvailable
-					
-					if self.options.passInitErrorInPromiseReject then
-						Callback1({ code = "INIT_ERROR_PLACE_NOT_AVAILABLE" })
+						NewResult:info("Voice access denied")
+						self.available = VoiceChatAvailability.UserNotAvailable
 						
-						return
-					else
-						Callback1()
-						
-						return
+						if self.options.passInitErrorInPromiseReject then
+							Callback1({ code = "INIT_ERROR_USER_NOT_AVAILABLE" })
+						else
+							Callback1()
+						end
 					end
-				else
-					if not ConsoleVoiceIXPEnabled then
-						self.userEligible = true
-						Callback()
-						
-						return
-					end
-					IXPServiceWrapper:WaitForInitialization()
-					local Success, Result = pcall(function()
-						-- upvalues: IXPServiceWrapper (upval), ConsoleVoiceIXPLayerName (upval)
-						return IXPServiceWrapper:GetLayerData(ConsoleVoiceIXPLayerName)
-					end)
-					
-					if Success and Result and Result[ConsoleVoiceEnabledIXPLayerValue] ~= nil then
-						self.userEligible = Result[ConsoleVoiceEnabledIXPLayerValue]
-						IXPServiceWrapper:LogUserLayerExposure(ConsoleVoiceIXPLayerName)
-					end
-					if self.userEligible then
-						Callback()
-						
-						return
-					end
-					if self.options.passInitErrorInPromiseReject then
-						Callback1({ code = "INIT_ERROR_IXP_NOT_ELIGIBLE" })
-						
-						return
-					else
-						Callback1()
-						
-						return
-					end
-				end
-			else
-				NewResult:info("Voice access denied")
-				self.available = VOICECHATAVAILABILITY.UserNotAvailable
-				
-				if self.options.passInitErrorInPromiseReject then
-					Callback1({ code = "INIT_ERROR_USER_NOT_AVAILABLE" })
-					
-					return
-				else
-					Callback1()
-				end
+				end):andThen(function()
+					-- upvalues: self (copy)
+					return self:requestMicPermission()
+				end)
 			end
-		end):andThen(function()
-			-- upvalues: self (copy)
-			return self:requestMicPermission()
-		end)
+			return self.canUseServicePromise
+		else
+			NewResult:debug("Voice Chat is not Available, rejecting canUseService promise")
+			
+			if self.options.passInitErrorInPromiseReject then
+				return PromiseModule.reject({ code = "INIT_ERROR_VOICE_NOT_SUPPORTED" })
+			else
+				return PromiseModule.reject()
+			end
+		end
+	elseif self.options.passInitErrorInPromiseReject then
+		return PromiseModule.reject({ code = "INIT_ERROR_CONTEXT_NOT_ENABLED" })
+	else
+		return PromiseModule.reject()
 	end
-	return self.canUseServicePromise
 end
 
-function config1:_setRecentUserState(UserId, p4)
+function Data1:_setRecentUserState(UserId, p6)
 	-- upvalues: CryoModule (copy)
 	self.recentUsersInteractionData = CryoModule.Dictionary.join(self.recentUsersInteractionData, {
-		[tostring(UserId)] = CryoModule.Dictionary.join(self.recentUsersInteractionData[tostring(UserId)] or {}, p4)
+		[tostring(UserId)] = CryoModule.Dictionary.join(self.recentUsersInteractionData[tostring(UserId)] or {}, p6)
 	})
 end
 
-function config1:getRecentUsersInteractionData()
+function Data1:getRecentUsersInteractionData()
 	self:_updateRecentUsersInteractionData()
 	
 	return self.recentUsersInteractionData
 end
 
-function config1:GetSignalREvent(p4)
-	return self.SignalREventTable[p4].Event
+function Data1:GetSignalREvent(p6)
+	return self.SignalREventTable[p6].Event
 end
 
-function config1:StartModerationSignal()
+function Data1:StartModerationSignal()
 	-- upvalues: NewResult (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), VoiceChatService (copy)
 	if not self.playerModeratedConnection then
 		self.playerModeratedConnection = self:GetSignalREvent("ParticipantModeratedFromVoice"):Connect(function()
@@ -1391,8 +1411,6 @@ function config1:StartModerationSignal()
 			if GetFFlagVoiceChatClientRewriteMasterLuaFunction() then
 				VoiceChatService:notifyServerACSCleanup()
 				VoiceChatService:leaveVoice()
-				
-				return
 			else
 				VoiceChatService:notifyServerACSCleanup()
 				self.service:Leave()
@@ -1401,7 +1419,7 @@ function config1:StartModerationSignal()
 	end
 end
 
-function config1:LeaveVoiceForRestriction()
+function Data1:LeaveVoiceForRestriction()
 	-- upvalues: VoiceChatService (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy)
 	if not self.service then return end
 	self.previousSessionId = self.service:GetSessionId()
@@ -1409,32 +1427,30 @@ function config1:LeaveVoiceForRestriction()
 	
 	if GetFFlagVoiceChatClientRewriteMasterLuaFunction() then
 		VoiceChatService:leaveVoice()
-		
-		return
 	else
 		self.service:Leave()
 	end
 end
 
-function config1:StopModerationSignal()
+function Data1:StopModerationSignal()
 	if self.playerModeratedConnection then
 		self.playerModeratedConnection:Disconnect()
 		self.playerModeratedConnection = nil
 	end
 end
 
-function config1:_updateRecentUsersInteractionData()
+function Data1:_updateRecentUsersInteractionData()
 	-- upvalues: StringKeyFixForParticipantsTable (copy), GetFFlagClearUserFromRecentVoiceDataOnLeaveModule (copy), Players (copy), GetFIntVoiceUsersInteractionExpiryTimeSecondsModule (copy), CryoModule (copy)
 	local Timestamp = os.time()
 	local Nones = {}
 	
 	if self.recentUsersInteractionData then
-		for i, value in pairs(self.recentUsersInteractionData) do
+		for i, Value in pairs(self.recentUsersInteractionData) do
 			local Participant = if StringKeyFixForParticipantsTable then self.participants[tostring(i)] else self.participants[i]
 			local Inverted: boolean = GetFFlagClearUserFromRecentVoiceDataOnLeaveModule() and not Players:GetPlayerByUserId((tonumber(i)))
 			local NoParticipant = not Participant or Participant.isMuted
 			
-			if GetFIntVoiceUsersInteractionExpiryTimeSecondsModule() <= Timestamp - value.lastHeardTime and NoParticipant or Inverted then
+			if GetFIntVoiceUsersInteractionExpiryTimeSecondsModule() <= Timestamp - Value.lastHeardTime and NoParticipant or Inverted then
 				Nones[i] = CryoModule.None
 			end
 		end
@@ -1442,8 +1458,8 @@ function config1:_updateRecentUsersInteractionData()
 	end
 end
 
-function config1:SetupParticipantListeners()
-	-- upvalues: NewResult (copy), GetFFlagClearUserFromRecentVoiceDataOnLeaveModule (copy), StringKeyFixForParticipantsTable (copy), GetFFlagFixGetPlayerByUserIdStringCastModule (copy), Players (copy), VoiceChatService (copy), FFlagEnablePartyVoiceChangersInLua (copy), GetFFlagBatchVoiceParticipantsUpdatesModule (copy), FFlagEnableVoiceChatMuteForVideoCaptures (copy), GetFFlagMicConsumerRegistryModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagMicSyncVoiceDeviceAcrossRejoinModule (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), StopModerationConnectionOnLeave (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), VoiceVolumeControlsEnableVoiceVolumeEligibilityTelemetry (copy), v2 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy), GetFFlagEnableVoiceSignalFunction (copy), VOICEJOINPROGRESS (copy), VoiceVolumeControlsEligibilityModule (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), v1 (copy), MINVOICECHATAPIVERSIONLOCALMICACTIVITY (copy), GetFFlagLocalMutedNilFixFunction (copy), GetFFlagLuaConsumePlayerModeratedModule (copy), GetFFlagEnableVoiceReverseNudgeModule (copy), config (copy)
+function Data1:SetupParticipantListeners()
+	-- upvalues: NewResult (copy), GetFFlagClearUserFromRecentVoiceDataOnLeaveModule (copy), StringKeyFixForParticipantsTable (copy), GetFFlagFixGetPlayerByUserIdStringCastModule (copy), Players (copy), VoiceChatService (copy), FFlagEnablePartyVoiceChangersInLua (copy), GetFFlagBatchVoiceParticipantsUpdatesModule (copy), FFlagEnableVoiceChatMuteForVideoCaptures (copy), GetFFlagMicConsumerRegistryModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagMicSyncVoiceDeviceAcrossRejoinModule (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), StopModerationConnectionOnLeave (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), VoiceVolumeControlsEnableVoiceVolumeEligibilityTelemetry (copy), v2 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy), GetFFlagEnableVoiceSignalFunction (copy), VoiceJoinProgress (copy), VoiceVolumeControlsEligibilityModule (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), v1 (copy), MinVoiceChatApiVersionLocalMicActivity (copy), GetFFlagLocalMutedNilFixFunction (copy), GetFFlagLuaConsumePlayerModeratedModule (copy), GetFFlagEnableVoiceReverseNudgeModule (copy), Data (copy)
 	self:ensureInitialized("setup participant listeners")
 	
 	if not self.participants then
@@ -1454,50 +1470,50 @@ function config1:SetupParticipantListeners()
 			-- upvalues: NewResult (upval), GetFFlagClearUserFromRecentVoiceDataOnLeaveModule (upval), self (copy), StringKeyFixForParticipantsTable (upval), GetFFlagFixGetPlayerByUserIdStringCastModule (upval), Players (upval), VoiceChatService (upval), FFlagEnablePartyVoiceChangersInLua (upval), GetFFlagBatchVoiceParticipantsUpdatesModule (upval), FFlagEnableVoiceChatMuteForVideoCaptures (upval)
 			NewResult:trace("Participants state changed")
 			
-			for _, value in ipairs(ParticipantsLeft) do
-				if not GetFFlagClearUserFromRecentVoiceDataOnLeaveModule() and not self.participants[tostring(value)].isMuted then
-					self:_setRecentUserState(value, { lastHeardTime = os.time() })
+			for _, Value in ipairs(ParticipantsLeft) do
+				if not GetFFlagClearUserFromRecentVoiceDataOnLeaveModule() and not self.participants[tostring(Value)].isMuted then
+					self:_setRecentUserState(Value, { lastHeardTime = os.time() })
 				end
-				self.participants[tostring(value)] = nil
-				self.participantLeft:Fire(self.participants, value)
-				self:emit("OnVoiceParticipantRemoved", value)
+				self.participants[tostring(Value)] = nil
+				self.participantLeft:Fire(self.participants, Value)
+				self:emit("OnVoiceParticipantRemoved", Value)
 			end
-			for _, value1 in ipairs(ParticipantsJoined) do
-				self.participantJoined:Fire(self.participants, value1)
-				self:emit("OnVoiceParticipantAdded", value1)
+			for _, Value in ipairs(ParticipantsJoined) do
+				self.participantJoined:Fire(self.participants, Value)
+				self:emit("OnVoiceParticipantAdded", Value)
 			end
-			for _, updatedState in pairs(UpdatedStates) do
-				local UserId = updatedState.userId
+			for _, UpdatedState in pairs(UpdatedStates) do
+				local UserId = UpdatedState.userId
 				local Participant = if StringKeyFixForParticipantsTable then self.participants[tostring(UserId)] else self.participants[UserId]
 				
-				if not updatedState.isMuted or Participant and not Participant.isMuted then
+				if not UpdatedState.isMuted or Participant and not Participant.isMuted then
 					self:_setRecentUserState(UserId, {
 						lastHeardTime = os.time(),
 						player = if GetFFlagFixGetPlayerByUserIdStringCastModule() then Players:GetPlayerByUserId((tonumber(UserId))) else Players:GetPlayerByUserId(UserId)
 					})
 				end
-				if not Participant or Participant.isMuted ~= updatedState.isMuted then
-					self:emit("OnVoiceParticipantToggleMuted", UserId, updatedState.isMuted)
+				if not Participant or Participant.isMuted ~= UpdatedState.isMuted then
+					self:emit("OnVoiceParticipantToggleMuted", UserId, UpdatedState.isMuted)
 				end
 				if VoiceChatService.UseNewAudioApi then
-					updatedState.isMutedLocally = not not self.mutedPlayers[UserId]
+					UpdatedState.isMutedLocally = not not self.mutedPlayers[UserId]
 				end
 				if VoiceChatService.UseNewAudioApi then
-					updatedState.isMutedLocally = if self.mutedPlayers[UserId] then not not self.mutedPlayers[UserId] else updatedState.isMutedLocally
+					UpdatedState.isMutedLocally = if self.mutedPlayers[UserId] then not not self.mutedPlayers[UserId] else UpdatedState.isMutedLocally
 				end
 				if FFlagEnablePartyVoiceChangersInLua and VoiceChatService.UseNewAudioApi then
-					updatedState.isVoiceChangerActive = if self.voiceChangerActivePlayers[UserId] then self.voiceChangerActivePlayers[UserId] else updatedState.isVoiceChangerActive
+					UpdatedState.isVoiceChangerActive = if self.voiceChangerActivePlayers[UserId] then self.voiceChangerActivePlayers[UserId] else UpdatedState.isVoiceChangerActive
 				end
 				if self.muteAll then
-					updatedState.isMutedLocally = true
+					UpdatedState.isMutedLocally = true
 				end
-				self.participants[tostring(UserId)] = updatedState
+				self.participants[tostring(UserId)] = UpdatedState
 				
 				if GetFFlagBatchVoiceParticipantsUpdatesModule() then
-					self.updatedParticipants[tostring(UserId)] = updatedState
+					self.updatedParticipants[tostring(UserId)] = UpdatedState
 				end
 				if FFlagEnableVoiceChatMuteForVideoCaptures and self.CaptureService:IsCapturingVideo() then
-					self.voiceCapturedDuringVideoCapture = self.voiceCapturedDuringVideoCapture or updatedState.isSignalActive
+					self.voiceCapturedDuringVideoCapture = self.voiceCapturedDuringVideoCapture or UpdatedState.isSignalActive
 				end
 			end
 			self:_updateRecentUsersInteractionData()
@@ -1521,8 +1537,6 @@ function config1:SetupParticipantListeners()
 					if LastStateUpdateCounter == self.lastStateUpdateCounter then
 						self.participantsUpdate:Fire(if GetFFlagBatchVoiceParticipantsUpdatesModule() then self.updatedParticipants else self.participants)
 						self.updatedParticipants = {}
-						
-						return
 					end
 				end
 			elseif #UpdatedStates > 0 then
@@ -1533,7 +1547,7 @@ function config1:SetupParticipantListeners()
 		local FFlagCoreMicManagerRefactorModule = GetFFlagMicConsumerRegistryModule() and GetFFlagCoreMicManagerRefactorModule()
 		
 		local function onStateChanged(OldState, NewState)
-			-- upvalues: self (copy), FFlagMicSyncVoiceDeviceAcrossRejoinModule (upval), GetFFlagVoiceChatClientRewriteMasterLuaFunction (upval), NewResult (upval), StopModerationConnectionOnLeave (upval), FFlagCoreMicManagerRefactorModule (copy), FFlagMicIndicatorRequiresVoiceDevice (upval), VoiceVolumeControlsEnableVoiceVolumeEligibilityTelemetry (upval), v2 (upval), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (upval), GetFFlagEnableVoiceSignalFunction (upval), VOICEJOINPROGRESS (upval), VoiceVolumeControlsEligibilityModule (upval), VoiceChatService (upval)
+			-- upvalues: self (copy), FFlagMicSyncVoiceDeviceAcrossRejoinModule (upval), GetFFlagVoiceChatClientRewriteMasterLuaFunction (upval), NewResult (upval), StopModerationConnectionOnLeave (upval), FFlagCoreMicManagerRefactorModule (copy), FFlagMicIndicatorRequiresVoiceDevice (upval), VoiceVolumeControlsEnableVoiceVolumeEligibilityTelemetry (upval), v2 (upval), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (upval), GetFFlagEnableVoiceSignalFunction (upval), VoiceJoinProgress (upval), VoiceVolumeControlsEligibilityModule (upval), VoiceChatService (upval)
 			self:emit("OnStateChanged", OldState, NewState)
 			local IsNewStateMatch = NewState == Enum.VoiceChatState.Failed
 			local IsNewStateMatch1 = NewState == Enum.VoiceChatState.Joining
@@ -1604,8 +1618,8 @@ function config1:SetupParticipantListeners()
 					self:ReportVoiceVolumeImpressionsIfNeeded()
 				end
 			end
-			if GetFFlagEnableVoiceSignalFunction() and self.VoiceJoinProgress == VOICEJOINPROGRESS.Joining and NewState == Enum.VoiceChatState.Joined then
-				self:ChangeVoiceJoinProgress(VOICEJOINPROGRESS.Joined)
+			if GetFFlagEnableVoiceSignalFunction() and self.VoiceJoinProgress == VoiceJoinProgress.Joining and NewState == Enum.VoiceChatState.Joined then
+				self:ChangeVoiceJoinProgress(VoiceJoinProgress.Joined)
 				self:emit("OnVoiceJoin")
 			end
 			if v2 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature and NewState == Enum.VoiceChatState.Joined then
@@ -1617,13 +1631,14 @@ function config1:SetupParticipantListeners()
 					return UserSettings():GetService("UserGameSettings").VoiceChatVolume
 				end)
 				local UseNewAudioApi = VoiceChatService.UseNewAudioApi
+				local IsCreatorVoiceVolumeControlsEnabled = VoiceVolumeControlsEligibilityModule.isCreatorVoiceVolumeControlsEnabled()
 				local VoiceAnalyticsData = self:GetVoiceAnalyticsData()
 				self.Analytics:reportVoiceVolumeEligibility({
 					playSessionId = VoiceAnalyticsData.playSessionId,
 					voiceSessionId = VoiceAnalyticsData.voiceSessionId,
 					voiceChatVolume = if Success then Result else nil,
 					usesNewAudioApi = UseNewAudioApi,
-					enablesVoiceVolumeControls = VoiceVolumeControlsEligibilityModule.isCreatorVoiceVolumeControlsEnabled(),
+					enablesVoiceVolumeControls = IsCreatorVoiceVolumeControlsEnabled,
 					isEligible = VoiceVolumeControlsEligibilityModule.isVoiceChatVolumeSliderVisible(true, UseNewAudioApi)
 				})
 				self._voiceVolumeEligibilityReported = true
@@ -1643,10 +1658,11 @@ function config1:SetupParticipantListeners()
 				self:_registerVoiceConsumerWhenDeviceReady()
 			elseif GetFFlagMicConsumerRegistryModule() then
 				local LocalPlayer = Players.LocalPlayer
+				local VoiceChatAudioDeviceInput = if LocalPlayer then if FFlagFindVoiceChatDeviceByTagModule and UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) then UtilsModule.findVoiceChatAudioDeviceInput(LocalPlayer) else LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") else nil
 				self.micManager:RegisterConsumer({
 					id = "voice_chat",
 					consumerType = "VoiceChat",
-					device = if LocalPlayer then if FFlagFindVoiceChatDeviceByTagModule and UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) then UtilsModule.findVoiceChatAudioDeviceInput(LocalPlayer) else LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") else nil
+					device = VoiceChatAudioDeviceInput
 				})
 			end
 		elseif v1 and VoiceChatService.UseNewAudioApi then
@@ -1659,7 +1675,7 @@ function config1:SetupParticipantListeners()
 					end
 				end)
 			end
-		elseif MINVOICECHATAPIVERSIONLOCALMICACTIVITY <= self.service:GetVoiceChatApiVersion() then
+		elseif MinVoiceChatApiVersionLocalMicActivity <= self.service:GetVoiceChatApiVersion() then
 			self.micConnection = self.service.PlayerMicActivitySignalChange:Connect(function(ActivityInfo)
 				-- upvalues: FFlagEnableVoiceChatMuteForVideoCaptures (upval), self (copy), GetFFlagLocalMutedNilFixFunction (upval)
 				if FFlagEnableVoiceChatMuteForVideoCaptures and self.CaptureService:IsCapturingVideo() then
@@ -1670,8 +1686,6 @@ function config1:SetupParticipantListeners()
 				if GetFFlagLocalMutedNilFixFunction() then
 					if self.localMuted == false then
 						self.talkingChanged:Fire(self.isTalking)
-						
-						return
 					end
 				elseif not self.localMuted then
 					self.talkingChanged:Fire(self.isTalking)
@@ -1689,42 +1703,38 @@ function config1:SetupParticipantListeners()
 				
 				if GetFFlagVoiceChatClientRewriteMasterLuaFunction() then
 					VoiceChatService:leaveVoice()
-					
-					return
 				else
 					self.service:Leave()
 				end
 			end)
 		end
 		NewResult:trace("Setting up voice nudge handlers")
-		self.voiceToxicityModalConnection = self:GetSignalREvent("VoiceToxicityModal"):Connect(function(p4)
+		self.voiceToxicityModalConnection = self:GetSignalREvent("VoiceToxicityModal"):Connect(function(p6)
 			-- upvalues: self (copy)
-			self.Analytics:reportReceivedNudge(p4, self:GetNudgeAnalyticsData())
+			self.Analytics:reportReceivedNudge(p6, self:GetNudgeAnalyticsData())
 			self:emit("OnVoiceToxicityModal")
 		end)
-		self.VoiceToxicityToastConnection = self:GetSignalREvent("VoiceToxicityToast"):Connect(function(p4)
+		self.VoiceToxicityToastConnection = self:GetSignalREvent("VoiceToxicityToast"):Connect(function(p6)
 			-- upvalues: self (copy)
-			self.Analytics:reportReceivedNudge(p4, self:GetNudgeAnalyticsData())
+			self.Analytics:reportReceivedNudge(p6, self:GetNudgeAnalyticsData())
 			self:emit("OnVoiceToxicityToast")
 		end)
 		
 		if GetFFlagEnableVoiceReverseNudgeModule() then
 			NewResult:trace("Setting up voice reverse nudge handlers")
-			self.voiceReverseNudgeConnection = self:GetSignalREvent("VoiceReverseNudgeIconColorChange"):Connect(function(p4)
+			self.voiceReverseNudgeConnection = self:GetSignalREvent("VoiceReverseNudgeIconColorChange"):Connect(function(p6)
 				-- upvalues: self (copy)
-				self:emit("OnVoiceReverseNudgeIconColorChange", p4)
+				self:emit("OnVoiceReverseNudgeIconColorChange", p6)
 			end)
 		end
-		self.blockConnection = self.BlockStatusChanged:Connect(function(UserId, p4)
+		self.blockConnection = self.BlockStatusChanged:Connect(function(UserId, p6)
 			-- upvalues: self (copy), NewResult (upval), UtilsModule (upval)
-			if not p4 then
+			if not p6 then
 				NewResult:debug("UnBlocking {}", UtilsModule.shorten(UserId))
 				self.service:SubscribeUnblock(UserId)
 			elseif self.participants[tostring(UserId)] then
 				NewResult:debug("Blocking {}", UtilsModule.shorten(UserId))
 				self.service:SubscribeBlock(UserId)
-				
-				return
 			end
 		end)
 		
@@ -1739,13 +1749,11 @@ function config1:SetupParticipantListeners()
 		end
 		if FFlagEnableVoiceChatMuteForVideoCaptures then
 			self.videoCaptureInProgressConnection = self.CaptureService.VideoCaptureInProgress:connect(function(IsInProgress)
-				-- upvalues: self (copy), config (upval)
+				-- upvalues: self (copy), Data (upval)
 				if IsInProgress then
 					self.voiceCapturedDuringVideoCapture = false
-					
-					return
 				else
-					self.TelemetryService:LogEvent(config, {
+					self.TelemetryService:LogEvent(Data, {
 						customFields = { voiceCaptured = self.voiceCapturedDuringVideoCapture }
 					})
 				end
@@ -1756,20 +1764,18 @@ end
 
 local NewResult1 = nil
 
-function config1.CheckAudioInputExists(p4)
+function Data1.CheckAudioInputExists(p6)
 	-- upvalues: NewResult (copy), NewResult1 (ref), PromiseModule (copy), CryoModule (copy)
 	NewResult:trace("Checking for AudioDeviceInput")
 	
 	if not NewResult1 then
 		NewResult1 = PromiseModule.new(function(Callback: () -> (), _)
-			-- upvalues: CryoModule (upval), p4 (copy), NewResult (upval)
-			if #CryoModule.Dictionary.keys(p4.audioDevices) > 0 then
+			-- upvalues: CryoModule (upval), p6 (copy), NewResult (upval)
+			if #CryoModule.Dictionary.keys(p6.audioDevices) > 0 then
 				NewResult:trace("Found existing AudioDeviceInput")
 				Callback()
-				
-				return
 			else
-				p4.audioDeviceInputAdded.Event:Connect(function()
+				p6.audioDeviceInputAdded.Event:Connect(function()
 					-- upvalues: NewResult (upval), Callback (copy)
 					NewResult:trace("Found new AudioDeviceInput")
 					Callback()
@@ -1780,7 +1786,7 @@ function config1.CheckAudioInputExists(p4)
 	return NewResult1
 end
 
-function config1:checkAndUpdateSequence(Namespace, SequenceNumber): number
+function Data1:checkAndUpdateSequence(Namespace, SequenceNumber): number
 	if not SequenceNumber then
 		return 0
 	end
@@ -1797,47 +1803,45 @@ function config1:checkAndUpdateSequence(Namespace, SequenceNumber): number
 	return SequenceNumberDelta - 1
 end
 
-local _ = function(Object)
+local function isIgnoredAudioInput(Object)
 	-- upvalues: CoreGui (copy)
 	return Object:IsDescendantOf(CoreGui)
 end
 
-function config1:_onAudioDeviceInputAdded(AudioDeviceInput)
-	-- upvalues: FFlagExpChatDictation (copy), CoreGui (copy), NewResult (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), FFlagFindVoiceChatDeviceByTagModule (copy), Players (copy), UtilsModule (copy), VoiceChatService (copy)
+function Data1:_onAudioDeviceInputAdded(AudioDeviceInput)
+	-- upvalues: FFlagExpChatDictation (copy), CoreGui (copy), NewResult (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), FFlagFindVoiceChatDeviceByTagModule (copy), Players (copy), UtilsModule (copy), VoiceChatService (copy), isLocalVoiceChatAudioDeviceInput (copy)
 	if FFlagExpChatDictation and AudioDeviceInput:IsDescendantOf(CoreGui) then return end
 	NewResult:debug("Found new audio device instance for {}", AudioDeviceInput.Player and AudioDeviceInput.Player.Name)
 	self.audioDevices[AudioDeviceInput] = self:CreateAudioDeviceData(AudioDeviceInput)
 	
 	if FFlagMicIndicatorRequiresVoiceDevice then
-		self:_setLocalAudioDevice(AudioDeviceInput, if FFlagFindVoiceChatDeviceByTagModule then AudioDeviceInput.Player == Players.LocalPlayer and (not UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) or UtilsModule.isVoiceChatAudioDeviceInput(AudioDeviceInput)) else AudioDeviceInput.Player == Players.LocalPlayer)
+		self:_setLocalAudioDevice(AudioDeviceInput, if FFlagFindVoiceChatDeviceByTagModule then isLocalVoiceChatAudioDeviceInput(AudioDeviceInput) else AudioDeviceInput.Player == Players.LocalPlayer)
 	end
 	self:emit("OnAudioDeviceInputAdded")
 	self:StartAnalysis(AudioDeviceInput)
 end
 
-function config1:_registerVoiceConsumerWhenDeviceReady()
+function Data1:_registerVoiceConsumerWhenDeviceReady()
 	-- upvalues: Players (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), VoiceChatService (copy), NewResult (copy)
 	local LocalPlayer = Players.LocalPlayer
 	local VoiceChatAudioDeviceInput = if LocalPlayer then if FFlagFindVoiceChatDeviceByTagModule and UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) then UtilsModule.findVoiceChatAudioDeviceInput(LocalPlayer) else LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") else nil
 	
 	if VoiceChatAudioDeviceInput or not VoiceChatService.UseNewAudioApi then
 		self:_registerVoiceConsumer(VoiceChatAudioDeviceInput)
-		
-		return
 	else
 		NewResult:debug("No local AudioDeviceInput yet, registering voice consumer once it's added")
 		self._voiceConsumerAwaitingDevice = true
 	end
 end
 
-function config1:_registerVoiceConsumerForLocalDevice(Device)
+function Data1:_registerVoiceConsumerForLocalDevice(Device)
 	-- upvalues: NewResult (copy)
 	self._voiceConsumerAwaitingDevice = false
 	NewResult:debug("Local AudioDeviceInput added, registering voice consumer")
 	self:_registerVoiceConsumer(Device)
 end
 
-function config1:_registerVoiceConsumer(Device)
+function Data1:_registerVoiceConsumer(Device)
 	-- upvalues: FFlagMicIndicatorRequiresVoiceDevice (copy)
 	local RegisterConsumerResult = self.micManager:RegisterConsumer({
 		id = "voice_chat",
@@ -1850,15 +1854,15 @@ function config1:_registerVoiceConsumer(Device)
 	end
 end
 
-function config1:_clearVoiceConsumerDevice()
+function Data1:_clearVoiceConsumerDevice()
 	self._voiceConsumerAwaitingDevice = false
 	self._voiceConsumerDevice = nil
 end
 
-function config1:_setLocalAudioDevice(AudioDeviceInput, HasLocalAudioDevice)
+function Data1:_setLocalAudioDevice(AudioDeviceInput, IsPlayerMatch)
 	-- upvalues: NewResult (copy)
-	if HasLocalAudioDevice == (self._localAudioDevices[AudioDeviceInput] ~= nil) then return end
-	if HasLocalAudioDevice then
+	if IsPlayerMatch == (self._localAudioDevices[AudioDeviceInput] ~= nil) then return end
+	if IsPlayerMatch then
 		self._localAudioDevices[AudioDeviceInput] = true
 		
 		if self._voiceConsumerAwaitingDevice then
@@ -1877,18 +1881,18 @@ function config1:_setLocalAudioDevice(AudioDeviceInput, HasLocalAudioDevice)
 	self:emit("OnLocalAudioDeviceChanged")
 end
 
-function config1:HasLocalVoiceDevice(): boolean
+function Data1:HasLocalVoiceDevice(): boolean
 	-- upvalues: VoiceChatService (copy)
 	return not VoiceChatService.UseNewAudioApi or next(self._localAudioDevices) ~= nil
 end
 
-function config1:onInstanceAdded(AudioDeviceInput)
+function Data1:onInstanceAdded(AudioDeviceInput)
 	if AudioDeviceInput:IsA("AudioDeviceInput") then
 		self:_onAudioDeviceInputAdded(AudioDeviceInput)
 	end
 end
 
-function config1:GetSendMuteEvent()
+function Data1:GetSendMuteEvent()
 	-- upvalues: RobloxReplicatedStorage (copy)
 	if not self.SendMuteEvent then
 		self.SendMuteEvent = RobloxReplicatedStorage:WaitForChild("SetUserActive", 10)
@@ -1896,7 +1900,7 @@ function config1:GetSendMuteEvent()
 	return self.SendMuteEvent
 end
 
-function config1:GetToggleVoiceChangerEvent()
+function Data1:GetToggleVoiceChangerEvent()
 	-- upvalues: ReplicatedStorage (copy)
 	if not self.SendVoiceChangerEvent then
 		self.SendVoiceChangerEvent = ReplicatedStorage:WaitForChild("ToggleUserVoiceChanger", 10)
@@ -1904,7 +1908,7 @@ function config1:GetToggleVoiceChangerEvent()
 	return self.SendVoiceChangerEvent
 end
 
-function config1:GetInputToModifierWire()
+function Data1:GetInputToModifierWire()
 	-- upvalues: Players (copy)
 	if not self.InputToModifierWire then
 		self.InputToModifierWire = Players.LocalPlayer:FindFirstChild("InputToModifier")
@@ -1912,7 +1916,7 @@ function config1:GetInputToModifierWire()
 	return self.InputToModifierWire
 end
 
-function config1:GetPartyVoiceDeviceInput()
+function Data1:GetPartyVoiceDeviceInput()
 	-- upvalues: Players (copy)
 	if not self.PartyVoiceDeviceInput then
 		self.PartyVoiceDeviceInput = Players.LocalPlayer:FindFirstChild("PartyVoiceDeviceInput")
@@ -1920,7 +1924,7 @@ function config1:GetPartyVoiceDeviceInput()
 	return self.PartyVoiceDeviceInput
 end
 
-function config1:GetSetVoicePackEvent()
+function Data1:GetSetVoicePackEvent()
 	-- upvalues: ReplicatedStorage (copy)
 	if not self.SetVoicePackEvent then
 		self.SetVoicePackEvent = ReplicatedStorage:WaitForChild("SetVoicePack", 10)
@@ -1928,7 +1932,7 @@ function config1:GetSetVoicePackEvent()
 	return self.SetVoicePackEvent
 end
 
-function config1:GetVoiceChangerWasToggledEvent()
+function Data1:GetVoiceChangerWasToggledEvent()
 	-- upvalues: ReplicatedStorage (copy)
 	if not self.VoiceChangerWasToggledEvent then
 		self.VoiceChangerWasToggledEvent = ReplicatedStorage:WaitForChild("VoiceChangerWasToggled", 3)
@@ -1936,7 +1940,7 @@ function config1:GetVoiceChangerWasToggledEvent()
 	return self.VoiceChangerWasToggledEvent
 end
 
-local _ = function(SourceInstance, Parent)
+local function WireUp(SourceInstance, Parent) --[[ Line: 2351 | Recovered 1 call inlined by the compiler ]]
 	local Wire = Instance.new("Wire")
 	Wire.SourceInstance = SourceInstance
 	Wire.TargetInstance = Parent
@@ -1945,12 +1949,12 @@ local _ = function(SourceInstance, Parent)
 	return Wire
 end
 
-local _ = function()
+local function GetAnalysisHost()
 	-- upvalues: RobloxReplicatedStorage (copy)
 	return RobloxReplicatedStorage
 end
 
-function config1:GetAnalyzer(Player)
+function Data1:GetAnalyzer(Player)
 	-- upvalues: RobloxReplicatedStorage (copy)
 	local Text = Player.Name .. "_Analyzer"
 	local Text1 = RobloxReplicatedStorage:FindFirstChild(Text)
@@ -1964,84 +1968,79 @@ function config1:GetAnalyzer(Player)
 	return Text1
 end
 
-local _ = function(p4: number): number
-	return math.log10(p4) * 20
+local function toDecibels(PeakLevel: number): number --[[ Line: 2377 | Recovered 1 call inlined by the compiler ]]
+	return math.log10(PeakLevel) * 20
 end
 
-function config1.IsSignalActive(p4, UserId): boolean
-	-- upvalues: v1 (copy), Players (copy)
+function Data1.IsSignalActive(p6, UserId): boolean
+	-- upvalues: v1 (copy), Players (copy), toDecibels (copy)
 	if v1 then
 		local Player = Players:GetPlayerByUserId(UserId)
 		
-		return if Player then math.log10(p4:GetAnalyzer(Player).PeakLevel) * 20 > -36 else false
+		return if Player then toDecibels(p6:GetAnalyzer(Player).PeakLevel) > -36 else false
 	else
 		return false
 	end
 end
 
-function config1:StopAnalysis(AudioDeviceInput)
+function Data1:StopAnalysis(AudioDeviceInput)
 	-- upvalues: v1 (copy), RobloxReplicatedStorage (copy)
 	if not v1 then return end
-	for _, connectedWire in AudioDeviceInput:GetConnectedWires("Output") do
-		local TargetInstance = connectedWire.TargetInstance
+	for _, ConnectedWire in AudioDeviceInput:GetConnectedWires("Output") do
+		local TargetInstance = ConnectedWire.TargetInstance
 		
 		if TargetInstance and TargetInstance:IsDescendantOf(RobloxReplicatedStorage) then
-			connectedWire:Destroy()
+			ConnectedWire:Destroy()
 		end
 	end
 end
 
-function config1:StartAnalysis(SourceInstance)
-	-- upvalues: v1 (copy)
+function Data1:StartAnalysis(SourceInstance)
+	-- upvalues: v1 (copy), WireUp (copy)
 	if not v1 then return end
 	self:StopAnalysis(SourceInstance)
 	local Player = SourceInstance.Player
 	
 	if Player then
 		local Analyzer = self:GetAnalyzer(Player)
-		local Wire = Instance.new("Wire")
-		Wire.SourceInstance = SourceInstance
-		Wire.TargetInstance = Analyzer
-		Wire.Parent = Analyzer
-		
-		return
+		local _ = WireUp(SourceInstance, Analyzer)
 	end
 end
 
-function config1.GetVoiceConnectCookie(p4)
+function Data1.GetVoiceConnectCookie(p6)
 	-- upvalues: ConstantsModule (copy)
 	local Success, Result = pcall(function()
-		-- upvalues: p4 (copy), ConstantsModule (upval)
-		return p4.AppStorageService:GetItem(ConstantsModule.VOICE_CONNECT_DISCONNECT_KEY_V3)
+		-- upvalues: p6 (copy), ConstantsModule (upval)
+		return p6.AppStorageService:GetItem(ConstantsModule.VOICE_CONNECT_DISCONNECT_KEY_V3)
 	end)
 	
 	return if Success and Result then Result else ""
 end
 
-function config1.GetVoiceConnectCookieValue(p4): boolean
+function Data1.GetVoiceConnectCookieValue(p6): boolean
 	-- upvalues: ConstantsModule (copy)
 	local Success, Result = pcall(function()
-		-- upvalues: p4 (copy), ConstantsModule (upval)
-		return p4.AppStorageService:GetItem(ConstantsModule.VOICE_CONNECT_DISCONNECT_KEY_V3)
+		-- upvalues: p6 (copy), ConstantsModule (upval)
+		return p6.AppStorageService:GetItem(ConstantsModule.VOICE_CONNECT_DISCONNECT_KEY_V3)
 	end)
 	
 	return not Success or Result == "true"
 end
 
-function config1.SetVoiceConnectCookieValue(p4, p5)
+function Data1.SetVoiceConnectCookieValue(p6, p7)
 	-- upvalues: ConstantsModule (copy)
 	return (pcall(function()
-		-- upvalues: p4 (copy), ConstantsModule (upval), p5 (copy)
-		p4.AppStorageService:SetItem(ConstantsModule.VOICE_CONNECT_DISCONNECT_KEY_V3, (tostring(p5)))
-		p4.AppStorageService:Flush()
+		-- upvalues: p6 (copy), ConstantsModule (upval), p7 (copy)
+		p6.AppStorageService:SetItem(ConstantsModule.VOICE_CONNECT_DISCONNECT_KEY_V3, (tostring(p7)))
+		p6.AppStorageService:Flush()
 	end))
 end
 
-function config1.GetVoiceRewarmCookie(p4)
+function Data1.GetVoiceRewarmCookie(p6)
 	-- upvalues: ConstantsModule (copy), NewResult (copy)
 	local Success, Result = pcall(function()
-		-- upvalues: p4 (copy), ConstantsModule (upval)
-		return p4.AppStorageService:GetItem(ConstantsModule.VOICE_REWARM_KEY)
+		-- upvalues: p6 (copy), ConstantsModule (upval)
+		return p6.AppStorageService:GetItem(ConstantsModule.VOICE_REWARM_KEY)
 	end)
 	
 	if Success and Result then
@@ -2055,51 +2054,51 @@ function config1.GetVoiceRewarmCookie(p4)
 	end
 end
 
-function config1.SetVoiceRewarmCookie(p4, p5)
+function Data1.SetVoiceRewarmCookie(p6, p7)
 	-- upvalues: NewResult (copy), ConstantsModule (copy)
-	NewResult:debug("Setting voice re-warm cookie to {}", p5)
+	NewResult:debug("Setting voice re-warm cookie to {}", p7)
 	pcall(function()
-		-- upvalues: p4 (copy), ConstantsModule (upval), p5 (copy)
-		p4.AppStorageService:SetItem(ConstantsModule.VOICE_REWARM_KEY, (tostring(p5)))
-		p4.AppStorageService:Flush()
+		-- upvalues: p6 (copy), ConstantsModule (upval), p7 (copy)
+		p6.AppStorageService:SetItem(ConstantsModule.VOICE_REWARM_KEY, (tostring(p7)))
+		p6.AppStorageService:Flush()
 	end)
 end
 
-function config1:ShouldRewarmUser(): boolean
+function Data1:ShouldRewarmUser(): boolean
 	local VoiceRewarmCookie = self:GetVoiceRewarmCookie()
 	
 	return VoiceRewarmCookie == "" or (tonumber(VoiceRewarmCookie) or 0) < game:GetFastInt("VoiceRewarmReArmCount")
 end
 
-function config1:ConsumeVoiceRewarm()
+function Data1:ConsumeVoiceRewarm()
 	self:SetVoiceRewarmCookie((tostring(game:GetFastInt("VoiceRewarmReArmCount"))))
 end
 
-function config1.SetNewUserFTUXCookieValue(p4, p5)
+function Data1.SetNewUserFTUXCookieValue(p6, p7)
 	-- upvalues: ConstantsModule (copy)
 	return (pcall(function()
-		-- upvalues: p4 (copy), ConstantsModule (upval), p5 (copy)
-		p4.AppStorageService:SetItem(ConstantsModule.SEAMLESS_VOICE_FTUX_KEY, (tostring(p5)))
-		p4.AppStorageService:Flush()
+		-- upvalues: p6 (copy), ConstantsModule (upval), p7 (copy)
+		p6.AppStorageService:SetItem(ConstantsModule.SEAMLESS_VOICE_FTUX_KEY, (tostring(p7)))
+		p6.AppStorageService:Flush()
 	end))
 end
 
-function config1:SetAndSyncActive(p4, ShouldLocalAudioDeviceBeActive)
+function Data1:SetAndSyncActive(p6, ShouldLocalAudioDeviceBeActive)
 	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), Players (copy)
 	if GetFFlagCoreMicManagerRefactorModule() then
-		return self.micManager:SetAndSyncActive(p4, ShouldLocalAudioDeviceBeActive)
+		return self.micManager:SetAndSyncActive(p6, ShouldLocalAudioDeviceBeActive)
 	end
-	p4.Active = ShouldLocalAudioDeviceBeActive
+	p6.Active = ShouldLocalAudioDeviceBeActive
 	local SendMuteEvent = self:GetSendMuteEvent()
 	
-	if SendMuteEvent and p4.Player == Players.LocalPlayer then
+	if SendMuteEvent and p6.Player == Players.LocalPlayer then
 		SendMuteEvent:FireServer(ShouldLocalAudioDeviceBeActive)
 	end
 end
 
-function config1:CreateAudioDeviceData(Object)
-	-- upvalues: Players (copy), EnableMutedByLocalUserEngineFeature (copy), FFlagHideMicWhileJoinVoiceShown (copy), GetFFlagCoreMicManagerRefactorModule (copy), NewResult (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), VoiceChatService (copy), FFlagDebugShowAudioDeviceInputDebugger (copy)
-	local t = {}
+function Data1:CreateAudioDeviceData(Object)
+	-- upvalues: Players (copy), EnableMutedByLocalUserEngineFeature (copy), FFlagHideMicWhileJoinVoiceShown (copy), GetFFlagCoreMicManagerRefactorModule (copy), NewResult (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), VoiceChatService (copy), FFlagDebugShowAudioDeviceInputDebugger (copy), isLocalVoiceChatAudioDeviceInput (copy)
+	local T = {}
 	local IsPlayerMatch = Object.Player == Players.LocalPlayer
 	
 	if EnableMutedByLocalUserEngineFeature then
@@ -2150,8 +2149,8 @@ function config1:CreateAudioDeviceData(Object)
 			SendMuteEvent:FireServer(NoCallMutedState)
 		end
 	end
-	t.onPlayerChanged = Object:GetPropertyChangedSignal("Player"):Connect(function()
-		-- upvalues: IsPlayerMatch (ref), Object (copy), Players (upval), self (copy), NewResult (upval), FFlagCoreMicManagerRefactorModule (copy), EnableMutedByLocalUserEngineFeature (upval), FFlagMicIndicatorRequiresVoiceDevice (upval), FFlagFindVoiceChatDeviceByTagModule (upval), UtilsModule (upval), VoiceChatService (upval)
+	T.onPlayerChanged = Object:GetPropertyChangedSignal("Player"):Connect(function()
+		-- upvalues: IsPlayerMatch (ref), Object (copy), Players (upval), self (copy), NewResult (upval), FFlagCoreMicManagerRefactorModule (copy), EnableMutedByLocalUserEngineFeature (upval), FFlagMicIndicatorRequiresVoiceDevice (upval), FFlagFindVoiceChatDeviceByTagModule (upval), UtilsModule (upval), VoiceChatService (upval), isLocalVoiceChatAudioDeviceInput (upval)
 		IsPlayerMatch = Object.Player == Players.LocalPlayer
 		
 		if IsPlayerMatch then
@@ -2177,29 +2176,29 @@ function config1:CreateAudioDeviceData(Object)
 			end
 		end
 		if FFlagMicIndicatorRequiresVoiceDevice then
-			self:_setLocalAudioDevice(Object, if FFlagFindVoiceChatDeviceByTagModule then Object.Player == Players.LocalPlayer and (not UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) or UtilsModule.isVoiceChatAudioDeviceInput(Object)) else IsPlayerMatch)
+			self:_setLocalAudioDevice(Object, if FFlagFindVoiceChatDeviceByTagModule then isLocalVoiceChatAudioDeviceInput(Object) else IsPlayerMatch)
 		end
 		self:emit("OnDevicePlayerChanged")
 		self:StartAnalysis(Object)
 	end)
-	t.onMutedChanged = Object:GetPropertyChangedSignal("Muted"):Connect(function()
+	T.onMutedChanged = Object:GetPropertyChangedSignal("Muted"):Connect(function()
 		-- upvalues: self (copy)
 		self:emit("OnDeviceMuteChanged")
 	end)
 	
 	if EnableMutedByLocalUserEngineFeature then
 		if FFlagDebugShowAudioDeviceInputDebugger then
-			t.onActiveChanged = Object:GetPropertyChangedSignal("Active"):Connect(function()
+			T.onActiveChanged = Object:GetPropertyChangedSignal("Active"):Connect(function()
 				-- upvalues: self (copy)
 				self:emit("OnDeviceActiveChanged")
 			end)
-			t.onMutedByLocalUserChanged = Object:GetPropertyChangedSignal("MutedByLocalUser"):Connect(function()
+			T.onMutedByLocalUserChanged = Object:GetPropertyChangedSignal("MutedByLocalUser"):Connect(function()
 				-- upvalues: self (copy)
 				self:emit("OnDeviceMutedByLocalUserChanged")
 			end)
 		end
 	else
-		t.onActiveChanged = Object:GetPropertyChangedSignal("Active"):Connect(function()
+		T.onActiveChanged = Object:GetPropertyChangedSignal("Active"):Connect(function()
 			-- upvalues: self (copy), IsPlayerMatch (ref), Object (copy)
 			self:emit("OnDeviceActiveChanged")
 			
@@ -2212,17 +2211,17 @@ function config1:CreateAudioDeviceData(Object)
 		end)
 	end
 	if VoiceChatService.UseNewAudioApi then
-		t.onActiveChangedDisconnectGuard = Object:GetPropertyChangedSignal("Active"):Connect(function()
+		T.onActiveChangedDisconnectGuard = Object:GetPropertyChangedSignal("Active"):Connect(function()
 			-- upvalues: Object (copy), Players (upval), self (copy)
 			if Object.Active and Object.Player == Players.LocalPlayer and self.localMuted == nil then
 				self:SetAndSyncActive(Object, false)
 			end
 		end)
 	end
-	return t
+	return T
 end
 
-function config1:onInstanceRemove(AudioDeviceInput)
+function Data1:onInstanceRemove(AudioDeviceInput)
 	-- upvalues: FFlagExpChatDictation (copy), CoreGui (copy), NewResult (copy), EnableMutedByLocalUserEngineFeature (copy), FFlagDebugShowAudioDeviceInputDebugger (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), v1 (copy)
 	if AudioDeviceInput:IsA("AudioDeviceInput") then
 		if FFlagExpChatDictation and AudioDeviceInput:IsDescendantOf(CoreGui) then return end
@@ -2263,15 +2262,15 @@ function config1:onInstanceRemove(AudioDeviceInput)
 	end
 end
 
-function config1:hookupAudioDeviceInputListener()
+function Data1:hookupAudioDeviceInputListener()
 	-- upvalues: NewResult (copy), Players (copy), FFlagUseAudioDeviceInputAddedSignal (copy), SoundService (copy), VoiceChatService (copy), CollectionService (copy), UtilsModule (copy)
 	NewResult:debug("Hooking up audio device listeners")
 	local LocalPlayer = Players.LocalPlayer
 	
 	if FFlagUseAudioDeviceInputAddedSignal then
-		SoundService.AudioDeviceInputAdded:Connect(function(p4)
+		SoundService.AudioDeviceInputAdded:Connect(function(p6)
 			-- upvalues: self (copy)
-			self:_onAudioDeviceInputAdded(p4)
+			self:_onAudioDeviceInputAdded(p6)
 		end)
 	else
 		SoundService.AudioInstanceAdded:Connect(function(AudioDeviceInput)
@@ -2298,8 +2297,8 @@ function config1:hookupAudioDeviceInputListener()
 			Wire.SourceInstance = AudioListener
 			Wire.TargetInstance = AudioDeviceOutput
 		end
-		for _, value in CollectionService:GetTagged("RbxDefaultVoiceEmitter") do
-			UtilsModule.destroyDefaultEmitter(value)
+		for _, Value in CollectionService:GetTagged("RbxDefaultVoiceEmitter") do
+			UtilsModule.destroyDefaultEmitter(Value)
 		end
 		CollectionService:GetInstanceAddedSignal("RbxDefaultVoiceEmitter"):Connect(UtilsModule.destroyDefaultEmitter)
 		LocalPlayer.CharacterAdded:Connect(UtilsModule.avoidEmitting)
@@ -2313,58 +2312,58 @@ function config1:hookupAudioDeviceInputListener()
 		self:onInstanceRemove(Descendant)
 	end)
 	
-	for _, descendant in game:GetDescendants() do
-		self:onInstanceAdded(descendant)
+	for _, Descendant in game:GetDescendants() do
+		self:onInstanceAdded(Descendant)
 	end
 	Players.PlayerRemoving:Connect(function(Player)
 		-- upvalues: self (copy)
-		for audioDevice in self.audioDevices do
-			if audioDevice.Player and audioDevice.Player == Player then
-				self:onInstanceRemove(audioDevice)
+		for AudioDevice in self.audioDevices do
+			if AudioDevice.Player and AudioDevice.Player == Player then
+				self:onInstanceRemove(AudioDevice)
 			end
 		end
 	end)
 end
 
-function config1.RejoinCurrentChannel(p4)
+function Data1.RejoinCurrentChannel(p6)
 	-- upvalues: NewResult (copy)
 	pcall(function()
-		-- upvalues: p4 (copy), NewResult (upval)
-		local GroupId = p4.service:GetGroupId()
+		-- upvalues: p6 (copy), NewResult (upval)
+		local GroupId = p6.service:GetGroupId()
 		
 		if GroupId and GroupId ~= "" then
-			local IsPublishPaused = p4.service:IsPublishPaused()
-			p4.service:Leave()
+			local IsPublishPaused = p6.service:IsPublishPaused()
+			p6.service:Leave()
 			NewResult:debug("Rejoining current channel {}", GroupId)
-			p4.participants = {}
-			p4.participantsUpdate:Fire(p4.participants)
+			p6.participants = {}
+			p6.participantsUpdate:Fire(p6.participants)
 			
-			if not p4.service:JoinByGroupIdToken(GroupId, IsPublishPaused, true) then
-				p4:emit("OnInitialJoinFailed")
+			if not p6.service:JoinByGroupIdToken(GroupId, IsPublishPaused, true) then
+				p6:emit("OnInitialJoinFailed")
 			end
 		end
 	end)
 end
 
-function config1.RejoinChannel(p4, GroupId, IsMicMuted)
+function Data1.RejoinChannel(p6, GroupId, IsMicMuted)
 	-- upvalues: NewResult (copy)
 	NewResult:debug("Rejoining previous channel {} with mute status {}", GroupId, IsMicMuted)
 	
 	if GroupId and GroupId ~= "" then
 		pcall(function()
-			-- upvalues: p4 (copy), GroupId (copy), IsMicMuted (copy)
-			p4.service:Leave()
-			p4.participants = {}
-			p4.participantsUpdate:Fire(p4.participants)
+			-- upvalues: p6 (copy), GroupId (copy), IsMicMuted (copy)
+			p6.service:Leave()
+			p6.participants = {}
+			p6.participantsUpdate:Fire(p6.participants)
 			
-			if not p4.service:JoinByGroupIdToken(GroupId, IsMicMuted, true) then
-				p4:emit("OnInitialJoinFailed")
+			if not p6.service:JoinByGroupIdToken(GroupId, IsMicMuted, true) then
+				p6:emit("OnInitialJoinFailed")
 			end
 		end)
 	end
 end
 
-function config1:RejoinVoice()
+function Data1:RejoinVoice()
 	-- upvalues: GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), NewResult (copy), VoiceChatService (copy)
 	if GetFFlagVoiceChatClientRewriteMasterLuaFunction() then
 		NewResult:debug("Rejoining voice")
@@ -2374,13 +2373,13 @@ function config1:RejoinVoice()
 	end
 end
 
-function config1:watchSignalR()
-	-- upvalues: WATCHEDNAMESPACES (copy), UtilsModule (copy), NewResult (copy)
+function Data1:watchSignalR()
+	-- upvalues: WatchedNamespaces (copy), UtilsModule (copy), NewResult (copy)
 	self.signalRConnection = self.NotificationService.RobloxEventReceived:Connect(function(EventData)
-		-- upvalues: WATCHEDNAMESPACES (upval), UtilsModule (upval), self (copy), NewResult (upval)
+		-- upvalues: WatchedNamespaces (upval), UtilsModule (upval), self (copy), NewResult (upval)
 		local Namespace = EventData.namespace
 		
-		if not WATCHEDNAMESPACES[Namespace] then return end
+		if not WatchedNamespaces[Namespace] then return end
 		local JsonDecodeResult = UtilsModule.jsonDecode(EventData.detail)
 		local SignalREvent = self.SignalREventTable[JsonDecodeResult.type]
 		
@@ -2401,17 +2400,17 @@ function config1:watchSignalR()
 		end
 	end)
 	self.signalRConnectionChanged = self.NotificationService.RobloxConnectionChanged:Connect(function(ConnectionName, ConnectionState, _, NamespaceSequenceNumbers)
-		-- upvalues: NewResult (upval), UtilsModule (upval), WATCHEDNAMESPACES (upval), self (copy)
+		-- upvalues: NewResult (upval), UtilsModule (upval), WatchedNamespaces (upval), self (copy)
 		if ConnectionName == "signalR" then
 			if ConnectionState ~= Enum.ConnectionState.Connected then
 				NewResult:info("SignalR disconnected")
 				
 				return
 			end
-			for i, value in pairs(UtilsModule.jsonDecode(NamespaceSequenceNumbers)) do
-				if WATCHEDNAMESPACES[i] then
-					NewResult:trace("SignalR message {}: {}", i, value)
-					local CheckAndUpdateSequenceResult: number = self:checkAndUpdateSequence(i, value)
+			for i, Value in pairs(UtilsModule.jsonDecode(NamespaceSequenceNumbers)) do
+				if WatchedNamespaces[i] then
+					NewResult:trace("SignalR message {}: {}", i, Value)
+					local CheckAndUpdateSequenceResult: number = self:checkAndUpdateSequence(i, Value)
 					
 					if CheckAndUpdateSequenceResult > 0 then
 						self.Analytics:reportReconnectDueToMissedSequence()
@@ -2424,7 +2423,7 @@ function config1:watchSignalR()
 	end)
 end
 
-function config1:StopSignalRConnection()
+function Data1:StopSignalRConnection()
 	if self.signalRConnectionChanged then
 		self.signalRConnectionChanged:Disconnect()
 		self.signalRConnectionChanged = nil
@@ -2435,12 +2434,12 @@ function config1:StopSignalRConnection()
 	end
 end
 
-function config1:getService()
+function Data1:getService()
 	return self.service
 end
 
-function config1:ToggleMic(Context)
-	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), NewResult (copy), GetFFlagJoinWithoutMicPermissionsFunction (copy), PERMISSIONSTATE (copy), PermissionsProtocol (copy), VoiceChatService (copy), Players (copy)
+function Data1:ToggleMic(Context)
+	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), NewResult (copy), GetFFlagJoinWithoutMicPermissionsFunction (copy), PermissionState (copy), PermissionsProtocol (copy), VoiceChatService (copy), Players (copy)
 	self:ensureInitialized("toggle mic")
 	
 	if GetFFlagCoreMicManagerRefactorModule() then
@@ -2454,18 +2453,18 @@ function config1:ToggleMic(Context)
 	NewResult:trace("ToggleMic context: {}", Context)
 	
 	if GetFFlagJoinWithoutMicPermissionsFunction() then
-		if self.permissionState == PERMISSIONSTATE.PENDING_MIC then
+		if self.permissionState == PermissionState.PENDING_MIC then
 			NewResult:debug("In pending mic mode, requesting permission")
-			self:emit("GetPermissions", function(p4)
-				-- upvalues: self (copy), PERMISSIONSTATE (upval), NewResult (upval), Context (copy)
-				self.permissionState = if p4.hasMicPermissions then PERMISSIONSTATE.LISTEN_AND_TALK else PERMISSIONSTATE.LISTEN_ONLY
+			self:emit("GetPermissions", function(p6)
+				-- upvalues: self (copy), PermissionState (upval), NewResult (upval), Context (copy)
+				self.permissionState = if p6.hasMicPermissions then PermissionState.LISTEN_AND_TALK else PermissionState.LISTEN_ONLY
 				NewResult:debug("Got permissions, setting state to {}", self.permissionState)
 				self:ToggleMic(Context)
 			end, { PermissionsProtocol.Permissions.MICROPHONE_ACCESS }, false)
 			
 			return
 		end
-		if self.permissionState == PERMISSIONSTATE.LISTEN_ONLY then
+		if self.permissionState == PermissionState.LISTEN_ONLY then
 			NewResult:debug("User tried to unmute despite being in listen only mode")
 			self:emit("OnPermissionRequested")
 			
@@ -2486,9 +2485,9 @@ function config1:ToggleMic(Context)
 		if SendMuteEvent then
 			SendMuteEvent:FireServer(NoLocalMuted)
 			
-			for audioDevice in self.audioDevices do
-				if audioDevice.Player and audioDevice.Player == Players.LocalPlayer then
-					audioDevice.Active = NoLocalMuted
+			for AudioDevice in self.audioDevices do
+				if AudioDevice.Player and AudioDevice.Player == Players.LocalPlayer then
+					AudioDevice.Active = NoLocalMuted
 				end
 			end
 			self.muteChanged:Fire(self.localMuted)
@@ -2511,7 +2510,7 @@ function config1:ToggleMic(Context)
 	end
 end
 
-function config1:ToggleVoiceChanger(_)
+function Data1:ToggleVoiceChanger(_)
 	-- upvalues: VoiceChatService (copy), NewResult (copy)
 	self:ensureInitialized("toggle voice changer")
 	
@@ -2524,12 +2523,8 @@ function config1:ToggleVoiceChanger(_)
 		if ToggleVoiceChangerEvent then
 			ToggleVoiceChangerEvent:FireServer(self.isVoiceChangerActive)
 			self.voiceChangerChanged:Fire(self.isVoiceChangerActive)
-			
-			return
 		else
 			NewResult:error("Could not find ToggleVoiceChangerEvent")
-			
-			return
 		end
 	else
 		self.isVoiceChangerActive = false
@@ -2539,15 +2534,13 @@ function config1:ToggleVoiceChanger(_)
 		if ToggleVoiceChangerEvent1 then
 			ToggleVoiceChangerEvent1:FireServer(self.isVoiceChangerActive)
 			self.voiceChangerChanged:Fire(self.isVoiceChangerActive)
-			
-			return
 		else
 			NewResult:error("Could not find ToggleVoiceChangerEvent")
 		end
 	end
 end
 
-function config1:ToggleVoiceChangerHearMyself(_)
+function Data1:ToggleVoiceChangerHearMyself(_)
 	-- upvalues: VoiceChatService (copy), NewResult (copy)
 	if self.localMuted == nil then return end
 	if VoiceChatService.UseNewAudioApi then
@@ -2564,15 +2557,13 @@ function config1:ToggleVoiceChangerHearMyself(_)
 				InputToModifierWire.SourceInstance = nil
 			end
 			self.voiceChangerHearMyselfChanged:Fire(self.isVoiceChangerHearMyselfActive)
-			
-			return
 		else
 			NewResult:error("Could not find InputToModifierWire or PartyVoiceDeviceInput")
 		end
 	end
 end
 
-function config1:SetVoicePack(CurrentVoicePack)
+function Data1:SetVoicePack(CurrentVoicePack)
 	-- upvalues: VoiceChatService (copy), NewResult (copy)
 	self:ensureInitialized("set voice pack")
 	
@@ -2591,27 +2582,25 @@ function config1:SetVoicePack(CurrentVoicePack)
 	end
 end
 
-function config1:JoinWithVoiceMuteData(p4)
+function Data1:JoinWithVoiceMuteData(p6)
 	-- upvalues: Players (copy), CryoModule (copy)
 	return CryoModule.Dictionary.join({
 		userId = Players.LocalPlayer.UserId,
 		clientSessionId = self:GetSessionId(),
 		channelId = self:GetChannelId()
-	}, p4)
+	}, p6)
 end
 
-function config1:_reportJoinFailed(p4, ERROR)
-	self.Analytics:reportVoiceChatJoinResult(false, p4, ERROR)
-	self:emit("OnReportJoinFailed", p4)
+function Data1:_reportJoinFailed(p6, Error1)
+	self.Analytics:reportVoiceChatJoinResult(false, p6, Error1)
+	self:emit("OnReportJoinFailed", p6)
 end
 
-function config1:_registerVoiceChatConsumerOnJoined(VoiceChatState)
+function Data1:_registerVoiceChatConsumerOnJoined(VoiceChatState)
 	-- upvalues: GetFFlagMicConsumerRegistryModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), Players (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), VoiceChatService (copy)
 	if not GetFFlagMicConsumerRegistryModule() or not GetFFlagCoreMicManagerRefactorModule() or VoiceChatState ~= Enum.VoiceChatState.Joined then return end
 	if FFlagMicIndicatorRequiresVoiceDevice then
 		self:_registerVoiceConsumerWhenDeviceReady()
-		
-		return
 	else
 		local LocalPlayer = Players.LocalPlayer
 		self.micManager:RegisterConsumer({
@@ -2622,7 +2611,7 @@ function config1:_registerVoiceChatConsumerOnJoined(VoiceChatState)
 	end
 end
 
-function config1:_applyVoiceRejoinMicState(VoiceChatState, IsJoiningMatch: boolean, Enabled)
+function Data1:_applyVoiceRejoinMicState(VoiceChatState, IsJoiningMatch: boolean, Enabled)
 	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), VoiceChatService (copy)
 	if self.localMuted ~= nil then
 		self._mutedBeforeRejoin = self.localMuted
@@ -2639,9 +2628,10 @@ function config1:_applyVoiceRejoinMicState(VoiceChatState, IsJoiningMatch: boole
 	if VoiceChatState ~= Enum.VoiceChatState.Joined then
 		return IsJoiningMatch, Enabled
 	end
+	local IsMutedBeforeRejoin = self._mutedBeforeRejoin == true
 	self._mutedBeforeRejoin = nil
 	
-	if self._mutedBeforeRejoin ~= true or Enabled ~= false or not GetFFlagCoreMicManagerRefactorModule() then
+	if not IsMutedBeforeRejoin or Enabled ~= false or not GetFFlagCoreMicManagerRefactorModule() then
 		return IsJoiningMatch, Enabled
 	end
 	if not VoiceChatService.UseNewAudioApi then
@@ -2654,53 +2644,54 @@ function config1:_applyVoiceRejoinMicState(VoiceChatState, IsJoiningMatch: boole
 	return IsJoiningMatch, true
 end
 
-function config1:_syncLocalAudioDeviceActive()
+function Data1:_syncLocalAudioDeviceActive()
 	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), VoiceChatService (copy), Players (copy)
 	if GetFFlagCoreMicManagerRefactorModule() then
 		return self.micManager:SyncLocalAudioDeviceActive()
 	end
 	if not VoiceChatService.UseNewAudioApi then return end
 	local NoLocalMuted: boolean = self.localMuted ~= nil and not self.localMuted
-	for audioDevice in self.audioDevices do
-		if audioDevice.Player and audioDevice.Player == Players.LocalPlayer then
-			audioDevice.Active = NoLocalMuted
+	
+	for AudioDevice in self.audioDevices do
+		if AudioDevice.Player and AudioDevice.Player == Players.LocalPlayer then
+			AudioDevice.Active = NoLocalMuted
 		end
 	end
 end
 
-function config1:_setupEarlyAudioDeviceGuard()
+function Data1:_setupEarlyAudioDeviceGuard()
 	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), VoiceChatService (copy), FFlagExpChatDictation (copy), CoreGui (copy), Players (copy), FFlagUseAudioDeviceInputAddedSignal (copy), SoundService (copy)
 	if GetFFlagCoreMicManagerRefactorModule() then
 		return self.micManager:SetupEarlyAudioDeviceGuard()
 	end
-	local function _(Object): boolean
+	local function shouldDeactivate(Object): boolean --[[ Line: 3099 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (copy)
 		return VoiceChatService.UseNewAudioApi and (not (FFlagExpChatDictation and Object:IsDescendantOf(CoreGui)) and (Object.Player == Players.LocalPlayer and (Object.Active and self.localMuted == nil)))
 	end
 	
-	local function guardDevice(Object)
-		-- upvalues: VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (copy)
-		if VoiceChatService.UseNewAudioApi and (not (FFlagExpChatDictation and Object:IsDescendantOf(CoreGui)) and (Object.Player == Players.LocalPlayer and (Object.Active and self.localMuted == nil))) then
-			Object.Active = false
+	local function guardDevice(AudioDeviceInput)
+		-- upvalues: VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (copy), shouldDeactivate (copy)
+		if shouldDeactivate(AudioDeviceInput) then
+			AudioDeviceInput.Active = false
 		end
-		Object:GetPropertyChangedSignal("Player"):Connect(function()
-			-- upvalues: Object (copy), VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (upval)
-			if VoiceChatService.UseNewAudioApi and (not (FFlagExpChatDictation and Object:IsDescendantOf(CoreGui)) and (Object.Player == Players.LocalPlayer and (Object.Active and self.localMuted == nil))) then
-				Object.Active = false
+		AudioDeviceInput:GetPropertyChangedSignal("Player"):Connect(function()
+			-- upvalues: AudioDeviceInput (copy), VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (upval), shouldDeactivate (upval)
+			if shouldDeactivate(AudioDeviceInput) then
+				AudioDeviceInput.Active = false
 			end
 		end)
-		Object:GetPropertyChangedSignal("Active"):Connect(function()
-			-- upvalues: Object (copy), VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (upval)
-			if VoiceChatService.UseNewAudioApi and (not (FFlagExpChatDictation and Object:IsDescendantOf(CoreGui)) and (Object.Player == Players.LocalPlayer and (Object.Active and self.localMuted == nil))) then
-				Object.Active = false
+		AudioDeviceInput:GetPropertyChangedSignal("Active"):Connect(function()
+			-- upvalues: AudioDeviceInput (copy), VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (upval), shouldDeactivate (upval)
+			if shouldDeactivate(AudioDeviceInput) then
+				AudioDeviceInput.Active = false
 			end
 		end)
 	end
 	
 	if FFlagUseAudioDeviceInputAddedSignal then
-		SoundService.AudioDeviceInputAdded:Connect(function(p4)
+		SoundService.AudioDeviceInputAdded:Connect(function(p6)
 			-- upvalues: guardDevice (copy)
-			guardDevice(p4)
+			guardDevice(p6)
 		end)
 	else
 		SoundService.AudioInstanceAdded:Connect(function(AudioDeviceInput)
@@ -2717,7 +2708,7 @@ function config1:_setupEarlyAudioDeviceGuard()
 	end
 end
 
-function config1:_waitForAdToStopPlaying(Players)
+function Data1:_waitForAdToStopPlaying(Players)
 	-- upvalues: PromiseModule (copy), NewResult (copy)
 	if Players:IsAdPlaying() then
 		NewResult:debug("Holding the voice join until the ad is done playing")
@@ -2725,9 +2716,9 @@ function config1:_waitForAdToStopPlaying(Players)
 		return PromiseModule.new(function(Callback1, _, Callback: (any) -> ())
 			-- upvalues: Players (copy)
 			local Connection = nil
-			Connection = Players.AdPlayingChanged:Connect(function(p4)
+			Connection = Players.AdPlayingChanged:Connect(function(p6)
 				-- upvalues: Connection (ref), Callback1 (copy)
-				if not p4 then
+				if not p6 then
 					Connection:Disconnect()
 					Callback1()
 				end
@@ -2742,8 +2733,8 @@ function config1:_waitForAdToStopPlaying(Players)
 	end
 end
 
-function config1:_asyncInit()
-	-- upvalues: FFlagVoiceDeferJoinWhileAdPlayingModule (copy), Players (copy), NewResult (copy), MINVOICECHATAPIVERSIONISCONTEXTENABLED (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), VoiceChatService (copy), AnalyticsModule (copy), PromiseModule (copy)
+function Data1:_asyncInit()
+	-- upvalues: FFlagVoiceDeferJoinWhileAdPlayingModule (copy), Players (copy), NewResult (copy), MinVoiceChatApiVersionIsContextEnabled (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), VoiceChatService (copy), AnalyticsModule (copy), PromiseModule (copy)
 	self:CheckCallState()
 	self:_setupEarlyAudioDeviceGuard()
 	local CanUseServiceAsync = self:canUseServiceAsync()
@@ -2758,7 +2749,7 @@ function config1:_asyncInit()
 		end)
 	end
 	return CanUseServiceAsync:andThen(function(_)
-		-- upvalues: NewResult (upval), MINVOICECHATAPIVERSIONISCONTEXTENABLED (upval), self (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (upval), VoiceChatService (upval), AnalyticsModule (upval), PromiseModule (upval)
+		-- upvalues: NewResult (upval), MinVoiceChatApiVersionIsContextEnabled (upval), self (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (upval), VoiceChatService (upval), AnalyticsModule (upval), PromiseModule (upval)
 		local ServiceName = "VoiceChatService"
 		
 		if game:GetEngineFeature("UseNewVoiceChatService") then
@@ -2766,10 +2757,10 @@ function config1:_asyncInit()
 			NewResult:debug("Using VoiceChatInternal")
 		end
 		local Success, Result = pcall(function()
-			-- upvalues: ServiceName (ref), MINVOICECHATAPIVERSIONISCONTEXTENABLED (upval), self (upval)
+			-- upvalues: ServiceName (ref), MinVoiceChatApiVersionIsContextEnabled (upval), self (upval)
 			local ServiceName1 = game:GetService(ServiceName)
 			
-			if ServiceName1 and (ServiceName1:GetVoiceChatApiVersion() < MINVOICECHATAPIVERSIONISCONTEXTENABLED or ServiceName1:IsContextVoiceEnabled()) then
+			if ServiceName1 and (ServiceName1:GetVoiceChatApiVersion() < MinVoiceChatApiVersionIsContextEnabled or ServiceName1:IsContextVoiceEnabled()) then
 				self.voiceEnabled = true
 				self.service = ServiceName1
 				self:SetupParticipantListeners()
@@ -2791,7 +2782,11 @@ function config1:_asyncInit()
 			NewResult:warning("EnableVoiceChat flag is enabled but GetService panicked {}", Result)
 			self:_reportJoinFailed("getServiceFailed", AnalyticsModule.ERROR)
 			
-			return if self.options.passInitErrorInPromiseReject then PromiseModule.reject({ code = "INIT_ERROR_GET_SERVICE_FAILED" }) else PromiseModule.reject()
+			if self.options.passInitErrorInPromiseReject then
+				return PromiseModule.reject({ code = "INIT_ERROR_GET_SERVICE_FAILED" })
+			else
+				return PromiseModule.reject()
+			end
 		elseif self.service then
 			self:emit("OnVoiceChatServiceInitialized")
 			self:watchSignalR()
@@ -2801,12 +2796,16 @@ function config1:_asyncInit()
 			NewResult:debug("VoiceChatService is not set after init")
 			self:_reportJoinFailed("contextNotEnabled")
 			
-			return if self.options.passInitErrorInPromiseReject then PromiseModule.reject({ code = "INIT_ERROR_CONTEXT_NOT_ENABLED" }) else PromiseModule.reject()
+			if self.options.passInitErrorInPromiseReject then
+				return PromiseModule.reject({ code = "INIT_ERROR_CONTEXT_NOT_ENABLED" })
+			else
+				return PromiseModule.reject()
+			end
 		end
 	end)
 end
 
-function config1:UpdateLocalMetering()
+function Data1:UpdateLocalMetering()
 	-- upvalues: GetFFlagCoreMicManagerRefactorModule (copy), Players (copy)
 	if GetFFlagCoreMicManagerRefactorModule() then
 		return self.micManager:UpdateLocalMetering()
@@ -2818,7 +2817,7 @@ function config1:UpdateLocalMetering()
 	end
 end
 
-function config1:asyncInit()
+function Data1:asyncInit()
 	-- upvalues: NewResult (copy), PromiseModule (copy), ConstantsModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagEnablePartyVoiceChangersInLua (copy), StringKeyFixForParticipantsTable (copy)
 	if self.service then
 		NewResult:trace("Manager already initialized")
@@ -2829,36 +2828,38 @@ function config1:asyncInit()
 		self.initPromise = self:_asyncInit()
 		
 		if self.AdService then
-			(function(p4)
+			local function setupRewardedAdMuting(p6)
 				-- upvalues: ConstantsModule (upval), GetFFlagCoreMicManagerRefactorModule (upval)
 				local LocalMuted = false
-				p4.AdService.RewardedVideoAdStarted:Connect(function()
-					-- upvalues: p4 (copy), LocalMuted (ref), ConstantsModule (upval), GetFFlagCoreMicManagerRefactorModule (upval)
-					if p4.localMuted == nil then return end
-					LocalMuted = p4.localMuted
+				p6.AdService.RewardedVideoAdStarted:Connect(function()
+					-- upvalues: p6 (copy), LocalMuted (ref), ConstantsModule (upval), GetFFlagCoreMicManagerRefactorModule (upval)
+					if p6.localMuted == nil then return end
+					LocalMuted = p6.localMuted
 					
-					if not p4.localMuted then
-						p4:ToggleMic(ConstantsModule.REWARDED_VIDEO_AD_STARTED)
+					if not p6.localMuted then
+						p6:ToggleMic(ConstantsModule.REWARDED_VIDEO_AD_STARTED)
 					end
-					p4.isPlayerWatchingAd = true
-					
-					if GetFFlagCoreMicManagerRefactorModule() then
-						p4.micManager:SetAdMuteBlocked(true)
-					end
-				end)
-				p4.AdService.RewardedVideoAdEnded:Connect(function()
-					-- upvalues: p4 (copy), GetFFlagCoreMicManagerRefactorModule (upval), LocalMuted (ref), ConstantsModule (upval)
-					if p4.localMuted == nil then return end
-					p4.isPlayerWatchingAd = false
+					p6.isPlayerWatchingAd = true
 					
 					if GetFFlagCoreMicManagerRefactorModule() then
-						p4.micManager:SetAdMuteBlocked(false)
-					end
-					if LocalMuted ~= p4.localMuted then
-						p4:ToggleMic(ConstantsModule.REWARDED_VIDEO_AD_ENDED)
+						p6.micManager:SetAdMuteBlocked(true)
 					end
 				end)
-			end)(self)
+				p6.AdService.RewardedVideoAdEnded:Connect(function()
+					-- upvalues: p6 (copy), GetFFlagCoreMicManagerRefactorModule (upval), LocalMuted (ref), ConstantsModule (upval)
+					if p6.localMuted == nil then return end
+					p6.isPlayerWatchingAd = false
+					
+					if GetFFlagCoreMicManagerRefactorModule() then
+						p6.micManager:SetAdMuteBlocked(false)
+					end
+					if LocalMuted ~= p6.localMuted then
+						p6:ToggleMic(ConstantsModule.REWARDED_VIDEO_AD_ENDED)
+					end
+				end)
+			end
+			
+			setupRewardedAdMuting(self)
 		end
 		if FFlagEnablePartyVoiceChangersInLua and not self.voiceChangerWasToggledEvent then
 			task.spawn(function()
@@ -2866,13 +2867,13 @@ function config1:asyncInit()
 				local VoiceChangerWasToggledEvent = self:GetVoiceChangerWasToggledEvent()
 				
 				if VoiceChangerWasToggledEvent then
-					VoiceChangerWasToggledEvent.OnClientEvent:Connect(function(p4, IsVoiceChangerActive)
+					VoiceChangerWasToggledEvent.OnClientEvent:Connect(function(p6, IsVoiceChangerActive)
 						-- upvalues: StringKeyFixForParticipantsTable (upval), self (upval)
-						local Participant = if StringKeyFixForParticipantsTable then self.participants[tostring(p4)] else self.participants[p4]
+						local Participant = if StringKeyFixForParticipantsTable then self.participants[tostring(p6)] else self.participants[p6]
 						
 						if Participant then
 							Participant.isVoiceChangerActive = IsVoiceChangerActive
-							self.voiceChangerActivePlayers[p4] = IsVoiceChangerActive
+							self.voiceChangerActivePlayers[p6] = IsVoiceChangerActive
 							self.participantsUpdate:Fire(self.participants)
 						end
 					end)
@@ -2883,29 +2884,29 @@ function config1:asyncInit()
 	return self.initPromise
 end
 
-function config1.IsInitialized(p4): boolean
-	return if p4.service then true else false
+function Data1.IsInitialized(p6): boolean
+	return if p6.service then true else false
 end
 
-function config1:ensureInitialized(Text)
+function Data1:ensureInitialized(Text)
 	if not self.service then
 		error("[corescripts VCS Manager] " .. "Attempting to " .. Text .. " before calling init")
 	end
 end
 
-function config1:GetSessionId()
+function Data1:GetSessionId()
 	self:ensureInitialized("get session id")
 	
 	return self.service:GetSessionId()
 end
 
-function config1:GetChannelId()
+function Data1:GetChannelId()
 	self:ensureInitialized("get channel id")
 	
 	return self.service:GetChannelId()
 end
 
-function config1:Disconnect()
+function Data1:Disconnect()
 	-- upvalues: FFlagFaeEnablesVoiceDevice (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), GetFFlagCoreMicManagerRefactorModule (copy), GetFFlagMicConsumerRegistryModule (copy), FFlagEnableVoiceChatMuteForVideoCaptures (copy)
 	if FFlagFaeEnablesVoiceDevice and self._userAudioEnabledConnection then
 		self._userAudioEnabledConnection:Disconnect()
@@ -2962,32 +2963,32 @@ function config1:Disconnect()
 	end
 end
 
-function config1.RequestHidePublicVoiceUI(p4)
+function Data1.RequestHidePublicVoiceUI(p6)
 	task.defer(function()
-		-- upvalues: p4 (copy)
-		p4.setVoiceUIVisibility:Fire(false)
+		-- upvalues: p6 (copy)
+		p6.setVoiceUIVisibility:Fire(false)
 	end)
 end
 
-function config1.RequestShowPublicVoiceUI(p4)
+function Data1.RequestShowPublicVoiceUI(p6)
 	task.defer(function()
-		-- upvalues: p4 (copy)
-		p4.setVoiceUIVisibility:Fire(true)
+		-- upvalues: p6 (copy)
+		p6.setVoiceUIVisibility:Fire(true)
 	end)
 end
 
-config1.default = config1.new(BlockingUtilityModule:GetAfterBlockedStatusChangedEvent(), PermissionsProtocol.default, HttpRbxApiService, nil, nil, nil, nil, nil, ThirdPartyUserService, nil, AdService)
+Data1.default = Data1.new(BlockingUtilityModule:GetAfterBlockedStatusChangedEvent(), PermissionsProtocol.default, HttpRbxApiService, nil, nil, nil, nil, nil, ThirdPartyUserService, nil, AdService)
 
 if v2 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature then
 	local LocalPlayer = Players.LocalPlayer
 	
 	if LocalPlayer then
 		LocalPlayer.AncestryChanged:Connect(function(_, NewParent)
-			-- upvalues: config1 (copy)
+			-- upvalues: Data1 (copy)
 			if NewParent == nil then
-				config1.default:ReportVoiceVolumeImpressionsIfNeeded()
+				Data1.default:ReportVoiceVolumeImpressionsIfNeeded()
 			end
 		end)
 	end
 end
-return config1
+return Data1

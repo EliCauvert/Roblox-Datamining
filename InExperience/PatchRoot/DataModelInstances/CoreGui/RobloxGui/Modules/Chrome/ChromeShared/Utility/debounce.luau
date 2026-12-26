@@ -1,15 +1,18 @@
-﻿return function(Callback, p1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+return function(Callback, p1)
 	local CurrentTime = 0
 	
 	return function(...)
 		-- upvalues: CurrentTime (ref), p1 (copy), Callback (copy)
-		local list = { ... }
+		local List = { ... }
 		local CurrentTime1 = time()
 		CurrentTime = CurrentTime1
 		delay(p1, function()
-			-- upvalues: CurrentTime (upval), CurrentTime1 (copy), Callback (upval), list (copy)
+			-- upvalues: CurrentTime (upval), CurrentTime1 (copy), Callback (upval), List (copy)
 			if CurrentTime == CurrentTime1 then
-				Callback(unpack(list))
+				Callback(unpack(List))
 			end
 		end)
 	end

@@ -1,14 +1,17 @@
-﻿local _ = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local _ = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
 local _ = require(script.Parent.PromptQueueTypes)
-local ServerQueueItemsModule = {
+local Module = {
 	toQueueItem = function(NewItem, AddedAt)
 		local List = nil
 		
 		if NewItem.images ~= nil and #NewItem.images > 0 then
 			List = {}
 			
-			for _, image in NewItem.images do
-				table.insert(List, { uri = image.uri })
+			for _, Image in NewItem.images do
+				table.insert(List, { uri = Image.uri })
 			end
 		end
 		return {
@@ -21,21 +24,21 @@ local ServerQueueItemsModule = {
 	end
 }
 
-function ServerQueueItemsModule.toQueueItems(List)
-	-- upvalues: ServerQueueItemsModule (copy)
-	local List1 = {}
+function Module.toQueueItems(List)
+	-- upvalues: Module (copy)
+	local QueueItems = {}
 	
-	for _, value in List do
-		table.insert(List1, ServerQueueItemsModule.toQueueItem(value, value.addedAt))
+	for _, Value in List do
+		table.insert(QueueItems, Module.toQueueItem(Value, Value.addedAt))
 	end
-	return List1
+	return QueueItems
 end
 
-function ServerQueueItemsModule.toNewItem(Text, Images, Tbl, Id)
+function Module.toNewItem(Text, Images, Tbl, Id)
 	local List = {}
 	
-	for _, image in Images do
-		table.insert(List, { uri = image.uri })
+	for _, Image in Images do
+		table.insert(List, { uri = Image.uri })
 	end
 	return {
 		id = Id,
@@ -46,8 +49,8 @@ function ServerQueueItemsModule.toNewItem(Text, Images, Tbl, Id)
 	}
 end
 
-function ServerQueueItemsModule.countAttachments(NewItem): number
+function Module.countAttachments(NewItem): number
 	return (if NewItem.images == nil then 0 else #NewItem.images) + (if NewItem.resources == nil then 0 else #NewItem.resources)
 end
 
-return ServerQueueItemsModule
+return Module

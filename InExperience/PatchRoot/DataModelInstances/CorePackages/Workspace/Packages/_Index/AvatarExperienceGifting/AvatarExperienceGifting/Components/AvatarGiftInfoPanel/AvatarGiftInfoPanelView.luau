@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceGifting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceGifting").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local InfoTooltip = require(Parent.Gifting).Components.InfoTooltip
@@ -9,13 +12,13 @@ local IconName = FoundationModule.Enums.IconName
 local GetIconRichTextFunction = FoundationModule.Utility.getIconRichText
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
-local function _(p1): string
+local function robuxText(OriginalPriceText): string --[[ Line: 36 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: GetIconRichTextFunction (copy), IconName (copy)
-	return `{GetIconRichTextFunction(IconName.Robux)} {p1}`
+	return `{GetIconRichTextFunction(IconName.Robux)} {OriginalPriceText}`
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Image (copy), Text (copy), GetIconRichTextFunction (copy), IconName (copy), InfoTooltip (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Image (copy), Text (copy), GetIconRichTextFunction (copy), IconName (copy), InfoTooltip (copy), robuxText (copy)
 	local UseTokensResult = UseTokensFunction()
 	local PriceText = Frame.priceText
 	local OriginalPriceText = Frame.originalPriceText
@@ -53,14 +56,14 @@ return ReactModule.memo(function(Frame)
 					RichText = true,
 					testId = "avatar-gift-info-panel-price",
 					LayoutOrder = 1,
-					Text = `{GetIconRichTextFunction(IconName.Robux)} {PriceText}`
+					Text = robuxText(PriceText)
 				}),
 				Original = if OriginalPriceText then ReactModule.createElement(Text, {
 					tag = "auto-xy text-body-medium text-no-wrap content-muted",
 					RichText = true,
 					testId = "avatar-gift-info-panel-original-price",
 					LayoutOrder = 2,
-					Text = `<s>{`{GetIconRichTextFunction(IconName.Robux)} {OriginalPriceText}`}</s>`
+					Text = `<s>{robuxText(OriginalPriceText)}</s>`
 				}) else nil
 			}) else nil,
 			PricingNote = if PricingNote then ReactModule.createElement(InfoTooltip, {

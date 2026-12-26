@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
@@ -8,7 +11,7 @@ local UseCollectionLayoutConfigFunction = require(Parent.CollectionViews).useCol
 local GetSduiServiceDependenciesStoreFunction = SduiCoreSystemModule.getSduiServiceDependenciesStore
 local CollectionItemSize = require(Parent.CollectionViews).CollectionViewTypes.CollectionItemSize
 local FFlagLuaAppCompositionAlways = require(Parent.SharedFlags).FFlagLuaAppCompositionAlways
-local config = {
+local Config = {
 	numColumns = 3,
 	fractionalItemAmount = 0,
 	columnGap = 24,
@@ -17,37 +20,37 @@ local config = {
 }
 
 return function(AppPage, p1, p2, DataUpdatedTimestamp, ConfigKey, Enabled, p3, ScrollAway, VideoPlaybackContext)
-	-- upvalues: FFlagLuaAppCompositionAlways (copy), UseCollectionLayoutConfigFunction (copy), ReactModule (copy), SignalsModule (copy), config (copy), CollectionItemSize (copy), SduiLogger (copy), SduiErrors (copy), GetSduiServiceDependenciesStoreFunction (copy)
-	local P5 = p3 or AppPage
+	-- upvalues: FFlagLuaAppCompositionAlways (copy), UseCollectionLayoutConfigFunction (copy), ReactModule (copy), SignalsModule (copy), Config (copy), CollectionItemSize (copy), SduiLogger (copy), SduiErrors (copy), GetSduiServiceDependenciesStoreFunction (copy)
+	local p4 = p3 or AppPage
 	local UseCollectionLayoutConfigResult = nil
 	local UseResult = nil
 	
 	if not FFlagLuaAppCompositionAlways then
 		UseCollectionLayoutConfigResult = UseCollectionLayoutConfigFunction(p1, p2)
-		UseResult = ReactModule.useCallback(function(p4)
-			-- upvalues: SignalsModule (upval), Enabled (copy), config (upval), UseCollectionLayoutConfigResult (ref), CollectionItemSize (upval), SduiLogger (upval), SduiErrors (upval), AppPage (copy)
-			return SignalsModule.createComputed(function(p5)
-				-- upvalues: Enabled (upval), config (upval), UseCollectionLayoutConfigResult (upval), p4 (copy), CollectionItemSize (upval), SduiLogger (upval), SduiErrors (upval), AppPage (upval)
+		UseResult = ReactModule.useCallback(function(p5)
+			-- upvalues: SignalsModule (upval), Enabled (copy), Config (upval), UseCollectionLayoutConfigResult (ref), CollectionItemSize (upval), SduiLogger (upval), SduiErrors (upval), AppPage (copy)
+			return SignalsModule.createComputed(function(p6)
+				-- upvalues: Enabled (upval), Config (upval), UseCollectionLayoutConfigResult (upval), p5 (copy), CollectionItemSize (upval), SduiLogger (upval), SduiErrors (upval), AppPage (upval)
 				if Enabled ~= false then
-					return config
+					return Config
 				elseif UseCollectionLayoutConfigResult then
-					return (UseCollectionLayoutConfigResult[p4] or UseCollectionLayoutConfigResult[CollectionItemSize.Small])(p5)
+					return (UseCollectionLayoutConfigResult[p5] or UseCollectionLayoutConfigResult[CollectionItemSize.Small])(p6)
 				else
 					SduiLogger.reportError(SduiErrors.SduiErrorType.NoPageLayoutConfig, {
 						message = `No page layout config available for {AppPage}, returning default config`
 					}, AppPage)
 					
-					return config
+					return Config
 				end
 			end)
 		end, { UseCollectionLayoutConfigResult, AppPage, Enabled })
 	end
 	return (ReactModule.useMemo(function()
-		-- upvalues: GetSduiServiceDependenciesStoreFunction (upval), AppPage (copy), P5 (copy), UseResult (ref), Enabled (copy), DataUpdatedTimestamp (copy), ConfigKey (copy), ScrollAway (copy), VideoPlaybackContext (copy)
+		-- upvalues: GetSduiServiceDependenciesStoreFunction (upval), AppPage (copy), p4 (copy), UseResult (ref), Enabled (copy), DataUpdatedTimestamp (copy), ConfigKey (copy), ScrollAway (copy), VideoPlaybackContext (copy)
 		return {
 			dependencies = GetSduiServiceDependenciesStoreFunction().getDependencies(AppPage),
 			appPage = AppPage,
-			routeName = P5,
+			routeName = p4,
 			getPageLayoutConfig = UseResult,
 			appCompositionEnabled = Enabled == nil or Enabled,
 			dataUpdatedTimestamp = DataUpdatedTimestamp,
@@ -56,7 +59,7 @@ return function(AppPage, p1, p2, DataUpdatedTimestamp, ConfigKey, Enabled, p3, S
 			videoPlaybackContext = VideoPlaybackContext
 		}
 	end, {
-		AppPage, P5, UseResult, DataUpdatedTimestamp, ConfigKey, Enabled, ScrollAway,
+		AppPage, p4, UseResult, DataUpdatedTimestamp, ConfigKey, Enabled, ScrollAway,
 		VideoPlaybackContext
 	}))
 end

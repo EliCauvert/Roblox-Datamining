@@ -1,4 +1,7 @@
-﻿local ProfileShareLinks = script:FindFirstAncestor("ProfileShareLinks")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local ProfileShareLinks = script:FindFirstAncestor("ProfileShareLinks")
 local UseSelectorFunction = require(ProfileShareLinks.Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local ConstantsModule = require(ProfileShareLinks.Common.Constants)
 local GetDeepValueModule = require(ProfileShareLinks.Common.getDeepValue)

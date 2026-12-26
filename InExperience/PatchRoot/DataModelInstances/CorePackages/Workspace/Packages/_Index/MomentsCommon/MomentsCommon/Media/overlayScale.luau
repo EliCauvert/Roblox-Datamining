@@ -1,3 +1,6 @@
-﻿return function(p1, p2)
-	return p1 * p2 / 1280
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+return function(Scale, Scale1)
+	return Scale * Scale1 / 1280
 end

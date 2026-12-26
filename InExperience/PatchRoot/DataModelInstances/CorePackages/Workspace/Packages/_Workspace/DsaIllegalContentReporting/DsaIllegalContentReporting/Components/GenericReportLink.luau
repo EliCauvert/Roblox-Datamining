@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("DsaIllegalContentReporting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script:FindFirstAncestor("DsaIllegalContentReporting").Parent
 local FoundationModule = require(Parent.Foundation)
 local Default = require(Parent.LinkingProtocol).LinkingProtocol.default
 local LocalizationModule = require(Parent.Localization)
@@ -24,7 +27,11 @@ function GenericReportLink()
 		GenericReportLinkText = "Feature.ReportAbuse.Label.GenericReportIllegalContentMessage"
 	})
 	local Text1 = if ImproveIllegalContentReportingLinkLook then `<b>{UseLocalizationResult.GenericReportLinkText}</b> {GetIconRichTextFunction(IconName.ArrowUpRightFromSquare)}` else nil
-	local UseResult = if ImproveIllegalContentReportingLinkLook then ReactModule.useCallback(function(Hover)
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: Default (upval), GenericReportLink1 (upval)
+		Default:openURL(GenericReportLink1)
+	end, {})
+	local UseResult1 = if ImproveIllegalContentReportingLinkLook then ReactModule.useCallback(function(Hover)
 		-- upvalues: Callback (ref), ControlState (upval)
 		Callback(Hover == ControlState.Hover)
 	end, {}) else nil
@@ -34,11 +41,8 @@ function GenericReportLink()
 			RichText = true,
 			tag = "auto-xy radius-small padding-xsmall text-wrap text-body-small",
 			Text = if ImproveIllegalContentReportingLinkLook then if v1 then `<u>{Text1}</u>` else Text1 else `<b>{UseLocalizationResult.GenericReportLinkText}</b>`,
-			onActivated = ReactModule.useCallback(function()
-				-- upvalues: Default (upval), GenericReportLink1 (upval)
-				Default:openURL(GenericReportLink1)
-			end, {}),
-			onStateChanged = if ImproveIllegalContentReportingLinkLook then UseResult else nil
+			onActivated = UseResult,
+			onStateChanged = if ImproveIllegalContentReportingLinkLook then UseResult1 else nil
 		})
 	})
 end

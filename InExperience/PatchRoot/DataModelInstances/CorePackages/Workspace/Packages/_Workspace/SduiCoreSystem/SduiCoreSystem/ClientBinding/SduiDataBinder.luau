@@ -1,4 +1,7 @@
-﻿local LocalizationService = game:GetService("LocalizationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 23.1ms ]]
+
+local LocalizationService = game:GetService("LocalizationService")
 local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local _ = require(Parent.ServiceContractsProto)
@@ -36,123 +39,123 @@ local FFlagEnableGroupSidebarSdui = SharedFlagsModule.FFlagEnableGroupSidebarSdu
 local DataStatus = DataHydrationModule.DataHydrationTypes.DataStatus
 local ProtobufTimestampToLocalTimeStringFunction = SduiDataBinderTransformUtilsModule.protobufTimestampToLocalTimeString
 
-local function _(p1)
+local function updateBadgesInfoStore(Badge) --[[ Line: 81 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.Badges.getBadgeInfoStore(false).updateBadges(p1)
+	DataHydrationModule.Badges.getBadgeInfoStore(false).updateBadges(Badge)
 end
 
-local _ = function(p1)
+local function updateCreatorInfoStore(Creator) --[[ Line: 85 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.Creator.getCreatorInfoStore(false).updateCreatorInfos(p1)
+	DataHydrationModule.Creator.getCreatorInfoStore(false).updateCreatorInfos(Creator)
 end
 
-local _ = function(p1)
+local function updateGameInfos(Universe) --[[ Line: 89 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.Game.getGameInfoStore(false).updateGameInfos(p1, false)
+	DataHydrationModule.Game.getGameInfoStore(false).updateGameInfos(Universe, false)
 end
 
-local _ = function(p1)
+local function updateAgeRecommendations(AgeRecommendation) --[[ Line: 95 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.Game.getAgeRecommendationStore(false).updateAgeRecommendations(p1)
+	DataHydrationModule.Game.getAgeRecommendationStore(false).updateAgeRecommendations(AgeRecommendation)
 end
 
-local _ = function(p1)
+local function updateSocialLinkInfos(SocialLink) --[[ Line: 99 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.SocialLink.getSocialLinkInfoStore(false).updateSocialLinkInfos(p1)
+	DataHydrationModule.SocialLink.getSocialLinkInfoStore(false).updateSocialLinkInfos(SocialLink)
 end
 
-local _ = function(p1)
+local function updateMediaAssetStore(MediaAsset) --[[ Line: 103 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.MediaAsset.getMediaAssetStore(false).updateMediaAssets(p1)
+	DataHydrationModule.MediaAsset.getMediaAssetStore(false).updateMediaAssets(MediaAsset)
 end
 
-local _ = function(p1)
+local function updateExperienceEventInfoStore(Event) --[[ Line: 107 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.ExperienceEvents.getExperienceEventInfoStore(false).updateExperienceEventInfos(p1)
+	DataHydrationModule.ExperienceEvents.getExperienceEventInfoStore(false).updateExperienceEventInfos(Event)
 end
 
-local _ = function(p1)
+local function updateMarketplaceCatalogCategoryStore(MarketplaceCatalogCategory) --[[ Line: 111 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.MarketplaceCatalogCategory.getMarketplaceCatalogCategoryStore(false).updateMarketplaceCatalogCategories(p1)
+	DataHydrationModule.MarketplaceCatalogCategory.getMarketplaceCatalogCategoryStore(false).updateMarketplaceCatalogCategories(MarketplaceCatalogCategory)
 end
 
-local _ = function(p1)
+local function updateMarketplaceCatalogSortStore(CatalogSort) --[[ Line: 117 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.MarketplaceCatalogSort.getMarketplaceCatalogSortStore(false).updateMarketplaceCatalogSorts(p1)
+	DataHydrationModule.MarketplaceCatalogSort.getMarketplaceCatalogSortStore(false).updateMarketplaceCatalogSorts(CatalogSort)
 end
 
-local _ = function(p1)
+local function updateMarketplaceAssetInfoStore(MarketplaceAsset) --[[ Line: 121 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.MarketplaceAsset.getMarketplaceAssetStore(false).updateMarketplaceAssetInfos(p1)
+	DataHydrationModule.MarketplaceAsset.getMarketplaceAssetStore(false).updateMarketplaceAssetInfos(MarketplaceAsset)
 end
 
-local _ = function(p1)
+local function updateMarketplaceBundleInfoStore(MarketplaceBundle) --[[ Line: 125 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.MarketplaceBundle.getMarketplaceBundleStore(false).updateMarketplaceBundleInfos(p1)
+	DataHydrationModule.MarketplaceBundle.getMarketplaceBundleStore(false).updateMarketplaceBundleInfos(MarketplaceBundle)
 end
 
-local _ = function(p1)
+local function updateMarketplaceLookInfoStore(MarketplaceLook) --[[ Line: 129 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.MarketplaceLook.getMarketplaceLookStore(false).updateMarketplaceLookInfos(p1)
+	DataHydrationModule.MarketplaceLook.getMarketplaceLookStore(false).updateMarketplaceLookInfos(MarketplaceLook)
 end
 
-local _ = function(p1)
+local function updateMarketplaceAssetFavoriteStore(MarketplaceAssetUserFavorite) --[[ Line: 133 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.MarketplaceItemFavorite.getMarketplaceAssetFavoriteStore(false).updateItems(p1)
+	DataHydrationModule.MarketplaceItemFavorite.getMarketplaceAssetFavoriteStore(false).updateItems(MarketplaceAssetUserFavorite)
 end
 
-local _ = function(p1)
+local function updateMarketplaceBundleFavoriteStore(MarketplaceBundleUserFavorite) --[[ Line: 137 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.MarketplaceItemFavorite.getMarketplaceBundleFavoriteStore(false).updateItems(p1)
+	DataHydrationModule.MarketplaceItemFavorite.getMarketplaceBundleFavoriteStore(false).updateItems(MarketplaceBundleUserFavorite)
 end
 
-local _ = function(p1)
+local function updateCollectibleItemInfoStore(CollectibleItem) --[[ Line: 141 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.CollectibleItem.getCollectibleItemStore(false).updateCollectibleItemInfos(p1)
+	DataHydrationModule.CollectibleItem.getCollectibleItemStore(false).updateCollectibleItemInfos(CollectibleItem)
 end
 
-local _ = function(p1)
+local function updateLeaderboardStatsStore(LeaderboardStats) --[[ Line: 145 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.LeaderboardStats.getLeaderboardStatsStore(false).updateLeaderboardStatsBatch(p1)
+	DataHydrationModule.LeaderboardStats.getLeaderboardStatsStore(false).updateLeaderboardStatsBatch(LeaderboardStats)
 end
 
-local _ = function(p1)
+local function updateGamePassStore(GamePass) --[[ Line: 149 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.Game.getGamePassStore(false).updateGamePassInfos(p1)
+	DataHydrationModule.Game.getGamePassStore(false).updateGamePassInfos(GamePass)
 end
 
 local function updateGamePassVoteStore(GamePassVote)
 	-- upvalues: DataHydrationModule (copy)
-	local t = {}
+	local T = {}
 	
-	for i, value in GamePassVote do
-		t[i] = {
-			totalUpVotes = tonumber(value.totalUpVotes) or 0,
-			totalDownVotes = tonumber(value.totalDownVotes) or 0,
-			userVote = value.userVote
+	for i, Value in GamePassVote do
+		T[i] = {
+			totalUpVotes = tonumber(Value.totalUpVotes) or 0,
+			totalDownVotes = tonumber(Value.totalDownVotes) or 0,
+			userVote = Value.userVote
 		}
 	end
-	DataHydrationModule.Game.getGamePassVoteStore(false).updateGamePassVotes(t)
+	DataHydrationModule.Game.getGamePassVoteStore(false).updateGamePassVotes(T)
 end
 
-local _ = function(p1)
+local function updatePlayabilityStore(Playability) --[[ Line: 172 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.Game.getPlayabilityStore(false).updatePlayabilities(p1)
+	DataHydrationModule.Game.getPlayabilityStore(false).updatePlayabilities(Playability)
 end
 
-local _ = function(p1)
+local function updateGameDeveloperProductStore(GameDeveloperProduct) --[[ Line: 176 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.Game.getGameDeveloperProductStore(false).updateGameDeveloperProductInfos(p1)
+	DataHydrationModule.Game.getGameDeveloperProductStore(false).updateGameDeveloperProductInfos(GameDeveloperProduct)
 end
 
-local _ = function(p1)
+local function updateGameSubscriptionStore(GameSubscription) --[[ Line: 180 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.Game.getGameSubscriptionStore(false).updateGameSubscriptionInfos(p1)
+	DataHydrationModule.Game.getGameSubscriptionStore(false).updateGameSubscriptionInfos(GameSubscription)
 end
 
-local _ = function(p1)
+local function updateNotificationBadgeStore(NotificationBadge) --[[ Line: 184 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.NotificationBadge.getNotificationBadgeStore(false).updateNotificationBadges(p1)
+	DataHydrationModule.NotificationBadge.getNotificationBadgeStore(false).updateNotificationBadges(NotificationBadge)
 end
 
 local function updateBuyRobuxStores(p1)
@@ -173,38 +176,38 @@ local function updateBuyRobuxStores(p1)
 	end
 end
 
-local _ = function(p1)
+local function updateFavoritesStore(UniverseUserFavorite) --[[ Line: 209 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.Game.getFavoritesStore(false).updateItems(p1)
+	DataHydrationModule.Game.getFavoritesStore(false).updateItems(UniverseUserFavorite)
 end
 
-local _ = function(p1)
+local function updateUserVoteStore(UniverseUserVote) --[[ Line: 213 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.Game.getVotesStore(false).updateUserVoteItems(p1)
+	DataHydrationModule.Game.getVotesStore(false).updateUserVoteItems(UniverseUserVote)
 end
 
 local function updateVoteCountsFromUniverses(Universe)
 	-- upvalues: DataHydrationModule (copy)
-	local t = {}
+	local T = {}
 	local Flag = false
 	
-	for i, value in Universe do
-		local Number: number? = tonumber(value.totalUpVotes)
-		local Number1: number? = tonumber(value.totalDownVotes)
+	for i, Value in Universe do
+		local Number: number? = tonumber(Value.totalUpVotes)
+		local Number1: number? = tonumber(Value.totalDownVotes)
 		
 		if Number and Number1 then
-			t[i] = { upVotes = Number, downVotes = Number1 }
+			T[i] = { upVotes = Number, downVotes = Number1 }
 			Flag = true
 		end
 	end
 	if Flag then
-		DataHydrationModule.Game.getVotesStore(false).updateVoteItems(t)
+		DataHydrationModule.Game.getVotesStore(false).updateVoteItems(T)
 	end
 end
 
-local _ = function(p1)
+local function updateGroupInfoStore(Community) --[[ Line: 240 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DataHydrationModule (copy)
-	DataHydrationModule.Group.getGroupInfoStore(false).updateGroupInfos(p1)
+	DataHydrationModule.Group.getGroupInfoStore(false).updateGroupInfos(Community)
 end
 
 local function calculateBadgeDerivedField(p1, p2, _)
@@ -246,8 +249,10 @@ local function calculateUniverseDerivedField(p1, p2, _)
 			downVotes = Number2,
 			rating = DataHydrationModule.Game.VotesUtils.calculateRating(Number, Number2)
 		}, true)
+	elseif p1 == "refund_policy_learn_more_url" then
+		return GetZendeskUrlFunction(nil, LocalizationService.RobloxLocaleId, p2 and p2.refund_article_id)
 	else
-		return if p1 == "refund_policy_learn_more_url" then GetZendeskUrlFunction(nil, LocalizationService.RobloxLocaleId, p2 and p2.refund_article_id) else nil
+		return nil
 	end
 end
 
@@ -262,9 +267,9 @@ local function calculateAgeRecommendationDerivedField(p1, p2, _)
 		local List = {}
 		
 		if p2 and p2.descriptors then
-			for _, descriptor in p2.descriptors do
-				if descriptor.contains == true and descriptor.displayName and descriptor.displayName ~= "" then
-					table.insert(List, { displayName = descriptor.displayName })
+			for _, Descriptor in p2.descriptors do
+				if Descriptor.contains == true and Descriptor.displayName and Descriptor.displayName ~= "" then
+					table.insert(List, { displayName = Descriptor.displayName })
 				end
 			end
 		end
@@ -274,8 +279,8 @@ local function calculateAgeRecommendationDerivedField(p1, p2, _)
 			return nil
 		end
 		if p2 and p2.descriptors then
-			for _, descriptor1 in p2.descriptors do
-				if descriptor1.contains == true and descriptor1.name == "strong-language" then
+			for _, Descriptor in p2.descriptors do
+				if Descriptor.contains == true and Descriptor.name == "strong-language" then
 					return true
 				end
 			end
@@ -291,23 +296,47 @@ local function getDataObjectSignal(Community, _, p3, p4)
 	elseif Community == "creator" then
 		return DataHydrationModule.Creator.getCreatorInfoStore(false).getCreatorInfo(p3)
 	elseif Community == "universe" then
-		return if p4 then DataHydrationModule.Game.getGameInfoStore(false).getAndFetchGameInfo(p3) else DataHydrationModule.Game.getGameInfoStore(false).getGameInfo(p3)
+		if p4 then
+			return DataHydrationModule.Game.getGameInfoStore(false).getAndFetchGameInfo(p3)
+		else
+			return DataHydrationModule.Game.getGameInfoStore(false).getGameInfo(p3)
+		end
 	elseif Community == "ageRecommendation" then
-		return if p4 then DataHydrationModule.Game.getAgeRecommendationStore(false).getAndFetchAgeRecommendation(p3) else DataHydrationModule.Game.getAgeRecommendationStore(false).getAgeRecommendation(p3)
+		if p4 then
+			return DataHydrationModule.Game.getAgeRecommendationStore(false).getAndFetchAgeRecommendation(p3)
+		else
+			return DataHydrationModule.Game.getAgeRecommendationStore(false).getAgeRecommendation(p3)
+		end
 	elseif Community == "socialLink" then
 		return DataHydrationModule.SocialLink.getSocialLinkInfoStore(false).getSocialLinkInfo(p3)
 	elseif Community == "mediaAsset" then
 		return DataHydrationModule.MediaAsset.getMediaAssetStore(false).getMediaAsset(p3)
 	elseif Community == "playability" then
-		return if p4 then DataHydrationModule.Game.getPlayabilityStore(false).getAndFetchPlayability((tostring(p3))) else DataHydrationModule.Game.getPlayabilityStore(false).getPlayability((tostring(p3)))
+		if p4 then
+			return DataHydrationModule.Game.getPlayabilityStore(false).getAndFetchPlayability((tostring(p3)))
+		else
+			return DataHydrationModule.Game.getPlayabilityStore(false).getPlayability((tostring(p3)))
+		end
 	elseif Community == SduiDataBindingContentTypeModule.universeUserVote then
 		return DataHydrationModule.Game.getVotesStore(false).getUserVote(p3)
 	elseif Community == SduiDataBindingContentTypeModule.universeUserFavorite then
-		return if p4 then DataHydrationModule.Game.getFavoritesStore(false).getAndFetchFavorite(p3) else DataHydrationModule.Game.getFavoritesStore(false).getFavorite(p3)
+		if p4 then
+			return DataHydrationModule.Game.getFavoritesStore(false).getAndFetchFavorite(p3)
+		else
+			return DataHydrationModule.Game.getFavoritesStore(false).getFavorite(p3)
+		end
 	elseif Community == SduiDataBindingContentTypeModule.universeUserFollow then
-		return if p4 then DataHydrationModule.Game.getFollowingsStore(false).getAndFetchFollowing(p3) else DataHydrationModule.Game.getFollowingsStore(false).getFollowing(p3)
+		if p4 then
+			return DataHydrationModule.Game.getFollowingsStore(false).getAndFetchFollowing(p3)
+		else
+			return DataHydrationModule.Game.getFollowingsStore(false).getFollowing(p3)
+		end
 	elseif Community == SduiDataBindingContentTypeModule.universeUserVoteFeedbackMetadata then
-		return if p4 then DataHydrationModule.Game.getUserVoteFeedbackMetadataStore(false).getAndFetchUserVoteFeedbackMetadata((tostring(p3))) else DataHydrationModule.Game.getUserVoteFeedbackMetadataStore(false).getUserVoteFeedbackMetadata((tostring(p3)))
+		if p4 then
+			return DataHydrationModule.Game.getUserVoteFeedbackMetadataStore(false).getAndFetchUserVoteFeedbackMetadata((tostring(p3)))
+		else
+			return DataHydrationModule.Game.getUserVoteFeedbackMetadataStore(false).getUserVoteFeedbackMetadata((tostring(p3)))
+		end
 	elseif FFlagEnableGroupSidebarSdui and Community == SduiDataBindingContentTypeModule.community then
 		return DataHydrationModule.Group.getGroupInfoStore(false).getGroupInfo(p3)
 	elseif Community == "gamePass" then
@@ -366,7 +395,7 @@ local function getDataObjectSignal(Community, _, p3, p4)
 	return nil
 end
 
-local config = {
+local Data = {
 	responsive = true,
 	policy = true,
 	clientPageScope = true,
@@ -375,7 +404,21 @@ local config = {
 
 local function calculateDerivedFieldValue(GamePassVote, p3, DataResult, p4)
 	-- upvalues: calculateBadgeDerivedField (copy), calculateUniverseDerivedField (copy), calculateAgeRecommendationDerivedField (copy), SduiDataBindingContentTypeModule (copy), DataHydrationModule (copy), FFlagSduiToggleGamePassVote (copy), GetSduiServiceDependenciesStoreModule (copy)
-	return if GamePassVote == "badge" then calculateBadgeDerivedField(p3, DataResult, p4) elseif GamePassVote == "universe" then calculateUniverseDerivedField(p3, DataResult, p4) elseif GamePassVote == "ageRecommendation" then calculateAgeRecommendationDerivedField(p3, DataResult, p4) elseif GamePassVote == SduiDataBindingContentTypeModule.universeUserVoteFeedbackMetadata then DataHydrationModule.Game.getUserVoteFeedbackMetadataStore(false).calculateDerivedField(p3, DataResult, p4) elseif FFlagSduiToggleGamePassVote and GamePassVote == SduiDataBindingContentTypeModule.gamePassVote then DataHydrationModule.Game.getGamePassVoteStore(false).calculateDerivedField(p3, DataResult, p4) elseif GamePassVote == "event" then DataHydrationModule.ExperienceEvents.getExperienceEventInfoStore(false).calculateDerivedField(p3, DataResult, p4, GetSduiServiceDependenciesStoreModule().getDependencies("SduiDataBinder").localization) else nil
+	if GamePassVote == "badge" then
+		return (calculateBadgeDerivedField(p3, DataResult, p4))
+	elseif GamePassVote == "universe" then
+		return calculateUniverseDerivedField(p3, DataResult, p4)
+	elseif GamePassVote == "ageRecommendation" then
+		return (calculateAgeRecommendationDerivedField(p3, DataResult, p4))
+	elseif GamePassVote == SduiDataBindingContentTypeModule.universeUserVoteFeedbackMetadata then
+		return DataHydrationModule.Game.getUserVoteFeedbackMetadataStore(false).calculateDerivedField(p3, DataResult, p4)
+	elseif FFlagSduiToggleGamePassVote and GamePassVote == SduiDataBindingContentTypeModule.gamePassVote then
+		return DataHydrationModule.Game.getGamePassVoteStore(false).calculateDerivedField(p3, DataResult, p4)
+	elseif GamePassVote == "event" then
+		return DataHydrationModule.ExperienceEvents.getExperienceEventInfoStore(false).calculateDerivedField(p3, DataResult, p4, GetSduiServiceDependenciesStoreModule().getDependencies("SduiDataBinder").localization)
+	else
+		return nil
+	end
 end
 
 local function getUniverseIcon(p3, p4, Large)
@@ -406,7 +449,7 @@ local function getUniverseVoteRatingText(p3, p4, p5)
 	}, p5), StatusResult
 end
 
-local _ = function(p3, Entry, p4, p5)
+local function resolveFieldFromData(p3, Entry, p4, p5)
 	-- upvalues: TryGetPathFromDataModule (copy), calculateDerivedFieldValue (copy)
 	if p4 == nil then
 		return false, nil
@@ -451,7 +494,7 @@ local function getDataHydrationField(p3, Entry, p4, p5, p6)
 	end
 end
 
-local config1 = {
+local Data1 = {
 	badge = getDataHydrationField,
 	creator = getDataHydrationField,
 	universe = function(p7, Entry, p8, p9, p10)
@@ -545,92 +588,92 @@ local config1 = {
 
 return {
 	updateDataStores = function(p7)
-		-- upvalues: DataHydrationModule (copy), updateVoteCountsFromUniverses (copy), FFlagEnableGroupSidebarSdui (copy), FFlagSduiToggleGamePassVote (copy), updateGamePassVoteStore (copy), FFlagSduiMarketplaceCatalogCategorySupport (copy), FFlagSduiMarketplaceCatalogSortSupport (copy), FFlagSduiAddMarketplaceEntityDataHydration (copy), FFlagSduiAddMarketplaceItemFavoriteHydrationModule (copy), FFlagSduiAddCollectibleItemDataHydration (copy), FFlagSduiLeaderboardComponent (copy), FFlagSduiBuyRobuxHydration (copy), updateBuyRobuxStores (copy)
+		-- upvalues: DataHydrationModule (copy), updateVoteCountsFromUniverses (copy), FFlagEnableGroupSidebarSdui (copy), FFlagSduiToggleGamePassVote (copy), updateGamePassVoteStore (copy), FFlagSduiMarketplaceCatalogCategorySupport (copy), FFlagSduiMarketplaceCatalogSortSupport (copy), FFlagSduiAddMarketplaceEntityDataHydration (copy), FFlagSduiAddMarketplaceItemFavoriteHydrationModule (copy), FFlagSduiAddCollectibleItemDataHydration (copy), FFlagSduiLeaderboardComponent (copy), FFlagSduiBuyRobuxHydration (copy), updateBuyRobuxStores (copy), updateBadgesInfoStore (copy), updateCollectibleItemInfoStore (copy), updateCreatorInfoStore (copy), updateGameInfos (copy), updateAgeRecommendations (copy), updateGameSubscriptionStore (copy), updateSocialLinkInfos (copy), updateMediaAssetStore (copy), updatePlayabilityStore (copy), updateFavoritesStore (copy), updateUserVoteStore (copy), updateGroupInfoStore (copy), updateGamePassStore (copy), updateExperienceEventInfoStore (copy), updateMarketplaceCatalogCategoryStore (copy), updateMarketplaceCatalogSortStore (copy), updateMarketplaceAssetInfoStore (copy), updateMarketplaceBundleInfoStore (copy), updateMarketplaceLookInfoStore (copy), updateMarketplaceAssetFavoriteStore (copy), updateMarketplaceBundleFavoriteStore (copy), updateLeaderboardStatsStore (copy), updateGameDeveloperProductStore (copy), updateNotificationBadgeStore (copy)
 		if p7.badge then
-			DataHydrationModule.Badges.getBadgeInfoStore(false).updateBadges(p7.badge)
+			updateBadgesInfoStore(p7.badge)
 		end
 		if p7.creator then
-			DataHydrationModule.Creator.getCreatorInfoStore(false).updateCreatorInfos(p7.creator)
+			updateCreatorInfoStore(p7.creator)
 		end
 		if p7.universe then
-			DataHydrationModule.Game.getGameInfoStore(false).updateGameInfos(p7.universe, false)
+			updateGameInfos(p7.universe)
 			updateVoteCountsFromUniverses(p7.universe)
 		end
 		if p7.ageRecommendation then
-			DataHydrationModule.Game.getAgeRecommendationStore(false).updateAgeRecommendations(p7.ageRecommendation)
+			updateAgeRecommendations(p7.ageRecommendation)
 		end
 		if p7.socialLink then
-			DataHydrationModule.SocialLink.getSocialLinkInfoStore(false).updateSocialLinkInfos(p7.socialLink)
+			updateSocialLinkInfos(p7.socialLink)
 		end
 		if p7.mediaAsset then
-			DataHydrationModule.MediaAsset.getMediaAssetStore(false).updateMediaAssets(p7.mediaAsset)
+			updateMediaAssetStore(p7.mediaAsset)
 		end
 		if p7.playability then
-			DataHydrationModule.Game.getPlayabilityStore(false).updatePlayabilities(p7.playability)
+			updatePlayabilityStore(p7.playability)
 		end
 		if p7.universeUserFavorite then
-			DataHydrationModule.Game.getFavoritesStore(false).updateItems(p7.universeUserFavorite)
+			updateFavoritesStore(p7.universeUserFavorite)
 		end
 		if p7.universeUserVote then
-			DataHydrationModule.Game.getVotesStore(false).updateUserVoteItems(p7.universeUserVote)
+			updateUserVoteStore(p7.universeUserVote)
 		end
 		if p7.userProfile then
 			DataHydrationModule.UserProfile.updateFromHydration(p7.userProfile)
 		end
 		if FFlagEnableGroupSidebarSdui and p7.community then
-			DataHydrationModule.Group.getGroupInfoStore(false).updateGroupInfos(p7.community)
+			updateGroupInfoStore(p7.community)
 		end
 		if p7.gamePass then
-			DataHydrationModule.Game.getGamePassStore(false).updateGamePassInfos(p7.gamePass)
+			updateGamePassStore(p7.gamePass)
 		end
 		if FFlagSduiToggleGamePassVote and p7.gamePassVote then
 			updateGamePassVoteStore(p7.gamePassVote)
 		end
 		if p7.event then
-			DataHydrationModule.ExperienceEvents.getExperienceEventInfoStore(false).updateExperienceEventInfos(p7.event)
+			updateExperienceEventInfoStore(p7.event)
 		end
 		if FFlagSduiMarketplaceCatalogCategorySupport and p7.marketplaceCatalogCategory then
-			DataHydrationModule.MarketplaceCatalogCategory.getMarketplaceCatalogCategoryStore(false).updateMarketplaceCatalogCategories(p7.marketplaceCatalogCategory)
+			updateMarketplaceCatalogCategoryStore(p7.marketplaceCatalogCategory)
 		end
 		if FFlagSduiMarketplaceCatalogSortSupport and p7.catalogSort then
-			DataHydrationModule.MarketplaceCatalogSort.getMarketplaceCatalogSortStore(false).updateMarketplaceCatalogSorts(p7.catalogSort)
+			updateMarketplaceCatalogSortStore(p7.catalogSort)
 		end
 		if p7.song then
 			DataHydrationModule.Song.getSongInfoStore(false).updateSongs(p7.song)
 		end
 		if FFlagSduiAddMarketplaceEntityDataHydration then
 			if p7.marketplaceAsset then
-				DataHydrationModule.MarketplaceAsset.getMarketplaceAssetStore(false).updateMarketplaceAssetInfos(p7.marketplaceAsset)
+				updateMarketplaceAssetInfoStore(p7.marketplaceAsset)
 			end
 			if p7.marketplaceBundle then
-				DataHydrationModule.MarketplaceBundle.getMarketplaceBundleStore(false).updateMarketplaceBundleInfos(p7.marketplaceBundle)
+				updateMarketplaceBundleInfoStore(p7.marketplaceBundle)
 			end
 			if p7.marketplaceLook then
-				DataHydrationModule.MarketplaceLook.getMarketplaceLookStore(false).updateMarketplaceLookInfos(p7.marketplaceLook)
+				updateMarketplaceLookInfoStore(p7.marketplaceLook)
 			end
 		end
 		if FFlagSduiAddMarketplaceItemFavoriteHydrationModule then
 			if p7.marketplaceAssetUserFavorite then
-				DataHydrationModule.MarketplaceItemFavorite.getMarketplaceAssetFavoriteStore(false).updateItems(p7.marketplaceAssetUserFavorite)
+				updateMarketplaceAssetFavoriteStore(p7.marketplaceAssetUserFavorite)
 			end
 			if p7.marketplaceBundleUserFavorite then
-				DataHydrationModule.MarketplaceItemFavorite.getMarketplaceBundleFavoriteStore(false).updateItems(p7.marketplaceBundleUserFavorite)
+				updateMarketplaceBundleFavoriteStore(p7.marketplaceBundleUserFavorite)
 			end
 		end
 		if FFlagSduiAddCollectibleItemDataHydration and p7.collectibleItem then
-			DataHydrationModule.CollectibleItem.getCollectibleItemStore(false).updateCollectibleItemInfos(p7.collectibleItem)
+			updateCollectibleItemInfoStore(p7.collectibleItem)
 		end
 		if FFlagSduiLeaderboardComponent and p7.leaderboardStats then
-			DataHydrationModule.LeaderboardStats.getLeaderboardStatsStore(false).updateLeaderboardStatsBatch(p7.leaderboardStats)
+			updateLeaderboardStatsStore(p7.leaderboardStats)
 		end
 		if p7.gameDeveloperProduct then
-			DataHydrationModule.Game.getGameDeveloperProductStore(false).updateGameDeveloperProductInfos(p7.gameDeveloperProduct)
+			updateGameDeveloperProductStore(p7.gameDeveloperProduct)
 		end
 		if p7.gameSubscription then
-			DataHydrationModule.Game.getGameSubscriptionStore(false).updateGameSubscriptionInfos(p7.gameSubscription)
+			updateGameSubscriptionStore(p7.gameSubscription)
 		end
 		if p7.notificationBadge then
-			DataHydrationModule.NotificationBadge.getNotificationBadgeStore(false).updateNotificationBadges(p7.notificationBadge)
+			updateNotificationBadgeStore(p7.notificationBadge)
 		end
 		if FFlagSduiBuyRobuxHydration then
 			updateBuyRobuxStores(p7)
@@ -638,11 +681,11 @@ return {
 	end,
 	getDataObjectSignal = getDataObjectSignal,
 	getFieldValue = function(p7, p8, p9, p10, p11)
-		-- upvalues: config1 (copy)
+		-- upvalues: Data1 (copy)
 		if #p8 < 2 then
 			return nil, nil
 		end
-		local Entry = config1[p7]
+		local Entry = Data1[p7]
 		
 		if Entry == nil then
 			return nil, nil
@@ -653,8 +696,8 @@ return {
 	calculateBadgeDerivedField = calculateBadgeDerivedField,
 	calculateUniverseDerivedField = calculateUniverseDerivedField,
 	isClientContentType = function(p7)
-		-- upvalues: config (copy)
-		return config[p7] or false
+		-- upvalues: Data (copy)
+		return Data[p7] or false
 	end,
 	getFieldValueForClientContentType = function(Capability, Entry, p7, p8)
 		-- upvalues: SduiDataBindingContentTypeModule (copy), GetSduiClientPageScopeModule (copy), SduiDataBindingResponsiveFieldName (copy), DisplayModule (copy), ResponsiveModule (copy), FFlagLuaAppEdpKeepFullPageOnPortraitRotation (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), FFlagSduiCapabilityBindings (copy), SduiCapabilitiesModule (copy), GetSduiPolicyStoreModule (copy), ResolveSduiPolicyFieldModule (copy), TryGetPathFromDataModule (copy)
@@ -698,7 +741,9 @@ return {
 						return ResponsiveModule.GetInputModeStore(p7).getLastInputType(p7) == ResponsiveModule.Input.Directional
 					end
 				elseif FFlagLuaAppEdpKeepFullPageOnPortraitRotation then
-					return ResponsiveModule.getIsCompactTouch(DisplayModule.GetDisplayStore(p7).getViewportSize(p7), (ResponsiveModule.GetInputModeStore(p7).getPreferredInputType(p7)))
+					local ViewportSize = DisplayModule.GetDisplayStore(p7).getViewportSize(p7)
+					
+					return ResponsiveModule.getIsCompactTouch(ViewportSize, (ResponsiveModule.GetInputModeStore(p7).getPreferredInputType(p7)))
 				else
 					local ViewportSize = DisplayModule.GetDisplayStore(p7).getViewportSize(p7)
 					local PreferredInputType = ResponsiveModule.GetInputModeStore(p7).getPreferredInputType(p7)
@@ -707,37 +752,40 @@ return {
 					return ViewportSize.X <= ResponsiveModule.BreakpointConfig.sizes[ResponsiveModule.Keys.Small].maxWidth and (IsXBelow and PreferredInputType == ResponsiveModule.Input.Touch)
 				end
 			end
-			if FFlagSduiCapabilityBindings and Capability == SduiDataBindingContentTypeModule.capability then
-				return if #Entry < 2 then nil else SduiCapabilitiesModule.isEnabled(Entry[2])
-			end
-			if Capability == SduiDataBindingContentTypeModule.policy then
-				if #Entry < 2 then
-					return nil
-				end
-				local AppPolicy = GetSduiPolicyStoreModule().getAppPolicy(p7)
-				
-				if AppPolicy == nil then
-					error(`Failed to find policy table when binding value {table.concat(Entry, ".")}`)
-				end
-				local ResolveSduiPolicyFieldModuleResult, ResolveSduiPolicyFieldModuleResult2 = ResolveSduiPolicyFieldModule(AppPolicy, Entry[2])
-				
-				if ResolveSduiPolicyFieldModuleResult then
-					return ResolveSduiPolicyFieldModuleResult2
-				end
-				local RawPolicy = AppPolicy.getRawPolicy()
-				
-				if RawPolicy then
-					local TryGetPathFromDataModuleResult, TryGetPathFromDataModuleResult2 = TryGetPathFromDataModule(RawPolicy, Entry, 2)
-					
-					if TryGetPathFromDataModuleResult then
-						return TryGetPathFromDataModuleResult2
+			if not FFlagSduiCapabilityBindings or Capability ~= SduiDataBindingContentTypeModule.capability then
+				if Capability == SduiDataBindingContentTypeModule.policy then
+					if #Entry < 2 then
+						return nil
 					end
-					error(`Failed to find policy value for '{table.concat(Entry, ".")}'`)
-				else
-					error(`Failed to find rawPolicy table when binding value {table.concat(Entry, ".")}`)
+					local AppPolicy = GetSduiPolicyStoreModule().getAppPolicy(p7)
+					
+					if AppPolicy == nil then
+						error(`Failed to find policy table when binding value {table.concat(Entry, ".")}`)
+					end
+					local ResolveSduiPolicyFieldModuleResult, ResolveSduiPolicyFieldModuleResult2 = ResolveSduiPolicyFieldModule(AppPolicy, Entry[2])
+					
+					if ResolveSduiPolicyFieldModuleResult then
+						return ResolveSduiPolicyFieldModuleResult2
+					end
+					local RawPolicy = AppPolicy.getRawPolicy()
+					
+					if RawPolicy then
+						local TryGetPathFromDataModuleResult, TryGetPathFromDataModuleResult2 = TryGetPathFromDataModule(RawPolicy, Entry, 2)
+						
+						if TryGetPathFromDataModuleResult then
+							return TryGetPathFromDataModuleResult2
+						end
+						error(`Failed to find policy value for '{table.concat(Entry, ".")}'`)
+					else
+						error(`Failed to find rawPolicy table when binding value {table.concat(Entry, ".")}`)
+					end
 				end
+				return nil
+			elseif #Entry < 2 then
+				return nil
+			else
+				return SduiCapabilitiesModule.isEnabled(Entry[2])
 			end
-			return nil
 		end
 	end,
 	calculateAgeRecommendationDerivedField = calculateAgeRecommendationDerivedField

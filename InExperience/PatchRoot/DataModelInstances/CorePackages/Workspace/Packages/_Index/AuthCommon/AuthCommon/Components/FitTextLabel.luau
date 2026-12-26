@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local RoactModule = require(Parent.Roact)
 local Immutable = require(Parent.AppCommonLib).Immutable
@@ -34,11 +37,11 @@ function FitTextLabel.init(p1)
 		local _UDim = UDim.new(0, GetTextSizeFunction(Label.Text, Label.TextSize, Label.FontFace, Vector2.new(10000, 10000)).X)
 		local _UDim1 = nil
 		
-		if MaxWidth == nil or MaxWidth >= _UDim.Offset then
-			_UDim1 = FitAxis == FitChildrenModule.FitAxis.Both and UDim.new(0, Label.TextSize) or Label.Size.Height
-		else
+		if MaxWidth ~= nil and MaxWidth < _UDim.Offset then
 			_UDim = UDim.new(0, MaxWidth)
 			_UDim1 = UDim.new(0, GetTextSizeFunction(Label.Text, Label.TextSize, Label.FontFace, Vector2.new(_UDim.Offset, 10000)).Y)
+		else
+			_UDim1 = FitAxis == FitChildrenModule.FitAxis.Both and UDim.new(0, Label.TextSize) or Label.Size.Height
 		end
 		p1:setState({ width = _UDim, height = _UDim1 })
 	end

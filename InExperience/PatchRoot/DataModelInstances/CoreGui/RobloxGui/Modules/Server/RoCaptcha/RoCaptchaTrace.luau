@@ -1,6 +1,9 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local HttpService = game:GetService("HttpService")
 local FFlagRoCaptchaTraceModule = require(script.Parent.FFlagRoCaptchaTrace)
-local config = { chunk = true, summary = true }
+local Set = { chunk = true, summary = true }
 
 local function defaultIsPlayer(Player: Player)
 	return typeof(Player) == "Instance" and Player:IsA("Player")
@@ -19,69 +22,77 @@ local function defaultWarn(p1)
 	warn(p1)
 end
 
-local function _(p1: number): boolean
-	return p1 ~= nil and (p1 >= 200 and p1 < 300)
+local function isSuccess(A: number): boolean --[[ Line: 89 | Recovered 2 calls inlined by the compiler ]]
+	return A ~= nil and (A >= 200 and A < 300)
 end
 
-local _ = function(p1: number): boolean
-	return p1 == nil or (p1 == 429 or p1 >= 500)
+local function isRetryable(A: number): boolean --[[ Line: 94 | Recovered 1 call inlined by the compiler ]]
+	return A == nil or (A == 429 or A >= 500)
 end
 
-local _ = function(p1, p2): string
-	return if p2 then "timeout" elseif p1 then string.format("HTTP %d", p1) else "no response"
+local function describeFailure(p1, p2): string
+	if p2 then
+		return "timeout"
+	elseif p1 then
+		return string.format("HTTP %d", p1)
+	else
+		return "no response"
+	end
 end
 
-local _ = function(p1: number): boolean
-	return type(p1) == "number" and (p1 > -1e999 and p1 < 1e999) and p1 % 1 == 0
+local function isInteger(A: number): boolean
+	return type(A) == "number" and (A > -math.huge and A < math.huge) and A % 1 == 0
 end
 
 local function validateChunk(p1)
-	-- upvalues: config (copy)
+	-- upvalues: Set (copy)
 	if type(p1) ~= "table" then
 		return nil, "bad_chunk"
 	end
 	local Kind = p1.kind
 	
-	if type(Kind) ~= "string" or not config[Kind] then
+	if type(Kind) ~= "string" or not Set[Kind] then
 		return nil, "bad_chunk"
 	end
 	local Index: number = p1.index
 	
-	if type(Index) ~= "number" or (type(Index) ~= "number" or (Index <= -1e999 or (Index >= 1e999 or Index % 1 ~= 0)) or Index < 0 or Index > 40) then
-		return nil, "bad_chunk"
-	end
-	local Format = p1.format
-	
-	if type(Format) ~= "string" or Format == "" then
-		return nil, "bad_chunk"
-	end
-	local Version: number = p1.version
-	
-	if type(Version) ~= "number" or (type(Version) ~= "number" or (Version <= -1e999 or (Version >= 1e999 or Version % 1 ~= 0))) then
-		return nil, "bad_chunk"
-	end
-	local Payload = p1.payload
-	
-	if type(Payload) ~= "string" or Payload == "" then
-		return nil, "bad_chunk"
-	elseif #Payload > 16384 then
-		return nil, "too_large"
-	elseif utf8.len(Payload) == nil then
-		return nil, "bad_chunk"
+	if type(Index) == "number" and (type(Index) == "number" and (Index > -math.huge and (Index < math.huge and Index % 1 == 0)) and not (Index < 0) and not (Index > 40)) then
+		local Format = p1.format
+		
+		if type(Format) ~= "string" or Format == "" then
+			return nil, "bad_chunk"
+		end
+		local Version: number = p1.version
+		
+		if type(Version) == "number" and (type(Version) == "number" and (Version > -math.huge and (Version < math.huge and Version % 1 == 0))) then
+			local Payload = p1.payload
+			
+			if type(Payload) ~= "string" or Payload == "" then
+				return nil, "bad_chunk"
+			elseif #Payload > 16384 then
+				return nil, "too_large"
+			elseif utf8.len(Payload) == nil then
+				return nil, "bad_chunk"
+			else
+				return {
+					kind = Kind,
+					index = Index,
+					format = Format,
+					version = Version,
+					payload = Payload
+				}, nil
+			end
+		else
+			return nil, "bad_chunk"
+		end
 	else
-		return {
-			kind = Kind,
-			index = Index,
-			format = Format,
-			version = Version,
-			payload = Payload
-		}, nil
+		return nil, "bad_chunk"
 	end
 end
 
 return {
 	mount = function(p1)
-		-- upvalues: FFlagRoCaptchaTraceModule (copy), defaultGenerateGuid (copy), defaultWarn (copy), defaultIsPlayer (copy), defaultGetUserId (copy), validateChunk (copy), HttpService (copy)
+		-- upvalues: FFlagRoCaptchaTraceModule (copy), defaultGenerateGuid (copy), defaultWarn (copy), defaultIsPlayer (copy), defaultGetUserId (copy), validateChunk (copy), HttpService (copy), isSuccess (copy), isRetryable (copy)
 		if FFlagRoCaptchaTraceModule then
 			local GenerateGuid = p1.generateGuid or defaultGenerateGuid
 			local Delay = p1.delay or task.delay
@@ -90,22 +101,22 @@ return {
 			local Warn1 = p1.warn or defaultWarn
 			local IsPlayer = p1.isPlayer or defaultIsPlayer
 			local GetUserId = p1.getUserId or defaultGetUserId
-			local t = {}
+			local T = {}
 			local Count = 0
 			
-			local function _(p2)
+			local function hold(p2)
 				-- upvalues: Count (ref)
 				p2.holds += 1
 				Count += 1
 			end
 			
-			local _ = function(p2)
+			local function release(p2)
 				-- upvalues: Count (ref)
 				p2.holds -= 1
 				Count -= 1
 			end
 			
-			local _ = function(p2)
+			local function sleep(p2)
 				-- upvalues: Delay (copy)
 				local CurrentThread = coroutine.running()
 				Delay(p2, function()
@@ -122,7 +133,7 @@ return {
 				local Flag1 = false
 				local CurrentThread = coroutine.running()
 				
-				local function _(p3, p4)
+				local function finish(p3, p4)
 					-- upvalues: Flag (ref), v1 (ref), Flag1 (ref), CurrentThread (copy)
 					if Flag then return end
 					Flag = true
@@ -175,9 +186,9 @@ return {
 			end
 			
 			local function startSession(Key, ChallengeId)
-				-- upvalues: t (copy), GetUserId (copy), GenerateGuid (copy)
-				if t[Key] == nil then
-					t[Key] = {
+				-- upvalues: T (copy), GetUserId (copy), GenerateGuid (copy)
+				if T[Key] == nil then
+					T[Key] = {
 						uploadCount = 0,
 						attemptCount = 0,
 						holds = 0,
@@ -186,34 +197,30 @@ return {
 						userId = GetUserId(Key),
 						recordingId = GenerateGuid()
 					}
-					
-					return
 				end
 			end
 			
 			local function endSession(p2)
-				-- upvalues: t (copy), Delay (copy)
-				local Entry = t[p2]
+				-- upvalues: T (copy), Delay (copy)
+				local Entry = T[p2]
 				
 				if Entry and not Entry.ending then
 					Entry.ending = true
 					Delay(30, function()
-						-- upvalues: t (upval), p2 (copy), Entry (copy)
-						if t[p2] == Entry then
-							t[p2] = nil
+						-- upvalues: T (upval), p2 (copy), Entry (copy)
+						if T[p2] == Entry then
+							T[p2] = nil
 						end
 					end)
-					
-					return
 				end
 			end
 			
 			local function onInvoke(p2, p3)
-				-- upvalues: IsPlayer (copy), t (copy), validateChunk (upval), HttpService (upval), p1 (copy), Count (ref), postOnce (copy), Delay (copy), Warn1 (copy)
+				-- upvalues: IsPlayer (copy), T (copy), validateChunk (upval), HttpService (upval), p1 (copy), Count (ref), postOnce (copy), Delay (copy), Warn1 (copy), isSuccess (upval), isRetryable (upval)
 				if not IsPlayer(p2) then
 					return { ok = false, reason = "no_session" }
 				end
-				local Entry = t[p2]
+				local Entry = T[p2]
 				
 				if not Entry then
 					return { ok = false, reason = "no_session" }
@@ -252,8 +259,8 @@ return {
 					Count1 += 1
 					Entry.attemptCount += 1
 					PostOnceResult, PostOnceResult2 = postOnce(Entry, Json)
-					local v1: number = if Entry.ending then 1 else 2
-					if PostOnceResult ~= nil and (PostOnceResult >= 200 and PostOnceResult < 300) or (PostOnceResult ~= nil and (PostOnceResult ~= 429 and PostOnceResult < 500) or v1 <= Count1) then break end
+					local A: number = if Entry.ending then 1 else 2
+					if isSuccess(PostOnceResult) or not (isRetryable(PostOnceResult) and not (A <= Count1)) then break end
 					if Entry.attemptCount >= 82 then
 						Reason = "rate_limited"
 						break
@@ -268,7 +275,7 @@ return {
 				Entry.holds -= 1
 				Count -= 1
 				
-				if PostOnceResult ~= nil and (PostOnceResult >= 200 and PostOnceResult < 300) then
+				if isSuccess(PostOnceResult) then
 					Entry.uploadCount += 1
 					
 					return { ok = true }

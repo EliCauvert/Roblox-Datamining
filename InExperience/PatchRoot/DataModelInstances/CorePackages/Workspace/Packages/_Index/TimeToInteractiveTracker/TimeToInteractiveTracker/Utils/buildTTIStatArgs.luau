@@ -1,4 +1,7 @@
-﻿local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
 local _ = require(TimeToInteractiveTracker.Stores.types)
 local MergeTTIEventMetadataModule = require(TimeToInteractiveTracker.Utils.mergeTTIEventMetadata)
 local GetMemoryMbModule = require(TimeToInteractiveTracker.Utils.getMemoryMb)

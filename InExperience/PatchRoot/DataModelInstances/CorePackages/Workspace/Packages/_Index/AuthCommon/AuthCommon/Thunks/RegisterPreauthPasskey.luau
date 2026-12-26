@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
 local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
@@ -10,7 +13,7 @@ local Logger = require(Parent.Loggers).Logger
 local FFlagPasskeyRegistrationTimeoutGuardModule = require(AuthCommon.Flags.FFlagPasskeyRegistrationTimeoutGuard)
 local PasskeyConstantsModule = require(AuthCommon.Common.PasskeyConstants)
 
-local function _(): string
+local function getStartPreauthRegistrationUrl(): string
 	-- upvalues: Url (copy)
 	return string.format("%sv1/passkey/start-preauth-registration", Url.AUTH_URL)
 end
@@ -24,8 +27,10 @@ local function startPreauthPasskeyRegistration(Callback, Username)
 		return PromiseModule.resolve(Entry[1])
 	end, function(Input)
 		-- upvalues: HttpService (upval), PromiseModule (upval), PasskeyConstantsModule (upval)
+		local Json = if type(Input) == "table" then HttpService:JSONEncode(Input) else nil
+		
 		return PromiseModule.reject({
-			body = if type(Input) == "table" then HttpService:JSONEncode(Input) else nil,
+			body = Json,
 			name = PasskeyConstantsModule.BACKEND_CREATION_ERROR_NAME,
 			source = PasskeyConstantsModule.START_STEP
 		})
@@ -91,10 +96,14 @@ return function(p1, Username)
 		end)
 	end, function(Body)
 		-- upvalues: PromiseModule (upval), PasskeyConstantsModule (upval)
-		return if type(Body) == "table" and Body.name then PromiseModule.reject(Body) else PromiseModule.reject({
-			body = Body,
-			name = PasskeyConstantsModule.BACKEND_CREATION_ERROR_NAME,
-			source = PasskeyConstantsModule.UNKNOWN_BACKEND_ERROR
-		})
+		if type(Body) == "table" and Body.name then
+			return PromiseModule.reject(Body)
+		else
+			return PromiseModule.reject({
+				body = Body,
+				name = PasskeyConstantsModule.BACKEND_CREATION_ERROR_NAME,
+				source = PasskeyConstantsModule.UNKNOWN_BACKEND_ERROR
+			})
+		end
 	end)
 end

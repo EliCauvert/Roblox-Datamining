@@ -1,16 +1,26 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("MomentsCreation").Parent
+local HttpModule = require(Parent.Http)
 local HttpClientModule = require(Parent.HttpClient)
 local FFlagMomentsAvatarLookPublishErrors = require(Parent.SharedFlags).FFlagMomentsAvatarLookPublishErrors
-local Text = require(Parent.Http).Url.APIS_URL .. "look-api/v1/avatar-moments/create"
+local Text = HttpModule.Url.APIS_URL .. "look-api/v1/avatar-moments/create"
 
-local function _(Buf)
-	return if typeof(Buf) == "string" then Buf elseif typeof(Buf) == "buffer" then buffer.tostring(Buf) else ""
+local function bodyToString(Buf)
+	if typeof(Buf) == "string" then
+		return Buf
+	elseif typeof(Buf) == "buffer" then
+		return buffer.tostring(Buf)
+	else
+		return ""
+	end
 end
 
 return function(Body, p1)
 	-- upvalues: HttpClientModule (copy), Text (copy), HttpService (copy), FFlagMomentsAvatarLookPublishErrors (copy)
-	return HttpClientModule.asPromise((HttpClientModule.createRequest({
+	local Request = HttpClientModule.createRequest({
 		method = "POST",
 		analyticsKey = "moments-creation.create-avatar-moment-look",
 		networkImpl = if p1 and p1.network then p1.network else HttpClientModule.createRequestInternalNetwork(),
@@ -39,5 +49,7 @@ return function(Body, p1)
 				errorCode = ErrorCode
 			}
 		end
-	})))
+	})
+	
+	return HttpClientModule.asPromise(Request)
 end

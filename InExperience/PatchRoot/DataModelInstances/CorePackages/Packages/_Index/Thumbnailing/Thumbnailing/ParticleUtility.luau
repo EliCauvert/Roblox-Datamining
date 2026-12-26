@@ -1,20 +1,23 @@
-﻿local ParticleUtilityModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Module = {
 	InstanceIsAParticleEffect = function(Object)
 		return Object:IsA("ParticleEmitter") or (Object:IsA("Fire") or (Object:IsA("Smoke") or Object:IsA("Sparkles")))
 	end
 }
 
 local function recurFastForwardParticles(Object)
-	-- upvalues: ParticleUtilityModule (copy), recurFastForwardParticles (copy)
-	if ParticleUtilityModule.InstanceIsAParticleEffect(Object) then
+	-- upvalues: Module (copy), recurFastForwardParticles (copy)
+	if Module.InstanceIsAParticleEffect(Object) then
 		Object:FastForward(240)
 	end
-	for _, child in Object:GetChildren() do
-		recurFastForwardParticles(child)
+	for _, Child in Object:GetChildren() do
+		recurFastForwardParticles(Child)
 	end
 end
 
-function ParticleUtilityModule.FastForwardParticles(p1)
+function Module.FastForwardParticles(p1)
 	-- upvalues: recurFastForwardParticles (copy)
 	recurFastForwardParticles(p1)
 end
@@ -47,8 +50,8 @@ local function findNearestBasePart(p1)
 end
 
 local function recurReparentOrphanedEffects(Object)
-	-- upvalues: ParticleUtilityModule (copy), findNearestBasePart (copy), recurReparentOrphanedEffects (copy)
-	if ParticleUtilityModule.InstanceIsAParticleEffect(Object) then
+	-- upvalues: Module (copy), findNearestBasePart (copy), recurReparentOrphanedEffects (copy)
+	if Module.InstanceIsAParticleEffect(Object) then
 		local Parent = Object.Parent
 		
 		if Parent and not Parent:IsA("BasePart") and not Parent:IsA("Attachment") then
@@ -58,17 +61,16 @@ local function recurReparentOrphanedEffects(Object)
 				Object.Parent = NearestBasePart
 			end
 		end
-		return
 	else
-		for _, child in Object:GetChildren() do
-			recurReparentOrphanedEffects(child)
+		for _, Child in Object:GetChildren() do
+			recurReparentOrphanedEffects(Child)
 		end
 	end
 end
 
-function ParticleUtilityModule.ReparentOrphanedParticleEffects(p2)
+function Module.ReparentOrphanedParticleEffects(p2)
 	-- upvalues: recurReparentOrphanedEffects (copy)
 	recurReparentOrphanedEffects(p2)
 end
 
-return ParticleUtilityModule
+return Module

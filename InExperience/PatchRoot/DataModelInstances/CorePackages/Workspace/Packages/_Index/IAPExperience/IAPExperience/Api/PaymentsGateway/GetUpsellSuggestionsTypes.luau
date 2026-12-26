@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.Parent.Parent.Enums.BadgeType)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local _ = require(script.Parent.Parent.Parent.Enums.BadgeType)
 local _ = require(script.Parent.Parent.Parent.Enums.VirtualItemBadgeType)
 local ExperimentVariant = { PlusPromotion = "plusPromotion" }
 

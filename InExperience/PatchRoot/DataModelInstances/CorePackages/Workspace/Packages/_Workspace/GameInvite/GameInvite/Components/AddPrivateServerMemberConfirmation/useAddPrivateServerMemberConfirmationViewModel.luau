@@ -1,4 +1,7 @@
-﻿local GameInvite = script:FindFirstAncestor("GameInvite")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local GameInvite = script:FindFirstAncestor("GameInvite")
 local Parent = GameInvite.Parent
 local ReactModule = require(Parent.React)
 local UserProfilesModule = require(Parent.UserProfiles)
@@ -44,8 +47,6 @@ return function(p1)
 					UseStateResult2(false)
 				end
 			end)
-			
-			return
 		end
 	end, {
 		VipServerFriendsAllowedStoreModule,

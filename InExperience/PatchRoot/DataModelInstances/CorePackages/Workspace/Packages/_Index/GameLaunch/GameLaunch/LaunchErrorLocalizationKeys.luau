@@ -1,9 +1,12 @@
-﻿local Parent = script:FindFirstAncestor("GameLaunch").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("GameLaunch").Parent
 local RetrievalStatus = require(Parent.Http).Enum.RetrievalStatus
 local PlayabilityStatusEnum = require(Parent.DiscoveryTypes).PlayabilityStatusEnum
 local FFlagLuaAppBlockedUnplayableError = require(Parent.SharedFlags).FFlagLuaAppBlockedUnplayableError
-local LaunchErrorLocalizationKeysModule = {}
-local config = {
+local Module = {}
+local Map = {
 	[RetrievalStatus.Failed] = "Feature.GamePage.QuickLaunch.LaunchError.RequestFailed",
 	[PlayabilityStatusEnum.GuestProhibited] = "Feature.GamePage.QuickLaunch.LaunchError.GuestProhibited",
 	[PlayabilityStatusEnum.GameUnapproved] = "Feature.ExperienceDetails.UnplayableError.GameUnapproved",
@@ -29,14 +32,14 @@ local config = {
 	[PlayabilityStatusEnum.ContextualPlayabilityExperienceBlockedParentalControls] = if FFlagLuaAppBlockedUnplayableError then "Feature.ExperienceDetails.UnplayableError.ContextualPlayabilityExperienceBlockedParentalControls" else nil,
 	Default = "Feature.ExperienceDetails.UnplayableError.UnplayableOther"
 }
-setmetatable(LaunchErrorLocalizationKeysModule, {
+setmetatable(Module, {
 	__newindex = function(_, _, _) end,
 	__index = function(_, p1)
-		-- upvalues: config (copy)
+		-- upvalues: Map (copy)
 		assert(p1 ~= nil, "LaunchErrorLocalizationKeys needs a key")
 		
-		return config[p1] or config.Default
+		return Map[p1] or Map.Default
 	end
 })
 
-return LaunchErrorLocalizationKeysModule
+return Module

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script:FindFirstAncestor("SplitPane").Parent
 local ReactModule = require(Parent.React)
 local RoactServices = require(Parent.RoactServices).RoactServices
 local AppSessionService = require(Parent.RoactServiceTags).AppSessionService
@@ -19,8 +22,6 @@ local function SplitL3SessionManagerActive(p1)
 		-- upvalues: SessionService (copy), SplitL3SessionHelperModule (upval), UseSignalStateResult1 (copy), UseSignalStateResult2 (copy)
 		if SessionService ~= nil then
 			SplitL3SessionHelperModule.applySplitSubPaneSession(SessionService, UseSignalStateResult1, UseSignalStateResult2)
-			
-			return
 		end
 	end, {
 		UseSignalStateResult,
@@ -57,8 +58,6 @@ return RoactServices.connect({ sessionService = AppSessionService })(function(p1
 		if UseSignalStateResult then return end
 		if SessionService ~= nil then
 			SplitL3SessionHelperModule.applySplitSubPaneSession(SessionService, nil)
-			
-			return
 		end
 	end, { UseSignalStateResult, SessionService })
 	ReactModule.useLayoutEffect(function()
@@ -67,5 +66,9 @@ return RoactServices.connect({ sessionService = AppSessionService })(function(p1
 		return SplitL3SessionHelperModule.subscribeToRouteSignal(p1.connectRouteSignal, ResolveEligibility)
 	end, { p1.connectRouteSignal, ResolveEligibility })
 	
-	return if UseSignalStateResult then ReactModule.createElement(SplitL3SessionManagerActive, { sessionService = SessionService }) else nil
+	if UseSignalStateResult then
+		return ReactModule.createElement(SplitL3SessionManagerActive, { sessionService = SessionService })
+	else
+		return nil
+	end
 end)

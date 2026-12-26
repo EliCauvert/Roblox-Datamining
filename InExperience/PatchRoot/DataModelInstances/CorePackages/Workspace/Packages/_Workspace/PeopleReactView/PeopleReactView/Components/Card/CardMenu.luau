@@ -1,4 +1,7 @@
-﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
+
+local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -82,7 +85,11 @@ return ReactModule.memo(function(p1)
 		local GetPlayerIsLocalMutedFunction = PeopleVoiceChatStore.getPlayerIsLocalMuted
 		UseResult3 = ReactModule.useCallback(function(p2)
 			-- upvalues: GetPlayerIsLocalMutedFunction (copy)
-			return if p2 and GetPlayerIsLocalMutedFunction then GetPlayerIsLocalMutedFunction(p2)(false) else false
+			if p2 and GetPlayerIsLocalMutedFunction then
+				return GetPlayerIsLocalMutedFunction(p2)(false)
+			else
+				return false
+			end
 		end, { GetPlayerIsLocalMutedFunction })
 	end
 	local UseMemoResult1 = if FFlagVoiceVolumeControlsPerUserPlayerGridMenu then ReactModule.useMemo(function()
@@ -90,21 +97,21 @@ return ReactModule.memo(function(p1)
 		local PersonButtonConfigsModuleResultEntry = PersonButtonConfigsModuleResult[Constants.PERSON_BUTTONS.MUTE_PLAYER]
 		local PersonButtonConfigsModuleResultEntry1 = PersonButtonConfigsModuleResult[Constants.PERSON_BUTTONS.BLOCK_PLAYER]
 		local PersonButtonConfigsModuleResultEntry2 = PersonButtonConfigsModuleResult[Constants.PERSON_BUTTONS.REPORT_PLAYER]
-		local PEOPLECARD = Constants.ANALYTICS.ENTRY_POINT.PEOPLE_CARD
+		local PeopleCard = Constants.ANALYTICS.ENTRY_POINT.PEOPLE_CARD
 		local List = {}
 		local List1 = {}
-		local Config = if PersonButtonConfigsModuleResultEntry.shouldShow() then {
+		local Data = if PersonButtonConfigsModuleResultEntry.shouldShow() then {
 			id = "mute",
 			text = if UseSignalStateResult1 then UseLocalizationResult.unmute else UseLocalizationResult.mute,
 			icon = if UseSignalStateResult1 then IconName.SpeakerSlash else IconName.Speaker,
 			onActivated = function()
-				-- upvalues: PersonButtonConfigsModuleResultEntry (copy), PEOPLECARD (copy)
-				PersonButtonConfigsModuleResultEntry.onActivated(PEOPLECARD)
+				-- upvalues: PersonButtonConfigsModuleResultEntry (copy), PeopleCard (copy)
+				PersonButtonConfigsModuleResultEntry.onActivated(PeopleCard)
 			end
 		} else nil
 		
-		if Config and not UseSignalStateResult3 then
-			table.insert(List1, Config)
+		if Data and not UseSignalStateResult3 then
+			table.insert(List1, Data)
 		end
 		if PersonButtonConfigsModuleResultEntry1.shouldShow() then
 			table.insert(List1, {
@@ -112,8 +119,8 @@ return ReactModule.memo(function(p1)
 				text = if UseSignalStateResult then UseLocalizationResult.unblock else UseLocalizationResult.block,
 				icon = IconName.CircleSlash,
 				onActivated = function()
-					-- upvalues: PersonButtonConfigsModuleResultEntry1 (copy), PEOPLECARD (copy), UseResult (upval)
-					PersonButtonConfigsModuleResultEntry1.onActivated(PEOPLECARD)
+					-- upvalues: PersonButtonConfigsModuleResultEntry1 (copy), PeopleCard (copy), UseResult (upval)
+					PersonButtonConfigsModuleResultEntry1.onActivated(PeopleCard)
 					UseResult(false)
 				end
 			})
@@ -124,19 +131,19 @@ return ReactModule.memo(function(p1)
 				text = UseLocalizationResult.report,
 				icon = IconName.Flag,
 				onActivated = function()
-					-- upvalues: PersonButtonConfigsModuleResultEntry2 (copy), PEOPLECARD (copy)
-					PersonButtonConfigsModuleResultEntry2.onActivated(PEOPLECARD)
+					-- upvalues: PersonButtonConfigsModuleResultEntry2 (copy), PeopleCard (copy)
+					PersonButtonConfigsModuleResultEntry2.onActivated(PeopleCard)
 				end
 			})
 		end
 		if #List1 > 0 then
 			table.insert(List, { items = List1 })
 		end
-		if Config and UseSignalStateResult3 then
+		if Data and UseSignalStateResult3 then
 			table.insert(List, {
 				showVolumeSlider = true,
 				title = UseLocalizationResult.voiceSectionTitle,
-				items = { Config }
+				items = { Data }
 			})
 		end
 		return List
@@ -204,23 +211,29 @@ return ReactModule.memo(function(p1)
 	})
 	local Element1 = if FFlagPeoplePageDismissCardMenuOnScrollOutOfView then ReactModule.createElement(View, { LayoutOrder = 1, tag = "auto-xy", ref = UseRefResult }, { Button = Element }) else nil
 	
-	return if next(UseMemoResult1) == nil then nil elseif FFlagVoiceVolumeControlsPerUserPlayerGridMenu then ReactModule.createElement(CardMenuWithVoiceVolumeModule, {
-		isOpen = UseStateResult,
-		menuGroups = UseMemoResult1,
-		onPressedOutside = UseResult1,
-		userId = p1.person.UserId,
-		voiceVolumeMin = Constants.VOICE_CHAT.VOICE_VOLUME.MIN,
-		voiceVolumeMax = Constants.VOICE_CHAT.VOICE_VOLUME.MAX,
-		getPlayerVoiceVolume = PeopleVoiceChatStore.getPlayerVoiceVolume,
-		subscribePlayerVoiceVolume = PeopleVoiceChatStore.subscribePlayerVoiceVolume,
-		setPlayerVoiceVolume = PeopleVoiceChatStore.setPlayerVoiceVolume,
-		isMutedByLocalUser = if FFlagVoiceChatVolumePerUserDisableInteractionWhenMutedModule then UseSignalStateResult1 else nil,
-		getPlayerIsLocalMuted = if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then UseResult3 else nil,
-		getVoiceSessionId = if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then PeopleVoiceChatStore.getVoiceSessionId else nil
-	}, { MenuAnchor = Element1 or Element }) else ReactModule.createElement(Menu, {
-		isOpen = UseStateResult,
-		items = UseMemoResult1,
-		size = InputSize.Medium,
-		onPressedOutside = UseResult1
-	}, { MenuAnchor = Element1 or Element })
+	if next(UseMemoResult1) == nil then
+		return nil
+	elseif FFlagVoiceVolumeControlsPerUserPlayerGridMenu then
+		return ReactModule.createElement(CardMenuWithVoiceVolumeModule, {
+			isOpen = UseStateResult,
+			menuGroups = UseMemoResult1,
+			onPressedOutside = UseResult1,
+			userId = p1.person.UserId,
+			voiceVolumeMin = Constants.VOICE_CHAT.VOICE_VOLUME.MIN,
+			voiceVolumeMax = Constants.VOICE_CHAT.VOICE_VOLUME.MAX,
+			getPlayerVoiceVolume = PeopleVoiceChatStore.getPlayerVoiceVolume,
+			subscribePlayerVoiceVolume = PeopleVoiceChatStore.subscribePlayerVoiceVolume,
+			setPlayerVoiceVolume = PeopleVoiceChatStore.setPlayerVoiceVolume,
+			isMutedByLocalUser = if FFlagVoiceChatVolumePerUserDisableInteractionWhenMutedModule then UseSignalStateResult1 else nil,
+			getPlayerIsLocalMuted = if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then UseResult3 else nil,
+			getVoiceSessionId = if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then PeopleVoiceChatStore.getVoiceSessionId else nil
+		}, { MenuAnchor = Element1 or Element })
+	else
+		return ReactModule.createElement(Menu, {
+			isOpen = UseStateResult,
+			items = UseMemoResult1,
+			size = InputSize.Medium,
+			onPressedOutside = UseResult1
+		}, { MenuAnchor = Element1 or Element })
+	end
 end)

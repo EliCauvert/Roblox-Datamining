@@ -1,9 +1,13 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
+local Parent = DataHydration.Parent
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
 local _ = require(DataHydration.DataHydrationTypes)
 local UserVoteFeedbackMetadataStoreTypesModule = require(script.Parent.UserVoteFeedbackMetadataStoreTypes)
-local DiscoveryUtilsModule = require(DataHydration.Parent.DiscoveryUtils)
+local DiscoveryUtilsModule = require(Parent.DiscoveryUtils)
 local LogResponseErrorFunction = DiscoveryUtilsModule.logResponseError
 local DiscoveryEventErrorLogger = DiscoveryUtilsModule.DiscoveryEventErrorLogger
 local FetchUserVoteFeedbackMetadataModule = require(script.Parent.fetchUserVoteFeedbackMetadata)

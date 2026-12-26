@@ -1,5 +1,9 @@
-﻿local SplitPane = script:FindFirstAncestor("SplitPane")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.7ms ]]
+
+local SplitPane = script:FindFirstAncestor("SplitPane")
 local Parent = SplitPane.Parent
+local AppSplitViewModule = require(Parent.AppSplitView)
 local NavigationRoduxModule = require(Parent.NavigationRodux)
 local SessionType = require(Parent.RobloxAppSessionization).SessionType
 local SignalsModule = require(Parent.Signals)
@@ -7,7 +11,7 @@ local SessionTypeModule = require(SplitPane.SessionType)
 local SplitL3StoreModule = require(SplitPane.Stores.SplitL3Store)
 local SplitPaneStoreModule = require(SplitPane.Stores.SplitPaneStore)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
-local SplitPaneSlot = require(Parent.AppSplitView).Enums.SplitPaneSlot
+local SplitPaneSlot = AppSplitViewModule.Enums.SplitPaneSlot
 local TempRnSwitchNavigatorName = NavigationRoduxModule.Constants.TempRnSwitchNavigatorName
 
 local function routeHasSupportAboveContent(p1, p2): boolean
@@ -39,71 +43,72 @@ local function getLevel2RouteAndExclusions(List, p3)
 		return List, nil
 	end
 	local List1 = {}
-	local t = {}
+	local T = {}
 	local Flag = false
 	local Flag1 = v1 == nil
-	local V12 = v1 or {}
-	for _, value in List do
-		local Content = p3[value.name]
+	local v2 = v1 or {}
+	
+	for _, Value in List do
+		local Content = p3[Value.name]
 		
 		if Content == SplitPaneSlot.Support then
 			Flag = true
-			t[value.name] = true
+			T[Value.name] = true
 			
-			if not Flag1 and V12[value.name] == nil then
+			if not Flag1 and v2[Value.name] == nil then
 				Flag1 = true
 			end
 		elseif Content == SplitPaneSlot.Content or not Flag then
-			table.insert(List1, value)
+			table.insert(List1, Value)
 		else
-			t[value.name] = true
+			T[Value.name] = true
 			
-			if not Flag1 and V12[value.name] == nil then
+			if not Flag1 and v2[Value.name] == nil then
 				Flag1 = true
 			end
 		end
 	end
 	if not Flag1 then
-		for i in V12 do
-			if t[i] == nil then
+		for i in v2 do
+			if T[i] == nil then
 				Flag1 = true
 				break
 			end
 		end
 	end
 	if Flag1 then
-		v1 = t
+		v1 = T
 	end
 	return List1, v1
 end
 
-local function _(p4): boolean
+local function isAppPageName(p4): boolean
 	-- upvalues: AppPage (copy)
 	return p4 ~= nil and AppPage[p4] ~= nil
 end
 
 local function resolveL3Page(p4, p5)
 	-- upvalues: SplitPaneSlot (copy), AppPage (copy)
-	local v2 = nil
 	local v3 = nil
+	local v4 = nil
 	
 	for i = #p4, 1, -1 do
-		v3 = p4[i]
-		local Content = p5[v3.name]
+		v4 = p4[i]
+		local Content = p5[v4.name]
 		
 		if Content ~= SplitPaneSlot.Content then
 			if Content == SplitPaneSlot.Support then
-				if v2 == nil then
-					return v3, v3
+				if v3 == nil then
+					return v4, v4
 				else
-					return v2, v3
+					return v3, v4
 				end
 			end
-			if v2 == nil then
-				local Name = v3.name
+			if v3 == nil then
+				local Name = v4.name
 				
 				if Name == nil or AppPage[Name] == nil then
-					v2 = v3
+					v3 = v4
 				end
 			end
 		end
@@ -111,53 +116,51 @@ local function resolveL3Page(p4, p5)
 	return nil, nil
 end
 
-local _ = function(p6, p7)
+local function getSplitSubPaneTagFromRoute(p6, p7) --[[ Line: 138 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: resolveL3Page (copy), SessionTypeModule (copy)
 	local ResolveL3PageResult = resolveL3Page(p6, p7)
 	
 	return if ResolveL3PageResult == nil then nil else SessionTypeModule.Tag.SplitSubPane[ResolveL3PageResult.name] or ResolveL3PageResult.name
 end
 
-local _ = function(p6, p7)
+local function getSplitSubPaneDetailFromRoute(p6, p7)
 	-- upvalues: resolveL3Page (copy)
 	local ResolveL3PageResult, ResolveL3PageResult2 = resolveL3Page(p6, p7)
 	
 	return if ResolveL3PageResult == nil then nil elseif ResolveL3PageResult.detail == nil then if ResolveL3PageResult2 == nil then nil else ResolveL3PageResult2.detail else ResolveL3PageResult.detail
 end
 
-local function getIsSplitL3Enabled(p6)
+local function getIsSplitL3Enabled(Enabled)
 	-- upvalues: SplitPaneStoreModule (copy)
-	return SplitPaneStoreModule.getStore().getIsBreakpointEnabled(p6)
+	return SplitPaneStoreModule.getStore().getIsBreakpointEnabled(Enabled)
 end
 
 local function resolveEligibilityMap(p6, Callback)
-	local t = {}
+	local T = {}
 	
 	for i = #p6, 1, -1 do
-		local v4 = p6[i]
-		local NoCallback = Callback == nil
-		local CallbackResult = nil
+		local v5 = p6[i]
 		
-		if not NoCallback then
-			CallbackResult = Callback(v4.name)
-			NoCallback = CallbackResult == nil
-		end
-		if not NoCallback then
-			t[v4.name] = CallbackResult
+		if Callback ~= nil then
+			local CallbackResult = Callback(v5.name)
+			
+			if CallbackResult ~= nil then
+				T[v5.name] = CallbackResult
+			end
 		end
 	end
-	return t
+	return T
 end
 
 return {
 	createGetL2Exclusions = function(p7)
 		-- upvalues: TempRnSwitchNavigatorName (copy), SplitPaneStoreModule (copy), resolveEligibilityMap (copy), getLevel2RouteAndExclusions (copy)
-		local v5 = if p7 == nil then nil else function(RouteName)
+		local v6 = if p7 == nil then nil else function(RouteName)
 			-- upvalues: p7 (copy), TempRnSwitchNavigatorName (upval)
-			local config = { state = { routeName = RouteName } }
+			local Data = { state = { routeName = RouteName } }
 			local Success, Result = pcall(function()
-				-- upvalues: p7 (upval), config (copy)
-				return p7.getScreenOptions(config, {})
+				-- upvalues: p7 (upval), Data (copy)
+				return p7.getScreenOptions(Data, {})
 			end)
 			
 			if Success and Result ~= nil and Result.splitPaneEligibility ~= nil then
@@ -167,8 +170,8 @@ return {
 			
 			if ChildRouter ~= nil then
 				local Success1, Result1 = pcall(function()
-					-- upvalues: ChildRouter (copy), config (copy)
-					return ChildRouter.getScreenOptions(config, {})
+					-- upvalues: ChildRouter (copy), Data (copy)
+					return ChildRouter.getScreenOptions(Data, {})
 				end)
 				
 				if Success1 and Result1 ~= nil and Result1.splitPaneEligibility ~= nil then
@@ -179,9 +182,9 @@ return {
 		end
 		
 		return function(p8, p9)
-			-- upvalues: SplitPaneStoreModule (upval), resolveEligibilityMap (upval), v5 (copy), getLevel2RouteAndExclusions (upval)
+			-- upvalues: SplitPaneStoreModule (upval), resolveEligibilityMap (upval), v6 (copy), getLevel2RouteAndExclusions (upval)
 			if SplitPaneStoreModule.getStore().getIsBreakpointEnabled(p8) and p9 ~= nil then
-				local _, Level2RouteAndExclusions2 = getLevel2RouteAndExclusions(p9, (resolveEligibilityMap(p9, v5)))
+				local _, Level2RouteAndExclusions2 = getLevel2RouteAndExclusions(p9, (resolveEligibilityMap(p9, v6)))
 				
 				return Level2RouteAndExclusions2
 			else
@@ -193,10 +196,10 @@ return {
 		-- upvalues: TempRnSwitchNavigatorName (copy)
 		return if p7 == nil then nil else function(RouteName)
 			-- upvalues: p7 (copy), TempRnSwitchNavigatorName (upval)
-			local config = { state = { routeName = RouteName } }
+			local Data = { state = { routeName = RouteName } }
 			local Success, Result = pcall(function()
-				-- upvalues: p7 (upval), config (copy)
-				return p7.getScreenOptions(config, {})
+				-- upvalues: p7 (upval), Data (copy)
+				return p7.getScreenOptions(Data, {})
 			end)
 			
 			if Success and Result ~= nil and Result.splitPaneEligibility ~= nil then
@@ -206,8 +209,8 @@ return {
 			
 			if ChildRouter ~= nil then
 				local Success1, Result1 = pcall(function()
-					-- upvalues: ChildRouter (copy), config (copy)
-					return ChildRouter.getScreenOptions(config, {})
+					-- upvalues: ChildRouter (copy), Data (copy)
+					return ChildRouter.getScreenOptions(Data, {})
 				end)
 				
 				if Success1 and Result1 ~= nil and Result1.splitPaneEligibility ~= nil then
@@ -218,12 +221,12 @@ return {
 		end
 	end,
 	subscribeToRouteSignal = function(Callback, p7)
-		-- upvalues: SplitL3StoreModule (copy), resolveEligibilityMap (copy), routeHasSupportAboveContent (copy), resolveL3Page (copy), SessionTypeModule (copy), getIsSplitL3Enabled (copy), SignalsModule (copy), SplitPaneStoreModule (copy)
-		local v5 = nil
+		-- upvalues: SplitL3StoreModule (copy), resolveEligibilityMap (copy), routeHasSupportAboveContent (copy), resolveL3Page (copy), SessionTypeModule (copy), getIsSplitL3Enabled (copy), SignalsModule (copy), SplitPaneStoreModule (copy), getSplitSubPaneTagFromRoute (copy)
+		local v6 = nil
 		local Store = SplitL3StoreModule.getStore()
 		
 		local function handleRouteChange(p8, IsBreakpointEnabled)
-			-- upvalues: p7 (copy), Store (copy), resolveEligibilityMap (upval), routeHasSupportAboveContent (upval), resolveL3Page (upval), SessionTypeModule (upval)
+			-- upvalues: p7 (copy), Store (copy), resolveEligibilityMap (upval), routeHasSupportAboveContent (upval), resolveL3Page (upval), SessionTypeModule (upval), getSplitSubPaneTagFromRoute (upval)
 			if not IsBreakpointEnabled or p7 == nil then
 				Store.setPendingSplitSubPaneTag(nil)
 				Store.setPendingSplitSubPaneDetail(nil)
@@ -233,15 +236,14 @@ return {
 			local ResolveEligibilityMapResult = resolveEligibilityMap(p8, p7)
 			local RouteHasSupportAboveContentResult = routeHasSupportAboveContent(p8, ResolveEligibilityMapResult)
 			local SetPendingSplitSubPaneTagFunction: (any) -> () = Store.setPendingSplitSubPaneTag
-			local SplitSubPaneEntry = nil
+			local SplitSubPaneTagFromRoute = nil
 			
 			if RouteHasSupportAboveContentResult then
-				local ResolveL3PageResult = resolveL3Page(p8, ResolveEligibilityMapResult)
-				SplitSubPaneEntry = if ResolveL3PageResult == nil then nil else SessionTypeModule.Tag.SplitSubPane[ResolveL3PageResult.name] or ResolveL3PageResult.name
+				SplitSubPaneTagFromRoute = getSplitSubPaneTagFromRoute(p8, ResolveEligibilityMapResult)
 			else
-				SplitSubPaneEntry = nil
+				SplitSubPaneTagFromRoute = nil
 			end
-			SetPendingSplitSubPaneTagFunction(SplitSubPaneEntry)
+			SetPendingSplitSubPaneTagFunction(SplitSubPaneTagFromRoute)
 			local SetPendingSplitSubPaneDetailFunction: (any) -> () = Store.setPendingSplitSubPaneDetail
 			local Detail = nil
 			
@@ -255,16 +257,16 @@ return {
 		end
 		
 		local CallbackResult = Callback(function(p8)
-			-- upvalues: v5 (ref), handleRouteChange (copy), getIsSplitL3Enabled (upval)
-			v5 = p8
+			-- upvalues: v6 (ref), handleRouteChange (copy), getIsSplitL3Enabled (upval)
+			v6 = p8
 			handleRouteChange(p8, getIsSplitL3Enabled(false))
 		end)
 		local Effect = SignalsModule.createEffect(function(p8)
-			-- upvalues: SplitPaneStoreModule (upval), v5 (ref), handleRouteChange (copy)
+			-- upvalues: SplitPaneStoreModule (upval), v6 (ref), handleRouteChange (copy)
 			local IsBreakpointEnabled = SplitPaneStoreModule.getStore().getIsBreakpointEnabled(p8)
 			
-			if v5 ~= nil then
-				handleRouteChange(v5, IsBreakpointEnabled)
+			if v6 ~= nil then
+				handleRouteChange(v6, IsBreakpointEnabled)
 			end
 		end)
 		
@@ -281,8 +283,6 @@ return {
 		if SplitPaneStoreModule.getStore().getIsBreakpointEnabled(false) then
 			local Store = SplitL3StoreModule.getStore()
 			Store.setSplitL2SessionVersion(Store.getSplitL2SessionVersion(false) + 1)
-			
-			return
 		end
 	end,
 	applySplitSubPaneSession = function(SessionService, SessionTag, ...)
@@ -302,12 +302,10 @@ return {
 		local SessionExistsResult = SessionService:SessionExists(SplitSubPane)
 		local SessionTag1 = if SessionExistsResult then SessionService:GetSessionTag(SplitSubPane) else nil
 		
-		local function _()
+		local function writeAppliedDetail() --[[ Line: 249 | Recovered 2 calls inlined by the compiler ]]
 			-- upvalues: IsSelectedAbove (ref), Store (copy), SplitL3AppliedDetail (ref)
 			if IsSelectedAbove then
 				Store.setSplitL3AppliedDetail(SplitL3AppliedDetail)
-				
-				return
 			else
 				Store.setSplitL3AppliedDetail(nil)
 			end
@@ -320,25 +318,17 @@ return {
 			Store.setSplitL3AppliedDetail(nil)
 			
 			return
-		elseif not SessionService:SessionExists(Level2b) then return end
+		elseif not SessionService:SessionExists(Level2b) then
+			return
+		end
 		local IsNotSplitL3AppliedDetailMatch: boolean = IsSelectedAbove and SplitL3AppliedDetail1 ~= SplitL3AppliedDetail
 		
 		if not SessionService:SessionExists(SplitSubPane) then
 			SessionService:SetSession(Level2b, SplitSubPane, SessionTag)
-			
-			if IsSelectedAbove then
-				Store.setSplitL3AppliedDetail(SplitL3AppliedDetail)
-			else
-				Store.setSplitL3AppliedDetail(nil)
-			end
+			writeAppliedDetail()
 		elseif SessionTag1 ~= SessionTag or IsNotSplitL3AppliedDetailMatch then
 			SessionService:ReplaceSession(SplitSubPane, SessionTag)
-			
-			if IsSelectedAbove then
-				Store.setSplitL3AppliedDetail(SplitL3AppliedDetail)
-			else
-				Store.setSplitL3AppliedDetail(nil)
-			end
+			writeAppliedDetail()
 		end
 	end
 }

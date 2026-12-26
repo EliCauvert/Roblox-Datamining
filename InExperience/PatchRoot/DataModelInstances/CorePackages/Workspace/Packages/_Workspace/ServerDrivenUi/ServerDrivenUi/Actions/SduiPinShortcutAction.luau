@@ -1,4 +1,7 @@
-﻿local IXPService = game:GetService("IXPService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local IXPService = game:GetService("IXPService")
 local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -9,7 +12,7 @@ local FStringEdpPinnedShortcutsIxpLayer = require(Parent.SharedFlags).FStringEdp
 local PinExperienceAndNotifyFunction = require(Parent.PinShortcut).pinExperienceAndNotify
 local PinExperienceShortcut = SduiActionType.PinExperienceShortcut
 
-local function _()
+local function isPinShortcutServiceEnabled()
 	return game:GetEngineFeature("PinShortcutServiceEnabled")
 end
 
@@ -56,8 +59,6 @@ return function(p1, _, p2, _)
 			
 			if not Success then
 				p2.dependencies.logger.reportError(SduiErrorType.FailedToExecuteAction, { name = PinExperienceShortcut, message = tostring(Result) }, p2.appPage)
-				
-				return
 			end
 		else
 			local Success1, Result1 = pcall(game.GetService, game, "PinShortcutService")

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 18.6ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CoreGuiCommonModule = require(Parent.CoreGuiCommon)
 local DisplayModule = require(Parent.Display)
@@ -59,7 +62,7 @@ local function createToolbarButtons(p1, UseResult, p2, p3)
 			})
 		}
 	end
-	local config = {
+	local Data = {
 		Chat = ReactModule.createElement(IconButton, {
 			LayoutOrder = 1,
 			icon = IconName.Nebula,
@@ -102,10 +105,10 @@ local function createToolbarButtons(p1, UseResult, p2, p3)
 	}
 	
 	if p1.isLibraryMode then
-		config.Select = nil
-		config.Capture = nil
+		Data.Select = nil
+		Data.Capture = nil
 	end
-	return config
+	return Data
 end
 
 return function(p1)
@@ -267,29 +270,33 @@ return function(p1)
 		end
 	end, { KeepOutAreasStore })
 	local Progress = UseMotionResult.progress
-	local MapResult = Progress:map(function(p2: number): UDim2
+	local MapResult = Progress:map(function(A: number): UDim2
 		-- upvalues: UseStateResult8 (copy)
-		return UDim2.new(1, UseStateResult8 * (1 - p2), 0, 0)
+		return UDim2.new(1, UseStateResult8 * (1 - A), 0, 0)
 	end)
-	local MapResult1 = Progress:map(function(p2): UDim2
+	local MapResult1 = Progress:map(function(Scale): UDim2
 		-- upvalues: UseStateResult8 (copy)
-		return UDim2.new(1, -UseStateResult8 * p2 + 1, 0, 0)
+		return UDim2.new(1, -UseStateResult8 * Scale + 1, 0, 0)
 	end)
-	local MapResult2 = Progress:map(function(p2: number): UDim2
+	local MapResult2 = Progress:map(function(A: number): UDim2
 		-- upvalues: UseStateResult7 (copy)
-		return UDim2.new(0, 0, 1, UseStateResult7 * (1 - p2))
+		return UDim2.new(0, 0, 1, UseStateResult7 * (1 - A))
 	end)
-	local MapResult3 = Progress:map(function(p2): UDim2
+	local MapResult3 = Progress:map(function(Scale): UDim2
 		-- upvalues: UseStateResult7 (copy)
-		return UDim2.new(0, -1, 1, -UseStateResult7 * p2 + 1)
+		return UDim2.new(0, -1, 1, -UseStateResult7 * Scale + 1)
 	end)
-	local MapResult4 = Progress:map(function(p2): UDim2
+	local MapResult4 = Progress:map(function(Scale): UDim2
 		-- upvalues: IsYBelow (copy), UseStateResult8 (copy), UseStateResult7 (copy)
-		return UDim2.new(1, -(if IsYBelow then UseStateResult8 else 0) * p2 + 1, 1, -(if IsYBelow then 0 else UseStateResult7) * p2 + 1)
+		return UDim2.new(1, -(if IsYBelow then UseStateResult8 else 0) * Scale + 1, 1, -(if IsYBelow then 0 else UseStateResult7) * Scale + 1)
 	end)
-	local MapResult5 = Progress:map(function(p2): UDim2
+	local MapResult5 = Progress:map(function(Scale): UDim2
 		-- upvalues: IsNotUseSignalStateResultMatch (copy), IsYBelow (copy), UseStateResult8 (copy), UseStateResult7 (copy)
-		return if IsNotUseSignalStateResultMatch then UDim2.fromOffset(0, 0) else UDim2.fromOffset((if IsYBelow then UseStateResult8 else 0) * p2, (if IsYBelow then 0 else UseStateResult7) * p2)
+		if IsNotUseSignalStateResultMatch then
+			return UDim2.fromOffset(0, 0)
+		else
+			return UDim2.fromOffset((if IsYBelow then UseStateResult8 else 0) * Scale, (if IsYBelow then 0 else UseStateResult7) * Scale)
+		end
 	end)
 	local IsKeepToolbarDark: boolean = FFlagBuildExperienceLibraryAppTheme and p1.keepToolbarDark == true
 	local UseMemoResult1 = if FFlagBuildExperienceLibraryAppTheme then ReactModule.useMemo(function()
@@ -297,11 +304,11 @@ return function(p1)
 		return if IsKeepToolbarDark then FoundationModule.Utility.getTokens(FoundationModule.Enums.ColorMode.Dark) else nil
 	end, { IsKeepToolbarDark }) else nil
 	local Surface100 = if UseMemoResult1 == nil then UseTokensResult.Color.Surface.Surface_100 else UseMemoResult1.Color.Surface.Surface_100
-	local MapResult6 = Progress:map(function(p2)
+	local MapResult6 = Progress:map(function(Scale)
 		-- upvalues: Surface100 (copy)
 		return {
 			Color3 = Surface100.Color3,
-			Transparency = 1 - (1 - Surface100.Transparency) * p2
+			Transparency = 1 - (1 - Surface100.Transparency) * Scale
 		}
 	end)
 	local Composer = if FFlagBuildExperienceInGameShellComposer and not p1.isSelecting then p1.composer else nil
@@ -448,19 +455,19 @@ return function(p1)
 	if IsKeepToolbarDark then
 		local ScreenGui = if UseOverlayResult == nil then nil else UseOverlayResult:FindFirstAncestorWhichIsA("ScreenGui")
 		local CreateElementFunction = ReactModule.createElement
-		local config = {
+		local Config = {
 			testId = "in-game-build-shell-dark-toolbar-scope",
 			Size = UDim2.fromScale(1, 1)
 		}
-		local t = {}
-		t.DarkToolbar = ReactModule.createElement(FoundationModule.FoundationProvider, {
+		local T = {}
+		T.DarkToolbar = ReactModule.createElement(FoundationModule.FoundationProvider, {
 			colorMode = FoundationModule.Enums.ColorMode.Dark,
 			overlayGui = {
 				DisplayOrder = if ScreenGui == nil then nil else ScreenGui.DisplayOrder
 			},
 			preferences = { reducedMotion = ReducedMotion }
 		}, Element)
-		Element = CreateElementFunction(View, config, t)
+		Element = CreateElementFunction(View, Config, T)
 	end
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Shell = Element,

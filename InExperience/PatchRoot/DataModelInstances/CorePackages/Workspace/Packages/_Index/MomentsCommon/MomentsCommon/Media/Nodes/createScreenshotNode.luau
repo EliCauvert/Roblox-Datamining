@@ -1,14 +1,18 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
-local View = require(Parent.Foundation).View
+local View = FoundationModule.View
 local _ = require(MomentsCommon.Media.MediaTypes)
 local _ = require(MomentsCommon.Media.mediaNodeRegistry)
 local PreloadFastIntsModule = require(MomentsCommon.Media.Preload.preloadFastInts)
 local FFlagMomentsPreloadScreenshotImageLabelModule = require(MomentsCommon.Flags.FFlagMomentsPreloadScreenshotImageLabel)
 
-local function _(CornerRadius)
+local function renderCorner(CornerRadius) --[[ Line: 73 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: ReactModule (copy)
 	return if CornerRadius == nil then nil else ReactModule.createElement("UICorner", { CornerRadius = CornerRadius })
 end
@@ -16,7 +20,7 @@ end
 return {
 	kind = "screenshot",
 	create = function(p1, p2)
-		-- upvalues: PreloadFastIntsModule (copy), SignalsModule (copy), FFlagMomentsPreloadScreenshotImageLabelModule (copy), ReactModule (copy), View (copy)
+		-- upvalues: PreloadFastIntsModule (copy), SignalsModule (copy), FFlagMomentsPreloadScreenshotImageLabelModule (copy), ReactModule (copy), View (copy), renderCorner (copy)
 		local Image = p1.image
 		assert(Image ~= nil or p1.imageContent ~= nil, "createScreenshotNode: screenshot content is required")
 		local Poster = p1.poster
@@ -39,7 +43,7 @@ return {
 			Signal2(NewSignalResult)
 		end)
 		
-		local function refreshLoaded()
+		local function refreshLoaded() --[[ Line: 113 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: p2 (copy), Image (copy), Signal2_1 (copy), Signal2_2 (copy)
 			local AssetFetchStatus = p2.contentProvider:GetAssetFetchStatus(Image)
 			Signal2_1(AssetFetchStatus == Enum.AssetFetchStatus.Success)
@@ -52,9 +56,7 @@ return {
 			Signal2_1(true)
 		else
 			Connection = p2.contentProvider:GetAssetFetchStatusChangedSignal(Image):Connect(refreshLoaded)
-			local AssetFetchStatus = p2.contentProvider:GetAssetFetchStatus(Image)
-			Signal2_1(AssetFetchStatus == Enum.AssetFetchStatus.Success)
-			Signal2_2(if AssetFetchStatus == Enum.AssetFetchStatus.Failure then `screenshot load failed: {AssetFetchStatus.Name}` else nil)
+			refreshLoaded()
 		end
 		return {
 			kind = "screenshot",
@@ -87,37 +89,36 @@ return {
 					if ImageLabel ~= nil then
 						ImageLabel:Destroy()
 					end
-					return
 				else
-					local List1 = {}
+					local Uris = {}
 					local v1 = nil
-					local list = nil
+					local List = nil
 					local v2 = nil
 					
 					if PosterContent == nil then
-						list = { ImageContent }
+						List = { ImageContent }
 						v1 = nil
 						v2 = nil
 					else
-						list = { ImageContent, PosterContent }
+						List = { ImageContent, PosterContent }
 						v1 = nil
 						v2 = nil
 					end
-					for _, value in list, v1, v2 do
-						if value.Uri ~= nil then
-							table.insert(List1, value.Uri)
+					for _, Value in List, v1, v2 do
+						if Value.Uri ~= nil then
+							table.insert(Uris, Value.Uri)
 						end
 					end
-					if #List1 > 0 then
-						p2.contentProvider:PreloadAsync(List1)
+					if #Uris > 0 then
+						p2.contentProvider:PreloadAsync(Uris)
 					end
 				end
 			end,
 			render = function(p3)
-				-- upvalues: ReactModule (upval), View (upval), PosterContent (copy), ImageContent (copy)
+				-- upvalues: ReactModule (upval), View (upval), PosterContent (copy), ImageContent (copy), renderCorner (upval)
 				local CreateElementFunction = ReactModule.createElement
-				local config = { tag = "size-full", ZIndex = 0 }
-				local t = {}
+				local Config = { tag = "size-full", ZIndex = 0 }
+				local T = {}
 				local ImageLabel = nil
 				
 				if PosterContent == nil then
@@ -130,24 +131,20 @@ return {
 						Size = UDim2.fromScale(1, 1),
 						ScaleType = p3.scaleType or Enum.ScaleType.Crop,
 						ImageContent = PosterContent
-					}, {
-						Corner = if CornerRadius == nil then nil else ReactModule.createElement("UICorner", { CornerRadius = CornerRadius })
-					})
+					}, { Corner = renderCorner(CornerRadius) })
 				end
-				t.Poster = ImageLabel
+				T.Poster = ImageLabel
 				local CornerRadius = p3.cornerRadius
-				t.Base = ReactModule.createElement("ImageLabel", {
+				T.Base = ReactModule.createElement("ImageLabel", {
 					BackgroundTransparency = 1,
 					ZIndex = 2,
 					Size = UDim2.fromScale(1, 1),
 					ScaleType = p3.scaleType or Enum.ScaleType.Crop,
 					ImageContent = ImageContent,
 					ref = p3.setSurface
-				}, {
-					Corner = if CornerRadius == nil then nil else ReactModule.createElement("UICorner", { CornerRadius = CornerRadius })
-				})
+				}, { Corner = renderCorner(CornerRadius) })
 				
-				return CreateElementFunction(View, config, t)
+				return CreateElementFunction(View, Config, T)
 			end,
 			play = function()
 				-- upvalues: Flag (ref)

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local TextService = game:GetService("TextService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -18,8 +21,6 @@ function DetailsDescription.setText(p1)
 		
 		if BundleInfo[BundleId] then
 			p1.description = BundleInfo[BundleId].description or ""
-			
-			return
 		end
 	elseif AssetInfo then
 		p1.description = AssetInfo.description or ""

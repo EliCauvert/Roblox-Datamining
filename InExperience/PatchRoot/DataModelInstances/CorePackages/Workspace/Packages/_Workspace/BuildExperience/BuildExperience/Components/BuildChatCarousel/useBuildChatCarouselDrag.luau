@@ -1,7 +1,11 @@
-﻿local UserInputService = game:GetService("UserInputService")
-local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
 
-local function _(Input): boolean
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
+local UserInputService = game:GetService("UserInputService")
+local ReactModule = require(Parent.React)
+
+local function isPointerPress(Input): boolean
 	return Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch
 end
 
@@ -30,10 +34,10 @@ local function createDragTracker()
 			if v7 == nil then
 				return 0
 			end
-			local v8 = p1 - v5
+			local A = p1 - v5
 			
-			if v8 >= 0.004166666666666667 then
-				v6 = (X - v4) / v8
+			if A >= 0.004166666666666667 then
+				v6 = (X - v4) / A
 				v4 = X
 				v5 = p1
 			end
@@ -62,7 +66,7 @@ end
 
 return function(Current, p1, p2)
 	-- upvalues: UserInputService (copy), ReactModule (copy), createDragTracker (copy)
-	local P7 = p1 or UserInputService
+	local p3 = p1 or UserInputService
 	local Callback = p2 or os.clock
 	local UseMemoResult = ReactModule.useMemo(createDragTracker, {})
 	local UseRefResult = ReactModule.useRef(nil)
@@ -72,39 +76,34 @@ return function(Current, p1, p2)
 	local UseRefResult4 = ReactModule.useRef(Current)
 	UseRefResult4.current = Current
 	ReactModule.useEffect(function()
-		-- upvalues: UseMemoResult (copy), UseRefResult (copy), Callback (copy), UseRefResult4 (copy), P7 (copy), UseRefResult3 (copy), UseRefResult1 (copy), UseRefResult2 (copy)
-		local InputChangedConnection = P7.InputChanged:Connect(function(Input)
-			-- upvalues: UseRefResult (upval), P7 (upval), UseMemoResult (upval), Callback (upval), UseRefResult4 (upval), UseRefResult3 (upval), UseRefResult1 (upval), UseRefResult2 (upval)
+		-- upvalues: UseMemoResult (copy), UseRefResult (copy), Callback (copy), UseRefResult4 (copy), p3 (copy), UseRefResult3 (copy), UseRefResult1 (copy), UseRefResult2 (copy)
+		local InputChangedConnection = p3.InputChanged:Connect(function(Input)
+			-- upvalues: UseRefResult (upval), p3 (upval), UseMemoResult (upval), Callback (upval), UseRefResult4 (upval), UseRefResult3 (upval), UseRefResult1 (upval), UseRefResult2 (upval)
 			local Current = UseRefResult.current
 			
 			if Current == nil then return end
 			local IsUserInputTypeMatch: boolean = Current.UserInputType == Enum.UserInputType.MouseButton1 and Input.UserInputType == Enum.UserInputType.MouseMovement
 			
 			if not IsUserInputTypeMatch and Input ~= Current then return end
-			if not IsUserInputTypeMatch or P7:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then
+			if not IsUserInputTypeMatch or p3:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then
 				if UseRefResult3.current == false then return end
 				if UseRefResult3.current == nil then
-					local Magnitude = math.abs(Input.Position.X - UseRefResult1.current)
-					local Magnitude1 = math.abs(Input.Position.Y - UseRefResult2.current)
+					local AbsoluteX = math.abs(Input.Position.X - UseRefResult1.current)
+					local AbsoluteY = math.abs(Input.Position.Y - UseRefResult2.current)
 					
-					if math.max(Magnitude, Magnitude1) < 8 or Magnitude == Magnitude1 then return end
-					UseRefResult3.current = Magnitude1 < Magnitude
+					if math.max(AbsoluteX, AbsoluteY) < 8 or AbsoluteX == AbsoluteY then return end
+					UseRefResult3.current = AbsoluteY < AbsoluteX
 					
 					if not UseRefResult3.current then return end
 				end
 				UseRefResult4.current.onDragChanged(UseMemoResult.move(Input.Position.X, Callback()))
-				
-				return
 			elseif UseMemoResult.isActive() then
 				UseRefResult.current = nil
 				local FinishResult, FinishResult2 = UseMemoResult.finish(Callback())
 				UseRefResult4.current.onDragEnded(FinishResult, FinishResult2)
-				
-				return
-			else
 			end
 		end)
-		local InputEndedConnection = P7.InputEnded:Connect(function(Input)
+		local InputEndedConnection = p3.InputEnded:Connect(function(Input)
 			-- upvalues: UseRefResult (upval), UseMemoResult (upval), Callback (upval), UseRefResult4 (upval)
 			local Current = UseRefResult.current
 			
@@ -118,14 +117,12 @@ return function(Current, p1, p2)
 				UseRefResult4.current.onDragEnded(FinishResult, FinishResult2)
 			end
 		end)
-		local WindowFocusReleasedConnection = P7.WindowFocusReleased:Connect(function()
+		local WindowFocusReleasedConnection = p3.WindowFocusReleased:Connect(function()
 			-- upvalues: UseMemoResult (upval), UseRefResult (upval), Callback (upval), UseRefResult4 (upval)
 			if UseMemoResult.isActive() then
 				UseRefResult.current = nil
 				local FinishResult, FinishResult2 = UseMemoResult.finish(Callback())
 				UseRefResult4.current.onDragEnded(FinishResult, FinishResult2)
-				
-				return
 			end
 		end)
 		
@@ -137,7 +134,7 @@ return function(Current, p1, p2)
 			UseRefResult.current = nil
 			UseMemoResult.finish(Callback())
 		end
-	end, { UseMemoResult, P7, Callback })
+	end, { UseMemoResult, p3, Callback })
 	
 	return ReactModule.useCallback(function(_, Input)
 		-- upvalues: UseRefResult (copy), UseMemoResult (copy), Callback (copy), UseRefResult4 (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult3 (copy)

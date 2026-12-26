@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local Object = LuauPolyfillModule.Object
@@ -17,7 +20,7 @@ local String1 = LuauPolyfillModule.String
 local Callback = nil
 local Callback1 = nil
 
-local function _(Text: string)
+local function removeCommentsAndTrim(Text: string)
 	-- upvalues: String1 (copy)
 	return String1.trim((string.gsub(Text, "(#[^*]*)", "")))
 end
@@ -33,8 +36,6 @@ local function parseGraphQLSDL(Location, Text: string, p1)
 			
 			if Boolean.toJSBoolean(T.noLocation) then
 				Document = ParseFunction(PrintFunction(Document), T)
-				
-				return
 			end
 		else
 			Document = ParseFunction(Source.new(Text, Location), T)
@@ -63,18 +64,22 @@ Callback = function(p1, p2)
 					local DedentBlockStringValueResult = DedentBlockStringValueFunction("\n" .. tostring(LeadingCommentBlock))
 					local Block = String1.includes(DedentBlockStringValueResult, "\n")
 					
-					return if Boolean.toJSBoolean(p3.description) then Object.assign({}, p3, {
-						description = Object.assign({}, p3.description, {
-							block = true,
-							value = p3.description.value .. "\n" .. DedentBlockStringValueResult
+					if Boolean.toJSBoolean(p3.description) then
+						return Object.assign({}, p3, {
+							description = Object.assign({}, p3.description, {
+								block = true,
+								value = p3.description.value .. "\n" .. DedentBlockStringValueResult
+							})
 						})
-					}) else Object.assign({}, p3, {
-						description = {
-							kind = Kind.STRING,
-							value = DedentBlockStringValueResult,
-							block = Block
-						}
-					})
+					else
+						return Object.assign({}, p3, {
+							description = {
+								kind = Kind.STRING,
+								value = DedentBlockStringValueResult,
+								block = Block
+							}
+						})
+					end
 				end
 			end
 		end

@@ -1,9 +1,12 @@
-﻿local Parent = script:FindFirstAncestor("Reactions").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local Parent = script:FindFirstAncestor("Reactions").Parent
 local UserInputService = game:GetService("UserInputService")
 local _ = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 
-local function _(Input): boolean
+local function isPressInput(Input): boolean
 	return Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.MouseButton1
 end
 
@@ -47,8 +50,6 @@ return function(p1, Current)
 			
 			if OnHoldMovedFunction then
 				OnHoldMovedFunction(p2)
-				
-				return
 			end
 		elseif (p2 - UseRefResult3.current).Magnitude > 10 then
 			UseResult()
@@ -76,20 +77,18 @@ return function(p1, Current)
 				OnHoldEndedFunction(v1)
 			end
 			return
-		elseif IsUserInputStateMatch then return end
+		elseif IsUserInputStateMatch then
+			return
+		end
 		local Position = Input.Position
 		local _Vector2 = Vector2.new(Position.X, Position.Y)
 		
 		if Current2.onDoubleTap == nil then
 			if Current2.onTap then
 				Current2.onTap()
-				
-				return
 			end
 		elseif Current1 then
 			Current2.onDoubleTap(_Vector2)
-			
-			return
 		else
 			UseRefResult8.current = _Vector2
 			UseRefResult7.current = task.delay(0.25, function()
@@ -155,8 +154,6 @@ return function(p1, Current)
 					OnHoldFunction()
 				end
 			end)
-			
-			return
 		end
 	end, { UseResult1, UseResult2 })
 	local UseResult4 = ReactModule.useCallback(function(Input)
@@ -165,8 +162,6 @@ return function(p1, Current)
 		
 		if Current ~= nil and Current.UserInputType == Enum.UserInputType.MouseButton1 and Input.UserInputType == Enum.UserInputType.MouseMovement then
 			UseResult1(toVector2(Input.Position))
-			
-			return
 		end
 	end, { UseResult1 })
 	ReactModule.useEffect(function()

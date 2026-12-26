@@ -1,29 +1,34 @@
-﻿local Chrome = script:FindFirstAncestor("Chrome")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local ReactModule = require(CorePackages.Packages.React)
 local ConstantsModule = require(Chrome.ChromeShared.Unibar.Constants)
+local ChromeUtilsModule = require(Chrome.ChromeShared.Service.ChromeUtils)
 local UseMappedSignalFunction = require(CorePackages.Workspace.Packages.Chrome).Hooks.useMappedSignal
-local MappedSignal = require(Chrome.ChromeShared.Service.ChromeUtils).MappedSignal
+local MappedSignal = ChromeUtilsModule.MappedSignal
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UnibarStyle = require(CorePackages.Workspace.Packages.Chrome).UnibarStyle
 local SubMenuContextModule = require(Chrome.ChromeShared.Unibar.SubMenuContext)
 local InExperienceAppChatModalModule = require(CorePackages.Workspace.Packages.AppChat.InExperienceAppChatModal)
+local GetAppChatNavbarItemConfigModule = require(CorePackages.Workspace.Packages.AppChat.getAppChatNavbarItemConfig)
 local FFlagTokenizeUnibarConstantsWithStyleProvider = require(Chrome.ChromeShared.Flags).FFlagTokenizeUnibarConstantsWithStyleProvider
 local FFlagEnableChatIconUnibarDropdownFixEnabled = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableChatIconUnibarDropdownFixEnabled
-local v1 = require(CorePackages.Workspace.Packages.AppChat.getAppChatNavbarItemConfig)()
-local config = {
+local AppChatNavbarItemConfigModule = GetAppChatNavbarItemConfigModule()
+local Config = {
 	integrationId = "",
 	shouldShowCustomBadge = true,
 	isSquadIndicatorEnabled = false
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), ReactModule (copy), InExperienceAppChatModalModule (copy), MappedSignal (copy), UseMappedSignalFunction (copy), SubMenuContextModule (copy), FFlagEnableChatIconUnibarDropdownFixEnabled (copy), FoundationModule (copy), v1 (copy)
-	local UnionResult = CryoModule.Dictionary.union(config, p1)
+	-- upvalues: CryoModule (copy), Config (copy), UseTokensFunction (copy), FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), ReactModule (copy), InExperienceAppChatModalModule (copy), MappedSignal (copy), UseMappedSignalFunction (copy), SubMenuContextModule (copy), FFlagEnableChatIconUnibarDropdownFixEnabled (copy), FoundationModule (copy), AppChatNavbarItemConfigModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(Config, p1)
 	local UseTokensResult = UseTokensFunction()
-	local ICONSIZE = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_SIZE else ConstantsModule.ICON_SIZE
+	local IconSize = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_SIZE else ConstantsModule.ICON_SIZE
 	local UseStateResult, UseStateResult2 = ReactModule.useState(InExperienceAppChatModalModule.default.unreadCount)
 	
 	if UnionResult.shouldShowCustomBadge then
@@ -42,12 +47,12 @@ return function(p1)
 	else
 		UseStateResult = 0
 	end
-	local v2 = nil
+	local v1 = nil
 	local Callback = nil
 	local Contrast = nil
 	
 	if UnionResult.isSquadIndicatorEnabled then
-		v2, Callback = ReactModule.useState(InExperienceAppChatModalModule.default.currentSquadId)
+		v1, Callback = ReactModule.useState(InExperienceAppChatModalModule.default.currentSquadId)
 	end
 	ReactModule.useEffect(function()
 		-- upvalues: UnionResult (copy), InExperienceAppChatModalModule (upval), Callback (ref)
@@ -67,7 +72,7 @@ return function(p1)
 	end, { UnionResult.isSquadIndicatorEnabled, Callback })
 	
 	if UnionResult.isSquadIndicatorEnabled then
-		if v2 == "" then
+		if v1 == "" then
 			if UseStateResult > 0 then
 				Contrast = UseTokensResult.Color.System.Contrast
 			end
@@ -82,11 +87,11 @@ return function(p1)
 	end)))
 	local UseContextResult = ReactModule.useContext(SubMenuContextModule)
 	
-	local function _(p2)
+	local function getTransparency(p2)
 		-- upvalues: UseContextResult (copy)
-		return if UseContextResult then UseContextResult:map(function(p3: number): number
+		return if UseContextResult then UseContextResult:map(function(A: number): number
 			-- upvalues: p2 (copy)
-			return p2 + (1 - p2) * (1 - p3)
+			return p2 + (1 - p2) * (1 - A)
 		end) else p2
 	end
 	
@@ -94,22 +99,22 @@ return function(p1)
 	
 	if FFlagEnableChatIconUnibarDropdownFixEnabled then
 		local Transparency = UseTokensResult.Color.Content.Default.Transparency
-		MapResult = if UseContextResult then UseContextResult:map(function(p2: number)
+		MapResult = if UseContextResult then UseContextResult:map(function(A: number)
 			-- upvalues: UseTokensResult (copy), Transparency (copy)
 			return {
 				Color3 = UseTokensResult.Color.Content.Default.Color3,
-				Transparency = Transparency + (1 - Transparency) * (1 - p2)
+				Transparency = Transparency + (1 - Transparency) * (1 - A)
 			}
 		end) else UseTokensResult.Color.Content.Default
 	end
 	local CreateElementFunction = ReactModule.createElement
 	local View = FoundationModule.View
-	local config1 = { Size = UDim2.new(0, ICONSIZE, 0, ICONSIZE) }
-	local config2 = {
+	local Properties = { Size = UDim2.new(0, IconSize, 0, IconSize) }
+	local Data = {
 		Icon = ReactModule.createElement(FoundationModule.Icon, {
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromScale(0.5, 0.5),
-			name = v1.icon,
+			name = AppChatNavbarItemConfigModule.icon,
 			variant = if UseMappedSignalResult then FoundationModule.Enums.IconVariant.Filled else FoundationModule.Enums.IconVariant.Regular,
 			style = if FFlagEnableChatIconUnibarDropdownFixEnabled then MapResult else nil
 		})
@@ -119,50 +124,50 @@ return function(p1)
 	if Contrast1 then
 		local CreateElementFunction1 = ReactModule.createElement
 		local View1 = FoundationModule.View
-		local config3 = {
+		local Properties1 = {
 			ZIndex = 2,
 			Position = UDim2.new(1, -UseTokensResult.Stroke.Thicker, 0, UseTokensResult.Stroke.Thicker)
 		}
-		local BackgroundStyle = nil
+		local Properties2 = nil
 		
 		if UnionResult.isSquadIndicatorEnabled then
 			local Transparency1 = Contrast.Transparency
-			BackgroundStyle = {
+			Properties2 = {
 				Color3 = Contrast.Color3,
-				Transparency = if UseContextResult then UseContextResult:map(function(p2: number): number
+				Transparency = if UseContextResult then UseContextResult:map(function(A: number): number
 					-- upvalues: Transparency1 (copy)
-					return Transparency1 + (1 - Transparency1) * (1 - p2)
+					return Transparency1 + (1 - Transparency1) * (1 - A)
 				end) else Transparency1
 			}
 		else
 			local Transparency2 = UseTokensResult.Color.System.Contrast.Transparency
-			BackgroundStyle = {
+			Properties2 = {
 				Color3 = UseTokensResult.Color.System.Contrast.Color3,
-				Transparency = if UseContextResult then UseContextResult:map(function(p2: number): number
+				Transparency = if UseContextResult then UseContextResult:map(function(A: number): number
 					-- upvalues: Transparency2 (copy)
-					return Transparency2 + (1 - Transparency2) * (1 - p2)
+					return Transparency2 + (1 - Transparency2) * (1 - A)
 				end) else Transparency2
 			}
 		end
-		config3.backgroundStyle = BackgroundStyle
+		Properties1.backgroundStyle = Properties2
 		local Transparency3 = UseTokensResult.Color.Surface.Surface_0.Transparency
-		config3.stroke = {
+		Properties1.stroke = {
 			Color = UseTokensResult.Color.Surface.Surface_0.Color3,
-			Transparency = if UseContextResult then UseContextResult:map(function(p2: number): number
+			Transparency = if UseContextResult then UseContextResult:map(function(A: number): number
 				-- upvalues: Transparency3 (copy)
-				return Transparency3 + (1 - Transparency3) * (1 - p2)
+				return Transparency3 + (1 - Transparency3) * (1 - A)
 			end) else Transparency3,
 			Thickness = UseTokensResult.Stroke.Thicker
 		}
-		config3.tag = {
+		Properties1.tag = {
 			["anchor-top-right radius-circle size-200"] = true,
 			["stroke-thicker"] = not FFlagEnableChatIconUnibarDropdownFixEnabled
 		}
-		Badge = CreateElementFunction1(View1, config3)
+		Badge = CreateElementFunction1(View1, Properties1)
 	else
 		Badge = nil
 	end
-	config2.Badge = Badge
+	Data.Badge = Badge
 	
-	return CreateElementFunction(View, config1, config2)
+	return CreateElementFunction(View, Properties, Data)
 end

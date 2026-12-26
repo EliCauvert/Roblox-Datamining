@@ -1,6 +1,10 @@
-﻿local RoactUtils = script:FindFirstAncestor("RoactUtils")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local RoactUtils = script:FindFirstAncestor("RoactUtils")
+local Parent = RoactUtils.Parent
 local UserInputService = game:GetService("UserInputService")
-local ReactModule = require(RoactUtils.Parent.React)
+local ReactModule = require(Parent.React)
 local UseExternalEventModule = require(script.Parent.useExternalEvent)
 local TvRemoteUtilsModule = require(RoactUtils.TvRemoteUtils)
 

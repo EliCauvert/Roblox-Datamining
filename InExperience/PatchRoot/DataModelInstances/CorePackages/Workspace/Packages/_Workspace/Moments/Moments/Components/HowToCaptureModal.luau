@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -18,7 +21,7 @@ local ConstantsModule = require(Moments.Constants)
 local Analytics = MomentsCommonModule.Analytics
 local EventNames = Analytics.EventNames
 local FireAnalyticsEventFunction = Analytics.fireAnalyticsEvent
-local config = {
+local Config = {
 	title = "Feature.Moments.Label.HowToUseCaptureTitle",
 	step1 = "Feature.Moments.Description.HowToCaptureStep1",
 	step2 = "Feature.Moments.Description.HowToCaptureStep2",
@@ -27,7 +30,7 @@ local config = {
 	done = "Feature.Moments.Action.Done",
 	next = "Feature.Moments.Action.Continue"
 }
-local list = {
+local List = {
 	{
 		descriptionKey = "step1",
 		image = ConstantsModule.HowToCaptureModalSteps.image1
@@ -43,8 +46,8 @@ local list = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseFormFactorFunction (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), list (copy), View (copy), FormFactor (copy), Icon (copy), FoundationModule (copy), Text (copy), Image (copy), Button (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseFormFactorFunction (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), List (copy), View (copy), FormFactor (copy), Icon (copy), FoundationModule (copy), Text (copy), Image (copy), Button (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
 	local UseFormFactorResult = UseFormFactorFunction()
@@ -59,21 +62,21 @@ return function(p1)
 	end, { UseStateResult })
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(function(p2: number): number
-			return (math.max(1, p2 - 1))
+		UseStateResult2(function(A: number): number
+			return (math.max(1, A - 1))
 		end)
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy), list (upval)
-		UseStateResult2(function(p2: number): number
-			-- upvalues: list (upval)
-			return (math.min(#list, p2 + 1))
+		-- upvalues: UseStateResult2 (copy), List (upval)
+		UseStateResult2(function(A: number): number
+			-- upvalues: List (upval)
+			return (math.min(#List, A + 1))
 		end)
 	end, {})
-	local Entry = list[UseStateResult]
+	local Item = List[UseStateResult]
 	local Elements = {}
 	
-	for i = 1, #list do
+	for i = 1, #List do
 		Elements["dot_" .. i] = ReactModule.createElement(View, {
 			LayoutOrder = i,
 			Size = UDim2.fromOffset(8, 8),
@@ -126,7 +129,7 @@ return function(p1)
 			}),
 			StepImage = ReactModule.createElement(Image, {
 				LayoutOrder = 2,
-				Image = Entry.image,
+				Image = Item.image,
 				ScaleType = Enum.ScaleType.Fit,
 				Size = UDim2.fromScale(0.8, 0.45),
 				SizeConstraint = Enum.SizeConstraint.RelativeXX
@@ -138,7 +141,7 @@ return function(p1)
 			Description = ReactModule.createElement(Text, {
 				LayoutOrder = 4,
 				tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-center content-muted",
-				Text = UseLocalizationResult[Entry.descriptionKey]
+				Text = UseLocalizationResult[Item.descriptionKey]
 			}),
 			Nav = ReactModule.createElement(View, {
 				LayoutOrder = 5,
@@ -156,9 +159,9 @@ return function(p1)
 				NextButton = ReactModule.createElement(Button, {
 					LayoutOrder = 2,
 					fillBehavior = FoundationModule.Enums.FillBehavior.Fill,
-					onActivated = if UseStateResult < #list then UseResult1 else p1.onClose,
+					onActivated = if UseStateResult < #List then UseResult1 else p1.onClose,
 					size = FoundationModule.Enums.InputSize.Large,
-					text = if UseStateResult < #list then UseLocalizationResult.next else UseLocalizationResult.done,
+					text = if UseStateResult < #List then UseLocalizationResult.next else UseLocalizationResult.done,
 					variant = FoundationModule.Enums.ButtonVariant.Emphasis,
 					width = UDim.new(1, 0)
 				})

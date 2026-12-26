@@ -1,6 +1,9 @@
-﻿local ReactModule = require(script:FindFirstAncestor("Moments").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
 
-return function(p1, Frame: Frame)
+local ReactModule = require(script:FindFirstAncestor("Moments").Parent.React)
+
+return function(p1, Frame)
 	-- upvalues: ReactModule (copy)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	ReactModule.useEffect(function()
@@ -8,7 +11,7 @@ return function(p1, Frame: Frame)
 		local Current = p1.current
 		
 		if Current == nil then return end
-		local function update()
+		local function update() --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Current (copy), Frame (upval), UseBindingResult2 (upval)
 			local Y: number = Current.AbsolutePosition.Y
 			local NewY = Y + Current.AbsoluteWindowSize.Y
@@ -19,24 +22,21 @@ return function(p1, Frame: Frame)
 			UseBindingResult2((math.max(0, NewY - Y)))
 		end
 		
-		local Y: number = Current.AbsolutePosition.Y
-		local NewY = Y + Current.AbsoluteWindowSize.Y
 		
-		if Frame ~= nil then
-			NewY = math.min(NewY, Frame.AbsolutePosition.Y)
-		end
-		UseBindingResult2((math.max(0, NewY - Y)))
-		local List = {
+		
+		
+		update()
+		local Connections = {
 			Current:GetPropertyChangedSignal("AbsolutePosition"):Connect(update),
 			Current:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(update)
 		}
 		
 		if Frame ~= nil then
-			table.insert(List, Frame:GetPropertyChangedSignal("AbsolutePosition"):Connect(update))
+			table.insert(Connections, Frame:GetPropertyChangedSignal("AbsolutePosition"):Connect(update))
 		end
 		return function()
-			-- upvalues: List (copy)
-			for _, Connection in List do
+			-- upvalues: Connections (copy)
+			for _, Connection in Connections do
 				Connection:Disconnect()
 			end
 		end

@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local Players = game:GetService("Players")
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -18,10 +21,10 @@ local ShouldShowMomentInFeedModule = require(Moments.Stores.GetMomentsStore.shou
 
 return function(Store)
 	-- upvalues: MomentsCreateSearchStoreModule (copy), MomentsGetMomentsTrendingStoreModule (copy), GetMomentsStoreModule (copy), MomentsGetMomentsCommentsStoreModule (copy), DataHydrationUtilsModule (copy), ShouldShowMomentInFeedModule (copy), GetModeratedItemsStoreModule (copy), GetDeletedMomentsStoreModule (copy), GetReactionsStoreModule (copy), GetShareCountsStoreModule (copy), Players (copy), SharedFlagsModule (copy)
-	local Config = if typeof(Store) == "table" then if typeof(Store.searchAsync) == "function" then { store = Store } else Store else {}
-	local Store1 = Config.store or MomentsCreateSearchStoreModule()
-	local TrendingStore = Config.trendingStore or MomentsGetMomentsTrendingStoreModule(false)
-	local GetSessionId = Config.getSessionId or function()
+	local Data = if typeof(Store) == "table" then if typeof(Store.searchAsync) == "function" then { store = Store } else Store else {}
+	local Store1 = Data.store or MomentsCreateSearchStoreModule()
+	local TrendingStore = Data.trendingStore or MomentsGetMomentsTrendingStoreModule(false)
+	local GetSessionId = Data.getSessionId or function()
 		-- upvalues: GetMomentsStoreModule (upval)
 		return GetMomentsStoreModule().getMomentsSessionId(false)
 	end
@@ -30,7 +33,7 @@ return function(Store)
 	local Count = 0
 	local Flag = false
 	
-	local function _()
+	local function clearRecommendations()
 		-- upvalues: T (ref), Count (ref)
 		T = {}
 		Count += 1
@@ -60,9 +63,9 @@ return function(Store)
 			GetShareCountsStoreModule(false).setBatchShareCounts(SearchAsyncResult.shareInfoByMomentId or {})
 			local MomentIds = {}
 			
-			for _, moment in SearchAsyncResult.moments do
-				if isEligible(moment) then
-					table.insert(MomentIds, moment.momentId)
+			for _, Moment in SearchAsyncResult.moments do
+				if isEligible(Moment) then
+					table.insert(MomentIds, Moment.momentId)
 				end
 			end
 			return {
@@ -95,15 +98,15 @@ return function(Store)
 				MomentsGetMomentsCommentsStoreModuleResult.upsertMomentComments(v2.commentsByFeedItemId, OwnerGeneration)
 			end
 			local MomentIds = {}
-			local t = {}
+			local T1 = {}
 			
-			for _, moment in v2.moments do
-				if isEligible(moment) then
-					t[moment.momentId] = moment
-					table.insert(MomentIds, moment.momentId)
+			for _, Moment in v2.moments do
+				if isEligible(Moment) then
+					T1[Moment.momentId] = Moment
+					table.insert(MomentIds, Moment.momentId)
 				end
 			end
-			T = t
+			T = T1
 			
 			return { momentIds = MomentIds }
 		end,
@@ -125,8 +128,6 @@ return function(Store)
 				Count += 1
 				ObserveLocalPlayerUserIdResult()
 				Store1.dispose()
-				
-				return
 			end
 		end
 	}

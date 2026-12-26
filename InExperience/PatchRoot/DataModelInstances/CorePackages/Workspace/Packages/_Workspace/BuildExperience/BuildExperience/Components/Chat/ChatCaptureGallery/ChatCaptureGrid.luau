@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -25,7 +28,7 @@ local function renderTile(LayoutOrder, Element)
 	}, { Content = Element })
 end
 
-local function _(Text1)
+local function renderEmptyState(Text1)
 	-- upvalues: ReactModule (copy), Text (copy)
 	return ReactModule.createElement(Text, {
 		LayoutOrder = 1,
@@ -74,23 +77,23 @@ return ReactModule.memo(function(p1)
 			Flag = true
 		end
 	end, { p1.isLoading, p1.shouldProgressivelyLoad, #p1.captures })
-	local t = {}
+	local T = {}
 	
 	if p1.isLoading then
 		for i = 1, 8 do
-			t[`Placeholder-{i}`] = renderTile(i, ReactModule.createElement(View, {
+			T[`Placeholder-{i}`] = renderTile(i, ReactModule.createElement(View, {
 				tag = "size-full radius-medium bg-shift-200",
 				testId = `ChatCaptureGrid.Placeholder.{i}`
 			}))
 		end
 	else
-		for i1, capture in p1.captures do
-			t[`Capture-{i1}`] = renderTile(i1, ReactModule.createElement(CaptureGridItemModule, {
-				capture = capture,
-				imageContentEnabled = i1 <= UseStateResult,
-				isSelected = p1.isSelected(capture),
+		for i, Capture in p1.captures do
+			T[`Capture-{i}`] = renderTile(i, ReactModule.createElement(CaptureGridItemModule, {
+				capture = Capture,
+				imageContentEnabled = i <= UseStateResult,
+				isSelected = p1.isSelected(Capture),
 				onActivated = p1.onCaptureToggled,
-				testId = `ChatCaptureGrid.Capture.{i1}`
+				testId = `ChatCaptureGrid.Capture.{i}`
 			}))
 		end
 	end
@@ -104,7 +107,7 @@ return ReactModule.memo(function(p1)
 			LayoutOrder = 1,
 			tag = "row wrap gap-xsmall size-full-0 auto-y"
 		}, {
-			Captures = ReactModule.createElement(ReactModule.Fragment, nil, t)
+			Captures = ReactModule.createElement(ReactModule.Fragment, nil, T)
 		}) else nil,
 		ShowMore = if p1.isFinished or p1.isLoading then nil else ReactModule.createElement(Button, {
 			LayoutOrder = 2,

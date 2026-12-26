@@ -1,4 +1,7 @@
-﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local NetworkingSquadsModule = require(SquadsCore.Http.NetworkingSquads)
 local RoduxSquadsModule = require(SquadsCore.RoduxSquads)
 local LoggerModule = require(SquadsCore.Logger)
@@ -18,8 +21,6 @@ return function(GroupUpId)
 				-- upvalues: LoggerModule (upval)
 				LoggerModule:error("Error occured with NetworkingSquads.SetRegroupPromptShown: {}", (tostring(Err)))
 			end)
-			
-			return
 		end
 	end
 end

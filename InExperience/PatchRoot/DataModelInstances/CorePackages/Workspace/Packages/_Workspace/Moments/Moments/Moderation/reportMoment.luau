@@ -1,6 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
+local HttpModule = require(Parent.Http)
 local HttpClientModule = require(Parent.HttpClient)
-local Text = require(Parent.Http).Url.APIS_URL .. "content-captures-api/v1/moderate/report"
+local Text = HttpModule.Url.APIS_URL .. "content-captures-api/v1/moderate/report"
 
 return function(FeedItemId, ReportType, Network)
 	-- upvalues: HttpClientModule (copy), Text (copy)

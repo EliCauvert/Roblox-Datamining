@@ -1,4 +1,7 @@
-﻿local Home = script:FindFirstAncestor("Home")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Home = script:FindFirstAncestor("Home")
 local Parent = Home.Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
@@ -9,34 +12,33 @@ local FFlagSduiRefreshFeedItemIsOmissionExpected = require(Parent.SharedFlags).F
 local RequestIds = {}
 local RequestId = 0
 
-local function _()
+local function getMountedInputData()
 	-- upvalues: GetSduiApiStoreFunction (copy), HomeConstantsModule (copy)
 	return GetSduiApiStoreFunction().getInputData(HomeConstantsModule.ConfigKey, HomeConstantsModule.ContentIdentifier)
 end
 
-local _ = function(p1): boolean
+local function isTargetMounted(FeedItemKey): boolean --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: GetSduiApiStoreFunction (copy), HomeConstantsModule (copy)
 	local InputData = GetSduiApiStoreFunction().getInputData(HomeConstantsModule.ConfigKey, HomeConstantsModule.ContentIdentifier)
 	
-	return typeof(InputData) == "table" and typeof(InputData.entry_map) == "table" and InputData.entry_map[p1] ~= nil
+	return typeof(InputData) == "table" and typeof(InputData.entry_map) == "table" and InputData.entry_map[FeedItemKey] ~= nil
 end
 
-local HomePageFocusedFetchUtils = {
+local Module = {
 	isCurrent = function(p1): boolean
-		-- upvalues: GetSduiApiStoreFunction (copy), RequestIds (copy), HomeConstantsModule (copy)
+		-- upvalues: GetSduiApiStoreFunction (copy), RequestIds (copy), HomeConstantsModule (copy), isTargetMounted (copy)
 		local SduiApiStore = GetSduiApiStoreFunction()
-		local HasEntry = false
+		local Flag = false
 		
 		if RequestIds[p1.options.feedItemKey] == p1.requestId then
-			HasEntry = false
+			Flag = false
 			
 			if SduiApiStore.getDataUpdatedTimestamp(HomeConstantsModule.ConfigKey, false, HomeConstantsModule.FeedEntryCacheKey) == p1.capturedTimestamp then
 				local FeedItemKey = p1.options.feedItemKey
-				local InputData = GetSduiApiStoreFunction().getInputData(HomeConstantsModule.ConfigKey, HomeConstantsModule.ContentIdentifier)
-				HasEntry = typeof(InputData) == "table" and typeof(InputData.entry_map) == "table" and InputData.entry_map[FeedItemKey] ~= nil
+				Flag = isTargetMounted(FeedItemKey)
 			end
 		end
-		return HasEntry
+		return Flag
 	end,
 	register = function(Options)
 		-- upvalues: GetSduiApiStoreFunction (copy), HomeConstantsModule (copy), RequestId (ref), RequestIds (copy)
@@ -62,14 +64,14 @@ local HomePageFocusedFetchUtils = {
 	end
 }
 
-function HomePageFocusedFetchUtils.applyToRequestConfig(p1, p2)
-	-- upvalues: HomeConstantsModule (copy), SduiRequestConcurrencyPolicy (copy), HomePageFocusedFetchUtils (copy)
+function Module.applyToRequestConfig(p1, p2)
+	-- upvalues: HomeConstantsModule (copy), SduiRequestConcurrencyPolicy (copy), Module (copy)
 	p1.concurrencyKey = `{HomeConstantsModule.ConfigKey}_{p2.options.feedItemKey}`
 	p1.concurrencyPolicy = SduiRequestConcurrencyPolicy.LatestWins
 	
 	function p1.isResponseCurrent()
-		-- upvalues: HomePageFocusedFetchUtils (upval), p2 (copy)
-		return HomePageFocusedFetchUtils.isCurrent(p2)
+		-- upvalues: Module (upval), p2 (copy)
+		return Module.isCurrent(p2)
 	end
 	
 	p1.enableInputDataMerge = true
@@ -91,19 +93,19 @@ function HomePageFocusedFetchUtils.applyToRequestConfig(p1, p2)
 	end
 end
 
-local _ = function(p1, p2, p3)
+local function reportError(p1, FailedToFetchPage, StringifyValueResult) --[[ Line: 97 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: HomeConstantsModule (copy)
-	p1.options.reportError(p2, {
+	p1.options.reportError(FailedToFetchPage, {
 		name = HomeConstantsModule.ApiName,
-		message = `{p3}, topicIds: {p1.options.topicId}`
+		message = `{StringifyValueResult}, topicIds: {p1.options.topicId}`
 	})
 end
 
-function HomePageFocusedFetchUtils.resolve(Promise, p1)
-	-- upvalues: HomePageFocusedFetchUtils (copy), FFlagSduiRefreshFeedItemIsOmissionExpected (copy), SduiCoreSystemModule (copy), HomeConstantsModule (copy)
+function Module.resolve(Promise, p1)
+	-- upvalues: Module (copy), FFlagSduiRefreshFeedItemIsOmissionExpected (copy), SduiCoreSystemModule (copy), HomeConstantsModule (copy), reportError (copy)
 	return Promise:andThen(function(): boolean
-		-- upvalues: HomePageFocusedFetchUtils (upval), p1 (copy), FFlagSduiRefreshFeedItemIsOmissionExpected (upval), SduiCoreSystemModule (upval), HomeConstantsModule (upval)
-		if not HomePageFocusedFetchUtils.isCurrent(p1) then
+		-- upvalues: Module (upval), p1 (copy), FFlagSduiRefreshFeedItemIsOmissionExpected (upval), SduiCoreSystemModule (upval), HomeConstantsModule (upval)
+		if not Module.isCurrent(p1) then
 			return false
 		end
 		if p1.foundTarget then
@@ -117,15 +119,12 @@ function HomePageFocusedFetchUtils.resolve(Promise, p1)
 		end
 		return false
 	end, function(p2): boolean
-		-- upvalues: HomePageFocusedFetchUtils (upval), p1 (copy), SduiCoreSystemModule (upval), HomeConstantsModule (upval)
-		if HomePageFocusedFetchUtils.isCurrent(p1) then
-			p1.options.reportError(SduiCoreSystemModule.SduiErrors.SduiErrorType.FailedToFetchPage, {
-				name = HomeConstantsModule.ApiName,
-				message = `{SduiCoreSystemModule.SduiParseHelpers.stringifyValue(p2)}, topicIds: {p1.options.topicId}`
-			})
+		-- upvalues: Module (upval), p1 (copy), SduiCoreSystemModule (upval), HomeConstantsModule (upval), reportError (upval)
+		if Module.isCurrent(p1) then
+			reportError(p1, SduiCoreSystemModule.SduiErrors.SduiErrorType.FailedToFetchPage, SduiCoreSystemModule.SduiParseHelpers.stringifyValue(p2))
 		end
 		return false
 	end)
 end
 
-return HomePageFocusedFetchUtils
+return Module

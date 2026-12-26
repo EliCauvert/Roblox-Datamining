@@ -1,20 +1,23 @@
-﻿local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local T = {}
 
 return {
 	add = function(Key)
-		-- upvalues: t (ref)
-		t[Key] = true
+		-- upvalues: T (ref)
+		T[Key] = true
 	end,
 	remove = function(Key)
-		-- upvalues: t (ref)
-		t[Key] = nil
+		-- upvalues: T (ref)
+		T[Key] = nil
 	end,
 	has = function(p1): boolean
-		-- upvalues: t (ref)
-		return t[p1] == true
+		-- upvalues: T (ref)
+		return T[p1] == true
 	end,
 	clear = function()
-		-- upvalues: t (ref)
-		t = {}
+		-- upvalues: T (ref)
+		T = {}
 	end
 }

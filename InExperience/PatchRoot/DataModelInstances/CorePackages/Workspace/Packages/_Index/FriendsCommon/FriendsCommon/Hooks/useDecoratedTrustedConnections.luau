@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FriendsCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsCommon").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -20,34 +23,40 @@ return function(p1)
 			if not p1 then
 				return {}
 			end
-			local t = {}
+			local T = {}
 			
-			for _, value in p1 do
-				t[value.id] = true
+			for _, Value in p1 do
+				T[Value.id] = true
 			end
-			return t
+			return T
 		end, { p1 })
 		local UseMemoResult1 = ReactModule.useMemo(function()
 			-- upvalues: UseSignalStateResult (copy)
 			if not UseSignalStateResult then
 				return {}
 			end
-			local t = {}
+			local T = {}
 			
-			for _, value in UseSignalStateResult do
-				t[value.id] = true
+			for _, Value in UseSignalStateResult do
+				T[Value.id] = true
 			end
-			return t
+			return T
 		end, { UseSignalStateResult })
 		local UseMemoResult2 = ReactModule.useMemo(function()
 			-- upvalues: UseSignalStateResult (copy), CryoModule (upval), p1 (copy), UseMemoResult1 (copy), UseMemoResult (copy)
-			return if UseSignalStateResult then CryoModule.List.join(CryoModule.List.filter(p1 or {}, function(p2): boolean
-				-- upvalues: UseMemoResult1 (upval)
-				return UseMemoResult1[p2.id] == true
-			end), (CryoModule.List.filter(UseSignalStateResult, function(p2): boolean
-				-- upvalues: UseMemoResult (upval)
-				return UseMemoResult[p2.id] ~= true
-			end))) else {}
+			if UseSignalStateResult then
+				local FilterResult = CryoModule.List.filter(p1 or {}, function(p2): boolean
+					-- upvalues: UseMemoResult1 (upval)
+					return UseMemoResult1[p2.id] == true
+				end)
+				
+				return CryoModule.List.join(FilterResult, (CryoModule.List.filter(UseSignalStateResult, function(p2): boolean
+					-- upvalues: UseMemoResult (upval)
+					return UseMemoResult[p2.id] ~= true
+				end)))
+			else
+				return {}
+			end
 		end, { UseMemoResult1, UseSignalStateResult, UseMemoResult })
 		
 		return if FFlagFriendsDeepLinkScrollToCandidates then {

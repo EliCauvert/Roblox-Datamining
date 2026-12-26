@@ -1,19 +1,23 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.9ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+local Parent = AvatarExperienceCommon.Parent
 local ItemPurchaseActionTypeEnumModule = require(AvatarExperienceCommon.Enums.ItemPurchaseActionTypeEnum)
 local SalesLocationTypeModule = require(AvatarExperienceCommon.Enums.SalesLocationType)
 local ItemRestrictionsModule = require(AvatarExperienceCommon.Enums.ItemRestrictions)
-local FFlagAXDurablesForMIS = require(AvatarExperienceCommon.Parent.AvatarExperienceFlags).FFlagAXDurablesForMIS
+local FFlagAXDurablesForMIS = require(Parent.AvatarExperienceFlags).FFlagAXDurablesForMIS
 
-local function _(p1): number
+local function getExperienceCount(p1): number --[[ Line: 30 | Recovered 2 calls inlined by the compiler ]]
 	return #(if p1 then p1.experiences or {} else {})
 end
 
-local _ = function(p1): boolean
+local function getAvailableInExperienceOnly(p1): boolean --[[ Line: 35 | Recovered 6 calls inlined by the compiler ]]
 	-- upvalues: SalesLocationTypeModule (copy)
 	return p1.saleLocationType == SalesLocationTypeModule.ExperiencesDevApiOnly
 end
 
-local _ = function(p1)
+local function getHasLimitedAmount(p1) --[[ Line: 39 | Recovered 11 calls inlined by the compiler ]]
 	-- upvalues: ItemRestrictionsModule (copy)
 	local ItemRestrictions = p1.itemRestrictions
 	local ItemRestriction = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.LimitedUnique]
@@ -22,7 +26,7 @@ local _ = function(p1)
 	return ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Limited] or (ItemRestriction or ItemRestriction1)
 end
 
-local _ = function(p1, p2, p3): boolean
+local function getUserHasReachedQuantityLimit(p1, p2, p3): boolean
 	-- upvalues: ItemRestrictionsModule (copy)
 	local ItemRestrictions = p1.itemRestrictions
 	local ItemRestriction = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.LimitedUnique]
@@ -47,25 +51,19 @@ local _ = function(p1, p2, p3): boolean
 	return Flag
 end
 
-local _ = function(p1): boolean
-	-- upvalues: ItemRestrictionsModule (copy)
-	local ItemRestrictions = p1.itemRestrictions
-	local ItemRestriction = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.LimitedUnique]
-	local ItemRestriction1 = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Collectible]
-	local ItemRestriction2 = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Limited] or (ItemRestriction or ItemRestriction1)
+local function getOriginalStockAvailable(p1): boolean
+	-- upvalues: ItemRestrictionsModule (copy), getHasLimitedAmount (copy)
+	local HasLimitedAmount = getHasLimitedAmount(p1)
 	
-	return ItemRestriction2 and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not ItemRestriction2
+	return HasLimitedAmount and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not HasLimitedAmount
 end
 
-local _ = function(p1, p2): boolean
-	-- upvalues: SalesLocationTypeModule (copy), ItemRestrictionsModule (copy)
+local function getButtonTypeIsPurchaseFromResale(p1, p2): boolean
+	-- upvalues: SalesLocationTypeModule (copy), ItemRestrictionsModule (copy), getHasLimitedAmount (copy)
 	if p2 and p1.hasResellers then
 		local IsSaleLocationTypeMatch = p1.saleLocationType == SalesLocationTypeModule.ExperiencesDevApiOnly
-		local ItemRestrictions = p1.itemRestrictions
-		local ItemRestriction = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.LimitedUnique]
-		local ItemRestriction1 = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Collectible]
-		local ItemRestriction2 = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Limited] or (ItemRestriction or ItemRestriction1)
-		local Inverted: boolean = not (ItemRestriction2 and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not ItemRestriction2) or (p1.isOffSale == true or IsSaleLocationTypeMatch)
+		local HasLimitedAmount = getHasLimitedAmount(p1)
+		local Inverted: boolean = not (HasLimitedAmount and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not HasLimitedAmount) or (p1.isOffSale == true or IsSaleLocationTypeMatch)
 		
 		return (if p1.priceInRobux and p1.lowestResalePrice then p1.lowestResalePrice < p1.priceInRobux else p1.lowestResalePrice ~= nil) or Inverted
 	else
@@ -73,91 +71,70 @@ local _ = function(p1, p2): boolean
 	end
 end
 
-local _ = function(p1): boolean
-	-- upvalues: SalesLocationTypeModule (copy)
-	return not p1.isOffSale and (not (p1.saleLocationType == SalesLocationTypeModule.ExperiencesDevApiOnly) and p1.priceInRobux == 0)
+local function getButtonTypeIsFree(p1): boolean --[[ Line: 87 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: SalesLocationTypeModule (copy), getAvailableInExperienceOnly (copy)
+	return not p1.isOffSale and (not getAvailableInExperienceOnly(p1) and p1.priceInRobux == 0)
 end
 
-local _ = function(p1, p2): boolean
-	-- upvalues: SalesLocationTypeModule (copy), ItemRestrictionsModule (copy)
+local function getButtonTypeIsExperienceLink(p1, p2): boolean
+	-- upvalues: SalesLocationTypeModule (copy), ItemRestrictionsModule (copy), getHasLimitedAmount (copy), getExperienceCount (copy)
 	if p1.isOffSale then
 		return false
 	else
-		local ItemRestrictions = p1.itemRestrictions
-		local ItemRestriction = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.LimitedUnique]
-		local ItemRestriction1 = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Collectible]
-		local ItemRestriction2 = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Limited] or (ItemRestriction or ItemRestriction1)
-		local IsNumberRobloxHasAvailableAbove: boolean = ItemRestriction2 and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not ItemRestriction2
-		local v1 = #(if p2 then p2.experiences or {} else {}) > 0
+		local HasLimitedAmount = getHasLimitedAmount(p1)
+		local IsNumberRobloxHasAvailableAbove: boolean = HasLimitedAmount and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not HasLimitedAmount
+		local IsExperienceCountAbove = getExperienceCount(p2) > 0
 		
-		return p1.saleLocationType == SalesLocationTypeModule.ExperiencesDevApiOnly and (v1 and IsNumberRobloxHasAvailableAbove)
+		return p1.saleLocationType == SalesLocationTypeModule.ExperiencesDevApiOnly and (IsExperienceCountAbove and IsNumberRobloxHasAvailableAbove)
 	end
 end
 
-local _ = function(p1, p2): boolean
-	-- upvalues: ItemRestrictionsModule (copy)
-	local ItemRestrictions = p1.itemRestrictions
-	local ItemRestriction = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.LimitedUnique]
-	local ItemRestriction1 = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Collectible]
-	local ItemRestriction2 = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Limited] or (ItemRestriction or ItemRestriction1)
-	local IsNumberRobloxHasAvailableAbove: boolean = ItemRestriction2 and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not ItemRestriction2
+local function getButtonTypeIsSoldOut(p1, p2): boolean
+	-- upvalues: ItemRestrictionsModule (copy), getHasLimitedAmount (copy)
+	local HasLimitedAmount = getHasLimitedAmount(p1)
+	local IsNumberRobloxHasAvailableAbove: boolean = HasLimitedAmount and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not HasLimitedAmount
 	local HasResellers = p2 and p1.hasResellers
 	
 	return not IsNumberRobloxHasAvailableAbove and not HasResellers
 end
 
-local _ = function(p1, p2, p3, p4): boolean
-	-- upvalues: FFlagAXDurablesForMIS (copy), ItemRestrictionsModule (copy)
-	local ItemRestrictions = p1.itemRestrictions
-	local ItemRestriction = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.LimitedUnique]
-	local ItemRestriction1 = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Collectible]
-	local IsOwned = not (ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Limited] or (ItemRestriction or ItemRestriction1)) and p1.isOwned or (if p2 and p2.quantityLimitPerUser and (p2 and p2.quantityLimitPerUser > 0) then p2.quantityLimitPerUser <= p3 else false)
+local function getButtonTypeIsCustomizeLink(p1, p2, p3, p4): boolean
+	-- upvalues: FFlagAXDurablesForMIS (copy), ItemRestrictionsModule (copy), getHasLimitedAmount (copy)
+	local IsOwned = not getHasLimitedAmount(p1) and p1.isOwned or (if p2 and p2.quantityLimitPerUser and (p2 and p2.quantityLimitPerUser > 0) then p2.quantityLimitPerUser <= p3 else false)
 	local HasResellers = p4 and p1.hasResellers
-	local ItemRestrictions1 = p1.itemRestrictions
-	local ItemRestriction2 = ItemRestrictions1 and ItemRestrictions1[ItemRestrictionsModule.LimitedUnique]
-	local ItemRestriction21 = ItemRestrictions1 and ItemRestrictions1[ItemRestrictionsModule.Collectible]
-	local ItemRestriction3 = ItemRestrictions1 and ItemRestrictions1[ItemRestrictionsModule.Limited] or (ItemRestriction2 or ItemRestriction21)
-	local Inverted = not (ItemRestriction3 and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not ItemRestriction3) or (IsOwned or p1.isOffSale)
+	local HasLimitedAmount = getHasLimitedAmount(p1)
+	local Inverted = not (HasLimitedAmount and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not HasLimitedAmount) or (IsOwned or p1.isOffSale)
 	
 	return (if FFlagAXDurablesForMIS then p1.isOwned and not p1.expirationTime else p1.isOwned) and (Inverted and not HasResellers)
 end
 
-local _ = function(p1): boolean
-	-- upvalues: SalesLocationTypeModule (copy)
-	return not p1.isOffSale and not (p1.saleLocationType == SalesLocationTypeModule.ExperiencesDevApiOnly)
+local function getButtonTypeIsPurchasableFromRoblox(p1): boolean --[[ Line: 127 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: SalesLocationTypeModule (copy), getAvailableInExperienceOnly (copy)
+	return not p1.isOffSale and not getAvailableInExperienceOnly(p1)
 end
 
-local _ = function(_, p1, p2): boolean
+local function getButtonTypeIsQuantityLimitExceeded(_, p1, p2): boolean --[[ Line: 134 | Recovered 1 call inlined by the compiler ]]
 	return p1 ~= nil and p1.quantityLimitPerUser ~= nil and (p1.quantityLimitPerUser > 0 and p1.quantityLimitPerUser <= p2)
 end
 
 return function(p1, p2, p3, p4)
-	-- upvalues: ItemPurchaseActionTypeEnumModule (copy), FFlagAXDurablesForMIS (copy), ItemRestrictionsModule (copy), SalesLocationTypeModule (copy)
+	-- upvalues: ItemPurchaseActionTypeEnumModule (copy), FFlagAXDurablesForMIS (copy), ItemRestrictionsModule (copy), SalesLocationTypeModule (copy), getHasLimitedAmount (copy), getButtonTypeIsQuantityLimitExceeded (copy), getAvailableInExperienceOnly (copy), getExperienceCount (copy), getButtonTypeIsFree (copy), getButtonTypeIsPurchasableFromRoblox (copy)
 	if not p1 then
 		return ItemPurchaseActionTypeEnumModule.Disabled
 	end
-	if p2 ~= nil and p2.quantityLimitPerUser ~= nil and (p2.quantityLimitPerUser > 0 and p3 >= p2.quantityLimitPerUser) then
+	if getButtonTypeIsQuantityLimitExceeded(nil, p2, p3) then
 		return ItemPurchaseActionTypeEnumModule.QuantityLimitExceeded
 	end
-	local ItemRestrictions = p1.itemRestrictions
-	local ItemRestriction = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.LimitedUnique]
-	local ItemRestriction1 = ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Collectible]
-	local IsOwned = not (ItemRestrictions and ItemRestrictions[ItemRestrictionsModule.Limited] or (ItemRestriction or ItemRestriction1)) and p1.isOwned or (if p2 and p2.quantityLimitPerUser and (p2 and p2.quantityLimitPerUser > 0) then p2.quantityLimitPerUser <= p3 else false)
+	local IsOwned = not getHasLimitedAmount(p1) and p1.isOwned or (if p2 and p2.quantityLimitPerUser and (p2 and p2.quantityLimitPerUser > 0) then p2.quantityLimitPerUser <= p3 else false)
 	local HasResellers = p4 and p1.hasResellers
-	local ItemRestrictions1 = p1.itemRestrictions
-	local ItemRestriction2 = ItemRestrictions1 and ItemRestrictions1[ItemRestrictionsModule.LimitedUnique]
-	local ItemRestriction21 = ItemRestrictions1 and ItemRestrictions1[ItemRestrictionsModule.Collectible]
-	local ItemRestriction3 = ItemRestrictions1 and ItemRestrictions1[ItemRestrictionsModule.Limited] or (ItemRestriction2 or ItemRestriction21)
-	local Inverted = not (ItemRestriction3 and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not ItemRestriction3) or (IsOwned or p1.isOffSale)
+	local HasLimitedAmount = getHasLimitedAmount(p1)
+	local Inverted = not (HasLimitedAmount and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not HasLimitedAmount) or (IsOwned or p1.isOffSale)
 	
 	if (if FFlagAXDurablesForMIS then p1.isOwned and not p1.expirationTime else p1.isOwned) and (Inverted and not HasResellers) then
 		return ItemPurchaseActionTypeEnumModule.CustomizeLink
 	end
-	local ItemRestrictions2 = p1.itemRestrictions
-	local ItemRestriction4 = ItemRestrictions2 and ItemRestrictions2[ItemRestrictionsModule.LimitedUnique]
-	local ItemRestriction41 = ItemRestrictions2 and ItemRestrictions2[ItemRestrictionsModule.Collectible]
-	local ItemRestriction5 = ItemRestrictions2 and ItemRestrictions2[ItemRestrictionsModule.Limited] or (ItemRestriction4 or ItemRestriction41)
-	local IsNumberRobloxHasAvailableAbove: boolean = ItemRestriction5 and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not ItemRestriction5
+	local HasLimitedAmount1 = getHasLimitedAmount(p1)
+	local IsNumberRobloxHasAvailableAbove: boolean = HasLimitedAmount1 and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not HasLimitedAmount1
 	local HasResellers1 = p4 and p1.hasResellers
 	
 	if not IsNumberRobloxHasAvailableAbove and not HasResellers1 then
@@ -165,12 +142,9 @@ return function(p1, p2, p3, p4)
 	end
 	local IsLowestResalePriceBelow = nil
 	if p4 and p1.hasResellers then
-		local IsSaleLocationTypeMatch = p1.saleLocationType == SalesLocationTypeModule.ExperiencesDevApiOnly
-		local ItemRestrictions3 = p1.itemRestrictions
-		local ItemRestriction6 = ItemRestrictions3 and ItemRestrictions3[ItemRestrictionsModule.LimitedUnique]
-		local ItemRestriction61 = ItemRestrictions3 and ItemRestrictions3[ItemRestrictionsModule.Collectible]
-		local ItemRestriction7 = ItemRestrictions3 and ItemRestrictions3[ItemRestrictionsModule.Limited] or (ItemRestriction6 or ItemRestriction61)
-		local Inverted1: boolean = not (ItemRestriction7 and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not ItemRestriction7) or (p1.isOffSale == true or IsSaleLocationTypeMatch)
+		local AvailableInExperienceOnly: boolean = getAvailableInExperienceOnly(p1)
+		local HasLimitedAmount2 = getHasLimitedAmount(p1)
+		local Inverted1: boolean = not (HasLimitedAmount2 and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not HasLimitedAmount2) or (p1.isOffSale == true or AvailableInExperienceOnly)
 		IsLowestResalePriceBelow = (if p1.priceInRobux and p1.lowestResalePrice then p1.lowestResalePrice < p1.priceInRobux else p1.lowestResalePrice ~= nil) or Inverted1
 	else
 		IsLowestResalePriceBelow = false
@@ -178,25 +152,22 @@ return function(p1, p2, p3, p4)
 	if IsLowestResalePriceBelow then
 		return ItemPurchaseActionTypeEnumModule.PurchaseFromResale
 	end
-	local v1 = nil
+	local Enabled = nil
 	if p1.isOffSale then
-		v1 = false
+		Enabled = false
 	else
-		local ItemRestrictions4 = p1.itemRestrictions
-		local ItemRestriction8 = ItemRestrictions4 and ItemRestrictions4[ItemRestrictionsModule.LimitedUnique]
-		local ItemRestriction81 = ItemRestrictions4 and ItemRestrictions4[ItemRestrictionsModule.Collectible]
-		local ItemRestriction9 = ItemRestrictions4 and ItemRestrictions4[ItemRestrictionsModule.Limited] or (ItemRestriction8 or ItemRestriction81)
-		local IsNumberRobloxHasAvailableAbove1: boolean = ItemRestriction9 and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not ItemRestriction9
-		local v2 = #(if p2 then p2.experiences or {} else {}) > 0
-		v1 = p1.saleLocationType == SalesLocationTypeModule.ExperiencesDevApiOnly and (v2 and IsNumberRobloxHasAvailableAbove1)
+		local HasLimitedAmount3 = getHasLimitedAmount(p1)
+		local IsNumberRobloxHasAvailableAbove1: boolean = HasLimitedAmount3 and (p1.numberRobloxHasAvailable and p1.numberRobloxHasAvailable > 0) or not HasLimitedAmount3
+		local IsExperienceCountAbove = getExperienceCount(p2) > 0
+		Enabled = getAvailableInExperienceOnly(p1) and (IsExperienceCountAbove and IsNumberRobloxHasAvailableAbove1)
 	end
-	if v1 then
+	if Enabled then
 		return ItemPurchaseActionTypeEnumModule.ExperienceLink
-	elseif not p1.isOffSale and (not (p1.saleLocationType == SalesLocationTypeModule.ExperiencesDevApiOnly) and p1.priceInRobux == 0) then
+	elseif getButtonTypeIsFree(p1) then
 		return ItemPurchaseActionTypeEnumModule.Free
 	else
-		local Inverted2: boolean = not p1.isOffSale and not (p1.saleLocationType == SalesLocationTypeModule.ExperiencesDevApiOnly)
+		local ButtonTypeIsPurchasableFromRoblox: boolean = getButtonTypeIsPurchasableFromRoblox(p1)
 		
-		return if Inverted2 then ItemPurchaseActionTypeEnumModule.PurchaseFromRoblox else ItemPurchaseActionTypeEnumModule.Disabled
+		return if ButtonTypeIsPurchasableFromRoblox then ItemPurchaseActionTypeEnumModule.PurchaseFromRoblox else ItemPurchaseActionTypeEnumModule.Disabled
 	end
 end

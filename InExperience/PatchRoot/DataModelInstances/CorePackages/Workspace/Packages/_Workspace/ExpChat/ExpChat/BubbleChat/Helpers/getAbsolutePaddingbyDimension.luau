@@ -1,3 +1,6 @@
-﻿return function(p1, p2)
-	return p1.Scale * p2 + p1.Offset
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.2ms ]]
+
+return function(p1, Scale)
+	return p1.Scale * Scale + p1.Offset
 end

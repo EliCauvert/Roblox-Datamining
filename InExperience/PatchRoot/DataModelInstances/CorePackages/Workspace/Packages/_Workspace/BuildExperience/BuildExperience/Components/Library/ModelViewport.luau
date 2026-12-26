@@ -1,22 +1,25 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.2ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local MotionModule = require(Parent.Motion)
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local config = {
+local Map = {
 	[Enum.KeyCode.Left] = Vector2.new(-1, 0),
 	[Enum.KeyCode.Right] = Vector2.new(1, 0),
 	[Enum.KeyCode.Up] = Vector2.new(0, -1),
 	[Enum.KeyCode.Down] = Vector2.new(0, 1)
 }
 
-local function _(Degrees: number, Offset, Vector): number
-	return math.max(Offset.Magnitude / 2, 0.01) / math.sin((math.atan(math.tan(math.rad(Degrees) / 2) * math.min(1, if Vector.X > 0 and Vector.Y > 0 then Vector.X / Vector.Y else 1))))
+local function getCameraDistance(Degrees: number, Offset, AbsoluteSize): number --[[ Line: 43 | Recovered 3 calls inlined by the compiler ]]
+	return math.max(Offset.Magnitude / 2, 0.01) / math.sin((math.atan(math.tan(math.rad(Degrees) / 2) * math.min(1, if AbsoluteSize.X > 0 and AbsoluteSize.Y > 0 then AbsoluteSize.X / AbsoluteSize.Y else 1))))
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), FoundationModule (copy), ReactModule (copy), MotionModule (copy), config (copy), View (copy)
+	-- upvalues: UseTokensFunction (copy), FoundationModule (copy), ReactModule (copy), MotionModule (copy), Map (copy), View (copy), getCameraDistance (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ReducedMotion = FoundationModule.Hooks.usePreferences().reducedMotion
 	local UseRefResult = ReactModule.useRef(nil)
@@ -33,7 +36,7 @@ return ReactModule.memo(function(Frame)
 		yaw = 0.3490658503988659,
 		pitch = -0.2617993877991494,
 		zoom = 1,
-		center = vector.create(0, 0, 0),
+		center = Vector3.new(0, 0, 0),
 		baseDistance = 0,
 		camera = nil,
 		sourceModel = nil,
@@ -47,12 +50,10 @@ return ReactModule.memo(function(Frame)
 		
 		if Camera ~= nil then
 			Camera.CFrame = CFrame.lookAt(Current.center + CFrame.fromEulerAnglesYXZ(Current.pitch, Current.yaw, 0) * Vector3.new(0, 0, Current.baseDistance * Current.zoom), Current.center)
-			
-			return
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), Model (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), FieldOfView (copy), UseRefResult2 (copy), CameraDistanceScale (copy), UseResult (copy), IsIsInteractive (copy)
+		-- upvalues: UseRefResult (copy), Model (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), FieldOfView (copy), UseRefResult2 (copy), CameraDistanceScale (copy), UseResult (copy), IsIsInteractive (copy), getCameraDistance (upval)
 		local Current = UseRefResult.current
 		
 		if Current == nil or Model == nil then
@@ -64,8 +65,8 @@ return ReactModule.memo(function(Frame)
 			UseStateResult2(Model)
 			local Connection = Model:GetPropertyChangedSignal("Archivable"):Connect(function()
 				-- upvalues: UseStateResult2_1 (upval)
-				UseStateResult2_1(function(p1: number): number
-					return p1 + 1
+				UseStateResult2_1(function(A: number): number
+					return A + 1
 				end)
 			end)
 			
@@ -94,22 +95,22 @@ return ReactModule.memo(function(Frame)
 		end
 		local BoundingCFrame, BoundingSize = ModelClone:GetBoundingBox()
 		ModelClone:TranslateBy(-BoundingCFrame.Position)
-		Current1.center = vector.create(0, 0, 0)
+		Current1.center = Vector3.new(0, 0, 0)
 		local Connection1 = Current:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-			-- upvalues: Current1 (copy), FieldOfView (upval), BoundingSize (ref), Current (copy), CameraDistanceScale (upval), UseResult (upval)
+			-- upvalues: Current1 (copy), FieldOfView (upval), BoundingSize (ref), Current (copy), CameraDistanceScale (upval), UseResult (upval), getCameraDistance (upval)
 			local AbsoluteSize = Current.AbsoluteSize
-			Current1.baseDistance = math.max(BoundingSize.Magnitude / 2, 0.01) / math.sin((math.atan(math.tan(math.rad(FieldOfView) / 2) * math.min(1, if AbsoluteSize.X > 0 and AbsoluteSize.Y > 0 then AbsoluteSize.X / AbsoluteSize.Y else 1)))) * CameraDistanceScale
+			Current1.baseDistance = getCameraDistance(FieldOfView, BoundingSize, AbsoluteSize) * CameraDistanceScale
 			UseResult()
 		end)
 		local AbsoluteSize = Current.AbsoluteSize
-		Current1.baseDistance = math.max(BoundingSize.Magnitude / 2, 0.01) / math.sin((math.atan(math.tan(math.rad(FieldOfView) / 2) * math.min(1, if AbsoluteSize.X > 0 and AbsoluteSize.Y > 0 then AbsoluteSize.X / AbsoluteSize.Y else 1)))) * CameraDistanceScale
+		Current1.baseDistance = getCameraDistance(FieldOfView, BoundingSize, AbsoluteSize) * CameraDistanceScale
 		UseResult()
 		local Flag = false
 		local DeferredThread = nil
 		local ChangedConnections = {}
 		
 		local function refreshPreview()
-			-- upvalues: DeferredThread (ref), Flag (ref), Model (upval), ModelClone (ref), WorldModel (copy), BoundingSize (ref), Current1 (copy), FieldOfView (upval), Current (copy), CameraDistanceScale (upval), UseResult (upval)
+			-- upvalues: DeferredThread (ref), Flag (ref), Model (upval), ModelClone (ref), WorldModel (copy), BoundingSize (ref), Current1 (copy), FieldOfView (upval), Current (copy), CameraDistanceScale (upval), UseResult (upval), getCameraDistance (upval)
 			DeferredThread = nil
 			
 			if Flag then return end
@@ -123,10 +124,8 @@ return ReactModule.memo(function(Frame)
 				ModelClone.Parent = WorldModel
 				BoundingSize = BoundingSize1
 				local AbsoluteSize = Current.AbsoluteSize
-				Current1.baseDistance = math.max(BoundingSize.Magnitude / 2, 0.01) / math.sin((math.atan(math.tan(math.rad(FieldOfView) / 2) * math.min(1, if AbsoluteSize.X > 0 and AbsoluteSize.Y > 0 then AbsoluteSize.X / AbsoluteSize.Y else 1)))) * CameraDistanceScale
+				Current1.baseDistance = getCameraDistance(FieldOfView, BoundingSize, AbsoluteSize) * CameraDistanceScale
 				UseResult()
-				
-				return
 			end
 		end
 		
@@ -134,15 +133,13 @@ return ReactModule.memo(function(Frame)
 			-- upvalues: Flag (ref), DeferredThread (ref), refreshPreview (copy)
 			if not Flag and DeferredThread == nil then
 				DeferredThread = task.defer(refreshPreview)
-				
-				return
 			end
 		end
 		
-		local function _(Key)
+		local function observe(Model) --[[ Line: 163 | Recovered 2 calls inlined by the compiler ]]
 			-- upvalues: ChangedConnections (copy), scheduleRefresh (copy)
-			if ChangedConnections[Key] == nil then
-				ChangedConnections[Key] = Key.Changed:Connect(scheduleRefresh)
+			if ChangedConnections[Model] == nil then
+				ChangedConnections[Model] = Model.Changed:Connect(scheduleRefresh)
 			end
 		end
 		
@@ -150,19 +147,15 @@ return ReactModule.memo(function(Frame)
 		local Connection3 = nil
 		
 		if IsIsInteractive then
-			if ChangedConnections[Model] == nil then
-				ChangedConnections[Model] = Model.Changed:Connect(scheduleRefresh)
-			end
-			for _, descendant in Model:GetDescendants() do
-				if ChangedConnections[descendant] == nil then
-					ChangedConnections[descendant] = descendant.Changed:Connect(scheduleRefresh)
-				end
-			end
-			Connection2 = Model.DescendantAdded:Connect(function(Descendant)
-				-- upvalues: ChangedConnections (copy), scheduleRefresh (copy), Flag (ref), DeferredThread (ref), refreshPreview (copy)
+			observe(Model)
+			for _, Descendant in Model:GetDescendants() do
 				if ChangedConnections[Descendant] == nil then
 					ChangedConnections[Descendant] = Descendant.Changed:Connect(scheduleRefresh)
 				end
+			end
+			Connection2 = Model.DescendantAdded:Connect(function(Descendant)
+				-- upvalues: ChangedConnections (copy), scheduleRefresh (copy), Flag (ref), DeferredThread (ref), refreshPreview (copy), observe (copy)
+				observe(Descendant)
 				if not Flag then
 					if DeferredThread ~= nil then return end
 					DeferredThread = task.defer(refreshPreview)
@@ -195,8 +188,8 @@ return ReactModule.memo(function(Frame)
 			if Connection3 then
 				Connection3:Disconnect()
 			end
-			for _, changedConnection in ChangedConnections do
-				changedConnection:Disconnect()
+			for _, ChangedConnection in ChangedConnections do
+				ChangedConnection:Disconnect()
 			end
 			Connection1:Disconnect()
 			Current1.camera = nil
@@ -222,7 +215,7 @@ return ReactModule.memo(function(Frame)
 				-- upvalues: Parent (copy), UseRefResult1 (upval), MotionModule (upval), Flag (ref), ReducedMotion (upval)
 				local AbsoluteSize = Parent.AbsoluteSize
 				
-				if AbsoluteSize.X > 0 and AbsoluteSize.Y > 0 then
+				if not (AbsoluteSize.X <= 0 or AbsoluteSize.Y <= 0) then
 					UseRefResult1.current(MotionModule.createState({ size = UDim2.fromOffset(AbsoluteSize.X, AbsoluteSize.Y) }, {
 						default = MotionModule.transition({
 							duration = if Flag and not ReducedMotion then 0.25 else 0,
@@ -230,8 +223,6 @@ return ReactModule.memo(function(Frame)
 						})
 					}))
 					Flag = true
-					
-					return
 				end
 			end
 			
@@ -255,7 +246,7 @@ return ReactModule.memo(function(Frame)
 		end
 	end, { IsIsInteractive })
 	ReactModule.useEffect(function()
-		-- upvalues: IsIsInteractive (copy), UseRefResult2 (copy), UseResult (copy), config (upval)
+		-- upvalues: IsIsInteractive (copy), UseRefResult2 (copy), UseResult (copy), Map (upval)
 		if IsIsInteractive then
 			local UserInputService = game:GetService("UserInputService")
 			local InputChangedConnection = UserInputService.InputChanged:Connect(function(Input)
@@ -270,8 +261,6 @@ return ReactModule.memo(function(Frame)
 					Current.yaw -= PositionDelta.X * 0.01
 					Current.pitch = math.clamp(Current.pitch - PositionDelta.Y * 0.01, -1.4835298641951802, 1.4835298641951802)
 					UseResult()
-					
-					return
 				end
 			end)
 			local InputEndedConnection = UserInputService.InputEnded:Connect(function(Input)
@@ -287,16 +276,14 @@ return ReactModule.memo(function(Frame)
 				UseRefResult2.current.lastDragPosition = nil
 			end)
 			local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input, GameProcessed)
-				-- upvalues: config (upval), UseRefResult2 (upval), UseResult (upval)
-				local Entry = config[Input.KeyCode]
+				-- upvalues: Map (upval), UseRefResult2 (upval), UseResult (upval)
+				local Entry = Map[Input.KeyCode]
 				
 				if not GameProcessed and Entry ~= nil then
 					local Current = UseRefResult2.current
 					Current.yaw -= Entry.X * 0.2617993877991494
 					Current.pitch = math.clamp(Current.pitch - Entry.Y * 0.2617993877991494, -1.4835298641951802, 1.4835298641951802)
 					UseResult()
-					
-					return
 				end
 			end)
 			
@@ -311,6 +298,15 @@ return ReactModule.memo(function(Frame)
 			end
 		else
 			return nil
+		end
+	end, { IsIsInteractive, UseResult })
+	local UseResult2 = ReactModule.useCallback(function(_, Input)
+		-- upvalues: UseRefResult2 (copy), IsIsInteractive (copy), UseResult (copy)
+		local Current = UseRefResult2.current
+		
+		if IsIsInteractive and Current.dragInput == nil and Input.UserInputType == Enum.UserInputType.MouseWheel then
+			Current.zoom = math.clamp(Current.zoom - Input.Position.Z * 0.12, 0.4, 2.5)
+			UseResult()
 		end
 	end, { IsIsInteractive, UseResult })
 	
@@ -338,15 +334,7 @@ return ReactModule.memo(function(Frame)
 			ref = UseRefResult,
 			[ReactModule.Tag] = if Frame.testId == nil then nil else `data-testid={Frame.testId}.Viewport`,
 			[ReactModule.Event.InputBegan] = UseResult1,
-			[ReactModule.Event.InputChanged] = ReactModule.useCallback(function(_, Input)
-				-- upvalues: UseRefResult2 (copy), IsIsInteractive (copy), UseResult (copy)
-				local Current = UseRefResult2.current
-				
-				if IsIsInteractive and Current.dragInput == nil and Input.UserInputType == Enum.UserInputType.MouseWheel then
-					Current.zoom = math.clamp(Current.zoom - Input.Position.Z * 0.12, 0.4, 2.5)
-					UseResult()
-				end
-			end, { IsIsInteractive, UseResult })
+			[ReactModule.Event.InputChanged] = UseResult2
 		})
 	})
 end)

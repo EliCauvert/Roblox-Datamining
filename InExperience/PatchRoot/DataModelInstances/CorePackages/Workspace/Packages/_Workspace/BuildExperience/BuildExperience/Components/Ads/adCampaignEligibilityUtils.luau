@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(Parent.DataHydration.AdCampaignEligibility)
 local _ = require(Parent.DataHydration.CreatorAgentChat)
@@ -16,13 +19,13 @@ local function getSelectableOffers(p1)
 	local Feedback = nil
 	local Plays = nil
 	
-	for _, offer in p1.offers do
-		local IsPaid: boolean = isUsableOffer(offer) and (offer.fundingType == "paid" or offer.fundingType == "free" and p1.freeCreditsRemaining > 0)
+	for _, Offer in p1.offers do
+		local IsPaid: boolean = isUsableOffer(Offer) and (Offer.fundingType == "paid" or Offer.fundingType == "free" and p1.freeCreditsRemaining > 0)
 		
-		if IsPaid and offer.campaignOption == "feedback" then
-			Feedback = offer
-		elseif IsPaid and offer.campaignOption == "plays" then
-			Plays = offer
+		if IsPaid and Offer.campaignOption == "feedback" then
+			Feedback = Offer
+		elseif IsPaid and Offer.campaignOption == "plays" then
+			Plays = Offer
 		end
 	end
 	return if Feedback == nil and Plays == nil then nil else { feedback = Feedback, plays = Plays }
@@ -39,8 +42,8 @@ local function isEligibleForFreePromotion(p2): boolean
 	if typeof(p2.offers) ~= "table" then
 		return false
 	end
-	for _, offer in p2.offers do
-		if isUsableOffer(offer) and offer.fundingType == "free" then
+	for _, Offer in p2.offers do
+		if isUsableOffer(Offer) and Offer.fundingType == "free" then
 			return true
 		end
 	end

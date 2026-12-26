@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local Dictionary = require(Parent.llama).Dictionary
@@ -47,16 +50,20 @@ return function(p1)
 	}).children else nil
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FFlagExpChatEnableV2ChatWindowModule (upval), CreateMessageChildrenModule (upval), p1 (copy), TextTransparency (copy), UseResult (copy)
-		return if FFlagExpChatEnableV2ChatWindowModule then nil else CreateMessageChildrenModule({
-			messages = p1.messages or {},
-			verifiedUserIds = p1.verifiedUserIds or {},
-			textTransparency = TextTransparency,
-			transparencyValue = p1.transparencyValue,
-			chatWindowSettings = p1.chatWindowSettings,
-			showTranslationButton = p1.showTranslationButton or false,
-			isSpatialUIEnabled = p1.isSpatialUIEnabled,
-			onTextMessageLabelButtonActivated = UseResult
-		})
+		if FFlagExpChatEnableV2ChatWindowModule then
+			return nil
+		else
+			return CreateMessageChildrenModule({
+				messages = p1.messages or {},
+				verifiedUserIds = p1.verifiedUserIds or {},
+				textTransparency = TextTransparency,
+				transparencyValue = p1.transparencyValue,
+				chatWindowSettings = p1.chatWindowSettings,
+				showTranslationButton = p1.showTranslationButton or false,
+				isSpatialUIEnabled = p1.isSpatialUIEnabled,
+				onTextMessageLabelButtonActivated = UseResult
+			})
+		end
 	end, {
 		p1.messages, p1.verifiedUserIds, TextTransparency, p1.transparencyValue,
 		p1.chatWindowSettings, p1.showTranslationButton, p1.isSpatialUIEnabled,

@@ -1,4 +1,7 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.4ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -23,10 +26,16 @@ local UseFreeTrialChipRevealModule = if FFlagEnableFreeTrialChipRevealModule the
 game:DefineFastInt("FreeTrialChipTopBarRightPadding", 100)
 
 local function readHostShown(HostVisible)
-	return if typeof(HostVisible) == "boolean" then HostVisible else HostVisible == nil or HostVisible:getValue()
+	if typeof(HostVisible) == "boolean" then
+		return HostVisible
+	elseif HostVisible == nil then
+		return true
+	else
+		return HostVisible:getValue()
+	end
 end
 
-local function _(Callback: (any) -> (), Current)
+local function assignRef(Callback: (any) -> (), Current)
 	if type(Callback) == "function" then
 		Callback(Current)
 		
@@ -116,12 +125,12 @@ return function(Frame)
 			
 			return function() end
 		else
-			local function applyVisible(p1)
+			local function applyVisible(p1) --[[ Line: 173 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: UseStateResult2 (upval)
 				UseStateResult2(p1)
 			end
 			
-			UseStateResult2((HostVisible:getValue()))
+			applyVisible(HostVisible:getValue())
 			
 			return ReactModule.__subscribeToBinding(HostVisible, applyVisible)
 		end
@@ -166,11 +175,9 @@ return function(Frame)
 		local Current: number = UseRefResult2.current
 		
 		if X <= 0 or X == Current then return end
-		if Current <= 0 or X >= Current or X > MaxWidth then
+		if not (Current > 0 and X < Current and X <= MaxWidth) then
 			UseRefResult2.current = X
 			UseStateResult2_1(X)
-			
-			return
 		end
 	end
 	
@@ -278,7 +285,7 @@ return function(Frame)
 			Icon = ReactModule.createElement(Icon, { name = "x", size = IconSize.XSmall })
 		})
 	}) else nil
-	local config = {
+	local Data = {
 		ZIndex = 100,
 		ref = nil,
 		testId = nil,
@@ -290,14 +297,14 @@ return function(Frame)
 		padding = if Offset > 0 then { right = UDim.new(0, Offset) } else nil,
 		onAbsoluteSizeChanged = if MaxWidth == nil then nil else onSlotAbsoluteSizeChanged,
 		Size = if IsMaxWidthBelow1 then UDim2.fromOffset(MaxWidth, 0) else nil,
-		sizeConstraint = if IsMaxWidthBelow1 then { MaxSize = Vector2.new(MaxWidth, 1e999) } else nil
+		sizeConstraint = if IsMaxWidthBelow1 then { MaxSize = Vector2.new(MaxWidth, math.huge) } else nil
 	}
 	
 	if FFlagEnableFreeTrialChipRevealModule and UseFreeTrialChipRevealModuleResult ~= nil then
-		config.ref = UseFreeTrialChipRevealModuleResult.slotRef
-		config.testId = "FreeTrialTopBarSlot--slot"
+		Data.ref = UseFreeTrialChipRevealModuleResult.slotRef
+		Data.testId = "FreeTrialTopBarSlot--slot"
 		
-		return ReactModule.createElement(View, config, {
+		return ReactModule.createElement(View, Data, {
 			SlideContainer = if UseFreeTrialChipRevealModuleResult.isSettled then ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				AutomaticSize = Enum.AutomaticSize.XY,
@@ -323,6 +330,6 @@ return function(Frame)
 			Close = Frame1
 		})
 	else
-		return ReactModule.createElement(View, config, { Chip = Element, Close = Frame1 })
+		return ReactModule.createElement(View, Data, { Chip = Element, Close = Frame1 })
 	end
 end

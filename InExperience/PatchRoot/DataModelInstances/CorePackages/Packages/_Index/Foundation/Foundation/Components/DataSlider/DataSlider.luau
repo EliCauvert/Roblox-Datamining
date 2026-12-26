@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ConstantsModule = require(Foundation.Constants)
 local InternalSliderModule = require(Foundation.Components.InternalSlider)
@@ -25,11 +28,11 @@ local SliderTypeModule = require(Foundation.Enums.SliderType)
 local SliderVariantModule = require(Foundation.Enums.SliderVariant)
 local VisibilityModule = require(Foundation.Enums.Visibility)
 
-local function _(p1): boolean
-	return p1 ~= nil and (p1.text ~= nil or p1.icon ~= nil)
+local function hasContent(Leading): boolean --[[ Line: 107 | Recovered 2 calls inlined by the compiler ]]
+	return Leading ~= nil and (Leading.text ~= nil or Leading.icon ~= nil)
 end
 
-local config = {
+local Data = {
 	isDisabled = false,
 	isContained = false,
 	testId = "--foundation-data-slider",
@@ -41,8 +44,8 @@ local config = {
 }
 
 return ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), SliderTypeModule (copy), DataSliderAccessoryPlacementModule (copy), UseTokensModule (copy), UseSliderVariantsModule (copy), SliderVariantModule (copy), UseSliderValueModule (copy), UseTextSizeModule (copy), UseIconSizeModule (copy), IconSizeModule (copy), UseScaledValueModule (copy), ReactModule (copy), GetDataSliderAccessoryFormModule (copy), GetKnobSizeModule (copy), SliderKnobModule (copy), SliderTrackModule (copy), InternalSliderModule (copy), DataSliderAccessoryModule (copy), WithCommonPropsModule (copy), ViewModule (copy), ConstantsModule (copy), TextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), SliderTypeModule (copy), DataSliderAccessoryPlacementModule (copy), UseTokensModule (copy), UseSliderVariantsModule (copy), SliderVariantModule (copy), UseSliderValueModule (copy), UseTextSizeModule (copy), UseIconSizeModule (copy), IconSizeModule (copy), UseScaledValueModule (copy), ReactModule (copy), GetDataSliderAccessoryFormModule (copy), GetKnobSizeModule (copy), SliderKnobModule (copy), SliderTrackModule (copy), InternalSliderModule (copy), DataSliderAccessoryModule (copy), WithCommonPropsModule (copy), ViewModule (copy), ConstantsModule (copy), TextModule (copy), hasContent (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local IsTypeMatch = p1.type == SliderTypeModule.Range
 	local AccessoryPlacement = WithDefaultsModuleResult.accessoryPlacement
 	local IsAccessoryPlacementMatch = AccessoryPlacement == DataSliderAccessoryPlacementModule.Sides
@@ -56,24 +59,24 @@ return ReactModule.forwardRef(function(p1, Ref)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(1)
 	local Leading = WithDefaultsModuleResult.leading
-	local HasText: boolean = Leading ~= nil and (Leading.text ~= nil or Leading.icon ~= nil)
-	local Leading1 = if HasText then WithDefaultsModuleResult.leading else nil
+	local HasContent: boolean = hasContent(Leading)
+	local Leading1 = if HasContent then WithDefaultsModuleResult.leading else nil
 	local Trailing = WithDefaultsModuleResult.trailing
-	local HasText1: boolean = Trailing ~= nil and (Trailing.text ~= nil or Trailing.icon ~= nil)
-	local Trailing1 = if HasText1 then WithDefaultsModuleResult.trailing else nil
+	local HasContent1: boolean = hasContent(Trailing)
+	local Trailing1 = if HasContent1 then WithDefaultsModuleResult.trailing else nil
 	local Accessories = {}
-	local list = { Leading1, Trailing1 }
-	local list1 = { UseTextSizeModuleResult, UseTextSizeModuleResult1 }
+	local List = { Leading1, Trailing1 }
+	local List1 = { UseTextSizeModuleResult, UseTextSizeModuleResult1 }
 	
 	for i = 1, 2 do
-		local Entry = list[i]
+		local Item = List[i]
 		
-		if Entry then
-			local Entry1 = list1[i]
+		if Item then
+			local Item1 = List1[i]
 			table.insert(Accessories, {
-				hasText = Entry.text ~= nil,
-				hasIcon = Entry.icon ~= nil,
-				textWidth = if Entry1 then Entry1.X else nil
+				hasText = Item.text ~= nil,
+				hasIcon = Item.icon ~= nil,
+				textWidth = if Item1 then Item1.X else nil
 			})
 		end
 	end

@@ -1,7 +1,12 @@
-﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 19.4ms ]]
+
+local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
 local Parent = SocialCarousel.Parent
 local ReactModule = require(Parent.React)
 local CollectionViewsModule = require(Parent.CollectionViews)
+local LocalizationModule = require(Parent.Localization)
+local FoundationModule = require(Parent.Foundation)
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local CollectionCarousel = CollectionViewsModule.CollectionCarousel
@@ -9,14 +14,14 @@ local UseCollectionLayoutParamsFunction = CollectionViewsModule.useCollectionLay
 local UseCollectionLayoutFunction = CollectionViewsModule.useCollectionLayout
 local UsePageSideMarginFunction = CollectionViewsModule.usePageSideMargin
 local CollectionItemSize = CollectionViewsModule.CollectionViewTypes.CollectionItemSize
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local TileComponentsModule = require(SocialCarousel.Common.TileComponents)
 local Tile = require(SocialCarousel.Common.Enums).Tile
 local ConstantsModule = require(SocialCarousel.Common.Constants)
 local UseSocialCarouselContextModule = require(SocialCarousel.Contexts.useSocialCarouselContext)
 local UseColdStartLayoutReadyModule = require(SocialCarousel.Hooks.useColdStartLayoutReady)
 local UseAddFriendsTileSeenImpressionModule = require(SocialCarousel.Hooks.useAddFriendsTileSeenImpression)
-local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
+local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseTilesSeenCollectionModule = require(SocialCarousel.Analytics.useTilesSeenCollection)
 local FFlagSocialCarouselShowLoadingSkeletonModule = require(SocialCarousel.Flags.FFlagSocialCarouselShowLoadingSkeleton)
 local FixCarouselTileSizeScaling = game:DefineFastFlag("FixCarouselTileSizeScaling", false)
@@ -34,32 +39,32 @@ local FFlagSocialCarouselXSmallTileTextModule = require(SocialCarousel.Flags.FFl
 local MarqueeScrollContext = require(SocialCarousel.Stores.MarqueeSession.MarqueeScrollContext).MarqueeScrollContext
 local UseCarouselMarquee = if FFlagSocialCarouselInGameTitleMarquee then require(SocialCarousel.Components.Carousel.useCarouselMarquee).useCarouselMarquee else nil
 
-local function _(Friend, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11)
+local function friendTileMarqueeProps(Friend, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11)
 	-- upvalues: Tile (copy)
 	if Friend == Tile.Friend and p2 ~= nil then
-		local P9 = p9 or p10
+		local p12 = p9 or p10
 		
-		return if p2[p1] == true then if p3 then "Paused" else "Playing" else "Idle", if p8 then p5 else nil, p4, if P9 then p6 else nil, if P9 then p7 else nil, if p10 then true else nil, p11
+		return if p2[p1] == true then if p3 then "Paused" else "Playing" else "Idle", if p8 then p5 else nil, p4, if p12 then p6 else nil, if p12 then p7 else nil, if p10 then true else nil, p11
 	else
 		return nil, nil, nil, nil, nil, nil, nil
 	end
 end
 
-local t = {}
-local config = {
+local T = {}
+local Map = {
 	[Tile.AddFriends] = "add-friends",
 	[Tile.ShareQR] = "share-qr",
 	[Tile.StartSquad] = "start-squad",
 	[Tile.Skeleton] = "skeleton"
 }
 
-local _ = function(List)
+local function findAddFriendsTileIndex(List)
 	-- upvalues: Tile (copy)
 	if List == nil then
 		return nil
 	end
-	for i, value in ipairs(List) do
-		if value and value.tileType == Tile.AddFriends then
+	for i, Value in ipairs(List) do
+		if Value and Value.tileType == Tile.AddFriends then
 			return i
 		end
 	end
@@ -67,7 +72,7 @@ local _ = function(List)
 end
 
 return function(p1)
-	-- upvalues: FFlagLuaAppCompositionAlways (copy), FixCarouselTileSizeScaling (copy), UseTokensFunction (copy), UseSocialCarouselContextModule (copy), UseTilesSeenCollectionModule (copy), ReactModule (copy), FFlagSocialCarouselShowLoadingSkeletonModule (copy), ConstantsModule (copy), UseLocalizationFunction (copy), UsePageSideMarginFunction (copy), UseCollectionLayoutParamsFunction (copy), CollectionItemSize (copy), FFlagSocialCarouselXXSmallTilesModule (copy), FFlagSocialCarouselXSmallTileTextModule (copy), RobloxAppHooksModule (copy), RobloxAppEnumsModule (copy), UseCollectionLayoutFunction (copy), UseColdStartLayoutReadyModule (copy), FFlagSocialCarouselLogNewFriendRequestsBadgeModule (copy), Tile (copy), UseAddFriendsTileSeenImpressionModule (copy), FFlagSocialCarouselInGameTitleMarquee (copy), UseCarouselMarquee (ref), FFlagSocialCarouselBuildPresence (copy), TileComponentsModule (copy), FFlagShowRequestsInCarouselForAllUsers (copy), config (copy), t (copy), CollectionCarousel (copy), FFlagLuaAppFriendsSortHeaderByPosition (copy), FFlagFlyoutHideFriendsHeaderModule (copy), FlyoutSidePanelIXP (copy), MarqueeScrollContext (copy)
+	-- upvalues: FFlagLuaAppCompositionAlways (copy), FixCarouselTileSizeScaling (copy), UseTokensFunction (copy), UseSocialCarouselContextModule (copy), UseTilesSeenCollectionModule (copy), ReactModule (copy), FFlagSocialCarouselShowLoadingSkeletonModule (copy), ConstantsModule (copy), UseLocalizationFunction (copy), UsePageSideMarginFunction (copy), UseCollectionLayoutParamsFunction (copy), CollectionItemSize (copy), FFlagSocialCarouselXXSmallTilesModule (copy), FFlagSocialCarouselXSmallTileTextModule (copy), RobloxAppHooksModule (copy), RobloxAppEnumsModule (copy), UseCollectionLayoutFunction (copy), UseColdStartLayoutReadyModule (copy), FFlagSocialCarouselLogNewFriendRequestsBadgeModule (copy), Tile (copy), UseAddFriendsTileSeenImpressionModule (copy), FFlagSocialCarouselInGameTitleMarquee (copy), UseCarouselMarquee (ref), FFlagSocialCarouselBuildPresence (copy), TileComponentsModule (copy), FFlagShowRequestsInCarouselForAllUsers (copy), Map (copy), T (copy), CollectionCarousel (copy), FFlagLuaAppFriendsSortHeaderByPosition (copy), FFlagFlyoutHideFriendsHeaderModule (copy), FlyoutSidePanelIXP (copy), MarqueeScrollContext (copy)
 	local FFlagLuaAppCompositionAlways1 = FFlagLuaAppCompositionAlways or p1.appCompositionEnabled
 	local UseTokensResult = if FixCarouselTileSizeScaling then UseTokensFunction() else nil
 	local UseSocialCarouselContextModuleResult = UseSocialCarouselContextModule()
@@ -110,8 +115,8 @@ return function(p1)
 			if Tiles == nil then
 				return nil
 			end
-			for i, tile in ipairs(Tiles) do
-				if tile and tile.tileType == Tile.AddFriends then
+			for i, Tile1 in ipairs(Tiles) do
+				if Tile1 and Tile1.tileType == Tile.AddFriends then
 					return i
 				end
 			end
@@ -120,7 +125,7 @@ return function(p1)
 		UseRefResult5 = ReactModule.useRef(nil)
 		local UseStateResult3
 		UseStateResult3, Callback = ReactModule.useState(nil)
-		UseAddFriendsTileSeenImpressionModule(if UseStateResult3 == nil or UseMemoResult == nil or UseStateResult3.startIndex > UseMemoResult or UseMemoResult > UseStateResult3.endIndex then nil else UseMemoResult)
+		UseAddFriendsTileSeenImpressionModule(if UseStateResult3 == nil or UseMemoResult == nil or not (UseStateResult3.startIndex <= UseMemoResult) or not (UseMemoResult <= UseStateResult3.endIndex) then nil else UseMemoResult)
 	end
 	ReactModule.useEffect(function()
 		-- upvalues: NewItemsPerRow1 (copy), UseRefResult3 (copy), UseRefResult2 (copy), UseRefResult4 (copy)
@@ -147,12 +152,12 @@ return function(p1)
 			end
 		end
 	end, {})
-	local XSMALLTILETEXTHEIGHT = if FFlagSocialCarouselXSmallTileTextModule and IsUseDeviceTypeResultMatch then ConstantsModule.XSMALL_TILE_TEXT_HEIGHT else ConstantsModule.TILE_TEXT_HEIGHT
+	local XsmallTileTextHeight = if FFlagSocialCarouselXSmallTileTextModule and IsUseDeviceTypeResultMatch then ConstantsModule.XSMALL_TILE_TEXT_HEIGHT else ConstantsModule.TILE_TEXT_HEIGHT
 	local UseResult1 = ReactModule.useCallback(function(p2)
-		-- upvalues: FixCarouselTileSizeScaling (upval), XSMALLTILETEXTHEIGHT (copy), UseTokensResult (copy)
-		return p2 + (if FixCarouselTileSizeScaling then XSMALLTILETEXTHEIGHT * UseTokensResult.Config.UI.Scale else XSMALLTILETEXTHEIGHT)
+		-- upvalues: FixCarouselTileSizeScaling (upval), XsmallTileTextHeight (copy), UseTokensResult (copy)
+		return p2 + (if FixCarouselTileSizeScaling then XsmallTileTextHeight * UseTokensResult.Config.UI.Scale else XsmallTileTextHeight)
 	end, {
-		if FFlagSocialCarouselXSmallTileTextModule then XSMALLTILETEXTHEIGHT else nil,
+		if FFlagSocialCarouselXSmallTileTextModule then XsmallTileTextHeight else nil,
 		if FFlagSocialCarouselXSmallTileTextModule and UseTokensResult then UseTokensResult.Config.UI.Scale else nil
 	})
 	local SelectionOrderBase = UseSocialCarouselContextModuleResult.selectionOrderBase
@@ -197,7 +202,101 @@ return function(p1)
 		ScrollContext = UseCarouselMarqueeResult.scrollContext
 	end
 	local IsFFlagLuaAppCompositionAlways = if FFlagSocialCarouselXXSmallTilesModule then IsUseDeviceTypeResultMatch and FFlagLuaAppCompositionAlways1 == true else nil
-	local UseResult2 = ReactModule.useCallback(function(StartIndex, EndIndex)
+	local UseResult2 = ReactModule.useCallback(function(p2, p3, p4)
+		-- upvalues: SelectionOrderBase (copy), FFlagSocialCarouselInGameTitleMarquee (upval), ActiveByIndex (ref), IsPaused (ref), MarqueeRunId (ref), OnMarqueeFinished (ref), OnManualMarqueeStart (ref), OnManualMarqueeEnd (ref), HandsOff (ref), DesktopEnabled (ref), ConsoleEnabled (ref), IsMarqueeShortTitlesEnabled (ref), Tile (upval), TileComponentsModule (upval), FFlagShowRequestsInCarouselForAllUsers (upval), UseRefResult1 (copy), UseTilesSeenCollectionModuleResult (copy), p1 (copy), IsFFlagLuaAppCompositionAlways (copy), Map (upval), UseSocialCarouselContextModuleResult (copy), ReactModule (upval)
+		local NewSelectionOrderBase = if SelectionOrderBase then SelectionOrderBase + p3 else nil
+		local v1: string? = nil
+		local v2 = nil
+		local v3 = nil
+		local v4 = nil
+		local v5 = nil
+		local v6 = nil
+		local v7 = nil
+		
+		if FFlagSocialCarouselInGameTitleMarquee then
+			local ActiveByIndex1 = ActiveByIndex
+			local IsPaused1 = IsPaused
+			local MarqueeRunId1 = MarqueeRunId
+			local OnMarqueeFinished1 = OnMarqueeFinished
+			local OnManualMarqueeStart1 = OnManualMarqueeStart
+			local OnManualMarqueeEnd1 = OnManualMarqueeEnd
+			local HandsOff1 = HandsOff
+			local DesktopEnabled1 = DesktopEnabled
+			local ConsoleEnabled1 = ConsoleEnabled
+			local IsMarqueeShortTitlesEnabled1 = IsMarqueeShortTitlesEnabled
+			local v8 = nil
+			local Paused = nil
+			local v9 = nil
+			local v10 = nil
+			local v11 = nil
+			local v12 = nil
+			local v13 = nil
+			
+			if p2.tileType == Tile.Friend and ActiveByIndex1 ~= nil then
+				local DesktopEnabled1_1 = DesktopEnabled1 or ConsoleEnabled1
+				Paused = if ActiveByIndex1[p3] == true then if IsPaused1 then "Paused" else "Playing" else "Idle"
+				v10 = if HandsOff1 then OnMarqueeFinished1 else nil
+				v12 = MarqueeRunId1
+				v13 = if DesktopEnabled1_1 then OnManualMarqueeStart1 else nil
+				v8 = if DesktopEnabled1_1 then OnManualMarqueeEnd1 else nil
+				v9 = if ConsoleEnabled1 then true else nil
+				v11 = IsMarqueeShortTitlesEnabled1
+			else
+				Paused = nil
+				v10 = nil
+				v12 = nil
+				v13 = nil
+				v8 = nil
+				v9 = nil
+				v11 = nil
+			end
+			v1 = Paused
+			v2 = v10
+			v3 = v12
+			v4 = v13
+			v5 = v8
+			v6 = v9
+			v7 = v11
+		end
+		local CloneElementResult = TileComponentsModule[p2.tileType](p2, p3, p4, NewSelectionOrderBase, function(p5, p6, p7)
+			-- upvalues: FFlagShowRequestsInCarouselForAllUsers (upval), UseRefResult1 (upval), UseTilesSeenCollectionModuleResult (upval), p1 (upval), p2 (copy)
+			if FFlagShowRequestsInCarouselForAllUsers and p7 then
+				local Current = UseRefResult1.current
+				
+				if Current.startIndex <= p6 and p6 <= Current.endIndex then
+					UseTilesSeenCollectionModuleResult.addTileToCollection(p5, p6, p7)
+				end
+			end
+			if p1.onTileContentChanged then
+				p1.onTileContentChanged(p5, p6, if FFlagShowRequestsInCarouselForAllUsers and p7 then p7 else p2)
+			end
+		end, IsFFlagLuaAppCompositionAlways, v1, v2, v3, v4, v5, v6, v7)
+		local Entry = Map[p2.tileType]
+		
+		if Entry then
+			local SortAnalyticsData = UseSocialCarouselContextModuleResult.sortAnalyticsData
+			CloneElementResult = ReactModule.cloneElement(CloneElementResult, {
+				testId = `--social-social-carousel-view-{Entry}-{UseSocialCarouselContextModuleResult.source or "carousel"}-{if SortAnalyticsData then SortAnalyticsData.sortIndex else 1}-{p17}`
+			})
+		end
+		return CloneElementResult, p2.tileType
+	end, {
+		SelectionOrderBase, IsFFlagLuaAppCompositionAlways, p1.onTileContentChanged,
+		UseSocialCarouselContextModuleResult.source,
+		UseSocialCarouselContextModuleResult.sortAnalyticsData,
+		if FFlagShowRequestsInCarouselForAllUsers then UseTilesSeenCollectionModuleResult else nil,
+		if FFlagSocialCarouselInGameTitleMarquee then ActiveByIndex else nil,
+		if FFlagSocialCarouselInGameTitleMarquee then IsPaused else nil,
+		if FFlagSocialCarouselInGameTitleMarquee then OnMarqueeFinished else nil,
+		if FFlagSocialCarouselInGameTitleMarquee then MarqueeRunId else nil,
+		if FFlagSocialCarouselInGameTitleMarquee then OnManualMarqueeStart else nil,
+		if FFlagSocialCarouselInGameTitleMarquee then OnManualMarqueeEnd else nil,
+		if FFlagSocialCarouselInGameTitleMarquee then HandsOff else nil,
+		if FFlagSocialCarouselInGameTitleMarquee then DesktopEnabled else nil,
+		if FFlagSocialCarouselInGameTitleMarquee then ConsoleEnabled else nil,
+		if FFlagSocialCarouselInGameTitleMarquee then IsMarqueeShortTitlesEnabled else nil
+	})
+	local UseResult3 = ReactModule.useCallback(function(StartIndex, EndIndex)
 		-- upvalues: FFlagSocialCarouselLogNewFriendRequestsBadgeModule (upval), Callback (ref), UseRefResult5 (ref), UseSocialCarouselContextModuleResult (copy), UseStateResult (copy), UseRefResult (copy), UseRefResult2 (copy), NewItemsPerRow1 (copy), UseRefResult1 (copy), UseTilesSeenCollectionModuleResult (copy)
 		if FFlagSocialCarouselLogNewFriendRequestsBadgeModule and Callback ~= nil and UseRefResult5 ~= nil then
 			local Current = UseRefResult5.current
@@ -236,15 +335,15 @@ return function(p1)
 	})
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FFlagSocialCarouselShowLoadingSkeletonModule (upval), NewItemsPerRow1 (copy), Tile (upval)
-		local t = {}
+		local T = {}
 		
 		if not FFlagSocialCarouselShowLoadingSkeletonModule then
-			return t
+			return T
 		end
 		for i = 1, (NewItemsPerRow1 or 5) + 1 do
-			t[i] = { id = "skeleton_" .. i, tileType = Tile.Skeleton }
+			T[i] = { id = "skeleton_" .. i, tileType = Tile.Skeleton }
 		end
-		return t
+		return T
 	end, { NewItemsPerRow1 })
 	local UseMemoResult1 = if IsLoading then UseMemoResult else UseSocialCarouselContextModuleResult.tiles
 	local Frame = ReactModule.createElement("Frame", {
@@ -262,101 +361,8 @@ return function(p1)
 			scrollingFrameRef = UseRefResult,
 			onContainerSizeChanged = UseResult,
 			title = UseLocalizationResult.friendsLabel,
-			items = if UseColdStartLayoutReadyModuleResult then UseMemoResult1 else t,
-			renderItem = ReactModule.useCallback(function(p2, p3, p4)
-				-- upvalues: SelectionOrderBase (copy), FFlagSocialCarouselInGameTitleMarquee (upval), ActiveByIndex (ref), IsPaused (ref), MarqueeRunId (ref), OnMarqueeFinished (ref), OnManualMarqueeStart (ref), OnManualMarqueeEnd (ref), HandsOff (ref), DesktopEnabled (ref), ConsoleEnabled (ref), IsMarqueeShortTitlesEnabled (ref), Tile (upval), TileComponentsModule (upval), FFlagShowRequestsInCarouselForAllUsers (upval), UseRefResult1 (copy), UseTilesSeenCollectionModuleResult (copy), p1 (copy), IsFFlagLuaAppCompositionAlways (copy), config (upval), UseSocialCarouselContextModuleResult (copy), ReactModule (upval)
-				local NewSelectionOrderBase = if SelectionOrderBase then SelectionOrderBase + p3 else nil
-				local v1: string? = nil
-				local v2 = nil
-				local v3 = nil
-				local v4 = nil
-				local v5 = nil
-				local v6 = nil
-				local v7 = nil
-				
-				if FFlagSocialCarouselInGameTitleMarquee then
-					local ActiveByIndex1 = ActiveByIndex
-					local IsPaused1 = IsPaused
-					local MarqueeRunId1 = MarqueeRunId
-					local OnMarqueeFinished1 = OnMarqueeFinished
-					local OnManualMarqueeStart1 = OnManualMarqueeStart
-					local OnManualMarqueeEnd1 = OnManualMarqueeEnd
-					local HandsOff1 = HandsOff
-					local DesktopEnabled1 = DesktopEnabled
-					local ConsoleEnabled1 = ConsoleEnabled
-					local IsMarqueeShortTitlesEnabled1 = IsMarqueeShortTitlesEnabled
-					local v8 = nil
-					local Paused = nil
-					local v9 = nil
-					local v10 = nil
-					local v11 = nil
-					local v12 = nil
-					local v13 = nil
-					
-					if p2.tileType == Tile.Friend and ActiveByIndex1 ~= nil then
-						local DesktopEnabled1_1 = DesktopEnabled1 or ConsoleEnabled1
-						Paused = if ActiveByIndex1[p3] == true then if IsPaused1 then "Paused" else "Playing" else "Idle"
-						v10 = if HandsOff1 then OnMarqueeFinished1 else nil
-						v12 = MarqueeRunId1
-						v13 = if DesktopEnabled1_1 then OnManualMarqueeStart1 else nil
-						v8 = if DesktopEnabled1_1 then OnManualMarqueeEnd1 else nil
-						v9 = if ConsoleEnabled1 then true else nil
-						v11 = IsMarqueeShortTitlesEnabled1
-					else
-						Paused = nil
-						v10 = nil
-						v12 = nil
-						v13 = nil
-						v8 = nil
-						v9 = nil
-						v11 = nil
-					end
-					v1 = Paused
-					v2 = v10
-					v3 = v12
-					v4 = v13
-					v5 = v8
-					v6 = v9
-					v7 = v11
-				end
-				local CloneElementResult = TileComponentsModule[p2.tileType](p2, p3, p4, NewSelectionOrderBase, function(p5, p6, p7)
-					-- upvalues: FFlagShowRequestsInCarouselForAllUsers (upval), UseRefResult1 (upval), UseTilesSeenCollectionModuleResult (upval), p1 (upval), p2 (copy)
-					if FFlagShowRequestsInCarouselForAllUsers and p7 then
-						local Current = UseRefResult1.current
-						
-						if Current.startIndex <= p6 and p6 <= Current.endIndex then
-							UseTilesSeenCollectionModuleResult.addTileToCollection(p5, p6, p7)
-						end
-					end
-					if p1.onTileContentChanged then
-						p1.onTileContentChanged(p5, p6, if FFlagShowRequestsInCarouselForAllUsers and p7 then p7 else p2)
-					end
-				end, IsFFlagLuaAppCompositionAlways, v1, v2, v3, v4, v5, v6, v7)
-				local Entry = config[p2.tileType]
-				
-				if Entry then
-					local SortAnalyticsData = UseSocialCarouselContextModuleResult.sortAnalyticsData
-					CloneElementResult = ReactModule.cloneElement(CloneElementResult, {
-						testId = `--social-social-carousel-view-{Entry}-{UseSocialCarouselContextModuleResult.source or "carousel"}-{if SortAnalyticsData then SortAnalyticsData.sortIndex else 1}-{p17}`
-					})
-				end
-				return CloneElementResult, p2.tileType
-			end, {
-				SelectionOrderBase, IsFFlagLuaAppCompositionAlways, p1.onTileContentChanged,
-				UseSocialCarouselContextModuleResult.source,
-				UseSocialCarouselContextModuleResult.sortAnalyticsData,
-				if FFlagShowRequestsInCarouselForAllUsers then UseTilesSeenCollectionModuleResult else nil,
-				if FFlagSocialCarouselInGameTitleMarquee then ActiveByIndex else nil,
-				if FFlagSocialCarouselInGameTitleMarquee then IsPaused else nil,
-				if FFlagSocialCarouselInGameTitleMarquee then OnMarqueeFinished else nil,
-				if FFlagSocialCarouselInGameTitleMarquee then MarqueeRunId else nil,
-				if FFlagSocialCarouselInGameTitleMarquee then OnManualMarqueeStart else nil,
-				if FFlagSocialCarouselInGameTitleMarquee then OnManualMarqueeEnd else nil,
-				if FFlagSocialCarouselInGameTitleMarquee then HandsOff else nil,
-				if FFlagSocialCarouselInGameTitleMarquee then DesktopEnabled else nil,
-				if FFlagSocialCarouselInGameTitleMarquee then ConsoleEnabled else nil,
-				if FFlagSocialCarouselInGameTitleMarquee then IsMarqueeShortTitlesEnabled else nil
-			}),
+			items = if UseColdStartLayoutReadyModuleResult then UseMemoResult1 else T,
+			renderItem = UseResult2,
 			getItemHeight = UseResult1,
 			collectionItemSize = if FFlagLuaAppCompositionAlways1 then CollectionItemSize.XSmall else nil,
 			numColumns = if FFlagLuaAppCompositionAlways1 then if FFlagSocialCarouselXXSmallTilesModule and IsUseDeviceTypeResultMatch then NewItemsPerRow else nil else UseCollectionLayoutParamsResult.numColumns,
@@ -365,7 +371,7 @@ return function(p1)
 			sideMargin = if FFlagLuaAppCompositionAlways1 then nil else UseCollectionLayoutParamsResult.sideMargin,
 			maxItemsToShow = UseCollectionLayoutParamsResult.maxTilesToShow,
 			thresholdFromEnd = UseCollectionLayoutParamsResult.loadMoreThreshold,
-			onViewableItemsChanged = if IsLoading or not UseColdStartLayoutReadyModuleResult then nil else UseResult2,
+			onViewableItemsChanged = if IsLoading or not UseColdStartLayoutReadyModuleResult then nil else UseResult3,
 			onChangeCanvasPosition = if UseSocialCarouselContextModuleResult.unifiedLogging and not IsLoading and UseColdStartLayoutReadyModuleResult then UseSocialCarouselContextModuleResult.unifiedLogging.onCollectionViewabilityChanged else nil,
 			onActivateHeader = p1.onActivateHeader,
 			headerComponent = if FFlagLuaAppFriendsSortHeaderByPosition then if UseSocialCarouselContextModuleResult.hideCarouselHeader then ReactModule.createElement(ReactModule.Fragment, nil, {}) else nil elseif UseSocialCarouselContextModuleResult.hideCarouselHeader or FFlagFlyoutHideFriendsHeaderModule and FlyoutSidePanelIXP.isFriendsSortHeaderHiddenInFlyoutIxp() then ReactModule.createElement(ReactModule.Fragment, nil, {}) else nil
@@ -373,5 +379,9 @@ return function(p1)
 		ScreenSizeImpressionsTracker = if UseSocialCarouselContextModuleResult.unifiedLogging and UseColdStartLayoutReadyModuleResult then UseSocialCarouselContextModuleResult.unifiedLogging.renderImpressionsTrackerComponent(UseRefResult) else nil
 	})
 	
-	return if ScrollContext == nil then Frame else ReactModule.createElement(MarqueeScrollContext.Provider, { value = ScrollContext }, { Carousel = Frame })
+	if ScrollContext == nil then
+		return Frame
+	else
+		return ReactModule.createElement(MarqueeScrollContext.Provider, { value = ScrollContext }, { Carousel = Frame })
+	end
 end

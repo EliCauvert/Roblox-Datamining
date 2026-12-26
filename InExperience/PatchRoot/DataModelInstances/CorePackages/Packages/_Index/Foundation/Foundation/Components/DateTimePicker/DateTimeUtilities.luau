@@ -1,7 +1,10 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local LocalizationService = require(Foundation.Utility.Wrappers).Services.LocalizationService
 local TranslatorModule = require(Foundation.Utility.Localization.Translator)
-local MonthMap = {
+local Map = {
 	[1] = TranslatorModule:FormatByKey("CommonUI.Controls.Label.January"),
 	[2] = TranslatorModule:FormatByKey("CommonUI.Controls.Label.February"),
 	[3] = TranslatorModule:FormatByKey("CommonUI.Controls.Label.March"),
@@ -15,7 +18,7 @@ local MonthMap = {
 	[11] = TranslatorModule:FormatByKey("CommonUI.Controls.Label.November"),
 	[12] = TranslatorModule:FormatByKey("CommonUI.Controls.Label.December")
 }
-local Weekdays = {
+local Map1 = {
 	[1] = TranslatorModule:FormatByKey("CommonUI.Controls.Label.SundayAbbreviated"),
 	[2] = TranslatorModule:FormatByKey("CommonUI.Controls.Label.MondayAbbreviated"),
 	[3] = TranslatorModule:FormatByKey("CommonUI.Controls.Label.TuesdayAbbreviated"),
@@ -26,11 +29,11 @@ local Weekdays = {
 }
 
 local function getDaysInMonth(p1, p2: number)
-	local list = {
+	local List = {
 		31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31
 	}
 	
-	return if p1 == 2 and (p2 % 4 == 0 and p2 % 100 ~= 0 or p2 % 400 == 0) then 29 else list[p1]
+	return if p1 == 2 and (p2 % 4 == 0 and p2 % 100 ~= 0 or p2 % 400 == 0) then 29 else List[p1]
 end
 
 local function getHoursAndMinutesFromString(Text: string)
@@ -58,10 +61,10 @@ local function getHoursAndMinutesFromString(Text: string)
 		local Number2: number? = tonumber(Match1)
 		local Number3: number? = tonumber(Match2_1)
 		
-		if Number2 and Number3 and Number2 >= 0 and Number2 <= 23 and Number3 >= 0 and Number3 <= 59 then
-			return Number2, Number3
-		else
+		if not Number2 or not Number3 or Number2 < 0 or Number2 > 23 or Number3 < 0 or Number3 > 59 then
 			return nil
+		else
+			return Number2, Number3
 		end
 	end
 end
@@ -102,8 +105,6 @@ return {
 					return DateTime.fromLocalTime(tonumber(DDDD3), tonumber(DDDD), tonumber(DDDD2), HoursAndMinutesFromString, HoursAndMinutesFromString2, 0)
 				elseif v1 ~= 5 then
 					error("Invalid date format: " .. S1)
-					
-					return
 				else
 					local DD, DD2, DD3 = S1:match("^(%d%d%d%d)[/%.%-](%d%d)[/%.%-](%d%d)$")
 					
@@ -132,18 +133,18 @@ return {
 		
 		return _DateTime and tonumber((_DateTime:FormatLocalTime("d", "en-us"))) or 0
 	end,
-	getNextMonthInfo = function(p1: number, p2: number)
-		if p1 == 12 then
-			return 1, p2 + 1
+	getNextMonthInfo = function(A: number, B: number)
+		if A == 12 then
+			return 1, B + 1
 		else
-			return p1 + 1, p2
+			return A + 1, B
 		end
 	end,
-	getPrevMonthInfo = function(p1: number, p2: number)
-		if p1 == 1 then
-			return 12, p2 - 1
+	getPrevMonthInfo = function(A: number, B: number)
+		if A == 1 then
+			return 12, B - 1
 		else
-			return p1 - 1, p2
+			return A - 1, B
 		end
 	end,
 	isDateWithinRange = function(p1, p2): boolean
@@ -156,7 +157,7 @@ return {
 		
 		return UnixTimestamp <= UnixTimestamp2 and UnixTimestamp2 <= UnixTimestamp1
 	end,
-	monthMap = MonthMap,
+	monthMap = Map,
 	roundDownToNearestMinute = function(p1)
 		local LocalTime = p1:ToLocalTime()
 		
@@ -170,5 +171,5 @@ return {
 	toLocalTime = function(p1)
 		return (p1:ToLocalTime())
 	end,
-	weekdays = Weekdays
+	weekdays = Map1
 }

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProfileInsights").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local Parent = script:FindFirstAncestor("ProfileInsights").Parent
 local CryoModule = require(Parent.Cryo)
 local CreateSignalFunction = require(Parent.Signals).createSignal
 local FFlagPlayerSearchEnableOnlineFrequents = require(Parent.SharedFlags).FFlagPlayerSearchEnableOnlineFrequents
@@ -7,11 +10,11 @@ local FFlagProfileInsightsKeyByRankingStrategy = require(Parent.SharedFlags).FFl
 local FFlagTrustedFriendCandidatesSection = require(Parent.SharedFlags).FFlagTrustedFriendCandidatesSection
 local FFlagCoplayHistoryGameJoinCard = require(Parent.SharedFlags).FFlagCoplayHistoryGameJoinCard
 
-local function _(p1): boolean
-	return p1 ~= nil and p1 ~= -1
+local function hasNumberValue(FriendRequestOriginSource): boolean --[[ Line: 53 | Recovered 4 calls inlined by the compiler ]]
+	return FriendRequestOriginSource ~= nil and FriendRequestOriginSource ~= -1
 end
 
-local config = {
+local Data = {
 	mutualFriendInsight = {
 		field = "mutualFriends",
 		hasValue = function(p1): boolean
@@ -33,32 +36,34 @@ local config = {
 	friendshipAgeInsight = {
 		field = "friendshipAgeUnixSeconds",
 		hasValue = function(p1): boolean
+			-- upvalues: hasNumberValue (copy)
 			local FriendshipAgeUnixSeconds = p1.friendshipAgeUnixSeconds
 			
-			return FriendshipAgeUnixSeconds ~= nil and FriendshipAgeUnixSeconds ~= -1
+			return hasNumberValue(FriendshipAgeUnixSeconds)
 		end
 	},
 	friendRequestOriginInsight = {
 		field = "friendRequestOriginSource",
 		hasValue = function(p1): boolean
-			-- upvalues: FFlagTrustedFriendCandidatesSection (copy)
+			-- upvalues: FFlagTrustedFriendCandidatesSection (copy), hasNumberValue (copy)
 			if FFlagTrustedFriendCandidatesSection then
 				local FriendRequestOriginSource = p1.friendRequestOriginSource
 				
-				return FriendRequestOriginSource ~= nil and FriendRequestOriginSource ~= -1
+				return hasNumberValue(FriendRequestOriginSource)
 			else
 				local FriendRequestOriginSource = p1.friendRequestOriginSource
 				
-				return FriendRequestOriginSource ~= nil and FriendRequestOriginSource ~= -1
+				return hasNumberValue(FriendRequestOriginSource)
 			end
 		end
 	},
 	accountCreationDateInsight = {
 		field = "accountCreationDateUnixSeconds",
 		hasValue = function(p1): boolean
+			-- upvalues: hasNumberValue (copy)
 			local AccountCreationDateUnixSeconds = p1.accountCreationDateUnixSeconds
 			
-			return AccountCreationDateUnixSeconds ~= nil and AccountCreationDateUnixSeconds ~= -1
+			return hasNumberValue(AccountCreationDateUnixSeconds)
 		end
 	},
 	accountLocationInsight = {
@@ -78,13 +83,13 @@ local config = {
 }
 
 local function getRankedInsightKeys(ProfileInsights, p1)
-	-- upvalues: config (copy)
+	-- upvalues: Data (copy)
 	local List = {}
 	
-	for _, profileInsight in ProfileInsights do
-		for i, value in config do
-			if profileInsight[i] and value and table.find(List, value.field) == nil and value.hasValue(p1) then
-				table.insert(List, value.field)
+	for _, ProfileInsight in ProfileInsights do
+		for i, Entry in Data do
+			if ProfileInsight[i] and Entry and table.find(List, Entry.field) == nil and Entry.hasValue(p1) then
+				table.insert(List, Entry.field)
 			end
 		end
 	end
@@ -93,7 +98,7 @@ end
 
 local function createProfileInsight(UserId, p2)
 	-- upvalues: CryoModule (copy), FFlagPlayerSearchEnableOnlineFrequents (copy), FFlagCoplayHistoryGameJoinCard (copy), FFlagProfileInsightsParseClassmates (copy), FFlagProfileInsightsKeyByRankingStrategy (copy), getRankedInsightKeys (copy)
-	local config = {
+	local Data = {
 		targetUserId = "",
 		isOfflineFrequents = false,
 		userId = UserId,
@@ -101,15 +106,15 @@ local function createProfileInsight(UserId, p2)
 	}
 	
 	if not p2 or type(p2) ~= "table" then
-		return config
+		return Data
 	end
 	if p2.targetUser then
-		config.targetUserId = tostring(p2.targetUser)
+		Data.targetUserId = tostring(p2.targetUser)
 	end
-	for _, profileInsight in p2.profileInsights do
-		if profileInsight.mutualFriendInsight and profileInsight.mutualFriendInsight.mutualFriends then
-			local MutualFriends = profileInsight.mutualFriendInsight.mutualFriends
-			config.mutualFriends = CryoModule.List.foldLeft(CryoModule.Dictionary.keys(MutualFriends), function(List, Id)
+	for _, ProfileInsight in p2.profileInsights do
+		if ProfileInsight.mutualFriendInsight and ProfileInsight.mutualFriendInsight.mutualFriends then
+			local MutualFriends = ProfileInsight.mutualFriendInsight.mutualFriends
+			Data.mutualFriends = CryoModule.List.foldLeft(CryoModule.Dictionary.keys(MutualFriends), function(List, Id)
 				-- upvalues: MutualFriends (copy)
 				local MutualFriend = MutualFriends[Id]
 				table.insert(List, {
@@ -121,54 +126,54 @@ local function createProfileInsight(UserId, p2)
 				return List
 			end, {})
 		end
-		if profileInsight.offlineFrequentsInsight then
-			config.isOfflineFrequents = profileInsight.offlineFrequentsInsight.havePlayedTogether
+		if ProfileInsight.offlineFrequentsInsight then
+			Data.isOfflineFrequents = ProfileInsight.offlineFrequentsInsight.havePlayedTogether
 		end
-		if FFlagPlayerSearchEnableOnlineFrequents and profileInsight.playedTogetherInsight then
-			local PlayedTogetherInsight = profileInsight.playedTogetherInsight
-			config.isOfflineFrequents = config.isOfflineFrequents or PlayedTogetherInsight.havePlayedTogether
+		if FFlagPlayerSearchEnableOnlineFrequents and ProfileInsight.playedTogetherInsight then
+			local PlayedTogetherInsight = ProfileInsight.playedTogetherInsight
+			Data.isOfflineFrequents = Data.isOfflineFrequents or PlayedTogetherInsight.havePlayedTogether
 		end
 		if FFlagCoplayHistoryGameJoinCard then
-			local PlayedTogetherInsight = profileInsight.playedTogetherInsight
+			local PlayedTogetherInsight = ProfileInsight.playedTogetherInsight
 			
 			if PlayedTogetherInsight and PlayedTogetherInsight.havePlayedTogether then
 				local Number: number? = tonumber(PlayedTogetherInsight.mostFrequentUniverseId)
 				
 				if Number ~= nil and Number > 0 then
-					config.mostFrequentUniverseId = tostring(PlayedTogetherInsight.mostFrequentUniverseId)
+					Data.mostFrequentUniverseId = tostring(PlayedTogetherInsight.mostFrequentUniverseId)
 				end
 			end
 		end
-		if profileInsight.friendshipAgeInsight then
-			local FriendshipAgeInsight = profileInsight.friendshipAgeInsight
-			config.friendshipAgeUnixSeconds = FriendshipAgeInsight.friendsSinceDateTime and FriendshipAgeInsight.friendsSinceDateTime.seconds or -1
+		if ProfileInsight.friendshipAgeInsight then
+			local FriendshipAgeInsight = ProfileInsight.friendshipAgeInsight
+			Data.friendshipAgeUnixSeconds = FriendshipAgeInsight.friendsSinceDateTime and FriendshipAgeInsight.friendsSinceDateTime.seconds or -1
 		end
-		if profileInsight.friendRequestOriginInsight then
-			config.friendRequestOriginSource = profileInsight.friendRequestOriginInsight.friendRequestOriginSource or -1
+		if ProfileInsight.friendRequestOriginInsight then
+			Data.friendRequestOriginSource = ProfileInsight.friendRequestOriginInsight.friendRequestOriginSource or -1
 		end
-		if profileInsight.accountCreationDateInsight then
-			local AccountCreationDateInsight = profileInsight.accountCreationDateInsight
-			config.accountCreationDateUnixSeconds = AccountCreationDateInsight.accountCreatedDateTime and AccountCreationDateInsight.accountCreatedDateTime.seconds or -1
+		if ProfileInsight.accountCreationDateInsight then
+			local AccountCreationDateInsight = ProfileInsight.accountCreationDateInsight
+			Data.accountCreationDateUnixSeconds = AccountCreationDateInsight.accountCreatedDateTime and AccountCreationDateInsight.accountCreatedDateTime.seconds or -1
 		end
-		if profileInsight.accountLocationInsight then
-			local AccountLocationInsight = profileInsight.accountLocationInsight
-			config.localizedCountryName = AccountLocationInsight and AccountLocationInsight.localizedCountryName or ""
+		if ProfileInsight.accountLocationInsight then
+			local AccountLocationInsight = ProfileInsight.accountLocationInsight
+			Data.localizedCountryName = AccountLocationInsight and AccountLocationInsight.localizedCountryName or ""
 		end
-		if FFlagProfileInsightsParseClassmates and profileInsight.classmatesInsight then
-			config.isClassmate = profileInsight.classmatesInsight.isClassmate == true
+		if FFlagProfileInsightsParseClassmates and ProfileInsight.classmatesInsight then
+			Data.isClassmate = ProfileInsight.classmatesInsight.isClassmate == true
 		end
-		if profileInsight.accountCreationDateInsight then
-			local AccountCreationDateInsight = profileInsight.accountCreationDateInsight
+		if ProfileInsight.accountCreationDateInsight then
+			local AccountCreationDateInsight = ProfileInsight.accountCreationDateInsight
 			
 			if AccountCreationDateInsight and AccountCreationDateInsight.namespace and AccountCreationDateInsight.verifiedAgeBandLabel then
-				config.userAgeVerifiedBracket = `{AccountCreationDateInsight.namespace}.{AccountCreationDateInsight.verifiedAgeBandLabel}`
+				Data.userAgeVerifiedBracket = `{AccountCreationDateInsight.namespace}.{AccountCreationDateInsight.verifiedAgeBandLabel}`
 			end
 		end
 	end
 	if FFlagProfileInsightsKeyByRankingStrategy then
-		config.rankedInsightKeys = getRankedInsightKeys(p2.profileInsights, config)
+		Data.rankedInsightKeys = getRankedInsightKeys(p2.profileInsights, Data)
 	end
-	return config
+	return Data
 end
 
 return {
@@ -188,8 +193,8 @@ return {
 		if not List or type(List) ~= "table" then
 			return List1
 		end
-		for _, value in List do
-			table.insert(List1, (createProfileInsight(value.targetUser, value)))
+		for _, Value in List do
+			table.insert(List1, (createProfileInsight(Value.targetUser, Value)))
 		end
 		return List1
 	end,

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script.Parent.Parent
 local LlamaModule = require(Parent.Parent.llama)
 local _ = require(Parent.roduxFriendsTypes)
 local GetDeepValueModule = require(Parent.getDeepValue)
@@ -13,6 +16,8 @@ return function(p1)
 	
 	return function(p2, p3)
 		-- upvalues: GetDeepValueModule (upval), KeyPath (copy), LlamaModule (upval), v4 (upval)
-		return LlamaModule.List.sort(LlamaModule.Dictionary.values(GetDeepValueModule(p2, string.format("%s.recommendations.byUserId.%s", KeyPath, p3)) or {}), v4)
+		local DeepValueModule = GetDeepValueModule(p2, string.format("%s.recommendations.byUserId.%s", KeyPath, p3)) or {}
+		
+		return LlamaModule.List.sort(LlamaModule.Dictionary.values(DeepValueModule), v4)
 	end
 end

@@ -1,14 +1,18 @@
-﻿local CoreModule = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Module = {}
 local Parent = script.Parent.Parent
 local Object = require(Parent.Parent.LuauPolyfill).Object
-local DEV = require(Parent.utilities).DEV
-require(Parent.jsutils.invariant).invariant(typeof(DEV) == "boolean", (tostring(DEV)))
-CoreModule.empty = require(script.empty).empty
-CoreModule.from = require(script.from).from
-CoreModule.split = require(script.split).split
-CoreModule.concat = require(script.concat).concat
-CoreModule.execute = require(script.execute).execute
-CoreModule.ApolloLink = require(script.ApolloLink).ApolloLink
-Object.assign(CoreModule, (require(script.types)))
+local InvariantFunction: (any, any) -> () = require(Parent.jsutils.invariant).invariant
+local Dev = require(Parent.utilities).DEV
+InvariantFunction(typeof(Dev) == "boolean", (tostring(Dev)))
+Module.empty = require(script.empty).empty
+Module.from = require(script.from).from
+Module.split = require(script.split).split
+Module.concat = require(script.concat).concat
+Module.execute = require(script.execute).execute
+Module.ApolloLink = require(script.ApolloLink).ApolloLink
+Object.assign(Module, (require(script.types)))
 
-return CoreModule
+return Module

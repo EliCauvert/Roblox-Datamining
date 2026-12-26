@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local HttpService = game:GetService("HttpService")
 local GuiService = game:GetService("GuiService")
 local _ = game:GetService("ContentProvider")
@@ -15,7 +18,7 @@ local TrackerPromptNewCopyForCameraPerformanceEnabled = game:DefineFastFlag("Tra
 local CameraUnavailableUrl = game:DefineFastString("CameraUnavailableUrl", "https://help.roblox.com/hc/articles/17877687557396")
 local TrackerPrompt = RoactModule.PureComponent:extend("TrackerPrompt")
 TrackerPrompt.validateProps = TModule.strictInterface({ promptType = TModule.optional(TModule.string) })
-local config = {
+local Map = {
 	[TrackerPromptTypeModule.None] = "",
 	[TrackerPromptTypeModule.VideoNoPermission] = RobloxTranslatorModule:FormatByKey("Feature.FaceChat.Heading.UnableToAccessCamera"),
 	[TrackerPromptTypeModule.NotAvailable] = RobloxTranslatorModule:FormatByKey("Feature.FaceChat.Heading.NotAvailable"),
@@ -26,7 +29,7 @@ local config = {
 	[TrackerPromptTypeModule.UnsupportedDevice] = RobloxTranslatorModule:FormatByKey("Feature.FaceChat.Heading.NotAvailable"),
 	[TrackerPromptTypeModule.CameraUnavailable] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.CameraUnavailable")
 }
-local config1 = {
+local Map1 = {
 	[TrackerPromptTypeModule.None] = "",
 	[TrackerPromptTypeModule.VideoNoPermission] = RobloxTranslatorModule:FormatByKey("Feature.FaceChat.Subtitle.UnableToAccessCamera"),
 	[TrackerPromptTypeModule.NotAvailable] = RobloxTranslatorModule:FormatByKey("Feature.FaceChat.Subtitle.NotAvailable"),
@@ -53,7 +56,7 @@ function TrackerPrompt.init(p1)
 end
 
 function TrackerPrompt.render(p1)
-	-- upvalues: RoactModule (copy), TrackerPromptTypeModule (copy), Toast (copy), Images (copy), config (copy), config1 (copy), openWebview (copy), CameraUnavailableUrl (copy), RenderWithCoreScriptsStyleProviderModule (copy)
+	-- upvalues: RoactModule (copy), TrackerPromptTypeModule (copy), Toast (copy), Images (copy), Map (copy), Map1 (copy), openWebview (copy), CameraUnavailableUrl (copy), RenderWithCoreScriptsStyleProviderModule (copy)
 	p1.promptType = p1.props.promptType
 	
 	return RoactModule.createElement("ScreenGui", {
@@ -69,8 +72,8 @@ function TrackerPrompt.render(p1)
 					duration = 8,
 					toastContent = {
 						iconImage = Images["icons/status/alert"],
-						toastTitle = config[p1.promptType],
-						toastSubtitle = config1[p1.promptType],
+						toastTitle = Map[p1.promptType],
+						toastSubtitle = Map1[p1.promptType],
 						onDismissed = function() end,
 						onActivated = function()
 							-- upvalues: p1 (copy), TrackerPromptTypeModule (upval), openWebview (upval), CameraUnavailableUrl (upval)

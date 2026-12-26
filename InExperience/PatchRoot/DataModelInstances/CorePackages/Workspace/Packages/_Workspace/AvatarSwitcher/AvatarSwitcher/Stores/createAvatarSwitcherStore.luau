@@ -1,4 +1,7 @@
-﻿local AvatarEditorService = game:GetService("AvatarEditorService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local AvatarEditorService = game:GetService("AvatarEditorService")
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -69,20 +72,20 @@ return function()
 			List = {}
 			
 			if Result.Assets then
-				for _, asset in Result.Assets do
-					table.insert(List, asset.Id)
+				for _, Asset in Result.Assets do
+					table.insert(List, Asset.Id)
 				end
 			end
 		end
-		local config = {
+		local Data = {
 			id = Result.Id,
 			name = Result.Name,
 			rigType = if Result.PlayerAvatarType == "R6" then Enum.HumanoidRigType.R6 else Enum.HumanoidRigType.R15,
 			assetIds = if FFlagAvatarSwitcherAccurateAvatarWarning then List else nil
 		}
 		Signal2_1(function(p1)
-			-- upvalues: CryoModule (upval), OutfitId (copy), config (copy)
-			return CryoModule.Dictionary.join(p1, { [OutfitId] = config })
+			-- upvalues: CryoModule (upval), OutfitId (copy), Data (copy)
+			return CryoModule.Dictionary.join(p1, { [OutfitId] = Data })
 		end)
 	end
 	
@@ -133,8 +136,8 @@ return function()
 				-- upvalues: CurrentPage (copy)
 				local Copy = table.clone(Tbl)
 				
-				for _, value in CurrentPage do
-					table.insert(Copy, { id = value.Id, name = value.Name })
+				for _, Value in CurrentPage do
+					table.insert(Copy, { id = Value.Id, name = Value.Name })
 				end
 				return Copy
 			end)
@@ -173,35 +176,35 @@ return function()
 			end
 			local AvatarInventoryItems = Result.avatarInventoryItems or {}
 			local List1 = {}
-			local t = {}
+			local T = {}
 			local SignalResult = Signal8(false)
 			
-			for _, avatarInventoryItem in AvatarInventoryItems do
-				if avatarInventoryItem.availabilityStatus ~= InventoryItemAvailability.PartiallyAvailableWithUnavailableSubitems then
-					local R6 = if avatarInventoryItem.outfitDetail and avatarInventoryItem.outfitDetail.playerAvatarType == "R6" then Enum.HumanoidRigType.R6 else Enum.HumanoidRigType.R15
+			for _, AvatarInventoryItem in AvatarInventoryItems do
+				if AvatarInventoryItem.availabilityStatus ~= InventoryItemAvailability.PartiallyAvailableWithUnavailableSubitems then
+					local R6 = if AvatarInventoryItem.outfitDetail and AvatarInventoryItem.outfitDetail.playerAvatarType == "R6" then Enum.HumanoidRigType.R6 else Enum.HumanoidRigType.R15
 					local IsRMatch: boolean = SignalResult == Enum.HumanoidRigType.R6 and R6 == Enum.HumanoidRigType.R15
-					local IsAvailabilityStatusMatch = if FFlagAvatarSwitcherExpiredItemsWarning then avatarInventoryItem.availabilityStatus == InventoryItemAvailability.PartiallyAvailableWithExpiredSubitems else nil
+					local IsAvailabilityStatusMatch = if FFlagAvatarSwitcherExpiredItemsWarning then AvatarInventoryItem.availabilityStatus == InventoryItemAvailability.PartiallyAvailableWithExpiredSubitems else nil
 					local List = nil
 					
 					if FFlagAvatarSwitcherAccurateAvatarWarning then
 						List = {}
 						
-						if avatarInventoryItem.outfitDetail and avatarInventoryItem.outfitDetail.assets then
-							for _, asset in avatarInventoryItem.outfitDetail.assets do
-								table.insert(List, asset.id)
+						if AvatarInventoryItem.outfitDetail and AvatarInventoryItem.outfitDetail.assets then
+							for _, Asset in AvatarInventoryItem.outfitDetail.assets do
+								table.insert(List, Asset.id)
 							end
 						end
 					end
 					table.insert(List1, {
-						id = avatarInventoryItem.itemId,
-						name = avatarInventoryItem.itemName,
+						id = AvatarInventoryItem.itemId,
+						name = AvatarInventoryItem.itemName,
 						hasWarning = if FFlagAvatarSwitcherExpiredItemsWarning then IsRMatch or IsAvailabilityStatusMatch else IsRMatch
 					})
-					t[avatarInventoryItem.itemId] = {
-						id = avatarInventoryItem.itemId,
-						name = avatarInventoryItem.itemName,
+					T[AvatarInventoryItem.itemId] = {
+						id = AvatarInventoryItem.itemId,
+						name = AvatarInventoryItem.itemName,
 						rigType = R6,
-						availabilityStatus = if FFlagAvatarSwitcherExpiredItemsWarning then avatarInventoryItem.availabilityStatus else nil,
+						availabilityStatus = if FFlagAvatarSwitcherExpiredItemsWarning then AvatarInventoryItem.availabilityStatus else nil,
 						assetIds = if FFlagAvatarSwitcherAccurateAvatarWarning then List else nil
 					}
 				end
@@ -211,12 +214,10 @@ return function()
 				return CryoModule.List.join(p1, List1)
 			end)
 			Signal2_1(function(p1)
-				-- upvalues: CryoModule (upval), t (copy)
-				return CryoModule.Dictionary.join(p1, t)
+				-- upvalues: CryoModule (upval), T (copy)
+				return CryoModule.Dictionary.join(p1, T)
 			end)
 			Flag = false
-			
-			return
 		else
 			warn("Avatar Switcher: failed to fetch user outfits.", Result)
 			
@@ -272,8 +273,6 @@ return function()
 					supportType = tostring(ExperienceAvatarSupportType),
 					avatarType = tostring(ExperienceAvatarType)
 				})
-				
-				return
 			end
 		else
 			Signal2_6(ExperienceAvatarSupportTypeModule.UnknownSupport)
@@ -285,15 +284,15 @@ return function()
 		end
 	end
 	
-	local function clearPendingAvatarName()
+	local function clearPendingAvatarName() --[[ Line: 327 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Signal2_8 (copy)
 		Signal2_8(nil)
 	end
 	
 	if Players.LocalPlayer then
 		Players.LocalPlayer.CharacterAdded:Connect(function()
-			-- upvalues: Signal2_8 (copy)
-			Signal2_8(nil)
+			-- upvalues: Signal2_8 (copy), clearPendingAvatarName (copy)
+			clearPendingAvatarName()
 		end)
 	end
 	return {

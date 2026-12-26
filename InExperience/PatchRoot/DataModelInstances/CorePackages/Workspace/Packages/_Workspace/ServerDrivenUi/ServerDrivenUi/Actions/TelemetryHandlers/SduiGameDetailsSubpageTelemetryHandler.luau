@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Players = game:GetService("Players")
 local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
@@ -46,8 +49,6 @@ return function(p1, p2, p3)
 			action = Action,
 			ctx = Ctx
 		}, EventContext)
-		
-		return
 	else
 		p3.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			name = "SduiGameDetailsSubpageTelemetryHandler",

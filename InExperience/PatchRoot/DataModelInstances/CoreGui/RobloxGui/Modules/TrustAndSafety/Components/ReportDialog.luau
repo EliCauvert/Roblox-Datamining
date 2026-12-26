@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -35,17 +38,21 @@ local ReactModule = require(CorePackages.Packages.React)
 
 local function v32(p1)
 	-- upvalues: ReactModule (copy), VoiceStateContextModule (copy), VoiceIndicatorFuncModule (copy), CryoModule (copy)
-	return if ReactModule.useContext(VoiceStateContextModule.Context).voiceEnabled then ReactModule.createElement(VoiceIndicatorFuncModule, CryoModule.Dictionary.join(p1, {})) else nil
+	if ReactModule.useContext(VoiceStateContextModule.Context).voiceEnabled then
+		return ReactModule.createElement(VoiceIndicatorFuncModule, CryoModule.Dictionary.join(p1, {}))
+	else
+		return nil
+	end
 end
 
 local DsaIllegalContentReportingModule = require(CorePackages.Workspace.Packages.DsaIllegalContentReporting)
 local IsShowUKOSAIllegalContentReportingLinkFunction = DsaIllegalContentReportingModule.isShowUKOSAIllegalContentReportingLink
 local OSAReportLink = DsaIllegalContentReportingModule.OSAReportLink
-local list = {
+local List = {
 	"Swearing", "Inappropriate Username", "Bullying", "Scamming", "Dating",
 	"Cheating/Exploiting", "Personal Question", "Offsite Links"
 }
-local config = {
+local BackgroundInfo = {
 	BackgroundDefault = { Transparency = 1, Color = Colors.Flint },
 	BackgroundOnHover = { Transparency = 1, Color = Colors.Flint },
 	BackgroundOnPress = { Transparency = 1, Color = Colors.Flint }
@@ -106,21 +113,27 @@ end
 
 function ReportDialog:renderUKOSALink()
 	-- upvalues: IsShowUKOSAIllegalContentReportingLinkFunction (copy), RoactModule (copy), OSAReportLink (copy)
-	return if IsShowUKOSAIllegalContentReportingLinkFunction() then RoactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		LayoutOrder = 99,
-		Size = UDim2.new(1, 0, 0, 40),
-		Position = UDim2.new(0, 0, 1, -45)
-	}, { OSALink = RoactModule.createElement(OSAReportLink) }) else nil
+	if IsShowUKOSAIllegalContentReportingLinkFunction() then
+		return RoactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			LayoutOrder = 99,
+			Size = UDim2.new(1, 0, 0, 40),
+			Position = UDim2.new(0, 0, 1, -45)
+		}, { OSALink = RoactModule.createElement(OSAReportLink) })
+	else
+		return nil
+	end
 end
 
 function ReportDialog.renderPlayerInfo(p1)
-	-- upvalues: ConstantsModule (copy), WithStyleFunction (copy), CryoModule (copy), config (copy), RoactModule (copy), Provider (copy), PlayerCellModule (copy), IsPlayerVerifiedFunction (copy), v32 (copy), Default (copy), ConstantsModule1 (copy)
+	-- upvalues: ConstantsModule (copy), WithStyleFunction (copy), CryoModule (copy), BackgroundInfo (copy), RoactModule (copy), Provider (copy), PlayerCellModule (copy), IsPlayerVerifiedFunction (copy), v32 (copy), Default (copy), ConstantsModule1 (copy)
 	local IsReportCategoryMatch = p1.props.reportCategory == ConstantsModule.Category.Voice
 	
 	return WithStyleFunction(function(p2)
-		-- upvalues: CryoModule (upval), config (upval), IsReportCategoryMatch (copy), p1 (copy), RoactModule (upval), Provider (upval), PlayerCellModule (upval), IsPlayerVerifiedFunction (upval), v32 (upval), Default (upval), ConstantsModule1 (upval)
-		local JoinResult = CryoModule.Dictionary.join(p2, { Theme = CryoModule.Dictionary.join(p2.Theme, config) })
+		-- upvalues: CryoModule (upval), BackgroundInfo (upval), IsReportCategoryMatch (copy), p1 (copy), RoactModule (upval), Provider (upval), PlayerCellModule (upval), IsPlayerVerifiedFunction (upval), v32 (upval), Default (upval), ConstantsModule1 (upval)
+		local JoinResult = CryoModule.Dictionary.join(p2, {
+			Theme = CryoModule.Dictionary.join(p2.Theme, BackgroundInfo)
+		})
 		local MemoKey = 0
 		
 		if IsReportCategoryMatch and p1.props.isReportDialogOpen then
@@ -154,49 +167,53 @@ function ReportDialog.renderPlayerInfo(p1)
 end
 
 function ReportDialog.renderDropDownMenu(p1)
-	-- upvalues: IsShowUKOSAIllegalContentReportingLinkFunction (copy), RoactModule (copy), WithLocalizationModule (copy), list (copy), DropdownMenu (copy)
+	-- upvalues: IsShowUKOSAIllegalContentReportingLinkFunction (copy), RoactModule (copy), WithLocalizationModule (copy), List (copy), DropdownMenu (copy)
 	local YOffset: number = if IsShowUKOSAIllegalContentReportingLinkFunction() then 64 else 72
 	
-	return if p1.props.isReportDialogOpen then RoactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		ZIndex = 10,
-		Position = UDim2.fromOffset(0, YOffset),
-		Size = UDim2.new(1, 0, 0, 48)
-	}, {
-		DropDown = WithLocalizationModule({
-			menu1 = "CoreScripts.InGameMenu.Report.AbuseSwearing",
-			menu2 = "CoreScripts.InGameMenu.Report.AbuseUsername",
-			menu3 = "CoreScripts.InGameMenu.Report.AbuseBullying",
-			menu4 = "CoreScripts.InGameMenu.Report.AbuseScamming",
-			menu5 = "CoreScripts.InGameMenu.Report.AbuseDating",
-			menu6 = "CoreScripts.InGameMenu.Report.AbuseExploiting",
-			menu7 = "CoreScripts.InGameMenu.Report.AbusePersonalQuestion",
-			menu8 = "CoreScripts.InGameMenu.Report.AbuseOffsiteLink",
-			placeHolderText = "CoreScripts.InGameMenu.Report.AbuseTypePlaceHolder"
-		})(function(p2)
-			-- upvalues: list (upval), p1 (copy), RoactModule (upval), DropdownMenu (upval)
-			local CellDatas = {}
-			local t = {}
-			
-			for i, value in ipairs(list) do
-				local Text = p2["menu" .. tostring(i)]
-				table.insert(CellDatas, { text = Text })
-				t[Text] = value
-			end
-			return RoactModule.createElement(DropdownMenu, {
-				showDropShadow = true,
-				fixedListHeight = 171,
-				placeholder = p2.placeHolderText,
-				onChange = function(p3)
-					-- upvalues: t (copy), p1 (upval)
-					p1.onReasonChanged(t[p3])
-				end,
-				height = UDim.new(0, 48),
-				screenSize = p1.props.screenSize,
-				cellDatas = CellDatas
-			})
-		end)
-	}) else nil
+	if p1.props.isReportDialogOpen then
+		return RoactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			ZIndex = 10,
+			Position = UDim2.fromOffset(0, YOffset),
+			Size = UDim2.new(1, 0, 0, 48)
+		}, {
+			DropDown = WithLocalizationModule({
+				menu1 = "CoreScripts.InGameMenu.Report.AbuseSwearing",
+				menu2 = "CoreScripts.InGameMenu.Report.AbuseUsername",
+				menu3 = "CoreScripts.InGameMenu.Report.AbuseBullying",
+				menu4 = "CoreScripts.InGameMenu.Report.AbuseScamming",
+				menu5 = "CoreScripts.InGameMenu.Report.AbuseDating",
+				menu6 = "CoreScripts.InGameMenu.Report.AbuseExploiting",
+				menu7 = "CoreScripts.InGameMenu.Report.AbusePersonalQuestion",
+				menu8 = "CoreScripts.InGameMenu.Report.AbuseOffsiteLink",
+				placeHolderText = "CoreScripts.InGameMenu.Report.AbuseTypePlaceHolder"
+			})(function(p2)
+				-- upvalues: List (upval), p1 (copy), RoactModule (upval), DropdownMenu (upval)
+				local CellDatas = {}
+				local T = {}
+				
+				for i, Value in ipairs(List) do
+					local Text = p2["menu" .. tostring(i)]
+					table.insert(CellDatas, { text = Text })
+					T[Text] = Value
+				end
+				return RoactModule.createElement(DropdownMenu, {
+					showDropShadow = true,
+					fixedListHeight = 171,
+					placeholder = p2.placeHolderText,
+					onChange = function(p3)
+						-- upvalues: T (copy), p1 (upval)
+						p1.onReasonChanged(T[p3])
+					end,
+					height = UDim.new(0, 48),
+					screenSize = p1.props.screenSize,
+					cellDatas = CellDatas
+				})
+			end)
+		})
+	else
+		return nil
+	end
 end
 
 function ReportDialog.renderPlayerContents(p2)
@@ -205,6 +222,9 @@ function ReportDialog.renderPlayerContents(p2)
 		placeHolderText = "CoreScripts.InGameMenu.Report.AbuseDetailsPlaceHolder"
 	})(function(p3)
 		-- upvalues: IsShowUKOSAIllegalContentReportingLinkFunction (upval), RoactModule (upval), p2 (copy), TextEntryFieldModule (upval)
+		local YOffset: number = if IsShowUKOSAIllegalContentReportingLinkFunction() then 118 else 132
+		local YOffset1: number = if IsShowUKOSAIllegalContentReportingLinkFunction() then -150 else -132
+		
 		return RoactModule.createFragment({
 			PlayerInfo = p2:renderPlayerInfo(),
 			DropDownMenu = p2:renderDropDownMenu(),
@@ -215,8 +235,8 @@ function ReportDialog.renderPlayerContents(p2)
 				text = p2.state.descriptionText,
 				textChanged = p2.onTextChanged,
 				PlaceholderText = p3.placeHolderText,
-				Position = UDim2.fromOffset(0, if IsShowUKOSAIllegalContentReportingLinkFunction() then 118 else 132),
-				Size = UDim2.new(1, 0, 1, if IsShowUKOSAIllegalContentReportingLinkFunction() then -150 else -132)
+				Position = UDim2.fromOffset(0, YOffset),
+				Size = UDim2.new(1, 0, 1, YOffset1)
 			}),
 			OSALinkFrame = p2:renderUKOSALink()
 		})
@@ -233,10 +253,14 @@ function ReportDialog.renderPlaceContents(p2)
 		}
 	})(function(p3)
 		-- upvalues: IsShowUKOSAIllegalContentReportingLinkFunction (upval), RoactModule (upval), GameIconModule (upval), ThemedTextLabelModule (upval), TextEntryFieldModule (upval), p2 (copy)
+		local YOffset: number = if IsShowUKOSAIllegalContentReportingLinkFunction() then 12 else 24
+		local YOffset2: number = if IsShowUKOSAIllegalContentReportingLinkFunction() then 90 else 112
+		local YOffset1: number = if IsShowUKOSAIllegalContentReportingLinkFunction() then -135 else -112
+		
 		return RoactModule.createFragment({
 			PlaceInfo = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
-				Position = UDim2.fromOffset(0, if IsShowUKOSAIllegalContentReportingLinkFunction() then 12 else 24),
+				Position = UDim2.fromOffset(0, YOffset),
 				Size = UDim2.new(1, 0, 0, 64)
 			}, {
 				GameIcon = RoactModule.createElement(GameIconModule, {
@@ -263,8 +287,8 @@ function ReportDialog.renderPlaceContents(p2)
 				text = p2.state.descriptionText,
 				textChanged = p2.onTextChanged,
 				PlaceholderText = p3.placeHolderText,
-				Position = UDim2.fromOffset(0, if IsShowUKOSAIllegalContentReportingLinkFunction() then 90 else 112),
-				Size = UDim2.new(1, 0, 1, if IsShowUKOSAIllegalContentReportingLinkFunction() then -135 else -112)
+				Position = UDim2.fromOffset(0, YOffset2),
+				Size = UDim2.new(1, 0, 1, YOffset1)
 			}),
 			OSALinkFrame = p2:renderUKOSALink()
 		})
@@ -273,10 +297,16 @@ end
 
 function ReportDialog.renderContents(p2)
 	-- upvalues: ConstantsModule (copy)
-	return if p2.props.reportType == ConstantsModule.ReportType.Player then p2:renderPlayerContents() elseif p2.props.reportType == ConstantsModule.ReportType.Place then p2:renderPlaceContents() else nil
+	if p2.props.reportType == ConstantsModule.ReportType.Player then
+		return p2:renderPlayerContents()
+	elseif p2.props.reportType == ConstantsModule.ReportType.Place then
+		return p2:renderPlaceContents()
+	else
+		return nil
+	end
 end
 
-local config1 = {
+local Map = {
 	[ConstantsModule.Category.Voice] = "CoreScripts.InGameMenu.Report.Title.VoiceChat",
 	[ConstantsModule.Category.Text] = "CoreScripts.InGameMenu.Report.Title.TextChat",
 	[ConstantsModule.Category.Other] = "CoreScripts.InGameMenu.Report.Title.Other",
@@ -284,8 +314,8 @@ local config1 = {
 }
 
 function ReportDialog.categoryTitle(p2)
-	-- upvalues: ConstantsModule (copy), config1 (copy)
-	return if p2.props.reportType == ConstantsModule.ReportType.Place then config1[ConstantsModule.Category.Experience] else config1[p2.props.reportCategory] or "CoreScripts.InGameMenu.Report.ReportTitle"
+	-- upvalues: ConstantsModule (copy), Map (copy)
+	return if p2.props.reportType == ConstantsModule.ReportType.Place then Map[ConstantsModule.Category.Experience] else Map[p2.props.reportCategory] or "CoreScripts.InGameMenu.Report.ReportTitle"
 end
 
 function ReportDialog.render(p2)

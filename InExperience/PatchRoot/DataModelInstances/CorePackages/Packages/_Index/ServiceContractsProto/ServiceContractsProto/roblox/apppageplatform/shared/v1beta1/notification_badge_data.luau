@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -33,31 +36,31 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v11 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.count, v11 = ProtoModule.readVarIntI32(Buf, v1)
+				NewModule.count, A = ProtoModule.readVarIntI32(Buf, A)
 			elseif Tag == 2 then
 				local VarInt
-				VarInt, v11 = ProtoModule.readVarInt(Buf, v1)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_visible = VarInt ~= 0
 			else
 				local _
-				_, v11 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-			v1 = VarInt2 + VarInt1
+			local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
+			A = VarInt2 + VarInt1
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v11 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v11 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -66,15 +69,15 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.count ~= nil and self.count ~= 0 then
-		t.count = self.count
+		T.count = self.count
 	end
 	if self.is_visible then
-		t.isVisible = self.is_visible
+		T.isVisible = self.is_visible
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -97,7 +100,7 @@ Module.descriptor = {
 	name = "NotificationBadgeData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.NotificationBadgeData"
 }
-local config = { NotificationBadgeData = Module }
-TypeRegistryModule.default:register(config.NotificationBadgeData)
+local Data = { NotificationBadgeData = Module }
+TypeRegistryModule.default:register(Data.NotificationBadgeData)
 
-return { NotificationBadgeData = config.NotificationBadgeData }
+return { NotificationBadgeData = Data.NotificationBadgeData }

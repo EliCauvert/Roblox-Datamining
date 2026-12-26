@@ -1,7 +1,10 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local PromiseModule = require(InExperienceShop.Parent.Promise)
 local _ = require(InExperienceShop.Types)
-local config = {
+local Data = {
 	categories = {
 		{
 			id = 1,
@@ -234,12 +237,12 @@ local config = {
 }
 
 return {
-	MOCK_RESPONSE_FOR_TESTING = config,
+	MOCK_RESPONSE_FOR_TESTING = Data,
 	getShopItemIds = function(p1)
-		-- upvalues: PromiseModule (copy), config (copy)
+		-- upvalues: PromiseModule (copy), Data (copy)
 		return PromiseModule.delay(if p1 == nil then 0.5 else p1):andThen(function()
-			-- upvalues: config (upval)
-			return config
+			-- upvalues: Data (upval)
+			return Data
 		end)
 	end
 }

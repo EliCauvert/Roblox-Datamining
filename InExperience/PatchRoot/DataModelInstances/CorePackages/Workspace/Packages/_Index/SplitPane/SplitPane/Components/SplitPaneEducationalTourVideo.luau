@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("SplitPane").Parent
 local ReactModule = require(Parent.React)
 local AppAppLifecycleObserverService = require(Parent.RoactServiceTags).AppAppLifecycleObserverService
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
@@ -32,25 +35,26 @@ return function(p1)
 			OnUnhideConnection:Disconnect()
 		end
 	end, { UseRoactServiceResult })
+	local UseResult = ReactModule.useCallback(function(Current)
+		-- upvalues: UseRefResult (copy)
+		UseRefResult.current = Current
+	end, {})
 	local NewMediaWidth = p1.mediaWidth + 2
-	local Ceiled = math.ceil(NewMediaWidth / p1.videoAspectRatio)
+	local CeiledNewMediaWidth = math.ceil(NewMediaWidth / p1.videoAspectRatio)
 	
 	return ReactModule.createElement("Frame", {
 		Name = "TourVideoPlayer",
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		ClipsDescendants = true,
-		Size = UDim2.fromOffset(p1.mediaWidth, Ceiled - 1 - p1.topRadius),
-		ref = ReactModule.useCallback(function(Current)
-			-- upvalues: UseRefResult (copy)
-			UseRefResult.current = Current
-		end, {})
+		Size = UDim2.fromOffset(p1.mediaWidth, CeiledNewMediaWidth - 1 - p1.topRadius),
+		ref = UseResult
 	}, {
 		Viewport = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			Position = UDim2.fromOffset(-1, -1),
-			Size = UDim2.fromOffset(NewMediaWidth, Ceiled)
+			Size = UDim2.fromOffset(NewMediaWidth, CeiledNewMediaWidth)
 		}, {
 			Player = ReactModule.createElement(VideoPlayer, {
 				muted = true,

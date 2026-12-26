@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local Text = require(Parent1.Foundation).Text
@@ -15,22 +18,30 @@ return ReactModule.memo(function(p1)
 		-- upvalues: SignalsModule (upval), p1 (copy), FormatStatStringModule (upval)
 		return SignalsModule.createComputed(function(p2)
 			-- upvalues: p1 (upval), FormatStatStringModule (upval)
-			return if p1.playerStat then FormatStatStringModule((p1.playerStat(p2))) else "-"
+			if p1.playerStat then
+				return FormatStatStringModule((p1.playerStat(p2)))
+			else
+				return "-"
+			end
 		end)
 	end, { p1.playerStat })))
 	
-	return if FFlagPlayerListContrastingTeamTextModule then ReactModule.createElement(Text, {
-		tag = "text-align-x-left text-truncate-end clip",
-		Text = UseSignalBindingResult,
-		Size = UDim2.fromOffset(p1.statWidth, p1.rowHeight),
-		LayoutOrder = p1.layoutOrder,
-		fontStyle = p1.fontStyle,
-		textStyle = p1.textStyle
-	}) else ReactModule.createElement(LeaderboardTextCellModule, {
-		text = UseSignalBindingResult,
-		width = p1.statWidth,
-		rowHeight = p1.rowHeight,
-		layoutOrder = p1.layoutOrder,
-		textTag = `size-full text-align-x-left text-truncate-end {p0.textTag or "text-body-small content-default"}`
-	})
+	if FFlagPlayerListContrastingTeamTextModule then
+		return ReactModule.createElement(Text, {
+			tag = "text-align-x-left text-truncate-end clip",
+			Text = UseSignalBindingResult,
+			Size = UDim2.fromOffset(p1.statWidth, p1.rowHeight),
+			LayoutOrder = p1.layoutOrder,
+			fontStyle = p1.fontStyle,
+			textStyle = p1.textStyle
+		})
+	else
+		return ReactModule.createElement(LeaderboardTextCellModule, {
+			text = UseSignalBindingResult,
+			width = p1.statWidth,
+			rowHeight = p1.rowHeight,
+			layoutOrder = p1.layoutOrder,
+			textTag = `size-full text-align-x-left text-truncate-end {p1.textTag or "text-body-small content-default"}`
+		})
+	end
 end)

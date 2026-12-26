@@ -1,66 +1,68 @@
-﻿local _ = require(script.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.8ms ]]
+
+local _ = require(script.Parent.types)
 local HttpService = game:GetService("HttpService")
-local config = {
+local Config = {
 	single_select = "single_select",
 	multi_select = "multi_select",
 	free_text = "free_text"
 }
 
-local function _(Text: string): boolean
+local function valueLooksLikeToolName(Text: string): boolean --[[ Line: 74 | Recovered 14 calls inlined by the compiler ]]
 	return typeof(Text) == "string" and string.lower(Text) == "ask_user"
 end
 
-local _ = function(Entry)
+local function getQuestionsPayload(Entry) --[[ Line: 78 | Recovered 1 call inlined by the compiler ]]
 	return if typeof(Entry) == "table" then if typeof(Entry[1]) == "table" then Entry elseif typeof(Entry.questions) == "table" then Entry.questions elseif typeof(Entry.data) == "table" then Entry.data else nil else nil
 end
 
-local _ = function(p1, p2: number)
-	-- upvalues: config (copy)
-	local Entry = if typeof(p1) == "string" then config[p1] else nil
+local function resolveResponseType(ResponseType, Count: number) --[[ Line: 98 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Config (copy)
+	local Setting = if typeof(ResponseType) == "string" then Config[ResponseType] else nil
 	
-	return if Entry == nil then if p2 > 0 then "single_select" else "free_text" else Entry
+	return if Setting == nil then if Count > 0 then "single_select" else "free_text" else Setting
 end
 
-local function toAnswerQuestions(Entry)
-	-- upvalues: config (copy)
-	local Entry1 = if typeof(Entry) == "table" then if typeof(Entry[1]) == "table" then Entry elseif typeof(Entry.questions) == "table" then Entry.questions elseif typeof(Entry.data) == "table" then Entry.data else nil else nil
+local function toAnswerQuestions(RawInput)
+	-- upvalues: Config (copy), resolveResponseType (copy), getQuestionsPayload (copy)
+	local QuestionsPayload = getQuestionsPayload(RawInput)
 	
-	if typeof(Entry1) ~= "table" then
+	if typeof(QuestionsPayload) ~= "table" then
 		return nil
 	end
 	local List = {}
 	
-	for i, value in Entry1 do
-		if typeof(value) == "table" and typeof(value.question) == "string" then
+	for i, Value in QuestionsPayload do
+		if typeof(Value) == "table" and typeof(Value.question) == "string" then
 			local Options = {}
-			local Options1 = value.options
+			local Options1 = Value.options
 			
 			if typeof(Options1) == "table" then
-				for i1, value1 in Options1 do
-					if typeof(value1) == "table" and typeof(value1.optionText) == "string" then
+				for i1, Value1 in Options1 do
+					if typeof(Value1) == "table" and typeof(Value1.optionText) == "string" then
 						table.insert(Options, {
 							id = `q{i}-o{i1}`,
-							title = value1.optionText,
-							description = if typeof(value1.clarificationText) == "string" then value1.clarificationText else ""
+							title = Value1.optionText,
+							description = if typeof(Value1.clarificationText) == "string" then Value1.clarificationText else ""
 						})
 					end
 				end
 			end
-			local ResponseType = value.responseType
+			local ResponseType = Value.responseType
 			local CountOptions = #Options
-			local Entry2 = if typeof(ResponseType) == "string" then config[ResponseType] else nil
 			table.insert(List, {
 				id = `q{i}`,
-				question = value.question,
+				question = Value.question,
 				options = Options,
-				responseType = if Entry2 == nil then if CountOptions > 0 then "single_select" else "free_text" else Entry2
+				responseType = resolveResponseType(ResponseType, CountOptions)
 			})
 		end
 	end
 	return if #List > 0 then List else nil
 end
 
-local _ = function(p1)
+local function decodePersistedToolResultText(p1)
 	-- upvalues: HttpService (copy)
 	local Success, Result = pcall(HttpService.JSONDecode, HttpService, p1)
 	
@@ -74,9 +76,9 @@ local function getPersistedToolResultText(ToolCall)
 	end
 	local List = {}
 	
-	for _, value in ToolCall.content do
-		if value.type == "content" and value.content ~= nil then
-			local Content = value.content
+	for _, Value in ToolCall.content do
+		if Value.type == "content" and Value.content ~= nil then
+			local Content = Value.content
 			
 			if Content.type == "text" and typeof(Content.text) == "string" then
 				local Success, Result = pcall(HttpService.JSONDecode, HttpService, Content.text)
@@ -95,61 +97,63 @@ local function formatToolResultText(List)
 	-- upvalues: HttpService (copy)
 	local List1 = {}
 	
-	for _, value in List do
-		local Options = value.options
+	for _, Value in List do
+		local Options = Value.options
 		
-		if Options ~= nil and #Options > 0 then
+		if Options == nil or #Options <= 0 then
+			if Value.option ~= nil then
+				local Option1 = Value.option
+				table.insert(List1, {
+					questionId = Value.question.id,
+					selectedOptionId = Option1.id,
+					content = Option1.title
+				})
+			elseif Value.customResponseText ~= nil then
+				table.insert(List1, {
+					questionId = Value.question.id,
+					content = Value.customResponseText
+				})
+			end
+		else
 			local SelectedOptionId = {}
 			local List2 = {}
 			
-			for _, option in Options do
-				table.insert(SelectedOptionId, option.id)
-				table.insert(List2, option.title)
+			for _, Option in Options do
+				table.insert(SelectedOptionId, Option.id)
+				table.insert(List2, Option.title)
 			end
 			table.insert(List1, {
-				questionId = value.question.id,
+				questionId = Value.question.id,
 				selectedOptionId = SelectedOptionId,
 				content = table.concat(List2, ", ")
-			})
-		elseif value.option ~= nil then
-			local Option = value.option
-			table.insert(List1, {
-				questionId = value.question.id,
-				selectedOptionId = Option.id,
-				content = Option.title
-			})
-		elseif value.customResponseText ~= nil then
-			table.insert(List1, {
-				questionId = value.question.id,
-				content = value.customResponseText
 			})
 		end
 	end
 	return HttpService:JSONEncode({ answers = List1 })
 end
 
-local _ = function(p1, Id)
+local function findSelectedOptionById(p1, Id)
 	if Id == nil then
 		return nil
 	end
-	for _, option in p1.options do
-		if option.id == Id then
-			return option
+	for _, Option in p1.options do
+		if Option.id == Id then
+			return Option
 		end
 	end
 	return nil
 end
 
 local function findSelectedOptionsByIds(Question, SelectedOptionId)
-	local t = {}
+	local T = {}
 	
-	for _, option in Question.options do
-		t[option.id] = option
+	for _, Option in Question.options do
+		T[Option.id] = Option
 	end
 	local List = {}
 	
-	for _, value in SelectedOptionId do
-		local Entry = t[value]
+	for _, Value in SelectedOptionId do
+		local Entry = T[Value]
 		
 		if Entry == nil then
 			return nil
@@ -168,38 +172,38 @@ local function normalizeSelectedOptionId(SelectedOptionId)
 	end
 	local List = {}
 	
-	for _, value in SelectedOptionId do
-		if typeof(value) ~= "string" then
+	for _, Value in SelectedOptionId do
+		if typeof(Value) ~= "string" then
 			return nil
 		end
-		table.insert(List, value)
+		table.insert(List, Value)
 	end
 	return if #List > 0 then List else nil
 end
 
 local function getAnswersByQuestionId(p2)
 	-- upvalues: HttpService (copy), normalizeSelectedOptionId (copy)
-	local t = {}
+	local T = {}
 	local Success, Result = pcall(HttpService.JSONDecode, HttpService, p2)
 	
 	if not Success or typeof(Result) ~= "table" then
-		return t
+		return T
 	end
 	local Answers = Result.answers
 	
 	if typeof(Answers) ~= "table" then
-		return t
+		return T
 	end
-	for _, answer in Answers do
-		if typeof(answer) == "table" and typeof(answer.questionId) == "string" and typeof(answer.content) == "string" then
-			t[answer.questionId] = {
-				questionId = answer.questionId,
-				selectedOptionId = normalizeSelectedOptionId(answer.selectedOptionId),
-				content = answer.content
+	for _, Answer in Answers do
+		if typeof(Answer) == "table" and typeof(Answer.questionId) == "string" and typeof(Answer.content) == "string" then
+			T[Answer.questionId] = {
+				questionId = Answer.questionId,
+				selectedOptionId = normalizeSelectedOptionId(Answer.selectedOptionId),
+				content = Answer.content
 			}
 		end
 	end
-	return t
+	return T
 end
 
 local function getPromptFromToolResult(Question, p3, ToolCallId, CallOrder)
@@ -223,9 +227,9 @@ local function getPromptFromToolResult(Question, p3, ToolCallId, CallOrder)
 	else
 		v1 = nil
 		
-		for _, option in Question.options do
-			if option.id == SelectedOptionId then
-				v1 = option
+		for _, Option in Question.options do
+			if Option.id == SelectedOptionId then
+				v1 = Option
 				break
 			end
 		end
@@ -241,22 +245,22 @@ end
 
 local function getToolCallOrder(p4, ToolCallId)
 	if p4.activityItems ~= nil then
-		for i, activityItem in p4.activityItems do
-			if activityItem.kind == "tool_call" and activityItem.toolCallId == ToolCallId then
+		for i, ActivityItem in p4.activityItems do
+			if ActivityItem.kind == "tool_call" and ActivityItem.toolCallId == ToolCallId then
 				return i
 			end
 		end
 	end
 	local List = {}
 	
-	for toolCall in p4.toolCalls do
-		table.insert(List, toolCall)
+	for ToolCall in p4.toolCalls do
+		table.insert(List, ToolCall)
 	end
 	table.sort(List)
 	
-	for i1, value in List do
-		if value == ToolCallId then
-			return i1
+	for i, Value in List do
+		if Value == ToolCallId then
+			return i
 		end
 	end
 	return 0
@@ -294,6 +298,7 @@ return {
 		}
 	},
 	toolCallLooksLikeAskUser = function(p5): boolean
+		-- upvalues: valueLooksLikeToolName (copy)
 		local Kind: string = p5.kind
 		
 		if typeof(Kind) ~= "string" or string.lower(Kind) ~= "ask_user" then
@@ -306,103 +311,112 @@ return {
 					return false
 				end
 				local Name: string = RawInput.name
-				local IsAskUser: boolean = typeof(Name) == "string" and string.lower(Name) == "ask_user"
+				local ValueLooksLikeToolNameResult: boolean = valueLooksLikeToolName(Name)
 				
-				if not IsAskUser then
+				if not ValueLooksLikeToolNameResult then
 					local ToolName: string = RawInput.toolName
-					IsAskUser = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
+					ValueLooksLikeToolNameResult = valueLooksLikeToolName(ToolName)
 				end
-				return IsAskUser
+				return ValueLooksLikeToolNameResult
 			end
 		end
 		return true
 	end,
 	extractQuestionsFromToolCall = function(p5)
-		-- upvalues: toAnswerQuestions (copy)
+		-- upvalues: toAnswerQuestions (copy), valueLooksLikeToolName (copy)
 		local AnswerQuestions = toAnswerQuestions(p5.rawInput)
 		
 		if AnswerQuestions == nil then
 			return nil
 		end
 		local Kind: string = p5.kind
-		local IsAskUser = nil
-		repeat
-			if typeof(Kind) ~= "string" or string.lower(Kind) ~= "ask_user" then
-				local Title: string = p5.title
+		local Flag = false
+		local Flag1 = nil
+		
+		if valueLooksLikeToolName(Kind) then
+			Flag = true
+		else
+			local Title: string = p5.title
+			
+			if valueLooksLikeToolName(Title) then
+				Flag = true
+			else
+				local RawInput = p5.rawInput
 				
-				if typeof(Title) ~= "string" or string.lower(Title) ~= "ask_user" then
-					local RawInput = p5.rawInput
+				if typeof(RawInput) == "table" then
+					local Name: string = RawInput.name
+					Flag1 = valueLooksLikeToolName(Name)
 					
-					if typeof(RawInput) == "table" then
-						local Name: string = RawInput.name
-						IsAskUser = typeof(Name) == "string" and string.lower(Name) == "ask_user"
-						
-						if IsAskUser then break end
+					if not Flag1 then
 						local ToolName: string = RawInput.toolName
-						IsAskUser = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
-						break
+						Flag1 = valueLooksLikeToolName(ToolName)
 					end
-					IsAskUser = false
+				else
+					Flag1 = false
 				end
 			end
-			IsAskUser = true
-			break
-		until true
-		return if IsAskUser then AnswerQuestions else nil
+		end
+		if Flag then
+			Flag1 = true
+		end
+		return if Flag1 then AnswerQuestions else nil
 	end,
 	findQuestionsInTurnState = function(p5, p6)
-		-- upvalues: getPersistedToolResultText (copy), toAnswerQuestions (copy)
+		-- upvalues: getPersistedToolResultText (copy), toAnswerQuestions (copy), valueLooksLikeToolName (copy)
 		local List = {}
 		
-		for toolCall in p5.toolCalls do
-			table.insert(List, toolCall)
+		for ToolCall in p5.toolCalls do
+			table.insert(List, ToolCall)
 		end
 		table.sort(List)
 		local v2 = nil
-		local ToolCall = nil
+		local ToolCall1 = nil
 		
-		for _, value in List do
-			local IsCompleted = p6 and p6[value]
-			
-			if not IsCompleted then
-				ToolCall = p5.toolCalls[value]
-				IsCompleted = ToolCall.status == "completed" or ToolCall.status == "failed" or ToolCall.status == "cancelled" or getPersistedToolResultText(ToolCall) ~= nil
-			end
-			if not IsCompleted then
-				local AnswerQuestions = toAnswerQuestions(ToolCall.rawInput)
+		for _, Value in List do
+			if not p6 or not p6[Value] then
+				ToolCall1 = p5.toolCalls[Value]
 				
-				if AnswerQuestions == nil then
-					v2 = nil
-				else
-					local Kind: string = ToolCall.kind
-					local IsAskUser: boolean = typeof(Kind) == "string" and string.lower(Kind) == "ask_user"
+				if ToolCall1.status ~= "completed" and ToolCall1.status ~= "failed" and ToolCall1.status ~= "cancelled" and getPersistedToolResultText(ToolCall1) == nil then
+					local AnswerQuestions = toAnswerQuestions(ToolCall1.rawInput)
 					
-					if not IsAskUser then
-						local Title: string = ToolCall.title
-						IsAskUser = typeof(Title) == "string" and string.lower(Title) == "ask_user"
-					end
-					local IsAskUser1 = nil
-					if IsAskUser then
-						IsAskUser1 = true
+					if AnswerQuestions == nil then
+						v2 = nil
 					else
-						local RawInput = ToolCall.rawInput
+						local Kind: string = ToolCall1.kind
+						local Flag = false
+						local Flag1 = nil
 						
-						if typeof(RawInput) == "table" then
-							local Name: string = RawInput.name
-							IsAskUser1 = typeof(Name) == "string" and string.lower(Name) == "ask_user"
-							
-							if not IsAskUser1 then
-								local ToolName: string = RawInput.toolName
-								IsAskUser1 = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
-							end
+						if valueLooksLikeToolName(Kind) then
+							Flag = true
 						else
-							IsAskUser1 = false
+							local Title: string = ToolCall1.title
+							
+							if valueLooksLikeToolName(Title) then
+								Flag = true
+							else
+								local RawInput = ToolCall1.rawInput
+								
+								if typeof(RawInput) == "table" then
+									local Name: string = RawInput.name
+									Flag1 = valueLooksLikeToolName(Name)
+									
+									if not Flag1 then
+										local ToolName: string = RawInput.toolName
+										Flag1 = valueLooksLikeToolName(ToolName)
+									end
+								else
+									Flag1 = false
+								end
+							end
 						end
+						if Flag then
+							Flag1 = true
+						end
+						v2 = if Flag1 then AnswerQuestions else nil
 					end
-					v2 = if IsAskUser1 then AnswerQuestions else nil
-				end
-				if v2 ~= nil then
-					return v2, value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
+					if v2 ~= nil then
+						return v2, Value, ToolCall1.rawInput, ToolCall1.turnId, ToolCall1.referenceId
+					end
 				end
 			end
 		end
@@ -414,57 +428,62 @@ return {
 		return { text = formatToolResultText(p7) }
 	end,
 	getAnsweredPromptsFromTurnState = function(p7)
-		-- upvalues: toAnswerQuestions (copy), getPersistedToolResultText (copy), getAnswersByQuestionId (copy), getPromptFromToolResult (copy), getToolCallOrder (copy)
+		-- upvalues: toAnswerQuestions (copy), getPersistedToolResultText (copy), getAnswersByQuestionId (copy), getPromptFromToolResult (copy), getToolCallOrder (copy), valueLooksLikeToolName (copy)
 		local List = {}
 		local List1 = {}
 		
-		for toolCall in p7.toolCalls do
-			table.insert(List1, toolCall)
+		for ToolCall in p7.toolCalls do
+			table.insert(List1, ToolCall)
 		end
 		table.sort(List1)
 		
 		for _, ToolCallId in List1 do
-			local ToolCall = p7.toolCalls[ToolCallId]
-			local AnswerQuestions = toAnswerQuestions(ToolCall.rawInput)
+			local ToolCall1 = p7.toolCalls[ToolCallId]
+			local AnswerQuestions = toAnswerQuestions(ToolCall1.rawInput)
 			local v3 = nil
 			
 			if AnswerQuestions == nil then
 				v3 = nil
 			else
-				local Kind: string = ToolCall.kind
-				local IsAskUser: boolean = typeof(Kind) == "string" and string.lower(Kind) == "ask_user"
+				local Kind: string = ToolCall1.kind
+				local Flag = false
+				local Flag1 = nil
 				
-				if not IsAskUser then
-					local Title: string = ToolCall.title
-					IsAskUser = typeof(Title) == "string" and string.lower(Title) == "ask_user"
-				end
-				local IsAskUser1 = nil
-				if IsAskUser then
-					IsAskUser1 = true
+				if valueLooksLikeToolName(Kind) then
+					Flag = true
 				else
-					local RawInput = ToolCall.rawInput
+					local Title: string = ToolCall1.title
 					
-					if typeof(RawInput) == "table" then
-						local Name: string = RawInput.name
-						IsAskUser1 = typeof(Name) == "string" and string.lower(Name) == "ask_user"
-						
-						if not IsAskUser1 then
-							local ToolName: string = RawInput.toolName
-							IsAskUser1 = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
-						end
+					if valueLooksLikeToolName(Title) then
+						Flag = true
 					else
-						IsAskUser1 = false
+						local RawInput = ToolCall1.rawInput
+						
+						if typeof(RawInput) == "table" then
+							local Name: string = RawInput.name
+							Flag1 = valueLooksLikeToolName(Name)
+							
+							if not Flag1 then
+								local ToolName: string = RawInput.toolName
+								Flag1 = valueLooksLikeToolName(ToolName)
+							end
+						else
+							Flag1 = false
+						end
 					end
 				end
-				v3 = if IsAskUser1 then AnswerQuestions else nil
+				if Flag then
+					Flag1 = true
+				end
+				v3 = if Flag1 then AnswerQuestions else nil
 			end
-			local PersistedToolResultText = getPersistedToolResultText(ToolCall)
+			local PersistedToolResultText = getPersistedToolResultText(ToolCall1)
 			
 			if v3 ~= nil and PersistedToolResultText ~= nil then
 				local AnswersByQuestionId = getAnswersByQuestionId(PersistedToolResultText)
 				
-				for _, value in v3 do
-					local PromptFromToolResult = getPromptFromToolResult(value, AnswersByQuestionId[value.id], ToolCallId, (getToolCallOrder(p7, ToolCallId)))
+				for _, Value in v3 do
+					local PromptFromToolResult = getPromptFromToolResult(Value, AnswersByQuestionId[Value.id], ToolCallId, (getToolCallOrder(p7, ToolCallId)))
 					
 					if PromptFromToolResult ~= nil then
 						table.insert(List, PromptFromToolResult)

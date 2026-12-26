@@ -1,8 +1,12 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local FoundationModule = require(CorePackages.Packages.Foundation)
+local LocalizationModule = require(CorePackages.Workspace.Packages.Localization)
 local ShouldShowMoreSettingsBannerModule = require(script.Parent.Parent.shouldShowMoreSettingsBanner)
-local UseLocalizationFunction = require(CorePackages.Workspace.Packages.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local Icon = FoundationModule.Icon
 local IconName = FoundationModule.Enums.IconName
@@ -37,29 +41,33 @@ return function(p1)
 		end
 	end, { IsPioneerLaunch, GetAvailability })
 	
-	return if UseStateResult and UseLocalizationResult.text ~= "" then ReactModule.createElement(View, {
-		tag = "size-full-0 auto-y",
-		padding = {
-			left = UDim.new(0, 10),
-			right = UDim.new(0, 10),
-			bottom = UDim.new(0, UseTokensResult.Padding.Large)
-		}
-	}, {
-		Banner = ReactModule.createElement(View, {
-			tag = "row align-y-center gap-small size-full-0 auto-y padding-medium stroke-standard stroke-default radius-medium",
-			testId = "MoreSettingsBanner"
+	if UseStateResult and UseLocalizationResult.text ~= "" then
+		return ReactModule.createElement(View, {
+			tag = "size-full-0 auto-y",
+			padding = {
+				left = UDim.new(0, 10),
+				right = UDim.new(0, 10),
+				bottom = UDim.new(0, UseTokensResult.Padding.Large)
+			}
 		}, {
-			Icon = ReactModule.createElement(Icon, {
-				LayoutOrder = 1,
-				name = IconName.CircleI,
-				size = IconSize.Small
-			}),
-			Label = ReactModule.createElement(Text, {
-				LayoutOrder = 2,
-				tag = "fill auto-y text-body-medium text-wrap text-align-x-left content-default",
-				testId = "MoreSettingsAvailableText",
-				Text = UseLocalizationResult.text
+			Banner = ReactModule.createElement(View, {
+				tag = "row align-y-center gap-small size-full-0 auto-y padding-medium stroke-standard stroke-default radius-medium",
+				testId = "MoreSettingsBanner"
+			}, {
+				Icon = ReactModule.createElement(Icon, {
+					LayoutOrder = 1,
+					name = IconName.CircleI,
+					size = IconSize.Small
+				}),
+				Label = ReactModule.createElement(Text, {
+					LayoutOrder = 2,
+					tag = "fill auto-y text-body-medium text-wrap text-align-x-left content-default",
+					testId = "MoreSettingsAvailableText",
+					Text = UseLocalizationResult.text
+				})
 			})
 		})
-	}) else nil
+	else
+		return nil
+	end
 end

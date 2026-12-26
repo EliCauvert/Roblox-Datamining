@@ -1,29 +1,32 @@
-﻿local Parent = script:FindFirstAncestor("DictationCore").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script:FindFirstAncestor("DictationCore").Parent
 local ReactModule = require(Parent.React)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local WaveformModule = require(script.Parent.Waveform)
 local _ = require(script.Parent.useTranscribedSamples)
 local Binding = ReactModule.createBinding({})
 
-local function _(List, p1): boolean
-	for _, value in List do
-		if value.startIdx <= p1 and p1 <= value.endIdx then
+local function isItemTranscribed(List, p1): boolean
+	for _, Value in List do
+		if Value.startIdx <= p1 and p1 <= Value.endIdx then
 			return true
 		end
 	end
 	return false
 end
 
-local _ = function(p2, p3): number
-	return if p3 <= p2 then 0 else 1 - p2 / p3
+local function fadeInTransparency(Age, FadeInTicks): number --[[ Line: 43 | Recovered 2 calls inlined by the compiler ]]
+	return if FadeInTicks <= Age then 0 else 1 - Age / FadeInTicks
 end
 
-local _ = function(p2: number, p3): number
-	return p2 + p3 * (1 - p2)
+local function compositeWithFade(Transparency: number, Fade): number --[[ Line: 50 | Recovered 1 call inlined by the compiler ]]
+	return Transparency + Fade * (1 - Transparency)
 end
 
 return ReactModule.memo(function(p2)
-	-- upvalues: UseTokensFunction (copy), Binding (copy), ReactModule (copy), WaveformModule (copy)
+	-- upvalues: UseTokensFunction (copy), Binding (copy), ReactModule (copy), WaveformModule (copy), fadeInTransparency (copy), compositeWithFade (copy)
 	local UseTokensResult = UseTokensFunction()
 	local EmphasisColor3 = UseTokensResult.Color.Content.Emphasis.Color3
 	local MutedColor3 = UseTokensResult.Color.Content.Muted.Color3
@@ -37,28 +40,28 @@ return ReactModule.memo(function(p2)
 		audioDeviceInput = p2.audioDeviceInput,
 		onSample = p2.onSample,
 		bindBarStyle = ReactModule.useCallback(function(Sample)
-			-- upvalues: TranscribedSamplesBinding (copy), TransparencyValue (copy), ReactModule (upval), MutedColor3 (copy), SuccessColor3 (copy), FadeInTicks (copy), EmphasisColor3 (copy)
-			local config = { sample = Sample, transcribed = TranscribedSamplesBinding }
+			-- upvalues: TranscribedSamplesBinding (copy), TransparencyValue (copy), ReactModule (upval), MutedColor3 (copy), SuccessColor3 (copy), FadeInTicks (copy), EmphasisColor3 (copy), fadeInTransparency (upval), compositeWithFade (upval)
+			local Data = { sample = Sample, transcribed = TranscribedSamplesBinding }
 			
 			if TransparencyValue ~= nil then
-				config.fade = TransparencyValue
+				Data.fade = TransparencyValue
 			end
-			return ReactModule.joinBindings(config):map(function(p3)
-				-- upvalues: MutedColor3 (upval), SuccessColor3 (upval), FadeInTicks (upval), EmphasisColor3 (upval)
+			return ReactModule.joinBindings(Data):map(function(p3)
+				-- upvalues: MutedColor3 (upval), SuccessColor3 (upval), FadeInTicks (upval), EmphasisColor3 (upval), fadeInTransparency (upval), compositeWithFade (upval)
 				local Sample = p3.sample
 				local Transcribed = p3.transcribed
 				local Color = nil
-				local NewFade = nil
+				local Transparency = nil
 				
 				if Sample.age == nil then
 					Color = MutedColor3
-					NewFade = 0.85
+					Transparency = 0.85
 				else
 					local ItemIdx = Sample.itemIdx
 					local Flag = false
 					
-					for _, value in Transcribed do
-						if value.startIdx <= ItemIdx and ItemIdx <= value.endIdx then
+					for _, Value in Transcribed do
+						if Value.startIdx <= ItemIdx and ItemIdx <= Value.endIdx then
 							Flag = true
 							break
 						end
@@ -66,17 +69,17 @@ return ReactModule.memo(function(p2)
 					if Flag then
 						Color = SuccessColor3
 						local Age = Sample.age
-						NewFade = if Age >= FadeInTicks then 0 else 1 - Age / FadeInTicks
+						Transparency = fadeInTransparency(Age, FadeInTicks)
 					else
 						Color = EmphasisColor3
 						local Age = Sample.age
-						NewFade = if Age >= FadeInTicks then 0 else 1 - Age / FadeInTicks
+						Transparency = fadeInTransparency(Age, FadeInTicks)
 					end
 				end
 				if p3.fade ~= nil then
-					NewFade += p3.fade * (1 - NewFade)
+					Transparency = <UNKNOWN>
 				end
-				return { color = Color, transparency = NewFade }
+				return { color = Color, transparency = Transparency }
 			end)
 		end, {
 			EmphasisColor3, MutedColor3, SuccessColor3, TranscribedSamplesBinding,

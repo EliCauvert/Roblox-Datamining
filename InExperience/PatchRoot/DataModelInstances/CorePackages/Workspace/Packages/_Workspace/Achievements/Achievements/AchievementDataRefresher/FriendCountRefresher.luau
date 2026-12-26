@@ -1,6 +1,10 @@
-﻿local Achievements = script:FindFirstAncestor("Achievements")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Achievements = script:FindFirstAncestor("Achievements")
+local Parent = Achievements.Parent
 local LoggerModule = require(Achievements.Logger)
-local _ = require(Achievements.Parent.Signal)
+local _ = require(Parent.Signal)
 
 return {
 	init = function(p1, FireFriendCountChanged, PlayersService)
@@ -12,8 +16,8 @@ return {
 	start = function(p1)
 		p1.friendIds = p1:_getFriendIds()
 		
-		for _, player in pairs(p1.playersService:GetPlayers()) do
-			p1:_onPlayerAdded(player)
+		for _, Player in pairs(p1.playersService:GetPlayers()) do
+			p1:_onPlayerAdded(Player)
 		end
 		p1.playerAdded = p1.playersService.PlayerAdded:Connect(function(Player)
 			-- upvalues: p1 (copy)
@@ -26,13 +30,13 @@ return {
 	end,
 	_getFriendIds = function(p2)
 		-- upvalues: LoggerModule (copy)
-		local function _(Pages)
+		local function iterPageItems(Pages)
 			return coroutine.wrap(function()
 				-- upvalues: Pages (copy)
 				local Count = 1
 				while true do
-					for _, value in ipairs(Pages:GetCurrentPage()) do
-						coroutine.yield(value, Count)
+					for _, Value in ipairs(Pages:GetCurrentPage()) do
+						coroutine.yield(Value, Count)
 					end
 					if Pages.IsFinished then break end
 					Pages:AdvanceToNextPageAsync()
@@ -43,7 +47,7 @@ return {
 		
 		local Success, Result = pcall(function()
 			-- upvalues: p2 (copy)
-			local t = {}
+			local T = {}
 			
 			if p2.playersService.LocalPlayer then
 				local FriendsAsync = p2.playersService:GetFriendsAsync(p2.playersService.LocalPlayer.UserId)
@@ -51,18 +55,19 @@ return {
 				for i, _ in coroutine.wrap(function()
 					-- upvalues: FriendsAsync (copy)
 					local Count = 1
-					for _, value in ipairs(FriendsAsync:GetCurrentPage()) do
-						coroutine.yield(value, Count)
+					while true do
+						for _, Value in ipairs(FriendsAsync:GetCurrentPage()) do
+							coroutine.yield(Value, Count)
+						end
+						if FriendsAsync.IsFinished then break end
+						FriendsAsync:AdvanceToNextPageAsync()
+						Count += 1
 					end
-					if FriendsAsync.IsFinished then
-					end
-					FriendsAsync:AdvanceToNextPageAsync()
-					Count += 1
 				end) do
-					t[i.Id] = true
+					T[i.Id] = true
 				end
 			end
-			return t
+			return T
 		end)
 		
 		if not Success then

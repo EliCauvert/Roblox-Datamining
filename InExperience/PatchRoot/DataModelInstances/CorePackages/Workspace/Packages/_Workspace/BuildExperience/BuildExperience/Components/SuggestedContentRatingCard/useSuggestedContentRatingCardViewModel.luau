@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local BuildContentRatingModule = require(Parent.DataHydration.BuildContentRating)
 local ReactModule = require(Parent.React)
@@ -10,38 +13,36 @@ local FFlagBuildExperienceActionOutcomeTelemetryModule = require(BuildExperience
 local Action = ConfigurationActionTelemetryModule.Action
 local Context = ConfigurationActionTelemetryModule.Context
 local FailureReason = ConfigurationActionTelemetryModule.FailureReason
-local config = {
+local Data = {
 	stale = FailureReason.Stale,
 	forbidden = FailureReason.Forbidden,
 	error = FailureReason.RequestFailed
 }
-local t = {}
+local T = {}
 
 local function startAcceptTelemetry(UniverseId)
-	-- upvalues: t (copy), ConfigurationActionTelemetryModule (copy), Action (copy), Context (copy), config (copy)
-	local config1 = { universeId = UniverseId }
-	local v1 = (t[UniverseId] or 0) + 1
-	t[UniverseId] = v1
+	-- upvalues: T (copy), ConfigurationActionTelemetryModule (copy), Action (copy), Context (copy), Data (copy)
+	local Data1 = { universeId = UniverseId }
+	local A = (T[UniverseId] or 0) + 1
+	T[UniverseId] = A
 	local ClockTime = os.clock()
-	ConfigurationActionTelemetryModule.sendClick(Action.AcceptSuggestedRating, config1, Context.SuggestedRatingCard, { attempt = tostring(v1) })
+	ConfigurationActionTelemetryModule.sendClick(Action.AcceptSuggestedRating, Data1, Context.SuggestedRatingCard, { attempt = tostring(A) })
 	
 	return function(p1, StatusCode)
-		-- upvalues: v1 (copy), ClockTime (copy), t (upval), UniverseId (copy), ConfigurationActionTelemetryModule (upval), Action (upval), config1 (copy), Context (upval), config (upval)
-		local config2 = {
-			attempt = tostring(v1),
+		-- upvalues: A (copy), ClockTime (copy), T (upval), UniverseId (copy), ConfigurationActionTelemetryModule (upval), Action (upval), Data1 (copy), Context (upval), Data (upval)
+		local Data2 = {
+			attempt = tostring(A),
 			elapsedMs = tostring((math.max(0, (math.round((os.clock() - ClockTime) * 1000)))))
 		}
 		
 		if p1 == "accepted" then
-			t[UniverseId] = nil
-			ConfigurationActionTelemetryModule.sendSuccess(Action.AcceptSuggestedRating, config1, Context.SuggestedRatingCard, config2)
-			
-			return
+			T[UniverseId] = nil
+			ConfigurationActionTelemetryModule.sendSuccess(Action.AcceptSuggestedRating, Data1, Context.SuggestedRatingCard, Data2)
 		else
-			ConfigurationActionTelemetryModule.sendFailure(Action.AcceptSuggestedRating, config1, {
-				reason = config[p1],
+			ConfigurationActionTelemetryModule.sendFailure(Action.AcceptSuggestedRating, Data1, {
+				reason = Data[p1],
 				error = { response = { statusCode = StatusCode } }
-			}, Context.SuggestedRatingCard, config2)
+			}, Context.SuggestedRatingCard, Data2)
 		end
 	end
 end
@@ -79,8 +80,6 @@ return function(UniverseId)
 		-- upvalues: UseSignalStateResult1 (copy), UniverseId (copy), BuildContentRatingStore (copy), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), startAcceptTelemetry (upval)
 		if not UseSignalStateResult1[UniverseId] then
 			BuildContentRatingStore.accept(UniverseId, if FFlagBuildExperienceActionOutcomeTelemetryModule then startAcceptTelemetry(UniverseId) else nil)
-			
-			return
 		end
 	end, {
 		BuildContentRatingStore,

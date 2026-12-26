@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+return {
 	ANALYTICS_ACQUISITION_SOURCE_CHARTS = "CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Charts",
 	ANALYTICS_ACQUISITION_SOURCE_CONTINUE_TO_PLAY = "CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay",
 	ANALYTICS_ACQUISITION_SOURCE_CROSS_GAME = "CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame",

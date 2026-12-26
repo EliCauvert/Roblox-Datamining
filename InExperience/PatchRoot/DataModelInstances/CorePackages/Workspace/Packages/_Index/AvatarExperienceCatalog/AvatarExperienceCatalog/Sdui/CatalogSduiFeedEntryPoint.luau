@@ -1,11 +1,14 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Foundation)
 local CatalogSduiEntryPointModule = require(script.Parent.CatalogSduiEntryPoint)
 local GetCatalogPageIdentifierModule = require(script.Parent.Utils.getCatalogPageIdentifier)
 local MarketplaceFeedSkeletonModule = require(AvatarExperienceCatalog.Components.MarketplaceFeedSkeleton.MarketplaceFeedSkeleton)
-local CATALOGRESULTSHORIZONTALMARGIN = require(AvatarExperienceCatalog.Constants).CATALOG_RESULTS_HORIZONTAL_MARGIN
+local CatalogResultsHorizontalMargin = require(AvatarExperienceCatalog.Constants).CATALOG_RESULTS_HORIZONTAL_MARGIN
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagAXMarketplaceLoadingSkeleton = AvatarExperienceFlagsModule.FFlagAXMarketplaceLoadingSkeleton
 local FFlagAXSduiFeedPublishesBreakpoint = AvatarExperienceFlagsModule.FFlagAXSduiFeedPublishesBreakpoint
@@ -14,7 +17,7 @@ local FFlagAXSduiFeedMaintainScrollOnSeeAll = AvatarExperienceFlagsModule.FFlagA
 local FFlagAXScrollTelemetryIntegration2 = require(Parent.SharedFlags).FFlagAXScrollTelemetryIntegration2
 
 return ReactModule.forwardRef(function(Frame, Ref)
-	-- upvalues: FFlagAXMarketplaceLoadingSkeleton (copy), ReactModule (copy), MarketplaceFeedSkeletonModule (copy), CatalogSduiEntryPointModule (copy), GetCatalogPageIdentifierModule (copy), FFlagAXSduiFeedPublishesBreakpoint (copy), FFlagAXMarketplaceBreakpointMismatchCounter (copy), CATALOGRESULTSHORIZONTALMARGIN (copy), FFlagAXSduiFeedMaintainScrollOnSeeAll (copy), FFlagAXScrollTelemetryIntegration2 (copy)
+	-- upvalues: FFlagAXMarketplaceLoadingSkeleton (copy), ReactModule (copy), MarketplaceFeedSkeletonModule (copy), CatalogSduiEntryPointModule (copy), GetCatalogPageIdentifierModule (copy), FFlagAXSduiFeedPublishesBreakpoint (copy), FFlagAXMarketplaceBreakpointMismatchCounter (copy), CatalogResultsHorizontalMargin (copy), FFlagAXSduiFeedMaintainScrollOnSeeAll (copy), FFlagAXScrollTelemetryIntegration2 (copy)
 	return ReactModule.createElement(CatalogSduiEntryPointModule, {
 		context = Frame.context,
 		identifier = GetCatalogPageIdentifierModule(Frame.context),
@@ -25,7 +28,7 @@ return ReactModule.forwardRef(function(Frame, Ref)
 		onScroll = Frame.onScroll,
 		requestImpressionsSignal = Frame.requestImpressionsSignal,
 		breakpointOptions = if FFlagAXSduiFeedPublishesBreakpoint or FFlagAXMarketplaceBreakpointMismatchCounter then {
-			horizontalInset = if FFlagAXSduiFeedPublishesBreakpoint then CATALOGRESULTSHORIZONTALMARGIN * 2 else nil,
+			horizontalInset = if FFlagAXSduiFeedPublishesBreakpoint then CatalogResultsHorizontalMargin * 2 else nil,
 			publishToStore = if FFlagAXSduiFeedPublishesBreakpoint then true else nil,
 			measurementSource = if FFlagAXMarketplaceBreakpointMismatchCounter then "SduiFeed" else nil
 		} else nil,

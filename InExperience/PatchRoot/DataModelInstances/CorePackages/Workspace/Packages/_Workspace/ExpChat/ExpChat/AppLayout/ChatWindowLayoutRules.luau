@@ -1,4 +1,7 @@
-﻿local VRService = game:GetService("VRService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local VRService = game:GetService("VRService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local ExpChatSharedModule = require(ExpChat.Parent.ExpChatShared)
 local ConfigModule = require(ExpChat.Config)
@@ -67,11 +70,11 @@ return {
 		applyLayout = function(p1)
 			-- upvalues: ConfigModule (copy), ExpChatSharedModule (copy), ChatLayoutOffsetsChangedModule (copy)
 			ConfigModule.ChatWindowSize = UDim2.fromScale(0.92, ConfigModule.ChatWindowSize.Y.Scale)
-			local Floored = math.floor(p1.viewportSizeInPoints.X * 0.07999999999999996 / 2)
+			local FlooredX = math.floor(p1.viewportSizeInPoints.X * 0.07999999999999996 / 2)
 			local Store = ExpChatSharedModule.context.store
 			
 			if Store then
-				Store:dispatch(ChatLayoutOffsetsChangedModule({ HorizontalOffset = Floored }))
+				Store:dispatch(ChatLayoutOffsetsChangedModule({ HorizontalOffset = FlooredX }))
 			end
 		end
 	},

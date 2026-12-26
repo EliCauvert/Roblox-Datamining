@@ -1,9 +1,12 @@
-﻿local SuggestionType = require(script.Parent.Types).SuggestionType
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local SuggestionType = require(script.Parent.Types).SuggestionType
 
 return {
 	createSmartSuggestionActionHandler = function(p1)
 		-- upvalues: SuggestionType (copy)
-		local config = {
+		local Methods = {
 			[SuggestionType.Message] = function(p2, p3)
 				-- upvalues: p1 (copy)
 				return p1.sendMessage(p3, p2.message.text)
@@ -19,13 +22,13 @@ return {
 		}
 		
 		return function(p2, p3)
-			-- upvalues: config (copy)
-			local Entry = config[p2.type]
+			-- upvalues: Methods (copy)
+			local Method = Methods[p2.type]
 			
-			if not Entry then
+			if not Method then
 				error(`SmartSuggestionActionHandler: unknown suggestion type "{tostring(p7.type)}"`)
 			end
-			return Entry(p2, p3)
+			return Method(p2, p3)
 		end
 	end
 }

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local T = InGameMenuDependenciesModule.t
@@ -69,10 +72,10 @@ function SearchBox.renderWithSelectionCursor(p1, Callback)
 			local TextEmphasis = p3.Theme.TextEmphasis
 			local Body = p3.Font.Body
 			local IsNotSearchTextMatch = p1.state.searchText ~= ""
-			local Count = 49
+			local A = 49
 			
 			if IsNotSearchTextMatch then
-				Count += 46
+				A += 46
 			end
 			return Roact.createElement(ImageSetLabel, {
 				BackgroundTransparency = 1,
@@ -113,7 +116,7 @@ function SearchBox.renderWithSelectionCursor(p1, Callback)
 					ImageColor3 = p3.Theme.IconEmphasis.Color
 				}),
 				TextBox = Roact.createElement("TextBox", {
-					Size = UDim2.new(1, -Count, 1, 0),
+					Size = UDim2.new(1, -A, 1, 0),
 					Position = UDim2.new(0, 44, 0, 0),
 					PlaceholderText = "",
 					Text = p1.state.searchText,

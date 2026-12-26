@@ -1,19 +1,23 @@
-﻿local function _(p1): string
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local function coerceToString(p1): string --[[ Line: 33 | Recovered 1 call inlined by the compiler ]]
 	return if p1 == nil then "" else tostring(p1)
 end
 
-local DomLocatorsModule = {
+local Module = {
 	sanitizeSegment = function(p1)
-		return ((if p1 == nil then "" else tostring(p1)):gsub("%s+", "_"):gsub("[^%w_]", ""))
+		-- upvalues: coerceToString (copy)
+		return (coerceToString(p1):gsub("%s+", "_"):gsub("[^%w_]", ""))
 	end
 }
 
-function DomLocatorsModule.build(List): string
-	-- upvalues: DomLocatorsModule (copy)
+function Module.build(List): string
+	-- upvalues: Module (copy)
 	local List1 = {}
 	
-	for _, value in List do
-		local SanitizeSegmentResult = DomLocatorsModule.sanitizeSegment(value)
+	for _, Value in List do
+		local SanitizeSegmentResult = Module.sanitizeSegment(Value)
 		
 		if SanitizeSegmentResult ~= "" then
 			table.insert(List1, SanitizeSegmentResult)
@@ -22,9 +26,9 @@ function DomLocatorsModule.build(List): string
 	return table.concat(List1, "-")
 end
 
-function DomLocatorsModule.chatLandingTopBarIconButton(p1)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.chatLandingTopBarIconButton(p1)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat",
 		"chatLanding",
 		"topBar",
@@ -33,14 +37,14 @@ function DomLocatorsModule.chatLandingTopBarIconButton(p1)
 	})
 end
 
-function DomLocatorsModule.appChatLoadingOverlayBackButton()
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({ "chat", "loadingOverlay", "button", "back" })
+function Module.appChatLoadingOverlayBackButton()
+	-- upvalues: Module (copy)
+	return Module.build({ "chat", "loadingOverlay", "button", "back" })
 end
 
-function DomLocatorsModule.chatLandingConversationListHeader(p1)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.chatLandingConversationListHeader(p1)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat",
 		"chatLanding",
 		"conversationList",
@@ -49,9 +53,9 @@ function DomLocatorsModule.chatLandingConversationListHeader(p1)
 	})
 end
 
-function DomLocatorsModule.chatLandingConversationEntry(p1)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.chatLandingConversationEntry(p1)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat",
 		"chatLanding",
 		"conversationList",
@@ -60,17 +64,17 @@ function DomLocatorsModule.chatLandingConversationEntry(p1)
 	})
 end
 
-function DomLocatorsModule.chatLandingConversationEntrySquadButton(p1)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.chatLandingConversationEntrySquadButton(p1)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat", "chatLanding", "conversationList", "conversationEntry", "button",
 		`squad_{p1}`
 	})
 end
 
-function DomLocatorsModule.chatDetailsTopBarActionButton(p1)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.chatDetailsTopBarActionButton(p1)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat",
 		"chatDetails",
 		"topBar",
@@ -79,9 +83,9 @@ function DomLocatorsModule.chatDetailsTopBarActionButton(p1)
 	})
 end
 
-function DomLocatorsModule.chatDetailsListActionButton(p1)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.chatDetailsListActionButton(p1)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat",
 		"chatDetails",
 		"detailsList",
@@ -90,17 +94,17 @@ function DomLocatorsModule.chatDetailsListActionButton(p1)
 	})
 end
 
-function DomLocatorsModule.chatDetailsParticipantMoreButton(p1)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.chatDetailsParticipantMoreButton(p1)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat", "chatDetails", "detailsList", "participantList", "participantEntry",
 		"button", `{p1}_moreDetails`
 	})
 end
 
-function DomLocatorsModule.chatConversationTopBarButton(p1)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.chatConversationTopBarButton(p1)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat",
 		"chatConversation",
 		"topBar",
@@ -109,9 +113,9 @@ function DomLocatorsModule.chatConversationTopBarButton(p1)
 	})
 end
 
-function DomLocatorsModule.chatConversationSystemMessageCard(List)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.chatConversationSystemMessageCard(List)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat",
 		"chatConversation",
 		"messageList",
@@ -120,9 +124,9 @@ function DomLocatorsModule.chatConversationSystemMessageCard(List)
 	})
 end
 
-function DomLocatorsModule.chatConversationSystemMessage(p1)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.chatConversationSystemMessage(p1)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat",
 		"chatConversation",
 		"messageList",
@@ -131,17 +135,17 @@ function DomLocatorsModule.chatConversationSystemMessage(p1)
 	})
 end
 
-function DomLocatorsModule.selectChatMembersUserCellWithCheckbox(p1, p2)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.selectChatMembersUserCellWithCheckbox(p1, p2)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat", "selectChatMembers", "friendsList", "userCellWithCheckbox", "checkbox",
 		`{p1}_{if p2 then "checked" else "unchecked"}`
 	})
 end
 
-function DomLocatorsModule.selectChatMembersSearchInput(p3)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.selectChatMembersSearchInput(p3)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat",
 		"selectChatMembers",
 		"searchBar",
@@ -150,9 +154,9 @@ function DomLocatorsModule.selectChatMembersSearchInput(p3)
 	})
 end
 
-function DomLocatorsModule.selectChatMembersTopBarActionButton(p3)
-	-- upvalues: DomLocatorsModule (copy)
-	return DomLocatorsModule.build({
+function Module.selectChatMembersTopBarActionButton(p3)
+	-- upvalues: Module (copy)
+	return Module.build({
 		"chat",
 		"selectChatMembers",
 		"topBar",
@@ -161,4 +165,4 @@ function DomLocatorsModule.selectChatMembersTopBarActionButton(p3)
 	})
 end
 
-return DomLocatorsModule
+return Module

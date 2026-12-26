@@ -1,4 +1,7 @@
-﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local Parent = SduiSharedUtilities.Parent
 local SduiLoadTimerModule = require(SduiSharedUtilities.SduiLoadTimer)
 local TimeToInteractiveTracker = require(Parent.TimeToInteractiveTracker).TimeToInteractiveTracker
@@ -16,32 +19,28 @@ return {
 		local IsManualFunctionallyReady: boolean = FFlagEDPTTIParityDefinitions and p2.manualFunctionallyReady == true
 		local LoadTimer = SduiLoadTimerModule.createLoadTimer(p1, p3)
 		local Flag = false
-		local t = {}
+		local T = {}
 		
-		local function trackOnce(Key)
-			-- upvalues: t (copy), TimeToInteractiveTracker (upval), EventName (copy)
-			if not t[Key] then
-				t[Key] = true
-				TimeToInteractiveTracker.trackMilestone(EventName, Key)
+		local function trackOnce(Name) --[[ Line: 70 | Recovered 9 calls inlined by the compiler ]]
+			-- upvalues: T (copy), TimeToInteractiveTracker (upval), EventName (copy)
+			if not T[Name] then
+				T[Name] = true
+				TimeToInteractiveTracker.trackMilestone(EventName, Name)
 			end
 		end
 		
 		local function trackSurfaceReady(p4)
-			-- upvalues: t (copy), Milestone (upval), TimeToInteractiveTracker (upval), EventName (copy)
-			if t[Milestone.SurfaceReady] then return end
+			-- upvalues: T (copy), Milestone (upval), TimeToInteractiveTracker (upval), EventName (copy), trackOnce (copy)
+			if T[Milestone.SurfaceReady] then return end
 			if p4 then
 				TimeToInteractiveTracker.updateMetadata(EventName, p4)
 			end
 			local SurfaceReady = Milestone.SurfaceReady
-			
-			if not t[SurfaceReady] then
-				t[SurfaceReady] = true
-				TimeToInteractiveTracker.trackMilestone(EventName, SurfaceReady)
-			end
+			trackOnce(SurfaceReady)
 			TimeToInteractiveTracker.trackEnd(EventName)
 		end
 		
-		local function _()
+		local function ensureStarted() --[[ Line: 90 | Recovered 3 calls inlined by the compiler ]]
 			-- upvalues: Flag (ref), TimeToInteractiveTracker (upval), EventName (copy), p2 (copy)
 			if not Flag then
 				Flag = true
@@ -54,121 +53,66 @@ return {
 		end
 		
 		local function logRenderStarted()
-			-- upvalues: Flag (ref), TimeToInteractiveTracker (upval), EventName (copy), p2 (copy), Milestone (upval), t (copy)
-			if not Flag then
-				Flag = true
-				TimeToInteractiveTracker.trackStart(EventName, true)
-				
-				if p2.metadata then
-					TimeToInteractiveTracker.updateMetadata(EventName, p2.metadata)
-				end
-			end
+			-- upvalues: Flag (ref), TimeToInteractiveTracker (upval), EventName (copy), p2 (copy), Milestone (upval), T (copy), trackOnce (copy), ensureStarted (copy)
+			ensureStarted()
 			local RenderStarted = Milestone.RenderStarted
-			
-			if not t[RenderStarted] then
-				t[RenderStarted] = true
-				TimeToInteractiveTracker.trackMilestone(EventName, RenderStarted)
-			end
+			trackOnce(RenderStarted)
 		end
 		
 		local LogUiRequestSentFunction = LoadTimer.logUiRequestSent
 		
 		function LoadTimer.logUiRequestSent()
-			-- upvalues: LogUiRequestSentFunction (copy), Flag (ref), TimeToInteractiveTracker (upval), EventName (copy), p2 (copy), Milestone (upval), t (copy)
+			-- upvalues: LogUiRequestSentFunction (copy), Flag (ref), TimeToInteractiveTracker (upval), EventName (copy), p2 (copy), Milestone (upval), T (copy), trackOnce (copy), ensureStarted (copy)
 			LogUiRequestSentFunction()
-			
-			if not Flag then
-				Flag = true
-				TimeToInteractiveTracker.trackStart(EventName, true)
-				
-				if p2.metadata then
-					TimeToInteractiveTracker.updateMetadata(EventName, p2.metadata)
-				end
-			end
+			ensureStarted()
 			local Name = Milestone.PrimaryDataStarted.Name
-			
-			if not t[Name] then
-				t[Name] = true
-				TimeToInteractiveTracker.trackMilestone(EventName, Name)
-			end
+			trackOnce(Name)
 		end
 		
 		local LogUiRequestQueuedFunction = LoadTimer.logUiRequestQueued
 		
 		function LoadTimer.logUiRequestQueued()
-			-- upvalues: LogUiRequestQueuedFunction (copy), Flag (ref), TimeToInteractiveTracker (upval), EventName (copy), p2 (copy)
+			-- upvalues: LogUiRequestQueuedFunction (copy), Flag (ref), TimeToInteractiveTracker (upval), EventName (copy), p2 (copy), ensureStarted (copy)
 			LogUiRequestQueuedFunction()
-			
-			if not Flag then
-				Flag = true
-				TimeToInteractiveTracker.trackStart(EventName, true)
-				
-				if p2.metadata then
-					TimeToInteractiveTracker.updateMetadata(EventName, p2.metadata)
-				end
-			end
+			ensureStarted()
 		end
 		
 		local LogResponseDecodeBeginFunction = LoadTimer.logResponseDecodeBegin
 		
 		function LoadTimer.logResponseDecodeBegin()
-			-- upvalues: LogResponseDecodeBeginFunction (copy), Milestone (upval), t (copy), TimeToInteractiveTracker (upval), EventName (copy)
+			-- upvalues: LogResponseDecodeBeginFunction (copy), Milestone (upval), T (copy), TimeToInteractiveTracker (upval), EventName (copy), trackOnce (copy)
 			LogResponseDecodeBeginFunction()
 			local Name = Milestone.PrimaryDataReady.Name
-			
-			if not t[Name] then
-				t[Name] = true
-				TimeToInteractiveTracker.trackMilestone(EventName, Name)
-			end
+			trackOnce(Name)
 			local Name1 = Milestone.DataProcessingStarted.Name
-			
-			if not t[Name1] then
-				t[Name1] = true
-				TimeToInteractiveTracker.trackMilestone(EventName, Name1)
-			end
+			trackOnce(Name1)
 		end
 		
 		local LogComponentMountedFunction = LoadTimer.logComponentMounted
 		
 		function LoadTimer.logComponentMounted()
-			-- upvalues: LogComponentMountedFunction (copy), Milestone (upval), t (copy), TimeToInteractiveTracker (upval), EventName (copy)
+			-- upvalues: LogComponentMountedFunction (copy), Milestone (upval), T (copy), TimeToInteractiveTracker (upval), EventName (copy), trackOnce (copy)
 			LogComponentMountedFunction()
 			local SurfaceMounted = Milestone.SurfaceMounted
-			
-			if not t[SurfaceMounted] then
-				t[SurfaceMounted] = true
-				TimeToInteractiveTracker.trackMilestone(EventName, SurfaceMounted)
-			end
+			trackOnce(SurfaceMounted)
 		end
 		
 		local LogComponentReadyFunction = LoadTimer.logComponentReady
 		
 		function LoadTimer.logComponentReady()
-			-- upvalues: Milestone (upval), t (copy), TimeToInteractiveTracker (upval), EventName (copy), LogComponentReadyFunction (copy), IsManualFunctionallyReady (copy), IsManualSurfaceReady (copy)
+			-- upvalues: Milestone (upval), T (copy), TimeToInteractiveTracker (upval), EventName (copy), LogComponentReadyFunction (copy), IsManualFunctionallyReady (copy), IsManualSurfaceReady (copy), trackOnce (copy)
 			local Name = Milestone.DataProcessingCompleted.Name
-			
-			if not t[Name] then
-				t[Name] = true
-				TimeToInteractiveTracker.trackMilestone(EventName, Name)
-			end
+			trackOnce(Name)
 			LogComponentReadyFunction()
 			
 			if not IsManualFunctionallyReady then
 				local FunctionallyReady = Milestone.FunctionallyReady
-				
-				if not t[FunctionallyReady] then
-					t[FunctionallyReady] = true
-					TimeToInteractiveTracker.trackMilestone(EventName, FunctionallyReady)
-				end
+				trackOnce(FunctionallyReady)
 			end
 			if not IsManualSurfaceReady then
-				if t[Milestone.SurfaceReady] then return end
+				if T[Milestone.SurfaceReady] then return end
 				local SurfaceReady = Milestone.SurfaceReady
-				
-				if not t[SurfaceReady] then
-					t[SurfaceReady] = true
-					TimeToInteractiveTracker.trackMilestone(EventName, SurfaceReady)
-				end
+				trackOnce(SurfaceReady)
 				TimeToInteractiveTracker.trackEnd(EventName)
 			end
 		end

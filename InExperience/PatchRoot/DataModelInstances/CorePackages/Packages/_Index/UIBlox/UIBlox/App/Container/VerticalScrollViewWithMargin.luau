@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
@@ -13,7 +16,7 @@ local UseCursorByTypeModule = require(Parent.SelectionCursor.useCursorByType)
 local CursorTypeModule = require(Parent.SelectionCursor.CursorType)
 local GetPageMarginModule = require(Parent1.App.Container.getPageMargin)
 local _UDim = UDim.new(0, 0)
-local config = { frequency = 3, dampingRatio = 1.5 }
+local Config = { frequency = 3, dampingRatio = 1.5 }
 local VerticalScrollView = RoactModule.Component:extend("VerticalScrollView")
 VerticalScrollView.validateProps = TModule.strictInterface({
 	size = TModule.optional(TModule.UDim2),
@@ -47,18 +50,20 @@ VerticalScrollView.defaultProps = {
 }
 
 function VerticalScrollView.init(p1)
-	-- upvalues: RoactModule (copy), OtterModule (copy), config (copy), UserInputService (copy), RunService (copy), GetPageMarginModule (copy)
+	-- upvalues: RoactModule (copy), OtterModule (copy), Config (copy), UserInputService (copy), RunService (copy), GetPageMarginModule (copy)
 	p1:setState({ scrollBarThickness = 0, scrollingWithTouch = false })
-	p1.scrollBarImageTransparency, p1.updateScrollBarImageTransparency = RoactModule.createBinding(0)
+	local Binding, Binding2 = RoactModule.createBinding(0)
+	p1.scrollBarImageTransparency = Binding
+	p1.updateScrollBarImageTransparency = Binding2
 	p1.scrollBarImageTransparencyMotor = OtterModule.createSingleMotor(0)
 	p1.scrollBarImageTransparencyMotor:onStep(p1.updateScrollBarImageTransparency)
 	p1.lastTimeCanvasPositionChanged = tick()
 	p1.waitToHideSidebarConnection = nil
 	
 	function p1.waitToHideSidebar()
-		-- upvalues: p1 (copy), OtterModule (upval), config (upval)
+		-- upvalues: p1 (copy), OtterModule (upval), Config (upval)
 		if tick() - p1.lastTimeCanvasPositionChanged > 0.7 then
-			p1.scrollBarImageTransparencyMotor:setGoal(OtterModule.spring(1, config))
+			p1.scrollBarImageTransparencyMotor:setGoal(OtterModule.spring(1, Config))
 			p1.disconnectWaitToHideSidebar()
 		end
 	end
@@ -114,27 +119,45 @@ function VerticalScrollView.init(p1)
 	end
 	
 	p1.parentFrameRef = RoactModule.createRef()
-	p1.paddingBinding, p1.updatePaddingBinding = RoactModule.createBinding(0)
+	local Binding1, Binding2_1 = RoactModule.createBinding(0)
+	p1.paddingBinding = Binding1
+	p1.updatePaddingBinding = Binding2_1
 	
 	function p1.getPadding(p2)
 		-- upvalues: p1 (copy), GetPageMarginModule (upval)
-		local P6 = p2 or 0
+		local p3 = p2 or 0
 		
-		return if p1.props.paddingHorizontal then UDim.new(0, (math.max(0, p1.props.paddingHorizontal - P6))) else p1.paddingBinding:map(function(p3): UDim
-			-- upvalues: GetPageMarginModule (upval), P6 (ref)
-			return UDim.new(0, GetPageMarginModule(p3) - P6)
-		end)
+		if p1.props.paddingHorizontal then
+			return UDim.new(0, (math.max(0, p1.props.paddingHorizontal - p3)))
+		else
+			return p1.paddingBinding:map(function(p4): UDim
+				-- upvalues: GetPageMarginModule (upval), p3 (ref)
+				return UDim.new(0, GetPageMarginModule(p4) - p3)
+			end)
+		end
 	end
 end
 
 function VerticalScrollView.renderWithProviders(p1, p2, _, SelectionImageObject)
 	-- upvalues: RoactModule (copy), CryoModule (copy), Focusable (copy), _UDim (copy)
+	local Theme = p2.Theme
+	local CanvasSizeY = p1.props.canvasSizeY
+	local Position = p1.props.position
+	local Size = p1.props.size
 	local IsGamepadFocusable = p1.props.isGamepadFocusable
+	local ScrollBarThickness = p1.state.scrollBarThickness
+	local JoinResult = CryoModule.Dictionary.join({
+		scrollingFrameInnerMargin = RoactModule.createElement("UIPadding", {
+			PaddingTop = if p1.props.paddingTop == nil then nil else UDim.new(0, p1.props.paddingTop),
+			PaddingLeft = p1.getPadding(),
+			PaddingRight = p1.getPadding(4)
+		})
+	}, p1.props[RoactModule.Children] or {})
 	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
-		Position = p1.props.position,
-		Size = p1.props.size,
+		Position = Position,
+		Size = Size,
 		[RoactModule.Change.AbsoluteSize] = function(Frame)
 			-- upvalues: p1 (copy)
 			p1.updatePaddingBinding(Frame.AbsoluteSize.X)
@@ -148,11 +171,11 @@ function VerticalScrollView.renderWithProviders(p1, p2, _, SelectionImageObject)
 			BorderSizePixel = 0,
 			Size = UDim2.fromScale(1, 1),
 			ElasticBehavior = p1.props.elasticBehavior,
-			CanvasSize = UDim2.new(_UDim, p1.props.canvasSizeY),
+			CanvasSize = UDim2.new(_UDim, CanvasSizeY),
 			AutomaticCanvasSize = p1.props.useAutomaticCanvasSize and Enum.AutomaticSize.Y or nil,
-			ScrollBarImageColor3 = p2.Theme.UIEmphasis.Color,
+			ScrollBarImageColor3 = Theme.UIEmphasis.Color,
 			ScrollBarImageTransparency = p1.scrollBarImageTransparency,
-			ScrollBarThickness = p1.state.scrollBarThickness,
+			ScrollBarThickness = ScrollBarThickness,
 			ScrollingDirection = Enum.ScrollingDirection.Y,
 			ScrollingEnabled = p1.props.ScrollingEnabled,
 			CanvasPosition = p1.props.CanvasPosition,
@@ -170,13 +193,7 @@ function VerticalScrollView.renderWithProviders(p1, p2, _, SelectionImageObject)
 			[RoactModule.Change.CanvasSize] = p1.props[RoactModule.Change.CanvasSize],
 			[RoactModule.Event.SelectionChanged] = p1.props.onSelectionChanged,
 			[RoactModule.Ref] = p1.props.scrollingFrameRef
-		}, (CryoModule.Dictionary.join({
-			scrollingFrameInnerMargin = RoactModule.createElement("UIPadding", {
-				PaddingTop = if p1.props.paddingTop == nil then nil else UDim.new(0, p1.props.paddingTop),
-				PaddingLeft = p1.getPadding(),
-				PaddingRight = p1.getPadding(4)
-			})
-		}, p1.props[RoactModule.Children] or {})))
+		}, JoinResult)
 	})
 end
 

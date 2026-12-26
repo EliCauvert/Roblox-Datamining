@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("InGameAssetReporting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local Parent = script:FindFirstAncestor("InGameAssetReporting").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
@@ -10,7 +13,7 @@ local IconSize = UIBloxModule.App.ImageSet.Enum.IconSize
 local Images = UIBloxModule.App.ImageSet.Images
 local WithStyleFunction = UIBloxModule.Style.withStyle
 
-local function _(OnActivated, _, _)
+local function renderHeaderBarLeft(OnActivated, _, _)
 	-- upvalues: ReactModule (copy), IconButton (copy), IconSize (copy), Images (copy)
 	return function()
 		-- upvalues: ReactModule (upval), IconButton (upval), IconSize (upval), Images (upval), OnActivated (copy)
@@ -34,7 +37,7 @@ local function _(OnActivated, _, _)
 	end
 end
 
-local _ = function(Text)
+local function renderHeaderBarCenter(Text)
 	-- upvalues: WithStyleFunction (copy), ReactModule (copy), NormalizeFontFaceFunction (copy)
 	return function()
 		-- upvalues: WithStyleFunction (upval), ReactModule (upval), Text (copy), NormalizeFontFaceFunction (upval)
@@ -60,7 +63,7 @@ local _ = function(Text)
 	end
 end
 
-local _ = function(_, OnActivated, OnActivated1, p1, p2)
+local function renderHeaderBarRight(_, OnActivated, OnActivated1, p1, p2)
 	-- upvalues: ReactModule (copy), IconButton (copy), IconSize (copy), Images (copy)
 	return function()
 		-- upvalues: ReactModule (upval), IconButton (upval), IconSize (upval), Images (upval), p1 (copy), OnActivated (copy), p2 (copy), OnActivated1 (copy)
@@ -95,9 +98,10 @@ end
 return {
 	PortraitModeHeader = function(p1)
 		-- upvalues: ReactModule (copy), HeaderBar (copy), IconButton (copy), IconSize (copy), Images (copy), WithStyleFunction (copy), NormalizeFontFaceFunction (copy)
+		local IsRedoEnabled = p1.isRedoEnabled or p1.isUndoEnabled
 		local CreateElementFunction1 = ReactModule.createElement
-		local v1 = "Frame"
-		local config = {
+		local Str = "Frame"
+		local Properties = {
 			BorderSizePixel = 0,
 			BackgroundTransparency = 0.1,
 			LayoutOrder = 1,
@@ -105,12 +109,12 @@ return {
 			BackgroundColor3 = Color3.fromHex("#000000"),
 			Size = UDim2.new(1, 0, 0, 72)
 		}
-		local t = {}
+		local T = {}
 		local CreateElementFunction = ReactModule.createElement
 		local BackAction = p1.backAction
 		local _ = p1.isRedoEnabled
 		local _ = p1.isUndoEnabled
-		local config1 = {
+		local Data = {
 			backgroundTransparency = 1,
 			barHeight = 72,
 			margin = 12,
@@ -136,16 +140,17 @@ return {
 				})
 			end
 		}
+		local RenderRight = nil
 		
-		if p1.isRedoEnabled or p1.isUndoEnabled then
+		if IsRedoEnabled then
 			local _ = p1.annotationPoints
 			local UndoAnnotationPoints = p1.undoAnnotationPoints
 			local RedoAnnotationPoints = p1.redoAnnotationPoints
 			local IsUndoEnabled = p1.isUndoEnabled
-			local IsRedoEnabled = p1.isRedoEnabled
+			local IsRedoEnabled1 = p1.isRedoEnabled
 			
-			local function RenderRight()
-				-- upvalues: ReactModule (upval), IconButton (upval), IconSize (upval), Images (upval), IsUndoEnabled (copy), UndoAnnotationPoints (copy), IsRedoEnabled (copy), RedoAnnotationPoints (copy)
+			RenderRight = function()
+				-- upvalues: ReactModule (upval), IconButton (upval), IconSize (upval), Images (upval), IsUndoEnabled (copy), UndoAnnotationPoints (copy), IsRedoEnabled1 (copy), RedoAnnotationPoints (copy)
 				return ReactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(0, 60, 1, 0)
@@ -167,18 +172,18 @@ return {
 						layoutOrder = 2,
 						iconSize = IconSize.Medium,
 						icon = Images["icons/actions/edit/redo"],
-						isDisabled = not IsRedoEnabled,
+						isDisabled = not IsRedoEnabled1,
 						onActivated = RedoAnnotationPoints
 					})
 				})
 			end
 		else
-			local function RenderRight() end
+			RenderRight = function() end
 		end
-		config1.renderRight = RenderRight
+		Data.renderRight = RenderRight
 		local TitleText = p1.titleText
 		
-		function config1.renderCenter()
+		function Data.renderCenter()
 			-- upvalues: WithStyleFunction (upval), ReactModule (upval), TitleText (copy), NormalizeFontFaceFunction (upval)
 			return WithStyleFunction(function(p2)
 				-- upvalues: ReactModule (upval), TitleText (upval), NormalizeFontFaceFunction (upval)
@@ -201,9 +206,9 @@ return {
 			end)
 		end
 		
-		t.Bar = CreateElementFunction(HeaderBar, config1)
+		T.Bar = CreateElementFunction(HeaderBar, Data)
 		
-		return CreateElementFunction1(v1, config, t)
+		return CreateElementFunction1(Str, Properties, T)
 	end,
 	PortraitModeFooter = function(p1)
 		-- upvalues: ReactModule (copy), ButtonStack (copy), ButtonType (copy)

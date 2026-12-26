@@ -1,4 +1,7 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local HttpService = game:GetService("HttpService")
 local ReactModule = require(Parent.React)
@@ -15,14 +18,14 @@ local LogCurrencyTransferCounterModule = require(CurrencyTransfers.Utils.logCurr
 local LogRobuxTransferFlowEventModule = require(CurrencyTransfers.Utils.logRobuxTransferFlowEvent)
 local GetFFlagCurrencyTransferUseRoactNetworkingModule = require(CurrencyTransfers.Flags.GetFFlagCurrencyTransferUseRoactNetworking)
 
-local function _(Text: string)
+local function normalizeTransferOrigination(Text: string) --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: TransferOriginationModule (copy)
 	local Lowered = string.lower(Text)
 	
 	return if Lowered == "unknown" then TransferOriginationModule.Unknown elseif Lowered == "profile" then TransferOriginationModule.Profile elseif Lowered == "chat" then TransferOriginationModule.Chat elseif Lowered == "buyrobux" then TransferOriginationModule.BuyRobux elseif Lowered == "inexperience" then TransferOriginationModule.InExperience else TransferOriginationModule.Unknown
 end
 
-local _ = function(p1)
+local function validateParams(p1) --[[ Line: 64 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: TransferDirectionModule (copy)
 	if p1.direction ~= TransferDirectionModule.Send and p1.direction ~= TransferDirectionModule.Receive then
 		error(string.format("[TransferRobuxFlow] Invalid direction: '%s'. Must be either TransferDirection.Send or TransferDirection.Receive.", (tostring(p1.direction))))
@@ -30,8 +33,9 @@ local _ = function(p1)
 end
 
 local function initializeTransferStore(Current, p1)
-	-- upvalues: GetFFlagCurrencyTransferUseRoactNetworkingModule (copy), SharedFlagsModule (copy), HttpService (copy), TransferOriginationModule (copy), TransferDirectionModule (copy), InitiateTransferModule (copy), AcceptTransferModule (copy), LogCurrencyTransferCounterModule (copy), CurrencyTransferTelemetryModule (copy), LogRobuxTransferFlowEventModule (copy), RobuxTransferFlowEventNameModule (copy)
-	Current.setNetworkImpl(if GetFFlagCurrencyTransferUseRoactNetworkingModule() then p1.networkImpl else nil)
+	-- upvalues: GetFFlagCurrencyTransferUseRoactNetworkingModule (copy), SharedFlagsModule (copy), HttpService (copy), TransferOriginationModule (copy), TransferDirectionModule (copy), InitiateTransferModule (copy), AcceptTransferModule (copy), LogCurrencyTransferCounterModule (copy), CurrencyTransferTelemetryModule (copy), LogRobuxTransferFlowEventModule (copy), RobuxTransferFlowEventNameModule (copy), normalizeTransferOrigination (copy)
+	local NetworkImpl = if GetFFlagCurrencyTransferUseRoactNetworkingModule() then p1.networkImpl else nil
+	Current.setNetworkImpl(NetworkImpl)
 	
 	if SharedFlagsModule.FFlagEnableRobuxTransferFlowEventIngest then
 		Current.setTransferClientSessionId(HttpService:GenerateGUID(false))
@@ -45,8 +49,8 @@ local function initializeTransferStore(Current, p1)
 	Current.setDirection(p1.direction)
 	
 	if p1.transferOrigination then
-		local Lowered = string.lower(p1.transferOrigination)
-		Current.setTransferOrigination(if Lowered == "unknown" then TransferOriginationModule.Unknown elseif Lowered == "profile" then TransferOriginationModule.Profile elseif Lowered == "chat" then TransferOriginationModule.Chat elseif Lowered == "buyrobux" then TransferOriginationModule.BuyRobux elseif Lowered == "inexperience" then TransferOriginationModule.InExperience else TransferOriginationModule.Unknown)
+		local SetTransferOriginationFunction: (any) -> () = Current.setTransferOrigination
+		SetTransferOriginationFunction(normalizeTransferOrigination(p1.transferOrigination))
 	end
 	if p1.direction == TransferDirectionModule.Send then
 		if p1.recipientUserId then
@@ -92,9 +96,11 @@ local function TransferRobuxFlowContainer(p1)
 end
 
 return function(p1)
-	-- upvalues: TransferDirectionModule (copy), SharedFlagsModule (copy), ReactModule (copy), TransferRobuxFlowContainer (copy), renderTransferRobuxFlowImmediate (copy)
-	if p1.direction ~= TransferDirectionModule.Send and p1.direction ~= TransferDirectionModule.Receive then
-		error(string.format("[TransferRobuxFlow] Invalid direction: '%s'. Must be either TransferDirection.Send or TransferDirection.Receive.", (tostring(p1.direction))))
+	-- upvalues: TransferDirectionModule (copy), SharedFlagsModule (copy), ReactModule (copy), TransferRobuxFlowContainer (copy), renderTransferRobuxFlowImmediate (copy), validateParams (copy)
+	validateParams(p1)
+	if SharedFlagsModule.FFlagSduiOpenIncomingTransferUpsellAction then
+		return ReactModule.createElement(TransferRobuxFlowContainer, p1)
+	else
+		return renderTransferRobuxFlowImmediate(p1)
 	end
-	return if SharedFlagsModule.FFlagSduiOpenIncomingTransferUpsellAction then ReactModule.createElement(TransferRobuxFlowContainer, p1) else renderTransferRobuxFlowImmediate(p1)
 end

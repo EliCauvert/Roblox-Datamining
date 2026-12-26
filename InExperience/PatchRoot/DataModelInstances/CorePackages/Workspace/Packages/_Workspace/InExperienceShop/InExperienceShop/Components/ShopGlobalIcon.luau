@@ -1,13 +1,17 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
+
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagEnableExperienceShopGlobalIconModule = require(InExperienceShop.Flags.FFlagEnableExperienceShopGlobalIcon)
 local FFlagEnableShopIconTelemetryModule = require(InExperienceShop.Flags.FFlagEnableShopIconTelemetry)
 local FFlagEnableFreeTrialBlueDotModule = require(InExperienceShop.Flags.FFlagEnableFreeTrialBlueDot)
-local FFlagOfferNotifyOnGlobalIcon = require(Parent.SharedFlags).FFlagOfferNotifyOnGlobalIcon
+local FFlagOfferNotifyOnGlobalIcon = SharedFlagsModule.FFlagOfferNotifyOnGlobalIcon
 local FFlagEnableAnyFreeTrialToolTipModule = require(InExperienceShop.Flags.FFlagEnableAnyFreeTrialToolTip)
 local ShopGlobalIconAnimGracePeriodMs = game:DefineFastInt("ShopGlobalIconAnimGracePeriodMs", 3000)
 local GetShopGlobalIconStoreModule = require(InExperienceShop.Stores.GetShopGlobalIconStore)
@@ -15,8 +19,8 @@ local FFlagExperienceShopNewIconographyModule = require(InExperienceShop.Flags.F
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local IconName = FoundationModule.Enums.IconName
 local IconVariant = FoundationModule.Enums.IconVariant
-local v1: number = if FFlagExperienceShopNewIconographyModule then 0.23 else 0.2
-local v2: number = if FFlagExperienceShopNewIconographyModule then 0.23 else 0.2
+local A: number = if FFlagExperienceShopNewIconographyModule then 0.23 else 0.2
+local B: number = if FFlagExperienceShopNewIconographyModule then 0.23 else 0.2
 local _TweenInfo = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local _TweenInfo1 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 local _TweenInfo2 = TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
@@ -34,7 +38,7 @@ else
 	end)
 end
 return function(p1)
-	-- upvalues: FFlagEnableExperienceShopGlobalIconModule (copy), UseTokensFunction (copy), FFlagOfferNotifyOnGlobalIcon (copy), FFlagEnableAnyFreeTrialToolTipModule (copy), GetShopGlobalIconStoreModule (copy), ReactModule (copy), ShopGlobalIconAnimGracePeriodMs (copy), CurrentTime (ref), TweenService (copy), _TweenInfo (copy), _TweenInfo2 (copy), _TweenInfo3 (copy), _TweenInfo1 (copy), FFlagEnableFreeTrialBlueDotModule (copy), InExperienceShop (copy), FFlagEnableShopIconTelemetryModule (copy), RunService (copy), Parent (copy), FoundationModule (copy), FFlagExperienceShopNewIconographyModule (copy), IconName (copy), IconVariant (copy), v2 (copy), v1 (copy)
+	-- upvalues: FFlagEnableExperienceShopGlobalIconModule (copy), UseTokensFunction (copy), FFlagOfferNotifyOnGlobalIcon (copy), FFlagEnableAnyFreeTrialToolTipModule (copy), GetShopGlobalIconStoreModule (copy), ReactModule (copy), ShopGlobalIconAnimGracePeriodMs (copy), CurrentTime (ref), TweenService (copy), _TweenInfo (copy), _TweenInfo2 (copy), _TweenInfo3 (copy), _TweenInfo1 (copy), FFlagEnableFreeTrialBlueDotModule (copy), InExperienceShop (copy), FFlagEnableShopIconTelemetryModule (copy), RunService (copy), Parent (copy), FoundationModule (copy), FFlagExperienceShopNewIconographyModule (copy), IconName (copy), IconVariant (copy), B (copy), A (copy)
 	if FFlagEnableExperienceShopGlobalIconModule then
 		local UseTokensResult = UseTokensFunction()
 		local ButtonSize: number = p1.buttonSize
@@ -101,7 +105,7 @@ return function(p1)
 				end
 			end
 			
-			local function _()
+			local function showImmediate() --[[ Line: 147 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: NumValue (copy), ButtonSize (upval), NumValue1 (copy), UseStateResult2 (upval), UseStateResult2_1 (upval), UseStateResult2_2 (upval)
 				NumValue.Value = ButtonSize
 				NumValue1.Value = 1
@@ -111,18 +115,14 @@ return function(p1)
 			end
 			
 			local function showAnimated()
-				-- upvalues: stopAllAnimations (copy), ShopGlobalIconAnimGracePeriodMs (upval), CurrentTime (upval), NumValue (copy), ButtonSize (upval), NumValue1 (copy), UseStateResult2 (upval), UseStateResult2_1 (upval), UseStateResult2_2 (upval), TweenService (upval), _TweenInfo (upval), UseRefResult (upval), UseRefResult4 (upval), _TweenInfo2 (upval), UseRefResult1 (upval)
+				-- upvalues: stopAllAnimations (copy), ShopGlobalIconAnimGracePeriodMs (upval), CurrentTime (upval), NumValue (copy), ButtonSize (upval), NumValue1 (copy), UseStateResult2 (upval), UseStateResult2_1 (upval), UseStateResult2_2 (upval), TweenService (upval), _TweenInfo (upval), UseRefResult (upval), UseRefResult4 (upval), _TweenInfo2 (upval), UseRefResult1 (upval), showImmediate (copy)
 				stopAllAnimations()
 				
 				if ShopGlobalIconAnimGracePeriodMs > 0 then
 					local Elapsed = CurrentTime and tick() - CurrentTime
 					
 					if Elapsed == nil or Elapsed < ShopGlobalIconAnimGracePeriodMs / 1000 then
-						NumValue.Value = ButtonSize
-						NumValue1.Value = 1
-						UseStateResult2(ButtonSize)
-						UseStateResult2_1(1)
-						UseStateResult2_2(true)
+						showImmediate()
 						
 						return
 					end
@@ -155,8 +155,6 @@ return function(p1)
 					if PlaybackState == Enum.PlaybackState.Completed then
 						UseRefResult2.current = nil
 						UseStateResult2_2(false)
-						
-						return
 					end
 				end)
 				Tween:Play()
@@ -177,8 +175,6 @@ return function(p1)
 									UseRefResult8.current()
 								end
 							end)
-							
-							return
 						end
 					end)
 					Tween:Play()
@@ -221,8 +217,6 @@ return function(p1)
 				Current.Value = 0
 				Current1.Value = 0
 				UseStateResult2_2(false)
-				
-				return
 			else
 				Current.Value = ButtonSize
 				Current1.Value = 1
@@ -244,8 +238,6 @@ return function(p1)
 			if not p1.onAreaChanged then return end
 			if p1.hidden then
 				p1.onAreaChanged("experience-shop-icon", Vector2.zero, Vector2.zero)
-				
-				return
 			else
 				p1.onAreaChanged("experience-shop-icon", Frame.AbsolutePosition, Frame.AbsoluteSize)
 			end
@@ -322,7 +314,7 @@ return function(p1)
 					ZIndex = 3,
 					Size = UDim2.fromOffset(8, 8),
 					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.fromScale(v2 + 0.5, 1 - (v1 + 0.5)),
+					Position = UDim2.fromScale(B + 0.5, 1 - (A + 0.5)),
 					BackgroundColor3 = UseTokensResult.Color.System.Emphasis.Color3,
 					BackgroundTransparency = UseTokensResult.Color.System.Emphasis.Transparency
 				}, {

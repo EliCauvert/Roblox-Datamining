@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("DsaIllegalContentReporting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("DsaIllegalContentReporting").Parent
 local GuiService = game:GetService("GuiService")
 local HttpService = game:GetService("HttpService")
 local FoundationModule = require(Parent.Foundation)
@@ -16,8 +19,9 @@ return ReactModule.memo(function()
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UseLocalizationFunction (copy), HttpService (copy), GuiService (copy), ControlState (copy), View (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
+	local IsUsePreferredInputResultMatch = UsePreferredInputFunction() == ResponsiveModule.Input.Directional
 	local UseIsSpatialResult = ResponsiveModule.useIsSpatial()
-	local IsUsePreferredInputResultMatch = UsePreferredInputFunction() == ResponsiveModule.Input.Directional or UseIsSpatialResult
+	local IsUsePreferredInputResultMatch1 = IsUsePreferredInputResultMatch or UseIsSpatialResult
 	local UseLocalizationResult = UseLocalizationFunction({
 		HelpPageTitle = "Feature.ReportAbuse.DSAIllegal.ReportPageTitle",
 		OSACopy1 = "Feature.ReportAbuse.Message.OSACopy1",
@@ -44,8 +48,6 @@ return ReactModule.memo(function()
 		end
 		if Hover == ControlState.Pressed then
 			UseStateResult2(UseTokensResult.Color.State.Press)
-			
-			return
 		else
 			UseStateResult2(nil)
 		end
@@ -57,13 +59,13 @@ return ReactModule.memo(function()
 			TextWrapped = true,
 			tag = "auto-xy radius-small padding-xsmall",
 			LayoutOrder = 2,
-			Text = if IsUsePreferredInputResultMatch then `<b>{UseLocalizationResult.OSACopyReadOnly}</b>` else `<b>{UseLocalizationResult.OSACopy4}</b>`,
+			Text = if IsUsePreferredInputResultMatch1 then `<b>{UseLocalizationResult.OSACopyReadOnly}</b>` else `<b>{UseLocalizationResult.OSACopy4}</b>`,
 			backgroundStyle = UseStateResult,
 			fontStyle = UseTokensResult.Typography.BodySmall,
 			textStyle = UseTokensResult.Color.Content.Emphasis,
 			TextXAlignment = Enum.TextXAlignment.Left,
-			onActivated = if IsUsePreferredInputResultMatch then nil else UseResult,
-			onStateChanged = if IsUsePreferredInputResultMatch then nil else UseResult1
+			onActivated = if IsUsePreferredInputResultMatch1 then nil else UseResult,
+			onStateChanged = if IsUsePreferredInputResultMatch1 then nil else UseResult1
 		})
 	})
 end)

@@ -1,28 +1,31 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script.Parent.Parent
 local ItemTypeModule = require(Parent.Enums.ItemType)
 local PurchaseErrorModule = require(Parent.Enums.PurchaseError)
 local SymbolModule = require(Parent.Symbols.Symbol)
 local KeyMappingsModule = require(script.Parent.KeyMappings)
 local FormattedParam = SymbolModule.named("FormattedParam")
 
-local function _(p1): boolean
+local function isFormattedParam(p1): boolean
 	-- upvalues: FormattedParam (copy)
 	return typeof(p1) == "table" and p1[FormattedParam] == true
 end
 
-local _ = function(Format)
+local function createFormattedParam(Format)
 	-- upvalues: FormattedParam (copy)
 	return { [FormattedParam] = true, format = Format }
 end
 
-local _ = function(p1, p2)
+local function getLocalizedString(p1, p2)
 	local Translations = p1.translations
 	local FallbackTranslations = p1.fallbackTranslations
 	
 	return if FallbackTranslations == nil or Translations[p2] ~= nil then Translations[p2] else FallbackTranslations[p2]
 end
 
-local _ = function(Text: string, p1): string
+local function addGroupDelimiters(Text: string, p1): string
 	local Formatted = string.format("%%1%s%%2", p1)
 	repeat
 		local Replaced2

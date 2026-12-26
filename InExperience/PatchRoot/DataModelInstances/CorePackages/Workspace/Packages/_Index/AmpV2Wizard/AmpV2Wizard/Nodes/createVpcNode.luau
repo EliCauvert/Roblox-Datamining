@@ -1,4 +1,7 @@
-﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local _ = require(Parent.React)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -14,10 +17,10 @@ return function(RecourseAction)
 		-- upvalues: OdpAnalyticsModule (upval), AppPage (upval), RecourseAction (copy), VpcEntryAnalyticsModule (upval), FFlagLuaAppOdpRequestSentToast (upval)
 		local OdpAnalytics = OdpAnalyticsModule.createOdpAnalytics(p3.analyticsStrings)
 		
-		local function _(p4)
+		local function popThenReport(Str) --[[ Line: 39 | Recovered 3 calls inlined by the compiler ]]
 			-- upvalues: p1 (copy), Callback (copy)
 			p1.navigation.pop()
-			Callback(p4)
+			Callback(Str)
 		end
 		
 		p1.navigation.push(AppPage.VPCUpsellContainer, {
@@ -34,19 +37,16 @@ return function(RecourseAction)
 					OdpAnalytics.remoteRequestSent(p3.odpEventContext, p3.analyticsSessionId, p3.launchProps)
 				end else nil,
 				onSuccess = function()
-					-- upvalues: p1 (copy), Callback (copy)
-					p1.navigation.pop()
-					Callback("Success")
+					-- upvalues: p1 (copy), Callback (copy), popThenReport (copy)
+					popThenReport("Success")
 				end,
 				onCancel = function()
-					-- upvalues: p1 (copy), Callback (copy)
-					p1.navigation.pop()
-					Callback("Cancel")
+					-- upvalues: p1 (copy), Callback (copy), popThenReport (copy)
+					popThenReport("Cancel")
 				end,
 				onRetryAmp = function()
-					-- upvalues: p1 (copy), Callback (copy)
-					p1.navigation.pop()
-					Callback("RetryAmp")
+					-- upvalues: p1 (copy), Callback (copy), popThenReport (copy)
+					popThenReport("RetryAmp")
 				end
 			}
 		})

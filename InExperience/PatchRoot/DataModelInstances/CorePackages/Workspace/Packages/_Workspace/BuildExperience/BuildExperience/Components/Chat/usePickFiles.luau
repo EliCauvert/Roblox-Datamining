@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local GetFilePickerServiceModule = require(BuildExperience.FilePicker.getFilePickerService)
 local FFlagBuildChatFilePickerErrorMessagesModule = require(BuildExperience.Flags.FFlagBuildChatFilePickerErrorMessages)
@@ -77,10 +80,9 @@ return function(p1)
 						})
 					end
 					if UseRefResult1.current or CurrentFunction == nil then
-						for _, file in PickFilesAsyncResult.Files do
-							file:Destroy()
+						for _, File in PickFilesAsyncResult.Files do
+							File:Destroy()
 						end
-						return
 					else
 						if FFlagBuildChatFilePickerErrorMessagesModule then
 							local Truncated = if PickFilesAsyncResult.Status == "Success" or PickFilesAsyncResult.Status == "Cancelled" then if PickFilesAsyncResult.Truncated then "Truncated" else nil else "Failed"
@@ -109,8 +111,6 @@ return function(p1)
 			end
 			if FFlagBuildChatCapturesMaxImagesMessageModule then
 				p1.onPickAtLimit()
-				
-				return
 			else
 				Callback(function(p2): number
 					return (p2 or 0) + 1

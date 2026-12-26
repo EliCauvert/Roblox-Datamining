@@ -1,12 +1,16 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 16.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(Parent.DataHydration)
 local FoundationModule = require(Parent.Foundation)
 local NavigationModule = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
-local FFlagBuildExperienceAnalytics = require(Parent.SharedFlags).FFlagBuildExperienceAnalytics
+local FFlagBuildExperienceAnalytics = SharedFlagsModule.FFlagBuildExperienceAnalytics
 local FullscreenPageWithSafeArea = require(Parent.AppBlox).FullscreenPageWithSafeArea
 local View = FoundationModule.View
 local AudienceConfigurationContentModule = require(BuildExperience.Components.GameConfigurations.AudienceConfigurationContent.AudienceConfigurationContent)
@@ -32,7 +36,7 @@ local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.F
 local FFlagBuildExperienceEventContextTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceEventContextTelemetry)
 local FFlagBuildExperienceChatOpenIdModule = require(BuildExperience.Flags.FFlagBuildExperienceChatOpenId)
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
-local Screens = {
+local BuildConfig = {
 	BuildPublish = "BuildPublish",
 	BuildSettings = "BuildSettings",
 	BuildAudience = "BuildAudience",
@@ -44,16 +48,16 @@ local Screens = {
 	BuildMonetization = "BuildMonetization",
 	BuildStats = "BuildStats"
 }
-local config = {
-	publish = Screens.BuildPublish,
-	settings = Screens.BuildSettings
+local Data = {
+	publish = BuildConfig.BuildPublish,
+	settings = BuildConfig.BuildSettings
 }
 
 if FFlagBuildExperienceMonetizationNativeUIModule then
-	config.monetization = Screens.BuildMonetization
+	Data.monetization = BuildConfig.BuildMonetization
 end
 if FFlagBuildExperienceAnalytics then
-	config.stats = Screens.BuildStats
+	Data.stats = BuildConfig.BuildStats
 end
 local function normalizeTarget(Target)
 	-- upvalues: FFlagBuildExperienceChatOpenIdModule (copy)
@@ -114,7 +118,7 @@ local function BuildSheetPage(p1)
 end
 
 local function ConfigurationScreen(p1, Page, TestId)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), normalizeTarget (copy), BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), GameInfoUtilsModule (copy), getTargetWithGameInfo (copy), ReactModule (copy), Screens (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), BuildOverflowMenuPageModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy), PrivateInvitesPickerHostModule (copy), BuildExperience (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), normalizeTarget (copy), BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), GameInfoUtilsModule (copy), getTargetWithGameInfo (copy), ReactModule (copy), BuildConfig (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), BuildOverflowMenuPageModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy), PrivateInvitesPickerHostModule (copy), BuildExperience (copy)
 	local Loading = UseLocalizationFunction({ loading = LocalizationStringsModule.BUILD_MENU_LOADING }).loading
 	local Navigation = p1.navigation
 	local ScreenProps = p1.screenProps or {}
@@ -135,20 +139,16 @@ local function ConfigurationScreen(p1, Page, TestId)
 		-- upvalues: ScreenProps (copy), Navigation (copy)
 		if ScreenProps.onClose then
 			ScreenProps.onClose()
-			
-			return
 		else
 			Navigation.goBack()
 		end
 	end, { Navigation, ScreenProps.onClose })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: ScreenProps (copy), Navigation (copy), Screens (upval), TargetWithGameInfo (copy)
+		-- upvalues: ScreenProps (copy), Navigation (copy), BuildConfig (upval), TargetWithGameInfo (copy)
 		if ScreenProps.onOpenAudiencePage then
 			ScreenProps.onOpenAudiencePage()
-			
-			return
 		else
-			Navigation.navigate(Screens.BuildAudience, { target = TargetWithGameInfo })
+			Navigation.navigate(BuildConfig.BuildAudience, { target = TargetWithGameInfo })
 		end
 	end, {
 		Navigation,
@@ -156,14 +156,12 @@ local function ConfigurationScreen(p1, Page, TestId)
 		TargetWithGameInfo
 	})
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: GameInfoUtilsModule (upval), UseGameInfoResult (copy), ScreenProps (copy), Navigation (copy), Screens (upval), TargetWithGameInfo (copy)
+		-- upvalues: GameInfoUtilsModule (upval), UseGameInfoResult (copy), ScreenProps (copy), Navigation (copy), BuildConfig (upval), TargetWithGameInfo (copy)
 		if not GameInfoUtilsModule.isTitleDescriptionReady(UseGameInfoResult) then return end
 		if ScreenProps.onOpenTitleDescriptionPage then
 			ScreenProps.onOpenTitleDescriptionPage()
-			
-			return
 		else
-			Navigation.navigate(Screens.BuildTitleDescription, { target = TargetWithGameInfo })
+			Navigation.navigate(BuildConfig.BuildTitleDescription, { target = TargetWithGameInfo })
 		end
 	end, {
 		UseGameInfoResult,
@@ -172,13 +170,11 @@ local function ConfigurationScreen(p1, Page, TestId)
 		TargetWithGameInfo
 	})
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: ScreenProps (copy), Navigation (copy), Screens (upval), TargetWithGameInfo (copy)
+		-- upvalues: ScreenProps (copy), Navigation (copy), BuildConfig (upval), TargetWithGameInfo (copy)
 		if ScreenProps.onOpenMediaSelectionPage then
 			ScreenProps.onOpenMediaSelectionPage()
-			
-			return
 		else
-			Navigation.navigate(Screens.BuildMediaSelection, { target = TargetWithGameInfo })
+			Navigation.navigate(BuildConfig.BuildMediaSelection, { target = TargetWithGameInfo })
 		end
 	end, {
 		Navigation,
@@ -186,14 +182,12 @@ local function ConfigurationScreen(p1, Page, TestId)
 		TargetWithGameInfo
 	})
 	local UseResult4 = ReactModule.useCallback(function()
-		-- upvalues: TargetWithGameInfo (copy), ScreenProps (copy), Navigation (copy), Screens (upval)
+		-- upvalues: TargetWithGameInfo (copy), ScreenProps (copy), Navigation (copy), BuildConfig (upval)
 		if TargetWithGameInfo == nil or TargetWithGameInfo.placeId == nil then return end
 		if ScreenProps.onOpenVersionTitleDescriptionPage then
 			ScreenProps.onOpenVersionTitleDescriptionPage()
-			
-			return
 		else
-			Navigation.navigate(Screens.BuildVersionTitleDescription, { target = TargetWithGameInfo })
+			Navigation.navigate(BuildConfig.BuildVersionTitleDescription, { target = TargetWithGameInfo })
 		end
 	end, {
 		Navigation,
@@ -205,15 +199,13 @@ local function ConfigurationScreen(p1, Page, TestId)
 		if TargetWithGameInfo == nil or TargetWithGameInfo.placeId == nil then return end
 		if ScreenProps.onOpenVersionHistory then
 			ScreenProps.onOpenVersionHistory()
-			
-			return
 		else
 			UseStateResult2_1(true)
 		end
 	end, { ScreenProps.onOpenVersionHistory, TargetWithGameInfo })
 	local UseResult6 = if FFlagBuildExperienceMonetizationNativeUIModule then ReactModule.useCallback(function()
-		-- upvalues: Navigation (copy), Screens (upval), TargetWithGameInfo (copy)
-		Navigation.navigate(Screens.BuildMonetization, { target = TargetWithGameInfo })
+		-- upvalues: Navigation (copy), BuildConfig (upval), TargetWithGameInfo (copy)
+		Navigation.navigate(BuildConfig.BuildMonetization, { target = TargetWithGameInfo })
 	end, { Navigation, TargetWithGameInfo }) else nil
 	local UseResult7 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_1 (copy)
@@ -233,8 +225,8 @@ local function ConfigurationScreen(p1, Page, TestId)
 		UseStateResult2(false)
 	end, {})
 	local UseResult11 = ReactModule.useCallback(function()
-		-- upvalues: Navigation (copy), Screens (upval), TargetWithGameInfo (copy)
-		Navigation.navigate(Screens.BuildPlaytestInviteManagement, { target = TargetWithGameInfo })
+		-- upvalues: Navigation (copy), BuildConfig (upval), TargetWithGameInfo (copy)
+		Navigation.navigate(BuildConfig.BuildPlaytestInviteManagement, { target = TargetWithGameInfo })
 	end, { Navigation, TargetWithGameInfo })
 	local UseResult12 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy), UseResult11 (copy)
@@ -277,9 +269,9 @@ local function ConfigurationScreen(p1, Page, TestId)
 	})
 end
 
-local function _(p1, p2)
+local function resolveSubPageDismiss(Navigation, OnClose) --[[ Line: 340 | Recovered 4 calls inlined by the compiler ]]
 	-- upvalues: FFlagBuildPublishNavigationSheetModule (copy), BuildNavigationParamsModule (copy)
-	return if FFlagBuildPublishNavigationSheetModule and p2 ~= nil and BuildNavigationParamsModule.getShouldDismissOnBack(p1) then p2 else p1.goBack
+	return if FFlagBuildPublishNavigationSheetModule and OnClose ~= nil and BuildNavigationParamsModule.getShouldDismissOnBack(Navigation) then OnClose else Navigation.goBack
 end
 
 local function BuildTitleDescriptionContent(p1)
@@ -287,24 +279,27 @@ local function BuildTitleDescriptionContent(p1)
 	local Loading = UseLocalizationFunction({ loading = LocalizationStringsModule.BUILD_MENU_LOADING }).loading
 	local UseGameInfoResult = GameInfoUtilsModule.useGameInfo(p1.target.universeId)
 	
-	if GameInfoUtilsModule.isTitleDescriptionReady(UseGameInfoResult) then
-		local TargetWithGameInfo = getTargetWithGameInfo(p1.target, UseGameInfoResult, Loading)
-		
-		return if TargetWithGameInfo == nil then nil else ReactModule.createElement(TitleDescriptionPageModule, {
+	if not GameInfoUtilsModule.isTitleDescriptionReady(UseGameInfoResult) then
+		return nil
+	end
+	local TargetWithGameInfo = getTargetWithGameInfo(p1.target, UseGameInfoResult, Loading)
+	
+	if TargetWithGameInfo == nil then
+		return nil
+	else
+		return ReactModule.createElement(TitleDescriptionPageModule, {
 			universeId = TargetWithGameInfo.universeId,
 			titleText = TargetWithGameInfo.experienceName or Loading,
 			descriptionText = TargetWithGameInfo.description or "",
 			onBack = p1.onBack,
 			testId = p1.testId
 		})
-	else
-		return nil
 	end
 end
 
 return {
-	Screens = Screens,
-	SCREEN_BY_PAGE = config,
+	Screens = BuildConfig,
+	SCREEN_BY_PAGE = Data,
 	BuildPublishScreen = function(p1)
 		-- upvalues: ConfigurationScreen (copy)
 		return ConfigurationScreen(p1, "publish", "BuildPage.publish.Page")
@@ -314,7 +309,7 @@ return {
 		return ConfigurationScreen(p1, "settings", "BuildPage.settings.Page")
 	end,
 	BuildMonetizationScreen = function(p1)
-		-- upvalues: normalizeTarget (copy), BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildPublishNavigationSheetModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseNavigationFocusFunction (copy), ReactModule (copy), MonetizationPageContainerModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy)
+		-- upvalues: normalizeTarget (copy), BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildPublishNavigationSheetModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseNavigationFocusFunction (copy), ReactModule (copy), MonetizationPageContainerModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy), resolveSubPageDismiss (copy)
 		local Navigation = p1.navigation
 		local ScreenProps = p1.screenProps or {}
 		local NormalizeTargetResult = normalizeTarget(BuildNavigationParamsModule.getTarget(Navigation) or ScreenProps.target)
@@ -323,10 +318,10 @@ return {
 			UseBuildPageImpressionModule("monetization", NormalizeTargetResult)
 		end
 		local OnClose = ScreenProps.onClose
-		local OnClose1 = if FFlagBuildPublishNavigationSheetModule and OnClose ~= nil and BuildNavigationParamsModule.getShouldDismissOnBack(Navigation) then OnClose else Navigation.goBack
+		local ResolveSubPageDismissResult = resolveSubPageDismiss(Navigation, OnClose)
 		local Element = ReactModule.createElement(MonetizationPageContainerModule, {
-			onClose = OnClose1,
-			onComposerActivated = (if FFlagBuildExperienceMonetizationNativeUIModule and ScreenProps.onClose == nil then p1.onComposerActivated else ScreenProps.onClose) or OnClose1,
+			onClose = ResolveSubPageDismissResult,
+			onComposerActivated = (if FFlagBuildExperienceMonetizationNativeUIModule and ScreenProps.onClose == nil then p1.onComposerActivated else ScreenProps.onClose) or ResolveSubPageDismissResult,
 			isDictationSurfaceVisible = if FFlagBuildExperienceComposerDictationModule then UseNavigationFocusFunction() else nil,
 			placeId = if NormalizeTargetResult == nil then nil else NormalizeTargetResult.placeId,
 			sessionId = if NormalizeTargetResult == nil then nil else NormalizeTargetResult.sessionId,
@@ -349,8 +344,6 @@ return {
 			-- upvalues: ScreenProps (copy), Navigation (copy)
 			if ScreenProps.onClose then
 				ScreenProps.onClose()
-				
-				return
 			else
 				Navigation.goBack()
 			end
@@ -362,8 +355,6 @@ return {
 					target = NormalizeTargetResult,
 					initialPrompt = InitialPrompt
 				})
-				
-				return
 			else
 				ScreenProps.onOpenChat(InitialPrompt)
 			end
@@ -386,7 +377,11 @@ return {
 			})
 		})
 		
-		return if ScreenProps.onClose then ReactModule.createElement(BuildSheetPage, { pageContent = Element }) else ReactModule.createElement(BuildFullscreenPage, { pageContent = Element })
+		if ScreenProps.onClose then
+			return ReactModule.createElement(BuildSheetPage, { pageContent = Element })
+		else
+			return ReactModule.createElement(BuildFullscreenPage, { pageContent = Element })
+		end
 	end,
 	BuildAudienceScreen = function(p1)
 		-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), normalizeTarget (copy), BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), ReactModule (copy), OverflowMenuPageShellModule (copy), AudienceConfigurationContentModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy)
@@ -410,7 +405,11 @@ return {
 			content = ReactModule.createElement(AudienceConfigurationContentModule, { universeId = NormalizeTargetResult.universeId })
 		})
 		
-		return if ScreenProps.onClose then ReactModule.createElement(BuildSheetPage, { pageContent = Element }) else ReactModule.createElement(BuildFullscreenPage, { pageContent = Element })
+		if ScreenProps.onClose then
+			return ReactModule.createElement(BuildSheetPage, { pageContent = Element })
+		else
+			return ReactModule.createElement(BuildFullscreenPage, { pageContent = Element })
+		end
 	end,
 	BuildPrivateInvitesPickerScreen = function(p1)
 		-- upvalues: normalizeTarget (copy), BuildNavigationParamsModule (copy), ReactModule (copy), PrivateInvitesPickerContainerModule (copy)
@@ -421,18 +420,20 @@ return {
 			-- upvalues: ScreenProps (copy), Navigation (copy)
 			if ScreenProps.onClose then
 				ScreenProps.onClose()
-				
-				return
 			else
 				Navigation.goBack()
 			end
 		end, { Navigation, ScreenProps.onClose })
 		
-		return if NormalizeTargetResult == nil then nil else ReactModule.createElement(PrivateInvitesPickerContainerModule, {
-			universeId = NormalizeTargetResult.universeId,
-			onClose = UseResult,
-			onInvitesSent = UseResult
-		})
+		if NormalizeTargetResult == nil then
+			return nil
+		else
+			return ReactModule.createElement(PrivateInvitesPickerContainerModule, {
+				universeId = NormalizeTargetResult.universeId,
+				onClose = UseResult,
+				onInvitesSent = UseResult
+			})
+		end
 	end,
 	BuildPlaytestInviteManagementScreen = function(p1)
 		-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), normalizeTarget (copy), BuildNavigationParamsModule (copy), ReactModule (copy), OverflowMenuPageShellModule (copy), PrivateInvitesManagementContainerModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy), PrivateInvitesPickerHostModule (copy)
@@ -475,7 +476,7 @@ return {
 		})
 	end,
 	BuildTitleDescriptionScreen = function(p1)
-		-- upvalues: normalizeTarget (copy), BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), UseOnScreenKeyboardVisibleModule (copy), ReactModule (copy), BuildTitleDescriptionContent (copy), FFlagBuildPublishNavigationSheetModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy)
+		-- upvalues: normalizeTarget (copy), BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), UseOnScreenKeyboardVisibleModule (copy), ReactModule (copy), BuildTitleDescriptionContent (copy), FFlagBuildPublishNavigationSheetModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy), resolveSubPageDismiss (copy)
 		local Navigation = p1.navigation
 		local ScreenProps = p1.screenProps or {}
 		local NormalizeTargetResult = normalizeTarget(BuildNavigationParamsModule.getTarget(Navigation) or ScreenProps.target)
@@ -493,16 +494,20 @@ return {
 			PageContent = ReactModule.createElement(BuildTitleDescriptionContent, {
 				testId = "BuildPage.titleDescription.Page",
 				target = NormalizeTargetResult,
-				onBack = if FFlagBuildPublishNavigationSheetModule and OnClose ~= nil and BuildNavigationParamsModule.getShouldDismissOnBack(Navigation) then OnClose else Navigation.goBack
+				onBack = resolveSubPageDismiss(Navigation, OnClose)
 			})
 		end
-		return if ScreenProps.onClose then ReactModule.createElement(BuildSheetPage, { pageContent = PageContent }) else ReactModule.createElement(BuildFullscreenPage, {
-			hideBottomBar = UseOnScreenKeyboardVisibleModuleResult,
-			pageContent = PageContent
-		})
+		if ScreenProps.onClose then
+			return ReactModule.createElement(BuildSheetPage, { pageContent = PageContent })
+		else
+			return ReactModule.createElement(BuildFullscreenPage, {
+				hideBottomBar = UseOnScreenKeyboardVisibleModuleResult,
+				pageContent = PageContent
+			})
+		end
 	end,
 	BuildVersionTitleDescriptionScreen = function(p1)
-		-- upvalues: normalizeTarget (copy), BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), UseOnScreenKeyboardVisibleModule (copy), ReactModule (copy), BuildExperience (copy), FFlagBuildPublishNavigationSheetModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy)
+		-- upvalues: normalizeTarget (copy), BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), UseOnScreenKeyboardVisibleModule (copy), ReactModule (copy), BuildExperience (copy), FFlagBuildPublishNavigationSheetModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy), resolveSubPageDismiss (copy)
 		local Navigation = p1.navigation
 		local ScreenProps = p1.screenProps or {}
 		local NormalizeTargetResult = normalizeTarget(BuildNavigationParamsModule.getTarget(Navigation) or ScreenProps.target)
@@ -520,16 +525,20 @@ return {
 			PageContent = ReactModule.createElement(require(BuildExperience.Components.VersionTitleDescriptionPage.VersionTitleDescriptionPageContainer), {
 				testId = "BuildPage.versionTitleDescription.Page",
 				placeId = NormalizeTargetResult.placeId,
-				onBack = if FFlagBuildPublishNavigationSheetModule and OnClose ~= nil and BuildNavigationParamsModule.getShouldDismissOnBack(Navigation) then OnClose else Navigation.goBack
+				onBack = resolveSubPageDismiss(Navigation, OnClose)
 			})
 		end
-		return if ScreenProps.onClose then ReactModule.createElement(BuildSheetPage, { pageContent = PageContent }) else ReactModule.createElement(BuildFullscreenPage, {
-			hideBottomBar = UseOnScreenKeyboardVisibleModuleResult,
-			pageContent = PageContent
-		})
+		if ScreenProps.onClose then
+			return ReactModule.createElement(BuildSheetPage, { pageContent = PageContent })
+		else
+			return ReactModule.createElement(BuildFullscreenPage, {
+				hideBottomBar = UseOnScreenKeyboardVisibleModuleResult,
+				pageContent = PageContent
+			})
+		end
 	end,
 	BuildMediaSelectionScreen = function(p1)
-		-- upvalues: BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildPublishNavigationSheetModule (copy), ReactModule (copy), MediaSelectionPageModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy)
+		-- upvalues: BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildPublishNavigationSheetModule (copy), ReactModule (copy), MediaSelectionPageModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy), resolveSubPageDismiss (copy)
 		local Navigation = p1.navigation
 		local ScreenProps = p1.screenProps or {}
 		local Target = BuildNavigationParamsModule.getTarget(Navigation)
@@ -538,9 +547,16 @@ return {
 			UseBuildPageImpressionModule("media-selection", Target)
 		end
 		local OnClose = ScreenProps.onClose
-		local OnClose1 = if FFlagBuildPublishNavigationSheetModule and OnClose ~= nil and BuildNavigationParamsModule.getShouldDismissOnBack(Navigation) then OnClose else Navigation.goBack
-		local Element = if Target == nil or Target.universeId == nil then nil else ReactModule.createElement(MediaSelectionPageModule, { onClose = OnClose1, universeId = Target.universeId })
+		local ResolveSubPageDismissResult = resolveSubPageDismiss(Navigation, OnClose)
+		local Element = if Target == nil or Target.universeId == nil then nil else ReactModule.createElement(MediaSelectionPageModule, {
+			onClose = ResolveSubPageDismissResult,
+			universeId = Target.universeId
+		})
 		
-		return if ScreenProps.onClose then ReactModule.createElement(BuildSheetPage, { pageContent = Element }) else ReactModule.createElement(BuildFullscreenPage, { pageContent = Element })
+		if ScreenProps.onClose then
+			return ReactModule.createElement(BuildSheetPage, { pageContent = Element })
+		else
+			return ReactModule.createElement(BuildFullscreenPage, { pageContent = Element })
+		end
 	end
 }

@@ -1,26 +1,30 @@
-﻿return function(List, List1)
-	local List2 = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+return function(List, List1)
+	local Segments = {}
 	
 	for _, Text in List1 do
 		if string.sub(Text, 1, 6) == "names." then
-			table.insert(List2, (string.sub(Text, 7)))
+			table.insert(Segments, (string.sub(Text, 7)))
 		end
 	end
-	if List == nil or #List2 == 0 then
+	if List == nil or #Segments == 0 then
 		return List
 	end
-	local List3 = {}
+	local List2 = {}
 	
-	for _, value in List do
-		local Copy = if type(value.names) == "table" then table.clone(value.names) else {}
-		for _, value1 in List2 do
-			if type(Copy[value1]) ~= "string" then
-				Copy[value1] = ""
+	for _, Value in List do
+		local Copy = if type(Value.names) == "table" then table.clone(Value.names) else {}
+		
+		for _, Segment in Segments do
+			if type(Copy[Segment]) ~= "string" then
+				Copy[Segment] = ""
 			end
 		end
-		local Copy1 = table.clone(value)
+		local Copy1 = table.clone(Value)
 		Copy1.names = Copy
-		table.insert(List3, Copy1)
+		table.insert(List2, Copy1)
 	end
-	return List3
+	return List2
 end

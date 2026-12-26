@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local MessageEffectModule = require(ExpChat.MessageEffects.MessageEffect)
 local GetMessageEffectsModule = require(ExpChat.MessageEffects.getMessageEffects)
 local GetBubbleChatDisplayTextModule = require(script.Parent.getBubbleChatDisplayText)

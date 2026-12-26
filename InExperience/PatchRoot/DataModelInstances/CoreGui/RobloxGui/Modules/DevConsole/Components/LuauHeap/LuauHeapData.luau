@@ -1,34 +1,37 @@
-﻿local _ = game:GetService("ScriptContext")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local _ = game:GetService("ScriptContext")
 local HttpService = game:GetService("HttpService")
 local SignalModule = require(script.Parent.Parent.Parent.Signal)
 local GetClientReplicatorModule = require(script.Parent.Parent.Parent.Util.getClientReplicator)
-local LuauHeapDataModule = {}
-LuauHeapDataModule.__index = LuauHeapDataModule
+local Module = {}
+Module.__index = Module
 
-function LuauHeapDataModule.new()
-	-- upvalues: LuauHeapDataModule (copy), SignalModule (copy)
-	local t = {}
-	setmetatable(t, LuauHeapDataModule)
-	t._serverStatsUpdated = SignalModule.new()
-	t._serverStatsData = {}
-	t._isRunning = false
+function Module.new()
+	-- upvalues: Module (copy), SignalModule (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T._serverStatsUpdated = SignalModule.new()
+	T._serverStatsData = {}
+	T._isRunning = false
 	
-	return t
+	return T
 end
 
-function LuauHeapDataModule:Signal()
+function Module:Signal()
 	return self._serverStatsUpdated
 end
 
-function LuauHeapDataModule:getCurrentData()
+function Module:getCurrentData()
 	return self._serverStatsData
 end
 
-function LuauHeapDataModule:isRunning()
+function Module:isRunning()
 	return self._isRunning
 end
 
-function LuauHeapDataModule:start()
+function Module:start()
 	-- upvalues: GetClientReplicatorModule (copy), HttpService (copy)
 	local ClientReplicatorModule = GetClientReplicatorModule()
 	
@@ -45,7 +48,7 @@ function LuauHeapDataModule:start()
 	end
 end
 
-function LuauHeapDataModule:stop()
+function Module:stop()
 	if self._statsListenerConnection then
 		self._statsListenerConnection:Disconnect()
 		self._statsListenerConnection = nil
@@ -53,4 +56,4 @@ function LuauHeapDataModule:stop()
 	self._isRunning = false
 end
 
-return LuauHeapDataModule
+return Module

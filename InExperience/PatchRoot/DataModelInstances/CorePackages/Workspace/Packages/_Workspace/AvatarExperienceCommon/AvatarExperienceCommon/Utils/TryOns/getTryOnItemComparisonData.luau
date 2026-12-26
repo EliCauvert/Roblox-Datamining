@@ -1,7 +1,10 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local ItemTypeEnum = require(AvatarExperienceCommon.Parent.AvatarExperienceModel).Enums.ItemTypeEnum
 local _ = require(AvatarExperienceCommon.Types.TryOnItemComparisonData)
-local config = {
+local Map = {
 	[tostring(Enum.AssetType.ShirtAccessory.Value)] = "LCTops",
 	[tostring(Enum.AssetType.TShirtAccessory.Value)] = "LCTops",
 	[tostring(Enum.AssetType.SweaterAccessory.Value)] = "LCTops",
@@ -11,16 +14,16 @@ local config = {
 }
 
 function getTryOnItemComparisonData(p1)
-	-- upvalues: config (copy), ItemTypeEnum (copy)
+	-- upvalues: Map (copy), ItemTypeEnum (copy)
 	local AssetTypes = {}
 	local LayeredClothingCategories = {}
 	local IsClassicHeadOrFace = false
 	local IsDynamicHead = false
 	
-	local function _(Key)
-		-- upvalues: AssetTypes (copy), config (upval), LayeredClothingCategories (copy)
-		AssetTypes[Key] = true
-		local Entry = config[Key]
+	local function addAssetTypeAndLayeredClothingCategory(ItemSubType) --[[ Line: 27 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: AssetTypes (copy), Map (upval), LayeredClothingCategories (copy)
+		AssetTypes[ItemSubType] = true
+		local Entry = Map[ItemSubType]
 		
 		if Entry then
 			LayeredClothingCategories[Entry] = true
@@ -29,12 +32,7 @@ function getTryOnItemComparisonData(p1)
 	
 	if p1.itemType == ItemTypeEnum.Asset then
 		local ItemSubType = p1.itemSubType
-		AssetTypes[ItemSubType] = true
-		local Entry = config[ItemSubType]
-		
-		if Entry then
-			LayeredClothingCategories[Entry] = true
-		end
+		addAssetTypeAndLayeredClothingCategory(ItemSubType)
 		if p1.itemSubType == tostring(Enum.AssetType.Head.Value) or p1.itemSubType == tostring(Enum.AssetType.Face.Value) then
 			IsClassicHeadOrFace = true
 		end
@@ -42,10 +40,10 @@ function getTryOnItemComparisonData(p1)
 		if p1.itemSubType == tostring(Enum.BundleType.DynamicHead.Value) then
 			IsDynamicHead = true
 		end
-		for _, value in p1.bundleInfo do
-			local AssetType = value.assetType
+		for _, Value in p1.bundleInfo do
+			local AssetType = Value.assetType
 			AssetTypes[AssetType] = true
-			local Entry = config[AssetType]
+			local Entry = Map[AssetType]
 			
 			if Entry then
 				LayeredClothingCategories[Entry] = true

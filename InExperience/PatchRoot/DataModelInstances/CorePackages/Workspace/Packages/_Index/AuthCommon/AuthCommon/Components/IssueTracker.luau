@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.0ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local RoactModule = require(Parent.Roact)
 local _ = require(Parent.React)
@@ -113,11 +116,11 @@ function IssueTracker.init(p1)
 		local ListOfIssuesOnDisplay = {}
 		local List = {}
 		local List1 = {}
-		local t = {}
-		local Children = p1.containerRef.current and p1.containerRef.current:GetChildren() or {}
-		for i, Gui in pairs(Children) do
-			if Gui:IsA("GuiObject") then
-				t[Gui.Name] = Gui.AbsoluteSize.Y
+		local T = {}
+		
+		for i, Frame in pairs(p1.containerRef.current and p1.containerRef.current:GetChildren() or {}) do
+			if Frame:IsA("GuiObject") then
+				T[Frame.Name] = Frame.AbsoluteSize.Y
 			end
 		end
 		for i in pairs(IssueMessageList) do
@@ -125,7 +128,7 @@ function IssueTracker.init(p1)
 			local IsIssueConditionEntryMatch = IssueCondition[i] == IssueConditionModule.Problematic
 			
 			if IssueCondition[i] ~= IssueConditionModule.Hidden then
-				local Entry = t[i] or 0
+				local Entry = T[i] or 0
 				table.insert(List, i)
 				Total += Entry
 				
@@ -137,20 +140,20 @@ function IssueTracker.init(p1)
 		local NewTotal = Total + (#List - 1) * 5
 		
 		if Height then
-			for i1 = #List1, 1, -1 do
-				if Height >= NewTotal then break end
-				local Index = List1[i1]
-				NewTotal = NewTotal - (t[List[Index]] or 0) - 5
+			for i = #List1, 1, -1 do
+				if not (Height < NewTotal) then break end
+				local Index = List1[i]
+				NewTotal = NewTotal - (T[List[Index]] or 0) - 5
 				table.remove(List, Index)
 			end
-			for i2 = #List, 1, -1 do
-				if Height >= NewTotal then break end
-				NewTotal = NewTotal - (t[List[i2]] or 0) - 5
-				table.remove(List, i2)
+			for i1 = #List, 1, -1 do
+				if not (Height < NewTotal) then break end
+				NewTotal = NewTotal - (T[List[i1]] or 0) - 5
+				table.remove(List, i1)
 			end
 		end
-		for _, value in pairs(List) do
-			ListOfIssuesOnDisplay[value] = true
+		for _, Value in pairs(List) do
+			ListOfIssuesOnDisplay[Value] = true
 		end
 		spawn(function()
 			-- upvalues: p1 (upval), TutilsModule (upval), ListOfIssuesOnDisplay (copy)
@@ -247,15 +250,15 @@ function IssueTracker.render(p2)
 				})
 			}
 			
-			for LayoutOrder, value in ipairs(List) do
-				local IsIssueConditionEntryMatch = IssueCondition[value] == IssueConditionModule.Problematic
+			for LayoutOrder, Value in ipairs(List) do
+				local IsIssueConditionEntryMatch = IssueCondition[Value] == IssueConditionModule.Problematic
 				local IsNotInputValidityMatch: boolean = IsIssueConditionEntryMatch and p2.state.inputValidity ~= InputValidityModule.Unvalidated
-				Elements[value] = RoactModule.createElement(FitChildrenModule.FitFrame, {
+				Elements[Value] = RoactModule.createElement(FitChildrenModule.FitFrame, {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(1, 0, 0, 0),
 					fitAxis = FitChildrenModule.FitAxis.Height,
 					LayoutOrder = LayoutOrder,
-					Visible = ListOfIssuesOnDisplay[value]
+					Visible = ListOfIssuesOnDisplay[Value]
 				}, {
 					List = RoactModule.createElement("UIListLayout", {
 						FillDirection = Enum.FillDirection.Horizontal,
@@ -298,7 +301,7 @@ function IssueTracker.render(p2)
 						TextWrapped = true,
 						Size = UDim2.new(1, 0, 0, 0),
 						fitAxis = FitChildrenModule.FitAxis.Height,
-						Text = p4[value],
+						Text = p4[Value],
 						Font = CaptionBodyFont,
 						TextSize = ScaledBaseSize,
 						TextColor3 = IsNotInputValidityMatch and p3.Theme.Alert.Color or ColorContentOverride,
@@ -307,31 +310,37 @@ function IssueTracker.render(p2)
 					})
 				})
 			end
-			return if Height then RoactModule.createElement("Frame", {
-				Size = UDim2.new(1, 0, 0, Height),
-				BackgroundTransparency = 1,
-				[RoactModule.Ref] = p2.containerRef,
-				Position = CheckmarkTransparency:map(function(p5): UDim2
-					return UDim2.new(0, 19 * -p5, 0, 0)
-				end)
-			}, Elements) else RoactModule.createElement(FitChildrenModule.FitFrame, {
-				Size = UDim2.new(1, 0, 0, 0),
-				fitAxis = FitChildrenModule.FitAxis.Height,
-				BackgroundTransparency = 1,
-				[RoactModule.Ref] = p2.containerRef,
-				Position = CheckmarkTransparency:map(function(p5): UDim2
-					return UDim2.new(0, 19 * -p5, 0, 0)
-				end)
-			}, Elements)
+			if Height then
+				return RoactModule.createElement("Frame", {
+					Size = UDim2.new(1, 0, 0, Height),
+					BackgroundTransparency = 1,
+					[RoactModule.Ref] = p2.containerRef,
+					Position = CheckmarkTransparency:map(function(p5): UDim2
+						return UDim2.new(0, 19 * -p5, 0, 0)
+					end)
+				}, Elements)
+			else
+				return RoactModule.createElement(FitChildrenModule.FitFrame, {
+					Size = UDim2.new(1, 0, 0, 0),
+					fitAxis = FitChildrenModule.FitAxis.Height,
+					BackgroundTransparency = 1,
+					[RoactModule.Ref] = p2.containerRef,
+					Position = CheckmarkTransparency:map(function(p5): UDim2
+						return UDim2.new(0, 19 * -p5, 0, 0)
+					end)
+				}, Elements)
+			end
 		end)
 	end)
 end
 
-return (RoactServices.connect({ networking = RoactNetworking })((RoactRoduxModule.connect(nil, function(Callback)
+local v1 = RoactRoduxModule.connect(nil, function(Callback)
 	return {
 		validate = function(p4, Callback1, p5, p6, p7)
 			-- upvalues: Callback (copy)
 			return Callback(Callback1(p4, p5, p6, p7))
 		end
 	}
-end)(IssueTracker))))
+end)(IssueTracker)
+
+return (RoactServices.connect({ networking = RoactNetworking })(v1))

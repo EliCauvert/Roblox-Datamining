@@ -1,5 +1,8 @@
-﻿local ReactModule = require(script:FindFirstAncestor("AppChat").Parent.React)
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("AppChat").Parent.React)
+local Map = {
 	[Enum.HorizontalAlignment.Center] = {
 		[Enum.VerticalAlignment.Center] = {
 			anchor = Vector2.new(0.5, 0.5),
@@ -45,11 +48,11 @@ local config = {
 }
 
 return function(Frame: Frame)
-	-- upvalues: ReactModule (copy), config (copy)
+	-- upvalues: ReactModule (copy), Map (copy)
 	local UseMemoResult, UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: Frame (copy), config (upval)
+		-- upvalues: Frame (copy), Map (upval)
 		if Frame.horizontalAlignment and Frame.verticalAlignment then
-			return config[Frame.horizontalAlignment][Frame.verticalAlignment].anchor, config[Frame.horizontalAlignment][Frame.verticalAlignment].position
+			return Map[Frame.horizontalAlignment][Frame.verticalAlignment].anchor, Map[Frame.horizontalAlignment][Frame.verticalAlignment].position
 		else
 			return nil, nil
 		end

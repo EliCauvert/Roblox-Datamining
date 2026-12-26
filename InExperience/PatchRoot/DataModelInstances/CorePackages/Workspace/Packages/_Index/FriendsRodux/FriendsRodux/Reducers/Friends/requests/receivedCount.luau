@@ -1,7 +1,11 @@
-﻿local FriendsRodux = script:FindFirstAncestor("FriendsRodux")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local FriendsRodux = script:FindFirstAncestor("FriendsRodux")
 local RoduxModule = require(FriendsRodux.Parent.Rodux)
+local Actions = FriendsRodux.Actions
 local _ = require(FriendsRodux.roduxFriendsTypes)
-local RequestReceivedCountUpdatedModule = require(FriendsRodux.Actions.RequestReceivedCountUpdated)
+local RequestReceivedCountUpdatedModule = require(Actions.RequestReceivedCountUpdated)
 
 return function(p1)
 	-- upvalues: RoduxModule (copy), RequestReceivedCountUpdatedModule (copy)

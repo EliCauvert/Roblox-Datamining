@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local GetPlaytestLoadingStoreModule = require(Parent.BuildExperiencePlaytestLaunch.GetPlaytestLoadingStore)
@@ -7,7 +10,11 @@ local function getIsPlaytestLoadingForPlaceId(p1, PlaytestPlaceId)
 	-- upvalues: GetPlaytestLoadingStoreModule (copy)
 	local PlaytestLoadingStoreModule = GetPlaytestLoadingStoreModule(p1)
 	
-	return PlaytestPlaceId ~= nil and PlaytestLoadingStoreModule.getIsPlaytestLoadingForPlaceId(PlaytestPlaceId)(p1)
+	if PlaytestPlaceId == nil then
+		return false
+	else
+		return PlaytestLoadingStoreModule.getIsPlaytestLoadingForPlaceId(PlaytestPlaceId)(p1)
+	end
 end
 
 return function(p1, p2)
@@ -21,8 +28,6 @@ return function(p1, p2)
 		-- upvalues: LaunchPlaytestFunction (copy), UseSignalStateResult (copy), p2 (copy)
 		if LaunchPlaytestFunction and not UseSignalStateResult then
 			LaunchPlaytestFunction(p2)
-			
-			return
 		end
 	end, { UseSignalStateResult, LaunchPlaytestFunction, p2 })
 	

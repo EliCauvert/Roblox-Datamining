@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -6,12 +9,14 @@ local _ = require(script.Parent.Types)
 
 local function noop() end
 
-local Signal = SignalsModule.createSignal(false)
+local Signal = SignalsModule.createSignal(1)
+local Idle = SignalsModule.createSignal("Idle")
+local Signal1 = SignalsModule.createSignal(false)
 local Context = ReactModule.createContext({
 	analytics = nil,
 	store = require(script.Parent.createPagerStore)(),
-	getActiveIndex = SignalsModule.createSignal(1),
-	getScrollState = SignalsModule.createSignal("Idle"),
+	getActiveIndex = Signal,
+	getScrollState = Idle,
 	scrollToIndex = noop,
 	next = noop,
 	previous = noop,
@@ -20,8 +25,8 @@ local Context = ReactModule.createContext({
 local Context1 = ReactModule.createContext({
 	index = 0,
 	item = nil,
-	getIsActive = Signal,
-	getIsVisible = Signal
+	getIsActive = Signal1,
+	getIsVisible = Signal1
 })
 
 return {

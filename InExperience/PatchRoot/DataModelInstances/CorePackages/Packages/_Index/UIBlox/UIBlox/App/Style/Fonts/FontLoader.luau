@@ -1,30 +1,39 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent.Parent.Parent
 local CryoModule = require(Parent1.Cryo)
 local NormalizeFontFaceFunction = require(Parent1.Foundation).Utility.normalizeFontFace
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.StyleTypes)
 
-local function _(Cartoon, p1)
+local function getOverrideFontFace(Cartoon, p1)
 	-- upvalues: ConstantsModule (copy)
-	return if typeof(Cartoon) == "Font" then Cartoon elseif Cartoon == Enum.Font.Cartoon then Font.new(ConstantsModule.ComicNeueFontFamily, p1.Weight, p1.Style) else Font.fromEnum(Cartoon)
+	if typeof(Cartoon) == "Font" then
+		return Cartoon
+	elseif Cartoon == Enum.Font.Cartoon then
+		return Font.new(ConstantsModule.ComicNeueFontFamily, p1.Weight, p1.Style)
+	else
+		return Font.fromEnum(Cartoon)
+	end
 end
 
-local FontLoaderModule = {}
-FontLoaderModule.__index = FontLoaderModule
+local Module = {}
+Module.__index = Module
 
-function FontLoaderModule.new(_tokens)
-	-- upvalues: FontLoaderModule (copy)
-	local config = { _tokens = _tokens }
-	setmetatable(config, FontLoaderModule)
+function Module.new(_tokens)
+	-- upvalues: Module (copy)
+	local Data = { _tokens = _tokens }
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function FontLoaderModule:loadFont(Cartoon)
+function Module:loadFont(Cartoon)
 	-- upvalues: NormalizeFontFaceFunction (copy), ConstantsModule (copy), CryoModule (copy)
 	local Tokens = self._tokens
-	local config = {
+	local Data = {
 		BaseSize = 20.16,
 		HeadingLarge = {
 			Font = Enum.Font.BuilderSansBold,
@@ -71,18 +80,18 @@ function FontLoaderModule:loadFont(Cartoon)
 	}
 	
 	if Cartoon ~= nil then
-		for _, Label in config do
-			if type(Label) == "table" and Label.Font ~= nil then
-				Label.Font = Cartoon
-				local FontFace = Label.FontFace
-				Label.FontFace = if typeof(Cartoon) == "Font" then Cartoon elseif Cartoon == Enum.Font.Cartoon then Font.new(ConstantsModule.ComicNeueFontFamily, FontFace.Weight, FontFace.Style) else Font.fromEnum(Cartoon)
+		for _, Entry in Data do
+			if type(Entry) == "table" and Entry.Font ~= nil then
+				Entry.Font = Cartoon
+				local FontFace = Entry.FontFace
+				Entry.FontFace = if typeof(Cartoon) == "Font" then Cartoon elseif Cartoon == Enum.Font.Cartoon then Font.new(ConstantsModule.ComicNeueFontFamily, FontFace.Weight, FontFace.Style) else Font.fromEnum(Cartoon)
 			end
 		end
 	end
-	return CryoModule.Dictionary.join(self:mapLegacyFont(config, 16), config)
+	return CryoModule.Dictionary.join(self:mapLegacyFont(Data, 16), Data)
 end
 
-function FontLoaderModule:mapLegacyFont(Labels, _)
+function Module:mapLegacyFont(Labels, _)
 	return {
 		Title = Labels.HeadingLarge,
 		Header1 = Labels.HeadingSmall,
@@ -96,4 +105,4 @@ function FontLoaderModule:mapLegacyFont(Labels, _)
 	}
 end
 
-return FontLoaderModule
+return Module

@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Players = game:GetService("Players")
 local HumanoidParentNil = game:DefineFastFlag("HumanoidParentNil", false)
 local BodyPartRs = {}
 local HumanoidModelFromDescriptionAsync = nil
@@ -40,5 +43,9 @@ return function(p1, p2)
 			end
 		end
 	end
-	return if Humanoid == nil then vector.create(1, 1, 1) else Humanoid:GetAccessoryHandleScale(p1, BodyPartRs[p2.Name])
+	if Humanoid == nil then
+		return Vector3.new(1, 1, 1)
+	else
+		return Humanoid:GetAccessoryHandleScale(p1, BodyPartRs[p2.Name])
+	end
 end

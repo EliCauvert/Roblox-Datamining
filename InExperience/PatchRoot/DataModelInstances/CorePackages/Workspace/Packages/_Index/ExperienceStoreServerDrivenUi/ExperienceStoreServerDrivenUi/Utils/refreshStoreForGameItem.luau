@@ -1,4 +1,7 @@
-﻿local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
 local DataHydrationModule = require(ExperienceStoreServerDrivenUi.Parent.DataHydration)
 local GameItemDetailsStoreRefreshSkippedCounterModule = require(ExperienceStoreServerDrivenUi.Events.GameItemDetailsStoreRefreshSkippedCounter)
 local GameItemTypeModule = require(ExperienceStoreServerDrivenUi.Utils.GameItemType)
@@ -22,7 +25,9 @@ return function(p1)
 				LogCounterModule(GameItemDetailsStoreRefreshSkippedCounterModule)
 			end
 			return
-		elseif LocalPlayer == nil then return end
+		elseif LocalPlayer == nil then
+			return
+		end
 		DataHydrationModule.Game.getGameDeveloperProductStore(false).fetchStatuses(tostring(LocalPlayer.UserId), (tostring(RootPlaceId)))
 	end
 end

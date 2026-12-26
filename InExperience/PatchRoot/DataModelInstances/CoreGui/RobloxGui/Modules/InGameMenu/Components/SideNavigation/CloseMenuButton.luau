@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local T = InGameMenuDependenciesModule.t
 local Roact = InGameMenuDependenciesModule.Roact
@@ -24,7 +27,7 @@ local StrictInterfaceResult = T.strictInterface({
 	forwardRef = T.optional(T.table)
 })
 
-local function _(SelectedPressed): boolean
+local function isSelectedState(SelectedPressed): boolean --[[ Line: 39 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ControlState (copy)
 	return SelectedPressed == ControlState.Selected or SelectedPressed == ControlState.SelectedPressed
 end
@@ -39,11 +42,11 @@ if FFlagCoreUiMigrateUIBloxToFoundation then
 	end
 	
 	function CloseMenuButton.render(p1)
-		-- upvalues: WithCursorMigration (copy), GlobalConfigModule (copy), StrictInterfaceResult (copy), Roact (copy), Image (copy), AssetsModule (copy), CursorType (copy), ControlState (copy)
+		-- upvalues: WithCursorMigration (copy), GlobalConfigModule (copy), StrictInterfaceResult (copy), Roact (copy), Image (copy), AssetsModule (copy), CursorType (copy), ControlState (copy), isSelectedState (copy)
 		local Props = p1.props
 		
 		return WithCursorMigration(function(Callback)
-			-- upvalues: GlobalConfigModule (upval), StrictInterfaceResult (upval), Props (copy), Roact (upval), Image (upval), AssetsModule (upval), CursorType (upval), ControlState (upval), p1 (copy)
+			-- upvalues: GlobalConfigModule (upval), StrictInterfaceResult (upval), Props (copy), Roact (upval), Image (upval), AssetsModule (upval), CursorType (upval), ControlState (upval), p1 (copy), isSelectedState (upval)
 			if GlobalConfigModule.propValidation then
 				assert(StrictInterfaceResult(Props))
 			end
@@ -56,18 +59,18 @@ if FFlagCoreUiMigrateUIBloxToFoundation then
 				Image = AssetsModule.Images.CloseButton,
 				selection = { SelectionImageObject = Callback(CursorType.RoundedRect) },
 				onActivated = Props.onActivated,
-				onStateChanged = function(SelectedPressed)
-					-- upvalues: ControlState (upval), p1 (upval), Props (upval)
-					local IsSelectedPressedMatch: boolean = SelectedPressed == ControlState.Selected or SelectedPressed == ControlState.SelectedPressed
+				onStateChanged = function(p2)
+					-- upvalues: ControlState (upval), p1 (upval), Props (upval), isSelectedState (upval)
+					local IsSelectedState: boolean = isSelectedState(p2)
 					
-					if IsSelectedPressedMatch and not p1.wasSelected then
+					if IsSelectedState and not p1.wasSelected then
 						if Props.onSelectionGained then
 							Props.onSelectionGained()
 						end
-					elseif not IsSelectedPressedMatch and p1.wasSelected and Props.onSelectionLost then
+					elseif not IsSelectedState and p1.wasSelected and Props.onSelectionLost then
 						Props.onSelectionLost()
 					end
-					p1.wasSelected = IsSelectedPressedMatch
+					p1.wasSelected = IsSelectedState
 				end,
 				ref = Props.forwardRef
 			})

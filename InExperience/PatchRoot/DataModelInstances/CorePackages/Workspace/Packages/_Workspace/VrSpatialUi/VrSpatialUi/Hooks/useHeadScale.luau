@@ -1,10 +1,13 @@
-﻿local VrSpatialUi = script:FindFirstAncestor("VrSpatialUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local VrSpatialUi = script:FindFirstAncestor("VrSpatialUi")
 local Parent = VrSpatialUi.Parent
 local ReactModule = require(Parent.React)
 local UIManagerModule = require(VrSpatialUi.UIManager)
 local InExperienceUIVRIXP = require(Parent.SharedExperimentDefinition).InExperienceUIVRIXP
 
-local function _(p1, Vector)
+local function checkAndScalePart(p1, Vector) --[[ Line: 7 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: UIManagerModule (copy)
 	local AdditionalCameraScaleIfNeeded = UIManagerModule.getInstance():getAdditionalCameraScaleIfNeeded()
 	
@@ -14,19 +17,15 @@ local function _(p1, Vector)
 end
 
 return function(p1, Vector)
-	-- upvalues: ReactModule (copy), UIManagerModule (copy), InExperienceUIVRIXP (copy)
+	-- upvalues: ReactModule (copy), UIManagerModule (copy), InExperienceUIVRIXP (copy), checkAndScalePart (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function()
 		-- upvalues: UIManagerModule (upval)
 		return UIManagerModule.getInstance():getAdditionalCameraScaleIfNeeded()
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: InExperienceUIVRIXP (upval), p1 (copy), Vector (copy), UIManagerModule (upval), UseStateResult2 (copy)
+		-- upvalues: InExperienceUIVRIXP (upval), p1 (copy), Vector (copy), UIManagerModule (upval), UseStateResult2 (copy), checkAndScalePart (upval)
 		if InExperienceUIVRIXP:isSpatialUIScalingFixEnabled() then
-			local AdditionalCameraScaleIfNeeded = UIManagerModule.getInstance():getAdditionalCameraScaleIfNeeded()
-			
-			if p1 and p1.current then
-				p1.current.Size = Vector3.new(Vector.X * AdditionalCameraScaleIfNeeded, Vector.Y * AdditionalCameraScaleIfNeeded, p1.current.Size.Z)
-			end
+			checkAndScalePart(p1, Vector)
 		else
 			UseStateResult2(UIManagerModule.getInstance():getAdditionalCameraScaleIfNeeded())
 		end
@@ -37,8 +36,6 @@ return function(p1, Vector)
 				
 				if p1 and p1.current then
 					p1.current.Size = Vector3.new(Vector.X * AdditionalCameraScaleIfNeeded, Vector.Y * AdditionalCameraScaleIfNeeded, p1.current.Size.Z)
-					
-					return
 				end
 			else
 				UseStateResult2(UIManagerModule.getInstance():getAdditionalCameraScaleIfNeeded())

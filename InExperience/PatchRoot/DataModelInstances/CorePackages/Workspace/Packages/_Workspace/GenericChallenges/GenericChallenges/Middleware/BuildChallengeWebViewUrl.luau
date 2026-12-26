@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.ChallengeHeaders)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local _ = require(script.Parent.ChallengeHeaders)
 local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
 local ConstantsModule = require(GenericChallenges.Utils.constants)
 local ChallengeTypeModule = require(GenericChallenges.Types.ChallengeType)
@@ -13,7 +16,7 @@ local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local UrlBase = require(Parent.UrlBuilder).UrlBase
 local CryoModule = require(Parent.Cryo)
 
-local function _(): string
+local function getUserDarkModeSettingQueryParam(): string
 	-- upvalues: NotificationService (copy)
 	return if string.lower(NotificationService.SelectedTheme) == "dark" then "true" else "false"
 end
@@ -21,37 +24,37 @@ end
 local function getUserAppTypeQueryParam(): string
 	-- upvalues: UserInputService (copy)
 	local Platform = UserInputService:GetPlatform()
-	local v1 = "unknown"
+	local Str = "unknown"
 	
 	if Platform == Enum.Platform.Android then
-		v1 = "android"
+		Str = "android"
 		
-		return v1
+		return Str
 	end
 	if Platform == Enum.Platform.IOS then
-		v1 = "ios"
+		Str = "ios"
 		
-		return v1
+		return Str
 	end
 	if Platform == Enum.Platform.Windows then
-		v1 = "windows"
+		Str = "windows"
 		
-		return v1
+		return Str
 	end
 	if Platform == Enum.Platform.OSX then
-		v1 = "osx"
+		Str = "osx"
 		
-		return v1
+		return Str
 	end
 	if Platform == Enum.Platform.UWP then
-		v1 = "uwp"
+		Str = "uwp"
 		
-		return v1
+		return Str
 	end
 	if Platform == Enum.Platform.XBoxOne then
-		v1 = "xbox"
+		Str = "xbox"
 	end
-	return v1
+	return Str
 end
 
 local function getChallengeTypeQueryParameters(Generic, p1)
@@ -72,7 +75,7 @@ local function getChallengeTypeQueryParameters(Generic, p1)
 		assert(p1.userId ~= nil, "userId must be provided to render 2sv")
 		assert(p1.actionType ~= nil, "actionType must be provided to render 2sv")
 		assert(p1.allowRememberDevice ~= nil, "allowRememberDevice must be provided to render 2sv")
-		local config = {
+		local Map = {
 			["challenge-id"] = p1.challengeId,
 			["user-id"] = p1.userId,
 			["action-type"] = TwoStepVerificationActionTypeModule.toRawValue(p1.actionType),
@@ -81,9 +84,9 @@ local function getChallengeTypeQueryParameters(Generic, p1)
 		}
 		
 		if p1.recoverySessionId ~= nil and string.len(p1.recoverySessionId) > 0 then
-			config["recovery-session-id"] = p1.recoverySessionId
+			Map["recovery-session-id"] = p1.recoverySessionId
 		end
-		return config
+		return Map
 	elseif Generic == ChallengeTypeModule.SecurityQuestions then
 		assert(p1.sessionId ~= nil, "sessionId must be provided to render security questions")
 		assert(p1.userId ~= nil, "userId must be provided to render security questions")
@@ -119,11 +122,12 @@ return function(p1, p2, p3)
 		assert(ChallengeTypeModule.toRawValue(p2) ~= nil, "challenge type is not valid")
 		Generic = p2
 	end
+	local DarkModeQueryParam = ConstantsModule.darkModeQueryParam
 	local IsDark = string.lower(NotificationService.SelectedTheme) == "dark"
-	local config = {
+	local Map = {
 		[ConstantsModule.appTypeQueryParam] = getUserAppTypeQueryParam(),
 		[ConstantsModule.challengeTypeQueryParam] = ChallengeTypeModule.toRawValue(Generic),
-		[ConstantsModule.darkModeQueryParam] = if IsDark then "true" else "false"
+		[DarkModeQueryParam] = if IsDark then "true" else "false"
 	}
 	local ChallengeTypeQueryParameters = nil
 	
@@ -140,6 +144,6 @@ return function(p1, p2, p3)
 	return UrlBuilder.new({
 		path = "challenge/cdn/hybrid",
 		base = UrlBase.WWW,
-		query = CryoModule.Dictionary.join(config, ChallengeTypeQueryParameters)
+		query = CryoModule.Dictionary.join(Map, ChallengeTypeQueryParameters)
 	})()
 end

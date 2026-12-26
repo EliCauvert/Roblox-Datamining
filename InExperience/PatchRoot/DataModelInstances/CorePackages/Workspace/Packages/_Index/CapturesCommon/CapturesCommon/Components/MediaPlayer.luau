@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
+
+local RunService = game:GetService("RunService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local FoundationModule = require(Parent1.Foundation)
@@ -12,12 +15,12 @@ local View = FoundationModule.View
 local LoadableVideoModule = require(Parent.Components.LoadableVideo)
 local ProgressBarModule = require(Parent.Components.ProgressBar)
 
-local function _(p1)
-	return if typeof(p1) == "table" and p1.current ~= nil then p1.current else nil
+local function getCurrent(VideoRef) --[[ Line: 49 | Recovered 7 calls inlined by the compiler ]]
+	return if typeof(VideoRef) == "table" and VideoRef.current ~= nil then VideoRef.current else nil
 end
 
 return function(Frame: Frame)
-	-- upvalues: ReactModule (copy), RunService (copy), View (copy), StateLayerAffordance (copy), IconButton (copy), ButtonSize (copy), LoadableVideoModule (copy), Text (copy), ProgressBarModule (copy), FoundationModule (copy), Image (copy)
+	-- upvalues: ReactModule (copy), RunService (copy), View (copy), StateLayerAffordance (copy), IconButton (copy), ButtonSize (copy), LoadableVideoModule (copy), Text (copy), ProgressBarModule (copy), FoundationModule (copy), Image (copy), getCurrent (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
@@ -25,9 +28,9 @@ return function(Frame: Frame)
 	local UseStateResult5, UseStateResult2_4 = ReactModule.useState(false)
 	local UseStateResult6, UseStateResult2_5 = ReactModule.useState(true)
 	ReactModule.useEffect(function()
-		-- upvalues: Frame (copy), UseStateResult2_2 (copy), RunService (upval), UseStateResult2 (copy)
+		-- upvalues: Frame (copy), UseStateResult2_2 (copy), RunService (upval), UseStateResult2 (copy), getCurrent (upval)
 		local VideoRef = Frame.videoRef
-		local Current = if typeof(VideoRef) == "table" and VideoRef.current ~= nil then VideoRef.current else nil
+		local Current = getCurrent(VideoRef)
 		
 		if not Current then return end
 		local PlayedConnection = Current.Played:Connect(function()
@@ -51,21 +54,23 @@ return function(Frame: Frame)
 		end
 	end, { Frame.videoRef, UseStateResult6, UseStateResult3 })
 	local UseResult = ReactModule.useCallback(function(p1)
-		-- upvalues: Frame (copy), UseStateResult2_1 (copy)
+		-- upvalues: Frame (copy), UseStateResult2_1 (copy), getCurrent (upval)
 		local VideoRef = Frame.videoRef
-		local Current = if typeof(VideoRef) == "table" and VideoRef.current ~= nil then VideoRef.current else nil
+		local Current = getCurrent(VideoRef)
 		
 		if Current then
 			UseStateResult2_1(Current.TimeLength)
 			Frame.onLoaded(p1)
-			
-			return
 		end
 	end, { Frame.onLoaded, Frame.videoRef })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: Frame (copy), UseStateResult3 (copy), UseStateResult2_2 (copy), UseStateResult (copy), UseStateResult1 (copy)
+		-- upvalues: UseStateResult2_5 (copy), UseStateResult6 (copy)
+		UseStateResult2_5(not UseStateResult6)
+	end, { UseStateResult6 })
+	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: Frame (copy), UseStateResult3 (copy), UseStateResult2_2 (copy), UseStateResult (copy), UseStateResult1 (copy), getCurrent (upval)
 		local VideoRef = Frame.videoRef
-		local Current = if typeof(VideoRef) == "table" and VideoRef.current ~= nil then VideoRef.current else nil
+		local Current = getCurrent(VideoRef)
 		
 		if not Current then return end
 		if not UseStateResult3 then
@@ -85,43 +90,46 @@ return function(Frame: Frame)
 		UseStateResult,
 		UseStateResult1
 	})
-	local UseResult2 = ReactModule.useCallback(function()
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: Frame (copy), UseStateResult2_4 (copy), UseStateResult5 (copy)
 		if Frame.onExpandCallback then
 			Frame.onExpandCallback()
 		end
 		UseStateResult2_4(not UseStateResult5)
 	end, { UseStateResult5, Frame.onExpandCallback })
-	local UseResult3 = ReactModule.useCallback(function(p1)
-		-- upvalues: Frame (copy)
+	local UseResult4 = ReactModule.useCallback(function(Scale)
+		-- upvalues: Frame (copy), getCurrent (upval)
 		local VideoRef = Frame.videoRef
-		local Current = if typeof(VideoRef) == "table" and VideoRef.current ~= nil then VideoRef.current else nil
+		local Current = getCurrent(VideoRef)
 		
 		if Current then
-			Current.TimePosition = Current.TimeLength * p1
-			
-			return
+			Current.TimePosition = Current.TimeLength * Scale
 		end
 	end, { Frame.videoRef })
-	local UseResult4 = ReactModule.useCallback(function()
-		-- upvalues: Frame (copy), UseStateResult4 (copy), UseStateResult2_3 (copy)
+	local UseResult5 = ReactModule.useCallback(function()
+		-- upvalues: Frame (copy), UseStateResult4 (copy), UseStateResult2_3 (copy), getCurrent (upval)
 		if Frame.onMuteCallback then
 			Frame.onMuteCallback()
 		end
 		local VideoRef = Frame.videoRef
-		local Current = if typeof(VideoRef) == "table" and VideoRef.current ~= nil then VideoRef.current else nil
+		local Current = getCurrent(VideoRef)
 		
 		if Current then
 			Current.Volume = if UseStateResult4 then 1 else 0
 			UseStateResult2_3(not UseStateResult4)
-			
-			return
 		end
 	end, { UseStateResult4, Frame.onMuteCallback, Frame.videoRef })
 	local IsNotThumbnailImageMatch: boolean = not Frame.Playing and (Frame.thumbnailImage ~= nil and Frame.thumbnailImage ~= "")
 	local NoThumbnailImage = if Frame.Video then if Frame.Playing == nil then not Frame.thumbnailImage else Frame.Playing or not Frame.thumbnailImage else Frame.VideoContent and (if Frame.Playing == nil then not Frame.thumbnailImage else Frame.Playing or not Frame.thumbnailImage)
+	local CreateElementFunction = ReactModule.createElement
+	local Data = {
+		tag = "shrink size-full",
+		onActivated = UseResult1,
+		stateLayer = { affordance = StateLayerAffordance.None },
+		ZIndex = Frame.ZIndex
+	}
 	local VideoRef = Frame.videoRef
-	local Current = if typeof(VideoRef) == "table" and VideoRef.current ~= nil then VideoRef.current else nil
+	local Current = getCurrent(VideoRef)
 	local Element = if Current == nil or not Frame.onExpandCallback or Frame.isZooming or UseStateResult6 or Frame.isOverlayDisabled then nil else ReactModule.createElement(View, {
 		tag = "anchor-top-center position-top-center size-full-0 auto-y padding-medium row align-x-right",
 		ZIndex = 3
@@ -130,22 +138,14 @@ return function(Frame: Frame)
 			isDisabled = false,
 			LayoutOrder = 1,
 			icon = if UseStateResult5 then "icons/actions/previewShrink" else "icons/actions/previewExpand",
-			onActivated = UseResult2,
+			onActivated = UseResult3,
 			size = ButtonSize.Medium
 		})
 	})
 	local VideoRef1 = Frame.videoRef
-	local Current1 = if typeof(VideoRef1) == "table" and VideoRef1.current ~= nil then VideoRef1.current else nil
+	local Current1 = getCurrent(VideoRef1)
 	
-	return ReactModule.createElement(View, {
-		tag = "shrink size-full",
-		onActivated = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2_5 (copy), UseStateResult6 (copy)
-			UseStateResult2_5(not UseStateResult6)
-		end, { UseStateResult6 }),
-		stateLayer = { affordance = StateLayerAffordance.None },
-		ZIndex = Frame.ZIndex
-	}, {
+	return CreateElementFunction(View, Data, {
 		HeaderBarContainer = Element,
 		VideoPreview = if NoThumbnailImage then ReactModule.createElement(LoadableVideoModule, {
 			AnchorPoint = Frame.AnchorPoint,
@@ -174,9 +174,9 @@ return function(Frame: Frame)
 				isMuted = UseStateResult4,
 				isPlaying = not UseStateResult3,
 				isTimeHidden = Frame.isTimeHidden,
-				onMuteButtonActivated = UseResult4,
-				onPlayButtonActivated = UseResult1,
-				onProgressBarActivated = UseResult3,
+				onMuteButtonActivated = UseResult5,
+				onPlayButtonActivated = UseResult2,
+				onProgressBarActivated = UseResult4,
 				timePosition = UseStateResult,
 				timeLength = UseStateResult1
 			})

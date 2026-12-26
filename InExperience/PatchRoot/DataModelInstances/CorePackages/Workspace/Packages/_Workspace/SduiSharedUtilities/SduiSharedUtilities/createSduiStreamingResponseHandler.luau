@@ -1,4 +1,7 @@
-﻿local SduiStreamingResponseUtilsModule = require(script:FindFirstAncestor("SduiSharedUtilities").SduiStreamingResponseUtils)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local SduiStreamingResponseUtilsModule = require(script:FindFirstAncestor("SduiSharedUtilities").SduiStreamingResponseUtils)
 
 return function(p1)
 	-- upvalues: SduiStreamingResponseUtilsModule (copy)
@@ -10,9 +13,9 @@ return function(p1)
 	local function processExtractedFrames(List)
 		-- upvalues: p1 (copy), Count (ref), Value (ref), Value1 (ref)
 		local ProcessFrameResult2 = nil
-		for _, value in List do
+		for _, Value2 in List do
 			local ProcessFrameResult
-			ProcessFrameResult, ProcessFrameResult2 = p1.processFrame(value)
+			ProcessFrameResult, ProcessFrameResult2 = p1.processFrame(Value2)
 			
 			if not ProcessFrameResult then
 				Value1 = ProcessFrameResult2
@@ -23,15 +26,13 @@ return function(p1)
 		end
 	end
 	
-	local function _(p2)
+	local function extractAndProcessFrames(p2) --[[ Line: 41 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: SduiStreamingResponseUtilsModule (upval), Value1 (ref), Text (ref), processExtractedFrames (copy)
 		local Success, Result, Result3 = pcall(SduiStreamingResponseUtilsModule.extractFrames, p2)
 		
 		if Success then
 			Text = Result3
 			processExtractedFrames(Result)
-			
-			return
 		else
 			Value1 = Result
 		end
@@ -49,27 +50,18 @@ return function(p1)
 			if Success then
 				Text = Result3
 				processExtractedFrames(Result)
-				
-				return
 			else
 				Value1 = Result
 			end
 		end,
 		finalize = function(Buf)
-			-- upvalues: Count (ref), SduiStreamingResponseUtilsModule (upval), Text (ref), Value1 (ref), processExtractedFrames (copy), p1 (copy), Value (ref)
+			-- upvalues: Count (ref), SduiStreamingResponseUtilsModule (upval), Text (ref), Value1 (ref), processExtractedFrames (copy), p1 (copy), Value (ref), extractAndProcessFrames (copy)
 			if Count == 0 and not SduiStreamingResponseUtilsModule.isEmptyResponseBody(Buf) then
 				local Text1 = if typeof(Buf) == "buffer" then buffer.tostring(Buf) else Buf
 				
 				if typeof(Text1) == "string" and #Text1 > 0 then
 					Text = Text1
-					local Success, Result, Result3 = pcall(SduiStreamingResponseUtilsModule.extractFrames, Text)
-					
-					if Success then
-						Text = Result3
-						processExtractedFrames(Result)
-					else
-						Value1 = Result
-					end
+					extractAndProcessFrames(Text)
 				end
 			end
 			return if Value1 == nil then if #Text > 0 then {

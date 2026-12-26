@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local GetTransparencyStoreModule = require(ExpChat.Stores.GetTransparencyStore)
 local GetMessagesStoreModule = require(ExpChat.Stores.GetMessagesStore)
@@ -29,12 +32,12 @@ local function readByMessageIdAsTable(MessagesStore, p1)
 	if not FFlagExpChatMessagesStoreUseProxyModule then
 		return ByMessageId
 	end
-	local t = {}
+	local T = {}
 	
-	for i, value in ByMessageId do
-		t[i] = value
+	for i, Value in ByMessageId do
+		T[i] = Value
 	end
-	return t
+	return T
 end
 
 local ChatWindowApp = RoactModule.Component:extend("ChatWindowApp")
@@ -61,19 +64,29 @@ Callback = if GetFFlagTextChatEnableUniverseChatTabsFunction() then MemoizeModul
 	elseif p3 and MessagesState.windowMessagesInOrderByTabId[p3.Name] then
 		Name1 = p3.Name
 	end
-	return if Name1 then List.map(MessagesState.windowMessagesInOrderByTabId[Name1] or {}, function(p4)
-		-- upvalues: MessagesState (copy)
-		return MessagesState.byMessageId[p4]
-	end) else {}
+	if Name1 then
+		return List.map(MessagesState.windowMessagesInOrderByTabId[Name1] or {}, function(p4)
+			-- upvalues: MessagesState (copy)
+			return MessagesState.byMessageId[p4]
+		end)
+	else
+		return {}
+	end
 end) else MemoizeModule(function(MessagesState, p2, p3)
 	-- upvalues: List (copy)
-	return if p2 then if p3 then List.map(MessagesState.windowMessagesInOrderByTabId[p3.Name] or {}, function(p4)
-		-- upvalues: MessagesState (copy)
-		return MessagesState.byMessageId[p4]
-	end) else {} else List.map(MessagesState.windowMessagesInOrder, function(p4)
-		-- upvalues: MessagesState (copy)
-		return MessagesState.byMessageId[p4]
-	end)
+	if not p2 then
+		return List.map(MessagesState.windowMessagesInOrder, function(p4)
+			-- upvalues: MessagesState (copy)
+			return MessagesState.byMessageId[p4]
+		end)
+	elseif p3 then
+		return List.map(MessagesState.windowMessagesInOrderByTabId[p3.Name] or {}, function(p4)
+			-- upvalues: MessagesState (copy)
+			return MessagesState.byMessageId[p4]
+		end)
+	else
+		return {}
+	end
 end)
 
 if not FFlagExpChatEnableV2ChatWindowModule then
@@ -90,8 +103,6 @@ if not FFlagExpChatEnableV2ChatWindowModule then
 					windowMessagesInOrderByTabId = p2.MessagesStore.getWindowMessagesInOrderByTabId(false)
 				}
 			}
-			
-			return
 		else
 			p2.state = { messagesState = nil }
 		end
@@ -132,8 +143,8 @@ if not FFlagExpChatEnableV2ChatWindowModule then
 	
 	function ChatWindowApp.willUnmount(p2)
 		if p2.disposeEffects then
-			for _, disposeEffect in ipairs(p2.disposeEffects) do
-				disposeEffect()
+			for _, DisposeEffect in ipairs(p2.disposeEffects) do
+				DisposeEffect()
 			end
 			p2.disposeEffects = {}
 		end
@@ -172,7 +183,7 @@ function ChatWindowApp.render(p2)
 	})
 end
 
-local function _(List, List1): boolean
+local function haveSameTabNames(List, List1): boolean
 	if List == List1 then
 		return true
 	end
@@ -213,8 +224,8 @@ local function ChatWindowAppWithSignals(p2)
 				if AllChannelTabs == AllChannelTabs1 then
 					return true
 				end
-				for allChannelTab in AllChannelTabs do
-					if AllChannelTabs1[allChannelTab] == nil then
+				for AllChannelTab in AllChannelTabs do
+					if AllChannelTabs1[AllChannelTab] == nil then
 						return false
 					end
 				end

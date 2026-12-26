@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SocialCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local Parent = script:FindFirstAncestor("SocialCommon").Parent
 local MessageBusService = game:GetService("MessageBusService")
 local AppStorageService = game:GetService("AppStorageService")
 local ReactModule = require(Parent.React)
@@ -45,13 +48,13 @@ local EventStream = {
 		}
 	}
 }
-local config = {
+local Map = {
 	[SettingsRoute.Camera] = PermissionsProtocol.Permissions.CAMERA_ACCESS,
 	[SettingsRoute.Contacts] = PermissionsProtocol.Permissions.CONTACTS_ACCESS
 }
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), AnalyticsFactory (copy), EventStream (copy), DefaultAnalyticsService (copy), FFlagQRInSearchScanner (copy), FFlagEnableRetryForLinkingProtocolFetch (copy), FIntLinkingProtocolFetchRetries (copy), Default (copy), FIntLinkingProtocolFetchTimeoutMS (copy), AppStorageService (copy), ProfileQrCodeCameraSettingsModalSeen (copy), MessageBusService (copy), RealtimeMessageId (copy), PermissionsProtocol (copy), config (copy), UseAppPolicyFunction (copy), UseLocalizationFunction (copy), SettingsRoute (copy), ButtonVariant (copy), Dialog (copy), DialogSize (copy), View (copy), Text (copy), Orientation (copy)
+	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), AnalyticsFactory (copy), EventStream (copy), DefaultAnalyticsService (copy), FFlagQRInSearchScanner (copy), FFlagEnableRetryForLinkingProtocolFetch (copy), FIntLinkingProtocolFetchRetries (copy), Default (copy), FIntLinkingProtocolFetchTimeoutMS (copy), AppStorageService (copy), ProfileQrCodeCameraSettingsModalSeen (copy), MessageBusService (copy), RealtimeMessageId (copy), PermissionsProtocol (copy), Map (copy), UseAppPolicyFunction (copy), UseLocalizationFunction (copy), SettingsRoute (copy), ButtonVariant (copy), Dialog (copy), DialogSize (copy), View (copy), Text (copy), Orientation (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local SettingsRoute1 = p1.settingsRoute or p1.navigation and p1.navigation.getParam("settingsRoute")
 	local Source = p1.source or p1.navigation and p1.navigation.getParam("source")
@@ -93,7 +96,7 @@ return function(p1)
 		SettingsAppAvailable = v1 and v2
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: UseMemoResult (copy), SettingsRoute1 (copy), SettingsAppAvailable (ref), AppStorageService (upval), ProfileQrCodeCameraSettingsModalSeen (upval), MessageBusService (upval), RealtimeMessageId (upval), PermissionsProtocol (upval), config (upval), UseResult (copy)
+		-- upvalues: UseMemoResult (copy), SettingsRoute1 (copy), SettingsAppAvailable (ref), AppStorageService (upval), ProfileQrCodeCameraSettingsModalSeen (upval), MessageBusService (upval), RealtimeMessageId (upval), PermissionsProtocol (upval), Map (upval), UseResult (copy)
 		UseMemoResult.fireAnalyticsEvent("SettingsPermissionInteractiveAlertImpression", {
 			settingsRoute = SettingsRoute1,
 			settingsAppAvailable = SettingsAppAvailable
@@ -101,8 +104,8 @@ return function(p1)
 		AppStorageService:SetItem(ProfileQrCodeCameraSettingsModalSeen, "true")
 		AppStorageService:Flush()
 		local SubscribeResult = MessageBusService:Subscribe(RealtimeMessageId, function()
-			-- upvalues: PermissionsProtocol (upval), config (upval), SettingsRoute1 (upval), UseResult (upval)
-			PermissionsProtocol.default:hasPermissions({ config[SettingsRoute1] }):andThen(function(Result)
+			-- upvalues: PermissionsProtocol (upval), Map (upval), SettingsRoute1 (upval), UseResult (upval)
+			PermissionsProtocol.default:hasPermissions({ Map[SettingsRoute1] }):andThen(function(Result)
 				-- upvalues: PermissionsProtocol (upval), UseResult (upval)
 				if Result and Result.status == PermissionsProtocol.Status.AUTHORIZED then
 					UseResult()
@@ -132,7 +135,15 @@ return function(p1)
 		bodyTextCamera = if SettingsAppAvailable1 then "Feature.SettingsHub.Description.CameraPermissionRequestQRCode" else "Feature.SettingsHub.Description.QRCodeCameraPermissionIOS",
 		bodyTextContacts = if SettingsAppAvailable1 then "Feature.SettingsHub.Description.ContactsPermissionRequest" else "Feature.SettingsHub.Description.ContactsPermissionIOS"
 	})
-	local config1 = {
+	local Map1 = {
+		[SettingsRoute.Camera] = UseLocalizationResult.titleCamera,
+		[SettingsRoute.Contacts] = UseLocalizationResult.titleContacts
+	}
+	local Map2 = {
+		[SettingsRoute.Camera] = UseLocalizationResult.bodyTextCamera,
+		[SettingsRoute.Contacts] = UseLocalizationResult.bodyTextContacts
+	}
+	local Map3 = {
 		[SettingsRoute.Contacts] = {
 			deepLinkSupported = UseLocalizationResult.additionalInstructionsContactsDeeplinkSupported,
 			deepLinkNotSupported = UseLocalizationResult.additionalInstructionsContactsDeeplinkNotSupported
@@ -166,26 +177,14 @@ return function(p1)
 		disablePortal = true,
 		size = DialogSize.Small
 	}, {
-		DialogTitle = ReactModule.createElement(Dialog.Title, {
-			LayoutOrder = 1,
-			text = ({
-				[SettingsRoute.Camera] = UseLocalizationResult.titleCamera,
-				[SettingsRoute.Contacts] = UseLocalizationResult.titleContacts
-			})[SettingsRoute1]
-		}),
+		DialogTitle = ReactModule.createElement(Dialog.Title, { LayoutOrder = 1, text = Map1[SettingsRoute1] }),
 		DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
 			Body = ReactModule.createElement(View, { tag = "col gap-small size-full-0 auto-y" }, {
-				BodyText = ReactModule.createElement(Dialog.Text, {
-					LayoutOrder = 1,
-					Text = ({
-						[SettingsRoute.Camera] = UseLocalizationResult.bodyTextCamera,
-						[SettingsRoute.Contacts] = UseLocalizationResult.bodyTextContacts
-					})[SettingsRoute1]
-				}),
+				BodyText = ReactModule.createElement(Dialog.Text, { LayoutOrder = 1, Text = Map2[SettingsRoute1] }),
 				AdditionalInstructions = if UseAppPolicyResult then ReactModule.createElement(Text, {
 					LayoutOrder = 2,
 					tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-emphasis",
-					Text = config1[SettingsRoute1][if SettingsAppAvailable then "deepLinkSupported" else "deepLinkNotSupported"]
+					Text = Map3[SettingsRoute1][if SettingsAppAvailable then "deepLinkSupported" else "deepLinkNotSupported"]
 				}) else nil
 			})
 		}),

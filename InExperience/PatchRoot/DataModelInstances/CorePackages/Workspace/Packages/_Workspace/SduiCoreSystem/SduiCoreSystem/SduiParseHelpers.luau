@@ -1,4 +1,7 @@
-﻿local TutilsModule = require(script:FindFirstAncestor("SduiCoreSystem").Parent.tutils)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local TutilsModule = require(script:FindFirstAncestor("SduiCoreSystem").Parent.tutils)
 
 local function hasCycle(List, p1): boolean
 	-- upvalues: hasCycle (copy)
@@ -7,14 +10,14 @@ local function hasCycle(List, p1): boolean
 	end
 	assert(p1, "seenNodes must exist")
 	
-	for _, value in List do
-		if typeof(value) == "table" then
-			if p1[value] then
+	for _, Value in List do
+		if typeof(Value) == "table" then
+			if p1[Value] then
 				return true
 			end
-			p1[value] = true
+			p1[Value] = true
 			
-			if hasCycle(value, p1) then
+			if hasCycle(Value, p1) then
 				return true
 			end
 		end
@@ -26,6 +29,12 @@ return {
 	hasCycle = hasCycle,
 	stringifyValue = function(p2)
 		-- upvalues: hasCycle (copy), TutilsModule (copy)
-		return if typeof(p2) == "table" and hasCycle(p2) then "table-with-cycle" else TutilsModule.toString(p2)
+		if typeof(p2) ~= "table" then
+			return TutilsModule.toString(p2)
+		elseif hasCycle(p2) then
+			return "table-with-cycle"
+		else
+			return TutilsModule.toString(p2)
+		end
 	end
 }

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("InterventionShared").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script:FindFirstAncestor("InterventionShared").Parent
 local LocalizationService = game:GetService("LocalizationService")
 local RunService = game:GetService("RunService")
 local ReactModule = require(Parent.React)
@@ -13,15 +16,15 @@ local function formatCountdown(Largest: number)
 	if Largest <= 0 then
 		return nil
 	end
-	local ScaledCeiled = math.ceil(Largest / 60) * 60
+	local ScaledCeiledLargest = math.ceil(Largest / 60) * 60
 	
-	if ScaledCeiled >= 86400 then
-		local Ceiled = math.ceil(ScaledCeiled / 86400)
+	if ScaledCeiledLargest >= 86400 then
+		local Ceiled = math.ceil(ScaledCeiledLargest / 86400)
 		
 		return if Ceiled == 1 then NewResult:Format("Feature.InExperienceIntervention.Label.TimeLeft.Day.Singular") else NewResult:Format("Feature.InExperienceIntervention.Label.TimeLeft.Day.Plural", { number = Ceiled })
 	else
 		return NewResult:Format("Feature.InExperienceIntervention.Label.TimeLeft.Hours", {
-			time = DateTime.fromUnixTimestamp(ScaledCeiled):FormatUniversalTime("HH:mm", LocalizationService.RobloxLocaleId)
+			time = DateTime.fromUnixTimestamp(ScaledCeiledLargest):FormatUniversalTime("HH:mm", LocalizationService.RobloxLocaleId)
 		})
 	end
 end
@@ -35,7 +38,11 @@ return function(p1)
 	end, DependencyArrayFunction(_DateTime))
 	local UseStateResult, UseStateResult2 = UseStateFunction(function()
 		-- upvalues: _DateTime (copy), formatCountdown (upval)
-		return if _DateTime == nil then nil else formatCountdown((math.max(_DateTime.UnixTimestamp - DateTime.now().UnixTimestamp, 0)))
+		if _DateTime == nil then
+			return nil
+		else
+			return formatCountdown((math.max(_DateTime.UnixTimestamp - DateTime.now().UnixTimestamp, 0)))
+		end
 	end)
 	UseEffectFunction(function()
 		-- upvalues: _DateTime (copy), UseStateResult2 (copy), formatCountdown (upval), RunService (upval)
@@ -52,14 +59,14 @@ return function(p1)
 			return
 		end
 		UseStateResult2(formatCountdown(UnixTimestampDelta))
-		local v1 = 0
+		local A = 0
 		local Connection = nil
 		Connection = RunService.Heartbeat:Connect(function()
-			-- upvalues: v1 (ref), _DateTime (upval), UseStateResult2 (upval), formatCountdown (upval), Connection (ref)
+			-- upvalues: A (ref), _DateTime (upval), UseStateResult2 (upval), formatCountdown (upval), Connection (ref)
 			local ClockTime = os.clock()
 			
-			if ClockTime - v1 < 1 then return end
-			v1 = ClockTime
+			if ClockTime - A < 1 then return end
+			A = ClockTime
 			local Largest = math.max(_DateTime.UnixTimestamp - DateTime.now().UnixTimestamp, 0)
 			UseStateResult2(formatCountdown(Largest))
 			

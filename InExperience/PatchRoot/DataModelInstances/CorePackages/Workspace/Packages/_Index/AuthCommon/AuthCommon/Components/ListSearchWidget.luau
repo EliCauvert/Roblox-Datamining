@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local AppFonts = require(Parent.Style).AppFonts
 local RoactModule = require(Parent.Roact)
@@ -43,16 +46,14 @@ function ListSearchWidget.init(p1)
 		if Lowered ~= "" then
 			local FilteredList = {}
 			
-			for _, value in ipairs(p1.props.List) do
-				if string.find(string.lower(value.localizedName), Lowered, 1, true) then
-					table.insert(FilteredList, value)
+			for _, Value in ipairs(p1.props.List) do
+				if string.find(string.lower(Value.localizedName), Lowered, 1, true) then
+					table.insert(FilteredList, Value)
 				end
 			end
 			p1:setState({ filteredList = FilteredList })
 		elseif p1.state.filteredList ~= p1.props.List then
 			p1:setState({ filteredList = p1.props.List })
-			
-			return
 		end
 	end
 	
@@ -81,7 +82,7 @@ function ListSearchWidget.init(p1)
 					BackgroundTransparency = 1,
 					[RoactModule.Event.Activated] = p3.CloseCallback
 				}),
-				UISizeConstraint = RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(600, 1e999) }),
+				UISizeConstraint = RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(600, math.huge) }),
 				ContentWrapper = RoactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(1, -80, 1, -50),
@@ -245,6 +246,8 @@ function ListSearchWidget.didUpdate(p2, p3)
 	end
 end
 
-return RoactServices.connect({ networking = RoactNetworking })((RoactRoduxModule.connect(function(p2, _)
+local v1 = RoactRoduxModule.connect(function(p2, _)
 	return { formFactor = p2.FormFactor }
-end)(ListSearchWidget)))
+end)(ListSearchWidget)
+
+return RoactServices.connect({ networking = RoactNetworking })(v1)

@@ -1,12 +1,19 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Checkbox = FoundationModule.Checkbox
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
-local function _(p1)
-	return if typeof(p1) == "Object" then Content.fromObject(p1) else Content.none
+local function getCaptureContent(p1)
+	if typeof(p1) == "Object" then
+		return Content.fromObject(p1)
+	else
+		return Content.none
+	end
 end
 
 return ReactModule.memo(function(Frame)

@@ -1,9 +1,13 @@
-﻿local LocalPlayer = game:GetService("Players").LocalPlayer
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local SignalModule = require(script:FindFirstAncestor("MomentsCommon").Utils.Signal)
+local LocalPlayer = game:GetService("Players").LocalPlayer
 local Flag = false
-local NewResult = require(script:FindFirstAncestor("MomentsCommon").Utils.Signal).new()
+local NewSignal = SignalModule.new()
 local ScreenGui = nil
 local ScreenGui1 = nil
-local config = { left = 0, top = 0, right = 0, bottom = 0 }
+local Config = { left = 0, top = 0, right = 0, bottom = 0 }
 
 function diffInsets(p1, p2): boolean
 	return p1.top ~= p2.top or (p1.bottom ~= p2.bottom or p1.left ~= p2.left) or p1.right ~= p2.right
@@ -27,19 +31,19 @@ end
 local DeferredThread = nil
 
 function handleSizeChange()
-	-- upvalues: config (ref), DeferredThread (ref), NewResult (copy)
+	-- upvalues: Config (ref), DeferredThread (ref), NewSignal (copy)
 	local HardwareSafeAreaInsets = getHardwareSafeAreaInsets()
 	
-	if diffInsets(HardwareSafeAreaInsets, config) then
-		config = HardwareSafeAreaInsets
+	if diffInsets(HardwareSafeAreaInsets, Config) then
+		Config = HardwareSafeAreaInsets
 		
 		if DeferredThread then
 			task.cancel(DeferredThread)
 		end
 		DeferredThread = task.defer(function()
-			-- upvalues: DeferredThread (upval), NewResult (upval), HardwareSafeAreaInsets (copy)
+			-- upvalues: DeferredThread (upval), NewSignal (upval), HardwareSafeAreaInsets (copy)
 			DeferredThread = nil
-			NewResult:fire(HardwareSafeAreaInsets)
+			NewSignal:fire(HardwareSafeAreaInsets)
 		end)
 	end
 end
@@ -69,16 +73,16 @@ end
 
 return {
 	connect = function(_, p1)
-		-- upvalues: NewResult (copy)
+		-- upvalues: NewSignal (copy)
 		init()
 		
-		return NewResult:connect(p1)
+		return NewSignal:connect(p1)
 	end,
 	deviceInsets = function()
-		-- upvalues: config (ref)
+		-- upvalues: Config (ref)
 		init()
 		
-		return config
+		return Config
 	end,
 	diffInsets = diffInsets,
 	fullscreenGui = function()

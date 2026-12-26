@@ -1,13 +1,17 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Players = game:GetService("Players")
+local FIntShopFetchOnGameJoinFallbackDelayMsModule: number = require(script:FindFirstAncestor("InExperienceShop").Flags.FIntShopFetchOnGameJoinFallbackDelayMs)
 local ScheduleFallbackModule = require(script.Parent.scheduleFallback)
 local ShopDebugLoggerModule = require(script.Parent.ShopDebugLogger)
-local FIntShopFetchOnGameJoinFallbackDelayMsModuleRatio = require(script:FindFirstAncestor("InExperienceShop").Flags.FIntShopFetchOnGameJoinFallbackDelayMs) / 1000
+local FIntShopFetchOnGameJoinFallbackDelayMsModuleRatio = FIntShopFetchOnGameJoinFallbackDelayMsModule / 1000
 
 return function(Callback)
 	-- upvalues: ShopDebugLoggerModule (copy), Players (copy), FIntShopFetchOnGameJoinFallbackDelayMsModuleRatio (copy), ScheduleFallbackModule (copy)
 	local Flag = false
 	
-	local function _(p1)
+	local function fire(p1)
 		-- upvalues: Flag (ref), ShopDebugLoggerModule (upval), Callback (copy)
 		if not Flag then
 			Flag = true
@@ -16,8 +20,6 @@ return function(Callback)
 				return "whenJoinSettles: settled path=" .. p1
 			end)
 			Callback(p1)
-			
-			return
 		end
 	end
 	
@@ -36,34 +38,28 @@ return function(Callback)
 			if LocalPlayer.Character and LocalPlayer:HasAppearanceLoaded() then
 				if not Flag then
 					Flag = true
-					local v1 = "primary"
+					local Str = "primary"
 					ShopDebugLoggerModule.logLazy(function(): string
-						-- upvalues: v1 (copy)
-						return "whenJoinSettles: settled path=" .. v1
+						-- upvalues: Str (copy)
+						return "whenJoinSettles: settled path=" .. Str
 					end)
 					Callback("primary")
 					
 					return
 				end
-				return
 			elseif not Flag then
 				LocalPlayer.CharacterAppearanceLoaded:Once(function()
 					-- upvalues: Flag (upval), ShopDebugLoggerModule (upval), Callback (upval)
 					if not Flag then
 						Flag = true
-						local v2 = "primary"
+						local Str = "primary"
 						ShopDebugLoggerModule.logLazy(function(): string
-							-- upvalues: v2 (copy)
-							return "whenJoinSettles: settled path=" .. v2
+							-- upvalues: Str (copy)
+							return "whenJoinSettles: settled path=" .. Str
 						end)
 						Callback("primary")
-						
-						return
 					end
 				end)
-				
-				return
-			else
 			end
 		end, function(Err)
 			warn("[InExperienceShop] whenJoinSettles path 1 errored: " .. tostring(Err))
@@ -77,14 +73,12 @@ return function(Callback)
 		-- upvalues: Flag (ref), ShopDebugLoggerModule (upval), Callback (copy)
 		if not Flag then
 			Flag = true
-			local v1 = "fallback"
+			local Str = "fallback"
 			ShopDebugLoggerModule.logLazy(function(): string
-				-- upvalues: v1 (copy)
-				return "whenJoinSettles: settled path=" .. v1
+				-- upvalues: Str (copy)
+				return "whenJoinSettles: settled path=" .. Str
 			end)
 			Callback("fallback")
-			
-			return
 		end
 	end)
 end

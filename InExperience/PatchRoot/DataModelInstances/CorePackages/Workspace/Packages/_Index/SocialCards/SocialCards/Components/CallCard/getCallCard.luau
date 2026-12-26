@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("SocialCards").Parent
 local UrlBuilderModule = require(Parent.UrlBuilder)
 local FFlagFriendsCallingDebugTraceLuaModule = require(Parent.FriendsCalling.FFlagFriendsCallingDebugTraceLua)
@@ -35,14 +38,10 @@ return function(CallId, Callback)
 			
 			if Success and (typeof(Result) == "table" and (typeof(Result.callCard) == "table" and typeof(Result.callCard.status) == "string")) then
 				Callback(Result)
-				
-				return
 			else
 				LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallCard, FriendsCallingTelemetryEventModule.CallCardRefreshDecodeFailed, FriendsCallingTelemetryEventTypeModule.Error, CallId, {
 					error = if Success then "invalid callCard" else tostring(Result)
 				})
-				
-				return
 			end
 		elseif FFlagFriendsCallingDebugTraceLuaModule then
 			LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallCard, FriendsCallingTelemetryEventModule.CallCardRefreshFailed, FriendsCallingTelemetryEventTypeModule.Error, CallId, {

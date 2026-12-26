@@ -1,4 +1,7 @@
-﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local HttpService = game:GetService("HttpService")
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
@@ -44,8 +47,6 @@ return {
 					sessionIdentifier = v2.sessionIdentifier,
 					verificationLink = v2.verificationLink
 				})
-				
-				return
 			else
 				Callback("Failed to decode start-odp-verification response")
 			end

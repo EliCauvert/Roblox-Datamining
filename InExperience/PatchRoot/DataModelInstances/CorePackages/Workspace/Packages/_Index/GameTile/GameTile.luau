@@ -1,4 +1,9 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local FFlagLuaAppHomeThumbnailPrefetch = require(script.Parent.SharedFlags).FFlagLuaAppHomeThumbnailPrefetch
+
+return {
 	AppExperienceActionRow = require(script.AppExperienceActionRow),
 	AppGameTile = require(script.AppGameTile),
 	ExperienceFooter = require(script.Footer.ExperienceFooter),
@@ -28,7 +33,7 @@
 	formatExperienceIcon = require(script.formatExperienceIcon),
 	formatExperienceRating = require(script.formatExperienceRating),
 	formatExperienceThumbnail = require(script.formatExperienceThumbnail),
-	resolveGameTileThumbnailUri = if require(script.Parent.SharedFlags).FFlagLuaAppHomeThumbnailPrefetch then require(script.resolveGameTileThumbnailUri) else nil,
+	resolveGameTileThumbnailUri = if FFlagLuaAppHomeThumbnailPrefetch then require(script.resolveGameTileThumbnailUri) else nil,
 	resolveWideAssetId = require(script.resolveWideAssetId),
 	useNavigateToGameDetails = require(script.useNavigateToGameDetails),
 	NotInterestedUserSignalTelemetryEventConfigs = require(script.NotInterestedUserSignalTelemetryEventConfigs),

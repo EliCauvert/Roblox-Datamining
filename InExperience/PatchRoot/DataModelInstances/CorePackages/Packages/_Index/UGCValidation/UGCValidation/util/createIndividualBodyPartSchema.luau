@@ -1,14 +1,17 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local ConstantsModule = require(Parent.Constants)
 local R15plusUtilsModule = require(Parent.util.R15plusUtils)
 local GetFFlagUGCValidationEnforceHRDUploadModule = require(Parent.flags.getFFlagUGCValidationEnforceHRDUpload)
-local config = { LeftHand = "LeftHand", RightHand = "RightHand" }
+local Config = { LeftHand = "LeftHand", RightHand = "RightHand" }
 
 return function(p1, Text, _)
-	-- upvalues: ConstantsModule (copy), R15plusUtilsModule (copy), GetFFlagUGCValidationEnforceHRDUploadModule (copy), config (copy)
+	-- upvalues: ConstantsModule (copy), R15plusUtilsModule (copy), GetFFlagUGCValidationEnforceHRDUploadModule (copy), Config (copy)
 	local SubPart = ConstantsModule.ASSET_TYPE_INFO[p1].subParts[Text]
-	local config1 = {
+	local Data = {
 		ClassName = "MeshPart",
 		Name = { Text },
 		_children = {
@@ -27,32 +30,32 @@ return function(p1, Text, _)
 			}
 		}
 	}
-	table.insert(config1._children, {
+	table.insert(Data._children, {
 		ClassName = "Attachment",
 		Name = { SubPart.rigAttachmentToParent.name }
 	})
 	
-	for otherAttachment in pairs(SubPart.otherAttachments) do
-		table.insert(config1._children, { ClassName = "Attachment", Name = { otherAttachment } })
+	for OtherAttachment in pairs(SubPart.otherAttachments) do
+		table.insert(Data._children, { ClassName = "Attachment", Name = { OtherAttachment } })
 	end
 	if R15plusUtilsModule.checkFlagEnabledForAllowHrd() then
-		table.insert(config1._children, {
+		table.insert(Data._children, {
 			ClassName = "HumanoidRigDescription",
 			Name = { "HumanoidRigDescription" },
 			_optional = not GetFFlagUGCValidationEnforceHRDUploadModule()
 		})
 		
-		if config[Text] ~= nil then
-			table.insert(config1._children, {
+		if Config[Text] ~= nil then
+			table.insert(Data._children, {
 				ClassName = "DigitsRigDescription",
 				_optional = true,
-				Name = { "DigitsRigDescription", `{config[Text]}Description` }
+				Name = { "DigitsRigDescription", `{Config[Text]}Description` }
 			})
 		end
 		local AvatarBoneSchema = R15plusUtilsModule.getAvatarBoneSchema(Text)
 		local AttachmentNameWhitelistOfClassInSchema = R15plusUtilsModule.getNameWhitelistOfClassInSchema(AvatarBoneSchema, "Attachment")
 		
-		for i, Attachment in config1._children do
+		for i, Attachment in Data._children do
 			if Attachment.ClassName == "Attachment" and AttachmentNameWhitelistOfClassInSchema[Attachment.Name[1]] then
 				Attachment._optional = true
 			end
@@ -67,9 +70,9 @@ return function(p1, Text, _)
 				})
 			end
 		end
-		for i, value in R15plusUtilsModule.getNameWhitelistOfClassInSchema(AvatarBoneSchema, "Bone") do
-			if value then
-				table.insert(config1._children, {
+		for i, Value in R15plusUtilsModule.getNameWhitelistOfClassInSchema(AvatarBoneSchema, "Bone") do
+			if Value then
+				table.insert(Data._children, {
 					ClassName = "Bone",
 					_optional = true,
 					_ignoreDescendants = true,
@@ -78,5 +81,5 @@ return function(p1, Text, _)
 			end
 		end
 	end
-	return config1
+	return Data
 end

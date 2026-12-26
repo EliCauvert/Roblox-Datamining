@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.1ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -40,15 +43,15 @@ local function doNothing() end
 
 local function getPinnedAssets(p1, AssetTypes)
 	-- upvalues: GetEquippedAssetIdsOfTypesModule (copy)
-	local config = { ids = {}, assetTypes = {} }
+	local Config = { ids = {}, assetTypes = {} }
 	
-	for _, assetType in AssetTypes do
-		for _, value in GetEquippedAssetIdsOfTypesModule(p1, { assetType }) do
-			table.insert(config.ids, value)
-			config.assetTypes[value] = assetType
+	for _, AssetType in AssetTypes do
+		for _, Value in GetEquippedAssetIdsOfTypesModule(p1, { AssetType }) do
+			table.insert(Config.ids, Value)
+			Config.assetTypes[Value] = AssetType
 		end
 	end
-	return config
+	return Config
 end
 
 return function(p2)
@@ -74,14 +77,14 @@ return function(p2)
 	local FetchNextPageFunction = InventoryPageStoreModule.fetchNextPage
 	local UseStartSaveAvatarFlowModuleResult = UseStartSaveAvatarFlowModule()
 	local IsPageDataMatch = PageData == InventoryPagesDataModule[ScreensModule.Inventory.Avatars]
-	local v1 = #UseSignalStateResult2 > 0
+	local Enabled = #UseSignalStateResult2 > 0
 	ReactModule.useEffect(function()
-		-- upvalues: v1 (copy), UseSignalStateResult3 (copy), UseSignalStateResult6 (copy), UseSignalStateResult7 (copy), FetchNextPageFunction (copy)
-		if not v1 and not UseSignalStateResult3 and not UseSignalStateResult6 and not UseSignalStateResult7 then
+		-- upvalues: Enabled (copy), UseSignalStateResult3 (copy), UseSignalStateResult6 (copy), UseSignalStateResult7 (copy), FetchNextPageFunction (copy)
+		if not Enabled and not UseSignalStateResult3 and not UseSignalStateResult6 and not UseSignalStateResult7 then
 			FetchNextPageFunction()
 		end
 	end, {
-		v1,
+		Enabled,
 		UseSignalStateResult3,
 		UseSignalStateResult6,
 		UseSignalStateResult7,
@@ -129,11 +132,11 @@ return function(p2)
 		end
 		local List = {}
 		
-		for _, value in UseMemoResult do
-			if value.itemType == "Outfit" and value.itemId == UsePinnedOutfitIdModuleResult then
-				table.insert(List, 1, value)
+		for _, Value in UseMemoResult do
+			if Value.itemType == "Outfit" and Value.itemId == UsePinnedOutfitIdModuleResult then
+				table.insert(List, 1, Value)
 			else
-				table.insert(List, value)
+				table.insert(List, Value)
 			end
 		end
 		return List
@@ -157,15 +160,15 @@ return function(p2)
 				end
 			})
 		end
-		for _, value in UseMemoResult1 do
-			local ItemId = value.itemId
-			local Item = InventoryPageStoreModule.getItem(value)
+		for _, Value in UseMemoResult1 do
+			local ItemId = Value.itemId
+			local Item = InventoryPageStoreModule.getItem(Value)
 			local IsSelected = false
-			local OnActivatedFunction: () -> () = doNothing
+			local OnActivated: () -> () = doNothing
 			local IsAvatarAffected = not FFlagAvatarWorkshopCompatibilityWarningsModule and nil
 			local AvatarBackgroundImageUrl = nil
 			
-			if value.itemType == "Outfit" then
+			if Value.itemType == "Outfit" then
 				local OutfitDetail = if Item then Item.outfitDetail else nil
 				
 				if Item and OutfitDetail then
@@ -175,7 +178,7 @@ return function(p2)
 					if FFlagAvatarWorkshopCompatibilityWarningsModule then
 						IsAvatarAffected = UseAvatarCompatibilityModuleResult ~= nil and (UseAvatarCompatibilityModuleResult.isAvatarAffected ~= nil and (OutfitKindModule == "EditableAvatar" and UseAvatarCompatibilityModuleResult.isAvatarAffected(GetOutfitAvatarStateModule(ItemId, OutfitDetail))))
 					end
-					OnActivatedFunction = function()
+					OnActivated = function()
 						-- upvalues: UseSignalStateResult1 (upval), OutfitDetail (copy), OutfitKindModule (copy)
 						UseSignalStateResult1.toggleOutfit(OutfitDetail, OutfitKindModule)
 					end
@@ -196,34 +199,35 @@ return function(p2)
 				if Number and AssetTypeFromIdEntry and GetAssetCardStateFunction then
 					local AssetCardState = GetAssetCardStateFunction(Number)
 					IsSelected = AssetCardState.isSelected
-					OnActivatedFunction = AssetCardState.onActivated
+					OnActivated = AssetCardState.onActivated
 				elseif Number and AssetTypeFromIdEntry then
 					IsSelected = UseSignalStateResult9[Number] == true
 					
-					OnActivatedFunction = function()
+					OnActivated = function()
 						-- upvalues: UseSignalStateResult1 (upval), Number (copy), AssetTypeFromIdEntry (copy), AssetTypes (upval)
 						UseSignalStateResult1.toggleAsset(Number, AssetTypeFromIdEntry, AssetTypes)
 					end
 				end
 			end
-			if Callback and OnActivatedFunction ~= doNothing then
-				local Number2 = if value.itemType == "Outfit" then nil else tonumber(ItemId)
+			if Callback and OnActivated ~= doNothing then
+				local Callback1 = OnActivated
+				local Number2 = if Value.itemType == "Outfit" then nil else tonumber(ItemId)
 				
-				OnActivatedFunction = function()
-					-- upvalues: OnActivatedFunction (copy), Callback (upval), Number2 (copy)
-					OnActivatedFunction()
+				OnActivated = function()
+					-- upvalues: Callback1 (copy), Callback (upval), Number2 (copy)
+					Callback1()
 					Callback(Number2)
 				end
 			end
 			table.insert(Buffer, {
 				id = ItemId,
-				image = if value.itemType == "Outfit" then GetRbxThumbFunction(ThumbnailType.Outfit, ItemId, ThumbnailSize.Medium) else GetRbxThumbFunction(ThumbnailType.Asset, ItemId, ThumbnailSize.Medium),
+				image = if Value.itemType == "Outfit" then GetRbxThumbFunction(ThumbnailType.Outfit, ItemId, ThumbnailSize.Medium) else GetRbxThumbFunction(ThumbnailType.Asset, ItemId, ThumbnailSize.Medium),
 				backgroundImage = AvatarBackgroundImageUrl,
 				title = if IsShowTitles and Item then Item.itemName else nil,
 				isSelected = IsSelected,
 				showCompatibilityFlag = IsAvatarAffected,
-				isPinned = if FFlagAXAvatarWorkshopPinningModule then value.itemType == "Outfit" and UsePinnedOutfitIdModuleResult == ItemId else nil,
-				onActivated = OnActivatedFunction
+				isPinned = if FFlagAXAvatarWorkshopPinningModule then Value.itemType == "Outfit" and UsePinnedOutfitIdModuleResult == ItemId else nil,
+				onActivated = OnActivated
 			})
 		end
 		return Buffer
@@ -235,18 +239,18 @@ return function(p2)
 		if FFlagAXAvatarWorkshopPinningModule then UsePinnedOutfitIdModuleResult else nil,
 		if FFlagAvatarWorkshopCompatibilityWarningsModule then UseAvatarCompatibilityModuleResult else nil
 	})
-	local V56 = v1 or IsPageDataMatch and UseSignalStateResult5
+	local v1 = Enabled or IsPageDataMatch and UseSignalStateResult5
 	
 	return {
 		fallbackNumColumns = 5,
 		minColumns = 3,
 		items = UseMemoResult2,
 		tileShape = PageData.tileShape or "Square",
-		isLoadingInitialPage = if UseSignalStateResult3 then not V56 else IsPageDataMatch and (not UseSignalStateResult4 and (not UseSignalStateResult6 and not V56)),
-		isLoadingNextPage = UseSignalStateResult3 and V56,
-		isEmpty = UseSignalStateResult4 and (UseSignalStateResult7 and (not UseSignalStateResult3 and (not UseSignalStateResult6 and not (#UseMemoResult2 > 0)))),
-		hasFetchError = UseSignalStateResult6 and not V56,
-		hasNextPageError = UseSignalStateResult6 and V56,
+		isLoadingInitialPage = if UseSignalStateResult3 then not v1 else IsPageDataMatch and (not UseSignalStateResult4 and (not UseSignalStateResult6 and not v1)),
+		isLoadingNextPage = UseSignalStateResult3 and v1,
+		isEmpty = UseSignalStateResult4 and (UseSignalStateResult7 and (not UseSignalStateResult3 and (not UseSignalStateResult6 and #UseMemoResult2 <= 0))),
+		hasFetchError = UseSignalStateResult6 and not v1,
+		hasNextPageError = UseSignalStateResult6 and v1,
 		minItemWidth = UseTokensResult.Size.Size_2000,
 		lastMeasuredGridWidth = UseSignalStateResult8,
 		onGridWidthChanged = UseSignalStateResult.setLastMeasuredGridWidth,

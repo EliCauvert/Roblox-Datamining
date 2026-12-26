@@ -1,4 +1,7 @@
-﻿local ContextActionService = game:GetService("ContextActionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local ContextActionService = game:GetService("ContextActionService")
 local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
 local Parent = InExperienceSideSheet.Parent
 local SignalsModule = require(Parent.Signals)
@@ -31,25 +34,25 @@ end
 
 return function()
 	-- upvalues: EnumsModule (copy), createActionBinding (copy), FFlagShowSwitchServerButton (copy), IsPioneerLaunchFunction (copy), SignalsModule (copy), GetIntegrationsStoreModule (copy), FFlagSideSheetOpenPeoplePage (copy), ClosePeoplePageOpenedWithSideSheetModule (copy), ToggleSideSheetModule (copy), SidesheetAnalyticsModule (copy), AnalyticsConstantsModule (copy), GetSideSheetVisibilityModule (copy), ContextActionService (copy)
-	local SessionActionBindings = {
+	local Map = {
 		[EnumsModule.ActionBinding.Leave] = createActionBinding({ Enum.KeyCode.L, Enum.KeyCode.ButtonX }),
 		[EnumsModule.ActionBinding.Respawn] = createActionBinding({ Enum.KeyCode.R, Enum.KeyCode.ButtonY })
 	}
 	
 	if FFlagShowSwitchServerButton or IsPioneerLaunchFunction() then
-		SessionActionBindings[EnumsModule.ActionBinding.SwitchServer] = createActionBinding(nil)
+		Map[EnumsModule.ActionBinding.SwitchServer] = createActionBinding(nil)
 	end
 	local Effect = SignalsModule.createEffect(function(p1)
-		-- upvalues: GetIntegrationsStoreModule (upval), SessionActionBindings (copy), FFlagSideSheetOpenPeoplePage (upval), ClosePeoplePageOpenedWithSideSheetModule (upval), ToggleSideSheetModule (upval), SidesheetAnalyticsModule (upval), AnalyticsConstantsModule (upval)
-		for _, value in GetIntegrationsStoreModule(p1).getSessionActionIntegrations(p1) do
-			local SessionActionBinding = SessionActionBindings[value.id]
+		-- upvalues: GetIntegrationsStoreModule (upval), Map (copy), FFlagSideSheetOpenPeoplePage (upval), ClosePeoplePageOpenedWithSideSheetModule (upval), ToggleSideSheetModule (upval), SidesheetAnalyticsModule (upval), AnalyticsConstantsModule (upval)
+		for _, Value in GetIntegrationsStoreModule(p1).getSessionActionIntegrations(p1) do
+			local Entry = Map[Value.id]
 			
-			if SessionActionBinding then
-				SessionActionBinding.setOnActivated(function()
-					-- upvalues: value (copy), FFlagSideSheetOpenPeoplePage (upval), ClosePeoplePageOpenedWithSideSheetModule (upval), ToggleSideSheetModule (upval), SidesheetAnalyticsModule (upval), AnalyticsConstantsModule (upval)
+			if Entry then
+				Entry.setOnActivated(function()
+					-- upvalues: Value (copy), FFlagSideSheetOpenPeoplePage (upval), ClosePeoplePageOpenedWithSideSheetModule (upval), ToggleSideSheetModule (upval), SidesheetAnalyticsModule (upval), AnalyticsConstantsModule (upval)
 					return function()
-						-- upvalues: value (upval), FFlagSideSheetOpenPeoplePage (upval), ClosePeoplePageOpenedWithSideSheetModule (upval), ToggleSideSheetModule (upval), SidesheetAnalyticsModule (upval), AnalyticsConstantsModule (upval)
-						value.activated()
+						-- upvalues: Value (upval), FFlagSideSheetOpenPeoplePage (upval), ClosePeoplePageOpenedWithSideSheetModule (upval), ToggleSideSheetModule (upval), SidesheetAnalyticsModule (upval), AnalyticsConstantsModule (upval)
+						Value.activated()
 						
 						if FFlagSideSheetOpenPeoplePage then
 							ClosePeoplePageOpenedWithSideSheetModule()
@@ -62,34 +65,33 @@ return function()
 		end
 	end)
 	local Effect1 = SignalsModule.createEffect(function(p2)
-		-- upvalues: GetSideSheetVisibilityModule (upval), SessionActionBindings (copy), IsPioneerLaunchFunction (upval), FFlagShowSwitchServerButton (upval), ContextActionService (upval)
+		-- upvalues: GetSideSheetVisibilityModule (upval), Map (copy), IsPioneerLaunchFunction (upval), FFlagShowSwitchServerButton (upval), ContextActionService (upval)
 		if GetSideSheetVisibilityModule(p2) then
-			for i, sessionActionBinding in SessionActionBindings do
-				if not IsPioneerLaunchFunction() and not FFlagShowSwitchServerButton or sessionActionBinding.keyCodes ~= nil then
+			for i, ActionBinding in Map do
+				if not IsPioneerLaunchFunction() and not FFlagShowSwitchServerButton or ActionBinding.keyCodes ~= nil then
 					local function FunctionToBind(_, UserInputState, _)
-						-- upvalues: sessionActionBinding (copy)
+						-- upvalues: ActionBinding (copy)
 						if UserInputState == Enum.UserInputState.Begin then
-							sessionActionBinding.getOnActivated()()
+							ActionBinding.getOnActivated()()
 						end
 					end
 					
-					if sessionActionBinding.getIsEnabled(p2) then
-						ContextActionService:BindCoreAction(i, FunctionToBind, false, unpack(sessionActionBinding.keyCodes))
+					if ActionBinding.getIsEnabled(p2) then
+						ContextActionService:BindCoreAction(i, FunctionToBind, false, unpack(ActionBinding.keyCodes))
 					else
 						ContextActionService:UnbindCoreAction(i)
 					end
 				end
 			end
-			return
 		else
-			for sessionActionBinding1 in SessionActionBindings do
-				ContextActionService:UnbindCoreAction(sessionActionBinding1)
+			for i in Map do
+				ContextActionService:UnbindCoreAction(i)
 			end
 		end
 	end)
 	
 	return {
-		sessionActionBindings = SessionActionBindings,
+		sessionActionBindings = Map,
 		cleanUp = function()
 			-- upvalues: Effect1 (copy), Effect (copy)
 			Effect1()

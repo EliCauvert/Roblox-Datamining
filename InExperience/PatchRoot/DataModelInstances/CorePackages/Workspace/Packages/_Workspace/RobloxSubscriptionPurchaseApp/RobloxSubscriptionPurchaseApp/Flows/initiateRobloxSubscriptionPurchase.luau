@@ -1,4 +1,7 @@
-﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local InitiateRobloxSubscriptionPurchaseInternalModule = require(RobloxSubscriptionPurchaseApp.Actions.initiateRobloxSubscriptionPurchaseInternal)
 local RobloxSubscriptionOverlayControllerModule = require(RobloxSubscriptionPurchaseApp.Flows.RobloxSubscriptionOverlayController)
 local RobloxSubscriptionStoreModule = require(RobloxSubscriptionPurchaseApp.Store.RobloxSubscriptionStore)
@@ -38,15 +41,15 @@ return function(p1, p2, UniverseId, p3, p4, p5, p6, p7)
 	if UniverseId ~= nil then
 		Metadata.universeId = UniverseId
 	end
-	local config = {
+	local Data = {
 		context = p4 or SurfaceContextModule.Unspecified,
 		surfaceName = p3 or SurfaceNameModule.Unspecified,
 		metadata = Metadata,
 		clientSessionId = if p6 then p6.clientSessionId else nil,
 		entrypoint = if FFlagEnablePlusReferralEntrypointTelemetry and p6 then p6.entrypoint else nil
 	}
-	GetResult.setEntryContext(config)
-	InitiateRobloxSubscriptionPurchaseInternalModule(config)
+	GetResult.setEntryContext(Data)
+	InitiateRobloxSubscriptionPurchaseInternalModule(Data)
 	
 	return RobloxSubscriptionOverlayControllerModule.render()
 end

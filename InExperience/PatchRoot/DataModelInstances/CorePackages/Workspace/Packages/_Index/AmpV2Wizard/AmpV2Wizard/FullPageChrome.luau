@@ -1,4 +1,7 @@
-﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -42,36 +45,40 @@ return function(p1)
 		})
 	})
 	
-	return if FFlagAmpV2WizardFullPageHeaderAlignModule then ReactModule.createElement(View, {
-		tag = "col align-x-center size-full bg-surface-0",
-		testId = "amp-v2-wizard-full-page"
-	}, {
-		Column = ReactModule.createElement(View, {
-			tag = "col fill size-full-0",
-			testId = "amp-v2-wizard-full-page-column",
-			sizeConstraint = { MaxSize = Vector2.new(480, 1e999) }
+	if FFlagAmpV2WizardFullPageHeaderAlignModule then
+		return ReactModule.createElement(View, {
+			tag = "col align-x-center size-full bg-surface-0",
+			testId = "amp-v2-wizard-full-page"
 		}, {
-			Header = ReactModule.createElement(View, {
-				tag = "size-full-0 auto-y padding-x-small",
-				LayoutOrder = 1,
-				testId = "amp-v2-wizard-full-page-header"
-			}, { Bar = Element }),
+			Column = ReactModule.createElement(View, {
+				tag = "col fill size-full-0",
+				testId = "amp-v2-wizard-full-page-column",
+				sizeConstraint = { MaxSize = Vector2.new(480, math.huge) }
+			}, {
+				Header = ReactModule.createElement(View, {
+					tag = "size-full-0 auto-y padding-x-small",
+					LayoutOrder = 1,
+					testId = "amp-v2-wizard-full-page-header"
+				}, { Bar = Element }),
+				Content = ReactModule.createElement(View, {
+					tag = "col fill size-full-0",
+					LayoutOrder = 2,
+					testId = "amp-v2-wizard-full-page-content"
+				}, p1.children)
+			})
+		})
+	else
+		return ReactModule.createElement(View, {
+			tag = "col align-x-center size-full bg-surface-0",
+			testId = "amp-v2-wizard-full-page"
+		}, {
+			Header = Element,
+			HeaderDivider = ReactModule.createElement(Divider, { LayoutOrder = 2 }),
 			Content = ReactModule.createElement(View, {
 				tag = "col fill size-full-0",
-				LayoutOrder = 2,
-				testId = "amp-v2-wizard-full-page-content"
+				LayoutOrder = 3,
+				sizeConstraint = { MaxSize = Vector2.new(480, math.huge) }
 			}, p1.children)
 		})
-	}) else ReactModule.createElement(View, {
-		tag = "col align-x-center size-full bg-surface-0",
-		testId = "amp-v2-wizard-full-page"
-	}, {
-		Header = Element,
-		HeaderDivider = ReactModule.createElement(Divider, { LayoutOrder = 2 }),
-		Content = ReactModule.createElement(View, {
-			tag = "col fill size-full-0",
-			LayoutOrder = 3,
-			sizeConstraint = { MaxSize = Vector2.new(480, 1e999) }
-		}, p1.children)
-	})
+	end
 end

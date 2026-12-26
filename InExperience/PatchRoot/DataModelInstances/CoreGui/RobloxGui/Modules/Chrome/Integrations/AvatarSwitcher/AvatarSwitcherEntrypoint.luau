@@ -1,4 +1,7 @@
-﻿local Chrome = script:FindFirstAncestor("Chrome")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
@@ -6,6 +9,7 @@ local StarterGui = game:GetService("StarterGui")
 local ReactModule = require(CorePackages.Packages.React)
 local ServiceModule = require(Chrome.Service)
 local ChromeUtilsModule = require(Chrome.ChromeShared.Service.ChromeUtils)
+local MappedSignal = ChromeUtilsModule.MappedSignal
 local WindowSizeSignalModule = require(Chrome.ChromeShared.Service.WindowSizeSignal)
 local ConstantsModule = require(Chrome.ChromeShared.Unibar.Constants)
 local AvatarSwitcherChromeWrapperModule = require(Chrome.Integrations.AvatarSwitcher.AvatarSwitcherChromeWrapper)
@@ -19,7 +23,9 @@ local FFlagKeepSideSheetOpenBesideMenu = SharedFlagsModule.FFlagKeepSideSheetOpe
 local FFlagChromeWindowSignalConstraintsToggle = SharedFlagsModule.FFlagChromeWindowSignalConstraintsToggle
 local FFlagRemoveAvatarSwitcherIfUnsupported = SharedFlagsModule.FFlagRemoveAvatarSwitcherIfUnsupported
 local FFlagAvatarWorkshopReplacesAvatarSwitcher = SharedFlagsModule.FFlagAvatarWorkshopReplacesAvatarSwitcher
-local NewResult = ChromeUtilsModule.MappedSignal.new(ServiceModule:onIntegrationStatusChanged(), function()
+local NewFunction = MappedSignal.new
+local OnIntegrationStatusChangedResult = ServiceModule:onIntegrationStatusChanged()
+local NewResult = NewFunction(OnIntegrationStatusChangedResult, function()
 	-- upvalues: ServiceModule (copy), ConstantsModule (copy)
 	return ServiceModule:isWindowOpen(ConstantsModule.AVATAR_SWITCHER_ID)
 end)
@@ -27,7 +33,7 @@ local Text = if FFlagRemoveAvatarSwitcherIfUnsupported then Url.AVATAR_URL .. "v
 local NewWindowSizeSignal = if FFlagChromeWindowSignalConstraintsToggle then WindowSizeSignalModule.new(844, 754, false, true) else WindowSizeSignalModule.new(844, 754, false)
 local CoreGuiEnabled = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.All) or StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.AvatarSwitcher)
 
-local function _()
+local function getInitialAvailability() --[[ Line: 46 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: CoreGuiEnabled (ref), FFlagRemoveAvatarSwitcherIfUnsupported (copy), ServiceModule (copy)
 	return if CoreGuiEnabled and not FFlagRemoveAvatarSwitcherIfUnsupported then ServiceModule.AvailabilitySignal.Available else ServiceModule.AvailabilitySignal.Unavailable
 end
@@ -35,7 +41,7 @@ end
 local RegisterResult = ServiceModule:register({
 	cachePosition = true,
 	draggable = true,
-	initialAvailability = if CoreGuiEnabled and not FFlagRemoveAvatarSwitcherIfUnsupported then ServiceModule.AvailabilitySignal.Available else ServiceModule.AvailabilitySignal.Unavailable,
+	initialAvailability = getInitialAvailability(),
 	id = ConstantsModule.AVATAR_SWITCHER_ID,
 	label = if FFlagAvatarWorkshopReplacesAvatarSwitcher then "CommonUI.Features.Label.Avatar" else "Feature.AvatarSwitcher.Heading.SwitchAvatar",
 	sideSheetPlacement = SideSheetPlacement.AboveFold,
@@ -63,7 +69,7 @@ local RegisterResult = ServiceModule:register({
 })
 local NoFFlagRemoveAvatarSwitcherIfUnsupported = not FFlagRemoveAvatarSwitcherIfUnsupported
 
-local _ = function()
+local function updateAvatarSwitcherAvailability()
 	-- upvalues: CoreGuiEnabled (ref), NoFFlagRemoveAvatarSwitcherIfUnsupported (ref), RegisterResult (copy), ServiceModule (copy), ConstantsModule (copy)
 	if CoreGuiEnabled and NoFFlagRemoveAvatarSwitcherIfUnsupported then
 		RegisterResult.availability:available()

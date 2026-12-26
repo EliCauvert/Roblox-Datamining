@@ -1,5 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("ProfileShareLinks").Parent
-local Identity = require(Parent.Dash).identity
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Parent = script:FindFirstAncestor("ProfileShareLinks").Parent
+local DashModule = require(Parent.Dash)
+local SupportedTelemetryBackends = require(Parent.SocialLuaAnalytics).Analytics.Enums.SupportedTelemetryBackends
+local Identity = DashModule.identity
 
 return {
 	defaults = {
@@ -11,7 +16,7 @@ return {
 		lastUpdated = { 24, 6, 11 },
 		backendsList = {
 			{
-				type = require(Parent.SocialLuaAnalytics).Analytics.Enums.SupportedTelemetryBackends.RobloxTelemetryCounter,
+				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				dynamicCustomFields = { context = Identity, shareType = Identity }
 			}
 		}

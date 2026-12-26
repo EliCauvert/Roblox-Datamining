@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -20,15 +23,15 @@ return ReactModule.memo(function(Frame)
 	local ImageLabels = {}
 	local TestId = Frame.testId or "ChatImagePreviewList"
 	
-	for LayoutOrder, image in Frame.images do
-		local IsUploading = image.uploadStatus == "uploading"
-		local IsFailed = image.uploadStatus == "failed"
+	for LayoutOrder, Image in Frame.images do
+		local IsUploading = Image.uploadStatus == "uploading"
+		local IsFailed = Image.uploadStatus == "failed"
 		ImageLabels[`Image-{LayoutOrder}`] = ReactModule.createElement("ImageLabel", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			ClipsDescendants = true,
-			Image = if typeof(image.capture) == "Object" then "" else image.uri or "",
-			ImageContent = if typeof(image.capture) == "Object" then Content.fromObject(image.capture) else nil,
+			Image = if typeof(Image.capture) == "Object" then "" else Image.uri or "",
+			ImageContent = if typeof(Image.capture) == "Object" then Content.fromObject(Image.capture) else nil,
 			LayoutOrder = LayoutOrder,
 			ScaleType = Enum.ScaleType.Crop,
 			Size = UDim2.fromOffset(UseTokensResult.Size.Size_2400, UseTokensResult.Size.Size_2400),

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AuthSignup").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local Parent = script:FindFirstAncestor("AuthSignup").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
@@ -14,13 +17,15 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local UseFocusGuiObjectFunction = ReactFocusNavigationModule.useFocusGuiObject
 local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum
 local InputHandlersModule = require(Parent.InputHandlers)
-local config = {
+local Map = {
 	[Enum.KeyCode.ButtonA] = FocusNavigationEventNameEnum.Confirm,
 	[Enum.KeyCode.Return] = FocusNavigationEventNameEnum.Confirm
 }
 
 local function useFocusNavigationBindings(p1)
-	-- upvalues: ReactFocusNavigationModule (copy), config (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy)
+	-- upvalues: ReactFocusNavigationModule (copy), Map (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy)
+	local UseEventMapResult = ReactFocusNavigationModule.useEventMap(Map, p1)
+	
 	return ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
 		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval)
 		return {
@@ -28,7 +33,7 @@ local function useFocusNavigationBindings(p1)
 				handler = InputHandlersModule.onRelease(function() end)
 			}
 		}
-	end, {}), (ReactFocusNavigationModule.useEventMap(config, p1)))
+	end, {}), UseEventMapResult)
 end
 
 return function(p1)
@@ -47,6 +52,16 @@ return function(p1)
 		UseFocusGuiObjectResult(UseRefResult.current)
 		AuthModalShownFunction(EventStreamConstants.Context.SignUpExitModal, EventStreamConstants.State.Success)
 	end, {})
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: AuthButtonClickFunction (upval), EventStreamConstants (upval), p1 (copy)
+		AuthButtonClickFunction(EventStreamConstants.Context.SignUpExitModal, EventStreamConstants.Button.SignUpExitModalLeave)
+		p1.onConfirm()
+	end, { p1.onConfirm })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: AuthButtonClickFunction (upval), EventStreamConstants (upval), p1 (copy)
+		AuthButtonClickFunction(EventStreamConstants.Context.SignUpExitModal, EventStreamConstants.Button.SignUpExitModalCancel)
+		p1.onClose()
+	end, { p1.onClose })
 	
 	return ReactModule.createElement(Dialog.Root, {
 		hasBackdrop = true,
@@ -64,11 +79,7 @@ return function(p1)
 					size = InputSize.Small,
 					width = UDim.new(1, 0),
 					TextTruncate = Enum.TextTruncate.None,
-					onActivated = ReactModule.useCallback(function()
-						-- upvalues: AuthButtonClickFunction (upval), EventStreamConstants (upval), p1 (copy)
-						AuthButtonClickFunction(EventStreamConstants.Context.SignUpExitModal, EventStreamConstants.Button.SignUpExitModalLeave)
-						p1.onConfirm()
-					end, { p1.onConfirm })
+					onActivated = UseResult
 				}),
 				SecondaryButton = ReactModule.createElement(FoundationModule.Button, {
 					LayoutOrder = 3,
@@ -77,11 +88,7 @@ return function(p1)
 					size = InputSize.Small,
 					width = UDim.new(1, 0),
 					TextTruncate = Enum.TextTruncate.None,
-					onActivated = ReactModule.useCallback(function()
-						-- upvalues: AuthButtonClickFunction (upval), EventStreamConstants (upval), p1 (copy)
-						AuthButtonClickFunction(EventStreamConstants.Context.SignUpExitModal, EventStreamConstants.Button.SignUpExitModalCancel)
-						p1.onClose()
-					end, { p1.onClose }),
+					onActivated = UseResult1,
 					ref = UseRefResult
 				})
 			})

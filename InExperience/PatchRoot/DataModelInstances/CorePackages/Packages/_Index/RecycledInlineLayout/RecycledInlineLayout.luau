@@ -1,4 +1,7 @@
-﻿local _ = require(script.Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local _ = require(script.Types)
 local ImageModule = require(script.Leaves.Image)
 local LinkModule = require(script.Spans.Link)
 local _ = require(script.Utils.RichText)

@@ -1,7 +1,11 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
-local ReactionType = require(Parent.MomentsCommon).Enums.ReactionType
+local ReactionType = MomentsCommonModule.Enums.ReactionType
 local Heart = if require(Moments.Flags.FFlagMomentsFeedHeartReactions) then ReactionType.Heart else ReactionType.ThumbsUp
 
 return {
@@ -27,9 +31,13 @@ return {
 				effectReaction = Heart
 			}
 		else
-			local P2 = p2 or Heart
+			local p3 = p2 or Heart
 			
-			return if HasEffectReaction and P2 == EffectReaction then { action = "clear", reaction = nil, effectReaction = nil } else { action = "commit", reaction = P2, effectReaction = P2 }
+			return if HasEffectReaction and p3 == EffectReaction then { action = "clear", reaction = nil, effectReaction = nil } else {
+				action = "commit",
+				reaction = p3,
+				effectReaction = p3
+			}
 		end
 	end,
 	foldDisplayReactionCounts = function(List)
@@ -37,13 +45,13 @@ return {
 		local NewCount = 0
 		local List1 = {}
 		
-		for _, value in List do
-			local Reaction = value.reaction
+		for _, Value in List do
+			local Reaction = Value.reaction
 			
 			if (if Reaction == ReactionType.ThumbsUp then ReactionType.Heart else Reaction) == ReactionType.Heart then
-				NewCount += value.count
+				NewCount += Value.count
 			else
-				table.insert(List1, value)
+				table.insert(List1, Value)
 			end
 		end
 		if NewCount > 0 then

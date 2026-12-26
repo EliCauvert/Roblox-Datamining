@@ -1,9 +1,13 @@
-﻿local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
 local Parent = AvatarExperienceControlBar.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
+local LocalizationModule = require(Parent.Localization)
 local UseSemanticTokensModule = require(AvatarExperienceControlBar.Hooks.useSemanticTokens)
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseHoverBindingModule = require(AvatarExperienceControlBar.Hooks.useHoverBinding)
 local IsBuilderIconFunction = FoundationModule.Utility.isBuilderIcon
 local FFlagAXMigrateBuilderIcons = require(Parent.AvatarExperienceFlags).FFlagAXMigrateBuilderIcons
@@ -13,6 +17,7 @@ return (ReactModule.forwardRef(function(Frame, Ref)
 	-- upvalues: UseSemanticTokensModule (copy), UseHoverBindingModule (copy), UseLocalizationFunction (copy), FFlagAXMigrateBuilderIcons (copy), IsBuilderIconFunction (copy), ReactModule (copy), FoundationModule (copy), FFlagAXResetAvatarButton (copy)
 	local UseSemanticTokensModuleResult = UseSemanticTokensModule()
 	local UseHoverBindingModuleResult, UseHoverBindingModuleResult2 = UseHoverBindingModule()
+	local Radius = if Frame.radius then Frame.radius else UseSemanticTokensModuleResult.defaultIconTextButtonRadius
 	local UseLocalizationResult = UseLocalizationFunction({ text = Frame.localizedTextKey })
 	local Text = if UseLocalizationResult.text then UseLocalizationResult.text else Frame.text
 	local IconSize = if Frame.iconSize then Frame.iconSize else UseSemanticTokensModuleResult.defaultIconSize
@@ -32,7 +37,7 @@ return (ReactModule.forwardRef(function(Frame, Ref)
 				Transparency = if p1 then UseSemanticTokensModuleResult.hoverIconBackgroundStyle.Transparency else 1
 			}
 		end),
-		cornerRadius = UDim.new(0, if Frame.radius then Frame.radius else UseSemanticTokensModuleResult.defaultIconTextButtonRadius),
+		cornerRadius = UDim.new(0, Radius),
 		padding = {
 			left = UDim.new(0, UseSemanticTokensModuleResult.textButtonPaddingLeft),
 			right = UDim.new(0, UseSemanticTokensModuleResult.textButtonPaddingRight),

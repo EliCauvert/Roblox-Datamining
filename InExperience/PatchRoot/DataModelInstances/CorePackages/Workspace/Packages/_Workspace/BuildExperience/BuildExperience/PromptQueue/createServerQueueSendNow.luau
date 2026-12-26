@@ -1,7 +1,10 @@
-﻿local _ = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local _ = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
 local _ = require(script.Parent.PromptQueueSenderTypes)
 local ServerQueueItemsModule = require(script.Parent.serverQueueItems)
-local config = {
+local Config = {
 	not_idle = 2,
 	turn_starting = 1.5,
 	state_unknown = 3,
@@ -9,15 +12,15 @@ local config = {
 	claim_submitting = 3,
 	cohort_unavailable = 3
 }
-local config1 = { disabled = true, product = true }
-local config2 = {
+local Set = { disabled = true, product = true }
+local Set1 = {
 	busy = true,
 	paused = true,
 	already_sent = true,
 	not_found = true,
 	claim_not_found = true
 }
-local config3 = { busy = true }
+local Flags = { busy = true }
 
 local function defaultDelay(Delay, p1)
 	local DelayedThread = task.delay(Delay, p1)
@@ -29,12 +32,12 @@ local function defaultDelay(Delay, p1)
 end
 
 return function(p1)
-	-- upvalues: defaultDelay (copy), ServerQueueItemsModule (copy), config1 (copy), config (copy), config2 (copy), config3 (copy)
+	-- upvalues: defaultDelay (copy), ServerQueueItemsModule (copy), Set (copy), Config (copy), Set1 (copy), Flags (copy)
 	local Store = p1.store
 	local Log = p1.log or function(_) end
 	local Delay = p1.delay or defaultDelay
 	
-	local function _(p2, p3)
+	local function emit(p2, p3) --[[ Line: 88 | Recovered 4 calls inlined by the compiler ]]
 		-- upvalues: p1 (copy)
 		if p1.emit ~= nil then
 			p1.emit(p2, p3)
@@ -45,24 +48,31 @@ return function(p1)
 	local Flag1 = false
 	local Flag2 = false
 	local Callback1 = nil
-	local t = {}
+	local T = {}
 	local Callback = nil
 	
-	local _ = function()
+	local function settle()
 		-- upvalues: Flag1 (ref), Flag2 (ref)
 		Flag1 = false
 		Flag2 = false
 	end
 	
 	local function retryLater(p2, p3: number, p4)
-		-- upvalues: Flag (ref), Flag1 (ref), Flag2 (ref), Log (copy), p1 (copy), Store (copy), Callback1 (ref), Delay (copy), Callback (ref)
+		-- upvalues: Flag (ref), Flag1 (ref), Flag2 (ref), Log (copy), p1 (copy), Store (copy), Callback1 (ref), Delay (copy), Callback (ref), emit (copy)
 		if Flag then
 			Flag1 = false
 			Flag2 = false
 			
 			return
 		end
-		if p3 < 5 then
+		if p3 >= 5 then
+			Log(`[ServerQueue] send_now_gave_up attempts={p3}`)
+			local Data = { attempts = tostring(p3) }
+			emit("QUEUE_SEND_NOW_GAVE_UP", Data)
+			Store.refresh("send_now_gave_up")
+			Flag1 = false
+			Flag2 = false
+		else
 			Callback1 = Delay(p4, function()
 				-- upvalues: Callback1 (upval), Flag (upval), Flag1 (upval), Flag2 (upval), Callback (upval), p2 (copy), p3 (copy)
 				Callback1 = nil
@@ -70,32 +80,19 @@ return function(p1)
 				if Flag then
 					Flag1 = false
 					Flag2 = false
-					
-					return
 				else
 					Callback(p2, p3 + 1)
 				end
 			end)
-			
-			return
 		end
-		Log(`[ServerQueue] send_now_gave_up attempts={p3}`)
-		local config = { attempts = tostring(p3) }
-		
-		if p1.emit ~= nil then
-			p1.emit("QUEUE_SEND_NOW_GAVE_UP", config)
-		end
-		Store.refresh("send_now_gave_up")
-		Flag1 = false
-		Flag2 = false
 	end
 	
 	local function sendClaim(p2, p3, p4)
-		-- upvalues: t (copy), Log (copy), Flag1 (ref), Flag2 (ref), Store (copy), ServerQueueItemsModule (upval), Flag (ref), p1 (copy), config1 (upval), retryLater (copy), config (upval)
+		-- upvalues: T (copy), Log (copy), Flag1 (ref), Flag2 (ref), Store (copy), ServerQueueItemsModule (upval), Flag (ref), p1 (copy), Set (upval), retryLater (copy), Config (upval), emit (copy)
 		local Claim = p2.claim
 		local ClaimId = Claim.claimId
 		
-		if t[ClaimId] then
+		if T[ClaimId] then
 			Log(`[ServerQueue] claim_already_sent claim={ClaimId}`)
 			Flag1 = false
 			Flag2 = false
@@ -113,27 +110,25 @@ return function(p1)
 		local QueueItem = ServerQueueItemsModule.toQueueItem(Claim.items[1], Claim.items[1].addedAt)
 		local Flag3 = false
 		local Flag4 = false
-		local config2 = {
+		local Data = {
 			text = QueueItem.text,
 			images = if QueueItem.images == nil or #QueueItem.images <= 0 then nil else QueueItem.images,
 			resourceAttachments = if QueueItem.resourceAttachments == nil or #QueueItem.resourceAttachments <= 0 then nil else QueueItem.resourceAttachments,
 			queueClaim = { claimId = ClaimId },
 			onReceived = function(p5)
-				-- upvalues: Flag3 (ref), Flag (upval), Log (upval), ClaimId (copy), Store (upval), QueueItem (copy), p1 (upval), Flag2 (upval), Flag1 (upval)
+				-- upvalues: Flag3 (ref), Flag (upval), Log (upval), ClaimId (copy), Store (upval), QueueItem (copy), p1 (upval), Flag2 (upval), Flag1 (upval), emit (upval)
 				if Flag3 or Flag then return end
 				Flag3 = true
 				Log(`[ServerQueue] sent claim={ClaimId} turn={p5 or "unknown"}`)
-				local config = {
+				local Data = {
 					mode = "send_now",
 					queuedHere = tostring(Store.wasEnqueuedHere(QueueItem.id))
 				}
 				
 				if QueueItem.createdAtMs > 0 then
-					config.dwellMs = tostring((math.max(0, Store.getServerNow() - QueueItem.createdAtMs)))
+					Data.dwellMs = tostring((math.max(0, Store.getServerNow() - QueueItem.createdAtMs)))
 				end
-				if p1.emit ~= nil then
-					p1.emit("QUEUE_SENT", config)
-				end
+				emit("QUEUE_SENT", Data)
 				if Flag2 then
 					Store.resume()
 				end
@@ -142,7 +137,7 @@ return function(p1)
 				Flag2 = false
 			end,
 			onFinished = function(p5, Text: string)
-				-- upvalues: Flag4 (ref), Flag (upval), Flag1 (upval), Flag2 (upval), Flag3 (ref), Log (upval), ClaimId (copy), Store (upval), p1 (upval), config1 (upval), retryLater (upval), p3 (copy), p4 (copy), config (upval)
+				-- upvalues: Flag4 (ref), Flag (upval), Flag1 (upval), Flag2 (upval), Flag3 (ref), Log (upval), ClaimId (copy), Store (upval), p1 (upval), Set (upval), retryLater (upval), p3 (copy), p4 (copy), Config (upval), emit (upval)
 				if Flag4 then return end
 				Flag4 = true
 				
@@ -166,37 +161,26 @@ return function(p1)
 				end
 				if string.sub(Text, 1, 9) == "conflict_" then
 					local Segment = string.sub(Text, 10)
-					local config2 = { reason = Segment }
-					
-					if p1.emit ~= nil then
-						p1.emit("QUEUE_CLAIM_CONFLICT", config2)
-					end
+					local Data = { reason = Segment }
+					emit("QUEUE_CLAIM_CONFLICT", Data)
 					Store.refresh("conflict")
 					
-					if config1[Segment] == true then
+					if Set[Segment] == true then
 						if p1.onQueueOff ~= nil then
 							p1.onQueueOff(Segment)
 						end
 						Flag1 = false
 						Flag2 = false
-						
-						return
 					elseif Segment == "claim_not_found" or Segment == "queue_nonempty" then
 						Flag1 = false
 						Flag2 = false
-						
-						return
 					else
-						retryLater(p3, p4, config[Segment] or 3)
-						
-						return
+						retryLater(p3, p4, Config[Segment] or 3)
 					end
 				elseif string.sub(Text, 1, 4) == "rpc_" then
 					Store.refresh("rejected")
 					Flag1 = false
 					Flag2 = false
-					
-					return
 				else
 					if Text == "ambiguous" then
 						Store.refresh("ambiguous")
@@ -210,8 +194,6 @@ return function(p1)
 						Store.refresh("denied")
 						Flag1 = false
 						Flag2 = false
-						
-						return
 					else
 						Store.release(ClaimId)
 						Store.refresh("not_started")
@@ -231,27 +213,25 @@ return function(p1)
 			
 			return
 		end
-		t[ClaimId] = true
-		local Success, Result, Result3 = pcall(Sender.send, config2)
+		T[ClaimId] = true
+		local Success, Result, Result3 = pcall(Sender.send, Data)
 		
 		if not Success or not Result then
 			Log(`[ServerQueue] send_refused claim={ClaimId} reason={if Success then Result3 or "refused" else "send_error"}`)
-			t[ClaimId] = nil
+			T[ClaimId] = nil
 			Store.release(ClaimId)
 			retryLater(p3, p4, 1)
 		end
 	end
 	
 	local function handleClaim(p5, p6, p7)
-		-- upvalues: Flag (ref), Store (copy), Flag1 (ref), Flag2 (ref), Log (copy), config2 (upval), p1 (copy), config3 (upval), retryLater (copy), sendClaim (copy)
+		-- upvalues: Flag (ref), Store (copy), Flag1 (ref), Flag2 (ref), Log (copy), Set1 (upval), p1 (copy), Flags (upval), retryLater (copy), sendClaim (copy), emit (copy)
 		if Flag then
 			if p5.ok then
 				Store.release(p5.claimId)
 			end
 			Flag1 = false
 			Flag2 = false
-			
-			return
 		else
 			if p5.ok then
 				sendClaim(p5, p6, p7)
@@ -261,18 +241,13 @@ return function(p1)
 			local Outcome = p5.outcome or "unknown"
 			Log(`[ServerQueue] claim_refused outcome={Outcome}`)
 			
-			if config2[Outcome] then
-				local config = { reason = Outcome }
-				
-				if p1.emit ~= nil then
-					p1.emit("QUEUE_CLAIM_CONFLICT", config)
-				end
+			if Set1[Outcome] then
+				local Data = { reason = Outcome }
+				emit("QUEUE_CLAIM_CONFLICT", Data)
 				Store.refresh("claim_" .. Outcome)
 			end
-			if config3[Outcome] then
+			if Flags[Outcome] then
 				retryLater(p6, p7, 3)
-				
-				return
 			else
 				Flag1 = false
 				Flag2 = false
@@ -287,8 +262,6 @@ return function(p1)
 				-- upvalues: handleClaim (upval), Id (copy), p5 (copy)
 				handleClaim(p6, Id, p5)
 			end)
-			
-			return
 		else
 			Flag1 = false
 			Flag2 = false
@@ -308,8 +281,8 @@ return function(p1)
 			end
 			local Flag3 = false
 			
-			for _, item in State.items do
-				if item.id == Id and not item.isPending then
+			for _, Item in State.items do
+				if Item.id == Id and not Item.isPending then
 					Flag3 = true
 				end
 			end

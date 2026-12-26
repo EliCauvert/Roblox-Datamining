@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -18,8 +21,9 @@ return {
 		-- upvalues: ValidationEnumsModule (copy), UGCValidationService (copy), ErrorSourceStringsModule (copy)
 		local UploadCategory = p2.uploadCategory
 		local IsUploadCategoryMatch: boolean = UploadCategory == ValidationEnumsModule.UploadCategory.TORSO_AND_LIMBS or UploadCategory == ValidationEnumsModule.UploadCategory.DYNAMIC_HEAD
-		for MeshName, value in p2.renderMeshesData do
-			if not UGCValidationService:ValidateEditableMeshVertColors(value.editable, IsUploadCategoryMatch) then
+		
+		for MeshName, Value in p2.renderMeshesData do
+			if not UGCValidationService:ValidateEditableMeshVertColors(Value.editable, IsUploadCategoryMatch) then
 				p1:fail(ErrorSourceStringsModule.Keys.VertexColors_NotOpaque, {
 					MeshName = MeshName,
 					TransparencyNote = if IsUploadCategoryMatch then "with no transparency" else ""

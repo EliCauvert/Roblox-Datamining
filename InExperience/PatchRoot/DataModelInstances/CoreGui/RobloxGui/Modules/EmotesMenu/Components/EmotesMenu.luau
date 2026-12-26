@@ -1,4 +1,7 @@
-﻿local ContextActionService = game:GetService("ContextActionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local ContextActionService = game:GetService("ContextActionService")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
@@ -10,11 +13,12 @@ local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Actions = Parent1.Actions
+local Thunks = Parent1.Thunks
 local HideMenuModule = require(Actions.HideMenu)
 local SetLayoutModule = require(Actions.SetLayout)
 local ShowErrorModule = require(Actions.ShowError)
 local HideErrorModule = require(Actions.HideError)
-local OpenMenuModule = require(Parent1.Thunks.OpenMenu)
+local OpenMenuModule = require(Thunks.OpenMenu)
 local EmotesWheelModule = require(Parent.EmotesWheel)
 local ErrorMessageModule = require(Parent.ErrorMessage)
 local ConstantsModule = require(Parent1.Constants)

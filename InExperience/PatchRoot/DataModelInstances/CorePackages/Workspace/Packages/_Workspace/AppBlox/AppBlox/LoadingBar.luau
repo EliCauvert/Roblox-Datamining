@@ -1,4 +1,7 @@
-﻿local Workspace = game:GetService("Workspace")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Workspace = game:GetService("Workspace")
 local RunService = game:GetService("RunService")
 local RoactModule = require(script:FindFirstAncestor("AppBlox").Parent.Roact)
 local _Rect = Rect.new(1, 0, 2, 3)

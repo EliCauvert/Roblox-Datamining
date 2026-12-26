@@ -1,4 +1,7 @@
-﻿local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local Parent = PhoneUpsell.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -18,7 +21,7 @@ local GetFFlagDisableVerifyPhoneViewOnSuccessModule = require(PhoneUpsell.Flags.
 return function(p1)
 	-- upvalues: UseStyleFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), ButtonType (copy), GetFFlagDisableVerifyPhoneViewOnSuccessModule (copy), GetPartialPageModalMiddleContentWidthFunction (copy), ScrollablePartialPageModal1 (copy), NormalizeFontFaceFunction (copy), TextInputBoxWithBorder (copy), LinkButton (copy)
 	local UseStyleResult = UseStyleFunction()
-	local config = {
+	local Config = {
 		titleKey = "Feature.VerificationUpsell.Heading.VerifyYourPhone",
 		verificationCodeKey = "Feature.VerificationUpsell.Heading.VerificationCode",
 		placeholderKey = "Feature.VerificationUpsell.Label.SixDigitCode",
@@ -29,77 +32,79 @@ return function(p1)
 	}
 	
 	if p1.extraButtonKey and p1.extraButtonKey ~= "" then
-		config.extraButtonKey = p1.extraButtonKey
+		Config.extraButtonKey = p1.extraButtonKey
 	end
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
 	
-	local function _(Text: string): string
+	local function getButtonStackProps(ButtonKey, ButtonDisabledKey, A, Callback, Text, OnActivated)
+		-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), UseStateResult (copy), UseStateResult1 (copy), ButtonType (upval), GetFFlagDisableVerifyPhoneViewOnSuccessModule (upval), p1 (copy)
+		local function getButtonText() --[[ Line: 98 | Recovered 1 call inlined by the compiler ]]
+			-- upvalues: UseStateResult (upval), ButtonDisabledKey (copy), UseStateResult1 (upval), ButtonKey (copy)
+			return if UseStateResult then ButtonDisabledKey .. " (" .. UseStateResult1 .. ")" else ButtonKey
+		end
+		
+		local Buttons = {
+			{
+				buttonType = ButtonType.PrimarySystem,
+				props = {
+					onActivated = function()
+						-- upvalues: Callback (copy), UseStateResult2 (upval), UseStateResult2_1 (upval), A (copy)
+						Callback()
+						UseStateResult2(true)
+						UseStateResult2_1(A)
+						local CurrentTime = tick()
+						
+						local function countDown()
+							-- upvalues: CurrentTime (copy), A (upval), UseStateResult2_1 (upval), countDown (copy), UseStateResult2 (upval)
+							local Value = A - (tick() - CurrentTime)
+							
+							if Value > 0 then
+								UseStateResult2_1((math.round(Value)))
+								task.delay(1, countDown)
+							else
+								UseStateResult2_1(0)
+								UseStateResult2(false)
+							end
+						end
+						
+						countDown()
+					end,
+					text = getButtonText(),
+					isDisabled = UseStateResult or GetFFlagDisableVerifyPhoneViewOnSuccessModule() and p1.isDisabled
+				}
+			}
+		}
+		
+		if OnActivated and Text and Text ~= "" then
+			table.insert(Buttons, 1, {
+				buttonType = ButtonType.Secondary,
+				props = {
+					onActivated = OnActivated,
+					text = Text,
+					isDisabled = GetFFlagDisableVerifyPhoneViewOnSuccessModule() and p1.isDisabled
+				}
+			})
+		end
+		return {
+			buttonHeight = 48,
+			forcedFillDirection = Enum.FillDirection.Vertical,
+			buttons = Buttons
+		}
+	end
+	
+	local function getBodyText(Text: string): string
 		-- upvalues: p1 (copy)
 		return Text:gsub("{phoneNumber}", "+" .. p1.prefix .. p1.phoneNumber)
 	end
 	
+	local PartialPageModalMiddleContentWidth = GetPartialPageModalMiddleContentWidthFunction(p1.screenSize.X)
+	
 	return ReactModule.createElement(ScrollablePartialPageModal1, {
 		title = UseLocalizationResult.titleKey,
 		screenSize = p1.screenSize,
-		buttonStackProps = (function(p2, Text, p3, Callback, Text1, OnActivated)
-			-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), UseStateResult (copy), UseStateResult1 (copy), ButtonType (upval), GetFFlagDisableVerifyPhoneViewOnSuccessModule (upval), p1 (copy)
-			local function _()
-				-- upvalues: UseStateResult (upval), Text (copy), UseStateResult1 (upval), p2 (copy)
-				return if UseStateResult then Text .. " (" .. UseStateResult1 .. ")" else p2
-			end
-			
-			local Buttons = {
-				{
-					buttonType = ButtonType.PrimarySystem,
-					props = {
-						onActivated = function()
-							-- upvalues: Callback (copy), UseStateResult2 (upval), UseStateResult2_1 (upval), p3 (copy)
-							Callback()
-							UseStateResult2(true)
-							UseStateResult2_1(p3)
-							local CurrentTime = tick()
-							
-							local function countDown()
-								-- upvalues: CurrentTime (copy), p3 (upval), UseStateResult2_1 (upval), countDown (copy), UseStateResult2 (upval)
-								local Value = p3 - (tick() - CurrentTime)
-								
-								if Value > 0 then
-									UseStateResult2_1((math.round(Value)))
-									task.delay(1, countDown)
-									
-									return
-								else
-									UseStateResult2_1(0)
-									UseStateResult2(false)
-								end
-							end
-							
-							countDown()
-						end,
-						text = if UseStateResult then Text .. " (" .. UseStateResult1 .. ")" else p2,
-						isDisabled = UseStateResult or GetFFlagDisableVerifyPhoneViewOnSuccessModule() and p1.isDisabled
-					}
-				}
-			}
-			
-			if OnActivated and Text1 and Text1 ~= "" then
-				table.insert(Buttons, 1, {
-					buttonType = ButtonType.Secondary,
-					props = {
-						onActivated = OnActivated,
-						text = Text1,
-						isDisabled = GetFFlagDisableVerifyPhoneViewOnSuccessModule() and p1.isDisabled
-					}
-				})
-			end
-			return {
-				buttonHeight = 48,
-				forcedFillDirection = Enum.FillDirection.Vertical,
-				buttons = Buttons
-			}
-		end)(UseLocalizationResult.buttonKey, UseLocalizationResult.buttonDisabledKey, 10, p1.onResendPhoneCode, UseLocalizationResult.extraButtonKey, p1.onExtraButtonClick),
+		buttonStackProps = getButtonStackProps(UseLocalizationResult.buttonKey, UseLocalizationResult.buttonDisabledKey, 10, p1.onResendPhoneCode, UseLocalizationResult.extraButtonKey, p1.onExtraButtonClick),
 		onCloseClicked = p1.onClose,
 		position = p1.isKeyboardShowing and UDim2.new(0.5, 0, 1, -p1.keyboardHeight) or nil,
 		anchorPoint = p1.isKeyboardShowing and Vector2.new(0.5, 1) or nil
@@ -129,7 +134,7 @@ return function(p1)
 				FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.BodyLarge.Font),
 				TextXAlignment = Enum.TextXAlignment.Left,
 				AutomaticSize = Enum.AutomaticSize.Y,
-				Size = UDim2.new(0, GetPartialPageModalMiddleContentWidthFunction(p1.screenSize.X), 0, 0)
+				Size = UDim2.new(0, PartialPageModalMiddleContentWidth, 0, 0)
 			}),
 			TextBox = ReactModule.createElement(TextInputBoxWithBorder, {
 				textInputHeight = 36,

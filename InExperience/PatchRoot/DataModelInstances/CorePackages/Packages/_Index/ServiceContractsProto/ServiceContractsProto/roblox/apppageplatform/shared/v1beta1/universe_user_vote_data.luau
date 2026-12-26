@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -38,39 +41,39 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v13 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
 				local VarInt
-				VarInt, v13 = ProtoModule.readVarInt(Buf, v1)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.user_vote = VarInt ~= 0
 			elseif Tag == 2 then
 				local VarInt1
-				VarInt1, v13 = ProtoModule.readVarInt(Buf, v1)
+				VarInt1, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.can_vote = VarInt1 ~= 0
 			else
 				local _
-				_, v13 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 3 then
 				local Buffer1
-				Buffer1, v13 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.reason_for_not_voteable = buffer.tostring(Buffer1)
 			else
-				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2_1 + VarInt2
+				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2_1 + VarInt2
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v13 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v13 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -79,18 +82,18 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.user_vote ~= nil then
-		t.userVote = self.user_vote
+		T.userVote = self.user_vote
 	end
 	if self.can_vote then
-		t.canVote = self.can_vote
+		T.canVote = self.can_vote
 	end
 	if self.reason_for_not_voteable ~= nil and self.reason_for_not_voteable ~= "" then
-		t.reasonForNotVoteable = self.reason_for_not_voteable
+		T.reasonForNotVoteable = self.reason_for_not_voteable
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -122,7 +125,7 @@ Module.descriptor = {
 	name = "UniverseUserVoteData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.UniverseUserVoteData"
 }
-local config = { UniverseUserVoteData = Module }
-TypeRegistryModule.default:register(config.UniverseUserVoteData)
+local Data = { UniverseUserVoteData = Module }
+TypeRegistryModule.default:register(Data.UniverseUserVoteData)
 
-return { UniverseUserVoteData = config.UniverseUserVoteData }
+return { UniverseUserVoteData = Data.UniverseUserVoteData }

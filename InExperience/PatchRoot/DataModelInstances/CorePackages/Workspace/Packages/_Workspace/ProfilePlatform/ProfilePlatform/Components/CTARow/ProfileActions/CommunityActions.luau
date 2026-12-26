@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ButtonVariant = require(Parent.Foundation).Enums.ButtonVariant
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -133,8 +136,6 @@ return {
 					end
 					if FFlagSignalsNavP3Dispatch then
 						NavigationCommands.down(NavigationCommands.fromLegacyPage(ViewGroupPageModule))
-						
-						return
 					else
 						p1.dispatch(NavigateDownFunction(ViewGroupPageModule))
 					end
@@ -154,7 +155,7 @@ return {
 						buttonSurface = p1.buttonSurface,
 						btnContext = p1.profileWrapperContext.sourceInfo.source
 					})
-					local config = {
+					local Data = {
 						name = AppPage.GenericWebPage,
 						detail = UrlBuilder.new({ base = UrlBase.WWW, path = `profiles/{p1.profileId}` })(),
 						extraProps = {
@@ -172,11 +173,9 @@ return {
 					}
 					
 					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-						
-						return
+						NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 					else
-						p1.dispatch(NavigateDownFunction(config))
+						p1.dispatch(NavigateDownFunction(Data))
 					end
 				end
 			}

@@ -1,3 +1,6 @@
-﻿local Telemetry = script:FindFirstAncestor("AppChat").Telemetry
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+local Telemetry = script:FindFirstAncestor("AppChat").Telemetry
 
 return (require(Telemetry.createReactTelemetryLayer)(require(Telemetry.Layers.ChatConversationTelemetryLayer).Context, {}))

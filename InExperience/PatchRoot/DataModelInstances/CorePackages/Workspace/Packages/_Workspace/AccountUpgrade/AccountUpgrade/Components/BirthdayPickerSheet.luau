@@ -1,4 +1,7 @@
-﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -20,15 +23,28 @@ local function BirthdayPickerDialog(p1)
 	local UseRequireManualSelectionModuleResult = UseRequireManualSelectionModule()
 	local OnAllPickedFunction = p1.onAllPicked
 	local UseRefResult = if FFlagAccountUpgradeOAuthTelemetryModule then ReactModule.useRef(false) else nil
+	local UseResult = if FFlagAccountUpgradeOAuthTelemetryModule then ReactModule.useCallback(function(p2, p3, p4)
+		-- upvalues: UseValidatedBirthdayResult2 (copy), OnAllPickedFunction (copy), UseRefResult (copy)
+		UseValidatedBirthdayResult2(p2, p3, p4)
+		
+		if OnAllPickedFunction and UseRefResult and not UseRefResult.current and p2 and p3 and p4 then
+			UseRefResult.current = true
+			OnAllPickedFunction()
+		end
+	end, {
+		UseValidatedBirthdayResult2,
+		OnAllPickedFunction,
+		UseRefResult
+	}) else nil
 	local OnConfirmFunction = p1.onConfirm
-	local UseResult = ReactModule.useCallback(function()
+	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: UseValidatedBirthdayResult (copy), OnConfirmFunction (copy)
 		if UseValidatedBirthdayResult ~= nil then
 			OnConfirmFunction(UseValidatedBirthdayResult)
 		end
 	end, { UseValidatedBirthdayResult, OnConfirmFunction })
 	local OnCloseFunction = p1.onClose
-	local UseResult1 = ReactModule.useCallback(function(_)
+	local UseResult2 = ReactModule.useCallback(function(_)
 		-- upvalues: OnCloseFunction (copy)
 		OnCloseFunction()
 	end, { OnCloseFunction })
@@ -42,25 +58,13 @@ local function BirthdayPickerDialog(p1)
 		hasBackdrop = true,
 		testId = "account-upgrade-birthday-dialog",
 		title = UseLocalizationResult.titleText,
-		onClose = UseResult1,
+		onClose = UseResult2,
 		children = {
 			Picker = ReactModule.createElement(BirthdayPicker, {
 				layoutOrder = 1,
 				minAgeAllowed = FIntSinglePageSignupMinimumAge,
 				requireManualSelection = UseRequireManualSelectionModuleResult,
-				updateBirthday = (if FFlagAccountUpgradeOAuthTelemetryModule then ReactModule.useCallback(function(p2, p3, p4)
-					-- upvalues: UseValidatedBirthdayResult2 (copy), OnAllPickedFunction (copy), UseRefResult (copy)
-					UseValidatedBirthdayResult2(p2, p3, p4)
-					
-					if OnAllPickedFunction and UseRefResult and not UseRefResult.current and p2 and p3 and p4 then
-						UseRefResult.current = true
-						OnAllPickedFunction()
-					end
-				end, {
-					UseValidatedBirthdayResult2,
-					OnAllPickedFunction,
-					UseRefResult
-				}) else nil) or UseValidatedBirthdayResult2,
+				updateBirthday = UseResult or UseValidatedBirthdayResult2,
 				initialMonth = if Birthday then Birthday.Month else nil,
 				initialDay = if Birthday then Birthday.Day else nil,
 				initialYear = if Birthday then Birthday.Year else nil
@@ -73,7 +77,7 @@ local function BirthdayPickerDialog(p1)
 				{
 					text = UseLocalizationResult.confirmText,
 					variant = ButtonVariant.Emphasis,
-					onActivated = UseResult,
+					onActivated = UseResult1,
 					isDisabled = UseValidatedBirthdayResult == nil
 				}
 			}
@@ -83,5 +87,9 @@ end
 
 return function(p1)
 	-- upvalues: ReactModule (copy), BirthdayPickerDialog (copy)
-	return if p1.isOpen then ReactModule.createElement(BirthdayPickerDialog, p1) else nil
+	if p1.isOpen then
+		return ReactModule.createElement(BirthdayPickerDialog, p1)
+	else
+		return nil
+	end
 end

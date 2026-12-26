@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceSearch").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceSearch").Parent
 local ReactModule = require(Parent.React)
 local AppUserLayers = require(Parent.ExperimentLayers).AppUserLayers
 local IXPServiceWrapper = require(Parent.IxpServiceWrapper).IXPServiceWrapper

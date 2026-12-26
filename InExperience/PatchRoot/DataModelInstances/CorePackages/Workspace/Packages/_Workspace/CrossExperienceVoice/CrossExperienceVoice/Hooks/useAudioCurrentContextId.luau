@@ -1,4 +1,7 @@
-﻿local CrossExperienceVoice = script:FindFirstAncestor("CrossExperienceVoice")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local CrossExperienceVoice = script:FindFirstAncestor("CrossExperienceVoice")
 local React = require(CrossExperienceVoice.dependencies).React
 local Default = require(CrossExperienceVoice.CrossExperienceVoiceManager).default
 local AudioFocusService = Default:getAudioFocusService()

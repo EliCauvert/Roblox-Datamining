@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.5ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -55,11 +58,34 @@ end
 
 local MemoResult = ReactModule.memo(function(Frame)
 	-- upvalues: ReactModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), View (copy), FFlagBuildExperienceUnreadDotPolishModule (copy), AttentionDotSlotModule (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), StatusIndicatorShape (copy), Badge (copy), BadgeShape (copy), BadgeSize (copy), BadgeVariant (copy), List (copy), DescriptionWithGroupIconModule (copy), FFlagBuildExperienceStepListModule1 (copy), LineClamp (copy), ListItemInputType (copy)
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: Frame (copy)
+		return { type = nil, iconVariant = nil, iconName = Frame.gameIcon }
+	end, { Frame.gameIcon })
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: Frame (copy), FFlagBuildExperienceUnreadServiceModule (upval)
+		Frame.onOpenChat({
+			universeId = Frame.universeId,
+			placeId = Frame.placeId,
+			sessionId = Frame.sessionId,
+			experienceName = Frame.experienceName,
+			creatorName = Frame.creatorName,
+			gameIcon = Frame.gameIcon
+		})
+		
+		if FFlagBuildExperienceUnreadServiceModule and Frame.hasUnseenAttention == true then
+			Frame.onRowOpened(Frame.universeId)
+		end
+	end, {
+		Frame.creatorName, Frame.experienceName, Frame.gameIcon,
+		Frame.hasUnseenAttention or false, Frame.onOpenChat,
+		Frame.onRowOpened or false, Frame.placeId, Frame.sessionId, Frame.universeId
+	})
 	local OnLongPressFunction = Frame.onLongPress
-	local UseResult = if FFlagBuildExperienceMyCreationsLongPressMenuModule then ReactModule.useCallback(function(Frame1: Frame, Input)
+	local UseResult1 = if FFlagBuildExperienceMyCreationsLongPressMenuModule then ReactModule.useCallback(function(Frame1: Frame, Input)
 		-- upvalues: OnLongPressFunction (copy), Frame (copy)
 		if OnLongPressFunction == nil then return end
-		local config = {
+		local Data = {
 			universeId = Frame.universeId,
 			placeId = Frame.placeId,
 			sessionId = Frame.sessionId,
@@ -69,53 +95,21 @@ local MemoResult = ReactModule.memo(function(Frame)
 		}
 		
 		if Input.UserInputType == Enum.UserInputType.MouseButton2 then
-			OnLongPressFunction(config, Vector2.new(Input.Position.X, Input.Position.Y), true)
-			
-			return
+			OnLongPressFunction(Data, Vector2.new(Input.Position.X, Input.Position.Y), true)
 		else
-			OnLongPressFunction(config, Frame1.AbsolutePosition + Vector2.new(Frame1.AbsoluteSize.X, 0), false)
+			OnLongPressFunction(Data, Frame1.AbsolutePosition + Vector2.new(Frame1.AbsoluteSize.X, 0), false)
 		end
 	end, {
 		OnLongPressFunction, Frame.creatorName, Frame.experienceName, Frame.gameIcon,
 		Frame.placeId, Frame.sessionId, Frame.universeId
 	}) else nil
 	local IsHasUnseenAttention: boolean = FFlagBuildExperienceUnreadServiceModule and Frame.hasUnseenAttention == true
-	local HasOnLongPressFunction: boolean = UseResult ~= nil and OnLongPressFunction ~= nil
-	
-	return ReactModule.createElement(List.Item, {
-		LayoutOrder = Frame.LayoutOrder,
-		leading = ReactModule.useMemo(function()
-			-- upvalues: Frame (copy)
-			return { type = nil, iconVariant = nil, iconName = Frame.gameIcon }
-		end, { Frame.gameIcon }),
-		title = Frame.experienceName,
-		description = DescriptionWithGroupIconModule(Frame.description, Frame.isGroupGame, Frame.creatorName),
-		lineClamp = if FFlagBuildExperienceStepListModule1 then { description = LineClamp.OneLine } else nil,
-		testId = `{Frame.testIdPrefix}.ExperienceRow.{Frame.universeId}`,
-		onActivated = ReactModule.useCallback(function()
-			-- upvalues: Frame (copy), FFlagBuildExperienceUnreadServiceModule (upval)
-			Frame.onOpenChat({
-				universeId = Frame.universeId,
-				placeId = Frame.placeId,
-				sessionId = Frame.sessionId,
-				experienceName = Frame.experienceName,
-				creatorName = Frame.creatorName,
-				gameIcon = Frame.gameIcon
-			})
-			
-			if FFlagBuildExperienceUnreadServiceModule and Frame.hasUnseenAttention == true then
-				Frame.onRowOpened(Frame.universeId)
-			end
-		end, {
-			Frame.creatorName, Frame.experienceName, Frame.gameIcon,
-			Frame.hasUnseenAttention or false, Frame.onOpenChat,
-			Frame.onRowOpened or false, Frame.placeId, Frame.sessionId, Frame.universeId
-		}),
-		onSecondaryActivated = if HasOnLongPressFunction then UseResult else nil,
-		input = if HasOnLongPressFunction then ListItemInputType.None else nil,
-		trailing = ReactModule.useMemo(function()
-			-- upvalues: Frame (copy), IsHasUnseenAttention (copy), ReactModule (upval), View (upval), FFlagBuildExperienceUnreadServiceModule (upval), FFlagBuildExperienceUnreadDotPolishModule (upval), AttentionDotSlotModule (upval), StatusIndicator (upval), StatusIndicatorVariant (upval), StatusIndicatorShape (upval), Badge (upval), BadgeShape (upval), BadgeSize (upval), BadgeVariant (upval)
-			return if Frame.visibilityLabel == nil and not IsHasUnseenAttention then nil else ReactModule.createElement(View, {
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: Frame (copy), IsHasUnseenAttention (copy), ReactModule (upval), View (upval), FFlagBuildExperienceUnreadServiceModule (upval), FFlagBuildExperienceUnreadDotPolishModule (upval), AttentionDotSlotModule (upval), StatusIndicator (upval), StatusIndicatorVariant (upval), StatusIndicatorShape (upval), Badge (upval), BadgeShape (upval), BadgeSize (upval), BadgeVariant (upval)
+		if Frame.visibilityLabel == nil and not IsHasUnseenAttention then
+			return nil
+		else
+			return ReactModule.createElement(View, {
 				tag = if FFlagBuildExperienceUnreadServiceModule then {
 					["row align-y-center auto-xy"] = true,
 					["gap-large"] = IsHasUnseenAttention
@@ -139,22 +133,36 @@ local MemoResult = ReactModule.memo(function(Frame)
 					testId = `{Frame.testIdPrefix}.VisibilityBadge.{Frame.universeId}`
 				})
 			})
-		end, {
-			Frame.testIdPrefix,
-			Frame.universeId,
-			Frame.visibilityLabel,
-			IsHasUnseenAttention
-		})
+		end
+	end, {
+		Frame.testIdPrefix,
+		Frame.universeId,
+		Frame.visibilityLabel,
+		IsHasUnseenAttention
+	})
+	local HasOnLongPressFunction: boolean = UseResult1 ~= nil and OnLongPressFunction ~= nil
+	
+	return ReactModule.createElement(List.Item, {
+		LayoutOrder = Frame.LayoutOrder,
+		leading = UseMemoResult,
+		title = Frame.experienceName,
+		description = DescriptionWithGroupIconModule(Frame.description, Frame.isGroupGame, Frame.creatorName),
+		lineClamp = if FFlagBuildExperienceStepListModule1 then { description = LineClamp.OneLine } else nil,
+		testId = `{Frame.testIdPrefix}.ExperienceRow.{Frame.universeId}`,
+		onActivated = UseResult,
+		onSecondaryActivated = if HasOnLongPressFunction then UseResult1 else nil,
+		input = if HasOnLongPressFunction then ListItemInputType.None else nil,
+		trailing = UseMemoResult1
 	})
 end)
 
-local function _(List, p1): boolean
+local function rowHasPublishAttention(List, p1): boolean
 	if p1 == nil then
 		return false
 	end
-	for _, value in List do
-		if value.universeId == p1.target.universeId then
-			return value.hasPublishAttention == true
+	for _, Value in List do
+		if Value.universeId == p1.target.universeId then
+			return Value.hasPublishAttention == true
 		end
 	end
 	return false
@@ -178,19 +186,19 @@ return ReactModule.memo(function(p2)
 	local RowActions = if v1 == nil then nil else v1.rowActions
 	
 	if p2.hasDisplayedResult and p2.hasDisplayedItems then
-		for i, item in p2.items do
-			Copy["U" .. item.universeId] = ReactModule.createElement(MemoResult, {
+		for i, Item in p2.items do
+			Copy["U" .. Item.universeId] = ReactModule.createElement(MemoResult, {
 				LayoutOrder = i + FirstResultLayoutOrder - 1,
-				sessionId = item.sessionId,
-				universeId = item.universeId,
-				placeId = item.placeId,
-				experienceName = item.experienceName,
-				creatorName = item.creatorName,
-				description = item.description,
-				visibilityLabel = item.visibilityLabel,
-				gameIcon = item.gameIcon,
-				isGroupGame = item.isGroupGame,
-				hasUnseenAttention = item.hasUnseenAttention,
+				sessionId = Item.sessionId,
+				universeId = Item.universeId,
+				placeId = Item.placeId,
+				experienceName = Item.experienceName,
+				creatorName = Item.creatorName,
+				description = Item.description,
+				visibilityLabel = Item.visibilityLabel,
+				gameIcon = Item.gameIcon,
+				isGroupGame = Item.isGroupGame,
+				hasUnseenAttention = Item.hasUnseenAttention,
 				onOpenChat = p2.onOpenChat,
 				onRowOpened = p2.onRowOpened,
 				onLongPress = if v1 == nil then nil else v1.open,
@@ -221,7 +229,7 @@ return ReactModule.memo(function(p2)
 	end
 	if v1 ~= nil then
 		local CreateElementFunction = ReactModule.createElement
-		local config = {
+		local Data = {
 			target = if RowActions == nil then nil else RowActions.target,
 			anchor = if RowActions == nil then nil else v1.anchor,
 			isAtPointer = if RowActions == nil then nil else RowActions.isAtPointer
@@ -236,9 +244,9 @@ return ReactModule.memo(function(p2)
 			else
 				IsHasPublishAttention = false
 				
-				for _, item1 in Items do
-					if item1.universeId == RowActions.target.universeId then
-						IsHasPublishAttention = item1.hasPublishAttention == true
+				for _, Item1 in Items do
+					if Item1.universeId == RowActions.target.universeId then
+						IsHasPublishAttention = Item1.hasPublishAttention == true
 						break
 					end
 				end
@@ -246,11 +254,11 @@ return ReactModule.memo(function(p2)
 		else
 			IsHasPublishAttention = nil
 		end
-		config.hasPublishAttention = IsHasPublishAttention
-		config.isOpen = v1.isOpen
-		config.onClose = v1.close
-		config.onOpenConfigurationPage = OnOpenConfigurationPage
-		Copy.RowActionsMenu = CreateElementFunction(ExperienceRowActionsMenuModule, config)
+		Data.hasPublishAttention = IsHasPublishAttention
+		Data.isOpen = v1.isOpen
+		Data.onClose = v1.close
+		Data.onOpenConfigurationPage = OnOpenConfigurationPage
+		Copy.RowActionsMenu = CreateElementFunction(ExperienceRowActionsMenuModule, Data)
 	end
 	return ReactModule.createElement(List.Root, {
 		hasDivider = false,

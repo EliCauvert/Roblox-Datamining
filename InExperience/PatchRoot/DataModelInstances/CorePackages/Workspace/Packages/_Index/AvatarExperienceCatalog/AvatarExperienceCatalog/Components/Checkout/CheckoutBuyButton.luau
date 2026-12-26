@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local ReactModule = require(Parent.React)
 local TutilsModule = require(Parent.tutils)
 local FoundationModule = require(Parent.Foundation)
@@ -10,10 +13,11 @@ return ReactModule.memo(function(Frame)
 	-- upvalues: FoundationModule (copy), ReactModule (copy), ReactOtterModule (copy), AXBuyDelayMillisecondsRatio (copy), FFlagAXMISWithBlackbird (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(1, (ReactModule.useCallback(function()
+	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(true)
-	end, { UseStateResult })))
+	end, { UseStateResult })
+	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(1, UseResult)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), AXBuyDelayMillisecondsRatio (upval)
 		if not UseStateResult then

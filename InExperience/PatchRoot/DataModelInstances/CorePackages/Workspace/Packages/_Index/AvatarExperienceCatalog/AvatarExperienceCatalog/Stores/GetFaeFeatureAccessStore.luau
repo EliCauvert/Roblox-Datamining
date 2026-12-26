@@ -1,4 +1,7 @@
-﻿local UseFaeFeatureAccessModule = require(script.useFaeFeatureAccess)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+local UseFaeFeatureAccessModule = require(script.useFaeFeatureAccess)
 local v1 = require(script.createFaeFeatureAccessStore)()
 
 return {

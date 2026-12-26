@@ -1,4 +1,7 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local GridTileIconTextFooterModule = require(GameTile.Footer.GridTileIconTextFooter)
 local GridTileTextFooterModule = require(GameTile.Footer.GridTileTextFooter)
 local Parent = GameTile.Parent
@@ -21,15 +24,34 @@ function GridTileSponsoredFooter(p1)
 	local XOffset: number = if p1.useLargerFont then 24 else 20
 	local UseBreakpointXOrLargerResult = UseBreakpointXOrLargerFunction(ResponsiveModule.Keys.Medium)
 	
-	if p1.enableSponsoredFeedback then
-		local Element = ReactModule.createElement(GridTileTextFooterModule, {
-			shouldSizeToContentWidth = true,
-			text = UseLocalizationResult.adText,
+	if not p1.enableSponsoredFeedback then
+		return ReactModule.createElement(GridTileIconTextFooterModule, {
+			iconElement = ReactModule.createElement(SponsoredTooltipHover, {
+				supportTenFootUi = true,
+				tooltipOrientation = TooltipOrientation.Bottom,
+				onActivateTooltip = p1.onActivateSponsoredTooltip,
+				size = UDim2.fromOffset(XOffset, XOffset),
+				position = UDim2.fromScale(0.5, 0.5),
+				anchorPoint = Vector2.new(0.5, 0.5),
+				selectable = GetUserInputIsSelectionOnlyModule()
+			}),
+			text = UseLocalizationResult.sponsoredText,
+			iconSize = if p1.useLargerFont then 24 else 20,
 			useLargerFont = p1.useLargerFont,
-			isUnifiedGameTile = p1.isUnifiedGameTile
+			isUnifiedGameTile = p1.isUnifiedGameTile,
+			gameTileLayoutType = p1.gameTileLayoutType,
+			isNarrowScreenXSmall = p1.isNarrowScreenXSmall
 		})
-		
-		return if UseBreakpointXOrLargerResult and p1.isSponsoredRatingFooterAllowed and p1.gameStatsElement then ReactModule.createElement(View, {
+	end
+	local Element = ReactModule.createElement(GridTileTextFooterModule, {
+		shouldSizeToContentWidth = true,
+		text = UseLocalizationResult.adText,
+		useLargerFont = p1.useLargerFont,
+		isUnifiedGameTile = p1.isUnifiedGameTile
+	})
+	
+	if UseBreakpointXOrLargerResult and p1.isSponsoredRatingFooterAllowed and p1.gameStatsElement then
+		return ReactModule.createElement(View, {
 			tag = "size-full-0 auto-y row align-y-center gap-xsmall clip"
 		}, {
 			AdLabelWrapper = ReactModule.createElement(View, {
@@ -53,25 +75,9 @@ function GridTileSponsoredFooter(p1)
 				AutomaticSize = Enum.AutomaticSize.XY,
 				SizeConstraint = Enum.SizeConstraint.RelativeXX
 			}, { Content = p1.gameStatsElement })
-		}) else Element
-	else
-		return ReactModule.createElement(GridTileIconTextFooterModule, {
-			iconElement = ReactModule.createElement(SponsoredTooltipHover, {
-				supportTenFootUi = true,
-				tooltipOrientation = TooltipOrientation.Bottom,
-				onActivateTooltip = p1.onActivateSponsoredTooltip,
-				size = UDim2.fromOffset(XOffset, XOffset),
-				position = UDim2.fromScale(0.5, 0.5),
-				anchorPoint = Vector2.new(0.5, 0.5),
-				selectable = GetUserInputIsSelectionOnlyModule()
-			}),
-			text = UseLocalizationResult.sponsoredText,
-			iconSize = if p1.useLargerFont then 24 else 20,
-			useLargerFont = p1.useLargerFont,
-			isUnifiedGameTile = p1.isUnifiedGameTile,
-			gameTileLayoutType = p1.gameTileLayoutType,
-			isNarrowScreenXSmall = p1.isNarrowScreenXSmall
 		})
+	else
+		return Element
 	end
 end
 

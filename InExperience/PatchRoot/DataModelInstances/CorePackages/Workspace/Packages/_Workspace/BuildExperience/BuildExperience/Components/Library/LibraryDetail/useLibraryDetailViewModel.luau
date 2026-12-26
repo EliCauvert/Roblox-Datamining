@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
@@ -27,14 +30,13 @@ return function(p1, p2)
 			
 			return
 		end
-		local function updateKeyboardTop()
+		local function updateKeyboardTop() --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: GuiService1 (upval), UseStateResult2 (upval), UserInputService1 (upval)
 			local GuiInset = GuiService1:GetGuiInset()
 			UseStateResult2(if UserInputService1.OnScreenKeyboardVisible then math.max(0, UserInputService1.OnScreenKeyboardPosition.Y - GuiInset.Y) else 0)
 		end
 		
-		local GuiInset = GuiService1:GetGuiInset()
-		UseStateResult2(if UserInputService1.OnScreenKeyboardVisible then math.max(0, UserInputService1.OnScreenKeyboardPosition.Y - GuiInset.Y) else 0)
+		updateKeyboardTop()
 		local Connection = UserInputService1:GetPropertyChangedSignal("OnScreenKeyboardVisible"):Connect(updateKeyboardTop)
 		local Connection1 = UserInputService1:GetPropertyChangedSignal("OnScreenKeyboardSize"):Connect(updateKeyboardTop)
 		local Connection2 = UserInputService1:GetPropertyChangedSignal("OnScreenKeyboardPosition"):Connect(updateKeyboardTop)
@@ -50,7 +52,7 @@ return function(p1, p2)
 		-- upvalues: UseStateResult2_1 (copy)
 		UseStateResult2_1(Frame.AbsolutePosition.Y + Frame.AbsoluteSize.Y)
 	end, {})
-	local Largest: number = if HasChatActions and UseStateResult > 0 and UseStateResult1 > 0 then math.max(0, UseStateResult1 - UseStateResult) else 0
+	local Largest: number = if HasChatActions and not (UseStateResult <= 0) and not (UseStateResult1 <= 0) then math.max(0, UseStateResult1 - UseStateResult) else 0
 	local UseLocalizationResult = UseLocalizationFunction({
 		soundLabel = "Feature.Build.Label.Sounds",
 		composerPlaceholder = LocalizationStringsModule.CHAT_COMPOSER_PLACEHOLDER
@@ -88,8 +90,6 @@ return function(p1, p2)
 						ResourceActions.onRemoveResource(ChatResource)
 					elseif ResourceActions.onRemoveResource(ChatResource) == false then
 						UseRefResult.current = nil
-						
-						return
 					end
 				end
 			end
@@ -118,7 +118,7 @@ return function(p1, p2)
 	local Image = if UseSignalStateResult1 == nil or UseSignalStateResult1.kind ~= "Image" then nil else UseSignalStateResult1.image
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(nil)
 	local SoundId = if UseSignalStateResult1 == nil or UseSignalStateResult1.kind ~= "Sound" then nil else UseSignalStateResult1.soundId
-	local Config = if UseSignalStateResult1 == nil or UseSignalStateResult1.model == nil then nil else {
+	local Data = if UseSignalStateResult1 == nil or UseSignalStateResult1.model == nil then nil else {
 		id = UseSignalStateResult1.id,
 		displayName = UseSignalStateResult1.displayName,
 		path = UseSignalStateResult1.path,
@@ -130,7 +130,7 @@ return function(p1, p2)
 		isActive = IsIsActive,
 		keyboardOverlap = Largest,
 		onPageMetricsChanged = UseResult,
-		liveModel = Config,
+		liveModel = Data,
 		image = Image,
 		imageLoadFailed = Image ~= nil and UseStateResult3 == Image,
 		onImageLoaded = ReactModule.useCallback(function(AssetFetchStatus)
@@ -140,7 +140,7 @@ return function(p1, p2)
 		soundId = SoundId,
 		modelName = if UseSignalStateResult1 == nil then nil else UseSignalStateResult1.displayName,
 		description = if UseSignalStateResult1 == nil then nil else UseSignalStateResult1.description,
-		status = if p1.isReady then if Config == nil and (UseSignalStateResult1 == nil or UseSignalStateResult1.kind ~= "Image" or UseSignalStateResult1.image == nil or UseSignalStateResult1.image == "") and (UseSignalStateResult1 == nil or UseSignalStateResult1.kind ~= "Sound" or SoundId == nil or SoundId == "") then "Failed" else "Ready" else "Loading",
+		status = if p1.isReady then if Data == nil and (UseSignalStateResult1 == nil or UseSignalStateResult1.kind ~= "Image" or UseSignalStateResult1.image == nil or UseSignalStateResult1.image == "") and (UseSignalStateResult1 == nil or UseSignalStateResult1.kind ~= "Sound" or SoundId == nil or SoundId == "") then "Failed" else "Ready" else "Loading",
 		unavailableText = p1.unavailableText,
 		soundLabel = UseLocalizationResult.soundLabel,
 		chatActions = ChatActions

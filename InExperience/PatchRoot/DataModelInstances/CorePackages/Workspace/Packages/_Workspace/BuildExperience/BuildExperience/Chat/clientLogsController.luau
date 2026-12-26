@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local ChatConstantsModule = require(script.Parent.chatConstants)
 local ClientLogsCollectorModule = require(script.Parent.clientLogsCollector)
@@ -6,7 +9,7 @@ local StudioClientLogsTool = CreatorAgentChatModule.StudioClientLogsTool
 local Debug = CreatorAgentChatModule.debug
 local AwaitRequestStateFunction = require(script.Parent.toolControllerUtils).awaitRequestState
 
-local function _(p1)
+local function getClientLogsReason(p1) --[[ Line: 33 | Recovered 1 call inlined by the compiler ]]
 	return if typeof(p1) == "table" and (typeof(p1.reason) == "string" and p1.reason ~= "") then p1.reason else nil
 end
 
@@ -27,8 +30,8 @@ local function fetchLatestSavedVersion(PlaceId)
 end
 
 return function(p1, p2, Callback)
-	-- upvalues: Debug (copy), fetchLatestSavedVersion (copy), ClientLogsCollectorModule (copy), AwaitRequestStateFunction (copy), ChatConstantsModule (copy), StudioClientLogsTool (copy)
-	local function _()
+	-- upvalues: Debug (copy), fetchLatestSavedVersion (copy), ClientLogsCollectorModule (copy), AwaitRequestStateFunction (copy), ChatConstantsModule (copy), StudioClientLogsTool (copy), getClientLogsReason (copy)
+	local function canHandleClientLogs()
 		-- upvalues: Callback (copy)
 		return Callback == nil or Callback()
 	end
@@ -50,21 +53,25 @@ return function(p1, p2, Callback)
 			
 			return
 		end
-		local config = {
+		local CollectToolResultContentResult = ClientLogsCollectorModule.collectToolResultContent({
 			universeId = p1.universeId,
 			placeId = p1.placeId,
 			minimumPlaceVersion = LatestSavedVersion
-		}
-		local Floored = math.floor((os.clock() - ClockTime) * 1000 + 0.5)
-		local SubmitActiveToolResultResult = p1.submitActiveToolResult(ClientLogsCollectorModule.collectToolResultContent(config), false, p3.turnId, p3.referenceId)
+		})
+		local FlooredClockTime = math.floor((os.clock() - ClockTime) * 1000 + 0.5)
+		local SubmitActiveToolResultResult = p1.submitActiveToolResult(CollectToolResultContentResult, false, p3.turnId, p3.referenceId)
 		
 		if SubmitActiveToolResultResult == nil then
-			Debug.log("warn", "ask_for_logs tool_result submit aborted (no active session)", { toolCallId = p3.toolCallId, collectDurationMs = Floored })
+			Debug.log("warn", "ask_for_logs tool_result submit aborted (no active session)", {
+				toolCallId = p3.toolCallId,
+				collectDurationMs = FlooredClockTime
+			})
 			
 			return
 		end
+		local ClockTime1 = os.clock()
 		local AwaitRequestStateResult = AwaitRequestStateFunction(SubmitActiveToolResultResult.state, os.clock() + ChatConstantsModule.CAS_RPC_TIMEOUT_SECONDS)
-		local Floored1 = math.floor((os.clock() - os.clock()) * 1000 + 0.5)
+		local FlooredClockTime1 = math.floor((os.clock() - ClockTime1) * 1000 + 0.5)
 		
 		if AwaitRequestStateResult.status == "succeeded" then
 			Debug.log("info", "ask_for_logs tool_result submitted", {
@@ -72,19 +79,17 @@ return function(p1, p2, Callback)
 				toolCallId = p3.toolCallId,
 				turnId = p3.turnId,
 				referenceId = p3.referenceId,
-				collectDurationMs = Floored,
-				submitDurationMs = Floored1
+				collectDurationMs = FlooredClockTime,
+				submitDurationMs = FlooredClockTime1
 			})
-			
-			return
 		else
 			Debug.log("warn", "ask_for_logs tool_result submit failed", {
 				sessionId = p3.sessionId,
 				toolCallId = p3.toolCallId,
 				turnId = p3.turnId,
 				referenceId = p3.referenceId,
-				collectDurationMs = Floored,
-				submitDurationMs = Floored1,
+				collectDurationMs = FlooredClockTime,
+				submitDurationMs = FlooredClockTime1,
 				state = Debug.formatRequestState(AwaitRequestStateResult)
 			})
 		end
@@ -92,7 +97,7 @@ return function(p1, p2, Callback)
 	
 	return {
 		syncClientLogsRequest = function(p3): boolean
-			-- upvalues: Callback (copy), StudioClientLogsTool (upval), p2 (copy), submitClientLogsResult (copy)
+			-- upvalues: Callback (copy), StudioClientLogsTool (upval), p2 (copy), submitClientLogsResult (copy), getClientLogsReason (upval)
 			if Callback ~= nil and not Callback() then
 				return false
 			end
@@ -102,16 +107,16 @@ return function(p1, p2, Callback)
 				return false
 			else
 				p2[ClientLogsRequestInTurnState] = true
-				local config = {
+				local Data = {
 					sessionId = p3.sessionId,
 					toolCallId = ClientLogsRequestInTurnState,
 					turnId = ClientLogsRequestInTurnState3,
 					referenceId = ClientLogsRequestInTurnState4,
-					reason = if typeof(ClientLogsRequestInTurnState2) == "table" and (typeof(ClientLogsRequestInTurnState2.reason) == "string" and ClientLogsRequestInTurnState2.reason ~= "") then ClientLogsRequestInTurnState2.reason else nil
+					reason = getClientLogsReason(ClientLogsRequestInTurnState2)
 				}
 				task.spawn(function()
-					-- upvalues: submitClientLogsResult (upval), config (copy)
-					submitClientLogsResult(config)
+					-- upvalues: submitClientLogsResult (upval), Data (copy)
+					submitClientLogsResult(Data)
 				end)
 				
 				return true

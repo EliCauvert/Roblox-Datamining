@@ -1,11 +1,15 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.2ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local SessionService = game:GetService("SessionService")
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local SignalsReactModule = require(Parent.SignalsReact)
 local PurchasePromptModule = require(Parent.PurchasePrompt)
 local PromiseModule = require(Parent.Promise)
-local View = require(Parent.Foundation).View
+local View = FoundationModule.View
 local FIntShopOwnershipFetchMaxAttemptsModule = require(InExperienceShop.Flags.FIntShopOwnershipFetchMaxAttempts)
 local FFlagEnableCategoryLoggingInShopModule = require(InExperienceShop.Flags.FFlagEnableCategoryLoggingInShop)
 local FFlagShopUseMockUserOwnsGamePassModule = require(InExperienceShop.Flags.FFlagShopUseMockUserOwnsGamePass)
@@ -27,12 +31,12 @@ local PromoteBonusRobuxPackageToTopPicksModule = require(InExperienceShop.Api.pr
 local RedeemBonusTokenModule = require(InExperienceShop.Api.redeemBonusToken)
 local _ = require(InExperienceShop.Types)
 
-local function _(p1): boolean
-	return typeof(p1) == "table" and typeof(p1.andThen) == "function"
+local function isPromise(Promise): boolean --[[ Line: 56 | Recovered 2 calls inlined by the compiler ]]
+	return typeof(Promise) == "table" and typeof(Promise.andThen) == "function"
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: ReactModule (copy), SignalsReactModule (copy), GetInExperienceShopStoreModule (copy), PromoteBonusRobuxPackageToTopPicksModule (copy), FFlagEnableBonusJwtInShop (copy), GetRobuxPackageBonusPresentationModule (copy), FFlagHideBonusInShopWhenNotClaimableModule (copy), Parent (copy), ToUnifiedCategoryIdModule (copy), FFlagEnableCategoryLoggingInShopModule (copy), SessionService (copy), ShopDebugLoggerModule (copy), FFlagShopUseMockUserOwnsGamePassModule (copy), MockUserOwnsGamePassModule (copy), UserOwnsGamePassHttpModule (copy), FIntShopOwnershipFetchMaxAttemptsModule (copy), FFlagRefetchRobuxWidgetAfterPurchaseModule (copy), FFlagSkipPaymentSessionForPlainRobuxModule (copy), FFlagShopRobuxPurchaseCompletionModalModule (copy), PurchasePromptModule (copy), FFlagEnableShopRobuxBuyTelemetryModule (copy), InExperienceShop (copy), RedeemBonusTokenModule (copy), PromiseModule (copy), GetBlockRobuxTileClickInShopModule (copy), View (copy), RobuxPackageTileModule (copy)
+	-- upvalues: ReactModule (copy), SignalsReactModule (copy), GetInExperienceShopStoreModule (copy), PromoteBonusRobuxPackageToTopPicksModule (copy), FFlagEnableBonusJwtInShop (copy), GetRobuxPackageBonusPresentationModule (copy), FFlagHideBonusInShopWhenNotClaimableModule (copy), Parent (copy), ToUnifiedCategoryIdModule (copy), FFlagEnableCategoryLoggingInShopModule (copy), SessionService (copy), ShopDebugLoggerModule (copy), FFlagShopUseMockUserOwnsGamePassModule (copy), MockUserOwnsGamePassModule (copy), UserOwnsGamePassHttpModule (copy), FIntShopOwnershipFetchMaxAttemptsModule (copy), FFlagRefetchRobuxWidgetAfterPurchaseModule (copy), FFlagSkipPaymentSessionForPlainRobuxModule (copy), FFlagShopRobuxPurchaseCompletionModalModule (copy), PurchasePromptModule (copy), FFlagEnableShopRobuxBuyTelemetryModule (copy), InExperienceShop (copy), RedeemBonusTokenModule (copy), PromiseModule (copy), GetBlockRobuxTileClickInShopModule (copy), View (copy), RobuxPackageTileModule (copy), isPromise (copy)
 	local Pkg = Frame.pkg
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetInExperienceShopStoreModule)
@@ -144,8 +148,6 @@ return ReactModule.memo(function(Frame)
 		
 		if FFlagShopRobuxPurchaseCompletionModalModule then
 			UseSignalStateResult.bonusGamePassIdForNativePurchase(BonusGamePassId, MobileProductId, Pkg.robuxAmount)
-			
-			return
 		else
 			UseSignalStateResult.bonusGamePassIdForNativePurchase(BonusGamePassId, MobileProductId)
 		end
@@ -177,8 +179,6 @@ return ReactModule.memo(function(Frame)
 				
 				if ItemType ~= nil then
 					OnBonusItemActivatedFunction(BonusItemDetails.id, ItemType)
-					
-					return
 				end
 			end, {
 				NoFFlagHideBonusInShopWhenNotClaimableModule,
@@ -186,7 +186,7 @@ return ReactModule.memo(function(Frame)
 				OnBonusItemActivatedFunction
 			}),
 			onBuyActivated = ReactModule.useCallback(function()
-				-- upvalues: PurchasePromptModule (upval), ShopDebugLoggerModule (upval), FFlagEnableBonusJwtInShop (upval), UseRefResult1 (ref), FFlagEnableShopRobuxBuyTelemetryModule (upval), UseRefResult (copy), InExperienceShop (upval), Frame (copy), PaymentSessionId (copy), FFlagSkipPaymentSessionForPlainRobuxModule (upval), HasBonusItem (copy), MobileProductId (copy), ProductId (copy), BonusGamePassId (copy), UseResult (copy), UseResult1 (copy), BonusJwt (copy), FFlagRefetchRobuxWidgetAfterPurchaseModule (upval), RedeemBonusTokenModule (upval), PromiseModule (upval), UseSignalStateResult (copy), UseRefResult3 (ref), Callback (ref), UseRefResult2 (ref)
+				-- upvalues: PurchasePromptModule (upval), ShopDebugLoggerModule (upval), FFlagEnableBonusJwtInShop (upval), UseRefResult1 (ref), FFlagEnableShopRobuxBuyTelemetryModule (upval), UseRefResult (copy), InExperienceShop (upval), Frame (copy), PaymentSessionId (copy), FFlagSkipPaymentSessionForPlainRobuxModule (upval), HasBonusItem (copy), MobileProductId (copy), ProductId (copy), BonusGamePassId (copy), UseResult (copy), UseResult1 (copy), BonusJwt (copy), FFlagRefetchRobuxWidgetAfterPurchaseModule (upval), RedeemBonusTokenModule (upval), PromiseModule (upval), UseSignalStateResult (copy), UseRefResult3 (ref), Callback (ref), UseRefResult2 (ref), isPromise (upval)
 				local LaunchRobuxPackagePurchaseFunction = PurchasePromptModule.launchRobuxPackagePurchase
 				
 				if LaunchRobuxPackagePurchaseFunction == nil then
@@ -203,7 +203,7 @@ return ReactModule.memo(function(Frame)
 					-- upvalues: MobileProductId (upval), ProductId (upval), BonusGamePassId (upval)
 					return "onBuyActivated: launch mobileProductId=" .. tostring(MobileProductId) .. " productId=" .. tostring(ProductId) .. " bonusGamePassId=" .. tostring(BonusGamePassId)
 				end)
-				local config = {
+				local Data = {
 					mobileProductId = MobileProductId or "",
 					productId = ProductId,
 					paymentSessionId = PaymentSessionId1,
@@ -212,23 +212,23 @@ return ReactModule.memo(function(Frame)
 				}
 				
 				if not FFlagEnableBonusJwtInShop then
-					LaunchRobuxPackagePurchaseFunction(config)
+					LaunchRobuxPackagePurchaseFunction(Data)
 					
 					return
 				end
-				config.bonusJwt = if FFlagSkipPaymentSessionForPlainRobuxModule and not HasBonusItem then "" else BonusJwt
+				Data.bonusJwt = if FFlagSkipPaymentSessionForPlainRobuxModule and not HasBonusItem then "" else BonusJwt
 				
 				if FFlagRefetchRobuxWidgetAfterPurchaseModule then
-					function config.redeemBonusToken(p1, p2)
-						-- upvalues: RedeemBonusTokenModule (upval), PromiseModule (upval), ShopDebugLoggerModule (upval), UseSignalStateResult (upval)
+					function Data.redeemBonusToken(p1, p2)
+						-- upvalues: RedeemBonusTokenModule (upval), PromiseModule (upval), ShopDebugLoggerModule (upval), UseSignalStateResult (upval), isPromise (upval)
 						return RedeemBonusTokenModule(p1, p2):catch(function(Err)
-							-- upvalues: PromiseModule (upval), ShopDebugLoggerModule (upval), UseSignalStateResult (upval)
+							-- upvalues: PromiseModule (upval), ShopDebugLoggerModule (upval), UseSignalStateResult (upval), isPromise (upval)
 							if typeof(Err) == "table" and Err.kind == "BadRequest" then
 								ShopDebugLoggerModule.log("redeemBonusToken: HTTP 400, refreshing Robux widgets")
 								local RefreshRobuxWidgetsAfterPurchaseResult = UseSignalStateResult.refreshRobuxWidgetsAfterPurchase()
-								local IsFunction: boolean = typeof(RefreshRobuxWidgetsAfterPurchaseResult) == "table" and typeof(RefreshRobuxWidgetsAfterPurchaseResult.andThen) == "function"
+								local IsPromise: boolean = isPromise(RefreshRobuxWidgetsAfterPurchaseResult)
 								
-								return (if IsFunction then RefreshRobuxWidgetsAfterPurchaseResult else PromiseModule.resolve()):andThen(function()
+								return (if IsPromise then RefreshRobuxWidgetsAfterPurchaseResult else PromiseModule.resolve()):andThen(function()
 									-- upvalues: PromiseModule (upval), Err (copy)
 									return PromiseModule.reject(Err)
 								end)
@@ -238,11 +238,11 @@ return ReactModule.memo(function(Frame)
 						end)
 					end
 				else
-					config.redeemBonusToken = RedeemBonusTokenModule
+					Data.redeemBonusToken = RedeemBonusTokenModule
 				end
-				local LaunchRobuxPackagePurchaseResult = LaunchRobuxPackagePurchaseFunction(config)
+				local LaunchRobuxPackagePurchaseResult = LaunchRobuxPackagePurchaseFunction(Data)
 				
-				if typeof(LaunchRobuxPackagePurchaseResult) == "table" and typeof(LaunchRobuxPackagePurchaseResult.andThen) == "function" then
+				if isPromise(LaunchRobuxPackagePurchaseResult) then
 					UseRefResult1.current = true
 					UseRefResult3.current = LaunchRobuxPackagePurchaseResult
 					Callback(true)
@@ -261,8 +261,6 @@ return ReactModule.memo(function(Frame)
 							Callback(false)
 						end
 					end)
-					
-					return
 				end
 			end, {
 				MobileProductId, ProductId, PaymentSessionId, BonusJwt, UseResult, UseResult1,

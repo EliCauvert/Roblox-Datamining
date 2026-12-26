@@ -1,10 +1,14 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local AppShortcutBar1 = script:FindFirstAncestor("AppShortcutBar")
 local Parent = AppShortcutBar1.Parent
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
+local UIBloxModule = require(Parent.UIBlox)
 local UseFocusedTextBoxFunction = require(Parent.FocusNavigationUtils).useFocusedTextBox
-local ShortcutBar = require(Parent.UIBlox).App.Navigation.ShortcutBar
+local ShortcutBar = UIBloxModule.App.Navigation.ShortcutBar
 local DisableAppShortcutBarAndroidTV = game:DefineFastFlag("DisableAppShortcutBarAndroidTV", false)
 local FFlagEnableStickyShortcutBarOnAllPlatformsIxpEnabled = require(AppShortcutBar1.Flags).FFlagEnableStickyShortcutBarOnAllPlatformsIxpEnabled
 local FFlagUnifyShortcutBarUnifiedIXPExposure = require(Parent.SharedFlags).FFlagUnifyShortcutBarUnifiedIXPExposure
@@ -33,9 +37,9 @@ function AppShortcutBar(Frame: Frame)
 		end, { UseLastInputResult })
 	end
 	local NoDisableAppShortcutBarAndroidTV = #Frame.items > 0 and (not UseFocusedTextBoxResult and (not DisableAppShortcutBarAndroidTV or UseStateResult))
-	local Inverted = not ResponsiveModule.useBreakpointYOrSmaller(ResponsiveModule.Keys.XSmall)
-	local Inverted1: boolean = not ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small) and Inverted
-	local Inverted1_1: boolean = NoDisableAppShortcutBarAndroidTV and Inverted1
+	local Inverted = not ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small)
+	local Inverted1 = not ResponsiveModule.useBreakpointYOrSmaller(ResponsiveModule.Keys.XSmall)
+	local Inverted1_1: boolean = NoDisableAppShortcutBarAndroidTV and (Inverted and Inverted1)
 	
 	if FFlagEnableStickyShortcutBarOnAllPlatformsIxpEnabled and not FFlagUnifyShortcutBarUnifiedIXPExposure then
 		UseStickyShortcutBarExposureLoggingModule(Inverted1_1)

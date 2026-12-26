@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AccountUpgrade").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Parent = script:FindFirstAncestor("AccountUpgrade").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local ButtonGroup = FoundationModule.ButtonGroup
@@ -9,13 +12,13 @@ return function(Frame)
 	-- upvalues: ReactModule (copy), ButtonGroup (copy), Orientation (copy)
 	local Buttons = {}
 	
-	for _, button in Frame.buttons do
+	for _, Button in Frame.buttons do
 		table.insert(Buttons, {
-			text = button.text,
-			variant = button.variant,
-			onActivated = button.onActivated,
-			isDisabled = button.isDisabled,
-			isLoading = button.isLoading
+			text = Button.text,
+			variant = Button.variant,
+			onActivated = Button.onActivated,
+			isDisabled = Button.isDisabled,
+			isLoading = Button.isLoading
 		})
 	end
 	return ReactModule.createElement(ButtonGroup, {

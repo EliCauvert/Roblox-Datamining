@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(script.Parent.Types)
@@ -39,7 +42,7 @@ return ReactModule.forwardRef(function(Frame, Ref)
 			-- upvalues: MinHeight (copy), PaddingY (copy), ContentMaxWidth (copy)
 			return {
 				MinSize = Vector2.new(0, (math.max(0, MinHeight - PaddingY * 2))),
-				MaxSize = Vector2.new(ContentMaxWidth, 1e999)
+				MaxSize = Vector2.new(ContentMaxWidth, math.huge)
 			}
 		end, { MinHeight, PaddingY, ContentMaxWidth }),
 		LayoutOrder = Frame.LayoutOrder,

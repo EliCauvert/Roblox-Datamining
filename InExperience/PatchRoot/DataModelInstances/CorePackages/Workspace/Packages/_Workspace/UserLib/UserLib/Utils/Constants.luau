@@ -1,4 +1,7 @@
-﻿local ConstantsModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Module = {
 	RbxAvatarThumbnailTypesFromEnum = {
 		HeadShot = Enum.ThumbnailType.HeadShot.Name,
 		AvatarBust = Enum.ThumbnailType.AvatarBust.Name,
@@ -22,12 +25,12 @@
 		Look = "Look"
 	}
 }
-ConstantsModule.RbxAvatarThumbnailTypeFromEnumToRbxthumbType = {
-	[ConstantsModule.RbxAvatarThumbnailTypesFromEnum.HeadShot] = ConstantsModule.RbxthumbTypes.AvatarHeadShot,
-	[ConstantsModule.RbxAvatarThumbnailTypesFromEnum.AvatarBust] = ConstantsModule.RbxthumbTypes.AvatarBust,
-	[ConstantsModule.RbxAvatarThumbnailTypesFromEnum.AvatarThumbnail] = ConstantsModule.RbxthumbTypes.Avatar
+Module.RbxAvatarThumbnailTypeFromEnumToRbxthumbType = {
+	[Module.RbxAvatarThumbnailTypesFromEnum.HeadShot] = Module.RbxthumbTypes.AvatarHeadShot,
+	[Module.RbxAvatarThumbnailTypesFromEnum.AvatarBust] = Module.RbxthumbTypes.AvatarBust,
+	[Module.RbxAvatarThumbnailTypesFromEnum.AvatarThumbnail] = Module.RbxthumbTypes.Avatar
 }
-ConstantsModule.RbxThumbnailSizes = {
+Module.RbxThumbnailSizes = {
 	Size48x48 = "Size48x48",
 	Size60x60 = "Size60x60",
 	Size100x100 = "Size100x100",
@@ -35,13 +38,13 @@ ConstantsModule.RbxThumbnailSizes = {
 	Size352x352 = "Size352x352",
 	Size720x720 = "Size720x720"
 }
-ConstantsModule.RbxThumbnailSizeToNumberSize = {
-	[ConstantsModule.RbxThumbnailSizes.Size48x48] = 48,
-	[ConstantsModule.RbxThumbnailSizes.Size60x60] = 60,
-	[ConstantsModule.RbxThumbnailSizes.Size100x100] = 100,
-	[ConstantsModule.RbxThumbnailSizes.Size150x150] = 150,
-	[ConstantsModule.RbxThumbnailSizes.Size352x352] = 352,
-	[ConstantsModule.RbxThumbnailSizes.Size720x720] = 720
+Module.RbxThumbnailSizeToNumberSize = {
+	[Module.RbxThumbnailSizes.Size48x48] = 48,
+	[Module.RbxThumbnailSizes.Size60x60] = 60,
+	[Module.RbxThumbnailSizes.Size100x100] = 100,
+	[Module.RbxThumbnailSizes.Size150x150] = 150,
+	[Module.RbxThumbnailSizes.Size352x352] = 352,
+	[Module.RbxThumbnailSizes.Size720x720] = 720
 }
 
-return ConstantsModule
+return Module

@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
@@ -6,14 +9,14 @@ local FFlagMomentsCreationEntryOutcomeModule = require(Moments.Flags.FFlagMoment
 local FFlagMomentsCreationGalleryExitAnalytics = require(Parent.MomentsCommon).Flags.FFlagMomentsCreationGalleryExitAnalytics
 local FFlagMyStatsMediaSelector = SharedFlagsModule.FFlagMyStatsMediaSelector
 
-local function _(Sound: Sound): boolean
-	return Sound.CaptureType ~= Enum.CaptureType.Video or Sound.TimeLength == nil or Sound.TimeLength >= 1
+local function isCaptureEligible(Sound: Sound): boolean --[[ Line: 52 | Recovered 1 call inlined by the compiler ]]
+	return not (Sound.CaptureType == Enum.CaptureType.Video and Sound.TimeLength ~= nil and Sound.TimeLength < 1)
 end
 
 return function(p1, Callback, p2)
-	-- upvalues: SignalsModule (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), FFlagMyStatsMediaSelector (copy), FFlagMomentsCreationEntryOutcomeModule (copy)
-	local P1 = p1 or game:GetService("CaptureService")
-	local P2 = p2 or {}
+	-- upvalues: SignalsModule (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), FFlagMyStatsMediaSelector (copy), FFlagMomentsCreationEntryOutcomeModule (copy), isCaptureEligible (copy)
+	local p3 = p1 or game:GetService("CaptureService")
+	local p4 = p2 or {}
 	local Signal, Signal2 = SignalsModule.createSignal({})
 	local Signal1, Signal2_1 = SignalsModule.createSignal(false)
 	local Callback2 = nil
@@ -25,12 +28,12 @@ return function(p1, Callback, p2)
 	local Pages = nil
 	
 	local function appendCurrentPage()
-		-- upvalues: Signal (copy), Pages (ref), Signal2 (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (ref), Callback1 (ref), Signal2_1 (copy)
+		-- upvalues: Signal (copy), Pages (ref), Signal2 (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (ref), Callback1 (ref), Signal2_1 (copy), isCaptureEligible (upval)
 		local Copy = table.clone(Signal(false))
 		
-		for _, Sound in Pages:GetCurrentPage() do
-			if Sound.CaptureType ~= Enum.CaptureType.Video or Sound.TimeLength == nil or Sound.TimeLength >= 1 then
-				table.insert(Copy, Sound)
+		for _, Value in Pages:GetCurrentPage() do
+			if isCaptureEligible(Value) then
+				table.insert(Copy, Value)
 			end
 		end
 		Signal2(Copy)
@@ -41,13 +44,13 @@ return function(p1, Callback, p2)
 		Signal2_1(Pages.IsFinished == true)
 	end
 	
-	local function _()
-		-- upvalues: P1 (copy), FFlagMyStatsMediaSelector (upval), P2 (copy), Pages (ref), Signal2_1 (copy), Callback (copy), FFlagMomentsCreationEntryOutcomeModule (upval), appendCurrentPage (copy), Signal (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (ref)
+	local function fetchInitial()
+		-- upvalues: p3 (copy), FFlagMyStatsMediaSelector (upval), p4 (copy), Pages (ref), Signal2_1 (copy), Callback (copy), FFlagMomentsCreationEntryOutcomeModule (upval), appendCurrentPage (copy), Signal (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (ref)
 		task.spawn(function()
-			-- upvalues: P1 (upval), FFlagMyStatsMediaSelector (upval), P2 (upval), Pages (upval), Signal2_1 (upval), Callback (upval), FFlagMomentsCreationEntryOutcomeModule (upval), appendCurrentPage (upval), Signal (upval), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (upval)
+			-- upvalues: p3 (upval), FFlagMyStatsMediaSelector (upval), p4 (upval), Pages (upval), Signal2_1 (upval), Callback (upval), FFlagMomentsCreationEntryOutcomeModule (upval), appendCurrentPage (upval), Signal (upval), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (upval)
 			local Success, Result = pcall(function()
-				-- upvalues: P1 (upval), FFlagMyStatsMediaSelector (upval), P2 (upval), Pages (upval)
-				local CapturesFromGalleryAsync, CapturesFromGalleryAsync2 = P1:ReadCapturesFromGalleryAsync(if FFlagMyStatsMediaSelector then P2 else {}, true)
+				-- upvalues: p3 (upval), FFlagMyStatsMediaSelector (upval), p4 (upval), Pages (upval)
+				local CapturesFromGalleryAsync, CapturesFromGalleryAsync2 = p3:ReadCapturesFromGalleryAsync(if FFlagMyStatsMediaSelector then p4 else {}, true)
 				Pages = CapturesFromGalleryAsync2
 				
 				return CapturesFromGalleryAsync
@@ -59,7 +62,6 @@ return function(p1, Callback, p2)
 				if Callback ~= nil then
 					Callback(Signal(false), true, nil, if FFlagMomentsCreationGalleryExitAnalytics and Callback2 ~= nil then Callback2(false) else nil)
 				end
-				return
 			else
 				Pages = nil
 				Signal2_1(true)
@@ -81,20 +83,16 @@ return function(p1, Callback, p2)
 					Pages:AdvanceToNextPageAsync()
 				end) then
 					appendCurrentPage()
-					
-					return
 				end
 			end)
-			
-			return
 		end
 	end
 	
 	task.spawn(function()
-		-- upvalues: P1 (copy), FFlagMyStatsMediaSelector (upval), P2 (copy), Pages (ref), Signal2_1 (copy), Callback (copy), FFlagMomentsCreationEntryOutcomeModule (upval), appendCurrentPage (copy), Signal (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (ref)
+		-- upvalues: p3 (copy), FFlagMyStatsMediaSelector (upval), p4 (copy), Pages (ref), Signal2_1 (copy), Callback (copy), FFlagMomentsCreationEntryOutcomeModule (upval), appendCurrentPage (copy), Signal (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (ref)
 		local Success, Result = pcall(function()
-			-- upvalues: P1 (upval), FFlagMyStatsMediaSelector (upval), P2 (upval), Pages (upval)
-			local CapturesFromGalleryAsync, CapturesFromGalleryAsync2 = P1:ReadCapturesFromGalleryAsync(if FFlagMyStatsMediaSelector then P2 else {}, true)
+			-- upvalues: p3 (upval), FFlagMyStatsMediaSelector (upval), p4 (upval), Pages (upval)
+			local CapturesFromGalleryAsync, CapturesFromGalleryAsync2 = p3:ReadCapturesFromGalleryAsync(if FFlagMyStatsMediaSelector then p4 else {}, true)
 			Pages = CapturesFromGalleryAsync2
 			
 			return CapturesFromGalleryAsync
@@ -106,7 +104,6 @@ return function(p1, Callback, p2)
 			if Callback ~= nil then
 				Callback(Signal(false), true, nil, if FFlagMomentsCreationGalleryExitAnalytics and Callback2 ~= nil then Callback2(false) else nil)
 			end
-			return
 		else
 			Pages = nil
 			Signal2_1(true)

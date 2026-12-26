@@ -1,22 +1,25 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Parent = script.Parent
 local PeopleListStoreModule = require(Parent.PeopleListStore)
 local PeopleUtilityModule = require(Parent.PeopleUtility)
 local SettingsHubServiceModule = require(Parent.Integration.SettingsHubService)
 
-return ((function()
+local function createFocusNavigationService()
 	-- upvalues: SettingsHubServiceModule (copy), GuiService (copy), PeopleListStoreModule (copy), PeopleUtilityModule (copy)
-	local t = {}
+	local T = {}
 	local Keys = {}
-	local t1 = {}
-	local t2 = {}
-	local t3 = {}
+	local T1 = {}
+	local T2 = {}
+	local T3 = {}
 	local Connection = nil
 	local v1 = nil
 	local CanvasPosition = nil
 	local BlockingModalRestoreMode = false
 	
-	local function _()
+	local function restoreScrollPosition() --[[ Line: 68 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: CanvasPosition (ref), SettingsHubServiceModule (upval), BlockingModalRestoreMode (ref)
 		if CanvasPosition then
 			local HubRefResult = SettingsHubServiceModule.hubRef()
@@ -30,27 +33,27 @@ return ((function()
 	end
 	
 	local function getFirstPersonButton()
-		-- upvalues: t (copy), t1 (copy)
+		-- upvalues: T (copy), T1 (copy)
 		local v2 = nil
-		local v3 = 1e999
+		local Best = math.huge
 		
-		for i, value in pairs(t) do
+		for i, Value in pairs(T) do
 			if i ~= -1 then
-				local Entry = t1[i]
+				local Entry = T1[i]
 				
-				if Entry < v3 then
-					local v4 = nil
-					local LayoutOrder = 1e999
+				if Entry < Best then
+					local v3 = nil
+					local LayoutOrder = math.huge
 					
-					for _, Frame in pairs(value) do
+					for _, Frame in pairs(Value) do
 						if Frame.LayoutOrder and Frame.LayoutOrder < LayoutOrder then
 							LayoutOrder = Frame.LayoutOrder
-							v4 = Frame
+							v3 = Frame
 						end
 					end
-					if v4 then
-						v3 = Entry
-						v2 = v4
+					if v3 then
+						Best = Entry
+						v2 = v3
 					end
 				end
 			end
@@ -59,7 +62,7 @@ return ((function()
 	end
 	
 	local function handleSelectionChange()
-		-- upvalues: GuiService (upval), v1 (ref), Keys (copy), getFirstPersonButton (copy), BlockingModalRestoreMode (ref), CanvasPosition (ref), SettingsHubServiceModule (upval), t3 (copy), t2 (copy)
+		-- upvalues: GuiService (upval), v1 (ref), Keys (copy), getFirstPersonButton (copy), BlockingModalRestoreMode (ref), CanvasPosition (ref), SettingsHubServiceModule (upval), T3 (copy), T2 (copy), restoreScrollPosition (copy)
 		local SelectedCoreObject = GuiService.SelectedCoreObject
 		
 		if v1 and SelectedCoreObject then
@@ -82,12 +85,12 @@ return ((function()
 			
 			if Key then
 				if not BlockingModalRestoreMode or not CanvasPosition then
-					local Entry: () -> () = t3[Key]
+					local Entry: () -> () = T3[Key]
 					
 					if Entry then
 						Entry()
 					else
-						local Entry1 = t2[Key]
+						local Entry1 = T2[Key]
 						
 						if Entry1 then
 							local HubRefResult = SettingsHubServiceModule.hubRef()
@@ -101,15 +104,7 @@ return ((function()
 						end
 					end
 				else
-					if CanvasPosition then
-						local HubRefResult = SettingsHubServiceModule.hubRef()
-						
-						if HubRefResult and HubRefResult.PageView then
-							HubRefResult.PageView.CanvasPosition = CanvasPosition
-							CanvasPosition = nil
-							BlockingModalRestoreMode = false
-						end
-					end
+					restoreScrollPosition()
 					return
 				end
 			end
@@ -117,14 +112,14 @@ return ((function()
 		v1 = SelectedCoreObject
 	end
 	
-	local _ = function()
+	local function initializeSelectionListener() --[[ Line: 160 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Connection (ref), GuiService (upval), handleSelectionChange (copy)
 		if not Connection then
 			Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(handleSelectionChange)
 		end
 	end
 	
-	local _ = function()
+	local function disconnectSelectionListener()
 		-- upvalues: Connection (ref)
 		if Connection then
 			Connection:Disconnect()
@@ -132,7 +127,7 @@ return ((function()
 		end
 	end
 	
-	local _ = function()
+	local function getFocusedPersonInfo()
 		-- upvalues: GuiService (upval), Keys (copy)
 		local SelectedCoreObject = GuiService.SelectedCoreObject
 		
@@ -148,8 +143,8 @@ return ((function()
 	end
 	
 	local function findButtonForUser(UserId, p1)
-		-- upvalues: t (copy)
-		local Entry = t[UserId]
+		-- upvalues: T (copy)
+		local Entry = T[UserId]
 		
 		if not Entry then
 			return nil
@@ -169,12 +164,12 @@ return ((function()
 		return Frame
 	end
 	
-	local _ = function(p2, Entry)
-		-- upvalues: t1 (copy)
+	local function findNearestPerson(UserId, Entry) --[[ Line: 252 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: T1 (copy)
 		if #Entry == 0 then
 			return nil
 		else
-			local Entry1: number = t1[p2]
+			local Entry1: number = T1[UserId]
 			
 			return if Entry1 then if Entry[Entry1] then Entry[Entry1].UserId elseif Entry1 > 1 and Entry[Entry1 - 1] then Entry[Entry1 - 1].UserId else Entry[1].UserId else Entry[1].UserId
 		end
@@ -182,88 +177,85 @@ return ((function()
 	
 	return {
 		registerButtonRow = function(Key, List, p2)
-			-- upvalues: t (copy), t1 (copy), Keys (copy), Connection (ref), GuiService (upval), handleSelectionChange (copy)
-			if not t[Key] then
-				t[Key] = {}
+			-- upvalues: T (copy), T1 (copy), Keys (copy), Connection (ref), GuiService (upval), handleSelectionChange (copy), initializeSelectionListener (copy)
+			if not T[Key] then
+				T[Key] = {}
 			end
-			t1[Key] = p2
+			T1[Key] = p2
 			
-			for _, value in ipairs(List) do
-				t[Key][value.Name] = value
-				Keys[value] = Key
+			for _, Value in ipairs(List) do
+				T[Key][Value.Name] = Value
+				Keys[Value] = Key
 			end
-			if not Connection then
-				Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(handleSelectionChange)
-			end
+			initializeSelectionListener()
 		end,
 		unregisterButtonRow = function(Key)
-			-- upvalues: t (copy), Keys (copy), t1 (copy), t3 (copy), Connection (ref)
-			local Entry = t[Key]
+			-- upvalues: T (copy), Keys (copy), T1 (copy), T3 (copy), Connection (ref)
+			local Entry = T[Key]
 			
 			if Entry then
-				for _, value in pairs(Entry) do
-					Keys[value] = nil
+				for _, Value in pairs(Entry) do
+					Keys[Value] = nil
 				end
 			end
-			t[Key] = nil
-			t1[Key] = nil
-			t3[Key] = nil
+			T[Key] = nil
+			T1[Key] = nil
+			T3[Key] = nil
 			
-			if not next(t) and Connection then
+			if not next(T) and Connection then
 				Connection:Disconnect()
 				Connection = nil
 			end
 		end,
 		registerFrame = function(p3, Key)
-			-- upvalues: t2 (copy)
-			t2[Key] = p3
+			-- upvalues: T2 (copy)
+			T2[Key] = p3
 		end,
 		unregisterFrame = function(Key)
-			-- upvalues: t2 (copy)
-			t2[Key] = nil
+			-- upvalues: T2 (copy)
+			T2[Key] = nil
 		end,
 		registerScrollCallback = function(Key, p3)
-			-- upvalues: t3 (copy)
-			t3[Key] = p3
+			-- upvalues: T3 (copy)
+			T3[Key] = p3
 		end,
 		unregisterScrollCallback = function(Key)
-			-- upvalues: t3 (copy)
-			t3[Key] = nil
+			-- upvalues: T3 (copy)
+			T3[Key] = nil
 		end,
 		handlePersonRemoved = function(UserId)
-			-- upvalues: PeopleListStoreModule (upval), GuiService (upval), Keys (copy), t1 (copy), t (copy), findButtonForUser (copy)
+			-- upvalues: PeopleListStoreModule (upval), GuiService (upval), Keys (copy), T1 (copy), T (copy), findButtonForUser (copy), findNearestPerson (copy)
 			local PeopleResult = PeopleListStoreModule.people(false)
 			
 			for _, Player in ipairs(PeopleResult) do
 				if Player.UserId == UserId then return end
 			end
 			local SelectedCoreObject = GuiService.SelectedCoreObject
+			local Flag = false
 			local UserId1 = nil
-			local v5 = nil
-			repeat
-				if SelectedCoreObject then
-					local Key = Keys[SelectedCoreObject]
-					local Name = SelectedCoreObject.Name
-					
-					if Key and Name then
-						UserId1 = Key
-						v5 = Name
-						break
-					end
+			local v4 = nil
+			
+			if SelectedCoreObject then
+				local Key = Keys[SelectedCoreObject]
+				local Name = SelectedCoreObject.Name
+				
+				if Key and Name then
+					UserId1 = Key
+					v4 = Name
+				else
+					Flag = true
 				end
-				UserId1 = nil
-				v5 = nil
-			until true
-			if UserId1 ~= UserId or not v5 then return end
-			local UserId2 = nil
-			if #PeopleResult == 0 then
-				UserId2 = nil
 			else
-				local Entry: number = t1[UserId]
-				UserId2 = if Entry then if PeopleResult[Entry] then PeopleResult[Entry].UserId elseif Entry > 1 and PeopleResult[Entry - 1] then PeopleResult[Entry - 1].UserId else PeopleResult[1].UserId else PeopleResult[1].UserId
+				Flag = true
 			end
-			if UserId2 and t[UserId2] then
-				local ButtonForUser = findButtonForUser(UserId2, v5)
+			if Flag then
+				UserId1 = nil
+				v4 = nil
+			end
+			if UserId1 ~= UserId or not v4 then return end
+			local NearestPerson = findNearestPerson(UserId, PeopleResult)
+			if NearestPerson and T[NearestPerson] then
+				local ButtonForUser = findButtonForUser(NearestPerson, v4)
 				
 				if ButtonForUser then
 					task.defer(function()
@@ -275,9 +267,9 @@ return ((function()
 				end
 			end
 			local ButtonForUser1 = nil
-			for i, _ in pairs(t) do
+			for i, _ in pairs(T) do
 				if i ~= UserId then
-					ButtonForUser1 = findButtonForUser(i, v5)
+					ButtonForUser1 = findButtonForUser(i, v4)
 					
 					if ButtonForUser1 then
 						task.defer(function()
@@ -292,9 +284,12 @@ return ((function()
 		hasSelectablePlatformButton = function(p3)
 			-- upvalues: PeopleListStoreModule (upval), PeopleUtilityModule (upval)
 			if p3 then
-				local Text: string = PeopleListStoreModule.getPlatformName(p3)(false)
+				local PlatformName = PeopleListStoreModule.getPlatformName(p3)
+				local PlatformProfileId = PeopleListStoreModule.getPlatformProfileId(p3)
+				local Text: string = PlatformName(false)
+				local PlatformProfileIdResult = PlatformProfileId(false)
 				local IsLengthAbove: boolean = type(Text) == "string" and string.len(Text) > 0
-				local CanShowPlatformProfile = PeopleUtilityModule.canShowPlatformProfile(PeopleListStoreModule.getPlatformProfileId(p3)(false) or "")
+				local CanShowPlatformProfile = PeopleUtilityModule.canShowPlatformProfile(PlatformProfileIdResult or "")
 				
 				return IsLengthAbove and CanShowPlatformProfile
 			else
@@ -315,4 +310,6 @@ return ((function()
 		end,
 		getFirstPersonButton = getFirstPersonButton
 	}
-end)())
+end
+
+return (createFocusNavigationService())

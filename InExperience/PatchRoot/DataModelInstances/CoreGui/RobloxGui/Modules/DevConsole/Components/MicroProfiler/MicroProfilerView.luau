@@ -1,4 +1,7 @@
-﻿local ImmutableModule = require(script.Parent.Parent.Parent.Immutable)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local ImmutableModule = require(script.Parent.Parent.Parent.Immutable)
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local LocalActionsViewModule = require(script.Parent.LocalActionsView)
 local RecentlyCapturedDumpsViewModule = require(script.Parent.RecentlyCapturedDumpsView)

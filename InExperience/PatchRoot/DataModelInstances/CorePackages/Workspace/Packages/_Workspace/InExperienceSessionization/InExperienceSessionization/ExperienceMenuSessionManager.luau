@@ -1,134 +1,137 @@
-﻿local SessionTypeModule = require(script.Parent.SessionType)
-local ExperienceMenuSessionManager = {}
-ExperienceMenuSessionManager.__index = ExperienceMenuSessionManager
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
 
-function ExperienceMenuSessionManager.new(_sessionService)
-	-- upvalues: ExperienceMenuSessionManager (copy)
-	local self = setmetatable({}, ExperienceMenuSessionManager)
+local SessionTypeModule = require(script.Parent.SessionType)
+local Module = {}
+Module.__index = Module
+
+function Module.new(_sessionService)
+	-- upvalues: Module (copy)
+	local Meta = setmetatable({}, Module)
 	
 	if _sessionService then
-		self._sessionService = _sessionService
+		Meta._sessionService = _sessionService
 	else
-		self._sessionService = game:GetService("SessionService")
+		Meta._sessionService = game:GetService("SessionService")
 	end
-	self._currentMenuTab = nil
+	Meta._currentMenuTab = nil
 	
-	return self
+	return Meta
 end
 
-function ExperienceMenuSessionManager:_setMetadata(p1, p2, p3)
+function Module:_setMetadata(p1, p2, p3)
 	self._sessionService:SetMetadata(p1, p2, p3)
 end
 
-function ExperienceMenuSessionManager:OpenExperienceMenu(List)
+function Module:OpenExperienceMenu(List)
 	-- upvalues: SessionTypeModule (copy)
 	self._sessionService:SetSession(SessionTypeModule.StructuralIdentifier.Level2a, SessionTypeModule.StructuralIdentifier.ExperienceMenu, SessionTypeModule.Tag.level3.ExperienceMenu)
 	
 	if List then
-		for i, value in pairs(List) do
-			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.ExperienceMenu, i, value)
+		for i, Value in pairs(List) do
+			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.ExperienceMenu, i, Value)
 		end
 	end
 end
 
-function ExperienceMenuSessionManager:CloseExperienceMenu()
+function Module:CloseExperienceMenu()
 	-- upvalues: SessionTypeModule (copy)
 	self:CloseOpenedMenuTab()
 	self._sessionService:RemoveSession(SessionTypeModule.StructuralIdentifier.ExperienceMenu)
 end
 
-function ExperienceMenuSessionManager:CloseOpenedMenuTab()
+function Module:CloseOpenedMenuTab()
 	if self._currentMenuTab then
 		self._sessionService:RemoveSession(self._currentMenuTab)
 		self._currentMenuTab = nil
 	end
 end
 
-function ExperienceMenuSessionManager:OpenPeopleTab(p1, List)
+function Module:OpenPeopleTab(p1, List)
 	-- upvalues: SessionTypeModule (copy)
 	self._sessionService:SetSession(if p1 then p1 else SessionTypeModule.StructuralIdentifier.ExperienceMenu, SessionTypeModule.StructuralIdentifier.PeopleTab, SessionTypeModule.Tag.level3.PeopleTab)
 	
 	if List then
-		for i, value in pairs(List) do
-			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.PeopleTab, i, value)
+		for i, Value in pairs(List) do
+			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.PeopleTab, i, Value)
 		end
 	end
 	self._currentMenuTab = SessionTypeModule.StructuralIdentifier.PeopleTab
 end
 
-function ExperienceMenuSessionManager:OpenSettingsTab(p2, List)
+function Module:OpenSettingsTab(p2, List)
 	-- upvalues: SessionTypeModule (copy)
 	self._sessionService:SetSession(if p2 then p2 else SessionTypeModule.StructuralIdentifier.ExperienceMenu, SessionTypeModule.StructuralIdentifier.SettingsTab, SessionTypeModule.Tag.level3.SettingsTab)
 	
 	if List then
-		for i, value in pairs(List) do
-			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.SettingsTab, i, value)
+		for i, Value in pairs(List) do
+			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.SettingsTab, i, Value)
 		end
 	end
 	self._currentMenuTab = SessionTypeModule.StructuralIdentifier.SettingsTab
 end
 
-function ExperienceMenuSessionManager:OpenCapturesTab(p3, List)
+function Module:OpenCapturesTab(p3, List)
 	-- upvalues: SessionTypeModule (copy)
 	self._sessionService:SetSession(if p3 then p3 else SessionTypeModule.StructuralIdentifier.ExperienceMenu, SessionTypeModule.StructuralIdentifier.CapturesTab, SessionTypeModule.Tag.level3.CapturesTab)
 	
 	if List then
-		for i, value in pairs(List) do
-			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.CapturesTab, i, value)
+		for i, Value in pairs(List) do
+			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.CapturesTab, i, Value)
 		end
 	end
 	self._currentMenuTab = SessionTypeModule.StructuralIdentifier.CapturesTab
 end
 
-function ExperienceMenuSessionManager:OpenReportTab(p4, List)
+function Module:OpenReportTab(p4, List)
 	-- upvalues: SessionTypeModule (copy)
 	self._sessionService:SetSession(if p4 then p4 else SessionTypeModule.StructuralIdentifier.ExperienceMenu, SessionTypeModule.StructuralIdentifier.ReportTab, SessionTypeModule.Tag.level3.ReportTab)
 	
 	if List then
-		for i, value in pairs(List) do
-			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.ReportTab, i, value)
+		for i, Value in pairs(List) do
+			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.ReportTab, i, Value)
 		end
 	end
 	self._currentMenuTab = SessionTypeModule.StructuralIdentifier.ReportTab
 end
 
-function ExperienceMenuSessionManager:OpenHelpTab(p5, List)
+function Module:OpenHelpTab(p5, List)
 	-- upvalues: SessionTypeModule (copy)
 	self._sessionService:SetSession(if p5 then p5 else SessionTypeModule.StructuralIdentifier.ExperienceMenu, SessionTypeModule.StructuralIdentifier.HelpTab, SessionTypeModule.Tag.level3.HelpTab)
 	
 	if List then
-		for i, value in pairs(List) do
-			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.HelpTab, i, value)
+		for i, Value in pairs(List) do
+			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.HelpTab, i, Value)
 		end
 	end
 	self._currentMenuTab = SessionTypeModule.StructuralIdentifier.HelpTab
 end
 
-function ExperienceMenuSessionManager:OpenLeaveExperience(p6, List)
+function Module:OpenLeaveExperience(p6, List)
 	-- upvalues: SessionTypeModule (copy)
 	self._sessionService:SetSession(if p6 then p6 else SessionTypeModule.StructuralIdentifier.ExperienceMenu, SessionTypeModule.StructuralIdentifier.LeaveExperience, SessionTypeModule.Tag.level3.LeaveExperience)
 	
 	if List then
-		for i, value in pairs(List) do
-			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.LeaveExperience, i, value)
+		for i, Value in pairs(List) do
+			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.LeaveExperience, i, Value)
 		end
 	end
 	self._currentMenuTab = SessionTypeModule.StructuralIdentifier.LeaveExperience
 end
 
-function ExperienceMenuSessionManager:OpenResetCharacter(p7, List)
+function Module:OpenResetCharacter(p7, List)
 	-- upvalues: SessionTypeModule (copy)
 	self._sessionService:SetSession(if p7 then p7 else SessionTypeModule.StructuralIdentifier.ExperienceMenu, SessionTypeModule.StructuralIdentifier.ResetCharacter, SessionTypeModule.Tag.level3.ResetCharacter)
 	
 	if List then
-		for i, value in pairs(List) do
-			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.ResetCharacter, i, value)
+		for i, Value in pairs(List) do
+			self._sessionService:SetMetadata(SessionTypeModule.StructuralIdentifier.ResetCharacter, i, Value)
 		end
 	end
 	self._currentMenuTab = SessionTypeModule.StructuralIdentifier.ResetCharacter
 end
 
-function ExperienceMenuSessionManager:MenuSwitchToPage(p8)
+function Module:MenuSwitchToPage(p8)
 	if p8 == nil then return end
 	self:CloseOpenedMenuTab()
 	local Name = p8.Name
@@ -168,4 +171,4 @@ function ExperienceMenuSessionManager:MenuSwitchToPage(p8)
 	end
 end
 
-return ExperienceMenuSessionManager
+return Module

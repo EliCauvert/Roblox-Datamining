@@ -1,14 +1,17 @@
-﻿local ReactGlobalsModule = require(script.Parent.Parent.ReactGlobals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local ReactGlobalsModule = require(script.Parent.Parent.ReactGlobals)
 local DescribeError = require(script.Parent["ErrorHandling.roblox"]).describeError
 local _ = ReactGlobalsModule.__DEV__
 
 return function(p1, _, Callback: (any, any) -> (), p2, ...)
 	-- upvalues: ReactGlobalsModule (copy), DescribeError (copy)
 	local v1 = nil
-	local v2 = nil
+	local Enabled = nil
 	
 	if ReactGlobalsModule.__YOLO__ then
-		v2 = true
+		Enabled = true
 		
 		if p2 == nil then
 			Callback(...)
@@ -16,11 +19,11 @@ return function(p1, _, Callback: (any, any) -> (), p2, ...)
 			Callback(p2, ...)
 		end
 	elseif p2 == nil then
-		v2, v3 = xpcall(Callback, DescribeError, ...)
+		Enabled, v3 = xpcall(Callback, DescribeError, ...)
 	else
-		v2, v3 = xpcall(Callback, DescribeError, p2, ...)
+		Enabled, v3 = xpcall(Callback, DescribeError, p2, ...)
 	end
-	if not v2 then
+	if not Enabled then
 		p1.onError(v1)
 	end
 end

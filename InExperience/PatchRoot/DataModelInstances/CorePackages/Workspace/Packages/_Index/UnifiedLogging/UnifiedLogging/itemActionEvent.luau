@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local HttpService = game:GetService("HttpService")
 local TelemetryService = game:GetService("TelemetryService")
 local UnifiedLogging = script:FindFirstAncestor("UnifiedLogging")
 local Parent = UnifiedLogging.Parent
@@ -13,14 +16,14 @@ local FFlagLuaAppMigrateItemEventsTelemetryService = require(Parent.SharedFlags)
 local FFlagLuaAppItemEventsTelemetryServiceShadowTraffic = require(Parent.SharedFlags).FFlagLuaAppItemEventsTelemetryServiceShadowTraffic
 local LuaAppItemActionEventThrottlingHundredthsPercent = game:DefineFastInt("LuaAppItemActionEventThrottlingHundredthsPercent", 10000)
 local LuaAppItemActionShadowThrottlingHundredthsPercent = game:DefineFastInt("LuaAppItemActionShadowThrottlingHundredthsPercent", 10000)
-local Config = if FFlagLuaAppMigrateItemEventsTelemetryService then {
+local Data = if FFlagLuaAppMigrateItemEventsTelemetryService then {
 	eventName = "itemAction",
 	description = "Fires for default user actions, primarily through SDUI",
 	backends = { "EventIngest" },
 	throttlingPercentage = LuaAppItemActionEventThrottlingHundredthsPercent,
 	lastUpdated = { 26, 2, 4 }
 } else nil
-local Config1 = if FFlagLuaAppItemEventsTelemetryServiceShadowTraffic then {
+local Data1 = if FFlagLuaAppItemEventsTelemetryServiceShadowTraffic then {
 	eventName = "itemActionShadow",
 	description = "Shadow traffic for itemAction event recovery percentage",
 	backends = { "EventIngest" },
@@ -35,7 +38,7 @@ local UnionResult = TModule.union(TModule.interface({
 	collectionId = TModule.optional(if FFlagLuaAppLoosenCollectionIdTypeInterface then TModule.union(TModule.string, TModule.number) else TModule.number),
 	collectionIdStr = TModule.string
 }))
-local config = {
+local Data2 = {
 	collectionPosition = TModule.number,
 	totalNumberOfItems = TModule.number,
 	contentType = TModule.string,
@@ -48,8 +51,8 @@ local config = {
 	actionType = TModule.string,
 	interactionUuid = TModule.optional(TModule.string)
 }
-IntersectionResult = TModule.intersection(UnionResult, TModule.interface(config))
-local IntersectionResult1 = TModule.intersection(UnionResult, TModule.interface(CryoModule.Dictionary.join(config, {
+IntersectionResult = TModule.intersection(UnionResult, TModule.interface(Data2))
+local IntersectionResult1 = TModule.intersection(UnionResult, TModule.interface(CryoModule.Dictionary.join(Data2, {
 	itemId = TModule.string,
 	itemPosition = TModule.number,
 	sourceCarousel = TModule.string,
@@ -62,14 +65,14 @@ local InterfaceResult = if FFlagLuaAppUnifiedLoggingDialogContentTypeModule then
 	actionType = TModule.string,
 	interactionUuid = TModule.optional(TModule.string)
 }) else nil
-local config1 = { [ContentTypeModule.User] = IntersectionResult1 }
+local Map = { [ContentTypeModule.User] = IntersectionResult1 }
 
 if FFlagLuaAppUnifiedLoggingDialogContentTypeModule then
-	config1[ContentTypeModule.Dialog] = InterfaceResult
+	Map[ContentTypeModule.Dialog] = InterfaceResult
 end
 return function(p1, EventContext, p2, Tbl)
-	-- upvalues: config1 (copy), IntersectionResult (ref), DiscoveryEventErrorLogger (copy), HttpService (copy), FFlagLuaAppMigrateItemEventsTelemetryService (copy), TelemetryService (copy), Config (ref), GetPlatformTargetFunction (copy), FFlagLuaAppItemEventsTelemetryServiceShadowTraffic (copy), Config1 (ref)
-	local Entry = config1[p2] or IntersectionResult
+	-- upvalues: Map (copy), IntersectionResult (ref), DiscoveryEventErrorLogger (copy), HttpService (copy), FFlagLuaAppMigrateItemEventsTelemetryService (copy), TelemetryService (copy), Data (ref), GetPlatformTargetFunction (copy), FFlagLuaAppItemEventsTelemetryServiceShadowTraffic (copy), Data1 (ref)
+	local Entry = Map[p2] or IntersectionResult
 	
 	if Entry then
 		local EntryResult, EntryResult2 = Entry(Tbl)
@@ -82,12 +85,12 @@ return function(p1, EventContext, p2, Tbl)
 		Tbl.interactionUuid = HttpService:GenerateGUID(false)
 	end
 	if FFlagLuaAppMigrateItemEventsTelemetryService then
-		for i, value in Tbl do
-			if type(value) == "boolean" then
-				Tbl[i] = if value == true then "true" elseif value == false then "false" else nil
+		for i, Value in Tbl do
+			if type(Value) == "boolean" then
+				Tbl[i] = if Value == true then "true" elseif Value == false then "false" else nil
 			end
 		end
-		TelemetryService:LogEvent(Config, {
+		TelemetryService:LogEvent(Data, {
 			eventContext = EventContext,
 			standardizedFields = {
 				Enum.TelemetryStandardizedField.AddSessionInfo,
@@ -102,12 +105,12 @@ return function(p1, EventContext, p2, Tbl)
 	if FFlagLuaAppItemEventsTelemetryServiceShadowTraffic then
 		local Copy = table.clone(Tbl)
 		
-		for i1, value1 in Copy do
-			if type(value1) == "boolean" then
-				Copy[i1] = if value1 == true then "true" elseif value1 == false then "false" else nil
+		for i, Value in Copy do
+			if type(Value) == "boolean" then
+				Copy[i] = if Value == true then "true" elseif Value == false then "false" else nil
 			end
 		end
-		TelemetryService:LogEvent(Config1, {
+		TelemetryService:LogEvent(Data1, {
 			eventContext = EventContext,
 			standardizedFields = {
 				Enum.TelemetryStandardizedField.AddSessionInfo,

@@ -1,36 +1,40 @@
-﻿local CrossExperience = script:FindFirstAncestor("CrossExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local CrossExperience = script:FindFirstAncestor("CrossExperience")
+local ConstantsModule = require(CrossExperience.Constants)
 local _ = require(CrossExperience.Types)
-local VOICESTATUS = require(CrossExperience.Constants).VOICE_STATUS
-local config = {
-	[VOICESTATUS.ERROR_START_BACKGROUND_DM] = true,
-	[VOICESTATUS.ERROR_RCC_CONNECTING] = true,
-	[VOICESTATUS.ERROR_VOICE_DISCONNECTED] = true,
-	[VOICESTATUS.ERROR_RCC_TIMEOUT] = true,
-	[VOICESTATUS.ERROR_BACKGROUND_DM_LOAD_LOCALPLAYER_TIMEOUT] = true
+local VoiceStatus = ConstantsModule.VOICE_STATUS
+local Set = {
+	[VoiceStatus.ERROR_START_BACKGROUND_DM] = true,
+	[VoiceStatus.ERROR_RCC_CONNECTING] = true,
+	[VoiceStatus.ERROR_VOICE_DISCONNECTED] = true,
+	[VoiceStatus.ERROR_RCC_TIMEOUT] = true,
+	[VoiceStatus.ERROR_BACKGROUND_DM_LOAD_LOCALPLAYER_TIMEOUT] = true
 }
-local config1 = {
-	[VOICESTATUS.ERROR_VOICE_INIT] = true,
-	[VOICESTATUS.ERROR_VOICE_SETUP] = true,
-	[VOICESTATUS.ERROR_VOICE_JOIN] = true,
-	[VOICESTATUS.ERROR_VOICE_MIC_REJECTED] = true,
-	[VOICESTATUS.ERROR_VOICE_MODERATED] = true,
-	[VOICESTATUS.ERROR_VOICE_FAILED] = true,
-	[VOICESTATUS.ERROR_VOICE_MIC_REJECTED] = nil
+local Map = {
+	[VoiceStatus.ERROR_VOICE_INIT] = true,
+	[VoiceStatus.ERROR_VOICE_SETUP] = true,
+	[VoiceStatus.ERROR_VOICE_JOIN] = true,
+	[VoiceStatus.ERROR_VOICE_MIC_REJECTED] = true,
+	[VoiceStatus.ERROR_VOICE_MODERATED] = true,
+	[VoiceStatus.ERROR_VOICE_FAILED] = true,
+	[VoiceStatus.ERROR_VOICE_MIC_REJECTED] = nil
 }
 
 function isVoiceRetriableErrorByGameJoin(p1): boolean
-	-- upvalues: config (copy)
-	return p1 ~= nil and config[p1] == true
+	-- upvalues: Set (copy)
+	return p1 ~= nil and Set[p1] == true
 end
 
-function isMicPermissionsError(ERRORVOICEMICREJECTED): boolean
-	-- upvalues: VOICESTATUS (copy)
-	return ERRORVOICEMICREJECTED ~= nil and ERRORVOICEMICREJECTED == VOICESTATUS.ERROR_VOICE_MIC_REJECTED
+function isMicPermissionsError(ErrorVoiceMicRejected): boolean
+	-- upvalues: VoiceStatus (copy)
+	return ErrorVoiceMicRejected ~= nil and ErrorVoiceMicRejected == VoiceStatus.ERROR_VOICE_MIC_REJECTED
 end
 
 function isVoiceRetriableErrorByVoiceJoin(p1): boolean
-	-- upvalues: config1 (copy)
-	return p1 ~= nil and config1[p1] == true
+	-- upvalues: Map (copy)
+	return p1 ~= nil and Map[p1] == true
 end
 
 function isVoiceRetriableError(p1)

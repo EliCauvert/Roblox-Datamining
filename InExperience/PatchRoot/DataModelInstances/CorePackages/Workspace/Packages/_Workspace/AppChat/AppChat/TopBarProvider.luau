@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -16,7 +19,11 @@ return function(p1)
 		return {
 			getScreenTopBar = function(ScreenName1)
 				-- upvalues: ScreenName (upval), UseSignalStateResult (upval), TopBarStoreModule (upval)
-				return if ScreenName1 == ScreenName then UseSignalStateResult else TopBarStoreModule.getScreenTopBar(ScreenName1)(false)
+				if ScreenName1 == ScreenName then
+					return UseSignalStateResult
+				else
+					return TopBarStoreModule.getScreenTopBar(ScreenName1)(false)
+				end
 			end,
 			setScreenTopBar = TopBarStoreModule.setScreenTopBar
 		}

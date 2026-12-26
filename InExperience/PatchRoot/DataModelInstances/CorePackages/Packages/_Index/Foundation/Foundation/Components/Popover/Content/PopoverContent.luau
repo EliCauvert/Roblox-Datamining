@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ConstantsModule = require(Foundation.Constants)
 local DashModule = require(Parent.Dash)
@@ -11,6 +14,8 @@ local UseOverlayModule = require(Foundation.Providers.Overlay.useOverlay)
 local UsePointerPositionModule = require(Foundation.Utility.usePointerPosition)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
+local PopoverAlignModule = require(Foundation.Enums.PopoverAlign)
+local PopoverSideModule = require(Foundation.Enums.PopoverSide)
 local RadiusModule = require(Foundation.Enums.Radius)
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -19,23 +24,23 @@ local ElevationLayerModule = require(Foundation.Enums.ElevationLayer)
 local _ = require(Foundation.Components.Types)
 local UseElevationModule = require(Foundation.Providers.Elevation.useElevation)
 local ElevationOwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
-local config = {
+local Data = {
 	hasArrow = true,
-	side = require(Foundation.Enums.PopoverSide).Bottom,
-	align = require(Foundation.Enums.PopoverAlign).Center,
+	side = PopoverSideModule.Bottom,
+	align = PopoverAlignModule.Center,
 	selection = ConstantsModule.MODAL.DISABLE_SELECTION,
 	selectionGroup = ConstantsModule.MODAL.TRAP_FOCUS,
 	radius = RadiusModule.Medium
 }
-local config1 = {
+local Map = {
 	[RadiusModule.Small] = "radius-small",
 	[RadiusModule.Medium] = "radius-medium",
 	[RadiusModule.Circle] = "radius-circle"
 }
 
 return ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), PopoverContextModule (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePointerPositionModule (copy), UseFloatingModule (copy), IsPointInGuiObjectBoundsModule (copy), FlagsModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), config1 (copy), DashModule (copy), ElevationOwnerScope (copy), ReactRobloxModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), ReactModule (copy), PopoverContextModule (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePointerPositionModule (copy), UseFloatingModule (copy), IsPointInGuiObjectBoundsModule (copy), FlagsModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), Map (copy), DashModule (copy), ElevationOwnerScope (copy), ReactRobloxModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseContextResult = ReactModule.useContext(PopoverContextModule)
 	local IsInstance = typeof(UseContextResult.anchor) == "Instance"
 	local HasArrow = if IsInstance then WithDefaultsModuleResult.hasArrow else false
@@ -43,7 +48,7 @@ return ReactModule.forwardRef(function(p1, p2)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseElevationModuleResult = UseElevationModule(ElevationLayerModule.Popover, { stackAboveOwner = true })
 	local Size200: number = UseTokensModuleResult.Size.Size_200
-	local SizeRatio = Size200 * 1.4142135623730951 / 2
+	local SizeRatio = Size200 * math.sqrt2 / 2
 	local BackgroundStyle = WithDefaultsModuleResult.backgroundStyle or UseTokensModuleResult.Color.Surface.Surface_100
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
@@ -120,7 +125,7 @@ return ReactModule.forwardRef(function(p1, p2)
 			Position = UseFloatingModuleResult:map(function(Vector): UDim2
 				return UDim2.fromOffset(Vector.X, Vector.Y)
 			end),
-			tag = `shadow-overlay-300 {config1[WithDefaultsModuleResult.radius]}`,
+			tag = `shadow-overlay-300 {Map[WithDefaultsModuleResult.radius]}`,
 			testId = `{UseContextResult.testId}--shadow`
 		}),
 		Arrow = if HasArrow then ReactModule.createElement(ViewModule, {
@@ -146,11 +151,15 @@ return ReactModule.forwardRef(function(p1, p2)
 			stateLayer = { affordance = StateLayerAffordanceModule.None },
 			onActivated = if WithDefaultsModuleResult.onPressedOutside or WithDefaultsModuleResult.DO_NOT_USE_hasContentInputSink then DashModule.noop else nil,
 			backgroundStyle = BackgroundStyle,
-			tag = `auto-xy {config1[WithDefaultsModuleResult.radius]}`,
+			tag = `auto-xy {Map[WithDefaultsModuleResult.radius]}`,
 			ref = UseStateResult2,
 			testId = `{UseContextResult.testId}--content`
 		}, ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children))
 	}) else nil
 	
-	return if UseOverlayModuleResult == nil then Element else ReactRobloxModule.createPortal(Element, UseOverlayModuleResult)
+	if UseOverlayModuleResult == nil then
+		return Element
+	else
+		return ReactRobloxModule.createPortal(Element, UseOverlayModuleResult)
+	end
 end)

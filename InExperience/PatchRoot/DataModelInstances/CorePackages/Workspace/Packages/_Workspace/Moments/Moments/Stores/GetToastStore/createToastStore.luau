@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local SignalsModule = require(Parent.Signals)
 local FFlagMomentsLinkCopiedOnceModule = require(Moments.Flags.FFlagMomentsLinkCopiedOnce)
@@ -52,9 +55,9 @@ return function()
 		local SignalResult = Signal(false)
 		local List = {}
 		
-		for _, value in SignalResult do
-			if value.data.replaceKey ~= ReplaceKey then
-				table.insert(List, value)
+		for _, Value in SignalResult do
+			if Value.data.replaceKey ~= ReplaceKey then
+				table.insert(List, Value)
 			end
 		end
 		if #List == #SignalResult then
@@ -62,14 +65,14 @@ return function()
 			
 			return Entry.id
 		else
-			local config = { thread = nil, entry = Entry }
-			config.thread = task.delay(math.max(0, require(Parent.SharedFlags).FIntMomentsLinkCopiedReplaceGapMs) / 1000, function()
-				-- upvalues: p2 (copy), ReplaceKey (copy), addEntry (upval), config (copy)
+			local Data = { thread = nil, entry = Entry }
+			Data.thread = task.delay(math.max(0, require(Parent.SharedFlags).FIntMomentsLinkCopiedReplaceGapMs) / 1000, function()
+				-- upvalues: p2 (copy), ReplaceKey (copy), addEntry (upval), Data (copy)
 				p2.pending[ReplaceKey] = nil
-				addEntry(config.entry)
+				addEntry(Data.entry)
 				p2.setHasPending(next(p2.pending) ~= nil)
 			end)
-			p2.pending[ReplaceKey] = config
+			p2.pending[ReplaceKey] = Data
 			p2.setHasPending(true)
 			Signal2(List)
 			
@@ -78,10 +81,10 @@ return function()
 	end
 	
 	local function cancelPendingReplacement(p3, Id)
-		for i, value in p3.pending do
-			if value.entry.id == Id then
-				if value.thread ~= nil then
-					task.cancel(value.thread)
+		for i, Value in p3.pending do
+			if Value.entry.id == Id then
+				if Value.thread ~= nil then
+					task.cancel(Value.thread)
 				end
 				p3.pending[i] = nil
 				p3.setHasPending(next(p3.pending) ~= nil)
@@ -101,10 +104,10 @@ return function()
 		triggerToast = function(Data)
 			-- upvalues: Id (ref), FFlagMomentsLinkCopiedOnceModule (upval), v1 (ref), triggerReplacingToast (copy), Signal (copy), Signal2 (copy)
 			Id += 1
-			local config = { id = Id, data = Data }
+			local Data1 = { id = Id, data = Data }
 			
 			if FFlagMomentsLinkCopiedOnceModule and v1 ~= nil and Data.replaceKey ~= nil then
-				return (triggerReplacingToast(v1, config, Data.replaceKey))
+				return (triggerReplacingToast(v1, Data1, Data.replaceKey))
 			end
 			local SignalResult = Signal(false)
 			
@@ -114,14 +117,14 @@ return function()
 				for i = #SignalResult - 4 + 2, #SignalResult do
 					table.insert(List, SignalResult[i])
 				end
-				table.insert(List, config)
+				table.insert(List, Data1)
 				Signal2(List)
 			else
 				local Copy = table.clone(SignalResult)
-				table.insert(Copy, config)
+				table.insert(Copy, Data1)
 				Signal2(Copy)
 			end
-			return config.id
+			return Data1.id
 		end,
 		dismissToast = function(Id)
 			-- upvalues: FFlagMomentsLinkCopiedOnceModule (upval), v1 (ref), cancelPendingReplacement (copy), Signal (copy), Signal2 (copy)
@@ -130,9 +133,9 @@ return function()
 			end
 			local List = {}
 			
-			for _, value in Signal(false) do
-				if value.id ~= Id then
-					table.insert(List, value)
+			for _, Value in Signal(false) do
+				if Value.id ~= Id then
+					table.insert(List, Value)
 				end
 			end
 			Signal2(List)

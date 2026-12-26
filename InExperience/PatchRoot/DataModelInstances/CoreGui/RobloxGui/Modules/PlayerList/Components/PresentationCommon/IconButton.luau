@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
@@ -45,13 +48,13 @@ function IconButton.render(p1)
 			}
 		end, function(p3)
 			-- upvalues: p1 (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), RoactModule (upval), p2 (copy), FoundationModule (upval), IconSize (upval), ImageSetLabel (upval)
-			local BackgroundOnHover = { Transparency = 1, Color = Color3.new(1, 1, 1) }
+			local Properties = { Transparency = 1, Color = Color3.new(1, 1, 1) }
 			
 			if p1.props.onActivated then
 				if p1.state.isPressed then
-					BackgroundOnHover = p3.Theme.BackgroundOnPress
+					Properties = p3.Theme.BackgroundOnPress
 				elseif p1.state.isHovered then
-					BackgroundOnHover = p3.Theme.BackgroundOnHover
+					Properties = p3.Theme.BackgroundOnHover
 				end
 			end
 			local Frame = nil
@@ -126,8 +129,8 @@ function IconButton.render(p1)
 					ZIndex = 1,
 					BorderSizePixel = 0,
 					Size = UDim2.new(1, 0, 1, 0),
-					BackgroundTransparency = BackgroundOnHover.Transparency,
-					BackgroundColor3 = BackgroundOnHover.Color
+					BackgroundTransparency = Properties.Transparency,
+					BackgroundColor3 = Properties.Color
 				}),
 				ImageButton = Frame
 			})

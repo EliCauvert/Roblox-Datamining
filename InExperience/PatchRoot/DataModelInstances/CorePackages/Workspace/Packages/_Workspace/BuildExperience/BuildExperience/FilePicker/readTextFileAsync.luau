@@ -1,9 +1,12 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local FIntBuildChatTextAttachmentMaxUtf16CodeUnitsModule = require(BuildExperience.Flags.FIntBuildChatTextAttachmentMaxUtf16CodeUnits)
 local FIntBuildChatTextFileLoadMaxBytesModule = require(BuildExperience.Flags.FIntBuildChatTextFileLoadMaxBytes)
 local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local GetUtf16LengthModule = require(BuildExperience.utils.getUtf16Length)
-local config = {
+local Config = {
 	TooLarge = "TooLarge",
 	Unavailable = "Unavailable",
 	InsufficientStorage = "InsufficientStorage",
@@ -11,64 +14,64 @@ local config = {
 	Cancelled = "Cancelled"
 }
 
-local function _(): number
+local function getMaxTextSizeBytes(): number --[[ Line: 40 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: FIntBuildChatTextAttachmentMaxUtf16CodeUnitsModule (copy)
 	return 3 * FIntBuildChatTextAttachmentMaxUtf16CodeUnitsModule + 3
 end
 
 local function readLoadedTextFileAsync(Object)
-	-- upvalues: FIntBuildChatTextAttachmentMaxUtf16CodeUnitsModule (copy), GetUtf16LengthModule (copy)
-	local config = { sizeBytes = Object:GetSizeBytes() }
+	-- upvalues: FIntBuildChatTextAttachmentMaxUtf16CodeUnitsModule (copy), GetUtf16LengthModule (copy), getMaxTextSizeBytes (copy)
+	local Data = { sizeBytes = Object:GetSizeBytes() }
 	
-	if config.sizeBytes == 0 then
+	if Data.sizeBytes == 0 then
 		Object:Destroy()
 		
-		return { status = "Empty" }, config
+		return { status = "Empty" }, Data
 	end
-	if 3 * FIntBuildChatTextAttachmentMaxUtf16CodeUnitsModule + 3 < config.sizeBytes then
+	if getMaxTextSizeBytes() < Data.sizeBytes then
 		Object:Destroy()
 		
-		return { status = "TooLarge" }, config
+		return { status = "TooLarge" }, Data
 	end
 	local Success, Result = pcall(function()
-		-- upvalues: Object (copy), config (copy)
-		return Object:ReadBytesAsync(0, config.sizeBytes)
+		-- upvalues: Object (copy), Data (copy)
+		return Object:ReadBytesAsync(0, Data.sizeBytes)
 	end)
 	Object:Destroy()
 	
 	if not Success or Result == nil then
-		return { status = "ReadFailed" }, config
+		return { status = "ReadFailed" }, Data
 	end
 	local Text = buffer.tostring(Result)
 	
-	if string.sub(Text, 1, 3) == "﻿" then
+	if string.sub(Text, 1, 3) == "\239\187\191" then
 		Text = string.sub(Text, 4)
 	end
 	if Text == "" then
-		return { status = "Empty" }, config
+		return { status = "Empty" }, Data
 	elseif utf8.len(Text) == nil or string.find(Text, "\0", 1, true) ~= nil then
-		return { status = "NotText" }, config
+		return { status = "NotText" }, Data
 	else
 		local Utf16LengthModule = GetUtf16LengthModule(Text)
-		config.sizeUtf16 = Utf16LengthModule
+		Data.sizeUtf16 = Utf16LengthModule
 		
 		if FIntBuildChatTextAttachmentMaxUtf16CodeUnitsModule < Utf16LengthModule then
-			return { status = "TooLarge" }, config
+			return { status = "TooLarge" }, Data
 		else
-			return { status = "Success", text = Text }, config
+			return { status = "Success", text = Text }, Data
 		end
 	end
 end
 
 return function(p1)
-	-- upvalues: FFlagBuildChatAttachmentTelemetryModule (copy), FIntBuildChatTextFileLoadMaxBytesModule (copy), FIntBuildChatTextAttachmentMaxUtf16CodeUnitsModule (copy), config (copy), readLoadedTextFileAsync (copy), GetUtf16LengthModule (copy)
+	-- upvalues: FFlagBuildChatAttachmentTelemetryModule (copy), FIntBuildChatTextFileLoadMaxBytesModule (copy), FIntBuildChatTextAttachmentMaxUtf16CodeUnitsModule (copy), Config (copy), readLoadedTextFileAsync (copy), GetUtf16LengthModule (copy), getMaxTextSizeBytes (copy)
 	local Async = p1:LoadAsync({
-		MaxSizeBytes = if FFlagBuildChatAttachmentTelemetryModule then math.max(FIntBuildChatTextFileLoadMaxBytesModule, 3 * FIntBuildChatTextAttachmentMaxUtf16CodeUnitsModule + 3) else 3 * FIntBuildChatTextAttachmentMaxUtf16CodeUnitsModule + 3
+		MaxSizeBytes = if FFlagBuildChatAttachmentTelemetryModule then math.max(FIntBuildChatTextFileLoadMaxBytesModule, getMaxTextSizeBytes()) else getMaxTextSizeBytes()
 	})
 	local File = Async.File
 	
 	if Async.Status ~= "Success" or File == nil then
-		return { status = config[Async.Status] or "PlatformError" }
+		return { status = Config[Async.Status] or "PlatformError" }
 	end
 	if FFlagBuildChatAttachmentTelemetryModule then
 		return readLoadedTextFileAsync(File)
@@ -91,7 +94,7 @@ return function(p1)
 	end
 	local Text = buffer.tostring(Result)
 	
-	if string.sub(Text, 1, 3) == "﻿" then
+	if string.sub(Text, 1, 3) == "\239\187\191" then
 		Text = string.sub(Text, 4)
 	end
 	return if Text == "" then { status = "Empty" } elseif utf8.len(Text) == nil or string.find(Text, "\0", 1, true) ~= nil then { status = "NotText" } elseif FIntBuildChatTextAttachmentMaxUtf16CodeUnitsModule < GetUtf16LengthModule(Text) then { status = "TooLarge" } else { status = "Success", text = Text }

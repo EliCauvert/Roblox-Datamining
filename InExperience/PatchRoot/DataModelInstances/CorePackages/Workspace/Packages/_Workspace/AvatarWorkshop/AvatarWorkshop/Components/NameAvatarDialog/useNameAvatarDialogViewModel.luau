@@ -1,11 +1,15 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
+local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local IsOutfitNameValidModule = require(AvatarWorkshop.Utils.isOutfitNameValid)
 local _ = require(script.Parent.NameAvatarDialogView)
 
-local function _(Text: string)
+local function validateName(Text: string)
 	-- upvalues: IsOutfitNameValidModule (copy)
 	local Match: string = if string.find(Text, "%S") then string.match(Text, "^%s*(.*%S)") else ""
 	local Inverted: boolean = Text ~= "" and not IsOutfitNameValidModule(Match)

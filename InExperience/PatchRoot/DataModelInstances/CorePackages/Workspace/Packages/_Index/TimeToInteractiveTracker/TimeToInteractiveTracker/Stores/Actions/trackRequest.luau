@@ -1,4 +1,7 @@
-﻿local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
 local NewResult = require(TimeToInteractiveTracker.Logger):new(script.Name)
 local FFlagDebugTimeToInteractiveTrackerModule = require(TimeToInteractiveTracker.Utils.FFlagDebugTimeToInteractiveTracker)
 local FFlagTimeToInteractiveTrackerWarningsRequireDebugModule = require(TimeToInteractiveTracker.Utils.FFlagTimeToInteractiveTrackerWarningsRequireDebug)
@@ -14,13 +17,13 @@ return function(Callback, Callback1)
 		local CallbackResultEntry = Callback(false)[p1]
 		
 		if CallbackResultEntry and CallbackResultEntry.startTime then
-			local config = {
+			local Data = {
 				name = Name,
 				timestamp = NowModuleResult,
 				deltaMs = (NowModuleResult - CallbackResultEntry.startTime) * 1000
 			}
 			Callback1(function(Tbl)
-				-- upvalues: p1 (copy), UtilModule (upval), p2 (copy), FFlagTimeToInteractiveTrackerWarningsRequireDebugModule (upval), FFlagDebugTimeToInteractiveTrackerModule (upval), NewResult (upval), config (copy)
+				-- upvalues: p1 (copy), UtilModule (upval), p2 (copy), FFlagTimeToInteractiveTrackerWarningsRequireDebugModule (upval), FFlagDebugTimeToInteractiveTrackerModule (upval), NewResult (upval), Data (copy)
 				local Entry = Tbl[p1]
 				
 				if not Entry or not Entry.milestones then
@@ -34,7 +37,7 @@ return function(Callback, Callback1)
 					local Copy2 = table.clone(Entry.milestones)
 					local Copy3 = table.clone(Copy2[LastMilestoneIndex])
 					local Copy4 = if Copy3.requests then table.clone(Copy3.requests) else {}
-					table.insert(Copy4, config)
+					table.insert(Copy4, Data)
 					Copy3.requests = Copy4
 					Copy2[LastMilestoneIndex] = Copy3
 					Copy1.milestones = Copy2
@@ -59,8 +62,6 @@ return function(Callback, Callback1)
 			NewResult:warning(`called before trackStart for eventName={p1}`)
 		elseif FFlagDebugTimeToInteractiveTrackerModule then
 			NewResult:warning(`called before trackStart for eventName={p1}`)
-			
-			return
 		end
 	end
 end

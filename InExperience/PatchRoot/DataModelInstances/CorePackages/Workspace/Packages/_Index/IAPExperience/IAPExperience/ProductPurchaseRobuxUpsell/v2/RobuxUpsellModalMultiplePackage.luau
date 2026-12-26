@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local UIBloxModule = require(Parent1.UIBlox)
@@ -39,12 +42,12 @@ local function UpsellProductDetails(p1)
 	})
 	local Popular = if p1.badgeType == BadgeTypeModule.Popular then UseLocalizationResult.Popular elseif p1.badgeType == BadgeTypeModule.LastPurchased then UseLocalizationResult.LastPurchased else nil
 	local FireFill = if p1.badgeType == BadgeTypeModule.Popular then "icons/menu/fire_fill" else nil
-	local v1 = "size-full-1400 radius-medium padding-x-large row"
+	local Str = "size-full-1400 radius-medium padding-x-large row"
 	
 	return ReactModule.createElement(View, {
 		LayoutOrder = p1.layoutOrder,
 		onActivated = p1.onSelected,
-		tag = if p1.selected then v1 .. " bg-surface-200 stroke-system-contrast stroke-thick" else v1 .. " bg-surface-300 stroke-emphasis stroke-standard"
+		tag = if p1.selected then Str .. " bg-surface-200 stroke-system-contrast stroke-thick" else Str .. " bg-surface-300 stroke-emphasis stroke-standard"
 	}, {
 		LeftSide = ReactModule.createElement(View, {
 			LayoutOrder = 1,

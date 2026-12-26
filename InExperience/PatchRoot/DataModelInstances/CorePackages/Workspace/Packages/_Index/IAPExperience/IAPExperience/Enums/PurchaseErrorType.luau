@@ -1,5 +1,11 @@
-﻿local Parent = script.Parent.Parent
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Parent = script.Parent.Parent
+local Parent1 = Parent.Parent
+local AddRawValueMethodToEnumModule: (any, any) -> () = require(Parent.Utility.addRawValueMethodToEnum)
+local EnumerateModule = require(Parent1.enumerate)
+local Config = {
 	None = "None",
 	Unknown = "Unknown",
 	AlreadyOwn = "AlreadyOwn",
@@ -29,7 +35,7 @@ local config = {
 	ExceedParentalSpendLimit = "ExceedParentalSpendLimit",
 	EconomicRestriction = "EconomicRestriction"
 }
-local v1 = require(Parent.Parent.enumerate)(script.Name, config)
-require(Parent.Utility.addRawValueMethodToEnum)(v1, config)
+local EnumerateModuleResult = EnumerateModule(script.Name, Config)
+AddRawValueMethodToEnumModule(EnumerateModuleResult, Config)
 
-return v1
+return EnumerateModuleResult

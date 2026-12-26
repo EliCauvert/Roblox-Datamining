@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 
 return (require(CorePackages.Packages.Rodux).createReducer({}, {
@@ -14,8 +17,12 @@ return (require(CorePackages.Packages.Rodux).createReducer({}, {
 		-- upvalues: CryoModule (copy)
 		local v1 = p1[p2.messageId]
 		
-		return if v1 then CryoModule.Dictionary.join(p1, {
-			[p2.messageId] = CryoModule.Dictionary.join(v1, { text = p2.newText })
-		}) else p1
+		if v1 then
+			return CryoModule.Dictionary.join(p1, {
+				[p2.messageId] = CryoModule.Dictionary.join(v1, { text = p2.newText })
+			})
+		else
+			return p1
+		end
 	end
 }))

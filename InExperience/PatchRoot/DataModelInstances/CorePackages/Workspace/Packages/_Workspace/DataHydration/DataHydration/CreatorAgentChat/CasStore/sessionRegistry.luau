@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Parent = script:FindFirstAncestor("DataHydration").Parent
 local SignalsUtilsModule = require(Parent.SignalsUtils)
 local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
 local FFlagBuildExperienceGameListLiveHeaderModule = require(script.Parent.Parent.FFlagBuildExperienceGameListLiveHeader)
@@ -9,7 +12,7 @@ local _ = require(script.Parent.Parent.types)
 
 local function createAccountRegistry(p1)
 	-- upvalues: FFlagBuildExperienceGameListLiveHeaderModule (copy), IsEnabled (copy), CreateChatSessionModule (copy)
-	local t = {}
+	local T = {}
 	local Keys = {}
 	local Keys1 = {}
 	
@@ -34,15 +37,15 @@ local function createAccountRegistry(p1)
 		end
 	end
 	
-	local function _(p2, p3, p4): string
+	local function projectKey(p2, p3, CasSessionId): string --[[ Line: 59 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: IsEnabled (upval)
-		return if typeof(p4) == "string" and p4 ~= "" and (IsEnabled or p2 == nil or p3 == nil) then `session:{p4}` elseif p2 == nil or p3 == nil then "anonymous" else `{p2}:{p3}`
+		return if typeof(CasSessionId) == "string" and CasSessionId ~= "" and (IsEnabled or p2 == nil or p3 == nil) then `session:{CasSessionId}` elseif p2 == nil or p3 == nil then "anonymous" else `{p2}:{p3}`
 	end
 	
 	return {
 		getSessionForProject = function(p2, p3, Key)
-			-- upvalues: IsEnabled (upval), Keys (copy), t (copy), registerCasSession (copy), CreateChatSessionModule (upval), p1 (copy)
-			local SessionName: string = if typeof(Key) == "string" and Key ~= "" and (IsEnabled or p2 == nil or p3 == nil) then `session:{Key}` elseif p2 == nil or p3 == nil then "anonymous" else `{p2}:{p3}`
+			-- upvalues: IsEnabled (upval), Keys (copy), T (copy), registerCasSession (copy), CreateChatSessionModule (upval), p1 (copy), projectKey (copy)
+			local ProjectKeyResult: string = projectKey(p2, p3, Key)
 			
 			if typeof(Key) == "string" and Key ~= "" then
 				local Key1 = Keys[Key]
@@ -50,15 +53,15 @@ local function createAccountRegistry(p1)
 				if Key1 ~= nil and Key1.getCasSessionId() == Key then
 					Key1.universeId = p2 or Key1.universeId
 					Key1.placeId = p3 or Key1.placeId
-					t[SessionName] = Key1
+					T[ProjectKeyResult] = Key1
 					
 					if IsEnabled and p2 ~= nil and p3 ~= nil then
-						t[if p2 == nil or p3 == nil then "anonymous" else `{p2}:{p3}`] = Key1
+						T[if p2 == nil or p3 == nil then "anonymous" else `{p2}:{p3}`] = Key1
 					end
 					return Key1
 				end
 			end
-			local Entry = t[SessionName]
+			local Entry = T[ProjectKeyResult]
 			
 			if Entry == nil then
 				local Key2 = nil
@@ -78,10 +81,10 @@ local function createAccountRegistry(p1)
 					end
 				}, p2, p3, Key)
 				Key2 = ChatSessionModule
-				t[SessionName] = ChatSessionModule
+				T[ProjectKeyResult] = ChatSessionModule
 				
 				if IsEnabled and p2 ~= nil and p3 ~= nil then
-					t[if p2 == nil or p3 == nil then "anonymous" else `{p2}:{p3}`] = ChatSessionModule
+					T[if p2 == nil or p3 == nil then "anonymous" else `{p2}:{p3}`] = ChatSessionModule
 				end
 				registerCasSession(ChatSessionModule, Key)
 				

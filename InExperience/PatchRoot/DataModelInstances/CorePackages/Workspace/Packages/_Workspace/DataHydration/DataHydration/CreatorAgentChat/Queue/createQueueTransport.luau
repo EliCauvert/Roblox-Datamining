@@ -1,5 +1,9 @@
-﻿local HttpService = game:GetService("HttpService")
-local SignalsModule = require(script:FindFirstAncestor("DataHydration").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Parent = script:FindFirstAncestor("DataHydration").Parent
+local HttpService = game:GetService("HttpService")
+local SignalsModule = require(Parent.Signals)
 local _ = require(script.Parent.Parent.types)
 local _ = require(script.Parent.serverQueueStoreTypes)
 local Effects = {}
@@ -33,79 +37,51 @@ local function awaitHandle(p1, TimeoutSeconds, Callback, Callback2)
 	-- upvalues: Effects (copy), readErrorReason (copy), SignalsModule (copy)
 	local Flag = false
 	local Callback1 = nil
-	local t = {}
+	local T = {}
 	
-	local function _(p2)
-		-- upvalues: Flag (ref), Callback1 (ref), Effects (upval), t (copy), Callback2 (copy)
+	local function settle(ErrorInfo) --[[ Line: 55 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: Flag (ref), Callback1 (ref), Effects (upval), T (copy), Callback2 (copy)
 		if Flag then return end
 		Flag = true
 		
 		if Callback1 ~= nil then
 			Callback1()
 		end
-		local Effect: () -> () = Effects[t]
-		Effects[t] = nil
+		local Effect: () -> () = Effects[T]
+		Effects[T] = nil
 		
 		if Effect ~= nil then
 			Effect()
 		end
-		Callback2(p2)
+		Callback2(ErrorInfo)
 	end
 	
 	local function check(StateResult): boolean
-		-- upvalues: Flag (ref), Callback1 (ref), Effects (upval), t (copy), Callback2 (copy), readErrorReason (upval)
+		-- upvalues: Flag (ref), Callback1 (ref), Effects (upval), T (copy), Callback2 (copy), readErrorReason (upval), settle (copy)
 		if StateResult.status == "succeeded" then
-			local config = { ok = true, result = StateResult.result }
-			
-			if not Flag then
-				Flag = true
-				
-				if Callback1 ~= nil then
-					Callback1()
-				end
-				local Effect: () -> () = Effects[t]
-				Effects[t] = nil
-				
-				if Effect ~= nil then
-					Effect()
-				end
-				Callback2(config)
-			end
+			local Data = { ok = true, result = StateResult.result }
+			settle(Data)
 			return true
 		else
 			if StateResult.status ~= "failed" then
 				return false
 			end
-			local config = {
+			local ErrorInfo = {
 				ok = false,
 				errorCode = StateResult.errorCode,
 				errorMessage = StateResult.error,
 				errorReason = readErrorReason(StateResult)
 			}
-			
-			if not Flag then
-				Flag = true
-				
-				if Callback1 ~= nil then
-					Callback1()
-				end
-				local Effect: () -> () = Effects[t]
-				Effects[t] = nil
-				
-				if Effect ~= nil then
-					Effect()
-				end
-				Callback2(config)
-			end
+			settle(ErrorInfo)
 			return true
 		end
 	end
 	
 	if check(p1.state(false)) then return end
 	Callback1 = Callback(TimeoutSeconds, function()
-		-- upvalues: Callback1 (ref), Flag (ref), Effects (upval), t (copy), Callback2 (copy)
+		-- upvalues: Callback1 (ref), Flag (ref), Effects (upval), T (copy), Callback2 (copy)
 		Callback1 = nil
-		local config = { ok = false, errorMessage = "timeout" }
+		local Config = { ok = false, errorMessage = "timeout" }
 		
 		if Flag then return end
 		Flag = true
@@ -113,13 +89,13 @@ local function awaitHandle(p1, TimeoutSeconds, Callback, Callback2)
 		if Callback1 ~= nil then
 			Callback1()
 		end
-		local Effect: () -> () = Effects[t]
-		Effects[t] = nil
+		local Effect: () -> () = Effects[T]
+		Effects[T] = nil
 		
 		if Effect ~= nil then
 			Effect()
 		end
-		Callback2(config)
+		Callback2(Config)
 	end)
 	local Effect: () -> () = SignalsModule.createEffect(function(p2)
 		-- upvalues: check (copy), p1 (copy)
@@ -129,7 +105,7 @@ local function awaitHandle(p1, TimeoutSeconds, Callback, Callback2)
 	if Flag then
 		Effect()
 	else
-		Effects[t] = Effect
+		Effects[T] = Effect
 	end
 end
 
@@ -144,33 +120,29 @@ return function(p1, p2)
 			pcall(task.cancel, DelayedThread)
 		end
 	end
-	local config = { _roblox = { application = p2.application } }
+	local Data = { _roblox = { application = p2.application } }
 	
 	return {
 		get = function(SinceVersion, Callback: (any) -> ())
-			-- upvalues: p1 (copy), p2 (copy), config (copy), awaitHandle (upval), TimeoutSeconds (copy), Delay (copy)
+			-- upvalues: p1 (copy), p2 (copy), Data (copy), awaitHandle (upval), TimeoutSeconds (copy), Delay (copy)
 			local Success, Result = pcall(p1.queueGet, {
 				sessionId = p2.sessionId,
 				sinceVersion = SinceVersion,
-				_meta = config
+				_meta = Data
 			})
 			
 			if Success then
 				awaitHandle(Result, TimeoutSeconds, Delay, Callback)
-				
-				return
 			else
 				Callback({ ok = false, errorMessage = tostring(Result) })
 			end
 		end,
 		apply = function(Ops, Callback: (any) -> ())
-			-- upvalues: p1 (copy), p2 (copy), config (copy), awaitHandle (upval), TimeoutSeconds (copy), Delay (copy)
-			local Success, Result = pcall(p1.queueApply, { sessionId = p2.sessionId, ops = Ops, _meta = config })
+			-- upvalues: p1 (copy), p2 (copy), Data (copy), awaitHandle (upval), TimeoutSeconds (copy), Delay (copy)
+			local Success, Result = pcall(p1.queueApply, { sessionId = p2.sessionId, ops = Ops, _meta = Data })
 			
 			if Success then
 				awaitHandle(Result, TimeoutSeconds, Delay, Callback)
-				
-				return
 			else
 				Callback({ ok = false, errorMessage = tostring(Result) })
 			end

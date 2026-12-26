@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 22.6ms ]]
+
+local HttpService = game:GetService("HttpService")
 local _ = require(script.Parent.Parent.types)
 local _ = require(script.Parent.mockQueueServerTypes)
 
@@ -7,16 +10,16 @@ local function clone(Ops)
 	return HttpService:JSONDecode(HttpService:JSONEncode(Ops))
 end
 
-local function _(Text: string): boolean
+local function isValidId(Text: string): boolean --[[ Line: 55 | Recovered 1 call inlined by the compiler ]]
 	return typeof(Text) == "string" and (string.match(Text, "^[%w_%-]+$") ~= nil and (#Text >= 1 and #Text <= 64))
 end
 
 return function(p1)
-	-- upvalues: clone (copy), HttpService (copy)
+	-- upvalues: clone (copy), HttpService (copy), isValidId (copy)
 	local Total = 0
 	local Now = if p1 == nil or p1.now == nil then nil else p1.now
 	
-	local function _()
+	local function now() --[[ Line: 62 | Recovered 12 calls inlined by the compiler ]]
 		-- upvalues: Now (copy), Total (ref)
 		return (if Now == nil then 1800000000000 else Now()) + Total
 	end
@@ -29,53 +32,53 @@ return function(p1)
 		items = {},
 		sent = {}
 	}
-	local Count = 0
+	local Version = 0
 	local Flag = false
 	local Session = "ok"
-	local config = { get = {}, apply = {} }
-	local Count1 = 0
-	local config1 = { get = 0, apply = 0 }
+	local Config = { get = {}, apply = {} }
+	local Total1 = 0
+	local Config1 = { get = 0, apply = 0 }
 	local List = {}
 	local ServerDispatch = nil
 	local ClaimIds = {}
 	
 	local function addSent(ItemIds)
 		-- upvalues: Doc (copy)
-		for _, itemId in ItemIds do
-			table.insert(Doc.sent, itemId)
+		for _, ItemId in ItemIds do
+			table.insert(Doc.sent, ItemId)
 		end
 		while #Doc.sent > 100 do
 			table.remove(Doc.sent, 1)
 		end
 	end
 	
-	local _ = function(Value): boolean
+	local function isSent(Value): boolean --[[ Line: 90 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: Doc (copy)
 		return table.find(Doc.sent, Value) ~= nil
 	end
 	
-	local _ = function(Value): boolean
+	local function isClaimed(Value): boolean --[[ Line: 94 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: Doc (copy)
 		return Doc.inflight ~= nil and table.find(Doc.inflight.itemIds, Value) ~= nil
 	end
 	
-	local _ = function(Id)
+	local function findItem(Id)
 		-- upvalues: Doc (copy)
-		for i, item in Doc.items do
-			if item.id == Id then
-				return i, item
+		for i, Item in Doc.items do
+			if Item.id == Id then
+				return i, Item
 			end
 		end
 		return nil, nil
 	end
 	
 	local function expire()
-		-- upvalues: Doc (copy), Now (copy), Total (ref)
+		-- upvalues: Doc (copy), Now (copy), Total (ref), now (copy)
 		local Index = 1
 		while Index <= #Doc.items do
 			local Item = Doc.items[Index]
 			
-			if (if Now == nil then 1800000000000 else Now()) + Total - (Item.addedAt or 0) > 86400000 then
+			if now() - (Item.addedAt or 0) > 86400000 then
 				local Id = Item.id
 				
 				if Doc.inflight == nil or table.find(Doc.inflight.itemIds, Id) == nil then
@@ -87,55 +90,52 @@ return function(p1)
 		end
 	end
 	
-	local _ = function(): boolean
-		-- upvalues: Doc (copy), Now (copy), Total (ref)
+	local function resolve(): boolean --[[ Line: 120 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: Doc (copy), Now (copy), Total (ref), now (copy)
 		local Inflight = Doc.inflight
 		
-		if Inflight == nil or Inflight.state ~= "claimed" or (if Now == nil then 1800000000000 else Now()) + Total - Inflight.claimedAt <= 30000 then
-			return false
-		else
+		if Inflight ~= nil and Inflight.state == "claimed" and now() - Inflight.claimedAt > 30000 then
 			Doc.inflight = nil
 			
 			return true
+		else
+			return false
 		end
 	end
 	
 	local function accept(ClaimId)
-		-- upvalues: Doc (copy), addSent (copy), Now (copy), Total (ref)
+		-- upvalues: Doc (copy), addSent (copy), Now (copy), Total (ref), now (copy)
 		local Inflight = Doc.inflight
 		
 		if Inflight == nil or Inflight.claimId ~= ClaimId then return end
 		local Items = {}
 		
-		for _, item in Doc.items do
-			if table.find(Inflight.itemIds, item.id) == nil then
-				table.insert(Items, item)
+		for _, Item in Doc.items do
+			if table.find(Inflight.itemIds, Item.id) == nil then
+				table.insert(Items, Item)
 			end
 		end
 		Doc.items = Items
 		addSent(Inflight.itemIds)
-		Doc.accepted = {
-			claimId = ClaimId,
-			at = (if Now == nil then 1800000000000 else Now()) + Total
-		}
+		Doc.accepted = { claimId = ClaimId, at = now() }
 		Doc.inflight = nil
 	end
 	
 	local function snapshot()
-		-- upvalues: Doc (copy), Now (copy), Total (ref), clone (upval), Count (ref), HttpService (upval)
+		-- upvalues: Doc (copy), Now (copy), Total (ref), clone (upval), Version (ref), HttpService (upval), now (copy)
 		local Items = {}
 		
-		for _, item in Doc.items do
-			local Id = item.id
+		for _, Item in Doc.items do
+			local Id = Item.id
 			
-			if (Doc.inflight == nil or table.find(Doc.inflight.itemIds, Id) == nil) and (if Now == nil then 1800000000000 else Now()) + Total - (item.addedAt or 0) <= 86400000 then
-				table.insert(Items, clone(item))
+			if (Doc.inflight == nil or table.find(Doc.inflight.itemIds, Id) == nil) and now() - (Item.addedAt or 0) <= 86400000 then
+				table.insert(Items, clone(Item))
 			end
 		end
 		local Inflight = Doc.inflight
 		
 		return {
-			version = Count,
+			version = Version,
 			items = Items,
 			inflight = if Inflight == nil then nil else {
 				claimId = Inflight.claimId,
@@ -151,12 +151,12 @@ return function(p1)
 				maxBatch = 1,
 				itemTtlSeconds = 86400
 			},
-			serverTime = (if Now == nil then 1800000000000 else Now()) + Total
+			serverTime = now()
 		}
 	end
 	
 	local function dispatchNext(SessionId): boolean
-		-- upvalues: ServerDispatch (ref), Session (ref), Doc (copy), Now (copy), Total (ref), expire (copy), ClaimIds (ref), accept (copy), Count (ref), Flag (ref), HttpService (upval)
+		-- upvalues: ServerDispatch (ref), Session (ref), Doc (copy), Now (copy), Total (ref), expire (copy), ClaimIds (ref), accept (copy), Version (ref), Flag (ref), HttpService (upval), now (copy)
 		local ServerDispatch1 = ServerDispatch
 		
 		if ServerDispatch1 == nil or Session ~= "ok" or not ServerDispatch1.isIdle(SessionId) then
@@ -164,7 +164,7 @@ return function(p1)
 		end
 		local Inflight = Doc.inflight
 		
-		if Inflight ~= nil and Inflight.state == "claimed" and (if Now == nil then 1800000000000 else Now()) + Total - Inflight.claimedAt > 30000 then
+		if Inflight ~= nil and Inflight.state == "claimed" and now() - Inflight.claimedAt > 30000 then
 			Doc.inflight = nil
 		end
 		expire()
@@ -184,10 +184,10 @@ return function(p1)
 				sendNow = false,
 				claimId = Text,
 				itemIds = { Item.id },
-				claimedAt = (if Now == nil then 1800000000000 else Now()) + Total
+				claimedAt = now()
 			}
 			accept(Text)
-			Count += 1
+			Version += 1
 			Flag = true
 			ServerDispatch1.start(SessionId, HttpService:JSONDecode(HttpService:JSONEncode(Item)), Text)
 			
@@ -212,20 +212,20 @@ return function(p1)
 		} elseif Session == "unrouted" then { code = -32601, message = "Method not found" } else nil
 	end
 	
-	local _ = function(p2)
-		-- upvalues: config (copy)
-		local Entry = config[p2]
-		local Entry1 = Entry[1]
+	local function takeFailure(p2)
+		-- upvalues: Config (copy)
+		local Setting = Config[p2]
+		local SettingEntry = Setting[1]
 		
-		if Entry1 == nil then
+		if SettingEntry == nil then
 			return false, nil
 		end
-		Entry1.times -= 1
+		SettingEntry.times -= 1
 		
-		if Entry1.times <= 0 then
-			table.remove(Entry, 1)
+		if SettingEntry.times <= 0 then
+			table.remove(Setting, 1)
 		end
-		return true, Entry1.error
+		return true, SettingEntry.error
 	end
 	
 	local function validateItem(Item)
@@ -250,8 +250,8 @@ return function(p1)
 			return "invalid_item"
 		end
 		if CountImages > 0 then
-			for _, image in Images do
-				if typeof(image) ~= "table" or typeof(image.uri) ~= "string" or string.match(image.uri, "^rbxassetid://%d+$") == nil then
+			for _, Image in Images do
+				if typeof(Image) ~= "table" or typeof(Image.uri) ~= "string" or string.match(Image.uri, "^rbxassetid://%d+$") == nil then
 					return "invalid_item"
 				end
 			end
@@ -260,17 +260,17 @@ return function(p1)
 	end
 	
 	local function opAdd(p2)
-		-- upvalues: Doc (copy), validateItem (copy), HttpService (upval), Now (copy), Total (ref)
+		-- upvalues: Doc (copy), validateItem (copy), HttpService (upval), Now (copy), Total (ref), isClaimed (copy), isSent (copy), now (copy)
 		local Item = p2.item
 		local Id = Item.id
 		
-		if Doc.inflight ~= nil and table.find(Doc.inflight.itemIds, Id) ~= nil or table.find(Doc.sent, Id) ~= nil then
+		if isClaimed(Id) or isSent(Id) then
 			return "already_sent"
 		end
 		local v1 = nil
 		
-		for i, item in Doc.items do
-			if item.id == Id then
+		for i, Item1 in Doc.items do
+			if Item1.id == Id then
 				v1 = i
 				break
 			end
@@ -290,7 +290,7 @@ return function(p1)
 				text = if Item.text == nil or Item.text == "" then nil else Item.text,
 				resources = if typeof(Item.resources) == "table" and #Item.resources > 0 then HttpService:JSONDecode(HttpService:JSONEncode(Item.resources)) else nil,
 				images = if typeof(Item.images) == "table" and #Item.images > 0 then HttpService:JSONDecode(HttpService:JSONEncode(Item.images)) else nil,
-				addedAt = (if Now == nil then 1800000000000 else Now()) + Total
+				addedAt = now()
 			})
 			
 			return "ok"
@@ -298,23 +298,23 @@ return function(p1)
 	end
 	
 	local function opRemove(p3): string
-		-- upvalues: Doc (copy), addSent (copy)
+		-- upvalues: Doc (copy), addSent (copy), isClaimed (copy), isSent (copy)
 		local Id = p3.id
 		
-		if Doc.inflight ~= nil and table.find(Doc.inflight.itemIds, Id) ~= nil then
+		if isClaimed(Id) then
 			return "already_sent"
 		end
 		local Id1 = p3.id
 		local Index = nil
 		
-		for i, item in Doc.items do
-			if item.id == Id1 then
+		for i, Item in Doc.items do
+			if Item.id == Id1 then
 				Index = i
 				break
 			end
 		end
 		if Index == nil then
-			return if table.find(Doc.sent, p3.id) ~= nil then "noop" else "not_found"
+			return if isSent(p3.id) then "noop" else "not_found"
 		else
 			table.remove(Doc.items, Index)
 			addSent({ p3.id })
@@ -324,17 +324,17 @@ return function(p1)
 	end
 	
 	local function opMove(p4): string
-		-- upvalues: Doc (copy)
+		-- upvalues: Doc (copy), isClaimed (copy)
 		local Id = p4.id
 		
-		if Doc.inflight ~= nil and table.find(Doc.inflight.itemIds, Id) ~= nil then
+		if isClaimed(Id) then
 			return "already_sent"
 		end
 		local Id1 = p4.id
 		local v2 = nil
 		
-		for i, item in Doc.items do
-			if item.id == Id1 then
+		for i, Item in Doc.items do
+			if Item.id == Id1 then
 				v2 = i
 				break
 			end
@@ -345,36 +345,36 @@ return function(p1)
 		local List = {}
 		local List1 = {}
 		
-		for i1, item1 in Doc.items do
-			local Id2 = item1.id
+		for i, Item1 in Doc.items do
+			local Id2 = Item1.id
 			
 			if Doc.inflight == nil or table.find(Doc.inflight.itemIds, Id2) == nil then
-				table.insert(List, i1)
-				table.insert(List1, item1)
+				table.insert(List, i)
+				table.insert(List1, Item1)
 			end
 		end
 		local Index = 0
 		
-		for i2, value in List1 do
-			if value.id == p4.id then
-				Index = i2
+		for i, Value in List1 do
+			if Value.id == p4.id then
+				Index = i
 			end
 		end
-		local ClampedValue = math.clamp(p4.toIndex, 1, #List1)
+		local ClampedToIndex = math.clamp(p4.toIndex, 1, #List1)
 		
-		if Index == ClampedValue then
+		if Index == ClampedToIndex then
 			return "noop"
 		end
-		table.insert(List1, ClampedValue, (table.remove(List1, Index)))
+		table.insert(List1, ClampedToIndex, (table.remove(List1, Index)))
 		
-		for i3, value1 in List do
-			Doc.items[value1] = List1[i3]
+		for i, Value1 in List do
+			Doc.items[Value1] = List1[i]
 		end
 		return "ok"
 	end
 	
 	local function opClaim(Inflight)
-		-- upvalues: Doc (copy), Now (copy), Total (ref)
+		-- upvalues: Doc (copy), Now (copy), Total (ref), isSent (copy), now (copy)
 		local Inflight1 = Doc.inflight
 		
 		if Inflight1 ~= nil and Inflight1.claimId == Inflight.claimId then
@@ -397,26 +397,26 @@ return function(p1)
 			return "paused", nil
 		end
 		local v3 = nil
-		for _, id in Ids do
+		for _, Id in Ids do
 			v3 = nil
 			
-			for i, item in Doc.items do
-				if item.id == id then
+			for i, Item in Doc.items do
+				if Item.id == Id then
 					v3 = i
 					break
 				end
 			end
-			if v3 == nil and table.find(Doc.sent, id) ~= nil then
+			if v3 == nil and isSent(Id) then
 				return "already_sent", nil
 			end
 		end
 		local v4 = nil
-		for _, id1 in Ids do
+		for _, Id in Ids do
 			v4 = nil
 			
-			for i1, item1 in Doc.items do
-				if item1.id == id1 then
-					v4 = i1
+			for i, Item1 in Doc.items do
+				if Item1.id == Id then
+					v4 = i
 					break
 				end
 			end
@@ -426,16 +426,16 @@ return function(p1)
 		end
 		local ItemIds = {}
 		
-		for _, item2 in Doc.items do
-			if table.find(Ids, item2.id) ~= nil then
-				table.insert(ItemIds, item2.id)
+		for _, Item2 in Doc.items do
+			if table.find(Ids, Item2.id) ~= nil then
+				table.insert(ItemIds, Item2.id)
 			end
 		end
 		local Inflight2 = {
 			state = "claimed",
 			claimId = Inflight.claimId,
 			itemIds = ItemIds,
-			claimedAt = (if Now == nil then 1800000000000 else Now()) + Total,
+			claimedAt = now(),
 			sendNow = IsSendNow
 		}
 		Doc.inflight = Inflight2
@@ -443,7 +443,7 @@ return function(p1)
 		return "ok", Inflight2
 	end
 	
-	local _ = function(p5): string
+	local function opRelease(p5): string --[[ Line: 405 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Doc (copy)
 		local Inflight = Doc.inflight
 		
@@ -459,69 +459,70 @@ return function(p1)
 	end
 	
 	local function validateOps(Ops)
+		-- upvalues: isValidId (upval)
 		if typeof(Ops) ~= "table" or #Ops < 1 or #Ops > 20 then
 			return { code = -32602, message = "ops must hold 1 to 20 ops" }
 		end
-		for i, op in Ops do
-			local Op = if typeof(op) == "table" then op.op else nil
+		for i, Op1 in Ops do
+			local Op = if typeof(Op1) == "table" then Op1.op else nil
 			
-			if Op == "add" then
-				if typeof(op.item) == "table" then
-					local Id: string = op.item.id
+			if Op ~= "add" then
+				if Op == "remove" then
+					local Id: string = Op1.id
 					
-					if typeof(Id) == "string" and (string.match(Id, "^[%w_%-]+$") ~= nil and (#Id >= 1 and #Id <= 64)) then
+					if typeof(Id) ~= "string" or (string.match(Id, "^[%w_%-]+$") == nil or (#Id < 1 or #Id > 64)) then
+						return { code = -32602, message = `ops[{i - 1}]: remove needs id` }
+					end
+				elseif Op == "move" then
+					local Id: string = Op1.id
+					
+					if typeof(Id) ~= "string" or (string.match(Id, "^[%w_%-]+$") == nil or (#Id < 1 or #Id > 64)) or typeof(Op1.toIndex) ~= "number" then
+						return {
+							code = -32602,
+							message = `ops[{i - 1}]: move needs id and toIndex`
+						}
+					end
+				elseif Op == "pause" then
+					if Op1.reason ~= "failed" and Op1.reason ~= "stopped" then
+						return {
+							code = -32602,
+							message = `ops[{i - 1}]: pause needs a reason`
+						}
+					end
+				elseif Op ~= "resume" then
+					if Op == "claim" then
+						local ClaimId: string = Op1.claimId
+						
+						if typeof(ClaimId) ~= "string" or (string.match(ClaimId, "^[%w_%-]+$") == nil or (#ClaimId < 1 or #ClaimId > 64)) or typeof(Op1.ids) ~= "table" or #Op1.ids < 1 then
+							return {
+								code = -32602,
+								message = `ops[{i - 1}]: claim needs claimId and ids`
+							}
+						end
+					elseif Op ~= "release" then
+						return { code = -32602, message = `ops[{i - 1}]: unknown op` }
+					else
+						local ClaimId: string = Op1.claimId
+						
+						if typeof(ClaimId) ~= "string" or (string.match(ClaimId, "^[%w_%-]+$") == nil or (#ClaimId < 1 or #ClaimId > 64)) then
+							return {
+								code = -32602,
+								message = `ops[{i - 1}]: release needs claimId`
+							}
+						end
 						continue
 					end
+				end
+			elseif typeof(Op1.item) == "table" then
+				local Id: string = Op1.item.id
+				
+				if isValidId(Id) then
+					continue
 				end
 				return {
 					code = -32602,
 					message = `ops[{i - 1}]: add needs item.id`
 				}
-			elseif Op == "remove" then
-				local Id: string = op.id
-				
-				if typeof(Id) ~= "string" or (string.match(Id, "^[%w_%-]+$") == nil or (#Id < 1 or #Id > 64)) then
-					return { code = -32602, message = `ops[{i - 1}]: remove needs id` }
-				end
-			elseif Op == "move" then
-				local Id: string = op.id
-				
-				if typeof(Id) ~= "string" or (string.match(Id, "^[%w_%-]+$") == nil or (#Id < 1 or #Id > 64)) or typeof(op.toIndex) ~= "number" then
-					return {
-						code = -32602,
-						message = `ops[{i - 1}]: move needs id and toIndex`
-					}
-				end
-			elseif Op == "pause" then
-				if op.reason ~= "failed" and op.reason ~= "stopped" then
-					return {
-						code = -32602,
-						message = `ops[{i - 1}]: pause needs a reason`
-					}
-				end
-			elseif Op ~= "resume" then
-				if Op == "claim" then
-					local ClaimId: string = op.claimId
-					
-					if typeof(ClaimId) ~= "string" or (string.match(ClaimId, "^[%w_%-]+$") == nil or (#ClaimId < 1 or #ClaimId > 64)) or typeof(op.ids) ~= "table" or #op.ids < 1 then
-						return {
-							code = -32602,
-							message = `ops[{i - 1}]: claim needs claimId and ids`
-						}
-					end
-				elseif Op ~= "release" then
-					return { code = -32602, message = `ops[{i - 1}]: unknown op` }
-				else
-					local ClaimId: string = op.claimId
-					
-					if typeof(ClaimId) ~= "string" or (string.match(ClaimId, "^[%w_%-]+$") == nil or (#ClaimId < 1 or #ClaimId > 64)) then
-						return {
-							code = -32602,
-							message = `ops[{i - 1}]: release needs claimId`
-						}
-					end
-					continue
-				end
 			end
 		end
 		return nil
@@ -530,13 +531,13 @@ return function(p1)
 	return {
 		doc = Doc,
 		getVersion = function()
-			-- upvalues: Count (ref)
-			return Count
+			-- upvalues: Version (ref)
+			return Version
 		end,
 		get = function(p5)
-			-- upvalues: config1 (copy), config (copy), sessionError (copy), Count (ref), Flag (ref), Doc (copy), Now (copy), Total (ref), dispatchNext (copy), snapshot (copy)
-			config1.get += 1
-			local Get = config.get
+			-- upvalues: Config1 (copy), Config (copy), sessionError (copy), Version (ref), Flag (ref), Doc (copy), Now (copy), Total (ref), dispatchNext (copy), snapshot (copy), now (copy), resolve (copy)
+			Config1.get += 1
+			local Get = Config.get
 			local GetEntry = Get[1]
 			local Error = nil
 			local Flag1 = nil
@@ -561,39 +562,31 @@ return function(p1)
 			if SessionErrorResult ~= nil then
 				return nil, SessionErrorResult
 			end
-			local Count1: number = Count
+			local Version1: number = Version
 			
 			if Flag then
-				local Inflight = Doc.inflight
-				local Flag2 = nil
-				
-				if Inflight == nil or Inflight.state ~= "claimed" or (if Now == nil then 1800000000000 else Now()) + Total - Inflight.claimedAt <= 30000 then
-					Flag2 = false
-				else
-					Doc.inflight = nil
-					Flag2 = true
-				end
-				if Flag2 then
-					Count += 1
+				local ResolveResult: boolean = resolve()
+				if ResolveResult then
+					Version += 1
 				end
 			end
 			if p5.sinceVersion == nil and typeof(p5.sessionId) == "string" then
 				dispatchNext(p5.sessionId)
 			end
-			if p5.sinceVersion == nil or p5.sinceVersion ~= Count or Count ~= Count1 then
+			if p5.sinceVersion == nil or p5.sinceVersion ~= Version or Version ~= Version1 then
 				local SnapshotResult = snapshot()
 				SnapshotResult.unchanged = false
 				
 				return SnapshotResult, nil
 			else
-				return { unchanged = true, version = Count }, nil
+				return { unchanged = true, version = Version }, nil
 			end
 		end,
 		apply = function(p5)
-			-- upvalues: config1 (copy), List (copy), clone (upval), config (copy), sessionError (copy), validateOps (copy), Count1 (ref), Count (ref), snapshot (copy), Doc (copy), Now (copy), Total (ref), expire (copy), opAdd (copy), opRemove (copy), opMove (copy), opClaim (copy), HttpService (upval), Flag (ref), dispatchNext (copy)
-			config1.apply += 1
+			-- upvalues: Config1 (copy), List (copy), clone (upval), Config (copy), sessionError (copy), validateOps (copy), Total1 (ref), Version (ref), snapshot (copy), Doc (copy), Now (copy), Total (ref), expire (copy), opAdd (copy), opRemove (copy), opMove (copy), opClaim (copy), HttpService (upval), Flag (ref), dispatchNext (copy), opRelease (copy), now (copy), resolve (copy)
+			Config1.apply += 1
 			table.insert(List, clone(p5.ops or {}))
-			local Apply = config.apply
+			local Apply = Config.apply
 			local ApplyEntry = Apply[1]
 			local Error = nil
 			local Flag1 = nil
@@ -623,48 +616,40 @@ return function(p1)
 			if ValidateOpsResult ~= nil then
 				return nil, ValidateOpsResult
 			end
-			if Count1 > 0 then
-				Count1 -= 1
+			if Total1 > 0 then
+				Total1 -= 1
 				
 				return {
 					status = "contended",
-					version = Count,
+					version = Version,
 					results = {},
 					snapshot = snapshot()
 				}, nil
 			end
-			local Inflight = Doc.inflight
-			local Flag2 = nil
-			
-			if Inflight == nil or Inflight.state ~= "claimed" or (if Now == nil then 1800000000000 else Now()) + Total - Inflight.claimedAt <= 30000 then
-				Flag2 = false
-			else
-				Doc.inflight = nil
-				Flag2 = true
-			end
+			local ResolveResult: boolean = resolve()
 			expire()
 			local Results = {}
-			local Inflight1 = nil
+			local Inflight = nil
 			
-			for i, op1 in p5.ops do
-				local Inflight11 = nil
+			for i, Op1 in p5.ops do
+				local Inflight1 = nil
 				local OpAddResult = nil
 				
-				if op1.op == "add" then
-					OpAddResult = opAdd(op1)
-				elseif op1.op == "remove" then
-					OpAddResult = opRemove(op1)
-				elseif op1.op == "move" then
-					OpAddResult = opMove(op1)
-				elseif op1.op == "pause" then
+				if Op1.op == "add" then
+					OpAddResult = opAdd(Op1)
+				elseif Op1.op == "remove" then
+					OpAddResult = opRemove(Op1)
+				elseif Op1.op == "move" then
+					OpAddResult = opMove(Op1)
+				elseif Op1.op == "pause" then
 					if Doc.paused then
 						OpAddResult = "noop"
 					else
 						Doc.paused = true
-						Doc.pauseReason = op1.reason
+						Doc.pauseReason = Op1.reason
 						OpAddResult = "ok"
 					end
-				elseif op1.op == "resume" then
+				elseif Op1.op == "resume" then
 					if Doc.paused then
 						Doc.paused = false
 						Doc.pauseReason = nil
@@ -672,92 +657,83 @@ return function(p1)
 					else
 						OpAddResult = "noop"
 					end
-				elseif op1.op == "claim" then
+				elseif Op1.op == "claim" then
 					local OpClaimResult2
-					OpAddResult, OpClaimResult2 = opClaim(op1)
+					OpAddResult, OpClaimResult2 = opClaim(Op1)
 					
 					if OpAddResult == "busy" then
-						Inflight11 = OpClaimResult2
-					elseif OpAddResult == "ok" then
 						Inflight1 = OpClaimResult2
+					elseif OpAddResult == "ok" then
+						Inflight = OpClaimResult2
 					end
 				else
-					local Inflight2 = Doc.inflight
-					
-					if Inflight2 == nil or Inflight2.claimId ~= op1.claimId then
-						OpAddResult = "claim_not_found"
-					elseif Inflight2.state == "submitting" then
-						OpAddResult = "claim_submitting"
-					else
-						Doc.inflight = nil
-						OpAddResult = "ok"
-					end
+					OpAddResult = opRelease(Op1)
 				end
 				if OpAddResult == "ok" then
-					Flag2 = true
+					ResolveResult = true
 				end
-				local config2 = { op = i - 1, outcome = OpAddResult }
+				local Data = { op = i - 1, outcome = OpAddResult }
 				
-				if Inflight11 ~= nil then
-					config2.inflight = {
-						claimId = Inflight11.claimId,
-						itemIds = HttpService:JSONDecode(HttpService:JSONEncode(Inflight11.itemIds)),
-						state = Inflight11.state,
-						claimedAt = Inflight11.claimedAt
+				if Inflight1 ~= nil then
+					Data.inflight = {
+						claimId = Inflight1.claimId,
+						itemIds = HttpService:JSONDecode(HttpService:JSONEncode(Inflight1.itemIds)),
+						state = Inflight1.state,
+						claimedAt = Inflight1.claimedAt
 					}
 				end
-				table.insert(Results, config2)
+				table.insert(Results, Data)
 			end
-			if Flag2 then
-				Count += 1
+			if ResolveResult then
+				Version += 1
 				Flag = true
 			end
-			local Flag3 = false
+			local Flag2 = false
 			
-			for _, op in p5.ops do
-				if op.op == "add" or op.op == "resume" then
-					Flag3 = true
+			for _, Op in p5.ops do
+				if Op.op == "add" or Op.op == "resume" then
+					Flag2 = true
 				end
 			end
-			if Flag3 and typeof(p5.sessionId) == "string" then
+			if Flag2 and typeof(p5.sessionId) == "string" then
 				dispatchNext(p5.sessionId)
 			end
 			local Claim = nil
 			
-			if Inflight1 ~= nil then
+			if Inflight ~= nil then
 				local Items = {}
 				
-				for _, item in Doc.items do
-					if table.find(Inflight1.itemIds, item.id) ~= nil then
-						table.insert(Items, clone(item))
+				for _, Item in Doc.items do
+					if table.find(Inflight.itemIds, Item.id) ~= nil then
+						table.insert(Items, clone(Item))
 					end
 				end
 				Claim = {
-					claimId = Inflight1.claimId,
-					itemIds = HttpService:JSONDecode(HttpService:JSONEncode(Inflight1.itemIds)),
+					claimId = Inflight.claimId,
+					itemIds = HttpService:JSONDecode(HttpService:JSONEncode(Inflight.itemIds)),
 					items = Items
 				}
 			end
 			return {
 				status = "ok",
-				version = Count,
+				version = Version,
 				results = Results,
 				claim = Claim,
 				snapshot = snapshot()
 			}, nil
 		end,
 		beginSubmitting = function(ClaimId)
-			-- upvalues: Doc (copy), Now (copy), Total (ref), Count (ref)
+			-- upvalues: Doc (copy), Now (copy), Total (ref), Version (ref), now (copy)
 			local Inflight = Doc.inflight
 			
 			if Inflight ~= nil and Inflight.claimId == ClaimId and Inflight.state == "claimed" then
 				Inflight.state = "submitting"
-				Inflight.submittingAt = (if Now == nil then 1800000000000 else Now()) + Total
-				Count += 1
+				Inflight.submittingAt = now()
+				Version += 1
 			end
 		end,
 		submitClaim = function(ClaimId, p6)
-			-- upvalues: Doc (copy), Count (ref), accept (copy), Flag (ref)
+			-- upvalues: Doc (copy), Version (ref), accept (copy), Flag (ref)
 			local Inflight = Doc.inflight
 			
 			if Inflight == nil then
@@ -768,13 +744,13 @@ return function(p1)
 				return "claim_submitting"
 			elseif p6 == nil or p6.idle ~= false or Inflight.sendNow then
 				accept(ClaimId)
-				Count += 1
+				Version += 1
 				Flag = true
 				
 				return nil
 			else
 				Doc.inflight = nil
-				Count += 1
+				Version += 1
 				
 				return "not_idle"
 			end
@@ -789,11 +765,11 @@ return function(p1)
 		end,
 		dispatchNext = dispatchNext,
 		serverPause = function(PauseReason)
-			-- upvalues: Doc (copy), Count (ref), Flag (ref)
+			-- upvalues: Doc (copy), Version (ref), Flag (ref)
 			if not Doc.paused then
 				Doc.paused = true
 				Doc.pauseReason = PauseReason
-				Count += 1
+				Version += 1
 				Flag = true
 			end
 		end,
@@ -802,42 +778,42 @@ return function(p1)
 			return ClaimIds
 		end,
 		mutate = function(Callback: (any) -> ())
-			-- upvalues: Doc (copy), Count (ref), Flag (ref)
+			-- upvalues: Doc (copy), Version (ref), Flag (ref)
 			Callback(Doc)
-			Count += 1
+			Version += 1
 			Flag = true
 		end,
 		failNext = function(p6, p7, p8)
-			-- upvalues: config (copy)
-			table.insert(config[p6], { error = p7, times = p8 or 1 })
+			-- upvalues: Config (copy)
+			table.insert(Config[p6], { error = p7, times = p8 or 1 })
 		end,
 		contendNext = function(p6)
-			-- upvalues: Count1 (ref)
-			Count1 += p6 or 1
+			-- upvalues: Total1 (ref)
+			Total1 += p6 or 1
 		end,
 		setSession = function(Value)
 			-- upvalues: Session (ref)
 			Session = Value
 		end,
 		reset = function()
-			-- upvalues: Doc (copy), Count (ref), Flag (ref), ClaimIds (ref)
+			-- upvalues: Doc (copy), Version (ref), Flag (ref), ClaimIds (ref)
 			Doc.items = {}
 			Doc.paused = false
 			Doc.pauseReason = nil
 			Doc.inflight = nil
 			Doc.accepted = nil
 			Doc.sent = {}
-			Count = 0
+			Version = 0
 			Flag = false
 			ClaimIds = {}
 		end,
-		advance = function(Amount)
+		advance = function(p6)
 			-- upvalues: Total (ref)
-			Total += Amount
+			Total += p6
 		end,
 		requestCount = function(p6)
-			-- upvalues: config1 (copy)
-			return config1[p6]
+			-- upvalues: Config1 (copy)
+			return Config1[p6]
 		end,
 		getApplied = function()
 			-- upvalues: List (copy)

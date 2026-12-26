@@ -1,4 +1,8 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+local RoactModule = require(Parent.Roact)
 local RoactRoduxModule = require(Parent.RoactRodux)
 local ArgCheckModule = require(Parent.ArgCheck)
 local TModule = require(Parent.t)
@@ -11,7 +15,7 @@ local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local UseSignalState = require(Parent.SignalsReact).useSignalState
 local GetLegacyNavigationStore = if FFlagSignalsNavP3gAvatarExperience then require(Parent.NavigationRodux).GetLegacyNavigationStore else nil
-local AvatarExperienceImpressionsDetector: (any) -> any = require(Parent.Roact).PureComponent:extend("AvatarExperienceImpressionsDetector")
+local AvatarExperienceImpressionsDetector: (any) -> any = RoactModule.PureComponent:extend("AvatarExperienceImpressionsDetector")
 
 local function _(p1)
 	-- upvalues: FFlagUseNavigationSelectors (copy), Selectors (copy)
@@ -78,7 +82,8 @@ function AvatarExperienceImpressionsDetector._isInstanceVisible(p1, Frame: Frame
 		if IsXBelow and IsYBelow then
 			return true
 		end
-		local MinResultDelta = NewAbsolutePosition1:Min(ViewPortBounds.max) - AbsolutePosition:Max(ViewPortBounds.min)
+		local MaxResult = AbsolutePosition:Max(ViewPortBounds.min)
+		local MinResultDelta = NewAbsolutePosition1:Min(ViewPortBounds.max) - MaxResult
 		local IsXAbove = MinResultDelta.X >= ScaledMaxDelta.X
 		
 		if IsYBelow and IsXAbove then
@@ -102,7 +107,9 @@ function AvatarExperienceImpressionsDetector._calculateImpressions(p1)
 		if not p1.props.pageFilter(p1.props.currentPage) then return end
 	elseif FFlagSignalsNavP3gAvatarExperience then
 		if not p1.props.pageEligible then return end
-	elseif p1.props.appPage ~= p1.props.currentPage then return end
+	elseif p1.props.appPage ~= p1.props.currentPage then
+		return
+	end
 	local Current = p1.props.parentRef and p1.props.parentRef.current
 	
 	if not Current or not p1:_isInstanceVisible(Current) then return end
@@ -141,8 +148,6 @@ function AvatarExperienceImpressionsDetector._requestImpressions(p2)
 			p2.nextImpressionTick = nil
 			p2:_calculateImpressions()
 		end)
-		
-		return
 	else
 		p2.nextImpressionTick = nil
 		p2:_calculateImpressions()
@@ -179,18 +184,20 @@ function AvatarExperienceImpressionsDetector.didUpdate(p2, _, _)
 end
 
 if FFlagSignalsNavP3gAvatarExperience then
+	local AvatarExperienceImpressionsDetector1 = AvatarExperienceImpressionsDetector
+	
 	AvatarExperienceImpressionsDetector = function(p2)
-		-- upvalues: GetLegacyNavigationStore (copy), UseSignalState (copy), ReactModule (copy), AvatarExperienceImpressionsDetector (copy), CryoModule (copy)
+		-- upvalues: GetLegacyNavigationStore (copy), UseSignalState (copy), ReactModule (copy), AvatarExperienceImpressionsDetector1 (copy), CryoModule (copy)
 		local CurrentPage = UseSignalState(GetLegacyNavigationStore(false).getCurrentPageName)
 		
-		return ReactModule.createElement(AvatarExperienceImpressionsDetector, CryoModule.Dictionary.union(p2, if p2.pageFilter then { currentPage = CurrentPage } else { pageEligible = p2.appPage == CurrentPage }))
+		return ReactModule.createElement(AvatarExperienceImpressionsDetector1, CryoModule.Dictionary.union(p2, if p2.pageFilter then { currentPage = CurrentPage } else { pageEligible = p2.appPage == CurrentPage }))
 	end
 	
 	return AvatarExperienceImpressionsDetector
 else
 	return (RoactRoduxModule.connect(function(p2, _)
 		-- upvalues: FFlagUseNavigationSelectors (copy), Selectors (copy)
-		local t = {}
+		local T = {}
 		local SelectCurrentPageNameResult = nil
 		
 		if FFlagUseNavigationSelectors then
@@ -200,8 +207,8 @@ else
 			local HistoryEntry = History[#History]
 			SelectCurrentPageNameResult = HistoryEntry[#HistoryEntry].name
 		end
-		t.currentPage = SelectCurrentPageNameResult
+		T.currentPage = SelectCurrentPageNameResult
 		
-		return t
+		return T
 	end)(AvatarExperienceImpressionsDetector))
 end

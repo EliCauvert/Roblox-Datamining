@@ -1,13 +1,18 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local SduiBuilderModule = require(SduiCoreSystem.SduiBuilder)
+local SduiBuilderTypesModule = require(SduiCoreSystem.SduiBuilderTypes)
 local _ = require(SduiCoreSystem.SduiComponentType)
 local SduiConditionalPropWrapperModule = require(SduiCoreSystem.ConditionalProps.SduiConditionalPropWrapper)
+local SduiConfigTypesModule = require(SduiCoreSystem.SduiConfigTypes)
 local SduiErrorsModule = require(SduiCoreSystem.SduiErrors)
 local SduiErrorType = SduiErrorsModule.SduiErrorType
-local SduiBuilderProcessingPhase = require(SduiCoreSystem.SduiBuilderTypes).SduiBuilderProcessingPhase
+local SduiBuilderProcessingPhase = SduiBuilderTypesModule.SduiBuilderProcessingPhase
 local CompareSduiPropsModule = require(SduiCoreSystem.compareSduiProps)
 local CompareSduiAnalyticsContextModule = require(SduiCoreSystem.compareSduiAnalyticsContext)
 local SduiCompatModule = require(Parent.SduiCompat)
@@ -15,10 +20,10 @@ local MapServerBindingPropsFunction = SduiCompatModule.mapServerBindingProps
 local ServerBindingPropMap = SduiCompatModule.ServerBindingPropMap
 local ParsePropsModule = require(SduiCoreSystem.parseProps)
 local ValidateInterfaceModule = require(SduiCoreSystem.validateInterface)
-local UiComponentInterface = require(SduiCoreSystem.SduiConfigTypes).UiComponentInterface
+local UiComponentInterface = SduiConfigTypesModule.UiComponentInterface
 local SduiUsageRecorderModule = require(SduiCoreSystem.Analytics.SduiUsageRecorder)
 local RecordV1ComponentUsageModule = require(SduiCoreSystem.Analytics.recordV1ComponentUsage)
-local t = {}
+local T = {}
 local v1 = nil
 
 local function SduiErrorComponent(_)
@@ -30,7 +35,7 @@ local function SduiErrorComponent(_)
 end
 
 local MemoResult = ReactModule.memo(function(p1)
-	-- upvalues: SduiBuilderProcessingPhase (copy), ReactModule (copy), SduiBuilderModule (copy), CompareSduiAnalyticsContextModule (copy), SduiErrorType (copy), SduiErrorComponent (copy), CryoModule (copy), t (copy), MapServerBindingPropsFunction (copy), ServerBindingPropMap (copy), ParsePropsModule (copy), ValidateInterfaceModule (copy), v1 (ref)
+	-- upvalues: SduiBuilderProcessingPhase (copy), ReactModule (copy), SduiBuilderModule (copy), CompareSduiAnalyticsContextModule (copy), SduiErrorType (copy), SduiErrorComponent (copy), CryoModule (copy), T (copy), MapServerBindingPropsFunction (copy), ServerBindingPropMap (copy), ParsePropsModule (copy), ValidateInterfaceModule (copy), v1 (ref)
 	local Processed = p1.componentConfig.__processed
 	local Render = if Processed then SduiBuilderProcessingPhase.Render else SduiBuilderProcessingPhase.Lazy
 	local ComponentConfig = p1.componentConfig
@@ -74,14 +79,14 @@ local MemoResult = ReactModule.memo(function(p1)
 		return ReactModule.createElement(SduiErrorComponent)
 	end
 	Instrumentation:startTimerFlow("ParseProps")
-	local JoinResult = CryoModule.Dictionary.join(ComponentConfig.props or t, ConditionalProps or t)
+	local JoinResult = CryoModule.Dictionary.join(ComponentConfig.props or T, ConditionalProps or T)
 	
 	if not Processed then
 		local MapServerBindingPropsResult, MapServerBindingPropsResult2 = MapServerBindingPropsFunction(JoinResult, ServerBindingPropMap)
 		
 		if MapServerBindingPropsResult then
-			for i, value in MapServerBindingPropsResult do
-				JoinResult[i] = value
+			for i, Value in MapServerBindingPropsResult do
+				JoinResult[i] = Value
 			end
 		end
 		if MapServerBindingPropsResult2 then
@@ -121,15 +126,15 @@ local MemoResult = ReactModule.memo(function(p1)
 		end
 	end
 	Instrumentation:stopTimerFlow("ParseProps", SduiContext)
-	local T = if ComponentConfig.children then {} else nil
+	local T1 = if ComponentConfig.children then {} else nil
 	
 	if ComponentConfig.children then
-		assert(T, "reactChildren must exist")
+		assert(T1, "reactChildren must exist")
 		
-		for Index, child in ComponentConfig.children do
-			local Text: string = `{child.componentType}_{Index}`
-			T[Text] = ReactModule.createElement(v1, {
-				componentConfig = child,
+		for Index, Child in ComponentConfig.children do
+			local Text: string = `{Child.componentType}_{Index}`
+			T1[Text] = ReactModule.createElement(v1, {
+				componentConfig = Child,
 				sduiContext = SduiContext,
 				parentAnalyticsContext = Current,
 				extraLocalProps = { index = Index, layoutOrder = Index },
@@ -139,7 +144,7 @@ local MemoResult = ReactModule.memo(function(p1)
 	end
 	Instrumentation:stopTimerFlow("BuildPropsAndChildren", SduiContext)
 	
-	return ReactModule.createElement(Component, JoinResult, T)
+	return ReactModule.createElement(Component, JoinResult, T1)
 end, CompareSduiPropsModule)
 
 v1 = function(p2)
@@ -168,15 +173,19 @@ v1 = function(p2)
 		p2.componentConfig.__usageRecorded = true
 		SduiUsageRecorderModule.scheduleFlush()
 	end
-	return if p2.componentConfig.conditionalProps then ReactModule.createElement(SduiConditionalPropWrapperModule, {
-		wrappedComponent = MemoResult,
-		sduiContext = p2.sduiContext,
-		parentAnalyticsContext = p2.parentAnalyticsContext,
-		extraLocalProps = p2.extraLocalProps,
-		componentConfig = p2.componentConfig,
-		debugName = p2.debugName,
-		localAnalyticsData = p2.localAnalyticsData
-	}) else ReactModule.createElement(MemoResult, p2)
+	if p2.componentConfig.conditionalProps then
+		return ReactModule.createElement(SduiConditionalPropWrapperModule, {
+			wrappedComponent = MemoResult,
+			sduiContext = p2.sduiContext,
+			parentAnalyticsContext = p2.parentAnalyticsContext,
+			extraLocalProps = p2.extraLocalProps,
+			componentConfig = p2.componentConfig,
+			debugName = p2.debugName,
+			localAnalyticsData = p2.localAnalyticsData
+		})
+	else
+		return ReactModule.createElement(MemoResult, p2)
+	end
 end
 
 return ReactModule.memo(v1, CompareSduiPropsModule)

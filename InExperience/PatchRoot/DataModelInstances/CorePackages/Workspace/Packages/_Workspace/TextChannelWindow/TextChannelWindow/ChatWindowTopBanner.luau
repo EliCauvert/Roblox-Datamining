@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent
 local ReactModule = require(Parent.React)
 local UseEventConnectionFunction = require(Parent.ReactUtils).useEventConnection
@@ -10,7 +13,7 @@ local Constants = ChatLineReportingModule.Constants
 local UseInExperienceLocalizationFunction = require(Parent.ChatUIPrimitives).Hooks.useInExperienceLocalization
 local UseDismissOnEscapeOrMenuFunction = require(Parent.ChatUIPrimitives).Hooks.useDismissOnEscapeOrMenu
 local ReportMenuFocusRootModule = require(script.Parent.ReportMenuFocusRoot)
-local config = {
+local SelectionBehaviorInfo = {
 	SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
@@ -28,14 +31,14 @@ local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local function mapMessagesForReport(MessagesSignalResult, TextChannel)
 	local Buffer = table.create(#MessagesSignalResult)
 	
-	for _, value in MessagesSignalResult do
-		if value.messageType == "user" then
+	for _, Value in MessagesSignalResult do
+		if Value.messageType == "user" then
 			table.insert(Buffer, {
-				userId = value.senderUserId,
-				text = value.content,
+				userId = Value.senderUserId,
+				text = Value.content,
 				textChannel = TextChannel,
-				messageId = value.messageId,
-				prefixText = value.prefixText
+				messageId = Value.messageId,
+				prefixText = Value.prefixText
 			})
 		end
 	end
@@ -43,7 +46,7 @@ local function mapMessagesForReport(MessagesSignalResult, TextChannel)
 end
 
 local function TopBannerView(p1)
-	-- upvalues: UseDismissOnEscapeOrMenuFunction (copy), ReactModule (copy), Constants (copy), Menu (copy), InputSize (copy), PopoverSide (copy), PopoverAlign (copy), config (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy)
+	-- upvalues: UseDismissOnEscapeOrMenuFunction (copy), ReactModule (copy), Constants (copy), Menu (copy), InputSize (copy), PopoverSide (copy), PopoverAlign (copy), SelectionBehaviorInfo (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy)
 	UseDismissOnEscapeOrMenuFunction(p1.focusNavEnabled == true and p1.isOpen, p1.onPressedOutside)
 	
 	return ReactModule.createElement("Frame", {
@@ -60,7 +63,7 @@ local function TopBannerView(p1)
 			onPressedOutside = p1.onPressedOutside,
 			Position = UDim2.new(1, Constants.IconButtonPositionXOffset, 0, 0),
 			ref = if p1.focusNavEnabled then p1.menuContentRef else nil,
-			selectionGroup = if p1.focusNavEnabled then config else nil
+			selectionGroup = if p1.focusNavEnabled then SelectionBehaviorInfo else nil
 		}, {
 			Button = ReactModule.createElement(View, {
 				tag = "align-x-center align-y-center radius-medium",
@@ -123,8 +126,17 @@ return ReactModule.memo(function(p1)
 	end)
 	local FeatureReportAbuseActionEnterChatLineReporting = UseInExperienceLocalizationResult("Feature.ReportAbuse.Action.EnterChatLineReporting")
 	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy), UseStateResult (copy)
+		UseStateResult2(not UseStateResult)
+	end, { UseStateResult })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy)
+		UseStateResult2(false)
+	end, {})
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), ChatLineReportRoot (upval), mapMessagesForReport (upval), UseStateResult2 (copy)
-		ChatLineReportRoot.initialize((mapMessagesForReport(if p1.messagesSignal then p1.messagesSignal(false) else {}, p1.targetChannel)))
+		local MessagesSignalResult = if p1.messagesSignal then p1.messagesSignal(false) else {}
+		ChatLineReportRoot.initialize((mapMessagesForReport(MessagesSignalResult, p1.targetChannel)))
 		UseStateResult2(false)
 	end, { p1.messagesSignal, p1.targetChannel })
 	
@@ -132,27 +144,21 @@ return ReactModule.memo(function(p1)
 		ZIndex = p1.ZIndex,
 		isOpen = UseStateResult,
 		items = ReactModule.useMemo(function()
-			-- upvalues: IconName (upval), FeatureReportAbuseActionEnterChatLineReporting (copy), UseResult (copy)
+			-- upvalues: IconName (upval), FeatureReportAbuseActionEnterChatLineReporting (copy), UseResult2 (copy)
 			return {
 				{
 					id = "report",
 					icon = IconName.SpeechBubbleExclamation,
 					text = FeatureReportAbuseActionEnterChatLineReporting,
-					onActivated = UseResult
+					onActivated = UseResult2
 				}
 			}
 		end, {
 			FeatureReportAbuseActionEnterChatLineReporting,
-			UseResult
+			UseResult2
 		}),
-		onTriggerActivated = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2 (copy), UseStateResult (copy)
-			UseStateResult2(not UseStateResult)
-		end, { UseStateResult }),
-		onPressedOutside = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2 (copy)
-			UseStateResult2(false)
-		end, {}),
+		onTriggerActivated = UseResult,
+		onPressedOutside = UseResult1,
 		focusNavEnabled = p1.focusNavEnabled,
 		onOpenChanged = p1.onOpenChanged
 	})

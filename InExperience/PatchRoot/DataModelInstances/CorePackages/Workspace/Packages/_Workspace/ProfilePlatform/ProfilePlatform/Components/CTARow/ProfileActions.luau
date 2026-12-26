@@ -1,14 +1,18 @@
-﻿local CallActionModule = require(script.CallAction)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local CallActionModule = require(script.CallAction)
 local PlayExperienceActionModule = require(script.PlayExperienceAction)
 local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+local Parent = ProfilePlatform.Parent
 local _ = require(ProfilePlatform.Common.Enums)
 local _ = require(ProfilePlatform.Components.CTARow.Types)
 local SupportedProfileTypesModule = require(script.SupportedProfileTypes)
-local SharedFlagsModule = require(ProfilePlatform.Parent.SharedFlags)
-local FFlagFriendsCallingClientGateDEV = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagFriendsCallingClientGateDev = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
 local FFlagJoinabilityCTARefactor = SharedFlagsModule.FFlagJoinabilityCTARefactor
 local FFlagDisableProfilePlayExperienceActionModule = require(ProfilePlatform.Flags.FFlagDisableProfilePlayExperienceAction)
-local t = {}
+local T = {}
 local List = {
 	require(script.AcceptFriendRequestActions), require(script.AddFriendActions),
 	require(script.BlockActions), require(script.ChatAction),
@@ -24,13 +28,13 @@ local List = {
 	require(script.ViewAboutAction), (require(script.ViewPlatformProfileAction))
 }
 
-if FFlagFriendsCallingClientGateDEV then
+if FFlagFriendsCallingClientGateDev then
 	table.insert(List, CallActionModule)
 end
 if FFlagJoinabilityCTARefactor and not FFlagDisableProfilePlayExperienceActionModule then
 	table.insert(List, PlayExperienceActionModule)
 end
-local function _(Value, Callback)
+local function withValidation(Value, Callback)
 	-- upvalues: SupportedProfileTypesModule (copy)
 	return function(p1)
 		-- upvalues: Callback (copy), Value (copy), SupportedProfileTypesModule (upval)
@@ -48,29 +52,29 @@ local function _(Value, Callback)
 	end
 end
 
-for _, value in List do
-	for i, value1 in value do
-		assert(t[i] == nil, "Duplicate ProfileAction key: " .. tostring(i))
+for _, Value in List do
+	for i, Value1 in Value do
+		assert(T[i] == nil, "Duplicate ProfileAction key: " .. tostring(i))
 		
-		t[i] = function(p1)
-			-- upvalues: value1 (copy), i (copy), SupportedProfileTypesModule (copy)
-			local CallbackResult = value1(p1)
+		T[i] = function(p1)
+			-- upvalues: Value1 (copy), i (copy), SupportedProfileTypesModule (copy)
+			local CallbackResult = Value1(p1)
 			
 			if CallbackResult ~= nil then
 				assert(type(CallbackResult.onActivated) == "table", i .. " has onActivated as " .. type(CallbackResult.onActivated) .. ", expected table")
 				
-				for i in CallbackResult.onActivated do
-					local SupportedProfileTypesModuleEntry = SupportedProfileTypesModule[i]
-					assert(SupportedProfileTypesModuleEntry and table.find(SupportedProfileTypesModuleEntry, i), i .. " has onActivated for " .. tostring(i) .. " but is missing from SupportedProfileTypes")
+				for i1 in CallbackResult.onActivated do
+					local SupportedProfileTypesModuleEntry = SupportedProfileTypesModule[i1]
+					assert(SupportedProfileTypesModuleEntry and table.find(SupportedProfileTypesModuleEntry, i), i .. " has onActivated for " .. tostring(i1) .. " but is missing from SupportedProfileTypes")
 				end
 			end
 			return CallbackResult
 		end
 	end
 end
-for i1, value2 in SupportedProfileTypesModule do
-	for _, value3 in value2 do
-		assert(t[value3] ~= nil, value3 .. " is listed in SupportedProfileTypes for " .. tostring(i1) .. " but has no matching factory")
+for i1, Value2 in SupportedProfileTypesModule do
+	for _, Value3 in Value2 do
+		assert(T[Value3] ~= nil, Value3 .. " is listed in SupportedProfileTypes for " .. tostring(i1) .. " but has no matching factory")
 	end
 end
-return t
+return T

@@ -1,11 +1,11 @@
-﻿local AvatarExperienceActionsModule = { ClearScreens = "ClearScreens" }
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
 
-function AvatarExperienceActionsModule.clearScreens(RouteNames)
-	-- upvalues: AvatarExperienceActionsModule (copy)
-	return {
-		type = AvatarExperienceActionsModule.ClearScreens,
-		routeNames = RouteNames
-	}
+local Module = { ClearScreens = "ClearScreens" }
+
+function Module.clearScreens(RouteNames)
+	-- upvalues: Module (copy)
+	return { type = Module.ClearScreens, routeNames = RouteNames }
 end
 
-return AvatarExperienceActionsModule
+return Module

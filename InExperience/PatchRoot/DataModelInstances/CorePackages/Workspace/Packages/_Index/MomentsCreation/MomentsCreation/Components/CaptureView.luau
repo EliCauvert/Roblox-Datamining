@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.2ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local RunService = game:GetService("RunService")
 local BuilderIconsModule = require(Parent.BuilderIcons)
@@ -63,8 +66,6 @@ local function VideoPreviewSurface(p1)
 		end
 		if Music == nil and not UserMuted then
 			FadeVolumeModule(Current, if IsDucking then 1 * GetTtsDuckScalarModule() else 1)
-			
-			return
 		else
 			FadeVolumeModule(Current, 0, true)
 		end
@@ -149,8 +150,8 @@ local function VideoPreviewSurface(p1)
 		
 		return function()
 			-- upvalues: Connections (copy), Preview (upval)
-			for _, connection in Connections do
-				connection:Disconnect()
+			for _, Connection in Connections do
+				Connection:Disconnect()
 			end
 			Preview.bindEngine(nil)
 		end
@@ -239,8 +240,6 @@ return function(p2)
 				v1 = nil
 				UseStateResult2(v2)
 				DelayedThread = task.delay(0.2, onWindowElapsed)
-				
-				return
 			else
 				DelayedThread = nil
 			end
@@ -253,8 +252,6 @@ return function(p2)
 			if DelayedThread == nil then
 				UseStateResult2(Capture)
 				DelayedThread = task.delay(0.2, onWindowElapsed)
-				
-				return
 			else
 				v1 = Capture
 				Flag = true
@@ -271,34 +268,40 @@ return function(p2)
 		end
 	end, { p2.preview })
 	
-	return if UseStateResult == nil then ReactModule.createElement(View, {
-		tag = "size-full radius-large bg-shift-200",
-		onAbsoluteSizeChanged = p2.onAbsoluteSizeChanged
-	}, {
-		EmptyState = ReactModule.createElement(Icon, {
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			name = BuilderIconsModule.Icon.Image,
-			Position = UDim2.fromScale(0.5, 0.5),
-			size = UseTokensResult.Size.Size_1200,
-			style = UseTokensResult.Color.Shift.Shift_400
+	if UseStateResult == nil then
+		return ReactModule.createElement(View, {
+			tag = "size-full radius-large bg-shift-200",
+			onAbsoluteSizeChanged = p2.onAbsoluteSizeChanged
+		}, {
+			EmptyState = ReactModule.createElement(Icon, {
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				name = BuilderIconsModule.Icon.Image,
+				Position = UDim2.fromScale(0.5, 0.5),
+				size = UseTokensResult.Size.Size_1200,
+				style = UseTokensResult.Color.Shift.Shift_400
+			})
 		})
-	}) elseif UseStateResult.CaptureType == Enum.CaptureType.Video then ReactModule.createElement(View, {
-		tag = "size-full",
-		onAbsoluteSizeChanged = p2.onAbsoluteSizeChanged
-	}, {
-		Preview = ReactModule.createElement(VideoPreviewSurface, {
+	elseif UseStateResult.CaptureType == Enum.CaptureType.Video then
+		return ReactModule.createElement(View, {
+			tag = "size-full",
+			onAbsoluteSizeChanged = p2.onAbsoluteSizeChanged
+		}, {
+			Preview = ReactModule.createElement(VideoPreviewSurface, {
+				preview = p2.preview,
+				capture = UseStateResult,
+				scaleType = p2.scaleType,
+				timeLength = UseStateResult.TimeLength or 0,
+				onResolutionChanged = p2.onResolutionChanged,
+				ttsAudio = p2.ttsAudio
+			}, p2.children)
+		})
+	else
+		return ReactModule.createElement(ScreenshotPreviewSurface, {
 			preview = p2.preview,
 			capture = UseStateResult,
 			scaleType = p2.scaleType,
-			timeLength = UseStateResult.TimeLength or 0,
-			onResolutionChanged = p2.onResolutionChanged,
+			onAbsoluteSizeChanged = p2.onAbsoluteSizeChanged,
 			ttsAudio = p2.ttsAudio
 		}, p2.children)
-	}) else ReactModule.createElement(ScreenshotPreviewSurface, {
-		preview = p2.preview,
-		capture = UseStateResult,
-		scaleType = p2.scaleType,
-		onAbsoluteSizeChanged = p2.onAbsoluteSizeChanged,
-		ttsAudio = p2.ttsAudio
-	}, p2.children)
+	end
 end

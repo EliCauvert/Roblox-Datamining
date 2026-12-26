@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -45,18 +48,40 @@ local function GameConfigurationListItem(Frame: Frame)
 		testId = Frame.testId
 	})
 	
-	return if IsIsDisabled then ReactModule.createElement("CanvasGroup", {
-		BackgroundTransparency = 1,
-		GroupTransparency = 0.5,
-		LayoutOrder = Frame.LayoutOrder,
-		Size = UDim2.new(1, 0, 0, 0),
-		AutomaticSize = Enum.AutomaticSize.Y
-	}, { Item = Element }) else Element
+	if IsIsDisabled then
+		return ReactModule.createElement("CanvasGroup", {
+			BackgroundTransparency = 1,
+			GroupTransparency = 0.5,
+			LayoutOrder = Frame.LayoutOrder,
+			Size = UDim2.new(1, 0, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y
+		}, { Item = Element })
+	else
+		return Element
+	end
 end
 
 return function(p1)
 	-- upvalues: ReactModule (copy), GameConfigurationListItem (copy), FFlagBuildExperienceConfigurationRowTelemetryModule (copy), View (copy), Text (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), List (copy), InputSize (copy)
 	local TestId = p1.testId or "game-configuration-list"
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), ReactModule (upval), GameConfigurationListItem (upval), FFlagBuildExperienceConfigurationRowTelemetryModule (upval), TestId (copy)
+		local Elements = {}
+		
+		for LayoutOrder, Row in p1.rows do
+			Elements[Row.id] = ReactModule.createElement(GameConfigurationListItem, {
+				LayoutOrder = LayoutOrder,
+				row = Row,
+				onRowActivated = if FFlagBuildExperienceConfigurationRowTelemetryModule then p1.onRowActivated else nil,
+				testId = `{TestId}-row-{Row.id}`
+			})
+		end
+		return Elements
+	end, {
+		p1.rows,
+		TestId,
+		if FFlagBuildExperienceConfigurationRowTelemetryModule then p1.onRowActivated else nil
+	})
 	
 	return ReactModule.createElement(View, {
 		tag = "col gap-medium size-full-0 auto-y",
@@ -86,23 +111,6 @@ return function(p1)
 			LayoutOrder = if FFlagBuildExperienceSuggestedContentRatingModule and p1.beforeRows ~= nil then 3 else 2,
 			hasDivider = { hasDivider = true, isInset = false },
 			size = InputSize.Medium
-		}, (ReactModule.useMemo(function()
-			-- upvalues: p1 (copy), ReactModule (upval), GameConfigurationListItem (upval), FFlagBuildExperienceConfigurationRowTelemetryModule (upval), TestId (copy)
-			local Elements = {}
-			
-			for LayoutOrder, row in p1.rows do
-				Elements[row.id] = ReactModule.createElement(GameConfigurationListItem, {
-					LayoutOrder = LayoutOrder,
-					row = row,
-					onRowActivated = if FFlagBuildExperienceConfigurationRowTelemetryModule then p1.onRowActivated else nil,
-					testId = `{TestId}-row-{row.id}`
-				})
-			end
-			return Elements
-		end, {
-			p1.rows,
-			TestId,
-			if FFlagBuildExperienceConfigurationRowTelemetryModule then p1.onRowActivated else nil
-		})))
+		}, UseMemoResult)
 	})
 end

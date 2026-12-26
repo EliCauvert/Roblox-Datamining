@@ -1,4 +1,7 @@
-﻿local AdService = game:GetService("AdService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local AdService = game:GetService("AdService")
 local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local Parent = script.Parent
@@ -19,19 +22,18 @@ local function initializeImmersiveAds()
 	local AdGuiInteractivityControls = Instance.new("Folder")
 	AdGuiInteractivityControls.Name = "AdGuiInteractivityControls"
 	AdGuiInteractivityControls.Parent = CoreGui
-	local t = {}
+	local T = {}
 	AdService.adGuiRegisterUI:Connect(function(AdGui)
-		-- upvalues: t (copy), RoactModule (upval), AdsInteractivityControlsModule (upval), AdGuiInteractivityControls (copy)
+		-- upvalues: T (copy), RoactModule (upval), AdsInteractivityControlsModule (upval), AdGuiInteractivityControls (copy)
 		if not AdGui:IsA("AdGui") then return end
-		if not t[AdGui] then
-			t[AdGui] = RoactModule.mount(RoactModule.createElement("Folder", nil, (RoactModule.createElement(AdsInteractivityControlsModule, { adGui = AdGui }))), AdGuiInteractivityControls, "AdsInteractivityControls")
+		if not T[AdGui] then
+			local Element = RoactModule.createElement(AdsInteractivityControlsModule, { adGui = AdGui })
+			T[AdGui] = RoactModule.mount(RoactModule.createElement("Folder", nil, Element), AdGuiInteractivityControls, "AdsInteractivityControls")
 			AdGui.Destroying:Connect(function()
-				-- upvalues: RoactModule (upval), t (upval), AdGui (copy)
-				RoactModule.unmount(t[AdGui])
-				t[AdGui] = nil
+				-- upvalues: RoactModule (upval), T (upval), AdGui (copy)
+				RoactModule.unmount(T[AdGui])
+				T[AdGui] = nil
 			end)
-			
-			return
 		end
 	end)
 	AdService:SetAdGuiInteractivityHandlerInitialized()

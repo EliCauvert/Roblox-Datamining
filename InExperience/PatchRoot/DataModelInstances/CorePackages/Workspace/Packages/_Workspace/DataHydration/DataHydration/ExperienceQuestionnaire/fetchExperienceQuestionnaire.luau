@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local UrlBase = require(Parent.UrlBuilder).UrlBase
@@ -7,46 +10,46 @@ local _ = require(script.Parent.ExperienceQuestionnaireStoreTypes)
 local FetchFunction = HttpClientModule.fetch
 local AsPromiseFunction = HttpClientModule.asPromise
 
-local function _(p1)
+local function resolveBase(p1)
 	-- upvalues: UrlBase (copy)
-	local P0 = p1 or {}
+	local p2 = p1 or {}
 	
-	return P0.network, P0.baseUrl or UrlBase.APIS
+	return p2.network, p2.baseUrl or UrlBase.APIS
 end
 
-local _ = function(p1)
+local function resolveMutatingNetwork(p1) --[[ Line: 25 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy)
 	return (p1 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())
 end
 
 local function get(p1, EligibilityName, AnalyticsKey)
 	-- upvalues: UrlBase (copy), FetchFunction (copy), AsPromiseFunction (copy)
-	local P2 = p1 or {}
+	local p2 = p1 or {}
 	
 	return AsPromiseFunction((FetchFunction({
 		method = "GET",
-		network = P2.network,
-		url = (P2.baseUrl or UrlBase.APIS) .. "/experience-questionnaire/v1" .. EligibilityName,
+		network = p2.network,
+		url = (p2.baseUrl or UrlBase.APIS) .. "/experience-questionnaire/v1" .. EligibilityName,
 		analyticsKey = AnalyticsKey,
-		decode = function(p2)
-			return p2
+		decode = function(p3)
+			return p3
 		end
 	})))
 end
 
 local function post(p1, SubmissionsName, Body, AnalyticsKey)
-	-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy)
-	local P6 = p1 or {}
-	local _ = P6.network
+	-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy), resolveMutatingNetwork (copy)
+	local p2 = p1 or {}
+	local _ = p2.network
 	
 	return AsPromiseFunction((FetchFunction({
 		method = "POST",
-		network = (p1 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()),
-		url = (P6.baseUrl or UrlBase.APIS) .. "/experience-questionnaire/v1" .. SubmissionsName,
+		network = resolveMutatingNetwork(p1),
+		url = (p2.baseUrl or UrlBase.APIS) .. "/experience-questionnaire/v1" .. SubmissionsName,
 		body = Body,
 		analyticsKey = AnalyticsKey,
-		decode = function(p2)
-			return p2
+		decode = function(p3)
+			return p3
 		end
 	})))
 end

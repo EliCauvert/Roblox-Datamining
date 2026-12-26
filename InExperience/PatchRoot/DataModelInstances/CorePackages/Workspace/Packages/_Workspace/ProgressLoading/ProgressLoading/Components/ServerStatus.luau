@@ -1,4 +1,7 @@
-﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local Parent = ProgressLoading.Parent
 local CoreGui = game:GetService("CoreGui")
 local ExperienceService = game:GetService("ExperienceService")
@@ -21,14 +24,22 @@ local function getStoreJoinState(p1)
 	-- upvalues: GetLoadingScreenStoreModule (copy)
 	local LoadingScreenStoreModule = GetLoadingScreenStoreModule(p1)
 	
-	return if p1 and LoadingScreenStoreModule and LoadingScreenStoreModule.getJoinState then LoadingScreenStoreModule.getJoinState(p1) else ""
+	if p1 and LoadingScreenStoreModule and LoadingScreenStoreModule.getJoinState then
+		return LoadingScreenStoreModule.getJoinState(p1)
+	else
+		return ""
+	end
 end
 
 local function getStoreServerStatusText(p1)
 	-- upvalues: GetLoadingScreenStoreModule (copy)
 	local LoadingScreenStoreModule = GetLoadingScreenStoreModule(p1)
 	
-	return if p1 and LoadingScreenStoreModule and LoadingScreenStoreModule.getServerStatusText then LoadingScreenStoreModule.getServerStatusText(p1) else ""
+	if p1 and LoadingScreenStoreModule and LoadingScreenStoreModule.getServerStatusText then
+		return LoadingScreenStoreModule.getServerStatusText(p1)
+	else
+		return ""
+	end
 end
 
 return ReactModule.memo(function(p1)
@@ -40,7 +51,7 @@ return ReactModule.memo(function(p1)
 		joinNewServer = "InGame.ConnectionError.Action.JoinNewServer"
 	})
 	local UseRefResult = ReactModule.useRef(0)
-	local UseRefResult1 = ReactModule.useRef(1e999)
+	local UseRefResult1 = ReactModule.useRef(math.huge)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), GuiService (upval)
 		if UseRefResult.current == 0 then
@@ -53,7 +64,7 @@ return ReactModule.memo(function(p1)
 			GuiService:ShowStatsBasedOnInputString("ConnectionHealth")
 		end
 		UseRefResult.current = 0
-		UseRefResult1.current = 1e999
+		UseRefResult1.current = math.huge
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), UseResult (copy)

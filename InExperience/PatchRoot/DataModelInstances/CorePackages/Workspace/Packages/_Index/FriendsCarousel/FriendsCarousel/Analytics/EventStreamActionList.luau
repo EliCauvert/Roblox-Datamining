@@ -1,6 +1,10 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script.Parent.Parent
+local Parent1 = Parent.Parent
 local EventNamesModule = require(script.Parent.EventNames)
-local SocialLuaAnalyticsModule = require(Parent.Parent.SocialLuaAnalytics)
+local SocialLuaAnalyticsModule = require(Parent1.SocialLuaAnalytics)
 local Enums = SocialLuaAnalyticsModule.Analytics.Enums
 local Contexts = Enums.Contexts
 local EventTypes = Enums.EventTypes

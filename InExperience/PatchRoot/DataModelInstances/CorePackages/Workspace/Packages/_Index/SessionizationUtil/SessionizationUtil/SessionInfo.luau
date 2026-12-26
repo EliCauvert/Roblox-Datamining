@@ -1,21 +1,25 @@
-﻿local SessionService = game:GetService("SessionService")
-local SessionType = require(script:FindFirstAncestor("SessionizationUtil").Parent.RobloxAppSessionization).SessionType
-local SessionInfoModule = {}
-SessionInfoModule.__index = SessionInfoModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
 
-function SessionInfoModule.new(Level, SessionId, TagName, CreationTimestamp, p1)
-	-- upvalues: SessionInfoModule (copy)
-	local self = setmetatable({}, SessionInfoModule)
-	self.level = Level
-	self.sessionId = SessionId
-	self.tagName = TagName
-	self.creationTimestamp = CreationTimestamp
-	self.metadata = p1 or {}
+local Parent = script:FindFirstAncestor("SessionizationUtil").Parent
+local SessionService = game:GetService("SessionService")
+local SessionType = require(Parent.RobloxAppSessionization).SessionType
+local Module = {}
+Module.__index = Module
+
+function Module.new(Level, SessionId, TagName, CreationTimestamp, p1)
+	-- upvalues: Module (copy)
+	local Meta = setmetatable({}, Module)
+	Meta.level = Level
+	Meta.sessionId = SessionId
+	Meta.tagName = TagName
+	Meta.creationTimestamp = CreationTimestamp
+	Meta.metadata = p1 or {}
 	
-	return self
+	return Meta
 end
 
-function SessionInfoModule:__tostring(): string
+function Module:__tostring(): string
 	local Count = 0
 	
 	for _ in pairs(self.metadata) do
@@ -24,8 +28,8 @@ function SessionInfoModule:__tostring(): string
 	return string.format("SessionInfo{level=%s, sessionId=%s, tagName=%s, creationTimestamp=%s, metadata_count=%d}", tostring(self.level), tostring(self.sessionId), tostring(self.tagName), tostring(self.creationTimestamp), Count)
 end
 
-function SessionInfoModule.getSessionByLevel(Level)
-	-- upvalues: SessionType (copy), SessionService (copy), SessionInfoModule (copy)
+function Module.getSessionByLevel(Level)
+	-- upvalues: SessionType (copy), SessionService (copy), Module (copy)
 	local StructuralIdentifierEntry = SessionType.StructuralIdentifier[Level]
 	local RootSID = nil
 	local SessionTag = nil
@@ -45,7 +49,7 @@ function SessionInfoModule.getSessionByLevel(Level)
 		RootSID = nil
 		SessionTag = nil
 	end
-	return SessionInfoModule.new(Level, RootSID, SessionTag, nil, {})
+	return Module.new(Level, RootSID, SessionTag, nil, {})
 end
 
-return SessionInfoModule
+return Module

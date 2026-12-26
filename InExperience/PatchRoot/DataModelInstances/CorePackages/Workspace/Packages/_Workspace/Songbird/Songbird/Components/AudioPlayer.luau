@@ -1,4 +1,7 @@
-﻿local Songbird = script:FindFirstAncestor("Songbird")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
+
+local Songbird = script:FindFirstAncestor("Songbird")
 local CryoModule = require(Songbird.Parent.Cryo)
 local FoundationModule = require(Songbird.Parent.Foundation)
 local MediaPlaybackModule = require(Songbird.Parent.MediaPlayback)
@@ -23,12 +26,12 @@ local CreateNextOrderFunction = ReactUtilsModule.createNextOrder
 local UsePreviousFunction = ReactUtilsModule.usePrevious
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local UseSignalBindingFunction = SignalsReactModule.useSignalBinding
-local config = { isNavigationFocus = true }
+local Flags = { isNavigationFocus = true }
 local _Vector2 = Vector2.new(320, 320)
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), CreateNextOrderFunction (copy), UseLocalizationFunction (copy), UseAudioStoreFunction (copy), GetFFlagAudioPreviewLuaFunction (copy), UseSignalStateFunction (copy), UseSignalBindingFunction (copy), GetFFlagAudioPlayerCanSkipTracksFunction (copy), GetAudioPlaybackStoreFunction (copy), UseCallbackFunction (copy), SendAudioPlayerAnalyticsModule (copy), AnalyticActionsModule (copy), UseRefFunction (copy), UseStopSongOnPageNavigationModule (copy), UsePreviousFunction (copy), UseEffectFunction (copy), ReactModule (copy), FoundationModule (copy), _Vector2 (copy), AudioPlaybackTimelineModule (copy), RoundIconButtonModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Flags (copy), CreateNextOrderFunction (copy), UseLocalizationFunction (copy), UseAudioStoreFunction (copy), GetFFlagAudioPreviewLuaFunction (copy), UseSignalStateFunction (copy), UseSignalBindingFunction (copy), GetFFlagAudioPlayerCanSkipTracksFunction (copy), GetAudioPlaybackStoreFunction (copy), UseCallbackFunction (copy), SendAudioPlayerAnalyticsModule (copy), AnalyticActionsModule (copy), UseRefFunction (copy), UseStopSongOnPageNavigationModule (copy), UsePreviousFunction (copy), UseEffectFunction (copy), ReactModule (copy), FoundationModule (copy), _Vector2 (copy), AudioPlaybackTimelineModule (copy), RoundIconButtonModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Flags, p1)
 	local NextOrder = CreateNextOrderFunction()
 	local UseLocalizationResult = UseLocalizationFunction({ songPreview = "Feature.SongDetails.Label.SongPreview" })
 	local UseAudioStoreResult = UseAudioStoreFunction(JoinResult.audio.assetId, if GetFFlagAudioPreviewLuaFunction() then JoinResult.audio.isPrivate else nil)
@@ -66,9 +69,9 @@ return function(p1)
 		UseRefResult.current = UseSignalStateResult
 		UseAudioStoreResult.pause()
 	end, { UseAudioStoreResult.pause, UseSignalStateResult })
-	local UseCallbackResult3 = UseCallbackFunction(function(p2)
+	local UseCallbackResult3 = UseCallbackFunction(function(Scale)
 		-- upvalues: UseAudioStoreResult (copy), UseSignalStateResult2 (copy)
-		UseAudioStoreResult.seek(UseSignalStateResult2 * p2)
+		UseAudioStoreResult.seek(UseSignalStateResult2 * Scale)
 	end, { UseAudioStoreResult.seek, UseSignalStateResult2 })
 	local UseCallbackResult4 = UseCallbackFunction(function()
 		-- upvalues: UseRefResult (copy), UseAudioStoreResult (copy)
@@ -99,10 +102,11 @@ return function(p1)
 		UseSignalStateResult,
 		if GetFFlagAudioPlayerCanSkipTracksFunction() then UseSignalStateResult3 else nil
 	})
-	UseStopSongOnPageNavigationModule(JoinResult.isNavigationFocus, (UseCallbackFunction(function()
+	local UseCallbackResult6 = UseCallbackFunction(function()
 		-- upvalues: UseCallbackResult (copy), AnalyticActionsModule (upval)
 		UseCallbackResult(AnalyticActionsModule.AudioStopped)
-	end, { UseCallbackResult })))
+	end, { UseCallbackResult })
+	UseStopSongOnPageNavigationModule(JoinResult.isNavigationFocus, UseCallbackResult6)
 	local UsePreviousResult = UsePreviousFunction(UseSignalStateResult1)
 	UseEffectFunction(function()
 		-- upvalues: UseSignalStateResult1 (copy), UsePreviousResult (copy), UseCallbackResult1 (copy)

@@ -1,4 +1,7 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local TransferDirectionModule = require(CurrencyTransfers.Enums.TransferDirection)
 local PromptStateModule = require(CurrencyTransfers.Enums.PromptState)
 
@@ -6,118 +9,103 @@ return function(p1, p2)
 	-- upvalues: TransferDirectionModule (copy), PromptStateModule (copy)
 	local Direction = if p2 and p2.direction ~= nil then p2.direction else TransferDirectionModule.Send
 	
-	local function _(Key, p3)
+	local function stubIfNil(Key, p3) --[[ Line: 18 | Recovered 15 calls inlined by the compiler ]]
 		-- upvalues: p1 (copy)
 		if p1[Key] == nil then
 			p1[Key] = p3
 		end
 	end
 	
-	local function GetDirection()
+	local function v5()
 		-- upvalues: Direction (copy)
 		return Direction
 	end
 	
-	if p1.getDirection == nil then
-		p1.getDirection = GetDirection
-	end
-	local function GetRecipient()
+	
+	stubIfNil("getDirection", v5)
+	local function v6()
 		return nil
 	end
 	
-	if p1.getRecipient == nil then
-		p1.getRecipient = GetRecipient
-	end
-	local function GetRecipientUserId(): number
+	
+	stubIfNil("getRecipient", v6)
+	local function v7(): number
 		return 0
 	end
 	
-	if p1.getRecipientUserId == nil then
-		p1.getRecipientUserId = GetRecipientUserId
-	end
-	local function GetSender()
+	
+	stubIfNil("getRecipientUserId", v7)
+	local function v8()
 		return nil
 	end
 	
-	if p1.getSender == nil then
-		p1.getSender = GetSender
-	end
-	local function GetTransferRequestId()
+	
+	stubIfNil("getSender", v8)
+	local function v9()
 		return nil
 	end
 	
-	if p1.getTransferRequestId == nil then
-		p1.getTransferRequestId = GetTransferRequestId
-	end
-	local function GetSelectedAmount()
+	
+	stubIfNil("getTransferRequestId", v9)
+	local function v10()
 		return nil
 	end
 	
-	if p1.getSelectedAmount == nil then
-		p1.getSelectedAmount = GetSelectedAmount
-	end
-	local function GetRobuxTransfer()
+	
+	stubIfNil("getSelectedAmount", v10)
+	local function v11()
 		return nil
 	end
 	
-	if p1.getRobuxTransfer == nil then
-		p1.getRobuxTransfer = GetRobuxTransfer
-	end
-	local function GetTransferOrigination()
+	
+	stubIfNil("getRobuxTransfer", v11)
+	local function v12()
 		return nil
 	end
 	
-	if p1.getTransferOrigination == nil then
-		p1.getTransferOrigination = GetTransferOrigination
-	end
-	local function GetPromptState()
+	
+	stubIfNil("getTransferOrigination", v12)
+	local function getUnspecified()
 		-- upvalues: PromptStateModule (upval)
 		return PromptStateModule.Unspecified
 	end
 	
-	if p1.getPromptState == nil then
-		p1.getPromptState = GetPromptState
-	end
-	local function GetTransferClientSessionId(): string
+	
+	stubIfNil("getPromptState", getUnspecified)
+	local function v14(): string
 		return ""
 	end
 	
-	if p1.getTransferClientSessionId == nil then
-		p1.getTransferClientSessionId = GetTransferClientSessionId
-	end
-	local function GetBalanceReceivedFromApi(): boolean
+	
+	stubIfNil("getTransferClientSessionId", v14)
+	local function v15(): boolean
 		return false
 	end
 	
-	if p1.getBalanceReceivedFromApi == nil then
-		p1.getBalanceReceivedFromApi = GetBalanceReceivedFromApi
-	end
-	local function GetRobuxBalanceAmount(): number
+	
+	stubIfNil("getBalanceReceivedFromApi", v15)
+	local function v16(): number
 		return 0
 	end
 	
-	if p1.getRobuxBalanceAmount == nil then
-		p1.getRobuxBalanceAmount = GetRobuxBalanceAmount
-	end
-	local function GetNetworkImpl()
+	
+	stubIfNil("getRobuxBalanceAmount", v16)
+	local function v17()
 		return nil
 	end
 	
-	if p1.getNetworkImpl == nil then
-		p1.getNetworkImpl = GetNetworkImpl
-	end
-	local function TriggerOnPromptOptimisticHide()
+	
+	stubIfNil("getNetworkImpl", v17)
+	local function v18()
 		return nil
 	end
 	
-	if p1.triggerOnPromptOptimisticHide == nil then
-		p1.triggerOnPromptOptimisticHide = TriggerOnPromptOptimisticHide
-	end
-	local function TriggerOnPromptDismissCommitted()
+	
+	stubIfNil("triggerOnPromptOptimisticHide", v18)
+	local function v19()
 		return nil
 	end
 	
-	if p1.triggerOnPromptDismissCommitted == nil then
-		p1.triggerOnPromptDismissCommitted = TriggerOnPromptDismissCommitted
-	end
+	
+	stubIfNil("triggerOnPromptDismissCommitted", v19)
 end

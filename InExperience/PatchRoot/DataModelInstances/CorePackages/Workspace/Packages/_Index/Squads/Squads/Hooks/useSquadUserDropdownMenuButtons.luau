@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local CrossExperienceVoiceModule = require(Parent.CrossExperienceVoice)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
@@ -49,7 +52,7 @@ return function(p1, p2)
 		-- upvalues: VoiceIneligibleButton (ref), IsPresenceJoinableModule (upval), UseGetPresenceByUserIdResult (copy), UseGetConversationFromIdResult (copy), ConstantsModule (upval), UseLocalUserIdResult (copy), p2 (copy), UseMemoResult (ref), IsTextMatch (copy), MuteVoiceButton (ref)
 		local List = {}
 		
-		for i, value in {
+		for i, Value in {
 			VoiceIneligibleButton = VoiceIneligibleButton,
 			JoinButton = IsPresenceJoinableModule(UseGetPresenceByUserIdResult),
 			RemoveUserButton = UseGetConversationFromIdResult and (UseGetConversationFromIdResult.type == ConstantsModule.CONVERSATION_CHANNEL_GROUP_TYPE and UseGetConversationFromIdResult.initiator == UseLocalUserIdResult),
@@ -57,7 +60,7 @@ return function(p1, p2)
 			ReportButton = UseMemoResult and not IsTextMatch,
 			MuteVoiceButton = MuteVoiceButton
 		} do
-			if value then
+			if Value then
 				table.insert(List, i)
 			end
 		end

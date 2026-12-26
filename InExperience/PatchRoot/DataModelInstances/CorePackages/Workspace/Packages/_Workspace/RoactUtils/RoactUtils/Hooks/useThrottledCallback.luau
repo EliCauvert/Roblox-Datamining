@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("RoactUtils").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("RoactUtils").Parent
 local ReactModule = require(Parent.React)
 local PromiseModule = require(Parent.Promise)
 
@@ -15,7 +18,7 @@ return function(Current, Current1)
 		if UseRefResult2.current then return end
 		local CurrentDelta = UseRefResult3.current + (UseRefResult1.current or 0) - tick()
 		
-		local function runCallback()
+		local function runCallback() --[[ Line: 39 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: UseRefResult (upval), UseRefResult3 (upval), UseRefResult2 (upval)
 			UseRefResult.current()
 			UseRefResult3.current = tick()
@@ -24,12 +27,8 @@ return function(Current, Current1)
 		
 		if CurrentDelta > 0 then
 			UseRefResult2.current = PromiseModule.delay(CurrentDelta):andThen(runCallback)
-			
-			return
 		else
-			UseRefResult.current()
-			UseRefResult3.current = tick()
-			UseRefResult2.current = nil
+			runCallback()
 		end
 	end)
 	ReactModule.useEffect(function()

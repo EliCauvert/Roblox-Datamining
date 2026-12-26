@@ -1,13 +1,19 @@
-﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.3ms ]]
+
+local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
+local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
+local FoundationModule = require(Parent.Foundation)
 local PeopleServiceModule = require(Parent.PeopleService)
-local View = require(Parent.Foundation).View
+local SignalsReactModule = require(Parent.SignalsReact)
+local View = FoundationModule.View
 local PersonButtonModule = require(PeopleReactView.Components.Buttons.PersonButton)
 local MuteVolumeButtonModule = require(PeopleReactView.Components.Buttons.MuteVolumeButton)
-local UseDeviceOrientationFunction = require(Parent.RobloxAppHooks).useDeviceOrientation
-local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
+local UseDeviceOrientationFunction = RobloxAppHooksModule.useDeviceOrientation
+local UseSignalStateFunction = SignalsReactModule.useSignalState
 local PersonButtonConfigsModule = require(PeopleReactView.Configs.PersonButtonConfigs)
 local PeoplePageLayoutContextModule = require(PeopleReactView.PeoplePageLayoutContext)
 local SideSheetFocusContextModule = require(PeopleReactView.SideSheetFocusContext)
@@ -38,8 +44,6 @@ local function MemoizedButton(p1)
 		end
 		if Config.id == UseMemoResult.PERSON_BUTTONS.REPORT_PLAYER then
 			Config.onActivated("MenuPlayerList")
-			
-			return
 		else
 			Config.onActivated(UseMemoResult.ANALYTICS.ENTRY_POINT.PEOPLE_LIST)
 		end
@@ -90,8 +94,6 @@ return function(p1)
 		-- upvalues: UseRefResult (copy)
 		if p2 then
 			UseRefResult.current[p3] = p2
-			
-			return
 		else
 			UseRefResult.current[p3] = nil
 		end
@@ -101,15 +103,15 @@ return function(p1)
 		local List = {}
 		
 		if GetFFlagAddPeoplePageCardLayoutFunction() then
-			for _, value in PersonButtonConfigsModuleResult do
-				if value.shouldShow() then
-					table.insert(List, value.id)
+			for _, Value in PersonButtonConfigsModuleResult do
+				if Value.shouldShow() then
+					table.insert(List, Value.id)
 				end
 			end
 		else
-			for _, value1 in ipairs(PersonButtonConfigsModuleResult) do
-				if value1.shouldShow() then
-					table.insert(List, value1.id)
+			for _, Value in ipairs(PersonButtonConfigsModuleResult) do
+				if Value.shouldShow() then
+					table.insert(List, Value.id)
 				end
 			end
 		end
@@ -119,87 +121,87 @@ return function(p1)
 	end, { PersonButtonConfigsModuleResult })
 	ReactModule.useEffect(function()
 		-- upvalues: FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), UseRefResult (copy), UseSignalStateResult (copy), UseMemoResult1 (copy), GetFFlagAddPeoplePageCardLayoutFunction (upval), PersonButtonConfigsModuleResult (copy), p1 (copy), UseMemoResult (copy)
-		local List = {}
+		local CurrentEntries = {}
 		
 		if FFlagVoiceVolumeControlsPerUserPlayerListButton then
-			local function _(p2)
-				-- upvalues: UseRefResult (upval), List (copy), UseSignalStateResult (upval), UseMemoResult1 (upval)
+			local function appendVisibleConfig(p2)
+				-- upvalues: UseRefResult (upval), CurrentEntries (copy), UseSignalStateResult (upval), UseMemoResult1 (upval)
 				if not p2.shouldShow() then return end
 				local CurrentEntry = UseRefResult.current[p2.id]
 				
 				if CurrentEntry then
-					table.insert(List, CurrentEntry)
+					table.insert(CurrentEntries, CurrentEntry)
 				end
 				if UseSignalStateResult and p2.id == UseMemoResult1.PERSON_BUTTONS.MUTE_PLAYER then
 					local CurrentEntry1 = UseRefResult.current[p2.id .. "_volume"]
 					
 					if CurrentEntry1 then
-						table.insert(List, CurrentEntry1)
+						table.insert(CurrentEntries, CurrentEntry1)
 					end
 				end
 			end
 			
 			if GetFFlagAddPeoplePageCardLayoutFunction() then
-				for _, value in PersonButtonConfigsModuleResult do
-					if value.shouldShow() then
-						local CurrentEntry = UseRefResult.current[value.id]
+				for _, Value in PersonButtonConfigsModuleResult do
+					if Value.shouldShow() then
+						local CurrentEntry = UseRefResult.current[Value.id]
 						
 						if CurrentEntry then
-							table.insert(List, CurrentEntry)
+							table.insert(CurrentEntries, CurrentEntry)
 						end
-						if UseSignalStateResult and value.id == UseMemoResult1.PERSON_BUTTONS.MUTE_PLAYER then
-							local CurrentEntry1 = UseRefResult.current[value.id .. "_volume"]
+						if UseSignalStateResult and Value.id == UseMemoResult1.PERSON_BUTTONS.MUTE_PLAYER then
+							local CurrentEntry1 = UseRefResult.current[Value.id .. "_volume"]
 							
 							if CurrentEntry1 then
-								table.insert(List, CurrentEntry1)
+								table.insert(CurrentEntries, CurrentEntry1)
 							end
 						end
 					end
 				end
 			else
-				for _, value1 in ipairs(PersonButtonConfigsModuleResult) do
-					if value1.shouldShow() then
-						local CurrentEntry = UseRefResult.current[value1.id]
+				for _, Value in ipairs(PersonButtonConfigsModuleResult) do
+					if Value.shouldShow() then
+						local CurrentEntry = UseRefResult.current[Value.id]
 						
 						if CurrentEntry then
-							table.insert(List, CurrentEntry)
+							table.insert(CurrentEntries, CurrentEntry)
 						end
-						if UseSignalStateResult and value1.id == UseMemoResult1.PERSON_BUTTONS.MUTE_PLAYER then
-							local CurrentEntry2 = UseRefResult.current[value1.id .. "_volume"]
+						if UseSignalStateResult and Value.id == UseMemoResult1.PERSON_BUTTONS.MUTE_PLAYER then
+							local CurrentEntry2 = UseRefResult.current[Value.id .. "_volume"]
 							
 							if CurrentEntry2 then
-								table.insert(List, CurrentEntry2)
+								table.insert(CurrentEntries, CurrentEntry2)
 							end
 						end
 					end
 				end
 			end
 		elseif GetFFlagAddPeoplePageCardLayoutFunction() then
-			for _, value2 in PersonButtonConfigsModuleResult do
-				if value2.shouldShow() then
-					local CurrentEntry = UseRefResult.current[value2.id]
+			for _, Value in PersonButtonConfigsModuleResult do
+				if Value.shouldShow() then
+					local CurrentEntry = UseRefResult.current[Value.id]
 					
 					if CurrentEntry then
-						table.insert(List, CurrentEntry)
+						table.insert(CurrentEntries, CurrentEntry)
 					end
 				end
 			end
 		else
-			for _, value3 in ipairs(PersonButtonConfigsModuleResult) do
-				if value3.shouldShow() then
-					local CurrentEntry = UseRefResult.current[value3.id]
+			for _, Value in ipairs(PersonButtonConfigsModuleResult) do
+				if Value.shouldShow() then
+					local CurrentEntry = UseRefResult.current[Value.id]
 					
 					if CurrentEntry then
-						table.insert(List, CurrentEntry)
+						table.insert(CurrentEntries, CurrentEntry)
 					end
 				end
 			end
 		end
-		if #List > 0 then
-			table.sort(List, function(A, B): boolean
+		if #CurrentEntries > 0 then
+			table.sort(CurrentEntries, function(A, B): boolean
 				return A.LayoutOrder < B.LayoutOrder
 			end)
-			UseMemoResult.registerButtonRow(p1.userId, List, p1.index or 0)
+			UseMemoResult.registerButtonRow(p1.userId, CurrentEntries, p1.index or 0)
 		end
 	end, if FFlagVoiceVolumeControlsPerUserPlayerListButton then {
 		p1.userId,
@@ -223,20 +225,24 @@ return function(p1)
 	local UseContextResult1 = if FFlagSideSheetOpenPeoplePage then ReactModule.useContext(SideSheetFocusContextModule) else false
 	local UseMemoResult5 = ReactModule.useMemo(function()
 		-- upvalues: FFlagSideSheetOpenPeoplePage (upval), GetPersonButtonRowSelectionBehaviorLeftModule (upval), UseMemoResult4 (copy), UseContextResult1 (copy)
-		return if FFlagSideSheetOpenPeoplePage then GetPersonButtonRowSelectionBehaviorLeftModule(UseMemoResult4, UseContextResult1) elseif UseMemoResult4 then Enum.SelectionBehavior.Escape else Enum.SelectionBehavior.Stop
+		if FFlagSideSheetOpenPeoplePage then
+			return GetPersonButtonRowSelectionBehaviorLeftModule(UseMemoResult4, UseContextResult1)
+		else
+			return if UseMemoResult4 then Enum.SelectionBehavior.Escape else Enum.SelectionBehavior.Stop
+		end
 	end, { UseContextResult1, UseMemoResult4 })
 	
 	if not ReactModule.useMemo(function(): boolean
 		-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (upval), PersonButtonConfigsModuleResult (copy)
 		if GetFFlagAddPeoplePageCardLayoutFunction() then
-			for _, value in PersonButtonConfigsModuleResult do
-				if value.shouldShow() then
+			for _, Value in PersonButtonConfigsModuleResult do
+				if Value.shouldShow() then
 					return true
 				end
 			end
 		else
-			for _, value1 in ipairs(PersonButtonConfigsModuleResult) do
-				if value1.shouldShow() then
+			for _, Value1 in ipairs(PersonButtonConfigsModuleResult) do
+				if Value1.shouldShow() then
 					return true
 				end
 			end
@@ -248,23 +254,23 @@ return function(p1)
 	local Elements = {}
 	
 	if GetFFlagAddPeoplePageCardLayoutFunction() then
-		for _, Config1 in PersonButtonConfigsModuleResult do
-			if Config1.shouldShow() then
-				if FFlagVoiceVolumeControlsPerUserPlayerListButton and UseSignalStateResult and Config1.id == UseMemoResult1.PERSON_BUTTONS.MUTE_PLAYER then
+		for _, Config in PersonButtonConfigsModuleResult do
+			if Config.shouldShow() then
+				if FFlagVoiceVolumeControlsPerUserPlayerListButton and UseSignalStateResult and Config.id == UseMemoResult1.PERSON_BUTTONS.MUTE_PLAYER then
 					table.insert(Elements, ReactModule.createElement(MuteVolumeButtonModule, {
-						key = Config1.id,
-						config = Config1,
+						key = Config.id,
+						config = Config,
 						userId = p1.userId,
 						entryPoint = UseMemoResult1.ANALYTICS.ENTRY_POINT.PEOPLE_LIST,
-						muteButtonName = Config1.id,
-						volumeButtonName = Config1.id .. "_volume",
+						muteButtonName = Config.id,
+						volumeButtonName = Config.id .. "_volume",
 						onButtonMount = UseResult
 					}))
 				else
 					table.insert(Elements, ReactModule.createElement(MemoizedButton, {
-						key = Config1.id,
-						config = Config1,
-						buttonId = Config1.id,
+						key = Config.id,
+						config = Config,
+						buttonId = Config.id,
 						onButtonMount = UseResult
 					}))
 				end

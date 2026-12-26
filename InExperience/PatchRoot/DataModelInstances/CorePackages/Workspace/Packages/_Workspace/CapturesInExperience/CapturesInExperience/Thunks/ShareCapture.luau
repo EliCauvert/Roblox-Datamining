@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local CaptureService = game:GetService("CaptureService")
 local LocalizationService = game:GetService("LocalizationService")
@@ -35,8 +38,6 @@ local function shareImage(PreCaptureSharedResult, Url)
 			shareSheetTitle = NewLocalization:Format("Feature.Captures.Action.ShareYourCapture"),
 			url = Url
 		})
-		
-		return
 	end
 end
 
@@ -50,8 +51,6 @@ local function shareVideo(PreVideoCaptureSharedResult, Url)
 			url = Url,
 			video = PreVideoCaptureSharedResult
 		})
-		
-		return
 	end
 end
 
@@ -67,24 +66,16 @@ local function shareCapture(Capture, Url)
 				shareImage(PreCaptureSharedResult, Url)
 			end
 			CaptureService:OnCaptureObjectShared(Capture)
-			
-			return
 		elseif FFlagUseRbxstorageInGalleryModule and Capture.type == CaptureTypeModule.Video then
 			shareVideo(CaptureService:PreVideoCaptureShared(Capture.videoCapture), Url)
 			CaptureService:OnVideoCaptureShared(Capture.videoCapture)
-			
-			return
 		else
 			shareImage(Capture.filePath, Url)
 			CaptureService:OnCaptureShared(Capture.filePath)
-			
-			return
 		end
 	elseif Capture.CaptureType == Enum.CaptureType.Video then
 		shareVideo(CaptureService:PreVideoCaptureShared(Capture), Url)
 		CaptureService:OnVideoCaptureShared(Capture)
-		
-		return
 	else
 		local PreCaptureSharedResult = CaptureService:PreCaptureShared(Capture)
 		shareImage(PreCaptureSharedResult, Url)
@@ -92,7 +83,7 @@ local function shareCapture(Capture, Url)
 	end
 end
 
-local function _(ExternalShareSource)
+local function sendShareLatencyEvent(ExternalShareSource) --[[ Line: 112 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: SocialStopwatchModule (copy), FireEventModule (copy), EventNamesModule (copy)
 	local StopResult = SocialStopwatchModule.Stopwatch.stop(SocialStopwatchModule.Events.CaptureShared)
 	FireEventModule(EventNamesModule.CapturesShareLatency, {
@@ -102,20 +93,17 @@ local function _(ExternalShareSource)
 end
 
 return function(Capture, ExternalShareSource, LaunchData)
-	-- upvalues: ServerTypeModule (copy), FFlagCapturesInExpMomentsToastShareButtonModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), shareCapture (copy), FireEventModule (copy), EventNamesModule (copy), SocialStopwatchModule (copy), GetPlaceIdFromCaptureModule (copy), LinkType (copy), ShareLinksNetworking (copy)
+	-- upvalues: ServerTypeModule (copy), FFlagCapturesInExpMomentsToastShareButtonModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), shareCapture (copy), FireEventModule (copy), EventNamesModule (copy), SocialStopwatchModule (copy), GetPlaceIdFromCaptureModule (copy), LinkType (copy), ShareLinksNetworking (copy), sendShareLatencyEvent (copy)
 	return function(p1)
-		-- upvalues: ServerTypeModule (upval), FFlagCapturesInExpMomentsToastShareButtonModule (upval), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (upval), Capture (copy), CaptureTypeModule (upval), shareCapture (upval), FireEventModule (upval), EventNamesModule (upval), ExternalShareSource (copy), SocialStopwatchModule (upval), GetPlaceIdFromCaptureModule (upval), LaunchData (copy), LinkType (upval), ShareLinksNetworking (upval)
+		-- upvalues: ServerTypeModule (upval), FFlagCapturesInExpMomentsToastShareButtonModule (upval), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (upval), Capture (copy), CaptureTypeModule (upval), shareCapture (upval), FireEventModule (upval), EventNamesModule (upval), ExternalShareSource (copy), SocialStopwatchModule (upval), GetPlaceIdFromCaptureModule (upval), LaunchData (copy), LinkType (upval), ShareLinksNetworking (upval), sendShareLatencyEvent (upval)
+		local IsServerTypeMatch = p1:getState().ServerType == ServerTypeModule.StandardServer
 		local IsNotTable: boolean = FFlagCapturesInExpMomentsToastShareButtonModule and (not FFlagEnableCapturesGalleryRetrievalCoreScriptModule and typeof(Capture) ~= "table")
 		local IsCaptureTypeMatch: boolean = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule or IsNotTable then Capture.CaptureType == Enum.CaptureType.Video else Capture.type == CaptureTypeModule.Video
 		
-		if p1:getState().ServerType ~= ServerTypeModule.StandardServer then
+		if not IsServerTypeMatch then
 			shareCapture(Capture)
 			FireEventModule(EventNamesModule.CapturesShareFromNonStandardServer)
-			local StopResult = SocialStopwatchModule.Stopwatch.stop(SocialStopwatchModule.Events.CaptureShared)
-			FireEventModule(EventNamesModule.CapturesShareLatency, {
-				statValue = if StopResult then StopResult.timeElapsed else nil,
-				externalShareSource = ExternalShareSource
-			})
+			sendShareLatencyEvent(ExternalShareSource)
 			
 			return
 		end
@@ -131,23 +119,15 @@ return function(Capture, ExternalShareSource, LaunchData)
 			linkType = LinkType.ScreenshotInvite.rawValue(),
 			placeId = SourcePlaceId
 		})):andThen(function(Result)
-			-- upvalues: shareCapture (upval), Capture (upval), ExternalShareSource (upval), SocialStopwatchModule (upval), FireEventModule (upval), EventNamesModule (upval)
+			-- upvalues: shareCapture (upval), Capture (upval), ExternalShareSource (upval), SocialStopwatchModule (upval), FireEventModule (upval), EventNamesModule (upval), sendShareLatencyEvent (upval)
 			shareCapture(Capture, Result.responseBody.shortUrl)
-			local StopResult = SocialStopwatchModule.Stopwatch.stop(SocialStopwatchModule.Events.CaptureShared)
-			FireEventModule(EventNamesModule.CapturesShareLatency, {
-				statValue = if StopResult then StopResult.timeElapsed else nil,
-				externalShareSource = ExternalShareSource
-			})
+			sendShareLatencyEvent(ExternalShareSource)
 		end):catch(function(Err)
-			-- upvalues: FireEventModule (upval), EventNamesModule (upval), shareCapture (upval), Capture (upval), ExternalShareSource (upval), SocialStopwatchModule (upval)
+			-- upvalues: FireEventModule (upval), EventNamesModule (upval), shareCapture (upval), Capture (upval), ExternalShareSource (upval), SocialStopwatchModule (upval), sendShareLatencyEvent (upval)
 			warn("GenerateLink failed with error:", Err)
 			FireEventModule(EventNamesModule.ShareCaptureGenerateLinkFailed, { httpError = Err.HttpError })
 			shareCapture(Capture)
-			local StopResult = SocialStopwatchModule.Stopwatch.stop(SocialStopwatchModule.Events.CaptureShared)
-			FireEventModule(EventNamesModule.CapturesShareLatency, {
-				statValue = if StopResult then StopResult.timeElapsed else nil,
-				externalShareSource = ExternalShareSource
-			})
+			sendShareLatencyEvent(ExternalShareSource)
 		end)
 	end
 end

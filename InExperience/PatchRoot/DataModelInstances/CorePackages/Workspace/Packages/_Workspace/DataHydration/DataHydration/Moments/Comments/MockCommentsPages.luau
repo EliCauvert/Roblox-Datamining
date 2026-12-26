@@ -1,6 +1,9 @@
-﻿local _ = require(script:FindFirstAncestor("DataHydration").Parent.MomentsTypes)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local _ = require(script:FindFirstAncestor("DataHydration").Parent.MomentsTypes)
 local CommentFixturesModule = require(script.Parent.CommentFixtures)
-local list = {
+local List = {
 	{
 		commentId = "c-3",
 		text = "okay the camera turn at the end was actually perfect",
@@ -143,12 +146,12 @@ local list = {
 	}
 }
 
-local function _(p1, p2)
+local function createdAtAgo(p1, p2)
 	return DateTime.fromUnixTimestamp((p2 or DateTime.now().UnixTimestamp) - p1):ToIsoDate()
 end
 
-local _ = function(p1, p2): string
-	return `{p1}:{p2}`
+local function namespacedCommentId(FeedItemId, CommentId): string --[[ Line: 178 | Recovered 1 call inlined by the compiler ]]
+	return `{FeedItemId}:{CommentId}`
 end
 
 local function page1(FeedItemId, p1)
@@ -177,15 +180,15 @@ end
 
 local function reactionPage(FeedItemId, p1)
 	-- upvalues: CommentFixturesModule (copy)
-	local REACTIONIDS = CommentFixturesModule.REACTION_IDS
+	local ReactionIds = CommentFixturesModule.REACTION_IDS
 	
 	return {
 		nextCursor = nil,
 		hasMore = false,
-		comments = if FeedItemId == REACTIONIDS.feedItemId then {
+		comments = if FeedItemId == ReactionIds.feedItemId then {
 			CommentFixturesModule.makeComment({
 				text = "canonical comment reaction fixture",
-				commentId = REACTIONIDS.commentId,
+				commentId = ReactionIds.commentId,
 				feedItemId = FeedItemId,
 				createdAt = DateTime.fromUnixTimestamp((p1 or DateTime.now().UnixTimestamp) - 3600):ToIsoDate(),
 				author = CommentFixturesModule.AUTHORS.roblox,
@@ -193,7 +196,7 @@ local function reactionPage(FeedItemId, p1)
 			}),
 			CommentFixturesModule.makeComment({
 				text = "canonical selected reaction fixture",
-				commentId = REACTIONIDS.secondCommentId,
+				commentId = ReactionIds.secondCommentId,
 				feedItemId = FeedItemId,
 				createdAt = DateTime.fromUnixTimestamp((p1 or DateTime.now().UnixTimestamp) - 7200):ToIsoDate(),
 				author = CommentFixturesModule.AUTHORS.builderman,
@@ -202,7 +205,7 @@ local function reactionPage(FeedItemId, p1)
 		} else {
 			CommentFixturesModule.makeComment({
 				text = "canonical wrong-parent reaction fixture",
-				commentId = REACTIONIDS.otherCommentId,
+				commentId = ReactionIds.otherCommentId,
 				feedItemId = FeedItemId,
 				createdAt = DateTime.fromUnixTimestamp((p1 or DateTime.now().UnixTimestamp) - 3600):ToIsoDate(),
 				author = CommentFixturesModule.AUTHORS.shedletsky,
@@ -213,17 +216,17 @@ local function reactionPage(FeedItemId, p1)
 end
 
 local function page3(FeedItemId, p1)
-	-- upvalues: list (copy), CommentFixturesModule (copy)
-	local Buffer = table.create(#list)
+	-- upvalues: List (copy), CommentFixturesModule (copy), namespacedCommentId (copy)
+	local Buffer = table.create(#List)
 	
-	for _, value in list do
+	for _, Value in List do
 		table.insert(Buffer, CommentFixturesModule.makeComment({
-			commentId = `{FeedItemId}:{value.commentId}`,
+			commentId = namespacedCommentId(FeedItemId, Value.commentId),
 			feedItemId = FeedItemId,
-			text = value.text,
-			translatedText = value.translatedText,
-			createdAt = DateTime.fromUnixTimestamp((p1 or DateTime.now().UnixTimestamp) - value.ageSeconds):ToIsoDate(),
-			author = value.author
+			text = Value.text,
+			translatedText = Value.translatedText,
+			createdAt = DateTime.fromUnixTimestamp((p1 or DateTime.now().UnixTimestamp) - Value.ageSeconds):ToIsoDate(),
+			author = Value.author
 		}))
 	end
 	return { nextCursor = nil, hasMore = false, comments = Buffer }

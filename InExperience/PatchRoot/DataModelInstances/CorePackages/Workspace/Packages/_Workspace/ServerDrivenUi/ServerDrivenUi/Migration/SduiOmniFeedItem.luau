@@ -1,4 +1,7 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local ReactModule = require(Parent.React)
@@ -36,12 +39,13 @@ return ReactModule.memo(function(p1)
 		end
 	end, {})
 	local UsePageSideMarginResult = if FFlagLuaAppCompositionAlways then nil else UsePageSideMarginFunction(VerticalScrollingFrameRef.current)
-	local UseSduiItemCollectionSignalModuleResult = UseSduiItemCollectionSignalModule(AppPage1, p1.topicId, p1.sortIndex, (ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: AppPage1 (copy), AppPage (upval), p1 (copy)
 		return if AppPage1 == AppPage.SearchPage and p1.searchUuid then `{AppPage1}_{p1.searchUuid}` else nil
-	end, { AppPage1, p1.searchUuid })))
+	end, { AppPage1, p1.searchUuid })
+	local UseSduiItemCollectionSignalModuleResult = UseSduiItemCollectionSignalModule(AppPage1, p1.topicId, p1.sortIndex, UseMemoResult)
 	local SduiConfig = UseSduiItemCollectionSignalModuleResult and UseSduiItemCollectionSignalModuleResult.sduiConfig or nil
-	local UseMemoResult = ReactModule.useMemo(function()
+	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
 		return { collectionPosition = p1.sortIndex }
 	end, { p1.sortIndex })
@@ -61,26 +65,30 @@ return ReactModule.memo(function(p1)
 		end)
 	end
 	return (ReactModule.useMemo(function()
-		-- upvalues: SduiConfig (copy), GetSduiComponentWrapperFunction (upval), ReactModule (upval), SduiOmniFeedItemName (copy), SduiContext (copy), ScrollViewPositionChangedSignal (copy), VerticalScrollingFrameRef (copy), p1 (copy), AppCompositionEnabled (copy), UsePageSideMarginResult (copy), FeedItemStartRow (copy), FIntLuaAppDelayImpressionsMaxUpdates (upval), SelectionOrderBase (copy), UseMemoResult (copy)
-		return if SduiConfig == nil then nil else ReactModule.createElement(GetSduiComponentWrapperFunction(SduiConfig), {
-			debugName = SduiOmniFeedItemName,
-			componentConfig = SduiConfig,
-			sduiContext = SduiContext,
-			extraLocalProps = {
-				scrollViewPositionChangedSignal = ScrollViewPositionChangedSignal,
-				verticalScrollingFrameRef = VerticalScrollingFrameRef,
-				index = p1.sortIndex,
-				collectionPosition = p1.sortIndex,
-				pageSideMargin = if AppCompositionEnabled then nil else UsePageSideMarginResult,
-				startRow = FeedItemStartRow,
-				numUpdatesToDelayImpressions = FIntLuaAppDelayImpressionsMaxUpdates,
-				selectionOrderBase = SelectionOrderBase,
-				appCompositionEnabled = AppCompositionEnabled
-			},
-			localAnalyticsData = UseMemoResult
-		})
+		-- upvalues: SduiConfig (copy), GetSduiComponentWrapperFunction (upval), ReactModule (upval), SduiOmniFeedItemName (copy), SduiContext (copy), ScrollViewPositionChangedSignal (copy), VerticalScrollingFrameRef (copy), p1 (copy), AppCompositionEnabled (copy), UsePageSideMarginResult (copy), FeedItemStartRow (copy), FIntLuaAppDelayImpressionsMaxUpdates (upval), SelectionOrderBase (copy), UseMemoResult1 (copy)
+		if SduiConfig == nil then
+			return nil
+		else
+			return ReactModule.createElement(GetSduiComponentWrapperFunction(SduiConfig), {
+				debugName = SduiOmniFeedItemName,
+				componentConfig = SduiConfig,
+				sduiContext = SduiContext,
+				extraLocalProps = {
+					scrollViewPositionChangedSignal = ScrollViewPositionChangedSignal,
+					verticalScrollingFrameRef = VerticalScrollingFrameRef,
+					index = p1.sortIndex,
+					collectionPosition = p1.sortIndex,
+					pageSideMargin = if AppCompositionEnabled then nil else UsePageSideMarginResult,
+					startRow = FeedItemStartRow,
+					numUpdatesToDelayImpressions = FIntLuaAppDelayImpressionsMaxUpdates,
+					selectionOrderBase = SelectionOrderBase,
+					appCompositionEnabled = AppCompositionEnabled
+				},
+				localAnalyticsData = UseMemoResult1
+			})
+		end
 	end, {
-		SduiConfig, SduiOmniFeedItemName, UseMemoResult, FeedItemStartRow,
+		SduiConfig, SduiOmniFeedItemName, UseMemoResult1, FeedItemStartRow,
 		UsePageSideMarginResult, p1.topicId, p1.sortIndex,
 		ScrollViewPositionChangedSignal, VerticalScrollingFrameRef, SduiContext,
 		SelectionOrderBase

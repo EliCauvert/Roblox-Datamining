@@ -1,4 +1,7 @@
-﻿local PromiseModule = require(script:FindFirstAncestor("GameInvite").Parent.Promise)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local PromiseModule = require(script:FindFirstAncestor("GameInvite").Parent.Promise)
 
 return function(Options)
 	-- upvalues: PromiseModule (copy)
@@ -13,7 +16,7 @@ return function(Options)
 				local Largest = math.max(NowResult, NewMinIntervalSeconds)
 				NewMinIntervalSeconds = Largest + Options.minIntervalSeconds
 				
-				local function dispatch()
+				local function dispatch() --[[ Line: 27 | Recovered 1 call inlined by the compiler ]]
 					-- upvalues: PromiseModule (upval), p1 (upval), p2 (copy), p3 (copy)
 					PromiseModule.try(p1):andThen(p2, p3)
 				end
@@ -21,9 +24,7 @@ return function(Options)
 				local LargestDelta = Largest - NowResult
 				
 				if LargestDelta <= 0 then
-					PromiseModule.try(p1):andThen(p2, p3)
-					
-					return
+					dispatch()
 				else
 					Options.delay(LargestDelta, dispatch)
 				end

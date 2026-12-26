@@ -1,15 +1,18 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
-local APIFunction = require(Parent.AppChatNetworking).rodux.GetConversationDetails.API
+local ApiFunction = require(Parent.AppChatNetworking).rodux.GetConversationDetails.API
 local RemovedConversationModule = require(AppChat.Conversations.Actions.RemovedConversation)
 local EnumScreensModule = require(AppChat.EnumScreens)
 local GroupOSADialogModule = require(script.Parent.GroupOSADialog)
 
 return function()
-	-- upvalues: UseNavigationFunction (copy), UseDispatchFunction (copy), ReactModule (copy), APIFunction (copy), EnumScreensModule (copy), RemovedConversationModule (copy), GroupOSADialogModule (copy)
+	-- upvalues: UseNavigationFunction (copy), UseDispatchFunction (copy), ReactModule (copy), ApiFunction (copy), EnumScreensModule (copy), RemovedConversationModule (copy), GroupOSADialogModule (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local ConversationIdParam = UseNavigationResult.getParam("conversationId", nil)
@@ -23,9 +26,9 @@ return function()
 			end
 		end, { UseNavigationResult }),
 		onJoin = ReactModule.useCallback(function()
-			-- upvalues: ConversationIdParam (copy), UseDispatchResult (copy), APIFunction (upval), UseNavigationResult (copy), EnumScreensModule (upval)
+			-- upvalues: ConversationIdParam (copy), UseDispatchResult (copy), ApiFunction (upval), UseNavigationResult (copy), EnumScreensModule (upval)
 			if ConversationIdParam then
-				UseDispatchResult(APIFunction(ConversationIdParam))
+				UseDispatchResult(ApiFunction(ConversationIdParam))
 			end
 			UseNavigationResult.navigate(EnumScreensModule.ChatConversation, {
 				isNavigatedFromGroupOSAJoin = true,

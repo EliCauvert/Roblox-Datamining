@@ -1,4 +1,7 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -63,8 +66,6 @@ return function(p1, p2)
 					UseStateResult2(nil)
 				end
 			end)
-			
-			return
 		else
 			SduiContext.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 				message = "onOptionActivated did not return a refresh promise",
@@ -93,7 +94,8 @@ return function(p1, p2)
 		end
 		local List = {}
 		local T = if FFlagSduiOptionSelectorAnchorTag then {} else nil
-		for i, optionItemConfig in p1.optionItemConfigs do
+		
+		for i, OptionItemConfig in p1.optionItemConfigs do
 			local Options = p1.optionsData[i]
 			local Id = if Options then Options.id else nil
 			
@@ -101,8 +103,8 @@ return function(p1, p2)
 				local AnchorTag = if Options then Options.anchorTag else nil
 				T[i] = if AnchorTag == "" then nil else AnchorTag
 			end
-			local Copy = table.clone(optionItemConfig)
-			Copy.props = CryoModule.Dictionary.join(optionItemConfig.props or {}, {
+			local Copy = table.clone(OptionItemConfig)
+			Copy.props = CryoModule.Dictionary.join(OptionItemConfig.props or {}, {
 				isChecked = Id ~= nil and Id == PendingOption,
 				onActivated = function()
 					-- upvalues: UseResult (upval), Id (copy)

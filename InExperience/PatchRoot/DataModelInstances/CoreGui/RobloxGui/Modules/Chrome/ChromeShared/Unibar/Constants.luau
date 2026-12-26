@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpControls
 local FFlagChromeShortcutRemoveLeaveOnRespawnPage = SharedFlagsModule.FFlagChromeShortcutRemoveLeaveOnRespawnPage
@@ -9,39 +12,39 @@ local TenFootInterfaceModule = require(script.Parent.Parent.Parent.Parent.TenFoo
 local IconSize = require(CorePackages.Packages.UIBlox).App.ImageSet.Enum.IconSize
 local v1 = require(script.Parent.Parent.Utility.GetStyleTokens)()
 
-local function _(p1)
+local function withUIScale(A) --[[ Line: 35 | Recovered 21 calls inlined by the compiler ]]
 	-- upvalues: FFlagResponsiveUnitsDeprecateTenFoot (copy), TenFootInterfaceModule (copy)
-	return if FFlagResponsiveUnitsDeprecateTenFoot then p1 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * p1
+	return if FFlagResponsiveUnitsDeprecateTenFoot then A else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * A
 end
 
 return {
 	ICON_CELL_WIDTH = v1.Size.Size_1100,
-	DIVIDER_CELL_WIDTH = if FFlagResponsiveUnitsDeprecateTenFoot then 5 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 5,
+	DIVIDER_CELL_WIDTH = withUIScale(5),
 	ICON_SIZE = v1.Size.Size_900,
 	ICON_NAME_PREFIX = if FFlagEnableConsoleExpControls then "IconHitArea_" else nil,
 	ICON_HIGHLIGHT_SIZE = UDim2.new(0, v1.Size.Size_900, 0, v1.Size.Size_900),
-	ICON_DIVIDER_SIZE = UDim2.new(0, if FFlagResponsiveUnitsDeprecateTenFoot then 1 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 1, 0, v1.Size.Size_700),
+	ICON_DIVIDER_SIZE = UDim2.new(0, withUIScale(1), 0, v1.Size.Size_700),
 	ICON_DIVIDER_POSITION = UDim2.new(0, v1.Size.Size_50, 0.5, 0),
 	ICON_BADGE_OFFSET_X = v1.Gap.XXLarge,
-	ICON_BADGE_OFFSET_Y = if FFlagResponsiveUnitsDeprecateTenFoot then 5 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 5,
+	ICON_BADGE_OFFSET_Y = withUIScale(5),
 	MEDIUM_ICON_SIZE = v1.Size.Size_700,
 	UNIBAR_END_PADDING = v1.Padding.XSmall,
-	MENU_SUBMENU_PADDING = if FFlagResponsiveUnitsDeprecateTenFoot then 10 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 10,
+	MENU_SUBMENU_PADDING = withUIScale(10),
 	UNIBAR_LEFT_MARGIN = v1.Padding.Small,
 	MENU_ICON_SCREEN_SIDE_OFFSET = v1.Gap.Large,
 	SUB_MENU_ROW_HEIGHT = v1.Size.Size_1400,
-	SUBMENU_CORNER_RADIUS = if FFlagResponsiveUnitsDeprecateTenFoot then 10 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 10,
+	SUBMENU_CORNER_RADIUS = withUIScale(10),
 	SUBMENU_PADDING_LEFT = v1.Padding.Small,
 	SUBMENU_PADDING_RIGHT = v1.Padding.Small,
 	SUBMENU_ROW_LABEL_FONT = v1.Typography.TitleLarge,
 	SUBMENU_ROW_PADDING = v1.Padding.Small,
-	SUBMENU_ROW_CORNER_RADIUS = if FFlagResponsiveUnitsDeprecateTenFoot then 10 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 10,
+	SUBMENU_ROW_CORNER_RADIUS = withUIScale(10),
 	SUBMENU_BOTTOM_PADDING = v1.Padding.XLarge,
-	PIN_ICON_SIZE = UDim2.new(0, if FFlagResponsiveUnitsDeprecateTenFoot then 18 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 18, 0, if FFlagResponsiveUnitsDeprecateTenFoot then 18 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 18),
+	PIN_ICON_SIZE = UDim2.new(0, withUIScale(18), 0, withUIScale(18)),
 	PIN_BUTTON_SIZE = v1.Size.Size_1000,
-	PIN_RIGHT_PADDING = if FFlagResponsiveUnitsDeprecateTenFoot then 13 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 13,
+	PIN_RIGHT_PADDING = withUIScale(13),
 	PIN_CORNER_RADIUS = v1.Radius.Medium,
-	NEW_BADGE_SIZE = if FFlagResponsiveUnitsDeprecateTenFoot then 66 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 66,
+	NEW_BADGE_SIZE = withUIScale(66),
 	MENU_ANIMATION_SPRING = {
 		dampingRatio = 1.1,
 		frequency = 6.666666666666667,
@@ -61,21 +64,21 @@ return {
 	SHORTCUTBAR_DISPLAYORDER = 100,
 	WINDOW_HOST_GUI_NAME = "WindowHost",
 	CLOSE_BUTTON_FRAME = UDim2.fromOffset(v1.Size.Size_1100, v1.Size.Size_1100),
-	CLOSE_BUTTON_SIZE = UDim2.fromOffset(if FFlagResponsiveUnitsDeprecateTenFoot then 22 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 22, if FFlagResponsiveUnitsDeprecateTenFoot then 22 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 22),
+	CLOSE_BUTTON_SIZE = UDim2.fromOffset(withUIScale(22), withUIScale(22)),
 	CLOSE_ICON_SIZE = IconSize.Small,
 	CORNER_RADIUS = UDim.new(0, v1.Radius.Medium),
 	WINDOW_DEFAULT_PADDING = v1.Padding.Small,
-	WINDOW_ICON_SIZE = if FFlagResponsiveUnitsDeprecateTenFoot then 42 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 42,
+	WINDOW_ICON_SIZE = withUIScale(42),
 	DRAG_MAGNITUDE_THRESHOLD = 10,
 	WINDOW_MIN_DRAG_DISTANCE = 25,
-	DEFAULT_HEIGHT_LARGE = if FFlagResponsiveUnitsDeprecateTenFoot then 285 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 285,
-	DEFAULT_WIDTH_LARGE = if FFlagResponsiveUnitsDeprecateTenFoot then 176 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 176,
-	DEFAULT_HEIGHT = if FFlagResponsiveUnitsDeprecateTenFoot then 130 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 130,
-	DEFAULT_WIDTH = if FFlagResponsiveUnitsDeprecateTenFoot then 176 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 176,
-	MAX_HEIGHT_PORTRAIT = if FFlagResponsiveUnitsDeprecateTenFoot then 285 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 285,
-	MAX_WIDTH_PORTRAIT = if FFlagResponsiveUnitsDeprecateTenFoot then 260 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 260,
-	MAX_HEIGHT_LANDSCAPE = if FFlagResponsiveUnitsDeprecateTenFoot then 285 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 285,
-	MAX_WIDTH_LANDSCAPE = if FFlagResponsiveUnitsDeprecateTenFoot then 260 else (if TenFootInterfaceModule:IsEnabled() then 1.5 else 1) * 260,
+	DEFAULT_HEIGHT_LARGE = withUIScale(285),
+	DEFAULT_WIDTH_LARGE = withUIScale(176),
+	DEFAULT_HEIGHT = withUIScale(130),
+	DEFAULT_WIDTH = withUIScale(176),
+	MAX_HEIGHT_PORTRAIT = withUIScale(285),
+	MAX_WIDTH_PORTRAIT = withUIScale(260),
+	MAX_HEIGHT_LANDSCAPE = withUIScale(285),
+	MAX_WIDTH_LANDSCAPE = withUIScale(260),
 	SOCIAL_SLOTS = 3,
 	TOGGLE_SLOTS = 1,
 	NINE_DOT_SLOTS = 1,

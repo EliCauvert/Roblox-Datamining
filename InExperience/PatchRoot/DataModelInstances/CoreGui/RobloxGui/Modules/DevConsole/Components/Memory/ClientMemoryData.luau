@@ -1,4 +1,7 @@
-﻿local FFlagDevConsoleKeyCollisionFixModule = require(script.Parent.Flags.FFlagDevConsoleKeyCollisionFix)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.2ms ]]
+
+local FFlagDevConsoleKeyCollisionFixModule = require(script.Parent.Flags.FFlagDevConsoleKeyCollisionFix)
 local SignalModule = require(script.Parent.Parent.Parent.Signal)
 local SoundService = game:GetService("SoundService")
 local TextService = game:GetService("TextService")
@@ -9,7 +12,7 @@ local StatsUtilsModule = require(script.Parent.Parent.Parent.Parent.Stats.StatsU
 local CircularBufferModule = require(script.Parent.Parent.Parent.CircularBuffer)
 local ChartHeaderNames = require(script.Parent.Parent.Parent.Constants).MemoryFormatting.ChartHeaderNames
 local Number: number? = tonumber(settings():GetFVariable("NewDevConsoleMaxGraphCount"))
-local config = {
+local Methods = {
 	[ChartHeaderNames[1]] = function(p1, p2): boolean
 		return p1.name < p2.name
 	end,
@@ -17,28 +20,28 @@ local config = {
 		return p1.dataStats.dataSet:back().data < p2.dataStats.dataSet:back().data
 	end
 }
-local ClientMemoryDataModule = {}
-ClientMemoryDataModule.__index = ClientMemoryDataModule
+local Module = {}
+Module.__index = Module
 
-function ClientMemoryDataModule.new()
-	-- upvalues: ClientMemoryDataModule (copy), SignalModule (copy), ChartHeaderNames (copy)
-	local t = {}
-	setmetatable(t, ClientMemoryDataModule)
-	t._pollingId = 0
-	t._totalMemory = 0
-	t._memoryData = {}
-	t._memoryDataSorted = {}
-	t._treeViewUpdatedSignal = SignalModule.new()
-	t._totalMemoryUpdated = SignalModule.new()
-	t._sortType = ChartHeaderNames[1]
-	t._isRunning = false
-	t._doGranularMemUpdate = {}
-	t._granularMemTable = {}
+function Module.new()
+	-- upvalues: Module (copy), SignalModule (copy), ChartHeaderNames (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T._pollingId = 0
+	T._totalMemory = 0
+	T._memoryData = {}
+	T._memoryDataSorted = {}
+	T._treeViewUpdatedSignal = SignalModule.new()
+	T._totalMemoryUpdated = SignalModule.new()
+	T._sortType = ChartHeaderNames[1]
+	T._isRunning = false
+	T._doGranularMemUpdate = {}
+	T._granularMemTable = {}
 	
-	return t
+	return T
 end
 
-local function _()
+local function GetMemoryPerformanceStatsItem() --[[ Line: 54 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: StatsService (copy), StatsUtilsModule (copy)
 	local PerformanceStats = StatsService and StatsService:FindFirstChild("PerformanceStats")
 	
@@ -61,20 +64,21 @@ end
 
 local function fetchGraphicsTextureMemoryData()
 	-- upvalues: StatsService (copy)
-	local PaginatedMemoryByTexture = StatsService:GetPaginatedMemoryByTexture(Enum.TextureQueryType.NonHumanoidOrphaned, 0, 100)
+	local PaginatedMemoryByTexture = StatsService:GetPaginatedMemoryByTexture(Enum.TextureQueryType.NonHumanoid, 0, 100)
+	local PaginatedMemoryByTexture1 = StatsService:GetPaginatedMemoryByTexture(Enum.TextureQueryType.NonHumanoidOrphaned, 0, 100)
 	local List = {}
 	
 	local function aggregateData(List, PaginatedMemoryByTexture)
-		for _, result in ipairs(PaginatedMemoryByTexture.Results) do
+		for _, Result in ipairs(PaginatedMemoryByTexture.Results) do
 			table.insert(List, {
-				name = result.TextureId,
-				value = result.MemoryInBytes / 1048576
+				name = Result.TextureId,
+				value = Result.MemoryInBytes / 1048576
 			})
 		end
 	end
 	
-	aggregateData(List, (StatsService:GetPaginatedMemoryByTexture(Enum.TextureQueryType.NonHumanoid, 0, 100)))
 	aggregateData(List, PaginatedMemoryByTexture)
+	aggregateData(List, PaginatedMemoryByTexture1)
 	table.sort(List, function(A, B): boolean
 		return B.value < A.value
 	end)
@@ -84,33 +88,34 @@ end
 
 local function fetchGraphicsTextureCharacterMemoryData()
 	-- upvalues: StatsService (copy), FFlagDevConsoleKeyCollisionFixModule (copy)
-	local PaginatedMemoryByTexture = StatsService:GetPaginatedMemoryByTexture(Enum.TextureQueryType.HumanoidOrphaned, 0, 100)
-	local t = {}
+	local PaginatedMemoryByTexture = StatsService:GetPaginatedMemoryByTexture(Enum.TextureQueryType.Humanoid, 0, 100)
+	local PaginatedMemoryByTexture1 = StatsService:GetPaginatedMemoryByTexture(Enum.TextureQueryType.HumanoidOrphaned, 0, 100)
+	local CompositeTextureInfos = {}
 	
 	local function aggregateData(List, PaginatedMemoryByTexture)
 		-- upvalues: FFlagDevConsoleKeyCollisionFixModule (upval)
-		for _, result in ipairs(PaginatedMemoryByTexture.Results) do
-			local MemoryInBytesRatio = result.MemoryInBytes / 1048576
+		for _, Result in ipairs(PaginatedMemoryByTexture.Results) do
+			local MemoryInBytesRatio = Result.MemoryInBytes / 1048576
 			local MoreInfo = {}
 			local List1 = {}
 			
-			for _, value in pairs(string.split(result.TextureId, " ")) do
-				if string.sub(value, 1, 2) == "T[" then
-					table.insert(List1, value)
+			for _, Value in pairs(string.split(Result.TextureId, " ")) do
+				if string.sub(Value, 1, 2) == "T[" then
+					table.insert(List1, Value)
 				end
 			end
-			local t = {}
+			local T = {}
 			
-			for _, value1 in pairs(List1) do
-				local Part: string = string.split(value1, ".mesh:")[2]
+			for _, Value in pairs(List1) do
+				local Part: string = string.split(Value, ".mesh:")[2]
 				local FoundAt: number? = string.find(Part, ":", 12)
 				
 				if FoundAt ~= nil then
 					FoundAt -= 1
 				end
-				t[string.sub(Part, 1, FoundAt)] = true
+				T[string.sub(Part, 1, FoundAt)] = true
 			end
-			for Name, _ in pairs(t) do
+			for Name, _ in pairs(T) do
 				table.insert(MoreInfo, { name = Name })
 			end
 			table.sort(MoreInfo, function(A, B): boolean
@@ -120,7 +125,7 @@ local function fetchGraphicsTextureCharacterMemoryData()
 			if FFlagDevConsoleKeyCollisionFixModule then
 				table.insert(List, {
 					name = "Composite Texture",
-					id = result.TextureId,
+					id = Result.TextureId,
 					value = MemoryInBytesRatio,
 					moreInfo = MoreInfo
 				})
@@ -134,18 +139,18 @@ local function fetchGraphicsTextureCharacterMemoryData()
 		end
 	end
 	
-	aggregateData(t, (StatsService:GetPaginatedMemoryByTexture(Enum.TextureQueryType.Humanoid, 0, 100)))
-	aggregateData(t, PaginatedMemoryByTexture)
+	aggregateData(CompositeTextureInfos, PaginatedMemoryByTexture)
+	aggregateData(CompositeTextureInfos, PaginatedMemoryByTexture1)
 	
-	return t
+	return CompositeTextureInfos
 end
 
 local function fetchGraphicsMeshPartsMemoryData()
 	-- upvalues: MeshContentProvider (copy)
 	local List = {}
 	
-	for Name, value in pairs((MeshContentProvider:getContentMemoryData())) do
-		table.insert(List, { name = Name, value = value / 1048576 })
+	for Name, Value in pairs((MeshContentProvider:getContentMemoryData())) do
+		table.insert(List, { name = Name, value = Value / 1048576 })
 	end
 	table.sort(List, function(A, B): boolean
 		return B.value < A.value
@@ -158,8 +163,8 @@ local function fetchFuncAnimation()
 	-- upvalues: KeyframeSequenceProvider (copy)
 	local List = {}
 	
-	for Name, memStat in pairs((KeyframeSequenceProvider:GetMemStats())) do
-		table.insert(List, { name = Name, value = memStat / 1048576 })
+	for Name, MemStat in pairs((KeyframeSequenceProvider:GetMemStats())) do
+		table.insert(List, { name = Name, value = MemStat / 1048576 })
 	end
 	table.sort(List, function(A, B): boolean
 		return B.value < A.value
@@ -172,8 +177,8 @@ local function fetchFontMemoryData()
 	-- upvalues: TextService (copy)
 	local List = {}
 	
-	for Name, value in pairs((TextService:GetFontMemoryData())) do
-		table.insert(List, { name = Name, value = value / 1048576 })
+	for Name, Value in pairs((TextService:GetFontMemoryData())) do
+		table.insert(List, { name = Name, value = Value / 1048576 })
 	end
 	table.sort(List, function(A, B): boolean
 		return B.value < A.value
@@ -182,14 +187,14 @@ local function fetchFontMemoryData()
 	return List
 end
 
-function ClientMemoryDataModule:updateCachedData(p1, Callback)
+function Module:updateCachedData(p1, Callback)
 	if self._doGranularMemUpdate[p1] then
 		self._doGranularMemUpdate[p1] = false
 		self._granularMemTable[p1] = Callback()
 	end
 end
 
-function ClientMemoryDataModule.getAdditionalMemoryFunc(p1, MemoryAnalyzerStatName)
+function Module.getAdditionalMemoryFunc(p1, MemoryAnalyzerStatName)
 	-- upvalues: fetchSoundMemoryData (copy), fetchGraphicsTextureMemoryData (copy), fetchGraphicsTextureCharacterMemoryData (copy), fetchGraphicsMeshPartsMemoryData (copy), fetchFuncAnimation (copy), fetchFontMemoryData (copy)
 	local FetchSoundMemoryData = if MemoryAnalyzerStatName == "Sounds" then fetchSoundMemoryData elseif MemoryAnalyzerStatName == "GraphicsTexture" then fetchGraphicsTextureMemoryData elseif MemoryAnalyzerStatName == "GraphicsTextureCharacter" then fetchGraphicsTextureCharacterMemoryData elseif MemoryAnalyzerStatName == "GraphicsMeshParts" then fetchGraphicsMeshPartsMemoryData elseif MemoryAnalyzerStatName == "csgDictionary" then nil elseif MemoryAnalyzerStatName == "Animation" then fetchFuncAnimation elseif MemoryAnalyzerStatName == "gui/FontData" and game:GetEngineFeature("TextServiceGetFontMemoryData") then fetchFontMemoryData else nil
 	
@@ -201,7 +206,7 @@ function ClientMemoryDataModule.getAdditionalMemoryFunc(p1, MemoryAnalyzerStatNa
 	end else nil
 end
 
-function ClientMemoryDataModule:recursiveUpdateEntry(Children, List, Player)
+function Module:recursiveUpdateEntry(Children, List, Player)
 	-- upvalues: StatsUtilsModule (copy), CircularBufferModule (copy), Number (copy)
 	local MemoryAnalyzerStatName = StatsUtilsModule.GetMemoryAnalyzerStatName(Player.DisplayName)
 	local Value = Player:GetValue()
@@ -210,12 +215,12 @@ function ClientMemoryDataModule:recursiveUpdateEntry(Children, List, Player)
 	if Children[MemoryAnalyzerStatName] then
 		local Max = Children[MemoryAnalyzerStatName].max
 		local Min = Children[MemoryAnalyzerStatName].min
-		local config = { data = Value, time = self._lastUpdate }
+		local Data = { data = Value, time = self._lastUpdate }
 		
-		if Children[MemoryAnalyzerStatName].additionalInfoFunc and Children[MemoryAnalyzerStatName].dataSet:back().data ~= config.data then
+		if Children[MemoryAnalyzerStatName].additionalInfoFunc and Children[MemoryAnalyzerStatName].dataSet:back().data ~= Data.data then
 			self._doGranularMemUpdate[MemoryAnalyzerStatName] = true
 		end
-		local Push_backResult = Children[MemoryAnalyzerStatName].dataSet:push_back(config)
+		local Push_backResult = Children[MemoryAnalyzerStatName].dataSet:push_back(Data)
 		
 		if Push_backResult then
 			local IteratorResult = Children[MemoryAnalyzerStatName].dataSet:iterator()
@@ -260,19 +265,19 @@ function ClientMemoryDataModule:recursiveUpdateEntry(Children, List, Player)
 		})
 	end
 	local Child = Children[MemoryAnalyzerStatName]
-	local t = {}
+	local T = {}
 	
 	for _, Player1 in ipairs(Children1) do
-		t[Player1.DisplayName] = true
+		T[Player1.DisplayName] = true
 		self:recursiveUpdateEntry(Child.children, Child.sortedChildren, Player1)
 	end
 	if Child.children then
 		for i, _ in pairs(Child.children) do
-			if t[i] == nil then
+			if T[i] == nil then
 				Child.children[i] = nil
 				
-				for i1, value in ipairs(Child.sortedChildren) do
-					if i == value.name then
+				for i1, Value1 in ipairs(Child.sortedChildren) do
+					if i == Value1.name then
 						table.remove(Child.sortedChildren, i1)
 						break
 					end
@@ -282,15 +287,15 @@ function ClientMemoryDataModule:recursiveUpdateEntry(Children, List, Player)
 	end
 end
 
-function ClientMemoryDataModule:totalMemSignal()
+function Module:totalMemSignal()
 	return self._totalMemoryUpdated
 end
 
-function ClientMemoryDataModule:treeUpdatedSignal()
+function Module:treeUpdatedSignal()
 	return self._treeViewUpdatedSignal
 end
 
-function ClientMemoryDataModule:getSortType()
+function Module:getSortType()
 	return self._sortType
 end
 
@@ -298,50 +303,47 @@ local function recursiveSort(List, p1)
 	-- upvalues: recursiveSort (copy)
 	table.sort(List, p1)
 	
-	for _, value in pairs(List) do
-		if value.dataStats.sortedChildren then
-			recursiveSort(value.dataStats.sortedChildren, p1)
+	for _, Value in pairs(List) do
+		if Value.dataStats.sortedChildren then
+			recursiveSort(Value.dataStats.sortedChildren, p1)
 		end
 	end
 end
 
-function ClientMemoryDataModule:setSortType(_sortType)
-	-- upvalues: config (copy), recursiveSort (copy)
-	if config[_sortType] then
+function Module:setSortType(_sortType)
+	-- upvalues: Methods (copy), recursiveSort (copy)
+	if Methods[_sortType] then
 		self._sortType = _sortType
-		recursiveSort(self._memoryDataSorted, config[self._sortType])
-		
-		return
+		recursiveSort(self._memoryDataSorted, Methods[self._sortType])
 	else
 		error(string.format("attempted to pass invalid sortType: %s", (tostring(_sortType))), 2)
 	end
 end
 
-function ClientMemoryDataModule:getMemoryData()
+function Module:getMemoryData()
 	return self._memoryDataSorted
 end
 
-function ClientMemoryDataModule:isRunning()
+function Module:isRunning()
 	return self._isRunning
 end
 
-function ClientMemoryDataModule.start(p2)
-	-- upvalues: StatsService (copy), StatsUtilsModule (copy)
+function Module.start(p2)
+	-- upvalues: StatsService (copy), StatsUtilsModule (copy), GetMemoryPerformanceStatsItem (copy)
 	spawn(function()
-		-- upvalues: p2 (copy), StatsService (upval), StatsUtilsModule (upval)
+		-- upvalues: p2 (copy), StatsService (upval), StatsUtilsModule (upval), GetMemoryPerformanceStatsItem (upval)
 		p2._pollingId += 1
 		local PollingId = p2._pollingId
 		p2._isRunning = true
 		while PollingId == p2._pollingId do
-			local PerformanceStats = StatsService and StatsService:FindFirstChild("PerformanceStats")
-			local Child = if PerformanceStats then PerformanceStats:FindFirstChild(StatsUtilsModule.StatNames[StatsUtilsModule.StatType_Memory]) else nil
+			local MemoryPerformanceStatsItem = GetMemoryPerformanceStatsItem()
 			
-			if not Child then return end
+			if not MemoryPerformanceStatsItem then return end
 			p2._lastUpdate = os.time()
-			p2:recursiveUpdateEntry(p2._memoryData, p2._memoryDataSorted, Child)
+			p2:recursiveUpdateEntry(p2._memoryData, p2._memoryDataSorted, MemoryPerformanceStatsItem)
 			
-			if p2._totalMemory ~= Child:getValue() then
-				p2._totalMemory = Child:getValue()
+			if p2._totalMemory ~= MemoryPerformanceStatsItem:getValue() then
+				p2._totalMemory = MemoryPerformanceStatsItem:getValue()
 				p2._totalMemoryUpdated:Fire(p2._totalMemory)
 			end
 			p2._treeViewUpdatedSignal:Fire(p2._memoryDataSorted)
@@ -351,8 +353,8 @@ function ClientMemoryDataModule.start(p2)
 	end)
 end
 
-function ClientMemoryDataModule:stop()
+function Module:stop()
 	self._pollingId += 1
 end
 
-return ClientMemoryDataModule
+return Module

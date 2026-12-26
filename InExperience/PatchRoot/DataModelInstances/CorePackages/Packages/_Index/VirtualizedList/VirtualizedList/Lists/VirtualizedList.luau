@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 54.6ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -9,13 +12,13 @@ local Set = LuauPolyfillModule.Set
 local Console = LuauPolyfillModule.console
 local v1 = require(Parent1.SafeFlags).createGetFFlag("VirtualizedListStableCells")()
 
-local function _(p1): boolean
-	return p1 ~= nil and p1 ~= 1
+local function isIndexTruthy(InitialScrollIndex): boolean --[[ Line: 36 | Recovered 4 calls inlined by the compiler ]]
+	return InitialScrollIndex ~= nil and InitialScrollIndex ~= 1
 end
 
 local BatchinatorModule = require(Parent.Interaction.Batchinator)
 local FillRateHelperModule = require(script.Parent.FillRateHelper)
-local config = {
+local Methods = {
 	findNodeHandle = function(_)
 		warn("ReactNative.findNodeHandle is not implemented")
 	end
@@ -53,31 +56,31 @@ end
 local Flag = false
 local DisplayName = ""
 
-local _ = function(p1)
-	return p1 ~= nil and p1
+local function horizontalOrDefault(Horizontal) --[[ Line: 411 | Recovered 9 calls inlined by the compiler ]]
+	return Horizontal ~= nil and Horizontal
 end
 
-local _ = function(p1)
-	return if p1 == nil then 10 else p1
+local function initialNumToRenderOrDefault(InitialNumToRender) --[[ Line: 416 | Recovered 2 calls inlined by the compiler ]]
+	return if InitialNumToRender == nil then 10 else InitialNumToRender
 end
 
-local _ = function(p1)
-	return if p1 == nil then 10 else p1
+local function maxToRenderPerBatchOrDefault(MaxToRenderPerBatch) --[[ Line: 421 | Recovered 3 calls inlined by the compiler ]]
+	return if MaxToRenderPerBatch == nil then 10 else MaxToRenderPerBatch
 end
 
-local _ = function(p1)
-	return if p1 == nil then 2 else p1
+local function onEndReachedThresholdOrDefault(OnEndReachedThreshold) --[[ Line: 426 | Recovered 2 calls inlined by the compiler ]]
+	return if OnEndReachedThreshold == nil then 2 else OnEndReachedThreshold
 end
 
-local _ = function(p1)
-	return if p1 == nil then 50 else p1
+local function scrollEventThrottleOrDefault(ScrollEventThrottle) --[[ Line: 431 | Recovered 1 call inlined by the compiler ]]
+	return if ScrollEventThrottle == nil then 50 else ScrollEventThrottle
 end
 
-local _ = function(p1)
-	return if p1 == nil then 21 else p1
+local function windowSizeOrDefault(WindowSize) --[[ Line: 436 | Recovered 3 calls inlined by the compiler ]]
+	return if WindowSize == nil then 21 else WindowSize
 end
 
-local _ = function(p1)
+local function compareItemDataOrDefault(p1)
 	return if p1 == nil then function(p2, p3): boolean
 		return p2 == p3
 	end else p1
@@ -87,7 +90,7 @@ local VirtualizedList = ReactModule.PureComponent:extend("VirtualizedList")
 VirtualizedList.contextType = VirtualizedListContext
 
 function VirtualizedList.init(p1, Props)
-	-- upvalues: Map (copy), InvariantModule (copy), FillRateHelperModule (copy), Boolean (copy), ComputeWindowedRenderLimitsFunction (copy), BatchinatorModule (copy), Array (copy), ViewabilityHelperModule (copy), Object (copy), Set (copy), Console (copy), Callback (ref), ReactModule (copy), ViewModule (copy), ScrollViewModule (copy), RefreshControl (ref), v1 (copy), InfoLogModule (copy)
+	-- upvalues: Map (copy), InvariantModule (copy), FillRateHelperModule (copy), Boolean (copy), ComputeWindowedRenderLimitsFunction (copy), BatchinatorModule (copy), Array (copy), ViewabilityHelperModule (copy), Object (copy), Set (copy), Console (copy), Callback (ref), ReactModule (copy), ViewModule (copy), ScrollViewModule (copy), RefreshControl (ref), v1 (copy), InfoLogModule (copy), windowSizeOrDefault (copy), isIndexTruthy (copy), initialNumToRenderOrDefault (copy), onEndReachedThresholdOrDefault (copy), maxToRenderPerBatchOrDefault (copy)
 	p1.props = Props
 	p1._viewabilityTuples = {}
 	p1._averageCellLength = 0
@@ -141,37 +144,37 @@ function VirtualizedList.init(p1, Props)
 	end
 	
 	local WindowSize = Props.windowSize
-	InvariantModule((if WindowSize == nil then 21 else WindowSize) > 0, "VirtualizedList: The windowSize prop must be present and set to a value greater than 0.")
+	InvariantModule(windowSizeOrDefault(WindowSize) > 0, "VirtualizedList: The windowSize prop must be present and set to a value greater than 0.")
 	p1._fillRateHelper = FillRateHelperModule.new(p1._getFrameMetrics)
 	
 	function p1._updateCellsToRender()
-		-- upvalues: p1 (copy), Boolean (upval), ComputeWindowedRenderLimitsFunction (upval)
+		-- upvalues: p1 (copy), Boolean (upval), ComputeWindowedRenderLimitsFunction (upval), onEndReachedThresholdOrDefault (upval), maxToRenderPerBatchOrDefault (upval), windowSizeOrDefault (upval)
 		local Data = p1.props.data
 		local GetItemCountFunction = p1.props.getItemCount
 		local OnEndReachedThreshold = p1.props.onEndReachedThreshold
-		local OnEndReachedThreshold1 = if OnEndReachedThreshold == nil then 2 else OnEndReachedThreshold
+		local OnEndReachedThresholdOrDefaultResult = onEndReachedThresholdOrDefault(OnEndReachedThreshold)
 		local IsVirtualizationDisabled = p1:_isVirtualizationDisabled()
 		p1:_updateViewableItems(Data)
 		
 		if Boolean.toJSBoolean(Data) then
 			p1:setState(function(DerivedStateFromProps)
-				-- upvalues: p1 (upval), IsVirtualizationDisabled (copy), Boolean (upval), ComputeWindowedRenderLimitsFunction (upval), OnEndReachedThreshold1 (copy), GetItemCountFunction (copy), Data (copy)
+				-- upvalues: p1 (upval), IsVirtualizationDisabled (copy), Boolean (upval), ComputeWindowedRenderLimitsFunction (upval), OnEndReachedThresholdOrDefaultResult (copy), GetItemCountFunction (copy), Data (copy), maxToRenderPerBatchOrDefault (upval), windowSizeOrDefault (upval)
 				local DerivedStateFromProps1 = nil
 				local ContentLength: number = p1._scrollMetrics.contentLength
 				local Offset = p1._scrollMetrics.offset
 				local VisibleLength: number = p1._scrollMetrics.visibleLength
 				
 				if IsVirtualizationDisabled then
-					local MaxToRenderPerBatch1 = nil
-					if ContentLength - VisibleLength - Offset < OnEndReachedThreshold1 * VisibleLength then
+					local MaxToRenderPerBatchOrDefaultResult = nil
+					if ContentLength - VisibleLength - Offset < OnEndReachedThresholdOrDefaultResult * VisibleLength then
 						local MaxToRenderPerBatch = p1.props.maxToRenderPerBatch
-						MaxToRenderPerBatch1 = if MaxToRenderPerBatch == nil then 10 else MaxToRenderPerBatch
+						MaxToRenderPerBatchOrDefaultResult = maxToRenderPerBatchOrDefault(MaxToRenderPerBatch)
 					else
-						MaxToRenderPerBatch1 = 0
+						MaxToRenderPerBatchOrDefaultResult = 0
 					end
 					DerivedStateFromProps1 = {
 						first = 1,
-						last = math.min(DerivedStateFromProps.last + MaxToRenderPerBatch1, GetItemCountFunction(Data))
+						last = math.min(DerivedStateFromProps.last + MaxToRenderPerBatchOrDefaultResult, GetItemCountFunction(Data))
 					}
 				elseif VisibleLength > 0 and ContentLength > 0 then
 					local InitialScrollIndex = p1.props.initialScrollIndex
@@ -179,7 +182,7 @@ function VirtualizedList.init(p1, Props)
 					if InitialScrollIndex == nil or InitialScrollIndex == 1 or Boolean.toJSBoolean(p1._scrollMetrics.offset) then
 						local MaxToRenderPerBatch = p1.props.maxToRenderPerBatch
 						local WindowSize = p1.props.windowSize
-						DerivedStateFromProps1 = ComputeWindowedRenderLimitsFunction(p1.props.data, p1.props.getItemCount, if MaxToRenderPerBatch == nil then 10 else MaxToRenderPerBatch, if WindowSize == nil then 21 else WindowSize, DerivedStateFromProps, p1._getFrameMetricsApprox, p1._scrollMetrics)
+						DerivedStateFromProps1 = ComputeWindowedRenderLimitsFunction(p1.props.data, p1.props.getItemCount, maxToRenderPerBatchOrDefault(MaxToRenderPerBatch), windowSizeOrDefault(WindowSize), DerivedStateFromProps, p1._getFrameMetricsApprox, p1._scrollMetrics)
 					end
 				end
 				if DerivedStateFromProps1 ~= nil and p1._nestedChildLists.size > 0 then
@@ -193,8 +196,8 @@ function VirtualizedList.init(p1, Props)
 						if not Boolean.toJSBoolean(GetResult1) then continue end
 						Flag = false
 						
-						for _, value in ipairs(GetResult1) do
-							local GetResult2 = p1._nestedChildLists:get(value)
+						for _, Value in ipairs(GetResult1) do
+							local GetResult2 = p1._nestedChildLists:get(Value)
 							
 							if GetResult2 and GetResult2.ref and GetResult2.ref:hasMore() then
 								Flag = true
@@ -213,8 +216,6 @@ function VirtualizedList.init(p1, Props)
 				end
 				return DerivedStateFromProps1
 			end)
-			
-			return
 		end
 	end
 	
@@ -240,14 +241,14 @@ function VirtualizedList.init(p1, Props)
 		end
 	end
 	local InitialScrollIndex = p1.props.initialScrollIndex
-	local IsNotInitialScrollIndexMatch: boolean = InitialScrollIndex ~= nil and InitialScrollIndex ~= 1
+	local IsIndexTruthy: boolean = isIndexTruthy(InitialScrollIndex)
 	local InitialScrollIndex1 = p1.props.initialScrollIndex
-	local IsNotInitialScrollIndexMatch1: boolean = InitialScrollIndex1 ~= nil and InitialScrollIndex1 ~= 1
+	local IsIndexTruthy1: boolean = isIndexTruthy(InitialScrollIndex1)
 	local InitialNumToRender = p1.props.initialNumToRender
 	local State = {
 		scrollPositionDelta = 0,
-		first = if IsNotInitialScrollIndexMatch then p1.props.initialScrollIndex else 1,
-		last = math.min(p1.props.getItemCount(p1.props.data) + 1, (if IsNotInitialScrollIndexMatch1 then p1.props.initialScrollIndex else 1) + (if InitialNumToRender == nil then 10 else InitialNumToRender)) - 1,
+		first = if IsIndexTruthy then p1.props.initialScrollIndex else 1,
+		last = math.min(p1.props.getItemCount(p1.props.data) + 1, (if IsIndexTruthy1 then p1.props.initialScrollIndex else 1) + initialNumToRenderOrDefault(InitialNumToRender)) - 1,
 		firstItemTracked = if p1.props.data and p1.props.getItemCount(p1.props.data) > 0 then p1.props.getItem(p1.props.data, 1) else Object.None
 	}
 	
@@ -269,7 +270,11 @@ function VirtualizedList.init(p1, Props)
 	
 	function p1._getOutermostParentListRef()
 		-- upvalues: p1 (copy)
-		return if p1:_isNestedWithSameOrientation() then p1.context.getOutermostParentListRef() else p1
+		if p1:_isNestedWithSameOrientation() then
+			return p1.context.getOutermostParentListRef()
+		else
+			return p1
+		end
 	end
 	
 	function p1._getNestedChildState(p2)
@@ -625,7 +630,7 @@ function VirtualizedList.init(p1, Props)
 end
 
 function VirtualizedList.scrollToEnd(p2, p3)
-	-- upvalues: Console (copy)
+	-- upvalues: Console (copy), horizontalOrDefault (copy)
 	local Animated = p3 == nil or p3.animated
 	local FrameMetricsApprox = p2._getFrameMetricsApprox((p2.props.getItemCount(p2.props.data)))
 	local Largest: number = if p2.props.inverted then 0 else math.max(0, FrameMetricsApprox.offset + FrameMetricsApprox.length + p2._footerLength - p2._scrollMetrics.visibleLength)
@@ -633,12 +638,10 @@ function VirtualizedList.scrollToEnd(p2, p3)
 	if p2._scrollRef == nil then return end
 	if p2._scrollRef.scrollTo == nil then
 		Console.warn("No scrollTo method provided. This may be because you have two nested VirtualizedLists with the same orientation, or because you are using a custom component that does not implement scrollTo.")
-		
-		return
 	else
 		local Horizontal = p2.props.horizontal
-		local Horizontal1 = Horizontal ~= nil and Horizontal
-		p2._scrollRef.scrollTo(if Horizontal1 then { x = Largest, animated = Animated } else { y = Largest, animated = Animated })
+		local HorizontalOrDefaultResult = horizontalOrDefault(Horizontal)
+		p2._scrollRef.scrollTo(if HorizontalOrDefaultResult then { x = Largest, animated = Animated } else { y = Largest, animated = Animated })
 	end
 end
 
@@ -678,8 +681,6 @@ function VirtualizedList.scrollToIndex(p2, AssignResult)
 	if p2._scrollRef == nil then return end
 	if p2._scrollRef.scrollTo == nil then
 		Console.warn("No scrollTo method provided. This may be because you have two nested VirtualizedLists with the same orientation, or because you are using a custom component that does not implement scrollTo.")
-		
-		return
 	else
 		p2._scrollRef.scrollTo(if Horizontal then { x = LargestDelta, animated = Animated } else { y = LargestDelta, animated = Animated })
 	end
@@ -702,7 +703,7 @@ function VirtualizedList.scrollToItem(p2, p3)
 end
 
 function VirtualizedList.scrollToOffset(p4, p5)
-	-- upvalues: Console (copy)
+	-- upvalues: Console (copy), horizontalOrDefault (copy)
 	local Current = if p4:getScrollRef() then p4:getScrollRef()._nativeRef.current else nil
 	
 	if Current == nil then return end
@@ -717,12 +718,10 @@ function VirtualizedList.scrollToOffset(p4, p5)
 	end
 	if p4._scrollRef.scrollTo == nil then
 		Console.warn("No scrollTo method provided. This may be because you have two nested VirtualizedLists with the same orientation, or because you are using a custom component that does not implement scrollTo.")
-		
-		return
 	else
 		local Horizontal = p4.props.horizontal
-		local Horizontal1 = Horizontal ~= nil and Horizontal
-		p4._scrollRef.scrollTo(if Horizontal1 then { x = Offset, animated = Animated } else { y = Offset, animated = Animated })
+		local HorizontalOrDefaultResult = horizontalOrDefault(Horizontal)
+		p4._scrollRef.scrollTo(if HorizontalOrDefaultResult then { x = Offset, animated = Animated } else { y = Offset, animated = Animated })
 	end
 end
 
@@ -742,22 +741,32 @@ end
 function VirtualizedList.flashScrollIndicators(p4)
 	if p4._scrollRef ~= nil then
 		p4._scrollRef:flashScrollIndicators()
-		
-		return
 	end
 end
 
 function VirtualizedList.getScrollResponder(p4)
-	return if p4._scrollRef and p4._scrollRef.getScrollResponder then p4._scrollRef:getScrollResponder() else nil
+	if p4._scrollRef and p4._scrollRef.getScrollResponder then
+		return p4._scrollRef:getScrollResponder()
+	else
+		return nil
+	end
 end
 
 function VirtualizedList.getScrollableNode(p4)
-	-- upvalues: config (copy)
-	return if p4._scrollRef and p4._scrollRef.getScrollableNode then p4._scrollRef:getScrollableNode() else config.findNodeHandle(p4._scrollRef)
+	-- upvalues: Methods (copy)
+	if p4._scrollRef and p4._scrollRef.getScrollableNode then
+		return p4._scrollRef:getScrollableNode()
+	else
+		return Methods.findNodeHandle(p4._scrollRef)
+	end
 end
 
 function VirtualizedList.getScrollRef(p4)
-	return if p4._scrollRef and p4._scrollRef.getScrollRef then p4._scrollRef:getScrollRef() else p4._scrollRef
+	if p4._scrollRef and p4._scrollRef.getScrollRef then
+		return p4._scrollRef:getScrollRef()
+	else
+		return p4._scrollRef
+	end
 end
 
 function VirtualizedList.setNativeProps(p4, p5)
@@ -776,12 +785,13 @@ function VirtualizedList._getListKey(p4)
 end
 
 function VirtualizedList._getDebugInfo(p4)
+	-- upvalues: horizontalOrDefault (copy)
 	local Horizontal = p4.props.horizontal
 	
 	return {
 		listKey = p4:_getListKey(),
 		cellKey = p4:_getCellKey(),
-		horizontal = Horizontal ~= nil and Horizontal,
+		horizontal = horizontalOrDefault(Horizontal),
 		parent = if p4.context then p4.context.debugInfo else nil
 	}
 end
@@ -822,9 +832,10 @@ function VirtualizedList.componentWillUnmount(p4)
 end
 
 function VirtualizedList.getDerivedStateFromProps(p4, DerivedStateFromProps)
-	-- upvalues: Console (copy), Object (copy)
+	-- upvalues: Console (copy), Object (copy), maxToRenderPerBatchOrDefault (copy)
 	local Data = p4.data
 	local GetItemCountFunction = p4.getItemCount
+	local MaintainVisibleContentPosition = p4.maintainVisibleContentPosition
 	local FirstItemTracked = DerivedStateFromProps.firstItemTracked
 	local ScrollPositionDelta = DerivedStateFromProps.scrollPositionDelta
 	local CompareItemData = p4.compareItemData
@@ -847,12 +858,12 @@ function VirtualizedList.getDerivedStateFromProps(p4, DerivedStateFromProps)
 		return if v2 == nil then 1 else v2
 	end
 	
-	if p4.maintainVisibleContentPosition and ScrollPositionDelta == 0 and FirstItemTracked ~= nil and Item ~= nil then
+	if MaintainVisibleContentPosition and ScrollPositionDelta == 0 and FirstItemTracked ~= nil and Item ~= nil then
 		ScrollPositionDelta = if Callback(FirstItemTracked, Item) then 0 else findItem(Data, FirstItemTracked) - 1
 	end
 	local ItemCount: number = GetItemCountFunction(Data)
 	local MaxToRenderPerBatch = p4.maxToRenderPerBatch
-	local Largest = math.max(1, (math.min(DerivedStateFromProps.first, ItemCount - (if MaxToRenderPerBatch == nil then 10 else MaxToRenderPerBatch))))
+	local Largest = math.max(1, (math.min(DerivedStateFromProps.first, ItemCount - maxToRenderPerBatchOrDefault(MaxToRenderPerBatch))))
 	
 	if ItemCount > 0 and ItemCount < Largest + ScrollPositionDelta then
 		ScrollPositionDelta = 0
@@ -871,53 +882,53 @@ function VirtualizedList.getDerivedStateFromProps(p4, DerivedStateFromProps)
 	}
 end
 
-function VirtualizedList._pushCells(p6, List1, List, NewResult, Count, Count1: number, HorizontallyInverted)
+function VirtualizedList._pushCells(p6, List1, List, NewResult, Largest, Last: number, HorizontallyInverted)
 	-- upvalues: ReactModule (copy), CellRenderer (ref), v1 (copy)
 	local CellRendererComponent = p6.props.CellRendererComponent
 	local ItemSeparatorComponent = p6.props.ItemSeparatorComponent
 	local Data = p6.props.data
 	local GetItemFunction = p6.props.getItem
 	local Horizontal = p6.props.horizontal
-	local v3: number = if p6.props.ListHeaderComponent then 1 else 0
+	local A: number = if p6.props.ListHeaderComponent then 1 else 0
 	local ItemCount: number = p6.props.getItemCount(Data)
 	local PrevCellKey = nil
-	local Smallest = math.min(ItemCount, Count1)
-	local Index: number = Count
+	local Smallest = math.min(ItemCount, Last)
+	local Index: number = Largest
 	while Index <= Smallest do
 		local Item = GetItemFunction(Data, Index)
 		local KeyExtractorResult = p6:_keyExtractor(Item, Index)
 		p6._indicesToKeys:set(Index, KeyExtractorResult)
 		
-		if NewResult:has(Index + v3) then
+		if NewResult:has(Index + A) then
 			table.insert(List, #List1)
 		end
 		local CreateElementFunction = ReactModule.createElement
 		local CellRenderer1 = CellRenderer
-		local config = {
+		local Data1 = {
 			CellRendererComponent = CellRendererComponent,
 			ItemSeparatorComponent = if Index < ItemCount then ItemSeparatorComponent else nil,
 			cellKey = KeyExtractorResult,
 			fillRateHelper = p6._fillRateHelper,
 			horizontal = Horizontal
 		}
-		config.index = Index
-		config.inversionStyle = HorizontallyInverted
-		config.item = Item
-		config.key = KeyExtractorResult
-		config.prevCellKey = PrevCellKey
-		config.onUpdateSeparators = p6._onUpdateSeparators
-		config.onLayout = if v1 then p6:_getCellLayoutHandler(KeyExtractorResult, Index) else function(Frame)
+		Data1.index = Index
+		Data1.inversionStyle = HorizontallyInverted
+		Data1.item = Item
+		Data1.key = KeyExtractorResult
+		Data1.prevCellKey = PrevCellKey
+		Data1.onUpdateSeparators = p6._onUpdateSeparators
+		Data1.onLayout = if v1 then p6:_getCellLayoutHandler(KeyExtractorResult, Index) else function(Frame)
 			-- upvalues: p6 (copy), KeyExtractorResult (copy), Index (copy)
 			return p6:_onCellLayout(Frame, KeyExtractorResult, Index)
 		end
-		config.onUnmount = p6._onCellUnmount
-		config.parentProps = p6.props
-		config.ref = if v1 then p6:_getCellRefHandler(KeyExtractorResult) else function(p7)
+		Data1.onUnmount = p6._onCellUnmount
+		Data1.parentProps = p6.props
+		Data1.ref = if v1 then p6:_getCellRefHandler(KeyExtractorResult) else function(p7)
 			-- upvalues: p6 (copy), KeyExtractorResult (copy)
 			p6._cellRefs[tostring(KeyExtractorResult)] = p7
 		end
-		config.isSequentiallySelectable = p6.props.isSequentiallySelectable
-		table.insert(List1, CreateElementFunction(CellRenderer1, config))
+		Data1.isSequentiallySelectable = p6.props.isSequentiallySelectable
+		table.insert(List1, CreateElementFunction(CellRenderer1, Data1))
 		PrevCellKey = KeyExtractorResult
 		Index += 1
 	end
@@ -928,13 +939,13 @@ function VirtualizedList._isVirtualizationDisabled(p7)
 end
 
 function VirtualizedList._isNestedWithSameOrientation(p7): boolean
-	-- upvalues: Boolean (copy)
+	-- upvalues: Boolean (copy), horizontalOrDefault (copy)
 	local Context = p7.context
 	local IsJSBooleanMatch = false
 	
 	if Context ~= nil then
 		local Horizontal = p7.props.horizontal
-		IsJSBooleanMatch = Boolean.toJSBoolean(Context.horizontal) == (Horizontal ~= nil and Horizontal)
+		IsJSBooleanMatch = Boolean.toJSBoolean(Context.horizontal) == horizontalOrDefault(Horizontal)
 	end
 	return IsJSBooleanMatch
 end
@@ -957,11 +968,11 @@ function VirtualizedList._keyExtractor(p7, Item, Index)
 end
 
 function VirtualizedList.render(p7)
-	-- upvalues: v19 (copy), Console (copy), CreateResult (ref), Set (copy), ReactModule (copy), VirtualizedListCellContextProvider (copy), ViewModule (copy), StyleSheetModule (copy), Flag (ref), DisplayName (ref), Object (copy), VirtualizedListContextProvider (copy), ScrollViewModule (copy)
+	-- upvalues: v19 (copy), Console (copy), CreateResult (ref), Set (copy), ReactModule (copy), VirtualizedListCellContextProvider (copy), ViewModule (copy), StyleSheetModule (copy), Flag (ref), DisplayName (ref), Object (copy), VirtualizedListContextProvider (copy), ScrollViewModule (copy), horizontalOrDefault (copy), scrollEventThrottleOrDefault (copy), isIndexTruthy (copy), initialNumToRenderOrDefault (copy), windowSizeOrDefault (copy)
 	if _G.__DEV__ then
-		local v4 = v19(p7.props.contentContainerStyle)
+		local v3 = v19(p7.props.contentContainerStyle)
 		
-		if v4 ~= nil and v4.flexWrap == "wrap" then
+		if v3 ~= nil and v3.flexWrap == "wrap" then
 			Console.warn("`flexWrap: `wrap`` is not supported with the `VirtualizedList` components.Consider using `numColumns` with `FlatList` instead.")
 		end
 	end
@@ -975,12 +986,12 @@ function VirtualizedList.render(p7)
 	
 	if p7.props.inverted then
 		local Horizontal1 = p7.props.horizontal
-		local Horizontal1_1 = Horizontal1 ~= nil and Horizontal1
-		HorizontallyInverted = if Horizontal1_1 then CreateResult.horizontallyInverted else CreateResult.verticallyInverted
+		local HorizontalOrDefaultResult = horizontalOrDefault(Horizontal1)
+		HorizontallyInverted = if HorizontalOrDefaultResult then CreateResult.horizontallyInverted else CreateResult.verticallyInverted
 	else
 		HorizontallyInverted = nil
 	end
-	local List = {}
+	local Elements = {}
 	local NewSet = Set.new(p7.props.stickyHeaderIndices)
 	local StickyHeaderIndices = {}
 	
@@ -988,7 +999,8 @@ function VirtualizedList.render(p7)
 		if NewSet:has(0) then
 			table.insert(StickyHeaderIndices, 0)
 		end
-		table.insert(List, ReactModule.createElement(VirtualizedListCellContextProvider, {
+		local ListHeaderComponent1 = if ReactModule.isValidElement(ListHeaderComponent) then ListHeaderComponent else ReactModule.createElement(ListHeaderComponent, nil)
+		table.insert(Elements, ReactModule.createElement(VirtualizedListCellContextProvider, {
 			key = "$header",
 			Name = "$header",
 			cellKey = p7:_getCellKey() .. "-header"
@@ -999,7 +1011,7 @@ function VirtualizedList.render(p7)
 			LayoutOrder = if p7.props.inverted then 999999998 else -999999998,
 			AutomaticSize = if Horizontal then Enum.AutomaticSize.X else Enum.AutomaticSize.Y,
 			Size = if Horizontal then UDim2.new(0, 0, 1, 0) else UDim2.new(1, 0, 0, 0)
-		}, if ReactModule.isValidElement(ListHeaderComponent) then ListHeaderComponent else ReactModule.createElement(ListHeaderComponent, nil))))
+		}, ListHeaderComponent1)))
 	end
 	local ItemCount: number = p7.props.getItemCount(Data)
 	
@@ -1008,15 +1020,15 @@ function VirtualizedList.render(p7)
 		DisplayName = ""
 		local SpacerKey = p7._getSpacerKey(not Horizontal)
 		local InitialScrollIndex = p7.props.initialScrollIndex
-		local v5 = nil
+		local A = nil
 		
-		if InitialScrollIndex ~= nil and InitialScrollIndex ~= 1 then
-			v5 = -1
+		if isIndexTruthy(InitialScrollIndex) then
+			A = -1
 		else
 			local InitialNumToRender = p7.props.initialNumToRender
-			v5 = (if InitialNumToRender == nil then 10 else InitialNumToRender) - 1
+			A = initialNumToRenderOrDefault(InitialNumToRender) - 1
 		end
-		local v6 = v5 + 1
+		local B = A + 1
 		local First = p7.state.first
 		local Last = p7.state.last
 		local ScrollPositionDelta: number = p7.state.scrollPositionDelta
@@ -1025,35 +1037,35 @@ function VirtualizedList.render(p7)
 			First += ScrollPositionDelta
 			Last += ScrollPositionDelta
 		end
-		p7:_pushCells(List, StickyHeaderIndices, NewSet, 1, v6, HorizontallyInverted)
-		local Largest = math.max(v6 + 1, First)
+		p7:_pushCells(Elements, StickyHeaderIndices, NewSet, 1, B, HorizontallyInverted)
+		local Largest = math.max(B + 1, First)
 		
-		if not IsVirtualizationDisabled and v6 + 1 < First then
+		if not IsVirtualizationDisabled and B + 1 < First then
 			local Flag1 = false
 			
 			if NewSet.size > 0 then
-				local v7: number = if ListHeaderComponent then 1 else 0
+				local C: number = if ListHeaderComponent then 1 else 0
 				local LargestDelta = Largest - 1
-				while v6 < LargestDelta do
-					if not NewSet:has(LargestDelta + v7) then
+				while B < LargestDelta do
+					if not NewSet:has(LargestDelta + C) then
 						LargestDelta -= 1
 						continue
 					end
-					local FrameMetricsApprox = p7._getFrameMetricsApprox(v6)
+					local FrameMetricsApprox = p7._getFrameMetricsApprox(B)
 					local FrameMetricsApprox1 = p7._getFrameMetricsApprox(LargestDelta)
 					local InitialScrollIndex1 = p7.props.initialScrollIndex
-					local IsNotInitialScrollIndexMatch: boolean = InitialScrollIndex1 ~= nil and InitialScrollIndex1 ~= 1
-					local OffsetDelta = FrameMetricsApprox1.offset - FrameMetricsApprox.offset - (if IsNotInitialScrollIndexMatch then 0 else FrameMetricsApprox.length)
-					table.insert(List, ReactModule.createElement(ViewModule, {
+					local IsIndexTruthy: boolean = isIndexTruthy(InitialScrollIndex1)
+					local OffsetDelta = FrameMetricsApprox1.offset - FrameMetricsApprox.offset - (if IsIndexTruthy then 0 else FrameMetricsApprox.length)
+					table.insert(Elements, ReactModule.createElement(ViewModule, {
 						key = "$sticky_lead",
 						Name = "$sticky_lead",
 						style = {
 							Size = if SpacerKey == "height" then UDim2.new(1, 0, 0, OffsetDelta) else UDim2.new(0, OffsetDelta, 1, 0)
 						}
 					}))
-					p7:_pushCells(List, StickyHeaderIndices, NewSet, LargestDelta, LargestDelta, HorizontallyInverted)
+					p7:_pushCells(Elements, StickyHeaderIndices, NewSet, LargestDelta, LargestDelta, HorizontallyInverted)
 					local NewOffset = p7._getFrameMetricsApprox(First).offset - FrameMetricsApprox1.offset + FrameMetricsApprox1.length
-					table.insert(List, ReactModule.createElement(ViewModule, {
+					table.insert(Elements, ReactModule.createElement(ViewModule, {
 						key = "$sticky_trail",
 						Name = "$sticky_trail",
 						style = {
@@ -1065,9 +1077,9 @@ function VirtualizedList.render(p7)
 				end
 			end
 			if not Flag1 then
-				local FrameMetricsApprox = p7._getFrameMetricsApprox(v6)
+				local FrameMetricsApprox = p7._getFrameMetricsApprox(B)
 				local OffsetDelta = p7._getFrameMetricsApprox(First).offset - (FrameMetricsApprox.offset + FrameMetricsApprox.length)
-				table.insert(List, ReactModule.createElement(ViewModule, {
+				table.insert(Elements, ReactModule.createElement(ViewModule, {
 					key = "$lead_spacer",
 					Name = "$lead_spacer",
 					style = {
@@ -1077,7 +1089,7 @@ function VirtualizedList.render(p7)
 				}))
 			end
 		end
-		p7:_pushCells(List, StickyHeaderIndices, NewSet, Largest, Last, HorizontallyInverted)
+		p7:_pushCells(Elements, StickyHeaderIndices, NewSet, Largest, Last, HorizontallyInverted)
 		
 		if not p7._hasWarned.keys and Flag then
 			Console.warn("VirtualizedList: missing keys for items, make sure to specify a key or id property on each item or provide a custom keyExtractor.", DisplayName)
@@ -1087,7 +1099,7 @@ function VirtualizedList.render(p7)
 			local FrameMetricsApprox = p7._getFrameMetricsApprox(Last)
 			local FrameMetricsApprox2 = p7._getFrameMetricsApprox(if p7.props.getItemLayout then ItemCount else math.min(ItemCount, p7._highestMeasuredFrameIndex))
 			local OffsetDelta = FrameMetricsApprox2.offset + FrameMetricsApprox2.length - (FrameMetricsApprox.offset + FrameMetricsApprox.length)
-			table.insert(List, ReactModule.createElement(ViewModule, {
+			table.insert(Elements, ReactModule.createElement(ViewModule, {
 				key = "$tail_spacer",
 				Name = "$tail_spacer",
 				style = {
@@ -1098,7 +1110,7 @@ function VirtualizedList.render(p7)
 		end
 	elseif ListEmptyComponent then
 		local ListEmptyComponent1 = if ReactModule.isValidElement(ListEmptyComponent) then ListEmptyComponent else ReactModule.createElement(ListEmptyComponent, nil)
-		table.insert(List, ReactModule.cloneElement(ListEmptyComponent1, {
+		table.insert(Elements, ReactModule.cloneElement(ListEmptyComponent1, {
 			key = "$empty",
 			Name = "$empty",
 			onLayout = function(p8)
@@ -1113,7 +1125,8 @@ function VirtualizedList.render(p7)
 		}))
 	end
 	if ListFooterComponent then
-		table.insert(List, ReactModule.createElement(VirtualizedListCellContextProvider, {
+		local ListFooterComponent1 = if ReactModule.isValidElement(ListFooterComponent) then ListFooterComponent else ReactModule.createElement(ListFooterComponent, nil)
+		table.insert(Elements, ReactModule.createElement(VirtualizedListCellContextProvider, {
 			key = "$footer",
 			Name = "$footer",
 			cellKey = p7:_getFooterCellKey()
@@ -1124,7 +1137,7 @@ function VirtualizedList.render(p7)
 			LayoutOrder = if p7.props.inverted then -999999998 else 999999998,
 			AutomaticSize = if Horizontal then Enum.AutomaticSize.X else Enum.AutomaticSize.Y,
 			Size = if Horizontal then UDim2.new(0, 0, 1, 0) else UDim2.new(1, 0, 0, 0)
-		}, if ReactModule.isValidElement(ListFooterComponent) then ListFooterComponent else ReactModule.createElement(ListFooterComponent, nil))))
+		}, ListFooterComponent1)))
 	end
 	if p7.props.inverted and not p7.props.getItemLayout then
 		if p7:getScrollRef() == nil or p7:getScrollRef()._nativeRef.current == nil then
@@ -1146,7 +1159,7 @@ function VirtualizedList.render(p7)
 				p7._canvasSize = _UDim2
 			elseif IsInvertedCanvasLengthBelow and p7.state.scrollPositionDelta == 0 then
 				local WindowSize = p7.props.windowSize
-				local NewOffset1 = FrameMetricsApprox.offset + p7._scrollMetrics.visibleLength + p7._scrollMetrics.visibleLength * (if WindowSize == nil then 21 else WindowSize) * 0.5
+				local NewOffset1 = FrameMetricsApprox.offset + p7._scrollMetrics.visibleLength + p7._scrollMetrics.visibleLength * windowSizeOrDefault(WindowSize) * 0.5
 				local NewOffsetDelta = NewOffset1 - p7._invertedCanvasLength
 				p7._invertedCanvasLength = NewOffset1
 				local _UDim2: UDim2 = if p7.props.horizontal then UDim2.new(0, p7._invertedCanvasLength, 1, 0) else UDim2.new(1, 0, 0, p7._invertedCanvasLength)
@@ -1182,7 +1195,7 @@ function VirtualizedList.render(p7)
 		onScrollEndDrag = p7._onScrollEndDrag,
 		onMomentumScrollBegin = p7._onMomentumScrollBegin,
 		onMomentumScrollEnd = p7._onMomentumScrollEnd,
-		scrollEventThrottle = if ScrollEventThrottle == nil then 50 else ScrollEventThrottle,
+		scrollEventThrottle = scrollEventThrottleOrDefault(ScrollEventThrottle),
 		invertStickyHeaders = if p7.props.invertStickyHeaders == nil then p7.props.inverted else p7.props.invertStickyHeaders,
 		stickyHeaderIndices = StickyHeaderIndices,
 		style = p7.props.style,
@@ -1197,20 +1210,20 @@ function VirtualizedList.render(p7)
 		value = {
 			cellKey = nil,
 			getScrollMetrics = p7._getScrollMetrics,
-			horizontal = Horizontal2 ~= nil and Horizontal2,
+			horizontal = horizontalOrDefault(Horizontal2),
 			getOutermostParentListRef = p7._getOutermostParentListRef,
 			getNestedChildState = p7._getNestedChildState,
 			registerAsNestedChild = p7._registerAsNestedChild,
 			unregisterAsNestedChild = p7._unregisterAsNestedChild,
 			debugInfo = p7:_getDebugInfo()
 		}
-	}, ReactModule.cloneElement((if p7.props.renderScrollComponent then p7.props.renderScrollComponent else p7._defaultRenderScrollComponent)(AssignResult), { ref = p7._captureScrollRef }, List))
+	}, ReactModule.cloneElement((if p7.props.renderScrollComponent then p7.props.renderScrollComponent else p7._defaultRenderScrollComponent)(AssignResult), { ref = p7._captureScrollRef }, Elements))
 	local Element1 = if _G.__DEV__ then ReactModule.createElement(ScrollViewModule.Context.Consumer, nil, function(p8)
-		-- upvalues: p7 (copy), Console (upval), Element (copy)
+		-- upvalues: p7 (copy), Console (upval), Element (copy), horizontalOrDefault (upval)
 		if p8 ~= nil then
 			local Horizontal = p7.props.horizontal
 			
-			if not p8.horizontal == not (Horizontal ~= nil and Horizontal) and not p7._hasWarned.nesting and p7.context == nil then
+			if not p8.horizontal == not horizontalOrDefault(Horizontal) and not p7._hasWarned.nesting and p7.context == nil then
 				Console.error("VirtualizedLists should never be nested inside plain ScrollViews with the same orientation because it can break windowing and other functionality - use another VirtualizedList-backed container instead.")
 				p7._hasWarned.nesting = true
 			end
@@ -1218,7 +1231,11 @@ function VirtualizedList.render(p7)
 		return Element
 	end) else Element
 	
-	return if p7.props.debug then ReactModule.createElement(ViewModule, { Name = "debug", style = CreateResult.debug }, Element1, p7:_renderDebugOverlay()) else Element1
+	if p7.props.debug then
+		return ReactModule.createElement(ViewModule, { Name = "debug", style = CreateResult.debug }, Element1, p7:_renderDebugOverlay())
+	else
+		return Element1
+	end
 end
 
 function VirtualizedList.componentDidUpdate(p8, p9)
@@ -1283,29 +1300,27 @@ function VirtualizedList._onCellLayout(p8, Frame: Frame, KeyExtractorResult, Ind
 		local AbsoluteCanvasSize = Current.AbsoluteCanvasSize
 		local AbsoluteSize = Frame.AbsoluteSize
 		local AbsolutePosition1 = Frame.AbsolutePosition
-		local config = {
+		local Data = {
 			width = Frame.AbsoluteSize.X,
 			height = Frame.AbsoluteSize.Y,
 			x = if p8.props.inverted and p8.props.horizontal then AbsoluteCanvasSize.X - CanvasPosition.X - AbsolutePosition1.X - AbsoluteSize.X + AbsolutePosition.X else AbsolutePosition1.X - AbsolutePosition.X + CanvasPosition.X,
 			y = if p8.props.inverted and not p8.props.horizontal then AbsoluteCanvasSize.Y - CanvasPosition.Y - AbsolutePosition1.Y - AbsoluteSize.Y + AbsolutePosition.Y else AbsolutePosition1.Y - AbsolutePosition.Y + CanvasPosition.Y
 		}
-		local config1 = {
+		local Data1 = {
 			inLayout = true,
-			offset = p8:_selectOffset(config),
-			length = p8:_selectLength(config),
+			offset = p8:_selectOffset(Data),
+			length = p8:_selectLength(Data),
 			index = Index
 		}
 		local Frame1 = p8._frames[KeyExtractorResult]
 		
-		if Frame1 and math.abs(config1.offset - Frame1.offset) <= 1 and config1.length == Frame1.length and Index == Frame1.index then
-			p8._frames[KeyExtractorResult].inLayout = true
-		else
+		if not Frame1 or math.abs(Data1.offset - Frame1.offset) > 1 or Data1.length ~= Frame1.length or Index ~= Frame1.index then
 			local Item = p8.props.getItem(p8.props.data, Index)
 			
 			if not Frame1 and not p8.props.getItemLayout and typeof(Item) == "table" and Item.shouldResizeOnMount then
-				p8:recalculateFrames(p8:_selectLength(config), KeyExtractorResult, Index)
+				p8:recalculateFrames(p8:_selectLength(Data), KeyExtractorResult, Index)
 			end
-			if Frame1 and not p8.props.getItemLayout and math.abs(config1.length - Frame1.length) >= 1 then
+			if Frame1 and not p8.props.getItemLayout and math.abs(Data1.length - Frame1.length) >= 1 then
 				if p8.props.UNSTABLE_forceSiblingLayoutUpdate then
 					local Frame2 = Frame:FindFirstAncestorOfClass("Frame")
 					local Children = if Frame2 then Frame2:GetChildren() else {}
@@ -1313,15 +1328,13 @@ function VirtualizedList._onCellLayout(p8, Frame: Frame, KeyExtractorResult, Ind
 					Array.forEach(Children, function(Frame: Frame)
 						-- upvalues: Index (copy), ItemCount (copy), p8 (copy)
 						if not Frame:IsA("GuiObject") then return end
-						local Magnitude = math.abs(Frame.LayoutOrder)
+						local AbsoluteLayoutOrder = math.abs(Frame.LayoutOrder)
 						
-						if Magnitude <= Index or ItemCount < Magnitude then return end
-						local Item = p8.props.getItem(p8.props.data, Magnitude)
+						if AbsoluteLayoutOrder <= Index or ItemCount < AbsoluteLayoutOrder then return end
+						local Item = p8.props.getItem(p8.props.data, AbsoluteLayoutOrder)
 						
 						if Item ~= nil then
-							p8:_onCellLayout(Frame, p8:_keyExtractor(Item, Magnitude), Magnitude)
-							
-							return
+							p8:_onCellLayout(Frame, p8:_keyExtractor(Item, AbsoluteLayoutOrder), AbsoluteLayoutOrder)
 						end
 					end)
 				else
@@ -1336,22 +1349,22 @@ function VirtualizedList._onCellLayout(p8, Frame: Frame, KeyExtractorResult, Ind
 					end)
 				end
 			end
-			p8._totalCellLength += config1.length - (if Boolean.toJSBoolean(Frame1) then Frame1.length else 0)
+			p8._totalCellLength += Data1.length - (if Boolean.toJSBoolean(Frame1) then Frame1.length else 0)
 			p8._totalCellsMeasured += if Boolean.toJSBoolean(Frame1) then 0 else 1
 			p8._averageCellLength = p8._totalCellLength / p8._totalCellsMeasured
-			p8._frames[KeyExtractorResult] = config1
+			p8._frames[KeyExtractorResult] = Data1
 			p8._highestMeasuredFrameIndex = math.max(p8._highestMeasuredFrameIndex, Index)
 			p8:_scheduleCellsToRenderUpdate()
 			
 			if p8.props.inverted and not p8.props.getItemLayout and p8.state.last == p8.props.getItemCount(p8.props.data) and p8._highestMeasuredFrameIndex == p8.state.last then
 				p8:forceUpdate()
 			end
+		else
+			p8._frames[KeyExtractorResult].inLayout = true
 		end
 		p8:_triggerRemeasureForChildListsInCell(KeyExtractorResult)
 		p8:_computeBlankness()
 		p8:_updateViewableItems(p8.props.data)
-		
-		return
 	elseif _G.__DEV__ then
 		Console.warn("CellLayout failed for index " .. tostring(Index) .. ". this may cause layout issues")
 	end
@@ -1376,13 +1389,11 @@ function VirtualizedList.recalculateFrames(p8, SelectLengthResult, p9, Index)
 	-- upvalues: Array (copy), Object (copy)
 	Array.forEach(Object.keys(p8._frames), function(p10)
 		-- upvalues: p9 (copy), p8 (copy), Index (copy), SelectLengthResult (copy)
-		if p10 ~= p9 or Index > p8._frames[p10].index then
+		if not (p10 == p9 and Index <= p8._frames[p10].index) then
 			local Frame = p8._frames[p10]
 			Frame.index += 1
 			local Frame1 = p8._frames[p10]
 			Frame1.offset += SelectLengthResult
-			
-			return
 		end
 	end)
 	p8._highestMeasuredFrameIndex += 1
@@ -1493,15 +1504,17 @@ function VirtualizedList._renderDebugOverlay(p8)
 end
 
 function VirtualizedList._selectLength(p9, p10)
+	-- upvalues: horizontalOrDefault (copy)
 	local Horizontal = p9.props.horizontal
 	
-	return if Horizontal ~= nil and Horizontal then p10.width else p10.height
+	return if horizontalOrDefault(Horizontal) then p10.width else p10.height
 end
 
 function VirtualizedList._selectOffset(p9, Vector)
+	-- upvalues: horizontalOrDefault (copy)
 	local Horizontal = p9.props.horizontal
 	
-	return if Horizontal ~= nil and Horizontal then Vector.x else Vector.y
+	return if horizontalOrDefault(Horizontal) then Vector.x else Vector.y
 end
 
 function VirtualizedList._maybeCallOnEndReached(p9)
@@ -1525,7 +1538,7 @@ function VirtualizedList._maybeCallOnEndReached(p9)
 end
 
 function VirtualizedList._scheduleCellsToRenderUpdate(p9)
-	-- upvalues: Boolean (copy)
+	-- upvalues: Boolean (copy), onEndReachedThresholdOrDefault (copy)
 	local First: number = p9.state.first
 	local Last = p9.state.last
 	
@@ -1534,24 +1547,22 @@ function VirtualizedList._scheduleCellsToRenderUpdate(p9)
 	local VisibleLength = p9._scrollMetrics.visibleLength
 	local Velocity: number = p9._scrollMetrics.velocity
 	local ItemCount = p9.props.getItemCount(p9.props.data)
-	local v8 = false
+	local Enabled = false
 	local OnEndReachedThreshold = p9.props.onEndReachedThreshold
-	local VisibleLengthRatio = (if OnEndReachedThreshold == nil then 2 else OnEndReachedThreshold) * VisibleLength / 2
+	local OnEndReachedThresholdOrDefaultResultRatio = onEndReachedThresholdOrDefault(OnEndReachedThreshold) * VisibleLength / 2
 	
 	if First > 1 then
 		local OffsetDelta = Offset - p9._getFrameMetricsApprox(First).offset
-		v8 = v8 or (OffsetDelta < 0 or Velocity < -2 and OffsetDelta < VisibleLengthRatio)
+		Enabled = Enabled or (OffsetDelta < 0 or Velocity < -2 and OffsetDelta < OnEndReachedThresholdOrDefaultResultRatio)
 	end
 	if Last < ItemCount then
 		local OffsetDelta = p9._getFrameMetricsApprox(Last).offset - (Offset + VisibleLength)
-		v8 = v8 or (OffsetDelta < 0 or Velocity > 2)
+		Enabled = Enabled or (OffsetDelta < 0 or Velocity > 2)
 	end
-	if v8 and (Boolean.toJSBoolean(p9._averageCellLength) or p9.props.getItemLayout) and not p9._hiPriInProgress then
+	if Enabled and (Boolean.toJSBoolean(p9._averageCellLength) or p9.props.getItemLayout) and not p9._hiPriInProgress then
 		p9._hiPriInProgress = true
 		p9._updateCellsToRenderBatcher:dispose({ abort = true })
 		p9._updateCellsToRender()
-		
-		return
 	else
 		p9._updateCellsToRenderBatcher:schedule()
 	end
@@ -1610,9 +1621,9 @@ function CellRenderer.updateSeparatorProps(p10, p11)
 	end)
 end
 
-local _ = function(List, List1): boolean
-	for i, value in List do
-		if List1[i] ~= value then
+local function shallowEqual(List, List1): boolean
+	for i, Value in List do
+		if List1[i] ~= Value then
 			return false
 		end
 	end
@@ -1630,46 +1641,51 @@ function CellRenderer.shouldComponentUpdate(p10, List, p11): boolean
 		return true
 	end
 	local Props = p10.props
-	local Flag = nil
+	local Flag = false
+	local Flag1 = nil
 	
-	for i, prop in Props do
-		if List[i] ~= prop then
-			Flag = false
-			local NoFlag = not Flag
-			
-			if not NoFlag then
-				local SeparatorProps = p10.state.separatorProps
-				local SeparatorProps1 = p11.separatorProps
-				local Flag1 = nil
-				
-				for i2, separatorProp in SeparatorProps do
-					if SeparatorProps1[i2] ~= separatorProp then
-						Flag1 = false
-						NoFlag = not Flag1
-					else
-						continue
-					end
-				end
-				Flag1 = true
-				
-				for i3 in SeparatorProps1 do
-					if SeparatorProps[i3] == nil then
-						Flag1 = false
-						break
-					end
-				end
-			end
-			return NoFlag
-		end
-	end
-	Flag = true
-	
-	for i1 in List do
-		if Props[i1] == nil then
-			Flag = false
+	for i, Prop in Props do
+		if List[i] ~= Prop then
+			Flag1 = false
+			Flag = true
 			break
 		end
 	end
+	if not Flag then
+		Flag1 = true
+		
+		for i1 in List do
+			if Props[i1] == nil then
+				Flag1 = false
+				break
+			end
+		end
+	end
+	local NoFlag1 = not Flag1
+	
+	if not NoFlag1 then
+		local SeparatorProps = p10.state.separatorProps
+		local SeparatorProps1 = p11.separatorProps
+		local Flag2 = nil
+		
+		for i2, SeparatorProp in SeparatorProps do
+			if SeparatorProps1[i2] ~= SeparatorProp then
+				Flag2 = false
+				NoFlag1 = not Flag2
+				return NoFlag1
+			end
+		end
+		Flag2 = true
+		
+		for i3 in SeparatorProps1 do
+			if SeparatorProps[i3] == nil then
+				Flag2 = false
+				break
+			end
+		end
+		NoFlag1 = not Flag2
+	end
+	return NoFlag1
 end
 
 function CellRenderer.componentWillUnmount(p12)
@@ -1713,12 +1729,12 @@ function CellRenderer.render(p12)
 	local Index = p12.props.index
 	local InversionStyle = p12.props.inversionStyle
 	local ParentProps = p12.props.parentProps
+	local GetItemLayout = ParentProps.getItemLayout
 	local RenderElementResult = p12:_renderElement(ParentProps.renderItem, ParentProps.ListItemComponent, p12.props.item, Index)
-	local OnLayout = if ParentProps.getItemLayout and not ParentProps.debug and not FillRateHelper:enabled() then nil else p12.props.onLayout
+	local OnLayout = if GetItemLayout and not ParentProps.debug and not FillRateHelper:enabled() then nil else p12.props.onLayout
 	local Element = if ItemSeparatorComponent then ReactModule.createElement(ItemSeparatorComponent, Object.assign(p12.state.separatorProps, { LayoutOrder = if InversionStyle then -1 else 1 })) else ItemSeparatorComponent
 	local List = if Boolean.toJSBoolean(InversionStyle) then if Horizontal then { CreateResult.rowReverse, InversionStyle } else { CreateResult.columnReverse, InversionStyle } elseif Horizontal then { CreateResult.row, InversionStyle } else InversionStyle
-	
-	return ReactModule.createElement(VirtualizedListCellContextProvider, { cellKey = p12.props.cellKey }, if Boolean.toJSBoolean(CellRendererComponent) then ReactModule.createElement(CellRendererComponent, Object.assign(table.clone(p12.props), {
+	local Element1 = if Boolean.toJSBoolean(CellRendererComponent) then ReactModule.createElement(CellRendererComponent, Object.assign(table.clone(p12.props), {
 		style = List,
 		onLayout = OnLayout,
 		nativeRef = p12._nativeRef
@@ -1740,7 +1756,9 @@ function CellRenderer.render(p12)
 	}, if Element then ReactModule.createElement("UIListLayout", {
 		SortOrder = Enum.SortOrder.LayoutOrder,
 		FillDirection = if Horizontal then Enum.FillDirection.Horizontal else Enum.FillDirection.Vertical
-	}) else nil, RenderElementResult, Element))
+	}) else nil, RenderElementResult, Element)
+	
+	return ReactModule.createElement(VirtualizedListCellContextProvider, { cellKey = p12.props.cellKey }, Element1)
 end
 
 Callback = function(DebugInfo): string

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("TrustedContacts").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Parent = script:FindFirstAncestor("TrustedContacts").Parent
 local ReactModule = require(Parent.React)
 local PeekViewModule = require(Parent.PeekView)
 local PeekView = PeekViewModule.PeekView
@@ -61,18 +64,16 @@ return function()
 	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
 		FireAnalyticsEventFunction(EventNames.FriendsRenameLearnMoreClicked)
-		local config = {
+		local Data = {
 			detail = "https://en.help.roblox.com/hc/en-us/articles/37725513985812",
 			name = AppPage.GenericWebPage,
 			extraProps = { title = "" }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-			
-			return
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			UseDispatchResult(NavigateDownFunction(config, nil))
+			UseDispatchResult(NavigateDownFunction(Data, nil))
 		end
 	end, { UseDispatchResult })
 	local IntroducingConnections = UseLocalizationResult.introducingConnections

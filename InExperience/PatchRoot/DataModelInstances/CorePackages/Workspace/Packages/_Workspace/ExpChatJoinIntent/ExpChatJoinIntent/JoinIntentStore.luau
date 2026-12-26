@@ -1,10 +1,13 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local HttpService = game:GetService("HttpService")
 local MemStorageService = game:GetService("MemStorageService")
 local Parent = script.Parent
 local GetGameLaunchPlaceIdModule = require(Parent.getGameLaunchPlaceId)
 local ParseNotificationTypesModule = require(Parent.parseNotificationTypes)
-local JoinIntentStore = {}
-JoinIntentStore.__index = JoinIntentStore
+local Module = {}
+Module.__index = Module
 
 local function toJoinIntent(JoinIntent)
 	if type(JoinIntent) ~= "table" then
@@ -27,16 +30,16 @@ local function toJoinIntent(JoinIntent)
 	end
 end
 
-function JoinIntentStore.new(p1)
-	-- upvalues: ParseNotificationTypesModule (copy), JoinIntentStore (copy)
+function Module.new(p1)
+	-- upvalues: ParseNotificationTypesModule (copy), Module (copy)
 	return (setmetatable({
 		cachedRead = nil,
 		notificationTypes = ParseNotificationTypesModule(p1.notificationTypes),
 		now = p1.now or os.time
-	}, JoinIntentStore))
+	}, Module))
 end
 
-function JoinIntentStore:handleDeeplinkTap(JoinIntent)
+function Module:handleDeeplinkTap(JoinIntent)
 	-- upvalues: GetGameLaunchPlaceIdModule (copy), MemStorageService (copy), HttpService (copy)
 	local NotificationType = JoinIntent.notificationType
 	
@@ -56,12 +59,10 @@ function JoinIntentStore:handleDeeplinkTap(JoinIntent)
 			placeId = GameLaunchPlaceIdModule,
 			createdAt = self.now()
 		}))
-		
-		return
 	end
 end
 
-function JoinIntentStore:read(PlaceId)
+function Module:read(PlaceId)
 	-- upvalues: MemStorageService (copy), HttpService (copy), toJoinIntent (copy)
 	local CachedRead = self.cachedRead
 	
@@ -84,10 +85,10 @@ function JoinIntentStore:read(PlaceId)
 	return CachedRead1
 end
 
-function JoinIntentStore:getIntent()
+function Module:getIntent()
 	local CachedRead = self.cachedRead
 	
 	return if CachedRead and CachedRead.result == "accepted" then CachedRead.intent else nil
 end
 
-return JoinIntentStore
+return Module

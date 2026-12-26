@@ -1,9 +1,13 @@
-﻿local Analytics = script:FindFirstAncestor("Analytics")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Analytics = script:FindFirstAncestor("Analytics")
+local Parent = Analytics.Parent
 local UserInputService = game:GetService("UserInputService")
 local GetPlatformTargetModule = nil
-GetPlatformTargetModule = if require(Analytics.Parent.SharedFlags).GetFFlagShareGetPlatformTargetImpl() then require(Analytics.getPlatformTarget) else function(): string
+GetPlatformTargetModule = if require(Parent.SharedFlags).GetFFlagShareGetPlatformTargetImpl() then require(Analytics.getPlatformTarget) else function(): string
 	-- upvalues: UserInputService (copy)
-	local v1 = "unknownLua"
+	local Str = "unknownLua"
 	local None = Enum.Platform.None
 	pcall(function()
 		-- upvalues: None (ref), UserInputService (upval)
@@ -13,59 +17,59 @@ GetPlatformTargetModule = if require(Analytics.Parent.SharedFlags).GetFFlagShare
 	local IsNoneMatch1: boolean = None == Enum.Platform.IOS or None == Enum.Platform.Android or None == Enum.Platform.UWP
 	local IsNoneMatch2: boolean = None == Enum.Platform.XBox360 or None == Enum.Platform.XBoxOne or (None == Enum.Platform.PS3 or (None == Enum.Platform.PS4 or game:GetEngineFeature("PlatformEnumPS5") and None == Enum.Platform.PS5)) or None == Enum.Platform.WiiU
 	
-	return if IsNoneMatch then "client" elseif IsNoneMatch1 then "mobile" elseif IsNoneMatch2 then "console" else v1 .. tostring(None)
+	return if IsNoneMatch then "client" elseif IsNoneMatch1 then "mobile" elseif IsNoneMatch2 then "console" else Str .. tostring(None)
 end
-local EventIngestModule = {}
-EventIngestModule.__index = EventIngestModule
+local Module = {}
+Module.__index = Module
 
-function EventIngestModule.new(_eventIngest)
-	-- upvalues: EventIngestModule (copy)
+function Module.new(_eventIngest)
+	-- upvalues: Module (copy)
 	local ValueType = type(_eventIngest)
 	assert(ValueType == "table" or ValueType == "userdata", "Unexpected value for eventIngestService")
-	local config = { _eventIngest = _eventIngest }
-	setmetatable(config, EventIngestModule)
+	local Data = { _eventIngest = _eventIngest }
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function EventIngestModule:setRBXEvent(EventContext, EventName, p1)
+function Module:setRBXEvent(EventContext, EventName, p1)
 	-- upvalues: GetPlatformTargetModule (ref)
 	local PlatformTargetModule = GetPlatformTargetModule()
-	local P4 = p1 or {}
+	local p2 = p1 or {}
 	assert(type(EventContext) == "string", "Expected eventContext to be a string")
 	assert(type(EventName) == "string", "Expected eventName to be a string")
-	assert(type(P4) == "table", "Expected additionalArgs to be a table")
-	self._eventIngest:SetRBXEvent(PlatformTargetModule, EventContext, EventName, P4)
+	assert(type(p2) == "table", "Expected additionalArgs to be a table")
+	self._eventIngest:SetRBXEvent(PlatformTargetModule, EventContext, EventName, p2)
 end
 
-function EventIngestModule:setRBXEventStream(EventContext, EventName, p1)
+function Module:setRBXEventStream(EventContext, EventName, p1)
 	-- upvalues: GetPlatformTargetModule (ref)
 	local PlatformTargetModule = GetPlatformTargetModule()
-	local P8 = p1 or {}
+	local p2 = p1 or {}
 	assert(type(EventContext) == "string", "Expected eventContext to be a string")
 	assert(type(EventName) == "string", "Expected eventName to be a string")
-	assert(type(P8) == "table", "Expected additionalArgs to be a table")
-	self._eventIngest:SetRBXEventStream(PlatformTargetModule, EventContext, EventName, P8)
+	assert(type(p2) == "table", "Expected additionalArgs to be a table")
+	self._eventIngest:SetRBXEventStream(PlatformTargetModule, EventContext, EventName, p2)
 end
 
-function EventIngestModule:sendEventDeferred(EventContext, EventName, p1)
+function Module:sendEventDeferred(EventContext, EventName, p1)
 	-- upvalues: GetPlatformTargetModule (ref)
 	local PlatformTargetModule = GetPlatformTargetModule()
-	local P12 = p1 or {}
+	local p2 = p1 or {}
 	assert(type(EventContext) == "string", "Expected eventContext to be a string")
 	assert(type(EventName) == "string", "Expected eventName to be a string")
-	assert(type(P12) == "table", "Expected additionalArgs to be a table")
-	self._eventIngest:SendEventDeferred(PlatformTargetModule, EventContext, EventName, P12)
+	assert(type(p2) == "table", "Expected additionalArgs to be a table")
+	self._eventIngest:SendEventDeferred(PlatformTargetModule, EventContext, EventName, p2)
 end
 
-function EventIngestModule:sendEventImmediately(EventContext, EventName, p1)
+function Module:sendEventImmediately(EventContext, EventName, p1)
 	-- upvalues: GetPlatformTargetModule (ref)
 	local PlatformTargetModule = GetPlatformTargetModule()
-	local P16 = p1 or {}
+	local p2 = p1 or {}
 	assert(type(EventContext) == "string", "Expected eventContext to be a string")
 	assert(type(EventName) == "string", "Expected eventName to be a string")
-	assert(type(P16) == "table", "Expected additionalArgs to be a table")
-	self._eventIngest:SendEventImmediately(PlatformTargetModule, EventContext, EventName, P16)
+	assert(type(p2) == "table", "Expected additionalArgs to be a table")
+	self._eventIngest:SendEventImmediately(PlatformTargetModule, EventContext, EventName, p2)
 end
 
-return EventIngestModule
+return Module

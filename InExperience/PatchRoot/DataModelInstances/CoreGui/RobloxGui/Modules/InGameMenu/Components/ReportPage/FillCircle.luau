@@ -1,10 +1,14 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.9ms ]]
+
+local RunService = game:GetService("RunService")
 local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local T = InGameMenuDependenciesModule.t
+local UIBlox = InGameMenuDependenciesModule.UIBlox
 local AssetsModule = require(script.Parent.Parent.Parent.Resources.Assets)
-local ImageSetLabel = InGameMenuDependenciesModule.UIBlox.Core.ImageSet.ImageSetLabel
+local ImageSetLabel = UIBlox.Core.ImageSet.ImageSetLabel
 local Image = require(CorePackages.Packages.Foundation).Image
 local FFlagCoreUiMigrateUIBloxToFoundation = require(CorePackages.Workspace.Packages.SharedFlags).FFlagCoreUiMigrateUIBloxToFoundation
 local _Color3 = Color3.fromRGB(98, 98, 99)
@@ -21,15 +25,15 @@ FillCircle.validateProps = T.strictInterface({
 	BackgroundColor = T.Color3
 })
 
-local function _(p1: number): number
-	return if p1 > 0.75 then 8 elseif p1 > 0.5 then 6 elseif p1 > 0.25 then 4 elseif p1 > 0 then 2 else 0
+local function getFillRingZIndex(FillFraction: number): number --[[ Line: 42 | Recovered 1 call inlined by the compiler ]]
+	return if FillFraction > 0.75 then 8 elseif FillFraction > 0.5 then 6 elseif FillFraction > 0.25 then 4 elseif FillFraction > 0 then 2 else 0
 end
 
-local _ = function(p1, p2: number, p3: number): number
+local function linearTween(p1, p2: number, p3: number): number
 	return (p1 - p2 / 30) / ((p3 - p2) / 30)
 end
 
-local _ = function(p1, p2: number, p3: number): boolean
+local function isBetweenFrames(p1, p2: number, p3: number): boolean
 	return p2 / 30 <= p1 and p1 <= p3 / 30
 end
 
@@ -37,14 +41,14 @@ local function largerCircleAnimation(p1: number, p2, p3, Callback: () -> ())
 	if p3 then
 		p1 = 0.26666666666666666 - p1
 	end
-	if p1 >= 0 and p1 <= 0.16666666666666666 then
-		local XOffset = 16 + 6 * ((p1 - 0) / 0.16666666666666666)
+	if p1 >= 0 and p1 <= 1 / 6 then
+		local XOffset = 16 + 6 * ((p1 - 0) / 1 / 6)
 		p2.size(UDim2.new(0, XOffset, 0, XOffset))
 		
 		return
 	end
-	if p1 >= 0.16666666666666666 and p1 <= 0.26666666666666666 then
-		local XOffset1 = 22 - 2 * ((p1 - 0.16666666666666666) / 0.1)
+	if p1 >= 1 / 6 and p1 <= 0.26666666666666666 then
+		local XOffset1 = 22 - 2 * ((p1 - 1 / 6) / 0.1)
 		p2.size(UDim2.new(0, XOffset1, 0, XOffset1))
 		
 		return
@@ -52,8 +56,6 @@ local function largerCircleAnimation(p1: number, p2, p3, Callback: () -> ())
 	if p1 < 0 then
 		p2.size(UDim2.new(0, 16, 0, 16))
 		Callback()
-		
-		return
 	else
 		p2.size(UDim2.new(0, 20, 0, 20))
 		Callback()
@@ -70,8 +72,6 @@ local function popCircleAnimation(p1: number, p2, _, Callback: () -> ())
 	if p1 >= 0.1 and p1 <= 0.2 then
 		local XOffset1 = 24 - 4 * ((p1 - 0.1) / 0.1)
 		p2.size(UDim2.new(0, XOffset1, 0, XOffset1))
-		
-		return
 	else
 		p2.size(UDim2.new(0, 20, 0, 20))
 		Callback()
@@ -94,20 +94,18 @@ local function shakeCircleAnimation(p1: number, p2, _, Callback: () -> ())
 		
 		return
 	end
-	if p1 >= 0.26666666666666666 and p1 <= 0.3333333333333333 then
+	if p1 >= 0.26666666666666666 and p1 <= 1 / 3 then
 		p2.positionOffset(UDim2.new(0, -8 + 16 * ((p1 - 0.26666666666666666) / 0.06666666666666667), 0, 0))
 		
 		return
 	end
-	if p1 >= 0.3333333333333333 and p1 <= 0.4 then
-		p2.positionOffset(UDim2.new(0, 8 - 16 * ((p1 - 0.3333333333333333) / 0.06666666666666667), 0, 0))
+	if p1 >= 1 / 3 and p1 <= 0.4 then
+		p2.positionOffset(UDim2.new(0, 8 - 16 * ((p1 - 1 / 3) / 0.06666666666666667), 0, 0))
 		
 		return
 	end
 	if p1 >= 0.4 and p1 <= 0.4666666666666667 then
 		p2.positionOffset(UDim2.new(0, -8 + 8 * ((p1 - 0.4) / 0.06666666666666667), 0, 0))
-		
-		return
 	else
 		p2.positionOffset(UDim2.new(0, 0, 0, 0))
 		Callback()
@@ -132,7 +130,7 @@ function FillCircle.init(p1)
 end
 
 function FillCircle.render(p1)
-	-- upvalues: _Color3_2 (copy), _Color3_1 (copy), Roact (copy), _Color3 (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), Image (copy), AssetsModule (copy), ImageSetLabel (copy)
+	-- upvalues: _Color3_2 (copy), _Color3_1 (copy), Roact (copy), _Color3 (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), Image (copy), AssetsModule (copy), ImageSetLabel (copy), getFillRingZIndex (copy)
 	local Props = p1.props
 	local _Color3_2_1 = Props.fillFraction >= 1 and _Color3_2 or _Color3_1
 	local FillFraction: number = Props.fillFraction
@@ -182,7 +180,7 @@ function FillCircle.render(p1)
 				Size = UDim2.new(0, 0, 0, 0),
 				Position = UDim2.new(0.5, 0, 0.5, 0),
 				Rotation = Props.fillFraction * 360,
-				ZIndex = if FillFraction > 0.75 then 8 elseif FillFraction > 0.5 then 6 elseif FillFraction > 0.25 then 4 elseif FillFraction > 0 then 2 else 0
+				ZIndex = getFillRingZIndex(FillFraction)
 			}, {
 				FillRing = if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, {
 					Image = AssetsModule.Images.QuarterCircle,
@@ -266,7 +264,7 @@ function FillCircle.didUpdate(p1, p2, _)
 	-- upvalues: largerCircleAnimation (copy), popCircleAnimation (copy), shakeCircleAnimation (copy)
 	local IsFillFractionAbove = p1.props.fillFraction >= p1.props.largerCircleFraction
 	
-	if p2.largerCircleFraction <= p2.fillFraction ~= IsFillFractionAbove then
+	if (p2.largerCircleFraction <= p2.fillFraction) ~= IsFillFractionAbove then
 		p1:playAnimation(largerCircleAnimation, not IsFillFractionAbove)
 	end
 	local IsPopCircleFractionBelow = p2.popCircleFraction <= p2.fillFraction

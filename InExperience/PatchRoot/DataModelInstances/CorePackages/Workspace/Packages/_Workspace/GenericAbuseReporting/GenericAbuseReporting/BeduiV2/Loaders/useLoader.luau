@@ -1,7 +1,10 @@
-﻿local ReactModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.React)
 local LoaderContextModule = require(script.Parent.LoaderContext)
 
-local function _(p1): boolean
+local function isLoadDescriptor(p1): boolean --[[ Line: 19 | Recovered 1 call inlined by the compiler ]]
 	return typeof(p1) == "table" and p1["$load"] ~= nil
 end
 
@@ -11,31 +14,31 @@ local function cacheKey(Load, Params): string
 	end
 	local List = {}
 	
-	for param in pairs(Params) do
-		table.insert(List, param)
+	for Param in pairs(Params) do
+		table.insert(List, Param)
 	end
 	table.sort(List)
 	local List1 = {}
 	
-	for _, value in ipairs(List) do
-		table.insert(List1, value .. "=" .. Params[value])
+	for _, Value in ipairs(List) do
+		table.insert(List1, Value .. "=" .. Params[Value])
 	end
 	return Load .. "::" .. table.concat(List1, ",")
 end
 
 local function useLoader(Data)
-	-- upvalues: LoaderContextModule (copy), ReactModule (copy), cacheKey (copy)
+	-- upvalues: LoaderContextModule (copy), ReactModule (copy), cacheKey (copy), isLoadDescriptor (copy)
 	local UseLoaderContextResult = LoaderContextModule.useLoaderContext()
 	local RegistryRef = UseLoaderContextResult.registryRef
 	local CacheRef = UseLoaderContextResult.cacheRef
-	local HasLoad: boolean = typeof(Data) == "table" and Data["$load"] ~= nil
-	local Load = if HasLoad then Data["$load"] else nil
-	local Params = if HasLoad then Data.params else nil
-	local UseStateResult, UseStateResult2 = ReactModule.useState(if HasLoad then { data = nil, loading = true, error = nil } else { loading = false, error = nil, data = Data })
+	local IsLoadDescriptor: boolean = isLoadDescriptor(Data)
+	local Load = if IsLoadDescriptor then Data["$load"] else nil
+	local Params = if IsLoadDescriptor then Data.params else nil
+	local UseStateResult, UseStateResult2 = ReactModule.useState(if IsLoadDescriptor then { data = nil, loading = true, error = nil } else { loading = false, error = nil, data = Data })
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
 	ReactModule.useEffect(function()
-		-- upvalues: HasLoad (copy), UseStateResult2 (copy), Data (copy), RegistryRef (copy), Load (copy), cacheKey (upval), Params (copy), CacheRef (copy)
-		if not HasLoad then
+		-- upvalues: IsLoadDescriptor (copy), UseStateResult2 (copy), Data (copy), RegistryRef (copy), Load (copy), cacheKey (upval), Params (copy), CacheRef (copy)
+		if not IsLoadDescriptor then
 			UseStateResult2({ loading = false, error = nil, data = Data })
 			
 			return
@@ -66,15 +69,11 @@ local function useLoader(Data)
 			if not Flag then
 				CacheRef.current[CacheKeyResult] = Result
 				UseStateResult2({ loading = false, error = nil, data = Result })
-				
-				return
 			end
 		end):catch(function(Err)
 			-- upvalues: Flag (ref), UseStateResult2 (upval)
 			if not Flag then
 				UseStateResult2({ data = nil, loading = false, error = tostring(Err) })
-				
-				return
 			end
 		end)
 		
@@ -82,23 +81,21 @@ local function useLoader(Data)
 			-- upvalues: Flag (ref)
 			Flag = true
 		end
-	end, { Params, Data, UseStateResult1, HasLoad })
+	end, { Params, Data, UseStateResult1, IsLoadDescriptor })
 	
 	return {
 		data = UseStateResult.data,
 		loading = UseStateResult.loading,
 		error = UseStateResult.error,
 		retry = ReactModule.useCallback(function()
-			-- upvalues: HasLoad (copy), CacheRef (copy), cacheKey (upval), Load (copy), Params (copy), UseStateResult2_1 (copy)
-			if HasLoad then
+			-- upvalues: IsLoadDescriptor (copy), CacheRef (copy), cacheKey (upval), Load (copy), Params (copy), UseStateResult2_1 (copy)
+			if IsLoadDescriptor then
 				CacheRef.current[cacheKey(Load, Params)] = nil
-				UseStateResult2_1(function(p1: number): number
-					return p1 + 1
+				UseStateResult2_1(function(A: number): number
+					return A + 1
 				end)
-				
-				return
 			end
-		end, { Data, Params, HasLoad })
+		end, { Data, Params, IsLoadDescriptor })
 	}
 end
 

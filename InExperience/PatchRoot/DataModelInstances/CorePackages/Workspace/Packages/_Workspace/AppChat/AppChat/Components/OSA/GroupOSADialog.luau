@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.5ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -14,6 +17,7 @@ local ConversationRoduxSeedModule = require(AppChat.Utils.ConversationRoduxSeed)
 local UseRecordModalSequenceResponseForConversationModule = require(AppChat.Hooks.useRecordModalSequenceResponseForConversation)
 local FoundationModule = require(Parent.Foundation)
 local Dialog = FoundationModule.Dialog
+local DialogSize = FoundationModule.Enums.DialogSize
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local BadgeVariant = FoundationModule.Enums.BadgeVariant
 local Orientation = FoundationModule.Enums.Orientation
@@ -26,7 +30,7 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local UseDefaultFocusBehaviorFunction = require(Parent.ReactFocusNavigation).useDefaultFocusBehavior
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
@@ -42,8 +46,8 @@ local UseEffectFunction = ReactModule.useEffect
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
-local APIFunction = AppChatNetworkingModule.rodux.GetConversationDetails.API
-local APIFunction1 = AppChatNetworkingModule.rodux.RemoveUserFromConversation.API
+local ApiFunction = AppChatNetworkingModule.rodux.GetConversationDetails.API
+local ApiFunction1 = AppChatNetworkingModule.rodux.RemoveUserFromConversation.API
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseTelemetryModule = require(AppChat.Telemetry.useTelemetry)
 local AppTelemetryLayerModule = require(AppChat.Telemetry.Layers.AppTelemetryLayer)
@@ -63,27 +67,27 @@ local Renderer = InlineRichTextModule.Renderer
 local LinkBehavior = InlineRichTextModule.Enums.LinkBehavior
 local UseAppPolicyModule = require(AppChat.Hooks.useAppPolicy)
 local IsPlaceIdAbove = game.PlaceId > 0
-local config = { source = nil, createdAt = nil, title = "" }
+local Config = { source = nil, createdAt = nil, title = "" }
 local ConversationListOverlay = ConstantsModule.ModalSequence.ConversationListOverlay
 local OsaContextCard = ConstantsModule.OptInVariant.OsaContextCard
 local Accept = ConstantsModule.ModalAction.Accept
-local config1 = {
+local Data = {
 	disablePortal = false,
 	hasBackdrop = true,
-	dialogSize = FoundationModule.Enums.DialogSize.Medium,
+	dialogSize = DialogSize.Medium,
 	onClose = function() end,
 	onJoin = function() end,
 	onDecline = function() end
 }
 
-local function _(p1, p2)
+local function resolveModalVariant(ModalVariant, p1) --[[ Line: 128 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ShouldShowU13ChatOptInForConversationModule (copy), ConstantsModule (copy), OsaContextCard (copy)
-	return if p1 then p1 elseif ShouldShowU13ChatOptInForConversationModule(p2) then ConstantsModule.OptInVariant.ChatOptInInfoCard else OsaContextCard
+	return if ModalVariant then ModalVariant elseif ShouldShowU13ChatOptInForConversationModule(p1) then ConstantsModule.OptInVariant.ChatOptInInfoCard else OsaContextCard
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config1 (copy), FFlagAppChatEnableU13ChatOptIn (copy), OsaContextCard (copy), UseDispatchFunction (copy), UseStoreFunction (copy), UseLocalUserIdFunction (copy), UseTokensFunction (copy), UseAppPolicyModule (copy), ReactModule (copy), IsPlaceIdAbove (copy), LinkBehavior (copy), UseEffectFunction (copy), UseTelemetryModule (copy), AppTelemetryLayerModule (copy), ConversationListOverlayTelemetryModule (copy), SquadExternalContractContext (copy), UseGetConversationFromIdModule (copy), config (copy), ShouldShowU13ChatOptInForConversationModule (copy), ConstantsModule (copy), FFlagFriendsChatEnableConversationConsent (copy), APIFunction (copy), NewResult (copy), GetConversationStoreModule (copy), ReceivedConversationModule (copy), ConversationRoduxSeedModule (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), AppChatNetworkingModule (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNameModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), _DateTime (copy), DataStatus (copy), GetCombinedNameFromIdFunction (copy), ConversationModule (copy), UseLocalizationFunction (copy), AppChatGroupOsaViewDetailsUrl (copy), UserRow (copy), FoundationModule (copy), BadgeVariant (copy), ModalTelemetryModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseDefaultFocusBehaviorFunction (copy), UseLastInputFunction (copy), ResponsiveModule (copy), SquadPromptType (copy), UseRecordModalSequenceResponseForConversationModule (copy), Accept (copy), ConversationListOverlay (copy), APIFunction1 (copy), Skeleton (copy), Radius (copy), Dialog (copy), Renderer (copy), Orientation (copy), ButtonVariant (copy)
-	local UnionResult = CryoModule.Dictionary.union(config1, p1)
+	-- upvalues: CryoModule (copy), Data (copy), FFlagAppChatEnableU13ChatOptIn (copy), OsaContextCard (copy), UseDispatchFunction (copy), UseStoreFunction (copy), UseLocalUserIdFunction (copy), UseTokensFunction (copy), UseAppPolicyModule (copy), ReactModule (copy), IsPlaceIdAbove (copy), LinkBehavior (copy), UseEffectFunction (copy), UseTelemetryModule (copy), AppTelemetryLayerModule (copy), ConversationListOverlayTelemetryModule (copy), SquadExternalContractContext (copy), UseGetConversationFromIdModule (copy), Config (copy), ShouldShowU13ChatOptInForConversationModule (copy), ConstantsModule (copy), FFlagFriendsChatEnableConversationConsent (copy), ApiFunction (copy), NewResult (copy), GetConversationStoreModule (copy), ReceivedConversationModule (copy), ConversationRoduxSeedModule (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), AppChatNetworkingModule (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNameModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), _DateTime (copy), DataStatus (copy), GetCombinedNameFromIdFunction (copy), ConversationModule (copy), UseLocalizationFunction (copy), AppChatGroupOsaViewDetailsUrl (copy), UserRow (copy), FoundationModule (copy), BadgeVariant (copy), ModalTelemetryModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), UseDefaultFocusBehaviorFunction (copy), UseLastInputFunction (copy), ResponsiveModule (copy), SquadPromptType (copy), UseRecordModalSequenceResponseForConversationModule (copy), Accept (copy), ConversationListOverlay (copy), ApiFunction1 (copy), Skeleton (copy), Radius (copy), Dialog (copy), Renderer (copy), Orientation (copy), ButtonVariant (copy), resolveModalVariant (copy)
+	local UnionResult = CryoModule.Dictionary.union(Data, p1)
 	local ModalVariant = if FFlagAppChatEnableU13ChatOptIn then UnionResult.modalVariant else OsaContextCard
 	local UseDispatchResult = UseDispatchFunction()
 	local UseStoreResult = UseStoreFunction()
@@ -125,17 +129,17 @@ return function(p1)
 	})
 	local UseContextResult = ReactModule.useContext(SquadExternalContractContext)
 	local UseGetConversationFromIdModuleResult = UseGetConversationFromIdModule(UnionResult.conversationId)
-	local UseGetConversationFromIdModuleResult1 = UseGetConversationFromIdModuleResult or config
+	local UseGetConversationFromIdModuleResult1 = UseGetConversationFromIdModuleResult or Config
 	
 	if FFlagAppChatEnableU13ChatOptIn then
 		local ModalVariant1 = ModalVariant
-		ModalVariant = if ModalVariant1 then ModalVariant1 elseif ShouldShowU13ChatOptInForConversationModule(UseGetConversationFromIdModuleResult1) then ConstantsModule.OptInVariant.ChatOptInInfoCard else OsaContextCard
+		ModalVariant = resolveModalVariant(ModalVariant1, UseGetConversationFromIdModuleResult1)
 	end
 	UseEffectFunction(function()
-		-- upvalues: UnionResult (copy), UseGetConversationFromIdModuleResult (copy), FFlagFriendsChatEnableConversationConsent (upval), UseDispatchResult (copy), APIFunction (upval), NewResult (upval), GetConversationStoreModule (upval), ReceivedConversationModule (upval), ConversationRoduxSeedModule (upval)
+		-- upvalues: UnionResult (copy), UseGetConversationFromIdModuleResult (copy), FFlagFriendsChatEnableConversationConsent (upval), UseDispatchResult (copy), ApiFunction (upval), NewResult (upval), GetConversationStoreModule (upval), ReceivedConversationModule (upval), ConversationRoduxSeedModule (upval)
 		if not UnionResult.conversationId or UseGetConversationFromIdModuleResult then return end
 		if not FFlagFriendsChatEnableConversationConsent then
-			UseDispatchResult(APIFunction(UnionResult.conversationId)):catch(function(Err)
+			UseDispatchResult(ApiFunction(UnionResult.conversationId)):catch(function(Err)
 				-- upvalues: NewResult (upval), UnionResult (upval)
 				NewResult:warning("Error fetching conversation in GroupOSADialog: " .. tostring(Err))
 				UnionResult.onClose()
@@ -149,7 +153,7 @@ return function(p1)
 			UseDispatchResult(ReceivedConversationModule(ConversationRoduxSeedModule.normalizeStoreConversationForRodux(Conversation)))
 		end
 		if not ConversationRoduxSeedModule.isFriendsPlaceholderConversationId(UnionResult.conversationId) then
-			UseDispatchResult(APIFunction(UnionResult.conversationId)):catch(function(Err)
+			UseDispatchResult(ApiFunction(UnionResult.conversationId)):catch(function(Err)
 				-- upvalues: NewResult (upval), Conversation (copy), UnionResult (upval)
 				NewResult:warning("Error fetching conversation in GroupOSADialog: " .. tostring(Err))
 				
@@ -177,8 +181,6 @@ return function(p1)
 				-- upvalues: NewResult (upval)
 				NewResult:warning("Error in GroupOSADialog -> GetConversationsParticipantsMetadata")
 			end)
-			
-			return
 		end
 	end, { UseDispatchResult, UnionResult.conversationId, Source })
 	local UseMemoResult1 = ReactModule.useMemo(function()
@@ -186,8 +188,8 @@ return function(p1)
 		if not UseSelectorResult then
 			return nil
 		end
-		for i, value in UseSelectorResult do
-			if value.isInviter then
+		for i, Value in UseSelectorResult do
+			if Value.isInviter then
 				return i
 			end
 		end
@@ -206,21 +208,44 @@ return function(p1)
 	end
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: UseGetConversationFromIdModuleResult1 (copy), CryoModule (upval), UseLocalUserIdResult (copy)
-		return if UseGetConversationFromIdModuleResult1 and UseGetConversationFromIdModuleResult1.participants then CryoModule.List.filter(UseGetConversationFromIdModuleResult1.participants, function(p2): boolean
-			-- upvalues: UseLocalUserIdResult (upval)
-			return tostring(p2) ~= UseLocalUserIdResult
-		end) else {}
+		if UseGetConversationFromIdModuleResult1 and UseGetConversationFromIdModuleResult1.participants then
+			return CryoModule.List.filter(UseGetConversationFromIdModuleResult1.participants, function(p2): boolean
+				-- upvalues: UseLocalUserIdResult (upval)
+				return tostring(p2) ~= UseLocalUserIdResult
+			end)
+		else
+			return {}
+		end
 	end, {
 		UseGetConversationFromIdModuleResult1,
 		UseLocalUserIdResult
 	})
-	local Data = if v1 then v1.data else nil
+	local UseMemoResult3 = ReactModule.useMemo(function()
+		-- upvalues: UseGetConversationFromIdModuleResult1 (copy), _DateTime (upval), NewResult (upval), UnionResult (copy)
+		if UseGetConversationFromIdModuleResult1.createdAt then
+			return _DateTime.fromIsoDate(UseGetConversationFromIdModuleResult1.createdAt):Format("MMM DD, YYYY")
+		else
+			NewResult:warning("Conversation createdAt not found for conversationId: " .. tostring(UnionResult.conversationId))
+			
+			return " - "
+		end
+	end, {
+		UseGetConversationFromIdModuleResult1,
+		UnionResult.conversationId
+	})
+	local Data1 = if v1 then v1.data else nil
 	local CombinedName = if FFlagAppChatUseUserProfileHydrationModule then v2.combinedName else nil
 	local NoCombinedName = if FFlagAppChatUseUserProfileHydrationModule then v2.status == DataStatus.NotReady and CombinedName == nil elseif v1 then v1.loading else false
-	local UseMemoResult3 = ReactModule.useMemo(function()
-		-- upvalues: FFlagAppChatUseUserProfileHydrationModule (upval), CombinedName (copy), UseMemoResult1 (copy), Data (copy), GetCombinedNameFromIdFunction (upval)
-		return if FFlagAppChatUseUserProfileHydrationModule then CombinedName elseif UseMemoResult1 and Data then GetCombinedNameFromIdFunction(Data, UseMemoResult1) else nil
-	end, { UseMemoResult1, Data, CombinedName })
+	local UseMemoResult4 = ReactModule.useMemo(function()
+		-- upvalues: FFlagAppChatUseUserProfileHydrationModule (upval), CombinedName (copy), UseMemoResult1 (copy), Data1 (copy), GetCombinedNameFromIdFunction (upval)
+		if FFlagAppChatUseUserProfileHydrationModule then
+			return CombinedName
+		elseif UseMemoResult1 and Data1 then
+			return GetCombinedNameFromIdFunction(Data1, UseMemoResult1)
+		else
+			return nil
+		end
+	end, { UseMemoResult1, Data1, CombinedName })
 	local IsConversationTypeMatch = UseGetConversationFromIdModuleResult1.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION
 	local UseLocalizationResult = UseLocalizationFunction({
 		titleText = "Feature.Chat.Heading.YouWereInvitedToGroup",
@@ -229,39 +254,27 @@ return function(p1)
 		blockedText = "Feature.Chat.Label.Blocked",
 		inviterTitleText = {
 			"Feature.Chat.Heading.UserInvitedYouToJoinAGroup",
-			combinedName = UseMemoResult3 or ""
+			combinedName = UseMemoResult4 or ""
 		},
 		inviterTitleTextOneToOne = {
 			"Feature.Chat.Heading.UserInvitedYouToJoin",
-			combinedName = UseMemoResult3 or ""
+			combinedName = UseMemoResult4 or ""
 		},
 		subtitleText = {
 			"Feature.Chat.Description.ConversationInviteGroupCreatedOn",
-			creation_date = ReactModule.useMemo(function()
-				-- upvalues: UseGetConversationFromIdModuleResult1 (copy), _DateTime (upval), NewResult (upval), UnionResult (copy)
-				if UseGetConversationFromIdModuleResult1.createdAt then
-					return _DateTime.fromIsoDate(UseGetConversationFromIdModuleResult1.createdAt):Format("MMM DD, YYYY")
-				else
-					NewResult:warning("Conversation createdAt not found for conversationId: " .. tostring(UnionResult.conversationId))
-					
-					return " - "
-				end
-			end, {
-				UseGetConversationFromIdModuleResult1,
-				UnionResult.conversationId
-			})
+			creation_date = UseMemoResult3
 		},
 		footerText = {
 			"Feature.Chat.Description.OSAGroupDescriptionWithLinker",
 			osaViewDetailsUrl = AppChatGroupOsaViewDetailsUrl
 		}
 	})
-	local UseMemoResult4 = ReactModule.useMemo(function()
+	local UseMemoResult5 = ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult2 (copy), UseSelectorResult (ref), NewResult (upval), ReactModule (upval), UserRow (upval), UnionResult (copy), FoundationModule (upval), UseLocalizationResult (copy), BadgeVariant (upval)
 		local Elements = {}
 		
-		for LayoutOrder, value in UseMemoResult2 do
-			local Text = tostring(value)
+		for LayoutOrder, Value in UseMemoResult2 do
+			local Text = tostring(Value)
 			local UseSelectorResultEntry = UseSelectorResult and UseSelectorResult[Text]
 			
 			if not UseSelectorResultEntry then
@@ -328,7 +341,7 @@ return function(p1)
 				}
 			}
 		end, { UseResult }),
-		eventMap = EventMap
+		eventMap = Map
 	})))
 	local IsUseLastInputResultMatch = UseLastInputFunction() == ResponsiveModule.Input.Directional
 	local UseResult1 = ReactModule.useCallback(function()
@@ -343,30 +356,28 @@ return function(p1)
 		-- upvalues: UseStateResult (copy), UseStateResult2 (copy), ModalVariant (ref), ModalTelemetryModule (upval), UnionResult (copy), UseTelemetryModuleResult (copy), ConversationListOverlayTelemetryModule (upval), UseRecordModalSequenceResponseForConversationModuleResult (copy), Accept (upval), ConversationListOverlay (upval), CryoModule (upval), NewResult (upval), UseResult1 (copy)
 		if not UseStateResult then
 			UseStateResult2(true)
-			local config = {
+			local Data = {
 				modalVariant = ModalVariant,
 				action = ModalTelemetryModule.Enums.ModalActions.PrimaryCta,
 				conversationId = UnionResult.conversationId,
 				impressionId = UnionResult.impressionId
 			}
-			UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalAction, config)
+			UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalAction, Data)
 			UseRecordModalSequenceResponseForConversationModuleResult(Accept, ConversationListOverlay, nil, ModalVariant):andThen(function()
-				-- upvalues: UseTelemetryModuleResult (upval), ConversationListOverlayTelemetryModule (upval), CryoModule (upval), config (copy), ModalTelemetryModule (upval), UnionResult (upval)
-				UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalActionResult, CryoModule.Dictionary.union(config, {
+				-- upvalues: UseTelemetryModuleResult (upval), ConversationListOverlayTelemetryModule (upval), CryoModule (upval), Data (copy), ModalTelemetryModule (upval), UnionResult (upval)
+				UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalActionResult, CryoModule.Dictionary.union(Data, {
 					actionResult = ModalTelemetryModule.Enums.ModalActionResults.Success
 				}))
 				UnionResult.onJoin()
 			end):catch(function(Err)
-				-- upvalues: UseTelemetryModuleResult (upval), ConversationListOverlayTelemetryModule (upval), CryoModule (upval), config (copy), ModalTelemetryModule (upval), NewResult (upval), UseResult1 (upval), UnionResult (upval)
-				UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalActionResult, CryoModule.Dictionary.union(config, {
+				-- upvalues: UseTelemetryModuleResult (upval), ConversationListOverlayTelemetryModule (upval), CryoModule (upval), Data (copy), ModalTelemetryModule (upval), NewResult (upval), UseResult1 (upval), UnionResult (upval)
+				UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalActionResult, CryoModule.Dictionary.union(Data, {
 					actionResult = ModalTelemetryModule.Enums.ModalActionResults.Failure
 				}))
 				NewResult:warning(`Error in GroupOSADialog Join-> RecordModalSequenceResponse: {tostring(Err)}`)
 				UseResult1()
 				UnionResult.onClose()
 			end)
-			
-			return
 		end
 	end, {
 		UnionResult.onJoin, UnionResult.onClose, UseResult1,
@@ -375,28 +386,28 @@ return function(p1)
 		UnionResult.impressionId, UseStateResult
 	})
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult (copy), UseStateResult2 (copy), ModalVariant (ref), ModalTelemetryModule (upval), UnionResult (copy), UseTelemetryModuleResult (copy), ConversationListOverlayTelemetryModule (upval), UseGetConversationFromIdModuleResult1 (copy), ConversationModule (upval), UseDispatchResult (copy), APIFunction1 (upval), UseLocalUserIdResult (copy), CryoModule (upval), NewResult (upval), UseResult1 (copy)
+		-- upvalues: UseStateResult (copy), UseStateResult2 (copy), ModalVariant (ref), ModalTelemetryModule (upval), UnionResult (copy), UseTelemetryModuleResult (copy), ConversationListOverlayTelemetryModule (upval), UseGetConversationFromIdModuleResult1 (copy), ConversationModule (upval), UseDispatchResult (copy), ApiFunction1 (upval), UseLocalUserIdResult (copy), CryoModule (upval), NewResult (upval), UseResult1 (copy)
 		if UseStateResult then return end
 		UseStateResult2(true)
-		local config = {
+		local Data = {
 			modalVariant = ModalVariant,
 			action = ModalTelemetryModule.Enums.ModalActions.SecondaryCta,
 			conversationId = UnionResult.conversationId,
 			impressionId = UnionResult.impressionId
 		}
-		UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalAction, config)
+		UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalAction, Data)
 		
 		if UnionResult.conversationId then
 			if UseGetConversationFromIdModuleResult1.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION then
-				UseDispatchResult(APIFunction1(UnionResult.conversationId, UseLocalUserIdResult)):andThen(function()
-					-- upvalues: UseTelemetryModuleResult (upval), ConversationListOverlayTelemetryModule (upval), CryoModule (upval), config (copy), ModalTelemetryModule (upval), UnionResult (upval)
-					UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalActionResult, CryoModule.Dictionary.union(config, {
+				UseDispatchResult(ApiFunction1(UnionResult.conversationId, UseLocalUserIdResult)):andThen(function()
+					-- upvalues: UseTelemetryModuleResult (upval), ConversationListOverlayTelemetryModule (upval), CryoModule (upval), Data (copy), ModalTelemetryModule (upval), UnionResult (upval)
+					UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalActionResult, CryoModule.Dictionary.union(Data, {
 						actionResult = ModalTelemetryModule.Enums.ModalActionResults.Success
 					}))
 					UnionResult.onDecline()
 				end):catch(function(Err)
-					-- upvalues: UseTelemetryModuleResult (upval), ConversationListOverlayTelemetryModule (upval), CryoModule (upval), config (copy), ModalTelemetryModule (upval), NewResult (upval), UseResult1 (upval), UnionResult (upval)
-					UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalActionResult, CryoModule.Dictionary.union(config, {
+					-- upvalues: UseTelemetryModuleResult (upval), ConversationListOverlayTelemetryModule (upval), CryoModule (upval), Data (copy), ModalTelemetryModule (upval), NewResult (upval), UseResult1 (upval), UnionResult (upval)
+					UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalActionResult, CryoModule.Dictionary.union(Data, {
 						actionResult = ModalTelemetryModule.Enums.ModalActionResults.Failure
 					}))
 					NewResult:warning(`Error in GroupOSADialog Decline -> RemoveUserFromConversation: {tostring(Err)}`)
@@ -406,7 +417,7 @@ return function(p1)
 				
 				return
 			end
-			UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalActionResult, CryoModule.Dictionary.union(config, {
+			UseTelemetryModuleResult.emit(ConversationListOverlayTelemetryModule.Events.ModalActionResult, CryoModule.Dictionary.union(Data, {
 				actionResult = ModalTelemetryModule.Enums.ModalActionResults.Success
 			}))
 			UnionResult.onDecline()
@@ -420,8 +431,8 @@ return function(p1)
 	})
 	local NoUseSelectorResult: boolean = UseGetConversationFromIdModuleResult1.source == "channels" and UseSelectorResult == nil
 	local NoUseGetConversationFromIdModuleResult = not UseGetConversationFromIdModuleResult or (NoUseSelectorResult or UseMemoResult1 ~= nil and NoCombinedName)
-	local InviterTitleText = if UseMemoResult3 then if IsConversationTypeMatch then UseLocalizationResult.inviterTitleText else UseLocalizationResult.inviterTitleTextOneToOne else UseLocalizationResult.titleText
-	local UseMemoResult5 = ReactModule.useMemo(function()
+	local InviterTitleText = if UseMemoResult4 then if IsConversationTypeMatch then UseLocalizationResult.inviterTitleText else UseLocalizationResult.inviterTitleTextOneToOne else UseLocalizationResult.titleText
+	local UseMemoResult6 = ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval), FoundationModule (upval), Skeleton (upval), UseTokensResult (copy), Radius (upval)
 		return ReactModule.createElement(FoundationModule.View, {
 			tag = "col gap-medium size-full-0 auto-y margin-top-small"
@@ -453,14 +464,14 @@ return function(p1)
 			})
 		})
 	end, { UseTokensResult })
-	local UseMemoResult6 = ReactModule.useMemo(function()
-		-- upvalues: ReactModule (upval), FoundationModule (upval), Dialog (upval), UseLocalizationResult (copy), UseMemoResult4 (copy), Renderer (upval), UseTokensResult (copy), UseMemoResult (copy)
+	local UseMemoResult7 = ReactModule.useMemo(function()
+		-- upvalues: ReactModule (upval), FoundationModule (upval), Dialog (upval), UseLocalizationResult (copy), UseMemoResult5 (copy), Renderer (upval), UseTokensResult (copy), UseMemoResult (copy)
 		return ReactModule.createElement(FoundationModule.View, { tag = "col gap-medium size-full-0 auto-y" }, {
 			DialogContentHeader = ReactModule.createElement(Dialog.Text, {
 				LayoutOrder = 1,
 				Text = UseLocalizationResult.subtitleText
 			}),
-			GroupMemberList = ReactModule.createElement(FoundationModule.View, { tag = "col size-full-0 auto-y", LayoutOrder = 2 }, UseMemoResult4),
+			GroupMemberList = ReactModule.createElement(FoundationModule.View, { tag = "col size-full-0 auto-y", LayoutOrder = 2 }, UseMemoResult5),
 			DialogContentFooter = ReactModule.createElement(Renderer, {
 				text = UseLocalizationResult.footerText,
 				textStyle = UseTokensResult.Color.Content.Default,
@@ -471,7 +482,7 @@ return function(p1)
 		})
 	end, {
 		UseLocalizationResult.subtitleText, UseLocalizationResult.footerText,
-		UseMemoResult4, UseTokensResult.Color.Content.Default,
+		UseMemoResult5, UseTokensResult.Color.Content.Default,
 		UseTokensResult.Typography.BodyMedium, UseMemoResult
 	})
 	
@@ -483,7 +494,7 @@ return function(p1)
 		disablePortal = UnionResult.disablePortal
 	}, {
 		DialogTitle = not NoUseGetConversationFromIdModuleResult and ReactModule.createElement(Dialog.Title, { LayoutOrder = 1, text = InviterTitleText }),
-		DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, if NoUseGetConversationFromIdModuleResult then UseMemoResult5 else UseMemoResult6),
+		DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, if NoUseGetConversationFromIdModuleResult then UseMemoResult6 else UseMemoResult7),
 		DialogActions = not NoUseGetConversationFromIdModuleResult and ReactModule.createElement(Dialog.Actions, {
 			LayoutOrder = 3,
 			orientation = Orientation.Vertical,

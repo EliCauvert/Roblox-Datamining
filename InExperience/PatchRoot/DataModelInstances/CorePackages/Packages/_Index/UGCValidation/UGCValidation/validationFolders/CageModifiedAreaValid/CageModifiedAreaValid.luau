@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -10,7 +13,7 @@ local UGCValidateExcludedUVModifyRequirements = game:DefineFastInt("UGCValidateE
 local UGCValidatePartUVModifyRequirements = game:DefineFastInt("UGCValidatePartUVModifyRequirements", 45)
 local UGCValidateRenderMeshInsideModifiedArea = game:DefineFastInt("UGCValidateRenderMeshInsideModifiedArea", 70)
 local Number: number? = tonumber((game:DefineFastString("UGCValidateModifiedAreaPaddingModifier", "1.1")))
-local config = {
+local Map = {
 	[Enum.AssetType.LeftShoeAccessory] = {
 		allowedParts = {
 			LeftFoot = true,
@@ -39,9 +42,9 @@ local function gatherUVs(AllowedParts)
 	-- upvalues: WrapTargetCageUVReferenceValuesModule (copy)
 	local List = {}
 	
-	for allowedPart in AllowedParts do
-		for _, value in assert(WrapTargetCageUVReferenceValuesModule[allowedPart], "Body area not found in UV reference values") do
-			table.insert(List, value)
+	for AllowedPart in AllowedParts do
+		for _, Value in assert(WrapTargetCageUVReferenceValuesModule[AllowedPart], "Body area not found in UV reference values") do
+			table.insert(List, Value)
 		end
 	end
 	return List
@@ -50,19 +53,19 @@ end
 local function lazyGetUVsExcludedForAssetType(p1)
 	-- upvalues: WrapTargetCageUVReferenceValuesModule (copy), gatherUVs (copy)
 	if not p1.uVsDisallowedForAssetType then
-		local t = {}
+		local T = {}
 		
 		for i in WrapTargetCageUVReferenceValuesModule do
 			if not p1.allowedParts[i] then
-				t[i] = true
+				T[i] = true
 			end
 		end
-		p1.uVsDisallowedForAssetType = gatherUVs(t)
+		p1.uVsDisallowedForAssetType = gatherUVs(T)
 	end
 	return p1.uVsDisallowedForAssetType
 end
 
-local function _(p2)
+local function lazyGetUVsForAssetType(p2) --[[ Line: 106 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: gatherUVs (copy)
 	if not p2.uVsForAssetType then
 		p2.uVsForAssetType = gatherUVs(p2.allowedParts)
@@ -70,7 +73,7 @@ local function _(p2)
 	return p2.uVsForAssetType
 end
 
-local _ = function(p2)
+local function lazyGetMainUVsForAssetType(p2) --[[ Line: 113 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: gatherUVs (copy)
 	if not p2.mainUVsForAssetType then
 		p2.mainUVsForAssetType = gatherUVs(p2.mainParts)
@@ -84,9 +87,9 @@ return {
 	conditionalData = {},
 	expectedFailures = {},
 	run = function(p2, p3)
-		-- upvalues: config (copy), lazyGetUVsExcludedForAssetType (copy), UGCValidationService (copy), UGCValidateExcludedUVModifyRequirements (copy), ErrorSourceStringsModule (copy), StringUtilModule (copy), gatherUVs (copy), UGCValidatePartUVModifyRequirements (copy), Number (copy), CollisionTestUtilModule (copy), UGCValidateRenderMeshInsideModifiedArea (copy)
+		-- upvalues: Map (copy), lazyGetUVsExcludedForAssetType (copy), UGCValidationService (copy), UGCValidateExcludedUVModifyRequirements (copy), ErrorSourceStringsModule (copy), StringUtilModule (copy), gatherUVs (copy), UGCValidatePartUVModifyRequirements (copy), Number (copy), CollisionTestUtilModule (copy), UGCValidateRenderMeshInsideModifiedArea (copy), lazyGetUVsForAssetType (copy), lazyGetMainUVsForAssetType (copy)
 		local AssetType = p3.uploadEnum.assetType
-		local Entry = config[AssetType]
+		local Entry = Map[AssetType]
 		
 		if not Entry then return end
 		local Handle = p3.innerCagesData.Handle
@@ -114,14 +117,11 @@ return {
 				end
 			end
 		end
-		if not Entry.mainUVsForAssetType then
-			Entry.mainUVsForAssetType = gatherUVs(Entry.mainParts)
-		end
-		local MainUVsForAssetType = Entry.mainUVsForAssetType
+		local LazyGetMainUVsForAssetTypeResult = lazyGetMainUVsForAssetType(Entry)
 		
-		if #MainUVsForAssetType > 0 then
-			local EditableMeshNumModifiedCageUVsInSet1, _, EditableMeshNumModifiedCageUVsInSet3_1 = UGCValidationService:CalculateEditableMeshNumModifiedCageUVsInSet(MainUVsForAssetType, Handle.editable, Origin, Handle1.editable, Origin1)
-			assert(EditableMeshNumModifiedCageUVsInSet1 == #MainUVsForAssetType, "all the UVs in allUVsForBodyArea sent in to CalculateEditableMeshNumModifiedCageUVsInSet should be unique")
+		if #LazyGetMainUVsForAssetTypeResult > 0 then
+			local EditableMeshNumModifiedCageUVsInSet1, _, EditableMeshNumModifiedCageUVsInSet3_1 = UGCValidationService:CalculateEditableMeshNumModifiedCageUVsInSet(LazyGetMainUVsForAssetTypeResult, Handle.editable, Origin, Handle1.editable, Origin1)
+			assert(EditableMeshNumModifiedCageUVsInSet1 == #LazyGetMainUVsForAssetTypeResult, "all the UVs in allUVsForBodyArea sent in to CalculateEditableMeshNumModifiedCageUVsInSet should be unique")
 			local Value2 = EditableMeshNumModifiedCageUVsInSet3_1 / EditableMeshNumModifiedCageUVsInSet1 * 100
 			
 			if Value2 < UGCValidatePartUVModifyRequirements then
@@ -133,16 +133,13 @@ return {
 				})
 			end
 		end
-		if not Entry.uVsForAssetType then
-			Entry.uVsForAssetType = gatherUVs(Entry.allowedParts)
-		end
-		local UVsForAssetType = Entry.uVsForAssetType
+		local LazyGetUVsForAssetTypeResult = lazyGetUVsForAssetType(Entry)
 		
-		if #UVsForAssetType > 0 then
+		if #LazyGetUVsForAssetTypeResult > 0 then
 			local Handle2 = p3.renderMeshesData.Handle
 			
 			if not Handle2 then return end
-			local EditableMeshModifiedCageBoundingBox, EditableMeshModifiedCageBoundingBox2 = UGCValidationService:CalculateEditableMeshModifiedCageBoundingBox(UVsForAssetType, Handle.editable, Origin, Handle1.editable, Origin1)
+			local EditableMeshModifiedCageBoundingBox, EditableMeshModifiedCageBoundingBox2 = UGCValidationService:CalculateEditableMeshModifiedCageBoundingBox(LazyGetUVsForAssetTypeResult, Handle.editable, Origin, Handle1.editable, Origin1)
 			local EditableMeshVerts = UGCValidationService:GetEditableMeshVerts(Handle2.editable)
 			
 			if not EditableMeshVerts or #EditableMeshVerts == 0 then
@@ -153,8 +150,8 @@ return {
 			local ScaledEditableMeshModifiedCageBoundingBox = EditableMeshModifiedCageBoundingBox2 * Number
 			local Count = 0
 			
-			for _, editableMeshVert in EditableMeshVerts do
-				if CollisionTestUtilModule.pointInAxisAlignedBounds(editableMeshVert, EditableMeshModifiedCageBoundingBox, ScaledEditableMeshModifiedCageBoundingBox) then
+			for _, EditableMeshVert in EditableMeshVerts do
+				if CollisionTestUtilModule.pointInAxisAlignedBounds(EditableMeshVert, EditableMeshModifiedCageBoundingBox, ScaledEditableMeshModifiedCageBoundingBox) then
 					Count += 1
 				end
 			end

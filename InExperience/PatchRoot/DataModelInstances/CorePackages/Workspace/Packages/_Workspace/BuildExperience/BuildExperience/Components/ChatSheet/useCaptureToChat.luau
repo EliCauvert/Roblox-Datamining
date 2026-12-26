@@ -1,9 +1,13 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
+local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local FFlagBuildExperienceInGameShellComposer = require(Parent.SharedFlags).FFlagBuildExperienceInGameShellComposer
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
 return function(Callback, Callback1)
 	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceInGameShellComposer (copy)
@@ -24,7 +28,7 @@ return function(Callback, Callback1)
 			}
 		})
 	end, { Callback, Callback1, UseLocalizationResult.addImages })
-	local config = {
+	local Data = {
 		captureToAttach = UseStateResult,
 		onCaptureActivated = if Callback1 == nil then nil else UseResult,
 		onCaptureAttached = ReactModule.useCallback(function()
@@ -46,8 +50,8 @@ return function(Callback, Callback1)
 		end, { Callback1, UseLocalizationResult.addImages })
 		
 		if Callback1 ~= nil then
-			config.onAutoAttachCaptureActivated = UseResult1
+			Data.onAutoAttachCaptureActivated = UseResult1
 		end
 	end
-	return config
+	return Data
 end

@@ -1,3 +1,6 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 
 return require(AvatarExperienceCommon.Parent.Signals).createComputed((require(AvatarExperienceCommon.Stores.TimeoutStatusStore.createTimeoutStatusStore)))

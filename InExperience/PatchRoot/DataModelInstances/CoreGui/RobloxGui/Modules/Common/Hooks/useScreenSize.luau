@@ -1,4 +1,7 @@
-﻿local ReactModule = require(game:GetService("CorePackages").Packages.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local ReactModule = require(game:GetService("CorePackages").Packages.React)
 
 return function()
 	-- upvalues: ReactModule (copy)
@@ -6,7 +9,7 @@ return function()
 	local Connection1 = nil
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.new(0, 0))
 	
-	local function Callback()
+	local function Callback() --[[ Line: 9 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseStateResult2 (copy)
 		local CurrentCamera = workspace.CurrentCamera
 		
@@ -32,14 +35,10 @@ return function()
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: Connection (ref), Callback1 (copy), UseStateResult2 (copy), Connection1 (ref)
+		-- upvalues: Connection (ref), Callback1 (copy), UseStateResult2 (copy), Connection1 (ref), Callback (copy)
 		Connection = workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(Callback1)
 		Callback1()
-		local CurrentCamera = workspace.CurrentCamera
-		
-		if CurrentCamera then
-			UseStateResult2(Vector2.new(CurrentCamera.ViewportSize.X, CurrentCamera.ViewportSize.Y))
-		end
+		Callback()
 		return function()
 			-- upvalues: Connection (upval), Connection1 (upval)
 			if Connection then

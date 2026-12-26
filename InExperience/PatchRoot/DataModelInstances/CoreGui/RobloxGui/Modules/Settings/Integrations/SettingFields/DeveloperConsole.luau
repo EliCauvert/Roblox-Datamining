@@ -1,14 +1,18 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local PlayerPermissionsModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.PlayerPermissionsModule)
+local ConstantsModule = require(script:FindFirstAncestor("Settings").Integrations.Constants)
 local SettingsServiceModule = require(game:GetService("CorePackages").Workspace.Packages.SettingsService)
 local ValueChangedSignal = SettingsServiceModule.ValueChangedSignal
 local AvailabilitySignal = SettingsServiceModule.AvailabilitySignal
 local SettingEnum = SettingsServiceModule.SettingEnum
 local DevConsoleMasterModule = require(script.Parent.Parent.Parent.Parent.DevConsoleMaster)
-local LAYOUTORDER = require(script:FindFirstAncestor("Settings").Integrations.Constants).GAMESETTINGS.LAYOUT_ORDER
+local LayoutOrder = ConstantsModule.GAMESETTINGS.LAYOUT_ORDER
 
-local function _()
+local function DeveloperConsoleValue()
 	-- upvalues: ValueChangedSignal (copy), DevConsoleMasterModule (copy)
 	local NewValueChangedSignal = ValueChangedSignal.new()
 	NewValueChangedSignal:connect(function()
@@ -64,6 +68,6 @@ return {
 	alreadyLocalized = false,
 	field_type = SettingEnum.TextButton,
 	onActivated = NewValueChangedSignal,
-	layoutOrder = LAYOUTORDER.DeveloperConsoleButton,
+	layoutOrder = LayoutOrder.DeveloperConsoleButton,
 	availability = DeveloperConsoleAvailability()
 }

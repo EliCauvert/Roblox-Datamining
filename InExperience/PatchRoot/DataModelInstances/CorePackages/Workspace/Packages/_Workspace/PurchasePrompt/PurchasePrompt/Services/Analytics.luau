@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
+
+local Parent = script.Parent.Parent
 local Players = game:GetService("Players")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local MarketplaceService = game:GetService("MarketplaceService")
@@ -13,8 +16,8 @@ local GetFFlagEnableQuestIAPAnalyticsModule = require(Parent.Flags.GetFFlagEnabl
 return {
 	new = function()
 		-- upvalues: UserInputService (copy), GetFFlagUsePlatformNameForUnknownModule (copy), HttpService (copy), GetFFlagEnableQuestIAPAnalyticsModule (copy), GetFFlagEnableLuobuInGameUpsellModule (copy), RunService (copy), RbxAnalyticsService (copy), MarketplaceService (copy), Players (copy)
-		local t = {}
-		setmetatable(t, {
+		local T = {}
+		setmetatable(T, {
 			__tostring = function(): string
 				return "Service(Analytics)"
 			end
@@ -33,7 +36,11 @@ return {
 				Text = "IOS"
 			elseif Platform == Enum.Platform.Android then
 				local UserAgent: string = HttpService:GetUserAgent()
-				Text = if GetFFlagEnableQuestIAPAnalyticsModule() and string.find(UserAgent, "OculusQuest3Store") then "Quest" elseif string.find(UserAgent, "AmazonAppStore") then "Amazon" else "Android"
+				Text = if string.find(UserAgent, "AmazonAppStore") then "Amazon" else "Android"
+				
+				if GetFFlagEnableQuestIAPAnalyticsModule() and string.find(UserAgent, "OculusQuest3Store") then
+					Text = "Quest"
+				end
 			elseif Platform == Enum.Platform.XBoxOne then
 				Text = "XBoxOne"
 			elseif Platform == Enum.Platform.UWP then
@@ -47,351 +54,273 @@ return {
 			return Text
 		end
 		
-		local function _(Text)
+		local function ReportPlatformCounter(Text)
 			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter(Text .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.sendCounter(CounterName)
+		function T.sendCounter(CounterName)
 			-- upvalues: RunService (upval), RbxAnalyticsService (upval)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter(CounterName)
-				
-				return
 			end
 		end
 		
-		local _ = function(EventName, p1)
+		local function ReportEvent(EventName, p1) --[[ Line: 79 | Recovered 14 calls inlined by the compiler ]]
 			-- upvalues: RunService (upval), RbxAnalyticsService (upval)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", EventName, p1 or {})
-				
-				return
 			end
 		end
 		
-		function t.signalEvent(EventName, p1)
+		function T.signalEvent(EventName, p1)
 			-- upvalues: RunService (upval), RbxAnalyticsService (upval)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", EventName, p1 or {})
-				
-				return
 			end
 		end
 		
-		function t.reportRobuxUpsellStarted()
+		function T.reportRobuxUpsellStarted()
 			-- upvalues: MarketplaceService (upval)
 			return MarketplaceService:ReportRobuxUpsellStarted()
 		end
 		
-		function t.signalPurchaseSuccess(AssetId, InfoType, RobuxAmount, p1)
+		function T.signalPurchaseSuccess(AssetId, InfoType, RobuxAmount, p1)
 			-- upvalues: MarketplaceService (upval), Players (upval)
 			if InfoType == Enum.InfoType.Product then
 				MarketplaceService:SignalClientPurchaseSuccess(p1.receipt, Players.LocalPlayer.UserId, AssetId)
-				
-				return
 			else
 				MarketplaceService:ReportAssetSale(AssetId, RobuxAmount)
 			end
 		end
 		
-		function t.signalAdultLegalTextShown()
+		function T.signalAdultLegalTextShown()
 			-- upvalues: RbxAnalyticsService (upval)
 			RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "AdultLegalTextShown", { gameID = game.GameId })
 		end
 		
-		function t.signalFailedPurchasePostUpsell()
+		function T.signalFailedPurchasePostUpsell()
 			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter("FailedBalanceCheckPostUpsell" .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.signalProductPurchaseShown(ProductId, p1)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
-			local config = {
+		function T.signalProductPurchaseShown(ProductId, p1)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy), ReportEvent (copy)
+			local Data = {
 				gameID = game.GameId,
 				productId = ProductId,
 				requestType = tostring(p1)
 			}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "ProductPurchaseShown", config or {})
-			end
+			ReportEvent("ProductPurchaseShown", Data)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter("ProductPurchaseShown" .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.signalProductPurchaseUpsellShown(ProductId, p1, IapProductId)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
-			local config = {
+		function T.signalProductPurchaseUpsellShown(ProductId, p1, IapProductId)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy), ReportEvent (copy)
+			local Data = {
 				gameID = game.GameId,
 				productId = ProductId,
 				requestType = tostring(p1),
 				iapProductId = IapProductId
 			}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "ProductPurchaseUpsellShown", config or {})
-			end
+			ReportEvent("ProductPurchaseUpsellShown", Data)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter("ProductPurchaseUpsellShown" .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.signalProductPurchaseConfirmed(ProductId, p1)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
-			local config = {
+		function T.signalProductPurchaseConfirmed(ProductId, p1)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy), ReportEvent (copy)
+			local Data = {
 				gameID = game.GameId,
 				productId = ProductId,
 				requestType = tostring(p1)
 			}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "ProductPurchaseConfirmed", config or {})
-			end
+			ReportEvent("ProductPurchaseConfirmed", Data)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter("ProductPurchaseConfirmed" .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.signalProductPurchaseUpsellConfirmed(ProductId, p1, IapProductId)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
-			local config = {
+		function T.signalProductPurchaseUpsellConfirmed(ProductId, p1, IapProductId)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy), ReportEvent (copy)
+			local Data = {
 				gameID = game.GameId,
 				productId = ProductId,
 				requestType = tostring(p1),
 				iapProductId = IapProductId
 			}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "ProductPurchaseUpsellConfirmed", config or {})
-			end
+			ReportEvent("ProductPurchaseUpsellConfirmed", Data)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter("ProductPurchaseUpsellConfirmed" .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.signalScaryModalShown(ProductId, RequestType, p1)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
-			local config = {
+		function T.signalScaryModalShown(ProductId, RequestType, p1)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy), ReportEvent (copy)
+			local Data = {
 				gameID = game.GameId,
 				productId = ProductId,
 				requestType = RequestType,
 				iapProductId = p1 or ""
 			}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "ScaryModalShown", config or {})
-			end
+			ReportEvent("ScaryModalShown", Data)
 			local Text = "ScaryModalShown" .. RequestType
 			
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter(Text .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.signalScaryModalConfirmed(ProductId, RequestType, p1)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
-			local config = {
+		function T.signalScaryModalConfirmed(ProductId, RequestType, p1)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy), ReportEvent (copy)
+			local Data = {
 				gameID = game.GameId,
 				productId = ProductId,
 				requestType = RequestType,
 				iapProductId = p1 or ""
 			}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "ScaryModalConfirmed", config or {})
-			end
+			ReportEvent("ScaryModalConfirmed", Data)
 			local Text = "ScaryModalConfirmed" .. RequestType
 			
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter(Text .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.signalScaryModalCanceled(ProductId, RequestType, p1)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
-			local config = {
+		function T.signalScaryModalCanceled(ProductId, RequestType, p1)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy), ReportEvent (copy)
+			local Data = {
 				gameID = game.GameId,
 				productId = ProductId,
 				requestType = RequestType,
 				iapProductId = p1 or ""
 			}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "ScaryModalCanceled", config or {})
-			end
+			ReportEvent("ScaryModalCanceled", Data)
 			local Text = "ScaryModalCanceled" .. RequestType
 			
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter(Text .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.signalXboxInGamePurchaseCanceled(ProductId, RequestType, p1)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval)
-			local config = {
+		function T.signalXboxInGamePurchaseCanceled(ProductId, RequestType, p1)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), ReportEvent (copy)
+			local Data = {
 				gameID = game.GameId,
 				productId = ProductId,
 				requestType = RequestType,
 				iapProductId = p1 or ""
 			}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "XboxPaymentsInGamePurchaseCanceled", config or {})
-			end
+			ReportEvent("XboxPaymentsInGamePurchaseCanceled", Data)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter("XboxPaymentsInGamePurchaseCanceled")
 			end
 		end
 		
-		function t.signalXboxInGamePurchaseSuccess(ProductId, RequestType, p1)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval)
-			local config = {
+		function T.signalXboxInGamePurchaseSuccess(ProductId, RequestType, p1)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), ReportEvent (copy)
+			local Data = {
 				gameID = game.GameId,
 				productId = ProductId,
 				requestType = RequestType,
 				iapProductId = p1 or ""
 			}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "XboxPaymentsInGamePurchaseSuccess", config or {})
-			end
+			ReportEvent("XboxPaymentsInGamePurchaseSuccess", Data)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter("XboxPaymentsInGamePurchaseSuccess")
 			end
 		end
 		
-		function t.signalXboxInGamePurchaseFailure(ProductId, RequestType, p1)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval)
-			local config = {
+		function T.signalXboxInGamePurchaseFailure(ProductId, RequestType, p1)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), ReportEvent (copy)
+			local Data = {
 				gameID = game.GameId,
 				productId = ProductId,
 				requestType = RequestType,
 				iapProductId = p1 or ""
 			}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "XboxPaymentsInGamePurchaseFailure", config or {})
-			end
+			ReportEvent("XboxPaymentsInGamePurchaseFailure", Data)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter("XboxPaymentsInGamePurchaseFailure")
 			end
 		end
 		
-		function t.signalTwoSVSettingsErrorShown(ProductId, RequestType)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
-			local config = {
+		function T.signalTwoSVSettingsErrorShown(ProductId, RequestType)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy), ReportEvent (copy)
+			local Data = {
 				gameID = game.GameId,
 				productId = ProductId,
 				requestType = RequestType
 			}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "2SVSettingsErrorShown", config or {})
-			end
+			ReportEvent("2SVSettingsErrorShown", Data)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter("2SVSettingsErrorShown" .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.signalTwoSVSettingsErrorConfirmed(ProductId, RequestType)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
-			local config = {
+		function T.signalTwoSVSettingsErrorConfirmed(ProductId, RequestType)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy), ReportEvent (copy)
+			local Data = {
 				gameID = game.GameId,
 				productId = ProductId,
 				requestType = RequestType
 			}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "2SVSettingsErrorConfirmed", config or {})
-			end
+			ReportEvent("2SVSettingsErrorConfirmed", Data)
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter("2SVSettingsErrorConfirmed" .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.signalRobuxUpsellInGameIXP(p1)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
-			local t = {}
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "RobuxUpsellInGameIXP", t or {})
-			end
+		function T.signalRobuxUpsellInGameIXP(p1)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy), ReportEvent (copy)
+			local T = {}
+			ReportEvent("RobuxUpsellInGameIXP", T)
 			if p1 then
 				if RunService:IsStudio() then return end
 				RbxAnalyticsService:ReportCounter("RobuxUpsellInGameIXP" .. GetPlatformString())
 			end
 		end
 		
-		function t.signalAvatarCreationPurchaseSubmit()
+		function T.signalAvatarCreationPurchaseSubmit()
 			-- upvalues: RbxAnalyticsService (upval), RunService (upval), GetPlatformString (copy)
 			RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "AvatarCreationPurchaseSubmit", { gameID = game.GameId })
 			
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter("AvatarCreationPurchaseSubmit" .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.signalUserSettingEligibilityModal(RequestType)
-			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy)
-			local config = { gameID = game.GameId, requestType = RequestType }
-			
-			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "UserSettingEligibilityModalShown", config or {})
-			end
+		function T.signalUserSettingEligibilityModal(RequestType)
+			-- upvalues: RunService (upval), RbxAnalyticsService (upval), GetPlatformString (copy), ReportEvent (copy)
+			local Data = { gameID = game.GameId, requestType = RequestType }
+			ReportEvent("UserSettingEligibilityModalShown", Data)
 			local Text = "UserSettingEligibilityModalShown" .. RequestType
 			
 			if not RunService:IsStudio() then
 				RbxAnalyticsService:ReportCounter(Text .. GetPlatformString())
-				
-				return
 			end
 		end
 		
-		function t.signalEconomicRestrictionError(ViolationType, TimeoutMinutes)
+		function T.signalEconomicRestrictionError(ViolationType, TimeoutMinutes)
 			-- upvalues: RunService (upval), RbxAnalyticsService (upval)
-			local config = {
+			local Data = {
 				gameID = game.GameId,
 				violationType = ViolationType,
 				timeoutMinutes = TimeoutMinutes
 			}
 			
 			if not RunService:IsStudio() then
-				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "EconomicRestrictionErrorShown", config or {})
-				
-				return
+				RbxAnalyticsService:SetRBXEvent("client", "InGamePrompt", "EconomicRestrictionErrorShown", Data or {})
 			end
 		end
 		
-		return t
+		return T
 	end
 }

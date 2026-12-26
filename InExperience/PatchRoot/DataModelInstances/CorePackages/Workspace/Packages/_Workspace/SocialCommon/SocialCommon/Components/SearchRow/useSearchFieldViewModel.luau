@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local SocialCommon = script:FindFirstAncestor("SocialCommon")
 local Parent = SocialCommon.Parent
 local ReactModule = require(Parent.React)
@@ -22,8 +25,7 @@ return function(Frame)
 		UseRefResult1.current = if Input then Input.KeyCode else Enum.KeyCode.None
 		UseRefResult2.current = false
 	end, {})
-	local UseRefResult3 = ReactModule.useRef(nil)
-	local UseEventResult = ReactFocusNavigationModule.useEventHandler(FocusNavigationEventNameEnum.NavigateBack, ReactModule.useCallback(InputHandlersModule.onRelease(function(p1)
+	local UseResult1 = ReactModule.useCallback(InputHandlersModule.onRelease(function(p1)
 		-- upvalues: UseRefResult1 (copy), OnExitFunction (copy)
 		local Current = UseRefResult1.current
 		local IsKeyCodeMatch: boolean = Current ~= Enum.KeyCode.None and (p1.eventData ~= nil and p1.eventData.KeyCode == Current)
@@ -33,13 +35,13 @@ return function(Frame)
 		
 		if IsKeyCodeMatch then
 			UseRefResult1.current = Enum.KeyCode.None
-			
-			return
 		else
 			OnExitFunction()
 		end
-	end), { OnExitFunction or false }), nil, UseRefResult3)
-	local UseResult1 = ReactModule.useCallback(function(): boolean
+	end), { OnExitFunction or false })
+	local UseRefResult3 = ReactModule.useRef(nil)
+	local UseEventResult = ReactFocusNavigationModule.useEventHandler(FocusNavigationEventNameEnum.NavigateBack, UseResult1, nil, UseRefResult3)
+	local UseResult2 = ReactModule.useCallback(function(): boolean
 		-- upvalues: UserInputService (upval), UseRefResult3 (copy)
 		local FocusedTextBox = UserInputService:GetFocusedTextBox()
 		local Current = UseRefResult3.current
@@ -53,9 +55,9 @@ return function(Frame)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: UserInputService (upval), UseRefResult3 (copy), UseResult1 (copy), UseRefResult (copy)
+		-- upvalues: UserInputService (upval), UseRefResult3 (copy), UseResult2 (copy), UseRefResult (copy)
 		local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input)
-			-- upvalues: UseRefResult3 (upval), UserInputService (upval), UseResult1 (upval), UseRefResult (upval)
+			-- upvalues: UseRefResult3 (upval), UserInputService (upval), UseResult2 (upval), UseRefResult (upval)
 			local Current = UseRefResult3.current
 			local FocusedTextBox = UserInputService:GetFocusedTextBox()
 			
@@ -63,9 +65,9 @@ return function(Frame)
 			local BasePlayerGui = Current:FindFirstAncestorWhichIsA("BasePlayerGui")
 			
 			if not BasePlayerGui then return end
-			for _, value in BasePlayerGui:GetGuiObjectsAtPosition(Input.Position.X, Input.Position.Y) do
-				if value.Active then
-					if value:IsDescendantOf(Current) and UseResult1() and UseRefResult.current then
+			for _, Value in BasePlayerGui:GetGuiObjectsAtPosition(Input.Position.X, Input.Position.Y) do
+				if Value.Active then
+					if Value:IsDescendantOf(Current) and UseResult2() and UseRefResult.current then
 						UseRefResult.current.focus()
 					end
 					break
@@ -77,19 +79,19 @@ return function(Frame)
 			-- upvalues: InputBeganConnection (copy)
 			InputBeganConnection:Disconnect()
 		end
-	end, { UseResult1 })
+	end, { UseResult2 })
 	local UseFocusGuiObjectResult = ReactFocusNavigationModule.useFocusGuiObject()
 	local UseContextResult = ReactModule.useContext(ReactFocusNavigationModule.FocusNavigationContext)
-	local UseResult2 = ReactModule.useCallback(function()
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult3 (copy), UseContextResult (copy), UseFocusGuiObjectResult (copy)
 		if UseRefResult3.current and UseContextResult and UseContextResult.focusedGuiObject:getValue() ~= nil then
 			UseFocusGuiObjectResult(UseRefResult3.current)
 		end
 	end, { UseFocusGuiObjectResult, UseContextResult })
-	local UseResult3 = ReactModule.useCallback(function(p1)
-		-- upvalues: UseResult2 (copy), FFlagAppChatSearchFieldReleaseFocusOnConsoleKeyboardModule (upval), IsTenFootInterfaceFunction (upval), UseRefResult2 (copy), UseRefResult (copy), OnChangedFunction (copy)
+	local UseResult4 = ReactModule.useCallback(function(p1)
+		-- upvalues: UseResult3 (copy), FFlagAppChatSearchFieldReleaseFocusOnConsoleKeyboardModule (upval), IsTenFootInterfaceFunction (upval), UseRefResult2 (copy), UseRefResult (copy), OnChangedFunction (copy)
 		if p1 == "" then
-			UseResult2()
+			UseResult3()
 			
 			if not (FFlagAppChatSearchFieldReleaseFocusOnConsoleKeyboardModule and IsTenFootInterfaceFunction()) then
 				UseRefResult2.current = true
@@ -100,9 +102,9 @@ return function(Frame)
 			end
 		end
 		OnChangedFunction(p1)
-	end, { OnChangedFunction, UseResult2 })
+	end, { OnChangedFunction, UseResult3 })
 	local OnFocusGainedFunction = Frame.onFocusGained
-	local UseResult4 = ReactModule.useCallback(function()
+	local UseResult5 = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult2 (copy), OnFocusGainedFunction (copy)
 		if UseRefResult2.current then
 			UseRefResult2.current = false
@@ -136,22 +138,22 @@ return function(Frame)
 	end
 	local ShouldAutoFocus = Frame.shouldAutoFocus or false
 	ReactModule.useEffect(function()
-		-- upvalues: ShouldAutoFocus (copy), UseResult2 (copy), UseResult1 (copy), UseRefResult (copy)
+		-- upvalues: ShouldAutoFocus (copy), UseResult3 (copy), UseResult2 (copy), UseRefResult (copy)
 		if ShouldAutoFocus then
+			UseResult3()
 			UseResult2()
-			UseResult1()
 			
 			if UseRefResult.current then
 				UseRefResult.current.focus()
 			end
 		end
-	end, { ShouldAutoFocus, UseResult2, UseResult1 })
+	end, { ShouldAutoFocus, UseResult3, UseResult2 })
 	
 	return {
 		text = Frame.text,
 		placeholder = Frame.placeholder,
-		onChanged = UseResult3,
-		onFocusGained = if OnFocusGainedFunction then UseResult4 else nil,
+		onChanged = UseResult4,
+		onFocusGained = if OnFocusGainedFunction then UseResult5 else nil,
 		onFocusLost = UseResult,
 		inputRef = UseRefResult,
 		containerRef = UseEventResult,

@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -15,9 +18,9 @@ local FFlagAXAvatarWorkshopOutfitBackgroundsModule = require(AvatarWorkshop.Flag
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local TileShapeModule = require(AvatarWorkshop.Constants.TileShape)
 local Character = utf8.char(57344)
-local SQUAREASPECT = TileShapeModule.SQUARE_ASPECT
-local TALLASPECT = TileShapeModule.TALL_ASPECT
-local config = {
+local SquareAspect = TileShapeModule.SQUARE_ASPECT
+local TallAspect = TileShapeModule.TALL_ASPECT
+local Map = {
 	[CornerModule.TopLeft] = "position-top-left anchor-top-left",
 	[CornerModule.TopRight] = "position-top-right anchor-top-right",
 	[CornerModule.BottomLeft] = "position-bottom-left anchor-bottom-left",
@@ -25,10 +28,10 @@ local config = {
 }
 
 return function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), Character (copy), TALLASPECT (copy), SQUAREASPECT (copy), ReactModule (copy), FoundationModule (copy), FFlagAvatarWorkshopCompatibilityWarningsModule (copy), config (copy), IconVariant (copy), IconSize (copy), StateLayerAffordance (copy), Image (copy), TileShapeModule (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (copy), FillBehavior (copy), InputSize (copy), ButtonVariant (copy)
+	-- upvalues: UseLocalizationFunction (copy), Character (copy), TallAspect (copy), SquareAspect (copy), ReactModule (copy), FoundationModule (copy), FFlagAvatarWorkshopCompatibilityWarningsModule (copy), Map (copy), IconVariant (copy), IconSize (copy), StateLayerAffordance (copy), Image (copy), TileShapeModule (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (copy), FillBehavior (copy), InputSize (copy), ButtonVariant (copy)
 	local UseLocalizationResult = UseLocalizationFunction({ detailsText = "Feature.Avatar.Label.DetailsButton" })
 	local Text = if Frame.username and Frame.hasVerifiedBadge then `{Frame.username}{Character}` else Frame.username
-	local TALLASPECT1 = if Frame.tileShape == "Tall" then TALLASPECT elseif Frame.vertical then 0.8 else SQUAREASPECT
+	local TallAspect1 = if Frame.tileShape == "Tall" then TallAspect elseif Frame.vertical then 0.8 else SquareAspect
 	local HasTitle: boolean = Frame.title ~= nil or Text ~= nil or Frame.price ~= nil
 	local CornerIcons = Frame.cornerIcons
 	local Elements = nil
@@ -36,15 +39,15 @@ return function(Frame)
 	if CornerIcons then
 		Elements = {}
 		
-		for _, cornerIcon in CornerIcons do
-			Elements[cornerIcon.corner] = ReactModule.createElement(FoundationModule.View, {
-				tag = if FFlagAvatarWorkshopCompatibilityWarningsModule then `auto-xy padding-xsmall {config[cornerIcon.corner]}` else `auto-xy padding-xsmall radius-circle bg-over-media-200 {config[cornerIcon.corner]}`,
-				testId = cornerIcon.testId
+		for _, CornerIcon in CornerIcons do
+			Elements[CornerIcon.corner] = ReactModule.createElement(FoundationModule.View, {
+				tag = if FFlagAvatarWorkshopCompatibilityWarningsModule then `auto-xy padding-xsmall {Map[CornerIcon.corner]}` else `auto-xy padding-xsmall radius-circle bg-over-media-200 {Map[CornerIcon.corner]}`,
+				testId = CornerIcon.testId
 			}, {
 				Icon = ReactModule.createElement(FoundationModule.Icon, {
 					tag = if FFlagAvatarWorkshopCompatibilityWarningsModule then "content-emphasis" else nil,
-					name = cornerIcon.name,
-					variant = cornerIcon.variant or IconVariant.Regular,
+					name = CornerIcon.name,
+					variant = CornerIcon.variant or IconVariant.Regular,
 					size = IconSize.XSmall
 				})
 			})
@@ -63,7 +66,7 @@ return function(Frame)
 					["stroke-system-contrast"] = Frame.isSelected
 				},
 				aspectRatio = {
-					AspectRatio = TALLASPECT1,
+					AspectRatio = TallAspect1,
 					AspectType = Enum.AspectType.FitWithinMaxSize,
 					DominantAxis = Enum.DominantAxis.Width
 				},

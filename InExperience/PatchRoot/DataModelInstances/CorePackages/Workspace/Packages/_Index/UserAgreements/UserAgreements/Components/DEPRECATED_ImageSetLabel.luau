@@ -1,4 +1,7 @@
-﻿local DependenciesModule = require(script.Parent.Parent.dependencies)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local DependenciesModule = require(script.Parent.Parent.dependencies)
 local GuiService = game:GetService("GuiService")
 local Roact = DependenciesModule.Roact
 local RobloxAppAssets = DependenciesModule.RobloxAppAssets
@@ -14,13 +17,15 @@ function ImageSetLabel.render(p1)
 	local ImageSet = ImageSetData[p1.props.Image]
 	
 	if not ImageSet then
-		local ForwardRef = Immutable.RemoveFromDictionary(p1.props, "forwardRef")
-		ForwardRef[Roact.Ref] = p1.props.forwardRef
+		local ForwardRef = p1.props.forwardRef
+		local ForwardRef1 = Immutable.RemoveFromDictionary(p1.props, "forwardRef")
+		ForwardRef1[Roact.Ref] = ForwardRef
 		
-		return Roact.createElement("ImageLabel", ForwardRef)
+		return Roact.createElement("ImageLabel", ForwardRef1)
 	end
+	local ForwardRef = p1.props.forwardRef
 	local Image = Immutable.RemoveFromDictionary(p1.props, "Image", "ImageRectOffset", "ImageRectSize", "SliceCenter", "forwardRef")
-	Image[Roact.Ref] = p1.props.forwardRef
+	Image[Roact.Ref] = ForwardRef
 	
 	if p1.props.Image then
 		Image.Image = GetImageSetPathPatternFunction(ImageSet.ImageSet)

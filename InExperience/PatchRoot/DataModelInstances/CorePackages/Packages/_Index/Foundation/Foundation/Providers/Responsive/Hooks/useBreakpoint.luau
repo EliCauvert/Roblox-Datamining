@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -10,12 +13,12 @@ local _ = require(Foundation.Providers.Responsive.ResponsiveContext)
 local UseResponsiveModule = require(Foundation.Providers.Responsive.useResponsive)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 
-local function _(p1, p2)
+local function calculateBreakpointFromWidth(p1, p2)
 	local OrderEntry = p1.order[#p1.order]
 	
-	for _, value in p1.order do
-		if p2 <= p1.widths[value] then
-			OrderEntry = value
+	for _, Value in p1.order do
+		if p2 <= p1.widths[Value] then
+			OrderEntry = Value
 			
 			return OrderEntry
 		end
@@ -23,7 +26,7 @@ local function _(p1, p2)
 	return OrderEntry
 end
 
-local _ = function(p3, p4)
+local function getBreakpointIndex(p3, p4)
 	-- upvalues: DashModule (copy)
 	return DashModule.findIndex(p3.order, function(OrderEntry): boolean
 		-- upvalues: p4 (copy)
@@ -31,7 +34,7 @@ local _ = function(p3, p4)
 	end)
 end
 
-local _ = function(p3, p4, p5, p6): boolean
+local function shouldChangeBreakpoint(p3, p4, p5, p6): boolean
 	-- upvalues: DashModule (copy)
 	return not p6 or p5 ~= p6 and (if DashModule.findIndex(p3.order, function(OrderEntry): boolean
 		-- upvalues: p6 (copy)
@@ -50,9 +53,9 @@ return function(Frame: Frame, p3)
 	local X = UseStateResult.X
 	local OrderEntry = Breakpoint.order[#Breakpoint.order]
 	
-	for _, value in Breakpoint.order do
-		if X <= Breakpoint.widths[value] then
-			OrderEntry = value
+	for _, Value in Breakpoint.order do
+		if X <= Breakpoint.widths[Value] then
+			OrderEntry = Value
 			break
 		end
 	end
@@ -87,9 +90,9 @@ return function(Frame: Frame, p3)
 		if not UsePreviousResult or OrderEntry ~= UsePreviousResult and (if DashModule.findIndex(Breakpoint.order, function(OrderEntry): boolean
 			-- upvalues: UsePreviousResult (copy)
 			return OrderEntry == UsePreviousResult
-		end) < DashModule.findIndex(Breakpoint.order, function(OrderEntry): boolean
+		end) < DashModule.findIndex(Breakpoint.order, function(OrderEntry1): boolean
 			-- upvalues: OrderEntry (copy)
-			return OrderEntry == OrderEntry
+			return OrderEntry1 == OrderEntry
 		end) then Breakpoint.widths[UsePreviousResult] + 5 < X else X < Breakpoint.widths[OrderEntry] - 5) then
 			UseStateResult2_1(OrderEntry)
 		end

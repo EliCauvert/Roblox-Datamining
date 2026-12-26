@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -23,11 +26,11 @@ local Default = require(Parent1.LoggingProtocol).default
 local TooExpensiveUnifiedUpsellShownCounter = require(Parent.Generic.Events.TooExpensiveUpsellCounter).TooExpensiveUnifiedUpsellShownCounter
 local UseFocusNavigationRefsModule = require(Parent.Generic.Hooks.useFocusNavigationRefs)
 local UseInitialButtonDisableDelayModule = require(Parent.Generic.Hooks.useInitialButtonDisableDelay)
-local UNIFIEDROBUXUPSELLMODALTOOEXPENSIVEMINHEIGHTPIXELS = require(Parent.Generic.Constants).UNIFIED_ROBUX_UPSELL_MODAL_TOO_EXPENSIVE_MIN_HEIGHT_PIXELS
+local UnifiedRobuxUpsellModalTooExpensiveMinHeightPixels = require(Parent.Generic.Constants).UNIFIED_ROBUX_UPSELL_MODAL_TOO_EXPENSIVE_MIN_HEIGHT_PIXELS
 local FFlagUnifiedPurchaseFlowMarketplaceUIImprovements = require(Parent.Parent.SharedFlags).FFlagUnifiedPurchaseFlowMarketplaceUIImprovements
 
 local function UnifiedRobuxUpsellModalTooExpensive(p1)
-	-- upvalues: UseLocalizationFunction (copy), UseFocusNavigationRefsModule (copy), UseInitialButtonDisableDelayModule (copy), ReactModule (copy), LoggerModule (copy), GetAppContextModule (copy), Default (copy), TooExpensiveUnifiedUpsellShownCounter (copy), Sheet (copy), UseScaledValueFunction (copy), UNIFIEDROBUXUPSELLMODALTOOEXPENSIVEMINHEIGHTPIXELS (copy), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (copy), UnifiedPurchaseModalHeaderModule (copy), View (copy), UnifiedPurchaseModalTypeEnumModule (copy), PriceSummaryModule (copy), UnifiedProductDetailsModule (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), FoundationModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), UseFocusNavigationRefsModule (copy), UseInitialButtonDisableDelayModule (copy), ReactModule (copy), LoggerModule (copy), GetAppContextModule (copy), Default (copy), TooExpensiveUnifiedUpsellShownCounter (copy), Sheet (copy), UseScaledValueFunction (copy), UnifiedRobuxUpsellModalTooExpensiveMinHeightPixels (copy), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (copy), UnifiedPurchaseModalHeaderModule (copy), View (copy), UnifiedPurchaseModalTypeEnumModule (copy), PriceSummaryModule (copy), UnifiedProductDetailsModule (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), FoundationModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		NeedMoreRobux = "IAPExperience.RobuxUpsell.Text.NeedMoreRobux",
 		ButtonCancel = "IAPExperience.InsufficientRobux.Action.Cancel",
@@ -56,7 +59,7 @@ local function UnifiedRobuxUpsellModalTooExpensive(p1)
 		preferCenterSheet = true,
 		onClose = p1.buttons.cancelPurchaseActivated,
 		snapPoints = {
-			UseScaledValueFunction(UNIFIEDROBUXUPSELLMODALTOOEXPENSIVEMINHEIGHTPIXELS),
+			UseScaledValueFunction(UnifiedRobuxUpsellModalTooExpensiveMinHeightPixels),
 			0.8
 		},
 		ref = if UseInitialButtonDisableDelayModuleResult then nil else UseFocusNavigationRefsModuleResult

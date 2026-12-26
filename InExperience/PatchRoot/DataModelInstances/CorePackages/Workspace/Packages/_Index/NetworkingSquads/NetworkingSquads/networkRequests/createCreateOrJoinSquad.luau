@@ -1,13 +1,16 @@
-﻿local SQUADURLModule = require(script.Parent.Parent.SQUAD_URL)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local SquadUrlModule = require(script.Parent.Parent.SQUAD_URL)
 local _ = require(script.Parent.Parent.networkingSquadTypes)
 
 return function(p1)
-	-- upvalues: SQUADURLModule (copy)
-	local Config = nil
+	-- upvalues: SquadUrlModule (copy)
+	local Data = nil
 	local CreateOrJoinSquad = p1.roduxNetworking.POST("CreateOrJoinSquad", function(Callback, p2)
-		-- upvalues: p1 (copy), Config (ref), SQUADURLModule (upval)
+		-- upvalues: p1 (copy), Data (ref), SquadUrlModule (upval)
 		if p1.useMockedResponse then
-			Config = {
+			Data = {
 				responseBody = {
 					groupUp = {
 						groupUpId = "20000000-0000-0000-0000-000000000000",
@@ -27,7 +30,7 @@ return function(p1)
 				}
 			}
 		end
-		return Callback(SQUADURLModule):path("group-up"):path("v1"):path("join-or-create-for-channel"):body({
+		return Callback(SquadUrlModule):path("group-up"):path("v1"):path("join-or-create-for-channel"):body({
 			parentChannelId = p2.parentChannelId,
 			leaveExisting = p2.leaveExisting,
 			squadLocation = p2.squadLocation,
@@ -39,8 +42,8 @@ return function(p1)
 	if p1.useMockedResponse then
 		CreateOrJoinSquad.Mock.clear()
 		CreateOrJoinSquad.Mock.reply(function()
-			-- upvalues: Config (ref)
-			return Config
+			-- upvalues: Data (ref)
+			return Data
 		end)
 	end
 	return CreateOrJoinSquad

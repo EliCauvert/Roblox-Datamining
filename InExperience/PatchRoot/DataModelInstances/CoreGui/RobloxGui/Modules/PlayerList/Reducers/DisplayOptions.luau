@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoduxModule = require(CorePackages.Packages.Rodux)
 local CryoModule = require(CorePackages.Packages.Cryo)
 local Actions = script.Parent.Parent.Actions
@@ -16,16 +19,16 @@ local SetSubjectToChinaPoliciesModule = require(Actions.SetSubjectToChinaPolicie
 local FFlagPlayerListPersistVisibilityModule = require(script.Parent.Parent.Flags.FFlagPlayerListPersistVisibility)
 local GameSettings = if FFlagPlayerListPersistVisibilityModule then UserSettings().GameSettings else nil
 
-local function _(p1)
+local function updateIsVisible(JoinResult) --[[ Line: 44 | Recovered 5 calls inlined by the compiler ]]
 	-- upvalues: CryoModule (copy)
-	p1.isVisible = p1.setVisible
+	JoinResult.isVisible = JoinResult.setVisible
 	
-	if not p1.isTenFootInterface then
-		p1.isVisible = p1.isVisible
+	if not JoinResult.isTenFootInterface then
+		JoinResult.isVisible = JoinResult.isVisible
 	end
-	p1.isVisible = p1.isVisible and CryoModule.isEmpty(p1.tempHideKeys)
+	JoinResult.isVisible = JoinResult.isVisible and CryoModule.isEmpty(JoinResult.tempHideKeys)
 	
-	return p1
+	return JoinResult
 end
 
 return (RoduxModule.createReducer({
@@ -44,37 +47,23 @@ return (RoduxModule.createReducer({
 	tempHideKeys = {}
 }, {
 	[SetPlayerListVisibilityModule.name] = function(p1, p2)
-		-- upvalues: FFlagPlayerListPersistVisibilityModule (copy), GameSettings (copy), CryoModule (copy)
+		-- upvalues: FFlagPlayerListPersistVisibilityModule (copy), GameSettings (copy), CryoModule (copy), updateIsVisible (copy)
 		if FFlagPlayerListPersistVisibilityModule and not p1.isSmallTouchDevice and not p1.isTenFootInterface then
 			GameSettings.PlayerListVisible = p2.isVisible
 		end
 		local JoinResult = CryoModule.Dictionary.join(p1, { setVisible = p2.isVisible })
-		JoinResult.isVisible = JoinResult.setVisible
-		
-		if not JoinResult.isTenFootInterface then
-			JoinResult.isVisible = JoinResult.isVisible
-		end
-		JoinResult.isVisible = JoinResult.isVisible and CryoModule.isEmpty(JoinResult.tempHideKeys)
-		
-		return JoinResult
+		return updateIsVisible(JoinResult)
 	end,
 	[SetPlayerListEnabledModule.name] = function(p1, p2)
-		-- upvalues: CryoModule (copy)
+		-- upvalues: CryoModule (copy), updateIsVisible (copy)
 		local JoinResult = CryoModule.Dictionary.join(p1, {
 			playerlistCoreGuiEnabled = p2.isEnabled,
 			setVisible = if p2.isEnabled then nil else false
 		})
-		JoinResult.isVisible = JoinResult.setVisible
-		
-		if not JoinResult.isTenFootInterface then
-			JoinResult.isVisible = JoinResult.isVisible
-		end
-		JoinResult.isVisible = JoinResult.isVisible and CryoModule.isEmpty(JoinResult.tempHideKeys)
-		
-		return JoinResult
+		return updateIsVisible(JoinResult)
 	end,
 	[SetTempHideKeyModule.name] = function(p1, p2)
-		-- upvalues: CryoModule (copy)
+		-- upvalues: CryoModule (copy), updateIsVisible (copy)
 		local TempHideValue = p2.tempHideValue
 		
 		if TempHideValue == nil then
@@ -83,45 +72,24 @@ return (RoduxModule.createReducer({
 		local JoinResult = CryoModule.Dictionary.join(p1, {
 			tempHideKeys = CryoModule.Dictionary.join(p1.tempHideKeys, { [p2.tempHideKey] = TempHideValue })
 		})
-		JoinResult.isVisible = JoinResult.setVisible
-		
-		if not JoinResult.isTenFootInterface then
-			JoinResult.isVisible = JoinResult.isVisible
-		end
-		JoinResult.isVisible = JoinResult.isVisible and CryoModule.isEmpty(JoinResult.tempHideKeys)
-		
-		return JoinResult
+		return updateIsVisible(JoinResult)
 	end,
 	[SetPerformanceStatsVisibleModule.name] = function(p1, p2)
 		-- upvalues: CryoModule (copy)
 		return CryoModule.Dictionary.join(p1, { performanceStatsVisible = p2.isVisible })
 	end,
 	[SetSmallTouchDeviceModule.name] = function(p1, p2)
-		-- upvalues: CryoModule (copy)
+		-- upvalues: CryoModule (copy), updateIsVisible (copy)
 		local JoinResult = CryoModule.Dictionary.join(p1, { isSmallTouchDevice = p2.isSmallTouchDevice })
-		JoinResult.isVisible = JoinResult.setVisible
-		
-		if not JoinResult.isTenFootInterface then
-			JoinResult.isVisible = JoinResult.isVisible
-		end
-		JoinResult.isVisible = JoinResult.isVisible and CryoModule.isEmpty(JoinResult.tempHideKeys)
-		
-		return JoinResult
+		return updateIsVisible(JoinResult)
 	end,
 	[SetTenFootInterfaceModule.name] = function(p1, p2)
-		-- upvalues: CryoModule (copy)
+		-- upvalues: CryoModule (copy), updateIsVisible (copy)
 		local JoinResult = CryoModule.Dictionary.join(p1, {
 			isTenFootInterface = p2.isTenFootInterface,
 			setVisible = not p2.isTenFootInterface and p1.setVisible
 		})
-		JoinResult.isVisible = JoinResult.setVisible
-		
-		if not JoinResult.isTenFootInterface then
-			JoinResult.isVisible = JoinResult.isVisible
-		end
-		JoinResult.isVisible = JoinResult.isVisible and CryoModule.isEmpty(JoinResult.tempHideKeys)
-		
-		return JoinResult
+		return updateIsVisible(JoinResult)
 	end,
 	[SetInspectMenuEnabledModule.name] = function(p1, p2)
 		-- upvalues: CryoModule (copy)

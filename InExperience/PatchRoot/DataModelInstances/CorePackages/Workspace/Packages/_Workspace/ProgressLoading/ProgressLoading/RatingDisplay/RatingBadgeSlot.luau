@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProgressLoading").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("ProgressLoading").Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local RatingBadgeViewModule = require(script.Parent.RatingBadgeView)
@@ -30,14 +33,18 @@ return ReactModule.memo(function(Frame: Frame)
 	end, { RegisterSlotFunction, Variant, RootRefFunction })
 	local Content = UseRatingBadgeViewModelModuleResult.content
 	
-	return if Content and UseSignalStateResult ~= "Resolving" and UseSignalStateResult ~= "Suppressed" and UseSignalStateResult ~= "Aborted" then ReactModule.createElement(RatingBadgeViewModule, {
-		hidden = true,
-		variant = Variant,
-		compact = UseSignalStateResult1,
-		content = Content,
-		rootRef = UseResult,
-		LayoutOrder = Frame.LayoutOrder,
-		AnchorPoint = Frame.AnchorPoint,
-		Position = Frame.Position
-	}) else nil
+	if Content and UseSignalStateResult ~= "Resolving" and UseSignalStateResult ~= "Suppressed" and UseSignalStateResult ~= "Aborted" then
+		return ReactModule.createElement(RatingBadgeViewModule, {
+			hidden = true,
+			variant = Variant,
+			compact = UseSignalStateResult1,
+			content = Content,
+			rootRef = UseResult,
+			LayoutOrder = Frame.LayoutOrder,
+			AnchorPoint = Frame.AnchorPoint,
+			Position = Frame.Position
+		})
+	else
+		return nil
+	end
 end)

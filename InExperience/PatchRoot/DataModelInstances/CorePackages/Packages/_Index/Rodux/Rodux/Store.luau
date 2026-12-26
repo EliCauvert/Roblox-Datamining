@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local RunService = game:GetService("RunService")
 local SignalModule = require(script.Parent.Signal)
 local NoYieldModule = require(script.Parent.NoYield)
 local _, Result = xpcall(function()
@@ -6,7 +9,7 @@ local _, Result = xpcall(function()
 end, function(): boolean
 	return true
 end)
-local config = {
+local Methods = {
 	reportReducerError = function(_, _, p1)
 		error(string.format("Received error: %s\n\n%s", p1.message, p1.thrownValue))
 	end,
@@ -19,15 +22,15 @@ local function tracebackReporter(Err)
 	return debug.traceback((tostring(Err)))
 end
 
-local t = {}
-local Store = {
+local T = {}
+local Module = {
 	_flushEvent = RunService.Heartbeat,
 	_weakFlushConnection = Result
 }
-Store.__index = Store
+Module.__index = Module
 
-function Store.new(_reducer, _state, p1, p2, _devtools)
-	-- upvalues: config (copy), SignalModule (copy), tracebackReporter (copy), Store (copy)
+function Module.new(_reducer, _state, p1, p2, _devtools)
+	-- upvalues: Methods (copy), SignalModule (copy), tracebackReporter (copy), Module (copy)
 	assert(typeof(_reducer) == "function", "Bad argument #1 to Store.new, expected function.")
 	assert(p1 == nil or typeof(p1) == "table", "Bad argument #3 to Store.new, expected nil or table.")
 	assert(_devtools == nil or typeof(_devtools) == "table" and _devtools.__className == "Devtools", "Bad argument #5 to Store.new, expected nil or Devtools object.")
@@ -37,93 +40,93 @@ function Store.new(_reducer, _state, p1, p2, _devtools)
 			assert(typeof(p1[i]) == "function", ("Expected the middleware ('%s') at index %d to be a function."):format(tostring(p1[i]), i))
 		end
 	end
-	local Store1 = {
+	local Store = {
 		_source = string.match(debug.traceback(), "^.-\n(.-)\n"),
-		_errorReporter = p2 or config,
+		_errorReporter = p2 or Methods,
 		_isDispatching = false,
 		_lastState = nil
 	}
-	Store1.changed = SignalModule.new(Store1)
-	Store1._reducer = _reducer
+	Store.changed = SignalModule.new(Store)
+	Store._reducer = _reducer
 	
-	function Store1._flushHandler(p3)
-		-- upvalues: Store1 (copy)
-		Store1.changed:fire(p3, Store1._lastState)
+	function Store._flushHandler(p3)
+		-- upvalues: Store (copy)
+		Store.changed:fire(p3, Store._lastState)
 	end
 	
 	if _devtools then
-		Store1._devtools = _devtools
-		_devtools:_hookIntoStore(Store1)
+		Store._devtools = _devtools
+		_devtools:_hookIntoStore(Store)
 	end
-	local config1 = { type = "@@INIT" }
-	Store1._actionLog = { config1 }
+	local InitInfo = { type = "@@INIT" }
+	Store._actionLog = { InitInfo }
 	local Success, Result = xpcall(function()
-		-- upvalues: Store1 (copy), _state (copy), config1 (copy)
-		Store1._state = Store1._reducer(_state, config1)
+		-- upvalues: Store (copy), _state (copy), InitInfo (copy)
+		Store._state = Store._reducer(_state, InitInfo)
 	end, tracebackReporter)
 	
 	if not Success then
-		Store1._errorReporter.reportReducerError(_state, config1, {
+		Store._errorReporter.reportReducerError(_state, InitInfo, {
 			message = "Caught error in reducer with init",
 			thrownValue = Result
 		})
-		Store1._state = _state
+		Store._state = _state
 	end
-	Store1._lastState = Store1._state
-	Store1._mutatedSinceFlush = false
-	Store1._connections = {}
-	setmetatable(Store1, Store)
+	Store._lastState = Store._state
+	Store._mutatedSinceFlush = false
+	Store._connections = {}
+	setmetatable(Store, Module)
 	
-	if Store._weakFlushConnection then
-		local self = setmetatable({ store = Store1 }, { __mode = "v" })
+	if Module._weakFlushConnection then
+		local Meta = setmetatable({ store = Store }, { __mode = "v" })
 		local Connection = nil
-		Connection = Store1._flushEvent:Connect(function()
-			-- upvalues: self (copy), Connection (ref)
-			local Store = self.store
+		Connection = Store._flushEvent:Connect(function()
+			-- upvalues: Meta (copy), Connection (ref)
+			local Store = Meta.store
 			
 			if Store == nil then
 				Connection:Disconnect()
-				
-				return
 			else
 				Store:flush()
 			end
 		end)
-		table.insert(Store1._connections, Connection)
+		table.insert(Store._connections, Connection)
 	else
-		table.insert(Store1._connections, (Store1._flushEvent:Connect(function()
-			-- upvalues: Store1 (copy)
-			Store1:flush()
-		end)))
+		local Connections = Store._connections
+		local FlushEventConnection = Store._flushEvent:Connect(function()
+			-- upvalues: Store (copy)
+			Store:flush()
+		end)
+		table.insert(Connections, FlushEventConnection)
 	end
 	if p1 then
-		local DispatchFunction = Store1.dispatch
+		local DispatchFunction = Store.dispatch
 		
-		local function v14(...)
-			-- upvalues: DispatchFunction (copy), Store1 (copy)
-			return DispatchFunction(Store1, ...)
+		local function v16(...)
+			-- upvalues: DispatchFunction (copy), Store (copy)
+			return DispatchFunction(Store, ...)
 		end
 		
-		for i1 = #p1, 1, -1 do
-			v14 = p1[i1](v14, Store1)
+		for i = #p1, 1, -1 do
+			v16 = p1[i](v16, Store)
 		end
-		function Store1:dispatch(...)
-			-- upvalues: v14 (ref)
-			return v14(...)
+		function Store:dispatch(...)
+			-- upvalues: v16 (ref)
+			return v16(...)
 		end
 	end
-	return Store1
+	return Store
 end
 
-function Store:getState()
+function Module:getState()
 	if self._isDispatching then
 		error(("You may not call store:getState() while the reducer is executing. The reducer (%s) has already received the state as an argument. Pass it down from the top reducer instead of reading it from the store."):format((tostring(self._reducer))))
 	end
 	return self._state
 end
 
-function Store:dispatch(p3)
-	-- upvalues: Store (copy), t (copy)
+function Module:dispatch(p3)
+	-- upvalues: Module (copy), T (copy)
 	if typeof(p3) ~= "table" then
 		error(("Actions must be tables. Use custom middleware for %q actions."):format((typeof(p3))), 2)
 	end
@@ -134,13 +137,13 @@ function Store:dispatch(p3)
 		error("Reducers may not dispatch actions.")
 	end
 	local Success, Result = pcall(function()
-		-- upvalues: self (copy), p3 (copy), Store (upval), t (upval)
+		-- upvalues: self (copy), p3 (copy), Module (upval), T (upval)
 		self._isDispatching = true
 		self._state = self._reducer(self._state, p3)
 		self._mutatedSinceFlush = true
 		
-		if Store._weakFlushConnection and self._connections ~= nil then
-			t[self] = true
+		if Module._weakFlushConnection and self._connections ~= nil then
+			T[self] = true
 		end
 	end)
 	self._isDispatching = false
@@ -157,20 +160,20 @@ function Store:dispatch(p3)
 	table.insert(self._actionLog, p3)
 end
 
-function Store:destruct()
-	-- upvalues: t (copy)
-	for _, connection in ipairs(self._connections) do
-		connection:Disconnect()
+function Module:destruct()
+	-- upvalues: T (copy)
+	for _, Connection in ipairs(self._connections) do
+		Connection:Disconnect()
 	end
 	self._connections = nil
-	t[self] = nil
+	T[self] = nil
 end
 
-function Store:flush()
-	-- upvalues: t (copy), NoYieldModule (copy), tracebackReporter (copy)
+function Module:flush()
+	-- upvalues: T (copy), NoYieldModule (copy), tracebackReporter (copy)
 	if not self._mutatedSinceFlush then return end
 	self._mutatedSinceFlush = false
-	t[self] = nil
+	T[self] = nil
 	local State = self._state
 	local Success, Result = xpcall(function()
 		-- upvalues: NoYieldModule (upval), self (copy), State (copy)
@@ -186,4 +189,4 @@ function Store:flush()
 	self._lastState = State
 end
 
-return Store
+return Module

@@ -1,4 +1,7 @@
-﻿local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
 local Parent = GameJoinCard.Parent
 local ReactModule = require(Parent.React)
 local GameJoinCardTTIModule = require(GameJoinCard.Telemetry.GameJoinCardTTI)
@@ -30,8 +33,6 @@ return function(p1)
 				ctaType = UseRefResult4.current,
 				wasCached = UseRefResult5.current == true
 			})
-			
-			return
 		end
 	end, {
 		p1.isLoading,

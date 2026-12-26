@@ -1,4 +1,7 @@
-﻿local MarketplaceService = game:GetService("MarketplaceService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local Parent = BulkPurchaseApp.Parent
@@ -25,50 +28,58 @@ local AXAddPlusUpsellToBulkPurchaseExposure = game:DefineFastFlag("AXAddPlusUpse
 local AXAddPlusUpsellToBulkPurchaseLayerName = game:DefineFastString("AXAddPlusUpsellToBulkPurchaseLayerName", "AvatarExperience.UA.MarketplaceView")
 local _ = require(BulkPurchaseApp.Store.Types)
 
-local function _(Text: string): string
+local function decodeLuauUnicodeEscapes(Text: string): string
 	return (Text:gsub("\\u{(%x+)}", function(p1): string
 		local Number: number? = tonumber(p1, 16)
 		
-		return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)
+		if Number == nil or Number < 0 or Number > 1114111 then
+			return ""
+		else
+			return utf8.char(Number)
+		end
 	end))
 end
 
 local function getOffersAvailableMap(AvailableOffers)
-	local t = {}
+	local T = {}
 	
 	if AvailableOffers ~= nil then
-		for _, availableOffer in AvailableOffers do
-			t[availableOffer.offerId] = availableOffer
+		for _, AvailableOffer in AvailableOffers do
+			T[AvailableOffer.offerId] = AvailableOffer
 			
-			if availableOffer.localizedDescription then
-				availableOffer.localizedDescription = availableOffer.localizedDescription:gsub("\\u{(%x+)}", function(p1): string
+			if AvailableOffer.localizedDescription then
+				AvailableOffer.localizedDescription = AvailableOffer.localizedDescription:gsub("\\u{(%x+)}", function(p1): string
 					local Number: number? = tonumber(p1, 16)
 					
-					return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)
+					if Number == nil or Number < 0 or Number > 1114111 then
+						return ""
+					else
+						return utf8.char(Number)
+					end
 				end)
 			end
 		end
 	end
-	return t
+	return T
 end
 
 local function transformItemDataToBulkPurchaseItemData(DisplayData)
 	-- upvalues: PurchasableStateEnumModule (copy), FFlagBulkPurchaseEnablePurchaseOptionsModule (copy)
 	local List = {}
 	
-	for _, value in DisplayData do
+	for _, Value in DisplayData do
 		table.insert(List, {
-			id = value.id,
-			name = value.name,
-			description = value.description,
-			priceRobux = value.priceRobux,
-			type = value.type,
-			ownedCount = value.ownedCount,
-			quantityLimitPerUser = value.quantityLimitPerUser,
-			isLimited = value.isLimited,
-			purchasableState = if value.purchaseableState == "Purchaseable" then PurchasableStateEnumModule.Purchasable else value.purchaseableState,
-			discountInformation = value.discountInformation,
-			purchaseOptions = if FFlagBulkPurchaseEnablePurchaseOptionsModule then value.purchaseOptions else nil
+			id = Value.id,
+			name = Value.name,
+			description = Value.description,
+			priceRobux = Value.priceRobux,
+			type = Value.type,
+			ownedCount = Value.ownedCount,
+			quantityLimitPerUser = Value.quantityLimitPerUser,
+			isLimited = Value.isLimited,
+			purchasableState = if Value.purchaseableState == "Purchaseable" then PurchasableStateEnumModule.Purchasable else Value.purchaseableState,
+			discountInformation = Value.discountInformation,
+			purchaseOptions = if FFlagBulkPurchaseEnablePurchaseOptionsModule then Value.purchaseOptions else nil
 		})
 	end
 	return List
@@ -108,7 +119,11 @@ return function()
 								savingsSummary = if Response.savingsSummary then Response.savingsSummary:gsub("\\u{(%x+)}", function(p1): string
 									local Number: number? = tonumber(p1, 16)
 									
-									return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)
+									if Number == nil or Number < 0 or Number > 1114111 then
+										return ""
+									else
+										return utf8.char(Number)
+									end
 								end) else nil
 							}))
 						end
@@ -162,12 +177,16 @@ return function()
 					-- upvalues: MarketplaceService (upval), FFlagAXAddOffersToBulkPurchaseModule (upval), getOffersAvailableMap (upval), Players (upval), UseDispatchResult (upval), BulkPurchaseRefreshedModule (upval), transformItemDataToBulkPurchaseItemData (upval), ConvertToDiscountInformationOrNilModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
 					return MarketplaceService.PromptBulkPurchaseRefreshed:Connect(function(Player, Status, Response)
 						-- upvalues: FFlagAXAddOffersToBulkPurchaseModule (upval), getOffersAvailableMap (upval), Players (upval), UseDispatchResult (upval), BulkPurchaseRefreshedModule (upval), transformItemDataToBulkPurchaseItemData (upval), ConvertToDiscountInformationOrNilModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
-						local Config = if FFlagAXAddOffersToBulkPurchaseModule then {
+						local Data = if FFlagAXAddOffersToBulkPurchaseModule then {
 							offersAvailable = getOffersAvailableMap(Response.availableOffers),
 							savingsSummary = if Response.savingsSummary then Response.savingsSummary:gsub("\\u{(%x+)}", function(p1): string
 								local Number: number? = tonumber(p1, 16)
 								
-								return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)
+								if Number == nil or Number < 0 or Number > 1114111 then
+									return ""
+								else
+									return utf8.char(Number)
+								end
 							end) else nil
 						} else nil
 						
@@ -178,9 +197,7 @@ return function()
 							return
 						end
 						if FFlagAXAddOffersToBulkPurchaseModule then
-							UseDispatchResult(BulkPurchaseRefreshedModule(transformItemDataToBulkPurchaseItemData(Response.displayData), Response.orderRequest, Response.purchaserRobuxBalance, Response.orderTotalRobux, Response.options, ConvertToDiscountInformationOrNilModule(Response.discountInformation), Config))
-							
-							return
+							UseDispatchResult(BulkPurchaseRefreshedModule(transformItemDataToBulkPurchaseItemData(Response.displayData), Response.orderRequest, Response.purchaserRobuxBalance, Response.orderTotalRobux, Response.options, ConvertToDiscountInformationOrNilModule(Response.discountInformation), Data))
 						else
 							UseDispatchResult(BulkPurchaseRefreshedModule(transformItemDataToBulkPurchaseItemData(Response.displayData), Response.orderRequest, Response.purchaserRobuxBalance, Response.orderTotalRobux, Response.options, ConvertToDiscountInformationOrNilModule(Response.discountInformation)))
 						end

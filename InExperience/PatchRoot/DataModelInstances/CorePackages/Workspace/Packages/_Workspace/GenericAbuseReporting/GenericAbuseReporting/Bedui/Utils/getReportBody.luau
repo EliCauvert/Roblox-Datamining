@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local DashModule = require(GenericAbuseReporting.Parent.Dash)
 local _ = require(GenericAbuseReporting.Bedui.Provider.AbuseReportBeduiTypes)
 local AbuseCategoryModule = require(GenericAbuseReporting.Enums.AbuseCategory)
@@ -12,8 +15,6 @@ return function(p1)
 		if not p2.tagKey or p2.tagKey == "" or not p2.tagValue or p2.tagValue == "" then return end
 		if TagValues[p2.tagKey] == nil then
 			TagValues[p2.tagKey] = p2.tagValue
-			
-			return
 		else
 			TagValues[p2.tagKey] ..= "," .. p2.tagValue
 		end

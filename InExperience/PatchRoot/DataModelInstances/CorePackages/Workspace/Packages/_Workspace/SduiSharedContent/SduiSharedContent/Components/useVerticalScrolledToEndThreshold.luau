@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("SduiSharedContent").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("SduiSharedContent").Parent.React)
 local SduiFeedCacheScrollExtents = game:DefineFastFlag("SduiFeedCacheScrollExtents", false)
 
 return function(p1, p2, Current)
@@ -15,7 +18,7 @@ return function(p1, p2, Current)
 		if p2 == nil or p1.current == nil then
 			return nil
 		end
-		local List = {}
+		local Connections = {}
 		local Current = p1.current
 		local Callback = nil
 		
@@ -23,7 +26,7 @@ return function(p1, p2, Current)
 			local Y = Current.AbsoluteCanvasSize.Y
 			local Y1 = Current.AbsoluteWindowSize.Y
 			
-			local function _()
+			local function refreshSizes()
 				-- upvalues: Y (ref), Current (copy), Y1 (ref)
 				Y = Current.AbsoluteCanvasSize.Y
 				Y1 = Current.AbsoluteWindowSize.Y
@@ -69,9 +72,9 @@ return function(p1, p2, Current)
 				end
 			end
 			
-			table.insert(List, Current:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(refreshSizesAndEvaluate))
-			table.insert(List, Current:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(refreshSizesAndEvaluate))
-			table.insert(List, Current:GetPropertyChangedSignal("CanvasPosition"):Connect(evaluateThreshold))
+			table.insert(Connections, Current:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(refreshSizesAndEvaluate))
+			table.insert(Connections, Current:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(refreshSizesAndEvaluate))
+			table.insert(Connections, Current:GetPropertyChangedSignal("CanvasPosition"):Connect(evaluateThreshold))
 			Callback = refreshSizesAndEvaluate
 		else
 			local function checkThreshold()
@@ -93,9 +96,9 @@ return function(p1, p2, Current)
 				end
 			end
 			
-			table.insert(List, Current:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(checkThreshold))
-			table.insert(List, Current:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(checkThreshold))
-			table.insert(List, Current:GetPropertyChangedSignal("CanvasPosition"):Connect(checkThreshold))
+			table.insert(Connections, Current:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(checkThreshold))
+			table.insert(Connections, Current:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(checkThreshold))
+			table.insert(Connections, Current:GetPropertyChangedSignal("CanvasPosition"):Connect(checkThreshold))
 			Callback = checkThreshold
 		end
 		local Flag = false
@@ -107,10 +110,10 @@ return function(p1, p2, Current)
 		end)
 		
 		return function()
-			-- upvalues: Flag (ref), List (copy)
+			-- upvalues: Flag (ref), Connections (copy)
 			Flag = true
 			
-			for _, Connection in List do
+			for _, Connection in Connections do
 				Connection:Disconnect()
 			end
 		end

@@ -1,12 +1,15 @@
-﻿local SetCountryCodeListModule = require(script:FindFirstAncestor("AuthCommon").Actions.SetCountryCodeList)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local SetCountryCodeListModule = require(script:FindFirstAncestor("AuthCommon").Actions.SetCountryCodeList)
 
 return function(p1, p2)
 	-- upvalues: SetCountryCodeListModule (copy)
-	local P0 = p1 or {}
-	assert(P0, "")
+	local p3 = p1 or {}
+	assert(p3, "")
 	
 	if p2.type == SetCountryCodeListModule.name then
-		P0 = p2.countryCodeList
+		p3 = p2.countryCodeList
 	end
-	return P0
+	return p3
 end

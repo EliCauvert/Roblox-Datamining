@@ -1,4 +1,7 @@
-﻿local TModule = require(script:FindFirstAncestor("DataHydration").Parent.t)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local TModule = require(script:FindFirstAncestor("DataHydration").Parent.t)
 local _ = require(script.Parent.Types.store)
 local InterfaceResult = TModule.interface({
 	status = TModule.union(TModule.literal("none"), TModule.literal("processing"), TModule.literal("created"), TModule.literal("failed")),

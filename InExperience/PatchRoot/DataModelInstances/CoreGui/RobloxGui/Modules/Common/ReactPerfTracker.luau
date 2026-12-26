@@ -1,4 +1,7 @@
-﻿local ReactPerfTrackerKibana = game:DefineFastInt("ReactPerfTrackerKibana", 0)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local ReactPerfTrackerKibana = game:DefineFastInt("ReactPerfTrackerKibana", 0)
 
 function applicationId()
 	local AppStorageService = game:GetService("AppStorageService")
@@ -15,7 +18,7 @@ end
 
 local ReactPerfTrackerKibana1: number = ReactPerfTrackerKibana
 
-if ReactPerfTrackerKibana1 <= 0 then
+if not (ReactPerfTrackerKibana1 > 0) then
 	return nil
 end
 local RandomValue = math.random(0, 1000)
@@ -24,7 +27,7 @@ local ApplicationIdResult: number = applicationId()
 if ApplicationIdResult ~= nil then
 	RandomValue = (ApplicationIdResult + 327) % 1000
 end
-if RandomValue >= ReactPerfTrackerKibana1 then
+if not (RandomValue < ReactPerfTrackerKibana1) then
 	ReactPerfTrackerKibana1 = 0
 end
 if ReactPerfTrackerKibana1 > 0 then
@@ -32,7 +35,7 @@ if ReactPerfTrackerKibana1 > 0 then
 	local LoggingProtocolModule = require(CorePackages.Workspace.Packages.LoggingProtocol)
 	local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
 	local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
-	local config = {
+	local Data = {
 		eventName = "ReactCoreScriptPerformance",
 		throttlingPercentage = 10000,
 		description = "Reporting the time utilization of React in CoreScripts",
@@ -40,11 +43,11 @@ if ReactPerfTrackerKibana1 > 0 then
 		backends = { LoggingProtocolModule.TelemetryBackends.Points },
 		lastUpdated = { 24, 10, 4 }
 	}
-	local ReactPerfTrackerModule = {}
-	ReactPerfTrackerModule.__index = ReactPerfTrackerModule
+	local Module = {}
+	Module.__index = Module
 	
-	function ReactPerfTrackerModule.new()
-		-- upvalues: LoggingProtocolModule (copy), ReactPerfTrackerModule (copy)
+	function Module.new()
+		-- upvalues: LoggingProtocolModule (copy), Module (copy)
 		return (setmetatable({
 			totalTime = 0,
 			componentTotalTime = {},
@@ -55,18 +58,18 @@ if ReactPerfTrackerKibana1 > 0 then
 			outgoingEvents = {},
 			nextSendTime = 0,
 			previousSendTime = 0
-		}, ReactPerfTrackerModule))
+		}, Module))
 	end
 	
-	function ReactPerfTrackerModule:start()
-		-- upvalues: config (copy), ReactRobloxModule (copy)
+	function Module:start()
+		-- upvalues: Data (copy), ReactRobloxModule (copy)
 		self.eventSender = coroutine.create(function()
-			-- upvalues: self (copy), config (upval)
+			-- upvalues: self (copy), Data (upval)
 			while true do
 				local Removed = table.remove(self.outgoingEvents, 1)
 				if Removed then
 					wait()
-					self.loggingProtocol:logRobloxTelemetryEvent(config, {}, Removed)
+					self.loggingProtocol:logRobloxTelemetryEvent(Data, {}, Removed)
 				else
 					coroutine.yield()
 				end
@@ -104,7 +107,7 @@ if ReactPerfTrackerKibana1 > 0 then
 		end)
 	end
 	
-	function ReactPerfTrackerModule:genEvents()
+	function Module:genEvents()
 		-- upvalues: RbxAnalyticsService (copy)
 		local Summary_num_components = 0
 		
@@ -130,17 +133,15 @@ if ReactPerfTrackerKibana1 > 0 then
 		})
 	end
 	
-	function ReactPerfTrackerModule:sendEvents()
+	function Module:sendEvents()
 		if self.sampleCount ~= 0 then
 			self:genEvents()
 			self:resetCounts()
 			coroutine.resume(self.eventSender)
-			
-			return
 		end
 	end
 	
-	function ReactPerfTrackerModule:resetCounts()
+	function Module:resetCounts()
 		self.componentTotalTime = {}
 		self.componentMaxTime = {}
 		self.componentCount = {}
@@ -148,7 +149,7 @@ if ReactPerfTrackerKibana1 > 0 then
 		self.totalTime = 0
 	end
 	
-	return ReactPerfTrackerModule
+	return Module
 else
 	return nil
 end

@@ -1,4 +1,7 @@
-﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local AmpUpsellModule = require(Parent.AmpUpsell)
 local OpenAmpWizardContainerFunction = AmpUpsellModule.OpenAmpWizardContainer
@@ -19,8 +22,6 @@ return function(p1)
 		if Granted == AccessResponseEnum.Granted then
 			if OnGrantedFunction then
 				OnGrantedFunction()
-				
-				return
 			end
 		elseif OnDeniedFunction then
 			OnDeniedFunction()

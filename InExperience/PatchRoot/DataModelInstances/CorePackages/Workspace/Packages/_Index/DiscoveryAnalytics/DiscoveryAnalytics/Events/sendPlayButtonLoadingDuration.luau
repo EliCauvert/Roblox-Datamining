@@ -1,8 +1,11 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local Parent = script:FindFirstAncestor("DiscoveryAnalytics").Parent
 local TModule = require(Parent.t)
 local DiscoveryEventErrorLogger = require(Parent.DiscoveryUtils).DiscoveryEventErrorLogger
-local config = {
+local Data = {
 	eventName = "playButtonLoadingDuration",
 	description = "Fires when a mounted Play Button leaves the Loading state.",
 	backends = { "EventIngest", "Points" },
@@ -19,13 +22,13 @@ local StrictInterfaceResult = TModule.strictInterface({
 })
 
 return function(CustomFields, EventContext)
-	-- upvalues: StrictInterfaceResult (copy), DiscoveryEventErrorLogger (copy), TelemetryService (copy), config (copy)
+	-- upvalues: StrictInterfaceResult (copy), DiscoveryEventErrorLogger (copy), TelemetryService (copy), Data (copy)
 	local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(CustomFields)
 	
 	if not StrictInterfaceResultResult then
 		DiscoveryEventErrorLogger.reportError("PlayButtonLoadingDurationInvalidInterface", StrictInterfaceResultResult2)
 	end
-	TelemetryService:LogEvent(config, {
+	TelemetryService:LogEvent(Data, {
 		eventContext = EventContext,
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddSessionInfo,

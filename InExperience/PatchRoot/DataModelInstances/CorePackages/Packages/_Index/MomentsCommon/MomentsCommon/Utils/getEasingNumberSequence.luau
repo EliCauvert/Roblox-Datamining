@@ -1,16 +1,19 @@
-﻿local TweenService = game:GetService("TweenService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
 
-local function _(p1, p2, p3)
-	return p1 + (p2 - p1) * p3
+local TweenService = game:GetService("TweenService")
+
+local function linearInterpolate(p1, p2, Alpha) --[[ Line: 3 | Recovered 1 call inlined by the compiler ]]
+	return p1 + (p2 - p1) * Alpha
 end
 
 return function(p1, p2, p3, EasingStyle, EasingDirection)
-	-- upvalues: TweenService (copy)
-	local List = {}
+	-- upvalues: TweenService (copy), linearInterpolate (copy)
+	local Keypoints = {}
 	
 	for i = 0, p3 do
 		local IRatio = i / p3
-		table.insert(List, (NumberSequenceKeypoint.new(IRatio, p1 + (p2 - p1) * TweenService:GetValue(IRatio, EasingStyle, EasingDirection))))
+		table.insert(Keypoints, (NumberSequenceKeypoint.new(IRatio, linearInterpolate(p1, p2, TweenService:GetValue(IRatio, EasingStyle, EasingDirection)))))
 	end
-	return List
+	return Keypoints
 end

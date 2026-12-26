@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(CorePackages.Packages.React)
 local VerifiedBadgesModule = require(CorePackages.Workspace.Packages.VerifiedBadges)
@@ -88,23 +91,23 @@ function PlayerCell.renderWithSelectionCursor(p1, _)
 	end, function(p2)
 		-- upvalues: p1 (copy), Roact (upval), _UDim (upval), LoadableImage (upval), Props (copy), FFlagCoreUiMigrateUIBloxToFoundation (upval), Image (upval), ImageSetLabel (upval), Images (upval), AssetsModule (upval), Cell (upval), VerifiedBadgesModule (upval), ThemedTextLabelModule (upval), Username (copy)
 		local BackgroundContrast = p2.Theme.BackgroundContrast
-		local v1 = 1.1
+		local A = 1.1
 		
 		if p1.props.isSelected then
 			BackgroundContrast = p2.Theme.BackgroundOnHover
-			v1 = 0.23
+			A = 0.23
 		end
 		local Color = BackgroundContrast.Color
-		local config = {
+		local Data = {
 			Corner = Roact.createElement("UICorner", { CornerRadius = UDim.new(0, 3) }),
 			Border = Roact.createElement("UIStroke", {
 				Transparency = 0,
 				Thickness = 2,
 				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-				Color = Color3.new(Color.R * v1, Color.G * v1, Color.B * v1)
+				Color = Color3.new(Color.R * A, Color.G * A, Color.B * A)
 			})
 		}
-		local config1 = {
+		local Data1 = {
 			BorderRadius = Roact.createElement("UICorner", { CornerRadius = _UDim }),
 			PlayerIcon = Roact.createElement(LoadableImage, {
 				BackgroundTransparency = 1,
@@ -117,21 +120,25 @@ function PlayerCell.renderWithSelectionCursor(p1, _)
 				Image = Props.userId > 0 and "rbxthumb://type=AvatarHeadShot&id=" .. Props.userId .. "&w=60&h=60" or "",
 				renderOnFailed = function()
 					-- upvalues: FFlagCoreUiMigrateUIBloxToFoundation (upval), Roact (upval), Image (upval), _UDim (upval), ImageSetLabel (upval), Images (upval)
-					return if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, {
-						Image = "icons/common/user",
-						ZIndex = 2,
-						LayoutOrder = 1,
-						Size = UDim2.fromScale(1, 1),
-						cornerRadius = _UDim
-					}) else Roact.createElement(ImageSetLabel, {
-						BackgroundTransparency = 1,
-						ZIndex = 2,
-						LayoutOrder = 1,
-						Size = UDim2.fromScale(1, 1),
-						Image = Images["icons/common/user"]
-					}, {
-						Corner = Roact.createElement("UICorner", { CornerRadius = _UDim })
-					})
+					if FFlagCoreUiMigrateUIBloxToFoundation then
+						return Roact.createElement(Image, {
+							Image = "icons/common/user",
+							ZIndex = 2,
+							LayoutOrder = 1,
+							Size = UDim2.fromScale(1, 1),
+							cornerRadius = _UDim
+						})
+					else
+						return Roact.createElement(ImageSetLabel, {
+							BackgroundTransparency = 1,
+							ZIndex = 2,
+							LayoutOrder = 1,
+							Size = UDim2.fromScale(1, 1),
+							Image = Images["icons/common/user"]
+						}, {
+							Corner = Roact.createElement("UICorner", { CornerRadius = _UDim })
+						})
+					end
 				end,
 				cornerRadius = _UDim
 			}),
@@ -145,14 +152,14 @@ function PlayerCell.renderWithSelectionCursor(p1, _)
 				},
 				Position = UDim2.new(1, -3, 1, -3),
 				Size = UDim2.new(0, 6, 0, 6)
-			}, config) else Roact.createElement(ImageSetLabel, {
+			}, Data) else Roact.createElement(ImageSetLabel, {
 				ZIndex = 3,
 				AnchorPoint = Vector2.new(1, 1),
 				Image = AssetsModule.Images.Circle,
 				ImageColor3 = Props.isOnline and p2.Theme.OnlineStatus.Color or nil,
 				Position = UDim2.new(1, -3, 1, -3),
 				Size = UDim2.new(0, 6, 0, 6)
-			}, config)) or nil
+			}, Data)) or nil
 		}
 		
 		return Roact.createElement(Cell, {
@@ -181,11 +188,11 @@ function PlayerCell.renderWithSelectionCursor(p1, _)
 				AvatarBackground = if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, {
 					Image = "component_assets/userBG_dark",
 					Size = UDim2.new(0, 48, 0, 48)
-				}, config1) else Roact.createElement(ImageSetLabel, {
+				}, Data1) else Roact.createElement(ImageSetLabel, {
 					BackgroundTransparency = 1,
 					Image = Images["component_assets/userBG_dark"],
 					Size = UDim2.new(0, 48, 0, 48)
-				}, config1),
+				}, Data1),
 				NameContainer = Roact.createElement("Frame", {
 					BackgroundTransparency = 1,
 					LayoutOrder = 2,

@@ -1,6 +1,10 @@
-﻿local _ = require(script.Parent.Types.acpSession)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script:FindFirstAncestor("DataHydration").Parent
+local _ = require(script.Parent.Types.acpSession)
 local _ = require(script.Parent.Types.model)
-local FFlagBuildExperienceAdvancedPreviewSpecs = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagBuildExperienceAdvancedPreviewSpecs
+local FFlagBuildExperienceAdvancedPreviewSpecs = require(Parent.SharedFlags).FFlagBuildExperienceAdvancedPreviewSpecs
 
 return {
 	capture = function(Tier, Tbl)
@@ -37,8 +41,8 @@ return {
 		if ClientToolConfig.mode ~= ClientToolConfig1.mode or #ClientToolConfig.tools ~= #ClientToolConfig1.tools then
 			return false
 		end
-		for i, tool in ClientToolConfig.tools do
-			if tool ~= ClientToolConfig1.tools[i] then
+		for i, Tool in ClientToolConfig.tools do
+			if Tool ~= ClientToolConfig1.tools[i] then
 				return false
 			end
 		end

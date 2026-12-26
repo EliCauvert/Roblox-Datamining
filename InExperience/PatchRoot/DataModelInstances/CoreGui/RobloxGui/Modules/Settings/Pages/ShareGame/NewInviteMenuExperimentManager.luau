@@ -1,44 +1,47 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Modules = game:GetService("CoreGui").RobloxGui.Modules
 local IXPServiceWrapper = require(CorePackages.Workspace.Packages.IxpServiceWrapper).IXPServiceWrapper
 local GetFStringInExperienceNotificationsLayerModule = require(Modules.Flags.GetFStringInExperienceNotificationsLayer)
 local GetFFlagEnableNewInviteMenuIXPModule = require(Modules.Flags.GetFFlagEnableNewInviteMenuIXP)
 local GetFFlagInviteListRerankFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagInviteListRerank
-local NewInviteMenuExperimentManager = {}
-NewInviteMenuExperimentManager.__index = NewInviteMenuExperimentManager
+local Module = {}
+Module.__index = Module
 
-function NewInviteMenuExperimentManager.new(p1)
-	-- upvalues: IXPServiceWrapper (copy), GetFFlagInviteListRerankFunction (copy), NewInviteMenuExperimentManager (copy)
-	local config = {
+function Module.new(p1)
+	-- upvalues: IXPServiceWrapper (copy), GetFFlagInviteListRerankFunction (copy), Module (copy)
+	local Data = {
 		_styleEnabled = false,
 		_customizationEnabled = false,
 		_newSendEndpointEnabled = false,
 		_ixpServiceWrapper = p1 or IXPServiceWrapper,
 		_inviteListSortOrder = if GetFFlagInviteListRerankFunction() then 0 else nil
 	}
-	setmetatable(config, NewInviteMenuExperimentManager)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function NewInviteMenuExperimentManager:getStyleEnabled()
+function Module:getStyleEnabled()
 	return self._styleEnabled
 end
 
-function NewInviteMenuExperimentManager:getCustomizationEnabled()
+function Module:getCustomizationEnabled()
 	return self._customizationEnabled
 end
 
-function NewInviteMenuExperimentManager:getNewSendEndpointEnabled()
+function Module:getNewSendEndpointEnabled()
 	return self._newSendEndpointEnabled
 end
 
 if GetFFlagInviteListRerankFunction() then
-	function NewInviteMenuExperimentManager:getInviteListSortOrder()
+	function Module:getInviteListSortOrder()
 		return self._inviteListSortOrder
 	end
 end
-function NewInviteMenuExperimentManager.initialize(p1)
+function Module.initialize(p1)
 	-- upvalues: GetFFlagEnableNewInviteMenuIXPModule (copy), GetFStringInExperienceNotificationsLayerModule (copy), GetFFlagInviteListRerankFunction (copy)
 	if GetFFlagEnableNewInviteMenuIXPModule() then
 		task.spawn(function()
@@ -53,11 +56,9 @@ function NewInviteMenuExperimentManager.initialize(p1)
 				p1._inviteListSortOrder = if GetFFlagInviteListRerankFunction() then LayerData.invite_list_sort_order or 0 else nil
 			end
 		end)
-		
-		return
 	end
 end
 
-NewInviteMenuExperimentManager.default = NewInviteMenuExperimentManager.new()
+Module.default = Module.new()
 
-return NewInviteMenuExperimentManager
+return Module

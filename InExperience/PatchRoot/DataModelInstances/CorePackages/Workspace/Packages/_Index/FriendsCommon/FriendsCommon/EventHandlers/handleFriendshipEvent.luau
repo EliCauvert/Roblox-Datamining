@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FriendsCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsCommon").Parent
 local FFlagFriendsStoresRealtimeListener = require(Parent.SharedFlags).FFlagFriendsStoresRealtimeListener
 local GetResult = require(Parent.DataHydration).Friends.FriendsStore.get()
 
@@ -8,8 +11,6 @@ return function(p1)
 		if not FFlagFriendsStoresRealtimeListener then
 			GetResult.UpdateIsFriendsWith(p1.friendshipUpdate.removedUserId, false)
 			GetResult.UpdateFriendshipStatus(p1.friendshipUpdate.removedUserId, Enum.FriendStatus.NotFriend)
-			
-			return
 		end
 	elseif p1.friendshipUpdate.addedUserId then
 		GetResult.RefetchOnlineFriends()

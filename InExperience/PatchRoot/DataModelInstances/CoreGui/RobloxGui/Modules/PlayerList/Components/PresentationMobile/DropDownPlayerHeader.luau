@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
@@ -45,6 +48,7 @@ function DropDownPlayerHeader.render(p1)
 			local Size3000 = Tokens.Size.Size_3000
 			local Size500 = Tokens.Size.Size_500
 			local Player = p1.props.player
+			local ShowVerifiedBadge = if FFlagEnableVerifiedBadgeStore then p1.props.showVerifiedBadge else UserLibModule.Utils.isPlayerVerified(Player)
 			local CanShowPlatformProfile = p1.props.canShowPlatformProfile
 			
 			return RoactModule.createElement("TextButton", {
@@ -74,7 +78,7 @@ function DropDownPlayerHeader.render(p1)
 							Padding = UDim.new(0, 0),
 							VerticalAlignment = Enum.VerticalAlignment.Center
 						}),
-						DisplayName = (if FFlagEnableVerifiedBadgeStore then p1.props.showVerifiedBadge else UserLibModule.Utils.isPlayerVerified(Player)) and RoactModule.createElement(EmojiTextLabel, {
+						DisplayName = ShowVerifiedBadge and RoactModule.createElement(EmojiTextLabel, {
 							fluidSizing = false,
 							LayoutOrder = 1,
 							BackgroundTransparency = 1,
@@ -190,12 +194,14 @@ return function(p1)
 		PlatformNameFromId = UserProfilesModule.Selectors.getPlatformNameFromId(UseUserProfilesFetchResult.data, Text)
 		PlatformProfileIdFromId = UserProfilesModule.Selectors.getPlatformProfileIdFromId(UseUserProfilesFetchResult.data, Text)
 	end
+	local IsNotPlatformProfileIdFromIdMatch: boolean = game:GetEngineFeature("PlatformFriendsService") and (game:GetEngineFeature("PlatformFriendsProfile") and (Result and (Result:IsProfileEnabled() and (PlatformProfileIdFromId and PlatformProfileIdFromId ~= ""))))
+	
 	return RoactModule.createElement(DropDownPlayerHeader, CryoModule.Dictionary.join(p1, {
 		layoutValues = UseLayoutValuesResult,
 		tokens = UseTokensResult,
 		showVerifiedBadge = if FFlagEnableVerifiedBadgeStore then UseVerifiedBadgeResult else nil,
 		platformName = PlatformNameFromId,
 		platformProfileId = PlatformProfileIdFromId,
-		canShowPlatformProfile = game:GetEngineFeature("PlatformFriendsService") and (game:GetEngineFeature("PlatformFriendsProfile") and (Result and (Result:IsProfileEnabled() and (PlatformProfileIdFromId and PlatformProfileIdFromId ~= ""))))
+		canShowPlatformProfile = IsNotPlatformProfileIdFromIdMatch
 	}))
 end

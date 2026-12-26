@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Core = Parent1.Core
 local Parent2 = Parent1.Parent
@@ -14,11 +17,11 @@ local ValidateImageModule = require(Core.ImageSet.Validator.validateImage)
 local WithStyleModule = require(Core.Style.withStyle)
 local ComboButton = RoactModule.PureComponent:extend("ComboButton")
 local _UDim = UDim.new(0, 8)
-local ButtonStateColorMap = {
+local Map = {
 	[ControlStateModule.Default] = "ContextualPrimaryDefault",
 	[ControlStateModule.Hover] = "ContextualPrimaryOnHover"
 }
-local ContentStateColorMap = {
+local Map1 = {
 	[ControlStateModule.Default] = "ContextualPrimaryContent"
 }
 ComboButton.validateProps = TModule.strictInterface({
@@ -71,7 +74,7 @@ function ComboButton.render(p1)
 end
 
 function ComboButton.renderWithProviders(p1, _, _, _)
-	-- upvalues: RoactModule (copy), ReactModule (copy), GenericButtonModule (copy), ImagesModule (copy), ButtonStateColorMap (copy), ContentStateColorMap (copy)
+	-- upvalues: RoactModule (copy), ReactModule (copy), GenericButtonModule (copy), ImagesModule (copy), Map (copy), Map1 (copy)
 	return RoactModule.createElement("Frame", {
 		LayoutOrder = p1.props.layoutOrder,
 		Position = p1.props.position,
@@ -85,8 +88,8 @@ function ComboButton.renderWithProviders(p1, _, _, _)
 			Position = UDim2.fromScale(0, 0),
 			Size = UDim2.new(1, -40, 1, 0),
 			buttonImage = ImagesModule["component_assets/bulletLeft_17"],
-			buttonStateColorMap = ButtonStateColorMap,
-			contentStateColorMap = ContentStateColorMap,
+			buttonStateColorMap = Map,
+			contentStateColorMap = Map1,
 			hoverImage = ImagesModule["component_assets/bulletLeft_17"],
 			icon = p1.props.button.icon,
 			isDisabled = p1.props.button.isDisabled,
@@ -102,8 +105,8 @@ function ComboButton.renderWithProviders(p1, _, _, _)
 			Position = UDim2.fromScale(1, 0),
 			Size = UDim2.new(0, 39, 1, 0),
 			buttonImage = ImagesModule["component_assets/bulletRight_17"],
-			buttonStateColorMap = ButtonStateColorMap,
-			contentStateColorMap = ContentStateColorMap,
+			buttonStateColorMap = Map,
+			contentStateColorMap = Map1,
 			hoverImage = ImagesModule["component_assets/bulletRight_17"],
 			icon = p1.props.overflow.icon or ImagesModule["icons/actions/truncationExpand"],
 			isDisabled = p1.props.overflow.isDisabled,

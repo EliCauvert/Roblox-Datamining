@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local Players = game:GetService("Players")
 local ArgCheckModule = require(Parent.ArgCheck)
@@ -90,10 +93,10 @@ return ReactModule.memo(function(p1)
 		local Flag = false
 		
 		if p2.type == InnerContentConfigType.ConfigurableComponentList then
-			for _, component in p2.configurableComponentList.components do
-				if not component.isOptional and FormData[component.formDataKey] == nil then
+			for _, Component in p2.configurableComponentList.components do
+				if not Component.isOptional and FormData[Component.formDataKey] == nil then
 					Flag = true
-					UseStateResult2(CryoModule.List.join(UseStateResult, { component.formDataKey }))
+					UseStateResult2(CryoModule.List.join(UseStateResult, { Component.formDataKey }))
 				end
 			end
 		end
@@ -170,8 +173,6 @@ return ReactModule.memo(function(p1)
 					}
 				})
 			end)
-			
-			return
 		else
 			SubmitReportModule(UseRoactServiceResult, (CreateReportModule({
 				abuseCategory = ValueToAbuseCategoryModule[FormData.legacy_abuse_category] or (FormData.abuse_category or AbuseCategoryModule.ABUSE_CATEGORY_INVALID),
@@ -217,13 +218,13 @@ return ReactModule.memo(function(p1)
 			
 			return {}
 		end
-		local t = {}
+		local T = {}
 		local JoinDeepResult = nil
 		
-		for _, node in UseBeduiDataModuleResult.beduiData.nodes do
-			JoinDeepResult = DashModule.joinDeep({}, node)
+		for _, Node in UseBeduiDataModuleResult.beduiData.nodes do
+			JoinDeepResult = DashModule.joinDeep({}, Node)
 			local InnerContentConfig = JoinDeepResult.innerContentConfig
-			local FooterContentConfig = IsXBelow and node.footerContentConfig
+			local FooterContentConfig = IsXBelow and Node.footerContentConfig
 			
 			if FooterContentConfig then
 				InnerContentConfig = {
@@ -233,7 +234,7 @@ return ReactModule.memo(function(p1)
 					}
 				}
 			end
-			if t[JoinDeepResult.stepId] ~= nil then
+			if T[JoinDeepResult.stepId] ~= nil then
 				SendAnalyticsEventFunction({
 					eventType = TelemetryEventType.Error,
 					context = UseAnalyticsContextModuleResult,
@@ -244,7 +245,7 @@ return ReactModule.memo(function(p1)
 				
 				return {}
 			end
-			t[JoinDeepResult.stepId] = {
+			T[JoinDeepResult.stepId] = {
 				onStepCancel = nil,
 				stepId = JoinDeepResult.stepId,
 				predefinedNextStepId = JoinDeepResult.actionInfo.predefinedNextStepId,
@@ -289,7 +290,7 @@ return ReactModule.memo(function(p1)
 				}
 			}
 		end
-		return t
+		return T
 	end, {
 		UseMemoResult, UseMemoResult1, UseBeduiDataModuleResult, UseStateResult,
 		IsXBelow, UseResult1, UseResult, IsReportSubmitted, SendAnalyticsEventFunction,

@@ -1,10 +1,13 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script.Parent.Parent
 local Logging = require(Parent.Parent.AppCommonLib).Logging
 local CheckAndSendEventModule = require(Parent.Utils.checkAndSendEvent)
 
 return function(p1, State, Is_alt_attempt, Origin, p2, p3)
 	-- upvalues: Logging (copy), CheckAndSendEventModule (copy)
-	local t = {}
+	local T = {}
 	
 	if State then
 		if type(State) ~= "string" then
@@ -12,7 +15,7 @@ return function(p1, State, Is_alt_attempt, Origin, p2, p3)
 			
 			return
 		end
-		t.state = State
+		T.state = State
 	end
 	if Is_alt_attempt ~= nil then
 		if type(Is_alt_attempt) ~= "boolean" then
@@ -20,7 +23,7 @@ return function(p1, State, Is_alt_attempt, Origin, p2, p3)
 			
 			return
 		end
-		t.is_alt_attempt = Is_alt_attempt
+		T.is_alt_attempt = Is_alt_attempt
 	end
 	if Origin then
 		if type(Origin) ~= "string" then
@@ -28,19 +31,19 @@ return function(p1, State, Is_alt_attempt, Origin, p2, p3)
 			
 			return
 		end
-		t.origin = Origin
+		T.origin = Origin
 	end
 	if p2 ~= nil then
 		if type(p2) ~= "string" then
 			Logging.warn("Failure logging authPageLoad: Expected field to be a string but got " .. type(p2))
 		end
-		t.field = tostring(p2)
+		T.field = tostring(p2)
 	end
 	if p3 ~= nil then
 		if type(p3) ~= "string" then
 			Logging.warn("Failure logging authPageLoad: Expected associatedText to be a string but got " .. type(p3))
 		end
-		t.associatedText = tostring(p3)
+		T.associatedText = tostring(p3)
 	end
-	CheckAndSendEventModule(p1, "authPageload", t)
+	CheckAndSendEventModule(p1, "authPageload", T)
 end

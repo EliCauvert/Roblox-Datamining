@@ -1,4 +1,7 @@
-﻿local function _(p1): boolean
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local function isNaN(p1): boolean
 	return p1 ~= p1
 end
 
@@ -27,45 +30,43 @@ return {
 		if p1 ~= p1 or Granularity <= 0 or #p4.bands == 0 or p4.maxSamples <= 0 then
 			return {}
 		end
-		local v1 = p2 ~= p2
-		local v2 = if v1 then 0 else p2
+		local Enabled = p2 ~= p2
+		local v1 = if Enabled then 0 else p2
 		local ScaledMaxLeadFraction = p4.maxLeadFraction * (p3.max - p3.min)
-		local Rounded = math.round((p1 + math.clamp(v2 * p4.predictionLead, -ScaledMaxLeadFraction, ScaledMaxLeadFraction)) / Granularity)
+		local RoundedGranularity = math.round((p1 + math.clamp(v1 * p4.predictionLead, -ScaledMaxLeadFraction, ScaledMaxLeadFraction)) / Granularity)
 		
-		local function _(p5)
+		local function strideForDistance(p5)
 			-- upvalues: p4 (copy)
-			for _, band in p4.bands do
-				if p5 <= band.radius + 0.000000001 then
-					return band.stride
+			for _, Band in p4.bands do
+				if p5 <= Band.radius + 0.000000001 then
+					return Band.stride
 				end
 			end
 			return nil
 		end
 		
-		local Floored = math.floor(p4.bands[#p4.bands].radius / Granularity + 0.000000001)
+		local FlooredRadius = math.floor(p4.bands[#p4.bands].radius / Granularity + 0.000000001)
 		local List = {}
-		local t = {}
+		local T = {}
 		
 		local function consider(Value: number)
-			-- upvalues: List (copy), p4 (copy), Granularity (copy), Rounded (copy), p3 (copy), t (copy)
+			-- upvalues: List (copy), p4 (copy), Granularity (copy), RoundedGranularity (copy), p3 (copy), T (copy)
 			if p4.maxSamples <= #List then return end
 			local ScaledMagnitude = math.abs(Value) * Granularity
 			local Stride = nil
 			
-			for _, band in p4.bands do
-				if ScaledMagnitude <= band.radius + 0.000000001 then
-					Stride = band.stride
+			for _, Band in p4.bands do
+				if ScaledMagnitude <= Band.radius + 0.000000001 then
+					Stride = Band.stride
 					break
 				end
 			end
 			if Stride == nil or Value % Stride ~= 0 then return end
-			local ScaledRounded = (Rounded + Value) * Granularity
+			local ScaledRoundedGranularity = (RoundedGranularity + Value) * Granularity
 			
-			if ScaledRounded >= p3.min and p3.max >= ScaledRounded and not t[ScaledRounded] then
-				t[ScaledRounded] = true
-				table.insert(List, ScaledRounded)
-				
-				return
+			if not (ScaledRoundedGranularity < p3.min or p3.max < ScaledRoundedGranularity or T[ScaledRoundedGranularity]) then
+				T[ScaledRoundedGranularity] = true
+				table.insert(List, ScaledRoundedGranularity)
 			end
 		end
 		
@@ -73,22 +74,22 @@ return {
 			local ScaledGranularity = Granularity * 0
 			local Stride = nil
 			
-			for _, band in p4.bands do
-				if ScaledGranularity <= band.radius + 0.000000001 then
-					Stride = band.stride
+			for _, Band in p4.bands do
+				if ScaledGranularity <= Band.radius + 0.000000001 then
+					Stride = Band.stride
 					break
 				end
 			end
 			if Stride ~= nil and 0 % Stride == 0 then
-				local ScaledRounded = (Rounded + 0) * Granularity
+				local ScaledRoundedGranularity = (RoundedGranularity + 0) * Granularity
 				
-				if ScaledRounded >= p3.min and p3.max >= ScaledRounded and not t[ScaledRounded] then
-					t[ScaledRounded] = true
-					table.insert(List, ScaledRounded)
+				if not (ScaledRoundedGranularity < p3.min or p3.max < ScaledRoundedGranularity or T[ScaledRoundedGranularity]) then
+					T[ScaledRoundedGranularity] = true
+					table.insert(List, ScaledRoundedGranularity)
 				end
 			end
 		end
-		for i = 1, Floored do
+		for i = 1, FlooredRadius do
 			if p4.maxSamples <= #List then break end
 			consider(i)
 			consider(-i)
@@ -98,40 +99,40 @@ return {
 		return List
 	end,
 	diff = function(List, List1)
-		local t = {}
+		local T = {}
 		local Fetch = {}
 		
-		for _, value in List do
-			t[value] = true
+		for _, Value in List do
+			T[Value] = true
 			
-			if not List1[value] then
-				table.insert(Fetch, value)
+			if not List1[Value] then
+				table.insert(Fetch, Value)
 			end
 		end
-		local List2 = {}
+		local Evict = {}
 		
 		for i in List1 do
-			if not t[i] then
-				table.insert(List2, i)
+			if not T[i] then
+				table.insert(Evict, i)
 			end
 		end
-		table.sort(List2)
+		table.sort(Evict)
 		
-		return { fetch = Fetch, evict = List2 }
+		return { fetch = Fetch, evict = Evict }
 	end,
 	selectFrameTime = function(p6, List)
-		local v3 = nil
-		local v4 = 1e999
+		local BestValue = nil
+		local Bestmagnitude = math.huge
 		
-		for _, value in List do
-			local Magnitude = math.abs(value - p6)
+		for _, Value in List do
+			local Magnitude = math.abs(Value - p6)
 			
-			if Magnitude < v4 then
-				v4 = Magnitude
-				v3 = value
+			if Magnitude < Bestmagnitude then
+				Bestmagnitude = Magnitude
+				BestValue = Value
 			end
 		end
-		return v3
+		return BestValue
 	end,
 	defaultConfig = {
 		granularity = 0.2,

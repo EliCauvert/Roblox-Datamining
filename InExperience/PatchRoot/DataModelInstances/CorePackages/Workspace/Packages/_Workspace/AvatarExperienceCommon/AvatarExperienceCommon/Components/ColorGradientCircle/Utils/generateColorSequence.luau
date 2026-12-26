@@ -1,13 +1,16 @@
-﻿local function deduplicateBodyColor3s(List)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local function deduplicateBodyColor3s(List)
 	local List1 = {}
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
-		local Text = tostring(value)
+	for _, Value in List do
+		local Text = tostring(Value)
 		
-		if not t[Text] then
-			table.insert(List1, value)
-			t[Text] = true
+		if not T[Text] then
+			table.insert(List1, Value)
+			T[Text] = true
 		end
 	end
 	return List1
@@ -19,15 +22,15 @@ return function(p1): ColorSequence
 	local CountDeduplicateBodyColor3sResult = #DeduplicateBodyColor3sResult
 	
 	if CountDeduplicateBodyColor3sResult == 1 then
-		local DeduplicateBodyColor3sResultEntry = DeduplicateBodyColor3sResult[1]
+		local Keypoints = DeduplicateBodyColor3sResult[1]
 		
-		return ColorSequence.new(DeduplicateBodyColor3sResultEntry, DeduplicateBodyColor3sResultEntry)
+		return ColorSequence.new(Keypoints, Keypoints)
 	end
-	local ColorSequenceKeypoints = {}
-	local v1 = 1 / (CountDeduplicateBodyColor3sResult - 1 + 1.6)
+	local Keypoints1 = {}
+	local A = 1 / (CountDeduplicateBodyColor3sResult - 1 + 1.6)
 	
-	for i, value in DeduplicateBodyColor3sResult do
-		table.insert(ColorSequenceKeypoints, ColorSequenceKeypoint.new(if i == 1 then 0 elseif i == CountDeduplicateBodyColor3sResult then 1 else (i - 1 + 0.8) * v1, value))
+	for i, Value in DeduplicateBodyColor3sResult do
+		table.insert(Keypoints1, ColorSequenceKeypoint.new(if i == 1 then 0 elseif i == CountDeduplicateBodyColor3sResult then 1 else (i - 1 + 0.8) * A, Value))
 	end
-	return ColorSequence.new(ColorSequenceKeypoints)
+	return ColorSequence.new(Keypoints1)
 end

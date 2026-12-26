@@ -1,4 +1,7 @@
-﻿local Lighting = game:GetService("Lighting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local Lighting = game:GetService("Lighting")
 local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
 local AdService = game:GetService("AdService")
@@ -81,18 +84,18 @@ function spinSpinner()
 			end
 			local ClockTimeRemainder = (os.clock() - ClockTime) / 4 % 1
 			local NewCosine = nil
-			local v1 = nil
+			local A = nil
 			
 			if ClockTimeRemainder <= 0.75 then
-				NewCosine = math.cos(3.141592653589793 * (ClockTimeRemainder / 0.75)) * -0.5 + 0.5
-				v1 = 2.25
+				NewCosine = math.cos(math.pi * (ClockTimeRemainder / 0.75)) * -0.5 + 0.5
+				A = 2.25
 			else
-				NewCosine = math.cos(3.141592653589793 + 3.141592653589793 * ((ClockTimeRemainder - 0.75) / 0.25)) * -0.5 + 0.5
-				v1 = 0.25
+				NewCosine = math.cos(math.pi + math.pi * ((ClockTimeRemainder - 0.75) / 0.25)) * -0.5 + 0.5
+				A = 0.25
 			end
 			local XScale = NewCosine * 0.25 + 1
 			SpinnerRobloxTilt.Size = UDim2.new(XScale, 0, XScale, 0)
-			SpinnerRobloxTilt.Rotation = NewCosine * 360 * v1
+			SpinnerRobloxTilt.Rotation = NewCosine * 360 * A
 		end)
 	end
 end

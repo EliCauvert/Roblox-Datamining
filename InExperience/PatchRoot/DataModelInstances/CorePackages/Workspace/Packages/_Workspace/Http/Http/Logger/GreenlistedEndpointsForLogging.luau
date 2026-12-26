@@ -1,4 +1,7 @@
-﻿local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Map = {
 	["catalog/sponsored-items"] = "avatar_experience_sponsored_items",
 	["marketplace-widgets/v1/widgets?requestId"] = "avatar_experience_marketplace_widgets",
 	["v3/outfits"] = "avatar_experience_outfits",
@@ -11,20 +14,21 @@
 	["widgets/hydrate"] = "avatar_experience_widget_hydrate",
 	["marketplace-widgets/v1/pills"] = "avatar_experience_catalog_categories"
 }
-local GreenlistedEndpointsForLoggingModule = {
-	isSuccessStatusCode = function(_, p1: number): boolean
-		return p1 >= 200 and p1 < 300
+local Module = {
+	isSuccessStatusCode = function(_, A: number): boolean
+		return A >= 200 and A < 300
 	end
 }
 
-function GreenlistedEndpointsForLoggingModule.getMatchingName(Text: string, p1): string
-	-- upvalues: GreenlistedEndpointsForLoggingModule (copy), config (copy)
+function Module.getMatchingName(Text: string, p1): string
+	-- upvalues: Module (copy), Map (copy)
 	local v1: string? = nil
 	local Text1 = tostring(p1)
-	local ApiSuccess: string = if GreenlistedEndpointsForLoggingModule:isSuccessStatusCode(p1) then "api_success_" else "api_error_"
-	for i, value in config do
+	local ApiSuccess: string = if Module:isSuccessStatusCode(p1) then "api_success_" else "api_error_"
+	
+	for i, Value in Map do
 		if string.find(Text, i, 1, true) then
-			v1 = ApiSuccess .. value .. "_" .. Text1
+			v1 = ApiSuccess .. Value .. "_" .. Text1
 			
 			return v1
 		end
@@ -32,16 +36,16 @@ function GreenlistedEndpointsForLoggingModule.getMatchingName(Text: string, p1):
 	return v1
 end
 
-function GreenlistedEndpointsForLoggingModule.sendStatusCodeCounter(p2, p3, RbxAnalyticsService)
-	-- upvalues: GreenlistedEndpointsForLoggingModule (copy)
+function Module.sendStatusCodeCounter(p2, p3, RbxAnalyticsService)
+	-- upvalues: Module (copy)
 	if not RbxAnalyticsService then
 		RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 	end
-	local MatchingName = GreenlistedEndpointsForLoggingModule.getMatchingName(p2, p3)
+	local MatchingName = Module.getMatchingName(p2, p3)
 	
 	if MatchingName and RbxAnalyticsService then
 		RbxAnalyticsService:ReportCounter(MatchingName, 1)
 	end
 end
 
-return GreenlistedEndpointsForLoggingModule
+return Module

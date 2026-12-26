@@ -1,47 +1,48 @@
-﻿local UniversalFeatureRestrictions = script:FindFirstAncestor("UniversalFeatureRestrictions")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
+
+local UniversalFeatureRestrictions = script:FindFirstAncestor("UniversalFeatureRestrictions")
+local Parent = UniversalFeatureRestrictions.Parent
 local _ = require(UniversalFeatureRestrictions.Common.AbuseVector)
 local FeatureRestrictionDisplayDirectSignalModule = require(UniversalFeatureRestrictions.Signals.featureRestrictionDisplayDirectSignal)
 local GetModerationDetailModule = require(UniversalFeatureRestrictions.Http.GetModerationDetail)
-local _ = require(UniversalFeatureRestrictions.Parent.ModerationCommon.Types)
+local _ = require(Parent.ModerationCommon.Types)
 local _ = require(UniversalFeatureRestrictions.Utils.showFeatureRestrictionDirect)
 local UFRRunUnlessFeatureRestrictedTimeoutMs = game:DefineFastInt("UFRRunUnlessFeatureRestrictedTimeoutMs", 2000)
 
-local function _(p1): boolean
-	local PunishmentTypeDescription: string = p1.punishmentTypeDescription
+local function isNudge(ModerationDetail): boolean --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
+	local PunishmentTypeDescription: string = ModerationDetail.punishmentTypeDescription
 	
 	return type(PunishmentTypeDescription) == "string" and string.find(PunishmentTypeDescription:lower(), "nudge", 1, true) ~= nil
 end
 
-local _ = function(p1): boolean
-	local InterventionId = p1.interventionId
+local function expectsAcknowledgement(ModerationDetail): boolean --[[ Line: 50 | Recovered 1 call inlined by the compiler ]]
+	local InterventionId = ModerationDetail.interventionId
 	
-	return p1.acknowledgeable == true and type(InterventionId) == "string" and InterventionId ~= ""
+	return ModerationDetail.acknowledgeable == true and type(InterventionId) == "string" and InterventionId ~= ""
 end
 
 return function(AbuseVector, p1)
-	-- upvalues: FeatureRestrictionDisplayDirectSignalModule (copy), GetModerationDetailModule (copy), UFRRunUnlessFeatureRestrictedTimeoutMs (copy)
+	-- upvalues: FeatureRestrictionDisplayDirectSignalModule (copy), GetModerationDetailModule (copy), UFRRunUnlessFeatureRestrictedTimeoutMs (copy), isNudge (copy), expectsAcknowledgement (copy)
 	local Flag = false
 	local Flag1 = false
 	local DelayedThread = nil
 	
-	local function _(p2)
+	local function setPhase(Str) --[[ Line: 67 | Recovered 11 calls inlined by the compiler ]]
 		-- upvalues: p1 (copy)
 		if p1.onPhaseChanged then
-			p1.onPhaseChanged(p2)
+			p1.onPhaseChanged(Str)
 		end
 	end
 	
-	local _ = function()
-		-- upvalues: Flag1 (ref), p1 (copy)
+	local function settle() --[[ Line: 73 | Recovered 7 calls inlined by the compiler ]]
+		-- upvalues: Flag1 (ref), p1 (copy), setPhase (copy)
 		if Flag1 then return end
 		Flag1 = true
-		
-		if p1.onPhaseChanged then
-			p1.onPhaseChanged("Settled")
-		end
+		setPhase("Settled")
 	end
 	
-	local _ = function(p2)
+	local function proceed(p2)
 		-- upvalues: Flag (ref), p1 (copy)
 		if not Flag then
 			Flag = true
@@ -49,12 +50,10 @@ return function(AbuseVector, p1)
 				-- upvalues: p1 (upval), p2 (copy)
 				p1.onProceed(p2)
 			end)
-			
-			return
 		end
 	end
 	
-	local _ = function(p2)
+	local function restrict(p2)
 		-- upvalues: Flag (ref), p1 (copy)
 		if Flag then return end
 		Flag = true
@@ -68,60 +67,44 @@ return function(AbuseVector, p1)
 		end
 	end
 	
-	local _ = function()
-		-- upvalues: Flag1 (ref), p1 (copy), Flag (ref)
-		if not Flag1 then
-			Flag1 = true
-			
-			if p1.onPhaseChanged then
-				p1.onPhaseChanged("Settled")
-			end
-		end
+	local function failOpen()
+		-- upvalues: Flag1 (ref), p1 (copy), Flag (ref), setPhase (copy), settle (copy)
+		settle()
 		if not Flag then
 			Flag = true
-			local v1 = "CheckFailed"
+			local Str = "CheckFailed"
 			task.spawn(function()
-				-- upvalues: p1 (upval), v1 (copy)
-				p1.onProceed(v1)
+				-- upvalues: p1 (upval), Str (copy)
+				p1.onProceed(Str)
 			end)
-			
-			return
 		end
 	end
 	
 	local function showDialog(ModerationDetail)
-		-- upvalues: p1 (copy), Flag1 (ref), Flag (ref), FeatureRestrictionDisplayDirectSignalModule (upval), AbuseVector (copy)
-		local PunishmentTypeDescription: string = ModerationDetail.punishmentTypeDescription
-		local HasFoundAt: boolean = type(PunishmentTypeDescription) == "string" and string.find(PunishmentTypeDescription:lower(), "nudge", 1, true) ~= nil
-		local HasFoundAt1: boolean = HasFoundAt
+		-- upvalues: p1 (copy), Flag1 (ref), Flag (ref), FeatureRestrictionDisplayDirectSignalModule (upval), AbuseVector (copy), setPhase (copy), settle (copy), isNudge (upval), expectsAcknowledgement (upval)
+		local IsNudge: boolean = isNudge(ModerationDetail)
+		local IsNudge1: boolean = IsNudge
 		
-		if HasFoundAt1 then
-			local InterventionId = ModerationDetail.interventionId
-			HasFoundAt1 = ModerationDetail.acknowledgeable == true and type(InterventionId) == "string" and InterventionId ~= ""
+		if IsNudge1 then
+			IsNudge1 = expectsAcknowledgement(ModerationDetail)
 		end
 		local Flag2 = false
 		local v1 = false
 		local v2 = nil
 		
 		local function evaluate()
-			-- upvalues: Flag2 (ref), v1 (ref), HasFoundAt1 (copy), v2 (ref), p1 (upval), Flag1 (upval), HasFoundAt (copy), Flag (upval)
+			-- upvalues: Flag2 (ref), v1 (ref), IsNudge1 (copy), v2 (ref), p1 (upval), Flag1 (upval), IsNudge (copy), Flag (upval), setPhase (upval), settle (upval)
 			if not Flag2 then return end
-			if not v1 or not HasFoundAt1 or v2 ~= nil then
-				if not Flag1 then
-					Flag1 = true
-					
-					if p1.onPhaseChanged then
-						p1.onPhaseChanged("Settled")
-					end
-				end
-				if HasFoundAt then
+			if not v1 or not IsNudge1 or v2 ~= nil then
+				settle()
+				if IsNudge then
 					if v2 == "Succeeded" then
 						if not Flag then
 							Flag = true
-							local v3 = "Nudged"
+							local Str1 = "Nudged"
 							task.spawn(function()
-								-- upvalues: p1 (upval), v3 (copy)
-								p1.onProceed(v3)
+								-- upvalues: p1 (upval), Str1 (copy)
+								p1.onProceed(Str1)
 							end)
 							
 							return
@@ -133,10 +116,10 @@ return function(AbuseVector, p1)
 						local OnRestricted1 = p1.onRestricted
 						
 						if OnRestricted1 then
-							local v4 = "NudgeAcknowledgementFailed"
+							local Str2 = "NudgeAcknowledgementFailed"
 							task.spawn(function()
-								-- upvalues: OnRestricted1 (copy), v4 (copy)
-								OnRestricted1(v4)
+								-- upvalues: OnRestricted1 (copy), Str2 (copy)
+								OnRestricted1(Str2)
 							end)
 							
 							return
@@ -144,40 +127,43 @@ return function(AbuseVector, p1)
 					elseif v1 then
 						if Flag then return end
 						Flag = true
-						local v5 = "Nudged"
+						local Str4 = "Nudged"
 						task.spawn(function()
-							-- upvalues: p1 (upval), v5 (copy)
-							p1.onProceed(v5)
+							-- upvalues: p1 (upval), Str4 (copy)
+							p1.onProceed(Str4)
 						end)
-					elseif Flag then return end
+					elseif Flag then
+						return
+					end
 					Flag = true
 					local OnRestrictedFunction = p1.onRestricted
 					
 					if OnRestrictedFunction then
-						local v6 = "NudgeDismissedUnacknowledged"
+						local Str3 = "NudgeDismissedUnacknowledged"
 						task.spawn(function()
-							-- upvalues: OnRestrictedFunction (copy), v6 (copy)
-							OnRestrictedFunction(v6)
+							-- upvalues: OnRestrictedFunction (copy), Str3 (copy)
+							OnRestrictedFunction(Str3)
 						end)
 						
 						return
 					end
-				elseif Flag then return end
+				elseif Flag then
+					return
+				end
 				Flag = true
 				local OnRestricted = p1.onRestricted
 				
 				if OnRestricted then
-					local v7 = "ActiveRestriction"
+					local Str = "ActiveRestriction"
 					task.spawn(function()
-						-- upvalues: OnRestricted (copy), v7 (copy)
-						OnRestricted(v7)
+						-- upvalues: OnRestricted (copy), Str (copy)
+						OnRestricted(Str)
 					end)
 					
 					return
 				end
-				return
-			elseif p1.onPhaseChanged then
-				p1.onPhaseChanged("Acknowledging")
+			else
+				setPhase("Acknowledging")
 			end
 		end
 		
@@ -222,8 +208,6 @@ return function(AbuseVector, p1)
 						Flag2 = true
 						v1 = p2
 						evaluate()
-						
-						return
 					end
 				end
 			})
@@ -233,64 +217,44 @@ return function(AbuseVector, p1)
 			warn(`runUnlessFeatureRestricted: a listener failed while showing the dialog: {Result}`)
 		end
 		if Flag3 then
-			if p1.onPhaseChanged then
-				p1.onPhaseChanged("ShowingDialog")
-			end
+			setPhase("ShowingDialog")
 			evaluate()
-			
-			return
 		else
-			if not Flag1 then
-				Flag1 = true
-				
-				if p1.onPhaseChanged then
-					p1.onPhaseChanged("Settled")
-				end
-			end
+			settle()
 			if not Flag then
 				Flag = true
-				local v3 = "CheckFailed"
+				local Str = "CheckFailed"
 				task.spawn(function()
-					-- upvalues: p1 (upval), v3 (copy)
-					p1.onProceed(v3)
+					-- upvalues: p1 (upval), Str (copy)
+					p1.onProceed(Str)
 				end)
 			end
 		end
 	end
 	
-	if p1.onPhaseChanged then
-		p1.onPhaseChanged("Checking")
-	end
+	
+	setPhase("Checking")
 	local Flag2 = false
 	local ModerationDetailModule = GetModerationDetailModule({ abuseVector = AbuseVector })
 	DelayedThread = task.delay(p1.timeoutSeconds or UFRRunUnlessFeatureRestrictedTimeoutMs / 1000, function()
-		-- upvalues: DelayedThread (ref), Flag2 (ref), ModerationDetailModule (copy), Flag1 (ref), p1 (copy), Flag (ref)
+		-- upvalues: DelayedThread (ref), Flag2 (ref), ModerationDetailModule (copy), Flag1 (ref), p1 (copy), Flag (ref), setPhase (copy), settle (copy)
 		DelayedThread = nil
 		
 		if Flag2 then return end
 		Flag2 = true
 		ModerationDetailModule:cancel()
-		
-		if not Flag1 then
-			Flag1 = true
-			
-			if p1.onPhaseChanged then
-				p1.onPhaseChanged("Settled")
-			end
-		end
+		settle()
 		if not Flag then
 			Flag = true
-			local v4 = "CheckFailed"
+			local Str = "CheckFailed"
 			task.spawn(function()
-				-- upvalues: p1 (upval), v4 (copy)
-				p1.onProceed(v4)
+				-- upvalues: p1 (upval), Str (copy)
+				p1.onProceed(Str)
 			end)
-			
-			return
 		end
 	end)
 	
-	local _ = function(): boolean
+	local function finishCheck(): boolean --[[ Line: 210 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Flag2 (ref), DelayedThread (ref)
 		if Flag2 then
 			return false
@@ -305,91 +269,48 @@ return function(AbuseVector, p1)
 	end
 	
 	ModerationDetailModule:andThen(function(Result)
-		-- upvalues: Flag2 (ref), DelayedThread (ref), Flag1 (ref), p1 (copy), Flag (ref), showDialog (copy)
-		local Flag3 = nil
-		if Flag2 then
-			Flag3 = false
-		else
-			Flag2 = true
-			
-			if DelayedThread then
-				task.cancel(DelayedThread)
-				DelayedThread = nil
-			end
-			Flag3 = true
-		end
-		if not Flag3 then return end
+		-- upvalues: Flag2 (ref), DelayedThread (ref), Flag1 (ref), p1 (copy), Flag (ref), showDialog (copy), setPhase (copy), finishCheck (copy), settle (copy)
+		local FinishCheckResult: boolean = finishCheck()
+		if not FinishCheckResult then return end
 		if Result == nil or type(Result) == "table" and next(Result) == nil then
-			if not Flag1 then
-				Flag1 = true
-				
-				if p1.onPhaseChanged then
-					p1.onPhaseChanged("Settled")
-				end
-			end
+			settle()
 			if not Flag then
 				Flag = true
-				local v4 = "Clear"
+				local Str = "Clear"
 				task.spawn(function()
-					-- upvalues: p1 (upval), v4 (copy)
-					p1.onProceed(v4)
+					-- upvalues: p1 (upval), Str (copy)
+					p1.onProceed(Str)
 				end)
 				
 				return
 			end
-			return
 		else
 			if type(Result) == "table" then
 				showDialog(Result)
 				
 				return
 			end
-			if not Flag1 then
-				Flag1 = true
-				
-				if p1.onPhaseChanged then
-					p1.onPhaseChanged("Settled")
-				end
-			end
+			settle()
 			if not Flag then
 				Flag = true
-				local v5 = "CheckFailed"
+				local Str1 = "CheckFailed"
 				task.spawn(function()
-					-- upvalues: p1 (upval), v5 (copy)
-					p1.onProceed(v5)
+					-- upvalues: p1 (upval), Str1 (copy)
+					p1.onProceed(Str1)
 				end)
-				
-				return
 			end
 		end
 	end, function()
-		-- upvalues: Flag2 (ref), DelayedThread (ref), Flag1 (ref), p1 (copy), Flag (ref)
-		local Flag3 = nil
-		if Flag2 then
-			Flag3 = false
-		else
-			Flag2 = true
-			
-			if DelayedThread then
-				task.cancel(DelayedThread)
-				DelayedThread = nil
-			end
-			Flag3 = true
-		end
-		if Flag3 then
-			if not Flag1 then
-				Flag1 = true
-				
-				if p1.onPhaseChanged then
-					p1.onPhaseChanged("Settled")
-				end
-			end
+		-- upvalues: Flag2 (ref), DelayedThread (ref), Flag1 (ref), p1 (copy), Flag (ref), setPhase (copy), finishCheck (copy), settle (copy)
+		local FinishCheckResult: boolean = finishCheck()
+		if FinishCheckResult then
+			settle()
 			if Flag then return end
 			Flag = true
-			local v4 = "CheckFailed"
+			local Str = "CheckFailed"
 			task.spawn(function()
-				-- upvalues: p1 (upval), v4 (copy)
-				p1.onProceed(v4)
+				-- upvalues: p1 (upval), Str (copy)
+				p1.onProceed(Str)
 			end)
 		end
 	end)

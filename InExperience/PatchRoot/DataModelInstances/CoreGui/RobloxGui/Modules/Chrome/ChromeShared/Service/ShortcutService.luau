@@ -1,24 +1,28 @@
-﻿local ChromeUtilsModule = require(script:FindFirstAncestor("ChromeShared").Service.ChromeUtils)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local ChromeUtilsModule = require(script:FindFirstAncestor("ChromeShared").Service.ChromeUtils)
 local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local UserInputService = game:GetService("UserInputService")
 local NewResult = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization.new(game:GetService("LocalizationService").RobloxLocaleId)
+local AppCommonLibModule = require(CorePackages.Workspace.Packages.AppCommonLib)
 local _ = require(CorePackages.Workspace.Packages.Chrome)
-local Signal = require(CorePackages.Workspace.Packages.AppCommonLib).Signal
+local Signal = AppCommonLibModule.Signal
 local AvailabilitySignal = ChromeUtilsModule.AvailabilitySignal
 local AvailabilitySignalState = ChromeUtilsModule.AvailabilitySignalState
 local FFlagGamepadIconSupportCheck = require(CorePackages.Workspace.Packages.SharedFlags).FFlagGamepadIconSupportCheck
-local ShortcutService = {}
-ShortcutService.__index = ShortcutService
+local Module = {}
+Module.__index = Module
 
-local function _(p1)
+local function _handleShortcutEvent(p1)
 	return function(ActionName, UserInputState, _)
 		-- upvalues: p1 (copy)
 		if UserInputState ~= Enum.UserInputState.Begin then
 			return Enum.ContextActionResult.Pass
 		end
-		for i, shortcut in p1._shortcuts do
-			if shortcut.actionName and shortcut.actionName == ActionName then
+		for i, Shortcut in p1._shortcuts do
+			if Shortcut.actionName and Shortcut.actionName == ActionName then
 				return p1:activateShortcut(i) or Enum.ContextActionResult.Sink
 			end
 		end
@@ -26,18 +30,18 @@ local function _(p1)
 	end
 end
 
-function ShortcutService.new()
-	-- upvalues: Signal (copy), ShortcutService (copy)
+function Module.new()
+	-- upvalues: Signal (copy), Module (copy)
 	return (setmetatable({
 		_shortcuts = {},
 		_shortcutBarList = {},
 		_shortcutBarHiddenOverrides = {},
 		onShortcutBarChanged = Signal.new(),
 		_boundShortcuts = {}
-	}, ShortcutService))
+	}, Module))
 end
 
-function ShortcutService:registerShortcut(p2)
+function Module:registerShortcut(p2)
 	-- upvalues: NewResult (copy), AvailabilitySignal (copy), AvailabilitySignalState (copy), UserInputService (copy)
 	if self._shortcuts[p2.id] then
 		warn(string.format("shortcut " .. p2.id .. " already registered", debug.traceback()))
@@ -58,7 +62,7 @@ function ShortcutService:registerShortcut(p2)
 	self._shortcuts[p2.id] = p2
 end
 
-function ShortcutService:activateShortcut(p2)
+function Module:activateShortcut(p2)
 	if self._shortcuts[p2] then
 		local Shortcut = self._shortcuts[p2]
 		
@@ -69,11 +73,11 @@ function ShortcutService:activateShortcut(p2)
 	return nil
 end
 
-function ShortcutService:shortcutChanged(_)
+function Module:shortcutChanged(_)
 	self:updateShortcutBar(self:getCurrentShortcutBar())
 end
 
-function ShortcutService:updateShortcutBar(CurrentShortcutBar)
+function Module:updateShortcutBar(CurrentShortcutBar)
 	self:_unbindAllShortcuts()
 	self._currentShortcutBar = CurrentShortcutBar
 	
@@ -89,17 +93,17 @@ function ShortcutService:updateShortcutBar(CurrentShortcutBar)
 	end
 end
 
-function ShortcutService:configureShortcutBar(p2, p3)
+function Module:configureShortcutBar(p2, p3)
 	self._shortcutBarList[p2] = p3
 end
 
-function ShortcutService:setShortcutBar(CurrentShortcutBar)
+function Module:setShortcutBar(CurrentShortcutBar)
 	if self._currentShortcutBar ~= CurrentShortcutBar then
 		self:updateShortcutBar(CurrentShortcutBar)
 	end
 end
 
-function ShortcutService:setHideShortcutBar(p2, ShortcutBarHiddenOverride)
+function Module:setHideShortcutBar(p2, ShortcutBarHiddenOverride)
 	if self._shortcutBarHiddenOverrides[p2] ~= ShortcutBarHiddenOverride then
 		if ShortcutBarHiddenOverride then
 			self._shortcutBarHiddenOverrides[p2] = ShortcutBarHiddenOverride
@@ -108,8 +112,8 @@ function ShortcutService:setHideShortcutBar(p2, ShortcutBarHiddenOverride)
 		end
 		local _shortcutBarHidden = false
 		
-		for _, shortcutBarHiddenOverride in pairs(self._shortcutBarHiddenOverrides) do
-			if shortcutBarHiddenOverride then
+		for _, ShortcutBarHiddenOverride1 in pairs(self._shortcutBarHiddenOverrides) do
+			if ShortcutBarHiddenOverride1 then
 				_shortcutBarHidden = true
 				break
 			end
@@ -119,67 +123,67 @@ function ShortcutService:setHideShortcutBar(p2, ShortcutBarHiddenOverride)
 	end
 end
 
-function ShortcutService:getHideShortcutBar()
+function Module:getHideShortcutBar()
 	return self._shortcutBarHidden
 end
 
-function ShortcutService:getShortcut(p3)
+function Module:getShortcut(p3)
 	return self._shortcuts[p3]
 end
 
-function ShortcutService:getShortcutsFromBar(p3, _)
+function Module:getShortcutsFromBar(p3, _)
 	-- upvalues: AvailabilitySignalState (copy), FFlagGamepadIconSupportCheck (copy), UserInputService (copy)
 	if not p3 then
 		return {}
 	end
-	local List = {}
+	local Shortcuts = {}
 	
-	for _, value in self._shortcutBarList[p3] do
-		if self._shortcuts[value] then
-			local Shortcut = self._shortcuts[value]
+	for _, Value in self._shortcutBarList[p3] do
+		if self._shortcuts[Value] then
+			local Shortcut = self._shortcuts[Value]
 			
 			if Shortcut.availability:get() ~= AvailabilitySignalState.Unavailable and (not FFlagGamepadIconSupportCheck or UserInputService:GamepadSupports(UserInputService:GetLastInputType(), Shortcut.keyCode)) then
-				table.insert(List, Shortcut)
+				table.insert(Shortcuts, Shortcut)
 			end
 		else
-			warn(string.format("shortcut " .. value .. " not found", debug.traceback()))
+			warn(string.format("shortcut " .. Value .. " not found", debug.traceback()))
 		end
 	end
-	return List
+	return Shortcuts
 end
 
-function ShortcutService:getCurrentShortcutBar()
+function Module:getCurrentShortcutBar()
 	return self._currentShortcutBar
 end
 
-function ShortcutService:_bindShortcutBar(_currentShortcutBar)
+function Module:_bindShortcutBar(_currentShortcutBar)
 	-- upvalues: AvailabilitySignalState (copy)
-	for _, value in self._shortcutBarList[_currentShortcutBar] do
-		local Shortcut = self._shortcuts[value]
+	for _, Value in self._shortcutBarList[_currentShortcutBar] do
+		local Shortcut = self._shortcuts[Value]
 		
 		if Shortcut and Shortcut.actionName then
-			self:_unbindShortcut(value)
+			self:_unbindShortcut(Value)
 			
 			if Shortcut.availability:get() ~= AvailabilitySignalState.Unavailable then
-				self:_bindShortcut(value)
+				self:_bindShortcut(Value)
 			end
 		end
 	end
 end
 
-function ShortcutService:_unbindShortcutBar(p4)
+function Module:_unbindShortcutBar(p4)
 	if p4 then
-		for _, value in self._shortcutBarList[p4] do
-			local Shortcut = self._shortcuts[value]
+		for _, Value in self._shortcutBarList[p4] do
+			local Shortcut = self._shortcuts[Value]
 			
 			if Shortcut and Shortcut.actionName then
-				self:_unbindShortcut(value)
+				self:_unbindShortcut(Value)
 			end
 		end
 	end
 end
 
-function ShortcutService:_bindShortcut(p5)
+function Module:_bindShortcut(p5)
 	-- upvalues: ContextActionService (copy)
 	local Shortcut = self._shortcuts[p5]
 	
@@ -189,8 +193,8 @@ function ShortcutService:_bindShortcut(p5)
 			if UserInputState ~= Enum.UserInputState.Begin then
 				return Enum.ContextActionResult.Pass
 			end
-			for i, shortcut in self._shortcuts do
-				if shortcut.actionName and shortcut.actionName == ActionName then
+			for i, Shortcut in self._shortcuts do
+				if Shortcut.actionName and Shortcut.actionName == ActionName then
 					return self:activateShortcut(i) or Enum.ContextActionResult.Sink
 				end
 			end
@@ -200,7 +204,7 @@ function ShortcutService:_bindShortcut(p5)
 	end
 end
 
-function ShortcutService:_unbindShortcut(p6)
+function Module:_unbindShortcut(p6)
 	-- upvalues: ContextActionService (copy)
 	local Shortcut = self._shortcuts[p6]
 	
@@ -210,14 +214,14 @@ function ShortcutService:_unbindShortcut(p6)
 	end
 end
 
-function ShortcutService:_unbindAllShortcuts()
+function Module:_unbindAllShortcuts()
 	-- upvalues: ContextActionService (copy)
-	for i, boundShortcut in self._boundShortcuts do
-		if boundShortcut then
+	for i, BoundShortcut in self._boundShortcuts do
+		if BoundShortcut then
 			ContextActionService:UnbindCoreAction(i)
 			self._boundShortcuts[i] = false
 		end
 	end
 end
 
-return ShortcutService
+return Module

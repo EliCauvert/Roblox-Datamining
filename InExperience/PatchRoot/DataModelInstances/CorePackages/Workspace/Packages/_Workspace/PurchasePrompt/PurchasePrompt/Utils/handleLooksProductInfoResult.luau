@@ -1,5 +1,9 @@
-﻿local _ = require(script.Parent.Parent.types)
-local SharedFlagsModule = require(script:FindFirstAncestor("PurchasePrompt").Parent.SharedFlags)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local Parent = script:FindFirstAncestor("PurchasePrompt").Parent
+local _ = require(script.Parent.Parent.types)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagHideLookDiscountPercentWithIneligibleItemsModule = require(script.Parent.Parent.Flags.FFlagHideLookDiscountPercentWithIneligibleItems)
 local FFlagPurchasePromptFetchCartPricingForLooks = SharedFlagsModule.FFlagPurchasePromptFetchCartPricingForLooks
 local FIntBlackbirdUpsellMinPriceForDiscountInclusive = SharedFlagsModule.FIntBlackbirdUpsellMinPriceForDiscountInclusive
@@ -11,24 +15,21 @@ return function(p1, p2)
 		return nil
 	end
 	local Look = p1.look
-	local P1 = p2 or {}
-	local t = {}
-	local Iterator = ipairs
-	local ExcludedAssetIds = P1.excludedAssetIds or {}
-	for _, value in Iterator(ExcludedAssetIds) do
-		t[tostring(value)] = true
+	local p3 = p2 or {}
+	local T = {}
+	
+	for _, Value in ipairs(p3.excludedAssetIds or {}) do
+		T[tostring(Value)] = true
 	end
-	local t1 = {}
-	local Iterator1 = ipairs
-	local ExcludedBundleIds = P1.excludedBundleIds or {}
-	for _, value1 in Iterator1(ExcludedBundleIds) do
-		t1[tostring(value1)] = true
+	local T1 = {}
+	
+	for _, Value1 in ipairs(p3.excludedBundleIds or {}) do
+		T1[tostring(Value1)] = true
 	end
-	local t2 = {}
-	local Iterator2 = ipairs
-	local TimedOptions = P1.timedOptions or {}
-	for _, value2 in Iterator2(TimedOptions) do
-		t2[value2.itemType .. ":" .. tostring(value2.itemId)] = value2.days
+	local T2 = {}
+	
+	for _, Value2 in ipairs(p3.timedOptions or {}) do
+		T2[Value2.itemType .. ":" .. tostring(Value2.itemId)] = Value2.days
 	end
 	local PriceInRobux = 0
 	local Total = 0
@@ -42,48 +43,48 @@ return function(p1, p2)
 	local DiscountInformation = nil
 	local Flag2 = nil
 	
-	for Type, item in ipairs(Look.items) do
-		local Text = tostring(item.id)
+	for Type, Item in ipairs(Look.items) do
+		local Text = tostring(Item.id)
 		
-		if (item.itemType ~= "Asset" or not t[Text]) and (item.itemType ~= "Bundle" or not t1[Text]) then
-			local Entry: number = t2[item.itemType .. ":" .. Text]
+		if (Item.itemType ~= "Asset" or not T[Text]) and (Item.itemType ~= "Bundle" or not T1[Text]) then
+			local Entry: number = T2[Item.itemType .. ":" .. Text]
 			
 			if FFlagPurchasePromptFetchCartPricingForLooks then
-				local CollectibleItemId = item.collectibleItemId or (item.CollectibleItemId or item.collectible_item_id)
+				local CollectibleItemId = Item.collectibleItemId or (Item.CollectibleItemId or Item.collectible_item_id)
 				
 				if type(CollectibleItemId) == "string" and CollectibleItemId ~= "" then
 					table.insert(CollectibleItemIds, CollectibleItemId)
-					local config = { collectibleItemId = CollectibleItemId }
+					local Data = { collectibleItemId = CollectibleItemId }
 					
 					if type(Entry) == "number" and Entry > 0 then
-						config.rentalDays = Entry
+						Data.rentalDays = Entry
 					else
-						config.isPermanent = true
+						Data.isPermanent = true
 					end
-					table.insert(CartPricingRequestedItems, config)
+					table.insert(CartPricingRequestedItems, Data)
 				end
 			end
 			PriceInRobux1 = nil
 			DiscountInformation = nil
 			
-			if Entry and item.timedOptions then
+			if Entry and Item.timedOptions then
 				Flag2 = false
 				
-				for _, timedOption in ipairs(item.timedOptions) do
-					if timedOption.days == Entry then
-						PriceInRobux1 = timedOption.price or 0
-						DiscountInformation = timedOption.discountInformation
+				for _, TimedOption in ipairs(Item.timedOptions) do
+					if TimedOption.days == Entry then
+						PriceInRobux1 = TimedOption.price or 0
+						DiscountInformation = TimedOption.discountInformation
 						Flag2 = true
 						break
 					end
 				end
 				if not Flag2 then
-					PriceInRobux1 = item.priceInRobux or 0
-					DiscountInformation = item.discountInformation
+					PriceInRobux1 = Item.priceInRobux or 0
+					DiscountInformation = Item.discountInformation
 				end
 			else
-				PriceInRobux1 = item.priceInRobux or 0
-				DiscountInformation = item.discountInformation
+				PriceInRobux1 = Item.priceInRobux or 0
+				DiscountInformation = Item.discountInformation
 			end
 			PriceInRobux += PriceInRobux1
 			local OriginalPrice = DiscountInformation and DiscountInformation.originalPrice or PriceInRobux1
@@ -95,16 +96,15 @@ return function(p1, p2)
 			end
 			if DiscountInformation then
 				Total += DiscountInformation.originalPrice or PriceInRobux1
-				local Iterator3 = ipairs
-				local Discounts = DiscountInformation.discounts or {}
-				for _, value3 in Iterator3(Discounts) do
-					local DiscountCampaign = value3.discountCampaign
+				
+				for _, Value3 in ipairs(DiscountInformation.discounts or {}) do
+					local DiscountCampaign = Value3.discountCampaign
 					
 					if DiscountCampaign then
-						AmountInRobuxes[DiscountCampaign] = (AmountInRobuxes[DiscountCampaign] or 0) + (value3.robuxDiscountAmount or 0)
+						AmountInRobuxes[DiscountCampaign] = (AmountInRobuxes[DiscountCampaign] or 0) + (Value3.robuxDiscountAmount or 0)
 						
 						if FFlagPurchasePromptFetchCartPricingForLooks and LocalizedDiscountAttributions[DiscountCampaign] == nil then
-							local LocalizedDiscountAttribution = value3.localizedDiscountAttribution
+							local LocalizedDiscountAttribution = Value3.localizedDiscountAttribution
 							
 							if LocalizedDiscountAttribution ~= "" then
 								LocalizedDiscountAttributions[DiscountCampaign] = LocalizedDiscountAttribution
@@ -121,18 +121,18 @@ return function(p1, p2)
 	local PriceDiscountDetails = {}
 	
 	if Total > 0 then
-		for Type, amountInRobux in pairs(AmountInRobuxes) do
-			if amountInRobux > 0 then
+		for Type, AmountInRobux in pairs(AmountInRobuxes) do
+			if AmountInRobux > 0 then
 				table.insert(PriceDiscountDetails, {
 					Type = Type,
-					AmountInRobux = amountInRobux,
-					Percent = if Flag1_1 then 0 else math.round(amountInRobux / Total * 100),
+					AmountInRobux = AmountInRobux,
+					Percent = if Flag1_1 then 0 else math.round(AmountInRobux / Total * 100),
 					LocalizedDiscountAttribution = if FFlagPurchasePromptFetchCartPricingForLooks then LocalizedDiscountAttributions[Type] else nil
 				})
 			end
 		end
 	end
-	local config = {
+	local LooksInfo = {
 		IsForSale = true,
 		Name = "Looks",
 		PriceInRobux = PriceInRobux,
@@ -142,12 +142,12 @@ return function(p1, p2)
 	
 	if FFlagPurchasePromptFetchCartPricingForLooks then
 		if #CollectibleItemIds > 0 then
-			config.CollectibleItemIds = CollectibleItemIds
-			config.CollectibleItemId = CollectibleItemIds[1]
+			LooksInfo.CollectibleItemIds = CollectibleItemIds
+			LooksInfo.CollectibleItemId = CollectibleItemIds[1]
 		end
 		if #CartPricingRequestedItems > 0 then
-			config.CartPricingRequestedItems = CartPricingRequestedItems
+			LooksInfo.CartPricingRequestedItems = CartPricingRequestedItems
 		end
 	end
-	return config
+	return LooksInfo
 end

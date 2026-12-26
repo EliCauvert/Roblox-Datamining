@@ -1,3 +1,6 @@
-﻿return function(p1: number, p2: number): boolean
-	return p1 == p2 and (p1 ~= 0 or 1 / p1 == 1 / p2) or p1 ~= p1 and p2 ~= p2
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+return function(A: number, B: number): boolean
+	return A == B and (A ~= 0 or 1 / A == 1 / B) or A ~= A and B ~= B
 end

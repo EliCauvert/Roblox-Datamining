@@ -1,4 +1,7 @@
-﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 54.6ms ]]
+
+local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local CorePackages = game:GetService("CorePackages")
 local Modules = RobloxGui.Modules
@@ -16,7 +19,7 @@ local FFlagBackpackResponsiveUnits = require(CorePackages.Workspace.Packages.Sha
 local EnableHotbarHide = game:DefineFastFlag("EnableHotbarHide", false)
 local FFlagStudioDeviceSimVRSwitchFixes = require(CorePackages.Workspace.Packages.SharedFlags).FFlagStudioDeviceSimVRSwitchFixes
 
-local function _(): boolean
+local function featureSAToolEquipEnabled(): boolean --[[ Line: 35 | Recovered 2 calls inlined by the compiler ]]
 	return workspace.AuthorityMode == Enum.AuthorityMode.Server
 end
 
@@ -41,12 +44,12 @@ local _Color3_3 = Color3.new(1, 1, 1)
 local _ = UDim2.new(0, 14, 0, 9)
 local Value = Enum.KeyCode.Backquote.Value
 local _Color3_4 = Color3.new(0, 0.6352941176470588, 1)
-local InGameUnknownNamespaceBACKPACKSEARCH = "   Search"
+local InGameUnknownNamespaceBackpackSearch = "   Search"
 local _Color3_5 = Color3.new(0.37, 0.37, 0.37)
 local ScaledPreferredTransparency2 = 0.15 * UserGameSettings.PreferredTransparency
 local Value1 = Enum.KeyCode.Zero.Value
 local Value2 = Enum.KeyCode.Backspace.Value
-local config = {
+local Set = {
 	[Enum.UserInputType.Gamepad1] = true,
 	[Enum.UserInputType.Gamepad2] = true,
 	[Enum.UserInputType.Gamepad3] = true,
@@ -69,8 +72,8 @@ local NoFFlagResponsiveUnitsDeprecateTenFoot: boolean = require(RobloxGui.Module
 local CreateFunction = require(CorePackages.Workspace.Packages.AppCommonLib).Create
 local GameTranslatorModule = require(Modules.GameTranslator)
 pcall(function()
-	-- upvalues: InGameUnknownNamespaceBACKPACKSEARCH (ref), RobloxTranslatorModule (copy)
-	InGameUnknownNamespaceBACKPACKSEARCH = RobloxTranslatorModule:FormatByKey("InGame.UnknownNamespace.BACKPACK_SEARCH")
+	-- upvalues: InGameUnknownNamespaceBackpackSearch (ref), RobloxTranslatorModule (copy)
+	InGameUnknownNamespaceBackpackSearch = RobloxTranslatorModule:FormatByKey("InGame.UnknownNamespace.BACKPACK_SEARCH")
 end)
 local v1 = true
 
@@ -95,9 +98,9 @@ local Humanoid1 = nil
 local Backpack = nil
 local List = {}
 local v2 = nil
-local t = {}
-local t1 = {}
-local t2 = {}
+local T = {}
+local T1 = {}
+local T2 = {}
 local Count = 0
 local HopperBin = nil
 local Flag1 = false
@@ -109,15 +112,15 @@ local List2 = {}
 local Flag4 = false
 local CurrentTime = 0
 local NumberOfHotbarSlots: number = if IsXBelow then 3 else 10
-local v4: number = if IsXBelow then 2 else 4
-local v5 = nil
+local A: number = if IsXBelow then 2 else 4
+local v4 = nil
 Humanoid.BackpackEmpty = CreateFunction("BindableEvent")({ Name = "BackpackEmpty" })
 Humanoid.BackpackItemAdded = CreateFunction("BindableEvent")({ Name = "BackpackAdded" })
 Humanoid.BackpackItemRemoved = CreateFunction("BindableEvent")({ Name = "BackpackRemoved" })
 
-local function NewGui(p1, Name)
+local function NewGui(Str, Name)
 	-- upvalues: Size14 (ref)
-	local NewInstance = Instance.new(p1)
+	local NewInstance = Instance.new(Str)
 	NewInstance.Name = Name
 	NewInstance.BackgroundColor3 = Color3.new(0, 0, 0)
 	NewInstance.BackgroundTransparency = 1
@@ -125,14 +128,14 @@ local function NewGui(p1, Name)
 	NewInstance.BorderSizePixel = 0
 	NewInstance.Size = UDim2.new(1, 0, 1, 0)
 	
-	if p1:match("Text") then
+	if Str:match("Text") then
 		NewInstance.TextColor3 = Color3.new(1, 1, 1)
 		NewInstance.Text = ""
 		NewInstance.Font = Enum.Font.SourceSans
 		NewInstance.FontSize = Size14
 		NewInstance.TextWrapped = true
 		
-		if p1 == "TextButton" then
+		if Str == "TextButton" then
 			NewInstance.Font = Enum.Font.SourceSansBold
 			NewInstance.BorderSizePixel = 1
 		end
@@ -140,14 +143,14 @@ local function NewGui(p1, Name)
 	return NewInstance
 end
 
-local _ = function()
+local function FindLowestEmpty()
 	-- upvalues: NumberOfHotbarSlots (ref), List (copy)
-	local Entry = nil
+	local Item = nil
 	for i = 1, NumberOfHotbarSlots do
-		Entry = List[i]
+		Item = List[i]
 		
-		if not Entry.Tool then
-			return Entry
+		if not Item.Tool then
+			return Item
 		end
 	end
 	return nil
@@ -156,16 +159,16 @@ end
 function Humanoid.IsInventoryEmpty(): boolean
 	-- upvalues: NumberOfHotbarSlots (ref), List (copy)
 	for i = NumberOfHotbarSlots + 1, #List do
-		local Entry = List[i]
+		local Item = List[i]
 		
-		if Entry and Entry.Tool then
+		if Item and Item.Tool then
 			return false
 		end
 	end
 	return true
 end
 
-local _ = function(): boolean
+local function UseGazeSelection(): boolean
 	return false
 end
 
@@ -176,14 +179,14 @@ local function AdjustHotbarFrames(p1)
 	local Count1 = 0
 	local NoP2: boolean = if EnableHotbarHide then NumberOfHotbarSlots1 >= 1 and not p1 else NumberOfHotbarSlots1 >= 1
 	for i = 1, NumberOfHotbarSlots do
-		local Entry = List[i]
+		local Item = List[i]
 		
-		if (if EnableHotbarHide then Entry.Tool and not p1 else Entry.Tool) or Visible then
+		if (if EnableHotbarHide then Item.Tool and not p1 else Item.Tool) or Visible then
 			Count1 += 1
-			Entry:Readjust(Count1, NumberOfHotbarSlots1)
-			Entry.Frame.Visible = true
+			Item:Readjust(Count1, NumberOfHotbarSlots1)
+			Item.Frame.Visible = true
 		else
-			Entry.Frame.Visible = false
+			Item.Frame.Visible = false
 		end
 	end
 	local Image1 = Image
@@ -195,10 +198,10 @@ local function AdjustHotbarFrames(p1)
 		if not NoVisible then
 			local Flag = true
 			
-			for i1 = NumberOfHotbarSlots + 1, #List do
-				local Entry = List[i1]
+			for i = NumberOfHotbarSlots + 1, #List do
+				local Item = List[i]
 				
-				if not Entry or not Entry.Tool then
+				if not Item or not Item.Tool then
 					continue
 				end
 				Flag = false
@@ -220,18 +223,18 @@ end
 local function AdjustInventoryFrames()
 	-- upvalues: NumberOfHotbarSlots (ref), List (copy), UpdateScrollingFrameCanvasSize (copy)
 	for i = NumberOfHotbarSlots + 1, #List do
-		local Entry = List[i]
-		Entry.Frame.LayoutOrder = Entry.Index
-		Entry.Frame.Visible = Entry.Tool ~= nil
+		local Item = List[i]
+		Item.Frame.LayoutOrder = Item.Index
+		Item.Frame.Visible = Item.Tool ~= nil
 	end
 	UpdateScrollingFrameCanvasSize()
 end
 
 local function UpdateBackpackLayout()
-	-- upvalues: Parent1 (ref), NumberOfHotbarSlots (ref), XOffset (ref), Frame (ref), v4 (copy), ScrollFrame (ref), AdjustHotbarFrames (copy), AdjustInventoryFrames (copy)
+	-- upvalues: Parent1 (ref), NumberOfHotbarSlots (ref), XOffset (ref), Frame (ref), A (copy), ScrollFrame (ref), AdjustHotbarFrames (copy), AdjustInventoryFrames (copy)
 	Parent1.Size = UDim2.new(0, 5 + NumberOfHotbarSlots * (XOffset + 5), 0, XOffset + 5 + 5)
 	Parent1.Position = UDim2.new(0.5, -Parent1.Size.X.Offset / 2, 1, -Parent1.Size.Y.Offset)
-	Frame.Size = UDim2.new(0, Parent1.Size.X.Offset, 0, Parent1.Size.Y.Offset * v4 + 40)
+	Frame.Size = UDim2.new(0, Parent1.Size.X.Offset, 0, Parent1.Size.Y.Offset * A + 40)
 	Frame.Position = UDim2.new(0.5, -Frame.Size.X.Offset / 2, 1, Parent1.Position.Y.Offset - Frame.Size.Y.Offset)
 	ScrollFrame.Size = UDim2.new(1, ScrollFrame.ScrollBarThickness + 1, 1, -40)
 	ScrollFrame.Position = UDim2.new(0, 0, 0, 40)
@@ -239,73 +242,65 @@ local function UpdateBackpackLayout()
 	AdjustInventoryFrames()
 end
 
-local _ = function(p2: number, p3: number, p4: number): number
-	return (math.min(p3, (math.max(p2, p4))))
+local function Clamp(A: number, OffsetDelta: number, YDelta: number): number --[[ Line: 302 | Recovered 2 calls inlined by the compiler ]]
+	return (math.min(OffsetDelta, (math.max(A, YDelta))))
 end
 
-local _ = function(Frame: Frame, p2, p3): boolean
+local function CheckBounds(Frame: Frame, p2, p3): boolean
 	local AbsolutePosition = Frame.AbsolutePosition
 	local AbsoluteSize = Frame.AbsoluteSize
 	
 	return AbsolutePosition.X < p2 and (p2 <= AbsolutePosition.X + AbsoluteSize.X and AbsolutePosition.Y < p3) and p3 <= AbsolutePosition.Y + AbsoluteSize.Y
 end
 
-local _ = function(Frame: Frame, p2)
-	return (Frame.AbsolutePosition + Frame.AbsoluteSize / 2 - p2).magnitude
+local function GetOffset(Frame: Frame, Vector) --[[ Line: 312 | Recovered 1 call inlined by the compiler ]]
+	return (Frame.AbsolutePosition + Frame.AbsoluteSize / 2 - Vector).magnitude
 end
 
-local _ = function()
-	-- upvalues: HopperBin (ref), t (copy)
+local function DisableActiveHopper()
+	-- upvalues: HopperBin (ref), T (copy)
 	HopperBin:ToggleSelect()
-	t[HopperBin]:UpdateEquipView()
+	T[HopperBin]:UpdateEquipView()
 	HopperBin = nil
 end
 
-local _ = function()
-	-- upvalues: Humanoid1 (ref), HopperBin (ref), t (copy)
+local function UnequipAllTools() --[[ Line: 323 | Recovered 5 calls inlined by the compiler ]]
+	-- upvalues: Humanoid1 (ref), HopperBin (ref), T (copy)
 	if Humanoid1 then
 		Humanoid1:UnequipTools()
 		
 		if HopperBin then
 			HopperBin:ToggleSelect()
-			t[HopperBin]:UpdateEquipView()
+			T[HopperBin]:UpdateEquipView()
 			HopperBin = nil
 		end
 	end
 end
 
 local function EquipNewTool(HopperBin1)
-	-- upvalues: Humanoid1 (ref), HopperBin (ref), t (copy), LocalPlayer (ref), Parent4 (ref)
-	if Humanoid1 then
-		Humanoid1:UnequipTools()
-		
-		if HopperBin then
-			HopperBin:ToggleSelect()
-			t[HopperBin]:UpdateEquipView()
-			HopperBin = nil
-		end
-	end
+	-- upvalues: Humanoid1 (ref), HopperBin (ref), T (copy), LocalPlayer (ref), Parent4 (ref), UnequipAllTools (copy), featureSAToolEquipEnabled (copy)
+	UnequipAllTools()
 	if HopperBin1:IsA("HopperBin") then
 		HopperBin1:ToggleSelect()
-		t[HopperBin1]:UpdateEquipView()
+		T[HopperBin1]:UpdateEquipView()
 		HopperBin = HopperBin1
 		
 		return
 	end
-	if workspace.AuthorityMode == Enum.AuthorityMode.Server then
+	if featureSAToolEquipEnabled() then
 		LocalPlayer:RequestTool(HopperBin1)
 	end
 	HopperBin1.Parent = Parent4
 end
 
-local _ = function(HopperBin)
+local function IsEquipped(Tool) --[[ Line: 348 | Recovered 5 calls inlined by the compiler ]]
 	-- upvalues: Parent4 (ref)
-	return HopperBin and (HopperBin:IsA("HopperBin") and HopperBin.Active or HopperBin.Parent == Parent4)
+	return Tool and (Tool:IsA("HopperBin") and Tool.Active or Tool.Parent == Parent4)
 end
 
 local function MakeSlot(Parent, p2)
-	-- upvalues: List (copy), ScaledPreferredTransparency1 (ref), _Color3_1 (copy), _Color3 (copy), Parent1 (ref), XOffset (ref), GameTranslatorModule (copy), NumberOfHotbarSlots (ref), Frame (ref), Count (ref), v3 (ref), Flag (ref), ContextActionService (copy), t (copy), v2 (ref), Parent4 (ref), v5 (ref), NewGui (copy), _Color3_2 (copy), t2 (copy), UpdateScrollingFrameCanvasSize (copy), LocalPlayer (ref), Humanoid1 (ref), HopperBin (ref), Backpack (ref), EquipNewTool (copy), _Color3_3 (copy), MakeSlot (copy), Parent3 (ref), Flag3 (ref), t1 (copy), Value1 (copy), ScrollFrame (ref)
-	local P14 = p2 or #List + 1
+	-- upvalues: List (copy), ScaledPreferredTransparency1 (ref), _Color3_1 (copy), _Color3 (copy), Parent1 (ref), XOffset (ref), GameTranslatorModule (copy), NumberOfHotbarSlots (ref), Frame (ref), Count (ref), v3 (ref), Flag (ref), ContextActionService (copy), T (copy), v2 (ref), Parent4 (ref), v4 (ref), NewGui (copy), _Color3_2 (copy), T2 (copy), UpdateScrollingFrameCanvasSize (copy), LocalPlayer (ref), Humanoid1 (ref), HopperBin (ref), Backpack (ref), EquipNewTool (copy), _Color3_3 (copy), MakeSlot (copy), Parent3 (ref), Flag3 (ref), T1 (copy), Value1 (copy), ScrollFrame (ref), IsEquipped (copy), featureSAToolEquipEnabled (copy), GetOffset (copy)
+	local p3 = p2 or #List + 1
 	local Frame1 = nil
 	local Frame2 = nil
 	local ImageLabel = nil
@@ -315,27 +310,27 @@ local function MakeSlot(Parent, p2)
 	local Label = nil
 	local TextLabel1 = nil
 	
-	local function _()
+	local function UpdateSlotFading() --[[ Line: 377 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Frame1 (ref), ScaledPreferredTransparency1 (upval), _Color3_1 (upval), _Color3 (upval)
 		Frame1.SelectionImageObject = nil
 		Frame1.BackgroundTransparency = if Frame1.Draggable then 0 else ScaledPreferredTransparency1
 		Frame1.BackgroundColor3 = Frame1.Draggable and _Color3_1 or _Color3
 	end
 	
-	local config = {
+	local Data = {
 		Tool = nil,
-		Index = P14,
+		Index = p3,
 		Frame = nil,
-		Readjust = function(_, Count, p3: number)
+		Readjust = function(_, Count, A: number)
 			-- upvalues: Parent1 (upval), XOffset (upval), Frame1 (ref)
-			Frame1.Position = UDim2.new(0, Parent1.Size.X.Offset / 2 - XOffset / 2 + (XOffset + 5) * (Count - (p3 / 2 + 0.5)), 0, 5)
+			Frame1.Position = UDim2.new(0, Parent1.Size.X.Offset / 2 - XOffset / 2 + (XOffset + 5) * (Count - (A / 2 + 0.5)), 0, 5)
 		end,
-		Fill = function(p3, Tool: Tool)
-			-- upvalues: ImageLabel (ref), TextLabel (ref), GameTranslatorModule (upval), Label (ref), ChangedConnection (ref), NumberOfHotbarSlots (upval), Frame (upval), Frame1 (ref), Count (upval), v3 (upval), Flag (upval), ContextActionService (upval), t (upval), v2 (upval), List (upval)
+		Fill = function(p4, Tool: Tool)
+			-- upvalues: ImageLabel (ref), TextLabel (ref), GameTranslatorModule (upval), Label (ref), ChangedConnection (ref), NumberOfHotbarSlots (upval), Frame (upval), Frame1 (ref), Count (upval), v3 (upval), Flag (upval), ContextActionService (upval), T (upval), v2 (upval), List (upval)
 			if not Tool then
-				return p3:Clear()
+				return p4:Clear()
 			end
-			p3.Tool = Tool
+			p4.Tool = Tool
 			
 			local function assignToolData()
 				-- upvalues: Tool (copy), ImageLabel (upval), TextLabel (upval), GameTranslatorModule (upval), Label (upval)
@@ -363,19 +358,19 @@ local function MakeSlot(Parent, p2)
 				ChangedConnection:disconnect()
 				ChangedConnection = nil
 			end
-			ChangedConnection = Tool.Changed:connect(function(p4)
+			ChangedConnection = Tool.Changed:connect(function(p5)
 				-- upvalues: assignToolData (copy)
-				if p4 == "TextureId" or p4 == "Name" or p4 == "ToolTip" then
+				if p5 == "TextureId" or p5 == "Name" or p5 == "ToolTip" then
 					assignToolData()
 				end
 			end)
-			local IsIndexBelow = p3.Index <= NumberOfHotbarSlots
+			local IsIndexBelow = p4.Index <= NumberOfHotbarSlots
 			local Visible = Frame.Visible
 			
 			if not IsIndexBelow or Visible then
 				Frame1.Draggable = true
 			end
-			p3:UpdateEquipView()
+			p4:UpdateEquipView()
 			
 			if IsIndexBelow then
 				Count += 1
@@ -385,24 +380,24 @@ local function MakeSlot(Parent, p2)
 					ContextActionService:BindAction("RBXHotbarEquip", changeToolFunc, false, Enum.KeyCode.ButtonL1, Enum.KeyCode.ButtonR1)
 				end
 			end
-			t[Tool] = p3
-			local v6 = nil
-			local Entry = nil
+			T[Tool] = p4
+			local v5 = nil
+			local Item = nil
 			
 			for i = 1, NumberOfHotbarSlots do
-				Entry = List[i]
+				Item = List[i]
 				
-				if Entry.Tool then
+				if Item.Tool then
 					continue
 				end
-				v6 = Entry
+				v5 = Item
 				break
 			end
-			v2 = v6
+			v2 = v5
 		end,
-		Clear = function(p4)
-			-- upvalues: ChangedConnection (ref), ImageLabel (ref), TextLabel (ref), Label (ref), Frame1 (ref), NumberOfHotbarSlots (upval), Count (upval), Flag (upval), ContextActionService (upval), t (upval), v2 (upval), List (upval)
-			if not p4.Tool then return end
+		Clear = function(p5)
+			-- upvalues: ChangedConnection (ref), ImageLabel (ref), TextLabel (ref), Label (ref), Frame1 (ref), NumberOfHotbarSlots (upval), Count (upval), Flag (upval), ContextActionService (upval), T (upval), v2 (upval), List (upval)
+			if not p5.Tool then return end
 			if ChangedConnection then
 				ChangedConnection:disconnect()
 				ChangedConnection = nil
@@ -415,9 +410,9 @@ local function MakeSlot(Parent, p2)
 				Label.Visible = false
 			end
 			Frame1.Draggable = false
-			p4:UpdateEquipView(true)
+			p5:UpdateEquipView(true)
 			
-			if p4.Index <= NumberOfHotbarSlots then
+			if p5.Index <= NumberOfHotbarSlots then
 				Count -= 1
 				
 				if Count < 1 then
@@ -425,136 +420,136 @@ local function MakeSlot(Parent, p2)
 					ContextActionService:UnbindAction("RBXHotbarEquip")
 				end
 			end
-			t[p4.Tool] = nil
-			p4.Tool = nil
-			local v7 = nil
-			local Entry = nil
+			T[p5.Tool] = nil
+			p5.Tool = nil
+			local v6 = nil
+			local Item = nil
 			
 			for i = 1, NumberOfHotbarSlots do
-				Entry = List[i]
+				Item = List[i]
 				
-				if Entry.Tool then
+				if Item.Tool then
 					continue
 				end
-				v7 = Entry
+				v6 = Item
 				break
 			end
-			v2 = v7
+			v2 = v6
 		end
 	}
 	
-	function config.UpdateEquipView(p5, p6)
-		-- upvalues: Parent4 (upval), v5 (upval), config (copy), Frame3 (ref), NewGui (upval), Frame1 (ref), _Color3_2 (upval), ScaledPreferredTransparency1 (upval), _Color3_1 (upval), _Color3 (upval)
-		repeat
-			if not p6 then
-				local Tool = p5.Tool
+	function Data.UpdateEquipView(p6, p7)
+		-- upvalues: Parent4 (upval), v4 (upval), Data (copy), Frame3 (ref), NewGui (upval), Frame1 (ref), _Color3_2 (upval), ScaledPreferredTransparency1 (upval), _Color3_1 (upval), _Color3 (upval), UpdateSlotFading (copy), IsEquipped (upval)
+		local Flag = false
+		
+		if p7 then
+			Flag = true
+		else
+			local Tool = p6.Tool
+			
+			if IsEquipped(Tool) then
+				v4 = Data
 				
-				if Tool and (Tool:IsA("HopperBin") and Tool.Active or Tool.Parent == Parent4) then
-					v5 = config
+				if not Frame3 then
+					Frame3 = NewGui("Frame", "Equipped")
+					Frame3.ZIndex = Frame1.ZIndex
 					
-					if not Frame3 then
-						Frame3 = NewGui("Frame", "Equipped")
-						Frame3.ZIndex = Frame1.ZIndex
-						
-						for _, value in pairs({
-							{ 0.1, 1, 0, 0 },
-							{ 0.8, 0.1, 0.1, 0 },
-							{ 0.1, 1, 0.9, 0 },
-							{ 0.8, 0.1, 0.1, 0.9 }
-						}) do
-							local Frame = NewGui("Frame", "Edge")
-							Frame.BackgroundTransparency = 0
-							Frame.BackgroundColor3 = _Color3_2
-							Frame.Size = UDim2.new(value[1], 0, value[2], 0)
-							Frame.Position = UDim2.new(value[3], 0, value[4], 0)
-							Frame.ZIndex = Frame3.ZIndex
-							Frame.Parent = Frame3
-						end
+					for _, Value in pairs({
+						{ 0.1, 1, 0, 0 },
+						{ 0.8, 0.1, 0.1, 0 },
+						{ 0.1, 1, 0.9, 0 },
+						{ 0.8, 0.1, 0.1, 0.9 }
+					}) do
+						local Frame = NewGui("Frame", "Edge")
+						Frame.BackgroundTransparency = 0
+						Frame.BackgroundColor3 = _Color3_2
+						Frame.Size = UDim2.new(Value[1], 0, Value[2], 0)
+						Frame.Position = UDim2.new(Value[3], 0, Value[4], 0)
+						Frame.ZIndex = Frame3.ZIndex
+						Frame.Parent = Frame3
 					end
-					Frame3.Parent = Frame1
-					break
 				end
+				Frame3.Parent = Frame1
+			else
+				Flag = true
 			end
-			if not Frame3 then break end
-			Frame3.Parent = nil
-		until true
-		Frame1.SelectionImageObject = nil
-		Frame1.BackgroundTransparency = if Frame1.Draggable then 0 else ScaledPreferredTransparency1
-		Frame1.BackgroundColor3 = Frame1.Draggable and _Color3_1 or _Color3
+		end
+		if Flag then
+			if Frame3 then
+				Frame3.Parent = nil
+			end
+		end
+		UpdateSlotFading()
 	end
 	
-	function config.IsEquipped(p5)
-		-- upvalues: Parent4 (upval)
-		local Tool = p5.Tool
+	function Data.IsEquipped(p8)
+		-- upvalues: Parent4 (upval), IsEquipped (upval)
+		local Tool = p8.Tool
 		
-		return Tool and (Tool:IsA("HopperBin") and Tool.Active or Tool.Parent == Parent4)
+		return IsEquipped(Tool)
 	end
 	
-	function config.Delete(p5)
-		-- upvalues: t2 (upval), Frame1 (ref), List (upval), UpdateScrollingFrameCanvasSize (upval)
-		t2[Frame1] = nil
+	function Data.Delete(p8)
+		-- upvalues: T2 (upval), Frame1 (ref), List (upval), UpdateScrollingFrameCanvasSize (upval)
+		T2[Frame1] = nil
 		Frame1:Destroy()
-		table.remove(List, p5.Index)
+		table.remove(List, p8.Index)
 		
-		for i = p5.Index, #List do
+		for i = p8.Index, #List do
 			List[i]:SlideBack()
 		end
 		UpdateScrollingFrameCanvasSize()
 	end
 	
-	function config.Swap(p6, GamepadSwapSlot)
-		local Tool = p6.Tool
+	function Data.Swap(p9, GamepadSwapSlot)
+		local Tool = p9.Tool
 		local Tool1 = GamepadSwapSlot.Tool
-		p6:Clear()
+		p9:Clear()
 		
 		if Tool1 then
 			GamepadSwapSlot:Clear()
-			p6:Fill(Tool1)
+			p9:Fill(Tool1)
 		end
 		if Tool then
 			GamepadSwapSlot:Fill(Tool)
-			
-			return
 		else
 			GamepadSwapSlot:Clear()
 		end
 	end
 	
-	function config.SlideBack(p6)
+	function Data.SlideBack(p9)
 		-- upvalues: Frame1 (ref)
-		p6.Index -= 1
-		Frame1.Name = p6.Index
-		Frame1.LayoutOrder = p6.Index
+		p9.Index -= 1
+		Frame1.Name = p9.Index
+		Frame1.LayoutOrder = p9.Index
 	end
 	
-	function config:TurnNumber(Visible)
+	function Data:TurnNumber(Visible)
 		-- upvalues: TextLabel1 (ref)
 		if TextLabel1 then
 			TextLabel1.Visible = Visible
 		end
 	end
 	
-	function config.SetClickability(p6, p7)
-		-- upvalues: Frame1 (ref), ScaledPreferredTransparency1 (upval), _Color3_1 (upval), _Color3 (upval)
-		if p6.Tool then
-			Frame1.Draggable = not p7
-			Frame1.SelectionImageObject = nil
-			Frame1.BackgroundTransparency = if Frame1.Draggable then 0 else ScaledPreferredTransparency1
-			Frame1.BackgroundColor3 = Frame1.Draggable and _Color3_1 or _Color3
+	function Data.SetClickability(p9, p10)
+		-- upvalues: Frame1 (ref), ScaledPreferredTransparency1 (upval), _Color3_1 (upval), _Color3 (upval), UpdateSlotFading (copy)
+		if p9.Tool then
+			Frame1.Draggable = not p10
+			UpdateSlotFading()
 		end
 	end
 	
-	function config.CheckTerms(p6, List): number
+	function Data.CheckTerms(p9, List): number
 		-- upvalues: TextLabel (ref), Label (ref)
 		local Total = 0
 		
-		local function _(Text: string, p7)
+		local function checkEm(Text: string, p10)
 			-- upvalues: Total (ref)
-			local _, Replaced2 = Text:lower():gsub(p7, "")
+			local _, Replaced2 = Text:lower():gsub(p10, "")
 			Total += Replaced2
 		end
 		
-		local Tool = p6.Tool
+		local Tool = p9.Tool
 		
 		if Tool then
 			for i in pairs(List) do
@@ -570,14 +565,14 @@ local function MakeSlot(Parent, p2)
 		return Total
 	end
 	
-	function config:Select(p7)
-		-- upvalues: config (copy), Parent4 (upval), LocalPlayer (upval), Humanoid1 (upval), HopperBin (upval), t (upval), Backpack (upval), EquipNewTool (upval)
-		if p7 then return end
-		local Tool = config.Tool
+	function Data:Select(p10)
+		-- upvalues: Data (copy), Parent4 (upval), LocalPlayer (upval), Humanoid1 (upval), HopperBin (upval), T (upval), Backpack (upval), EquipNewTool (upval), IsEquipped (upval), featureSAToolEquipEnabled (upval)
+		if p10 then return end
+		local Tool = Data.Tool
 		
 		if Tool then
-			if Tool and (Tool:IsA("HopperBin") and Tool.Active or Tool.Parent == Parent4) then
-				if workspace.AuthorityMode == Enum.AuthorityMode.Server and not Tool:IsA("HopperBin") then
+			if IsEquipped(Tool) then
+				if featureSAToolEquipEnabled() and not Tool:IsA("HopperBin") then
 					LocalPlayer:RequestTool(nil)
 				end
 				if Humanoid1 then
@@ -585,10 +580,8 @@ local function MakeSlot(Parent, p2)
 					
 					if HopperBin then
 						HopperBin:ToggleSelect()
-						t[HopperBin]:UpdateEquipView()
+						T[HopperBin]:UpdateEquipView()
 						HopperBin = nil
-						
-						return
 					end
 				end
 			elseif Tool.Parent == Backpack then
@@ -597,7 +590,7 @@ local function MakeSlot(Parent, p2)
 		end
 	end
 	
-	Frame1 = NewGui("TextButton", P14)
+	Frame1 = NewGui("TextButton", p3)
 	Frame1.BackgroundColor3 = _Color3
 	Frame1.BorderColor3 = _Color3_3
 	Frame1.Text = ""
@@ -608,10 +601,10 @@ local function MakeSlot(Parent, p2)
 	Frame1.Draggable = false
 	Frame1.BackgroundTransparency = ScaledPreferredTransparency1
 	Frame1.MouseButton1Click:connect(function()
-		-- upvalues: config (copy)
-		changeSlot(config)
+		-- upvalues: Data (copy)
+		changeSlot(Data)
 	end)
-	config.Frame = Frame1
+	Data.Frame = Frame1
 	local Frame4 = NewGui("Frame", "SelectionObjectClipper")
 	Frame4.Visible = false
 	Frame4.Parent = Frame1
@@ -629,9 +622,9 @@ local function MakeSlot(Parent, p2)
 	TextLabel.Size = UDim2.new(1, -2, 1, -2)
 	TextLabel.Position = UDim2.new(0, 1, 0, 1)
 	TextLabel.Parent = Frame1
-	config.Frame.LayoutOrder = config.Index
+	Data.Frame.LayoutOrder = Data.Index
 	
-	if P14 <= NumberOfHotbarSlots then
+	if p3 <= NumberOfHotbarSlots then
 		Label = NewGui("TextLabel", "ToolTip")
 		Label.TextWrapped = false
 		Label.TextYAlignment = Enum.TextYAlignment.Top
@@ -650,20 +643,20 @@ local function MakeSlot(Parent, p2)
 			Label.Visible = false
 		end)
 		
-		function config.MoveToInventory(p7)
-			-- upvalues: config (copy), NumberOfHotbarSlots (upval), MakeSlot (upval), Parent3 (upval), Parent4 (upval), Humanoid1 (upval), HopperBin (upval), t (upval), Flag3 (upval), Frame (upval)
-			if config.Index <= NumberOfHotbarSlots then
-				local Tool = config.Tool
-				p7:Clear()
+		function Data.MoveToInventory(p10)
+			-- upvalues: Data (copy), NumberOfHotbarSlots (upval), MakeSlot (upval), Parent3 (upval), Parent4 (upval), Humanoid1 (upval), HopperBin (upval), T (upval), Flag3 (upval), Frame (upval), IsEquipped (upval)
+			if Data.Index <= NumberOfHotbarSlots then
+				local Tool = Data.Tool
+				p10:Clear()
 				local Slot = MakeSlot(Parent3)
 				Slot:Fill(Tool)
 				
-				if Tool and (Tool:IsA("HopperBin") and Tool.Active or Tool.Parent == Parent4) and Humanoid1 then
+				if IsEquipped(Tool) and Humanoid1 then
 					Humanoid1:UnequipTools()
 					
 					if HopperBin then
 						HopperBin:ToggleSelect()
-						t[HopperBin]:UpdateEquipView()
+						T[HopperBin]:UpdateEquipView()
 						HopperBin = nil
 					end
 				end
@@ -674,26 +667,26 @@ local function MakeSlot(Parent, p2)
 			end
 		end
 		
-		if P14 < 10 or P14 == NumberOfHotbarSlots then
-			local P14_1: number = P14 < 10 and P14 or 0
+		if p3 < 10 or p3 == NumberOfHotbarSlots then
+			local P14_1: number = p3 < 10 and p3 or 0
 			TextLabel1 = NewGui("TextLabel", "Number")
 			TextLabel1.Text = P14_1
 			TextLabel1.Size = UDim2.new(0.15, 0, 0.15, 0)
 			TextLabel1.Visible = false
 			TextLabel1.Parent = Frame1
 			
-			t1[Value1 + P14_1] = function(p7)
-				-- upvalues: config (copy)
-				config:Select(p7)
+			T1[Value1 + P14_1] = function(p10)
+				-- upvalues: Data (copy)
+				Data:Select(p10)
 			end
 		end
 	end
 	local Position = Frame1.Position
-	local v8 = 0
+	local A = 0
 	local Parent2 = nil
 	Frame1.DragBegin:connect(function(InitialPosition)
-		-- upvalues: t2 (upval), Frame1 (ref), Position (ref), ImageLabel (ref), TextLabel (ref), TextLabel1 (ref), Frame3 (ref), Parent2 (ref), Parent3 (upval), Frame (upval), Frame2 (ref), NewGui (upval)
-		t2[Frame1] = true
+		-- upvalues: T2 (upval), Frame1 (ref), Position (ref), ImageLabel (ref), TextLabel (ref), TextLabel1 (ref), Frame3 (ref), Parent2 (ref), Parent3 (upval), Frame (upval), Frame2 (ref), NewGui (upval)
+		T2[Frame1] = true
 		Position = InitialPosition
 		Frame1.BorderSizePixel = 2
 		Frame1.ZIndex = 2
@@ -707,16 +700,17 @@ local function MakeSlot(Parent, p2)
 		if Frame3 then
 			Frame3.ZIndex = 2
 			
-			for _, child in pairs(Frame3:GetChildren()) do
-				child.ZIndex = 2
+			for _, Child in pairs(Frame3:GetChildren()) do
+				Child.ZIndex = 2
 			end
 		end
 		Parent2 = Frame1.Parent
 		
 		if Parent2 == Parent3 then
 			local _ = Frame1.AbsolutePosition
+			local _UDim2 = UDim2.new(0, Frame1.AbsolutePosition.X - Frame.AbsolutePosition.X, 0, Frame1.AbsolutePosition.Y - Frame.AbsolutePosition.Y)
 			Frame1.Parent = Frame
-			Frame1.Position = UDim2.new(0, Frame1.AbsolutePosition.X - Frame.AbsolutePosition.X, 0, Frame1.AbsolutePosition.Y - Frame.AbsolutePosition.Y)
+			Frame1.Position = _UDim2
 			Frame2 = NewGui("Frame", "FakeSlot")
 			Frame2.LayoutOrder = Frame1.LayoutOrder
 			Frame2.Size = Frame1.Size
@@ -725,7 +719,7 @@ local function MakeSlot(Parent, p2)
 		end
 	end)
 	Frame1.DragStopped:connect(function(X, Y)
-		-- upvalues: Frame2 (ref), Frame1 (ref), Position (ref), Parent2 (ref), ImageLabel (ref), TextLabel (ref), TextLabel1 (ref), Frame3 (ref), t2 (upval), config (copy), Frame (upval), NumberOfHotbarSlots (upval), v8 (ref), v2 (upval), Parent1 (upval), List (upval), Parent4 (upval), Humanoid1 (upval), HopperBin (upval), t (upval), Flag3 (upval)
+		-- upvalues: Frame2 (ref), Frame1 (ref), Position (ref), Parent2 (ref), ImageLabel (ref), TextLabel (ref), TextLabel1 (ref), Frame3 (ref), T2 (upval), Data (copy), Frame (upval), NumberOfHotbarSlots (upval), A (ref), v2 (upval), Parent1 (upval), List (upval), Parent4 (upval), Humanoid1 (upval), HopperBin (upval), T (upval), Flag3 (upval), GetOffset (upval), IsEquipped (upval)
 		if Frame2 then
 			Frame2:Destroy()
 		end
@@ -744,27 +738,27 @@ local function MakeSlot(Parent, p2)
 		if Frame3 then
 			Frame3.ZIndex = 1
 			
-			for _, child in pairs(Frame3:GetChildren()) do
-				child.ZIndex = 1
+			for _, Child in pairs(Frame3:GetChildren()) do
+				Child.ZIndex = 1
 			end
 		end
-		t2[Frame1] = nil
+		T2[Frame1] = nil
 		
-		if not config.Tool then return end
+		if not Data.Tool then return end
 		local Frame4 = Frame
 		local AbsolutePosition = Frame4.AbsolutePosition
 		local AbsoluteSize = Frame4.AbsoluteSize
 		
 		if AbsolutePosition.X < X and (X <= AbsolutePosition.X + AbsoluteSize.X and (AbsolutePosition.Y < Y and Y <= AbsolutePosition.Y + AbsoluteSize.Y)) then
-			if config.Index <= NumberOfHotbarSlots then
-				config:MoveToInventory()
+			if Data.Index <= NumberOfHotbarSlots then
+				Data:MoveToInventory()
 			end
-			if NumberOfHotbarSlots < config.Index and CurrentTime - v8 < 0.5 then
+			if NumberOfHotbarSlots < Data.Index and CurrentTime - A < 0.5 then
 				if v2 then
-					local Tool = config.Tool
-					config:Clear()
+					local Tool = Data.Tool
+					Data:Clear()
 					v2:Fill(Tool)
-					config:Delete()
+					Data:Delete()
 				end
 				CurrentTime = 0
 			end
@@ -774,82 +768,82 @@ local function MakeSlot(Parent, p2)
 			local AbsoluteSize1 = Frame5.AbsoluteSize
 			
 			if AbsolutePosition1.X < X and (X <= AbsolutePosition1.X + AbsoluteSize1.X and (AbsolutePosition1.Y < Y and Y <= AbsolutePosition1.Y + AbsoluteSize1.Y)) then
-				local list = { 1e999, nil }
+				local List1 = { math.huge, nil }
 				
 				for i = 1, NumberOfHotbarSlots do
-					local Entry = List[i]
-					local Frame6 = Entry.Frame
-					local Magnitude = (Frame6.AbsolutePosition + Frame6.AbsoluteSize / 2 - Vector2.new(X, Y)).magnitude
+					local Item = List[i]
+					local Frame6 = Item.Frame
+					local Offset = GetOffset(Frame6, Vector2.new(X, Y))
 					
-					if Magnitude < list[1] then
-						list = { Magnitude, Entry }
+					if Offset < List1[1] then
+						List1 = { Offset, Item }
 					end
 				end
-				local Entry1 = list[2]
+				local Item1 = List1[2]
 				
-				if Entry1 ~= config then
-					config:Swap(Entry1)
+				if Item1 ~= Data then
+					Data:Swap(Item1)
 					
-					if NumberOfHotbarSlots < config.Index then
-						local Tool = config.Tool
+					if NumberOfHotbarSlots < Data.Index then
+						local Tool = Data.Tool
 						
 						if Tool then
-							if Tool and (Tool:IsA("HopperBin") and Tool.Active or Tool.Parent == Parent4) and Humanoid1 then
+							if IsEquipped(Tool) and Humanoid1 then
 								Humanoid1:UnequipTools()
 								
 								if HopperBin then
 									HopperBin:ToggleSelect()
-									t[HopperBin]:UpdateEquipView()
+									T[HopperBin]:UpdateEquipView()
 									HopperBin = nil
 								end
 							end
 							if Flag3 then
-								config.Frame.Visible = false
-								config.Frame.Parent = Frame
+								Data.Frame.Visible = false
+								Data.Frame.Parent = Frame
 							end
 						else
-							config:Delete()
+							Data:Delete()
 						end
 					end
 				end
-			elseif config.Index <= NumberOfHotbarSlots then
-				config:MoveToInventory()
+			elseif Data.Index <= NumberOfHotbarSlots then
+				Data:MoveToInventory()
 			end
 		end
-		v8 = CurrentTime
+		A = CurrentTime
 	end)
 	Frame1.Parent = Parent
-	List[P14] = config
+	List[p3] = Data
 	
-	if NumberOfHotbarSlots < P14 then
+	if NumberOfHotbarSlots < p3 then
 		UpdateScrollingFrameCanvasSize()
 		
 		if Frame.Visible and not Flag3 then
 			ScrollFrame.CanvasPosition = Vector2.new(0, (math.max(0, ScrollFrame.CanvasSize.Y.Offset - ScrollFrame.AbsoluteSize.Y)))
 		end
 	end
-	return config
+	return Data
 end
 
-local _ = function(Value: number)
+local function SetNumberOfHotbarSlots(Value: number)
 	-- upvalues: NumberOfHotbarSlots (ref), List (copy), MakeSlot (copy), Parent1 (ref), v2 (ref), Count (ref), UpdateBackpackLayout (copy)
 	if NumberOfHotbarSlots ~= Value then
 		local NumberOfHotbarSlots1: number = NumberOfHotbarSlots
 		
 		if Value < NumberOfHotbarSlots1 then
 			for i = NumberOfHotbarSlots1, Value + 1, -1 do
-				local Entry = List[i]
+				local Item = List[i]
 				
-				if Entry then
-					Entry:MoveToInventory()
-					Entry:Delete()
+				if Item then
+					Item:MoveToInventory()
+					Item:Delete()
 				end
 			end
 			for i2 = NumberOfHotbarSlots1, Value + 1, -1 do
-				local Entry = List[i2]
+				local Item = List[i2]
 				
-				if not Entry.Tool then
-					Entry:Delete()
+				if not Item.Tool then
+					Item:Delete()
 				end
 			end
 		else
@@ -879,8 +873,8 @@ local _ = function(Value: number)
 		NumberOfHotbarSlots = Value
 		Count = 0
 		
-		for i3 = 1, NumberOfHotbarSlots do
-			if List[i3] and List[i3].Tool then
+		for i = 1, NumberOfHotbarSlots do
+			if List[i] and List[i].Tool then
 				Count += 1
 			end
 		end
@@ -889,30 +883,30 @@ local _ = function(Value: number)
 end
 
 local function OnChildAdded(Child: Tool)
-	-- upvalues: Parent4 (ref), Humanoid1 (ref), CurrentTime (ref), HopperBin (ref), t (copy), Flag1 (ref), LocalPlayer (ref), v2 (ref), MakeSlot (copy), Parent3 (ref), List (copy), Backpack (ref), AdjustHotbarFrames (copy), NumberOfHotbarSlots (ref), Frame (ref), Humanoid (copy)
+	-- upvalues: Parent4 (ref), Humanoid1 (ref), CurrentTime (ref), HopperBin (ref), T (copy), Flag1 (ref), LocalPlayer (ref), v2 (ref), MakeSlot (copy), Parent3 (ref), List (copy), Backpack (ref), AdjustHotbarFrames (copy), NumberOfHotbarSlots (ref), Frame (ref), Humanoid (copy), UnequipAllTools (copy)
 	if Child:IsA("Tool") or Child:IsA("HopperBin") then
 		if Child.Parent == Parent4 then
 			CurrentTime = tick()
 		end
 		if HopperBin and Child.Parent == Parent4 then
 			HopperBin:ToggleSelect()
-			t[HopperBin]:UpdateEquipView()
+			T[HopperBin]:UpdateEquipView()
 			HopperBin = nil
 		end
-		if not Flag1 and Child.Parent == Parent4 and not t[Child] then
+		if not Flag1 and Child.Parent == Parent4 and not T[Child] then
 			local StarterGear = LocalPlayer:FindFirstChild("StarterGear")
 			
 			if StarterGear and StarterGear:FindFirstChild(Child.Name) then
 				Flag1 = true
-				local V46 = v2 or MakeSlot(Parent3)
-				for i = V46.Index, 1, -1 do
-					local Entry1 = List[i]
+				local v7 = v2 or MakeSlot(Parent3)
+				for i = v7.Index, 1, -1 do
+					local Item = List[i]
 					local IDelta = i - 1
 					
 					if IDelta > 0 then
-						List[IDelta]:Swap(Entry1)
+						List[IDelta]:Swap(Item)
 					else
-						Entry1:Fill(Child)
+						Item:Fill(Child)
 					end
 				end
 				for _, Tool in pairs(Parent4:GetChildren()) do
@@ -925,46 +919,36 @@ local function OnChildAdded(Child: Tool)
 				return
 			end
 		end
-		local Entry = t[Child]
+		local Entry = T[Child]
 		
 		if Entry then
 			Entry:UpdateEquipView()
 		else
-			local V46 = v2 or MakeSlot(Parent3)
-			V46:Fill(Child)
+			local v8 = v2 or MakeSlot(Parent3)
+			v8:Fill(Child)
 			
-			if V46.Index <= NumberOfHotbarSlots and not Frame.Visible then
+			if v8.Index <= NumberOfHotbarSlots and not Frame.Visible then
 				AdjustHotbarFrames()
 			end
 			if Child:IsA("HopperBin") and Child.Active then
-				if Humanoid1 then
-					Humanoid1:UnequipTools()
-					
-					if HopperBin then
-						HopperBin:ToggleSelect()
-						t[HopperBin]:UpdateEquipView()
-						HopperBin = nil
-					end
-				end
+				UnequipAllTools()
 				HopperBin = Child
 			end
 		end
 		Humanoid.BackpackItemAdded:Fire()
-		
-		return
 	elseif Child:IsA("Humanoid") and Child.Parent == Parent4 then
 		Humanoid1 = Child
 	end
 end
 
 local function OnChildRemoved(Child)
-	-- upvalues: CurrentTime (ref), Parent4 (ref), Backpack (ref), t (copy), NumberOfHotbarSlots (ref), Frame (ref), AdjustHotbarFrames (copy), HopperBin (ref), Humanoid (copy), List (copy)
+	-- upvalues: CurrentTime (ref), Parent4 (ref), Backpack (ref), T (copy), NumberOfHotbarSlots (ref), Frame (ref), AdjustHotbarFrames (copy), HopperBin (ref), Humanoid (copy), List (copy)
 	if not Child:IsA("Tool") and not Child:IsA("HopperBin") then return end
 	CurrentTime = tick()
 	local Parent = Child.Parent
 	
 	if Parent == Parent4 or Parent == Backpack then return end
-	local Entry = t[Child]
+	local Entry = T[Child]
 	
 	if Entry then
 		Entry:Clear()
@@ -982,9 +966,9 @@ local function OnChildRemoved(Child)
 	local Flag = true
 	
 	for i = NumberOfHotbarSlots + 1, #List do
-		local Entry1 = List[i]
+		local Item = List[i]
 		
-		if not Entry1 or not Entry1.Tool then
+		if not Item or not Item.Tool then
 			continue
 		end
 		Flag = false
@@ -998,42 +982,42 @@ end
 local function OnCharacterAdded(Character)
 	-- upvalues: List (copy), NumberOfHotbarSlots (ref), HopperBin (ref), List2 (ref), Parent4 (ref), OnChildRemoved (copy), OnChildAdded (copy), Backpack (ref), LocalPlayer (ref), AdjustHotbarFrames (copy)
 	for i = #List, 1, -1 do
-		local Entry = List[i]
+		local Item = List[i]
 		
-		if Entry.Tool then
-			Entry:Clear()
+		if Item.Tool then
+			Item:Clear()
 		end
 		if NumberOfHotbarSlots < i then
-			Entry:Delete()
+			Item:Delete()
 		end
 	end
 	HopperBin = nil
 	
-	for _, value in pairs(List2) do
-		value:disconnect()
+	for _, Value in pairs(List2) do
+		Value:disconnect()
 	end
 	List2 = {}
 	Parent4 = Character
 	table.insert(List2, Character.ChildRemoved:connect(OnChildRemoved))
 	table.insert(List2, Character.ChildAdded:connect(OnChildAdded))
 	
-	for _, child in pairs(Character:GetChildren()) do
-		OnChildAdded(child)
+	for _, Child in pairs(Character:GetChildren()) do
+		OnChildAdded(Child)
 	end
 	Backpack = LocalPlayer:WaitForChild("Backpack")
 	table.insert(List2, Backpack.ChildRemoved:connect(OnChildRemoved))
 	table.insert(List2, Backpack.ChildAdded:connect(OnChildAdded))
 	
-	for _, child1 in pairs(Backpack:GetChildren()) do
-		OnChildAdded(child1)
+	for _, Child1 in pairs(Backpack:GetChildren()) do
+		OnChildAdded(Child1)
 	end
 	AdjustHotbarFrames()
 end
 
 local function OnInputBegan(Input, GameProcessed)
-	-- upvalues: Flag2 (ref), v3 (ref), Value2 (copy), t1 (copy), Frame (ref), Humanoid (copy)
+	-- upvalues: Flag2 (ref), v3 (ref), Value2 (copy), T1 (copy), Frame (ref), Humanoid (copy)
 	if Input.UserInputType == Enum.UserInputType.Keyboard and not Flag2 and (v3 or Input.KeyCode.Value == Value2) then
-		local Entry: (any) -> () = t1[Input.KeyCode.Value]
+		local Entry: (any) -> () = T1[Input.KeyCode.Value]
 		
 		if Entry then
 			Entry(GameProcessed)
@@ -1069,155 +1053,130 @@ function unbindAllGamepadEquipActions()
 	ContextActionService:UnbindAction("RBXCloseInventory")
 end
 
-local _ = function(Visible, p7)
+local function setHotbarVisibility(Visible, p10)
 	-- upvalues: NumberOfHotbarSlots (ref), List (copy)
 	for i = 1, NumberOfHotbarSlots do
-		local Entry = List[i]
+		local Item = List[i]
 		
-		if Entry and Entry.Frame and (p7 or Entry.Tool) then
-			Entry.Frame.Visible = Visible
+		if Item and Item.Frame and (p10 or Item.Tool) then
+			Item.Frame.Visible = Visible
 		end
 	end
 end
 
 local function getInputDirection(Input): Vector2
 	-- upvalues: _Vector2 (ref)
-	local v9: number = if Input.UserInputState == Enum.UserInputState.End then -1 else 1
+	local A: number = if Input.UserInputState == Enum.UserInputState.End then -1 else 1
 	
 	if Input.KeyCode == Enum.KeyCode.Thumbstick1 then
 		local Magnitude: number = Input.Position.magnitude
 		_Vector2 = if Magnitude > 0.98 then Vector2.new(Input.Position.x / Magnitude, -Input.Position.y / Magnitude) else Vector2.new(0, 0)
 	elseif Input.KeyCode == Enum.KeyCode.DPadLeft then
-		_Vector2 = Vector2.new(_Vector2.x - v9 * 1, _Vector2.y)
+		_Vector2 = Vector2.new(_Vector2.x - A * 1, _Vector2.y)
 	elseif Input.KeyCode == Enum.KeyCode.DPadRight then
-		_Vector2 = Vector2.new(_Vector2.x + v9 * 1, _Vector2.y)
+		_Vector2 = Vector2.new(_Vector2.x + A * 1, _Vector2.y)
 	elseif Input.KeyCode == Enum.KeyCode.DPadUp then
-		_Vector2 = Vector2.new(_Vector2.x, _Vector2.y - v9 * 1)
+		_Vector2 = Vector2.new(_Vector2.x, _Vector2.y - A * 1)
 	elseif Input.KeyCode == Enum.KeyCode.DPadDown then
-		_Vector2 = Vector2.new(_Vector2.x, _Vector2.y + v9 * 1)
+		_Vector2 = Vector2.new(_Vector2.x, _Vector2.y + A * 1)
 	else
 		_Vector2 = Vector2.new(0, 0)
 	end
 	return _Vector2
 end
 
-local _ = function(_, _, Input)
-	-- upvalues: getInputDirection (copy), NumberOfHotbarSlots (ref), List (copy), Humanoid1 (ref), HopperBin (ref), t (copy)
+local function _(_, _, Input)
+	-- upvalues: getInputDirection (copy), NumberOfHotbarSlots (ref), List (copy), Humanoid1 (ref), HopperBin (ref), T (copy), UnequipAllTools (copy)
 	local InputDirection = getInputDirection(Input)
 	
 	if InputDirection == Vector2.new(0, 0) then return end
-	local AngleDelta = math.atan2(InputDirection.y, InputDirection.x) - -1.5707963267948966
+	local AngleDelta = math.atan2(InputDirection.y, InputDirection.x) - -(math.pi / 2)
 	
 	if AngleDelta < 0 then
-		AngleDelta += 6.283185307179586
+		AngleDelta += math.tau
 	end
-	local Floored = math.floor(AngleDelta / 0.7853981633974483 + 1 + 0.5)
+	local FlooredAngleDelta = math.floor(AngleDelta / math.pi / 4 + 1 + 0.5)
 	
-	if NumberOfHotbarSlots < Floored then
-		Floored = 1
+	if NumberOfHotbarSlots < FlooredAngleDelta then
+		FlooredAngleDelta = 1
 	end
-	if Floored > 0 then
-		local Entry = List[Floored]
+	if FlooredAngleDelta > 0 then
+		local Item = List[FlooredAngleDelta]
 		
-		if Entry and Entry.Tool and not Entry:IsEquipped() then
-			Entry:Select()
-			
-			return
+		if Item and Item.Tool and not Item:IsEquipped() then
+			Item:Select()
 		end
-	elseif Humanoid1 then
-		Humanoid1:UnequipTools()
-		
-		if HopperBin then
-			HopperBin:ToggleSelect()
-			t[HopperBin]:UpdateEquipView()
-			HopperBin = nil
-		end
+	else
+		UnequipAllTools()
 	end
 end
 
 function changeToolFunc(_, UserInputState, Input1)
-	-- upvalues: Input (ref), CurrentTime1 (ref), Humanoid1 (ref), HopperBin (ref), t (copy), NumberOfHotbarSlots (ref), List (copy), v5 (ref)
+	-- upvalues: Input (ref), CurrentTime1 (ref), Humanoid1 (ref), HopperBin (ref), T (copy), NumberOfHotbarSlots (ref), List (copy), v4 (ref), UnequipAllTools (copy)
 	if UserInputState ~= Enum.UserInputState.Begin then return end
-	if not Input or (Input.KeyCode ~= Enum.KeyCode.ButtonR1 or Input1.KeyCode ~= Enum.KeyCode.ButtonL1) and (Input.KeyCode ~= Enum.KeyCode.ButtonL1 or Input1.KeyCode ~= Enum.KeyCode.ButtonR1) or tick() - CurrentTime1 > 0.06 then
+	if Input and (Input.KeyCode == Enum.KeyCode.ButtonR1 and Input1.KeyCode == Enum.KeyCode.ButtonL1 or Input.KeyCode == Enum.KeyCode.ButtonL1 and Input1.KeyCode == Enum.KeyCode.ButtonR1) and tick() - CurrentTime1 <= 0.06 then
+		UnequipAllTools()
+		Input = Input1
+		CurrentTime1 = tick()
+	else
 		Input = Input1
 		CurrentTime1 = tick()
 		delay(0.06, function()
-			-- upvalues: Input (upval), Input1 (copy), NumberOfHotbarSlots (upval), List (upval), Humanoid1 (upval), HopperBin (upval), t (upval), v5 (upval)
+			-- upvalues: Input (upval), Input1 (copy), NumberOfHotbarSlots (upval), List (upval), Humanoid1 (upval), HopperBin (upval), T (upval), v4 (upval), UnequipAllTools (upval)
 			if Input ~= Input1 then return end
-			local Amount: number = if Input1.KeyCode == Enum.KeyCode.ButtonL1 then -1 else 1
+			local A: number = if Input1.KeyCode == Enum.KeyCode.ButtonL1 then -1 else 1
 			for i = 1, NumberOfHotbarSlots do
 				if not List[i]:IsEquipped() then
 					continue
 				end
-				local NewAmount = Amount + i
+				local NewI = A + i
 				local Flag = false
 				
-				if NumberOfHotbarSlots < NewAmount then
-					NewAmount = 1
+				if NumberOfHotbarSlots < NewI then
+					NewI = 1
 					Flag = true
-				elseif NewAmount < 1 then
-					NewAmount = NumberOfHotbarSlots
+				elseif NewI < 1 then
+					NewI = NumberOfHotbarSlots
 					Flag = true
 				end
-				local Total: number = NewAmount
-				while not List[NewAmount].Tool do
-					NewAmount += Amount
+				local Total: number = NewI
+				while not List[NewI].Tool do
+					NewI += A
 					
-					if NewAmount == Total then return end
-					if NumberOfHotbarSlots < NewAmount then
-						NewAmount = 1
+					if NewI == Total then return end
+					if NumberOfHotbarSlots < NewI then
+						NewI = 1
 						Flag = true
-					elseif NewAmount < 1 then
-						NewAmount = NumberOfHotbarSlots
+					elseif NewI < 1 then
+						NewI = NumberOfHotbarSlots
 						Flag = true
 					end
 				end
 				if not Flag then
-					List[NewAmount]:Select()
+					List[NewI]:Select()
 					
 					return
 				end
-				if Humanoid1 then
-					Humanoid1:UnequipTools()
-					
-					if HopperBin then
-						HopperBin:ToggleSelect()
-						t[HopperBin]:UpdateEquipView()
-						HopperBin = nil
-					end
-				end
-				v5 = nil
+				UnequipAllTools()
+				v4 = nil
 				
 				return
 			end
-			if v5 and v5.Tool then
-				v5:Select()
+			if v4 and v4.Tool then
+				v4:Select()
 				
 				return
 			end
-			local NumberOfHotbarSlots1 = Amount == -1 and NumberOfHotbarSlots or 1
-			local NumberOfHotbarSlots2 = if Amount == -1 then 1 else NumberOfHotbarSlots
-			for i1 = NumberOfHotbarSlots1, NumberOfHotbarSlots2, Amount do
-				if List[i1].Tool then
-					List[i1]:Select()
+			local NumberOfHotbarSlots1 = A == -1 and NumberOfHotbarSlots or 1
+			local NumberOfHotbarSlots2 = if A == -1 then 1 else NumberOfHotbarSlots
+			for i = NumberOfHotbarSlots1, NumberOfHotbarSlots2, A do
+				if List[i].Tool then
+					List[i]:Select()
 					break
 				end
 			end
 		end)
-		
-		return
 	end
-	if Humanoid1 then
-		Humanoid1:UnequipTools()
-		
-		if HopperBin then
-			HopperBin:ToggleSelect()
-			t[HopperBin]:UpdateEquipView()
-			HopperBin = nil
-		end
-	end
-	Input = Input1
-	CurrentTime1 = tick()
 end
 
 function getGamepadSwapSlot()
@@ -1265,8 +1224,6 @@ function changeSlot(GamepadSwapSlot)
 					GuiService.SelectedCoreObject = GamepadSwapSlot.Frame
 				end
 				GamepadSwapSlot1:Delete()
-				
-				return
 			end
 		end
 	else
@@ -1277,7 +1234,7 @@ end
 
 function enableGamepadInventoryControl()
 	-- upvalues: Frame (ref), Humanoid (copy), ContextActionService (copy), v102 (copy), GuiService (copy), Parent1 (ref)
-	local function v246(_, InputState, _)
+	local function v248(_, InputState, _)
 		-- upvalues: Frame (upval), Humanoid (upval)
 		if InputState ~= Enum.UserInputState.Begin then return end
 		if getGamepadSwapSlot() then
@@ -1285,8 +1242,6 @@ function enableGamepadInventoryControl()
 			
 			if GamepadSwapSlot then
 				GamepadSwapSlot.Frame.BorderSizePixel = 0
-				
-				return
 			end
 		elseif Frame.Visible then
 			Humanoid.OpenClose()
@@ -1294,7 +1249,7 @@ function enableGamepadInventoryControl()
 	end
 	
 	ContextActionService:BindAction("RBXBackpackHasGamepadFocus", v102, false, Enum.UserInputType.Gamepad1)
-	ContextActionService:BindAction("RBXCloseInventory", v246, false, Enum.KeyCode.ButtonB, Enum.KeyCode.ButtonStart)
+	ContextActionService:BindAction("RBXCloseInventory", v248, false, Enum.KeyCode.ButtonB, Enum.KeyCode.ButtonStart)
 	GuiService.SelectedCoreObject = Parent1:FindFirstChild("1")
 end
 
@@ -1303,10 +1258,10 @@ function disableGamepadInventoryControl()
 	unbindAllGamepadEquipActions()
 	
 	for i = 1, NumberOfHotbarSlots do
-		local Entry = List[i]
+		local Item = List[i]
 		
-		if Entry and Entry.Frame then
-			Entry.Frame.BorderSizePixel = 0
+		if Item and Item.Frame then
+			Item.Frame.BorderSizePixel = 0
 		end
 	end
 	if GuiService.SelectedCoreObject and GuiService.SelectedCoreObject:IsDescendantOf(Parent) then
@@ -1314,7 +1269,7 @@ function disableGamepadInventoryControl()
 	end
 end
 
-local _ = function()
+local function bindBackpackHotbarAction()
 	-- upvalues: v3 (ref), Flag (ref), ContextActionService (copy)
 	if v3 and not Flag then
 		Flag = true
@@ -1322,7 +1277,7 @@ local _ = function()
 	end
 end
 
-local _ = function()
+local function unbindBackpackHotbarAction()
 	-- upvalues: Flag (ref), ContextActionService (copy)
 	disableGamepadInventoryControl()
 	Flag = false
@@ -1360,34 +1315,32 @@ end
 local function OnCoreGuiChanged(CoreGuiType, Enabled)
 	-- upvalues: v1 (ref), v3 (ref), FFlagMountCoreGuiBackpackModule (copy), Parent (ref), RobloxGui (copy), List1 (copy), GuiService (copy), Count (ref), Flag (ref), ContextActionService (copy)
 	if CoreGuiType == Enum.CoreGuiType.Backpack or CoreGuiType == Enum.CoreGuiType.All then
-		local V45 = Enabled and v1
-		v3 = V45
+		local v9 = Enabled and v1
+		v3 = v9
 		
 		if FFlagMountCoreGuiBackpackModule then
-			if V45 then
+			if v9 then
 				Parent.Parent = RobloxGui
 			else
 				Parent.Parent = nil
 			end
 		else
-			Parent.Visible = V45
+			Parent.Visible = v9
 		end
-		for _, value in pairs(List1) do
-			if V45 then
-				GuiService:AddKey(value)
+		for _, Value in pairs(List1) do
+			if v9 then
+				GuiService:AddKey(Value)
 			else
-				GuiService:RemoveKey(value)
+				GuiService:RemoveKey(Value)
 			end
 		end
-		if not V45 then
+		if not v9 then
 			disableGamepadInventoryControl()
 			Flag = false
 			ContextActionService:UnbindAction("RBXHotbarEquip")
 		elseif Count >= 1 and v3 and not Flag then
 			Flag = true
 			ContextActionService:BindAction("RBXHotbarEquip", changeToolFunc, false, Enum.KeyCode.ButtonL1, Enum.KeyCode.ButtonR1)
-			
-			return
 		end
 	end
 end
@@ -1424,8 +1377,8 @@ end
 Parent1 = NewGui("Frame", "Hotbar")
 Parent1.Parent = Parent
 
-for i1 = 1, NumberOfHotbarSlots do
-	local Slot = MakeSlot(Parent1, i1)
+for i = 1, NumberOfHotbarSlots do
+	local Slot = MakeSlot(Parent1, i)
 	Slot.Frame.Visible = false
 	
 	if not v2 then
@@ -1502,8 +1455,8 @@ ScrollUpButton.Size = UDim2.new(0, 34, 0, 34)
 ScrollUpButton.Position = UDim2.new(0.5, -ScrollUpButton.Size.X.Offset / 2, 0, 43)
 ScrollUpButton.Icon.Position -= UDim2.new(0, 0, 0, 2)
 ScrollUpButton.MouseButton1Click:connect(function()
-	-- upvalues: ScrollFrame (ref), XOffset (ref)
-	ScrollFrame.CanvasPosition = Vector2.new(ScrollFrame.CanvasPosition.X, (math.min(ScrollFrame.CanvasSize.Y.Offset - ScrollFrame.AbsoluteWindowSize.Y, (math.max(0, ScrollFrame.CanvasPosition.Y - (XOffset + 5))))))
+	-- upvalues: ScrollFrame (ref), XOffset (ref), Clamp (copy)
+	ScrollFrame.CanvasPosition = Vector2.new(ScrollFrame.CanvasPosition.X, Clamp(0, ScrollFrame.CanvasSize.Y.Offset - ScrollFrame.AbsoluteWindowSize.Y, ScrollFrame.CanvasPosition.Y - (XOffset + 5)))
 end)
 ScrollDownButton = MakeVRRoundButton("ScrollDownButton", "rbxasset://textures/ui/Backpack/ScrollUpArrow.png")
 ScrollDownButton.Rotation = 180
@@ -1511,12 +1464,12 @@ ScrollDownButton.Icon.Position -= UDim2.new(0, 0, 0, 2)
 ScrollDownButton.Size = UDim2.new(0, 34, 0, 34)
 ScrollDownButton.Position = UDim2.new(0.5, -ScrollDownButton.Size.X.Offset / 2, 1, -ScrollDownButton.Size.Y.Offset - 3)
 ScrollDownButton.MouseButton1Click:connect(function()
-	-- upvalues: ScrollFrame (ref), XOffset (ref)
-	ScrollFrame.CanvasPosition = Vector2.new(ScrollFrame.CanvasPosition.X, (math.min(ScrollFrame.CanvasSize.Y.Offset - ScrollFrame.AbsoluteWindowSize.Y, (math.max(0, ScrollFrame.CanvasPosition.Y + (XOffset + 5))))))
+	-- upvalues: ScrollFrame (ref), XOffset (ref), Clamp (copy)
+	ScrollFrame.CanvasPosition = Vector2.new(ScrollFrame.CanvasPosition.X, Clamp(0, ScrollFrame.CanvasSize.Y.Offset - ScrollFrame.AbsoluteWindowSize.Y, ScrollFrame.CanvasPosition.Y + (XOffset + 5)))
 end)
-ScrollFrame.Changed:connect(function(p8)
+ScrollFrame.Changed:connect(function(p11)
 	-- upvalues: ScrollFrame (ref), ScrollUpButton (ref), ScrollDownButton (ref)
-	if p8 == "AbsoluteWindowSize" or p8 == "CanvasPosition" or p8 == "CanvasSize" then
+	if p11 == "AbsoluteWindowSize" or p11 == "CanvasPosition" or p11 == "CanvasSize" then
 		local IsYBelow = ScrollFrame.CanvasPosition.Y < ScrollFrame.CanvasSize.Y.Offset - ScrollFrame.AbsoluteWindowSize.Y
 		ScrollUpButton.Visible = ScrollFrame.CanvasPosition.Y ~= 0
 		ScrollDownButton.Visible = IsYBelow
@@ -1531,7 +1484,7 @@ local Frame11 = CreateFunction("Frame")({
 	Parent = Parent
 })
 
-local function addGamepadHint(p8, p9, Text)
+local function addGamepadHint(Str, Str1, Text)
 	-- upvalues: CreateFunction (copy), Frame11 (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy)
 	local Parent = CreateFunction("Frame")({
 		Name = "HintFrame",
@@ -1544,7 +1497,7 @@ local function addGamepadHint(p8, p9, Text)
 		Name = "HintImage",
 		BackgroundTransparency = 1,
 		Size = NoFFlagResponsiveUnitsDeprecateTenFoot and UDim2.new(0, 90, 0, 90) or UDim2.new(0, 60, 0, 60),
-		Image = NoFFlagResponsiveUnitsDeprecateTenFoot and p9 or p8,
+		Image = NoFFlagResponsiveUnitsDeprecateTenFoot and Str1 or Str,
 		Parent = Parent
 	})
 	local Label = CreateFunction("TextLabel")({
@@ -1577,9 +1530,9 @@ local function resizeGamepadHintsFrame()
 	end
 	local XRatio = (Frame11.AbsoluteSize.X - NewOffset) / (#Children - 1)
 	
-	for i1 = 1, #Children do
-		Children[i1].Position = i1 == 1 and UDim2.new(0, 0, 0, 0) or UDim2.new(0, Children[i1 - 1].Position.X.Offset + Children[i1 - 1].Size.X.Offset + XRatio, 0, 0)
-		Children[i1].Size = UDim2.new(0, Children[i1].HintText.Position.X.Offset + Children[i1].HintText.TextBounds.X, 1, -5)
+	for i = 1, #Children do
+		Children[i].Position = i == 1 and UDim2.new(0, 0, 0, 0) or UDim2.new(0, Children[i - 1].Position.X.Offset + Children[i - 1].Size.X.Offset + XRatio, 0, 0)
+		Children[i].Size = UDim2.new(0, Children[i].HintText.Position.X.Offset + Children[i].HintText.TextBounds.X, 1, -5)
 	end
 end
 
@@ -1593,7 +1546,7 @@ Frame2.Size = UDim2.new(0, 190, 0, 30)
 Frame2.Position = UDim2.new(1, -Frame2.Size.X.Offset - 5, 0, 5)
 Frame2.Parent = Frame
 local TextBox = NewGui("TextBox", "TextBox")
-TextBox.Text = InGameUnknownNamespaceBACKPACKSEARCH
+TextBox.Text = InGameUnknownNamespaceBackpackSearch
 TextBox.ClearTextOnFocus = false
 TextBox.FontSize = Enum.FontSize.Size24
 TextBox.TextXAlignment = Enum.TextXAlignment.Left
@@ -1616,18 +1569,18 @@ TextButton1.Parent = Frame2
 
 local function search()
 	-- upvalues: TextBox (copy), NumberOfHotbarSlots (ref), List (copy), Frame (ref), Flag3 (ref), Parent3 (ref), ScrollFrame (ref), UpdateScrollingFrameCanvasSize (copy), TextButton1 (copy)
-	local t = {}
+	local T = {}
 	
 	for Text in TextBox.Text:gmatch("%S+") do
-		t[Text:lower()] = true
+		T[Text:lower()] = true
 	end
 	local List1 = {}
 	
 	for i = NumberOfHotbarSlots + 1, #List do
-		local Entry = List[i]
-		table.insert(List1, { Entry, (Entry:CheckTerms(t)) })
-		Entry.Frame.Visible = false
-		Entry.Frame.Parent = Frame
+		local Item = List[i]
+		table.insert(List1, { Item, (Item:CheckTerms(T)) })
+		Item.Frame.Visible = false
+		Item.Frame.Parent = Frame
 	end
 	table.sort(List1, function(Entry1, Entry): boolean
 		return Entry[2] < Entry1[2]
@@ -1635,13 +1588,13 @@ local function search()
 	Flag3 = true
 	local Count = 0
 	
-	for _, value in ipairs(List1) do
-		local v9 = value[1]
+	for _, Value in ipairs(List1) do
+		local v10 = Value[1]
 		
-		if value[2] > 0 then
-			v9.Frame.Visible = true
-			v9.Frame.Parent = Parent3
-			v9.Frame.LayoutOrder = NumberOfHotbarSlots + Count
+		if Value[2] > 0 then
+			v10.Frame.Visible = true
+			v10.Frame.Parent = Parent3
+			v10.Frame.LayoutOrder = NumberOfHotbarSlots + Count
 			Count += 1
 		end
 	end
@@ -1656,51 +1609,51 @@ local function clearResults()
 		Flag3 = false
 		
 		for i = NumberOfHotbarSlots + 1, #List do
-			local Entry = List[i]
-			Entry.Frame.LayoutOrder = Entry.Index
-			Entry.Frame.Parent = Parent3
-			Entry.Frame.Visible = true
+			local Item = List[i]
+			Item.Frame.LayoutOrder = Item.Index
+			Item.Frame.Parent = Parent3
+			Item.Frame.Visible = true
 		end
 		TextButton1.ZIndex = 0
 	end
 	UpdateScrollingFrameCanvasSize()
 end
 
-local function reset()
-	-- upvalues: clearResults (copy), TextBox (copy), InGameUnknownNamespaceBACKPACKSEARCH (ref)
+local function reset() --[[ Line: 1718 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: clearResults (copy), TextBox (copy), InGameUnknownNamespaceBackpackSearch (ref)
 	clearResults()
-	TextBox.Text = InGameUnknownNamespaceBACKPACKSEARCH
+	TextBox.Text = InGameUnknownNamespaceBackpackSearch
 end
 
-local function onChanged(p8)
-	-- upvalues: TextBox (copy), clearResults (copy), InGameUnknownNamespaceBACKPACKSEARCH (ref), search (copy), TextButton1 (copy)
-	if p8 == "Text" then
+local function onChanged(p11)
+	-- upvalues: TextBox (copy), clearResults (copy), InGameUnknownNamespaceBackpackSearch (ref), search (copy), TextButton1 (copy)
+	if p11 == "Text" then
 		local Text = TextBox.Text
 		
 		if Text == "" then
 			clearResults()
-		elseif Text ~= InGameUnknownNamespaceBACKPACKSEARCH then
+		elseif Text ~= InGameUnknownNamespaceBackpackSearch then
 			search()
 		end
-		TextButton1.Visible = Text ~= "" and Text ~= InGameUnknownNamespaceBACKPACKSEARCH
+		TextButton1.Visible = Text ~= "" and Text ~= InGameUnknownNamespaceBackpackSearch
 	end
 end
 
 local function focusLost(EnterPressed)
-	-- upvalues: search (copy), TextBox (copy), InGameUnknownNamespaceBACKPACKSEARCH (ref)
+	-- upvalues: search (copy), TextBox (copy), InGameUnknownNamespaceBackpackSearch (ref)
 	if EnterPressed then
 		search()
 		
 		return
 	end
 	if TextBox.Text == "" then
-		TextBox.Text = InGameUnknownNamespaceBACKPACKSEARCH
+		TextBox.Text = InGameUnknownNamespaceBackpackSearch
 	end
 end
 
 TextBox.Focused:connect(function()
-	-- upvalues: TextBox (copy), InGameUnknownNamespaceBACKPACKSEARCH (ref)
-	if TextBox.Text == InGameUnknownNamespaceBACKPACKSEARCH then
+	-- upvalues: TextBox (copy), InGameUnknownNamespaceBackpackSearch (ref)
+	if TextBox.Text == InGameUnknownNamespaceBackpackSearch then
 		TextBox.Text = ""
 	end
 end)
@@ -1708,20 +1661,18 @@ TextButton1.MouseButton1Click:connect(reset)
 TextBox.Changed:connect(onChanged)
 TextBox.FocusLost:connect(focusLost)
 Humanoid.StateChanged.Event:connect(function(Modal)
-	-- upvalues: TextButton1 (copy), clearResults (copy), TextBox (copy), InGameUnknownNamespaceBACKPACKSEARCH (ref)
+	-- upvalues: TextButton1 (copy), clearResults (copy), TextBox (copy), InGameUnknownNamespaceBackpackSearch (ref), reset (copy)
 	TextButton1.Modal = Modal
 	
 	if not Modal then
-		clearResults()
-		TextBox.Text = InGameUnknownNamespaceBACKPACKSEARCH
+		reset()
 	end
 end)
 
-t1[Enum.KeyCode.Escape.Value] = function(p8)
-	-- upvalues: clearResults (copy), TextBox (copy), InGameUnknownNamespaceBACKPACKSEARCH (ref), Frame (ref), Humanoid (copy)
-	if p8 then
-		clearResults()
-		TextBox.Text = InGameUnknownNamespaceBACKPACKSEARCH
+T1[Enum.KeyCode.Escape.Value] = function(p11)
+	-- upvalues: clearResults (copy), TextBox (copy), InGameUnknownNamespaceBackpackSearch (ref), Frame (ref), Humanoid (copy), reset (copy)
+	if p11 then
+		reset()
 		
 		return
 	end
@@ -1734,8 +1685,6 @@ UserInputService.LastInputTypeChanged:connect(function(LastInputType)
 	-- upvalues: VRService (copy), Frame2 (copy)
 	if LastInputType == Enum.UserInputType.Gamepad1 and not VRService.VREnabled then
 		Frame2.Visible = false
-		
-		return
 	else
 		Frame2.Visible = true
 	end
@@ -1754,8 +1703,8 @@ local function v131(_, InputState, _)
 end
 
 local function openClose()
-	-- upvalues: t2 (copy), Frame (ref), AdjustHotbarFrames (copy), Parent1 (ref), NumberOfHotbarSlots (ref), List (copy), Flag4 (ref), config (copy), UserInputService (copy), resizeGamepadHintsFrame (copy), Frame11 (copy), ContextActionService (copy), v131 (copy), Humanoid (copy)
-	if not next(t2) then
+	-- upvalues: T2 (copy), Frame (ref), AdjustHotbarFrames (copy), Parent1 (ref), NumberOfHotbarSlots (ref), List (copy), Flag4 (ref), Set (copy), UserInputService (copy), resizeGamepadHintsFrame (copy), Frame11 (copy), ContextActionService (copy), v131 (copy), Humanoid (copy)
+	if not next(T2) then
 		Frame.Visible = not Frame.Visible
 		local Visible = Frame.Visible
 		AdjustHotbarFrames()
@@ -1767,7 +1716,7 @@ local function openClose()
 	end
 	if Frame.Visible then
 		if Flag4 then
-			if config[UserInputService:GetLastInputType()] then
+			if Set[UserInputService:GetLastInputType()] then
 				resizeGamepadHintsFrame()
 				Frame11.Visible = true
 			end
@@ -1788,12 +1737,10 @@ local function openClose()
 	Humanoid.StateChanged:Fire(Frame.Visible)
 end
 
-t1[Value] = function()
+T1[Value] = function()
 	-- upvalues: GuiService (copy), openClose (copy)
 	if not GuiService.MenuIsOpen then
 		openClose()
-		
-		return
 	end
 end
 
@@ -1821,14 +1768,14 @@ UserInputService.TextBoxFocusReleased:connect(function()
 	Flag2 = false
 end)
 
-t1[Value2] = function()
-	-- upvalues: HopperBin (ref), Humanoid1 (ref), t (copy)
+T1[Value2] = function()
+	-- upvalues: HopperBin (ref), Humanoid1 (ref), T (copy)
 	if HopperBin and Humanoid1 then
 		Humanoid1:UnequipTools()
 		
 		if HopperBin then
 			HopperBin:ToggleSelect()
-			t[HopperBin]:UpdateEquipView()
+			T[HopperBin]:UpdateEquipView()
 			HopperBin = nil
 		end
 	end
@@ -1836,8 +1783,8 @@ end
 
 UserInputService.Changed:connect(OnUISChanged)
 local NoVREnabled: boolean = UserInputService.KeyboardEnabled and not VRService.VREnabled
-for i2 = 1, NumberOfHotbarSlots do
-	List[i2]:TurnNumber(NoVREnabled)
+for i = 1, NumberOfHotbarSlots do
+	List[i]:TurnNumber(NoVREnabled)
 end
 if UserInputService:GetGamepadConnected(Enum.UserInputType.Gamepad1) then
 	gamepadConnected()
@@ -1860,12 +1807,12 @@ function Humanoid:TopbarEnabledChanged(TopBarCoreGuiEnabled)
 end
 
 if FFlagTopBarSignalizeSetCores then
-	Humanoid.disposeEffect = SignalsModule.createEffect(function(p8)
+	Humanoid.disposeEffect = SignalsModule.createEffect(function(p11)
 		-- upvalues: InExperienceTopBarModule (copy), Humanoid (copy)
 		local GetTopBarStoreFunction = InExperienceTopBarModule.Stores.GetTopBarStore
 		
 		if GetTopBarStoreFunction then
-			Humanoid:TopbarEnabledChanged(GetTopBarStoreFunction(p8).getTopBarCoreGuiEnabled(p8))
+			Humanoid:TopbarEnabledChanged(GetTopBarStoreFunction(p11).getTopBarCoreGuiEnabled(p11))
 		end
 	end)
 end
@@ -1876,14 +1823,12 @@ OnCoreGuiChanged(Backpack1, StarterGui:GetCoreGuiEnabled(Backpack1))
 OnCoreGuiChanged(Health, StarterGui:GetCoreGuiEnabled(Health))
 
 if EnableHotbarHide then
-	SettingsShowSignal:connect(function(p8)
+	SettingsShowSignal:connect(function(p11)
 		-- upvalues: Humanoid (copy), AdjustHotbarFrames (copy)
-		if not p8 then
+		if not p11 then
 			AdjustHotbarFrames(false)
 		elseif Humanoid.IsHotbarVisible then
 			AdjustHotbarFrames(true)
-			
-			return
 		end
 	end)
 end
@@ -1893,20 +1838,21 @@ GuiService.MenuOpened:Connect(function()
 		Humanoid.OpenClose()
 	end
 end)
-InExperienceAppChatModalModule.default.visibilitySignal.Event:Connect(function(p8)
+InExperienceAppChatModalModule.default.visibilitySignal.Event:Connect(function(p11)
 	-- upvalues: Humanoid (copy)
-	if p8 and Humanoid.IsOpen then
+	if p11 and Humanoid.IsOpen then
 		Humanoid.OpenClose()
 	end
 end)
 UserGameSettings:GetPropertyChangedSignal("PreferredTransparency"):connect(function()
 	-- upvalues: UserGameSettings (copy), ScaledPreferredTransparency (ref), Frame (ref), ScaledPreferredTransparency1 (ref), List (copy), ScaledPreferredTransparency2 (ref), Frame2 (copy)
+	local PreferredTransparency: number = UserGameSettings.PreferredTransparency
 	ScaledPreferredTransparency = 0.5 * UserGameSettings.PreferredTransparency
 	Frame.BackgroundTransparency = ScaledPreferredTransparency
-	ScaledPreferredTransparency1 = 0.5 * UserGameSettings.PreferredTransparency
+	ScaledPreferredTransparency1 = 0.5 * PreferredTransparency
 	
-	for _, value in ipairs(List) do
-		value.Frame.BackgroundTransparency = ScaledPreferredTransparency1
+	for _, Value in ipairs(List) do
+		Value.Frame.BackgroundTransparency = ScaledPreferredTransparency1
 	end
 	ScaledPreferredTransparency2 = 0.15 * UserGameSettings.PreferredTransparency
 	Frame2.BackgroundTransparency = ScaledPreferredTransparency2

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local CoreGui = game:GetService("CoreGui")
 local LocalizationModule = require(Parent1.Localization)
@@ -19,12 +22,13 @@ local TooltipOrientation = UIBloxModule.App.Dialog.Enum.TooltipOrientation
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local WithTooltipFunction = UIBloxModule.App.Dialog.TooltipV2.withTooltip
 local CaptureManagerOpenedModule = require(Parent.Actions.CaptureManagerOpened)
+local CapturesPolicyModule = require(Parent.App.CapturesPolicy)
 local ConstantsModule = require(Parent.Constants)
 local EventNamesModule = require(Parent.Analytics.EventNames)
 local GetCaptureStorageUsageModule = require(Parent.Utils.getCaptureStorageUsage)
 local UsePingLazyRenderResizingModule = require(Parent.Hooks.usePingLazyRenderResizing)
 
-return (require(Parent.App.CapturesPolicy).connect(function(p1)
+return (CapturesPolicyModule.connect(function(p1)
 	return {
 		enableCapturesBulkManagement = p1.enableCapturesBulkManagement()
 	}
@@ -141,7 +145,7 @@ end)(function(Frame)
 					active = UseStateResult
 				}, function(Callback)
 					-- upvalues: UseStateResult2 (copy), ReactModule (upval), Interactable (upval), UseResult1 (copy), ImageSetLabel (upval), Images (upval)
-					local function v35(p1)
+					local function v36(p1)
 						-- upvalues: UseStateResult2 (upval), Callback (copy)
 						UseStateResult2(false)
 						Callback(p1)
@@ -153,8 +157,8 @@ end)(function(Frame)
 						LayoutOrder = 2,
 						Position = UDim2.fromScale(1, 0.5),
 						Size = UDim2.fromOffset(16, 16),
-						[ReactModule.Change.AbsolutePosition] = v35,
-						[ReactModule.Change.AbsoluteSize] = v35,
+						[ReactModule.Change.AbsolutePosition] = v36,
+						[ReactModule.Change.AbsoluteSize] = v36,
 						[ReactModule.Event.Activated] = UseResult1
 					}, {
 						InfoIcon = ReactModule.createElement(ImageSetLabel, {

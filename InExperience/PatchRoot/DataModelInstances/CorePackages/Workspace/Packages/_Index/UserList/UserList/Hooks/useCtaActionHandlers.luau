@@ -1,17 +1,23 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local GuiService = game:GetService("GuiService")
 local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
 local ReactModule = require(Parent.React)
 local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnalytics
+local RoactUtilsModule = require(Parent.RoactUtils)
+local LocalizationModule = require(Parent.Localization)
+local SocialCommonModule = require(Parent.SocialCommon)
 local EnumsModule = require(UserList.Common.Enums)
-local EnteredChatFromEntryPointFunction = require(Parent.SocialCommon).Actions.EnteredChatFromEntryPoint
+local EnteredChatFromEntryPointFunction = SocialCommonModule.Actions.EnteredChatFromEntryPoint
 local FFlagUserListCtaAnalyticsEnabled = require(Parent.SharedFlags).FFlagUserListCtaAnalyticsEnabled
 local FFlagUserListCanonicalCtaAnalyticsModule = require(UserList.Flags.FFlagUserListCanonicalCtaAnalytics)
 local ReportCtaActivatedModule = require(UserList.Analytics.reportCtaActivated)
 local FFlagUserListRowViewCtaModule = require(UserList.Flags.FFlagUserListRowViewCta)
 local UseEntitySelectionHandlerModule = require(UserList.Hooks.useEntitySelectionHandler)
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local ButtonTypes = EnumsModule.ButtonTypes
 local TextKeysModule = require(UserList.Common.TextKeys)
 local _ = require(UserList.Common.Types)
@@ -94,8 +100,6 @@ return function(p1)
 						-- upvalues: UseRefResult (upval), TargetUserId (copy)
 						UseRefResult.current[TargetUserId] = nil
 					end)
-					
-					return
 				else
 					FriendingActionsModule.executeAddFriend({
 						dispatch = UseDispatchResult,
@@ -127,8 +131,6 @@ return function(p1)
 						-- upvalues: UseRefResult (upval), TargetUserId (copy)
 						UseRefResult.current[TargetUserId] = nil
 					end)
-					
-					return
 				else
 					FriendingActionsModule.executeAcceptFriendRequest({
 						dispatch = UseDispatchResult,
@@ -159,8 +161,6 @@ return function(p1)
 						-- upvalues: UseRefResult (upval), TargetUserId (copy)
 						UseRefResult.current[TargetUserId] = nil
 					end)
-					
-					return
 				else
 					FriendingActionsModule.executeDeclineFriendRequest({
 						dispatch = UseDispatchResult,

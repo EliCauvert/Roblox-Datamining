@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GameTile").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script:FindFirstAncestor("GameTile").Parent
 local ReactModule = require(Parent.React)
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
@@ -17,10 +20,11 @@ return function(p1)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppSessionService)
 	local UsePlayButtonStateResult = UsePlayButtonStateFunction(UseRoactServiceResult, p1.universeId, nil, true)
 	local UseRefResult = ReactModule.useRef(false)
-	local UseOnPlayButtonCallbackResult = UseOnPlayButtonCallbackFunction(p1.universeId, p1.referralSource, p1.eventContext, nil, p1.launchSource, ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
 		return { launchData = p1.launchData }
-	end, { p1.launchData }), p1.placeId)
+	end, { p1.launchData })
+	local UseOnPlayButtonCallbackResult = UseOnPlayButtonCallbackFunction(p1.universeId, p1.referralSource, p1.eventContext, nil, p1.launchSource, UseMemoResult, p1.placeId)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy), UsePlayButtonStateResult (copy), PlayButtonStates (upval), SetGamePlaySessionFunction (upval), UseRoactServiceResult1 (copy), SessionType (upval), UseOnPlayButtonCallbackResult (copy), p1 (copy)
 		if UseRefResult.current or UsePlayButtonStateResult.playButtonState == PlayButtonStates.Loading then return end

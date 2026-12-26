@@ -1,21 +1,24 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.4ms ]]
+
+local HttpService = game:GetService("HttpService")
 local TypesModule = require(script.Parent.types)
 local SubagentTaskStatus = TypesModule.SubagentTaskStatus
 local SubagentTaskCategory = TypesModule.SubagentTaskCategory
-local config = {
+local Data = {
 	pending = SubagentTaskStatus.Pending,
 	in_progress = SubagentTaskStatus.InProgress,
 	done = SubagentTaskStatus.Done,
 	error = SubagentTaskStatus.Error,
 	deleted = SubagentTaskStatus.Deleted
 }
-local config1 = {
+local Data1 = {
 	gameplay = SubagentTaskCategory.Gameplay,
 	art = SubagentTaskCategory.Art,
 	audio = SubagentTaskCategory.Audio,
 	marketing = SubagentTaskCategory.Marketing
 }
-local config2 = {
+local Map = {
 	[SubagentTaskStatus.InProgress] = 1,
 	[SubagentTaskStatus.Done] = 2,
 	[SubagentTaskStatus.Pending] = 3,
@@ -23,21 +26,22 @@ local config2 = {
 	[SubagentTaskStatus.Deleted] = 5
 }
 
-local function _(Text: string)
-	-- upvalues: SubagentTaskStatus (copy), config (copy)
-	return if typeof(Text) == "string" then config[string.lower(Text)] or Text else SubagentTaskStatus.Pending
+local function toTaskStatus(Text: string) --[[ Line: 46 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: SubagentTaskStatus (copy), Data (copy)
+	return if typeof(Text) == "string" then Data[string.lower(Text)] or Text else SubagentTaskStatus.Pending
 end
 
-local _ = function(Text: string)
-	-- upvalues: config1 (copy)
-	return if typeof(Text) == "string" then config1[string.lower(Text)] or Text else nil
+local function toTaskCategory(Text: string) --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Data1 (copy)
+	return if typeof(Text) == "string" then Data1[string.lower(Text)] or Text else nil
 end
 
-local _ = function(Text: string): boolean
+local function valueLooksLikeToolName(Text: string): boolean --[[ Line: 60 | Recovered 14 calls inlined by the compiler ]]
 	return typeof(Text) == "string" and string.lower(Text) == "manage_tasks"
 end
 
-local _ = function(p1): boolean
+local function toolCallLooksLikeManageTasks(p1): boolean
+	-- upvalues: valueLooksLikeToolName (copy)
 	local Kind: string = p1.kind
 	
 	if typeof(Kind) ~= "string" or string.lower(Kind) ~= "manage_tasks" then
@@ -50,13 +54,13 @@ local _ = function(p1): boolean
 				return false
 			end
 			local Name: string = RawInput.name
-			local IsManageTasks: boolean = typeof(Name) == "string" and string.lower(Name) == "manage_tasks"
+			local ValueLooksLikeToolNameResult: boolean = valueLooksLikeToolName(Name)
 			
-			if not IsManageTasks then
+			if not ValueLooksLikeToolNameResult then
 				local ToolName: string = RawInput.toolName
-				IsManageTasks = typeof(ToolName) == "string" and string.lower(ToolName) == "manage_tasks"
+				ValueLooksLikeToolNameResult = valueLooksLikeToolName(ToolName)
 			end
-			return IsManageTasks
+			return ValueLooksLikeToolNameResult
 		end
 	end
 	return true
@@ -84,14 +88,14 @@ local function toTaskMetadata(Metadata)
 end
 
 local function toTaskItem(TaskItem)
-	-- upvalues: config1 (copy), SubagentTaskStatus (copy), config (copy), toTaskMetadata (copy)
+	-- upvalues: Data1 (copy), SubagentTaskStatus (copy), Data (copy), toTaskMetadata (copy), toTaskCategory (copy), toTaskStatus (copy)
 	if typeof(TaskItem) ~= "table" or typeof(TaskItem.text) ~= "string" or TaskItem.text == "" then
 		return nil
 	end
 	local Category: string = TaskItem.category
-	local Entry = if typeof(Category) == "string" then config1[string.lower(Category)] or Category else nil
+	local TaskCategory = toTaskCategory(Category)
 	
-	if Entry == nil then
+	if TaskCategory == nil then
 		return nil
 	else
 		local Status: string = TaskItem.status
@@ -99,28 +103,28 @@ local function toTaskItem(TaskItem)
 		return {
 			text = TaskItem.text,
 			description = TaskItem.description,
-			status = if typeof(Status) == "string" then config[string.lower(Status)] or Status else SubagentTaskStatus.Pending,
-			category = Entry,
+			status = toTaskStatus(Status),
+			category = TaskCategory,
 			metadata = toTaskMetadata(TaskItem.metadata),
 			created_timestamp = if typeof(TaskItem.created_timestamp) == "string" then TaskItem.created_timestamp else nil
 		}
 	end
 end
 
-local _ = function(p1)
-	-- upvalues: config2 (copy)
-	return if p1 == nil then 6 else config2[p1] or 6
+local function getTaskStatusPriority(p1) --[[ Line: 122 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: Map (copy)
+	return if p1 == nil then 6 else Map[p1] or 6
 end
 
-local _ = function(Tbl)
-	-- upvalues: config2 (copy)
+local function sortTasksByStatus(Tbl)
+	-- upvalues: Map (copy), getTaskStatusPriority (copy)
 	local Copy = table.clone(Tbl)
 	table.sort(Copy, function(A, B): boolean
-		-- upvalues: config2 (upval)
+		-- upvalues: Map (upval), getTaskStatusPriority (upval)
 		local Status = A.status
 		local Status1 = B.status
 		
-		return (if Status == nil then 6 else config2[Status] or 6) < (if Status1 == nil then 6 else config2[Status1] or 6)
+		return getTaskStatusPriority(Status) < getTaskStatusPriority(Status1)
 	end)
 	
 	return Copy
@@ -131,8 +135,8 @@ local function appendTasksFromPayload(Input, List)
 	local Tasks = if typeof(Input) == "table" then Input.tasks else nil
 	
 	if typeof(Tasks) ~= "table" then return end
-	for _, _task in Tasks do
-		local TaskItem = toTaskItem(_task)
+	for _, Task in Tasks do
+		local TaskItem = toTaskItem(Task)
 		
 		if TaskItem ~= nil then
 			table.insert(List, TaskItem)
@@ -171,110 +175,117 @@ local function appendTasksFromMaybeJson(RawInput, p1)
 end
 
 local function orderedManageTasksToolCalls(p1)
-	local List = {}
-	local t = {}
+	-- upvalues: valueLooksLikeToolName (copy)
+	local ToolCalls = {}
+	local T = {}
 	
-	for _, activityItem in p1.activityItems do
-		if activityItem.kind == "tool_call" then
-			local ToolCall = p1.toolCalls[activityItem.toolCallId]
+	for _, ActivityItem in p1.activityItems do
+		if ActivityItem.kind == "tool_call" then
+			local ToolCall = p1.toolCalls[ActivityItem.toolCallId]
 			
 			if ToolCall ~= nil then
 				local Kind: string = ToolCall.kind
-				local IsManageTasks: boolean = typeof(Kind) == "string" and string.lower(Kind) == "manage_tasks"
+				local Flag = nil
 				
-				if not IsManageTasks then
+				if typeof(Kind) ~= "string" or string.lower(Kind) ~= "manage_tasks" then
 					local Title: string = ToolCall.title
-					IsManageTasks = typeof(Title) == "string" and string.lower(Title) == "manage_tasks"
+					
+					if typeof(Title) ~= "string" or string.lower(Title) ~= "manage_tasks" then
+						local RawInput = ToolCall.rawInput
+						
+						if typeof(RawInput) == "table" then
+							local Name: string = RawInput.name
+							Flag = valueLooksLikeToolName(Name)
+							
+							if not Flag then
+								local ToolName: string = RawInput.toolName
+								Flag = valueLooksLikeToolName(ToolName)
+							end
+						else
+							Flag = false
+						end
+						if Flag then
+							table.insert(ToolCalls, ToolCall)
+							T[ToolCall.toolCallId] = true
+						end
+						continue
+					end
 				end
-				local IsManageTasks1 = nil
-				if IsManageTasks then
-					IsManageTasks1 = true
-				else
+				Flag = true
+				if Flag then
+					table.insert(ToolCalls, ToolCall)
+					T[ToolCall.toolCallId] = true
+				end
+			end
+		end
+	end
+	local List = {}
+	
+	for i, ToolCall in p1.toolCalls do
+		if not T[i] then
+			local Kind: string = ToolCall.kind
+			local Flag = nil
+			
+			if typeof(Kind) ~= "string" or string.lower(Kind) ~= "manage_tasks" then
+				local Title: string = ToolCall.title
+				
+				if typeof(Title) ~= "string" or string.lower(Title) ~= "manage_tasks" then
 					local RawInput = ToolCall.rawInput
 					
 					if typeof(RawInput) == "table" then
 						local Name: string = RawInput.name
-						IsManageTasks1 = typeof(Name) == "string" and string.lower(Name) == "manage_tasks"
+						Flag = valueLooksLikeToolName(Name)
 						
-						if not IsManageTasks1 then
+						if not Flag then
 							local ToolName: string = RawInput.toolName
-							IsManageTasks1 = typeof(ToolName) == "string" and string.lower(ToolName) == "manage_tasks"
+							Flag = valueLooksLikeToolName(ToolName)
 						end
 					else
-						IsManageTasks1 = false
+						Flag = false
 					end
+					if Flag then
+						table.insert(List, i)
+					end
+					continue
 				end
-				if IsManageTasks1 then
-					table.insert(List, ToolCall)
-					t[ToolCall.toolCallId] = true
-				end
+			end
+			Flag = true
+			if Flag then
+				table.insert(List, i)
 			end
 		end
 	end
-	local List1 = {}
+	table.sort(List)
 	
-	for i, toolCall in p1.toolCalls do
-		if not t[i] then
-			local Kind: string = toolCall.kind
-			local IsManageTasks2: boolean = typeof(Kind) == "string" and string.lower(Kind) == "manage_tasks"
-			
-			if not IsManageTasks2 then
-				local Title: string = toolCall.title
-				IsManageTasks2 = typeof(Title) == "string" and string.lower(Title) == "manage_tasks"
-			end
-			local IsManageTasks3 = nil
-			if IsManageTasks2 then
-				IsManageTasks3 = true
-			else
-				local RawInput = toolCall.rawInput
-				
-				if typeof(RawInput) == "table" then
-					local Name: string = RawInput.name
-					IsManageTasks3 = typeof(Name) == "string" and string.lower(Name) == "manage_tasks"
-					
-					if not IsManageTasks3 then
-						local ToolName: string = RawInput.toolName
-						IsManageTasks3 = typeof(ToolName) == "string" and string.lower(ToolName) == "manage_tasks"
-					end
-				else
-					IsManageTasks3 = false
-				end
-			end
-			if IsManageTasks3 then
-				table.insert(List1, i)
-			end
-		end
+	for _, Value in List do
+		table.insert(ToolCalls, p1.toolCalls[Value])
 	end
-	table.sort(List1)
-	
-	for _, value in List1 do
-		table.insert(List, p1.toolCalls[value])
-	end
-	return List
+	return ToolCalls
 end
 
-local _ = function(TaskItem): string
+local function taskKey(TaskItem): string --[[ Line: 213 | Recovered 2 calls inlined by the compiler ]]
 	return `{TaskItem.category}:{TaskItem.text}`
 end
 
 local function applyTasks(List1, List, p2)
-	for _, TaskItem in List1 do
-		local Text: string = `{TaskItem.category}:{TaskItem.text}`
+	-- upvalues: taskKey (copy)
+	for _, Value in List1 do
+		local TaskKeyResult: string = taskKey(Value)
 		
-		if p2[Text] == nil then
-			table.insert(List, TaskItem)
+		if p2[TaskKeyResult] == nil then
+			table.insert(List, Value)
 		end
-		p2[Text] = TaskItem
+		p2[TaskKeyResult] = Value
 	end
 end
 
 local function groupTasks(List)
-	-- upvalues: SubagentTaskStatus (copy), config2 (copy)
+	-- upvalues: SubagentTaskStatus (copy), Map (copy)
 	local List1 = {}
-	local t = {}
+	local T = {}
 	
 	for _, TaskItem in List do
-		local Entry = t[TaskItem.category]
+		local Entry = T[TaskItem.category]
 		
 		if Entry == nil then
 			Entry = {
@@ -283,7 +294,7 @@ local function groupTasks(List)
 				name = TaskItem.category,
 				tasks = {}
 			}
-			t[TaskItem.category] = Entry
+			T[TaskItem.category] = Entry
 			table.insert(List1, Entry)
 		end
 		table.insert(Entry.tasks, TaskItem)
@@ -292,21 +303,21 @@ local function groupTasks(List)
 			Entry.isComplete = false
 		end
 	end
-	for _, value in List1 do
-		local Copy = table.clone(value.tasks)
+	for _, Value in List1 do
+		local Copy = table.clone(Value.tasks)
 		table.sort(Copy, function(A, B): boolean
-			-- upvalues: config2 (upval)
+			-- upvalues: Map (upval)
 			local Status = A.status
 			local Status1 = B.status
 			
-			return (if Status == nil then 6 else config2[Status] or 6) < (if Status1 == nil then 6 else config2[Status1] or 6)
+			return getTaskStatusPriority(Status) < getTaskStatusPriority(Status1)
 		end)
-		value.tasks = Copy
-		value.isLoading = false
+		Value.tasks = Copy
+		Value.isLoading = false
 		
-		for _, _task in value.tasks do
-			if _task.status == SubagentTaskStatus.InProgress then
-				value.isLoading = true
+		for _, Task in Value.tasks do
+			if Task.status == SubagentTaskStatus.InProgress then
+				Value.isLoading = true
 				break
 			end
 		end
@@ -315,19 +326,20 @@ local function groupTasks(List)
 end
 
 local function toTaskState(List, p3)
-	-- upvalues: groupTasks (copy)
+	-- upvalues: groupTasks (copy), taskKey (copy)
 	if #List == 0 then
 		return nil
 	end
 	local List1 = {}
 	
-	for _, TaskItem in List do
-		table.insert(List1, p3[`{TaskItem.category}:{TaskItem.text}`])
+	for _, Value in List do
+		table.insert(List1, p3[taskKey(Value)])
 	end
 	local GroupTasksResult = groupTasks(List1)
 	local AllComplete = #GroupTasksResult > 0
-	for _, value in GroupTasksResult do
-		if not value.isComplete then
+	
+	for _, Value1 in GroupTasksResult do
+		if not Value1.isComplete then
 			AllComplete = false
 			break
 		end
@@ -338,36 +350,42 @@ end
 return {
 	TOOL_NAME = "manage_tasks",
 	extractTasksFromToolCall = function(p4)
-		-- upvalues: appendTasksFromMaybeJson (copy)
+		-- upvalues: appendTasksFromMaybeJson (copy), valueLooksLikeToolName (copy)
 		local Kind: string = p4.kind
-		local IsManageTasks = nil
-		repeat
-			if typeof(Kind) ~= "string" or string.lower(Kind) ~= "manage_tasks" then
-				local Title: string = p4.title
+		local Flag = false
+		local Flag1 = nil
+		
+		if valueLooksLikeToolName(Kind) then
+			Flag = true
+		else
+			local Title: string = p4.title
+			
+			if valueLooksLikeToolName(Title) then
+				Flag = true
+			else
+				local RawInput = p4.rawInput
 				
-				if typeof(Title) ~= "string" or string.lower(Title) ~= "manage_tasks" then
-					local RawInput = p4.rawInput
+				if typeof(RawInput) == "table" then
+					local Name: string = RawInput.name
+					Flag1 = valueLooksLikeToolName(Name)
 					
-					if typeof(RawInput) == "table" then
-						local Name: string = RawInput.name
-						IsManageTasks = typeof(Name) == "string" and string.lower(Name) == "manage_tasks"
-						
-						if IsManageTasks then break end
+					if not Flag1 then
 						local ToolName: string = RawInput.toolName
-						IsManageTasks = typeof(ToolName) == "string" and string.lower(ToolName) == "manage_tasks"
-						break
+						Flag1 = valueLooksLikeToolName(ToolName)
 					end
-					IsManageTasks = false
+				else
+					Flag1 = false
 				end
 			end
-			IsManageTasks = true
-			break
-		until true
-		if IsManageTasks then
-			local t = {}
-			appendTasksFromMaybeJson(p4.rawInput, t)
+		end
+		if Flag then
+			Flag1 = true
+		end
+		if Flag1 then
+			local T = {}
+			appendTasksFromMaybeJson(p4.rawInput, T)
 			
-			return if #t > 0 then t else nil
+			return if #T > 0 then T else nil
 		else
 			return nil
 		end
@@ -377,65 +395,70 @@ return {
 		if typeof(List) ~= "table" then
 			return nil
 		end
-		local t = {}
-		local t1 = {}
+		local T = {}
+		local T1 = {}
 		local List1 = {}
 		
-		for _, value in List do
-			local TaskItem = toTaskItem(value)
+		for _, Value in List do
+			local TaskItem = toTaskItem(Value)
 			
 			if TaskItem ~= nil then
 				table.insert(List1, TaskItem)
 			end
 		end
-		applyTasks(List1, t, t1)
+		applyTasks(List1, T, T1)
 		
-		return (toTaskState(t, t1))
+		return (toTaskState(T, T1))
 	end,
 	fromTurnState = function(p4)
-		-- upvalues: orderedManageTasksToolCalls (copy), appendTasksFromMaybeJson (copy), applyTasks (copy), toTaskState (copy)
-		local t = {}
-		local t2 = {}
+		-- upvalues: orderedManageTasksToolCalls (copy), appendTasksFromMaybeJson (copy), applyTasks (copy), toTaskState (copy), valueLooksLikeToolName (copy)
+		local T = {}
+		local T1 = {}
 		
-		for _, value in orderedManageTasksToolCalls(p4) do
-			local Kind: string = value.kind
-			local IsManageTasks: boolean = typeof(Kind) == "string" and string.lower(Kind) == "manage_tasks"
+		for _, Value in orderedManageTasksToolCalls(p4) do
+			local Kind: string = Value.kind
+			local Flag = false
+			local Flag1 = nil
 			
-			if not IsManageTasks then
-				local Title: string = value.title
-				IsManageTasks = typeof(Title) == "string" and string.lower(Title) == "manage_tasks"
-			end
-			local IsManageTasks1 = nil
-			if IsManageTasks then
-				IsManageTasks1 = true
+			if valueLooksLikeToolName(Kind) then
+				Flag = true
 			else
-				local RawInput = value.rawInput
+				local Title: string = Value.title
 				
-				if typeof(RawInput) == "table" then
-					local Name: string = RawInput.name
-					IsManageTasks1 = typeof(Name) == "string" and string.lower(Name) == "manage_tasks"
-					
-					if not IsManageTasks1 then
-						local ToolName: string = RawInput.toolName
-						IsManageTasks1 = typeof(ToolName) == "string" and string.lower(ToolName) == "manage_tasks"
-					end
+				if valueLooksLikeToolName(Title) then
+					Flag = true
 				else
-					IsManageTasks1 = false
+					local RawInput = Value.rawInput
+					
+					if typeof(RawInput) == "table" then
+						local Name: string = RawInput.name
+						Flag1 = valueLooksLikeToolName(Name)
+						
+						if not Flag1 then
+							local ToolName: string = RawInput.toolName
+							Flag1 = valueLooksLikeToolName(ToolName)
+						end
+					else
+						Flag1 = false
+					end
 				end
 			end
+			if Flag then
+				Flag1 = true
+			end
 			local v1 = nil
-			if IsManageTasks1 then
-				local t3 = {}
-				appendTasksFromMaybeJson(value.rawInput, t3)
-				v1 = if #t3 > 0 then t3 else nil
+			if Flag1 then
+				local T2 = {}
+				appendTasksFromMaybeJson(Value.rawInput, T2)
+				v1 = if #T2 > 0 then T2 else nil
 			else
 				v1 = nil
 			end
 			if v1 ~= nil then
-				applyTasks(v1, t, t2)
+				applyTasks(v1, T, T1)
 			end
 		end
-		return (toTaskState(t, t2))
+		return (toTaskState(T, T1))
 	end,
 	isTaskComplete = function(p5): boolean
 		-- upvalues: SubagentTaskStatus (copy)

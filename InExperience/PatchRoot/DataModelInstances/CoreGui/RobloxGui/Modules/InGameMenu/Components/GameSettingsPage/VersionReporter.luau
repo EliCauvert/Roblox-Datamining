@@ -1,4 +1,7 @@
-﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
+
+local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local ContentProvider = game:GetService("ContentProvider")
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
@@ -33,8 +36,9 @@ local function inferPlayerScriptStatus(Object)
 	local Custom = nil
 	
 	if PlayerScriptsLoader == nil or PlayerModule == nil then
+		local CameraScript = Object:FindFirstChild("CameraScript")
 		local ControlScript = Object:FindFirstChild("ControlScript")
-		Custom = if Object:FindFirstChild("CameraScript") == nil and ControlScript == nil then ConstantsModule.PlayerScriptStatusStrings.Custom else ConstantsModule.PlayerScriptStatusStrings.CustomOld
+		Custom = if CameraScript == nil and ControlScript == nil then ConstantsModule.PlayerScriptStatusStrings.Custom else ConstantsModule.PlayerScriptStatusStrings.CustomOld
 	else
 		Custom = if PlayerModule.Archivable or PlayerScriptsLoader.Archivable then ConstantsModule.PlayerScriptStatusStrings.PossiblyCustom else ConstantsModule.PlayerScriptStatusStrings.Default
 	end
@@ -189,7 +193,7 @@ function VersionReporter.didMount(p2)
 	p2.mounted = true
 	coroutine.wrap(function()
 		-- upvalues: RobloxReplicatedStorage (upval), p2 (copy)
-		local ServerResult = RobloxReplicatedStorage:WaitForChild("GetServerVersion", 1e999):InvokeServer()
+		local ServerResult = RobloxReplicatedStorage:WaitForChild("GetServerVersion", math.huge):InvokeServer()
 		
 		if p2.mounted then
 			p2:setState({ serverVersion = ServerResult })

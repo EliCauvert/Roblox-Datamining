@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local BlackbirdUpsellBanner = require(Parent1.RobloxSubscriptionPurchaseApp).Components.BlackbirdUpsellBanner
@@ -81,22 +84,22 @@ local function UnifiedProductPurchaseModalV2(p1)
 		-- upvalues: UseStateResult (copy), ReactModule (upval), Checkbox (upval), CountCartPricingOffers (copy), IsDisabled (copy), UseStateResult2 (copy)
 		local Elements = {}
 		
-		for i, value in UseStateResult do
-			Elements[value.actionKey] = ReactModule.createElement(Checkbox, {
+		for i, Value in UseStateResult do
+			Elements[Value.actionKey] = ReactModule.createElement(Checkbox, {
 				size = "XSmall",
 				LayoutOrder = CountCartPricingOffers + i,
-				label = value.label,
-				isChecked = value.isActionSelected,
+				label = Value.label,
+				isChecked = Value.isActionSelected,
 				isDisabled = IsDisabled,
 				onActivated = function()
-					-- upvalues: UseStateResult2 (upval), i (copy), value (copy)
+					-- upvalues: UseStateResult2 (upval), i (copy), Value (copy)
 					UseStateResult2(function(Tbl)
-						-- upvalues: i (upval), value (upval)
+						-- upvalues: i (upval), Value (upval)
 						local Copy = table.clone(Tbl)
 						Copy[i] = {
-							label = value.label,
-							isActionSelected = not value.isActionSelected,
-							actionKey = value.actionKey
+							label = Value.label,
+							isActionSelected = not Value.isActionSelected,
+							actionKey = Value.actionKey
 						}
 						
 						return Copy
@@ -129,9 +132,14 @@ local function UnifiedProductPurchaseModalV2(p1)
 	})
 	local Copy = table.clone(CartPricingOfferCheckboxesModule)
 	
-	for i, value in pairs(UseMemoResult) do
-		Copy[i] = value
+	for i, Value in pairs(UseMemoResult) do
+		Copy[i] = Value
 	end
+	local Element2 = if next(CartPricingOfferCheckboxesModule) or next(UseMemoResult) then ReactModule.createElement(View, {
+		tag = "col gap-medium auto-y size-full-0 align-x-start align-y-start",
+		LayoutOrder = 1
+	}, Copy) else nil
+	
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
 		size = DialogSize.Medium,
@@ -148,10 +156,7 @@ local function UnifiedProductPurchaseModalV2(p1)
 			tag = "col size-full-0 auto-y gap-xlarge",
 			LayoutOrder = 3
 		}, {
-			PostPurchaseActions = if next(CartPricingOfferCheckboxesModule) or next(UseMemoResult) then ReactModule.createElement(View, {
-				tag = "col gap-medium auto-y size-full-0 align-x-start align-y-start",
-				LayoutOrder = 1
-			}, Copy) else nil,
+			PostPurchaseActions = Element2,
 			BuyAndUpsell = ReactModule.createElement(View, {
 				tag = "col size-full-0 auto-y gap-medium",
 				LayoutOrder = 2

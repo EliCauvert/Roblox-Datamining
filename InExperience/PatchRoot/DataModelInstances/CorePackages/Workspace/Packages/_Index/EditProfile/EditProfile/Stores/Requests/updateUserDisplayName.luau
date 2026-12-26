@@ -1,4 +1,7 @@
-﻿local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local EditProfile = script:FindFirstAncestor("EditProfile")
 local Parent = EditProfile.Parent
 local HttpModule = require(Parent.Http)
 local HttpRequestModule = require(Parent.HttpRequest)
@@ -25,7 +28,7 @@ return function(p1, NewDisplayName)
 		if not Err then
 			return PromiseModule.reject(Err)
 		end
-		local config = { statusCode = Err.StatusCode, errors = {} }
+		local Data = { statusCode = Err.StatusCode, errors = {} }
 		
 		if Err.Body then
 			local Success, Result = pcall(function()
@@ -34,9 +37,9 @@ return function(p1, NewDisplayName)
 			end)
 			
 			if Success and Result and Result.errors then
-				config.errors = Result.errors
+				Data.errors = Result.errors
 			end
 		end
-		return PromiseModule.reject(config)
+		return PromiseModule.reject(Data)
 	end)
 end

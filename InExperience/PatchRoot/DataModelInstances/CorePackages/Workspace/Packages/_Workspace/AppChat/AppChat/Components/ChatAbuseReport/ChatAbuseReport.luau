@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local DefaultTwoStepReportFlow = require(Parent.AbuseReporting).UXFlows.DefaultTwoStepReportFlow
@@ -45,7 +48,7 @@ local ReportCategories = {
 	}
 }
 
-local function _()
+local function getLocalPlayerUserId() --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: Players (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
@@ -53,7 +56,7 @@ local function _()
 end
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), AppChatNetworkingModule (copy), Players (copy), NewResult (copy), DefaultTwoStepReportFlow (copy), ReportCategories (copy)
+	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), AppChatNetworkingModule (copy), Players (copy), NewResult (copy), DefaultTwoStepReportFlow (copy), ReportCategories (copy), getLocalPlayerUserId (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	
 	return ReactModule.createElement(DefaultTwoStepReportFlow, {
@@ -61,14 +64,13 @@ return function(p1)
 		onSubmitProps = {
 			hasNextSteps = false,
 			onSubmit = ReactModule.useCallback(function(ReportCategory, Comment)
-				-- upvalues: UseDispatchResult (copy), AppChatNetworkingModule (upval), p1 (copy), Players (upval), NewResult (upval)
-				local LocalPlayer = Players.LocalPlayer
+				-- upvalues: UseDispatchResult (copy), AppChatNetworkingModule (upval), p1 (copy), Players (upval), NewResult (upval), getLocalPlayerUserId (upval)
 				local v1, v2 = UseDispatchResult(AppChatNetworkingModule.rodux.SubmitAppChatAbuseReport.API({
 					comment = Comment,
 					reportedUserId = p1.participantId,
 					reportCategory = ReportCategory,
 					conversationId = p1.conversationId,
-					submitterUserId = if LocalPlayer then LocalPlayer.UserId else 0
+					submitterUserId = getLocalPlayerUserId()
 				})):await()
 				
 				if v1 then

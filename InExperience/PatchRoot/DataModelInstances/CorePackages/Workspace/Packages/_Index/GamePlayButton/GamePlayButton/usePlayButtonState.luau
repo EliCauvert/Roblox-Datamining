@@ -1,4 +1,7 @@
-﻿local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
+
+local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
 local PlayButtonStatesModule = require(GamePlayButton.PlayButtonStates)
 local FetchGamePlayButtonDataModule = require(GamePlayButton.FetchGamePlayButtonData)
 local ApiPostPreparePurchaseModule = require(GamePlayButton.ApiPostPreparePurchase)
@@ -37,26 +40,7 @@ local function selectPlayButtonState(FetchingStatus, Current, p1, p2, p3, GameDe
 	local Playable = nil
 	if FetchingStatus == RetrievalStatus.Done and Current ~= nil then
 		local HasType = if FFlagLuaAppPlayButtonPrivatePTEnableSingleButton then Current.privatePlaytestInfo ~= nil and (not Current.privatePlaytestInfo.isPlayable and PlaytestUnlockUpsellModule.getType(Current.privatePlaytestInfo.playabilityStatus) ~= nil) else nil
-		
-		if Current.isPlayable == true and (not LuaAppPlaytestSingleBlocksPlayable or not HasType) then
-			Playable = PlayButtonStatesModule.Playable
-		elseif FFlagLuaAppPlayButtonPrivatePTEnableSingleButton and HasType then
-			Playable = PlayButtonStatesModule.ActionNeeded
-		elseif Current.playabilityStatus == PlayabilityStatusEnum.PurchaseRequired and p1 ~= nil and p1.isForSale == true then
-			Playable = PlayButtonStatesModule.PaidAccess
-		elseif Current.playabilityStatus == PlayabilityStatusEnum.FiatPurchaseRequired and p1 ~= nil and p1.isForSale == true then
-			Playable = PlayButtonStatesModule.FiatPaidAccess
-		elseif FFlagLuaAppPlayButtonAmpAgeCheckFlow and (Current.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityUnverifiedSeventeenPlusUser or (not FFlagLuaAppParentUpsellPolicy or p4) and (Current.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityAgeRecommendationParentalControls or FFlagLuaAppParentApprovedExperiences and Current.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityRequireParentApproval) or Current.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityAgeCheckRequired) then
-			Playable = PlayButtonStatesModule.ActionNeeded
-		elseif FFlagLuaAppPlayButtonAmpAgeCheckFlow or Current.playabilityStatus ~= PlayabilityStatusEnum.ContextualPlayabilityUnverifiedSeventeenPlusUser then
-			if FFlagLuaAppPlayButtonAmpAgeCheckFlow or (FFlagLuaAppParentUpsellPolicy and not p4 or Current.playabilityStatus ~= PlayabilityStatusEnum.ContextualPlayabilityAgeRecommendationParentalControls and (not FFlagLuaAppParentApprovedExperiences or Current.playabilityStatus ~= PlayabilityStatusEnum.ContextualPlayabilityRequireParentApproval)) then
-				Playable = if FFlagEnableGameJoinEarlyAccess and p5 and Current.playabilityStatus == PlayabilityStatusEnum.PlusSubscriptionRequired then PlayButtonStatesModule.EarlyAccessLocked else PlayButtonStatesModule.UnplayableOther
-			else
-				Playable = PlayButtonStatesModule.ActionNeeded
-			end
-		else
-			Playable = PlayButtonStatesModule.ActionNeeded
-		end
+		Playable = if Current.isPlayable == true and (not LuaAppPlaytestSingleBlocksPlayable or not HasType) then PlayButtonStatesModule.Playable elseif FFlagLuaAppPlayButtonPrivatePTEnableSingleButton and HasType then PlayButtonStatesModule.ActionNeeded elseif Current.playabilityStatus == PlayabilityStatusEnum.PurchaseRequired and p1 ~= nil and p1.isForSale == true then PlayButtonStatesModule.PaidAccess elseif Current.playabilityStatus == PlayabilityStatusEnum.FiatPurchaseRequired and p1 ~= nil and p1.isForSale == true then PlayButtonStatesModule.FiatPaidAccess elseif FFlagLuaAppPlayButtonAmpAgeCheckFlow and (Current.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityUnverifiedSeventeenPlusUser or (not FFlagLuaAppParentUpsellPolicy or p4) and (Current.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityAgeRecommendationParentalControls or FFlagLuaAppParentApprovedExperiences and Current.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityRequireParentApproval) or Current.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityAgeCheckRequired) then PlayButtonStatesModule.ActionNeeded elseif (FFlagLuaAppPlayButtonAmpAgeCheckFlow or Current.playabilityStatus ~= PlayabilityStatusEnum.ContextualPlayabilityUnverifiedSeventeenPlusUser) and (FFlagLuaAppPlayButtonAmpAgeCheckFlow or (FFlagLuaAppParentUpsellPolicy and not p4 or Current.playabilityStatus ~= PlayabilityStatusEnum.ContextualPlayabilityAgeRecommendationParentalControls and (not FFlagLuaAppParentApprovedExperiences or Current.playabilityStatus ~= PlayabilityStatusEnum.ContextualPlayabilityRequireParentApproval))) then if FFlagEnableGameJoinEarlyAccess and p5 and Current.playabilityStatus == PlayabilityStatusEnum.PlusSubscriptionRequired then PlayButtonStatesModule.EarlyAccessLocked else PlayButtonStatesModule.UnplayableOther else PlayButtonStatesModule.ActionNeeded
 	else
 		Playable = PlayButtonStatesModule.Playable
 	end
@@ -97,14 +81,14 @@ return function(p1, Current, Delay, p2, p3, Current1, p4)
 		if FFlagLuaAppEnableFlexibleFeatureTileVariants and Current == "" then return end
 		local DelayedThread = nil
 		
-		if Delay == nil or Delay <= 0 then
-			UseDispatchResult(FetchGamePlayButtonDataModule.Fetch(p1, Current))
-		else
+		if Delay ~= nil and Delay > 0 then
 			DelayedThread = task.delay(Delay, function()
 				-- upvalues: DelayedThread (ref), UseDispatchResult (upval), FetchGamePlayButtonDataModule (upval), p1 (upval), Current (upval)
 				DelayedThread = nil
 				UseDispatchResult(FetchGamePlayButtonDataModule.Fetch(p1, Current))
 			end)
+		else
+			UseDispatchResult(FetchGamePlayButtonDataModule.Fetch(p1, Current))
 		end
 		return function()
 			-- upvalues: DelayedThread (ref)
@@ -191,15 +175,15 @@ return function(p1, Current, Delay, p2, p3, Current1, p4)
 				}, Current2)
 				UseRefResult2.current = nil
 				UseRefResult3.current = nil
-				
-				return
 			end
 		end, {})
 		ReactModule.useEffect(function()
 			-- upvalues: UseSelectorResult1 (copy), PlayButtonStatesModule (upval), p3 (copy), UseRefResult (copy), UseRefResult1 (copy), Current (copy), UseRefResult2 (copy), Current1 (copy), UseRefResult3 (copy), UseRouteNameResult (copy), UseResult (copy)
 			if UseSelectorResult1 ~= PlayButtonStatesModule.Loading then
 				UseResult("stateChanged")
-			elseif not p3 then return end
+			elseif not p3 then
+				return
+			end
 			if not UseRefResult.current then
 				UseRefResult.current = os.clock()
 				UseRefResult1.current = Current
@@ -214,8 +198,6 @@ return function(p1, Current, Delay, p2, p3, Current1, p4)
 				UseRefResult1.current = Current
 				UseRefResult2.current = Current1
 				UseRefResult3.current = UseRouteNameResult
-				
-				return
 			end
 		end, {
 			UseSelectorResult1, UseResult, Current, p3, Current1, UseRouteNameResult

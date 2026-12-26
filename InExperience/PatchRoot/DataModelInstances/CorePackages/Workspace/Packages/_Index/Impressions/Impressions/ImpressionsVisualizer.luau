@@ -1,9 +1,12 @@
-﻿local CollectionService = game:GetService("CollectionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
+
+local CollectionService = game:GetService("CollectionService")
 local RunService = game:GetService("RunService")
 local CryoModule = require(script:FindFirstAncestor("Impressions").Parent.Cryo)
 local ConstantsModule = require(script.Parent.Constants)
 local DebugEnableImpressionsVisualizer = game:DefineFastFlag("DebugEnableImpressionsVisualizer", false)
-local list = {
+local List = {
 	Color3.new(0.941176, 0.941176, 0.015686),
 	Color3.new(0.890196, 0.058823, 0.058823),
 	Color3.new(0.031372, 0.870588, 0.031372),
@@ -12,8 +15,8 @@ local list = {
 	Color3.new(0.882352, 0.556862, 0.035294),
 	Color3.new(0.729411, 0.043137, 0.835294)
 }
-local Count = 1
-local config = {
+local A = 1
+local Properties = {
 	BackgroundTransparency = 0,
 	BorderSizePixel = 15,
 	ZIndex = 100,
@@ -21,9 +24,9 @@ local config = {
 	BorderColor3 = Color3.new(1, 1, 1),
 	BorderMode = Enum.BorderMode.Outline
 }
-local config1 = { BackgroundTransparency = 0.65, BorderSizePixel = 8 }
-local ImpressionsVisualizerModule = {}
-ImpressionsVisualizerModule.__index = ImpressionsVisualizerModule
+local Properties1 = { BackgroundTransparency = 0.65, BorderSizePixel = 8 }
+local Module = {}
+Module.__index = Module
 
 local function getTaggedInstances(Tag)
 	-- upvalues: CollectionService (copy), ConstantsModule (copy)
@@ -39,31 +42,31 @@ local function getTaggedInstances(Tag)
 	return Guis
 end
 
-function ImpressionsVisualizerModule.new(ImpressionsTag, p1)
-	-- upvalues: list (copy), Count (ref), ImpressionsVisualizerModule (copy), DebugEnableImpressionsVisualizer (copy), RunService (copy)
-	local config = {
+function Module.new(ImpressionsTag, p1)
+	-- upvalues: List (copy), A (ref), Module (copy), DebugEnableImpressionsVisualizer (copy), RunService (copy)
+	local Data = {
 		impressionsTag = ImpressionsTag,
 		highlightedInstances = {},
 		originalInstances = {},
-		highlightColor = list[Count],
+		highlightColor = List[A],
 		customKeyMapper = p1 or function(p2)
 			return p2
 		end
 	}
-	setmetatable(config, ImpressionsVisualizerModule)
+	setmetatable(Data, Module)
 	
 	if DebugEnableImpressionsVisualizer then
-		Count += 1
+		A += 1
 		
-		if #list < Count then
-			Count %= #list
+		if #List < A then
+			A %= #List
 		end
 		if ImpressionsTag then
 			local Connection = nil
 			Connection = RunService.RenderStepped:Connect(function(DeltaTime)
-				-- upvalues: config (copy), Connection (ref)
-				if config then
-					config:_step(DeltaTime)
+				-- upvalues: Data (copy), Connection (ref)
+				if Data then
+					Data:_step(DeltaTime)
 					
 					return
 				end
@@ -71,19 +74,19 @@ function ImpressionsVisualizerModule.new(ImpressionsTag, p1)
 					Connection:Disconnect()
 				end
 			end)
-			config.renderConnection = Connection
+			Data.renderConnection = Connection
 		end
 	end
-	return config
+	return Data
 end
 
-function ImpressionsVisualizerModule:destroy()
+function Module:destroy()
 	if self.renderConnection then
 		self.renderConnection:Disconnect()
 	end
 end
 
-function ImpressionsVisualizerModule:_startHighlightState(p1, HighlightState, Duration, List, DoLerp)
+function Module:_startHighlightState(p1, HighlightState, Duration, List, DoLerp)
 	local HighlightedInstance = self.highlightedInstances[p1]
 	
 	if HighlightedInstance == nil then
@@ -100,9 +103,9 @@ function ImpressionsVisualizerModule:_startHighlightState(p1, HighlightState, Du
 		local StartFields = {}
 		local TargetFields = {}
 		
-		for i, value in pairs(List) do
+		for i, Value in pairs(List) do
 			StartFields[i] = HighlightedInstance.currentFields[i]
-			TargetFields[i] = value
+			TargetFields[i] = Value
 		end
 		HighlightedInstance.startFields = StartFields
 		HighlightedInstance.targetFields = TargetFields
@@ -110,136 +113,134 @@ function ImpressionsVisualizerModule:_startHighlightState(p1, HighlightState, Du
 		HighlightedInstance.startFields = nil
 		HighlightedInstance.targetFields = nil
 		
-		for i1, value1 in pairs(List) do
-			HighlightedInstance.currentFields[i1] = value1
+		for i1, Value1 in pairs(List) do
+			HighlightedInstance.currentFields[i1] = Value1
 		end
 	end
 	self.highlightedInstances[p1] = HighlightedInstance
 end
 
-function ImpressionsVisualizerModule:_step(p2)
-	-- upvalues: config1 (copy), getTaggedInstances (copy), config (copy)
+function Module:_step(p2)
+	-- upvalues: Properties1 (copy), getTaggedInstances (copy), Properties (copy)
 	assert(self.impressionsTag, "impressionsTag is nil")
 	
-	for i, highlightedInstance in pairs(self.highlightedInstances) do
-		if highlightedInstance.doLerp and highlightedInstance.duration ~= nil and highlightedInstance.totalDuration ~= nil then
-			assert(highlightedInstance.startFields, "startFields is nil")
-			assert(highlightedInstance.targetFields, "targetFields is nil")
+	for i, HighlightedInstance in pairs(self.highlightedInstances) do
+		if HighlightedInstance.doLerp and HighlightedInstance.duration ~= nil and HighlightedInstance.totalDuration ~= nil then
+			assert(HighlightedInstance.startFields, "startFields is nil")
+			assert(HighlightedInstance.targetFields, "targetFields is nil")
 			
-			if highlightedInstance.duration <= 0 then
-				highlightedInstance.doLerp = nil
-				highlightedInstance.duration = nil
+			if HighlightedInstance.duration <= 0 then
+				HighlightedInstance.doLerp = nil
+				HighlightedInstance.duration = nil
 				
-				for i1, targetField in pairs(highlightedInstance.targetFields) do
-					highlightedInstance.currentFields[i1] = targetField
+				for i1, TargetField in pairs(HighlightedInstance.targetFields) do
+					HighlightedInstance.currentFields[i1] = TargetField
 				end
 			else
-				local ClampedValue = math.clamp((highlightedInstance.totalDuration - highlightedInstance.duration) / highlightedInstance.totalDuration, 0, 1)
+				local ClampedTotalDuration = math.clamp((HighlightedInstance.totalDuration - HighlightedInstance.duration) / HighlightedInstance.totalDuration, 0, 1)
 				
-				for i2, targetField1 in pairs(highlightedInstance.targetFields) do
-					local StartField = highlightedInstance.startFields[i2]
-					highlightedInstance.currentFields[i2] = StartField + (targetField1 - StartField) * ClampedValue
+				for i2, TargetField1 in pairs(HighlightedInstance.targetFields) do
+					local StartField = HighlightedInstance.startFields[i2]
+					HighlightedInstance.currentFields[i2] = StartField + (TargetField1 - StartField) * ClampedTotalDuration
 				end
 			end
 		end
-		if highlightedInstance.highlightState == "Highlight" then
-			assert(highlightedInstance.duration ~= nil, "duration is nil")
+		if HighlightedInstance.highlightState == "Highlight" then
+			assert(HighlightedInstance.duration ~= nil, "duration is nil")
 			
-			if highlightedInstance.duration <= 0 then
-				self:_startHighlightState(i, "FadeOut", 2.5, config1, true)
+			if HighlightedInstance.duration <= 0 then
+				self:_startHighlightState(i, "FadeOut", 2.5, Properties1, true)
 			end
 		end
-		if highlightedInstance.duration then
-			highlightedInstance.duration -= p2
+		if HighlightedInstance.duration then
+			HighlightedInstance.duration -= p2
 		end
 	end
-	for i3, value in pairs((getTaggedInstances(self.impressionsTag))) do
-		if value ~= nil then
-			if self.originalInstances[value] == nil then
-				self.originalInstances[value] = {}
+	for i, Value in pairs((getTaggedInstances(self.impressionsTag))) do
+		if Value ~= nil then
+			if self.originalInstances[Value] == nil then
+				self.originalInstances[Value] = {}
 				
-				for i4, _ in pairs(config) do
-					self.originalInstances[value][i4] = value[i4]
+				for i3, _ in pairs(Properties) do
+					self.originalInstances[Value][i3] = Value[i3]
 				end
 			end
-			local CustomKeyMapperResult = self.customKeyMapper(i3)
+			local CustomKeyMapperResult = self.customKeyMapper(i)
 			local HighlightedInstance = self.highlightedInstances[CustomKeyMapperResult]
 			
 			if HighlightedInstance == nil then
 				HighlightedInstance = { highlightState = "None", currentFields = {} }
-				assert(self.originalInstances[value], "self.originalInstances[instance] is nil")
+				assert(self.originalInstances[Value], "self.originalInstances[instance] is nil")
 				
-				for i5, value1 in pairs(self.originalInstances[value]) do
-					HighlightedInstance.currentFields[i5] = value1
+				for i3, Value1 in pairs(self.originalInstances[Value]) do
+					HighlightedInstance.currentFields[i3] = Value1
 				end
 				self.highlightedInstances[CustomKeyMapperResult] = HighlightedInstance
 			end
 			assert(HighlightedInstance ~= nil, "stateData is nil")
 			
 			if HighlightedInstance.currentFields then
-				for i6, currentField in pairs(HighlightedInstance.currentFields) do
-					value[i6] = currentField
+				for i4, CurrentField in pairs(HighlightedInstance.currentFields) do
+					Value[i4] = CurrentField
 				end
 			end
 		end
 	end
 end
 
-function ImpressionsVisualizerModule:_highlightImpression(CustomKeyMapperResult)
-	-- upvalues: CryoModule (copy), config (copy)
+function Module:_highlightImpression(CustomKeyMapperResult)
+	-- upvalues: CryoModule (copy), Properties (copy)
 	if self.highlightedInstances[CustomKeyMapperResult] == nil or self.highlightedInstances[CustomKeyMapperResult].highlightState == "None" then
-		self:_startHighlightState(CustomKeyMapperResult, "Highlight", 1, CryoModule.Dictionary.join(config, {
+		self:_startHighlightState(CustomKeyMapperResult, "Highlight", 1, CryoModule.Dictionary.join(Properties, {
 			BackgroundColor3 = self.highlightColor,
 			BorderColor3 = self.highlightColor
 		}), false)
-		
-		return
 	end
 end
 
-function ImpressionsVisualizerModule:_clearImpression(CustomKeyMapperResult)
+function Module:_clearImpression(CustomKeyMapperResult)
 	self.highlightedInstances[CustomKeyMapperResult] = nil
 end
 
-function ImpressionsVisualizerModule:onSendImpressions(List)
+function Module:onSendImpressions(List)
 	-- upvalues: DebugEnableImpressionsVisualizer (copy)
 	if not DebugEnableImpressionsVisualizer then return end
 	if not self.impressionsTag or List == nil or #List <= 0 then return end
-	for _, value in ipairs(List) do
-		self:_highlightImpression((self.customKeyMapper(value)))
+	for _, Value in ipairs(List) do
+		self:_highlightImpression((self.customKeyMapper(Value)))
 	end
 end
 
-function ImpressionsVisualizerModule:onClearImpressions(List)
+function Module:onClearImpressions(List)
 	-- upvalues: DebugEnableImpressionsVisualizer (copy)
 	if not DebugEnableImpressionsVisualizer then return end
 	if not self.impressionsTag or List == nil or #List <= 0 then return end
-	for _, value in ipairs(List) do
-		self:_clearImpression((self.customKeyMapper(value)))
+	for _, Value in ipairs(List) do
+		self:_clearImpression((self.customKeyMapper(Value)))
 	end
 end
 
-function ImpressionsVisualizerModule:onClearAllImpressions()
+function Module:onClearAllImpressions()
 	-- upvalues: DebugEnableImpressionsVisualizer (copy)
 	if not DebugEnableImpressionsVisualizer then return end
 	if not self.impressionsTag then return end
-	for i, originalInstance in pairs(self.originalInstances) do
-		for i1, value in pairs(originalInstance) do
-			i[i1] = value
+	for i, OriginalInstance in pairs(self.originalInstances) do
+		for i1, Value in pairs(OriginalInstance) do
+			i[i1] = Value
 		end
 	end
 	self.highlightedInstances = {}
 	self.originalInstances = {}
 end
 
-function ImpressionsVisualizerModule:setCustomKeyMapper(p3)
+function Module:setCustomKeyMapper(p3)
 	self.customKeyMapper = p3 or function(p4)
 		return p4
 	end
 end
 
-function ImpressionsVisualizerModule:setImpressionsTag(ImpressionsTag)
+function Module:setImpressionsTag(ImpressionsTag)
 	self.impressionsTag = ImpressionsTag
 end
 
-return ImpressionsVisualizerModule
+return Module

@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -15,7 +18,7 @@ local UseShowToastModule = require(AvatarWorkshop.Hooks.useShowToast)
 local SaveAvatarFlowStepEnumModule = require(AvatarWorkshop.Enums.SaveAvatarFlowStepEnum)
 local _ = require(script.Parent.SaveAvatarFlowView)
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
-local config = {
+local Config = {
 	OutfitLimitReached = "Feature.Avatar.Message.ReachedMaxOutfits",
 	InvalidName = "Feature.Avatar.Message.InvalidName",
 	PermissionDenied = "Feature.Avatar.Message.UnknownErrorCreatingOutfit",
@@ -24,7 +27,7 @@ local config = {
 }
 
 return function()
-	-- upvalues: UseSignalStateFunction (copy), GetSaveAvatarFlowStoreModule (copy), UseCanUseCustomOutfitNamesModule (copy), ReactModule (copy), UseLocalizationFunction (copy), config (copy), UseShowToastModule (copy), UseDismissToastModule (copy), SaveAvatarFlowStepEnumModule (copy), ButtonVariant (copy)
+	-- upvalues: UseSignalStateFunction (copy), GetSaveAvatarFlowStoreModule (copy), UseCanUseCustomOutfitNamesModule (copy), ReactModule (copy), UseLocalizationFunction (copy), Config (copy), UseShowToastModule (copy), UseDismissToastModule (copy), SaveAvatarFlowStepEnumModule (copy), ButtonVariant (copy)
 	local UseSignalStateResult = UseSignalStateFunction(GetSaveAvatarFlowStoreModule)
 	local UseSignalStateResult1 = UseSignalStateFunction(UseSignalStateResult.getStep)
 	local UseSignalStateResult2 = UseSignalStateFunction(UseSignalStateResult.getDuplicateOutfitName)
@@ -43,7 +46,7 @@ return function()
 	end, { UseSignalStateResult })
 	local UseLocalizationResult = UseLocalizationFunction({
 		tryAgain = "Feature.AvatarWorkshop.Action.TryAgain",
-		message = if UseSignalStateResult4 then config[UseSignalStateResult4] else "Feature.Avatar.Message.UnknownErrorCreatingOutfit"
+		message = if UseSignalStateResult4 then Config[UseSignalStateResult4] else "Feature.Avatar.Message.UnknownErrorCreatingOutfit"
 	})
 	local UseShowToastModuleResult = UseShowToastModule()
 	local UseDismissToastModuleResult = UseDismissToastModule()
@@ -96,8 +99,6 @@ return function()
 				title = Text
 			})
 			DismissAddedAvatarFunction()
-			
-			return
 		end
 	end, {
 		UseShowToastModuleResult,

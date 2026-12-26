@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local LuaSocialLibrariesDepsModule = require(Parent1.LuaSocialLibrariesDeps)
 local LumberyakModule = require(Parent1.Lumberyak)
@@ -8,8 +11,9 @@ local ShareLinksRoduxModule = require(Parent1.ShareLinksRodux)
 local FFlagCreateMomentsToastModule = require(Parent.Flags.FFlagCreateMomentsToast)
 local FFlagMomentsCaptureEndIxpEnabledModule = require(Parent.Flags.FFlagMomentsCaptureEndIxpEnabled)
 local HttpRequest = LuaSocialLibrariesDepsModule.httpRequest
+local RoduxNetworking = LuaSocialLibrariesDepsModule.RoduxNetworking
 local NewResult = LumberyakModule.Logger.new(nil, require(Parent.Constants).LoggerKey)
-local ConfigResult = LuaSocialLibrariesDepsModule.RoduxNetworking.config({
+local ConfigResult = RoduxNetworking.config({
 	keyPath = "NetworkStatus",
 	networkImpl = HttpRequest.config({
 		requestFunction = function(p1, p2, p3)

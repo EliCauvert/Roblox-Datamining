@@ -1,11 +1,14 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local Players = game:GetService("Players")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
 local CryoModule = require(Parent1.Cryo)
 local SignalsModule = require(Parent1.Signals)
 local PeopleUtilityModule = require(Parent.PeopleUtility)
 
-return ((function()
+local function createPeopleListStore()
 	-- upvalues: Players (copy), PeopleUtilityModule (copy), SignalsModule (copy), CryoModule (copy)
 	local SortPeopleResult = PeopleUtilityModule.sortPeople((Players:GetPlayers()))
 	local Signal, Signal2 = SignalsModule.createSignal(SortPeopleResult)
@@ -20,8 +23,8 @@ return ((function()
 		-- upvalues: JoinResult (ref), PeopleUtilityModule (upval), CryoModule (upval), Signal2_1 (copy)
 		local List = {}
 		
-		for _, value in MapResult do
-			local Text = tostring(value)
+		for _, Value in MapResult do
+			local Text = tostring(Value)
 			
 			if not JoinResult[Text] then
 				table.insert(List, Text)
@@ -37,8 +40,8 @@ return ((function()
 		-- upvalues: JoinResult1 (ref), PeopleUtilityModule (upval), CryoModule (upval)
 		local List = {}
 		
-		for _, value in MapResult do
-			local Text = tostring(value)
+		for _, Value in MapResult do
+			local Text = tostring(Value)
 			
 			if not JoinResult1[Text] then
 				table.insert(List, Text)
@@ -51,18 +54,17 @@ return ((function()
 	
 	local function addPerson(Player: Player)
 		-- upvalues: SortPeopleResult (ref), PeopleUtilityModule (upval), CryoModule (upval), Signal2 (copy), MapResult (ref), fetchProfiles (copy), fetchPlatformData (copy)
-		local v1 = 1
+		local A = 1
 		
-		for i, value in SortPeopleResult do
-			if PeopleUtilityModule.comparePeople(Player, value) then
-				v1 = i
+		for i, Value in SortPeopleResult do
+			if PeopleUtilityModule.comparePeople(Player, Value) then
+				A = i
 				break
 			else
-				v1 = i + 1
-				continue
+				A = i + 1
 			end
 		end
-		SortPeopleResult = if #SortPeopleResult < v1 then CryoModule.List.join(SortPeopleResult, { Player }) else CryoModule.List.join(CryoModule.List.getRange(SortPeopleResult, 1, v1 - 1), { Player }, CryoModule.List.getRange(SortPeopleResult, v1, #SortPeopleResult))
+		SortPeopleResult = if #SortPeopleResult < A then CryoModule.List.join(SortPeopleResult, { Player }) else CryoModule.List.join(CryoModule.List.getRange(SortPeopleResult, 1, A - 1), { Player }, CryoModule.List.getRange(SortPeopleResult, A, #SortPeopleResult))
 		Signal2(SortPeopleResult)
 		MapResult = CryoModule.List.join(MapResult, { Player.UserId })
 		fetchProfiles({ Player.UserId })
@@ -88,8 +90,6 @@ return ((function()
 			JoinResult[Text] = nil
 			JoinResult1[Text] = nil
 			Signal2_1(JoinResult)
-			
-			return
 		end
 	end
 	
@@ -135,4 +135,6 @@ return ((function()
 		getPlatformName = getPlatformName,
 		getPlatformProfileId = getPlatformProfileId
 	}
-end)())
+end
+
+return (createPeopleListStore())

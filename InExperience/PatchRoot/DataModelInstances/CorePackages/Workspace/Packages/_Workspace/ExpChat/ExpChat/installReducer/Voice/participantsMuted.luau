@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local Dictionary = require(Parent.llama).Dictionary
 local None = require(Parent.llama).None
@@ -18,6 +21,10 @@ return RoduxModule.createReducer({}, {
 	end,
 	[require(Actions.VoiceParticipantToggleMuted).name] = function(p1, p2)
 		-- upvalues: Dictionary (copy)
-		return if p1[p2.userId] == nil then p1 else Dictionary.join(p1, { [p2.userId] = p2.isMuted })
+		if p1[p2.userId] == nil then
+			return p1
+		else
+			return Dictionary.join(p1, { [p2.userId] = p2.isMuted })
+		end
 	end
 })

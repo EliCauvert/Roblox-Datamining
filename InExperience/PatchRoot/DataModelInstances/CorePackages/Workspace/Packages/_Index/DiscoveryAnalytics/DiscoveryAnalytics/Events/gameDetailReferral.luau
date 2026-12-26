@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local HttpService = game:GetService("HttpService")
 local AppStorageService = game:GetService("AppStorageService")
 local TelemetryService = game:GetService("TelemetryService")
 local Parent = script:FindFirstAncestor("DiscoveryAnalytics").Parent
@@ -12,14 +15,14 @@ local FFlagLuaAppMigrateGameEventsTelemetryService = require(Parent.SharedFlags)
 local FFlagLuaAppGameEventsTelemetryServiceShadowTraffic = require(Parent.SharedFlags).FFlagLuaAppGameEventsTelemetryServiceShadowTraffic
 local LuaAppGameDetailReferralEventThrottlingHundredthsPercent = game:DefineFastInt("LuaAppGameDetailReferralEventThrottlingHundredthsPercent", 10000)
 local LuaAppGameDetailReferralShadowThrottlingHundredthsPercent = game:DefineFastInt("LuaAppGameDetailReferralShadowThrottlingHundredthsPercent", 10000)
-local Config = if FFlagLuaAppMigrateGameEventsTelemetryService then {
+local Data = if FFlagLuaAppMigrateGameEventsTelemetryService then {
 	eventName = "gameDetailReferral",
 	description = "Fires when the user navigates to game details",
 	backends = { "EventIngest" },
 	throttlingPercentage = LuaAppGameDetailReferralEventThrottlingHundredthsPercent,
 	lastUpdated = { 26, 2, 4 }
 } else nil
-local Config1 = if FFlagLuaAppGameEventsTelemetryServiceShadowTraffic then {
+local Data1 = if FFlagLuaAppGameEventsTelemetryServiceShadowTraffic then {
 	eventName = "gameDetailReferralShadow",
 	description = "Shadow traffic for gameDetailReferral event recovery percentage",
 	backends = { "EventIngest" },
@@ -67,17 +70,17 @@ local StrictInterfaceResult = TModule.strictInterface({
 	seeAllFlag = TModule.optional(TModule.number)
 })
 
-local function _(p1)
+local function addMobileAdvertisingIdToEventParams(JoinResult) --[[ Line: 88 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: AppStorageService (copy)
 	local MobileAdvertisingIdItem = AppStorageService:GetItem("MobileAdvertisingId")
 	
 	if MobileAdvertisingIdItem and MobileAdvertisingIdItem ~= "" then
-		p1.mobileAdvertisingId = MobileAdvertisingIdItem
+		JoinResult.mobileAdvertisingId = MobileAdvertisingIdItem
 	end
 end
 
 return function(p1, EventContext, Tbl)
-	-- upvalues: StrictInterfaceResult (copy), DiscoveryEventErrorLogger (copy), HttpService (copy), FFlagLuaAppGameDetailEventMobileAdsId (copy), AppStorageService (copy), CryoModule (copy), FFlagLuaAppMigrateGameEventsTelemetryService (copy), TelemetryService (copy), Config (ref), GetPlatformTargetFunction (copy), FFlagLuaAppGameEventsTelemetryServiceShadowTraffic (copy), Config1 (ref)
+	-- upvalues: StrictInterfaceResult (copy), DiscoveryEventErrorLogger (copy), HttpService (copy), FFlagLuaAppGameDetailEventMobileAdsId (copy), AppStorageService (copy), CryoModule (copy), FFlagLuaAppMigrateGameEventsTelemetryService (copy), TelemetryService (copy), Data (ref), GetPlatformTargetFunction (copy), FFlagLuaAppGameEventsTelemetryServiceShadowTraffic (copy), Data1 (ref), addMobileAdvertisingIdToEventParams (copy)
 	local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(Tbl)
 	
 	if not StrictInterfaceResultResult then
@@ -93,11 +96,7 @@ return function(p1, EventContext, Tbl)
 		Tbl.actionType = "OpenGameDetails"
 	end
 	if FFlagLuaAppGameDetailEventMobileAdsId then
-		local MobileAdvertisingIdItem = AppStorageService:GetItem("MobileAdvertisingId")
-		
-		if MobileAdvertisingIdItem and MobileAdvertisingIdItem ~= "" then
-			Tbl.mobileAdvertisingId = MobileAdvertisingIdItem
-		end
+		addMobileAdvertisingIdToEventParams(Tbl)
 	end
 	if Tbl.analyticsData then
 		Tbl = CryoModule.Dictionary.join(Tbl.analyticsData, Tbl, { analyticsData = CryoModule.None })
@@ -105,7 +104,7 @@ return function(p1, EventContext, Tbl)
 	if FFlagLuaAppMigrateGameEventsTelemetryService then
 		Tbl.isSdui = if Tbl.isSdui == true then "true" elseif Tbl.isSdui == false then "false" else nil
 		Tbl.isAd = if Tbl.isAd == true then "true" elseif Tbl.isAd == false then "false" else nil
-		TelemetryService:LogEvent(Config, {
+		TelemetryService:LogEvent(Data, {
 			eventContext = EventContext,
 			standardizedFields = {
 				Enum.TelemetryStandardizedField.AddSessionInfo,
@@ -121,7 +120,7 @@ return function(p1, EventContext, Tbl)
 		local Copy = table.clone(Tbl)
 		Copy.isSdui = if Copy.isSdui == true then "true" elseif Copy.isSdui == false then "false" else Copy.isSdui
 		Copy.isAd = if Copy.isAd == true then "true" elseif Copy.isAd == false then "false" else Copy.isAd
-		TelemetryService:LogEvent(Config1, {
+		TelemetryService:LogEvent(Data1, {
 			eventContext = EventContext,
 			standardizedFields = {
 				Enum.TelemetryStandardizedField.AddSessionInfo,

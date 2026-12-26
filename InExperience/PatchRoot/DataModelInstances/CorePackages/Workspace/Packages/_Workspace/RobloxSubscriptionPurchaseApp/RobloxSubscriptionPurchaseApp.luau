@@ -1,7 +1,21 @@
-﻿local v1 = script
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local v1 = script
+local RobloxSubscriptionFlowCompleteReasonModule = require(v1.Enums.RobloxSubscriptionFlowCompleteReason)
+local SurfaceNameModule = require(v1.Enums.SurfaceName)
+local SurfaceContextModule = require(v1.Enums.SurfaceContext)
+local PurchaseClientSessionIdTypeModule = require(v1.Enums.PurchaseClientSessionIdType)
+local SubscriptionGrantTypeModule = require(v1.Enums.SubscriptionGrantType)
+local RobloxPlusSheetKindModule = require(v1.Enums.RobloxPlusSheetKind)
+local CampaignStringsLoadingStatusModule = require(v1.Enums.CampaignStringsLoadingStatus)
 local Parent = v1.Parent
 local FFlagEnablePlusReferralEntrypointTelemetry = require(Parent.SharedFlags).FFlagEnablePlusReferralEntrypointTelemetry
 local EntrypointModule = if FFlagEnablePlusReferralEntrypointTelemetry then require(v1.Enums.Entrypoint) else nil
+local FFlagTTOnboardingSheetModule = require(v1.Flags.FFlagTTOnboardingSheet)
+local BlackbirdUpsellBannerModule = require(v1.Components.BlackbirdUpsellBanner)
+local RobloxPlusUpsellBannerModule = require(v1.Components.RobloxPlusUpsellBanner)
+local GetRobloxSubscriptionProductsModule = require(v1.Network.getRobloxSubscriptionProducts)
 local _ = require(v1.types)
 
 return {
@@ -9,16 +23,16 @@ return {
 	resetRobloxSubscriptionPurchaseConfiguration = function()
 		require(script.Flows.resetRobloxSubscriptionPurchaseConfiguration)()
 	end,
-	openTTSheet = if require(v1.Flags.FFlagTTOnboardingSheet) then require(script.Flows.openTTSheet) else nil,
+	openTTSheet = if FFlagTTOnboardingSheetModule then require(script.Flows.openTTSheet) else nil,
 	startRobloxSubscriptionPurchaseFromUpsell = require(script.Flows.startRobloxSubscriptionPurchaseFromUpsell),
-	SurfaceContext = require(v1.Enums.SurfaceContext),
-	SurfaceName = require(v1.Enums.SurfaceName),
+	SurfaceContext = SurfaceContextModule,
+	SurfaceName = SurfaceNameModule,
 	Entrypoint = if FFlagEnablePlusReferralEntrypointTelemetry then EntrypointModule else nil,
-	PurchaseClientSessionIdType = require(v1.Enums.PurchaseClientSessionIdType),
-	RobloxSubscriptionFlowCompleteReason = require(v1.Enums.RobloxSubscriptionFlowCompleteReason),
-	SubscriptionGrantType = require(v1.Enums.SubscriptionGrantType),
-	RobloxPlusSheetKind = require(v1.Enums.RobloxPlusSheetKind),
-	CampaignStringsLoadingStatus = require(v1.Enums.CampaignStringsLoadingStatus),
+	PurchaseClientSessionIdType = PurchaseClientSessionIdTypeModule,
+	RobloxSubscriptionFlowCompleteReason = RobloxSubscriptionFlowCompleteReasonModule,
+	SubscriptionGrantType = SubscriptionGrantTypeModule,
+	RobloxPlusSheetKind = RobloxPlusSheetKindModule,
+	CampaignStringsLoadingStatus = CampaignStringsLoadingStatusModule,
 	Flags = {
 		FFlagTTOnboardingSheet = require(v1.Flags.FFlagTTOnboardingSheet),
 		FFlagClaimSheetWaitForCampaignStrings = require(v1.Flags.FFlagClaimSheetWaitForCampaignStrings),
@@ -26,11 +40,11 @@ return {
 		FFlagRobloxPlusSheetLayoutOptions = require(v1.Flags.FFlagRobloxPlusSheetLayoutOptions)
 	},
 	Components = {
-		BlackbirdUpsellBanner = require(v1.Components.BlackbirdUpsellBanner),
-		RobloxPlusUpsellBanner = require(v1.Components.RobloxPlusUpsellBanner)
+		BlackbirdUpsellBanner = BlackbirdUpsellBannerModule,
+		RobloxPlusUpsellBanner = RobloxPlusUpsellBannerModule
 	},
 	Network = {
-		getRobloxSubscriptionProducts = require(v1.Network.getRobloxSubscriptionProducts),
+		getRobloxSubscriptionProducts = GetRobloxSubscriptionProductsModule,
 		claimTrial = require(v1.Network.claimTrial)
 	},
 	RobloxSubscriptionSignals = require(v1.Store.RobloxSubscriptionSignals),

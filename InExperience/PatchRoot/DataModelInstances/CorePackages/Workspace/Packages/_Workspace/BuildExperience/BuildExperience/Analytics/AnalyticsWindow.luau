@@ -1,9 +1,13 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local CreatorAnalyticsModule = require(BuildExperience.Parent.DataHydration.CreatorAnalytics)
 local AnalyticsKeysModule = require(BuildExperience.Analytics.AnalyticsKeys)
-local MetricGranularity = require(BuildExperience.Parent.DataHydration.CreatorAnalytics).MetricGranularity
+local MetricGranularity = CreatorAnalyticsModule.MetricGranularity
 local WindowId = { LastWeek = "LastWeek", LastMonth = "LastMonth" }
 
-local function _(Id, LabelKey, Days: number, CreatorHubRangeType)
+local function dailyWindow(Id, LabelKey, Days: number, CreatorHubRangeType)
 	-- upvalues: MetricGranularity (copy)
 	return {
 		id = Id,
@@ -34,8 +38,8 @@ local LastMonth = {
 local Windows = { LastMonth, LastWeek }
 local WindowById = {}
 
-for _, window in Windows do
-	WindowById[window.id] = window
+for _, Window in Windows do
+	WindowById[Window.id] = Window
 end
 return {
 	Windows = Windows,

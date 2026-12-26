@@ -1,4 +1,7 @@
-﻿local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
 local ExperienceService = game:GetService("ExperienceService")
 local Home = script:FindFirstAncestor("Home")
 local Parent = Home.Parent
@@ -29,7 +32,7 @@ local FFlagHomePageRefetchOnDataHydrationAccountReset = require(Parent.SharedFla
 local FFlagLuaAppSduiHomeSponsoredAdViewabilityModule = require(Home.Flags.FFlagLuaAppSduiHomeSponsoredAdViewability)
 local FFlagSduiHomeStartupSnapshot = require(Parent.SharedFlags).FFlagSduiHomeStartupSnapshot
 
-local function _(p1, p2)
+local function getFromPropsOrNavigationParams(p1, p2) --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
 	return p1[p2] or p1.navigation and p1.navigation.getParam(p2)
 end
 
@@ -41,7 +44,7 @@ local function getCommittedHomeSessionId(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: HomeConstantsModule (copy), FFlagLuaAppAddHomeExtraTopPadding (copy), UseEntrySurfacingFunction (copy), FFlagSduiDismissPromptPageScope (copy), UsePageScopeRefFunction (copy), ReactModule (copy), SduiSharedUtilitiesModule (copy), AppPage (copy), FFlagHomePageRefetchOnDataHydrationAccountReset (copy), FetchHomePageModule (copy), Home (copy), UseHomeCollectionLayoutSyncModule (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), ResponsiveModule (copy), VideoUtilsModule (copy), FFlagLuaAppSduiHomeSponsoredAdViewabilityModule (copy), SignalsReactModule (copy), getCommittedHomeSessionId (copy), UseSponsoredAdViewabilityDetectorFunction (copy), AppLifecycleObserverService (copy), FFlagSduiHomeStartupSnapshot (copy), UseHomeStartupSnapshotModule (copy), FFlagLuaAppSduiSuppressVideoDetectorDuringScroll (copy), ExperienceService (copy), SduiPageWrapperEntryPoint (copy), RefreshHomePageModule (copy), FFlagAppPageShellScrollTelemetry (copy), FFlagAppPageShellScrollToTopFocus (copy)
+	-- upvalues: HomeConstantsModule (copy), FFlagLuaAppAddHomeExtraTopPadding (copy), UseEntrySurfacingFunction (copy), FFlagSduiDismissPromptPageScope (copy), UsePageScopeRefFunction (copy), ReactModule (copy), SduiSharedUtilitiesModule (copy), AppPage (copy), FFlagHomePageRefetchOnDataHydrationAccountReset (copy), FetchHomePageModule (copy), Home (copy), UseHomeCollectionLayoutSyncModule (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), ResponsiveModule (copy), VideoUtilsModule (copy), FFlagLuaAppSduiHomeSponsoredAdViewabilityModule (copy), SignalsReactModule (copy), getCommittedHomeSessionId (copy), UseSponsoredAdViewabilityDetectorFunction (copy), AppLifecycleObserverService (copy), FFlagSduiHomeStartupSnapshot (copy), UseHomeStartupSnapshotModule (copy), FFlagLuaAppSduiSuppressVideoDetectorDuringScroll (copy), ExperienceService (copy), SduiPageWrapperEntryPoint (copy), RefreshHomePageModule (copy), FFlagAppPageShellScrollTelemetry (copy), FFlagAppPageShellScrollToTopFocus (copy), getFromPropsOrNavigationParams (copy)
 	local ConfigKey = HomeConstantsModule.ConfigKey
 	local v1 = nil
 	
@@ -52,7 +55,7 @@ return ReactModule.memo(function(p1)
 	if FFlagSduiDismissPromptPageScope then
 		UsePageScopeRefFunction(ConfigKey)
 	end
-	local PageTimer = p1.pageTimer or p1.navigation and p1.navigation.getParam("pageTimer")
+	local PageTimer = getFromPropsOrNavigationParams(p1, "pageTimer")
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: PageTimer (copy), SduiSharedUtilitiesModule (upval), AppPage (upval)
 		return PageTimer or SduiSharedUtilitiesModule.SduiLoadTimer.createLoadTimer(AppPage.Home)

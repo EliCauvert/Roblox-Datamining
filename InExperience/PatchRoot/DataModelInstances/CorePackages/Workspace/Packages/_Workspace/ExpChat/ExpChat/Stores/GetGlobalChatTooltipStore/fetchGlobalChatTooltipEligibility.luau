@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("ExpChat").Parent
 local UrlBuilderModule = require(Parent.UrlBuilder)
 local UrlBuilder = UrlBuilderModule.UrlBuilder
@@ -41,8 +44,6 @@ return {
 						
 						if Callback then
 							Callback({ shouldShowTooltip = HasGlobalChatTooltip })
-							
-							return
 						end
 					else
 						Flag = false
@@ -50,8 +51,6 @@ return {
 						
 						if Callback1 then
 							Callback1()
-							
-							return
 						end
 					end
 				else
@@ -84,8 +83,6 @@ return {
 			-- upvalues: NewResult (upval)
 			if p1.StatusCode == 200 then
 				NewResult:debug("GlobalChatTooltip impression reported")
-				
-				return
 			else
 				NewResult:error("GlobalChatTooltip impression failed: {} {}", tostring(p1.StatusCode), p1.StatusMessage or "")
 			end

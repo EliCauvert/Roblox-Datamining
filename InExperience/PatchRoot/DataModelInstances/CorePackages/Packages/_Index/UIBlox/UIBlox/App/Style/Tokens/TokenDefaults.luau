@@ -1,4 +1,7 @@
-﻿local Color = { Transparency = 0, Color3 = Color3.new() }
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local Properties = { Transparency = 0, Color3 = Color3.new() }
 local Typography = {
 	FontSize = 0,
 	LineHeight = 0,
@@ -90,22 +93,22 @@ return {
 		Opacity_92 = 0,
 		Opacity_100 = 0,
 		Color = {
-			Black = Color,
-			White = Color,
-			Green = Color,
-			Red = Color,
-			Blue = Color,
-			Carbon = Color,
-			Flint = Color,
-			Graphite = Color,
-			Obsidian = Color,
-			Pumice = Color,
-			Slate = Color,
-			Alabaster = Color,
-			Ash = Color,
-			Chalk = Color,
-			Smoke = Color,
-			None = Color
+			Black = Properties,
+			White = Properties,
+			Green = Properties,
+			Red = Properties,
+			Blue = Properties,
+			Carbon = Properties,
+			Flint = Properties,
+			Graphite = Properties,
+			Obsidian = Properties,
+			Pumice = Properties,
+			Slate = Properties,
+			Alabaster = Properties,
+			Ash = Properties,
+			Chalk = Properties,
+			Smoke = Properties,
+			None = Properties
 		}
 	},
 	Semantic = {
@@ -120,48 +123,96 @@ return {
 		},
 		Color = {
 			Background = {
-				Default = Color,
-				Contrast = Color,
-				Muted = Color,
-				OnHover = Color,
-				OnPress = Color
+				Default = Properties,
+				Contrast = Properties,
+				Muted = Properties,
+				OnHover = Properties,
+				OnPress = Properties
 			},
-			BackgroundUi = { Default = Color, Contrast = Color },
-			Ui = { Default = Color, Muted = Color, Emphasis = Color },
+			BackgroundUi = { Default = Properties, Contrast = Properties },
+			Ui = {
+				Default = Properties,
+				Muted = Properties,
+				Emphasis = Properties
+			},
 			Text = {
-				Default = Color,
-				Muted = Color,
-				Emphasis = Color,
-				Link = Color,
-				Inverse = Color
+				Default = Properties,
+				Muted = Properties,
+				Emphasis = Properties,
+				Link = Properties,
+				Inverse = Properties
 			},
-			Icon = { Default = Color, Emphasis = Color, OnHover = Color },
+			Icon = {
+				Default = Properties,
+				Emphasis = Properties,
+				OnHover = Properties
+			},
 			Action = {
-				Primary = { Background = Color, Border = Color, Content = Color },
-				PrimaryBrand = { Background = Color, Border = Color, Content = Color },
-				Secondary = { Background = Color, Border = Color, Content = Color },
-				Alert = { Background = Color, Border = Color, Content = Color },
-				Subtle = { Background = Color, Border = Color, Content = Color }
+				Primary = {
+					Background = Properties,
+					Border = Properties,
+					Content = Properties
+				},
+				PrimaryBrand = {
+					Background = Properties,
+					Border = Properties,
+					Content = Properties
+				},
+				Secondary = {
+					Background = Properties,
+					Border = Properties,
+					Content = Properties
+				},
+				Alert = {
+					Background = Properties,
+					Border = Properties,
+					Content = Properties
+				},
+				Subtle = {
+					Background = Properties,
+					Border = Properties,
+					Content = Properties
+				}
 			},
 			State = {
-				Standard = { Default = Color, Hover = Color, Pressed = Color },
-				Lighten = { Default = Color, Hover = Color, Pressed = Color },
-				Inverse = { Default = Color, Hover = Color, Pressed = Color },
-				Darken = { Default = Color, Hover = Color, Pressed = Color }
+				Standard = {
+					Default = Properties,
+					Hover = Properties,
+					Pressed = Properties
+				},
+				Lighten = {
+					Default = Properties,
+					Hover = Properties,
+					Pressed = Properties
+				},
+				Inverse = {
+					Default = Properties,
+					Hover = Properties,
+					Pressed = Properties
+				},
+				Darken = {
+					Default = Properties,
+					Hover = Properties,
+					Pressed = Properties
+				}
 			},
-			Focus = { Start = Color, End = Color, Gradient = Color },
+			Focus = {
+				Start = Properties,
+				End = Properties,
+				Gradient = Properties
+			},
 			Common = {
-				Divider = Color,
-				Overlay = Color,
-				DropShadow = Color,
-				NavigationBar = Color,
-				Badge = Color,
-				BadgeContent = Color,
-				Placeholder = Color,
-				Online = Color,
-				Offline = Color,
-				Alert = Color,
-				Success = Color
+				Divider = Properties,
+				Overlay = Properties,
+				DropShadow = Properties,
+				NavigationBar = Properties,
+				Badge = Properties,
+				BadgeContent = Properties,
+				Placeholder = Properties,
+				Online = Properties,
+				Offline = Properties,
+				Alert = Properties,
+				Success = Properties
 			}
 		},
 		Radius = {
@@ -195,9 +246,9 @@ return {
 			Base = {
 				Container = {
 					BorderWidth = 0,
-					Background = Color,
-					BorderColor = Color,
-					DropShadow = { X = 0, Y = 0, Blur = 0, Color = Color },
+					Background = Properties,
+					BorderColor = Properties,
+					DropShadow = { X = 0, Y = 0, Blur = 0, Color = Properties },
 					BorderRadius = {
 						LeadingTop = 0,
 						TrailingTop = 0,
@@ -223,18 +274,22 @@ return {
 					Size = 0,
 					BorderRadius = 0,
 					BorderWidth = 0,
-					BackgroundColor = Color,
-					BorderColor = Color
+					BackgroundColor = Properties,
+					BorderColor = Properties
 				},
 				Status = {
 					Size = 0,
 					BorderWidth = 0,
-					BackgroundColor = Color,
-					BorderColor = Color
+					BackgroundColor = Properties,
+					BorderColor = Properties
 				},
-				Content = { Gap = 0, Typography = Typography, ContentColor = Color },
+				Content = {
+					Gap = 0,
+					Typography = Typography,
+					ContentColor = Properties
+				},
 				Icon = { Size = 0 },
-				Presence = { ContentColor = Color }
+				Presence = { ContentColor = Properties }
 			}
 		},
 		Facepile = {
@@ -245,8 +300,8 @@ return {
 				BorderRadius = 0,
 				Width = 0,
 				Height = 0,
-				BackgroundColor = Color,
-				BorderColor = Color
+				BackgroundColor = Properties,
+				BorderColor = Properties
 			},
 			Badge = {
 				BorderWidth = 0,
@@ -254,16 +309,16 @@ return {
 				Spacing = 0,
 				Height = 0,
 				MinWidth = 0,
-				BackgroundColor = Color,
-				BorderColor = Color,
-				ContentColor = Color,
+				BackgroundColor = Properties,
+				BorderColor = Properties,
+				ContentColor = Properties,
 				Typography = Typography
 			},
-			Label = { ContentColor = Color, Typography = Typography }
+			Label = { ContentColor = Properties, Typography = Typography }
 		},
 		ControllerBar = {
 			Gap = 0,
-			BackgroundColor = Color,
+			BackgroundColor = Properties,
 			BorderRadius = {
 				LeadingTop = 0,
 				TrailingTop = 0,
@@ -273,7 +328,7 @@ return {
 			Spacing = { Top = 0, Trailing = 0, Bottom = 0, Leading = 0 }
 		},
 		ControllerBarShortcut = {
-			Container = { Gap = 0, ContentColor = Color },
+			Container = { Gap = 0, ContentColor = Properties },
 			Icon = { Size = 0 },
 			Label = { Typography = Typography }
 		},
@@ -281,45 +336,45 @@ return {
 			BorderWidth = 0,
 			Offset = 0,
 			Inset = 0,
-			Gradient = { Start = Color, End = Color }
+			Gradient = { Start = Properties, End = Properties }
 		},
 		StateLayer = {
 			Base = { BorderWidth = 0 },
 			Standard = {
-				Initialize = { Color = Color },
-				Default = { Color = Color },
-				Hover = { Color = Color },
-				Pressed = { Color = Color },
-				Selected = { Color = Color },
-				SelectedPressed = { Color = Color },
-				Disabled = { Color = Color }
+				Initialize = { Color = Properties },
+				Default = { Color = Properties },
+				Hover = { Color = Properties },
+				Pressed = { Color = Properties },
+				Selected = { Color = Properties },
+				SelectedPressed = { Color = Properties },
+				Disabled = { Color = Properties }
 			},
 			Lighten = {
-				Initialize = { Color = Color },
-				Default = { Color = Color },
-				Hover = { Color = Color },
-				Pressed = { Color = Color },
-				Selected = { Color = Color },
-				SelectedPressed = { Color = Color },
-				Disabled = { Color = Color }
+				Initialize = { Color = Properties },
+				Default = { Color = Properties },
+				Hover = { Color = Properties },
+				Pressed = { Color = Properties },
+				Selected = { Color = Properties },
+				SelectedPressed = { Color = Properties },
+				Disabled = { Color = Properties }
 			},
 			Inverse = {
-				Initialize = { Color = Color },
-				Default = { Color = Color },
-				Hover = { Color = Color },
-				Pressed = { Color = Color },
-				Selected = { Color = Color },
-				SelectedPressed = { Color = Color },
-				Disabled = { Color = Color }
+				Initialize = { Color = Properties },
+				Default = { Color = Properties },
+				Hover = { Color = Properties },
+				Pressed = { Color = Properties },
+				Selected = { Color = Properties },
+				SelectedPressed = { Color = Properties },
+				Disabled = { Color = Properties }
 			},
 			Darken = {
-				Initialize = { Color = Color },
-				Default = { Color = Color },
-				Hover = { Color = Color },
-				Pressed = { Color = Color },
-				Selected = { Color = Color },
-				SelectedPressed = { Color = Color },
-				Disabled = { Color = Color }
+				Initialize = { Color = Properties },
+				Default = { Color = Properties },
+				Hover = { Color = Properties },
+				Pressed = { Color = Properties },
+				Selected = { Color = Properties },
+				SelectedPressed = { Color = Properties },
+				Disabled = { Color = Properties }
 			}
 		},
 		MenuCell = {
@@ -327,9 +382,9 @@ return {
 				Container = {
 					Height = 0,
 					BorderWidth = 0,
-					ContentColor = Color,
-					BackgroundColor = Color,
-					BorderColor = Color,
+					ContentColor = Properties,
+					BackgroundColor = Properties,
+					BorderColor = Properties,
 					BorderRadius = {
 						TopLeading = 0,
 						TopTrailing = 0,
@@ -346,7 +401,7 @@ return {
 				CheckFrame = { Size = 0 }
 			},
 			Divider = { Container = { BorderWidth = 0 } },
-			Disabled = { Container = { ContentColor = Color } },
+			Disabled = { Container = { ContentColor = Properties } },
 			HasRoundBottom = {
 				Container = { BorderRadius = { BottomTrailing = 0, BottomLeading = 0 } }
 			},
@@ -354,16 +409,16 @@ return {
 				Container = { BorderRadius = { TopLeading = 0, TopTrailing = 0 } }
 			}
 		},
-		BaseMenu = { BorderRadius = 0, BackgroundColor = Color },
+		BaseMenu = { BorderRadius = 0, BackgroundColor = Properties },
 		StatGroup = { Gap = 0 },
 		StatItem = {
-			Container = { Gap = 0, ContentColor = Color },
+			Container = { Gap = 0, ContentColor = Properties },
 			Icon = { Size = 0 },
 			Label = { Typography = Typography }
 		},
 		MediaTile = { Container = { BorderRadius = 0 }, Icon = { Size = 0 } },
 		StatWidget = {
-			Container = { Gap = 0, ContentColor = Color },
+			Container = { Gap = 0, ContentColor = Properties },
 			Icon = { Size = 0 },
 			DataGroup = { Gap = 0 },
 			Data = { Typography = Typography },
@@ -374,19 +429,23 @@ return {
 				Spacing = 0,
 				Gap = 0,
 				BorderRadius = 0,
-				BackgroundColor = Color
+				BackgroundColor = Properties
 			},
 			ButtonGroup = { Gap = 0 }
 		},
 		PlayerCount = {
-			Container = { Spacing = 0, BorderRadius = 0, BackgroundColor = Color }
+			Container = {
+				Spacing = 0,
+				BorderRadius = 0,
+				BackgroundColor = Properties
+			}
 		},
 		VerticalScrollView = {
 			Base = {
 				Handle = {
 					BorderRadius = 0,
-					BackgroundColor = Color,
-					ContentColor = Color
+					BackgroundColor = Properties,
+					ContentColor = Properties
 				},
 				Icon = { Size = 0 },
 				Track = { Opacity = 0, Spacing = { Top = 0, Bottom = 0 } }
@@ -401,22 +460,22 @@ return {
 					BorderRadius = 0,
 					Gap = 0,
 					Opacity = 0,
-					BorderColor = Color,
+					BorderColor = Properties,
 					Typography = Typography,
 					Spacing = { Leading = 0, Trailing = 0 }
 				},
-				PlaceholderText = { ContentColor = Color },
-				FieldValue = { ContentColor = Color },
-				IconLeading = { Size = 0, ContentColor = Color }
+				PlaceholderText = { ContentColor = Properties },
+				FieldValue = { ContentColor = Properties },
+				IconLeading = { Size = 0, ContentColor = Properties }
 			},
-			Error = { Field = { BorderColor = Color } },
+			Error = { Field = { BorderColor = Properties } },
 			Disabled = { Field = { Opacity = 0 } }
 		},
 		InputLabel = {
 			Base = {
 				Opacity = 0,
 				Typography = Typography,
-				ContentColor = Color,
+				ContentColor = Properties,
 				Spacing = { Bottom = 0 }
 			},
 			Disabled = { Opacity = 0 }
@@ -425,10 +484,10 @@ return {
 			Base = {
 				Opacity = 0,
 				Typography = Typography,
-				ContentColor = Color,
+				ContentColor = Properties,
 				Padding = { Top = 0 }
 			},
-			Error = { ContentColor = Color }
+			Error = { ContentColor = Properties }
 		}
 	}
 }

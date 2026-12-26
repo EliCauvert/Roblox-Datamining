@@ -1,4 +1,7 @@
-﻿local MarketplaceService = game:GetService("MarketplaceService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local MarketplaceService = game:GetService("MarketplaceService")
 local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local Parent = BulkPurchaseApp.Parent
 local ReactModule = require(Parent.React)
@@ -10,7 +13,7 @@ local GetThumbnailUrlModule = require(BulkPurchaseApp.Utils.getThumbnailUrl)
 local _ = require(BulkPurchaseApp.Store.Types)
 local _ = require(script.Parent.BulkPurchasePartialSuccess)
 
-local function _(BulkPurchasePartialSuccessItem, Status)
+local function createBulkPurchasePartialSuccessItem(BulkPurchasePartialSuccessItem, Status)
 	-- upvalues: GetThumbnailUrlModule (copy)
 	return {
 		id = BulkPurchasePartialSuccessItem.id,
@@ -29,7 +32,7 @@ local function selectBulkPurchasePartialSuccessState(p1)
 	if p1.itemData and p1.itemStatuses then
 		for _, BulkPurchasePartialSuccessItem in p1.itemData do
 			local ItemStatus = p1.itemStatuses[BulkPurchasePartialSuccessItem.id]
-			local config = {
+			local Data = {
 				id = BulkPurchasePartialSuccessItem.id,
 				image = GetThumbnailUrlModule(BulkPurchasePartialSuccessItem.id, BulkPurchasePartialSuccessItem.type),
 				name = BulkPurchasePartialSuccessItem.name,
@@ -38,9 +41,9 @@ local function selectBulkPurchasePartialSuccessState(p1)
 			
 			if ItemStatus == Enum.MarketplaceItemPurchaseStatus.Success then
 				NewPriceRobux += BulkPurchasePartialSuccessItem.priceRobux
-				table.insert(SuccessfulItems, config)
+				table.insert(SuccessfulItems, Data)
 			elseif ItemStatus then
-				table.insert(UnsuccessfulItems, config)
+				table.insert(UnsuccessfulItems, Data)
 			end
 		end
 	end

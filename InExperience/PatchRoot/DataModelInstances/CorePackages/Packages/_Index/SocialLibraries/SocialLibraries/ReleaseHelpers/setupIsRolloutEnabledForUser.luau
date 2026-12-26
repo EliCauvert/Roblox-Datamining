@@ -1,4 +1,7 @@
-﻿local DependenciesModule = require(script.Parent.Parent.dependencies)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local DependenciesModule = require(script.Parent.Parent.dependencies)
 local ThrottleUserIdModule = require(script.Parent.throttleUserId)
 
 return function(Callback)
@@ -7,6 +10,10 @@ return function(Callback)
 		-- upvalues: DependenciesModule (upval), ThrottleUserIdModule (upval), Callback (copy)
 		local LocalPlayer = DependenciesModule.Players.LocalPlayer
 		
-		return if LocalPlayer and LocalPlayer.UserId then ThrottleUserIdModule({ throttle = Callback(), userId = LocalPlayer.UserId }) else false
+		if LocalPlayer and LocalPlayer.UserId then
+			return ThrottleUserIdModule({ throttle = Callback(), userId = LocalPlayer.UserId })
+		else
+			return false
+		end
 	end
 end

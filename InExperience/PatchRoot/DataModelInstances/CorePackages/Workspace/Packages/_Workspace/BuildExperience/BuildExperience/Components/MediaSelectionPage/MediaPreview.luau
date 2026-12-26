@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local RunService = game:GetService("RunService")
 local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -50,90 +53,98 @@ return function(Frame: Frame)
 		end
 	end, { Frame.mediaType })
 	
-	return if Frame.isLoading then ReactModule.createElement(View, {
-		Size = UDim2.fromScale(1, 1),
-		LayoutOrder = Frame.LayoutOrder,
-		aspectRatio = {
-			AspectRatio = AspectRatio,
-			AspectType = Enum.AspectType.FitWithinMaxSize,
-			DominantAxis = Enum.DominantAxis.Width
-		}
-	}, {
-		LoadingSkeleton = ReactModule.createElement(Skeleton, {
-			radius = FoundationModule.Enums.Radius.Medium,
-			Size = UDim2.fromScale(1, 1)
-		})
-	}) elseif Frame.assetSource or Frame.imageContent then if Frame.mediaType == "video" then ReactModule.createElement(View, {
-		Size = UDim2.fromScale(1, 1),
-		aspectRatio = {
-			AspectRatio = AspectRatio,
-			AspectType = Enum.AspectType.FitWithinMaxSize,
-			DominantAxis = Enum.DominantAxis.Width
-		},
-		LayoutOrder = Frame.LayoutOrder
-	}, {
-		Video = ReactModule.createElement("VideoFrame", {
-			Looped = true,
-			Volume = 0,
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
+	if Frame.isLoading then
+		return ReactModule.createElement(View, {
 			Size = UDim2.fromScale(1, 1),
-			Video = Frame.assetSource,
-			VideoContent = Frame.imageContent,
-			Playing = UseStateResult,
-			ref = UseRefResult
+			LayoutOrder = Frame.LayoutOrder,
+			aspectRatio = {
+				AspectRatio = AspectRatio,
+				AspectType = Enum.AspectType.FitWithinMaxSize,
+				DominantAxis = Enum.DominantAxis.Width
+			}
 		}, {
-			UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 12) }),
-			PlayPauseButton = ReactModule.createElement(IconButton, {
-				Position = UDim2.new(0, 0, 1, -UseTokensResult.Gap.XSmall),
-				AnchorPoint = Vector2.new(0, 1),
-				icon = if UseStateResult then IconName.PauseSmall else IconName.PlaySmall,
-				size = InputSize.Small,
-				onActivated = UseResult
+			LoadingSkeleton = ReactModule.createElement(Skeleton, {
+				radius = FoundationModule.Enums.Radius.Medium,
+				Size = UDim2.fromScale(1, 1)
 			})
-		}),
-		ProgressBar = ReactModule.createElement(Progress, {
-			Position = UDim2.new(0, 0, 1, UseTokensResult.Gap.Medium),
-			value = UseBindingResult,
-			shape = ProgressShape.Bar,
-			size = ProgressSize.Medium
 		})
-	}) else ReactModule.createElement(View, {
-		tag = "align-x-center align-y-center radius-large clip bg-surface-200",
-		Size = UDim2.fromScale(1, 1),
-		LayoutOrder = Frame.LayoutOrder,
-		aspectRatio = {
-			AspectRatio = AspectRatio,
-			AspectType = Enum.AspectType.FitWithinMaxSize,
-			DominantAxis = Enum.DominantAxis.Width
-		}
-	}, {
-		PreviewImage = if Frame.imageContent then ReactModule.createElement("ImageLabel", {
-			BackgroundTransparency = 1,
-			ImageContent = Frame.imageContent,
-			ScaleType = Enum.ScaleType.Crop,
-			Size = UDim2.fromScale(1, 1)
+	elseif not Frame.assetSource and not Frame.imageContent then
+		return ReactModule.createElement(View, {
+			tag = "align-x-center align-y-center radius-large clip bg-surface-200",
+			Size = UDim2.fromScale(1, 1),
+			LayoutOrder = Frame.LayoutOrder,
+			aspectRatio = {
+				AspectRatio = AspectRatio,
+				AspectType = Enum.AspectType.FitWithinMaxSize,
+				DominantAxis = Enum.DominantAxis.Width
+			}
 		}, {
-			UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 12) })
-		}) else ReactModule.createElement(Image, {
-			tag = "size-full radius-large",
-			Image = Frame.assetSource,
-			ScaleType = Enum.ScaleType.Crop
+			PlaceholderIcon = ReactModule.createElement(Icon, {
+				tag = "auto-xy content-default",
+				name = IconName.Image,
+				size = IconSize.XLarge
+			})
 		})
-	}) else ReactModule.createElement(View, {
-		tag = "align-x-center align-y-center radius-large clip bg-surface-200",
-		Size = UDim2.fromScale(1, 1),
-		LayoutOrder = Frame.LayoutOrder,
-		aspectRatio = {
-			AspectRatio = AspectRatio,
-			AspectType = Enum.AspectType.FitWithinMaxSize,
-			DominantAxis = Enum.DominantAxis.Width
-		}
-	}, {
-		PlaceholderIcon = ReactModule.createElement(Icon, {
-			tag = "auto-xy content-default",
-			name = IconName.Image,
-			size = IconSize.XLarge
+	elseif Frame.mediaType == "video" then
+		return ReactModule.createElement(View, {
+			Size = UDim2.fromScale(1, 1),
+			aspectRatio = {
+				AspectRatio = AspectRatio,
+				AspectType = Enum.AspectType.FitWithinMaxSize,
+				DominantAxis = Enum.DominantAxis.Width
+			},
+			LayoutOrder = Frame.LayoutOrder
+		}, {
+			Video = ReactModule.createElement("VideoFrame", {
+				Looped = true,
+				Volume = 0,
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				Size = UDim2.fromScale(1, 1),
+				Video = Frame.assetSource,
+				VideoContent = Frame.imageContent,
+				Playing = UseStateResult,
+				ref = UseRefResult
+			}, {
+				UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 12) }),
+				PlayPauseButton = ReactModule.createElement(IconButton, {
+					Position = UDim2.new(0, 0, 1, -UseTokensResult.Gap.XSmall),
+					AnchorPoint = Vector2.new(0, 1),
+					icon = if UseStateResult then IconName.PauseSmall else IconName.PlaySmall,
+					size = InputSize.Small,
+					onActivated = UseResult
+				})
+			}),
+			ProgressBar = ReactModule.createElement(Progress, {
+				Position = UDim2.new(0, 0, 1, UseTokensResult.Gap.Medium),
+				value = UseBindingResult,
+				shape = ProgressShape.Bar,
+				size = ProgressSize.Medium
+			})
 		})
-	})
+	else
+		return ReactModule.createElement(View, {
+			tag = "align-x-center align-y-center radius-large clip bg-surface-200",
+			Size = UDim2.fromScale(1, 1),
+			LayoutOrder = Frame.LayoutOrder,
+			aspectRatio = {
+				AspectRatio = AspectRatio,
+				AspectType = Enum.AspectType.FitWithinMaxSize,
+				DominantAxis = Enum.DominantAxis.Width
+			}
+		}, {
+			PreviewImage = if Frame.imageContent then ReactModule.createElement("ImageLabel", {
+				BackgroundTransparency = 1,
+				ImageContent = Frame.imageContent,
+				ScaleType = Enum.ScaleType.Crop,
+				Size = UDim2.fromScale(1, 1)
+			}, {
+				UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 12) })
+			}) else ReactModule.createElement(Image, {
+				tag = "size-full radius-large",
+				Image = Frame.assetSource,
+				ScaleType = Enum.ScaleType.Crop
+			})
+		})
+	end
 end

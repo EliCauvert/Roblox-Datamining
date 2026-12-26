@@ -1,8 +1,11 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 local ReactModule = require(script:FindFirstAncestor("FlyoutSidePanel").Parent.React)
 game:DefineFastInt("PlusReferralFlyoutBannerMaxImpressions", 10)
 
-local function _(p1): number
+local function getImpressionCount(p1): number
 	-- upvalues: AppStorageService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: AppStorageService (upval), p1 (copy)
@@ -12,7 +15,7 @@ local function _(p1): number
 	return Success and typeof(Result) == "string" and Result ~= "" and tonumber(Result) or 0
 end
 
-local _ = function(p1)
+local function incrementImpressionCount(p1)
 	-- upvalues: AppStorageService (copy)
 	pcall(function()
 		-- upvalues: p1 (copy), AppStorageService (upval)
@@ -36,8 +39,8 @@ return function(p1, Key, p2): boolean
 		
 		return Success and typeof(Result) == "string" and Result ~= "" and tonumber(Result) or 0
 	end)
-	local P4 = p2 or game:GetFastInt("PlusReferralFlyoutBannerMaxImpressions")
-	local IsPMatch: boolean = p1 and (P4 == 0 or UseStateResult < P4)
+	local p3 = p2 or game:GetFastInt("PlusReferralFlyoutBannerMaxImpressions")
+	local IsPMatch: boolean = p1 and (p3 == 0 or UseStateResult < p3)
 	ReactModule.useEffect(function()
 		-- upvalues: IsPMatch (copy), Key (copy), AppStorageService (upval)
 		if IsPMatch then

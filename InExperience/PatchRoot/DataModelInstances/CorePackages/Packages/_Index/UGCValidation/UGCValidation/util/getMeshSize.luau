@@ -1,15 +1,18 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local _ = require(script.Parent.Parent.util.Types)
 
 return function(p1): Vector3
 	-- upvalues: UGCValidationService (copy)
 	local EditableMeshVerts = UGCValidationService:GetEditableMeshVerts(p1.editableMesh)
-	local Smallest = 1e999
-	local Largest = -1e999
-	local Smallest1 = 1e999
-	local Largest1 = -1e999
-	local Smallest2 = 1e999
-	local Largest2 = -1e999
+	local Smallest = math.huge
+	local Largest = -math.huge
+	local Smallest1 = math.huge
+	local Largest1 = -math.huge
+	local Smallest2 = math.huge
+	local Largest2 = -math.huge
 	
 	for i = 1, #EditableMeshVerts do
 		local EditableMeshVert = EditableMeshVerts[i]

@@ -1,4 +1,7 @@
-﻿local LocalizationService = game:GetService("LocalizationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local LocalizationService = game:GetService("LocalizationService")
 local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local SignalsModule = require(Parent.Signals)
@@ -16,12 +19,12 @@ local Effect = nil
 local v1 = nil
 local Signal, Signal2 = SignalsModule.createSignal(nil)
 
-local function _(p1): boolean
+local function hasTrialToBadge(p1): boolean --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FFlagEnableActiveFreeTrialShopMenuBadgeModule (copy), FFlagEnableRedeemedFreeTrialShopMenuBadgeModule (copy)
 	return next(p1.available) ~= nil or (FFlagEnableActiveFreeTrialShopMenuBadgeModule and next(p1.active) ~= nil or (FFlagEnableRedeemedFreeTrialShopMenuBadgeModule and next(p1.redeemed) ~= nil or false))
 end
 
-local _ = function()
+local function freeTrialLabel()
 	-- upvalues: Localization (copy), LocalizationService (copy)
 	return Localization.new(LocalizationService.RobloxLocaleId):Format("Feature.InExperienceShop.Label.FreeTrial")
 end
@@ -34,38 +37,35 @@ local function shopMenuBadgeText(p1)
 	return if v2 == nil or v2.payload.slot ~= "ShopMenuBadge" or v2.handle ~= SignalResult then nil else v2.payload.text
 end
 
-local _ = function()
+local function activeHandle() --[[ Line: 58 | Recovered 5 calls inlined by the compiler ]]
 	-- upvalues: NotificationsOrchestratorModule (copy), Signal (copy)
 	local v2 = NotificationsOrchestratorModule.getActiveForSlot(NotificationsOrchestratorModule.SlotId.ShopMenuBadge)(false)
 	
 	return if v2 == nil or v2.payload.slot ~= "ShopMenuBadge" or v2.handle ~= Signal(false) then nil else v2.handle
 end
 
-local _ = function(p1)
-	-- upvalues: NotificationsOrchestratorModule (copy), Signal (copy)
-	local v2 = NotificationsOrchestratorModule.getActiveForSlot(NotificationsOrchestratorModule.SlotId.ShopMenuBadge)(false)
-	local Handle = if v2 == nil or v2.payload.slot ~= "ShopMenuBadge" or v2.handle ~= Signal(false) then nil else v2.handle
+local function report(p1)
+	-- upvalues: NotificationsOrchestratorModule (copy), Signal (copy), activeHandle (copy)
+	local ActiveHandleResult = activeHandle()
 	
-	if Handle ~= nil then
-		NotificationsOrchestratorModule.report(NotificationsOrchestratorModule.SlotId.ShopMenuBadge, Handle, p1)
-		
-		return
+	if ActiveHandleResult ~= nil then
+		NotificationsOrchestratorModule.report(NotificationsOrchestratorModule.SlotId.ShopMenuBadge, ActiveHandleResult, p1)
 	end
 end
 
-local _ = function()
-	-- upvalues: v1 (ref), GetInExperienceShopStoreModule (copy), Effect (ref), SignalsModule (copy), FFlagEnableActiveFreeTrialShopMenuBadgeModule (copy), FFlagEnableRedeemedFreeTrialShopMenuBadgeModule (copy), Localization (copy), LocalizationService (copy), Signal2 (copy), NotificationsOrchestratorModule (copy), FFlagTrialNotificationBadgeOnStudioModule (copy), FStringTrialBadgeLifecycleKeyModule (copy), FIntMaxTrialBadgeImpressionsModule (copy), FIntTrialBadgeCooldownSecondsModule (copy), shopMenuBadgeText (copy)
+local function submitFreeTrialMenuBadge()
+	-- upvalues: v1 (ref), GetInExperienceShopStoreModule (copy), Effect (ref), SignalsModule (copy), FFlagEnableActiveFreeTrialShopMenuBadgeModule (copy), FFlagEnableRedeemedFreeTrialShopMenuBadgeModule (copy), Localization (copy), LocalizationService (copy), Signal2 (copy), NotificationsOrchestratorModule (copy), FFlagTrialNotificationBadgeOnStudioModule (copy), FStringTrialBadgeLifecycleKeyModule (copy), FIntMaxTrialBadgeImpressionsModule (copy), FIntTrialBadgeCooldownSecondsModule (copy), shopMenuBadgeText (copy), hasTrialToBadge (copy)
 	local v2 = v1
 	
 	if v2 == nil then
-		local v3 = false
+		local Enabled = false
 		local InExperienceShopStoreModule = GetInExperienceShopStoreModule(false)
 		Effect = SignalsModule.createEffect(function(p1)
-			-- upvalues: InExperienceShopStoreModule (copy), v3 (ref), FFlagEnableActiveFreeTrialShopMenuBadgeModule (upval), FFlagEnableRedeemedFreeTrialShopMenuBadgeModule (upval), Localization (upval), LocalizationService (upval), Signal2 (upval), NotificationsOrchestratorModule (upval), FFlagTrialNotificationBadgeOnStudioModule (upval), FStringTrialBadgeLifecycleKeyModule (upval), FIntMaxTrialBadgeImpressionsModule (upval), FIntTrialBadgeCooldownSecondsModule (upval)
+			-- upvalues: InExperienceShopStoreModule (copy), Enabled (ref), FFlagEnableActiveFreeTrialShopMenuBadgeModule (upval), FFlagEnableRedeemedFreeTrialShopMenuBadgeModule (upval), Localization (upval), LocalizationService (upval), Signal2 (upval), NotificationsOrchestratorModule (upval), FFlagTrialNotificationBadgeOnStudioModule (upval), FStringTrialBadgeLifecycleKeyModule (upval), FIntMaxTrialBadgeImpressionsModule (upval), FIntTrialBadgeCooldownSecondsModule (upval), hasTrialToBadge (upval)
 			local TrialAvailabilities = InExperienceShopStoreModule.getTrialAvailabilities(p1)
 			
-			if not v3 and (next(TrialAvailabilities.available) ~= nil or (FFlagEnableActiveFreeTrialShopMenuBadgeModule and next(TrialAvailabilities.active) ~= nil or (FFlagEnableRedeemedFreeTrialShopMenuBadgeModule and next(TrialAvailabilities.redeemed) ~= nil or false))) then
-				v3 = true
+			if not Enabled and hasTrialToBadge(TrialAvailabilities) then
+				Enabled = true
 				Signal2(NotificationsOrchestratorModule.submit({
 					priority = 0,
 					source = "GamePassFreeTrial",
@@ -84,8 +84,6 @@ local _ = function()
 						text = Localization.new(LocalizationService.RobloxLocaleId):Format("Feature.InExperienceShop.Label.FreeTrial")
 					}
 				}))
-				
-				return
 			end
 		end)
 		v1 = shopMenuBadgeText
@@ -98,52 +96,40 @@ end
 
 return (setmetatable({
 	reportMounted = function()
-		-- upvalues: NotificationsOrchestratorModule (copy), Signal (copy)
-		local config = { type = "mounted" }
-		local v2 = NotificationsOrchestratorModule.getActiveForSlot(NotificationsOrchestratorModule.SlotId.ShopMenuBadge)(false)
-		local Handle = if v2 == nil or v2.payload.slot ~= "ShopMenuBadge" or v2.handle ~= Signal(false) then nil else v2.handle
+		-- upvalues: NotificationsOrchestratorModule (copy), Signal (copy), activeHandle (copy)
+		local MountedInfo = { type = "mounted" }
+		local ActiveHandleResult = activeHandle()
 		
-		if Handle ~= nil then
-			NotificationsOrchestratorModule.report(NotificationsOrchestratorModule.SlotId.ShopMenuBadge, Handle, config)
-			
-			return
+		if ActiveHandleResult ~= nil then
+			NotificationsOrchestratorModule.report(NotificationsOrchestratorModule.SlotId.ShopMenuBadge, ActiveHandleResult, MountedInfo)
 		end
 	end,
 	reportViewed = function()
-		-- upvalues: NotificationsOrchestratorModule (copy), Signal (copy)
-		local config = { type = "viewed" }
-		local v2 = NotificationsOrchestratorModule.getActiveForSlot(NotificationsOrchestratorModule.SlotId.ShopMenuBadge)(false)
-		local Handle = if v2 == nil or v2.payload.slot ~= "ShopMenuBadge" or v2.handle ~= Signal(false) then nil else v2.handle
+		-- upvalues: NotificationsOrchestratorModule (copy), Signal (copy), activeHandle (copy)
+		local ViewedInfo = { type = "viewed" }
+		local ActiveHandleResult = activeHandle()
 		
-		if Handle ~= nil then
-			NotificationsOrchestratorModule.report(NotificationsOrchestratorModule.SlotId.ShopMenuBadge, Handle, config)
-			
-			return
+		if ActiveHandleResult ~= nil then
+			NotificationsOrchestratorModule.report(NotificationsOrchestratorModule.SlotId.ShopMenuBadge, ActiveHandleResult, ViewedInfo)
 		end
 	end,
 	reportActivated = function()
-		-- upvalues: NotificationsOrchestratorModule (copy), Signal (copy)
+		-- upvalues: NotificationsOrchestratorModule (copy), Signal (copy), activeHandle (copy)
 		if not NotificationsOrchestratorModule.Flags.FFlagEnableNotificationsOrchestratorUnifiedLogging then return end
-		local config = { type = "activated" }
-		local v2 = NotificationsOrchestratorModule.getActiveForSlot(NotificationsOrchestratorModule.SlotId.ShopMenuBadge)(false)
-		local Handle = if v2 == nil or v2.payload.slot ~= "ShopMenuBadge" or v2.handle ~= Signal(false) then nil else v2.handle
+		local ActivatedInfo = { type = "activated" }
+		local ActiveHandleResult = activeHandle()
 		
-		if Handle ~= nil then
-			NotificationsOrchestratorModule.report(NotificationsOrchestratorModule.SlotId.ShopMenuBadge, Handle, config)
-			
-			return
+		if ActiveHandleResult ~= nil then
+			NotificationsOrchestratorModule.report(NotificationsOrchestratorModule.SlotId.ShopMenuBadge, ActiveHandleResult, ActivatedInfo)
 		end
 	end,
 	dismiss = function()
-		-- upvalues: NotificationsOrchestratorModule (copy), Signal (copy)
-		local config = { type = "dismissed", reason = "activated" }
-		local v2 = NotificationsOrchestratorModule.getActiveForSlot(NotificationsOrchestratorModule.SlotId.ShopMenuBadge)(false)
-		local Handle = if v2 == nil or v2.payload.slot ~= "ShopMenuBadge" or v2.handle ~= Signal(false) then nil else v2.handle
+		-- upvalues: NotificationsOrchestratorModule (copy), Signal (copy), activeHandle (copy)
+		local DismissedInfo = { type = "dismissed", reason = "activated" }
+		local ActiveHandleResult = activeHandle()
 		
-		if Handle ~= nil then
-			NotificationsOrchestratorModule.report(NotificationsOrchestratorModule.SlotId.ShopMenuBadge, Handle, config)
-			
-			return
+		if ActiveHandleResult ~= nil then
+			NotificationsOrchestratorModule.report(NotificationsOrchestratorModule.SlotId.ShopMenuBadge, ActiveHandleResult, DismissedInfo)
 		end
 	end
 }, {
@@ -152,14 +138,14 @@ return (setmetatable({
 		local v2 = v1
 		
 		if v2 == nil then
-			local v3 = false
+			local Enabled = false
 			local InExperienceShopStoreModule = GetInExperienceShopStoreModule(false)
 			Effect = SignalsModule.createEffect(function(p1)
-				-- upvalues: InExperienceShopStoreModule (copy), v3 (ref), FFlagEnableActiveFreeTrialShopMenuBadgeModule (upval), FFlagEnableRedeemedFreeTrialShopMenuBadgeModule (upval), Localization (upval), LocalizationService (upval), Signal2 (upval), NotificationsOrchestratorModule (upval), FFlagTrialNotificationBadgeOnStudioModule (upval), FStringTrialBadgeLifecycleKeyModule (upval), FIntMaxTrialBadgeImpressionsModule (upval), FIntTrialBadgeCooldownSecondsModule (upval)
+				-- upvalues: InExperienceShopStoreModule (copy), Enabled (ref), FFlagEnableActiveFreeTrialShopMenuBadgeModule (upval), FFlagEnableRedeemedFreeTrialShopMenuBadgeModule (upval), Localization (upval), LocalizationService (upval), Signal2 (upval), NotificationsOrchestratorModule (upval), FFlagTrialNotificationBadgeOnStudioModule (upval), FStringTrialBadgeLifecycleKeyModule (upval), FIntMaxTrialBadgeImpressionsModule (upval), FIntTrialBadgeCooldownSecondsModule (upval)
 				local TrialAvailabilities = InExperienceShopStoreModule.getTrialAvailabilities(p1)
 				
-				if not v3 and (next(TrialAvailabilities.available) ~= nil or (FFlagEnableActiveFreeTrialShopMenuBadgeModule and next(TrialAvailabilities.active) ~= nil or (FFlagEnableRedeemedFreeTrialShopMenuBadgeModule and next(TrialAvailabilities.redeemed) ~= nil or false))) then
-					v3 = true
+				if not Enabled and hasTrialToBadge(TrialAvailabilities) then
+					Enabled = true
 					Signal2(NotificationsOrchestratorModule.submit({
 						priority = 0,
 						source = "GamePassFreeTrial",
@@ -178,8 +164,6 @@ return (setmetatable({
 							text = Localization.new(LocalizationService.RobloxLocaleId):Format("Feature.InExperienceShop.Label.FreeTrial")
 						}
 					}))
-					
-					return
 				end
 			end)
 			v1 = shopMenuBadgeText

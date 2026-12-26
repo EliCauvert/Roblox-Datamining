@@ -1,4 +1,7 @@
-﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local ReactModule = require(Parent.React)
 local ChatLandingTelemetryEventsModule = require(Parent.AppChat.ChatLandingTelemetryEvents)
@@ -11,7 +14,7 @@ local FFlagFriendsChatLandingTelemetryFieldsModule = require(FriendsChat.Flags.F
 local GetChatLandingConversationInfoModule = require(script.Parent.getChatLandingConversationInfo)
 local GetChatLandingSharedCountsModule = require(script.Parent.getChatLandingSharedCounts)
 
-local function _()
+local function getIsChatEnabled()
 	-- upvalues: GetFriendsChatSettingsStoreModule (copy)
 	return GetFriendsChatSettingsStoreModule(false).getChatEnabled(false)
 end
@@ -71,8 +74,6 @@ return function(p1)
 				UseRefResult2.current(ChatLandingTelemetryEventsModule.ConversationClickedIndexStat, {
 					statValue = ChatLandingConversationInfoModule.selectedIndex
 				})
-				
-				return
 			end
 		end, {}),
 		fireConversationImpressionEvent = ReactModule.useCallback(function(p2)
@@ -83,8 +84,6 @@ return function(p1)
 				UseRefResult2.current(ChatLandingTelemetryEventsModule.ConversationCellRenderedIndexStat, {
 					statValue = ChatLandingConversationInfoModule.selectedIndex
 				})
-				
-				return
 			end
 		end, {})
 	}

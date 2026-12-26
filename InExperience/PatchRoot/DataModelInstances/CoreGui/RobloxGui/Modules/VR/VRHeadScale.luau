@@ -1,4 +1,7 @@
-﻿local VRHeadScaleModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Module = {
 	SEATED_HEIGHT_RATIO = 0.8,
 	getSubjectHeight = function(Object): number?
 		local Humanoid = Object:FindFirstChild("Humanoid")
@@ -18,9 +21,9 @@
 	end
 }
 
-function VRHeadScaleModule.computeHeadScale(p1, p2, p3)
-	-- upvalues: VRHeadScaleModule (copy)
-	return if p2 < VRHeadScaleModule.SEATED_HEIGHT_RATIO * p3 then p1 / p3 else p1 / p2
+function Module.computeHeadScale(p1, p2, p3)
+	-- upvalues: Module (copy)
+	return if p2 < Module.SEATED_HEIGHT_RATIO * p3 then p1 / p3 else p1 / p2
 end
 
-return VRHeadScaleModule
+return Module

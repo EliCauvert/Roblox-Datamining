@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local RunService = game:GetService("RunService")
 
 local function createTicker(p1)
 	-- upvalues: RunService (copy)
@@ -7,23 +10,21 @@ local function createTicker(p1)
 	local List = {}
 	local Connection = nil
 	
-	local function _()
+	local function connectIfNeeded() --[[ Line: 48 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Connection (ref), List (copy), StepSignal (copy), RunService (upval), Clock (copy)
 		if Connection == nil and #List ~= 0 then
 			Connection = (StepSignal or RunService.PreRender):Connect(function()
 				-- upvalues: Clock (upval), List (upval)
-				local v1 = Clock()
+				local ClockResult = Clock()
 				
-				for _, value in table.clone(List) do
-					value(v1)
+				for _, Value in table.clone(List) do
+					Value(ClockResult)
 				end
 			end)
-			
-			return
 		end
 	end
 	
-	local _ = function()
+	local function disconnectIfEmpty() --[[ Line: 58 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Connection (ref), List (copy)
 		if Connection ~= nil and #List == 0 then
 			Connection:Disconnect()
@@ -33,23 +34,13 @@ local function createTicker(p1)
 	
 	return {
 		add = function(Value)
-			-- upvalues: List (copy), Connection (ref), StepSignal (copy), RunService (upval), Clock (copy)
+			-- upvalues: List (copy), Connection (ref), StepSignal (copy), RunService (upval), Clock (copy), connectIfNeeded (copy), disconnectIfEmpty (copy)
 			table.insert(List, Value)
-			
-			if Connection == nil and #List ~= 0 then
-				Connection = (StepSignal or RunService.PreRender):Connect(function()
-					-- upvalues: Clock (upval), List (upval)
-					local v1 = Clock()
-					
-					for _, value in table.clone(List) do
-						value(v1)
-					end
-				end)
-			end
+			connectIfNeeded()
 			local Flag = false
 			
 			return function()
-				-- upvalues: Flag (ref), List (upval), Value (copy), Connection (upval)
+				-- upvalues: Flag (ref), List (upval), Value (copy), Connection (upval), disconnectIfEmpty (upval)
 				if Flag then return end
 				Flag = true
 				local FoundIndex: number? = table.find(List, Value)
@@ -57,17 +48,15 @@ local function createTicker(p1)
 				if FoundIndex ~= nil then
 					table.remove(List, FoundIndex)
 				end
-				if Connection ~= nil and #List == 0 then
-					Connection:Disconnect()
-					Connection = nil
-				end
+				disconnectIfEmpty()
 			end
 		end,
 		step = function(p2)
 			-- upvalues: Clock (copy), List (copy)
-			local P1 = p2 or Clock()
-			for _, value in table.clone(List) do
-				value(P1)
+			local p3 = p2 or Clock()
+			
+			for _, Value in table.clone(List) do
+				Value(p3)
 			end
 		end,
 		getActiveCount = function(): number

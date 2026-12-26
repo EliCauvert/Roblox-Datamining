@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local CreateSignalFunction = require(Parent.Signals).createSignal
 local AvatarInventoryModule = require(Parent.DataHydration.AvatarInventory)
@@ -13,15 +16,15 @@ local function getQuery(p1)
 	end
 	local Buffer = table.create(#p1.assetTypes)
 	
-	for _, assetType in p1.assetTypes do
-		table.insert(Buffer, assetType.Value)
+	for _, AssetType in p1.assetTypes do
+		table.insert(Buffer, AssetType.Value)
 	end
 	return { assetTypeIds = Buffer }
 end
 
 return function(p2, p3)
 	-- upvalues: AvatarInventoryModule (copy), getQuery (copy), CreateSignalFunction (copy), FFlagAXAvatarWorkshopPinningModule (copy)
-	local P2 = p3 or AvatarInventoryModule.getAvatarInventoryStore(false)
+	local p4 = p3 or AvatarInventoryModule.getAvatarInventoryStore(false)
 	local Query = getQuery(p2)
 	local Signal, Signal2 = CreateSignalFunction({})
 	local Signal1, Signal2_1 = CreateSignalFunction(false)
@@ -32,41 +35,42 @@ return function(p2, p3)
 	local NextPageToken = nil
 	local Count = 0
 	local Flag = false
-	local t = {}
+	local T = {}
 	
-	local function applyPage(p4)
-		-- upvalues: NextPageToken (ref), Signal2_2 (copy), Signal2_3 (copy), Flag (ref), t (ref), Signal (copy), Signal2 (copy)
-		NextPageToken = p4.nextPageToken
+	local function applyPage(p5)
+		-- upvalues: NextPageToken (ref), Signal2_2 (copy), Signal2_3 (copy), Flag (ref), T (ref), Signal (copy), Signal2 (copy)
+		NextPageToken = p5.nextPageToken
 		Signal2_2(true)
-		Signal2_3(p4.nextPageToken == nil)
+		Signal2_3(p5.nextPageToken == nil)
 		local Flag1: boolean = Flag
 		Flag = false
 		
 		if Flag1 then
-			t = {}
+			T = {}
 		end
-		local T = if Flag1 then {} else table.clone(Signal(false))
-		for _, item in p4.items do
-			local Text: string = `{item.itemType}:{item.itemId}`
+		local T1 = if Flag1 then {} else table.clone(Signal(false))
+		
+		for _, Item in p5.items do
+			local Text: string = `{Item.itemType}:{Item.itemId}`
 			
-			if not t[Text] then
-				t[Text] = true
-				table.insert(T, item)
+			if not T[Text] then
+				T[Text] = true
+				table.insert(T1, Item)
 			end
 		end
-		if Flag1 or #p4.items > 0 then
-			Signal2(T)
+		if Flag1 or #p5.items > 0 then
+			Signal2(T1)
 		end
 	end
 	
 	local function fetchNextPage()
-		-- upvalues: Signal5 (copy), Signal4 (copy), Query (copy), Signal2_4 (copy), Signal2_5 (copy), Count (ref), P2 (copy), NextPageToken (ref), applyPage (copy), Signal2_1 (copy)
+		-- upvalues: Signal5 (copy), Signal4 (copy), Query (copy), Signal2_4 (copy), Signal2_5 (copy), Count (ref), p4 (copy), NextPageToken (ref), applyPage (copy), Signal2_1 (copy)
 		if Signal5(false) or Signal4(false) then return end
 		if Query then
 			Signal2_4(true)
 			Signal2_5(false)
 			local Count1 = Count
-			P2.fetchPage(Query, NextPageToken):andThen(function(Result)
+			p4.fetchPage(Query, NextPageToken):andThen(function(Result)
 				-- upvalues: Count1 (copy), Count (upval), applyPage (upval)
 				if Count1 == Count then
 					applyPage(Result)
@@ -76,20 +80,14 @@ return function(p2, p3)
 				if Count1 == Count then
 					warn("createInventoryPageStore: avatar-inventory fetch failed:", if typeof(Err) == "table" then Err.errorMessage else Err)
 					Signal2_5(true)
-					
-					return
 				end
 			end):finally(function()
 				-- upvalues: Count1 (copy), Count (upval), Signal2_1 (upval), Signal2_4 (upval)
 				if Count1 == Count then
 					Signal2_1(true)
 					Signal2_4(false)
-					
-					return
 				end
 			end)
-			
-			return
 		else
 			warn("createInventoryPageStore: pageData must specify assetTypes or outfitInventoryTypes")
 		end
@@ -119,9 +117,13 @@ return function(p2, p3)
 			end
 			fetchNextPage()
 		end,
-		getItem = function(p5)
-			-- upvalues: P2 (copy)
-			return if p5.itemType == "Outfit" then P2.getOutfit(p5.itemId).data(false) else P2.getAsset(p5.itemId).data(false)
+		getItem = function(p6)
+			-- upvalues: p4 (copy)
+			if p6.itemType == "Outfit" then
+				return p4.getOutfit(p6.itemId).data(false)
+			else
+				return p4.getAsset(p6.itemId).data(false)
+			end
 		end
 	}
 end

@@ -1,11 +1,14 @@
-﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local TelemetryService = game:GetService("TelemetryService")
 local TelemetryServicePlaySessionInfoEnabledEngineFeature = game:GetEngineFeature("TelemetryServicePlaySessionInfoEnabled")
 
 return {
 	sendEventToTelemetryV2 = function(p1)
 		-- upvalues: TelemetryServicePlaySessionInfoEnabledEngineFeature (copy), RbxAnalyticsService (copy), TelemetryService (copy)
-		local config = {
+		local Data = {
 			eventName = "coreui_vr_bottom_bar_action",
 			description = "Event fired from the client every time VRBottomBar buttons are clicked",
 			links = "https://github.rbx.com/Roblox/proto-schemas/pull/5803",
@@ -29,7 +32,7 @@ return {
 		else
 			CustomFields.playsessionid = RbxAnalyticsService:GetPlaySessionId()
 		end
-		TelemetryService:LogEvent(config, {
+		TelemetryService:LogEvent(Data, {
 			standardizedFields = StandardizedFields,
 			customFields = CustomFields
 		})

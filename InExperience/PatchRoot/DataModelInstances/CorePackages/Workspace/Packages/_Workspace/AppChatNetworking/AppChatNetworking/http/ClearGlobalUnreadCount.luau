@@ -1,9 +1,12 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local HttpService = game:GetService("HttpService")
 local AppChatNetworking = script:FindFirstAncestor("AppChatNetworking")
-local CHATPLATFORMBASEURLModule = require(AppChatNetworking.url.CHAT_PLATFORM_BASE_URL)
+local ChatPlatformBaseUrlModule = require(AppChatNetworking.url.CHAT_PLATFORM_BASE_URL)
 local Default = require(AppChatNetworking.url.HttpRequest).default
 
 return function(p1)
-	-- upvalues: Default (copy), HttpService (copy), CHATPLATFORMBASEURLModule (copy)
-	return (p1 or Default)(`{CHATPLATFORMBASEURLModule}/v1/clear-global-unread-count`, "POST", { postBody = HttpService:JSONEncode({}) })
+	-- upvalues: Default (copy), HttpService (copy), ChatPlatformBaseUrlModule (copy)
+	return (p1 or Default)(`{ChatPlatformBaseUrlModule}/v1/clear-global-unread-count`, "POST", { postBody = HttpService:JSONEncode({}) })
 end

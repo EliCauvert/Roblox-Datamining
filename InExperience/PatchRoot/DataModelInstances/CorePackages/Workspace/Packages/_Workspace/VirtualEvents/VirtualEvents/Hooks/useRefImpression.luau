@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("VirtualEvents").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("VirtualEvents").Parent.React)
 
 return function(p1, Callback)
 	-- upvalues: ReactModule (copy)
@@ -25,8 +28,6 @@ return function(p1, Callback)
 					-- upvalues: UseRefResult (upval), UseResult (upval), Current (copy), ScreenGui (copy)
 					if not UseRefResult.current then
 						UseResult(Current, ScreenGui)
-						
-						return
 					end
 				end)
 			end

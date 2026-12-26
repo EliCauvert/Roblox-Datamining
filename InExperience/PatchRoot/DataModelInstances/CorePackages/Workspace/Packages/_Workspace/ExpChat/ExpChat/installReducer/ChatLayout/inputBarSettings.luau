@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local RoduxModule = require(Parent.Rodux)
 local Dictionary = require(Parent.llama).Dictionary
@@ -27,8 +30,12 @@ return RoduxModule.createReducer({
 		-- upvalues: None (copy), Dictionary (copy)
 		local _ = p2.value
 		
-		return if p1[p2.property] == nil and p2.property ~= "TextBox" then p1 else Dictionary.join(p1, {
-			[p2.property] = if p2.property == "TextBox" and p2.value == nil then None else p2.value
-		})
+		if p1[p2.property] == nil and p2.property ~= "TextBox" then
+			return p1
+		else
+			return Dictionary.join(p1, {
+				[p2.property] = if p2.property == "TextBox" and p2.value == nil then None else p2.value
+			})
+		end
 	end
 })

@@ -1,4 +1,7 @@
-﻿local _ = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local _ = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
@@ -90,7 +93,7 @@ function PurchasePromptApp.render(p1)
 	-- upvalues: ProvideRobloxLocaleModule (copy), Roact (copy), LocaleProvider (copy), LocalizationService (copy), ProductPurchaseContainerModule (copy), FFlagPurchasePromptSubtitleForTimedOptions (copy), RobuxUpsellContainerModule (copy), SubscriptionPurchaseContainerModule (copy), EventConnectionsModule (copy), GetFFlagEnableToastLiteRenderModule (copy), Toast (copy), FFlagAddCursorProviderToPurchasePromptApp (copy), SelectionCursorProvider (copy), ReactFocusNavigationModule (copy), NewResult (copy), Provider (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), RoactRodux (copy), LayoutValuesProviderModule (copy), PurchasePromptPolicyModule (copy)
 	return ProvideRobloxLocaleModule(function()
 		-- upvalues: Roact (upval), LocaleProvider (upval), LocalizationService (upval), ProductPurchaseContainerModule (upval), FFlagPurchasePromptSubtitleForTimedOptions (upval), p1 (copy), RobuxUpsellContainerModule (upval), SubscriptionPurchaseContainerModule (upval), EventConnectionsModule (upval), GetFFlagEnableToastLiteRenderModule (upval), Toast (upval), FFlagAddCursorProviderToPurchasePromptApp (upval), SelectionCursorProvider (upval), ReactFocusNavigationModule (upval), NewResult (upval), Provider (upval), FocusRoot (upval), FocusNavigableSurfaceIdentifierEnum (upval), RoactRodux (upval), LayoutValuesProviderModule (upval), PurchasePromptPolicyModule (upval)
-		local Folder = Roact.createElement("Folder", nil, {
+		local Data = {
 			LocaleProvider = Roact.createElement(LocaleProvider, { locale = LocalizationService.RobloxLocaleId }, {
 				ProductPurchaseContainer = Roact.createElement(ProductPurchaseContainerModule, {
 					subtitleView = if FFlagPurchasePromptSubtitleForTimedOptions then p1.props.subtitleView else nil,
@@ -101,9 +104,11 @@ function PurchasePromptApp.render(p1)
 			}),
 			EventConnections = Roact.createElement(EventConnectionsModule),
 			Toast = if GetFFlagEnableToastLiteRenderModule() then Roact.createElement(Toast) else nil
-		})
+		}
+		local HasAnyActivePrompt = FFlagAddCursorProviderToPurchasePromptApp and p1:hasAnyActivePrompt()
+		local Folder = Roact.createElement("Folder", nil, Data)
 		
-		if FFlagAddCursorProviderToPurchasePromptApp and p1:hasAnyActivePrompt() then
+		if HasAnyActivePrompt then
 			p1:trackRenderPerformance()
 			Folder = {
 				CursorProvider = Roact.createElement(SelectionCursorProvider, {}, {

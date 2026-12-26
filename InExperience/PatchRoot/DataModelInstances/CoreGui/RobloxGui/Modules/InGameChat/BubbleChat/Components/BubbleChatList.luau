@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -20,19 +23,19 @@ BubbleChatList.defaultProps = { theme = "Light" }
 
 function BubbleChatList.getDerivedStateFromProps(p1, p2)
 	-- upvalues: CryoModule (copy)
-	local List = {}
+	local Bubbles = {}
 	
 	if p2.bubbles then
-		for _, bubble in ipairs(p2.bubbles) do
-			if not CryoModule.List.find(p1.messageIds, bubble.messageId) then
-				table.insert(List, { fadingOut = true, messageId = bubble.messageId })
+		for _, Bubble in ipairs(p2.bubbles) do
+			if not CryoModule.List.find(p1.messageIds, Bubble.messageId) then
+				table.insert(Bubbles, { fadingOut = true, messageId = Bubble.messageId })
 			end
 		end
 	end
-	for _, messageId in ipairs(p1.messageIds) do
-		table.insert(List, { fadingOut = false, messageId = messageId })
+	for _, MessageId in ipairs(p1.messageIds) do
+		table.insert(Bubbles, { fadingOut = false, messageId = MessageId })
 	end
-	return { bubbles = List }
+	return { bubbles = Bubbles }
 end
 
 function BubbleChatList.init(p3, p4)
@@ -49,8 +52,6 @@ function BubbleChatList.init(p3, p4)
 		
 		if #FilterResult == 0 and p3.props.onLastBubbleFadeOut then
 			p3.props.onLastBubbleFadeOut()
-			
-			return
 		else
 			p3:setState({ bubbles = FilterResult })
 		end
@@ -60,7 +61,7 @@ end
 function BubbleChatList.render(p3)
 	-- upvalues: RoactModule (copy), ChatBubbleModule (copy)
 	local ChatSettings = p3.props.chatSettings
-	local config = {
+	local Data = {
 		Layout = RoactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
@@ -70,13 +71,13 @@ function BubbleChatList.render(p3)
 		CaretPadding = ChatSettings.TailVisible and (p3.props.showCarat and RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 8) }))
 	}
 	
-	for i, bubble in ipairs(p3.state.bubbles) do
+	for i, Bubble in ipairs(p3.state.bubbles) do
 		local IsMostRecent = i == #p3.state.bubbles
-		config["Bubble" .. bubble.messageId] = RoactModule.createElement(ChatBubbleModule, {
-			messageId = bubble.messageId,
+		Data["Bubble" .. Bubble.messageId] = RoactModule.createElement(ChatBubbleModule, {
+			messageId = Bubble.messageId,
 			isMostRecent = IsMostRecent,
 			theme = p3.props.theme,
-			fadingOut = bubble.fadingOut,
+			fadingOut = Bubble.fadingOut,
 			onFadeOut = p3.onBubbleFadeOut,
 			chatSettings = ChatSettings,
 			renderInsert = IsMostRecent and p3.props.renderFirstInsert or nil,
@@ -88,7 +89,7 @@ function BubbleChatList.render(p3)
 		BackgroundTransparency = 1,
 		Visible = p3.props.isVisible,
 		Size = UDim2.fromScale(1, 1)
-	}, config)
+	}, Data)
 end
 
 return RoactRoduxModule.connect(function(p4, p5)

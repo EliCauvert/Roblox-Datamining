@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ToastLite").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("ToastLite").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local RoactUtilsModule = require(Parent.RoactUtils)
@@ -10,17 +13,17 @@ local ToastType = ToastRoduxModule.Enums.ToastType
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
-local config = {
+local Data = {
 	Info = Images["icons/logo/block"],
 	Warning = Images["icons/status/alert"],
 	Success = Images["icons/actions/accept"]
 }
-local config1 = {
-	[ToastType.InformationMessage] = config.Info,
-	[ToastType.SuccessConfirmation] = config.Success,
-	[ToastType.NetworkingError] = config.Warning
+local Map = {
+	[ToastType.InformationMessage] = Data.Info,
+	[ToastType.SuccessConfirmation] = Data.Success,
+	[ToastType.NetworkingError] = Data.Warning
 }
-local config2 = {
+local Config = {
 	duration = 3,
 	springOptions = { frequency = 4, damping = 1 }
 }
@@ -30,8 +33,8 @@ local function selectCurrentMessage(p1)
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config2 (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), selectCurrentMessage (copy), UseStyleFunction (copy), ReactModule (copy), ToastRoduxModule (copy), ToastType (copy), config1 (copy), Toast (copy)
-	local JoinResult = CryoModule.Dictionary.join(config2, p1)
+	-- upvalues: CryoModule (copy), Config (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), selectCurrentMessage (copy), UseStyleFunction (copy), ReactModule (copy), ToastRoduxModule (copy), ToastType (copy), Map (copy), Toast (copy)
+	local JoinResult = CryoModule.Dictionary.join(Config, p1)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseSelectorResult = UseSelectorFunction(selectCurrentMessage)
 	local Tokens = UseStyleFunction().Tokens
@@ -65,7 +68,7 @@ return function(p1)
 			position = UDim2.new(0.5, 0, 0, Tokens.Size.Size_500),
 			springOptions = JoinResult.springOptions,
 			toastContent = {
-				iconImage = if ToastType1 == nil then nil else config1[ToastType1],
+				iconImage = if ToastType1 == nil then nil else Map[ToastType1],
 				onActivated = if ToastType1 == ToastType.QuickLaunchError then v18 else nil,
 				onDismissed = UseResult,
 				sequenceNumber = UseSelectorResult.sequenceNumber,

@@ -1,4 +1,7 @@
-﻿local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 16.7ms ]]
+
+local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
 local ApiPostPreparePurchaseModule = require(GamePlayButton.ApiPostPreparePurchase)
 local GamePlayButtonShareLinkAnalyticsModule = require(GamePlayButton.GamePlayButtonShareLinkAnalytics)
 local OpenCentralOverlayForPurchaseGameModule = require(GamePlayButton.OpenCentralOverlayForPurchaseGame)
@@ -64,17 +67,17 @@ local FFlagLuaAppCloudClientPlayButtonOffer = require(Parent.SharedFlags).FFlagL
 local FFlagLuaAppPlayButtonShowedMaturityRating = require(Parent.SharedFlags).FFlagLuaAppPlayButtonShowedMaturityRating
 local UsePlayButtonLaunchWithCloudClientOfferModule = if FFlagLuaAppCloudClientPlayButtonOffer then require(GamePlayButton.PlayButtonLaunchChecks.usePlayButtonLaunchWithCloudClientOffer) else nil
 
-local function _(p1)
+local function acknowledgePlaytestLaunch(UniverseId) --[[ Line: 94 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: CreatorAgentChatModule (copy), FFlagBuildExperienceSuggestedContentRating (copy)
 	CreatorAgentChatModule.getUnreadStore(false).acknowledge({
 		kind = "playtest",
 		event = if FFlagBuildExperienceSuggestedContentRating then "launchPlaytest" else nil,
-		universeId = tostring(p1)
+		universeId = tostring(UniverseId)
 	})
 end
 
 return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enabled)
-	-- upvalues: UseRoactServiceFunction (copy), RoactAnalytics (copy), AppUpdateService (copy), AppEventIngestService (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), GameHydrationReactModule (copy), UseGameProductInfoSelectorFunction (copy), UseRouteNameFunction (copy), GetFFlagIsSquadEnabledFunction (copy), ReactModule (copy), SquadExternalContractContext (copy), GetFFlagLuaAppEnableVirtualEventPlaceIdFunction (copy), FFlagLuaAppPlayButtonPrivatePT (copy), UsePlayButtonLaunchGameModule (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy), FFlagLuaAppCloudClientPlayButtonOffer (copy), UsePlayButtonLaunchWithCloudClientOfferModule (copy), FFlagLuaAppPlayableUxTreatment (copy), UsePlayButtonLaunchWithUxTreatmentModule (copy), UsePlayButtonLaunchAfterSeventeenPlusUpsellModule (copy), UseAgeVerificationOverlayCallbackModule (copy), HandleUpdateFunction (copy), CanPerformBinaryUpdateEnabledEngineFeature (copy), RoactNetworking (copy), FFlagLuaAppLaunchWhenLoadingForce (copy), FFlagLuaAppLaunchWhenLoadingEdp (copy), DiscoveryEventErrorLogger (copy), FFlagLuaAppPrivatePlaytestEarlyTesting (copy), FFlagLuaAppPrivatePlaytestWithoutBuildMode (copy), LaunchPlaytestWithLoadingStateModule (copy), FFlagLuaAppPlayButtonPrivatePTEnableSingleButton (copy), UsePrivatePlaytestLaunchWithUpsellModule (copy), JoinGamePlayButtonFunction (copy), PlayButtonReferralSourceModule (copy), GamePlayButtonShareLinkAnalyticsModule (copy), PlayButtonStatesModule (copy), FFlagBuildExperienceUnreadService (copy), CreatorAgentChatModule (copy), FFlagBuildExperienceSuggestedContentRating (copy), CloseCentralOverlayFunction (copy), FetchGamePlayabilityAndProductInfo (copy), OpenCentralOverlayForPurchaseGameModule (copy), FFlagShipUnifiedPurchaseFlowToPaidAccess (copy), OpenCentralOverlayForUnifiedPurchasePromptModule (copy), ProductPurchaseSurface (copy), GetIsUserEligibleForUnifiedPurchaseFlowFunction (copy), FFlagLuaAppPlayButtonPrivatePTEnableDualButton (copy), ApiPostPreparePurchaseModule (copy), UnlockPlayIntentFunction (copy), InvalidPlayIntentFunction (copy), FFlagLuaAppPlayButtonLoadingDurationTelemetry (copy), CreateExperienceInviteFunction (copy), FFlagEnableSquadRegroupExperimentation (copy), SquadExperienceInviteSource (copy), FFlagEnablePrivatePartyStartJoin (copy), SquadExperienceInviteType (copy), FFlagEnableGameJoinEarlyAccess (copy)
+	-- upvalues: UseRoactServiceFunction (copy), RoactAnalytics (copy), AppUpdateService (copy), AppEventIngestService (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), GameHydrationReactModule (copy), UseGameProductInfoSelectorFunction (copy), UseRouteNameFunction (copy), GetFFlagIsSquadEnabledFunction (copy), ReactModule (copy), SquadExternalContractContext (copy), GetFFlagLuaAppEnableVirtualEventPlaceIdFunction (copy), FFlagLuaAppPlayButtonPrivatePT (copy), UsePlayButtonLaunchGameModule (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy), FFlagLuaAppCloudClientPlayButtonOffer (copy), UsePlayButtonLaunchWithCloudClientOfferModule (copy), FFlagLuaAppPlayableUxTreatment (copy), UsePlayButtonLaunchWithUxTreatmentModule (copy), UsePlayButtonLaunchAfterSeventeenPlusUpsellModule (copy), UseAgeVerificationOverlayCallbackModule (copy), HandleUpdateFunction (copy), CanPerformBinaryUpdateEnabledEngineFeature (copy), RoactNetworking (copy), FFlagLuaAppLaunchWhenLoadingForce (copy), FFlagLuaAppLaunchWhenLoadingEdp (copy), DiscoveryEventErrorLogger (copy), FFlagLuaAppPrivatePlaytestEarlyTesting (copy), FFlagLuaAppPrivatePlaytestWithoutBuildMode (copy), LaunchPlaytestWithLoadingStateModule (copy), FFlagLuaAppPlayButtonPrivatePTEnableSingleButton (copy), UsePrivatePlaytestLaunchWithUpsellModule (copy), JoinGamePlayButtonFunction (copy), PlayButtonReferralSourceModule (copy), GamePlayButtonShareLinkAnalyticsModule (copy), PlayButtonStatesModule (copy), FFlagBuildExperienceUnreadService (copy), CreatorAgentChatModule (copy), FFlagBuildExperienceSuggestedContentRating (copy), CloseCentralOverlayFunction (copy), FetchGamePlayabilityAndProductInfo (copy), OpenCentralOverlayForPurchaseGameModule (copy), FFlagShipUnifiedPurchaseFlowToPaidAccess (copy), OpenCentralOverlayForUnifiedPurchasePromptModule (copy), ProductPurchaseSurface (copy), GetIsUserEligibleForUnifiedPurchaseFlowFunction (copy), FFlagLuaAppPlayButtonPrivatePTEnableDualButton (copy), ApiPostPreparePurchaseModule (copy), UnlockPlayIntentFunction (copy), InvalidPlayIntentFunction (copy), FFlagLuaAppPlayButtonLoadingDurationTelemetry (copy), CreateExperienceInviteFunction (copy), FFlagEnableSquadRegroupExperimentation (copy), SquadExperienceInviteSource (copy), FFlagEnablePrivatePartyStartJoin (copy), SquadExperienceInviteType (copy), FFlagEnableGameJoinEarlyAccess (copy), acknowledgePlaytestLaunch (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactAnalytics)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppUpdateService)
 	local UseRoactServiceResult2 = UseRoactServiceFunction(AppEventIngestService)
@@ -93,7 +96,7 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 	local UseRouteNameResult = UseRouteNameFunction()
 	local UseContextResult = if GetFFlagIsSquadEnabledFunction() then ReactModule.useContext(SquadExternalContractContext) else nil
 	local RootPlaceId = UseSelectorResult and UseSelectorResult.rootPlaceId or (UseGameInfoResult and UseGameInfoResult.rootPlaceId or nil)
-	local P7 = GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() and p3 ~= "0" and p3 or RootPlaceId
+	local p4 = GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() and p3 ~= "0" and p3 or RootPlaceId
 	local Name = UseSelectorResult and UseSelectorResult.name or (UseGameInfoResult and UseGameInfoResult.name or nil)
 	local v1 = nil
 	
@@ -101,19 +104,19 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 		local Id = UseSelectorResult and UseSelectorResult.creator and UseSelectorResult.creator.id or (UseGameInfoResult and UseGameInfoResult.creator and UseGameInfoResult.creator.id or nil)
 		v1 = if Id == nil then nil else tostring(Id)
 	end
-	local UsePlayButtonLaunchGameModuleResult = UsePlayButtonLaunchGameModule(UniverseId, P7, RootPlaceId, ReferralSource, Ctx, p1, p2, if FFlagLuaAppPlayButtonShowedMaturityRating then Enabled else nil)
-	local UsePlayButtonLaunchWithCloudClientOfferModuleResult = if FFlagLuaAppCloudClientPlayButtonOffer then UsePlayButtonLaunchWithCloudClientOfferModule(UniverseId, P7, RootPlaceId, UseSelectorResult1, UseRouteNameResult, UsePlayButtonLaunchGameModuleResult) else nil
+	local UsePlayButtonLaunchGameModuleResult = UsePlayButtonLaunchGameModule(UniverseId, p4, RootPlaceId, ReferralSource, Ctx, p1, p2, if FFlagLuaAppPlayButtonShowedMaturityRating then Enabled else nil)
+	local UsePlayButtonLaunchWithCloudClientOfferModuleResult = if FFlagLuaAppCloudClientPlayButtonOffer then UsePlayButtonLaunchWithCloudClientOfferModule(UniverseId, p4, RootPlaceId, UseSelectorResult1, UseRouteNameResult, UsePlayButtonLaunchGameModuleResult) else nil
 	local UsePlayButtonLaunchWithUxTreatmentModuleResult = if FFlagLuaAppPlayableUxTreatment then UsePlayButtonLaunchWithUxTreatmentModule(UseSelectorResult1, UniverseId, if FFlagLuaAppCloudClientPlayButtonOffer then UsePlayButtonLaunchWithCloudClientOfferModuleResult else UsePlayButtonLaunchGameModuleResult, UseRouteNameResult) else nil
 	local UsePlayButtonLaunchAfterSeventeenPlusUpsellModuleResult = UsePlayButtonLaunchAfterSeventeenPlusUpsellModule(UseSelectorResult1, UniverseId, if FFlagLuaAppPlayableUxTreatment then UsePlayButtonLaunchWithUxTreatmentModuleResult elseif FFlagLuaAppCloudClientPlayButtonOffer then UsePlayButtonLaunchWithCloudClientOfferModuleResult else UsePlayButtonLaunchGameModuleResult, UseRouteNameResult)
 	local UseAgeVerificationOverlayCallbackModuleResult = UseAgeVerificationOverlayCallbackModule(UniverseId, if FFlagLuaAppCloudClientPlayButtonOffer then UsePlayButtonLaunchWithCloudClientOfferModuleResult else UsePlayButtonLaunchGameModuleResult, UsePlayButtonLaunchAfterSeventeenPlusUpsellModuleResult)
-	local UseResult = ReactModule.useCallback(function(p4, p5)
+	local UseResult = ReactModule.useCallback(function(p5, p6)
 		-- upvalues: UseAgeVerificationOverlayCallbackModuleResult (copy), UsePlayButtonLaunchAfterSeventeenPlusUpsellModuleResult (copy), HandleUpdateFunction (upval), UseDispatchResult (copy), UseRoactServiceResult1 (copy), CanPerformBinaryUpdateEnabledEngineFeature (upval), UseRoactServiceResult (copy), Ctx (copy)
 		HandleUpdateFunction(UseDispatchResult, UseRoactServiceResult1, CanPerformBinaryUpdateEnabledEngineFeature, UseRoactServiceResult, Ctx, if game:GetEngineFeature("VoiceChatSupported") then function()
-			-- upvalues: UseAgeVerificationOverlayCallbackModuleResult (upval), p4 (copy), p5 (copy)
-			UseAgeVerificationOverlayCallbackModuleResult(p4, p5)
+			-- upvalues: UseAgeVerificationOverlayCallbackModuleResult (upval), p5 (copy), p6 (copy)
+			UseAgeVerificationOverlayCallbackModuleResult(p5, p6)
 		end else function()
-			-- upvalues: UsePlayButtonLaunchAfterSeventeenPlusUpsellModuleResult (upval), p4 (copy), p5 (copy)
-			UsePlayButtonLaunchAfterSeventeenPlusUpsellModuleResult(p4, p5)
+			-- upvalues: UsePlayButtonLaunchAfterSeventeenPlusUpsellModuleResult (upval), p5 (copy), p6 (copy)
+			UsePlayButtonLaunchAfterSeventeenPlusUpsellModuleResult(p5, p6)
 		end)
 	end, {
 		UseRoactServiceResult, UseRoactServiceResult1,
@@ -126,9 +129,9 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 	local Callback = nil
 	
 	if FFlagLuaAppPlayButtonPrivatePT then
-		local UseResult1 = ReactModule.useCallback(function(Callback: (any) -> (), p4)
-			-- upvalues: P7 (ref), DiscoveryEventErrorLogger (upval), UniverseId (copy), FFlagLuaAppPlayButtonShowedMaturityRating (upval), Enabled (copy), FFlagLuaAppPrivatePlaytestEarlyTesting (upval), FFlagLuaAppPrivatePlaytestWithoutBuildMode (upval), LaunchPlaytestWithLoadingStateModule (upval), p1 (copy)
-			local Number = if P7 == nil then nil else tonumber(P7)
+		local UseResult1 = ReactModule.useCallback(function(Callback: (any) -> (), p5)
+			-- upvalues: p4 (ref), DiscoveryEventErrorLogger (upval), UniverseId (copy), FFlagLuaAppPlayButtonShowedMaturityRating (upval), Enabled (copy), FFlagLuaAppPrivatePlaytestEarlyTesting (upval), FFlagLuaAppPrivatePlaytestWithoutBuildMode (upval), LaunchPlaytestWithLoadingStateModule (upval), p1 (copy)
+			local Number = if p4 == nil then nil else tonumber(p4)
 			
 			if Number == nil then
 				DiscoveryEventErrorLogger.reportError("PlaytestLaunchMissingPlaceId", `Cannot launch private Playtest without a valid placeId for universeId {UniverseId}`)
@@ -138,18 +141,18 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 			local IsEnabled = if FFlagLuaAppPlayButtonShowedMaturityRating then Enabled == true else nil
 			
 			if (if FFlagLuaAppPrivatePlaytestEarlyTesting or FFlagLuaAppPrivatePlaytestWithoutBuildMode then LaunchPlaytestWithLoadingStateModule(Number, p1, nil, nil, true, IsEnabled) else LaunchPlaytestWithLoadingStateModule(Number, p1, true, nil, nil, IsEnabled)) and Callback ~= nil then
-				Callback(p4)
+				Callback(p5)
 			end
 		end, {
-			P7,
+			p4,
 			p1,
 			UniverseId,
 			if FFlagLuaAppPlayButtonShowedMaturityRating then Enabled else nil
 		})
 		Callback = UsePrivatePlaytestLaunchWithUpsellModule(UseSelectorResult1, tostring(UniverseId), if FFlagLuaAppPlayButtonPrivatePTEnableSingleButton then UseResult else UseResult1, Ctx, UseRouteNameResult, v1)
 	end
-	return (ReactModule.useCallback(function(PlayButtonState, p4, p5)
-		-- upvalues: JoinGamePlayButtonFunction (upval), UseRoactServiceResult (copy), ReferralSource (copy), RootPlaceId (copy), Ctx (copy), PlayButtonReferralSourceModule (upval), GamePlayButtonShareLinkAnalyticsModule (upval), GetFFlagLuaAppEnableVirtualEventPlaceIdFunction (upval), P7 (ref), UniverseId (copy), PlayButtonStatesModule (upval), FFlagLuaAppPlayButtonPrivatePTEnableSingleButton (upval), UseSelectorResult1 (copy), FFlagBuildExperienceUnreadService (upval), CreatorAgentChatModule (upval), FFlagBuildExperienceSuggestedContentRating (upval), Callback (ref), UseResult (copy), UseGameProductInfoSelectorResult (copy), UseDispatchResult (copy), CloseCentralOverlayFunction (upval), FetchGamePlayabilityAndProductInfo (upval), UseRoactServiceResult3 (copy), OpenCentralOverlayForPurchaseGameModule (upval), Name (copy), UseRouteNameResult (copy), FFlagShipUnifiedPurchaseFlowToPaidAccess (upval), OpenCentralOverlayForUnifiedPurchasePromptModule (upval), UseGameIconResult (copy), ProductPurchaseSurface (upval), GetIsUserEligibleForUnifiedPurchaseFlowFunction (upval), FFlagLuaAppPlayButtonPrivatePTEnableDualButton (upval), ApiPostPreparePurchaseModule (upval), UnlockPlayIntentFunction (upval), UseRoactServiceResult2 (copy), InvalidPlayIntentFunction (upval), FFlagLuaAppPlayButtonLoadingDurationTelemetry (upval), FFlagLuaAppLaunchWhenLoadingForce1 (copy), GetFFlagIsSquadEnabledFunction (upval), CreateExperienceInviteFunction (upval), UseContextResult (copy), FFlagEnableSquadRegroupExperimentation (upval), SquadExperienceInviteSource (upval), FFlagEnablePrivatePartyStartJoin (upval), SquadExperienceInviteType (upval), FFlagEnableGameJoinEarlyAccess (upval)
+	return (ReactModule.useCallback(function(PlayButtonState, p5, p6)
+		-- upvalues: JoinGamePlayButtonFunction (upval), UseRoactServiceResult (copy), ReferralSource (copy), RootPlaceId (copy), Ctx (copy), PlayButtonReferralSourceModule (upval), GamePlayButtonShareLinkAnalyticsModule (upval), GetFFlagLuaAppEnableVirtualEventPlaceIdFunction (upval), p4 (ref), UniverseId (copy), PlayButtonStatesModule (upval), FFlagLuaAppPlayButtonPrivatePTEnableSingleButton (upval), UseSelectorResult1 (copy), FFlagBuildExperienceUnreadService (upval), CreatorAgentChatModule (upval), FFlagBuildExperienceSuggestedContentRating (upval), Callback (ref), UseResult (copy), UseGameProductInfoSelectorResult (copy), UseDispatchResult (copy), CloseCentralOverlayFunction (upval), FetchGamePlayabilityAndProductInfo (upval), UseRoactServiceResult3 (copy), OpenCentralOverlayForPurchaseGameModule (upval), Name (copy), UseRouteNameResult (copy), FFlagShipUnifiedPurchaseFlowToPaidAccess (upval), OpenCentralOverlayForUnifiedPurchasePromptModule (upval), UseGameIconResult (copy), ProductPurchaseSurface (upval), GetIsUserEligibleForUnifiedPurchaseFlowFunction (upval), FFlagLuaAppPlayButtonPrivatePTEnableDualButton (upval), ApiPostPreparePurchaseModule (upval), UnlockPlayIntentFunction (upval), UseRoactServiceResult2 (copy), InvalidPlayIntentFunction (upval), FFlagLuaAppPlayButtonLoadingDurationTelemetry (upval), FFlagLuaAppLaunchWhenLoadingForce1 (copy), GetFFlagIsSquadEnabledFunction (upval), CreateExperienceInviteFunction (upval), UseContextResult (copy), FFlagEnableSquadRegroupExperimentation (upval), SquadExperienceInviteSource (upval), FFlagEnablePrivatePartyStartJoin (upval), SquadExperienceInviteType (upval), FFlagEnableGameJoinEarlyAccess (upval), acknowledgePlaytestLaunch (upval)
 		JoinGamePlayButtonFunction(UseRoactServiceResult.InfluxDb, "playButtonClicked", {
 			isUniversalApp = true,
 			referralSource = ReferralSource,
@@ -160,7 +163,7 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 		
 		if ReferralSource == PlayButtonReferralSourceModule.ExperienceDetailsLink then
 			GamePlayButtonShareLinkAnalyticsModule(UseRoactServiceResult, {
-				placeId = if GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() then P7 else RootPlaceId,
+				placeId = if GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() then p4 else RootPlaceId,
 				playButtonState = PlayButtonState,
 				universeId = UniverseId
 			})
@@ -171,26 +174,16 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 				
 				if PlayButtonState == PlayButtonStatesModule.ActionNeeded and PrivatePlaytestInfo ~= nil then
 					if FFlagBuildExperienceUnreadService then
-						CreatorAgentChatModule.getUnreadStore(false).acknowledge({
-							kind = "playtest",
-							event = if FFlagBuildExperienceSuggestedContentRating then "launchPlaytest" else nil,
-							universeId = tostring(UniverseId)
-						})
+						acknowledgePlaytestLaunch(UniverseId)
 					end
-					Callback(p4, "PlaytestPlayButtonClick")
+					Callback(p5, "PlaytestPlayButtonClick")
 					
 					return
 				elseif FFlagBuildExperienceUnreadService and PrivatePlaytestInfo ~= nil then
-					CreatorAgentChatModule.getUnreadStore(false).acknowledge({
-						kind = "playtest",
-						event = if FFlagBuildExperienceSuggestedContentRating then "launchPlaytest" else nil,
-						universeId = tostring(UniverseId)
-					})
+					acknowledgePlaytestLaunch(UniverseId)
 				end
 			end
-			UseResult(p4)
-			
-			return
+			UseResult(p5)
 		elseif PlayButtonState == PlayButtonStatesModule.PaidAccess then
 			local Price = UseGameProductInfoSelectorResult and UseGameProductInfoSelectorResult.price or nil
 			local ProductId = UseGameProductInfoSelectorResult and UseGameProductInfoSelectorResult.productId or nil
@@ -207,7 +200,7 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 				UseDispatchResult(FetchGamePlayabilityAndProductInfo.Fetch(UseRoactServiceResult3, UniverseId1))
 			end
 			
-			local function _()
+			local function initiateLegacyPurchaseFlow() --[[ Line: 341 | Recovered 2 calls inlined by the compiler ]]
 				-- upvalues: UseDispatchResult (upval), OpenCentralOverlayForPurchaseGameModule (upval), UniverseId1 (copy), Name (upval), Price (copy), ProductId (copy), SellerId (copy), UseRouteNameResult (upval)
 				UseDispatchResult(OpenCentralOverlayForPurchaseGameModule(UniverseId1, Name, Price, ProductId, SellerId, { UseRouteNameResult }))
 			end
@@ -226,11 +219,9 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 					},
 					purchaseAnalyticsMetadata = { surface = ProductPurchaseSurface.PaidAccess }
 				}))
-				
-				return
 			else
 				GetIsUserEligibleForUnifiedPurchaseFlowFunction(UseRoactServiceResult3):andThen(function(Result)
-					-- upvalues: UseDispatchResult (upval), OpenCentralOverlayForUnifiedPurchasePromptModule (upval), UniverseId1 (copy), Name (upval), UseGameIconResult (upval), onFlowComplete (copy), onPurchaseSuccess (copy), ProductPurchaseSurface (upval), OpenCentralOverlayForPurchaseGameModule (upval), Price (copy), ProductId (copy), SellerId (copy), UseRouteNameResult (upval)
+					-- upvalues: UseDispatchResult (upval), OpenCentralOverlayForUnifiedPurchasePromptModule (upval), UniverseId1 (copy), Name (upval), UseGameIconResult (upval), onFlowComplete (copy), onPurchaseSuccess (copy), ProductPurchaseSurface (upval), OpenCentralOverlayForPurchaseGameModule (upval), Price (copy), ProductId (copy), SellerId (copy), UseRouteNameResult (upval), initiateLegacyPurchaseFlow (copy)
 					if Result then
 						UseDispatchResult(OpenCentralOverlayForUnifiedPurchasePromptModule({
 							productPayload = {
@@ -245,35 +236,25 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 							},
 							purchaseAnalyticsMetadata = { surface = ProductPurchaseSurface.PaidAccess }
 						}))
-						
-						return
 					else
-						UseDispatchResult(OpenCentralOverlayForPurchaseGameModule(UniverseId1, Name, Price, ProductId, SellerId, { UseRouteNameResult }))
+						initiateLegacyPurchaseFlow()
 					end
 				end):catch(function(_)
-					-- upvalues: UseDispatchResult (upval), OpenCentralOverlayForPurchaseGameModule (upval), UniverseId1 (copy), Name (upval), Price (copy), ProductId (copy), SellerId (copy), UseRouteNameResult (upval)
-					UseDispatchResult(OpenCentralOverlayForPurchaseGameModule(UniverseId1, Name, Price, ProductId, SellerId, { UseRouteNameResult }))
+					-- upvalues: UseDispatchResult (upval), OpenCentralOverlayForPurchaseGameModule (upval), UniverseId1 (copy), Name (upval), Price (copy), ProductId (copy), SellerId (copy), UseRouteNameResult (upval), initiateLegacyPurchaseFlow (copy)
+					initiateLegacyPurchaseFlow()
 				end)
-				
-				return
 			end
 		else
 			if PlayButtonState == PlayButtonStatesModule.DemoMode then
-				UseResult(p4, "DemoPlayButtonClick")
+				UseResult(p5, "DemoPlayButtonClick")
 				
 				return
 			end
 			if FFlagLuaAppPlayButtonPrivatePTEnableDualButton and PlayButtonState == PlayButtonStatesModule.Playtest then
 				if FFlagBuildExperienceUnreadService then
-					CreatorAgentChatModule.getUnreadStore(false).acknowledge({
-						kind = "playtest",
-						event = if FFlagBuildExperienceSuggestedContentRating then "launchPlaytest" else nil,
-						universeId = tostring(UniverseId)
-					})
+					acknowledgePlaytestLaunch(UniverseId)
 				end
-				Callback(p4, "PlaytestPlayButtonClick")
-				
-				return
+				Callback(p5, "PlaytestPlayButtonClick")
 			elseif PlayButtonState == PlayButtonStatesModule.FiatPaidAccess then
 				if RootPlaceId and UseGameProductInfoSelectorResult and UseGameProductInfoSelectorResult.fiatBasePriceId then
 					UseDispatchResult(ApiPostPreparePurchaseModule.Fetch(UseRoactServiceResult3, RootPlaceId, UniverseId, UseGameProductInfoSelectorResult.fiatBasePriceId))
@@ -283,8 +264,6 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 						playabilityStatus = UseSelectorResult1 and UseSelectorResult1.playabilityStatus or nil,
 						pageName = UseRouteNameResult
 					})
-					
-					return
 				end
 			elseif PlayButtonState == PlayButtonStatesModule.Loading then
 				InvalidPlayIntentFunction(Ctx, {
@@ -295,14 +274,11 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 				})
 				
 				if FFlagLuaAppLaunchWhenLoadingForce1 then
-					UseResult(p4)
+					UseResult(p5)
 				end
-				return
 			elseif GetFFlagIsSquadEnabledFunction() and PlayButtonState == PlayButtonStatesModule.PlayableWithParty then
 				if RootPlaceId then
-					UseDispatchResult(CreateExperienceInviteFunction(RootPlaceId, UseContextResult, if FFlagEnableSquadRegroupExperimentation then SquadExperienceInviteSource.Default else nil, if FFlagEnablePrivatePartyStartJoin and p5 and p5.isPrivateParty then SquadExperienceInviteType.PlayWithPartyInPrivatePartyServer else nil))
-					
-					return
+					UseDispatchResult(CreateExperienceInviteFunction(RootPlaceId, UseContextResult, if FFlagEnableSquadRegroupExperimentation then SquadExperienceInviteSource.Default else nil, if FFlagEnablePrivatePartyStartJoin and p6 and p6.isPrivateParty then SquadExperienceInviteType.PlayWithPartyInPrivatePartyServer else nil))
 				end
 			elseif PlayButtonState == PlayButtonStatesModule.WaitingForParty then
 				InvalidPlayIntentFunction(Ctx, {
@@ -311,8 +287,6 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 					playabilityStatus = UseSelectorResult1 and UseSelectorResult1.playabilityStatus or nil,
 					pageName = if FFlagLuaAppPlayButtonLoadingDurationTelemetry then UseRouteNameResult else nil
 				})
-				
-				return
 			else
 				if PlayButtonState == PlayButtonStatesModule.UnplayableOther or FFlagEnableGameJoinEarlyAccess and PlayButtonState == PlayButtonStatesModule.EarlyAccessLocked then
 					InvalidPlayIntentFunction(Ctx, {
@@ -330,7 +304,7 @@ return function(UniverseId, ReferralSource, Ctx, _, p1, p2, p3, Enabled1, Enable
 	end, {
 		UseRoactServiceResult, UseRoactServiceResult1,
 		CanPerformBinaryUpdateEnabledEngineFeature, UniverseId,
-		if GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() or FFlagLuaAppPlayButtonPrivatePT then P7 else nil,
+		if GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() or FFlagLuaAppPlayButtonPrivatePT then p4 else nil,
 		RootPlaceId, Name, ReferralSource, Ctx, UseResult,
 		UseGameProductInfoSelectorResult, UseRouteNameResult,
 		if FFlagLuaAppPlayButtonPrivatePT then p1 else nil,

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.7ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local FFlagBuildExperienceDevProductModerationReadbackModule = require(BuildExperience.Flags.FFlagBuildExperienceDevProductModerationReadback)
@@ -43,7 +46,7 @@ local function awaitPromise(Promise)
 	return v2, v3
 end
 
-local function _(p1)
+local function messageFromRejection(p1) --[[ Line: 117 | Recovered 1 call inlined by the compiler ]]
 	return if typeof(p1) == "table" and typeof(p1.errorMessage) == "string" then p1.errorMessage elseif p1 == nil then "The request timed out." else tostring(p1)
 end
 
@@ -59,14 +62,14 @@ local function describeImageFailure(Text: string)
 end
 
 local function awaitMutation(ActivateResult)
-	-- upvalues: awaitPromise (copy), FFlagBuildExperienceDevProductModerationReadbackModule (copy)
+	-- upvalues: awaitPromise (copy), FFlagBuildExperienceDevProductModerationReadbackModule (copy), messageFromRejection (copy)
 	local AwaitPromiseResult, AwaitPromiseResult2 = awaitPromise(ActivateResult)
 	
 	if AwaitPromiseResult == nil then
 		local Product = if typeof(AwaitPromiseResult2) == "table" then AwaitPromiseResult2.product else nil
 		local ResponseCode = if typeof(AwaitPromiseResult2) == "table" then AwaitPromiseResult2.responseCode else nil
 		
-		return Product, if typeof(AwaitPromiseResult2) == "table" and typeof(AwaitPromiseResult2.errorMessage) == "string" then AwaitPromiseResult2.errorMessage elseif AwaitPromiseResult2 == nil then "The request timed out." else tostring(AwaitPromiseResult2), Product == nil and ResponseCode == 429, if FFlagBuildExperienceDevProductModerationReadbackModule and typeof(AwaitPromiseResult2) == "table" and AwaitPromiseResult2.outcome == "unverified" then "readback_unverified" else nil
+		return Product, messageFromRejection(AwaitPromiseResult2), Product == nil and ResponseCode == 429, if FFlagBuildExperienceDevProductModerationReadbackModule and typeof(AwaitPromiseResult2) == "table" and AwaitPromiseResult2.outcome == "unverified" then "readback_unverified" else nil
 	else
 		return AwaitPromiseResult, nil
 	end
@@ -106,37 +109,41 @@ local function moderationError(p1, Product)
 		WasDeveloperProductTextModeratedModuleResult = p1.name ~= nil and (Product.name ~= nil and Product.name ~= p1.name)
 		WasDeveloperProductTextModeratedModuleResult1 = p1.description ~= nil and (p1.description ~= "" and (Product.description ~= nil and Product.description ~= p1.description))
 	end
-	return if WasDeveloperProductTextModeratedModuleResult or WasDeveloperProductTextModeratedModuleResult1 then (if FFlagBuildExperienceMonetizationFailureCausesModule then MonetizationFailureCausesModule.MESSAGES.moderated .. " Do not create another product; product %s already exists. " .. "Ask the creator for plainer wording and update this product." else MonetizationFailureCausesModule.MESSAGES.moderated .. " Product %s already exists; do not create another. " .. "Ask the creator for plainer wording and update this product."):format((tostring(Product.productId or (p1.productId or "unknown")))) else nil
+	if WasDeveloperProductTextModeratedModuleResult or WasDeveloperProductTextModeratedModuleResult1 then
+		return (if FFlagBuildExperienceMonetizationFailureCausesModule then MonetizationFailureCausesModule.MESSAGES.moderated .. " Do not create another product; product %s already exists. " .. "Ask the creator for plainer wording and update this product." else MonetizationFailureCausesModule.MESSAGES.moderated .. " Product %s already exists; do not create another. " .. "Ask the creator for plainer wording and update this product."):format((tostring(Product.productId or (p1.productId or "unknown"))))
+	else
+		return nil
+	end
 end
 
 return function(p1, p2, p3, Callback, p4)
 	-- upvalues: StudioManageDevProductTool (copy), v1 (copy), MonetizationFailureCausesModule (copy), FFlagBuildExperienceRemoveDevProductPriceCap (copy), awaitMutation (copy), DownloadGeneratedImageAsyncModule (copy), FFlagBuildExperienceDevProductRecoveryModule (copy), FFlagBuildExperienceMonetizationFailureCausesModule (copy), describeImageFailure (copy), FFlagBuildExperienceDevProductModerationReadbackModule (copy), ToolControllerUtilsModule (copy), proposalFromFlow (copy), Debug (copy), AwaitRequestStateFunction (copy), ChatConstantsModule (copy), moderationError (copy), detailCodeForFailure (copy), GetToolCallOrderFunction (copy)
-	local P14 = p4 or StudioManageDevProductTool
+	local p5 = p4 or StudioManageDevProductTool
 	local v4 = nil
-	local t = {}
+	local T = {}
 	local ToolCallId = nil
 	local onApproveImpl = nil
 	local onRejectImpl = nil
 	
-	local function performMutation(p5)
+	local function performMutation(p6)
 		-- upvalues: MonetizationFailureCausesModule (upval), FFlagBuildExperienceRemoveDevProductPriceCap (upval), awaitMutation (upval), DownloadGeneratedImageAsyncModule (upval), FFlagBuildExperienceDevProductRecoveryModule (upval), FFlagBuildExperienceMonetizationFailureCausesModule (upval), describeImageFailure (upval), v1 (copy), FFlagBuildExperienceDevProductModerationReadbackModule (upval)
-		local UniverseId = p5.universeId
+		local UniverseId = p6.universeId
 		
 		if UniverseId == nil then
 			return nil, MonetizationFailureCausesModule.MESSAGES.noUniverse
 		end
-		if not FFlagBuildExperienceRemoveDevProductPriceCap and p5.priceInRobux ~= nil and (p5.priceInRobux < 1 or p5.priceInRobux > 100) then
+		if not FFlagBuildExperienceRemoveDevProductPriceCap and p6.priceInRobux ~= nil and (p6.priceInRobux < 1 or p6.priceInRobux > 100) then
 			return nil, "Developer-product prices must be between 1 and 100 Robux."
 		end
-		if p5.action == "create" then
-			if p5.name == nil or p5.name == "" or p5.priceInRobux == nil then
+		if p6.action == "create" then
+			if p6.name == nil or p6.name == "" or p6.priceInRobux == nil then
 				return nil, "A name and price are required to create a developer product."
 			end
 			local ImageFile = nil
 			
-			if p5.imageAssetId ~= nil then
+			if p6.imageAssetId ~= nil then
 				local AwaitMutationResult2
-				ImageFile, AwaitMutationResult2 = awaitMutation(DownloadGeneratedImageAsyncModule(p5.imageAssetId))
+				ImageFile, AwaitMutationResult2 = awaitMutation(DownloadGeneratedImageAsyncModule(p6.imageAssetId))
 				
 				if ImageFile == nil then
 					if not FFlagBuildExperienceDevProductRecoveryModule then
@@ -149,173 +156,168 @@ return function(p1, p2, p3, Callback, p4)
 				end
 			end
 			return awaitMutation(v1.create(UniverseId, {
-				name = p5.name,
-				description = p5.description,
-				priceInRobux = p5.priceInRobux,
+				name = p6.name,
+				description = p6.description,
+				priceInRobux = p6.priceInRobux,
 				imageFile = ImageFile
 			}))
-		elseif p5.productId == nil then
+		elseif p6.productId == nil then
 			return nil, "A productId is required for this action."
-		elseif p5.action == "update" then
-			return awaitMutation(v1.update(UniverseId, p5.productId, {
-				name = p5.name,
-				description = p5.description,
-				priceInRobux = p5.priceInRobux
+		elseif p6.action == "update" then
+			return awaitMutation(v1.update(UniverseId, p6.productId, {
+				name = p6.name,
+				description = p6.description,
+				priceInRobux = p6.priceInRobux
 			}, FFlagBuildExperienceDevProductModerationReadbackModule))
-		elseif p5.action == "activate" then
-			return awaitMutation(v1.activate(UniverseId, p5.productId))
-		elseif p5.action == "deactivate" then
-			return awaitMutation(v1.deactivate(UniverseId, p5.productId))
+		elseif p6.action == "activate" then
+			return awaitMutation(v1.activate(UniverseId, p6.productId))
+		elseif p6.action == "deactivate" then
+			return awaitMutation(v1.deactivate(UniverseId, p6.productId))
 		else
-			return nil, ("Unsupported action '%s'."):format(p5.action)
+			return nil, ("Unsupported action '%s'."):format(p6.action)
 		end
 	end
 	
-	local function _(p5)
+	local function clearMutationCard(p6) --[[ Line: 296 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: p3 (copy)
-		p3.removeDevProductTool(p5.toolCallId)
-		p3.removeDevProductAction(p5.toolCallId)
+		p3.removeDevProductTool(p6.toolCallId)
+		p3.removeDevProductAction(p6.toolCallId)
 	end
 	
-	local function recoverFailedSubmission(p5, p6, ErrorCode)
+	local function recoverFailedSubmission(p6, p7, ErrorCode)
 		-- upvalues: FFlagBuildExperienceDevProductRecoveryModule (upval), v4 (ref), p3 (copy), FFlagBuildExperienceMonetizationFailureCausesModule (upval), ToolControllerUtilsModule (upval), p2 (copy), proposalFromFlow (upval), Callback (copy)
-		if FFlagBuildExperienceDevProductRecoveryModule and v4 ~= p5 then
-			p3.removeDevProductAction(p5.toolCallId)
+		if FFlagBuildExperienceDevProductRecoveryModule and v4 ~= p6 then
+			p3.removeDevProductAction(p6.toolCallId)
 			
 			return
 		end
-		if FFlagBuildExperienceDevProductRecoveryModule and FFlagBuildExperienceMonetizationFailureCausesModule and p5.attempted and ToolControllerUtilsModule.isConversationGone(ErrorCode) then
-			p5.isPending = false
-			p5.canRetry = false
-			p2[p5.toolCallId] = true
-			p3.markSubmitted(p5.toolCallId)
-			p3.setDevProductTool((proposalFromFlow(p5, true, false)))
-			p3.removeDevProductAction(p5.toolCallId)
+		if FFlagBuildExperienceDevProductRecoveryModule and FFlagBuildExperienceMonetizationFailureCausesModule and p6.attempted and ToolControllerUtilsModule.isConversationGone(ErrorCode) then
+			p6.isPending = false
+			p6.canRetry = false
+			p2[p6.toolCallId] = true
+			p3.markSubmitted(p6.toolCallId)
+			p3.setDevProductTool((proposalFromFlow(p6, true, false)))
+			p3.removeDevProductAction(p6.toolCallId)
 			v4 = nil
 			
 			if Callback ~= nil then
-				Callback(p6, ErrorCode)
+				Callback(p7, ErrorCode)
 			end
-			return
 		else
-			p5.submitted = false
+			p6.submitted = false
 			
 			if Callback ~= nil then
-				p3.setDevProductTool((proposalFromFlow(p5, false, false)))
-				Callback(p6, ErrorCode)
-				
-				return
+				p3.setDevProductTool((proposalFromFlow(p6, false, false)))
+				Callback(p7, ErrorCode)
 			end
 		end
 	end
 	
-	local function submitResult(p5, FormatRejectionContentResult, p6, p7)
+	local function submitResult(p6, FormatRejectionContentResult, p7, p8)
 		-- upvalues: p1 (copy), Debug (upval), recoverFailedSubmission (copy), AwaitRequestStateFunction (upval), ChatConstantsModule (upval), p2 (copy), p3 (copy), v4 (ref)
-		local SubmitActiveToolResultResult = p1.submitActiveToolResult(FormatRejectionContentResult, p6, p5.turnId, p5.referenceId)
+		local SubmitActiveToolResultResult = p1.submitActiveToolResult(FormatRejectionContentResult, p7, p6.turnId, p6.referenceId)
 		
 		if SubmitActiveToolResultResult == nil then
-			Debug.log("warn", "manage_developer_product tool_result submit aborted (no active session)", { toolCallId = p5.toolCallId })
-			recoverFailedSubmission(p5, p7, nil)
+			Debug.log("warn", "manage_developer_product tool_result submit aborted (no active session)", { toolCallId = p6.toolCallId })
+			recoverFailedSubmission(p6, p8, nil)
 			
 			return
 		end
 		local AwaitRequestStateResult = AwaitRequestStateFunction(SubmitActiveToolResultResult.state, os.clock() + ChatConstantsModule.CAS_RPC_TIMEOUT_SECONDS)
 		
 		if AwaitRequestStateResult.status ~= "succeeded" then
-			recoverFailedSubmission(p5, p7, AwaitRequestStateResult.errorCode)
+			recoverFailedSubmission(p6, p8, AwaitRequestStateResult.errorCode)
 			Debug.log("warn", "manage_developer_product tool_result submit failed", {
-				sessionId = p5.sessionId,
-				toolCallId = p5.toolCallId,
-				turnId = p5.turnId,
-				referenceId = p5.referenceId,
-				action = p5.action,
+				sessionId = p6.sessionId,
+				toolCallId = p6.toolCallId,
+				turnId = p6.turnId,
+				referenceId = p6.referenceId,
+				action = p6.action,
 				state = Debug.formatRequestState(AwaitRequestStateResult)
 			})
 			
 			return
 		end
-		p2[p5.toolCallId] = true
-		p3.markSubmitted(p5.toolCallId)
-		p3.removeDevProductAction(p5.toolCallId)
+		p2[p6.toolCallId] = true
+		p3.markSubmitted(p6.toolCallId)
+		p3.removeDevProductAction(p6.toolCallId)
 		
-		if v4 == p5 then
+		if v4 == p6 then
 			v4 = nil
 		end
 	end
 	
-	local function submitApproval(p5)
-		-- upvalues: performMutation (copy), moderationError (upval), detailCodeForFailure (upval), FFlagBuildExperienceDevProductRecoveryModule (upval), v4 (ref), p3 (copy), proposalFromFlow (upval), P14 (copy), submitResult (copy)
+	local function submitApproval(p6)
+		-- upvalues: performMutation (copy), moderationError (upval), detailCodeForFailure (upval), FFlagBuildExperienceDevProductRecoveryModule (upval), v4 (ref), p3 (copy), proposalFromFlow (upval), p5 (copy), submitResult (copy)
 		local Result = nil
 		local ResultError = nil
 		local ResultDetailCode = nil
-		if p5.attempted then
-			Result = p5.result
-			ResultError = p5.resultError
-			ResultDetailCode = p5.resultDetailCode
+		if p6.attempted then
+			Result = p6.result
+			ResultError = p6.resultError
+			ResultDetailCode = p6.resultDetailCode
 		else
-			p5.attempted = true
+			p6.attempted = true
 			local PerformMutationResult3
-			Result, ResultError, PerformMutationResult3, ResultDetailCode = performMutation(p5)
+			Result, ResultError, PerformMutationResult3, ResultDetailCode = performMutation(p6)
 			
 			if Result ~= nil and ResultError == nil then
-				ResultError = moderationError(p5, Result)
+				ResultError = moderationError(p6, Result)
 				
 				if ResultError ~= nil then
 					ResultDetailCode = "name_moderated"
 				end
 			end
-			p5.result = Result
-			p5.resultError = ResultError
+			p6.result = Result
+			p6.resultError = ResultError
 			
 			if ResultError ~= nil and ResultDetailCode == nil then
-				ResultDetailCode = detailCodeForFailure(p5.action, ResultError)
+				ResultDetailCode = detailCodeForFailure(p6.action, ResultError)
 			end
-			p5.resultDetailCode = ResultDetailCode
+			p6.resultDetailCode = ResultDetailCode
 			
-			if FFlagBuildExperienceDevProductRecoveryModule and ResultError ~= nil and PerformMutationResult3 and p5.action == "create" and v4 == p5 then
-				p5.attempted = false
-				p5.submitted = false
-				p5.isPending = false
-				p5.canRetry = true
-				p3.setDevProductTool((proposalFromFlow(p5, false, false)))
+			if FFlagBuildExperienceDevProductRecoveryModule and ResultError ~= nil and PerformMutationResult3 and p6.action == "create" and v4 == p6 then
+				p6.attempted = false
+				p6.submitted = false
+				p6.isPending = false
+				p6.canRetry = true
+				p3.setDevProductTool((proposalFromFlow(p6, false, false)))
 				
 				return
 			end
 		end
 		if FFlagBuildExperienceDevProductRecoveryModule then
-			p5.isPending = false
-			p5.canRetry = false
+			p6.isPending = false
+			p6.canRetry = false
 			
-			if p3.getOptimisticLocalTools(false).devProductByToolCallId[p5.toolCallId] ~= nil then
-				p3.setDevProductTool((proposalFromFlow(p5, true, false)))
+			if p3.getOptimisticLocalTools(false).devProductByToolCallId[p6.toolCallId] ~= nil then
+				p3.setDevProductTool((proposalFromFlow(p6, true, false)))
 			end
 		end
-		local v5 = nil
+		local Enabled = nil
 		local FormatResultContentResult = nil
 		if Result == nil or ResultError ~= nil then
-			FormatResultContentResult = P14.formatResultContent({
+			FormatResultContentResult = p5.formatResultContent({
 				status = "error",
-				action = p5.action,
+				action = p6.action,
 				detailCode = ResultDetailCode,
 				message = ResultError or "The developer product change failed.",
 				product = Result
 			})
-			v5 = true
+			Enabled = true
 		else
-			FormatResultContentResult, v61 = P14.formatResultContent({ status = "ok", action = p5.action, product = Result })
+			FormatResultContentResult, Enabled = p5.formatResultContent({ status = "ok", action = p6.action, product = Result })
 		end
-		submitResult(p5, FormatResultContentResult, v5, nil)
+		submitResult(p6, FormatResultContentResult, Enabled, nil)
 	end
 	
-	local function submitRejection(p5, p6)
-		-- upvalues: p3 (copy), proposalFromFlow (upval), submitApproval (copy), P14 (copy), submitResult (copy)
-		if p5.attempted then
-			p3.setDevProductTool((proposalFromFlow(p5, true, false)))
-			submitApproval(p5)
-			
-			return
+	local function submitRejection(p6, p7)
+		-- upvalues: p3 (copy), proposalFromFlow (upval), submitApproval (copy), p5 (copy), submitResult (copy)
+		if p6.attempted then
+			p3.setDevProductTool((proposalFromFlow(p6, true, false)))
+			submitApproval(p6)
 		else
-			submitResult(p5, P14.formatRejectionContent(p5.action, p6), false, p6)
+			submitResult(p6, p5.formatRejectionContent(p6.action, p7), false, p7)
 		end
 	end
 	
@@ -348,13 +350,11 @@ return function(p1, p2, p3, Callback, p4)
 				-- upvalues: submitRejection (upval), v5 (copy)
 				submitRejection(v5, nil)
 			end)
-			
-			return
 		end
 	end
 	
 	local function runListRequest(ToolCallId, TurnId, ReferenceId, SessionId)
-		-- upvalues: p1 (copy), MonetizationFailureCausesModule (upval), awaitMutation (upval), v1 (copy), P14 (copy), t (copy), p2 (copy), AwaitRequestStateFunction (upval), ChatConstantsModule (upval), Debug (upval)
+		-- upvalues: p1 (copy), MonetizationFailureCausesModule (upval), awaitMutation (upval), v1 (copy), p5 (copy), T (copy), p2 (copy), AwaitRequestStateFunction (upval), ChatConstantsModule (upval), Debug (upval)
 		local UniverseId = p1.universeId
 		local v5 = nil
 		local NoUniverse = nil
@@ -367,7 +367,7 @@ return function(p1, p2, p3, Callback, p4)
 		local FormatResultContentResult = nil
 		local FormatResultContentResult2 = nil
 		if v5 == nil then
-			FormatResultContentResult = P14.formatResultContent({
+			FormatResultContentResult = p5.formatResultContent({
 				status = "error",
 				action = "list",
 				detailCode = "list_failed",
@@ -375,7 +375,7 @@ return function(p1, p2, p3, Callback, p4)
 			})
 			FormatResultContentResult2 = true
 		else
-			FormatResultContentResult, FormatResultContentResult2 = P14.formatResultContent({
+			FormatResultContentResult, FormatResultContentResult2 = p5.formatResultContent({
 				status = "ok",
 				action = "list",
 				count = #v5.developerProducts,
@@ -385,7 +385,7 @@ return function(p1, p2, p3, Callback, p4)
 			})
 		end
 		local SubmitActiveToolResultResult = p1.submitActiveToolResult(FormatResultContentResult, FormatResultContentResult2, TurnId, ReferenceId)
-		t[ToolCallId] = nil
+		T[ToolCallId] = nil
 		
 		if SubmitActiveToolResultResult == nil then
 			p2[ToolCallId] = nil
@@ -408,47 +408,45 @@ return function(p1, p2, p3, Callback, p4)
 		end
 	end
 	
-	local _ = function()
-		-- upvalues: v4 (ref), p3 (copy), ToolCallId (ref)
+	local function clearMutationFlow()
+		-- upvalues: v4 (ref), p3 (copy), ToolCallId (ref), clearMutationCard (copy)
 		local v5 = v4
 		
 		if v5 ~= nil then
-			p3.removeDevProductTool(v5.toolCallId)
-			p3.removeDevProductAction(v5.toolCallId)
+			clearMutationCard(v5)
 		end
 		v4 = nil
 		ToolCallId = nil
 	end
 	
 	return {
-		syncManageDevProductRequests = function(p5): boolean
-			-- upvalues: P14 (copy), p2 (copy), v4 (ref), p3 (copy), ToolCallId (ref), t (copy), FFlagBuildExperienceDevProductRecoveryModule (upval), p1 (copy), AwaitRequestStateFunction (upval), ChatConstantsModule (upval), runListRequest (copy), GetToolCallOrderFunction (upval), proposalFromFlow (upval), onApproveImpl (ref), onRejectImpl (ref), Debug (upval)
-			local ManageDevProductRequestInTurnState, ManageDevProductRequestInTurnState2, ManageDevProductRequestInTurnState3, ManageDevProductRequestInTurnState4 = P14.findManageDevProductRequestInTurnState(p5, p2)
+		syncManageDevProductRequests = function(p6): boolean
+			-- upvalues: p5 (copy), p2 (copy), v4 (ref), p3 (copy), ToolCallId (ref), T (copy), FFlagBuildExperienceDevProductRecoveryModule (upval), p1 (copy), AwaitRequestStateFunction (upval), ChatConstantsModule (upval), runListRequest (copy), GetToolCallOrderFunction (upval), proposalFromFlow (upval), onApproveImpl (ref), onRejectImpl (ref), Debug (upval), clearMutationCard (copy)
+			local ManageDevProductRequestInTurnState, ManageDevProductRequestInTurnState2, ManageDevProductRequestInTurnState3, ManageDevProductRequestInTurnState4 = p5.findManageDevProductRequestInTurnState(p6, p2)
 			
 			if ManageDevProductRequestInTurnState == nil then
 				local v5 = v4
 				
 				if v5 ~= nil then
-					p3.removeDevProductTool(v5.toolCallId)
-					p3.removeDevProductAction(v5.toolCallId)
+					clearMutationCard(v5)
 				end
 				v4 = nil
 				ToolCallId = nil
 				
 				return false
 			else
-				local ParseManageDevProductInputResult, ParseManageDevProductInputResult2, ParseManageDevProductInputResult3 = P14.parseManageDevProductInput(ManageDevProductRequestInTurnState2)
+				local ParseManageDevProductInputResult, ParseManageDevProductInputResult2, ParseManageDevProductInputResult3 = p5.parseManageDevProductInput(ManageDevProductRequestInTurnState2)
 				
 				if ParseManageDevProductInputResult ~= nil then
-					if P14.getActionKind(ParseManageDevProductInputResult.action) ~= "read" then
+					if p5.getActionKind(ParseManageDevProductInputResult.action) ~= "read" then
 						if ManageDevProductRequestInTurnState ~= ToolCallId then
 							ToolCallId = ManageDevProductRequestInTurnState
-							local config = {
+							local Data = {
 								submitted = false,
 								attempted = false,
-								sessionId = p5.sessionId,
+								sessionId = p6.sessionId,
 								toolCallId = ManageDevProductRequestInTurnState,
-								callOrder = GetToolCallOrderFunction(p5, ManageDevProductRequestInTurnState),
+								callOrder = GetToolCallOrderFunction(p6, ManageDevProductRequestInTurnState),
 								turnId = ManageDevProductRequestInTurnState3,
 								referenceId = ManageDevProductRequestInTurnState4,
 								universeId = p1.universeId,
@@ -459,8 +457,8 @@ return function(p1, p2, p3, Callback, p4)
 								productId = ParseManageDevProductInputResult.productId,
 								imageAssetId = ParseManageDevProductInputResult.imageAssetId
 							}
-							v4 = config
-							p3.setDevProductTool((proposalFromFlow(config, false, false)))
+							v4 = Data
+							p3.setDevProductTool((proposalFromFlow(Data, false, false)))
 							p3.setDevProductAction(ManageDevProductRequestInTurnState, onApproveImpl, onRejectImpl)
 							Debug.log("info", "manage_developer_product proposal displayed", {
 								toolCallId = ManageDevProductRequestInTurnState,
@@ -470,33 +468,34 @@ return function(p1, p2, p3, Callback, p4)
 							})
 						end
 						return true
-					elseif t[ManageDevProductRequestInTurnState] then
+					elseif T[ManageDevProductRequestInTurnState] then
 						return true
 					else
 						p2[ManageDevProductRequestInTurnState] = true
-						t[ManageDevProductRequestInTurnState] = true
+						T[ManageDevProductRequestInTurnState] = true
 						task.spawn(function()
-							-- upvalues: runListRequest (upval), ManageDevProductRequestInTurnState (copy), ManageDevProductRequestInTurnState3 (copy), ManageDevProductRequestInTurnState4 (copy), p5 (copy)
-							runListRequest(ManageDevProductRequestInTurnState, ManageDevProductRequestInTurnState3, ManageDevProductRequestInTurnState4, p5.sessionId)
+							-- upvalues: runListRequest (upval), ManageDevProductRequestInTurnState (copy), ManageDevProductRequestInTurnState3 (copy), ManageDevProductRequestInTurnState4 (copy), p6 (copy)
+							runListRequest(ManageDevProductRequestInTurnState, ManageDevProductRequestInTurnState3, ManageDevProductRequestInTurnState4, p6.sessionId)
 						end)
 						
 						return true
 					end
-				elseif t[ManageDevProductRequestInTurnState] then
+				elseif T[ManageDevProductRequestInTurnState] then
 					return true
 				else
-					t[ManageDevProductRequestInTurnState] = true
+					T[ManageDevProductRequestInTurnState] = true
 					task.spawn(function()
-						-- upvalues: ParseManageDevProductInputResult2 (copy), FFlagBuildExperienceDevProductRecoveryModule (upval), ManageDevProductRequestInTurnState2 (copy), P14 (upval), ParseManageDevProductInputResult3 (copy), p1 (upval), ManageDevProductRequestInTurnState3 (copy), ManageDevProductRequestInTurnState4 (copy), t (upval), ManageDevProductRequestInTurnState (copy), AwaitRequestStateFunction (upval), ChatConstantsModule (upval), p2 (upval)
+						-- upvalues: ParseManageDevProductInputResult2 (copy), FFlagBuildExperienceDevProductRecoveryModule (upval), ManageDevProductRequestInTurnState2 (copy), p5 (upval), ParseManageDevProductInputResult3 (copy), p1 (upval), ManageDevProductRequestInTurnState3 (copy), ManageDevProductRequestInTurnState4 (copy), T (upval), ManageDevProductRequestInTurnState (copy), AwaitRequestStateFunction (upval), ChatConstantsModule (upval), p2 (upval)
 						local HasImageAssetId: boolean = ParseManageDevProductInputResult2 == nil and (FFlagBuildExperienceDevProductRecoveryModule and (typeof(ManageDevProductRequestInTurnState2) == "table" and (typeof(ManageDevProductRequestInTurnState2.action) == "string" and string.lower(ManageDevProductRequestInTurnState2.action) == "update") and ManageDevProductRequestInTurnState2.imageAssetId ~= nil))
-						local SubmitActiveToolResultResult = p1.submitActiveToolResult(P14.formatResultContent({
+						local FormatResultContentResult = p5.formatResultContent({
 							status = "error",
-							kind = if P14.resolveRequestKind == nil then nil else P14.resolveRequestKind(ManageDevProductRequestInTurnState2),
+							kind = if p5.resolveRequestKind == nil then nil else p5.resolveRequestKind(ManageDevProductRequestInTurnState2),
 							action = if HasImageAssetId then "update" else "unknown",
 							detailCode = if HasImageAssetId then "unsupported_image_update" else ParseManageDevProductInputResult3 or "invalid_arguments",
 							message = if HasImageAssetId then "Editing an existing developer product's image is not supported. No product was changed. Do not claim the image was updated or create a replacement product." else ParseManageDevProductInputResult2 or "The developer-product request was malformed."
-						}), true, ManageDevProductRequestInTurnState3, ManageDevProductRequestInTurnState4)
-						t[ManageDevProductRequestInTurnState] = nil
+						})
+						local SubmitActiveToolResultResult = p1.submitActiveToolResult(FormatResultContentResult, true, ManageDevProductRequestInTurnState3, ManageDevProductRequestInTurnState4)
+						T[ManageDevProductRequestInTurnState] = nil
 						
 						if SubmitActiveToolResultResult == nil then return end
 						local AwaitRequestStateResult = AwaitRequestStateFunction(SubmitActiveToolResultResult.state, os.clock() + ChatConstantsModule.CAS_RPC_TIMEOUT_SECONDS)
@@ -516,11 +515,11 @@ return function(p1, p2, p3, Callback, p4)
 			end
 		end,
 		stopPending = function(): boolean
-			-- upvalues: t (copy), p2 (copy), v4 (ref), p3 (copy), ToolCallId (ref)
+			-- upvalues: T (copy), p2 (copy), v4 (ref), p3 (copy), ToolCallId (ref), clearMutationCard (copy)
 			local Flag = false
 			
-			for i in t do
-				t[i] = nil
+			for i in T do
+				T[i] = nil
 				p2[i] = nil
 				Flag = true
 			end
@@ -528,15 +527,14 @@ return function(p1, p2, p3, Callback, p4)
 			
 			if v5 ~= nil and not v5.submitted then
 				v5.submitted = true
-				p3.removeDevProductTool(v5.toolCallId)
-				p3.removeDevProductAction(v5.toolCallId)
+				clearMutationCard(v5)
 				v4 = nil
 				ToolCallId = nil
 				Flag = true
 			end
 			return Flag
 		end,
-		trySubmitComposerText = function(p5): boolean
+		trySubmitComposerText = function(p6): boolean
 			-- upvalues: v4 (ref), p3 (copy), proposalFromFlow (upval), submitRejection (copy)
 			local v6 = v4
 			
@@ -546,8 +544,8 @@ return function(p1, p2, p3, Callback, p4)
 				v6.submitted = true
 				p3.setDevProductTool((proposalFromFlow(v6, false, true)))
 				task.spawn(function()
-					-- upvalues: submitRejection (upval), v6 (copy), p5 (copy)
-					submitRejection(v6, p5)
+					-- upvalues: submitRejection (upval), v6 (copy), p6 (copy)
+					submitRejection(v6, p6)
 				end)
 				
 				return true

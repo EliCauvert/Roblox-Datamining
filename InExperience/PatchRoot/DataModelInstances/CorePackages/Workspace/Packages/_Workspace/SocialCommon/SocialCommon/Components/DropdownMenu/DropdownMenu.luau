@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SocialCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script:FindFirstAncestor("SocialCommon").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -13,20 +16,20 @@ local InputSize = FoundationModule.Enums.InputSize
 local PopoverSide = FoundationModule.Enums.PopoverSide
 local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local _UDim = UDim.new(0, 300)
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), CryoModule (copy), Menu (copy), _UDim (copy), InputSize (copy), PopoverSide (copy), PopoverAlign (copy)
+	-- upvalues: ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), CryoModule (copy), Menu (copy), _UDim (copy), InputSize (copy), PopoverSide (copy), PopoverAlign (copy)
 	local IsOpen = p1.isOpen
 	local OnCloseFunction = p1.onClose
 	local UseFocusRootResult = UseFocusRootFunction({
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
 		isFocusable = IsOpen,
-		eventMap = EventMap,
+		eventMap = Map,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnCloseFunction (copy)
 			return {
@@ -46,26 +49,34 @@ return function(p1)
 			-- upvalues: CryoModule (upval), OnCloseFunction (upval)
 			local OnActivatedFunction = p2.onActivated
 			
-			return if OnActivatedFunction then CryoModule.Dictionary.join(p2, {
-				onActivated = function(p3)
-					-- upvalues: OnCloseFunction (upval), OnActivatedFunction (copy)
-					OnCloseFunction()
-					OnActivatedFunction(p3)
-				end
-			}) else p2
+			if OnActivatedFunction then
+				return CryoModule.Dictionary.join(p2, {
+					onActivated = function(p3)
+						-- upvalues: OnCloseFunction (upval), OnActivatedFunction (copy)
+						OnCloseFunction()
+						OnActivatedFunction(p3)
+					end
+				})
+			else
+				return p2
+			end
 		end)
 	end, { p1.items, OnCloseFunction })
 	
-	return if IsOpen then ReactModule.createElement(Menu, {
-		isOpen = p1.isOpen,
-		anchorRef = p1.anchorRef,
-		width = p1.width or _UDim,
-		size = p1.size or InputSize.Medium,
-		side = p1.side or PopoverSide.Bottom,
-		align = p1.align or PopoverAlign.End,
-		onPressedOutside = OnCloseFunction,
-		onActivated = OnCloseFunction,
-		ref = UseFocusRootResult,
-		items = UseMemoResult
-	}) else nil
+	if IsOpen then
+		return ReactModule.createElement(Menu, {
+			isOpen = p1.isOpen,
+			anchorRef = p1.anchorRef,
+			width = p1.width or _UDim,
+			size = p1.size or InputSize.Medium,
+			side = p1.side or PopoverSide.Bottom,
+			align = p1.align or PopoverAlign.End,
+			onPressedOutside = OnCloseFunction,
+			onActivated = OnCloseFunction,
+			ref = UseFocusRootResult,
+			items = UseMemoResult
+		})
+	else
+		return nil
+	end
 end

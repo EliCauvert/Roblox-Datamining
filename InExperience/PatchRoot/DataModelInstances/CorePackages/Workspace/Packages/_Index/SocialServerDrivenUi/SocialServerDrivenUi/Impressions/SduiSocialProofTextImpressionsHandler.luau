@@ -1,4 +1,7 @@
-﻿local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
 local Parent = SocialServerDrivenUi.Parent
 local SduiErrors = require(Parent.SduiCoreSystem).SduiErrors
 local _ = require(Parent.UnifiedLogging)
@@ -9,8 +12,8 @@ local SendSocialProofTextImpressionEventModule = require(SocialServerDrivenUi.An
 return function(p1, List, p2, _, _)
 	-- upvalues: FFlagSduiSocialProofTextAnalyticsModule (copy), BuildSocialProofTextEventParamsModule (copy), SendSocialProofTextImpressionEventModule (copy), SduiErrors (copy)
 	if not FFlagSduiSocialProofTextAnalyticsModule then return end
-	for _, value in List do
-		local v1 = p2[value] or nil
+	for _, Value in List do
+		local v1 = p2[Value] or nil
 		local SocialProofTextEventParamsModule = if v1 then BuildSocialProofTextEventParamsModule({
 			universeId = v1.universeId,
 			placeId = v1.placeId,
@@ -25,7 +28,7 @@ return function(p1, List, p2, _, _)
 		else
 			p1.dependencies.logger.reportError(SduiErrors.SduiErrorType.FailedToLogSocialProofTextImpressions, {
 				name = "SduiSocialProofTextImpressionsHandler",
-				message = `Missing universeId for impression index {value}`
+				message = `Missing universeId for impression index {Value}`
 			}, p1.appPage)
 		end
 	end

@@ -1,4 +1,7 @@
-﻿local GameCollections = script:FindFirstAncestor("GameCollections")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local GameCollections = script:FindFirstAncestor("GameCollections")
 local UseNavigateToSeeAllModule = require(GameCollections.useNavigateToSeeAll)
 local UseNavigateToSortLinkWebViewModule = require(GameCollections.useNavigateToSortLinkWebView)
 local Parent = GameCollections.Parent
@@ -42,8 +45,6 @@ return function(Callback1, p1, p2, p3, p4, p5, p6, p7, p8, p9, Callback2)
 		end
 		if p1 and p8 then
 			UseNavigateToSortLinkWebViewModuleResult(p8, p6, p1 and p1.displayName or "", if p2 then p1.topicId else p1.gameSetTypeId)
-			
-			return
 		else
 			Callback()
 		end

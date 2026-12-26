@@ -1,10 +1,13 @@
-﻿local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
 local ScheduledSquadsListExpLayer = game:DefineFastString("ScheduledSquadsListExpLayer", "")
 local ScheduledSquadsListChatLandingScreenEntrypointVariant = game:DefineFastString("ScheduledSquadsListChatLandingScreenEntrypointVariant", "enableTopBarEntrypoint")
 local EnableScheduledSquadsListExperimentationDev = game:DefineFastFlag("EnableScheduledSquadsListExperimentation_dev", false)
 local EnableScheduledSquadsTopBarEntrypointDev = game:DefineFastFlag("EnableScheduledSquadsTopBarEntrypoint_dev", false)
 
-local function _(p1)
+local function getIsUserInTreatment(p1)
 	-- upvalues: ExperimentCacheManager (copy), ScheduledSquadsListExpLayer (copy)
 	local LayerVariables = ExperimentCacheManager.default:getLayerVariables(ScheduledSquadsListExpLayer)
 	

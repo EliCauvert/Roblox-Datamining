@@ -1,21 +1,25 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local _ = require(MomentsCommon.Media.MediaTypes)
 local _ = require(MomentsCommon.Media.mediaNodeRegistry)
 
-local function _(Text: string): string
+local function toAssetUri(Text: string): string --[[ Line: 76 | Recovered 1 call inlined by the compiler ]]
 	return if typeof(Text) == "string" and string.find(Text, "://") ~= nil then Text else `rbxassetid://{Text}`
 end
 
 return {
 	kind = "music",
 	create = function(p1, p2)
+		-- upvalues: toAssetUri (copy)
 		local Parent = p1.parent
 		assert(Parent ~= nil, "createMusicNode: spec.parent (the item media folder) is required")
 		local AssetId: string = p1.assetId
-		local Content1 = Content.fromUri(if typeof(AssetId) == "string" and string.find(AssetId, "://") ~= nil then AssetId else `rbxassetid://{AssetId}`)
+		local Content1 = Content.fromUri(toAssetUri(AssetId))
 		local StartTime = p1.startTime or 0
 		local TrimmedLen = p1.trimmedLen
-		local config = {
+		local Data = {
 			startTime = StartTime,
 			endTime = if TrimmedLen == nil then nil else StartTime + TrimmedLen
 		}
@@ -40,8 +44,6 @@ return {
 				-- upvalues: Flag (ref), p2 (copy), Content1 (copy)
 				if not Flag then
 					p2.contentProvider:PreloadAsync({ Content1.Uri })
-					
-					return
 				end
 			end,
 			getAudioSource = function()
@@ -62,8 +64,6 @@ return {
 				-- upvalues: Flag (ref), AudioPlayer (copy)
 				if not Flag then
 					AudioPlayer.PlaybackSpeed = 0
-					
-					return
 				end
 			end,
 			seek = function(p3)
@@ -81,21 +81,17 @@ return {
 				-- upvalues: Flag (ref), AudioPlayer (copy), StartTime (copy)
 				if not Flag then
 					AudioPlayer.TimePosition = StartTime
-					
-					return
 				end
 			end,
 			getRegion = function()
-				-- upvalues: config (copy)
-				return config
+				-- upvalues: Data (copy)
+				return Data
 			end,
 			dispose = function()
 				-- upvalues: Flag (ref), AudioPlayer (copy)
 				if not Flag then
 					Flag = true
 					AudioPlayer:Destroy()
-					
-					return
 				end
 			end
 		}

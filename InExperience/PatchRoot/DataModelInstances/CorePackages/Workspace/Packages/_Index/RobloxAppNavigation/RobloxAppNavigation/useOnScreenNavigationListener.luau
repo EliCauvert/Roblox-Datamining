@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("RobloxAppNavigation").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("RobloxAppNavigation").Parent.React)
 local UseIsRouteOnScreenModule = require(script.Parent.useIsRouteOnScreen)
 
 return function(Callback, Callback1)
@@ -13,8 +16,6 @@ return function(Callback, Callback1)
 		if UseIsRouteOnScreenModuleResult then
 			if Callback ~= nil then
 				Callback()
-				
-				return
 			end
 		elseif Callback1 ~= nil then
 			Callback1()

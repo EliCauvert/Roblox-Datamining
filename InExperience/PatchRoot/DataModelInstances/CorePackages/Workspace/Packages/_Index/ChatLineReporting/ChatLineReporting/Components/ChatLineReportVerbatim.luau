@@ -1,4 +1,7 @@
-﻿local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
 local Parent = ChatLineReporting.Parent
 local ConstantsModule = require(ChatLineReporting.Common.Constants)
 local GetMessageTextModule = require(ChatLineReporting.Common.getMessageText)

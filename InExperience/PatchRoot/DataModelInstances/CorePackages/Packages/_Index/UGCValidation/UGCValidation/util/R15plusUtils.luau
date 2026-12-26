@@ -1,11 +1,14 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
 local T = nil
 local Flags = Parent.flags
 local GetFFlagUGCValidationAllowHRDUploadModule = require(Flags.getFFlagUGCValidationAllowHRDUpload)
 local GetFFlagDebugAllowHRDUploadOnBundleBackendModule = require(Flags.getFFlagDebugAllowHRDUploadOnBundleBackend)
-local list = {
+local List = {
 	"Index",
 	"Middle",
 	"Pinky",
@@ -13,13 +16,13 @@ local list = {
 	"Thumb"
 }
 
-local function buildDrdSchema(p1)
-	-- upvalues: list (copy)
-	local t = {}
+local function buildDrdSchema(Str)
+	-- upvalues: List (copy)
+	local T = {}
 	
-	for _, value in list do
-		local HandName: string = `{p1}Hand{value}`
-		t[`{HandName}1`] = {
+	for _, Value in List do
+		local HandName: string = `{Str}Hand{Value}`
+		T[`{HandName}1`] = {
 			ClassName = "Bone",
 			_children = {
 				[`{HandName}2`] = {
@@ -29,10 +32,10 @@ local function buildDrdSchema(p1)
 			}
 		}
 	end
-	return t
+	return T
 end
 
-local config = {
+local Config = {
 	HeadBase = {
 		ClassName = "Bone",
 		_children = {
@@ -43,7 +46,7 @@ local config = {
 		}
 	}
 }
-local config1 = {
+local Data = {
 	Spine = {
 		ClassName = "Bone",
 		_children = {
@@ -73,14 +76,14 @@ local config1 = {
 		}
 	}
 }
-local config2 = { LeftToeBase = { ClassName = "Bone" } }
-local config3 = { RightToeBase = { ClassName = "Bone" } }
+local Config1 = { LeftToeBase = { ClassName = "Bone" } }
+local Config2 = { RightToeBase = { ClassName = "Bone" } }
 local Left = buildDrdSchema("Left")
 local Right = buildDrdSchema("Right")
 local IsBackendBundleUpload = false
 local JointLabels = nil
 local JointLabels1 = nil
-local R15plusUtils = {
+local Module = {
 	JointRotationName = "JointRotation",
 	setIsBackendBundleUpload = function(Value)
 		-- upvalues: IsBackendBundleUpload (ref)
@@ -106,8 +109,8 @@ local R15plusUtils = {
 	end
 }
 
-function R15plusUtils.getJointNameWhitelist()
-	-- upvalues: T (ref), ConstantsModule (copy), R15plusUtils (copy)
+function Module.getJointNameWhitelist()
+	-- upvalues: T (ref), ConstantsModule (copy), Module (copy)
 	if T ~= nil then
 		return T
 	end
@@ -116,57 +119,57 @@ function R15plusUtils.getJointNameWhitelist()
 	for i, _ in ConstantsModule.R15_STANDARD_JOINT_NAMES do
 		T[i] = true
 	end
-	for _, value in R15plusUtils.getHrdJointLabels() do
-		T[value.Name] = true
+	for _, Value in Module.getHrdJointLabels() do
+		T[Value.Name] = true
 	end
-	for _, value1 in R15plusUtils.getDrdJointLabels() do
-		T[`LeftHand{value1.Name}`] = true
-		T[`RightHand{value1.Name}`] = true
+	for _, Value1 in Module.getDrdJointLabels() do
+		T[`LeftHand{Value1.Name}`] = true
+		T[`RightHand{Value1.Name}`] = true
 	end
 	return T
 end
 
-function R15plusUtils.getNameWhitelistOfClassInSchema(Children, ClassName)
-	-- upvalues: R15plusUtils (copy)
-	local t = {}
+function Module.getNameWhitelistOfClassInSchema(Children, ClassName)
+	-- upvalues: Module (copy)
+	local T = {}
 	
-	for i, child in Children do
-		if child.ClassName == ClassName then
-			t[i] = true
+	for i, Child in Children do
+		if Child.ClassName == ClassName then
+			T[i] = true
 		end
-		if child._children ~= nil then
-			for i1, value in R15plusUtils.getNameWhitelistOfClassInSchema(child._children, ClassName) do
-				t[i1] = value
+		if Child._children ~= nil then
+			for i1, Value in Module.getNameWhitelistOfClassInSchema(Child._children, ClassName) do
+				T[i1] = Value
 			end
 		end
 	end
-	return t
+	return T
 end
 
-function R15plusUtils.getSchemaFlatHierarchyList(Children, Tbl)
-	-- upvalues: R15plusUtils (copy)
-	local t = {}
+function Module.getSchemaFlatHierarchyList(Children, Tbl)
+	-- upvalues: Module (copy)
+	local T = {}
 	
-	for i, child in Children do
+	for i, Child in Children do
 		local Copy = table.clone(Tbl)
 		table.insert(Copy, i)
-		t[i] = { ClassName = child.ClassName, path = Copy }
+		T[i] = { ClassName = Child.ClassName, path = Copy }
 		
-		if child._children ~= nil then
-			for i1, value in R15plusUtils.getSchemaFlatHierarchyList(child._children, Copy) do
-				t[i1] = value
+		if Child._children ~= nil then
+			for i1, Value in Module.getSchemaFlatHierarchyList(Child._children, Copy) do
+				T[i1] = Value
 			end
 		end
 	end
-	return t
+	return T
 end
 
-function R15plusUtils.getFingerFlatSuffixes()
-	-- upvalues: list (copy)
-	return list
+function Module.getFingerFlatSuffixes()
+	-- upvalues: List (copy)
+	return List
 end
 
-function R15plusUtils.getDrdSchema(Text)
+function Module.getDrdSchema(Text)
 	-- upvalues: Left (copy), Right (copy)
 	if Text == "Left" then
 		return Left
@@ -177,9 +180,9 @@ function R15plusUtils.getDrdSchema(Text)
 	end
 end
 
-function R15plusUtils.getAvatarBoneSchema(p2)
-	-- upvalues: config (copy), config1 (copy), config2 (copy), config3 (copy), Left (copy), Right (copy)
-	return if p2 == "Head" then config elseif p2 == "UpperTorso" then config1 elseif p2 == "LeftFoot" then config2 elseif p2 == "RightFoot" then config3 elseif p2 == "LeftHand" then Left elseif p2 == "RightHand" then Right else {}
+function Module.getAvatarBoneSchema(p1)
+	-- upvalues: Config (copy), Data (copy), Config1 (copy), Config2 (copy), Left (copy), Right (copy)
+	return if p1 == "Head" then Config elseif p1 == "UpperTorso" then Data elseif p1 == "LeftFoot" then Config1 elseif p1 == "RightFoot" then Config2 elseif p1 == "LeftHand" then Left elseif p1 == "RightHand" then Right else {}
 end
 
-return R15plusUtils
+return Module

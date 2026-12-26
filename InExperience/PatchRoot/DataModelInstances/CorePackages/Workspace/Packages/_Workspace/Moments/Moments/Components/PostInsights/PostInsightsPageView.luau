@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.3ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local AnalyticsMetricChartModule = require(Parent.AnalyticsMetricChart)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -32,7 +35,7 @@ local _ = require(script.Parent.usePostInsightsPageViewModel)
 local _Vector2 = Vector2.new(83, 124)
 local _Vector2_1 = Vector2.new(94, 140)
 local _UDim2 = UDim2.fromOffset(64, 24)
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
@@ -58,8 +61,8 @@ local function InteractionCounts(Frame)
 	local UseTokensResult = UseTokensFunction()
 	local Elements = {}
 	
-	for LayoutOrder, interactionCount in Frame.interactionCounts do
-		Elements[interactionCount.key] = ReactModule.createElement(View, {
+	for LayoutOrder, InteractionCount in Frame.interactionCounts do
+		Elements[InteractionCount.key] = ReactModule.createElement(View, {
 			LayoutOrder = LayoutOrder,
 			Size = if Frame.isWide then nil else UDim2.fromOffset(52, 0),
 			tag = {
@@ -70,15 +73,15 @@ local function InteractionCounts(Frame)
 		}, {
 			Icon = ReactModule.createElement(Icon, {
 				LayoutOrder = 1,
-				name = interactionCount.icon,
+				name = InteractionCount.icon,
 				size = UseTokensResult.Size.Size_600,
 				style = UseTokensResult.Color.Content.Emphasis
 			}),
 			Count = ReactModule.createElement(Text, {
 				LayoutOrder = 2,
 				tag = "auto-xy text-label-small content-emphasis",
-				Text = interactionCount.countText,
-				testId = `post-insights-count-{interactionCount.key}`
+				Text = InteractionCount.countText,
+				testId = `post-insights-count-{InteractionCount.key}`
 			})
 		})
 	end
@@ -96,58 +99,62 @@ local function Summary(Frame: Frame)
 	-- upvalues: ReactModule (copy), View (copy), Thumbnail (copy), _Vector2 (copy), InteractionCounts (copy), _Vector2_1 (copy), Text (copy)
 	local ViewProps = Frame.viewProps
 	
-	return if Frame.isWide then ReactModule.createElement(View, {
-		tag = "row align-y-center gap-xxlarge size-full-0 auto-y",
-		LayoutOrder = Frame.LayoutOrder
-	}, {
-		Thumbnail = ReactModule.createElement(Thumbnail, {
-			LayoutOrder = 1,
-			mediaItem = ViewProps.mediaItem,
-			size = _Vector2_1
-		}),
-		Details = ReactModule.createElement(View, {
-			LayoutOrder = 2,
-			tag = "col align-x-left fill gap-medium auto-y"
+	if Frame.isWide then
+		return ReactModule.createElement(View, {
+			tag = "row align-y-center gap-xxlarge size-full-0 auto-y",
+			LayoutOrder = Frame.LayoutOrder
 		}, {
-			Text = if ViewProps.caption == nil and ViewProps.postedOnText == nil then nil else ReactModule.createElement(View, {
+			Thumbnail = ReactModule.createElement(Thumbnail, {
 				LayoutOrder = 1,
-				tag = "col align-x-left gap-xsmall size-full-0 auto-y",
-				testId = "post-insights-summary-text"
+				mediaItem = ViewProps.mediaItem,
+				size = _Vector2_1
+			}),
+			Details = ReactModule.createElement(View, {
+				LayoutOrder = 2,
+				tag = "col align-x-left fill gap-medium auto-y"
 			}, {
-				Caption = if ViewProps.caption == nil then nil else ReactModule.createElement(Text, {
+				Text = if ViewProps.caption == nil and ViewProps.postedOnText == nil then nil else ReactModule.createElement(View, {
 					LayoutOrder = 1,
-					tag = "size-full-0 auto-y text-heading-small text-align-x-left text-truncate-end content-emphasis",
-					testId = "post-insights-caption",
-					Text = ViewProps.caption
+					tag = "col align-x-left gap-xsmall size-full-0 auto-y",
+					testId = "post-insights-summary-text"
+				}, {
+					Caption = if ViewProps.caption == nil then nil else ReactModule.createElement(Text, {
+						LayoutOrder = 1,
+						tag = "size-full-0 auto-y text-heading-small text-align-x-left text-truncate-end content-emphasis",
+						testId = "post-insights-caption",
+						Text = ViewProps.caption
+					}),
+					PostedOn = if ViewProps.postedOnText == nil then nil else ReactModule.createElement(Text, {
+						LayoutOrder = 2,
+						tag = "size-full-0 auto-y text-body-medium text-align-x-left content-default",
+						testId = "post-insights-posted-on",
+						Text = ViewProps.postedOnText
+					})
 				}),
-				PostedOn = if ViewProps.postedOnText == nil then nil else ReactModule.createElement(Text, {
+				Counts = ReactModule.createElement(InteractionCounts, {
 					LayoutOrder = 2,
-					tag = "size-full-0 auto-y text-body-medium text-align-x-left content-default",
-					testId = "post-insights-posted-on",
-					Text = ViewProps.postedOnText
+					isWide = true,
+					interactionCounts = ViewProps.interactionCounts
 				})
+			})
+		})
+	else
+		return ReactModule.createElement(View, {
+			tag = "col align-x-center gap-xlarge size-full-0 auto-y",
+			LayoutOrder = Frame.LayoutOrder
+		}, {
+			Thumbnail = ReactModule.createElement(Thumbnail, {
+				LayoutOrder = 1,
+				mediaItem = ViewProps.mediaItem,
+				size = _Vector2
 			}),
 			Counts = ReactModule.createElement(InteractionCounts, {
 				LayoutOrder = 2,
-				isWide = true,
+				isWide = false,
 				interactionCounts = ViewProps.interactionCounts
 			})
 		})
-	}) else ReactModule.createElement(View, {
-		tag = "col align-x-center gap-xlarge size-full-0 auto-y",
-		LayoutOrder = Frame.LayoutOrder
-	}, {
-		Thumbnail = ReactModule.createElement(Thumbnail, {
-			LayoutOrder = 1,
-			mediaItem = ViewProps.mediaItem,
-			size = _Vector2
-		}),
-		Counts = ReactModule.createElement(InteractionCounts, {
-			LayoutOrder = 2,
-			isWide = false,
-			interactionCounts = ViewProps.interactionCounts
-		})
-	})
+	end
 end
 
 local function SectionHeading(Frame)
@@ -201,7 +208,7 @@ local function OverviewSection(Frame)
 	-- upvalues: ReactModule (copy), SectionHeading (copy), ViewsChartSkeleton (copy), View (copy), Metric (copy), AnalyticsMetricChartModule (copy)
 	local Copy = table.clone(Frame.viewsChart)
 	Copy.layoutOrder = 2
-	local config = {
+	local Data = {
 		Heading = ReactModule.createElement(SectionHeading, { LayoutOrder = 1, text = Frame.heading }),
 		ViewsChart = if Frame.isViewsChartLoading then ReactModule.createElement(ViewsChartSkeleton, { LayoutOrder = 2 }) elseif Frame.isViewsChartVisible then ReactModule.createElement(View, {
 			LayoutOrder = 2,
@@ -236,7 +243,7 @@ local function OverviewSection(Frame)
 				})
 			end
 		end
-		config[`Row{i}`] = ReactModule.createElement(View, {
+		Data[`Row{i}`] = ReactModule.createElement(View, {
 			tag = "row gap-medium size-full-0 auto-y",
 			LayoutOrder = i + 2
 		}, Elements)
@@ -244,7 +251,7 @@ local function OverviewSection(Frame)
 	return ReactModule.createElement(View, {
 		tag = "col gap-medium size-full-0 auto-y padding-y-xsmall",
 		LayoutOrder = Frame.LayoutOrder
-	}, config)
+	}, Data)
 end
 
 local function EngagementSection(Frame)
@@ -253,23 +260,23 @@ local function EngagementSection(Frame)
 	local Size600 = if FFlagMomentsUseSharedReactionsModule then UseTokensResult.Size.Size_600 else assert(ReactionAssets.getSizePixels(ReactionSize.Small), "expected a pixel size for Small reactions")
 	local Elements = {}
 	
-	for LayoutOrder, reactionCount in Frame.viewProps.reactionCounts do
-		Elements[reactionCount.reactionType] = ReactModule.createElement(View, {
+	for LayoutOrder, ReactionCount in Frame.viewProps.reactionCounts do
+		Elements[ReactionCount.reactionType] = ReactModule.createElement(View, {
 			tag = "col align-x-center gap-xxsmall auto-xy",
 			LayoutOrder = LayoutOrder,
 			sizeConstraint = { MinSize = Vector2.new(Size600, 0) },
-			testId = `post-insights-reaction-item-{reactionCount.reactionType}`
+			testId = `post-insights-reaction-item-{ReactionCount.reactionType}`
 		}, {
 			Reaction = ReactModule.createElement(ReactionModule, {
 				LayoutOrder = 1,
-				reactionType = reactionCount.reactionType,
+				reactionType = ReactionCount.reactionType,
 				size = ReactionSize.Small
 			}),
 			Count = ReactModule.createElement(Text, {
 				LayoutOrder = 2,
 				tag = "auto-xy text-caption-medium content-emphasis",
-				Text = reactionCount.countText,
-				testId = `post-insights-reaction-{reactionCount.reactionType}`
+				Text = ReactionCount.countText,
+				testId = `post-insights-reaction-{ReactionCount.reactionType}`
 			})
 		})
 	end
@@ -296,21 +303,22 @@ local function EngagementSection(Frame)
 			Reactions = ReactModule.createElement(View, {
 				LayoutOrder = 2,
 				tag = "row flex-x-between size-full-0 auto-y",
-				sizeConstraint = { MaxSize = Vector2.new(353, 1e999) }
+				sizeConstraint = { MaxSize = Vector2.new(353, math.huge) }
 			}, Elements)
 		})
 	})
 end
 
 return function(ViewProps)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseFormFactorFunction (copy), FormFactor (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), Frozen (copy), View (copy), noop (copy), StateLayerAffordance (copy), HeaderBar (copy), IconName (copy), Text (copy), ScrollView (copy), Summary (copy), OverviewSection (copy), EngagementSection (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseFormFactorFunction (copy), FormFactor (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), Frozen (copy), View (copy), noop (copy), StateLayerAffordance (copy), HeaderBar (copy), IconName (copy), Text (copy), ScrollView (copy), Summary (copy), OverviewSection (copy), EngagementSection (copy)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
+	local IsUseFormFactorResultMatch = UseFormFactorFunction() == FormFactor.Wide
 	local OnBackFunction = ViewProps.onBack
 	
 	return ReactModule.createElement(FocusRoot, {
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay,
-		eventMap = EventMap,
+		eventMap = Map,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnBackFunction (copy)
 			return {
@@ -383,12 +391,12 @@ return function(ViewProps)
 				}, {
 					Content = ReactModule.createElement(View, {
 						tag = "col gap-xlarge size-full-0 auto-y padding-xlarge",
-						sizeConstraint = { MaxSize = Vector2.new(608, 1e999) }
+						sizeConstraint = { MaxSize = Vector2.new(608, math.huge) }
 					}, {
 						Summary = ReactModule.createElement(Summary, {
 							LayoutOrder = 1,
 							viewProps = ViewProps,
-							isWide = UseFormFactorFunction() == FormFactor.Wide
+							isWide = IsUseFormFactorResultMatch
 						}),
 						Overview = ReactModule.createElement(OverviewSection, {
 							LayoutOrder = 2,

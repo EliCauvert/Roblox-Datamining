@@ -1,4 +1,7 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
 local _ = require(Parent.ServiceContractsProto)
@@ -23,14 +26,14 @@ local function buildNestedComponentProp(p1, p2, p3, p4, p5, p6, p7)
 		local ResolveTemplateFromDataResult = SduiPropUtilsModule.resolveTemplateFromData(p2, p5)
 		local ConfigForComponent = if p2.inline_component == nil then BuildConfigForComponentFunction(ResolveTemplateFromDataResult, SignalsModule.createComputed(function(p8)
 			-- upvalues: BuildInputsForNestedComponentModule (upval), p4 (copy), p2 (copy), p3 (copy), p5 (copy), SduiParseHelpersModule (upval), CurrentComponentType (copy), CurrentParserName (copy), FFlagSduiErrorPaths (upval), AddSduiErrorContextFieldsModule (upval), SduiLoggerModule (upval), SduiErrorsModule (upval)
-			local t = {}
+			local T = {}
 			local Success, Result = pcall(function()
-				-- upvalues: BuildInputsForNestedComponentModule (upval), p4 (upval), p2 (upval), p3 (upval), p8 (copy), t (copy), p5 (upval)
-				BuildInputsForNestedComponentModule(p4, p2.inputs, p3, p8, t, p5)
+				-- upvalues: BuildInputsForNestedComponentModule (upval), p4 (upval), p2 (upval), p3 (upval), p8 (copy), T (copy), p5 (upval)
+				BuildInputsForNestedComponentModule(p4, p2.inputs, p3, p8, T, p5)
 			end)
 			
 			if not Success then
-				local config = {
+				local Data = {
 					message = `Failed to build inputs for nested component: {SduiParseHelpersModule.stringifyValue(Result)}`,
 					name = p5.debugName,
 					componentType = CurrentComponentType,
@@ -38,11 +41,11 @@ local function buildNestedComponentProp(p1, p2, p3, p4, p5, p6, p7)
 				}
 				
 				if FFlagSduiErrorPaths then
-					AddSduiErrorContextFieldsModule(config, p5.errorContext)
+					AddSduiErrorContextFieldsModule(Data, p5.errorContext)
 				end
-				SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, config, p5.appPage)
+				SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, Data, p5.appPage)
 			end
-			return t
+			return T
 		end), p5, p6, nil, nil, nil, if FFlagSduiErrorPaths then p2.roblox_component else nil) else BuildConfigForComponentFunction(ResolveTemplateFromDataResult, p4, p5, p6, nil, p3)
 		
 		if p7 then

@@ -1,22 +1,25 @@
-﻿local function _(p1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local function toUserId(p1) --[[ Line: 35 | Recovered 1 call inlined by the compiler ]]
 	local Number: number? = tonumber(if typeof(p1) == "table" then p1.userId or p1.user_id else p1)
 	
 	return if Number then string.format("%d", Number) else nil
 end
 
 return function(p1)
+	-- upvalues: toUserId (copy)
 	if p1.universeId == nil then
 		return nil
 	end
 	local List = {}
 	
 	if typeof(p1.users) == "table" then
-		for _, user in p1.users do
-			local Number: number? = tonumber(if typeof(user) == "table" then user.userId or user.user_id else user)
-			local Formatted = if Number then string.format("%d", Number) else nil
+		for _, User in p1.users do
+			local UserId = toUserId(User)
 			
-			if Formatted then
-				table.insert(List, Formatted)
+			if UserId then
+				table.insert(List, UserId)
 			end
 		end
 	end

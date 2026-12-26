@@ -1,4 +1,7 @@
-﻿local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
 local Parent = SduiSharedContent.Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
@@ -49,8 +52,6 @@ return function(p1, _, p2)
 				message = "reportPromptDismiss failed: " .. SduiParseHelpers.stringifyValue(Err)
 			}, p2.appPage)
 		end)
-		
-		return
 	else
 		p2.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			name = "DismissPrompt",

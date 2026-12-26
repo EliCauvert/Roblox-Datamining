@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent.Parent
 local PolicyProviderModule = require(Parent.PolicyProvider)
 local Logger = PolicyProviderModule.Logger
 local ReactModule = require(Parent.React)
@@ -6,7 +9,7 @@ local CryoModule = require(Parent.Cryo)
 local _ = require(script.Parent.PolicyTypes)
 local UniversalAppPolicySkipUnchangedPolicy2 = game:DefineFastFlag("UniversalAppPolicySkipUnchangedPolicy2", false)
 
-local function _(p1, p2): boolean
+local function sameValues(p1, p2): boolean
 	if p1.n ~= p2.n then
 		return false
 	end
@@ -22,8 +25,8 @@ local function mergePolicies(ReadResult, PresentationPolicy)
 	-- upvalues: CryoModule (copy)
 	local JoinResult = {}
 	
-	for _, value in ipairs(PresentationPolicy) do
-		JoinResult = CryoModule.Dictionary.join(JoinResult, value(ReadResult))
+	for _, Value in ipairs(PresentationPolicy) do
+		JoinResult = CryoModule.Dictionary.join(JoinResult, Value(ReadResult))
 	end
 	return JoinResult
 end
@@ -72,29 +75,34 @@ return function(p3)
 					local MergePoliciesResult = mergePolicies(p4, UseContextResult.presentationPolicy)
 					UseRefResult1.current = MergePoliciesResult
 					local Current = UseRefResult2.current
+					local Flag = false
 					
-					if Current ~= nil then
+					if Current == nil then
+						Flag = true
+					else
 						local Packed = table.pack(UseRefResult.current(MergePoliciesResult))
-						local Flag = nil
+						local Flag1 = nil
 						
 						if Current.n == Packed.n then
-							Flag = true
+							Flag1 = true
 							
 							for i = 1, Current.n do
 								if Current[i] == Packed[i] then
 									continue
 								end
-								Flag = false
+								Flag1 = false
 								break
 							end
 						else
-							Flag = false
+							Flag1 = false
 						end
-						if Flag then return end
+						if not Flag1 then
+							Flag = true
+						end
 					end
-					UseStateResult2(MergePoliciesResult)
-					
-					return
+					if Flag then
+						UseStateResult2(MergePoliciesResult)
+					end
 				else
 					UseStateResult2((mergePolicies(p4, UseContextResult.presentationPolicy)))
 				end

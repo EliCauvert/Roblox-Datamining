@@ -1,8 +1,11 @@
-﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local _ = require(InExperienceShop.Types)
 local FormatUpdatedDateModule = require(InExperienceShop.Utils.formatUpdatedDate)
 
-local function _(Player)
+local function toShopItemName(Player) --[[ Line: 74 | Recovered 1 call inlined by the compiler ]]
 	return Player.DisplayName or Player.Name
 end
 
@@ -20,14 +23,14 @@ return {
 		}
 	end,
 	toShopItem = function(Player, ItemType, p1)
-		-- upvalues: FormatUpdatedDateModule (copy)
+		-- upvalues: FormatUpdatedDateModule (copy), toShopItemName (copy)
 		local IconImageAssetId = Player.IconImageAssetId
 		local Creator = Player.Creator
 		
 		return {
 			isOwned = false,
 			id = if ItemType == "Product" then tostring(Player.ProductId) else tostring(p1),
-			name = Player.DisplayName or Player.Name,
+			name = toShopItemName(Player),
 			thumbnail = if IconImageAssetId == nil then "" else "rbxassetid://" .. tostring(IconImageAssetId),
 			price = Player.PriceInRobux,
 			userBasePriceInRobux = Player.UserBasePriceInRobux or Player.BasePriceInRobux,

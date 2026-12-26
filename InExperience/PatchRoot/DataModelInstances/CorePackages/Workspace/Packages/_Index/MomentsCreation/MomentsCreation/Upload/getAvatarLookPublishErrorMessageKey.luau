@@ -1,4 +1,7 @@
-﻿local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+local Map = {
 	[10] = "Feature.Avatar.Message.LookApiInvalidOwnership",
 	[14] = "Feature.Avatar.Message.LookApiInvalidOutfit",
 	[15] = "Feature.Avatar.Message.LookApiAvatarHashModerated",
@@ -10,6 +13,6 @@
 }
 
 return function(p1)
-	-- upvalues: config (copy)
-	return if p1 == nil then nil else config[p1]
+	-- upvalues: Map (copy)
+	return if p1 == nil then nil else Map[p1]
 end

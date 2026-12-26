@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local Parent = script:FindFirstAncestor("AppBlox").Parent
 local RoactModule = require(Parent.Roact)
 local TModule = require(Parent.t)
 local UIBloxModule = require(Parent.UIBlox)
@@ -143,7 +146,11 @@ function ThumbnailButton.renderEmptyState(p1)
 end
 
 function ThumbnailButton.render(p1)
-	return if p1.props.imageId == "" then p1:renderEmptyState() else p1:renderButton()
+	if p1.props.imageId == "" then
+		return p1:renderEmptyState()
+	else
+		return p1:renderButton()
+	end
 end
 
 return ThumbnailButton

@@ -1,1 +1,4 @@
-﻿return game:DefineFastFlag("LuaAppSduiSearchResultsVideoPreview", false) and (require(script.Parent.FFlagLuaAppVideoAutoplayFeedElection) and require(script.Parent.FFlagLuaAppVideoAutoplayPause))
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+return game:DefineFastFlag("LuaAppSduiSearchResultsVideoPreview", false) and (require(script.Parent.FFlagLuaAppVideoAutoplayFeedElection) and require(script.Parent.FFlagLuaAppVideoAutoplayPause))

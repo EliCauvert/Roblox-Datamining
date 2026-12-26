@@ -1,4 +1,7 @@
-﻿local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 22.9ms ]]
+
+local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
 local Parent = SduiSharedContent.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -53,7 +56,7 @@ local FFlagSduiVerticalFeedShowNavOnScrollTopModule = require(SduiSharedContent.
 local Signal = SignalsModule.createSignal(nil)
 local Frozen = table.freeze({})
 
-local function _(p1, p2): number
+local function getFeedItemRowCount(p1, p2): number --[[ Line: 166 | Recovered 1 call inlined by the compiler ]]
 	local NumberOfRowsGetterFunction = p1.numberOfRowsGetter
 	
 	if NumberOfRowsGetterFunction ~= nil then
@@ -67,12 +70,12 @@ local function _(p1, p2): number
 end
 
 local function useProgressiveRowCapWithScroll(Configs, InitialNumToRender, ProgressiveFillRate, ProgressiveFillIntervalMs, ProgressiveFillOnScroll, ScrollingFrameRef, UseRefResult, SduiVerticalFeedScrollUnderfillDebounceMs)
-	-- upvalues: UseProgressiveRowCapModule (copy), ReactModule (copy), SignalsModule (copy), Signal (copy), Frozen (copy), TutilsModule (copy), SignalsReactModule (copy), UseProgressiveItemCapOnScrollModule (copy), SduiVerticalFeedScrollInitialNumRows (copy), SduiVerticalFeedScrollLoadNumRows (copy), SduiVerticalFeedScrollPreloadDistancePx (copy)
+	-- upvalues: UseProgressiveRowCapModule (copy), ReactModule (copy), SignalsModule (copy), Signal (copy), Frozen (copy), TutilsModule (copy), SignalsReactModule (copy), UseProgressiveItemCapOnScrollModule (copy), SduiVerticalFeedScrollInitialNumRows (copy), SduiVerticalFeedScrollLoadNumRows (copy), SduiVerticalFeedScrollPreloadDistancePx (copy), getFeedItemRowCount (copy)
 	local UseProgressiveRowCapModuleResult, UseProgressiveRowCapModuleResult2 = UseProgressiveRowCapModule(if Configs then #Configs else 0, InitialNumToRender, ProgressiveFillRate, ProgressiveFillIntervalMs)
 	local UseProgressiveItemCapOnScrollModuleResult, UseProgressiveItemCapOnScrollModuleResult2 = UseProgressiveItemCapOnScrollModule(SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), Signal (upval), ProgressiveFillOnScroll (copy), Frozen (upval), Configs (copy), TutilsModule (upval)
+		-- upvalues: SignalsModule (upval), Signal (upval), ProgressiveFillOnScroll (copy), Frozen (upval), Configs (copy), TutilsModule (upval), getFeedItemRowCount (upval)
 		return SignalsModule.createComputed(function(p1)
-			-- upvalues: Signal (upval), ProgressiveFillOnScroll (upval), Frozen (upval), Configs (upval)
+			-- upvalues: Signal (upval), ProgressiveFillOnScroll (upval), Frozen (upval), Configs (upval), getFeedItemRowCount (upval)
 			Signal(p1)
 			
 			if not ProgressiveFillOnScroll then
@@ -81,20 +84,9 @@ local function useProgressiveRowCapWithScroll(Configs, InitialNumToRender, Progr
 			local Buffer = table.create(if Configs then #Configs else 0)
 			
 			if Configs then
-				for i, config in Configs do
-					local NumberOfRowsGetterFunction = config.numberOfRowsGetter
-					local v1 = nil
-					
-					if NumberOfRowsGetterFunction ~= nil then
-						local NumberOfRowsGetterResult: number = NumberOfRowsGetterFunction(p1)
-						
-						if NumberOfRowsGetterResult > 0 then
-							v1 = NumberOfRowsGetterResult
-							Buffer[i] = v1
-							continue
-						end
-					end
-					v1 = 1
+				for i, Config in Configs do
+					local FeedItemRowCount: number = getFeedItemRowCount(Config, p1)
+					Buffer[i] = FeedItemRowCount
 				end
 			end
 			return Buffer
@@ -120,7 +112,7 @@ return ReactModule.memo(function(p1)
 	local ContentTag = p1.contentTag or p1.defaultContentTag
 	local IsNotContentTagMatch: boolean = ContentTag ~= nil and ContentTag ~= ""
 	local UseTokensResult = UseTokensFunction()
-	local v1: boolean = p1.stickyItems ~= nil and #p1.stickyItems > 0
+	local Enabled: boolean = p1.stickyItems ~= nil and #p1.stickyItems > 0
 	local HasOnRefresh = p1.onRefresh ~= nil
 	local StickyContentTag = p1.stickyContentTag or p1.defaultStickyContentTag
 	local StickyBackgroundStyle = p1.stickyBackgroundStyle or UseTokensResult.Color.Surface.Surface_0
@@ -128,9 +120,10 @@ return ReactModule.memo(function(p1)
 	local StickyPaddingBottom = p1.stickyPaddingBottom or UseTokensResult.Gap.Medium
 	local GapBetweenStickyItems = p1.gapBetweenStickyItems or UseTokensResult.Gap.Medium
 	local GapAfterStickyItems = p1.gapAfterStickyItems or UseTokensResult.Gap.Medium
+	local UseNavBarPlacementResult = UseNavBarPlacementFunction()
 	local ImpressionsTag = p1.impressionsTag or (SduiContext.routeName or SduiContext.appPage)
 	local ImpressionsTag1 = if FFlagSduiOptionSelectorFeed and not LoadingFeedItems then ImpressionsTag else nil
-	local SelectionBehaviors, SelectionBehaviors2 = SduiVerticalFeedRules.getSelectionBehaviors(UseNavBarPlacementFunction(), p1.selectionBehaviorLeft, p1.selectionBehaviorRight)
+	local SelectionBehaviors, SelectionBehaviors2 = SduiVerticalFeedRules.getSelectionBehaviors(UseNavBarPlacementResult, p1.selectionBehaviorLeft, p1.selectionBehaviorRight)
 	local UsePreferredInputResult = UsePreferredInputFunction()
 	local ScrollBarThickness = p1.scrollBarThickness or (if UsePreferredInputResult == ResponsiveModule.Input.Pointer then 4 else 0)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
@@ -173,7 +166,11 @@ return ReactModule.memo(function(p1)
 			if UseRefResult3.current then
 				UseRefResult3.current:fire()
 			end
-			return if p1.onRefresh then p1.onRefresh() else nil
+			if p1.onRefresh then
+				return p1.onRefresh()
+			else
+				return nil
+			end
 		end, { p1.onRefresh, UseRefResult3 })
 	end
 	local UseRefResult4 = ReactModule.useRef(0)
@@ -229,11 +226,11 @@ return ReactModule.memo(function(p1)
 			refreshSignal = if FFlagLuaAppSduiHomeFriendCarousel then UseRefResult3.current else nil
 		}
 	end, { UseRefResult11, ScrollingFrameRef })
-	local v2 = nil
+	local v1 = nil
 	local UseStateResult2_1 = nil
 	
 	if SduiEnableBackToTop then
-		v2, UseStateResult2_1 = ReactModule.useState(false)
+		v1, UseStateResult2_1 = ReactModule.useState(false)
 		ReactModule.useEffect(function()
 			-- upvalues: p1 (copy), ScrollingFrameRef (copy), UseStateResult2_1 (ref)
 			if not p1.enableBackToTop then return end
@@ -246,10 +243,8 @@ return ReactModule.memo(function(p1)
 				local Y1: number = Current.AbsoluteCanvasSize.Y
 				
 				if Y < 0 then return end
-				if Y1 >= 0 then
+				if not (Y1 < 0) then
 					UseStateResult2_1(Y < Y1)
-					
-					return
 				end
 			end
 			
@@ -260,13 +255,13 @@ return ReactModule.memo(function(p1)
 			local Y: number = Current.AbsoluteWindowSize.Y
 			local Y1: number = Current.AbsoluteCanvasSize.Y
 			
-			if Y >= 0 and Y1 >= 0 then
+			if not (Y < 0 or Y1 < 0) then
 				UseStateResult2_1(Y < Y1)
 			end
 			return function()
 				-- upvalues: Connections (copy)
-				for _, connection in Connections do
-					connection:Disconnect()
+				for _, Connection in Connections do
+					Connection:Disconnect()
 				end
 			end
 		end, { ScrollingFrameRef, p1.enableBackToTop })
@@ -303,8 +298,8 @@ return ReactModule.memo(function(p1)
 			
 			return function()
 				-- upvalues: Connections (copy)
-				for _, connection in Connections do
-					connection:Disconnect()
+				for _, Connection in Connections do
+					Connection:Disconnect()
 				end
 			end
 		else
@@ -319,14 +314,14 @@ return ReactModule.memo(function(p1)
 	local UseProgressiveRowCapWithScrollResult, UseProgressiveRowCapWithScrollResult2 = useProgressiveRowCapWithScroll(LoadingFeedItems1, p1.initialNumToRender, p1.progressiveFillRate, p1.progressiveFillIntervalMs, p1.progressiveFillOnScroll, ScrollingFrameRef, UseRefResult1, SduiVerticalFeedScrollUnderfillDebounceMs)
 	UseVerticalScrolledToEndThresholdModule(ScrollingFrameRef, ThresholdFromEnd, if UseProgressiveRowCapWithScrollResult2 then nil else p1.onScrollToEnd)
 	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: LoadingFeedItems1 (copy), FFlagSduiOptionSelectorFeed (upval), FeedItems (copy), p1 (copy), SduiVerticalFeedRules (upval), SduiEnableBackToTop (upval), v2 (ref), ReactModule (upval), BackToTopButtonModule (upval), ScrollingFrameRef (copy), SduiContext (copy), FFlagSduiIndividualFeedItemSpacing (upval), GapBetweenFeedItems (copy), UseRefResult1 (copy), v1 (copy), GapAfterStickyItems (copy), SduiPoolLayoutStoreWiring (upval), ImpressionsTag (copy), SduiFeedImpressionsDetector (upval), UseRefResult11 (copy), BuildSduiFeedChildrenModule (upval), DebugName (copy), ImpressionsTag1 (copy), SelectionBehaviors (copy), SelectionBehaviors2 (copy), UseMemoResult1 (copy), FFlagAppPageShellScrollToTopFocus (upval), DiscoveryTypesModule (upval), UseProgressiveRowCapWithScrollResult (copy), FFlagSduiSamePoolFeedItemSpacing (upval), SamePoolFeedItemGap (copy)
+		-- upvalues: LoadingFeedItems1 (copy), FFlagSduiOptionSelectorFeed (upval), FeedItems (copy), p1 (copy), SduiVerticalFeedRules (upval), SduiEnableBackToTop (upval), v1 (ref), ReactModule (upval), BackToTopButtonModule (upval), ScrollingFrameRef (copy), SduiContext (copy), FFlagSduiIndividualFeedItemSpacing (upval), GapBetweenFeedItems (copy), UseRefResult1 (copy), Enabled (copy), GapAfterStickyItems (copy), SduiPoolLayoutStoreWiring (upval), ImpressionsTag (copy), SduiFeedImpressionsDetector (upval), UseRefResult11 (copy), BuildSduiFeedChildrenModule (upval), DebugName (copy), ImpressionsTag1 (copy), SelectionBehaviors (copy), SelectionBehaviors2 (copy), UseMemoResult1 (copy), FFlagAppPageShellScrollToTopFocus (upval), DiscoveryTypesModule (upval), UseProgressiveRowCapWithScrollResult (copy), FFlagSduiSamePoolFeedItemSpacing (upval), SamePoolFeedItemGap (copy)
 		if LoadingFeedItems1 == nil then
 			return nil
 		end
 		local FeedItems1 = if FFlagSduiOptionSelectorFeed then FeedItems else LoadingFeedItems1
 		local PageBottomPadding = p1.pageBottomPadding or SduiVerticalFeedRules.DEFAULT_BOTTOM_PADDING
-		local config = {
-			BottomSpacer = if SduiEnableBackToTop and p1.enableBackToTop and v2 then ReactModule.createElement("Frame", {
+		local Data = {
+			BottomSpacer = if SduiEnableBackToTop and p1.enableBackToTop and v1 then ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 1000000,
 				Size = UDim2.new(1, 0, 0, 0),
@@ -358,12 +353,12 @@ return ReactModule.memo(function(p1)
 				Padding = UDim.new(0, if FFlagSduiIndividualFeedItemSpacing then 0 else GapBetweenFeedItems),
 				ref = UseRefResult1
 			}),
-			StickyGap = if v1 and GapAfterStickyItems and GapAfterStickyItems > 0 then ReactModule.createElement("Frame", {
+			StickyGap = if Enabled and GapAfterStickyItems and GapAfterStickyItems > 0 then ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 0,
 				Size = UDim2.new(1, 0, 0, if FFlagSduiIndividualFeedItemSpacing then math.max(GapAfterStickyItems, GapBetweenFeedItems) else math.max(0, GapAfterStickyItems - GapBetweenFeedItems))
 			}) else nil,
-			NoStickyTopMargin = if v1 or not p1.feedTopMargin or p1.feedTopMargin <= 0 then nil else ReactModule.createElement("Frame", {
+			NoStickyTopMargin = if Enabled or not p1.feedTopMargin or not (p1.feedTopMargin > 0) then nil else ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 0,
 				Size = UDim2.new(1, 0, 0, if FFlagSduiIndividualFeedItemSpacing then math.max(p1.feedTopMargin, GapBetweenFeedItems) else math.max(0, p1.feedTopMargin - GapBetweenFeedItems))
@@ -378,7 +373,7 @@ return ReactModule.memo(function(p1)
 			}) else nil
 		}
 		
-		for i, value in BuildSduiFeedChildrenModule({
+		for i, Value in BuildSduiFeedChildrenModule({
 			componentType = "VerticalFeed",
 			configs = LoadingFeedItems1,
 			sduiContext = SduiContext,
@@ -394,9 +389,9 @@ return ReactModule.memo(function(p1)
 			gapAfterFirstFeedItem = if FFlagSduiIndividualFeedItemSpacing then p1.gapAfterFirstFeedItem else nil,
 			samePoolFeedItemGap = if FFlagSduiSamePoolFeedItemSpacing then SamePoolFeedItemGap else nil
 		}) do
-			config[i] = value
+			Data[i] = Value
 		end
-		return config
+		return Data
 	end, {
 		LoadingFeedItems1, if FFlagSduiOptionSelectorFeed then FeedItems else nil,
 		DebugName, OwnedScrollingFrameRef, UseRefResult11, SduiContext,
@@ -404,10 +399,10 @@ return ReactModule.memo(function(p1)
 		if FFlagSduiIndividualFeedItemSpacing then p1.gapAfterFirstFeedItem else nil,
 		if FFlagSduiSamePoolFeedItemSpacing then SamePoolFeedItemGap else nil,
 		ImpressionsTag, if FFlagSduiOptionSelectorFeed then ImpressionsTag1 else nil,
-		SelectionBehaviors, SelectionBehaviors2, v1, GapAfterStickyItems,
+		SelectionBehaviors, SelectionBehaviors2, Enabled, GapAfterStickyItems,
 		p1.feedTopMargin, UseMemoResult1, IsNotContentTagMatch, p1.pageBottomPadding,
 		if SduiEnableBackToTop then p1.enableBackToTop else nil,
-		if SduiEnableBackToTop then v2 else nil, ScrollingFrameRef,
+		if SduiEnableBackToTop then v1 else nil, ScrollingFrameRef,
 		UseProgressiveRowCapWithScrollResult,
 		if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil
 	})
@@ -418,14 +413,14 @@ return ReactModule.memo(function(p1)
 	if not FFlagSduiPageCanvasCollectionLayout or not p1.disableCollectionLayoutStoreProvider then
 		UseMemoResult2 = ReactModule.createElement(CollectionLayoutStoreProvider, { container = UseStateResult }, UseMemoResult2)
 	end
-	local Tag = { ["size-full-0 auto-y"] = true }
+	local Map = { ["size-full-0 auto-y"] = true }
 	
 	if IsNotContentTagMatch then
-		Tag[ContentTag] = true
+		Map[ContentTag] = true
 	end
 	local Element = ReactModule.createElement(ReactModule.Fragment, nil, {
 		Content = ReactModule.createElement(View, {
-			tag = Tag,
+			tag = Map,
 			LayoutOrder = p1.layoutOrder,
 			ref = UseStateResult2
 		}, UseMemoResult2),
@@ -440,55 +435,59 @@ return ReactModule.memo(function(p1)
 		}) else nil
 	})
 	
-	return if p1.scrollingFrameRef == nil then ReactModule.createElement(View, {
-		tag = "size-full",
-		LayoutOrder = p1.layoutOrder,
-		layout = {
-			FillDirection = Enum.FillDirection.Vertical,
-			SortOrder = Enum.SortOrder.LayoutOrder
-		}
-	}, {
-		Sticky = if v1 then ReactModule.createElement(SduiStickyHeaderModule, {
-			zIndex = 2,
-			stickyItems = p1.stickyItems,
-			sduiContext = SduiContext,
-			debugName = `{DebugName}.StickyHeader`,
-			contentTag = StickyContentTag,
-			backgroundStyle = StickyBackgroundStyle,
-			paddingTop = StickyPaddingTop,
-			paddingBottom = StickyPaddingBottom,
-			gapBetweenItems = GapBetweenStickyItems,
-			extraLocalProps = UseMemoResult1,
-			impressionsTag = ImpressionsTag,
-			selectionBehaviorLeft = SelectionBehaviors,
-			selectionBehaviorRight = SelectionBehaviors2
-		}) else nil,
-		RefreshSpinner = if HasOnRefresh then ReactModule.createElement(PullToRefreshSpinner, {
-			LayoutOrder = 2,
-			onRefresh = if FFlagLuaAppSduiHomeFriendCarousel then UseResult1 else p1.onRefresh,
-			scrollingFrameRef = OwnedScrollingFrameRef,
-			appEventName = SduiContext.appPage
-		}) else nil,
-		Scroll = ReactModule.createElement("ScrollingFrame", {
-			LayoutOrder = 3,
-			ref = OwnedScrollingFrameRef,
-			[ReactModule.Change.CanvasPosition] = UseResult2,
-			[ReactModule.Change.CanvasSize] = UseResult,
-			BackgroundColor3 = if p1.backgroundStyle then p1.backgroundStyle.Color3 else UseTokensResult.Color.Surface.Surface_0.Color3,
-			BackgroundTransparency = if p1.backgroundStyle then p1.backgroundStyle.Transparency else nil,
-			Size = UDim2.fromScale(1, 0),
-			CanvasSize = UDim2.new(1, 0, 0, 0),
-			AutomaticCanvasSize = Enum.AutomaticSize.Y,
-			BorderSizePixel = 0,
-			ScrollBarThickness = ScrollBarThickness,
-			ElasticBehavior = Enum.ElasticBehavior.Always,
-			ScrollingDirection = Enum.ScrollingDirection.Y,
-			Selectable = false,
-			ScrollingEnabled = not IsNotCursor,
-			ClipsDescendants = false
+	if p1.scrollingFrameRef == nil then
+		return ReactModule.createElement(View, {
+			tag = "size-full",
+			LayoutOrder = p1.layoutOrder,
+			layout = {
+				FillDirection = Enum.FillDirection.Vertical,
+				SortOrder = Enum.SortOrder.LayoutOrder
+			}
 		}, {
-			FlexFill = ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill }),
-			Content = Element
+			Sticky = if Enabled then ReactModule.createElement(SduiStickyHeaderModule, {
+				zIndex = 2,
+				stickyItems = p1.stickyItems,
+				sduiContext = SduiContext,
+				debugName = `{DebugName}.StickyHeader`,
+				contentTag = StickyContentTag,
+				backgroundStyle = StickyBackgroundStyle,
+				paddingTop = StickyPaddingTop,
+				paddingBottom = StickyPaddingBottom,
+				gapBetweenItems = GapBetweenStickyItems,
+				extraLocalProps = UseMemoResult1,
+				impressionsTag = ImpressionsTag,
+				selectionBehaviorLeft = SelectionBehaviors,
+				selectionBehaviorRight = SelectionBehaviors2
+			}) else nil,
+			RefreshSpinner = if HasOnRefresh then ReactModule.createElement(PullToRefreshSpinner, {
+				LayoutOrder = 2,
+				onRefresh = if FFlagLuaAppSduiHomeFriendCarousel then UseResult1 else p1.onRefresh,
+				scrollingFrameRef = OwnedScrollingFrameRef,
+				appEventName = SduiContext.appPage
+			}) else nil,
+			Scroll = ReactModule.createElement("ScrollingFrame", {
+				LayoutOrder = 3,
+				ref = OwnedScrollingFrameRef,
+				[ReactModule.Change.CanvasPosition] = UseResult2,
+				[ReactModule.Change.CanvasSize] = UseResult,
+				BackgroundColor3 = if p1.backgroundStyle then p1.backgroundStyle.Color3 else UseTokensResult.Color.Surface.Surface_0.Color3,
+				BackgroundTransparency = if p1.backgroundStyle then p1.backgroundStyle.Transparency else nil,
+				Size = UDim2.fromScale(1, 0),
+				CanvasSize = UDim2.new(1, 0, 0, 0),
+				AutomaticCanvasSize = Enum.AutomaticSize.Y,
+				BorderSizePixel = 0,
+				ScrollBarThickness = ScrollBarThickness,
+				ElasticBehavior = Enum.ElasticBehavior.Always,
+				ScrollingDirection = Enum.ScrollingDirection.Y,
+				Selectable = false,
+				ScrollingEnabled = not IsNotCursor,
+				ClipsDescendants = false
+			}, {
+				FlexFill = ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill }),
+				Content = Element
+			})
 		})
-	}) else Element
+	else
+		return Element
+	end
 end)

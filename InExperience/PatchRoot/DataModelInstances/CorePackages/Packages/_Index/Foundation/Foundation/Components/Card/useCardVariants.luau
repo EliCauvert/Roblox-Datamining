@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local CardDensityModule = require(Foundation.Enums.CardDensity)
 local CardHeaderSizeModule = require(Foundation.Enums.CardHeaderSize)
 local CardHeightModule = require(Foundation.Enums.CardHeight)
@@ -11,7 +14,7 @@ local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext
 
 local function variantsFactory(_)
 	-- upvalues: CardDensityModule (copy), CardHeaderSizeModule (copy), CardVariantModule (copy), CardHeightModule (copy), CardMediaPlacementModule (copy)
-	local Densities = {
+	local Map = {
 		[CardDensityModule.Compact] = {
 			container = { tag = "radius-medium" },
 			content = { tag = "padding-medium" },
@@ -28,26 +31,26 @@ local function variantsFactory(_)
 			actionsPadding = { tag = "padding-xlarge" }
 		}
 	}
-	local config = { body = { tag = "row" }, content = { tag = "fill" } }
-	local config1 = {
+	local Config = { body = { tag = "row" }, content = { tag = "fill" } }
+	local Config1 = {
 		body = { tag = "col" },
 		content = { tag = "size-full-0" }
 	}
-	local BodyByPlacement = {
-		[CardMediaPlacementModule.Start] = config,
-		[CardMediaPlacementModule.End] = config,
-		[CardMediaPlacementModule.Bottom] = config1,
-		[CardMediaPlacementModule.Background] = config1
+	local Map1 = {
+		[CardMediaPlacementModule.Start] = Config,
+		[CardMediaPlacementModule.End] = Config,
+		[CardMediaPlacementModule.Bottom] = Config1,
+		[CardMediaPlacementModule.Background] = Config1
 	}
 	
 	local function buildMediaByPlacement(Comfortable, Tag, Tag1, Tag2)
-		-- upvalues: CardMediaPlacementModule (upval), Densities (copy)
+		-- upvalues: CardMediaPlacementModule (upval), Map (copy)
 		return {
 			[CardMediaPlacementModule.Start] = { media = { tag = Tag } },
 			[CardMediaPlacementModule.End] = { media = { tag = Tag1 } },
 			[CardMediaPlacementModule.Bottom] = { media = { tag = Tag2 } },
 			[CardMediaPlacementModule.Background] = {
-				media = { tag = `size-full {Densities[Comfortable].container.tag}` }
+				media = { tag = `size-full {Map[Comfortable].container.tag}` }
 			}
 		}
 	end
@@ -59,7 +62,7 @@ local function variantsFactory(_)
 			children = { tag = "col gap-large size-full-0 auto-y" },
 			actions = { tag = "row gap-small auto-xy" }
 		},
-		densities = Densities,
+		densities = Map,
 		headerSizes = {
 			[CardHeaderSizeModule.XXSmall] = { content = { tag = "gap-medium" } },
 			[CardHeaderSizeModule.XSmall] = { content = { tag = "gap-medium" } },
@@ -81,7 +84,7 @@ local function variantsFactory(_)
 				body = { tag = "size-full" }
 			}
 		},
-		bodyByPlacement = BodyByPlacement,
+		bodyByPlacement = Map1,
 		mediaByDensity = {
 			[CardDensityModule.Compact] = buildMediaByPlacement(CardDensityModule.Compact, "radius-left-medium", "radius-right-medium", "radius-bottom-medium"),
 			[CardDensityModule.Default] = buildMediaByPlacement(CardDensityModule.Default, "radius-left-large", "radius-right-large", "radius-bottom-large"),

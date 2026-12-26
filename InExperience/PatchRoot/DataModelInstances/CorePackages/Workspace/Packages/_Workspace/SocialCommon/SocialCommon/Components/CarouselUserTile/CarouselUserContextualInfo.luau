@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SocialCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script:FindFirstAncestor("SocialCommon").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local UIBloxModule = require(Parent.UIBlox)
@@ -10,14 +13,14 @@ local IconSize = UIBloxModule.App.Constant.IconSize
 local UseTextSizeOffsetFunction = UIBloxModule.Core.Style.useTextSizeOffset
 local Text = require(Parent.AppCommonLib).Text
 local ConstantsModule = require(script.Parent.Constants)
-local config = {
+local Data = {
 	maxNumberOfLines = ConstantsModule.LINES_MAX,
 	lineWidth = ConstantsModule.TILE_SIZE
 }
 
 function CarouselUserContextualInfo(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseTextSizeOffsetFunction (copy), IconSize (copy), ReactModule (copy), Text (copy), ImageSetLabel (copy), Images (copy), StyledTextLabel (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Data (copy), UseStyleFunction (copy), UseTextSizeOffsetFunction (copy), IconSize (copy), ReactModule (copy), Text (copy), ImageSetLabel (copy), Images (copy), StyledTextLabel (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	local Icon = JoinResult.icon
 	local Label = JoinResult.label
 	local UseStyleResult = UseStyleFunction()

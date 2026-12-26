@@ -1,4 +1,7 @@
-﻿local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
 local Parent = FlyoutSidePanel.Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -32,12 +35,12 @@ return function(p1)
 	local RobloxPlusUpsellImpressionCount1 = UsePlusReferralFlyoutNewBadgeModule(ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), FlyoutAnalyticsModule (upval)
 		p1.closeDrawer()
-		local config = { name = AppPage.PlusReferralDashboard }
+		local Data = { name = AppPage.PlusReferralDashboard }
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 		else
-			UseDispatchResult(NavigateDownFunction(config))
+			UseDispatchResult(NavigateDownFunction(Data))
 		end
 		FlyoutAnalyticsModule.onFlyoutContentItemClicked({ integrationId = "PlusReferral", source = "click" })
 	end, { p1.closeDrawer, UseDispatchResult }), "RobloxPlusUpsellImpressionCount1")

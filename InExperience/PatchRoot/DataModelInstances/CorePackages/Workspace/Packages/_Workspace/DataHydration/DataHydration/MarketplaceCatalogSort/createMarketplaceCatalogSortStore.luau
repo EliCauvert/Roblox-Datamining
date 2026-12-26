@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local PromiseModule = require(Parent.Promise)
 local SignalsModule = require(Parent.Signals)
@@ -17,21 +20,21 @@ local function normalizeCardFooters(CardFooters)
 	end
 	local Buffer = table.create(#CardFooters)
 	
-	for _, cardFooter in CardFooters do
+	for _, CardFooter in CardFooters do
 		table.insert(Buffer, {
-			contentType = cardFooter.contentType or cardFooter.content_type
+			contentType = CardFooter.contentType or CardFooter.content_type
 		})
 	end
 	return Buffer
 end
 
-local function _(p1)
+local function normalizeCardStyle(p1)
 	return {
 		thumbnailAspectRatio = p1.thumbnailAspectRatio or p1.thumbnail_aspect_ratio
 	}
 end
 
-local _ = function(Tbl)
+local function normalizeSort(Tbl)
 	-- upvalues: normalizeCardFooters (copy)
 	if not Tbl.cardFooters and not Tbl.cardStyle then
 		return Tbl

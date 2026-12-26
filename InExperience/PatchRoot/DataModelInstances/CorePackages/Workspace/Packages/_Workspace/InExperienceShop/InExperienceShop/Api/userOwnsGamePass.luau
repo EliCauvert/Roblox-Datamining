@@ -1,4 +1,7 @@
-﻿local MarketplaceService = game:GetService("MarketplaceService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local PromiseModule = require(script:FindFirstAncestor("InExperienceShop").Parent.Promise)
 
@@ -22,8 +25,6 @@ return function(GamePassId)
 			
 			if Success then
 				Callback1(Result == true)
-				
-				return
 			else
 				Callback((tostring(Result)))
 			end

@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -33,29 +36,29 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v13 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.seconds, v13 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.seconds, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 2 then
-				NewModule.nanos, v13 = ProtoModule.readVarIntI32(Buf, v1)
+				NewModule.nanos, A = ProtoModule.readVarIntI32(Buf, A)
 			else
 				local _
-				_, v13 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-			v1 = VarInt2 + VarInt
+			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+			A = VarInt2 + VarInt
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v13 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v13 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -64,10 +67,16 @@ function Module.decode(Buf)
 end
 
 local function serializeFractionalNanos(Nanos: number): string
-	return if Nanos % 1000000 == 0 then string.format(".%03d", Nanos) elseif Nanos % 1000 == 0 then string.format(".%06d", Nanos) else string.format(".%09d", Nanos)
+	if Nanos % 1000000 == 0 then
+		return string.format(".%03d", Nanos)
+	elseif Nanos % 1000 == 0 then
+		return string.format(".%06d", Nanos)
+	else
+		return string.format(".%09d", Nanos)
+	end
 end
 
-local function _(p1)
+local function deserializeFractionalNanos(p1)
 	local InvalidNanosStringReceivedCouldnTTurnIntoANumber = assert(tonumber(p1), "Invalid nanos string received, couldn't turn into a number")
 	
 	for i = #p1 + 1, 9 do
@@ -130,7 +139,7 @@ Module.descriptor = {
 	name = "Timestamp",
 	fullName = "google.protobuf.Timestamp"
 }
-local config = { Timestamp = Module }
-TypeRegistryModule.default:register(config.Timestamp)
+local Data = { Timestamp = Module }
+TypeRegistryModule.default:register(Data.Timestamp)
 
-return { Timestamp = config.Timestamp }
+return { Timestamp = Data.Timestamp }

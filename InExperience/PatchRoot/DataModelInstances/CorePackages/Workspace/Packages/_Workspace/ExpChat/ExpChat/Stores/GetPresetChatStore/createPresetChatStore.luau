@@ -1,4 +1,7 @@
-﻿local CreateSignalFunction = require(script:FindFirstAncestor("ExpChat").Parent.Signals).createSignal
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CreateSignalFunction = require(script:FindFirstAncestor("ExpChat").Parent.Signals).createSignal
 
 return function()
 	-- upvalues: CreateSignalFunction (copy)
@@ -52,8 +55,6 @@ return function()
 				local Copy = table.clone(Signal11(false))
 				Copy[Key] = true
 				Signal2_10(Copy)
-				
-				return
 			end
 		end
 	}

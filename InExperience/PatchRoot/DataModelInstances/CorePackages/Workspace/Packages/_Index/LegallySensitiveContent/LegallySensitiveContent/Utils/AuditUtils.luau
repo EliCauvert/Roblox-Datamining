@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent.Parent
 local CryptoUtilsModule = require(script.Parent.CryptoUtils)
 local LegallySensitiveContentConstantsModule = require(Parent.Constants.LegallySensitiveContentConstants)
 local Base64 = require(Parent.dependencies).Base64
@@ -62,31 +65,31 @@ end
 
 local function getAuditHeaderValue(List, Surface, List1)
 	-- upvalues: CryptoUtilsModule (copy)
-	local t = {}
+	local T = {}
 	
-	for _, value in ipairs(List) do
-		local config = {
-			hash = CryptoUtilsModule.hashStringWithFnv1a32(value.consentStringTemplate)
+	for _, Value in ipairs(List) do
+		local Data = {
+			hash = CryptoUtilsModule.hashStringWithFnv1a32(Value.consentStringTemplate)
 		}
 		
-		if value.vars ~= nil then
-			for i, var in pairs(value.vars) do
-				config[i] = var
+		if Value.vars ~= nil then
+			for i, Var in pairs(Value.vars) do
+				Data[i] = Var
 			end
 		end
-		t[value.sourceContentId] = config
+		T[Value.sourceContentId] = Data
 	end
-	local config = {
+	local Data = {
 		surface = Surface,
-		content = if next(t) == nil then nil else t
+		content = if next(T) == nil then nil else T
 	}
 	
 	if List1 then
-		for i1, value1 in pairs(List1) do
-			config[i1] = value1
+		for i1, Value in pairs(List1) do
+			Data[i1] = Value
 		end
 	end
-	return game:GetService("HttpService"):JSONEncode(config)
+	return game:GetService("HttpService"):JSONEncode(Data)
 end
 
 return {

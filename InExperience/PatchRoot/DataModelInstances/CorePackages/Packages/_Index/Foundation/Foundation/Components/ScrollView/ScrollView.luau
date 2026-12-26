@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ScrollingFrameModule = require(script.Parent.ScrollingFrame)
 local _ = require(Foundation.Components.Types)
@@ -6,22 +9,21 @@ local ViewModule = require(Foundation.Components.View)
 local UseDefaultTagsModule = require(Foundation.Utility.useDefaultTags)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local UseStyleTagsModule = require(Foundation.Providers.Style.useStyleTags)
+local VisibilityModule = require(Foundation.Enums.Visibility)
 local ControlStateModule = require(Foundation.Enums.ControlState)
-local config = {
+local Data = {
 	AutoLocalize = false,
 	BorderSizePixel = 0,
 	ClipsDescendants = true,
 	isDisabled = false,
 	testId = "--foundation-scroll-view",
 	layout = { SortOrder = Enum.SortOrder.LayoutOrder },
-	scroll = {
-		scrollBarVisibility = require(Foundation.Enums.Visibility).Auto
-	}
+	scroll = { scrollBarVisibility = VisibilityModule.Auto }
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseDefaultTagsModule (copy), UseStyleTagsModule (copy), ReactModule (copy), ControlStateModule (copy), ViewModule (copy), ScrollingFrameModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseDefaultTagsModule (copy), UseStyleTagsModule (copy), ReactModule (copy), ControlStateModule (copy), ViewModule (copy), ScrollingFrameModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseStyleTagsModuleResult = UseStyleTagsModule((UseDefaultTagsModule(WithDefaultsModuleResult.tag, "gui-object-defaults")))
 	local UseStateResult, UseStateResult2 = ReactModule.useState(ControlStateModule.Initialize)
 	local Copy = table.clone(WithDefaultsModuleResult)
@@ -41,7 +43,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	Copy[ReactModule.Tag] = UseStyleTagsModuleResult
 	Copy.scroll = nil
 	Copy.layout = nil
-	local config1 = {
+	local Data1 = {
 		ListLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = WithDefaultsModuleResult.layout.FillDirection,
 			ItemLineAlignment = WithDefaultsModuleResult.layout.ItemLineAlignment,
@@ -57,10 +59,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local Children = nil
 	
 	if WithDefaultsModuleResult.children and typeof(WithDefaultsModuleResult.children) == "table" and WithDefaultsModuleResult.layout ~= nil and WithDefaultsModuleResult.layout.FillDirection ~= nil then
-		Children = config1
+		Children = Data1
 		
-		for i, child in WithDefaultsModuleResult.children do
-			Children[i] = child
+		for i, Child in WithDefaultsModuleResult.children do
+			Children[i] = Child
 		end
 	else
 		Children = WithDefaultsModuleResult.children

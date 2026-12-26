@@ -1,18 +1,22 @@
-﻿local Parent = script:FindFirstAncestor("InExperienceShop").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script:FindFirstAncestor("InExperienceShop").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local config = {
+local Config = {
 	searchPlaceholder = "Feature.Catalog.Label.Search",
 	clear = "Feature.Avatar.Action.Clear"
 }
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), config (copy), NormalizeFontFaceFunction (copy), ReactModule (copy), FoundationModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), Config (copy), NormalizeFontFaceFunction (copy), ReactModule (copy), FoundationModule (copy)
 	local UseTokensResult = UseTokensFunction()
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
+	local NormalizeFontFaceResult = NormalizeFontFaceFunction(UseTokensResult.Typography.BodyMedium.Font)
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "row align-y-center gap-small size-full-0 auto-y padding-x-xlarge radius-medium",
@@ -43,7 +47,7 @@ return function(p1)
 				BorderSizePixel = 0,
 				ClearTextOnFocus = false,
 				ClipsDescendants = true,
-				FontFace = NormalizeFontFaceFunction(UseTokensResult.Typography.BodyMedium.Font),
+				FontFace = NormalizeFontFaceResult,
 				PlaceholderText = UseLocalizationResult.searchPlaceholder,
 				PlaceholderColor3 = UseTokensResult.Color.Content.Default.Color3,
 				Position = UDim2.new(0, 40, 0.5, 0),

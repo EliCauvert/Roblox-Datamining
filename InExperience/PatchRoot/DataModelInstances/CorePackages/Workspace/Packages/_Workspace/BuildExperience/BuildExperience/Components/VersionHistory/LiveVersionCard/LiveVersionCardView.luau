@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local Button = FoundationModule.Button
@@ -45,6 +48,7 @@ end
 return function(p1)
 	-- upvalues: ReactModule (copy), View (copy), Text (copy), MetricItem (copy), IconName (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy)
 	local TestId = p1.testId or "LiveVersionCardView"
+	local HasTotalUpVotes = p1.totalUpVotes ~= nil or p1.totalVisits ~= nil or (p1.isTotalUpVotesLoading or p1.isTotalVisitsLoading)
 	
 	return ReactModule.createElement(View, {
 		tag = "col gap-large size-full-0 auto-y padding-x-large padding-bottom-large padding-top-medium radius-large clip bg-shift-200",
@@ -78,7 +82,7 @@ return function(p1)
 						testId = `{TestId}-title`
 					})
 				}),
-				Metrics = if p1.totalUpVotes ~= nil or p1.totalVisits ~= nil or (p1.isTotalUpVotesLoading or p1.isTotalVisitsLoading) then ReactModule.createElement(View, {
+				Metrics = if HasTotalUpVotes then ReactModule.createElement(View, {
 					LayoutOrder = 2,
 					tag = "row align-y-center gap-small auto-xy padding-x-small padding-y-xsmall radius-small bg-action-standard",
 					testId = `{TestId}-metrics`

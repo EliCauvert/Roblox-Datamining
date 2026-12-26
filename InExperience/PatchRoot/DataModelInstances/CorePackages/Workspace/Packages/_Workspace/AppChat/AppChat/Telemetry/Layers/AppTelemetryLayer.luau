@@ -1,6 +1,10 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
 
-return require(AppChat.Telemetry.createReactTelemetryLayer)(require(AppChat.Parent.React).createContext(function()
+local AppChat = script:FindFirstAncestor("AppChat")
+local ReactModule = require(AppChat.Parent.React)
+
+return require(AppChat.Telemetry.createReactTelemetryLayer)(ReactModule.createContext(function()
 	return {}
 end), {
 	context = "platformChat",

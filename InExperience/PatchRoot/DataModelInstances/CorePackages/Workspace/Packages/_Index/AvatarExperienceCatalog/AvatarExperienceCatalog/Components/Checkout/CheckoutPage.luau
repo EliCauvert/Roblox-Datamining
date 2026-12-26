@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.9ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -64,17 +67,17 @@ return ReactModule.memo(function(p1)
 	})
 	local UseMemoResult = ReactModule.useMemo(function(): boolean
 		-- upvalues: p1 (copy), Constants (upval)
-		for _, cartItem in p1.cartItems do
-			if not Constants.MAKEUP_LOOK_ASSET_TYPES[cartItem.itemSubType] then
+		for _, CartItem in p1.cartItems do
+			if not Constants.MAKEUP_LOOK_ASSET_TYPES[CartItem.itemSubType] then
 				return true
 			end
 		end
 		return false
 	end, { p1.cartItems })
 	local UseSignalStateResult2 = if FFlagEnableSplitPane and UseSignalStateResult then UseSignalStateResult1 else Constants.LANDSCAPE_SCENE_WIDTH_PERCENTAGE
-	local LANDSCAPEUIWIDTHPERCENTAGE = if FFlagEnableSplitPane and UseSignalStateResult then 1 - UseSignalStateResult1 else Constants.LANDSCAPE_UI_WIDTH_PERCENTAGE
+	local LandscapeUiWidthPercentage = if FFlagEnableSplitPane and UseSignalStateResult then 1 - UseSignalStateResult1 else Constants.LANDSCAPE_UI_WIDTH_PERCENTAGE
 	local _UDim2: UDim2 = if IsPortraitMatch then UDim2.fromScale(1, 1) else UDim2.fromScale(UseSignalStateResult2, 1)
-	local _UDim2_1: UDim2 = if IsPortraitMatch then UDim2.fromScale(0, 0) else UDim2.fromScale(LANDSCAPEUIWIDTHPERCENTAGE, 0)
+	local _UDim2_1: UDim2 = if IsPortraitMatch then UDim2.fromScale(0, 0) else UDim2.fromScale(LandscapeUiWidthPercentage, 0)
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: FFlagAXMISWithOffers (upval), p1 (copy), ReactModule (upval), FFlagAXUpdateOffersEndsUIWithBadge (upval), FoundationModule (upval), UseTokensResult (copy), OfferExpiryBadge (upval)
 		if not FFlagAXMISWithOffers then
@@ -83,7 +86,7 @@ return ReactModule.memo(function(p1)
 		local TextButtons = {}
 		
 		if p1.offersAvailable then
-			for i, value in p1.offersAvailable do
+			for i, Value in p1.offersAvailable do
 				TextButtons["Offer_" .. i] = ReactModule.createElement("TextButton", {
 					Text = "",
 					AutomaticSize = Enum.AutomaticSize.XY,
@@ -104,8 +107,8 @@ return ReactModule.memo(function(p1)
 					}, {
 						Checkbox = ReactModule.createElement(FoundationModule.Checkbox, {
 							LayoutOrder = 1,
-							label = value.localizedDescription,
-							isChecked = value.selected,
+							label = Value.localizedDescription,
+							isChecked = Value.selected,
 							onActivated = function()
 								-- upvalues: p1 (upval), i (copy)
 								if p1.handleDeselectOfferId then
@@ -114,9 +117,9 @@ return ReactModule.memo(function(p1)
 							end,
 							size = FoundationModule.Enums.InputSize.Small
 						}),
-						ExpiryBadge = if value.expirationTimeUtc then ReactModule.createElement(OfferExpiryBadge, {
+						ExpiryBadge = if Value.expirationTimeUtc then ReactModule.createElement(OfferExpiryBadge, {
 							layoutOrder = 2,
-							expirationTimeInUTC = value.expirationTimeUtc
+							expirationTimeInUTC = Value.expirationTimeUtc
 						}) else nil
 					}) else ReactModule.createElement(FoundationModule.View, {
 						tag = "row gap-medium auto-xy align-y-center",
@@ -125,7 +128,7 @@ return ReactModule.memo(function(p1)
 						Checkbox = ReactModule.createElement(FoundationModule.Checkbox, {
 							label = "",
 							LayoutOrder = 1,
-							isChecked = value.selected,
+							isChecked = Value.selected,
 							onActivated = function()
 								-- upvalues: p1 (upval), i (copy)
 								if p1.handleDeselectOfferId then
@@ -138,7 +141,7 @@ return ReactModule.memo(function(p1)
 							RichText = true,
 							tag = "text-body-small content-default auto-xy",
 							LayoutOrder = 2,
-							Text = "<b>" .. value.localizedDescription .. "</b>"
+							Text = "<b>" .. Value.localizedDescription .. "</b>"
 						})
 					})
 				})

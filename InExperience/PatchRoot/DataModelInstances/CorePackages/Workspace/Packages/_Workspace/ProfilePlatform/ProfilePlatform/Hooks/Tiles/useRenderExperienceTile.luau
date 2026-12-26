@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -11,26 +14,26 @@ return function(ImpressionsTag, p1, Callback, ShowFooter)
 	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), ReactModule (copy), OpenGameDetailsFunction (copy), ExperienceTileModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
-	local P1 = p1 or "ProfileExperienceTile_"
-	local UseResult = ReactModule.useCallback(function(p2, p3, p4)
+	local p2 = p1 or "ProfileExperienceTile_"
+	local UseResult = ReactModule.useCallback(function(p3, p4, p5)
 		-- upvalues: Callback (copy), UseDispatchResult (copy), OpenGameDetailsFunction (upval), UseNavigationResult (copy)
 		return function()
-			-- upvalues: Callback (upval), p2 (copy), p3 (copy), p4 (copy), UseDispatchResult (upval), OpenGameDetailsFunction (upval), UseNavigationResult (upval)
+			-- upvalues: Callback (upval), p3 (copy), p4 (copy), p5 (copy), UseDispatchResult (upval), OpenGameDetailsFunction (upval), UseNavigationResult (upval)
 			if Callback then
-				Callback(p2, p3, p4)
+				Callback(p3, p4, p5)
 			end
-			UseDispatchResult(OpenGameDetailsFunction(p2.experienceId, UseNavigationResult, { mountAsFullView = false, showBackButton = true }))
+			UseDispatchResult(OpenGameDetailsFunction(p3.experienceId, UseNavigationResult, { mountAsFullView = false, showBackButton = true }))
 		end
 	end, { Callback, UseDispatchResult, UseNavigationResult })
 	
-	return (ReactModule.useCallback(function(Item, Index, _, p2)
-		-- upvalues: ReactModule (upval), ExperienceTileModule (upval), UseResult (copy), ImpressionsTag (copy), ShowFooter (copy), P1 (ref)
+	return (ReactModule.useCallback(function(Item, Index, _, p3)
+		-- upvalues: ReactModule (upval), ExperienceTileModule (upval), UseResult (copy), ImpressionsTag (copy), ShowFooter (copy), p2 (ref)
 		return ReactModule.createElement(ExperienceTileModule, {
 			item = Item,
 			index = Index,
-			onActivated = UseResult(Item, Index, p2),
+			onActivated = UseResult(Item, Index, p3),
 			impressionsTag = ImpressionsTag,
 			showFooter = ShowFooter
-		}), `{P1}{Item.experienceId}_`
-	end, { ImpressionsTag, UseResult, P1 }))
+		}), `{p2}{Item.experienceId}_`
+	end, { ImpressionsTag, UseResult, p2 }))
 end

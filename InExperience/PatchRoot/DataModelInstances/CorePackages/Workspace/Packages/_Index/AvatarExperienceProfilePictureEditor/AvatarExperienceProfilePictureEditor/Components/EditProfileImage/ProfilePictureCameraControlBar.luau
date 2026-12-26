@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local IconOnlyMenuModule = require(Parent.AvatarExperienceControlBar.IconOnlyMenu)
@@ -15,6 +18,40 @@ return function(p1)
 	local OnZoomOut = p1.onZoomOut
 	local OnRotateLeft = p1.onRotateLeft
 	local OnRotateRight = p1.onRotateRight
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: IconName (upval), OnZoomIn (copy), OnZoomOut (copy), OnRotateLeft (copy), OnRotateRight (copy)
+		return {
+			{
+				type = "icon",
+				id = "zoom-in",
+				isActive = false,
+				icon = IconName.PlusLarge,
+				onActivated = OnZoomIn
+			},
+			{
+				type = "icon",
+				id = "zoom-out",
+				isActive = false,
+				icon = IconName.Minus,
+				onActivated = OnZoomOut
+			},
+			{ type = "divider", id = "zoom-rotate-divider" },
+			{
+				type = "icon",
+				id = "rotate-left",
+				isActive = false,
+				icon = IconName.ArrowSpinCounterClockwise,
+				onActivated = OnRotateLeft
+			},
+			{
+				type = "icon",
+				id = "rotate-right",
+				isActive = false,
+				icon = IconName.ArrowSpinClockwise,
+				onActivated = OnRotateRight
+			}
+		}
+	end, { OnZoomIn, OnZoomOut, OnRotateLeft, OnRotateRight })
 	
 	return ReactModule.createElement(View, {
 		tag = "position-top-left auto-xy",
@@ -35,40 +72,7 @@ return function(p1)
 		}, {
 			Menu = ReactModule.createElement(IconOnlyMenuModule, {
 				activeItemId = "",
-				items = ReactModule.useMemo(function()
-					-- upvalues: IconName (upval), OnZoomIn (copy), OnZoomOut (copy), OnRotateLeft (copy), OnRotateRight (copy)
-					return {
-						{
-							type = "icon",
-							id = "zoom-in",
-							isActive = false,
-							icon = IconName.PlusLarge,
-							onActivated = OnZoomIn
-						},
-						{
-							type = "icon",
-							id = "zoom-out",
-							isActive = false,
-							icon = IconName.Minus,
-							onActivated = OnZoomOut
-						},
-						{ type = "divider", id = "zoom-rotate-divider" },
-						{
-							type = "icon",
-							id = "rotate-left",
-							isActive = false,
-							icon = IconName.ArrowSpinCounterClockwise,
-							onActivated = OnRotateLeft
-						},
-						{
-							type = "icon",
-							id = "rotate-right",
-							isActive = false,
-							icon = IconName.ArrowSpinClockwise,
-							onActivated = OnRotateRight
-						}
-					}
-				end, { OnZoomIn, OnZoomOut, OnRotateLeft, OnRotateRight }),
+				items = UseMemoResult,
 				onAbsoluteSizeChanged = function(Frame: Frame)
 					-- upvalues: UseBindingResult2 (copy)
 					UseBindingResult2(UDim2.fromOffset(Frame.AbsoluteSize.X, Frame.AbsoluteSize.Y))

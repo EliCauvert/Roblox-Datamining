@@ -1,41 +1,44 @@
-﻿local Parent = script:FindFirstAncestor("Home").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.4ms ]]
+
+local Parent = script:FindFirstAncestor("Home").Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local HomeOmniFeedCache = require(Parent.DiscoveryUtils).HomeOmniFeedCache
 local GetSduiTemplateStoreFunction = require(Parent.SduiSharedUtilities).getSduiTemplateStore
 local FFlagSduiUniverseItemConnectionsPlayed = require(Parent.SharedFlags).FFlagSduiUniverseItemConnectionsPlayed
-local config = { universe = { "player_count" } }
+local Config = { universe = { "player_count" } }
 local List = if FFlagSduiUniverseItemConnectionsPlayed then {
 	"connection_played_display_name",
 	"connection_played_num_others",
 	"connection_played_total_count"
 } else nil
 
-local function _(Tbl)
+local function cloneMessage(Tbl)
 	return table.clone(Tbl)
 end
 
-local _ = function(p1)
-	local Kind = if p1 == nil then nil else p1.kind
+local function readInputValue(InputData) --[[ Line: 63 | Recovered 5 calls inlined by the compiler ]]
+	local Kind = if InputData == nil then nil else InputData.kind
 	
 	return if Kind == nil then nil else Kind.value
 end
 
-local _ = function(Tbl, Value)
+local function replaceInputValue(Tbl, Value) --[[ Line: 69 | Recovered 2 calls inlined by the compiler ]]
 	local Copy = table.clone(Tbl)
 	Copy.kind = { type = Tbl.kind.type, value = Value }
 	
 	return Copy
 end
 
-local _ = function(p1): boolean
+local function isFeed(p1): boolean --[[ Line: 75 | Recovered 2 calls inlined by the compiler ]]
 	return type(p1) == "table" and type(p1.entry_map) == "table"
 end
 
 local function itemListFields(List)
 	local List1 = {}
 	
-	for i, value in List do
-		if type(value) == "table" and #value > 0 and type(value[1]) == "table" then
+	for i, Value in List do
+		if type(Value) == "table" and #Value > 0 and type(Value[1]) == "table" then
 			table.insert(List1, i)
 		end
 	end
@@ -44,28 +47,28 @@ local function itemListFields(List)
 	return List1
 end
 
-local _ = function(p1)
+local function readPoolId(p1) --[[ Line: 98 | Recovered 2 calls inlined by the compiler ]]
 	local PoolId = p1.pool_id
 	
 	return if type(PoolId) == "string" and PoolId ~= "" then PoolId else nil
 end
 
-local _ = function(p1): boolean
+local function hasViewerScopedItemField(p1): boolean
 	-- upvalues: List (copy)
-	for _, value in List do
-		if p1[value] ~= nil then
+	for _, Value in List do
+		if p1[Value] ~= nil then
 			return true
 		end
 	end
 	return false
 end
 
-local _ = function(Tbl)
+local function clearViewerFields(Tbl) --[[ Line: 115 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: List (copy)
 	local Flag = false
 	
-	for _, value in List do
-		if Tbl[value] ~= nil then
+	for _, Value in List do
+		if Tbl[Value] ~= nil then
 			Flag = true
 			break
 		end
@@ -75,14 +78,14 @@ local _ = function(Tbl)
 	end
 	local Copy = table.clone(Tbl)
 	
-	for _, value1 in List do
-		Copy[value1] = nil
+	for _, Value1 in List do
+		Copy[Value1] = nil
 	end
 	return Copy
 end
 
 local function clearItemViewerFields(Tbl)
-	-- upvalues: List (copy)
+	-- upvalues: List (copy), clearViewerFields (copy)
 	if type(Tbl) ~= "table" then
 		return Tbl
 	end
@@ -90,38 +93,20 @@ local function clearItemViewerFields(Tbl)
 	
 	if type(Kind) == "table" and type(Kind.value) == "table" then
 		local Value = Kind.value
-		local Flag1 = false
-		
-		for _, value2 in List do
-			if Value[value2] ~= nil then
-				Flag1 = true
-				break
-			end
-		end
-		local Value1 = nil
-		if Flag1 then
-			local Copy = table.clone(Value)
-			
-			for _, value3 in List do
-				Copy[value3] = nil
-			end
-			Value1 = Copy
-		else
-			Value1 = Value
-		end
-		if Value1 == Kind.value then
+		local ClearViewerFieldsResult = clearViewerFields(Value)
+		if ClearViewerFieldsResult == Kind.value then
 			return Tbl
 		else
 			local Copy = table.clone(Tbl)
-			Copy.kind = { type = Kind.type, value = Value1 }
+			Copy.kind = { type = Kind.type, value = ClearViewerFieldsResult }
 			
 			return Copy
 		end
 	else
 		local Flag = false
 		
-		for _, value in List do
-			if Tbl[value] ~= nil then
+		for _, Value in List do
+			if Tbl[Value] ~= nil then
 				Flag = true
 				break
 			end
@@ -131,8 +116,8 @@ local function clearItemViewerFields(Tbl)
 		end
 		local Copy = table.clone(Tbl)
 		
-		for _, value1 in List do
-			Copy[value1] = nil
+		for _, Value1 in List do
+			Copy[Value1] = nil
 		end
 		return Copy
 	end
@@ -140,18 +125,18 @@ end
 
 local function takeItems(Items, Largest: number)
 	-- upvalues: FFlagSduiUniverseItemConnectionsPlayed (copy), clearItemViewerFields (copy)
-	local t = {}
+	local T = {}
 	
 	if Items == nil then
-		return t
+		return T
 	end
 	for i = 1, math.min(#Items, Largest) do
-		t[i] = if FFlagSduiUniverseItemConnectionsPlayed then clearItemViewerFields(Items[i]) else Items[i]
+		T[i] = if FFlagSduiUniverseItemConnectionsPlayed then clearItemViewerFields(Items[i]) else Items[i]
 	end
-	return t
+	return T
 end
 
-local _ = function(p2, p3)
+local function readSortId(p2, p3) --[[ Line: 168 | Recovered 2 calls inlined by the compiler ]]
 	local SortId = p3.sort_id
 	
 	if SortId == nil or SortId == "" then
@@ -168,10 +153,9 @@ local function collectReferencedKeys(List, p2)
 	local ValueType = type(List)
 	
 	if ValueType == "table" then
-		for _, value in List do
-			collectReferencedKeys(value, p2)
+		for _, Value in List do
+			collectReferencedKeys(Value, p2)
 		end
-		return
 	elseif ValueType == "string" or ValueType == "number" then
 		p2[tostring(List)] = true
 	end
@@ -183,9 +167,9 @@ local function filterOrder(EntryOrder, Entry_map)
 	if EntryOrder == nil then
 		return List
 	end
-	for _, value in EntryOrder do
-		if Entry_map[value] ~= nil then
-			table.insert(List, value)
+	for _, Value in EntryOrder do
+		if Entry_map[Value] ~= nil then
+			table.insert(List, Value)
 		end
 	end
 	return List
@@ -193,105 +177,93 @@ end
 
 local function filterOrderMap(EntryOrderMap, Entry_map)
 	-- upvalues: filterOrder (copy)
-	local t = {}
+	local T = {}
 	
 	if EntryOrderMap == nil then
-		return t
+		return T
 	end
-	for i, value in EntryOrderMap do
-		local FilterOrderResult = filterOrder(value.items, Entry_map)
+	for i, Value in EntryOrderMap do
+		local FilterOrderResult = filterOrder(Value.items, Entry_map)
 		
 		if #FilterOrderResult > 0 then
-			local Copy = table.clone(value)
+			local Copy = table.clone(Value)
 			Copy.items = FilterOrderResult
-			t[i] = Copy
+			T[i] = Copy
 		end
 	end
-	return t
+	return T
 end
 
 local function pruneFeed(Tbl, TopicIdToNumCacheItems)
-	-- upvalues: itemListFields (copy), takeItems (copy), filterOrder (copy), filterOrderMap (copy)
+	-- upvalues: itemListFields (copy), takeItems (copy), filterOrder (copy), filterOrderMap (copy), readSortId (copy), readInputValue (copy), readPoolId (copy), replaceInputValue (copy)
 	local Entry_map = {}
 	local Content_pools = {}
 	local List = {}
-	local t = {}
+	local T = {}
 	
 	if Tbl.entry_order ~= nil then
-		for _, value in Tbl.entry_order do
-			if not t[value] then
-				t[value] = true
-				table.insert(List, value)
+		for _, Value in Tbl.entry_order do
+			if not T[Value] then
+				T[Value] = true
+				table.insert(List, Value)
 			end
 		end
 	end
 	local List1 = {}
 	
 	for i in Tbl.entry_map do
-		if not t[i] then
-			t[i] = true
+		if not T[i] then
+			T[i] = true
 			table.insert(List1, i)
 		end
 	end
 	table.sort(List1)
 	
-	for _, value1 in List1 do
-		table.insert(List, value1)
+	for _, Value in List1 do
+		table.insert(List, Value)
 	end
-	for _, value2 in List do
-		local Entry = Tbl.entry_map[value2]
+	for _, Value1 in List do
+		local Entry = Tbl.entry_map[Value1]
 		
 		if Entry ~= nil then
 			local InputData = Entry.input_data
-			local Kind = if InputData == nil then nil else InputData.kind
-			local Value = if Kind == nil then nil else Kind.value
+			local InputValue = readInputValue(InputData)
 			
-			if type(Value) == "table" then
-				local PoolId = Value.pool_id
-				local PoolId1 = if type(PoolId) == "string" and PoolId ~= "" then PoolId else nil
-				local ItemListFieldsResult = itemListFields(Value)
+			if type(InputValue) == "table" then
+				local PoolId = readPoolId(InputValue)
+				local ItemListFieldsResult = itemListFields(InputValue)
 				
-				if PoolId1 ~= nil or #ItemListFieldsResult ~= 0 then
-					local SortId = Value.sort_id
-					local value3 = nil
-					
-					if SortId == nil or SortId == "" then
-						warn(`Home SDUI cache entry "{value2}" has no sort_id; using its identifier`)
-						value3 = value2
-					else
-						value3 = tostring(SortId)
-					end
-					local TopicIdToNumCacheItem = TopicIdToNumCacheItems[value3]
+				if PoolId ~= nil or #ItemListFieldsResult ~= 0 then
+					local SortId: string = readSortId(Value1, InputValue)
+					local TopicIdToNumCacheItem = TopicIdToNumCacheItems[SortId]
 					
 					if TopicIdToNumCacheItem ~= nil then
-						local Copy = table.clone(Value)
+						local Copy = table.clone(InputValue)
 						
-						if PoolId1 ~= nil then
-							local ContentPool = (Tbl.content_pools or {})[PoolId1]
+						if PoolId ~= nil then
+							local ContentPool = (Tbl.content_pools or {})[PoolId]
 							
 							if ContentPool ~= nil then
-								if Content_pools[PoolId1] == nil then
+								if Content_pools[PoolId] == nil then
 									local Copy1 = table.clone(ContentPool)
 									Copy1.items = takeItems(ContentPool.items, (math.max(TopicIdToNumCacheItem.cap - TopicIdToNumCacheItem.count, 0)))
 									TopicIdToNumCacheItem.count += #Copy1.items
-									Content_pools[PoolId1] = Copy1
+									Content_pools[PoolId] = Copy1
 								end
 							else
 								continue
 							end
 						else
-							for _, value4 in ItemListFieldsResult do
-								local TakeItemsResult = takeItems(Value[value4], (math.max(TopicIdToNumCacheItem.cap - TopicIdToNumCacheItem.count, 0)))
+							for _, Value2 in ItemListFieldsResult do
+								local TakeItemsResult = takeItems(InputValue[Value2], (math.max(TopicIdToNumCacheItem.cap - TopicIdToNumCacheItem.count, 0)))
 								TopicIdToNumCacheItem.count += #TakeItemsResult
-								Copy[value4] = TakeItemsResult
+								Copy[Value2] = TakeItemsResult
 							end
 						end
 						local Copy2 = table.clone(Entry)
 						local InputData1 = Entry.input_data
-						local Copy3 = table.clone(InputData1)
-						Copy3.kind = { type = InputData1.kind.type, value = Copy }
-						Copy2.input_data = Copy3
-						Entry_map[value2] = Copy2
+						Copy2.input_data = replaceInputValue(InputData1, Copy)
+						Entry_map[Value1] = Copy2
 					end
 				end
 			end
@@ -316,30 +288,30 @@ local function pruneFeed(Tbl, TopicIdToNumCacheItems)
 end
 
 local function pruneHydration(Tbl, p3)
-	-- upvalues: config (copy)
+	-- upvalues: Config (copy)
 	if Tbl == nil then
 		return nil
 	end
 	local Copy = table.clone(Tbl)
 	
-	for i, value in Tbl do
-		if type(value) == "table" then
-			local Entry = config[i]
-			local t = {}
+	for i, Value in Tbl do
+		if type(Value) == "table" then
+			local Setting = Config[i]
+			local T = {}
 			
-			for i1, value1 in value do
-				if type(value1) == "table" and p3[tostring(i1)] then
-					local Copy1 = table.clone(value1)
+			for i1, Value1 in Value do
+				if type(Value1) == "table" and p3[tostring(i1)] then
+					local Copy1 = table.clone(Value1)
 					
-					if Entry ~= nil then
-						for _, value2 in Entry do
-							Copy1[value2] = nil
+					if Setting ~= nil then
+						for _, Value2 in Setting do
+							Copy1[Value2] = nil
 						end
 					end
-					t[i1] = Copy1
+					T[i1] = Copy1
 				end
 			end
-			Copy[i] = t
+			Copy[i] = T
 		end
 	end
 	return Copy
@@ -354,12 +326,12 @@ local function fillMissingTemplatesFromStore(p4)
 	local Copy = table.clone(p4.templates or {})
 	local TemplateEntry = require(Parent.ServiceContractsProto).apppageplatform.shared.template_entry.TemplateEntry
 	
-	for Roblox_component, value in CachedRobloxComponentToTemplateId do
-		if Copy[value] == nil then
-			local Template = SduiTemplateStore.getTemplate(value)
+	for Roblox_component, Value in CachedRobloxComponentToTemplateId do
+		if Copy[Value] == nil then
+			local Template = SduiTemplateStore.getTemplate(Value)
 			
 			if Template ~= nil then
-				Copy[value] = TemplateEntry.new({ template = Template, roblox_component = Roblox_component })
+				Copy[Value] = TemplateEntry.new({ template = Template, roblox_component = Roblox_component })
 			end
 		end
 	end
@@ -368,27 +340,24 @@ end
 
 return {
 	buildSduiHomePageCachePayload = function(Tbl)
-		-- upvalues: HomeOmniFeedCache (copy), pruneFeed (copy), collectReferencedKeys (copy), pruneHydration (copy), fillMissingTemplatesFromStore (copy)
+		-- upvalues: HomeOmniFeedCache (copy), pruneFeed (copy), collectReferencedKeys (copy), pruneHydration (copy), fillMissingTemplatesFromStore (copy), readInputValue (copy), replaceInputValue (copy), isFeed (copy)
 		local TopicIdToNumCacheItems = HomeOmniFeedCache.getTopicIdToNumCacheItems()
-		local t = {}
+		local T = {}
 		local Page_entries = {}
-		local PageEntries = Tbl.page_entries or {}
-		for _, pageEntry in PageEntries do
-			local InputData = pageEntry.input_data
-			local Kind = if InputData == nil then nil else InputData.kind
-			local Value = if Kind == nil then nil else Kind.value
+		
+		for _, Value in Tbl.page_entries or {} do
+			local InputData = Value.input_data
+			local InputValue = readInputValue(InputData)
 			
-			if type(Value) == "table" and type(Value.entry_map) == "table" then
-				local PruneFeedResult = pruneFeed(Value, TopicIdToNumCacheItems)
+			if isFeed(InputValue) then
+				local PruneFeedResult = pruneFeed(InputValue, TopicIdToNumCacheItems)
 				
 				if PruneFeedResult ~= nil then
-					local Copy = table.clone(pageEntry)
-					local InputData1 = pageEntry.input_data
-					local Copy1 = table.clone(InputData1)
-					Copy1.kind = { type = InputData1.kind.type, value = PruneFeedResult }
-					Copy.input_data = Copy1
+					local Copy = table.clone(Value)
+					local InputData1 = Value.input_data
+					Copy.input_data = replaceInputValue(InputData1, PruneFeedResult)
 					table.insert(Page_entries, Copy)
-					collectReferencedKeys(Copy, t)
+					collectReferencedKeys(Copy, T)
 				end
 			end
 		end
@@ -397,7 +366,7 @@ return {
 		else
 			local Copy = table.clone(Tbl)
 			Copy.page_entries = Page_entries
-			Copy.hydration_data = pruneHydration(Tbl.hydration_data, t)
+			Copy.hydration_data = pruneHydration(Tbl.hydration_data, T)
 			Copy.request_id = ""
 			fillMissingTemplatesFromStore(Copy)
 			
@@ -419,7 +388,7 @@ return {
 		end
 	end,
 	getSduiHomePageItemsForSortId = function(p5)
-		-- upvalues: HomeOmniFeedCache (copy), Parent (copy), itemListFields (copy)
+		-- upvalues: HomeOmniFeedCache (copy), Parent (copy), itemListFields (copy), readSortId (copy), readInputValue (copy), readPoolId (copy), isFeed (copy)
 		local CachedSduiHomePageData = HomeOmniFeedCache.getCachedSduiHomePageData()
 		local DecodeResult = nil
 		
@@ -432,48 +401,36 @@ return {
 		if DecodeResult == nil then
 			return nil
 		end
-		local Value1 = nil
-		local Value = nil
-		local PoolId1 = nil
+		local InputValue1 = nil
+		local InputValue = nil
+		local PoolId = nil
 		local ItemListFieldsResult = nil
-		for _, pageEntry in DecodeResult.page_entries do
-			local InputData = pageEntry.input_data
-			local Kind = if InputData == nil then nil else InputData.kind
-			Value = if Kind == nil then nil else Kind.value
+		for _, PageEntry in DecodeResult.page_entries do
+			local InputData = PageEntry.input_data
+			InputValue = readInputValue(InputData)
 			
-			if type(Value) == "table" and type(Value.entry_map) == "table" then
-				for i, value in Value.entry_map do
-					local InputData1 = value.input_data
-					local Kind1 = if InputData1 == nil then nil else InputData1.kind
-					Value1 = if Kind1 == nil then nil else Kind1.value
+			if isFeed(InputValue) then
+				for i, Value in InputValue.entry_map do
+					local InputData1 = Value.input_data
+					InputValue1 = readInputValue(InputData1)
 					
-					if type(Value1) == "table" then
-						local PoolId = Value1.pool_id
-						PoolId1 = if type(PoolId) == "string" and PoolId ~= "" then PoolId else nil
-						ItemListFieldsResult = itemListFields(Value1)
+					if type(InputValue1) == "table" then
+						PoolId = readPoolId(InputValue1)
+						ItemListFieldsResult = itemListFields(InputValue1)
 						
-						if PoolId1 ~= nil or #ItemListFieldsResult ~= 0 then
-							local SortId = Value1.sort_id
-							local i1 = nil
-							
-							if SortId == nil or SortId == "" then
-								warn(`Home SDUI cache entry "{i}" has no sort_id; using its identifier`)
-								i1 = i
-							else
-								i1 = tostring(SortId)
-							end
-							if i1 == p5 then
-								if PoolId1 == nil then
-									return Value1[ItemListFieldsResult[1]]
+						if PoolId ~= nil or #ItemListFieldsResult ~= 0 then
+							local SortId: string = readSortId(i, InputValue1)
+							if SortId == p5 then
+								if PoolId == nil then
+									return InputValue1[ItemListFieldsResult[1]]
 								end
 								local List = {}
-								local Items = ((Value.content_pools or {})[PoolId1] or {}).items or {}
-								for _, item in Items do
-									local Kind2 = if item == nil then nil else item.kind
-									local Value2 = if Kind2 == nil then nil else Kind2.value
+								
+								for _, Value1 in ((InputValue.content_pools or {})[PoolId] or {}).items or {} do
+									local InputValue2 = readInputValue(Value1)
 									
-									if Value2 ~= nil then
-										table.insert(List, Value2)
+									if InputValue2 ~= nil then
+										table.insert(List, InputValue2)
 									end
 								end
 								return List

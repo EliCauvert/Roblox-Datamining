@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script.Parent.Parent
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local IsTenFootInterfaceFunction = require(Parent.Parent.AppCommonLib).isTenFootInterface
@@ -7,24 +10,24 @@ local GetFFlagDisableRobuxUpsellModule = require(Parent.Flags.GetFFlagDisableRob
 return {
 	new = function()
 		-- upvalues: UserInputService (copy), RunService (copy), IsTenFootInterfaceFunction (copy), GetFFlagDisableRobuxUpsellModule (copy)
-		local t = {}
-		setmetatable(t, {
+		local T = {}
+		setmetatable(T, {
 			__tostring = function(): string
 				return "Service(ExternalSettings)"
 			end
 		})
 		
-		function t.getPlatform()
+		function T.getPlatform()
 			-- upvalues: UserInputService (upval)
 			return UserInputService:GetPlatform()
 		end
 		
-		function t.isStudio()
+		function T.isStudio()
 			-- upvalues: RunService (upval)
 			return RunService:IsStudio()
 		end
 		
-		function t.isThirdPartyPurchaseAllowed(): boolean
+		function T.isThirdPartyPurchaseAllowed(): boolean
 			local IsThirdPartyPurchaseAllowed = true
 			pcall(function()
 				-- upvalues: IsThirdPartyPurchaseAllowed (ref)
@@ -34,32 +37,32 @@ return {
 			return IsThirdPartyPurchaseAllowed
 		end
 		
-		function t.getLuaUseThirdPartyPermissions(): boolean
+		function T.getLuaUseThirdPartyPermissions(): boolean
 			return true
 		end
 		
-		function t.getFlagBypassThirdPartySettingForRobloxPurchase(): boolean
+		function T.getFlagBypassThirdPartySettingForRobloxPurchase(): boolean
 			return true
 		end
 		
-		function t.getFlagRestrictSales2()
+		function T.getFlagRestrictSales2()
 			return settings():GetFFlag("RestrictSales2")
 		end
 		
-		function t.getFlagOrder66()
+		function T.getFlagOrder66()
 			return settings():GetFFlag("Order66")
 		end
 		
-		function t.isTenFootInterface()
+		function T.isTenFootInterface()
 			-- upvalues: IsTenFootInterfaceFunction (upval)
 			return IsTenFootInterfaceFunction()
 		end
 		
-		function t.getFFlagDisableRobuxUpsell()
+		function T.getFFlagDisableRobuxUpsell()
 			-- upvalues: GetFFlagDisableRobuxUpsellModule (upval)
 			return GetFFlagDisableRobuxUpsellModule()
 		end
 		
-		return t
+		return T
 	end
 }

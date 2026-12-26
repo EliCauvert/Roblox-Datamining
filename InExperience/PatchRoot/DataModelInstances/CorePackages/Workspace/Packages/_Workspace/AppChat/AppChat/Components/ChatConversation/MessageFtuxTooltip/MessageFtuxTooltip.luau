@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
@@ -6,14 +9,14 @@ local GetTextSizeFunction = require(Parent.Style).GetTextSize
 local Enums = FoundationModule.Enums
 local UseMessageFtuxTooltipModule = require(script.Parent.useMessageFtuxTooltip)
 local MessageFtuxTooltipVariantModule = require(script.Parent.MessageFtuxTooltipVariant)
-local config = {
+local Data = {
 	isReversed = false,
 	variant = MessageFtuxTooltipVariantModule.None
 }
 
 local function v8(p1)
-	-- upvalues: CryoModule (copy), config (copy), FoundationModule (copy), UseMessageFtuxTooltipModule (copy), ReactModule (copy), GetTextSizeFunction (copy), Enums (copy)
-	local UnionResult = CryoModule.Dictionary.union(config, p1)
+	-- upvalues: CryoModule (copy), Data (copy), FoundationModule (copy), UseMessageFtuxTooltipModule (copy), ReactModule (copy), GetTextSizeFunction (copy), Enums (copy)
+	local UnionResult = CryoModule.Dictionary.union(Data, p1)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseMessageFtuxTooltipModuleResult = UseMessageFtuxTooltipModule(UnionResult.variant)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -64,8 +67,8 @@ local function v8(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: config (copy), MessageFtuxTooltipVariantModule (copy), ReactModule (copy), v8 (copy)
-	local Variant = p1.variant or config.variant
+	-- upvalues: Data (copy), MessageFtuxTooltipVariantModule (copy), ReactModule (copy), v8 (copy)
+	local Variant = p1.variant or Data.variant
 	
 	return if Variant == MessageFtuxTooltipVariantModule.None then nil else ReactModule.createElement(v8, p1)
 end)

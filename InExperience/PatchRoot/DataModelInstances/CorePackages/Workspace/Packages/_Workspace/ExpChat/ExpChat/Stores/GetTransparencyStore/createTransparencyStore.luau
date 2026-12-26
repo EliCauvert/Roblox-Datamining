@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local SignalsModule = require(ExpChat.Parent.Signals)
 local CreateSignalFunction = SignalsModule.createSignal
 local FFlagExpChatDictationFadeOverrideModule = require(ExpChat.Flags.FFlagExpChatDictationFadeOverride)
@@ -14,7 +17,7 @@ return function()
 	local Signal5, Signal2_4 = CreateSignalFunction(false)
 	local Signal6, Signal2_5 = CreateSignalFunction(false)
 	
-	local function _(Callback)
+	local function withResetAllTransparency(Callback)
 		-- upvalues: Signal2 (copy), Signal2_1 (copy)
 		return function()
 			-- upvalues: Callback (copy), Signal2 (upval), Signal2_1 (upval)
@@ -89,7 +92,7 @@ return function()
 		Signal2_4(false)
 	end
 	
-	local config = {
+	local Data = {
 		getLastActivity = Signal,
 		getLastMessageActivity = Signal1,
 		getIsTextBoxFocused = Signal3,
@@ -118,6 +121,7 @@ return function()
 			Signal2_1(os.clock())
 		end
 	}
+	local SetDictationActive = nil
 	
 	if FFlagExpChatDictationFadeOverrideModule then
 		local function v29()
@@ -125,16 +129,17 @@ return function()
 			Signal2_5(true)
 		end
 		
-		local function SetDictationActive()
+		SetDictationActive = function()
 			-- upvalues: v29 (copy), Signal2 (copy), Signal2_1 (copy)
 			v29()
 			Signal2(os.clock())
 			Signal2_1(os.clock())
 		end
 	else
-		local SetDictationActive: () -> () = v3
+		SetDictationActive = v3
 	end
-	config.setDictationActive = SetDictationActive
+	Data.setDictationActive = SetDictationActive
+	local ClearDictationActive = nil
 	
 	if FFlagExpChatDictationFadeOverrideModule then
 		local function v31()
@@ -142,16 +147,16 @@ return function()
 			Signal2_5(false)
 		end
 		
-		local function ClearDictationActive()
+		ClearDictationActive = function()
 			-- upvalues: v31 (copy), Signal2 (copy), Signal2_1 (copy)
 			v31()
 			Signal2(os.clock())
 			Signal2_1(os.clock())
 		end
 	else
-		local ClearDictationActive: () -> () = v3
+		ClearDictationActive = v3
 	end
-	config.clearDictationActive = ClearDictationActive
+	Data.clearDictationActive = ClearDictationActive
 	
-	return config
+	return Data
 end

@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local ReactModule = require(ProfilePlatform.Parent.React)
 local _ = require(script.Parent.Parent.AvatarSpin.AvatarSpinPhysics)
 local GetInspectAvatarSpinIntroStoreModule = require(ProfilePlatform.Stores.GetInspectAvatarSpinIntroStore)
@@ -33,36 +36,34 @@ return function(p1)
 				startPosition = Vector2.new(Input.Position.X, Input.Position.Y),
 				layer = Layer
 			}
-			
-			return
 		end
 	end, { IsClosing, ClockFunction })
 	ReactModule.useEffect(function()
 		-- upvalues: DragRef (copy), PhysicsRef (copy), WasThrownRef (copy), ClockFunction (copy), UserInputService (copy), SetFocusedIdFunction (copy), SetShowHintFunction (copy), GetInspectAvatarSpinIntroStoreModule (upval), UseRefResult1 (copy), UseRefResult (copy)
-		local function _(Current, Input, UserInputType): boolean
-			return if Current.isTouch then Input == Current.input else Input.UserInputType == UserInputType
+		local function isDragInput(Current, Input, MouseButton): boolean --[[ Line: 78 | Recovered 2 calls inlined by the compiler ]]
+			return if Current.isTouch then Input == Current.input else Input.UserInputType == MouseButton
 		end
 		
-		local _ = function(p2)
+		local function letGo(Current) --[[ Line: 85 | Recovered 4 calls inlined by the compiler ]]
 			-- upvalues: DragRef (upval), PhysicsRef (upval), WasThrownRef (upval), ClockFunction (upval)
 			DragRef.current = nil
-			local Current = PhysicsRef.current
+			local Current1 = PhysicsRef.current
 			
-			if p2.isSpinning and Current then
+			if Current.isSpinning and Current1 then
 				WasThrownRef.current = true
-				Current:dragEnd(ClockFunction())
+				Current1:dragEnd(ClockFunction())
 			end
 		end
 		
 		local InputChangedConnection = UserInputService.InputChanged:Connect(function(Input)
-			-- upvalues: DragRef (upval), PhysicsRef (upval), UserInputService (upval), WasThrownRef (upval), ClockFunction (upval), SetFocusedIdFunction (upval), SetShowHintFunction (upval), GetInspectAvatarSpinIntroStoreModule (upval), UseRefResult1 (upval)
+			-- upvalues: DragRef (upval), PhysicsRef (upval), UserInputService (upval), WasThrownRef (upval), ClockFunction (upval), SetFocusedIdFunction (upval), SetShowHintFunction (upval), GetInspectAvatarSpinIntroStoreModule (upval), UseRefResult1 (upval), letGo (copy), isDragInput (copy)
 			local Current = DragRef.current
 			local Current1 = PhysicsRef.current
 			
 			if Current and Current1 then
 				local MouseMovement = Enum.UserInputType.MouseMovement
 				
-				if if Current.isTouch then Input == Current.input else Input.UserInputType == MouseMovement then
+				if isDragInput(Current, Input, MouseMovement) then
 					if Current.isTouch or UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then
 						local X = Input.Position.X
 						
@@ -86,72 +87,45 @@ return function(p1)
 						if CurrentFunction then
 							CurrentFunction()
 						end
-						return
 					else
-						DragRef.current = nil
-						local Current2 = PhysicsRef.current
-						
-						if Current.isSpinning and Current2 then
-							WasThrownRef.current = true
-							Current2:dragEnd(ClockFunction())
-						end
-						return
+						letGo(Current)
 					end
 				end
 			end
 		end)
 		local InputEndedConnection = UserInputService.InputEnded:Connect(function(Input)
-			-- upvalues: DragRef (upval), PhysicsRef (upval), WasThrownRef (upval), ClockFunction (upval), UseRefResult (upval)
+			-- upvalues: DragRef (upval), PhysicsRef (upval), WasThrownRef (upval), ClockFunction (upval), UseRefResult (upval), letGo (copy), isDragInput (copy)
 			local Current = DragRef.current
 			
 			if Current then
 				local MouseButton1 = Enum.UserInputType.MouseButton1
 				
-				if if Current.isTouch then Input == Current.input else Input.UserInputType == MouseButton1 then
-					DragRef.current = nil
-					local Current1 = PhysicsRef.current
-					
-					if Current.isSpinning and Current1 then
-						WasThrownRef.current = true
-						Current1:dragEnd(ClockFunction())
-					end
+				if isDragInput(Current, Input, MouseButton1) then
+					letGo(Current)
 					if not Current.isSpinning and not Current.hasMoved then
 						UseRefResult.current(Current)
 					end
-					return
 				end
 			end
 		end)
 		local WindowFocusReleasedConnection = UserInputService.WindowFocusReleased:Connect(function()
-			-- upvalues: DragRef (upval), PhysicsRef (upval), WasThrownRef (upval), ClockFunction (upval)
+			-- upvalues: DragRef (upval), PhysicsRef (upval), WasThrownRef (upval), ClockFunction (upval), letGo (copy)
 			local Current = DragRef.current
 			
 			if Current then
-				DragRef.current = nil
-				local Current1 = PhysicsRef.current
-				
-				if Current.isSpinning and Current1 then
-					WasThrownRef.current = true
-					Current1:dragEnd(ClockFunction())
-				end
+				letGo(Current)
 			end
 		end)
 		
 		return function()
-			-- upvalues: InputChangedConnection (copy), InputEndedConnection (copy), WindowFocusReleasedConnection (copy), DragRef (upval), PhysicsRef (upval), WasThrownRef (upval), ClockFunction (upval)
+			-- upvalues: InputChangedConnection (copy), InputEndedConnection (copy), WindowFocusReleasedConnection (copy), DragRef (upval), PhysicsRef (upval), WasThrownRef (upval), ClockFunction (upval), letGo (copy)
 			InputChangedConnection:Disconnect()
 			InputEndedConnection:Disconnect()
 			WindowFocusReleasedConnection:Disconnect()
 			local Current = DragRef.current
 			
 			if Current then
-				DragRef.current = nil
-				local Current1 = PhysicsRef.current
-				
-				if Current.isSpinning and Current1 then
-					WasThrownRef.current = true
-					Current1:dragEnd(ClockFunction())
-				end
+				letGo(Current)
 			end
 		end
 	end, {

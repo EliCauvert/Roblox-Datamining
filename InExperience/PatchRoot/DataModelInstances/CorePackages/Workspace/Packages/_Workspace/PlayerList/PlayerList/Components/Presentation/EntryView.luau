@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local SignalsModule = require(Parent1.Signals)
@@ -9,17 +12,18 @@ local StatCellModule = require(Parent.Components.Presentation.StatCell)
 local LeaderboardRowShellModule = require(Parent.Components.Presentation.LeaderboardRowShell)
 local PeopleCellModule = require(Parent.Components.Presentation.PeopleCell)
 local ResolveDisplayNameModule = require(Parent.Common.resolveDisplayName)
+local ConstantsModule = require(Parent.Common.Constants)
 local _ = require(Parent.Common.computeStatColumns)
 local FFlagPlayerListContrastingTeamTextModule = require(Parent.Flags.FFlagPlayerListContrastingTeamText)
-local TEAMLAYOUTMULTIPLIER = require(Parent.Common.Constants).TEAM_LAYOUT_MULTIPLIER
+local TeamLayoutMultiplier = ConstantsModule.TEAM_LAYOUT_MULTIPLIER
 local Signal = SignalsModule.createSignal({})
-local config = { Selectable = true }
+local Flags = { Selectable = true }
 
 local function buildEntryViewElement(p1, p2, LayoutOrder, OnActivated, RowRef, Selection, p3)
 	-- upvalues: ReactModule (copy), PeopleCellModule (copy), ResolveDisplayNameModule (copy), StatCellModule (copy), FFlagPlayerListContrastingTeamTextModule (copy), LeaderboardRowShellModule (copy)
 	local RowHeight = p1.rowHeight
 	local StatColumns = p1.statColumns or {}
-	local config = {
+	local Data = {
 		PeopleCell = ReactModule.createElement(PeopleCellModule, {
 			layoutOrder = 1,
 			truncate = true,
@@ -28,10 +32,10 @@ local function buildEntryViewElement(p1, p2, LayoutOrder, OnActivated, RowRef, S
 		})
 	}
 	
-	for i, statColumn in ipairs(StatColumns) do
-		config[`Stat_{statColumn.name}`] = ReactModule.createElement(StatCellModule, {
-			statName = statColumn.name,
-			playerStat = if p2 then p2.stats.getData(statColumn.name, false) else nil,
+	for i, StatColumn in ipairs(StatColumns) do
+		Data[`Stat_{StatColumn.name}`] = ReactModule.createElement(StatCellModule, {
+			statName = StatColumn.name,
+			playerStat = if p2 then p2.stats.getData(StatColumn.name, false) else nil,
 			statWidth = p1.statWidth,
 			rowHeight = RowHeight,
 			layoutOrder = i + 1,
@@ -47,11 +51,11 @@ local function buildEntryViewElement(p1, p2, LayoutOrder, OnActivated, RowRef, S
 		onActivated = OnActivated,
 		rowRef = RowRef,
 		selection = Selection
-	}, config)
+	}, Data)
 end
 
 local function useEntryViewCore(p4)
-	-- upvalues: ReactModule (copy), SignalsReactModule (copy), Signal (copy), SignalsModule (copy), TEAMLAYOUTMULTIPLIER (copy)
+	-- upvalues: ReactModule (copy), SignalsReactModule (copy), Signal (copy), SignalsModule (copy), TeamLayoutMultiplier (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p4 (copy), UseRefResult (copy)
@@ -63,17 +67,18 @@ local function useEntryViewCore(p4)
 	SignalsReactModule.useSignalState(if PlayerEntry then PlayerEntry.stats.getAllData else Signal)
 	
 	return UseRefResult, PlayerEntry, SignalsReactModule.useSignalBinding((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), PlayerEntry (copy), p4 (copy), TEAMLAYOUTMULTIPLIER (upval)
+		-- upvalues: SignalsModule (upval), PlayerEntry (copy), p4 (copy), TeamLayoutMultiplier (upval)
 		return SignalsModule.createComputed(function(p5)
-			-- upvalues: PlayerEntry (upval), p4 (upval), TEAMLAYOUTMULTIPLIER (upval)
-			return if PlayerEntry and p4.teamOrder ~= nil then p4.teamOrder * TEAMLAYOUTMULTIPLIER + PlayerEntry.order(p5) else p4.layoutOrder or 0
+			-- upvalues: PlayerEntry (upval), p4 (upval), TeamLayoutMultiplier (upval)
+			return if PlayerEntry and p4.teamOrder ~= nil then p4.teamOrder * TeamLayoutMultiplier + PlayerEntry.order(p5) else p4.layoutOrder or 0
 		end)
 	end, { PlayerEntry, p4.teamOrder, p4.layoutOrder }))), UseResult
 end
 
 return ReactModule.memo(function(p4)
-	-- upvalues: useEntryViewCore (copy), FFlagPlayerListContrastingTeamTextModule (copy), UseTokensFunction (copy), ReactModule (copy), buildEntryViewElement (copy), config (copy)
+	-- upvalues: useEntryViewCore (copy), FFlagPlayerListContrastingTeamTextModule (copy), UseTokensFunction (copy), ReactModule (copy), buildEntryViewElement (copy), Flags (copy)
 	local UseEntryViewCoreResult, UseEntryViewCoreResult2, UseEntryViewCoreResult3, UseEntryViewCoreResult4 = useEntryViewCore(p4)
+	local UseTokensResult = if FFlagPlayerListContrastingTeamTextModule then UseTokensFunction() else nil
 	local RowRefForwardFunction = p4.rowRefForward
 	
 	return buildEntryViewElement(p4, UseEntryViewCoreResult2, UseEntryViewCoreResult3, UseEntryViewCoreResult4, ReactModule.useCallback(function(Current)
@@ -88,5 +93,5 @@ return ReactModule.memo(function(p4)
 			end
 			RowRefForwardFunction.current = Current
 		end
-	end, { UseEntryViewCoreResult, RowRefForwardFunction }), config, if FFlagPlayerListContrastingTeamTextModule then UseTokensFunction() else nil)
+	end, { UseEntryViewCoreResult, RowRefForwardFunction }), Flags, UseTokensResult)
 end)

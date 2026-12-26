@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local TextChatService = game:GetService("TextChatService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
@@ -18,7 +21,7 @@ local FFlagExpChatPerfTrackerTabName = require(Parent.ChatUIPrimitives).Flags.FF
 local _ = require(Parent.SocialLuaAnalytics)
 local ExpChatScrollLockThresholdRatio = game:DefineFastInt("ExpChatScrollLockThreshold", 90) / 100
 
-local function _(ScrollFrame): boolean
+local function isScrollbarNearBottom(ScrollFrame): boolean --[[ Line: 51 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ExpChatScrollLockThresholdRatio (copy)
 	local AbsoluteWindowSize = ScrollFrame.AbsoluteWindowSize
 	local AbsoluteCanvasSize = ScrollFrame.AbsoluteCanvasSize
@@ -27,7 +30,7 @@ local function _(ScrollFrame): boolean
 	return AbsoluteCanvasSize.Y <= AbsoluteWindowSize.Y or ExpChatScrollLockThresholdRatio <= YRatio
 end
 
-local _ = function(PreferredInput): boolean
+local function isMouseMovementOrTouch(PreferredInput): boolean --[[ Line: 66 | Recovered 2 calls inlined by the compiler ]]
 	return PreferredInput == Enum.PreferredInput.KeyboardAndMouse or PreferredInput == Enum.PreferredInput.Touch
 end
 
@@ -37,7 +40,7 @@ local Callback = DebounceModule(function()
 end, (game:DefineFastInt("ExpChatWindowScrollV3Debounce", 0)))
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), UserInputService (copy), ExpChatPerfTracker (copy), FFlagExpChatPerfTrackerTabName (copy), ExpChatScrollLockThresholdRatio (copy), GetFFlagExpChatSendWindowScrollEventModule (copy), Callback (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), AdvanceHistoryScrollModule (copy), ConfigModule (copy), FFlagExpChatScrollbarInsetModule (copy), FFlagExpChatLimitScrollingV2WindowModule (copy)
+	-- upvalues: UseStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), UserInputService (copy), ExpChatPerfTracker (copy), FFlagExpChatPerfTrackerTabName (copy), ExpChatScrollLockThresholdRatio (copy), GetFFlagExpChatSendWindowScrollEventModule (copy), Callback (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), AdvanceHistoryScrollModule (copy), ConfigModule (copy), FFlagExpChatScrollbarInsetModule (copy), FFlagExpChatLimitScrollingV2WindowModule (copy), isMouseMovementOrTouch (copy), isScrollbarNearBottom (copy)
 	local Theme = UseStyleFunction().Theme
 	local UseRefResult = ReactModule.useRef(nil)
 	local IsScrollToTopOnReset = p1.scrollToTopOnReset == true
@@ -50,10 +53,10 @@ return ReactModule.memo(function(p1)
 	local UseRefResult6 = ReactModule.useRef({ canvasHeight = nil, historicalCount = 0 })
 	local UseSignalStateResult = SignalsReactModule.useSignalState(p1.messageComponentsSignal)
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UserInputService (upval), UseBindingResult2 (copy), UseRefResult5 (copy)
+		-- upvalues: UserInputService (upval), UseBindingResult2 (copy), UseRefResult5 (copy), isMouseMovementOrTouch (upval)
 		local PreferredInput = UserInputService.PreferredInput
 		
-		if PreferredInput == Enum.PreferredInput.KeyboardAndMouse or PreferredInput == Enum.PreferredInput.Touch then
+		if isMouseMovementOrTouch(PreferredInput) then
 			UseBindingResult2(true)
 		end
 		if PreferredInput == Enum.PreferredInput.Touch then
@@ -61,10 +64,10 @@ return ReactModule.memo(function(p1)
 		end
 	end, { UserInputService.PreferredInput })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UserInputService (upval), UseBindingResult2 (copy), UseRefResult5 (copy), UseRefResult4 (copy), UseRefResult2 (copy), UseRefResult (copy), UseRefResult3 (copy)
+		-- upvalues: UserInputService (upval), UseBindingResult2 (copy), UseRefResult5 (copy), UseRefResult4 (copy), UseRefResult2 (copy), UseRefResult (copy), UseRefResult3 (copy), isMouseMovementOrTouch (upval)
 		local PreferredInput = UserInputService.PreferredInput
 		
-		if PreferredInput == Enum.PreferredInput.KeyboardAndMouse or PreferredInput == Enum.PreferredInput.Touch then
+		if isMouseMovementOrTouch(PreferredInput) then
 			UseBindingResult2(false)
 		end
 		if PreferredInput == Enum.PreferredInput.Touch then
@@ -90,7 +93,7 @@ return ReactModule.memo(function(p1)
 	local UseRefResult8 = ReactModule.useRef(p1.selectedChannelName)
 	UseRefResult8.current = p1.selectedChannelName
 	local UseResult2 = ReactModule.useCallback(function(ScrollFrame)
-		-- upvalues: UseRefResult7 (copy), UseRefResult8 (copy), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), UseRefResult1 (copy), ExpChatScrollLockThresholdRatio (upval), GetFFlagExpChatSendWindowScrollEventModule (upval), Callback (upval), p1 (copy)
+		-- upvalues: UseRefResult7 (copy), UseRefResult8 (copy), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), UseRefResult1 (copy), ExpChatScrollLockThresholdRatio (upval), GetFFlagExpChatSendWindowScrollEventModule (upval), Callback (upval), p1 (copy), isScrollbarNearBottom (upval)
 		if UseRefResult7.current == nil then
 			local Current = UseRefResult8.current
 			UseRefResult7.current = ExpChatPerfTracker.startChatWindowScrollInterval(ExpChatPerfTracker.Events.ChatWindowScrollInterval, ScrollFrame, {}, if FFlagExpChatPerfTrackerTabName and Current then { tabName = Current } else nil)
@@ -98,10 +101,7 @@ return ReactModule.memo(function(p1)
 		if UseRefResult7.current then
 			UseRefResult7.current.onScrollTick()
 		end
-		local AbsoluteWindowSize = ScrollFrame.AbsoluteWindowSize
-		local AbsoluteCanvasSize = ScrollFrame.AbsoluteCanvasSize
-		local YRatio = ScrollFrame.CanvasPosition.Y / (AbsoluteCanvasSize - AbsoluteWindowSize).Y
-		UseRefResult1.current = AbsoluteCanvasSize.Y <= AbsoluteWindowSize.Y or ExpChatScrollLockThresholdRatio <= YRatio
+		UseRefResult1.current = isScrollbarNearBottom(ScrollFrame)
 		
 		if GetFFlagExpChatSendWindowScrollEventModule() and not UseRefResult1.current then
 			Callback()
@@ -131,14 +131,10 @@ return ReactModule.memo(function(p1)
 			
 			if UseRefResult5.current or not UseRefResult.current then
 				UseRefResult4.current = ScrollResetKey
-				
-				return
 			else
 				UseRefResult.current.CanvasPosition = Vector2.new(0, 0)
 				UseRefResult3.current = true
 				UseRefResult4.current = nil
-				
-				return
 			end
 		elseif NoCurrent then
 			UseRefResult1.current = true

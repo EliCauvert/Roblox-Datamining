@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.6ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local ConstantsModule = require(AppChat.Constants)
@@ -48,6 +51,26 @@ local function SearchTopBarWrapper()
 		searchPlaceholderText = "Feature.Chat.Label.SearchWord",
 		cancelText = "Feature.Chat.Action.Cancel"
 	})
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: v1 (copy)
+		local CloseInputBarFunction: () -> () = v1.closeInputBar
+		
+		if CloseInputBarFunction then
+			CloseInputBarFunction()
+		end
+	end, { v1.closeInputBar })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: SetScreenTopBarFunction (copy), EnumScreensModule (upval)
+		SetScreenTopBarFunction(EnumScreensModule.ChatLanding, { shouldAutoFocusCenter = false })
+	end, { SetScreenTopBarFunction })
+	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: SetScreenTopBarFunction (copy), EnumScreensModule (upval)
+		SetScreenTopBarFunction(EnumScreensModule.ChatLanding, { shouldRenderCenter = false, filterText = "" })
+	end, { SetScreenTopBarFunction })
+	local UseResult3 = ReactModule.useCallback(function(FilterText)
+		-- upvalues: SetScreenTopBarFunction (copy), EnumScreensModule (upval)
+		SetScreenTopBarFunction(EnumScreensModule.ChatLanding, { filterText = FilterText })
+	end, { SetScreenTopBarFunction })
 	
 	return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
 		filterBox = ReactModule.createElement(SearchTopBarModule, {
@@ -55,26 +78,10 @@ local function SearchTopBarWrapper()
 			cancelText = UseLocalizationResult.cancelText,
 			searchPlaceholderText = UseLocalizationResult.searchPlaceholderText,
 			captureFocusOnMount = v1.shouldAutoFocusCenter,
-			onSelectCallback = ReactModule.useCallback(function()
-				-- upvalues: v1 (copy)
-				local CloseInputBarFunction: () -> () = v1.closeInputBar
-				
-				if CloseInputBarFunction then
-					CloseInputBarFunction()
-				end
-			end, { v1.closeInputBar }),
-			resetOnMount = ReactModule.useCallback(function()
-				-- upvalues: SetScreenTopBarFunction (copy), EnumScreensModule (upval)
-				SetScreenTopBarFunction(EnumScreensModule.ChatLanding, { shouldAutoFocusCenter = false })
-			end, { SetScreenTopBarFunction }),
-			cancelCallback = ReactModule.useCallback(function()
-				-- upvalues: SetScreenTopBarFunction (copy), EnumScreensModule (upval)
-				SetScreenTopBarFunction(EnumScreensModule.ChatLanding, { shouldRenderCenter = false, filterText = "" })
-			end, { SetScreenTopBarFunction }),
-			textChangedCallback = ReactModule.useCallback(function(FilterText)
-				-- upvalues: SetScreenTopBarFunction (copy), EnumScreensModule (upval)
-				SetScreenTopBarFunction(EnumScreensModule.ChatLanding, { filterText = FilterText })
-			end, { SetScreenTopBarFunction })
+			onSelectCallback = UseResult,
+			resetOnMount = UseResult1,
+			cancelCallback = UseResult2,
+			textChangedCallback = UseResult3
 		})
 	})
 end
@@ -84,13 +91,13 @@ local function v38()
 	return ReactModule.createElement(SearchTopBarWrapper)
 end
 
-local function withLocator(p1, p2, LayoutOrder, Element)
+local function withLocator(Str, Str1, LayoutOrder, Element)
 	-- upvalues: ReactModule (copy), FoundationModule (copy), DomLocatorsModule (copy)
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "row align-y-center size-0-full auto-x",
 		LayoutOrder = LayoutOrder,
-		testId = DomLocatorsModule.chatLandingTopBarIconButton(p2)
-	}, { [p1] = Element })
+		testId = DomLocatorsModule.chatLandingTopBarIconButton(Str1)
+	}, { [Str] = Element })
 end
 
 return function(p1)
@@ -254,8 +261,8 @@ return function(p1)
 				tag = "size-full",
 				testId = "ChatLandingTopBar.DefaultBar",
 				GroupTransparency = FadeProgress,
-				Visible = FadeProgress:map(function(p2: number): boolean
-					return p2 < 1
+				Visible = FadeProgress:map(function(A: number): boolean
+					return A < 1
 				end)
 			}, {
 				TopBar = ReactModule.createElement(ChatTopBarBaseModule, {
@@ -270,11 +277,11 @@ return function(p1)
 				tag = "size-full",
 				testId = "ChatLandingTopBar.SearchBar",
 				ZIndex = 2,
-				GroupTransparency = FadeProgress:map(function(p2: number): number
-					return 1 - p2
+				GroupTransparency = FadeProgress:map(function(A: number): number
+					return 1 - A
 				end),
-				Visible = if ShouldRenderCenter then true else FadeProgress:map(function(p2: number): boolean
-					return p2 > 0
+				Visible = if ShouldRenderCenter then true else FadeProgress:map(function(A: number): boolean
+					return A > 0
 				end),
 				ref = UseChatLandingSearchFadeModuleResult.searchLayerRef
 			}, {

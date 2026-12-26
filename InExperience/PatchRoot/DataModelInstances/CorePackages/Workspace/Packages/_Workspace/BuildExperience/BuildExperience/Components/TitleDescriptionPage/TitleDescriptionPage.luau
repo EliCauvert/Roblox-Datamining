@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -21,11 +24,11 @@ local InputSize = FoundationModule.Enums.InputSize
 local Action = ConfigurationActionTelemetryModule.Action
 local FailureReason = ConfigurationActionTelemetryModule.FailureReason
 
-local function _(Logged, Title, Description): boolean
+local function isSameText(Logged, Title, Description): boolean --[[ Line: 46 | Recovered 1 call inlined by the compiler ]]
 	return Logged ~= nil and (Logged.title == Title and Logged.description == Description)
 end
 
-local _ = function(Logged, Title, Description)
+local function getSaveParameters(Logged, Title, Description)
 	-- upvalues: ConfigurationActionTelemetryModule (copy)
 	return {
 		changedFields = ConfigurationActionTelemetryModule.getChangedFields(Title ~= Logged.title, Description ~= Logged.description)
@@ -33,13 +36,13 @@ local _ = function(Logged, Title, Description)
 end
 
 local function logSaveSuccess(UseRefResult, UniverseId, Title, Description)
-	-- upvalues: ConfigurationActionTelemetryModule (copy), Action (copy)
+	-- upvalues: ConfigurationActionTelemetryModule (copy), Action (copy), isSameText (copy)
 	local Current = UseRefResult.current
 	
 	if Current.loggedSuccess then
 		local Logged = Current.logged
 		
-		if Logged ~= nil and (Logged.title == Title and Logged.description == Description) then return end
+		if isSameText(Logged, Title, Description) then return end
 	end
 	local Saved = Current.saved
 	ConfigurationActionTelemetryModule.sendSuccess(Action.ExperienceDetailsSave, { universeId = UniverseId }, nil, {
@@ -64,8 +67,6 @@ local function logSaveFailure(UseRefResult, UniverseId, Title, Description, p1)
 			saved = Current.saved,
 			logged = { title = Title, description = Description }
 		}
-		
-		return
 	end
 end
 
@@ -125,6 +126,11 @@ local function TitleDescriptionPage(p1)
 		-- upvalues: UseResult (copy)
 		return UseResult
 	end, { UseResult })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseResult (copy), p1 (copy)
+		UseResult()
+		p1.onBack()
+	end, { p1.onBack, UseResult })
 	
 	return ReactModule.createElement(View, {
 		LayoutOrder = p1.layoutOrder,
@@ -143,11 +149,7 @@ local function TitleDescriptionPage(p1)
 				LayoutOrder = 1,
 				isCircular = true,
 				icon = IconName.ArrowLargeLeft,
-				onActivated = ReactModule.useCallback(function()
-					-- upvalues: UseResult (copy), p1 (copy)
-					UseResult()
-					p1.onBack()
-				end, { p1.onBack, UseResult }),
+				onActivated = UseResult1,
 				size = InputSize.Medium,
 				variant = ButtonVariant.Utility,
 				testId = `{TestId}-back`
@@ -213,6 +215,45 @@ local function TitleDescriptionSavePage(p1)
 		-- upvalues: p1 (copy)
 		p1.onBack()
 	end, { p1.onBack })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: p1 (copy), UseBindingResult (copy), UseBindingResult1 (copy), TitleText (copy), DescriptionText (copy), UseResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), GameConfigurationActionsModule (upval), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), logSaveSuccess (upval), UseRefResult (copy), logSaveFailure (upval)
+		local UniverseId = p1.universeId
+		local Value = UseBindingResult:getValue()
+		local Value1 = UseBindingResult1:getValue()
+		
+		if UniverseId == nil or Value == TitleText and Value1 == DescriptionText then
+			UseResult()
+			
+			return
+		end
+		UseStateResult2(true)
+		UseStateResult2_1(false)
+		local UpdateTitleDescriptionResult = GameConfigurationActionsModule.updateTitleDescription(UniverseId, Value, Value1)
+		
+		if FFlagBuildExperienceActionOutcomeTelemetryModule then
+			UpdateTitleDescriptionResult = UpdateTitleDescriptionResult:andThen(function()
+				-- upvalues: logSaveSuccess (upval), UseRefResult (upval), UniverseId (copy), Value (copy), Value1 (copy)
+				logSaveSuccess(UseRefResult, UniverseId, Value, Value1)
+			end)
+		end
+		UpdateTitleDescriptionResult:andThen(function()
+			-- upvalues: UseStateResult2 (upval), UseResult (upval)
+			UseStateResult2(false)
+			UseResult()
+		end):catch(function(Err)
+			-- upvalues: FFlagBuildExperienceActionOutcomeTelemetryModule (upval), logSaveFailure (upval), UseRefResult (upval), UniverseId (copy), Value (copy), Value1 (copy), UseStateResult2 (upval), UseStateResult2_1 (upval)
+			warn(`[BuildExperience] Failed to save title and description: {tostring(Err)}`)
+			
+			if FFlagBuildExperienceActionOutcomeTelemetryModule then
+				logSaveFailure(UseRefResult, UniverseId, Value, Value1, Err)
+			end
+			UseStateResult2(false)
+			UseStateResult2_1(true)
+		end)
+	end, {
+		UseResult, UseBindingResult, UseBindingResult1, TitleText, DescriptionText,
+		p1.universeId
+	})
 	
 	return ReactModule.createElement(OverflowMenuPageShellModule, {
 		layoutOrder = p1.layoutOrder,
@@ -265,45 +306,7 @@ local function TitleDescriptionSavePage(p1)
 				Save = ReactModule.createElement(Button, {
 					LayoutOrder = 2,
 					isLoading = UseStateResult,
-					onActivated = ReactModule.useCallback(function()
-						-- upvalues: p1 (copy), UseBindingResult (copy), UseBindingResult1 (copy), TitleText (copy), DescriptionText (copy), UseResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), GameConfigurationActionsModule (upval), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), logSaveSuccess (upval), UseRefResult (copy), logSaveFailure (upval)
-						local UniverseId = p1.universeId
-						local Value = UseBindingResult:getValue()
-						local Value1 = UseBindingResult1:getValue()
-						
-						if UniverseId == nil or Value == TitleText and Value1 == DescriptionText then
-							UseResult()
-							
-							return
-						end
-						UseStateResult2(true)
-						UseStateResult2_1(false)
-						local UpdateTitleDescriptionResult = GameConfigurationActionsModule.updateTitleDescription(UniverseId, Value, Value1)
-						
-						if FFlagBuildExperienceActionOutcomeTelemetryModule then
-							UpdateTitleDescriptionResult = UpdateTitleDescriptionResult:andThen(function()
-								-- upvalues: logSaveSuccess (upval), UseRefResult (upval), UniverseId (copy), Value (copy), Value1 (copy)
-								logSaveSuccess(UseRefResult, UniverseId, Value, Value1)
-							end)
-						end
-						UpdateTitleDescriptionResult:andThen(function()
-							-- upvalues: UseStateResult2 (upval), UseResult (upval)
-							UseStateResult2(false)
-							UseResult()
-						end):catch(function(Err)
-							-- upvalues: FFlagBuildExperienceActionOutcomeTelemetryModule (upval), logSaveFailure (upval), UseRefResult (upval), UniverseId (copy), Value (copy), Value1 (copy), UseStateResult2 (upval), UseStateResult2_1 (upval)
-							warn(`[BuildExperience] Failed to save title and description: {tostring(Err)}`)
-							
-							if FFlagBuildExperienceActionOutcomeTelemetryModule then
-								logSaveFailure(UseRefResult, UniverseId, Value, Value1, Err)
-							end
-							UseStateResult2(false)
-							UseStateResult2_1(true)
-						end)
-					end, {
-						UseResult, UseBindingResult, UseBindingResult1, TitleText, DescriptionText,
-						p1.universeId
-					}),
+					onActivated = UseResult1,
 					size = InputSize.Small,
 					testId = `{TestId}-save`,
 					text = UseLocalizationResult.save,

@@ -1,52 +1,58 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local _ = require(SduiCoreSystem.Parent.ServiceContractsProto)
 local SduiActionTypeModule = require(SduiCoreSystem.SduiActionType)
 local SduiComponentTypeModule = require(SduiCoreSystem.SduiComponentType)
 local SduiDataBindingContentTypeModule = require(SduiCoreSystem.ClientBinding.SduiDataBindingContentType)
 local SnakeToCamelFunction = require(SduiCoreSystem.ClientBinding.SduiDataBinderTransformUtils).snakeToCamel
-local config = {
+local SizeConstraintRelativeConfig = {
 	AUTOMATIC_SIZE_XY = "XY",
 	SIZE_CONSTRAINT_RELATIVE_XY = "RelativeXY",
 	SIZE_CONSTRAINT_RELATIVE_XX = "RelativeXX",
 	SIZE_CONSTRAINT_RELATIVE_YY = "RelativeYY"
 }
-local t = {}
+local T = {}
 
 local function convertToLuaEnum(Text: string, Text1, p1): string
 	local Match: string? = string.match(Text, "^" .. Text1 .. "(.*)")
 	
-	if Match then
-		local L: string = Match:lower():gsub("_(%l)", function(Text: string): string
-			return Text:upper()
-		end)
-		
-		return if p1 then L:gsub("^%l", string.upper) else L
-	else
+	if not Match then
 		return Text
+	end
+	local L: string = Match:lower():gsub("_(%l)", function(Text: string): string
+		return Text:upper()
+	end)
+	
+	if p1 then
+		return L:gsub("^%l", string.upper)
+	else
+		return L
 	end
 end
 
 return {
 	mapProtoEnumFormatToLua = function(Key, p1, p2)
-		-- upvalues: config (copy), convertToLuaEnum (copy)
-		local Entry = config[Key]
+		-- upvalues: SizeConstraintRelativeConfig (copy), convertToLuaEnum (copy)
+		local SizeConstraintRelativeSetting = SizeConstraintRelativeConfig[Key]
 		
-		if not Entry then
-			Entry = convertToLuaEnum(Key, p1, p2)
-			config[Key] = Entry
+		if not SizeConstraintRelativeSetting then
+			SizeConstraintRelativeSetting = convertToLuaEnum(Key, p1, p2)
+			SizeConstraintRelativeConfig[Key] = SizeConstraintRelativeSetting
 		end
-		return Entry
+		return SizeConstraintRelativeSetting
 	end,
 	mapLuaEnumFormatToProto = function(Text: string, Text1, p1)
-		-- upvalues: t (copy)
+		-- upvalues: T (copy)
 		local Text2 = Text1 .. Text
-		local Entry = t[Text2]
+		local Entry = T[Text2]
 		
 		if Entry == false then
 			return nil
 		elseif Entry == nil then
 			local FromNameResult = p1.fromName(Text1 .. string.upper((Text:gsub("(%l)(%u)", "%1_%2"))))
-			t[Text2] = FromNameResult or false
+			T[Text2] = FromNameResult or false
 			
 			return FromNameResult
 		else
@@ -54,71 +60,71 @@ return {
 		end
 	end,
 	mapUiComponentTypeToLua = function(Key)
-		-- upvalues: config (copy), convertToLuaEnum (copy), SduiComponentTypeModule (copy)
+		-- upvalues: SizeConstraintRelativeConfig (copy), convertToLuaEnum (copy), SduiComponentTypeModule (copy)
 		if Key == nil then
 			return nil
 		end
-		local Entry = config[Key]
+		local SizeConstraintRelativeSetting = SizeConstraintRelativeConfig[Key]
 		
-		if not Entry then
-			Entry = convertToLuaEnum(Key, "UI_COMPONENT_TYPE_", true)
-			config[Key] = Entry
+		if not SizeConstraintRelativeSetting then
+			SizeConstraintRelativeSetting = convertToLuaEnum(Key, "UI_COMPONENT_TYPE_", true)
+			SizeConstraintRelativeConfig[Key] = SizeConstraintRelativeSetting
 		end
-		return if SduiComponentTypeModule[Entry] then SduiComponentTypeModule[Entry] else nil
+		return if SduiComponentTypeModule[SizeConstraintRelativeSetting] then SduiComponentTypeModule[SizeConstraintRelativeSetting] else nil
 	end,
 	mapHydrationContentTypeToLua = function(Text: string)
-		-- upvalues: config (copy), SduiDataBindingContentTypeModule (copy)
+		-- upvalues: SizeConstraintRelativeConfig (copy), SduiDataBindingContentTypeModule (copy)
 		if Text == nil then
 			return nil
 		end
-		local Entry = config[Text]
+		local SizeConstraintRelativeSetting = SizeConstraintRelativeConfig[Text]
 		
-		if not Entry then
+		if not SizeConstraintRelativeSetting then
 			local Match: string? = string.match(Text, "^HYDRATION_CONTENT_TYPE_(.*)")
-			Entry = if Match then Match:lower():gsub("_(%l)", function(Text: string): string
+			SizeConstraintRelativeSetting = if Match then Match:lower():gsub("_(%l)", function(Text: string): string
 				return Text:upper()
 			end) else Text
-			config[Text] = Entry
+			SizeConstraintRelativeConfig[Text] = SizeConstraintRelativeSetting
 		end
-		return if SduiDataBindingContentTypeModule[Entry] then SduiDataBindingContentTypeModule[Entry] else nil
+		return if SduiDataBindingContentTypeModule[SizeConstraintRelativeSetting] then SduiDataBindingContentTypeModule[SizeConstraintRelativeSetting] else nil
 	end,
 	mapActionTypeToLua = function(Key)
-		-- upvalues: config (copy), convertToLuaEnum (copy), SduiActionTypeModule (copy)
+		-- upvalues: SizeConstraintRelativeConfig (copy), convertToLuaEnum (copy), SduiActionTypeModule (copy)
 		if Key == nil then
 			return nil
 		end
-		local Entry = config[Key]
+		local SizeConstraintRelativeSetting = SizeConstraintRelativeConfig[Key]
 		
-		if not Entry then
-			Entry = convertToLuaEnum(Key, "ACTION_TYPE_", true)
-			config[Key] = Entry
+		if not SizeConstraintRelativeSetting then
+			SizeConstraintRelativeSetting = convertToLuaEnum(Key, "ACTION_TYPE_", true)
+			SizeConstraintRelativeConfig[Key] = SizeConstraintRelativeSetting
 		end
-		return if SduiActionTypeModule[Entry] then SduiActionTypeModule[Entry] else nil
+		return if SduiActionTypeModule[SizeConstraintRelativeSetting] then SduiActionTypeModule[SizeConstraintRelativeSetting] else nil
 	end,
 	mapPropName = function(Key)
-		-- upvalues: config (copy), SnakeToCamelFunction (copy)
+		-- upvalues: SizeConstraintRelativeConfig (copy), SnakeToCamelFunction (copy)
 		if Key == nil then
 			return nil
 		end
 		if typeof(Key) == "number" then
 			return Key
 		end
-		local Entry = config[Key]
+		local SizeConstraintRelativeSetting = SizeConstraintRelativeConfig[Key]
 		
-		if not Entry then
-			Entry = SnakeToCamelFunction(Key)
-			config[Key] = Entry
+		if not SizeConstraintRelativeSetting then
+			SizeConstraintRelativeSetting = SnakeToCamelFunction(Key)
+			SizeConstraintRelativeConfig[Key] = SizeConstraintRelativeSetting
 		end
-		return Entry
+		return SizeConstraintRelativeSetting
 	end,
 	camelCaseKeys = function(List)
-		-- upvalues: config (copy), SnakeToCamelFunction (copy)
+		-- upvalues: SizeConstraintRelativeConfig (copy), SnakeToCamelFunction (copy)
 		if type(List) ~= "table" then
 			return List
 		end
-		local t = {}
+		local T = {}
 		
-		for i, value in List do
+		for i, Value in List do
 			local i1 = nil
 			if type(i) == "string" then
 				if i == nil then
@@ -126,32 +132,36 @@ return {
 				elseif typeof(i) == "number" then
 					i1 = i
 				else
-					local Entry = config[i]
+					local SizeConstraintRelativeSetting = SizeConstraintRelativeConfig[i]
 					
-					if not Entry then
-						Entry = SnakeToCamelFunction(i)
-						config[i] = Entry
+					if not SizeConstraintRelativeSetting then
+						SizeConstraintRelativeSetting = SnakeToCamelFunction(i)
+						SizeConstraintRelativeConfig[i] = SizeConstraintRelativeSetting
 					end
-					i1 = Entry
+					i1 = SizeConstraintRelativeSetting
 				end
 			else
 				i1 = i
 			end
-			t[i1] = value
+			T[i1] = Value
 		end
-		return t
+		return T
 	end,
 	mapProtoEngineEnumToLua = function(Key, p1, Callback)
-		-- upvalues: config (copy), convertToLuaEnum (copy)
+		-- upvalues: SizeConstraintRelativeConfig (copy), convertToLuaEnum (copy)
 		if Key == nil then
 			return nil
 		end
-		local Entry = config[Key]
+		local SizeConstraintRelativeSetting = SizeConstraintRelativeConfig[Key]
 		
-		if not Entry then
-			Entry = convertToLuaEnum(Key, p1, true)
-			config[Key] = Entry
+		if not SizeConstraintRelativeSetting then
+			SizeConstraintRelativeSetting = convertToLuaEnum(Key, p1, true)
+			SizeConstraintRelativeConfig[Key] = SizeConstraintRelativeSetting
 		end
-		return if Entry then Callback(Entry) else nil
+		if SizeConstraintRelativeSetting then
+			return Callback(SizeConstraintRelativeSetting)
+		else
+			return nil
+		end
 	end
 }

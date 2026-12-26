@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local LocalizationModule = require(Parent.Localization)
 local RoactNavigationModule = require(Parent.RoactNavigation)
@@ -16,10 +19,10 @@ return function(p1)
 	local UseLocalizationResult = UseLocalizationFunction(ScreenTitlesModule)
 	local Chips = {}
 	
-	for _, route in Routes do
+	for _, Route in Routes do
 		table.insert(Chips, {
-			id = route.key,
-			text = UseLocalizationResult[route.routeName]
+			id = Route.key,
+			text = UseLocalizationResult[Route.routeName]
 		})
 	end
 	return ReactModule.createElement(ChipsLayoutModule, {
@@ -27,9 +30,9 @@ return function(p1)
 		activeChipId = ActiveRouteModule.key,
 		onChipActivated = ReactModule.useCallback(function(Key)
 			-- upvalues: Routes (copy), p1 (copy)
-			for _, route in Routes do
-				if route.key == Key then
-					p1.navigation.navigate(route.routeName)
+			for _, Route in Routes do
+				if Route.key == Key then
+					p1.navigation.navigate(Route.routeName)
 					break
 				end
 			end

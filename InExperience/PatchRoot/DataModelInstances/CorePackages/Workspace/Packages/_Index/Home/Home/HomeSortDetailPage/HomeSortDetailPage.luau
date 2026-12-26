@@ -1,4 +1,7 @@
-﻿local Home = script:FindFirstAncestor("Home")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local Home = script:FindFirstAncestor("Home")
 local Parent = Home.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
@@ -22,16 +25,16 @@ local UsePageScopeRefFunction = SduiSharedUtilitiesModule.usePageScopeRef
 local UseUiStatusFunction = SduiSharedUtilitiesModule.useUiStatus
 local FFlagLuaAppSduiHomeSortDetailPageContext = require(Parent.SharedFlags).FFlagLuaAppSduiHomeSortDetailPageContext
 
-local function _(p1, p2)
+local function getFromPropsOrNavigationParams(p1, p2) --[[ Line: 48 | Recovered 3 calls inlined by the compiler ]]
 	return p1[p2] or p1.navigation and p1.navigation.getParam(p2)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: GetHomeSortDetailPageKeyModule (copy), UseInputDataFunction (copy), HomeConstantsModule (copy), UseUiStatusFunction (copy), ReactModule (copy), UsePageScopeRefFunction (copy), SduiSharedUtilitiesModule (copy), HomeSortDetailScopeFieldsModule (copy), SduiSurfaceLoadTimeTracker (copy), HomeSortDetailConstantsModule (copy), LoggingProtocolModule (copy), SortDeeplinkFailureCounter (copy), FetchHomePageModule (copy), UiStatus (copy), BuildHomeSortDetailPageEntryModule (copy), FetchHomeSortDetailModule (copy), RefreshHomePageModule (copy), SduiPageWrapperEntryPoint (copy), FFlagLuaAppSduiHomeSortDetailPageContext (copy), AppPage (copy)
-	local SortId = p1.sortId or p1.navigation and p1.navigation.getParam("sortId")
-	local SortIndex = p1.sortIndex or p1.navigation and p1.navigation.getParam("sortIndex")
+	-- upvalues: GetHomeSortDetailPageKeyModule (copy), UseInputDataFunction (copy), HomeConstantsModule (copy), UseUiStatusFunction (copy), ReactModule (copy), UsePageScopeRefFunction (copy), SduiSharedUtilitiesModule (copy), HomeSortDetailScopeFieldsModule (copy), SduiSurfaceLoadTimeTracker (copy), HomeSortDetailConstantsModule (copy), LoggingProtocolModule (copy), SortDeeplinkFailureCounter (copy), FetchHomePageModule (copy), UiStatus (copy), BuildHomeSortDetailPageEntryModule (copy), FetchHomeSortDetailModule (copy), RefreshHomePageModule (copy), SduiPageWrapperEntryPoint (copy), FFlagLuaAppSduiHomeSortDetailPageContext (copy), AppPage (copy), getFromPropsOrNavigationParams (copy)
+	local SortId = getFromPropsOrNavigationParams(p1, "sortId")
+	local SortIndex = getFromPropsOrNavigationParams(p1, "sortIndex")
 	local HomeSortDetailPageKeyModule = GetHomeSortDetailPageKeyModule(SortId, SortIndex)
-	local PageTimer = p1.pageTimer or p1.navigation and p1.navigation.getParam("pageTimer")
+	local PageTimer = getFromPropsOrNavigationParams(p1, "pageTimer")
 	local UseInputDataResult = UseInputDataFunction(HomeConstantsModule.ConfigKey, HomeConstantsModule.ContentIdentifier)
 	local UseUiStatusResult = UseUiStatusFunction(HomeConstantsModule.ConfigKey)
 	local UseUiStatusResult1 = UseUiStatusFunction(HomeSortDetailPageKeyModule)
@@ -105,9 +108,10 @@ return ReactModule.memo(function(p1)
 			return
 		end
 		if UseUiStatusResult1 ~= UiStatus.Resolved or UseUiStatusResult ~= UiStatus.Resolved or UseInputDataResult == nil or SortId == nil then return end
+		local HomeSortDetailPageEntryModule = BuildHomeSortDetailPageEntryModule(SortId, SortIndex)
 		local HasRootConfig = SduiSharedUtilitiesModule.getSduiApiStore().getRootConfig(HomeSortDetailPageKeyModule, false) ~= nil
 		
-		if BuildHomeSortDetailPageEntryModule(SortId, SortIndex) == nil or not HasRootConfig then
+		if HomeSortDetailPageEntryModule == nil or not HasRootConfig then
 			UseResult("InvalidSort")
 		end
 	end, {
@@ -138,15 +142,19 @@ return ReactModule.memo(function(p1)
 		end
 	end, { SortId })
 	
-	return if SortId == nil then nil else ReactModule.createElement(SduiPageWrapperEntryPoint, {
-		appPage = FFlagLuaAppSduiHomeSortDetailPageContext and p1.pageContext or AppPage.Home,
-		routeName = AppPage.GamesList,
-		configKey = HomeSortDetailPageKeyModule,
-		contentIdentifier = HomeSortDetailConstantsModule.Identifier,
-		pageTimer = UseMemoResult,
-		refresh = UseResult1,
-		additionalAnalyticsData = { pageContext = p1.pageContext or AppPage.Home },
-		pageTopPadding = p1.pageTopPadding,
-		backgroundStyle = p1.backgroundStyle
-	})
+	if SortId == nil then
+		return nil
+	else
+		return ReactModule.createElement(SduiPageWrapperEntryPoint, {
+			appPage = FFlagLuaAppSduiHomeSortDetailPageContext and p1.pageContext or AppPage.Home,
+			routeName = AppPage.GamesList,
+			configKey = HomeSortDetailPageKeyModule,
+			contentIdentifier = HomeSortDetailConstantsModule.Identifier,
+			pageTimer = UseMemoResult,
+			refresh = UseResult1,
+			additionalAnalyticsData = { pageContext = p1.pageContext or AppPage.Home },
+			pageTopPadding = p1.pageTopPadding,
+			backgroundStyle = p1.backgroundStyle
+		})
+	end
 end)

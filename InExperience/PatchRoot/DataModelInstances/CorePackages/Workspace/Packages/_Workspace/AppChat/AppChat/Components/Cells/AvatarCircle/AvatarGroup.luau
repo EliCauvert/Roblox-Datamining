@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local ReactModule = require(AppChat.Parent.React)
 local FrameModule = require(AppChat.Components.Common.Frame)
 local UIListLayoutModule = require(AppChat.Components.Common.UIListLayout)
@@ -11,10 +14,10 @@ return function(Frame)
 	local Value = CountThumbnails / 2
 	local Value1 = CountThumbnails % 2 == 0 and Value or math.floor(Value)
 	local CountThumbnailsDelta = CountThumbnails - Value1
-	local t = {}
-	local t1 = {}
+	local T = {}
+	local T1 = {}
 	
-	for LayoutOrder, thumbnail in Frame.thumbnails do
+	for LayoutOrder, Thumbnail in Frame.thumbnails do
 		local XScale = 0
 		local Element = nil
 		local _UDim2 = nil
@@ -22,7 +25,7 @@ return function(Frame)
 		
 		if LayoutOrder <= Value1 then
 			_UDim2 = UDim2.new(1 / Value1, 0, 1 / Value1, 0)
-			Elements = t
+			Elements = T
 			
 			if CountThumbnails == 3 then
 				XScale = 0.125
@@ -45,7 +48,7 @@ return function(Frame)
 			})
 		else
 			_UDim2 = UDim2.new(1 / CountThumbnailsDelta, 0, 1 / CountThumbnailsDelta, 0)
-			Elements = t1
+			Elements = T1
 			
 			if CountThumbnails == 2 then
 				XScale = -0.125
@@ -74,7 +77,7 @@ return function(Frame)
 				Size = UDim2.fromScale(1, 1),
 				Position = UDim2.new(XScale, 0, 0, 0)
 			}, {
-				headshot = ReactModule.createElement(AvatarThumbnailModule, { thumbnail = thumbnail })
+				headshot = ReactModule.createElement(AvatarThumbnailModule, { thumbnail = Thumbnail })
 			}),
 			borderObject = Element
 		})
@@ -99,7 +102,7 @@ return function(Frame)
 			}, {
 				elementContainer = ReactModule.createElement(FrameModule, { Size = UDim2.fromScale(1, 1) }, {
 					layout = ReactModule.createElement(UIListLayoutModule, { HorizontalAlignment = Enum.HorizontalAlignment.Right })
-				}, t)
+				}, T)
 			}),
 			right = ReactModule.createElement(FrameModule, {
 				Size = UDim2.new(1, -1, 1, 0),
@@ -107,7 +110,7 @@ return function(Frame)
 			}, {
 				elementContainer = ReactModule.createElement(FrameModule, { Size = UDim2.fromScale(1, 1) }, {
 					layout = ReactModule.createElement(UIListLayoutModule, { HorizontalAlignment = Enum.HorizontalAlignment.Left })
-				}, t1)
+				}, T1)
 			})
 		})
 	})

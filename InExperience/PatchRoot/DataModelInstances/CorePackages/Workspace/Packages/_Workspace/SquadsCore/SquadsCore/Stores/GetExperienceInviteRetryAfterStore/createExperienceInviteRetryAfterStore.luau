@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SquadsCore").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("SquadsCore").Parent
 local _ = require(Parent.Signals)
 local CreateSessionScopedSignalFunction = require(Parent.SignalsUtils).createSessionScopedSignal
 
@@ -17,7 +20,7 @@ return function(p1)
 	local SessionScopedSignal, SessionScopedSignal2 = CreateSessionScopedSignalFunction(nil)
 	local Callback: (() -> ())? = nil
 	
-	local function _()
+	local function v7() --[[ Line: 54 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Callback (ref)
 		if Callback then
 			Callback()
@@ -28,15 +31,10 @@ return function(p1)
 	return {
 		getBlockedSquadId = SessionScopedSignal,
 		block = function(p2, p3: number)
-			-- upvalues: Callback (ref), SessionScopedSignal2 (copy), Schedule (copy)
-			if Callback then
-				Callback()
-				Callback = nil
-			end
+			-- upvalues: Callback (ref), SessionScopedSignal2 (copy), Schedule (copy), v7 (copy)
+			v7()
 			if p3 <= 0 then
 				SessionScopedSignal2(nil)
-				
-				return
 			else
 				SessionScopedSignal2(p2)
 				Callback = Schedule(p3, function()
@@ -47,12 +45,9 @@ return function(p1)
 			end
 		end,
 		unblock = function(p2)
-			-- upvalues: SessionScopedSignal (copy), Callback (ref), SessionScopedSignal2 (copy)
+			-- upvalues: SessionScopedSignal (copy), Callback (ref), SessionScopedSignal2 (copy), v7 (copy)
 			if p2 ~= nil and SessionScopedSignal(false) ~= p2 then return end
-			if Callback then
-				Callback()
-				Callback = nil
-			end
+			v7()
 			SessionScopedSignal2(nil)
 		end
 	}

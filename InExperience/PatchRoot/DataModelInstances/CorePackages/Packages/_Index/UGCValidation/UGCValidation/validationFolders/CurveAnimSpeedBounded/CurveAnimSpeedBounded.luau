@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -20,37 +23,37 @@ local function validateCurveAnimClip(p1, p2)
 	-- upvalues: GetFIntUGCValidateMaxAnimationFPSModule (copy), GetFStringUGCValidationMaxAnimationDeltasModule (copy), ErrorSourceStringsModule (copy)
 	local FullName = p2.animation and p2.animation:GetFullName()
 	local AnimFrames = p2.animFrames
-	local v1 = 1 / GetFIntUGCValidateMaxAnimationFPSModule()
-	local v2 = v1 / 0.03333333333333333
-	local ScaledAsNumberResult = GetFStringUGCValidationMaxAnimationDeltasModule.asNumber() * v2
+	local A = 1 / GetFIntUGCValidateMaxAnimationFPSModule()
+	local B = A / 1 / 30
+	local ScaledAsNumberResult = GetFStringUGCValidationMaxAnimationDeltasModule.asNumber() * B
 	local ScaledAsNumberResult1 = GetFStringUGCValidationMaxAnimationDeltasModule.asNumber() * 30
-	local t = {}
+	local T = {}
+	local Distance = nil
 	
-	for i, animFrame in AnimFrames do
-		local Distance = nil
-		for BodyPart, value in animFrame do
-			local Entry = t[BodyPart]
+	for i, AnimFrame in AnimFrames do
+		for BodyPart, Value in AnimFrame do
+			local Entry = T[BodyPart]
 			
 			if Entry then
-				Distance = (value.Position - Entry.Position).Magnitude
+				Distance = (Value.Position - Entry.Position).Magnitude
 				
 				if ScaledAsNumberResult < Distance then
-					local config = {
-						time = string.format("%.2f", (i - 1) * v1),
+					local Data = {
+						time = string.format("%.2f", (i - 1) * A),
 						bodyPart = BodyPart,
-						speed = string.format("%.2f", Distance / v2 * 30),
+						speed = string.format("%.2f", Distance / B * 30),
 						maxSpeed = string.format("%.2f", ScaledAsNumberResult1)
 					}
 					
 					if FullName then
-						config.animationName = FullName
+						Data.animationName = FullName
 					end
-					p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_SpeedTooFast, config, p2.animation)
+					p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_SpeedTooFast, Data, p2.animation)
 					break
 				end
 			end
 		end
-		t = animFrame
+		T = AnimFrame
 	end
 end
 
@@ -61,8 +64,8 @@ return {
 	prereqTests = PrereqTests,
 	run = function(p3, p4)
 		-- upvalues: validateCurveAnimClip (copy)
-		for _, curveAnimComputedFrame in p4.curveAnimComputedFrames do
-			validateCurveAnimClip(p3, curveAnimComputedFrame)
+		for _, CurveAnimComputedFrame in p4.curveAnimComputedFrames do
+			validateCurveAnimClip(p3, CurveAnimComputedFrame)
 		end
 	end
 }

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(Parent.DataHydration.DeveloperProduct)
 local DeveloperSubscriptionModule = require(Parent.DataHydration.DeveloperSubscription)
@@ -9,37 +12,37 @@ local MapDeveloperProductsToMonetizationProductsModule = require(script.Parent.m
 local CurrencyType = DeveloperSubscriptionModule.CurrencyType
 local ProductStatusType = DeveloperSubscriptionModule.ProductStatusType
 
-local function _(p1, p2): string
+local function identity(p1, p2): string
 	return `{p1}:{p2}`
 end
 
-local _ = function(p1, p2)
+local function robuxPrice(p1, p2)
 	return if p1 == nil then p2 else tostring(p1), p1 ~= nil
 end
 
 local function mapGamePasses(GamePasses, p1, List)
 	-- upvalues: FFlagBuildExperienceMonetizationKindRegionalPricingModule (copy), GamePassConfigModule (copy)
 	if GamePasses == nil then return end
-	for _, gamePass in GamePasses.gamePasses do
-		local Text = tostring(gamePass.gamePassId)
-		local DefaultPriceInRobux = if gamePass.priceInformation == nil then nil else gamePass.priceInformation.defaultPriceInRobux
+	for _, GamePass in GamePasses.gamePasses do
+		local Text = tostring(GamePass.gamePassId)
+		local DefaultPriceInRobux = if GamePass.priceInformation == nil then nil else GamePass.priceInformation.defaultPriceInRobux
 		local PriceUnavailable = p1.priceUnavailable
 		table.insert(List, {
 			productKind = "GamePass",
 			canManage = false,
 			id = Text,
 			identity = `GamePass:{Text}`,
-			name = gamePass.name or p1.gamePassType,
+			name = GamePass.name or p1.gamePassType,
 			price = if DefaultPriceInRobux == nil then PriceUnavailable else tostring(DefaultPriceInRobux),
 			priceInRobux = DefaultPriceInRobux,
 			showRobuxIcon = DefaultPriceInRobux ~= nil,
-			isForSale = gamePass.isForSale == true,
-			isManagedPricingEnabled = if FFlagBuildExperienceMonetizationKindRegionalPricingModule then GamePassConfigModule.isManagedPricingEnabled(gamePass) == true else nil,
-			isArchived = gamePass.isArchived,
+			isForSale = GamePass.isForSale == true,
+			isManagedPricingEnabled = if FFlagBuildExperienceMonetizationKindRegionalPricingModule then GamePassConfigModule.isManagedPricingEnabled(GamePass) == true else nil,
+			isArchived = GamePass.isArchived,
 			kind = p1.gamePassType,
-			saleStatus = if gamePass.isForSale == true then p1.onSale else p1.offSale,
-			image = if gamePass.iconAssetId == nil then nil else `rbxassetid://{gamePass.iconAssetId}`,
-			description = gamePass.description or ""
+			saleStatus = if GamePass.isForSale == true then p1.onSale else p1.offSale,
+			image = if GamePass.iconAssetId == nil then nil else `rbxassetid://{GamePass.iconAssetId}`,
+			description = GamePass.description or ""
 		})
 	end
 end
@@ -47,26 +50,26 @@ end
 local function mapSubscriptions(Subscriptions, p2, List)
 	-- upvalues: CurrencyType (copy), ProductStatusType (copy)
 	if Subscriptions == nil then return end
-	for _, developerSubscription in Subscriptions.developerSubscriptions do
-		local PriceInRobux = if developerSubscription.currencyType == CurrencyType.Robux then developerSubscription.priceInRobux else nil
+	for _, DeveloperSubscription in Subscriptions.developerSubscriptions do
+		local PriceInRobux = if DeveloperSubscription.currencyType == CurrencyType.Robux then DeveloperSubscription.priceInRobux else nil
 		local PriceUnavailable = p2.priceUnavailable
 		local PriceUnavailable1 = if PriceInRobux == nil then PriceUnavailable else tostring(PriceInRobux)
-		local IsProductStatusTypeMatch = if developerSubscription.productStatusType == nil then nil else developerSubscription.productStatusType == ProductStatusType.Active
+		local IsProductStatusTypeMatch = if DeveloperSubscription.productStatusType == nil then nil else DeveloperSubscription.productStatusType == ProductStatusType.Active
 		table.insert(List, {
 			productKind = "Subscription",
 			canManage = false,
-			id = developerSubscription.id,
-			identity = `Subscription:{developerSubscription.id}`,
-			name = developerSubscription.name or p2.subscriptionType,
+			id = DeveloperSubscription.id,
+			identity = `Subscription:{DeveloperSubscription.id}`,
+			name = DeveloperSubscription.name or p2.subscriptionType,
 			price = PriceUnavailable1,
 			priceInRobux = PriceInRobux,
 			showRobuxIcon = PriceInRobux ~= nil,
 			isForSale = IsProductStatusTypeMatch,
-			isImmutable = developerSubscription.productStatusType == ProductStatusType.ToBeActivated or developerSubscription.productStatusType == ProductStatusType.ToBeDeactivated,
+			isImmutable = DeveloperSubscription.productStatusType == ProductStatusType.ToBeActivated or DeveloperSubscription.productStatusType == ProductStatusType.ToBeDeactivated,
 			kind = p2.subscriptionType,
 			saleStatus = if IsProductStatusTypeMatch == nil then nil elseif IsProductStatusTypeMatch then p2.onSale else p2.offSale,
-			image = if developerSubscription.imageAssetId == nil then nil else `rbxassetid://{developerSubscription.imageAssetId}`,
-			description = developerSubscription.description or ""
+			image = if DeveloperSubscription.imageAssetId == nil then nil else `rbxassetid://{DeveloperSubscription.imageAssetId}`,
+			description = DeveloperSubscription.description or ""
 		})
 	end
 end
@@ -81,11 +84,11 @@ return function(p3, p4)
 		offSale = p4.offSale
 	})
 	
-	for _, value in MapDeveloperProductsToMonetizationProductsModuleResult do
-		value.identity = `DeveloperProduct:{value.id}`
-		value.productKind = "DeveloperProduct"
-		value.canManage = true
-		value.showRobuxIcon = value.priceInRobux ~= nil
+	for _, Value in MapDeveloperProductsToMonetizationProductsModuleResult do
+		Value.identity = `DeveloperProduct:{Value.id}`
+		Value.productKind = "DeveloperProduct"
+		Value.canManage = true
+		Value.showRobuxIcon = Value.priceInRobux ~= nil
 	end
 	mapGamePasses(p3.gamePasses, p4, MapDeveloperProductsToMonetizationProductsModuleResult)
 	mapSubscriptions(p3.subscriptions, p4, MapDeveloperProductsToMonetizationProductsModuleResult)

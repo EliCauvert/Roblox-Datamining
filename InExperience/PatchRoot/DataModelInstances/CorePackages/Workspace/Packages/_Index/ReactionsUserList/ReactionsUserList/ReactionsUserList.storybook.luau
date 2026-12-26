@@ -1,4 +1,7 @@
-﻿local ReactionsUserList = script:FindFirstAncestor("ReactionsUserList")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local ReactionsUserList = script:FindFirstAncestor("ReactionsUserList")
 local Parent = ReactionsUserList.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -30,7 +33,7 @@ local function createStore()
 	}, { RoduxModule.thunkMiddleware })
 end
 
-local config = {
+local Data = {
 	state = { routeName = "appPage" },
 	isFocused = function(): boolean
 		return true
@@ -50,9 +53,9 @@ return {
 	roact = ReactModule,
 	reactRoblox = ReactRobloxModule,
 	mapStory = function(p1)
-		-- upvalues: ReactModule (copy), FoundationProvider (copy), ColorMode (copy), Device (copy), StyleLinkPortal (copy), LocalizationProvider (copy), EnUs (copy), RoactRoduxModule (copy), createStore (copy), RoactNavigationModule (copy), config (copy)
+		-- upvalues: ReactModule (copy), FoundationProvider (copy), ColorMode (copy), Device (copy), StyleLinkPortal (copy), LocalizationProvider (copy), EnUs (copy), RoactRoduxModule (copy), createStore (copy), RoactNavigationModule (copy), Data (copy)
 		return function(p2)
-			-- upvalues: ReactModule (upval), FoundationProvider (upval), ColorMode (upval), Device (upval), StyleLinkPortal (upval), LocalizationProvider (upval), EnUs (upval), RoactRoduxModule (upval), createStore (upval), RoactNavigationModule (upval), config (upval), p1 (copy)
+			-- upvalues: ReactModule (upval), FoundationProvider (upval), ColorMode (upval), Device (upval), StyleLinkPortal (upval), LocalizationProvider (upval), EnUs (upval), RoactRoduxModule (upval), createStore (upval), RoactNavigationModule (upval), Data (upval), p1 (copy)
 			local UseRefResult = ReactModule.useRef(nil)
 			
 			if UseRefResult.current == nil then
@@ -84,7 +87,7 @@ return {
 				StyleLink = ReactModule.createElement(StyleLinkPortal, { overlay = Current }),
 				Localization = ReactModule.createElement(LocalizationProvider, { localization = EnUs }, {
 					Store = ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = createStore() }, {
-						Navigation = ReactModule.createElement(RoactNavigationModule.Provider, { value = config }, { Story = ReactModule.createElement(p1, p2) })
+						Navigation = ReactModule.createElement(RoactNavigationModule.Provider, { value = Data }, { Story = ReactModule.createElement(p1, p2) })
 					})
 				})
 			})

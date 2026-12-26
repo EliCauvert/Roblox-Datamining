@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local TextService = game:GetService("TextService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -62,25 +65,25 @@ function LiveUpdateElement.init(p1)
 	
 	function p1.onLogWarningButton()
 		-- upvalues: MsgTypeNamesOrdered (upval), p1 (copy)
-		local t = {}
+		local T = {}
 		
-		for _, value in pairs(MsgTypeNamesOrdered) do
-			t[value] = false
+		for _, Value in pairs(MsgTypeNamesOrdered) do
+			T[Value] = false
 		end
-		t.Warning = true
-		p1.props.ClientLogData:setFilters(t)
+		T.Warning = true
+		p1.props.ClientLogData:setFilters(T)
 		p1.props.dispatchChangeTabClientLog()
 	end
 	
 	function p1.onLogErrorButton()
 		-- upvalues: MsgTypeNamesOrdered (upval), p1 (copy)
-		local t = {}
+		local T = {}
 		
-		for _, value in pairs(MsgTypeNamesOrdered) do
-			t[value] = false
+		for _, Value in pairs(MsgTypeNamesOrdered) do
+			T[Value] = false
 		end
-		t.Error = true
-		p1.props.ClientLogData:setFilters(t)
+		T.Error = true
+		p1.props.ClientLogData:setFilters(T)
 		p1.props.dispatchChangeTabClientLog()
 	end
 	

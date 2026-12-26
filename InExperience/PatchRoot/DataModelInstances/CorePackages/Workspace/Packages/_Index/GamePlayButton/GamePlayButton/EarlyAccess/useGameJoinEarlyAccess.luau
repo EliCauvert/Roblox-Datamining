@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GamePlayButton").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Parent = script:FindFirstAncestor("GamePlayButton").Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local RobloxSubscriptionPurchaseAppModule = require(Parent.RobloxSubscriptionPurchaseApp)
@@ -13,15 +16,15 @@ local FIntEarlyAccessPollIntervalSecondsModule = require(script.Parent.FIntEarly
 local FIntEarlyAccessMaxPollAttemptsModule = require(script.Parent.FIntEarlyAccessMaxPollAttempts)
 local R20UniverseAccessTime = game:DefineFastString("R20UniverseAccessTime", "")
 
-local function _(Text: string, p1: number)
+local function resolveUnlockTimestamp(Text: string, Current: number) --[[ Line: 24 | Recovered 1 call inlined by the compiler ]]
 	local IsSegmentMatch = string.sub(Text, 1, 1) == "+"
 	local Number: number? = tonumber(if IsSegmentMatch then string.sub(Text, 2) else Text)
 	
-	return if Number == nil or Number == 0 then nil elseif IsSegmentMatch then p1 + Number else Number
+	return if Number == nil or Number == 0 then nil elseif IsSegmentMatch then Current + Number else Number
 end
 
 return function(p1, p2)
-	-- upvalues: UseAppPolicyFunction (copy), PlayabilityStatusEnum (copy), RobloxSubscriptionSignals (copy), SignalsReactModule (copy), ReactModule (copy), R20UniverseAccessTime (copy), FIntEarlyAccessMaxPollAttemptsModule (copy), FIntEarlyAccessPollIntervalSecondsModule (copy), InitiateRobloxSubscriptionPurchaseFunction (copy), SurfaceName (copy), SurfaceContext (copy)
+	-- upvalues: UseAppPolicyFunction (copy), PlayabilityStatusEnum (copy), RobloxSubscriptionSignals (copy), SignalsReactModule (copy), ReactModule (copy), R20UniverseAccessTime (copy), FIntEarlyAccessMaxPollAttemptsModule (copy), FIntEarlyAccessPollIntervalSecondsModule (copy), InitiateRobloxSubscriptionPurchaseFunction (copy), SurfaceName (copy), SurfaceContext (copy), resolveUnlockTimestamp (copy)
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p3): boolean
 		return not p3.getDisableBlackbirdEntrypoints()
 	end)
@@ -32,21 +35,19 @@ return function(p1, p2)
 	if UseRefResult.current == nil then
 		UseRefResult.current = DateTime.now().UnixTimestamp
 	end
-	local NewCurrent = nil
+	local ResolveUnlockTimestampResult = nil
 	if IsPlayabilityStatusMatch then
 		local Current: number = UseRefResult.current
-		local IsSegmentMatch = string.sub(R20UniverseAccessTime, 1, 1) == "+"
-		local Number: number? = tonumber(if IsSegmentMatch then string.sub(R20UniverseAccessTime, 2) else R20UniverseAccessTime)
-		NewCurrent = if Number == nil or Number == 0 then nil elseif IsSegmentMatch then Current + Number else Number
+		ResolveUnlockTimestampResult = resolveUnlockTimestamp(R20UniverseAccessTime, Current)
 	else
-		NewCurrent = nil
+		ResolveUnlockTimestampResult = nil
 	end
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult2 (copy), NewCurrent (copy), FIntEarlyAccessMaxPollAttemptsModule (upval), FIntEarlyAccessPollIntervalSecondsModule (upval)
+		-- upvalues: UseStateResult2 (copy), ResolveUnlockTimestampResult (copy), FIntEarlyAccessMaxPollAttemptsModule (upval), FIntEarlyAccessPollIntervalSecondsModule (upval)
 		UseStateResult2(0)
 		
-		if NewCurrent == nil then return end
+		if ResolveUnlockTimestampResult == nil then return end
 		local Flag = false
 		local DelayedThread = nil
 		local Count = 0
@@ -59,14 +60,12 @@ return function(p1, p2)
 			
 			if Count < FIntEarlyAccessMaxPollAttemptsModule then
 				DelayedThread = task.delay(FIntEarlyAccessPollIntervalSecondsModule, poll)
-				
-				return
 			else
 				DelayedThread = nil
 			end
 		end
 		
-		DelayedThread = task.delay(math.max(NewCurrent - DateTime.now().UnixTimestamp, 0), poll)
+		DelayedThread = task.delay(math.max(ResolveUnlockTimestampResult - DateTime.now().UnixTimestamp, 0), poll)
 		
 		return function()
 			-- upvalues: Flag (ref), DelayedThread (ref)
@@ -77,12 +76,12 @@ return function(p1, p2)
 				DelayedThread = nil
 			end
 		end
-	end, { NewCurrent })
+	end, { ResolveUnlockTimestampResult })
 	
 	return {
 		isPendingUnlock = IsPlayabilityStatusMatch and UseStateResult > 0,
 		unlockRefetchTick = UseStateResult,
-		unlockTimestamp = NewCurrent,
+		unlockTimestamp = ResolveUnlockTimestampResult,
 		showPlusUpsell = IsPlayabilityStatusMatch and UseAppPolicyResult,
 		openUpsell = ReactModule.useCallback(function()
 			-- upvalues: InitiateRobloxSubscriptionPurchaseFunction (upval), p1 (copy), SurfaceName (upval), SurfaceContext (upval)

@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.3ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local SignalsModule = require(Parent.Signals)
 local TutilsModule = require(Parent.tutils)
@@ -20,7 +23,7 @@ local CreateComputedFunction = SignalsModule.createComputed
 local GetItemPurchaseActionTypeFunction = AvatarExperienceCommonModule.Utils.getItemPurchaseActionType
 local ItemPurchaseActionTypeEnum = AvatarExperienceCommonModule.Enums.ItemPurchaseActionTypeEnum
 
-local function _(p1): string?
+local function getItemRestrictionFromItemData(p1): string?
 	-- upvalues: ItemTileEnums (copy)
 	local TileRestrictionsMap = if p1 then p1.tileRestrictionsMap else nil
 	
@@ -65,15 +68,15 @@ local function getItemCartData(ItemCartData, p1)
 	local Name = Creator.name
 	local HasVerifiedBadge = Creator.hasVerifiedBadge
 	local Name1 = ItemData.name
-	local SOLDOUT = if ItemPurchaseActionType == ItemPurchaseActionTypeEnum.SoldOut then PurchaseItemsErrorStatusMapModule.SOLD_OUT elseif ItemPurchaseActionType == ItemPurchaseActionTypeEnum.CustomizeLink then PurchaseItemsErrorStatusMapModule.ALREADY_OWNED elseif ItemPurchaseActionType == ItemPurchaseActionTypeEnum.ExperienceLink then PurchaseItemsErrorStatusMapModule.EXPERIENCE_LINK elseif ItemPurchaseActionType == ItemPurchaseActionTypeEnum.Disabled then PurchaseItemsErrorStatusMapModule.NOT_FOR_SALE elseif ItemPurchaseActionType == ItemPurchaseActionTypeEnum.QuantityLimitExceeded then PurchaseItemsErrorStatusMapModule.QUANTITY_LIMIT_EXCEEDED else nil
+	local SoldOut = if ItemPurchaseActionType == ItemPurchaseActionTypeEnum.SoldOut then PurchaseItemsErrorStatusMapModule.SOLD_OUT elseif ItemPurchaseActionType == ItemPurchaseActionTypeEnum.CustomizeLink then PurchaseItemsErrorStatusMapModule.ALREADY_OWNED elseif ItemPurchaseActionType == ItemPurchaseActionTypeEnum.ExperienceLink then PurchaseItemsErrorStatusMapModule.EXPERIENCE_LINK elseif ItemPurchaseActionType == ItemPurchaseActionTypeEnum.Disabled then PurchaseItemsErrorStatusMapModule.NOT_FOR_SALE elseif ItemPurchaseActionType == ItemPurchaseActionTypeEnum.QuantityLimitExceeded then PurchaseItemsErrorStatusMapModule.QUANTITY_LIMIT_EXCEEDED else nil
 	local Days = nil
 	
 	if FFlagAXDurablesForMIS and ItemData.timedOptions then
 		if ItemCartData.selectedTimedOptionIndex == nil then
-			for _, timedOption in ItemData.timedOptions do
-				if timedOption.selected then
-					Days = timedOption.days
-					LowestResalePrice = timedOption.price
+			for _, TimedOption in ItemData.timedOptions do
+				if TimedOption.selected then
+					Days = TimedOption.days
+					LowestResalePrice = TimedOption.price
 					break
 				end
 			end
@@ -101,7 +104,7 @@ local function getItemCartData(ItemCartData, p1)
 		creatorVerified = if FFlagAXMISSmallUIChanges then nil else HasVerifiedBadge,
 		collectibleProductId = LowestAvailableResaleProductId,
 		collectibleItemId = if FFlagAXMISWithOffers or FFlagAXGifting then CollectibleItemId else nil,
-		status = SOLDOUT,
+		status = SoldOut,
 		priceInRobux = LowestResalePrice,
 		name = Name1,
 		timedOptions = if FFlagAXDurablesForMIS then ItemData.timedOptions else nil,
@@ -110,7 +113,7 @@ local function getItemCartData(ItemCartData, p1)
 	}
 end
 
-local _ = function(p2, List): boolean
+local function areCartItemsDifferent(p2, List): boolean
 	-- upvalues: TutilsModule (copy)
 	if TutilsModule.fieldCount(p2) ~= TutilsModule.fieldCount(List) then
 		return true
@@ -133,7 +136,11 @@ return function()
 	if FFlagAXMISWithBlackbird then
 		Callback1, Callback = CreateSignalFunction({})
 	end
-	local Computed = if FFlagAXMISWithBlackbird then CreateComputedFunction(function(p3)
+	local Computed = CreateComputedFunction(function(p3)
+		-- upvalues: Signal1 (copy)
+		return Signal1(p3)
+	end)
+	local Computed1 = if FFlagAXMISWithBlackbird then CreateComputedFunction(function(p3)
 		-- upvalues: Callback1 (ref)
 		return Callback1(p3)
 	end) else nil
@@ -161,26 +168,23 @@ return function()
 			local SignalResult = Signal(p3)
 			local Count = 0
 			
-			for _, value in SignalResult do
-				if value.status == PurchaseItemsErrorStatusMapModule.ALREADY_OWNED then
+			for _, Value in SignalResult do
+				if Value.status == PurchaseItemsErrorStatusMapModule.ALREADY_OWNED then
 					Count += 1
 				end
-				if value.status ~= nil and value.status ~= PurchaseItemsErrorStatusMapModule.ALREADY_OWNED and value.status ~= PurchaseItemsErrorStatusMapModule.PRICE_MISMATCH then
+				if Value.status ~= nil and Value.status ~= PurchaseItemsErrorStatusMapModule.ALREADY_OWNED and Value.status ~= PurchaseItemsErrorStatusMapModule.PRICE_MISMATCH then
 					return false
 				end
 			end
 			return Count ~= TutilsModule.fieldCount(SignalResult)
 		end),
-		getErroredItemCount = CreateComputedFunction(function(p4)
-			-- upvalues: Signal1 (copy)
-			return Signal1(p4)
-		end),
+		getErroredItemCount = Computed,
 		getItems = CreateComputedFunction(function(p4)
 			-- upvalues: Signal (copy), PurchaseItemsErrorStatusMapModule (upval)
 			local List = {}
 			
-			for _, value in Signal(p4) do
-				table.insert(List, value)
+			for _, Value in Signal(p4) do
+				table.insert(List, Value)
 			end
 			table.sort(List, function(A, B): boolean
 				-- upvalues: PurchaseItemsErrorStatusMapModule (upval)
@@ -189,7 +193,7 @@ return function()
 			
 			return List
 		end, TutilsModule.deepEqual),
-		getDiscounts = if FFlagAXMISWithBlackbird then Computed else nil,
+		getDiscounts = if FFlagAXMISWithBlackbird then Computed1 else nil,
 		getPurchasableItemsTotalPriceInRobux = CreateComputedFunction(function(p5): number
 			-- upvalues: Signal (copy), PurchaseItemsErrorStatusMapModule (upval)
 			local NewPriceInRobux = 0
@@ -215,9 +219,9 @@ return function()
 						end
 						v1 = nil
 						
-						for _, timedOption in ItemCartData.timedOptions do
-							if timedOption.days == ItemCartData.selectedTimedOptionDays then
-								v1 = timedOption
+						for _, TimedOption in ItemCartData.timedOptions do
+							if TimedOption.days == ItemCartData.selectedTimedOptionDays then
+								v1 = TimedOption
 								break
 							end
 						end
@@ -292,7 +296,6 @@ return function()
 					
 					if not IsStatusMatch then
 						table.insert(BoughtItems, ItemCartData)
-						continue
 					end
 					continue
 				end

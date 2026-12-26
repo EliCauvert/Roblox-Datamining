@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Signals)
@@ -62,7 +65,11 @@ return function(p1)
 				local Current = p1.controllerRef.current
 				local GetDragTravel = if Current == nil then nil else Current.getDragTravel
 				
-				return if GetDragTravel == nil then Vector2.zero else GetDragTravel(p2)
+				if GetDragTravel == nil then
+					return Vector2.zero
+				else
+					return GetDragTravel(p2)
+				end
 			end
 		end, { p1.controllerRef })
 		UseMemoResult3 = ReactModule.useMemo(function()
@@ -80,7 +87,7 @@ return function(p1)
 		coveringOverlay = p1.coveringOverlay,
 		navBarChrome = UseMemoResult3,
 		getDragTravel = if UseMemoResult3 == nil then nil else UseMemoResult2,
-		hideAfterAdvances = if UseMemoResult3 == nil or HideAppNavBarAfterSwipes == nil then nil elseif HideAppNavBarAfterSwipes > 0 then HideAppNavBarAfterSwipes else 1e999
+		hideAfterAdvances = if UseMemoResult3 == nil or HideAppNavBarAfterSwipes == nil then nil elseif HideAppNavBarAfterSwipes > 0 then HideAppNavBarAfterSwipes else math.huge
 	})
 	
 	return nil

@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
+
+return {
 	["message_cards/tilt_celebration"] = {
 		assetId = "rbxassetid://116145997810429",
 		size = Vector2.new(400, 544)

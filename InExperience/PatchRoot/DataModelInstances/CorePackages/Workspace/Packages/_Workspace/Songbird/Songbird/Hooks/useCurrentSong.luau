@@ -1,6 +1,10 @@
-﻿local Songbird = script:FindFirstAncestor("Songbird")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Songbird = script:FindFirstAncestor("Songbird")
 local AssetFavoritesModule = require(Songbird.Parent.AssetFavorites)
 local CryoModule = require(Songbird.Parent.Cryo)
+local ReactModule = require(Songbird.Parent.React)
 local ReactSceneUnderstandingModule = require(Songbird.Parent.ReactSceneUnderstanding)
 local UseAudioMetadataModule = require(Songbird.Hooks.useAudioMetadata)
 local GetAssetIdForAudioSourceModule = require(Songbird.Common.getAssetIdForAudioSource)
@@ -8,7 +12,7 @@ local _ = require(Songbird.types)
 local LoggerModule = require(Songbird.logger)
 local AnalyticActionsModule = require(Songbird.Analytics.AnalyticActions)
 local SendChromeWindowAnalyticsModule = require(Songbird.Analytics.sendChromeWindowAnalytics)
-local UseMemoFunction = require(Songbird.Parent.React).useMemo
+local UseMemoFunction = ReactModule.useMemo
 local UseAudibleSoundsFunction = ReactSceneUnderstandingModule.useAudibleSounds
 local UseAssetFavoritingFunction = AssetFavoritesModule.useAssetFavoriting
 
@@ -75,8 +79,6 @@ return function()
 										assetId = AssetIdForAudioSourceModule,
 										action = AnalyticActionsModule.Like
 									})
-									
-									return
 								else
 									SendChromeWindowAnalyticsModule({
 										assetId = AssetIdForAudioSourceModule,
@@ -91,7 +93,6 @@ return function()
 					}
 				else
 					LoggerModule:debug(`{ByAssetId.Title} is not classified as music. instead classified as: {ByAssetId.AudioType.Name}. skipping...`)
-					continue
 				end
 			end
 		end

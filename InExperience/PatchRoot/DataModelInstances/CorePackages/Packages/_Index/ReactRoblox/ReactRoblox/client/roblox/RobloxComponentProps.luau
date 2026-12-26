@@ -1,9 +1,13 @@
-﻿local CollectionService = game:GetService("CollectionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local CollectionService = game:GetService("CollectionService")
 local Parent = script.Parent.Parent.Parent.Parent
+local ReactGlobalsModule = require(Parent.ReactGlobals)
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Object = LuauPolyfillModule.Object
 local InspectFunction = LuauPolyfillModule.util.inspect
-local DEV = require(Parent.ReactGlobals).__DEV__
+local Dev = ReactGlobalsModule.__DEV__
 local Console = require(Parent.Shared).console
 local ReactModule = require(Parent.React)
 local ReactSymbols = require(Parent.Shared).ReactSymbols
@@ -31,13 +35,13 @@ local function setRobloxInstanceProperty(p1, Key, p2)
 	p1[Key] = p2
 end
 
-local function _(p1, Key)
+local function removeBinding(Key, Key1) --[[ Line: 92 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: _instanceToBindings (copy)
-	local InstanceToBinding = _instanceToBindings[p1]
+	local InstanceToBinding = _instanceToBindings[Key]
 	
 	if InstanceToBinding ~= nil then
-		InstanceToBinding[Key]()
-		InstanceToBinding[Key] = nil
+		InstanceToBinding[Key1]()
+		InstanceToBinding[Key1] = nil
 	end
 end
 
@@ -62,43 +66,43 @@ local function attachBinding(Key, Key1, p1)
 end
 
 local function applyTags(Key, p1, p2)
-	-- upvalues: DEV (copy), Console (copy), InspectFunction (copy), CollectionService (copy)
-	if DEV and p2 ~= nil and typeof(p2) ~= "string" then
+	-- upvalues: Dev (copy), Console (copy), InspectFunction (copy), CollectionService (copy)
+	if Dev and p2 ~= nil and typeof(p2) ~= "string" then
 		Console.error("Type provided for ReactRoblox.Tag is invalid - tags should be specified as a single string, with individual tags delimited by spaces. Instead received:\n%s", InspectFunction(p2))
 		
 		return
 	end
-	local t = {}
+	local T = {}
 	
 	for i in string.gmatch(p1 or "", "%S+") do
-		t[i] = true
+		T[i] = true
 	end
-	local t1 = {}
+	local T1 = {}
 	
 	for i1 in string.gmatch(p2 or "", "%S+") do
-		t1[i1] = true
+		T1[i1] = true
 	end
-	for Tag, _ in t do
-		if not t1[Tag] then
+	for Tag, _ in T do
+		if not T1[Tag] then
 			CollectionService:RemoveTag(Key, Tag)
 		end
 	end
-	for Tag1, _ in t1 do
-		if not t[Tag1] then
-			CollectionService:AddTag(Key, Tag1)
+	for Tag, _ in T1 do
+		if not T[Tag] then
+			CollectionService:AddTag(Key, Tag)
 		end
 	end
 end
 
-local _ = function(p3)
+local function removeAllTags(Key) --[[ Line: 168 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: CollectionService (copy)
-	for _, tag in CollectionService:GetTags(p3) do
-		CollectionService:RemoveTag(p3, tag)
+	for _, Tag in CollectionService:GetTags(Key) do
+		CollectionService:RemoveTag(Key, Tag)
 	end
 end
 
-local function applyProp(Key, Key1, None, p4)
-	-- upvalues: Type (copy), _instanceToEventManager (copy), SingleEventManagerModule (copy), ReactSymbols (copy), _instanceToBindings (copy), attachBinding (copy), Tag (copy), applyTags (copy), GetDefaultInstancePropertyModule (copy)
+local function applyProp(Key, Key1, None, p3)
+	-- upvalues: Type (copy), _instanceToEventManager (copy), SingleEventManagerModule (copy), ReactSymbols (copy), _instanceToBindings (copy), attachBinding (copy), Tag (copy), applyTags (copy), GetDefaultInstancePropertyModule (copy), removeBinding (copy)
 	local OfResult = Type.of(Key1)
 	
 	if OfResult == Type.HostEvent or OfResult == Type.HostChangeEvent then
@@ -112,23 +116,14 @@ local function applyProp(Key, Key1, None, p4)
 		
 		if OfResult == Type.HostChangeEvent then
 			InstanceToEventManagerEntry:connectPropertyChange(Name, None)
-			
-			return
 		else
 			InstanceToEventManagerEntry:connectEvent(Name, None)
-			
-			return
 		end
 	else
 		local IsTypeofMatch: boolean = typeof(None) == "table" and None["$$typeof"] == ReactSymbols.REACT_BINDING_TYPE
 		
-		if p4 ~= nil and (typeof(p4) == "table" and p4["$$typeof"] == ReactSymbols.REACT_BINDING_TYPE) then
-			local InstanceToBinding = _instanceToBindings[Key]
-			
-			if InstanceToBinding ~= nil then
-				InstanceToBinding[Key1]()
-				InstanceToBinding[Key1] = nil
-			end
+		if p3 ~= nil and (typeof(p3) == "table" and p3["$$typeof"] == ReactSymbols.REACT_BINDING_TYPE) then
+			removeBinding(Key, Key1)
 		end
 		if IsTypeofMatch then
 			attachBinding(Key, Key1, None)
@@ -136,7 +131,7 @@ local function applyProp(Key, Key1, None, p4)
 			return
 		end
 		if Key1 == Tag then
-			applyTags(Key, p4, None)
+			applyTags(Key, p3, None)
 			
 			return
 		end
@@ -153,58 +148,58 @@ local function applyProp(Key, Key1, None, p4)
 	end
 end
 
-local function applyProps(p4, List)
+local function applyProps(p3, List)
 	-- upvalues: applyProp (copy)
-	for i, value in List do
+	for i, Value in List do
 		if i ~= "ref" and i ~= "children" then
-			applyProp(p4, i, value)
+			applyProp(p3, i, Value)
 		end
 	end
 end
 
-local function setInitialProperties(p5, _, p6, _)
+local function setInitialProperties(p4, _, p5, _)
 	-- upvalues: applyProps (copy), identity (copy), Console (copy), _instanceToEventManager (copy)
-	local Success, Result = xpcall(applyProps, identity, p5, p6)
+	local Success, Result = xpcall(applyProps, identity, p4, p5)
 	
 	if not Success then
-		local Formatted = string.format("Error applying initial props to Roblox Instance '%s' (%s):\n  %s\n", p5.Name, p5.ClassName, (tostring(Result)))
+		local Formatted = string.format("Error applying initial props to Roblox Instance '%s' (%s):\n  %s\n", p4.Name, p4.ClassName, (tostring(Result)))
 		Console.error(Formatted)
 		error(Formatted, 0)
 	end
-	if _instanceToEventManager[p5] ~= nil then
-		_instanceToEventManager[p5]:resume()
+	if _instanceToEventManager[p4] ~= nil then
+		_instanceToEventManager[p4]:resume()
 	end
 end
 
-local function safelyApplyProperties(p5, p6, p7)
+local function safelyApplyProperties(p4, p5, p6)
 	-- upvalues: Object (copy), applyProp (copy)
-	for i = 1, #p6, 2 do
-		local Key = p6[i]
-		local None = p6[i + 1]
+	for i = 1, #p5, 2 do
+		local v1 = p5[i]
+		local None = p5[i + 1]
 		
 		if None == Object.None then
 			None = nil
 		end
-		if Key ~= "ref" and Key ~= "children" then
-			applyProp(p5, Key, None, p7[Key])
+		if v1 ~= "ref" and v1 ~= "children" then
+			applyProp(p4, v1, None, p6[v1])
 		end
 	end
 end
 
-local function updateProperties(p8, p9, p10)
+local function updateProperties(p7, p8, p9)
 	-- upvalues: _instanceToEventManager (copy), safelyApplyProperties (copy), identity (copy), Console (copy)
-	if _instanceToEventManager[p8] ~= nil then
-		_instanceToEventManager[p8]:suspend()
+	if _instanceToEventManager[p7] ~= nil then
+		_instanceToEventManager[p7]:suspend()
 	end
-	local Success, Result = xpcall(safelyApplyProperties, identity, p8, p9, p10)
+	local Success, Result = xpcall(safelyApplyProperties, identity, p7, p8, p9)
 	
 	if not Success then
-		local Formatted = string.format("Error updating props on Roblox Instance '%s' (%s):\n  %s\n", p8.Name, p8.ClassName, Result)
+		local Formatted = string.format("Error updating props on Roblox Instance '%s' (%s):\n  %s\n", p7.Name, p7.ClassName, Result)
 		Console.error(Formatted)
 		error(Formatted, 0)
 	end
-	if _instanceToEventManager[p8] ~= nil then
-		_instanceToEventManager[p8]:resume()
+	if _instanceToEventManager[p7] ~= nil then
+		_instanceToEventManager[p7]:resume()
 	end
 end
 
@@ -214,13 +209,13 @@ end, function(): boolean
 	return true
 end)
 
-local _ = function(Key)
+local function cleanupBindings(Key) --[[ Line: 318 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: _instanceToBindings (copy)
 	local InstanceToBinding = _instanceToBindings[Key]
 	
 	if InstanceToBinding ~= nil then
-		for _, value in InstanceToBinding do
-			value()
+		for _, Value in InstanceToBinding do
+			Value()
 		end
 		_instanceToBindings[Key] = nil
 	end
@@ -230,45 +225,27 @@ return {
 	setInitialProperties = setInitialProperties,
 	updateProperties = updateProperties,
 	cleanupHostComponent = function(Key)
-		-- upvalues: _instanceToEventManager (copy), Result (copy), _instanceToBindings (copy), CollectionService (copy)
+		-- upvalues: _instanceToEventManager (copy), Result (copy), _instanceToBindings (copy), CollectionService (copy), removeAllTags (copy), cleanupBindings (copy)
 		if _instanceToEventManager[Key] ~= nil then
 			_instanceToEventManager[Key] = nil
 		end
 		if Result then
-			local InstanceToBinding = _instanceToBindings[Key]
-			
-			if InstanceToBinding ~= nil then
-				for _, value in InstanceToBinding do
-					value()
-				end
-				_instanceToBindings[Key] = nil
-			end
+			cleanupBindings(Key)
 		elseif _instanceToBindings[Key] ~= nil then
 			_instanceToBindings[Key] = nil
 		end
 		if typeof(Key) ~= "Instance" then return end
-		for _, tag in CollectionService:GetTags(Key) do
-			CollectionService:RemoveTag(Key, tag)
-		end
-		for _, descendant in Key:GetDescendants() do
-			if _instanceToEventManager[descendant] ~= nil then
-				_instanceToEventManager[descendant] = nil
+		removeAllTags(Key)
+		for _, Descendant in Key:GetDescendants() do
+			if _instanceToEventManager[Descendant] ~= nil then
+				_instanceToEventManager[Descendant] = nil
 			end
 			if Result then
-				local InstanceToBinding = _instanceToBindings[descendant]
-				
-				if InstanceToBinding ~= nil then
-					for _, value1 in InstanceToBinding do
-						value1()
-					end
-					_instanceToBindings[descendant] = nil
-				end
-			elseif _instanceToBindings[descendant] ~= nil then
-				_instanceToBindings[descendant] = nil
+				cleanupBindings(Descendant)
+			elseif _instanceToBindings[Descendant] ~= nil then
+				_instanceToBindings[Descendant] = nil
 			end
-			for _, tag1 in CollectionService:GetTags(Key) do
-				CollectionService:RemoveTag(Key, tag1)
-			end
+			removeAllTags(Key)
 		end
 	end,
 	_instanceToEventManager = _instanceToEventManager,

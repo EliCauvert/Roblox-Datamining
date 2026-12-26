@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local CentralOverlayType = require(Parent.RobloxAppEnums).CentralOverlayType
 local SetCentralOverlayFunction = require(Parent.CentralOverlay).Actions.SetCentralOverlay
@@ -20,15 +23,15 @@ return {
 				if not Result or not Result.responseBody then
 					return nil
 				end
-				local config = {
+				local Data = {
 					DeviceInfo = string.format("%s\n%s", Result.responseBody.deviceInfo or "", Result.responseBody.location or "")
 				}
 				
 				if FFlagEnableCrossDeviceApproverDialogModule then
-					config.Location = Result.responseBody.location or ""
-					config.MapImagePath = Result.responseBody.mapImagePath or ""
+					Data.Location = Result.responseBody.location or ""
+					Data.MapImagePath = Result.responseBody.mapImagePath or ""
 				end
-				return config
+				return Data
 			end)
 		end
 	end,

@@ -1,4 +1,7 @@
-﻿local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 28.3ms ]]
+
+local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
 local Parent = CoreScriptsPlayerFeedback.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -54,7 +57,7 @@ local MemoResult = ReactModule.memo(function(p1)
 			max = tostring(p1.maxSelections)
 		}
 	})
-	local config = {
+	local Data = {
 		UIGridLayout = ReactModule.createElement("UIGridLayout", {
 			CellPadding = UDim2.new(0, 6, 0, 6),
 			CellSize = UDim2.new(0, 80, 0, 80),
@@ -70,21 +73,21 @@ local MemoResult = ReactModule.memo(function(p1)
 	}
 	local List = {}
 	
-	for Key, uploadStatus in p1.uploadStatuses do
-		table.insert(List, { key = Key, captureStatus = uploadStatus })
+	for Key, UploadStatus in p1.uploadStatuses do
+		table.insert(List, { key = Key, captureStatus = UploadStatus })
 	end
 	table.sort(List, function(A, B): boolean
 		return (A.captureStatus.order or 0) < (B.captureStatus.order or 0)
 	end)
 	local LayoutOrder = 0
 	
-	for _, value in List do
+	for _, Value in List do
 		LayoutOrder += 1
-		local Key1 = value.key
-		config[value.key] = ReactModule.createElement(CapturePreviewTileModule, {
-			capture = value.captureStatus.capture,
-			status = value.captureStatus.status,
-			failureReason = value.captureStatus.failureReason,
+		local Key1 = Value.key
+		Data[Value.key] = ReactModule.createElement(CapturePreviewTileModule, {
+			capture = Value.captureStatus.capture,
+			status = Value.captureStatus.status,
+			failureReason = Value.captureStatus.failureReason,
 			layoutOrder = LayoutOrder,
 			onRemove = function()
 				-- upvalues: p1 (copy), Key1 (copy)
@@ -93,7 +96,7 @@ local MemoResult = ReactModule.memo(function(p1)
 		})
 	end
 	if IsCountAbove then
-		config.EditSelectionButton = ReactModule.createElement("ImageButton", {
+		Data.EditSelectionButton = ReactModule.createElement("ImageButton", {
 			BackgroundColor3 = UseTokensResult.Color.Surface.Surface_300.Color3,
 			BackgroundTransparency = 0,
 			BorderSizePixel = 0,
@@ -126,8 +129,8 @@ local MemoResult = ReactModule.memo(function(p1)
 	end
 	local Flag = false
 	
-	for _, uploadStatus1 in p1.uploadStatuses do
-		if uploadStatus1.status == "failed" and uploadStatus1.failureReason ~= Enum.UploadCaptureResult.CaptureModerated then
+	for _, UploadStatus1 in p1.uploadStatuses do
+		if UploadStatus1.status == "failed" and UploadStatus1.failureReason ~= Enum.UploadCaptureResult.CaptureModerated then
 			Flag = true
 		end
 	end
@@ -148,7 +151,7 @@ local MemoResult = ReactModule.memo(function(p1)
 			LayoutOrder = 2,
 			AutomaticSize = Enum.AutomaticSize.Y,
 			Size = UDim2.new(1, 0, 0, 0)
-		}, config) else nil,
+		}, Data) else nil,
 		ErrorHint = if Flag then ReactModule.createElement(Text, {
 			tag = "size-full-0 auto-y text-caption-small text-wrap text-align-x-left content-alert",
 			LayoutOrder = 3,
@@ -174,10 +177,10 @@ local MemoResult = ReactModule.memo(function(p1)
 		})
 	})
 end)
-local PLAYERSUPPORTCATEGORIESREQUIRINGUSERID = ConstantsModule.PLAYER_SUPPORT_CATEGORIES_REQUIRING_USER_ID
+local PlayerSupportCategoriesRequiringUserId = ConstantsModule.PLAYER_SUPPORT_CATEGORIES_REQUIRING_USER_ID
 
 return (ReactModule.memo(function(p2)
-	-- upvalues: UseTokensFunction (copy), FFlagEnablePlayerSupportCaptureAttachmentsModule (copy), UseCaptureUploadsModule (copy), UseGalleryCapturesModule (copy), ReactModule (copy), ConstantsModule (copy), UseLocalizationFunction (copy), FFlagEnablePlayerSupportSuggestionCategoryModule (copy), PLAYERSUPPORTCATEGORIESREQUIRINGUSERID (copy), FFlagPlayerSupportAlwaysShareUserIdModule (copy), GetCaptureKeyModule (copy), FFlagPlayerSupportPromptEventIngestModule (copy), PlayerSupportPromptTelemetryModule (copy), UseEscapeDismissModule (copy), FFlagPlayerSupportSharedFormFieldsModule (copy), MemoResult (copy), Dialog (copy), CapturePickerPreviewModule (copy), CapturePickerGridModule (copy), View (copy), Text (copy), PlayerSupportFieldsModule (copy), Dropdown (copy), InputSize (copy), InputVariant (copy), TextArea (copy), Checkbox (copy), ButtonVariant (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagEnablePlayerSupportCaptureAttachmentsModule (copy), UseCaptureUploadsModule (copy), UseGalleryCapturesModule (copy), ReactModule (copy), ConstantsModule (copy), UseLocalizationFunction (copy), FFlagEnablePlayerSupportSuggestionCategoryModule (copy), PlayerSupportCategoriesRequiringUserId (copy), FFlagPlayerSupportAlwaysShareUserIdModule (copy), GetCaptureKeyModule (copy), FFlagPlayerSupportPromptEventIngestModule (copy), PlayerSupportPromptTelemetryModule (copy), UseEscapeDismissModule (copy), FFlagPlayerSupportSharedFormFieldsModule (copy), MemoResult (copy), Dialog (copy), CapturePickerPreviewModule (copy), CapturePickerGridModule (copy), View (copy), Text (copy), PlayerSupportFieldsModule (copy), Dropdown (copy), InputSize (copy), InputVariant (copy), TextArea (copy), Checkbox (copy), ButtonVariant (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Description = p2.description
 	local SetDescription = p2.setDescription
@@ -203,8 +206,8 @@ return (ReactModule.memo(function(p2)
 		SelectedKeys, Callback1 = ReactModule.useState({})
 		Capture, Callback2 = ReactModule.useState(nil)
 	end
-	local MINFEEDBACKLENGTH = ConstantsModule.MIN_FEEDBACK_LENGTH
-	local MAXPLAYERSUPPORTLENGTH = ConstantsModule.MAX_PLAYER_SUPPORT_LENGTH
+	local MinFeedbackLength = ConstantsModule.MIN_FEEDBACK_LENGTH
+	local MaxPlayerSupportLength = ConstantsModule.MAX_PLAYER_SUPPORT_LENGTH
 	local UseLocalizationResult = UseLocalizationFunction({
 		Title = "CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Title",
 		ReportAbuseLead = "CoreScripts.FeedbackPrompt.PlayerSupportPrompt.ReportAbuse.Lead",
@@ -233,11 +236,11 @@ return (ReactModule.memo(function(p2)
 		CapturesAdd = "CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add",
 		DescriptionHint = {
 			"CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Description.CharacterLimitHint",
-			MAX = tostring(MAXPLAYERSUPPORTLENGTH)
+			MAX = tostring(MaxPlayerSupportLength)
 		},
 		AllowCreatorReplyLabel = if SetAllowCreatorReply then "CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label" else nil
 	})
-	local List = {
+	local CategoryOptions = {
 		{
 			id = "TICKET_CATEGORY_BUG_REPORT",
 			text = UseLocalizationResult.CategoryItemBugReport
@@ -253,16 +256,16 @@ return (ReactModule.memo(function(p2)
 	}
 	
 	if FFlagEnablePlayerSupportSuggestionCategoryModule then
-		table.insert(List, {
+		table.insert(CategoryOptions, {
 			id = "TICKET_CATEGORY_SUGGESTION",
 			text = UseLocalizationResult.CategoryItemSuggestion
 		})
 	end
-	table.insert(List, {
+	table.insert(CategoryOptions, {
 		id = "TICKET_CATEGORY_OTHER",
 		text = UseLocalizationResult.CategoryItemOther
 	})
-	local config = {
+	local TicketCategoryInfo = {
 		TICKET_CATEGORY_BUG_REPORT = UseLocalizationResult.DescriptionPlaceholderBugReport,
 		TICKET_CATEGORY_DATA_RESTORE_REQUEST = UseLocalizationResult.DescriptionPlaceholderDataRestoreRequest,
 		TICKET_CATEGORY_PURCHASING_ISSUE = UseLocalizationResult.DescriptionPlaceholderPurchasingIssue,
@@ -270,15 +273,15 @@ return (ReactModule.memo(function(p2)
 	}
 	
 	if FFlagEnablePlayerSupportSuggestionCategoryModule then
-		config.TICKET_CATEGORY_SUGGESTION = UseLocalizationResult.DescriptionPlaceholderSuggestion
+		TicketCategoryInfo.TICKET_CATEGORY_SUGGESTION = UseLocalizationResult.DescriptionPlaceholderSuggestion
 	end
-	local IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry = PLAYERSUPPORTCATEGORIESREQUIRINGUSERID[Category] == true
+	local IsPlayerSupportCategoriesRequiringUserIdEntry = PlayerSupportCategoriesRequiringUserId[Category] == true
 	local IsUserIdAlwaysShared: boolean = FFlagPlayerSupportAlwaysShareUserIdModule and p2.userIdAlwaysShared == true
-	local IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 = if IsUserIdAlwaysShared then true else IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry or ShareUserId
+	local IsPlayerSupportCategoriesRequiringUserIdEntry1 = if IsUserIdAlwaysShared then true else IsPlayerSupportCategoriesRequiringUserIdEntry or ShareUserId
 	local IsNotAllowCreatorReply = if SetAllowCreatorReply then AllowCreatorReply == false else nil
 	local UseMemoResult = {}
 	local Count = 0
-	local v4 = false
+	local Enabled = false
 	local OnPickerOpen = nil
 	local UseResult = nil
 	local OnActivated: (() -> ())? = nil
@@ -288,8 +291,6 @@ return (ReactModule.memo(function(p2)
 			-- upvalues: Category (copy), Callback (ref)
 			if Category ~= "" then
 				Callback(true)
-				
-				return
 			end
 		end, { Category })
 		ReactModule.useEffect(function()
@@ -300,12 +301,12 @@ return (ReactModule.memo(function(p2)
 				
 				return
 			end
-			local t = {}
+			local T = {}
 			
-			for uploadStatus in v1.uploadStatuses do
-				t[uploadStatus] = true
+			for UploadStatus in v1.uploadStatuses do
+				T[UploadStatus] = true
 			end
-			Callback1(t)
+			Callback1(T)
 			Callback2(nil)
 			v2.load()
 		end, { v3 })
@@ -313,23 +314,23 @@ return (ReactModule.memo(function(p2)
 			-- upvalues: v2 (ref), SelectedKeys (ref), GetCaptureKeyModule (upval)
 			local List = {}
 			
-			for _, capture in v2.captures do
-				if SelectedKeys[GetCaptureKeyModule(capture)] then
-					table.insert(List, capture)
+			for _, Capture in v2.captures do
+				if SelectedKeys[GetCaptureKeyModule(Capture)] then
+					table.insert(List, Capture)
 				end
 			end
 			return List
 		end, { v2.captures, SelectedKeys })
 		Count = #UseMemoResult
-		v4 = Count >= 5
+		Enabled = Count >= 5
 		UseResult = ReactModule.useCallback(function(p3)
-			-- upvalues: GetCaptureKeyModule (upval), Callback1 (ref), v4 (ref)
+			-- upvalues: GetCaptureKeyModule (upval), Callback1 (ref), Enabled (ref)
 			local CaptureKeyModule = GetCaptureKeyModule(p3)
 			Callback1(function(Tbl)
-				-- upvalues: CaptureKeyModule (copy), v4 (upval)
+				-- upvalues: CaptureKeyModule (copy), Enabled (upval)
 				local IsEntry = Tbl[CaptureKeyModule] == true
 				
-				if not IsEntry and v4 then
+				if not IsEntry and Enabled then
 					return Tbl
 				end
 				local Copy = table.clone(Tbl)
@@ -344,7 +345,7 @@ return (ReactModule.memo(function(p2)
 					return Copy
 				end
 			end)
-		end, { v4 })
+		end, { Enabled })
 		local HasNextEntry = next(v1.uploadStatuses) ~= nil
 		
 		OnActivated = function()
@@ -352,17 +353,15 @@ return (ReactModule.memo(function(p2)
 			if Count ~= 0 or HasNextEntry then
 				v1.onCapturesAdded(UseMemoResult)
 				Callback(false)
-				
-				return
 			end
 		end
 	end
-	local v5 = nil
+	local v4 = nil
 	
 	if FFlagEnablePlayerSupportCaptureAttachmentsModule then
 		local CaptureTime = if Capture then Capture.CaptureTime else nil
 		local RobloxLocaleId = game:GetService("LocalizationService").RobloxLocaleId
-		v5 = UseLocalizationFunction({
+		v4 = UseLocalizationFunction({
 			dateTime = {
 				"CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Picker.DateTime",
 				date = if CaptureTime then CaptureTime:FormatLocalTime("L", RobloxLocaleId) else "",
@@ -370,66 +369,66 @@ return (ReactModule.memo(function(p2)
 			}
 		})
 	end
-	local NoV52: boolean = MINFEEDBACKLENGTH <= #Description and (#Description <= MAXPLAYERSUPPORTLENGTH and (Category ~= "" and (if v1 then not v1.anyUploading and (not v1 or not v1.hasNonModerationFailure) else not v1 or not v1.hasNonModerationFailure)))
+	local NoV52: boolean = MinFeedbackLength <= #Description and (#Description <= MaxPlayerSupportLength and (Category ~= "" and (if v1 then not v1.anyUploading and (not v1 or not v1.hasNonModerationFailure) else not v1 or not v1.hasNonModerationFailure)))
 	
 	if FFlagPlayerSupportPromptEventIngestModule then
 		ReactModule.useEffect(function()
-			-- upvalues: PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (copy), Description (copy)
+			-- upvalues: PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPlayerSupportCategoriesRequiringUserIdEntry1 (copy), Description (copy)
 			PlayerSupportPromptTelemetryModule.log({
 				action = PlayerSupportPromptTelemetryModule.Action.Opened,
 				category = Category,
-				shareUserId = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
+				shareUserId = IsPlayerSupportCategoriesRequiringUserIdEntry1,
 				descriptionLength = #Description
 			})
 		end, {})
 	end
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: NoV52 (copy), FFlagPlayerSupportPromptEventIngestModule (upval), PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (copy), IsUserIdAlwaysShared (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry (copy), IsNotAllowCreatorReply (copy), Description (copy), FFlagEnablePlayerSupportCaptureAttachmentsModule (upval), v1 (ref), p2 (copy)
+		-- upvalues: NoV52 (copy), FFlagPlayerSupportPromptEventIngestModule (upval), PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPlayerSupportCategoriesRequiringUserIdEntry1 (copy), IsUserIdAlwaysShared (copy), IsPlayerSupportCategoriesRequiringUserIdEntry (copy), IsNotAllowCreatorReply (copy), Description (copy), FFlagEnablePlayerSupportCaptureAttachmentsModule (upval), v1 (ref), p2 (copy)
 		if not NoV52 then return end
 		if FFlagPlayerSupportPromptEventIngestModule then
 			PlayerSupportPromptTelemetryModule.log({
 				action = PlayerSupportPromptTelemetryModule.Action.Submitted,
 				category = Category,
-				shareUserId = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
-				shareUserIdRequired = IsUserIdAlwaysShared or IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry,
+				shareUserId = IsPlayerSupportCategoriesRequiringUserIdEntry1,
+				shareUserIdRequired = IsUserIdAlwaysShared or IsPlayerSupportCategoriesRequiringUserIdEntry,
 				repliesDisabled = IsNotAllowCreatorReply,
 				descriptionLength = #Description
 			})
 		end
 		pcall(function()
-			-- upvalues: Description (upval), Category (upval), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (upval), IsNotAllowCreatorReply (upval), FFlagEnablePlayerSupportCaptureAttachmentsModule (upval), v1 (upval)
+			-- upvalues: Description (upval), Category (upval), IsPlayerSupportCategoriesRequiringUserIdEntry1 (upval), IsNotAllowCreatorReply (upval), FFlagEnablePlayerSupportCaptureAttachmentsModule (upval), v1 (upval)
 			local SocialService = game:GetService("SocialService")
 			
 			if SocialService.SignalFeedbackSubmissionCompleted then
-				local config = {
+				local Data = {
 					Description = Description,
 					Category = Category,
-					ShareUserIdPreference = if IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 then "SHARE_USER_ID_PREFERENCE_SHARE" else "SHARE_USER_ID_PREFERENCE_DO_NOT_SHARE",
+					ShareUserIdPreference = if IsPlayerSupportCategoriesRequiringUserIdEntry1 then "SHARE_USER_ID_PREFERENCE_SHARE" else "SHARE_USER_ID_PREFERENCE_DO_NOT_SHARE",
 					RepliesDisabled = IsNotAllowCreatorReply
 				}
 				
 				if FFlagEnablePlayerSupportCaptureAttachmentsModule then
 					local AssetIds = {}
 					
-					for _, uploadStatus in v1.uploadStatuses do
-						if uploadStatus.status == "succeeded" and uploadStatus.assetId ~= nil then
-							table.insert(AssetIds, uploadStatus.assetId)
+					for _, UploadStatus in v1.uploadStatuses do
+						if UploadStatus.status == "succeeded" and UploadStatus.assetId ~= nil then
+							table.insert(AssetIds, UploadStatus.assetId)
 						end
 					end
 					if #AssetIds > 0 then
-						config.AssetIds = AssetIds
+						Data.AssetIds = AssetIds
 					end
 				end
-				SocialService:SignalFeedbackSubmissionCompleted("", config)
+				SocialService:SignalFeedbackSubmissionCompleted("", Data)
 			end
 		end)
 		p2.closePrompt()
 	end, if FFlagPlayerSupportPromptEventIngestModule then {
-		Description, Category, IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
-		IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry, IsUserIdAlwaysShared,
+		Description, Category, IsPlayerSupportCategoriesRequiringUserIdEntry1,
+		IsPlayerSupportCategoriesRequiringUserIdEntry, IsUserIdAlwaysShared,
 		IsNotAllowCreatorReply or false, NoV52, v1 or false, p2.closePrompt
 	} else {
-		Description, Category, IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
+		Description, Category, IsPlayerSupportCategoriesRequiringUserIdEntry1,
 		IsNotAllowCreatorReply or false, NoV52, v1 or false, p2.closePrompt
 	})
 	local UseResult2 = ReactModule.useCallback(function()
@@ -445,44 +444,44 @@ return (ReactModule.memo(function(p2)
 		p2.closePrompt()
 	end, { p2.closePrompt, p2.onFormAbandoned })
 	local UseResult3 = if FFlagPlayerSupportPromptEventIngestModule then ReactModule.useCallback(function()
-		-- upvalues: PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (copy), Description (copy), UseResult2 (copy)
+		-- upvalues: PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPlayerSupportCategoriesRequiringUserIdEntry1 (copy), Description (copy), UseResult2 (copy)
 		PlayerSupportPromptTelemetryModule.log({
 			action = PlayerSupportPromptTelemetryModule.Action.Dismissed,
 			dismissMethod = PlayerSupportPromptTelemetryModule.DismissMethod.DialogClose,
 			category = Category,
-			shareUserId = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
+			shareUserId = IsPlayerSupportCategoriesRequiringUserIdEntry1,
 			descriptionLength = #Description
 		})
 		UseResult2()
 	end, {
 		UseResult2,
 		Category,
-		IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
+		IsPlayerSupportCategoriesRequiringUserIdEntry1,
 		Description
 	}) else UseResult2
 	local UseResult4 = if FFlagPlayerSupportPromptEventIngestModule then ReactModule.useCallback(function()
-		-- upvalues: PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (copy), Description (copy), UseResult2 (copy)
+		-- upvalues: PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPlayerSupportCategoriesRequiringUserIdEntry1 (copy), Description (copy), UseResult2 (copy)
 		PlayerSupportPromptTelemetryModule.log({
 			action = PlayerSupportPromptTelemetryModule.Action.Dismissed,
 			dismissMethod = PlayerSupportPromptTelemetryModule.DismissMethod.Escape,
 			category = Category,
-			shareUserId = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
+			shareUserId = IsPlayerSupportCategoriesRequiringUserIdEntry1,
 			descriptionLength = #Description
 		})
 		UseResult2()
 	end, {
 		UseResult2,
 		Category,
-		IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
+		IsPlayerSupportCategoriesRequiringUserIdEntry1,
 		Description
 	}) else UseResult2
 	local UseResult5 = ReactModule.useCallback(function()
-		-- upvalues: FFlagPlayerSupportPromptEventIngestModule (upval), PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (copy), Description (copy), p2 (copy)
+		-- upvalues: FFlagPlayerSupportPromptEventIngestModule (upval), PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPlayerSupportCategoriesRequiringUserIdEntry1 (copy), Description (copy), p2 (copy)
 		if FFlagPlayerSupportPromptEventIngestModule then
 			PlayerSupportPromptTelemetryModule.log({
 				action = PlayerSupportPromptTelemetryModule.Action.ReportAbuseClicked,
 				category = Category,
-				shareUserId = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
+				shareUserId = IsPlayerSupportCategoriesRequiringUserIdEntry1,
 				descriptionLength = #Description
 			})
 		end
@@ -504,13 +503,11 @@ return (ReactModule.memo(function(p2)
 			if SettingsHub then
 				local Module = require(SettingsHub)
 				Module:SetVisibility(true, false, Module.Instance.ReportAbusePage)
-				
-				return
 			end
 		end)
 	end, if FFlagPlayerSupportPromptEventIngestModule then {
 		Category,
-		IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
+		IsPlayerSupportCategoriesRequiringUserIdEntry1,
 		Description,
 		p2.closePrompt,
 		p2.onFormAbandoned
@@ -524,8 +521,6 @@ return (ReactModule.memo(function(p2)
 		end
 		if v3 then
 			Callback(false)
-			
-			return
 		else
 			UseResult4()
 		end
@@ -539,10 +534,10 @@ return (ReactModule.memo(function(p2)
 	}) else nil
 	local CreateElementFunction1 = ReactModule.createElement
 	local Root = Dialog.Root
-	local config1 = { hasBackdrop = true, onClose = UseResult3 }
-	local config2 = {
+	local Data = { hasBackdrop = true, onClose = UseResult3 }
+	local Data1 = {
 		Title = ReactModule.createElement(Dialog.Title, {
-			text = if FFlagEnablePlayerSupportCaptureAttachmentsModule and v3 and Capture ~= nil then if Capture.CaptureTime == nil then UseLocalizationResult.CapturesAdd else v5.dateTime elseif FFlagEnablePlayerSupportCaptureAttachmentsModule and v3 then UseLocalizationResult.CapturesAdd else UseLocalizationResult.Title
+			text = if FFlagEnablePlayerSupportCaptureAttachmentsModule and v3 and Capture ~= nil then if Capture.CaptureTime == nil then UseLocalizationResult.CapturesAdd else v4.dateTime elseif FFlagEnablePlayerSupportCaptureAttachmentsModule and v3 then UseLocalizationResult.CapturesAdd else UseLocalizationResult.Title
 		}),
 		Content = if FFlagEnablePlayerSupportCaptureAttachmentsModule and v3 then ReactModule.createElement(Dialog.Content, { LayoutOrder = 1 }, {
 			PickerBody = if Capture == nil then ReactModule.createElement(CapturePickerGridModule, {
@@ -581,15 +576,15 @@ return (ReactModule.memo(function(p2)
 					})
 				}),
 				FormFields = if FFlagPlayerSupportSharedFormFieldsModule then ReactModule.createElement(PlayerSupportFieldsModule, {
-					categoryOptions = List,
+					categoryOptions = CategoryOptions,
 					category = Category,
 					setCategory = SetCategoryFunction,
 					description = Description,
 					setDescription = SetDescription,
-					descriptionPlaceholder = config[Category] or "",
-					shareUserId = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
+					descriptionPlaceholder = TicketCategoryInfo[Category] or "",
+					shareUserId = IsPlayerSupportCategoriesRequiringUserIdEntry1,
 					setShareUserId = SetShareUserIdFunction,
-					forceShareUserId = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry,
+					forceShareUserId = IsPlayerSupportCategoriesRequiringUserIdEntry,
 					hideShareUserId = IsUserIdAlwaysShared,
 					allowCreatorReply = AllowCreatorReply,
 					setAllowCreatorReply = SetAllowCreatorReply,
@@ -623,7 +618,7 @@ return (ReactModule.memo(function(p2)
 							label = "",
 							value = if Category == "" then nil else Category,
 							placeholder = UseLocalizationResult.CategoryPlaceholder,
-							items = List,
+							items = CategoryOptions,
 							size = InputSize.Medium,
 							variant = InputVariant.Utility,
 							width = UDim.new(1, 0),
@@ -664,7 +659,7 @@ return (ReactModule.memo(function(p2)
 								numLines = 4,
 								text = Description,
 								onChanged = SetDescription,
-								placeholder = config[Category] or "",
+								placeholder = TicketCategoryInfo[Category] or "",
 								width = UDim.new(1, 0),
 								variant = InputVariant.Utility,
 								size = InputSize.Medium,
@@ -692,9 +687,9 @@ return (ReactModule.memo(function(p2)
 				}, {
 					Checkbox = ReactModule.createElement(Checkbox, {
 						LayoutOrder = 1,
-						label = if IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry then UseLocalizationResult.ShareUserIdLabelRequired else UseLocalizationResult.ShareUserIdLabel,
-						isChecked = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
-						isDisabled = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry,
+						label = if IsPlayerSupportCategoriesRequiringUserIdEntry then UseLocalizationResult.ShareUserIdLabelRequired else UseLocalizationResult.ShareUserIdLabel,
+						isChecked = IsPlayerSupportCategoriesRequiringUserIdEntry1,
+						isDisabled = IsPlayerSupportCategoriesRequiringUserIdEntry,
 						onActivated = function(p3)
 							-- upvalues: SetShareUserIdFunction (copy)
 							SetShareUserIdFunction(p3)
@@ -722,7 +717,7 @@ return (ReactModule.memo(function(p2)
 	if FFlagEnablePlayerSupportCaptureAttachmentsModule and v3 then
 		local CreateElementFunction = ReactModule.createElement
 		local Actions1 = Dialog.Actions
-		local config3 = { LayoutOrder = 2 }
+		local Config = { LayoutOrder = 2 }
 		local Actions = nil
 		
 		if Capture == nil then
@@ -743,8 +738,9 @@ return (ReactModule.memo(function(p2)
 				}
 			}
 		else
-			local IsSelectedKey = SelectedKeys[GetCaptureKeyModule(Capture)] == true
-			local IsSelectedKey1: boolean = IsSelectedKey or not v4
+			local CaptureKeyModule = GetCaptureKeyModule(Capture)
+			local IsSelectedKey = SelectedKeys[CaptureKeyModule] == true
+			local IsSelectedKey1: boolean = IsSelectedKey or not Enabled
 			Actions = {
 				{
 					text = if IsSelectedKey then UseLocalizationResult.Deselect else UseLocalizationResult.Select,
@@ -766,8 +762,8 @@ return (ReactModule.memo(function(p2)
 				}
 			}
 		end
-		config3.actions = Actions
-		Element1 = CreateElementFunction(Actions1, config3)
+		Config.actions = Actions
+		Element1 = CreateElementFunction(Actions1, Config)
 	else
 		Element1 = ReactModule.createElement(Dialog.Actions, {
 			LayoutOrder = 2,
@@ -781,7 +777,7 @@ return (ReactModule.memo(function(p2)
 			}
 		})
 	end
-	config2.Actions = Element1
+	Data1.Actions = Element1
 	
-	return CreateElementFunction1(Root, config1, config2)
+	return CreateElementFunction1(Root, Data, Data1)
 end))

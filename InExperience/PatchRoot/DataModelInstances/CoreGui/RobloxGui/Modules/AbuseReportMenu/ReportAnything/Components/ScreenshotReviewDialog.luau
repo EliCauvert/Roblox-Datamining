@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local NormalizeFontFaceFunction = require(CorePackages.Packages.Foundation).Utility.normalizeFontFace
 local ReactModule = require(CorePackages.Packages.React)
@@ -27,6 +30,14 @@ local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTra
 local function ScreenshotReviewDialogSmallPortraitModeHeaderRight(p1)
 	-- upvalues: ReactModule (copy), RobloxTranslatorModule (copy), Button (copy), ButtonType (copy), StandardButtonSize (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
+	local UseResult = ReactModule.useCallback(function(Frame)
+		-- upvalues: UseStateResult2 (copy)
+		UseStateResult2(Frame.AbsoluteSize.X)
+	end, { UseStateResult2 })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: p1 (copy)
+		p1.setShowRestartDialog(true)
+	end, { p1.setShowRestartDialog })
 	
 	return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
 		Layout = ReactModule.createElement("UIListLayout", {
@@ -53,14 +64,8 @@ local function ScreenshotReviewDialogSmallPortraitModeHeaderRight(p1)
 			text = RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Action.Retake"),
 			fitContent = true,
 			standardSize = StandardButtonSize.XSmall,
-			onActivated = ReactModule.useCallback(function()
-				-- upvalues: p1 (copy)
-				p1.setShowRestartDialog(true)
-			end, { p1.setShowRestartDialog }),
-			[ReactModule.Change.AbsoluteSize] = ReactModule.useCallback(function(Frame)
-				-- upvalues: UseStateResult2 (copy)
-				UseStateResult2(Frame.AbsoluteSize.X)
-			end, { UseStateResult2 })
+			onActivated = UseResult1,
+			[ReactModule.Change.AbsoluteSize] = UseResult
 		})
 	})
 end
@@ -200,18 +205,22 @@ return function(p1)
 								end,
 								renderRight = function()
 									-- upvalues: p1 (copy), ReactModule (upval), ScreenshotReviewDialogSmallPortraitModeHeaderRight (upval), UseResult2 (copy), UseStyleResultFont (copy), Theme (copy), Button (upval), ButtonType (upval), RobloxTranslatorModule (upval), StandardButtonSize (upval)
-									return if p1.isSmallPortraitMode then ReactModule.createElement(ScreenshotReviewDialogSmallPortraitModeHeaderRight, {
-										onActivated = UseResult2,
-										font = UseStyleResultFont,
-										theme = Theme,
-										viewportUISafeAreaWidth = p1.viewportUISafeAreaWidth
-									}) else ReactModule.createElement(Button, {
-										fitContent = true,
-										buttonType = ButtonType.Secondary,
-										text = RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Action.Retake"),
-										standardSize = StandardButtonSize.XSmall,
-										onActivated = UseResult2
-									})
+									if p1.isSmallPortraitMode then
+										return ReactModule.createElement(ScreenshotReviewDialogSmallPortraitModeHeaderRight, {
+											onActivated = UseResult2,
+											font = UseStyleResultFont,
+											theme = Theme,
+											viewportUISafeAreaWidth = p1.viewportUISafeAreaWidth
+										})
+									else
+										return ReactModule.createElement(Button, {
+											fitContent = true,
+											buttonType = ButtonType.Secondary,
+											text = RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Action.Retake"),
+											standardSize = StandardButtonSize.XSmall,
+											onActivated = UseResult2
+										})
+									end
 								end,
 								title = if p1.isSmallPortraitMode then nil else RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Label.SceneCaptured"),
 								isSecondary = p1.isSmallPortraitMode

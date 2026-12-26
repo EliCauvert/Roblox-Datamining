@@ -1,4 +1,7 @@
-﻿local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+
+local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local Parent = BulkPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -29,7 +32,7 @@ local ItemPresentationMapperModule = require(script.Parent.ItemPresentationMappe
 local MapItemsToRowPresentationFunction = ItemPresentationMapperModule.mapItemsToRowPresentation
 local MapOwnedItemsToRowPresentationFunction = ItemPresentationMapperModule.mapOwnedItemsToRowPresentation
 local MapUnpurchasableItemsToRowPresentationFunction = ItemPresentationMapperModule.mapUnpurchasableItemsToRowPresentation
-local config = {
+local Config = {
 	heading = "CoreScripts.BulkPurchasePrompt.RequestPrompt.Heading",
 	listHeading = "CoreScripts.BulkPurchasePrompt.RequestPrompt.ItemListPurchaseHeading",
 	itemCount = "CoreScripts.BulkPurchasePrompt.RequestPrompt.ItemListPurchaseCount",
@@ -37,8 +40,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), LocalizationRoactContext (copy), ReactFocusNavigationModule (copy), FFlagFixVP8143Module (copy), UseDesignTokensFunction (copy), ItemStatusKeyToLocalizationKeyModule (copy), MapItemsToRowPresentationFunction (copy), FFlagBulkPurchaseEnablePurchaseOptionsModule (copy), MapOwnedItemsToRowPresentationFunction (copy), MapUnpurchasableItemsToRowPresentationFunction (copy), FullPagePromptModule (copy), FullPagePromptTwoPanelLayoutModule (copy), LineItemLayoutModule (copy), StyledTextLabel (copy), FullPagePromptScrollListModule (copy), ItemListModule (copy), DividerModule (copy), PriceBoxModule (copy), FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), FFlagAXAddOffersToBulkPurchaseModule (copy), FFlagBulkPurchaseTestPurchaseHintModule (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy), LocalizationRoactContext (copy), ReactFocusNavigationModule (copy), FFlagFixVP8143Module (copy), UseDesignTokensFunction (copy), ItemStatusKeyToLocalizationKeyModule (copy), MapItemsToRowPresentationFunction (copy), FFlagBulkPurchaseEnablePurchaseOptionsModule (copy), MapOwnedItemsToRowPresentationFunction (copy), MapUnpurchasableItemsToRowPresentationFunction (copy), FullPagePromptModule (copy), FullPagePromptTwoPanelLayoutModule (copy), LineItemLayoutModule (copy), StyledTextLabel (copy), FullPagePromptScrollListModule (copy), ItemListModule (copy), DividerModule (copy), PriceBoxModule (copy), FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), FFlagAXAddOffersToBulkPurchaseModule (copy), FFlagBulkPurchaseTestPurchaseHintModule (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local UseContextResult = ReactModule.useContext(LocalizationRoactContext)
 	local UseDefaultFocusBehaviorResult, UseDefaultFocusBehaviorResult2 = ReactFocusNavigationModule.useDefaultFocusBehavior()
 	local UseResult = if FFlagFixVP8143Module then ReactModule.useCallback(function(Current)
@@ -73,7 +76,7 @@ return function(p1)
 	local MapUnpurchasableItemsToRowPresentationResult = MapUnpurchasableItemsToRowPresentationFunction(p1.unpurchasableItems, UseLocalizationResult1, Success, Alert)
 	table.move(MapOwnedItemsToRowPresentationResult, 1, #MapOwnedItemsToRowPresentationResult, #Items + 1, Items)
 	table.move(MapUnpurchasableItemsToRowPresentationResult, 1, #MapUnpurchasableItemsToRowPresentationResult, #Items + 1, Items)
-	local v1 = #Items > 0
+	local Enabled = #Items > 0
 	
 	return ReactModule.createElement(FullPagePromptModule, {
 		onClose = p1.onClose,
@@ -120,7 +123,7 @@ return function(p1)
 				-- upvalues: UseDesignTokensResult (copy)
 				return UDim2.new(1, 0, 1, -(p2.Y + UseDesignTokensResult.Size.Size_600))
 			end)
-		}, ReactModule.createElement(ItemListModule, { items = MapItemsToRowPresentationResult }), if v1 then ReactModule.createElement(DividerModule) else nil, if v1 then ReactModule.createElement(ItemListModule, { items = Items }) else nil)),
+		}, ReactModule.createElement(ItemListModule, { items = MapItemsToRowPresentationResult }), if Enabled then ReactModule.createElement(DividerModule) else nil, if Enabled then ReactModule.createElement(ItemListModule, { items = Items }) else nil)),
 		endSlot = ReactModule.createElement(PriceBoxModule, {
 			currentBalance = p1.currentBalance,
 			totalCost = p1.totalCost,

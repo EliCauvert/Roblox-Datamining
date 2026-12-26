@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local LocalizationService = game:GetService("LocalizationService")
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -21,7 +24,7 @@ local BeginReportFlowModule = require(script.Actions.BeginReportFlow)
 local SetVoiceReportingFlowModule = require(script.Actions.SetVoiceReportingFlow)
 local SessionUtilityModule = require(script.Utility.SessionUtility)
 local FetchPlaceInfoModule = require(script.Thunks.FetchPlaceInfo)
-local config = {
+local Methods = {
 	getInstance = function(p1)
 		if not p1._initialized then
 			p1:initialize()
@@ -51,12 +54,12 @@ local config = {
 	end,
 	createStore = function(_)
 		-- upvalues: ReducersModule (copy), RoduxModule (copy), GlobalConfigModule (copy)
-		local List = { RoduxModule.thunkMiddleware }
+		local LoggerMiddlewares = { RoduxModule.thunkMiddleware }
 		
 		if GlobalConfigModule.logStore then
-			table.insert(List, RoduxModule.loggerMiddleware)
+			table.insert(LoggerMiddlewares, RoduxModule.loggerMiddleware)
 		end
-		return RoduxModule.Store.new(ReducersModule, nil, List)
+		return RoduxModule.Store.new(ReducersModule, nil, LoggerMiddlewares)
 	end,
 	createLocalization = function(_)
 		-- upvalues: LocalizationService (copy), Localization (copy)
@@ -82,19 +85,19 @@ local config = {
 
 return {
 	openReportDialogForPlayer = function(p1, p2)
-		-- upvalues: PlayerInterfaceModule (copy), TModule (copy), SessionUtilityModule (copy), config (copy), ConstantsModule (copy)
+		-- upvalues: PlayerInterfaceModule (copy), TModule (copy), SessionUtilityModule (copy), Methods (copy), ConstantsModule (copy)
 		assert(PlayerInterfaceModule(p1) and TModule.instanceIsA("Player")(p1))
 		SessionUtilityModule.startAbuseReportSession(p2)
-		config:getInstance():openReportDialog(ConstantsModule.ReportType.Player, p1)
+		Methods:getInstance():openReportDialog(ConstantsModule.ReportType.Player, p1)
 	end,
 	openReportDialogForPlace = function(p1)
-		-- upvalues: SessionUtilityModule (copy), config (copy), ConstantsModule (copy)
+		-- upvalues: SessionUtilityModule (copy), Methods (copy), ConstantsModule (copy)
 		SessionUtilityModule.startAbuseReportSession(p1)
-		config:getInstance():openReportDialog(ConstantsModule.ReportType.Place)
+		Methods:getInstance():openReportDialog(ConstantsModule.ReportType.Place)
 	end,
 	openReportMenu = function(p1)
-		-- upvalues: SessionUtilityModule (copy), config (copy)
+		-- upvalues: SessionUtilityModule (copy), Methods (copy)
 		SessionUtilityModule.startAbuseReportSession(p1)
-		config:getInstance():openReportMenu()
+		Methods:getInstance():openReportMenu()
 	end
 }

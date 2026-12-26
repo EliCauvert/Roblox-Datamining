@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.2ms ]]
+
+local Parent = script:FindFirstAncestor("SplitPane").Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local ResponsiveModule = require(Parent.Responsive)
@@ -55,7 +58,6 @@ return function(Entry, Tbl, List, p1)
 		local Current: number = UseRefResult.current
 		local IsCountListMatch: boolean = Current > 0 and CountList == 0
 		local IsCountListAbove: boolean = Current == 0 and CountList > 0
-		
 		local Flag = nil
 		local ResolveOpenedModeResult = nil
 		if IsCountListAbove then
@@ -86,8 +88,8 @@ return function(Entry, Tbl, List, p1)
 	local OverlaySlotChildren = {}
 	
 	if p1 then
-		for _, value in List do
-			local Key = Entry[value].descriptor.key
+		for _, Value in List do
+			local Key = Entry[Value].descriptor.key
 			local Entry1 = Copy[Key]
 			
 			if Entry1 ~= nil then
@@ -102,33 +104,33 @@ return function(Entry, Tbl, List, p1)
 		if FFlagSplitPaneEnableStackVisibilityRules then
 			TopEligibleIndex = StackScreenRulesModule.getTopEligibleIndex(Entry)
 		else
-			for i, value1 in Entry do
-				local Options = value1.descriptor.options
+			for i, Value1 in Entry do
+				local Options = Value1.descriptor.options
 				
 				if Options ~= nil and Options.splitPaneEligibility ~= nil then
 					TopEligibleIndex = i
 				end
 			end
 		end
-		for i1, value2 in Entry do
+		for i, Value2 in Entry do
 			if FFlagSplitPaneEnableStackVisibilityRules then
-				if not StackScreenRulesModule.isLiftableOverlayScreen(value2) then
+				if not StackScreenRulesModule.isLiftableOverlayScreen(Value2) then
 					continue
 				end
 			else
-				local Options = value2.descriptor.options
+				local Options = Value2.descriptor.options
 				
 				if Options == nil or not Options.transparent or Options.overlayEnabled or Options.splitPaneEligibility ~= nil then
 					continue
 				end
 			end
-			local Key = value2.descriptor.key
+			local Key = Value2.descriptor.key
 			local Entry2 = Copy[Key]
 			
 			if Entry2 ~= nil then
 				Copy[Key] = nil
 				
-				if TopEligibleIndex < i1 then
+				if TopEligibleIndex < i then
 					OverlaySlotChildren[Key] = Entry2
 				end
 			end
@@ -172,16 +174,16 @@ return function(Entry, Tbl, List, p1)
 		UseSignalStateResult,
 		UsePreferredInputResult
 	})
-	local Entry3 = if CountList > 0 then List[CountList] else nil
-	local T = if Entry3 == nil then {} else Entry[Entry3].descriptor.options
-	local Navigation = if Entry3 == nil then nil else Entry[Entry3].descriptor.navigation
-	local HasEntry = Entry3 ~= nil
+	local Item = if CountList > 0 then List[CountList] else nil
+	local T = if Item == nil then {} else Entry[Item].descriptor.options
+	local Navigation = if Item == nil then nil else Entry[Item].descriptor.navigation
+	local HasItem = Item ~= nil
 	local SupportRouteKeys = {}
 	
 	if p1 then
-		for _, value3 in Entry do
-			if IsSupportPaneScreenModule(value3) then
-				local State = value3.descriptor.state
+		for _, Value3 in Entry do
+			if IsSupportPaneScreenModule(Value3) then
+				local State = Value3.descriptor.state
 				
 				if State ~= nil and State.key ~= nil then
 					table.insert(SupportRouteKeys, State.key)
@@ -195,7 +197,7 @@ return function(Entry, Tbl, List, p1)
 		overlaySlotChildren = OverlaySlotChildren,
 		supportContentProps = {
 			hostNavigation = Navigation,
-			hasDetailOnTop = HasEntry,
+			hasDetailOnTop = HasItem,
 			paneCount = CountList,
 			splitPaneExpandable = T.splitPaneExpandable,
 			splitPaneCollapsible = T.splitPaneCollapsible,
@@ -207,7 +209,7 @@ return function(Entry, Tbl, List, p1)
 		onSupportPaneWidthChanged = Store.setSupportWidth,
 		supportPaneMode = UseSignalStateResult,
 		supportPaneResizable = UseContextResult.supportPaneResizable == true,
-		supportResizerAbovePane = not (if T.splitPaneCollapsible == true then not (HasEntry and CountList > 1) else not HasEntry and not (HasEntry and CountList > 1)),
+		supportResizerAbovePane = not (if T.splitPaneCollapsible == true then not (HasItem and CountList > 1) else not HasItem and not (HasItem and CountList > 1)),
 		isBreakpointEnabled = UseSignalStateResult2,
 		isRootAppStack = IsRouteNameMatch,
 		renderSupportContent = UseContextResult.renderSupportContent,

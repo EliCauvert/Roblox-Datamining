@@ -1,4 +1,7 @@
-﻿local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
 local Parent = SocialServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -15,16 +18,16 @@ local FFlagLuaAppFriendsSortHeaderByPosition = SharedFlagsModule.FFlagLuaAppFrie
 local FFlagLuaAppHomeFriendsRemoveItemImpressions = SharedFlagsModule.FFlagLuaAppHomeFriendsRemoveItemImpressions
 local FFlagSocialCarouselShareQREnabled = SharedFlagsModule.FFlagSocialCarouselShareQREnabled
 local FIntLuaAppFriendsSortHeaderMaxHiddenPosition = SharedFlagsModule.FIntLuaAppFriendsSortHeaderMaxHiddenPosition
-local SORTINDEXSELECTIONORDERMULTIPLIER = DiscoveryTypesModule.Constants.SORT_INDEX_SELECTION_ORDER_MULTIPLIER
-local SORTSELECTIONORDERBASE = DiscoveryTypesModule.Constants.SORT_SELECTION_ORDER_BASE
+local SortIndexSelectionOrderMultiplier = DiscoveryTypesModule.Constants.SORT_INDEX_SELECTION_ORDER_MULTIPLIER
+local SortSelectionOrderBase = DiscoveryTypesModule.Constants.SORT_SELECTION_ORDER_BASE
 
-local function _(p1)
+local function getShouldHideCarouselHeader(Number) --[[ Line: 45 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FIntLuaAppFriendsSortHeaderMaxHiddenPosition (copy), FFlagFlyoutHideFriendsHeader (copy), FlyoutSidePanelIXP (copy)
-	return FIntLuaAppFriendsSortHeaderMaxHiddenPosition >= p1 and (FFlagFlyoutHideFriendsHeader and FlyoutSidePanelIXP.isFriendsSortHeaderHiddenInFlyoutIxp())
+	return not (FIntLuaAppFriendsSortHeaderMaxHiddenPosition < Number) and (FFlagFlyoutHideFriendsHeader and FlyoutSidePanelIXP.isFriendsSortHeaderHiddenInFlyoutIxp())
 end
 
 return function(p1)
-	-- upvalues: FindAnalyticsFieldFunction (copy), ReactModule (copy), SocialCarouselModule (copy), FFlagLuaAppHomeFriendsRemoveItemImpressions (copy), SORTSELECTIONORDERBASE (copy), SORTINDEXSELECTIONORDERMULTIPLIER (copy), FFlagLuaAppFriendsSortHeaderByPosition (copy), FIntLuaAppFriendsSortHeaderMaxHiddenPosition (copy), FFlagFlyoutHideFriendsHeader (copy), FlyoutSidePanelIXP (copy), FFlagLuaAppCompositionAlways (copy), FFlagSocialCarouselShareQREnabled (copy), OpenProfileQRCodePageBridgeModule (copy), FFlagMobileGameJoinCardVideo (copy), AppPage (copy)
+	-- upvalues: FindAnalyticsFieldFunction (copy), ReactModule (copy), SocialCarouselModule (copy), FFlagLuaAppHomeFriendsRemoveItemImpressions (copy), SortSelectionOrderBase (copy), SortIndexSelectionOrderMultiplier (copy), FFlagLuaAppFriendsSortHeaderByPosition (copy), FIntLuaAppFriendsSortHeaderMaxHiddenPosition (copy), FFlagFlyoutHideFriendsHeader (copy), FlyoutSidePanelIXP (copy), FFlagLuaAppCompositionAlways (copy), FFlagSocialCarouselShareQREnabled (copy), OpenProfileQRCodePageBridgeModule (copy), FFlagMobileGameJoinCardVideo (copy), AppPage (copy), getShouldHideCarouselHeader (copy)
 	local Number: number = tonumber(FindAnalyticsFieldFunction("collectionPosition", p1.analyticsContext.analyticsData or {}, -1)) or -1
 	
 	return ReactModule.createElement(SocialCarouselModule.Entry, {
@@ -46,9 +49,9 @@ return function(p1)
 			}
 		end, { Number, p1.sduiContext.appPage, p1.sortId, p1.startRow }),
 		refreshSignal = p1.refreshSignal,
-		selectionOrderBase = SORTSELECTIONORDERBASE + Number * SORTINDEXSELECTIONORDERMULTIPLIER,
+		selectionOrderBase = SortSelectionOrderBase + Number * SortIndexSelectionOrderMultiplier,
 		source = SocialCarouselModule.Constants.ANALYTICS.SRC.HOMEPAGE_FRIENDS_CAROUSEL,
-		hideCarouselHeader = if FFlagLuaAppFriendsSortHeaderByPosition then FIntLuaAppFriendsSortHeaderMaxHiddenPosition >= Number and (FFlagFlyoutHideFriendsHeader and FlyoutSidePanelIXP.isFriendsSortHeaderHiddenInFlyoutIxp()) elseif FFlagFlyoutHideFriendsHeader and FlyoutSidePanelIXP.isFriendsSortHeaderHiddenInFlyoutIxp() then true else nil,
+		hideCarouselHeader = if FFlagLuaAppFriendsSortHeaderByPosition then getShouldHideCarouselHeader(Number) elseif FFlagFlyoutHideFriendsHeader and FlyoutSidePanelIXP.isFriendsSortHeaderHiddenInFlyoutIxp() then true else nil,
 		appCompositionEnabled = if FFlagLuaAppCompositionAlways then true else p1.sduiContext.appCompositionEnabled,
 		navigateToQRCodePage = if FFlagSocialCarouselShareQREnabled then OpenProfileQRCodePageBridgeModule.requestOpen else nil,
 		isJoinCardVideoEnabled = if FFlagMobileGameJoinCardVideo then p1.sduiContext.appPage == AppPage.Home else nil,

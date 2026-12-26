@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("InterstitialAdPlayer").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script:FindFirstAncestor("InterstitialAdPlayer").Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -34,26 +37,25 @@ return function(p1)
 		Title = "CoreScripts.Ads.Label.WhyThisAd",
 		LearnMore = "InGame.CommonUI.Badge.Popup.LearnMoreLink"
 	})
+	local UseFocusRootResult = UseFocusRootFunction({
+		isAutoFocusRoot = true,
+		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp
+	})
 	local IsUsePreferredInputResultMatch = ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Directional
 	local IsNotLearnMoreUrlMatch = p1.learnMoreUrl ~= ""
+	local Disclosure = if LuaAppInterstitialAdLocalizedCopy then if AdvertiserName == "" then UseLocalizationResult.Disclosure else `{UseLocalizationResult.Disclosure} {UseLocalizationResult.PaidForBy}` elseif AdvertiserName == "" then YouAreSeeingThisAdBasedOnNonPersonalizedFactorsThatMayIncludeDeviceInfoLocationAndAgeToServeYouAppropriateContentToChangeYourAdPreferencesVisitThePrivacyContentMaturityPageUnderAccountSettings else `{YouAreSeeingThisAdBasedOnNonPersonalizedFactorsThatMayIncludeDeviceInfoLocationAndAgeToServeYouAppropriateContentToChangeYourAdPreferencesVisitThePrivacyContentMaturityPageUnderAccountSettings} This sponsorship was paid for by {AdvertiserName}.`
 	
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
 		hasBackdrop = true,
-		ref = UseFocusRootFunction({
-			isAutoFocusRoot = true,
-			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp
-		}),
+		ref = UseFocusRootResult,
 		size = DialogSize.Small,
 		onClose = if IsUsePreferredInputResultMatch then nil else p1.onClose
 	}, {
 		Title = ReactModule.createElement(Dialog.Title, { text = UseLocalizationResult.Title }),
 		Content = ReactModule.createElement(Dialog.Content, nil, {
 			Column = ReactModule.createElement(View, { tag = "col gap-large size-full-0 auto-y" }, {
-				Body = ReactModule.createElement(Dialog.Text, {
-					LayoutOrder = 1,
-					Text = if LuaAppInterstitialAdLocalizedCopy then if AdvertiserName == "" then UseLocalizationResult.Disclosure else `{UseLocalizationResult.Disclosure} {UseLocalizationResult.PaidForBy}` elseif AdvertiserName == "" then YouAreSeeingThisAdBasedOnNonPersonalizedFactorsThatMayIncludeDeviceInfoLocationAndAgeToServeYouAppropriateContentToChangeYourAdPreferencesVisitThePrivacyContentMaturityPageUnderAccountSettings else `{YouAreSeeingThisAdBasedOnNonPersonalizedFactorsThatMayIncludeDeviceInfoLocationAndAgeToServeYouAppropriateContentToChangeYourAdPreferencesVisitThePrivacyContentMaturityPageUnderAccountSettings} This sponsorship was paid for by {AdvertiserName}.`
-				}),
+				Body = ReactModule.createElement(Dialog.Text, { LayoutOrder = 1, Text = Disclosure }),
 				LearnMore = if IsNotLearnMoreUrlMatch then ReactModule.createElement(View, {
 					LayoutOrder = 2,
 					tag = "col gap-medium size-full-0 auto-y"

@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 32.5ms ]]
+
+local RunService = game:GetService("RunService")
 local _ = game:GetService("UserInputService")
 local _ = game:GetService("GuiService")
 local HttpService = game:GetService("HttpService")
@@ -16,9 +19,9 @@ local _Color3_3 = Color3.new(0, 0.6352941176470588, 1)
 local _Color3_4 = Color3.new(1, 1, 1)
 local SymW8W24Speaker = HttpService:JSONDecode("[\n  [\n    {\n      \"a\": 7,\n      \"w\": 0.8\n    },\n    \"*\",\n    \"Q\",\n    \"W\",\n    \"E\",\n    \"R\",\n    \"T\",\n    \"Y\",\n    \"U\",\n    \"I\",\n    \"O\",\n    \"P\",\n    {\n      \"w\": 1.8\n    },\n    \"Delete\"\n  ],\n  [\n    {\n      \"w\": 1.6\n    },\n    \"Caps\",\n    \"A\",\n    \"S\",\n    \"D\",\n    \"F\",\n    \"G\",\n    \"H\",\n    \"J\",\n    \"K\",\n    \"L\",\n    \"?\",\n    {\n      \"h\": 2,\n      \"w2\": 2.4,\n      \"h2\": 1,\n      \"x2\": -1.4,\n      \"y2\": 1\n    },\n    \"Enter\"\n  ],\n  [\n    {\n      \"w\": 2.2\n    },\n    \"Shift\",\n    \"Z\",\n    \"X\",\n    \"C\",\n    \"V\",\n    \"B\",\n    \"N\",\n    \"M\",\n    \".\"\n  ],\n  [\n    {\n      \"w\": 2.2\n    },\n    \"123/sym\",\n    {\n      \"w\": 8\n    },\n    \"\",\n    {\n      \"w\": 2.4\n    },\n    \"<Speaker>\"\n  ]\n]\n")
 local W22AbcW8W24Speaker = HttpService:JSONDecode("[\n  [\n    {\n      \"a\": 7,\n      \"w\": 0.8\n    },\n    \"*\",\n    \"1\",\n    \"2\",\n    \"3\",\n    \"4\",\n    \"5\",\n    \"6\",\n    \"7\",\n    \"8\",\n    \"9\",\n    \"0\",\n    {\n      \"w\": 1.8\n    },\n    \"Delete\"\n  ],\n  [\n    {\n      \"w\": 1.6\n    },\n    \"!\",\n    \"@\",\n    \"#\",\n    \"$\",\n    \"%\",\n    \"^\",\n    \"&\",\n    \"(\",\n    \")\",\n    \"=\",\n    \"?\",\n    {\n      \"h\": 2,\n      \"w2\": 2.4,\n      \"h2\": 1,\n      \"x2\": -1.4,\n      \"y2\": 1\n    },\n    \"Enter\"\n  ],\n  [\n    {\n      \"w\": 1.2\n    },\n    \"/\",\n    \"-\",\n    \"+\",\n    \"_\",\n    \":\",\n    \";\",\n    \"'\",\n    \"\\\"\",\n    \",\",\n    \".\"\n  ],\n  [\n    {\n      \"w\": 2.2\n    },\n    \"abc\",\n    {\n      \"w\": 8\n    },\n    \"\",\n    {\n      \"w\": 2.4\n    },\n    \"<Speaker>\"\n  ]\n]\n")
-local t = {}
+local T = {}
 
-for i, value in pairs({
+for i, Value in pairs({
 	"ASR_STATUS_OK", "ASR_STATUS_CANCELLED", "ASR_STATUS_UNKNOWN",
 	"ASR_STATUS_INVALID_ARGUMENTS", "ASR_STATUS_DEADLINE_EXCEEDED",
 	"ASR_STATUS_NOT_FOUND", "ASR_STATUS_ALREADY_EXISTS",
@@ -29,9 +32,9 @@ for i, value in pairs({
 	"ASR_STATUS_NOT_ENABLED", "ASR_STATUS_LOW_CONFIDENCE",
 	"ASR_STATUS_INVALID_JSON"
 }) do
-	t[value] = i - 1
+	T[Value] = i - 1
 end
-local function _(Text: string, Text1)
+local function tokenizeString(Text: string, Text1) --[[ Line: 223 | Recovered 1 call inlined by the compiler ]]
 	local List = {}
 	
 	for i in string.gmatch(Text, "([^" .. Text1 .. "]+)") do
@@ -40,13 +43,13 @@ local function _(Text: string, Text1)
 	return List
 end
 
-local _ = function(p1): string
-	local Match: string? = string.match(p1.Name, "%d+")
+local function ConvertFontSizeEnumToInt(FontSize): string --[[ Line: 231 | Recovered 2 calls inlined by the compiler ]]
+	local Match: string? = string.match(FontSize.Name, "%d+")
 	
 	return Match and tostring(Match) or 12
 end
 
-local _ = function(Direction, p1, p2)
+local function RayPlaneIntersection(Direction, p1, p2)
 	local Unit = p1.unit
 	local Direction1 = Direction.Unit
 	local DotProduct = Unit:Dot(Direction1.Direction)
@@ -60,11 +63,11 @@ local _ = function(Direction, p1, p2)
 	end
 end
 
-function Clamp(p1: number, p2: number, p3: number): number
-	return (math.max(p1, (math.min(p2, p3))))
+function Clamp(A: number, B: number, C: number): number
+	return (math.max(A, (math.min(B, C))))
 end
 
-local _ = function(Frame: Frame, p1, p2): boolean
+local function PointInGuiObject(Frame: Frame, p1, p2): boolean --[[ Line: 266 | Recovered 3 calls inlined by the compiler ]]
 	local AbsolutePosition = Frame.AbsolutePosition
 	local NewAbsolutePosition = Frame.AbsolutePosition + Frame.AbsoluteSize
 	
@@ -73,44 +76,44 @@ end
 
 local function FindAncestorOfType(Parent, ClassName)
 	-- upvalues: FindAncestorOfType (copy)
-	if Parent then
-		local Parent1 = Parent.Parent
-		
-		return if Parent1 and Parent1:IsA(ClassName) then Parent1 else FindAncestorOfType(Parent1, ClassName)
-	else
+	if not Parent then
 		return nil
+	end
+	local Parent1 = Parent.Parent
+	
+	if Parent1 and Parent1:IsA(ClassName) then
+		return Parent1
+	else
+		return FindAncestorOfType(Parent1, ClassName)
 	end
 end
 
-local function ExtendedInstance(Frame)
-	local t = {}
-	setmetatable(t, {
+local function ExtendedInstance(Parent)
+	local T = {}
+	setmetatable(T, {
 		__index = function(_, p1)
-			-- upvalues: Frame (copy)
-			return Frame[p1]
+			-- upvalues: Parent (copy)
+			return Parent[p1]
 		end,
 		__newindex = function(_, Key, p1)
-			-- upvalues: Frame (copy)
-			Frame[Key] = p1
+			-- upvalues: Parent (copy)
+			Parent[Key] = p1
 		end
 	})
 	
-	return t
+	return T
 end
 
-local function CreateVRButton(Frame: Frame)
-	-- upvalues: ExtendedInstance (copy)
-	local ExtendedInstanceResult = ExtendedInstance(Frame)
+local function CreateVRButton(Parent)
+	-- upvalues: ExtendedInstance (copy), PointInGuiObject (copy)
+	local ExtendedInstanceResult = ExtendedInstance(Parent)
 	rawset(ExtendedInstanceResult, "OnEnter", function(_) end)
 	rawset(ExtendedInstanceResult, "OnLeave", function(_) end)
 	rawset(ExtendedInstanceResult, "OnDown", function(_) end)
 	rawset(ExtendedInstanceResult, "OnUp", function(_) end)
 	rawset(ExtendedInstanceResult, "ContainsPoint", function(_, p1, p2): boolean
-		-- upvalues: Frame (copy)
-		local AbsolutePosition = Frame.AbsolutePosition
-		local NewAbsolutePosition = Frame.AbsolutePosition + Frame.AbsoluteSize
-		
-		return AbsolutePosition.X <= p1 and p1 <= NewAbsolutePosition.X and AbsolutePosition.Y <= p2 and p2 <= NewAbsolutePosition.Y
+		-- upvalues: Parent (copy), PointInGuiObject (upval)
+		return PointInGuiObject(Parent, p1, p2)
 	end)
 	rawset(ExtendedInstanceResult, "Update", function(_) end)
 	
@@ -126,7 +129,7 @@ local _ = CreateFunction("ImageLabel")({
 	ScaleType = Enum.ScaleType.Slice,
 	SliceCenter = Rect.new(47, 47, 47, 47)
 })
-local config = {
+local Map = {
 	["<Speaker>"] = {
 		Asset = "rbxasset://textures/ui/Keyboard/mic_icon.png",
 		AspectRatio = 0.615
@@ -134,7 +137,7 @@ local config = {
 }
 
 local function CreateKeyboardKey(p1, Vector, Entry)
-	-- upvalues: CreateFunction (copy), _Color3_4 (copy), _Color3 (copy), CreateVRButton (copy), config (copy), _Color3_2 (copy), _Color3_1 (copy), _Color3_3 (copy)
+	-- upvalues: CreateFunction (copy), _Color3_4 (copy), _Color3 (copy), CreateVRButton (copy), Map (copy), _Color3_2 (copy), _Color3_1 (copy), _Color3_3 (copy), PointInGuiObject (copy)
 	local Y2 = Vector.width2 and (Vector.height2 and (Vector.x2 and Vector.y2))
 	local Parent = CreateFunction("ImageButton")({
 		BorderSizePixel = 0,
@@ -158,7 +161,7 @@ local function CreateKeyboardKey(p1, Vector, Entry)
 		TextColor3 = _Color3_4,
 		Parent = Parent
 	})
-	local Frame = CreateFunction("Frame")({
+	local Parent1 = CreateFunction("Frame")({
 		Name = "KeyBackground",
 		BackgroundTransparency = 0.3,
 		BorderSizePixel = 0,
@@ -233,25 +236,25 @@ local function CreateKeyboardKey(p1, Vector, Entry)
 	local Flag = false
 	local Flag1 = false
 	local IsByteValueBelow: boolean = #Entry == 1 and (type(Entry[1]) == "string" and (#Entry[1] == 1 and string.byte(Entry[1]) >= 65)) and string.byte(Entry[1]) <= 122
-	local Frame1 = nil
+	local Frame = nil
 	
-	if Entry[1] and config[Entry[1]] then
+	if Entry[1] and Map[Entry[1]] then
 		v1.Visible = false
-		Frame1 = CreateFunction("ImageLabel")({
+		Frame = CreateFunction("ImageLabel")({
 			Name = "KeyIcon",
 			BackgroundTransparency = 1,
-			Size = UDim2.new(config[Entry[1]].AspectRatio, -20, 1, -20),
+			Size = UDim2.new(Map[Entry[1]].AspectRatio, -20, 1, -20),
 			SizeConstraint = Enum.SizeConstraint.RelativeYY,
-			Image = config[Entry[1]].Asset,
-			Parent = Frame
+			Image = Map[Entry[1]].Asset,
+			Parent = Parent1
 		})
-		Frame1.Changed:connect(function(p2)
-			-- upvalues: Frame1 (ref)
+		Frame.Changed:connect(function(p2)
+			-- upvalues: Frame (ref)
 			if p2 == "AbsoluteSize" then
-				Frame1.Position = UDim2.new(0.5, -Frame1.AbsoluteSize.X / 2, 0.5, -Frame1.AbsoluteSize.Y / 2)
+				Frame.Position = UDim2.new(0.5, -Frame.AbsoluteSize.X / 2, 0.5, -Frame.AbsoluteSize.Y / 2)
 			end
 		end)
-		Frame1.Position = UDim2.new(0.5, -Frame1.AbsoluteSize.X / 2, 0.5, -Frame1.AbsoluteSize.Y / 2)
+		Frame.Position = UDim2.new(0.5, -Frame.AbsoluteSize.X / 2, 0.5, -Frame.AbsoluteSize.Y / 2)
 	end
 	local function onClicked()
 		-- upvalues: VRButton (copy), p1 (copy), IsByteValueBelow (copy)
@@ -280,30 +283,28 @@ local function CreateKeyboardKey(p1, Vector, Entry)
 		end
 	end
 	
-	local function _(BackgroundColor3, p2)
-		-- upvalues: Frame (copy), Button (ref), Y2 (copy), Object (ref), v3 (ref), v4 (ref), v2 (copy)
-		Frame.BackgroundColor3 = BackgroundColor3
+	local function setKeyColor(BackgroundColor3, p2)
+		-- upvalues: Parent1 (copy), Button (ref), Y2 (copy), Object (ref), v3 (ref), v4 (ref), v2 (copy)
+		Parent1.BackgroundColor3 = BackgroundColor3
 		
 		if Button then
 			Button.BackgroundColor3 = BackgroundColor3
 		end
 		if Y2 then
-			Object.Parent = p2 and Frame or nil
-			v3.Parent = p2 and Frame or nil
+			Object.Parent = p2 and Parent1 or nil
+			v3.Parent = p2 and Parent1 or nil
 			v4.Parent = p2 and Button or nil
-			
-			return
 		else
-			v2.Parent = p2 and Frame or nil
+			v2.Parent = p2 and Parent1 or nil
 		end
 	end
 	
 	local function update()
-		-- upvalues: VRButton (copy), Flag1 (ref), _Color3_2 (upval), Frame (copy), Button (ref), Y2 (copy), Object (ref), v3 (ref), v4 (ref), v2 (copy), Flag (ref), _Color3_1 (upval), p1 (copy), _Color3_3 (upval), _Color3 (upval), Frame1 (ref), v1 (copy)
+		-- upvalues: VRButton (copy), Flag1 (ref), _Color3_2 (upval), Parent1 (copy), Button (ref), Y2 (copy), Object (ref), v3 (ref), v4 (ref), v2 (copy), Flag (ref), _Color3_1 (upval), p1 (copy), _Color3_3 (upval), _Color3 (upval), Frame (ref), v1 (copy)
 		local CurrentKeyValue = VRButton:GetCurrentKeyValue()
 		
 		if Flag1 then
-			Frame.BackgroundColor3 = _Color3_2
+			Parent1.BackgroundColor3 = _Color3_2
 			
 			if Button then
 				Button.BackgroundColor3 = _Color3_2
@@ -316,20 +317,20 @@ local function CreateKeyboardKey(p1, Vector, Entry)
 				v2.Parent = nil
 			end
 		elseif Flag then
-			Frame.BackgroundColor3 = _Color3_1
+			Parent1.BackgroundColor3 = _Color3_1
 			
 			if Button then
 				Button.BackgroundColor3 = _Color3_1
 			end
 			if Y2 then
-				Object.Parent = Frame or nil
-				v3.Parent = Frame or nil
+				Object.Parent = Parent1 or nil
+				v3.Parent = Parent1 or nil
 				v4.Parent = Button or nil
 			else
-				v2.Parent = Frame or nil
+				v2.Parent = Parent1 or nil
 			end
 		elseif CurrentKeyValue == "Caps" and p1:GetCaps() then
-			Frame.BackgroundColor3 = _Color3_3
+			Parent1.BackgroundColor3 = _Color3_3
 			
 			if Button then
 				Button.BackgroundColor3 = _Color3_3
@@ -342,7 +343,7 @@ local function CreateKeyboardKey(p1, Vector, Entry)
 				v2.Parent = nil
 			end
 		elseif CurrentKeyValue == "Shift" and p1:GetShift() then
-			Frame.BackgroundColor3 = _Color3_3
+			Parent1.BackgroundColor3 = _Color3_3
 			
 			if Button then
 				Button.BackgroundColor3 = _Color3_3
@@ -355,7 +356,7 @@ local function CreateKeyboardKey(p1, Vector, Entry)
 				v2.Parent = nil
 			end
 		elseif CurrentKeyValue == "abc" then
-			Frame.BackgroundColor3 = _Color3_3
+			Parent1.BackgroundColor3 = _Color3_3
 			
 			if Button then
 				Button.BackgroundColor3 = _Color3_3
@@ -368,7 +369,7 @@ local function CreateKeyboardKey(p1, Vector, Entry)
 				v2.Parent = nil
 			end
 		else
-			Frame.BackgroundColor3 = _Color3
+			Parent1.BackgroundColor3 = _Color3
 			
 			if Button then
 				Button.BackgroundColor3 = _Color3
@@ -381,21 +382,21 @@ local function CreateKeyboardKey(p1, Vector, Entry)
 				v2.Parent = nil
 			end
 		end
-		if Frame1 then
-			Frame1.ImageTransparency = 0.5
+		if Frame then
+			Frame.ImageTransparency = 0.5
 		end
 		v1.Text = VRButton:GetCurrentKeyValue()
 	end
 	
-	local t = {}
+	local T = {}
 	rawset(VRButton, "OnEnter", function(_)
 		-- upvalues: Flag (ref), update (copy)
 		Flag = true
 		update()
 	end)
 	rawset(VRButton, "OnLeave", function(_)
-		-- upvalues: t (copy), Flag (ref), Flag1 (ref), update (copy)
-		if not next(t) then
+		-- upvalues: T (copy), Flag (ref), Flag1 (ref), update (copy)
+		if not next(T) then
 			Flag = false
 			Flag1 = false
 			update()
@@ -417,29 +418,33 @@ local function CreateKeyboardKey(p1, Vector, Entry)
 		local Shift = p1:GetShift()
 		local Caps = p1:GetCaps()
 		
-		return if IsByteValueBelow then if Caps and Shift then string.lower(Entry[#Entry]) elseif Caps or Shift then Entry[1] else string.lower(Entry[#Entry]) elseif Shift then Entry[1] else Entry[#Entry]
+		if not IsByteValueBelow then
+			return if Shift then Entry[1] else Entry[#Entry]
+		elseif Caps and Shift then
+			return string.lower(Entry[#Entry])
+		elseif Caps or Shift then
+			return Entry[1]
+		else
+			return string.lower(Entry[#Entry])
+		end
 	end)
 	rawset(VRButton, "ContainsPoint", function(_, p2, p3): boolean
-		-- upvalues: Frame (copy), Button (ref)
-		local AbsolutePosition = Frame.AbsolutePosition
-		local NewAbsolutePosition = Frame.AbsolutePosition + Frame.AbsoluteSize
-		local IsYAbove: boolean = AbsolutePosition.X <= p2 and p2 <= NewAbsolutePosition.X and AbsolutePosition.Y <= p3 and p3 <= NewAbsolutePosition.Y
+		-- upvalues: Parent1 (copy), Button (ref), PointInGuiObject (upval)
+		local PointInGuiObjectResult: boolean = PointInGuiObject(Parent1, p2, p3)
 		
-		if not IsYAbove then
-			IsYAbove = Button
+		if not PointInGuiObjectResult then
+			PointInGuiObjectResult = Button
 			
-			if IsYAbove then
-				local Frame1 = Button
-				local AbsolutePosition1 = Frame1.AbsolutePosition
-				local NewAbsolutePosition1 = Frame1.AbsolutePosition + Frame1.AbsoluteSize
+			if PointInGuiObjectResult then
+				local Frame = Button
 				
-				if AbsolutePosition1.X <= p2 and p2 <= NewAbsolutePosition1.X and AbsolutePosition1.Y <= p3 and p3 <= NewAbsolutePosition1.Y then
+				if PointInGuiObject(Frame, p2, p3) then
 					return true
 				end
-				IsYAbove = false
+				PointInGuiObjectResult = false
 			end
 		end
-		return IsYAbove
+		return PointInGuiObjectResult
 	end)
 	rawset(VRButton, "Update", function(_)
 		-- upvalues: update (copy)
@@ -458,13 +463,13 @@ local function CreateKeyboardKey(p1, Vector, Entry)
 		VRButton:OnUp()
 	end)
 	Parent.SelectionGained:connect(function()
-		-- upvalues: t (copy), Parent (copy), VRButton (copy)
-		t[Parent] = true
+		-- upvalues: T (copy), Parent (copy), VRButton (copy)
+		T[Parent] = true
 		VRButton:OnEnter()
 	end)
 	Parent.SelectionLost:connect(function()
-		-- upvalues: t (copy), Parent (copy), VRButton (copy)
-		t[Parent] = nil
+		-- upvalues: T (copy), Parent (copy), VRButton (copy)
+		T[Parent] = nil
 		VRButton:OnLeave()
 	end)
 	
@@ -478,13 +483,13 @@ local function CreateKeyboardKey(p1, Vector, Entry)
 			VRButton:OnUp()
 		end)
 		Button.SelectionGained:connect(function()
-			-- upvalues: t (copy), Button (ref), VRButton (copy)
-			t[Button] = true
+			-- upvalues: T (copy), Button (ref), VRButton (copy)
+			T[Button] = true
 			VRButton:OnEnter()
 		end)
 		Button.SelectionLost:connect(function()
-			-- upvalues: t (copy), Button (ref), VRButton (copy)
-			t[Button] = nil
+			-- upvalues: T (copy), Button (ref), VRButton (copy)
+			T[Button] = nil
 			VRButton:OnLeave()
 		end)
 	end
@@ -501,7 +506,7 @@ local function CreateBaseVoiceState()
 	}
 end
 
-local _ = function()
+local function CreateListeningVoiceState()
 	-- upvalues: CreateBaseVoiceState (copy), SoundService (copy)
 	local Listening = CreateBaseVoiceState()
 	Listening.Name = "Listening"
@@ -517,37 +522,37 @@ local _ = function()
 	return Listening
 end
 
-local _ = function()
+local function CreateProcessingVoiceState()
 	-- upvalues: CreateBaseVoiceState (copy), SoundService (copy)
 	local Processing = CreateBaseVoiceState()
 	Processing.Name = "Processing"
-	local v1 = false
-	local v2 = nil
+	local Enabled = false
+	local v1 = nil
 	
 	function Processing:TransitionTo()
-		-- upvalues: v2 (ref), SoundService (upval), v1 (ref)
+		-- upvalues: v1 (ref), SoundService (upval), Enabled (ref)
 		coroutine.wrap(function()
-			-- upvalues: v2 (upval), SoundService (upval), v1 (upval)
+			-- upvalues: v1 (upval), SoundService (upval), Enabled (upval)
 			pcall(function()
-				-- upvalues: v2 (upval), SoundService (upval)
-				v2 = SoundService:EndRecording()
+				-- upvalues: v1 (upval), SoundService (upval)
+				v1 = SoundService:EndRecording()
 			end)
-			v1 = true
+			Enabled = true
 		end)()
 	end
 	
 	function Processing:GetResultAsync()
-		-- upvalues: v1 (ref), v2 (ref)
-		while not v1 do
+		-- upvalues: Enabled (ref), v1 (ref)
+		while not Enabled do
 			wait()
 		end
-		return v2
+		return v1
 	end
 	
 	return Processing
 end
 
-local _ = function()
+local function CreateWaitingVoiceState() --[[ Line: 679 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: CreateBaseVoiceState (copy)
 	local Waiting = CreateBaseVoiceState()
 	Waiting.Name = "Waiting"
@@ -555,19 +560,17 @@ local _ = function()
 	return Waiting
 end
 
-local config1 = {
+local Config = {
 	Listening = { Processing = true },
 	Processing = { Waiting = true },
 	Waiting = { Listening = true }
 }
-local Waiting = CreateBaseVoiceState()
-Waiting.Name = "Waiting"
 local BindableEvent = Instance.new("BindableEvent")
-local config2 = {
-	CurrentState = Waiting,
+local Data = {
+	CurrentState = CreateWaitingVoiceState(),
 	TransitionState = function(p1, CurrentState): boolean
-		-- upvalues: config1 (copy), BindableEvent (copy)
-		if config1[p1.CurrentState.Name][CurrentState.Name] then
+		-- upvalues: Config (copy), BindableEvent (copy)
+		if Config[p1.CurrentState.Name][CurrentState.Name] then
 			p1.CurrentState:TransitionFrom()
 			p1.CurrentState = CurrentState
 			p1.CurrentState:TransitionTo()
@@ -585,7 +588,7 @@ local config2 = {
 }
 
 local function ConstructKeyboardUI(List)
-	-- upvalues: CorePackages (copy), CreateFunction (copy), _Color3_3 (copy), CreateVRButton (copy), _Color3 (copy), _Color3_4 (copy), RunService (copy), ExtendedInstance (copy), TextService (copy), config2 (copy), CreateBaseVoiceState (copy), SoundService (copy), ContextActionService (copy), CreateKeyboardKey (copy), t (copy)
+	-- upvalues: CorePackages (copy), CreateFunction (copy), _Color3_3 (copy), CreateVRButton (copy), _Color3 (copy), _Color3_4 (copy), RunService (copy), ExtendedInstance (copy), TextService (copy), Data (copy), CreateBaseVoiceState (copy), SoundService (copy), ContextActionService (copy), CreateKeyboardKey (copy), T (copy), tokenizeString (copy), ConvertFontSizeEnumToInt (copy), CreateWaitingVoiceState (copy)
 	local Panel3D = require(CorePackages.Workspace.Packages.VrCommon).Panel3D
 	local Keyboard = Panel3D.Get("Keyboard")
 	Keyboard:SetVisible(false)
@@ -629,7 +632,7 @@ local function ConstructKeyboardUI(List)
 			})
 		})
 	})
-	local v3 = CreateFunction("Frame")({
+	local v2 = CreateFunction("Frame")({
 		Name = "TextfieldCursor",
 		BackgroundTransparency = 0,
 		BorderSizePixel = 0,
@@ -703,7 +706,7 @@ local function ConstructKeyboardUI(List)
 		Parent = Parent2
 	}))
 	table.insert(Buttons, VRButton1)
-	local v4 = CreateFunction("TextLabel")({
+	local v3 = CreateFunction("TextLabel")({
 		Name = "VoiceProcessingStatus",
 		Text = "",
 		BackgroundTransparency = 1,
@@ -715,7 +718,7 @@ local function ConstructKeyboardUI(List)
 		TextColor3 = _Color3_4,
 		Parent = Parent2
 	})
-	local v5 = (function()
+	local function CreateVoiceVisualizerWidget()
 		-- upvalues: CreateFunction (upval), _Color3_4 (upval), RunService (upval)
 		local List = {}
 		local Container = CreateFunction("Frame")({
@@ -723,7 +726,7 @@ local function ConstructKeyboardUI(List)
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 1, 0)
 		})
-		local config = { Container = Container }
+		local Data = { Container = Container }
 		
 		for i = 1, 50 do
 			table.insert(List, (CreateFunction("Frame")({
@@ -735,110 +738,115 @@ local function ConstructKeyboardUI(List)
 				Parent = Container
 			})))
 		end
-		function config:StartAnimation()
+		function Data:StartAnimation()
 			-- upvalues: RunService (upval), List (copy)
 			RunService:UnbindFromRenderStep("VoiceVisualizerWidget")
 			RunService:BindToRenderStep("VoiceVisualizerWidget", Enum.RenderPriority.First.Value, function()
 				-- upvalues: List (upval)
-				for i, value in pairs(List) do
+				for i, Value in pairs(List) do
 					local ScaledMagnitude = ((math.abs((math.sin(tick() * 2.5 + i * 0.5026548245743669))) + math.abs((math.cos(tick() * 2.5 + i * 0.5026548245743669)))) / 2 - 0.3) * 1.4285714285714286
-					value.Size = UDim2.new(0.02, -4, ScaledMagnitude, 0)
-					value.Position = UDim2.new(i / 50, 0, (1 - ScaledMagnitude) / 2, 0)
+					Value.Size = UDim2.new(0.02, -4, ScaledMagnitude, 0)
+					Value.Position = UDim2.new(i / 50, 0, (1 - ScaledMagnitude) / 2, 0)
 				end
 			end)
 		end
 		
-		function config:StopAnimation()
+		function Data:StopAnimation()
 			-- upvalues: RunService (upval)
 			RunService:UnbindFromRenderStep("VoiceVisualizerWidget")
 		end
 		
-		return config
-	end)()
-	v5.Container.Parent = Parent2
-	v5.Container.Size = UDim2.new(0.5, 0, 0.4, 0)
-	v5.Container.Position = UDim2.new(0.25, 0, 0.4, 0)
+		return Data
+	end
+	
+	local v4 = CreateVoiceVisualizerWidget()
+	v4.Container.Parent = Parent2
+	v4.Container.Size = UDim2.new(0.5, 0, 0.4, 0)
+	v4.Container.Position = UDim2.new(0.25, 0, 0.4, 0)
 	local ExtendedInstanceResult = ExtendedInstance(Parent)
-	local v6 = nil
+	local v5 = nil
 	local List1 = {}
+	local v6 = false
 	local v7 = false
-	local v8 = false
-	local ClampResult = 0
+	local CountText = 0
 	local BindableEvent = Instance.new("BindableEvent")
 	local BindableEvent1 = Instance.new("BindableEvent")
 	local Flag = false
 	
 	local function SetTextFieldCursorPosition(EndIndex)
-		-- upvalues: ClampResult (ref), Frame (copy), TextService (upval), v3 (copy)
-		ClampResult = if Frame.TextFits then Clamp(0, #Frame.Text, EndIndex) else #Frame.Text
-		local Match: string? = string.match(Frame.FontSize.Name, "%d+")
-		v3.Position = UDim2.new(0, TextService:GetTextSize(string.sub(Frame.Text, 1, ClampResult), Match and tostring(Match) or 12, Frame.Font, Frame.AbsoluteSize).x, v3.Position.Y.Scale, v3.Position.Y.Offset)
+		-- upvalues: CountText (ref), Frame (copy), TextService (upval), v2 (copy), ConvertFontSizeEnumToInt (upval)
+		CountText = Clamp(0, #Frame.Text, EndIndex)
+		
+		if not Frame.TextFits then
+			CountText = #Frame.Text
+		end
+		local Segment = string.sub(Frame.Text, 1, CountText)
+		v2.Position = UDim2.new(0, TextService:GetTextSize(Segment, ConvertFontSizeEnumToInt(Frame.FontSize), Frame.Font, Frame.AbsoluteSize).x, v2.Position.Y.Scale, v2.Position.Y.Offset)
 	end
 	
-	local function _(p1)
-		-- upvalues: Frame (copy), SetTextFieldCursorPosition (copy), ClampResult (ref)
-		Frame:SetTextFromInput(p1)
-		SetTextFieldCursorPosition(ClampResult)
+	local function UpdateTextEntryFieldText(BufferText) --[[ Line: 957 | Recovered 8 calls inlined by the compiler ]]
+		-- upvalues: Frame (copy), SetTextFieldCursorPosition (copy), CountText (ref)
+		Frame:SetTextFromInput(BufferText)
+		SetTextFieldCursorPosition(CountText)
 	end
 	
 	local BufferText = ""
 	
-	local _ = function()
-		-- upvalues: v6 (ref), BufferText (ref)
-		return if v6 and v6.TextBox then v6.TextBox.Text else BufferText
+	local function getBufferText() --[[ Line: 963 | Recovered 3 calls inlined by the compiler ]]
+		-- upvalues: v5 (ref), BufferText (ref)
+		return if v5 and v5.TextBox then v5.TextBox.Text else BufferText
 	end
 	
-	local _ = function(Value)
-		-- upvalues: v6 (ref), BufferText (ref), Frame (copy), SetTextFieldCursorPosition (copy), ClampResult (ref)
-		if v6 and v6.TextBox then
-			v6.TextBox.Text = Value
+	local function setBufferText(Value) --[[ Line: 969 | Recovered 5 calls inlined by the compiler ]]
+		-- upvalues: v5 (ref), BufferText (ref), Frame (copy), SetTextFieldCursorPosition (copy), CountText (ref), UpdateTextEntryFieldText (copy)
+		if v5 and v5.TextBox then
+			v5.TextBox.Text = Value
 			
 			return
 		end
 		if BufferText ~= Value then
 			BufferText = Value
-			Frame:SetTextFromInput(BufferText)
-			SetTextFieldCursorPosition(ClampResult)
+			UpdateTextEntryFieldText(BufferText)
 		end
 	end
 	
 	local function calculateTextCursorPosition(X, Y): number
-		-- upvalues: Frame (copy), TextService (upval)
+		-- upvalues: Frame (copy), TextService (upval), ConvertFontSizeEnumToInt (upval)
 		local XDelta = X - Frame.AbsolutePosition.x
 		local _ = Y - Frame.AbsolutePosition.y
 		
 		for i = 1, #Frame.Text do
-			local Match: string? = string.match(Frame.FontSize.Name, "%d+")
+			local Segment = string.sub(Frame.Text, 1, i)
 			
-			if XDelta < TextService:GetTextSize(string.sub(Frame.Text, 1, i), Match and tostring(Match) or 12, Frame.Font, Frame.AbsoluteSize).x then
+			if XDelta < TextService:GetTextSize(Segment, ConvertFontSizeEnumToInt(Frame.FontSize), Frame.Font, Frame.AbsoluteSize).x then
 				return i - 1
 			end
 		end
 		return #Frame.Text
 	end
 	
-	local v9 = nil
+	local v8 = nil
 	rawset(ExtendedInstanceResult, "OpenedEvent", BindableEvent.Event)
 	rawset(ExtendedInstanceResult, "ClosedEvent", BindableEvent1.Event)
 	rawset(ExtendedInstanceResult, "GetCurrentKeyset", function(_)
-		-- upvalues: List1 (copy), v9 (ref)
-		return List1[v9]
+		-- upvalues: List1 (copy), v8 (ref)
+		return List1[v8]
 	end)
 	rawset(ExtendedInstanceResult, "SetCurrentKeyset", function(_, p1)
-		-- upvalues: v9 (ref), List1 (copy)
-		if p1 ~= v9 and List1[p1] ~= nil then
-			if List1[v9] and List1[v9].container then
-				List1[v9].container.Visible = false
+		-- upvalues: v8 (ref), List1 (copy)
+		if p1 ~= v8 and List1[p1] ~= nil then
+			if List1[v8] and List1[v8].container then
+				List1[v8].container.Visible = false
 			end
-			v9 = p1
+			v8 = p1
 			
-			if List1[v9] and List1[v9].container then
-				List1[v9].container.Visible = true
+			if List1[v8] and List1[v8].container then
+				List1[v8].container.Visible = true
 			end
 		end
 	end)
 	rawset(ExtendedInstanceResult, "SetVoiceMode", function(p1, _)
-		-- upvalues: Parent2 (copy), config2 (upval), CreateBaseVoiceState (upval), SoundService (upval)
+		-- upvalues: Parent2 (copy), Data (upval), CreateBaseVoiceState (upval), SoundService (upval)
 		local Visible = false
 		local CurrentKeyset = p1:GetCurrentKeyset()
 		
@@ -859,31 +867,31 @@ local function ConstructKeyboardUI(List)
 				end)
 			end
 			
-			config2:TransitionState(Listening)
+			Data:TransitionState(Listening)
 		end
 	end)
 	rawset(ExtendedInstanceResult, "GetCaps", function(_)
-		-- upvalues: v7 (ref)
-		return v7
+		-- upvalues: v6 (ref)
+		return v6
 	end)
 	rawset(ExtendedInstanceResult, "SetCaps", function(p1, p2)
-		-- upvalues: v7 (ref)
-		v7 = p2
+		-- upvalues: v6 (ref)
+		v6 = p2
 		
-		for _, key in pairs(p1:GetCurrentKeyset().keys) do
-			key:Update()
+		for _, Key in pairs(p1:GetCurrentKeyset().keys) do
+			Key:Update()
 		end
 	end)
 	rawset(ExtendedInstanceResult, "GetShift", function(_)
-		-- upvalues: v8 (ref)
-		return v8
+		-- upvalues: v7 (ref)
+		return v7
 	end)
 	rawset(ExtendedInstanceResult, "SetShift", function(p3, p4)
-		-- upvalues: v8 (ref)
-		v8 = p4
+		-- upvalues: v7 (ref)
+		v7 = p4
 		
-		for _, key in pairs(p3:GetCurrentKeyset().keys) do
-			key:Update()
+		for _, Key in pairs(p3:GetCurrentKeyset().keys) do
+			Key:Update()
 		end
 	end)
 	local Flag1 = false
@@ -891,7 +899,7 @@ local function ConstructKeyboardUI(List)
 	local FocusLostConnection = nil
 	local EventConnection = nil
 	
-	local _ = function()
+	local function disconnectKeyboardEvents() --[[ Line: 1063 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: ChangedConnection (ref), FocusLostConnection (ref), EventConnection (ref)
 		if ChangedConnection then
 			ChangedConnection:disconnect()
@@ -910,37 +918,21 @@ local function ConstructKeyboardUI(List)
 	end
 	
 	rawset(ExtendedInstanceResult, "Open", function(p5, p6)
-		-- upvalues: Flag (ref), v6 (ref), Parent (copy), Keyboard (copy), ChangedConnection (ref), FocusLostConnection (ref), EventConnection (ref), Frame (copy), SetTextFieldCursorPosition (copy), ClampResult (ref), Flag1 (ref), BufferText (ref), Panel3D (copy), ContextActionService (upval), v9 (ref), List1 (copy), BindableEvent (copy)
+		-- upvalues: Flag (ref), v5 (ref), Parent (copy), Keyboard (copy), ChangedConnection (ref), FocusLostConnection (ref), EventConnection (ref), Frame (copy), SetTextFieldCursorPosition (copy), CountText (ref), Flag1 (ref), BufferText (ref), Panel3D (copy), ContextActionService (upval), v8 (ref), List1 (copy), BindableEvent (copy), disconnectKeyboardEvents (copy), UpdateTextEntryFieldText (copy), setBufferText (copy)
 		if Flag then return end
 		Flag = true
-		v6 = p6
+		v5 = p6
 		p5:SetCurrentKeyset(1)
 		p5:SetVoiceMode(false)
 		Parent.Visible = true
 		Keyboard:ResizeStuds(5.9, 2.25, 320)
 		local _CFrame = CFrame.new()
-		
-		if ChangedConnection then
-			ChangedConnection:disconnect()
-		end
-		ChangedConnection = nil
-		
-		if FocusLostConnection then
-			FocusLostConnection:disconnect()
-		end
-		FocusLostConnection = nil
-		
-		if EventConnection then
-			EventConnection:disconnect()
-		end
-		EventConnection = nil
-		
+		disconnectKeyboardEvents()
 		if p6.TextBox then
 			ChangedConnection = p6.TextBox.Changed:connect(function(p7)
-				-- upvalues: p6 (copy), Frame (upval), SetTextFieldCursorPosition (upval), ClampResult (upval)
+				-- upvalues: p6 (copy), Frame (upval), SetTextFieldCursorPosition (upval), CountText (upval), UpdateTextEntryFieldText (upval)
 				if p7 == "Text" then
-					Frame:SetTextFromInput(p6.TextBox.Text)
-					SetTextFieldCursorPosition(ClampResult)
+					UpdateTextEntryFieldText(p6.TextBox.Text)
 				end
 			end)
 			FocusLostConnection = p6.TextBox.FocusLost:connect(function(EnterPressed)
@@ -951,16 +943,9 @@ local function ConstructKeyboardUI(List)
 			end)
 			
 			if p6.TextBox.ClearTextOnFocus then
-				if v6 and v6.TextBox then
-					v6.TextBox.Text = ""
-				elseif BufferText ~= "" then
-					BufferText = ""
-					Frame:SetTextFromInput(BufferText)
-					SetTextFieldCursorPosition(ClampResult)
-				end
+				setBufferText("")
 			else
-				Frame:SetTextFromInput(p6.TextBox.Text)
-				SetTextFieldCursorPosition(ClampResult)
+				UpdateTextEntryFieldText(p6.TextBox.Text)
 			end
 			local ContainerOf = Panel3D.FindContainerOf(p6.TextBox)
 			
@@ -971,27 +956,24 @@ local function ConstructKeyboardUI(List)
 						p5:Close(false)
 					end
 				end)
-				_CFrame = ContainerOf:GetCFrameInCameraSpace() * CFrame.new(ContainerOf:GetGuiPositionInPanelSpace(p6.TextBox.AbsolutePosition + Vector2.new(0.5, 1) * p6.TextBox.AbsoluteSize)) * CFrame.new(0, -Keyboard.height * 0.65, 0.5) * CFrame.Angles(-0.39269908169872414, 0, 0)
+				local NewAbsolutePosition = p6.TextBox.AbsolutePosition + Vector2.new(0.5, 1) * p6.TextBox.AbsoluteSize
+				_CFrame = ContainerOf:GetCFrameInCameraSpace() * CFrame.new(ContainerOf:GetGuiPositionInPanelSpace(NewAbsolutePosition)) * CFrame.new(0, -Keyboard.height * 0.65, 0.5) * CFrame.Angles(-0.39269908169872414, 0, 0)
 			else
 				_CFrame = Panel3D.GetHeadLookXZ(true) * CFrame.Angles(0.39269908169872414, 0, 0) * CFrame.new(0, -1, -5)
 			end
-		elseif v6 and v6.TextBox then
-			v6.TextBox.Text = ""
-		elseif BufferText ~= "" then
-			BufferText = ""
-			Frame:SetTextFromInput(BufferText)
-			SetTextFieldCursorPosition(ClampResult)
+		else
+			setBufferText("")
 		end
 		ContextActionService:BindCoreAction("VirtualKeyboardControllerInput", function(_, UserInputState, Input)
-			-- upvalues: SetTextFieldCursorPosition (upval), ClampResult (upval), p5 (copy), v9 (upval), List1 (upval)
+			-- upvalues: SetTextFieldCursorPosition (upval), CountText (upval), p5 (copy), v8 (upval), List1 (upval)
 			if UserInputState == Enum.UserInputState.End then
 				if Input.KeyCode == Enum.KeyCode.ButtonL1 then
-					SetTextFieldCursorPosition(ClampResult - 1)
+					SetTextFieldCursorPosition(CountText - 1)
 					
 					return
 				end
 				if Input.KeyCode == Enum.KeyCode.ButtonR1 then
-					SetTextFieldCursorPosition(ClampResult + 1)
+					SetTextFieldCursorPosition(CountText + 1)
 					
 					return
 				end
@@ -1006,15 +988,11 @@ local function ConstructKeyboardUI(List)
 					return
 				end
 				if Input.KeyCode == Enum.KeyCode.ButtonL2 then
-					if v9 then
-						p5:SetCurrentKeyset(v9 % #List1 + 1)
-						
-						return
+					if v8 then
+						p5:SetCurrentKeyset(v8 % #List1 + 1)
 					end
 				elseif Input.KeyCode == Enum.KeyCode.ButtonL3 then
 					p5:SetCaps(not p5:GetCaps())
-					
-					return
 				else
 					if Input.KeyCode == Enum.KeyCode.ButtonB then
 						p5:Close(false)
@@ -1033,26 +1011,12 @@ local function ConstructKeyboardUI(List)
 		BindableEvent:Fire()
 	end)
 	rawset(ExtendedInstanceResult, "Close", function(p5, Enabled)
-		-- upvalues: Flag (ref), ChangedConnection (ref), FocusLostConnection (ref), EventConnection (ref), ContextActionService (upval), Keyboard (copy), Parent (copy), Panel3D (copy), BindableEvent1 (copy)
+		-- upvalues: Flag (ref), ChangedConnection (ref), FocusLostConnection (ref), EventConnection (ref), ContextActionService (upval), Keyboard (copy), Parent (copy), Panel3D (copy), BindableEvent1 (copy), disconnectKeyboardEvents (copy)
 		local IsEnabled = Enabled == true
 		
 		if not Flag then return end
 		Flag = false
-		
-		if ChangedConnection then
-			ChangedConnection:disconnect()
-		end
-		ChangedConnection = nil
-		
-		if FocusLostConnection then
-			FocusLostConnection:disconnect()
-		end
-		FocusLostConnection = nil
-		
-		if EventConnection then
-			EventConnection:disconnect()
-		end
-		EventConnection = nil
+		disconnectKeyboardEvents()
 		ContextActionService:UnbindCoreAction("VirtualKeyboardControllerInput")
 		Keyboard:OnMouseLeave()
 		Keyboard:SetVisible(false, true)
@@ -1062,12 +1026,12 @@ local function ConstructKeyboardUI(List)
 		BindableEvent1:Fire()
 	end)
 	rawset(ExtendedInstanceResult, "SubmitText", function(_, Submitted, p5)
-		-- upvalues: v6 (ref), BufferText (ref), Panel3D (copy), Keyboard (copy), Flag1 (ref)
-		local TextBox = v6 and v6.TextBox
+		-- upvalues: v5 (ref), BufferText (ref), Panel3D (copy), Keyboard (copy), Flag1 (ref), getBufferText (copy)
+		local TextBox = v5 and v5.TextBox
 		
 		if TextBox then
 			if Submitted then
-				TextBox.Text = if v6 and v6.TextBox then v6.TextBox.Text else BufferText
+				TextBox.Text = getBufferText()
 			end
 			local ContainerOf = Panel3D.FindContainerOf(TextBox)
 			local IsLinkedToMatch: boolean = p5 and (ContainerOf and ContainerOf.linkedTo == Keyboard)
@@ -1084,46 +1048,32 @@ local function ConstructKeyboardUI(List)
 		end
 	end)
 	rawset(ExtendedInstanceResult, "GetCurrentOptions", function(_)
-		-- upvalues: v6 (ref)
-		return v6
+		-- upvalues: v5 (ref)
+		return v5
 	end)
 	rawset(ExtendedInstanceResult, "BackspaceAtCursor", function(_)
-		-- upvalues: ClampResult (ref), v6 (ref), BufferText (ref), Frame (copy), SetTextFieldCursorPosition (copy)
-		if ClampResult >= 1 then
-			local Text = if v6 and v6.TextBox then v6.TextBox.Text else BufferText
-			local Text1 = string.sub(Text, 1, ClampResult - 1) .. string.sub(Text, ClampResult + 1, #Text)
-			local ClampResultDelta = ClampResult - 1
-			
-			if v6 and v6.TextBox then
-				v6.TextBox.Text = Text1
-			elseif BufferText ~= Text1 then
-				BufferText = Text1
-				Frame:SetTextFromInput(BufferText)
-				SetTextFieldCursorPosition(ClampResult)
-			end
-			SetTextFieldCursorPosition(ClampResultDelta)
+		-- upvalues: CountText (ref), v5 (ref), BufferText (ref), Frame (copy), SetTextFieldCursorPosition (copy), UpdateTextEntryFieldText (copy), getBufferText (copy), setBufferText (copy)
+		if CountText >= 1 then
+			local BufferText1 = getBufferText()
+			local Text = string.sub(BufferText1, 1, CountText - 1) .. string.sub(BufferText1, CountText + 1, #BufferText1)
+			local CountTextDelta = CountText - 1
+			setBufferText(Text)
+			SetTextFieldCursorPosition(CountTextDelta)
 		end
 	end)
 	rawset(ExtendedInstanceResult, "SubmitCharacter", function(p5, Text, p6)
-		-- upvalues: v6 (ref), BufferText (ref), ClampResult (ref), Frame (copy), SetTextFieldCursorPosition (copy)
-		local Text1 = if v6 and v6.TextBox then v6.TextBox.Text else BufferText
-		local Text2 = string.sub(Text1, 1, ClampResult) .. Text .. string.sub(Text1, ClampResult + 1, #Text1)
-		
-		if v6 and v6.TextBox then
-			v6.TextBox.Text = Text2
-		elseif BufferText ~= Text2 then
-			BufferText = Text2
-			Frame:SetTextFromInput(BufferText)
-			SetTextFieldCursorPosition(ClampResult)
-		end
-		SetTextFieldCursorPosition(ClampResult + #Text)
+		-- upvalues: v5 (ref), BufferText (ref), CountText (ref), Frame (copy), SetTextFieldCursorPosition (copy), UpdateTextEntryFieldText (copy), getBufferText (copy), setBufferText (copy)
+		local BufferText1 = getBufferText()
+		local Text1 = string.sub(BufferText1, 1, CountText) .. Text .. string.sub(BufferText1, CountText + 1, #BufferText1)
+		setBufferText(Text1)
+		SetTextFieldCursorPosition(CountText + #Text)
 		
 		if p6 and p5:GetShift() then
 			p5:SetShift(false)
 		end
 	end)
 	
-	for _, value1 in pairs(List) do
+	for _, Value1 in pairs(List) do
 		local Keys = {}
 		local Container = CreateFunction("Frame")({
 			Name = "KeyboardSizeConstrainer",
@@ -1136,7 +1086,7 @@ local function ConstructKeyboardUI(List)
 		local Largest1 = 0
 		local NewY = 0
 		
-		for _, value in pairs(value1) do
+		for _, Value in pairs(Value1) do
 			local NewX = 0
 			local W = 1
 			local H = 1
@@ -1145,13 +1095,13 @@ local function ConstructKeyboardUI(List)
 			local X2 = nil
 			local Y2 = nil
 			
-			for _, Text in pairs(value) do
-				if type(Text) ~= "table" then
-					if type(Text) == "string" then
-						if Text == "" then
-							Text = " "
+			for _, Vector in pairs(Value) do
+				if type(Vector) ~= "table" then
+					if type(Vector) == "string" then
+						if Vector == "" then
+							Vector = " "
 						end
-						local config = {
+						local Data1 = {
 							x = NewX,
 							y = NewY,
 							width = W,
@@ -1161,12 +1111,7 @@ local function ConstructKeyboardUI(List)
 							width2 = W2,
 							height2 = H2
 						}
-						local List2 = {}
-						
-						for i in string.gmatch(Text, "([^\n]+)") do
-							table.insert(List2, i)
-						end
-						table.insert(Keys, (CreateKeyboardKey(ExtendedInstanceResult, config, List2)))
+						table.insert(Keys, (CreateKeyboardKey(ExtendedInstanceResult, Data1, tokenizeString(Vector, "\n"))))
 						NewX += W
 						Largest = math.max(Largest, NewX)
 						Largest1 = math.max(Largest1, NewY + H)
@@ -1179,37 +1124,37 @@ local function ConstructKeyboardUI(List)
 					end
 					continue
 				end
-				if Text.w then
-					W = Text.w
+				if Vector.w then
+					W = Vector.w
 				end
-				if Text.h then
-					H = Text.h
+				if Vector.h then
+					H = Vector.h
 				end
-				if Text.x then
-					NewX += Text.x
+				if Vector.x then
+					NewX += Vector.x
 				end
-				if Text.y then
-					NewY += Text.y
+				if Vector.y then
+					NewY += Vector.y
 				end
-				if Text.x2 then
-					X2 = Text.x2
+				if Vector.x2 then
+					X2 = Vector.x2
 				end
-				if Text.y2 then
-					Y2 = Text.y2
+				if Vector.y2 then
+					Y2 = Vector.y2
 				end
-				if Text.w2 then
-					W2 = Text.w2
+				if Vector.w2 then
+					W2 = Vector.w2
 				end
-				if Text.h2 then
-					H2 = Text.h2
+				if Vector.h2 then
+					H2 = Vector.h2
 				end
 			end
 			NewY += 1
 		end
-		for _, key in pairs(Keys) do
-			key.Position = UDim2.new(key.Position.X.Scale / Largest, 0, key.Position.Y.Scale / Largest1, 0)
-			key.Size = UDim2.new(key.Size.X.Scale / Largest, 0, key.Size.Y.Scale / Largest1, 0)
-			key.Parent = Container
+		for _, Key in pairs(Keys) do
+			Key.Position = UDim2.new(Key.Position.X.Scale / Largest, 0, Key.Position.Y.Scale / Largest1, 0)
+			Key.Size = UDim2.new(Key.Size.X.Scale / Largest, 0, Key.Size.Y.Scale / Largest1, 0)
+			Key.Parent = Container
 		end
 		Container.SizeConstraint = Enum.SizeConstraint.RelativeXX
 		Container.Size = UDim2.new(1, 0, -Largest1 / Largest, 0)
@@ -1227,75 +1172,66 @@ local function ConstructKeyboardUI(List)
 		ExtendedInstanceResult:Close(false)
 	end)
 	VRButton1.MouseButton1Click:connect(function()
-		-- upvalues: config2 (upval), CreateBaseVoiceState (upval), SoundService (upval)
-		if config2:GetCurrentState().Name == "Listening" then
+		-- upvalues: Data (upval), CreateBaseVoiceState (upval), SoundService (upval)
+		if Data:GetCurrentState().Name == "Listening" then
 			local Processing = CreateBaseVoiceState()
 			Processing.Name = "Processing"
-			local v10 = false
-			local v11 = nil
+			local Enabled = false
+			local v9 = nil
 			
 			function Processing:TransitionTo()
-				-- upvalues: v11 (ref), SoundService (upval), v10 (ref)
+				-- upvalues: v9 (ref), SoundService (upval), Enabled (ref)
 				coroutine.wrap(function()
-					-- upvalues: v11 (upval), SoundService (upval), v10 (upval)
+					-- upvalues: v9 (upval), SoundService (upval), Enabled (upval)
 					pcall(function()
-						-- upvalues: v11 (upval), SoundService (upval)
-						v11 = SoundService:EndRecording()
+						-- upvalues: v9 (upval), SoundService (upval)
+						v9 = SoundService:EndRecording()
 					end)
-					v10 = true
+					Enabled = true
 				end)()
 			end
 			
 			function Processing:GetResultAsync()
-				-- upvalues: v10 (ref), v11 (ref)
-				while not v10 do
+				-- upvalues: Enabled (ref), v9 (ref)
+				while not Enabled do
 					wait()
 				end
-				return v11
+				return v9
 			end
 			
-			config2:TransitionState(Processing)
+			Data:TransitionState(Processing)
 		end
 	end)
 	
 	local function onVoiceProcessingStateChanged(CurrentState)
-		-- upvalues: v4 (copy), v5 (copy), t (upval), v6 (ref), BufferText (ref), Frame (copy), SetTextFieldCursorPosition (copy), ClampResult (ref), config2 (upval), CreateBaseVoiceState (upval), ExtendedInstanceResult (copy)
+		-- upvalues: v3 (copy), v4 (copy), T (upval), v5 (ref), BufferText (ref), Frame (copy), SetTextFieldCursorPosition (copy), CountText (ref), Data (upval), CreateBaseVoiceState (upval), ExtendedInstanceResult (copy), UpdateTextEntryFieldText (copy), setBufferText (copy), CreateWaitingVoiceState (upval)
 		if CurrentState.Name == "Listening" then
-			v4.Text = "Listening..."
+			v3.Text = "Listening..."
 		elseif CurrentState.Name == "Processing" then
-			v4.Text = "Processing..."
+			v3.Text = "Processing..."
 		elseif CurrentState.Name == "Waiting" then
-			v4.Text = "Done"
+			v3.Text = "Done"
 		end
 		if CurrentState.Name == "Processing" then
 			coroutine.wrap(function()
-				-- upvalues: v5 (upval), CurrentState (copy), t (upval), v6 (upval), BufferText (upval), Frame (upval), SetTextFieldCursorPosition (upval), ClampResult (upval), v4 (upval), config2 (upval), CreateBaseVoiceState (upval)
-				v5:StopAnimation()
+				-- upvalues: v4 (upval), CurrentState (copy), T (upval), v5 (upval), BufferText (upval), Frame (upval), SetTextFieldCursorPosition (upval), CountText (upval), v3 (upval), Data (upval), CreateBaseVoiceState (upval), UpdateTextEntryFieldText (upval), setBufferText (upval), CreateWaitingVoiceState (upval)
+				v4:StopAnimation()
 				local ResultAsync = CurrentState:GetResultAsync()
 				
-				if ResultAsync and ResultAsync.Status == t.ASR_STATUS_OK then
+				if ResultAsync and ResultAsync.Status == T.ASR_STATUS_OK then
 					local Response = ResultAsync.Response
-					
-					if v6 and v6.TextBox then
-						v6.TextBox.Text = Response
-					elseif BufferText ~= Response then
-						BufferText = Response
-						Frame:SetTextFromInput(BufferText)
-						SetTextFieldCursorPosition(ClampResult)
-					end
+					setBufferText(Response)
 				else
-					v4.Text = "An error occurred, please try again."
+					v3.Text = "An error occurred, please try again."
 					wait(2)
 				end
-				local Waiting = CreateBaseVoiceState()
-				Waiting.Name = "Waiting"
-				config2:TransitionState(Waiting)
+				Data:TransitionState(CreateWaitingVoiceState())
 			end)()
 			
 			return
 		end
 		if CurrentState.Name == "Listening" then
-			v5:StartAnimation()
+			v4:StartAnimation()
 			
 			return
 		end
@@ -1304,38 +1240,30 @@ local function ConstructKeyboardUI(List)
 		end
 	end
 	
-	config2.StateTransitionedEvent:connect(onVoiceProcessingStateChanged)
-	onVoiceProcessingStateChanged(config2:GetCurrentState())
+	Data.StateTransitionedEvent:connect(onVoiceProcessingStateChanged)
+	onVoiceProcessingStateChanged(Data:GetCurrentState())
 	
 	return ExtendedInstanceResult
 end
 
-local v10 = nil
+local v9 = nil
 
-local _ = function()
-	-- upvalues: v10 (ref), ConstructKeyboardUI (copy), SymW8W24Speaker (copy), W22AbcW8W24Speaker (copy)
-	if v10 == nil then
-		v10 = ConstructKeyboardUI({ SymW8W24Speaker, W22AbcW8W24Speaker })
+local function GetKeyboard() --[[ Line: 1352 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: v9 (ref), ConstructKeyboardUI (copy), SymW8W24Speaker (copy), W22AbcW8W24Speaker (copy)
+	if v9 == nil then
+		v9 = ConstructKeyboardUI({ SymW8W24Speaker, W22AbcW8W24Speaker })
 	end
-	return v10
+	return v9
 end
 
-local VirtualKeyboardModule = {
+local Module = {
 	CreateVirtualKeyboardOptions = function(_, TextBox)
 		return { TextBox = TextBox }
 	end,
 	ShowVirtualKeyboard = function(_, _) end,
 	CloseVirtualKeyboard = function(_) end
 }
+Module.OpenedEvent = GetKeyboard().OpenedEvent
+Module.ClosedEvent = GetKeyboard().ClosedEvent
 
-if v10 == nil then
-	v10 = ConstructKeyboardUI({ SymW8W24Speaker, W22AbcW8W24Speaker })
-end
-VirtualKeyboardModule.OpenedEvent = v10.OpenedEvent
-
-if v10 == nil then
-	v10 = ConstructKeyboardUI({ SymW8W24Speaker, W22AbcW8W24Speaker })
-end
-VirtualKeyboardModule.ClosedEvent = v10.ClosedEvent
-
-return VirtualKeyboardModule
+return Module

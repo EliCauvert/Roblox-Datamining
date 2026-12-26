@@ -1,24 +1,27 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local HttpService = game:GetService("HttpService")
 local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
 local _ = require(TimeToInteractiveTracker.Stores.types)
 local _ = require(TimeToInteractiveTracker.Milestones.types)
 local FFlagTTITrackerMemoryTrackingModule = require(script.Parent.FFlagTTITrackerMemoryTracking)
 local ConstantsModule = require(TimeToInteractiveTracker.Milestones.constants)
-local t = {}
-local t1 = {}
+local T = {}
+local T1 = {}
 
-for _, value in ConstantsModule do
-	if type(value) == "string" then
-		t[value] = true
+for _, Value in ConstantsModule do
+	if type(Value) == "string" then
+		T[Value] = true
 	else
-		t[value.Name] = true
+		T[Value.Name] = true
 		
-		for _, value1 in value.Subphase do
-			t1[value1] = true
+		for _, Value1 in Value.Subphase do
+			T1[Value1] = true
 		end
 	end
 end
-local function _(Text: string)
+local function sanitizeIdSegment(Text: string)
 	return Text:gsub("[^%w_%-]", "_"):sub(1, 40)
 end
 
@@ -34,22 +37,22 @@ return {
 	deepCloneMilestones = function(Tbl)
 		local Copy = table.clone(Tbl)
 		
-		for i, value in Copy do
-			local Copy1 = table.clone(value)
+		for i, Value in Copy do
+			local Copy1 = table.clone(Value)
 			
 			if Copy1.subphases then
 				local Copy2 = table.clone(Copy1.subphases)
 				
-				for i1, value1 in Copy2 do
-					Copy2[i1] = table.clone(value1)
+				for i1, Value1 in Copy2 do
+					Copy2[i1] = table.clone(Value1)
 				end
 				Copy1.subphases = Copy2
 			end
 			if Copy1.requests then
 				local Copy3 = table.clone(Copy1.requests)
 				
-				for i2, value2 in Copy3 do
-					Copy3[i2] = table.clone(value2)
+				for i2, Value2 in Copy3 do
+					Copy3[i2] = table.clone(Value2)
 				end
 				Copy1.requests = Copy3
 			end
@@ -69,43 +72,43 @@ return {
 	milestonesToProto = function(List)
 		local List1 = {}
 		
-		for _, value in List do
-			local config = {
-				name = value.name,
-				timestamp_seconds = value.timestamp,
-				delta_ms = value.deltaMs,
-				total_memory_mb = value.totalMemoryMB,
-				lua_heap_mb = value.luaHeapMB
+		for _, Value in List do
+			local Data = {
+				name = Value.name,
+				timestamp_seconds = Value.timestamp,
+				delta_ms = Value.deltaMs,
+				total_memory_mb = Value.totalMemoryMB,
+				lua_heap_mb = Value.luaHeapMB
 			}
 			
-			if value.id then
-				config.id = value.id
+			if Value.id then
+				Data.id = Value.id
 			end
-			if value.subphases then
+			if Value.subphases then
 				local Subphases = {}
 				
-				for _, subphas in value.subphases do
+				for _, Subphas in Value.subphases do
 					table.insert(Subphases, {
-						name = subphas.name,
-						timestamp_seconds = subphas.timestamp,
-						delta_ms = subphas.deltaMs or 0
+						name = Subphas.name,
+						timestamp_seconds = Subphas.timestamp,
+						delta_ms = Subphas.deltaMs or 0
 					})
 				end
-				config.subphases = Subphases
+				Data.subphases = Subphases
 			end
-			if value.requests then
+			if Value.requests then
 				local Requests = {}
 				
-				for _, request in value.requests do
+				for _, Request in Value.requests do
 					table.insert(Requests, {
-						name = request.name,
-						timestamp_seconds = request.timestamp,
-						delta_ms = request.deltaMs or 0
+						name = Request.name,
+						timestamp_seconds = Request.timestamp,
+						delta_ms = Request.deltaMs or 0
 					})
 				end
-				config.requests = Requests
+				Data.requests = Requests
 			end
-			table.insert(List1, config)
+			table.insert(List1, Data)
 		end
 		return List1
 	end,
@@ -113,29 +116,29 @@ return {
 		-- upvalues: FFlagTTITrackerMemoryTrackingModule (copy)
 		local List1 = {}
 		
-		for _, value in List do
-			local Text1 = Text .. "_" .. (if value.id then value.name .. "__" .. value.id else value.name)
-			local config = { eventName = Text1, deltaMs = value.deltaMs }
+		for _, Value in List do
+			local Text1 = Text .. "_" .. (if Value.id then Value.name .. "__" .. Value.id else Value.name)
+			local Data = { eventName = Text1, deltaMs = Value.deltaMs }
 			
 			if FFlagTTITrackerMemoryTrackingModule then
-				config.totalMemoryMB = value.totalMemoryMB
-				config.luaHeapMB = value.luaHeapMB
+				Data.totalMemoryMB = Value.totalMemoryMB
+				Data.luaHeapMB = Value.luaHeapMB
 			end
-			table.insert(List1, config)
+			table.insert(List1, Data)
 			
-			if value.subphases then
-				for _, subphas in value.subphases do
+			if Value.subphases then
+				for _, Subphas in Value.subphases do
 					table.insert(List1, {
-						eventName = Text1 .. "_sp_" .. subphas.name,
-						deltaMs = subphas.deltaMs or 0
+						eventName = Text1 .. "_sp_" .. Subphas.name,
+						deltaMs = Subphas.deltaMs or 0
 					})
 				end
 			end
-			if value.requests then
-				for _, request in value.requests do
+			if Value.requests then
+				for _, Request in Value.requests do
 					table.insert(List1, {
-						eventName = Text1 .. "_rq_" .. request.name,
-						deltaMs = request.deltaMs or 0
+						eventName = Text1 .. "_rq_" .. Request.name,
+						deltaMs = Request.deltaMs or 0
 					})
 				end
 			end
@@ -143,26 +146,27 @@ return {
 		return List1
 	end,
 	milestonesToPointsFields = function(List)
-		-- upvalues: t (copy), FFlagTTITrackerMemoryTrackingModule (copy), t1 (copy)
+		-- upvalues: T (copy), FFlagTTITrackerMemoryTrackingModule (copy), T1 (copy)
 		local LuaHeapMBs = {}
 		
-		for _, value in List do
-			if t[value.name] then
-				local Text = "ms_" .. value.name .. (if value.id == nil or value.id == "" then "" else "__" .. value.id:gsub("[^%w_%-]", "_"):sub(1, 40))
-				LuaHeapMBs[Text] = value.deltaMs
+		for _, Value in List do
+			if T[Value.name] then
+				local Text: string = if Value.id == nil or Value.id == "" then "" else "__" .. Value.id:gsub("[^%w_%-]", "_"):sub(1, 40)
+				local Text1 = "ms_" .. Value.name .. Text
+				LuaHeapMBs[Text1] = Value.deltaMs
 				
 				if FFlagTTITrackerMemoryTrackingModule then
-					if value.totalMemoryMB then
-						LuaHeapMBs[Text .. "_total_memory_mb"] = value.totalMemoryMB
+					if Value.totalMemoryMB then
+						LuaHeapMBs[Text1 .. "_total_memory_mb"] = Value.totalMemoryMB
 					end
-					if value.luaHeapMB then
-						LuaHeapMBs[Text .. "_lua_heap_mb"] = value.luaHeapMB
+					if Value.luaHeapMB then
+						LuaHeapMBs[Text1 .. "_lua_heap_mb"] = Value.luaHeapMB
 					end
 				end
-				if value.subphases then
-					for _, subphas in value.subphases do
-						if t1[subphas.name] then
-							LuaHeapMBs[Text .. "_sp_" .. subphas.name] = subphas.deltaMs or 0
+				if Value.subphases then
+					for _, Subphas in Value.subphases do
+						if T1[Subphas.name] then
+							LuaHeapMBs[Text1 .. "_sp_" .. Subphas.name] = Subphas.deltaMs or 0
 						end
 					end
 				end

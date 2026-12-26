@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local RoactModule = require(Parent.Roact)
 local WithStyleFunction = require(Parent.UIBlox).Style.withStyle
 local LoadingAvatarModule = require(script.Parent.LoadingAvatar)
@@ -68,17 +71,17 @@ function ChatLoadingIndicator.init(p1)
 	
 	function p1.allConversationPlaceholdersList()
 		-- upvalues: RoactModule (upval), p1 (copy)
-		local List = {
+		local SingleConversationPlaceholderResults = {
 			UIList = RoactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				FillDirection = Enum.FillDirection.Vertical
 			})
 		}
-		table.insert(List, p1.singleConversationPlaceholder(1, false))
-		table.insert(List, p1.singleConversationPlaceholder(2, false))
-		table.insert(List, p1.singleConversationPlaceholder(3, true))
+		table.insert(SingleConversationPlaceholderResults, p1.singleConversationPlaceholder(1, false))
+		table.insert(SingleConversationPlaceholderResults, p1.singleConversationPlaceholder(2, false))
+		table.insert(SingleConversationPlaceholderResults, p1.singleConversationPlaceholder(3, true))
 		
-		return List
+		return SingleConversationPlaceholderResults
 	end
 end
 

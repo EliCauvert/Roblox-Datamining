@@ -1,7 +1,10 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local GuiService = game:GetService("GuiService")
-local PlayerHelper = {
+local Module = {
 	initStarted = false,
 	TestModel = nil,
 	hrp = nil,
@@ -9,126 +12,129 @@ local PlayerHelper = {
 	player = nil
 }
 
-function PlayerHelper.Init()
-	-- upvalues: PlayerHelper (copy), Players (copy), RunService (copy)
-	if PlayerHelper.initStarted then return end
-	PlayerHelper.initStarted = true
-	local PlayersLocalPlayerNotFound = PlayerHelper.WaitForExpression(function()
+function Module.Init()
+	-- upvalues: Module (copy), Players (copy), RunService (copy)
+	if Module.initStarted then return end
+	Module.initStarted = true
+	local PlayersLocalPlayerNotFound = Module.WaitForExpression(function()
 		-- upvalues: Players (upval)
 		return Players.LocalPlayer
 	end, 10, "Players.LocalPlayer not found")
-	PlayerHelper.player = PlayersLocalPlayerNotFound
+	Module.player = PlayersLocalPlayerNotFound
 	
 	if PlayersLocalPlayerNotFound.Character == nil and RunService:IsServer() then
 		PlayersLocalPlayerNotFound:LoadCharacterAsync()
 	end
-	PlayerHelper.WaitForExpression(function()
+	Module.WaitForExpression(function()
 		-- upvalues: PlayersLocalPlayerNotFound (copy)
 		return PlayersLocalPlayerNotFound.Character
 	end, 10, "LocalPlayer.Character not found")
-	PlayerHelper.hrp = PlayersLocalPlayerNotFound.Character:WaitForChild("HumanoidRootPart")
-	PlayerHelper.humanoid = PlayersLocalPlayerNotFound.Character:WaitForChild("Humanoid")
+	Module.hrp = PlayersLocalPlayerNotFound.Character:WaitForChild("HumanoidRootPart")
+	Module.humanoid = PlayersLocalPlayerNotFound.Character:WaitForChild("Humanoid")
 	
-	if PlayerHelper.TestModel == nil then
-		PlayerHelper.TestModel = Instance.new("Model")
-		PlayerHelper.TestModel.Name = "_TestContainer"
-		PlayerHelper.TestModel.Parent = workspace
+	if Module.TestModel == nil then
+		Module.TestModel = Instance.new("Model")
+		Module.TestModel.Name = "_TestContainer"
+		Module.TestModel.Parent = workspace
 	end
-	PlayerHelper.PlayerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+	Module.PlayerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 end
 
-function PlayerHelper.AddInstance(p1)
-	-- upvalues: PlayerHelper (copy)
+function Module.AddInstance(p1)
+	-- upvalues: Module (copy)
 	local NewInstance = Instance.new(p1)
-	NewInstance.Parent = PlayerHelper.TestModel
+	NewInstance.Parent = Module.TestModel
 	
 	return NewInstance
 end
 
-function PlayerHelper.CleanUpAfterTest()
-	-- upvalues: PlayerHelper (copy)
-	PlayerHelper.TestModel:ClearAllChildren()
+function Module.CleanUpAfterTest()
+	-- upvalues: Module (copy)
+	Module.TestModel:ClearAllChildren()
 end
 
-function PlayerHelper.SetCameraFOV(FieldOfView)
+function Module.SetCameraFOV(FieldOfView)
 	workspace.CurrentCamera.FieldOfView = FieldOfView
 end
 
-function PlayerHelper.IsPartOnscreen(p1)
+function Module.IsPartOnscreen(p1)
 	local _, OnScreen = workspace.CurrentCamera:WorldToViewportPoint(p1.Position)
 	
 	return OnScreen
 end
 
-function PlayerHelper.GetPartViewportPixelPosition(Adornee): Vector2
+function Module.GetPartViewportPixelPosition(Adornee): Vector2
 	local ViewportPosition, _ = workspace.CurrentCamera:WorldToViewportPoint(Adornee.Position)
 	
 	return Vector2.new(ViewportPosition.x, ViewportPosition.y)
 end
 
-function PlayerHelper.MovePlayerToPosition(p1)
-	-- upvalues: PlayerHelper (copy)
-	if PlayerHelper.hrp ~= nil then
-		PlayerHelper.hrp.CFrame = CFrame.new() + p1 + Vector3.new(0, 1 + PlayerHelper.humanoid.HipHeight, 0)
+function Module.MovePlayerToPosition(p1)
+	-- upvalues: Module (copy)
+	if Module.hrp ~= nil then
+		Module.hrp.CFrame = CFrame.new() + p1 + Vector3.new(0, 1 + Module.humanoid.HipHeight, 0)
 	end
 end
 
-function PlayerHelper.SetPlayerCamera(Y, p1)
-	-- upvalues: PlayerHelper (copy)
-	local PositionDelta = CFrame.new(Vector3.new(), Y) + PlayerHelper.player.Character:WaitForChild("Head", 10).Position - p1 * Y.Unit
+function Module.SetPlayerCamera(Y, Scale)
+	-- upvalues: Module (copy)
+	local Head = Module.player.Character:WaitForChild("Head", 10)
+	local PositionDelta = CFrame.new(Vector3.new(), Y) + Head.Position - Scale * Y.Unit
 	local CurrentCamera = workspace.CurrentCamera
 	CurrentCamera.CameraType = Enum.CameraType.Scriptable
 	CurrentCamera.CFrame = PositionDelta
 end
 
-function PlayerHelper.WaitNFrames(p1)
+function Module.WaitNFrames(p1)
 	-- upvalues: RunService (copy)
 	for _ = 1, p1 do
 		RunService.RenderStepped:Wait()
 	end
 end
 
-function PlayerHelper.WaitWallTime(p2: number)
-	-- upvalues: PlayerHelper (copy)
+function Module.WaitWallTime(A: number)
+	-- upvalues: Module (copy)
 	local CurrentTime = tick()
 	
-	if p2 > 2 then
+	if A > 2 then
 		warn("Requested wait time too long, waiting 2s")
-		p2 = 2
+		A = 2
 	end
 	while true do
-		if p2 < tick() - CurrentTime then return end
-		PlayerHelper.WaitNFrames(1)
+		if A < tick() - CurrentTime then return end
+		Module.WaitNFrames(1)
 	end
 end
 
-function PlayerHelper.WaitGameTime(p3)
+function Module.WaitGameTime(p2)
 	-- upvalues: RunService (copy)
 	local Time, _ = RunService.Stepped:Wait()
 	local Time1 = Time
-	while Time1 - Time < p3 do
+	while Time1 - Time < p2 do
 		local _
 		Time1, _ = RunService.Stepped:Wait()
 	end
 end
 
-function PlayerHelper.WaitForExpression(Callback, p4, p5)
-	-- upvalues: PlayerHelper (copy)
+function Module.WaitForExpression(Callback, p3, p4)
+	-- upvalues: Module (copy)
 	local CurrentTime = tick()
 	local CallbackResult = Callback()
-	while not CallbackResult and tick() - CurrentTime < p4 do
-		PlayerHelper.WaitNFrames(1)
+	while not CallbackResult and tick() - CurrentTime < p3 do
+		Module.WaitNFrames(1)
 		CallbackResult = Callback()
 	end
 	if not CallbackResult then
-		error(p5)
+		error(p4)
 	end
 	return CallbackResult
 end
 
-function PlayerHelper.GetCornersOfBillboardGui(Frame: Frame)
-	-- upvalues: PlayerHelper (copy), GuiService (copy)
-	local NewPartViewportPixelPosition = PlayerHelper.GetPartViewportPixelPosition(Frame.Adornee) - GuiService:GetGuiInset() + Vector2.new(Frame.SizeOffset.x * Frame.AbsoluteSize.x, Frame.SizeOffset.y * Frame.AbsoluteSize.y)
+function Module.GetCornersOfBillboardGui(Frame: Frame)
+	-- upvalues: Module (copy), GuiService (copy)
+	local PartViewportPixelPosition = Module.GetPartViewportPixelPosition(Frame.Adornee)
+	local _Vector2 = Vector2.new(Frame.SizeOffset.x * Frame.AbsoluteSize.x, Frame.SizeOffset.y * Frame.AbsoluteSize.y)
+	local NewPartViewportPixelPosition: Vector2 = PartViewportPixelPosition - GuiService:GetGuiInset() + _Vector2
 	local AbsoluteSize: number = Frame.AbsoluteSize
 	
 	return {
@@ -140,4 +146,4 @@ function PlayerHelper.GetCornersOfBillboardGui(Frame: Frame)
 	}
 end
 
-return PlayerHelper
+return Module

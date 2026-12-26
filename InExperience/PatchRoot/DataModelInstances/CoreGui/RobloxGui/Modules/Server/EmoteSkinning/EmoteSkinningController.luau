@@ -1,4 +1,7 @@
-﻿local Flags = script.Parent.Parent.Parent.Common.Flags
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local Flags = script.Parent.Parent.Parent.Common.Flags
 local FFlagEmoteSkinningDisableUseClassLookupModule = require(Flags.FFlagEmoteSkinningDisableUseClassLookup)
 local FFlagEmoteSkinningDisableCleanupCharacterConnectionsModule = require(Flags.FFlagEmoteSkinningDisableCleanupCharacterConnections)
 local FIntUGCEmoteSkinningDisableTranslationThresholdMillistudsModule = require(Flags.FIntUGCEmoteSkinningDisableTranslationThresholdMillistuds)
@@ -10,12 +13,12 @@ return {
 		local InsertService = p1.InsertService
 		local Spawn = p1.spawn or task.spawn
 		local TranslationThreshold = p1.translationThreshold or FIntUGCEmoteSkinningDisableTranslationThresholdMillistudsModule * 0.001
-		local t = {}
+		local T = {}
 		
 		local function getClipMetadata(AnimationId)
-			-- upvalues: t (copy), InsertService (copy)
-			if t[AnimationId] then
-				return t[AnimationId]
+			-- upvalues: T (copy), InsertService (copy)
+			if T[AnimationId] then
+				return T[AnimationId]
 			end
 			local Number: number? = tonumber(AnimationId:match("%d+"))
 			
@@ -36,13 +39,13 @@ return {
 				local IsUGCEmoteAttribute = AnimationClip:GetAttribute("isUGCEmote")
 				local MaxPartTranslationAttribute = AnimationClip:GetAttribute("maxPartTranslation")
 				Result:Destroy()
-				local config = {
+				local Data = {
 					isUGCEmote = IsUGCEmoteAttribute == true,
 					maxTranslation = typeof(MaxPartTranslationAttribute) == "number" and MaxPartTranslationAttribute or 0
 				}
-				t[AnimationId] = config
+				T[AnimationId] = Data
 				
-				return config
+				return Data
 			else
 				Result:Destroy()
 				
@@ -50,10 +53,10 @@ return {
 			end
 		end
 		
-		local function setAllJointsSkinning(Key, EnableSkinning)
-			for _, descendant in Key:GetDescendants() do
-				if descendant:IsA("Motor6D") or descendant:IsA("AnimationConstraint") or descendant:IsA("BallSocketConstraint") or descendant:IsA("Weld") or descendant:IsA("RigidConstraint") then
-					descendant.EnableSkinning = EnableSkinning
+		local function setAllJointsSkinning(Object, EnableSkinning)
+			for _, Descendant in Object:GetDescendants() do
+				if Descendant:IsA("Motor6D") or Descendant:IsA("AnimationConstraint") or Descendant:IsA("BallSocketConstraint") or Descendant:IsA("Weld") or Descendant:IsA("RigidConstraint") then
+					Descendant.EnableSkinning = EnableSkinning
 				end
 			end
 		end
@@ -61,7 +64,7 @@ return {
 		local StoppedConnections = {}
 		local AnimationPlayedConnections = {}
 		
-		local function _(Key)
+		local function clearActiveEmoteConnection(Key) --[[ Line: 85 | Recovered 3 calls inlined by the compiler ]]
 			-- upvalues: StoppedConnections (copy)
 			if StoppedConnections[Key] then
 				StoppedConnections[Key]:Disconnect()
@@ -69,7 +72,7 @@ return {
 			end
 		end
 		
-		local _ = function(Key)
+		local function clearAnimationPlayedConnection(Key) --[[ Line: 92 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: AnimationPlayedConnections (copy)
 			if AnimationPlayedConnections[Key] then
 				AnimationPlayedConnections[Key]:Disconnect()
@@ -78,19 +81,16 @@ return {
 		end
 		
 		local function onCharacterRemoving(Character)
-			-- upvalues: StoppedConnections (copy), FFlagEmoteSkinningDisableCleanupCharacterConnectionsModule (upval), AnimationPlayedConnections (copy)
-			if StoppedConnections[Character] then
-				StoppedConnections[Character]:Disconnect()
-				StoppedConnections[Character] = nil
-			end
+			-- upvalues: StoppedConnections (copy), FFlagEmoteSkinningDisableCleanupCharacterConnectionsModule (upval), AnimationPlayedConnections (copy), clearActiveEmoteConnection (copy)
+			clearActiveEmoteConnection(Character)
 			if FFlagEmoteSkinningDisableCleanupCharacterConnectionsModule and AnimationPlayedConnections[Character] then
 				AnimationPlayedConnections[Character]:Disconnect()
 				AnimationPlayedConnections[Character] = nil
 			end
 		end
 		
-		local _ = function(p2, p3)
-			-- upvalues: Spawn (copy), getClipMetadata (copy), TranslationThreshold (copy), StoppedConnections (copy), setAllJointsSkinning (copy)
+		local function onAnimationPlayed(p2, p3)
+			-- upvalues: Spawn (copy), getClipMetadata (copy), TranslationThreshold (copy), StoppedConnections (copy), setAllJointsSkinning (copy), clearActiveEmoteConnection (copy)
 			local Animation = p3.Animation
 			
 			if not Animation then return end
@@ -98,34 +98,25 @@ return {
 			
 			if AnimationId ~= "" then
 				Spawn(function()
-					-- upvalues: getClipMetadata (upval), AnimationId (copy), TranslationThreshold (upval), p3 (copy), p2 (copy), StoppedConnections (upval), setAllJointsSkinning (upval)
+					-- upvalues: getClipMetadata (upval), AnimationId (copy), TranslationThreshold (upval), p3 (copy), p2 (copy), StoppedConnections (upval), setAllJointsSkinning (upval), clearActiveEmoteConnection (upval)
 					local v1 = getClipMetadata(AnimationId)
 					
 					if not v1 or not v1.isUGCEmote then return end
 					if v1.maxTranslation <= TranslationThreshold then return end
 					if not p3.IsPlaying then return end
-					if StoppedConnections[p2] then
-						StoppedConnections[p2]:Disconnect()
-						StoppedConnections[p2] = nil
-					end
+					clearActiveEmoteConnection(p2)
 					setAllJointsSkinning(p2, false)
 					StoppedConnections[p2] = p3.Stopped:Connect(function()
-						-- upvalues: setAllJointsSkinning (upval), p2 (upval), StoppedConnections (upval)
+						-- upvalues: setAllJointsSkinning (upval), p2 (upval), StoppedConnections (upval), clearActiveEmoteConnection (upval)
 						setAllJointsSkinning(p2, true)
-						
-						if StoppedConnections[p2] then
-							StoppedConnections[p2]:Disconnect()
-							StoppedConnections[p2] = nil
-						end
+						clearActiveEmoteConnection(p2)
 					end)
 				end)
-				
-				return
 			end
 		end
 		
 		local function onCharacterAdded(Character)
-			-- upvalues: FFlagEmoteSkinningDisableUseClassLookupModule (upval), Spawn (copy), getClipMetadata (copy), TranslationThreshold (copy), StoppedConnections (copy), setAllJointsSkinning (copy), FFlagEmoteSkinningDisableCleanupCharacterConnectionsModule (upval), AnimationPlayedConnections (copy)
+			-- upvalues: FFlagEmoteSkinningDisableUseClassLookupModule (upval), Spawn (copy), getClipMetadata (copy), TranslationThreshold (copy), StoppedConnections (copy), setAllJointsSkinning (copy), FFlagEmoteSkinningDisableCleanupCharacterConnectionsModule (upval), AnimationPlayedConnections (copy), clearAnimationPlayedConnection (copy)
 			local Animator = nil
 			if FFlagEmoteSkinningDisableUseClassLookupModule then
 				local Humanoid = Character:FindFirstChildOfClass("Humanoid")
@@ -152,31 +143,19 @@ return {
 						if not v1 or not v1.isUGCEmote then return end
 						if v1.maxTranslation <= TranslationThreshold then return end
 						if not AnimationTrack.IsPlaying then return end
-						if StoppedConnections[Character] then
-							StoppedConnections[Character]:Disconnect()
-							StoppedConnections[Character] = nil
-						end
+						clearActiveEmoteConnection(Character)
 						setAllJointsSkinning(Character, false)
 						StoppedConnections[Character] = AnimationTrack.Stopped:Connect(function()
-							-- upvalues: setAllJointsSkinning (upval), Character (upval), StoppedConnections (upval)
+							-- upvalues: setAllJointsSkinning (upval), Character (upval), StoppedConnections (upval), clearActiveEmoteConnection (upval)
 							setAllJointsSkinning(Character, true)
-							
-							if StoppedConnections[Character] then
-								StoppedConnections[Character]:Disconnect()
-								StoppedConnections[Character] = nil
-							end
+							clearActiveEmoteConnection(Character)
 						end)
 					end)
-					
-					return
 				end
 			end)
 			
 			if FFlagEmoteSkinningDisableCleanupCharacterConnectionsModule then
-				if AnimationPlayedConnections[Character] then
-					AnimationPlayedConnections[Character]:Disconnect()
-					AnimationPlayedConnections[Character] = nil
-				end
+				clearAnimationPlayedConnection(Character)
 				AnimationPlayedConnections[Character] = AnimationPlayedConnection
 			end
 		end
@@ -193,8 +172,8 @@ return {
 		return {
 			start = function()
 				-- upvalues: Players (copy), Spawn (copy), onPlayerAdded (copy)
-				for _, player in Players:GetPlayers() do
-					Spawn(onPlayerAdded, player)
+				for _, Player in Players:GetPlayers() do
+					Spawn(onPlayerAdded, Player)
 				end
 				Players.PlayerAdded:Connect(onPlayerAdded)
 			end,

@@ -1,8 +1,12 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local EnumScreensModule = require(AppChat.EnumScreens)
 local Parent = AppChat.Parent
 local ConstantsModule = require(AppChat.Constants)
 local ReactModule = require(Parent.React)
+local SquadExternalContractProviderModule = require(Parent.SquadsCore.SquadExternalContractProvider)
 local UIBloxModule = require(Parent.UIBlox)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseGetConversationFromIdModule = require(AppChat.Hooks.useGetConversationFromId)
@@ -11,7 +15,7 @@ local IconButton = UIBloxModule.App.Button.IconButton
 local IconSize = UIBloxModule.App.ImageSet.Enum.IconSize
 local Images = UIBloxModule.App.ImageSet.Images
 local EventNamesModule = require(Parent.SquadsCore.EventNames)
-local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
+local SquadExternalContractContext = SquadExternalContractProviderModule.SquadExternalContractContext
 local SquadInvitePageNavSourceEnum = require(Parent.Squads.Enums).SquadInvitePageNavSourceEnum
 
 return function(p1)
@@ -41,8 +45,6 @@ return function(p1)
 						toastContent = { toastTitle = UseLocalizationResult.tooManyPeopleText }
 					}
 				})
-				
-				return
 			else
 				UseContextResult.fireSquadAnalytics(EventNamesModule.SquadInvitePageNavSource, {
 					inviteNavSource = SquadInvitePageNavSourceEnum.SquadLobbyAddFriendsIconButtonClicked,

@@ -1,11 +1,16 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
+local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 local GetFIntUGCValidationDynamicHeadMinimumQualityPercentModule = require(Parent.flags.getFIntUGCValidationDynamicHeadMinimumQualityPercent)
 local GetFFlagUGCValidateAQScoreWarningsModule = require(Parent.flags.getFFlagUGCValidateAQScoreWarnings)
 local GetFFlagUGCValidateAQDisableLegacyDynamicHeadModule = require(Parent.flags.getFFlagUGCValidateAQDisableLegacyDynamicHead)
 local GetFFlagUGCValidationShadowIsDynamicHeadModule = require(Parent.flags.getFFlagUGCValidationShadowIsDynamicHead)
-local config = {
+local Categories = { ValidationEnumsModule.UploadCategory.DYNAMIC_HEAD }
+local Data = {
 	left_eye_close = ErrorSourceStringsModule.Keys.DynamicHeadLeftEyeNotClose,
 	right_eye_close = ErrorSourceStringsModule.Keys.DynamicHeadRightEyeNotClose,
 	mouth_open = ErrorSourceStringsModule.Keys.DynamicHeadMouthNotOpen,
@@ -14,9 +19,7 @@ local config = {
 }
 
 return {
-	categories = {
-		require(Parent.validationSystem.ValidationEnums).UploadCategory.DYNAMIC_HEAD
-	},
+	categories = Categories,
 	fflag = function(): boolean
 		-- upvalues: GetFFlagUGCValidateAQDisableLegacyDynamicHeadModule (copy)
 		return not GetFFlagUGCValidateAQDisableLegacyDynamicHeadModule()
@@ -31,7 +34,7 @@ return {
 		MISSING_CAGE_INFO = ErrorSourceStringsModule.Keys.DynamicHeadMISSINGCAGE
 	},
 	run = function(p1, p2)
-		-- upvalues: config (copy), GetFIntUGCValidationDynamicHeadMinimumQualityPercentModule (copy), GetFFlagUGCValidateAQScoreWarningsModule (copy), ErrorSourceStringsModule (copy)
+		-- upvalues: Data (copy), GetFIntUGCValidationDynamicHeadMinimumQualityPercentModule (copy), GetFFlagUGCValidateAQScoreWarningsModule (copy), ErrorSourceStringsModule (copy)
 		local Head = p2.aqsSummaryData.Measure_Dynamic_Head.Head or p2.aqsSummaryData.Measure_Dynamic_Head.Head_Geo
 		
 		if Head == nil then
@@ -39,9 +42,9 @@ return {
 			
 			return
 		end
-		for i, value in config do
+		for i, Entry in Data do
 			if Head[i] ~= nil and tonumber(Head[i]) <= GetFIntUGCValidationDynamicHeadMinimumQualityPercentModule() / 100 then
-				p1:fail(value)
+				p1:fail(Entry)
 			end
 		end
 		if GetFFlagUGCValidateAQScoreWarningsModule() and Head.score ~= nil and tonumber(Head.score) ~= 100 then

@@ -1,9 +1,12 @@
-﻿local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
 local Roact = DependenciesModule.Roact
 local ImageSetLabel = DependenciesModule.UIBlox.Core.ImageSet.ImageSetLabel
 local AvatarCircle = Roact.PureComponent:extend("AvatarCircle")
 AvatarCircle.PresetSize = { Size36x36 = "Size36x36", Size48x48 = "Size48x48" }
-local config = {
+local Map = {
 	[AvatarCircle.PresetSize.Size36x36] = "rbxasset://textures/ui/LuaChat/graphic/gr-profile-border-36x36.png",
 	[AvatarCircle.PresetSize.Size48x48] = "rbxasset://textures/ui/LuaChat/graphic/gr-profile-border-48x48.png"
 }
@@ -54,7 +57,7 @@ function AvatarCircle.generateThumbnails(p1, Thumbnails)
 	local AlignedContainerElement1 = createAlignedContainerElement(Enum.HorizontalAlignment.Left)
 	local AlignedContainerElement2 = createAlignedContainerElement(Enum.HorizontalAlignment.Center)
 	
-	for i, thumbnail in ipairs(Thumbnails) do
+	for i, Thumbnail in ipairs(Thumbnails) do
 		local XScale = 0
 		local Frame = nil
 		local _UDim2 = nil
@@ -134,7 +137,7 @@ function AvatarCircle.generateThumbnails(p1, Thumbnails)
 				headshot = Roact.createElement("ImageLabel", {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(1, 0, 1, 0),
-					Image = thumbnail
+					Image = Thumbnail
 				})
 			}),
 			borderObject = Frame
@@ -149,7 +152,8 @@ function AvatarCircle.generateThumbnails(p1, Thumbnails)
 end
 
 function AvatarCircle.render(p2)
-	-- upvalues: config (copy), Roact (copy)
+	-- upvalues: Map (copy), Roact (copy)
+	local Entry = Map[p2.props.overlaySize]
 	local Thumbnails = p2:generateThumbnails(p2.props.thumbnails)
 	
 	return Roact.createElement("ImageButton", {
@@ -165,7 +169,7 @@ function AvatarCircle.render(p2)
 		imageMask = Roact.createElement("ImageLabel", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
-			Image = config[p2.props.overlaySize],
+			Image = Entry,
 			ImageColor3 = p2.props.circleColor3,
 			ImageTransparency = p2.props.circleTransparency,
 			Size = UDim2.new(1, 0, 1, 0)

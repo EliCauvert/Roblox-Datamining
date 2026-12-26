@@ -1,8 +1,11 @@
-﻿local FFlagAXCatalogBackgroundsSupport = require(script:FindFirstAncestor("AvatarExperienceCatalog").Parent.AvatarExperienceFlags).FFlagAXCatalogBackgroundsSupport
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local FFlagAXCatalogBackgroundsSupport = require(script:FindFirstAncestor("AvatarExperienceCatalog").Parent.AvatarExperienceFlags).FFlagAXCatalogBackgroundsSupport
 local ResolveWidgetListWindowSizeModule = require(script.Parent.Utils.resolveWidgetListWindowSize)
 local _Vector2 = Vector2.new(game:DefineFastInt("AXLooksImageOffsetMultiplierX", 500) / 1000, game:DefineFastInt("AXLooksImageOffsetMultiplierY", 750) / 1000)
 local AXLooksImageZoomRatio = game:DefineFastInt("AXLooksImageZoom", 1250) / 1000
-local config = {
+local Data = {
 	MAX_TO_RENDER_PER_BATCH = 1,
 	UPDATE_CELLS_BATCHING_PERIOD = 30,
 	SCROLL_EVENT_THROTTLE = 0,
@@ -11,9 +14,9 @@ local config = {
 }
 
 if game:DefineFastFlag("AXWidgetListWindowSizeByMemoryTier", false) then
-	config.WINDOW_SIZE = ResolveWidgetListWindowSizeModule(config.WINDOW_SIZE)
+	Data.WINDOW_SIZE = ResolveWidgetListWindowSizeModule(Data.WINDOW_SIZE)
 end
-local config1 = {
+local Map = {
 	[tostring(Enum.AssetType.TShirt.Value)] = "Feature.Avatar.Label.ClassicTShirts",
 	[tostring(Enum.AssetType.Hat.Value)] = "Feature.Avatar.Label.Hat",
 	[tostring(Enum.AssetType.HairAccessory.Value)] = "Feature.Avatar.Label.Hair",
@@ -60,7 +63,7 @@ local config1 = {
 }
 
 if FFlagAXCatalogBackgroundsSupport then
-	config1[tostring(Enum.AssetType.AvatarBackground.Value)] = "Feature.Avatar.Label.Backgrounds"
+	Map[tostring(Enum.AssetType.AvatarBackground.Value)] = "Feature.Avatar.Label.Backgrounds"
 end
 return {
 	CATALOG_RESULTS_HORIZONTAL_MARGIN = 15,
@@ -80,14 +83,14 @@ return {
 	},
 	LOOKS_IMAGE_OFFSET_MULTIPLIERS = _Vector2,
 	LOOKS_IMAGE_ZOOM = AXLooksImageZoomRatio,
-	ASSET_TYPE_LOCALIZED = config1,
+	ASSET_TYPE_LOCALIZED = Map,
 	BUNDLE_TYPE_LOCALIZED = {
 		[tostring(Enum.BundleType.BodyParts.Value)] = "Feature.Catalog.Label.Body",
 		[tostring(Enum.BundleType.Animations.Value)] = "Feature.Catalog.Label.Animation",
 		[tostring(Enum.BundleType.Shoes.Value)] = "Feature.Avatar.Label.Shoes",
 		[tostring(Enum.BundleType.DynamicHead.Value)] = "Feature.Catalog.Label.DynamicHeads"
 	},
-	FLATLIST_CONFIGS = config,
+	FLATLIST_CONFIGS = Data,
 	OFFERS_LOCALIZED = {
 		OfferApplied = "Feature.Catalog.Label.OfferApplied",
 		OfferAppliedTooltip = "Feature.Catalog.Text.OfferAppliedToHighestItem"

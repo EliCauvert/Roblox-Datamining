@@ -1,6 +1,10 @@
-﻿local FirePostInsightsCoachmarkEventModule = require(script.Parent.firePostInsightsCoachmarkEvent)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local MomentsCommonModule = require(script:FindFirstAncestor("Moments").Parent.MomentsCommon)
+local FirePostInsightsCoachmarkEventModule = require(script.Parent.firePostInsightsCoachmarkEvent)
 local PostInsightsCoachmarkImpressionCacheModule = require(script.Parent.postInsightsCoachmarkImpressionCache)
-local EventNames = require(script:FindFirstAncestor("Moments").Parent.MomentsCommon).Analytics.EventNames
+local EventNames = MomentsCommonModule.Analytics.EventNames
 
 return function()
 	-- upvalues: PostInsightsCoachmarkImpressionCacheModule (copy), FirePostInsightsCoachmarkEventModule (copy), EventNames (copy)

@@ -1,4 +1,7 @@
-﻿local FFlagViewRecyclerReact084 = require(script.Flags).FFlagViewRecyclerReact084
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local FFlagViewRecyclerReact084 = require(script.Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script.Flags).FFlagViewRecyclerReact08
 local AttachedViewportOverlayModule = require(script.RobloxAdapter.AttachedViewportOverlay)
 local CanvasItemPlacerModule = require(script.RobloxAdapter.CanvasItemPlacer)

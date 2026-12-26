@@ -1,7 +1,10 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 local ReactModule = require(script:FindFirstAncestor("FlyoutSidePanel").Parent.React)
 
-local function _(p1): number
+local function getImpressionCount(p1): number
 	-- upvalues: AppStorageService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: AppStorageService (upval), p1 (copy)
@@ -11,7 +14,7 @@ local function _(p1): number
 	return Success and typeof(Result) == "string" and Result ~= "" and tonumber(Result) or 0
 end
 
-local _ = function(p1)
+local function markSeen(p1)
 	-- upvalues: AppStorageService (copy)
 	pcall(function()
 		-- upvalues: AppStorageService (upval), p1 (copy)

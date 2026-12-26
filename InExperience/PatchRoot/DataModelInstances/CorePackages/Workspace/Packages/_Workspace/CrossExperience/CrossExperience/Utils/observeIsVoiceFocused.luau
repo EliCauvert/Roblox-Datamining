@@ -1,17 +1,20 @@
-﻿local CrossExperience = script:FindFirstAncestor("CrossExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local CrossExperience = script:FindFirstAncestor("CrossExperience")
 local ConstantsModule = require(CrossExperience.Constants)
 local ObserveCurrentContextIdModule = require(CrossExperience.Utils.observeCurrentContextId)
 
 return function(Callback)
 	-- upvalues: ObserveCurrentContextIdModule (copy), ConstantsModule (copy)
-	local IsCONTEXTIDMatch = nil
-	ObserveCurrentContextIdModule(function(CONTEXTID)
-		-- upvalues: ConstantsModule (upval), IsCONTEXTIDMatch (ref), Callback (copy)
-		local IsCONTEXTIDMatch1 = CONTEXTID == ConstantsModule.AUDIO_FOCUS_MANAGEMENT.CEV.CONTEXT_ID
+	local IsContextIdMatch = nil
+	ObserveCurrentContextIdModule(function(ContextId)
+		-- upvalues: ConstantsModule (upval), IsContextIdMatch (ref), Callback (copy)
+		local IsContextIdMatch1 = ContextId == ConstantsModule.AUDIO_FOCUS_MANAGEMENT.CEV.CONTEXT_ID
 		
-		if IsCONTEXTIDMatch1 ~= IsCONTEXTIDMatch then
-			IsCONTEXTIDMatch = IsCONTEXTIDMatch1
-			Callback(IsCONTEXTIDMatch)
+		if IsContextIdMatch1 ~= IsContextIdMatch then
+			IsContextIdMatch = IsContextIdMatch1
+			Callback(IsContextIdMatch)
 		end
 	end)
 end

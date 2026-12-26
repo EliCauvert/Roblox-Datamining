@@ -1,4 +1,7 @@
-﻿local SduiRuntimeFlagNames = game:DefineFastString("SduiRuntimeFlagNames", "")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local SduiRuntimeFlagNames = game:DefineFastString("SduiRuntimeFlagNames", "")
 local v1 = nil
 local Count = 0
 
@@ -8,16 +11,16 @@ local function getNames()
 		return v1, Count
 	end
 	local List = {}
-	local t = {}
+	local T = {}
 	
-	for _, value in string.split(SduiRuntimeFlagNames, ",") do
-		local Match: string = string.match(value, "^%s*(.-)%s*$") or ""
+	for _, Value in string.split(SduiRuntimeFlagNames, ",") do
+		local Match: string = string.match(Value, "^%s*(.-)%s*$") or ""
 		
-		if Match ~= "" and not t[Match] then
+		if Match ~= "" and not T[Match] then
 			if #List >= 16 or #Match > 128 or string.match(Match, "^[A-Za-z0-9_]+$") == nil then
 				Count += 1
 			else
-				t[Match] = true
+				T[Match] = true
 				table.insert(List, Match)
 			end
 		end
@@ -31,17 +34,17 @@ end
 return function(Callback)
 	-- upvalues: getNames (copy)
 	local Names, Names2 = getNames()
-	local t = {}
+	local T = {}
 	local Count = 0
 	
-	for _, name in Names do
-		local CallbackResult, CallbackResult2 = Callback(name)
+	for _, Name in Names do
+		local CallbackResult, CallbackResult2 = Callback(Name)
 		
 		if CallbackResult and type(CallbackResult2) == "boolean" then
-			t[name] = CallbackResult2
+			T[Name] = CallbackResult2
 		else
 			Count += 1
 		end
 	end
-	return t, Names2, Count
+	return T, Names2, Count
 end

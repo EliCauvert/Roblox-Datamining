@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local UseSliderCaptureModule = require(Foundation.Components.InternalSlider.useSliderCapture)
 local _ = require(Foundation.Utility.Input.InputMode)
@@ -12,13 +15,13 @@ return function(p1)
 		isVertical = false,
 		isListeningForCaptureKeys = false,
 		getValue = p1.getValue,
-		onStep = ReactModule.useCallback(function(_, p2: number)
+		onStep = ReactModule.useCallback(function(_, A: number)
 			-- upvalues: p1 (copy), OnChangeCallbackReasonModule (upval)
 			if p1.step == nil then
 				local Value: number = p1.getValue()
-				p2 = math.clamp(Value + math.sign(p2 - Value) * 1, p1.range.Min, p1.range.Max)
+				A = math.clamp(Value + math.sign(A - Value) * 1, p1.range.Min, p1.range.Max)
 			end
-			p1.changeValue(p2, OnChangeCallbackReasonModule.Keyboard)
+			p1.changeValue(A, OnChangeCallbackReasonModule.Keyboard)
 		end, { p1.getValue, p1.changeValue, p1.step, p1.range }),
 		range = p1.range,
 		step = p1.step or 1,

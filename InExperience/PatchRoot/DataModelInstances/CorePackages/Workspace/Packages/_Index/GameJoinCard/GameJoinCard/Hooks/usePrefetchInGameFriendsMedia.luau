@@ -1,4 +1,7 @@
-﻿local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
 local ReactModule = require(GameJoinCard.Parent.React)
 local PrefetchGameJoinCardMediaModule = require(GameJoinCard.prefetchGameJoinCardMedia)
 
@@ -9,17 +12,17 @@ return function(p1)
 		if not p1 then
 			return ""
 		end
-		local t = {}
+		local T = {}
 		local List = {}
 		
-		for _, value in p1 do
-			local Presence = value.presence
+		for _, Value in p1 do
+			local Presence = Value.presence
 			
 			if Presence and Presence.userPresenceType == "InGame" then
 				local Text = tostring(Presence.universeId or "")
 				
-				if Text ~= "" and not t[Text] then
-					t[Text] = true
+				if Text ~= "" and not T[Text] then
+					T[Text] = true
 					table.insert(List, Text)
 				end
 			end

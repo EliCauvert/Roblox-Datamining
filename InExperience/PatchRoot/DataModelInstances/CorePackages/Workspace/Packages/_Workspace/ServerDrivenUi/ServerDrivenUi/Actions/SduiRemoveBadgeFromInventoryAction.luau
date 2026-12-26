@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -27,8 +30,6 @@ return function(p1, _, p2, _)
 			message = "Missing actionParam: assetId",
 			name = SduiActionType.RemoveBadgeFromInventory
 		}, p2.appPage)
-		
-		return
 	else
 		local AssetId = ActionParams.assetId
 		local LocalizeStringsResult = LocalizeStringsFunction(p2.dependencies.localization, {

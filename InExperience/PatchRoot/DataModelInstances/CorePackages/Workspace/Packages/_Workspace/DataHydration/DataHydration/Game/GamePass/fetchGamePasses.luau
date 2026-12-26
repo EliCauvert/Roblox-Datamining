@@ -1,4 +1,7 @@
-﻿local HttpRequestModule = require(script:FindFirstAncestor("DataHydration").Parent.HttpRequest)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local HttpRequestModule = require(script:FindFirstAncestor("DataHydration").Parent.HttpRequest)
 local _ = require(script.Parent.GamePassStoreTypes)
 local GamePassUrlBuilderModule = require(script.Parent.GamePassUrlBuilder)
 local ConfigResult = HttpRequestModule.config({

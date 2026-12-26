@@ -1,10 +1,14 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 45.4ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 local LocalizationService = game:GetService("LocalizationService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
+local LocalizationModule = require(Parent.Localization)
 local LinkingProtocolModule = require(Parent.LinkingProtocol)
 local DeepLinkSource = LinkingProtocolModule.Enums.DeepLinkSource
 local Default = LinkingProtocolModule.LinkingProtocol.default
@@ -14,6 +18,7 @@ local ReactRobloxModule = require(Parent.ReactRoblox)
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local SignalsReactModule = require(Parent.SignalsReact)
 local SignalsModule = require(Parent.Signals)
+local RobloxAppLocalesModule = require(Parent.RobloxAppLocales)
 local BuildExperienceCompositionStyleSheetModule = require(BuildExperience.Components.BuildExperienceCompositionStyleSheet)
 local LibraryThemeProviderModule = require(BuildExperience.Components.Library.LibraryThemeProvider)
 local LibraryLeavingOverlayModule = require(BuildExperience.Components.Library.LibraryLeavingOverlay)
@@ -37,8 +42,8 @@ local GetDefaultWorldFocusModule = require(BuildExperience.Components.Library.Li
 local GetModelBoxModule = require(BuildExperience.Components.Library.LibraryWorldCutout.getModelBox)
 local FIntBuildExperienceLibrarySelectAllMaxModule = require(BuildExperience.Flags.FIntBuildExperienceLibrarySelectAllMax)
 local GetLibraryMatchesModule = require(BuildExperience.Components.Library.getLibraryMatches)
-local LocalizationProvider = require(Parent.Localization).LocalizationProvider
-local Localization = require(Parent.RobloxAppLocales).Localization
+local LocalizationProvider = LocalizationModule.LocalizationProvider
+local Localization = RobloxAppLocalesModule.Localization
 local LibraryTypesModule = require(BuildExperience.Components.Library.LibraryTypes)
 local _ = require(BuildExperience.Chat.chatTypes)
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
@@ -49,20 +54,20 @@ local FFlagBuildExperiencePromptQueueModule = require(BuildExperience.Flags.FFla
 local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local _ = require(BuildExperience.Components.Chat.createComposerDictationTelemetry)
 local UseDictationTelemetryGranularityModule = require(BuildExperience.Components.Chat.useDictationTelemetryGranularity)
-local Tbl = {}
+local Highlights = {}
 local v1 = nil
 
-local function _(Model: Model, p1)
+local function requestModelFocus(Model: Model, p1)
 	local BoundingCFrame, BoundingSize = Model:GetBoundingBox()
 	p1.requestFocus(BoundingCFrame.Position, BoundingSize.Magnitude / 2, Model)
 end
 
 local function outlineModel(Path, Model)
-	-- upvalues: Tbl (copy), CoreGui (copy)
-	local Entry = Tbl[Path]
+	-- upvalues: Highlights (copy), CoreGui (copy)
+	local Highlight = Highlights[Path]
 	
-	if Entry ~= nil then
-		Entry:Destroy()
+	if Highlight ~= nil then
+		Highlight:Destroy()
 	end
 	local BuildLibraryFocusHighlight = Instance.new("Highlight")
 	BuildLibraryFocusHighlight.Name = "BuildLibraryFocusHighlight"
@@ -72,34 +77,34 @@ local function outlineModel(Path, Model)
 	BuildLibraryFocusHighlight.FillTransparency = 0.75
 	BuildLibraryFocusHighlight.Adornee = Model
 	BuildLibraryFocusHighlight.Parent = CoreGui
-	Tbl[Path] = BuildLibraryFocusHighlight
+	Highlights[Path] = BuildLibraryFocusHighlight
 end
 
-local _ = function(Key)
-	-- upvalues: Tbl (copy)
-	local Entry = Tbl[Key]
+local function removeOutline(Path) --[[ Line: 95 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Highlights (copy)
+	local Highlight = Highlights[Path]
 	
-	if Entry ~= nil then
-		Entry:Destroy()
-		Tbl[Key] = nil
+	if Highlight ~= nil then
+		Highlight:Destroy()
+		Highlights[Path] = nil
 	end
 end
 
-local _ = function()
-	-- upvalues: Tbl (copy)
-	for _, value in Tbl do
-		value:Destroy()
+local function clearOutlines() --[[ Line: 103 | Recovered 4 calls inlined by the compiler ]]
+	-- upvalues: Highlights (copy)
+	for _, Highlight in Highlights do
+		Highlight:Destroy()
 	end
-	table.clear(Tbl)
+	table.clear(Highlights)
 end
 
-local function requestModelsFocus(List, p1)
+local function requestModelsFocus(Models, p1)
 	-- upvalues: GetModelBoxModule (copy)
 	local MinResult = nil
 	local MaxResult = nil
 	
-	for _, value in List do
-		local ModelBoxModule = GetModelBoxModule(value)
+	for _, Model in Models do
+		local ModelBoxModule = GetModelBoxModule(Model)
 		
 		if ModelBoxModule ~= nil then
 			if MinResult == nil then
@@ -119,12 +124,12 @@ local function requestModelsFocus(List, p1)
 	end
 end
 
-local _ = function(p2, p3, p4)
+local function requestWorldFocus(UseMemoResult, p2, UseMemoResult1) --[[ Line: 126 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: GetDefaultWorldFocusModule (copy)
-	local DefaultWorldFocusModule = GetDefaultWorldFocusModule(p2, p4)
+	local DefaultWorldFocusModule = GetDefaultWorldFocusModule(UseMemoResult, UseMemoResult1)
 	
 	if DefaultWorldFocusModule ~= nil then
-		p3.requestFocus(DefaultWorldFocusModule.position, DefaultWorldFocusModule.radius)
+		p2.requestFocus(DefaultWorldFocusModule.position, DefaultWorldFocusModule.radius)
 	end
 end
 
@@ -139,7 +144,7 @@ local function limitSelectAll(UseMemoResult, p2)
 	end
 end
 
-local _ = function(p2)
+local function getWorkspace(p2)
 	local Success, Result = pcall(function()
 		-- upvalues: p2 (copy)
 		return p2:GetService("Workspace")
@@ -148,21 +153,25 @@ local _ = function(p2)
 	return if Success and typeof(Result) == "Instance" and Result:IsA("Workspace") then Result else nil
 end
 
-local _ = function(p2, p3, p4)
+local function useLibraryDictationGranularity(p2, p3, p4)
 	-- upvalues: FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), UseDictationTelemetryGranularityModule (copy)
-	return if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then UseDictationTelemetryGranularityModule(p2.GameId, p2.PlaceId, (if p3 == nil then nil else p3.currentSessionId) or p4) else nil
+	if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then
+		return UseDictationTelemetryGranularityModule(p2.GameId, p2.PlaceId, (if p3 == nil then nil else p3.currentSessionId) or p4)
+	else
+		return nil
+	end
 end
 
-local _ = function(p2, GetDictationTelemetryGranularity)
+local function addDictationOptions(ChatActions, GetDictationTelemetryGranularity) --[[ Line: 172 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy)
 	if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then
-		p2.dictationSurface = "library_detail"
-		p2.getDictationTelemetryGranularity = GetDictationTelemetryGranularity
+		ChatActions.dictationSurface = "library_detail"
+		ChatActions.getDictationTelemetryGranularity = GetDictationTelemetryGranularity
 	end
 end
 
 local function ConnectedLibrary(p2)
-	-- upvalues: GetLibraryStoreModule (copy), ReactModule (copy), Tbl (copy), UseLibraryStringsModule (copy), SignalsReactModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), UseDictationTelemetryGranularityModule (copy), UseLibraryWorldCutoutViewModelModule (copy), SendBuildExperienceEventModule (copy), RoactNavigationModule (copy), SignalsModule (copy), GetPlayButtonStoreModule (copy), FFlagBuildExperienceLibrary (copy), GetDefaultWorldFocusModule (copy), RunService (copy), LibraryTypesModule (copy), outlineModel (copy), requestModelsFocus (copy), CreateViewerWorldPickerModule (copy), HttpService (copy), Default (copy), DeepLinkSource (copy), LeaveExperienceModule (copy), GetAndroidBackSignalModule (copy), BindLibraryBackInputModule (copy), FFlagBuildExperiencePromptQueueModule (copy), GetLibraryMatchesModule (copy), limitSelectAll (copy), LibraryNavigatorModule (copy), FocusNavigationUtilsModule (copy), LibraryExperienceViewModule (copy), LibraryLeavingOverlayModule (copy), FoundationModule (copy)
+	-- upvalues: GetLibraryStoreModule (copy), ReactModule (copy), Highlights (copy), UseLibraryStringsModule (copy), SignalsReactModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), UseDictationTelemetryGranularityModule (copy), UseLibraryWorldCutoutViewModelModule (copy), SendBuildExperienceEventModule (copy), RoactNavigationModule (copy), SignalsModule (copy), GetPlayButtonStoreModule (copy), FFlagBuildExperienceLibrary (copy), GetDefaultWorldFocusModule (copy), RunService (copy), LibraryTypesModule (copy), outlineModel (copy), requestModelsFocus (copy), CreateViewerWorldPickerModule (copy), HttpService (copy), Default (copy), DeepLinkSource (copy), LeaveExperienceModule (copy), GetAndroidBackSignalModule (copy), BindLibraryBackInputModule (copy), FFlagBuildExperiencePromptQueueModule (copy), GetLibraryMatchesModule (copy), limitSelectAll (copy), LibraryNavigatorModule (copy), FocusNavigationUtilsModule (copy), LibraryExperienceViewModule (copy), LibraryLeavingOverlayModule (copy), FoundationModule (copy), addDictationOptions (copy), removeOutline (copy), requestWorldFocus (copy), clearOutlines (copy)
 	local LibraryStoreModule = GetLibraryStoreModule()
 	local UseRefResult = ReactModule.useRef(os.clock())
 	local UseRefResult1 = ReactModule.useRef(false)
@@ -178,32 +187,27 @@ local function ConnectedLibrary(p2)
 	
 	local function getSelectionPaths(Path)
 		-- upvalues: UseRefResult2 (copy)
-		local List = {}
+		local Paths = {}
 		
-		for _, value in UseRefResult2.current do
-			if value.path ~= Path then
-				table.insert(List, value.path)
+		for _, Value in UseRefResult2.current do
+			if Value.path ~= Path then
+				table.insert(Paths, Value.path)
 			end
 		end
-		return List
+		return Paths
 	end
 	
 	local function deselect(Path)
-		-- upvalues: UseRefResult2 (copy), Tbl (upval)
+		-- upvalues: UseRefResult2 (copy), Highlights (upval), removeOutline (upval)
 		local Current = {}
 		
-		for _, value in UseRefResult2.current do
-			if value.path ~= Path then
-				table.insert(Current, value)
+		for _, Value in UseRefResult2.current do
+			if Value.path ~= Path then
+				table.insert(Current, Value)
 			end
 		end
 		UseRefResult2.current = Current
-		local Entry = Tbl[Path]
-		
-		if Entry ~= nil then
-			Entry:Destroy()
-			Tbl[Path] = nil
-		end
+		removeOutline(Path)
 	end
 	
 	local UseLibraryStringsModuleResult = UseLibraryStringsModule()
@@ -227,9 +231,9 @@ local function ConnectedLibrary(p2)
 		} else {
 			onAddResource = function(p3, p4)
 				-- upvalues: getSelectionPaths (upval), deselect (upval), OnRemoveResourceByPath (upval), FFlagBuildChatAttachmentTelemetryModule (upval), OnAddResource (upval)
-				for _, value in getSelectionPaths(p3.path) do
-					deselect(value)
-					OnRemoveResourceByPath(value)
+				for _, Value in getSelectionPaths(p3.path) do
+					deselect(Value)
+					OnRemoveResourceByPath(Value)
 				end
 				return if FFlagBuildChatAttachmentTelemetryModule then OnAddResource(p3, "library_detail", p4) else OnAddResource(p3)
 			end,
@@ -263,21 +267,21 @@ local function ConnectedLibrary(p2)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(p2.library.getItems)
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult1 (copy), p2 (copy), UseSignalStateResult1 (copy)
-		local List = {}
+		local Models = {}
 		
 		if UseMemoResult1 == nil then
-			return List
+			return Models
 		end
 		local Players = p2.dataModel:GetService("Players")
 		
-		for _, value in UseSignalStateResult1 do
-			local Model = value.model
+		for _, Value in UseSignalStateResult1 do
+			local Model = Value.model
 			
 			if Model ~= nil and Model:IsDescendantOf(UseMemoResult1) and Players:GetPlayerFromCharacter(Model) == nil then
-				table.insert(List, Model)
+				table.insert(Models, Model)
 			end
 		end
-		return List
+		return Models
 	end, { UseMemoResult1, UseSignalStateResult1, p2.dataModel })
 	local IsAvailable = #UseMemoResult2 > 0
 	local UseLibraryWorldCutoutViewModelModuleResult = UseLibraryWorldCutoutViewModelModule({
@@ -403,20 +407,20 @@ local function ConnectedLibrary(p2)
 			
 			if not UseRefResult1.current then
 				UseRefResult1.current = true
-				local config = { Model = 0, Image = 0, Sound = 0, Folder = 0 }
+				local Config = { Model = 0, Image = 0, Sound = 0, Folder = 0 }
 				
-				for _, value in Library.getItems(false) do
-					local Folder = if value.className == "Folder" then "Folder" else value.kind
-					config[Folder] += 1
+				for _, Value in Library.getItems(false) do
+					local Folder = if Value.className == "Folder" then "Folder" else Value.kind
+					Config[Folder] += 1
 				end
 				SendBuildExperienceEventModule("LIBRARY_IMPRESSION", UseResult(), {
 					phase = "ready",
 					surface = "Library",
 					durationMs = tostring((math.round((os.clock() - UseRefResult.current) * 1000))),
-					modelCount = tostring(config.Model),
-					imageCount = tostring(config.Image),
-					soundCount = tostring(config.Sound),
-					folderEntryCount = tostring(config.Folder)
+					modelCount = tostring(Config.Model),
+					imageCount = tostring(Config.Image),
+					soundCount = tostring(Config.Sound),
+					folderEntryCount = tostring(Config.Folder)
 				})
 			end
 		end
@@ -437,7 +441,11 @@ local function ConnectedLibrary(p2)
 		-- upvalues: SignalsModule (upval), ItemId (copy), Library (copy)
 		return SignalsModule.createComputed(function(p3)
 			-- upvalues: ItemId (upval), Library (upval)
-			return if ItemId == nil then nil else Library.getItem(p3, ItemId)
+			if ItemId == nil then
+				return nil
+			else
+				return Library.getItem(p3, ItemId)
+			end
 		end)
 	end, { Library, ItemId or false })))
 	local UseResult6 = ReactModule.useCallback(function()
@@ -514,7 +522,7 @@ local function ConnectedLibrary(p2)
 	local UseRefResult5 = ReactModule.useRef(false)
 	local UseRefResult6 = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult5 (copy), UseMemoResult1 (copy), UseIsOpenResult (copy), UseLibraryWorldCutoutViewModelModuleResult (copy), UseStateResult3 (copy), FFlagBuildExperienceLibrary (upval), IsAvailable (copy), UseMemoResult2 (copy), LibraryStoreModule (copy), GetDefaultWorldFocusModule (upval), UseSignalStateResult1 (copy), UseRefResult6 (copy)
+		-- upvalues: UseRefResult5 (copy), UseMemoResult1 (copy), UseIsOpenResult (copy), UseLibraryWorldCutoutViewModelModuleResult (copy), UseStateResult3 (copy), FFlagBuildExperienceLibrary (upval), IsAvailable (copy), UseMemoResult2 (copy), LibraryStoreModule (copy), GetDefaultWorldFocusModule (upval), UseSignalStateResult1 (copy), UseRefResult6 (copy), requestWorldFocus (upval)
 		if UseRefResult5.current or UseMemoResult1 == nil then return end
 		if not UseIsOpenResult or UseLibraryWorldCutoutViewModelModuleResult.phase ~= "Home" then
 			UseRefResult5.current = true
@@ -524,10 +532,10 @@ local function ConnectedLibrary(p2)
 		if not UseStateResult3 or not UseLibraryWorldCutoutViewModelModuleResult.isMeasured then return end
 		if not FFlagBuildExperienceLibrary then
 			local Model = nil
-			for _, value in UseSignalStateResult1 do
-				Model = value.model
+			for _, Value in UseSignalStateResult1 do
+				Model = Value.model
 				
-				if value.folderId == nil and value.className ~= "Folder" and Model ~= nil and Model:IsDescendantOf(UseMemoResult1) then
+				if Value.folderId == nil and Value.className ~= "Folder" and Model ~= nil and Model:IsDescendantOf(UseMemoResult1) then
 					UseRefResult5.current = true
 					UseRefResult6.current = Model
 					local BoundingCFrame, BoundingSize = Model:GetBoundingBox()
@@ -535,14 +543,9 @@ local function ConnectedLibrary(p2)
 					break
 				end
 			end
-			return
 		elseif IsAvailable then
 			UseRefResult5.current = true
-			local DefaultWorldFocusModule = GetDefaultWorldFocusModule(UseMemoResult2, UseMemoResult1)
-			
-			if DefaultWorldFocusModule ~= nil then
-				LibraryStoreModule.requestFocus(DefaultWorldFocusModule.position, DefaultWorldFocusModule.radius)
-			end
+			requestWorldFocus(UseMemoResult2, LibraryStoreModule, UseMemoResult1)
 		end
 	end, {
 		UseSignalStateResult1, UseStateResult3, UseIsOpenResult,
@@ -553,18 +556,12 @@ local function ConnectedLibrary(p2)
 	local IsBrowser: boolean = UseIsOpenResult and UseStateResult.routeName == "Browser"
 	local UseRefResult7 = ReactModule.useRef(IsBrowser)
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagBuildExperienceLibrary (upval), IsBrowser (copy), UseRefResult7 (copy), UseRefResult5 (copy), IsAvailable (copy), UseMemoResult2 (copy), LibraryStoreModule (copy), UseMemoResult1 (copy), GetDefaultWorldFocusModule (upval), UseRefResult6 (copy)
+		-- upvalues: FFlagBuildExperienceLibrary (upval), IsBrowser (copy), UseRefResult7 (copy), UseRefResult5 (copy), IsAvailable (copy), UseMemoResult2 (copy), LibraryStoreModule (copy), UseMemoResult1 (copy), GetDefaultWorldFocusModule (upval), UseRefResult6 (copy), requestWorldFocus (upval)
 		if FFlagBuildExperienceLibrary then
 			if IsBrowser and not UseRefResult7.current and UseRefResult5.current and IsAvailable then
-				local DefaultWorldFocusModule = GetDefaultWorldFocusModule(UseMemoResult2, UseMemoResult1)
-				
-				if DefaultWorldFocusModule ~= nil then
-					LibraryStoreModule.requestFocus(DefaultWorldFocusModule.position, DefaultWorldFocusModule.radius)
-				end
+				requestWorldFocus(UseMemoResult2, LibraryStoreModule, UseMemoResult1)
 			end
 			UseRefResult7.current = IsBrowser
-			
-			return
 		else
 			local Current = UseRefResult6.current
 			local FocusRequest = LibraryStoreModule.getFocusRequest(false)
@@ -594,8 +591,6 @@ local function ConnectedLibrary(p2)
 				reason = Reason,
 				surface = Browser.current
 			})
-			
-			return
 		end
 	end, { UseResult })
 	local UseRefResult9 = ReactModule.useRef(UseResult9)
@@ -608,17 +603,13 @@ local function ConnectedLibrary(p2)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: p2 (copy), Tbl (upval)
+		-- upvalues: p2 (copy), Highlights (upval), clearOutlines (upval)
 		game:GetService("ReplicatedFirst"):RemoveDefaultLoadingScreen()
 		
 		return function()
-			-- upvalues: p2 (upval), Tbl (upval)
+			-- upvalues: p2 (upval), Highlights (upval), clearOutlines (upval)
 			p2.onUnmount()
-			
-			for _, value in Tbl do
-				value:Destroy()
-			end
-			table.clear(Tbl)
+			clearOutlines()
 		end
 	end, { p2.onUnmount })
 	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(false)
@@ -637,12 +628,9 @@ local function ConnectedLibrary(p2)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: IsBrowser (copy), Tbl (upval)
+		-- upvalues: IsBrowser (copy), Highlights (upval), clearOutlines (upval)
 		if IsBrowser then
-			for _, value in Tbl do
-				value:Destroy()
-			end
-			table.clear(Tbl)
+			clearOutlines()
 		end
 	end, { IsBrowser })
 	local UseRefResult11 = ReactModule.useRef(0)
@@ -716,7 +704,7 @@ local function ConnectedLibrary(p2)
 	local UseRefResult15 = ReactModule.useRef(OnRemoveResourceByPath)
 	UseRefResult15.current = OnRemoveResourceByPath
 	
-	local function _(List)
+	local function removeFromChat(List) --[[ Line: 686 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UseRefResult15 (copy), LibraryStoreModule (copy)
 		local CurrentFunction: (any) -> () = UseRefResult15.current
 		
@@ -725,14 +713,14 @@ local function ConnectedLibrary(p2)
 			
 			return
 		end
-		for _, value in List do
-			CurrentFunction(value.path)
+		for _, Value in List do
+			CurrentFunction(Value.path)
 		end
 	end
 	
 	local UseRefResult16 = ReactModule.useRef({})
 	
-	local function unwatchSelection()
+	local function unwatchSelection() --[[ Line: 699 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: UseRefResult16 (copy)
 		for _, Connection in UseRefResult16.current do
 			Connection:Disconnect()
@@ -741,34 +729,23 @@ local function ConnectedLibrary(p2)
 	end
 	
 	local function watchSelection(List)
-		-- upvalues: UseRefResult16 (copy), LibraryTypesModule (upval), UseRefResult15 (copy), LibraryStoreModule (copy), UseResult5 (copy), deselect (copy)
-		for _, Connection in UseRefResult16.current do
-			Connection:Disconnect()
-		end
-		UseRefResult16.current = {}
+		-- upvalues: UseRefResult16 (copy), LibraryTypesModule (upval), UseRefResult15 (copy), LibraryStoreModule (copy), UseResult5 (copy), deselect (copy), unwatchSelection (copy), removeFromChat (copy)
+		unwatchSelection()
 		local ChatResources = {}
 		
-		for _, value in List do
-			local Model = value.model
+		for _, Value in List do
+			local Model = Value.model
 			
 			if Model ~= nil then
-				local ChatResource = LibraryTypesModule.toChatResource(value)
+				local ChatResource = LibraryTypesModule.toChatResource(Value)
 				table.insert(UseRefResult16.current, Model.Destroying:Connect(function()
-					-- upvalues: ChatResources (ref), UseRefResult15 (upval), LibraryStoreModule (upval), UseResult5 (upval), ChatResource (copy), deselect (upval)
+					-- upvalues: ChatResources (ref), UseRefResult15 (upval), LibraryStoreModule (upval), UseResult5 (upval), ChatResource (copy), deselect (upval), removeFromChat (upval)
 					if #ChatResources == 0 then
 						task.defer(function()
-							-- upvalues: ChatResources (upval), UseRefResult15 (upval), LibraryStoreModule (upval), UseResult5 (upval)
+							-- upvalues: ChatResources (upval), UseRefResult15 (upval), LibraryStoreModule (upval), UseResult5 (upval), removeFromChat (upval)
 							local ChatResources1 = ChatResources
 							ChatResources = {}
-							local CurrentFunction: (any) -> () = UseRefResult15.current
-							
-							if CurrentFunction == nil then
-								LibraryStoreModule.requestRemoveAllFromChat(ChatResources1)
-							else
-								for _, value in ChatResources1 do
-									CurrentFunction(value.path)
-								end
-							end
+							removeFromChat(ChatResources1)
 							UseResult5()
 						end)
 					end
@@ -784,25 +761,22 @@ local function ConnectedLibrary(p2)
 		return unwatchSelection
 	end, {})
 	local UseResult10 = ReactModule.useCallback(function(List, p3)
-		-- upvalues: Tbl (upval), outlineModel (upval), LibraryTypesModule (upval), LibraryStoreModule (copy), requestModelsFocus (upval), UseRefResult11 (copy), getSelectionPaths (copy), UseRefResult2 (copy), FFlagBuildExperienceLibrary (upval), watchSelection (copy), GetPlayButtonStoreModule (upval)
-		for _, value in Tbl do
-			value:Destroy()
-		end
-		table.clear(Tbl)
-		local List1 = {}
+		-- upvalues: Highlights (upval), outlineModel (upval), LibraryTypesModule (upval), LibraryStoreModule (copy), requestModelsFocus (upval), UseRefResult11 (copy), getSelectionPaths (copy), UseRefResult2 (copy), FFlagBuildExperienceLibrary (upval), watchSelection (copy), GetPlayButtonStoreModule (upval), clearOutlines (upval)
+		clearOutlines()
+		local Models = {}
 		
-		for _, value1 in List do
-			if value1.model ~= nil then
-				outlineModel(LibraryTypesModule.toChatResource(value1).path, value1.model)
-				table.insert(List1, value1.model)
+		for _, Value in List do
+			if Value.model ~= nil then
+				outlineModel(LibraryTypesModule.toChatResource(Value).path, Value.model)
+				table.insert(Models, Value.model)
 			end
 		end
-		if #List == 1 and #List1 == 1 then
-			local Entry = List1[1]
-			local BoundingCFrame, BoundingSize = Entry:GetBoundingBox()
-			LibraryStoreModule.requestFocus(BoundingCFrame.Position, BoundingSize.Magnitude / 2, Entry)
-		elseif #List1 > 0 then
-			requestModelsFocus(List1, LibraryStoreModule)
+		if #List == 1 and #Models == 1 then
+			local Model = Models[1]
+			local BoundingCFrame, BoundingSize = Model:GetBoundingBox()
+			LibraryStoreModule.requestFocus(BoundingCFrame.Position, BoundingSize.Magnitude / 2, Model)
+		elseif #Models > 0 then
+			requestModelsFocus(Models, LibraryStoreModule)
 		end
 		LibraryStoreModule.setIsOpen(false)
 		UseRefResult11.current += 1
@@ -812,8 +786,8 @@ local function ConnectedLibrary(p2)
 			if UseRefResult11.current ~= Current or LibraryStoreModule.getIsOpen(false) then return end
 			local Current1 = {}
 			
-			for _, value in List do
-				table.insert(Current1, LibraryTypesModule.toChatResource(value))
+			for _, Value in List do
+				table.insert(Current1, LibraryTypesModule.toChatResource(Value))
 			end
 			LibraryStoreModule.requestAddAllToChat(Current1, getSelectionPaths(), p3)
 			UseRefResult2.current = Current1
@@ -828,8 +802,6 @@ local function ConnectedLibrary(p2)
 		-- upvalues: UseResult10 (copy)
 		if p4.model == nil or p4.model:IsDescendantOf(workspace) then
 			UseResult10({ p4 }, p5)
-			
-			return
 		end
 	end, { UseResult10 })
 	ReactModule.useEffect(function()
@@ -845,34 +817,33 @@ local function ConnectedLibrary(p2)
 		if UseSignalStateResult5 == nil then return end
 		local List = {}
 		
-		for _, value in UseRefResult2.current do
-			if table.find(UseSignalStateResult5.uris, LibraryTypesModule.toResourceUri(value.path)) then
-				table.insert(List, value)
+		for _, Value in UseRefResult2.current do
+			if table.find(UseSignalStateResult5.uris, LibraryTypesModule.toResourceUri(Value.path)) then
+				table.insert(List, Value)
 			end
 		end
 		if #List == 0 then return end
 		if UseSignalStateResult5.kind == "Removed" then
-			for _, value1 in List do
-				deselect(value1.path)
+			for _, Value in List do
+				deselect(Value.path)
 			end
-			return
 		else
 			if UseSignalStateResult5.kind ~= "Activated" then
 				LibraryStoreModule.requestAddAllToChat(List, {}, false)
 				
 				return
 			end
-			local t = {}
+			local T = {}
 			
-			for _, value2 in UseRefResult2.current do
-				t[value2.path] = true
+			for _, Value1 in UseRefResult2.current do
+				T[Value1.path] = true
 			end
-			for _, value3 in Library.getItems(false) do
-				if t[value3.path] and value3.model ~= nil and value3.model:IsDescendantOf(workspace) then
-					outlineModel(value3.path, value3.model)
+			for _, Value2 in Library.getItems(false) do
+				if T[Value2.path] and Value2.model ~= nil and Value2.model:IsDescendantOf(workspace) then
+					outlineModel(Value2.path, Value2.model)
 					
-					if value3.path == List[1].path then
-						local Model = value3.model
+					if Value2.path == List[1].path then
+						local Model = Value2.model
 						local BoundingCFrame, BoundingSize = Model:GetBoundingBox()
 						LibraryStoreModule.requestFocus(BoundingCFrame.Position, BoundingSize.Magnitude / 2, Model)
 					end
@@ -885,7 +856,7 @@ local function ConnectedLibrary(p2)
 		Library.getItems
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: UseIsOpenResult (copy), UseStateResult3 (copy), IsAvailable (copy), p2 (copy), CreateViewerWorldPickerModule (upval), LibraryStoreModule (copy), Library (copy), UseResult5 (copy), UseResult8 (copy), UseResult11 (copy), GetPlayButtonStoreModule (upval), UseRefResult2 (copy), UseRefResult16 (copy), Tbl (upval), UseRefResult15 (copy)
+		-- upvalues: UseIsOpenResult (copy), UseStateResult3 (copy), IsAvailable (copy), p2 (copy), CreateViewerWorldPickerModule (upval), LibraryStoreModule (copy), Library (copy), UseResult5 (copy), UseResult8 (copy), UseResult11 (copy), GetPlayButtonStoreModule (upval), UseRefResult2 (copy), UseRefResult16 (copy), Highlights (upval), UseRefResult15 (copy), unwatchSelection (copy), clearOutlines (upval)
 		if UseIsOpenResult or not UseStateResult3 or not IsAvailable then
 			return nil
 		end
@@ -918,21 +889,13 @@ local function ConnectedLibrary(p2)
 					end
 				end,
 				onMiss = function()
-					-- upvalues: UseRefResult2 (upval), UseRefResult16 (upval), Tbl (upval), UseRefResult15 (upval), LibraryStoreModule (upval)
+					-- upvalues: UseRefResult2 (upval), UseRefResult16 (upval), Highlights (upval), UseRefResult15 (upval), LibraryStoreModule (upval), unwatchSelection (upval), clearOutlines (upval)
 					local Current = UseRefResult2.current
 					
 					if #Current == 0 then return end
 					UseRefResult2.current = {}
-					
-					for _, Connection in UseRefResult16.current do
-						Connection:Disconnect()
-					end
-					UseRefResult16.current = {}
-					
-					for _, value in Tbl do
-						value:Destroy()
-					end
-					table.clear(Tbl)
+					unwatchSelection()
+					clearOutlines()
 					local CurrentFunction: (any) -> () = UseRefResult15.current
 					
 					if CurrentFunction == nil then
@@ -940,8 +903,8 @@ local function ConnectedLibrary(p2)
 						
 						return
 					end
-					for _, value1 in Current do
-						CurrentFunction(value1.path)
+					for _, Value in Current do
+						CurrentFunction(Value.path)
 					end
 				end
 			})
@@ -1012,7 +975,7 @@ local function ConnectedLibrary(p2)
 	end
 	
 	local function OnActivated()
-		-- upvalues: UseStateResult (copy), LibraryStoreModule (copy), UseLibraryWorldCutoutViewModelModuleResult (copy), SendBuildExperienceEventModule (upval), UseResult (copy), FFlagBuildExperienceLibrary (upval), UseMemoResult2 (copy), UseMemoResult1 (copy), GetDefaultWorldFocusModule (upval), OnShowWorld (copy)
+		-- upvalues: UseStateResult (copy), LibraryStoreModule (copy), UseLibraryWorldCutoutViewModelModuleResult (copy), SendBuildExperienceEventModule (upval), UseResult (copy), FFlagBuildExperienceLibrary (upval), UseMemoResult2 (copy), UseMemoResult1 (copy), GetDefaultWorldFocusModule (upval), OnShowWorld (copy), requestWorldFocus (upval)
 		if UseStateResult.routeName ~= "Browser" or not LibraryStoreModule.getIsOpen(false) or not UseLibraryWorldCutoutViewModelModuleResult.enter() then return end
 		SendBuildExperienceEventModule("LIBRARY_ASSET_CLICK", UseResult(), {
 			action = "world",
@@ -1022,11 +985,7 @@ local function ConnectedLibrary(p2)
 		})
 		
 		if FFlagBuildExperienceLibrary then
-			local DefaultWorldFocusModule = GetDefaultWorldFocusModule(UseMemoResult2, UseMemoResult1)
-			
-			if DefaultWorldFocusModule ~= nil then
-				LibraryStoreModule.requestFocus(DefaultWorldFocusModule.position, DefaultWorldFocusModule.radius)
-			end
+			requestWorldFocus(UseMemoResult2, LibraryStoreModule, UseMemoResult1)
 		end
 		OnShowWorld()
 	end
@@ -1037,11 +996,11 @@ local function ConnectedLibrary(p2)
 		UseRefResult10.current = true
 		UseStateResult2_3(true)
 		UseResult9(p5)
-		local P47 = p4 or p2.sessionId
+		local p6 = p4 or p2.sessionId
 		local NavigationName: string = `roblox://navigation/build?universeid={p2.dataModel.GameId}`
 		
-		if P47 ~= nil then
-			NavigationName ..= `&sessionid={HttpService:UrlEncode(P47)}`
+		if p6 ~= nil then
+			NavigationName ..= `&sessionid={HttpService:UrlEncode(p6)}`
 		end
 		if Default:isInternalDlicEnabled() then
 			local InternalDlic = Default:createInternalDlic(NavigationName, DeepLinkSource.LuaInternal)
@@ -1067,8 +1026,6 @@ local function ConnectedLibrary(p2)
 		end
 		if UseStateResult.routeName == "Browser" then
 			returnToAppChat(nil, "back_button")
-			
-			return
 		else
 			UseResult6()
 		end
@@ -1104,33 +1061,28 @@ local function ConnectedLibrary(p2)
 	local Copy = if UseSignalStateResult == nil then nil else table.clone(UseSignalStateResult)
 	
 	if Copy ~= nil and UseSignalStateResult ~= nil then
-		if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then
-			Copy.dictationSurface = "library_detail"
-			Copy.getDictationTelemetryGranularity = UseDictationTelemetryGranularityModuleResult
-		end
+		addDictationOptions(Copy, UseDictationTelemetryGranularityModuleResult)
 		local OnSendFunction = UseSignalStateResult.onSend
 		
 		function Copy.onSend()
 			-- upvalues: Model (copy), UseSignalStateResult2 (copy), SendBuildExperienceEventModule (upval), UseResult (copy), OnSendFunction (copy), returnToAppChat (copy), UseSignalStateResult (copy), FFlagBuildExperiencePromptQueueModule (upval), UseMemoResult (copy), LibraryTypesModule (upval), UseRefResult13 (copy), OnShowWorld (copy)
-			local Tbl = {
+			local Current = {
 				action = "prompt",
 				surface = "Detail",
 				kind = Model,
 				location = if UseSignalStateResult2 == nil then nil else UseSignalStateResult2.rootName
 			}
 			
-			local function onPromptAccepted()
-				-- upvalues: Tbl (copy), SendBuildExperienceEventModule (upval), UseResult (upval)
-				local Copy = table.clone(Tbl)
+			local function onPromptAccepted() --[[ Line: 1014 | Recovered 1 call inlined by the compiler ]]
+				-- upvalues: Current (copy), SendBuildExperienceEventModule (upval), UseResult (upval)
+				local Copy = table.clone(Current)
 				Copy.phase = "received"
 				SendBuildExperienceEventModule("LIBRARY_ASSET_CLICK", UseResult(), Copy)
 			end
 			
 			local OnSendResult = if Model == "Image" or Model == "Sound" then OnSendFunction(function(p4)
-				-- upvalues: Tbl (copy), SendBuildExperienceEventModule (upval), UseResult (upval), returnToAppChat (upval)
-				local Copy = table.clone(Tbl)
-				Copy.phase = "received"
-				SendBuildExperienceEventModule("LIBRARY_ASSET_CLICK", UseResult(), Copy)
+				-- upvalues: Current (copy), SendBuildExperienceEventModule (upval), UseResult (upval), returnToAppChat (upval), onPromptAccepted (copy)
+				onPromptAccepted()
 				returnToAppChat(p4, "prompt_return")
 			end) else OnSendFunction(onPromptAccepted)
 			local PromptQueue = UseSignalStateResult.promptQueue
@@ -1140,12 +1092,12 @@ local function ConnectedLibrary(p2)
 				UseMemoResult.onAddResource(LibraryTypesModule.toChatResource(UseSignalStateResult2))
 			end
 			if OnSendResult and not WasLastSendQueuedResult then
-				UseRefResult13.current = Tbl
+				UseRefResult13.current = Current
 			end
 			if OnSendResult and not WasLastSendQueuedResult and Model == "Model" then
 				OnShowWorld("prompt")
 			end
-			local Copy = table.clone(Tbl)
+			local Copy = table.clone(Current)
 			Copy.phase = "submit"
 			Copy.outcome = if WasLastSendQueuedResult then "queued" elseif OnSendResult then "accepted" else "rejected"
 			SendBuildExperienceEventModule("LIBRARY_ASSET_CLICK", UseResult(), Copy)
@@ -1166,14 +1118,14 @@ local function ConnectedLibrary(p2)
 		if Params1.itemKind ~= nil and Params1.itemKind ~= "Model" then
 			return List
 		end
-		local t = {}
+		local T = {}
 		
-		for _, value in UseMemoResult2 do
-			t[value] = true
+		for _, Value in UseMemoResult2 do
+			T[Value] = true
 		end
-		for _, value1 in GetLibraryMatchesModule(UseSignalStateResult1, "Model", UseStateResult6, Params1.folderId, true) do
-			if value1.model ~= nil and t[value1.model] then
-				table.insert(List, value1)
+		for _, Value1 in GetLibraryMatchesModule(UseSignalStateResult1, "Model", UseStateResult6, Params1.folderId, true) do
+			if Value1.model ~= nil and T[Value1.model] then
+				table.insert(List, Value1)
 			end
 		end
 		return List
@@ -1183,7 +1135,7 @@ local function ConnectedLibrary(p2)
 	})
 	local LimitSelectAllResult, LimitSelectAllResult2 = limitSelectAll(UseMemoResult3, UseLibraryStringsModuleResult)
 	
-	local function v161()
+	local function v163()
 		-- upvalues: SendBuildExperienceEventModule (upval), UseResult (copy), UseStateResult (copy), Params1 (copy), UseStateResult6 (copy), LimitSelectAllResult (copy), UseMemoResult3 (copy), UseResult10 (copy)
 		SendBuildExperienceEventModule("LIBRARY_ASSET_CLICK", UseResult(), {
 			action = "select_all",
@@ -1238,7 +1190,7 @@ local function ConnectedLibrary(p2)
 			onQueryChanged = if ItemId == nil then UseResult3 else nil,
 			onSearchReset = if ItemId == nil then UseResult4 else nil,
 			selectAllLabel = LimitSelectAllResult2,
-			onSelectAll = if #UseMemoResult3 > 0 then v161 else nil,
+			onSelectAll = if #UseMemoResult3 > 0 then v163 else nil,
 			assetLabel = Title,
 			worldLabel = UseLibraryStringsModuleResult.world,
 			onShowLibrary = OnShowLibrary,

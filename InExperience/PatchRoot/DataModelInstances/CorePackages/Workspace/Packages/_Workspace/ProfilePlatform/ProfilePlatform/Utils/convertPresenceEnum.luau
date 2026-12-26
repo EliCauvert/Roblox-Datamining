@@ -1,7 +1,10 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local PresenceType = require(ProfilePlatform.Rodux.Presence).Enums.PresenceType
 local EnumsModule = require(ProfilePlatform.Common.Enums)
-local config = {
+local Map = {
 	[PresenceType.Offline] = EnumsModule.PresenceTypes.Offline,
 	[PresenceType.Online] = EnumsModule.PresenceTypes.Online,
 	[PresenceType.InGame] = EnumsModule.PresenceTypes.InGame,
@@ -13,8 +16,8 @@ local config = {
 }
 
 return function(p1, p2)
-	-- upvalues: config (copy), EnumsModule (copy)
-	local Entry = config[p1] or EnumsModule.PresenceTypes.Offline
+	-- upvalues: Map (copy), EnumsModule (copy)
+	local Entry = Map[p1] or EnumsModule.PresenceTypes.Offline
 	
 	return if Entry == EnumsModule.PresenceTypes.InGame and p2 == nil then EnumsModule.PresenceTypes.Online else Entry
 end

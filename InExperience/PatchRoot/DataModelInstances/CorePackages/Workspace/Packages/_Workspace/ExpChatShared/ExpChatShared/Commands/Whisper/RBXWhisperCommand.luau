@@ -1,4 +1,7 @@
-﻿local TextChatService = game:GetService("TextChatService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local TextChatService = game:GetService("TextChatService")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local ExpChatShared = script:FindFirstAncestor("ExpChatShared")
 local Dictionary = require(ExpChatShared.Parent.llama).Dictionary

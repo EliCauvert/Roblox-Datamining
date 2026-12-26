@@ -1,4 +1,7 @@
-﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
+
+local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -14,12 +17,12 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagVoiceChatVolumePerUserMuteVolumeSyncModule = require(PeopleReactView.Flags.FFlagVoiceChatVolumePerUserMuteVolumeSync)
 local FFlagVoiceChatVolumePerUserDisableInteractionWhenMutedModule = require(PeopleReactView.Flags.FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted)
 local FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry = PeopleServiceModule.getService("Flags").FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry
-local ENTRYPOINT = PeopleServiceModule.getService("Constants").ANALYTICS.ENTRY_POINT
+local EntryPoint = PeopleServiceModule.getService("Constants").ANALYTICS.ENTRY_POINT
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local RbxAnalyticsServiceExposePlaySessionIdEngineFeature = game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
 
 local function VoiceVolumeSlider(p1)
-	-- upvalues: UseLocalizationFunction (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), ReactModule (copy), PeopleServiceModule (copy), FFlagVoiceChatVolumePerUserDisableInteractionWhenMutedModule (copy), ENTRYPOINT (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), FFlagVoiceChatVolumePerUserMuteVolumeSyncModule (copy), View (copy), Text (copy), FoundationModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), ReactModule (copy), PeopleServiceModule (copy), FFlagVoiceChatVolumePerUserDisableInteractionWhenMutedModule (copy), EntryPoint (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), FFlagVoiceChatVolumePerUserMuteVolumeSyncModule (copy), View (copy), Text (copy), FoundationModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		volumeLabel = "CoreScripts.InGameMenu.GameSettings.Volume"
 	})
@@ -72,7 +75,7 @@ local function VoiceVolumeSlider(p1)
 				p1.setPlayerVoiceVolume(p1.userId, p2)
 			end, { p1.userId, p1.setPlayerVoiceVolume }),
 			onDragStarted = ReactModule.useCallback(function()
-				-- upvalues: UseRefResult1 (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (upval), UseMemoResult (ref), UseRefResult (ref), p1 (copy), ENTRYPOINT (upval)
+				-- upvalues: UseRefResult1 (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (upval), UseMemoResult (ref), UseRefResult (ref), p1 (copy), EntryPoint (upval)
 				UseRefResult1.current = true
 				
 				if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry and UseMemoResult and UseRefResult then
@@ -81,7 +84,7 @@ local function VoiceVolumeSlider(p1)
 						wasMutedAtStart = if p1.getPlayerIsLocalMuted then p1.getPlayerIsLocalMuted(p1.userId) else p1.isMutedByLocalUser == true,
 						startTimestampMs = DateTime.now().UnixTimestampMillis
 					}
-					UseMemoResult:trackPerUserVoiceVolumeSliderTouch(ENTRYPOINT.PEOPLE_CARD)
+					UseMemoResult:trackPerUserVoiceVolumeSliderTouch(EntryPoint.PEOPLE_CARD)
 				end
 			end, {
 				if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then p1.userId else nil,
@@ -92,7 +95,7 @@ local function VoiceVolumeSlider(p1)
 				if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then UseRefResult else nil
 			}),
 			onDragEnded = ReactModule.useCallback(function()
-				-- upvalues: UseRefResult1 (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (upval), UseMemoResult (ref), UseRefResult (ref), p1 (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (upval), RbxAnalyticsService (upval), ENTRYPOINT (upval), FFlagVoiceChatVolumePerUserMuteVolumeSyncModule (upval), UseBindingResult2 (copy)
+				-- upvalues: UseRefResult1 (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (upval), UseMemoResult (ref), UseRefResult (ref), p1 (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (upval), RbxAnalyticsService (upval), EntryPoint (upval), FFlagVoiceChatVolumePerUserMuteVolumeSyncModule (upval), UseBindingResult2 (copy)
 				UseRefResult1.current = false
 				
 				if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry and UseMemoResult and UseRefResult then
@@ -101,7 +104,7 @@ local function VoiceVolumeSlider(p1)
 					
 					if Current then
 						UseMemoResult:trackPerUserVoiceVolumeChanged({
-							entryPoint = ENTRYPOINT.PEOPLE_CARD,
+							entryPoint = EntryPoint.PEOPLE_CARD,
 							targetUserId = p1.userId,
 							oldVolume = Current.oldVolume,
 							newVolume = p1.getPlayerVoiceVolume(p1.userId),
@@ -114,8 +117,6 @@ local function VoiceVolumeSlider(p1)
 				end
 				if not FFlagVoiceChatVolumePerUserMuteVolumeSyncModule then
 					UseBindingResult2(p1.getPlayerVoiceVolume(p1.userId))
-					
-					return
 				end
 			end, {
 				p1.userId,
@@ -140,19 +141,19 @@ return ReactModule.memo(function(p2)
 	}
 	local Elements = {}
 	
-	for LayoutOrder, menuGroup in p2.menuGroups do
+	for LayoutOrder, MenuGroup in p2.menuGroups do
 		local Elements1 = {}
 		
-		for LayoutOrder1, item in menuGroup.items do
-			Elements1[tostring(item.id)] = ReactModule.createElement(BaseMenu.Item, {
+		for LayoutOrder1, Item in MenuGroup.items do
+			Elements1[tostring(Item.id)] = ReactModule.createElement(BaseMenu.Item, {
 				LayoutOrder = LayoutOrder1,
-				id = item.id,
-				text = item.text,
-				icon = item.icon,
-				onActivated = item.onActivated
+				id = Item.id,
+				text = Item.text,
+				icon = Item.icon,
+				onActivated = Item.onActivated
 			})
 		end
-		if menuGroup.title ~= nil then
+		if MenuGroup.title ~= nil then
 			Elements1.SectionTitle = ReactModule.createElement(View, {
 				LayoutOrder = 0,
 				tag = "row align-y-center size-full-0 auto-y",
@@ -160,11 +161,11 @@ return ReactModule.memo(function(p2)
 			}, {
 				Label = ReactModule.createElement(Text, {
 					tag = "fill auto-xy text-align-x-left text-truncate-end text-caption-small content-muted",
-					Text = menuGroup.title
+					Text = MenuGroup.title
 				})
 			})
 		end
-		if menuGroup.showVolumeSlider then
+		if MenuGroup.showVolumeSlider then
 			Elements1.VoiceVolumeSlider = ReactModule.createElement(VoiceVolumeSlider, {
 				userId = p2.userId,
 				voiceVolumeMin = p2.voiceVolumeMin,
@@ -175,7 +176,7 @@ return ReactModule.memo(function(p2)
 				isMutedByLocalUser = p2.isMutedByLocalUser,
 				getPlayerIsLocalMuted = if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then p2.getPlayerIsLocalMuted else nil,
 				getVoiceSessionId = if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then p2.getVoiceSessionId else nil,
-				layoutOrder = #menuGroup.items + 1
+				layoutOrder = #MenuGroup.items + 1
 			})
 		end
 		Elements[`Group_{LayoutOrder}`] = ReactModule.createElement(BaseMenu.Group, { LayoutOrder = LayoutOrder }, Elements1)

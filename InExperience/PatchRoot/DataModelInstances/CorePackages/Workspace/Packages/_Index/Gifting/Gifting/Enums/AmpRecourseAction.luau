@@ -1,28 +1,31 @@
-﻿local AmpRecourseActionModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Module = {
 	Unknown = "Unknown",
 	ParentConsentRecourse = "ParentConsentRecourse",
 	AgeEstimationRecourse = "AgeEstimationRecourse",
 	ParentLinkRecourse = "ParentLinkRecourse"
 }
-local t = {}
+local T = {}
 
-for _, value in pairs(AmpRecourseActionModule) do
-	t[value] = true
+for _, Value in pairs(Module) do
+	T[Value] = true
 end
-function AmpRecourseActionModule.fromValue(p1)
-	-- upvalues: t (copy)
-	return if p1 == nil or not t[p1] then nil else p1
+function Module.fromValue(p1)
+	-- upvalues: T (copy)
+	return if p1 == nil or not T[p1] then nil else p1
 end
 
-function AmpRecourseActionModule.fromValues(List)
-	-- upvalues: AmpRecourseActionModule (copy)
+function Module.fromValues(List)
+	-- upvalues: Module (copy)
 	if type(List) ~= "table" then
 		return nil
 	end
 	local FromValueResults = {}
 	
-	for _, value in List do
-		local FromValueResult = AmpRecourseActionModule.fromValue(value)
+	for _, Value in List do
+		local FromValueResult = Module.fromValue(Value)
 		
 		if FromValueResult == nil then
 			return nil
@@ -32,4 +35,4 @@ function AmpRecourseActionModule.fromValues(List)
 	return FromValueResults
 end
 
-return AmpRecourseActionModule
+return Module

@@ -1,4 +1,7 @@
-﻿local AvatarChatService = game:GetService("AvatarChatService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local AvatarChatService = game:GetService("AvatarChatService")
 local AppStorageService = game:GetService("AppStorageService")
 local CorePackages = game:GetService("CorePackages")
 local VideoCaptureService = game:GetService("VideoCaptureService")
@@ -55,7 +58,8 @@ return function(): boolean
 	local IsEnabled2 = AvatarChatService:IsEnabled(Result, Enum.AvatarChatServiceFeature.UserVideoEligible)
 	
 	if not DisableCameraOnLowSpecDevices2 or not IsEnabled or not IsEnabled1 or not IsEnabled2 or AvatarChatService:deviceMeetsRequirementsForFeature(Enum.DeviceFeatureType.DeviceCapture) or not ShouldCheckDeviceSpecs() then
-		local Inverted = not CryoModule.isEmpty(if GetFFlagUseCameraDevicesListenerModule() then CameraDevicesHelperModule.GetDevices() else VideoCaptureService:GetCameraDevices())
+		local Devices = if GetFFlagUseCameraDevicesListenerModule() then CameraDevicesHelperModule.GetDevices() else VideoCaptureService:GetCameraDevices()
+		local Inverted = not CryoModule.isEmpty(Devices)
 		
 		return IsEnabled and (IsEnabled2 and (IsEnabled1 and Inverted))
 	end

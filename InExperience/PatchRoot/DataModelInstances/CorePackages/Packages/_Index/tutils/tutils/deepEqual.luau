@@ -1,4 +1,7 @@
-﻿local function deepEqual(List, List1, p1): boolean
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local function deepEqual(List, List1, p1): boolean
 	-- upvalues: deepEqual (copy)
 	if List == List1 then
 		return true
@@ -18,18 +21,18 @@
 			return List == List1
 		end
 	end
-	local t = {}
+	local T = {}
 	
-	for i, value in pairs(List) do
-		local Entry = List1[i]
+	for i, Value in pairs(List) do
+		local Item = List1[i]
 		
-		if Entry == nil or not deepEqual(value, Entry, p1) then
+		if Item == nil or not deepEqual(Value, Item, p1) then
 			return false
 		end
-		t[i] = true
+		T[i] = true
 	end
-	for i1, _ in pairs(List1) do
-		if not t[i1] then
+	for i, _ in pairs(List1) do
+		if not T[i] then
 			return false
 		end
 	end

@@ -1,8 +1,12 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
+local UIBloxModule = require(Parent.UIBlox)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
-local GetPageMarginFunction = require(Parent.UIBlox).App.Container.getPageMargin
+local GetPageMarginFunction = UIBloxModule.App.Container.getPageMargin
 local UseProfileFormFactorModule = require(ProfilePlatform.Hooks.useProfileFormFactor)
 local UseIsMeTabModule = require(ProfilePlatform.Hooks.useIsMeTab)
 local EnumsModule = require(ProfilePlatform.Common.Enums)

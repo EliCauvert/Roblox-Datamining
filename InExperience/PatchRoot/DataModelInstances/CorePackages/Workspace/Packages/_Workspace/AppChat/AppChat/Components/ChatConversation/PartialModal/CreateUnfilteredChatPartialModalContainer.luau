@@ -1,8 +1,12 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
+local MemoFunction = ReactModule.memo
 local UseAnalyticsModule = require(AppChat.Analytics.useAnalytics)
 local UseCallbackFunction = ReactModule.useCallback
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -17,7 +21,7 @@ local UIBloxModule = require(Parent.UIBlox)
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local UseLayerCollectorFunction = UIBloxModule.Core.Layout.LayerCollector.useLayerCollector
 local PartialModalModule = require(script.Parent.PartialModal)
-local config = {
+local Data = {
 	conversationId = "",
 	titleKey = "Feature.Chat.Heading.CreateUnfilteredChatDialog",
 	bodyKey = "Feature.Chat.Description.CreateUnfilteredChatDialog",
@@ -30,9 +34,9 @@ local config = {
 	navigateToToast = function(_) end
 }
 
-return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseScreenSizeFunction (copy), UseLayerCollectorFunction (copy), UseStateFunction (copy), UseDispatchFunction (copy), UseAnalyticsModule (copy), UseIsLocalPlayerPartyVoiceEligibleFunction (copy), UseEffectOnMountFunction (copy), EventNamesModule (copy), UseLocalizationFunction (copy), UseCallbackFunction (copy), AppChatNetworkingModule (copy), ReactModule (copy), PartialModalModule (copy)
-	local UnionResult = CryoModule.Dictionary.union(config, p1)
+return MemoFunction(function(p1)
+	-- upvalues: CryoModule (copy), Data (copy), UseStyleFunction (copy), UseScreenSizeFunction (copy), UseLayerCollectorFunction (copy), UseStateFunction (copy), UseDispatchFunction (copy), UseAnalyticsModule (copy), UseIsLocalPlayerPartyVoiceEligibleFunction (copy), UseEffectOnMountFunction (copy), EventNamesModule (copy), UseLocalizationFunction (copy), UseCallbackFunction (copy), AppChatNetworkingModule (copy), ReactModule (copy), PartialModalModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(Data, p1)
 	local UseStyleResult = UseStyleFunction()
 	local UseScreenSizeResult = UseScreenSizeFunction()
 	local UseLayerCollectorResult = UseLayerCollectorFunction()
@@ -86,8 +90,6 @@ return ReactModule.memo(function(p1)
 				
 				if Id then
 					UnionResult.navigateToConversation(Id)
-					
-					return
 				else
 					UseCallbackResult()
 				end

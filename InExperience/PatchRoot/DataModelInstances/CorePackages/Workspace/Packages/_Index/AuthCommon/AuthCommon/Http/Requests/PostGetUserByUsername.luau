@@ -1,10 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("AuthCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Parent = script:FindFirstAncestor("AuthCommon").Parent
 local HttpService = game:GetService("HttpService")
+local Url = require(Parent.Http).Url
 local _ = require(Parent.Http)
-local NewResult = require(Parent.UrlBuilder).UrlBuilder.new({
-	path = "usernames/users",
-	base = require(Parent.Http).Url.USERS_URL
-})
+local NewResult = require(Parent.UrlBuilder).UrlBuilder.new({ path = "usernames/users", base = Url.USERS_URL })
 
 return function(Callback, p1, p2)
 	-- upvalues: NewResult (copy), HttpService (copy)

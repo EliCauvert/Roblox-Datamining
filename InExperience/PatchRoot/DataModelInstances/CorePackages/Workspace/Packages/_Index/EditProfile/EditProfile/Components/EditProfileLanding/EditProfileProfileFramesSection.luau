@@ -1,4 +1,7 @@
-﻿local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local EditProfile = script:FindFirstAncestor("EditProfile")
 local Parent = EditProfile.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -14,13 +17,13 @@ local UseUserAvatarConfigurationsFunction = AvatarExperienceProfilePictureEditor
 local UseProfileFramesNewLabelModule = require(EditProfile.Hooks.useProfileFramesNewLabel)
 local TextKeysModule = require(EditProfile.Common.TextKeys)
 local FFlagProfileFramesNewLabelEnabledModule = require(EditProfile.Flags.FFlagProfileFramesNewLabelEnabled)
-local config = {
+local Config = {
 	isContained = true,
 	hasDivider = { hasDivider = true, isInset = false }
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), UseUserAvatarConfigurationsFunction (copy), UseProfileFramesNewLabelModule (copy), FFlagProfileFramesNewLabelEnabledModule (copy), ReactModule (copy), List (copy), config (copy), View (copy), Badge (copy), BadgeVariant (copy), BadgeShape (copy), ProfileFramePreviewThumbnail (copy)
+	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), UseUserAvatarConfigurationsFunction (copy), UseProfileFramesNewLabelModule (copy), FFlagProfileFramesNewLabelEnabledModule (copy), ReactModule (copy), List (copy), Config (copy), View (copy), Badge (copy), BadgeVariant (copy), BadgeShape (copy), ProfileFramePreviewThumbnail (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		ProfileFrameLabel = TextKeysModule.ProfileFrame,
 		NewLabel = TextKeysModule.New
@@ -39,8 +42,8 @@ return function(p1)
 	return ReactModule.createElement(List.Root, {
 		testId = "ProfileFramesList",
 		LayoutOrder = p1.layoutOrder,
-		isContained = config.isContained,
-		hasDivider = config.hasDivider
+		isContained = Config.isContained,
+		hasDivider = Config.hasDivider
 	}, {
 		ProfileFramesRow = ReactModule.createElement(List.Item, {
 			testId = "ProfileFramesRow",

@@ -1,4 +1,7 @@
-﻿local AppPageShell = script:FindFirstAncestor("AppPageShell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local AppPageShell = script:FindFirstAncestor("AppPageShell")
 local Parent = AppPageShell.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -37,36 +40,41 @@ return ReactModule.memo(function(p1)
 		ScrollingFrameRef.current = Current
 	end, { ScrollStore, ScrollingFrameRef })
 	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: Slots (copy)
+		if Slots == nil then
+			return nil
+		end
+		local T = {}
+		
+		for i, Slot in Slots do
+			T[`Content{i}`] = Slot
+		end
+		return T
+	end, { Slots })
+	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: ChromeDisplacement (copy), ContentTopPadding (copy)
-		return if ChromeDisplacement == nil then UDim2.new(1, 0, 0, ContentTopPadding or 0) else ChromeDisplacement:map(function(p2): UDim2
-			-- upvalues: ContentTopPadding (upval)
-			return UDim2.new(1, 0, 0, (ContentTopPadding or 0) + p2)
-		end)
+		if ChromeDisplacement == nil then
+			return UDim2.new(1, 0, 0, ContentTopPadding or 0)
+		else
+			return ChromeDisplacement:map(function(p2): UDim2
+				-- upvalues: ContentTopPadding (upval)
+				return UDim2.new(1, 0, 0, (ContentTopPadding or 0) + p2)
+			end)
+		end
 	end, { ChromeDisplacement, ContentTopPadding })
 	local Element = {
 		TopSpacer = if ContentTopPadding and ContentTopPadding > 0 then ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			LayoutOrder = 1,
-			Size = UseMemoResult
+			Size = UseMemoResult1
 		}) elseif ChromeDisplacement == nil then nil else ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			LayoutOrder = 1,
-			Size = UseMemoResult
+			Size = UseMemoResult1
 		}),
-		Content = ReactModule.createElement(View, { tag = "col size-full-0 auto-y", LayoutOrder = 2 }, (ReactModule.useMemo(function()
-			-- upvalues: Slots (copy)
-			if Slots == nil then
-				return nil
-			end
-			local t = {}
-			
-			for i, slot in Slots do
-				t[`Content{i}`] = slot
-			end
-			return t
-		end, { Slots }))),
+		Content = ReactModule.createElement(View, { tag = "col size-full-0 auto-y", LayoutOrder = 2 }, UseMemoResult),
 		BottomSpacer = if ContentBottomPadding and ContentBottomPadding > 0 then ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,

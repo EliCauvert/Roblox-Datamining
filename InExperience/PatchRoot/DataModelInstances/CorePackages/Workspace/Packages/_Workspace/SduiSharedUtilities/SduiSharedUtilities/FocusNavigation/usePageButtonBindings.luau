@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
 local CollectionService = game:GetService("CollectionService")
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
@@ -13,8 +16,8 @@ return function(p1, p2, p3)
 			-- upvalues: CollectionService (upval), SduiFocusTagsModule (upval), p1 (upval), UseStateResult2 (upval)
 			local Flag = false
 			
-			for _, value in CollectionService:GetTagged(SduiFocusTagsModule.SuppressBindings) do
-				if p1.current and value:IsDescendantOf(p1.current) then
+			for _, Value in CollectionService:GetTagged(SduiFocusTagsModule.SuppressBindings) do
+				if p1.current and Value:IsDescendantOf(p1.current) then
 					Flag = true
 					break
 				end

@@ -1,5 +1,8 @@
-﻿local FFlagAXInspectAndBuyMakeupSupport = require(game:GetService("CorePackages").Workspace.Packages.AvatarExperienceFlags).FFlagAXInspectAndBuyMakeupSupport
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.7ms ]]
+
+local FFlagAXInspectAndBuyMakeupSupport = require(game:GetService("CorePackages").Workspace.Packages.AvatarExperienceFlags).FFlagAXInspectAndBuyMakeupSupport
+local Data = {
 	NotificationKeys = {
 		MultipleBundleNoticeKey = "InGame.InspectMenu.Description.MultipleBundlesNotice",
 		SingleBundleNoticeKey = "InGame.InspectMenu.Description.SingleBundleNotice",
@@ -92,66 +95,66 @@ local config = {
 	},
 	AssetCategory = { Tops = "Tops", Bottoms = "Bottoms" }
 }
-config.AssetTypeIdToCategory = {
-	[tostring(Enum.AssetType.TShirt.Value)] = config.AssetCategories.Clothing,
-	[tostring(Enum.AssetType.Hat.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.HairAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.FaceAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.NeckAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.ShoulderAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.FrontAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.BackAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.WaistAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.Shirt.Value)] = config.AssetCategories.Clothing,
-	[tostring(Enum.AssetType.Pants.Value)] = config.AssetCategories.Clothing,
-	[tostring(Enum.AssetType.Gear.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.Head.Value)] = config.AssetCategories.Body,
-	[tostring(Enum.AssetType.Face.Value)] = config.AssetCategories.Body,
-	[tostring(Enum.AssetType.Torso.Value)] = config.AssetCategories.Body,
-	[tostring(Enum.AssetType.RightArm.Value)] = config.AssetCategories.Body,
-	[tostring(Enum.AssetType.LeftArm.Value)] = config.AssetCategories.Body,
-	[tostring(Enum.AssetType.LeftLeg.Value)] = config.AssetCategories.Body,
-	[tostring(Enum.AssetType.RightLeg.Value)] = config.AssetCategories.Body,
-	[tostring(Enum.AssetType.ClimbAnimation.Value)] = config.AssetCategories.Animation,
-	[tostring(Enum.AssetType.FallAnimation.Value)] = config.AssetCategories.Animation,
-	[tostring(Enum.AssetType.IdleAnimation.Value)] = config.AssetCategories.Animation,
-	[tostring(Enum.AssetType.JumpAnimation.Value)] = config.AssetCategories.Animation,
-	[tostring(Enum.AssetType.RunAnimation.Value)] = config.AssetCategories.Animation,
-	[tostring(Enum.AssetType.SwimAnimation.Value)] = config.AssetCategories.Animation,
-	[tostring(Enum.AssetType.WalkAnimation.Value)] = config.AssetCategories.Animation,
-	[tostring(Enum.AssetType.EmoteAnimation.Value)] = config.AssetCategories.Animation,
-	[tostring(Enum.AssetType.TShirtAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.ShirtAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.PantsAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.JacketAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.SweaterAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.ShortsAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.LeftShoeAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.RightShoeAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.DressSkirtAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.EyelashAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.EyebrowAccessory.Value)] = config.AssetCategories.Accessory,
-	[tostring(Enum.AssetType.MoodAnimation.Value)] = config.AssetCategories.Animation,
-	[tostring(Enum.AssetType.DynamicHead.Value)] = config.AssetCategories.Body
+Data.AssetTypeIdToCategory = {
+	[tostring(Enum.AssetType.TShirt.Value)] = Data.AssetCategories.Clothing,
+	[tostring(Enum.AssetType.Hat.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.HairAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.FaceAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.NeckAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.ShoulderAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.FrontAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.BackAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.WaistAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.Shirt.Value)] = Data.AssetCategories.Clothing,
+	[tostring(Enum.AssetType.Pants.Value)] = Data.AssetCategories.Clothing,
+	[tostring(Enum.AssetType.Gear.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.Head.Value)] = Data.AssetCategories.Body,
+	[tostring(Enum.AssetType.Face.Value)] = Data.AssetCategories.Body,
+	[tostring(Enum.AssetType.Torso.Value)] = Data.AssetCategories.Body,
+	[tostring(Enum.AssetType.RightArm.Value)] = Data.AssetCategories.Body,
+	[tostring(Enum.AssetType.LeftArm.Value)] = Data.AssetCategories.Body,
+	[tostring(Enum.AssetType.LeftLeg.Value)] = Data.AssetCategories.Body,
+	[tostring(Enum.AssetType.RightLeg.Value)] = Data.AssetCategories.Body,
+	[tostring(Enum.AssetType.ClimbAnimation.Value)] = Data.AssetCategories.Animation,
+	[tostring(Enum.AssetType.FallAnimation.Value)] = Data.AssetCategories.Animation,
+	[tostring(Enum.AssetType.IdleAnimation.Value)] = Data.AssetCategories.Animation,
+	[tostring(Enum.AssetType.JumpAnimation.Value)] = Data.AssetCategories.Animation,
+	[tostring(Enum.AssetType.RunAnimation.Value)] = Data.AssetCategories.Animation,
+	[tostring(Enum.AssetType.SwimAnimation.Value)] = Data.AssetCategories.Animation,
+	[tostring(Enum.AssetType.WalkAnimation.Value)] = Data.AssetCategories.Animation,
+	[tostring(Enum.AssetType.EmoteAnimation.Value)] = Data.AssetCategories.Animation,
+	[tostring(Enum.AssetType.TShirtAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.ShirtAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.PantsAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.JacketAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.SweaterAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.ShortsAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.LeftShoeAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.RightShoeAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.DressSkirtAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.EyelashAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.EyebrowAccessory.Value)] = Data.AssetCategories.Accessory,
+	[tostring(Enum.AssetType.MoodAnimation.Value)] = Data.AssetCategories.Animation,
+	[tostring(Enum.AssetType.DynamicHead.Value)] = Data.AssetCategories.Body
 }
 
 if FFlagAXInspectAndBuyMakeupSupport then
-	config.AssetTypeIdToCategory[tostring(Enum.AssetType.EyeMakeup.Value)] = config.AssetCategories.Makeup
-	config.AssetTypeIdToCategory[tostring(Enum.AssetType.FaceMakeup.Value)] = config.AssetCategories.Makeup
-	config.AssetTypeIdToCategory[tostring(Enum.AssetType.LipMakeup.Value)] = config.AssetCategories.Makeup
+	Data.AssetTypeIdToCategory[tostring(Enum.AssetType.EyeMakeup.Value)] = Data.AssetCategories.Makeup
+	Data.AssetTypeIdToCategory[tostring(Enum.AssetType.FaceMakeup.Value)] = Data.AssetCategories.Makeup
+	Data.AssetTypeIdToCategory[tostring(Enum.AssetType.LipMakeup.Value)] = Data.AssetCategories.Makeup
 end
-config.AssetCategoriesLocalized = {
-	[config.AssetCategories.Animation] = "Feature.Catalog.Label.Animation",
-	[config.AssetCategories.Body] = "Feature.Catalog.Label.Body",
-	[config.AssetCategories.Clothing] = "Feature.Avatar.Heading.Clothing",
-	[config.AssetCategories.Accessory] = "Feature.Avatar.Label.Accessory",
-	[config.AssetCategories.Emotes] = "Feature.Catalog.Label.Emotes"
+Data.AssetCategoriesLocalized = {
+	[Data.AssetCategories.Animation] = "Feature.Catalog.Label.Animation",
+	[Data.AssetCategories.Body] = "Feature.Catalog.Label.Body",
+	[Data.AssetCategories.Clothing] = "Feature.Avatar.Heading.Clothing",
+	[Data.AssetCategories.Accessory] = "Feature.Avatar.Label.Accessory",
+	[Data.AssetCategories.Emotes] = "Feature.Catalog.Label.Emotes"
 }
 
 if FFlagAXInspectAndBuyMakeupSupport then
-	config.AssetCategoriesLocalized[config.AssetCategories.Makeup] = "Feature.Catalog.Label.Makeup"
+	Data.AssetCategoriesLocalized[Data.AssetCategories.Makeup] = "Feature.Catalog.Label.Makeup"
 end
-config.AssetTypeIdToTypeLocalized = {
+Data.AssetTypeIdToTypeLocalized = {
 	[tostring(Enum.AssetType.TShirt.Value)] = "Feature.Avatar.Label.ClassicTShirts",
 	[tostring(Enum.AssetType.Hat.Value)] = "Feature.Avatar.Label.Hat",
 	[tostring(Enum.AssetType.HairAccessory.Value)] = "Feature.Avatar.Label.Hair",
@@ -195,46 +198,46 @@ config.AssetTypeIdToTypeLocalized = {
 }
 
 if FFlagAXInspectAndBuyMakeupSupport then
-	config.AssetTypeIdToTypeLocalized[tostring(Enum.AssetType.EyeMakeup.Value)] = "Feature.Catalog.Label.EyeMakeup"
-	config.AssetTypeIdToTypeLocalized[tostring(Enum.AssetType.FaceMakeup.Value)] = "Feature.Catalog.Label.FaceMakeup"
-	config.AssetTypeIdToTypeLocalized[tostring(Enum.AssetType.LipMakeup.Value)] = "Feature.Catalog.Label.LipMakeup"
+	Data.AssetTypeIdToTypeLocalized[tostring(Enum.AssetType.EyeMakeup.Value)] = "Feature.Catalog.Label.EyeMakeup"
+	Data.AssetTypeIdToTypeLocalized[tostring(Enum.AssetType.FaceMakeup.Value)] = "Feature.Catalog.Label.FaceMakeup"
+	Data.AssetTypeIdToTypeLocalized[tostring(Enum.AssetType.LipMakeup.Value)] = "Feature.Catalog.Label.LipMakeup"
 end
-config.MoodAnimationAssetTypeId = "78"
-config.DynamicHeadAssetTypeId = "79"
-config.DetailsThumbnailFrameHeight = 250
-config.LimitedIconFrameSizeXOffset = 9
-config.LimitedIconFrameSizeYOffset = 4
-config.DynamicHeadAssetTypes = {
+Data.MoodAnimationAssetTypeId = "78"
+Data.DynamicHeadAssetTypeId = "79"
+Data.DetailsThumbnailFrameHeight = 250
+Data.LimitedIconFrameSizeXOffset = 9
+Data.LimitedIconFrameSizeYOffset = 4
+Data.DynamicHeadAssetTypes = {
 	[tostring(Enum.AssetType.EyebrowAccessory.Value)] = true,
 	[tostring(Enum.AssetType.EyelashAccessory.Value)] = true,
-	[config.MoodAnimationAssetTypeId] = true,
-	[config.DynamicHeadAssetTypeId] = true
+	[Data.MoodAnimationAssetTypeId] = true,
+	[Data.DynamicHeadAssetTypeId] = true
 }
-config.AccessoryTypeEnumToAssetTypeId = {}
+Data.AccessoryTypeEnumToAssetTypeId = {}
 
-for i, value1 in pairs(config.AssetTypeIdToAccessoryTypeEnum) do
-	config.AccessoryTypeEnumToAssetTypeId[value1] = i
+for i, Value1 in pairs(Data.AssetTypeIdToAccessoryTypeEnum) do
+	Data.AccessoryTypeEnumToAssetTypeId[Value1] = i
 end
-config.AssetCategoryToAssetType = {
-	[config.AssetCategory.Tops] = {
+Data.AssetCategoryToAssetType = {
+	[Data.AssetCategory.Tops] = {
 		tostring(Enum.AssetType.ShirtAccessory.Value),
 		tostring(Enum.AssetType.TShirtAccessory.Value),
 		(tostring(Enum.AssetType.SweaterAccessory.Value))
 	},
-	[config.AssetCategory.Bottoms] = {
+	[Data.AssetCategory.Bottoms] = {
 		tostring(Enum.AssetType.PantsAccessory.Value),
 		tostring(Enum.AssetType.ShortsAccessory.Value),
 		(tostring(Enum.AssetType.DressSkirtAccessory.Value))
 	}
 }
-config.AssetTypeToAssetCategory = {}
+Data.AssetTypeToAssetCategory = {}
 
-for i1, value2 in pairs(config.AssetCategoryToAssetType) do
-	for _, value in ipairs(value2) do
-		config.AssetTypeToAssetCategory[value] = i1
+for i1, Value2 in pairs(Data.AssetCategoryToAssetType) do
+	for _, Value in ipairs(Value2) do
+		Data.AssetTypeToAssetCategory[Value] = i1
 	end
 end
-config.LayeredClothingOrder = {
+Data.LayeredClothingOrder = {
 	[tostring(Enum.AssetType.Pants.Value)] = 0,
 	[tostring(Enum.AssetType.Shirt.Value)] = 1,
 	[tostring(Enum.AssetType.TShirt.Value)] = 2,
@@ -251,14 +254,14 @@ config.LayeredClothingOrder = {
 	[tostring(Enum.AssetType.EyebrowAccessory.Value)] = 3,
 	[tostring(Enum.AssetType.EyelashAccessory.Value)] = 3
 }
-config.ProductType = { CollectibleItem = "Collectible Item" }
-config.ItemRestrictions = {
+Data.ProductType = { CollectibleItem = "Collectible Item" }
+Data.ItemRestrictions = {
 	Limited = "Limited",
 	LimitedUnique = "LimitedUnique",
 	Collectible = "Collectible"
 }
-config.SaleStatus = { OnSale = "OnSale" }
-config.SaleLocationType = {
+Data.SaleStatus = { OnSale = "OnSale" }
+Data.SaleLocationType = {
 	Invalid = 0,
 	ShopOnly = 1,
 	MyExperiencesOnly = 2,
@@ -268,12 +271,12 @@ config.SaleLocationType = {
 	ExperiencesDevApiOnly = 6,
 	ShopAndExperiencesById = 7
 }
-config.CounterSuffix = {
+Data.CounterSuffix = {
 	RequestSucceeded = "RequestSucceeded",
 	RequestRejected = "RequestRejected",
 	RequestFailed = "RequestFailed"
 }
-config.Counters = {
+Data.Counters = {
 	CreateFavoriteForAsset = "CreateFavoriteForAsset",
 	CreateFavoriteForBundle = "CreateFavoriteForBundle",
 	DeleteFavoriteForAsset = "DeleteFavoriteForAsset",
@@ -311,4 +314,4 @@ config.Counters = {
 	GetAvatarBackground = "GetAvatarBackground"
 }
 
-return config
+return Data

@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local _ = require(DataHydration.Parent.HttpClient)
 local CreateSingleEntityResolverModule = require(DataHydration.createSingleEntityResolver)
 local FFlagExperienceGuidelinesRatingDisplayStoreModule = require(DataHydration.Flags.FFlagExperienceGuidelinesRatingDisplayStore)
@@ -9,37 +12,40 @@ local _ = require(script.Parent.ExperienceGuidelinesStoreTypes)
 
 return function(p1)
 	-- upvalues: CreateSingleEntityResolverModule (copy), FetchExperienceGuidelinesModule (copy), SyncGuidelinesAgeToGameStoresFunction (copy), FFlagExperienceGuidelinesRatingDisplayStoreModule (copy), CreateRatingDisplayResolverModule (copy)
-	local P0 = p1 or {}
-	local config = { network = P0.network, baseUrl = P0.baseUrl }
-	local SingleEntityResolverModule = CreateSingleEntityResolverModule(function(p2)
-		-- upvalues: FetchExperienceGuidelinesModule (upval), config (copy), SyncGuidelinesAgeToGameStoresFunction (upval)
-		return FetchExperienceGuidelinesModule.fetchDetailedGuidelines(p2, config):andThen(function(Result)
-			-- upvalues: SyncGuidelinesAgeToGameStoresFunction (upval), p2 (copy)
-			SyncGuidelinesAgeToGameStoresFunction(p2, Result)
+	local p2 = p1 or {}
+	local Data = { network = p2.network, baseUrl = p2.baseUrl }
+	local SingleEntityResolverModule = CreateSingleEntityResolverModule(function(p3)
+		-- upvalues: FetchExperienceGuidelinesModule (upval), Data (copy), SyncGuidelinesAgeToGameStoresFunction (upval)
+		return FetchExperienceGuidelinesModule.fetchDetailedGuidelines(p3, Data):andThen(function(Result)
+			-- upvalues: SyncGuidelinesAgeToGameStoresFunction (upval), p3 (copy)
+			SyncGuidelinesAgeToGameStoresFunction(p3, Result)
 			
 			return Result
 		end)
 	end)
-	local RatingDisplayResolverModule = if FFlagExperienceGuidelinesRatingDisplayStoreModule then CreateRatingDisplayResolverModule(config) else nil
+	
+	local function refreshDetailedGuidelines(p3)
+		-- upvalues: FetchExperienceGuidelinesModule (upval), Data (copy), SingleEntityResolverModule (copy), SyncGuidelinesAgeToGameStoresFunction (upval)
+		return FetchExperienceGuidelinesModule.fetchDetailedGuidelines(p3, Data):andThen(function(Result)
+			-- upvalues: SingleEntityResolverModule (upval), p3 (copy), SyncGuidelinesAgeToGameStoresFunction (upval)
+			SingleEntityResolverModule.cache.replaceItem(tostring(p3), Result)
+			SyncGuidelinesAgeToGameStoresFunction(p3, Result)
+			
+			return Result
+		end)
+	end
+	
+	local RatingDisplayResolverModule = if FFlagExperienceGuidelinesRatingDisplayStoreModule then CreateRatingDisplayResolverModule(Data) else nil
 	
 	return {
 		getDetailedGuidelines = SingleEntityResolverModule.get,
 		fetchDetailedGuidelines = SingleEntityResolverModule.fetch,
-		refreshDetailedGuidelines = function(p2)
-			-- upvalues: FetchExperienceGuidelinesModule (upval), config (copy), SingleEntityResolverModule (copy), SyncGuidelinesAgeToGameStoresFunction (upval)
-			return FetchExperienceGuidelinesModule.fetchDetailedGuidelines(p2, config):andThen(function(Result)
-				-- upvalues: SingleEntityResolverModule (upval), p2 (copy), SyncGuidelinesAgeToGameStoresFunction (upval)
-				SingleEntityResolverModule.cache.replaceItem(tostring(p2), Result)
-				SyncGuidelinesAgeToGameStoresFunction(p2, Result)
-				
-				return Result
-			end)
-		end,
+		refreshDetailedGuidelines = refreshDetailedGuidelines,
 		getAndFetchDetailedGuidelines = SingleEntityResolverModule.getAndFetch,
-		updateDetailedGuidelines = function(p2, p3)
+		updateDetailedGuidelines = function(p3, p4)
 			-- upvalues: SingleEntityResolverModule (copy), SyncGuidelinesAgeToGameStoresFunction (upval)
-			SingleEntityResolverModule.update(p2, p3)
-			SyncGuidelinesAgeToGameStoresFunction(p2, p3)
+			SingleEntityResolverModule.update(p3, p4)
+			SyncGuidelinesAgeToGameStoresFunction(p3, p4)
 		end,
 		getRatingDisplay = if FFlagExperienceGuidelinesRatingDisplayStoreModule then RatingDisplayResolverModule.getRatingDisplay else nil,
 		getAndFetchRatingDisplay = if FFlagExperienceGuidelinesRatingDisplayStoreModule then RatingDisplayResolverModule.getAndFetchRatingDisplay else nil,

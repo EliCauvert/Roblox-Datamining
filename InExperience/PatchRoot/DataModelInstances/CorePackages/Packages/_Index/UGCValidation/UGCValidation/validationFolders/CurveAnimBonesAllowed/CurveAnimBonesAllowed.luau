@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local HttpService = game:GetService("HttpService")
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -53,7 +56,6 @@ return {
 			if not CheckTrustedCreatorPermissionResult then
 				p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_BonesNotAllowed)
 			end
-			return
 		elseif not p2.consumerConfig.backendConfigs.isUserInTrustedCreatorProgram then
 			p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_BonesNotAllowed)
 		end

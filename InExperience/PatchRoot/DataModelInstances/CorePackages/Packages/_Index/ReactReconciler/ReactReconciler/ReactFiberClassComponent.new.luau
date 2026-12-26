@@ -1,6 +1,10 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 22.1ms ]]
+
+local Parent = script.Parent.Parent
+local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Object = require(Parent.LuauPolyfill).Object
-local DEV = require(Parent.ReactGlobals).__DEV__
+local Dev = ReactGlobalsModule.__DEV__
 local Console = require(Parent.Shared).console
 local _ = require(script.Parent.ReactInternalTypes)
 local ReactUpdateQueueNewModule = require(script.Parent["ReactUpdateQueue.new"])
@@ -28,8 +32,8 @@ local GetComponentNameFunction = require(Parent.Shared).getComponentName
 local UninitializedState = require(Parent.Shared).UninitializedState
 local DescribeError = require(Parent.Shared).describeError
 local ReactSymbols = require(Parent.Shared).ReactSymbols
-local REACTCONTEXTTYPE = ReactSymbols.REACT_CONTEXT_TYPE
-local REACTPROVIDERTYPE = ReactSymbols.REACT_PROVIDER_TYPE
+local ReactContextType = ReactSymbols.REACT_CONTEXT_TYPE
+local ReactProviderType = ReactSymbols.REACT_PROVIDER_TYPE
 local ResolveDefaultPropsFunction = require(script.Parent["ReactFiberLazyComponent.new"]).resolveDefaultProps
 local ReactTypeOfModeModule = require(script.Parent.ReactTypeOfMode)
 local DebugTracingMode = ReactTypeOfModeModule.DebugTracingMode
@@ -72,7 +76,7 @@ local v5 = nil
 local v6 = nil
 local v7 = nil
 
-if DEV then
+if Dev then
 	v1 = {}
 	v2 = {}
 	v3 = {}
@@ -80,15 +84,15 @@ if DEV then
 	v5 = {}
 	v6 = {}
 	v7 = {}
-	local t = {}
+	local T = {}
 	
 	Callback1 = function(Callback, Text)
-		-- upvalues: t (copy), Console (copy)
+		-- upvalues: T (copy), Console (copy)
 		if Callback == nil or type(Callback) == "function" then return end
 		local Text1 = Text .. "_" .. tostring(Callback)
 		
-		if not t[Text1] then
-			t[Text1] = true
+		if not T[Text1] then
+			T[Text1] = true
 			Console.error("%s(...): Expected the last optional `callback` argument to be a function. Instead received: %s.", Text, (tostring(Callback)))
 		end
 	end
@@ -96,10 +100,10 @@ if DEV then
 	Callback = function(_, _) end
 end
 local function applyDerivedStateFromProps(p1, Key, Callback1, MemoizedProps)
-	-- upvalues: DEV (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), Callback (ref), EnableAllocationTrims (copy), Object (copy), NoLanes (copy)
+	-- upvalues: Dev (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), Callback (ref), EnableAllocationTrims (copy), Object (copy), NoLanes (copy)
 	local MemoizedState = p1.memoizedState
 	
-	if DEV and DebugRenderPhaseSideEffectsForStrictMode and bit32.band(p1.mode, StrictMode) ~= 0 then
+	if Dev and DebugRenderPhaseSideEffectsForStrictMode and bit32.band(p1.mode, StrictMode) ~= 0 then
 		DisableLogsFunction()
 		local Success, Result = xpcall(Callback1, DescribeError, MemoizedProps, MemoizedState)
 		ReenableLogsFunction()
@@ -110,7 +114,7 @@ local function applyDerivedStateFromProps(p1, Key, Callback1, MemoizedProps)
 	end
 	local CallbackResult = Callback1(MemoizedProps, MemoizedState)
 	
-	if DEV then
+	if Dev then
 		Callback(Key, CallbackResult)
 	end
 	local MemoizedState1 = if EnableAllocationTrims then if CallbackResult == nil then MemoizedState elseif type(MemoizedState) == "table" and getmetatable(MemoizedState) == nil then Object.assign(table.clone(MemoizedState), CallbackResult) else Object.assign({}, MemoizedState, CallbackResult) elseif CallbackResult == nil then MemoizedState else Object.assign({}, MemoizedState, CallbackResult)
@@ -121,72 +125,72 @@ local function applyDerivedStateFromProps(p1, Key, Callback1, MemoizedProps)
 	end
 end
 
-local Config = nil
+local EnqueueInfo = nil
 
 local function initializeClassComponentUpdater()
-	-- upvalues: Config (ref), IsMounted (copy), GetFunction (copy), CreateUpdateFunction (copy), DEV (copy), Callback1 (ref), EnqueueUpdateFunction (copy), EnableDebugTracing (copy), DebugTracingMode (copy), GetComponentNameFunction (copy), LogStateUpdateScheduledFunction (copy), EnableSchedulingProfiler (copy), MarkStateUpdateScheduledFunction (copy), ReplaceState (copy), ForceUpdate (copy), LogForceUpdateScheduledFunction (copy), MarkForceUpdateScheduledFunction (copy)
+	-- upvalues: EnqueueInfo (ref), IsMounted (copy), GetFunction (copy), CreateUpdateFunction (copy), Dev (copy), Callback1 (ref), EnqueueUpdateFunction (copy), EnableDebugTracing (copy), DebugTracingMode (copy), GetComponentNameFunction (copy), LogStateUpdateScheduledFunction (copy), EnableSchedulingProfiler (copy), MarkStateUpdateScheduledFunction (copy), ReplaceState (copy), ForceUpdate (copy), LogForceUpdateScheduledFunction (copy), MarkForceUpdateScheduledFunction (copy)
 	local ReactFiberWorkLoopNewModule = require(script.Parent["ReactFiberWorkLoop.new"])
 	local RequestEventTimeFunction = ReactFiberWorkLoopNewModule.requestEventTime
 	local RequestUpdateLaneFunction = ReactFiberWorkLoopNewModule.requestUpdateLane
 	local ScheduleUpdateOnFiberFunction = ReactFiberWorkLoopNewModule.scheduleUpdateOnFiber
-	Config = {
+	EnqueueInfo = {
 		isMounted = IsMounted,
 		enqueueSetState = function(p1, p2, p3)
-			-- upvalues: GetFunction (upval), RequestEventTimeFunction (copy), RequestUpdateLaneFunction (copy), CreateUpdateFunction (upval), DEV (upval), Callback1 (upval), EnqueueUpdateFunction (upval), ScheduleUpdateOnFiberFunction (copy), EnableDebugTracing (upval), DebugTracingMode (upval), GetComponentNameFunction (upval), LogStateUpdateScheduledFunction (upval), EnableSchedulingProfiler (upval), MarkStateUpdateScheduledFunction (upval)
+			-- upvalues: GetFunction (upval), RequestEventTimeFunction (copy), RequestUpdateLaneFunction (copy), CreateUpdateFunction (upval), Dev (upval), Callback1 (upval), EnqueueUpdateFunction (upval), ScheduleUpdateOnFiberFunction (copy), EnableDebugTracing (upval), DebugTracingMode (upval), GetComponentNameFunction (upval), LogStateUpdateScheduledFunction (upval), EnableSchedulingProfiler (upval), MarkStateUpdateScheduledFunction (upval)
 			local GetResult = GetFunction(p1)
 			local RequestEventTimeResult = RequestEventTimeFunction()
 			local RequestUpdateLaneResult = RequestUpdateLaneFunction(GetResult)
 			local Update = CreateUpdateFunction(RequestEventTimeResult, RequestUpdateLaneResult, p2, p3)
 			
-			if p3 ~= nil and DEV then
+			if p3 ~= nil and Dev then
 				Callback1(p3, "setState")
 			end
 			EnqueueUpdateFunction(GetResult, Update)
 			ScheduleUpdateOnFiberFunction(GetResult, RequestUpdateLaneResult, RequestEventTimeResult)
 			
-			if DEV and EnableDebugTracing and bit32.band(GetResult.mode, DebugTracingMode) ~= 0 then
+			if Dev and EnableDebugTracing and bit32.band(GetResult.mode, DebugTracingMode) ~= 0 then
 				LogStateUpdateScheduledFunction(GetComponentNameFunction(GetResult.type) or "Unknown", RequestUpdateLaneResult, p2)
 			end
 			if EnableSchedulingProfiler then
 				MarkStateUpdateScheduledFunction(GetResult, RequestUpdateLaneResult)
 			end
 		end,
-		enqueueReplaceState = function(p1, State, p2)
-			-- upvalues: GetFunction (upval), RequestEventTimeFunction (copy), RequestUpdateLaneFunction (copy), CreateUpdateFunction (upval), ReplaceState (upval), DEV (upval), Callback1 (upval), EnqueueUpdateFunction (upval), ScheduleUpdateOnFiberFunction (copy), EnableDebugTracing (upval), DebugTracingMode (upval), GetComponentNameFunction (upval), LogStateUpdateScheduledFunction (upval), EnableSchedulingProfiler (upval), MarkStateUpdateScheduledFunction (upval)
+		enqueueReplaceState = function(p1, p2, p3)
+			-- upvalues: GetFunction (upval), RequestEventTimeFunction (copy), RequestUpdateLaneFunction (copy), CreateUpdateFunction (upval), ReplaceState (upval), Dev (upval), Callback1 (upval), EnqueueUpdateFunction (upval), ScheduleUpdateOnFiberFunction (copy), EnableDebugTracing (upval), DebugTracingMode (upval), GetComponentNameFunction (upval), LogStateUpdateScheduledFunction (upval), EnableSchedulingProfiler (upval), MarkStateUpdateScheduledFunction (upval)
 			local GetResult = GetFunction(p1)
 			local RequestEventTimeResult = RequestEventTimeFunction()
 			local RequestUpdateLaneResult = RequestUpdateLaneFunction(GetResult)
-			local Update = CreateUpdateFunction(RequestEventTimeResult, RequestUpdateLaneResult, State, p2)
+			local Update = CreateUpdateFunction(RequestEventTimeResult, RequestUpdateLaneResult, p2, p3)
 			Update.tag = ReplaceState
 			
-			if p2 ~= nil and DEV then
-				Callback1(p2, "replaceState")
+			if p3 ~= nil and Dev then
+				Callback1(p3, "replaceState")
 			end
 			EnqueueUpdateFunction(GetResult, Update)
 			ScheduleUpdateOnFiberFunction(GetResult, RequestUpdateLaneResult, RequestEventTimeResult)
 			
-			if DEV and EnableDebugTracing and bit32.band(GetResult.mode, DebugTracingMode) ~= 0 then
-				LogStateUpdateScheduledFunction(GetComponentNameFunction(GetResult.type) or "Unknown", RequestUpdateLaneResult, State)
+			if Dev and EnableDebugTracing and bit32.band(GetResult.mode, DebugTracingMode) ~= 0 then
+				LogStateUpdateScheduledFunction(GetComponentNameFunction(GetResult.type) or "Unknown", RequestUpdateLaneResult, p2)
 			end
 			if EnableSchedulingProfiler then
 				MarkStateUpdateScheduledFunction(GetResult, RequestUpdateLaneResult)
 			end
 		end,
 		enqueueForceUpdate = function(p1, p2)
-			-- upvalues: GetFunction (upval), RequestEventTimeFunction (copy), RequestUpdateLaneFunction (copy), CreateUpdateFunction (upval), ForceUpdate (upval), DEV (upval), Callback1 (upval), EnqueueUpdateFunction (upval), ScheduleUpdateOnFiberFunction (copy), EnableDebugTracing (upval), DebugTracingMode (upval), GetComponentNameFunction (upval), LogForceUpdateScheduledFunction (upval), EnableSchedulingProfiler (upval), MarkForceUpdateScheduledFunction (upval)
+			-- upvalues: GetFunction (upval), RequestEventTimeFunction (copy), RequestUpdateLaneFunction (copy), CreateUpdateFunction (upval), ForceUpdate (upval), Dev (upval), Callback1 (upval), EnqueueUpdateFunction (upval), ScheduleUpdateOnFiberFunction (copy), EnableDebugTracing (upval), DebugTracingMode (upval), GetComponentNameFunction (upval), LogForceUpdateScheduledFunction (upval), EnableSchedulingProfiler (upval), MarkForceUpdateScheduledFunction (upval)
 			local GetResult = GetFunction(p1)
 			local RequestEventTimeResult = RequestEventTimeFunction()
 			local RequestUpdateLaneResult = RequestUpdateLaneFunction(GetResult)
 			local Update = CreateUpdateFunction(RequestEventTimeResult, RequestUpdateLaneResult, nil, p2)
 			Update.tag = ForceUpdate
 			
-			if p2 ~= nil and DEV then
+			if p2 ~= nil and Dev then
 				Callback1(p2, "forceUpdate")
 			end
 			EnqueueUpdateFunction(GetResult, Update)
 			ScheduleUpdateOnFiberFunction(GetResult, RequestUpdateLaneResult, RequestEventTimeResult)
 			
-			if DEV and EnableDebugTracing and bit32.band(GetResult.mode, DebugTracingMode) ~= 0 then
+			if Dev and EnableDebugTracing and bit32.band(GetResult.mode, DebugTracingMode) ~= 0 then
 				LogForceUpdateScheduledFunction(GetComponentNameFunction(GetResult.type) or "Unknown", RequestUpdateLaneResult)
 			end
 			if EnableSchedulingProfiler then
@@ -196,22 +200,22 @@ local function initializeClassComponentUpdater()
 	}
 end
 
-local function _()
-	-- upvalues: Config (ref), initializeClassComponentUpdater (copy)
-	if Config == nil then
+local function getClassComponentUpdater() --[[ Line: 363 | Recovered 4 calls inlined by the compiler ]]
+	-- upvalues: EnqueueInfo (ref), initializeClassComponentUpdater (copy)
+	if EnqueueInfo == nil then
 		initializeClassComponentUpdater()
 	end
-	return Config
+	return EnqueueInfo
 end
 
 function checkShouldComponentUpdate(p1, p2, p3, p4, p5, p6, p7)
-	-- upvalues: DEV (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), Console (copy), GetComponentNameFunction (copy), ShallowEqualFunction (copy)
+	-- upvalues: Dev (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), Console (copy), GetComponentNameFunction (copy), ShallowEqualFunction (copy)
 	local StateNode = p1.stateNode
 	
 	if StateNode.shouldComponentUpdate == nil or type(StateNode.shouldComponentUpdate) ~= "function" then
 		return type(p2) ~= "table" or not p2.isPureReactComponent or (not ShallowEqualFunction(p3, p4) or not ShallowEqualFunction(p5, p6))
 	end
-	if DEV and DebugRenderPhaseSideEffectsForStrictMode and bit32.band(p1.mode, StrictMode) ~= 0 then
+	if Dev and DebugRenderPhaseSideEffectsForStrictMode and bit32.band(p1.mode, StrictMode) ~= 0 then
 		DisableLogsFunction()
 		local Success, Result = xpcall(StateNode.shouldComponentUpdate, DescribeError, StateNode, p4, p6, p7)
 		ReenableLogsFunction()
@@ -222,17 +226,17 @@ function checkShouldComponentUpdate(p1, p2, p3, p4, p5, p6, p7)
 	end
 	local ShouldComponentUpdate = StateNode:shouldComponentUpdate(p4, p6, p7)
 	
-	if DEV and ShouldComponentUpdate == nil then
+	if Dev and ShouldComponentUpdate == nil then
 		Console.error("%s.shouldComponentUpdate(): Returned nil instead of a boolean value. Make sure to return true or false.", GetComponentNameFunction(p2) or "Component")
 	end
 	return ShouldComponentUpdate
 end
 
 local function checkClassInstance(p1, Key, Props)
-	-- upvalues: DEV (copy), GetComponentNameFunction (copy), Console (copy), DisableLegacyContext (copy), v6 (ref), v3 (ref)
+	-- upvalues: Dev (copy), GetComponentNameFunction (copy), Console (copy), DisableLegacyContext (copy), v6 (ref), v3 (ref)
 	local StateNode = p1.stateNode
 	
-	if DEV then
+	if Dev then
 		local ComponentName = GetComponentNameFunction(Key) or "Component"
 		
 		if not StateNode.render then
@@ -311,39 +315,36 @@ local function checkClassInstance(p1, Key, Props)
 	end
 end
 
-local function adoptClassInstance(p1, StateNode)
-	-- upvalues: Config (ref), initializeClassComponentUpdater (copy), SetFunction (copy), DEV (copy), _reactInternalInstance (copy)
-	if Config == nil then
-		initializeClassComponentUpdater()
-	end
-	StateNode.__updater = Config
+local function adoptClassInstance(p1, StateNode) --[[ Line: 669 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: EnqueueInfo (ref), initializeClassComponentUpdater (copy), SetFunction (copy), Dev (copy), _reactInternalInstance (copy), getClassComponentUpdater (copy)
+	StateNode.__updater = getClassComponentUpdater()
 	p1.stateNode = StateNode
 	SetFunction(StateNode, p1)
 	
-	if DEV then
+	if Dev then
 		StateNode._reactInternalInstance = _reactInternalInstance
 	end
 end
 
 local function constructClassInstance(p1, Key, p2)
-	-- upvalues: EmptyContextObject (copy), DEV (copy), REACTCONTEXTTYPE (copy), v7 (ref), REACTPROVIDERTYPE (copy), Console (copy), GetComponentNameFunction (copy), ReadContextFunction (copy), DisableLegacyContext (copy), GetUnmaskedContextFunction (copy), GetMaskedContextFunction (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), Config (ref), initializeClassComponentUpdater (copy), SetFunction (copy), _reactInternalInstance (copy), UninitializedState (copy), v2 (ref), v4 (ref), CacheContextFunction (copy)
+	-- upvalues: EmptyContextObject (copy), Dev (copy), ReactContextType (copy), v7 (ref), ReactProviderType (copy), Console (copy), GetComponentNameFunction (copy), ReadContextFunction (copy), DisableLegacyContext (copy), GetUnmaskedContextFunction (copy), GetMaskedContextFunction (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), EnqueueInfo (ref), initializeClassComponentUpdater (copy), SetFunction (copy), _reactInternalInstance (copy), UninitializedState (copy), v2 (ref), v4 (ref), CacheContextFunction (copy), getClassComponentUpdater (copy), adoptClassInstance (copy)
 	local HasContextTypes = false
 	local EmptyContextObject1 = EmptyContextObject
 	local EmptyContextObject2 = EmptyContextObject
 	local ContextType = Key.contextType
 	
-	if DEV and Key.contextType ~= nil and (ContextType ~= nil and (ContextType["$$typeof"] ~= REACTCONTEXTTYPE or ContextType._context ~= nil) and not v7[Key]) then
+	if Dev and Key.contextType ~= nil and (ContextType ~= nil and (ContextType["$$typeof"] ~= ReactContextType or ContextType._context ~= nil) and not v7[Key]) then
 		v7[Key] = true
-		local v8 = ""
+		local Str = ""
 		local Text = nil
 		
 		if ContextType == nil then
 			Text = " However, it is set to nil. This can be caused by a typo or by mixing up named and default imports. This can also happen due to a circular dependency, so try moving the createContext() call to a separate file."
 		elseif type(ContextType) == "table" then
-			if ContextType["$$typeof"] == REACTPROVIDERTYPE then
+			if ContextType["$$typeof"] == ReactProviderType then
 				Text = " Did you accidentally pass the Context.Provider instead?"
 			elseif ContextType._context == nil then
-				local Text1 = v8 .. " However, it is set to an object with keys {"
+				local Text1 = Str .. " However, it is set to an object with keys {"
 				
 				for i, _ in ContextType do
 					Text1 ..= i .. ", "
@@ -366,7 +367,7 @@ local function constructClassInstance(p1, Key, p2)
 	else
 		EmptyContextObject2 = ReadContextFunction(ContextType)
 	end
-	if DEV and DebugRenderPhaseSideEffectsForStrictMode and bit32.band(p1.mode, StrictMode) ~= 0 then
+	if Dev and DebugRenderPhaseSideEffectsForStrictMode and bit32.band(p1.mode, StrictMode) ~= 0 then
 		DisableLogsFunction()
 		local Success, Result = xpcall(Key.__ctor, DescribeError, p2, EmptyContextObject2)
 		ReenableLogsFunction()
@@ -378,18 +379,8 @@ local function constructClassInstance(p1, Key, p2)
 	local CtorResult = Key.__ctor(p2, EmptyContextObject2)
 	p1.memoizedState = CtorResult.state
 	local MemoizedState = p1.memoizedState
-	
-	if Config == nil then
-		initializeClassComponentUpdater()
-	end
-	CtorResult.__updater = Config
-	p1.stateNode = CtorResult
-	SetFunction(CtorResult, p1)
-	
-	if DEV then
-		CtorResult._reactInternalInstance = _reactInternalInstance
-	end
-	if DEV then
+	adoptClassInstance(p1, CtorResult)
+	if Dev then
 		if type(Key.getDerivedStateFromProps) == "function" and MemoizedState == UninitializedState then
 			local ComponentName1 = GetComponentNameFunction(Key) or "Component"
 			
@@ -399,31 +390,31 @@ local function constructClassInstance(p1, Key, p2)
 			end
 		end
 		if type(Key.getDerivedStateFromProps) == "function" or type(CtorResult.getSnapshotBeforeUpdate) == "function" then
+			local v8: string? = nil
 			local v9: string? = nil
 			local v10: string? = nil
-			local v11: string? = nil
 			
 			if type(CtorResult.componentWillMount) == "function" then
-				v9 = "componentWillMount"
+				v8 = "componentWillMount"
 			elseif type(CtorResult.UNSAFE_componentWillMount) == "function" then
-				v9 = "UNSAFE_componentWillMount"
+				v8 = "UNSAFE_componentWillMount"
 			end
 			if type(CtorResult.componentWillReceiveProps) == "function" then
-				v10 = "componentWillReceiveProps"
+				v9 = "componentWillReceiveProps"
 			elseif type(CtorResult.UNSAFE_componentWillReceiveProps) == "function" then
-				v10 = "UNSAFE_componentWillReceiveProps"
+				v9 = "UNSAFE_componentWillReceiveProps"
 			end
 			if type(CtorResult.componentWillUpdate) == "function" then
-				v11 = "componentWillUpdate"
+				v10 = "componentWillUpdate"
 			elseif type(CtorResult.UNSAFE_componentWillUpdate) == "function" then
-				v11 = "UNSAFE_componentWillUpdate"
+				v10 = "UNSAFE_componentWillUpdate"
 			end
-			if v9 ~= nil or v10 ~= nil or v11 ~= nil then
+			if v8 ~= nil or v9 ~= nil or v10 ~= nil then
 				local ComponentName = GetComponentNameFunction(Key) or "Component"
 				local GetDerivedStateFromProps: string = if type(Key.getDerivedStateFromProps) == "function" then "getDerivedStateFromProps()" else "getSnapshotBeforeUpdate()"
-				local Text: string = if v9 == nil then "" else "\n  " .. tostring(v9)
-				local Text1: string = if v10 == nil then "" else "\n  " .. tostring(v10)
-				local Text2: string = if v11 == nil then "" else "\n  " .. tostring(v11)
+				local Text: string = if v8 == nil then "" else "\n  " .. tostring(v8)
+				local Text1: string = if v9 == nil then "" else "\n  " .. tostring(v9)
+				local Text2: string = if v10 == nil then "" else "\n  " .. tostring(v10)
 				
 				if not v4[ComponentName] then
 					v4[ComponentName] = true
@@ -439,7 +430,7 @@ local function constructClassInstance(p1, Key, p2)
 end
 
 local function callComponentWillMount(p3, StateNode)
-	-- upvalues: DEV (copy), Console (copy), GetComponentNameFunction (copy), Config (ref), initializeClassComponentUpdater (copy)
+	-- upvalues: Dev (copy), Console (copy), GetComponentNameFunction (copy), EnqueueInfo (ref), initializeClassComponentUpdater (copy), getClassComponentUpdater (copy)
 	local State = StateNode.state
 	
 	if StateNode.componentWillMount ~= nil and type(StateNode.componentWillMount) == "function" then
@@ -449,18 +440,15 @@ local function callComponentWillMount(p3, StateNode)
 		StateNode:UNSAFE_componentWillMount()
 	end
 	if State ~= StateNode.state then
-		if DEV then
+		if Dev then
 			Console.error("%s.componentWillMount(): Assigning directly to this.state is deprecated (except inside a component's constructor). Use setState instead.", GetComponentNameFunction(p3.type) or "Component")
 		end
-		if Config == nil then
-			initializeClassComponentUpdater()
-		end
-		Config.enqueueReplaceState(StateNode, StateNode.state)
+		getClassComponentUpdater().enqueueReplaceState(StateNode, StateNode.state)
 	end
 end
 
 function callComponentWillReceiveProps(p3, p4, p5, p6)
-	-- upvalues: DEV (copy), GetComponentNameFunction (copy), v1 (ref), Console (copy), Config (ref), initializeClassComponentUpdater (copy)
+	-- upvalues: Dev (copy), GetComponentNameFunction (copy), v1 (ref), Console (copy), EnqueueInfo (ref), initializeClassComponentUpdater (copy), getClassComponentUpdater (copy)
 	local State = p4.state
 	
 	if p4.componentWillReceiveProps ~= nil and type(p4.componentWillReceiveProps) == "function" then
@@ -470,7 +458,7 @@ function callComponentWillReceiveProps(p3, p4, p5, p6)
 		p4:UNSAFE_componentWillReceiveProps(p5, p6)
 	end
 	if p4.state ~= State then
-		if DEV then
+		if Dev then
 			local ComponentName = GetComponentNameFunction(p3.type) or "Component"
 			
 			if not v1[ComponentName] then
@@ -478,16 +466,13 @@ function callComponentWillReceiveProps(p3, p4, p5, p6)
 				Console.error("%s.componentWillReceiveProps(): Assigning directly to this.state is deprecated (except inside a component's constructor). Use setState instead.", ComponentName)
 			end
 		end
-		if Config == nil then
-			initializeClassComponentUpdater()
-		end
-		Config.enqueueReplaceState(p4, p4.state)
+		getClassComponentUpdater().enqueueReplaceState(p4, p4.state)
 	end
 end
 
 local function mountClassInstance(p3, Key, Props, p4)
-	-- upvalues: DEV (copy), checkClassInstance (copy), Refs (copy), InitializeUpdateQueueFunction (copy), ReadContextFunction (copy), DisableLegacyContext (copy), EmptyContextObject (copy), GetUnmaskedContextFunction (copy), GetMaskedContextFunction (copy), GetComponentNameFunction (copy), v5 (ref), Console (copy), StrictMode (copy), ReactStrictModeWarningsNewModule (copy), WarnAboutDeprecatedLifecycles (copy), ProcessUpdateQueueFunction (copy), applyDerivedStateFromProps (copy), callComponentWillMount (copy), EnableDoubleInvokingEffects (copy), MountLayoutDev (copy), Update (copy)
-	if DEV then
+	-- upvalues: Dev (copy), checkClassInstance (copy), Refs (copy), InitializeUpdateQueueFunction (copy), ReadContextFunction (copy), DisableLegacyContext (copy), EmptyContextObject (copy), GetUnmaskedContextFunction (copy), GetMaskedContextFunction (copy), GetComponentNameFunction (copy), v5 (ref), Console (copy), StrictMode (copy), ReactStrictModeWarningsNewModule (copy), WarnAboutDeprecatedLifecycles (copy), ProcessUpdateQueueFunction (copy), applyDerivedStateFromProps (copy), callComponentWillMount (copy), EnableDoubleInvokingEffects (copy), MountLayoutDev (copy), Update (copy)
+	if Dev then
 		checkClassInstance(p3, Key, Props)
 	end
 	local StateNode = p3.stateNode
@@ -506,7 +491,7 @@ local function mountClassInstance(p3, Key, Props, p4)
 	else
 		StateNode.context = ReadContextFunction(ContextType)
 	end
-	if DEV then
+	if Dev then
 		if StateNode.state == Props then
 			local ComponentName = GetComponentNameFunction(Key) or "Component"
 			
@@ -537,7 +522,7 @@ local function mountClassInstance(p3, Key, Props, p4)
 		StateNode.state = p3.memoizedState
 	end
 	if type(StateNode.componentDidMount) == "function" then
-		if DEV and EnableDoubleInvokingEffects then
+		if Dev and EnableDoubleInvokingEffects then
 			p3.flags = bit32.bor(p3.flags, (bit32.bor(MountLayoutDev, Update)))
 			
 			return
@@ -547,7 +532,7 @@ local function mountClassInstance(p3, Key, Props, p4)
 end
 
 function resumeMountClassInstance(p3, p4, MemoizedProps, p5)
-	-- upvalues: EmptyContextObject (copy), ReadContextFunction (copy), DisableLegacyContext (copy), GetUnmaskedContextFunction (copy), GetMaskedContextFunction (copy), ResetHasForceUpdateBeforeProcessingFunction (copy), ProcessUpdateQueueFunction (copy), HasContextChangedFunction (copy), CheckHasForceUpdateAfterProcessingFunction (copy), DEV (copy), EnableDoubleInvokingEffects (copy), MountLayoutDev (copy), Update (copy), applyDerivedStateFromProps (copy)
+	-- upvalues: EmptyContextObject (copy), ReadContextFunction (copy), DisableLegacyContext (copy), GetUnmaskedContextFunction (copy), GetMaskedContextFunction (copy), ResetHasForceUpdateBeforeProcessingFunction (copy), ProcessUpdateQueueFunction (copy), HasContextChangedFunction (copy), CheckHasForceUpdateAfterProcessingFunction (copy), Dev (copy), EnableDoubleInvokingEffects (copy), MountLayoutDev (copy), Update (copy), applyDerivedStateFromProps (copy)
 	local StateNode = p3.stateNode
 	local MemoizedProps1 = p3.memoizedProps
 	StateNode.props = MemoizedProps1
@@ -568,7 +553,7 @@ function resumeMountClassInstance(p3, p4, MemoizedProps, p5)
 	
 	if MemoizedProps1 == MemoizedProps and MemoizedState == MemoizedState1 and not HasContextChangedFunction() and not CheckHasForceUpdateAfterProcessingFunction() then
 		if type(StateNode.componentDidMount) == "function" then
-			if DEV and EnableDoubleInvokingEffects then
+			if Dev and EnableDoubleInvokingEffects then
 				p3.flags = bit32.bor(p3.flags, MountLayoutDev, Update)
 			else
 				p3.flags = bit32.bor(p3.flags, Update)
@@ -592,7 +577,7 @@ function resumeMountClassInstance(p3, p4, MemoizedProps, p5)
 				end
 			end
 			if type(StateNode.componentDidMount) == "function" then
-				if DEV and EnableDoubleInvokingEffects then
+				if Dev and EnableDoubleInvokingEffects then
 					p3.flags = bit32.bor(p3.flags, MountLayoutDev, Update)
 				else
 					p3.flags = bit32.bor(p3.flags, Update)
@@ -600,7 +585,7 @@ function resumeMountClassInstance(p3, p4, MemoizedProps, p5)
 			end
 		else
 			if type(StateNode.componentDidMount) == "function" then
-				if DEV and EnableDoubleInvokingEffects then
+				if Dev and EnableDoubleInvokingEffects then
 					p3.flags = bit32.bor(p3.flags, MountLayoutDev, Update)
 				else
 					p3.flags = bit32.bor(p3.flags, Update)

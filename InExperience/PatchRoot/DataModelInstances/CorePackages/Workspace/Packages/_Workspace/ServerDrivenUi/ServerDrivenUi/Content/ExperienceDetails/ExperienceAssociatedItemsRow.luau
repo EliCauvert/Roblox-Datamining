@@ -1,6 +1,10 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local SignalsReactModule = require(Parent.SignalsReact)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local CryoModule = require(Parent.Cryo)
@@ -10,7 +14,7 @@ local PlayerFeedbackModule = require(Parent.PlayerFeedback)
 local CentralOverlayModule = require(Parent.CentralOverlay)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
+local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local GamePlayerFeedbackPrompt = PlayerFeedbackModule.GamePlayerFeedbackPrompt
 local SetCentralOverlayFunction = CentralOverlayModule.Actions.SetCentralOverlay
@@ -29,7 +33,11 @@ return ReactModule.memo(function(p1)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(Game.getVotesStore(false).getAndFetchUserVote(UniverseId).data)
 	local UseSignalStateResult11 = SignalsReactModule.useSignalState((ReactModule.useCallback(function(p2)
 		-- upvalues: RootPlaceId (copy), Game (upval)
-		return if RootPlaceId then Game.getUserVoteFeedbackMetadataStore(p2).getUserVoteFeedbackMetadata(RootPlaceId).data(p2) else nil
+		if RootPlaceId then
+			return Game.getUserVoteFeedbackMetadataStore(p2).getUserVoteFeedbackMetadata(RootPlaceId).data(p2)
+		else
+			return nil
+		end
 	end, { RootPlaceId })))
 	local CanSubmitReview = GetFFlagEdpPlayerFeedbackEnabledFunction() and (UseSignalStateResult11 and UseSignalStateResult11.canSubmitReview)
 	local UseResult = ReactModule.useCallback(function()
@@ -41,12 +49,12 @@ return ReactModule.memo(function(p1)
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: UseSignalStateResult11 (copy), UseSignalStateResult1 (copy), UseDispatchResult (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), UniverseId (copy), UseResult (copy)
 		if UseSignalStateResult11 and UseSignalStateResult11.canSubmitReview and UseSignalStateResult1 and (UseSignalStateResult1.userVote == true or UseSignalStateResult1.userVote == false) then
-			local config = { [true] = "Upvote", [false] = "Downvote" }
+			local Map = { [true] = "Upvote", [false] = "Downvote" }
 			local Category = nil
 			
-			for _, category in UseSignalStateResult11.categories do
-				if category.type == config[UseSignalStateResult1.userVote] then
-					Category = category
+			for _, Category1 in UseSignalStateResult11.categories do
+				if Category1.type == Map[UseSignalStateResult1.userVote] then
+					Category = Category1
 					break
 				end
 			end
@@ -56,7 +64,7 @@ return ReactModule.memo(function(p1)
 					rootPlaceId = UseSignalStateResult11.rootPlaceId,
 					canSubmitReview = UseSignalStateResult11.canSubmitReview,
 					canSubmitComment = UseSignalStateResult11.canSubmitComment,
-					categoryType = config[UseSignalStateResult1.userVote],
+					categoryType = Map[UseSignalStateResult1.userVote],
 					category = Category,
 					comment = UseSignalStateResult11.comment,
 					metadata = UseSignalStateResult11.metadata

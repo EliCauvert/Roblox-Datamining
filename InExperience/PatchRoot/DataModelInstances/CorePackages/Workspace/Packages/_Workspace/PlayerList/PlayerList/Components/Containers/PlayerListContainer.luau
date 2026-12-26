@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local SignalsModule = require(Parent1.Signals)
@@ -23,7 +26,7 @@ local FStringPlayerListIXPLayerModule = require(Parent.Flags.FStringPlayerListIX
 local IXPService = game:GetService("IXPService")
 local LeaderboardViewChangeTelemetryModule = nil
 
-local function _()
+local function getLeaderboardViewChangeTelemetry() --[[ Line: 33 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: LeaderboardViewChangeTelemetryModule (ref), Parent (copy)
 	if LeaderboardViewChangeTelemetryModule == nil then
 		LeaderboardViewChangeTelemetryModule = require(Parent.Common.LeaderboardViewChangeTelemetry)
@@ -32,7 +35,7 @@ local function _()
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagPlayerListReskinModule (copy), ReactModule (copy), CreateLayoutValuesModule (copy), FocusNavigationService (copy), ReactFocusNavigationModule (copy), SignalsReactModule (copy), FFlagEnablePlayerListExposureEventsModule (copy), IXPService (copy), FStringPlayerListIXPLayerModule (copy), FFlagPlayerListLocalizeGameTextModule (copy), InExperienceLocalesModule (copy), LocalizationService (copy), SignalsModule (copy), PlayerListVisibilityStoreModule (copy), LeaderboardViewChangeTelemetryModule (ref), Parent (copy), PlatformLeaderboardContainerModule (copy), LeaderboardStoreContextModule (copy), LayoutValuesContextModule (copy), FocusNavigationContext (copy), GameTextTranslatorContextModule (copy), LocalizationProvider (copy)
+	-- upvalues: FFlagPlayerListReskinModule (copy), ReactModule (copy), CreateLayoutValuesModule (copy), FocusNavigationService (copy), ReactFocusNavigationModule (copy), SignalsReactModule (copy), FFlagEnablePlayerListExposureEventsModule (copy), IXPService (copy), FStringPlayerListIXPLayerModule (copy), FFlagPlayerListLocalizeGameTextModule (copy), InExperienceLocalesModule (copy), LocalizationService (copy), SignalsModule (copy), PlayerListVisibilityStoreModule (copy), LeaderboardViewChangeTelemetryModule (ref), Parent (copy), PlatformLeaderboardContainerModule (copy), LeaderboardStoreContextModule (copy), LayoutValuesContextModule (copy), FocusNavigationContext (copy), GameTextTranslatorContextModule (copy), LocalizationProvider (copy), getLeaderboardViewChangeTelemetry (copy)
 	local UseMemoResult = nil
 	local UseMemoResult1 = nil
 	if FFlagPlayerListReskinModule then
@@ -63,11 +66,11 @@ return ReactModule.memo(function(p1)
 	
 	if FFlagPlayerListReskinModule then
 		ReactModule.useEffect(function()
-			-- upvalues: SignalsModule (upval), PlayerListVisibilityStoreModule (upval), LeaderboardViewChangeTelemetryModule (upval), Parent (upval)
+			-- upvalues: SignalsModule (upval), PlayerListVisibilityStoreModule (upval), LeaderboardViewChangeTelemetryModule (upval), Parent (upval), getLeaderboardViewChangeTelemetry (upval)
 			local Flag = false
 			
 			return SignalsModule.createEffect(function(p2)
-				-- upvalues: PlayerListVisibilityStoreModule (upval), Flag (ref), LeaderboardViewChangeTelemetryModule (upval), Parent (upval)
+				-- upvalues: PlayerListVisibilityStoreModule (upval), Flag (ref), LeaderboardViewChangeTelemetryModule (upval), Parent (upval), getLeaderboardViewChangeTelemetry (upval)
 				local EffectiveVisible = PlayerListVisibilityStoreModule.getEffectiveVisible(p2)
 				
 				if not Flag then
@@ -75,19 +78,21 @@ return ReactModule.memo(function(p1)
 					
 					return
 				end
-				if LeaderboardViewChangeTelemetryModule == nil then
-					LeaderboardViewChangeTelemetryModule = require(Parent.Common.LeaderboardViewChangeTelemetry)
-				end
-				LeaderboardViewChangeTelemetryModule.logVisibility(EffectiveVisible, true)
+				getLeaderboardViewChangeTelemetry().logVisibility(EffectiveVisible, true)
 			end)
 		end, {})
 	end
-	local Element = ReactModule.createElement(LeaderboardStoreContextModule.Provider, { value = UseSignalStateResult }, {
+	local Element = if FFlagPlayerListReskinModule then ReactModule.createElement(PlatformLeaderboardContainerModule, {}, p1.children) else p1.children
+	local Element1 = ReactModule.createElement(LeaderboardStoreContextModule.Provider, { value = UseSignalStateResult }, {
 		LayoutValuesProvider = ReactModule.createElement(LayoutValuesContextModule.Provider, { value = UseMemoResult }, {
-			FocusNavigationProvider = ReactModule.createElement(FocusNavigationContext.Provider, { value = UseMemoResult1 }, if FFlagPlayerListReskinModule then ReactModule.createElement(PlatformLeaderboardContainerModule, {}, p1.children) else p1.children)
+			FocusNavigationProvider = ReactModule.createElement(FocusNavigationContext.Provider, { value = UseMemoResult1 }, Element)
 		})
 	})
-	local Element1 = if FFlagPlayerListLocalizeGameTextModule and p1.translateGameText then ReactModule.createElement(GameTextTranslatorContextModule.Provider, { value = p1.translateGameText }, { LeaderboardStoreProvider = Element }) else Element
+	local Element2 = if FFlagPlayerListLocalizeGameTextModule and p1.translateGameText then ReactModule.createElement(GameTextTranslatorContextModule.Provider, { value = p1.translateGameText }, { LeaderboardStoreProvider = Element1 }) else Element1
 	
-	return if FFlagPlayerListLocalizeGameTextModule then ReactModule.createElement(LocalizationProvider, { localization = UseMemoResult2 }, { LeaderboardTree = Element1 }) else Element1
+	if FFlagPlayerListLocalizeGameTextModule then
+		return ReactModule.createElement(LocalizationProvider, { localization = UseMemoResult2 }, { LeaderboardTree = Element2 })
+	else
+		return Element2
+	end
 end)

@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -48,45 +51,45 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v17 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 2 then
-				NewModule.asset_type_id, v17 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.asset_type_id, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v17 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.image_id = buffer.tostring(Buffer1)
 			elseif Tag == 3 then
 				local Buffer2
-				Buffer2, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.video_hash = buffer.tostring(Buffer2)
 			elseif Tag == 4 then
 				local Buffer3
-				Buffer3, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.video_id = buffer.tostring(Buffer3)
 			elseif Tag == 5 then
 				local Buffer4
-				Buffer4, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.video_title = buffer.tostring(Buffer4)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v17 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v17 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -95,24 +98,24 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.image_id ~= nil and self.image_id ~= "" then
-		t.imageId = self.image_id
+		T.imageId = self.image_id
 	end
 	if self.asset_type_id ~= nil and self.asset_type_id ~= 0 then
-		t.assetTypeId = self.asset_type_id
+		T.assetTypeId = self.asset_type_id
 	end
 	if self.video_hash ~= nil and self.video_hash ~= "" then
-		t.videoHash = self.video_hash
+		T.videoHash = self.video_hash
 	end
 	if self.video_id ~= nil and self.video_id ~= "" then
-		t.videoId = self.video_id
+		T.videoId = self.video_id
 	end
 	if self.video_title ~= nil and self.video_title ~= "" then
-		t.videoTitle = self.video_title
+		T.videoTitle = self.video_title
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -156,7 +159,7 @@ Module.descriptor = {
 	name = "MediaAssetData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.MediaAssetData"
 }
-local config = { MediaAssetData = Module }
-TypeRegistryModule.default:register(config.MediaAssetData)
+local Data = { MediaAssetData = Module }
+TypeRegistryModule.default:register(Data.MediaAssetData)
 
-return { MediaAssetData = config.MediaAssetData }
+return { MediaAssetData = Data.MediaAssetData }

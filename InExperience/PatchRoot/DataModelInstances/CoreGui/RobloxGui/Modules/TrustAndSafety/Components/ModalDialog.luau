@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
@@ -35,8 +38,6 @@ function ModalDialog.init(p1)
 		-- upvalues: p1 (copy)
 		if not p1.virtualKeyboardMonitor:isKeyboardJustOff() then
 			p1.props.onDismiss()
-			
-			return
 		end
 	end
 end
@@ -45,16 +46,22 @@ function ModalDialog.renderHeaderBarLeft(p1)
 	-- upvalues: RoactModule (copy), IconButton (copy), IconSize (copy), Images (copy), MakeBackButtonFunction (copy)
 	local Props = p1.props
 	
-	return if Props.showCloseButton then function()
-		-- upvalues: RoactModule (upval), IconButton (upval), IconSize (upval), Images (upval), Props (copy)
-		return RoactModule.createElement(IconButton, {
-			iconSize = IconSize.Medium,
-			icon = Images["icons/navigation/close"],
-			onActivated = Props.onDismiss
-		})
-	end elseif Props.onBackButtonActivated == nil then function()
-		return nil
-	end else MakeBackButtonFunction(Props.onBackButtonActivated)
+	if Props.showCloseButton then
+		return function()
+			-- upvalues: RoactModule (upval), IconButton (upval), IconSize (upval), Images (upval), Props (copy)
+			return RoactModule.createElement(IconButton, {
+				iconSize = IconSize.Medium,
+				icon = Images["icons/navigation/close"],
+				onActivated = Props.onDismiss
+			})
+		end
+	elseif Props.onBackButtonActivated == nil then
+		return function()
+			return nil
+		end
+	else
+		return MakeBackButtonFunction(Props.onBackButtonActivated)
+	end
 end
 
 function ModalDialog:renderHeaderBarRight()
@@ -178,8 +185,6 @@ end
 function ModalDialog.didUpdate(p1)
 	if p1.props.visible then
 		p1:bindActions()
-		
-		return
 	else
 		p1:unbindActions()
 	end

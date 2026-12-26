@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local ParseContentIdsModule = require(Parent.util.ParseContentIds)
 local _ = require(Parent.util.Types)
@@ -8,16 +11,16 @@ return {
 	getData = function(p1)
 		-- upvalues: ConstantsModule (copy), GetFFlagUGCValidateVersionedContentIdsModule (copy), ParseContentIdsModule (copy)
 		local RootInstance = p1.rootInstance
-		local t = {}
+		local T = {}
 		local Descendants = RootInstance:GetDescendants()
 		table.insert(Descendants, RootInstance)
 		
-		for _, descendant in Descendants do
-			local CONTENTIDFIELD = ConstantsModule.CONTENT_ID_FIELDS[descendant.ClassName]
+		for _, Descendant in Descendants do
+			local ContentIdField = ConstantsModule.CONTENT_ID_FIELDS[Descendant.ClassName]
 			
-			if CONTENTIDFIELD then
-				for _, FieldName in CONTENTIDFIELD do
-					local DescendantEntry = descendant[FieldName]
+			if ContentIdField then
+				for _, FieldName in ContentIdField do
+					local DescendantEntry = Descendant[FieldName]
 					
 					if DescendantEntry ~= "" then
 						local Version = nil
@@ -29,22 +32,22 @@ return {
 							TryParseContentIdResult = ParseContentIdsModule.tryGetAssetIdFromContentId(DescendantEntry)
 						end
 						if TryParseContentIdResult ~= nil then
-							if t[TryParseContentIdResult] == nil then
-								t[TryParseContentIdResult] = {}
+							if T[TryParseContentIdResult] == nil then
+								T[TryParseContentIdResult] = {}
 							end
-							table.insert(t[TryParseContentIdResult], {
+							table.insert(T[TryParseContentIdResult], {
 								fieldName = FieldName,
-								instance = descendant,
+								instance = Descendant,
 								version = Version
 							})
 						end
 					end
 				end
-				local CONTENTFIELDSWITHOUTCONTENTIDEntry = ConstantsModule.CONTENT_FIELDS_WITHOUT_CONTENTID[descendant.ClassName]
+				local ContentFieldsWithoutContentidEntry = ConstantsModule.CONTENT_FIELDS_WITHOUT_CONTENTID[Descendant.ClassName]
 				
-				if CONTENTFIELDSWITHOUTCONTENTIDEntry then
-					for _, FieldName1 in CONTENTFIELDSWITHOUTCONTENTIDEntry do
-						local DescendantEntry = descendant[FieldName1]
+				if ContentFieldsWithoutContentidEntry then
+					for _, FieldName in ContentFieldsWithoutContentidEntry do
+						local DescendantEntry = Descendant[FieldName]
 						
 						if DescendantEntry.SourceType == Enum.ContentSourceType.Uri then
 							local Version = nil
@@ -56,12 +59,12 @@ return {
 								TryParseContentIdResult1 = ParseContentIdsModule.tryGetAssetIdFromContentId(DescendantEntry.Uri)
 							end
 							if TryParseContentIdResult1 ~= nil then
-								if t[TryParseContentIdResult1] == nil then
-									t[TryParseContentIdResult1] = {}
+								if T[TryParseContentIdResult1] == nil then
+									T[TryParseContentIdResult1] = {}
 								end
-								table.insert(t[TryParseContentIdResult1], {
-									fieldName = FieldName1,
-									instance = descendant,
+								table.insert(T[TryParseContentIdResult1], {
+									fieldName = FieldName,
+									instance = Descendant,
 									version = Version
 								})
 							end
@@ -70,6 +73,6 @@ return {
 				end
 			end
 		end
-		return t
+		return T
 	end
 }

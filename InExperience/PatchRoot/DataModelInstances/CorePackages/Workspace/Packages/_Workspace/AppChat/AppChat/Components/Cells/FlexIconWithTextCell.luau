@@ -1,14 +1,19 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
+local MemoFunction = ReactModule.memo
 local ImageSetLabel = require(Parent.UIBlox).Core.ImageSet.ImageSetLabel
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local BaseCellModule = require(script.Parent.BaseCell)
+local TestStyle = require(AppChat.SocialLibraries).Components.TestStyle
 local _ = require(AppChat.types)
-local config = {
+local Data = {
 	Text = "titleText",
 	primaryIconSize = 32,
 	isDisabled = false,
@@ -25,12 +30,12 @@ local config = {
 	onActivated = function()
 		print("FlexIconWithTextCell onActivated")
 	end,
-	style = require(AppChat.SocialLibraries).Components.TestStyle
+	style = TestStyle
 }
 
-return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), ReactModule (copy), BaseCellModule (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy)
-	local UnionResult = CryoModule.Dictionary.union(config, p1)
+return MemoFunction(function(p1)
+	-- upvalues: CryoModule (copy), Data (copy), UseTokensFunction (copy), ReactModule (copy), BaseCellModule (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy)
+	local UnionResult = CryoModule.Dictionary.union(Data, p1)
 	local Style = UnionResult.style
 	local Theme = Style.Theme
 	local StyleFont = Style.Font

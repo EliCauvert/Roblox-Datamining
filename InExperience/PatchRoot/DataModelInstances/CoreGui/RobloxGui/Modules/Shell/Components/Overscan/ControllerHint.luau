@@ -1,4 +1,7 @@
-﻿local Modules = game:GetService("CoreGui").RobloxGui.Modules
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Modules = game:GetService("CoreGui").RobloxGui.Modules
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local GlobalSettingsModule = require(Modules.Shell.GlobalSettings)
 local LocalizedStringsModule = require(Modules.Shell.LocalizedStrings)

@@ -1,7 +1,11 @@
-﻿local CollectionViews = script:FindFirstAncestor("CollectionViews")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local CollectionViews = script:FindFirstAncestor("CollectionViews")
+local Parent = CollectionViews.Parent
 local _ = require(CollectionViews.CollectionViewTypes)
-local FFlagLuaAppCompositionLegacyLayout = require(CollectionViews.Parent.SharedFlags).FFlagLuaAppCompositionLegacyLayout
-local list = {
+local FFlagLuaAppCompositionLegacyLayout = require(Parent.SharedFlags).FFlagLuaAppCompositionLegacyLayout
+local List = {
 	{
 		maxWidth = 499,
 		items = {
@@ -63,7 +67,7 @@ local list = {
 		}
 	},
 	{
-		maxWidth = 1e999,
+		maxWidth = math.huge,
 		items = {
 			XSmall = 16,
 			Small = 10,
@@ -73,7 +77,7 @@ local list = {
 		}
 	}
 }
-local list1 = {
+local List1 = {
 	{
 		maxWidth = 475,
 		items = {
@@ -275,7 +279,7 @@ local list1 = {
 		}
 	},
 	{
-		maxWidth = 1e999,
+		maxWidth = math.huge,
 		items = {
 			XSmall = 16,
 			Small = 12,
@@ -285,22 +289,22 @@ local list1 = {
 		}
 	}
 }
-local List = if FFlagLuaAppCompositionLegacyLayout then list1 else list
+local List2 = if FFlagLuaAppCompositionLegacyLayout then List1 else List
 
 return {
 	resolveBreakpoint = function(p1)
-		-- upvalues: List (copy)
-		for i, value in List do
-			if p1 <= value.maxWidth then
+		-- upvalues: List2 (copy)
+		for i, Value in List2 do
+			if p1 <= Value.maxWidth then
 				return i
 			end
 		end
-		return #List
+		return #List2
 	end,
 	getItemsPerRow = function(p2, p3)
-		-- upvalues: List (copy)
-		local Entry = List[p2]
+		-- upvalues: List2 (copy)
+		local Item = List2[p2]
 		
-		return Entry and Entry.items[p3] or 1
+		return Item and Item.items[p3] or 1
 	end
 }

@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.PromptQueueUiTypes)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local _ = require(script.Parent.PromptQueueUiTypes)
 
 return function(p1): string
 	if p1 == nil then
@@ -6,8 +9,8 @@ return function(p1): string
 	end
 	local List = {}
 	
-	for _, item in p1.items do
-		table.insert(List, `{item.id}:{item.attachmentCount or 0}:{item.isPinned == true}:{item.isPending == true}:{item.text}`)
+	for _, Item in p1.items do
+		table.insert(List, `{Item.id}:{Item.attachmentCount or 0}:{Item.isPinned == true}:{Item.isPending == true}:{Item.text}`)
 	end
 	if p1.paused ~= nil then
 		table.insert(List, `paused={p1.paused.reason or "yes"}`)

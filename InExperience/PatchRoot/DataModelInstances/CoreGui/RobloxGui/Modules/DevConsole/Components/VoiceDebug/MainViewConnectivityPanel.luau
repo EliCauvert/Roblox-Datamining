@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 28.4ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local Components = script.Parent.Parent.Parent.Components
 local CellLabelModule = require(Components.CellLabel)
 local BannerButtonModule = require(Components.BannerButton)
@@ -17,15 +20,15 @@ local HoverGreen = ConstantsModule.Color.HoverGreen
 local WarningYellow = ConstantsModule.Color.WarningYellow
 local ErrorRed = ConstantsModule.Color.ErrorRed
 local UnselectedGray = ConstantsModule.Color.UnselectedGray
-local config = {
+local Set = {
 	complete = true,
 	completed = true,
 	connected = true,
 	stable = true
 }
-local config1 = { checking = true, connecting = true, new = true }
-local config2 = { failed = true, disconnected = true, closed = true }
-local config3 = {
+local Set1 = { checking = true, connecting = true, new = true }
+local Set2 = { failed = true, disconnected = true, closed = true }
+local Config = {
 	host = {
 		background = Color3.fromRGB(13, 39, 64),
 		text = Color3.fromRGB(95, 184, 255)
@@ -43,7 +46,7 @@ local config3 = {
 		text = Color3.fromRGB(96, 200, 160)
 	}
 }
-local config4 = {
+local Config1 = {
 	background = Color3.fromRGB(28, 28, 28),
 	text = Color3.fromRGB(107, 111, 117)
 }
@@ -54,7 +57,7 @@ local _UDim8 = UDim.new(0.14, 0)
 local _UDim9 = UDim.new(0.17, 0)
 local _UDim10 = UDim.new(0.13, 0)
 
-local function _(Text: string): string
+local function richTextEscape(Text: string): string --[[ Line: 65 | Recovered 4 calls inlined by the compiler ]]
 	return (string.gsub(Text, "[<>&\"']", {
 		["<"] = "&lt;",
 		[">"] = "&gt;",
@@ -65,24 +68,12 @@ local function _(Text: string): string
 end
 
 local function GroupHeader(p1)
-	-- upvalues: RoactModule (copy), CellLabelModule (copy)
+	-- upvalues: RoactModule (copy), CellLabelModule (copy), richTextEscape (copy)
 	local Subtitle: string = p1.subtitle
-	local Formatted = string.format("<b>%s</b>", (string.gsub(p1.title, "[<>&\"']", {
-		["<"] = "&lt;",
-		[">"] = "&gt;",
-		["&"] = "&amp;",
-		["\""] = "&quot;",
-		["'"] = "&apos;"
-	})))
+	local Formatted = string.format("<b>%s</b>", richTextEscape(p1.title))
 	
 	if Subtitle then
-		Formatted ..= string.format("  <font color=\"#%s\">%s</font>", "B8B8B8", (string.gsub(Subtitle, "[<>&\"']", {
-			["<"] = "&lt;",
-			[">"] = "&gt;",
-			["&"] = "&amp;",
-			["\""] = "&quot;",
-			["'"] = "&apos;"
-		})))
+		Formatted ..= string.format("  <font color=\"#%s\">%s</font>", "B8B8B8", richTextEscape(Subtitle))
 	end
 	return RoactModule.createElement(CellLabelModule, {
 		richText = true,
@@ -107,27 +98,27 @@ local function HeaderCell(p1)
 	})
 end
 
-local _ = function(p1)
-	return if p1 == nil or p1 == "" then "—" else p1
+local function formatLegState(Formatted) --[[ Line: 108 | Recovered 8 calls inlined by the compiler ]]
+	return if Formatted == nil or Formatted == "" then "—" else Formatted
 end
 
-local _ = function(p1)
-	-- upvalues: config (copy), HoverGreen (copy), config1 (copy), WarningYellow (copy), config2 (copy), ErrorRed (copy), UnselectedGray (copy)
+local function statusDotColor(p1)
+	-- upvalues: Set (copy), HoverGreen (copy), Set1 (copy), WarningYellow (copy), Set2 (copy), ErrorRed (copy), UnselectedGray (copy)
 	if p1 ~= nil then
-		if config[p1] then
+		if Set[p1] then
 			return HoverGreen
-		elseif config1[p1] then
+		elseif Set1[p1] then
 			return WarningYellow
-		elseif config2[p1] then
+		elseif Set2[p1] then
 			return ErrorRed
 		end
 	end
 	return UnselectedGray
 end
 
-local _ = function(ErrorRed1): boolean
+local function isAlertColor(Color): boolean --[[ Line: 128 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: WarningYellow (copy), ErrorRed (copy)
-	return ErrorRed1 == WarningYellow or ErrorRed1 == ErrorRed
+	return Color == WarningYellow or Color == ErrorRed
 end
 
 local function LegCell(p1)
@@ -157,16 +148,22 @@ local function LegCell(p1)
 	})
 end
 
-local function formatSelectedCandidatePair(SelectedCandidatePairLocalTypePublish, SelectedCandidatePairRemoteTypePublish, SelectedCandidatePairLocalProtocolPublish)
-	return if SelectedCandidatePairLocalTypePublish == nil or SelectedCandidatePairLocalTypePublish == "" or SelectedCandidatePairRemoteTypePublish == nil or SelectedCandidatePairRemoteTypePublish == "" then nil elseif SelectedCandidatePairLocalProtocolPublish and SelectedCandidatePairLocalProtocolPublish ~= "" then string.format("%s ↔ %s (%s)", SelectedCandidatePairLocalTypePublish, SelectedCandidatePairRemoteTypePublish, SelectedCandidatePairLocalProtocolPublish) else string.format("%s ↔ %s", SelectedCandidatePairLocalTypePublish, SelectedCandidatePairRemoteTypePublish)
+local function formatSelectedCandidatePair(SelectedCandidatePairLocalTypePublish, SelectedCandidatePairRemoteTypePublish, SelectedCandidatePairLocalProtocolPublish): string?
+	if SelectedCandidatePairLocalTypePublish == nil or SelectedCandidatePairLocalTypePublish == "" or SelectedCandidatePairRemoteTypePublish == nil or SelectedCandidatePairRemoteTypePublish == "" then
+		return nil
+	elseif SelectedCandidatePairLocalProtocolPublish and SelectedCandidatePairLocalProtocolPublish ~= "" then
+		return string.format("%s ↔ %s (%s)", SelectedCandidatePairLocalTypePublish, SelectedCandidatePairRemoteTypePublish, SelectedCandidatePairLocalProtocolPublish)
+	else
+		return string.format("%s ↔ %s", SelectedCandidatePairLocalTypePublish, SelectedCandidatePairRemoteTypePublish)
+	end
 end
 
 local function TransportStateTable(p1)
-	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), config (copy), HoverGreen (copy), config1 (copy), WarningYellow (copy), config2 (copy), ErrorRed (copy), UnselectedGray (copy), RoactModule (copy), ConstantsModule (copy), CellLabelModule (copy), _UDim3 (copy), LegCell (copy), _UDim4 (copy), formatSelectedCandidatePair (copy), GroupHeader (copy), HeaderCell (copy)
+	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), Set (copy), HoverGreen (copy), Set1 (copy), WarningYellow (copy), Set2 (copy), ErrorRed (copy), UnselectedGray (copy), RoactModule (copy), ConstantsModule (copy), CellLabelModule (copy), _UDim3 (copy), LegCell (copy), _UDim4 (copy), formatSelectedCandidatePair (copy), GroupHeader (copy), HeaderCell (copy), isAlertColor (copy), formatLegState (copy)
 	local Connectivity = p1.connectivity or {}
 	local LayoutOrder = p1.layoutOrder
 	local FFlagVoiceDebugConsoleV2Module = GetFFlagVoiceDebugConsoleV2Module()
-	local list = {
+	local List = {
 		{
 			label = "ICE gathering",
 			publish = Connectivity.iceGatheringStatePublish,
@@ -184,83 +181,91 @@ local function TransportStateTable(p1)
 		}
 	}
 	local Frames = {}
-	local Color1 = nil
 	
-	for LayoutOrder1, value in list do
-		repeat
-			if FFlagVoiceDebugConsoleV2Module then
-				local Publish = value.publish
-				repeat
-					if Publish ~= nil then
-						if config[Publish] then
-							local Color = HoverGreen
-							break
-						end
-						if config1[Publish] then
-							local Color = WarningYellow
-							break
-						end
-						if config2[Publish] then
-							local Color = ErrorRed
-							break
-						end
-					end
-					local Color = UnselectedGray
-				until true
-				if Color then break end
-			end
-			local Color = nil
-		until true
+	for LayoutOrder1, Value in List do
+		local Flag = false
+		local Color = nil
+		
 		if FFlagVoiceDebugConsoleV2Module then
-			local Subscribe = value.subscribe
-			repeat
-				if Subscribe ~= nil then
-					if config[Subscribe] then
-						Color1 = HoverGreen
-						break
-					end
-					if config1[Subscribe] then
-						Color1 = WarningYellow
-						break
-					end
-					if config2[Subscribe] then
-						Color1 = ErrorRed
-						break
-					end
-				end
+			local Publish = Value.publish
+			local Flag1 = false
+			
+			if Publish == nil then
+				Flag1 = true
+			elseif Set[Publish] then
+				Color = HoverGreen
+			elseif Set1[Publish] then
+				Color = WarningYellow
+			elseif Set2[Publish] then
+				Color = ErrorRed
+			else
+				Flag1 = true
+			end
+			if Flag1 then
+				Color = UnselectedGray
+			end
+			if not Color then
+				Flag = true
+			end
+		else
+			Flag = true
+		end
+		if Flag then
+			Color = nil
+		end
+		local Color1 = nil
+		if FFlagVoiceDebugConsoleV2Module then
+			local Subscribe = Value.subscribe
+			local Flag2 = false
+			
+			if Subscribe == nil then
+				Flag2 = true
+			elseif Set[Subscribe] then
+				Color1 = HoverGreen
+			elseif Set1[Subscribe] then
+				Color1 = WarningYellow
+			elseif Set2[Subscribe] then
+				Color1 = ErrorRed
+			else
+				Flag2 = true
+			end
+			if Flag2 then
 				Color1 = UnselectedGray
-			until true
+			end
 			if Color1 then
-				local IsColorMatch: boolean = FFlagVoiceDebugConsoleV2Module and (Color == WarningYellow or Color == ErrorRed or (Color1 == WarningYellow or Color1 == ErrorRed))
-				local Publish1 = value.publish
-				local config3 = {
-					text = if Publish1 == nil or Publish1 == "" then "—" else Publish1,
+				local IsAlertColor: boolean = FFlagVoiceDebugConsoleV2Module and (isAlertColor(Color) or isAlertColor(Color1))
+				local CreateElementFunction = RoactModule.createElement
+				local Frame = FFlagVoiceDebugConsoleV2Module and RoactModule.createElement("Frame", {
+					BorderSizePixel = 0,
+					Position = UDim2.new(0, 0, 0, 0),
+					Size = UDim2.new(0, 2, 1, 0),
+					BackgroundColor3 = ConstantsModule.Color.WarningYellow,
+					BackgroundTransparency = if IsAlertColor then 0 else 1
+				}) or nil
+				local CreateElementFunction1 = RoactModule.createElement
+				local Publish = Value.publish
+				local Data = {
+					text = formatLegState(Publish),
 					color = Color,
 					size = UDim2.new(_UDim4, UDim.new(1, 0)),
 					pos = UDim2.new(_UDim3, UDim.new(0, 0))
 				}
-				local Subscribe1 = value.subscribe
-				Frames["row" .. LayoutOrder1] = RoactModule.createElement("Frame", {
+				local Subscribe1 = Value.subscribe
+				Frames["row" .. LayoutOrder1] = CreateElementFunction("Frame", {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(1, 0, 0, 20),
 					LayoutOrder = LayoutOrder1
 				}, {
-					Accent = FFlagVoiceDebugConsoleV2Module and RoactModule.createElement("Frame", {
-						BorderSizePixel = 0,
-						Position = UDim2.new(0, 0, 0, 0),
-						Size = UDim2.new(0, 2, 1, 0),
-						BackgroundColor3 = ConstantsModule.Color.WarningYellow,
-						BackgroundTransparency = if IsColorMatch then 0 else 1
-					}) or nil,
+					Accent = Frame,
 					Label = RoactModule.createElement(CellLabelModule, {
-						text = value.label,
+						text = Value.label,
 						size = UDim2.new(_UDim3, UDim.new(1, 0)),
 						pos = UDim2.new(0, 0, 0, 0),
 						textTruncate = Enum.TextTruncate.AtEnd
 					}),
-					Publish = RoactModule.createElement(LegCell, config3),
+					Publish = CreateElementFunction1(LegCell, Data),
 					Subscribe = RoactModule.createElement(LegCell, {
-						text = if Subscribe1 == nil or Subscribe1 == "" then "—" else Subscribe1,
+						text = formatLegState(Subscribe1),
 						color = Color1,
 						size = UDim2.new(_UDim4, UDim.new(1, 0)),
 						pos = UDim2.new(_UDim3 + _UDim4, UDim.new(0, 0))
@@ -270,12 +275,50 @@ local function TransportStateTable(p1)
 			end
 		end
 		Color1 = nil
+		local IsAlertColor: boolean = FFlagVoiceDebugConsoleV2Module and (isAlertColor(Color) or isAlertColor(Color1))
+		local CreateElementFunction = RoactModule.createElement
+		local Frame = FFlagVoiceDebugConsoleV2Module and RoactModule.createElement("Frame", {
+			BorderSizePixel = 0,
+			Position = UDim2.new(0, 0, 0, 0),
+			Size = UDim2.new(0, 2, 1, 0),
+			BackgroundColor3 = ConstantsModule.Color.WarningYellow,
+			BackgroundTransparency = if IsAlertColor then 0 else 1
+		}) or nil
+		local CreateElementFunction1 = RoactModule.createElement
+		local Publish = Value.publish
+		local Data = {
+			text = formatLegState(Publish),
+			color = Color,
+			size = UDim2.new(_UDim4, UDim.new(1, 0)),
+			pos = UDim2.new(_UDim3, UDim.new(0, 0))
+		}
+		local Subscribe1 = Value.subscribe
+		Frames["row" .. LayoutOrder1] = CreateElementFunction("Frame", {
+			BackgroundTransparency = 1,
+			Size = UDim2.new(1, 0, 0, 20),
+			LayoutOrder = LayoutOrder1
+		}, {
+			Accent = Frame,
+			Label = RoactModule.createElement(CellLabelModule, {
+				text = Value.label,
+				size = UDim2.new(_UDim3, UDim.new(1, 0)),
+				pos = UDim2.new(0, 0, 0, 0),
+				textTruncate = Enum.TextTruncate.AtEnd
+			}),
+			Publish = CreateElementFunction1(LegCell, Data),
+			Subscribe = RoactModule.createElement(LegCell, {
+				text = formatLegState(Subscribe1),
+				color = Color1,
+				size = UDim2.new(_UDim4, UDim.new(1, 0)),
+				pos = UDim2.new(_UDim3 + _UDim4, UDim.new(0, 0))
+			})
+		})
 	end
 	local Text = Connectivity.rebootCount and tostring(Connectivity.rebootCount) or nil
 	Frames.restartRow = RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, 0, 0, 20),
-		LayoutOrder = #list + 1
+		LayoutOrder = #List + 1
 	}, {
 		Label = RoactModule.createElement(CellLabelModule, {
 			text = "ICE restarts (this session)",
@@ -284,12 +327,12 @@ local function TransportStateTable(p1)
 			textTruncate = Enum.TextTruncate.AtEnd
 		}),
 		Publish = RoactModule.createElement(LegCell, {
-			text = if Text == nil or Text == "" then "—" else Text,
+			text = formatLegState(Text),
 			size = UDim2.new(_UDim4, UDim.new(1, 0)),
 			pos = UDim2.new(_UDim3, UDim.new(0, 0))
 		}),
 		Subscribe = RoactModule.createElement(LegCell, {
-			text = if Text == nil or Text == "" then "—" else Text,
+			text = formatLegState(Text),
 			size = UDim2.new(_UDim4, UDim.new(1, 0)),
 			pos = UDim2.new(_UDim3 + _UDim4, UDim.new(0, 0))
 		})
@@ -298,7 +341,7 @@ local function TransportStateTable(p1)
 	Frames.timeToConnectedRow = RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, 0, 0, 20),
-		LayoutOrder = #list + 2
+		LayoutOrder = #List + 2
 	}, {
 		Label = RoactModule.createElement(CellLabelModule, {
 			text = "Time to connected",
@@ -307,12 +350,12 @@ local function TransportStateTable(p1)
 			textTruncate = Enum.TextTruncate.AtEnd
 		}),
 		Publish = RoactModule.createElement(LegCell, {
-			text = if Formatted == nil or Formatted == "" then "—" else Formatted,
+			text = formatLegState(Formatted),
 			size = UDim2.new(_UDim4, UDim.new(1, 0)),
 			pos = UDim2.new(_UDim3, UDim.new(0, 0))
 		}),
 		Subscribe = RoactModule.createElement(LegCell, {
-			text = if Formatted == nil or Formatted == "" then "—" else Formatted,
+			text = formatLegState(Formatted),
 			size = UDim2.new(_UDim4, UDim.new(1, 0)),
 			pos = UDim2.new(_UDim3 + _UDim4, UDim.new(0, 0))
 		})
@@ -322,7 +365,7 @@ local function TransportStateTable(p1)
 	Frames.selectedCandidatePairRow = RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, 0, 0, 20),
-		LayoutOrder = #list + 3
+		LayoutOrder = #List + 3
 	}, {
 		Label = RoactModule.createElement(CellLabelModule, {
 			text = "Selected candidate pair",
@@ -331,12 +374,12 @@ local function TransportStateTable(p1)
 			textTruncate = Enum.TextTruncate.AtEnd
 		}),
 		Publish = RoactModule.createElement(LegCell, {
-			text = if FormatSelectedCandidatePairResult == nil or FormatSelectedCandidatePairResult == "" then "—" else FormatSelectedCandidatePairResult,
+			text = formatLegState(FormatSelectedCandidatePairResult),
 			size = UDim2.new(_UDim4, UDim.new(1, 0)),
 			pos = UDim2.new(_UDim3, UDim.new(0, 0))
 		}),
 		Subscribe = RoactModule.createElement(LegCell, {
-			text = if FormatSelectedCandidatePairResult1 == nil or FormatSelectedCandidatePairResult1 == "" then "—" else FormatSelectedCandidatePairResult1,
+			text = formatLegState(FormatSelectedCandidatePairResult1),
 			size = UDim2.new(_UDim4, UDim.new(1, 0)),
 			pos = UDim2.new(_UDim3 + _UDim4, UDim.new(0, 0))
 		})
@@ -411,20 +454,20 @@ local function TransportStateTable(p1)
 	})
 end
 
-local _ = function(p2): string
+local function formatMLineIndex(p2): string --[[ Line: 401 | Recovered 2 calls inlined by the compiler ]]
 	local SdpMLineIndex = p2.sdpMLineIndex
 	
 	return if SdpMLineIndex == nil then "—" else tostring(SdpMLineIndex)
 end
 
-local _ = function(p2)
-	return if p2 == nil or p2 == "" then "—" else p2
+local function formatOrDash(CandidateType) --[[ Line: 409 | Recovered 5 calls inlined by the compiler ]]
+	return if CandidateType == nil or CandidateType == "" then "—" else CandidateType
 end
 
 local function TypePill(p2)
-	-- upvalues: config3 (copy), config4 (copy), RoactModule (copy), ConstantsModule (copy)
+	-- upvalues: Config (copy), Config1 (copy), RoactModule (copy), ConstantsModule (copy), formatOrDash (copy)
 	local CandidateType = p2.candidateType
-	local Entry = CandidateType and config3[CandidateType] or config4
+	local Setting = CandidateType and Config[CandidateType] or Config1
 	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -437,7 +480,7 @@ local function TypePill(p2)
 			Position = UDim2.new(0, 0, 0.5, 0),
 			Size = UDim2.new(0, 0, 0, 16),
 			AutomaticSize = Enum.AutomaticSize.X,
-			BackgroundColor3 = Entry.background
+			BackgroundColor3 = Setting.background
 		}, {
 			Corner = RoactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 8) }),
 			Padding = RoactModule.createElement("UIPadding", {
@@ -446,111 +489,114 @@ local function TypePill(p2)
 			}),
 			Label = RoactModule.createElement("TextLabel", {
 				BackgroundTransparency = 1,
-				Text = if CandidateType == nil or CandidateType == "" then "—" else CandidateType,
+				Text = formatOrDash(CandidateType),
 				Size = UDim2.new(0, 0, 1, 0),
 				AutomaticSize = Enum.AutomaticSize.X,
 				Font = ConstantsModule.Font.MainWindow,
 				TextSize = ConstantsModule.DefaultFontSize.MainWindow - 2,
-				TextColor3 = Entry.text,
+				TextColor3 = Setting.text,
 				TextXAlignment = Enum.TextXAlignment.Center
 			})
 		})
 	})
 end
 
-local t = {}
+local T = {}
 
-local _ = function(Key)
-	-- upvalues: IceCandidateParserModule (copy), t (copy)
+local function parseIceCandidateCached(Key)
+	-- upvalues: IceCandidateParserModule (copy), T (copy)
 	if not Key then
 		return IceCandidateParserModule(Key)
 	end
-	local Entry = t[Key]
+	local Entry = T[Key]
 	
 	if Entry == nil then
 		Entry = IceCandidateParserModule(Key)
-		t[Key] = Entry
+		T[Key] = Entry
 	end
 	return Entry
 end
 
 local function CandidateTable(p2)
-	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), IceCandidateParserModule (copy), t (copy), RoactModule (copy), TypePill (copy), _UDim5 (copy), CellLabelModule (copy), _UDim6 (copy), _UDim7 (copy), _UDim8 (copy), _UDim9 (copy), _UDim10 (copy), _UDim (copy), _UDim1 (copy), _UDim2 (copy), HeaderCell (copy), GroupHeader (copy)
+	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), IceCandidateParserModule (copy), T (copy), RoactModule (copy), TypePill (copy), _UDim5 (copy), CellLabelModule (copy), _UDim6 (copy), _UDim7 (copy), _UDim8 (copy), _UDim9 (copy), _UDim10 (copy), _UDim (copy), _UDim1 (copy), _UDim2 (copy), HeaderCell (copy), GroupHeader (copy), formatMLineIndex (copy), formatOrDash (copy)
 	local Title = p2.title
 	local Candidates = p2.candidates or {}
 	local LayoutOrder = p2.layoutOrder
 	local FFlagVoiceDebugConsoleV2Module = GetFFlagVoiceDebugConsoleV2Module()
 	local Frames = {}
 	
-	for LayoutOrder1, candidate in Candidates do
+	for LayoutOrder1, Candidate in Candidates do
 		if not FFlagVoiceDebugConsoleV2Module then
-			local SdpMLineIndex = candidate.sdpMLineIndex
 			Frames["candidate" .. LayoutOrder1] = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, 20),
 				LayoutOrder = LayoutOrder1
 			}, {
 				Candidate = RoactModule.createElement(CellLabelModule, {
-					text = candidate.candidate,
+					text = Candidate.candidate,
 					size = UDim2.new(_UDim, UDim.new(1, 0)),
 					pos = UDim2.new(0, 0, 0, 0),
 					textTruncate = Enum.TextTruncate.AtEnd
 				}),
 				SdpMid = RoactModule.createElement(CellLabelModule, {
-					text = candidate.sdpMid,
+					text = Candidate.sdpMid,
 					size = UDim2.new(_UDim1, UDim.new(1, 0)),
 					pos = UDim2.new(_UDim, UDim.new(0, 0)),
 					textTruncate = Enum.TextTruncate.AtEnd
 				}),
 				SdpMLineIndex = RoactModule.createElement(CellLabelModule, {
-					text = if SdpMLineIndex == nil then "—" else tostring(SdpMLineIndex),
+					text = formatMLineIndex(Candidate),
 					size = UDim2.new(_UDim2, UDim.new(1, 0)),
 					pos = UDim2.new(_UDim + _UDim1, UDim.new(0, 0))
 				})
 			})
 			continue
 		end
-		local Candidate = candidate.candidate
+		local Candidate1 = Candidate.candidate
 		local IceCandidateParserModuleResult = nil
 		
-		if Candidate then
-			local Entry = t[Candidate]
+		if Candidate1 then
+			local Entry = T[Candidate1]
 			
 			if Entry == nil then
-				Entry = IceCandidateParserModule(Candidate)
-				t[Candidate] = Entry
+				Entry = IceCandidateParserModule(Candidate1)
+				T[Candidate1] = Entry
 			end
 			IceCandidateParserModuleResult = Entry
 		else
-			IceCandidateParserModuleResult = IceCandidateParserModule(Candidate)
+			IceCandidateParserModuleResult = IceCandidateParserModule(Candidate1)
 		end
+		local CreateElementFunction = RoactModule.createElement
+		local CreateElementFunction1 = RoactModule.createElement
 		local Protocol = IceCandidateParserModuleResult.protocol
-		local config = {
-			text = if Protocol == nil or Protocol == "" then "—" else Protocol,
+		local Data = {
+			text = formatOrDash(Protocol),
 			size = UDim2.new(_UDim6, UDim.new(1, 0)),
 			pos = UDim2.new(_UDim5, UDim.new(0, 0))
 		}
+		local CreateElementFunction2 = RoactModule.createElement
 		local Priority = IceCandidateParserModuleResult.priority
-		local config1 = {
-			text = if Priority == nil or Priority == "" then "—" else Priority,
+		local Data1 = {
+			text = formatOrDash(Priority),
 			size = UDim2.new(_UDim7, UDim.new(1, 0)),
 			pos = UDim2.new(_UDim5 + _UDim6, UDim.new(0, 0))
 		}
+		local CreateElementFunction3 = RoactModule.createElement
 		local Component = IceCandidateParserModuleResult.component
-		local config2 = {
-			text = if Component == nil or Component == "" then "—" else Component,
+		local Data2 = {
+			text = formatOrDash(Component),
 			size = UDim2.new(_UDim8, UDim.new(1, 0)),
 			pos = UDim2.new(_UDim5 + _UDim6 + _UDim7, UDim.new(0, 0))
 		}
-		local SdpMid = candidate.sdpMid
-		local config3 = {
-			text = if SdpMid == nil or SdpMid == "" then "—" else SdpMid,
+		local CreateElementFunction4 = RoactModule.createElement
+		local SdpMid = Candidate.sdpMid
+		local Data3 = {
+			text = formatOrDash(SdpMid),
 			size = UDim2.new(_UDim9, UDim.new(1, 0)),
 			pos = UDim2.new(_UDim5 + _UDim6 + _UDim7 + _UDim8, UDim.new(0, 0)),
 			textTruncate = Enum.TextTruncate.AtEnd
 		}
-		local SdpMLineIndex = candidate.sdpMLineIndex
-		Frames["candidate" .. LayoutOrder1] = RoactModule.createElement("Frame", {
+		Frames["candidate" .. LayoutOrder1] = CreateElementFunction("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 0, 20),
 			LayoutOrder = LayoutOrder1
@@ -560,12 +606,12 @@ local function CandidateTable(p2)
 				size = UDim2.new(_UDim5, UDim.new(1, 0)),
 				pos = UDim2.new(0, 0, 0, 0)
 			}),
-			Proto = RoactModule.createElement(CellLabelModule, config),
-			Priority = RoactModule.createElement(CellLabelModule, config1),
-			Comp = RoactModule.createElement(CellLabelModule, config2),
-			Mid = RoactModule.createElement(CellLabelModule, config3),
+			Proto = CreateElementFunction1(CellLabelModule, Data),
+			Priority = CreateElementFunction2(CellLabelModule, Data1),
+			Comp = CreateElementFunction3(CellLabelModule, Data2),
+			Mid = CreateElementFunction4(CellLabelModule, Data3),
 			Idx = RoactModule.createElement(CellLabelModule, {
-				text = if SdpMLineIndex == nil then "—" else tostring(SdpMLineIndex),
+				text = formatMLineIndex(Candidate),
 				size = UDim2.new(_UDim10, UDim.new(1, 0)),
 				pos = UDim2.new(_UDim5 + _UDim6 + _UDim7 + _UDim8 + _UDim9, UDim.new(0, 0))
 			})
@@ -668,14 +714,9 @@ local function CandidateTable(p2)
 	})
 end
 
-local _ = function(Text: string)
-	return if Text == nil then nil else string.gsub(string.gsub(Text, "[<>&\"']", {
-		["<"] = "&lt;",
-		[">"] = "&gt;",
-		["&"] = "&amp;",
-		["\""] = "&quot;",
-		["'"] = "&apos;"
-	}), "redacted", string.format("<font color=\"#%s\">redacted</font>", "6B6F75"))
+local function toRichTextSdp(Sdp: string) --[[ Line: 674 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: richTextEscape (copy)
+	return if Sdp == nil then nil else string.gsub(richTextEscape(Sdp), "redacted", string.format("<font color=\"#%s\">redacted</font>", "6B6F75"))
 end
 
 local SdpSection = RoactModule.PureComponent:extend("SdpSection")
@@ -692,19 +733,13 @@ function SdpSection.init(p3)
 end
 
 function SdpSection.render(p3)
-	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), RoactModule (copy), BannerButtonModule (copy), CellLabelModule (copy), ConstantsModule (copy)
+	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), RoactModule (copy), BannerButtonModule (copy), CellLabelModule (copy), ConstantsModule (copy), richTextEscape (copy), toRichTextSdp (copy)
 	local Label = p3.props.label
 	local Sdp: string = p3.props.sdp
 	local LayoutOrder = p3.props.layoutOrder
 	local FFlagVoiceDebugConsoleV2Module = GetFFlagVoiceDebugConsoleV2Module()
 	local IsNotSdpMatch: boolean = Sdp ~= nil and Sdp ~= ""
-	local Replaced = FFlagVoiceDebugConsoleV2Module and IsNotSdpMatch and (if Sdp == nil then nil else string.gsub(string.gsub(Sdp, "[<>&\"']", {
-		["<"] = "&lt;",
-		[">"] = "&gt;",
-		["&"] = "&amp;",
-		["\""] = "&quot;",
-		["'"] = "&apos;"
-	}), "redacted", string.format("<font color=\"#%s\">redacted</font>", "6B6F75"))) or Sdp
+	local RichTextSdp = FFlagVoiceDebugConsoleV2Module and IsNotSdpMatch and toRichTextSdp(Sdp) or Sdp
 	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -731,7 +766,7 @@ function SdpSection.render(p3)
 			TextWrapped = true,
 			BackgroundTransparency = 1,
 			LayoutOrder = 2,
-			Text = Replaced,
+			Text = RichTextSdp,
 			RichText = FFlagVoiceDebugConsoleV2Module,
 			TextSize = FFlagVoiceDebugConsoleV2Module and ConstantsModule.DefaultFontSize.MainWindow - 3 or ConstantsModule.DefaultFontSize.MainWindow,
 			TextColor3 = ConstantsModule.Color.Text,
@@ -750,7 +785,7 @@ return function(p3)
 	local Connectivity = p3.connectivity or {}
 	local LayoutOrder = p3.layoutOrder
 	local FFlagVoiceDebugConsoleV2Module = GetFFlagVoiceDebugConsoleV2Module()
-	local config = {
+	local Data = {
 		TransportState = FFlagVoiceDebugConsoleV2Module and RoactModule.createElement(TransportStateTable, { layoutOrder = 1, connectivity = Connectivity }) or nil,
 		PublishCandidates = RoactModule.createElement(CandidateTable, {
 			title = "Publish ICE candidates",
@@ -790,13 +825,13 @@ return function(p3)
 	}
 	
 	if FFlagVoiceDebugConsoleV2Module then
-		return RoactModule.createElement(CollapsibleSectionModule, { title = "Connectivity", layoutOrder = LayoutOrder }, config)
+		return RoactModule.createElement(CollapsibleSectionModule, { title = "Connectivity", layoutOrder = LayoutOrder }, Data)
 	else
-		config.UIListLayout = RoactModule.createElement("UIListLayout", {
+		Data.UIListLayout = RoactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			Padding = UDim.new(0, MainRowPadding)
 		})
-		config.SectionHeader = RoactModule.createElement(CellLabelModule, {
+		Data.SectionHeader = RoactModule.createElement(CellLabelModule, {
 			text = "CONNECTIVITY",
 			bold = true,
 			layoutOrder = 0,
@@ -809,6 +844,6 @@ return function(p3)
 			Size = UDim2.new(1, 0, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
 			LayoutOrder = LayoutOrder
-		}, config)
+		}, Data)
 	end
 end

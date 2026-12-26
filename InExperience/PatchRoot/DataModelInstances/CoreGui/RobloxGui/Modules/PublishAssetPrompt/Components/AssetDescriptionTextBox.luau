@@ -1,12 +1,16 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
 local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
 local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TModule = require(CorePackages.Packages.t)
+local RoactGamepadModule = require(CorePackages.Packages.RoactGamepad)
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
-local Focusable = require(CorePackages.Packages.RoactGamepad).Focusable
+local Focusable = RoactGamepadModule.Focusable
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local NormalizeFontFaceFunction = require(CorePackages.Packages.Foundation).Utility.normalizeFontFace
 local GetTextSizeFunction = require(CorePackages.Workspace.Packages.Style).GetTextSize
@@ -29,16 +33,15 @@ AssetDescriptionTextBox.validateProps = TModule.strictInterface({
 	defaultDescription = TModule.optional(TModule.string)
 })
 
-local function _(p1): number
+local function getStringLength(p1): number --[[ Line: 56 | Recovered 3 calls inlined by the compiler ]]
 	local Length = utf8.len(utf8.nfcnormalize(p1))
 	
 	return if Length == nil then 0 else Length
 end
 
-local _ = function(p1, p2): boolean
-	local Length = utf8.len(utf8.nfcnormalize(p1))
-	
-	return p2 < (if Length == nil then 0 else Length)
+local function isDescriptionTooLong(p1, p2): boolean
+	-- upvalues: getStringLength (copy)
+	return p2 < getStringLength(p1)
 end
 
 function AssetDescriptionTextBox.init(p1)
@@ -86,27 +89,26 @@ function AssetDescriptionTextBox.calculateNeedsRescroll(p1, p2, CaptionBody)
 end
 
 function AssetDescriptionTextBox.onTextChanged(p1, p2, p3, CaptionBody)
-	-- upvalues: FFlagPublishAssetPromptHandleInvalidUtf8Module (copy), GetTextSizeFunction (copy)
+	-- upvalues: FFlagPublishAssetPromptHandleInvalidUtf8Module (copy), GetTextSizeFunction (copy), getStringLength (copy)
 	local Text = p2.Text
 	local LastValidDescription = p1.state.lastValidDescription
-	repeat
-		if not FFlagPublishAssetPromptHandleInvalidUtf8Module or utf8.len(Text) ~= nil then
-			local Length = utf8.len(utf8.nfcnormalize(Text))
-			
-			if (if Length == nil then 0 else Length) <= 1000 then
-				LastValidDescription = p2.Text
-				continue
-			end
-		end
+	local Flag = false
+	
+	if FFlagPublishAssetPromptHandleInvalidUtf8Module and utf8.len(Text) == nil then
+		Flag = true
+	elseif getStringLength(Text) > 1000 then
+		Flag = true
+	else
+		LastValidDescription = p2.Text
+	end
+	if Flag then
 		Text = LastValidDescription
 		p2.Text = Text
-		break
-	until true
-	local Length = utf8.len(utf8.nfcnormalize(Text))
+	end
 	p1:setState({
 		lastValidDescription = LastValidDescription,
 		assetDescription = Text,
-		descriptionLength = if Length == nil then 0 else Length,
+		descriptionLength = getStringLength(Text),
 		canvasHeight = math.max(100, GetTextSizeFunction(Text, CaptionBody.RelativeSize * p3.Font.BaseSize, p3.Tokens.Typography.BodySmall.Font, Vector2.new(p1.state.textBoxWidth, 10000), { addTemporaryPadding = false }).Y)
 	})
 	p1.props.onAssetDescriptionUpdated(Text)

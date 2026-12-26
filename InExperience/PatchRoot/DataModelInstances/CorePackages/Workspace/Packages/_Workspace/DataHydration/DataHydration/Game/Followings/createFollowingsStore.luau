@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local SignalsModule = require(Parent.Signals)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
@@ -17,7 +20,7 @@ local FFlagLuaAppDataHydrationUpdateItem = require(Parent.SharedFlags).FFlagLuaA
 return function()
 	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), LogResponseErrorFunction (copy), FollowingsUrlBuilderModule (copy), FetchFollowingModule (copy), FollowingsStoreTypesModule (copy), DiscoveryEventErrorLogger (copy), SignalsModule (copy), RequestUpdateFollowingModule (copy), FFlagLuaAppDataHydrationUpdateItem (copy)
 	local DataCacheModule = CreateDataCacheModule()
-	local Config = nil
+	local Data = nil
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
 		cache = DataCacheModule,
@@ -26,13 +29,13 @@ return function()
 			LogResponseErrorFunction(FollowingsUrlBuilderModule.FOLLOWING_STATUS_URL, p1)
 		end,
 		onClear = function()
-			-- upvalues: Config (ref)
-			Config = nil
+			-- upvalues: Data (ref)
+			Data = nil
 		end,
 		fetchFn = function(UniverseId, _)
-			-- upvalues: FetchFollowingModule (upval), FollowingsStoreTypesModule (upval), DiscoveryEventErrorLogger (upval), Config (ref)
+			-- upvalues: FetchFollowingModule (upval), FollowingsStoreTypesModule (upval), DiscoveryEventErrorLogger (upval), Data (ref)
 			return FetchFollowingModule(UniverseId):andThen(function(Result)
-				-- upvalues: FollowingsStoreTypesModule (upval), DiscoveryEventErrorLogger (upval), Config (upval)
+				-- upvalues: FollowingsStoreTypesModule (upval), DiscoveryEventErrorLogger (upval), Data (upval)
 				local ResponseBody = Result.responseBody
 				
 				if not FollowingsStoreTypesModule.followingResponseValidator(ResponseBody) then
@@ -45,7 +48,7 @@ return function()
 					error({ StatusCode = Result.responseCode })
 				end
 				if ResponseBody.FollowingCountByType and ResponseBody.FollowingLimitByType then
-					Config = {
+					Data = {
 						followingCountByType = ResponseBody.FollowingCountByType,
 						followingLimitByType = ResponseBody.FollowingLimitByType
 					}
@@ -63,8 +66,6 @@ return function()
 						universeId = UniverseId,
 						clientError = Err.message or Err.ClientError
 					})
-					
-					return
 				else
 					error(Err)
 				end
@@ -80,14 +81,14 @@ return function()
 		getAndFetchFollowing = DataResolverModule.getAndFetchItem,
 		getAndFetchFollowings = DataResolverModule.getAndFetchItems,
 		updateFollowing = function(UniverseId, IsFollowing)
-			-- upvalues: SignalsModule (upval), DataCacheModule (copy), Config (ref), RequestUpdateFollowingModule (upval), DiscoveryEventErrorLogger (upval), LogResponseErrorFunction (upval), FollowingsUrlBuilderModule (upval)
+			-- upvalues: SignalsModule (upval), DataCacheModule (copy), Data (ref), RequestUpdateFollowingModule (upval), DiscoveryEventErrorLogger (upval), LogResponseErrorFunction (upval), FollowingsUrlBuilderModule (upval)
 			local Signal, Signal2 = SignalsModule.createSignal(nil)
 			local Item = DataCacheModule.getItem(UniverseId)
 			local DataResult = Item and Item.data(false)
 			local IsFollowing1 = if DataResult then DataResult.isFollowing else nil
-			local Config1 = Config
+			local Data1 = Data
 			
-			if IsFollowing and Config1 and Config1.followingLimitByType <= Config1.followingCountByType then
+			if IsFollowing and Data1 and Data1.followingLimitByType <= Data1.followingCountByType then
 				Signal2({
 					type = "error",
 					errorType = "LimitReached",
@@ -99,21 +100,21 @@ return function()
 			end
 			DataCacheModule.updateItem(UniverseId, { isFollowing = IsFollowing })
 			
-			if Config1 then
-				Config = {
-					followingCountByType = (Config1 and Config1.followingCountByType or 0) + (if IsFollowing then 1 else -1),
-					followingLimitByType = Config1.followingLimitByType
+			if Data1 then
+				Data = {
+					followingCountByType = (Data1.followingCountByType or 0) + (if IsFollowing then 1 else -1),
+					followingLimitByType = Data1.followingLimitByType
 				}
 			end
 			RequestUpdateFollowingModule(UniverseId, IsFollowing):andThen(function()
 				-- upvalues: Signal2 (copy), IsFollowing (copy)
 				Signal2({ type = "success", isFollowing = IsFollowing })
 			end):catch(function(Err)
-				-- upvalues: DataCacheModule (upval), UniverseId (copy), IsFollowing1 (copy), Config1 (copy), Config (upval), Signal2 (copy), DiscoveryEventErrorLogger (upval), IsFollowing (copy), LogResponseErrorFunction (upval), FollowingsUrlBuilderModule (upval)
+				-- upvalues: DataCacheModule (upval), UniverseId (copy), IsFollowing1 (copy), Data1 (copy), Data (upval), Signal2 (copy), DiscoveryEventErrorLogger (upval), IsFollowing (copy), LogResponseErrorFunction (upval), FollowingsUrlBuilderModule (upval)
 				DataCacheModule.updateItem(UniverseId, { isFollowing = IsFollowing1 })
 				
-				if Config1 then
-					Config = Config1
+				if Data1 then
+					Data = Data1
 				end
 				local HasClientError: boolean = type(Err) == "table" and Err.ClientError ~= nil
 				local Message = if HasClientError then Err.message or Err.ClientError else nil
@@ -132,8 +133,6 @@ return function()
 						method = if IsFollowing then "POST" else "DELETE",
 						clientError = Message
 					})
-					
-					return
 				else
 					LogResponseErrorFunction(FollowingsUrlBuilderModule.FOLLOWING_UPDATE_URL, { StatusCode = StatusCode })
 					DiscoveryEventErrorLogger.reportError("updateFollowing", "Error updating following", {
@@ -149,12 +148,12 @@ return function()
 		end,
 		updateItem = if FFlagLuaAppDataHydrationUpdateItem then DataCacheModule.updateItem else nil,
 		updateUserFollowingLimits = if FFlagLuaAppDataHydrationUpdateItem then function(p1)
-			-- upvalues: Config (ref)
-			Config = p1
+			-- upvalues: Data (ref)
+			Data = p1
 		end else nil,
 		clear = function()
-			-- upvalues: Config (ref), DataResolverModule (copy)
-			Config = nil
+			-- upvalues: Data (ref), DataResolverModule (copy)
+			Data = nil
 			DataResolverModule.clear()
 		end,
 		dispose = function()

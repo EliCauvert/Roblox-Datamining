@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.0ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
@@ -31,15 +34,15 @@ end
 
 local TrustedFriendCandidatesPageSize = game:DefineFastInt("TrustedFriendCandidatesPageSize", 20)
 local TrustedFriendCandidatesMaxReadsPerFetch = game:DefineFastInt("TrustedFriendCandidatesMaxReadsPerFetch", 5)
-local config = {
+local Data = {
 	None = TrustedConnectionStatusModule.Friends,
 	RequestSent = TrustedConnectionStatusModule.RequestSent,
 	RequestReceived = TrustedConnectionStatusModule.RequestReceived
 }
 
 return function()
-	-- upvalues: TrustedConnectionsStoreDataTtlSec (copy), CreateDataCacheModule (copy), FFlagConnectionManagementChips (copy), FFlagAddFriendsPageTrustedFriendRequestSection (copy), FFlagTrustedFriendCandidatesSection (copy), GetLocalPlayerUserIdFunction (copy), MergeListsWithoutDuplicatesFunction (copy), CryoModule (copy), CreateDataResolverModule (copy), RequestsModule (copy), CreateTrustedConnectionEventListenerModule (copy), TrustedConnectionStatusModule (copy), CreateFriendshipEventListenerModule (copy), PromiseModule (copy), FIntTrustedFriendRequestsPageSize (copy), TrustedFriendCandidatesPageSize (copy), config (copy), TrustedFriendCandidatesMaxReadsPerFetch (copy), FFlagProfileTFCardUseQrScanContext (copy)
-	local TrustedConnectionsStoreDataTtlSec1 = if TrustedConnectionsStoreDataTtlSec > 0 then TrustedConnectionsStoreDataTtlSec else 1e999
+	-- upvalues: TrustedConnectionsStoreDataTtlSec (copy), CreateDataCacheModule (copy), FFlagConnectionManagementChips (copy), FFlagAddFriendsPageTrustedFriendRequestSection (copy), FFlagTrustedFriendCandidatesSection (copy), GetLocalPlayerUserIdFunction (copy), MergeListsWithoutDuplicatesFunction (copy), CryoModule (copy), CreateDataResolverModule (copy), RequestsModule (copy), CreateTrustedConnectionEventListenerModule (copy), TrustedConnectionStatusModule (copy), CreateFriendshipEventListenerModule (copy), PromiseModule (copy), FIntTrustedFriendRequestsPageSize (copy), TrustedFriendCandidatesPageSize (copy), Data (copy), TrustedFriendCandidatesMaxReadsPerFetch (copy), FFlagProfileTFCardUseQrScanContext (copy)
+	local TrustedConnectionsStoreDataTtlSec1 = if TrustedConnectionsStoreDataTtlSec > 0 then TrustedConnectionsStoreDataTtlSec else math.huge
 	local DataCacheModule = CreateDataCacheModule(TrustedConnectionsStoreDataTtlSec1)
 	local DataCacheModule1 = CreateDataCacheModule(TrustedConnectionsStoreDataTtlSec1)
 	local DataCacheModule2 = if FFlagConnectionManagementChips then CreateDataCacheModule(TrustedConnectionsStoreDataTtlSec1) else nil
@@ -114,8 +117,6 @@ return function()
 				nextPageCursor = DataResult.nextPageCursor,
 				hasMore = DataResult.hasMore
 			})
-			
-			return
 		end
 	end else nil
 	local DataResolverModule = if FFlagConnectionManagementChips then CreateDataResolverModule({
@@ -224,12 +225,13 @@ return function()
 			
 			return RequestsModule.GetTrustedFriendRequests(if DataResult then DataResult.nextPageCursor else nil, FIntTrustedFriendRequestsPageSize):andThen(function(Result)
 				-- upvalues: CryoModule (upval), DataResult (copy), MergeListsWithoutDuplicatesFunction (upval)
+				local MapResult = CryoModule.List.map((if Result then Result.data else nil) or {}, function(p2)
+					return { id = tostring(p2.senderId), isUnseen = p2.isUnseen }
+				end)
 				local NextPageCursor = if Result then Result.nextPageCursor else nil
 				
 				return {
-					requests = MergeListsWithoutDuplicatesFunction(if DataResult then DataResult.requests else nil, CryoModule.List.map((if Result then Result.data else nil) or {}, function(p2)
-						return { id = tostring(p2.senderId), isUnseen = p2.isUnseen }
-					end), "id"),
+					requests = MergeListsWithoutDuplicatesFunction(if DataResult then DataResult.requests else nil, MapResult, "id"),
 					nextPageCursor = NextPageCursor,
 					hasMore = NextPageCursor ~= nil
 				}
@@ -249,35 +251,39 @@ return function()
 		end
 	}) else nil
 	
-	local function fetchTrustedFriendCandidatesPage(NextCursor, p1)
-		-- upvalues: RequestsModule (upval), TrustedFriendCandidatesPageSize (upval), config (upval), fetchTrustedFriendCandidatesPage (copy)
+	local function fetchTrustedFriendCandidatesPage(NextCursor, A)
+		-- upvalues: RequestsModule (upval), TrustedFriendCandidatesPageSize (upval), Data (upval), fetchTrustedFriendCandidatesPage (copy)
 		return RequestsModule.GetTrustedFriendCandidates(NextCursor, TrustedFriendCandidatesPageSize):andThen(function(Result)
-			-- upvalues: config (upval), p1 (copy), fetchTrustedFriendCandidatesPage (upval)
+			-- upvalues: Data (upval), A (copy), fetchTrustedFriendCandidatesPage (upval)
 			local NextCursor = if Result then Result.NextCursor else nil
 			local Candidates = {}
 			local Statuses = {}
 			
-			for _, value in if Result and Result.PageItems then Result.PageItems else {} do
-				local Text = tostring(value.userId)
+			for _, Value in if Result and Result.PageItems then Result.PageItems else {} do
+				local Text = tostring(Value.userId)
 				table.insert(Candidates, { id = Text })
-				Statuses[Text] = config[value.state]
+				Statuses[Text] = Data[Value.state]
 			end
-			return if #Candidates == 0 and NextCursor ~= nil and p1 > 1 then fetchTrustedFriendCandidatesPage(NextCursor, p1 - 1) else {
-				candidates = Candidates,
-				statuses = Statuses,
-				nextPageCursor = NextCursor
-			}
+			if #Candidates == 0 and NextCursor ~= nil and A > 1 then
+				return fetchTrustedFriendCandidatesPage(NextCursor, A - 1)
+			else
+				return {
+					candidates = Candidates,
+					statuses = Statuses,
+					nextPageCursor = NextCursor
+				}
+			end
 		end)
 	end
 	
-	local function applyTrustedFriendCandidatesPage(p2, DataResult)
+	local function applyTrustedFriendCandidatesPage(p1, DataResult)
 		-- upvalues: DataCacheModule (copy), MergeListsWithoutDuplicatesFunction (upval)
-		DataCacheModule.updateItems(p2.statuses)
+		DataCacheModule.updateItems(p1.statuses)
 		
 		return {
-			candidates = MergeListsWithoutDuplicatesFunction(if DataResult then DataResult.candidates else nil, p2.candidates, "id"),
-			nextPageCursor = p2.nextPageCursor,
-			hasMore = p2.nextPageCursor ~= nil
+			candidates = MergeListsWithoutDuplicatesFunction(if DataResult then DataResult.candidates else nil, p1.candidates, "id"),
+			nextPageCursor = p1.nextPageCursor,
+			hasMore = p1.nextPageCursor ~= nil
 		}
 	end
 	
@@ -285,31 +291,35 @@ return function()
 		supportsMultiGet = false,
 		replaceItems = true,
 		cache = DataCacheModule5,
-		fetchFn = function(_, p2)
-			-- upvalues: Flag1 (ref), TrustedFriendCandidatesMaxReadsPerFetch (upval), RequestsModule (upval), TrustedFriendCandidatesPageSize (upval), config (upval), fetchTrustedFriendCandidatesPage (copy), applyTrustedFriendCandidatesPage (copy)
+		fetchFn = function(_, p1)
+			-- upvalues: Flag1 (ref), TrustedFriendCandidatesMaxReadsPerFetch (upval), RequestsModule (upval), TrustedFriendCandidatesPageSize (upval), Data (upval), fetchTrustedFriendCandidatesPage (copy), applyTrustedFriendCandidatesPage (copy)
 			local Flag: boolean = Flag1
 			Flag1 = false
-			local DataResult = if Flag then nil else p2.data(false)
+			local DataResult = if Flag then nil else p1.data(false)
 			
 			return RequestsModule.GetTrustedFriendCandidates(if DataResult then DataResult.nextPageCursor else nil, TrustedFriendCandidatesPageSize):andThen(function(Result)
-				-- upvalues: config (upval), TrustedFriendCandidatesMaxReadsPerFetch (copy), fetchTrustedFriendCandidatesPage (upval)
+				-- upvalues: Data (upval), TrustedFriendCandidatesMaxReadsPerFetch (copy), fetchTrustedFriendCandidatesPage (upval)
 				local NextCursor = if Result then Result.NextCursor else nil
 				local Candidates = {}
 				local Statuses = {}
 				
-				for _, value in if Result and Result.PageItems then Result.PageItems else {} do
-					local Text = tostring(value.userId)
+				for _, Value in if Result and Result.PageItems then Result.PageItems else {} do
+					local Text = tostring(Value.userId)
 					table.insert(Candidates, { id = Text })
-					Statuses[Text] = config[value.state]
+					Statuses[Text] = Data[Value.state]
 				end
-				return if #Candidates == 0 and NextCursor ~= nil and TrustedFriendCandidatesMaxReadsPerFetch > 1 then fetchTrustedFriendCandidatesPage(NextCursor, TrustedFriendCandidatesMaxReadsPerFetch - 1) else {
-					candidates = Candidates,
-					statuses = Statuses,
-					nextPageCursor = NextCursor
-				}
+				if #Candidates == 0 and NextCursor ~= nil and TrustedFriendCandidatesMaxReadsPerFetch > 1 then
+					return fetchTrustedFriendCandidatesPage(NextCursor, TrustedFriendCandidatesMaxReadsPerFetch - 1)
+				else
+					return {
+						candidates = Candidates,
+						statuses = Statuses,
+						nextPageCursor = NextCursor
+					}
+				end
 			end):andThen(function(Result)
-				-- upvalues: Flag (copy), p2 (copy), applyTrustedFriendCandidatesPage (upval)
-				return (applyTrustedFriendCandidatesPage(Result, if Flag then nil else p2.data(false)))
+				-- upvalues: Flag (copy), p1 (copy), applyTrustedFriendCandidatesPage (upval)
+				return (applyTrustedFriendCandidatesPage(Result, if Flag then nil else p1.data(false)))
 			end)
 		end
 	}) else nil
@@ -321,9 +331,9 @@ return function()
 		-- upvalues: GetLocalPlayerUserIdFunction (upval), DataResolverModule4 (copy)
 		DataResolverModule4.fetchItem((tostring(GetLocalPlayerUserIdFunction())))
 	end else nil
-	local v2 = if FFlagAddFriendsPageTrustedFriendRequestSection then function(p3)
+	local v2 = if FFlagAddFriendsPageTrustedFriendRequestSection then function(p2)
 		-- upvalues: Callback3 (copy), GetLocalPlayerUserIdFunction (upval), DataResolverModule4 (copy)
-		if p3 and p3.forceFetch then
+		if p2 and p2.forceFetch then
 			Callback3()
 		end
 		return DataResolverModule4.getAndFetchItem((tostring((GetLocalPlayerUserIdFunction()))))
@@ -335,8 +345,6 @@ return function()
 		
 		if not DataResult or DataResult.hasMore then
 			DataResolverModule3.fetchItem(Text)
-			
-			return
 		end
 	end else nil
 	local Callback4 = if FFlagAddFriendsPageTrustedFriendRequestSection then function()
@@ -344,9 +352,9 @@ return function()
 		Flag = true
 		DataResolverModule3.fetchItem((tostring(GetLocalPlayerUserIdFunction())))
 	end else nil
-	local v4 = if FFlagAddFriendsPageTrustedFriendRequestSection then function(p3)
+	local v4 = if FFlagAddFriendsPageTrustedFriendRequestSection then function(p2)
 		-- upvalues: Callback4 (copy), GetLocalPlayerUserIdFunction (upval), DataResolverModule3 (copy)
-		if p3 and p3.forceFetch then
+		if p2 and p2.forceFetch then
 			Callback4()
 		end
 		return DataResolverModule3.getAndFetchItem((tostring((GetLocalPlayerUserIdFunction()))))
@@ -356,9 +364,9 @@ return function()
 		Flag1 = true
 		DataResolverModule5.refetchItem((tostring(GetLocalPlayerUserIdFunction())))
 	end else nil
-	local v5 = if FFlagTrustedFriendCandidatesSection then function(p3)
+	local v5 = if FFlagTrustedFriendCandidatesSection then function(p2)
 		-- upvalues: Callback5 (copy), GetLocalPlayerUserIdFunction (upval), DataResolverModule5 (copy)
-		if p3 and p3.forceFetch then
+		if p2 and p2.forceFetch then
 			Callback5()
 		end
 		return DataResolverModule5.getAndFetchItem((tostring((GetLocalPlayerUserIdFunction()))))
@@ -370,13 +378,11 @@ return function()
 		
 		if not DataResult or DataResult.hasMore then
 			DataResolverModule5.fetchItem(Text)
-			
-			return
 		end
 	end else nil
-	local v7 = if FFlagTrustedFriendCandidatesSection then function(p3)
+	local v7 = if FFlagTrustedFriendCandidatesSection then function(p2)
 		-- upvalues: DataResolverModule2 (copy)
-		return DataResolverModule2.refetchItem(p3)
+		return DataResolverModule2.refetchItem(p2)
 	end else nil
 	local v8 = if FFlagAddFriendsPageTrustedFriendRequestSection then function()
 		-- upvalues: RequestsModule (upval), GetLocalPlayerUserIdFunction (upval), DataCacheModule3 (copy), DataCacheModule4 (copy), FFlagTrustedFriendCandidatesSection (upval), DataResolverModule2 (copy)
@@ -393,13 +399,13 @@ return function()
 	end else nil
 	
 	return {
-		getStatus = function(p3)
+		getStatus = function(p2)
 			-- upvalues: DataResolverModule2 (copy)
-			return DataResolverModule2.getAndFetchItem(p3)
+			return DataResolverModule2.getAndFetchItem(p2)
 		end,
-		getIsTrustedConnection = function(p3)
+		getIsTrustedConnection = function(p2)
 			-- upvalues: DataResolverModule1 (copy)
-			return DataResolverModule1.getAndFetchItem(p3)
+			return DataResolverModule1.getAndFetchItem(p2)
 		end,
 		getUserTrustedConnections = if FFlagConnectionManagementChips then v1 else nil,
 		getTrustedFriendRequests = if FFlagAddFriendsPageTrustedFriendRequestSection then v4 else nil,
@@ -411,65 +417,65 @@ return function()
 		loadMoreTrustedFriendCandidates = if FFlagTrustedFriendCandidatesSection then v6 else nil,
 		refetchTrustedFriendCandidates = if FFlagTrustedFriendCandidatesSection then Callback5 else nil,
 		refetchStatus = if FFlagTrustedFriendCandidatesSection then v7 else nil,
-		sendTrustedConnectionRequest = function(p3, p4)
+		sendTrustedConnectionRequest = function(p2, p3)
 			-- upvalues: RequestsModule (upval), FFlagProfileTFCardUseQrScanContext (upval), PromiseModule (upval), DataCacheModule (copy), TrustedConnectionStatusModule (upval)
-			return RequestsModule.PostUserSendTrustedConnectionRequest(p3, p4):andThen(function(Result)
-				-- upvalues: FFlagProfileTFCardUseQrScanContext (upval), PromiseModule (upval), DataCacheModule (upval), p3 (copy), TrustedConnectionStatusModule (upval)
+			return RequestsModule.PostUserSendTrustedConnectionRequest(p2, p3):andThen(function(Result)
+				-- upvalues: FFlagProfileTFCardUseQrScanContext (upval), PromiseModule (upval), DataCacheModule (upval), p2 (copy), TrustedConnectionStatusModule (upval)
 				if FFlagProfileTFCardUseQrScanContext and Result and Result.responseBody and Result.responseBody.success == false then
 					return PromiseModule.reject("Trusted connection request was not sent")
 				else
-					DataCacheModule.updateItems({ [p3] = TrustedConnectionStatusModule.RequestSent })
+					DataCacheModule.updateItems({ [p2] = TrustedConnectionStatusModule.RequestSent })
 					
 					return nil
 				end
 			end)
 		end,
-		acceptTrustedConnectionRequest = function(p3)
+		acceptTrustedConnectionRequest = function(p2)
 			-- upvalues: RequestsModule (upval), DataCacheModule (copy), TrustedConnectionStatusModule (upval), DataCacheModule1 (copy), FFlagAddFriendsPageTrustedFriendRequestSection (upval), Callback2 (copy), FFlagTrustedFriendCandidatesSection (upval), Callback1 (copy)
-			return RequestsModule.PostUserAcceptTrustedConnectionRequest(p3):andThen(function()
-				-- upvalues: DataCacheModule (upval), p3 (copy), TrustedConnectionStatusModule (upval), DataCacheModule1 (upval), FFlagAddFriendsPageTrustedFriendRequestSection (upval), Callback2 (upval), FFlagTrustedFriendCandidatesSection (upval), Callback1 (upval)
-				DataCacheModule.updateItems({ [p3] = TrustedConnectionStatusModule.TrustedFriends })
-				DataCacheModule1.updateItems({ [p3] = true })
+			return RequestsModule.PostUserAcceptTrustedConnectionRequest(p2):andThen(function()
+				-- upvalues: DataCacheModule (upval), p2 (copy), TrustedConnectionStatusModule (upval), DataCacheModule1 (upval), FFlagAddFriendsPageTrustedFriendRequestSection (upval), Callback2 (upval), FFlagTrustedFriendCandidatesSection (upval), Callback1 (upval)
+				DataCacheModule.updateItems({ [p2] = TrustedConnectionStatusModule.TrustedFriends })
+				DataCacheModule1.updateItems({ [p2] = true })
 				
 				if FFlagAddFriendsPageTrustedFriendRequestSection then
-					Callback2(p3)
+					Callback2(p2)
 				end
 				if FFlagTrustedFriendCandidatesSection then
-					Callback1(p3)
+					Callback1(p2)
 				end
 			end)
 		end,
-		ignoreTrustedConnectionRequest = function(p3)
+		ignoreTrustedConnectionRequest = function(p2)
 			-- upvalues: RequestsModule (upval), DataCacheModule (copy), TrustedConnectionStatusModule (upval), FFlagAddFriendsPageTrustedFriendRequestSection (upval), Callback2 (copy)
-			return RequestsModule.PostUserIgnoreTrustedConnectionRequest(p3):andThen(function()
-				-- upvalues: DataCacheModule (upval), p3 (copy), TrustedConnectionStatusModule (upval), FFlagAddFriendsPageTrustedFriendRequestSection (upval), Callback2 (upval)
-				DataCacheModule.updateItems({ [p3] = TrustedConnectionStatusModule.RequestIgnored })
+			return RequestsModule.PostUserIgnoreTrustedConnectionRequest(p2):andThen(function()
+				-- upvalues: DataCacheModule (upval), p2 (copy), TrustedConnectionStatusModule (upval), FFlagAddFriendsPageTrustedFriendRequestSection (upval), Callback2 (upval)
+				DataCacheModule.updateItems({ [p2] = TrustedConnectionStatusModule.RequestIgnored })
 				
 				if FFlagAddFriendsPageTrustedFriendRequestSection then
-					Callback2(p3)
+					Callback2(p2)
 				end
 			end)
 		end,
 		ignoreAllTrustedFriendRequests = if FFlagAddFriendsPageTrustedFriendRequestSection then v8 else nil,
-		removeTrustedConnectionRequest = function(p3)
+		removeTrustedConnectionRequest = function(p2)
 			-- upvalues: RequestsModule (upval), DataCacheModule (copy), TrustedConnectionStatusModule (upval), DataCacheModule1 (copy)
-			return RequestsModule.PostUserRemoveTrustedConnection(p3):andThen(function()
-				-- upvalues: DataCacheModule (upval), p3 (copy), TrustedConnectionStatusModule (upval), DataCacheModule1 (upval)
-				DataCacheModule.updateItems({ [p3] = TrustedConnectionStatusModule.RequestReceived })
-				DataCacheModule1.updateItems({ [p3] = false })
+			return RequestsModule.PostUserRemoveTrustedConnection(p2):andThen(function()
+				-- upvalues: DataCacheModule (upval), p2 (copy), TrustedConnectionStatusModule (upval), DataCacheModule1 (upval)
+				DataCacheModule.updateItems({ [p2] = TrustedConnectionStatusModule.RequestReceived })
+				DataCacheModule1.updateItems({ [p2] = false })
 			end)
 		end,
-		createTrustedFriendLink = function(p3)
+		createTrustedFriendLink = function(p2)
 			-- upvalues: RequestsModule (upval)
-			return RequestsModule.PostUserCreateTrustedFriendLink(p3)
+			return RequestsModule.PostUserCreateTrustedFriendLink(p2)
 		end,
-		validateTrustedFriendLink = function(p3, p4)
+		validateTrustedFriendLink = function(p2, p3)
 			-- upvalues: RequestsModule (upval)
-			return RequestsModule.PostUserValidateTrustedFriendLink(p3, p4)
+			return RequestsModule.PostUserValidateTrustedFriendLink(p2, p3)
 		end,
-		addTrustedFriendFromLink = function(p3, p4)
+		addTrustedFriendFromLink = function(p2, p3)
 			-- upvalues: RequestsModule (upval)
-			return RequestsModule.PostUserAddTrustedFriendFromLink(p3, p4)
+			return RequestsModule.PostUserAddTrustedFriendFromLink(p2, p3)
 		end,
 		clear = function()
 			-- upvalues: DataCacheModule (copy), DataCacheModule1 (copy), DataResolverModule1 (copy), DataResolverModule2 (copy), FFlagConnectionManagementChips (upval), DataCacheModule2 (copy), DataResolverModule (copy), FFlagAddFriendsPageTrustedFriendRequestSection (upval), DataCacheModule3 (copy), DataResolverModule3 (copy), DataCacheModule4 (copy), DataResolverModule4 (copy), FFlagTrustedFriendCandidatesSection (upval), DataCacheModule5 (copy), DataResolverModule5 (copy)

@@ -1,4 +1,7 @@
-﻿local ContextActionService = game:GetService("ContextActionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local VRService = game:GetService("VRService")
 local Parent = script:FindFirstAncestor("CoreGuiCommon").Parent
@@ -36,8 +39,6 @@ function HeadsetDisconnectDialog(p1)
 		
 		if game:GetEngineFeature("EnableLuaControlsRestartApp") then
 			MockGuiService:BroadcastNotification("", NotificationTypeList.RESTART_APP)
-			
-			return
 		else
 			MockGuiService:BroadcastNotification("", NotificationTypeList.NATIVE_EXIT)
 		end

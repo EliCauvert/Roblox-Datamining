@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local _ = require(Parent.MomentsTypes)
 local GetFFlagMomentsTTSAudioOverlayModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSAudioOverlay)
@@ -6,39 +9,39 @@ local FFlagMomentsTextOverlayV2Redesign = require(Parent.MomentsCommon).Flags.FF
 local FFlagMomentsCommentsCreatorControlModule = require(MomentsCreation.Flags.FFlagMomentsCommentsCreatorControl)
 local FFlagMomentsCreationSessionIdModule = require(MomentsCreation.Flags.FFlagMomentsCreationSessionId)
 
-local function _(p1)
-	return if typeof(p1) == "EnumItem" then p1.Name else p1
+local function enumName(CaptureType) --[[ Line: 19 | Recovered 4 calls inlined by the compiler ]]
+	return if typeof(CaptureType) == "EnumItem" then CaptureType.Name else CaptureType
 end
 
 local function convertTextOverlayStyle(TextOverlayStyle)
-	-- upvalues: FFlagMomentsTextOverlayV2Redesign (copy)
-	local t = {}
-	local Name = nil
+	-- upvalues: FFlagMomentsTextOverlayV2Redesign (copy), enumName (copy)
+	local T = {}
+	local EnumNameResult = nil
 	
 	if FFlagMomentsTextOverlayV2Redesign then
 		local TextOverlayStyleFont = TextOverlayStyle.font
-		Name = if typeof(TextOverlayStyleFont) == "EnumItem" then TextOverlayStyleFont.Name else TextOverlayStyleFont
+		EnumNameResult = enumName(TextOverlayStyleFont)
 	else
-		Name = TextOverlayStyle.font.Name
+		EnumNameResult = TextOverlayStyle.font.Name
 	end
-	t.font = Name
-	t.fontColor = {
+	T.font = EnumNameResult
+	T.fontColor = {
 		TextOverlayStyle.fontColor.R,
 		TextOverlayStyle.fontColor.G,
 		TextOverlayStyle.fontColor.B
 	}
-	t.fontSize = TextOverlayStyle.fontSize
-	local Name1 = nil
+	T.fontSize = TextOverlayStyle.fontSize
+	local EnumNameResult1 = nil
 	
 	if FFlagMomentsTextOverlayV2Redesign then
 		local TextXAlignment = TextOverlayStyle.textXAlignment
-		Name1 = if typeof(TextXAlignment) == "EnumItem" then TextXAlignment.Name else TextXAlignment
+		EnumNameResult1 = enumName(TextXAlignment)
 	else
-		Name1 = TextOverlayStyle.textXAlignment.Name
+		EnumNameResult1 = TextOverlayStyle.textXAlignment.Name
 	end
-	t.textXAlignment = Name1
+	T.textXAlignment = EnumNameResult1
 	
-	return t
+	return T
 end
 
 local function convertTextOverlay(p1)
@@ -54,30 +57,30 @@ local function convertTextOverlay(p1)
 end
 
 return function(p1, Capture, CreationSessionId)
-	-- upvalues: FFlagMomentsCreationSessionIdModule (copy), FFlagMomentsCommentsCreatorControlModule (copy), convertTextOverlay (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FFlagMomentsTextOverlayV2Redesign (copy)
-	local config = { caption = p1.description }
+	-- upvalues: FFlagMomentsCreationSessionIdModule (copy), FFlagMomentsCommentsCreatorControlModule (copy), convertTextOverlay (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), enumName (copy)
+	local Data = { caption = p1.description }
 	
 	if FFlagMomentsCreationSessionIdModule and CreationSessionId ~= nil and CreationSessionId ~= "" then
-		config.creationSessionId = CreationSessionId
+		Data.creationSessionId = CreationSessionId
 	end
 	if FFlagMomentsCommentsCreatorControlModule and p1.commentsEnabled == false then
-		config.commentsEnabled = false
+		Data.commentsEnabled = false
 	end
 	local CaptureType = p1.captureType
 	
-	if (if typeof(CaptureType) == "EnumItem" then CaptureType.Name else CaptureType) == Enum.CaptureType.Screenshot.Name then
-		config.widthPixels = p1.widthPixels
-		config.heightPixels = p1.heightPixels
+	if enumName(CaptureType) == Enum.CaptureType.Screenshot.Name then
+		Data.widthPixels = p1.widthPixels
+		Data.heightPixels = p1.heightPixels
 	end
 	if p1.edits then
 		if p1.edits.music then
-			config.music = {
+			Data.music = {
 				assetId = p1.edits.music.assetId,
 				startTime = p1.edits.music.startTime
 			}
 		end
 		if p1.edits.trim then
-			config.trim = {
+			Data.trim = {
 				startTime = p1.edits.trim.startTime,
 				endTime = p1.edits.trim.endTime
 			}
@@ -85,14 +88,14 @@ return function(p1, Capture, CreationSessionId)
 		if p1.edits.textOverlays then
 			local TextOverlays = {}
 			
-			for _, textOverlay in p1.edits.textOverlays do
-				table.insert(TextOverlays, (convertTextOverlay(textOverlay)))
+			for _, TextOverlay in p1.edits.textOverlays do
+				table.insert(TextOverlays, (convertTextOverlay(TextOverlay)))
 			end
-			config.textOverlays = TextOverlays
+			Data.textOverlays = TextOverlays
 		end
 		if GetFFlagMomentsTTSAudioOverlayModule and p1.edits.tts and p1.edits.tts.text ~= nil and p1.edits.tts.text ~= "" then
 			local Tts = p1.edits.tts
-			config.textToSpeech = {
+			Data.textToSpeech = {
 				{
 					pitch = 0,
 					speed = 1,
@@ -107,35 +110,35 @@ return function(p1, Capture, CreationSessionId)
 		local _ = p1.universeId
 	end
 	local UniverseId: number = p1.universeId
-	local UniverseIdOverride = if UniverseId == nil or UniverseId <= 0 then p1.universeIdOverride else UniverseId
+	local UniverseIdOverride = if UniverseId == nil or not (UniverseId > 0) then p1.universeIdOverride else UniverseId
 	
 	if UniverseIdOverride and p1.placeId then
-		config.primaryCta = { experienceId = UniverseIdOverride, placeId = p1.placeId }
+		Data.primaryCta = { experienceId = UniverseIdOverride, placeId = p1.placeId }
 	end
-	local IsNameMatch = nil
+	local IsEnumNameResultMatch = nil
 	if FFlagMomentsTextOverlayV2Redesign then
 		local CaptureType1 = p1.captureType
-		IsNameMatch = (if typeof(CaptureType1) == "EnumItem" then CaptureType1.Name else CaptureType1) == Enum.CaptureType.Video.Name
+		IsEnumNameResultMatch = enumName(CaptureType1) == Enum.CaptureType.Video.Name
 	else
-		IsNameMatch = p1.captureType == Enum.CaptureType.Video
+		IsEnumNameResultMatch = p1.captureType == Enum.CaptureType.Video
 	end
-	if IsNameMatch then
-		config.durationSeconds = p1.assetTotalDuration
+	if IsEnumNameResultMatch then
+		Data.durationSeconds = p1.assetTotalDuration
 	end
 	if Capture ~= nil then
-		config.media = {
+		Data.media = {
 			{
 				capture = Capture,
-				widthPixels = config.widthPixels,
-				heightPixels = config.heightPixels,
-				durationSeconds = config.durationSeconds,
-				trim = config.trim
+				widthPixels = Data.widthPixels,
+				heightPixels = Data.heightPixels,
+				durationSeconds = Data.durationSeconds,
+				trim = Data.trim
 			}
 		}
-		config.widthPixels = nil
-		config.heightPixels = nil
-		config.durationSeconds = nil
-		config.trim = nil
+		Data.widthPixels = nil
+		Data.heightPixels = nil
+		Data.durationSeconds = nil
+		Data.trim = nil
 	end
-	return config
+	return Data
 end

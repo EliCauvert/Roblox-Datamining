@@ -1,9 +1,12 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local _ = require(script.Parent.Parent.util.Types)
 
 return function(AssetTypeEnum, List)
 	-- upvalues: UGCValidationService (copy)
-	local config = {
+	local Data = {
 		isServer = true,
 		validateMeshPartAccessories = false,
 		assetTypeEnum = AssetTypeEnum
@@ -11,8 +14,8 @@ return function(AssetTypeEnum, List)
 	local EditableMeshes = {}
 	local EditableImages = {}
 	
-	for _, value in List do
-		for _, BinaryStringValue in value:GetDescendants() do
+	for _, Value in List do
+		for _, BinaryStringValue in Value:GetDescendants() do
 			if BinaryStringValue:IsA("BinaryStringValue") then
 				if BinaryStringValue.Name == "MeshId" or BinaryStringValue.Name == "CageMeshId" or BinaryStringValue.Name == "ReferenceMeshId" then
 					if not EditableMeshes[BinaryStringValue.Parent] then
@@ -34,8 +37,8 @@ return function(AssetTypeEnum, List)
 			end
 		end
 	end
-	config.editableMeshes = EditableMeshes
-	config.editableImages = EditableImages
+	Data.editableMeshes = EditableMeshes
+	Data.editableImages = EditableImages
 	
-	return config
+	return Data
 end

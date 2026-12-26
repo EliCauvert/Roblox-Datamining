@@ -1,9 +1,13 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local _ = require(script:FindFirstAncestor("AbuseReportMenu").Components.Types)
+local TnSAvatarIdentificationModule = require(CorePackages.Workspace.Packages.TnSAvatarIdentification)
 local TnSAdIdentificationModule = require(CorePackages.Workspace.Packages.TnSAdIdentification)
 local ScreenshotManager = require(CorePackages.Workspace.Packages.TnSScreenshot).ScreenshotManager
-local AvatarIdentification = require(CorePackages.Workspace.Packages.TnSAvatarIdentification).AvatarIdentification
+local AvatarIdentification = TnSAvatarIdentificationModule.AvatarIdentification
 local AdIdentification = TnSAdIdentificationModule.AdIdentification
 
 return function(p1, p2, Callback)

@@ -1,4 +1,7 @@
-﻿local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
 local Parent = FlyoutSidePanel.Parent
 local ReactModule = require(Parent.React)
 local UseDrawerVisibleFunction = require(Parent.Drawer).Hooks.useDrawerVisible
@@ -15,8 +18,8 @@ return function(p1)
 	ReactModule.useEffect(function()
 		-- upvalues: UseDrawerVisibleResult (copy), p1 (copy), FlyoutContentSettingsModule (upval), LogRenameMessagesToInboxExposureModule (upval), UseSelectorResult (copy)
 		if not UseDrawerVisibleResult then return end
-		for _, value in p1 do
-			if value.itemType == FlyoutContentSettingsModule.ItemType.Messages then
+		for _, Value in p1 do
+			if Value.itemType == FlyoutContentSettingsModule.ItemType.Messages then
 				LogRenameMessagesToInboxExposureModule("SidePanel", UseSelectorResult)
 				break
 			end

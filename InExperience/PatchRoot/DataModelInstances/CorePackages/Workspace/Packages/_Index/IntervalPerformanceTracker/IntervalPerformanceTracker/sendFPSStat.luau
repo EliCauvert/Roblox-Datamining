@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local RunService = game:GetService("RunService")
 local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
 local Parent = script:FindFirstAncestor("IntervalPerformanceTracker").Parent
@@ -9,11 +12,16 @@ local IsSpatialFunction = require(Parent.AppCommonLib).isSpatial
 
 local function getDefaultMetadata(MetaData)
 	-- upvalues: UserInputService (copy), IsSpatialFunction (copy), RunService (copy), HttpService (copy), DashModule (copy)
+	local Platform = UserInputService:GetPlatform()
+	
+	if IsSpatialFunction() then
+		Platform = "VR"
+	end
 	return (DashModule.assign({
 		appVersion = RunService:GetRobloxVersion(),
 		userAgent = HttpService:GetUserAgent(),
 		coreScriptVersion = RunService:GetCoreScriptVersion(),
-		platform = if IsSpatialFunction() then "VR" else UserInputService:GetPlatform()
+		platform = Platform
 	}, MetaData))
 end
 

@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.1ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local MotionModule = require(Parent.Motion)
 local UseMotionFunction = MotionModule.useMotion
@@ -23,31 +26,31 @@ local UseButtonMotionStatesModule = require(script.Parent.useButtonMotionStates)
 local UseButtonVariantsModule = require(script.Parent.useButtonVariants)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local UsePresentationContextFunction = require(Foundation.Providers.Style.PresentationContext).usePresentationContext
-local config = {
+local Map = {
 	[ButtonVariantModule.Link] = {
 		format = "<u>%s</u>",
 		controlState = { ControlStateModule.Hover, ControlStateModule.Pressed }
 	}
 }
 
-local function onProgressChange(p1: number): NumberSequence
+local function onProgressChange(A: number): NumberSequence
 	-- upvalues: ConstantsModule (copy)
 	return NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 0),
-		NumberSequenceKeypoint.new(math.max(0, p1 - 0.0001), 0),
-		NumberSequenceKeypoint.new(math.min(1, p1 + 0.0001), ConstantsModule.DISABLED_TRANSPARENCY),
+		NumberSequenceKeypoint.new(math.max(0, A - 0.0001), 0),
+		NumberSequenceKeypoint.new(math.min(1, A + 0.0001), ConstantsModule.DISABLED_TRANSPARENCY),
 		NumberSequenceKeypoint.new(1, ConstantsModule.DISABLED_TRANSPARENCY)
 	})
 end
 
-local function _(p1, p2)
+local function getTransparency(p1, p2)
 	return p2:map(function(p3)
 		-- upvalues: p1 (copy)
 		return if p1 == nil then p3 else p1 + (1 - p1) * p3
 	end)
 end
 
-local config1 = {
+local Data = {
 	isDisabled = false,
 	isLoading = false,
 	inputDelay = 0,
@@ -58,8 +61,8 @@ local config1 = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config1 (copy), ReactModule (copy), ControlStateModule (copy), ReactOtterModule (copy), EndAlignedIconsModule (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), UseButtonVariantsModule (copy), UseButtonMotionStatesModule (copy), ConstantsModule (copy), UseMotionFunction (copy), config (copy), ViewModule (copy), WithCommonPropsModule (copy), FillBehaviorModule (copy), AnimatePresence (copy), SpinnerModule (copy), FlagsModule (copy), ButtonIconModule (copy), TextModule (copy), onProgressChange (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), ReactModule (copy), ControlStateModule (copy), ReactOtterModule (copy), EndAlignedIconsModule (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), UseButtonVariantsModule (copy), UseButtonMotionStatesModule (copy), ConstantsModule (copy), UseMotionFunction (copy), Map (copy), ViewModule (copy), WithCommonPropsModule (copy), FillBehaviorModule (copy), AnimatePresence (copy), SpinnerModule (copy), FlagsModule (copy), ButtonIconModule (copy), TextModule (copy), onProgressChange (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local InputDelay: number = WithDefaultsModuleResult.inputDelay
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(ControlStateModule.Initialize)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(InputDelay > 0)
@@ -97,8 +100,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: WithDefaultsModuleResult (copy), UseMotionResult2_1 (copy), UseButtonMotionStatesModuleResult (copy)
 		if WithDefaultsModuleResult.isLoading then
 			UseMotionResult2_1(UseButtonMotionStatesModuleResult.Loading)
-			
-			return
 		else
 			UseMotionResult2_1(UseButtonMotionStatesModuleResult.Default)
 		end
@@ -107,8 +108,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: WithDefaultsModuleResult (copy), UseMotionResult2 (copy), UseButtonMotionStatesModuleResult (copy)
 		if WithDefaultsModuleResult.isDisabled then
 			UseMotionResult2(UseButtonMotionStatesModuleResult.Disabled)
-			
-			return
 		else
 			UseMotionResult2(UseButtonMotionStatesModuleResult.Default)
 		end
@@ -126,8 +125,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	})
 	local IsNotTextMatch: boolean = WithDefaultsModuleResult.text and WithDefaultsModuleResult.text ~= ""
 	local UseResult = ReactModule.useCallback(function(Value)
-		-- upvalues: config (upval), WithDefaultsModuleResult (copy), IsNotTextMatch (copy)
-		local Entry = config[WithDefaultsModuleResult.variant]
+		-- upvalues: Map (upval), WithDefaultsModuleResult (copy), IsNotTextMatch (copy)
+		local Entry = Map[WithDefaultsModuleResult.variant]
 		
 		return if IsNotTextMatch and Entry and table.find(Entry.controlState, Value) then Entry.format:format(WithDefaultsModuleResult.text) else WithDefaultsModuleResult.text
 	end, {
@@ -136,7 +135,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		IsNotTextMatch
 	})
 	local CreateElementFunction = ReactModule.createElement
-	local config2 = {
+	local Data1 = {
 		AutomaticSize = if WithDefaultsModuleResult.width.Scale == 0 and WithDefaultsModuleResult.width.Offset == 0 then Enum.AutomaticSize.X else nil,
 		cornerRadius = UDim.new(0, UseButtonVariantsModuleResult.container.radius)
 	}
@@ -157,15 +156,15 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	else
 		MapResult = nil
 	end
-	config2.backgroundStyle = MapResult
-	config2.flexItem = if WithDefaultsModuleResult.fillBehavior then {
+	Data1.backgroundStyle = MapResult
+	Data1.flexItem = if WithDefaultsModuleResult.fillBehavior then {
 		FlexMode = if WithDefaultsModuleResult.fillBehavior == FillBehaviorModule.Fill then Enum.UIFlexMode.Fill else Enum.UIFlexMode.Shrink
 	} else nil
-	local Stroke = nil
+	local Properties = nil
 	
 	if UseButtonVariantsModuleResult.container.stroke then
 		local Transparency1 = UseButtonVariantsModuleResult.container.stroke.Transparency
-		Stroke = {
+		Properties = {
 			Color = UseButtonVariantsModuleResult.container.stroke.Color,
 			Transparency = UseMotionResult.transparency:map(function(p2)
 				-- upvalues: Transparency1 (copy)
@@ -173,26 +172,26 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			end)
 		}
 	else
-		Stroke = nil
+		Properties = nil
 	end
-	config2.stroke = Stroke
-	config2.Size = UDim2.new(if WithDefaultsModuleResult.fillBehavior == FillBehaviorModule.Fill then 1 else WithDefaultsModuleResult.width.Scale, if WithDefaultsModuleResult.fillBehavior == FillBehaviorModule.Fill then 0 else WithDefaultsModuleResult.width.Offset, 0, UseButtonVariantsModuleResult.container.height)
-	config2.selection = {
+	Data1.stroke = Properties
+	Data1.Size = UDim2.new(if WithDefaultsModuleResult.fillBehavior == FillBehaviorModule.Fill then 1 else WithDefaultsModuleResult.width.Scale, if WithDefaultsModuleResult.fillBehavior == FillBehaviorModule.Fill then 0 else WithDefaultsModuleResult.width.Offset, 0, UseButtonVariantsModuleResult.container.height)
+	Data1.selection = {
 		Selectable = not WithDefaultsModuleResult.isDisabled and WithDefaultsModuleResult.Selectable,
 		NextSelectionUp = WithDefaultsModuleResult.NextSelectionUp,
 		NextSelectionDown = WithDefaultsModuleResult.NextSelectionDown,
 		NextSelectionLeft = WithDefaultsModuleResult.NextSelectionLeft,
 		NextSelectionRight = WithDefaultsModuleResult.NextSelectionRight
 	}
-	config2.cursor = UseMemoResult
-	config2.onActivated = WithDefaultsModuleResult.onActivated
-	config2.onStateChanged = UseBindingResult2
-	config2.isDisabled = WithDefaultsModuleResult.isDisabled or (WithDefaultsModuleResult.isLoading or UseStateResult)
-	config2.stateLayer = UseButtonVariantsModuleResult.container.stateLayer
-	config2.tag = UseButtonVariantsModuleResult.container.tag
-	config2.ref = Ref
+	Data1.cursor = UseMemoResult
+	Data1.onActivated = WithDefaultsModuleResult.onActivated
+	Data1.onStateChanged = UseBindingResult2
+	Data1.isDisabled = WithDefaultsModuleResult.isDisabled or (WithDefaultsModuleResult.isLoading or UseStateResult)
+	Data1.stateLayer = UseButtonVariantsModuleResult.container.stateLayer
+	Data1.tag = UseButtonVariantsModuleResult.container.tag
+	Data1.ref = Ref
 	
-	return CreateElementFunction(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, config2), {
+	return CreateElementFunction(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, Data1), {
 		Loading = if WithDefaultsModuleResult.isLoading then ReactModule.createElement("Folder", {}, {
 			PresenceWrapper = ReactModule.createElement(AnimatePresence, {}, {
 				Spinner = ReactModule.createElement(SpinnerModule, {
@@ -226,7 +225,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		Text = if IsNotTextMatch then ReactModule.createElement(TextModule, {
 			LayoutOrder = 2,
 			Text = UseBindingResult:map(UseResult),
-			RichText = config[WithDefaultsModuleResult.variant] ~= nil,
+			RichText = Map[WithDefaultsModuleResult.variant] ~= nil,
 			tag = UseButtonVariantsModuleResult.text.tag,
 			textStyle = ReactModule.joinBindings({
 				UseMotionResult.transparency,

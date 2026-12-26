@@ -1,4 +1,7 @@
-﻿local GetLocalUserIdModule = require(script.Parent.Parent.Utils.getLocalUserId)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local GetLocalUserIdModule = require(script.Parent.Parent.Utils.getLocalUserId)
 
 local function getOtherParticipantUserId(Participants): string?
 	-- upvalues: GetLocalUserIdModule (copy)
@@ -7,9 +10,10 @@ local function getOtherParticipantUserId(Participants): string?
 	end
 	local LocalUserIdModule = GetLocalUserIdModule()
 	local Text = if LocalUserIdModule == nil then nil else tostring(LocalUserIdModule)
-	for _, participant in Participants do
-		if tostring(participant) ~= Text then
-			return (tostring(participant))
+	
+	for _, Participant in Participants do
+		if tostring(Participant) ~= Text then
+			return (tostring(Participant))
 		end
 	end
 	return nil

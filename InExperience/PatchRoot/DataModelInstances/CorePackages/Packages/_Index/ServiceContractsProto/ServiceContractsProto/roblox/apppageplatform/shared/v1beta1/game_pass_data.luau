@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.8ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local TimestampModule = require(script.Parent.Parent.Parent.Parent.Parent.google.protobuf.timestamp)
 local _ = require(script.Parent.custom_options)
@@ -40,35 +43,35 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v16 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 2 then
-				NewModule.amount_in_robux, v16 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.amount_in_robux, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 3 then
-				NewModule.percent, v16 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.percent, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v16 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v16 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.type = buffer.tostring(Buffer1)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v16 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v16 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -77,18 +80,18 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.type ~= nil and self.type ~= "" then
-		t.type = self.type
+		T.type = self.type
 	end
 	if self.amount_in_robux ~= nil and self.amount_in_robux ~= 0 then
-		t.amountInRobux = self.amount_in_robux
+		T.amountInRobux = self.amount_in_robux
 	end
 	if self.percent ~= nil and self.percent ~= 0 then
-		t.percent = self.percent
+		T.percent = self.percent
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -114,8 +117,8 @@ Module.descriptor = {
 	name = "PriceDiscountDetail",
 	fullName = "roblox.apppageplatform.shared.v1beta1.PriceDiscountDetail"
 }
-local config = { PriceDiscountDetail = Module }
-TypeRegistryModule.default:register(config.PriceDiscountDetail)
+local Data = { PriceDiscountDetail = Module }
+TypeRegistryModule.default:register(Data.PriceDiscountDetail)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -176,8 +179,8 @@ function Module1:encode()
 		Buf, Count = ProtoModule.writeString(WriteTagResult7, WriteTagResult2_6, self.display_description)
 	end
 	if self.price_discount_details ~= nil and #self.price_discount_details > 0 then
-		for _, priceDiscountDetail in self.price_discount_details do
-			local EncodeResult = priceDiscountDetail:encode()
+		for _, PriceDiscountDetail in self.price_discount_details do
+			local EncodeResult = PriceDiscountDetail:encode()
 			local WriteTagResult8, WriteTagResult2_7 = ProtoModule.writeTag(Buf, Count, 8, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult8, WriteTagResult2_7, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -227,85 +230,85 @@ function Module1:encode()
 end
 
 function Module1.decode(Buf)
-	-- upvalues: Module1 (copy), ProtoModule (copy), config (copy), TimestampModule (copy)
+	-- upvalues: Module1 (copy), ProtoModule (copy), Data (copy), TimestampModule (copy)
 	local NewModule = Module1.new()
-	local v2 = 0
-	while v2 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v67 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 3 then
-				NewModule.price, v67 = ProtoModule.readVarIntI64(Buf, v2)
+				NewModule.price, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 4 then
-				NewModule.product_id, v67 = ProtoModule.readVarIntI64(Buf, v2)
+				NewModule.product_id, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 5 then
 				local VarInt
-				VarInt, v67 = ProtoModule.readVarInt(Buf, v2)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_owned = VarInt ~= 0
 			elseif Tag == 6 then
-				NewModule.display_icon_image_asset_id, v67 = ProtoModule.readVarIntI64(Buf, v2)
+				NewModule.display_icon_image_asset_id, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 9 then
-				NewModule.user_base_price_in_robux, v67 = ProtoModule.readVarIntI64(Buf, v2)
+				NewModule.user_base_price_in_robux, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 10 then
 				local VarInt1
-				VarInt1, v67 = ProtoModule.readVarInt(Buf, v2)
+				VarInt1, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_discounted = VarInt1 ~= 0
 			elseif Tag == 11 then
 				local VarInt2
-				VarInt2, v67 = ProtoModule.readVarInt(Buf, v2)
+				VarInt2, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.can_configure = VarInt2 ~= 0
 			elseif Tag == 14 then
-				NewModule.total_up_votes, v67 = ProtoModule.readVarIntI64(Buf, v2)
+				NewModule.total_up_votes, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 15 then
-				NewModule.total_down_votes, v67 = ProtoModule.readVarIntI64(Buf, v2)
+				NewModule.total_down_votes, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 16 then
 				local VarInt3
-				VarInt3, v67 = ProtoModule.readVarInt(Buf, v2)
+				VarInt3, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.user_vote = VarInt3 ~= 0
 			elseif Tag == 17 then
 				local VarInt4
-				VarInt4, v67 = ProtoModule.readVarInt(Buf, v2)
+				VarInt4, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_purchasable = VarInt4 ~= 0
 			else
 				local _
-				_, v67 = ProtoModule.readVarInt(Buf, v2)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v67 = ProtoModule.readBuffer(Buf, v2)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v67 = ProtoModule.readBuffer(Buf, v2)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.display_name = buffer.tostring(Buffer2)
 			elseif Tag == 7 then
 				local Buffer3
-				Buffer3, v67 = ProtoModule.readBuffer(Buf, v2)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.display_description = buffer.tostring(Buffer3)
 			elseif Tag == 8 then
 				local Buffer4
-				Buffer4, v67 = ProtoModule.readBuffer(Buf, v2)
-				table.insert(NewModule.price_discount_details, config.PriceDiscountDetail.decode(Buffer4))
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
+				table.insert(NewModule.price_discount_details, Data.PriceDiscountDetail.decode(Buffer4))
 			elseif Tag == 12 then
 				local Buffer5
-				Buffer5, v67 = ProtoModule.readBuffer(Buf, v2)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.created_time = TimestampModule.Timestamp.decode(Buffer5)
 			elseif Tag == 13 then
 				local Buffer6
-				Buffer6, v67 = ProtoModule.readBuffer(Buf, v2)
+				Buffer6, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.updated_time = TimestampModule.Timestamp.decode(Buffer6)
 			else
-				local VarInt5, VarInt2_1 = ProtoModule.readVarInt(Buf, v2)
-				v2 = VarInt2_1 + VarInt5
+				local VarInt5, VarInt2_1 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2_1 + VarInt5
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v67 = ProtoModule.readFixed32(Buf, v2)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v67 = ProtoModule.readFixed64(Buf, v2)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -314,69 +317,69 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.id ~= nil and self.id ~= "" then
-		t.id = self.id
+		T.id = self.id
 	end
 	if self.display_name ~= nil and self.display_name ~= "" then
-		t.displayName = self.display_name
+		T.displayName = self.display_name
 	end
 	if self.price ~= nil and self.price ~= 0 then
-		t.price = self.price
+		T.price = self.price
 	end
 	if self.product_id ~= nil and self.product_id ~= 0 then
-		t.productId = self.product_id
+		T.productId = self.product_id
 	end
 	if self.is_owned then
-		t.isOwned = self.is_owned
+		T.isOwned = self.is_owned
 	end
 	if self.display_icon_image_asset_id ~= nil and self.display_icon_image_asset_id ~= 0 then
-		t.displayIconImageAssetId = self.display_icon_image_asset_id
+		T.displayIconImageAssetId = self.display_icon_image_asset_id
 	end
 	if self.display_description ~= nil and self.display_description ~= "" then
-		t.displayDescription = self.display_description
+		T.displayDescription = self.display_description
 	end
 	if self.price_discount_details ~= nil and #self.price_discount_details > 0 then
 		local PriceDiscountDetails = {}
 		
-		for _, priceDiscountDetail in self.price_discount_details do
-			table.insert(PriceDiscountDetails, priceDiscountDetail:jsonEncode())
+		for _, PriceDiscountDetail in self.price_discount_details do
+			table.insert(PriceDiscountDetails, PriceDiscountDetail:jsonEncode())
 		end
-		t.priceDiscountDetails = PriceDiscountDetails
+		T.priceDiscountDetails = PriceDiscountDetails
 	end
 	if self.user_base_price_in_robux ~= nil and self.user_base_price_in_robux ~= 0 then
-		t.userBasePriceInRobux = self.user_base_price_in_robux
+		T.userBasePriceInRobux = self.user_base_price_in_robux
 	end
 	if self.is_discounted then
-		t.isDiscounted = self.is_discounted
+		T.isDiscounted = self.is_discounted
 	end
 	if self.can_configure then
-		t.canConfigure = self.can_configure
+		T.canConfigure = self.can_configure
 	end
 	if self.created_time ~= nil then
-		t.createdTime = self.created_time:jsonEncode()
+		T.createdTime = self.created_time:jsonEncode()
 	end
 	if self.updated_time ~= nil then
-		t.updatedTime = self.updated_time:jsonEncode()
+		T.updatedTime = self.updated_time:jsonEncode()
 	end
 	if self.total_up_votes ~= nil then
-		t.totalUpVotes = self.total_up_votes
+		T.totalUpVotes = self.total_up_votes
 	end
 	if self.total_down_votes ~= nil then
-		t.totalDownVotes = self.total_down_votes
+		T.totalDownVotes = self.total_down_votes
 	end
 	if self.user_vote ~= nil then
-		t.userVote = self.user_vote
+		T.userVote = self.user_vote
 	end
 	if self.is_purchasable ~= nil then
-		t.isPurchasable = self.is_purchasable
+		T.isPurchasable = self.is_purchasable
 	end
-	return t
+	return T
 end
 
 function Module1:jsonDecode()
-	-- upvalues: Module1 (copy), config (copy), TimestampModule (copy)
+	-- upvalues: Module1 (copy), Data (copy), TimestampModule (copy)
 	local NewModule = Module1.new()
 	
 	if self.id ~= nil then
@@ -418,16 +421,16 @@ function Module1:jsonDecode()
 	if self.price_discount_details ~= nil then
 		local Price_discount_details = {}
 		
-		for _, priceDiscountDetail in self.price_discount_details do
-			table.insert(Price_discount_details, config.PriceDiscountDetail.jsonDecode(priceDiscountDetail))
+		for _, PriceDiscountDetail in self.price_discount_details do
+			table.insert(Price_discount_details, Data.PriceDiscountDetail.jsonDecode(PriceDiscountDetail))
 		end
 		NewModule.price_discount_details = Price_discount_details
 	end
 	if self.priceDiscountDetails ~= nil then
 		local Price_discount_details = {}
 		
-		for _, priceDiscountDetail1 in self.priceDiscountDetails do
-			table.insert(Price_discount_details, config.PriceDiscountDetail.jsonDecode(priceDiscountDetail1))
+		for _, PriceDiscountDetail1 in self.priceDiscountDetails do
+			table.insert(Price_discount_details, Data.PriceDiscountDetail.jsonDecode(PriceDiscountDetail1))
 		end
 		NewModule.price_discount_details = Price_discount_details
 	end
@@ -492,10 +495,10 @@ Module1.descriptor = {
 	name = "GamePassData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.GamePassData"
 }
-config.GamePassData = Module1
-TypeRegistryModule.default:register(config.GamePassData)
+Data.GamePassData = Module1
+TypeRegistryModule.default:register(Data.GamePassData)
 
 return {
-	PriceDiscountDetail = config.PriceDiscountDetail,
-	GamePassData = config.GamePassData
+	PriceDiscountDetail = Data.PriceDiscountDetail,
+	GamePassData = Data.GamePassData
 }

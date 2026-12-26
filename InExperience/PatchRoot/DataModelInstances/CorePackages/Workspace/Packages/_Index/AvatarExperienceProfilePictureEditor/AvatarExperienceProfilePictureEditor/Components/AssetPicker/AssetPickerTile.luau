@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
@@ -20,12 +23,16 @@ local function buildPresentationSlot(Name, Url)
 	elseif Url then
 		Element = ReactModule.createElement(ItemCardThumbnail, { url = Url })
 	end
-	return if Element == nil then nil else ReactModule.createElement(View, {
-		tag = {
-			["align-x-center align-y-center size-full padding-small"] = Flag,
-			["size-full padding-small"] = not Flag
-		}
-	}, { Content = Element })
+	if Element == nil then
+		return nil
+	else
+		return ReactModule.createElement(View, {
+			tag = {
+				["align-x-center align-y-center size-full padding-small"] = Flag,
+				["size-full padding-small"] = not Flag
+			}
+		}, { Content = Element })
+	end
 end
 
 return function(p1)

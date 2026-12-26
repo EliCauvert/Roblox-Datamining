@@ -1,10 +1,13 @@
-﻿local AppStorageService = game:GetService("AppStorageService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local AppStorageService = game:GetService("AppStorageService")
 local IAFlyoutTooltipMaxShownCount = game:DefineFastInt("IAFlyoutTooltipMaxShownCount", 5)
 local IAFlyoutDailyTooltipMaxShownCount = game:DefineFastInt("IAFlyoutDailyTooltipMaxShownCount", 3)
 local Module = {}
 Module.__index = Module
 
-local function _(p1, p2): boolean
+local function isSameDate(p1, p2): boolean
 	local DateInfo = os.date("*t", p1)
 	local DateInfo1 = os.date("*t", p2)
 	

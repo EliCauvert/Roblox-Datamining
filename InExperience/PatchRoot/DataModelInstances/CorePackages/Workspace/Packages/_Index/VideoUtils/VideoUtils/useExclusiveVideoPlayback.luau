@@ -1,4 +1,7 @@
-﻿local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
 local ReactModule = require(script:FindFirstAncestor("VideoUtils").Parent.React)
 local EdpVideoBlockingConfigModule = require(script.Parent.EdpVideoBlockingConfig)
 local VideoPlaybackCoordinatorModule = require(script.Parent.VideoPlaybackCoordinator)
@@ -39,8 +42,6 @@ return function(p1, p2, p3, p4)
 				-- upvalues: p4 (upval)
 				return if p5 == p4 then p5 else nil
 			end)
-			
-			return
 		else
 			UseStateResult2_1(nil)
 		end

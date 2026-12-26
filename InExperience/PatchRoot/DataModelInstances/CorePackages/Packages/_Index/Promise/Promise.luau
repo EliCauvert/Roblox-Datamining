@@ -1,10 +1,13 @@
-﻿local config = { __mode = "k" }
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 32.0ms ]]
+
+local Metatable = { __mode = "k" }
 local Success, Result = pcall(game.DefineFastFlag, game, "ReducePromiseTaskDefer", false)
 
 if not Success then
 	Result = false
 end
-local function _(Callback): boolean
+local function isCallable(Callback): boolean
 	if type(Callback) == "function" then
 		return true
 	end
@@ -18,26 +21,26 @@ local function _(Callback): boolean
 	return false
 end
 
-local function makeEnum(p1, List)
-	local t = {}
+local function makeEnum(Str, List)
+	local T = {}
 	
-	for _, value in ipairs(List) do
-		t[value] = value
+	for _, Value in ipairs(List) do
+		T[Value] = Value
 	end
-	return (setmetatable(t, {
-		__index = function(_, p2)
-			-- upvalues: p1 (copy)
-			error(string.format("%s is not in %s!", p2, p1), 2)
+	return (setmetatable(T, {
+		__index = function(_, p1)
+			-- upvalues: Str (copy)
+			error(string.format("%s is not in %s!", p1, Str), 2)
 		end,
 		__newindex = function()
-			-- upvalues: p1 (copy)
-			error(string.format("Creating new members in %s is not allowed!", p1), 2)
+			-- upvalues: Str (copy)
+			error(string.format("Creating new members in %s is not allowed!", Str), 2)
 		end
 	}))
 end
 
-local Module = nil
-Module = {
+local Module1 = nil
+Module1 = {
 	Kind = makeEnum("Promise.Error.Kind", {
 		"ExecutionError",
 		"AlreadyCancelled",
@@ -45,64 +48,64 @@ Module = {
 		"TimedOut"
 	})
 }
-Module.__index = Module
+Module1.__index = Module1
 
-function Module.new(p2, Parent)
-	-- upvalues: Module (ref)
-	local P4 = p2 or {}
+function Module1.new(p1, Parent)
+	-- upvalues: Module1 (ref)
+	local p2 = p1 or {}
 	
 	return (setmetatable({
-		error = tostring(P4.error) or "[This error has no error text.]",
-		trace = P4.trace,
-		context = P4.context,
-		kind = P4.kind,
+		error = tostring(p2.error) or "[This error has no error text.]",
+		trace = p2.trace,
+		context = p2.context,
+		kind = p2.kind,
 		parent = Parent,
 		createdTick = os.clock(),
 		createdTrace = debug.traceback()
-	}, Module))
+	}, Module1))
 end
 
-function Module.is(p2): boolean
-	if type(p2) == "table" then
-		local Meta = getmetatable(p2)
+function Module1.is(p1): boolean
+	if type(p1) == "table" then
+		local Meta = getmetatable(p1)
 		
 		if type(Meta) == "table" then
-			return rawget(p2, "error") ~= nil and type((rawget(Meta, "extend"))) == "function"
+			return rawget(p1, "error") ~= nil and type((rawget(Meta, "extend"))) == "function"
 		end
 	end
 	return false
 end
 
-function Module:isKind(ExecutionError): boolean
-	-- upvalues: Module (ref)
+function Module1:isKind(ExecutionError): boolean
+	-- upvalues: Module1 (ref)
 	assert(ExecutionError ~= nil, "Argument #2 to Promise.Error.isKind must not be nil")
 	
-	return Module.is(self) and self.kind == ExecutionError
+	return Module1.is(self) and self.kind == ExecutionError
 end
 
-function Module:extend(p2)
-	-- upvalues: Module (ref)
-	local P10 = p2 or {}
-	P10.kind = P10.kind or self.kind
+function Module1:extend(p1)
+	-- upvalues: Module1 (ref)
+	local p2 = p1 or {}
+	p2.kind = p2.kind or self.kind
 	
-	return Module.new(P10, self)
+	return Module1.new(p2, self)
 end
 
-function Module.getErrorChain(p2)
-	local List = { p2 }
-	while List[#List].parent do
-		table.insert(List, List[#List].parent)
+function Module1.getErrorChain(p1)
+	local Parents = { p1 }
+	while Parents[#Parents].parent do
+		table.insert(Parents, Parents[#Parents].parent)
 	end
-	return List
+	return Parents
 end
 
-function Module:__tostring(): string
+function Module1:__tostring(): string
 	local List = {
 		string.format("-- Promise.Error(%s) --", self.kind or "?")
 	}
 	
-	for _, value in ipairs(self:getErrorChain()) do
-		table.insert(List, table.concat({ value.trace or value.error, value.context }, "\n"))
+	for _, Value in ipairs(self:getErrorChain()) do
+		table.insert(List, table.concat({ Value.trace or Value.error, Value.context }, "\n"))
 	end
 	return table.concat(List, "\n")
 end
@@ -115,146 +118,152 @@ local function packResult(Success, ...)
 	return Success, select("#", ...), { ... }
 end
 
-local _ = function(p3)
-	-- upvalues: Module (ref)
-	assert(p3 ~= nil, "traceback is nil")
+local function makeErrorHandler(p2)
+	-- upvalues: Module1 (ref)
+	assert(p2 ~= nil, "traceback is nil")
 	
 	return function(Err)
-		-- upvalues: Module (upval), p3 (copy)
-		return if type(Err) == "table" then Err else Module.new({
-			error = Err,
-			kind = Module.Kind.ExecutionError,
-			trace = debug.traceback(tostring(Err), 2),
-			context = "Promise created at:\n\n" .. p3
-		})
-	end
-end
-
-local function runExecutor(Source, p3, ...)
-	-- upvalues: packResult (copy), Module (ref)
-	assert(Source ~= nil, "traceback is nil")
-	
-	return packResult(xpcall(p3, function(Err)
-		-- upvalues: Module (upval), Source (copy)
-		return if type(Err) == "table" then Err else Module.new({
-			error = Err,
-			kind = Module.Kind.ExecutionError,
-			trace = debug.traceback(tostring(Err), 2),
-			context = "Promise created at:\n\n" .. Source
-		})
-	end, ...))
-end
-
-local _ = function(p3, p4, p5, p6)
-	-- upvalues: runExecutor (copy)
-	return function(...)
-		-- upvalues: runExecutor (upval), p3 (copy), p4 (copy), p5 (copy), p6 (copy)
-		local v1, v2, v3 = runExecutor(p3, p4, ...)
-		
-		if v1 then
-			p5(unpack(v3, 1, v2))
-			
-			return
+		-- upvalues: Module1 (upval), p2 (copy)
+		if type(Err) == "table" then
+			return Err
 		else
-			p6(v3[1])
+			return Module1.new({
+				error = Err,
+				kind = Module1.Kind.ExecutionError,
+				trace = debug.traceback(tostring(Err), 2),
+				context = "Promise created at:\n\n" .. p2
+			})
 		end
 	end
 end
 
-local _ = function(p3): boolean
-	return next(p3) == nil
+local function runExecutor(Source, p2, ...)
+	-- upvalues: packResult (copy), Module1 (ref)
+	assert(Source ~= nil, "traceback is nil")
+	
+	return packResult(xpcall(p2, function(Err)
+		-- upvalues: Module1 (upval), Source (copy)
+		if type(Err) == "table" then
+			return Err
+		else
+			return Module1.new({
+				error = Err,
+				kind = Module1.Kind.ExecutionError,
+				trace = debug.traceback(tostring(Err), 2),
+				context = "Promise created at:\n\n" .. Source
+			})
+		end
+	end, ...))
 end
 
-local PromiseModule = {
-	Error = Module,
+local function createAdvancer(p2, p3, p4, p5)
+	-- upvalues: runExecutor (copy)
+	return function(...)
+		-- upvalues: runExecutor (upval), p2 (copy), p3 (copy), p4 (copy), p5 (copy)
+		local v1, v2, v3 = runExecutor(p2, p3, ...)
+		
+		if v1 then
+			p4(unpack(v3, 1, v2))
+		else
+			p5(v3[1])
+		end
+	end
+end
+
+local function isEmpty(QueuedReject): boolean --[[ Line: 197 | Recovered 1 call inlined by the compiler ]]
+	return next(QueuedReject) == nil
+end
+
+local Module = {
+	Error = Module1,
 	Status = makeEnum("Promise.Status", { "Started", "Resolved", "Rejected", "Cancelled" }),
 	_getTime = os.clock,
 	_timeEvent = game:GetService("RunService").Heartbeat,
 	_unhandledRejectionCallbacks = {},
 	prototype = {}
 }
-PromiseModule.__index = PromiseModule.prototype
+Module.__index = Module.prototype
 
-function PromiseModule._new(Traceback, p3, Parent)
-	-- upvalues: PromiseModule (copy), config (copy), runExecutor (copy)
-	if Parent ~= nil and not PromiseModule.is(Parent) then
+function Module._new(Traceback, p2, Parent)
+	-- upvalues: Module (copy), Metatable (copy), runExecutor (copy)
+	if Parent ~= nil and not Module.is(Parent) then
 		error("Argument #2 to Promise.new must be a promise or nil", 2)
 	end
-	local config1 = {
+	local Data = {
 		_thread = nil,
 		_values = nil,
 		_valuesLength = -1,
 		_unhandledRejection = true,
 		_cancellationHook = nil,
 		_source = Traceback,
-		_status = PromiseModule.Status.Started,
+		_status = Module.Status.Started,
 		_queuedResolve = {},
 		_queuedReject = {},
 		_queuedFinally = {},
 		_parent = Parent,
-		_consumers = setmetatable({}, config)
+		_consumers = setmetatable({}, Metatable)
 	}
 	
-	if Parent and Parent._status == PromiseModule.Status.Started then
-		Parent._consumers[config1] = true
+	if Parent and Parent._status == Module.Status.Started then
+		Parent._consumers[Data] = true
 	end
-	setmetatable(config1, PromiseModule)
+	setmetatable(Data, Module)
 	
 	local function resolve(...)
-		-- upvalues: config1 (copy)
-		config1:_resolve(...)
+		-- upvalues: Data (copy)
+		Data:_resolve(...)
 	end
 	
 	local function reject(...)
-		-- upvalues: config1 (copy)
-		config1:_reject(...)
+		-- upvalues: Data (copy)
+		Data:_reject(...)
 	end
 	
 	local function onCancel(Callback: () -> ()): boolean
-		-- upvalues: config1 (copy), PromiseModule (upval)
+		-- upvalues: Data (copy), Module (upval)
 		if Callback then
-			if config1._status == PromiseModule.Status.Cancelled then
+			if Data._status == Module.Status.Cancelled then
 				Callback()
 			else
-				config1._cancellationHook = Callback
+				Data._cancellationHook = Callback
 			end
 		end
-		return config1._status == PromiseModule.Status.Cancelled
+		return Data._status == Module.Status.Cancelled
 	end
 	
-	config1._thread = coroutine.create(function()
-		-- upvalues: runExecutor (upval), config1 (copy), p3 (copy), resolve (copy), reject (copy), onCancel (copy)
-		local RunExecutorResult, _, RunExecutorResult3 = runExecutor(config1._source, p3, resolve, reject, onCancel)
+	Data._thread = coroutine.create(function()
+		-- upvalues: runExecutor (upval), Data (copy), p2 (copy), resolve (copy), reject (copy), onCancel (copy)
+		local RunExecutorResult, _, RunExecutorResult3 = runExecutor(Data._source, p2, resolve, reject, onCancel)
 		
 		if not RunExecutorResult then
 			reject(RunExecutorResult3[1])
 		end
 	end)
-	task.spawn(config1._thread)
+	task.spawn(Data._thread)
 	
-	return config1
+	return Data
 end
 
-function PromiseModule.new(p3)
-	-- upvalues: PromiseModule (copy)
-	return PromiseModule._new(debug.traceback(nil, 2), p3)
+function Module.new(p2)
+	-- upvalues: Module (copy)
+	return Module._new(debug.traceback(nil, 2), p2)
 end
 
-function PromiseModule:__tostring(): string
+function Module:__tostring(): string
 	return string.format("Promise(%s)", self._status)
 end
 
-function PromiseModule.defer(p3)
-	-- upvalues: PromiseModule (copy), runExecutor (copy)
+function Module.defer(p2)
+	-- upvalues: Module (copy), runExecutor (copy)
 	local Traceback = debug.traceback(nil, 2)
 	
-	return (PromiseModule._new(Traceback, function(p4, Callback, p5)
-		-- upvalues: PromiseModule (upval), runExecutor (upval), Traceback (copy), p3 (copy)
+	return (Module._new(Traceback, function(p3, Callback, p4)
+		-- upvalues: Module (upval), runExecutor (upval), Traceback (copy), p2 (copy)
 		local Connection = nil
-		Connection = PromiseModule._timeEvent:Connect(function()
-			-- upvalues: Connection (ref), runExecutor (upval), Traceback (upval), p3 (upval), p4 (copy), Callback (copy), p5 (copy)
+		Connection = Module._timeEvent:Connect(function()
+			-- upvalues: Connection (ref), runExecutor (upval), Traceback (upval), p2 (upval), p3 (copy), Callback (copy), p4 (copy)
 			Connection:Disconnect()
-			local RunExecutorResult, _, RunExecutorResult3 = runExecutor(Traceback, p3, p4, Callback, p5)
+			local RunExecutorResult, _, RunExecutorResult3 = runExecutor(Traceback, p2, p3, Callback, p4)
 			
 			if not RunExecutorResult then
 				Callback(RunExecutorResult3[1])
@@ -263,150 +272,160 @@ function PromiseModule.defer(p3)
 	end))
 end
 
-PromiseModule.async = PromiseModule.defer
+Module.async = Module.defer
 
-function PromiseModule.resolve(...)
-	-- upvalues: pack (copy), PromiseModule (copy)
+function Module.resolve(...)
+	-- upvalues: pack (copy), Module (copy)
 	local PackResult, PackResult2 = pack(...)
 	
-	return PromiseModule._new(debug.traceback(nil, 2), function(Callback: (any) -> ())
+	return Module._new(debug.traceback(nil, 2), function(Callback: (any) -> ())
 		-- upvalues: PackResult2 (copy), PackResult (copy)
 		Callback(unpack(PackResult2, 1, PackResult))
 	end)
 end
 
-function PromiseModule.reject(...)
-	-- upvalues: pack (copy), PromiseModule (copy)
+function Module.reject(...)
+	-- upvalues: pack (copy), Module (copy)
 	local PackResult, PackResult2 = pack(...)
 	
-	return PromiseModule._new(debug.traceback(nil, 2), function(_, Callback: (any) -> ())
+	return Module._new(debug.traceback(nil, 2), function(_, Callback: (any) -> ())
 		-- upvalues: PackResult2 (copy), PackResult (copy)
 		Callback(unpack(PackResult2, 1, PackResult))
 	end)
 end
 
-function PromiseModule._try(Traceback, Callback, ...)
-	-- upvalues: pack (copy), PromiseModule (copy)
+function Module._try(Traceback, Callback, ...)
+	-- upvalues: pack (copy), Module (copy)
 	local PackResult, PackResult2 = pack(...)
 	
-	return PromiseModule._new(Traceback, function(Callback1: (any) -> ())
+	return Module._new(Traceback, function(Callback1: (any) -> ())
 		-- upvalues: Callback (copy), PackResult2 (copy), PackResult (copy)
 		Callback1(Callback(unpack(PackResult2, 1, PackResult)))
 	end)
 end
 
-function PromiseModule.try(p3, ...)
-	-- upvalues: PromiseModule (copy)
-	return PromiseModule._try(debug.traceback(nil, 2), p3, ...)
+function Module.try(p2, ...)
+	-- upvalues: Module (copy)
+	return Module._try(debug.traceback(nil, 2), p2, ...)
 end
 
-function PromiseModule._all(Traceback, List, p3)
-	-- upvalues: PromiseModule (copy)
+function Module._all(Traceback, List, p2)
+	-- upvalues: Module (copy)
 	if type(List) ~= "table" then
 		error(string.format("Please pass a list of promises to %s", "Promise.all"), 3)
 	end
-	for i, value in pairs(List) do
-		if not PromiseModule.is(value) then
+	for i, Value in pairs(List) do
+		if not Module.is(Value) then
 			error(string.format("Non-promise value passed into %s at index %s", "Promise.all", (tostring(i))), 3)
 		end
 	end
-	return if #List == 0 or p3 == 0 then PromiseModule.resolve({}) else PromiseModule._new(Traceback, function(Callback1, Callback2, Callback: (any) -> ())
-		-- upvalues: p3 (copy), List (copy)
-		local t = {}
-		local t1 = {}
-		local Count = 0
-		local Count1 = 0
-		local Flag = false
-		
-		local function resolveOne(Key, ...)
-			-- upvalues: Flag (ref), Count (ref), p3 (upval), t (copy), List (upval), Callback1 (copy), t1 (copy)
-			if Flag then return end
-			Count += 1
+	if #List == 0 or p2 == 0 then
+		return Module.resolve({})
+	else
+		return Module._new(Traceback, function(Callback1, Callback2, Callback: (any) -> ())
+			-- upvalues: p2 (copy), List (copy)
+			local T = {}
+			local T1 = {}
+			local Index = 0
+			local Count = 0
+			local Flag = false
 			
-			if p3 == nil then
-				t[Key] = (...)
-			else
-				t[Count] = (...)
-			end
-			if (p3 or #List) <= Count then
-				Flag = true
-				Callback1(t)
+			local function resolveOne(Key, ...)
+				-- upvalues: Flag (ref), Index (ref), p2 (upval), T (copy), List (upval), Callback1 (copy), T1 (copy)
+				if Flag then return end
+				Index += 1
 				
-				for _, value in ipairs(t1) do
-					value:cancel()
+				if p2 == nil then
+					T[Key] = (...)
+				else
+					T[Index] = (...)
+				end
+				if (p2 or #List) <= Index then
+					Flag = true
+					Callback1(T)
+					
+					for _, Value in ipairs(T1) do
+						Value:cancel()
+					end
 				end
 			end
-		end
-		
-		Callback(function()
-			-- upvalues: t1 (copy)
-			for _, value in ipairs(t1) do
-				value:cancel()
-			end
-		end)
-		
-		for i, Promise in ipairs(List) do
-			t1[i] = Promise:andThen(function(...)
-				-- upvalues: resolveOne (copy), i (copy)
-				resolveOne(i, ...)
-			end, function(...)
-				-- upvalues: Count1 (ref), p3 (upval), List (upval), t1 (copy), Flag (ref), Callback2 (copy)
-				Count1 += 1
-				
-				if p3 == nil or #List - Count1 < p3 then
-					for _, value in ipairs(t1) do
-						value:cancel()
-					end
-					Flag = true
-					Callback2(...)
+			
+			Callback(function()
+				-- upvalues: T1 (copy)
+				for _, Value in ipairs(T1) do
+					Value:cancel()
 				end
 			end)
-		end
-		if Flag then
-			for _, value in ipairs(t1) do
-				value:cancel()
+			
+			for i, Promise in ipairs(List) do
+				T1[i] = Promise:andThen(function(...)
+					-- upvalues: resolveOne (copy), i (copy)
+					resolveOne(i, ...)
+				end, function(...)
+					-- upvalues: Count (ref), p2 (upval), List (upval), T1 (copy), Flag (ref), Callback2 (copy)
+					Count += 1
+					
+					if p2 == nil or #List - Count < p2 then
+						for _, Value in ipairs(T1) do
+							Value:cancel()
+						end
+						Flag = true
+						Callback2(...)
+					end
+				end)
 			end
-		end
-	end)
-end
-
-function PromiseModule.all(...)
-	-- upvalues: PromiseModule (copy)
-	local list = { ... }
-	
-	if type(list[1]) == "table" and not PromiseModule.is(list[1]) then
-		list = list[1]
+			if Flag then
+				for _, Value in ipairs(T1) do
+					Value:cancel()
+				end
+			end
+		end)
 	end
-	return PromiseModule._all(debug.traceback(nil, 2), list)
 end
 
-function PromiseModule.fold(p4, Callback, p5)
-	-- upvalues: PromiseModule (copy)
-	assert(type(p4) == "table", "Bad argument #1 to Promise.fold: must be a table")
+function Module.all(...)
+	-- upvalues: Module (copy)
+	local List = { ... }
+	
+	if type(List[1]) == "table" and not Module.is(List[1]) then
+		List = List[1]
+	end
+	return Module._all(debug.traceback(nil, 2), List)
+end
+
+function Module.fold(p3, Callback, p4)
+	-- upvalues: Module (copy)
+	assert(type(p3) == "table", "Bad argument #1 to Promise.fold: must be a table")
 	local Flag = nil
-	repeat
-		if type(Callback) == "function" then
-			Flag = true
-			break
-		end
+	
+	if type(Callback) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
 		if type(Callback) == "table" then
 			local Meta = getmetatable(Callback)
 			
 			if Meta and type((rawget(Meta, "__call"))) == "function" then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
+		else
+			Flag1 = true
 		end
-		Flag = false
-	until true
+		if Flag1 then
+			Flag = false
+		end
+	end
 	assert(Flag, "Bad argument #2 to Promise.fold: must be a function")
-	local ResolveResult = PromiseModule.resolve(p5)
+	local ResolveResult = Module.resolve(p4)
 	
-	return PromiseModule.each(p4, function(p6, p7)
+	return Module.each(p3, function(p5, p6)
 		-- upvalues: ResolveResult (ref), Callback (copy)
 		ResolveResult = ResolveResult:andThen(function(Result)
-			-- upvalues: Callback (upval), p6 (copy), p7 (copy)
-			return Callback(Result, p6, p7)
+			-- upvalues: Callback (upval), p5 (copy), p6 (copy)
+			return Callback(Result, p5, p6)
 		end)
 	end):andThen(function()
 		-- upvalues: ResolveResult (ref)
@@ -414,88 +433,90 @@ function PromiseModule.fold(p4, Callback, p5)
 	end)
 end
 
-function PromiseModule.some(p4, p5)
-	-- upvalues: PromiseModule (copy)
-	assert(type(p5) == "number", "Bad argument #2 to Promise.some: must be a number")
+function Module.some(p3, p4)
+	-- upvalues: Module (copy)
+	assert(type(p4) == "number", "Bad argument #2 to Promise.some: must be a number")
 	
-	return PromiseModule._all(debug.traceback(nil, 2), p4, p5)
+	return Module._all(debug.traceback(nil, 2), p3, p4)
 end
 
-function PromiseModule.any(p4)
-	-- upvalues: PromiseModule (copy)
-	return PromiseModule._all(debug.traceback(nil, 2), p4, 1):andThen(function(Entry)
+function Module.any(p3)
+	-- upvalues: Module (copy)
+	return Module._all(debug.traceback(nil, 2), p3, 1):andThen(function(Entry)
 		return Entry[1]
 	end)
 end
 
-function PromiseModule.allSettled(List)
-	-- upvalues: PromiseModule (copy)
+function Module.allSettled(List)
+	-- upvalues: Module (copy)
 	if type(List) ~= "table" then
 		error(string.format("Please pass a list of promises to %s", "Promise.allSettled"), 2)
 	end
-	for i, value in pairs(List) do
-		if not PromiseModule.is(value) then
+	for i, Value in pairs(List) do
+		if not Module.is(Value) then
 			error(string.format("Non-promise value passed into %s at index %s", "Promise.allSettled", (tostring(i))), 2)
 		end
 	end
-	return if #List == 0 then PromiseModule.resolve({}) else PromiseModule._new(debug.traceback(nil, 2), function(Callback1, _, Callback: (any) -> ())
-		-- upvalues: List (copy)
-		local t = {}
-		local t2 = {}
-		local Count = 0
-		
-		local function resolveOne(Key, ...)
-			-- upvalues: Count (ref), t (copy), List (upval), Callback1 (copy)
-			Count += 1
-			t[Key] = (...)
+	if #List == 0 then
+		return Module.resolve({})
+	else
+		return Module._new(debug.traceback(nil, 2), function(Callback1, _, Callback: (any) -> ())
+			-- upvalues: List (copy)
+			local T = {}
+			local T1 = {}
+			local Count = 0
 			
-			if #List <= Count then
-				Callback1(t)
+			local function resolveOne(Key, ...)
+				-- upvalues: Count (ref), T (copy), List (upval), Callback1 (copy)
+				Count += 1
+				T[Key] = (...)
+				
+				if #List <= Count then
+					Callback1(T)
+				end
 			end
-		end
-		
-		Callback(function()
-			-- upvalues: t2 (copy)
-			for _, value in ipairs(t2) do
-				value:cancel()
+			
+			Callback(function()
+				-- upvalues: T1 (copy)
+				for _, Value in ipairs(T1) do
+					Value:cancel()
+				end
+			end)
+			
+			for i, Promise in ipairs(List) do
+				T1[i] = Promise:finally(function(...)
+					-- upvalues: resolveOne (copy), i (copy)
+					resolveOne(i, ...)
+				end)
 			end
 		end)
-		
-		for i, Promise in ipairs(List) do
-			t2[i] = Promise:finally(function(...)
-				-- upvalues: resolveOne (copy), i (copy)
-				resolveOne(i, ...)
-			end)
-		end
-	end)
+	end
 end
 
-function PromiseModule.race(List)
-	-- upvalues: PromiseModule (copy)
+function Module.race(List)
+	-- upvalues: Module (copy)
 	assert(type(List) == "table", string.format("Please pass a list of promises to %s", "Promise.race"))
 	
-	for i, value in pairs(List) do
-		assert(PromiseModule.is(value), string.format("Non-promise value passed into %s at index %s", "Promise.race", (tostring(i))))
+	for i, Value in pairs(List) do
+		assert(Module.is(Value), string.format("Non-promise value passed into %s at index %s", "Promise.race", (tostring(i))))
 	end
-	return PromiseModule._new(debug.traceback(nil, 2), function(p4, p5, Callback)
+	return Module._new(debug.traceback(nil, 2), function(p3, p4, Callback)
 		-- upvalues: List (copy)
-		local t = {}
+		local T = {}
 		local Flag = false
 		
-		local function _()
-			-- upvalues: t (copy)
-			for _, value in ipairs(t) do
-				value:cancel()
+		local function cancel() --[[ Line: 802 | Recovered 2 calls inlined by the compiler ]]
+			-- upvalues: T (copy)
+			for _, Value in ipairs(T) do
+				Value:cancel()
 			end
 		end
 		
-		local _ = function(Callback)
-			-- upvalues: t (copy), Flag (ref)
+		local function finalize(Callback)
+			-- upvalues: T (copy), Flag (ref), cancel (copy)
 			return function(...)
-				-- upvalues: t (upval), Flag (upval), Callback (copy)
-				for _, value in ipairs(t) do
-					value:cancel()
-				end
+				-- upvalues: T (upval), Flag (upval), Callback (copy), cancel (upval)
+				cancel()
 				Flag = true
 				
 				return Callback(...)
@@ -503,156 +524,141 @@ function PromiseModule.race(List)
 		end
 		
 		if Callback(function(...)
-			-- upvalues: t (copy), Flag (ref), p5 (copy)
-			for _, value in ipairs(t) do
-				value:cancel()
-			end
+			-- upvalues: T (copy), Flag (ref), p4 (copy)
+			cancel()
 			Flag = true
 			
-			return p5(...)
+			return p4(...)
 		end) then return end
 		for i, Promise in ipairs(List) do
-			t[i] = Promise:andThen(function(...)
-				-- upvalues: t (copy), Flag (ref), p4 (copy)
-				for _, value in ipairs(t) do
-					value:cancel()
-				end
+			T[i] = Promise:andThen(function(...)
+				-- upvalues: T (copy), Flag (ref), p3 (copy)
+				cancel()
+				Flag = true
+				
+				return p3(...)
+			end, function(...)
+				-- upvalues: T (copy), Flag (ref), p4 (copy)
+				cancel()
 				Flag = true
 				
 				return p4(...)
-			end, function(...)
-				-- upvalues: t (copy), Flag (ref), p5 (copy)
-				for _, value in ipairs(t) do
-					value:cancel()
-				end
-				Flag = true
-				
-				return p5(...)
 			end)
 		end
 		if Flag then
-			for _, value in ipairs(t) do
-				value:cancel()
-			end
+			cancel()
 		end
 	end)
 end
 
-function PromiseModule.each(Promises, Callback)
-	-- upvalues: PromiseModule (copy), Module (ref)
+function Module.each(Promises, Callback)
+	-- upvalues: Module (copy), Module1 (ref)
 	assert(type(Promises) == "table", string.format("Please pass a list of promises to %s", "Promise.each"))
 	local Flag = nil
-	repeat
-		if type(Callback) == "function" then
-			Flag = true
-			break
-		end
+	
+	if type(Callback) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
 		if type(Callback) == "table" then
 			local Meta = getmetatable(Callback)
 			
 			if Meta and type((rawget(Meta, "__call"))) == "function" then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
+		else
+			Flag1 = true
 		end
-		Flag = false
-	until true
+		if Flag1 then
+			Flag = false
+		end
+	end
 	assert(Flag, string.format("Please pass a handler function to %s!", "Promise.each"))
 	
-	return PromiseModule._new(debug.traceback(nil, 2), function(Callback3: (any) -> (), Callback2, Callback1: (any) -> ())
-		-- upvalues: Promises (copy), PromiseModule (upval), Module (upval), Callback (copy)
-		local t = {}
+	return Module._new(debug.traceback(nil, 2), function(Callback2: (any) -> (), Callback3, Callback1: (any) -> ())
+		-- upvalues: Promises (copy), Module (upval), Module1 (upval), Callback (copy)
+		local T = {}
 		local List = {}
 		local Flag = false
 		
-		local function _()
+		local function cancel() --[[ Line: 896 | Recovered 5 calls inlined by the compiler ]]
 			-- upvalues: List (copy)
-			for _, value in ipairs(List) do
-				value:cancel()
+			for _, Value in ipairs(List) do
+				Value:cancel()
 			end
 		end
 		
 		Callback1(function()
-			-- upvalues: Flag (ref), List (copy)
+			-- upvalues: Flag (ref), List (copy), cancel (copy)
 			Flag = true
-			
-			for _, value in ipairs(List) do
-				value:cancel()
-			end
+			cancel()
 		end)
 		local Promises1 = {}
 		
-		for i, promis in ipairs(Promises) do
-			if not PromiseModule.is(promis) then
-				Promises1[i] = promis
+		for i, Promis in ipairs(Promises) do
+			if not Module.is(Promis) then
+				Promises1[i] = Promis
 				continue
 			end
-			if promis:getStatus() == PromiseModule.Status.Cancelled then
-				for _, value in ipairs(List) do
-					value:cancel()
-				end
-				return Callback2(Module.new({
+			if Promis:getStatus() == Module.Status.Cancelled then
+				cancel()
+				return Callback3(Module1.new({
 					error = "Promise is cancelled",
-					kind = Module.Kind.AlreadyCancelled,
-					context = string.format("The Promise that was part of the array at index %d passed into Promise.each was already cancelled when Promise.each began.\n\nThat Promise was created at:\n\n%s", i, promis._source)
+					kind = Module1.Kind.AlreadyCancelled,
+					context = string.format("The Promise that was part of the array at index %d passed into Promise.each was already cancelled when Promise.each began.\n\nThat Promise was created at:\n\n%s", i, Promis._source)
 				}))
 			end
-			if promis:getStatus() == PromiseModule.Status.Rejected then
-				for _, value1 in ipairs(List) do
-					value1:cancel()
-				end
-				return Callback2(select(2, promis:await()))
+			if Promis:getStatus() == Module.Status.Rejected then
+				cancel()
+				return Callback3(select(2, Promis:await()))
 			else
-				local v1 = promis:andThen(function(...)
+				local v1 = Promis:andThen(function(...)
 					return ...
 				end)
 				table.insert(List, v1)
 				Promises1[i] = v1
-				continue
 			end
 		end
 		local v2 = nil
 		local Promise = nil
-		for i1, Promise in ipairs(Promises1) do
-			if PromiseModule.is(Promise) then
+		for i, Promise in ipairs(Promises1) do
+			if Module.is(Promise) then
 				local v3
 				v3, Promise = Promise:await()
 				
 				if not v3 then
-					for _, value2 in ipairs(List) do
-						value2:cancel()
-					end
-					return Callback2(Promise)
+					cancel()
+					return Callback3(Promise)
 				end
 			end
 			if Flag then return end
-			local ResolveResult = PromiseModule.resolve(Callback(Promise, i1))
+			local ResolveResult = Module.resolve(Callback(Promise, i))
 			table.insert(List, ResolveResult)
 			local v4
-			v4, v77 = ResolveResult:await()
+			v4, v79 = ResolveResult:await()
 			
 			if v4 then
-				t[i1] = v2
-				continue
+				T[i] = v2
 			else
-				for _, value3 in ipairs(List) do
-					value3:cancel()
-				end
-				return Callback2(v2)
+				cancel()
+				return Callback3(v2)
 			end
 		end
-		Callback3(t)
+		Callback2(T)
 	end)
 end
 
-function PromiseModule:is(): boolean
-	-- upvalues: PromiseModule (copy)
+function Module:is(): boolean
+	-- upvalues: Module (copy)
 	if type(self) ~= "table" then
 		return false
 	end
 	local Meta = getmetatable(self)
 	
-	if Meta == PromiseModule then
+	if Meta == Module then
 		return true
 	end
 	if Meta == nil then
@@ -673,21 +679,27 @@ function PromiseModule:is(): boolean
 		if type(Meta) == "table" and type((rawget(Meta, "__index"))) == "table" then
 			local RawValue = rawget(rawget(Meta, "__index"), "andThen")
 			local Flag = nil
-			repeat
-				if type(RawValue) == "function" then
-					Flag = true
-					break
-				end
+			
+			if type(RawValue) == "function" then
+				Flag = true
+			else
+				local Flag1 = false
+				
 				if type(RawValue) == "table" then
 					local Meta2 = getmetatable(RawValue)
 					
 					if Meta2 and type((rawget(Meta2, "__call"))) == "function" then
 						Flag = true
-						break
+					else
+						Flag1 = true
 					end
+				else
+					Flag1 = true
 				end
-				Flag = false
-			until true
+				if Flag1 then
+					Flag = false
+				end
+			end
 			if Flag then
 				return true
 			end
@@ -696,35 +708,35 @@ function PromiseModule:is(): boolean
 	end
 end
 
-function PromiseModule.promisify(p6)
-	-- upvalues: PromiseModule (copy)
+function Module.promisify(p5)
+	-- upvalues: Module (copy)
 	return function(...)
-		-- upvalues: PromiseModule (upval), p6 (copy)
-		return PromiseModule._try(debug.traceback(nil, 2), p6, ...)
+		-- upvalues: Module (upval), p5 (copy)
+		return Module._try(debug.traceback(nil, 2), p5, ...)
 	end
 end
 
 local Previous = nil
 local Connection = nil
 
-function PromiseModule.delay(p6: number)
-	-- upvalues: PromiseModule (copy), Connection (ref), Previous (ref)
-	assert(type(p6) == "number", "Bad argument #1 to Promise.delay, must be a number.")
+function Module.delay(A: number)
+	-- upvalues: Module (copy), Connection (ref), Previous (ref)
+	assert(type(A) == "number", "Bad argument #1 to Promise.delay, must be a number.")
 	
-	if p6 < 0.016666666666666666 or p6 == 1e999 then
-		p6 = 0.016666666666666666
+	if not (A >= 1 / 60 and A ~= math.huge) then
+		A = 1 / 60
 	end
-	return PromiseModule._new(debug.traceback(nil, 2), function(Resolve, _, Callback: (any) -> ())
-		-- upvalues: PromiseModule (upval), p6 (ref), Connection (upval), Previous (upval)
-		local Time = PromiseModule._getTime()
-		local NewTime = Time + p6
+	return Module._new(debug.traceback(nil, 2), function(Resolve, _, Callback: (any) -> ())
+		-- upvalues: Module (upval), A (ref), Connection (upval), Previous (upval)
+		local Time = Module._getTime()
+		local NewTime = Time + A
 		local Previous1 = { resolve = Resolve, startTime = Time, endTime = NewTime }
 		
 		if Connection == nil then
 			Previous = Previous1
-			Connection = PromiseModule._timeEvent:Connect(function()
-				-- upvalues: PromiseModule (upval), Previous (upval), Connection (upval)
-				local Time = PromiseModule._getTime()
+			Connection = Module._timeEvent:Connect(function()
+				-- upvalues: Module (upval), Previous (upval), Connection (upval)
+				local Time = Module._getTime()
 				while Previous ~= nil and Previous.endTime < Time do
 					local Previous1 = Previous
 					Previous = Previous1.next
@@ -735,7 +747,7 @@ function PromiseModule.delay(p6: number)
 					else
 						Previous.previous = nil
 					end
-					Previous1.resolve(PromiseModule._getTime() - Previous1.startTime)
+					Previous1.resolve(Module._getTime() - Previous1.startTime)
 				end
 			end)
 		elseif Previous.endTime < NewTime then
@@ -769,8 +781,6 @@ function PromiseModule.delay(p6: number)
 					Next1.previous = nil
 				end
 				Previous = Next1
-				
-				return
 			else
 				local Previous2 = Previous1.previous
 				Previous2.next = Next1
@@ -783,231 +793,267 @@ function PromiseModule.delay(p6: number)
 	end)
 end
 
-function PromiseModule.prototype.timeout(p7, p8, p9)
-	-- upvalues: PromiseModule (copy), Module (ref)
+function Module.prototype.timeout(p5, p6, p7)
+	-- upvalues: Module (copy), Module1 (ref)
 	local Traceback = debug.traceback(nil, 2)
 	
-	return PromiseModule.race({
-		PromiseModule.delay(p8):andThen(function()
-			-- upvalues: PromiseModule (upval), p9 (copy), Module (upval), p8 (copy), Traceback (copy)
-			return PromiseModule.reject(p9 == nil and Module.new({
+	return Module.race({
+		Module.delay(p6):andThen(function()
+			-- upvalues: Module (upval), p7 (copy), Module1 (upval), p6 (copy), Traceback (copy)
+			return Module.reject(p7 == nil and Module1.new({
 				error = "Timed out",
-				kind = Module.Kind.TimedOut,
-				context = string.format("Timeout of %d seconds exceeded.\n:timeout() called at:\n\n%s", p8, Traceback)
-			}) or p9)
+				kind = Module1.Kind.TimedOut,
+				context = string.format("Timeout of %d seconds exceeded.\n:timeout() called at:\n\n%s", p6, Traceback)
+			}) or p7)
 		end),
-		p7
+		p5
 	})
 end
 
-function PromiseModule.prototype.getStatus(p7)
-	return p7._status
+function Module.prototype.getStatus(p5)
+	return p5._status
 end
 
-function PromiseModule.prototype._andThen(Parent, Traceback, p7, p8)
-	-- upvalues: PromiseModule (copy), runExecutor (copy), Module (ref)
+function Module.prototype._andThen(Parent, Traceback, p5, p6)
+	-- upvalues: Module (copy), runExecutor (copy), Module1 (ref)
 	Parent._unhandledRejection = false
 	
-	return PromiseModule._new(Traceback, function(p9, Callback2: (any) -> ())
-		-- upvalues: p7 (copy), Traceback (copy), runExecutor (upval), p8 (copy), Parent (copy), PromiseModule (upval), Module (upval)
-		local Callback: (any) -> () = if p7 then function(...)
-			-- upvalues: runExecutor (upval), Traceback (copy), p7 (copy), p9 (copy), Callback2 (copy)
-			local v5, v6, v7 = runExecutor(Traceback, p7, ...)
+	return Module._new(Traceback, function(p7, Callback2: (any) -> ())
+		-- upvalues: p5 (copy), Traceback (copy), runExecutor (upval), p6 (copy), Parent (copy), Module (upval), Module1 (upval)
+		local Callback: (any) -> () = if p5 then function(...)
+			-- upvalues: runExecutor (upval), Traceback (copy), p5 (copy), p7 (copy), Callback2 (copy)
+			local v5, v6, v7 = runExecutor(Traceback, p5, ...)
 			
 			if v5 then
-				p9(unpack(v7, 1, v6))
-				
-				return
+				p7(unpack(v7, 1, v6))
 			else
 				Callback2(v7[1])
 			end
-		end else p9
-		local Callback1: (any) -> () = if p8 then function(...)
-			-- upvalues: runExecutor (upval), Traceback (copy), p8 (copy), p9 (copy), Callback2 (copy)
-			local v5, v6, v7 = runExecutor(Traceback, p8, ...)
+		end else p7
+		local Callback1: (any) -> () = if p6 then function(...)
+			-- upvalues: runExecutor (upval), Traceback (copy), p6 (copy), p7 (copy), Callback2 (copy)
+			local v5, v6, v7 = runExecutor(Traceback, p6, ...)
 			
 			if v5 then
-				p9(unpack(v7, 1, v6))
-				
-				return
+				p7(unpack(v7, 1, v6))
 			else
 				Callback2(v7[1])
 			end
 		end else Callback2
 		
-		if Parent._status == PromiseModule.Status.Started then
+		if Parent._status == Module.Status.Started then
 			table.insert(Parent._queuedResolve, Callback)
 			table.insert(Parent._queuedReject, Callback1)
 			
 			return
 		end
-		if Parent._status == PromiseModule.Status.Resolved then
+		if Parent._status == Module.Status.Resolved then
 			Callback(unpack(Parent._values, 1, Parent._valuesLength))
 			
 			return
 		end
-		if Parent._status == PromiseModule.Status.Rejected then
+		if Parent._status == Module.Status.Rejected then
 			Callback1(unpack(Parent._values, 1, Parent._valuesLength))
 			
 			return
 		end
-		if Parent._status == PromiseModule.Status.Cancelled then
-			Callback2(Module.new({
+		if Parent._status == Module.Status.Cancelled then
+			Callback2(Module1.new({
 				error = "Promise is cancelled",
-				kind = Module.Kind.AlreadyCancelled,
+				kind = Module1.Kind.AlreadyCancelled,
 				context = "Promise created at\n\n" .. Traceback
 			}))
 		end
 	end, Parent)
 end
 
-function PromiseModule.prototype.andThen(p7, Callback, Callback1)
+function Module.prototype.andThen(p5, Callback, Callback1)
 	local Flag = true
-	repeat
-		if Callback == nil then break end
+	
+	if Callback ~= nil then
 		if type(Callback) == "function" then
 			Flag = true
-			break
-		end
-		if type(Callback) == "table" then
-			local Meta = getmetatable(Callback)
+		else
+			local Flag1 = false
 			
-			if Meta and type((rawget(Meta, "__call"))) == "function" then
-				Flag = true
-				break
-			end
-		end
-		Flag = false
-	until true
-	assert(Flag, string.format("Please pass a handler function to %s!", "Promise:andThen"))
-	local Flag1 = true
-	repeat
-		if Callback1 == nil then break end
-		if type(Callback1) == "function" then
-			Flag1 = true
-			break
-		end
-		if type(Callback1) == "table" then
-			local Meta = getmetatable(Callback1)
-			
-			if Meta and type((rawget(Meta, "__call"))) == "function" then
+			if type(Callback) == "table" then
+				local Meta = getmetatable(Callback)
+				
+				if Meta and type((rawget(Meta, "__call"))) == "function" then
+					Flag = true
+				else
+					Flag1 = true
+				end
+			else
 				Flag1 = true
-				break
+			end
+			if Flag1 then
+				Flag = false
 			end
 		end
-		Flag1 = false
-	until true
-	assert(Flag1, string.format("Please pass a handler function to %s!", "Promise:andThen"))
+	end
+	assert(Flag, string.format("Please pass a handler function to %s!", "Promise:andThen"))
+	local Flag2 = true
 	
-	return p7:_andThen(debug.traceback(nil, 2), Callback, Callback1)
+	if Callback1 ~= nil then
+		if type(Callback1) == "function" then
+			Flag2 = true
+		else
+			local Flag3 = false
+			
+			if type(Callback1) == "table" then
+				local Meta = getmetatable(Callback1)
+				
+				if Meta and type((rawget(Meta, "__call"))) == "function" then
+					Flag2 = true
+				else
+					Flag3 = true
+				end
+			else
+				Flag3 = true
+			end
+			if Flag3 then
+				Flag2 = false
+			end
+		end
+	end
+	assert(Flag2, string.format("Please pass a handler function to %s!", "Promise:andThen"))
+	
+	return p5:_andThen(debug.traceback(nil, 2), Callback, Callback1)
 end
 
-function PromiseModule.prototype.andThenAsync(p7, Callback, Callback1)
-	-- upvalues: pack (copy), PromiseModule (copy)
+function Module.prototype.andThenAsync(p5, Callback, Callback1)
+	-- upvalues: pack (copy), Module (copy)
 	local Flag = true
-	repeat
-		if Callback == nil then break end
+	
+	if Callback ~= nil then
 		if type(Callback) == "function" then
 			Flag = true
-			break
-		end
-		if type(Callback) == "table" then
-			local Meta = getmetatable(Callback)
+		else
+			local Flag1 = false
 			
-			if Meta and type((rawget(Meta, "__call"))) == "function" then
-				Flag = true
-				break
-			end
-		end
-		Flag = false
-	until true
-	assert(Flag, string.format("Please pass a handler function to %s!", "Promise:andThenAsync"))
-	local Flag1 = true
-	repeat
-		if Callback1 == nil then break end
-		if type(Callback1) == "function" then
-			Flag1 = true
-			break
-		end
-		if type(Callback1) == "table" then
-			local Meta = getmetatable(Callback1)
-			
-			if Meta and type((rawget(Meta, "__call"))) == "function" then
+			if type(Callback) == "table" then
+				local Meta = getmetatable(Callback)
+				
+				if Meta and type((rawget(Meta, "__call"))) == "function" then
+					Flag = true
+				else
+					Flag1 = true
+				end
+			else
 				Flag1 = true
-				break
+			end
+			if Flag1 then
+				Flag = false
 			end
 		end
-		Flag1 = false
-	until true
-	assert(Flag1, string.format("Please pass a handler function to %s!", "Promise:andThenAsync"))
+	end
+	assert(Flag, string.format("Please pass a handler function to %s!", "Promise:andThenAsync"))
+	local Flag2 = true
 	
-	return p7:_andThen(debug.traceback(nil, 2), function(...)
-		-- upvalues: pack (upval), PromiseModule (upval)
+	if Callback1 ~= nil then
+		if type(Callback1) == "function" then
+			Flag2 = true
+		else
+			local Flag3 = false
+			
+			if type(Callback1) == "table" then
+				local Meta = getmetatable(Callback1)
+				
+				if Meta and type((rawget(Meta, "__call"))) == "function" then
+					Flag2 = true
+				else
+					Flag3 = true
+				end
+			else
+				Flag3 = true
+			end
+			if Flag3 then
+				Flag2 = false
+			end
+		end
+	end
+	assert(Flag2, string.format("Please pass a handler function to %s!", "Promise:andThenAsync"))
+	
+	return p5:_andThen(debug.traceback(nil, 2), function(...)
+		-- upvalues: pack (upval), Module (upval)
 		local PackResult, PackResult2 = pack(...)
 		
-		return PromiseModule.defer(function(Callback: (any) -> ())
+		return Module.defer(function(Callback: (any) -> ())
 			-- upvalues: PackResult2 (copy), PackResult (copy)
 			Callback(unpack(PackResult2, 1, PackResult))
 		end)
 	end, function(...)
-		-- upvalues: pack (upval), PromiseModule (upval)
+		-- upvalues: pack (upval), Module (upval)
 		local PackResult, PackResult2 = pack(...)
 		
-		return PromiseModule.defer(function(_, Callback: (any) -> ())
+		return Module.defer(function(_, Callback: (any) -> ())
 			-- upvalues: PackResult2 (copy), PackResult (copy)
 			Callback(unpack(PackResult2, 1, PackResult))
 		end)
 	end):andThen(Callback, Callback1)
 end
 
-function PromiseModule.prototype.catch(p7, Callback)
+function Module.prototype.catch(p5, Callback)
 	local Flag = true
-	repeat
-		if Callback == nil then break end
+	
+	if Callback ~= nil then
 		if type(Callback) == "function" then
 			Flag = true
-			break
-		end
-		if type(Callback) == "table" then
-			local Meta = getmetatable(Callback)
+		else
+			local Flag1 = false
 			
-			if Meta and type((rawget(Meta, "__call"))) == "function" then
-				Flag = true
-				break
+			if type(Callback) == "table" then
+				local Meta = getmetatable(Callback)
+				
+				if Meta and type((rawget(Meta, "__call"))) == "function" then
+					Flag = true
+				else
+					Flag1 = true
+				end
+			else
+				Flag1 = true
+			end
+			if Flag1 then
+				Flag = false
 			end
 		end
-		Flag = false
-	until true
+	end
 	assert(Flag, string.format("Please pass a handler function to %s!", "Promise:catch"))
 	
-	return p7:_andThen(debug.traceback(nil, 2), nil, Callback)
+	return p5:_andThen(debug.traceback(nil, 2), nil, Callback)
 end
 
-function PromiseModule.prototype.tap(p7, Callback)
-	-- upvalues: PromiseModule (copy), pack (copy)
+function Module.prototype.tap(p5, Callback)
+	-- upvalues: Module (copy), pack (copy)
 	local Flag = nil
-	repeat
-		if type(Callback) == "function" then
-			Flag = true
-			break
-		end
+	if type(Callback) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
 		if type(Callback) == "table" then
 			local Meta = getmetatable(Callback)
 			
 			if Meta and type((rawget(Meta, "__call"))) == "function" then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
+		else
+			Flag1 = true
 		end
-		Flag = false
-	until true
+		if Flag1 then
+			Flag = false
+		end
+	end
 	assert(Flag, string.format("Please pass a handler function to %s!", "Promise:tap"))
 	
-	return p7:_andThen(debug.traceback(nil, 2), function(...)
-		-- upvalues: Callback (copy), PromiseModule (upval), pack (upval)
+	return p5:_andThen(debug.traceback(nil, 2), function(...)
+		-- upvalues: Callback (copy), Module (upval), pack (upval)
 		local CallbackResult = Callback(...)
 		
-		if PromiseModule.is(CallbackResult) then
+		if Module.is(CallbackResult) then
 			local PackResult, PackResult2 = pack(...)
 			
 			return CallbackResult:andThen(function()
@@ -1020,230 +1066,264 @@ function PromiseModule.prototype.tap(p7, Callback)
 	end)
 end
 
-function PromiseModule.prototype.andThenCall(p7, Callback, ...)
+function Module.prototype.andThenCall(p5, Callback, ...)
 	-- upvalues: pack (copy)
 	local Flag = nil
-	repeat
-		if type(Callback) == "function" then
-			Flag = true
-			break
-		end
+	if type(Callback) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
 		if type(Callback) == "table" then
 			local Meta = getmetatable(Callback)
 			
 			if Meta and type((rawget(Meta, "__call"))) == "function" then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
+		else
+			Flag1 = true
 		end
-		Flag = false
-	until true
+		if Flag1 then
+			Flag = false
+		end
+	end
 	assert(Flag, string.format("Please pass a handler function to %s!", "Promise:andThenCall"))
 	local PackResult, PackResult2 = pack(...)
 	
-	return p7:_andThen(debug.traceback(nil, 2), function()
+	return p5:_andThen(debug.traceback(nil, 2), function()
 		-- upvalues: Callback (copy), PackResult2 (copy), PackResult (copy)
 		return Callback(unpack(PackResult2, 1, PackResult))
 	end)
 end
 
-function PromiseModule.prototype.andThenReturn(p7, ...)
+function Module.prototype.andThenReturn(p5, ...)
 	-- upvalues: pack (copy)
 	local PackResult, PackResult2 = pack(...)
 	
-	return p7:_andThen(debug.traceback(nil, 2), function()
+	return p5:_andThen(debug.traceback(nil, 2), function()
 		-- upvalues: PackResult2 (copy), PackResult (copy)
 		return unpack(PackResult2, 1, PackResult)
 	end)
 end
 
-function PromiseModule.prototype.cancel(p7)
-	-- upvalues: PromiseModule (copy)
-	if p7._status ~= PromiseModule.Status.Started then return end
-	p7._status = PromiseModule.Status.Cancelled
+function Module.prototype.cancel(p5)
+	-- upvalues: Module (copy)
+	if p5._status ~= Module.Status.Started then return end
+	p5._status = Module.Status.Cancelled
 	
-	if p7._cancellationHook then
-		p7._cancellationHook()
+	if p5._cancellationHook then
+		p5._cancellationHook()
 	end
-	coroutine.close(p7._thread)
+	coroutine.close(p5._thread)
 	
-	if p7._parent then
-		p7._parent:_consumerCancelled(p7)
+	if p5._parent then
+		p5._parent:_consumerCancelled(p5)
 	end
-	for consumer in pairs(p7._consumers) do
-		consumer:cancel()
+	for Consumer in pairs(p5._consumers) do
+		Consumer:cancel()
 	end
-	p7:_finalize()
+	p5:_finalize()
 end
 
-function PromiseModule.prototype._consumerCancelled(p8, p9)
-	-- upvalues: PromiseModule (copy)
-	if p8._status ~= PromiseModule.Status.Started then return end
-	p8._consumers[p9] = nil
+function Module.prototype._consumerCancelled(p6, p7)
+	-- upvalues: Module (copy)
+	if p6._status ~= Module.Status.Started then return end
+	p6._consumers[p7] = nil
 	
-	if next(p8._consumers) == nil then
-		p8:cancel()
+	if next(p6._consumers) == nil then
+		p6:cancel()
 	end
 end
 
-function PromiseModule.prototype._finally(Parent, Traceback, p8, p9)
-	-- upvalues: PromiseModule (copy), runExecutor (copy)
-	if not p9 then
+function Module.prototype._finally(Parent, Traceback, p6, p7)
+	-- upvalues: Module (copy), runExecutor (copy)
+	if not p7 then
 		Parent._unhandledRejection = false
 	end
-	return PromiseModule._new(Traceback, function(Callback1, Callback2)
-		-- upvalues: p8 (copy), Traceback (copy), runExecutor (upval), p9 (copy), Parent (copy), PromiseModule (upval)
-		local Callback: (any) -> () = if p9 then function(...)
-			-- upvalues: Parent (upval), PromiseModule (upval), Callback1 (copy), Callback (copy)
-			return if Parent._status == PromiseModule.Status.Rejected then Callback1(Parent) else Callback(...)
-		end elseif p8 then function(...)
-			-- upvalues: runExecutor (upval), Traceback (copy), p8 (copy), Callback1 (copy), Callback2 (copy)
-			local v5, v6, v7 = runExecutor(Traceback, p8, ...)
+	return Module._new(Traceback, function(Callback2, Callback1)
+		-- upvalues: p6 (copy), Traceback (copy), runExecutor (upval), p7 (copy), Parent (copy), Module (upval)
+		local Callback: (any) -> () = if p6 then function(...)
+			-- upvalues: runExecutor (upval), Traceback (copy), p6 (copy), Callback2 (copy), Callback1 (copy)
+			local v5, v6, v7 = runExecutor(Traceback, p6, ...)
 			
 			if v5 then
-				Callback1(unpack(v7, 1, v6))
-				
-				return
+				Callback2(unpack(v7, 1, v6))
 			else
-				Callback2(v7[1])
+				Callback1(v7[1])
 			end
-		end else Callback1
+		end else Callback2
 		
-		if Parent._status == PromiseModule.Status.Started then
-			table.insert(Parent._queuedFinally, Callback)
+		if p7 then
+			local Callback3 = Callback
 			
-			return
+			Callback = function(...)
+				-- upvalues: Parent (upval), Module (upval), Callback2 (copy), Callback3 (copy)
+				if Parent._status == Module.Status.Rejected then
+					return Callback2(Parent)
+				else
+					return Callback3(...)
+				end
+			end
+		end
+		if Parent._status == Module.Status.Started then
+			table.insert(Parent._queuedFinally, Callback)
 		else
 			Callback(Parent._status)
 		end
 	end, Parent)
 end
 
-function PromiseModule.prototype.finally(p8, Callback)
+function Module.prototype.finally(p6, Callback)
 	local Flag = true
-	repeat
-		if Callback == nil then break end
+	
+	if Callback ~= nil then
 		if type(Callback) == "function" then
 			Flag = true
-			break
-		end
-		if type(Callback) == "table" then
-			local Meta = getmetatable(Callback)
+		else
+			local Flag1 = false
 			
-			if Meta and type((rawget(Meta, "__call"))) == "function" then
-				Flag = true
-				break
+			if type(Callback) == "table" then
+				local Meta = getmetatable(Callback)
+				
+				if Meta and type((rawget(Meta, "__call"))) == "function" then
+					Flag = true
+				else
+					Flag1 = true
+				end
+			else
+				Flag1 = true
+			end
+			if Flag1 then
+				Flag = false
 			end
 		end
-		Flag = false
-	until true
+	end
 	assert(Flag, string.format("Please pass a handler function to %s!", "Promise:finally"))
 	
-	return p8:_finally(debug.traceback(nil, 2), Callback)
+	return p6:_finally(debug.traceback(nil, 2), Callback)
 end
 
-function PromiseModule.prototype.finallyCall(p8, Callback, ...)
+function Module.prototype.finallyCall(p6, Callback, ...)
 	-- upvalues: pack (copy)
 	local Flag = nil
-	repeat
-		if type(Callback) == "function" then
-			Flag = true
-			break
-		end
+	if type(Callback) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
 		if type(Callback) == "table" then
 			local Meta = getmetatable(Callback)
 			
 			if Meta and type((rawget(Meta, "__call"))) == "function" then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
+		else
+			Flag1 = true
 		end
-		Flag = false
-	until true
+		if Flag1 then
+			Flag = false
+		end
+	end
 	assert(Flag, string.format("Please pass a handler function to %s!", "Promise:finallyCall"))
 	local PackResult, PackResult2 = pack(...)
 	
-	return p8:_finally(debug.traceback(nil, 2), function()
+	return p6:_finally(debug.traceback(nil, 2), function()
 		-- upvalues: Callback (copy), PackResult2 (copy), PackResult (copy)
 		return Callback(unpack(PackResult2, 1, PackResult))
 	end)
 end
 
-function PromiseModule.prototype.finallyReturn(p8, ...)
+function Module.prototype.finallyReturn(p6, ...)
 	-- upvalues: pack (copy)
 	local PackResult, PackResult2 = pack(...)
 	
-	return p8:_finally(debug.traceback(nil, 2), function()
+	return p6:_finally(debug.traceback(nil, 2), function()
 		-- upvalues: PackResult2 (copy), PackResult (copy)
 		return unpack(PackResult2, 1, PackResult)
 	end)
 end
 
-function PromiseModule.prototype.done(p8, Callback)
+function Module.prototype.done(p6, Callback)
 	local Flag = true
-	repeat
-		if Callback == nil then break end
+	
+	if Callback ~= nil then
 		if type(Callback) == "function" then
 			Flag = true
-			break
-		end
-		if type(Callback) == "table" then
-			local Meta = getmetatable(Callback)
+		else
+			local Flag1 = false
 			
-			if Meta and type((rawget(Meta, "__call"))) == "function" then
-				Flag = true
-				break
+			if type(Callback) == "table" then
+				local Meta = getmetatable(Callback)
+				
+				if Meta and type((rawget(Meta, "__call"))) == "function" then
+					Flag = true
+				else
+					Flag1 = true
+				end
+			else
+				Flag1 = true
+			end
+			if Flag1 then
+				Flag = false
 			end
 		end
-		Flag = false
-	until true
+	end
 	assert(Flag, string.format("Please pass a handler function to %s!", "Promise:done"))
 	
-	return p8:_finally(debug.traceback(nil, 2), Callback, true)
+	return p6:_finally(debug.traceback(nil, 2), Callback, true)
 end
 
-function PromiseModule.prototype.doneCall(p8, Callback, ...)
+function Module.prototype.doneCall(p6, Callback, ...)
 	-- upvalues: pack (copy)
 	local Flag = nil
-	repeat
-		if type(Callback) == "function" then
-			Flag = true
-			break
-		end
+	if type(Callback) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
 		if type(Callback) == "table" then
 			local Meta = getmetatable(Callback)
 			
 			if Meta and type((rawget(Meta, "__call"))) == "function" then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
+		else
+			Flag1 = true
 		end
-		Flag = false
-	until true
+		if Flag1 then
+			Flag = false
+		end
+	end
 	assert(Flag, string.format("Please pass a handler function to %s!", "Promise:doneCall"))
 	local PackResult, PackResult2 = pack(...)
 	
-	return p8:_finally(debug.traceback(nil, 2), function()
+	return p6:_finally(debug.traceback(nil, 2), function()
 		-- upvalues: Callback (copy), PackResult2 (copy), PackResult (copy)
 		return Callback(unpack(PackResult2, 1, PackResult))
 	end, true)
 end
 
-function PromiseModule.prototype.doneReturn(p8, ...)
+function Module.prototype.doneReturn(p6, ...)
 	-- upvalues: pack (copy)
 	local PackResult, PackResult2 = pack(...)
 	
-	return p8:_finally(debug.traceback(nil, 2), function()
+	return p6:_finally(debug.traceback(nil, 2), function()
 		-- upvalues: PackResult2 (copy), PackResult (copy)
 		return unpack(PackResult2, 1, PackResult)
 	end, true)
 end
 
-function PromiseModule.prototype.awaitStatus(Promise)
-	-- upvalues: PromiseModule (copy)
+function Module.prototype.awaitStatus(Promise)
+	-- upvalues: Module (copy)
 	Promise._unhandledRejection = false
 	
-	if Promise._status == PromiseModule.Status.Started then
+	if Promise._status == Module.Status.Started then
 		local CurrentThread = coroutine.running()
 		Promise:finally(function()
 			-- upvalues: CurrentThread (copy)
@@ -1251,9 +1331,9 @@ function PromiseModule.prototype.awaitStatus(Promise)
 		end)
 		coroutine.yield()
 	end
-	if Promise._status == PromiseModule.Status.Resolved then
+	if Promise._status == Module.Status.Resolved then
 		return Promise._status, unpack(Promise._values, 1, Promise._valuesLength)
-	elseif Promise._status == PromiseModule.Status.Rejected then
+	elseif Promise._status == Module.Status.Rejected then
 		return Promise._status, unpack(Promise._values, 1, Promise._valuesLength)
 	else
 		return Promise._status
@@ -1261,251 +1341,266 @@ function PromiseModule.prototype.awaitStatus(Promise)
 end
 
 local function awaitHelper(AwaitStatusResult, ...)
-	-- upvalues: PromiseModule (copy)
-	return AwaitStatusResult == PromiseModule.Status.Resolved, ...
+	-- upvalues: Module (copy)
+	return AwaitStatusResult == Module.Status.Resolved, ...
 end
 
-function PromiseModule.prototype.await(p8)
+function Module.prototype.await(p6)
 	-- upvalues: awaitHelper (copy)
-	return awaitHelper(p8:awaitStatus())
+	return awaitHelper(p6:awaitStatus())
 end
 
 local function expectHelper(AwaitStatusResult, ...)
-	-- upvalues: PromiseModule (copy)
-	if AwaitStatusResult ~= PromiseModule.Status.Resolved then
+	-- upvalues: Module (copy)
+	if AwaitStatusResult ~= Module.Status.Resolved then
 		error(if (...) == nil then "Expected Promise rejected with no value." else (...), 3)
 	end
 	return ...
 end
 
-function PromiseModule.prototype.expect(p8)
+function Module.prototype.expect(p6)
 	-- upvalues: expectHelper (copy)
-	return expectHelper(p8:awaitStatus())
+	return expectHelper(p6:awaitStatus())
 end
 
-PromiseModule.prototype.awaitValue = PromiseModule.prototype.expect
+Module.prototype.awaitValue = Module.prototype.expect
 
-function PromiseModule.prototype._unwrap(p8)
-	-- upvalues: PromiseModule (copy)
-	if p8._status == PromiseModule.Status.Started then
+function Module.prototype._unwrap(p6)
+	-- upvalues: Module (copy)
+	if p6._status == Module.Status.Started then
 		error("Promise has not resolved or rejected.", 2)
 	end
-	return p8._status == PromiseModule.Status.Resolved, unpack(p8._values, 1, p8._valuesLength)
+	return p6._status == Module.Status.Resolved, unpack(p6._values, 1, p6._valuesLength)
 end
 
-function PromiseModule.prototype._resolve(p8, ...)
-	-- upvalues: PromiseModule (copy), Module (ref), pack (copy)
-	if p8._status == PromiseModule.Status.Started then
-		if PromiseModule.is((...)) then
+function Module.prototype._resolve(p6, ...)
+	-- upvalues: Module (copy), Module1 (ref), pack (copy)
+	if p6._status == Module.Status.Started then
+		if Module.is((...)) then
 			if select("#", ...) > 1 then
-				warn((string.format("When returning a Promise from andThen, extra arguments are discarded! See:\n\n%s", p8._source)))
+				warn((string.format("When returning a Promise from andThen, extra arguments are discarded! See:\n\n%s", p6._source)))
 			end
 			local Promise = (...)
 			local _parent = Promise:andThen(function(...)
-				-- upvalues: p8 (copy)
-				p8:_resolve(...)
+				-- upvalues: p6 (copy)
+				p6:_resolve(...)
 			end, function(...)
-				-- upvalues: Promise (copy), Module (upval), p8 (copy)
-				local NewModule = if Promise._error then Module.new({
+				-- upvalues: Promise (copy), Module1 (upval), p6 (copy)
+				local NewModule = if Promise._error then Module1.new({
 					context = "[No stack trace available as this Promise originated from an older version of the Promise library (< v2)]",
 					error = Promise._error,
-					kind = Module.Kind.ExecutionError
+					kind = Module1.Kind.ExecutionError
 				}) else Promise._values[1]
 				
-				if Module.isKind(NewModule, Module.Kind.ExecutionError) then
-					return p8:_reject(NewModule:extend({
+				if Module1.isKind(NewModule, Module1.Kind.ExecutionError) then
+					return p6:_reject(NewModule:extend({
 						error = "This Promise was chained to a Promise that errored.",
 						trace = "",
-						context = string.format("The Promise at:\n\n%s\n...Rejected because it was chained to the following Promise, which encountered an error:\n", p8._source)
+						context = string.format("The Promise at:\n\n%s\n...Rejected because it was chained to the following Promise, which encountered an error:\n", p6._source)
 					}))
 				else
-					p8:_reject(...)
+					p6:_reject(...)
 				end
 			end)
 			
-			if _parent._status == PromiseModule.Status.Cancelled then
-				p8:cancel()
+			if _parent._status == Module.Status.Cancelled then
+				p6:cancel()
 				
 				return
 			end
-			if _parent._status == PromiseModule.Status.Started then
-				p8._parent = _parent
-				_parent._consumers[p8] = true
+			if _parent._status == Module.Status.Started then
+				p6._parent = _parent
+				_parent._consumers[p6] = true
 			end
-			return
 		else
-			p8._status = PromiseModule.Status.Resolved
-			p8._valuesLength, p8._values = pack(...)
+			p6._status = Module.Status.Resolved
+			local PackResult, PackResult2 = pack(...)
+			p6._valuesLength = PackResult
+			p6._values = PackResult2
 			
-			for _, value in ipairs(p8._queuedResolve) do
-				coroutine.wrap(value)(...)
+			for _, Value in ipairs(p6._queuedResolve) do
+				coroutine.wrap(Value)(...)
 			end
-			p8:_finalize()
-			
-			return
+			p6:_finalize()
 		end
-	elseif PromiseModule.is((...)) then
-		(...):_consumerCancelled(p8)
+	elseif Module.is((...)) then
+		(...):_consumerCancelled(p6)
 	end
 end
 
-function PromiseModule.prototype._reject(p9, ...)
-	-- upvalues: PromiseModule (copy), pack (copy)
-	if p9._status ~= PromiseModule.Status.Started then return end
-	p9._status = PromiseModule.Status.Rejected
-	p9._valuesLength, p9._values = pack(...)
+function Module.prototype._reject(p7, ...)
+	-- upvalues: Module (copy), pack (copy), isEmpty (copy)
+	if p7._status ~= Module.Status.Started then return end
+	p7._status = Module.Status.Rejected
+	local PackResult, PackResult2 = pack(...)
+	p7._valuesLength = PackResult
+	p7._values = PackResult2
 	
-	if next(p9._queuedReject) == nil then
+	if isEmpty(p7._queuedReject) then
 		local Text = tostring((...))
 		coroutine.wrap(function()
-			-- upvalues: PromiseModule (upval), p9 (copy), Text (copy)
-			PromiseModule._timeEvent:Wait()
+			-- upvalues: Module (upval), p7 (copy), Text (copy)
+			Module._timeEvent:Wait()
 			
-			if not p9._unhandledRejection then return end
-			local Formatted = string.format("Unhandled Promise rejection:\n\n%s\n\n%s", Text, p9._source)
+			if not p7._unhandledRejection then return end
+			local Formatted = string.format("Unhandled Promise rejection:\n\n%s\n\n%s", Text, p7._source)
 			
-			for _, unhandledRejectionCallback in ipairs(PromiseModule._unhandledRejectionCallbacks) do
-				task.spawn(unhandledRejectionCallback, p9, unpack(p9._values, 1, p9._valuesLength))
+			for _, UnhandledRejectionCallback in ipairs(Module._unhandledRejectionCallbacks) do
+				task.spawn(UnhandledRejectionCallback, p7, unpack(p7._values, 1, p7._valuesLength))
 			end
-			if not PromiseModule.TEST then
+			if not Module.TEST then
 				warn(Formatted)
-				
-				return
 			end
 		end)()
 	else
-		for _, value in ipairs(p9._queuedReject) do
-			coroutine.wrap(value)(...)
+		for _, Value in ipairs(p7._queuedReject) do
+			coroutine.wrap(Value)(...)
 		end
 	end
-	p9:_finalize()
+	p7:_finalize()
 end
 
-local List = {}
+local Threads = {}
 local DeferredThread = nil
 
 local function closeThreads()
-	-- upvalues: DeferredThread (ref), List (ref)
+	-- upvalues: DeferredThread (ref), Threads (ref)
 	DeferredThread = nil
-	local Threads = List
-	List = {}
+	local Threads1 = Threads
+	Threads = {}
 	
-	for _, thread in Threads do
-		coroutine.close(thread)
+	for _, Value in Threads1 do
+		coroutine.close(Value)
 	end
 end
 
-function PromiseModule.prototype._finalize(p10)
-	-- upvalues: PromiseModule (copy), Result (ref), List (ref), DeferredThread (ref), closeThreads (copy)
-	for _, value in ipairs(p10._queuedFinally) do
-		coroutine.wrap(value)(p10._status)
+function Module.prototype._finalize(p8)
+	-- upvalues: Module (copy), Result (ref), Threads (ref), DeferredThread (ref), closeThreads (copy)
+	for _, Value in ipairs(p8._queuedFinally) do
+		coroutine.wrap(Value)(p8._status)
 	end
-	p10._queuedFinally = nil
-	p10._queuedReject = nil
-	p10._queuedResolve = nil
+	p8._queuedFinally = nil
+	p8._queuedReject = nil
+	p8._queuedResolve = nil
 	
-	if not PromiseModule.TEST then
-		p10._parent = nil
-		p10._consumers = nil
+	if not Module.TEST then
+		p8._parent = nil
+		p8._consumers = nil
 	end
 	if Result then
-		table.insert(List, p10._thread)
+		table.insert(Threads, p8._thread)
 		
 		if not DeferredThread then
 			DeferredThread = task.defer(closeThreads)
-			
-			return
 		end
 	else
-		task.defer(coroutine.close, p10._thread)
+		task.defer(coroutine.close, p8._thread)
 	end
 end
 
-function PromiseModule.prototype.now(p11, p12)
-	-- upvalues: PromiseModule (copy), Module (ref)
+function Module.prototype.now(p9, p10)
+	-- upvalues: Module (copy), Module1 (ref)
 	local Traceback = debug.traceback(nil, 2)
 	
-	return if p11._status == PromiseModule.Status.Resolved then p11:_andThen(Traceback, function(...)
-		return ...
-	end) else PromiseModule.reject(p12 == nil and Module.new({
-		error = "This Promise was not resolved in time for :now()",
-		kind = Module.Kind.NotResolvedInTime,
-		context = ":now() was called at:\n\n" .. Traceback
-	}) or p12)
+	if p9._status == Module.Status.Resolved then
+		return p9:_andThen(Traceback, function(...)
+			return ...
+		end)
+	else
+		return Module.reject(p10 == nil and Module1.new({
+			error = "This Promise was not resolved in time for :now()",
+			kind = Module1.Kind.NotResolvedInTime,
+			context = ":now() was called at:\n\n" .. Traceback
+		}) or p10)
+	end
 end
 
-function PromiseModule.retry(Callback, p11, ...)
-	-- upvalues: PromiseModule (copy)
+function Module.retry(Callback, p9, ...)
+	-- upvalues: Module (copy)
 	local Flag = nil
-	repeat
-		if type(Callback) == "function" then
-			Flag = true
-			break
-		end
+	if type(Callback) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
 		if type(Callback) == "table" then
 			local Meta = getmetatable(Callback)
 			
 			if Meta and type((rawget(Meta, "__call"))) == "function" then
 				Flag = true
-				break
+			else
+				Flag1 = true
 			end
-		end
-		Flag = false
-	until true
-	assert(Flag, "Parameter #1 to Promise.retry must be a function")
-	assert(type(p11) == "number", "Parameter #2 to Promise.retry must be a number")
-	local list = { ... }
-	local Selected = select("#", ...)
-	
-	return PromiseModule.resolve(Callback(...)):catch(function(...)
-		-- upvalues: p11 (copy), PromiseModule (upval), Callback (copy), list (copy), Selected (copy)
-		return if p11 > 0 then PromiseModule.retry(Callback, p11 - 1, unpack(list, 1, Selected)) else PromiseModule.reject(...)
-	end)
-end
-
-function PromiseModule.retryWithDelay(Callback, p11, p12, ...)
-	-- upvalues: PromiseModule (copy)
-	local Flag = nil
-	repeat
-		if type(Callback) == "function" then
-			Flag = true
-			break
-		end
-		if type(Callback) == "table" then
-			local Meta = getmetatable(Callback)
-			
-			if Meta and type((rawget(Meta, "__call"))) == "function" then
-				Flag = true
-				break
-			end
-		end
-		Flag = false
-	until true
-	assert(Flag, "Parameter #1 to Promise.retry must be a function")
-	assert(type(p11) == "number", "Parameter #2 (times) to Promise.retry must be a number")
-	assert(type(p12) == "number", "Parameter #3 (seconds) to Promise.retry must be a number")
-	local list = { ... }
-	local Selected = select("#", ...)
-	
-	return PromiseModule.resolve(Callback(...)):catch(function(...)
-		-- upvalues: p11 (copy), PromiseModule (upval), p12 (copy), Callback (copy), list (copy), Selected (copy)
-		if p11 > 0 then
-			PromiseModule.delay(p12):await()
-			
-			return PromiseModule.retryWithDelay(Callback, p11 - 1, p12, unpack(list, 1, Selected))
 		else
-			return PromiseModule.reject(...)
+			Flag1 = true
+		end
+		if Flag1 then
+			Flag = false
+		end
+	end
+	assert(Flag, "Parameter #1 to Promise.retry must be a function")
+	assert(type(p9) == "number", "Parameter #2 to Promise.retry must be a number")
+	local List = { ... }
+	local Selected = select("#", ...)
+	
+	return Module.resolve(Callback(...)):catch(function(...)
+		-- upvalues: p9 (copy), Module (upval), Callback (copy), List (copy), Selected (copy)
+		if p9 > 0 then
+			return Module.retry(Callback, p9 - 1, unpack(List, 1, Selected))
+		else
+			return Module.reject(...)
 		end
 	end)
 end
 
-function PromiseModule.fromEvent(Signal, p11)
-	-- upvalues: PromiseModule (copy)
-	local Callback = p11 or function(): boolean
+function Module.retryWithDelay(Callback, p9, p10, ...)
+	-- upvalues: Module (copy)
+	local Flag = nil
+	if type(Callback) == "function" then
+		Flag = true
+	else
+		local Flag1 = false
+		
+		if type(Callback) == "table" then
+			local Meta = getmetatable(Callback)
+			
+			if Meta and type((rawget(Meta, "__call"))) == "function" then
+				Flag = true
+			else
+				Flag1 = true
+			end
+		else
+			Flag1 = true
+		end
+		if Flag1 then
+			Flag = false
+		end
+	end
+	assert(Flag, "Parameter #1 to Promise.retry must be a function")
+	assert(type(p9) == "number", "Parameter #2 (times) to Promise.retry must be a number")
+	assert(type(p10) == "number", "Parameter #3 (seconds) to Promise.retry must be a number")
+	local List = { ... }
+	local Selected = select("#", ...)
+	
+	return Module.resolve(Callback(...)):catch(function(...)
+		-- upvalues: p9 (copy), Module (upval), p10 (copy), Callback (copy), List (copy), Selected (copy)
+		if p9 > 0 then
+			Module.delay(p10):await()
+			
+			return Module.retryWithDelay(Callback, p9 - 1, p10, unpack(List, 1, Selected))
+		else
+			return Module.reject(...)
+		end
+	end)
+end
+
+function Module.fromEvent(Signal, p9)
+	-- upvalues: Module (copy)
+	local Callback = p9 or function(): boolean
 		return true
 	end
 	
-	return PromiseModule._new(debug.traceback(nil, 2), function(Callback2, _, Callback1: (any) -> ())
+	return Module._new(debug.traceback(nil, 2), function(Callback2, _, Callback1: (any) -> ())
 		-- upvalues: Signal (copy), Callback (ref)
 		local Connection = nil
 		local Flag = false
@@ -1526,12 +1621,8 @@ function PromiseModule.fromEvent(Signal, p11)
 				if Connection then
 					Connection:Disconnect()
 					Connection = nil
-					
-					return
 				else
 					Flag = true
-					
-					return
 				end
 			elseif type(CallbackResult) ~= "boolean" then
 				error("Promise.fromEvent predicate should always return a boolean")
@@ -1546,18 +1637,18 @@ function PromiseModule.fromEvent(Signal, p11)
 	end)
 end
 
-function PromiseModule.onUnhandledRejection(Value)
-	-- upvalues: PromiseModule (copy)
-	table.insert(PromiseModule._unhandledRejectionCallbacks, Value)
+function Module.onUnhandledRejection(Value)
+	-- upvalues: Module (copy)
+	table.insert(Module._unhandledRejectionCallbacks, Value)
 	
 	return function()
-		-- upvalues: PromiseModule (upval), Value (copy)
-		local FoundIndex: number? = table.find(PromiseModule._unhandledRejectionCallbacks, Value)
+		-- upvalues: Module (upval), Value (copy)
+		local FoundIndex: number? = table.find(Module._unhandledRejectionCallbacks, Value)
 		
 		if FoundIndex then
-			table.remove(PromiseModule._unhandledRejectionCallbacks, FoundIndex)
+			table.remove(Module._unhandledRejectionCallbacks, FoundIndex)
 		end
 	end
 end
 
-return PromiseModule
+return Module

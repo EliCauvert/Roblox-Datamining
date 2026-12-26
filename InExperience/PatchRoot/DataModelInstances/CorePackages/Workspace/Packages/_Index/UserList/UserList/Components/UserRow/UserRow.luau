@@ -1,4 +1,7 @@
-﻿local UserList = script:FindFirstAncestor("UserList")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -29,6 +32,7 @@ local function UserRow(p1)
 	local UseIsRobloxSubscriberResult = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberFunction(if p1.entityId then p1.entityId else nil) else nil
 	local IsShowInsignia: boolean = FFlagTrustedFriendStarEnabled and (p1.configs ~= nil and p1.configs.showInsignia == true)
 	local UseIsVerifiedResult = if FFlagTrustedFriendStarEnabled then UseIsVerifiedFunction(if IsShowInsignia then p1.entityId else nil) else nil
+	local CombinedName = if UseUserDataValuesModuleResult.combinedName == "" then nil else UseUserDataValuesModuleResult.combinedName
 	local NoConfigs = not p1.configs or p1.configs.showSubtitle == nil or p1.configs.showSubtitle
 	local Text = if UseUserDataValuesModuleResult.username == "" then nil else `@{UseUserDataValuesModuleResult.username}`
 	local Text1 = if NoConfigs then Text else nil
@@ -41,7 +45,7 @@ local function UserRow(p1)
 		isSelfProfileCta = if FFlagUserRowCtaAnalytics then p1.isSelfProfileCta else nil,
 		onCtaActivated = if FFlagUserRowCtaAnalytics then p1.onCtaActivated else nil,
 		userPresenceType = if NoConfigs1 and p1.presence then ConvertToFoundationPresenceEnumFunction(p1.presence) else FoundationModule.Enums.UserPresence.None,
-		title = if UseUserDataValuesModuleResult.combinedName == "" then nil else UseUserDataValuesModuleResult.combinedName,
+		title = CombinedName,
 		subtitle = Text1,
 		layoutMode = p1.layoutMode,
 		rowSize = if FFlagUserListClientRowProps then p1.rowSize else nil,
@@ -81,7 +85,11 @@ end
 
 local function renderUserRow(p1)
 	-- upvalues: ReactModule (copy), UserRowWithContextualInfoSource (copy), UserRow (copy)
-	return if p1.contextualInfo == nil and p1.contextualInfoSource ~= nil then ReactModule.createElement(UserRowWithContextualInfoSource, p1) else ReactModule.createElement(UserRow, p1)
+	if p1.contextualInfo == nil and p1.contextualInfoSource ~= nil then
+		return ReactModule.createElement(UserRowWithContextualInfoSource, p1)
+	else
+		return ReactModule.createElement(UserRow, p1)
+	end
 end
 
 local function UserRowWithClientActions(Tbl)
@@ -103,7 +111,11 @@ end
 
 local function UserRowWithOptionalClientProps(p1)
 	-- upvalues: ReactModule (copy), UserRowWithClientActions (copy), renderUserRow (copy)
-	return if p1.primaryClientAction == nil and p1.secondaryClientAction == nil then renderUserRow(p1) else ReactModule.createElement(UserRowWithClientActions, p1)
+	if p1.primaryClientAction == nil and p1.secondaryClientAction == nil then
+		return renderUserRow(p1)
+	else
+		return ReactModule.createElement(UserRowWithClientActions, p1)
+	end
 end
 
 return if FFlagUserListClientRowProps then ReactModule.memo(UserRowWithOptionalClientProps) else ReactModule.memo(UserRow)

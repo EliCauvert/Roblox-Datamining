@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.5ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
@@ -29,9 +32,9 @@ local FFlagAppChatIncrementalPaginationProjectionModule = require(AppChat.Flags.
 local FFlagAppChatEnableReactions = SharedFlagsModule.FFlagAppChatEnableReactions
 local FFlagAppChatRefreshHistoryOnPush = SharedFlagsModule.FFlagAppChatRefreshHistoryOnPush
 
-local function _(p1, p2, p3, Hidden)
+local function determineStatus(IsSending, Failed, Moderated, Visibility) --[[ Line: 68 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: MessageStatus (copy), MessageVisibility (copy)
-	return if p1 then MessageStatus.Pending elseif p2 then MessageStatus.Failed elseif p3 then MessageStatus.Moderated elseif Hidden == MessageVisibility.Hidden then MessageStatus.Hidden else MessageStatus.Default
+	return if IsSending then MessageStatus.Pending elseif Failed then MessageStatus.Failed elseif Moderated then MessageStatus.Moderated elseif Visibility == MessageVisibility.Hidden then MessageStatus.Hidden else MessageStatus.Default
 end
 
 local function extractLegacyTimestamp(Sent)
@@ -59,7 +62,7 @@ local function extractLegacyTimestamp(Sent)
 end
 
 local function buildFromLegacy(Message, ConversationId)
-	-- upvalues: extractLegacyTimestamp (copy), MessageType (copy), GetFFlagEnableSocialCardsFunction (copy), MessageStatus (copy), MessageVisibility (copy)
+	-- upvalues: extractLegacyTimestamp (copy), MessageType (copy), GetFFlagEnableSocialCardsFunction (copy), MessageStatus (copy), MessageVisibility (copy), determineStatus (copy)
 	local Failed = Message.failed
 	local Moderated = Message.moderated
 	local Visibility = Message.visibility
@@ -85,7 +88,7 @@ local function buildFromLegacy(Message, ConversationId)
 		filtered_for_receivers = Message.filteredForReceivers,
 		is_previewable = Message.isPreviewable,
 		conversationId = ConversationId,
-		status = if Message.isSending then MessageStatus.Pending elseif Failed then MessageStatus.Failed elseif Moderated then MessageStatus.Moderated elseif Visibility == MessageVisibility.Hidden then MessageStatus.Hidden else MessageStatus.Default,
+		status = determineStatus(Message.isSending, Failed, Moderated, Visibility),
 		stableKey = Message.stableKey or (Message.stable_key or (Message.id or Message.messageId))
 	}
 end
@@ -94,8 +97,8 @@ local function clearConversationStores(p1, ConversationId)
 	-- upvalues: FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy), GetMessageReactionsViewModelStoreModule (copy)
 	local OrderedIds = p1.conversationMessageListStore.getOrderedIds(ConversationId)
 	
-	for _, orderedId in OrderedIds do
-		p1.conversationMessageStore.removeMessage(orderedId)
+	for _, OrderedId in OrderedIds do
+		p1.conversationMessageStore.removeMessage(OrderedId)
 	end
 	if FFlagAppChatEnableReactions then
 		GetMessageReactionsStoreModule(false).evictMessageReactions(OrderedIds)
@@ -105,7 +108,7 @@ local function clearConversationStores(p1, ConversationId)
 	p1.conversationMessageListStore.clearConversation(ConversationId)
 end
 
-local _ = function(p2)
+local function messageTimestamp(p2)
 	-- upvalues: ParseIsoDateUnixMillisModule (copy)
 	local CreatedAtUnixMillis = nil
 	if p2 then
@@ -124,23 +127,23 @@ local function handleReconciledPushHistory(p2, p3)
 	-- upvalues: BuildConversationMessageFromApiModule (copy), MessageStatus (copy), ParseIsoDateUnixMillisModule (copy), FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy)
 	local ConversationId = p2.conversationId
 	local List = {}
-	local t = {}
+	local T = {}
 	
-	for _, message in p2.messages do
-		table.insert(List, message.id)
-		t[message.id] = BuildConversationMessageFromApiModule(message, ConversationId)
+	for _, Message in p2.messages do
+		table.insert(List, Message.id)
+		T[Message.id] = BuildConversationMessageFromApiModule(Message, ConversationId)
 	end
 	if #List == 0 then return end
 	local ConversationMessageStore = p3.conversationMessageStore
 	local ConversationMessageListStore = p3.conversationMessageListStore
 	local NewerBoundaryId = p2.newerBoundaryId
 	
-	if NewerBoundaryId and not t[NewerBoundaryId] and ConversationMessageListStore.getIndex(ConversationId, NewerBoundaryId, false) then
+	if NewerBoundaryId and not T[NewerBoundaryId] and ConversationMessageListStore.getIndex(ConversationId, NewerBoundaryId, false) then
 		table.insert(List, 1, NewerBoundaryId)
 	end
 	ConversationMessageListStore.batchMutations(function()
-		-- upvalues: ConversationMessageStore (copy), t (copy), ConversationMessageListStore (copy), ConversationId (copy), List (copy), MessageStatus (upval), ParseIsoDateUnixMillisModule (upval), FFlagAppChatEnableReactions (upval), GetMessageReactionsStoreModule (upval), p2 (copy)
-		ConversationMessageStore.upsertMessages(t)
+		-- upvalues: ConversationMessageStore (copy), T (copy), ConversationMessageListStore (copy), ConversationId (copy), List (copy), MessageStatus (upval), ParseIsoDateUnixMillisModule (upval), FFlagAppChatEnableReactions (upval), GetMessageReactionsStoreModule (upval), p2 (copy)
+		ConversationMessageStore.upsertMessages(T)
 		ConversationMessageListStore.reconcileHistory(ConversationId, List, function(p4, p5)
 			-- upvalues: ConversationMessageStore (upval), MessageStatus (upval), ParseIsoDateUnixMillisModule (upval)
 			local Message = ConversationMessageStore.getMessage(p4, false)
@@ -165,11 +168,11 @@ end
 local function ingestConversationsFromResponse(ResponseBody, _)
 	-- upvalues: CryoModule (copy), BuildConversationMessageFromApiModule (copy), IngestBatchModule (copy), IngestOperationModule (copy)
 	if not ResponseBody or not ResponseBody.conversations then return end
-	for _, conversation in ResponseBody.conversations do
-		local Id = conversation.id
+	for _, Conversation in ResponseBody.conversations do
+		local Id = Conversation.id
 		
-		if Id and conversation.messages then
-			IngestBatchModule(Id, CryoModule.List.filterMap(conversation.messages, function(p4)
+		if Id and Conversation.messages then
+			IngestBatchModule(Id, CryoModule.List.filterMap(Conversation.messages, function(p4)
 				-- upvalues: BuildConversationMessageFromApiModule (upval), Id (copy)
 				return if p4 and p4.id then BuildConversationMessageFromApiModule(p4, Id) else nil
 			end), IngestOperationModule.Prepend)
@@ -177,7 +180,7 @@ local function ingestConversationsFromResponse(ResponseBody, _)
 	end
 end
 
-local config = {
+local Methods = {
 	[ReceivedMessages.name] = function(p4, _)
 		-- upvalues: CryoModule (copy), buildFromLegacy (copy), IngestBatchModule (copy), IngestOperationModule (copy)
 		local ConversationId = p4.conversationId
@@ -292,26 +295,26 @@ local config = {
 		local ConversationIds = p4.conversationIds
 		
 		if ConversationIds then
-			for _, conversationId in ConversationIds do
-				clearConversationStores(p5, conversationId)
+			for _, ConversationId in ConversationIds do
+				clearConversationStores(p5, ConversationId)
 			end
 		end
 	end
 }
 
 if FFlagAppChatRefreshHistoryOnPush then
-	config[ReconciledPushHistoryModule.name] = handleReconciledPushHistory
+	Methods[ReconciledPushHistoryModule.name] = handleReconciledPushHistory
 end
 return function(Callback, _)
-	-- upvalues: config (copy), GetConversationMessageViewModelStoreModule (copy)
+	-- upvalues: Methods (copy), GetConversationMessageViewModelStoreModule (copy)
 	return function(p6)
-		-- upvalues: Callback (copy), config (upval), GetConversationMessageViewModelStoreModule (upval)
+		-- upvalues: Callback (copy), Methods (upval), GetConversationMessageViewModelStoreModule (upval)
 		local CallbackResult = Callback(p6)
-		local Entry: (any, any) -> () = config[p6.type]
+		local Method: (any, any) -> () = Methods[p6.type]
 		
-		if Entry then
+		if Method then
 			local ConversationMessageViewModelStoreModule = GetConversationMessageViewModelStoreModule(false)
-			Entry(p6, {
+			Method(p6, {
 				conversationMessageStore = ConversationMessageViewModelStoreModule.conversationMessageStore,
 				conversationMessageListStore = ConversationMessageViewModelStoreModule.conversationMessageListStore,
 				conversationMessageViewModelStore = ConversationMessageViewModelStoreModule

@@ -1,4 +1,7 @@
-﻿local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local PlayerViewService = game:GetService("PlayerViewService")
 local Timeout = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Flags.GetFIntPlayerViewRemoteEventTimeout)()
 local RequestDeviceCameraCFrame = RobloxReplicatedStorage:WaitForChild("RequestDeviceCameraCFrame", Timeout)
@@ -18,8 +21,6 @@ if RequestDeviceCameraCFrame and ReplicateDeviceCameraCFrame then
 			PlayerViewService:OnCameraCFrameReplicationRequest()
 		end
 	end)
-	
-	return
 else
 	warn("PlayerViewService failed to initialize.")
 end

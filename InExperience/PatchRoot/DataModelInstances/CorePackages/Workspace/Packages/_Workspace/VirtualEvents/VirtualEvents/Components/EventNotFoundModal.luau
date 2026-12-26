@@ -1,4 +1,7 @@
-﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local ReactModule = require(VirtualEvents.Parent.React)
 local UIBloxModule = require(VirtualEvents.Parent.UIBlox)
 local UseSelectorFunction = require(VirtualEvents.Parent.RoactUtils).Hooks.RoactRodux.useSelector
@@ -12,10 +15,13 @@ end
 
 return function(p1)
 	-- upvalues: UseSelectorFunction (copy), selectScreenSize (copy), UseLocalizationFunction (copy), ReactModule (copy), PartialPageModal (copy), EmptyState (copy)
+	local UseSelectorResult = UseSelectorFunction(selectScreenSize)
+	local UseLocalizationResult = UseLocalizationFunction({ notFound = "Feature.VirtualEvents.EventNotFound" })
+	
 	return ReactModule.createElement(PartialPageModal, {
 		position = UDim2.fromScale(0.5, 0.5),
 		anchorPoint = Vector2.new(0.5, 0.5),
-		screenSize = UseSelectorFunction(selectScreenSize) - Vector2.new(40, 0),
+		screenSize = UseSelectorResult - Vector2.new(40, 0),
 		contentPadding = UDim.new(0, 24),
 		onCloseClicked = p1.onClose
 	}, {
@@ -28,9 +34,7 @@ return function(p1)
 				PaddingTop = UDim.new(0, 80),
 				PaddingBottom = UDim.new(0, 20)
 			}),
-			EventNotFound = ReactModule.createElement(EmptyState, {
-				text = UseLocalizationFunction({ notFound = "Feature.VirtualEvents.EventNotFound" }).notFound
-			})
+			EventNotFound = ReactModule.createElement(EmptyState, { text = UseLocalizationResult.notFound })
 		})
 	})
 end

@@ -1,16 +1,19 @@
-﻿local ConstantsModule = require(script.Parent.Constants)
-local SwipeMathModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local ConstantsModule = require(script.Parent.Constants)
+local Module = {
 	createLayout = function(p1, Width, RestTop, CardHeight)
 		-- upvalues: ConstantsModule (copy)
-		local PULLCANVASRANGE = ConstantsModule.PULL_CANVAS_RANGE
+		local PullCanvasRange = ConstantsModule.PULL_CANVAS_RANGE
 		
 		return {
 			restTop = RestTop,
 			restLeft = math.floor((p1 - Width) / 2),
 			width = Width,
 			cardHeight = CardHeight,
-			rest = PULLCANVASRANGE,
-			exit = PULLCANVASRANGE + RestTop + CardHeight + ConstantsModule.EXIT_MARGIN
+			rest = PullCanvasRange,
+			exit = PullCanvasRange + RestTop + CardHeight + ConstantsModule.EXIT_MARGIN
 		}
 	end,
 	offsetForCanvas = function(p1, p2)
@@ -18,9 +21,9 @@ local SwipeMathModule = {
 		if p2.rest <= p1 then
 			return p2.rest - p1
 		else
-			local PULLLIMIT = ConstantsModule.PULL_LIMIT
+			local PullLimit = ConstantsModule.PULL_LIMIT
 			
-			return PULLLIMIT * (1 - 1 / (1 + ConstantsModule.PULL_RESISTANCE * (p2.rest - p1) / PULLLIMIT))
+			return PullLimit * (1 - 1 / (1 + ConstantsModule.PULL_RESISTANCE * (p2.rest - p1) / PullLimit))
 		end
 	end,
 	canvasForOffset = function(p1: number, p2)
@@ -32,16 +35,16 @@ local SwipeMathModule = {
 		if p2.rest <= p1 then
 			return 1
 		else
-			local NewPULLRESISTANCE = 1 + ConstantsModule.PULL_RESISTANCE * (p2.rest - p1) / ConstantsModule.PULL_LIMIT
+			local NewPullResistance = 1 + ConstantsModule.PULL_RESISTANCE * (p2.rest - p1) / ConstantsModule.PULL_LIMIT
 			
-			return ConstantsModule.PULL_RESISTANCE / (NewPULLRESISTANCE * NewPULLRESISTANCE)
+			return ConstantsModule.PULL_RESISTANCE / (NewPullResistance * NewPullResistance)
 		end
 	end
 }
 
-function SwipeMathModule.cardCanvasPosition(p1, p2, Layout)
-	-- upvalues: SwipeMathModule (copy)
-	local NewOffsetForCanvasResult = p1 + SwipeMathModule.offsetForCanvas(p1, Layout)
+function Module.cardCanvasPosition(p1, p2, Layout)
+	-- upvalues: Module (copy)
+	local NewOffsetForCanvasResult = p1 + Module.offsetForCanvas(p1, Layout)
 	
 	if p2 then
 		return Layout.restLeft, NewOffsetForCanvasResult + Layout.restTop
@@ -50,14 +53,14 @@ function SwipeMathModule.cardCanvasPosition(p1, p2, Layout)
 	end
 end
 
-function SwipeMathModule.resolveRelease(p1, p2, p3): string
+function Module.resolveRelease(p1, Scale, p2): string
 	-- upvalues: ConstantsModule (copy)
-	return if p1 + p2 * ConstantsModule.THROW_SENSITIVITY <= -p3 * ConstantsModule.DISMISS_FRACTION then "dismiss" else "rest"
+	return if p1 + Scale * ConstantsModule.THROW_SENSITIVITY <= -p2 * ConstantsModule.DISMISS_FRACTION then "dismiss" else "rest"
 end
 
-function SwipeMathModule.isOffscreen(p1, Layout): boolean
-	-- upvalues: SwipeMathModule (copy)
-	return Layout.restTop + SwipeMathModule.offsetForCanvas(p1, Layout) + Layout.cardHeight <= 0
+function Module.isOffscreen(p1, Layout): boolean
+	-- upvalues: Module (copy)
+	return Layout.restTop + Module.offsetForCanvas(p1, Layout) + Layout.cardHeight <= 0
 end
 
-return SwipeMathModule
+return Module

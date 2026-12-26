@@ -1,24 +1,25 @@
-﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local ReactModule = require(Parent.React)
-local VOICEJOINPROGRESS = require(Parent.VoiceChatCore).Constants.VOICE_JOIN_PROGRESS
+local VoiceJoinProgress = require(Parent.VoiceChatCore).Constants.VOICE_JOIN_PROGRESS
 
 return {
 	useIsVoiceChatReportable = function(p1)
-		-- upvalues: VOICEJOINPROGRESS (copy), ReactModule (copy)
+		-- upvalues: VoiceJoinProgress (copy), ReactModule (copy)
 		local UseStateResult, UseStateResult2 = ReactModule.useState(function(): boolean
-			-- upvalues: p1 (copy), VOICEJOINPROGRESS (upval)
-			return p1:UserVoiceEnabled() and p1:GetVoiceJoinProgress() ~= VOICEJOINPROGRESS.Suspended
+			-- upvalues: p1 (copy), VoiceJoinProgress (upval)
+			return p1:UserVoiceEnabled() and p1:GetVoiceJoinProgress() ~= VoiceJoinProgress.Suspended
 		end)
 		ReactModule.useEffect(function()
-			-- upvalues: UseStateResult2 (copy), p1 (copy), VOICEJOINPROGRESS (upval)
+			-- upvalues: UseStateResult2 (copy), p1 (copy), VoiceJoinProgress (upval)
 			local Flag = true
 			
 			local function recheck()
-				-- upvalues: Flag (ref), UseStateResult2 (upval), p1 (upval), VOICEJOINPROGRESS (upval)
+				-- upvalues: Flag (ref), UseStateResult2 (upval), p1 (upval), VoiceJoinProgress (upval)
 				if Flag then
-					UseStateResult2(p1:UserVoiceEnabled() and p1:GetVoiceJoinProgress() ~= VOICEJOINPROGRESS.Suspended)
-					
-					return
+					UseStateResult2(p1:UserVoiceEnabled() and p1:GetVoiceJoinProgress() ~= VoiceJoinProgress.Suspended)
 				end
 			end
 			

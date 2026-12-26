@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local SkinColorSliderUtilsModule = require(script.Parent.SkinColorSliderUtils)
@@ -18,7 +21,8 @@ return function(Frame)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(Frame.value)
 	UseRefResult1.current = Frame.value
-	local ClampedValue = math.clamp(Frame.value, 0, 1)
+	local ClampedFrame = math.clamp(Frame.value, 0, 1)
+	local ColorAtResult = SkinColorSliderUtilsModule.colorAt(ColorSequence2, ClampedFrame)
 	local Size1200 = UseTokensResult.Size.Size_1200
 	local Size800 = UseTokensResult.Size.Size_800
 	local WhiteColor3 = UseTokensResult.Color.Extended.White.White_100.Color3
@@ -33,6 +37,20 @@ return function(Frame)
 			Frame.onValueChanged(ValueFromAbsoluteXResult)
 		end
 	end, { Frame.onValueChanged })
+	local UseResult1 = ReactModule.useCallback(function(_, p1)
+		-- upvalues: UseResult (copy)
+		UseResult(p1)
+	end, { UseResult })
+	local UseResult2 = ReactModule.useCallback(function(_, p1)
+		-- upvalues: UseResult (copy)
+		UseResult(p1)
+	end, { UseResult })
+	local UseResult3 = ReactModule.useCallback(function()
+		-- upvalues: Frame (copy), UseRefResult1 (copy)
+		if Frame.onDragEnded then
+			Frame.onDragEnded(UseRefResult1.current)
+		end
+	end, { Frame.onDragEnded })
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-1200",
@@ -43,20 +61,9 @@ return function(Frame)
 	}, {
 		DragDetector = ReactModule.createElement("UIDragDetector", {
 			DragStyle = Enum.UIDragDetectorDragStyle.Scriptable,
-			[ReactModule.Event.DragStart] = ReactModule.useCallback(function(_, p1)
-				-- upvalues: UseResult (copy)
-				UseResult(p1)
-			end, { UseResult }),
-			[ReactModule.Event.DragContinue] = ReactModule.useCallback(function(_, p1)
-				-- upvalues: UseResult (copy)
-				UseResult(p1)
-			end, { UseResult }),
-			[ReactModule.Event.DragEnd] = ReactModule.useCallback(function()
-				-- upvalues: Frame (copy), UseRefResult1 (copy)
-				if Frame.onDragEnded then
-					Frame.onDragEnded(UseRefResult1.current)
-				end
-			end, { Frame.onDragEnded })
+			[ReactModule.Event.DragStart] = UseResult1,
+			[ReactModule.Event.DragContinue] = UseResult2,
+			[ReactModule.Event.DragEnd] = UseResult3
 		}),
 		VisualTrack = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 0,
@@ -77,9 +84,9 @@ return function(Frame)
 			Active = false,
 			ZIndex = 2,
 			Size = UDim2.fromOffset(Size1200, Size1200),
-			AnchorPoint = Vector2.new(ClampedValue, 0.5),
-			Position = UDim2.fromScale(ClampedValue, 0.5),
-			BackgroundColor3 = SkinColorSliderUtilsModule.colorAt(ColorSequence2, ClampedValue)
+			AnchorPoint = Vector2.new(ClampedFrame, 0.5),
+			Position = UDim2.fromScale(ClampedFrame, 0.5),
+			BackgroundColor3 = ColorAtResult
 		}, {
 			UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0.5, 0) }),
 			Stroke = ReactModule.createElement("UIStroke", {

@@ -1,4 +1,7 @@
-﻿local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
 local Parent = FlyoutSidePanel.Parent
 local ReactModule = require(Parent.React)
 local BuilderIconsModule = require(Parent.BuilderIcons)
@@ -31,7 +34,11 @@ return function()
 			BackgroundTransparency = UseTokensResult.Color.Common.Shimmer.Transparency,
 			Image = ReactModule.useMemo(function()
 				-- upvalues: UseSelectorResult (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (upval), FFlagFlyoutAlternateEntryPointUseProfileFrameThumbnailModule (upval)
-				return if UseSelectorResult and UseSelectorResult.id then GetStandardSizeAvatarHeadShotRbxthumbFunction(UseSelectorResult.id, FFlagFlyoutAlternateEntryPointUseProfileFrameThumbnailModule) else nil
+				if UseSelectorResult and UseSelectorResult.id then
+					return GetStandardSizeAvatarHeadShotRbxthumbFunction(UseSelectorResult.id, FFlagFlyoutAlternateEntryPointUseProfileFrameThumbnailModule)
+				else
+					return nil
+				end
 			end, { UseSelectorResult }),
 			cornerRadius = UDim.new(0.5, 0)
 		})

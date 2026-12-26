@@ -1,4 +1,7 @@
-﻿local LuauModule = require("@std/luau")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local LuauModule = require("@std/luau")
 local FsModule = require("@std/fs")
 local JsonModule = require("@std/json")
 local NetModule = require("@std/net")
@@ -16,7 +19,7 @@ if not FsModule.exists(v1 .. "/Client.lua") then
 	print(`ERROR: cannot find {v1}/Client.lua`)
 	ProcessModule.exit(1)
 end
-local HttpService = {
+local Methods = {
 	JSONEncode = function(_, p1)
 		-- upvalues: JsonModule (copy)
 		return JsonModule.serialize(p1)
@@ -42,8 +45,6 @@ local HttpService = {
 						Body = Result.body,
 						Headers = Result.headers
 					})
-					
-					return
 				else
 					Callback(false, (tostring(Result)))
 				end
@@ -51,8 +52,8 @@ local HttpService = {
 		}
 	end
 }
-local config = {
-	HttpService = HttpService,
+local Data = {
+	HttpService = Methods,
 	RunService = {
 		IsStudio = function(_): boolean
 			return false
@@ -62,18 +63,18 @@ local config = {
 		end
 	}
 }
-local self = setmetatable({ PlaceId = 0, JobId = "lute-test-job" }, {})
+local Meta = setmetatable({ PlaceId = 0, JobId = "lute-test-job" }, {})
 
-function self:GetService(p1)
-	-- upvalues: config (copy)
-	return config[p1]
+function Meta:GetService(p1)
+	-- upvalues: Data (copy)
+	return Data[p1]
 end
 
-function self:DefineFastFlag(): boolean
+function Meta:DefineFastFlag(): boolean
 	return false
 end
 
-local config1 = {
+local Data1 = {
 	print = print,
 	warn = print,
 	error = error,
@@ -103,39 +104,32 @@ local config1 = {
 	bit32 = bit32,
 	utf8 = utf8,
 	buffer = buffer,
-	game = self
+	game = Meta
 }
-local t = {}
-local t1 = {}
+local T = {}
+local T1 = {}
 local v2 = nil
 local v3 = nil
 local _ = nil
 
-local function _(p1)
-	return p1:match("^(.*)/[^/]+$") or "."
+local function parentDir(Dir) --[[ Line: 138 | Recovered 1 call inlined by the compiler ]]
+	return Dir:match("^(.*)/[^/]+$") or "."
 end
 
-local _ = function(p1)
+local function folderNode(p1) --[[ Line: 142 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: v3 (ref)
 	return (setmetatable({ __isFolder = true, __dir = p1 }, v3))
 end
 
-local _ = function(p1, p2)
+local function fileNode(p1, p2) --[[ Line: 148 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: v2 (ref)
 	return (setmetatable({ __isFile = true, __base = p1, __parent = p2 }, v2))
 end
 
 v3 = {
 	__index = function(p1, Text)
-		-- upvalues: v3 (ref), v2 (ref)
-		return if Text == "Parent" then setmetatable({
-			__isFolder = true,
-			__dir = p1.__dir:match("^(.*)/[^/]+$") or "."
-		}, v3) else setmetatable({
-			__isFile = true,
-			__base = p1.__dir .. "/" .. Text,
-			__parent = p1
-		}, v2)
+		-- upvalues: v3 (ref), v2 (ref), folderNode (copy), parentDir (copy), fileNode (copy)
+		return if Text == "Parent" then folderNode(parentDir(p1.__dir)) else fileNode(p1.__dir .. "/" .. Text, p1)
 	end
 }
 v2 = {
@@ -149,33 +143,30 @@ v2 = {
 }
 
 local function v19(p1)
-	-- upvalues: t1 (copy), FsModule (copy), LuauModule (copy), v19 (ref), t (copy), config1 (copy)
+	-- upvalues: T1 (copy), FsModule (copy), LuauModule (copy), v19 (ref), T (copy), Data1 (copy)
 	assert(type(p1) == "table" and p1.__isFile, "custom require expects a module node")
 	local Base = p1.__base
 	
-	if t1[Base] ~= nil then
-		return t1[Base]
+	if T1[Base] ~= nil then
+		return T1[Base]
 	end
 	local Text = Base .. ".lua"
 	
 	if not FsModule.exists(Text) then
 		Text = Base .. ".luau"
 	end
-	local v4 = LuauModule.load(LuauModule.compile((FsModule.readFileToString(Text))), Text, (setmetatable({ script = p1, require = v19, _G = t }, { __index = config1 })))()
-	t1[Base] = v4
+	local CompileResult = LuauModule.compile((FsModule.readFileToString(Text)))
+	local v4 = LuauModule.load(CompileResult, Text, (setmetatable({ script = p1, require = v19, _G = T }, { __index = Data1 })))()
+	T1[Base] = v4
 	
 	return v4
 end
 
-local NewResult = v19((setmetatable({
-	__isFile = true,
-	__base = v1 .. "/Client",
-	__parent = setmetatable({ __isFolder = true, __dir = v1 }, v3)
-}, v2))):new({
+local NewResult = v19(fileNode(v1 .. "/Client", setmetatable({ __isFolder = true, __dir = v1 }, v3))):new({
 	environment = "sentry-sdk-test",
 	release = "sentry-sdk-test",
 	dsn = Arg
-}, HttpService)
+}, Methods)
 NewResult:set_tag("test_run", "breadcrumb-lute")
 NewResult:add_breadcrumb({
 	type = "ui",
@@ -201,7 +192,7 @@ local Stacktrace = {
 		}
 	}
 }
-local config2 = {
+local Config = {
 	app = { app_version = "1.2.3", app_build = "4567" },
 	device = {
 		name = "iPhone 15",
@@ -211,7 +202,7 @@ local config2 = {
 	},
 	checkout = { cart_id = "cart_abc123", item_count = 3 }
 }
-local config3 = {
+local Data2 = {
 	values = {
 		{
 			id = 1,
@@ -243,7 +234,7 @@ NewResult:capture_exception({
 	type = "LuaError",
 	message = "Breadcrumb test from lute",
 	stacktrace = Stacktrace
-}, "error", config2, config3, function(p1, p2, p3)
+}, "error", Config, Data2, function(p1, p2, p3)
 	print("---- Sentry response ----")
 	print("callback success:", p1)
 	print("eventId:", (tostring(p3)))

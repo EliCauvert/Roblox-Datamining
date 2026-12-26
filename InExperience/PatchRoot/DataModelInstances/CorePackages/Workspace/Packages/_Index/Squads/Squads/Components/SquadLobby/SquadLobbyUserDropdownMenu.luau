@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local DependenciesModule = require(Squads.dependencies)
 local Parent = Squads.Parent
 local CrossExperienceVoiceModule = require(Parent.CrossExperienceVoice)
@@ -43,7 +46,7 @@ local IconsActionsLeave = Images["icons/actions/leave"]
 local IconsControlsHeadphoneDeafenSmall = Images["icons/controls/headphoneDeafen_small"]
 local IconsControlsMicrophoneMute = Images["icons/controls/microphoneMute"]
 local IconsControlsMicrophone = Images["icons/controls/microphone"]
-local config = {
+local Data = {
 	isInExperience = false,
 	parentChannelId = "",
 	userId = "",
@@ -53,8 +56,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: Cryo (copy), config (copy), React (copy), SquadExternalContractContext (copy), UseDispatchFunction (copy), UseLocalUserIdFunction (copy), UseStoreFunction (copy), UseVoiceStatusFunction (copy), UseSquadUserDropdownMenuButtonsModule (copy), UseIsParticipantMutedLocallyFunction (copy), UseLocalizationFunction (copy), EventNamesModule (copy), SquadPartySheetActionEnumModule (copy), SquadPromptType (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseBackgroundExperienceFunction (copy), UseParticipantsFunction (copy), UseGetPresenceByUserIdFunction (copy), PresenceType (copy), GameParams (copy), FFlagSquadLaunchExperienceMobileFix (copy), SquadLocationEnum (copy), ExperienceService (copy), IconsControlsHeadphoneDeafenSmall (copy), IconsCommonPlay (copy), IconsActionsLeave (copy), IconsMenuProfile (copy), IconsActionsFeedback (copy), IconsControlsMicrophoneMute (copy), IconsControlsMicrophone (copy), Default (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), ModalBottomSheet (copy)
-	local UnionResult = Cryo.Dictionary.union(config, p1)
+	-- upvalues: Cryo (copy), Data (copy), React (copy), SquadExternalContractContext (copy), UseDispatchFunction (copy), UseLocalUserIdFunction (copy), UseStoreFunction (copy), UseVoiceStatusFunction (copy), UseSquadUserDropdownMenuButtonsModule (copy), UseIsParticipantMutedLocallyFunction (copy), UseLocalizationFunction (copy), EventNamesModule (copy), SquadPartySheetActionEnumModule (copy), SquadPromptType (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseBackgroundExperienceFunction (copy), UseParticipantsFunction (copy), UseGetPresenceByUserIdFunction (copy), PresenceType (copy), GameParams (copy), FFlagSquadLaunchExperienceMobileFix (copy), SquadLocationEnum (copy), ExperienceService (copy), IconsControlsHeadphoneDeafenSmall (copy), IconsCommonPlay (copy), IconsActionsLeave (copy), IconsMenuProfile (copy), IconsActionsFeedback (copy), IconsControlsMicrophoneMute (copy), IconsControlsMicrophone (copy), Default (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), ModalBottomSheet (copy)
+	local UnionResult = Cryo.Dictionary.union(Data, p1)
 	local UseContextResult = React.useContext(SquadExternalContractContext)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
@@ -125,12 +128,12 @@ return function(p1)
 		UseParticipantsResult = UseParticipantsFunction() or {}
 		UseMemoResult = React.useMemo(function()
 			-- upvalues: UseParticipantsResult (ref)
-			local List = {}
+			local UserIds = {}
 			
-			for _, value in pairs(UseParticipantsResult) do
-				table.insert(List, value.userId)
+			for _, Value in pairs(UseParticipantsResult) do
+				table.insert(UserIds, Value.userId)
 			end
-			return List
+			return UserIds
 		end, { UseParticipantsResult })
 		UseMemoResult1 = React.useMemo(function()
 			-- upvalues: UseBackgroundExperienceResult (ref)
@@ -168,7 +171,7 @@ return function(p1)
 	})
 	local UseMemoResult4 = React.useMemo(function()
 		-- upvalues: IconsControlsHeadphoneDeafenSmall (upval), UseLocalizationResult (copy), IconsCommonPlay (upval), UseResult2 (copy), IconsActionsLeave (upval), UseResult1 (copy), IconsMenuProfile (upval), UseResult (copy), IconsActionsFeedback (upval), UseLocalUserIdResult (copy), UnionResult (copy), UseMemoResult1 (ref), UseMemoResult2 (ref), UseMemoResult (ref), UseIsParticipantMutedLocallyResult (copy), IconsControlsMicrophoneMute (upval), IconsControlsMicrophone (upval), Default (upval), UseSquadUserDropdownMenuButtonsModuleResult (copy)
-		local config = {
+		local Data = {
 			VoiceIneligibleButton = {
 				stayOnActivated = true,
 				icon = IconsControlsHeadphoneDeafenSmall,
@@ -219,8 +222,6 @@ return function(p1)
 					end
 					if UseIsParticipantMutedLocallyResult then
 						Default:unmuteVoiceParticipant(Number)
-						
-						return
 					else
 						Default:muteVoiceParticipant(Number)
 					end
@@ -229,8 +230,8 @@ return function(p1)
 		}
 		local List = {}
 		
-		for _, value in UseSquadUserDropdownMenuButtonsModuleResult do
-			local Entry = config[value]
+		for _, Value in UseSquadUserDropdownMenuButtonsModuleResult do
+			local Entry = Data[Value]
 			
 			if Entry then
 				table.insert(List, Entry)

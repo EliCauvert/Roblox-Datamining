@@ -1,22 +1,26 @@
-﻿local UrlMatcherModule = require(script.Parent.UrlMatcher)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local UrlMatcherModule = require(script.Parent.UrlMatcher)
 local UrlValidationModule = require(script.Parent.UrlValidation)
 local _ = require(script.Parent.Types)
 local CryoModule = require(script.Parent.Parent.Cryo)
-local UrlProcessorModule = {}
-UrlProcessorModule.__index = UrlProcessorModule
+local Module = {}
+Module.__index = Module
 
-function UrlProcessorModule.new(UnionResult, _urlMap)
-	-- upvalues: CryoModule (copy), UrlMatcherModule (copy), UrlProcessorModule (copy)
-	local config = {
-		_urlMatcher = UrlMatcherModule.new((CryoModule.Dictionary.union(UnionResult or {}, { pathPatterns = CryoModule.Dictionary.keys(_urlMap) }))),
+function Module.new(UnionResult, _urlMap)
+	-- upvalues: CryoModule (copy), UrlMatcherModule (copy), Module (copy)
+	local UnionResult1 = CryoModule.Dictionary.union(UnionResult or {}, { pathPatterns = CryoModule.Dictionary.keys(_urlMap) })
+	local Data = {
+		_urlMatcher = UrlMatcherModule.new(UnionResult1),
 		_urlMap = _urlMap
 	}
-	setmetatable(config, UrlProcessorModule)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function UrlProcessorModule:process(p1)
+function Module:process(p1)
 	-- upvalues: CryoModule (copy), UrlValidationModule (copy)
 	return CryoModule.List.filterMap(self._urlMatcher:match(p1), function(p2)
 		-- upvalues: UrlValidationModule (upval), self (copy)
@@ -30,4 +34,4 @@ function UrlProcessorModule:process(p1)
 	end)
 end
 
-return UrlProcessorModule
+return Module

@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -10,29 +13,30 @@ local function DeclarativeBaseMenuContent(p1)
 	-- upvalues: ReactModule (copy), DashModule (copy), BaseMenuGroupModule (copy), BaseMenuItemModule (copy), DeclarativeBaseMenuContent (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: DashModule (upval), p1 (copy)
-		local GetResult = DashModule.get(p1.items, { 1, "id" })
+		local GetResult = DashModule.get(p1.items, { 1, "items" })
+		local GetResult1 = DashModule.get(p1.items, { 1, "id" })
 		
-		return if DashModule.get(p1.items, { 1, "items" }) and not GetResult then p1.items else { { items = p1.items } }
+		return if GetResult and not GetResult1 then p1.items else { { items = p1.items } }
 	end, { p1.items })
-	local t = {}
+	local T = {}
 	local MenuHasCheck = false
 	
-	for i, value in UseMemoResult do
+	for i, Value in UseMemoResult do
 		local Flag = false
 		
-		for _, item in value.items do
-			if not Flag and (item.leading ~= nil or item.icon ~= nil) then
+		for _, Item in Value.items do
+			if not Flag and (Item.leading ~= nil or Item.icon ~= nil) then
 				Flag = true
 			end
-			if not MenuHasCheck and item.isChecked == true then
+			if not MenuHasCheck and Item.isChecked == true then
 				MenuHasCheck = true
 			end
 		end
-		t[i] = Flag
+		T[i] = Flag
 	end
 	return ReactModule.createElement(ReactModule.Fragment, nil, DashModule.map(UseMemoResult, function(p2, Key)
-		-- upvalues: t (copy), ReactModule (upval), BaseMenuGroupModule (upval), MenuHasCheck (ref), DashModule (upval), BaseMenuItemModule (upval), DeclarativeBaseMenuContent (upval)
-		local Entry = t[Key]
+		-- upvalues: T (copy), ReactModule (upval), BaseMenuGroupModule (upval), MenuHasCheck (ref), DashModule (upval), BaseMenuItemModule (upval), DeclarativeBaseMenuContent (upval)
+		local Entry = T[Key]
 		
 		return ReactModule.createElement(BaseMenuGroupModule, {
 			key = Key,

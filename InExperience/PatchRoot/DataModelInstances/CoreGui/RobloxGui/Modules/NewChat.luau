@@ -1,4 +1,7 @@
-﻿local StarterGui = game:GetService("StarterGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.1ms ]]
+
+local StarterGui = game:GetService("StarterGui")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local TextChatService = game:GetService("TextChatService")
@@ -15,35 +18,35 @@ local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpCon
 local FFlagExpChatWindowSyncUnibar = SharedFlagsModule.FFlagExpChatWindowSyncUnibar
 local TransparencyStore = ExpChatModule.Stores.GetTransparencyStore(false)
 
-local function _(): boolean
+local function shouldForceLegacyChatToBeHidden(): boolean
 	-- upvalues: IsChatVersionMatch (ref), TextChatService (copy), GetFFlagExpChatAlwaysRunTCSFunction (copy)
 	IsChatVersionMatch = TextChatService.ChatVersion == Enum.ChatVersion.LegacyChatService
 	
 	return if GetFFlagExpChatAlwaysRunTCSFunction() then IsChatVersionMatch else false
 end
 
-local NewChatModule = {}
-local config = {
+local Module = {}
+local Config = {
 	Visible = true,
 	MessageCount = 0,
 	TopbarEnabled = true,
 	CoreGuiEnabled = true
 }
-local config1 = { ChatWindow = nil, GetCore = nil, SetCore = nil }
+local Config1 = { ChatWindow = nil, GetCore = nil, SetCore = nil }
 local EventConnections = {}
-local t = {}
+local T = {}
 
-local _ = function(p1, p2, ClassName)
-	return if p1 and p1[p2] and p1[p2]:IsA(ClassName) then p1[p2] else nil
+local function FindInCollectionByKeyAndType(ChatWindow, ParameterName, ClassName) --[[ Line: 62 | Recovered 16 calls inlined by the compiler ]]
+	return if ChatWindow and ChatWindow[ParameterName] and ChatWindow[ParameterName]:IsA(ClassName) then ChatWindow[ParameterName] else nil
 end
 
-local function DispatchEvent(p1, ...): boolean
-	-- upvalues: config1 (copy)
-	local ChatWindow = config1.ChatWindow
-	local ChatWindowEntry = if ChatWindow and ChatWindow[p1] and ChatWindow[p1]:IsA("BindableEvent") then ChatWindow[p1] else nil
+local function DispatchEvent(Str, ...): boolean
+	-- upvalues: Config1 (copy), FindInCollectionByKeyAndType (copy)
+	local ChatWindow = Config1.ChatWindow
+	local BindableEvent = FindInCollectionByKeyAndType(ChatWindow, Str, "BindableEvent")
 	
-	if ChatWindowEntry then
-		ChatWindowEntry:Fire(...)
+	if BindableEvent then
+		BindableEvent:Fire(...)
 		
 		return true
 	else
@@ -51,134 +54,134 @@ local function DispatchEvent(p1, ...): boolean
 	end
 end
 
-local function AttemptInvokeFunction(p1, ...)
-	-- upvalues: config1 (copy)
-	local ChatWindow = config1.ChatWindow
-	local ChatWindowEntry = if ChatWindow and ChatWindow[p1] and ChatWindow[p1]:IsA("BindableFunction") then ChatWindow[p1] else nil
+local function AttemptInvokeFunction(Str, ...)
+	-- upvalues: Config1 (copy), FindInCollectionByKeyAndType (copy)
+	local ChatWindow = Config1.ChatWindow
+	local BindableFunction = FindInCollectionByKeyAndType(ChatWindow, Str, "BindableFunction")
 	
-	if ChatWindowEntry then
-		return true, ChatWindowEntry:Invoke()
+	if BindableFunction then
+		return true, BindableFunction:Invoke()
 	else
 		return false, nil
 	end
 end
 
-local _ = function(ParameterName)
-	-- upvalues: StarterGui (copy), config1 (copy)
+local function DoConnectGetCore(ParameterName)
+	-- upvalues: StarterGui (copy), Config1 (copy), FindInCollectionByKeyAndType (copy)
 	StarterGui:RegisterGetCore(ParameterName, function(p1)
-		-- upvalues: config1 (upval), ParameterName (copy)
-		local GetCore = config1.GetCore
-		local GetCoreEntry = if GetCore and GetCore[ParameterName] and GetCore[ParameterName]:IsA("BindableFunction") then GetCore[ParameterName] else nil
+		-- upvalues: Config1 (upval), ParameterName (copy), FindInCollectionByKeyAndType (upval)
+		local GetCore = Config1.GetCore
+		local BindableFunction = FindInCollectionByKeyAndType(GetCore, ParameterName, "BindableFunction")
 		
-		return if GetCoreEntry then GetCoreEntry:Invoke(p1) else nil
+		return if BindableFunction then BindableFunction:Invoke(p1) else nil
 	end)
 end
 
-function NewChatModule:ToggleVisibility()
-	-- upvalues: config (copy), IsChatVersionMatch (ref), TextChatService (copy), GetFFlagExpChatAlwaysRunTCSFunction (copy), NewChatModule (copy), DispatchEvent (copy), FFlagExpChatWindowSyncUnibar (copy), ExpChatModule (copy), TransparencyStore (copy)
-	config.Visible = not config.Visible
+function Module:ToggleVisibility()
+	-- upvalues: Config (copy), IsChatVersionMatch (ref), TextChatService (copy), GetFFlagExpChatAlwaysRunTCSFunction (copy), Module (copy), DispatchEvent (copy), FFlagExpChatWindowSyncUnibar (copy), ExpChatModule (copy), TransparencyStore (copy)
+	Config.Visible = not Config.Visible
 	IsChatVersionMatch = TextChatService.ChatVersion == Enum.ChatVersion.LegacyChatService
 	
 	if if GetFFlagExpChatAlwaysRunTCSFunction() then IsChatVersionMatch else false then
-		NewChatModule.VisibilityStateChanged:fire(config.Visible)
+		Module.VisibilityStateChanged:fire(Config.Visible)
 	elseif not DispatchEvent("ToggleVisibility") then
-		NewChatModule.VisibilityStateChanged:fire(config.Visible)
+		Module.VisibilityStateChanged:fire(Config.Visible)
 	end
 	if not FFlagExpChatWindowSyncUnibar then
-		ExpChatModule.Events.ChatTopBarButtonActivated(config.Visible)
+		ExpChatModule.Events.ChatTopBarButtonActivated(Config.Visible)
 	end
-	if config.Visible then
+	if Config.Visible then
 		TransparencyStore.resetAllTransparency()
 	end
-	NewChatModule.ChatWindowToggled:fire(config.Visible)
+	Module.ChatWindowToggled:fire(Config.Visible)
 end
 
-function NewChatModule:SetVisible(Visible)
-	-- upvalues: config (copy), FFlagExpChatWindowSyncUnibar (copy), ExpChatModule (copy), TransparencyStore (copy), NewChatModule (copy), IsChatVersionMatch (ref), TextChatService (copy), GetFFlagExpChatAlwaysRunTCSFunction (copy), DispatchEvent (copy)
-	config.Visible = Visible
+function Module:SetVisible(Visible)
+	-- upvalues: Config (copy), FFlagExpChatWindowSyncUnibar (copy), ExpChatModule (copy), TransparencyStore (copy), Module (copy), IsChatVersionMatch (ref), TextChatService (copy), GetFFlagExpChatAlwaysRunTCSFunction (copy), DispatchEvent (copy)
+	Config.Visible = Visible
 	
 	if not FFlagExpChatWindowSyncUnibar then
-		ExpChatModule.Events.ChatTopBarButtonActivated(config.Visible)
+		ExpChatModule.Events.ChatTopBarButtonActivated(Config.Visible)
 	end
-	if config.Visible then
+	if Config.Visible then
 		TransparencyStore.resetAllTransparency()
 	end
-	NewChatModule.ChatWindowToggled:fire(config.Visible)
+	Module.ChatWindowToggled:fire(Config.Visible)
 	IsChatVersionMatch = TextChatService.ChatVersion == Enum.ChatVersion.LegacyChatService
 	
 	if if GetFFlagExpChatAlwaysRunTCSFunction() then IsChatVersionMatch else false then
 		DispatchEvent("SetVisible", false)
-		NewChatModule.VisibilityStateChanged:fire(false)
+		Module.VisibilityStateChanged:fire(false)
 		
 		return
 	end
-	if not DispatchEvent("SetVisible", config.Visible) then
-		NewChatModule.VisibilityStateChanged:fire(config.Visible)
+	if not DispatchEvent("SetVisible", Config.Visible) then
+		Module.VisibilityStateChanged:fire(Config.Visible)
 	end
 end
 
-function NewChatModule:FocusChatBar()
+function Module:FocusChatBar()
 	-- upvalues: DispatchEvent (copy), ExpChatModule (copy)
 	DispatchEvent("FocusChatBar")
 	ExpChatModule.Events.ChatTopBarFocusActivated()
 end
 
-function NewChatModule:FocusSelectChatBar(p1, p2)
+function Module:FocusSelectChatBar(p1, p2)
 	-- upvalues: FFlagEnableConsoleExpControls (copy), ExpChatModule (copy)
 	if FFlagEnableConsoleExpControls then
 		ExpChatModule.Events.ChatTopBarFocusSelect(p1, p2)
 	end
 end
 
-function NewChatModule:EnterWhisperState(p1)
+function Module:EnterWhisperState(p1)
 	-- upvalues: DispatchEvent (copy)
 	return DispatchEvent("EnterWhisperState", p1)
 end
 
-function NewChatModule:GetVisibility()
-	-- upvalues: AttemptInvokeFunction (copy), config (copy)
+function Module:GetVisibility()
+	-- upvalues: AttemptInvokeFunction (copy), Config (copy)
 	local GetVisibility, GetVisibility2 = AttemptInvokeFunction("GetVisibility")
 	
-	return if GetVisibility then GetVisibility2 else config.Visible
+	return if GetVisibility then GetVisibility2 else Config.Visible
 end
 
-function NewChatModule:GetMessageCount()
-	-- upvalues: AttemptInvokeFunction (copy), config (copy)
+function Module:GetMessageCount()
+	-- upvalues: AttemptInvokeFunction (copy), Config (copy)
 	local GetMessageCount, GetMessageCount2 = AttemptInvokeFunction("GetMessageCount")
 	
-	return if GetMessageCount then GetMessageCount2 else config.MessageCount
+	return if GetMessageCount then GetMessageCount2 else Config.MessageCount
 end
 
-function NewChatModule:TopbarEnabledChanged(TopbarEnabled)
-	-- upvalues: config (copy), DispatchEvent (copy)
-	config.TopbarEnabled = TopbarEnabled
-	DispatchEvent("TopbarEnabledChanged", config.TopbarEnabled)
+function Module:TopbarEnabledChanged(TopbarEnabled)
+	-- upvalues: Config (copy), DispatchEvent (copy)
+	Config.TopbarEnabled = TopbarEnabled
+	DispatchEvent("TopbarEnabledChanged", Config.TopbarEnabled)
 end
 
-function NewChatModule:IsFocused(p1)
+function Module:IsFocused(p1)
 	-- upvalues: AttemptInvokeFunction (copy)
 	local IsFocused, IsFocused2 = AttemptInvokeFunction("IsFocused", p1)
 	
 	return if IsFocused then IsFocused2 else false
 end
 
-function NewChatModule:ClassicChatEnabled()
+function Module:ClassicChatEnabled()
 	-- upvalues: ClassicChat (ref)
 	return ClassicChat
 end
 
-function NewChatModule:IsBubbleChatOnly(): boolean
+function Module:IsBubbleChatOnly(): boolean
 	-- upvalues: BubbleChat (ref), ClassicChat (ref)
 	return BubbleChat and not ClassicChat
 end
 
-function NewChatModule:IsDisabled(): boolean
+function Module:IsDisabled(): boolean
 	-- upvalues: BubbleChat (ref), ClassicChat (ref)
 	return not (BubbleChat or ClassicChat)
 end
 
 function SetInitialChatTypes(p1)
-	-- upvalues: Flag (ref), BubbleChat (ref), ClassicChat (ref), NewChatModule (copy)
+	-- upvalues: Flag (ref), BubbleChat (ref), ClassicChat (ref), Module (copy)
 	if Flag then return end
 	Flag = true
 	local BubbleChatEnabled = p1.BubbleChatEnabled
@@ -191,31 +194,31 @@ function SetInitialChatTypes(p1)
 		ClassicChat = ClassicChatEnabled
 	end
 	if not ClassicChat and not BubbleChat then
-		NewChatModule.ChatDisabled:fire()
+		Module.ChatDisabled:fire()
 	end
 	if BubbleChat and not ClassicChat then
-		NewChatModule.BubbleChatOnlySet:fire()
+		Module.BubbleChatOnlySet:fire()
 	end
 end
 
-NewChatModule.ChatBarFocusChanged = ChatUtilModule.Signal()
-NewChatModule.VisibilityStateChanged = ChatUtilModule.Signal()
-NewChatModule.ChatWindowToggled = ChatUtilModule.Signal()
-NewChatModule.MessagesChanged = ChatUtilModule.Signal()
-NewChatModule.BubbleChatOnlySet = ChatUtilModule.Signal()
-NewChatModule.ChatDisabled = ChatUtilModule.Signal()
+Module.ChatBarFocusChanged = ChatUtilModule.Signal()
+Module.VisibilityStateChanged = ChatUtilModule.Signal()
+Module.ChatWindowToggled = ChatUtilModule.Signal()
+Module.MessagesChanged = ChatUtilModule.Signal()
+Module.BubbleChatOnlySet = ChatUtilModule.Signal()
+Module.ChatDisabled = ChatUtilModule.Signal()
 local Chat = game:GetService("Chat")
 Chat:GetPropertyChangedSignal("IsAutoMigrated"):Connect(function()
-	-- upvalues: Chat (copy), DispatchEvent (copy), NewChatModule (copy)
+	-- upvalues: Chat (copy), DispatchEvent (copy), Module (copy)
 	if Chat.IsAutoMigrated and not DispatchEvent("SetVisible", false) then
-		NewChatModule.VisibilityStateChanged:fire(false)
+		Module.VisibilityStateChanged:fire(false)
 	end
 end)
 StarterGui.CoreGuiChangedSignal:connect(function(CoreGuiType, CoreGuiEnabled)
-	-- upvalues: config (copy), DispatchEvent (copy)
+	-- upvalues: Config (copy), DispatchEvent (copy)
 	if CoreGuiType == Enum.CoreGuiType.All or CoreGuiType == Enum.CoreGuiType.Chat then
-		config.CoreGuiEnabled = CoreGuiEnabled
-		DispatchEvent("CoreGuiEnabled", config.CoreGuiEnabled)
+		Config.CoreGuiEnabled = CoreGuiEnabled
+		DispatchEvent("CoreGuiEnabled", Config.CoreGuiEnabled)
 	end
 end)
 GuiService:AddSpecialKey(Enum.SpecialKey.ChatHotkey)
@@ -230,21 +233,21 @@ GuiService.SpecialKeyPressed:connect(function(Key, Modifiers)
 end)
 
 function DoConnectSetCore(ParameterName)
-	-- upvalues: StarterGui (copy), config1 (copy), t (copy)
+	-- upvalues: StarterGui (copy), Config1 (copy), T (copy), FindInCollectionByKeyAndType (copy)
 	StarterGui:RegisterSetCore(ParameterName, function(p1)
-		-- upvalues: config1 (upval), ParameterName (copy), t (upval)
-		local SetCore = config1.SetCore
-		local SetCoreEntry = if SetCore and SetCore[ParameterName] and SetCore[ParameterName]:IsA("BindableEvent") then SetCore[ParameterName] else nil
+		-- upvalues: Config1 (upval), ParameterName (copy), T (upval), FindInCollectionByKeyAndType (upval)
+		local SetCore = Config1.SetCore
+		local BindableEvent = FindInCollectionByKeyAndType(SetCore, ParameterName, "BindableEvent")
 		
-		if SetCoreEntry then
-			SetCoreEntry:Fire(p1)
+		if BindableEvent then
+			BindableEvent:Fire(p1)
 			
 			return
 		end
-		if t[ParameterName] == nil then
-			t[ParameterName] = {}
+		if T[ParameterName] == nil then
+			T[ParameterName] = {}
 		end
-		table.insert(t[ParameterName], p1)
+		table.insert(T[ParameterName], p1)
 	end)
 end
 
@@ -252,63 +255,63 @@ DoConnectSetCore("ChatMakeSystemMessage")
 DoConnectSetCore("ChatWindowPosition")
 DoConnectSetCore("ChatWindowSize")
 DoConnectSetCore("ChatBarDisabled")
-local v1 = "ChatWindowPosition"
+local Str = "ChatWindowPosition"
 StarterGui:RegisterGetCore("ChatWindowPosition", function(p1)
-	-- upvalues: config1 (copy), v1 (copy)
-	local GetCore = config1.GetCore
-	local GetCoreEntry = if GetCore and GetCore[v1] and GetCore[v1]:IsA("BindableFunction") then GetCore[v1] else nil
+	-- upvalues: Config1 (copy), Str (copy)
+	local GetCore = Config1.GetCore
+	local BindableFunction = FindInCollectionByKeyAndType(GetCore, Str, "BindableFunction")
 	
-	return if GetCoreEntry then GetCoreEntry:Invoke(p1) else nil
+	return if BindableFunction then BindableFunction:Invoke(p1) else nil
 end)
-local v2 = "ChatWindowSize"
+local Str1 = "ChatWindowSize"
 StarterGui:RegisterGetCore("ChatWindowSize", function(p1)
-	-- upvalues: config1 (copy), v2 (copy)
-	local GetCore = config1.GetCore
-	local GetCoreEntry = if GetCore and GetCore[v2] and GetCore[v2]:IsA("BindableFunction") then GetCore[v2] else nil
+	-- upvalues: Config1 (copy), Str1 (copy)
+	local GetCore = Config1.GetCore
+	local BindableFunction = FindInCollectionByKeyAndType(GetCore, Str1, "BindableFunction")
 	
-	return if GetCoreEntry then GetCoreEntry:Invoke(p1) else nil
+	return if BindableFunction then BindableFunction:Invoke(p1) else nil
 end)
-local v3 = "ChatBarDisabled"
+local Str2 = "ChatBarDisabled"
 StarterGui:RegisterGetCore("ChatBarDisabled", function(p1)
-	-- upvalues: config1 (copy), v3 (copy)
-	local GetCore = config1.GetCore
-	local GetCoreEntry = if GetCore and GetCore[v3] and GetCore[v3]:IsA("BindableFunction") then GetCore[v3] else nil
+	-- upvalues: Config1 (copy), Str2 (copy)
+	local GetCore = Config1.GetCore
+	local BindableFunction = FindInCollectionByKeyAndType(GetCore, Str2, "BindableFunction")
 	
-	return if GetCoreEntry then GetCoreEntry:Invoke(p1) else nil
+	return if BindableFunction then BindableFunction:Invoke(p1) else nil
 end)
 
 local function RegisterCoreGuiConnections(p1)
-	-- upvalues: EventConnections (ref), config1 (copy), NewChatModule (copy), config (copy), t (copy)
+	-- upvalues: EventConnections (ref), Config1 (copy), Module (copy), Config (copy), T (copy), FindInCollectionByKeyAndType (copy)
 	if type(p1) == "table" then
 		local ChatWindow = p1.ChatWindow
 		local SetCore = p1.SetCore
 		local GetCore = p1.GetCore
 		
 		if type(ChatWindow) == "table" then
-			for _, eventConnection in pairs(EventConnections) do
-				eventConnection:disconnect()
+			for _, EventConnection in pairs(EventConnections) do
+				EventConnection:disconnect()
 			end
 			if type(ChatWindow.ChatTypes) == "table" then
 				SetInitialChatTypes(ChatWindow.ChatTypes)
 			end
 			EventConnections = {}
-			config1.ChatWindow = {}
-			config1.ChatWindow.ToggleVisibility = if ChatWindow and ChatWindow.ToggleVisibility and ChatWindow.ToggleVisibility:IsA("BindableEvent") then ChatWindow.ToggleVisibility else nil
-			config1.ChatWindow.SetVisible = if ChatWindow and ChatWindow.SetVisible and ChatWindow.SetVisible:IsA("BindableEvent") then ChatWindow.SetVisible else nil
-			config1.ChatWindow.FocusChatBar = if ChatWindow and ChatWindow.FocusChatBar and ChatWindow.FocusChatBar:IsA("BindableEvent") then ChatWindow.FocusChatBar else nil
-			config1.ChatWindow.EnterWhisperState = if ChatWindow and ChatWindow.EnterWhisperState and ChatWindow.EnterWhisperState:IsA("BindableEvent") then ChatWindow.EnterWhisperState else nil
-			config1.ChatWindow.TopbarEnabledChanged = if ChatWindow and ChatWindow.TopbarEnabledChanged and ChatWindow.TopbarEnabledChanged:IsA("BindableEvent") then ChatWindow.TopbarEnabledChanged else nil
-			config1.ChatWindow.IsFocused = if ChatWindow and ChatWindow.IsFocused and ChatWindow.IsFocused:IsA("BindableFunction") then ChatWindow.IsFocused else nil
-			config1.ChatWindow.SpecialKeyPressed = if ChatWindow and ChatWindow.SpecialKeyPressed and ChatWindow.SpecialKeyPressed:IsA("BindableEvent") then ChatWindow.SpecialKeyPressed else nil
+			Config1.ChatWindow = {}
+			Config1.ChatWindow.ToggleVisibility = FindInCollectionByKeyAndType(ChatWindow, "ToggleVisibility", "BindableEvent")
+			Config1.ChatWindow.SetVisible = FindInCollectionByKeyAndType(ChatWindow, "SetVisible", "BindableEvent")
+			Config1.ChatWindow.FocusChatBar = FindInCollectionByKeyAndType(ChatWindow, "FocusChatBar", "BindableEvent")
+			Config1.ChatWindow.EnterWhisperState = FindInCollectionByKeyAndType(ChatWindow, "EnterWhisperState", "BindableEvent")
+			Config1.ChatWindow.TopbarEnabledChanged = FindInCollectionByKeyAndType(ChatWindow, "TopbarEnabledChanged", "BindableEvent")
+			Config1.ChatWindow.IsFocused = FindInCollectionByKeyAndType(ChatWindow, "IsFocused", "BindableFunction")
+			Config1.ChatWindow.SpecialKeyPressed = FindInCollectionByKeyAndType(ChatWindow, "SpecialKeyPressed", "BindableEvent")
 			
-			local function DoConnect(p2)
-				-- upvalues: config1 (upval), ChatWindow (copy), NewChatModule (upval), EventConnections (upval)
-				config1.ChatWindow[p2] = if ChatWindow and ChatWindow[p2] and ChatWindow[p2]:IsA("BindableEvent") then ChatWindow[p2] else nil
+			local function DoConnect(Str)
+				-- upvalues: Config1 (upval), ChatWindow (copy), Module (upval), EventConnections (upval), FindInCollectionByKeyAndType (upval)
+				Config1.ChatWindow[Str] = FindInCollectionByKeyAndType(ChatWindow, Str, "BindableEvent")
 				
-				if config1.ChatWindow[p2] then
-					table.insert(EventConnections, (config1.ChatWindow[p2].Event:connect(function(...)
-						-- upvalues: NewChatModule (upval), p2 (copy)
-						NewChatModule[p2]:fire(...)
+				if Config1.ChatWindow[Str] then
+					table.insert(EventConnections, (Config1.ChatWindow[Str].Event:connect(function(...)
+						-- upvalues: Module (upval), Str (copy)
+						Module[Str]:fire(...)
 					end)))
 				end
 			end
@@ -317,40 +320,40 @@ local function RegisterCoreGuiConnections(p1)
 			DoConnect("VisibilityStateChanged")
 			DoConnect("ChatWindowToggled")
 			DoConnect("MessagesChanged")
-			config1.ChatWindow.MessagePosted = if ChatWindow and ChatWindow.MessagePosted and ChatWindow.MessagePosted:IsA("BindableEvent") then ChatWindow.MessagePosted else nil
+			Config1.ChatWindow.MessagePosted = FindInCollectionByKeyAndType(ChatWindow, "MessagePosted", "BindableEvent")
 			
-			if config1.ChatWindow.MessagePosted then
-				table.insert(EventConnections, (config1.ChatWindow.MessagePosted.Event:connect(function(Message)
+			if Config1.ChatWindow.MessagePosted then
+				table.insert(EventConnections, (Config1.ChatWindow.MessagePosted.Event:connect(function(Message)
 					game:GetService("Players"):Chat(Message)
 				end)))
 			end
-			NewChatModule:SetVisible(config.Visible)
-			NewChatModule:TopbarEnabledChanged(config.TopbarEnabled)
+			Module:SetVisible(Config.Visible)
+			Module:TopbarEnabledChanged(Config.TopbarEnabled)
 			local CoreGuiEnabled = if ChatWindow and (ChatWindow.CoreGuiEnabled and ChatWindow.CoreGuiEnabled:IsA("BindableEvent")) then ChatWindow.CoreGuiEnabled else nil
 			
 			if CoreGuiEnabled then
-				config1.ChatWindow.CoreGuiEnabled = CoreGuiEnabled
-				CoreGuiEnabled:Fire(config.CoreGuiEnabled)
+				Config1.ChatWindow.CoreGuiEnabled = CoreGuiEnabled
+				CoreGuiEnabled:Fire(Config.CoreGuiEnabled)
 			end
 		else
 			error("Table 'ChatWindow' must be provided!")
 		end
 		if type(SetCore) == "table" and type(GetCore) == "table" then
-			config1.SetCore = {}
-			config1.GetCore = {}
+			Config1.SetCore = {}
+			Config1.GetCore = {}
 			
 			local function addSetCore(Key)
-				-- upvalues: SetCore (copy), config1 (upval), t (upval)
-				local SetCoreEntry = if SetCore and SetCore[Key] and SetCore[Key]:IsA("BindableEvent") then SetCore[Key] else nil
+				-- upvalues: SetCore (copy), Config1 (upval), T (upval), FindInCollectionByKeyAndType (upval)
+				local BindableEvent = FindInCollectionByKeyAndType(SetCore, Key, "BindableEvent")
 				
-				if SetCoreEntry then
-					config1.SetCore[Key] = SetCoreEntry
+				if BindableEvent then
+					Config1.SetCore[Key] = BindableEvent
 					
-					if t[Key] then
-						for _, value in pairs(t[Key]) do
-							SetCoreEntry:Fire(value)
+					if T[Key] then
+						for _, Value in pairs(T[Key]) do
+							BindableEvent:Fire(Value)
 						end
-						t[Key] = nil
+						T[Key] = nil
 					end
 				end
 			end
@@ -359,11 +362,9 @@ local function RegisterCoreGuiConnections(p1)
 			addSetCore("ChatWindowPosition")
 			addSetCore("ChatWindowSize")
 			addSetCore("ChatBarDisabled")
-			config1.GetCore.ChatWindowPosition = if GetCore and GetCore.ChatWindowPosition and GetCore.ChatWindowPosition:IsA("BindableFunction") then GetCore.ChatWindowPosition else nil
-			config1.GetCore.ChatWindowSize = if GetCore and (GetCore.ChatWindowSize and GetCore.ChatWindowSize:IsA("BindableFunction")) then GetCore.ChatWindowSize else nil
-			config1.GetCore.ChatBarDisabled = if GetCore and GetCore.ChatBarDisabled and GetCore.ChatBarDisabled:IsA("BindableFunction") then GetCore.ChatBarDisabled else nil
-			
-			return
+			Config1.GetCore.ChatWindowPosition = FindInCollectionByKeyAndType(GetCore, "ChatWindowPosition", "BindableFunction")
+			Config1.GetCore.ChatWindowSize = if GetCore and (GetCore.ChatWindowSize and GetCore.ChatWindowSize:IsA("BindableFunction")) then GetCore.ChatWindowSize else nil
+			Config1.GetCore.ChatBarDisabled = FindInCollectionByKeyAndType(GetCore, "ChatBarDisabled", "BindableFunction")
 		elseif type(SetCore) ~= "nil" or type(GetCore) ~= "nil" then
 			error("Both 'SetCore' and 'GetCore' must be tables if provided!")
 		end
@@ -371,11 +372,11 @@ local function RegisterCoreGuiConnections(p1)
 end
 
 ExpChatModule.listenToDispatch(function(p2)
-	-- upvalues: NewChatModule (copy)
+	-- upvalues: Module (copy)
 	if p2.type == "FocusChatHotKeyActivated" then
-		NewChatModule:SetVisible(true)
+		Module:SetVisible(true)
 	end
 end)
 StarterGui:RegisterSetCore("CoreGuiChatConnections", RegisterCoreGuiConnections)
 
-return NewChatModule
+return Module

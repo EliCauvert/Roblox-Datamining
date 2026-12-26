@@ -1,39 +1,42 @@
-﻿local ByteFunction = string.byte
-local AsciiMatcherModule = {}
-AsciiMatcherModule.__index = AsciiMatcherModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local ByteFunction = string.byte
 local Module = {}
 Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
-function AsciiMatcherModule.new(p1)
-	-- upvalues: AsciiMatcherModule (copy)
-	return (setmetatable({ _set = p1._set }, AsciiMatcherModule))
+function Module.new(p1)
+	-- upvalues: Module (copy)
+	return (setmetatable({ _set = p1._set }, Module))
 end
 
-function AsciiMatcherModule:matches(p1): boolean
+function Module:matches(p1): boolean
 	return self._set[p1] == true
 end
 
-function AsciiMatcherModule:newBuilder()
-	-- upvalues: Module (copy)
-	return Module.new(table.clone(self._set))
+function Module:newBuilder()
+	-- upvalues: Module1 (copy)
+	return Module1.new(table.clone(self._set))
 end
 
-function AsciiMatcherModule.builder()
-	-- upvalues: Module (copy)
-	return Module.new({})
+function Module.builder()
+	-- upvalues: Module1 (copy)
+	return Module1.new({})
 end
 
-function AsciiMatcherModule:builderMatcher()
-	-- upvalues: Module (copy)
-	return Module.new(table.clone(self._set))
+function Module:builderMatcher()
+	-- upvalues: Module1 (copy)
+	return Module1.new(table.clone(self._set))
 end
 
-function Module.new(_set)
-	-- upvalues: Module (copy)
-	return (setmetatable({ _set = _set }, Module))
+function Module1.new(_set)
+	-- upvalues: Module1 (copy)
+	return (setmetatable({ _set = _set }, Module1))
 end
 
-function Module:c(p1: number)
+function Module1:c(p1: number)
 	if p1 > 127 then
 		error("Can only match ASCII characters")
 	end
@@ -42,7 +45,7 @@ function Module:c(p1: number)
 	return self
 end
 
-function Module:anyOf(p1)
+function Module1:anyOf(p1)
 	-- upvalues: ByteFunction (copy)
 	for i = 0, #p1 - 1 do
 		self:c(ByteFunction(p1, i + 1))
@@ -50,25 +53,25 @@ function Module:anyOf(p1)
 	return self
 end
 
-function Module:anyOfSet(List)
+function Module1:anyOfSet(List)
 	for i in List do
 		self:c(i)
 	end
 	return self
 end
 
-function Module:range(p2, p3)
+function Module1:range(p2, p3)
 	for i = p2, p3 do
 		self:c(i)
 	end
 	return self
 end
 
-function Module.build(p4)
-	-- upvalues: AsciiMatcherModule (copy)
-	return AsciiMatcherModule.new(p4)
+function Module1.build(p4)
+	-- upvalues: Module (copy)
+	return Module.new(p4)
 end
 
-AsciiMatcherModule.Builder = Module
+Module.Builder = Module1
 
-return AsciiMatcherModule
+return Module

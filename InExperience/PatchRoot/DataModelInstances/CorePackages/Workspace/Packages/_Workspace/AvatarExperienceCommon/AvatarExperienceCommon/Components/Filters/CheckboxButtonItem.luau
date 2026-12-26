@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
@@ -53,6 +56,21 @@ local function CheckboxButtonItem(Gui)
 		UseResult1(UseRefResult.current)
 	end, {})
 	local IsIsSelected: boolean = Gui.expandedView and Gui.isSelected == true
+	local Frame = if FFlagAXCatalogSpecialFeaturesFilter and not Gui.hideDivider then ReactModule.createElement("Frame", {
+		LayoutOrder = 3,
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		Size = UDim2.new(1, 0, 0, 1)
+	}, {
+		Line = ReactModule.createElement("Frame", {
+			BorderSizePixel = 0,
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.new(1, -12, 0, 0),
+			Size = UDim2.new(1, -24, 1, 0),
+			BackgroundColor3 = UseTokensResult.Color.Stroke.Emphasis.Color3,
+			BackgroundTransparency = UseTokensResult.Color.Stroke.Emphasis.Transparency
+		})
+	}) else nil
 	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
@@ -143,21 +161,7 @@ local function CheckboxButtonItem(Gui)
 			ref = UseRefResult,
 			NextSelectionUp = Gui.defaultChildRef
 		}, { ExpandedView = Gui.expandedView }),
-		Divider = if FFlagAXCatalogSpecialFeaturesFilter and not Gui.hideDivider then ReactModule.createElement("Frame", {
-			LayoutOrder = 3,
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			Size = UDim2.new(1, 0, 0, 1)
-		}, {
-			Line = ReactModule.createElement("Frame", {
-				BorderSizePixel = 0,
-				AnchorPoint = Vector2.new(1, 0),
-				Position = UDim2.new(1, -12, 0, 0),
-				Size = UDim2.new(1, -24, 1, 0),
-				BackgroundColor3 = UseTokensResult.Color.Stroke.Emphasis.Color3,
-				BackgroundTransparency = UseTokensResult.Color.Stroke.Emphasis.Transparency
-			})
-		}) else nil
+		Divider = Frame
 	})
 end
 

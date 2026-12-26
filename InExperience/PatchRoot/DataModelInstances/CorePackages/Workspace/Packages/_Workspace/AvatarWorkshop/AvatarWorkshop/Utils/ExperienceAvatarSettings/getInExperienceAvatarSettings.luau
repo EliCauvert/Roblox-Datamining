@@ -1,7 +1,10 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.6ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local AvatarSettingsEngineFeaturesModule = require(AvatarWorkshop.Utils.ExperienceAvatarSettings.AvatarSettingsEngineFeatures)
 local _ = require(AvatarWorkshop.Utils.ExperienceAvatarSettings.ExperienceAvatarSettingsTypes)
-local config = {
+local Set = {
 	AvatarBodyRules = true,
 	AvatarAnimationRules = true,
 	AvatarCollisionRules = true,
@@ -56,7 +59,7 @@ local function readRenamedClothingOverrides(p1)
 	}
 end
 
-local list = {
+local List = {
 	{
 		className = "AvatarBodyRules",
 		modeProperty = "AppearanceMode",
@@ -181,32 +184,32 @@ local list = {
 	}
 }
 
-local function _(AvatarRules)
+local function asAvatarRules(AvatarRules) --[[ Line: 156 | Recovered 2 calls inlined by the compiler ]]
 	return if AvatarRules and AvatarRules:IsA("AvatarRules") then AvatarRules else nil
 end
 
 local function isWellFormed(Object): boolean
-	-- upvalues: config (copy)
-	local t = {}
+	-- upvalues: Set (copy)
+	local T = {}
 	
-	for _, child in Object:GetChildren() do
-		local ClassName = child.ClassName
+	for _, Child in Object:GetChildren() do
+		local ClassName = Child.ClassName
 		
-		if not config[ClassName] or t[ClassName] or #child:GetChildren() > 0 then
+		if not Set[ClassName] or T[ClassName] or #Child:GetChildren() > 0 then
 			return false
 		end
-		t[ClassName] = true
+		T[ClassName] = true
 	end
 	return true
 end
 
-local _ = function(p1)
+local function tryRead(p1)
 	local Success, Result = pcall(p1)
 	
 	return if Success then Result else nil
 end
 
-local _ = function(p1)
+local function readScaleLimits(p1)
 	return if p1.BuildMode == Enum.AvatarSettingsBuildMode.CustomBuild then {
 		height = p1.CustomBuildHeight,
 		width = p1.CustomBuildWidth,
@@ -217,38 +220,38 @@ local _ = function(p1)
 end
 
 return function(p1, p2)
-	-- upvalues: AvatarSettingsEngineFeaturesModule (copy), isWellFormed (copy), readBodyOverrides (copy), readAccessoryOverrides (copy), readClothingOverrides (copy), readRenamedClothingOverrides (copy), list (copy)
-	local function _()
+	-- upvalues: AvatarSettingsEngineFeaturesModule (copy), isWellFormed (copy), readBodyOverrides (copy), readAccessoryOverrides (copy), readClothingOverrides (copy), readRenamedClothingOverrides (copy), List (copy), asAvatarRules (copy)
+	local function getAvatarSettings() --[[ Line: 198 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: p1 (copy)
 		return p1 or game:GetService("AvatarSettings")
 	end
 	
-	local _ = function()
+	local function getStarterPlayer() --[[ Line: 202 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: p2 (copy)
 		return p2 or game:GetService("StarterPlayer")
 	end
 	
 	local Success, Result = pcall(function()
-		-- upvalues: p1 (copy)
-		local DefaultAvatarRules = (p1 or game:GetService("AvatarSettings")):FindFirstChild("DefaultAvatarRules")
+		-- upvalues: p1 (copy), getAvatarSettings (copy), asAvatarRules (upval)
+		local DefaultAvatarRules = getAvatarSettings():FindFirstChild("DefaultAvatarRules")
 		
-		return if DefaultAvatarRules and DefaultAvatarRules:IsA("AvatarRules") then DefaultAvatarRules else nil
+		return asAvatarRules(DefaultAvatarRules)
 	end)
 	local Result1 = if Success then Result else nil
 	local Success1, Result2 = pcall(function()
-		-- upvalues: AvatarSettingsEngineFeaturesModule (upval), p2 (copy), isWellFormed (upval)
+		-- upvalues: AvatarSettingsEngineFeaturesModule (upval), p2 (copy), isWellFormed (upval), getStarterPlayer (copy), asAvatarRules (upval)
 		if AvatarSettingsEngineFeaturesModule.isPlaceAvatarRulesSupported() then
-			local PlaceAvatarRules = (p2 or game:GetService("StarterPlayer")).PlaceAvatarRules
-			local PlaceAvatarRules1 = if PlaceAvatarRules and PlaceAvatarRules:IsA("AvatarRules") then PlaceAvatarRules else nil
+			local PlaceAvatarRules = getStarterPlayer().PlaceAvatarRules
+			local AsAvatarRulesResult = asAvatarRules(PlaceAvatarRules)
 			
-			return if PlaceAvatarRules1 and isWellFormed(PlaceAvatarRules1) then PlaceAvatarRules1 else nil
+			return if AsAvatarRulesResult and isWellFormed(AsAvatarRulesResult) then AsAvatarRulesResult else nil
 		else
 			return nil
 		end
 	end)
 	local Result3 = if Success1 then Result2 else nil
 	
-	local _ = function(ClassName)
+	local function resolveSubRules(ClassName)
 		-- upvalues: Result3 (copy), Result1 (copy)
 		local Success, Result = pcall(function()
 			-- upvalues: Result3 (upval), ClassName (copy)
@@ -271,8 +274,8 @@ return function(p1, p2)
 	end
 	
 	local Success2, Result4 = pcall(function()
-		-- upvalues: AvatarSettingsEngineFeaturesModule (upval), p1 (copy)
-		return if AvatarSettingsEngineFeaturesModule.isOverridesSchemaSupported() then (p1 or game:GetService("AvatarSettings")).RulesSchemaVersion else nil
+		-- upvalues: AvatarSettingsEngineFeaturesModule (upval), p1 (copy), getAvatarSettings (copy)
+		return if AvatarSettingsEngineFeaturesModule.isOverridesSchemaSupported() then getAvatarSettings().RulesSchemaVersion else nil
 	end)
 	local Result5 = if Success2 then Result4 else nil
 	local IsResultAbove: boolean = Result5 ~= nil and Result5 >= 3
@@ -313,12 +316,12 @@ return function(p1, p2)
 	local Result13 = if Success7 then Result12 else nil
 	local AssetOverrides = {}
 	
-	local _ = function(List)
+	local function addOverrides(List) --[[ Line: 245 | Recovered 5 calls inlined by the compiler ]]
 		-- upvalues: AssetOverrides (copy)
 		if not List then return end
-		for i, value in List do
-			if value >= 0 then
-				AssetOverrides[i] = value
+		for i, Value in List do
+			if Value >= 0 then
+				AssetOverrides[i] = Value
 			end
 		end
 	end
@@ -359,56 +362,28 @@ return function(p1, p2)
 			return if Result7 then readBodyOverrides(Result7) else nil
 		end)
 		local Result21 = if Success12 then Result20 else nil
-		
-		if Result21 then
-			for i, value1 in Result21 do
-				if value1 >= 0 then
-					AssetOverrides[i] = value1
-				end
-			end
-		end
+		addOverrides(Result21)
 		local Success13, Result22 = pcall(function()
 			-- upvalues: Result15 (copy), readAccessoryOverrides (upval)
 			return if Result15 then readAccessoryOverrides(Result15) else nil
 		end)
 		local Result23 = if Success13 then Result22 else nil
-		
-		if Result23 then
-			for i1, value2 in Result23 do
-				if value2 >= 0 then
-					AssetOverrides[i1] = value2
-				end
-			end
-		end
+		addOverrides(Result23)
 		local Success15, Result26 = pcall(function()
 			-- upvalues: Result18 (copy), readClothingOverrides (upval)
 			return if Result18 then readClothingOverrides(Result18) else nil
 		end)
 		local Result27 = if Success15 then Result26 else nil
-		
-		if Result27 then
-			for i3, value4 in Result27 do
-				if value4 >= 0 then
-					AssetOverrides[i3] = value4
-				end
-			end
-		end
+		addOverrides(Result27)
 		local Success17, Result30 = pcall(function()
 			-- upvalues: Result18 (copy), AvatarSettingsEngineFeaturesModule (upval), readRenamedClothingOverrides (upval)
 			return if Result18 and AvatarSettingsEngineFeaturesModule.isClothingOverrideRenamesSupported() then readRenamedClothingOverrides(Result18) else nil
 		end)
 		local Result31 = if Success17 then Result30 else nil
-		
-		if Result31 then
-			for i4, value5 in Result31 do
-				if value5 >= 0 then
-					AssetOverrides[i4] = value5
-				end
-			end
-		end
+		addOverrides(Result31)
 	else
-		for _, value in list do
-			local ClassName8 = value.className
+		for _, Value in List do
+			local ClassName8 = Value.className
 			local Success18, Result32 = pcall(function()
 				-- upvalues: Result3 (copy), ClassName8 (copy)
 				return Result3 and Result3:FindFirstChildWhichIsA(ClassName8)
@@ -423,46 +398,39 @@ return function(p1, p2)
 				Result33 = if Success19 then Result34 else nil
 			end
 			local Success14, Result24 = pcall(function()
-				-- upvalues: Result33 (copy), value (copy)
-				return if Result33 then Result33[value.modeProperty] else nil
+				-- upvalues: Result33 (copy), Value (copy)
+				return if Result33 then Result33[Value.modeProperty] else nil
 			end)
 			local Result25 = if Success14 then Result24 else nil
 			
 			if Result33 and (Result25 and Result25.Name ~= "PlayerChoice") then
-				for _, slot in value.slots do
+				for _, Slot in Value.slots do
 					local Success16, Result28 = pcall(function()
-						-- upvalues: Result33 (copy), slot (copy)
-						return if Result33[slot.property .. "Enabled"] == true then Result33[slot.property .. "Id"] else nil
+						-- upvalues: Result33 (copy), Slot (copy)
+						return if Result33[Slot.property .. "Enabled"] == true then Result33[Slot.property .. "Id"] else nil
 					end)
 					local Result29 = if Success16 then Result28 else nil
 					
 					if Result29 then
-						local config = { [slot.assetType] = Result29 }
-						
-						if config then
-							for i2, value3 in config do
-								if value3 >= 0 then
-									AssetOverrides[i2] = value3
-								end
-							end
-						end
+						local Map = { [Slot.assetType] = Result29 }
+						addOverrides(Map)
 					end
 				end
 			end
 		end
 	end
-	local t = {}
+	local T = {}
 	local AvatarType = Result13
 	
 	if not AvatarType then
 		local Success20, Result35 = pcall(function()
-			-- upvalues: p2 (copy)
-			return (p2 or game:GetService("StarterPlayer")).GameSettingsAvatar
+			-- upvalues: p2 (copy), getStarterPlayer (copy)
+			return getStarterPlayer().GameSettingsAvatar
 		end)
 		AvatarType = if Success20 then Result35 else nil
 	end
-	t.avatarType = AvatarType
-	t.assetOverrides = AssetOverrides
+	T.avatarType = AvatarType
+	T.assetOverrides = AssetOverrides
 	local Success21, Result36 = pcall(function()
 		-- upvalues: Result7 (copy)
 		return if Result7 and Result7.BuildMode == Enum.AvatarSettingsBuildMode.CustomBuild then {
@@ -473,12 +441,12 @@ return function(p1, p2)
 			proportion = Result7.CustomBuildProportions
 		} else nil
 	end)
-	t.scaleLimits = if Success21 then Result36 else nil
+	T.scaleLimits = if Success21 then Result36 else nil
 	local Success22, Result37 = pcall(function()
 		-- upvalues: Result10 (copy)
 		return if Result10 then Result10.AnimationPacksMode else nil
 	end)
-	t.animationPacksMode = if Success22 then Result37 else nil
+	T.animationPacksMode = if Success22 then Result37 else nil
 	
-	return t
+	return T
 end

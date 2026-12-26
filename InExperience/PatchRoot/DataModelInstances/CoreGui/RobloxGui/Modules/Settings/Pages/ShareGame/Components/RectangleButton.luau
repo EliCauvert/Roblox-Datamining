@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ThemeModule = require(game:GetService("CoreGui").RobloxGui.Modules.Settings.Theme)
 local RectangleButton = RoactModule.PureComponent:extend("RectangleButton")
 RectangleButton.defaultProps = { visible = true }
@@ -16,13 +19,13 @@ function RectangleButton.render(p1)
 	local ZIndex = p1.props.zIndex
 	local OnClickFunction = p1.props.onClick
 	local Visible = p1.props.visible
-	local Prop = p1.props[RoactModule.Children] or {}
-	Prop.Border = RoactModule.createElement("UIStroke", {
+	local Property = p1.props[RoactModule.Children] or {}
+	Property.Border = RoactModule.createElement("UIStroke", {
 		Color = ThemeModule.color("DefaultButtonStroke"),
 		Transparency = ThemeModule.transparency("DefaultButtonStroke"),
 		Thickness = ThemeModule.DefaultStokeThickness
 	})
-	Prop.UICorner = RoactModule.createElement("UICorner", { CornerRadius = ThemeModule.DefaultCornerRadius })
+	Property.UICorner = RoactModule.createElement("UICorner", { CornerRadius = ThemeModule.DefaultCornerRadius })
 	
 	return RoactModule.createElement("ImageButton", {
 		BackgroundTransparency = 1,
@@ -56,7 +59,7 @@ function RectangleButton.render(p1)
 			Position = UDim2.new(0, 0, 0, 0),
 			Size = UDim2.new(1, 0, 1, 0),
 			ZIndex = ZIndex
-		}, Prop)
+		}, Property)
 	})
 end
 

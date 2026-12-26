@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
@@ -21,7 +24,11 @@ return function(p1)
 		selectedCapture = UseStateResult,
 		previewContent = ReactModule.useMemo(function()
 			-- upvalues: UseStateResult (copy)
-			return if UseStateResult == nil or typeof(UseStateResult) ~= "Object" then nil else Content.fromObject(UseStateResult)
+			if UseStateResult == nil or typeof(UseStateResult) ~= "Object" then
+				return nil
+			else
+				return Content.fromObject(UseStateResult)
+			end
 		end, { UseStateResult }),
 		isFinished = UseSignalStateResult1,
 		onCaptureSelected = ReactModule.useCallback(function(p2)

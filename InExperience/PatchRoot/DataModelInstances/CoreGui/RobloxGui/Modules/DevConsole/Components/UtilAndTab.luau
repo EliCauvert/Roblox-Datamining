@@ -1,4 +1,7 @@
-﻿local TextService = game:GetService("TextService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
+
+local TextService = game:GetService("TextService")
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local FrameHeight = ConstantsModule.TabRowFormatting.FrameHeight
@@ -90,11 +93,12 @@ function UtilAndTab.render(p2)
 	local ActiveSearchTerm = p2.state.activeSearchTerm
 	local IsWindowWidthAbove: boolean = (WindowWidth - p2.state.totalTabWidth) / p2.state.totalTabCount < TabOverlapThreshold and WindowWidth > 0
 	local SmallFrameHeight1 = FormFactor == ConstantsModule.FormFactor.Small and SmallFrameHeight or FrameHeight1
-	local Ceiled: number = p2.props[RoactModule.Children] and math.ceil(#p2.props[RoactModule.Children] / 5) or 1
+	local A: number = if FormFactor == ConstantsModule.FormFactor.Small then 6 else 7
+	local CeiledProps: number = p2.props[RoactModule.Children] and math.ceil(#p2.props[RoactModule.Children] / 5) or 1
 	local Frame = RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
-		Position = UDim2.new(1, -(if FormFactor == ConstantsModule.FormFactor.Small then 6 else 7) * ClientServerButtonWidth - MainRowPadding, 0, 0),
-		Size = UDim2.new(0, 5 * ClientServerButtonWidth, 0, SmallFrameHeight1 * Ceiled)
+		Position = UDim2.new(1, -A * ClientServerButtonWidth - MainRowPadding, 0, 0),
+		Size = UDim2.new(0, 5 * ClientServerButtonWidth, 0, SmallFrameHeight1 * CeiledProps)
 	}, {
 		Layout = RoactModule.createElement("UIGridLayout", {
 			FillDirectionMaxCells = 5,
@@ -108,7 +112,7 @@ function UtilAndTab.render(p2)
 	})
 	
 	if FormFactor == ConstantsModule.FormFactor.Small or IsWindowWidthAbove then
-		local NewSmallFrameHeight = SmallFrameHeight * Ceiled + SmallUtilPadding
+		local NewSmallFrameHeight = SmallFrameHeight * CeiledProps + SmallUtilPadding
 		
 		if ActiveSearchTerm then
 			NewSmallFrameHeight = NewSmallFrameHeight + SmallFrameHeight + SmallUtilPadding
@@ -180,7 +184,7 @@ function UtilAndTab.render(p2)
 				BorderSizePixel = 0,
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, SmallFrameHeight),
-				Position = UDim2.new(0, 0, 0, (SmallFrameHeight + SmallUtilPadding) * Ceiled),
+				Position = UDim2.new(0, 0, 0, (SmallFrameHeight + SmallUtilPadding) * CeiledProps),
 				Visible = ActiveSearchTerm
 			}, {
 				SearchBar = RoactModule.createElement(SearchBarModule, {
@@ -215,7 +219,7 @@ function UtilAndTab.render(p2)
 			WindowWidthDelta -= ClientServerButtonWidth
 		end
 		return RoactModule.createElement("Frame", {
-			Size = UDim2.new(1, 0, 0, FrameHeight + FrameHeight1 * Ceiled + MainRowPadding),
+			Size = UDim2.new(1, 0, 0, FrameHeight + FrameHeight1 * CeiledProps + MainRowPadding),
 			BackgroundTransparency = 1,
 			LayoutOrder = LayoutOrder,
 			[RoactModule.Ref] = p2.props.refForParent

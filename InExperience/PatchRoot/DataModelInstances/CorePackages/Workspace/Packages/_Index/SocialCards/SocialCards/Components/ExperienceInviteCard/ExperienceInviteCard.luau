@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Parent = script.Parent
 local SocialCards = Parent:FindFirstAncestor("SocialCards")
 local Parent1 = SocialCards.Parent
 local LocalizationModule = require(Parent1.Localization)
@@ -68,10 +71,14 @@ return function(p1)
 	-- upvalues: ParseExperienceInviteModule (copy), ReactModule (copy), UnavailableInviteCard (copy), ConnectedInviteCard (copy)
 	local ParseExperienceInviteModuleResult = ParseExperienceInviteModule(p1)
 	
-	return if ParseExperienceInviteModuleResult == nil then ReactModule.createElement(UnavailableInviteCard) else ReactModule.createElement(ConnectedInviteCard, {
-		universeId = ParseExperienceInviteModuleResult.universeId,
-		actorId = ParseExperienceInviteModuleResult.actorId,
-		shareLinkId = ParseExperienceInviteModuleResult.shareLinkId,
-		conversationId = p1.conversationId
-	})
+	if ParseExperienceInviteModuleResult == nil then
+		return ReactModule.createElement(UnavailableInviteCard)
+	else
+		return ReactModule.createElement(ConnectedInviteCard, {
+			universeId = ParseExperienceInviteModuleResult.universeId,
+			actorId = ParseExperienceInviteModuleResult.actorId,
+			shareLinkId = ParseExperienceInviteModuleResult.shareLinkId,
+			conversationId = p1.conversationId
+		})
+	end
 end

@@ -1,18 +1,21 @@
-﻿local TopicSourceModule = {}
-TopicSourceModule.__index = TopicSourceModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
 
-local function pcallOrWarn(p1, OnConnected, ...)
+local Module = {}
+Module.__index = Module
+
+local function pcallOrWarn(Str, OnConnected, ...)
 	local Success, Result = pcall(OnConnected, ...)
 	
 	if not Success then
-		warn(`TopicSource: {p1} failed: {Result}`)
+		warn(`TopicSource: {Str} failed: {Result}`)
 	end
 end
 
-local function _(List, p1, p2, Callback)
+local function connectIfPresent(List, NotificationService, Str, Callback) --[[ Line: 29 | Recovered 2 calls inlined by the compiler ]]
 	local Success, Result = pcall(function()
-		-- upvalues: p1 (copy), p2 (copy)
-		return p1[p2]
+		-- upvalues: NotificationService (copy), Str (copy)
+		return NotificationService[Str]
 	end)
 	
 	if Success and Result then
@@ -20,23 +23,23 @@ local function _(List, p1, p2, Callback)
 	end
 end
 
-local _ = function(p1): boolean
+local function isTokenExpiry(p1): boolean
 	return type(p1) == "table" and (type(p1.token) == "string" and type(p1.shouldExchange) == "boolean") and type(p1.isSubscribable) == "boolean"
 end
 
-local _ = function(p1): boolean
+local function isSubscriptionError(p1): boolean
 	return type(p1) == "table" and (type(p1.token) == "string" and type(p1.errorCode) == "string") and type(p1.shouldRetry) == "boolean"
 end
 
-function TopicSourceModule.new(_notificationService)
-	-- upvalues: TopicSourceModule (copy)
+function Module.new(_notificationService)
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		_connections = nil,
 		_notificationService = _notificationService
-	}, TopicSourceModule))
+	}, Module))
 end
 
-function TopicSourceModule:subscribe(Token, p1)
+function Module:subscribe(Token, p1)
 	-- upvalues: pcallOrWarn (copy)
 	local NotificationService = self._notificationService
 	pcallOrWarn("SubscribeToTopic", function()
@@ -45,7 +48,7 @@ function TopicSourceModule:subscribe(Token, p1)
 	end)
 end
 
-function TopicSourceModule:unsubscribe(Token)
+function Module:unsubscribe(Token)
 	-- upvalues: pcallOrWarn (copy)
 	local NotificationService = self._notificationService
 	pcallOrWarn("UnsubscribeFromTopic", function()
@@ -54,15 +57,15 @@ function TopicSourceModule:unsubscribe(Token)
 	end)
 end
 
-function TopicSourceModule:startListening(p1)
-	-- upvalues: pcallOrWarn (copy)
+function Module:startListening(p1)
+	-- upvalues: pcallOrWarn (copy), connectIfPresent (copy)
 	if self._connections then return end
 	local OnNotification = p1.onNotification
 	local OnConnected = p1.onConnected
 	local OnTokenExpiry = p1.onTokenExpiry
 	local OnSubscriptionError = p1.onSubscriptionError
 	local NotificationService = self._notificationService
-	local List = {
+	local _connections = {
 		NotificationService.TopicNotificationReceived:Connect(function(EventData)
 			-- upvalues: pcallOrWarn (upval), OnNotification (copy)
 			if type(EventData) == "table" and type(EventData.topicId) == "string" then
@@ -76,7 +79,7 @@ function TopicSourceModule:startListening(p1)
 			end
 		end)
 	}
-	self._connections = List
+	self._connections = _connections
 	
 	if OnTokenExpiry then
 		local function Callback(p2)
@@ -86,15 +89,8 @@ function TopicSourceModule:startListening(p1)
 			end
 		end
 		
-		local v1 = "TopicTokenExpiry"
-		local Success, Result = pcall(function()
-			-- upvalues: NotificationService (copy), v1 (copy)
-			return NotificationService[v1]
-		end)
-		
-		if Success and Result then
-			table.insert(List, Result:Connect(Callback))
-		end
+		local Str = "TopicTokenExpiry"
+		connectIfPresent(_connections, NotificationService, Str, Callback)
 	end
 	if OnSubscriptionError then
 		local function Callback(p2)
@@ -104,27 +100,20 @@ function TopicSourceModule:startListening(p1)
 			end
 		end
 		
-		local v2 = "TopicSubscriptionError"
-		local Success1, Result1 = pcall(function()
-			-- upvalues: NotificationService (copy), v2 (copy)
-			return NotificationService[v2]
-		end)
-		
-		if Success1 and Result1 then
-			table.insert(List, Result1:Connect(Callback))
-		end
+		local Str1 = "TopicSubscriptionError"
+		connectIfPresent(_connections, NotificationService, Str1, Callback)
 	end
 end
 
-function TopicSourceModule:stopListening()
+function Module:stopListening()
 	local Connections = self._connections
 	
 	if Connections == nil then return end
 	self._connections = nil
 	
-	for _, connection in Connections do
-		connection:Disconnect()
+	for _, Connection in Connections do
+		Connection:Disconnect()
 	end
 end
 
-return TopicSourceModule
+return Module

@@ -1,36 +1,39 @@
-﻿local TModule = require(script:FindFirstAncestor("RoduxSquads").Parent.t)
-local SquadInviteeModelModule = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
 
-function SquadInviteeModelModule.new(p1)
-	-- upvalues: SquadInviteeModelModule (copy)
-	assert(SquadInviteeModelModule.isValid(p1))
-	SquadInviteeModelModule.__index = SquadInviteeModelModule
-	setmetatable(p1, SquadInviteeModelModule)
+local TModule = require(script:FindFirstAncestor("RoduxSquads").Parent.t)
+local Module = {}
+
+function Module.new(p1)
+	-- upvalues: Module (copy)
+	assert(Module.isValid(p1))
+	Module.__index = Module
+	setmetatable(p1, Module)
 	
 	return p1
 end
 
-function SquadInviteeModelModule.mock(p1)
-	-- upvalues: SquadInviteeModelModule (copy)
-	local P1 = p1 or {}
+function Module.mock(p1)
+	-- upvalues: Module (copy)
+	local p2 = p1 or {}
 	
-	return (SquadInviteeModelModule.new({
-		invitedAtTimestampMs = P1.invitedAtTimestampMs or 333333,
-		userId = P1.userId or 11111111
+	return (Module.new({
+		invitedAtTimestampMs = p2.invitedAtTimestampMs or 333333,
+		userId = p2.userId or 11111111
 	}))
 end
 
-function SquadInviteeModelModule.format(p1)
-	-- upvalues: SquadInviteeModelModule (copy)
-	return (SquadInviteeModelModule.new({
+function Module.format(p1)
+	-- upvalues: Module (copy)
+	return (Module.new({
 		invitedAtTimestampMs = p1.invitedAtTimestampMs,
 		userId = p1.userId
 	}))
 end
 
-SquadInviteeModelModule.isValid = TModule.interface({
+Module.isValid = TModule.interface({
 	invitedAtTimestampMs = TModule.number,
 	userId = TModule.number
 })
 
-return SquadInviteeModelModule
+return Module

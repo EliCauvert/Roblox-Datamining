@@ -1,4 +1,7 @@
-﻿local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.1ms ]]
+
+local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local Parent = PhoneUpsell.Parent
 local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(Parent.React)
@@ -28,7 +31,7 @@ local GetFStringIOSPhoneVerificationLayerFunction = require(Parent.SharedFlags).
 local GetFFlagPhoneUseParentSizeForScreenSizeModule = require(PhoneUpsell.Flags.GetFFlagPhoneUseParentSizeForScreenSize)
 local GetFFlagAddMorePhoneUpsellEventsFunction = require(Parent.SharedFlags).GetFFlagAddMorePhoneUpsellEvents
 local IdentityProtocol = require(Parent.IdentityProtocol).IdentityProtocol
-local config = {
+local UnitedStatesInfo = {
 	name = "United States",
 	code = "US",
 	prefix = "1",
@@ -37,7 +40,7 @@ local config = {
 
 local function CloseUpsell() end
 
-local config1 = {
+local Data = {
 	origin = "",
 	eventContext = "",
 	addPhoneTitleKey = "Feature.VerificationUpsell.Action.AddPhone",
@@ -55,8 +58,8 @@ local config1 = {
 }
 
 return function(p1)
-	-- upvalues: MergePropsModule (copy), config1 (copy), FFlagUseSignalsForCountryCodeList (copy), UseSignalStateFunction (copy), GetCountryCodeListStoreFunction (copy), UseSelectorFunction (copy), UseDispatchFunction (copy), SetPhoneNumberModule (copy), VerifyPhoneCodeModule (copy), ResendPhoneCodeModule (copy), SetIsPhoneVerifiedFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), RoactAnalyticsAuthEventsModule (copy), UseUserExperimentFunction (copy), GetFStringAndroidPhoneVerificationLayerFunction (copy), GetFStringIOSPhoneVerificationLayerFunction (copy), ReactModule (copy), PhoneVerificationUpsellStateModule (copy), config (copy), UseLocalizationFunction (copy), IdentityProtocol (copy), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (copy), UserInputService (copy), GetFFlagAddMorePhoneUpsellEventsFunction (copy), EventStreamConstantsModule (copy), ConstantsModule (copy), DebounceModule (copy), GetFFlagPhoneUseParentSizeForScreenSizeModule (copy)
-	local MergePropsModuleResult = MergePropsModule(config1, p1)
+	-- upvalues: MergePropsModule (copy), Data (copy), FFlagUseSignalsForCountryCodeList (copy), UseSignalStateFunction (copy), GetCountryCodeListStoreFunction (copy), UseSelectorFunction (copy), UseDispatchFunction (copy), SetPhoneNumberModule (copy), VerifyPhoneCodeModule (copy), ResendPhoneCodeModule (copy), SetIsPhoneVerifiedFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), RoactAnalyticsAuthEventsModule (copy), UseUserExperimentFunction (copy), GetFStringAndroidPhoneVerificationLayerFunction (copy), GetFStringIOSPhoneVerificationLayerFunction (copy), ReactModule (copy), PhoneVerificationUpsellStateModule (copy), UnitedStatesInfo (copy), UseLocalizationFunction (copy), IdentityProtocol (copy), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (copy), UserInputService (copy), GetFFlagAddMorePhoneUpsellEventsFunction (copy), EventStreamConstantsModule (copy), ConstantsModule (copy), DebounceModule (copy), GetFFlagPhoneUseParentSizeForScreenSizeModule (copy)
+	local MergePropsModuleResult = MergePropsModule(Data, p1)
 	local UseSignalStateResult = if FFlagUseSignalsForCountryCodeList then UseSignalStateFunction(GetCountryCodeListStoreFunction(false).getCountryCodeList) else UseSelectorFunction(function(p2)
 		return p2.CountryCodeList
 	end)
@@ -96,7 +99,7 @@ return function(p1)
 	end)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(if MergePropsModuleResult.entryConfig then PhoneVerificationUpsellStateModule.Entry else PhoneVerificationUpsellStateModule.AddPhone)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState("")
-	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(config)
+	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(UnitedStatesInfo)
 	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(false)
 	local UseStateResult5, UseStateResult2_4 = ReactModule.useState("")
 	local UseStateResult6, UseStateResult2_5 = ReactModule.useState("")
@@ -122,9 +125,9 @@ return function(p1)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult4 (copy), UseSignalStateResult (copy), UseStateResult2_2 (copy), UseStateResult2_3 (copy)
 		if not UseStateResult4 and UseSignalStateResult and #UseSignalStateResult > 0 then
-			for _, value in UseSignalStateResult do
-				if value.isDefault then
-					UseStateResult2_2(value)
+			for _, Value in UseSignalStateResult do
+				if Value.isDefault then
+					UseStateResult2_2(Value)
 				end
 			end
 			UseStateResult2_3(true)
@@ -132,10 +135,10 @@ return function(p1)
 	end, { UseSignalStateResult, UseStateResult4 })
 	
 	local _ = function()
-		-- upvalues: IdentityProtocol (upval), UseRoactServiceResult1 (copy), MergePropsModuleResult (copy), UseStateResult (copy), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (copy), config (upval), UseStateResult2_1 (copy)
+		-- upvalues: IdentityProtocol (upval), UseRoactServiceResult1 (copy), MergePropsModuleResult (copy), UseStateResult (copy), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (copy), UnitedStatesInfo (upval), UseStateResult2_1 (copy)
 		local Default = IdentityProtocol.default
 		Default:supportsGetPhoneNumber():andThen(function(Result)
-			-- upvalues: UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval), Default (copy), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (upval), config (upval), UseStateResult2_1 (upval)
+			-- upvalues: UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval), Default (copy), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (upval), UnitedStatesInfo (upval), UseStateResult2_1 (upval)
 			print("PhoneVerification: Autofill phone number supported: {}!", Result)
 			
 			if not Result then return end
@@ -144,7 +147,7 @@ return function(p1)
 			
 			if PhoneNumber then
 				PhoneNumber:andThen(function(Result)
-					-- upvalues: GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (upval), config (upval), UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval), UseStateResult2_1 (upval)
+					-- upvalues: GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (upval), UnitedStatesInfo (upval), UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval), UseStateResult2_1 (upval)
 					if not Result or Result == "" then
 						UseRoactServiceResult1.reportModalActionWithSection(MergePropsModuleResult.eventContext, "phoneAutofillNull", "autofill", MergePropsModuleResult.origin, UseStateResult)
 						
@@ -152,14 +155,12 @@ return function(p1)
 					end
 					local Prefix, v1 = GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule(Result, UseStateResult3.prefix)
 					
-					if Prefix == config.prefix then
+					if Prefix == UnitedStatesInfo.prefix then
 						UseRoactServiceResult1.reportModalActionWithSection(MergePropsModuleResult.eventContext, "phoneAutofillUSFound", "autofill", MergePropsModuleResult.origin, UseStateResult)
 					end
 					UseStateResult2_1(v1)
 					UseRoactServiceResult1.reportModalActionWithSection(MergePropsModuleResult.eventContext, "phoneAutofillSuccess", "autofill", MergePropsModuleResult.origin, UseStateResult)
 				end)
-				
-				return
 			end
 		end)
 	end
@@ -173,10 +174,10 @@ return function(p1)
 			
 			if Result then
 				UseRoactServiceResult1.reportModalActionWithSection(MergePropsModuleResult.eventContext, "codeAutofillEligible", "autofill", MergePropsModuleResult.origin, UseStateResult)
-				local SMSOTP = Default:getSMSOTP()
+				local Smsotp = Default:getSMSOTP()
 				
-				if SMSOTP then
-					SMSOTP:andThen(function(Result)
+				if Smsotp then
+					Smsotp:andThen(function(Result)
 						-- upvalues: UseStateResult2_4 (upval), UseStateResult2_5 (upval), UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval)
 						if Result and Result ~= "" then
 							UseStateResult2_4(Result)
@@ -197,7 +198,7 @@ return function(p1)
 		end
 	end, { UseStateResult10 })
 	ReactModule.useEffect(function()
-		-- upvalues: Connection (ref), UserInputService (upval), UseStateResult2_10 (copy), UseStateResult2_11 (copy), UseRoactServiceResult1 (copy), MergePropsModuleResult (copy), GetFFlagAddMorePhoneUpsellEventsFunction (upval), UseStateResult (copy), PhoneVerificationUpsellStateModule (upval), UseUserExperimentResult (copy), IdentityProtocol (upval), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (copy), config (upval), UseStateResult2_1 (copy), UseRefResult (copy)
+		-- upvalues: Connection (ref), UserInputService (upval), UseStateResult2_10 (copy), UseStateResult2_11 (copy), UseRoactServiceResult1 (copy), MergePropsModuleResult (copy), GetFFlagAddMorePhoneUpsellEventsFunction (upval), UseStateResult (copy), PhoneVerificationUpsellStateModule (upval), UseUserExperimentResult (copy), IdentityProtocol (upval), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (copy), UnitedStatesInfo (upval), UseStateResult2_1 (copy), UseRefResult (copy)
 		Connection = UserInputService:GetPropertyChangedSignal("OnScreenKeyboardVisible"):Connect(function()
 			-- upvalues: UseStateResult2_10 (upval), UserInputService (upval), UseStateResult2_11 (upval)
 			UseStateResult2_10(UserInputService.OnScreenKeyboardVisible)
@@ -208,7 +209,7 @@ return function(p1)
 		if UseUserExperimentResult then
 			local Default = IdentityProtocol.default
 			Default:supportsGetPhoneNumber():andThen(function(Result)
-				-- upvalues: UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval), Default (copy), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (upval), config (upval), UseStateResult2_1 (upval)
+				-- upvalues: UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval), Default (copy), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (upval), UnitedStatesInfo (upval), UseStateResult2_1 (upval)
 				print("PhoneVerification: Autofill phone number supported: {}!", Result)
 				
 				if not Result then return end
@@ -217,7 +218,7 @@ return function(p1)
 				
 				if PhoneNumber then
 					PhoneNumber:andThen(function(Result)
-						-- upvalues: GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (upval), config (upval), UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval), UseStateResult2_1 (upval)
+						-- upvalues: GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (upval), UnitedStatesInfo (upval), UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval), UseStateResult2_1 (upval)
 						if not Result or Result == "" then
 							UseRoactServiceResult1.reportModalActionWithSection(MergePropsModuleResult.eventContext, "phoneAutofillNull", "autofill", MergePropsModuleResult.origin, UseStateResult)
 							
@@ -225,14 +226,12 @@ return function(p1)
 						end
 						local Prefix, v1 = GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule(Result, UseStateResult3.prefix)
 						
-						if Prefix == config.prefix then
+						if Prefix == UnitedStatesInfo.prefix then
 							UseRoactServiceResult1.reportModalActionWithSection(MergePropsModuleResult.eventContext, "phoneAutofillUSFound", "autofill", MergePropsModuleResult.origin, UseStateResult)
 						end
 						UseStateResult2_1(v1)
 						UseRoactServiceResult1.reportModalActionWithSection(MergePropsModuleResult.eventContext, "phoneAutofillSuccess", "autofill", MergePropsModuleResult.origin, UseStateResult)
 					end)
-					
-					return
 				end
 			end)
 		end
@@ -258,13 +257,13 @@ return function(p1)
 		MergePropsModuleResult.closeUpsell()
 	end
 	
-	local _ = function(p2)
+	local function handlePhoneErrors(ErrorCode) --[[ Line: 346 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: UseLocalizationResult (copy)
-		return if p2 == 2 then UseLocalizationResult.invalidPhoneFormatKey elseif p2 == 6 then UseLocalizationResult.tooManyAttemptsKey elseif p2 == 7 then UseLocalizationResult.invalidVerificationCodeKey elseif p2 == 8 then UseLocalizationResult.invalidPhoneNumberKey elseif p2 == 9 then UseLocalizationResult.tooManyAccountsKey else UseLocalizationResult.genericErrorKey
+		return if ErrorCode == 2 then UseLocalizationResult.invalidPhoneFormatKey elseif ErrorCode == 6 then UseLocalizationResult.tooManyAttemptsKey elseif ErrorCode == 7 then UseLocalizationResult.invalidVerificationCodeKey elseif ErrorCode == 8 then UseLocalizationResult.invalidPhoneNumberKey elseif ErrorCode == 9 then UseLocalizationResult.tooManyAccountsKey else UseLocalizationResult.genericErrorKey
 	end
 	
 	local function handleSetPhone()
-		-- upvalues: UseStateResult2_9 (copy), UseRoactServiceResult (copy), UseStateResult3 (copy), UseStateResult1 (copy), UseDispatchResult (copy), SetPhoneNumberModule (upval), UseStateResult2 (copy), PhoneVerificationUpsellStateModule (upval), UseRoactServiceResult1 (copy), MergePropsModuleResult (copy), UseUserExperimentResult2 (copy), IdentityProtocol (upval), UseStateResult (copy), UseStateResult2_4 (copy), UseStateResult2_5 (copy), EventStreamConstantsModule (upval), UseStateResult2_6 (copy), UseLocalizationResult (copy)
+		-- upvalues: UseStateResult2_9 (copy), UseRoactServiceResult (copy), UseStateResult3 (copy), UseStateResult1 (copy), UseDispatchResult (copy), SetPhoneNumberModule (upval), UseStateResult2 (copy), PhoneVerificationUpsellStateModule (upval), UseRoactServiceResult1 (copy), MergePropsModuleResult (copy), UseUserExperimentResult2 (copy), IdentityProtocol (upval), UseStateResult (copy), UseStateResult2_4 (copy), UseStateResult2_5 (copy), EventStreamConstantsModule (upval), UseStateResult2_6 (copy), UseLocalizationResult (copy), handlePhoneErrors (copy)
 		UseStateResult2_9(true)
 		local UseDispatchResultResult = UseDispatchResult(SetPhoneNumberModule(UseRoactServiceResult, UseStateResult3.code, UseStateResult3.prefix, UseStateResult1, nil))
 		
@@ -283,10 +282,10 @@ return function(p1)
 						
 						if Result then
 							UseRoactServiceResult1.reportModalActionWithSection(MergePropsModuleResult.eventContext, "codeAutofillEligible", "autofill", MergePropsModuleResult.origin, UseStateResult)
-							local SMSOTP = Default:getSMSOTP()
+							local Smsotp = Default:getSMSOTP()
 							
-							if SMSOTP then
-								SMSOTP:andThen(function(Result)
+							if Smsotp then
+								Smsotp:andThen(function(Result)
 									-- upvalues: UseStateResult2_4 (upval), UseStateResult2_5 (upval), UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval)
 									if Result and Result ~= "" then
 										UseStateResult2_4(Result)
@@ -299,7 +298,7 @@ return function(p1)
 					end)
 				end
 			end):catch(function(Err)
-				-- upvalues: UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), EventStreamConstantsModule (upval), PhoneVerificationUpsellStateModule (upval), UseStateResult2_6 (upval), UseLocalizationResult (upval), UseStateResult2_9 (upval)
+				-- upvalues: UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), EventStreamConstantsModule (upval), PhoneVerificationUpsellStateModule (upval), UseStateResult2_6 (upval), UseLocalizationResult (upval), UseStateResult2_9 (upval), handlePhoneErrors (upval)
 				if Err then
 					if Err.PhoneRegexFailed then
 						UseRoactServiceResult1.reportModalShownWithSectionAndError(MergePropsModuleResult.eventContext, EventStreamConstantsModule.Field.ErrorMessage, MergePropsModuleResult.origin, PhoneVerificationUpsellStateModule.AddPhone, "")
@@ -307,7 +306,7 @@ return function(p1)
 					else
 						UseRoactServiceResult1.reportModalShownWithSectionAndError(MergePropsModuleResult.eventContext, EventStreamConstantsModule.Field.ErrorMessage, MergePropsModuleResult.origin, PhoneVerificationUpsellStateModule.AddPhone, Err.ErrorCode)
 						local ErrorCode = Err.ErrorCode
-						UseStateResult2_6(if ErrorCode == 2 then UseLocalizationResult.invalidPhoneFormatKey elseif ErrorCode == 6 then UseLocalizationResult.tooManyAttemptsKey elseif ErrorCode == 7 then UseLocalizationResult.invalidVerificationCodeKey elseif ErrorCode == 8 then UseLocalizationResult.invalidPhoneNumberKey elseif ErrorCode == 9 then UseLocalizationResult.tooManyAccountsKey else UseLocalizationResult.genericErrorKey)
+						UseStateResult2_6(handlePhoneErrors(ErrorCode))
 					end
 				else
 					UseRoactServiceResult1.reportModalShownWithSectionAndError(MergePropsModuleResult.eventContext, EventStreamConstantsModule.Field.ErrorMessage, MergePropsModuleResult.origin, PhoneVerificationUpsellStateModule.AddPhone, "")
@@ -320,7 +319,7 @@ return function(p1)
 	end
 	
 	local function handleVerifyPhone()
-		-- upvalues: UseStateResult2_9 (copy), UseRoactServiceResult (copy), UseStateResult6 (copy), UseDispatchResult (copy), VerifyPhoneCodeModule (upval), UseStateResult2_8 (copy), UseRoactServiceResult1 (copy), MergePropsModuleResult (copy), EventStreamConstantsModule (upval), PhoneVerificationUpsellStateModule (upval), UseStateResult2_7 (copy), UseLocalizationResult (copy)
+		-- upvalues: UseStateResult2_9 (copy), UseRoactServiceResult (copy), UseStateResult6 (copy), UseDispatchResult (copy), VerifyPhoneCodeModule (upval), UseStateResult2_8 (copy), UseRoactServiceResult1 (copy), MergePropsModuleResult (copy), EventStreamConstantsModule (upval), PhoneVerificationUpsellStateModule (upval), UseStateResult2_7 (copy), UseLocalizationResult (copy), handlePhoneErrors (copy)
 		UseStateResult2_9(true)
 		local UseDispatchResultResult = UseDispatchResult(VerifyPhoneCodeModule(UseRoactServiceResult, UseStateResult6))
 		
@@ -329,11 +328,11 @@ return function(p1)
 				-- upvalues: UseStateResult2_8 (upval)
 				UseStateResult2_8(true)
 			end):catch(function(Err)
-				-- upvalues: UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), EventStreamConstantsModule (upval), PhoneVerificationUpsellStateModule (upval), UseStateResult2_7 (upval), UseLocalizationResult (upval), UseStateResult2_9 (upval)
+				-- upvalues: UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), EventStreamConstantsModule (upval), PhoneVerificationUpsellStateModule (upval), UseStateResult2_7 (upval), UseLocalizationResult (upval), UseStateResult2_9 (upval), handlePhoneErrors (upval)
 				if Err then
 					UseRoactServiceResult1.reportModalShownWithSectionAndError(MergePropsModuleResult.eventContext, EventStreamConstantsModule.Field.ErrorMessage, MergePropsModuleResult.origin, PhoneVerificationUpsellStateModule.VerifyPhone, Err.ErrorCode)
 					local ErrorCode = Err.ErrorCode
-					UseStateResult2_7(if ErrorCode == 2 then UseLocalizationResult.invalidPhoneFormatKey elseif ErrorCode == 6 then UseLocalizationResult.tooManyAttemptsKey elseif ErrorCode == 7 then UseLocalizationResult.invalidVerificationCodeKey elseif ErrorCode == 8 then UseLocalizationResult.invalidPhoneNumberKey elseif ErrorCode == 9 then UseLocalizationResult.tooManyAccountsKey else UseLocalizationResult.genericErrorKey)
+					UseStateResult2_7(handlePhoneErrors(ErrorCode))
 				else
 					UseRoactServiceResult1.reportModalShownWithSectionAndError(MergePropsModuleResult.eventContext, EventStreamConstantsModule.Field.ErrorMessage, MergePropsModuleResult.origin, PhoneVerificationUpsellStateModule.VerifyPhone, "")
 					UseStateResult2_7(UseLocalizationResult.genericErrorKey)
@@ -345,19 +344,17 @@ return function(p1)
 	end
 	
 	local function handleResendCode()
-		-- upvalues: UseStateResult2_7 (copy), UseRoactServiceResult (copy), UseDispatchResult (copy), ResendPhoneCodeModule (upval), UseRoactServiceResult1 (copy), MergePropsModuleResult (copy), EventStreamConstantsModule (upval), PhoneVerificationUpsellStateModule (upval), UseLocalizationResult (copy)
+		-- upvalues: UseStateResult2_7 (copy), UseRoactServiceResult (copy), UseDispatchResult (copy), ResendPhoneCodeModule (upval), UseRoactServiceResult1 (copy), MergePropsModuleResult (copy), EventStreamConstantsModule (upval), PhoneVerificationUpsellStateModule (upval), UseLocalizationResult (copy), handlePhoneErrors (copy)
 		UseStateResult2_7("")
 		local UseDispatchResultResult = UseDispatchResult(ResendPhoneCodeModule(UseRoactServiceResult))
 		
 		if UseDispatchResultResult then
 			UseDispatchResultResult:andThen(function() end):catch(function(Err)
-				-- upvalues: UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), EventStreamConstantsModule (upval), PhoneVerificationUpsellStateModule (upval), UseStateResult2_7 (upval), UseLocalizationResult (upval)
+				-- upvalues: UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), EventStreamConstantsModule (upval), PhoneVerificationUpsellStateModule (upval), UseStateResult2_7 (upval), UseLocalizationResult (upval), handlePhoneErrors (upval)
 				if Err then
 					UseRoactServiceResult1.reportModalShownWithSectionAndError(MergePropsModuleResult.eventContext, EventStreamConstantsModule.Field.ErrorMessage, MergePropsModuleResult.origin, PhoneVerificationUpsellStateModule.VerifyPhone, Err.ErrorCode)
 					local ErrorCode = Err.ErrorCode
-					UseStateResult2_7(if ErrorCode == 2 then UseLocalizationResult.invalidPhoneFormatKey elseif ErrorCode == 6 then UseLocalizationResult.tooManyAttemptsKey elseif ErrorCode == 7 then UseLocalizationResult.invalidVerificationCodeKey elseif ErrorCode == 8 then UseLocalizationResult.invalidPhoneNumberKey elseif ErrorCode == 9 then UseLocalizationResult.tooManyAccountsKey else UseLocalizationResult.genericErrorKey)
-					
-					return
+					UseStateResult2_7(handlePhoneErrors(ErrorCode))
 				else
 					UseRoactServiceResult1.reportModalShownWithSectionAndError(MergePropsModuleResult.eventContext, EventStreamConstantsModule.Field.ErrorMessage, MergePropsModuleResult.origin, PhoneVerificationUpsellStateModule.VerifyPhone, "")
 					UseStateResult2_7(UseLocalizationResult.genericErrorKey)
@@ -409,13 +406,13 @@ return function(p1)
 	end
 	
 	local function OnPhoneInputFocus()
-		-- upvalues: UseRoactServiceResult1 (copy), MergePropsModuleResult (copy), EventStreamConstantsModule (upval), PhoneVerificationUpsellStateModule (upval), IdentityProtocol (upval), UseStateResult (copy), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (copy), config (upval), UseStateResult2_1 (copy)
+		-- upvalues: UseRoactServiceResult1 (copy), MergePropsModuleResult (copy), EventStreamConstantsModule (upval), PhoneVerificationUpsellStateModule (upval), IdentityProtocol (upval), UseStateResult (copy), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (copy), UnitedStatesInfo (upval), UseStateResult2_1 (copy)
 		UseRoactServiceResult1.reportInteractWithActionAndSection(MergePropsModuleResult.eventContext, EventStreamConstantsModule.Field.PhoneNumber, EventStreamConstantsModule.ActionType.Focus, MergePropsModuleResult.origin, "", PhoneVerificationUpsellStateModule.AddPhone)
 		
 		if not MergePropsModuleResult.shouldAutofillAndroidPhoneNumberAtLaunch then
 			local Default = IdentityProtocol.default
 			Default:supportsGetPhoneNumber():andThen(function(Result)
-				-- upvalues: UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval), Default (copy), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (upval), config (upval), UseStateResult2_1 (upval)
+				-- upvalues: UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval), Default (copy), GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (upval), UnitedStatesInfo (upval), UseStateResult2_1 (upval)
 				print("PhoneVerification: Autofill phone number supported: {}!", Result)
 				
 				if not Result then return end
@@ -424,7 +421,7 @@ return function(p1)
 				
 				if PhoneNumber then
 					PhoneNumber:andThen(function(Result)
-						-- upvalues: GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (upval), config (upval), UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval), UseStateResult2_1 (upval)
+						-- upvalues: GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule (upval), UseStateResult3 (upval), UnitedStatesInfo (upval), UseRoactServiceResult1 (upval), MergePropsModuleResult (upval), UseStateResult (upval), UseStateResult2_1 (upval)
 						if not Result or Result == "" then
 							UseRoactServiceResult1.reportModalActionWithSection(MergePropsModuleResult.eventContext, "phoneAutofillNull", "autofill", MergePropsModuleResult.origin, UseStateResult)
 							
@@ -432,14 +429,12 @@ return function(p1)
 						end
 						local Prefix, v1 = GetPrefixAndNationalNumberFromRawPhoneAndDefaultPrefixModule(Result, UseStateResult3.prefix)
 						
-						if Prefix == config.prefix then
+						if Prefix == UnitedStatesInfo.prefix then
 							UseRoactServiceResult1.reportModalActionWithSection(MergePropsModuleResult.eventContext, "phoneAutofillUSFound", "autofill", MergePropsModuleResult.origin, UseStateResult)
 						end
 						UseStateResult2_1(v1)
 						UseRoactServiceResult1.reportModalActionWithSection(MergePropsModuleResult.eventContext, "phoneAutofillSuccess", "autofill", MergePropsModuleResult.origin, UseStateResult)
 					end)
-					
-					return
 				end
 			end)
 		end

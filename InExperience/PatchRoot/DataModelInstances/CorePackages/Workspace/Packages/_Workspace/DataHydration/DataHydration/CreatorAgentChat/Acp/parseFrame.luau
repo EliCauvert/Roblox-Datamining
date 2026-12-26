@@ -1,27 +1,31 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local HttpService = game:GetService("HttpService")
 local _ = require(script.Parent.Parent.types)
 
-local function _(Text: string)
+local function trim(Text: string) --[[ Line: 10 | Recovered 2 calls inlined by the compiler ]]
 	return (Text:gsub("^%s+", ""):gsub("%s+$", ""))
 end
 
-local function stripFrame(Text: string)
-	local S = Text:gsub("^%s+", ""):gsub("%s+$", "")
+local function stripFrame(p1: string)
+	-- upvalues: trim (copy)
+	local TrimResult = trim(p1)
 	
-	if S == "" then
+	if TrimResult == "" then
 		return nil
 	end
-	if S:sub(1, 1) == ":" then
+	if TrimResult:sub(1, 1) == ":" then
 		return nil
 	end
-	if S:sub(1, 5) == "data:" then
-		S = S:sub(6):gsub("^%s+", ""):gsub("%s+$", "")
+	if TrimResult:sub(1, 5) == "data:" then
+		TrimResult = trim(TrimResult:sub(6))
 		
-		if S == "" or S == "[DONE]" then
+		if TrimResult == "" or TrimResult == "[DONE]" then
 			return nil
 		end
 	end
-	return S
+	return TrimResult
 end
 
 return function(p1)

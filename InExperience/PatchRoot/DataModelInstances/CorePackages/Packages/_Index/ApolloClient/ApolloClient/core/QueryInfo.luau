@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.5ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
@@ -25,21 +28,21 @@ local _ = require(script.Parent.Parent.errors)
 local CacheWriteBehavior = { FORBID = 0, OVERWRITE = 1, MERGE = 2 }
 local NewWeakMap = if CanUseWeakMap then WeakMap.new() else Map.new(nil)
 
-local function _(Cache, Key)
+local function wrapDestructiveCacheMethod(Cache, Key) --[[ Line: 98 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: NewWeakMap (copy)
-	local CacheEntry = Cache[Key]
+	local Callback = Cache[Key]
 	
-	if typeof(CacheEntry) == "function" then
+	if typeof(Callback) == "function" then
 		Cache[Key] = function(...)
-			-- upvalues: NewWeakMap (upval), Cache (copy), CacheEntry (copy)
+			-- upvalues: NewWeakMap (upval), Cache (copy), Callback (copy)
 			NewWeakMap:set(Cache, (NewWeakMap:get(Cache) + 1) % 1000000000000000)
 			
-			return CacheEntry(...)
+			return Callback(...)
 		end
 	end
 end
 
-local _ = function(p1)
+local function cancelNotifyTimeout(p1) --[[ Line: 119 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: Boolean (copy), ClearTimeoutFunction (copy)
 	if Boolean.toJSBoolean(p1.notifyTimeout) then
 		ClearTimeoutFunction(p1.notifyTimeout)
@@ -51,8 +54,8 @@ local Module = {}
 Module.__index = Module
 
 function Module.new(Cache)
-	-- upvalues: Set (copy), NewWeakMap (copy), Module (copy)
-	local config = {
+	-- upvalues: Set (copy), NewWeakMap (copy), Module (copy), wrapDestructiveCacheMethod (copy)
+	local Data = {
 		listeners = Set.new(),
 		document = nil,
 		lastRequestId = 1,
@@ -65,44 +68,20 @@ function Module.new(Cache)
 	
 	if not NewWeakMap:has(Cache) then
 		NewWeakMap:set(Cache, 0)
-		local Evict = Cache.evict
-		
-		if typeof(Evict) == "function" then
-			function Cache.evict(...)
-				-- upvalues: NewWeakMap (upval), Cache (copy), Evict (copy)
-				NewWeakMap:set(Cache, (NewWeakMap:get(Cache) + 1) % 1000000000000000)
-				
-				return Evict(...)
-			end
-		end
-		local Modify = Cache.modify
-		
-		if typeof(Modify) == "function" then
-			function Cache.modify(...)
-				-- upvalues: NewWeakMap (upval), Cache (copy), Modify (copy)
-				NewWeakMap:set(Cache, (NewWeakMap:get(Cache) + 1) % 1000000000000000)
-				
-				return Modify(...)
-			end
-		end
-		local ResetFunction = Cache.reset
-		
-		if typeof(ResetFunction) == "function" then
-			function Cache.reset(...)
-				-- upvalues: NewWeakMap (upval), Cache (copy), ResetFunction (copy)
-				NewWeakMap:set(Cache, (NewWeakMap:get(Cache) + 1) % 1000000000000000)
-				
-				return ResetFunction(...)
-			end
-		end
+		wrapDestructiveCacheMethod(Cache, "evict")
+		wrapDestructiveCacheMethod(Cache, "modify")
+		wrapDestructiveCacheMethod(Cache, "reset")
 	end
-	return (setmetatable(config, Module))
+	return (setmetatable(Data, Module))
 end
 
 function Module:init(p1)
 	-- upvalues: Boolean (copy), NetworkStatus (copy), EqualModule (copy), Object (copy)
-	local SetVariables = if Boolean.toJSBoolean(self.variables) and self.networkStatus ~= NetworkStatus.loading and not EqualModule(self.variables, p1.variables) then NetworkStatus.setVariables else Boolean.toJSBoolean(p1.networkStatus) and p1.networkStatus or NetworkStatus.loading
+	local NetworkStatus1 = Boolean.toJSBoolean(p1.networkStatus) and p1.networkStatus or NetworkStatus.loading
 	
+	if Boolean.toJSBoolean(self.variables) and self.networkStatus ~= NetworkStatus.loading and not EqualModule(self.variables, p1.variables) then
+		NetworkStatus1 = NetworkStatus.setVariables
+	end
 	if not EqualModule(p1.variables, self.variables) then
 		self.lastDiff = nil
 	end
@@ -111,7 +90,7 @@ function Module:init(p1)
 		variables = p1.variables,
 		networkError = Object.None,
 		graphQLErrors = Boolean.toJSBoolean(self.graphQLErrors) and self.graphQLErrors or {},
-		networkStatus = SetVariables
+		networkStatus = NetworkStatus1
 	})
 	
 	if Boolean.toJSBoolean(p1.observableQuery) then
@@ -124,11 +103,8 @@ function Module:init(p1)
 end
 
 function Module:reset()
-	-- upvalues: Boolean (copy), ClearTimeoutFunction (copy)
-	if Boolean.toJSBoolean(self.notifyTimeout) then
-		ClearTimeoutFunction(self.notifyTimeout)
-		self.notifyTimeout = nil
-	end
+	-- upvalues: Boolean (copy), ClearTimeoutFunction (copy), cancelNotifyTimeout (copy)
+	cancelNotifyTimeout(self)
 	self.lastDiff = nil
 	self.dirty = false
 end
@@ -215,27 +191,20 @@ function Module:setObservableQuery(ObservableQuery)
 			-- upvalues: Boolean (upval), self (copy), ObservableQuery (copy)
 			if Boolean.toJSBoolean(self:getDiff().fromOptimisticTransaction) then
 				ObservableQuery.observe(ObservableQuery)
-				
-				return
 			else
 				ObservableQuery:reobserve()
 			end
 		end
 		
 		self.listeners:add(self.oqListener)
-		
-		return
 	else
 		self.oqListener = nil
 	end
 end
 
 function Module:notify()
-	-- upvalues: Boolean (copy), ClearTimeoutFunction (copy)
-	if Boolean.toJSBoolean(self.notifyTimeout) then
-		ClearTimeoutFunction(self.notifyTimeout)
-		self.notifyTimeout = nil
-	end
+	-- upvalues: Boolean (copy), ClearTimeoutFunction (copy), cancelNotifyTimeout (copy)
+	cancelNotifyTimeout(self)
 	if self:shouldNotify() then
 		self.listeners:forEach(function(Callback)
 			-- upvalues: self (copy)
@@ -318,7 +287,7 @@ end
 
 local Callback = nil
 
-function Module:markResult(Result, p1, FORBID)
+function Module:markResult(Result, p1, Forbid)
 	-- upvalues: IsNonEmptyArrayFunction (copy), CacheWriteBehavior (copy), Callback (ref), NewWeakMap (copy), Boolean (copy)
 	if IsNonEmptyArrayFunction(Result.errors) then
 		self.graphQLErrors = Result.errors
@@ -332,16 +301,16 @@ function Module:markResult(Result, p1, FORBID)
 		
 		return
 	end
-	if FORBID ~= CacheWriteBehavior.FORBID then
+	if Forbid ~= CacheWriteBehavior.FORBID then
 		if Callback(Result, p1.errorPolicy) then
 			self.cache:performTransaction(function(p2)
-				-- upvalues: self (copy), Result (copy), p1 (copy), FORBID (copy), CacheWriteBehavior (upval), NewWeakMap (upval), Boolean (upval)
+				-- upvalues: self (copy), Result (copy), p1 (copy), Forbid (copy), CacheWriteBehavior (upval), NewWeakMap (upval), Boolean (upval)
 				if self:shouldWrite(Result, p1.variables) then
 					p2:writeQuery({
 						query = self.document,
 						data = Result.data,
 						variables = p1.variables,
-						overwrite = FORBID == CacheWriteBehavior.OVERWRITE
+						overwrite = Forbid == CacheWriteBehavior.OVERWRITE
 					})
 					self.lastWrite = {
 						result = Result,

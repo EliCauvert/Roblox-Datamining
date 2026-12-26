@@ -1,4 +1,7 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.6ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local IXPService = game:GetService("IXPService")
 local CryoModule = require(Parent.Cryo)
@@ -86,7 +89,7 @@ AppExperienceActionRow.validateProps = TModule.strictInterface({
 	unifyToUIBloxIxp = if FFlagLuaAppUnifyPlayButtonAllSurfacesIxp then TModule.optional(TModule.boolean) else nil
 })
 
-local function _(Loading)
+local function modifyPlayButtonState(Loading) --[[ Line: 118 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: PlayButtonStates (copy)
 	return if Loading == PlayButtonStates.Loading then PlayButtonStates.Playable else Loading
 end
@@ -125,9 +128,10 @@ end
 function AppExperienceActionRow.render(p1)
 	-- upvalues: FFlagLuaAppUnifyPlayButtonTile (copy), FFlagLuaAppUnifyPlayButtonAllSurfacesIxp (copy), FFlagLuaAppUnifyPlayButtonTileIxp (copy), GameTileExperimentationModule (copy), WithLocalizationFunction (copy), RoactModule (copy), PlayButton (copy), ButtonSize (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy), v1 (copy), FFlagLuaAppPlayButtonPrivatePT (copy), FFlagLuaAppTextOnlyPlayButton (copy), FFlagLuaAppIconTextPlayButton (copy), FFlagLuaAppUpdatePlayButtonText (copy), ExperienceActionRow (copy), FFlagLuaAppSupportDisablePlayableWhenLoading (copy), PlayButtonStates (copy), GetFFlagIsSquadEnabledFunction (copy), GetFFlagUIBloxUseFoundationButtonFunction (copy), FFlagLuaAppPlayButtonOptOutFoundationButton (copy), FFlagDebugEnablePopForcePicker (copy), Parent (copy)
 	if FFlagLuaAppUnifyPlayButtonTile then
+		local IsUnifiedGameTileEnabled = p1.props.isUnifiedGameTileEnabled
 		local HasUnifiedPlayButtonIxp = FFlagLuaAppUnifyPlayButtonAllSurfacesIxp and p1.props.hasUnifiedPlayButtonIxp or FFlagLuaAppUnifyPlayButtonTileIxp and GameTileExperimentationModule.getIsPlayButtonMigrationEnabled()
 		
-		if p1.props.isUnifiedGameTileEnabled and (not FFlagLuaAppUnifyPlayButtonTileIxp and not FFlagLuaAppUnifyPlayButtonAllSurfacesIxp or HasUnifiedPlayButtonIxp) then
+		if IsUnifiedGameTileEnabled and (not FFlagLuaAppUnifyPlayButtonTileIxp and not FFlagLuaAppUnifyPlayButtonAllSurfacesIxp or HasUnifiedPlayButtonIxp) then
 			local HorizontalPadding = p1.props.horizontalPadding or 0
 			local VerticalPadding = p1.props.verticalPadding or 0
 			
@@ -180,36 +184,40 @@ function AppExperienceActionRow.render(p1)
 		})
 	end)
 	
-	return if FFlagDebugEnablePopForcePicker then RoactModule.createElement("Frame", {
-		Name = "PopForcePickerWrapper",
-		BackgroundTransparency = 1,
-		BorderSizePixel = 0,
-		Size = UDim2.fromScale(1, 1)
-	}, {
-		Layout = RoactModule.createElement("UIListLayout", {
-			FillDirection = Enum.FillDirection.Horizontal,
-			VerticalAlignment = Enum.VerticalAlignment.Center,
-			SortOrder = Enum.SortOrder.LayoutOrder,
-			Padding = UDim.new(0, 8)
-		}),
-		PlaySlot = RoactModule.createElement("Frame", {
-			LayoutOrder = 1,
-			BackgroundTransparency = 1,
-			Size = UDim2.fromScale(0, 1)
-		}, {
-			Flex = RoactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill }),
-			AppExperienceActionRow = AppExperienceActionRow
-		}),
-		PopForcePickerAnchor = RoactModule.createElement("Frame", {
-			LayoutOrder = 2,
+	if FFlagDebugEnablePopForcePicker then
+		return RoactModule.createElement("Frame", {
+			Name = "PopForcePickerWrapper",
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
-			Size = UDim2.fromOffset(0, 0),
-			AutomaticSize = Enum.AutomaticSize.XY
+			Size = UDim2.fromScale(1, 1)
 		}, {
-			Picker = RoactModule.createElement(require(Parent.GamePlayButton.PopForcePicker), { compact = true })
+			Layout = RoactModule.createElement("UIListLayout", {
+				FillDirection = Enum.FillDirection.Horizontal,
+				VerticalAlignment = Enum.VerticalAlignment.Center,
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				Padding = UDim.new(0, 8)
+			}),
+			PlaySlot = RoactModule.createElement("Frame", {
+				LayoutOrder = 1,
+				BackgroundTransparency = 1,
+				Size = UDim2.fromScale(0, 1)
+			}, {
+				Flex = RoactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill }),
+				AppExperienceActionRow = AppExperienceActionRow
+			}),
+			PopForcePickerAnchor = RoactModule.createElement("Frame", {
+				LayoutOrder = 2,
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				Size = UDim2.fromOffset(0, 0),
+				AutomaticSize = Enum.AutomaticSize.XY
+			}, {
+				Picker = RoactModule.createElement(require(Parent.GamePlayButton.PopForcePicker), { compact = true })
+			})
 		})
-	}) else AppExperienceActionRow
+	else
+		return AppExperienceActionRow
+	end
 end
 
 function AppExperienceActionRow.isOverflowButtonVisible(p1): boolean
@@ -252,13 +260,13 @@ function AppExperienceActionRow.getButtonIcon(p1)
 	return if FFlagLuaAppSupportDisablePlayableWhenLoading and p1.props.playButtonState == PlayButtonStates.Loading then nil elseif p1:requiresPurchase() then Images["icons/common/robux"] elseif p1:requiresFiatPurchase() or p1.props.playButtonState == PlayButtonStates.DemoMode or FFlagLuaAppPlayButtonPrivatePT and p1.props.playButtonState == PlayButtonStates.Playtest or p1:isActionNeeded() then nil elseif FFlagLuaAppTextOnlyPlayButton and p1.props.playButtonState == PlayButtonStates.Playable then nil elseif p1:isButtonEnabled() then Images["icons/common/play"] elseif GetFFlagIsSquadEnabledFunction() and p1.props.playButtonState == PlayButtonStates.WaitingForParty then Images["icons/common/play"] else Images["icons/status/unavailable"]
 end
 
-return (RoactServices.connect({ sessionService = AppSessionService })((RoactRoduxModule.connect(function(p1, p2)
+local v2 = RoactRoduxModule.connect(function(p1, p2)
 	-- upvalues: GamesProductInfoReducer (copy), GetFFlagIsSquadEnabledFunction (copy)
 	local UniverseId = p2.universeId
-	local v2 = if p1[GamesProductInfoReducer.key] then p1[GamesProductInfoReducer.key][UniverseId] else nil
+	local v3 = if p1[GamesProductInfoReducer.key] then p1[GamesProductInfoReducer.key][UniverseId] else nil
 	
 	return {
-		price = if v2 == nil then nil else v2.price,
+		price = if v3 == nil then nil else v3.price,
 		centralOverlayType = if GetFFlagIsSquadEnabledFunction() then p1.CentralOverlay.OverlayType else nil
 	}
 end, function(Callback)
@@ -270,19 +278,19 @@ end, function(Callback)
 		end
 	}
 end)(function(p1)
-	-- upvalues: UseRoactService (copy), RoactNetworking (copy), UsePlayButtonState (copy), FFlagLuaAppEnablePlayableStateWhenLoading (copy), FFlagLuaAppPlayButtonLoadingDurationTelemetry (copy), UseOnPlayButtonCallback (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy), GetFFlagIsSquadEnabledFunction (copy), UseOnPlaySquadButtonCallback (copy), MenuDirection (copy), FFlagLuaAppUnifyPlayButtonAllSurfacesIxp (copy), UseUserExperiment (copy), AppUserLayers (copy), FFlagLuaAppLogExposurePlayButtonUX (copy), ReactModule (copy), IXPService (copy), FFlagLuaAppSupportDisablePlayableWhenLoading (copy), UseAppPolicy (copy), FFlagLuaAppDisablePlayableWhenLoadingForce (copy), PlayButtonStates (copy), CryoModule (copy), RoactModule (copy), AppExperienceActionRow (copy)
-	local v2 = UsePlayButtonState(UseRoactService(RoactNetworking), p1.universeId, p1.fetchDelayInSeconds, if FFlagLuaAppEnablePlayableStateWhenLoading then true else nil, if FFlagLuaAppPlayButtonLoadingDurationTelemetry then true else nil, if FFlagLuaAppPlayButtonLoadingDurationTelemetry then p1.launchExperienceEventContext else nil)
+	-- upvalues: UseRoactService (copy), RoactNetworking (copy), UsePlayButtonState (copy), FFlagLuaAppEnablePlayableStateWhenLoading (copy), FFlagLuaAppPlayButtonLoadingDurationTelemetry (copy), UseOnPlayButtonCallback (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy), GetFFlagIsSquadEnabledFunction (copy), UseOnPlaySquadButtonCallback (copy), MenuDirection (copy), FFlagLuaAppUnifyPlayButtonAllSurfacesIxp (copy), UseUserExperiment (copy), AppUserLayers (copy), FFlagLuaAppLogExposurePlayButtonUX (copy), ReactModule (copy), IXPService (copy), FFlagLuaAppSupportDisablePlayableWhenLoading (copy), UseAppPolicy (copy), FFlagLuaAppDisablePlayableWhenLoadingForce (copy), PlayButtonStates (copy), CryoModule (copy), RoactModule (copy), AppExperienceActionRow (copy), modifyPlayButtonState (copy)
+	local v3 = UsePlayButtonState(UseRoactService(RoactNetworking), p1.universeId, p1.fetchDelayInSeconds, if FFlagLuaAppEnablePlayableStateWhenLoading then true else nil, if FFlagLuaAppPlayButtonLoadingDurationTelemetry then true else nil, if FFlagLuaAppPlayButtonLoadingDurationTelemetry then p1.launchExperienceEventContext else nil)
 	local OnPlayButtonActivated = UseOnPlayButtonCallback(p1.universeId, p1.referralSource, p1.launchExperienceEventContext or "PlayButton", nil, p1.launchSource or "UnknownLaunchSource", if p1.launchDataOverride then { launchData = p1.launchDataOverride } else nil, p1.placeIdOverride, nil, if FFlagLuaAppPlayButtonShowedMaturityRating then p1.hasShownCompleteIarcRating else nil)
-	local OnPlaySquadButtonActivated = if GetFFlagIsSquadEnabledFunction() then UseOnPlaySquadButtonCallback(MenuDirection.Up, v2.playButtonState, p1.referralSource, p1.universeId) else nil
-	local v3 = nil
+	local OnPlaySquadButtonActivated = if GetFFlagIsSquadEnabledFunction() then UseOnPlaySquadButtonCallback(MenuDirection.Up, v3.playButtonState, p1.referralSource, p1.universeId) else nil
 	local v4 = nil
+	local v5 = nil
 	
 	if FFlagLuaAppUnifyPlayButtonAllSurfacesIxp then
-		v3, v61 = UseUserExperiment({ AppUserLayers.PlayButtonUXExposureLayer }, function(p2)
+		v4, v63 = UseUserExperiment({ AppUserLayers.PlayButtonUXExposureLayer }, function(p2)
 			-- upvalues: AppUserLayers (upval)
-			local v5 = p2[AppUserLayers.PlayButtonUXExposureLayer] or {}
+			local v6 = p2[AppUserLayers.PlayButtonUXExposureLayer] or {}
 			
-			return v5.HasUnifiedPlayButton, v5.UnifyToUIBlox
+			return v6.HasUnifiedPlayButton, v6.UnifyToUIBlox
 		end, true)
 	end
 	if FFlagLuaAppLogExposurePlayButtonUX then
@@ -291,30 +299,34 @@ end)(function(p1)
 			IXPService:LogUserLayerExposure(AppUserLayers.PlayButtonUXExposureLayer)
 		end, {})
 	end
-	local v5 = nil
+	local v6 = nil
 	
 	if FFlagLuaAppSupportDisablePlayableWhenLoading then
-		local v6 = UseAppPolicy(function(p2)
+		local v7 = UseAppPolicy(function(p2)
 			return p2.getDisablePlayableWhenLoading()
 		end)
-		v5 = FFlagLuaAppDisablePlayableWhenLoadingForce or v6
+		v6 = FFlagLuaAppDisablePlayableWhenLoadingForce or v7
 	end
 	local PlayButtonState = nil
-	if FFlagLuaAppEnablePlayableStateWhenLoading or FFlagLuaAppSupportDisablePlayableWhenLoading and v5 then
-		PlayButtonState = v2.playButtonState
+	if FFlagLuaAppEnablePlayableStateWhenLoading or FFlagLuaAppSupportDisablePlayableWhenLoading and v6 then
+		PlayButtonState = v3.playButtonState
 	else
-		local PlayButtonState1 = v2.playButtonState
-		PlayButtonState = if PlayButtonState1 == PlayButtonStates.Loading then PlayButtonStates.Playable else PlayButtonState1
+		local PlayButtonState1 = v3.playButtonState
+		PlayButtonState = modifyPlayButtonState(PlayButtonState1)
 	end
-	if v2.secondaryPlayButtonState ~= nil then
-		PlayButtonState = v2.secondaryPlayButtonState
+	if v3.secondaryPlayButtonState ~= nil then
+		PlayButtonState = v3.secondaryPlayButtonState
 	end
-	return RoactModule.createElement(AppExperienceActionRow, (CryoModule.Dictionary.join(p1, {
-		playabilityStatus = v2.playabilityStatus,
+	local JoinResult = CryoModule.Dictionary.join(p1, {
+		playabilityStatus = v3.playabilityStatus,
 		onPlayButtonActivated = OnPlayButtonActivated,
 		onPlaySquadButtonActivated = OnPlaySquadButtonActivated,
 		playButtonState = PlayButtonState,
-		hasUnifiedPlayButtonIxp = if FFlagLuaAppUnifyPlayButtonAllSurfacesIxp then v3 else nil,
-		unifyToUIBloxIxp = if FFlagLuaAppUnifyPlayButtonAllSurfacesIxp then v4 else nil
-	})))
-end))))
+		hasUnifiedPlayButtonIxp = if FFlagLuaAppUnifyPlayButtonAllSurfacesIxp then v4 else nil,
+		unifyToUIBloxIxp = if FFlagLuaAppUnifyPlayButtonAllSurfacesIxp then v5 else nil
+	})
+	
+	return RoactModule.createElement(AppExperienceActionRow, JoinResult)
+end)
+
+return (RoactServices.connect({ sessionService = AppSessionService })(v2))

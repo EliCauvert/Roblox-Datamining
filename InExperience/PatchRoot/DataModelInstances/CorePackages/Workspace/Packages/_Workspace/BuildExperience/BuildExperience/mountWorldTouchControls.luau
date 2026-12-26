@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -19,13 +22,12 @@ return function(TouchInput)
 	BuildExperienceWorldTouchControls.DisplayOrder = 8
 	BuildExperienceWorldTouchControls.Parent = CoreGui
 	local Root = ReactRobloxModule.createRoot(BuildExperienceWorldTouchControls)
+	local NewResult = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
 	Root:render(ReactModule.createElement(LibraryThemeProviderModule, {
 		displayOrder = 8,
 		keepDark = if FFlagBuildExperienceLibraryAppTheme then true else nil
 	}, {
-		FocusNavigation = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, {
-			value = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
-		}, {
+		FocusNavigation = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
 			Registry = ReactModule.createElement(FocusNavigationUtilsModule.FocusNavigableSurfaceRegistry.Provider, nil, {
 				Controls = ReactModule.createElement(WorldTouchControlsContainerModule, {
 					touchInput = TouchInput,

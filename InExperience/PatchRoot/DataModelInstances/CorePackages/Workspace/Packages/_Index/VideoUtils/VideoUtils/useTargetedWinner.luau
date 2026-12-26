@@ -1,4 +1,7 @@
-﻿local VideoUtils = script:FindFirstAncestor("VideoUtils")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local VideoUtils = script:FindFirstAncestor("VideoUtils")
 local Parent = VideoUtils.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -30,7 +33,7 @@ return function(p1, p2, p3)
 			UseMemoResult.set(p1.itemFrameRef.current)
 		end
 	end)
-	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), Signal (upval), FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback (upval), SignalsModule (upval), UseMemoResult (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (upval), Frozen (upval), verdictEquals (upval)
 		local ViewportVideoAutoplayController = p1.viewportVideoAutoplayController
 		
@@ -56,7 +59,8 @@ return function(p1, p2, p3)
 		UseMemoResult,
 		if FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback then p1.videoPlaybackCoordinator else nil,
 		if FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback then p3 else nil
-	})))
+	})
+	local UseSignalStateResult = SignalsReactModule.useSignalState(UseMemoResult1)
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseSignalStateResult (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (upval), VideoEndReason (upval), p2 (copy), FFlagLuaAppEdpMediaGalleryFullScreen (upval), FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback (upval), p3 (copy), UseMemoResult (copy)
 		local ViewportVideoAutoplayController = p1.viewportVideoAutoplayController
@@ -75,12 +79,8 @@ return function(p1, p2, p3)
 			end
 			if FFlagLuaAppOneByTwoHoverIdleAutoplay then
 				ViewportVideoAutoplayController:requestWinnerPlayback(UseMemoResult.get(false), p1.requestVideoPlayback)
-				
-				return
 			else
 				p1.requestVideoPlayback(UseSignalStateResult.shouldUseDwell)
-				
-				return
 			end
 		elseif FFlagLuaAppOneByTwoHoverIdleAutoplay and ViewportVideoAutoplayController:isUserIntentWithSelectiveAutoplay() and p1.videoPlaybackCoordinator.playingVideoKey == p1.videoKey then
 			p1.cancelVideoPlayback(VideoEndReason.ExitViewport)

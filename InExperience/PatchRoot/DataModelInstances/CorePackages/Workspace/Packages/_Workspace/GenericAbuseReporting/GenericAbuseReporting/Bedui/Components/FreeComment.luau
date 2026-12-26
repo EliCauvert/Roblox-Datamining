@@ -1,4 +1,7 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -15,6 +18,11 @@ return ReactModule.memo(function(p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState("")
 	local UpdateFormFunction = UseFormDataModule().updateForm
+	local UseResult = ReactModule.useCallback(function(p2)
+		-- upvalues: UseStateResult2 (copy), UpdateFormFunction (copy), p1 (copy)
+		UseStateResult2(p2)
+		UpdateFormFunction(p1.component.formDataKey, p2)
+	end, { UpdateFormFunction, p1.component.formDataKey })
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y col gap-small",
@@ -35,11 +43,7 @@ return ReactModule.memo(function(p1)
 				placeholderText = p1.component.freeComment.placeholder,
 				backgroundColor3 = UseTokensResult.Color.Shift.Shift_100.Color3,
 				backgroundTransparency = UseTokensResult.Color.Shift.Shift_100.Transparency,
-				onUpdate = ReactModule.useCallback(function(p2)
-					-- upvalues: UseStateResult2 (copy), UpdateFormFunction (copy), p1 (copy)
-					UseStateResult2(p2)
-					UpdateFormFunction(p1.component.formDataKey, p2)
-				end, { UpdateFormFunction, p1.component.formDataKey })
+				onUpdate = UseResult
 			})
 		}),
 		ComponentSubtext = ReactModule.createElement(ComponentSubtextModule, {

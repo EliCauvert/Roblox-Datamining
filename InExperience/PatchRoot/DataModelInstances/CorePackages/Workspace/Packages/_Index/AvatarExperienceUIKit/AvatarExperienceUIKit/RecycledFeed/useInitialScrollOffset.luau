@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.ViewRecycler)
 local _ = require(script.Parent.RecycledFeedTypes)
@@ -7,7 +10,7 @@ return function(p1, p2, p3)
 	-- upvalues: ReactModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function()
 		-- upvalues: p1 (copy)
-		return if p1 == nil or p1 <= 0 then nil else p1
+		return if p1 == nil or not (p1 > 0) then nil else p1
 	end)
 	local UseRefResult = ReactModule.useRef(UseStateResult ~= nil)
 	local UseRefResult1 = ReactModule.useRef(true)
@@ -29,13 +32,11 @@ return function(p1, p2, p3)
 			task.defer(function()
 				-- upvalues: UseRefResult1 (upval), UseStateResult2_1 (upval)
 				if UseRefResult1.current then
-					UseStateResult2_1(function(p5: number): number
-						return p5 + 1
+					UseStateResult2_1(function(A: number): number
+						return A + 1
 					end)
 				end
 			end)
-			
-			return
 		end
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function(p4)
@@ -57,15 +58,18 @@ return function(p1, p2, p3)
 		local ScrollState = Current.getScrollState()
 		local Smallest = math.min(UseStateResult, ScrollState.scrollOffset + ScrollState.viewportLength)
 		
-		if ScrollState.scrollOffset < Smallest and ScrollState.scrollOffset < Current.scrollToOffset(Smallest) then
-			UseStateResult2_3(UseStateResult4 + 1)
+		if ScrollState.scrollOffset < Smallest then
+			local ScrollToOffsetResult = Current.scrollToOffset(Smallest)
 			
-			return
-		else
-			Current.scrollToOffset(UseStateResult)
-			UseRefResult.current = false
-			UseStateResult2(nil)
+			if ScrollState.scrollOffset < ScrollToOffsetResult then
+				UseStateResult2_3(UseStateResult4 + 1)
+				
+				return
+			end
 		end
+		Current.scrollToOffset(UseStateResult)
+		UseRefResult.current = false
+		UseStateResult2(nil)
 	end, {
 		UseStateResult,
 		UseStateResult3,

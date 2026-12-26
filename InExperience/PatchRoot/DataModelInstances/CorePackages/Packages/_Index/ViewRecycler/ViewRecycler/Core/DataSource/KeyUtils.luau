@@ -1,18 +1,21 @@
-﻿local ItemKeyRegistryModule = require(script.Parent.ItemKeyRegistry)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local ItemKeyRegistryModule = require(script.Parent.ItemKeyRegistry)
 
 local function validateUnique(DKeys, p1)
-	local t = {}
+	local T = {}
 	local Message: string = `{p1}: keys must be strings`
 	
-	for _, dKey in DKeys do
-		assert(type(dKey) == "string", Message)
+	for _, DKey in DKeys do
+		assert(type(DKey) == "string", Message)
 		
-		if t[dKey] ~= nil then
-			assert(false, `{p1}: duplicate key "{dKey}"`)
+		if T[DKey] ~= nil then
+			assert(false, `{p1}: duplicate key "{DKey}"`)
 		end
-		t[dKey] = true
+		T[DKey] = true
 	end
-	return t
+	return T
 end
 
 return {
@@ -21,8 +24,8 @@ return {
 		-- upvalues: ItemKeyRegistryModule (copy), validateUnique (copy)
 		local Buffer = table.create(#List)
 		
-		for i, value in List do
-			Buffer[i] = if Callback == nil then ItemKeyRegistryModule.generatedKey() else Callback(value, i)
+		for i, Value in List do
+			Buffer[i] = if Callback == nil then ItemKeyRegistryModule.generatedKey() else Callback(Value, i)
 		end
 		return Buffer, (validateUnique(Buffer, "DataSource"))
 	end

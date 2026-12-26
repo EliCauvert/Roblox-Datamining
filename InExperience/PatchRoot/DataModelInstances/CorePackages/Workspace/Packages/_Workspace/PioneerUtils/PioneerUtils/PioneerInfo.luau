@@ -1,27 +1,34 @@
-﻿local GetFStringPioneerLaunchPlaceIdFunction = require(script:FindFirstAncestor("PioneerUtils").Parent.SharedFlags).GetFStringPioneerLaunchPlaceId
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local GetFStringPioneerLaunchPlaceIdFunction = require(script:FindFirstAncestor("PioneerUtils").Parent.SharedFlags).GetFStringPioneerLaunchPlaceId
 local PioneerDataModelApiEngineFeature = game:GetEngineFeature("PioneerDataModelApi")
-local PioneerInfoModule = {
+local Module = {
 	isPioneerApp = function(): boolean
 		-- upvalues: PioneerDataModelApiEngineFeature (copy)
 		return if PioneerDataModelApiEngineFeature then game:IsPioneerApp() == true else false
 	end,
 	getPioneerSource = function()
 		-- upvalues: PioneerDataModelApiEngineFeature (copy)
-		return if PioneerDataModelApiEngineFeature then game:GetPioneerSource() else nil
+		if PioneerDataModelApiEngineFeature then
+			return game:GetPioneerSource()
+		else
+			return nil
+		end
 	end
 }
 
-function PioneerInfoModule.isDaveyBazooka()
-	-- upvalues: PioneerInfoModule (copy)
+function Module.isDaveyBazooka()
+	-- upvalues: Module (copy)
 	local Success, Result = pcall(function(): boolean
-		-- upvalues: PioneerInfoModule (upval)
-		return PioneerInfoModule.getPioneerSource() == Enum.PioneerSource.DaveyBazooka
+		-- upvalues: Module (upval)
+		return Module.getPioneerSource() == Enum.PioneerSource.DaveyBazooka
 	end)
 	
 	return Success and Result
 end
 
-function PioneerInfoModule.getPioneerRootPlaceId()
+function Module.getPioneerRootPlaceId()
 	-- upvalues: GetFStringPioneerLaunchPlaceIdFunction (copy), PioneerDataModelApiEngineFeature (copy)
 	local FStringPioneerLaunchPlaceId = GetFStringPioneerLaunchPlaceIdFunction()
 	
@@ -30,10 +37,10 @@ function PioneerInfoModule.getPioneerRootPlaceId()
 	elseif PioneerDataModelApiEngineFeature then
 		local PioneerRootPlaceId: number = game:GetPioneerRootPlaceId()
 		
-		return if type(PioneerRootPlaceId) == "number" and PioneerRootPlaceId > 0 then PioneerRootPlaceId else nil
+		return if type(PioneerRootPlaceId) == "number" and not (PioneerRootPlaceId <= 0) then PioneerRootPlaceId else nil
 	else
 		return nil
 	end
 end
 
-return PioneerInfoModule
+return Module

@@ -1,4 +1,7 @@
-﻿local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
+
+local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local CorePackages = game:GetService("CorePackages")
 local ObservableModule = require(CorePackages.Workspace.Packages.Observable)
 local VrSpatialUiModule = require(CorePackages.Workspace.Packages.VrSpatialUi)
@@ -16,13 +19,13 @@ local SpatialUIVersionTextSizeScaled = game:DefineFastInt("SpatialUIVersionTextS
 local InExperienceUIVRIXP = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).InExperienceUIVRIXP
 local FFlagSpatialUIFixMenuPanelChatExclusiveModule = require(RobloxGui.Modules.Settings.Flags.FFlagSpatialUIFixMenuPanelChatExclusive)
 local SpatialUIFixGameInviteChatExclusive = game:DefineFastFlag("SpatialUIFixGameInviteChatExclusive", false)
-local config = {
+local Data = {
 	HUB_BAR_WIDTH = InGameMenu.HubBarWidth,
 	ASPECT_RATIO = InGameMenu.HubBarWidth / InGameMenu.PageMaxHeight
 }
 local v1 = nil
 
-local function _()
+local function v19() --[[ Line: 34 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: v1 (ref), GetStyleTokensModule (copy)
 	if v1 == nil then
 		v1 = GetStyleTokensModule()
@@ -30,25 +33,25 @@ local function _()
 	return v1
 end
 
-local _ = function(p1, p2, Key, p3)
-	if p2 ~= nil then
-		p2[Key] = p1[Key]
-		p1[Key] = p3
+local function setFieldWithBackup(ClippingShield, OriginalShieldConfig, Key, PanelObject) --[[ Line: 41 | Recovered 3 calls inlined by the compiler ]]
+	if OriginalShieldConfig ~= nil then
+		OriginalShieldConfig[Key] = ClippingShield[Key]
+		ClippingShield[Key] = PanelObject
 	end
 end
 
-local _ = function(p1, p2, Key)
-	if p2 ~= nil then
-		p1[Key] = p2[Key]
+local function restoreFieldFromBackup(ClippingShield, OriginalShieldConfig, Key) --[[ Line: 54 | Recovered 3 calls inlined by the compiler ]]
+	if OriginalShieldConfig ~= nil then
+		ClippingShield[Key] = OriginalShieldConfig[Key]
 	end
 end
 
-local SettingsUIDelegateModule = {}
-SettingsUIDelegateModule.__index = SettingsUIDelegateModule
+local Module = {}
+Module.__index = Module
 
-function SettingsUIDelegateModule.new(_settingsHub)
-	-- upvalues: SettingsUIDelegateModule (copy)
-	local config = {
+function Module.new(_settingsHub)
+	-- upvalues: Module (copy)
+	local Data = {
 		_originalShieldConfig = nil,
 		_backgroundUICorner = nil,
 		_vrEnabled = false,
@@ -61,13 +64,13 @@ function SettingsUIDelegateModule.new(_settingsHub)
 		_windowsDisconnectCallbacks = {},
 		_originalVersionTextSizes = {}
 	}
-	setmetatable(config, SettingsUIDelegateModule)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function SettingsUIDelegateModule:enableVR()
-	-- upvalues: PanelType (copy), UIManager (copy), ObservableModule (copy), CreateFunction (copy), ThemeModule (copy), CorePackages (copy), RobloxGui (copy)
+function Module:enableVR()
+	-- upvalues: PanelType (copy), UIManager (copy), ObservableModule (copy), CreateFunction (copy), ThemeModule (copy), CorePackages (copy), RobloxGui (copy), setFieldWithBackup (copy)
 	local UI = UIManager.getInstance():createUI({
 		panelType = PanelType.MoreMenu,
 		screenGuiProps = {
@@ -90,27 +93,15 @@ function SettingsUIDelegateModule:enableVR()
 	self._originalShieldConfig = {}
 	local ClippingShield = self._settingsHub.ClippingShield
 	local OriginalShieldConfig = self._originalShieldConfig
-	
-	if OriginalShieldConfig ~= nil then
-		OriginalShieldConfig.Parent = ClippingShield.Parent
-		ClippingShield.Parent = PanelObject
-	end
+	setFieldWithBackup(ClippingShield, OriginalShieldConfig, "Parent", PanelObject)
 	local ClippingShield1 = self._settingsHub.ClippingShield
 	local OriginalShieldConfig1 = self._originalShieldConfig
 	local _UDim2 = UDim2.new(1, 0, 1, 0)
-	
-	if OriginalShieldConfig1 ~= nil then
-		OriginalShieldConfig1.Size = ClippingShield1.Size
-		ClippingShield1.Size = _UDim2
-	end
+	setFieldWithBackup(ClippingShield1, OriginalShieldConfig1, "Size", _UDim2)
 	local ClippingShield2 = self._settingsHub.ClippingShield
 	local OriginalShieldConfig2 = self._originalShieldConfig
 	local _UDim21 = UDim2.new(0, 0, 0, 0)
-	
-	if OriginalShieldConfig2 ~= nil then
-		OriginalShieldConfig2.Position = ClippingShield2.Position
-		ClippingShield2.Position = _UDim21
-	end
+	setFieldWithBackup(ClippingShield2, OriginalShieldConfig2, "Position", _UDim21)
 	if self._settingsHub.DarkenBackground then
 		self._backgroundUICorner = CreateFunction("UICorner")({
 			CornerRadius = ThemeModule.MenuContainerCornerRadius,
@@ -137,7 +128,7 @@ function SettingsUIDelegateModule:enableVR()
 	self:setVersionTextSize()
 end
 
-function SettingsUIDelegateModule:isInputEventNeededBySettings(p1, p2, Input): boolean
+function Module:isInputEventNeededBySettings(p1, p2, Input): boolean
 	-- upvalues: RobloxGui (copy)
 	if self._vrEnabled then
 		if self._userGui == nil then
@@ -157,27 +148,18 @@ function SettingsUIDelegateModule:isInputEventNeededBySettings(p1, p2, Input): b
 	return false
 end
 
-function SettingsUIDelegateModule:disableVR()
-	-- upvalues: UIManager (copy), PanelType (copy)
+function Module:disableVR()
+	-- upvalues: UIManager (copy), PanelType (copy), restoreFieldFromBackup (copy)
 	if not self._vrEnabled then return end
 	local ClippingShield = self._settingsHub.ClippingShield
 	local OriginalShieldConfig = self._originalShieldConfig
-	
-	if OriginalShieldConfig ~= nil then
-		ClippingShield.Parent = OriginalShieldConfig.Parent
-	end
+	restoreFieldFromBackup(ClippingShield, OriginalShieldConfig, "Parent")
 	local ClippingShield1 = self._settingsHub.ClippingShield
 	local OriginalShieldConfig1 = self._originalShieldConfig
-	
-	if OriginalShieldConfig1 ~= nil then
-		ClippingShield1.Size = OriginalShieldConfig1.Size
-	end
+	restoreFieldFromBackup(ClippingShield1, OriginalShieldConfig1, "Size")
 	local ClippingShield2 = self._settingsHub.ClippingShield
 	local OriginalShieldConfig2 = self._originalShieldConfig
-	
-	if OriginalShieldConfig2 ~= nil then
-		ClippingShield2.Position = OriginalShieldConfig2.Position
-	end
+	restoreFieldFromBackup(ClippingShield2, OriginalShieldConfig2, "Position")
 	self._originalShieldConfig = nil
 	
 	if self._backgroundUICorner then
@@ -194,21 +176,21 @@ function SettingsUIDelegateModule:disableVR()
 	self._vrEnabled = false
 end
 
-function SettingsUIDelegateModule:getAspectRatio()
-	-- upvalues: UIManager (copy), PanelType (copy), config (copy)
+function Module:getAspectRatio()
+	-- upvalues: UIManager (copy), PanelType (copy), Data (copy)
 	if self._vrEnabled then
 		local PanelSizeInPixel = UIManager.getInstance():getPanelSizeInPixel(PanelType.MoreMenu)
 		
 		return PanelSizeInPixel.X / PanelSizeInPixel.Y
 	else
-		return config.ASPECT_RATIO
+		return Data.ASPECT_RATIO
 	end
 end
 
-function SettingsUIDelegateModule:getHubBarSize()
-	-- upvalues: ThemeModule (copy), UIManager (copy), PanelType (copy), config (copy)
+function Module:getHubBarSize()
+	-- upvalues: ThemeModule (copy), UIManager (copy), PanelType (copy), Data (copy)
 	if not self._vrEnabled then
-		return config.HUB_BAR_WIDTH
+		return Data.HUB_BAR_WIDTH
 	end
 	local HubPaddingResult = ThemeModule.HubPadding()
 	local NewOffset = 0
@@ -222,7 +204,7 @@ function SettingsUIDelegateModule:getHubBarSize()
 	return UIManager.getInstance():getPanelSizeInPixel(PanelType.MoreMenu).X - NewOffset
 end
 
-function SettingsUIDelegateModule.getMenuContainerPositionOverride(p1)
+function Module.getMenuContainerPositionOverride(p1)
 	return if p1._vrEnabled then {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(0.5, 0, 0.5, 0),
@@ -231,32 +213,29 @@ function SettingsUIDelegateModule.getMenuContainerPositionOverride(p1)
 	} else nil
 end
 
-function SettingsUIDelegateModule.getFullScreenSize(p1)
+function Module.getFullScreenSize(p1)
 	-- upvalues: UIManager (copy), PanelType (copy), RobloxGui (copy)
 	return if p1._vrEnabled then UIManager.getInstance():getPanelSizeInPixel(PanelType.MoreMenu).Y else RobloxGui.AbsoluteSize.y
 end
 
-function SettingsUIDelegateModule:getDarkBackgroundTheme()
-	-- upvalues: v1 (ref), GetStyleTokensModule (copy), SpatialUIDarkenBackgroundTransparency (copy), ThemeModule (copy)
+function Module:getDarkBackgroundTheme()
+	-- upvalues: v1 (ref), GetStyleTokensModule (copy), SpatialUIDarkenBackgroundTransparency (copy), ThemeModule (copy), v19 (copy)
 	if not self._vrEnabled then
 		return {
 			Color = ThemeModule.color("DarkenBackground"),
 			Transparency = ThemeModule.transparency("DarkenBackground")
 		}
 	end
-	if v1 == nil then
-		v1 = GetStyleTokensModule()
-	end
 	return {
-		Color = v1.Color.OverMedia.OverMedia_100.Color3,
+		Color = v19().Color.OverMedia.OverMedia_100.Color3,
 		Transparency = math.min(math.max(SpatialUIDarkenBackgroundTransparency, 0), 100) / 100
 	}
 end
 
-function SettingsUIDelegateModule.updatePanelVisibility(p1, p2)
+function Module.updatePanelVisibility(p1, p2)
 	-- upvalues: InExperienceUIVRIXP (copy), FFlagSpatialUIFixMenuPanelChatExclusiveModule (copy), ChatSelectorModule (copy), PanelType (copy)
-	for _, windowsVisibilityValue in p1._windowsVisibilityValues do
-		if windowsVisibilityValue then
+	for _, WindowsVisibilityValue in p1._windowsVisibilityValues do
+		if WindowsVisibilityValue then
 			if InExperienceUIVRIXP:isMovePanelToCenter() and FFlagSpatialUIFixMenuPanelChatExclusiveModule then
 				ChatSelectorModule:HideTemp(PanelType.MoreMenu, true)
 			end
@@ -330,7 +309,7 @@ local function v23(Callback)
 	end
 end
 
-function SettingsUIDelegateModule:connectWindowsVisibility(NewResult)
+function Module:connectWindowsVisibility(NewResult)
 	-- upvalues: v22 (copy), v23 (copy)
 	local function v54(p3, p4)
 		-- upvalues: self (copy), NewResult (copy)
@@ -338,7 +317,7 @@ function SettingsUIDelegateModule:connectWindowsVisibility(NewResult)
 		self:updatePanelVisibility(NewResult)
 	end
 	
-	for _, value in {
+	for _, Value in {
 		function(Callback)
 			-- upvalues: self (copy)
 			local SettingsShowSignalConnection = self._settingsHub.SettingsShowSignal:connect(function(p3)
@@ -357,23 +336,23 @@ function SettingsUIDelegateModule:connectWindowsVisibility(NewResult)
 		v22,
 		v23
 	} do
-		table.insert(self._windowsDisconnectCallbacks, (value(v54)))
+		table.insert(self._windowsDisconnectCallbacks, (Value(v54)))
 	end
 end
 
-function SettingsUIDelegateModule:disconnectWindowsVisibility()
-	for _, windowsDisconnectCallback in self._windowsDisconnectCallbacks do
-		windowsDisconnectCallback()
+function Module:disconnectWindowsVisibility()
+	for _, WindowsDisconnectCallback in self._windowsDisconnectCallbacks do
+		WindowsDisconnectCallback()
 	end
 	self._windowsDisconnectCallbacks = {}
 	self._windowsVisibilityValues = {}
 end
 
-function SettingsUIDelegateModule:isOpenCloseAnimationAllowed(): boolean
+function Module:isOpenCloseAnimationAllowed(): boolean
 	return not self._vrEnabled
 end
 
-function SettingsUIDelegateModule:getMenuContainerExtraSpace()
+function Module:getMenuContainerExtraSpace()
 	if self._vrEnabled then
 		local MenuContainerPadding = self._settingsHub.MenuContainerPadding
 		
@@ -383,35 +362,33 @@ function SettingsUIDelegateModule:getMenuContainerExtraSpace()
 	end
 end
 
-local _ = function(Label)
+local function refreshVersionTextLabelSize(Label) --[[ Line: 367 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: CoreScriptVersionEnabledEngineFeature (copy)
 	local _UDim2 = UDim2.new(0.2, -6, 1, 0)
 	Label.Size = if CoreScriptVersionEnabledEngineFeature then UDim2.new(0, Label.TextBounds.X + 6, 1, 0) else _UDim2
 end
 
-function SettingsUIDelegateModule:setVersionTextSize()
-	-- upvalues: ThemeModule (copy), SpatialUIVersionTextSizeScaled (copy), CoreScriptVersionEnabledEngineFeature (copy)
+function Module:setVersionTextSize()
+	-- upvalues: ThemeModule (copy), SpatialUIVersionTextSizeScaled (copy), CoreScriptVersionEnabledEngineFeature (copy), refreshVersionTextLabelSize (copy)
 	for _, Label in self._settingsHub.VersionContainer:GetChildren() do
 		if Label:IsA("TextLabel") then
 			self._originalVersionTextSizes[Label] = Label.TextSize
 			Label.TextSize = ThemeModule.textSize(SpatialUIVersionTextSizeScaled / 100)
-			local _UDim2 = UDim2.new(0.2, -6, 1, 0)
-			Label.Size = if CoreScriptVersionEnabledEngineFeature then UDim2.new(0, Label.TextBounds.X + 6, 1, 0) else _UDim2
+			refreshVersionTextLabelSize(Label)
 		end
 	end
 end
 
-function SettingsUIDelegateModule:restoreVersionTextSize()
-	-- upvalues: CoreScriptVersionEnabledEngineFeature (copy)
+function Module:restoreVersionTextSize()
+	-- upvalues: CoreScriptVersionEnabledEngineFeature (copy), refreshVersionTextLabelSize (copy)
 	for _, Label in self._settingsHub.VersionContainer:GetChildren() do
 		if Label:IsA("TextLabel") and self._originalVersionTextSizes[Label] then
 			Label.TextSize = self._originalVersionTextSizes[Label]
-			local _UDim2 = UDim2.new(0.2, -6, 1, 0)
-			Label.Size = if CoreScriptVersionEnabledEngineFeature then UDim2.new(0, Label.TextBounds.X + 6, 1, 0) else _UDim2
+			refreshVersionTextLabelSize(Label)
 			self._originalVersionTextSizes[Label] = nil
 		end
 	end
 	self._originalVersionTextSizes = {}
 end
 
-return SettingsUIDelegateModule
+return Module

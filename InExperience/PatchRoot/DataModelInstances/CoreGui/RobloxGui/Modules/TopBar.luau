@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
@@ -18,11 +21,12 @@ local RoactModule = require(CorePackages.Packages.Roact)
 local RoduxModule = require(CorePackages.Packages.Rodux)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local SignalsModule = if FFlagBuildExperienceInGameShell then require(CorePackages.Packages.Signals) else nil
+local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local ColorMode = require(CorePackages.Packages.Foundation).Enums.ColorMode
 local UniversalAppPolicyModule = require(CorePackages.Workspace.Packages.UniversalAppPolicy)
 local RoactAppPolicy = UniversalAppPolicyModule.RoactAppPolicy
 local AppFeaturePolicies = UniversalAppPolicyModule.AppFeaturePolicies
-local Constants = require(CorePackages.Packages.UIBlox).App.Style.Constants
+local Constants = UIBloxModule.App.Style.Constants
 local DisplayModule = require(CorePackages.Workspace.Packages.Display)
 local UiModeStyleProvider = require(CorePackages.Workspace.Packages.Style).UiModeStyleProvider
 local VoiceStateContextModule = require(RobloxGui.Modules.VoiceChat.VoiceStateContext)
@@ -39,8 +43,9 @@ if EnabledResult then
 end
 local ConstantsModule = require(script.Constants)
 local MenuNavigationPromptTokenMapperModule = require(script.TokenMappers.MenuNavigationPromptTokenMapper)
+local CoreGuiCommonModule = require(CorePackages.Workspace.Packages.CoreGuiCommon)
 local FFlagTopBarSignalizeSetCores = require(CorePackages.Workspace.Packages.InExperienceTopBar).Flags.FFlagTopBarSignalizeSetCores
-local FFlagTopBarSignalizeMenuOpen = require(CorePackages.Workspace.Packages.CoreGuiCommon).Flags.FFlagTopBarSignalizeMenuOpen
+local FFlagTopBarSignalizeMenuOpen = CoreGuiCommonModule.Flags.FFlagTopBarSignalizeMenuOpen
 local FFlagTopBarDeprecateGameInfoRoduxModule = require(script.Flags.FFlagTopBarDeprecateGameInfoRodux)
 local FFlagTopBarDeprecateGamepadNavigationDialogRoduxModule = require(script.Flags.FFlagTopBarDeprecateGamepadNavigationDialogRodux)
 local CoreScriptsErrorBoundaryModule = require(CorePackages.Workspace.Packages.CoreScriptsErrorBoundary)
@@ -71,7 +76,7 @@ if EnabledResult then
 			GuiService:SetGlobalGuiInset(GuiInset.left, GuiInset.top, GuiInset.right, GuiInset.bottom)
 		end)
 	else
-		(function()
+		local function SetGlobalGuiInset()
 			-- upvalues: GuiService (copy), ConstantsModule (copy), DisplayModule (copy)
 			local GuiInset, GuiInset2 = GuiService:GetGuiInset()
 			GuiService:SetGlobalGuiInset(GuiInset.X, ConstantsModule.ApplyDisplayScale(ConstantsModule.TopBarHeight), GuiInset2.X, GuiInset2.Y)
@@ -81,7 +86,9 @@ if EnabledResult then
 				right = GuiInset2.X,
 				bottom = GuiInset2.Y
 			})
-		end)()
+		end
+		
+		SetGlobalGuiInset()
 	end
 end
 local TopBarAppModule = if FFlagTopBarRefactor then require(script.ComponentsV2.TopBarApp) else require(script.Components.TopBarApp)
@@ -100,12 +107,12 @@ local FFlagAddMenuNavigationToggleDialog = SharedFlagsModule.FFlagAddMenuNavigat
 local FFlagGamepadNavigationDialogABTestModule = require(script.Flags.FFlagGamepadNavigationDialogABTest)
 local GetFFlagEnableCrossExpVoiceFunction = SharedFlagsModule.GetFFlagEnableCrossExpVoice
 local Component = CrossExperienceVoiceModule.Component
-local FTUX = RobloxGui.Modules.FTUX
-local GetFFlagEnableVRFTUXExperienceModule = require(FTUX.Flags.GetFFlagEnableVRFTUXExperience)
-local GetFFlagDebugEnableVRFTUXExperienceInStudioModule = require(FTUX.Flags.GetFFlagDebugEnableVRFTUXExperienceInStudio)
-local PlatformEnumModule = require(FTUX.Enums.PlatformEnum)
-local IsFTUXExperienceModule = require(FTUX.Utility.IsFTUXExperience)
-local FTUXModule = require(script.Parent.FTUX)
+local Ftux = RobloxGui.Modules.FTUX
+local GetFFlagEnableVRFTUXExperienceModule = require(Ftux.Flags.GetFFlagEnableVRFTUXExperience)
+local GetFFlagDebugEnableVRFTUXExperienceInStudioModule = require(Ftux.Flags.GetFFlagDebugEnableVRFTUXExperienceInStudio)
+local PlatformEnumModule = require(Ftux.Enums.PlatformEnum)
+local IsFTUXExperienceModule = require(Ftux.Utility.IsFTUXExperience)
+local FtuxModule = require(script.Parent.FTUX)
 local IsRunningInStudioFunction = require(CorePackages.Workspace.Packages.AppCommonLib).isRunningInStudio
 local IsSpatialFunction = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
 local ConnectToIsSpatialChangedFunction = require(CorePackages.Workspace.Packages.AppCommonLib).connectToIsSpatialChanged
@@ -134,8 +141,8 @@ if FFlagBuildExperienceInGameShell then
 	Module._disposeGlobalGuiInsetEffect = Effect
 end
 function Module.new()
-	-- upvalues: Module (copy), GlobalConfigModule (copy), RoactModule (copy), TenFootInterfaceModule (copy), EnabledResult (copy), GuiService (copy), ConstantsModule (copy), FFlagEnablePlaytestModeUnibar (copy), RoduxModule (copy), ReducerModule (copy), FFlagTopBarSignalizeSetCores (copy), RegisterSetCoresModule (copy), FFlagTopBarDeprecateChatRoduxModule (copy), GetCanChatModule (copy), FFlagTopBarDeprecateGameInfoRoduxModule (copy), GetGameNameModule (copy), GetFFlagDebugEnableVRFTUXExperienceInStudioModule (copy), IsRunningInStudioFunction (copy), FTUXModule (copy), PlatformEnumModule (copy), GetFFlagEnableVRFTUXExperienceModule (copy), IsFTUXExperienceModule (copy), IsNewInGameMenuEnabledModule (copy), RobloxGui (copy), FFlagTopBarDeprecateDisplayOptionsRoduxModule (copy), SetSmallTouchDeviceModule (copy), UtilityModule (copy), ColorMode (copy), Constants (copy), UiModeStyleProvider (copy), FFlagStudioDeviceSimVRSwitchFixes (copy), SpatialRemountGate (copy), TopBarAppModule (copy), FFlagAddMenuNavigationToggleDialog (copy), FFlagGamepadNavigationDialogABTestModule (copy), DesignTokenProvider (copy), MenuNavigationPromptTokenMapperModule (copy), ServiceModule (ref), FFlagAddTopBarScrimModule (copy), ReactModule (copy), TopBarScrimModule (ref), RoactRoduxModule (copy), RoactAppPolicy (copy), AppFeaturePolicies (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), RoactAppExperimentModule (copy), IXPService (copy), GetFFlagEnableCrossExpVoiceFunction (copy), Component (copy), ReactSceneUnderstandingModule (copy), VoiceStateContextModule (copy), FFlagCoreScriptsReactTreeCrashCounter (copy), CoreScriptsErrorBoundary (copy), Surfaces (copy), CorePackages (copy), CoreGui (copy), ShouldSkipHistoricalMessageFunction (copy), UpdateUnreadMessagesBadgeModule (copy), FFlagTopBarDeprecateGamepadNavigationDialogRoduxModule (copy)
-	local self = setmetatable({}, Module)
+	-- upvalues: Module (copy), GlobalConfigModule (copy), RoactModule (copy), TenFootInterfaceModule (copy), EnabledResult (copy), GuiService (copy), ConstantsModule (copy), FFlagEnablePlaytestModeUnibar (copy), RoduxModule (copy), ReducerModule (copy), FFlagTopBarSignalizeSetCores (copy), RegisterSetCoresModule (copy), FFlagTopBarDeprecateChatRoduxModule (copy), GetCanChatModule (copy), FFlagTopBarDeprecateGameInfoRoduxModule (copy), GetGameNameModule (copy), GetFFlagDebugEnableVRFTUXExperienceInStudioModule (copy), IsRunningInStudioFunction (copy), FtuxModule (copy), PlatformEnumModule (copy), GetFFlagEnableVRFTUXExperienceModule (copy), IsFTUXExperienceModule (copy), IsNewInGameMenuEnabledModule (copy), RobloxGui (copy), FFlagTopBarDeprecateDisplayOptionsRoduxModule (copy), SetSmallTouchDeviceModule (copy), UtilityModule (copy), ColorMode (copy), Constants (copy), UiModeStyleProvider (copy), FFlagStudioDeviceSimVRSwitchFixes (copy), SpatialRemountGate (copy), TopBarAppModule (copy), FFlagAddMenuNavigationToggleDialog (copy), FFlagGamepadNavigationDialogABTestModule (copy), DesignTokenProvider (copy), MenuNavigationPromptTokenMapperModule (copy), ServiceModule (ref), FFlagAddTopBarScrimModule (copy), ReactModule (copy), TopBarScrimModule (ref), RoactRoduxModule (copy), RoactAppPolicy (copy), AppFeaturePolicies (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), RoactAppExperimentModule (copy), IXPService (copy), GetFFlagEnableCrossExpVoiceFunction (copy), Component (copy), ReactSceneUnderstandingModule (copy), VoiceStateContextModule (copy), FFlagCoreScriptsReactTreeCrashCounter (copy), CoreScriptsErrorBoundary (copy), Surfaces (copy), CorePackages (copy), CoreGui (copy), ShouldSkipHistoricalMessageFunction (copy), UpdateUnreadMessagesBadgeModule (copy), FFlagTopBarDeprecateGamepadNavigationDialogRoduxModule (copy)
+	local Meta = setmetatable({}, Module)
 	
 	if GlobalConfigModule.propValidation then
 		RoactModule.setGlobalConfig({ propValidation = true })
@@ -149,30 +156,30 @@ function Module.new()
 	if FFlagEnablePlaytestModeUnibar then
 		require(script.initPlaytestMode)()
 	end
-	self.store = RoduxModule.Store.new(ReducerModule, nil, { RoduxModule.thunkMiddleware })
+	Meta.store = RoduxModule.Store.new(ReducerModule, nil, { RoduxModule.thunkMiddleware })
 	
 	if not FFlagTopBarSignalizeSetCores then
-		RegisterSetCoresModule(self.store)
+		RegisterSetCoresModule(Meta.store)
 	end
 	if not FFlagTopBarDeprecateChatRoduxModule then
-		self.store:dispatch(GetCanChatModule)
+		Meta.store:dispatch(GetCanChatModule)
 	end
 	if not FFlagTopBarDeprecateGameInfoRoduxModule then
-		self.store:dispatch(GetGameNameModule)
+		Meta.store:dispatch(GetGameNameModule)
 	end
 	if GetFFlagDebugEnableVRFTUXExperienceInStudioModule() and IsRunningInStudioFunction() then
-		FTUXModule.mountFtuxMenu(PlatformEnumModule.QuestVR)
+		FtuxModule.mountFtuxMenu(PlatformEnumModule.QuestVR)
 	end
 	if GetFFlagEnableVRFTUXExperienceModule() and IsFTUXExperienceModule(PlatformEnumModule.QuestVR) then
-		FTUXModule.mountFtuxMenu(PlatformEnumModule.QuestVR)
+		FtuxModule.mountFtuxMenu(PlatformEnumModule.QuestVR)
 	end
 	if IsNewInGameMenuEnabledModule() then
 		require(RobloxGui.Modules.InGameMenuInit).mountInGameMenu()
 	end
 	if not FFlagTopBarDeprecateDisplayOptionsRoduxModule then
 		coroutine.wrap(function()
-			-- upvalues: self (copy), SetSmallTouchDeviceModule (upval), UtilityModule (upval)
-			self.store:dispatch(SetSmallTouchDeviceModule(UtilityModule:IsSmallTouchScreen()))
+			-- upvalues: Meta (copy), SetSmallTouchDeviceModule (upval), UtilityModule (upval)
+			Meta.store:dispatch(SetSmallTouchDeviceModule(UtilityModule:IsSmallTouchScreen()))
 		end)()
 	end
 	local Style = {
@@ -196,44 +203,40 @@ function Module.new()
 			}
 		}, { TopBarApp = Element })
 	end
-	self.root = RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = self.store }, {
+	local ScreenGui = ServiceModule and (FFlagAddTopBarScrimModule and ReactModule.createElement("ScreenGui", {
+		IgnoreGuiInset = true,
+		DisplayOrder = -2,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	}, {
+		TopBarScrim = ReactModule.createElement(TopBarScrimModule)
+	}))
+	Meta.root = RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = Meta.store }, {
 		PolicyProvider = RoactModule.createElement(RoactAppPolicy.Provider, { policy = { AppFeaturePolicies } }, (wrapWithUiModeStyleProvider({
 			LocalizationProvider = RoactModule.createElement(LocalizationProvider, {
 				localization = Localization.new(LocalizationService.RobloxLocaleId)
 			}, {
 				ExperimentProvider = RoactModule.createFragment({
-					RoactAppExperimentProvider = RoactModule.createElement(RoactAppExperimentModule.Provider, { value = IXPService }, {
-						TopBarApp = Element,
-						TopBarScrim = ServiceModule and (FFlagAddTopBarScrimModule and ReactModule.createElement("ScreenGui", {
-							IgnoreGuiInset = true,
-							DisplayOrder = -2,
-							ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-						}, {
-							TopBarScrim = ReactModule.createElement(TopBarScrimModule)
-						}))
-					}),
+					RoactAppExperimentProvider = RoactModule.createElement(RoactAppExperimentModule.Provider, { value = IXPService }, { TopBarApp = Element, TopBarScrim = ScreenGui }),
 					CrossExperienceVoice = GetFFlagEnableCrossExpVoiceFunction() and RoactModule.createElement(Component) or nil
 				})
 			})
 		})))
 	})
-	self.root = RoactModule.createElement(ReactSceneUnderstandingModule.SceneAnalysisProvider, nil, self.root)
-	self.root = RoactModule.createElement(VoiceStateContextModule.Provider, nil, self.root)
-	self.root = RoactModule.createElement("Folder", { Name = "TopBarApp" }, self.root)
+	Meta.root = RoactModule.createElement(ReactSceneUnderstandingModule.SceneAnalysisProvider, nil, Meta.root)
+	Meta.root = RoactModule.createElement(VoiceStateContextModule.Provider, nil, Meta.root)
+	Meta.root = RoactModule.createElement("Folder", { Name = "TopBarApp" }, Meta.root)
 	
 	if FFlagCoreScriptsReactTreeCrashCounter then
-		self.root = RoactModule.createElement(CoreScriptsErrorBoundary, { surface = Surfaces.TopBar }, self.root)
+		Meta.root = RoactModule.createElement(CoreScriptsErrorBoundary, { surface = Surfaces.TopBar }, Meta.root)
 	end
 	if not require(CorePackages.Workspace.Packages.BuildExperiencePlaytestLaunch.teamCreateUtils).isViewer() then
-		self.element = RoactModule.mount(self.root, CoreGui, "TopBar")
+		Meta.element = RoactModule.mount(Meta.root, CoreGui, "TopBar")
 	end
 	if not FFlagTopBarDeprecateChatRoduxModule then
 		game:GetService("TextChatService").MessageReceived:Connect(function(TextChatMessage)
-			-- upvalues: ShouldSkipHistoricalMessageFunction (upval), self (copy), UpdateUnreadMessagesBadgeModule (upval)
+			-- upvalues: ShouldSkipHistoricalMessageFunction (upval), Meta (copy), UpdateUnreadMessagesBadgeModule (upval)
 			if not ShouldSkipHistoricalMessageFunction(TextChatMessage) then
-				self.store:dispatch(UpdateUnreadMessagesBadgeModule(1))
-				
-				return
+				Meta.store:dispatch(UpdateUnreadMessagesBadgeModule(1))
 			end
 		end)
 	end
@@ -241,7 +244,7 @@ function Module.new()
 		local UserInputService = game:GetService("UserInputService")
 		local Connection = nil
 		
-		local function disconnectGamepadConnected()
+		local function disconnectGamepadConnected() --[[ Line: 333 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Connection (ref)
 			if Connection then
 				Connection:Disconnect()
@@ -250,29 +253,23 @@ function Module.new()
 		end
 		
 		if UserInputService:GetGamepadConnected(Enum.UserInputType.Gamepad1) then
-			self:setGamepadNavigationDialogOpen(true)
+			Meta:setGamepadNavigationDialogOpen(true)
 		else
 			Connection = UserInputService.GamepadConnected:Connect(function()
-				-- upvalues: self (copy), Connection (ref)
-				self:setGamepadNavigationDialogOpen(true)
-				
-				if Connection then
-					Connection:Disconnect()
-					Connection = nil
-				end
+				-- upvalues: Meta (copy), Connection (ref), disconnectGamepadConnected (copy)
+				Meta:setGamepadNavigationDialogOpen(true)
+				disconnectGamepadConnected()
 			end)
 		end
 		GuiService:GetPropertyChangedSignal("MenuIsOpen"):Connect(disconnectGamepadConnected)
 	end
-	return self
+	return Meta
 end
 
 function Module:setInspectMenuOpen(p1)
 	-- upvalues: FFlagTopBarSignalizeMenuOpen (copy), SetInspectMenuOpenModule (copy)
 	if not FFlagTopBarSignalizeMenuOpen then
 		self.store:dispatch(SetInspectMenuOpenModule(p1))
-		
-		return
 	end
 end
 

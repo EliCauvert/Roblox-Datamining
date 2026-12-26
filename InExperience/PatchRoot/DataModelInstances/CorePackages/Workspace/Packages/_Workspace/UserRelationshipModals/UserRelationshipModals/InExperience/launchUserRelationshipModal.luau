@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local UserRelationshipModals = script:FindFirstAncestor("UserRelationshipModals")
 local Parent = UserRelationshipModals.Parent
@@ -13,11 +16,11 @@ local ReactRobloxModule = require(Parent.ReactRoblox)
 local RoduxModule = require(Parent.Rodux)
 local RoactRoduxModule = require(Parent.RoactRodux)
 local InstallReducerModule = require(UserRelationshipModals.Rodux.installReducer)
-local RODUXKEYModule = require(UserRelationshipModals.Rodux.RODUX_KEY)
+local RoduxKeyModule = require(UserRelationshipModals.Rodux.RODUX_KEY)
 
 local function createRoduxStore()
-	-- upvalues: RoduxModule (copy), RODUXKEYModule (copy), InstallReducerModule (copy)
-	return RoduxModule.Store.new(RoduxModule.combineReducers({ [RODUXKEYModule] = InstallReducerModule() }), nil, { RoduxModule.thunkMiddleware })
+	-- upvalues: RoduxModule (copy), RoduxKeyModule (copy), InstallReducerModule (copy)
+	return RoduxModule.Store.new(RoduxModule.combineReducers({ [RoduxKeyModule] = InstallReducerModule() }), nil, { RoduxModule.thunkMiddleware })
 end
 
 return function(p1, Tbl)
@@ -42,16 +45,15 @@ return function(p1, Tbl)
 			UserRelationshipModal:Destroy()
 		end
 		
-		ReactRobloxModule.createRoot(UserRelationshipModalOverlay):render((ReactModule.createElement(LocalizationProvider, {
+		local NewResult = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
+		local Element = ReactModule.createElement(LocalizationProvider, {
 			localization = Localization.new(LocalizationService.RobloxLocaleId)
 		}, {
 			FoundationProvider = ReactModule.createElement(FoundationProvider, {
 				colorMode = FoundationModule.Enums.ColorMode.Dark,
 				overlayGui = UserRelationshipModalOverlay
 			}, {
-				FocusNavigationProvider = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, {
-					value = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
-				}, {
+				FocusNavigationProvider = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
 					FocusNavigationRegistryProvider = ReactModule.createElement(Provider, nil, {
 						StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = createRoduxStore() }, {
 							UserRelationshipModal = ReactModule.createElement(p1, Copy, {})
@@ -59,8 +61,7 @@ return function(p1, Tbl)
 					})
 				})
 			})
-		})))
-		
-		return
+		})
+		ReactRobloxModule.createRoot(UserRelationshipModalOverlay):render(Element)
 	end
 end

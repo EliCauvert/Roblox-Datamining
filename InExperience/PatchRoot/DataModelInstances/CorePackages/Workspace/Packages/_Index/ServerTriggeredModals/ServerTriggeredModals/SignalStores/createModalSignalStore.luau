@@ -1,4 +1,7 @@
-﻿local ServerTriggeredModals = script:FindFirstAncestor("ServerTriggeredModals")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local ServerTriggeredModals = script:FindFirstAncestor("ServerTriggeredModals")
 local Parent = ServerTriggeredModals.Parent
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.ServerDrivenUi)
@@ -6,11 +9,11 @@ local _ = require(ServerTriggeredModals.EntryPoint)
 
 return function()
 	-- upvalues: SignalsModule (copy)
-	local t = {}
+	local T = {}
 	
 	local function getOrCreateEntry(Key)
-		-- upvalues: t (copy), SignalsModule (upval)
-		local Entry = t[Key]
+		-- upvalues: T (copy), SignalsModule (upval)
+		local Entry = T[Key]
 		
 		if Entry == nil then
 			local Signal, Signal2 = SignalsModule.createSignal(nil)
@@ -21,7 +24,7 @@ return function()
 				hasShown = { get = Signal1, set = Signal2_1 },
 				primaryHandlerClaimed = { get = Signal3, set = Signal2_2 }
 			}
-			t[Key] = Entry
+			T[Key] = Entry
 		end
 		return Entry
 	end

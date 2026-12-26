@@ -1,11 +1,14 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local SocialLibrariesModule = require(AppChat.SocialLibraries)
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local Warning = SocialLibrariesModule.Components.AlertViews.Warning
-local config = {
+local Config = {
 	titleText = "Placeholder title",
 	bodyText = "Placeholder body",
 	cancelText = "TempCancel",
@@ -22,8 +25,8 @@ local config = {
 }
 
 function RemoveUserDialog(p1)
-	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), Warning (copy)
-	return ReactModule.createElement(Warning, (CryoModule.Dictionary.join(config, p1)))
+	-- upvalues: CryoModule (copy), Config (copy), ReactModule (copy), Warning (copy)
+	return ReactModule.createElement(Warning, (CryoModule.Dictionary.join(Config, p1)))
 end
 
 return RemoveUserDialog

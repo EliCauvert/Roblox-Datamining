@@ -1,4 +1,7 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local _ = require(Parent.CollectionViews)
 local TutilsModule = require(Parent.tutils)
@@ -40,35 +43,35 @@ return {
 		if List == nil then
 			return Frozen, 0
 		end
-		local v1 = 0
+		local A = 0
 		
 		for i in List do
-			if v1 < i then
-				v1 = i
+			if A < i then
+				A = i
 			end
 		end
-		if v1 == 0 then
+		if A == 0 then
 			return Frozen, 0
 		end
 		local List1 = {}
 		
-		for i1 = 1, v1 do
-			local Entry = List[i1] or {}
-			for i2 = 1, p1 do
-				local Entry1: number = Entry[i2]
+		for i = 1, A do
+			local Item = List[i] or {}
+			for i1 = 1, p1 do
+				local ItemEntry: number = Item[i1]
 				
-				if Entry1 == nil or Entry1 <= 0 then
-					table.insert(List1, {})
-				else
+				if ItemEntry ~= nil and ItemEntry > 0 then
 					table.insert(List1, {
-						item = p2[Entry1],
-						realIndex = Entry1,
-						spanOverride = if p3 == nil then nil else getSpanConfigAt(p3, Entry1)
+						item = p2[ItemEntry],
+						realIndex = ItemEntry,
+						spanOverride = if p3 == nil then nil else getSpanConfigAt(p3, ItemEntry)
 					})
+				else
+					table.insert(List1, {})
 				end
 			end
 		end
-		return List1, v1
+		return List1, A
 	end,
 	cellsEqual = function(List, p4): boolean
 		-- upvalues: TutilsModule (copy)
@@ -81,8 +84,8 @@ return {
 		if #List ~= #p4 then
 			return false
 		end
-		for i, value in List do
-			if not TutilsModule.shallowEqual(value, p4[i]) then
+		for i, Value in List do
+			if not TutilsModule.shallowEqual(Value, p4[i]) then
 				return false
 			end
 		end

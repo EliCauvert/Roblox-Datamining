@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local Parent = script.Parent.Parent
 local ReactModule = require(Parent.React)
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -8,32 +11,32 @@ local FFlagLuaAppDerivedStackAndSwitchState = require(Parent.SharedFlags).FFlagL
 local ViewStateModule = require(script.Parent.ViewState)
 local _ = require(script.Parent.types)
 
-local function RouteViewStatesReducer(Tbl, p1)
+local function RouteViewStatesReducer(Tbl, SetClosingInfo)
 	-- upvalues: Array (copy), RouteViewStatesReducer (copy), ViewStateModule (copy), Object (copy)
-	local Index = Array.findIndex(Tbl, function(p2): boolean
-		-- upvalues: p1 (copy)
-		return p2.descriptor.key == p1.key
+	local Index = Array.findIndex(Tbl, function(p1): boolean
+		-- upvalues: SetClosingInfo (copy)
+		return p1.descriptor.key == SetClosingInfo.key
 	end)
 	
-	if p1.type == "SetCurrent" then
-		for _, route in p1.navigationState.routes do
+	if SetClosingInfo.type == "SetCurrent" then
+		for _, Route in SetClosingInfo.navigationState.routes do
 			Tbl = RouteViewStatesReducer(Tbl, {
 				type = "SetOpening",
-				key = route.key,
-				descriptor = p1.descriptors[route.key]
+				key = Route.key,
+				descriptor = SetClosingInfo.descriptors[Route.key]
 			})
 		end
-		for _, value in Tbl do
-			if p1.descriptors[value.descriptor.key] == nil then
-				Tbl = RouteViewStatesReducer(Tbl, { type = "SetClosing", key = value.descriptor.key })
+		for _, Value in Tbl do
+			if SetClosingInfo.descriptors[Value.descriptor.key] == nil then
+				Tbl = RouteViewStatesReducer(Tbl, { type = "SetClosing", key = Value.descriptor.key })
 			end
 		end
 		return Tbl
 	else
-		if p1.type ~= "SetOpening" then
-			if p1.type ~= "SetOpened" then
-				if p1.type ~= "SetClosing" then
-					if p1.type == "SetClosed" and Index ~= -1 and Tbl[Index].viewState == ViewStateModule.Closing then
+		if SetClosingInfo.type ~= "SetOpening" then
+			if SetClosingInfo.type ~= "SetOpened" then
+				if SetClosingInfo.type ~= "SetClosing" then
+					if SetClosingInfo.type == "SetClosed" and Index ~= -1 and Tbl[Index].viewState == ViewStateModule.Closing then
 						Tbl = table.clone(Tbl)
 						table.remove(Tbl, Index)
 					end
@@ -53,7 +56,7 @@ local function RouteViewStatesReducer(Tbl, p1)
 			Tbl = table.clone(Tbl)
 			table.insert(Tbl, {
 				viewState = ViewStateModule.Opening,
-				descriptor = p1.descriptor
+				descriptor = SetClosingInfo.descriptor
 			})
 			
 			return Tbl
@@ -61,13 +64,13 @@ local function RouteViewStatesReducer(Tbl, p1)
 			Tbl = table.clone(Tbl)
 			Tbl[Index] = Object.assign({}, Tbl[Index], {
 				viewState = ViewStateModule.Opening,
-				descriptor = p1.descriptor
+				descriptor = SetClosingInfo.descriptor
 			})
 			
 			return Tbl
-		elseif Tbl[Index].descriptor ~= p1.descriptor then
+		elseif Tbl[Index].descriptor ~= SetClosingInfo.descriptor then
 			Tbl = table.clone(Tbl)
-			Tbl[Index] = Object.assign({}, Tbl[Index], { descriptor = p1.descriptor })
+			Tbl[Index] = Object.assign({}, Tbl[Index], { descriptor = SetClosingInfo.descriptor })
 			
 			return Tbl
 		end
@@ -75,11 +78,11 @@ local function RouteViewStatesReducer(Tbl, p1)
 	end
 end
 
-return function(p2)
+return function(p1)
 	-- upvalues: ReactModule (copy), RouteViewStatesReducer (copy), FFlagLuaAppDerivedStackAndSwitchState (copy), StackActions (copy), Array (copy), Object (copy)
-	local Navigation = p2.navigation
+	local Navigation = p1.navigation
 	local State = Navigation.state
-	local Descriptors = p2.descriptors
+	local Descriptors = p1.descriptors
 	local UseReducerResult, UseReducerResult2 = ReactModule.useReducer(RouteViewStatesReducer, {})
 	
 	if FFlagLuaAppDerivedStackAndSwitchState then
@@ -107,28 +110,28 @@ return function(p2)
 			Navigation.dispatch(StackActions.completeTransition({ key = Navigation.state.key, toChildKey = ToChildKey }))
 		end
 	end, { Navigation })
-	local UseResult1 = ReactModule.useCallback(function(p3)
+	local UseResult1 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseReducerResult2 (copy), UseResult (copy)
-		UseReducerResult2({ type = "SetOpened", key = p3.descriptor.key })
-		UseResult(p3.descriptor.key)
+		UseReducerResult2({ type = "SetOpened", key = p2.descriptor.key })
+		UseResult(p2.descriptor.key)
 	end, { UseResult })
-	local UseResult2 = ReactModule.useCallback(function(p3)
+	local UseResult2 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseReducerResult2 (copy)
-		UseReducerResult2({ type = "SetClosed", key = p3.descriptor.key })
+		UseReducerResult2({ type = "SetClosed", key = p2.descriptor.key })
 	end, {})
 	
 	return (ReactModule.useMemo(function()
 		-- upvalues: Array (upval), UseReducerResult (copy), Object (upval), UseResult1 (copy), UseResult2 (copy)
-		return Array.map(UseReducerResult, function(p3)
+		return Array.map(UseReducerResult, function(p2)
 			-- upvalues: Object (upval), UseResult1 (upval), UseResult2 (upval)
-			return Object.assign({}, p3, {
+			return Object.assign({}, p2, {
 				setOpened = function()
-					-- upvalues: UseResult1 (upval), p3 (copy)
-					UseResult1(p3)
+					-- upvalues: UseResult1 (upval), p2 (copy)
+					UseResult1(p2)
 				end,
 				setClosed = function()
-					-- upvalues: UseResult2 (upval), p3 (copy)
-					UseResult2(p3)
+					-- upvalues: UseResult2 (upval), p2 (copy)
+					UseResult2(p2)
 				end
 			})
 		end)

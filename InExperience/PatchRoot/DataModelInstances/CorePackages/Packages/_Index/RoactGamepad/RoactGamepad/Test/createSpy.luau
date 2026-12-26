@@ -1,46 +1,49 @@
-﻿return function(Callback)
-	local config = { callCount = 0, valuesLength = 0, values = {} }
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+return function(Callback)
+	local Config = { callCount = 0, valuesLength = 0, values = {} }
 	
-	function config.value(...)
-		-- upvalues: config (copy), Callback (copy)
-		config.callCount += 1
-		config.values = { ... }
-		config.valuesLength = select("#", ...)
+	function Config.value(...)
+		-- upvalues: Config (copy), Callback (copy)
+		Config.callCount += 1
+		Config.values = { ... }
+		Config.valuesLength = select("#", ...)
 		
 		if Callback == nil then return end
 		return Callback(...)
 	end
 	
-	function config:assertCalledWith(...)
-		-- upvalues: config (copy)
+	function Config:assertCalledWith(...)
+		-- upvalues: Config (copy)
 		local Selected = select("#", ...)
 		
-		if config.valuesLength ~= Selected then
-			error(("Expected %d arguments, but was called with %d arguments"):format(config.valuesLength, Selected), 2)
+		if Config.valuesLength ~= Selected then
+			error(("Expected %d arguments, but was called with %d arguments"):format(Config.valuesLength, Selected), 2)
 		end
 		for i = 1, Selected do
 			local Selected1 = select(i, ...)
-			assert(config.values[i] == Selected1, "value differs; got " .. tostring(config.values[i]) .. ", expected " .. tostring(Selected1))
+			assert(Config.values[i] == Selected1, "value differs; got " .. tostring(Config.values[i]) .. ", expected " .. tostring(Selected1))
 		end
 	end
 	
-	function config:captureValues(...)
-		-- upvalues: config (copy)
+	function Config:captureValues(...)
+		-- upvalues: Config (copy)
 		local Selected = select("#", ...)
-		local t = {}
-		assert(config.valuesLength == Selected, "length of expected values differs from stored values")
+		local T = {}
+		assert(Config.valuesLength == Selected, "length of expected values differs from stored values")
 		
 		for i = 1, Selected do
-			t[select(i, ...)] = config.values[i]
+			T[select(i, ...)] = Config.values[i]
 		end
-		return t
+		return T
 	end
 	
-	setmetatable(config, {
+	setmetatable(Config, {
 		__index = function(_, p1)
 			error(("%q is not a valid member of spy"):format(p1))
 		end
 	})
 	
-	return config
+	return Config
 end

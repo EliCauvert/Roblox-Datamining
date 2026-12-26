@@ -1,6 +1,10 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Players = game:GetService("Players")
 local Parent = script:FindFirstAncestor("FriendsCommon").Parent
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
+local SupportedTelemetryBackends = SocialLuaAnalyticsModule.Analytics.Enums.SupportedTelemetryBackends
 local Emitter = SocialLuaAnalyticsModule.Telemetry.createEmitter({
 	telemetryImpl = require(Parent.LoggingProtocol).default,
 	defaultTelemetryConfig = {
@@ -17,7 +21,7 @@ local FriendsSortFeRtnMessage = SocialLuaAnalyticsModule.Telemetry.new({
 	lastUpdated = { 2026, 6, 18 },
 	backendsList = {
 		{
-			type = SocialLuaAnalyticsModule.Analytics.Enums.SupportedTelemetryBackends.EventIngest,
+			type = SupportedTelemetryBackends.EventIngest,
 			format = function(p1, _)
 				return p1
 			end
@@ -32,8 +36,8 @@ return function(MessageId, p1)
 			-- upvalues: p1 (copy), Emitter (upval), FriendsSortFeRtnMessage (upval), MessageId (copy), Players (upval)
 			local List = {}
 			
-			for _, value in pairs(p1) do
-				table.insert(List, (tostring(value.userId)))
+			for _, Value in pairs(p1) do
+				table.insert(List, (tostring(Value.userId)))
 			end
 			Emitter.emit(FriendsSortFeRtnMessage, {
 				sortType = "Carousel",
@@ -42,7 +46,5 @@ return function(MessageId, p1)
 				friendIds = table.concat(List, ",")
 			})
 		end)
-		
-		return
 	end
 end

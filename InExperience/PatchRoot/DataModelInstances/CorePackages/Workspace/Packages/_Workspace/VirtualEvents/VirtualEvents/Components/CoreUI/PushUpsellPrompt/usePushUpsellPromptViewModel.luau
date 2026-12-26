@@ -1,4 +1,7 @@
-﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local Parent = VirtualEvents.Parent
 local ReactModule = require(Parent.React)
 local LocalizationModule = require(Parent.Localization)
@@ -77,8 +80,6 @@ return function(p1)
 						[ModalEventConstants.SettingsResult] = PermissionsProtocol.OpenSettingsStatus.FAILED
 					}, ModalEventConstants.ModalContextSettingsUpsell)
 				end)
-				
-				return
 			else
 				local function logRequestResult(RequestFailed, p2)
 					-- upvalues: UseResult (upval), ModalEventConstants (upval)
@@ -89,8 +90,6 @@ return function(p1)
 							[ModalEventConstants.ActionType] = ModalEventConstants.SettingsOpened,
 							[ModalEventConstants.SettingsResult] = OpenSettingsStatus
 						}, ModalEventConstants.ModalContextSettingsUpsell)
-						
-						return
 					else
 						UseResult({ [ModalEventConstants.ActionType] = RequestFailed }, ModalEventConstants.ModalContextSysUpsell)
 					end

@@ -1,4 +1,7 @@
-﻿local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local T = InGameMenuDependenciesModule.t
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
@@ -10,10 +13,10 @@ local ExternalEventConnectionModule = require(Parent.Utility.ExternalEventConnec
 local SliderEntryModule = require(script.Parent.SliderEntry)
 local SendAnalyticsModule = require(Parent.Utility.SendAnalytics)
 local ConstantsModule = require(Parent.Resources.Constants)
-local v1 = #Enum.SavedQualitySetting:GetEnumItems() - 1
+local A = #Enum.SavedQualitySetting:GetEnumItems() - 1
 
-local function _(p1, p2, p3, MinValue: number, MaxValue: number): number
-	return (math.clamp(math.floor(MinValue + (p1 - p2) * (MaxValue - MinValue) / (p3 - p2)), MinValue, MaxValue))
+local function mapInteger(SavedQualityLevel, p1, p2, MinValue: number, MaxValue: number): number --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
+	return (math.clamp(math.floor(MinValue + (SavedQualityLevel - p1) * (MaxValue - MinValue) / (p2 - p1)), MinValue, MaxValue))
 end
 
 local GraphicsQualityEntry = Roact.PureComponent:extend("GraphicsQualityEntry")
@@ -42,8 +45,6 @@ function GraphicsQualityEntry.init(p1)
 	
 	if IsSavedQualityLevelMatch then
 		p1:setAutomaticQualityLevel()
-		
-		return
 	else
 		p1:setManualQualityLevel(p1.state.quality)
 	end
@@ -56,10 +57,10 @@ function GraphicsQualityEntry:setAutomaticQualityLevel()
 end
 
 function GraphicsQualityEntry:setManualQualityLevel(SavedQualityLevel: number)
-	-- upvalues: v1 (copy), Rendering (copy), UserGameSettings (copy)
+	-- upvalues: A (copy), Rendering (copy), UserGameSettings (copy), mapInteger (copy)
 	local MaxQualityLevelDelta = Rendering:GetMaxQualityLevel() - 1
 	UserGameSettings.SavedQualityLevel = SavedQualityLevel
-	Rendering.QualityLevel = math.clamp(math.floor(1 + (SavedQualityLevel - 1) * (MaxQualityLevelDelta - 1) / (v1 - 1)), 1, MaxQualityLevelDelta)
+	Rendering.QualityLevel = mapInteger(SavedQualityLevel, 1, A, 1, MaxQualityLevelDelta)
 	
 	return nil
 end

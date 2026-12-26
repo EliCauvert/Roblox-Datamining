@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local _ = require(script.Parent.Parent.types)
 
 return {
 	awaitRequestState = function(Callback1, p1, Callback)
@@ -19,8 +22,8 @@ return {
 	getMaxHistorySequenceId = function(List)
 		local v1 = nil
 		
-		for _, value in List do
-			local SequenceId = value.sequenceId
+		for _, Value in List do
+			local SequenceId = Value.sequenceId
 			
 			if typeof(SequenceId) == "number" and (v1 == nil or v1 < SequenceId) then
 				v1 = SequenceId
@@ -39,20 +42,20 @@ return {
 		return if typeof(NextHistoryPageToken) == "string" and NextHistoryPageToken ~= "" then NextHistoryPageToken else nil
 	end,
 	collectSequenceIds = function(List)
-		local t = {}
+		local T = {}
 		
-		for _, value in List do
-			local SequenceId = value.sequenceId
+		for _, Value in List do
+			local SequenceId = Value.sequenceId
 			
 			if typeof(SequenceId) == "number" then
-				t[SequenceId] = true
+				T[SequenceId] = true
 			end
 		end
-		return t
+		return T
 	end,
 	historyOverlapsSequenceIds = function(List, p3): boolean
-		for _, value in List do
-			local SequenceId = value.sequenceId
+		for _, Value in List do
+			local SequenceId = Value.sequenceId
 			
 			if typeof(SequenceId) == "number" and p3[SequenceId] then
 				return true
@@ -63,14 +66,14 @@ return {
 	appendUniqueHistoryBySequenceId = function(List, List1, p4): number
 		local Count = 0
 		
-		for _, value in List1 do
-			local SequenceId = value.sequenceId
+		for _, Value in List1 do
+			local SequenceId = Value.sequenceId
 			
 			if typeof(SequenceId) ~= "number" or not p4[SequenceId] then
 				if typeof(SequenceId) == "number" then
 					p4[SequenceId] = true
 				end
-				table.insert(List, value)
+				table.insert(List, Value)
 				Count += 1
 			end
 		end

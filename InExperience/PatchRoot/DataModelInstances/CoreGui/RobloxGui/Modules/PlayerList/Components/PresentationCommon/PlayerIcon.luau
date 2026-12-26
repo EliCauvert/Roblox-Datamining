@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoactModule = require(CorePackages.Packages.Roact)
 local ReactModule = require(CorePackages.Packages.React)
@@ -6,6 +9,7 @@ local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local TModule = require(CorePackages.Packages.t)
+local PlayerInterfaceModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Interfaces.playerInterface)
 local Parent = script.Parent.Parent
 local WithLayoutValuesFunction = require(Parent.Connection.LayoutValues).WithLayoutValues
 local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
@@ -18,13 +22,13 @@ local FFlagPlayerListReduceRerendersModule = require(Parent.Parent.Flags.FFlagPl
 local FFlagPlayerListFoundationSubscriptionIcon = PlayerListModule.Flags.FFlagPlayerListFoundationSubscriptionIcon
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 
-local function _(p1): boolean
+local function isFoundationImage(p1): boolean
 	return p1 ~= nil and (p1 ~= "" and p1:match("^%w+://.*$") == nil)
 end
 
 local PlayerIcon = RoactModule.PureComponent:extend("PlayerIcon")
 PlayerIcon.validateProps = TModule.strictInterface({
-	player = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Interfaces.playerInterface),
+	player = PlayerInterfaceModule,
 	layoutOrder = TModule.optional(TModule.integer),
 	isSmallTouchDevice = TModule.optional(TModule.boolean),
 	playerIconInfo = TModule.strictInterface({
@@ -41,19 +45,18 @@ PlayerIcon.validateProps = TModule.strictInterface({
 	layoutValues = TModule.optional(TModule.table)
 })
 
-local _ = function(p1, p2)
+local function getSocialIconImage(p1, p2) --[[ Line: 61 | Recovered 1 call inlined by the compiler ]]
 	local FriendIcon = p1.FriendIcons[p2.friendStatus]
 	
 	return if p2.isBlocked then p1.BlockedIcon elseif FriendIcon then FriendIcon else nil
 end
 
 local function getIconImage(LayoutValues, Player: Player, PlayerIconInfo, PlayerRelationship)
-	-- upvalues: FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy)
-	local FriendIcon = LayoutValues.FriendIcons[PlayerRelationship.friendStatus]
-	local BlockedIcon = if PlayerRelationship.isBlocked then LayoutValues.BlockedIcon elseif FriendIcon then FriendIcon else nil
+	-- upvalues: FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy), getSocialIconImage (copy)
+	local SocialIconImage = getSocialIconImage(LayoutValues, PlayerRelationship)
 	
-	if BlockedIcon then
-		return BlockedIcon
+	if SocialIconImage then
+		return SocialIconImage
 	end
 	if PlayerIconInfo.isPlaceOwner then
 		return LayoutValues.PlaceOwnerIcon
@@ -200,9 +203,13 @@ local function mapStateToProps(p1)
 	}
 end
 
-local function v22(p1)
+local function v23(p1)
 	-- upvalues: UseLayoutValuesFunction (copy), ReactModule (copy), PlayerIcon (copy), CryoModule (copy)
 	return ReactModule.createElement(PlayerIcon, CryoModule.Dictionary.join(p1, { layoutValues = UseLayoutValuesFunction() }))
 end
 
-return if FFlagPlayerListReduceRerendersModule then ReactModule.memo(RoactRoduxModule.connect(mapStateToProps, nil)(v22)) else RoactRoduxModule.connect(mapStateToProps, nil)(v22)
+if FFlagPlayerListReduceRerendersModule then
+	return ReactModule.memo(RoactRoduxModule.connect(mapStateToProps, nil)(v23))
+else
+	return RoactRoduxModule.connect(mapStateToProps, nil)(v23)
+end

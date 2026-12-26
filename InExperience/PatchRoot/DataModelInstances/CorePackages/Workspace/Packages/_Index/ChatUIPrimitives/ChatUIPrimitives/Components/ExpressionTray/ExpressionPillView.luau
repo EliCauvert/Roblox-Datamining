@@ -1,4 +1,7 @@
-﻿local TweenService = game:GetService("TweenService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local TweenService = game:GetService("TweenService")
 local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local FoundationModule = require(Parent.Foundation)
@@ -27,10 +30,8 @@ return ReactModule.memo(function(p1)
 	end, { p1.onActivated, p1.content })
 	local UseResult2 = if FFlagExpChatExpressionPillSelectableOnCooldownModule then ReactModule.useCallback(function()
 		-- upvalues: CooldownEndsAt (copy), UseResult1 (copy)
-		if CooldownEndsAt == nil or os.clock() >= CooldownEndsAt then
+		if CooldownEndsAt == nil or not (os.clock() < CooldownEndsAt) then
 			UseResult1()
-			
-			return
 		end
 	end, { CooldownEndsAt, UseResult1 }) else UseResult1
 	ReactModule.useEffect(function()

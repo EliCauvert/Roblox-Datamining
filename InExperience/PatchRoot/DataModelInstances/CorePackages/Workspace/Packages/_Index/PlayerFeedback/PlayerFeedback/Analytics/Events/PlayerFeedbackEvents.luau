@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("PlayerFeedback").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script:FindFirstAncestor("PlayerFeedback").Parent
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local CryoModule = require(Parent.Cryo)
 local TModule = require(Parent.t)
@@ -8,7 +11,7 @@ local OptionalResult = TModule.optional(TModule.strictInterface({
 	value = TModule.optional(TModule.string)
 }))
 
-local function _(p1)
+local function gamePlayerFeedbackEvent(p1)
 	-- upvalues: OptionalResult (copy), MutedErrorFunction (copy), CryoModule (copy), ConstantsModule (copy)
 	return function(p2, PlaceId, p3)
 		-- upvalues: OptionalResult (upval), MutedErrorFunction (upval), CryoModule (upval), ConstantsModule (upval), p1 (copy)

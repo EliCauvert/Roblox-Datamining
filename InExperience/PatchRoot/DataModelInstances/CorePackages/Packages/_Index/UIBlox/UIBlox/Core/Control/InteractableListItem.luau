@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local CryoModule = require(Parent1.Cryo)
@@ -39,7 +42,8 @@ end
 
 function InteractableListItem.render(p1)
 	-- upvalues: CryoModule (copy), RoactModule (copy), InteractableModule (copy)
-	local RenderItemResult, RenderItemResult2 = p1.props.renderItem(p1.props.item, p1.props.interactableState, CryoModule.List.find(p1.props.selection, p1.props.id) ~= nil, p1.props.id)
+	local HasFindResult = CryoModule.List.find(p1.props.selection, p1.props.id) ~= nil
+	local RenderItemResult, RenderItemResult2 = p1.props.renderItem(p1.props.item, p1.props.interactableState, HasFindResult, p1.props.id)
 	
 	return RoactModule.createElement(InteractableModule, CryoModule.Dictionary.join({
 		BackgroundTransparency = 1,

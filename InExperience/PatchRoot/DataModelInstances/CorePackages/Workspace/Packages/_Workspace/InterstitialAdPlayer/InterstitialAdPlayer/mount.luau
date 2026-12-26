@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
 local Parent = InterstitialAdPlayer.Parent
 local FoundationModule = require(Parent.Foundation)
@@ -13,7 +16,7 @@ local FFlagLuaAppInterstitialAdCreativeFieldsModule = require(InterstitialAdPlay
 local FFlagLuaAppInterstitialAdPlayerR5Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR5)
 local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 
-local function _(Name, DisplayOrder, ScreenInsets)
+local function screenGui(Name, DisplayOrder, ScreenInsets) --[[ Line: 24 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: CoreGui (copy)
 	local ScreenGui = Instance.new("ScreenGui")
 	ScreenGui.Name = Name
@@ -58,12 +61,12 @@ local function withShownStringsChecked(Tbl)
 	local Config = Tbl.config
 	local Config1 = nil
 	
-	for _, value in List do
-		local Entry = Config[value]
+	for _, Value in List do
+		local Setting = Config[Value]
 		
-		if Entry ~= nil and (type(Entry) ~= "string" or Entry == "") then
+		if Setting ~= nil and (type(Setting) ~= "string" or Setting == "") then
 			local Config1_1 = Config1 or table.clone(Config)
-			Config1_1[value] = nil
+			Config1_1[Value] = nil
 			Config1 = Config1_1
 		end
 	end
@@ -79,7 +82,7 @@ end
 
 return {
 	mount = function(p1, p2)
-		-- upvalues: missingField (copy), AdSessionModule (copy), List (copy), withShownStringsChecked (copy), CoreGui (copy), ReactRobloxModule (copy), ReactModule (copy), FoundationModule (copy), OverlayStyleLink (copy), ProvidersModule (copy), InterstitialAdPlayerContainerModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), EnvironmentModule (copy)
+		-- upvalues: missingField (copy), AdSessionModule (copy), List (copy), withShownStringsChecked (copy), CoreGui (copy), ReactRobloxModule (copy), ReactModule (copy), FoundationModule (copy), OverlayStyleLink (copy), ProvidersModule (copy), InterstitialAdPlayerContainerModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), EnvironmentModule (copy), screenGui (copy)
 		local MissingFieldResult = missingField(p1.config)
 		
 		if MissingFieldResult then
@@ -90,22 +93,8 @@ return {
 			return function() end
 		else
 			local WithShownStringsCheckedResult = if #List > 0 then withShownStringsChecked(p1) else p1
-			local InterstitialAdPlayer = Instance.new("ScreenGui")
-			InterstitialAdPlayer.Name = "InterstitialAdPlayer"
-			InterstitialAdPlayer.DisplayOrder = 1
-			InterstitialAdPlayer.IgnoreGuiInset = true
-			InterstitialAdPlayer.ResetOnSpawn = false
-			InterstitialAdPlayer.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
-			InterstitialAdPlayer.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-			InterstitialAdPlayer.Parent = CoreGui
-			local InterstitialAdOverlay = Instance.new("ScreenGui")
-			InterstitialAdOverlay.Name = "InterstitialAdOverlay"
-			InterstitialAdOverlay.DisplayOrder = 2
-			InterstitialAdOverlay.IgnoreGuiInset = true
-			InterstitialAdOverlay.ResetOnSpawn = false
-			InterstitialAdOverlay.ScreenInsets = Enum.ScreenInsets.None
-			InterstitialAdOverlay.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-			InterstitialAdOverlay.Parent = CoreGui
+			local InterstitialAdPlayer = screenGui("InterstitialAdPlayer", 1, Enum.ScreenInsets.DeviceSafeInsets)
+			local InterstitialAdOverlay = screenGui("InterstitialAdOverlay", 2, Enum.ScreenInsets.None)
 			local Root = ReactRobloxModule.createRoot(InterstitialAdPlayer)
 			Root:render(ReactModule.createElement(FoundationModule.FoundationProvider, { overlayGui = InterstitialAdOverlay }, {
 				OverlayStyleLink = ReactModule.createElement(OverlayStyleLink, { overlayGui = InterstitialAdOverlay }),

@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local PromiseModule = require(DataHydration.Parent.Promise)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local _ = require(DataHydration.DataHydrationTypes)
@@ -21,17 +24,17 @@ local function normalizeExperiences(Experiences)
 	end
 	local Buffer = table.create(#Experiences)
 	
-	for _, experience in Experiences do
+	for _, Experience in Experiences do
 		table.insert(Buffer, {
-			id = experience.id,
-			name = experience.name,
-			detailPageLink = if experience.detailPageLink == nil then experience.detail_page_link else experience.detailPageLink
+			id = Experience.id,
+			name = Experience.name,
+			detailPageLink = if Experience.detailPageLink == nil then Experience.detail_page_link else Experience.detailPageLink
 		})
 	end
 	return Buffer
 end
 
-local function _(Tbl)
+local function normalizeCollectibleItem(Tbl)
 	-- upvalues: normalizeCreator (copy), normalizeExperiences (copy)
 	if not Tbl.creator and not Tbl.experiences then
 		return Tbl

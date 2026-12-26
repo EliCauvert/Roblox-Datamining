@@ -1,8 +1,12 @@
-﻿local FireEventStreamModule = require(script.Parent.fireEventStream)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("SocialLuaAnalytics").Parent
+local FireEventStreamModule = require(script.Parent.fireEventStream)
 local FireDiagModule = require(script.Parent.fireDiag)
 local FireTelemetryModule = require(script.Parent.fireTelemetry)
 local _ = require(script.Parent.Parent.Types)
-local FFlagPymkCarouselExtendProps = require(script:FindFirstAncestor("SocialLuaAnalytics").Parent.SharedFlags).FFlagPymkCarouselExtendProps
+local FFlagPymkCarouselExtendProps = require(Parent.SharedFlags).FFlagPymkCarouselExtendProps
 
 local function setupFireEvent(p1, p2)
 	-- upvalues: FireEventStreamModule (copy), FFlagPymkCarouselExtendProps (copy), FireDiagModule (copy), FireTelemetryModule (copy)

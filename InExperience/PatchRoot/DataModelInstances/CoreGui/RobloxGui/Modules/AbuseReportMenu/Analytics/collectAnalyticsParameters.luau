@@ -1,4 +1,7 @@
-﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local _ = require(AbuseReportMenu.Components.Types)
 local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
 local ConstantsModule = require(AbuseReportMenu.Components.Constants)
@@ -41,10 +44,10 @@ return {
 		local TypeofabuseSelection = nil
 		local Chat = ConstantsModule.AnalyticsAbuseMethods.Chat
 		
-		for i, value in pairs(ConstantsModule.AbuseMethodToAnalyticsMapping) do
+		for i, Value in pairs(ConstantsModule.AbuseMethodToAnalyticsMapping) do
 			if i == p1.typeofabuseSelection then
-				TypeofabuseSelection = value
-				Chat = value
+				TypeofabuseSelection = Value
+				Chat = Value
 			end
 		end
 		v1.typeofabuseSelection = TypeofabuseSelection

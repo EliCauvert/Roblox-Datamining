@@ -1,9 +1,14 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
+local SocialLibrariesModule = require(AppChat.SocialLibraries)
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local PromiseModule = require(Parent.Promise)
+local MemoFunction = ReactModule.memo
 local UseCallbackFunction = ReactModule.useCallback
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseEffectFunction = ReactModule.useEffect
@@ -15,12 +20,12 @@ local CreateConversationModule = require(AppChat.Conversations.Thunks.createConv
 local ParseCreateConversationErrorsModule = require(AppChat.Conversations.Thunks.parseCreateConversationErrors)
 local ExpandToGroupConversationModule = require(AppChat.Conversations.Thunks.expandToGroupConversation)
 local UseAnalyticsModule = require(AppChat.Analytics.useAnalytics)
-local ResponseIndicator = require(AppChat.SocialLibraries).Components.ResponseIndicator
+local ResponseIndicator = SocialLibrariesModule.Components.ResponseIndicator
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
 local SelectChatMembersContainerModule = require(AppChat.Components.SelectChatMembers.SelectChatMembersContainer)
 local ConversationModule = require(AppChat.Models.Conversation)
 local ConversationChannelsModule = require(AppChat.Models.ConversationChannels)
-local config = {
+local Data = {
 	minSelections = 1,
 	maxSelections = 5,
 	maxConversationSize = 5,
@@ -32,9 +37,9 @@ local config = {
 	setSystemButtonEnabled = function(_) end
 }
 
-return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseRefFunction (copy), UseStateFunction (copy), UseAnalyticsModule (copy), UseSelectorFunction (copy), UseCallbackFunction (copy), UseDispatchFunction (copy), AppChatNetworkingModule (copy), CreateConversationModule (copy), PromiseModule (copy), ParseCreateConversationErrorsModule (copy), ConversationModule (copy), ConversationChannelsModule (copy), ExpandToGroupConversationModule (copy), UseEffectFunction (copy), ReactModule (copy), ResponseIndicator (copy), SelectChatMembersContainerModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+return MemoFunction(function(p1)
+	-- upvalues: CryoModule (copy), Data (copy), UseRefFunction (copy), UseStateFunction (copy), UseAnalyticsModule (copy), UseSelectorFunction (copy), UseCallbackFunction (copy), UseDispatchFunction (copy), AppChatNetworkingModule (copy), CreateConversationModule (copy), PromiseModule (copy), ParseCreateConversationErrorsModule (copy), ConversationModule (copy), ConversationChannelsModule (copy), ExpandToGroupConversationModule (copy), UseEffectFunction (copy), ReactModule (copy), ResponseIndicator (copy), SelectChatMembersContainerModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	local UseRefResult = UseRefFunction({})
 	local UseRefResult1 = UseRefFunction(false)
 	local UseStateResult, UseStateResult2 = UseStateFunction(false)
@@ -79,7 +84,7 @@ return ReactModule.memo(function(p1)
 		local Id = JoinResult.conversation.id
 		local ConversationType = JoinResult.conversation.conversationType
 		
-		local function v32(p3)
+		local function v33(p3) --[[ Line: 126 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: ParseCreateConversationErrorsModule (upval), p2 (copy), UseCallbackResult2 (upval), UseStateResult2 (upval)
 			UseCallbackResult2(if ParseCreateConversationErrorsModule(p3) == "participant_chat_disabled" then p2.invalidParticipantText else p2.networkErrorText)
 			UseStateResult2(false)
@@ -91,13 +96,12 @@ return ReactModule.memo(function(p1)
 			return UseCallbackResult(UseRefResult.current, Id):andThen(function()
 				-- upvalues: JoinResult (upval), Id (copy)
 				JoinResult.navigateToConversation(Id)
-			end, v32)
+			end, v33)
 		elseif ConversationType ~= ConversationModule.Type.ONE_TO_ONE_CONVERSATION then
-			UseCallbackResult2(if ParseCreateConversationErrorsModule({
+			v33({
 				Body = "conversationType not supported",
 				StatusCode = 400
-			}) == "participant_chat_disabled" then p2.invalidParticipantText else p2.networkErrorText)
-			UseStateResult2(false)
+			})
 			
 			return PromiseModule.reject(string.format("conversationType not supported: %q", (tostring(ConversationType))))
 		elseif JoinResult.conversation.hasGroupUp and JoinResult.conversation.moderationType == ConversationChannelsModule.ModerationType.TrustedComms then
@@ -111,13 +115,17 @@ return ReactModule.memo(function(p1)
 				return LocalUserId ~= UseSelectorResult
 			end)
 			
-			return if JoinResult.conversation.source == "channels" or JoinResult.conversation.source == "chat" then UseDispatchResult(ExpandToGroupConversationModule(Id, FilterResult, UseAnalyticsModuleResult)):andThen(function(Result)
-				-- upvalues: JoinResult (upval)
-				JoinResult.navigateToConversation(Result.id)
-			end, v32) else UseCallbackResult1(FilterResult):andThen(function(Result)
-				-- upvalues: JoinResult (upval)
-				JoinResult.navigateToConversation(Result.id)
-			end, v32)
+			if JoinResult.conversation.source == "channels" or JoinResult.conversation.source == "chat" then
+				return UseDispatchResult(ExpandToGroupConversationModule(Id, FilterResult, UseAnalyticsModuleResult)):andThen(function(Result)
+					-- upvalues: JoinResult (upval)
+					JoinResult.navigateToConversation(Result.id)
+				end, v33)
+			else
+				return UseCallbackResult1(FilterResult):andThen(function(Result)
+					-- upvalues: JoinResult (upval)
+					JoinResult.navigateToConversation(Result.id)
+				end, v33)
+			end
 		end
 	end, {
 		UseDispatchResult, UseStateResult, UseStateResult2, UseRefResult,

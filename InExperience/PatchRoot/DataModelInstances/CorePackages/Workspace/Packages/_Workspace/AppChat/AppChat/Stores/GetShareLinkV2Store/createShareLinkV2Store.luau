@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local HttpClientModule = require(Parent.HttpClient)
@@ -9,18 +12,18 @@ local FetchResolvedShareLinkModule = require(script.Parent.Requests.fetchResolve
 
 return function(p1)
 	-- upvalues: DataHydrationModule (copy), NewResult (copy), HttpClientModule (copy), FetchResolvedShareLinkModule (copy), ClassifyShareLinkV2Module (copy), FFlagAppChatGenericShareLinkCardModule (copy)
-	local P0 = p1 or {}
+	local p2 = p1 or {}
 	local DataResolver = DataHydrationModule.createDataResolver({
 		supportsMultiGet = false,
 		replaceItems = true,
-		cache = DataHydrationModule.createDataCache(P0.ttlSeconds, P0.failedTtlSeconds),
-		logError = function(p2)
+		cache = DataHydrationModule.createDataCache(p2.ttlSeconds, p2.failedTtlSeconds),
+		logError = function(p3)
 			-- upvalues: NewResult (upval)
-			NewResult:warning(`Error resolving share link v2: {tostring(p2)}`)
+			NewResult:warning(`Error resolving share link v2: {tostring(p3)}`)
 		end,
-		fetchFn = function(p2)
-			-- upvalues: HttpClientModule (upval), FetchResolvedShareLinkModule (upval), P0 (copy), ClassifyShareLinkV2Module (upval)
-			return HttpClientModule.asPromise(FetchResolvedShareLinkModule(p2, P0.network)):andThen(ClassifyShareLinkV2Module)
+		fetchFn = function(p3)
+			-- upvalues: HttpClientModule (upval), FetchResolvedShareLinkModule (upval), p2 (copy), ClassifyShareLinkV2Module (upval)
+			return HttpClientModule.asPromise(FetchResolvedShareLinkModule(p3, p2.network)):andThen(ClassifyShareLinkV2Module)
 		end
 	})
 	local Tbl = {}

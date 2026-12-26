@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
@@ -18,7 +21,7 @@ local FFlagMomentsTextOverlayV2Redesign = MomentsCommonModule.Flags.FFlagMoments
 local ConstantsModule = require(MomentsCreation.Constants)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local _ = require(Parent.MomentsTypes)
-local list = {
+local List = {
 	Color3.fromHex("000000"), Color3.fromHex("E75750"), Color3.fromHex("F57630"),
 	Color3.fromHex("DBA61F"), Color3.fromHex("0C9B5A"), Color3.fromHex("16A9C7"),
 	Color3.fromHex("528BFF"), Color3.fromHex("A766F5"), Color3.fromHex("D540F5"),
@@ -26,7 +29,7 @@ local list = {
 }
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseFormFactorFunction (copy), FormFactor (copy), UseMemoFunction (copy), SignalsModule (copy), UseSignalStateFunction (copy), DashModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), list (copy), ReactModule (copy), View (copy), FoundationModule (copy), ConstantsModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseFormFactorFunction (copy), FormFactor (copy), UseMemoFunction (copy), SignalsModule (copy), UseSignalStateFunction (copy), DashModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), List (copy), ReactModule (copy), View (copy), FoundationModule (copy), ConstantsModule (copy)
 	local Controller = Frame.controller
 	local UseTokensResult = UseTokensFunction()
 	local IsUseFormFactorResultMatch = UseFormFactorFunction() == FormFactor.Wide
@@ -65,16 +68,16 @@ return function(Frame)
 	
 	local Elements = {}
 	
-	for LayoutOrder, value in list do
-		local IsUseSignalStateResultMatch = UseSignalStateResult == value
+	for LayoutOrder, Value in List do
+		local IsUseSignalStateResultMatch = UseSignalStateResult == Value
 		Elements["Swatch" .. LayoutOrder] = ReactModule.createElement(View, {
 			tag = "radius-circle",
 			LayoutOrder = LayoutOrder,
 			Size = UDim2.fromOffset(32, 32),
-			backgroundStyle = { Color3 = value },
+			backgroundStyle = { Color3 = Value },
 			onActivated = function()
-				-- upvalues: onSwatchActivated (copy), value (copy), LayoutOrder (copy)
-				onSwatchActivated(value, LayoutOrder)
+				-- upvalues: onSwatchActivated (copy), Value (copy), LayoutOrder (copy)
+				onSwatchActivated(Value, LayoutOrder)
 			end,
 			stroke = {
 				Thickness = 3,

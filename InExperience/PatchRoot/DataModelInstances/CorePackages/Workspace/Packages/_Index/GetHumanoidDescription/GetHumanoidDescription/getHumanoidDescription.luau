@@ -1,17 +1,20 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local Players = game:GetService("Players")
 local GetHumanoidDescriptionUpdatesV2B = game:DefineFastFlag("GetHumanoidDescriptionUpdatesV2B", false)
 local GetFFlagGetHumanoidDescriptionUpdatesV2EFunction = require(script:FindFirstAncestor("GetHumanoidDescription").Parent.SharedFlags).GetFFlagGetHumanoidDescriptionUpdatesV2E
 
 local function v2(List)
 	local List1 = {}
 	
-	for _, value in ipairs(List) do
+	for _, Value in ipairs(List) do
 		table.insert(List1, {
-			AccessoryType = value.AccessoryType.Value,
-			AssetId = value.AssetId,
-			IsLayered = value.IsLayered,
-			Order = value.Order,
-			Puffiness = value.Puffiness
+			AccessoryType = Value.AccessoryType.Value,
+			AssetId = Value.AssetId,
+			IsLayered = Value.IsLayered,
+			Order = Value.Order,
+			Puffiness = Value.Puffiness
 		})
 	end
 	return List1
@@ -20,8 +23,8 @@ end
 local function v3(p1, List)
 	local List1 = {}
 	
-	for _, value in ipairs(List) do
-		local v1 = p1[value.Name]
+	for _, Value in ipairs(List) do
+		local v1 = p1[Value.Name]
 		
 		if v1 then
 			for i = 1, math.min(8, #v1) do
@@ -33,23 +36,23 @@ local function v3(p1, List)
 end
 
 local function v4(p2)
-	local List = {}
+	local Matches = {}
 	
-	for _, playingAnimationTrack in p2:GetPlayingAnimationTracks() do
-		local Match: string? = string.match(playingAnimationTrack.Animation.AnimationId, "(%d+)$")
+	for _, PlayingAnimationTrack in p2:GetPlayingAnimationTracks() do
+		local Match: string? = string.match(PlayingAnimationTrack.Animation.AnimationId, "(%d+)$")
 		
 		if Match then
-			table.insert(List, Match)
+			table.insert(Matches, Match)
 		end
-		if #List >= 8 then break end
+		if #Matches >= 8 then break end
 	end
-	return List
+	return Matches
 end
 
 return function(UserId)
 	-- upvalues: Players (copy), v2 (copy), GetHumanoidDescriptionUpdatesV2B (copy), v3 (copy), GetFFlagGetHumanoidDescriptionUpdatesV2EFunction (copy), v4 (copy)
 	local Player = Players:GetPlayerByUserId(UserId)
-	local config = {
+	local Config = {
 		BackAccessory = "",
 		BodyTypeScale = 0,
 		ClimbAnimation = 0,
@@ -91,17 +94,17 @@ return function(UserId)
 	}
 	
 	if not Player then
-		return config, "ERR_RA_HUMPLAYER"
+		return Config, "ERR_RA_HUMPLAYER"
 	end
 	local Character = Player.Character
 	
 	if not Character then
-		return config, "ERR_RA_CHARACTER"
+		return Config, "ERR_RA_CHARACTER"
 	end
 	local Humanoid = Character:WaitForChild("Humanoid", 1)
 	
 	if not Humanoid then
-		return config, "ERR_RA_HUMOBJ"
+		return Config, "ERR_RA_HUMOBJ"
 	end
 	local Result = nil
 	local Success
@@ -111,27 +114,25 @@ return function(UserId)
 	end)
 	
 	if not Success then
-		return config, "ERR_RA_HUMOBJ"
+		return Config, "ERR_RA_HUMOBJ"
 	end
 	if not Result then
-		return config, "ERR_RA_HUMDESC"
+		return Config, "ERR_RA_HUMDESC"
 	end
-	local Count = 0
+	local FieldErrorCount = 0
 	
 	local function v18(Key)
-		-- upvalues: Result (ref), config (copy)
+		-- upvalues: Result (ref), Config (copy)
 		if typeof(Result[Key]) == "Color3" then
-			config[Key] = { Result[Key].R, Result[Key].G, Result[Key].B }
-			
-			return
+			Config[Key] = { Result[Key].R, Result[Key].G, Result[Key].B }
 		else
-			config[Key] = Result[Key]
+			Config[Key] = Result[Key]
 		end
 	end
 	
-	for i, _ in pairs(config) do
+	for i, _ in pairs(Config) do
 		if not pcall(v18, i) then
-			Count += 1
+			FieldErrorCount += 1
 		end
 	end
 	local Success1, Result1 = pcall(Result.GetAccessories, Result, false)
@@ -140,20 +141,20 @@ return function(UserId)
 		local Success2, Result2 = pcall(v2, Result1)
 		
 		if Success2 then
-			config.AccessoryBlob = Result2
+			Config.AccessoryBlob = Result2
 		else
-			Count += 1
+			FieldErrorCount += 1
 		end
 	else
-		Count += 1
+		FieldErrorCount += 1
 	end
 	if GetHumanoidDescriptionUpdatesV2B then
 		local Success3, Result3 = pcall(Result.GetEmotes, Result)
 		
 		if Success3 then
-			config.Emotes = Result3
+			Config.Emotes = Result3
 		else
-			Count += 1
+			FieldErrorCount += 1
 		end
 	end
 	local Success4, Result4 = pcall(Result.GetEquippedEmotes, Result)
@@ -163,21 +164,21 @@ return function(UserId)
 		local Success6, Result6 = pcall(v3, Result5, Result4)
 		
 		if Success6 then
-			config.Emotes = Result6
+			Config.Emotes = Result6
 			
 			if GetFFlagGetHumanoidDescriptionUpdatesV2EFunction() then
 				local Success7, Result7 = pcall(v4, Humanoid)
 				
 				if Success7 then
-					config.CurrentlyPlayingAnimationIds = Result7
+					Config.CurrentlyPlayingAnimationIds = Result7
 				else
-					Count += 1
+					FieldErrorCount += 1
 				end
 			end
 		end
 	else
-		Count += 1
+		FieldErrorCount += 1
 	end
-	config.FieldErrorCount = Count
-	return config, "OK"
+	Config.FieldErrorCount = FieldErrorCount
+	return Config, "OK"
 end

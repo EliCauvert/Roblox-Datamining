@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 25.0ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local SharedFlagsModule = require(Parent1.SharedFlags)
@@ -36,9 +39,9 @@ local _ = require(Parent.ProductPurchase.v4.cartPricingResponseLineItem)
 local FormatNumberModule = require(Parent.Utility.formatNumber)
 local GetUpsellBadgeInfoModule = require(Parent.Utility.getUpsellBadgeInfo)
 local ConstantsModule = require(Parent.Generic.Constants)
-local UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSSINGLEPACKAGE = ConstantsModule.UNIFIED_ROBUX_UPSELL_MODAL_MIN_HEIGHT_PIXELS_SINGLE_PACKAGE
-local UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSDEFAULT = ConstantsModule.UNIFIED_ROBUX_UPSELL_MODAL_MIN_HEIGHT_PIXELS_DEFAULT
-local UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSWITHMULTIPLEPACKAGES = ConstantsModule.UNIFIED_ROBUX_UPSELL_MODAL_MIN_HEIGHT_PIXELS_WITH_MULTIPLE_PACKAGES
+local UnifiedRobuxUpsellModalMinHeightPixelsSinglePackage = ConstantsModule.UNIFIED_ROBUX_UPSELL_MODAL_MIN_HEIGHT_PIXELS_SINGLE_PACKAGE
+local UnifiedRobuxUpsellModalMinHeightPixelsDefault = ConstantsModule.UNIFIED_ROBUX_UPSELL_MODAL_MIN_HEIGHT_PIXELS_DEFAULT
+local UnifiedRobuxUpsellModalMinHeightPixelsWithMultiplePackages = ConstantsModule.UNIFIED_ROBUX_UPSELL_MODAL_MIN_HEIGHT_PIXELS_WITH_MULTIPLE_PACKAGES
 local FFlagAXMISWithBlackbird = SharedFlagsModule.FFlagAXMISWithBlackbird
 local FFlagEnableRobuxUpsellPlusButtonExperimentModule = require(Parent.Flags.FFlagEnableRobuxUpsellPlusButtonExperiment)
 local FFlagUnifiedPurchaseFlowMarketplaceUIImprovements = require(Parent.Parent.SharedFlags).FFlagUnifiedPurchaseFlowMarketplaceUIImprovements
@@ -60,13 +63,13 @@ local function UpsellProductDetailsLegacyImpl(p1, p2)
 	-- upvalues: BadgeTypeModule (copy), ReactModule (copy), View (copy), Text (copy), FormatNumberModule (copy), LocalizationService (copy), YellowBadgeModule (copy)
 	local Popular = if p1.badgeType == BadgeTypeModule.Popular then p2.Popular elseif p1.badgeType == BadgeTypeModule.LastPurchased then p2.LastPurchased else nil
 	local FireFill = if p1.badgeType == BadgeTypeModule.Popular then "icons/menu/fire_fill" else nil
-	local v1 = "size-full-1400 radius-medium padding-x-large row"
+	local Str = "size-full-1400 radius-medium padding-x-large row"
 	local AutoXyTextTitleSmallContentMutedTextAlignXLeft: string = if p1.isCompact then "auto-xy text-title-small content-muted text-align-x-left" else "auto-xy text-title-large content-muted text-align-x-left"
 	
 	return ReactModule.createElement(View, {
 		LayoutOrder = p1.layoutOrder,
 		onActivated = p1.onSelected,
-		tag = if p1.selected then v1 .. " bg-surface-200 stroke-system-contrast stroke-thick" else v1 .. " bg-surface-300 stroke-emphasis stroke-standard",
+		tag = if p1.selected then Str .. " bg-surface-200 stroke-system-contrast stroke-thick" else Str .. " bg-surface-300 stroke-emphasis stroke-standard",
 		Size = if p1.isCompact then UDim2.new(1, 0, 0, 40) else nil
 	}, {
 		LeftSide = ReactModule.createElement(View, {
@@ -227,10 +230,16 @@ local function UpsellProductDetails(p1)
 		BestValue = "IAPExperience.RobuxUpsell.Text.BestValue"
 	})
 	
-	return if GetFFlagIAPExperienceEnableMultiDisplayUpsellModule() then if FFlagFixUpsellModalUnevenLayoutModule then UpsellProductDetailsMultiDisplayFixedImpl(p1, UseLocalizationResult) else UpsellProductDetailsMultiDisplayImpl(p1, UseLocalizationResult) else UpsellProductDetailsLegacyImpl(p1, UseLocalizationResult)
+	if not GetFFlagIAPExperienceEnableMultiDisplayUpsellModule() then
+		return UpsellProductDetailsLegacyImpl(p1, UseLocalizationResult)
+	elseif FFlagFixUpsellModalUnevenLayoutModule then
+		return UpsellProductDetailsMultiDisplayFixedImpl(p1, UseLocalizationResult)
+	else
+		return UpsellProductDetailsMultiDisplayImpl(p1, UseLocalizationResult)
+	end
 end
 
-local function _(p1)
+local function resolveRobloxPlusCta(p1)
 	local RobloxPlusDiscountPercentage = p1.robloxPlusDiscountPercentage
 	
 	if type(RobloxPlusDiscountPercentage) == "number" then
@@ -240,16 +249,16 @@ local function _(p1)
 	end
 end
 
-local _ = function(p1)
+local function getFocusRootFocusable(p1)
 	return if p1 then not p1.isActive else nil
 end
 
-local _ = function(p1)
+local function getManageRecommendationsMenuProps(p1)
 	return if p1 then p1.viewProps else nil
 end
 
 local function UnifiedRobuxUpsellModal(p1)
-	-- upvalues: FFlagEnableRobuxUpsellPlusButtonExperimentModule (copy), UseCartPricingModule (copy), ReactModule (copy), UseLocalizationFunction (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), FFlagAXMISWithBlackbird (copy), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), UnifiedPurchaseModalTypeEnumModule (copy), CompactUpsellModalBreakpoint (copy), UseInitialButtonDisableDelayModule (copy), UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSDEFAULT (copy), GetFFlagIAPExperienceEnableMultiDisplayUpsellModule (copy), FFlagFixUpsellModalUnevenLayoutModule (copy), UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSWITHMULTIPLEPACKAGES (copy), UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSSINGLEPACKAGE (copy), UseScaledValueFunction (copy), FFlagShouldFixDevSubsFlashingTitleModule (copy), FFlagPurchasePromptVLOPUpsellSettingsEntryPointModule (copy), FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule (copy), UseManageRecommendationsMenuViewModelModule (copy), UseFocusNavigationRefsModule (copy), BuildCartPricingOfferCheckboxesModule (copy), View (copy), ProductDetailsContainerModule (copy), FillBehavior (copy), ButtonVariant (copy), Sheet (copy), UnifiedPurchaseModalHeaderModule (copy), PriceSummaryModule (copy), UnifiedProductDetailsModule (copy), CartPricingLoadingModule (copy), UpsellProductDetails (copy), ButtonGroup (copy), Orientation (copy), Enums (copy), FoundationModule (copy), Text (copy)
+	-- upvalues: FFlagEnableRobuxUpsellPlusButtonExperimentModule (copy), UseCartPricingModule (copy), ReactModule (copy), UseLocalizationFunction (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), FFlagAXMISWithBlackbird (copy), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), UnifiedPurchaseModalTypeEnumModule (copy), CompactUpsellModalBreakpoint (copy), UseInitialButtonDisableDelayModule (copy), UnifiedRobuxUpsellModalMinHeightPixelsDefault (copy), GetFFlagIAPExperienceEnableMultiDisplayUpsellModule (copy), FFlagFixUpsellModalUnevenLayoutModule (copy), UnifiedRobuxUpsellModalMinHeightPixelsWithMultiplePackages (copy), UnifiedRobuxUpsellModalMinHeightPixelsSinglePackage (copy), UseScaledValueFunction (copy), FFlagShouldFixDevSubsFlashingTitleModule (copy), FFlagPurchasePromptVLOPUpsellSettingsEntryPointModule (copy), FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule (copy), UseManageRecommendationsMenuViewModelModule (copy), UseFocusNavigationRefsModule (copy), BuildCartPricingOfferCheckboxesModule (copy), View (copy), ProductDetailsContainerModule (copy), FillBehavior (copy), ButtonVariant (copy), Sheet (copy), UnifiedPurchaseModalHeaderModule (copy), PriceSummaryModule (copy), UnifiedProductDetailsModule (copy), CartPricingLoadingModule (copy), UpsellProductDetails (copy), ButtonGroup (copy), Orientation (copy), Enums (copy), FoundationModule (copy), Text (copy)
 	local DiscountPercentage = nil
 	local OnActivated = nil
 	
@@ -302,35 +311,30 @@ local function UnifiedRobuxUpsellModal(p1)
 	})
 	local IsYBelow: boolean = if FFlagEnableUnifiedPurchaseFlowForDevSubs and p1.purchaseModalType == UnifiedPurchaseModalTypeEnumModule.DeveloperSubscription then p1.screenSize.Y > 0 and p1.screenSize.Y < CompactUpsellModalBreakpoint else p1.screenSize.Y < CompactUpsellModalBreakpoint
 	local UseInitialButtonDisableDelayModuleResult = UseInitialButtonDisableDelayModule(false)
-	local UseStateResult, UseStateResult2 = ReactModule.useState(UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSDEFAULT)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(UnifiedRobuxUpsellModalMinHeightPixelsDefault)
 	ReactModule.useEffect(function()
-		-- upvalues: GetFFlagIAPExperienceEnableMultiDisplayUpsellModule (upval), FFlagFixUpsellModalUnevenLayoutModule (upval), FFlagEnableUnifiedPurchaseFlowForDevSubs (upval), p1 (copy), UnifiedPurchaseModalTypeEnumModule (upval), UseStateResult2 (copy), UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSWITHMULTIPLEPACKAGES (upval), UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSSINGLEPACKAGE (upval), UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSDEFAULT (upval)
+		-- upvalues: GetFFlagIAPExperienceEnableMultiDisplayUpsellModule (upval), FFlagFixUpsellModalUnevenLayoutModule (upval), FFlagEnableUnifiedPurchaseFlowForDevSubs (upval), p1 (copy), UnifiedPurchaseModalTypeEnumModule (upval), UseStateResult2 (copy), UnifiedRobuxUpsellModalMinHeightPixelsWithMultiplePackages (upval), UnifiedRobuxUpsellModalMinHeightPixelsSinglePackage (upval), UnifiedRobuxUpsellModalMinHeightPixelsDefault (upval)
 		if not GetFFlagIAPExperienceEnableMultiDisplayUpsellModule() or FFlagFixUpsellModalUnevenLayoutModule then
 			if #p1.upsellSuggestions > 1 then
-				UseStateResult2(UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSWITHMULTIPLEPACKAGES)
+				UseStateResult2(UnifiedRobuxUpsellModalMinHeightPixelsWithMultiplePackages)
 			end
 			if FFlagEnableUnifiedPurchaseFlowForDevSubs and p1.purchaseModalType == UnifiedPurchaseModalTypeEnumModule.DeveloperSubscription then
-				UseStateResult2(UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSWITHMULTIPLEPACKAGES)
+				UseStateResult2(UnifiedRobuxUpsellModalMinHeightPixelsWithMultiplePackages)
 			end
-			return
 		elseif FFlagEnableUnifiedPurchaseFlowForDevSubs and p1.purchaseModalType == UnifiedPurchaseModalTypeEnumModule.DeveloperSubscription then
-			UseStateResult2(UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSWITHMULTIPLEPACKAGES)
-			
-			return
+			UseStateResult2(UnifiedRobuxUpsellModalMinHeightPixelsWithMultiplePackages)
 		else
 			local CountUpsellSuggestions = #p1.upsellSuggestions
 			
 			if CountUpsellSuggestions == 1 then
-				UseStateResult2(UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSSINGLEPACKAGE)
+				UseStateResult2(UnifiedRobuxUpsellModalMinHeightPixelsSinglePackage)
 				
 				return
 			end
 			if CountUpsellSuggestions == 2 then
-				UseStateResult2(UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSDEFAULT)
-				
-				return
+				UseStateResult2(UnifiedRobuxUpsellModalMinHeightPixelsDefault)
 			else
-				UseStateResult2(UNIFIEDROBUXUPSELLMODALMINHEIGHTPIXELSWITHMULTIPLEPACKAGES)
+				UseStateResult2(UnifiedRobuxUpsellModalMinHeightPixelsWithMultiplePackages)
 			end
 		end
 	end, { p1.upsellSuggestions, p1.purchaseModalType })
@@ -349,26 +353,16 @@ local function UnifiedRobuxUpsellModal(p1)
 			if FFlagAXMISWithBlackbird then
 				if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements and p1.product.itemName ~= "RobuxUpsell" then
 					UseStateResult2_1(UseLocalizationResult.BuyRobuxAndAvatar)
-					
-					return
 				else
 					UseStateResult2_1(UseLocalizationResult.BuyRobuxOnly)
-					
-					return
 				end
 			elseif FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then
 				UseStateResult2_1(UseLocalizationResult.BuyRobuxAndAvatar)
-				
-				return
 			else
 				UseStateResult2_1(UseLocalizationResult.BuyRobuxAndItems)
-				
-				return
 			end
 		elseif PurchaseModalType == UnifiedPurchaseModalTypeEnumModule.Experience then
 			UseStateResult2_1(UseLocalizationResult.BuyRobuxAndExperience)
-			
-			return
 		else
 			UseStateResult2_1(UseLocalizationResult.BuyRobuxAndItem)
 		end
@@ -384,9 +378,9 @@ local function UnifiedRobuxUpsellModal(p1)
 	local UseFocusNavigationRefsModuleResult, UseFocusNavigationRefsModuleResult2 = UseFocusNavigationRefsModule(p1.buttons.cancelPurchaseActivated, p1.onBuyItemButtonMounted, if (FFlagPurchasePromptVLOPUpsellSettingsEntryPointModule or FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule) and UseManageRecommendationsMenuViewModelModuleResult then not UseManageRecommendationsMenuViewModelModuleResult.isActive else nil)
 	ReactModule.useEffect(function() end, { p1.upsellSuggestions })
 	
-	local function _(p2)
+	local function v94(A) --[[ Line: 631 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: p1 (copy)
-		p1.onUpsellSuggestionsSelected(p2)
+		p1.onUpsellSuggestionsSelected(A)
 	end
 	
 	local Parts = string.split(UseLocalizationResult.DisclosureTermsURL, " {termsofuse} ")
@@ -422,7 +416,7 @@ local function UnifiedRobuxUpsellModal(p1)
 	local ColGapSmallSizeFull0AutoY: string = if OnActivated then "col gap-small size-full-0 auto-y" else RowWrapAlignXCenterAlignYCenterGapMediumSizeFull0AutoY
 	local RowWrapAlignXLeftAlignYCenterGapXxsmallSizeFull0AutoY: string = if FFlagIAPExperienceEnableMultiDisplayUpsellModule then "row wrap align-x-left align-y-center gap-xxsmall size-full-0 auto-y" else "row wrap auto-y align-y-center align-x-center size-full-0 gap-xxsmall"
 	local Small = if IsYBelow then "Small" elseif FFlagIAPExperienceEnableMultiDisplayUpsellModule then "Medium" else nil
-	local config = {
+	local Data = {
 		LayoutOrder = 1,
 		text = Subscribe,
 		onActivated = p1.buttons.buyItemActivated,
@@ -436,14 +430,14 @@ local function UnifiedRobuxUpsellModal(p1)
 	local ColAlignXCenterAlignYCenterGapMediumSizeFull0AutoY: string = if FFlagIAPExperienceEnableMultiDisplayUpsellModule then "col align-x-center align-y-center gap-medium size-full-0 auto-y" else "col gap-medium auto-y size-full-0 align-x-center align-y-center"
 	local CreateElementFunction = ReactModule.createElement
 	local Root = Sheet.Root
-	local config1 = {
+	local Data1 = {
 		preferCenterSheet = true,
 		onClose = p1.buttons.cancelPurchaseActivated,
 		snapPoints = { UseScaledValueResult, 0.8 },
 		centerSheetHeight = if FFlagFixUpsellModalUnevenLayoutModule then nil elseif FFlagIAPExperienceEnableMultiDisplayUpsellModule then UseScaledValueResult else nil,
 		ref = if UseInitialButtonDisableDelayModuleResult then nil else UseFocusNavigationRefsModuleResult
 	}
-	local config2 = {
+	local Data2 = {
 		Header = ReactModule.createElement(Sheet.Header, {
 			hasCloseAffordance = if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements and p1.hideUserRobuxBalance then true else nil
 		}, {
@@ -456,13 +450,13 @@ local function UnifiedRobuxUpsellModal(p1)
 	}
 	local CreateElementFunction3 = ReactModule.createElement
 	local Content = Sheet.Content
-	local config3 = { LayoutOrder = 2 }
-	local t = {}
+	local Config = { LayoutOrder = 2 }
+	local T = {}
 	local CreateElementFunction2 = ReactModule.createElement
-	local config4 = {
+	local Data3 = {
 		tag = if FFlagIAPExperienceEnableMultiDisplayUpsellModule then "col align-x-center align-y-start gap-medium size-full-0 auto-y" else "col gap-medium auto-y size-full-0 align-x-center align-y-start"
 	}
-	local config5 = {
+	local Data4 = {
 		ProductDetailsContainer = if Element1 then Element1 else ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = ColAlignXCenterAlignYCenterGapMediumSizeFull0AutoY
@@ -482,7 +476,7 @@ local function UnifiedRobuxUpsellModal(p1)
 		PostPurchaseActions = Element
 	}
 	local CreateElementFunction1 = ReactModule.createElement
-	local config6 = {
+	local Data5 = {
 		LayoutOrder = 2,
 		tag = if FFlagIAPExperienceEnableMultiDisplayUpsellModule then "col align-x-center align-y-start gap-medium size-full-0 auto-y padding-x-xsmall" else "col gap-medium auto-y size-full-0 align-x-center align-y-center padding-x-xsmall padding-y-small padding-bottom-xxlarge"
 	}
@@ -491,17 +485,17 @@ local function UnifiedRobuxUpsellModal(p1)
 	if FFlagIAPExperienceEnableMultiDisplayUpsellModule then
 		Elements = {}
 		
-		for LayoutOrder, upsellSuggestion in ipairs(p1.upsellSuggestions) do
+		for LayoutOrder, UpsellSuggestion in ipairs(p1.upsellSuggestions) do
 			Elements["UpsellPackage" .. tostring(LayoutOrder)] = ReactModule.createElement(UpsellProductDetails, {
 				layoutOrder = LayoutOrder,
-				product = upsellSuggestion,
+				product = UpsellSuggestion,
 				selected = p1.selectedUpsellIndex == LayoutOrder,
 				isCompact = IsYBelow,
 				onSelected = function()
-					-- upvalues: LayoutOrder (copy), p1 (copy)
-					p1.onUpsellSuggestionsSelected(LayoutOrder)
+					-- upvalues: LayoutOrder (copy), p1 (copy), v94 (copy)
+					v94(LayoutOrder)
 				end,
-				badgeType = upsellSuggestion.badgeType
+				badgeType = UpsellSuggestion.badgeType
 			})
 		end
 	else
@@ -512,8 +506,8 @@ local function UnifiedRobuxUpsellModal(p1)
 				selected = p1.selectedUpsellIndex == 1,
 				isCompact = IsYBelow,
 				onSelected = function()
-					-- upvalues: p1 (copy)
-					p1.onUpsellSuggestionsSelected(1)
+					-- upvalues: p1 (copy), v94 (copy)
+					v94(1)
 				end
 			}),
 			UpsellPackage2 = if #p1.upsellSuggestions > 1 then ReactModule.createElement(UpsellProductDetails, {
@@ -522,17 +516,17 @@ local function UnifiedRobuxUpsellModal(p1)
 				selected = p1.selectedUpsellIndex == 2,
 				isCompact = IsYBelow,
 				onSelected = function()
-					-- upvalues: p1 (copy)
-					p1.onUpsellSuggestionsSelected(2)
+					-- upvalues: p1 (copy), v94 (copy)
+					v94(2)
 				end,
 				badgeType = p1.upsellSuggestions[2].badgeType
 			}) else nil
 		}
 	end
-	config5.UpsellSuggestions = CreateElementFunction1(View, config6, Elements)
-	t.SheetContentContainer = CreateElementFunction2(View, config4, config5)
-	config2.Content = CreateElementFunction3(Content, config3, t)
-	config2.Actions = ReactModule.createElement(Sheet.Actions, { LayoutOrder = 3 }, {
+	Data4.UpsellSuggestions = CreateElementFunction1(View, Data5, Elements)
+	T.SheetContentContainer = CreateElementFunction2(View, Data3, Data4)
+	Data2.Content = CreateElementFunction3(Content, Config, T)
+	Data2.Actions = ReactModule.createElement(Sheet.Actions, { LayoutOrder = 3 }, {
 		ReactModule.createElement(View, { LayoutOrder = 1, tag = ColGapSmallSizeFull0AutoY }, {
 			BuyAndPlusRow = if OnActivated then ReactModule.createElement(ButtonGroup, {
 				LayoutOrder = 1,
@@ -540,12 +534,12 @@ local function UnifiedRobuxUpsellModal(p1)
 				size = Small,
 				buttons = {
 					{
-						text = config.text,
-						onActivated = config.onActivated,
-						inputDelay = config.inputDelay,
-						isDisabled = config.isDisabled,
-						ref = config.ref,
-						variant = config.variant
+						text = Data.text,
+						onActivated = Data.onActivated,
+						inputDelay = Data.inputDelay,
+						isDisabled = Data.isDisabled,
+						ref = Data.ref,
+						variant = Data.variant
 					},
 					{
 						text = UseLocalizationResult.GetTenPercentOff,
@@ -555,7 +549,7 @@ local function UnifiedRobuxUpsellModal(p1)
 						icon = Enums.IconName.RobloxPlus
 					}
 				}
-			}) else ReactModule.createElement(FoundationModule.Button, config),
+			}) else ReactModule.createElement(FoundationModule.Button, Data),
 			DisclosureTerms = ReactModule.createElement(View, {
 				LayoutOrder = 2,
 				tag = RowWrapAlignXLeftAlignYCenterGapXxsmallSizeFull0AutoY
@@ -586,7 +580,7 @@ local function UnifiedRobuxUpsellModal(p1)
 		})
 	})
 	
-	return CreateElementFunction(Root, config1, config2)
+	return CreateElementFunction(Root, Data1, Data2)
 end
 
 return function(p2)

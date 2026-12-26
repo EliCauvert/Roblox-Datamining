@@ -1,14 +1,17 @@
-﻿local ContentProvider = game:GetService("ContentProvider")
-local list = { 0.5, 1, 2 }
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
 
-local function _(AssetFetchStatus): boolean
+local ContentProvider = game:GetService("ContentProvider")
+local List = { 0.5, 1, 2 }
+
+local function isRetryable(AssetFetchStatus): boolean
 	return AssetFetchStatus == Enum.AssetFetchStatus.Failure or AssetFetchStatus == Enum.AssetFetchStatus.TimedOut
 end
 
 return function(ContentId, p1, p2)
-	-- upvalues: ContentProvider (copy), list (copy)
+	-- upvalues: ContentProvider (copy), List (copy)
 	local ContentProvider1 = if p2 and p2.contentProvider then p2.contentProvider else ContentProvider
-	local RetryDelays = if p2 and p2.retryDelays then p2.retryDelays else list
+	local RetryDelays = if p2 and p2.retryDelays then p2.retryDelays else List
 	local Wait: (any) -> () = if p2 and p2.wait then p2.wait else task.wait
 	for i = 1, #RetryDelays + 1 do
 		local AssetFetchStatus = nil

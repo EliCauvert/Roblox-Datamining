@@ -1,4 +1,7 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local SharedFlagsModule = require(CurrencyTransfers.Parent.SharedFlags)
 local _ = require(CurrencyTransfers.Stores.createTransferStore)
 local GetTransferRequestByIdRequestModule = require(CurrencyTransfers.NetworkRequests.getTransferRequestByIdRequest)
@@ -55,8 +58,6 @@ return function(p1, p2, p3, p4)
 			-- upvalues: applyBlockState (copy)
 			applyBlockState()
 		end)
-		
-		return
 	else
 		applyBlockState()
 	end

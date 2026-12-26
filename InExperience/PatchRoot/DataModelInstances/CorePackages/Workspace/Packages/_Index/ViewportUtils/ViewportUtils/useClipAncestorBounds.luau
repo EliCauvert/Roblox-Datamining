@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ViewportUtils").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Parent = script:FindFirstAncestor("ViewportUtils").Parent
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local IntersectBoundsModule = require(script.Parent.intersectBounds)
@@ -6,16 +9,16 @@ local FIntLuaAppUpdateImpressionsViewportBoundsPositionThreshold = SharedFlagsMo
 local FIntLuaAppViewportBoundsScreenSizeThreshold = SharedFlagsModule.FIntLuaAppViewportBoundsScreenSizeThreshold
 
 local function getGuiAncestors(Current)
-	local List = {}
+	local Parents = {}
 	local Parent = Current.Parent
 	while Parent and (Parent ~= game and Parent:IsA("GuiObject")) do
-		table.insert(List, Parent)
+		table.insert(Parents, Parent)
 		Parent = Parent.Parent
 	end
-	return List
+	return Parents
 end
 
-local function _(Frame: Frame)
+local function computeBounds(Frame: Frame) --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
 	local AbsolutePosition = Frame.AbsolutePosition
 	
 	return {
@@ -25,21 +28,17 @@ local function _(Frame: Frame)
 end
 
 local function computeClipBounds(Frames)
-	-- upvalues: IntersectBoundsModule (copy)
+	-- upvalues: IntersectBoundsModule (copy), computeBounds (copy)
 	local v1 = nil
 	
-	for _, frame in Frames do
-		if frame.ClipsDescendants or frame:GetStyled("ClipsDescendants") == true then
-			local AbsolutePosition = frame.AbsolutePosition
-			local config = {
-				min = AbsolutePosition,
-				max = AbsolutePosition + frame.AbsoluteSize
-			}
+	for _, Frame in Frames do
+		if Frame.ClipsDescendants or Frame:GetStyled("ClipsDescendants") == true then
+			local Bounds = computeBounds(Frame)
 			
 			if v1 then
-				v1 = IntersectBoundsModule(v1, config)
+				v1 = IntersectBoundsModule(v1, Bounds)
 			else
-				v1 = config
+				v1 = Bounds
 			end
 		end
 	end
@@ -58,11 +57,11 @@ return function(p1)
 			
 			return
 		end
-		local List = {}
+		local Connections = {}
 		local Frames = {}
 		local DeferredThread = nil
 		
-		local function _()
+		local function cancelPendingUpdate() --[[ Line: 64 | Recovered 2 calls inlined by the compiler ]]
 			-- upvalues: DeferredThread (ref)
 			if DeferredThread then
 				task.cancel(DeferredThread)
@@ -70,7 +69,7 @@ return function(p1)
 			end
 		end
 		
-		local _ = function()
+		local function scheduleUpdateBounds()
 			-- upvalues: DeferredThread (ref), UseStateResult2 (upval), computeClipBounds (upval), Frames (ref)
 			if not DeferredThread then
 				DeferredThread = task.defer(function()
@@ -78,40 +77,37 @@ return function(p1)
 					DeferredThread = nil
 					UseStateResult2((computeClipBounds(Frames)))
 				end)
-				
-				return
 			end
 		end
 		
 		local function disconnectAncestorConnections()
-			-- upvalues: List (ref)
-			for _, Connection in List do
+			-- upvalues: Connections (ref)
+			for _, Connection in Connections do
 				if Connection.Connected then
 					Connection:Disconnect()
 				end
 			end
-			List = {}
+			Connections = {}
 		end
 		
 		local function connectToAncestors()
-			-- upvalues: DeferredThread (ref), disconnectAncestorConnections (copy), Frames (ref), getGuiAncestors (upval), Current (copy), UseStateResult2 (upval), computeClipBounds (upval), List (ref), connectToAncestors (copy), FIntLuaAppUpdateImpressionsViewportBoundsPositionThreshold (upval), FIntLuaAppViewportBoundsScreenSizeThreshold (upval)
-			if DeferredThread then
-				task.cancel(DeferredThread)
-				DeferredThread = nil
-			end
+			-- upvalues: DeferredThread (ref), disconnectAncestorConnections (copy), Frames (ref), getGuiAncestors (upval), Current (copy), UseStateResult2 (upval), computeClipBounds (upval), Connections (ref), connectToAncestors (copy), FIntLuaAppUpdateImpressionsViewportBoundsPositionThreshold (upval), FIntLuaAppViewportBoundsScreenSizeThreshold (upval), cancelPendingUpdate (copy)
+			cancelPendingUpdate()
 			disconnectAncestorConnections()
 			Frames = getGuiAncestors(Current)
 			UseStateResult2((computeClipBounds(Frames)))
 			
-			for _, frame in Frames do
-				table.insert(List, frame:GetPropertyChangedSignal("ClipsDescendants"):Connect(connectToAncestors))
-				table.insert(List, frame:GetStyledPropertyChangedSignal("ClipsDescendants"):Connect(connectToAncestors))
+			for _, Frame in Frames do
+				local ClipsDescendantsPropertyChangedSignal = Frame:GetPropertyChangedSignal("ClipsDescendants")
+				table.insert(Connections, ClipsDescendantsPropertyChangedSignal:Connect(connectToAncestors))
+				local ClipsDescendantsStyledPropertyChangedSignal = Frame:GetStyledPropertyChangedSignal("ClipsDescendants")
+				table.insert(Connections, ClipsDescendantsStyledPropertyChangedSignal:Connect(connectToAncestors))
 				
-				if frame.ClipsDescendants or frame:GetStyled("ClipsDescendants") == true then
-					local AbsolutePosition = frame.AbsolutePosition
-					table.insert(List, frame:GetPropertyChangedSignal("AbsolutePosition"):Connect(function()
-						-- upvalues: frame (copy), FIntLuaAppUpdateImpressionsViewportBoundsPositionThreshold (upval), AbsolutePosition (ref), DeferredThread (upval), UseStateResult2 (upval), computeClipBounds (upval), Frames (upval)
-						local AbsolutePosition1 = frame.AbsolutePosition
+				if Frame.ClipsDescendants or Frame:GetStyled("ClipsDescendants") == true then
+					local AbsolutePosition = Frame.AbsolutePosition
+					table.insert(Connections, Frame:GetPropertyChangedSignal("AbsolutePosition"):Connect(function()
+						-- upvalues: Frame (copy), FIntLuaAppUpdateImpressionsViewportBoundsPositionThreshold (upval), AbsolutePosition (ref), DeferredThread (upval), UseStateResult2 (upval), computeClipBounds (upval), Frames (upval)
+						local AbsolutePosition1 = Frame.AbsolutePosition
 						local AbsolutePositionDelta = AbsolutePosition1 - AbsolutePosition
 						
 						if math.abs(AbsolutePositionDelta.X) < FIntLuaAppUpdateImpressionsViewportBoundsPositionThreshold and math.abs(AbsolutePositionDelta.Y) < FIntLuaAppUpdateImpressionsViewportBoundsPositionThreshold then return end
@@ -123,14 +119,12 @@ return function(p1)
 								DeferredThread = nil
 								UseStateResult2((computeClipBounds(Frames)))
 							end)
-							
-							return
 						end
 					end))
-					local AbsoluteSize = frame.AbsoluteSize
-					table.insert(List, frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-						-- upvalues: frame (copy), FIntLuaAppViewportBoundsScreenSizeThreshold (upval), AbsoluteSize (ref), DeferredThread (upval), UseStateResult2 (upval), computeClipBounds (upval), Frames (upval)
-						local AbsoluteSize1 = frame.AbsoluteSize
+					local AbsoluteSize = Frame.AbsoluteSize
+					table.insert(Connections, Frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+						-- upvalues: Frame (copy), FIntLuaAppViewportBoundsScreenSizeThreshold (upval), AbsoluteSize (ref), DeferredThread (upval), UseStateResult2 (upval), computeClipBounds (upval), Frames (upval)
+						local AbsoluteSize1 = Frame.AbsoluteSize
 						local AbsoluteSizeDelta = AbsoluteSize1 - AbsoluteSize
 						
 						if math.abs(AbsoluteSizeDelta.X) < FIntLuaAppViewportBoundsScreenSizeThreshold and math.abs(AbsoluteSizeDelta.Y) < FIntLuaAppViewportBoundsScreenSizeThreshold then return end
@@ -142,8 +136,6 @@ return function(p1)
 								DeferredThread = nil
 								UseStateResult2((computeClipBounds(Frames)))
 							end)
-							
-							return
 						end
 					end))
 				end
@@ -157,11 +149,8 @@ return function(p1)
 		end)
 		
 		return function()
-			-- upvalues: DeferredThread (ref), AncestryChangedConnection (copy), disconnectAncestorConnections (copy)
-			if DeferredThread then
-				task.cancel(DeferredThread)
-				DeferredThread = nil
-			end
+			-- upvalues: DeferredThread (ref), AncestryChangedConnection (copy), disconnectAncestorConnections (copy), cancelPendingUpdate (copy)
+			cancelPendingUpdate()
 			AncestryChangedConnection:Disconnect()
 			disconnectAncestorConnections()
 		end

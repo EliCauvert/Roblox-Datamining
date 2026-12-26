@@ -1,4 +1,7 @@
-﻿local Result1 = nil
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local Result1 = nil
 local Success, Result = pcall(function()
 	return UserSettings():IsUserFeatureEnabled("UserFlagRemoveMessageFromMessageLog")
 end)
@@ -8,7 +11,7 @@ local Success1, Result2 = pcall(function()
 	return UserSettings():IsUserFeatureEnabled("UserIsChatTranslationEnabled2")
 end)
 Result2_1 = Success1 and Result2
-local t = {}
+local T = {}
 local Parent = script.Parent
 local ChatSettingsModule = require(game:GetService("Chat"):WaitForChild("ClientChatModules"):WaitForChild("ChatSettings"))
 local ChatTranslationEnabled = nil
@@ -77,8 +80,6 @@ function Module.UpdateMessageFiltered(p2, p3)
 				table.remove(p2.MessageLog, Index)
 			end
 			p2.MessageLogDisplay:UpdateMessageFiltered(v1)
-			
-			return
 		end
 	else
 		p2:AddMessageToChannelByTimeStamp(p3)
@@ -119,8 +120,8 @@ function Module.AddMessagesToChannelByTimeStamp(p6, p7, p8)
 	if p6.Active then
 		p6.MessageLogDisplay:Clear()
 		
-		for i1 = 1, #p6.MessageLog do
-			p6.MessageLogDisplay:AddMessage(p6.MessageLog[i1])
+		for i = 1, #p6.MessageLog do
+			p6.MessageLogDisplay:AddMessage(p6.MessageLog[i])
 		end
 	end
 end
@@ -139,7 +140,7 @@ function Module.AddMessageToChannelByTimeStamp(p9, p10)
 		return
 	end
 	for i = 1, #p9.MessageLog do
-		if p10.Time >= p9.MessageLog[i].Time then
+		if not (p10.Time < p9.MessageLog[i].Time) then
 			continue
 		end
 		table.insert(p9.MessageLog, i, p10)
@@ -174,17 +175,17 @@ function Module.RegisterChannelTab(p11, ChannelTab)
 	p11.ChannelTab = ChannelTab
 end
 
-function t.new(Name, MessageLogDisplay)
+function T.new(Name, MessageLogDisplay)
 	-- upvalues: Module (copy)
-	local self = setmetatable({}, Module)
-	self.Destroyed = false
-	self.Active = false
-	self.MessageLog = {}
-	self.MessageLogDisplay = MessageLogDisplay
-	self.ChannelTab = nil
-	self.Name = Name
+	local Meta = setmetatable({}, Module)
+	Meta.Destroyed = false
+	Meta.Active = false
+	Meta.MessageLog = {}
+	Meta.MessageLogDisplay = MessageLogDisplay
+	Meta.ChannelTab = nil
+	Meta.Name = Name
 	
-	return self
+	return Meta
 end
 
-return t
+return T

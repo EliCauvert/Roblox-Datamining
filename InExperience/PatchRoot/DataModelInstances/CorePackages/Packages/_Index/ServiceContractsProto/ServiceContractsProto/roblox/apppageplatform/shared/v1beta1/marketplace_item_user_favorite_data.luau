@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -28,29 +31,29 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v9 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
 				local VarInt
-				VarInt, v9 = ProtoModule.readVarInt(Buf, v1)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_favorited = VarInt ~= 0
 			else
 				local _
-				_, v9 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-			v1 = VarInt2 + VarInt1
+			local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
+			A = VarInt2 + VarInt1
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v9 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v9 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -59,12 +62,12 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.is_favorited then
-		t.isFavorited = self.is_favorited
+		T.isFavorited = self.is_favorited
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -84,9 +87,9 @@ Module.descriptor = {
 	name = "MarketplaceItemUserFavoriteData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.MarketplaceItemUserFavoriteData"
 }
-local config = { MarketplaceItemUserFavoriteData = Module }
-TypeRegistryModule.default:register(config.MarketplaceItemUserFavoriteData)
+local Data = { MarketplaceItemUserFavoriteData = Module }
+TypeRegistryModule.default:register(Data.MarketplaceItemUserFavoriteData)
 
 return {
-	MarketplaceItemUserFavoriteData = config.MarketplaceItemUserFavoriteData
+	MarketplaceItemUserFavoriteData = Data.MarketplaceItemUserFavoriteData
 }

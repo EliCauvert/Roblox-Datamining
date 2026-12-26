@@ -1,14 +1,18 @@
-﻿local AppDebug = script:FindFirstAncestor("AppDebug")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local AppDebug = script:FindFirstAncestor("AppDebug")
+local Parent = AppDebug.Parent
 local LogTreeModule = require(AppDebug.LogTree)
-local Levels = require(AppDebug.Parent.Lumberyak).Logger.Levels
-local config = {
+local Levels = require(Parent.Lumberyak).Logger.Levels
+local Map = {
 	[Levels.Error] = "pink",
 	[Levels.Warning] = "orange",
 	[Levels.Info] = "yellow",
 	[Levels.Debug] = "cyan",
 	[Levels.Trace] = "green"
 }
-local config1 = {
+local Map1 = {
 	[Levels.Error] = 1,
 	[Levels.Warning] = 2,
 	[Levels.Info] = 3,
@@ -16,35 +20,34 @@ local config1 = {
 	[Levels.Trace] = 5
 }
 
-local function _(p1): string
-	-- upvalues: config (copy)
-	local Entry = config[p1]
+local function maxLevelToGraphvizAttr(p1): string --[[ Line: 28 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Map (copy)
+	local Entry = Map[p1]
 	
 	return Entry and string.format(" fillcolor=%s style=filled", Entry) or ""
 end
 
-local _ = function(p1)
-	-- upvalues: config1 (copy)
-	return config1[p1] or 0
+local function getLevelRank(p1) --[[ Line: 33 | Recovered 4 calls inlined by the compiler ]]
+	-- upvalues: Map1 (copy)
+	return Map1[p1] or 0
 end
 
-local _ = function(p1, p2)
-	-- upvalues: config1 (copy)
-	return (config1[p2] or 0) < (config1[p1] or 0) and p1 or p2
+local function maxLogLevel(p1, MaxLevel) --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Map1 (copy), getLevelRank (copy)
+	return getLevelRank(MaxLevel) < getLevelRank(p1) and p1 or MaxLevel
 end
 
 local function dfsGraphviz(p1, p2): string
-	-- upvalues: config1 (copy), config (copy), dfsGraphviz (copy)
-	local v1 = ""
+	-- upvalues: Map1 (copy), Map (copy), dfsGraphviz (copy), maxLevelToGraphvizAttr (copy), getLevelRank (copy), maxLogLevel (copy)
+	local Str = ""
 	local Text = tostring(p1.name)
 	
-	for _, sink in p1.sinks do
-		Text ..= "\\n(sink: " .. tostring(sink.maxLevel) .. ")"
-		local MaxLevel = sink.maxLevel
-		p2 = (config1[MaxLevel] or 0) < (config1[p2] or 0) and p2 or MaxLevel
+	for _, Sink in p1.sinks do
+		Text ..= "\\n(sink: " .. tostring(Sink.maxLevel) .. ")"
+		local MaxLevel = Sink.maxLevel
+		p2 = maxLogLevel(p2, MaxLevel)
 	end
-	local Entry = config[p2]
-	local Text1 = v1 .. string.format("\"%s\" [label=\"%s\"%s];\n", p1.name, Text, Entry and string.format(" fillcolor=%s style=filled", Entry) or "")
+	local Text1 = Str .. string.format("\"%s\" [label=\"%s\"%s];\n", p1.name, Text, maxLevelToGraphvizAttr(p2))
 	
 	for i, _ in p1.children do
 		Text1 = (Text1 .. string.format("\"%s\" -> \"%s\"\n", tostring(i.name), p1.name)) .. dfsGraphviz(i, p2)

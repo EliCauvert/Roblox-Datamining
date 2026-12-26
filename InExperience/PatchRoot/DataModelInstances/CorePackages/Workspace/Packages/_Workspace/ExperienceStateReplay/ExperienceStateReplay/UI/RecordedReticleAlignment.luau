@@ -1,8 +1,11 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local Players = game:GetService("Players")
 local AimAlignmentProbeModule = require(script.Parent.AimAlignmentProbe)
 local FFlagExperienceStateReplayRecordedViewportEventModule = require(script.Parent.Parent.Flags.FFlagExperienceStateReplayRecordedViewportEvent)
 
-local function _(Vector, Vector1): UDim2
+local function translatedPosition(Vector, Vector1): UDim2
 	return UDim2.new(Vector.X.Scale, Vector.X.Offset + math.round(Vector1.X), Vector.Y.Scale, Vector.Y.Offset + math.round(Vector1.Y))
 end
 
@@ -47,19 +50,19 @@ local function discover(Ancestor, Vector, Vector1)
 		if Gui:IsA("GuiObject") and Gui.Visible and isEnabledScreenGuiDescendant(Gui, Ancestor) then
 			local AbsoluteSize: number = Gui.AbsoluteSize
 			local IsWeaponCrosshair = isWeaponCrosshair(Gui, Ancestor)
-			local v1: number = if IsWeaponCrosshair then 256 else 128
+			local A: number = if IsWeaponCrosshair then 256 else 128
 			
-			if AbsoluteSize.X > 0 and AbsoluteSize.Y > 0 and AbsoluteSize.X <= v1 and AbsoluteSize.Y <= v1 then
+			if AbsoluteSize.X > 0 and AbsoluteSize.Y > 0 and AbsoluteSize.X <= A and AbsoluteSize.Y <= A then
 				local NewAbsolutePosition = Gui.AbsolutePosition + AbsoluteSize / 2
-				local IsMagnitudeBelow: boolean = Vector ~= nil and (math.abs(NewAbsolutePosition.X - Vector.X) <= 8 and math.abs(NewAbsolutePosition.Y - Vector.Y) <= 8)
-				local IsMagnitudeBelow1: boolean = math.abs(NewAbsolutePosition.X - Vector1.X) <= 128 and math.abs(NewAbsolutePosition.Y - Vector1.Y) <= 128
-				local IsMagnitudeBelow2: boolean = Vector ~= nil and (math.abs(NewAbsolutePosition.X - Vector.X) <= 128 and math.abs(NewAbsolutePosition.Y - Vector.Y) <= 128)
+				local IsAbsoluteYBelow: boolean = Vector ~= nil and (math.abs(NewAbsolutePosition.X - Vector.X) <= 8 and math.abs(NewAbsolutePosition.Y - Vector.Y) <= 8)
+				local IsAbsoluteYBelow1: boolean = math.abs(NewAbsolutePosition.X - Vector1.X) <= 128 and math.abs(NewAbsolutePosition.Y - Vector1.Y) <= 128
+				local IsAbsoluteYBelow2: boolean = Vector ~= nil and (math.abs(NewAbsolutePosition.X - Vector.X) <= 128 and math.abs(NewAbsolutePosition.Y - Vector.Y) <= 128)
 				local IsYBelow: boolean = IsWeaponCrosshair and (NewAbsolutePosition.X >= 0 and (NewAbsolutePosition.Y >= 0 and (NewAbsolutePosition.X <= Vector1.X * 2 and NewAbsolutePosition.Y <= Vector1.Y * 2)))
 				
-				if AimAlignmentProbeModule.isAimName(Gui.Name) and (IsMagnitudeBelow1 or IsMagnitudeBelow2 or IsYBelow) then
+				if AimAlignmentProbeModule.isAimName(Gui.Name) and (IsAbsoluteYBelow1 or IsAbsoluteYBelow2 or IsYBelow) then
 					table.insert(Frames, Gui)
 					NewAbsolutePositions[Gui] = NewAbsolutePosition
-				elseif IsMagnitudeBelow then
+				elseif IsAbsoluteYBelow then
 					table.insert(Frames1, Gui)
 					NewAbsolutePositions[Gui] = NewAbsolutePosition
 				end
@@ -67,19 +70,19 @@ local function discover(Ancestor, Vector, Vector1)
 		end
 	end
 	local Frames2 = if #Frames > 0 then Frames else Frames1
-	local t = {}
+	local T = {}
 	
-	for _, value in Frames2 do
-		t[value] = true
+	for _, Value in Frames2 do
+		T[Value] = true
 	end
 	local List = {}
 	local Flag = nil
 	
-	for _, value1 in Frames2 do
-		local Parent = value1.Parent
+	for _, Value1 in Frames2 do
+		local Parent = Value1.Parent
 		Flag = false
 		while Parent ~= nil and Parent ~= Ancestor do
-			if not t[Parent] then
+			if not T[Parent] then
 				Parent = Parent.Parent
 				continue
 			end
@@ -87,7 +90,7 @@ local function discover(Ancestor, Vector, Vector1)
 			break
 		end
 		if not Flag then
-			table.insert(List, value1)
+			table.insert(List, Value1)
 		end
 	end
 	return List, #Frames > 0, NewAbsolutePositions
@@ -108,9 +111,9 @@ return {
 		
 		local function clear()
 			-- upvalues: List (ref), T (ref), Count (ref)
-			for _, value in List do
-				if value.object.Parent ~= nil and value.object.Position == value.applied then
-					value.object.Position = value.base
+			for _, Value in List do
+				if Value.object.Parent ~= nil and Value.object.Position == Value.applied then
+					Value.object.Position = Value.base
 				end
 			end
 			List = {}
@@ -153,13 +156,13 @@ return {
 				local Flag = false
 				
 				for i = #List, 1, -1 do
-					local Entry = List[i]
+					local Item = List[i]
 					
-					if not Entry.object:IsDescendantOf(CallbackResult) or not Entry.object.Visible or not isEnabledScreenGuiDescendant(Entry.object, CallbackResult) then
-						if Entry.object.Parent ~= nil and Entry.object.Position == Entry.applied then
-							Entry.object.Position = Entry.base
+					if not Item.object:IsDescendantOf(CallbackResult) or not Item.object.Visible or not isEnabledScreenGuiDescendant(Item.object, CallbackResult) then
+						if Item.object.Parent ~= nil and Item.object.Position == Item.applied then
+							Item.object.Position = Item.base
 						end
-						print("[AIMALIGN] deselecting " .. Entry.object:GetFullName())
+						print("[AIMALIGN] deselecting " .. Item.object:GetFullName())
 						table.remove(List, i)
 						Flag = true
 					end
@@ -169,7 +172,7 @@ return {
 				end
 				if #List == 0 and (Flag or Count % 60 == 1) then
 					local DiscoverResult, DiscoverResult2, DiscoverResult3 = discover(CallbackResult, if IsYAbove then DMCTRecordedViewportSizeAttribute / 2 else nil, ViewportSize / 2)
-					local t = {}
+					local T1 = {}
 					
 					for _, Object1 in DiscoverResult do
 						if DiscoverResult2 or T[Object1] then
@@ -181,25 +184,25 @@ return {
 							})
 							print("[AIMALIGN] centering " .. Object1:GetFullName())
 						else
-							t[Object1] = true
+							T1[Object1] = true
 						end
 					end
-					T = t
+					T = T1
 				end
-				for _, value in List do
-					local Position = value.object.Position
+				for _, Value in List do
+					local Position = Value.object.Position
 					
-					if Position ~= value.applied then
-						value.base = Position
+					if Position ~= Value.applied then
+						Value.base = Position
 					end
-					local Base = value.base
-					local Offset = value.offset or ViewportSizeRatio
-					value.applied = UDim2.new(Base.X.Scale, Base.X.Offset + math.round(Offset.X), Base.Y.Scale, Base.Y.Offset + math.round(Offset.Y))
-					value.object.Position = value.applied
+					local Base = Value.base
+					local Offset = Value.offset or ViewportSizeRatio
+					Value.applied = UDim2.new(Base.X.Scale, Base.X.Offset + math.round(Offset.X), Base.Y.Scale, Base.Y.Offset + math.round(Offset.Y))
+					Value.object.Position = Value.applied
 				end
 				if Count % 300 == 1 and #List > 0 then
-					local Entry = List[1]
-					print("[AIMALIGN] active=" .. Entry.object:GetFullName() .. " applied=" .. tostring(Entry.applied) .. " absolute=" .. tostring(Entry.object.AbsolutePosition))
+					local Item = List[1]
+					print("[AIMALIGN] active=" .. Item.object:GetFullName() .. " applied=" .. tostring(Item.applied) .. " absolute=" .. tostring(Item.object.AbsolutePosition))
 				end
 			end,
 			clear = clear

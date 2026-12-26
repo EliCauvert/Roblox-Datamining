@@ -1,4 +1,7 @@
-﻿local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
 local DependenciesModule = require(PYMKCarousel.dependencies)
 local Parent = PYMKCarousel.Parent
 local ReactModule = require(Parent.React)
@@ -12,30 +15,30 @@ local FFlagPymkCarouselExtendProps = require(Parent.SharedFlags).FFlagPymkCarous
 
 return function(p1, p2)
 	-- upvalues: FFlagLuaAppEnableSduiHomePage (copy), FFlagPymkCarouselExtendProps (copy), UseSelectorFunction (copy), RoduxFriends (copy), TutilsModule (copy), ReactModule (copy), RecommendationContextType (copy)
-	local P1 = nil
+	local p3 = nil
 	
 	if FFlagLuaAppEnableSduiHomePage then
-		P1 = p2 or {}
+		p3 = p2 or {}
 	elseif FFlagPymkCarouselExtendProps then
-		local UseSelectorResult = UseSelectorFunction(function(p3)
+		local UseSelectorResult = UseSelectorFunction(function(p4)
 			-- upvalues: RoduxFriends (upval)
-			return RoduxFriends.Selectors.selectRecommendationsForUserId(p3)((tostring(p3.LocalUserId))) or {}
+			return RoduxFriends.Selectors.selectRecommendationsForUserId(p4)((tostring(p4.LocalUserId))) or {}
 		end, TutilsModule.shallowEqual)
-		P1 = p2 or UseSelectorResult
+		p3 = p2 or UseSelectorResult
 	else
-		P1 = UseSelectorFunction(function(p3)
+		p3 = UseSelectorFunction(function(p4)
 			-- upvalues: RoduxFriends (upval)
-			return RoduxFriends.Selectors.selectRecommendationsForUserId(p3)((tostring(p3.LocalUserId))) or {}
+			return RoduxFriends.Selectors.selectRecommendationsForUserId(p4)((tostring(p4.LocalUserId))) or {}
 		end, TutilsModule.shallowEqual)
 	end
 	return (ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), RecommendationContextType (upval), P1 (ref)
+		-- upvalues: p1 (copy), RecommendationContextType (upval), p3 (ref)
 		local Contacts = {}
 		
-		for _, value in p1 do
-			if value.recommendationContextType == RecommendationContextType.Contacts then
-				local Id = value.id
-				local Entry = P1[Id]
+		for _, Value in p1 do
+			if Value.recommendationContextType == RecommendationContextType.Contacts then
+				local Id = Value.id
+				local Entry = p3[Id]
 				
 				if Entry then
 					Contacts[Id] = {
@@ -47,5 +50,5 @@ return function(p1, p2)
 			end
 		end
 		return { contacts = Contacts }
-	end, { p1, P1 }))
+	end, { p1, p3 }))
 end

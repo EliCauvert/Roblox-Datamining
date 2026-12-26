@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local RoduxModule = require(Parent.Rodux)
 local Dictionary = require(Parent.llama).Dictionary
@@ -29,13 +32,17 @@ return RoduxModule.createReducer({
 	end,
 	[require(Actions.AutocompleteDropdownTypeChanged).name] = function(p1, p2)
 		-- upvalues: Dictionary (copy)
-		return if p2.autocompleteType == p1.autocompleteType then p1 else Dictionary.join(p1, {
-			activated = false,
-			query = "",
-			selectedIndex = 1,
-			autocompleteType = p2.autocompleteType,
-			results = {}
-		})
+		if p2.autocompleteType == p1.autocompleteType then
+			return p1
+		else
+			return Dictionary.join(p1, {
+				activated = false,
+				query = "",
+				selectedIndex = 1,
+				autocompleteType = p2.autocompleteType,
+				results = {}
+			})
+		end
 	end,
 	[require(Actions.AutocompleteDropdownDeactivated).name] = function(p1, _)
 		-- upvalues: Dictionary (copy)

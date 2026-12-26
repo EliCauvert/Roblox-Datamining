@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -8,8 +11,9 @@ local Skeleton = FoundationModule.Skeleton
 local Radius = FoundationModule.Enums.Radius
 local View = FoundationModule.View
 local UseTextSizeOffsetFunction = FoundationModule.Hooks.useTextSizeOffset
+local GameCollectionsModule = require(Parent.GameCollections)
 local CollectionCarousel = require(Parent.CollectionViews).CollectionCarousel
-local UseGetGameTileHeightFunction = require(Parent.GameCollections).useGetGameTileHeight
+local UseGetGameTileHeightFunction = GameCollectionsModule.useGetGameTileHeight
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
 
 return function(p1)

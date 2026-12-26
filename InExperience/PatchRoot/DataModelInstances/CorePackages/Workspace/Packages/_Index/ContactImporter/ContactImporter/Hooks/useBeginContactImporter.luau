@@ -1,8 +1,12 @@
-﻿local Parent = script:FindFirstAncestor("ContactImporter").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
+
+local Parent = script:FindFirstAncestor("ContactImporter").Parent
 local IXPService = game:GetService("IXPService")
 local MessageBusService = game:GetService("MessageBusService")
 local ReactModule = require(Parent.React)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
+local SocialModalsCommonModule = require(Parent.SocialModalsCommon)
 local PromiseModule = require(Parent.Promise)
 local PermissionsProtocol = require(Parent.PermissionsProtocol).PermissionsProtocol
 local AppUserLayers = require(Parent.ExperimentLayers).AppUserLayers
@@ -10,8 +14,8 @@ local RoactAppExperimentModule = require(Parent.RoactAppExperiment)
 local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
 local GetDeepValueFunction = require(Parent.LuaSocialLibrariesDeps).SocialLibraries.config({}).Dictionary.getDeepValue
 local Default = PermissionsProtocol.default
-local list = { PermissionsProtocol.Permissions.CONTACTS_ACCESS }
-local EnumScreens = require(Parent.SocialModalsCommon).EnumScreens
+local List = { PermissionsProtocol.Permissions.CONTACTS_ACCESS }
+local EnumScreens = SocialModalsCommonModule.EnumScreens
 local SettingsRoute = require(Parent.LinkingProtocol).Enums.SettingsRoute
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagCIDeeplinkEnabledForAll = SharedFlagsModule.FFlagCIDeeplinkEnabledForAll
@@ -21,7 +25,7 @@ local AutoPromptStatusModule = require(script.Parent.Parent.Signals.autoPromptSt
 local RealtimeMessageId = MessageBusService:GetMessageId("Realtime", "appResume")
 
 return function(p1)
-	-- upvalues: UseNavigationFunction (copy), ReactModule (copy), UseAppPolicyFunction (copy), GetDeepValueFunction (copy), EnumScreens (copy), FFlagCIDeeplinkEnabledForAll (copy), RoactAppExperimentModule (copy), AppUserLayers (copy), PermissionsProtocol (copy), FFlagAddFriendsPageFAEUpsell (copy), AutoPromptStatusModule (copy), Default (copy), list (copy), PromiseModule (copy), FFlagCiDeprecateFindFriendsModal (copy), SettingsRoute (copy), IXPService (copy), MessageBusService (copy), RealtimeMessageId (copy)
+	-- upvalues: UseNavigationFunction (copy), ReactModule (copy), UseAppPolicyFunction (copy), GetDeepValueFunction (copy), EnumScreens (copy), FFlagCIDeeplinkEnabledForAll (copy), RoactAppExperimentModule (copy), AppUserLayers (copy), PermissionsProtocol (copy), FFlagAddFriendsPageFAEUpsell (copy), AutoPromptStatusModule (copy), Default (copy), List (copy), PromiseModule (copy), FFlagCiDeprecateFindFriendsModal (copy), SettingsRoute (copy), IXPService (copy), MessageBusService (copy), RealtimeMessageId (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
@@ -49,7 +53,7 @@ return function(p1)
 		end
 	end, { UseNavigationResult, EntryPoint })
 	local UseResult1 = ReactModule.useCallback(function(p2)
-		-- upvalues: PermissionsProtocol (upval), UseStateResult2 (copy), FFlagAddFriendsPageFAEUpsell (upval), AutoPromptStatusModule (upval), UseAppPolicyResult1 (copy), Default (upval), list (upval), UseResult (copy), PromiseModule (upval)
+		-- upvalues: PermissionsProtocol (upval), UseStateResult2 (copy), FFlagAddFriendsPageFAEUpsell (upval), AutoPromptStatusModule (upval), UseAppPolicyResult1 (copy), Default (upval), List (upval), UseResult (copy), PromiseModule (upval)
 		local Status = p2.status
 		
 		if Status == PermissionsProtocol.Status.AUTHORIZED then
@@ -62,14 +66,14 @@ return function(p1)
 			if UseAppPolicyResult1 then
 				if FFlagAddFriendsPageFAEUpsell then
 					local ClockTime = os.clock()
-					Default:requestPermissions(list):andThen(function(Result)
+					Default:requestPermissions(List):andThen(function(Result)
 						-- upvalues: ClockTime (copy), PermissionsProtocol (upval), AutoPromptStatusModule (upval)
 						AutoPromptStatusModule.setStatus(os.clock() - ClockTime >= 0.5 or Result.status == PermissionsProtocol.Status.AUTHORIZED)
 						
 						return Result
 					end):andThen(UseResult)
 				else
-					Default:requestPermissions(list):andThen(UseResult)
+					Default:requestPermissions(List):andThen(UseResult)
 				end
 			elseif FFlagAddFriendsPageFAEUpsell then
 				AutoPromptStatusModule.setStatus(false)
@@ -80,15 +84,13 @@ return function(p1)
 		return PromiseModule.resolve(p2.status)
 	end, { UseResult, UseAppPolicyResult1 })
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: FFlagCiDeprecateFindFriendsModal (upval), IsContactImporterMatch (copy), Default (upval), list (upval), PermissionsProtocol (upval), UseStateResult2 (copy), UseNavigationResult (copy), EnumScreens (upval), EntryPoint (copy), SettingsRoute (upval), UseAppPolicyResult1 (copy), UseStateResult (copy), FFlagCIDeeplinkEnabledForAll (upval), IXPService (upval), AppUserLayers (upval), UseUserExperimentResult (ref), NoUseAppPolicyResult1 (copy)
+		-- upvalues: FFlagCiDeprecateFindFriendsModal (upval), IsContactImporterMatch (copy), Default (upval), List (upval), PermissionsProtocol (upval), UseStateResult2 (copy), UseNavigationResult (copy), EnumScreens (upval), EntryPoint (copy), SettingsRoute (upval), UseAppPolicyResult1 (copy), UseStateResult (copy), FFlagCIDeeplinkEnabledForAll (upval), IXPService (upval), AppUserLayers (upval), UseUserExperimentResult (ref), NoUseAppPolicyResult1 (copy)
 		if FFlagCiDeprecateFindFriendsModal and IsContactImporterMatch then
-			Default:requestPermissions(list):andThen(function(Result)
+			Default:requestPermissions(List):andThen(function(Result)
 				-- upvalues: PermissionsProtocol (upval), UseStateResult2 (upval), UseNavigationResult (upval), EnumScreens (upval), EntryPoint (upval), SettingsRoute (upval)
 				if Result.status == PermissionsProtocol.Status.AUTHORIZED then
 					UseStateResult2(true)
 					UseNavigationResult.replace(EnumScreens.ContactsList, { entrypoint = EntryPoint })
-					
-					return
 				else
 					UseNavigationResult.replace(EnumScreens.SettingsPermissionInteractiveAlert, { settingsRoute = SettingsRoute.Contacts })
 				end
@@ -107,15 +109,11 @@ return function(p1)
 			end
 			if UseUserExperimentResult or FFlagCIDeeplinkEnabledForAll then
 				UseNavigationResult.navigate(EnumScreens.SettingsPermissionInteractiveAlert, { settingsRoute = SettingsRoute.Contacts })
-				
-				return
 			else
 				UseNavigationResult.navigate(EnumScreens.ContactsRevokedAccessDialog)
-				
-				return
 			end
 		elseif NoUseAppPolicyResult1 then
-			Default:requestPermissions(list):andThen(function(Result)
+			Default:requestPermissions(List):andThen(function(Result)
 				-- upvalues: PermissionsProtocol (upval), UseNavigationResult (upval), EnumScreens (upval), EntryPoint (upval), FFlagCIDeeplinkEnabledForAll (upval), IXPService (upval), AppUserLayers (upval), UseUserExperimentResult (upval), SettingsRoute (upval)
 				if Result.status == PermissionsProtocol.Status.AUTHORIZED then
 					UseNavigationResult.navigate(EnumScreens.ContactsList, { entrypoint = EntryPoint })
@@ -127,26 +125,21 @@ return function(p1)
 				end
 				if UseUserExperimentResult or FFlagCIDeeplinkEnabledForAll then
 					UseNavigationResult.navigate(EnumScreens.SettingsPermissionInteractiveAlert, { settingsRoute = SettingsRoute.Contacts })
-					
-					return
 				else
 					UseNavigationResult.navigate(EnumScreens.ContactsRevokedAccessDialog)
 				end
 			end)
-			
-			return
-		else
 		end
 	end, {
 		UseStateResult, UseAppPolicyResult, UseAppPolicyResult1, NoUseAppPolicyResult1,
 		EntryPoint, UseUserExperimentResult
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagAddFriendsPageFAEUpsell (upval), AutoPromptStatusModule (upval), Default (upval), list (upval), UseAppPolicyResult (copy), UseAppPolicyResult1 (copy), NoUseAppPolicyResult1 (copy), UseResult1 (copy)
+		-- upvalues: FFlagAddFriendsPageFAEUpsell (upval), AutoPromptStatusModule (upval), Default (upval), List (upval), UseAppPolicyResult (copy), UseAppPolicyResult1 (copy), NoUseAppPolicyResult1 (copy), UseResult1 (copy)
 		if FFlagAddFriendsPageFAEUpsell then
 			AutoPromptStatusModule.setStatus(nil)
 		end
-		local HasPermissions = Default:hasPermissions(list)
+		local HasPermissions = Default:hasPermissions(List)
 		
 		if UseAppPolicyResult and (UseAppPolicyResult1 or NoUseAppPolicyResult1) then
 			HasPermissions:andThen(UseResult1)
@@ -163,11 +156,11 @@ return function(p1)
 		NoUseAppPolicyResult1
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: UseUserExperimentResult (ref), FFlagCIDeeplinkEnabledForAll (upval), MessageBusService (upval), RealtimeMessageId (upval), Default (upval), list (upval), PermissionsProtocol (upval), UseStateResult2 (copy)
+		-- upvalues: UseUserExperimentResult (ref), FFlagCIDeeplinkEnabledForAll (upval), MessageBusService (upval), RealtimeMessageId (upval), Default (upval), List (upval), PermissionsProtocol (upval), UseStateResult2 (copy)
 		if UseUserExperimentResult or FFlagCIDeeplinkEnabledForAll then
 			local SubscribeResult = MessageBusService:Subscribe(RealtimeMessageId, function()
-				-- upvalues: Default (upval), list (upval), PermissionsProtocol (upval), UseStateResult2 (upval)
-				Default:hasPermissions(list):andThen(function(Result)
+				-- upvalues: Default (upval), List (upval), PermissionsProtocol (upval), UseStateResult2 (upval)
+				Default:hasPermissions(List):andThen(function(Result)
 					-- upvalues: PermissionsProtocol (upval), UseStateResult2 (upval)
 					if Result and Result.status == PermissionsProtocol.Status.AUTHORIZED then
 						UseStateResult2(true)

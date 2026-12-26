@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -24,8 +27,6 @@ return function(p1)
 		if Y ~= 0 then
 			v1 = Y
 			UseStateResult2(Y)
-			
-			return
 		end
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function(ScrollFrame)
@@ -53,7 +54,7 @@ return function(p1)
 			showRow = UseResult2
 		}
 	end, { UseStateResult, UseStateResult1, UseResult1, UseResult2 })
-	local config = {
+	local Data = {
 		Padding = ReactModule.createElement("UIPadding", {
 			PaddingTop = UDim.new(0, UseTokensResult.Padding.Medium),
 			PaddingBottom = UDim.new(0, UseTokensResult.Padding.Medium),
@@ -62,14 +63,14 @@ return function(p1)
 		})
 	}
 	
-	for LayoutOrder, slot in p1.slots do
-		config[tostring(slot.id)] = ReactModule.createElement(ItemSlotCardModule, {
-			id = slot.id,
-			text = slot.text,
-			slotType = slot.slotType,
-			slotContent = slot.content,
+	for LayoutOrder, Slot in p1.slots do
+		Data[tostring(Slot.id)] = ReactModule.createElement(ItemSlotCardModule, {
+			id = Slot.id,
+			text = Slot.text,
+			slotType = Slot.slotType,
+			slotContent = Slot.content,
 			onActivated = p1.onSlotActivated,
-			selected = p1.activeSlotIds[slot.id] == true,
+			selected = p1.activeSlotIds[Slot.id] == true,
 			LayoutOrder = LayoutOrder
 		})
 	end
@@ -98,7 +99,7 @@ return function(p1)
 					ScrollingDirection = Enum.ScrollingDirection.X,
 					scrollBarVisibility = Visibility.None
 				}
-			}, config)
+			}, Data)
 		})
 	})
 end

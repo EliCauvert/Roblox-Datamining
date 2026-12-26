@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AuthCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script:FindFirstAncestor("AuthCommon").Parent
 local RoactModule = require(Parent.Roact)
 local _ = require(Parent.React)
 local ArgCheckModule = require(Parent.ArgCheck)
@@ -16,12 +19,12 @@ function WindowedListFrame.init(p1)
 		
 		if Y > 0 then
 			local Largest = math.max(1, math.floor(Y1 / NewButtonSizeY) + 1)
-			local NewFloored = math.floor(Y / NewButtonSizeY) + 2
+			local NewFlooredY = math.floor(Y / NewButtonSizeY) + 2
 			
-			if Largest ~= p1.state.windowStart or NewFloored ~= p1.state.windowSize then
+			if Largest ~= p1.state.windowStart or NewFlooredY ~= p1.state.windowSize then
 				p1:setState({
 					windowStart = Largest,
-					windowSize = NewFloored,
+					windowSize = NewFlooredY,
 					topPadding = NewButtonSizeY * (Largest - 1)
 				})
 			end

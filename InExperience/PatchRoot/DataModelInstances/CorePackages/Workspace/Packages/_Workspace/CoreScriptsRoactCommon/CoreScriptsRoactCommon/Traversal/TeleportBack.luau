@@ -1,4 +1,7 @@
-﻿local TeleportService = game:GetService("TeleportService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local TeleportService = game:GetService("TeleportService")
 local UseTeleportedPlacesBackHistory2EngineFeature = game:GetEngineFeature("UseTeleportedPlacesBackHistory2")
 local IsRunningInStudioFunction = require(script:FindFirstAncestor("CoreScriptsRoactCommon").Parent.AppCommonLib).isRunningInStudio
 local FFlagUseLocalTraversalHistory = require(script.Parent.Flags).FFlagUseLocalTraversalHistory
@@ -18,7 +21,11 @@ return function(PlaceId)
 	repeat
 		Success, Result = pcall(function()
 			-- upvalues: FFlagUseLocalTraversalHistory (upval), UseTeleportedPlacesBackHistory2EngineFeature (upval), PlaceId (copy), TeleportService (upval)
-			return if (FFlagUseLocalTraversalHistory or UseTeleportedPlacesBackHistory2EngineFeature) and PlaceId then TeleportService:TeleportTrustedBackHistory(PlaceId) else TeleportService:TeleportTrustedBackForth(false)
+			if (FFlagUseLocalTraversalHistory or UseTeleportedPlacesBackHistory2EngineFeature) and PlaceId then
+				return TeleportService:TeleportTrustedBackHistory(PlaceId)
+			else
+				return TeleportService:TeleportTrustedBackForth(false)
+			end
 		end)
 		Count += 1
 		if not Success then

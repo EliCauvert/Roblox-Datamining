@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GamePlayButton").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
+
+local Parent = script:FindFirstAncestor("GamePlayButton").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local PopForcePickerModelModule = require(script.Parent.PopForcePickerModel)
@@ -7,19 +10,19 @@ local Text = FoundationModule.Text
 local Icon = FoundationModule.Icon
 local Popover = FoundationModule.Popover
 local IconName = FoundationModule.Enums.IconName
-local config = { Transparency = 0, Color3 = Color3.fromRGB(66, 49, 17) }
-local config1 = { Transparency = 0, Color3 = Color3.fromRGB(255, 222, 128) }
+local Properties = { Transparency = 0, Color3 = Color3.fromRGB(66, 49, 17) }
+local Properties1 = { Transparency = 0, Color3 = Color3.fromRGB(255, 222, 128) }
 local _Color3 = Color3.fromRGB(255, 205, 77)
 
 local function PickerRow(Frame)
-	-- upvalues: ReactModule (copy), View (copy), config (copy), _Color3 (copy), Icon (copy), IconName (copy), config1 (copy), Text (copy)
+	-- upvalues: ReactModule (copy), View (copy), Properties (copy), _Color3 (copy), Icon (copy), IconName (copy), Properties1 (copy), Text (copy)
 	return ReactModule.createElement(View, {
 		tag = "row align-y-center gap-small size-full-0 auto-y padding-small radius-small",
 		LayoutOrder = Frame.LayoutOrder,
 		testId = Frame.testId,
 		onActivated = Frame.onActivated,
 		selection = { Selectable = true },
-		backgroundStyle = if Frame.selected then config else Frame.tokens.Color.Surface.Surface_100,
+		backgroundStyle = if Frame.selected then Properties else Frame.tokens.Color.Surface.Surface_100,
 		stroke = {
 			Color = if Frame.selected then _Color3 else Frame.tokens.Color.Stroke.Default.Color3,
 			Transparency = if Frame.selected then 0 else 1,
@@ -30,7 +33,7 @@ local function PickerRow(Frame)
 			LayoutOrder = 1,
 			name = IconName.Check,
 			size = Frame.tokens.Size.Size_400,
-			style = if Frame.selected then config1 else { Transparency = 1 },
+			style = if Frame.selected then Properties1 else { Transparency = 1 },
 			testId = Frame.testId .. "-check"
 		}),
 		Location = ReactModule.createElement(View, {
@@ -41,7 +44,7 @@ local function PickerRow(Frame)
 				LayoutOrder = 1,
 				tag = "size-full-0 auto-y text-label-medium text-wrap",
 				Text = Frame.name,
-				textStyle = if Frame.selected then config1 else Frame.tokens.Color.Content.Emphasis
+				textStyle = if Frame.selected then Properties1 else Frame.tokens.Color.Content.Emphasis
 			}),
 			Detail = ReactModule.createElement(Text, {
 				LayoutOrder = 2,
@@ -59,11 +62,11 @@ local function PickerRow(Frame)
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: PopForcePickerModelModule (copy), ReactModule (copy), PickerRow (copy), View (copy), config (copy), _Color3 (copy), Text (copy), config1 (copy), Icon (copy), IconName (copy), Popover (copy), FoundationModule (copy)
+	-- upvalues: PopForcePickerModelModule (copy), ReactModule (copy), PickerRow (copy), View (copy), Properties (copy), _Color3 (copy), Text (copy), Properties1 (copy), Icon (copy), IconName (copy), Popover (copy), FoundationModule (copy)
 	local Tokens = Frame.tokens
 	local IsNotForcedPopMatch = Frame.forcedPop ~= ""
 	local DisplayCode = PopForcePickerModelModule.getDisplayCode(Frame.forcedPop)
-	local config2 = {
+	local Data = {
 		Auto = ReactModule.createElement(PickerRow, {
 			LayoutOrder = 0,
 			name = "Automatic matchmaking",
@@ -78,19 +81,19 @@ return ReactModule.memo(function(Frame)
 		})
 	}
 	
-	for LayoutOrder, row in Frame.rows do
-		config2[row.popCode] = ReactModule.createElement(PickerRow, {
+	for LayoutOrder, Row in Frame.rows do
+		Data[Row.popCode] = ReactModule.createElement(PickerRow, {
 			LayoutOrder = LayoutOrder,
-			name = PopForcePickerModelModule.getLocationName(row.popCode),
-			detail = PopForcePickerModelModule.getDisplayCode(row.popCode),
-			ping = PopForcePickerModelModule.formatPing(row.rttMs),
-			pingStyle = if row.rttMs == nil then Tokens.Color.Content.Muted elseif row.rttMs < 80 then Tokens.Color.System.Success elseif row.rttMs < 160 then Tokens.Color.System.Warning else Tokens.Color.System.Alert,
-			selected = row.popCode == Frame.forcedPop,
+			name = PopForcePickerModelModule.getLocationName(Row.popCode),
+			detail = PopForcePickerModelModule.getDisplayCode(Row.popCode),
+			ping = PopForcePickerModelModule.formatPing(Row.rttMs),
+			pingStyle = if Row.rttMs == nil then Tokens.Color.Content.Muted elseif Row.rttMs < 80 then Tokens.Color.System.Success elseif Row.rttMs < 160 then Tokens.Color.System.Warning else Tokens.Color.System.Alert,
+			selected = Row.popCode == Frame.forcedPop,
 			tokens = Tokens,
-			testId = "pop-picker-row-" .. row.popCode,
+			testId = "pop-picker-row-" .. Row.popCode,
 			onActivated = function()
-				-- upvalues: Frame (copy), row (copy)
-				Frame.onSelect(row.popCode)
+				-- upvalues: Frame (copy), Row (copy)
+				Frame.onSelect(Row.popCode)
 			end
 		})
 	end
@@ -102,7 +105,7 @@ return ReactModule.memo(function(Frame)
 			ref = Frame.anchorRef,
 			onActivated = Frame.onToggleMenu,
 			selection = { Selectable = true },
-			backgroundStyle = if IsNotForcedPopMatch then config else Tokens.Color.Surface.Surface_200,
+			backgroundStyle = if IsNotForcedPopMatch then Properties else Tokens.Color.Surface.Surface_200,
 			stroke = {
 				Color = if IsNotForcedPopMatch then _Color3 else Tokens.Color.Stroke.Default.Color3,
 				Transparency = if IsNotForcedPopMatch then 0 else Tokens.Color.Stroke.Default.Transparency,
@@ -113,13 +116,13 @@ return ReactModule.memo(function(Frame)
 				LayoutOrder = 1,
 				tag = "auto-xy text-label-small",
 				Text = if IsNotForcedPopMatch then DisplayCode elseif Frame.compact then "Auto" else "Server: Auto",
-				textStyle = if IsNotForcedPopMatch then config1 else Tokens.Color.Content.Emphasis
+				textStyle = if IsNotForcedPopMatch then Properties1 else Tokens.Color.Content.Emphasis
 			}),
 			Chevron = ReactModule.createElement(Icon, {
 				LayoutOrder = 2,
 				name = IconName.ChevronSmallDown,
 				size = Tokens.Size.Size_400,
-				style = if IsNotForcedPopMatch then config1 else Tokens.Color.Content.Emphasis
+				style = if IsNotForcedPopMatch then Properties1 else Tokens.Color.Content.Emphasis
 			})
 		}),
 		Menu = if Frame.isOpen then ReactModule.createElement(Popover.Root, { isOpen = true }, {
@@ -161,7 +164,7 @@ return ReactModule.memo(function(Frame)
 							LayoutOrder = 3,
 							tag = "col gap-small size-full-0 auto-y",
 							padding = UDim.new(0, Tokens.Stroke.Standard)
-						}, config2),
+						}, Data),
 						More = if Frame.hasMore then ReactModule.createElement(FoundationModule.Button, {
 							LayoutOrder = 4,
 							testId = "pop-picker-show-all",

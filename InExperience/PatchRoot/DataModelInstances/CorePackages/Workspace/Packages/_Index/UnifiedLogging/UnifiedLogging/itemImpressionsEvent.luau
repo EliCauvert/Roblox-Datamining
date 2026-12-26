@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local HttpService = game:GetService("HttpService")
 local TelemetryService = game:GetService("TelemetryService")
 local UnifiedLogging = script:FindFirstAncestor("UnifiedLogging")
 local Parent = UnifiedLogging.Parent
@@ -16,14 +19,14 @@ local FFlagLuaAppItemEventsTelemetryServiceShadowTraffic = require(Parent.Shared
 local FFlagLuaAppItemImpressionsInteractionUuidModule = require(script.Parent.FFlagLuaAppItemImpressionsInteractionUuid)
 local LuaAppItemImpressionsEventThrottlingHundredthsPercent = game:DefineFastInt("LuaAppItemImpressionsEventThrottlingHundredthsPercent", 10000)
 local LuaAppItemImpressionsShadowThrottlingHundredthsPercent = game:DefineFastInt("LuaAppItemImpressionsShadowThrottlingHundredthsPercent", 10000)
-local Config = if FFlagLuaAppMigrateItemEventsTelemetryService then {
+local Data = if FFlagLuaAppMigrateItemEventsTelemetryService then {
 	eventName = "itemImpressions",
 	description = "Fires when items become visible to the user, primarily through SDUI",
 	backends = { "EventIngest" },
 	throttlingPercentage = LuaAppItemImpressionsEventThrottlingHundredthsPercent,
 	lastUpdated = { 26, 2, 4 }
 } else nil
-local Config1 = if FFlagLuaAppItemEventsTelemetryServiceShadowTraffic then {
+local Data1 = if FFlagLuaAppItemEventsTelemetryServiceShadowTraffic then {
 	eventName = "itemImpressionsShadow",
 	description = "Shadow traffic for itemImpressions event recovery percentage",
 	backends = { "EventIngest" },
@@ -39,7 +42,7 @@ local UnionResult = TModule.union(TModule.interface({
 	collectionId = TModule.optional(if FFlagLuaAppLoosenCollectionIdTypeInterface then TModule.union(TModule.string, TModule.number) else TModule.number),
 	collectionIdStr = TModule.string
 }))
-local config = {
+local Data2 = {
 	collectionPosition = TModule.number,
 	totalNumberOfItems = TModule.number,
 	contentType = TModule.string,
@@ -51,8 +54,8 @@ local config = {
 	positionsInRow = TModule.optional(TModule.string),
 	positionsInTopic = TModule.optional(TModule.string)
 }
-IntersectionResult1 = TModule.intersection(UnionResult, TModule.interface(config))
-local IntersectionResult2 = TModule.intersection(UnionResult, TModule.interface(CryoModule.Dictionary.join(config, {
+IntersectionResult1 = TModule.intersection(UnionResult, TModule.interface(Data2))
+local IntersectionResult2 = TModule.intersection(UnionResult, TModule.interface(CryoModule.Dictionary.join(Data2, {
 	sourceCarousel = TModule.string,
 	friendStatuses = TModule.string,
 	presences = TModule.string,
@@ -60,12 +63,12 @@ local IntersectionResult2 = TModule.intersection(UnionResult, TModule.interface(
 })))
 
 if FFlagItemImpressionsAddGameMetadata then
-	IntersectionResult = TModule.intersection(UnionResult, TModule.interface(CryoModule.Dictionary.join(config, {
+	IntersectionResult = TModule.intersection(UnionResult, TModule.interface(CryoModule.Dictionary.join(Data2, {
 		universeId_arr = TModule.string,
 		placeId_arr = TModule.string
 	})))
 end
-local config1 = {
+local Map = {
 	[ContentTypeModule.User] = IntersectionResult2,
 	[ContentTypeModule.Game] = if FFlagItemImpressionsAddGameMetadata and FFlagProfilePlatformEnableImpressions then IntersectionResult elseif FFlagProfilePlatformEnableImpressions then IntersectionResult1 else nil,
 	[ContentTypeModule.Song] = if FFlagEnableTopSongsSort then IntersectionResult1 else nil,
@@ -73,11 +76,11 @@ local config1 = {
 }
 
 return function(p1, EventContext, p2, Tbl)
-	-- upvalues: FFlagLuaAppItemImpressionsInteractionUuidModule (copy), HttpService (copy), config1 (copy), IntersectionResult1 (ref), DiscoveryEventErrorLogger (copy), FFlagLuaAppMigrateItemEventsTelemetryService (copy), TelemetryService (copy), Config (ref), GetPlatformTargetFunction (copy), FFlagLuaAppItemEventsTelemetryServiceShadowTraffic (copy), Config1 (ref)
+	-- upvalues: FFlagLuaAppItemImpressionsInteractionUuidModule (copy), HttpService (copy), Map (copy), IntersectionResult1 (ref), DiscoveryEventErrorLogger (copy), FFlagLuaAppMigrateItemEventsTelemetryService (copy), TelemetryService (copy), Data (ref), GetPlatformTargetFunction (copy), FFlagLuaAppItemEventsTelemetryServiceShadowTraffic (copy), Data1 (ref)
 	if FFlagLuaAppItemImpressionsInteractionUuidModule and not Tbl.interactionUuid then
 		Tbl.interactionUuid = HttpService:GenerateGUID(false)
 	end
-	local Entry = config1[p2] or IntersectionResult1
+	local Entry = Map[p2] or IntersectionResult1
 	
 	if Entry then
 		local EntryResult, EntryResult2 = Entry(Tbl)
@@ -87,12 +90,12 @@ return function(p1, EventContext, p2, Tbl)
 		end
 	end
 	if FFlagLuaAppMigrateItemEventsTelemetryService then
-		for i, value in Tbl do
-			if type(value) == "boolean" then
-				Tbl[i] = if value == true then "true" elseif value == false then "false" else nil
+		for i, Value in Tbl do
+			if type(Value) == "boolean" then
+				Tbl[i] = if Value == true then "true" elseif Value == false then "false" else nil
 			end
 		end
-		TelemetryService:LogEvent(Config, {
+		TelemetryService:LogEvent(Data, {
 			eventContext = EventContext,
 			standardizedFields = {
 				Enum.TelemetryStandardizedField.AddSessionInfo,
@@ -107,12 +110,12 @@ return function(p1, EventContext, p2, Tbl)
 	if FFlagLuaAppItemEventsTelemetryServiceShadowTraffic then
 		local Copy = table.clone(Tbl)
 		
-		for i1, value1 in Copy do
-			if type(value1) == "boolean" then
-				Copy[i1] = if value1 == true then "true" elseif value1 == false then "false" else nil
+		for i, Value in Copy do
+			if type(Value) == "boolean" then
+				Copy[i] = if Value == true then "true" elseif Value == false then "false" else nil
 			end
 		end
-		TelemetryService:LogEvent(Config1, {
+		TelemetryService:LogEvent(Data1, {
 			eventContext = EventContext,
 			standardizedFields = {
 				Enum.TelemetryStandardizedField.AddSessionInfo,

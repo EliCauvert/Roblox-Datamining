@@ -1,1 +1,4 @@
-﻿return require(game:GetService("CorePackages").Workspace.Packages.SharedFlags).FFlagEnableInspectAndBuyV2RootFlag and game:DefineFastFlag("AXEnableFetchAvatarPreview9", false)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+return require(game:GetService("CorePackages").Workspace.Packages.SharedFlags).FFlagEnableInspectAndBuyV2RootFlag and game:DefineFastFlag("AXEnableFetchAvatarPreview9", false)

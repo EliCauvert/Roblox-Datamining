@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local DashModule = require(Parent.Dash)
@@ -19,16 +22,16 @@ local TextXAlignments = {
 	Enum.TextXAlignment.Left,
 	Enum.TextXAlignment.Right
 }
-local config = {
+local Map = {
 	[Enum.TextXAlignment.Left.Name] = BuilderIconsModule.Icon.FourBarsHorizontalRightAligned,
 	[Enum.TextXAlignment.Center.Name] = BuilderIconsModule.Icon.FourBarsHorizontalCenterAligned,
 	[Enum.TextXAlignment.Right.Name] = BuilderIconsModule.Icon.FourBarsHorizontalLeftAligned
 }
 
-local function _(p1)
+local function nextAlignment(p1)
 	-- upvalues: TextXAlignments (copy)
-	for i, textXAlignment in TextXAlignments do
-		if textXAlignment == p1 then
+	for i, TextXAlignment in TextXAlignments do
+		if TextXAlignment == p1 then
 			return TextXAlignments[i % #TextXAlignments + 1]
 		end
 	end
@@ -36,9 +39,9 @@ local function _(p1)
 end
 
 return function(p2)
-	-- upvalues: UseMemoFunction (copy), SignalsModule (copy), UseSignalStateFunction (copy), UseCallbackFunction (copy), TextXAlignments (copy), DashModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), config (copy), BuilderIconsModule (copy)
+	-- upvalues: UseMemoFunction (copy), SignalsModule (copy), UseSignalStateFunction (copy), UseCallbackFunction (copy), TextXAlignments (copy), DashModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), Map (copy), BuilderIconsModule (copy)
 	return {
-		icon = config[UseSignalStateFunction((UseMemoFunction(function()
+		icon = Map[UseSignalStateFunction((UseMemoFunction(function()
 			-- upvalues: SignalsModule (upval), p2 (copy)
 			return SignalsModule.createComputed(function(p3)
 				-- upvalues: p2 (upval)
@@ -61,8 +64,8 @@ return function(p2)
 			local TextXAlignment = DraftEntry.textOverlayStyle.textXAlignment
 			local TextXAlignment1 = nil
 			
-			for i, textXAlignment in TextXAlignments do
-				if textXAlignment == TextXAlignment then
+			for i, TextXAlignment2 in TextXAlignments do
+				if TextXAlignment2 == TextXAlignment then
 					TextXAlignment1 = TextXAlignments[i % #TextXAlignments + 1]
 					ActiveSession.update({
 						DashModule.joinDeep(DraftEntry, { textOverlayStyle = { textXAlignment = TextXAlignment1 } })
@@ -75,6 +78,13 @@ return function(p2)
 				end
 			end
 			TextXAlignment1 = Enum.TextXAlignment.Center
+			ActiveSession.update({
+				DashModule.joinDeep(DraftEntry, { textOverlayStyle = { textXAlignment = TextXAlignment1 } })
+			})
+			
+			if FFlagMomentsTextOverlayV2Redesign then
+				FireAnalyticsEventModule(EventNames.EditingFlowTextOverlayAlignmentSelected, MakeCreationEventFieldsModule.makeTextOverlayEventFields({ alignment = TextXAlignment1.Name }))
+			end
 		end, { p2 })
 	}
 end

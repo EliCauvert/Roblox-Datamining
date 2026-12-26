@@ -1,8 +1,11 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local _ = AppChat.Parent
 local ParseIsoDateUnixMillisModule = require(AppChat.Utils.parseIsoDateUnixMillis)
 
-local function _(p1)
+local function parseIsoDate(p1)
 	-- upvalues: ParseIsoDateUnixMillisModule (copy)
 	if type(p1) == "string" then
 		local ParseIsoDateUnixMillisModuleResult = ParseIsoDateUnixMillisModule(p1)

@@ -1,11 +1,14 @@
-﻿local IsHomeSortDetailSortIncludedModule = require(script:FindFirstAncestor("Home").HomeSortDetailPage.isHomeSortDetailSortIncluded)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
 
-local function _(p1): boolean
-	return typeof(p1) == "string" and p1 ~= ""
+local IsHomeSortDetailSortIncludedModule = require(script:FindFirstAncestor("Home").HomeSortDetailPage.isHomeSortDetailSortIncluded)
+
+local function isValidString(EntryIdentifier): boolean --[[ Line: 12 | Recovered 4 calls inlined by the compiler ]]
+	return typeof(EntryIdentifier) == "string" and EntryIdentifier ~= ""
 end
 
 return function(p1)
-	-- upvalues: IsHomeSortDetailSortIncludedModule (copy)
+	-- upvalues: IsHomeSortDetailSortIncludedModule (copy), isValidString (copy)
 	local List = {}
 	
 	if typeof(p1) ~= "table" then
@@ -26,7 +29,7 @@ return function(p1)
 		local Title = if typeof(Value) == "table" then Value.title else nil
 		local RobloxComponent = if typeof(Entry) == "table" then Entry.roblox_component else nil
 		
-		if typeof(EntryIdentifier) == "string" and EntryIdentifier ~= "" and (typeof(SortId) == "string" and SortId ~= "") and (typeof(Title) == "string" and Title ~= "") and (typeof(RobloxComponent) == "string" and RobloxComponent ~= "") and IsHomeSortDetailSortIncludedModule(SortId, if typeof(Kind) == "table" then Kind.type else nil) then
+		if isValidString(EntryIdentifier) and isValidString(SortId) and isValidString(Title) and isValidString(RobloxComponent) and IsHomeSortDetailSortIncludedModule(SortId, if typeof(Kind) == "table" then Kind.type else nil) then
 			table.insert(List, {
 				topicId = tostring(SortId),
 				displayName = Title,

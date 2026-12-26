@@ -1,4 +1,7 @@
-﻿local AudioFocusManagementEngineFeature = game:GetEngineFeature("AudioFocusManagement")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local AudioFocusManagementEngineFeature = game:GetEngineFeature("AudioFocusManagement")
 local DependenciesModule = require(script:FindFirstAncestor("CrossExperienceVoice").dependencies)
 local SharedFlags = DependenciesModule.SharedFlags
 local FFlagEnableCrossExperienceVoiceCaptureMute = SharedFlags.GetFFlagEnableCrossExperienceVoiceCaptureMute()
@@ -53,12 +56,12 @@ return function(): boolean
 		end)
 		
 		if not Success or not Result then return end
-		local t = {}
+		local T = {}
 		
 		for i, _ in pairs((Result:GetRegisteredContexts())) do
-			t[i] = true
+			T[i] = true
 		end
-		UseStateResult2(t)
+		UseStateResult2(T)
 		local OnContextRegisteredConnection = Result.OnContextRegistered:Connect(UseResult)
 		local OnContextUnregisteredConnection = Result.OnContextUnregistered:Connect(UseResult1)
 		

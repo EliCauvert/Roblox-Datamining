@@ -1,7 +1,11 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local CryoModule = require(Parent.Cryo)
 local FriendsMenuModule = require(Parent.FriendsMenu)
+local SquadExternalContractProviderModule = require(Parent.SquadsCore.SquadExternalContractProvider)
 local UIBloxModule = require(Parent.UIBlox)
 local UserModel = require(Parent.UserLib).Models.UserModel
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
@@ -16,23 +20,23 @@ local InviteCallbackContext = FriendsMenuModule.InviteCallbackContext
 local SelectedUsersContext = FriendsMenuModule.SelectedUsersContext
 local FFlagEnablePartyQuickStartButton = require(Parent.SharedFlags).FFlagEnablePartyQuickStartButton
 local EncodeUserIdsModule = require(Parent.SquadsCore.encodeUserIds)
-local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
+local SquadExternalContractContext = SquadExternalContractProviderModule.SquadExternalContractContext
 local EventNamesModule = require(Parent.SquadsCore.EventNames)
 local SquadRootViewType = require(Parent.SquadsCore.Enums).SquadRootViewType
-local config = {
+local Map = {
 	[UserModel.PresenceType.OFFLINE] = 0,
 	[UserModel.PresenceType.ONLINE] = 1,
 	[UserModel.PresenceType.IN_GAME] = 2,
 	[UserModel.PresenceType.IN_STUDIO] = 3
 }
 
-local function _()
+local function getFFlagRenameFriendsToConnectionsPartyLobby()
 	-- upvalues: UniversalAppPolicyModule (copy)
 	return UniversalAppPolicyModule.getAppFeaturePolicies().getRenameFriendsToConnections()
 end
 
 return function(p1)
-	-- upvalues: React (copy), SelectedUsersContext (copy), InviteCallbackContext (copy), FriendsListContext (copy), SquadExternalContractContext (copy), UseIsInviteButtonDisabledModule (copy), UseLocalizationFunction (copy), FFlagEnablePartyQuickStartButton (copy), UserModel (copy), config (copy), CryoModule (copy), EncodeUserIdsModule (copy), EventNamesModule (copy), SquadRootViewType (copy), Button (copy), ButtonType (copy), UniversalAppPolicyModule (copy)
+	-- upvalues: React (copy), SelectedUsersContext (copy), InviteCallbackContext (copy), FriendsListContext (copy), SquadExternalContractContext (copy), UseIsInviteButtonDisabledModule (copy), UseLocalizationFunction (copy), FFlagEnablePartyQuickStartButton (copy), UserModel (copy), Map (copy), CryoModule (copy), EncodeUserIdsModule (copy), EventNamesModule (copy), SquadRootViewType (copy), Button (copy), ButtonType (copy), UniversalAppPolicyModule (copy)
 	local UseContextResult = React.useContext(SelectedUsersContext)
 	local UseContextResult1 = React.useContext(InviteCallbackContext)
 	local UseContextResult2 = React.useContext(FriendsListContext)
@@ -48,40 +52,40 @@ return function(p1)
 		local UseSquadRootViewResult = UseContextResult3.useSquadRootView()
 		local UseRefResult = React.useRef({})
 		local UseResult = React.useCallback(function()
-			-- upvalues: UseContextResult2 (copy), UserModel (upval), config (upval)
+			-- upvalues: UseContextResult2 (copy), UserModel (upval), Map (upval)
 			if UseContextResult2.isFetchingFriends then
 				return {}, {}
 			end
+			local Numbers = {}
 			local List = {}
-			local List1 = {}
 			
-			for _, friend in pairs(UseContextResult2.friends) do
-				if friend.presence ~= UserModel.PresenceType.OFFLINE then
-					table.insert(List, (tonumber(friend.id)))
-					table.insert(List1, config[friend.presence])
+			for _, Friend in pairs(UseContextResult2.friends) do
+				if Friend.presence ~= UserModel.PresenceType.OFFLINE then
+					table.insert(Numbers, (tonumber(Friend.id)))
+					table.insert(List, Map[Friend.presence])
 				end
 			end
-			return List, List1
+			return Numbers, List
 		end, {
 			UseContextResult2.isFetchingFriends,
 			UseContextResult2.friends
 		})
 		local UseResult1 = React.useCallback(function()
-			-- upvalues: UseContextResult (copy), UseContextResult2 (copy), config (upval)
+			-- upvalues: UseContextResult (copy), UseContextResult2 (copy), Map (upval)
+			local Numbers = {}
 			local List = {}
-			local List1 = {}
-			local t = {}
+			local T = {}
 			
-			for i, selectedFriend in pairs(UseContextResult.selectedFriends) do
-				t[i] = true
+			for i, SelectedFriend in pairs(UseContextResult.selectedFriends) do
+				T[i] = true
 			end
-			for _, selectedFriend in ipairs(UseContextResult2.friends) do
-				if t[selectedFriend.id] then
-					table.insert(List, (tonumber(selectedFriend.id)))
-					table.insert(List1, config[selectedFriend.presence])
+			for _, SelectedFriend in ipairs(UseContextResult2.friends) do
+				if T[SelectedFriend.id] then
+					table.insert(Numbers, (tonumber(SelectedFriend.id)))
+					table.insert(List, Map[SelectedFriend.presence])
 				end
 			end
-			return List, List1
+			return Numbers, List
 		end, {
 			UseContextResult.selectedFriends,
 			UseContextResult2.friends
@@ -102,7 +106,7 @@ return function(p1)
 		local UseResult2 = React.useCallback(function(ActionType)
 			-- upvalues: UseRefResult (copy), CryoModule (upval), p1 (copy), UseContextResult3 (copy), EncodeUserIdsModule (upval), EventNamesModule (upval)
 			local Current = UseRefResult.current
-			UseContextResult3.fireSquadAnalytics(EventNamesModule.MultiInviteMenuActionStatus, (CryoModule.Dictionary.join(p1.analyticsInfo, {
+			local JoinResult = CryoModule.Dictionary.join(p1.analyticsInfo, {
 				actionLocation = UseContextResult3.squadLocation,
 				actionType = ActionType,
 				activeFriendsUserIds = EncodeUserIdsModule(Current.onlineFriendsIds),
@@ -112,7 +116,8 @@ return function(p1)
 				numActiveFriends = Current.numActiveFriends,
 				numSelectedFriends = Current.numSelectedFriends,
 				clientTimeStamp = os.time()
-			})))
+			})
+			UseContextResult3.fireSquadAnalytics(EventNamesModule.MultiInviteMenuActionStatus, JoinResult)
 		end, {
 			UseContextResult3.squadLocation,
 			UseContextResult3.fireSquadAnalytics,
@@ -124,8 +129,6 @@ return function(p1)
 				-- upvalues: p1 (upval), UseResult2 (upval)
 				if p1.partyStartedRef.current then
 					UseResult2("multi_invite_attempted")
-					
-					return
 				else
 					UseResult2("leave_page")
 				end

@@ -1,32 +1,35 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local _ = require(script.Parent.sponsoredAdViewabilityState)
 local _ = require(script.Parent.sponsoredAdViewabilityTypes)
 local StandardizedFields = {
 	Enum.TelemetryStandardizedField.AddSessionInfo,
 	Enum.TelemetryStandardizedField.AddOsInfo
 }
-local config = {
+local Data = {
 	eventName = "SponsoredAdLoad",
 	description = "\t\tFires once per served sponsored ad when its tile begins to render on a surface.\n\t",
 	backends = { "EventIngest", "Points" },
 	throttlingPercentage = game:DefineFastInt("LuaAppSponsoredAdLoadTelemetryThrottlingHundredthsPercent", 0),
 	lastUpdated = { 26, 6, 11 }
 }
-local config1 = {
+local Data1 = {
 	eventName = "SponsoredAdViewableImpression",
 	description = "\t\t\tFires once per IAB viewable-impression milestone reached by a served sponsored ad\n\t\t\t(image: standard 50% / 1s, large 30% / 1s, full 100% / 1s;\n\t\t\tvideo: standard 50% / 2s while playing, full 100% / 1s while playing).\n\t\t",
 	backends = { "EventIngest", "Points" },
 	throttlingPercentage = game:DefineFastInt("LuaAppSponsoredAdViewableImpressionTelemetryThrottlingHundredthsPercent", 0),
 	lastUpdated = { 26, 6, 16 }
 }
-local config2 = {
+local Data2 = {
 	eventName = "SponsoredAdUnload",
 	description = "\t\tFires once per served sponsored ad when its viewability session reaches a terminal\n\t\tboundary, carrying the session's dwell and in-view duration summary.\n\t",
 	backends = { "EventIngest", "Points" },
 	throttlingPercentage = game:DefineFastInt("LuaAppSponsoredAdUnloadTelemetryThrottlingHundredthsPercent", 0),
 	lastUpdated = { 26, 6, 25 }
 }
-local config3 = {
+local Data3 = {
 	eventName = "SponsoredAdVideoProgress",
 	description = "\t\t\tFires once for each 0 / 25 / 50 / 75 / 100 video-progress milestone reached\n\t\t\twithin a served sponsored ad session.\n\t\t",
 	backends = { "EventIngest", "Points" },
@@ -48,7 +51,7 @@ end
 
 return {
 	logSponsoredAdLoad = function(CustomFields, p1, ViewabilitySessionStartTimestampMs, p2)
-		-- upvalues: buildGeometryFields (copy), TelemetryService (copy), config (copy), StandardizedFields (copy)
+		-- upvalues: buildGeometryFields (copy), TelemetryService (copy), Data (copy), StandardizedFields (copy)
 		local GeometryFields = buildGeometryFields(p1)
 		local CustomFields1 = {
 			encryptedAdTrackingData = CustomFields.encryptedAdTrackingData,
@@ -66,15 +69,15 @@ return {
 		if p2 ~= nil then
 			CustomFields1.videoLengthMs = p2.videoLengthMs
 		end
-		TelemetryService:LogEvent(config, {
+		TelemetryService:LogEvent(Data, {
 			standardizedFields = StandardizedFields,
 			customFields = CustomFields1
 		})
 	end,
 	logSponsoredAdViewableImpression = function(CustomFields, p1)
-		-- upvalues: buildGeometryFields (copy), TelemetryService (copy), config1 (copy), StandardizedFields (copy)
+		-- upvalues: buildGeometryFields (copy), TelemetryService (copy), Data1 (copy), StandardizedFields (copy)
 		local GeometryFields = buildGeometryFields(p1.geometry)
-		TelemetryService:LogEvent(config1, {
+		TelemetryService:LogEvent(Data1, {
 			standardizedFields = StandardizedFields,
 			customFields = {
 				encryptedAdTrackingData = CustomFields.encryptedAdTrackingData,
@@ -100,9 +103,9 @@ return {
 		})
 	end,
 	logSponsoredAdVideoProgress = function(CustomFields, p1)
-		-- upvalues: buildGeometryFields (copy), TelemetryService (copy), config3 (copy), StandardizedFields (copy)
+		-- upvalues: buildGeometryFields (copy), TelemetryService (copy), Data3 (copy), StandardizedFields (copy)
 		local GeometryFields = buildGeometryFields(p1.geometry)
-		TelemetryService:LogEvent(config3, {
+		TelemetryService:LogEvent(Data3, {
 			standardizedFields = StandardizedFields,
 			customFields = {
 				encryptedAdTrackingData = CustomFields.encryptedAdTrackingData,
@@ -132,9 +135,9 @@ return {
 		})
 	end,
 	logSponsoredAdUnload = function(CustomFields, p1, UnloadReason)
-		-- upvalues: buildGeometryFields (copy), TelemetryService (copy), config2 (copy), StandardizedFields (copy)
+		-- upvalues: buildGeometryFields (copy), TelemetryService (copy), Data2 (copy), StandardizedFields (copy)
 		local GeometryFields = buildGeometryFields(p1.geometry)
-		TelemetryService:LogEvent(config2, {
+		TelemetryService:LogEvent(Data2, {
 			standardizedFields = StandardizedFields,
 			customFields = {
 				encryptedAdTrackingData = CustomFields.encryptedAdTrackingData,

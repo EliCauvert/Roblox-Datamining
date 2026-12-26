@@ -1,4 +1,7 @@
-﻿local FacialAgeEstimationServiceAvailableEngineFeature = game:GetEngineFeature("FacialAgeEstimationServiceAvailable")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local FacialAgeEstimationServiceAvailableEngineFeature = game:GetEngineFeature("FacialAgeEstimationServiceAvailable")
 local FacialAgeEstimationService = if FacialAgeEstimationServiceAvailableEngineFeature then game:GetService("FacialAgeEstimationService") else nil
 local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local PromiseModule = require(AmpV2Wizard.Parent.Promise)
@@ -28,8 +31,6 @@ return {
 					resultType = Result.resultType,
 					debugMessage = Result.debugMessage
 				})
-				
-				return
 			else
 				Callback1(Result.resultType)
 			end

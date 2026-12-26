@@ -1,6 +1,9 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local HttpService = game:GetService("HttpService")
 local _ = require(script.Parent.GameProtocolTypes)
-local config = {
+local Config = {
 	ClaimCounter = {
 		eventName = "GameJoinRatingClaim",
 		description = "Experience launches that claimed showedMaturityRating, by launch source",
@@ -15,10 +18,10 @@ local config = {
 		lastUpdated = { 2026, 11, 16 }
 	}
 }
-local RatingClaimTelemetryModule = { TelemetryService = game:GetService("TelemetryService") }
+local Module = { TelemetryService = game:GetService("TelemetryService") }
 
-function RatingClaimTelemetryModule.report(Tbl, p1)
-	-- upvalues: HttpService (copy), RatingClaimTelemetryModule (copy), config (copy)
+function Module.report(Tbl, p1)
+	-- upvalues: HttpService (copy), Module (copy), Config (copy)
 	if Tbl.showedMaturityRating ~= true then
 		return Tbl
 	end
@@ -29,9 +32,9 @@ function RatingClaimTelemetryModule.report(Tbl, p1)
 		Tbl = table.clone(Tbl)
 		Tbl.joinAttemptId = JoinAttemptId
 	end
-	local TelemetryService = RatingClaimTelemetryModule.TelemetryService
-	TelemetryService:LogCounter(config.ClaimCounter, { customFields = { source = p1 or "none" } }, 1)
-	TelemetryService:LogEvent(config.ClaimEvent, {
+	local TelemetryService = Module.TelemetryService
+	TelemetryService:LogCounter(Config.ClaimCounter, { customFields = { source = p1 or "none" } }, 1)
+	TelemetryService:LogEvent(Config.ClaimEvent, {
 		customFields = {
 			joinAttemptId = JoinAttemptId,
 			source = p1 or "none",
@@ -42,4 +45,4 @@ function RatingClaimTelemetryModule.report(Tbl, p1)
 	return Tbl
 end
 
-return RatingClaimTelemetryModule
+return Module

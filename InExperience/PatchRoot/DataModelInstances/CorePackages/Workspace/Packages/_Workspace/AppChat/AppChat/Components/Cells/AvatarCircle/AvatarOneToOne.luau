@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local FrameModule = require(AppChat.Components.Common.Frame)
@@ -8,6 +11,18 @@ local ImageSetLabel = require(Parent.UIBlox).Core.ImageSet.ImageSetLabel
 
 return function(p1)
 	-- upvalues: ReactModule (copy), ImageSetLabel (copy), CircleMaskModule (copy), FrameModule (copy), AvatarThumbnailModule (copy)
+	local Element = if p1.showNewPresenceImage then ReactModule.createElement(ImageSetLabel, {
+		BackgroundTransparency = 1,
+		Size = UDim2.fromOffset(p1.presenceIndicatorSize, p1.presenceIndicatorSize),
+		Image = p1.presenceImage,
+		ImageColor3 = p1.presenceImageColor3,
+		ImageTransparency = p1.presenceImageTransparency
+	}) else ReactModule.createElement("ImageLabel", {
+		BackgroundTransparency = 1,
+		Size = UDim2.new(0, p1.presenceIndicatorSize, 0, p1.presenceIndicatorSize),
+		Image = p1.presenceImage
+	})
+	
 	return ReactModule.createElement(CircleMaskModule, {
 		circleColor3 = p1.circleColor3,
 		circleTransparency = p1.circleTransparency,
@@ -21,17 +36,7 @@ return function(p1)
 				HorizontalAlignment = Enum.HorizontalAlignment.Right,
 				VerticalAlignment = Enum.VerticalAlignment.Bottom
 			}),
-			presenceIndicator = if p1.showNewPresenceImage then ReactModule.createElement(ImageSetLabel, {
-				BackgroundTransparency = 1,
-				Size = UDim2.fromOffset(p1.presenceIndicatorSize, p1.presenceIndicatorSize),
-				Image = p1.presenceImage,
-				ImageColor3 = p1.presenceImageColor3,
-				ImageTransparency = p1.presenceImageTransparency
-			}) else ReactModule.createElement("ImageLabel", {
-				BackgroundTransparency = 1,
-				Size = UDim2.new(0, p1.presenceIndicatorSize, 0, p1.presenceIndicatorSize),
-				Image = p1.presenceImage
-			})
+			presenceIndicator = Element
 		}),
 		onActivated = p1.onActivated,
 		selectable = p1.selectable

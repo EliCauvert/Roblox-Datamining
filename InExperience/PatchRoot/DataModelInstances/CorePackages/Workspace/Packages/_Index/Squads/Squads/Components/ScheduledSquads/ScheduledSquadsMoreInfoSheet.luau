@@ -1,4 +1,7 @@
-﻿local LocalizationService = game:GetService("LocalizationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.2ms ]]
+
+local LocalizationService = game:GetService("LocalizationService")
 local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local FFlagSquadsUseProfileFrameThumbnailModule = require(Squads.Flags.FFlagSquadsUseProfileFrameThumbnail)
@@ -6,6 +9,7 @@ local FFlagSquadsEnableFoundationTestIdsModule = require(Squads.Flags.FFlagSquad
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local SquadExternalContractProviderModule = require(Parent.SquadsCore.SquadExternalContractProvider)
 local _ = require(Parent.SquadsCore.Types)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
@@ -20,7 +24,7 @@ local Text = FoundationModule.Text
 local View = FoundationModule.View
 local DeleteScheduledSquadFunction = require(Parent.SquadsCore.Thunks).deleteScheduledSquad
 local EventNamesModule = require(Parent.SquadsCore.EventNames)
-local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
+local SquadExternalContractContext = SquadExternalContractProviderModule.SquadExternalContractContext
 local SquadPromptType = require(Parent.SquadsCore.Enums).SquadPromptType
 local SubscribeToScheduledSquadFunction = require(Parent.SquadsCore.NetworkRequests).subscribeToScheduledSquad
 local UnsubscribeFromScheduledSquadFunction = require(Parent.SquadsCore.NetworkRequests).unsubscribeFromScheduledSquad
@@ -89,13 +93,11 @@ return function(p1)
 			if p2.status == "success" then
 				local CombinedNames = {}
 				
-				for _, entry in p2.data do
-					CombinedNames[entry.userId] = entry.names.getCombinedName(false)
+				for _, Entry in p2.data do
+					CombinedNames[Entry.userId] = Entry.names.getCombinedName(false)
 				end
 				UseStateResult2_2(CombinedNames)
 				UseStateResult2_3(false)
-				
-				return
 			elseif p2.status == "failed" then
 				UseStateResult2_3(false)
 				UseResult()
@@ -128,22 +130,22 @@ return function(p1)
 		-- upvalues: UseStateResult1 (copy), ReactModule (upval), View (upval), FFlagSquadsEnableFoundationTestIdsModule (upval), Avatar (upval), FFlagSquadsUseProfileFrameThumbnailModule (upval), Text (upval), UseStateResult3 (copy)
 		local Elements = {}
 		
-		for _, value in UseStateResult1 do
-			local ScheduledName: string = `--social-squad-scheduled-party-info-sheet--going-user-{value.userId}`
+		for _, Value in UseStateResult1 do
+			local ScheduledName: string = `--social-squad-scheduled-party-info-sheet--going-user-{Value.userId}`
 			table.insert(Elements, ReactModule.createElement(View, {
 				tag = "size-full-0 auto-y row align-x-left align-y-center gap-small",
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then ScheduledName else nil
 			}, {
 				Avatar = ReactModule.createElement(Avatar, {
 					LayoutOrder = 1,
-					userId = value.userId,
+					userId = Value.userId,
 					includeProfileFrame = FFlagSquadsUseProfileFrameThumbnailModule,
 					testId = if FFlagSquadsEnableFoundationTestIdsModule then `{ScheduledName}--avatar` else nil
 				}),
 				DisplayName = ReactModule.createElement(Text, {
 					LayoutOrder = 2,
 					tag = "auto-xy fill text-truncate-end text-title-medium text-align-x-left",
-					Text = UseStateResult3[tostring(value.userId)],
+					Text = UseStateResult3[tostring(Value.userId)],
 					testId = if FFlagSquadsEnableFoundationTestIdsModule then `{ScheduledName}--name` else nil
 				})
 			}))
@@ -157,23 +159,23 @@ return function(p1)
 		if UseGetConversationFromIdResult and UseGetConversationFromIdResult.participants then
 			local Set = CryoModule.List.toSet(UseMemoResult)
 			
-			for _, participant in UseGetConversationFromIdResult.participants do
-				if not Set[tostring(participant)] then
-					local ScheduledName: string = `--social-squad-scheduled-party-info-sheet--not-going-user-{participant}`
+			for _, Participant in UseGetConversationFromIdResult.participants do
+				if not Set[tostring(Participant)] then
+					local ScheduledName: string = `--social-squad-scheduled-party-info-sheet--not-going-user-{Participant}`
 					table.insert(Elements, ReactModule.createElement(View, {
 						tag = "size-full-0 auto-y row align-x-left align-y-center gap-small padding-y-small",
 						testId = if FFlagSquadsEnableFoundationTestIdsModule then ScheduledName else nil
 					}, {
 						Avatar = ReactModule.createElement(Avatar, {
 							LayoutOrder = 1,
-							userId = participant,
+							userId = Participant,
 							includeProfileFrame = FFlagSquadsUseProfileFrameThumbnailModule,
 							testId = if FFlagSquadsEnableFoundationTestIdsModule then `{ScheduledName}--avatar` else nil
 						}),
 						DisplayName = ReactModule.createElement(Text, {
 							LayoutOrder = 2,
 							tag = "auto-xy fill text-truncate-end text-title-medium text-align-x-left",
-							Text = UseStateResult3[tostring(participant)],
+							Text = UseStateResult3[tostring(Participant)],
 							testId = if FFlagSquadsEnableFoundationTestIdsModule then `{ScheduledName}--name` else nil
 						})
 					}))
@@ -204,7 +206,7 @@ return function(p1)
 		UseContextResult.setSquadPrompt, UseContextResult.squadLocation, UseStoreResult
 	})
 	
-	local function v47()
+	local function v48()
 		-- upvalues: UseStateResult2_1 (copy), CryoModule (upval), UseStateResult1 (copy), UseLocalUserIdResult (copy)
 		UseStateResult2_1(CryoModule.List.filter(UseStateResult1, function(p2): boolean
 			-- upvalues: UseLocalUserIdResult (upval)
@@ -212,21 +214,21 @@ return function(p1)
 		end))
 	end
 	
-	local function v48()
+	local function v49()
 		-- upvalues: UseStateResult2_1 (copy), CryoModule (upval), UseStateResult1 (copy), UseLocalUserIdResult (copy)
 		UseStateResult2_1(CryoModule.List.join(UseStateResult1, { { userId = tostring(UseLocalUserIdResult) } }))
 	end
 	
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult1 (copy), UnsubscribeFromScheduledSquadFunction (upval), p1 (copy), v47 (copy), UseResult1 (copy), SubscribeToScheduledSquadFunction (upval), v48 (copy), UseResult (copy), UseContextResult (copy), EventNamesModule (upval), ScheduledSquadActionEnumModule (upval), ScheduledSquadActionSourceEnumModule (upval), UseCurrentSquadIdResult (copy)
+		-- upvalues: UseMemoResult1 (copy), UnsubscribeFromScheduledSquadFunction (upval), p1 (copy), v48 (copy), UseResult1 (copy), SubscribeToScheduledSquadFunction (upval), v49 (copy), UseResult (copy), UseContextResult (copy), EventNamesModule (upval), ScheduledSquadActionEnumModule (upval), ScheduledSquadActionSourceEnumModule (upval), UseCurrentSquadIdResult (copy)
 		if UseMemoResult1 then
 			UnsubscribeFromScheduledSquadFunction({
 				scheduledGroupUpId = p1.scheduledSquad.scheduledGroupUpId
-			}, v47, UseResult1)
+			}, v48, UseResult1)
 		else
 			SubscribeToScheduledSquadFunction({
 				scheduledGroupUpId = p1.scheduledSquad.scheduledGroupUpId
-			}, v48, UseResult1)
+			}, v49, UseResult1)
 		end
 		UseResult()
 		UseContextResult.fireSquadAnalytics(EventNamesModule.ScheduledSquadAction, {
@@ -240,7 +242,7 @@ return function(p1)
 	end, {
 		UseMemoResult1, UseContextResult.squadLocation, UseCurrentSquadIdResult,
 		p1.scheduledSquad, UseContextResult.fireSquadAnalytics, UseResult, UseResult1,
-		v47, v48, UseCurrentSquadIdResult
+		v48, v49, UseCurrentSquadIdResult
 	})
 	local UseResult4 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy), UseContextResult (copy), EventNamesModule (upval), ScheduledSquadActionEnumModule (upval), p1 (copy), ScheduledSquadActionSourceEnumModule (upval), UseCurrentSquadIdResult (copy)
@@ -260,96 +262,100 @@ return function(p1)
 		UseContextResult.squadLocation
 	})
 	
-	return if UseStateResult then ReactModule.createElement(ScheduledSquadSheetModule, {
-		isOpen = p1.isOpen,
-		onClose = UseResult,
-		scheduledSquad = p1.scheduledSquad,
-		snapPoints = { 0.4, 0.7 }
-	}) else ReactModule.createElement(Sheet.Root, {
-		preferCenterSheet = true,
-		onClose = UseResult,
-		isOpen = p1.isOpen,
-		snapPoints = { 0.4, 0.7 },
-		testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet" else nil
-	}, {
-		Header = ReactModule.createElement(Sheet.Header, {}, {
-			View = ReactModule.createElement(View, { tag = "size-full-0 auto-y col" }, {
-				ScheduledSquadTitle = ReactModule.createElement(Text, {
-					LayoutOrder = 1,
-					tag = "size-full-0 auto-y text-heading-medium text-align-x-left text-truncate-end",
-					Text = if IsUnixTimestampBelow or not UseMemoResult1 then if IsUnixTimestampBelow or UseMemoResult1 then UseLocalizationResult.partyText else UseLocalizationResult.willYouJoinScheduledPartyText else UseLocalizationResult.usersPartyText,
-					testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--title" else nil
-				}),
-				DateTime = ReactModule.createElement(Text, {
-					LayoutOrder = 2,
-					tag = "size-full-0 auto-y text-body-medium text-align-x-left",
-					Text = if _DateTime then _DateTime:FormatLocalTime("LLL", LocalizationService.RobloxLocaleId) else "",
-					testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--date-time" else nil
+	if UseStateResult then
+		return ReactModule.createElement(ScheduledSquadSheetModule, {
+			isOpen = p1.isOpen,
+			onClose = UseResult,
+			scheduledSquad = p1.scheduledSquad,
+			snapPoints = { 0.4, 0.7 }
+		})
+	else
+		return (ReactModule.createElement(Sheet.Root, {
+			preferCenterSheet = true,
+			onClose = UseResult,
+			isOpen = p1.isOpen,
+			snapPoints = { 0.4, 0.7 },
+			testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet" else nil
+		}, {
+			Header = ReactModule.createElement(Sheet.Header, {}, {
+				View = ReactModule.createElement(View, { tag = "size-full-0 auto-y col" }, {
+					ScheduledSquadTitle = ReactModule.createElement(Text, {
+						LayoutOrder = 1,
+						tag = "size-full-0 auto-y text-heading-medium text-align-x-left text-truncate-end",
+						Text = if IsUnixTimestampBelow or not UseMemoResult1 then if IsUnixTimestampBelow or UseMemoResult1 then UseLocalizationResult.partyText else UseLocalizationResult.willYouJoinScheduledPartyText else UseLocalizationResult.usersPartyText,
+						testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--title" else nil
+					}),
+					DateTime = ReactModule.createElement(Text, {
+						LayoutOrder = 2,
+						tag = "size-full-0 auto-y text-body-medium text-align-x-left",
+						Text = if _DateTime then _DateTime:FormatLocalTime("LLL", LocalizationService.RobloxLocaleId) else "",
+						testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--date-time" else nil
+					})
+				})
+			}),
+			Content = ReactModule.createElement(Sheet.Content, {}, {
+				Loading = if UseStateResult4 then ReactModule.createElement(FoundationModule.Loading, {
+					testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--loading" else nil
+				}) else nil,
+				View = if UseStateResult4 then nil else ReactModule.createElement(View, { tag = "size-full-0 auto-y col gap-small padding-y-small" }, {
+					SubscribedUsersText = ReactModule.createElement(Text, {
+						LayoutOrder = 1,
+						tag = "size-full-0 auto-y content-emphasis text-align-x-left",
+						Text = `{UseLocalizationResult.goingText}`,
+						testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--going-label" else nil
+					}),
+					SubscribedUsers = ReactModule.createElement(View, {
+						LayoutOrder = 2,
+						tag = "size-full-0 auto-y col gap-small"
+					}, unpack(UseMemoResult2)),
+					NotSubscribedUsersText = ReactModule.createElement(Text, {
+						LayoutOrder = 3,
+						tag = "size-full-0 auto-y content-emphasis text-align-x-left",
+						Text = `{UseLocalizationResult.notGoingText}`,
+						testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--not-going-label" else nil
+					}),
+					NotSubscribedUsers = ReactModule.createElement(View, {
+						LayoutOrder = 4,
+						tag = "size-full-0 auto-y col gap-small"
+					}, unpack(UseMemoResult3))
+				})
+			}),
+			Actions = if IsUnixTimestampBelow then nil else ReactModule.createElement(Sheet.Actions, {}, {
+				ReactModule.createElement(View, { tag = "size-full-0 auto-y col gap-small" }, {
+					JoinButton = if IsTextMatch or UseMemoResult1 then nil else ReactModule.createElement(Button, {
+						LayoutOrder = 1,
+						onActivated = UseResult3,
+						text = UseLocalizationResult.joinText,
+						variant = ButtonVariant.Emphasis,
+						width = UDim.new(1, 0),
+						testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--join-button" else nil
+					}),
+					DontJoinButton = if IsTextMatch or not UseMemoResult1 then nil else ReactModule.createElement(Button, {
+						LayoutOrder = 2,
+						onActivated = UseResult3,
+						text = UseLocalizationResult.dontJoinText,
+						variant = ButtonVariant.Standard,
+						width = UDim.new(1, 0),
+						testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--dont-join-button" else nil
+					}),
+					EditButton = if IsTextMatch then ReactModule.createElement(Button, {
+						LayoutOrder = 3,
+						onActivated = UseResult4,
+						text = UseLocalizationResult.editText,
+						variant = ButtonVariant.Standard,
+						width = UDim.new(1, 0),
+						testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--edit-button" else nil
+					}) else nil,
+					DeleteButton = if IsTextMatch then ReactModule.createElement(Button, {
+						LayoutOrder = 4,
+						onActivated = UseResult2,
+						text = UseLocalizationResult.deleteText,
+						variant = ButtonVariant.Alert,
+						width = UDim.new(1, 0),
+						testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--delete-button" else nil
+					}) else nil
 				})
 			})
-		}),
-		Content = ReactModule.createElement(Sheet.Content, {}, {
-			Loading = if UseStateResult4 then ReactModule.createElement(FoundationModule.Loading, {
-				testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--loading" else nil
-			}) else nil,
-			View = if UseStateResult4 then nil else ReactModule.createElement(View, { tag = "size-full-0 auto-y col gap-small padding-y-small" }, {
-				SubscribedUsersText = ReactModule.createElement(Text, {
-					LayoutOrder = 1,
-					tag = "size-full-0 auto-y content-emphasis text-align-x-left",
-					Text = `{UseLocalizationResult.goingText}`,
-					testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--going-label" else nil
-				}),
-				SubscribedUsers = ReactModule.createElement(View, {
-					LayoutOrder = 2,
-					tag = "size-full-0 auto-y col gap-small"
-				}, unpack(UseMemoResult2)),
-				NotSubscribedUsersText = ReactModule.createElement(Text, {
-					LayoutOrder = 3,
-					tag = "size-full-0 auto-y content-emphasis text-align-x-left",
-					Text = `{UseLocalizationResult.notGoingText}`,
-					testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--not-going-label" else nil
-				}),
-				NotSubscribedUsers = ReactModule.createElement(View, {
-					LayoutOrder = 4,
-					tag = "size-full-0 auto-y col gap-small"
-				}, unpack(UseMemoResult3))
-			})
-		}),
-		Actions = if IsUnixTimestampBelow then nil else ReactModule.createElement(Sheet.Actions, {}, {
-			ReactModule.createElement(View, { tag = "size-full-0 auto-y col gap-small" }, {
-				JoinButton = if IsTextMatch or UseMemoResult1 then nil else ReactModule.createElement(Button, {
-					LayoutOrder = 1,
-					onActivated = UseResult3,
-					text = UseLocalizationResult.joinText,
-					variant = ButtonVariant.Emphasis,
-					width = UDim.new(1, 0),
-					testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--join-button" else nil
-				}),
-				DontJoinButton = if IsTextMatch or not UseMemoResult1 then nil else ReactModule.createElement(Button, {
-					LayoutOrder = 2,
-					onActivated = UseResult3,
-					text = UseLocalizationResult.dontJoinText,
-					variant = ButtonVariant.Standard,
-					width = UDim.new(1, 0),
-					testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--dont-join-button" else nil
-				}),
-				EditButton = if IsTextMatch then ReactModule.createElement(Button, {
-					LayoutOrder = 3,
-					onActivated = UseResult4,
-					text = UseLocalizationResult.editText,
-					variant = ButtonVariant.Standard,
-					width = UDim.new(1, 0),
-					testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--edit-button" else nil
-				}) else nil,
-				DeleteButton = if IsTextMatch then ReactModule.createElement(Button, {
-					LayoutOrder = 4,
-					onActivated = UseResult2,
-					text = UseLocalizationResult.deleteText,
-					variant = ButtonVariant.Alert,
-					width = UDim.new(1, 0),
-					testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-info-sheet--delete-button" else nil
-				}) else nil
-			})
-		})
-	})
+		}))
+	end
 end

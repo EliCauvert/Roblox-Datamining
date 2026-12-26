@@ -1,7 +1,11 @@
-﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local ComputerCameraMovementModePropertyChangedSignal = UserGameSettings:GetPropertyChangedSignal("ComputerCameraMovementMode")
+local CoreUtilityModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.CoreUtility)
 local LocalPlayer = game:GetService("Players").LocalPlayer
-local PlayerScripts = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.CoreUtility).waitForChildOfClass(LocalPlayer, "PlayerScripts")
+local PlayerScripts = CoreUtilityModule.waitForChildOfClass(LocalPlayer, "PlayerScripts")
 local DevComputerMovementModePropertyChangedSignal = LocalPlayer:GetPropertyChangedSignal("DevComputerMovementMode")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
@@ -14,7 +18,7 @@ local DeveloperLockLabelModule = require(script.Parent.DeveloperLockLabel)
 local WithLocalizationModule = require(Parent.Localization.withLocalization)
 local SendAnalyticsModule = require(Parent.Utility.SendAnalytics)
 local ConstantsModule = require(Parent.Resources.Constants)
-local config = {
+local Map = {
 	[Enum.ComputerCameraMovementMode.Classic] = "CoreScripts.InGameMenu.GameSettings.CameraModeClassic",
 	[Enum.ComputerCameraMovementMode.Follow] = "CoreScripts.InGameMenu.GameSettings.CameraModeFollow",
 	[Enum.ComputerCameraMovementMode.Default] = "CoreScripts.InGameMenu.GameSettings.Default",
@@ -39,8 +43,8 @@ function CameraModeEntry.init(p1)
 end
 
 function CameraModeEntry.render(p1)
-	-- upvalues: Roact (copy), ExternalEventConnectionModule (copy), ComputerCameraMovementModePropertyChangedSignal (copy), UserGameSettings (copy), PlayerScripts (copy), DevComputerMovementModePropertyChangedSignal (copy), LocalPlayer (copy), config (copy), InputLabelModule (copy), WithLocalizationModule (copy), DropDownSelectionModule (copy), SendAnalyticsModule (copy), ConstantsModule (copy), DeveloperLockLabelModule (copy)
-	local config1 = {
+	-- upvalues: Roact (copy), ExternalEventConnectionModule (copy), ComputerCameraMovementModePropertyChangedSignal (copy), UserGameSettings (copy), PlayerScripts (copy), DevComputerMovementModePropertyChangedSignal (copy), LocalPlayer (copy), Map (copy), InputLabelModule (copy), WithLocalizationModule (copy), DropDownSelectionModule (copy), SendAnalyticsModule (copy), ConstantsModule (copy), DeveloperLockLabelModule (copy)
+	local Data = {
 		ComputerCameraMovementModeListener = Roact.createElement(ExternalEventConnectionModule, {
 			event = ComputerCameraMovementModePropertyChangedSignal,
 			callback = function()
@@ -71,23 +75,23 @@ function CameraModeEntry.render(p1)
 	}
 	
 	if #p1.state.computerOptions == 0 then
-		return Roact.createFragment(config1)
+		return Roact.createFragment(Data)
 	end
 	local IsNotDeveloperComputerModeMatch = p1.state.developerComputerMode ~= Enum.DevComputerCameraMovementMode.UserChoice
 	local Selections = {}
 	local SelectedIndex = 0
 	
 	if not IsNotDeveloperComputerModeMatch then
-		for i, computerOption in ipairs(p1.state.computerOptions) do
-			Selections[i] = config[computerOption]
-			assert(Selections[i] ~= nil, "Camera movement mode " .. computerOption.Name .. " has no localization key")
+		for i, ComputerOption in ipairs(p1.state.computerOptions) do
+			Selections[i] = Map[ComputerOption]
+			assert(Selections[i] ~= nil, "Camera movement mode " .. ComputerOption.Name .. " has no localization key")
 			
-			if p1.state.selectedComputerMode.Value == computerOption.Value then
+			if p1.state.selectedComputerMode.Value == ComputerOption.Value then
 				SelectedIndex = i
 			end
 		end
 	end
-	config1.CameraModeEntrySelector = Roact.createElement("Frame", {
+	Data.CameraModeEntrySelector = Roact.createElement("Frame", {
 		BackgroundTransparency = 1,
 		ZIndex = 2,
 		Size = UDim2.new(1, 0, 0, 120),
@@ -104,7 +108,7 @@ function CameraModeEntry.render(p1)
 			AnchorPoint = Vector2.new(0, 0)
 		}),
 		Dropdown = WithLocalizationModule({
-			placeholder = IsNotDeveloperComputerModeMatch and config[p1.state.developerComputerMode] or nil
+			placeholder = IsNotDeveloperComputerModeMatch and Map[p1.state.developerComputerMode] or nil
 		})(function(_)
 			-- upvalues: Roact (upval), DropDownSelectionModule (upval), Selections (copy), SelectedIndex (ref), p1 (copy), IsNotDeveloperComputerModeMatch (copy), UserGameSettings (upval), SendAnalyticsModule (upval), ConstantsModule (upval)
 			return Roact.createElement(DropDownSelectionModule, {
@@ -133,7 +137,7 @@ function CameraModeEntry.render(p1)
 		})
 	})
 	
-	return Roact.createFragment(config1)
+	return Roact.createFragment(Data)
 end
 
 return CameraModeEntry

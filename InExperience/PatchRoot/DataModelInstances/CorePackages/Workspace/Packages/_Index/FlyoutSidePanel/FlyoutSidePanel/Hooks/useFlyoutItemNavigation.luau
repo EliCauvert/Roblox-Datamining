@@ -1,4 +1,7 @@
-﻿local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
 local Parent = FlyoutSidePanel.Parent
 local ReactModule = require(Parent.React)
 local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
@@ -54,25 +57,25 @@ return function(p1, Callback, p2)
 				if AppPage1 == AppPage.CoHubMyConnections then
 					UseNavigationResult.navigate(AppPage1)
 				elseif FFlagEnableArgus and AppPage1 == AppPage.Moments then
-					local config = { source = "flyout_menu", name = AppPage.MomentsImmersive }
+					local Data = { source = "flyout_menu", name = AppPage.MomentsImmersive }
 					
 					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+						NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 					else
-						UseDispatchResult(NavigateDownFunction(config))
+						UseDispatchResult(NavigateDownFunction(Data))
 					end
 				elseif AppPage1 == AppPage.Moments then
 					UseNavigationResult.navigate(AppPage1, { source = "flyout_menu" })
 				else
-					local config = {
+					local Data = {
 						name = AppPage1,
 						extraProps = if FFlagEnableGroupSidebarSdui then Context.extraProps else nil
 					}
 					
 					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+						NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 					else
-						UseDispatchResult(NavigateDownFunction(config))
+						UseDispatchResult(NavigateDownFunction(Data))
 					end
 				end
 			elseif Context.appUri then
@@ -108,16 +111,16 @@ return function(p1, Callback, p2)
 			if FFlagFlyoutFilterWebViewsAndBrowserLinks and (Context ~= nil and (Context.destinationType == FlyoutContentSettingsModule.DestinationType.WebLink and UseAppPolicyResult1.shouldUseExternalBrowserForMorePageItem())) then
 				Default:openURL(Url)
 			else
-				local config = {
+				local Data = {
 					name = AppPage.GenericWebPage,
 					detail = Url,
 					extraProps = { titleKey = p1.textKey }
 				}
 				
 				if FFlagSignalsNavP3Dispatch then
-					NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+					NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 				else
-					UseDispatchResult(NavigateDownFunction(config))
+					UseDispatchResult(NavigateDownFunction(Data))
 				end
 			end
 		end

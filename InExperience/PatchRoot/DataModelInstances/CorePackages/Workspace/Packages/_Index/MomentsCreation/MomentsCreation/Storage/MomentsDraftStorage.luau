@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local HttpService = game:GetService("HttpService")
 local AppStorageService = game:GetService("AppStorageService")
 local Players = game:GetService("Players")
 local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
@@ -20,7 +23,7 @@ return {
 			
 			return false
 		end
-		local config = {
+		local Data = {
 			userId = LocalUserIdModule,
 			captureRef = p1.captureRef,
 			description = p1.description,
@@ -29,8 +32,8 @@ return {
 			lastSaveTime = DateTime.now().UnixTimestampMillis
 		}
 		local Success, Result = pcall(function()
-			-- upvalues: MomentsDraftSerializerModule (upval), config (copy), AppStorageService (upval), HttpService (upval)
-			AppStorageService:SetItem("MomentsDraftStorage", HttpService:JSONEncode((MomentsDraftSerializerModule.serialize(config))))
+			-- upvalues: MomentsDraftSerializerModule (upval), Data (copy), AppStorageService (upval), HttpService (upval)
+			AppStorageService:SetItem("MomentsDraftStorage", HttpService:JSONEncode((MomentsDraftSerializerModule.serialize(Data))))
 			AppStorageService:Flush()
 		end)
 		

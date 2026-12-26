@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local Parent = script.Parent
 local ReactModule = require(Parent.Parent.Parent.Parent.React)
 local ConstantsModule = require(Parent.Constants)
 
@@ -23,7 +26,7 @@ return function(p1, p2)
 			-- upvalues: UseRefResult (copy), p1 (copy)
 			UseRefResult.current = p1.offset
 		end, {})
-		local UseResult = ReactModule.useCallback(function(p3: number)
+		local UseResult = ReactModule.useCallback(function(Scale: number)
 			-- upvalues: p1 (copy), ConstantsModule (upval), VrService (copy), GetUserCFrameWorldSpace (upval), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult (copy), p2 (copy)
 			local CurrentCamera = workspace.CurrentCamera
 			local X = nil
@@ -46,7 +49,7 @@ return function(p1, p2)
 					UseRefResult2.current = false
 				end
 				if UseRefResult2.current then
-					UseRefResult1.current = UseRefResult1.current:Lerp(UserCFrameWorldSpace, 7.2 * p3)
+					UseRefResult1.current = UseRefResult1.current:Lerp(UserCFrameWorldSpace, 7.2 * Scale)
 				end
 				local NewPosition = UserCFrameWorldSpace.Position + UseRefResult1.current.LookVector * HeadScale * 2
 				X = Vector3.new(NewPosition.X, UserCFrameWorldSpace.Position.Y, NewPosition.Z)
@@ -75,7 +78,7 @@ return function(p1, p2)
 				X = p1.offsetCallback({ finalPosition = X, cameraHeadScale = HeadScale })
 			end
 			if p1.lerp and UseRefResult.current ~= nil then
-				UseRefResult.current = UseRefResult.current:Lerp(p1.offset, 7.2 * p3)
+				UseRefResult.current = UseRefResult.current:Lerp(p1.offset, 7.2 * Scale)
 			else
 				UseRefResult.current = p1.offset
 			end
@@ -86,7 +89,8 @@ return function(p1, p2)
 					TiltResult = CFrame.new(X + UseRefResult.current.Position * HeadScale, GetUserCFrameWorldSpace(Enum.UserCFrame.Head, VrService).Position)
 				else
 					local Rx, Ry, Rz = UserCFrame:ToOrientation()
-					TiltResult = CFrame.new(X) * CFrame.Angles(-Rx, Ry, -Rz) * CFrame.new(UseRefResult.current.Position * HeadScale)
+					local _CFrame = CFrame.new(UseRefResult.current.Position * HeadScale)
+					TiltResult = CFrame.new(X) * CFrame.Angles(-Rx, Ry, -Rz) * _CFrame
 				end
 			end
 			if p1.tiltCallback then
@@ -103,9 +107,7 @@ return function(p1, p2)
 		ReactModule.useEffect(function()
 			-- upvalues: p1 (copy), ConstantsModule (upval), UseResult (copy)
 			if p1.anchoring == ConstantsModule.AnchoringTypes.World then
-				local function Connection() end
-				
-				return Connection
+				return function() end
 			end
 			local Connection = nil
 			local Connection1 = nil
@@ -152,7 +154,5 @@ return function(p1, p2)
 				end
 			end
 		end, { p1.anchoring, UseResult })
-		
-		return
 	end
 end

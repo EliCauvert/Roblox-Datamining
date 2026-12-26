@@ -1,5 +1,9 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
+local FFlagLuaAppDefaultHttpRetry = require(Parent.SharedFlags).FFlagLuaAppDefaultHttpRetry
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local MemoFunction = ReactModule.memo
@@ -15,7 +19,7 @@ local GameAssetCardModule = require(script.Parent.GameAssetCard)
 local _ = require(AppChat.Components.ChatConversation.Grouping.MessageGroupShape)
 local FFlagAppChatInvalidGameLinkCardModule = require(AppChat.Flags.FFlagAppChatInvalidGameLinkCard)
 local HttpRequestModule = require(Parent.HttpRequest)
-local config = {
+local Data = {
 	networkImpl = HttpRequestModule.config({
 		requestFunction = function(p1, p2, p3)
 			-- upvalues: PlaceIdContainer1 (copy), HttpRequestModule (copy)
@@ -23,7 +27,7 @@ local config = {
 			
 			return HttpRequestModule.requestFunctions.HttpRbxApi(p1, p2, p3)
 		end,
-		maxRetryCount = if require(Parent.SharedFlags).FFlagLuaAppDefaultHttpRetry then game:DefineFastInt("PlaceIdContainerHttpRetryCount", 4) else nil
+		maxRetryCount = if FFlagLuaAppDefaultHttpRetry then game:DefineFastInt("PlaceIdContainerHttpRetryCount", 4) else nil
 	})
 }
 
@@ -42,16 +46,24 @@ local function usePlaceUniverseId(PlaceId)
 end
 
 function PlaceIdContainer(p1)
-	-- upvalues: CryoModule (copy), config (copy), usePlaceUniverseId (copy), ReactModule (copy), GameAssetCardModule (copy), FFlagAppChatInvalidGameLinkCardModule (copy), GameCardErrorModule (copy), GameCardGroupableModule (copy), GameCardContainerModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Data (copy), usePlaceUniverseId (copy), ReactModule (copy), GameAssetCardModule (copy), FFlagAppChatInvalidGameLinkCardModule (copy), GameCardErrorModule (copy), GameCardGroupableModule (copy), GameCardContainerModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Data, p1)
 	local UsePlaceUniverseIdResult, UsePlaceUniverseIdResult2 = usePlaceUniverseId(JoinResult.placeId)
 	
-	return if UsePlaceUniverseIdResult or not JoinResult.groupShape then if UsePlaceUniverseIdResult then ReactModule.createElement(GameCardContainerModule, CryoModule.Dictionary.join(JoinResult, { universeId = UsePlaceUniverseIdResult })) elseif FFlagAppChatInvalidGameLinkCardModule and UsePlaceUniverseIdResult2 then ReactModule.createElement(GameCardErrorModule, {}) else ReactModule.createElement(GameCardGroupableModule, { isLoading = true, gameName = "", gameThumbnail = "" }) else ReactModule.createElement(GameAssetCardModule, {
-		isLoading = true,
-		isError = FFlagAppChatInvalidGameLinkCardModule and UsePlaceUniverseIdResult2,
-		groupShape = JoinResult.groupShape,
-		mediaRef = JoinResult.mediaRef
-	})
+	if not UsePlaceUniverseIdResult and JoinResult.groupShape then
+		return ReactModule.createElement(GameAssetCardModule, {
+			isLoading = true,
+			isError = FFlagAppChatInvalidGameLinkCardModule and UsePlaceUniverseIdResult2,
+			groupShape = JoinResult.groupShape,
+			mediaRef = JoinResult.mediaRef
+		})
+	elseif UsePlaceUniverseIdResult then
+		return ReactModule.createElement(GameCardContainerModule, CryoModule.Dictionary.join(JoinResult, { universeId = UsePlaceUniverseIdResult }))
+	elseif FFlagAppChatInvalidGameLinkCardModule and UsePlaceUniverseIdResult2 then
+		return ReactModule.createElement(GameCardErrorModule, {})
+	else
+		return ReactModule.createElement(GameCardGroupableModule, { isLoading = true, gameName = "", gameThumbnail = "" })
+	end
 end
 
 return MemoFunction(PlaceIdContainer)

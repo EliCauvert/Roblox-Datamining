@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local MotionModule = require(Parent.Motion)
@@ -12,12 +15,12 @@ return function(p1)
 	local ReducedMotion = FoundationModule.Hooks.usePreferences().reducedMotion
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
-		local t = {}
+		local T = {}
 		
-		for i, tab in p1.tabs do
-			t[tostring(tab.id)] = i - 1
+		for i, Tab in p1.tabs do
+			T[tostring(Tab.id)] = i - 1
 		end
-		return t
+		return T
 	end, { p1.tabs })
 	local UseMemoResultEntry = UseMemoResult[p1.activeTab] or 0
 	local UseMotionResult, UseMotionResult2 = MotionModule.useMotion({ page = UseMemoResultEntry })

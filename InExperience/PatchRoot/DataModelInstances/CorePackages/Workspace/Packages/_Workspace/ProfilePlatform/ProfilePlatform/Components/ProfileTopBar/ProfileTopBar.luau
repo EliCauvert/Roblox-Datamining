@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -16,10 +19,10 @@ local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
 local Divider = FoundationModule.Divider
 local IconsNavigationClose = Images["icons/navigation/close"]
-local NewUSERPROFILEHEADERHEIGHT = ConstantsModule.USER_PROFILE_HEADER_HEIGHT + ConstantsModule.CTA_BUTTON_HEIGHT + ConstantsModule.PAGE_PADDING
+local NewUserProfileHeaderHeight = ConstantsModule.USER_PROFILE_HEADER_HEIGHT + ConstantsModule.CTA_BUTTON_HEIGHT + ConstantsModule.PAGE_PADDING
 
 return function(p1)
-	-- upvalues: UseLastInputModeFunction (copy), UseStyleFunction (copy), FFlagProfileInspectAvatarSlideIn (copy), UseProfileWrapperContextModule (copy), UseInspectAvatarChromeFadeModule (copy), UseProfileScrollContextModule (copy), ReactModule (copy), FFlagProfilePlatformNewProfileHeader (copy), NewUSERPROFILEHEADERHEIGHT (copy), View (copy), ImageSetLabel (copy), IconsNavigationClose (copy), Divider (copy)
+	-- upvalues: UseLastInputModeFunction (copy), UseStyleFunction (copy), FFlagProfileInspectAvatarSlideIn (copy), UseProfileWrapperContextModule (copy), UseInspectAvatarChromeFadeModule (copy), UseProfileScrollContextModule (copy), ReactModule (copy), FFlagProfilePlatformNewProfileHeader (copy), NewUserProfileHeaderHeight (copy), View (copy), ImageSetLabel (copy), IconsNavigationClose (copy), Divider (copy)
 	local IsFocus = UseLastInputModeFunction() == "Focus"
 	local UseStyleResult = UseStyleFunction()
 	local UseInspectAvatarChromeFadeModuleResult = if FFlagProfileInspectAvatarSlideIn then UseInspectAvatarChromeFadeModule((tostring(UseProfileWrapperContextModule().profileId))) else nil
@@ -31,11 +34,11 @@ return function(p1)
 	end, { p1.navigateBack })
 	local YOffset = if FFlagProfilePlatformNewProfileHeader then nil else 10
 	local UseMemoResult: number = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), NewUSERPROFILEHEADERHEIGHT (upval), ScrollY (copy)
+		-- upvalues: p1 (copy), NewUserProfileHeaderHeight (upval), ScrollY (copy)
 		if p1.backgroundTransparency == nil then
-			local NewUSERPROFILEHEADERHEIGHTDelta = NewUSERPROFILEHEADERHEIGHT - 50
+			local NewUserProfileHeaderHeightDelta = NewUserProfileHeaderHeight - 50
 			
-			return if ScrollY < NewUSERPROFILEHEADERHEIGHTDelta then 1 elseif NewUSERPROFILEHEADERHEIGHT <= ScrollY then 0 else 1 - (ScrollY - NewUSERPROFILEHEADERHEIGHTDelta) / 50
+			return if ScrollY < NewUserProfileHeaderHeightDelta then 1 elseif NewUserProfileHeaderHeight <= ScrollY then 0 else 1 - (ScrollY - NewUserProfileHeaderHeightDelta) / 50
 		else
 			return p1.backgroundTransparency
 		end
@@ -77,9 +80,13 @@ return function(p1)
 		})
 	})
 	
-	return if FFlagProfileInspectAvatarSlideIn and UseInspectAvatarChromeFadeModuleResult then ReactModule.createElement(View, {
-		tag = "size-full",
-		ZIndex = 100,
-		GroupTransparency = UseInspectAvatarChromeFadeModuleResult
-	}, { TopBar = Element }) else Element
+	if FFlagProfileInspectAvatarSlideIn and UseInspectAvatarChromeFadeModuleResult then
+		return ReactModule.createElement(View, {
+			tag = "size-full",
+			ZIndex = 100,
+			GroupTransparency = UseInspectAvatarChromeFadeModuleResult
+		}, { TopBar = Element })
+	else
+		return Element
+	end
 end

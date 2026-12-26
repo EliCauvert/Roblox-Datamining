@@ -1,40 +1,44 @@
-﻿local AppLaunchTracker = script:FindFirstAncestor("AppLaunchTracker")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local AppLaunchTracker = script:FindFirstAncestor("AppLaunchTracker")
 local RoduxPerfTrackerModule = require(AppLaunchTracker.RoduxPerfTracker)
 local DiscoveryAppLaunchEventsModule = require(AppLaunchTracker.DiscoveryAppLaunchEvents)
 local _ = require(AppLaunchTracker.AppLaunchTrackerTypes)
-local IsRandomValueBelow = math.random(10000) <= require(AppLaunchTracker.Flags).FIntAppLaunchTrackerEnableHundredthsPercent
+local FIntAppLaunchTrackerEnableHundredthsPercent = require(AppLaunchTracker.Flags).FIntAppLaunchTrackerEnableHundredthsPercent
+local IsRandomValueBelow = math.random(10000) <= FIntAppLaunchTrackerEnableHundredthsPercent
 local LuaAppShouldTrackTopThunks = game:DefineFastFlag("LuaAppShouldTrackTopThunks", false)
 local LuaAppLaunchTrackerTimeoutSec = game:DefineFastInt("LuaAppLaunchTrackerTimeoutSec", 60)
 local LuaAppLaunchTrackerMilestones = game:DefineFastString("LuaAppLaunchTrackerMilestones", "lua_app_starter_script_requires_begin,lua_app_starter_script_requires_end,startup_page_did_mount,fetch_homepage_data_begin,home_page_container_init,fetch_homepage_data_end,home_page_interactive_legacy,home_page_interactive")
-local DiscoveryAppLaunchTrackerModule = {}
-DiscoveryAppLaunchTrackerModule.__index = DiscoveryAppLaunchTrackerModule
+local Module = {}
+Module.__index = Module
 
-function DiscoveryAppLaunchTrackerModule.isEnabled()
+function Module.isEnabled()
 	-- upvalues: IsRandomValueBelow (ref)
 	return IsRandomValueBelow
 end
 
-function DiscoveryAppLaunchTrackerModule.disable()
+function Module.disable()
 	-- upvalues: IsRandomValueBelow (ref)
 	IsRandomValueBelow = false
 end
 
-function DiscoveryAppLaunchTrackerModule.new(LoggingProtocol)
-	-- upvalues: LuaAppLaunchTrackerMilestones (copy), DiscoveryAppLaunchEventsModule (copy), RoduxPerfTrackerModule (copy), LuaAppShouldTrackTopThunks (copy), DiscoveryAppLaunchTrackerModule (copy), LuaAppLaunchTrackerTimeoutSec (copy), IsRandomValueBelow (ref)
+function Module.new(LoggingProtocol)
+	-- upvalues: LuaAppLaunchTrackerMilestones (copy), DiscoveryAppLaunchEventsModule (copy), RoduxPerfTrackerModule (copy), LuaAppShouldTrackTopThunks (copy), Module (copy), LuaAppLaunchTrackerTimeoutSec (copy), IsRandomValueBelow (ref)
 	local Success, Result = pcall(function()
 		-- upvalues: LuaAppLaunchTrackerMilestones (upval)
-		local t = {}
+		local T = {}
 		
 		for i in LuaAppLaunchTrackerMilestones:gmatch("([A-Za-z0-9_]+)") do
-			t[i] = true
+			T[i] = true
 		end
-		return t
+		return T
 	end)
 	
 	if not Success then
 		DiscoveryAppLaunchEventsModule.reportError(LoggingProtocol, "Failed to parse FStringLuaAppLaunchTrackerMilestones")
 	end
-	local self = setmetatable({
+	local Meta = setmetatable({
 		numTileRenders = 0,
 		numTilesInit = 0,
 		numFeedRenders = 0,
@@ -45,42 +49,42 @@ function DiscoveryAppLaunchTrackerModule.new(LoggingProtocol)
 		roduxTracker = RoduxPerfTrackerModule.new(true, LuaAppShouldTrackTopThunks, true),
 		loggingProtocol = LoggingProtocol,
 		supportedMilestones = if Success then Result else {}
-	}, DiscoveryAppLaunchTrackerModule)
+	}, Module)
 	
 	if LuaAppLaunchTrackerTimeoutSec > 0 then
 		task.delay(LuaAppLaunchTrackerTimeoutSec, function()
-			-- upvalues: IsRandomValueBelow (upval), DiscoveryAppLaunchEventsModule (upval), LoggingProtocol (copy), self (copy), DiscoveryAppLaunchTrackerModule (upval)
+			-- upvalues: IsRandomValueBelow (upval), DiscoveryAppLaunchEventsModule (upval), LoggingProtocol (copy), Meta (copy), Module (upval)
 			if IsRandomValueBelow then
-				DiscoveryAppLaunchEventsModule.reportError(LoggingProtocol, `Timeout after previousMilestone: {self.previousMilestone}`)
-				self.roduxTracker:stopTracking()
-				DiscoveryAppLaunchTrackerModule.disable()
+				DiscoveryAppLaunchEventsModule.reportError(LoggingProtocol, `Timeout after previousMilestone: {Meta.previousMilestone}`)
+				Meta.roduxTracker:stopTracking()
+				Module.disable()
 			end
 		end)
 	end
-	return self
+	return Meta
 end
 
-function DiscoveryAppLaunchTrackerModule:trackTileRender()
+function Module:trackTileRender()
 	self.numTileRenders += 1
 end
 
-function DiscoveryAppLaunchTrackerModule:trackTileInit()
+function Module:trackTileInit()
 	self.numTilesInit += 1
 end
 
-function DiscoveryAppLaunchTrackerModule:trackFeedRender()
+function Module:trackFeedRender()
 	self.numFeedRenders += 1
 end
 
-function DiscoveryAppLaunchTrackerModule:trackNumFeedItems(NumFeedItems)
+function Module:trackNumFeedItems(NumFeedItems)
 	self.numFeedItems = NumFeedItems
 end
 
-function DiscoveryAppLaunchTrackerModule:trackSduiDuration(p1)
+function Module:trackSduiDuration(p1)
 	self.totalSduiDuration += p1
 end
 
-function DiscoveryAppLaunchTrackerModule:onMilestoneChanged(PreviousMilestone)
+function Module:onMilestoneChanged(PreviousMilestone)
 	-- upvalues: IsRandomValueBelow (ref), DiscoveryAppLaunchEventsModule (copy)
 	if not IsRandomValueBelow then return end
 	if not self.supportedMilestones[PreviousMilestone] then return end
@@ -98,15 +102,15 @@ function DiscoveryAppLaunchTrackerModule:onMilestoneChanged(PreviousMilestone)
 	self.previousMilestoneTime = ClockTime
 end
 
-function DiscoveryAppLaunchTrackerModule:stopTracking()
-	-- upvalues: DiscoveryAppLaunchTrackerModule (copy)
+function Module:stopTracking()
+	-- upvalues: Module (copy)
 	self.roduxTracker:stopTracking()
-	DiscoveryAppLaunchTrackerModule.disable()
+	Module.disable()
 end
 
-function DiscoveryAppLaunchTrackerModule.createDefault(...)
-	-- upvalues: DiscoveryAppLaunchTrackerModule (copy)
-	DiscoveryAppLaunchTrackerModule.default = DiscoveryAppLaunchTrackerModule.new(...)
+function Module.createDefault(...)
+	-- upvalues: Module (copy)
+	Module.default = Module.new(...)
 end
 
-return DiscoveryAppLaunchTrackerModule
+return Module

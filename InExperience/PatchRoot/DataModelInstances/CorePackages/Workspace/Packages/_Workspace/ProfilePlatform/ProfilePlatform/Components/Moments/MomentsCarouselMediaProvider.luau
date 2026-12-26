@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local CoreGui = game:GetService("CoreGui")
 local RunService = game:GetService("RunService")
 local ContentProvider = game:GetService("ContentProvider")
@@ -20,7 +23,7 @@ local ToMediaItemModule = require(Parent.Moments.ToMediaItem)
 local FFlagProfileMomentSceneOutfitPoster = require(Parent.SharedFlags).FFlagProfileMomentSceneOutfitPoster
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 
-local function _(): boolean
+local function shouldPauseWhenAppHidden(): boolean
 	-- upvalues: UserInputService (copy)
 	return UserInputService:GetDeviceType() ~= Enum.DeviceType.Desktop
 end
@@ -119,8 +122,8 @@ return function(p1)
 		
 		return function()
 			-- upvalues: Connections (copy)
-			for _, connection in Connections do
-				connection:Disconnect()
+			for _, Connection in Connections do
+				Connection:Disconnect()
 			end
 		end
 	end, { UseMemoResult3 })
@@ -128,13 +131,13 @@ return function(p1)
 		-- upvalues: p1 (copy), ToMediaItemModule (upval), FFlagProfileMomentSceneOutfitPoster (upval)
 		local List = {}
 		
-		for _, moment in p1.moments do
-			local MediaItemModule = ToMediaItemModule({ kind = "moment", moment = moment })
+		for _, Moment in p1.moments do
+			local MediaItemModule = ToMediaItemModule({ kind = "moment", moment = Moment })
 			
 			if MediaItemModule ~= nil then
 				MediaItemModule.cornerRadius = p1.mediaCornerRadius
 				
-				if FFlagProfileMomentSceneOutfitPoster and moment.metadata.isMomentScene == true then
+				if FFlagProfileMomentSceneOutfitPoster and Moment.metadata.isMomentScene == true then
 					MediaItemModule.captureType = Enum.CaptureType.Screenshot
 					MediaItemModule.posterContent = nil
 				end

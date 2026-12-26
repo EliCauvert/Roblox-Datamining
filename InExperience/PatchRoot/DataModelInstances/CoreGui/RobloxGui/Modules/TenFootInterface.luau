@@ -1,20 +1,23 @@
-﻿local _Color3 = Color3.new(0.10588235294117647, 0.9882352941176471, 0.4196078431372549)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
+
+local _Color3 = Color3.new(0.10588235294117647, 0.9882352941176471, 0.4196078431372549)
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local Players = game:GetService("Players")
 local CorePackages = game:GetService("CorePackages")
 local CreateFunction = require(CorePackages.Workspace.Packages.AppCommonLib).Create
 local IsTenFootInterface = require(CorePackages.Workspace.Packages.AppCommonLib).isTenFootInterface()
-local v1 = (function()
+local function CreateModule()
 	-- upvalues: CreateFunction (copy), RobloxGui (copy), _Color3 (copy), Players (copy)
-	local config = { Container = nil }
-	local t = {}
+	local Config = { Container = nil }
+	local T = {}
 	local BindableEvent = Instance.new("BindableEvent")
 	local BindableEvent1 = Instance.new("BindableEvent")
 	
 	local function createContainer()
-		-- upvalues: config (copy), CreateFunction (upval), RobloxGui (upval)
-		if not config.Container then
-			config.Container = CreateFunction("ImageButton")({
+		-- upvalues: Config (copy), CreateFunction (upval), RobloxGui (upval)
+		if not Config.Container then
+			Config.Container = CreateFunction("ImageButton")({
 				Name = "TopRightContainer",
 				AutoButtonColor = false,
 				Image = "",
@@ -28,20 +31,20 @@ local v1 = (function()
 	end
 	
 	function removeFromDisplayStack(Frame)
-		-- upvalues: t (copy), BindableEvent (copy)
-		local v2: number? = nil
+		-- upvalues: T (copy), BindableEvent (copy)
+		local v1: number? = nil
 		
-		for i = 1, #t do
-			if t[i] ~= Frame then
+		for i = 1, #T do
+			if T[i] ~= Frame then
 				continue
 			end
-			v2 = i + 1
+			v1 = i + 1
 			break
 		end
 		local Frame1 = Frame
 		
-		for i1 = v2, #t do
-			local Entry = t[i1]
+		for i1 = v1, #T do
+			local Entry = T[i1]
 			Entry.Position = UDim2.new(Entry.Position.X.Scale, Entry.Position.X.Offset, Entry.Position.Y.Scale, Frame1.AbsolutePosition.Y)
 			Frame1 = Entry
 		end
@@ -49,20 +52,20 @@ local v1 = (function()
 	end
 	
 	function addBackToDisplayStack(Frame)
-		-- upvalues: t (copy), BindableEvent (copy)
-		local v3 = 0
+		-- upvalues: T (copy), BindableEvent (copy)
+		local A = 0
 		
-		for i = 1, #t do
-			if t[i] ~= Frame then
+		for i = 1, #T do
+			if T[i] ~= Frame then
 				continue
 			end
-			v3 = i + 1
+			A = i + 1
 			break
 		end
 		local Frame1 = Frame
 		
-		for i1 = v3, #t do
-			local Entry = t[i1]
+		for i1 = A, #T do
+			local Entry = T[i1]
 			Entry.Position = UDim2.new(Entry.Position.X.Scale, Entry.Position.X.Offset, Entry.Position.Y.Scale, Frame1.AbsolutePosition.Y + Frame1.AbsoluteSize.Y + 4)
 			Frame1 = Entry
 		end
@@ -70,12 +73,12 @@ local v1 = (function()
 	end
 	
 	function addToDisplayStack(p1)
-		-- upvalues: t (copy), createContainer (copy), config (copy), BindableEvent (copy)
-		local Entry = if #t > 0 then t[#t] else nil
-		t[#t + 1] = p1
+		-- upvalues: T (copy), createContainer (copy), Config (copy), BindableEvent (copy)
+		local Entry = if #T > 0 then T[#T] else nil
+		T[#T + 1] = p1
 		p1.Position = UDim2.new(p1.Position.X.Scale, p1.Position.X.Offset, p1.Position.Y.Scale, if Entry then Entry.AbsolutePosition.Y + Entry.AbsoluteSize.Y + 4 else 0)
 		createContainer()
-		p1.Parent = config.Container
+		p1.Parent = Config.Container
 		p1.Changed:connect(function(p2)
 			-- upvalues: p1 (copy)
 			if p2 == "Visible" then
@@ -90,9 +93,9 @@ local v1 = (function()
 		BindableEvent:Fire()
 	end
 	
-	function config:CreateHealthBar()
-		-- upvalues: config (copy), CreateFunction (upval), _Color3 (upval), createContainer (copy), BindableEvent1 (copy)
-		config.HealthContainer = CreateFunction("Frame")({
+	function Config:CreateHealthBar()
+		-- upvalues: Config (copy), CreateFunction (upval), _Color3 (upval), createContainer (copy), BindableEvent1 (copy)
+		Config.HealthContainer = CreateFunction("Frame")({
 			Name = "HealthContainer",
 			BorderSizePixel = 0,
 			BackgroundTransparency = 0.5,
@@ -100,7 +103,7 @@ local v1 = (function()
 			Position = UDim2.new(0, 92, 0, 0),
 			BackgroundColor3 = Color3.new(0, 0, 0)
 		})
-		local v4 = CreateFunction("Frame")({
+		local v2 = CreateFunction("Frame")({
 			Name = "HealthFill",
 			BorderSizePixel = 0,
 			BackgroundTransparency = 0,
@@ -114,7 +117,7 @@ local v1 = (function()
 				Size = UDim2.new(1, -10, 1, -10),
 				Position = UDim2.new(0, 5, 0, 5),
 				BackgroundColor3 = Color3.new(1, 1, 1),
-				Parent = config.HealthContainer
+				Parent = Config.HealthContainer
 			})
 		})
 		local _ = CreateFunction("TextLabel")({
@@ -128,23 +131,23 @@ local v1 = (function()
 			Font = Enum.Font.SourceSans,
 			FontSize = Enum.FontSize.Size36,
 			TextColor3 = Color3.new(1, 1, 1),
-			Parent = config.HealthContainer
+			Parent = Config.HealthContainer
 		})
-		local v5 = CreateFunction("TextLabel")({ Visible = false })
-		local v6 = CreateFunction("TextLabel")({ Visible = false })
-		addToDisplayStack(config.HealthContainer)
+		local v3 = CreateFunction("TextLabel")({ Visible = false })
+		local v4 = CreateFunction("TextLabel")({ Visible = false })
+		addToDisplayStack(Config.HealthContainer)
 		createContainer()
-		config.HealthContainer.Changed:connect(function()
+		Config.HealthContainer.Changed:connect(function()
 			-- upvalues: BindableEvent1 (upval)
 			BindableEvent1:Fire()
 		end)
 		
-		return config.Container, v5, config.HealthContainer, v4, v6
+		return Config.Container, v3, Config.HealthContainer, v2, v4
 	end
 	
-	function config:CreateAccountType(Text)
-		-- upvalues: config (copy), CreateFunction (upval), RobloxGui (upval)
-		config.AccountTypeContainer = CreateFunction("Frame")({
+	function Config:CreateAccountType(Text)
+		-- upvalues: Config (copy), CreateFunction (upval), RobloxGui (upval)
+		Config.AccountTypeContainer = CreateFunction("Frame")({
 			Name = "AccountTypeContainer",
 			BorderSizePixel = 0,
 			BackgroundTransparency = 0.5,
@@ -164,13 +167,13 @@ local v1 = (function()
 			FontSize = Enum.FontSize.Size36,
 			Text = Text,
 			TextColor3 = Color3.new(1, 1, 1),
-			Parent = config.AccountTypeContainer,
+			Parent = Config.AccountTypeContainer,
 			TextXAlignment = Enum.TextXAlignment.Center,
 			TextYAlignment = Enum.TextYAlignment.Center
 		})
 	end
 	
-	function config:SetupTopStat()
+	function Config:SetupTopStat()
 		-- upvalues: CreateFunction (upval), Players (upval)
 		local TopStatEnabled = true
 		local DisplayedStat = nil
@@ -210,8 +213,6 @@ local v1 = (function()
 				StatValue.TextXAlignment = Enum.TextXAlignment.Right
 				StatValue.Parent = Parent
 				addToDisplayStack(Parent)
-				
-				return
 			end
 		end
 		
@@ -256,8 +257,6 @@ local v1 = (function()
 			if TopStatEnabled then
 				Parent.StatName.Text = " " .. tostring(DisplayedStat.Name) .. ":"
 				Parent.StatValue.Text = tostring(DisplayedStat.Value)
-				
-				return
 			else
 				Parent.StatName.Text = ""
 				Parent.StatValue.Text = ""
@@ -268,7 +267,7 @@ local v1 = (function()
 			return Object:IsA("StringValue") or (Object:IsA("IntValue") or (Object:IsA("BoolValue") or (Object:IsA("NumberValue") or (Object:IsA("DoubleConstrainedValue") or Object:IsA("IntConstrainedValue")))))
 		end
 		
-		local function _(p1)
+		local function tenFootInterfaceNewStat(p1) --[[ Line: 304 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: DisplayedStat (ref), isValidStat (copy), setDisplayedStat (copy)
 			if not DisplayedStat and isValidStat(p1) then
 				setDisplayedStat(p1)
@@ -281,7 +280,7 @@ local v1 = (function()
 			LocalPlayer = Players.LocalPlayer
 		end
 		function tenFootInterfaceChanged()
-			-- upvalues: LocalPlayer (ref), DisplayedStat (ref), isValidStat (copy), setDisplayedStat (copy), ChildAddedConnection (ref)
+			-- upvalues: LocalPlayer (ref), DisplayedStat (ref), isValidStat (copy), setDisplayedStat (copy), ChildAddedConnection (ref), tenFootInterfaceNewStat (copy)
 			local Leaderstats = LocalPlayer:FindFirstChild("leaderstats")
 			
 			if Leaderstats then
@@ -298,10 +297,8 @@ local v1 = (function()
 					ChildAddedConnection:disconnect()
 				end
 				ChildAddedConnection = Leaderstats.ChildAdded:connect(function(Child)
-					-- upvalues: DisplayedStat (upval), isValidStat (upval), setDisplayedStat (upval)
-					if not DisplayedStat and isValidStat(Child) then
-						setDisplayedStat(Child)
-					end
+					-- upvalues: DisplayedStat (upval), isValidStat (upval), setDisplayedStat (upval), tenFootInterfaceNewStat (upval)
+					tenFootInterfaceNewStat(Child)
 				end)
 			end
 		end
@@ -323,8 +320,10 @@ local v1 = (function()
 		}
 	end
 	
-	return config
-end)()
+	return Config
+end
+
+local v2 = CreateModule()
 
 return {
 	IsEnabled = function(_)
@@ -332,15 +331,15 @@ return {
 		return IsTenFootInterface
 	end,
 	CreateHealthBar = function(_)
-		-- upvalues: v1 (copy)
-		return v1:CreateHealthBar()
+		-- upvalues: v2 (copy)
+		return v2:CreateHealthBar()
 	end,
 	CreateAccountType = function(_, p1)
-		-- upvalues: v1 (copy)
-		return v1:CreateAccountType(p1)
+		-- upvalues: v2 (copy)
+		return v2:CreateAccountType(p1)
 	end,
 	SetupTopStat = function(_)
-		-- upvalues: v1 (copy)
-		return v1:SetupTopStat()
+		-- upvalues: v2 (copy)
+		return v2:SetupTopStat()
 	end
 }

@@ -1,4 +1,7 @@
-﻿local ContentProvider = game:GetService("ContentProvider")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local ContentProvider = game:GetService("ContentProvider")
 local HttpService = game:GetService("HttpService")
 local OpenCloudService = game:GetService("OpenCloudService")
 local Players = game:GetService("Players")
@@ -19,8 +22,8 @@ function verifyPlayerOnServer(Player)
 	if VerifyPlayerResult ~= nil then
 		return VerifyPlayerResult
 	end
-	for _, player in ipairs((Players:GetPlayers())) do
-		if player.UserId == Player.UserId then
+	for _, Player1 in ipairs((Players:GetPlayers())) do
+		if Player1.UserId == Player.UserId then
 			return nil
 		end
 	end
@@ -28,15 +31,27 @@ function verifyPlayerOnServer(Player)
 end
 
 function verifyPlayer(Player: Player)
-	return if typeof(Player) == "Instance" and Player.ClassName == "Player" then nil else returnInvalidArgumentError("user argument not a Player instance.")
+	if typeof(Player) == "Instance" and Player.ClassName == "Player" then
+		return nil
+	else
+		return returnInvalidArgumentError("user argument not a Player instance.")
+	end
 end
 
 function verifyString(p1)
-	return if typeof(p1) == "string" then nil else returnInvalidArgumentError("Argument not a string.")
+	if typeof(p1) == "string" then
+		return nil
+	else
+		return returnInvalidArgumentError("Argument not a string.")
+	end
 end
 
 function verifyNumber(p1)
-	return if typeof(p1) == "number" then nil else returnInvalidArgumentError("Argument not a number.")
+	if typeof(p1) == "number" then
+		return nil
+	else
+		return returnInvalidArgumentError("Argument not a number.")
+	end
 end
 
 function getUrlPrefix(): string

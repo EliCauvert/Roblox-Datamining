@@ -1,6 +1,10 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+local Parent = PurchasePrompt.Parent
 local UpsellFlowModule = require(PurchasePrompt.Enums.UpsellFlow)
-local GetAppFeaturePoliciesFunction = require(PurchasePrompt.Parent.UniversalAppPolicy).getAppFeaturePolicies
+local GetAppFeaturePoliciesFunction = require(Parent.UniversalAppPolicy).getAppFeaturePolicies
 local GetFFlagEnablePalisadesPaymentsPlatformModule = require(PurchasePrompt.Flags.GetFFlagEnablePalisadesPaymentsPlatform)
 local FFlagEnablePioneerPaymentsPlatformModule = require(PurchasePrompt.Flags.FFlagEnablePioneerPaymentsPlatform)
 local GetIsPioneerBuildModule = require(PurchasePrompt.Utils.getIsPioneerBuild)

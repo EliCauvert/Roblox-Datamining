@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ApolloFriends").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("ApolloFriends").Parent
 local CryoModule = require(Parent.Cryo)
 local Utils = require(Parent.ApolloLocalState).typePolicies.utils
 local CreateFriendInCacheModule = require(script.Parent.createFriendInCache)

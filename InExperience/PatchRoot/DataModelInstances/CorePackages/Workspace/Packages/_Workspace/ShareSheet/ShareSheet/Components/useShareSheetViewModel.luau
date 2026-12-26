@@ -1,4 +1,7 @@
-﻿local ShareSheet = script:FindFirstAncestor("ShareSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local Parent = ShareSheet.Parent
 local Array = require(Parent.LuauPolyfill).Array
 local ReactModule = require(Parent.React)
@@ -63,7 +66,16 @@ return function(p1)
 		send = "CommonUI.Features.Action.Send",
 		share = "Feature.SocialShare.Action.Share"
 	})
-	local UseResult = ReactModule.useCallback(function(RequestedConversationId)
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: ShareSheetTelemetryModule (upval), p1 (copy)
+		ShareSheetTelemetryModule.logInteraction({
+			context = p1.context,
+			recipientSource = p1.recipientSource,
+			telemetryId = p1.telemetryId or "",
+			interactionType = ShareSheetTelemetryModule.InteractionType.CustomMessageComposerFocused
+		})
+	end, { p1.context, p1.recipientSource, p1.telemetryId })
+	local UseResult1 = ReactModule.useCallback(function(RequestedConversationId)
 		-- upvalues: UseShareSheetSendModuleResult (copy), SelectedConversationIds (copy), ShareSheetTelemetryModule (upval), p1 (copy), Array (upval), UseShareSheetRecipientModelModuleResult (copy), UseStateResult2 (copy), UseShareSheetSelectionModuleResult (copy)
 		if UseShareSheetSendModuleResult.isSending then return end
 		ShareSheetTelemetryModule.logInteraction({
@@ -106,17 +118,9 @@ return function(p1)
 		isSending = UseShareSheetSendModuleResult.isSending,
 		isSocialRowLoading = UseShareSheetRecipientModelModuleResult.isSocialRowLoading,
 		messagePlaceholder = p1.messagePlaceholder or UseLocalizationResult.messagePlaceholder,
-		onComposerFocused = ReactModule.useCallback(function()
-			-- upvalues: ShareSheetTelemetryModule (upval), p1 (copy)
-			ShareSheetTelemetryModule.logInteraction({
-				context = p1.context,
-				recipientSource = p1.recipientSource,
-				telemetryId = p1.telemetryId or "",
-				interactionType = ShareSheetTelemetryModule.InteractionType.CustomMessageComposerFocused
-			})
-		end, { p1.context, p1.recipientSource, p1.telemetryId }),
+		onComposerFocused = UseResult,
 		onCloseWithReason = p1.onCloseWithReason,
-		onConversationActivated = UseResult,
+		onConversationActivated = UseResult1,
 		onMoreActivated = ReactModule.useCallback(function()
 			-- upvalues: UniversalShareSheetStoreModule (copy)
 			UniversalShareSheetStoreModule.setIsPeoplePickerDisplayed(true)
@@ -134,7 +138,7 @@ return function(p1)
 				-- upvalues: UniversalShareSheetStoreModule (copy)
 				UniversalShareSheetStoreModule.setIsPeoplePickerDisplayed(false)
 			end, { UniversalShareSheetStoreModule }),
-			onConversationActivated = UseResult,
+			onConversationActivated = UseResult1,
 			selectedConversationIds = SelectedConversationIds
 		}).viewModel,
 		recipientSource = p1.recipientSource,

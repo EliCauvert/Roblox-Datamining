@@ -1,14 +1,17 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local PlayerListReskinViewChangeTelemetryThrottleHundredthsPercent = game:DefineFastInt("PlayerListReskinViewChangeTelemetryThrottleHundredthsPercent", 10000)
 local LastUpdated = { 2026, 8, 13 }
-local config = {
+local Data = {
 	eventName = "coreui_playerlist_leaderboard_view_change",
 	description = "Fired when the leaderboard is shown, hidden, the user switches tabs, a Friends/Global tab fails to load, or the user retries after a load error.",
 	backends = { "EventIngest" },
 	throttlingPercentage = PlayerListReskinViewChangeTelemetryThrottleHundredthsPercent,
 	lastUpdated = LastUpdated
 }
-local config1 = {
+local Data1 = {
 	eventName = "coreui_playerlist_leaderboard_view_change",
 	description = "Counter for leaderboard show / hide / tab-switch / load-error / retry-error view changes.",
 	backends = { "RobloxTelemetryCounter" },
@@ -20,7 +23,7 @@ local Flag = false
 local Flag1 = false
 
 local function log(Action, Tab)
-	-- upvalues: TelemetryService (ref), config (copy), config1 (copy)
+	-- upvalues: TelemetryService (ref), Data (copy), Data1 (copy)
 	local StandardizedFields = {
 		Enum.TelemetryStandardizedField.AddPlaceId,
 		Enum.TelemetryStandardizedField.AddUniverseId,
@@ -32,12 +35,12 @@ local function log(Action, Tab)
 	if Tab ~= nil then
 		CustomFields.tab = Tab
 	end
-	local config2 = {
+	local Data2 = {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	}
-	TelemetryService:LogEvent(config, config2)
-	TelemetryService:LogCounter(config1, config2, 1)
+	TelemetryService:LogEvent(Data, Data2)
+	TelemetryService:LogCounter(Data1, Data2, 1)
 end
 
 return {
@@ -51,8 +54,6 @@ return {
 		-- upvalues: Flag (ref), Flag1 (ref), log (copy), CurrentTab (ref)
 		if p1 and p2 and not Flag then
 			Flag1 = true
-			
-			return
 		else
 			Flag1 = false
 			log(if p1 then "show_leaderboard" else "hide_leaderboard", CurrentTab)

@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(Parent.DataHydration)
 local ReactModule = require(Parent.React)
@@ -6,16 +9,16 @@ local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local GetConversationStoreModule = require(AppChat.Stores.GetConversationStore)
 local GetConversationSearchDataHydrationModule = require(AppChat.Stores.GetConversationSearchDataHydration)
-local config = {
+local Config = {
 	query = "",
 	status = "Idle",
 	nextCursor = nil,
 	items = {}
 }
-local config1 = { query = "", pages = {} }
+local Config1 = { query = "", pages = {} }
 
-local function normalizeQuery(Text: string, p1): string
-	if not p1 or Text == nil then
+local function normalizeQuery(Text: string, Enabled): string
+	if not Enabled or Text == nil then
 		return ""
 	end
 	local Match: string = string.match(Text, "^%s*(.-)%s*$") or ""
@@ -35,7 +38,7 @@ local function normalizeQuery(Text: string, p1): string
 end
 
 return function(p1, Enabled, p2)
-	-- upvalues: GetConversationSearchDataHydrationModule (copy), GetConversationStoreModule (copy), normalizeQuery (copy), ReactModule (copy), config1 (copy), SignalsReactModule (copy), SignalsModule (copy), config (copy)
+	-- upvalues: GetConversationSearchDataHydrationModule (copy), GetConversationStoreModule (copy), normalizeQuery (copy), ReactModule (copy), Config1 (copy), SignalsReactModule (copy), SignalsModule (copy), Config (copy)
 	local IsEnabled = Enabled ~= false
 	local ConversationSearchDataHydrationModule = GetConversationSearchDataHydrationModule(false)
 	local ConversationStoreModule = GetConversationStoreModule(false)
@@ -58,12 +61,12 @@ return function(p1, Enabled, p2)
 			task.cancel(DelayedThread)
 		end
 	end, { NormalizeQueryResult })
-	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(config1)
+	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(Config1)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(ConversationSearchDataHydrationModule.getInvalidationGeneration)
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult (copy), UseStateResult2_1 (copy), config1 (upval), ConversationSearchDataHydrationModule (copy), p2 (copy)
+		-- upvalues: UseStateResult (copy), UseStateResult2_1 (copy), Config1 (upval), ConversationSearchDataHydrationModule (copy), p2 (copy)
 		if UseStateResult == "" then
-			UseStateResult2_1(config1)
+			UseStateResult2_1(Config1)
 			
 			return
 		end
@@ -71,8 +74,6 @@ return function(p1, Enabled, p2)
 		
 		if Page == nil then
 			UseStateResult2_1({ query = UseStateResult, pages = {} })
-			
-			return
 		else
 			UseStateResult2_1({ query = UseStateResult, pages = { { result = Page } } })
 		end
@@ -87,8 +88,8 @@ return function(p1, Enabled, p2)
 		if UseRefResult.current == UseSignalStateResult then return end
 		UseRefResult.current = UseSignalStateResult
 		
-		for _, page in UseStateResult1.pages do
-			ConversationSearchDataHydrationModule.fetchPage(UseStateResult1.query, page.cursor, p2)
+		for _, Page in UseStateResult1.pages do
+			ConversationSearchDataHydrationModule.fetchPage(UseStateResult1.query, Page.cursor, p2)
 		end
 	end, {
 		UseStateResult1,
@@ -96,31 +97,62 @@ return function(p1, Enabled, p2)
 		UseSignalStateResult,
 		p2
 	})
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult1 (copy), ConversationSearchDataHydrationModule (copy), p2 (copy), UseStateResult2_1 (copy)
+		local Pages = UseStateResult1.pages
+		local Page = Pages[#Pages]
+		
+		if Page == nil then return end
+		if Page.result.status(false) ~= "Ready" then return end
+		local DataResult = Page.result.data(false)
+		local NextCursor = if DataResult == nil then nil else DataResult.nextCursor
+		
+		if NextCursor == nil then return end
+		local Page1 = ConversationSearchDataHydrationModule.fetchPage(UseStateResult1.query, NextCursor, p2)
+		
+		if Page1 ~= nil then
+			UseStateResult2_1(function(p3)
+				-- upvalues: UseStateResult1 (upval), Page1 (copy), NextCursor (copy)
+				if p3.query == UseStateResult1.query then
+					local Copy = table.clone(p3.pages)
+					table.insert(Copy, { result = Page1, cursor = NextCursor })
+					
+					return { query = p3.query, pages = Copy }
+				else
+					return p3
+				end
+			end)
+		end
+	end, {
+		UseStateResult1,
+		ConversationSearchDataHydrationModule,
+		p2
+	})
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), ConversationStoreModule (copy), UseStateResult1 (copy), config (upval)
+		-- upvalues: SignalsModule (upval), ConversationStoreModule (copy), UseStateResult1 (copy), Config (upval)
 		return SignalsModule.createComputed(function(p3)
-			-- upvalues: ConversationStoreModule (upval), UseStateResult1 (upval), config (upval)
+			-- upvalues: ConversationStoreModule (upval), UseStateResult1 (upval), Config (upval)
 			local function collectItems(Pages)
 				-- upvalues: p3 (copy), ConversationStoreModule (upval)
 				local List = {}
-				local t = {}
+				local T = {}
 				
-				for _, page in Pages do
-					local DataResult = page.result.data(p3)
+				for _, Page in Pages do
+					local DataResult = Page.result.data(p3)
 					
 					if DataResult ~= nil and DataResult.matchedConversationIds ~= nil then
-						for _, matchedConversationId in DataResult.matchedConversationIds do
-							if not t[matchedConversationId] then
-								t[matchedConversationId] = true
-								table.insert(List, matchedConversationId)
+						for _, MatchedConversationId in DataResult.matchedConversationIds do
+							if not T[MatchedConversationId] then
+								T[MatchedConversationId] = true
+								table.insert(List, MatchedConversationId)
 							end
 						end
 					end
 				end
 				local Conversations = {}
 				
-				for _, value in List do
-					local Conversation = ConversationStoreModule.getConversation(value, p3)
+				for _, Value in List do
+					local Conversation = ConversationStoreModule.getConversation(Value, p3)
 					
 					if Conversation ~= nil then
 						table.insert(Conversations, Conversation)
@@ -132,7 +164,7 @@ return function(p1, Enabled, p2)
 			local Pages = UseStateResult1.pages
 			
 			if UseStateResult1.query == "" or #Pages == 0 then
-				return config
+				return Config
 			else
 				local Page = Pages[#Pages]
 				local DataResult = Page.result.data(p3)
@@ -157,38 +189,6 @@ return function(p1, Enabled, p2)
 		hasError = UseSignalStateResult1.status == "Failed",
 		hasSearched = UseSignalStateResult1.query ~= "",
 		nextCursor = UseSignalStateResult1.nextCursor,
-		loadNext = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult1 (copy), ConversationSearchDataHydrationModule (copy), p2 (copy), UseStateResult2_1 (copy)
-			local Pages = UseStateResult1.pages
-			local Page = Pages[#Pages]
-			
-			if Page == nil then return end
-			if Page.result.status(false) ~= "Ready" then return end
-			local DataResult = Page.result.data(false)
-			local NextCursor = if DataResult == nil then nil else DataResult.nextCursor
-			
-			if NextCursor == nil then return end
-			local Page1 = ConversationSearchDataHydrationModule.fetchPage(UseStateResult1.query, NextCursor, p2)
-			
-			if Page1 ~= nil then
-				UseStateResult2_1(function(p4)
-					-- upvalues: UseStateResult1 (upval), Page1 (copy), NextCursor (copy)
-					if p4.query == UseStateResult1.query then
-						local Copy = table.clone(p4.pages)
-						table.insert(Copy, { result = Page1, cursor = NextCursor })
-						
-						return { query = p4.query, pages = Copy }
-					else
-						return p4
-					end
-				end)
-				
-				return
-			end
-		end, {
-			UseStateResult1,
-			ConversationSearchDataHydrationModule,
-			p2
-		})
+		loadNext = UseResult
 	}
 end

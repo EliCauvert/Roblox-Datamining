@@ -1,12 +1,16 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
+local Parent = AppChat.Parent
 local TelemetryModule = require(AppChat.Telemetry.Telemetry)
 local _ = require(AppChat.Telemetry.Layers.ChatLandingTelemetryLayer)
-local _ = require(AppChat.Parent.SocialLuaAnalytics)
+local _ = require(Parent.SocialLuaAnalytics)
 local DefaultTelemetryEventsModule = require(AppChat.Telemetry.DefaultTelemetryEvents)
 local NamedCounterConfigurationNoEmittedInfoFunction = DefaultTelemetryEventsModule.namedCounterConfigurationNoEmittedInfo
 local NamedCounterConfigurationAndFormatFunction = DefaultTelemetryEventsModule.namedCounterConfigurationAndFormat
 local NamedStatConfigurationAndFormatFunction = DefaultTelemetryEventsModule.namedStatConfigurationAndFormat
-local EVENTINGESTNOEMITTEDINFO = DefaultTelemetryEventsModule.EVENT_INGEST_NO_EMITTED_INFO
+local EventIngestNoEmittedInfo = DefaultTelemetryEventsModule.EVENT_INGEST_NO_EMITTED_INFO
 
 return {
 	AppChatVisible = TelemetryModule.new({
@@ -80,7 +84,7 @@ return {
 		lastUpdated = { 2026, 1, 27 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.Button.AddConnections"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatLandingSearchBtnClicked = TelemetryModule.new({
@@ -89,7 +93,7 @@ return {
 		lastUpdated = { 2025, 7, 31 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.Button.Search"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatLandingComposeBtnClicked = TelemetryModule.new({
@@ -98,7 +102,7 @@ return {
 		lastUpdated = { 2025, 7, 31 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.Button.Compose"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatLandingNotifBtnClicked = TelemetryModule.new({
@@ -107,7 +111,7 @@ return {
 		lastUpdated = { 2025, 7, 31 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.Button.Notifications"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatLandingSnoozeBtnClicked = TelemetryModule.new({
@@ -208,7 +212,7 @@ return {
 		lastUpdated = { 2026, 9, 21 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.Search.Started"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	SearchResultsRendered = TelemetryModule.new({
@@ -234,7 +238,7 @@ return {
 		lastUpdated = { 2025, 7, 31 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.Button.Groups"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatLandingPvUpsellRendered = TelemetryModule.new({
@@ -243,7 +247,7 @@ return {
 		lastUpdated = { 2025, 7, 31 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.PvUpsell.Rendered"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatLandingPvUpsellDismissed = TelemetryModule.new({
@@ -252,7 +256,7 @@ return {
 		lastUpdated = { 2025, 7, 31 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.PvUpsell.Dismissed"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatLandingPvUpsellContinueClicked = TelemetryModule.new({
@@ -261,7 +265,7 @@ return {
 		lastUpdated = { 2025, 7, 31 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.PvUpsell.Button.Continue"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatLandingPvUpsellSucceeded = TelemetryModule.new({
@@ -270,7 +274,7 @@ return {
 		lastUpdated = { 2025, 7, 31 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.PvUpsell.Succeeded"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatLandingPvUpsellFailed = TelemetryModule.new({
@@ -279,7 +283,7 @@ return {
 		lastUpdated = { 2025, 7, 31 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.PvUpsell.Failed"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatLandingUnfilteredThreadsFtuxRendered = TelemetryModule.new({
@@ -288,7 +292,7 @@ return {
 		lastUpdated = { 2025, 7, 31 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.UnfilteredThreadsFtux.Rendered"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatLandingUnfilteredThreadsFtuxDismissed = TelemetryModule.new({
@@ -297,7 +301,7 @@ return {
 		lastUpdated = { 2025, 7, 31 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.UnfilteredThreadsFtux.Dismissed"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatLandingUnfilteredThreadsFtuxLearnMoreClicked = TelemetryModule.new({
@@ -306,7 +310,7 @@ return {
 		lastUpdated = { 2025, 7, 31 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatLanding.UnfilteredThreadsFtux.Button.LearnMore"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	})
 }

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -80,20 +83,19 @@ end
 local function buildLocalizationRequest(List)
 	local Keys = {}
 	
-	for i, value in List do
-		if value.type ~= "translationTemplate" then
-			if value.type == "translationKey" then
-				Keys[i] = value.key
-				continue
+	for i, Value in List do
+		if Value.type ~= "translationTemplate" then
+			if Value.type == "translationKey" then
+				Keys[i] = Value.key
 			end
 			continue
 		end
-		local list = { value.template }
+		local List1 = { Value.template }
 		
-		for i1, value1 in value.values do
-			list[i1] = value1
+		for i1, Value1 in Value.values do
+			List1[i1] = Value1
 		end
-		Keys[i] = list
+		Keys[i] = List1
 	end
 	return Keys
 end
@@ -105,18 +107,18 @@ return function(p1)
 	local Value = UseGoalMetricSummaryModuleResult.value
 	local HasLatestAvailableTime = p1.latestAvailableTime ~= nil
 	local IsMetadataStatusMatch: boolean = p1.metadataStatus == DataStatus.NotReady or p1.metadataStatus == DataStatus.Ready and (HasLatestAvailableTime and UseGoalMetricSummaryModuleResult.status == DataStatus.NotReady)
-	local Config = if Value == nil then { type = "empty" } elseif Summary.kind == "number" then getNumberValueText(Summary, Value) elseif Summary.kind == "breakdown" then getBreakdownValueText(Summary, Value) else nil
+	local EmptyInfo = if Value == nil then { type = "empty" } elseif Summary.kind == "number" then getNumberValueText(Summary, Value) elseif Summary.kind == "breakdown" then getBreakdownValueText(Summary, Value) else nil
 	local NumberDelta = if Value == nil or Summary.kind ~= "number" then nil else getNumberDelta(Summary, Value)
-	local Config1 = if NumberDelta == nil then { type = "empty" } else getDeltaValueText(NumberDelta)
-	local LocalizationRequest = buildLocalizationRequest({ valueText = Config, deltaText = Config1 })
+	local EmptyInfo1 = if NumberDelta == nil then { type = "empty" } else getDeltaValueText(NumberDelta)
+	local LocalizationRequest = buildLocalizationRequest({ valueText = EmptyInfo, deltaText = EmptyInfo1 })
 	
 	if FFlagBuildAnalyticsFunnelTrackingCTAModule then
 		LocalizationRequest.addFunnelTracking = AnalyticsKeysModule.ANALYTICS_ADD_FUNNEL_TRACKING
 		LocalizationRequest.funnelTrackingPrompt = AnalyticsKeysModule.ANALYTICS_FUNNEL_TRACKING_PROMPT
 	end
 	local UseLocalizationResult = UseLocalizationFunction(LocalizationRequest)
-	local NoDataPlaceholderModule1 = if Config.type == "empty" then NoDataPlaceholderModule elseif Config.type == "raw" then Config.value else UseLocalizationResult.valueText
-	local Value1 = if Config1.type == "raw" then Config1.value elseif Config1.type == "empty" then nil else UseLocalizationResult.deltaText
+	local NoDataPlaceholderModule1 = if EmptyInfo.type == "empty" then NoDataPlaceholderModule elseif EmptyInfo.type == "raw" then EmptyInfo.value else UseLocalizationResult.valueText
+	local Value1 = if EmptyInfo1.type == "raw" then EmptyInfo1.value elseif EmptyInfo1.type == "empty" then nil else UseLocalizationResult.deltaText
 	local EmptyStateAction = nil
 	
 	if FFlagBuildAnalyticsFunnelTrackingCTAModule and Summary.id == "TopDropOffStep" then

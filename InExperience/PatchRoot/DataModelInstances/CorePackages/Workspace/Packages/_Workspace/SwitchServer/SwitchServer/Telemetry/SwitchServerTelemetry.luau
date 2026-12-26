@@ -1,6 +1,9 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local SwitchServerTelemetryThrottleHundrethsPercent = game:DefineFastInt("SwitchServerTelemetryThrottleHundrethsPercent", 10000)
-local config = {
+local Data = {
 	SwitchServerButtonActions = {
 		eventName = "coreui_switch_server_button_actions",
 		description = "Event fired every time the User engages with the People tab switch server button",
@@ -18,12 +21,12 @@ local config = {
 		lastUpdated = { 7, 15, 26 }
 	}
 }
-local SwitchServerTelemetryModule = {}
-SwitchServerTelemetryModule.__index = SwitchServerTelemetryModule
+local Module = {}
+Module.__index = Module
 
-function SwitchServerTelemetryModule.sendSwitchServerButtonActions(CustomFields)
-	-- upvalues: TelemetryService (copy), config (copy)
-	TelemetryService:LogEvent(config.SwitchServerButtonActions, {
+function Module.sendSwitchServerButtonActions(CustomFields)
+	-- upvalues: TelemetryService (copy), Data (copy)
+	TelemetryService:LogEvent(Data.SwitchServerButtonActions, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddPlaceId,
 			Enum.TelemetryStandardizedField.AddUniverseId,
@@ -34,9 +37,9 @@ function SwitchServerTelemetryModule.sendSwitchServerButtonActions(CustomFields)
 	})
 end
 
-function SwitchServerTelemetryModule.sendSwitchServerConfirmationActions(CustomFields)
-	-- upvalues: TelemetryService (copy), config (copy)
-	TelemetryService:LogEvent(config.SwitchServerConfirmationActions, {
+function Module.sendSwitchServerConfirmationActions(CustomFields)
+	-- upvalues: TelemetryService (copy), Data (copy)
+	TelemetryService:LogEvent(Data.SwitchServerConfirmationActions, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddPlaceId,
 			Enum.TelemetryStandardizedField.AddUniverseId,
@@ -47,4 +50,4 @@ function SwitchServerTelemetryModule.sendSwitchServerConfirmationActions(CustomF
 	})
 end
 
-return SwitchServerTelemetryModule
+return Module

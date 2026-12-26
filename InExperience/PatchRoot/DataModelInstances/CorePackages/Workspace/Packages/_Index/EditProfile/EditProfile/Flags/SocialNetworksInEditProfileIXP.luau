@@ -1,4 +1,7 @@
-﻿game:DefineFastFlag("SocialNetworksInEditProfileIXPSetupEnabled_v6", false)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+game:DefineFastFlag("SocialNetworksInEditProfileIXPSetupEnabled_v6", false)
 game:DefineFastFlag("SocialNetworksInEditProfileIXPEnabled", false)
 local SocialNetworksEditProfileIXPLayer = game:DefineFastString("SocialNetworksEditProfileIXPLayer", "Social.EditProfilePage")
 local UseUserExperimentFunction = require(script:FindFirstAncestor("EditProfile").Parent.RoactAppExperiment).useUserExperiment
@@ -8,7 +11,7 @@ local Variants = {
 	VisibilityFirst = "visibilityFirst"
 }
 
-local function _()
+local function GetFFlagSocialNetworksInEditProfileIXPEnabled()
 	return game:GetFastFlag("SocialNetworksInEditProfileIXPEnabled")
 end
 

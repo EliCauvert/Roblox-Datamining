@@ -1,4 +1,7 @@
-﻿local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
 local Parent = InterstitialAdPlayer.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -29,19 +32,23 @@ return function(p1)
 	local IllegalContentReportingUrl = p1.illegalContentReportingUrl
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: IllegalContentReportingUrl (copy), ReactModule (upval), View (upval), Button (upval), UseLocalizationResult (copy), ButtonVariant (upval), InputSize (upval), p1 (copy)
-		return if IllegalContentReportingUrl == nil then nil else ReactModule.createElement(View, {
-			tag = "col size-full-0 auto-y margin-x-medium padding-top-medium"
-		}, {
-			IllegalContent = ReactModule.createElement(Button, {
-				text = UseLocalizationResult.IllegalContent,
-				variant = ButtonVariant.Link,
-				size = InputSize.Small,
-				onActivated = function()
-					-- upvalues: p1 (upval), IllegalContentReportingUrl (copy)
-					p1.onOpenExternally(IllegalContentReportingUrl)
-				end
+		if IllegalContentReportingUrl == nil then
+			return nil
+		else
+			return ReactModule.createElement(View, {
+				tag = "col size-full-0 auto-y margin-x-medium padding-top-medium"
+			}, {
+				IllegalContent = ReactModule.createElement(Button, {
+					text = UseLocalizationResult.IllegalContent,
+					variant = ButtonVariant.Link,
+					size = InputSize.Small,
+					onActivated = function()
+						-- upvalues: p1 (upval), IllegalContentReportingUrl (copy)
+						p1.onOpenExternally(IllegalContentReportingUrl)
+					end
+				})
 			})
-		})
+		end
 	end, {
 		UseLocalizationResult.IllegalContent,
 		IllegalContentReportingUrl,

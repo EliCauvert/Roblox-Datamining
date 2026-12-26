@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
 local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
 local DiscoveryVideoEndEventFunction = DiscoveryAnalyticsModule.Events.discoveryVideoEndEvent
@@ -14,16 +17,16 @@ local VideoActions = VideoUtilsModule.AnalyticsEnums.VideoActions
 local VideoLogger = VideoUtilsModule.VideoLogger
 local FFlagLuaAppDiscoveryMomentVideoTelemetry = require(Parent.SharedFlags).FFlagLuaAppDiscoveryMomentVideoTelemetry
 
-local function _(p1)
-	return if p1 == nil then nil else tostring(p1)
+local function asOptionalString(CollectionId) --[[ Line: 50 | Recovered 5 calls inlined by the compiler ]]
+	return if CollectionId == nil then nil else tostring(CollectionId)
 end
 
-local _ = function(p1)
+local function asOptionalBoolean(IsMoment) --[[ Line: 54 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ParseBooleanStringFunction (copy)
-	return if type(p1) == "boolean" then p1 elseif type(p1) == "string" then ParseBooleanStringFunction(p1) else nil
+	return if type(IsMoment) == "boolean" then IsMoment elseif type(IsMoment) == "string" then ParseBooleanStringFunction(IsMoment) else nil
 end
 
-local _ = function(ActionType, PageContext, UniverseId, PlaceId)
+local function reportMissingVideoAssetId(ActionType, PageContext, UniverseId, PlaceId)
 	-- upvalues: DiscoveryEventErrorLogger (copy)
 	DiscoveryEventErrorLogger.reportError("UnifiedVideoEngagementEvent_MissingVideoAssetId", `SDUI video analytics "{ActionType}" is missing videoAssetId on page "{PageContext}"`, {
 		actionType = ActionType,
@@ -34,45 +37,45 @@ local _ = function(ActionType, PageContext, UniverseId, PlaceId)
 end
 
 return function(p1, PageContext, p2)
-	-- upvalues: ReactModule (copy), FindAnalyticsFieldInAncestorsFunction (copy), FFlagLuaAppDiscoveryMomentVideoTelemetry (copy), ParseBooleanStringFunction (copy), DiscoveryEventErrorLogger (copy), DiscoveryVideoPlayEventFunction (copy), DiscoveryVideoLoadEventFunction (copy), VideoLogger (copy), VideoActions (copy), DiscoveryVideoLoopEventFunction (copy), DiscoveryVideoEndEventFunction (copy)
+	-- upvalues: ReactModule (copy), FindAnalyticsFieldInAncestorsFunction (copy), FFlagLuaAppDiscoveryMomentVideoTelemetry (copy), ParseBooleanStringFunction (copy), DiscoveryEventErrorLogger (copy), DiscoveryVideoPlayEventFunction (copy), DiscoveryVideoLoadEventFunction (copy), VideoLogger (copy), VideoActions (copy), DiscoveryVideoLoopEventFunction (copy), DiscoveryVideoEndEventFunction (copy), asOptionalString (copy), asOptionalBoolean (copy)
 	local UseResult = ReactModule.useCallback(function(p3)
-		-- upvalues: p1 (copy), FindAnalyticsFieldInAncestorsFunction (upval), p2 (copy), FFlagLuaAppDiscoveryMomentVideoTelemetry (upval), ParseBooleanStringFunction (upval)
+		-- upvalues: p1 (copy), FindAnalyticsFieldInAncestorsFunction (upval), p2 (copy), FFlagLuaAppDiscoveryMomentVideoTelemetry (upval), ParseBooleanStringFunction (upval), asOptionalString (upval), asOptionalBoolean (upval)
 		local CollectionData = if p1.getCollectionData then p1.getCollectionData() else nil
 		local VideoAssetId = FindAnalyticsFieldInAncestorsFunction("videoAssetId", p1)
-		local Text = if VideoAssetId == nil then nil else tostring(VideoAssetId)
+		local AsOptionalStringResult = asOptionalString(VideoAssetId)
 		local NativeAdData = FindAnalyticsFieldInAncestorsFunction("nativeAdData", p1) or FindAnalyticsFieldInAncestorsFunction("adId", p1)
-		local config = {
-			videoAssetId = Text,
+		local Data = {
+			videoAssetId = AsOptionalStringResult,
 			videoPlaybackSessionId = p3 or "INVALID_SESSION_ID",
 			universeId = p2.universeId,
 			rootPlaceId = p2.placeId
 		}
-		local Text1 = nil
+		local AsOptionalStringResult1 = nil
 		
 		if CollectionData then
 			local CollectionId = CollectionData.collectionId
-			Text1 = if CollectionId == nil then nil else tostring(CollectionId)
+			AsOptionalStringResult1 = asOptionalString(CollectionId)
 		else
-			Text1 = nil
+			AsOptionalStringResult1 = nil
 		end
-		config.gameSetTypeId = Text1
-		config.sortPos = if CollectionData then CollectionData.collectionPosition else nil
-		config.nativeAdData = if NativeAdData == nil then nil else tostring(NativeAdData)
+		Data.gameSetTypeId = AsOptionalStringResult1
+		Data.sortPos = if CollectionData then CollectionData.collectionPosition else nil
+		Data.nativeAdData = asOptionalString(NativeAdData)
 		local TileType = FindAnalyticsFieldInAncestorsFunction("tileType", p1)
-		config.tileType = if TileType == nil then nil else tostring(TileType)
+		Data.tileType = asOptionalString(TileType)
 		local ContentType = FindAnalyticsFieldInAncestorsFunction("contentType", p1)
-		config.contentType = if ContentType == nil then nil else tostring(ContentType)
-		local IsMoment1 = nil
+		Data.contentType = asOptionalString(ContentType)
+		local AsOptionalBooleanResult = nil
 		
 		if FFlagLuaAppDiscoveryMomentVideoTelemetry then
 			local IsMoment = FindAnalyticsFieldInAncestorsFunction("isMoment", p1)
-			IsMoment1 = if type(IsMoment) == "boolean" then IsMoment elseif type(IsMoment) == "string" then ParseBooleanStringFunction(IsMoment) else nil
+			AsOptionalBooleanResult = asOptionalBoolean(IsMoment)
 		else
-			IsMoment1 = nil
+			AsOptionalBooleanResult = nil
 		end
-		config.isMoment = IsMoment1
+		Data.isMoment = AsOptionalBooleanResult
 		
-		return config
+		return Data
 	end, { p1, p2.universeId, p2.placeId })
 	local UseResult1 = ReactModule.useCallback(function(_, p3)
 		-- upvalues: UseResult (copy), PageContext (copy), p2 (copy), DiscoveryEventErrorLogger (upval), DiscoveryVideoPlayEventFunction (upval)

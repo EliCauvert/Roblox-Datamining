@@ -1,4 +1,7 @@
-﻿local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
 local IXPService = game:GetService("IXPService")
 local _ = require(GamePlayButton.PlayButtonTypes)
 local Parent = GamePlayButton.Parent
@@ -50,8 +53,6 @@ return function(p1, Callback1, Callback)
 					-- upvalues: FFlagLuaAppCloudClientPlayButtonOffer (upval), Callback1 (upval), p2 (copy), p3 (copy)
 					if FFlagLuaAppCloudClientPlayButtonOffer then
 						Callback1(p2, p3, { hasShownUpsell = true })
-						
-						return
 					else
 						Callback1(p2, p3)
 					end
@@ -66,8 +67,6 @@ return function(p1, Callback1, Callback)
 					UseDispatchResult(SetShowAgeVerificationOverlayFunction(p1, IsPlaceEnabledForVoice, IsUniverseEnabledForVoice, p4.voiceEnabled, p4.showVoiceOptInOverlay))
 				end
 			}))
-			
-			return
 		else
 			Callback(p2, p3)
 		end

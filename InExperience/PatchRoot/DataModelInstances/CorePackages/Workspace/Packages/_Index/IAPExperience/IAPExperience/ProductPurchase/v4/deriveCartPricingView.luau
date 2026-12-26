@@ -1,4 +1,7 @@
-﻿local CartPricingResponseLineItemModule = require(script.Parent.cartPricingResponseLineItem)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local CartPricingResponseLineItemModule = require(script.Parent.cartPricingResponseLineItem)
 local FFlagPurchasePromptFetchCartPricingForLooks = require(script:FindFirstAncestor("IAPExperience").Parent.SharedFlags).FFlagPurchasePromptFetchCartPricingForLooks
 local AXAllowFreeItemsFromOffer = game:DefineFastFlag("AXAllowFreeItemsFromOffer", false)
 local _ = require(script.Parent.Parent.PricingTypes)
@@ -21,14 +24,14 @@ return function(p1)
 	local PriceAfterDiscount = 0
 	local NewCartLineRegularPriceInRobux = 0
 	
-	for _, item in Items do
-		local CartLineSalePriceInRobux: number = CartPricingResponseLineItemModule.getCartLineSalePriceInRobux(item)
+	for _, Item in Items do
+		local CartLineSalePriceInRobux: number = CartPricingResponseLineItemModule.getCartLineSalePriceInRobux(Item)
 		
 		if CartLineSalePriceInRobux == nil then
 			return nil
 		end
 		PriceAfterDiscount += CartLineSalePriceInRobux
-		NewCartLineRegularPriceInRobux += CartPricingResponseLineItemModule.getCartLineRegularPriceInRobux(item, CartLineSalePriceInRobux)
+		NewCartLineRegularPriceInRobux += CartPricingResponseLineItemModule.getCartLineRegularPriceInRobux(Item, CartLineSalePriceInRobux)
 	end
 	if not AXAllowFreeItemsFromOffer and PriceAfterDiscount <= 0 then
 		return nil
@@ -39,9 +42,9 @@ return function(p1)
 	local ExtractCartPricingMarketingOffersResult = CartPricingResponseLineItemModule.extractCartPricingMarketingOffers(p1)
 	local SelectedOfferIds = {}
 	
-	for _, value in ExtractCartPricingMarketingOffersResult do
-		if value.selected then
-			table.insert(SelectedOfferIds, value.offerId)
+	for _, Value in ExtractCartPricingMarketingOffersResult do
+		if Value.selected then
+			table.insert(SelectedOfferIds, Value.offerId)
 		end
 	end
 	local ConsolidateRobloxPlusDiscountsResult = if FFlagPurchasePromptFetchCartPricingForLooks then CartPricingResponseLineItemModule.consolidateRobloxPlusDiscounts((CartPricingResponseLineItemModule.extractDiscountRowsFromLineItems(Items))) else nil

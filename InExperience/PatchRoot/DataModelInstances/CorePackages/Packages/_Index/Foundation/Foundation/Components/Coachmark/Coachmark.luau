@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -17,6 +20,8 @@ local InputSizeModule = require(Foundation.Enums.InputSize)
 local LoggerModule = require(Foundation.Utility.Logger)
 local OrientationModule = require(Foundation.Enums.Orientation)
 local PopoverModule = require(Foundation.Components.Popover)
+local PopoverAlignModule = require(Foundation.Enums.PopoverAlign)
+local PopoverSideModule = require(Foundation.Enums.PopoverSide)
 local PresentationContextModule = require(Foundation.Providers.Style.PresentationContext)
 local RadiusModule = require(Foundation.Enums.Radius)
 local TextModule = require(Foundation.Components.Text)
@@ -27,24 +32,24 @@ local UseScaledValueModule = require(Foundation.Utility.useScaledValue)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local config = {
+local Data = {
 	isOpen = false,
 	hasArrow = true,
 	testId = "--foundation-coachmark",
-	align = require(Foundation.Enums.PopoverAlign).Start,
-	side = require(Foundation.Enums.PopoverSide).Right,
+	align = PopoverAlignModule.Start,
+	side = PopoverSideModule.Right,
 	actionsFillBehavior = if FlagsModule.FoundationEducationalTooltipRefresh then FillBehaviorModule.Fill else nil
 }
-local config1 = { colorNamespace = ColorNamespaceModule.Inverse }
+local Data1 = { colorNamespace = ColorNamespaceModule.Inverse }
 
-local function _(Current, Total)
+local function stepsText(Current, Total)
 	-- upvalues: TranslatorModule (copy)
 	return TranslatorModule:FormatByKey("CommonUI.Controls.Label.PageCount", { current = Current, total = Total })
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseScaledValueModule (copy), FlagsModule (copy), ConstantsModule (copy), ReactModule (copy), LoggerModule (copy), InputSizeModule (copy), FillBehaviorModule (copy), DashModule (copy), ButtonModule (copy), PopoverModule (copy), WithCommonPropsModule (copy), RadiusModule (copy), PresentationContextModule (copy), config1 (copy), ViewModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), TextModule (copy), TranslatorModule (copy), ButtonGroupModule (copy), OrientationModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseScaledValueModule (copy), FlagsModule (copy), ConstantsModule (copy), ReactModule (copy), LoggerModule (copy), InputSizeModule (copy), FillBehaviorModule (copy), DashModule (copy), ButtonModule (copy), PopoverModule (copy), WithCommonPropsModule (copy), RadiusModule (copy), PresentationContextModule (copy), Data1 (copy), ViewModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), TextModule (copy), TranslatorModule (copy), ButtonGroupModule (copy), OrientationModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseScaledValueModuleResult = UseScaledValueModule(if FlagsModule.FoundationEducationalTooltipRefresh then ConstantsModule.TOOLTIP_MAX_WIDTH else 320)
 	local UseScaledValueModuleResult1 = UseScaledValueModule(240)
@@ -56,16 +61,16 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		if not WithDefaultsModuleResult.actions then
 			return Elements
 		end
-		for LayoutOrder, action in WithDefaultsModuleResult.actions do
+		for LayoutOrder, Action in WithDefaultsModuleResult.actions do
 			if not FlagsModule.FoundationEducationalTooltipRefresh and LayoutOrder > 2 then
 				LoggerModule:warning(`Coachmark only supports up to {2} actions`)
 				
 				return Elements
 			end
 			if FlagsModule.FoundationEducationalTooltipRefresh then
-				Elements[LayoutOrder] = action
+				Elements[LayoutOrder] = Action
 			else
-				Elements["CoachmarkButton" .. LayoutOrder] = ReactModule.createElement(ButtonModule, (DashModule.union(action, {
+				Elements["CoachmarkButton" .. LayoutOrder] = ReactModule.createElement(ButtonModule, (DashModule.union(Action, {
 					LayoutOrder = LayoutOrder,
 					size = InputSizeModule.Medium,
 					fillBehavior = FillBehaviorModule.Fill,
@@ -100,11 +105,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			selection = WithDefaultsModuleResult.selection,
 			selectionGroup = WithDefaultsModuleResult.selectionGroup,
 			ref = Ref
-		}, ReactModule.createElement(PresentationContextModule.Provider, { value = config1 }, ReactModule.createElement(ViewModule, {
+		}, ReactModule.createElement(PresentationContextModule.Provider, { value = Data1 }, ReactModule.createElement(ViewModule, {
 			testId = WithDefaultsModuleResult.testId,
 			tag = if FlagsModule.FoundationEducationalTooltipRefresh then "col auto-xy" else "col gap-medium auto-xy padding-bottom-medium",
 			sizeConstraint = {
-				MaxSize = Vector2.new(UseScaledValueModuleResult, 1e999),
+				MaxSize = Vector2.new(UseScaledValueModuleResult, math.huge),
 				MinSize = if FlagsModule.FoundationEducationalTooltipRefresh then Vector2.new(UseScaledValueModuleResult2, 0) else nil
 			}
 		}, {

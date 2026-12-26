@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -9,32 +12,33 @@ local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local MAXACTIONCOUNT = require(script.Parent.AlertConstants).MAX_ACTION_COUNT
-local config = { testId = "--foundation-alert-actions" }
+local MaxActionCount = require(script.Parent.AlertConstants).MAX_ACTION_COUNT
+local Config = { testId = "--foundation-alert-actions" }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), MAXACTIONCOUNT (copy), LoggerModule (copy), DashModule (copy), InputSizeModule (copy), ButtonModule (copy), ViewModule (copy), WithCommonPropsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Config (copy), ReactModule (copy), MaxActionCount (copy), LoggerModule (copy), DashModule (copy), InputSizeModule (copy), ButtonModule (copy), ViewModule (copy), WithCommonPropsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
 	ReactModule.useEffect(function()
-		-- upvalues: WithDefaultsModuleResult (copy), MAXACTIONCOUNT (upval), LoggerModule (upval)
-		if WithDefaultsModuleResult.actions and MAXACTIONCOUNT < #WithDefaultsModuleResult.actions then
-			LoggerModule:warning(`Alert components only support up to {MAXACTIONCOUNT} actions`)
+		-- upvalues: WithDefaultsModuleResult (copy), MaxActionCount (upval), LoggerModule (upval)
+		if WithDefaultsModuleResult.actions and MaxActionCount < #WithDefaultsModuleResult.actions then
+			LoggerModule:warning(`Alert components only support up to {MaxActionCount} actions`)
 		end
 	end, { WithDefaultsModuleResult.actions })
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: WithDefaultsModuleResult (copy), MAXACTIONCOUNT (upval), DashModule (upval), InputSizeModule (upval), ReactModule (upval), ButtonModule (upval)
+		-- upvalues: WithDefaultsModuleResult (copy), MaxActionCount (upval), DashModule (upval), InputSizeModule (upval), ReactModule (upval), ButtonModule (upval)
 		if not WithDefaultsModuleResult.actions or #WithDefaultsModuleResult.actions <= 0 then
 			return nil
 		end
 		local Elements = {}
 		
-		for LayoutOrder, action in WithDefaultsModuleResult.actions do
-			if MAXACTIONCOUNT < LayoutOrder then break end
-			Elements["ActionButton" .. LayoutOrder] = ReactModule.createElement(ButtonModule, (DashModule.join(action, {
+		for LayoutOrder, Action in WithDefaultsModuleResult.actions do
+			if MaxActionCount < LayoutOrder then break end
+			local JoinResult = DashModule.join(Action, {
 				LayoutOrder = LayoutOrder,
 				size = InputSizeModule.Small,
 				testId = `{WithDefaultsModuleResult.testId}--action-{LayoutOrder}`
-			})))
+			})
+			Elements["ActionButton" .. LayoutOrder] = ReactModule.createElement(ButtonModule, JoinResult)
 		end
 		return Elements
 	end, {
@@ -42,8 +46,12 @@ return ReactModule.memo(function(p1)
 		WithDefaultsModuleResult.testId
 	})
 	
-	return if UseMemoResult then ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-		tag = WithDefaultsModuleResult.tag or "auto-xy row gap-small",
-		padding = WithDefaultsModuleResult.padding
-	}), UseMemoResult) else nil
+	if UseMemoResult then
+		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
+			tag = WithDefaultsModuleResult.tag or "auto-xy row gap-small",
+			padding = WithDefaultsModuleResult.padding
+		}), UseMemoResult)
+	else
+		return nil
+	end
 end)

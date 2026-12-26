@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local DataHydrationTypesModule = require(DataHydration.DataHydrationTypes)
@@ -41,7 +44,7 @@ end
 
 local UserProfileStore = nil
 
-local function _()
+local function getUserProfileStore() --[[ Line: 118 | Recovered 7 calls inlined by the compiler ]]
 	-- upvalues: UserProfileStore (ref), Parent (copy)
 	if not UserProfileStore then
 		UserProfileStore = require(Parent.UserProfiles.Stores).UserProfileStore
@@ -49,23 +52,17 @@ local function _()
 	return UserProfileStore
 end
 
-local _ = function(p1)
-	-- upvalues: UserProfileStore (ref), Parent (copy)
-	if not UserProfileStore then
-		UserProfileStore = require(Parent.UserProfiles.Stores).UserProfileStore
-	end
-	return (UserProfileStore.get().getProfileByUserId(p1))
+local function getProfileModel(p1) --[[ Line: 125 | Recovered 3 calls inlined by the compiler ]]
+	-- upvalues: UserProfileStore (ref), Parent (copy), getUserProfileStore (copy)
+	return (getUserProfileStore().get().getProfileByUserId(p1))
 end
 
 local function getStatusAndFetch(p1)
-	-- upvalues: DataCacheModule (copy), UserProfileStore (ref), Parent (copy)
+	-- upvalues: DataCacheModule (copy), UserProfileStore (ref), Parent (copy), getUserProfileStore (copy)
 	local Item, Item2 = DataCacheModule.getItem(p1)
 	
 	if Item2 then
-		if not UserProfileStore then
-			UserProfileStore = require(Parent.UserProfiles.Stores).UserProfileStore
-		end
-		UserProfileStore.get().fetchNamesByUserIds({ p1 }, function(p2)
+		getUserProfileStore().get().fetchNamesByUserIds({ p1 }, function(p2)
 			-- upvalues: DataCacheModule (upval), p1 (copy)
 			if p2.status == "success" then
 				DataCacheModule.replaceItem(p1, true)
@@ -80,19 +77,23 @@ local function getStatusAndFetch(p1)
 	return Item, Item2
 end
 
-local function resolveUserProfileField(ProfileByUserId, p1, p2)
-	return if p1 == "userId" then tonumber(ProfileByUserId.userId) elseif p1 == "username" then ProfileByUserId.names.getUsername(p2) elseif p1 == "displayName" then ProfileByUserId.names.getDisplayName(p2) elseif p1 == "isVerified" then if ProfileByUserId.getIsVerified == nil then nil else ProfileByUserId.getIsVerified(p2) else nil
+local function resolveUserProfileField(p1, p2, p3)
+	if p2 == "userId" then
+		return (tonumber(p1.userId))
+	elseif p2 == "username" then
+		return p1.names.getUsername(p3)
+	elseif p2 == "displayName" then
+		return p1.names.getDisplayName(p3)
+	else
+		return if p2 == "isVerified" then if p1.getIsVerified == nil then nil else p1.getIsVerified(p3) else nil
+	end
 end
 
 local function fetchNamesWithRetries(Key, p1, Count1)
-	-- upvalues: Count (ref), Tbl2 (copy), UserProfileStore (ref), Parent (copy), getNamesStatusCache (copy), UserProfileNamesRetryCount (copy), fetchNamesWithRetries (copy)
+	-- upvalues: Count (ref), Tbl2 (copy), UserProfileStore (ref), Parent (copy), getNamesStatusCache (copy), UserProfileNamesRetryCount (copy), fetchNamesWithRetries (copy), getUserProfileStore (copy)
 	if Count1 ~= Count then return end
 	Tbl2[Key] = true
-	
-	if not UserProfileStore then
-		UserProfileStore = require(Parent.UserProfiles.Stores).UserProfileStore
-	end
-	UserProfileStore.get().fetchNamesByUserIds({ Key }, function(p2)
+	getUserProfileStore().get().fetchNamesByUserIds({ Key }, function(p2)
 		-- upvalues: Count1 (copy), Count (upval), Tbl2 (upval), Key (copy), getNamesStatusCache (upval), p1 (copy), UserProfileNamesRetryCount (upval), fetchNamesWithRetries (upval)
 		if Count1 ~= Count then return end
 		if p2.status == "success" then
@@ -114,7 +115,7 @@ local function fetchNamesWithRetries(Key, p1, Count1)
 end
 
 local function getAndFetchUserNames(p1)
-	-- upvalues: Tbl1 (copy), SignalsModule (copy), getNamesStatusCache (copy), Tbl2 (copy), fetchNamesWithRetries (copy), Count (ref), DataHydrationTypesModule (copy), UserProfileStore (ref), Parent (copy)
+	-- upvalues: Tbl1 (copy), SignalsModule (copy), getNamesStatusCache (copy), Tbl2 (copy), fetchNamesWithRetries (copy), Count (ref), DataHydrationTypesModule (copy), UserProfileStore (ref), Parent (copy), getUserProfileStore (copy), getProfileModel (copy)
 	local Text = tostring(p1)
 	local Entry = Tbl1[Text]
 	
@@ -128,39 +129,36 @@ local function getAndFetchUserNames(p1)
 			end
 			return Item.status(p2)
 		end)
-		local config = {
+		local Data = {
 			names = SignalsModule.createComputed(function(p2)
-				-- upvalues: Computed (copy), DataHydrationTypesModule (upval), Text (copy), UserProfileStore (upval), Parent (upval)
+				-- upvalues: Computed (copy), DataHydrationTypesModule (upval), Text (copy), UserProfileStore (upval), Parent (upval), getUserProfileStore (upval), getProfileModel (upval)
 				if Computed(p2) ~= DataHydrationTypesModule.DataStatus.Ready then
 					return nil
 				end
-				if not UserProfileStore then
-					UserProfileStore = require(Parent.UserProfiles.Stores).UserProfileStore
-				end
-				local ProfileByUserId = UserProfileStore.get().getProfileByUserId(Text)
+				local ProfileModel = getProfileModel(Text)
 				
-				return if ProfileByUserId == nil then nil else {
-					combinedName = ProfileByUserId.names.getCombinedName(p2),
-					username = ProfileByUserId.names.getUsername(p2)
+				return if ProfileModel == nil then nil else {
+					combinedName = ProfileModel.names.getCombinedName(p2),
+					username = ProfileModel.names.getUsername(p2)
 				}
 			end),
 			status = Computed
 		}
-		Tbl1[Text] = config
+		Tbl1[Text] = Data
 		
-		return config
+		return Data
 	else
 		return Entry
 	end
 end
 
-local _ = function(p1)
-	return if p1 == "" then nil else p1
+local function nonEmpty(CombinedName) --[[ Line: 281 | Recovered 2 calls inlined by the compiler ]]
+	return if CombinedName == "" then nil else CombinedName
 end
 
 return {
 	resolveField = function(_, Entry, p1, p2, _)
-		-- upvalues: getStatusAndFetch (copy), DataHydrationTypesModule (copy), UserProfileStore (ref), Parent (copy), resolveUserProfileField (copy)
+		-- upvalues: getStatusAndFetch (copy), DataHydrationTypesModule (copy), UserProfileStore (ref), Parent (copy), resolveUserProfileField (copy), getUserProfileStore (copy), getProfileModel (copy)
 		if #Entry < 2 then
 			return nil, nil
 		end
@@ -170,32 +168,26 @@ return {
 		if StatusResult ~= DataHydrationTypesModule.DataStatus.Ready then
 			return nil, StatusResult
 		end
-		if not UserProfileStore then
-			UserProfileStore = require(Parent.UserProfiles.Stores).UserProfileStore
-		end
-		local ProfileByUserId = UserProfileStore.get().getProfileByUserId(Text)
+		local ProfileModel = getProfileModel(Text)
 		
-		if ProfileByUserId then
-			return resolveUserProfileField(ProfileByUserId, Entry[2], p2), StatusResult
+		if ProfileModel then
+			return resolveUserProfileField(ProfileModel, Entry[2], p2), StatusResult
 		else
 			return nil, StatusResult
 		end
 	end,
 	updateFromHydration = function(List)
-		-- upvalues: UserProfileStore (ref), Parent (copy), DataCacheModule (copy)
-		if not UserProfileStore then
-			UserProfileStore = require(Parent.UserProfiles.Stores).UserProfileStore
-		end
-		UserProfileStore.get().updateFromHydration(List)
-		local t = {}
+		-- upvalues: UserProfileStore (ref), Parent (copy), DataCacheModule (copy), getUserProfileStore (copy)
+		getUserProfileStore().get().updateFromHydration(List)
+		local T = {}
 		
-		for i, value in List do
-			t[if value.userId == nil then i else tostring(value.userId)] = true
+		for i, Value in List do
+			T[if Value.userId == nil then i else tostring(Value.userId)] = true
 		end
-		DataCacheModule.replaceItems(t)
+		DataCacheModule.replaceItems(T)
 	end,
 	getAndFetchUserInfo = function(p1)
-		-- upvalues: Tbl (copy), SignalsModule (copy), getStatusAndFetch (copy), DataHydrationTypesModule (copy), UserProfileStore (ref), Parent (copy)
+		-- upvalues: Tbl (copy), SignalsModule (copy), getStatusAndFetch (copy), DataHydrationTypesModule (copy), UserProfileStore (ref), Parent (copy), getUserProfileStore (copy), getProfileModel (copy)
 		local Text = tostring(p1)
 		local Entry = Tbl[Text]
 		
@@ -204,65 +196,62 @@ return {
 				-- upvalues: getStatusAndFetch (upval), Text (copy)
 				return getStatusAndFetch(Text).status(p2)
 			end)
-			local config = {
+			local Data = {
 				info = SignalsModule.createComputed(function(p2)
-					-- upvalues: Computed (copy), DataHydrationTypesModule (upval), Text (copy), UserProfileStore (upval), Parent (upval)
+					-- upvalues: Computed (copy), DataHydrationTypesModule (upval), Text (copy), UserProfileStore (upval), Parent (upval), getUserProfileStore (upval), getProfileModel (upval)
 					if Computed(p2) ~= DataHydrationTypesModule.DataStatus.Ready then
 						return nil
 					end
-					if not UserProfileStore then
-						UserProfileStore = require(Parent.UserProfiles.Stores).UserProfileStore
-					end
-					local ProfileByUserId = UserProfileStore.get().getProfileByUserId(Text)
+					local ProfileModel = getProfileModel(Text)
 					
-					return if ProfileByUserId == nil then nil else {
+					return if ProfileModel == nil then nil else {
 						userId = tonumber(Text),
-						displayName = ProfileByUserId.names.getDisplayName(p2),
-						username = ProfileByUserId.names.getUsername(p2),
-						hasVerifiedBadge = ProfileByUserId.getIsVerified ~= nil and ProfileByUserId.getIsVerified(p2)
+						displayName = ProfileModel.names.getDisplayName(p2),
+						username = ProfileModel.names.getUsername(p2),
+						hasVerifiedBadge = ProfileModel.getIsVerified ~= nil and ProfileModel.getIsVerified(p2)
 					}
 				end),
 				status = Computed
 			}
-			Tbl[Text] = config
+			Tbl[Text] = Data
 			
-			return config
+			return Data
 		else
 			return Entry
 		end
 	end,
 	getAndFetchUserNames = getAndFetchUserNames,
 	getAndFetchUserNamesByUserIds = function(List)
-		-- upvalues: getAndFetchUserNames (copy), SignalsModule (copy), DataHydrationTypesModule (copy)
-		local t = {}
+		-- upvalues: getAndFetchUserNames (copy), SignalsModule (copy), DataHydrationTypesModule (copy), nonEmpty (copy)
+		local T = {}
 		
-		for _, value in List do
-			if tonumber(value) ~= nil then
-				t[value] = getAndFetchUserNames(value)
+		for _, Value in List do
+			if tonumber(Value) ~= nil then
+				T[Value] = getAndFetchUserNames(Value)
 			end
 		end
 		return SignalsModule.createComputed(function(p1)
-			-- upvalues: DataHydrationTypesModule (upval), t (copy)
+			-- upvalues: DataHydrationTypesModule (upval), T (copy), nonEmpty (upval)
 			local Ready = DataHydrationTypesModule.DataStatus.Ready
 			local NamesByUserId = {}
 			
-			for i, value in t do
-				local StatusResult = value.status(p1)
+			for i, Value in T do
+				local StatusResult = Value.status(p1)
 				
 				if StatusResult == DataHydrationTypesModule.DataStatus.NotReady then
 					Ready = DataHydrationTypesModule.DataStatus.NotReady
 				elseif StatusResult == DataHydrationTypesModule.DataStatus.Failed and Ready == DataHydrationTypesModule.DataStatus.Ready then
 					Ready = DataHydrationTypesModule.DataStatus.Failed
 				end
-				local NamesResult = value.names(p1)
+				local NamesResult = Value.names(p1)
 				
 				if NamesResult then
 					local CombinedName = NamesResult.combinedName
-					local CombinedName1 = if CombinedName == "" then nil else CombinedName
+					local NonEmptyResult = nonEmpty(CombinedName)
 					local Username = NamesResult.username
 					NamesByUserId[i] = {
-						combinedName = CombinedName1,
-						username = if Username == "" then nil else Username
+						combinedName = NonEmptyResult,
+						username = nonEmpty(Username)
 					}
 				end
 			end

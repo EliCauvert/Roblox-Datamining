@@ -1,7 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("ServerTriggeredModals").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local Parent = script:FindFirstAncestor("ServerTriggeredModals").Parent
 local ReactModule = require(Parent.React)
 local MessageBus = require(Parent.MessageBus).MessageBus
 local TModule = require(Parent.t)
+local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
 local PromptsHandler = require(script.Parent.PromptsHandler).PromptsHandler
 local PromptsEntryPointModule = require(script.Parent.PromptsEntryPoint)
 local IsPinShortcutAvailableModule = require(script.Parent.isPinShortcutAvailable)
@@ -10,7 +14,7 @@ local IsRecentInstallModule = require(script.Parent.isRecentInstall)
 local GetOsInfoModule = require(script.Parent.getOsInfo)
 local ConsumeCoplaySessionModule = require(script.Parent.consumeCoplaySession)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
-local GetAppFeaturePoliciesFunction = require(Parent.UniversalAppPolicy).getAppFeaturePolicies
+local GetAppFeaturePoliciesFunction = UniversalAppPolicyModule.getAppFeaturePolicies
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagEdpGameLeavePromptsPassPinShortcutAvailable = require(Parent.SharedFlags).FFlagEdpGameLeavePromptsPassPinShortcutAvailable
 local FFlagEdpGameLeavePromptsPassCustomAppEntryPointAutoJoin = require(Parent.SharedFlags).FFlagEdpGameLeavePromptsPassCustomAppEntryPointAutoJoin
@@ -39,37 +43,37 @@ return function(p1)
 		if p1.universeId == nil then
 			return nil
 		end
-		local config = { universeId = p1.universeId }
+		local Data = { universeId = p1.universeId }
 		
 		if FFlagEdpGameLeavePromptsPassPinShortcutAvailable then
 			if AvoidShowingMobileUpsellDialogOnDesktopHackyLuaFix and FFlagAddPinExperienceTargetDestinationGUACPolicy then
 				if PinExperienceTargetDestination == "Desktop" then
-					config.isPinnedShortcutAvailableDesktop = tostring(UseMemoResult)
-					config.isPinnedShortcutAvailable = "false"
+					Data.isPinnedShortcutAvailableDesktop = tostring(UseMemoResult)
+					Data.isPinnedShortcutAvailable = "false"
 				else
-					config.isPinnedShortcutAvailable = tostring(UseMemoResult)
+					Data.isPinnedShortcutAvailable = tostring(UseMemoResult)
 				end
 			else
-				config.isPinnedShortcutAvailable = tostring(UseMemoResult)
+				Data.isPinnedShortcutAvailable = tostring(UseMemoResult)
 			end
 		end
 		if FFlagEdpGameLeavePromptsPassCustomAppEntryPointAutoJoin then
-			config.isCustomAppEntryPointAutoJoinAvailable = tostring(UseMemoResult1)
+			Data.isCustomAppEntryPointAutoJoinAvailable = tostring(UseMemoResult1)
 		end
 		if FFlagEdpGameLeavePromptsPassOsVersion and UseMemoResult2 ~= nil then
-			config.osName = UseMemoResult2.osName
-			config.osMajorVersion = UseMemoResult2.osMajorVersion
+			Data.osName = UseMemoResult2.osName
+			Data.osMajorVersion = UseMemoResult2.osMajorVersion
 		end
 		if FFlagEdpGameLeavePromptsPassIsRecentInstall and Count > 0 then
-			config.isRecentInstall = tostring(IsRecentInstallModule(UseLocalUserIdResult))
+			Data.isRecentInstall = tostring(IsRecentInstallModule(UseLocalUserIdResult))
 		end
 		if FFlagEdpGameLeavePromptsPassIsCoplaySession and Count > 0 then
-			config.isCoplaySession = tostring(CoplaySession ~= nil and (CoplaySession.universeId == config.universeId and CoplaySession.isCoplaySession))
+			Data.isCoplaySession = tostring(CoplaySession ~= nil and (CoplaySession.universeId == Data.universeId and CoplaySession.isCoplaySession))
 		end
 		if PassInPinShortcutTargetDestinationToUpsellResolver and FFlagAddPinExperienceTargetDestinationGUACPolicy then
-			config.pinnedShortcutTargetDestination = GetAppFeaturePoliciesFunction().getPinExperienceTargetDestination()
+			Data.pinnedShortcutTargetDestination = GetAppFeaturePoliciesFunction().getPinExperienceTargetDestination()
 		end
-		return config
+		return Data
 	end, {
 		p1.universeId, UseMemoResult, UseMemoResult1, PinExperienceTargetDestination,
 		UseLocalUserIdResult, Count, CoplaySession
@@ -83,13 +87,13 @@ return function(p1)
 		NewResult:subscribe({ mid = GameMessageId, validateParams = TModule.table }, function()
 			-- upvalues: p1 (upval), FFlagEdpGameLeavePromptsPassIsCoplaySession (upval), ConsumeCoplaySessionModule (upval), UseStateResult2 (upval)
 			local UniverseId = p1.universeId
-			local Config = if FFlagEdpGameLeavePromptsPassIsCoplaySession then {
+			local Data = if FFlagEdpGameLeavePromptsPassIsCoplaySession then {
 				universeId = UniverseId,
 				isCoplaySession = ConsumeCoplaySessionModule(UniverseId)
 			} else nil
 			UseStateResult2(function(p2)
-				-- upvalues: Config (copy)
-				return { count = p2.count + 1, coplaySession = Config }
+				-- upvalues: Data (copy)
+				return { count = p2.count + 1, coplaySession = Data }
 			end)
 		end)
 		
@@ -99,9 +103,15 @@ return function(p1)
 		end
 	end, { UseMemoResult, p1.universeId })
 	
-	return if Count == 0 or UseMemoResult3 == nil then nil elseif FFlagEdpGameLeavePromptsPassPinShortcutAvailable or UseMemoResult then ReactModule.createElement(PromptsHandler, {
-		key = "EdpPrompts" .. tostring(Count),
-		entryPoint = PromptsEntryPointModule.ExperienceDetailsPageSessionEnd,
-		clientAttributes = UseMemoResult3
-	}) else nil
+	if Count == 0 or UseMemoResult3 == nil then
+		return nil
+	elseif FFlagEdpGameLeavePromptsPassPinShortcutAvailable or UseMemoResult then
+		return ReactModule.createElement(PromptsHandler, {
+			key = "EdpPrompts" .. tostring(Count),
+			entryPoint = PromptsEntryPointModule.ExperienceDetailsPageSessionEnd,
+			clientAttributes = UseMemoResult3
+		})
+	else
+		return nil
+	end
 end

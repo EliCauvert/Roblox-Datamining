@@ -1,10 +1,14 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
+local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local ReactModule = require(Parent.React)
 local TrustedContactsModule = require(Parent.TrustedContacts)
 local AppTabBarRoduxModule = require(Parent.AppTabBarRodux)
-local _ = require(Parent.AppChatNetworking).Constants.ConversationOverlay
+local _ = AppChatNetworkingModule.Constants.ConversationOverlay
 local UseIsAppChatVerticallyConstrainedModule = require(AppChat.App.Hooks.useIsAppChatVerticallyConstrained)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local RefreshConversationUnfilteredThreadsDetailsModule = require(AppChat.Conversations.Thunks.refreshConversationUnfilteredThreadsDetails)
@@ -30,8 +34,6 @@ return function(p1)
 		-- upvalues: AnalyticsModalVariant (copy), UseTelemetryModuleResult (copy), ConversationOverlayTelemetryModule (upval)
 		if AnalyticsModalVariant ~= nil then
 			UseTelemetryModuleResult.emit(ConversationOverlayTelemetryModule.Events.ModalRendered, { modalVariant = AnalyticsModalVariant })
-			
-			return
 		end
 	end, { AnalyticsModalVariant })
 	ReactModule.useEffect(function()

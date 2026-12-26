@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local HttpService = game:GetService("HttpService")
 local MomentsTypesModule = require(Parent.MomentsTypes)
@@ -10,49 +13,50 @@ local FFlagAppChatGenericShareLinkCardModule = require(AppChat.Flags.FFlagAppCha
 local FFlagAppChatGenericShareLinkPreviewModule = require(AppChat.Flags.FFlagAppChatGenericShareLinkPreview)
 local ShareLinkTargetIdType = MomentsTypesModule.Enums.ShareLinkTargetIdType
 
-local function _(p1)
+local function getTargetIdType(CustomData) --[[ Line: 21 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: HttpService (copy), ShareLinkTargetIdType (copy)
-	if p1 == "" then
+	if CustomData == "" then
 		return nil
 	else
-		local Success, Result = pcall(HttpService.JSONDecode, HttpService, p1)
+		local Success, Result = pcall(HttpService.JSONDecode, HttpService, CustomData)
 		
 		return if Success and type(Result) == "table" and Result.targetIdType == ShareLinkTargetIdType.FeedItemId then ShareLinkTargetIdType.FeedItemId else nil
 	end
 end
 
-local _ = function(p1)
-	return if type(p1) == "string" and p1 ~= "" then p1 else nil
+local function readNonEmptyString(Description) --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
+	return if type(Description) == "string" and Description ~= "" then Description else nil
 end
 
-local _ = function(Value: number)
-	return if type(Value) == "number" and Value > 0 and math.floor(Value) == Value then Value else nil
+local function readAssetId(Value: number) --[[ Line: 42 | Recovered 1 call inlined by the compiler ]]
+	return if type(Value) == "number" and not (Value <= 0) and math.floor(Value) == Value then Value else nil
 end
 
 local function readLinkPreview(LinkPreview)
+	-- upvalues: readNonEmptyString (copy), readAssetId (copy)
 	if type(LinkPreview) ~= "table" then
 		return nil
 	end
 	local Title = LinkPreview.title
-	local Title1 = if type(Title) == "string" and Title ~= "" then Title else nil
+	local NonEmptyString = readNonEmptyString(Title)
 	local Description = LinkPreview.description
-	local Description1 = if type(Description) == "string" and Description ~= "" then Description else nil
+	local NonEmptyString1 = readNonEmptyString(Description)
 	
-	if Title1 == nil and Description1 == nil then
+	if NonEmptyString == nil and NonEmptyString1 == nil then
 		return nil
 	else
 		local AssetId: number = LinkPreview.assetId
 		
 		return {
-			title = Title1,
-			description = Description1,
-			assetId = if type(AssetId) == "number" and AssetId > 0 and math.floor(AssetId) == AssetId then AssetId else nil
+			title = NonEmptyString,
+			description = NonEmptyString1,
+			assetId = readAssetId(AssetId)
 		}
 	end
 end
 
 return function(p1)
-	-- upvalues: ShareLinkV2EnumsModule (copy), ShareLinkClassificationModule (copy), FFlagAppChatGenericShareLinkCardModule (copy), HttpService (copy), ShareLinkTargetIdType (copy), FFlagAppChatPlusReferralAssetCardModule (copy), FFlagAppChatGenericShareLinkPreviewModule (copy), readLinkPreview (copy)
+	-- upvalues: ShareLinkV2EnumsModule (copy), ShareLinkClassificationModule (copy), FFlagAppChatGenericShareLinkCardModule (copy), HttpService (copy), ShareLinkTargetIdType (copy), FFlagAppChatPlusReferralAssetCardModule (copy), FFlagAppChatGenericShareLinkPreviewModule (copy), readLinkPreview (copy), getTargetIdType (copy)
 	if p1.status ~= ShareLinkV2EnumsModule.Status.Valid then
 		return {
 			type = ShareLinkClassificationModule.Invalid,
@@ -70,20 +74,13 @@ return function(p1)
 			preview = if FFlagAppChatGenericShareLinkPreviewModule then readLinkPreview(p1.linkPreview) else nil
 		}
 	end
-	local config = {
+	local Data = {
 		type = ShareLinkClassificationModule.Moment,
 		momentId = p1.targetId
 	}
 	local CustomData = p1.customData
-	local FeedItemId = nil
+	local TargetIdType = getTargetIdType(CustomData)
+	Data.targetIdType = TargetIdType
 	
-	if CustomData == "" then
-		FeedItemId = nil
-	else
-		local Success, Result = pcall(HttpService.JSONDecode, HttpService, CustomData)
-		FeedItemId = if Success and type(Result) == "table" and Result.targetIdType == ShareLinkTargetIdType.FeedItemId then ShareLinkTargetIdType.FeedItemId else nil
-	end
-	config.targetIdType = FeedItemId
-	
-	return config
+	return Data
 end

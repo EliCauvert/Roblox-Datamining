@@ -1,16 +1,21 @@
-﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
+
+local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local PeopleServiceModule = require(Parent.PeopleService)
 local ReactModule = require(Parent.React)
+local SignalsReactModule = require(Parent.SignalsReact)
 local _ = require(Parent.Signals)
+local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local ButtonVariant = require(Parent.Foundation).Enums.ButtonVariant
-local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
-local UseDeviceOrientationFunction = require(Parent.RobloxAppHooks).useDeviceOrientation
+local UseSignalStateFunction = SignalsReactModule.useSignalState
+local UseDeviceOrientationFunction = RobloxAppHooksModule.useDeviceOrientation
 local ConstantsModule = require(PeopleReactView.Constants)
 local ConstantsService = PeopleServiceModule.getService("Constants")
 local FlagsService = PeopleServiceModule.getService("Flags")
@@ -22,7 +27,11 @@ local FFlagPeopleListButtonOverflowModule = require(PeopleReactView.Flags.FFlagP
 
 local function getPlaySessionId()
 	-- upvalues: RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy)
-	return if RbxAnalyticsServiceExposePlaySessionIdEngineFeature then RbxAnalyticsService:GetPlaySessionId() else ""
+	if RbxAnalyticsServiceExposePlaySessionIdEngineFeature then
+		return RbxAnalyticsService:GetPlaySessionId()
+	else
+		return ""
+	end
 end
 
 return function(UserId, Enabled)
@@ -83,7 +92,7 @@ return function(UserId, Enabled)
 	return (ReactModule.useMemo(function()
 		-- upvalues: ConstantsService (upval), PlayerAnimatedIcon (copy), PlayerMuteState (copy), UseSignalStateResult (copy), PeopleAnalyticsManagerService (copy), UserId (copy), PlayerIsLocalMuted (copy), GetFFlagAddPeoplePageCardLayoutFunction (upval), PeopleVoiceChatStoreService (copy), GetFFlagNewPeopleButtonOrderFunction (upval), UseSignalStateResult2 (copy), UseLocalizationResult (copy), ConstantsModule (upval), UseMemoResult6 (copy), UseMemoResult1 (copy), PeopleBlockStatusStoreService (copy), ButtonVariant (upval), IsUseDeviceOrientationResultMatch (copy), UseMemoResult4 (copy), UseMemoResult3 (copy), UseMemoResult5 (copy), UseSignalStateResult1 (copy), FriendStatusStoreService (copy), FFlagStandardizeSafetyIcon (upval), PeopleReportAbuseMenuService (copy), GuiService (upval), UseMemoResult2 (copy), SettingsHubService (copy)
 		local List = {}
-		local config = {
+		local Data = {
 			isBuilderIcon = false,
 			id = ConstantsService.PERSON_BUTTONS.MUTE_PLAYER,
 			animatedIcon = PlayerAnimatedIcon,
@@ -102,11 +111,11 @@ return function(UserId, Enabled)
 		}
 		
 		if GetFFlagAddPeoplePageCardLayoutFunction() then
-			List[ConstantsService.PERSON_BUTTONS.MUTE_PLAYER] = config
+			List[ConstantsService.PERSON_BUTTONS.MUTE_PLAYER] = Data
 		else
-			table.insert(List, config)
+			table.insert(List, Data)
 		end
-		local config1 = {
+		local Data1 = {
 			isBuilderIcon = true,
 			id = ConstantsService.PERSON_BUTTONS.BLOCK_PLAYER,
 			text = if UseSignalStateResult2 then UseLocalizationResult.unblock else nil,
@@ -131,11 +140,11 @@ return function(UserId, Enabled)
 		}
 		
 		if GetFFlagAddPeoplePageCardLayoutFunction() then
-			List[ConstantsService.PERSON_BUTTONS.BLOCK_PLAYER] = config1
+			List[ConstantsService.PERSON_BUTTONS.BLOCK_PLAYER] = Data1
 		else
-			table.insert(List, config1)
+			table.insert(List, Data1)
 		end
-		local config2 = {
+		local Data2 = {
 			layoutOrder = 60,
 			isBuilderIcon = true,
 			id = ConstantsService.PERSON_BUTTONS.ADD_FRIEND,
@@ -158,11 +167,11 @@ return function(UserId, Enabled)
 		}
 		
 		if GetFFlagAddPeoplePageCardLayoutFunction() then
-			List[ConstantsService.PERSON_BUTTONS.ADD_FRIEND] = config2
+			List[ConstantsService.PERSON_BUTTONS.ADD_FRIEND] = Data2
 		else
-			table.insert(List, config2)
+			table.insert(List, Data2)
 		end
-		local config3 = {
+		local Data3 = {
 			isBuilderIcon = true,
 			id = ConstantsService.PERSON_BUTTONS.REPORT_PLAYER,
 			onIcon = if FFlagStandardizeSafetyIcon then ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.REPORT_PLAYER_FLAG else ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.REPORT_PLAYER_NEW,
@@ -180,11 +189,11 @@ return function(UserId, Enabled)
 		}
 		
 		if GetFFlagAddPeoplePageCardLayoutFunction() then
-			List[ConstantsService.PERSON_BUTTONS.REPORT_PLAYER] = config3
+			List[ConstantsService.PERSON_BUTTONS.REPORT_PLAYER] = Data3
 		else
-			table.insert(List, config3)
+			table.insert(List, Data3)
 		end
-		local config11 = {
+		local Data11 = {
 			layoutOrder = 20,
 			isBuilderIcon = true,
 			id = ConstantsService.PERSON_BUTTONS.INSPECT,
@@ -212,11 +221,11 @@ return function(UserId, Enabled)
 		}
 		
 		if GetFFlagAddPeoplePageCardLayoutFunction() then
-			List[ConstantsService.PERSON_BUTTONS.INSPECT] = config11
+			List[ConstantsService.PERSON_BUTTONS.INSPECT] = Data11
 			
 			return List
 		else
-			table.insert(List, config11)
+			table.insert(List, Data11)
 			
 			return List
 		end

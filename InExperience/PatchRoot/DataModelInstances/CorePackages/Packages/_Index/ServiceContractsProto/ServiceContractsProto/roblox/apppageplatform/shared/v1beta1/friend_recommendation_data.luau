@@ -1,13 +1,16 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
-local t = {}
+local T = {}
 local Module = {}
 Module.__index = Module
 
 function Module.new(p1)
-	-- upvalues: t (copy), Module (copy)
+	-- upvalues: T (copy), Module (copy)
 	return (setmetatable({
-		recommendation_type = if p1 == nil or p1.recommendation_type == nil then assert(t.FriendRecommendationData_RecommendationType.fromNumber(0), "Enum has no 0 default") else p1.recommendation_type,
+		recommendation_type = if p1 == nil or p1.recommendation_type == nil then assert(T.FriendRecommendationData_RecommendationType.fromNumber(0), "Enum has no 0 default") else p1.recommendation_type,
 		context_type = if p1 == nil or p1.context_type == nil then nil else p1.context_type,
 		mutual_friends_count = if p1 == nil or p1.mutual_friends_count == nil then nil else p1.mutual_friends_count,
 		contact_name = if p1 == nil or p1.contact_name == nil then nil else p1.contact_name,
@@ -17,13 +20,13 @@ function Module.new(p1)
 end
 
 function Module:encode()
-	-- upvalues: t (copy), ProtoModule (copy)
+	-- upvalues: T (copy), ProtoModule (copy)
 	local Buf = buffer.create(0)
 	local Count = 0
 	
-	if self.recommendation_type ~= nil and (self.recommendation_type ~= nil and self.recommendation_type ~= 0 or self.recommendation_type ~= t.FriendRecommendationData_RecommendationType.fromNumber(0)) then
+	if self.recommendation_type ~= nil and (self.recommendation_type ~= nil and self.recommendation_type ~= 0 or self.recommendation_type ~= T.FriendRecommendationData_RecommendationType.fromNumber(0)) then
 		local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.varint)
-		Buf, Count = ProtoModule.writeVarInt(WriteTagResult, WriteTagResult2, t.FriendRecommendationData_RecommendationType.toNumber(self.recommendation_type))
+		Buf, Count = ProtoModule.writeVarInt(WriteTagResult, WriteTagResult2, T.FriendRecommendationData_RecommendationType.toNumber(self.recommendation_type))
 	end
 	if self.context_type ~= nil then
 		local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
@@ -52,51 +55,51 @@ function Module:encode()
 end
 
 function Module.decode(Buf)
-	-- upvalues: Module (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v19 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
 				local VarIntI32
-				VarIntI32, v19 = ProtoModule.readVarIntI32(Buf, v1)
-				NewModule.recommendation_type = t.FriendRecommendationData_RecommendationType.fromNumber(VarIntI32) or VarIntI32
+				VarIntI32, A = ProtoModule.readVarIntI32(Buf, A)
+				NewModule.recommendation_type = T.FriendRecommendationData_RecommendationType.fromNumber(VarIntI32) or VarIntI32
 			elseif Tag == 3 then
-				NewModule.mutual_friends_count, v19 = ProtoModule.readVarIntI32(Buf, v1)
+				NewModule.mutual_friends_count, A = ProtoModule.readVarIntI32(Buf, A)
 			else
 				local _
-				_, v19 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.context_type = buffer.tostring(Buffer1)
 			elseif Tag == 4 then
 				local Buffer2
-				Buffer2, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.contact_name = buffer.tostring(Buffer2)
 			elseif Tag == 5 then
 				local Buffer3
-				Buffer3, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.avatar_thumbnail_url = buffer.tostring(Buffer3)
 			elseif Tag == 6 then
 				local Buffer4
-				Buffer4, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.headshot_thumbnail_url = buffer.tostring(Buffer4)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v19 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v19 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -105,39 +108,39 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	-- upvalues: t (copy)
-	local t1 = {}
+	-- upvalues: T (copy)
+	local T1 = {}
 	
-	if self.recommendation_type ~= nil and (self.recommendation_type ~= nil and self.recommendation_type ~= 0 or self.recommendation_type ~= t.FriendRecommendationData_RecommendationType.fromNumber(0)) then
-		t1.recommendationType = if typeof(self.recommendation_type) == "number" then self.recommendation_type else t.FriendRecommendationData_RecommendationType.toNumber(self.recommendation_type)
+	if self.recommendation_type ~= nil and (self.recommendation_type ~= nil and self.recommendation_type ~= 0 or self.recommendation_type ~= T.FriendRecommendationData_RecommendationType.fromNumber(0)) then
+		T1.recommendationType = if typeof(self.recommendation_type) == "number" then self.recommendation_type else T.FriendRecommendationData_RecommendationType.toNumber(self.recommendation_type)
 	end
 	if self.context_type ~= nil then
-		t1.contextType = self.context_type
+		T1.contextType = self.context_type
 	end
 	if self.mutual_friends_count ~= nil then
-		t1.mutualFriendsCount = self.mutual_friends_count
+		T1.mutualFriendsCount = self.mutual_friends_count
 	end
 	if self.contact_name ~= nil then
-		t1.contactName = self.contact_name
+		T1.contactName = self.contact_name
 	end
 	if self.avatar_thumbnail_url ~= nil then
-		t1.avatarThumbnailUrl = self.avatar_thumbnail_url
+		T1.avatarThumbnailUrl = self.avatar_thumbnail_url
 	end
 	if self.headshot_thumbnail_url ~= nil then
-		t1.headshotThumbnailUrl = self.headshot_thumbnail_url
+		T1.headshotThumbnailUrl = self.headshot_thumbnail_url
 	end
-	return t1
+	return T1
 end
 
 function Module:jsonDecode()
-	-- upvalues: Module (copy), t (copy)
+	-- upvalues: Module (copy), T (copy)
 	local NewModule = Module.new()
 	
 	if self.recommendation_type ~= nil then
-		NewModule.recommendation_type = (if typeof(self.recommendation_type) == "number" then t.FriendRecommendationData_RecommendationType.fromNumber(self.recommendation_type) else t.FriendRecommendationData_RecommendationType.fromName(self.recommendation_type)) or self.recommendation_type
+		NewModule.recommendation_type = (if typeof(self.recommendation_type) == "number" then T.FriendRecommendationData_RecommendationType.fromNumber(self.recommendation_type) else T.FriendRecommendationData_RecommendationType.fromName(self.recommendation_type)) or self.recommendation_type
 	end
 	if self.recommendationType ~= nil then
-		NewModule.recommendation_type = (if typeof(self.recommendationType) == "number" then t.FriendRecommendationData_RecommendationType.fromNumber(self.recommendationType) else t.FriendRecommendationData_RecommendationType.fromName(self.recommendationType)) or self.recommendationType
+		NewModule.recommendation_type = (if typeof(self.recommendationType) == "number" then T.FriendRecommendationData_RecommendationType.fromNumber(self.recommendationType) else T.FriendRecommendationData_RecommendationType.fromName(self.recommendationType)) or self.recommendationType
 	end
 	if self.context_type ~= nil then
 		NewModule.context_type = self.context_type
@@ -176,9 +179,9 @@ Module.descriptor = {
 	name = "FriendRecommendationData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.FriendRecommendationData"
 }
-t.FriendRecommendationData = Module
-TypeRegistryModule.default:register(t.FriendRecommendationData)
-t.FriendRecommendationData_RecommendationType = {
+T.FriendRecommendationData = Module
+TypeRegistryModule.default:register(T.FriendRecommendationData)
+T.FriendRecommendationData_RecommendationType = {
 	fromNumber = function(p1)
 		return if p1 == 0 then "RECOMMENDATION_TYPE_INVALID" elseif p1 == 1 then "RECOMMENDATION_TYPE_USER" elseif p1 == 2 then "RECOMMENDATION_TYPE_CONTACT" else nil
 	end,
@@ -191,6 +194,6 @@ t.FriendRecommendationData_RecommendationType = {
 }
 
 return {
-	FriendRecommendationData = t.FriendRecommendationData,
-	FriendRecommendationData_RecommendationType = t.FriendRecommendationData_RecommendationType
+	FriendRecommendationData = T.FriendRecommendationData,
+	FriendRecommendationData_RecommendationType = T.FriendRecommendationData_RecommendationType
 }

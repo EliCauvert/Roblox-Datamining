@@ -1,16 +1,19 @@
-﻿local PromiseModule = require(script:FindFirstAncestor("RobloxAppUpdate").Parent.Promise)
-local AppUpdateServiceWrapperModule = {}
-AppUpdateServiceWrapperModule.__index = AppUpdateServiceWrapperModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
 
-function AppUpdateServiceWrapperModule.new(_appUpdate)
-	-- upvalues: AppUpdateServiceWrapperModule (copy)
-	local config = { _appUpdate = _appUpdate }
-	setmetatable(config, AppUpdateServiceWrapperModule)
+local PromiseModule = require(script:FindFirstAncestor("RobloxAppUpdate").Parent.Promise)
+local Module = {}
+Module.__index = Module
+
+function Module.new(_appUpdate)
+	-- upvalues: Module (copy)
+	local Data = { _appUpdate = _appUpdate }
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function AppUpdateServiceWrapperModule.checkForUpdate(p1)
+function Module.checkForUpdate(p1)
 	-- upvalues: PromiseModule (copy)
 	return PromiseModule.new(function(Callback: (any) -> (), _)
 		-- upvalues: p1 (copy)
@@ -28,12 +31,12 @@ function AppUpdateServiceWrapperModule.checkForUpdate(p1)
 	end)
 end
 
-function AppUpdateServiceWrapperModule:performManagedUpdate()
+function Module:performManagedUpdate()
 	self._appUpdate:PerformManagedUpdate()
 end
 
-function AppUpdateServiceWrapperModule:canPerformBinaryUpdate()
+function Module:canPerformBinaryUpdate()
 	return self._appUpdate:CanPerformBinaryUpdate()
 end
 
-return AppUpdateServiceWrapperModule
+return Module

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -25,11 +28,11 @@ local ContextActionsBinderModule = require(Connection.ContextActionsBinder)
 local WithLayoutValuesFunction = require(Connection.LayoutValues).WithLayoutValues
 local FFlagPlayerListFixPlatformLeaderboardSizing = PlayerListModule.Flags.FFlagPlayerListFixPlatformLeaderboardSizing
 local FFlagPlayerListTwoTabsOnLegacy = PlayerListModule.Flags.FFlagPlayerListTwoTabsOnLegacy
-local config = { dampingRatio = 1, frequency = 7 }
+local Config = { dampingRatio = 1, frequency = 7 }
 local Signal = if FFlagPlayerListFixPlatformLeaderboardSizing and FFlagPlayerListTwoTabsOnLegacy then SignalsModule.createSignal(false) else nil
 local PlayerListApp = RoactModule.PureComponent:extend("PlayerListApp")
 
-local function _(List): boolean
+local function shouldShowNeutralTeam(List): boolean
 	for _, Player in ipairs(List) do
 		if Player.Team == nil then
 			return true
@@ -39,20 +42,20 @@ local function _(List): boolean
 end
 
 local function getTeamCount(Teams, Players): number
-	local t = {}
+	local T = {}
 	local Count = 0
 	
-	for _, team in pairs(Teams) do
-		if not t[team.TeamColor.Number] then
-			t[team.TeamColor.Number] = true
+	for _, Team in pairs(Teams) do
+		if not T[Team.TeamColor.Number] then
+			T[Team.TeamColor.Number] = true
 			Count += 1
 		end
 	end
 	if Count > 0 then
 		local Flag = false
 		
-		for _, player in ipairs(Players) do
-			if player.Team == nil then
+		for _, Player in ipairs(Players) do
+			if Player.Team == nil then
 				Flag = true
 				break
 			end
@@ -67,7 +70,9 @@ end
 function PlayerListApp.init(p1)
 	-- upvalues: RoactModule (copy), OtterModule (copy), SignalsModule (copy), DisplayModule (copy)
 	p1.state = { visible = true }
-	p1.positionOffset, p1.updatePositionOffset = RoactModule.createBinding(UDim2.new(0, 0, 0, 0))
+	local Binding, Binding2 = RoactModule.createBinding(UDim2.new(0, 0, 0, 0))
+	p1.positionOffset = Binding
+	p1.updatePositionOffset = Binding2
 	p1.positionMotor = OtterModule.createSingleMotor(0)
 	p1.positionMotor:onStep(function(XScale)
 		-- upvalues: p1 (copy)
@@ -89,102 +94,106 @@ end
 
 function PlayerListApp.render(p1)
 	-- upvalues: RoactModule (copy), ContextActionsBinderModule (copy), EventConnectionsModule (copy), WithLayoutValuesFunction (copy), StatsUtilsModule (copy), FFlagPlayerListFixPlatformLeaderboardSizing (copy), Constants (copy), Players (copy), getTeamCount (copy), PlayerEntryContainerModule (copy), PlayerListDisplayContainerModule (copy), TenFootSideBarModule (copy)
-	return if p1.state.visible then WithLayoutValuesFunction(function(Frame)
-		-- upvalues: p1 (copy), StatsUtilsModule (upval), FFlagPlayerListFixPlatformLeaderboardSizing (upval), Constants (upval), Players (upval), getTeamCount (upval), RoactModule (upval), PlayerEntryContainerModule (upval), PlayerListDisplayContainerModule (upval), EventConnectionsModule (upval), ContextActionsBinderModule (upval), TenFootSideBarModule (upval)
-		local ContainerPosition = Frame.ContainerPosition
-		local ContainerSize = Frame.ContainerSize
-		local AnchorPoint = Frame.AnchorPoint
-		
-		if not Frame.IsTenFoot and p1.props.displayOptions.performanceStatsVisible then
-			ContainerPosition += UDim2.fromOffset(0, StatsUtilsModule.ButtonHeight)
-		end
-		local NewContainerPosition = ContainerPosition + UDim2.fromOffset(0, Frame.TopBarOffset * p1.state.UiScale)
-		local Smallest = math.min(p1.props.gameStatsCount, if p1.props.displayOptions.isSmallTouchDevice then Frame.MaxLeaderstatsSmallScreen else Frame.MaxLeaderstats)
-		
-		if Smallest > 0 then
-			ContainerSize += UDim2.new(0, (Frame.StatEntrySizeX + Frame.EntryPadding) * Smallest, 0, 0)
-		end
-		local EntrySizeX = nil
-		if Frame.IsTenFoot then
-			EntrySizeX = Frame.EntrySizeX
-		else
-			EntrySizeX = Frame.EntryBaseSizeX + math.min(4, Smallest) * Frame.EntrySizeIncreasePerStat
-			local NewContainerSize = ContainerSize + UDim2.new(0, Frame.ExtraContainerPadding, 0, 0)
+	if p1.state.visible then
+		return WithLayoutValuesFunction(function(Frame)
+			-- upvalues: p1 (copy), StatsUtilsModule (upval), FFlagPlayerListFixPlatformLeaderboardSizing (upval), Constants (upval), Players (upval), getTeamCount (upval), RoactModule (upval), PlayerEntryContainerModule (upval), PlayerListDisplayContainerModule (upval), EventConnectionsModule (upval), ContextActionsBinderModule (upval), TenFootSideBarModule (upval)
+			local ContainerPosition = Frame.ContainerPosition
+			local ContainerSize = Frame.ContainerSize
+			local AnchorPoint = Frame.AnchorPoint
+			
+			if not Frame.IsTenFoot and p1.props.displayOptions.performanceStatsVisible then
+				ContainerPosition += UDim2.fromOffset(0, StatsUtilsModule.ButtonHeight)
+			end
+			local NewContainerPosition = ContainerPosition + UDim2.fromOffset(0, Frame.TopBarOffset * p1.state.UiScale)
+			local Smallest = math.min(p1.props.gameStatsCount, if p1.props.displayOptions.isSmallTouchDevice then Frame.MaxLeaderstatsSmallScreen else Frame.MaxLeaderstats)
+			
+			if Smallest > 0 then
+				ContainerSize += UDim2.new(0, (Frame.StatEntrySizeX + Frame.EntryPadding) * Smallest, 0, 0)
+			end
+			local EntrySizeX = nil
+			if Frame.IsTenFoot then
+				EntrySizeX = Frame.EntrySizeX
+			else
+				EntrySizeX = Frame.EntryBaseSizeX + math.min(4, Smallest) * Frame.EntrySizeIncreasePerStat
+				local NewContainerSize = ContainerSize + UDim2.new(0, Frame.ExtraContainerPadding, 0, 0)
+				
+				if FFlagPlayerListFixPlatformLeaderboardSizing and p1.props.hasPlatformLeaderboard then
+					EntrySizeX = math.max(EntrySizeX, Constants.PLATFORM_PANEL_WIDTH - NewContainerSize.X.Offset)
+				end
+				local NewOffset = NewContainerSize.X.Offset + Frame.ContainerPadding * 2 + (Frame.PlayerDropDownSizeX + Frame.PlayerDropDownOffset)
+				
+				if p1.props.screenSizeX - NewOffset < EntrySizeX then
+					EntrySizeX = p1.props.screenSizeX - NewOffset
+				end
+				ContainerSize = NewContainerSize + UDim2.new(0, EntrySizeX, 0, 0)
+			end
+			local NewMaxPlayers = if Players.MaxPlayers >= 6 and Players.MaxPlayers <= 12 then Players.MaxPlayers * 26 + getTeamCount(p1.props.teams, p1.props.players) * 20 else math.huge
+			local ZeroVector = Vector2.zero
 			
 			if FFlagPlayerListFixPlatformLeaderboardSizing and p1.props.hasPlatformLeaderboard then
-				EntrySizeX = math.max(EntrySizeX, Constants.PLATFORM_PANEL_WIDTH - NewContainerSize.X.Offset)
+				ZeroVector = Vector2.new(math.min(Constants.PLATFORM_PANEL_WIDTH, ContainerSize.X.Offset), Constants.LEGACY_PLATFORM_PANEL_MIN_HEIGHT)
+				NewMaxPlayers = math.max(NewMaxPlayers, ZeroVector.Y)
 			end
-			local NewOffset = NewContainerSize.X.Offset + Frame.ContainerPadding * 2 + (Frame.PlayerDropDownSizeX + Frame.PlayerDropDownOffset)
+			local T = {}
 			
-			if p1.props.screenSizeX - NewOffset < EntrySizeX then
-				EntrySizeX = p1.props.screenSizeX - NewOffset
-			end
-			ContainerSize = NewContainerSize + UDim2.new(0, EntrySizeX, 0, 0)
-		end
-		local NewMaxPlayers = if Players.MaxPlayers >= 6 and Players.MaxPlayers <= 12 then Players.MaxPlayers * 26 + getTeamCount(p1.props.teams, p1.props.players) * 20 else 1e999
-		local ZeroVector = Vector2.zero
-		
-		if FFlagPlayerListFixPlatformLeaderboardSizing and p1.props.hasPlatformLeaderboard then
-			ZeroVector = Vector2.new(math.min(Constants.PLATFORM_PANEL_WIDTH, ContainerSize.X.Offset), Constants.LEGACY_PLATFORM_PANEL_MIN_HEIGHT)
-			NewMaxPlayers = math.max(NewMaxPlayers, ZeroVector.Y)
-		end
-		local t = {}
-		
-		if Frame.IsTenFoot then
-			for _, player in ipairs(p1.props.players) do
-				if player == Players.LocalPlayer then
-					t.TitlePlayerEntry = RoactModule.createElement("Frame", {
-						BackgroundTransparency = 1,
-						Position = UDim2.fromOffset(0, 0),
-						Size = UDim2.new(1, Frame.EntryXOffset, 0, Frame.PlayerEntrySizeY)
-					}, {
-						PlayerEntry = RoactModule.createElement(PlayerEntryContainerModule, {
-							titlePlayerEntry = true,
-							entrySizeX = EntrySizeX,
-							player = player,
-							playerIconInfo = p1.props.playerIconInfo[player.UserId],
-							playerRelationship = p1.props.playerRelationship[player.UserId]
+			if Frame.IsTenFoot then
+				for _, Player in ipairs(p1.props.players) do
+					if Player == Players.LocalPlayer then
+						T.TitlePlayerEntry = RoactModule.createElement("Frame", {
+							BackgroundTransparency = 1,
+							Position = UDim2.fromOffset(0, 0),
+							Size = UDim2.new(1, Frame.EntryXOffset, 0, Frame.PlayerEntrySizeY)
+						}, {
+							PlayerEntry = RoactModule.createElement(PlayerEntryContainerModule, {
+								titlePlayerEntry = true,
+								entrySizeX = EntrySizeX,
+								player = Player,
+								playerIconInfo = p1.props.playerIconInfo[Player.UserId],
+								playerRelationship = p1.props.playerRelationship[Player.UserId]
+							})
 						})
-					})
-					break
+						break
+					end
 				end
 			end
-		end
-		t.PlayerScrollList = RoactModule.createElement(PlayerListDisplayContainerModule, {
-			screenSizeY = p1.props.screenSizeY,
-			entrySize = EntrySizeX,
-			isVisible = p1.state.visible
-		})
-		t.EventConnections = RoactModule.createElement(EventConnectionsModule)
-		t.ContextActionsBindings = RoactModule.createElement(ContextActionsBinderModule)
-		
-		if p1.props.displayOptions.isTenFootInterface then
-			t.TenFootSideBar = RoactModule.createElement(TenFootSideBarModule)
-		end
-		return RoactModule.createElement("Frame", {
-			Position = NewContainerPosition,
-			AnchorPoint = AnchorPoint,
-			Size = ContainerSize,
-			BackgroundTransparency = 1,
-			Visible = p1.state.visible,
-			ZIndex = if Frame.IsTenFoot then 2 else 1,
-			AutoLocalize = false,
-			[RoactModule.Ref] = p1.rootRef
-		}, {
-			OffsetFrame = RoactModule.createElement("Frame", {
+			T.PlayerScrollList = RoactModule.createElement(PlayerListDisplayContainerModule, {
+				screenSizeY = p1.props.screenSizeY,
+				entrySize = EntrySizeX,
+				isVisible = p1.state.visible
+			})
+			T.EventConnections = RoactModule.createElement(EventConnectionsModule)
+			T.ContextActionsBindings = RoactModule.createElement(ContextActionsBinderModule)
+			
+			if p1.props.displayOptions.isTenFootInterface then
+				T.TenFootSideBar = RoactModule.createElement(TenFootSideBarModule)
+			end
+			return RoactModule.createElement("Frame", {
+				Position = NewContainerPosition,
+				AnchorPoint = AnchorPoint,
+				Size = ContainerSize,
 				BackgroundTransparency = 1,
-				Size = UDim2.new(1, 0, 1, 0),
-				Position = p1.positionOffset
-			}, t),
-			UISizeConstraint = RoactModule.createElement("UISizeConstraint", {
-				MinSize = ZeroVector,
-				MaxSize = Vector2.new(1e999, NewMaxPlayers)
-			}) or nil
+				Visible = p1.state.visible,
+				ZIndex = if Frame.IsTenFoot then 2 else 1,
+				AutoLocalize = false,
+				[RoactModule.Ref] = p1.rootRef
+			}, {
+				OffsetFrame = RoactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					Size = UDim2.new(1, 0, 1, 0),
+					Position = p1.positionOffset
+				}, T),
+				UISizeConstraint = RoactModule.createElement("UISizeConstraint", {
+					MinSize = ZeroVector,
+					MaxSize = Vector2.new(math.huge, NewMaxPlayers)
+				}) or nil
+			})
+		end)
+	else
+		return RoactModule.createFragment({
+			RoactModule.createElement(ContextActionsBinderModule),
+			RoactModule.createElement(EventConnectionsModule)
 		})
-	end) else RoactModule.createFragment({
-		RoactModule.createElement(ContextActionsBinderModule),
-		RoactModule.createElement(EventConnectionsModule)
-	})
+	end
 end
 
 function PlayerListApp.didMount(p2)
@@ -192,7 +201,7 @@ function PlayerListApp.didMount(p2)
 end
 
 function PlayerListApp.didUpdate(p2, p3, _)
-	-- upvalues: OtterModule (copy), config (copy)
+	-- upvalues: OtterModule (copy), Config (copy)
 	if p2.props.displayOptions.isVisible ~= p3.displayOptions.isVisible then
 		if p2.props.displayOptions.isTenFootInterface then
 			p2:setState({ visible = p2.props.displayOptions.isVisible })
@@ -203,11 +212,9 @@ function PlayerListApp.didUpdate(p2, p3, _)
 			p2:setState({ visible = true })
 			p2.positionMotor:setGoal(OtterModule.instant(0.2))
 			p2.positionMotor:step(0)
-			p2.positionMotor:setGoal(OtterModule.spring(0, config))
-			
-			return
+			p2.positionMotor:setGoal(OtterModule.spring(0, Config))
 		else
-			p2.positionMotor:setGoal(OtterModule.spring(1.1, config))
+			p2.positionMotor:setGoal(OtterModule.spring(1.1, Config))
 		end
 	end
 end

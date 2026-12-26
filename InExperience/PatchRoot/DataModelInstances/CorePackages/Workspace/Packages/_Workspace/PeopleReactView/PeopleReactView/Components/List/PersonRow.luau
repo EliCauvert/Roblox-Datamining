@@ -1,10 +1,15 @@
-﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
+
+local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local FFlagPeopleTabUseProfileFrameThumbnailModule = require(PeopleReactView.Flags.FFlagPeopleTabUseProfileFrameThumbnail)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local PeopleServiceModule = require(Parent.PeopleService)
+local SignalsReactModule = require(Parent.SignalsReact)
 local UserProfilesModule = require(Parent.UserProfiles)
+local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local Avatar = FoundationModule.Avatar
 local Icon = FoundationModule.Icon
@@ -14,8 +19,8 @@ local InputSize = FoundationModule.Enums.InputSize
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local UseSignalBindingFunction = require(Parent.SignalsReact).useSignalBinding
-local UseDeviceOrientationFunction = require(Parent.RobloxAppHooks).useDeviceOrientation
+local UseSignalBindingFunction = SignalsReactModule.useSignalBinding
+local UseDeviceOrientationFunction = RobloxAppHooksModule.useDeviceOrientation
 local UseIsRobloxSubscriberFunction = UserProfilesModule.Hooks.useIsRobloxSubscriber
 local UseInExperienceCombinedNameModule = require(PeopleReactView.Hooks.useInExperienceCombinedName)
 local PlatformNameModule = require(PeopleReactView.Components.Buttons.PlatformName)
@@ -30,8 +35,9 @@ local GetFFlagAddPeoplePageCardLayoutFunction = PeopleServiceModule.getService("
 return function(p1)
 	-- upvalues: UseTokensFunction (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), ReactModule (copy), PeoplePageLayoutContextModule (copy), FFlagPeopleListButtonOverflowModule (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), PeopleServiceModule (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), UseInExperienceCombinedNameModule (copy), UseSignalBindingFunction (copy), Avatar (copy), InputSize (copy), FFlagPeopleTabUseProfileFrameThumbnailModule (copy), Text (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), PlayerListRefactorUsernameFormatting (copy), FormatUsernameFunction (copy), PersonButtonRowModule (copy), PlatformNameModule (copy)
 	local UseTokensResult = UseTokensFunction()
+	local IsUseDeviceOrientationResultMatch = UseDeviceOrientationFunction() == RobloxAppEnumsModule.DeviceOrientationMode.Portrait
 	local UseContextResult = ReactModule.useContext(PeoplePageLayoutContextModule)
-	local IsUseDeviceOrientationResultMatch = UseDeviceOrientationFunction() == RobloxAppEnumsModule.DeviceOrientationMode.Portrait or FFlagPeopleListButtonOverflowModule and UseContextResult.isCompact
+	local IsUseDeviceOrientationResultMatch1 = IsUseDeviceOrientationResultMatch or FFlagPeopleListButtonOverflowModule and UseContextResult.isCompact
 	local UseIsRobloxSubscriberResult = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberFunction((tostring(p1.person.UserId))) else nil
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function(Current)
@@ -76,30 +82,30 @@ return function(p1)
 	return ReactModule.createElement(View, {
 		tag = {
 			["padding-small row bg-surface-200 radius-medium"] = true,
-			["size-full-2600 gap-medium"] = IsUseDeviceOrientationResultMatch,
-			["size-full-1500"] = not IsUseDeviceOrientationResultMatch
+			["size-full-2600 gap-medium"] = IsUseDeviceOrientationResultMatch1,
+			["size-full-1500"] = not IsUseDeviceOrientationResultMatch1
 		},
 		LayoutOrder = p1.layoutOrder,
 		ref = UseResult
 	}, {
-		PortraitAvatar = IsUseDeviceOrientationResultMatch and Element or nil,
+		PortraitAvatar = IsUseDeviceOrientationResultMatch1 and Element or nil,
 		RowContent = ReactModule.createElement(View, {
 			LayoutOrder = 2,
 			tag = {
 				["gap-medium size-full align-y-center text-no-wrap"] = true,
-				["flex-between row"] = not IsUseDeviceOrientationResultMatch,
-				col = IsUseDeviceOrientationResultMatch
+				["flex-between row"] = not IsUseDeviceOrientationResultMatch1,
+				col = IsUseDeviceOrientationResultMatch1
 			}
 		}, {
 			LeftContent = ReactModule.createElement(View, {
 				LayoutOrder = 1,
 				tag = {
 					["row gap-medium align-y-center text-no-wrap"] = true,
-					["size-full-0 auto-y"] = IsUseDeviceOrientationResultMatch,
-					["size-0-full auto-x"] = not IsUseDeviceOrientationResultMatch
+					["size-full-0 auto-y"] = IsUseDeviceOrientationResultMatch1,
+					["size-0-full auto-x"] = not IsUseDeviceOrientationResultMatch1
 				}
 			}, {
-				Avatar = if IsUseDeviceOrientationResultMatch then nil else Element or nil,
+				Avatar = if IsUseDeviceOrientationResultMatch1 then nil else Element or nil,
 				NameContainer = ReactModule.createElement(View, {
 					tag = "col gap-small auto-xy flex-evenly",
 					LayoutOrder = 2

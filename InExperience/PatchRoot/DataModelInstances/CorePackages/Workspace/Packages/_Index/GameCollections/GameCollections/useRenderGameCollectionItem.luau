@@ -1,4 +1,7 @@
-﻿local GameCollections = script:FindFirstAncestor("GameCollections")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
+
+local GameCollections = script:FindFirstAncestor("GameCollections")
 local Parent = GameCollections.Parent
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
@@ -13,6 +16,7 @@ local UseTriggerGameTileFeedbackCallbacksModule = require(GameCollections.useTri
 local UseTriggerFeedbackFunction = require(Parent.InteractionFeedback).useTriggerFeedback
 local SeeAllTileModule = require(GameCollections.SeeAllTile)
 local UseNavigateToGameDetailsFunction = require(Parent.GameTile).useNavigateToGameDetails
+local GameCollectionItemTypes = require(Parent.DiscoveryTypes).GameCollectionItemTypes
 local _ = require(Parent.HoldToPlay)
 local _ = require(Parent.VideoUtils)
 local FFlagLuaAppContinueSortInstantPlay = require(Parent.SharedFlags).FFlagLuaAppContinueSortInstantPlay
@@ -23,7 +27,7 @@ local FFlagLuaAppEnableNxMRoduxApportioning = require(Parent.SharedFlags).FFlagL
 local FFlagLuaAppUsePrevalidatedVideoGamePlayability = require(Parent.SharedFlags).FFlagLuaAppUsePrevalidatedVideoGamePlayability
 local FFlagLuaAppSduiGameTileInteractionFeedback = require(Parent.SharedFlags).FFlagLuaAppSduiGameTileInteractionFeedback
 local FFlagLuaAppNonSduiStandardTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiStandardTileIarcRatingIcon
-local GameCollectionItemType = require(Parent.DiscoveryTypes).GameCollectionItemTypes.GameCollectionItemType
+local GameCollectionItemType = GameCollectionItemTypes.GameCollectionItemType
 
 return function(PlayerCountStyle, IsSponsoredFooterAllowed, GameTileLayoutType1, FriendFooterEnabled, ShowFriendActivity, ImpressionsTag, p1, ReportGameDetailOpened, ReportExperienceLaunched, LaunchExperienceEventContext, ReferralSource, Source, OnActivated, TopicId, Index, HideGameStats, PlayButtonStyle, IsContained, HideTitle, HideMetadata, OnSelectionGained, OnSelectionLost, Callback, TextSizeOffset: number, ContentTextLineCount, UseExperienceTileMetadata, ForceHideAgeRatings, VideoAnalytics, OnPeekViewClosed, p2, EnableExplicitFeedback, p3, SetGameHidden, AppPage, SponsoredUserCohort, EnableSponsoredFeedback, EnableReportAd, p4, MaxItemIndex, IsSponsoredRatingFooterAllowed, _, _, _, CompactMetadataFormat, p5, p6, VideoPlaybackContext, p7, p8, p9)
 	-- upvalues: UsePreferredInputFunction (copy), UseNavigateToGameDetailsFunction (copy), FFlagLuaAppSduiGameTileInteractionFeedback (copy), UseTriggerFeedbackFunction (copy), UseTriggerGameTileFeedbackCallbacksModule (copy), ResponsiveModule (copy), FFlagLuaAppContinueSortInstantPlay (copy), UseBreakpointXOrSmallerFunction (copy), FFlagLuaAppNarrowTileHideRating (copy), FFlagLuaAppNarrowTileHidePlayerCount (copy), GameTileConstants (copy), GameTileLayoutType (copy), ReactModule (copy), SeeAllTileModule (copy), GameCollectionItemType (copy), FFlagLuaAppEnableReportExperience (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), GetTileBadgeByPositionConfigFromEntryFunction (copy), AppGameTile (copy), FFlagLuaAppNonSduiStandardTileIarcRatingIcon (copy), FFlagLuaAppUsePrevalidatedVideoGamePlayability (copy)

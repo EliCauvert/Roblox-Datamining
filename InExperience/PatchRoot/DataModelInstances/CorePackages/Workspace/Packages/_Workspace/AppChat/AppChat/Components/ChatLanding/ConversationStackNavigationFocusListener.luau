@@ -1,29 +1,34 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local EnumScreensModule = require(AppChat.EnumScreens)
 local Parent = AppChat.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local InputHandlersModule = require(Parent.InputHandlers)
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
+local RoactUtilsModule = require(Parent.RoactUtils)
+local SquadExternalContractProviderModule = require(Parent.SquadsCore.SquadExternalContractProvider)
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local GetFirstFocusableDescendantFunction = FocusNavigationUtilsModule.getFirstFocusableDescendant
 local FlushPendingActivationOnFocusFunction = FocusNavigationUtilsModule.flushPendingActivationOnFocus
 local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local FFlagAppChatDebounceConversationFocusActivationModule = require(AppChat.Flags.FFlagAppChatDebounceConversationFocusActivation)
-local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
+local SquadExternalContractContext = SquadExternalContractProviderModule.SquadExternalContractContext
 local SquadPromptType = require(Parent.SquadsCore.Enums).SquadPromptType
 local LeaveSquadFunction = require(Parent.SquadsCore.Thunks).leaveSquad
 local UseCurrentSquadParentChannelIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadParentChannelId
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
-local config = {
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local Map = {
 	[Enum.KeyCode.ButtonX] = FocusNavigationEventNameEnum.SquadJoin,
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), ReactFocusNavigationModule (copy), SquadExternalContractContext (copy), UseCurrentSquadParentChannelIdFunction (copy), FFlagAppChatConsoleFocusFixesModule (copy), GetFirstFocusableDescendantFunction (copy), EnumScreensModule (copy), LeaveSquadFunction (copy), SquadPromptType (copy), FFlagAppChatDebounceConversationFocusActivationModule (copy), FlushPendingActivationOnFocusFunction (copy), MutedErrorFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), config (copy)
+	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), ReactFocusNavigationModule (copy), SquadExternalContractContext (copy), UseCurrentSquadParentChannelIdFunction (copy), FFlagAppChatConsoleFocusFixesModule (copy), GetFirstFocusableDescendantFunction (copy), EnumScreensModule (copy), LeaveSquadFunction (copy), SquadPromptType (copy), FFlagAppChatDebounceConversationFocusActivationModule (copy), FlushPendingActivationOnFocusFunction (copy), MutedErrorFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), Map (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseContextResult = ReactModule.useContext(ReactFocusNavigationModule.FocusNavigationContext)
 	local UseContextResult1 = ReactModule.useContext(SquadExternalContractContext)
@@ -60,8 +65,6 @@ return function(p1)
 			-- upvalues: UseCurrentSquadParentChannelIdResult (upval), p1 (upval), EnumScreensModule (upval), UseDispatchResult (upval), LeaveSquadFunction (upval), SquadPromptType (upval), UseContextResult1 (upval)
 			if UseCurrentSquadParentChannelIdResult == nil or UseCurrentSquadParentChannelIdResult == ConversationId then
 				p1.navigation.navigate(EnumScreensModule.SquadLobby, { conversationId = ConversationId })
-				
-				return
 			else
 				UseDispatchResult(LeaveSquadFunction(SquadPromptType.JoinAnotherSquad, UseContextResult1.setSquadPrompt, function()
 					-- upvalues: p1 (upval), EnumScreensModule (upval), ConversationId (copy)
@@ -91,12 +94,8 @@ return function(p1)
 				if ConversationId then
 					joinConversationSquad(ConversationId)
 					p2:cancel()
-					
-					return
 				else
 					MutedErrorFunction("ConversationStackNavigationFocusListener: Missing conversationId for ChatConversation.")
-					
-					return
 				end
 			else
 				MutedErrorFunction("ConversationStackNavigationFocusListener: Found" .. tostring(Route.routeName) .. " at root.")
@@ -109,16 +108,17 @@ return function(p1)
 		UseContextResult1.setSquadPrompt,
 		UseContextResult1.squadLocation
 	})
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseResult (copy), UseResult1 (copy)
+		return {
+			[FocusNavigationEventNameEnum.NavigateBack] = { handler = InputHandlersModule.onRelease(UseResult) },
+			[FocusNavigationEventNameEnum.SquadJoin] = { handler = InputHandlersModule.onRelease(UseResult1) }
+		}
+	end, { UseResult, UseResult1 })
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, 0, 1, 0),
-		ref = ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
-			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseResult (copy), UseResult1 (copy)
-			return {
-				[FocusNavigationEventNameEnum.NavigateBack] = { handler = InputHandlersModule.onRelease(UseResult) },
-				[FocusNavigationEventNameEnum.SquadJoin] = { handler = InputHandlersModule.onRelease(UseResult1) }
-			}
-		end, { UseResult, UseResult1 }), (ReactFocusNavigationModule.useEventMap(config)))
+		ref = ReactFocusNavigationModule.useEventHandlerMap(UseMemoResult, (ReactFocusNavigationModule.useEventMap(Map)))
 	}, p1.children)
 end

@@ -1,32 +1,35 @@
-﻿local AssetService = game:GetService("AssetService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
+
+local AssetService = game:GetService("AssetService")
 local Players = game:GetService("Players")
 local ThumbnailingModule = require(game:GetService("CorePackages").Packages.Thumbnailing)
 local FFlagSharedMakeupThumbnailCamera = ThumbnailingModule.FFlagSharedMakeupThumbnailCamera
 local ConstantsModule = require(script.Parent.Constants)
 local _BrickColor = BrickColor.new(194)
 
-local function _(Position, p1): CFrame
+local function makeCameraCFrame(Position, p1): CFrame
 	return CFrame.lookAt(Position, Position + p1)
 end
 
-local _CFrame = CFrame.lookAt(vector.create(0, 0.09362129867076874, -15.755899429321289), vector.create(0, 0.09362129867076874, -14.755899429321289))
-local config = {
+local _CFrame = CFrame.lookAt(Vector3.new(0, 0.09362129867076874, -15.755899429321289), Vector3.new(0, 0.09362129867076874, -14.755899429321289))
+local Map = {
 	[Enum.AvatarAssetType.FaceMakeup] = _CFrame,
-	[Enum.AvatarAssetType.LipMakeup] = CFrame.lookAt(vector.create(0, -0.2991415858268738, -6.413480281829834), vector.create(0, -0.2991415858268738, -5.413480281829834)),
-	[Enum.AvatarAssetType.EyeMakeup] = CFrame.lookAt(vector.create(0, 0.10852961242198944, -9.357427597045898), vector.create(0, 0.10852961242198944, -8.357427597045898)),
-	[Enum.AvatarAssetType.EyebrowAccessory] = CFrame.lookAt(vector.create(4.592892646789551, 0.3791741728782654, -7.37427282333374), vector.create(4.046112537384033, 0.3595225214958191, -6.537227153778076)),
-	[Enum.AvatarAssetType.EyelashAccessory] = CFrame.lookAt(vector.create(4.593966007232666, 0.2791934013366699, -7.375917911529541), vector.create(4.047185897827148, 0.25954174995422363, -6.538872241973877))
+	[Enum.AvatarAssetType.LipMakeup] = CFrame.lookAt(Vector3.new(0, -0.2991415858268738, -6.413480281829834), Vector3.new(0, -0.2991415858268738, -5.413480281829834)),
+	[Enum.AvatarAssetType.EyeMakeup] = CFrame.lookAt(Vector3.new(0, 0.10852961242198944, -9.357427597045898), Vector3.new(0, 0.10852961242198944, -8.357427597045898)),
+	[Enum.AvatarAssetType.EyebrowAccessory] = CFrame.lookAt(Vector3.new(4.592892646789551, 0.3791741728782654, -7.37427282333374), Vector3.new(4.046112537384033, 0.3595225214958191, -6.537227153778076)),
+	[Enum.AvatarAssetType.EyelashAccessory] = CFrame.lookAt(Vector3.new(4.593966007232666, 0.2791934013366699, -7.375917911529541), Vector3.new(4.047185897827148, 0.25954174995422363, -6.538872241973877))
 }
-local config1 = {
+local Map1 = {
 	[Enum.AvatarAssetType.FaceMakeup] = Enum.MakeupType.Face,
 	[Enum.AvatarAssetType.LipMakeup] = Enum.MakeupType.Lip,
 	[Enum.AvatarAssetType.EyeMakeup] = Enum.MakeupType.Eye
 }
-local config2 = {
+local Map2 = {
 	[Enum.AvatarAssetType.EyebrowAccessory] = Enum.AccessoryType.Eyebrow,
 	[Enum.AvatarAssetType.EyelashAccessory] = Enum.AccessoryType.Eyelash
 }
-local config3 = {
+local Set = {
 	[Enum.AccessoryType.Hat] = true,
 	[Enum.AccessoryType.Hair] = true,
 	[Enum.AccessoryType.Face] = true,
@@ -35,17 +38,17 @@ local config3 = {
 }
 
 local function removeMatchingChildren(Parent, Callback)
-	for _, child in ipairs(Parent:GetChildren()) do
-		if Callback(child) then
-			child:Destroy()
+	for _, Child in ipairs(Parent:GetChildren()) do
+		if Callback(Child) then
+			Child:Destroy()
 		end
 	end
 end
 
 local function addAssetToDescription(Parent, Asset, AssetType)
-	-- upvalues: config1 (copy), config2 (copy), removeMatchingChildren (copy)
-	local Entry = AssetType and config1[AssetType]
-	local Entry1 = AssetType and config2[AssetType]
+	-- upvalues: Map1 (copy), Map2 (copy), removeMatchingChildren (copy)
+	local Entry = AssetType and Map1[AssetType]
+	local Entry1 = AssetType and Map2[AssetType]
 	
 	if Entry then
 		removeMatchingChildren(Parent, function(MakeupDescription)
@@ -71,7 +74,7 @@ local function addAssetToDescription(Parent, Asset, AssetType)
 	end
 end
 
-local MakeupPreviewUtils = {
+local Module = {
 	getHeadPreviewCameraData = function(Object)
 		local Head = Object:FindFirstChild("Head")
 		
@@ -82,7 +85,7 @@ local MakeupPreviewUtils = {
 		end
 	end,
 	setupMakeupThumbnailCamera = function(Object, Camera, p1): boolean
-		-- upvalues: FFlagSharedMakeupThumbnailCamera (copy), ThumbnailingModule (copy), _CFrame (copy), config (copy)
+		-- upvalues: FFlagSharedMakeupThumbnailCamera (copy), ThumbnailingModule (copy), _CFrame (copy), Map (copy)
 		local Head = Object:FindFirstChild("Head")
 		
 		if not Head or not Head:IsA("MeshPart") then
@@ -96,7 +99,7 @@ local MakeupPreviewUtils = {
 		local _CFrame1 = _CFrame
 		
 		if p1 then
-			_CFrame1 = config[p1] or _CFrame1
+			_CFrame1 = Map[p1] or _CFrame1
 		end
 		Camera.CFrame = Head.CFrame * _CFrame1
 		Camera.Focus = Head.CFrame
@@ -109,17 +112,17 @@ local MakeupPreviewUtils = {
 		return ConstantsModule.MakeupAssetTypes[p1] == true
 	end,
 	stripToHead = function(Model)
-		-- upvalues: config3 (copy)
+		-- upvalues: Set (copy)
 		local Head = Model:FindFirstChild("Head")
 		
 		if not Head then return end
-		for _, child in ipairs(Model:GetChildren()) do
-			if child:IsA("BasePart") then
-				if child ~= Head then
-					child:Destroy()
+		for _, Child in ipairs(Model:GetChildren()) do
+			if Child:IsA("BasePart") then
+				if Child ~= Head then
+					Child:Destroy()
 				end
-			elseif child:IsA("Accessory") and not config3[child.AccessoryType] then
-				child:Destroy()
+			elseif Child:IsA("Accessory") and not Set[Child.AccessoryType] then
+				Child:Destroy()
 			end
 		end
 	end,
@@ -150,13 +153,13 @@ local MakeupPreviewUtils = {
 }
 
 local function createHeadWithAsset(Parent, p2, p3, List)
-	-- upvalues: addAssetToDescription (copy), Players (copy), MakeupPreviewUtils (copy)
+	-- upvalues: addAssetToDescription (copy), Players (copy), Module (copy)
 	if p2 then
 		addAssetToDescription(Parent, p2, p3)
 	end
 	if List then
-		for _, value in ipairs(List) do
-			addAssetToDescription(Parent, value.asset, value.assetType)
+		for _, Value in ipairs(List) do
+			addAssetToDescription(Parent, Value.asset, Value.assetType)
 		end
 	end
 	local HumanoidModelFromDescriptionAsync = nil
@@ -168,8 +171,8 @@ local function createHeadWithAsset(Parent, p2, p3, List)
 		HumanoidModelFromDescriptionAsync.Parent = workspace
 		HumanoidModelFromDescriptionAsync:GetBoundingBox()
 		HumanoidModelFromDescriptionAsync.Parent = nil
-		MakeupPreviewUtils.stripToHead(HumanoidModelFromDescriptionAsync)
-		MakeupPreviewUtils.anchorRigidPreviewParts(HumanoidModelFromDescriptionAsync)
+		Module.stripToHead(HumanoidModelFromDescriptionAsync)
+		Module.anchorRigidPreviewParts(HumanoidModelFromDescriptionAsync)
 		
 		return HumanoidModelFromDescriptionAsync
 	else
@@ -177,7 +180,7 @@ local function createHeadWithAsset(Parent, p2, p3, List)
 	end
 end
 
-function MakeupPreviewUtils.createMakeupHeadPreview(p4, p5, p6)
+function Module.createMakeupHeadPreview(p4, p5, p6)
 	-- upvalues: Players (copy), createHeadWithAsset (copy)
 	local HumanoidDescription = nil
 	local LocalPlayer = Players.LocalPlayer
@@ -198,8 +201,8 @@ function MakeupPreviewUtils.createMakeupHeadPreview(p4, p5, p6)
 	return (createHeadWithAsset(HumanoidDescription, p4, p5, p6))
 end
 
-function MakeupPreviewUtils.createMakeupThumbnailPreview(p4, p5)
-	-- upvalues: addAssetToDescription (copy), Players (copy), MakeupPreviewUtils (copy), _BrickColor (copy)
+function Module.createMakeupThumbnailPreview(p4, p5)
+	-- upvalues: addAssetToDescription (copy), Players (copy), Module (copy), _BrickColor (copy)
 	local HumanoidDescription = Instance.new("HumanoidDescription")
 	HumanoidDescription.Head = 103273511207307
 	
@@ -216,8 +219,8 @@ function MakeupPreviewUtils.createMakeupThumbnailPreview(p4, p5)
 		HumanoidModelFromDescriptionAsync.Parent = workspace
 		HumanoidModelFromDescriptionAsync:GetBoundingBox()
 		HumanoidModelFromDescriptionAsync.Parent = nil
-		MakeupPreviewUtils.stripToHead(HumanoidModelFromDescriptionAsync)
-		MakeupPreviewUtils.anchorRigidPreviewParts(HumanoidModelFromDescriptionAsync)
+		Module.stripToHead(HumanoidModelFromDescriptionAsync)
+		Module.anchorRigidPreviewParts(HumanoidModelFromDescriptionAsync)
 		Object = HumanoidModelFromDescriptionAsync
 	else
 		Object = nil
@@ -238,7 +241,7 @@ function MakeupPreviewUtils.createMakeupThumbnailPreview(p4, p5)
 	return Object
 end
 
-function MakeupPreviewUtils.compositeMakeupFolder(Object, p4)
+function Module.compositeMakeupFolder(Object, p4)
 	-- upvalues: AssetService (copy)
 	local List = {}
 	
@@ -263,10 +266,10 @@ function MakeupPreviewUtils.compositeMakeupFolder(Object, p4)
 	end
 	local Size = Object1.Size
 	local _Vector2 = Vector2.new(Size.X, Size.Y)
-	local Decal1 = Instance.new("Decal")
+	local Decal = Instance.new("Decal")
 	local Flag = nil
 	
-	for _, value in ipairs({
+	for _, Value in ipairs({
 		"TextureContent",
 		"RoughnessMapContent",
 		"MetalnessMapContent",
@@ -274,8 +277,8 @@ function MakeupPreviewUtils.compositeMakeupFolder(Object, p4)
 	}) do
 		Flag = false
 		
-		for _, value1 in ipairs(List) do
-			local v1 = value1[value]
+		for _, Value1 in ipairs(List) do
+			local v1 = Value1[Value]
 			
 			if v1 and (v1.Object or v1.Uri) then
 				Flag = true
@@ -286,8 +289,8 @@ function MakeupPreviewUtils.compositeMakeupFolder(Object, p4)
 			local EditableImage = AssetService:CreateEditableImage({ Size = _Vector2 })
 			local Flag1 = false
 			
-			for _, value2 in ipairs(List) do
-				local Content1 = value2[value]
+			for _, Value2 in ipairs(List) do
+				local Content1 = Value2[Value]
 				
 				if Content1 then
 					local Object2 = Content1.Object
@@ -308,15 +311,15 @@ function MakeupPreviewUtils.compositeMakeupFolder(Object, p4)
 					end
 				end
 			end
-			Decal1[value] = Content.fromObject(EditableImage)
+			Decal[Value] = Content.fromObject(EditableImage)
 		end
 	end
 	local WrapTextureTransfer = List[1]:FindFirstChildWhichIsA("WrapTextureTransfer")
 	
 	if WrapTextureTransfer then
-		WrapTextureTransfer:Clone().Parent = Decal1
+		WrapTextureTransfer:Clone().Parent = Decal
 	end
-	return Decal1
+	return Decal
 end
 
-return MakeupPreviewUtils
+return Module

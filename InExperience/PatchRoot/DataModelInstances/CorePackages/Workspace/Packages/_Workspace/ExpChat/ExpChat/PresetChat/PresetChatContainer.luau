@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.1ms ]]
+
+local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
@@ -6,9 +9,10 @@ local ExpChatSharedModule = require(Parent.ExpChatShared)
 local FoundationModule = require(Parent.Foundation)
 local InputTypeModule = require(Parent.InputType)
 local ReactModule = require(Parent.React)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local SignalsReactModule = require(Parent.SignalsReact)
 local EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint = require(Parent.SharedFlags).EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local Text = FoundationModule.Text
 local GetPresetChatStoreModule = require(ExpChat.Stores.GetPresetChatStore)
 local GetMessagesStoreModule = require(ExpChat.Stores.GetMessagesStore)
@@ -81,13 +85,13 @@ return ReactModule.memo(function(p1)
 	})
 	local UseRefResult1 = ReactModule.useRef(nil)
 	
-	local function _(p2)
-		if p2 == nil then
+	local function isValidSelection(Current) --[[ Line: 107 | Recovered 2 calls inlined by the compiler ]]
+		if Current == nil then
 			return false
 		else
 			local Success, Result = pcall(function(): boolean
-				-- upvalues: p2 (copy)
-				return p2:IsDescendantOf(game) and p2:FindFirstAncestorOfClass("ScreenGui") ~= nil
+				-- upvalues: Current (copy)
+				return Current:IsDescendantOf(game) and Current:FindFirstAncestorOfClass("ScreenGui") ~= nil
 			end)
 			
 			return Success and Result
@@ -95,7 +99,7 @@ return ReactModule.memo(function(p1)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagExpChatPresetChatGamepadEnabledModule (upval), UseSignalStateResult4 (copy), UseRefResult (copy), InputTypeModule (upval), UserInputService (upval), UseRefResult1 (copy), GuiService (upval)
+		-- upvalues: FFlagExpChatPresetChatGamepadEnabledModule (upval), UseSignalStateResult4 (copy), UseRefResult (copy), InputTypeModule (upval), UserInputService (upval), UseRefResult1 (copy), GuiService (upval), isValidSelection (copy)
 		if FFlagExpChatPresetChatGamepadEnabledModule and not UseSignalStateResult4 then return end
 		local Current = UseRefResult.current
 		
@@ -105,24 +109,13 @@ return ReactModule.memo(function(p1)
 			UseRefResult1.current = if FFlagExpChatPresetChatGamepadEnabledModule then GuiService.SelectedCoreObject else GuiService.SelectedObject
 		end
 		task.defer(function()
-			-- upvalues: Current (copy), FFlagExpChatPresetChatGamepadEnabledModule (upval), GuiService (upval)
-			local v1 = nil
-			if Current == nil then
-				v1 = false
-			else
-				local Success, Result = pcall(function(): boolean
-					-- upvalues: Current (copy)
-					return Current:IsDescendantOf(game) and Current:FindFirstAncestorOfClass("ScreenGui") ~= nil
-				end)
-				v1 = Success and Result
-			end
-			if v1 then
+			-- upvalues: Current (copy), FFlagExpChatPresetChatGamepadEnabledModule (upval), GuiService (upval), isValidSelection (upval)
+			local IsValidSelection = isValidSelection(Current)
+			if IsValidSelection then
 				pcall(function()
 					-- upvalues: FFlagExpChatPresetChatGamepadEnabledModule (upval), GuiService (upval), Current (upval)
 					if FFlagExpChatPresetChatGamepadEnabledModule then
 						GuiService.SelectedCoreObject = Current
-						
-						return
 					else
 						GuiService.SelectedObject = Current
 					end
@@ -131,40 +124,25 @@ return ReactModule.memo(function(p1)
 		end)
 	end, if FFlagExpChatPresetChatGamepadEnabledModule then { CategoryGroupId1, UseSignalStateResult4 } else { CategoryGroupId1 })
 	ReactModule.useEffect(function()
-		-- upvalues: GetTransparencyStoreModule (upval), UseRefResult1 (copy), FFlagExpChatPresetChatGamepadEnabledModule (upval), GuiService (upval)
+		-- upvalues: GetTransparencyStoreModule (upval), UseRefResult1 (copy), FFlagExpChatPresetChatGamepadEnabledModule (upval), GuiService (upval), isValidSelection (copy)
 		local TransparencyStoreModule = GetTransparencyStoreModule(false)
 		TransparencyStoreModule.setContextMenuOpen()
 		
 		return function()
-			-- upvalues: TransparencyStoreModule (copy), UseRefResult1 (upval), FFlagExpChatPresetChatGamepadEnabledModule (upval), GuiService (upval)
+			-- upvalues: TransparencyStoreModule (copy), UseRefResult1 (upval), FFlagExpChatPresetChatGamepadEnabledModule (upval), GuiService (upval), isValidSelection (upval)
 			TransparencyStoreModule.clearContextMenuOpen()
 			local Current = UseRefResult1.current
 			pcall(function()
-				-- upvalues: Current (copy), FFlagExpChatPresetChatGamepadEnabledModule (upval), GuiService (upval)
-				local v1 = nil
-				if Current == nil then
-					v1 = false
-				else
-					local Success, Result = pcall(function(): boolean
-						-- upvalues: Current (copy)
-						return Current:IsDescendantOf(game) and Current:FindFirstAncestorOfClass("ScreenGui") ~= nil
-					end)
-					v1 = Success and Result
-				end
-				if v1 then
+				-- upvalues: Current (copy), FFlagExpChatPresetChatGamepadEnabledModule (upval), GuiService (upval), isValidSelection (upval)
+				local IsValidSelection = isValidSelection(Current)
+				if IsValidSelection then
 					if FFlagExpChatPresetChatGamepadEnabledModule then
 						GuiService.SelectedCoreObject = Current
-						
-						return
 					else
 						GuiService.SelectedObject = Current
-						
-						return
 					end
 				elseif FFlagExpChatPresetChatGamepadEnabledModule then
 					GuiService.SelectedCoreObject = nil
-					
-					return
 				else
 					GuiService.SelectedObject = nil
 				end
@@ -194,9 +172,9 @@ return ReactModule.memo(function(p1)
 	end
 	local v1 = nil
 	
-	for _, value in UseSignalStateResult1 do
-		if value.categoryGroupId == CategoryGroupId1 then
-			v1 = value
+	for _, Value in UseSignalStateResult1 do
+		if Value.categoryGroupId == CategoryGroupId1 then
+			v1 = Value
 			break
 		end
 	end
@@ -210,24 +188,24 @@ return ReactModule.memo(function(p1)
 	local NoFFlagExpChatPresetTrayPresetOnlyDisclaimerModule = not FFlagExpChatPresetTrayPresetOnlyDisclaimerModule
 	
 	if v1 then
-		for LayoutOrder, category in v1.categories do
+		for LayoutOrder, Category in v1.categories do
 			local Elements1 = {}
-			local Contents = if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint then category.contents else category.messages
-			for LayoutOrder1, content in Contents do
-				if not EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint or content.kind == "Preset" then
+			
+			for LayoutOrder1, Value in if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint then Category.contents else Category.messages do
+				if not EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint or Value.kind == "Preset" then
 					NoFFlagExpChatPresetTrayPresetOnlyDisclaimerModule = true
 				end
-				if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint and content.kind == "Emoji" then
-					Elements1["Emoji_" .. content.emoteId] = ReactModule.createElement(PresetBorderlessGridButtonModule, {
-						unicode = content.unicode,
+				if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint and Value.kind == "Emoji" then
+					Elements1["Emoji_" .. Value.emoteId] = ReactModule.createElement(PresetBorderlessGridButtonModule, {
+						unicode = Value.unicode,
 						layoutOrder = LayoutOrder1,
 						onActivated = UseOnEmojiActivatedModuleResult,
 						buttonRef = if Flag then UseRefResult else nil
 					})
 				else
-					Elements1["Msg_" .. content.presetId] = ReactModule.createElement(PresetMessageButtonModule, {
-						presetId = content.presetId,
-						text = if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint then content.text else content.value,
+					Elements1["Msg_" .. Value.presetId] = ReactModule.createElement(PresetMessageButtonModule, {
+						presetId = Value.presetId,
+						text = if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint then Value.text else Value.value,
 						layoutOrder = LayoutOrder1,
 						onActivated = UseOnPresetActivatedModuleResult,
 						buttonRef = if Flag then UseRefResult else nil
@@ -235,14 +213,14 @@ return ReactModule.memo(function(p1)
 				end
 				Flag = false
 			end
-			Elements["Category_" .. category.categoryId] = ReactModule.createElement(FoundationModule.View, {
+			Elements["Category_" .. Category.categoryId] = ReactModule.createElement(FoundationModule.View, {
 				tag = "col gap-small size-full-0 auto-y",
 				LayoutOrder = LayoutOrder
 			}, {
 				Header = ReactModule.createElement(FoundationModule.Text, {
 					LayoutOrder = 1,
 					tag = "size-full-0 auto-y text-align-x-left content-default",
-					Text = category.name or category.categoryId,
+					Text = Category.name or Category.categoryId,
 					fontStyle = FontStyle
 				}),
 				Pills = ReactModule.createElement(FoundationModule.View, {
@@ -266,7 +244,7 @@ return ReactModule.memo(function(p1)
 			})
 		end
 	end
-	local config = {
+	local Data = {
 		Layout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -274,21 +252,22 @@ return ReactModule.memo(function(p1)
 			VerticalAlignment = Enum.VerticalAlignment.Bottom
 		})
 	}
-	local v2 = #UseSignalStateResult1 > 1
-	for LayoutOrder2, value1 in UseSignalStateResult1 do
-		local CategoryGroupId2 = value1.categoryGroupId
+	local Enabled = #UseSignalStateResult1 > 1
+	
+	for LayoutOrder, Value in UseSignalStateResult1 do
+		local CategoryGroupId2 = Value.categoryGroupId
 		local IsCategoryGroupIdMatch = CategoryGroupId2 == CategoryGroupId1
-		local config1 = {
+		local Data1 = {
 			AutomaticSize = Enum.AutomaticSize.X,
 			Size = UDim2.new(0, 0, 0, 36),
-			LayoutOrder = LayoutOrder2,
-			Text = value1.name or CategoryGroupId2,
+			LayoutOrder = LayoutOrder,
+			Text = Value.name or CategoryGroupId2,
 			fontStyle = UseTokensResult.Typography.LabelMedium,
-			textStyle = if IsCategoryGroupIdMatch or not v2 then UseTokensResult.Color.Content.Emphasis else UseTokensResult.Color.Content.Muted,
+			textStyle = if IsCategoryGroupIdMatch or not Enabled then UseTokensResult.Color.Content.Emphasis else UseTokensResult.Color.Content.Muted,
 			TextXAlignment = Enum.TextXAlignment.Center,
 			TextYAlignment = Enum.TextYAlignment.Center
 		}
-		local Config = if IsCategoryGroupIdMatch and v2 then {
+		local Data2 = if IsCategoryGroupIdMatch and Enabled then {
 			Indicator = ReactModule.createElement("Frame", {
 				BorderSizePixel = 0,
 				AnchorPoint = Vector2.new(0.5, 1),
@@ -298,19 +277,17 @@ return ReactModule.memo(function(p1)
 			})
 		} else nil
 		
-		if v2 then
-			function config1.onActivated()
-				-- upvalues: FFlagExpChatPresetChatTabMemoryModule (upval), PresetChatStoreModule (copy), LayoutOrder2 (copy), UseStateResult2 (copy), CategoryGroupId2 (copy)
+		if Enabled then
+			function Data1.onActivated()
+				-- upvalues: FFlagExpChatPresetChatTabMemoryModule (upval), PresetChatStoreModule (copy), LayoutOrder (copy), UseStateResult2 (copy), CategoryGroupId2 (copy)
 				if FFlagExpChatPresetChatTabMemoryModule then
-					PresetChatStoreModule.setSelectedGroupIndex(LayoutOrder2)
-					
-					return
+					PresetChatStoreModule.setSelectedGroupIndex(LayoutOrder)
 				else
 					UseStateResult2(CategoryGroupId2)
 				end
 			end
 		end
-		config["Tab_" .. CategoryGroupId2] = ReactModule.createElement(Text, config1, Config)
+		Data["Tab_" .. CategoryGroupId2] = ReactModule.createElement(Text, Data1, Data2)
 	end
 	return ReactModule.createElement(PresetCooldownProviderModule, {}, ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
 		RootLayout = ReactModule.createElement("UIListLayout", {
@@ -339,7 +316,7 @@ return ReactModule.memo(function(p1)
 				BackgroundTransparency = 1,
 				AutomaticSize = Enum.AutomaticSize.XY,
 				Size = UDim2.fromScale(0, 0)
-			}, config),
+			}, Data),
 			KeyboardButton = if UseSignalStateResult2 and p1.shouldShowKeyboardButton then ReactModule.createElement(FoundationModule.IconButton, {
 				LayoutOrder = 2,
 				isCircular = true,

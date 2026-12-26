@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
@@ -16,7 +19,7 @@ local Object = nil
 local v1 = nil
 local Signal, Signal2 = SignalsModule.createSignal(0)
 
-local function _()
+local function unmountSnackbar() --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: v1 (ref), Object (ref)
 	if v1 then
 		v1:unmount()
@@ -29,16 +32,9 @@ local function _()
 end
 
 local function dismissSnackbar(p1)
-	-- upvalues: Signal (copy), v1 (ref), Object (ref)
+	-- upvalues: Signal (copy), v1 (ref), Object (ref), unmountSnackbar (copy)
 	if Signal(false) ~= p1 then return end
-	if v1 then
-		v1:unmount()
-		v1 = nil
-	end
-	if Object then
-		Object:Destroy()
-		Object = nil
-	end
+	unmountSnackbar()
 end
 
 local function VoiceRestrictionEndedSnackbar(p1)
@@ -76,7 +72,7 @@ local function VoiceRestrictionEndedSnackbar(p1)
 	})
 end
 
-local _ = function()
+local function mountHost()
 	-- upvalues: CoreGui (copy), Object (ref), ReactRobloxModule (copy), v1 (ref)
 	local VoiceRestrictionEndedSnackbar = Instance.new("ScreenGui")
 	VoiceRestrictionEndedSnackbar.Name = "VoiceRestrictionEndedSnackbar"
@@ -112,7 +108,5 @@ return function()
 		Root:render(ReactModule.createElement(CoreScriptsRootProvider, {}, {
 			Snackbar = ReactModule.createElement(VoiceRestrictionEndedSnackbar, { onDismiss = dismissSnackbar })
 		}))
-		
-		return
 	end
 end

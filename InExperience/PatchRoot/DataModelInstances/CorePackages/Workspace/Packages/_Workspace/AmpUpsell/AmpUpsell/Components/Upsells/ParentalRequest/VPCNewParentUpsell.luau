@@ -1,4 +1,7 @@
-﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.7ms ]]
+
+local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -61,304 +64,310 @@ return function(p1)
 	Formatted = if IsChildSubjectToParentalControls then if ShouldUseFoundationUIVPCUpsellModule then string.format("%s\n\n%s\n", UseLocalizationResult.childInstructions, UseLocalizationResult.parentInstructionsPC) else string.format("%s\n", UseLocalizationResult.directionsTextSubjectToParentalControls) elseif ShouldUseFoundationUIVPCUpsellModule then string.format("%s\n\n%s\n", UseLocalizationResult.childInstructions, UseLocalizationResult.parentInstructionsNoPC) else string.format("%s\n", UseLocalizationResult.directionsTextNotSubjectToParentalControls)
 	local TextFieldHeaderText = UseLocalizationResult.textFieldHeaderText
 	
-	return if ShouldUseFoundationUIVPCUpsellModule then if GetFFlagEnableVPCUpsellFoundationDialogHardeningModule() then ReactModule.createElement(Dialog.Root, {
-		hasBackdrop = true,
-		size = DialogSize.Large,
-		onClose = OnCancel,
-		disablePortal = DisablePortal
-	}, {
-		DialogTitle = ReactModule.createElement(Dialog.Title, { text = TitleText }),
-		DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
-			Frame = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				Size = _UDim2,
-				AutomaticSize = Enum.AutomaticSize.Y
-			}, {
-				UIListLayout = ReactModule.createElement("UIListLayout", {
-					SortOrder = Enum.SortOrder.LayoutOrder,
-					FillDirection = Enum.FillDirection.Vertical,
-					HorizontalAlignment = Enum.HorizontalAlignment.Left,
-					VerticalAlignment = Enum.VerticalAlignment.Top
-				}),
-				HeaderText = ReactModule.createElement(Dialog.Text, { LayoutOrder = 1, Text = Formatted }),
-				TextboxFrame = ReactModule.createElement("Frame", {
-					BackgroundTransparency = 1,
-					LayoutOrder = 2,
-					Size = _UDim2,
-					AutomaticSize = Enum.AutomaticSize.Y
-				}, {
-					UIListLayout = ReactModule.createElement("UIListLayout", {
-						SortOrder = Enum.SortOrder.LayoutOrder,
-						FillDirection = Enum.FillDirection.Vertical,
-						HorizontalAlignment = Enum.HorizontalAlignment.Left,
-						VerticalAlignment = Enum.VerticalAlignment.Top,
-						Padding = UDim.new(0, 10)
-					}),
-					TextFieldHeader = ReactModule.createElement(Text, {
-						tag = "size-full-0 auto-y text-title-large text-wrap text-align-x-left",
-						LayoutOrder = 0,
-						Text = TextFieldHeaderText
-					}),
-					TextField = ReactModule.createElement(TextField, {
-						required = true,
-						layoutOrder = 1,
-						text = TextInput,
-						placeholder = UseLocalizationResult.emailPlaceholder,
-						hint = ErrorText,
-						error = not (ErrorText == ""),
-						onChange = OnTextChange,
-						width = UDim.new(1, 0)
-					})
-				}),
-				DisclaimerFrame = ReactModule.createElement("Frame", {
-					BackgroundTransparency = 1,
-					LayoutOrder = 3,
-					Size = _UDim2,
-					AutomaticSize = Enum.AutomaticSize.Y
-				}, {
-					UIListLayout = ReactModule.createElement("UIListLayout", {
-						SortOrder = Enum.SortOrder.LayoutOrder,
-						FillDirection = Enum.FillDirection.Vertical,
-						HorizontalAlignment = Enum.HorizontalAlignment.Center,
-						VerticalAlignment = Enum.VerticalAlignment.Top
-					}),
-					Disclaimer = ReactModule.createElement(Text, {
-						tag = "size-full-0 auto-y text-caption-medium text-wrap text-align-x-left",
-						LayoutOrder = 1,
-						Text = UseLocalizationResult.privacyPolicyFooter
-					}),
-					PrivacyPolicy = ReactModule.createElement(LinkButton, {
-						layoutOrder = 2,
-						fontStyle = "Footer",
-						underlineAlwaysEnabled = false,
-						text = UseLocalizationResult.privacyLinkText,
-						onActivated = OpenPrivacyPolicyLink
-					})
-				})
-			})
-		}),
-		DialogActions = ReactModule.createElement(Dialog.Actions, {
-			LayoutOrder = 3,
-			actions = {
-				{
-					text = ButtonText,
-					variant = ButtonVariant.Standard,
-					onActivated = function()
-						-- upvalues: OnCollectEmailAndSendRequestFunction (copy), TextInput (copy)
-						OnCollectEmailAndSendRequestFunction(TextInput)
-					end,
-					isDisabled = not CanSendRequest
+	if not ShouldUseFoundationUIVPCUpsellModule then
+		return ReactModule.createElement(InteractiveAlert, {
+			bottomPadding = 0,
+			title = TitleText,
+			screenSize = UseSelectorResult,
+			position = UseOnScreenKeyboardHeightModuleResult > 0 and UDim2.new(0.5, 0, 1, -UseOnScreenKeyboardHeightModuleResult * 0.8) or UDim2.fromScale(0.5, 0.5),
+			anchorPoint = UseOnScreenKeyboardHeightModuleResult > 0 and Vector2.new(0.5, 1) or nil,
+			buttonStackInfo = {
+				buttons = {
+					{
+						buttonType = ButtonType.PrimarySystem,
+						props = {
+							onActivated = function()
+								-- upvalues: OnCollectEmailAndSendRequestFunction (copy), TextInput (copy)
+								OnCollectEmailAndSendRequestFunction(TextInput)
+							end,
+							text = ButtonText,
+							isDisabled = not CanSendRequest
+						}
+					}
 				}
-			}
-		})
-	}) else ReactModule.createElement(Dialog.Root, {
-		size = DialogSize.Large,
-		onClose = OnCancel,
-		disablePortal = DisablePortal
-	}, {
-		DialogTitle = ReactModule.createElement(Dialog.Title, { text = TitleText }),
-		DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
-			Frame = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				AutomaticSize = Enum.AutomaticSize.XY
-			}, {
-				UIListLayout = ReactModule.createElement("UIListLayout", {
-					SortOrder = Enum.SortOrder.LayoutOrder,
-					FillDirection = Enum.FillDirection.Vertical,
-					HorizontalAlignment = Enum.HorizontalAlignment.Left,
-					VerticalAlignment = Enum.VerticalAlignment.Top
-				}),
-				HeaderText = ReactModule.createElement(StyledTextLabel, {
-					textWrapped = true,
-					layoutOrder = 1,
-					lineHeight = 1,
-					text = Formatted,
-					fontStyle = UseStyleResult.Font.CaptionHeader,
-					colorStyle = UseStyleResult.Theme.TextDefault,
-					textXAlignment = Enum.TextXAlignment.Left,
-					textYAlignment = Enum.TextYAlignment.Top,
-					automaticSize = Enum.AutomaticSize.XY
-				}),
-				TextboxFrame = ReactModule.createElement("Frame", {
+			},
+			onCloseClicked = OnCancel,
+			middleContent = function()
+				-- upvalues: ReactModule (upval), StyledTextLabel (upval), Formatted (ref), UseStyleResult (copy), TextFieldHeaderText (copy), TextField (upval), TextInput (copy), UseLocalizationResult (copy), ErrorText (copy), OnTextChange (copy), LinkButton (upval), OpenPrivacyPolicyLink (copy)
+				return ReactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
-					LayoutOrder = 2,
 					AutomaticSize = Enum.AutomaticSize.XY
 				}, {
 					UIListLayout = ReactModule.createElement("UIListLayout", {
 						SortOrder = Enum.SortOrder.LayoutOrder,
 						FillDirection = Enum.FillDirection.Vertical,
 						HorizontalAlignment = Enum.HorizontalAlignment.Left,
-						VerticalAlignment = Enum.VerticalAlignment.Top,
-						Padding = UDim.new(0, 10)
-					}),
-					TextFieldHeader = ReactModule.createElement(StyledTextLabel, {
-						textWrapped = true,
-						layoutOrder = 0,
-						text = TextFieldHeaderText,
-						fontStyle = UseStyleResult.Font.Header2,
-						colorStyle = UseStyleResult.Theme.TextDefault,
-						automaticSize = Enum.AutomaticSize.XY
-					}),
-					TextField = ReactModule.createElement(TextField, {
-						required = true,
-						layoutOrder = 1,
-						text = TextInput,
-						placeholder = UseLocalizationResult.emailPlaceholder,
-						hint = ErrorText,
-						error = not (ErrorText == ""),
-						onChange = OnTextChange,
-						width = UDim.new(1, 0)
-					})
-				}),
-				DisclaimerFrame = ReactModule.createElement("Frame", {
-					BackgroundTransparency = 1,
-					LayoutOrder = 3,
-					AutomaticSize = Enum.AutomaticSize.XY
-				}, {
-					UIListLayout = ReactModule.createElement("UIListLayout", {
-						SortOrder = Enum.SortOrder.LayoutOrder,
-						FillDirection = Enum.FillDirection.Vertical,
-						HorizontalAlignment = Enum.HorizontalAlignment.Center,
 						VerticalAlignment = Enum.VerticalAlignment.Top
 					}),
-					Disclaimer = ReactModule.createElement(StyledTextLabel, {
+					HeaderText = ReactModule.createElement(StyledTextLabel, {
 						textWrapped = true,
 						layoutOrder = 1,
-						lineHeight = 1,
-						text = UseLocalizationResult.privacyPolicyFooter,
-						fontStyle = UseStyleResult.Font.Footer,
+						text = Formatted,
+						fontStyle = UseStyleResult.Font.CaptionHeader,
 						colorStyle = UseStyleResult.Theme.TextDefault,
 						textXAlignment = Enum.TextXAlignment.Left,
+						textYAlignment = Enum.TextYAlignment.Top,
 						automaticSize = Enum.AutomaticSize.XY
 					}),
-					PrivacyPolicy = ReactModule.createElement(LinkButton, {
-						layoutOrder = 2,
-						fontStyle = "Footer",
-						underlineAlwaysEnabled = false,
-						text = UseLocalizationResult.privacyLinkText,
-						onActivated = OpenPrivacyPolicyLink
+					TextboxFrame = ReactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						LayoutOrder = 2,
+						AutomaticSize = Enum.AutomaticSize.XY
+					}, {
+						UIListLayout = ReactModule.createElement("UIListLayout", {
+							SortOrder = Enum.SortOrder.LayoutOrder,
+							FillDirection = Enum.FillDirection.Vertical,
+							HorizontalAlignment = Enum.HorizontalAlignment.Left,
+							VerticalAlignment = Enum.VerticalAlignment.Top,
+							Padding = UDim.new(0, 10)
+						}),
+						TextFieldHeader = ReactModule.createElement(StyledTextLabel, {
+							textWrapped = true,
+							layoutOrder = 0,
+							text = TextFieldHeaderText,
+							fontStyle = UseStyleResult.Font.Header2,
+							colorStyle = UseStyleResult.Theme.TextDefault,
+							automaticSize = Enum.AutomaticSize.XY
+						}),
+						TextField = ReactModule.createElement(TextField, {
+							required = true,
+							layoutOrder = 1,
+							text = TextInput,
+							placeholder = UseLocalizationResult.emailPlaceholder,
+							hint = ErrorText,
+							error = not (ErrorText == ""),
+							onChange = OnTextChange,
+							width = UDim.new(1, 0)
+						})
+					}),
+					DisclaimerFrame = ReactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						LayoutOrder = 3,
+						AutomaticSize = Enum.AutomaticSize.XY
+					}, {
+						UIListLayout = ReactModule.createElement("UIListLayout", {
+							SortOrder = Enum.SortOrder.LayoutOrder,
+							FillDirection = Enum.FillDirection.Vertical,
+							HorizontalAlignment = Enum.HorizontalAlignment.Center,
+							VerticalAlignment = Enum.VerticalAlignment.Top
+						}),
+						Disclaimer = ReactModule.createElement(StyledTextLabel, {
+							textWrapped = true,
+							layoutOrder = 1,
+							text = UseLocalizationResult.privacyPolicyFooter,
+							fontStyle = UseStyleResult.Font.Footer,
+							colorStyle = UseStyleResult.Theme.TextDefault,
+							textXAlignment = Enum.TextXAlignment.Left,
+							automaticSize = Enum.AutomaticSize.XY
+						}),
+						PrivacyPolicy = ReactModule.createElement(LinkButton, {
+							layoutOrder = 2,
+							fontStyle = "Footer",
+							underlineAlwaysEnabled = false,
+							text = UseLocalizationResult.privacyLinkText,
+							onActivated = OpenPrivacyPolicyLink
+						})
 					})
 				})
-			})
-		}),
-		DialogActions = ReactModule.createElement(Dialog.Actions, {
-			LayoutOrder = 3,
-			actions = {
-				{
-					text = ButtonText,
-					variant = ButtonVariant.Standard,
-					onActivated = function()
-						-- upvalues: OnCollectEmailAndSendRequestFunction (copy), TextInput (copy)
-						OnCollectEmailAndSendRequestFunction(TextInput)
-					end,
-					isDisabled = not CanSendRequest
-				}
-			}
+			end
 		})
-	}) else ReactModule.createElement(InteractiveAlert, {
-		bottomPadding = 0,
-		title = TitleText,
-		screenSize = UseSelectorResult,
-		position = UseOnScreenKeyboardHeightModuleResult > 0 and UDim2.new(0.5, 0, 1, -UseOnScreenKeyboardHeightModuleResult * 0.8) or UDim2.fromScale(0.5, 0.5),
-		anchorPoint = UseOnScreenKeyboardHeightModuleResult > 0 and Vector2.new(0.5, 1) or nil,
-		buttonStackInfo = {
-			buttons = {
-				{
-					buttonType = ButtonType.PrimarySystem,
-					props = {
+	elseif GetFFlagEnableVPCUpsellFoundationDialogHardeningModule() then
+		return ReactModule.createElement(Dialog.Root, {
+			hasBackdrop = true,
+			size = DialogSize.Large,
+			onClose = OnCancel,
+			disablePortal = DisablePortal
+		}, {
+			DialogTitle = ReactModule.createElement(Dialog.Title, { text = TitleText }),
+			DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
+				Frame = ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					Size = _UDim2,
+					AutomaticSize = Enum.AutomaticSize.Y
+				}, {
+					UIListLayout = ReactModule.createElement("UIListLayout", {
+						SortOrder = Enum.SortOrder.LayoutOrder,
+						FillDirection = Enum.FillDirection.Vertical,
+						HorizontalAlignment = Enum.HorizontalAlignment.Left,
+						VerticalAlignment = Enum.VerticalAlignment.Top
+					}),
+					HeaderText = ReactModule.createElement(Dialog.Text, { LayoutOrder = 1, Text = Formatted }),
+					TextboxFrame = ReactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						LayoutOrder = 2,
+						Size = _UDim2,
+						AutomaticSize = Enum.AutomaticSize.Y
+					}, {
+						UIListLayout = ReactModule.createElement("UIListLayout", {
+							SortOrder = Enum.SortOrder.LayoutOrder,
+							FillDirection = Enum.FillDirection.Vertical,
+							HorizontalAlignment = Enum.HorizontalAlignment.Left,
+							VerticalAlignment = Enum.VerticalAlignment.Top,
+							Padding = UDim.new(0, 10)
+						}),
+						TextFieldHeader = ReactModule.createElement(Text, {
+							tag = "size-full-0 auto-y text-title-large text-wrap text-align-x-left",
+							LayoutOrder = 0,
+							Text = TextFieldHeaderText
+						}),
+						TextField = ReactModule.createElement(TextField, {
+							required = true,
+							layoutOrder = 1,
+							text = TextInput,
+							placeholder = UseLocalizationResult.emailPlaceholder,
+							hint = ErrorText,
+							error = not (ErrorText == ""),
+							onChange = OnTextChange,
+							width = UDim.new(1, 0)
+						})
+					}),
+					DisclaimerFrame = ReactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						LayoutOrder = 3,
+						Size = _UDim2,
+						AutomaticSize = Enum.AutomaticSize.Y
+					}, {
+						UIListLayout = ReactModule.createElement("UIListLayout", {
+							SortOrder = Enum.SortOrder.LayoutOrder,
+							FillDirection = Enum.FillDirection.Vertical,
+							HorizontalAlignment = Enum.HorizontalAlignment.Center,
+							VerticalAlignment = Enum.VerticalAlignment.Top
+						}),
+						Disclaimer = ReactModule.createElement(Text, {
+							tag = "size-full-0 auto-y text-caption-medium text-wrap text-align-x-left",
+							LayoutOrder = 1,
+							Text = UseLocalizationResult.privacyPolicyFooter
+						}),
+						PrivacyPolicy = ReactModule.createElement(LinkButton, {
+							layoutOrder = 2,
+							fontStyle = "Footer",
+							underlineAlwaysEnabled = false,
+							text = UseLocalizationResult.privacyLinkText,
+							onActivated = OpenPrivacyPolicyLink
+						})
+					})
+				})
+			}),
+			DialogActions = ReactModule.createElement(Dialog.Actions, {
+				LayoutOrder = 3,
+				actions = {
+					{
+						text = ButtonText,
+						variant = ButtonVariant.Standard,
 						onActivated = function()
 							-- upvalues: OnCollectEmailAndSendRequestFunction (copy), TextInput (copy)
 							OnCollectEmailAndSendRequestFunction(TextInput)
 						end,
-						text = ButtonText,
 						isDisabled = not CanSendRequest
 					}
 				}
-			}
-		},
-		onCloseClicked = OnCancel,
-		middleContent = function()
-			-- upvalues: ReactModule (upval), StyledTextLabel (upval), Formatted (ref), UseStyleResult (copy), TextFieldHeaderText (copy), TextField (upval), TextInput (copy), UseLocalizationResult (copy), ErrorText (copy), OnTextChange (copy), LinkButton (upval), OpenPrivacyPolicyLink (copy)
-			return ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				AutomaticSize = Enum.AutomaticSize.XY
-			}, {
-				UIListLayout = ReactModule.createElement("UIListLayout", {
-					SortOrder = Enum.SortOrder.LayoutOrder,
-					FillDirection = Enum.FillDirection.Vertical,
-					HorizontalAlignment = Enum.HorizontalAlignment.Left,
-					VerticalAlignment = Enum.VerticalAlignment.Top
-				}),
-				HeaderText = ReactModule.createElement(StyledTextLabel, {
-					textWrapped = true,
-					layoutOrder = 1,
-					text = Formatted,
-					fontStyle = UseStyleResult.Font.CaptionHeader,
-					colorStyle = UseStyleResult.Theme.TextDefault,
-					textXAlignment = Enum.TextXAlignment.Left,
-					textYAlignment = Enum.TextYAlignment.Top,
-					automaticSize = Enum.AutomaticSize.XY
-				}),
-				TextboxFrame = ReactModule.createElement("Frame", {
+			})
+		})
+	else
+		return ReactModule.createElement(Dialog.Root, {
+			size = DialogSize.Large,
+			onClose = OnCancel,
+			disablePortal = DisablePortal
+		}, {
+			DialogTitle = ReactModule.createElement(Dialog.Title, { text = TitleText }),
+			DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
+				Frame = ReactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
-					LayoutOrder = 2,
 					AutomaticSize = Enum.AutomaticSize.XY
 				}, {
 					UIListLayout = ReactModule.createElement("UIListLayout", {
 						SortOrder = Enum.SortOrder.LayoutOrder,
 						FillDirection = Enum.FillDirection.Vertical,
 						HorizontalAlignment = Enum.HorizontalAlignment.Left,
-						VerticalAlignment = Enum.VerticalAlignment.Top,
-						Padding = UDim.new(0, 10)
-					}),
-					TextFieldHeader = ReactModule.createElement(StyledTextLabel, {
-						textWrapped = true,
-						layoutOrder = 0,
-						text = TextFieldHeaderText,
-						fontStyle = UseStyleResult.Font.Header2,
-						colorStyle = UseStyleResult.Theme.TextDefault,
-						automaticSize = Enum.AutomaticSize.XY
-					}),
-					TextField = ReactModule.createElement(TextField, {
-						required = true,
-						layoutOrder = 1,
-						text = TextInput,
-						placeholder = UseLocalizationResult.emailPlaceholder,
-						hint = ErrorText,
-						error = not (ErrorText == ""),
-						onChange = OnTextChange,
-						width = UDim.new(1, 0)
-					})
-				}),
-				DisclaimerFrame = ReactModule.createElement("Frame", {
-					BackgroundTransparency = 1,
-					LayoutOrder = 3,
-					AutomaticSize = Enum.AutomaticSize.XY
-				}, {
-					UIListLayout = ReactModule.createElement("UIListLayout", {
-						SortOrder = Enum.SortOrder.LayoutOrder,
-						FillDirection = Enum.FillDirection.Vertical,
-						HorizontalAlignment = Enum.HorizontalAlignment.Center,
 						VerticalAlignment = Enum.VerticalAlignment.Top
 					}),
-					Disclaimer = ReactModule.createElement(StyledTextLabel, {
+					HeaderText = ReactModule.createElement(StyledTextLabel, {
 						textWrapped = true,
 						layoutOrder = 1,
-						text = UseLocalizationResult.privacyPolicyFooter,
-						fontStyle = UseStyleResult.Font.Footer,
+						lineHeight = 1,
+						text = Formatted,
+						fontStyle = UseStyleResult.Font.CaptionHeader,
 						colorStyle = UseStyleResult.Theme.TextDefault,
 						textXAlignment = Enum.TextXAlignment.Left,
+						textYAlignment = Enum.TextYAlignment.Top,
 						automaticSize = Enum.AutomaticSize.XY
 					}),
-					PrivacyPolicy = ReactModule.createElement(LinkButton, {
-						layoutOrder = 2,
-						fontStyle = "Footer",
-						underlineAlwaysEnabled = false,
-						text = UseLocalizationResult.privacyLinkText,
-						onActivated = OpenPrivacyPolicyLink
+					TextboxFrame = ReactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						LayoutOrder = 2,
+						AutomaticSize = Enum.AutomaticSize.XY
+					}, {
+						UIListLayout = ReactModule.createElement("UIListLayout", {
+							SortOrder = Enum.SortOrder.LayoutOrder,
+							FillDirection = Enum.FillDirection.Vertical,
+							HorizontalAlignment = Enum.HorizontalAlignment.Left,
+							VerticalAlignment = Enum.VerticalAlignment.Top,
+							Padding = UDim.new(0, 10)
+						}),
+						TextFieldHeader = ReactModule.createElement(StyledTextLabel, {
+							textWrapped = true,
+							layoutOrder = 0,
+							text = TextFieldHeaderText,
+							fontStyle = UseStyleResult.Font.Header2,
+							colorStyle = UseStyleResult.Theme.TextDefault,
+							automaticSize = Enum.AutomaticSize.XY
+						}),
+						TextField = ReactModule.createElement(TextField, {
+							required = true,
+							layoutOrder = 1,
+							text = TextInput,
+							placeholder = UseLocalizationResult.emailPlaceholder,
+							hint = ErrorText,
+							error = not (ErrorText == ""),
+							onChange = OnTextChange,
+							width = UDim.new(1, 0)
+						})
+					}),
+					DisclaimerFrame = ReactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						LayoutOrder = 3,
+						AutomaticSize = Enum.AutomaticSize.XY
+					}, {
+						UIListLayout = ReactModule.createElement("UIListLayout", {
+							SortOrder = Enum.SortOrder.LayoutOrder,
+							FillDirection = Enum.FillDirection.Vertical,
+							HorizontalAlignment = Enum.HorizontalAlignment.Center,
+							VerticalAlignment = Enum.VerticalAlignment.Top
+						}),
+						Disclaimer = ReactModule.createElement(StyledTextLabel, {
+							textWrapped = true,
+							layoutOrder = 1,
+							lineHeight = 1,
+							text = UseLocalizationResult.privacyPolicyFooter,
+							fontStyle = UseStyleResult.Font.Footer,
+							colorStyle = UseStyleResult.Theme.TextDefault,
+							textXAlignment = Enum.TextXAlignment.Left,
+							automaticSize = Enum.AutomaticSize.XY
+						}),
+						PrivacyPolicy = ReactModule.createElement(LinkButton, {
+							layoutOrder = 2,
+							fontStyle = "Footer",
+							underlineAlwaysEnabled = false,
+							text = UseLocalizationResult.privacyLinkText,
+							onActivated = OpenPrivacyPolicyLink
+						})
 					})
 				})
+			}),
+			DialogActions = ReactModule.createElement(Dialog.Actions, {
+				LayoutOrder = 3,
+				actions = {
+					{
+						text = ButtonText,
+						variant = ButtonVariant.Standard,
+						onActivated = function()
+							-- upvalues: OnCollectEmailAndSendRequestFunction (copy), TextInput (copy)
+							OnCollectEmailAndSendRequestFunction(TextInput)
+						end,
+						isDisabled = not CanSendRequest
+					}
+				}
 			})
-		end
-	})
+		})
+	end
 end

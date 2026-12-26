@@ -1,5 +1,8 @@
-﻿local _ = require(script.Parent.IdentityRoleTypes)
-local list = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local _ = require(script.Parent.IdentityRoleTypes)
+local List = {
 	{
 		{ displayText = "Staff", color = Color3.fromHex("F5CD30") },
 		{
@@ -30,8 +33,8 @@ local list = {
 }
 
 return function(p1)
-	-- upvalues: list (copy)
+	-- upvalues: List (copy)
 	local TextSource = p1.TextSource
 	
-	return if TextSource == nil then {} else list[TextSource.UserId % #list + 1]
+	return if TextSource == nil then {} else List[TextSource.UserId % #List + 1]
 end

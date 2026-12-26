@@ -1,4 +1,7 @@
-﻿local function linkAction(BindingPath)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local function linkAction(BindingPath)
 	return {
 		value = {
 			linkAction = {
@@ -40,15 +43,15 @@ local function literalList(Items)
 	return { componentList = { literal = { items = Items } } }
 end
 
-local function post(p1, CreatorUserId, CreatorRoleName, ReplyCount, PostUrl)
+local function post(A, CreatorUserId, CreatorRoleName, ReplyCount, PostUrl)
 	return {
 		categoryId = "category-1",
 		categoryShortId = "c1",
 		categoryName = "General",
-		postId = `post-{p1}`,
-		postShortId = `p{p1}`,
-		title = `Post title {p1}`,
-		body = `Post **body** {p1}`,
+		postId = `post-{A}`,
+		postShortId = `p{A}`,
+		title = `Post title {A}`,
+		body = `Post **body** {A}`,
 		creatorKey = `User_{CreatorUserId}`,
 		creatorUserId = CreatorUserId,
 		creatorRoleName = CreatorRoleName,

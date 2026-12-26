@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("InterstitialAdPlayer").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Parent = script:FindFirstAncestor("InterstitialAdPlayer").Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -10,7 +13,7 @@ local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local SelectionGroup = {
+local SelectionBehaviorInfo = {
 	SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
@@ -19,7 +22,7 @@ local SelectionGroup = {
 
 return {
 	Menu = function(Frame)
-		-- upvalues: UseLocalizationFunction (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReactModule (copy), Menu (copy), SelectionGroup (copy), InputSize (copy)
+		-- upvalues: UseLocalizationFunction (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReactModule (copy), Menu (copy), SelectionBehaviorInfo (copy), InputSize (copy)
 		local UseLocalizationResult = UseLocalizationFunction({
 			WhyThisAd = "CoreScripts.Ads.Label.WhyThisAd",
 			ReportAd = "CoreScripts.Ads.Label.ReportAd"
@@ -44,7 +47,7 @@ return {
 		return ReactModule.createElement(Menu, {
 			LayoutOrder = Frame.LayoutOrder,
 			ref = UseFocusRootResult,
-			selectionGroup = SelectionGroup,
+			selectionGroup = SelectionBehaviorInfo,
 			isOpen = Frame.isOpen,
 			items = Copy,
 			size = InputSize.Large,

@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local GuiService = game:GetService("GuiService")
 local DashModule = require(Parent.Dash)
@@ -63,8 +66,6 @@ return function(p1)
 			ActiveSession.update({
 				DashModule.joinDeep(DraftEntry, { textOverlayStyle = { fontSize = FontSize } })
 			})
-			
-			return
 		end
 	end, { Controller })
 	local UseCallbackResult1 = UseCallbackFunction(function()
@@ -86,8 +87,6 @@ return function(p1)
 			
 			if Current ~= nil then
 				UseCallbackResult(MinFontSize + ComputeRotatedTrackFractionModule(toGuiInputPosition(p2, Current), Current.AbsolutePosition + Current.AbsoluteSize / 2, Current.AbsoluteSize.X, Current.AbsoluteRotation) * (TreatmentMaxFontSize - MinFontSize))
-				
-				return
 			end
 		end, { UseCallbackResult })
 		OnDragStarted = UseCallbackFunction(function(_, p2)
@@ -100,7 +99,7 @@ return function(p1)
 			UseCallbackResult2(p2)
 		end, { UseCallbackResult2 })
 	end
-	local ClampedValue = math.clamp(p1.mediaHeight * 0.45, 140, 320)
+	local ClampedMediaHeight = math.clamp(p1.mediaHeight * 0.45, 140, 320)
 	
 	return ReactModule.createElement(View, {
 		Rotation = -90,
@@ -109,7 +108,7 @@ return function(p1)
 			["anchor-center-center"] = true,
 			["auto-xy"] = not FFlagMomentsTextOverlayFontSliderTouchAreaModule
 		},
-		Size = if FFlagMomentsTextOverlayFontSliderTouchAreaModule then UDim2.fromOffset(ClampedValue, 48) else nil,
+		Size = if FFlagMomentsTextOverlayFontSliderTouchAreaModule then UDim2.fromOffset(ClampedMediaHeight, 48) else nil,
 		Position = UDim2.new(1, -(math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.XLarge) + UseTokensResult.Padding.Medium), 0.5, 0)
 	}, {
 		Slider = ReactModule.createElement(Slider, {
@@ -122,7 +121,7 @@ return function(p1)
 			range = NumberRange.new(MinFontSize, TreatmentMaxFontSize),
 			value = math.clamp(UseSignalStateResult, MinFontSize, TreatmentMaxFontSize),
 			variant = FoundationModule.Enums.SliderVariant.Standard,
-			width = UDim.new(0, ClampedValue),
+			width = UDim.new(0, ClampedMediaHeight),
 			AnchorPoint = if FFlagMomentsTextOverlayFontSliderTouchAreaModule then Vector2.new(0.5, 0.5) else nil,
 			Position = if FFlagMomentsTextOverlayFontSliderTouchAreaModule then UDim2.fromScale(0.5, 0.5) else nil
 		}),

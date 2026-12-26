@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactIsModule = require(Parent.ReactIs)
@@ -12,7 +15,7 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local WithGuiObjectPropsModule = require(Foundation.Utility.withGuiObjectProps)
 local UseStyleTagsModule = require(Foundation.Providers.Style.useStyleTags)
 local FontScalesModule = require(script.Parent.FontScales)
-local config = {
+local Config = {
 	AutoLocalize = false,
 	AutoButtonColor = false,
 	BorderSizePixel = 0,
@@ -20,8 +23,8 @@ local config = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseDefaultTagsModule (copy), UseStyleTagsModule (copy), ReactModule (copy), NormalizeFontFaceModule (copy), ReactIsModule (copy), FontScalesModule (copy), WithGuiObjectPropsModule (copy), IndexBindableModule (copy), InteractableModule (copy), GuiObjectChildrenModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Config (copy), UseDefaultTagsModule (copy), UseStyleTagsModule (copy), ReactModule (copy), NormalizeFontFaceModule (copy), ReactIsModule (copy), FontScalesModule (copy), WithGuiObjectPropsModule (copy), IndexBindableModule (copy), InteractableModule (copy), GuiObjectChildrenModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
 	local HasOnStateChanged: boolean = WithDefaultsModuleResult.onStateChanged ~= nil or WithDefaultsModuleResult.onActivated ~= nil or WithDefaultsModuleResult.onSecondaryActivated ~= nil
 	local GuiObjectDefaultsTextDefaultsTextSizeDefaultsTextColorDefaults: string = if WithDefaultsModuleResult.backgroundStyle == nil then "gui-object-defaults text-defaults text-size-defaults text-color-defaults" else "gui-object-defaults text-defaults text-size-defaults text-color-defaults x-default-transparency"
 	

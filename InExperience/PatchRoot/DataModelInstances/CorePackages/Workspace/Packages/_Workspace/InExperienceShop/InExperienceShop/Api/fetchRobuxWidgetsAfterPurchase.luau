@@ -1,4 +1,7 @@
-﻿local HttpRbxApiService = game:GetService("HttpRbxApiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
@@ -7,6 +10,7 @@ local PromiseModule = require(Parent.Promise)
 local HttpModule = require(Parent.Http)
 local Url = HttpModule.Url
 local RequestInternalWrapperFunction = HttpModule.NetworkLayers.requestInternalWrapper
+local ConstantsModule = require(InExperienceShop.Constants)
 local _ = require(InExperienceShop.Types)
 local ErrorsModule = require(script.Parent.Errors)
 local MultiGetProductInfoModule = require(script.Parent.multiGetProductInfo)
@@ -14,11 +18,11 @@ local BuildShopDataFromWidgetsModule = require(script.Parent.buildShopDataFromWi
 local ShopDebugLoggerModule = require(InExperienceShop.Internal.ShopDebugLogger)
 local FFlagUseShopRequestImplModule = require(InExperienceShop.Flags.FFlagUseShopRequestImpl)
 local FIntExperienceShopWidgetRequestPriorityModule = require(InExperienceShop.Flags.FIntExperienceShopWidgetRequestPriority)
-local ROBUXCATEGORYNAME = require(InExperienceShop.Constants).ROBUX_CATEGORY_NAME
+local RobuxCategoryName = ConstantsModule.ROBUX_CATEGORY_NAME
 local Text = Url.APIS_URL .. "marketplace-widgets/v1/widgets/robux-widget"
-local config = { categories = {}, sections = {}, failedItems = {} }
+local Config = { categories = {}, sections = {}, failedItems = {} }
 
-local function _(RequestId): string
+local function buildRobuxWidgetUrl(RequestId): string --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: Url (copy), Text (copy)
 	return `{Text}?{Url:makeQueryString({ requestId = RequestId, universeId = game.GameId })}`
 end
@@ -41,24 +45,24 @@ local function validateAndResolve(ResponseBody, Callback1: (any) -> (), Callback
 end
 
 local function buildFromWidgetResponse(p1, MultiGetProductInfoModule)
-	-- upvalues: PromiseModule (copy), config (copy), ROBUXCATEGORYNAME (copy), BuildShopDataFromWidgetsModule (copy)
+	-- upvalues: PromiseModule (copy), Config (copy), RobuxCategoryName (copy), BuildShopDataFromWidgetsModule (copy)
 	local Category = p1.category
 	
 	if Category == nil then
-		return PromiseModule.resolve(config)
+		return PromiseModule.resolve(Config)
 	end
 	local Items = {}
 	
-	for _, item in ipairs(Category.items) do
-		if item.type == "Robux" then
-			table.insert(Items, item)
+	for _, Item in ipairs(Category.items) do
+		if Item.type == "Robux" then
+			table.insert(Items, Item)
 		end
 	end
 	return BuildShopDataFromWidgetsModule({
 		categories = {
 			{
 				id = Category.id,
-				name = ROBUXCATEGORYNAME,
+				name = RobuxCategoryName,
 				items = Items,
 				metadata = Category.metadata
 			}
@@ -67,20 +71,20 @@ local function buildFromWidgetResponse(p1, MultiGetProductInfoModule)
 end
 
 local function fetchViaGetAsyncFullUrl(RequestId)
-	-- upvalues: PromiseModule (copy), Url (copy), Text (copy), ShopDebugLoggerModule (copy), HttpRbxApiService (copy), ErrorsModule (copy), HttpService (copy), validateAndResolve (copy)
+	-- upvalues: PromiseModule (copy), Url (copy), Text (copy), ShopDebugLoggerModule (copy), HttpRbxApiService (copy), ErrorsModule (copy), HttpService (copy), validateAndResolve (copy), buildRobuxWidgetUrl (copy)
 	return PromiseModule.new(function(p2, Callback)
-		-- upvalues: RequestId (copy), Url (upval), Text (upval), ShopDebugLoggerModule (upval), HttpRbxApiService (upval), ErrorsModule (upval), HttpService (upval), validateAndResolve (upval)
+		-- upvalues: RequestId (copy), Url (upval), Text (upval), ShopDebugLoggerModule (upval), HttpRbxApiService (upval), ErrorsModule (upval), HttpService (upval), validateAndResolve (upval), buildRobuxWidgetUrl (upval)
 		task.spawn(function()
-			-- upvalues: RequestId (upval), Url (upval), Text (upval), ShopDebugLoggerModule (upval), HttpRbxApiService (upval), Callback (copy), ErrorsModule (upval), HttpService (upval), validateAndResolve (upval), p2 (copy)
-			local Text1: string = `{Text}?{Url:makeQueryString({ requestId = RequestId, universeId = game.GameId })}`
+			-- upvalues: RequestId (upval), Url (upval), Text (upval), ShopDebugLoggerModule (upval), HttpRbxApiService (upval), Callback (copy), ErrorsModule (upval), HttpService (upval), validateAndResolve (upval), p2 (copy), buildRobuxWidgetUrl (upval)
+			local RobuxWidgetUrl: string = buildRobuxWidgetUrl(RequestId)
 			ShopDebugLoggerModule.logLazy(function(): string
-				-- upvalues: Text1 (copy)
-				return "fetchRobuxWidgetsAfterPurchase: GET " .. Text1
+				-- upvalues: RobuxWidgetUrl (copy)
+				return "fetchRobuxWidgetsAfterPurchase: GET " .. RobuxWidgetUrl
 			end)
 			local StartTimerResult = ShopDebugLoggerModule.startTimer()
 			local Success, Result = pcall(function()
-				-- upvalues: HttpRbxApiService (upval), Text1 (copy)
-				return HttpRbxApiService:GetAsyncFullUrl(Text1)
+				-- upvalues: HttpRbxApiService (upval), RobuxWidgetUrl (copy)
+				return HttpRbxApiService:GetAsyncFullUrl(RobuxWidgetUrl)
 			end)
 			
 			if not Success then
@@ -97,8 +101,6 @@ local function fetchViaGetAsyncFullUrl(RequestId)
 			
 			if Success1 then
 				validateAndResolve(Result1, p2, Callback)
-				
-				return
 			else
 				Callback((ErrorsModule.parseError("fetchRobuxWidgetsAfterPurchase: response body is not valid JSON", Result1)))
 			end
@@ -107,15 +109,15 @@ local function fetchViaGetAsyncFullUrl(RequestId)
 end
 
 local function fetchViaRequestImpl(RequestId)
-	-- upvalues: Url (copy), Text (copy), ShopDebugLoggerModule (copy), RequestInternalWrapperFunction (copy), HttpService (copy), FIntExperienceShopWidgetRequestPriorityModule (copy), PromiseModule (copy), validateAndResolve (copy), ErrorsModule (copy)
-	local Text1: string = `{Text}?{Url:makeQueryString({ requestId = RequestId, universeId = game.GameId })}`
+	-- upvalues: Url (copy), Text (copy), ShopDebugLoggerModule (copy), RequestInternalWrapperFunction (copy), HttpService (copy), FIntExperienceShopWidgetRequestPriorityModule (copy), PromiseModule (copy), validateAndResolve (copy), ErrorsModule (copy), buildRobuxWidgetUrl (copy)
+	local RobuxWidgetUrl: string = buildRobuxWidgetUrl(RequestId)
 	ShopDebugLoggerModule.logLazy(function(): string
-		-- upvalues: Text1 (copy)
-		return "fetchRobuxWidgetsAfterPurchase: GET " .. Text1
+		-- upvalues: RobuxWidgetUrl (copy)
+		return "fetchRobuxWidgetsAfterPurchase: GET " .. RobuxWidgetUrl
 	end)
 	local StartTimerResult = ShopDebugLoggerModule.startTimer()
 	
-	return RequestInternalWrapperFunction(HttpService)(Text1, "GET", if FIntExperienceShopWidgetRequestPriorityModule == 0 then nil else { priority = FIntExperienceShopWidgetRequestPriorityModule }):andThen(function(Result)
+	return RequestInternalWrapperFunction(HttpService)(RobuxWidgetUrl, "GET", if FIntExperienceShopWidgetRequestPriorityModule == 0 then nil else { priority = FIntExperienceShopWidgetRequestPriorityModule }):andThen(function(Result)
 		-- upvalues: ShopDebugLoggerModule (upval), StartTimerResult (copy), PromiseModule (upval), validateAndResolve (upval)
 		ShopDebugLoggerModule.logElapsed("fetchRobuxWidgetsAfterPurchase: HTTP response received", StartTimerResult)
 		
@@ -137,17 +139,19 @@ local function fetchViaRequestImpl(RequestId)
 	end)
 end
 
-local function fetchRobuxWidget(RequestId)
+local function fetchRobuxWidget(Guid)
 	-- upvalues: RunService (copy), ShopDebugLoggerModule (copy), PromiseModule (copy), FFlagUseShopRequestImplModule (copy), fetchViaRequestImpl (copy), fetchViaGetAsyncFullUrl (copy)
 	if RunService:IsStudio() and game.GameId == 0 then
 		ShopDebugLoggerModule.logLazy(function(): string
-			-- upvalues: RequestId (copy)
-			return "fetchRobuxWidgetsAfterPurchase: skipped unpublished Studio requestId=" .. RequestId
+			-- upvalues: Guid (copy)
+			return "fetchRobuxWidgetsAfterPurchase: skipped unpublished Studio requestId=" .. Guid
 		end)
 		
 		return PromiseModule.resolve({})
+	elseif FFlagUseShopRequestImplModule then
+		return fetchViaRequestImpl(Guid)
 	else
-		return if FFlagUseShopRequestImplModule then fetchViaRequestImpl(RequestId) else fetchViaGetAsyncFullUrl(RequestId)
+		return fetchViaGetAsyncFullUrl(Guid)
 	end
 end
 
@@ -166,5 +170,5 @@ return {
 		end)
 	end,
 	buildFromWidgetResponse = buildFromWidgetResponse,
-	EMPTY_SHOP_DATA = config
+	EMPTY_SHOP_DATA = Config
 }

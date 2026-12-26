@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.2ms ]]
+
+local Players = game:GetService("Players")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
@@ -73,8 +76,6 @@ function PlayersPage.init(p1)
 		-- upvalues: GetFFlagIGMGamepadSelectionHistoryModule (upval), p1 (copy), Roact (upval)
 		if GetFFlagIGMGamepadSelectionHistoryModule() then
 			p1:setState({ selectedPlayerRef = SelectedPlayerRef })
-			
-			return
 		else
 			p1:setState({
 				selectedPlayerRef = SelectedPlayerRef,
@@ -100,8 +101,6 @@ function PlayersPage.init(p1)
 			
 			if p1.state.selectedPlayer == Player then
 				p1:setState({ selectedPlayer = Roact.None })
-				
-				return
 			else
 				p1:setState({ selectedPlayer = Player })
 			end
@@ -134,8 +133,6 @@ function PlayersPage.renderListEntries(p1, Players1)
 			-- upvalues: p1 (copy), Player (copy), Roact (upval)
 			if p1.state.selectedPlayer == Player then
 				p1:setState({ selectedPlayer = Roact.None })
-				
-				return
 			else
 				p1:setState({ selectedPlayer = Player })
 			end
@@ -293,10 +290,10 @@ function PlayersPage.renderWithLocalizedAndSelectionCursor(p2, p3, Callback)
 	
 	if p2.state.selectedPlayer ~= nil then
 		MoreActions = p2:getMoreActions(p3)
-		local v1 = #MoreActions * 56
+		local A = #MoreActions * 56
 		local X: number = p2.props.screenSize.X
 		local Y1 = p2.props.screenSize.Y
-		Y = if p2.state.selectedPlayerPosition.Y + v1 + NewInGameGlobalGuiInsetFVariable < Y1 then p2.state.selectedPlayerPosition.Y else Y1 - v1 - NewInGameGlobalGuiInsetFVariable
+		Y = if p2.state.selectedPlayerPosition.Y + A + NewInGameGlobalGuiInsetFVariable < Y1 then p2.state.selectedPlayerPosition.Y else Y1 - A - NewInGameGlobalGuiInsetFVariable
 		NewX = if p2.state.selectedPlayerPosition.X + 400 + 20 + 352 + 24 <= X then p2.state.selectedPlayerPosition.X + 400 + 20 else X - 352 - 24
 	end
 	local Element = nil

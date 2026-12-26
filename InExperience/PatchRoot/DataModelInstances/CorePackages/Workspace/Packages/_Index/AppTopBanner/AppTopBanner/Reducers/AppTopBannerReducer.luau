@@ -1,21 +1,26 @@
-﻿local AppTopBanner = script:FindFirstAncestor("AppTopBanner")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AppTopBanner = script:FindFirstAncestor("AppTopBanner")
 local Parent = AppTopBanner.Parent
 local CryoModule = require(Parent.Cryo)
+local RoduxModule = require(Parent.Rodux)
+local AppTopBannerTypeModule = require(AppTopBanner.Enums.AppTopBannerType)
 local ConstantsModule = require(AppTopBanner.Constants)
 local SetAppTopBannerModule = require(AppTopBanner.Actions.SetAppTopBanner)
 local DisableAppTopBannerModule = require(AppTopBanner.Actions.DisableAppTopBanner)
-local config = {
+local Data = {
 	isDisabled = true,
 	expanded = false,
 	appTopBannerContentProps = nil,
 	appTopBannerContentHeight = 0,
-	appTopBannerType = require(AppTopBanner.Enums.AppTopBannerType).None,
+	appTopBannerType = AppTopBannerTypeModule.None,
 	onAppTopBannerClick = function() end
 }
 
-return require(Parent.Rodux).createReducer(config, {
+return RoduxModule.createReducer(Data, {
 	[SetAppTopBannerModule.name] = function(JoinResult, p1)
-		-- upvalues: CryoModule (copy), ConstantsModule (copy), config (copy)
+		-- upvalues: CryoModule (copy), ConstantsModule (copy), Data (copy)
 		local IsDisabled = JoinResult.isDisabled
 		
 		if p1.expanded then
@@ -31,7 +36,7 @@ return require(Parent.Rodux).createReducer(config, {
 			return JoinResult
 		end
 		if JoinResult.expanded ~= p1.expanded then
-			JoinResult = CryoModule.Dictionary.join(config, { isDisabled = IsDisabled })
+			JoinResult = CryoModule.Dictionary.join(Data, { isDisabled = IsDisabled })
 		end
 		return JoinResult
 	end,

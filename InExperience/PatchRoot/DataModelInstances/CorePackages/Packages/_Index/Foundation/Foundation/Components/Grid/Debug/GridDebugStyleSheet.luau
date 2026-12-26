@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local UseForwardRefFunction = require(Parent.ReactUtils).useForwardRef
@@ -25,8 +28,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		local Elements = {}
 		
 		for i = 0, Column do
+			local Text: string = if ShortName then `.{ShortName}-col-{i}` else `.col-{i}`
 			Elements[`DebugColColor${i}`] = ReactModule.createElement(StyleRuleModule, {
-				Selector = if ShortName then `.{ShortName}-col-{i}` else `.col-{i}`,
+				Selector = Text,
 				properties = {
 					BackgroundColor3 = Color3.fromRGB(math.floor(i / math.max(1, Column) * 255), math.floor((1 - i / math.max(1, Column)) * 255), (math.floor(i % 3 / 2 * 255)))
 				}

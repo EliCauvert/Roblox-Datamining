@@ -1,12 +1,15 @@
-﻿local Players = game:GetService("Players")
-local list = { "/team ", "/t ", "% " }
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Players = game:GetService("Players")
+local List = { "/team ", "/t ", "% " }
 
 function IsTeamCommand(Text: string): boolean
-	-- upvalues: list (copy)
-	for i = 1, #list do
-		local Entry = list[i]
+	-- upvalues: List (copy)
+	for i = 1, #List do
+		local Item = List[i]
 		
-		if string.sub(Text, 1, Entry:len()):lower() == Entry then
+		if string.sub(Text, 1, Item:len()):lower() == Item then
 			return true
 		end
 	end
@@ -46,8 +49,6 @@ function Module.TextUpdated(p1)
 		end
 	elseif IsTeamCommand(Text) then
 		p1:EnterTeamChat()
-		
-		return
 	end
 end
 
@@ -68,42 +69,52 @@ function Module.GetTeamChatColor(p1)
 	-- upvalues: Players (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
-	return if LocalPlayer.Team then LocalPlayer.Team.TeamColor.Color elseif p1.ChatSettings.DefaultChannelNameColor then p1.ChatSettings.DefaultChannelNameColor else Color3.fromRGB(35, 76, 142)
+	if LocalPlayer.Team then
+		return LocalPlayer.Team.TeamColor.Color
+	elseif p1.ChatSettings.DefaultChannelNameColor then
+		return p1.ChatSettings.DefaultChannelNameColor
+	else
+		return Color3.fromRGB(35, 76, 142)
+	end
 end
 
-local config = {
+local Methods = {
 	new = function(ChatWindow, ChatBar, ChatSettings)
 		-- upvalues: Module (copy)
-		local self = setmetatable({}, Module)
-		self.Destroyed = false
-		self.ChatWindow = ChatWindow
-		self.ChatBar = ChatBar
-		self.ChatSettings = ChatSettings
-		self.TextBox = ChatBar:GetTextBox()
-		self.MessageModeButton = ChatBar:GetMessageModeTextButton()
-		self.OriginalTeamText = ""
-		self.TeamChatEntered = false
-		self.MessageModeConnection = self.MessageModeButton.MouseButton1Click:connect(function()
-			-- upvalues: self (copy)
-			local Text = self.TextBox.Text
+		local Meta = setmetatable({}, Module)
+		Meta.Destroyed = false
+		Meta.ChatWindow = ChatWindow
+		Meta.ChatBar = ChatBar
+		Meta.ChatSettings = ChatSettings
+		Meta.TextBox = ChatBar:GetTextBox()
+		Meta.MessageModeButton = ChatBar:GetMessageModeTextButton()
+		Meta.OriginalTeamText = ""
+		Meta.TeamChatEntered = false
+		Meta.MessageModeConnection = Meta.MessageModeButton.MouseButton1Click:connect(function()
+			-- upvalues: Meta (copy)
+			local Text = Meta.TextBox.Text
 			
 			if string.sub(Text, 1, 1) == " " then
 				Text = string.sub(Text, 2)
 			end
-			self.ChatBar:ResetCustomState()
-			self.ChatBar:SetTextBoxText(Text)
-			self.ChatBar:CaptureFocus()
+			Meta.ChatBar:ResetCustomState()
+			Meta.ChatBar:SetTextBoxText(Text)
+			Meta.ChatBar:CaptureFocus()
 		end)
-		self:EnterTeamChat()
+		Meta:EnterTeamChat()
 		
-		return self
+		return Meta
 	end
 }
 
 function ProcessMessage(p1, ChatWindow, ChatBar, ChatSettings)
-	-- upvalues: config (copy)
+	-- upvalues: Methods (copy)
 	if ChatBar.TargetChannel == "Team" then return end
-	return if IsTeamCommand(p1) then config.new(ChatWindow, ChatBar, ChatSettings) else nil
+	if IsTeamCommand(p1) then
+		return Methods.new(ChatWindow, ChatBar, ChatSettings)
+	else
+		return nil
+	end
 end
 
 return {

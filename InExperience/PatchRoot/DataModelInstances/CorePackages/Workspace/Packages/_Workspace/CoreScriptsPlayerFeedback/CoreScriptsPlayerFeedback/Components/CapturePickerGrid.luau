@@ -1,4 +1,7 @@
-﻿local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
 local Parent = CoreScriptsPlayerFeedback.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -15,6 +18,16 @@ local MemoResult = ReactModule.memo(function(Frame)
 	local Capture = Frame.capture
 	local IsCaptureTypeMatch = Capture.CaptureType == Enum.CaptureType.Video
 	local IsIsDisabled = Frame.isDisabled == true
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: IsIsDisabled (copy), Frame (copy)
+		if not IsIsDisabled then
+			Frame.onToggle()
+		end
+	end, { IsIsDisabled, Frame.onToggle })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: Frame (copy)
+		Frame.onPreview()
+	end, { Frame.onPreview })
 	
 	return ReactModule.createElement("ImageButton", {
 		BackgroundColor3 = Color3.fromRGB(30, 30, 30),
@@ -24,10 +37,7 @@ local MemoResult = ReactModule.memo(function(Frame)
 		Image = "",
 		LayoutOrder = Frame.LayoutOrder,
 		Size = UDim2.fromScale(1, 1),
-		[ReactModule.Event.Activated] = ReactModule.useCallback(function()
-			-- upvalues: Frame (copy)
-			Frame.onPreview()
-		end, { Frame.onPreview })
+		[ReactModule.Event.Activated] = UseResult1
 	}, {
 		DisabledOverlay = if IsIsDisabled then ReactModule.createElement("Frame", {
 			BackgroundTransparency = 0.5,
@@ -53,12 +63,7 @@ local MemoResult = ReactModule.memo(function(Frame)
 				label = "",
 				AnchorPoint = Vector2.new(1, 0),
 				isChecked = Frame.isSelected,
-				onActivated = ReactModule.useCallback(function()
-					-- upvalues: IsIsDisabled (copy), Frame (copy)
-					if not IsIsDisabled then
-						Frame.onToggle()
-					end
-				end, { IsIsDisabled, Frame.onToggle }),
+				onActivated = UseResult,
 				Position = UDim2.new(1, -4, 0, 4)
 			})
 		})
@@ -69,8 +74,8 @@ return (ReactModule.memo(function(p1)
 	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), GetCaptureKeyModule (copy), MemoResult (copy), View (copy), Text (copy), ScrollView (copy), ScrollBarVisibility (copy)
 	local Count = 0
 	
-	for _, selectedKey in p1.selectedKeys do
-		if selectedKey then
+	for _, SelectedKey in p1.selectedKeys do
+		if SelectedKey then
 			Count += 1
 		end
 	end
@@ -84,7 +89,7 @@ return (ReactModule.memo(function(p1)
 			max = tostring(p1.maxSelections)
 		}
 	})
-	local config = {
+	local Data = {
 		UIPadding = ReactModule.createElement("UIPadding", {
 			PaddingTop = UDim.new(0, 2),
 			PaddingBottom = UDim.new(0, 2),
@@ -93,26 +98,26 @@ return (ReactModule.memo(function(p1)
 		}),
 		UIGridLayout = ReactModule.createElement("UIGridLayout", {
 			CellPadding = UDim2.new(0, 4, 0, 4),
-			CellSize = UDim2.new(0.3333333333333333, -3, 0, 100),
+			CellSize = UDim2.new(1 / 3, -3, 0, 100),
 			FillDirection = Enum.FillDirection.Horizontal,
 			SortOrder = Enum.SortOrder.LayoutOrder
 		})
 	}
 	
-	for LayoutOrder, capture in p1.captures do
-		local CaptureKeyModule = GetCaptureKeyModule(capture)
+	for LayoutOrder, Capture in p1.captures do
+		local CaptureKeyModule = GetCaptureKeyModule(Capture)
 		local IsSelectedKey = p1.selectedKeys[CaptureKeyModule] == true
-		config[CaptureKeyModule] = ReactModule.createElement(MemoResult, {
-			capture = capture,
+		Data[CaptureKeyModule] = ReactModule.createElement(MemoResult, {
+			capture = Capture,
 			isSelected = IsSelectedKey,
 			isDisabled = IsMaxSelectionsBelow and not IsSelectedKey,
 			onToggle = function()
-				-- upvalues: p1 (copy), capture (copy)
-				p1.onToggle(capture)
+				-- upvalues: p1 (copy), Capture (copy)
+				p1.onToggle(Capture)
 			end,
 			onPreview = function()
-				-- upvalues: p1 (copy), capture (copy)
-				p1.onPreview(capture)
+				-- upvalues: p1 (copy), Capture (copy)
+				p1.onPreview(Capture)
 			end,
 			LayoutOrder = LayoutOrder
 		})
@@ -162,7 +167,7 @@ return (ReactModule.memo(function(p1)
 					BackgroundTransparency = 1,
 					AutomaticSize = Enum.AutomaticSize.Y,
 					Size = UDim2.new(1, 0, 0, 0)
-				}, config)
+				}, Data)
 			})
 		})
 	})

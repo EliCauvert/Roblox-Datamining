@@ -1,6 +1,10 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+local MomentsCommonModule = require(MomentsCreation.Parent.MomentsCommon)
 local HostAnalyticsListenerModule = require(MomentsCreation.Analytics.hostAnalyticsListener)
-local FireAnalyticsEventFunction = require(MomentsCreation.Parent.MomentsCommon).Analytics.fireAnalyticsEvent
+local FireAnalyticsEventFunction = MomentsCommonModule.Analytics.fireAnalyticsEvent
 
 return function(p1, p2)
 	-- upvalues: FireAnalyticsEventFunction (copy), HostAnalyticsListenerModule (copy)

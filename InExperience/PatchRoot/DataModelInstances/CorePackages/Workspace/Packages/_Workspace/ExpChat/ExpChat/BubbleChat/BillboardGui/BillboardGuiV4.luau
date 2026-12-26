@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 28.0ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ExpChatSharedModule = require(Parent.ExpChatShared)
 local RoactModule = require(Parent.Roact)
@@ -54,7 +57,7 @@ local function getRecentMessages(p1, ScaledBubbleDuration, MaxBubbles)
 end
 
 local BubbleChatBillboard = (if game:DefineFastFlag("StopBubbleChatReactWarning", false) then RoactModule.Component else RoactModule.PureComponent):extend("BubbleChatBillboard")
-local config = { dampingRatio = 1, frequency = 4 }
+local Config = { dampingRatio = 1, frequency = 4 }
 local CurrentCamera = workspace.CurrentCamera
 workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
 	-- upvalues: CurrentCamera (ref)
@@ -73,9 +76,15 @@ function BubbleChatBillboard.init(p1)
 	if FFlagExpChatUseProximityStore then
 		local Context = ExpChatSharedModule.context
 		p1.ProximityStore = Context and Context.proximityStore
-		p1.invisibleCount, p1.setInvisibleCount = RoactModule.createBinding(100)
-		p1.renderDistanceBinding, p1.updateRenderDistanceBinding = RoactModule.createBinding(false)
-		p1.maximizeDistanceBinding, p1.updateMaximizeDistanceBinding = RoactModule.createBinding(false)
+		local Binding, Binding2 = RoactModule.createBinding(100)
+		p1.invisibleCount = Binding
+		p1.setInvisibleCount = Binding2
+		local Binding1, Binding2_1 = RoactModule.createBinding(false)
+		p1.renderDistanceBinding = Binding1
+		p1.updateRenderDistanceBinding = Binding2_1
+		local Binding3, Binding2_2 = RoactModule.createBinding(false)
+		p1.maximizeDistanceBinding = Binding3
+		p1.updateMaximizeDistanceBinding = Binding2_2
 	end
 	p1:setState({
 		isInsideRenderDistance = false,
@@ -89,7 +98,9 @@ function BubbleChatBillboard.init(p1)
 		filteredMessages = {}
 	})
 	p1.isMounted = false
-	p1.offset, p1.updateOffset = RoactModule.createBinding((Vector3.new()))
+	local Binding4, Binding2_3 = RoactModule.createBinding((Vector3.new()))
+	p1.offset = Binding4
+	p1.updateOffset = Binding2_3
 	p1.offsetMotor = OtterModule.createSingleMotor(0)
 	p1.offsetMotor:onStep(function(Y)
 		-- upvalues: p1 (copy)
@@ -98,16 +109,26 @@ function BubbleChatBillboard.init(p1)
 	p1.offsetGoal = 0
 	
 	if IsBorderlessBubbleChatEnabledModule() then
-		p1.borderlessDistanceTransparency, p1.updateBorderlessDistanceTransparency = RoactModule.createBinding(0)
-		p1.borderlessBillboardMaxDistance, p1.updateBorderlessBillboardMaxDistance = RoactModule.createBinding(GetBorderlessBubbleChatRenderDistanceModule(p1.props.chatSettings))
+		local Binding5, Binding2_4 = RoactModule.createBinding(0)
+		p1.borderlessDistanceTransparency = Binding5
+		p1.updateBorderlessDistanceTransparency = Binding2_4
+		local Binding6, Binding2_5 = RoactModule.createBinding(GetBorderlessBubbleChatRenderDistanceModule(p1.props.chatSettings))
+		p1.borderlessBillboardMaxDistance = Binding6
+		p1.updateBorderlessBillboardMaxDistance = Binding2_5
 		p1.isInsideBorderlessRenderDistance = nil
 		p1.borderlessDistanceFadeConnection = nil
 	end
-	p1.adorneeBinding, p1.updateAdorneeBinding = RoactModule.createBinding(nil)
-	p1.localAdorneeBinding, p1.updateLocalAdorneeBinding = RoactModule.createBinding(nil)
+	local Binding7, Binding2_6 = RoactModule.createBinding(nil)
+	p1.adorneeBinding = Binding7
+	p1.updateAdorneeBinding = Binding2_6
+	local Binding8, Binding2_7 = RoactModule.createBinding(nil)
+	p1.localAdorneeBinding = Binding8
+	p1.updateLocalAdorneeBinding = Binding2_7
 	
 	if FFlagExpChatUseProximityStore then
-		p1.voiceTimedOutBinding, p1.setVoiceTimedOutBinding = RoactModule.createBinding(false)
+		local Binding9, Binding2_8 = RoactModule.createBinding(false)
+		p1.voiceTimedOutBinding = Binding9
+		p1.setVoiceTimedOutBinding = Binding2_8
 	end
 	p1.heartbeatCount = 0
 	p1.lastDistanceUpdate = 0
@@ -265,21 +286,21 @@ local function messagesHaveChanged(FilteredMessages, FilteredMessages1): boolean
 	if CountFilteredMessages ~= CountFilteredMessages1 then
 		return true
 	end
-	for i, filteredMessage in FilteredMessages do
-		if filteredMessage.messageId ~= FilteredMessages1[i].messageId then
+	for i, FilteredMessage in FilteredMessages do
+		if FilteredMessage.messageId ~= FilteredMessages1[i].messageId then
 			return true
-		elseif filteredMessage.text ~= FilteredMessages1[i].text then
+		elseif FilteredMessage.text ~= FilteredMessages1[i].text then
 			return true
 		end
 	end
 	return false
 end
 
-local config1 = { filteredMessages = true }
+local Flags = { filteredMessages = true }
 
 function BubbleChatBillboard.shouldComponentUpdate(p1, p2, p3): boolean
-	-- upvalues: FFlagExpChatUseProximityStore (copy), messagesHaveChanged (copy), TutilsModule (copy), config1 (copy)
-	return if FFlagExpChatUseProximityStore or p1.state.isInsideRenderDistance == p3.isInsideRenderDistance or p3.isInsideRenderDistance then if messagesHaveChanged(p1.state.filteredMessages, p3.filteredMessages) then true else not TutilsModule.shallowEqual(p2, p1.props, config1) or not TutilsModule.shallowEqual(p3, p1.state, config1) else false
+	-- upvalues: FFlagExpChatUseProximityStore (copy), messagesHaveChanged (copy), TutilsModule (copy), Flags (copy)
+	return if FFlagExpChatUseProximityStore or p1.state.isInsideRenderDistance == p3.isInsideRenderDistance or p3.isInsideRenderDistance then if messagesHaveChanged(p1.state.filteredMessages, p3.filteredMessages) then true else not TutilsModule.shallowEqual(p2, p1.props, Flags) or not TutilsModule.shallowEqual(p3, p1.state, Flags) else false
 end
 
 function BubbleChatBillboard.cancelBorderlessDistanceFade(p1)
@@ -294,33 +315,31 @@ function BubbleChatBillboard.setBorderlessDistanceVisible(p1, IsInsideBorderless
 	if p1.isInsideBorderlessRenderDistance == IsInsideBorderlessRenderDistance then return end
 	p1.isInsideBorderlessRenderDistance = IsInsideBorderlessRenderDistance
 	p1:cancelBorderlessDistanceFade()
-	local v1: number = if IsInsideBorderlessRenderDistance then 0 else 1
+	local A: number = if IsInsideBorderlessRenderDistance then 0 else 1
 	
-	if p1.borderlessBillboardMaxDistance:getValue() ~= 1e999 then
-		p1.updateBorderlessDistanceTransparency(v1)
-		p1.updateBorderlessBillboardMaxDistance(1e999)
+	if p1.borderlessBillboardMaxDistance:getValue() ~= math.huge then
+		p1.updateBorderlessDistanceTransparency(A)
+		p1.updateBorderlessBillboardMaxDistance(math.huge)
 		
 		return
 	end
 	local Value = p1.borderlessDistanceTransparency:getValue()
 	
-	if Value == v1 then return end
+	if Value == A then return end
 	if p1.state.isShowingBorderlessBubbleChat and not UserGameSettings.ReducedMotion then
 		local Total = 0
 		p1.borderlessDistanceFadeConnection = RunService.RenderStepped:Connect(function(DeltaTime: number)
-			-- upvalues: Total (ref), p1 (copy), Value (copy), v1 (copy)
+			-- upvalues: Total (ref), p1 (copy), Value (copy), A (copy)
 			Total += DeltaTime
 			local Smallest = math.min(Total / 0.25, 1)
-			p1.updateBorderlessDistanceTransparency(Value + (v1 - Value) * Smallest)
+			p1.updateBorderlessDistanceTransparency(Value + (A - Value) * Smallest)
 			
 			if Smallest == 1 then
 				p1:cancelBorderlessDistanceFade()
 			end
 		end)
-		
-		return
 	else
-		p1.updateBorderlessDistanceTransparency(v1)
+		p1.updateBorderlessDistanceTransparency(A)
 	end
 end
 
@@ -349,7 +368,9 @@ function BubbleChatBillboard.render(p1)
 			if ExpChatProximityStoreExtraRendersBeforeUnmount < p1.invisibleCount:getValue() then return end
 			p1.setInvisibleCount(p1.invisibleCount:getValue() + 1)
 		end
-	elseif not p1.state.isInsideRenderDistance and not IsValueBelow then return end
+	elseif not p1.state.isInsideRenderDistance and not IsValueBelow then
+		return
+	end
 	local MapResult1 = if FFlagExpChatUseProximityStore then RoactModule.joinBindings({
 		renderDistance = p1.renderDistanceBinding,
 		maximizeDistance = p1.maximizeDistanceBinding
@@ -359,8 +380,8 @@ function BubbleChatBillboard.render(p1)
 			isDistant = not p2.maximizeDistance
 		}
 	end) else nil
-	local t = {}
-	local v1: boolean = p1.state.filteredMessages and #p1.state.filteredMessages > 0
+	local T = {}
+	local Enabled: boolean = p1.state.filteredMessages and #p1.state.filteredMessages > 0
 	local NoVoiceTimedOut: boolean = p1.props.voiceEnabled and not p1.state.voiceTimedOut
 	
 	if GlobalFlagsModule.AvatarChatEnabled and IsUserIdMatch then
@@ -387,7 +408,7 @@ function BubbleChatBillboard.render(p1)
 	
 	if FFlagExpChatUseProximityStore then
 		if p1.props.testMode or GlobalFlagsModule.AvatarChatEnabled or GlobalFlagsModule.ChromeEnabled then
-			t.PlayerButtons = RoactModule.createElement(PlayerButtonsModule, {
+			T.PlayerButtons = RoactModule.createElement(PlayerButtonsModule, {
 				LayoutOrder = 2,
 				Visible = if FFlagExpChatUseProximityStore and not p1.props.testMode then p1.voiceTimedOutBinding:map(function(p2)
 					-- upvalues: p1 (copy)
@@ -412,15 +433,15 @@ function BubbleChatBillboard.render(p1)
 				isCameraOnlyUser = p1.props.isCameraOnlyUser,
 				isVoiceServiceInitialized = p1.props.isVoiceServiceInitialized
 			})
-			t.listLayout = RoactModule.createElement("UIListLayout", {
+			T.listLayout = RoactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				HorizontalAlignment = Enum.HorizontalAlignment.Center,
 				VerticalAlignment = Enum.VerticalAlignment.Bottom,
 				Padding = UDim.new(0, 8)
 			})
-			t.padding = RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 8) })
-		elseif NoVoiceTimedOut and v1 == false then
-			t.VoiceBubble = RoactModule.createElement(BlankBubbleModule, {
+			T.padding = RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 8) })
+		elseif NoVoiceTimedOut and Enabled == false then
+			T.VoiceBubble = RoactModule.createElement(BlankBubbleModule, {
 				chatSettings = BubbleChatSettings,
 				userId = p1.props.userId,
 				renderInsert = RenderInsert,
@@ -431,7 +452,7 @@ function BubbleChatBillboard.render(p1)
 		end
 	elseif GlobalFlagsModule.AvatarChatEnabled or GlobalFlagsModule.ChromeEnabled then
 		if p1:shouldRenderPlayerButtons() then
-			t.PlayerButtons = RoactModule.createElement(PlayerButtonsModule, {
+			T.PlayerButtons = RoactModule.createElement(PlayerButtonsModule, {
 				LayoutOrder = 2,
 				chatSettings = p1.props.chatSettings,
 				isInsideMaximizeDistance = p1.state.isInsideMaximizeDistance,
@@ -450,16 +471,16 @@ function BubbleChatBillboard.render(p1)
 				isCameraOnlyUser = p1.props.isCameraOnlyUser,
 				isVoiceServiceInitialized = p1.props.isVoiceServiceInitialized
 			})
-			t.listLayout = RoactModule.createElement("UIListLayout", {
+			T.listLayout = RoactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				HorizontalAlignment = Enum.HorizontalAlignment.Center,
 				VerticalAlignment = Enum.VerticalAlignment.Bottom,
 				Padding = UDim.new(0, 8)
 			})
-			t.padding = RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 8) })
+			T.padding = RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 8) })
 		end
-	elseif NoVoiceTimedOut and v1 == false then
-		t.VoiceBubble = RoactModule.createElement(BlankBubbleModule, {
+	elseif NoVoiceTimedOut and Enabled == false then
+		T.VoiceBubble = RoactModule.createElement(BlankBubbleModule, {
 			chatSettings = BubbleChatSettings,
 			userId = p1.props.userId,
 			renderInsert = RenderInsert,
@@ -469,12 +490,12 @@ function BubbleChatBillboard.render(p1)
 		})
 	end
 	if IsIsShowingBorderlessBubbleChat then
-		t.PlayerButtons = nil
+		T.PlayerButtons = nil
 	end
 	local ShouldRenderCaret = p1:shouldRenderCaret()
 	
 	if FFlagExpChatUseProximityStore then
-		t.BubbleChatListContainer = RoactModule.createElement("Frame", {
+		T.BubbleChatListContainer = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.fromScale(1, 1),
 			Visible = MapResult1:map(function(p2)
@@ -506,8 +527,8 @@ function BubbleChatBillboard.render(p1)
 			})
 		})
 		
-		if v1 and not IsIsShowingBorderlessBubbleChat then
-			t.DistantBubbleContainer = RoactModule.createElement("Frame", {
+		if Enabled and not IsIsShowingBorderlessBubbleChat then
+			T.DistantBubbleContainer = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = UDim2.fromScale(1, 1),
 				Visible = MapResult1:map(function(p2): boolean
@@ -529,7 +550,7 @@ function BubbleChatBillboard.render(p1)
 			})
 		end
 	elseif p1.state.isInsideMaximizeDistance or IsIsShowingBorderlessBubbleChat then
-		t.BubbleChatList = RoactModule.createElement(BubbleChatListModule, {
+		T.BubbleChatList = RoactModule.createElement(BubbleChatListModule, {
 			userId = p1.props.userId,
 			isVisible = p1.state.isInsideMaximizeDistance or IsIsShowingBorderlessBubbleChat,
 			onLastBubbleFadeOut = p1.onLastBubbleFadeOut,
@@ -543,8 +564,8 @@ function BubbleChatBillboard.render(p1)
 			isDistant = if IsBorderlessBubbleChatEnabledModule() then not p1.state.isInsideMaximizeDistance else nil,
 			borderlessDistanceTransparency = if IsBorderlessBubbleChatEnabledModule() then p1.borderlessDistanceTransparency else nil
 		})
-	elseif v1 then
-		t.DistantBubble = RoactModule.createElement(ChatBubbleDistantModule, {
+	elseif Enabled then
+		T.DistantBubble = RoactModule.createElement(ChatBubbleDistantModule, {
 			fadingOut = not p1.state.filteredMessages or #p1.state.filteredMessages == 0,
 			onFadeOut = p1.onLastBubbleFadeOut,
 			chatSettings = BubbleChatSettings,
@@ -554,40 +575,44 @@ function BubbleChatBillboard.render(p1)
 			showCaret = ShouldRenderCaret
 		})
 	end
-	local LocalPlayerStudsOffset = IsUserIdMatch and BubbleChatSettings.LocalPlayerStudsOffset or vector.create(0, 1, 0.10000000149011612)
+	local LocalPlayerStudsOffset = IsUserIdMatch and BubbleChatSettings.LocalPlayerStudsOffset or Vector3.new(0, 1, 0.10000000149011612)
 	
-	return if FFlagExpChatUseProximityStore then RoactModule.createElement("BillboardGui", {
-		ResetOnSpawn = false,
-		Adornee = MapResult,
-		Active = if GlobalFlagsModule.AvatarChatEnabled then p1.voiceTimedOutBinding:map(function(p2)
-			-- upvalues: p1 (copy)
-			return p1:shouldRenderPlayerButtonsNew(p2)
-		end) else MapResult2:map(function(p2)
-			return p2
-		end),
-		Size = UDim2.fromOffset(500, 200),
-		SizeOffset = Vector2.new(0, 0.5),
-		StudsOffset = LocalPlayerStudsOffset + Vector3.new(0, BubbleChatSettings.VerticalStudsOffset, 0),
-		StudsOffsetWorldSpace = p1.offset,
-		MaxDistance = if IsIsShowingBorderlessBubbleChat then RoactModule.joinBindings({
-			renderDistance = p1.renderDistanceBinding,
-			borderlessDistanceTransparency = p1.borderlessDistanceTransparency,
-			borderlessBillboardMaxDistance = p1.borderlessBillboardMaxDistance
-		}):map(function(p2)
-			return if p2.renderDistance or p2.borderlessDistanceTransparency < 1 then p2.borderlessBillboardMaxDistance else 0
-		end) else p1.renderDistanceBinding:map(function(p2): number
-			return if p2 then 1e999 else 0
-		end)
-	}, t) else RoactModule.createElement("BillboardGui", {
-		ResetOnSpawn = false,
-		Adornee = MapResult,
-		Active = if GlobalFlagsModule.AvatarChatEnabled then p1:shouldRenderPlayerButtons() else NoVoiceTimedOut,
-		Size = UDim2.fromOffset(500, 200),
-		SizeOffset = Vector2.new(0, 0.5),
-		StudsOffset = LocalPlayerStudsOffset + Vector3.new(0, BubbleChatSettings.VerticalStudsOffset, 0),
-		StudsOffsetWorldSpace = p1.offset,
-		MaxDistance = if IsIsShowingBorderlessBubbleChat then p1.borderlessBillboardMaxDistance else nil
-	}, t)
+	if FFlagExpChatUseProximityStore then
+		return RoactModule.createElement("BillboardGui", {
+			ResetOnSpawn = false,
+			Adornee = MapResult,
+			Active = if GlobalFlagsModule.AvatarChatEnabled then p1.voiceTimedOutBinding:map(function(p2)
+				-- upvalues: p1 (copy)
+				return p1:shouldRenderPlayerButtonsNew(p2)
+			end) else MapResult2:map(function(p2)
+				return p2
+			end),
+			Size = UDim2.fromOffset(500, 200),
+			SizeOffset = Vector2.new(0, 0.5),
+			StudsOffset = LocalPlayerStudsOffset + Vector3.new(0, BubbleChatSettings.VerticalStudsOffset, 0),
+			StudsOffsetWorldSpace = p1.offset,
+			MaxDistance = if IsIsShowingBorderlessBubbleChat then RoactModule.joinBindings({
+				renderDistance = p1.renderDistanceBinding,
+				borderlessDistanceTransparency = p1.borderlessDistanceTransparency,
+				borderlessBillboardMaxDistance = p1.borderlessBillboardMaxDistance
+			}):map(function(p2)
+				return if p2.renderDistance or p2.borderlessDistanceTransparency < 1 then p2.borderlessBillboardMaxDistance else 0
+			end) else p1.renderDistanceBinding:map(function(p2): number
+				return if p2 then math.huge else 0
+			end)
+		}, T)
+	else
+		return RoactModule.createElement("BillboardGui", {
+			ResetOnSpawn = false,
+			Adornee = MapResult,
+			Active = if GlobalFlagsModule.AvatarChatEnabled then p1:shouldRenderPlayerButtons() else NoVoiceTimedOut,
+			Size = UDim2.fromOffset(500, 200),
+			SizeOffset = Vector2.new(0, 0.5),
+			StudsOffset = LocalPlayerStudsOffset + Vector3.new(0, BubbleChatSettings.VerticalStudsOffset, 0),
+			StudsOffsetWorldSpace = p1.offset,
+			MaxDistance = if IsIsShowingBorderlessBubbleChat then p1.borderlessBillboardMaxDistance else nil
+		}, T)
+	end
 end
 
 function BubbleChatBillboard.didUpdate(p1, _, p2)
@@ -609,7 +634,7 @@ function BubbleChatBillboard.didUpdate(p1, _, p2)
 end
 
 function BubbleChatBillboard.didMount(p1)
-	-- upvalues: CreateEffectFunction (copy), FFlagExpChatUseChatConfigStore (copy), GetChatConfigurationStoreModule (copy), IsBorderlessBubbleChatEnabledModule (copy), GetDisplayedBubbleMessagesModule (copy), GetServerTimeNowMillisModule (copy), getRecentMessages (copy), OtterModule (copy), FFlagExpChatUseAdorneeStore (copy), ExpChatSharedModule (copy), Players (copy), FFlagEasierUnmutingModule (copy), FFlagExpChatUseProximityStore (copy), RunService (copy), ExperienceChatHeartbeatIncrement (copy), CurrentCamera (ref), GetBorderlessBubbleChatRenderDistanceModule (copy), config (copy), GetBubbleDurationInMillisModule (copy), GetBubbleChatStartTimeMillisModule (copy)
+	-- upvalues: CreateEffectFunction (copy), FFlagExpChatUseChatConfigStore (copy), GetChatConfigurationStoreModule (copy), IsBorderlessBubbleChatEnabledModule (copy), GetDisplayedBubbleMessagesModule (copy), GetServerTimeNowMillisModule (copy), getRecentMessages (copy), OtterModule (copy), FFlagExpChatUseAdorneeStore (copy), ExpChatSharedModule (copy), Players (copy), FFlagEasierUnmutingModule (copy), FFlagExpChatUseProximityStore (copy), RunService (copy), ExperienceChatHeartbeatIncrement (copy), CurrentCamera (ref), GetBorderlessBubbleChatRenderDistanceModule (copy), Config (copy), GetBubbleDurationInMillisModule (copy), GetBubbleChatStartTimeMillisModule (copy)
 	p1.isMounted = true
 	
 	if p1.MessagesStore then
@@ -628,8 +653,6 @@ function BubbleChatBillboard.didMount(p1)
 				p1:setState({
 					filteredMessages = if IsBorderlessBubbleChatEnabledModule() then GetDisplayedBubbleMessagesModule(v1, ScaledBubbleDuration, MaxBubbles, GetServerTimeNowMillisModule()) else getRecentMessages(v1, ScaledBubbleDuration, MaxBubbles)
 				})
-				
-				return
 			else
 				p1:setState({ filteredMessages = {} })
 			end
@@ -679,7 +702,7 @@ function BubbleChatBillboard.didMount(p1)
 		end)
 	end
 	p1.heartbeatConn = RunService.Heartbeat:Connect(function(DeltaTime)
-		-- upvalues: p1 (copy), ExperienceChatHeartbeatIncrement (upval), FFlagExpChatUseAdorneeStore (upval), CurrentCamera (upval), FFlagExpChatUseProximityStore (upval), IsBorderlessBubbleChatEnabledModule (upval), GetBorderlessBubbleChatRenderDistanceModule (upval), OtterModule (upval), config (upval), GetServerTimeNowMillisModule (upval), GetBubbleDurationInMillisModule (upval), GetBubbleChatStartTimeMillisModule (upval)
+		-- upvalues: p1 (copy), ExperienceChatHeartbeatIncrement (upval), FFlagExpChatUseAdorneeStore (upval), CurrentCamera (upval), FFlagExpChatUseProximityStore (upval), IsBorderlessBubbleChatEnabledModule (upval), GetBorderlessBubbleChatRenderDistanceModule (upval), OtterModule (upval), Config (upval), GetServerTimeNowMillisModule (upval), GetBubbleDurationInMillisModule (upval), GetBubbleChatStartTimeMillisModule (upval)
 		if p1.props.billboardUpdateFrequency > 0 then
 			p1.lastDistanceUpdate += DeltaTime
 			
@@ -696,7 +719,8 @@ function BubbleChatBillboard.didMount(p1)
 		local AdorneeInstance = if FFlagExpChatUseAdorneeStore then getAdorneeInstance(p1.adorneeBinding:getValue(), p1.state.savedChatSettings.AdorneeName) else getAdorneeInstance(p1.props.adornee or p1.props.partOrModel, p1.state.savedChatSettings.AdorneeName)
 		
 		if CurrentCamera and AdorneeInstance then
-			local Distance = (CurrentCamera.CFrame.Position - (if AdorneeInstance:IsA("Attachment") then AdorneeInstance.WorldPosition else AdorneeInstance.Position)).Magnitude
+			local WorldPosition = if AdorneeInstance:IsA("Attachment") then AdorneeInstance.WorldPosition else AdorneeInstance.Position
+			local Distance = (CurrentCamera.CFrame.Position - WorldPosition).Magnitude
 			local IsDistanceBelow = Distance < p1.state.savedChatSettings.MaxDistance
 			local IsDistanceBelow1 = Distance < p1.state.savedChatSettings.MinimizeDistance
 			
@@ -722,20 +746,22 @@ function BubbleChatBillboard.didMount(p1)
 		
 		if math.abs(VerticalOffset - p1.offsetGoal) > 0.5 then
 			p1.offsetGoal = VerticalOffset
-			p1.offsetMotor:setGoal(OtterModule.spring(VerticalOffset, config))
+			p1.offsetMotor:setGoal(OtterModule.spring(VerticalOffset, Config))
 		end
 		local ServerTimeNowMillisModule = if IsBorderlessBubbleChatEnabledModule() then GetServerTimeNowMillisModule() else workspace:GetServerTimeNow() * 1000
 		local ScaledBubbleDuration = p1.state.savedChatSettings.BubbleDuration * 1000
 		
-		for _, filteredMessage in p1.state.filteredMessages do
-			if (if IsBorderlessBubbleChatEnabledModule() then GetBubbleDurationInMillisModule(filteredMessage, ScaledBubbleDuration) else ScaledBubbleDuration) <= ServerTimeNowMillisModule - (if IsBorderlessBubbleChatEnabledModule() then GetBubbleChatStartTimeMillisModule(filteredMessage) else filteredMessage.timestamp.UnixTimestampMillis) then
+		for _, FilteredMessage in p1.state.filteredMessages do
+			if (if IsBorderlessBubbleChatEnabledModule() then GetBubbleDurationInMillisModule(FilteredMessage, ScaledBubbleDuration) else ScaledBubbleDuration) <= ServerTimeNowMillisModule - (if IsBorderlessBubbleChatEnabledModule() then GetBubbleChatStartTimeMillisModule(FilteredMessage) else FilteredMessage.timestamp.UnixTimestampMillis) then
 				p1:setState(function(p2)
 					-- upvalues: IsBorderlessBubbleChatEnabledModule (upval), GetBubbleDurationInMillisModule (upval), ScaledBubbleDuration (copy), GetBubbleChatStartTimeMillisModule (upval), ServerTimeNowMillisModule (copy)
 					local FilteredMessages = {}
 					
-					for _, filteredMessage in ipairs(p2.filteredMessages) do
-						if ServerTimeNowMillisModule - (if IsBorderlessBubbleChatEnabledModule() then GetBubbleChatStartTimeMillisModule(filteredMessage) else filteredMessage.timestamp.UnixTimestampMillis) < (if IsBorderlessBubbleChatEnabledModule() then GetBubbleDurationInMillisModule(filteredMessage, ScaledBubbleDuration) else ScaledBubbleDuration) then
-							table.insert(FilteredMessages, filteredMessage)
+					for _, FilteredMessage in ipairs(p2.filteredMessages) do
+						local BubbleDurationInMillisModule = if IsBorderlessBubbleChatEnabledModule() then GetBubbleDurationInMillisModule(FilteredMessage, ScaledBubbleDuration) else ScaledBubbleDuration
+						
+						if ServerTimeNowMillisModule - (if IsBorderlessBubbleChatEnabledModule() then GetBubbleChatStartTimeMillisModule(FilteredMessage) else FilteredMessage.timestamp.UnixTimestampMillis) < BubbleDurationInMillisModule then
+							table.insert(FilteredMessages, FilteredMessage)
 						end
 					end
 					return { filteredMessages = FilteredMessages }
@@ -842,7 +868,13 @@ end
 if FFlagExpChatUseAdorneeStore then
 	local v1 = RoactRoduxModule.connect(mapStateToProps)(BubbleChatBillboard)
 	
-	return if ExpChatMemoBillboardGui then ReactModule.memo(v1) else v1
+	if ExpChatMemoBillboardGui then
+		return ReactModule.memo(v1)
+	else
+		return v1
+	end
+elseif ExpChatMemoBillboardGui then
+	return ReactModule.memo(RoactRoduxModule.connect(mapStateToProps)(BubbleChatBillboard))
 else
-	return if ExpChatMemoBillboardGui then ReactModule.memo(RoactRoduxModule.connect(mapStateToProps)(BubbleChatBillboard)) else RoactRoduxModule.connect(mapStateToProps)(BubbleChatBillboard)
+	return RoactRoduxModule.connect(mapStateToProps)(BubbleChatBillboard)
 end

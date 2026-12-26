@@ -1,8 +1,12 @@
-﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local ReactModule = require(Parent.React)
+local AvatarExperienceModelModule = require(Parent.AvatarExperienceModel)
 local _ = require(AvatarExperienceInspectAndBuy.Types)
-local ItemTypeEnum = require(Parent.AvatarExperienceModel).Enums.ItemTypeEnum
+local ItemTypeEnum = AvatarExperienceModelModule.Enums.ItemTypeEnum
 local ConstantsModule = require(AvatarExperienceInspectAndBuy.Constants)
 local AssetLocalizationKeys = ConstantsModule.AssetLocalizationKeys
 local BundleLocalizationKeys = ConstantsModule.BundleLocalizationKeys

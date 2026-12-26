@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local PromiseModule = require(Parent.Promise)
 local Url = require(Parent.Http).Url
@@ -11,10 +14,10 @@ local FriendsRequestTelemetryModule = require(script.Parent.FriendsRequestTeleme
 
 local function collectFriendIdsFromResponse(ResponseBody)
 	local List = {}
-	local Data = ResponseBody and ResponseBody.data or {}
-	for _, entry in Data do
-		if entry.id ~= nil then
-			table.insert(List, (tostring(entry.id)))
+	
+	for _, Value in ResponseBody and ResponseBody.data or {} do
+		if Value.id ~= nil then
+			table.insert(List, (tostring(Value.id)))
 		end
 	end
 	return List
@@ -30,8 +33,9 @@ return function(p1, p2)
 		return PromiseModule.reject("GetOnlineFriends called with nil userId")
 	end
 	local RequestId = if FFlagFriendsSignalMigrationTelemetry then FriendsRequestTelemetryModule.generateRequestId(p2) else nil
+	local RequestOptions = if FFlagFriendsSignalMigrationTelemetry then FriendsRequestTelemetryModule.getRequestOptions(RequestId) else nil
 	
-	return MyHttpRequestModule(string.format("%s/users/%s/friends/online", Url.FRIEND_URL, (tostring(p1))), "GET", if FFlagFriendsSignalMigrationTelemetry then FriendsRequestTelemetryModule.getRequestOptions(RequestId) else nil):andThen(function(Result)
+	return MyHttpRequestModule(string.format("%s/users/%s/friends/online", Url.FRIEND_URL, (tostring(p1))), "GET", RequestOptions):andThen(function(Result)
 		-- upvalues: FFlagFriendsSignalMigrationTelemetry (upval), RequestId (copy), FriendsRequestTelemetryModule (upval), collectFriendIdsFromResponse (upval)
 		local ResponseBody = if Result then Result.responseBody else nil
 		

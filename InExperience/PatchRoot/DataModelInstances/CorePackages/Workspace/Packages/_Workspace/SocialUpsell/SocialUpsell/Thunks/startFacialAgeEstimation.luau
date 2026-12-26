@@ -1,4 +1,7 @@
-﻿local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
 local Parent = SocialUpsell.Parent
 local AmpUpsellModule = require(Parent.AmpUpsell)
 local AccessResponseEnum = AmpUpsellModule.AmpEnums.AccessResponseEnum
@@ -23,39 +26,39 @@ return function(p1, Callback1, Callback, Source, p2, p3)
 	return function(p4)
 		-- upvalues: p3 (copy), p1 (copy), SocialUpsellTypeModule (upval), Source (copy), AccessResponseEnum (upval), Callback1 (copy), Callback (copy), FFlagEnableAEGIS2CommsFAEUpsell (upval), p2 (copy), InExpAmpWizardController (upval), FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature (upval), FStringCoreContentAmpNameSpace (upval), OpenAmpWizardContainerFunction (upval), ManuallyInvokeAmpUpsell2 (upval), ManuallyInvokeAmpUpsellModule (upval), FStringCommsFAEFeatureNameModule (upval), FStringCommsFAENamespaceModule (upval), AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), NavigateBackFunction (upval), NavigateDownFunction (upval)
 		if p3 then
-			local P0 = p1 or SocialUpsellTypeModule.FacialAgeEstimation .. (Source or "")
+			local p5 = p1 or SocialUpsellTypeModule.FacialAgeEstimation .. (Source or "")
 			
 			local function vpcCompletionCallback(Granted, _)
 				-- upvalues: AccessResponseEnum (upval), Callback1 (upval), Callback (upval)
 				if Granted == AccessResponseEnum.Granted then
 					if Callback1 then
 						Callback1()
-						
-						return
 					end
 				elseif Callback then
 					Callback()
 				end
 			end
 			
-			return if FFlagEnableAEGIS2CommsFAEUpsell and p2 then InExpAmpWizardController.OpenAmpWizardContainerInExp(FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature, vpcCompletionCallback, nil, P0, nil, FStringCoreContentAmpNameSpace) else p4:dispatch(OpenAmpWizardContainerFunction(FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature, vpcCompletionCallback, nil, P0, nil, FStringCoreContentAmpNameSpace))
+			if FFlagEnableAEGIS2CommsFAEUpsell and p2 then
+				return InExpAmpWizardController.OpenAmpWizardContainerInExp(FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature, vpcCompletionCallback, nil, p5, nil, FStringCoreContentAmpNameSpace)
+			else
+				return p4:dispatch(OpenAmpWizardContainerFunction(FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature, vpcCompletionCallback, nil, p5, nil, FStringCoreContentAmpNameSpace))
+			end
 		elseif FFlagEnableAEGIS2CommsFAEUpsell and p2 then
-			local P0 = p1 or SocialUpsellTypeModule.FacialAgeEstimation
+			local p6 = p1 or SocialUpsellTypeModule.FacialAgeEstimation
 			
-			return if ManuallyInvokeAmpUpsell2 then ManuallyInvokeAmpUpsellModule(P0, Callback1, Callback) else InExpAmpWizardController.OpenAmpWizardContainerInExp(FStringCommsFAEFeatureNameModule, function(Granted, _)
+			return if ManuallyInvokeAmpUpsell2 then ManuallyInvokeAmpUpsellModule(p6, Callback1, Callback) else InExpAmpWizardController.OpenAmpWizardContainerInExp(FStringCommsFAEFeatureNameModule, function(Granted, _)
 				-- upvalues: AccessResponseEnum (upval), Callback1 (upval), Callback (upval)
 				if Granted == AccessResponseEnum.Granted then
 					if Callback1 then
 						Callback1()
-						
-						return
 					end
 				elseif Callback then
 					Callback()
 				end
-			end, nil, P0, nil, FStringCommsFAENamespaceModule)
+			end, nil, p6, nil, FStringCommsFAENamespaceModule)
 		else
-			local config = {
+			local Data = {
 				name = AppPage.AmpWizardContainer,
 				extraProps = {
 					skipFacialAgeEstimationWebLinkModal = true,
@@ -73,8 +76,6 @@ return function(p1, Callback1, Callback, Source, p2, p3)
 						if Granted == AccessResponseEnum.Granted then
 							if Callback1 then
 								Callback1()
-								
-								return
 							end
 						elseif Callback then
 							Callback()
@@ -83,7 +84,11 @@ return function(p1, Callback1, Callback, Source, p2, p3)
 				}
 			}
 			
-			return if FFlagSignalsNavP3Dispatch then NavigationCommands.down(NavigationCommands.fromLegacyPage(config)) else p4:dispatch(NavigateDownFunction(config))
+			if FFlagSignalsNavP3Dispatch then
+				return NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			else
+				return p4:dispatch(NavigateDownFunction(Data))
+			end
 		end
 	end
 end

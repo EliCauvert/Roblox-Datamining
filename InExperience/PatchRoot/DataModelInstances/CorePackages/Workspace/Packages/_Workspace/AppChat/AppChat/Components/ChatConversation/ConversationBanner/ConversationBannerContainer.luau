@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local CryoModule = require(Parent.Cryo)
@@ -16,7 +19,7 @@ local UseGetConversationFromIdModule = require(AppChat.Hooks.useGetConversationF
 local UseGetOneToOneFriendIdFromConversationIdModule = require(AppChat.Hooks.useGetOneToOneFriendIdFromConversationId)
 local _ = require(AppChat.Models.ConversationChannels)
 local ConversationBannerModule = require(script.Parent.ConversationBanner)
-local config = {
+local Map = {
 	[ConversationTopModal.AddTrustedConnection] = {
 		onActivatedOverlayVariant = ConversationOverlay.AddTrustedConnectionU18
 	},
@@ -24,17 +27,17 @@ local config = {
 		onActivatedOverlayVariant = ConversationOverlay.TrustedConnectionRequestU18
 	}
 }
-local config1 = {
+local Data = {
 	actionText = "PLACEHOLDER Action",
 	bodyText = "PLACEHOLDER Body",
 	onDismissed = function() end
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config1 (copy), UseNavigationFunction (copy), config (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), UseGetConversationFromIdModule (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), ReactModule (copy), ConversationTopModalTelemetryModule (copy), ModalTelemetryModule (copy), EnumScreensModule (copy), ConversationBannerModule (copy)
-	local UnionResult = CryoModule.Dictionary.union(config1, p1)
+	-- upvalues: CryoModule (copy), Data (copy), UseNavigationFunction (copy), Map (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), UseGetConversationFromIdModule (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), ReactModule (copy), ConversationTopModalTelemetryModule (copy), ModalTelemetryModule (copy), EnumScreensModule (copy), ConversationBannerModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(Data, p1)
 	local UseNavigationResult = UseNavigationFunction()
-	local Entry = config[UnionResult.modalVariant]
+	local Entry = Map[UnionResult.modalVariant]
 	local ModalContext: string? = nil
 	local UseTelemetryModuleResult = UseTelemetryModule(ChatConversationTelemetryLayerModule.Context)
 	local UseGetConversationFromIdModuleResult = UseGetConversationFromIdModule(UnionResult.conversationId)
@@ -80,11 +83,15 @@ return ReactModule.memo(function(p1)
 		UseGetOneToOneFriendIdFromConversationIdModuleResult
 	})
 	
-	return if Entry then ReactModule.createElement(ConversationBannerModule, {
-		actionText = UnionResult.actionText,
-		bodyText = UnionResult.bodyText,
-		onDismissed = UseResult,
-		onActivated = UseResult1,
-		layoutOrder = UnionResult.layoutOrder
-	}) else nil
+	if Entry then
+		return ReactModule.createElement(ConversationBannerModule, {
+			actionText = UnionResult.actionText,
+			bodyText = UnionResult.bodyText,
+			onDismissed = UseResult,
+			onActivated = UseResult1,
+			layoutOrder = UnionResult.layoutOrder
+		})
+	else
+		return nil
+	end
 end)

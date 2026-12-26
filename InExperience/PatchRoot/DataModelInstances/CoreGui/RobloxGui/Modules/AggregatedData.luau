@@ -1,26 +1,27 @@
-﻿local AggregatedDataModule = {}
-AggregatedDataModule.__index = AggregatedDataModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
 
-function AggregatedDataModule.new()
-	-- upvalues: AggregatedDataModule (copy)
-	local t = {}
-	setmetatable(t, AggregatedDataModule)
+local Module = {}
+Module.__index = Module
+
+function Module.new()
+	-- upvalues: Module (copy)
+	local T = {}
+	setmetatable(T, Module)
 	
-	return t
+	return T
 end
 
-local function _(p1: string): number
-	return p1:find("rbxassetid://")
+local function isRbxAssetId(Str: string): number
+	return Str:find("rbxassetid://")
 end
 
-function AggregatedDataModule:addPlay(Text: string, Playtime, Loopcount)
+function Module:addPlay(Text: string, Playtime, Loopcount)
 	if not Text:find("rbxassetid://") then return end
 	local Segment: string = Text:sub(14)
 	
 	if self[Segment] == nil then
 		self[Segment] = { playtime = Playtime, loopcount = Loopcount }
-		
-		return
 	else
 		local v1 = self[Segment]
 		v1.playtime += Playtime
@@ -29,4 +30,4 @@ function AggregatedDataModule:addPlay(Text: string, Playtime, Loopcount)
 	end
 end
 
-return AggregatedDataModule
+return Module

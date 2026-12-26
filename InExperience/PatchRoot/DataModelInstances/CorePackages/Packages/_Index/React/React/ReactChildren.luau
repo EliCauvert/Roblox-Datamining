@@ -1,29 +1,33 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local Parent = script.Parent.Parent
 local _ = require(Parent.Shared)
 local InvariantFunction = require(Parent.Shared).invariant
 local ReactSymbols = require(Parent.Shared).ReactSymbols
 local GetIteratorFnFunction = ReactSymbols.getIteratorFn
-local REACTELEMENTTYPE = ReactSymbols.REACT_ELEMENT_TYPE
-local REACTPORTALTYPE = ReactSymbols.REACT_PORTAL_TYPE
+local ReactElementType = ReactSymbols.REACT_ELEMENT_TYPE
+local ReactPortalType = ReactSymbols.REACT_PORTAL_TYPE
 local Array = require(Parent.LuauPolyfill).Array
 local ReactElementModule = require(script.Parent.ReactElement)
 local IsValidElementFunction = ReactElementModule.isValidElement
 local CloneAndReplaceKeyFunction = ReactElementModule.cloneAndReplaceKey
 
-local function _(Text: string): string
+local function escape(Text: string): string --[[ Line: 45 | Recovered 4 calls inlined by the compiler ]]
 	return "$" .. string.gsub(string.gsub(Text, "=", "=0"), ":", "=2")
 end
 
-local _ = function(p1)
+local function escapeUserProvidedKey(p1)
 	return p1
 end
 
-local _ = function(p1, p2): string
-	return if typeof(p1) == "table" and p1 ~= nil and p1.key ~= nil then "$" .. string.gsub(string.gsub(tostring(p1.key), "=", "=0"), ":", "=2") else tostring(p2)
+local function getElementKey(p1, p2): string --[[ Line: 73 | Recovered 3 calls inlined by the compiler ]]
+	-- upvalues: escape (copy)
+	return if typeof(p1) == "table" and p1 ~= nil and p1.key ~= nil then escape(tostring(p1.key)) else tostring(p2)
 end
 
 local function mapIntoArray(p1, List, Text, Text1, Callback): number
-	-- upvalues: REACTELEMENTTYPE (copy), REACTPORTALTYPE (copy), Array (copy), mapIntoArray (copy), IsValidElementFunction (copy), CloneAndReplaceKeyFunction (copy), GetIteratorFnFunction (copy)
+	-- upvalues: ReactElementType (copy), ReactPortalType (copy), Array (copy), mapIntoArray (copy), IsValidElementFunction (copy), CloneAndReplaceKeyFunction (copy), GetIteratorFnFunction (copy), escape (copy), getElementKey (copy)
 	local ValueType = typeof(p1)
 	
 	if ValueType == "nil" or ValueType == "boolean" or ValueType == "userdata" then
@@ -38,14 +42,14 @@ local function mapIntoArray(p1, List, Text, Text1, Callback): number
 	elseif ValueType == "table" then
 		local Typeof1 = p1["$$typeof"]
 		
-		if Typeof1 == REACTELEMENTTYPE or Typeof1 == REACTPORTALTYPE then
+		if Typeof1 == ReactElementType or Typeof1 == ReactPortalType then
 			Flag = true
 		end
 	end
 	if Flag then
 		local v1 = p1
 		local CallbackResult = Callback(v1)
-		local Text2 = if Text1 == "" then "." .. (if typeof(v1) == "table" and v1 ~= nil and v1.key ~= nil then "$" .. string.gsub(string.gsub(tostring(v1.key), "=", "=0"), ":", "=2") else tostring(1)) else Text1
+		local Text2 = if Text1 == "" then "." .. getElementKey(v1, 1) else Text1
 		
 		if Array.isArray(CallbackResult) then
 			mapIntoArray(CallbackResult, List, if Text2 == nil then "" else Text2 .. "/", "", function(p2)
@@ -66,7 +70,7 @@ local function mapIntoArray(p1, List, Text, Text1, Callback): number
 		if Array.isArray(p1) then
 			for i = 1, #p1 do
 				local v2 = p1[i]
-				Total += mapIntoArray(v2, List, Text, Text3 .. (if typeof(v2) == "table" and v2 ~= nil and v2.key ~= nil then "$" .. string.gsub(string.gsub(tostring(v2.key), "=", "=0"), ":", "=2") else tostring(i)), Callback)
+				Total += mapIntoArray(v2, List, Text, Text3 .. getElementKey(v2, i), Callback)
 			end
 			return Total
 		else
@@ -74,14 +78,14 @@ local function mapIntoArray(p1, List, Text, Text1, Callback): number
 			
 			if typeof(IteratorFn) == "function" then
 				local IteratorFnResult = IteratorFn(p1)
-				local v3 = 1
-				local v4 = IteratorFnResult.next()
-				while not v4.done do
-					local Value = v4.value
-					local Text4: string = if typeof(Value) == "table" and Value ~= nil and Value.key ~= nil then "$" .. string.gsub(string.gsub(tostring(Value.key), "=", "=0"), ":", "=2") else tostring(v3)
-					v3 += 1
-					Total += mapIntoArray(Value, List, Text, Text3 .. Text4, Callback)
-					v4 = IteratorFnResult.next()
+				local A = 1
+				local v3 = IteratorFnResult.next()
+				while not v3.done do
+					local Value = v3.value
+					local ElementKey: string = getElementKey(Value, A)
+					A += 1
+					Total += mapIntoArray(Value, List, Text, Text3 .. ElementKey, Callback)
+					v3 = IteratorFnResult.next()
 				end
 			end
 			return Total
@@ -94,9 +98,9 @@ local function mapChildren(p2, Callback, _)
 	if p2 == nil then
 		return nil
 	else
-		local t = {}
+		local T = {}
 		local Count = 1
-		mapIntoArray(p2, t, "", "", function(p3)
+		mapIntoArray(p2, T, "", "", function(p3)
 			-- upvalues: Callback (copy), Count (ref)
 			local CallbackResult = Callback(p3, Count)
 			Count += 1
@@ -104,7 +108,7 @@ local function mapChildren(p2, Callback, _)
 			return CallbackResult
 		end)
 		
-		return t
+		return T
 	end
 end
 

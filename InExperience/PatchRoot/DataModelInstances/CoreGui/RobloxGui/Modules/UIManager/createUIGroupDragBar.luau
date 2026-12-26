@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script.Parent
 local DragBarModule = require(Parent.DragBar)
 local ConstantsModule = require(Parent.Constants)
 local CoreGui = game:GetService("CoreGui")
@@ -6,7 +9,7 @@ local CoreGui = game:GetService("CoreGui")
 return function(p1)
 	-- upvalues: CoreGui (copy), ConstantsModule (copy), DragBarModule (copy)
 	local Part = Instance.new("Part")
-	Part.Size = vector.create(0.6000000238418579, 0.11999999731779099, 9.999999747378752e-06)
+	Part.Size = Vector3.new(0.6000000238418579, 0.11999999731779099, 9.999999747378752e-06)
 	Part.Name = p1.name .. "_DragBar"
 	Part.Color = Color3.new(1, 1, 1)
 	Part.Parent = workspace.CurrentCamera

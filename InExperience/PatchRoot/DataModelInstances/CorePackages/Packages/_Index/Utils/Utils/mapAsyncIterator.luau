@@ -1,9 +1,12 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script.Parent.Parent
 local Boolean = require(Parent.LuauPolyfill).Boolean
 local PromiseModule = require(Parent.Promise)
 local Callback = nil
 local IteratorResult = nil
-local MapAsyncIteratorModule = {
+local Module = {
 	mapAsyncIterator = function(p1, p2, p3)
 		-- upvalues: PromiseModule (copy), Boolean (copy), Callback (ref), IteratorResult (ref)
 		local ReturnFunction = nil
@@ -43,7 +46,11 @@ local MapAsyncIteratorModule = {
 			end,
 			throw = function(_, p4)
 				-- upvalues: p1 (copy), mapResult (copy), v2 (ref), PromiseModule (upval), v1 (ref)
-				return if typeof(p1.throw) == "function" then p1.throw(p1, p4):andThen(mapResult, v2) else PromiseModule.reject(p4):catch(v1)
+				if typeof(p1.throw) == "function" then
+					return p1.throw(p1, p4):andThen(mapResult, v2)
+				else
+					return PromiseModule.reject(p4):catch(v1)
+				end
 			end
 		}
 	end
@@ -61,4 +68,4 @@ IteratorResult = function(Result)
 	return { done = false, value = Result }
 end
 
-return MapAsyncIteratorModule
+return Module

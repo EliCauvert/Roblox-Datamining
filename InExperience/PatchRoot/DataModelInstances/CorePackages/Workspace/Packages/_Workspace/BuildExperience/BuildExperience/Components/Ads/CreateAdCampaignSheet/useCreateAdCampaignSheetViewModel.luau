@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 24.6ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local HttpService = game:GetService("HttpService")
 local LocalizationService = game:GetService("LocalizationService")
@@ -36,39 +39,39 @@ local CampaignEndMsFunction = require(script.Parent.Parent.adCampaignScheduleUti
 local UseDefaultFocusBehaviorFunction = ReactFocusNavigationModule.useDefaultFocusBehavior
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local Signal = SignalsModule.createSignal({ status = "succeeded" })
-local config = {
+local Data = {
 	isDismissed = false,
 	isRetryPending = false,
 	isSheetHiddenAfterRetry = false,
 	markRetrying = function() end,
 	markDismissed = function() end
 }
-local EventMap = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
-local function _(Value: number)
+local function formatNumber(Value: number)
 	-- upvalues: NumberLocalization (copy), LocalizationService (copy)
 	return NumberLocalization.localize(string.format("%.0f", (math.floor(Value))), LocalizationService.RobloxLocaleId)
 end
 
-local _ = function(p1, p2)
+local function requireCampaignValue(p1, p2)
 	if p1 == nil then
 		error(`{p2} is required for the two-option ad campaign sheet`)
 	end
 	return p1
 end
 
-local _ = function(p3)
+local function requireCampaignOffers(p3)
 	if p3 == nil or p3.feedback == nil and p3.plays == nil then
 		error("campaignOffers is required for the two-option ad campaign sheet")
 	end
 	return p3
 end
 
-local _ = function(p3, p4)
-	return if p4 == "feedback" then p3.feedback elseif p4 == "plays" then p3.plays else nil
+local function getCampaignOffer(p3, CampaignOption) --[[ Line: 147 | Recovered 2 calls inlined by the compiler ]]
+	return if CampaignOption == "feedback" then p3.feedback elseif CampaignOption == "plays" then p3.plays else nil
 end
 
 local function toCampaignOption(Feedback, Title, RunDates, Description, Free)
@@ -85,8 +88,8 @@ local function toCampaignOption(Feedback, Title, RunDates, Description, Free)
 	}
 end
 
-local function useTwoOptionsControls(IsOpen, Callback, Callback2, CampaignOffers, IsIsCreatePending, IsHasCreateError, Callback1, AttemptedOption, AdsManager, UniverseId, NoIsDismissed, IsRetryPending, IsSheetHiddenAfterRetry, p3, UniverseId1)
-	-- upvalues: ResponsiveModule (copy), CreatorAgentChatModule (copy), AdCampaignEligibilityUtilsModule (copy), ReactModule (copy), SignalsReactModule (copy), Signal (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseDefaultFocusBehaviorFunction (copy), UseOpenBuyRobuxWebViewModule (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), GetAdsManagerUrlModule (copy), UseOpenWebViewWithResumeRefreshModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), SendBuildExperienceEventModule (copy), HttpService (copy)
+local function useTwoOptionsControls(IsOpen, Callback, Callback2, CampaignOffers, IsIsCreatePending, IsHasCreateError, Callback1, AttemptedOption, AdsManager, UniverseId, NoIsDismissed, IsRetryPending, IsSheetHiddenAfterRetry, Enabled, UniverseId1)
+	-- upvalues: ResponsiveModule (copy), CreatorAgentChatModule (copy), AdCampaignEligibilityUtilsModule (copy), ReactModule (copy), SignalsReactModule (copy), Signal (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), UseDefaultFocusBehaviorFunction (copy), UseOpenBuyRobuxWebViewModule (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), GetAdsManagerUrlModule (copy), UseOpenWebViewWithResumeRefreshModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), SendBuildExperienceEventModule (copy), HttpService (copy), getCampaignOffer (copy)
 	local UsePreferredInputResult = ResponsiveModule.usePreferredInput()
 	local AdCampaignCheckFundsFunction = CreatorAgentChatModule.getCreatorAgentChatStore(false).adCampaignCheckFunds
 	local DefaultOffer = AdCampaignEligibilityUtilsModule.getDefaultOffer(CampaignOffers)
@@ -95,14 +98,12 @@ local function useTwoOptionsControls(IsOpen, Callback, Callback2, CampaignOffers
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(if UseStateResult1 == nil then Signal else UseStateResult1.state)
-	local UseResult = ReactModule.useCallback(function(p4)
+	local UseResult = ReactModule.useCallback(function(p3)
 		-- upvalues: UseStateResult2_1 (copy), AdCampaignCheckFundsFunction (copy)
-		if p4 == nil or p4.fundingType ~= "paid" then
+		if p3 == nil or p3.fundingType ~= "paid" then
 			UseStateResult2_1(nil)
-			
-			return
 		else
-			UseStateResult2_1(AdCampaignCheckFundsFunction({ campaignOption = p4.campaignOption }))
+			UseStateResult2_1(AdCampaignCheckFundsFunction({ campaignOption = p3.campaignOption }))
 		end
 	end, { AdCampaignCheckFundsFunction })
 	ReactModule.useEffect(function()
@@ -114,15 +115,11 @@ local function useTwoOptionsControls(IsOpen, Callback, Callback2, CampaignOffers
 		end
 	end, { UseStateResult1 or false })
 	ReactModule.useEffect(function()
-		-- upvalues: IsOpen (copy), IsHasCreateError (copy), UseStateResult2 (copy), CampaignOption (copy), UseStateResult2_1 (copy), IsIsCreatePending (copy), CampaignOffers (copy)
+		-- upvalues: IsOpen (copy), IsHasCreateError (copy), UseStateResult2 (copy), CampaignOption (copy), UseStateResult2_1 (copy), IsIsCreatePending (copy), CampaignOffers (copy), getCampaignOffer (upval)
 		if IsOpen then
-			UseStateResult2(function(p4)
-				-- upvalues: IsIsCreatePending (upval), IsHasCreateError (upval), CampaignOffers (upval), CampaignOption (upval)
-				if (IsIsCreatePending or IsHasCreateError) and (if p4 == "feedback" then CampaignOffers.feedback elseif p4 == "plays" then CampaignOffers.plays else nil) ~= nil then
-					return p4
-				else
-					return CampaignOption
-				end
+			UseStateResult2(function(p3)
+				-- upvalues: IsIsCreatePending (upval), IsHasCreateError (upval), CampaignOffers (upval), CampaignOption (upval), getCampaignOffer (upval)
+				return if (IsIsCreatePending or IsHasCreateError) and getCampaignOffer(CampaignOffers, p3) ~= nil then p3 else CampaignOption
 			end)
 			
 			return
@@ -138,18 +135,18 @@ local function useTwoOptionsControls(IsOpen, Callback, Callback2, CampaignOffers
 		CampaignOption,
 		CampaignOffers
 	})
-	local Feedback = if UseStateResult == "feedback" then CampaignOffers.feedback elseif UseStateResult == "plays" then CampaignOffers.plays else nil
+	local CampaignOffer = getCampaignOffer(CampaignOffers, UseStateResult)
 	local NoCurrent: boolean = IsHasCreateError and (UseRefResult.current == nil or UseRefResult.current == UseStateResult)
 	ReactModule.useEffect(function()
-		-- upvalues: IsOpen (copy), NoCurrent (copy), IsIsCreatePending (copy), UseResult (copy), Feedback (copy)
+		-- upvalues: IsOpen (copy), NoCurrent (copy), IsIsCreatePending (copy), UseResult (copy), CampaignOffer (copy)
 		if IsOpen and not NoCurrent and not IsIsCreatePending then
-			UseResult(Feedback)
+			UseResult(CampaignOffer)
 		end
 	end, {
 		IsOpen,
 		IsIsCreatePending,
 		NoCurrent,
-		Feedback,
+		CampaignOffer,
 		UseResult
 	})
 	local NoCurrent1 = FFlagBuildAdsFundedNotCreatedError and (IsOpen and (NoIsDismissed and NoCurrent or IsRetryPending))
@@ -159,65 +156,63 @@ local function useTwoOptionsControls(IsOpen, Callback, Callback2, CampaignOffers
 		shouldRestoreFocus = false,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
 		isFocusable = IsOpen and not NoCurrent1_1,
-		eventMap = EventMap,
+		eventMap = Map,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), Callback (copy)
 			return {
 				[FocusNavigationEventNameEnum.NavigateBack] = {
-					handler = InputHandlersModule.onRelease(function(p4)
+					handler = InputHandlersModule.onRelease(function(p3)
 						-- upvalues: Callback (upval)
 						Callback()
-						p4:cancel()
+						p3:cancel()
 					end)
 				}
 			}
 		end, { Callback })
 	})))
-	local UseResult1 = ReactModule.useCallback(function(p4)
-		-- upvalues: FFlagBuildAdsFundedNotCreatedError (upval), p3 (copy), UseStateResult2 (copy)
-		if not FFlagBuildAdsFundedNotCreatedError or not p3 then
-			UseStateResult2(p4)
-			
-			return
+	local UseResult1 = ReactModule.useCallback(function(p3)
+		-- upvalues: FFlagBuildAdsFundedNotCreatedError (upval), Enabled (copy), UseStateResult2 (copy)
+		if not FFlagBuildAdsFundedNotCreatedError or not Enabled then
+			UseStateResult2(p3)
 		end
-	end, { p3 })
+	end, { Enabled })
 	local Result = UseSignalStateResult.result
-	local IsPaid: boolean = Feedback ~= nil and Feedback.fundingType == "paid"
+	local IsPaid: boolean = CampaignOffer ~= nil and CampaignOffer.fundingType == "paid"
 	local NoUseStateResult: boolean = not IsIsCreatePending and (not NoCurrent and (IsPaid and (UseStateResult1 == nil or UseSignalStateResult.status == "pending")))
 	local IsFailed: boolean = not IsIsCreatePending and (not NoCurrent and (IsPaid and UseSignalStateResult.status == "failed"))
 	local CanFund = IsPaid and (UseSignalStateResult.status == "succeeded" and (Result ~= nil and Result.canFund))
 	local NoCanFund: boolean = not IsIsCreatePending and (not NoCurrent and (IsPaid and (UseSignalStateResult.status == "succeeded" and (Result ~= nil and not Result.canFund))))
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: Callback1 (copy), IsOpen (copy), IsPaid (copy), UseResult (copy), Feedback (copy)
+		-- upvalues: Callback1 (copy), IsOpen (copy), IsPaid (copy), UseResult (copy), CampaignOffer (copy)
 		Callback1()
 		
 		if IsOpen and IsPaid then
-			UseResult(Feedback)
+			UseResult(CampaignOffer)
 		end
 	end, {
 		IsOpen,
 		IsPaid,
-		Feedback,
+		CampaignOffer,
 		UseResult,
 		Callback1
 	})
 	local UseOpenBuyRobuxWebViewModuleResult = UseOpenBuyRobuxWebViewModule(UseResult2)
 	local UseOpenWebViewWithResumeRefreshModuleResult = nil
 	UseOpenWebViewWithResumeRefreshModuleResult = if FFlagBuildAdsManagerUniverseUrlModule then UseOpenWebViewWithResumeRefreshModule(GetAdsManagerUrlModule.getAdsManagerUrl(UniverseId), AdsManager, UseResult2) else UseOpenWebViewWithResumeRefreshModule(GetAdsManagerUrlModule.getDefaultAdsManagerUrl(), AdsManager, UseResult2)
-	local UseResult3 = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then ReactModule.useCallback(function(p4, Context, BuyRobuxAttemptId)
+	local UseResult3 = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then ReactModule.useCallback(function(p3, Context, BuyRobuxAttemptId)
 		-- upvalues: UseStateResult (copy), SendBuildExperienceEventModule (upval), UniverseId1 (copy)
-		local config = {
+		local Data = {
 			context = Context,
 			isInExperience = if game.GameId == 0 then "false" else "true"
 		}
 		
 		if UseStateResult ~= nil then
-			config.campaignOption = UseStateResult
+			Data.campaignOption = UseStateResult
 		end
 		if BuyRobuxAttemptId ~= nil then
-			config.buyRobuxAttemptId = BuyRobuxAttemptId
+			Data.buyRobuxAttemptId = BuyRobuxAttemptId
 		end
-		SendBuildExperienceEventModule(p4, { universeId = UniverseId1 }, config)
+		SendBuildExperienceEventModule(p3, { universeId = UniverseId1 }, Data)
 	end, { UseStateResult, UniverseId1 }) else nil
 	local UseResult4 = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then ReactModule.useCallback(function(Context)
 		-- upvalues: HttpService (upval), UseResult3 (copy), UseOpenBuyRobuxWebViewModuleResult (copy), UniverseId1 (copy)
@@ -256,7 +251,7 @@ local function useTwoOptionsControls(IsOpen, Callback, Callback2, CampaignOffers
 		selectedOption = UseStateResult,
 		showCloseButton = UsePreferredInputResult ~= ResponsiveModule.Input.Directional,
 		isFundingCheckPending = NoUseStateResult,
-		isPrimaryActionDisabled = Feedback == nil or not NoCurrent and (IsPaid and (not CanFund and (not NoCanFund and not IsFailed))),
+		isPrimaryActionDisabled = CampaignOffer == nil or not NoCurrent and (IsPaid and (not CanFund and (not NoCanFund and not IsFailed))),
 		shouldBuyRobux = NoCanFund,
 		showAdCreditsCallout = not IsIsCreatePending and (CanFund and Result.fundingSource == "ad_credit"),
 		isErrorForSelectedOption = NoCurrent,
@@ -266,36 +261,28 @@ local function useTwoOptionsControls(IsOpen, Callback, Callback2, CampaignOffers
 		onOpenBuyRobux = if FFlagBuildExperienceAdsAndRobuxTelemetryModule and UseResult5 ~= nil then UseResult5 else UseOpenBuyRobuxWebViewModuleResult,
 		onOpenAdsManager = if FFlagBuildExperienceAdsAndRobuxTelemetryModule and UseResult6 ~= nil then UseResult6 else UseOpenWebViewWithResumeRefreshModuleResult,
 		onCreate = ReactModule.useCallback(function()
-			-- upvalues: NoCanFund (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), UseResult4 (copy), UseOpenBuyRobuxWebViewModuleResult (copy), IsFailed (copy), UseResult (copy), Feedback (copy), IsPaid (copy), NoCurrent (copy), CanFund (copy), UseRefResult (copy), Callback2 (copy)
+			-- upvalues: NoCanFund (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), UseResult4 (copy), UseOpenBuyRobuxWebViewModuleResult (copy), IsFailed (copy), UseResult (copy), CampaignOffer (copy), IsPaid (copy), NoCurrent (copy), CanFund (copy), UseRefResult (copy), Callback2 (copy)
 			if NoCanFund then
 				if FFlagBuildExperienceAdsAndRobuxTelemetryModule and UseResult4 ~= nil then
 					UseResult4("ad_campaign_primary")
-					
-					return
 				else
 					UseOpenBuyRobuxWebViewModuleResult()
-					
-					return
 				end
 			elseif IsFailed then
-				UseResult(Feedback)
-				
-				return
+				UseResult(CampaignOffer)
 			else
 				if IsPaid and not NoCurrent and not CanFund then return end
-				if Feedback ~= nil then
-					UseRefResult.current = Feedback.campaignOption
+				if CampaignOffer ~= nil then
+					UseRefResult.current = CampaignOffer.campaignOption
 					Callback2({
-						paymentType = Feedback.fundingType,
-						campaignOption = Feedback.campaignOption
+						paymentType = CampaignOffer.fundingType,
+						campaignOption = CampaignOffer.campaignOption
 					})
-					
-					return
 				end
 			end
 		end, {
-			Callback2, Feedback, NoCanFund, UseOpenBuyRobuxWebViewModuleResult, IsPaid,
-			NoCurrent, CanFund, IsFailed, UseResult,
+			Callback2, CampaignOffer, NoCanFund, UseOpenBuyRobuxWebViewModuleResult,
+			IsPaid, NoCurrent, CanFund, IsFailed, UseResult,
 			if FFlagBuildExperienceAdsAndRobuxTelemetryModule then UseResult4 else nil
 		})
 	}
@@ -352,14 +339,12 @@ local function useCloseWhileSheetShown(Current, Callback)
 		-- upvalues: UseRefResult (copy), Callback (copy)
 		if not UseRefResult.current then
 			Callback()
-			
-			return
 		end
 	end, { Callback })
 end
 
 return function(p3)
-	-- upvalues: CreatorCreditModule (copy), ReactModule (copy), SignalsReactModule (copy), UseOpenWebViewFunction (copy), FFlagEnablePaidAdsModule (copy), CreateAdCampaignSheetConfigModule (copy), CampaignEndMsFunction (copy), LocalizationStringsModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), UseLocalizationFunction (copy), config (copy), useFundedErrorDialogFlow (copy), useTwoOptionsControls (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), useCloseWhileSheetShown (copy), NumberLocalization (copy), LocalizationService (copy), DataStatus (copy), toCampaignOption (copy), IconName (copy)
+	-- upvalues: CreatorCreditModule (copy), ReactModule (copy), SignalsReactModule (copy), UseOpenWebViewFunction (copy), FFlagEnablePaidAdsModule (copy), CreateAdCampaignSheetConfigModule (copy), CampaignEndMsFunction (copy), LocalizationStringsModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), UseLocalizationFunction (copy), Data (copy), useFundedErrorDialogFlow (copy), useTwoOptionsControls (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), useCloseWhileSheetShown (copy), NumberLocalization (copy), LocalizationService (copy), DataStatus (copy), toCampaignOption (copy), IconName (copy)
 	local CreatorCreditStore = CreatorCreditModule.getCreatorCreditStore(false)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CreatorCreditStore (copy)
@@ -394,9 +379,10 @@ return function(p3)
 	else
 		RunStartTimeMs = p3.runStartTimeMs or CreateAdCampaignSheetConfigModule.DEFAULT_RUN_START_TIME_MS
 	end
+	local CampaignEndMsResult = if FFlagEnablePaidAdsModule then CampaignEndMsFunction(RunStartTimeMs, DurationDays) elseif p3.runEndTimeMs == nil then CreateAdCampaignSheetConfigModule.DEFAULT_RUN_END_TIME_MS else p3.runEndTimeMs
 	local FormatAdCampaignSheetLocalDate = if p3.useLocalRunDates == true then LocalizationStringsModule.formatAdCampaignSheetLocalDate else LocalizationStringsModule.formatAdCampaignSheetDate
 	local FormatAdCampaignSheetLocalDateResult = FormatAdCampaignSheetLocalDate(RunStartTimeMs)
-	local config1 = {
+	local Data1 = {
 		title = if FFlagEnablePaidAdsModule then LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_TITLE else LocalizationStringsModule.AD_CAMPAIGN_SHEET_TITLE,
 		description = {
 			LocalizationStringsModule.AD_CAMPAIGN_SHEET_DESCRIPTION,
@@ -409,7 +395,7 @@ return function(p3)
 		runDates = {
 			LocalizationStringsModule.AD_CAMPAIGN_SHEET_RUN_DATES,
 			startDate = FormatAdCampaignSheetLocalDateResult,
-			endDate = FormatAdCampaignSheetLocalDate(if FFlagEnablePaidAdsModule then CampaignEndMsFunction(RunStartTimeMs, DurationDays) elseif p3.runEndTimeMs == nil then CreateAdCampaignSheetConfigModule.DEFAULT_RUN_END_TIME_MS else p3.runEndTimeMs)
+			endDate = FormatAdCampaignSheetLocalDate(CampaignEndMsResult)
 		},
 		free = LocalizationStringsModule.AD_CAMPAIGN_SHEET_FREE,
 		earnedRobuxDisclaimer = LocalizationStringsModule.AD_CAMPAIGN_SHEET_EARNED_ROBUX_DISCLAIMER,
@@ -430,54 +416,54 @@ return function(p3)
 	}
 	
 	if FFlagEnablePaidAdsModule then
-		config1.forbiddenError = LocalizationStringsModule.AD_CAMPAIGN_SHEET_FORBIDDEN_ERROR
-		config1.insufficientFundsError = LocalizationStringsModule.AD_CAMPAIGN_SHEET_INSUFFICIENT_FUNDS_ERROR
-		config1.internalError = LocalizationStringsModule.AD_CAMPAIGN_SHEET_INTERNAL_ERROR
-		config1.missingThumbnailError = LocalizationStringsModule.AD_CAMPAIGN_SHEET_MISSING_THUMBNAIL_ERROR
-		config1.introduction = LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_INTRODUCTION
-		config1.startCampaignTitle = LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_CAMPAIGN_PICKER_TITLE
+		Data1.forbiddenError = LocalizationStringsModule.AD_CAMPAIGN_SHEET_FORBIDDEN_ERROR
+		Data1.insufficientFundsError = LocalizationStringsModule.AD_CAMPAIGN_SHEET_INSUFFICIENT_FUNDS_ERROR
+		Data1.internalError = LocalizationStringsModule.AD_CAMPAIGN_SHEET_INTERNAL_ERROR
+		Data1.missingThumbnailError = LocalizationStringsModule.AD_CAMPAIGN_SHEET_MISSING_THUMBNAIL_ERROR
+		Data1.introduction = LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_INTRODUCTION
+		Data1.startCampaignTitle = LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_CAMPAIGN_PICKER_TITLE
 		
 		if Feedback ~= nil then
-			config1.feedbackOptionTitle = {
+			Data1.feedbackOptionTitle = {
 				LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_OPTION_TITLE,
 				durationDays = Feedback.durationDays
 			}
-			config1.feedbackRunDates = {
+			Data1.feedbackRunDates = {
 				LocalizationStringsModule.AD_CAMPAIGN_SHEET_RUN_DATES,
 				startDate = FormatAdCampaignSheetLocalDateResult,
 				endDate = FormatAdCampaignSheetLocalDate(CampaignEndMsFunction(RunStartTimeMs, Feedback.durationDays))
 			}
-			config1.feedbackDescription = LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_SHORT_DESCRIPTION
+			Data1.feedbackDescription = LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_SHORT_DESCRIPTION
 		end
 		if Plays ~= nil then
-			config1.playsOptionTitle = {
+			Data1.playsOptionTitle = {
 				LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_OPTION_TITLE,
 				durationDays = Plays.durationDays
 			}
-			config1.playsRunDates = {
+			Data1.playsRunDates = {
 				LocalizationStringsModule.AD_CAMPAIGN_SHEET_RUN_DATES,
 				startDate = FormatAdCampaignSheetLocalDateResult,
 				endDate = FormatAdCampaignSheetLocalDate(CampaignEndMsFunction(RunStartTimeMs, Plays.durationDays))
 			}
-			config1.playsDescription = LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_LONG_DESCRIPTION
+			Data1.playsDescription = LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_LONG_DESCRIPTION
 		end
-		config1.buyRobux = LocalizationStringsModule.CREATOR_CREDIT_BUY_ROBUX_BUTTON
-		config1.adCreditsTitle = LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_AD_CREDITS_TITLE
-		config1.adCreditsAction = LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_AD_CREDITS_ACTION
-		config1.adsManager = LocalizationStringsModule.ADS_STATS_ADS_MANAGER
+		Data1.buyRobux = LocalizationStringsModule.CREATOR_CREDIT_BUY_ROBUX_BUTTON
+		Data1.adCreditsTitle = LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_AD_CREDITS_TITLE
+		Data1.adCreditsAction = LocalizationStringsModule.TWO_OPTIONS_AD_CAMPAIGN_SHEET_AD_CREDITS_ACTION
+		Data1.adsManager = LocalizationStringsModule.ADS_STATS_ADS_MANAGER
 		
 		if FFlagBuildAdsFundedNotCreatedError then
-			config1.fundedNotCreatedTitle = LocalizationStringsModule.AD_CAMPAIGN_SHEET_FUNDED_NOT_CREATED_TITLE
-			config1.fundedNotCreatedDescription = LocalizationStringsModule.AD_CAMPAIGN_SHEET_FUNDED_NOT_CREATED_DESCRIPTION
-			config1.retry = LocalizationStringsModule.AD_CAMPAIGN_SHEET_RETRY
+			Data1.fundedNotCreatedTitle = LocalizationStringsModule.AD_CAMPAIGN_SHEET_FUNDED_NOT_CREATED_TITLE
+			Data1.fundedNotCreatedDescription = LocalizationStringsModule.AD_CAMPAIGN_SHEET_FUNDED_NOT_CREATED_DESCRIPTION
+			Data1.retry = LocalizationStringsModule.AD_CAMPAIGN_SHEET_RETRY
 		end
 	end
-	local UseLocalizationResult = UseLocalizationFunction(config1)
+	local UseLocalizationResult = UseLocalizationFunction(Data1)
 	local IsWaitForCreateResult = p3.waitForCreateResult == true
 	local IsIsCreatePending: boolean = IsWaitForCreateResult and p3.isCreatePending == true
 	local IsHasCreateError: boolean = IsWaitForCreateResult and p3.hasCreateError == true
 	local IsFundedNotCreated: boolean = FFlagBuildAdsFundedNotCreatedError and (FFlagEnablePaidAdsModule and p3.createErrorKind == "funded_not_created")
-	local UseFundedErrorDialogFlowResult = if FFlagBuildAdsFundedNotCreatedError then useFundedErrorDialogFlow(p3.isOpen, IsIsCreatePending, IsHasCreateError) else config
+	local UseFundedErrorDialogFlowResult = if FFlagBuildAdsFundedNotCreatedError then useFundedErrorDialogFlow(p3.isOpen, IsIsCreatePending, IsHasCreateError) else Data
 	local CreateError = UseLocalizationResult.createError
 	
 	if FFlagEnablePaidAdsModule and IsHasCreateError then
@@ -493,8 +479,6 @@ return function(p3)
 		-- upvalues: IsIsCreatePending (copy), p3 (copy)
 		if not IsIsCreatePending then
 			p3.onClose()
-			
-			return
 		end
 	end, { p3.onClose, IsIsCreatePending })
 	local UseResult1 = ReactModule.useCallback(function(p4)
@@ -519,19 +503,19 @@ return function(p3)
 	end, { CreatorCreditStore }), p3.attemptedOption, UseLocalizationResult.adsManager, if FFlagBuildAdsManagerUniverseUrlModule then p3.universeId else nil, NoIsDismissed, UseFundedErrorDialogFlowResult.isRetryPending, UseFundedErrorDialogFlowResult.isSheetHiddenAfterRetry, IsHasCreateError1, if FFlagBuildExperienceAdsAndRobuxTelemetryModule then p3.universeId else nil) else nil
 	local UseCloseWhileSheetShownResult = if FFlagBuildAdsFundedNotCreatedError then useCloseWhileSheetShown(UseTwoOptionsControlsResult ~= nil and UseTwoOptionsControlsResult.isSheetHidden, UseResult) else UseResult
 	local BalanceState = nil
-	local BALANCELOADING = nil
+	local BalanceLoading = nil
 	
 	if UseSignalStateResult == nil then
 		if UseSignalStateResult1 == DataStatus.Failed then
 			BalanceState = "failed"
-			BALANCELOADING = CreateAdCampaignSheetConfigModule.BALANCE_UNAVAILABLE
+			BalanceLoading = CreateAdCampaignSheetConfigModule.BALANCE_UNAVAILABLE
 		else
 			BalanceState = "loading"
-			BALANCELOADING = CreateAdCampaignSheetConfigModule.BALANCE_LOADING
+			BalanceLoading = CreateAdCampaignSheetConfigModule.BALANCE_LOADING
 		end
 	else
 		BalanceState = "ready"
-		BALANCELOADING = NumberLocalization.localize(string.format("%.0f", (math.floor(UseSignalStateResult.robuxBalance))), LocalizationService.RobloxLocaleId)
+		BalanceLoading = NumberLocalization.localize(string.format("%.0f", (math.floor(UseSignalStateResult.robuxBalance))), LocalizationService.RobloxLocaleId)
 	end
 	return if FFlagEnablePaidAdsModule then {
 		variant = "twoOptions",
@@ -570,14 +554,12 @@ return function(p3)
 				if not IsIsCreatePending then
 					UseFundedErrorDialogFlowResult.markDismissed()
 					UseResult()
-					
-					return
 				end
 			end
 		} else nil,
 		isOptionLocked = if FFlagBuildAdsFundedNotCreatedError then IsHasCreateError1 else nil,
 		balanceState = BalanceState,
-		balanceText = BALANCELOADING,
+		balanceText = BalanceLoading,
 		showCloseButton = UseTwoOptionsControlsResult.showCloseButton,
 		onOptionChanged = UseTwoOptionsControlsResult.onOptionChanged,
 		onOpenBuyRobux = UseTwoOptionsControlsResult.onOpenBuyRobux,
@@ -618,7 +600,7 @@ return function(p3)
 		createText = UseLocalizationResult.create,
 		moderationNotice = UseLocalizationResult.moderationNotice,
 		balanceState = BalanceState,
-		balanceText = BALANCELOADING,
+		balanceText = BalanceLoading,
 		isCreatePending = IsIsCreatePending,
 		hasCreateError = IsHasCreateError,
 		createErrorText = CreateError,

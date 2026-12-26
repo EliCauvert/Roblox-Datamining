@@ -1,4 +1,7 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local ProductPurchasePromptCounter = require(Parent.IAPExperience).Counters.ProductPurchasePromptCounter.ProductPurchasePromptCounter
 local Default = require(Parent.LoggingProtocol).default
@@ -16,8 +19,6 @@ return function(Error, p1, p2, p3)
 			surface = if FFlagAddSurfaceAndProductTypeToPromptCounterModule then p2 or "Unknown" else nil,
 			productType = if FFlagAddSurfaceAndProductTypeToPromptCounterModule then p3 or "Unknown" else nil
 		})
-		
-		return
 	else
 		Default:logRobloxTelemetryCounter(ProductPurchasePromptCounter, 1, {
 			promptState = tostring(Error),

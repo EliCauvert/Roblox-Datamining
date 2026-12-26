@@ -1,4 +1,7 @@
-﻿local MarketplaceService = game:GetService("MarketplaceService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local MarketplaceService = game:GetService("MarketplaceService")
 local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local PromiseModule = require(InExperienceShop.Parent.Promise)
 local _ = require(InExperienceShop.Types)
@@ -22,8 +25,6 @@ return {
 						StartTime = Result.StartTime,
 						EndTime = Result.EndTime
 					} else nil)
-					
-					return
 				else
 					Callback((tostring(Result)))
 				end

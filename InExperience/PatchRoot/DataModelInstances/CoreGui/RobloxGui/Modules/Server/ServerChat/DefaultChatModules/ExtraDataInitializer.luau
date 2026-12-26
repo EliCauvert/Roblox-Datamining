@@ -1,4 +1,7 @@
-﻿local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local Config = {
 	Groups = {
 		{
 			GroupId = 1200769,
@@ -8,7 +11,7 @@
 	Players = { {} }
 }
 
-local function _(GroupId, p1)
+local function MakeIsInGroup(GroupId, p1)
 	assert(type(p1) == "nil" or type(p1) == "number", "requiredRank must be a number or nil")
 	
 	return function(Player: Player): boolean
@@ -22,8 +25,6 @@ local function _(GroupId, p1)
 			-- upvalues: p1 (upval), IsInGroup (ref), Player (copy), GroupId (upval)
 			if p1 then
 				IsInGroup = p1 < Player:GetRankInGroup(GroupId)
-				
-				return
 			else
 				IsInGroup = Player:IsInGroup(GroupId)
 			end
@@ -36,15 +37,15 @@ local function _(GroupId, p1)
 	end
 end
 
-;(function()
-	-- upvalues: config (copy)
-	if config.Groups then
-		for _, group in pairs(config.Groups) do
-			local GroupId = group.GroupId
-			local Rank = group.Rank
+local function ConstructIsInGroups()
+	-- upvalues: Config (copy)
+	if Config.Groups then
+		for _, Group in pairs(Config.Groups) do
+			local GroupId = Group.GroupId
+			local Rank = Group.Rank
 			assert(type(Rank) == "nil" or type(Rank) == "number", "requiredRank must be a number or nil")
 			
-			function group.IsInGroup(Player: Player): boolean
+			function Group.IsInGroup(Player: Player): boolean
 				-- upvalues: Rank (copy), GroupId (copy)
 				if not Player or not Player.UserId then
 					return false
@@ -55,8 +56,6 @@ end
 					-- upvalues: Rank (upval), IsInGroup (ref), Player (copy), GroupId (upval)
 					if Rank then
 						IsInGroup = Rank < Player:GetRankInGroup(GroupId)
-						
-						return
 					else
 						IsInGroup = Player:IsInGroup(GroupId)
 					end
@@ -69,26 +68,28 @@ end
 			end
 		end
 	end
-end)()
+end
+
+ConstructIsInGroups()
 local Players = game:GetService("Players")
 
 local function GetSpecialChatColor(ChildName)
-	-- upvalues: config (copy), Players (copy)
-	if config.Players then
+	-- upvalues: Config (copy), Players (copy)
+	if Config.Players then
 		local ChildName1 = Players:FindFirstChild(ChildName)
 		
 		if ChildName1 then
-			for _, player in pairs(config.Players) do
-				if ChildName1.UserId == player.UserId then
-					return player.ChatColor
+			for _, Player in pairs(Config.Players) do
+				if ChildName1.UserId == Player.UserId then
+					return Player.ChatColor
 				end
 			end
 		end
 	end
-	if config.Groups then
-		for _, group in pairs(config.Groups) do
-			if group.IsInGroup(Players:FindFirstChild(ChildName)) then
-				return group.ChatColor
+	if Config.Groups then
+		for _, Group in pairs(Config.Groups) do
+			if Group.IsInGroup(Players:FindFirstChild(ChildName)) then
+				return Group.ChatColor
 			end
 		end
 	end
@@ -96,7 +97,7 @@ end
 
 return function(p1)
 	-- upvalues: GetSpecialChatColor (copy), Players (copy)
-	local list = {
+	local List = {
 		Color3.new(0.9921568627450981, 0.1607843137254902, 0.2627450980392157),
 		Color3.new(0.00392156862745098, 0.6352941176470588, 1),
 		Color3.new(0.00784313725490196, 0.7215686274509804, 0.3411764705882353),
@@ -124,25 +125,24 @@ return function(p1)
 		return Total
 	end
 	
-	local function _(p2)
-		-- upvalues: list (copy), GetNameValue (copy)
-		return list[(GetNameValue(p2) + 0) % #list + 1]
+	local function ComputeNameColor(Name) --[[ Line: 110 | Recovered 3 calls inlined by the compiler ]]
+		-- upvalues: List (copy), GetNameValue (copy)
+		return List[(GetNameValue(Name) + 0) % #List + 1]
 	end
 	
-	local _ = function(p2)
-		-- upvalues: list (copy), GetNameValue (copy)
-		local Player = p2:GetPlayer()
+	local function GetNameColor(Speaker) --[[ Line: 114 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: List (copy), GetNameValue (copy), ComputeNameColor (copy)
+		local Player = Speaker:GetPlayer()
 		
-		return if Player and Player.Team ~= nil then Player.TeamColor.Color else list[(GetNameValue(p2.Name) + 0) % #list + 1]
+		return if Player and Player.Team ~= nil then Player.TeamColor.Color else ComputeNameColor(Speaker.Name)
 	end
 	
 	local function onNewSpeaker(ChildName)
-		-- upvalues: p1 (copy), list (copy), GetNameValue (copy), GetSpecialChatColor (upval)
+		-- upvalues: p1 (copy), List (copy), GetNameValue (copy), GetSpecialChatColor (upval), ComputeNameColor (copy), GetNameColor (copy)
 		local Speaker = p1:GetSpeaker(ChildName)
 		
 		if not Speaker:GetExtraData("NameColor") then
-			local Player = Speaker:GetPlayer()
-			Speaker:SetExtraData("NameColor", if Player and Player.Team ~= nil then Player.TeamColor.Color else list[(GetNameValue(Speaker.Name) + 0) % #list + 1])
+			Speaker:SetExtraData("NameColor", GetNameColor(Speaker))
 		end
 		if not Speaker:GetExtraData("ChatColor") then
 			local SpecialChatColor = GetSpecialChatColor(ChildName)
@@ -158,19 +158,18 @@ return function(p1)
 	
 	p1.SpeakerAdded:connect(onNewSpeaker)
 	
-	for _, value in pairs(p1:GetSpeakerList()) do
-		onNewSpeaker(value)
+	for _, Value in pairs(p1:GetSpeakerList()) do
+		onNewSpeaker(Value)
 	end
 	local ChangedConnections = {}
 	Players.PlayerAdded:connect(function(Player)
-		-- upvalues: p1 (copy), list (copy), GetNameValue (copy), ChangedConnections (copy)
+		-- upvalues: p1 (copy), List (copy), GetNameValue (copy), ChangedConnections (copy), ComputeNameColor (copy), GetNameColor (copy)
 		ChangedConnections[Player] = Player.Changed:connect(function(p2)
-			-- upvalues: p1 (upval), Player (copy), list (upval), GetNameValue (upval)
+			-- upvalues: p1 (upval), Player (copy), List (upval), GetNameValue (upval), ComputeNameColor (upval), GetNameColor (upval)
 			local Speaker = p1:GetSpeaker(Player.Name)
 			
 			if Speaker and (p2 == "TeamColor" or p2 == "Neutral" or p2 == "Team") then
-				local Player1 = Speaker:GetPlayer()
-				Speaker:SetExtraData("NameColor", if Player1 and Player1.Team ~= nil then Player1.TeamColor.Color else list[(GetNameValue(Speaker.Name) + 0) % #list + 1])
+				Speaker:SetExtraData("NameColor", GetNameColor(Speaker))
 			end
 		end)
 	end)

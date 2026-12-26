@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local EnumScreensModule = require(AppChat.EnumScreens)
 local ArgCheckModule = require(Parent.ArgCheck)
@@ -27,8 +30,7 @@ local function RootedEditChatMembersContainer(p1)
 	-- upvalues: ReactModule (copy), ParentContainerContextModule (copy), LoggerModule (copy), renderContainer (copy)
 	local NavigateToConversationFunction = p1.navigateToConversation
 	local OpenFriendsChatConversationFunction = ReactModule.useContext(ParentContainerContextModule).openFriendsChatConversation
-	
-	return renderContainer(p1.navigation, p1.conversation, ReactModule.useCallback(function(p2)
+	local UseResult = ReactModule.useCallback(function(p2)
 		-- upvalues: OpenFriendsChatConversationFunction (copy), LoggerModule (upval), NavigateToConversationFunction (copy)
 		OpenFriendsChatConversationFunction(p2):andThen(function(Result)
 			-- upvalues: LoggerModule (upval), p2 (copy), NavigateToConversationFunction (upval)
@@ -40,24 +42,23 @@ local function RootedEditChatMembersContainer(p1)
 	end, {
 		NavigateToConversationFunction,
 		OpenFriendsChatConversationFunction
-	}), p1.navigateToToast, p1.setSystemButtonActivated, p1.setSystemButtonEnabled)
+	})
+	
+	return renderContainer(p1.navigation, p1.conversation, UseResult, p1.navigateToToast, p1.setSystemButtonActivated, p1.setSystemButtonEnabled)
 end
 
 local EditChatMembersScreen = RoactModule.PureComponent:extend("EditChatMembersScreen")
 EditChatMembersScreen.defaultProps = {}
 
-local function _(p1)
+local function getTabBarVisible(p1) --[[ Line: 63 | Recovered 1 call inlined by the compiler ]]
 	local Navigation = p1 and p1.navigation
 	
 	return if Navigation and Navigation.getScreenProps then Navigation.getScreenProps("wideMode", false) else false
 end
 
 function EditChatMembersScreen.navigationOptions(p1)
-	local Navigation = p1 and p1.navigation
-	
-	return {
-		tabBarVisible = if Navigation and Navigation.getScreenProps then Navigation.getScreenProps("wideMode", false) else false
-	}
+	-- upvalues: getTabBarVisible (copy)
+	return { tabBarVisible = getTabBarVisible(p1) }
 end
 
 function EditChatMembersScreen.init(p1)
@@ -95,19 +96,21 @@ function EditChatMembersScreen.render(p1)
 	local NavigationInEditChatMembersScreen = ArgCheckModule.isNotNil(p1.props.navigation, "navigation in EditChatMembersScreen")
 	local ConversationParam = NavigationInEditChatMembersScreen.getParam("conversation", nil)
 	
-	if ConversationParam then
-		return if NavigationInEditChatMembersScreen.getParam("isRooted", false) then RoactModule.createElement(RootedEditChatMembersContainer, {
+	if not ConversationParam then
+		LoggerModule:warning("Conversation info required to open {screen}")
+		
+		return nil
+	elseif NavigationInEditChatMembersScreen.getParam("isRooted", false) then
+		return RoactModule.createElement(RootedEditChatMembersContainer, {
 			navigation = NavigationInEditChatMembersScreen,
 			conversation = ConversationParam,
 			navigateToConversation = p1.navigateToConversation,
 			navigateToToast = p1.navigateToToast,
 			setSystemButtonActivated = p1.setSystemButtonActivated,
 			setSystemButtonEnabled = p1.setSystemButtonEnabled
-		}) else renderContainer(NavigationInEditChatMembersScreen, ConversationParam, p1.navigateToConversation, p1.navigateToToast, p1.setSystemButtonActivated, p1.setSystemButtonEnabled)
+		})
 	else
-		LoggerModule:warning("Conversation info required to open {screen}")
-		
-		return nil
+		return renderContainer(NavigationInEditChatMembersScreen, ConversationParam, p1.navigateToConversation, p1.navigateToToast, p1.setSystemButtonActivated, p1.setSystemButtonEnabled)
 	end
 end
 

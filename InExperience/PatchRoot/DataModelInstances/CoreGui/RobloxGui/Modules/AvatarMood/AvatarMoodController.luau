@@ -1,4 +1,7 @@
-﻿local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.0ms ]]
+
+local Config = {
 	EmoteStopped = "currentEmoteTrackStopped",
 	EmoteKeyframeReached = "emoteKeyframeReached",
 	AnimationInstanceChanged = "animationInstanceChanged",
@@ -17,7 +20,7 @@
 	AnimationStreamTrackPlayed = "AnimationStreamTrackPlayed",
 	StreamTrackStopped = "StreamTrackStopped"
 }
-local config1 = {
+local Set = {
 	wave = true,
 	point = true,
 	dance = true,
@@ -31,7 +34,7 @@ return {
 	EMOTE_LOOP_TRANSITION_TIME = 0.3,
 	MOOD_START_DELAY = 0.1,
 	new = function(p1)
-		-- upvalues: config (copy), config1 (copy)
+		-- upvalues: Config (copy), Set (copy)
 		local LocalPlayer = p1.localPlayer
 		local Wait1 = p1.wait or wait
 		local Delay = p1.delay or task.delay
@@ -43,107 +46,86 @@ return {
 		local Flag1 = false
 		local StoppedConnections = {}
 		
-		local function _(Player: Player)
-			return if Player.Character then Player.Character:FindFirstChildOfClass("Humanoid") else nil
+		local function getPlayerHumanoid(Player: Player)
+			if Player.Character then
+				return Player.Character:FindFirstChildOfClass("Humanoid")
+			else
+				return nil
+			end
 		end
 		
-		local _ = function(Player: Player)
+		local function getPlayerAnimator(Player: Player)
 			local Humanoid = if Player.Character then Player.Character:FindFirstChildOfClass("Humanoid") else nil
 			
-			return if Humanoid then Humanoid:FindFirstChildOfClass("Animator") else nil
+			if Humanoid then
+				return Humanoid:FindFirstChildOfClass("Animator")
+			else
+				return nil
+			end
 		end
 		
-		local _ = function(p2)
+		local function switchPriority(Core1) --[[ Line: 86 | Recovered 7 calls inlined by the compiler ]]
 			-- upvalues: Core (ref), AnimationTrack (ref)
-			Core = p2
+			Core = Core1
 			
 			if AnimationTrack then
 				AnimationTrack.Priority = Core
 			end
 		end
 		
-		local _ = function(Key)
+		local function disconnectAndRemoveConnection(EmoteKeyframeReached) --[[ Line: 93 | Recovered 42 calls inlined by the compiler ]]
 			-- upvalues: StoppedConnections (copy)
-			if StoppedConnections[Key] ~= nil then
-				StoppedConnections[Key]:Disconnect()
-				StoppedConnections[Key] = nil
+			if StoppedConnections[EmoteKeyframeReached] ~= nil then
+				StoppedConnections[EmoteKeyframeReached]:Disconnect()
+				StoppedConnections[EmoteKeyframeReached] = nil
 			end
 		end
 		
-		local _ = function()
-			-- upvalues: AnimationTrack1 (ref), AnimationTrack (ref), StoppedConnections (copy)
+		local function resumeMoodAfterEmote()
+			-- upvalues: AnimationTrack1 (ref), AnimationTrack (ref), StoppedConnections (copy), disconnectAndRemoveConnection (copy)
 			AnimationTrack1 = nil
 			
 			if AnimationTrack ~= nil then
 				AnimationTrack:Play()
 			end
-			if StoppedConnections.currentEmoteTrackStopped ~= nil then
-				StoppedConnections.currentEmoteTrackStopped:Disconnect()
-				StoppedConnections.currentEmoteTrackStopped = nil
-			end
-			if StoppedConnections.emoteKeyframeReached ~= nil then
-				StoppedConnections.emoteKeyframeReached:Disconnect()
-				StoppedConnections.emoteKeyframeReached = nil
-			end
+			disconnectAndRemoveConnection("currentEmoteTrackStopped")
+			disconnectAndRemoveConnection("emoteKeyframeReached")
 		end
 		
 		local function onEmoteTriggered(Success, AnimationTrack2)
-			-- upvalues: Flag (ref), AnimationTrack (ref), AnimationTrack1 (ref), Flag1 (ref), StoppedConnections (copy), config (upval)
+			-- upvalues: Flag (ref), AnimationTrack (ref), AnimationTrack1 (ref), Flag1 (ref), StoppedConnections (copy), Config (upval), disconnectAndRemoveConnection (copy)
 			if not Flag or AnimationTrack == nil then return end
 			if Success and AnimationTrack2 then
 				AnimationTrack:Stop()
 				AnimationTrack1 = AnimationTrack2
 				Flag1 = true
-				
-				if StoppedConnections.currentEmoteTrackStopped ~= nil then
-					StoppedConnections.currentEmoteTrackStopped:Disconnect()
-					StoppedConnections.currentEmoteTrackStopped = nil
-				end
-				if StoppedConnections.emoteKeyframeReached ~= nil then
-					StoppedConnections.emoteKeyframeReached:Disconnect()
-					StoppedConnections.emoteKeyframeReached = nil
-				end
+				disconnectAndRemoveConnection("currentEmoteTrackStopped")
+				disconnectAndRemoveConnection("emoteKeyframeReached")
 				StoppedConnections.currentEmoteTrackStopped = AnimationTrack1.Stopped:Connect(function()
-					-- upvalues: AnimationTrack1 (upval), AnimationTrack (upval), config (upval), StoppedConnections (upval), Flag1 (upval)
+					-- upvalues: AnimationTrack1 (upval), AnimationTrack (upval), Config (upval), StoppedConnections (upval), Flag1 (upval), disconnectAndRemoveConnection (upval)
 					AnimationTrack1 = nil
 					
 					if AnimationTrack ~= nil then
 						AnimationTrack:Play()
 					end
-					local EmoteStopped = config.EmoteStopped
-					
-					if StoppedConnections[EmoteStopped] ~= nil then
-						StoppedConnections[EmoteStopped]:Disconnect()
-						StoppedConnections[EmoteStopped] = nil
-					end
-					local EmoteKeyframeReached = config.EmoteKeyframeReached
-					
-					if StoppedConnections[EmoteKeyframeReached] ~= nil then
-						StoppedConnections[EmoteKeyframeReached]:Disconnect()
-						StoppedConnections[EmoteKeyframeReached] = nil
-					end
+					local EmoteStopped = Config.EmoteStopped
+					disconnectAndRemoveConnection(EmoteStopped)
+					local EmoteKeyframeReached = Config.EmoteKeyframeReached
+					disconnectAndRemoveConnection(EmoteKeyframeReached)
 					Flag1 = false
 				end)
 				StoppedConnections.emoteKeyframeReached = AnimationTrack1.KeyframeReached:Connect(function(KeyframeName)
-					-- upvalues: AnimationTrack1 (upval), AnimationTrack (upval), config (upval), StoppedConnections (upval), Flag1 (upval)
+					-- upvalues: AnimationTrack1 (upval), AnimationTrack (upval), Config (upval), StoppedConnections (upval), Flag1 (upval), disconnectAndRemoveConnection (upval)
 					if KeyframeName == "End" and not AnimationTrack1.Looped then
 						AnimationTrack1 = nil
 						
 						if AnimationTrack ~= nil then
 							AnimationTrack:Play()
 						end
-						local EmoteStopped = config.EmoteStopped
-						
-						if StoppedConnections[EmoteStopped] ~= nil then
-							StoppedConnections[EmoteStopped]:Disconnect()
-							StoppedConnections[EmoteStopped] = nil
-						end
-						local EmoteKeyframeReached = config.EmoteKeyframeReached
-						
-						if StoppedConnections[EmoteKeyframeReached] ~= nil then
-							StoppedConnections[EmoteKeyframeReached]:Disconnect()
-							StoppedConnections[EmoteKeyframeReached] = nil
-						end
+						local EmoteStopped = Config.EmoteStopped
+						disconnectAndRemoveConnection(EmoteStopped)
+						local EmoteKeyframeReached = Config.EmoteKeyframeReached
+						disconnectAndRemoveConnection(EmoteKeyframeReached)
 						Flag1 = false
 					end
 				end)
@@ -153,24 +135,18 @@ return {
 		local _ = nil
 		
 		local function checkEmotePlaying(Humanoid): boolean
-			-- upvalues: config1 (upval), StoppedConnections (copy), AnimationTrack1 (ref), Flag1 (ref), AnimationTrack (ref), Wait1 (copy), checkEmotePlaying (ref), config (upval)
+			-- upvalues: Set (upval), StoppedConnections (copy), AnimationTrack1 (ref), Flag1 (ref), AnimationTrack (ref), Wait1 (copy), checkEmotePlaying (ref), Config (upval), disconnectAndRemoveConnection (copy)
 			local Flag = false
 			
-			for _, playingAnimationTrack in pairs((Humanoid:GetPlayingAnimationTracks())) do
-				if playingAnimationTrack.IsPlaying and playingAnimationTrack.Animation.Parent and config1[playingAnimationTrack.Animation.Parent.Name] then
-					if StoppedConnections.currentEmoteTrackStopped ~= nil then
-						StoppedConnections.currentEmoteTrackStopped:Disconnect()
-						StoppedConnections.currentEmoteTrackStopped = nil
-					end
-					if StoppedConnections.emoteKeyframeReached ~= nil then
-						StoppedConnections.emoteKeyframeReached:Disconnect()
-						StoppedConnections.emoteKeyframeReached = nil
-					end
-					AnimationTrack1 = playingAnimationTrack
+			for _, PlayingAnimationTrack in pairs((Humanoid:GetPlayingAnimationTracks())) do
+				if PlayingAnimationTrack.IsPlaying and PlayingAnimationTrack.Animation.Parent and Set[PlayingAnimationTrack.Animation.Parent.Name] then
+					disconnectAndRemoveConnection("currentEmoteTrackStopped")
+					disconnectAndRemoveConnection("emoteKeyframeReached")
+					AnimationTrack1 = PlayingAnimationTrack
 					Flag1 = false
 					AnimationTrack:Stop()
 					StoppedConnections.currentEmoteTrackStopped = AnimationTrack1.Stopped:Connect(function()
-						-- upvalues: Wait1 (upval), checkEmotePlaying (upval), Humanoid (copy), Flag1 (upval), AnimationTrack1 (upval), AnimationTrack (upval), config (upval), StoppedConnections (upval)
+						-- upvalues: Wait1 (upval), checkEmotePlaying (upval), Humanoid (copy), Flag1 (upval), AnimationTrack1 (upval), AnimationTrack (upval), Config (upval), StoppedConnections (upval), disconnectAndRemoveConnection (upval)
 						Wait1(0.3)
 						
 						if not checkEmotePlaying(Humanoid) and not Flag1 then
@@ -179,22 +155,14 @@ return {
 							if AnimationTrack ~= nil then
 								AnimationTrack:Play()
 							end
-							local EmoteStopped = config.EmoteStopped
-							
-							if StoppedConnections[EmoteStopped] ~= nil then
-								StoppedConnections[EmoteStopped]:Disconnect()
-								StoppedConnections[EmoteStopped] = nil
-							end
-							local EmoteKeyframeReached = config.EmoteKeyframeReached
-							
-							if StoppedConnections[EmoteKeyframeReached] ~= nil then
-								StoppedConnections[EmoteKeyframeReached]:Disconnect()
-								StoppedConnections[EmoteKeyframeReached] = nil
-							end
+							local EmoteStopped = Config.EmoteStopped
+							disconnectAndRemoveConnection(EmoteStopped)
+							local EmoteKeyframeReached = Config.EmoteKeyframeReached
+							disconnectAndRemoveConnection(EmoteKeyframeReached)
 						end
 					end)
 					StoppedConnections.emoteKeyframeReached = AnimationTrack1.KeyframeReached:Connect(function(KeyframeName)
-						-- upvalues: Wait1 (upval), checkEmotePlaying (upval), Humanoid (copy), Flag1 (upval), AnimationTrack1 (upval), AnimationTrack (upval), config (upval), StoppedConnections (upval)
+						-- upvalues: Wait1 (upval), checkEmotePlaying (upval), Humanoid (copy), Flag1 (upval), AnimationTrack1 (upval), AnimationTrack (upval), Config (upval), StoppedConnections (upval), disconnectAndRemoveConnection (upval)
 						if KeyframeName == "End" then
 							Wait1(0.3)
 							
@@ -204,18 +172,10 @@ return {
 								if AnimationTrack ~= nil then
 									AnimationTrack:Play()
 								end
-								local EmoteStopped = config.EmoteStopped
-								
-								if StoppedConnections[EmoteStopped] ~= nil then
-									StoppedConnections[EmoteStopped]:Disconnect()
-									StoppedConnections[EmoteStopped] = nil
-								end
-								local EmoteKeyframeReached = config.EmoteKeyframeReached
-								
-								if StoppedConnections[EmoteKeyframeReached] ~= nil then
-									StoppedConnections[EmoteKeyframeReached]:Disconnect()
-									StoppedConnections[EmoteKeyframeReached] = nil
-								end
+								local EmoteStopped = Config.EmoteStopped
+								disconnectAndRemoveConnection(EmoteStopped)
+								local EmoteKeyframeReached = Config.EmoteKeyframeReached
+								disconnectAndRemoveConnection(EmoteKeyframeReached)
 							end
 						end
 					end)
@@ -225,7 +185,7 @@ return {
 			return Flag
 		end
 		
-		local _ = function()
+		local function stopAndDestroyCurrentMoodTrack() --[[ Line: 207 | Recovered 6 calls inlined by the compiler ]]
 			-- upvalues: AnimationTrack (ref)
 			if AnimationTrack ~= nil then
 				AnimationTrack:Stop()
@@ -234,38 +194,22 @@ return {
 			end
 		end
 		
-		local _ = function()
-			-- upvalues: AnimationTrack (ref), StoppedConnections (copy), Animation (ref)
-			if AnimationTrack ~= nil then
-				AnimationTrack:Stop()
-				AnimationTrack:Destroy()
-				AnimationTrack = nil
-			end
-			if StoppedConnections.currentEmoteTrackStopped ~= nil then
-				StoppedConnections.currentEmoteTrackStopped:Disconnect()
-				StoppedConnections.currentEmoteTrackStopped = nil
-			end
-			if StoppedConnections.emoteKeyframeReached ~= nil then
-				StoppedConnections.emoteKeyframeReached:Disconnect()
-				StoppedConnections.emoteKeyframeReached = nil
-			end
-			if StoppedConnections.animationInstanceChanged ~= nil then
-				StoppedConnections.animationInstanceChanged:Disconnect()
-				StoppedConnections.animationInstanceChanged = nil
-			end
-			if StoppedConnections.localEmote ~= nil then
-				StoppedConnections.localEmote:Disconnect()
-				StoppedConnections.localEmote = nil
-			end
+		local function stopAndDestroyCurrentMoodTrackConnections()
+			-- upvalues: AnimationTrack (ref), StoppedConnections (copy), Animation (ref), disconnectAndRemoveConnection (copy), stopAndDestroyCurrentMoodTrack (copy)
+			stopAndDestroyCurrentMoodTrack()
+			disconnectAndRemoveConnection("currentEmoteTrackStopped")
+			disconnectAndRemoveConnection("emoteKeyframeReached")
+			disconnectAndRemoveConnection("animationInstanceChanged")
+			disconnectAndRemoveConnection("localEmote")
 			Animation = nil
 		end
 		
-		local _ = function(_, _, p2, Animator: Animator)
-			-- upvalues: AnimationTrack (ref), Animation (ref), Core (ref), Delay (copy), AnimationTrack1 (ref), StoppedConnections (copy), onEmoteTriggered (copy)
+		local function updateCharacterMoodOnAnimatorAdded(_, _, p2, Animator: Animator)
+			-- upvalues: AnimationTrack (ref), Animation (ref), Core (ref), Delay (copy), AnimationTrack1 (ref), StoppedConnections (copy), onEmoteTriggered (copy), disconnectAndRemoveConnection (copy)
 			AnimationTrack = Animator:LoadAnimation(Animation)
 			AnimationTrack.Priority = Core
 			Delay(0.1, function()
-				-- upvalues: AnimationTrack1 (upval), Animation (upval), AnimationTrack (upval), Animator (copy), Core (upval), StoppedConnections (upval), p2 (copy), onEmoteTriggered (upval)
+				-- upvalues: AnimationTrack1 (upval), Animation (upval), AnimationTrack (upval), Animator (copy), Core (upval), StoppedConnections (upval), p2 (copy), onEmoteTriggered (upval), disconnectAndRemoveConnection (upval)
 				if AnimationTrack1 == nil and Animation then
 					if not AnimationTrack then
 						AnimationTrack = Animator:LoadAnimation(Animation)
@@ -275,10 +219,7 @@ return {
 						AnimationTrack:Play()
 					end
 				end
-				if StoppedConnections.localEmote ~= nil then
-					StoppedConnections.localEmote:Disconnect()
-					StoppedConnections.localEmote = nil
-				end
+				disconnectAndRemoveConnection("localEmote")
 				StoppedConnections.localEmote = p2.EmoteTriggered:Connect(onEmoteTriggered)
 			end)
 		end
@@ -301,10 +242,7 @@ return {
 							AnimationTrack:Play()
 						end
 					end
-					if StoppedConnections.localEmote ~= nil then
-						StoppedConnections.localEmote:Disconnect()
-						StoppedConnections.localEmote = nil
-					end
+					disconnectAndRemoveConnection("localEmote")
 					StoppedConnections.localEmote = Humanoid.EmoteTriggered:Connect(onEmoteTriggered)
 				end)
 			end
@@ -328,10 +266,7 @@ return {
 								AnimationTrack:Play()
 							end
 						end
-						if StoppedConnections.localEmote ~= nil then
-							StoppedConnections.localEmote:Disconnect()
-							StoppedConnections.localEmote = nil
-						end
+						disconnectAndRemoveConnection("localEmote")
 						StoppedConnections.localEmote = Humanoid.EmoteTriggered:Connect(onEmoteTriggered)
 					end)
 				end
@@ -341,7 +276,7 @@ return {
 		local _ = nil
 		
 		local function updateCharacterMood(Character, Animation1)
-			-- upvalues: Flag (ref), StoppedConnections (copy), AnimationTrack (ref), Animation (ref), updateCharacterMood (ref), updateCharacterMoodOnHumanoidAdded (copy)
+			-- upvalues: Flag (ref), StoppedConnections (copy), AnimationTrack (ref), Animation (ref), updateCharacterMood (ref), updateCharacterMoodOnHumanoidAdded (copy), stopAndDestroyCurrentMoodTrack (copy)
 			if Character == nil or Animation1 == nil or not Flag then return end
 			if StoppedConnections.animationInstanceChanged and StoppedConnections.animationInstanceChanged ~= nil then
 				StoppedConnections.animationInstanceChanged:Disconnect()
@@ -351,11 +286,7 @@ return {
 				StoppedConnections.characterHumanoidAdded:Disconnect()
 				StoppedConnections.characterHumanoidAdded = nil
 			end
-			if AnimationTrack ~= nil then
-				AnimationTrack:Stop()
-				AnimationTrack:Destroy()
-				AnimationTrack = nil
-			end
+			stopAndDestroyCurrentMoodTrack()
 			Animation = Animation1
 			StoppedConnections.animationInstanceChanged = Animation.Changed:Connect(function(_)
 				-- upvalues: updateCharacterMood (upval), Character (copy), Animation1 (copy)
@@ -375,17 +306,10 @@ return {
 		end
 		
 		local function initAvatarMood(Object)
-			-- upvalues: StoppedConnections (copy), Flag (ref), updateCharacterMood (ref), LocalPlayer (copy), AnimationTrack (ref), config (upval), Animation (ref)
+			-- upvalues: StoppedConnections (copy), Flag (ref), updateCharacterMood (ref), LocalPlayer (copy), AnimationTrack (ref), Config (upval), Animation (ref), disconnectAndRemoveConnection (copy), stopAndDestroyCurrentMoodTrack (copy)
 			local MoodsEnabled = Object:FindFirstChild("MoodsEnabled")
-			
-			if StoppedConnections.animateScriptMoodAdded ~= nil then
-				StoppedConnections.animateScriptMoodAdded:Disconnect()
-				StoppedConnections.animateScriptMoodAdded = nil
-			end
-			if StoppedConnections.animateScriptMoodRemoved ~= nil then
-				StoppedConnections.animateScriptMoodRemoved:Disconnect()
-				StoppedConnections.animateScriptMoodRemoved = nil
-			end
+			disconnectAndRemoveConnection("animateScriptMoodAdded")
+			disconnectAndRemoveConnection("animateScriptMoodRemoved")
 			if MoodsEnabled then
 				Flag = false
 				
@@ -397,10 +321,7 @@ return {
 				if #Mood:GetChildren() > 0 then
 					updateCharacterMood(LocalPlayer.Character, Mood:FindFirstChildWhichIsA("Animation"))
 				end
-				if StoppedConnections.moodChildAdded ~= nil then
-					StoppedConnections.moodChildAdded:Disconnect()
-					StoppedConnections.moodChildAdded = nil
-				end
+				disconnectAndRemoveConnection("moodChildAdded")
 				StoppedConnections.moodChildAdded = Mood.ChildAdded:Connect(function(Child)
 					-- upvalues: updateCharacterMood (upval), LocalPlayer (upval)
 					if Child:IsA("Animation") then
@@ -408,59 +329,34 @@ return {
 					end
 				end)
 			else
-				if AnimationTrack ~= nil then
-					AnimationTrack:Stop()
-					AnimationTrack:Destroy()
-					AnimationTrack = nil
-				end
-				local EmoteStopped = config.EmoteStopped
-				
-				if StoppedConnections[EmoteStopped] ~= nil then
-					StoppedConnections[EmoteStopped]:Disconnect()
-					StoppedConnections[EmoteStopped] = nil
-				end
-				local EmoteKeyframeReached = config.EmoteKeyframeReached
-				
-				if StoppedConnections[EmoteKeyframeReached] ~= nil then
-					StoppedConnections[EmoteKeyframeReached]:Disconnect()
-					StoppedConnections[EmoteKeyframeReached] = nil
-				end
-				local AnimationInstanceChanged = config.AnimationInstanceChanged
-				
-				if StoppedConnections[AnimationInstanceChanged] ~= nil then
-					StoppedConnections[AnimationInstanceChanged]:Disconnect()
-					StoppedConnections[AnimationInstanceChanged] = nil
-				end
-				local EmoteTriggered = config.EmoteTriggered
-				
-				if StoppedConnections[EmoteTriggered] ~= nil then
-					StoppedConnections[EmoteTriggered]:Disconnect()
-					StoppedConnections[EmoteTriggered] = nil
-				end
+				stopAndDestroyCurrentMoodTrack()
+				local EmoteStopped = Config.EmoteStopped
+				disconnectAndRemoveConnection(EmoteStopped)
+				local EmoteKeyframeReached = Config.EmoteKeyframeReached
+				disconnectAndRemoveConnection(EmoteKeyframeReached)
+				local AnimationInstanceChanged = Config.AnimationInstanceChanged
+				disconnectAndRemoveConnection(AnimationInstanceChanged)
+				local EmoteTriggered = Config.EmoteTriggered
+				disconnectAndRemoveConnection(EmoteTriggered)
 				Animation = nil
 			end
 			StoppedConnections.animateScriptMoodAdded = Object.ChildAdded:Connect(function(Child)
-				-- upvalues: updateCharacterMood (upval), LocalPlayer (upval), StoppedConnections (upval), Flag (upval)
+				-- upvalues: updateCharacterMood (upval), LocalPlayer (upval), StoppedConnections (upval), Flag (upval), disconnectAndRemoveConnection (upval)
 				if Child.Name == "mood" then
 					if #Child:GetChildren() > 0 then
 						updateCharacterMood(LocalPlayer.Character, Child:GetChildren()[1])
 					end
-					if StoppedConnections.moodChildAdded ~= nil then
-						StoppedConnections.moodChildAdded:Disconnect()
-						StoppedConnections.moodChildAdded = nil
-					end
+					disconnectAndRemoveConnection("moodChildAdded")
 					StoppedConnections.moodChildAdded = Child.ChildAdded:Connect(function(Child)
 						-- upvalues: updateCharacterMood (upval), LocalPlayer (upval)
 						updateCharacterMood(LocalPlayer.Character, Child)
 					end)
-					
-					return
 				elseif Child.Name == "MoodsEnabled" then
 					Flag = false
 				end
 			end)
 			StoppedConnections.animateScriptMoodRemoved = Object.ChildRemoved:Connect(function(Child)
-				-- upvalues: Object (copy), updateCharacterMood (upval), LocalPlayer (upval), AnimationTrack (upval), config (upval), StoppedConnections (upval), Animation (upval)
+				-- upvalues: Object (copy), updateCharacterMood (upval), LocalPlayer (upval), AnimationTrack (upval), Config (upval), StoppedConnections (upval), Animation (upval), disconnectAndRemoveConnection (upval), stopAndDestroyCurrentMoodTrack (upval)
 				if Child.Name == "mood" then
 					local Mood = Object:FindFirstChild("mood")
 					
@@ -469,51 +365,28 @@ return {
 						
 						return
 					end
-					if AnimationTrack ~= nil then
-						AnimationTrack:Stop()
-						AnimationTrack:Destroy()
-						AnimationTrack = nil
-					end
-					local EmoteStopped = config.EmoteStopped
-					
-					if StoppedConnections[EmoteStopped] ~= nil then
-						StoppedConnections[EmoteStopped]:Disconnect()
-						StoppedConnections[EmoteStopped] = nil
-					end
-					local EmoteKeyframeReached = config.EmoteKeyframeReached
-					
-					if StoppedConnections[EmoteKeyframeReached] ~= nil then
-						StoppedConnections[EmoteKeyframeReached]:Disconnect()
-						StoppedConnections[EmoteKeyframeReached] = nil
-					end
-					local AnimationInstanceChanged = config.AnimationInstanceChanged
-					
-					if StoppedConnections[AnimationInstanceChanged] ~= nil then
-						StoppedConnections[AnimationInstanceChanged]:Disconnect()
-						StoppedConnections[AnimationInstanceChanged] = nil
-					end
-					local EmoteTriggered = config.EmoteTriggered
-					
-					if StoppedConnections[EmoteTriggered] ~= nil then
-						StoppedConnections[EmoteTriggered]:Disconnect()
-						StoppedConnections[EmoteTriggered] = nil
-					end
+					stopAndDestroyCurrentMoodTrack()
+					local EmoteStopped = Config.EmoteStopped
+					disconnectAndRemoveConnection(EmoteStopped)
+					local EmoteKeyframeReached = Config.EmoteKeyframeReached
+					disconnectAndRemoveConnection(EmoteKeyframeReached)
+					local AnimationInstanceChanged = Config.AnimationInstanceChanged
+					disconnectAndRemoveConnection(AnimationInstanceChanged)
+					local EmoteTriggered = Config.EmoteTriggered
+					disconnectAndRemoveConnection(EmoteTriggered)
 					Animation = nil
 				end
 			end)
 		end
 		
 		local function waitForAnimateScript()
-			-- upvalues: LocalPlayer (copy), initAvatarMood (copy), StoppedConnections (copy)
+			-- upvalues: LocalPlayer (copy), initAvatarMood (copy), StoppedConnections (copy), disconnectAndRemoveConnection (copy)
 			local Animate = LocalPlayer.Character:FindFirstChild("Animate")
 			
 			if Animate then
 				initAvatarMood(Animate)
 			end
-			if StoppedConnections.animateScriptAdded ~= nil then
-				StoppedConnections.animateScriptAdded:Disconnect()
-				StoppedConnections.animateScriptAdded = nil
-			end
+			disconnectAndRemoveConnection("animateScriptAdded")
 			StoppedConnections.animateScriptAdded = LocalPlayer.Character.ChildAdded:Connect(function(Child)
 				-- upvalues: initAvatarMood (upval)
 				if Child.Name == "Animate" then
@@ -523,14 +396,11 @@ return {
 		end
 		
 		local function onHeadAdded(Head)
-			-- upvalues: waitForAnimateScript (copy), StoppedConnections (copy)
+			-- upvalues: waitForAnimateScript (copy), StoppedConnections (copy), disconnectAndRemoveConnection (copy)
 			if Head:FindFirstChildWhichIsA("FaceControls") then
 				waitForAnimateScript()
 			end
-			if StoppedConnections.headChildAdded ~= nil then
-				StoppedConnections.headChildAdded:Disconnect()
-				StoppedConnections.headChildAdded = nil
-			end
+			disconnectAndRemoveConnection("headChildAdded")
 			StoppedConnections.headChildAdded = Head.ChildAdded:Connect(function(Child)
 				-- upvalues: waitForAnimateScript (upval)
 				if Child:IsA("FaceControls") then
@@ -539,61 +409,29 @@ return {
 			end)
 		end
 		
-		local _ = function(p2)
-			-- upvalues: StoppedConnections (copy), Core (ref), AnimationTrack (ref)
-			if StoppedConnections.StreamTrackStopped ~= nil then
-				StoppedConnections.StreamTrackStopped:Disconnect()
-				StoppedConnections.StreamTrackStopped = nil
-			end
-			Core = Enum.AnimationPriority.Idle
-			
-			if AnimationTrack then
-				AnimationTrack.Priority = Core
-			end
+		local function syncWithStreamTrack(p2)
+			-- upvalues: StoppedConnections (copy), Core (ref), AnimationTrack (ref), switchPriority (copy), disconnectAndRemoveConnection (copy)
+			disconnectAndRemoveConnection("StreamTrackStopped")
+			switchPriority(Enum.AnimationPriority.Idle)
 			StoppedConnections.StreamTrackStopped = p2.Stopped:Connect(function()
-				-- upvalues: StoppedConnections (upval), Core (upval), AnimationTrack (upval)
-				if StoppedConnections.StreamTrackStopped ~= nil then
-					StoppedConnections.StreamTrackStopped:Disconnect()
-					StoppedConnections.StreamTrackStopped = nil
-				end
-				Core = Enum.AnimationPriority.Core
-				
-				if AnimationTrack then
-					AnimationTrack.Priority = Core
-				end
+				-- upvalues: StoppedConnections (upval), Core (upval), AnimationTrack (upval), switchPriority (upval), disconnectAndRemoveConnection (upval)
+				disconnectAndRemoveConnection("StreamTrackStopped")
+				switchPriority(Enum.AnimationPriority.Core)
 			end)
 		end
 		
 		local function onAnimatorAdded(Animator)
-			-- upvalues: StoppedConnections (copy), config (upval), Core (ref), AnimationTrack (ref)
-			if StoppedConnections.AnimationStreamTrackPlayed ~= nil then
-				StoppedConnections.AnimationStreamTrackPlayed:Disconnect()
-				StoppedConnections.AnimationStreamTrackPlayed = nil
-			end
+			-- upvalues: StoppedConnections (copy), Config (upval), Core (ref), AnimationTrack (ref), switchPriority (copy), disconnectAndRemoveConnection (copy)
+			disconnectAndRemoveConnection("AnimationStreamTrackPlayed")
 			StoppedConnections.AnimationStreamTrackPlayed = Animator.AnimationStreamTrackPlayed:Connect(function(AnimationTrack1)
-				-- upvalues: config (upval), StoppedConnections (upval), Core (upval), AnimationTrack (upval)
-				local StreamTrackStopped = config.StreamTrackStopped
-				
-				if StoppedConnections[StreamTrackStopped] ~= nil then
-					StoppedConnections[StreamTrackStopped]:Disconnect()
-					StoppedConnections[StreamTrackStopped] = nil
-				end
-				Core = Enum.AnimationPriority.Idle
-				
-				if AnimationTrack then
-					AnimationTrack.Priority = Core
-				end
-				StoppedConnections[config.StreamTrackStopped] = AnimationTrack1.Stopped:Connect(function()
+				-- upvalues: Config (upval), StoppedConnections (upval), Core (upval), AnimationTrack (upval), switchPriority (upval), disconnectAndRemoveConnection (upval)
+				local StreamTrackStopped = Config.StreamTrackStopped
+				disconnectAndRemoveConnection(StreamTrackStopped)
+				switchPriority(Enum.AnimationPriority.Idle)
+				StoppedConnections[Config.StreamTrackStopped] = AnimationTrack1.Stopped:Connect(function()
 					-- upvalues: StoppedConnections (upval), Core (upval), AnimationTrack (upval)
-					if StoppedConnections.StreamTrackStopped ~= nil then
-						StoppedConnections.StreamTrackStopped:Disconnect()
-						StoppedConnections.StreamTrackStopped = nil
-					end
-					Core = Enum.AnimationPriority.Core
-					
-					if AnimationTrack then
-						AnimationTrack.Priority = Core
-					end
+					disconnectAndRemoveConnection("StreamTrackStopped")
+					switchPriority(Enum.AnimationPriority.Core)
 				end)
 			end)
 			local v1 = nil
@@ -605,55 +443,24 @@ return {
 				end
 			end
 			if v1 then
-				local StreamTrackStopped = config.StreamTrackStopped
-				
-				if StoppedConnections[StreamTrackStopped] ~= nil then
-					StoppedConnections[StreamTrackStopped]:Disconnect()
-					StoppedConnections[StreamTrackStopped] = nil
-				end
-				Core = Enum.AnimationPriority.Idle
-				
-				if AnimationTrack then
-					AnimationTrack.Priority = Core
-				end
-				StoppedConnections[config.StreamTrackStopped] = v1.Stopped:Connect(function()
+				local StreamTrackStopped = Config.StreamTrackStopped
+				disconnectAndRemoveConnection(StreamTrackStopped)
+				switchPriority(Enum.AnimationPriority.Idle)
+				StoppedConnections[Config.StreamTrackStopped] = v1.Stopped:Connect(function()
 					-- upvalues: StoppedConnections (upval), Core (upval), AnimationTrack (upval)
-					if StoppedConnections.StreamTrackStopped ~= nil then
-						StoppedConnections.StreamTrackStopped:Disconnect()
-						StoppedConnections.StreamTrackStopped = nil
-					end
-					Core = Enum.AnimationPriority.Core
-					
-					if AnimationTrack then
-						AnimationTrack.Priority = Core
-					end
+					disconnectAndRemoveConnection("StreamTrackStopped")
+					switchPriority(Enum.AnimationPriority.Core)
 				end)
-				
-				return
 			else
-				Core = Enum.AnimationPriority.Core
-				
-				if AnimationTrack then
-					AnimationTrack.Priority = Core
-				end
+				switchPriority(Enum.AnimationPriority.Core)
 			end
 		end
 		
-		local _ = function(Player: Player, _)
-			-- upvalues: StoppedConnections (copy), Core (ref), AnimationTrack (ref), onAnimatorAdded (copy)
-			if StoppedConnections.AnimationStreamTrackPlayed ~= nil then
-				StoppedConnections.AnimationStreamTrackPlayed:Disconnect()
-				StoppedConnections.AnimationStreamTrackPlayed = nil
-			end
-			if StoppedConnections.StreamTrackStopped ~= nil then
-				StoppedConnections.StreamTrackStopped:Disconnect()
-				StoppedConnections.StreamTrackStopped = nil
-			end
-			Core = Enum.AnimationPriority.Core
-			
-			if AnimationTrack then
-				AnimationTrack.Priority = Core
-			end
+		local function onAnimatorRemoving(Player: Player, _)
+			-- upvalues: StoppedConnections (copy), Core (ref), AnimationTrack (ref), onAnimatorAdded (copy), switchPriority (copy), disconnectAndRemoveConnection (copy)
+			disconnectAndRemoveConnection("AnimationStreamTrackPlayed")
+			disconnectAndRemoveConnection("StreamTrackStopped")
+			switchPriority(Enum.AnimationPriority.Core)
 			local Humanoid = if Player.Character then Player.Character:FindFirstChildOfClass("Humanoid") else nil
 			local Animator = if Humanoid then Humanoid:FindFirstChildOfClass("Animator") else nil
 			
@@ -663,7 +470,7 @@ return {
 		end
 		
 		local function onCharacterAdded(Player: Player, Object)
-			-- upvalues: onHeadAdded (copy), StoppedConnections (copy), AnimationTrack (ref), onAnimatorAdded (copy), config (upval), Core (ref)
+			-- upvalues: onHeadAdded (copy), StoppedConnections (copy), AnimationTrack (ref), onAnimatorAdded (copy), Config (upval), Core (ref), stopAndDestroyCurrentMoodTrack (copy), switchPriority (copy), disconnectAndRemoveConnection (copy)
 			local Head = Object:FindFirstChild("Head")
 			
 			if Head then
@@ -676,13 +483,9 @@ return {
 				end
 			end)
 			StoppedConnections.characterChildRemoved = Object.ChildRemoved:Connect(function(Child)
-				-- upvalues: AnimationTrack (upval), Object (copy), onHeadAdded (upval)
+				-- upvalues: AnimationTrack (upval), Object (copy), onHeadAdded (upval), stopAndDestroyCurrentMoodTrack (upval)
 				if Child.Name == "Head" then
-					if AnimationTrack ~= nil then
-						AnimationTrack:Stop()
-						AnimationTrack:Destroy()
-						AnimationTrack = nil
-					end
+					stopAndDestroyCurrentMoodTrack()
 					local Head = Object:FindFirstChild("Head")
 					
 					if Head then
@@ -702,25 +505,13 @@ return {
 				onAnimatorAdded(Animator)
 			end
 			StoppedConnections.DescendantRemoving = Object.DescendantRemoving:Connect(function(Descendant: Animator)
-				-- upvalues: Player (copy), config (upval), StoppedConnections (upval), Core (upval), AnimationTrack (upval), onAnimatorAdded (upval)
+				-- upvalues: Player (copy), Config (upval), StoppedConnections (upval), Core (upval), AnimationTrack (upval), onAnimatorAdded (upval), switchPriority (upval), disconnectAndRemoveConnection (upval)
 				if Descendant:IsA("Animator") then
-					local AnimationStreamTrackPlayed = config.AnimationStreamTrackPlayed
-					
-					if StoppedConnections[AnimationStreamTrackPlayed] ~= nil then
-						StoppedConnections[AnimationStreamTrackPlayed]:Disconnect()
-						StoppedConnections[AnimationStreamTrackPlayed] = nil
-					end
-					local StreamTrackStopped = config.StreamTrackStopped
-					
-					if StoppedConnections[StreamTrackStopped] ~= nil then
-						StoppedConnections[StreamTrackStopped]:Disconnect()
-						StoppedConnections[StreamTrackStopped] = nil
-					end
-					Core = Enum.AnimationPriority.Core
-					
-					if AnimationTrack then
-						AnimationTrack.Priority = Core
-					end
+					local AnimationStreamTrackPlayed = Config.AnimationStreamTrackPlayed
+					disconnectAndRemoveConnection(AnimationStreamTrackPlayed)
+					local StreamTrackStopped = Config.StreamTrackStopped
+					disconnectAndRemoveConnection(StreamTrackStopped)
+					switchPriority(Enum.AnimationPriority.Core)
 					local Humanoid = if Player.Character then Player.Character:FindFirstChildOfClass("Humanoid") else nil
 					local Animator = if Humanoid then Humanoid:FindFirstChildOfClass("Animator") else nil
 					
@@ -737,21 +528,17 @@ return {
 				onCharacterAdded(LocalPlayer, p2)
 			end,
 			onCharacterRemoving = function(_)
-				-- upvalues: AnimationTrack (ref), StoppedConnections (copy)
-				if AnimationTrack ~= nil then
-					AnimationTrack:Stop()
-					AnimationTrack:Destroy()
-					AnimationTrack = nil
-				end
-				for _, stoppedConnection in pairs(StoppedConnections) do
-					if stoppedConnection then
-						stoppedConnection:Disconnect()
+				-- upvalues: AnimationTrack (ref), StoppedConnections (copy), stopAndDestroyCurrentMoodTrack (copy)
+				stopAndDestroyCurrentMoodTrack()
+				for _, StoppedConnection in pairs(StoppedConnections) do
+					if StoppedConnection then
+						StoppedConnection:Disconnect()
 					end
 				end
 				table.clear(StoppedConnections)
 			end,
 			onChatted = function(Text: string)
-				-- upvalues: Flag (ref), AnimationTrack (ref), LocalPlayer (copy), config1 (upval), Wait1 (copy), checkEmotePlaying (ref)
+				-- upvalues: Flag (ref), AnimationTrack (ref), LocalPlayer (copy), Set (upval), Wait1 (copy), checkEmotePlaying (ref)
 				if not Flag or AnimationTrack == nil then return end
 				if LocalPlayer.Character then
 					local Humanoid = LocalPlayer.Character:FindFirstChildWhichIsA("Humanoid")
@@ -764,7 +551,7 @@ return {
 						elseif string.sub(Text, 1, 7) == "/emote " then
 							Segment = string.sub(Text, 8)
 						end
-						if config1[Segment] then
+						if Set[Segment] then
 							Wait1(0.3)
 							checkEmotePlaying(Humanoid)
 						end

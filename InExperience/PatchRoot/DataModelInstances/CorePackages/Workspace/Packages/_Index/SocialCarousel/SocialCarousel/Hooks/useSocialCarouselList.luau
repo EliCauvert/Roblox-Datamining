@@ -1,18 +1,24 @@
-﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
+
+local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
 local Parent = SocialCarousel.Parent
+local FriendsCommonModule = require(Parent.FriendsCommon)
+local GameJoinCardModule = require(Parent.GameJoinCard)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local ResponsiveModule = require(Parent.Responsive)
 local TutilsModule = require(Parent.tutils)
-local UseFriendsListOrderedByPresenceFunction = require(Parent.FriendsCommon).Hooks.useFriendsListOrderedByPresence
-local UsePrefetchInGameFriendsMediaFunction = require(Parent.GameJoinCard).usePrefetchInGameFriendsMedia
+local UseFriendsListOrderedByPresenceFunction = FriendsCommonModule.Hooks.useFriendsListOrderedByPresence
+local UsePrefetchInGameFriendsMediaFunction = GameJoinCardModule.usePrefetchInGameFriendsMedia
 local UseGetFriendRequestsModule = require(SocialCarousel.Hooks.useGetFriendRequests)
 local UseGetRecommendationsModule = require(SocialCarousel.Hooks.useGetRecommendations)
 local GetDeepValueModule = require(SocialCarousel.Utils.getDeepValue)
 local EnumsModule = require(SocialCarousel.Common.Enums)
 local ConstantsModule = require(SocialCarousel.Common.Constants)
-local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
+local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local UsePreferredInputFunction = ResponsiveModule.usePreferredInput
 local UseIsSpatialFunction = ResponsiveModule.useIsSpatial
 local UseGetFriendsCountByUserIdFunction = require(Parent.FriendsHydrationReact).useGetFriendsCountByUserId
@@ -37,11 +43,11 @@ local List = {
 if FFlagShowRequestsInCarouselForAllUsers then
 	table.insert(List, { tileGroup = TileGroup.FriendRequests })
 end
-local config = { skipFetch = true }
+local Flags = { skipFetch = true }
 
 return function(p1, p2)
-	-- upvalues: List (copy), UseLocalUserIdFunction (copy), UseGetRecommendationsModule (copy), UseFriendsListOrderedByPresenceFunction (copy), FIntFriendsCarouselInitialFetchSize (copy), PrefetchFriendGameMedia (copy), UsePrefetchInGameFriendsMediaFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagSocialCarouselShareQREnabled (copy), UseIsSpatialFunction (copy), FFlagSocialCarouselFriendRequestCountSignalsModule (copy), ReactModule (copy), FriendsRequestsStore (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), ConstantsModule (copy), FFlagSocialCarouselStableSelectorsModule (copy), TutilsModule (copy), UseGetFriendsCountByUserIdFunction (copy), config (copy), FFlagShowRequestsInCarouselForAllUsers (copy), TileGroup (copy), UseGetFriendRequestsModule (copy), FIntSocialCarouselShowRecsLimit (copy), Tile (copy), CryoModule (copy), FFlagSocialCarouselShowLoadingSkeletonModule (copy)
-	local P1 = p2 or List
+	-- upvalues: List (copy), UseLocalUserIdFunction (copy), UseGetRecommendationsModule (copy), UseFriendsListOrderedByPresenceFunction (copy), FIntFriendsCarouselInitialFetchSize (copy), PrefetchFriendGameMedia (copy), UsePrefetchInGameFriendsMediaFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagSocialCarouselShareQREnabled (copy), UseIsSpatialFunction (copy), FFlagSocialCarouselFriendRequestCountSignalsModule (copy), ReactModule (copy), FriendsRequestsStore (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), ConstantsModule (copy), FFlagSocialCarouselStableSelectorsModule (copy), TutilsModule (copy), UseGetFriendsCountByUserIdFunction (copy), Flags (copy), FFlagShowRequestsInCarouselForAllUsers (copy), TileGroup (copy), UseGetFriendRequestsModule (copy), FIntSocialCarouselShowRecsLimit (copy), Tile (copy), CryoModule (copy), FFlagSocialCarouselShowLoadingSkeletonModule (copy)
+	local p3 = p2 or List
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseGetRecommendationsModuleResult = UseGetRecommendationsModule(UseLocalUserIdResult)
 	local UseFriendsListOrderedByPresenceResult = UseFriendsListOrderedByPresenceFunction({
@@ -57,22 +63,22 @@ return function(p1, p2)
 	local UseSignalStateResult = if FFlagSocialCarouselFriendRequestCountSignalsModule then UseSignalStateFunction(ReactModule.useMemo(function()
 		-- upvalues: FriendsRequestsStore (upval)
 		return FriendsRequestsStore.get().getFriendsRequestCount()
-	end, {}).data) or 0 else UseSelectorFunction(function(p3)
+	end, {}).data) or 0 else UseSelectorFunction(function(p4)
 		-- upvalues: GetDeepValueModule (upval), p1 (copy), ConstantsModule (upval)
 		return {
-			friendRequestCount = GetDeepValueModule(p3, string.format("%s.Friends.requests.receivedCount", p1 or ConstantsModule.RODUX_KEY)) or 0
+			friendRequestCount = GetDeepValueModule(p4, string.format("%s.Friends.requests.receivedCount", p1 or ConstantsModule.RODUX_KEY)) or 0
 		}
 	end, if FFlagSocialCarouselStableSelectorsModule then TutilsModule.shallowEqual else nil).friendRequestCount
-	local UseGetFriendsCountByUserIdResult = UseGetFriendsCountByUserIdFunction(tostring(UseLocalUserIdResult or ""), config) or 0
+	local UseGetFriendsCountByUserIdResult = UseGetFriendsCountByUserIdFunction(tostring(UseLocalUserIdResult or ""), Flags) or 0
 	local UseMemoResult = if FFlagShowRequestsInCarouselForAllUsers then ReactModule.useMemo(function(): boolean
-		-- upvalues: P1 (copy), TileGroup (upval)
-		for _, value in P1 do
-			if value.tileGroup == TileGroup.FriendRequests then
+		-- upvalues: p3 (copy), TileGroup (upval)
+		for _, Value in p3 do
+			if Value.tileGroup == TileGroup.FriendRequests then
 				return true
 			end
 		end
 		return false
-	end, { P1 }) else false
+	end, { p3 }) else false
 	local UseGetFriendRequestsModuleResult = if FFlagShowRequestsInCarouselForAllUsers then UseGetFriendRequestsModule(UseMemoResult and UseGetFriendsCountByUserIdResult < FIntFriendsCarouselInitialFetchSize) else nil
 	local IsUseGetFriendsCountByUserIdResultBelow: boolean = IsUsePreferredInputResultMatch and UseGetFriendsCountByUserIdResult <= FIntSocialCarouselShowRecsLimit
 	local UseMemoResult1 = UseGetFriendRequestsModuleResult
@@ -87,25 +93,25 @@ return function(p1, p2)
 			if #UseGetFriendRequestsModuleResult == 0 then
 				return UseGetFriendRequestsModuleResult
 			end
-			local t = {}
+			local T = {}
 			
-			for _, onlineFriend in UseFriendsListOrderedByPresenceResult.onlineFriends do
-				t[tostring(onlineFriend.id)] = true
+			for _, OnlineFriend in UseFriendsListOrderedByPresenceResult.onlineFriends do
+				T[tostring(OnlineFriend.id)] = true
 			end
-			for _, offlineFriend in UseFriendsListOrderedByPresenceResult.offlineFriends do
-				t[tostring(offlineFriend.id)] = true
+			for _, OfflineFriend in UseFriendsListOrderedByPresenceResult.offlineFriends do
+				T[tostring(OfflineFriend.id)] = true
 			end
 			if IsUseGetFriendsCountByUserIdResultBelow then
-				for _, value in UseGetRecommendationsModuleResult do
-					t[tostring(value.id)] = true
+				for _, Value in UseGetRecommendationsModuleResult do
+					T[tostring(Value.id)] = true
 				end
 			end
 			local List = {}
 			
-			for _, value1 in UseGetFriendRequestsModuleResult do
+			for _, Value1 in UseGetFriendRequestsModuleResult do
 				if Largest1 <= #List then break end
-				if not t[tostring(value1.id)] then
-					table.insert(List, value1)
+				if not T[tostring(Value1.id)] then
+					table.insert(List, Value1)
 				end
 			end
 			return List
@@ -121,13 +127,13 @@ return function(p1, p2)
 	
 	if FFlagShowRequestsInCarouselForAllUsers then
 		local IsUseGetFriendsCountByUserIdResultMatch = UseGetFriendsCountByUserIdResult1 == 0
-		local v1 = #UseMemoResult1 > 0
-		NoIsUsePreferredInputResultMatch = NoIsUsePreferredInputResultMatch and (IsUseGetFriendsCountByUserIdResultMatch and not v1)
-		NoUseIsSpatialResult = NoUseIsSpatialResult and (IsUseGetFriendsCountByUserIdResultMatch and not v1)
+		local Enabled = #UseMemoResult1 > 0
+		NoIsUsePreferredInputResultMatch = NoIsUsePreferredInputResultMatch and (IsUseGetFriendsCountByUserIdResultMatch and not Enabled)
+		NoUseIsSpatialResult = NoUseIsSpatialResult and (IsUseGetFriendsCountByUserIdResultMatch and not Enabled)
 	end
 	local UseMemoResult11 = ReactModule.useMemo(function()
 		-- upvalues: TileGroup (upval), UseFriendsListOrderedByPresenceResult (copy), Tile (upval), IsUseGetFriendsCountByUserIdResultBelow (copy), UseGetRecommendationsModuleResult (copy), NoUseIsSpatialResult (ref), NoIsUsePreferredInputResultMatch (ref), FFlagShowRequestsInCarouselForAllUsers (upval), UseMemoResult1 (ref)
-		local config = {
+		local Map = {
 			[TileGroup.FriendsList] = {
 				{
 					tiles = UseFriendsListOrderedByPresenceResult.onlineFriends,
@@ -161,11 +167,11 @@ return function(p1, p2)
 		}
 		
 		if FFlagShowRequestsInCarouselForAllUsers then
-			config[TileGroup.FriendRequests] = {
+			Map[TileGroup.FriendRequests] = {
 				{ tiles = UseMemoResult1, tileType = Tile.FriendRequest }
 			}
 		end
-		return config
+		return Map
 	end, {
 		UseFriendsListOrderedByPresenceResult.onlineFriends,
 		UseFriendsListOrderedByPresenceResult.offlineFriends,
@@ -177,30 +183,30 @@ return function(p1, p2)
 	
 	return {
 		tiles = ReactModule.useMemo(function()
-			-- upvalues: P1 (copy), UseMemoResult11 (copy), CryoModule (upval)
+			-- upvalues: p3 (copy), UseMemoResult11 (copy), CryoModule (upval)
 			local List = {}
 			
-			for _, value in P1 do
-				for _, value1 in UseMemoResult11[value.tileGroup] do
-					if value1 then
-						if not value1.tiles then
+			for _, Value in p3 do
+				for _, Value1 in UseMemoResult11[Value.tileGroup] do
+					if Value1 then
+						if not Value1.tiles then
 							table.insert(List, {
-								tileType = value1.tileType,
-								onActivated = value.onActivated
+								tileType = Value1.tileType,
+								onActivated = Value.onActivated
 							})
 							continue
 						end
-						for _, tile in value1.tiles do
-							table.insert(List, CryoModule.Dictionary.join(tile, {
-								tileType = value1.tileType,
-								onActivated = value.onActivated
+						for _, Tile in Value1.tiles do
+							table.insert(List, CryoModule.Dictionary.join(Tile, {
+								tileType = Value1.tileType,
+								onActivated = Value.onActivated
 							}))
 						end
 					end
 				end
 			end
 			return List
-		end, { UseMemoResult11, P1 }),
+		end, { UseMemoResult11, p3 }),
 		friendCount = UseGetFriendsCountByUserIdResult,
 		friendRequestCount = UseSignalStateResult,
 		friendRequests = if FFlagShowRequestsInCarouselForAllUsers then UseMemoResult1 else nil,

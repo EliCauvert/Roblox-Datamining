@@ -1,13 +1,17 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local ConstantsModule = require(Parent1.constants)
+local DependenciesModule = require(Parent1.dependencies)
 local Context = Parent1.context
 local _ = require(Parent1.type)
 local NotificationActionsFrameModule = require(Parent.NotificationActionsFrame)
 local NotificationContentFrameModule = require(Parent.NotificationContentFrame)
 local UseNotificationCardDataModule = require(Context.useNotificationCardData)
 local UseNotificationCardStateModule = require(Context.useNotificationCardState)
-local UIBlox = require(Parent1.dependencies).UIBlox
+local UIBlox = DependenciesModule.UIBlox
 local ReactModule = require(Parent1.Parent.React)
 local UseStyleFunction = UIBlox.Core.Style.useStyle
 local Interactable = UIBlox.Core.Control.Interactable

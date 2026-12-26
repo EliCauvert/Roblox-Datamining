@@ -1,9 +1,12 @@
-﻿local APIURLModule = require(script.Parent.Parent.API_URL)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local ApiUrlModule = require(script.Parent.Parent.API_URL)
 
 return function(p1)
-	-- upvalues: APIURLModule (copy)
+	-- upvalues: ApiUrlModule (copy)
 	return p1.roduxNetworking.POST("UnblockUserById", function(Callback, p2)
-		-- upvalues: APIURLModule (upval)
-		return Callback(APIURLModule, { params = p2.currentUserId }):path("user-blocking-api"):path("v1"):path("users"):id(p2.userId):path("unblock-user"):body({})
+		-- upvalues: ApiUrlModule (upval)
+		return Callback(ApiUrlModule, { params = p2.currentUserId }):path("user-blocking-api"):path("v1"):path("users"):id(p2.userId):path("unblock-user"):body({})
 	end)
 end

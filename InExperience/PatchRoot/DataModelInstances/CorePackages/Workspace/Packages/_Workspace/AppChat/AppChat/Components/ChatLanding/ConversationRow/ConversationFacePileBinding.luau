@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local FoundationModule = require(Parent.Foundation)
@@ -17,7 +20,7 @@ local UseCumulativeBackgroundFunction = FoundationModule.Hooks.useCumulativeBack
 local GetResult = DataHydrationModule.Presence.PresenceStore.get()
 local PresenceType = DataHydrationModule.Presence.PresenceEnums.PresenceType
 
-local function _(p1)
+local function getParticipantId(p1) --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
 	if type(p1) == "table" then
 		local Id = p1.id or p1.userId
 		
@@ -28,7 +31,7 @@ local function _(p1)
 end
 
 local function getParticipantIds(p1, p2)
-	-- upvalues: GetConversationStoreModule (copy)
+	-- upvalues: GetConversationStoreModule (copy), getParticipantId (copy)
 	local PresentationSignalResult = p1.presentationSignal(p2)
 	local Text: string = if PresentationSignalResult.localUserId == nil then "" else tostring(PresentationSignalResult.localUserId)
 	local Conversation = GetConversationStoreModule(false).getConversation(p1.id, p2)
@@ -40,22 +43,16 @@ local function getParticipantIds(p1, p2)
 		
 		return List
 	end
-	for _, value in T do
-		local Text1 = nil
-		if type(value) == "table" then
-			local Id = value.id or value.userId
-			Text1 = if Id == nil then nil else tostring(Id)
-		else
-			Text1 = if value == nil then nil else tostring(value)
-		end
-		if Text1 ~= nil and Text1 ~= Text then
-			table.insert(List, Text1)
+	for _, Value in T do
+		local ParticipantId = getParticipantId(Value)
+		if ParticipantId ~= nil and ParticipantId ~= Text then
+			table.insert(List, ParticipantId)
 		end
 	end
 	return List
 end
 
-local _ = function(p3, p4)
+local function getAvatarIds(p3, p4) --[[ Line: 68 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: getParticipantIds (copy)
 	local ParticipantIds = getParticipantIds(p3, p4)
 	
@@ -67,44 +64,33 @@ end
 
 local function getHeadshotImage(UserId, HasSecondary, FFlagAppChatUseProfileFrameThumbnailModule)
 	-- upvalues: GetStandardSizeAvatarHeadShotRbxthumbFunction (copy)
-	return if HasSecondary and UserId ~= 0 then GetStandardSizeAvatarHeadShotRbxthumbFunction(tostring(UserId), FFlagAppChatUseProfileFrameThumbnailModule) else ""
+	if HasSecondary and UserId ~= 0 then
+		return GetStandardSizeAvatarHeadShotRbxthumbFunction(tostring(UserId), FFlagAppChatUseProfileFrameThumbnailModule)
+	else
+		return ""
+	end
 end
 
 return function(p3)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), getParticipantIds (copy), GetResult (copy), PresenceType (copy), SignalsReactModule (copy), FFlagAppChatBindingFacePileUserTileParityModule (copy), UseCumulativeBackgroundFunction (copy), Image (copy), getHeadshotImage (copy), FFlagAppChatUseProfileFrameThumbnailModule (copy), View (copy), Avatar (copy), AvatarSize (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), getParticipantIds (copy), GetResult (copy), PresenceType (copy), SignalsReactModule (copy), FFlagAppChatBindingFacePileUserTileParityModule (copy), UseCumulativeBackgroundFunction (copy), Image (copy), getHeadshotImage (copy), FFlagAppChatUseProfileFrameThumbnailModule (copy), View (copy), Avatar (copy), AvatarSize (copy), getAvatarIds (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local Shift300 = UseTokensResult.Color.Shift.Shift_300
 	local UseResult = ReactModule.useCallback(function(p4, p5): number
-		-- upvalues: getParticipantIds (upval)
-		local ParticipantIds = getParticipantIds(p4, p5)
-		
-		return tonumber(({
-			primary = ParticipantIds[1] or "",
-			secondary = ParticipantIds[2]
-		}).primary) or 0
+		-- upvalues: getParticipantIds (upval), getAvatarIds (upval)
+		return tonumber(getAvatarIds(p4, p5).primary) or 0
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function(p4, p5): number
-		-- upvalues: getParticipantIds (upval)
-		local ParticipantIds = getParticipantIds(p4, p5)
-		
-		return tonumber(({
-			primary = ParticipantIds[1] or "",
-			secondary = ParticipantIds[2]
-		}).secondary) or 0
+		-- upvalues: getParticipantIds (upval), getAvatarIds (upval)
+		return tonumber(getAvatarIds(p4, p5).secondary) or 0
 	end, {})
 	local UseResult2 = ReactModule.useCallback(function(p4, p5): boolean
-		-- upvalues: getParticipantIds (upval)
-		local ParticipantIds = getParticipantIds(p4, p5)
-		
-		return ({
-			primary = ParticipantIds[1] or "",
-			secondary = ParticipantIds[2]
-		}).secondary ~= nil
+		-- upvalues: getParticipantIds (upval), getAvatarIds (upval)
+		return getAvatarIds(p4, p5).secondary ~= nil
 	end, {})
 	local UseResult3 = ReactModule.useCallback(function(p4, p5): boolean
 		-- upvalues: getParticipantIds (upval), GetResult (upval), PresenceType (upval)
-		for _, value in getParticipantIds(p4, p5) do
-			local DataResult = GetResult.GetPresenceByUserId(value).data(p5)
+		for _, Value in getParticipantIds(p4, p5) do
+			local DataResult = GetResult.GetPresenceByUserId(Value).data(p5)
 			
 			if DataResult ~= nil then
 				local UserPresenceType = DataResult.userPresenceType
@@ -128,6 +114,10 @@ return function(p3)
 		-- upvalues: UseResult2 (copy), p3 (copy)
 		return UseResult2(p3.itemSignal(p6), p6)
 	end)
+	local UseSignalBindingResult3 = SignalsReactModule.useSignalBinding(function(p6)
+		-- upvalues: UseResult3 (copy), p3 (copy)
+		return UseResult3(p3.itemSignal(p6), p6)
+	end)
 	local MapResult = UseSignalBindingResult2:map(function(p6): boolean
 		return not p6
 	end)
@@ -139,10 +129,7 @@ return function(p3)
 		testId = "conversation-face-pile-presence",
 		Position = UDim2.new(0.8536, UseTokensResult.Stroke.Thicker, 0.8536, UseTokensResult.Stroke.Thicker),
 		Size = UDim2.new(0.125, 4, 0.125, 4),
-		Visible = SignalsReactModule.useSignalBinding(function(p6)
-			-- upvalues: UseResult3 (copy), p3 (copy)
-			return UseResult3(p3.itemSignal(p6), p6)
-		end),
+		Visible = UseSignalBindingResult3,
 		imageStyle = UseTokensResult.Color.System.Success,
 		stroke = {
 			Thickness = UseTokensResult.Stroke.Thicker,
@@ -155,6 +142,21 @@ return function(p3)
 			userId = UseSignalBindingResult,
 			hasSecondary = UseSignalBindingResult2
 		})
+		local MapResult1 = JoinBindingsResult:map(function(p6)
+			-- upvalues: getHeadshotImage (upval), FFlagAppChatUseProfileFrameThumbnailModule (upval)
+			return getHeadshotImage(p6.userId, not p6.hasSecondary, FFlagAppChatUseProfileFrameThumbnailModule)
+		end)
+		local MapResult2 = JoinBindingsResult:map(function(p6)
+			-- upvalues: getHeadshotImage (upval)
+			return getHeadshotImage(p6.userId, p6.hasSecondary)
+		end)
+		local MapResult3 = ReactModule.joinBindings({
+			userId = UseSignalBindingResult1,
+			hasSecondary = UseSignalBindingResult2
+		}):map(function(p6)
+			-- upvalues: getHeadshotImage (upval)
+			return getHeadshotImage(p6.userId, p6.hasSecondary)
+		end)
 		
 		return ReactModule.createElement(View, {
 			tag = "position-center-center anchor-center-center size-full"
@@ -168,10 +170,7 @@ return function(p3)
 					tag = "position-center-center anchor-center-center size-full aspect-1-1 radius-circle",
 					testId = "conversation-face-pile-primary--image",
 					backgroundStyle = Shift300,
-					Image = JoinBindingsResult:map(function(p6)
-						-- upvalues: getHeadshotImage (upval), FFlagAppChatUseProfileFrameThumbnailModule (upval)
-						return getHeadshotImage(p6.userId, not p6.hasSecondary, FFlagAppChatUseProfileFrameThumbnailModule)
-					end)
+					Image = MapResult1
 				})
 			}),
 			Group = ReactModule.createElement(View, {
@@ -184,10 +183,7 @@ return function(p3)
 					testId = "conversation-face-pile-group-primary--image",
 					ZIndex = 2,
 					backgroundStyle = UseCumulativeBackgroundResult,
-					Image = JoinBindingsResult:map(function(p6)
-						-- upvalues: getHeadshotImage (upval)
-						return getHeadshotImage(p6.userId, p6.hasSecondary)
-					end),
+					Image = MapResult2,
 					Size = UDim2.fromScale(0.7, 0.7)
 				}),
 				Secondary = ReactModule.createElement(Image, {
@@ -195,13 +191,7 @@ return function(p3)
 					testId = "conversation-face-pile-group-secondary--image",
 					ZIndex = 1,
 					backgroundStyle = UseCumulativeBackgroundResult,
-					Image = ReactModule.joinBindings({
-						userId = UseSignalBindingResult1,
-						hasSecondary = UseSignalBindingResult2
-					}):map(function(p6)
-						-- upvalues: getHeadshotImage (upval)
-						return getHeadshotImage(p6.userId, p6.hasSecondary)
-					end),
+					Image = MapResult3,
 					Size = UDim2.fromScale(0.7, 0.7)
 				})
 			}),

@@ -1,4 +1,7 @@
-﻿local Groups = script:FindFirstAncestor("Groups")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
+
+local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -39,9 +42,9 @@ return function(p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: GroupsList (copy)
-		for _, value in ipairs(GroupsList) do
-			if value.isPrimary then
-				return value
+		for _, Value in ipairs(GroupsList) do
+			if Value.isPrimary then
+				return Value
 			end
 		end
 		return nil
@@ -53,9 +56,9 @@ return function(p1)
 		end
 		local List = {}
 		
-		for _, value in ipairs(GroupsList) do
-			if value ~= UseMemoResult then
-				table.insert(List, value)
+		for _, Value in ipairs(GroupsList) do
+			if Value ~= UseMemoResult then
+				table.insert(List, Value)
 			end
 		end
 		return List
@@ -77,14 +80,14 @@ return function(p1)
 			return nil
 		end
 		local Lowered = string.lower(UseStateResult)
-		local t = {}
+		local T = {}
 		
-		for _, value in ipairs(GroupsList) do
-			if string.find(string.lower(value.name or ""), Lowered, 1, true) then
-				t[value.id] = true
+		for _, Value in ipairs(GroupsList) do
+			if string.find(string.lower(Value.name or ""), Lowered, 1, true) then
+				T[Value.id] = true
 			end
 		end
-		return t
+		return T
 	end, { GroupsList, UseStateResult })
 	local NoNextEntry: boolean = IsNotUseStateResultMatch and (UseMemoResult3 ~= nil and next(UseMemoResult3) == nil)
 	local UseMemoResult4 = ReactModule.useMemo(function()
@@ -94,13 +97,13 @@ return function(p1)
 		p1.isLoading, p1.groupsList, p1.loadFailure, UseLocalizationResult, GroupsList,
 		NoNextEntry
 	})
-	local v1: boolean = p1.isLoading and #GroupsList == 0
-	local v2: boolean = #UseMemoResult2 > 0 or #UseMemoResult1 > 0
-	local Element = if v1 then ReactModule.createElement(View, {
+	local Enabled: boolean = p1.isLoading and #GroupsList == 0
+	local Enabled1: boolean = #UseMemoResult2 > 0 or #UseMemoResult1 > 0
+	local Element = if Enabled then ReactModule.createElement(View, {
 		tag = "col padding-small gap-small",
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.Y
-	}, (renderSkeletons())) elseif v2 then ReactModule.createElement(ScrollView, {
+	}, (renderSkeletons())) elseif Enabled1 then ReactModule.createElement(ScrollView, {
 		scroll = {
 			AutomaticCanvasSize = Enum.AutomaticSize.Y,
 			CanvasSize = UDim2.new(1, 0, 0, 0),

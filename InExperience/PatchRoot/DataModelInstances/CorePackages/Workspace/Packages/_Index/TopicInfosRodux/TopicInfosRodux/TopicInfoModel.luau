@@ -1,7 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("TopicInfosRodux").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script:FindFirstAncestor("TopicInfosRodux").Parent
 local DiscoveryTypesModule = require(Parent.DiscoveryTypes)
 local FFlagEnableTopSongsSort = require(Parent.SharedFlags).FFlagEnableTopSongsSort
-local config = {
+local Config = {
 	default = "LuaApp/category/filter_default",
 	Featured = "LuaApp/category/filter_featured",
 	FriendActivity = "LuaApp/category/filter_friendsplaying",
@@ -13,20 +16,20 @@ local config = {
 	TopRated = "LuaApp/category/filter_toprated",
 	TopRetaining = "LuaApp/category/filter_recommended"
 }
-local TopicInfoModelModule = {}
-TopicInfoModelModule.__index = TopicInfoModelModule
+local Module = {}
+Module.__index = Module
 
-function TopicInfoModelModule.new()
-	-- upvalues: DiscoveryTypesModule (copy), TopicInfoModelModule (copy)
-	local config = { dataSource = DiscoveryTypesModule.DataSourceType.Unknown }
-	setmetatable(config, TopicInfoModelModule)
+function Module.new()
+	-- upvalues: DiscoveryTypesModule (copy), Module (copy)
+	local Data = { dataSource = DiscoveryTypesModule.DataSourceType.Unknown }
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function TopicInfoModelModule.mockFromExploreJsonData(SortId, TreatmentType, p1)
-	-- upvalues: TopicInfoModelModule (copy)
-	return (TopicInfoModelModule.fromExploreJsonData({
+function Module.mockFromExploreJsonData(SortId, TreatmentType, p1)
+	-- upvalues: Module (copy)
+	return (Module.fromExploreJsonData({
 		sortDisplayName = "",
 		gameSetTargetId = 0,
 		sortId = SortId,
@@ -36,106 +39,106 @@ function TopicInfoModelModule.mockFromExploreJsonData(SortId, TreatmentType, p1)
 	}))
 end
 
-function TopicInfoModelModule.mockFromOmniApi(TopicId)
-	-- upvalues: TopicInfoModelModule (copy)
-	return (TopicInfoModelModule.fromOmniApi({ topic = "", treatmentType = "", topicId = TopicId }))
+function Module.mockFromOmniApi(TopicId)
+	-- upvalues: Module (copy)
+	return (Module.fromOmniApi({ topic = "", treatmentType = "", topicId = TopicId }))
 end
 
-function TopicInfoModelModule:fromExploreJsonData()
-	-- upvalues: TopicInfoModelModule (copy), DiscoveryTypesModule (copy), FFlagEnableTopSongsSort (copy), config (copy)
-	local NewTopicInfoModel = TopicInfoModelModule.new()
-	NewTopicInfoModel.dataSource = DiscoveryTypesModule.DataSourceType.ExploreApi
-	NewTopicInfoModel.displayName = self.sortDisplayName
-	NewTopicInfoModel.name = self.sortId
-	NewTopicInfoModel.subtitle = self.subtitle
-	NewTopicInfoModel.token = ""
-	NewTopicInfoModel.gameSetTargetId = self.gameSetTargetId
-	NewTopicInfoModel.gameSetTypeId = tostring(self.gameSetTypeId)
-	NewTopicInfoModel.topicLayoutData = self.topicLayoutData
-	NewTopicInfoModel.treatmentType = self.treatmentType
-	NewTopicInfoModel.appliedFilters = self.appliedFilters
-	NewTopicInfoModel.subtitle = self.subtitle
+function Module:fromExploreJsonData()
+	-- upvalues: Module (copy), DiscoveryTypesModule (copy), FFlagEnableTopSongsSort (copy), Config (copy)
+	local NewModule = Module.new()
+	NewModule.dataSource = DiscoveryTypesModule.DataSourceType.ExploreApi
+	NewModule.displayName = self.sortDisplayName
+	NewModule.name = self.sortId
+	NewModule.subtitle = self.subtitle
+	NewModule.token = ""
+	NewModule.gameSetTargetId = self.gameSetTargetId
+	NewModule.gameSetTypeId = tostring(self.gameSetTypeId)
+	NewModule.topicLayoutData = self.topicLayoutData
+	NewModule.treatmentType = self.treatmentType
+	NewModule.appliedFilters = self.appliedFilters
+	NewModule.subtitle = self.subtitle
 	
 	if FFlagEnableTopSongsSort then
-		NewTopicInfoModel.contentType = self.contentType
+		NewModule.contentType = self.contentType
 	end
-	if NewTopicInfoModel.name ~= nil then
-		NewTopicInfoModel.displayIcon = config[NewTopicInfoModel.name]
+	if NewModule.name ~= nil then
+		NewModule.displayIcon = Config[NewModule.name]
 	end
-	if NewTopicInfoModel.displayIcon == nil then
-		NewTopicInfoModel.displayIcon = "LuaApp/category/filter_default"
+	if NewModule.displayIcon == nil then
+		NewModule.displayIcon = "LuaApp/category/filter_default"
 	end
-	NewTopicInfoModel.uniqueKey = NewTopicInfoModel.name
-	NewTopicInfoModel.analyticsTypeId = NewTopicInfoModel.gameSetTypeId
+	NewModule.uniqueKey = NewModule.name
+	NewModule.analyticsTypeId = NewModule.gameSetTypeId
 	
-	return NewTopicInfoModel
+	return NewModule
 end
 
-function TopicInfoModelModule:fromOmniApi()
-	-- upvalues: TopicInfoModelModule (copy), DiscoveryTypesModule (copy)
-	local NewTopicInfoModel = TopicInfoModelModule.new()
-	NewTopicInfoModel.dataSource = DiscoveryTypesModule.DataSourceType.DiscoveryApi
-	NewTopicInfoModel.displayName = self.topic
-	NewTopicInfoModel.topicId = tostring(self.topicId)
-	NewTopicInfoModel.subtitle = self.subtitle
-	NewTopicInfoModel.sortSubId = self.sortSubId
-	NewTopicInfoModel.analyticsData = self.analyticsData
-	NewTopicInfoModel.treatmentType = self.treatmentType
-	NewTopicInfoModel.uniqueKey = NewTopicInfoModel.topicId
-	NewTopicInfoModel.analyticsTypeId = NewTopicInfoModel.topicId
+function Module:fromOmniApi()
+	-- upvalues: Module (copy), DiscoveryTypesModule (copy)
+	local NewModule = Module.new()
+	NewModule.dataSource = DiscoveryTypesModule.DataSourceType.DiscoveryApi
+	NewModule.displayName = self.topic
+	NewModule.topicId = tostring(self.topicId)
+	NewModule.subtitle = self.subtitle
+	NewModule.sortSubId = self.sortSubId
+	NewModule.analyticsData = self.analyticsData
+	NewModule.treatmentType = self.treatmentType
+	NewModule.uniqueKey = NewModule.topicId
+	NewModule.analyticsTypeId = NewModule.topicId
 	
-	return NewTopicInfoModel
+	return NewModule
 end
 
-function TopicInfoModelModule:fromOmniAutocompleteApi()
-	-- upvalues: TopicInfoModelModule (copy), DiscoveryTypesModule (copy)
-	local NewTopicInfoModel = TopicInfoModelModule.new()
-	NewTopicInfoModel.dataSource = DiscoveryTypesModule.DataSourceType.OmniAutocompleteApi
-	NewTopicInfoModel.displayName = self.sortDisplayName
-	NewTopicInfoModel.name = self.sortId
-	NewTopicInfoModel.topicLayoutData = self.topicLayoutData or {}
-	NewTopicInfoModel.uniqueKey = NewTopicInfoModel.name
-	NewTopicInfoModel.analyticsTypeId = NewTopicInfoModel.name
-	NewTopicInfoModel.gameSetTypeId = NewTopicInfoModel.name
+function Module:fromOmniAutocompleteApi()
+	-- upvalues: Module (copy), DiscoveryTypesModule (copy)
+	local NewModule = Module.new()
+	NewModule.dataSource = DiscoveryTypesModule.DataSourceType.OmniAutocompleteApi
+	NewModule.displayName = self.sortDisplayName
+	NewModule.name = self.sortId
+	NewModule.topicLayoutData = self.topicLayoutData or {}
+	NewModule.uniqueKey = NewModule.name
+	NewModule.analyticsTypeId = NewModule.name
+	NewModule.gameSetTypeId = NewModule.name
 	
-	return NewTopicInfoModel
+	return NewModule
 end
 
-function TopicInfoModelModule.makeTopSearchTopicKey(SearchUuid, TopicId): string
+function Module.makeTopSearchTopicKey(SearchUuid, TopicId): string
 	return `{SearchUuid}_{TopicId}`
 end
 
-function TopicInfoModelModule:fromTopSearchApi(SearchUuid)
-	-- upvalues: TopicInfoModelModule (copy), DiscoveryTypesModule (copy)
-	local NewTopicInfoModel = TopicInfoModelModule.new()
-	NewTopicInfoModel.dataSource = DiscoveryTypesModule.DataSourceType.SearchApi
-	NewTopicInfoModel.topicId = tostring(self.topicId)
-	NewTopicInfoModel.treatmentType = self.treatmentType
-	NewTopicInfoModel.topicLayoutData = self.topicLayoutData or {}
-	NewTopicInfoModel.searchUuid = SearchUuid
-	NewTopicInfoModel.uniqueKey = TopicInfoModelModule.makeTopSearchTopicKey(NewTopicInfoModel.searchUuid, NewTopicInfoModel.topicId)
-	NewTopicInfoModel.analyticsTypeId = NewTopicInfoModel.uniqueKey
+function Module:fromTopSearchApi(SearchUuid)
+	-- upvalues: Module (copy), DiscoveryTypesModule (copy)
+	local NewModule = Module.new()
+	NewModule.dataSource = DiscoveryTypesModule.DataSourceType.SearchApi
+	NewModule.topicId = tostring(self.topicId)
+	NewModule.treatmentType = self.treatmentType
+	NewModule.topicLayoutData = self.topicLayoutData or {}
+	NewModule.searchUuid = SearchUuid
+	NewModule.uniqueKey = Module.makeTopSearchTopicKey(NewModule.searchUuid, NewModule.topicId)
+	NewModule.analyticsTypeId = NewModule.uniqueKey
 	
-	return NewTopicInfoModel
+	return NewModule
 end
 
-function TopicInfoModelModule.makeSearchTopicKey(p1, p2)
-	-- upvalues: TopicInfoModelModule (copy)
-	return TopicInfoModelModule.makeTopSearchTopicKey(p1, p2)
+function Module.makeSearchTopicKey(p1, p2)
+	-- upvalues: Module (copy)
+	return Module.makeTopSearchTopicKey(p1, p2)
 end
 
-function TopicInfoModelModule.fromSearchApi(p1, SearchUuid)
-	-- upvalues: TopicInfoModelModule (copy)
-	return TopicInfoModelModule.fromTopSearchApi(p1, SearchUuid)
+function Module.fromSearchApi(p1, SearchUuid)
+	-- upvalues: Module (copy)
+	return Module.fromTopSearchApi(p1, SearchUuid)
 end
 
-function TopicInfoModelModule:isOmni(): boolean
+function Module:isOmni(): boolean
 	-- upvalues: DiscoveryTypesModule (copy)
 	return self.dataSource == DiscoveryTypesModule.DataSourceType.DiscoveryApi
 end
 
-function TopicInfoModelModule:isSponsored(): boolean
+function Module:isSponsored(): boolean
 	return self.topicId == "400000000" or self.gameSetTypeId == "27"
 end
 
-return TopicInfoModelModule
+return Module

@@ -1,4 +1,7 @@
-﻿local VoiceChat = script:FindFirstAncestor("VoiceChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local VoiceChat = script:FindFirstAncestor("VoiceChat")
 local GetShowAgeVerificationOverlayModule = require(VoiceChat.AgeVerificationOverlay.GetShowAgeVerificationOverlay)
 local SetShowAgeVerificationOverlayModule = require(VoiceChat.AgeVerificationOverlay.SetShowAgeVerificationOverlay)
 local Parent = VoiceChat.Parent
@@ -16,15 +19,15 @@ return {
 		if type(Text) ~= "string" then
 			error("ApiFetchShowAgeVerificationOverlay thunk expects universeId to be a string")
 		end
-		local P3 = p2 or ""
+		local p3 = p2 or ""
 		
-		if type(P3) ~= "string" then
+		if type(p3) ~= "string" then
 			error("ApiFetchShowAgeVerificationOverlay thunk expects placeId to be a string")
 		end
-		return PerformFetch.Single("luaapp.showageverificationoverlay." .. Text, function(p3)
-			-- upvalues: GetShowAgeVerificationOverlayModule (upval), p1 (copy), Text (copy), P3 (ref), MutedErrorFunction (upval), SetShowAgeVerificationOverlayModule (upval), PromiseModule (upval), Logging (upval)
-			return GetShowAgeVerificationOverlayModule(p1, Text, P3):andThen(function(Result)
-				-- upvalues: MutedErrorFunction (upval), Text (upval), p3 (copy), SetShowAgeVerificationOverlayModule (upval), PromiseModule (upval), Logging (upval)
+		return PerformFetch.Single("luaapp.showageverificationoverlay." .. Text, function(p4)
+			-- upvalues: GetShowAgeVerificationOverlayModule (upval), p1 (copy), Text (copy), p3 (ref), MutedErrorFunction (upval), SetShowAgeVerificationOverlayModule (upval), PromiseModule (upval), Logging (upval)
+			return GetShowAgeVerificationOverlayModule(p1, Text, p3):andThen(function(Result)
+				-- upvalues: MutedErrorFunction (upval), Text (upval), p4 (copy), SetShowAgeVerificationOverlayModule (upval), PromiseModule (upval), Logging (upval)
 				local ResponseBody = Result.responseBody
 				local IsVoiceEnabled = ResponseBody.voiceSettings ~= nil and ResponseBody.voiceSettings.isVoiceEnabled
 				
@@ -36,15 +39,15 @@ return {
 					
 					return PromiseModule.reject({ HttpError = Enum.HttpError.OK })
 				else
-					p3:dispatch(SetShowAgeVerificationOverlayModule(Text, ResponseBody.universePlaceVoiceEnabledSettings.isPlaceEnabledForVoice, ResponseBody.universePlaceVoiceEnabledSettings.isUniverseEnabledForVoice, IsVoiceEnabled, ResponseBody.showVoiceOptInOverlay, ResponseBody.universePlaceVoiceEnabledSettings.isUniverseEnabledForAvatarVideo, ResponseBody.elegibleToSeeVoiceUpsell))
+					p4:dispatch(SetShowAgeVerificationOverlayModule(Text, ResponseBody.universePlaceVoiceEnabledSettings.isPlaceEnabledForVoice, ResponseBody.universePlaceVoiceEnabledSettings.isUniverseEnabledForVoice, IsVoiceEnabled, ResponseBody.showVoiceOptInOverlay, ResponseBody.universePlaceVoiceEnabledSettings.isUniverseEnabledForAvatarVideo, ResponseBody.elegibleToSeeVoiceUpsell))
 					
 					return PromiseModule.resolve(Result)
 				end
 			end)
 		end)
 	end,
-	GetFetchingStatus = function(p3, Text)
+	GetFetchingStatus = function(p4, Text)
 		-- upvalues: PerformFetch (copy)
-		return PerformFetch.GetStatus(p3, "luaapp.showageverificationoverlay." .. Text)
+		return PerformFetch.GetStatus(p4, "luaapp.showageverificationoverlay." .. Text)
 	end
 }

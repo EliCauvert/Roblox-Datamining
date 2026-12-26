@@ -1,4 +1,7 @@
-﻿local AdService = game:GetService("AdService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
+
+local AdService = game:GetService("AdService")
 local Players = game:GetService("Players")
 local TnSAdIdentification = script:FindFirstAncestor("TnSAdIdentification")
 local GetFIntAdIdentificationMinimumAreaPerMyriadModule = require(TnSAdIdentification.Flags.GetFIntAdIdentificationMinimumAreaPerMyriad)
@@ -36,7 +39,7 @@ function checkVisibility(Camera: Camera, p1, Entry, FilterDescendantsInstances):
 			Count += 1
 			local ViewportPosition, _ = Camera:WorldToViewportPoint(NewEntry)
 			
-			if ViewportPosition.Z >= 0 and ViewportPosition.X >= 0 and ViewportPosition.Y >= 0 and ViewportSize.X >= ViewportPosition.X and ViewportSize.Y >= ViewportPosition.Y then
+			if not (ViewportPosition.Z < 0 or ViewportPosition.X < 0 or ViewportPosition.Y < 0 or ViewportSize.X < ViewportPosition.X or ViewportSize.Y < ViewportPosition.Y) then
 				local RaycastResult = workspace:Raycast(Position, NewEntryDelta * 1.1, RaycastParams1)
 				
 				if RaycastResult and RaycastResult.Instance == p1 then
@@ -52,8 +55,8 @@ function createSingleVisibleRegionFromWorldSpaceCorners(List, p2, p3)
 	-- upvalues: IdentificationUtils (copy)
 	local Buffer = table.create(#List)
 	
-	for i, value in ipairs(List) do
-		local WorldToFullViewportPointNormalizedResult, _, _ = IdentificationUtils.worldToFullViewportPointNormalized(value, p2, p3)
+	for i, Value in ipairs(List) do
+		local WorldToFullViewportPointNormalizedResult, _, _ = IdentificationUtils.worldToFullViewportPointNormalized(Value, p2, p3)
 		Buffer[i] = Vector2.new(WorldToFullViewportPointNormalizedResult.X, WorldToFullViewportPointNormalizedResult.Y)
 	end
 	return {
@@ -64,110 +67,108 @@ end
 
 function getAdCenterAndScreenArea(List, Camera: Camera)
 	local ViewportSize = Camera.ViewportSize
-	local Total = vector.create(0, 0, 0)
-	local v1 = 0
-	local List1 = {}
+	local Total = Vector3.new(0, 0, 0)
+	local A = 0
+	local VectorRatios = {}
 	
 	for _, Position in ipairs(List) do
 		Total += Position
 		local ViewportPosition, _ = Camera:WorldToViewportPoint(Position)
-		table.insert(List1, Vector2.new(ViewportPosition.X, ViewportPosition.Y) / ViewportSize)
+		table.insert(VectorRatios, Vector2.new(ViewportPosition.X, ViewportPosition.Y) / ViewportSize)
 	end
-	return Total / 4, (v1 + math.abs(((List1[2] - List1[1]):Cross(List1[3] - List1[1]))) + math.abs(((List1[2] - List1[4]):Cross(List1[3] - List1[4])))) / 2
+	return Total / 4, (A + math.abs(((VectorRatios[2] - VectorRatios[1]):Cross(VectorRatios[3] - VectorRatios[1]))) + math.abs(((VectorRatios[2] - VectorRatios[4]):Cross(VectorRatios[3] - VectorRatios[4])))) / 2
 end
 
 return {
 	getAdsForPoint = function(List, Vector)
-		local t = {}
+		local T = {}
 		
-		for i, value in pairs(List) do
-			local BoundingBox = value.boundingBox
+		for i, Value in pairs(List) do
+			local BoundingBox = Value.boundingBox
 			
-			if Vector.X >= BoundingBox.min.X and Vector.Y >= BoundingBox.min.Y and BoundingBox.max.X >= Vector.X and BoundingBox.max.Y >= Vector.Y then
-				for _, visibleRegion in ipairs(value.visibleRegions) do
-					local ConvexHull = visibleRegion.convexHull
+			if not (Vector.X < BoundingBox.min.X or Vector.Y < BoundingBox.min.Y or BoundingBox.max.X < Vector.X or BoundingBox.max.Y < Vector.Y) then
+				for _, VisibleRegion in ipairs(Value.visibleRegions) do
+					local ConvexHull = VisibleRegion.convexHull
 					
 					if #ConvexHull >= 3 then
 						local ConvexHullEntry = ConvexHull[#ConvexHull]
-						local v2 = true
-						local v3 = true
+						local Enabled = true
+						local Enabled1 = true
 						
-						for _, value1 in ipairs(ConvexHull) do
-							local CrossProduct: number = (value1 - ConvexHullEntry):Cross(Vector - ConvexHullEntry)
-							v3 = v3 and CrossProduct <= 0
-							v2 = v2 and CrossProduct >= 0
-							ConvexHullEntry = value1
+						for _, Value1 in ipairs(ConvexHull) do
+							local CrossProduct: number = (Value1 - ConvexHullEntry):Cross(Vector - ConvexHullEntry)
+							Enabled1 = Enabled1 and CrossProduct <= 0
+							Enabled = Enabled and CrossProduct >= 0
+							ConvexHullEntry = Value1
 						end
-						if v2 or v3 then
-							t[i] = value
+						if Enabled or Enabled1 then
+							T[i] = Value
 							break
 						end
 					end
 				end
 			end
 		end
-		return t
+		return T
 	end,
 	getVisibleAds = function()
 		-- upvalues: AdService (copy), Players (copy), IdentificationUtils (copy), Largest (copy), Default (copy), LoggingProtocolModule (copy), GetFIntAdIdentifiedTelemetryThrottleHundredthsPercentModule (copy)
-		local t = {}
-		local config = { totalAds = 0, checkedAds = 0, duration = 0 }
+		local T = {}
+		local Config = { totalAds = 0, checkedAds = 0, duration = 0 }
 		local ReportAdInfo = AdService:GetReportAdInfo()
 		local CurrentCamera = workspace.CurrentCamera
 		
 		if not CurrentCamera then
-			return t, config
+			return T, Config
 		end
 		local LocalPlayer = Players.LocalPlayer
 		
 		if not LocalPlayer then
-			return t, config
+			return T, Config
 		end
 		local Character = LocalPlayer.Character
-		local t1 = {}
+		local T1 = {}
 		local LocalCharacterPosition = Character and getLocalCharacterPosition(Character) or CurrentCamera.CFrame.Position
 		local ViewportInfo = IdentificationUtils.getViewportInfo()
-		config.viewportInfo = ViewportInfo
+		Config.viewportInfo = ViewportInfo
 		local ClockTime = os.clock()
-		config.totalAds = #ReportAdInfo
+		Config.totalAds = #ReportAdInfo
 		
-		local function _()
-			-- upvalues: config (copy), ClockTime (copy)
-			config.duration = os.clock() - ClockTime
+		local function v51() --[[ Line: 247 | Recovered 3 calls inlined by the compiler ]]
+			-- upvalues: Config (copy), ClockTime (copy)
+			Config.duration = os.clock() - ClockTime
 			
-			return config
+			return Config
 		end
 		
-		local _ = function(): boolean
+		local function v52(): boolean --[[ Line: 252 | Recovered 2 calls inlined by the compiler ]]
 			-- upvalues: ClockTime (copy)
 			return os.clock() - ClockTime > 0.2
 		end
 		
-		local Count = 1
+		local Index = 1
 		
-		for _, value in ipairs(ReportAdInfo) do
-			if os.clock() - ClockTime > 0.2 then
-				config.duration = os.clock() - ClockTime
-				
-				return t, config
+		for _, Value in ipairs(ReportAdInfo) do
+			if if v52() then true else false then
+				return T, v51()
 			end
-			local BasePart = value.basePart
-			local AdUnitName = value.adUnitName
-			local AssetId = value.assetId
-			local EncryptedAdTrackingData = value.encryptedAdTrackingData
-			local EncryptionMetadata = value.encryptionMetadata
+			local BasePart = Value.basePart
+			local AdUnitName = Value.adUnitName
+			local AssetId = Value.assetId
+			local EncryptedAdTrackingData = Value.encryptedAdTrackingData
+			local EncryptionMetadata = Value.encryptionMetadata
 			
 			if EncryptedAdTrackingData == "" or EncryptionMetadata == "" or AssetId == "11307989327" then
-				config.checkedAds += 1
+				Config.checkedAds += 1
 			else
-				local AssetCorners = value.assetCorners
+				local AssetCorners = Value.assetCorners
 				
 				if AssetCorners and #AssetCorners >= 4 then
 					local AdCenterAndScreenArea, AdCenterAndScreenArea2 = getAdCenterAndScreenArea(AssetCorners, CurrentCamera)
 					local Distance = (AdCenterAndScreenArea - LocalCharacterPosition).Magnitude
 					
 					if (AdCenterAndScreenArea - CurrentCamera.CFrame.Position):Dot(CurrentCamera.CFrame.LookVector) < 0 then
-						config.checkedAds += 1
+						Config.checkedAds += 1
 					else
 						local Direction = (AssetCorners[1] - AssetCorners[2]):Cross(AssetCorners[1] - AssetCorners[3]).Unit
 						
@@ -175,25 +176,23 @@ return {
 							Direction = -Direction
 						end
 						if (CurrentCamera.CFrame.Position - AdCenterAndScreenArea):Dot(Direction) < 0 then
-							config.checkedAds += 1
+							Config.checkedAds += 1
 						else
 							local ViewportCorners, ViewportCorners2 = IdentificationUtils.getViewportCorners(AssetCorners, CurrentCamera, ViewportInfo)
 							
 							if ViewportCorners == IdentificationUtils.defaultMin then
-								config.checkedAds += 1
+								Config.checkedAds += 1
 							elseif AdCenterAndScreenArea2 < Largest then
-								config.checkedAds += 1
+								Config.checkedAds += 1
 							else
-								local CheckVisibilityResult: number = checkVisibility(CurrentCamera, BasePart, AssetCorners, t1)
+								local CheckVisibilityResult: number = checkVisibility(CurrentCamera, BasePart, AssetCorners, T1)
 								
 								if CheckVisibilityResult < 0.3 then
-									config.checkedAds += 1
-								elseif os.clock() - ClockTime > 0.2 then
-									config.duration = os.clock() - ClockTime
-									
-									return t, config
+									Config.checkedAds += 1
+								elseif if v52() then true else false then
+									return T, v51()
 								else
-									t[Count] = {
+									T[Index] = {
 										distance = Distance,
 										boundingBox = { min = ViewportCorners, max = ViewportCorners2 },
 										hitRate = CheckVisibilityResult,
@@ -216,19 +215,18 @@ return {
 										encryptedAdTrackingData = EncryptedAdTrackingData,
 										encryptionMetadata = EncryptionMetadata
 									})
-									config.checkedAds += 1
-									Count += 1
+									Config.checkedAds += 1
+									Index += 1
+									continue
 								end
 							end
 						end
 					end
 				else
-					config.checkedAds += 1
+					Config.checkedAds += 1
 				end
 			end
 		end
-		config.duration = os.clock() - ClockTime
-		
-		return t, config
+		return T, v51()
 	end
 }

@@ -1,19 +1,25 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ConstantsModule = require(ProfilePlatform.Common.Constants)
 local ReactModule = require(Parent.React)
+local UserListModule = require(Parent.UserList)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseNavigationPropsFunction = require(Parent.RobloxAppNavigation).useNavigationProps
+local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local RoactUtilsModule = require(Parent.RoactUtils)
+local InputUiModule = require(Parent.InputUi)
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
-local UserListViewAdaptor = require(Parent.UserList).Components.UserListViewAdaptor
-local UseScreenSizeFunction = require(Parent.RobloxAppHooks).useScreenSize
+local UserListViewAdaptor = UserListModule.Components.UserListViewAdaptor
+local UseScreenSizeFunction = RobloxAppHooksModule.useScreenSize
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
-local GetSafeAreaSizeFunction = require(Parent.InputUi).getSafeAreaSize
+local GetSafeAreaSizeFunction = InputUiModule.getSafeAreaSize
 local UseProfileCardWidthModule = require(ProfilePlatform.Hooks.useProfileCardWidth)
 local UseProfileCardWidthFunction = require(Parent.ProfilePlatformCommon).Hooks.useProfileCardWidth
 local UseProfileFormFactorModule = require(ProfilePlatform.Hooks.useProfileFormFactor)
@@ -66,9 +72,9 @@ return function(_)
 		end, { MutualFriendIds })
 		UseResult = ReactModule.useCallback(function()
 			-- upvalues: UseStateResult2 (copy), MutualFriendIds (copy)
-			UseStateResult2(function(p1: number): number
+			UseStateResult2(function(A: number): number
 				-- upvalues: MutualFriendIds (upval)
-				return (math.min(p1 + 25, #MutualFriendIds))
+				return (math.min(A + 25, #MutualFriendIds))
 			end)
 		end, { MutualFriendIds })
 		MutualFriendIds1 = ReactModule.useMemo(function()
@@ -93,30 +99,32 @@ return function(_)
 		mutualConnection = TextKeysModule.MutualConnectionTitle
 	})
 	
-	return if #MutualFriendIds == 0 then nil else ReactModule.createElement(UserListViewAdaptor, {
-		users = if FFlagMutualConnectionsListPagination then MutualFriendIds1 else MutualFriendIds,
-		title = if #MutualFriendIds == 1 then UseLocalizationResult.mutualConnection else UseLocalizationResult.mutualConnections,
-		wideModePeekViewLayout = WideModePeekViewLayout,
-		onUserSelected = function(Detail)
-			-- upvalues: AppPage (upval), EnumsModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
-			local config = {
-				name = AppPage.ProfilePlatform,
-				detail = Detail,
-				extraProps = {
-					profileType = EnumsModule.ProfileTypes.User,
-					source = EnumsModule.Sources.MutualConnectionsList
+	if #MutualFriendIds == 0 then
+		return nil
+	else
+		return ReactModule.createElement(UserListViewAdaptor, {
+			users = if FFlagMutualConnectionsListPagination then MutualFriendIds1 else MutualFriendIds,
+			title = if #MutualFriendIds == 1 then UseLocalizationResult.mutualConnection else UseLocalizationResult.mutualConnections,
+			wideModePeekViewLayout = WideModePeekViewLayout,
+			onUserSelected = function(Detail)
+				-- upvalues: AppPage (upval), EnumsModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
+				local Data = {
+					name = AppPage.ProfilePlatform,
+					detail = Detail,
+					extraProps = {
+						profileType = EnumsModule.ProfileTypes.User,
+						source = EnumsModule.Sources.MutualConnectionsList
+					}
 				}
-			}
-			
-			if FFlagSignalsNavP3Dispatch then
-				NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
 				
-				return
-			else
-				UseDispatchResult(NavigateDownFunction(config))
-			end
-		end,
-		hasMore = if FFlagMutualConnectionsListPagination then v1 else nil,
-		onLoadMore = if FFlagMutualConnectionsListPagination then UseResult else nil
-	})
+				if FFlagSignalsNavP3Dispatch then
+					NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+				else
+					UseDispatchResult(NavigateDownFunction(Data))
+				end
+			end,
+			hasMore = if FFlagMutualConnectionsListPagination then v1 else nil,
+			onLoadMore = if FFlagMutualConnectionsListPagination then UseResult else nil
+		})
+	end
 end

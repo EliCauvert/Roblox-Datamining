@@ -1,4 +1,7 @@
-﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -10,8 +13,8 @@ local EscapeRichTextModule = require(ChatUIPrimitives.Utils.escapeRichText)
 local GetPresetIconRichTextModule = require(ChatUIPrimitives.universal.ContentKinds.Preset.getPresetIconRichText)
 local MessageDraftFromExpressionContentModule = require(ChatUIPrimitives.universal.messageDraftFromExpressionContent)
 
-local function _(p1)
-	local MinQueryLength = if p1 == nil then nil else p1.minQueryLength
+local function resolveMinQueryLength(SearchVariant) --[[ Line: 50 | Recovered 1 call inlined by the compiler ]]
+	local MinQueryLength = if SearchVariant == nil then nil else SearchVariant.minQueryLength
 	
 	return if type(MinQueryLength) == "number" and MinQueryLength > 0 then MinQueryLength else 2
 end
@@ -30,33 +33,33 @@ local function getWordStartRank(Text: string, Pattern): number?
 	return nil
 end
 
-local _ = function(p1)
-	local Content = p1.content
+local function presetText(ExpressionItem) --[[ Line: 74 | Recovered 3 calls inlined by the compiler ]]
+	local Content = ExpressionItem.content
 	
 	return if Content.kind == "preset" then Content.text else nil
 end
 
-local function buildIndex(Catalog)
-	if Catalog == nil or Catalog.status ~= "enabled" then
+local function buildIndex(p1)
+	-- upvalues: presetText (copy)
+	if p1 == nil or p1.status ~= "enabled" then
 		return {}
 	end
-	local t = {}
+	local T = {}
 	local List = {}
 	local CatalogIndex = 0
 	
-	for _, categoryGroup in Catalog.categoryGroups do
-		for _, category in categoryGroup.categories do
-			for _, item in category.items do
+	for _, CategoryGroup in p1.categoryGroups do
+		for _, Category in CategoryGroup.categories do
+			for _, Item in Category.items do
 				CatalogIndex += 1
-				local Content = item.content
-				local Text = if Content.kind == "preset" then Content.text else nil
+				local PresetTextResult = presetText(Item)
 				
-				if Text ~= nil and Text ~= "" and t[Text] ~= true then
-					t[Text] = true
+				if PresetTextResult ~= nil and PresetTextResult ~= "" and T[PresetTextResult] ~= true then
+					T[PresetTextResult] = true
 					table.insert(List, {
-						expressionItem = item,
+						expressionItem = Item,
 						catalogIndex = CatalogIndex,
-						lowerText = string.lower(Text)
+						lowerText = string.lower(PresetTextResult)
 					})
 				end
 			end
@@ -65,16 +68,16 @@ local function buildIndex(Catalog)
 	return List
 end
 
-local _ = function(p1)
-	local Content = p1.expressionItem.content
-	local Text = if Content.kind == "preset" then Content.text else nil
+local function presetDisplayText(p2)
+	-- upvalues: presetText (copy)
+	local PresetTextResult = presetText(p2.expressionItem)
 	
-	return if Text == nil then "" else Text
+	return if PresetTextResult == nil then "" else PresetTextResult
 end
 
-local function selectPreset(p1)
+local function selectPreset(p2)
 	-- upvalues: MessageDraftFromExpressionContentModule (copy)
-	local MessageDraftFromExpressionContentModuleResult = MessageDraftFromExpressionContentModule(p1.expressionItem.content)
+	local MessageDraftFromExpressionContentModuleResult = MessageDraftFromExpressionContentModule(p2.expressionItem.content)
 	
 	return if MessageDraftFromExpressionContentModuleResult == nil then nil else {
 		kind = "sendDraft",
@@ -82,69 +85,69 @@ local function selectPreset(p1)
 	}
 end
 
-local function PresetAutocompleteEntry(p1)
+local function PresetAutocompleteEntry(p2)
 	-- upvalues: FoundationModule (copy), GetPresetIconRichTextModule (copy), ReactModule (copy), EscapeRichTextModule (copy)
+	local PresetIconRichTextModule = GetPresetIconRichTextModule(FoundationModule.Hooks.useTokens().Typography.BodyMedium.FontSize)
+	
 	return ReactModule.createElement(FoundationModule.View, { tag = "row align-y-center size-full" }, {
 		label = ReactModule.createElement(FoundationModule.Text, {
 			tag = "auto-xy text-body-medium content-emphasis",
 			RichText = true,
 			LayoutOrder = 1,
-			Text = `{EscapeRichTextModule(p1.text)} {GetPresetIconRichTextModule(FoundationModule.Hooks.useTokens().Typography.BodyMedium.FontSize)}`
+			Text = `{EscapeRichTextModule(p2.text)} {PresetIconRichTextModule}`
 		})
 	})
 end
 
-local function renderPresetEntry(p1, _)
-	-- upvalues: ReactModule (copy), PresetAutocompleteEntry (copy)
-	local Content = p1.expressionItem.content
-	local Text = if Content.kind == "preset" then Content.text else nil
+local function renderPresetEntry(p2, _)
+	-- upvalues: ReactModule (copy), PresetAutocompleteEntry (copy), presetText (copy)
+	local PresetTextResult = presetText(p2.expressionItem)
 	
-	return ReactModule.createElement(PresetAutocompleteEntry, { text = if Text == nil then "" else Text })
+	return ReactModule.createElement(PresetAutocompleteEntry, {
+		text = if PresetTextResult == nil then "" else PresetTextResult
+	})
 end
 
-return function(p1)
-	-- upvalues: buildIndex (copy), getWordStartRank (copy), SignalsModule (copy), selectPreset (copy), renderPresetEntry (copy)
-	assert(type(p1.id) == "string" and p1.id ~= "", "AutocompleteSources.presetChat requires an id")
-	assert(type(p1.catalogResource) == "table", "AutocompleteSources.presetChat requires a catalogResource")
-	assert(type(p1.getIsAvailable) == "function", "AutocompleteSources.presetChat requires getIsAvailable")
-	local CatalogResource = p1.catalogResource
-	local GetIsAvailableFunction = p1.getIsAvailable
-	local SearchVariant = p1.searchVariant
-	local MinQueryLength = if SearchVariant == nil then nil else SearchVariant.minQueryLength
-	local MinQueryLength1 = if type(MinQueryLength) == "number" and MinQueryLength > 0 then MinQueryLength else 2
-	local v1 = false
+return function(p2)
+	-- upvalues: buildIndex (copy), getWordStartRank (copy), SignalsModule (copy), selectPreset (copy), renderPresetEntry (copy), resolveMinQueryLength (copy)
+	assert(type(p2.id) == "string" and p2.id ~= "", "AutocompleteSources.presetChat requires an id")
+	assert(type(p2.catalogResource) == "table", "AutocompleteSources.presetChat requires a catalogResource")
+	assert(type(p2.getIsAvailable) == "function", "AutocompleteSources.presetChat requires getIsAvailable")
+	local CatalogResource = p2.catalogResource
+	local GetIsAvailableFunction = p2.getIsAvailable
+	local SearchVariant = p2.searchVariant
+	local ResolveMinQueryLengthResult = resolveMinQueryLength(SearchVariant)
+	local Enabled = false
 	local Flag = false
-	local Catalog = nil
-	local t = {}
+	local v1 = nil
+	local T = {}
 	
-	local function _(p2)
-		-- upvalues: Flag (ref), Catalog (ref), t (ref), buildIndex (upval)
-		if not Flag or Catalog ~= p2 then
+	local function updateIndex(Catalog) --[[ Line: 170 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: Flag (ref), v1 (ref), T (ref), buildIndex (upval)
+		if not Flag or v1 ~= Catalog then
 			Flag = true
-			Catalog = p2
-			t = buildIndex(p2)
-			
-			return
+			v1 = Catalog
+			T = buildIndex(Catalog)
 		end
 	end
 	
 	return {
-		id = p1.id,
-		matchTrigger = function(Text, p2)
-			-- upvalues: MinQueryLength1 (copy)
+		id = p2.id,
+		matchTrigger = function(Text, p3)
+			-- upvalues: ResolveMinQueryLengthResult (copy)
 			local Length = utf8.len(Text)
 			
-			return if Length == nil or p2 ~= Length + 1 or Length < MinQueryLength1 then nil else { replaceStart = 1, query = Text, replaceFinish = Length }
+			return if Length == nil or p3 ~= Length + 1 or Length < ResolveMinQueryLengthResult then nil else { replaceStart = 1, query = Text, replaceFinish = Length }
 		end,
 		search = function(Text: string)
-			-- upvalues: v1 (ref), t (ref), getWordStartRank (upval)
-			if not v1 then
+			-- upvalues: Enabled (ref), T (ref), getWordStartRank (upval)
+			if not Enabled then
 				return {}
 			end
 			local Lowered = string.lower(Text)
 			local List = {}
 			
-			for _, Entry in t do
+			for _, Entry in T do
 				local WordStartRank = getWordStartRank(Entry.lowerText, Lowered)
 				
 				if WordStartRank ~= nil then
@@ -156,36 +159,29 @@ return function(p1)
 			end)
 			local Buffer = table.create(#List)
 			
-			for _, value in List do
+			for _, Value in List do
 				table.insert(Buffer, {
-					expressionItem = value.entry.expressionItem,
-					catalogIndex = value.entry.catalogIndex
+					expressionItem = Value.entry.expressionItem,
+					catalogIndex = Value.entry.catalogIndex
 				})
 			end
 			return Buffer
 		end,
 		select = selectPreset,
 		renderEntry = renderPresetEntry,
-		maxResults = p1.maxResults,
+		maxResults = p2.maxResults,
 		subscribe = function(Callback)
-			-- upvalues: CatalogResource (copy), SignalsModule (upval), v1 (ref), GetIsAvailableFunction (copy), Flag (ref), Catalog (ref), t (ref), buildIndex (upval)
+			-- upvalues: CatalogResource (copy), SignalsModule (upval), Enabled (ref), GetIsAvailableFunction (copy), Flag (ref), v1 (ref), T (ref), buildIndex (upval), updateIndex (copy)
 			CatalogResource.acquire()
 			local Flag1 = false
 			local Flag2 = false
-			local Effect = SignalsModule.createEffect(function(p2)
-				-- upvalues: v1 (upval), GetIsAvailableFunction (upval), CatalogResource (upval), Flag (upval), Catalog (upval), t (upval), buildIndex (upval), Flag1 (ref), Flag2 (ref), Callback (copy)
-				v1 = GetIsAvailableFunction(p2) == true
-				local Catalog1 = CatalogResource.getCatalog(p2)
-				
-				if not Flag or Catalog ~= Catalog1 then
-					Flag = true
-					Catalog = Catalog1
-					t = buildIndex(Catalog1)
-				end
+			local Effect = SignalsModule.createEffect(function(p3)
+				-- upvalues: Enabled (upval), GetIsAvailableFunction (upval), CatalogResource (upval), Flag (upval), v1 (upval), T (upval), buildIndex (upval), Flag1 (ref), Flag2 (ref), Callback (copy), updateIndex (upval)
+				Enabled = GetIsAvailableFunction(p3) == true
+				local Catalog = CatalogResource.getCatalog(p3)
+				updateIndex(Catalog)
 				if Flag1 or not Flag2 then
 					Flag2 = true
-					
-					return
 				else
 					Callback()
 				end

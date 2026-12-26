@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local View = require(Parent.Foundation).View
@@ -19,9 +22,9 @@ local function buildSelectionsFromGroups(FilterGroups)
 	if not FilterGroups then
 		return SelectedOptionIds
 	end
-	for _, filterGroup in FilterGroups do
-		if filterGroup.filterType and filterGroup.filterType ~= "" then
-			SelectedOptionIds[filterGroup.filterType] = filterGroup.selectedOptionId or filterGroup.defaultOptionId
+	for _, FilterGroup in FilterGroups do
+		if FilterGroup.filterType and FilterGroup.filterType ~= "" then
+			SelectedOptionIds[FilterGroup.filterType] = FilterGroup.selectedOptionId or FilterGroup.defaultOptionId
 		end
 	end
 	return SelectedOptionIds
@@ -31,26 +34,26 @@ local function convertToFilterModel(p1, SelectedOptionId)
 	local DisplayName = p1.displayName
 	local FilterOptions = {}
 	
-	for _, option in p1.options do
+	for _, Option in p1.options do
 		table.insert(FilterOptions, {
-			optionId = option.optionId,
-			optionDisplayName = option.displayName,
-			optionContextTag = option.optionContextTag
+			optionId = Option.optionId,
+			optionDisplayName = Option.displayName,
+			optionContextTag = Option.optionContextTag
 		})
 		
-		if option.optionId == SelectedOptionId then
-			DisplayName = option.displayName
+		if Option.optionId == SelectedOptionId then
+			DisplayName = Option.displayName
 		end
 	end
 	local InactiveOptionIds = nil
 	
 	if p1.inactiveOptionIds and #p1.inactiveOptionIds > 0 then
-		local t = {}
+		local T = {}
 		
-		for _, inactiveOptionId in p1.inactiveOptionIds do
-			t[inactiveOptionId] = true
+		for _, InactiveOptionId in p1.inactiveOptionIds do
+			T[InactiveOptionId] = true
 		end
-		InactiveOptionIds = t
+		InactiveOptionIds = T
 	end
 	return {
 		filterId = p1.filterId,
@@ -87,9 +90,9 @@ return ReactModule.memo(function(p2)
 		end
 		local List = {}
 		
-		for _, filterGroup in FilterGroups do
-			local FilterType = filterGroup.filterType or ""
-			table.insert(List, (convertToFilterModel(filterGroup, (if FilterType == "" then nil else UseStateResult[FilterType]) or filterGroup.defaultOptionId)))
+		for _, FilterGroup in FilterGroups do
+			local FilterType = FilterGroup.filterType or ""
+			table.insert(List, (convertToFilterModel(FilterGroup, (if FilterType == "" then nil else UseStateResult[FilterType]) or FilterGroup.defaultOptionId)))
 		end
 		return List
 	end, { FilterGroups, UseStateResult })
@@ -98,14 +101,14 @@ return ReactModule.memo(function(p2)
 		-- upvalues: UseMemoResult (copy), GetOptionContextTagFunction (upval)
 		local List = {}
 		
-		for ItemPosition, value in UseMemoResult do
+		for ItemPosition, Value in UseMemoResult do
 			table.insert(List, {
 				itemComponentType = "FilterPill",
-				id = value.filterId,
+				id = Value.filterId,
 				itemPosition = ItemPosition,
-				filterId = value.filterId,
-				selectedOptionId = value.selectedOptionId or "",
-				selectedOptionContextTag = GetOptionContextTagFunction(value, value.selectedOptionId)
+				filterId = Value.filterId,
+				selectedOptionId = Value.selectedOptionId or "",
+				selectedOptionContextTag = GetOptionContextTagFunction(Value, Value.selectedOptionId)
 			})
 		end
 		return List
@@ -148,23 +151,27 @@ return ReactModule.memo(function(p2)
 	end, { p2.onFilterApplied })
 	local CollectionPosition = if UseCollectionAnalyticsContextModuleResult2.current then UseCollectionAnalyticsContextModuleResult2.current.collectionPosition else 0
 	
-	return if FilterGroups and #FilterGroups ~= 0 then ReactModule.createElement(View, {
-		tag = p2.tag,
-		Size = UDim2.new(1, 0, 0, 0),
-		AutomaticSize = Enum.AutomaticSize.Y,
-		backgroundStyle = p2.backgroundStyle
-	}, {
-		Content = ReactModule.createElement(FilterPillCarousel, {
-			title = p2.title,
-			filters = UseMemoResult,
-			sortIndex = CollectionPosition,
-			onFilterApplied = UseResult2,
-			containerRef = UseRefResult,
-			pageContext = SduiContext.routeName or SduiContext.appPage,
-			dataUpdatedTimestamp = SduiContext.dataUpdatedTimestamp,
-			scrollViewPositionChangedSignal = p2.scrollViewPositionChangedSignal,
-			sendImpressions = UseResult,
-			sendFilterClick = UseResult1
+	if FilterGroups and #FilterGroups ~= 0 then
+		return ReactModule.createElement(View, {
+			tag = p2.tag,
+			Size = UDim2.new(1, 0, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			backgroundStyle = p2.backgroundStyle
+		}, {
+			Content = ReactModule.createElement(FilterPillCarousel, {
+				title = p2.title,
+				filters = UseMemoResult,
+				sortIndex = CollectionPosition,
+				onFilterApplied = UseResult2,
+				containerRef = UseRefResult,
+				pageContext = SduiContext.routeName or SduiContext.appPage,
+				dataUpdatedTimestamp = SduiContext.dataUpdatedTimestamp,
+				scrollViewPositionChangedSignal = p2.scrollViewPositionChangedSignal,
+				sendImpressions = UseResult,
+				sendFilterClick = UseResult1
+			})
 		})
-	}) else nil
+	else
+		return nil
+	end
 end)

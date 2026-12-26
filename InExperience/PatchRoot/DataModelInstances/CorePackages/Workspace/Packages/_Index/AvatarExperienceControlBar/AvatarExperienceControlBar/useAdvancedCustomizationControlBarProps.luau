@@ -1,7 +1,11 @@
-﻿local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
 local Parent = AvatarExperienceControlBar.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
+local NavigationModule = require(Parent.Navigation)
 local AvatarExperienceNavigationModule = require(Parent.AvatarExperienceNavigation)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
@@ -9,7 +13,7 @@ local SelectColorAdjustmentButtonColor = AvatarExperienceCommonModule.State.Sele
 local SelectHasDynamicHead = AvatarExperienceCommonModule.State.Selectors.selectHasDynamicHead
 local SlotBasedEditorAnalytics = require(Parent.AvatarExperienceAnalytics).Surfaces.SlotBasedEditorAnalytics
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local UseNavigationFunction = require(Parent.Navigation).useNavigation
+local UseNavigationFunction = NavigationModule.useNavigation
 local UseAvatarRouteFunction = AvatarExperienceNavigationModule.AvatarRoute.Hooks.useAvatarRoute
 local AvatarScreen = AvatarExperienceNavigationModule.Enums.AvatarScreen
 local MenuItemEnumModule = require(AvatarExperienceControlBar.Enums.MenuItemEnum)

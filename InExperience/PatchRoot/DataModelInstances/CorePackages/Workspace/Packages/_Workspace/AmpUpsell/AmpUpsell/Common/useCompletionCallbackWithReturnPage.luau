@@ -1,4 +1,7 @@
-﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local ReactModule = require(Parent.React)
 local UrlBase = require(Parent.UrlBuilder).UrlBase
@@ -16,8 +19,6 @@ return function(p1, Callback, p2)
 				detail = Text,
 				extraProps = { titleKey = "CommonUI.Features.Label.Settings" }
 			})
-			
-			return
 		else
 			Callback(p3, p4)
 		end

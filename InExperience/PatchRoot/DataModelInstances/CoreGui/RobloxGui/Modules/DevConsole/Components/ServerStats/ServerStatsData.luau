@@ -1,37 +1,40 @@
-﻿local CircularBufferModule = require(script.Parent.Parent.Parent.CircularBuffer)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local CircularBufferModule = require(script.Parent.Parent.Parent.CircularBuffer)
 local SignalModule = require(script.Parent.Parent.Parent.Signal)
 local Number: number? = tonumber(settings():GetFVariable("NewDevConsoleMaxGraphCount"))
 local GetClientReplicatorModule = require(script.Parent.Parent.Parent.Util.getClientReplicator)
-local ServerStatsDataModule = {}
-ServerStatsDataModule.__index = ServerStatsDataModule
+local Module = {}
+Module.__index = Module
 
-function ServerStatsDataModule.new()
-	-- upvalues: ServerStatsDataModule (copy), SignalModule (copy)
-	local t = {}
-	setmetatable(t, ServerStatsDataModule)
-	t._serverStatsUpdated = SignalModule.new()
-	t._serverStatsPing = SignalModule.new()
-	t._serverStatsData = {}
-	t._serverStatsDataCount = 0
-	t._lastUpdateTime = 0
-	t._isRunning = false
+function Module.new()
+	-- upvalues: Module (copy), SignalModule (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T._serverStatsUpdated = SignalModule.new()
+	T._serverStatsPing = SignalModule.new()
+	T._serverStatsData = {}
+	T._serverStatsDataCount = 0
+	T._lastUpdateTime = 0
+	T._isRunning = false
 	
-	return t
+	return T
 end
 
-function ServerStatsDataModule:avgPing()
+function Module:avgPing()
 	return self._serverStatsPing
 end
 
-function ServerStatsDataModule:Signal()
+function Module:Signal()
 	return self._serverStatsUpdated
 end
 
-function ServerStatsDataModule:getCurrentData()
+function Module:getCurrentData()
 	return self._serverStatsData
 end
 
-function ServerStatsDataModule:updateValue(p1, Value)
+function Module:updateValue(p1, Value)
 	-- upvalues: CircularBufferModule (copy), Number (copy)
 	if not self._serverStatsData[p1] then
 		local NewCircularBuffer = CircularBufferModule.new(Number)
@@ -68,11 +71,11 @@ function ServerStatsDataModule:updateValue(p1, Value)
 	self._serverStatsData[p1].min = Min < Value and Min or Value
 end
 
-function ServerStatsDataModule:isRunning()
+function Module:isRunning()
 	return self._isRunning
 end
 
-function ServerStatsDataModule:start()
+function Module:start()
 	-- upvalues: GetClientReplicatorModule (copy)
 	local ClientReplicatorModule = GetClientReplicatorModule()
 	
@@ -83,9 +86,9 @@ function ServerStatsDataModule:start()
 				self._lastUpdateTime = os.time()
 				local _serverStatsDataCount = 0
 				
-				for i, stat in pairs(Stats) do
-					if type(stat) == "number" then
-						self:updateValue(i, stat)
+				for i, Stat in pairs(Stats) do
+					if type(Stat) == "number" then
+						self:updateValue(i, Stat)
 						_serverStatsDataCount += 1
 					end
 				end
@@ -102,7 +105,7 @@ function ServerStatsDataModule:start()
 	end
 end
 
-function ServerStatsDataModule:stop()
+function Module:stop()
 	if self._statsListenerConnection then
 		self._statsListenerConnection:Disconnect()
 		self._statsListenerConnection = nil
@@ -110,4 +113,4 @@ function ServerStatsDataModule:stop()
 	self._isRunning = false
 end
 
-return ServerStatsDataModule
+return Module

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -11,17 +14,26 @@ local GetBubbleCornerRadiiModule = require(script.Parent.getBubbleCornerRadii)
 local SizingModule = require(script.Parent.Parent.Parent.Sizing)
 local _ = require(script.Parent.Types)
 
-local function _(p1): string
+local function renderKeyOf(p1): string --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
 	local Author = p1.message.author
 	
 	return `{p1.groupPosition.isFirst}|{p1.groupPosition.isLast}|{if Author == nil then "" else Author.userId}|{if p1.message.deliveryState == nil then "" else p1.message.deliveryState}`
 end
 
 return function(Callback)
-	-- upvalues: ObservingUserContextModule (copy), SizingModule (copy), UseMessageRowContentsModule (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), IsObservingAuthorModule (copy), GetBubbleCornerRadiiModule (copy)
+	-- upvalues: ObservingUserContextModule (copy), SizingModule (copy), UseMessageRowContentsModule (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), IsObservingAuthorModule (copy), GetBubbleCornerRadiiModule (copy), renderKeyOf (copy)
 	local UseObservingUserIdResult = ObservingUserContextModule.useObservingUserId()
 	local CornerRadius = SizingModule.useSizing().bubble.cornerRadius
 	local UseMessageRowContentsModuleResult = UseMessageRowContentsModule(Callback)
+	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		-- upvalues: SignalsModule (upval), Callback (copy), renderKeyOf (upval)
+		return SignalsModule.createComputed(function(p2): string
+			-- upvalues: Callback (upval), renderKeyOf (upval)
+			local CallbackResult = Callback(p2)
+			
+			return renderKeyOf(CallbackResult)
+		end)
+	end, { Callback })))
 	local HasReplyLabel = UseMessageRowContentsModuleResult.replyLabel ~= nil
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Callback (copy), IsObservingAuthorModule (upval), UseObservingUserIdResult (copy), HasReplyLabel (copy), GetBubbleCornerRadiiModule (upval), CornerRadius (copy)
@@ -41,16 +53,7 @@ return function(Callback)
 		}
 	end, {
 		Callback,
-		SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-			-- upvalues: SignalsModule (upval), Callback (copy)
-			return SignalsModule.createComputed(function(p2): string
-				-- upvalues: Callback (upval)
-				local CallbackResult = Callback(p2)
-				local Author = CallbackResult.message.author
-				
-				return `{CallbackResult.groupPosition.isFirst}|{CallbackResult.groupPosition.isLast}|{if Author == nil then "" else Author.userId}|{if CallbackResult.message.deliveryState == nil then "" else CallbackResult.message.deliveryState}`
-			end)
-		end, { Callback }))),
+		UseSignalStateResult,
 		UseObservingUserIdResult,
 		CornerRadius,
 		HasReplyLabel

@@ -1,4 +1,7 @@
-﻿local ReactModule = require(game:GetService("CorePackages").Packages.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local ReactModule = require(game:GetService("CorePackages").Packages.React)
 local _ = require(script:FindFirstAncestor("ChromeShared").Service.ChromeUtils)
 
 return function(p1, p2)

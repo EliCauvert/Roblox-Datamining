@@ -1,7 +1,10 @@
-﻿local v1 = nil
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local v1 = nil
 local Flag = false
 
-local function _()
+local function v2() --[[ Line: 3 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: Flag (ref), v1 (ref)
 	if not Flag then
 		local Success, Result = pcall(function()
@@ -17,18 +20,8 @@ local function _()
 end
 
 return function(Callback: (any) -> ())
-	-- upvalues: Flag (ref), v1 (ref)
-	if not Flag then
-		local Success, Result = pcall(function()
-			return game:GetService("AudioFocusService")
-		end)
-		
-		if Success and Result then
-			v1 = Result
-		end
-		Flag = true
-	end
-	local AudioFocusService = v1
+	-- upvalues: Flag (ref), v1 (ref), v2 (copy)
+	local AudioFocusService = v2()
 	
 	if AudioFocusService then
 		local FocusedContextId = AudioFocusService:GetFocusedContextId()

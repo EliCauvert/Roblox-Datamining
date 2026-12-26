@@ -1,4 +1,7 @@
-﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local TelemetryService = game:GetService("TelemetryService")
 local Analytics = require(script:FindFirstAncestor("ExpChat").Parent.ExpChatShared).Analytics
 local RbxAnalyticsServiceExposePlaySessionIdEngineFeature = game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
@@ -27,9 +30,13 @@ local Properties = {
 	CanDeepLink = "can_deep_link"
 }
 
-local function _()
+local function getPlaySessionId()
 	-- upvalues: RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy)
-	return if RbxAnalyticsServiceExposePlaySessionIdEngineFeature then RbxAnalyticsService:GetPlaySessionId() else ""
+	if RbxAnalyticsServiceExposePlaySessionIdEngineFeature then
+		return RbxAnalyticsService:GetPlaySessionId()
+	else
+		return ""
+	end
 end
 
 local Counters = {
@@ -85,10 +92,10 @@ local Counters = {
 }
 local TelemetryService1 = TelemetryService
 
-local _ = function(Config, CustomFields)
+local function logDictationCounter(Ended, CustomFields) --[[ Line: 217 | Recovered 7 calls inlined by the compiler ]]
 	-- upvalues: TelemetryService1 (ref)
 	if TelemetryService1 then
-		TelemetryService1:LogCounter(Config, { customFields = CustomFields }, 1)
+		TelemetryService1:LogCounter(Ended, { customFields = CustomFields }, 1)
 	end
 end
 
@@ -152,69 +159,48 @@ return {
 		TelemetryService1 = p1 or TelemetryService
 	end,
 	reportStartedCounter = function(Mode, Entry_point)
-		-- upvalues: Counters (copy), TelemetryService1 (ref)
+		-- upvalues: Counters (copy), TelemetryService1 (ref), logDictationCounter (copy)
 		local Started = Counters.Started
-		local CustomFields = { mode = Mode, entry_point = Entry_point }
-		
-		if TelemetryService1 then
-			TelemetryService1:LogCounter(Started, { customFields = CustomFields }, 1)
-		end
+		local Data = { mode = Mode, entry_point = Entry_point }
+		logDictationCounter(Started, Data)
 	end,
 	reportEndedCounter = function(Mode, Reason)
-		-- upvalues: Counters (copy), TelemetryService1 (ref)
+		-- upvalues: Counters (copy), TelemetryService1 (ref), logDictationCounter (copy)
 		local Ended = Counters.Ended
-		local CustomFields = { mode = Mode, reason = Reason }
-		
-		if TelemetryService1 then
-			TelemetryService1:LogCounter(Ended, { customFields = CustomFields }, 1)
-		end
+		local Data = { mode = Mode, reason = Reason }
+		logDictationCounter(Ended, Data)
 	end,
 	reportVadStopCounter = function(Mode)
-		-- upvalues: Counters (copy), TelemetryService1 (ref)
+		-- upvalues: Counters (copy), TelemetryService1 (ref), logDictationCounter (copy)
 		local VadStop = Counters.VadStop
-		local CustomFields = { mode = Mode }
-		
-		if TelemetryService1 then
-			TelemetryService1:LogCounter(VadStop, { customFields = CustomFields }, 1)
-		end
+		local Data = { mode = Mode }
+		logDictationCounter(VadStop, Data)
 	end,
 	reportPermissionCounter = function(Mode, Result)
-		-- upvalues: Counters (copy), TelemetryService1 (ref)
+		-- upvalues: Counters (copy), TelemetryService1 (ref), logDictationCounter (copy)
 		local Permission = Counters.Permission
-		local CustomFields = { mode = Mode, result = Result }
-		
-		if TelemetryService1 then
-			TelemetryService1:LogCounter(Permission, { customFields = CustomFields }, 1)
-		end
+		local Data = { mode = Mode, result = Result }
+		logDictationCounter(Permission, Data)
 	end,
 	reportTranscriptionCounter = function(p1, p2)
-		-- upvalues: Counters (copy), TelemetryService1 (ref)
+		-- upvalues: Counters (copy), TelemetryService1 (ref), logDictationCounter (copy)
 		local Transcription = Counters.Transcription
-		local CustomFields = {
+		local Data = {
 			mode = p1 or "unknown",
 			result = if p2 then "success" else "failure"
 		}
-		
-		if TelemetryService1 then
-			TelemetryService1:LogCounter(Transcription, { customFields = CustomFields }, 1)
-		end
+		logDictationCounter(Transcription, Data)
 	end,
 	reportMessageSentCounter = function(Mode)
-		-- upvalues: Counters (copy), TelemetryService1 (ref)
+		-- upvalues: Counters (copy), TelemetryService1 (ref), logDictationCounter (copy)
 		local MessageSent = Counters.MessageSent
-		local CustomFields = { mode = Mode }
-		
-		if TelemetryService1 then
-			TelemetryService1:LogCounter(MessageSent, { customFields = CustomFields }, 1)
-		end
+		local Data = { mode = Mode }
+		logDictationCounter(MessageSent, Data)
 	end,
 	reportSafetyReminderCounter = function()
-		-- upvalues: Counters (copy), TelemetryService1 (ref)
+		-- upvalues: Counters (copy), TelemetryService1 (ref), logDictationCounter (copy)
 		local SafetyReminder = Counters.SafetyReminder
 		local CustomFields = {}
-		
-		if TelemetryService1 then
-			TelemetryService1:LogCounter(SafetyReminder, { customFields = CustomFields }, 1)
-		end
+		logDictationCounter(SafetyReminder, CustomFields)
 	end
 }

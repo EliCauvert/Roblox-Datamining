@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(Parent.Signals)
 local CreateSessionScopedSignalFunction = require(Parent.SignalsUtils).createSessionScopedSignal
@@ -19,11 +22,9 @@ return function()
 			-- upvalues: GetCurrentUserIdFunction (upval), BuildAppStorageModule (upval), SessionScopedSignal2 (copy)
 			local CurrentUserId = GetCurrentUserIdFunction(false)
 			
-			if (tonumber(CurrentUserId) or 0) > 0 then
+			if not ((tonumber(CurrentUserId) or 0) <= 0) then
 				BuildAppStorageModule.setHadNoBuildAccess(CurrentUserId, p1)
 				SessionScopedSignal2(p1)
-				
-				return
 			end
 		end
 	}

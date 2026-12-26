@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local _ = require(Parent.AvatarExperienceCommon)
 local Url = require(Parent.Http).Url
@@ -10,11 +13,12 @@ local ConstantsModule = require(script.Parent.constants)
 return {
 	getCatalogCategories = function(Callback, VersionId)
 		-- upvalues: Url (copy), MakeAXResponseHandlerModule (copy), NormalizeCatalogCategoriesModule (copy), ConstantsModule (copy)
-		local GET, GET2 = Callback(`{Url.APIS_URL}marketplace-widgets/v1/pills?{Url:makeQueryString({ versionId = VersionId })}`, "GET")
+		local QueryString = Url:makeQueryString({ versionId = VersionId })
+		local Get, Get2 = Callback(`{Url.APIS_URL}marketplace-widgets/v1/pills?{QueryString}`, "GET")
 		
-		return MakeAXResponseHandlerModule(GET, NormalizeCatalogCategoriesModule, {
+		return MakeAXResponseHandlerModule(Get, NormalizeCatalogCategoriesModule, {
 			modelMismatchCounter = ConstantsModule.FETCH_CATALOG_CATEGORIES_MODEL_MISMATCH_COUNTER_NAME,
 			latencyCounter = ConstantsModule.FETCH_CATALOG_CATEGORIES_LATENCY_COUNTER_NAME
-		}), GET2
+		}), Get2
 	end
 }

@@ -1,10 +1,14 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 16.5ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Parent = script:FindFirstAncestor("SplitPane").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local ResponsiveModule = require(Parent.Responsive)
+local AppSplitViewModule = require(Parent.AppSplitView)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
@@ -38,7 +42,7 @@ local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local Input = ResponsiveModule.Input
 local UsePreferredInputFunction = ResponsiveModule.usePreferredInput
 local UseDefaultFocusBehaviorFunction = ReactFocusNavigationModule.useDefaultFocusBehavior
-local SupportPaneMode = require(Parent.AppSplitView).Enums.SupportPaneMode
+local SupportPaneMode = AppSplitViewModule.Enums.SupportPaneMode
 local CountSplitPaneEducationalTourStepsModule = #SplitPaneEducationalTourStepsModule
 local Smallest = math.min(require(script.Parent.Parent.Flags.FIntSplitPaneEducationalTourStartDelayMs), 3000)
 local IsSmallestAbove = Smallest > 0
@@ -51,7 +55,7 @@ local function selectIsCentralOverlayOpen(p1): boolean
 	return p1.CentralOverlay ~= nil and p1.CentralOverlay.OverlayType ~= nil
 end
 
-local function _(Current)
+local function useAnchorRef(Current)
 	-- upvalues: ReactModule (copy)
 	return ReactModule.useMemo(function()
 		-- upvalues: Current (copy)
@@ -164,18 +168,18 @@ local function SplitPaneEducationalTourBody(p1)
 			
 			return
 		end
-		local function updateVisibility()
+		local function updateVisibility() --[[ Line: 200 | Recovered 2 calls inlined by the compiler ]]
 			-- upvalues: UseStateResult2_7 (upval), IsSplitPaneEducationalTourGuiObjectVisibleModule (upval), UseStateResult7 (upval)
 			UseStateResult2_7(IsSplitPaneEducationalTourGuiObjectVisibleModule(UseStateResult7))
 		end
 		
-		UseStateResult2_7(IsSplitPaneEducationalTourGuiObjectVisibleModule(UseStateResult7))
+		updateVisibility()
 		local Connections = {}
 		
 		local function observeVisibleAncestors()
 			-- upvalues: Connections (ref), UseStateResult7 (upval), updateVisibility (copy), UseStateResult2_7 (upval), IsSplitPaneEducationalTourGuiObjectVisibleModule (upval)
-			for _, connection in Connections do
-				connection:Disconnect()
+			for _, Connection in Connections do
+				Connection:Disconnect()
 			end
 			Connections = {}
 			local Gui = UseStateResult7
@@ -185,7 +189,7 @@ local function SplitPaneEducationalTourBody(p1)
 				end
 				Gui = Gui.Parent
 			end
-			UseStateResult2_7(IsSplitPaneEducationalTourGuiObjectVisibleModule(UseStateResult7))
+			updateVisibility()
 		end
 		
 		observeVisibleAncestors()
@@ -195,8 +199,8 @@ local function SplitPaneEducationalTourBody(p1)
 			-- upvalues: AncestryChangedConnection (copy), Connections (ref)
 			AncestryChangedConnection:Disconnect()
 			
-			for _, connection in Connections do
-				connection:Disconnect()
+			for _, Connection in Connections do
+				Connection:Disconnect()
 			end
 		end
 	end, { UseStateResult7 })
@@ -375,21 +379,21 @@ local function SplitPaneEducationalTourBody(p1)
 	})
 end
 
-local List = {}
+local Matches = {}
 
-for _, value in string.split(require(script.Parent.Parent.Flags.FStringSplitPaneEducationalTourKeepOnDeepLinkPatterns), ",") do
-	local Match: string? = string.match(value, "^%s*(.-)%s*$")
+for _, Value in string.split(require(script.Parent.Parent.Flags.FStringSplitPaneEducationalTourKeepOnDeepLinkPatterns), ",") do
+	local Match: string? = string.match(Value, "^%s*(.-)%s*$")
 	
 	if Match ~= nil and Match ~= "" then
-		table.insert(List, Match)
+		table.insert(Matches, Match)
 	end
 end
 local function isKeepOnDeepLink(Text: string): boolean
-	-- upvalues: List (copy)
+	-- upvalues: Matches (copy)
 	local Part = string.split(string.lower(Text), "?")[1]
 	
-	for _, value in List do
-		local Success, Result = pcall(string.find, Part, value)
+	for _, Match in Matches do
+		local Success, Result = pcall(string.find, Part, Match)
 		
 		if Success and Result ~= nil then
 			return true
@@ -431,15 +435,11 @@ return function(p2)
 				SplitPaneEducationalTourTelemetryModule.logAbandoned(if UseSignalStateResult3 == "" then SplitPaneEducationalTourTelemetryModule.EndReason.HostUnmounted else SplitPaneEducationalTourTelemetryModule.EndReason.UserChanged, UseSignalStateResult, CountSplitPaneEducationalTourStepsModule, SplitPaneStoreModule.getStore().getSupportPaneMode(false) == SupportPaneMode.Collapsed)
 			end
 			SplitPaneEducationalTourStoreModule.discardPendingTour()
-			
-			return
 		elseif Inverted and not SplitPaneEducationalTourStoreModule.getHasShownTour(false) and (UseSignalStateResult1 or UseSignalStateResult > 0) then
 			if FFlagSplitPaneEducationalTourTelemetryModule then
 				SplitPaneEducationalTourTelemetryModule.logAbandoned(SplitPaneEducationalTourTelemetryModule.EndReason.DeepLink, UseSignalStateResult, CountSplitPaneEducationalTourStepsModule, SplitPaneStoreModule.getStore().getSupportPaneMode(false) == SupportPaneMode.Collapsed)
 			end
 			SplitPaneEducationalTourStoreModule.discardPendingTour()
-			
-			return
 		else
 			if UseSignalStateResult1 and UseSignalStateResult == 0 then
 				UseRefResult.current = false
@@ -486,11 +486,15 @@ return function(p2)
 		SplitPaneEducationalTourStoreModule.getStepIndex
 	})
 	
-	return if UseSignalStateResult == 0 then nil else ReactModule.createElement(SplitPaneEducationalTourBody, {
-		supportPaneRef = p2.supportPaneRef,
-		supportPaneMode = p2.supportPaneMode,
-		isSupportSurfaceEligible = NoUseSelectorResult,
-		tourStore = SplitPaneEducationalTourStoreModule,
-		stepIndex = UseSignalStateResult
-	})
+	if UseSignalStateResult == 0 then
+		return nil
+	else
+		return ReactModule.createElement(SplitPaneEducationalTourBody, {
+			supportPaneRef = p2.supportPaneRef,
+			supportPaneMode = p2.supportPaneMode,
+			isSupportSurfaceEligible = NoUseSelectorResult,
+			tourStore = SplitPaneEducationalTourStoreModule,
+			stepIndex = UseSignalStateResult
+		})
+	end
 end

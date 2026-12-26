@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
@@ -36,8 +39,6 @@ return function(p1, _, p2, _)
 			name = SduiActionType.Navigate,
 			message = `Unknown destination: {Destination}`
 		}, p2.appPage)
-		
-		return
 	else
 		p2.dependencies.getNavigation().navigate(AppPageEntry)
 	end

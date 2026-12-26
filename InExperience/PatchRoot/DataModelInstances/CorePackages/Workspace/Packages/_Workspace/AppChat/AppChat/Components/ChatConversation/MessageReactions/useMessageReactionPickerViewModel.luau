@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -28,9 +31,9 @@ local function useViewerReactionType(MessageId)
 		
 		return (SignalsModule.createComputed(function(p1)
 			-- upvalues: DisplayReactions (copy), GetEmojiSetsStoreModule (upval)
-			for _, value in DisplayReactions(p1) do
-				if value.has_user_reacted then
-					return GetEmojiSetsStoreModule(p1).getReactionType(value.emote_id, p1)
+			for _, Value in DisplayReactions(p1) do
+				if Value.has_user_reacted then
+					return GetEmojiSetsStoreModule(p1).getReactionType(Value.emote_id, p1)
 				end
 			end
 			return nil
@@ -59,8 +62,6 @@ return function(p1, IsOpen, AnchorRef)
 		if MessageReactionPickerStoreModule.getOpenPicker(false) ~= nil then
 			UseReactionTelemetryModuleResult(EventType.Dismiss, Component.ReactionBar)
 			MessageReactionPickerStoreModule.closePicker()
-			
-			return
 		end
 	end, {
 		MessageReactionPickerStoreModule,
@@ -87,8 +88,6 @@ return function(p1, IsOpen, AnchorRef)
 			
 			if IsUseViewerReactionTypeResultMatch then
 				UseReactionTelemetryModuleResult(EventType.Remove, Component.ReactionEmoji, ViewerEmoteIdModule, { reaction_source = ReactionSource.ReactionBar })
-				
-				return
 			else
 				UseReactionTelemetryModuleResult(EventType.Sent, Component.ReactionEmoji, EmoteId, {
 					reaction_source = ReactionSource.ReactionBar,

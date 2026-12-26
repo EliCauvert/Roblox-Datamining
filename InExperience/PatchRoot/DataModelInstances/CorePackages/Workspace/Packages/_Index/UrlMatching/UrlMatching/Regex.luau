@@ -1,4 +1,7 @@
-﻿local function _(List, Text): string
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local function group(List, Text): string --[[ Line: 29 | Recovered 9 calls inlined by the compiler ]]
 	return "(" .. Text .. (if type(List) == "string" then List else table.concat(List, "|")) .. ")"
 end
 
@@ -14,32 +17,41 @@ return {
 	NON_WHITESPACE = "\\S",
 	WHITESPACE = "\\s",
 	ALPHANUMERIC = "\\w",
-	oneOf = function(List): string
-		return "(" .. "?:" .. (if type(List) == "string" then List else table.concat(List, "|")) .. ")"
+	oneOf = function(p1): string
+		-- upvalues: group (copy)
+		return group(p1, "?:")
 	end,
-	capture = function(List): string
-		return "(" .. "" .. (if type(List) == "string" then List else table.concat(List, "|")) .. ")"
+	capture = function(p1): string
+		-- upvalues: group (copy)
+		return group(p1, "")
 	end,
-	zeroOrOneOf = function(List): string
-		return ("(" .. "?:" .. (if type(List) == "string" then List else table.concat(List, "|")) .. ")") .. "?"
+	zeroOrOneOf = function(p1): string
+		-- upvalues: group (copy)
+		return group(p1, "?:") .. "?"
 	end,
-	zeroOrMore = function(List): string
-		return ("(" .. "?:" .. (if type(List) == "string" then List else table.concat(List, "|")) .. ")") .. "*"
+	zeroOrMore = function(p1): string
+		-- upvalues: group (copy)
+		return group(p1, "?:") .. "*"
 	end,
-	oneOrMore = function(List): string
-		return ("(" .. "?:" .. (if type(List) == "string" then List else table.concat(List, "|")) .. ")") .. "+"
+	oneOrMore = function(p1): string
+		-- upvalues: group (copy)
+		return group(p1, "?:") .. "+"
 	end,
-	lookahead = function(List): string
-		return "(" .. "?=" .. (if type(List) == "string" then List else table.concat(List, "|")) .. ")"
+	lookahead = function(p1): string
+		-- upvalues: group (copy)
+		return group(p1, "?=")
 	end,
-	lookbehind = function(List): string
-		return "(" .. "?<=" .. (if type(List) == "string" then List else table.concat(List, "|")) .. ")"
+	lookbehind = function(p1): string
+		-- upvalues: group (copy)
+		return group(p1, "?<=")
 	end,
-	negativeLookahead = function(List): string
-		return "(" .. "?!" .. (if type(List) == "string" then List else table.concat(List, "|")) .. ")"
+	negativeLookahead = function(p1): string
+		-- upvalues: group (copy)
+		return group(p1, "?!")
 	end,
-	negativeLookbehind = function(List): string
-		return "(" .. "?<!" .. (if type(List) == "string" then List else table.concat(List, "|")) .. ")"
+	negativeLookbehind = function(p1): string
+		-- upvalues: group (copy)
+		return group(p1, "?<!")
 	end,
 	matchWhole = function(Text): string
 		return "^" .. Text .. "$"

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -89,10 +92,66 @@ return function(Frame)
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(nil)
 	end, {})
-	local UseResult4 = ReactModule.useCallback(function()
+	local UseResult4 = ReactModule.useCallback(function(LanguageUnsupported)
+		-- upvalues: DictationErrorReason (upval), UseLocalizationResult (copy), Default (upval), SettingsRoute (upval), UseResult2 (copy), UseRefResult2 (copy), UseResult1 (copy)
+		if LanguageUnsupported == DictationErrorReason.PermissionDenied then
+			local NoMicAccess = UseLocalizationResult.noMicAccess
+			local OpenSettings = UseLocalizationResult.openSettings
+			local Success, Result = pcall(function()
+				-- upvalues: Default (upval), SettingsRoute (upval)
+				return Default:supportsSwitchToSettingsApp(SettingsRoute.Microphone)
+			end)
+			
+			if Success then
+				Result:andThen(function(Enabled)
+					-- upvalues: UseRefResult2 (upval), UseResult2 (upval), NoMicAccess (copy), OpenSettings (copy), Default (upval), SettingsRoute (upval)
+					if UseRefResult2.current then
+						UseResult2(NoMicAccess, if Enabled == true then {
+							text = OpenSettings,
+							onActivated = function()
+								-- upvalues: Default (upval), SettingsRoute (upval)
+								Default:switchToSettingsApp(SettingsRoute.Microphone):catch(function() end)
+							end
+						} else nil)
+					end
+				end, function()
+					-- upvalues: UseRefResult2 (upval), UseResult2 (upval), NoMicAccess (copy)
+					if UseRefResult2.current then
+						UseResult2(NoMicAccess, nil)
+					end
+				end)
+			else
+				UseResult2(NoMicAccess, nil)
+			end
+		elseif LanguageUnsupported == DictationErrorReason.LanguageUnsupported then
+			UseResult1(UseLocalizationResult.languageUnsupported, 5)
+		else
+			UseResult1(UseLocalizationResult.failed, 5)
+		end
+	end, {
+		UseResult1, UseResult2, UseLocalizationResult.noMicAccess,
+		UseLocalizationResult.openSettings, UseLocalizationResult.languageUnsupported,
+		UseLocalizationResult.failed
+	})
+	local UseResult5 = ReactModule.useCallback(function()
 		-- upvalues: UseResult1 (copy), UseLocalizationResult (copy)
 		UseResult1(UseLocalizationResult.failed, 5)
 	end, { UseResult1, UseLocalizationResult.failed })
+	local UseResult6 = ReactModule.useCallback(function(p1)
+		-- upvalues: FFlagExpChatDictationU13PolicyToastModule (upval), DictationU13NoticeLatchModule (upval), IsLocalUserUnder13Module (upval), DictationU13PolicyLatchModule (upval), UseResult2 (copy), UseLocalizationResult (copy)
+		if FFlagExpChatDictationU13PolicyToastModule and p1 == "granted" and not DictationU13NoticeLatchModule.hasShown() and IsLocalUserUnder13Module() then
+			DictationU13NoticeLatchModule.markShown()
+			DictationU13PolicyLatchModule.markTold()
+			UseResult2(UseLocalizationResult.u13Notice, nil)
+		end
+	end, { UseResult2, UseLocalizationResult.u13Notice })
+	local UseResult7 = ReactModule.useCallback(function()
+		-- upvalues: FFlagExpChatDictationU13PolicyToastModule (upval), IsLocalUserUnder13Module (upval), DictationU13PolicyLatchModule (upval), UseResult2 (copy), UseLocalizationResult (copy)
+		if FFlagExpChatDictationU13PolicyToastModule and IsLocalUserUnder13Module() and not DictationU13PolicyLatchModule.hasBeenTold() then
+			DictationU13PolicyLatchModule.markTold()
+			UseResult2(UseLocalizationResult.u13Notice, nil)
+		end
+	end, { UseResult2, UseLocalizationResult.u13Notice })
 	local UseRefResult3 = if FFlagBuildExperienceComposerDictationRecordingRowModule then ReactModule.useRef(false) else { current = false }
 	local OnTextChangedFunction = Frame.onTextChanged
 	local OnSendRequestedFunction = Frame.onSendRequested
@@ -113,81 +172,16 @@ return function(Frame)
 		end, { OnTextChangedFunction, OnSendRequestedFunction }) else nil) or Frame.onTextChanged,
 		isDisabled = Frame.isDisabled,
 		onTranscript = Frame.onTranscript,
-		onEmptyTranscript = UseResult4,
-		onNoSpeech = UseResult4,
-		onError = ReactModule.useCallback(function(LanguageUnsupported)
-			-- upvalues: DictationErrorReason (upval), UseLocalizationResult (copy), Default (upval), SettingsRoute (upval), UseResult2 (copy), UseRefResult2 (copy), UseResult1 (copy)
-			if LanguageUnsupported == DictationErrorReason.PermissionDenied then
-				local NoMicAccess = UseLocalizationResult.noMicAccess
-				local OpenSettings = UseLocalizationResult.openSettings
-				local Success, Result = pcall(function()
-					-- upvalues: Default (upval), SettingsRoute (upval)
-					return Default:supportsSwitchToSettingsApp(SettingsRoute.Microphone)
-				end)
-				
-				if Success then
-					Result:andThen(function(Enabled)
-						-- upvalues: UseRefResult2 (upval), UseResult2 (upval), NoMicAccess (copy), OpenSettings (copy), Default (upval), SettingsRoute (upval)
-						if UseRefResult2.current then
-							UseResult2(NoMicAccess, if Enabled == true then {
-								text = OpenSettings,
-								onActivated = function()
-									-- upvalues: Default (upval), SettingsRoute (upval)
-									Default:switchToSettingsApp(SettingsRoute.Microphone):catch(function() end)
-								end
-							} else nil)
-							
-							return
-						end
-					end, function()
-						-- upvalues: UseRefResult2 (upval), UseResult2 (upval), NoMicAccess (copy)
-						if UseRefResult2.current then
-							UseResult2(NoMicAccess, nil)
-						end
-					end)
-					
-					return
-				else
-					UseResult2(NoMicAccess, nil)
-					
-					return
-				end
-			elseif LanguageUnsupported == DictationErrorReason.LanguageUnsupported then
-				UseResult1(UseLocalizationResult.languageUnsupported, 5)
-				
-				return
-			else
-				UseResult1(UseLocalizationResult.failed, 5)
-			end
-		end, {
-			UseResult1, UseResult2, UseLocalizationResult.noMicAccess,
-			UseLocalizationResult.openSettings, UseLocalizationResult.languageUnsupported,
-			UseLocalizationResult.failed
-		}),
-		onPermissionResolved = ReactModule.useCallback(function(p1)
-			-- upvalues: FFlagExpChatDictationU13PolicyToastModule (upval), DictationU13NoticeLatchModule (upval), IsLocalUserUnder13Module (upval), DictationU13PolicyLatchModule (upval), UseResult2 (copy), UseLocalizationResult (copy)
-			if FFlagExpChatDictationU13PolicyToastModule and p1 == "granted" and not DictationU13NoticeLatchModule.hasShown() and IsLocalUserUnder13Module() then
-				DictationU13NoticeLatchModule.markShown()
-				DictationU13PolicyLatchModule.markTold()
-				UseResult2(UseLocalizationResult.u13Notice, nil)
-				
-				return
-			end
-		end, { UseResult2, UseLocalizationResult.u13Notice }),
-		onRecordingStart = ReactModule.useCallback(function()
-			-- upvalues: FFlagExpChatDictationU13PolicyToastModule (upval), IsLocalUserUnder13Module (upval), DictationU13PolicyLatchModule (upval), UseResult2 (copy), UseLocalizationResult (copy)
-			if FFlagExpChatDictationU13PolicyToastModule and IsLocalUserUnder13Module() and not DictationU13PolicyLatchModule.hasBeenTold() then
-				DictationU13PolicyLatchModule.markTold()
-				UseResult2(UseLocalizationResult.u13Notice, nil)
-				
-				return
-			end
-		end, { UseResult2, UseLocalizationResult.u13Notice }),
+		onEmptyTranscript = UseResult5,
+		onNoSpeech = UseResult5,
+		onError = UseResult4,
+		onPermissionResolved = UseResult6,
+		onRecordingStart = UseResult7,
 		telemetry = Telemetry
 	})
 	local TextBoxRef = Frame.textBoxRef
 	local StartDictationFunction = UseChatComposerDictationModuleResult.startDictation
-	local UseResult5 = ReactModule.useCallback(function(p1)
+	local UseResult8 = ReactModule.useCallback(function(p1)
 		-- upvalues: TextBoxRef (copy), UseResult (copy), StartDictationFunction (copy)
 		if TextBoxRef ~= nil and TextBoxRef.current ~= nil then
 			TextBoxRef.current.releaseFocus()
@@ -195,17 +189,17 @@ return function(Frame)
 		UseResult()
 		StartDictationFunction(p1)
 	end, { TextBoxRef, StartDictationFunction, UseResult })
-	local UseResult6 = ReactModule.useCallback(function(p1)
-		-- upvalues: UseChatComposerDictationModuleResult2 (copy), Telemetry (copy), UseResult5 (copy)
+	local UseResult9 = ReactModule.useCallback(function(p1)
+		-- upvalues: UseChatComposerDictationModuleResult2 (copy), Telemetry (copy), UseResult8 (copy)
 		if UseChatComposerDictationModuleResult2 then return end
 		if Telemetry ~= nil then
 			Telemetry.logMicTap("composer")
 		end
-		UseResult5(p1)
+		UseResult8(p1)
 	end, {
 		UseChatComposerDictationModuleResult2,
 		Telemetry,
-		UseResult5
+		UseResult8
 	})
 	local UseSignalStateResult = SignalsReactModule.useSignalState(UseChatComposerDictationModuleResult.getDictationState)
 	local OnBusyChangedFunction = Frame.onBusyChanged
@@ -256,15 +250,13 @@ return function(Frame)
 					-- upvalues: UseRefResult3 (upval)
 					UseRefResult3.current = false
 				end)
-				
-				return
 			end
 		end, { UseSignalStateResult })
 	end
 	local StopDictationFunction = UseChatComposerDictationModuleResult.stopDictation
 	local CancelFunction = UseChatComposerDictationModuleResult.cancel
 	local GetDictationStateFunction = UseChatComposerDictationModuleResult.getDictationState
-	local UseResult7 = if FFlagBuildExperienceComposerDictationRecordingRowModule then ReactModule.useCallback(function()
+	local UseResult10 = if FFlagBuildExperienceComposerDictationRecordingRowModule then ReactModule.useCallback(function()
 		-- upvalues: UseRefResult3 (copy), GetDictationStateFunction (copy), DictationState (upval), StopDictationFunction (copy)
 		UseRefResult3.current = true
 		
@@ -272,7 +264,7 @@ return function(Frame)
 			StopDictationFunction()
 		end
 	end, { GetDictationStateFunction, StopDictationFunction }) else nil
-	local UseResult8 = if FFlagBuildExperienceComposerDictationRecordingRowModule then ReactModule.useCallback(function()
+	local UseResult11 = if FFlagBuildExperienceComposerDictationRecordingRowModule then ReactModule.useCallback(function()
 		-- upvalues: UseRefResult3 (copy), CancelFunction (copy)
 		UseRefResult3.current = false
 		CancelFunction()
@@ -281,7 +273,7 @@ return function(Frame)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(PlayButtonStoreModule.getIsDictationRequested)
 	local IsDisabled = Frame.isDisabled
 	ReactModule.useEffect(function()
-		-- upvalues: UseSignalStateResult1 (copy), PlayButtonStoreModule (copy), IsDisabled (copy), UseChatComposerDictationModuleResult2 (copy), UseChatComposerDictationModuleResult (copy), DictationState (upval), Telemetry (copy), UseResult5 (copy), ConstantsModule (upval)
+		-- upvalues: UseSignalStateResult1 (copy), PlayButtonStoreModule (copy), IsDisabled (copy), UseChatComposerDictationModuleResult2 (copy), UseChatComposerDictationModuleResult (copy), DictationState (upval), Telemetry (copy), UseResult8 (copy), ConstantsModule (upval)
 		if not UseSignalStateResult1 then return end
 		PlayButtonStoreModule.setIsDictationRequested(false)
 		
@@ -289,12 +281,12 @@ return function(Frame)
 			if Telemetry ~= nil then
 				Telemetry.logMicTap("shell_mic")
 			end
-			UseResult5(ConstantsModule.DictationMode.Standard)
+			UseResult8(ConstantsModule.DictationMode.Standard)
 		end
 	end, {
 		UseSignalStateResult1, IsDisabled, UseChatComposerDictationModuleResult2,
 		PlayButtonStoreModule, UseChatComposerDictationModuleResult.getDictationState,
-		UseResult5, Telemetry
+		UseResult8, Telemetry
 	})
 	local IsFillsRow: boolean = IsUseSignalStateResultMatch and Frame.fillsRow == true
 	
@@ -309,9 +301,9 @@ return function(Frame)
 			audioDeviceInput = UseChatComposerDictationModuleResult.audioDeviceInput,
 			isRecording = UseSignalStateResult == DictationState.Recording,
 			countdownSeconds = UseChatComposerDictationModuleResult.bindings.countdownSeconds,
-			onCancel = UseResult8,
+			onCancel = UseResult11,
 			onStop = StopDictationFunction,
-			onSend = UseResult7,
+			onSend = UseResult10,
 			isSendDisabled = Frame.isSendDisabled == true,
 			fillsWidth = IsFillsRow
 		}) else nil,
@@ -319,7 +311,7 @@ return function(Frame)
 			testId = "ChatComposer.Dictation",
 			getDictationState = UseChatComposerDictationModuleResult.getDictationState,
 			getIsMicInUseElsewhere = UseChatComposerDictationModuleResult.getIsMicInUseElsewhere,
-			onStart = UseResult6,
+			onStart = UseResult9,
 			onStop = UseChatComposerDictationModuleResult.stopDictation,
 			countdownProgress = UseChatComposerDictationModuleResult.bindings.countdownProgress,
 			isDictationEligible = not Frame.isDisabled,

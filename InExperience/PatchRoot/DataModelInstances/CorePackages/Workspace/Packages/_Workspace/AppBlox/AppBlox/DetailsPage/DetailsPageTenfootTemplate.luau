@@ -1,4 +1,7 @@
-﻿local AppBlox = script:FindFirstAncestor("AppBlox")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local AppBlox = script:FindFirstAncestor("AppBlox")
 local Parent = AppBlox.Parent
 local CryoModule = require(Parent.Cryo)
 local AnimatedFlatList = require(Parent.VirtualizedList).AnimatedFlatList
@@ -19,7 +22,7 @@ local _ = require(Parent.ReactOtter)
 local _ = require(script.Parent.Types)
 local ReactModule = require(Parent.React)
 local FFlagLuaAppEdpConsoleMediaGalleryVideo = require(Parent.SharedFlags).FFlagLuaAppEdpConsoleMediaGalleryVideo
-local config = {
+local Config = {
 	itemPadding = 36,
 	trailingWhitespace = 3000,
 	animationConfig = { dampingRatio = 1, frequency = 3 },
@@ -27,8 +30,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: config (copy), CryoModule (copy), ReactModule (copy), GetPlatformConfigModule (copy), Signal (copy), UseAnimateFullscreenModule (copy), DetailsPageHeaderModule (copy), UseDetailsPageRenderItemsModule (copy), DetailsPageRenderItemModule (copy), UseSignalStateFunction (copy), DisplayModule (copy), FullscreenFrameModule (copy), FFlagLuaAppEdpConsoleMediaGalleryVideo (copy), LoadableImage (copy), Overlay (copy), AnimatedFlatList (copy)
-	local JoinResult = config
+	-- upvalues: Config (copy), CryoModule (copy), ReactModule (copy), GetPlatformConfigModule (copy), Signal (copy), UseAnimateFullscreenModule (copy), DetailsPageHeaderModule (copy), UseDetailsPageRenderItemsModule (copy), DetailsPageRenderItemModule (copy), UseSignalStateFunction (copy), DisplayModule (copy), FullscreenFrameModule (copy), FFlagLuaAppEdpConsoleMediaGalleryVideo (copy), LoadableImage (copy), Overlay (copy), AnimatedFlatList (copy)
+	local JoinResult = Config
 	
 	if p1.tokens then
 		JoinResult = CryoModule.Dictionary.join(JoinResult, p1.tokens)
@@ -113,8 +116,6 @@ return function(p1)
 		
 		if UseDetailsPageRenderItemsModuleResult[p2].showCornerGradient == false then
 			UseStateResult2(false)
-			
-			return
 		else
 			UseStateResult2(true)
 		end

@@ -1,4 +1,7 @@
-﻿local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
 local Parent = TrustedContacts.Parent
 local ReactModule = require(Parent.React)
 local RoactUtilsModule = require(Parent.RoactUtils)
@@ -64,18 +67,24 @@ return function(p1)
 		UseResult()
 	end, IsUseTrustedFriendActionModuleResultEnumMatch)
 	
-	return if IsUseTrustedFriendActionModuleResultEnumMatch then nil elseif IsLoading then ReactModule.createElement(FoundationModule.View, { tag = "position-center-center auto-xy" }, {
-		LoadingIcon = ReactModule.createElement(FoundationModule.Loading, { LayoutOrder = 1, size = IconSize.Large })
-	}) else ReactModule.createElement(TrustedContactsModalContainerModule, {
-		userId = p1.userId,
-		source = p1.source,
-		tokens = p1.tokens,
-		sentFromQrCode = p1.sentFromQrCode,
-		isVerticallyConstrained = p1.isVerticallyConstrained,
-		onRequestSent = p1.onRequestSent,
-		onRequestAccepted = p1.onRequestAccepted,
-		onAcknowledged = p1.onAcknowledged,
-		externalNavigation = p1.externalNavigation,
-		tfActionsEnum = UseTrustedFriendActionModuleResultEnum
-	})
+	if IsUseTrustedFriendActionModuleResultEnumMatch then
+		return nil
+	elseif IsLoading then
+		return ReactModule.createElement(FoundationModule.View, { tag = "position-center-center auto-xy" }, {
+			LoadingIcon = ReactModule.createElement(FoundationModule.Loading, { LayoutOrder = 1, size = IconSize.Large })
+		})
+	else
+		return ReactModule.createElement(TrustedContactsModalContainerModule, {
+			userId = p1.userId,
+			source = p1.source,
+			tokens = p1.tokens,
+			sentFromQrCode = p1.sentFromQrCode,
+			isVerticallyConstrained = p1.isVerticallyConstrained,
+			onRequestSent = p1.onRequestSent,
+			onRequestAccepted = p1.onRequestAccepted,
+			onAcknowledged = p1.onAcknowledged,
+			externalNavigation = p1.externalNavigation,
+			tfActionsEnum = UseTrustedFriendActionModuleResultEnum
+		})
+	end
 end

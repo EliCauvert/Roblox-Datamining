@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local UIBlox = InGameMenuDependenciesModule.UIBlox
@@ -13,7 +16,7 @@ local WithLocalizationModule = require(InGameMenu.Localization.withLocalization)
 local ImageSetLabel = UIBlox.Core.ImageSet.ImageSetLabel
 local Image = require(CorePackages.Packages.Foundation).Image
 local FFlagCoreUiMigrateUIBloxToFoundation = require(CorePackages.Workspace.Packages.SharedFlags).FFlagCoreUiMigrateUIBloxToFoundation
-local config = {
+local Config = {
 	ResetCameraLabel = "CoreScripts.InGameMenu.Controls.ResetCameraLabel",
 	MenuLabel = "CoreScripts.InGameMenu.Controls.MenuLabel",
 	SelectItemLabel = "CoreScripts.InGameMenu.Controls.SelectItemLabel",
@@ -23,7 +26,7 @@ local config = {
 }
 
 return function(_)
-	-- upvalues: Roact (copy), ControlLayoutContainerModule (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), Image (copy), ImageSetLabel (copy), AssetsModule (copy), ReactModule (copy), Array (copy), ControlsModule (copy), config (copy), WithLocalizationModule (copy), ThemedTextLabelModule (copy)
+	-- upvalues: Roact (copy), ControlLayoutContainerModule (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), Image (copy), ImageSetLabel (copy), AssetsModule (copy), ReactModule (copy), Array (copy), ControlsModule (copy), Config (copy), WithLocalizationModule (copy), ThemedTextLabelModule (copy)
 	return Roact.createElement(ControlLayoutContainerModule, {
 		titleText = "CoreScripts.InGameMenu.Controls.GamepadTitle"
 	}, {
@@ -39,8 +42,8 @@ return function(_)
 			[ReactModule.Tag] = if FFlagCoreUiMigrateUIBloxToFoundation then nil else "data-testid=VRGamepadInstructions"
 		}, {
 			Array.map(ControlsModule.questGamepadLabels, function(p1, LayoutOrder)
-				-- upvalues: config (upval), WithLocalizationModule (upval), Roact (upval), ThemedTextLabelModule (upval)
-				return WithLocalizationModule({ config[p1.labelKey] })(function(Entry)
+				-- upvalues: Config (upval), WithLocalizationModule (upval), Roact (upval), ThemedTextLabelModule (upval)
+				return WithLocalizationModule({ Config[p1.labelKey] })(function(Entry)
 					-- upvalues: Roact (upval), ThemedTextLabelModule (upval), p1 (copy), LayoutOrder (copy)
 					return Roact.createElement(ThemedTextLabelModule, {
 						fontKey = "Header2",

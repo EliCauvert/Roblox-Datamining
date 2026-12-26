@@ -1,4 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.2ms ]]
+
+local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local _ = require(AvatarWorkshop.Parent.DataHydration.AvatarInventory)
 local AvatarAssetTypeMappingsModule = require(AvatarWorkshop.Constants.AvatarAssetTypeMappings)
 local AssetTypeToAccessoryType = AvatarAssetTypeMappingsModule.assetTypeToAccessoryType
@@ -6,7 +9,7 @@ local LayeredClothingOrder = AvatarAssetTypeMappingsModule.layeredClothingOrder
 local AssetTypeToMakeupType = AvatarAssetTypeMappingsModule.assetTypeToMakeupType
 local LayeredMakeupOrder = AvatarAssetTypeMappingsModule.layeredMakeupOrder
 local SpawnEffectAssetType = AvatarAssetTypeMappingsModule.spawnEffectAssetType
-local list = {
+local List = {
 	Enum.AvatarAssetType.Shirt, Enum.AvatarAssetType.Pants,
 	Enum.AvatarAssetType.TShirt, Enum.AvatarAssetType.Face,
 	Enum.AvatarAssetType.Head, Enum.AvatarAssetType.Torso,
@@ -88,17 +91,17 @@ local function addChildAsset(Parent, SpawnEffectAssetType1, AssetId, p1): boolea
 	return true
 end
 
-local function _(SpawnEffectAssetType1): boolean
+local function isChildAssetType(SpawnEffectAssetType1): boolean --[[ Line: 196 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: AssetTypeToMakeupType (copy), SpawnEffectAssetType (copy)
 	return AssetTypeToMakeupType[SpawnEffectAssetType1] ~= nil or SpawnEffectAssetType ~= nil and SpawnEffectAssetType1 == SpawnEffectAssetType
 end
 
-local function getChildAssetIdOfType(Object, SpawnEffectAssetType1)
+local function getChildAssetIdOfType(Object, AvatarAssetType)
 	-- upvalues: AssetTypeToMakeupType (copy), SpawnEffectAssetType (copy)
 	if Object:IsA("MakeupDescription") then
-		return if Object.MakeupType == AssetTypeToMakeupType[SpawnEffectAssetType1] then Object.AssetId else nil
+		return if Object.MakeupType == AssetTypeToMakeupType[AvatarAssetType] then Object.AssetId else nil
 	elseif Object:IsA("AvatarEffectDescription") then
-		local IsEffectTypeMatch: boolean = SpawnEffectAssetType1 == SpawnEffectAssetType and Object.EffectType == Enum.AvatarEffectType.Spawn
+		local IsEffectTypeMatch: boolean = AvatarAssetType == SpawnEffectAssetType and Object.EffectType == Enum.AvatarEffectType.Spawn
 		
 		return if IsEffectTypeMatch then Object.AssetId else nil
 	else
@@ -110,10 +113,10 @@ local function setEquippedEmotes(HumanoidDescription, List)
 	local Emotes = {}
 	local List1 = {}
 	
-	for _, value in List do
-		local Text = tostring(value.assetId)
-		Emotes[Text] = { value.assetId }
-		table.insert(List1, { Name = Text, Slot = value.position })
+	for _, Value in List do
+		local Text = tostring(Value.assetId)
+		Emotes[Text] = { Value.assetId }
+		table.insert(List1, { Name = Text, Slot = Value.position })
 	end
 	HumanoidDescription:SetEmotes(Emotes)
 	HumanoidDescription:SetEquippedEmotes(List1)
@@ -121,16 +124,16 @@ end
 
 local function getEquippedEmotes(HumanoidDescription)
 	local Emotes = HumanoidDescription:GetEmotes()
-	local t = {}
+	local T = {}
 	
-	for _, equippedEmote in HumanoidDescription:GetEquippedEmotes() do
-		local Emote = Emotes[equippedEmote.Name]
+	for _, EquippedEmote in HumanoidDescription:GetEquippedEmotes() do
+		local Emote = Emotes[EquippedEmote.Name]
 		
 		if Emote and Emote[1] then
-			t[equippedEmote.Slot] = Emote[1]
+			T[EquippedEmote.Slot] = Emote[1]
 		end
 	end
-	return t
+	return T
 end
 
 local function setEquippedEmotesBySlot(p1, List)
@@ -149,10 +152,10 @@ local function setEquippedEmotesBySlot(p1, List)
 	setEquippedEmotes(p1, List2)
 end
 
-local function keepOneMakeupPerOtherType(Humanoid, SpawnEffectAssetType)
+local function keepOneMakeupPerOtherType(Humanoid, p2)
 	-- upvalues: LayeredMakeupOrder (copy), AssetTypeToMakeupType (copy)
 	for i, Order in LayeredMakeupOrder do
-		if i ~= SpawnEffectAssetType then
+		if i ~= p2 then
 			local AssetTypeToMakeupTypeEntry = AssetTypeToMakeupType[i]
 			local AccessoryInfo = nil
 			
@@ -178,79 +181,79 @@ end
 return {
 	addChildAsset = addChildAsset,
 	clearAssetTypes = function(Humanoid: Humanoid, List)
-		-- upvalues: AssetTypeToAccessoryType (copy), AssetTypeToMakeupType (copy), SpawnEffectAssetType (copy), getChildAssetIdOfType (copy), setPropertyAsset (copy)
-		local t = {}
+		-- upvalues: AssetTypeToAccessoryType (copy), AssetTypeToMakeupType (copy), SpawnEffectAssetType (copy), getChildAssetIdOfType (copy), setPropertyAsset (copy), isChildAssetType (copy)
+		local T = {}
 		
-		for _, value in List do
-			local AssetTypeToAccessoryTypeEntry = AssetTypeToAccessoryType[value]
+		for _, Value in List do
+			local AssetTypeToAccessoryTypeEntry = AssetTypeToAccessoryType[Value]
 			
 			if AssetTypeToAccessoryTypeEntry then
-				t[AssetTypeToAccessoryTypeEntry] = true
-			elseif AssetTypeToMakeupType[value] ~= nil or SpawnEffectAssetType ~= nil and value == SpawnEffectAssetType then
-				for _, child in Humanoid:GetChildren() do
-					if getChildAssetIdOfType(child, value) then
-						child:Destroy()
+				T[AssetTypeToAccessoryTypeEntry] = true
+			elseif isChildAssetType(Value) then
+				for _, Child in Humanoid:GetChildren() do
+					if getChildAssetIdOfType(Child, Value) then
+						Child:Destroy()
 					end
 				end
 			else
-				setPropertyAsset(Humanoid, value, 0)
+				setPropertyAsset(Humanoid, Value, 0)
 			end
 		end
 		local List1 = {}
 		
-		for _, accessory in Humanoid:GetAccessories(true) do
-			if not t[accessory.AccessoryType] then
-				table.insert(List1, accessory)
+		for _, Accessory in Humanoid:GetAccessories(true) do
+			if not T[Accessory.AccessoryType] then
+				table.insert(List1, Accessory)
 			end
 		end
 		Humanoid:SetAccessories(List1, true)
 	end,
-	clearEmoteSlot = function(p2, Key): boolean
+	clearEmoteSlot = function(p3, Key): boolean
 		-- upvalues: getEquippedEmotes (copy), setEquippedEmotesBySlot (copy)
-		local EquippedEmotes = getEquippedEmotes(p2)
+		local EquippedEmotes = getEquippedEmotes(p3)
 		
 		if EquippedEmotes[Key] == nil then
 			return false
 		else
 			EquippedEmotes[Key] = nil
-			setEquippedEmotesBySlot(p2, EquippedEmotes)
+			setEquippedEmotesBySlot(p3, EquippedEmotes)
 			
 			return true
 		end
 	end,
-	createAccessoryInfo = function(AssetId, p2, p3)
+	createAccessoryInfo = function(AssetId, p3, p4)
 		-- upvalues: AssetTypeToAccessoryType (copy), LayeredClothingOrder (copy)
-		local AssetTypeToAccessoryTypeEntry = AssetTypeToAccessoryType[p2]
+		local AssetTypeToAccessoryTypeEntry = AssetTypeToAccessoryType[p3]
 		
 		if AssetTypeToAccessoryTypeEntry == nil then
 			return nil
 		else
-			local P7 = p3 or LayeredClothingOrder[p2]
+			local p5 = p4 or LayeredClothingOrder[p3]
 			
 			return {
 				AssetId = AssetId,
 				AccessoryType = AssetTypeToAccessoryTypeEntry,
-				IsLayered = P7 ~= nil,
-				Order = P7
+				IsLayered = p5 ~= nil,
+				Order = p5
 			}
 		end
 	end,
 	equipAsset = function(Humanoid: Humanoid, AssetId, AvatarAssetType)
-		-- upvalues: AssetTypeToMakeupType (copy), SpawnEffectAssetType (copy), getChildAssetIdOfType (copy), keepOneMakeupPerOtherType (copy), addChildAsset (copy), AssetTypeToAccessoryType (copy), LayeredClothingOrder (copy), getPropertyAsset (copy), setPropertyAsset (copy)
-		if AssetTypeToMakeupType[AvatarAssetType] ~= nil or SpawnEffectAssetType ~= nil and AvatarAssetType == SpawnEffectAssetType then
+		-- upvalues: AssetTypeToMakeupType (copy), SpawnEffectAssetType (copy), getChildAssetIdOfType (copy), keepOneMakeupPerOtherType (copy), addChildAsset (copy), AssetTypeToAccessoryType (copy), LayeredClothingOrder (copy), getPropertyAsset (copy), setPropertyAsset (copy), isChildAssetType (copy)
+		if isChildAssetType(AvatarAssetType) then
 			local List = {}
 			
-			for _, child in Humanoid:GetChildren() do
-				local ChildAssetIdOfType = getChildAssetIdOfType(child, AvatarAssetType)
+			for _, Child in Humanoid:GetChildren() do
+				local ChildAssetIdOfType = getChildAssetIdOfType(Child, AvatarAssetType)
 				
 				if ChildAssetIdOfType == AssetId then
 					return false
 				elseif ChildAssetIdOfType then
-					table.insert(List, child)
+					table.insert(List, Child)
 				end
 			end
-			for _, value in List do
-				value:Destroy()
+			for _, Value in List do
+				Value:Destroy()
 			end
 			if AssetTypeToMakeupType[AvatarAssetType] then
 				keepOneMakeupPerOtherType(Humanoid, AvatarAssetType)
@@ -278,17 +281,18 @@ return {
 			local IsAccessoryTypeMatch = v1.AccessoryType == Enum.AccessoryType.Hat
 			local Count = 0
 			
-			for _, accessory in Accessories do
-				if accessory.AssetId == AssetId then
+			for _, Accessory in Accessories do
+				if Accessory.AssetId == AssetId then
 					return false
-				elseif accessory.AccessoryType == Enum.AccessoryType.Hat then
+				elseif Accessory.AccessoryType == Enum.AccessoryType.Hat then
 					Count += 1
 				end
 			end
 			local List = {}
 			local Largest: number = if IsAccessoryTypeMatch then math.max(Count - 3 + 1, 0) else 0
-			for _, accessory1 in Accessories do
-				if accessory1.AccessoryType == v1.AccessoryType then
+			
+			for _, Accessory in Accessories do
+				if Accessory.AccessoryType == v1.AccessoryType then
 					if IsAccessoryTypeMatch then
 						if Largest > 0 then
 							Largest -= 1
@@ -298,7 +302,7 @@ return {
 						continue
 					end
 				end
-				table.insert(List, accessory1)
+				table.insert(List, Accessory)
 			end
 			table.insert(List, v1)
 			Humanoid:SetAccessories(List, true)
@@ -310,27 +314,27 @@ return {
 		return Humanoid:GetAccessories(true)
 	end,
 	getEquippedAssetIds = function(Humanoid: Humanoid)
-		-- upvalues: list (copy), getPropertyAsset (copy)
-		local List = {}
+		-- upvalues: List (copy), getPropertyAsset (copy)
+		local AssetIds = {}
 		
-		for _, accessory in Humanoid:GetAccessories(true) do
-			table.insert(List, accessory.AssetId)
+		for _, Accessory in Humanoid:GetAccessories(true) do
+			table.insert(AssetIds, Accessory.AssetId)
 		end
-		for _, value in list do
-			local PropertyAsset = getPropertyAsset(Humanoid, value)
+		for _, Value in List do
+			local PropertyAsset = getPropertyAsset(Humanoid, Value)
 			
 			if PropertyAsset and PropertyAsset ~= 0 then
-				table.insert(List, PropertyAsset)
+				table.insert(AssetIds, PropertyAsset)
 			end
 		end
-		for _, child in Humanoid:GetChildren() do
-			if child:IsA("MakeupDescription") then
-				table.insert(List, child.AssetId)
-			elseif child:IsA("AvatarEffectDescription") then
-				table.insert(List, child.AssetId)
+		for _, Child in Humanoid:GetChildren() do
+			if Child:IsA("MakeupDescription") then
+				table.insert(AssetIds, Child.AssetId)
+			elseif Child:IsA("AvatarEffectDescription") then
+				table.insert(AssetIds, Child.AssetId)
 			end
 		end
-		return List
+		return AssetIds
 	end,
 	getEquippedEmotes = getEquippedEmotes,
 	getHeadPartDescription = function(Object)
@@ -350,15 +354,15 @@ return {
 		end
 		return nil
 	end,
-	setEmoteSlot = function(p2, Key, p3): boolean
+	setEmoteSlot = function(p3, Key, p4): boolean
 		-- upvalues: getEquippedEmotes (copy), setEquippedEmotesBySlot (copy)
-		local EquippedEmotes = getEquippedEmotes(p2)
+		local EquippedEmotes = getEquippedEmotes(p3)
 		
-		if EquippedEmotes[Key] == p3 then
+		if EquippedEmotes[Key] == p4 then
 			return false
 		else
-			EquippedEmotes[Key] = p3
-			setEquippedEmotesBySlot(p2, EquippedEmotes)
+			EquippedEmotes[Key] = p4
+			setEquippedEmotesBySlot(p3, EquippedEmotes)
 			
 			return true
 		end
@@ -366,11 +370,11 @@ return {
 	setEquippedEmotes = setEquippedEmotes,
 	setPropertyAsset = setPropertyAsset,
 	unequipAsset = function(Humanoid: Humanoid, AssetId, AvatarAssetType)
-		-- upvalues: AssetTypeToMakeupType (copy), SpawnEffectAssetType (copy), getChildAssetIdOfType (copy), AssetTypeToAccessoryType (copy), getPropertyAsset (copy), setPropertyAsset (copy)
-		if AssetTypeToMakeupType[AvatarAssetType] ~= nil or SpawnEffectAssetType ~= nil and AvatarAssetType == SpawnEffectAssetType then
-			for _, child in Humanoid:GetChildren() do
-				if getChildAssetIdOfType(child, AvatarAssetType) == AssetId then
-					child:Destroy()
+		-- upvalues: AssetTypeToMakeupType (copy), SpawnEffectAssetType (copy), getChildAssetIdOfType (copy), AssetTypeToAccessoryType (copy), getPropertyAsset (copy), setPropertyAsset (copy), isChildAssetType (copy)
+		if isChildAssetType(AvatarAssetType) then
+			for _, Child in Humanoid:GetChildren() do
+				if getChildAssetIdOfType(Child, AvatarAssetType) == AssetId then
+					Child:Destroy()
 					
 					return true
 				end
@@ -383,9 +387,9 @@ return {
 			local Accessories = Humanoid:GetAccessories(true)
 			local List = {}
 			
-			for _, accessory in Accessories do
-				if accessory.AssetId ~= AssetId then
-					table.insert(List, accessory)
+			for _, Accessory in Accessories do
+				if Accessory.AssetId ~= AssetId then
+					table.insert(List, Accessory)
 				end
 			end
 			if #List == #Accessories then
@@ -397,31 +401,31 @@ return {
 			end
 		end
 	end,
-	unequipAssetIds = function(Humanoid: Humanoid, p2)
-		-- upvalues: list (copy), getPropertyAsset (copy), setPropertyAsset (copy)
+	unequipAssetIds = function(Humanoid: Humanoid, p3)
+		-- upvalues: List (copy), getPropertyAsset (copy), setPropertyAsset (copy)
 		local Flag = false
 		local Accessories = Humanoid:GetAccessories(true)
-		local List = {}
+		local List1 = {}
 		
-		for _, accessory in Accessories do
-			if not p2[accessory.AssetId] then
-				table.insert(List, accessory)
+		for _, Accessory in Accessories do
+			if not p3[Accessory.AssetId] then
+				table.insert(List1, Accessory)
 			end
 		end
-		if #List ~= #Accessories then
-			Humanoid:SetAccessories(List, true)
+		if #List1 ~= #Accessories then
+			Humanoid:SetAccessories(List1, true)
 			Flag = true
 		end
-		for _, AvatarAssetType in list do
+		for _, AvatarAssetType in List do
 			local PropertyAsset = getPropertyAsset(Humanoid, AvatarAssetType)
 			
-			if PropertyAsset and PropertyAsset ~= 0 and p2[PropertyAsset] then
+			if PropertyAsset and PropertyAsset ~= 0 and p3[PropertyAsset] then
 				Flag = setPropertyAsset(Humanoid, AvatarAssetType, 0) or Flag
 			end
 		end
-		for _, child in Humanoid:GetChildren() do
-			if (child:IsA("MakeupDescription") or child:IsA("AvatarEffectDescription")) and p2[child.AssetId] then
-				child:Destroy()
+		for _, Child in Humanoid:GetChildren() do
+			if (Child:IsA("MakeupDescription") or Child:IsA("AvatarEffectDescription")) and p3[Child.AssetId] then
+				Child:Destroy()
 				Flag = true
 			end
 		end

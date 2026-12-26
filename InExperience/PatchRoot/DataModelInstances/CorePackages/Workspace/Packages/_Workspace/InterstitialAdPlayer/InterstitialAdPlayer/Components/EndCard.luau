@@ -1,4 +1,7 @@
-﻿local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.7ms ]]
+
+local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
 local Parent = InterstitialAdPlayer.Parent
 local TweenService = game:GetService("TweenService")
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -32,19 +35,23 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
-local function fadeIn(Time, ReducedMotion, p1)
+local function fadeIn(Time, ReducedMotion, A)
 	-- upvalues: TweenService (copy)
-	local MapResult = Time:map(function(p2)
-		-- upvalues: ReducedMotion (copy), p1 (copy), TweenService (upval)
-		return if ReducedMotion then 1 else TweenService:GetValue(math.clamp((p2 - p1) / 0.4, 0, 1), Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+	local MapResult = Time:map(function(p1)
+		-- upvalues: ReducedMotion (copy), A (copy), TweenService (upval)
+		if ReducedMotion then
+			return 1
+		else
+			return TweenService:GetValue(math.clamp((p1 - A) / 0.4, 0, 1), Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+		end
 	end)
 	
 	return {
-		GroupTransparency = MapResult:map(function(p2: number): number
-			return 1 - p2
+		GroupTransparency = MapResult:map(function(A: number): number
+			return 1 - A
 		end),
-		Visible = MapResult:map(function(p2: number): boolean
-			return p2 > 0
+		Visible = MapResult:map(function(A: number): boolean
+			return A > 0
 		end)
 	}
 end
@@ -63,33 +70,37 @@ local function BackgroundImage(p1)
 	end, { p1.onEvent })
 	local UseRefResult1 = ReactModule.useRef(false)
 	
-	return if UseStateResult then nil else ReactModule.createElement(Image, {
-		testId = "interstitial-ad-player--end-card-image",
-		tag = "size-full",
-		ZIndex = 0,
-		Image = p1.image,
-		ScaleType = Enum.ScaleType.Fit,
-		onLoaded = function(AssetFetchStatus)
-			-- upvalues: UseRefResult1 (copy), p1 (copy), UseStateResult2 (copy)
-			local IsAssetFetchStatusMatch = AssetFetchStatus == Enum.AssetFetchStatus.Success
-			
-			if not UseRefResult1.current and p1.onEvent then
-				UseRefResult1.current = true
-				p1.onEvent(if IsAssetFetchStatusMatch then "loaded" else "failed")
-			end
-			if not IsAssetFetchStatusMatch then
-				UseStateResult2(true)
-			end
-		end
-	}, {
-		Tint = ReactModule.createElement(View, {
+	if UseStateResult then
+		return nil
+	else
+		return ReactModule.createElement(Image, {
+			testId = "interstitial-ad-player--end-card-image",
 			tag = "size-full",
-			backgroundStyle = {
-				Transparency = 0.25,
-				Color3 = UseTokensResult.Color.Common.Backdrop.Color3
-			}
+			ZIndex = 0,
+			Image = p1.image,
+			ScaleType = Enum.ScaleType.Fit,
+			onLoaded = function(AssetFetchStatus)
+				-- upvalues: UseRefResult1 (copy), p1 (copy), UseStateResult2 (copy)
+				local IsAssetFetchStatusMatch = AssetFetchStatus == Enum.AssetFetchStatus.Success
+				
+				if not UseRefResult1.current and p1.onEvent then
+					UseRefResult1.current = true
+					p1.onEvent(if IsAssetFetchStatusMatch then "loaded" else "failed")
+				end
+				if not IsAssetFetchStatusMatch then
+					UseStateResult2(true)
+				end
+			end
+		}, {
+			Tint = ReactModule.createElement(View, {
+				tag = "size-full",
+				backgroundStyle = {
+					Transparency = 0.25,
+					Color3 = UseTokensResult.Color.Common.Backdrop.Color3
+				}
+			})
 		})
-	})
+	end
 end
 
 return function(p1)

@@ -1,8 +1,13 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.4ms ]]
+
+local Players = game:GetService("Players")
 local Parent = script:FindFirstAncestor("SplitPane").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
+local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local ResponsiveModule = require(Parent.Responsive)
+local UserLibModule = require(Parent.UserLib)
 local View = FoundationModule.View
 local Icon = FoundationModule.Icon
 local Image = FoundationModule.Image
@@ -13,14 +18,14 @@ local IconName = FoundationModule.Enums.IconName
 local ColorMode = FoundationModule.Enums.ColorMode
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
-local UseDeviceTypeFunction = require(Parent.RobloxAppHooks).useDeviceType
+local UseDeviceTypeFunction = RobloxAppHooksModule.useDeviceType
 local UseDeviceInsetsFunction = ResponsiveModule.useDeviceInsets
 local UsePreferredInputFunction = ResponsiveModule.usePreferredInput
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
 local LocalUserIdStore = require(Parent.LocalUserIdStore).LocalUserIdStore
-local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(Parent.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
+local GetStandardSizeAvatarHeadShotRbxthumbFunction = UserLibModule.Utils.getStandardSizeAvatarHeadShotRbxthumb
 local UseAssetFetchStatusFunction = require(Parent.RoactUtils).Hooks.useAssetFetchStatus
 local UseIsTvRemoteDeviceFunction = require(Parent.RoactUtils).Hooks.useIsTvRemoteDevice
 local FFlagSplitPaneMicroGamepadPointerControls = require(Parent.SharedFlags).FFlagSplitPaneMicroGamepadPointerControls
@@ -137,13 +142,13 @@ local ForwardRefResult1 = ReactModule.forwardRef(function(Frame, Ref)
 	})
 end)
 
-local function _(Player: Player)
-	if Player == nil then
+local function getHasRobloxSubscription(LocalPlayer) --[[ Line: 190 | Recovered 1 call inlined by the compiler ]]
+	if LocalPlayer == nil then
 		return false
 	else
 		local Success, Result = pcall(function(): boolean
-			-- upvalues: Player (copy)
-			return Player.HasRobloxSubscription == true
+			-- upvalues: LocalPlayer (copy)
+			return LocalPlayer.HasRobloxSubscription == true
 		end)
 		
 		return Success and Result
@@ -151,7 +156,7 @@ local function _(Player: Player)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseDeviceTypeFunction (copy), UsePreferencesFunction (copy), UseDeviceInsetsFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagSplitPaneMicroGamepadPointerControls (copy), UseIsTvRemoteDeviceFunction (copy), UseLocalizationFunction (copy), UseSignalStateFunction (copy), LocalUserIdStore (copy), Players (copy), UseAppPolicyFunction (copy), ReactModule (copy), noOp (copy), View (copy), FoundationProvider (copy), ColorMode (copy), TourProfileChip (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), ForwardRefResult (copy), IconName (copy), ForwardRefResult1 (copy)
+	-- upvalues: UseTokensFunction (copy), UseDeviceTypeFunction (copy), UsePreferencesFunction (copy), UseDeviceInsetsFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagSplitPaneMicroGamepadPointerControls (copy), UseIsTvRemoteDeviceFunction (copy), UseLocalizationFunction (copy), UseSignalStateFunction (copy), LocalUserIdStore (copy), Players (copy), UseAppPolicyFunction (copy), ReactModule (copy), noOp (copy), View (copy), FoundationProvider (copy), ColorMode (copy), TourProfileChip (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), ForwardRefResult (copy), IconName (copy), ForwardRefResult1 (copy), getHasRobloxSubscription (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseDeviceTypeResult = UseDeviceTypeFunction()
 	local UsePreferencesResult = UsePreferencesFunction()
@@ -165,22 +170,12 @@ return function(p1)
 	local UseSignalStateResult = UseSignalStateFunction(LocalUserIdStore.getCurrentUserId)
 	local LocalPlayer = Players.LocalPlayer
 	local IsNotUseSignalStateResultMatch: boolean = LocalPlayer ~= nil and UseSignalStateResult ~= ""
-	local ShowSubscriberBadge = nil
-	
-	if LocalPlayer == nil then
-		ShowSubscriberBadge = false
-	else
-		local Success, Result = pcall(function(): boolean
-			-- upvalues: LocalPlayer (copy)
-			return LocalPlayer.HasRobloxSubscription == true
-		end)
-		ShowSubscriberBadge = Success and Result
-	end
+	local HasRobloxSubscription = getHasRobloxSubscription(LocalPlayer)
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
 		return p2.getShowDisplayName()
 	end)
 	
-	local function _(ColorMode)
+	local function scopedStyle(ColorMode)
 		-- upvalues: UseDeviceTypeResult (copy), UsePreferencesResult (copy)
 		return {
 			colorMode = ColorMode,
@@ -295,7 +290,7 @@ return function(p1)
 							thumbnail = if IsNotUseSignalStateResultMatch then GetStandardSizeAvatarHeadShotRbxthumbFunction(UseSignalStateResult) else nil,
 							name = if LocalPlayer then if UseAppPolicyResult then LocalPlayer.DisplayName else LocalPlayer.Name else nil,
 							isVerified = if LocalPlayer then LocalPlayer.HasVerifiedBadge else nil,
-							showSubscriberBadge = ShowSubscriberBadge
+							showSubscriberBadge = HasRobloxSubscription
 						}),
 						Spacer = ReactModule.createElement(View, { tag = "grow auto-y", LayoutOrder = 2 }),
 						CollapseButton = if NoUseIsTvRemoteDeviceResult then nil else ReactModule.createElement(View, { LayoutOrder = 3, AutomaticSize = Enum.AutomaticSize.XY }, {

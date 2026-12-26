@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.4ms ]]
+
+local HttpService = game:GetService("HttpService")
 local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local Parent = AvatarExperienceCommon.Parent
 local SignalsModule = require(Parent.Signals)
@@ -11,11 +14,12 @@ local Url = require(Parent.Http).Url
 local GetTimeoutEndTimeModule = require(AvatarExperienceCommon.Utils.getTimeoutEndTime)
 local FFlagAXTimeoutAcknowledgementGating = require(Parent.AvatarExperienceFlags).FFlagAXTimeoutAcknowledgementGating
 
-local function _(Text: string): boolean
+local function isAcknowledged(Text: string): boolean --[[ Line: 101 | Recovered 2 calls inlined by the compiler ]]
 	return Text ~= nil and (Text ~= "" and string.sub(Text, 1, 5) ~= "0001-")
 end
 
-local _ = function(p1): boolean
+local function getRequiresAcknowledgement(p1): boolean
+	-- upvalues: isAcknowledged (copy)
 	local Flag = false
 	
 	if p1 ~= nil then
@@ -23,7 +27,7 @@ local _ = function(p1): boolean
 		
 		if p1.acknowledgeable == true then
 			local AcknowledgedTime: string = p1.acknowledgedTime
-			Flag = not (AcknowledgedTime ~= nil and (AcknowledgedTime ~= "" and string.sub(AcknowledgedTime, 1, 5) ~= "0001-"))
+			Flag = not isAcknowledged(AcknowledgedTime)
 		end
 	end
 	return Flag
@@ -46,7 +50,7 @@ local function getEndDateTime(p1)
 end
 
 return function()
-	-- upvalues: CreateSignalFunction (copy), CreateHttpStoreFunction (copy), SignalsModule (copy), FFlagAXTimeoutAcknowledgementGating (copy), Url (copy), HttpService (copy), MutedErrorFunction (copy), PromiseModule (copy), CreateComputedFunction (copy), getEndDateTime (copy)
+	-- upvalues: CreateSignalFunction (copy), CreateHttpStoreFunction (copy), SignalsModule (copy), FFlagAXTimeoutAcknowledgementGating (copy), Url (copy), HttpService (copy), MutedErrorFunction (copy), PromiseModule (copy), CreateComputedFunction (copy), getEndDateTime (copy), isAcknowledged (copy)
 	local Signal, Signal2 = CreateSignalFunction({
 		isTimedOut = false,
 		featureName = nil,
@@ -68,9 +72,9 @@ return function()
 			return nil
 		end
 		local V2Recour = nil
-		for _, feature in p1.features do
-			if feature.featureName == FeatureName and feature.v2Recourses and #feature.v2Recourses > 0 then
-				local V2Recours = feature.v2Recourses[1]
+		for _, Feature in p1.features do
+			if Feature.featureName == FeatureName and Feature.v2Recourses and #Feature.v2Recourses > 0 then
+				local V2Recours = Feature.v2Recourses[1]
 				
 				if V2Recours and #V2Recours > 0 then
 					V2Recour = V2Recours[1]
@@ -84,10 +88,10 @@ return function()
 		return nil
 	end
 	
-	local Callback = nil
 	local Callback1 = nil
+	local Callback = nil
 	local Effect2 = SignalsModule.createEffect(function(p2)
-		-- upvalues: Signal (copy), FFlagAXTimeoutAcknowledgementGating (upval), Callback1 (ref), Callback (ref)
+		-- upvalues: Signal (copy), FFlagAXTimeoutAcknowledgementGating (upval), Callback (ref), Callback1 (ref)
 		local SignalResult = Signal(p2)
 		local EndDate = if SignalResult.details and SignalResult.details.endDate then SignalResult.details.endDate elseif SignalResult.timeoutAction and SignalResult.timeoutAction.endTime then SignalResult.timeoutAction.endTime else nil
 		
@@ -106,8 +110,8 @@ return function()
 			
 			if UnixTimestampMillisDelta <= 0 then return end
 			local DelayedThread = task.delay(UnixTimestampMillisDelta / 1000 + 1, function()
-				-- upvalues: Callback1 (upval), SignalResult (copy)
-				Callback1(SignalResult.featureName)
+				-- upvalues: Callback (upval), SignalResult (copy)
+				Callback(SignalResult.featureName)
 			end)
 			
 			return function()
@@ -115,13 +119,11 @@ return function()
 				task.cancel(DelayedThread)
 			end
 		elseif UnixTimestampDelta <= 0 then
-			Callback()
-			
-			return
+			Callback1()
 		else
 			local DelayedThread1 = task.delay(UnixTimestampDelta, function()
-				-- upvalues: Callback (upval)
-				Callback()
+				-- upvalues: Callback1 (upval)
+				Callback1()
 			end)
 			
 			return function()
@@ -149,7 +151,7 @@ return function()
 		if Effect1 then
 			Effect1()
 		end
-		local function _()
+		local function complete()
 			-- upvalues: Flag1 (upval), Callback (copy)
 			Flag1 = false
 			Callback()
@@ -179,8 +181,6 @@ return function()
 					})
 					Flag1 = false
 					Callback()
-					
-					return
 				else
 					MutedErrorFunction("Failed to decode timeout details JSON response")
 					local SignalResult = Signal(p2)
@@ -195,8 +195,6 @@ return function()
 					})
 					Flag1 = false
 					Callback()
-					
-					return
 				end
 			elseif Result.status == "Failed" then
 				MutedErrorFunction("Failed to fetch timeout details")
@@ -220,22 +218,22 @@ return function()
 		-- upvalues: Signal (copy), List (ref)
 		local SignalResult = Signal(false)
 		
-		for _, value in List do
-			value(SignalResult)
+		for _, Value in List do
+			Value(SignalResult)
 		end
 		List = {}
 	end
 	
 	local function doFetchStatus(p2, p3, p4, Callback)
-		-- upvalues: Flag (ref), FFlagAXTimeoutAcknowledgementGating (upval), Url (upval), Count (ref), Effect1 (ref), Flag1 (ref), HttpStore (copy), Effect (ref), resolvePendingFetches (copy), Signal (copy), Signal2 (copy), SignalsModule (upval), HttpService (upval), extractTimeoutAction (copy), fetchTimeoutDetails (copy), MutedErrorFunction (upval)
+		-- upvalues: Flag (ref), FFlagAXTimeoutAcknowledgementGating (upval), Url (upval), Count (ref), Effect1 (ref), Flag1 (ref), HttpStore (copy), Effect (ref), resolvePendingFetches (copy), Signal (copy), Signal2 (copy), SignalsModule (upval), HttpService (upval), extractTimeoutAction (copy), fetchTimeoutDetails (copy), MutedErrorFunction (upval), isAcknowledged (upval)
 		if Flag and (not FFlagAXTimeoutAcknowledgementGating or not p4) then return end
 		Flag = true
-		local P7 = p2 or "AvatarChange"
+		local p5 = p2 or "AvatarChange"
 		local Formatted = string.format("%saccess-management/v1/feature-access?%s", Url.APIS_URL, Url:makeQueryString({
-			featureNames = P7,
+			featureNames = p5,
 			nameSpace = p3 or "avatar_marketplace/AvatarMarketPlace"
 		}))
-		local Text = "TimeoutStatus_" .. P7
+		local Text = "TimeoutStatus_" .. p5
 		
 		if FFlagAXTimeoutAcknowledgementGating and p4 then
 			Count += 1
@@ -252,35 +250,35 @@ return function()
 		if Effect then
 			Effect()
 		end
-		local function complete()
+		local function complete() --[[ Line: 378 | Recovered 5 calls inlined by the compiler ]]
 			-- upvalues: resolvePendingFetches (upval)
 			resolvePendingFetches()
 		end
 		
-		local function _(p5)
+		local function settle(Enabled) --[[ Line: 382 | Recovered 2 calls inlined by the compiler ]]
 			-- upvalues: Callback (copy)
 			if Callback then
-				Callback(p5)
+				Callback(Enabled)
 			end
 		end
 		
-		local function keepStatusWithError(p5)
-			-- upvalues: Signal (upval), Signal2 (upval), P7 (copy)
+		local function keepStatusWithError(Str)
+			-- upvalues: Signal (upval), Signal2 (upval), p5 (copy)
 			local SignalResult = Signal(false)
 			Signal2({
 				isTimedOut = SignalResult.isTimedOut,
-				featureName = SignalResult.featureName or P7,
+				featureName = SignalResult.featureName or p5,
 				access = SignalResult.access,
 				timeoutAction = SignalResult.timeoutAction,
 				details = SignalResult.details,
-				error = p5,
+				error = Str,
 				requiresAcknowledgement = SignalResult.requiresAcknowledgement
 			})
 		end
 		
-		Effect = SignalsModule.createEffect(function(p5)
-			-- upvalues: FetchResult (copy), HttpService (upval), extractTimeoutAction (upval), P7 (copy), Signal2 (upval), FFlagAXTimeoutAcknowledgementGating (upval), Flag (upval), Callback (copy), fetchTimeoutDetails (upval), complete (copy), resolvePendingFetches (upval), MutedErrorFunction (upval), keepStatusWithError (copy)
-			local Result = FetchResult(p5)
+		Effect = SignalsModule.createEffect(function(p6)
+			-- upvalues: FetchResult (copy), HttpService (upval), extractTimeoutAction (upval), p5 (copy), Signal2 (upval), FFlagAXTimeoutAcknowledgementGating (upval), Flag (upval), Callback (copy), fetchTimeoutDetails (upval), complete (copy), resolvePendingFetches (upval), MutedErrorFunction (upval), keepStatusWithError (copy), settle (copy), isAcknowledged (upval)
+			local Result = FetchResult(p6)
 			
 			if Result.status == "Success" then
 				local Body = Result.response.Body
@@ -290,23 +288,23 @@ return function()
 				end)
 				
 				if Success and Result1 then
-					local ExtractTimeoutActionResult = extractTimeoutAction(Result1, P7)
+					local ExtractTimeoutActionResult = extractTimeoutAction(Result1, p5)
 					local HasExtractTimeoutActionResult = ExtractTimeoutActionResult ~= nil
 					local Access = nil
 					
 					if Result1.features then
-						for _, feature in Result1.features do
-							if feature.featureName == P7 then
-								Access = feature.access
+						for _, Feature in Result1.features do
+							if Feature.featureName == p5 then
+								Access = Feature.access
 								break
 							end
 						end
 					end
-					local config = {
+					local Data = {
 						details = nil,
 						error = nil,
 						isTimedOut = HasExtractTimeoutActionResult,
-						featureName = P7,
+						featureName = p5,
 						access = Access,
 						timeoutAction = ExtractTimeoutActionResult
 					}
@@ -320,14 +318,14 @@ return function()
 							
 							if ExtractTimeoutActionResult.acknowledgeable == true then
 								local AcknowledgedTime: string = ExtractTimeoutActionResult.acknowledgedTime
-								RequiresAcknowledgement = not (AcknowledgedTime ~= nil and (AcknowledgedTime ~= "" and string.sub(AcknowledgedTime, 1, 5) ~= "0001-"))
+								RequiresAcknowledgement = not isAcknowledged(AcknowledgedTime)
 							end
 						end
 					else
 						RequiresAcknowledgement = nil
 					end
-					config.requiresAcknowledgement = RequiresAcknowledgement
-					Signal2(config)
+					Data.requiresAcknowledgement = RequiresAcknowledgement
+					Signal2(Data)
 					Flag = false
 					
 					if FFlagAXTimeoutAcknowledgementGating and Callback then
@@ -335,12 +333,8 @@ return function()
 					end
 					if HasExtractTimeoutActionResult and ExtractTimeoutActionResult then
 						fetchTimeoutDetails(ExtractTimeoutActionResult.featureVector or "avatar_change", complete)
-						
-						return
 					else
-						resolvePendingFetches()
-						
-						return
+						complete()
 					end
 				else
 					MutedErrorFunction("Failed to decode timeout status JSON response")
@@ -352,21 +346,17 @@ return function()
 							timeoutAction = nil,
 							details = nil,
 							error = "Failed to decode timeout status",
-							featureName = P7
+							featureName = p5
 						})
 						Flag = false
-						resolvePendingFetches()
+						complete()
 						
 						return
 					end
 					keepStatusWithError("Failed to decode timeout status")
 					Flag = false
-					resolvePendingFetches()
-					
-					if Callback then
-						Callback(false)
-					end
-					return
+					complete()
+					settle(false)
 				end
 			elseif Result.status == "Failed" then
 				MutedErrorFunction("Failed to fetch timeout status")
@@ -374,12 +364,8 @@ return function()
 				if FFlagAXTimeoutAcknowledgementGating then
 					keepStatusWithError("Failed to fetch timeout status")
 					Flag = false
-					resolvePendingFetches()
-					
-					if Callback then
-						Callback(false)
-					end
-					return
+					complete()
+					settle(false)
 				else
 					Signal2({
 						isTimedOut = false,
@@ -387,63 +373,63 @@ return function()
 						timeoutAction = nil,
 						details = nil,
 						error = "Failed to fetch timeout status",
-						featureName = P7
+						featureName = p5
 					})
 					Flag = false
-					resolvePendingFetches()
+					complete()
 				end
 			end
 		end)
 	end
 	
-	local function fetchStatus(p5, p6)
+	local function fetchStatus(p6, p7)
 		-- upvalues: doFetchStatus (copy)
-		doFetchStatus(p5, p6)
+		doFetchStatus(p6, p7)
 	end
 	
-	local function fetchStatusAsync(p5, p6)
+	local function fetchStatusAsync(p6, p7)
 		-- upvalues: PromiseModule (upval), List (ref), doFetchStatus (copy)
-		return PromiseModule.new(function(p7)
-			-- upvalues: List (upval), doFetchStatus (upval), p5 (copy), p6 (copy)
-			table.insert(List, p7)
-			doFetchStatus(p5, p6)
+		return PromiseModule.new(function(p8)
+			-- upvalues: List (upval), doFetchStatus (upval), p6 (copy), p7 (copy)
+			table.insert(List, p8)
+			doFetchStatus(p6, p7)
 		end)
 	end
 	
-	Callback1 = function(FeatureName, p5)
+	Callback = function(FeatureName, p6)
 		-- upvalues: doFetchStatus (copy)
 		local Count = 3
 		
 		local function attempt()
-			-- upvalues: doFetchStatus (upval), FeatureName (copy), p5 (copy), Count (ref), attempt (copy)
-			doFetchStatus(FeatureName, p5, true, function(p6)
+			-- upvalues: doFetchStatus (upval), FeatureName (copy), p6 (copy), Count (ref), attempt (copy)
+			doFetchStatus(FeatureName, p6, true, function(p7)
 				-- upvalues: Count (upval), attempt (upval)
-				if not p6 and Count > 0 then
+				if not p7 and Count > 0 then
 					Count -= 1
 					task.defer(attempt)
 				end
 			end)
 		end
 		
-		doFetchStatus(FeatureName, p5, true, function(p6)
+		doFetchStatus(FeatureName, p6, true, function(p7)
 			-- upvalues: Count (ref), attempt (copy)
-			if not p6 and Count > 0 then
+			if not p7 and Count > 0 then
 				Count -= 1
 				task.defer(attempt)
 			end
 		end)
 	end
 	
-	local Computed = CreateComputedFunction(function(p5)
+	local Computed = CreateComputedFunction(function(p6)
 		-- upvalues: Signal (copy)
-		return Signal(p5).isTimedOut
+		return Signal(p6).isTimedOut
 	end)
-	local Computed1 = CreateComputedFunction(function(p5)
+	local Computed1 = CreateComputedFunction(function(p6)
 		-- upvalues: Signal (copy)
-		return Signal(p5).details
+		return Signal(p6).details
 	end)
 	
-	Callback = function()
+	Callback1 = function()
 		-- upvalues: Effect1 (ref), Effect (ref), Flag1 (ref), Flag (ref), Signal2 (copy), resolvePendingFetches (copy)
 		if Effect1 then
 			Effect1()
@@ -472,19 +458,19 @@ return function()
 		getTimeoutDetails = Computed1,
 		fetchStatus = fetchStatus,
 		fetchStatusAsync = fetchStatusAsync,
-		refreshStatus = Callback1,
-		setStatus = function(p5)
+		refreshStatus = Callback,
+		setStatus = function(p6)
 			-- upvalues: Signal2 (copy)
-			Signal2(p5)
+			Signal2(p6)
 		end,
-		clearStatus = Callback,
+		clearStatus = Callback1,
 		clearStatusIfServed = function(): boolean
-			-- upvalues: Signal (copy), getEndDateTime (upval), Callback (ref)
+			-- upvalues: Signal (copy), getEndDateTime (upval), Callback1 (ref)
 			local SignalResult = Signal(false)
 			local EndDateTime = getEndDateTime(SignalResult)
 			
-			if SignalResult.isTimedOut and EndDateTime and DateTime.now().UnixTimestampMillis >= EndDateTime.UnixTimestampMillis then
-				Callback()
+			if SignalResult.isTimedOut and EndDateTime and not (DateTime.now().UnixTimestampMillis < EndDateTime.UnixTimestampMillis) then
+				Callback1()
 				
 				return true
 			else

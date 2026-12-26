@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpService = game:GetService("HttpService")
 local PromiseModule = require(Parent.Promise)
@@ -10,7 +13,7 @@ local _ = require(DataHydration.DataHydrationTypes)
 local _ = require(script.Parent.MomentsStoreTypes)
 local FetchUserMomentsModule = require(script.Parent.Requests.fetchUserMoments)
 
-local function _(TargetUserId, p1)
+local function paramsKey(TargetUserId, p1)
 	-- upvalues: HttpService (copy)
 	return HttpService:JSONEncode({
 		targetUserId = TargetUserId,
@@ -21,7 +24,7 @@ end
 
 return function(p1)
 	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), PromiseModule (copy), HttpClientModule (copy), FetchUserMomentsModule (copy), HttpService (copy), SignalsModule (copy)
-	local P2 = p1 or {}
+	local p2 = p1 or {}
 	local T = {}
 	local AsPromiseResults = {}
 	local TargetUserIds = {}
@@ -29,15 +32,19 @@ return function(p1)
 		supportsMultiGet = false,
 		replaceItems = true,
 		cache = CreateDataCacheModule(),
-		fetchFn = function(p2, _)
-			-- upvalues: T (ref), PromiseModule (upval), HttpClientModule (upval), FetchUserMomentsModule (upval), P2 (copy)
-			local Entry = T[p2]
+		fetchFn = function(p3, _)
+			-- upvalues: T (ref), PromiseModule (upval), HttpClientModule (upval), FetchUserMomentsModule (upval), p2 (copy)
+			local Entry = T[p3]
 			
-			return if Entry == nil then PromiseModule.reject(`Missing user moments request params for {p2}`) else HttpClientModule.asPromise(FetchUserMomentsModule(Entry.targetUserId, Entry.cursor, P2.network))
+			if Entry == nil then
+				return PromiseModule.reject(`Missing user moments request params for {p3}`)
+			else
+				return HttpClientModule.asPromise(FetchUserMomentsModule(Entry.targetUserId, Entry.cursor, p2.network))
+			end
 		end
 	})
 	
-	local function _(TargetUserId, Cursor)
+	local function setParams(TargetUserId, Cursor) --[[ Line: 57 | Recovered 3 calls inlined by the compiler ]]
 		-- upvalues: HttpService (upval), T (ref)
 		local Json = HttpService:JSONEncode({
 			targetUserId = TargetUserId,
@@ -50,55 +57,37 @@ return function(p1)
 	end
 	
 	local function getCachedUserMoments(TargetUserId, Cursor)
-		-- upvalues: DataResolverModule (copy), HttpService (upval), T (ref)
+		-- upvalues: DataResolverModule (copy), HttpService (upval), T (ref), setParams (copy)
 		local GetCachedItemFunction = DataResolverModule.getCachedItem
-		local Json = HttpService:JSONEncode({
-			targetUserId = TargetUserId,
-			hasCursor = Cursor ~= nil,
-			cursor = Cursor or ""
-		})
-		T[Json] = { targetUserId = TargetUserId, cursor = Cursor }
 		
-		return GetCachedItemFunction(Json)
+		return GetCachedItemFunction(setParams(TargetUserId, Cursor))
 	end
 	
 	local function fetchUserMomentsItem(TargetUserId, Cursor)
-		-- upvalues: DataResolverModule (copy), HttpService (upval), T (ref)
+		-- upvalues: DataResolverModule (copy), HttpService (upval), T (ref), setParams (copy)
 		local FetchItemFunction = DataResolverModule.fetchItem
-		local Json = HttpService:JSONEncode({
-			targetUserId = TargetUserId,
-			hasCursor = Cursor ~= nil,
-			cursor = Cursor or ""
-		})
-		T[Json] = { targetUserId = TargetUserId, cursor = Cursor }
 		
-		return FetchItemFunction(Json)
+		return FetchItemFunction(setParams(TargetUserId, Cursor))
 	end
 	
 	local function getAndFetchUserMoments(TargetUserId, Cursor)
-		-- upvalues: DataResolverModule (copy), HttpService (upval), T (ref)
+		-- upvalues: DataResolverModule (copy), HttpService (upval), T (ref), setParams (copy)
 		local GetAndFetchItemFunction = DataResolverModule.getAndFetchItem
-		local Json = HttpService:JSONEncode({
-			targetUserId = TargetUserId,
-			hasCursor = Cursor ~= nil,
-			cursor = Cursor or ""
-		})
-		T[Json] = { targetUserId = TargetUserId, cursor = Cursor }
 		
-		return GetAndFetchItemFunction(Json)
+		return GetAndFetchItemFunction(setParams(TargetUserId, Cursor))
 	end
 	
-	local function getUserMoments(TargetUserId, p3)
-		-- upvalues: HttpService (upval), AsPromiseResults (ref), HttpClientModule (upval), FetchUserMomentsModule (upval), P2 (copy), TargetUserIds (ref)
+	local function getUserMoments(TargetUserId, p4)
+		-- upvalues: HttpService (upval), AsPromiseResults (ref), HttpClientModule (upval), FetchUserMomentsModule (upval), p2 (copy), TargetUserIds (ref)
 		local Json = HttpService:JSONEncode({
 			targetUserId = TargetUserId,
-			hasCursor = p3 ~= nil,
-			cursor = p3 or ""
+			hasCursor = p4 ~= nil,
+			cursor = p4 or ""
 		})
 		local AsPromiseResult = AsPromiseResults[Json]
 		
 		if AsPromiseResult == nil then
-			local AsPromiseResult1 = HttpClientModule.asPromise(FetchUserMomentsModule(TargetUserId, p3, P2.network))
+			local AsPromiseResult1 = HttpClientModule.asPromise(FetchUserMomentsModule(TargetUserId, p4, p2.network))
 			AsPromiseResults[Json] = AsPromiseResult1
 			TargetUserIds[Json] = TargetUserId
 			AsPromiseResult1:catch(function()
@@ -113,9 +102,9 @@ return function(p1)
 		end
 	end
 	
-	local function getFreshUserMoments(p3, p4)
-		-- upvalues: HttpClientModule (upval), FetchUserMomentsModule (upval), P2 (copy)
-		return HttpClientModule.asPromise(FetchUserMomentsModule(p3, p4, P2.network))
+	local function getFreshUserMoments(p4, p5)
+		-- upvalues: HttpClientModule (upval), FetchUserMomentsModule (upval), p2 (copy)
+		return HttpClientModule.asPromise(FetchUserMomentsModule(p4, p5, p2.network))
 	end
 	
 	local Signal, Signal2 = SignalsModule.createSignal(0)
@@ -127,19 +116,19 @@ return function(p1)
 		getCachedUserMoments = getCachedUserMoments,
 		fetchUserMoments = fetchUserMomentsItem,
 		getAndFetchUserMoments = getAndFetchUserMoments,
-		evictUserMoments = function(p3)
+		evictUserMoments = function(p4)
 			-- upvalues: TargetUserIds (ref), AsPromiseResults (ref)
-			for i, targetUserId in TargetUserIds do
-				if targetUserId == p3 then
+			for i, TargetUserId in TargetUserIds do
+				if TargetUserId == p4 then
 					AsPromiseResults[i] = nil
 					TargetUserIds[i] = nil
 				end
 			end
 		end,
-		invalidateUser = function(p4)
+		invalidateUser = function(p5)
 			-- upvalues: TargetUserIds (ref), AsPromiseResults (ref), Signal2 (copy), Signal (copy)
-			for i, targetUserId in TargetUserIds do
-				if targetUserId == p4 then
+			for i, TargetUserId in TargetUserIds do
+				if TargetUserId == p5 then
 					AsPromiseResults[i] = nil
 					TargetUserIds[i] = nil
 				end
@@ -164,9 +153,9 @@ return function(p1)
 			if Entry == nil then return end
 			local List = {}
 			
-			for _, value in Entry do
-				if value.moment.momentId ~= MomentId then
-					table.insert(List, value)
+			for _, Value in Entry do
+				if Value.moment.momentId ~= MomentId then
+					table.insert(List, Value)
 				end
 			end
 			Copy[Key] = if #List > 0 then List else nil
@@ -179,11 +168,11 @@ return function(p1)
 			local v1 = nil
 			local FeedItemId = PublishedMoment.recommendationMetadata.feedItemId
 			
-			for i, value in Tbl do
-				if value.moment.momentId == MomentId then
+			for i, Value in Tbl do
+				if Value.moment.momentId == MomentId then
 					v1 = i
-				elseif value.publishedMoment ~= nil then
-					local PublishedMoment1 = value.publishedMoment
+				elseif Value.publishedMoment ~= nil then
+					local PublishedMoment1 = Value.publishedMoment
 					
 					if PublishedMoment1.momentId == PublishedMoment.momentId or FeedItemId ~= nil and FeedItemId ~= "" and PublishedMoment1.recommendationMetadata.feedItemId == FeedItemId then
 						return false
@@ -210,12 +199,12 @@ return function(p1)
 			if SignalResultEntry == nil then
 				return false
 			end
-			for i, value in SignalResultEntry do
-				if value.moment.momentId == MomentId then
-					if value.publishedMoment == nil and value.status ~= "Moderated" then
+			for i, Value in SignalResultEntry do
+				if Value.moment.momentId == MomentId then
+					if Value.publishedMoment == nil and Value.status ~= "Moderated" then
 						local Copy = table.clone(Signal1(false))
 						local Copy1 = table.clone(SignalResultEntry)
-						local Copy2 = table.clone(value)
+						local Copy2 = table.clone(Value)
 						Copy2.status = Status
 						Copy1[i] = Copy2
 						Copy[Key] = Copy1
@@ -236,11 +225,11 @@ return function(p1)
 			if SignalResultEntry == nil then
 				return false
 			end
-			for i, value in SignalResultEntry do
-				if value.moment.momentId == MomentId then
+			for i, Value in SignalResultEntry do
+				if Value.moment.momentId == MomentId then
 					local Copy = table.clone(Signal1(false))
 					local Copy1 = table.clone(SignalResultEntry)
-					local Copy2 = table.clone(value)
+					local Copy2 = table.clone(Value)
 					Copy2.correlationId = CorrelationId
 					Copy1[i] = Copy2
 					Copy[Key] = Copy1

@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent
 local ReactModule = require(CorePackages.Packages.React)
@@ -51,15 +54,15 @@ local ItemSelectionStoreContext = AvatarExperienceInspectAndBuyModule.Contexts.I
 local Provider = ItemSelectionStoreContext.Provider
 local UseItemSelectionStoreFunction = ItemSelectionStoreContext.useItemSelectionStore
 
-local function v41(p1)
+local function getAssets(p1)
 	return p1.assets
 end
 
-local function v42(p1)
+local function getCollectibleResellableInstances(p1)
 	return p1.collectibleResellableInstances
 end
 
-local function v43(p1)
+local function getBundles(p1)
 	return p1.bundles
 end
 
@@ -88,8 +91,8 @@ local function useRefetchPlusExclusiveItemsOnSubscriptionChange(AssetsMap, Callb
 		if UseRefResult.current == UseSignalStateResult or AssetsMap == nil then return end
 		local List = {}
 		
-		for i, value in AssetsMap do
-			if value.isPlusExclusive then
+		for i, Value in AssetsMap do
+			if Value.isPlusExclusive then
 				table.insert(List, i)
 			end
 		end
@@ -102,14 +105,14 @@ local function useRefetchPlusExclusiveItemsOnSubscriptionChange(AssetsMap, Callb
 end
 
 local function InspectAndBuyBaseContainer(p1)
-	-- upvalues: UseViewBreakpointsFunction (copy), ConstantsModule (copy), UseTokensFunction (copy), UseDispatchFunction (copy), UseItemSelectionStoreFunction (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), v41 (copy), TutilsModule (copy), v42 (copy), v43 (copy), FFlagAXInspectAndBuyAvatarBackground (copy), useAvatarBackgroundImageUrl (copy), FFlagAXIaBPlusExclusiveUpsell (copy), useRefetchPlusExclusiveItemsOnSubscriptionChange (copy), ReactModule (copy), GuiService (copy), UpdateBulkPuchaseResultsModule (copy), ItemTypeEnum (copy), BuildBulkPurchaseAnalyticsPayloadFunction (copy), GetItemDetailsModule (copy), GetFavoriteForAssetModule (copy), GetProductInfoModule (copy), FFlagAXEnableBatchItemDetailsFetchV2 (copy), GetFavoriteForBundleModule (copy), DeleteFavoriteForAssetModule (copy), CreateFavoriteForAssetModule (copy), DeleteFavoriteForBundleModule (copy), CreateFavoriteForBundleModule (copy), OpenOverlayModule (copy), OverlayModule (copy), PromptPurchaseModule (copy), ApplyTryOnItemToHumanoidDescriptionFunction (copy), AvatarViewportModule (copy), EnableAvatarViewportAutoRotation (copy), AXViewportCameraFieldOfView (copy), UseResponsivePanelLayoutPropsFunction (copy), UseUnifiedEventListenerInExperienceFunction (copy), FFlagAXEnableInspectAndBuyFocusNavigation (copy), UseInspectAndBuyFocusNavigationFunction (copy), FoundationModule (copy), ThemeModule (copy), ResponsivePanelLayout (copy), OverlayModule1 (copy), PopoverFocusRestorationContext (copy)
+	-- upvalues: UseViewBreakpointsFunction (copy), ConstantsModule (copy), UseTokensFunction (copy), UseDispatchFunction (copy), UseItemSelectionStoreFunction (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), getAssets (copy), TutilsModule (copy), getCollectibleResellableInstances (copy), getBundles (copy), FFlagAXInspectAndBuyAvatarBackground (copy), useAvatarBackgroundImageUrl (copy), FFlagAXIaBPlusExclusiveUpsell (copy), useRefetchPlusExclusiveItemsOnSubscriptionChange (copy), ReactModule (copy), GuiService (copy), UpdateBulkPuchaseResultsModule (copy), ItemTypeEnum (copy), BuildBulkPurchaseAnalyticsPayloadFunction (copy), GetItemDetailsModule (copy), GetFavoriteForAssetModule (copy), GetProductInfoModule (copy), FFlagAXEnableBatchItemDetailsFetchV2 (copy), GetFavoriteForBundleModule (copy), DeleteFavoriteForAssetModule (copy), CreateFavoriteForAssetModule (copy), DeleteFavoriteForBundleModule (copy), CreateFavoriteForBundleModule (copy), OpenOverlayModule (copy), OverlayModule (copy), PromptPurchaseModule (copy), ApplyTryOnItemToHumanoidDescriptionFunction (copy), AvatarViewportModule (copy), EnableAvatarViewportAutoRotation (copy), AXViewportCameraFieldOfView (copy), UseResponsivePanelLayoutPropsFunction (copy), UseUnifiedEventListenerInExperienceFunction (copy), FFlagAXEnableInspectAndBuyFocusNavigation (copy), UseInspectAndBuyFocusNavigationFunction (copy), FoundationModule (copy), ThemeModule (copy), ResponsivePanelLayout (copy), OverlayModule1 (copy), PopoverFocusRestorationContext (copy)
 	local UseViewBreakpointsResult = UseViewBreakpointsFunction(ConstantsModule.TopBarHeight)
 	local UseTokensResult = UseTokensFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseSignalStateResult = UseSignalStateFunction(UseItemSelectionStoreFunction().getItemDataMap)
-	local UseSelectorResult = UseSelectorFunction(v41, TutilsModule.deepEqual)
-	local UseSelectorResult1 = UseSelectorFunction(v42, TutilsModule.deepEqual)
-	local UseSelectorResult2 = UseSelectorFunction(v43, TutilsModule.deepEqual)
+	local UseSelectorResult = UseSelectorFunction(getAssets, TutilsModule.deepEqual)
+	local UseSelectorResult1 = UseSelectorFunction(getCollectibleResellableInstances, TutilsModule.deepEqual)
+	local UseSelectorResult2 = UseSelectorFunction(getBundles, TutilsModule.deepEqual)
 	local UseAvatarBackgroundImageUrlResult = if FFlagAXInspectAndBuyAvatarBackground then useAvatarBackgroundImageUrl(p1.playerId) else nil
 	
 	if FFlagAXIaBPlusExclusiveUpsell then
@@ -124,10 +127,10 @@ local function InspectAndBuyBaseContainer(p1)
 			-- upvalues: UseDispatchResult (copy), UpdateBulkPuchaseResultsModule (upval), ItemTypeEnum (upval), UseSignalStateResult (copy), BuildBulkPurchaseAnalyticsPayloadFunction (upval), UseSelectorResult (copy), UseSelectorResult2 (copy), UseSelectorResult1 (copy), p1 (copy), GetItemDetailsModule (upval)
 			UseDispatchResult(UpdateBulkPuchaseResultsModule(p2))
 			
-			for _, item in p2.Items do
-				if item.status == Enum.MarketplaceItemPurchaseStatus.Success then
-					local IsTypeMatch = item.type == Enum.MarketplaceProductType.AvatarAsset
-					local Id = item.id
+			for _, Item in p2.Items do
+				if Item.status == Enum.MarketplaceItemPurchaseStatus.Success then
+					local IsTypeMatch = Item.type == Enum.MarketplaceProductType.AvatarAsset
+					local Id = Item.id
 					local Asset = if IsTypeMatch then Enum.AvatarItemType.Asset else Enum.AvatarItemType.Bundle
 					local Asset1 = if IsTypeMatch then ItemTypeEnum.Asset else ItemTypeEnum.Bundle
 					local BulkPurchaseAnalyticsPayload = BuildBulkPurchaseAnalyticsPayloadFunction({
@@ -157,8 +160,6 @@ local function InspectAndBuyBaseContainer(p1)
 				
 				if FFlagAXEnableBatchItemDetailsFetchV2 then
 					UseDispatchResult(GetItemDetailsModule(p3.id, Enum.AvatarItemType.Asset))
-					
-					return
 				end
 			elseif p3.itemType == ItemTypeEnum.Bundle then
 				UseDispatchResult(GetFavoriteForBundleModule(p3.id))
@@ -169,12 +170,8 @@ local function InspectAndBuyBaseContainer(p1)
 			if p3.itemType == ItemTypeEnum.Asset then
 				if p4 then
 					UseDispatchResult(DeleteFavoriteForAssetModule(p3.id))
-					
-					return
 				else
 					UseDispatchResult(CreateFavoriteForAssetModule(p3.id))
-					
-					return
 				end
 			elseif p3.itemType == ItemTypeEnum.Bundle then
 				if p4 then

@@ -1,4 +1,7 @@
-﻿local _ = require(script:FindFirstAncestor("InExperienceShop").Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local _ = require(script:FindFirstAncestor("InExperienceShop").Types)
 local _ = require(script.Parent.multiGetProductInfo)
 local ShopItemMappingModule = require(script.Parent.shopItemMapping)
 local MakeRequestKeyFunction = ShopItemMappingModule.makeRequestKey
@@ -31,29 +34,24 @@ return {
 	buildRequestsFromSections = function(List)
 		-- upvalues: MakeRequestKeyFunction (copy)
 		local List1 = {}
-		local t = {}
+		local T = {}
 		
-		for _, value in ipairs(List) do
-			for _, item in ipairs(value.items) do
-				local ItemType = item.itemType
+		for _, Value in ipairs(List) do
+			for _, Item in ipairs(Value.items) do
+				local ItemType = Item.itemType
 				local Product = if ItemType == "Product" then Enum.InfoType.Product elseif ItemType == "GamePass" then Enum.InfoType.GamePass else nil
-				local NoProduct = Product == nil
-				local Number = nil
 				
-				if not NoProduct then
-					Number = tonumber(item.id)
-					NoProduct = Number == nil
-				end
-				local Entry = NoProduct
-				local RequestKey = nil
-				
-				if not Entry then
-					RequestKey = MakeRequestKeyFunction(Number, Product)
-					Entry = t[RequestKey]
-				end
-				if not Entry then
-					t[RequestKey] = true
-					table.insert(List1, { id = Number, infoType = Product })
+				if Product ~= nil then
+					local Number: number? = tonumber(Item.id)
+					
+					if Number ~= nil then
+						local RequestKey = MakeRequestKeyFunction(Number, Product)
+						
+						if not T[RequestKey] then
+							T[RequestKey] = true
+							table.insert(List1, { id = Number, infoType = Product })
+						end
+					end
 				end
 			end
 		end
@@ -61,17 +59,17 @@ return {
 	end,
 	appendFailedItemRequests = function(List, List1)
 		-- upvalues: MakeRequestKeyFunction (copy)
-		local t = {}
+		local T = {}
 		
-		for _, value in ipairs(List) do
-			t[MakeRequestKeyFunction(value.id, value.infoType)] = true
+		for _, Value in ipairs(List) do
+			T[MakeRequestKeyFunction(Value.id, Value.infoType)] = true
 		end
-		for _, value1 in ipairs(List1) do
-			local RequestKey = MakeRequestKeyFunction(value1.id, value1.infoType)
+		for _, Value1 in ipairs(List1) do
+			local RequestKey = MakeRequestKeyFunction(Value1.id, Value1.infoType)
 			
-			if not t[RequestKey] then
-				t[RequestKey] = true
-				table.insert(List, { id = value1.id, infoType = value1.infoType })
+			if not T[RequestKey] then
+				T[RequestKey] = true
+				table.insert(List, { id = Value1.id, infoType = Value1.infoType })
 			end
 		end
 		return List
@@ -79,48 +77,48 @@ return {
 	refreshShopItemFromProductInfo = refreshShopItemFromProductInfo,
 	mergeProductInfoIntoSections = function(List, List1)
 		-- upvalues: MakeRequestKeyFunction (copy), refreshShopItemFromProductInfo (copy)
-		local t = {}
+		local T = {}
 		
-		for _, value in ipairs(List1) do
-			t[MakeRequestKeyFunction(value.request.id, value.request.infoType)] = value
+		for _, Value in ipairs(List1) do
+			T[MakeRequestKeyFunction(Value.request.id, Value.request.infoType)] = Value
 		end
 		local Buffer = table.create(#List)
 		
-		for i, value1 in ipairs(List) do
+		for i, Value1 in ipairs(List) do
 			local Items = nil
 			
-			for i1, item in ipairs(value1.items) do
-				local ItemType = item.itemType
+			for i1, Item in ipairs(Value1.items) do
+				local ItemType = Item.itemType
 				local Product = if ItemType == "Product" then Enum.InfoType.Product elseif ItemType == "GamePass" then Enum.InfoType.GamePass else nil
-				local Number: number? = tonumber(item.id)
-				local Entry = if Product ~= nil and Number ~= nil then t[MakeRequestKeyFunction(Number, Product)] else nil
+				local Number: number? = tonumber(Item.id)
+				local Entry = if Product ~= nil and Number ~= nil then T[MakeRequestKeyFunction(Number, Product)] else nil
 				
 				if Entry ~= nil and Entry.ok then
 					if Items == nil then
-						Items = table.create(#value1.items)
+						Items = table.create(#Value1.items)
 						
 						for i2 = 1, i1 - 1 do
-							Items[i2] = value1.items[i2]
+							Items[i2] = Value1.items[i2]
 						end
 					end
-					Items[i1] = refreshShopItemFromProductInfo(item, Entry.value)
+					Items[i1] = refreshShopItemFromProductInfo(Item, Entry.value)
 				elseif Items ~= nil then
-					Items[i1] = item
+					Items[i1] = Item
 				end
 			end
 			if Items == nil then
-				Buffer[i] = value1
+				Buffer[i] = Value1
 			else
 				Buffer[i] = {
-					id = value1.id,
-					name = value1.name,
+					id = Value1.id,
+					name = Value1.name,
 					items = Items,
-					categoryType = value1.categoryType,
-					stableCategoryId = value1.stableCategoryId,
-					categoryGroup = value1.categoryGroup,
-					paymentSessionId = value1.paymentSessionId,
-					bonusJwt = value1.bonusJwt,
-					robuxPackages = value1.robuxPackages
+					categoryType = Value1.categoryType,
+					stableCategoryId = Value1.stableCategoryId,
+					categoryGroup = Value1.categoryGroup,
+					paymentSessionId = Value1.paymentSessionId,
+					bonusJwt = Value1.bonusJwt,
+					robuxPackages = Value1.robuxPackages
 				}
 			end
 		end
@@ -128,74 +126,74 @@ return {
 	end,
 	insertRecoveredItemsIntoSections = function(List2, List3, List4)
 		-- upvalues: MakeRequestKeyFunction (copy), ToShopItemFunction (copy)
-		local t = {}
+		local T = {}
 		
-		for _, value in ipairs(List3) do
-			t[MakeRequestKeyFunction(value.request.id, value.request.infoType)] = value
+		for _, Value in ipairs(List3) do
+			T[MakeRequestKeyFunction(Value.request.id, Value.request.infoType)] = Value
 		end
-		local t1 = {}
+		local T1 = {}
 		local List5 = {}
 		
-		for i, value1 in ipairs(List4) do
-			local Entry = t[MakeRequestKeyFunction(value1.id, value1.infoType)]
+		for i, Value1 in ipairs(List4) do
+			local Entry = T[MakeRequestKeyFunction(Value1.id, Value1.infoType)]
 			
 			if Entry == nil or not Entry.ok then
-				table.insert(List5, value1)
+				table.insert(List5, Value1)
 			else
-				local List = t1[value1.sectionId]
+				local List1 = T1[Value1.sectionId]
 				
-				if List == nil then
-					List = {}
-					t1[value1.sectionId] = List
+				if List1 == nil then
+					List1 = {}
+					T1[Value1.sectionId] = List1
 				end
-				local ShopItem = ToShopItemFunction(Entry.value, value1.itemType, value1.id)
-				ShopItem.originalIndex = value1.originalIndex
-				table.insert(List, ShopItem)
+				local ShopItem = ToShopItemFunction(Entry.value, Value1.itemType, Value1.id)
+				ShopItem.originalIndex = Value1.originalIndex
+				table.insert(List1, ShopItem)
 			end
 		end
 		local Buffer = table.create(#List2)
 		
-		for i, value2 in ipairs(List2) do
-			local List1 = t1[value2.id]
+		for i, Value2 in ipairs(List2) do
+			local List = T1[Value2.id]
 			
-			if List1 == nil then
-				Buffer[i] = value2
+			if List == nil then
+				Buffer[i] = Value2
 				continue
 			end
-			table.sort(List1, function(A, B): boolean
+			table.sort(List, function(A, B): boolean
 				return (A.originalIndex or 0) < (B.originalIndex or 0)
 			end)
-			local Buffer1 = table.create(#value2.items + #List1)
-			local Count = 1
-			local Count1 = 1
-			while Count <= #value2.items or Count1 <= #List1 do
-				local Item = value2.items[Count]
-				local Entry = List1[Count1]
+			local Buffer1 = table.create(#Value2.items + #List)
+			local Index = 1
+			local Index1 = 1
+			while Index <= #Value2.items or Index1 <= #List do
+				local Item = Value2.items[Index]
+				local Item1 = List[Index1]
 				
-				if Entry == nil then
+				if Item1 == nil then
 					table.insert(Buffer1, Item)
-					Count += 1
+					Index += 1
 				elseif Item == nil then
-					table.insert(Buffer1, Entry)
-					Count1 += 1
-				elseif (Item.originalIndex or 0) <= (Entry.originalIndex or 0) then
+					table.insert(Buffer1, Item1)
+					Index1 += 1
+				elseif (Item.originalIndex or 0) <= (Item1.originalIndex or 0) then
 					table.insert(Buffer1, Item)
-					Count += 1
+					Index += 1
 				else
-					table.insert(Buffer1, Entry)
-					Count1 += 1
+					table.insert(Buffer1, Item1)
+					Index1 += 1
 				end
 			end
 			Buffer[i] = {
-				id = value2.id,
-				name = value2.name,
+				id = Value2.id,
+				name = Value2.name,
 				items = Buffer1,
-				categoryType = value2.categoryType,
-				stableCategoryId = value2.stableCategoryId,
-				categoryGroup = value2.categoryGroup,
-				paymentSessionId = value2.paymentSessionId,
-				bonusJwt = value2.bonusJwt,
-				robuxPackages = value2.robuxPackages
+				categoryType = Value2.categoryType,
+				stableCategoryId = Value2.stableCategoryId,
+				categoryGroup = Value2.categoryGroup,
+				paymentSessionId = Value2.paymentSessionId,
+				bonusJwt = Value2.bonusJwt,
+				robuxPackages = Value2.robuxPackages
 			}
 		end
 		return Buffer, List5

@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local SignalsModule = require(AvatarExperienceCommon.Parent.Signals)
 local ConstantsModule = require(AvatarExperienceCommon.Constants)
 local SafeAppStorageServiceModule = require(AvatarExperienceCommon.Lib.SafeAppStorageService)
@@ -7,20 +10,20 @@ local AXTooltipUseMemStorage = game:DefineFastFlag("AXTooltipUseMemStorage", fal
 local AXTooltipMaxNumberOfTimesSeen = game:DefineFastInt("AXTooltipMaxNumberOfTimesSeen", 2)
 
 local function deserializeSeenTooltips(Text: string)
-	local t = {}
+	local T = {}
 	
-	for _, value in Text:split(",") do
-		t[value] = if t[value] then t[value] + 1 else 1
+	for _, Value in Text:split(",") do
+		T[Value] = if T[Value] then T[Value] + 1 else 1
 	end
-	return t
+	return T
 end
 
 local function serializeSeenTooltips(AXTooltipMaxNumberOfTimesSeens): string
 	-- upvalues: AXTooltipMaxNumberOfTimesSeen (copy)
 	local List = {}
 	
-	for i, aXTooltipMaxNumberOfTimesSeen in AXTooltipMaxNumberOfTimesSeens do
-		for _ = 1, math.min(AXTooltipMaxNumberOfTimesSeen, aXTooltipMaxNumberOfTimesSeen) do
+	for i, AXTooltipMaxNumberOfTimesSeen1 in AXTooltipMaxNumberOfTimesSeens do
+		for _ = 1, math.min(AXTooltipMaxNumberOfTimesSeen, AXTooltipMaxNumberOfTimesSeen1) do
 			table.insert(List, i)
 		end
 	end
@@ -31,33 +34,33 @@ return function()
 	-- upvalues: AXTooltipAllowedTooltips (copy), SafeAppStorageServiceModule (copy), ConstantsModule (copy), AXTooltipUseMemStorage (copy), deserializeSeenTooltips (copy), AXTooltipMaxNumberOfTimesSeen (copy), serializeSeenTooltips (copy), SignalsModule (copy)
 	local v1 = AXTooltipAllowedTooltips:split(",")
 	local DeserializeSeenTooltipsResult = deserializeSeenTooltips((SafeAppStorageServiceModule.getItem(ConstantsModule.AX_TOOLTIP_STORAGE_KEY, AXTooltipUseMemStorage)))
-	local t = {}
-	local t1 = {}
+	local T = {}
+	local T1 = {}
 	
-	for _, value in v1 do
-		local DeserializeSeenTooltipsResultEntry = DeserializeSeenTooltipsResult[value] or 0
+	for _, Value in v1 do
+		local DeserializeSeenTooltipsResultEntry = DeserializeSeenTooltipsResult[Value] or 0
 		
 		if DeserializeSeenTooltipsResultEntry < AXTooltipMaxNumberOfTimesSeen then
-			t[value] = true
+			T[Value] = true
 		end
-		t1[value] = DeserializeSeenTooltipsResultEntry
+		T1[Value] = DeserializeSeenTooltipsResultEntry
 	end
-	SafeAppStorageServiceModule.setItem(ConstantsModule.AX_TOOLTIP_STORAGE_KEY, serializeSeenTooltips(t1), AXTooltipUseMemStorage)
+	SafeAppStorageServiceModule.setItem(ConstantsModule.AX_TOOLTIP_STORAGE_KEY, serializeSeenTooltips(T1), AXTooltipUseMemStorage)
 	SafeAppStorageServiceModule.flush()
-	local Signal, Signal2 = SignalsModule.createSignal(t)
-	local Signal1, Signal2_1 = SignalsModule.createSignal(t1)
-	local t2 = {}
+	local Signal, Signal2 = SignalsModule.createSignal(T)
+	local Signal1, Signal2_1 = SignalsModule.createSignal(T1)
+	local T2 = {}
 	
 	return {
 		getIsTooltipAllowedToBeShown = function(Key)
-			-- upvalues: t2 (copy), SignalsModule (upval), Signal (copy)
-			if t2[Key] == nil then
-				t2[Key] = SignalsModule.createComputed(function(p1): boolean
+			-- upvalues: T2 (copy), SignalsModule (upval), Signal (copy)
+			if T2[Key] == nil then
+				T2[Key] = SignalsModule.createComputed(function(p1): boolean
 					-- upvalues: Signal (upval), Key (copy)
 					return Signal(p1)[Key] == true
 				end)
 			end
-			return t2[Key]
+			return T2[Key]
 		end,
 		dismissTooltip = function(Key, p1)
 			-- upvalues: Signal (copy), Signal2 (copy), Signal1 (copy), AXTooltipMaxNumberOfTimesSeen (upval), SafeAppStorageServiceModule (upval), ConstantsModule (upval), serializeSeenTooltips (upval), AXTooltipUseMemStorage (upval), Signal2_1 (copy)
@@ -69,10 +72,10 @@ return function()
 			local SignalResult = Signal1(false)
 			local SignalResultEntry = SignalResult[Key] or 0
 			
-			if p1 and AXTooltipMaxNumberOfTimesSeen > SignalResultEntry then
-				SignalResult[Key] = SignalResultEntry + 1
-			else
+			if not p1 or AXTooltipMaxNumberOfTimesSeen <= SignalResultEntry then
 				SignalResult[Key] = AXTooltipMaxNumberOfTimesSeen
+			else
+				SignalResult[Key] = SignalResultEntry + 1
 			end
 			SafeAppStorageServiceModule.setItem(ConstantsModule.AX_TOOLTIP_STORAGE_KEY, serializeSeenTooltips(SignalResult), AXTooltipUseMemStorage)
 			SafeAppStorageServiceModule.flush()

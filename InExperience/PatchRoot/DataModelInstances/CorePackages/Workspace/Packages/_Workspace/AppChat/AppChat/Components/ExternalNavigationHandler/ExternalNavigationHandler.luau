@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local ReactModule = require(Parent.React)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local MemoFunction = ReactModule.memo
@@ -8,7 +11,7 @@ local UsePreviousFunction = RoactUtilsModule.Hooks.usePrevious
 
 function ExternalNavigationHandler(p1)
 	-- upvalues: UseRefFunction (copy), UseEffectFunction (copy), UsePreviousFunction (copy)
-	local function _()
+	local function v3() --[[ Line: 25 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: p1 (copy)
 		return p1.requestId ~= p1.completedRequestId and p1.screen
 	end
@@ -32,8 +35,8 @@ function ExternalNavigationHandler(p1)
 	end
 	
 	UseEffectFunction(function()
-		-- upvalues: p1 (copy), v5 (copy)
-		if p1.requestId ~= p1.completedRequestId and p1.screen then
+		-- upvalues: p1 (copy), v5 (copy), v3 (copy)
+		if v3() then
 			v5()
 		end
 	end, { p1.requestId, p1.completedRequestId, p1.screen })
@@ -43,13 +46,13 @@ function ExternalNavigationHandler(p1)
 		assert(UseRefResult.current, "Queue for ExternalNavigationHandler can't be nil")
 		
 		if UsePreviousResult == nil then return end
-		for i, value in pairs(UseRefResult.current) do
+		for i, Value in pairs(UseRefResult.current) do
 			assert(UsePreviousResult, "")
 			local NavigationByScreenEntry: (any) -> () = p1.navigationByScreen[i]
 			
 			if UsePreviousResult[i] ~= NavigationByScreenEntry and NavigationByScreenEntry then
-				for _, value1 in ipairs(value) do
-					NavigationByScreenEntry(value1)
+				for _, Value1 in ipairs(Value) do
+					NavigationByScreenEntry(Value1)
 				end
 				UseRefResult.current[i] = nil
 			end

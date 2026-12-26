@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local CatalogNetworkingModule = require(Parent.CatalogNetworking)
@@ -13,19 +16,19 @@ local FFlagProfileUnifiedPurchaseLoggingModule = require(ProfilePlatform.Flags.F
 
 local function buildEquippableAssets(PurchasedWearIds, OwnedAssetIds, WearTypeMap)
 	local List = {}
-	local t = {}
+	local T = {}
 	
 	local function append(List1)
-		-- upvalues: t (copy), WearTypeMap (copy), List (copy)
-		for _, value in List1 do
-			if not t[value] then
-				local WearType = WearTypeMap[value]
+		-- upvalues: T (copy), WearTypeMap (copy), List (copy)
+		for _, Value in List1 do
+			if not T[Value] then
+				local WearType = WearTypeMap[Value]
 				
 				if WearType then
-					t[value] = true
+					T[Value] = true
 					table.insert(List, {
 						assetTypeId = tostring(WearType),
-						assetId = tostring(value)
+						assetId = tostring(Value)
 					})
 				end
 			end
@@ -43,16 +46,16 @@ local function parseLineItems(LineItems)
 	local List1 = {}
 	local Count = 0
 	
-	for _, lineItem in LineItems do
-		if lineItem.status ~= "SUCCEEDED" then
+	for _, LineItem in LineItems do
+		if LineItem.status ~= "SUCCEEDED" then
 			Count += 1
 			continue
 		end
-		if lineItem.bundleId then
-			table.insert(List1, (tostring(lineItem.bundleId)))
-			table.insert(List, (tostring(lineItem.bundleId)))
-		elseif lineItem.assetId then
-			table.insert(List, (tostring(lineItem.assetId)))
+		if LineItem.bundleId then
+			table.insert(List1, (tostring(LineItem.bundleId)))
+			table.insert(List, (tostring(LineItem.bundleId)))
+		elseif LineItem.assetId then
+			table.insert(List, (tostring(LineItem.assetId)))
 		end
 	end
 	return List, List1, Count
@@ -63,29 +66,29 @@ local function buildPurchasedItems(LineItems, PurchasedItems)
 	local ItemSubTypes = {}
 	
 	if PurchasedItems then
-		for _, purchasedItem in PurchasedItems do
-			if purchasedItem.itemSubType then
-				ItemSubTypes[purchasedItem.itemId] = purchasedItem.itemSubType
+		for _, PurchasedItem in PurchasedItems do
+			if PurchasedItem.itemSubType then
+				ItemSubTypes[PurchasedItem.itemId] = PurchasedItem.itemSubType
 			end
 		end
 	end
-	local List = {}
+	local ItemInfos = {}
 	
-	for _, lineItem in LineItems do
-		if lineItem.status == "SUCCEEDED" then
-			local Text = if lineItem.bundleId then tostring(lineItem.bundleId) elseif lineItem.assetId then tostring(lineItem.assetId) else nil
+	for _, LineItem in LineItems do
+		if LineItem.status == "SUCCEEDED" then
+			local Text = if LineItem.bundleId then tostring(LineItem.bundleId) elseif LineItem.assetId then tostring(LineItem.assetId) else nil
 			
 			if Text then
-				table.insert(List, {
+				table.insert(ItemInfos, {
 					itemId = Text,
-					itemType = if lineItem.bundleId then EnumsModule.ItemTypes.Bundle else EnumsModule.ItemTypes.Asset,
+					itemType = if LineItem.bundleId then EnumsModule.ItemTypes.Bundle else EnumsModule.ItemTypes.Asset,
 					itemSubType = ItemSubTypes[Text],
-					priceInRobux = lineItem.agreedPriceRobux
+					priceInRobux = LineItem.agreedPriceRobux
 				})
 			end
 		end
 	end
-	return List
+	return ItemInfos
 end
 
 return function(p1)

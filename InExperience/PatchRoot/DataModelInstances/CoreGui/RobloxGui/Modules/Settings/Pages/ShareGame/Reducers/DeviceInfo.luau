@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local ShareGame = game:GetService("CoreGui").RobloxGui.Modules.Settings.Pages.ShareGame
 local Immutable = require(CorePackages.Workspace.Packages.AppCommonLib).Immutable
 local ConstantsModule = require(ShareGame.Constants)
@@ -8,24 +11,24 @@ local SetIsSmallTouchScreenModule = require(ShareGame.Actions.SetIsSmallTouchScr
 
 return function(p1, p2)
 	-- upvalues: ConstantsModule (copy), SetDeviceOrientation (copy), Immutable (copy), SetDeviceLayoutModule (copy), SetIsSmallTouchScreenModule (copy)
-	local P0 = p1 or {
+	local p3 = p1 or {
 		IsSmallTouchScreen = false,
 		DeviceLayout = ConstantsModule.DeviceLayout.DESKTOP,
 		DeviceOrientation = ConstantsModule.DeviceOrientation.INVALID
 	}
 	
 	if p2.type == SetDeviceOrientation.name then
-		P0 = Immutable.Set(P0, "DeviceOrientation", p2.deviceOrientation)
+		p3 = Immutable.Set(p3, "DeviceOrientation", p2.deviceOrientation)
 		
-		return P0
+		return p3
 	end
 	if p2.type == SetDeviceLayoutModule.name then
-		P0 = Immutable.Set(P0, "DeviceLayout", p2.deviceLayout)
+		p3 = Immutable.Set(p3, "DeviceLayout", p2.deviceLayout)
 		
-		return P0
+		return p3
 	end
 	if p2.type == SetIsSmallTouchScreenModule.name then
-		P0 = Immutable.Set(P0, "IsSmallTouchScreen", p2.isSmallTouchScreen)
+		p3 = Immutable.Set(p3, "IsSmallTouchScreen", p2.isSmallTouchScreen)
 	end
-	return P0
+	return p3
 end

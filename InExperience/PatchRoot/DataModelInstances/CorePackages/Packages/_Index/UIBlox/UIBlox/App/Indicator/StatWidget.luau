@@ -1,4 +1,7 @@
-﻿local App = script:FindFirstAncestor("App")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local App = script:FindFirstAncestor("App")
 local Parent = App.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
@@ -10,7 +13,7 @@ local GetIconSizeModule = require(App.ImageSet.getIconSize)
 local Label = require(Parent.Core.ImageSet.ImageSetComponent).Label
 local GenericTextLabelModule = require(Parent.Core.Text.GenericTextLabel.GenericTextLabel)
 local UseStyleModule = require(Parent.Core.Style.useStyle)
-local config = {
+local ContainerInfo = {
 	containerPaddingLeft = 12,
 	containerPaddingRight = 12,
 	containerGap = 12,
@@ -19,9 +22,9 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: UseStyleModule (copy), CryoModule (copy), config (copy), ReactModule (copy), Label (copy), GenericTextLabelModule (copy)
+	-- upvalues: UseStyleModule (copy), CryoModule (copy), ContainerInfo (copy), ReactModule (copy), Label (copy), GenericTextLabelModule (copy)
 	local UseStyleModuleResult = UseStyleModule()
-	local JoinResult = CryoModule.Dictionary.join(config, p1.styleProps or {})
+	local JoinResult = CryoModule.Dictionary.join(ContainerInfo, p1.styleProps or {})
 	local ContainerGap = JoinResult.containerGap
 	local IconSize = JoinResult.iconSize
 	

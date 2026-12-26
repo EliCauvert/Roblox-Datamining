@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local CoreGui = game:GetService("CoreGui")
 local AppStorageService = game:GetService("AppStorageService")
@@ -12,15 +15,15 @@ local _ = require(CorePackages.Workspace.Packages.AppCommonLib).Signal
 local LuauPolyfillModule = require(CorePackages.Packages.LuauPolyfill)
 local ClearTimeoutFunction = LuauPolyfillModule.clearTimeout
 local SetTimeoutFunction = LuauPolyfillModule.setTimeout
-local config = {
+local Data = {
 	showDelay = 1000,
 	dismissDelay = 7000,
 	onDismissed = function(_, _) end
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), SetTimeoutFunction (copy), AppStorageService (copy), UseLocalizationFunction (copy), GuiService (copy), ClearTimeoutFunction (copy), WithTooltipFunction (copy), CoreGui (copy), TooltipOrientation (copy)
-	local UnionResult = CryoModule.Dictionary.union(config, p1)
+	-- upvalues: CryoModule (copy), Data (copy), ReactModule (copy), SetTimeoutFunction (copy), AppStorageService (copy), UseLocalizationFunction (copy), GuiService (copy), ClearTimeoutFunction (copy), WithTooltipFunction (copy), CoreGui (copy), TooltipOrientation (copy)
+	local UnionResult = CryoModule.Dictionary.union(Data, p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseRefResult = ReactModule.useRef(SetTimeoutFunction(function() end, UnionResult.showDelay))
@@ -73,11 +76,11 @@ return function(p1)
 		
 		return function()
 			-- upvalues: Connections (copy)
-			for _, connection in Connections do
-				if connection.disconnect then
-					connection:disconnect()
-				elseif connection.Disconnect then
-					connection:Disconnect()
+			for _, Connection in Connections do
+				if Connection.disconnect then
+					Connection:disconnect()
+				elseif Connection.Disconnect then
+					Connection:Disconnect()
 				end
 			end
 		end

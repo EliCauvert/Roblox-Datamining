@@ -1,19 +1,22 @@
-﻿local CornerPropertyModule = require(script:FindFirstAncestor("Foundation").Enums.CornerProperty)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local CornerPropertyModule = require(script:FindFirstAncestor("Foundation").Enums.CornerProperty)
 local _ = require(script.Parent.Types)
 local _UDim = UDim.new(0, 0)
-local list = {
+local List = {
 	CornerPropertyModule.TopLeft,
 	CornerPropertyModule.TopRight,
 	CornerPropertyModule.BottomRight,
 	CornerPropertyModule.BottomLeft
 }
-local config = {
+local Map = {
 	["top-left"] = CornerPropertyModule.TopLeft,
 	["top-right"] = CornerPropertyModule.TopRight,
 	["bottom-right"] = CornerPropertyModule.BottomRight,
 	["bottom-left"] = CornerPropertyModule.BottomLeft
 }
-local config1 = {
+local Data = {
 	top = {
 		CornerPropertyModule.TopLeft,
 		CornerPropertyModule.TopRight
@@ -32,94 +35,64 @@ local config1 = {
 	}
 }
 
-local function _(p1, List)
-	local t = {}
+local function cornerProperties(CornerValue, List) --[[ Line: 44 | Recovered 6 calls inlined by the compiler ]]
+	local T = {}
 	
-	for _, value in List do
-		t[value] = p1
+	for _, Value in List do
+		T[Value] = CornerValue
 	end
-	return t
+	return T
 end
 
-local _ = function(Tag)
-	-- upvalues: _UDim (copy), list (copy)
-	local config = { pseudo = "UICorner", priority = 0, tag = Tag }
-	local Properties = {}
+local function zeroedBaseline(Tag)
+	-- upvalues: _UDim (copy), List (copy), cornerProperties (copy)
+	local Data = { pseudo = "UICorner", priority = 0, tag = Tag }
+	Data.properties = cornerProperties(_UDim, List)
 	
-	for _, value in list do
-		Properties[value] = _UDim
-	end
-	config.properties = Properties
-	
-	return config
+	return Data
 end
 
-return function(List, Callback)
-	-- upvalues: list (copy), config1 (copy), _UDim (copy), config (copy)
-	local List1 = {}
+return function(List1, Callback)
+	-- upvalues: List (copy), Data (copy), _UDim (copy), Map (copy), cornerProperties (copy)
+	local List2 = {}
 	
-	for _, value in List do
-		local CallbackResult = Callback(value)
+	for _, Value in List1 do
+		local CallbackResult = Callback(Value)
 		local CornerValue = CallbackResult.cornerValue
 		local Attributes = CallbackResult.attributes
-		local config2 = {
+		local Data1 = {
 			pseudo = "UICorner",
 			priority = 1,
-			tag = `radius-{value.name}`
+			tag = `radius-{Value.name}`
 		}
-		local Properties = {}
+		Data1.properties = cornerProperties(CornerValue, List)
+		Data1.attributes = Attributes
+		table.insert(List2, Data1)
 		
-		for _, value1 in list do
-			Properties[value1] = CornerValue
-		end
-		config2.properties = Properties
-		config2.attributes = Attributes
-		table.insert(List1, config2)
-		
-		for i, value2 in config1 do
-			local RadiusName: string = `radius-{i}-{value.name}`
-			local config3 = { pseudo = "UICorner", priority = 2, tag = RadiusName }
-			local Properties1 = {}
-			
-			for _, value3 in value2 do
-				Properties1[value3] = CornerValue
-			end
-			config3.properties = Properties1
-			config3.attributes = Attributes
+		for i, Entry in Data do
+			local RadiusName: string = `radius-{i}-{Value.name}`
+			local Data2 = { pseudo = "UICorner", priority = 2, tag = RadiusName }
+			Data2.properties = cornerProperties(CornerValue, Entry)
+			Data2.attributes = Attributes
 			local Children = {}
-			local config4 = { pseudo = "UICorner", priority = 0, tag = RadiusName }
-			local Properties2 = {}
-			
-			for _, value4 in list do
-				Properties2[value4] = _UDim
-			end
-			config4.properties = Properties2
-			Children[1] = config4
-			config3.children = Children
-			table.insert(List1, config3)
+			local Data3 = { pseudo = "UICorner", priority = 0, tag = RadiusName }
+			Data3.properties = cornerProperties(_UDim, List)
+			Children[1] = Data3
+			Data2.children = Children
+			table.insert(List2, Data2)
 		end
-		for i1, value5 in config do
-			local RadiusName: string = `radius-{i1}-{value.name}`
-			local config5 = { pseudo = "UICorner", priority = 3, tag = RadiusName }
-			local Properties3 = {}
-			
-			for _, value6 in { value5 } do
-				Properties3[value6] = CornerValue
-			end
-			config5.properties = Properties3
-			config5.attributes = Attributes
+		for i1, Value1 in Map do
+			local RadiusName: string = `radius-{i1}-{Value.name}`
+			local Data4 = { pseudo = "UICorner", priority = 3, tag = RadiusName }
+			Data4.properties = cornerProperties(CornerValue, { Value1 })
+			Data4.attributes = Attributes
 			local Children = {}
-			local config6 = { pseudo = "UICorner", priority = 0, tag = RadiusName }
-			local Properties4 = {}
-			
-			for _, value7 in list do
-				Properties4[value7] = _UDim
-			end
-			config6.properties = Properties4
-			Children[1] = config6
-			config5.children = Children
-			table.insert(List1, config5)
+			local Data5 = { pseudo = "UICorner", priority = 0, tag = RadiusName }
+			Data5.properties = cornerProperties(_UDim, List)
+			Children[1] = Data5
+			Data4.children = Children
+			table.insert(List2, Data4)
 		end
 	end
-	return List1
+	return List2
 end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local ExpChatSharedModule = require(Parent.ExpChatShared)
@@ -8,13 +11,13 @@ local UseChatWindowSettingsModule = require(Parent.ExpChatIntegration.useChatWin
 local FFlagFriendsChatAddTopBarDividerModule = require(script.Parent.Parent.Flags.FFlagFriendsChatAddTopBarDivider)
 local FriendsChatFacePileModule = require(script.Parent.FriendsChatFacePile)
 local ResolveFadeModule = require(script.Parent.Parent.Utils.resolveFade)
-local FFlagFriendsCallingClientGateDEV = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
+local FFlagFriendsCallingClientGateDev = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
 local FFlagFriendsCallingAlwaysShowCallButton = SharedFlagsModule.FFlagFriendsCallingAlwaysShowCallButton
 local FFlagFriendsCallingDebugTraceLuaModule = require(Parent.FriendsCalling.FFlagFriendsCallingDebugTraceLua)
 local FriendsCallingTelemetrySurfaceModule = require(Parent.FriendsCalling.FriendsCallingTelemetrySurface)
-local UseIsCallButtonEligibleModule = if FFlagFriendsCallingClientGateDEV then require(Parent.AppChat.useIsCallButtonEligible) else nil
-local UseIsCallButtonDisabledModule = if FFlagFriendsCallingClientGateDEV then require(Parent.FriendsCalling.useIsCallButtonDisabled) else nil
-local StartConversationCallModule = if FFlagFriendsCallingClientGateDEV then require(Parent.AppChat.startConversationCall) else nil
+local UseIsCallButtonEligibleModule = if FFlagFriendsCallingClientGateDev then require(Parent.AppChat.useIsCallButtonEligible) else nil
+local UseIsCallButtonDisabledModule = if FFlagFriendsCallingClientGateDev then require(Parent.FriendsCalling.useIsCallButtonDisabled) else nil
+local StartConversationCallModule = if FFlagFriendsCallingClientGateDev then require(Parent.AppChat.startConversationCall) else nil
 local FFlagFriendsCallingBugBashReportInChatModule = require(Parent.FriendsCalling.FFlagFriendsCallingBugBashReportInChat)
 local BugBashReportButtonModule = if FFlagFriendsCallingBugBashReportInChatModule then require(Parent.FriendsCalling.BugBashReportButton) else nil
 local View = FoundationModule.View
@@ -28,7 +31,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NewResult = ExpChatSharedModule.Logger:new(script.Name)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseChatWindowSettingsModule (copy), ReactModule (copy), UseInterpolatedClientSettingsModule (copy), NewResult (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonEligibleModule (copy), UseIsCallButtonDisabledModule (copy), StartConversationCallModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FFlagFriendsCallingAlwaysShowCallButton (copy), ResolveFadeModule (copy), View (copy), IconButton (copy), IconName (copy), ButtonVariant (copy), ButtonSize (copy), FriendsChatFacePileModule (copy), InputSize (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), BugBashReportButtonModule (copy), FFlagFriendsChatAddTopBarDividerModule (copy), Divider (copy)
+	-- upvalues: UseTokensFunction (copy), UseChatWindowSettingsModule (copy), ReactModule (copy), UseInterpolatedClientSettingsModule (copy), NewResult (copy), FFlagFriendsCallingClientGateDev (copy), UseIsCallButtonEligibleModule (copy), UseIsCallButtonDisabledModule (copy), StartConversationCallModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FFlagFriendsCallingAlwaysShowCallButton (copy), ResolveFadeModule (copy), View (copy), IconButton (copy), IconName (copy), ButtonVariant (copy), ButtonSize (copy), FriendsChatFacePileModule (copy), InputSize (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), BugBashReportButtonModule (copy), FFlagFriendsChatAddTopBarDividerModule (copy), Divider (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseChatWindowSettingsModuleResult = UseChatWindowSettingsModule()
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -71,17 +74,15 @@ return function(p1)
 		end
 	end, { p1.onAbsoluteSizeChanged })
 	local ConversationId = p1.conversationId
-	local UseIsCallButtonEligibleModuleResult = if FFlagFriendsCallingClientGateDEV and UseIsCallButtonEligibleModule then UseIsCallButtonEligibleModule(ConversationId) else false
-	local UseIsCallButtonDisabledModuleResult = if FFlagFriendsCallingClientGateDEV then UseIsCallButtonDisabledModule() else false
+	local UseIsCallButtonEligibleModuleResult = if FFlagFriendsCallingClientGateDev and UseIsCallButtonEligibleModule then UseIsCallButtonEligibleModule(ConversationId) else false
+	local UseIsCallButtonDisabledModuleResult = if FFlagFriendsCallingClientGateDev then UseIsCallButtonDisabledModule() else false
 	local UseResult1 = if StartConversationCallModule == nil then nil else ReactModule.useCallback(function()
 		-- upvalues: ConversationId (copy), StartConversationCallModule (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), FriendsCallingTelemetrySurfaceModule (upval)
 		if ConversationId ~= nil then
 			StartConversationCallModule(ConversationId, if FFlagFriendsCallingDebugTraceLuaModule then FriendsCallingTelemetrySurfaceModule.FriendsChatConversationHeaderBar else nil)
-			
-			return
 		end
 	end, { ConversationId })
-	local HasUseResult: boolean = FFlagFriendsCallingClientGateDEV and (ConversationId ~= nil and (if UseIsCallButtonEligibleModuleResult then UseResult1 ~= nil else FFlagFriendsCallingAlwaysShowCallButton and UseResult1 ~= nil))
+	local HasUseResult: boolean = FFlagFriendsCallingClientGateDev and (ConversationId ~= nil and (if UseIsCallButtonEligibleModuleResult then UseResult1 ~= nil else FFlagFriendsCallingAlwaysShowCallButton and UseResult1 ~= nil))
 	
 	return ReactModule.createElement("Frame", {
 		Name = "FriendsChatConversationHeaderBar",
@@ -130,7 +131,7 @@ return function(p1)
 						selectable = p1.onActivated ~= nil or nil
 					})
 				}),
-				CallButton = if FFlagFriendsCallingClientGateDEV and ConversationId and (UseIsCallButtonEligibleModuleResult or FFlagFriendsCallingAlwaysShowCallButton) and UseResult1 then ReactModule.createElement(IconButton, {
+				CallButton = if FFlagFriendsCallingClientGateDev and ConversationId and (UseIsCallButtonEligibleModuleResult or FFlagFriendsCallingAlwaysShowCallButton) and UseResult1 then ReactModule.createElement(IconButton, {
 					isCircular = true,
 					testId = "friends-chat-call-button",
 					LayoutOrder = 3,

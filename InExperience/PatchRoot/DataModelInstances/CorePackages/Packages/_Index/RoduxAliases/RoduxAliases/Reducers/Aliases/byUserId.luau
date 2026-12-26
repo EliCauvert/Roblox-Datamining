@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoduxModule = require(Parent1.Rodux)
 local LlamaModule = require(Parent1.llama)
@@ -8,63 +11,81 @@ local AliasRemovedModule = require(Actions.AliasRemoved)
 local ReceivedCanShowUserAliasModule = require(Actions.ReceivedCanShowUserAlias)
 local _ = require(Parent.RoduxAliasesTypes)
 
-local function addUserIdsToState(p1, TargetUserTags)
+local function addUserIdsToState(p1, TargetUserTags) --[[ Line: 17 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: LlamaModule (copy)
 	return LlamaModule.Dictionary.join(p1, TargetUserTags)
 end
 
 local function addUsersIdsToInternalState(p1, TargetUserTags)
-	-- upvalues: LlamaModule (copy)
-	return LlamaModule.Dictionary.join(p1, {
+	-- upvalues: LlamaModule (copy), addUserIdsToState (copy)
+	return addUserIdsToState(p1, {
 		_INTERNAL_HIDDEN_DATA = LlamaModule.Dictionary.join(p1._INTERNAL_HIDDEN_DATA, TargetUserTags)
 	})
 end
 
-local config = { ShowUserAlias = true }
+local Flags = { ShowUserAlias = true }
 
 return function(p1)
-	-- upvalues: RoduxModule (copy), config (copy), AliasUpdatedModule (copy), addUserIdsToState (copy), addUsersIdsToInternalState (copy), AliasRemovedModule (copy), LlamaModule (copy), ReceivedCanShowUserAliasModule (copy)
+	-- upvalues: RoduxModule (copy), Flags (copy), AliasUpdatedModule (copy), addUserIdsToState (copy), addUsersIdsToInternalState (copy), AliasRemovedModule (copy), LlamaModule (copy), ReceivedCanShowUserAliasModule (copy)
 	local AliasNetworking = p1.aliasNetworking
 	
-	return RoduxModule.createReducer(config, {
+	return RoduxModule.createReducer(Flags, {
 		[AliasUpdatedModule.name] = function(p2, p3)
 			-- upvalues: addUserIdsToState (upval), addUsersIdsToInternalState (upval)
 			assert(type(p3.payload.userId) == "string", "Expected userId to be a string")
 			assert(type(p3.payload.newAlias) == "string", "Expected newAlias to be a string")
-			local config = { [p3.payload.userId] = p3.payload.newAlias }
+			local Map = { [p3.payload.userId] = p3.payload.newAlias }
 			
-			return if p2.ShowUserAlias or p2.ShowUserAlias == nil then addUserIdsToState(p2, config) else addUsersIdsToInternalState(p2, config)
+			if p2.ShowUserAlias or p2.ShowUserAlias == nil then
+				return addUserIdsToState(p2, Map)
+			else
+				return addUsersIdsToInternalState(p2, Map)
+			end
 		end,
 		[AliasRemovedModule.name] = function(p2, p3)
 			-- upvalues: LlamaModule (upval), addUserIdsToState (upval), addUsersIdsToInternalState (upval)
 			assert(type(p3.payload.userId) == "string", "Expected userId to be a string")
-			local config = { [p3.payload.userId] = LlamaModule.None }
+			local Map = { [p3.payload.userId] = LlamaModule.None }
 			
-			return if p2.ShowUserAlias or p2.ShowUserAlias == nil then addUserIdsToState(p2, config) else addUsersIdsToInternalState(p2, config)
+			if p2.ShowUserAlias or p2.ShowUserAlias == nil then
+				return addUserIdsToState(p2, Map)
+			else
+				return addUsersIdsToInternalState(p2, Map)
+			end
 		end,
 		[ReceivedCanShowUserAliasModule.name] = function(p2, p3)
 			-- upvalues: LlamaModule (upval)
 			assert(type(p3.payload.showUserAlias) == "boolean", "Expected showUserAlias to be a boolean")
 			
-			return if p3.payload.showUserAlias == p2.ShowUserAlias then p2 elseif p3.payload.showUserAlias then LlamaModule.Dictionary.join(p2._INTERNAL_HIDDEN_DATA or {}, {
-				ShowUserAlias = p3.payload.showUserAlias,
-				_INTERNAL_HIDDEN_DATA = LlamaModule.None
-			}) else {
-				ShowUserAlias = p3.payload.showUserAlias,
-				_INTERNAL_HIDDEN_DATA = LlamaModule.Dictionary.join(p2, {
-					ShowUserAlias = LlamaModule.None,
+			if p3.payload.showUserAlias == p2.ShowUserAlias then
+				return p2
+			elseif p3.payload.showUserAlias then
+				return LlamaModule.Dictionary.join(p2._INTERNAL_HIDDEN_DATA or {}, {
+					ShowUserAlias = p3.payload.showUserAlias,
 					_INTERNAL_HIDDEN_DATA = LlamaModule.None
 				})
-			}
+			else
+				return {
+					ShowUserAlias = p3.payload.showUserAlias,
+					_INTERNAL_HIDDEN_DATA = LlamaModule.Dictionary.join(p2, {
+						ShowUserAlias = LlamaModule.None,
+						_INTERNAL_HIDDEN_DATA = LlamaModule.None
+					})
+				}
+			end
 		end,
 		[AliasNetworking.GetTagsFromUserIds.Succeeded.name] = function(p2, p3)
 			-- upvalues: addUserIdsToState (upval), addUsersIdsToInternalState (upval)
 			local TargetUserTags = {}
 			
-			for _, value in ipairs(p3.responseBody) do
-				TargetUserTags[tostring(value.targetUserId)] = value.targetUserTag
+			for _, Value in ipairs(p3.responseBody) do
+				TargetUserTags[tostring(Value.targetUserId)] = Value.targetUserTag
 			end
-			return if p2.ShowUserAlias or p2.ShowUserAlias == nil then addUserIdsToState(p2, TargetUserTags) else addUsersIdsToInternalState(p2, TargetUserTags)
+			if p2.ShowUserAlias or p2.ShowUserAlias == nil then
+				return addUserIdsToState(p2, TargetUserTags)
+			else
+				return addUsersIdsToInternalState(p2, TargetUserTags)
+			end
 		end,
 		[AliasNetworking.SetUserTag.Succeeded.name] = function(p4, p5)
 			-- upvalues: LlamaModule (upval)

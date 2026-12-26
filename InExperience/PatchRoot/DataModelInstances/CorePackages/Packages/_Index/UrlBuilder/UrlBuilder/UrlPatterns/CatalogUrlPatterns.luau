@@ -1,14 +1,17 @@
-﻿return function(p1)
-	local t = {}
-	t.info = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+return function(p1)
+	local T = {}
+	T.info = {
 		webbundle = p1.fromString("www:bundles/{assetId}"),
 		webasset = p1.fromString("www:catalog/{assetId}"),
 		webpage = function(p2)
-			-- upvalues: t (copy)
+			-- upvalues: T (copy)
 			if p2.assetType == "Bundle" then
-				return t.info.webbundle(p2)
+				return T.info.webbundle(p2)
 			elseif p2.assetType == "Asset" then
-				return t.info.webasset(p2)
+				return T.info.webasset(p2)
 			else
 				warn(string.format("%s - unknown assetType of %s", tostring(script.name), (tostring(p2.assetType))))
 				
@@ -16,13 +19,13 @@
 			end
 		end,
 		appsflyer = function(p2)
-			-- upvalues: p1 (copy), t (copy)
+			-- upvalues: p1 (copy), T (copy)
 			return p1.fromString("appsflyer:Ebh5?pid=share&is_retargeting=true&af_dp={mobileUrl}&af_web_dp={webUrl}")({
 				mobileUrl = p1.fromString("mobilenav:item_details?itemId={assetId}&itemType={assetType}")(p2),
-				webUrl = t.info.webpage(p2)
+				webUrl = T.info.webpage(p2)
 			})
 		end
 	}
 	
-	return t
+	return T
 end

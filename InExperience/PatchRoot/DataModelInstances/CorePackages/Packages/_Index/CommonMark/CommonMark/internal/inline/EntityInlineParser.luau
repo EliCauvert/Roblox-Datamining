@@ -1,4 +1,7 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local AsciiMatcherModule = require(CommonMark.text.AsciiMatcher)
 local _ = require(CommonMark.text.CharMatcher)
 local Html5EntitiesModule = require(CommonMark.internal.util.Html5Entities)
@@ -10,19 +13,19 @@ local ParsedInlineModule = require(CommonMark.parser.beta.ParsedInline)
 local _ = require(CommonMark.parser.beta.Position)
 local _ = require(CommonMark.parser.beta.Scanner)
 local _ = string.byte
-local EntityInlineParserModule = {}
-EntityInlineParserModule.__index = EntityInlineParserModule
+local Module = {}
+Module.__index = Module
 local BuildResult = AsciiMatcherModule.builder():range(48, 57):range(65, 70):range(97, 102):build()
 local BuildResult1 = AsciiMatcherModule.builder():range(48, 57):build()
 local BuildResult2 = AsciiMatcherModule.builder():range(65, 90):range(97, 122):build()
 local BuildResult3 = BuildResult2:newBuilder():range(48, 57):build()
 
-function EntityInlineParserModule.new()
-	-- upvalues: EntityInlineParserModule (copy)
-	return (setmetatable({}, EntityInlineParserModule))
+function Module.new()
+	-- upvalues: Module (copy)
+	return (setmetatable({}, Module))
 end
 
-function EntityInlineParserModule:tryParse(p1)
+function Module:tryParse(p1)
 	-- upvalues: BuildResult (copy), BuildResult1 (copy), BuildResult2 (copy), BuildResult3 (copy), ParsedInlineModule (copy)
 	local ScannerResult = p1:scanner()
 	local PositionResult = ScannerResult:position()
@@ -55,28 +58,28 @@ function EntityInlineParserModule:tryParse(p1)
 	return ParsedInlineModule.none()
 end
 
-function EntityInlineParserModule:entity(ScannerResult, PositionResult)
+function Module:entity(ScannerResult, PositionResult)
 	-- upvalues: ParsedInlineModule (copy), NodesModule (copy), Html5EntitiesModule (copy)
 	return ParsedInlineModule.of(NodesModule.Text(Html5EntitiesModule.entityToString((ScannerResult:getSource(PositionResult, ScannerResult:position()):getContent()))), ScannerResult:position())
 end
 
-local Module = {}
-Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({}, Module))
+function Module1.new()
+	-- upvalues: Module1 (copy)
+	return (setmetatable({}, Module1))
 end
 
-function Module:getTriggerCharacters()
+function Module1:getTriggerCharacters()
 	return { [38] = true }
 end
 
-function Module:create()
-	-- upvalues: EntityInlineParserModule (copy)
-	return EntityInlineParserModule.new()
+function Module1:create()
+	-- upvalues: Module (copy)
+	return Module.new()
 end
 
-EntityInlineParserModule.Factory = Module
+Module.Factory = Module1
 
-return EntityInlineParserModule
+return Module

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("InterventionShared").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("InterventionShared").Parent
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
 local PromiseModule = require(Parent.Promise)
@@ -30,8 +33,6 @@ return function(Intervention_id)
 			
 			if Success1 then
 				Callback1(Result1)
-				
-				return
 			else
 				Callback({
 					error = "Failed to parse JSON response",

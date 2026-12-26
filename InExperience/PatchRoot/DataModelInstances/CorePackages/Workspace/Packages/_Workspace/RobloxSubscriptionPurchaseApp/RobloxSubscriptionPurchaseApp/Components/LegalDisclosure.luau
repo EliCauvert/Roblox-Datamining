@@ -1,4 +1,7 @@
-﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -16,11 +19,15 @@ local FFlagSubscriptionSheetCampaignLocalizations = require(Parent.SharedFlags).
 local RobloxSubscriptionTermsOfUseLink = game:DefineFastString("RobloxSubscriptionTermsOfUseLink", "https://en.help.roblox.com/hc/articles/46804865425300")
 local PlusReferralProgramTermsURL2 = game:DefineFastString("PlusReferralProgramTermsURL2", "https://en.help.roblox.com/hc/en-us/articles/52737229124628")
 
-local function _(Text: string): string
+local function decodeLuauUnicodeEscapes(Text: string): string
 	return (Text:gsub("\\u{(%x+)}", function(p1): string
 		local Number: number? = tonumber(p1, 16)
 		
-		return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)
+		if Number == nil or Number < 0 or Number > 1114111 then
+			return ""
+		else
+			return utf8.char(Number)
+		end
 	end))
 end
 
@@ -31,7 +38,7 @@ end
 local function replaceQuotesOutsideTags(Text: string): string
 	local List = {}
 	local Flag = false
-	local v1 = true
+	local Enabled = true
 	
 	for i = 1, #Text do
 		local Segment = Text:sub(i, i)
@@ -43,8 +50,8 @@ local function replaceQuotesOutsideTags(Text: string): string
 			Flag = false
 			table.insert(List, Segment)
 		elseif Segment == "\"" and not Flag then
-			table.insert(List, if v1 then utf8.char(8220) else utf8.char(8221))
-			v1 = not v1
+			table.insert(List, if Enabled then utf8.char(8220) else utf8.char(8221))
+			Enabled = not Enabled
 		else
 			table.insert(List, Segment)
 		end
@@ -52,52 +59,60 @@ local function replaceQuotesOutsideTags(Text: string): string
 	return table.concat(List)
 end
 
-local _ = function(Text: string): string
+local function attachPunctuationToLink(Text: string): string --[[ Line: 80 | Recovered 2 calls inlined by the compiler ]]
 	return (Text:gsub("</a>([%.,;:!%?%)]+)", "%1</a>"))
 end
 
-local _ = function(Text: string)
-	-- upvalues: decodeInlineRichTextEntities (copy), FFlagLegalDisclosureKeepPunctuationWithLinkModule (copy), FFlagSupportFreeTrialModule (copy), replaceQuotesOutsideTags (copy)
+local function prepareTermsAgreementRichText(Text: string)
+	-- upvalues: decodeInlineRichTextEntities (copy), FFlagLegalDisclosureKeepPunctuationWithLinkModule (copy), FFlagSupportFreeTrialModule (copy), replaceQuotesOutsideTags (copy), attachPunctuationToLink (copy)
 	local DecodeInlineRichTextEntitiesResult = decodeInlineRichTextEntities((Text:gsub("\\u{(%x+)}", function(p1): string
 		local Number: number? = tonumber(p1, 16)
 		
-		return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)
+		if Number == nil or Number < 0 or Number > 1114111 then
+			return ""
+		else
+			return utf8.char(Number)
+		end
 	end)))
 	
 	if FFlagLegalDisclosureKeepPunctuationWithLinkModule then
-		DecodeInlineRichTextEntitiesResult = DecodeInlineRichTextEntitiesResult:gsub("</a>([%.,;:!%?%)]+)", "%1</a>")
+		DecodeInlineRichTextEntitiesResult = attachPunctuationToLink(DecodeInlineRichTextEntitiesResult)
 	end
-	return if FFlagSupportFreeTrialModule then replaceQuotesOutsideTags(DecodeInlineRichTextEntitiesResult) else DecodeInlineRichTextEntitiesResult
+	if FFlagSupportFreeTrialModule then
+		return replaceQuotesOutsideTags(DecodeInlineRichTextEntitiesResult)
+	else
+		return DecodeInlineRichTextEntitiesResult
+	end
 end
 
 local function fillDisclosureTemplate(Text: string, CtaText): string
 	-- upvalues: RobloxSubscriptionTermsOfUseLink (copy)
-	local config = {
+	local Data = {
 		linkEnd = "</a>",
 		linkStart = "<a href=\"" .. RobloxSubscriptionTermsOfUseLink .. "\">",
 		ctaText = CtaText
 	}
 	
 	return (Text:gsub("{(%w+)}", function(Text)
-		-- upvalues: config (copy)
-		return config[Text] or "{" .. Text .. "}"
+		-- upvalues: Data (copy)
+		return Data[Text] or "{" .. Text .. "}"
 	end))
 end
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), FFlagSupportFreeTrialModule (copy), FFlagRobloxPlusDynamicFreeTrialLengthModule (copy), IsSupportedTrialPeriodTypeModule (copy), GetPeriodTypeDisplayLabelModule (copy), UseLocalizationFunction (copy), RobloxSubscriptionTermsOfUseLink (copy), FFlagEnablePlusReferralLegalDisclosureModule (copy), PlusReferralProgramTermsURL2 (copy), ReactModule (copy), LinkBehavior (copy), FFlagSubscriptionSheetCampaignLocalizations (copy), fillDisclosureTemplate (copy), Renderer (copy), decodeInlineRichTextEntities (copy), FFlagLegalDisclosureKeepPunctuationWithLinkModule (copy), replaceQuotesOutsideTags (copy)
+	-- upvalues: FoundationModule (copy), FFlagSupportFreeTrialModule (copy), FFlagRobloxPlusDynamicFreeTrialLengthModule (copy), IsSupportedTrialPeriodTypeModule (copy), GetPeriodTypeDisplayLabelModule (copy), UseLocalizationFunction (copy), RobloxSubscriptionTermsOfUseLink (copy), FFlagEnablePlusReferralLegalDisclosureModule (copy), PlusReferralProgramTermsURL2 (copy), ReactModule (copy), LinkBehavior (copy), FFlagSubscriptionSheetCampaignLocalizations (copy), fillDisclosureTemplate (copy), Renderer (copy), decodeInlineRichTextEntities (copy), FFlagLegalDisclosureKeepPunctuationWithLinkModule (copy), replaceQuotesOutsideTags (copy), attachPunctuationToLink (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local TrialDuration = p1.trialDuration or 1
 	local IsSupportedTrialPeriodTypeModule1 = FFlagSupportFreeTrialModule and (FFlagRobloxPlusDynamicFreeTrialLengthModule and (p1.isFreeTrial == true and (p1.trialDuration ~= nil and IsSupportedTrialPeriodTypeModule(p1.trialPeriodType))))
-	local config = {
+	local Config = {
 		subscribe = "Feature.RobloxSubscription.Action.Subscribe"
 	}
 	
 	if IsSupportedTrialPeriodTypeModule1 then
-		config.trialPeriodLabel = GetPeriodTypeDisplayLabelModule(p1.trialPeriodType or "", TrialDuration > 1)
-		config.billingPeriodLabel = GetPeriodTypeDisplayLabelModule(p1.billingPeriodType or "", false)
+		Config.trialPeriodLabel = GetPeriodTypeDisplayLabelModule(p1.trialPeriodType or "", TrialDuration > 1)
+		Config.billingPeriodLabel = GetPeriodTypeDisplayLabelModule(p1.billingPeriodType or "", false)
 	end
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local UseLocalizationResult1 = UseLocalizationFunction({
 		termsAgreement = {
 			"Feature.RobloxSubscription.Disclosure.BlackbirdTermsAgreement",
@@ -139,22 +154,26 @@ return function(p1)
 		}
 	end, {})
 	local CreateElementFunction = ReactModule.createElement
-	local t = {}
+	local T = {}
 	local DecodeInlineRichTextEntitiesResult = decodeInlineRichTextEntities(((if FFlagSubscriptionSheetCampaignLocalizations and p1.textTemplate then fillDisclosureTemplate(p1.textTemplate, if p1.ctaText and p1.ctaText ~= "" then p1.ctaText else UseLocalizationResult.subscribe) elseif FFlagEnablePlusReferralLegalDisclosureModule and p1.isReferral then UseLocalizationResult1.referralTermsAgreement elseif p1.shortenFreeTrialTerms then UseLocalizationResult1.shortFreeTrialTermsAgreement elseif IsSupportedTrialPeriodTypeModule1 then UseLocalizationResult1.freeTrialTermsAgreementV3 elseif FFlagSupportFreeTrialModule and p1.isFreeTrial then UseLocalizationResult1.freeTrialTermsAgreement else UseLocalizationResult1.termsAgreement):gsub("\\u{(%x+)}", function(p2): string
 		local Number: number? = tonumber(p2, 16)
 		
-		return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)
+		if Number == nil or Number < 0 or Number > 1114111 then
+			return ""
+		else
+			return utf8.char(Number)
+		end
 	end)))
 	
 	if FFlagLegalDisclosureKeepPunctuationWithLinkModule then
-		DecodeInlineRichTextEntitiesResult = DecodeInlineRichTextEntitiesResult:gsub("</a>([%.,;:!%?%)]+)", "%1</a>")
+		DecodeInlineRichTextEntitiesResult = attachPunctuationToLink(DecodeInlineRichTextEntitiesResult)
 	end
-	t.text = if FFlagSupportFreeTrialModule then replaceQuotesOutsideTags(DecodeInlineRichTextEntitiesResult) else DecodeInlineRichTextEntitiesResult
-	t.textStyle = UseTokensResult.Color.Content.Default
-	t.fontStyle = UseTokensResult.Typography.BodySmall
-	t.linkerOptions = UseMemoResult
-	t.wrapperProps = { tag = "size-full-0 auto-y", LayoutOrder = p1.layoutOrder }
-	t.nodeProps = { LINK = { showUnderline = true } }
+	T.text = if FFlagSupportFreeTrialModule then replaceQuotesOutsideTags(DecodeInlineRichTextEntitiesResult) else DecodeInlineRichTextEntitiesResult
+	T.textStyle = UseTokensResult.Color.Content.Default
+	T.fontStyle = UseTokensResult.Typography.BodySmall
+	T.linkerOptions = UseMemoResult
+	T.wrapperProps = { tag = "size-full-0 auto-y", LayoutOrder = p1.layoutOrder }
+	T.nodeProps = { LINK = { showUnderline = true } }
 	
-	return CreateElementFunction(Renderer, t)
+	return CreateElementFunction(Renderer, T)
 end

@@ -1,4 +1,7 @@
-﻿local MarketplaceService = game:GetService("MarketplaceService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local MarketplaceService = game:GetService("MarketplaceService")
 local CancelSubscriptionApp = script:FindFirstAncestor("CancelSubscriptionApp")
 local Parent = CancelSubscriptionApp.Parent
 local ReactModule = require(Parent.React)
@@ -35,8 +38,6 @@ return function()
 			
 			if Success then
 				UseDispatchResult(CancelSubscriptionSucceededModule(UseSelectorResult1))
-				
-				return
 			else
 				UseDispatchResult(CancelSubscriptionFailedModule(ErrorStateEnumModule.ErrorCancelling, UseSelectorResult1))
 			end

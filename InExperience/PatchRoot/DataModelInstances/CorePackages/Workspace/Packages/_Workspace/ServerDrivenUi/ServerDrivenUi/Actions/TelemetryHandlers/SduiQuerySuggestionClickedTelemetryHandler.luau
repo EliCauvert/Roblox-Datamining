@@ -1,4 +1,7 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local QuerySuggestionClickedFunction = require(Parent.DiscoveryAnalytics).Events.querySuggestionClicked
 local GetActionTelemetryFieldValueFunction = require(Parent.SduiCoreSystem).getActionTelemetryFieldValue
@@ -19,7 +22,5 @@ return function(p1, p2, p3)
 			sortId = if CollectionId == nil then nil else tostring(CollectionId),
 			queryText = QueryText
 		})
-		
-		return
 	end
 end

@@ -1,4 +1,7 @@
-﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
+
+local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
 local Parent = FriendsCalling.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -35,8 +38,6 @@ local function useElapsedText(ConnectedAt)
 				local Largest = math.max(0, (math.floor(os.clock() - ConnectedAt)))
 				UseStateResult2(string.format("%02d:%02d", math.floor(Largest / 60), Largest % 60))
 				task.delay(1, tick)
-				
-				return
 			end
 		end
 		
@@ -66,14 +67,13 @@ return function(p1)
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: UseStateResult (copy), UseStateResult1 (copy), UseBindingResult2 (copy)
 		if UseStateResult == nil or UseStateResult1 == nil then return end
-		local function sync()
+		local function sync() --[[ Line: 84 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: UseStateResult1 (copy), UseStateResult (copy), UseBindingResult2 (upval)
 			local NewAbsolutePosition = UseStateResult1.AbsolutePosition - UseStateResult.AbsolutePosition + UseStateResult1.AbsoluteSize / 2
 			UseBindingResult2(UDim2.fromOffset(NewAbsolutePosition.X, NewAbsolutePosition.Y))
 		end
 		
-		local NewAbsolutePosition = UseStateResult1.AbsolutePosition - UseStateResult.AbsolutePosition + UseStateResult1.AbsoluteSize / 2
-		UseBindingResult2(UDim2.fromOffset(NewAbsolutePosition.X, NewAbsolutePosition.Y))
+		sync()
 		local Connection = UseStateResult1:GetPropertyChangedSignal("AbsolutePosition"):Connect(sync)
 		local Connection1 = UseStateResult1:GetPropertyChangedSignal("AbsoluteSize"):Connect(sync)
 		

@@ -1,22 +1,25 @@
-﻿local TokenBucketRateLimiterModule = {}
-TokenBucketRateLimiterModule.__index = TokenBucketRateLimiterModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
 
-function TokenBucketRateLimiterModule.new(p1)
-	-- upvalues: TokenBucketRateLimiterModule (copy)
-	local self = setmetatable({}, TokenBucketRateLimiterModule)
-	self.maxTokens = p1.maxTokens
-	self.refillRate = p1.refillRate
-	self.refillIntervalSeconds = p1.refillIntervalSeconds
-	self.currentTokens = p1.initialTokens or p1.maxTokens
-	self.lastRefillTime = tick()
+local Module = {}
+Module.__index = Module
+
+function Module.new(p1)
+	-- upvalues: Module (copy)
+	local Meta = setmetatable({}, Module)
+	Meta.maxTokens = p1.maxTokens
+	Meta.refillRate = p1.refillRate
+	Meta.refillIntervalSeconds = p1.refillIntervalSeconds
+	Meta.currentTokens = p1.initialTokens or p1.maxTokens
+	Meta.lastRefillTime = tick()
 	
-	if self.maxTokens < self.currentTokens then
-		self.currentTokens = self.maxTokens
+	if Meta.maxTokens < Meta.currentTokens then
+		Meta.currentTokens = Meta.maxTokens
 	end
-	return self
+	return Meta
 end
 
-function TokenBucketRateLimiterModule:refill()
+function Module:refill()
 	local CurrentTime = tick()
 	local CurrentTimeDelta = CurrentTime - self.lastRefillTime
 	
@@ -25,20 +28,20 @@ function TokenBucketRateLimiterModule:refill()
 		
 		return
 	end
-	local Floored = math.floor(CurrentTimeDelta / self.refillIntervalSeconds)
+	local FlooredCurrentTimeDelta = math.floor(CurrentTimeDelta / self.refillIntervalSeconds)
 	
-	if Floored > 0 then
-		self.currentTokens = math.min(self.maxTokens, self.currentTokens + Floored * self.refillRate)
-		self.lastRefillTime += Floored * self.refillIntervalSeconds
+	if FlooredCurrentTimeDelta > 0 then
+		self.currentTokens = math.min(self.maxTokens, self.currentTokens + FlooredCurrentTimeDelta * self.refillRate)
+		self.lastRefillTime += FlooredCurrentTimeDelta * self.refillIntervalSeconds
 	end
 end
 
-function TokenBucketRateLimiterModule:consume(p1): boolean
-	local P3 = p1 or 1
+function Module:consume(p1): boolean
+	local p2 = p1 or 1
 	self:refill()
 	
-	if P3 <= self.currentTokens then
-		self.currentTokens -= P3
+	if p2 <= self.currentTokens then
+		self.currentTokens -= p2
 		
 		return true
 	else
@@ -46,29 +49,29 @@ function TokenBucketRateLimiterModule:consume(p1): boolean
 	end
 end
 
-function TokenBucketRateLimiterModule:getAvailableTokens()
+function Module:getAvailableTokens()
 	self:refill()
 	
 	return self.currentTokens
 end
 
-function TokenBucketRateLimiterModule:getMaxTokens()
+function Module:getMaxTokens()
 	return self.maxTokens
 end
 
-function TokenBucketRateLimiterModule:hasTokensAvailable(): boolean
+function Module:hasTokensAvailable(): boolean
 	return self:getAvailableTokens() > 0
 end
 
-function TokenBucketRateLimiterModule:reset()
+function Module:reset()
 	self.currentTokens = self.maxTokens
 	self.lastRefillTime = tick()
 end
 
-function TokenBucketRateLimiterModule:toString(): string
+function Module:toString(): string
 	self:refill()
 	
 	return string.format("TokenBucketRateLimiter{tokens=%d/%d, refillRate=%d/%ds, nextRefillIn=%.1fs}", self.currentTokens, self.maxTokens, self.refillRate, self.refillIntervalSeconds, self.refillIntervalSeconds - (tick() - self.lastRefillTime) % self.refillIntervalSeconds)
 end
 
-return TokenBucketRateLimiterModule
+return Module

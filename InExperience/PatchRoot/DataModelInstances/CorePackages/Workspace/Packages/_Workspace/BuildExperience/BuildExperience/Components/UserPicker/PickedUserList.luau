@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local PickedUserRowModule = require(script.Parent.PickedUserRow)
@@ -15,13 +18,13 @@ return function(p1)
 	if p1.header ~= nil then
 		Elements.Header = p1.header
 	end
-	for i, userId in p1.userIds do
-		Elements[`row-{userId}`] = ReactModule.createElement(PickedUserRowModule, {
-			userId = userId,
-			isRemoving = RemovingUserIds[userId] == true,
+	for i, UserId in p1.userIds do
+		Elements[`row-{UserId}`] = ReactModule.createElement(PickedUserRowModule, {
+			userId = UserId,
+			isRemoving = RemovingUserIds[UserId] == true,
 			onRemove = OnRemove,
 			LayoutOrder = i + 1,
-			testId = `{TestId}-user-{userId}`
+			testId = `{TestId}-user-{UserId}`
 		})
 	end
 	return ReactModule.createElement(List.Root, {

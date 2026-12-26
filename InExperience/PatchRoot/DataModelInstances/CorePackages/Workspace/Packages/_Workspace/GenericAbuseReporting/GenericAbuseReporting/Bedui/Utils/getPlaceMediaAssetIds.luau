@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local PromiseModule = require(Parent.Promise)
 local Url = require(Parent.Http).Url
 local RemoveDuplicatesPlaceMediaAssets = game:DefineFastFlag("RemoveDuplicatesPlaceMediaAssets", false)
@@ -6,22 +9,22 @@ local RemoveDuplicatesPlaceMediaAssets = game:DefineFastFlag("RemoveDuplicatesPl
 return function(Callback, p1)
 	-- upvalues: Url (copy), RemoveDuplicatesPlaceMediaAssets (copy), PromiseModule (copy)
 	local List = {}
-	local t = {}
+	local T = {}
 	
 	return Callback(string.format("%sv2/games/%s/media", Url.GAME_URL, p1), "GET"):andThen(function(Result)
-		-- upvalues: RemoveDuplicatesPlaceMediaAssets (upval), t (copy), List (copy)
+		-- upvalues: RemoveDuplicatesPlaceMediaAssets (upval), T (copy), List (copy)
 		if Result and Result.responseBody and Result.responseBody.data then
-			for _, entry in ipairs(Result.responseBody.data) do
-				if entry.imageId then
+			for _, Entry in ipairs(Result.responseBody.data) do
+				if Entry.imageId then
 					if RemoveDuplicatesPlaceMediaAssets then
-						local Text = tostring(entry.imageId)
+						local Text = tostring(Entry.imageId)
 						
-						if not t[Text] then
-							t[Text] = true
+						if not T[Text] then
+							T[Text] = true
 							table.insert(List, Text)
 						end
 					else
-						table.insert(List, (tostring(entry.imageId)))
+						table.insert(List, (tostring(Entry.imageId)))
 					end
 				end
 			end

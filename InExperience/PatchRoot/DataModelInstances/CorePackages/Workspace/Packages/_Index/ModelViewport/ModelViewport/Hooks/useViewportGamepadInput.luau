@@ -1,4 +1,7 @@
-﻿local ModelViewport = script:FindFirstAncestor("ModelViewport")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local ModelViewport = script:FindFirstAncestor("ModelViewport")
 local ReactModule = require(ModelViewport.Parent.React)
 local ConstantsModule = require(ModelViewport.Constants)
 local RotationModeModule = require(ModelViewport.Enums.RotationMode)
@@ -47,25 +50,25 @@ return function(Current)
 		local function getRates()
 			-- upvalues: ViewportGamepadInputModule (upval), ZeroVector (ref), Deadzone (upval), Rotation (upval), RotationModeModule (upval), YawDegPerSecond (upval), PitchDegPerSecond (upval), CanZoom (upval), ConstantsModule (upval), ZoomStepsPerSecond (upval), IsRotationMatch (copy), Z (ref), Z1 (ref)
 			local ApplyStickDeadzoneResult = ViewportGamepadInputModule.applyStickDeadzone(ZeroVector, Deadzone)
-			local v1 = 0
-			local v2 = 0
+			local A = 0
+			local B = 0
 			local NewApplyTriggerDeadzoneResult = 0
 			
 			if Rotation ~= RotationModeModule.None then
-				v1 = -ApplyStickDeadzoneResult.X * YawDegPerSecond
+				A = -ApplyStickDeadzoneResult.X * YawDegPerSecond
 			end
 			if Rotation == RotationModeModule.Gimbal then
-				v2 = -ApplyStickDeadzoneResult.Y * PitchDegPerSecond
+				B = -ApplyStickDeadzoneResult.Y * PitchDegPerSecond
 			elseif CanZoom and ConstantsModule.GamepadZoomAxisThreshold <= math.abs(ApplyStickDeadzoneResult.Y) then
 				NewApplyTriggerDeadzoneResult = ApplyStickDeadzoneResult.Y * ZoomStepsPerSecond
 			end
 			if IsRotationMatch then
 				NewApplyTriggerDeadzoneResult += (ViewportGamepadInputModule.applyTriggerDeadzone(Z, Deadzone) - ViewportGamepadInputModule.applyTriggerDeadzone(Z1, Deadzone)) * ZoomStepsPerSecond
 			end
-			return v1, v2, NewApplyTriggerDeadzoneResult
+			return A, B, NewApplyTriggerDeadzoneResult
 		end
 		
-		local function _(): boolean
+		local function isAtRest(): boolean
 			-- upvalues: getRates (copy)
 			local Rates, Rates2, Rates3 = getRates()
 			
@@ -95,12 +98,12 @@ return function(Current)
 			end
 			return Enum.ContextActionResult.Sink
 		end, List)
-		local ConnectRenderSteppedResult = ViewportGamepadSubscriptionsModule.connectRenderStepped(function(p1)
+		local ConnectRenderSteppedResult = ViewportGamepadSubscriptionsModule.connectRenderStepped(function(Scale)
 			-- upvalues: getRates (copy), Flag (ref), UseRefResult (upval)
 			local Rates, Rates2, Rates3 = getRates()
-			local ScaledRates = Rates * p1
-			local ScaledRates1 = Rates2 * p1
-			local ScaledRates2 = Rates3 * p1
+			local ScaledRates = Rates * Scale
+			local ScaledRates1 = Rates2 * Scale
+			local ScaledRates2 = Rates3 * Scale
 			
 			if ScaledRates ~= 0 or ScaledRates1 ~= 0 then
 				Flag = true

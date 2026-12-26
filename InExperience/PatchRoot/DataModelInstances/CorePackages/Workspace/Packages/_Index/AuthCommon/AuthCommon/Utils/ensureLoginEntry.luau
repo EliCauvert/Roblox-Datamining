@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local AppStorageUtilitiesModule = require(AuthCommon.Utils.AppStorageUtilities)
 local _ = require(AuthCommon.Utils.PreviousAccountEntry)
 local PrunePreviousAccountsListModule = require(AuthCommon.Utils.prunePreviousAccountsList)
@@ -32,12 +35,12 @@ return function(UserId, p1): boolean
 		
 		return true
 	end
-	local config = { username = p1.username, displayName = DisplayName }
+	local Data = { username = p1.username, displayName = DisplayName }
 	
 	if FFlagFixPreviousAccountsListEntries then
-		config.userId = UserId
+		Data.userId = UserId
 	end
-	PreviousAccountsList[UserId] = CryoModule.Dictionary.join(PreviousAccounts, config)
+	PreviousAccountsList[UserId] = CryoModule.Dictionary.join(PreviousAccounts, Data)
 	AppStorageUtilitiesModule.setPreviousAccountsList(PreviousAccountsList)
 	
 	return true

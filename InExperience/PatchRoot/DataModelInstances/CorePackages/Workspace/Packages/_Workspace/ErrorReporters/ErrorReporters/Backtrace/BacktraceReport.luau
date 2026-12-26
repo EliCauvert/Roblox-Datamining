@@ -1,8 +1,60 @@
-﻿local Parent = script:FindFirstAncestor("ErrorReporters").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local Parent = script:FindFirstAncestor("ErrorReporters").Parent
 local HttpService = game:GetService("HttpService")
 local CryoModule = require(Parent.Cryo)
 local TModule = require(Parent.t)
 local ProcessErrorStackModule = require(script.Parent.Parent.ProcessErrorStack)
+local StrictInterfaceResult = TModule.strictInterface({
+	guessed_frame = TModule.optional(TModule.boolean),
+	funcName = TModule.optional(TModule.string),
+	address = TModule.optional(TModule.string),
+	line = TModule.optional(TModule.string),
+	column = TModule.optional(TModule.string),
+	sourceCode = TModule.optional(TModule.string),
+	library = TModule.optional(TModule.string),
+	debug_identifier = TModule.optional(TModule.string),
+	faulted = TModule.optional(TModule.boolean),
+	registers = TModule.optional(TModule.map(TModule.string, TModule.some(TModule.string, TModule.number)))
+})
+local StrictInterfaceResult1 = TModule.strictInterface({
+	name = TModule.optional(TModule.string),
+	fault = TModule.optional(TModule.boolean),
+	stack = TModule.optional(TModule.array(StrictInterfaceResult))
+})
+local StrictInterfaceResult2 = TModule.strictInterface({
+	name = TModule.string,
+	registers = TModule.map(TModule.string, TModule.string)
+})
+local StrictInterfaceResult21 = TModule.strictInterface({
+	text = TModule.optional(TModule.string),
+	startLine = TModule.optional(TModule.number),
+	startColumn = TModule.optional(TModule.number),
+	startPos = TModule.optional(TModule.number),
+	path = TModule.optional(TModule.string),
+	tabWidth = TModule.optional(TModule.number)
+})
+local StrictInterfaceResult3 = TModule.strictInterface({
+	read = TModule.boolean,
+	write = TModule.boolean,
+	exec = TModule.boolean
+})
+local StrictInterfaceResult4 = TModule.strictInterface({
+	start = TModule.string,
+	size = TModule.optional(TModule.number),
+	data = TModule.optional(TModule.string),
+	perms = TModule.optional(StrictInterfaceResult3)
+})
+local StrictInterfaceResult5 = TModule.strictInterface({
+	start = TModule.string,
+	size = TModule.number,
+	code_file = TModule.optional(TModule.string),
+	version = TModule.optional(TModule.string),
+	debug_file = TModule.optional(TModule.string),
+	debug_identifier = TModule.optional(TModule.string),
+	debug_file_exists = TModule.optional(TModule.boolean)
+})
 local OptionalResult = TModule.optional(TModule.map(TModule.string, TModule.some(TModule.string, TModule.number, TModule.boolean)))
 local OptionalResult1 = TModule.optional(TModule.map(TModule.string, function(p1)
 	-- upvalues: TModule (copy)
@@ -12,9 +64,9 @@ local OptionalResult1 = TModule.optional(TModule.map(TModule.string, function(p1
 			return TModule.some(TModule.string, TModule.number, TModule.boolean)(List)
 		end
 		local CheckTypeRecursiveResult2 = nil
-		for i, value in pairs(List) do
+		for i, Value in pairs(List) do
 			local CheckTypeRecursiveResult
-			CheckTypeRecursiveResult, CheckTypeRecursiveResult2 = checkTypeRecursive(value)
+			CheckTypeRecursiveResult, CheckTypeRecursiveResult2 = checkTypeRecursive(Value)
 			
 			if not CheckTypeRecursiveResult then
 				return false, string.format("error when checking key: %s - %s", i, CheckTypeRecursiveResult2)
@@ -32,69 +84,27 @@ local IntersectionResult = TModule.intersection(TModule.strictInterface({
 	langVersion = TModule.string,
 	agent = TModule.string,
 	agentVersion = TModule.string,
-	threads = TModule.map(TModule.string, (TModule.strictInterface({
-		name = TModule.optional(TModule.string),
-		fault = TModule.optional(TModule.boolean),
-		stack = TModule.optional(TModule.array((TModule.strictInterface({
-			guessed_frame = TModule.optional(TModule.boolean),
-			funcName = TModule.optional(TModule.string),
-			address = TModule.optional(TModule.string),
-			line = TModule.optional(TModule.string),
-			column = TModule.optional(TModule.string),
-			sourceCode = TModule.optional(TModule.string),
-			library = TModule.optional(TModule.string),
-			debug_identifier = TModule.optional(TModule.string),
-			faulted = TModule.optional(TModule.boolean),
-			registers = TModule.optional(TModule.map(TModule.string, TModule.some(TModule.string, TModule.number)))
-		}))))
-	}))),
+	threads = TModule.map(TModule.string, StrictInterfaceResult1),
 	mainThread = TModule.string,
 	attributes = OptionalResult,
 	annotations = OptionalResult1,
 	symbolication = TModule.optional(TModule.literal("minidump")),
 	entryThread = TModule.optional(TModule.string),
-	arch = TModule.optional((TModule.strictInterface({
-		name = TModule.string,
-		registers = TModule.map(TModule.string, TModule.string)
-	}))),
+	arch = TModule.optional(StrictInterfaceResult2),
 	fingerprint = TModule.optional(TModule.string),
 	classifiers = TModule.optional(TModule.array(TModule.string)),
-	sourceCode = TModule.optional(TModule.map(TModule.string, (TModule.strictInterface({
-		text = TModule.optional(TModule.string),
-		startLine = TModule.optional(TModule.number),
-		startColumn = TModule.optional(TModule.number),
-		startPos = TModule.optional(TModule.number),
-		path = TModule.optional(TModule.string),
-		tabWidth = TModule.optional(TModule.number)
-	})))),
-	memory = TModule.optional(TModule.array((TModule.strictInterface({
-		start = TModule.string,
-		size = TModule.optional(TModule.number),
-		data = TModule.optional(TModule.string),
-		perms = TModule.optional((TModule.strictInterface({
-			read = TModule.boolean,
-			write = TModule.boolean,
-			exec = TModule.boolean
-		})))
-	})))),
-	modules = TModule.optional(TModule.array((TModule.strictInterface({
-		start = TModule.string,
-		size = TModule.number,
-		code_file = TModule.optional(TModule.string),
-		version = TModule.optional(TModule.string),
-		debug_file = TModule.optional(TModule.string),
-		debug_identifier = TModule.optional(TModule.string),
-		debug_file_exists = TModule.optional(TModule.boolean)
-	}))))
+	sourceCode = TModule.optional(TModule.map(TModule.string, StrictInterfaceResult21)),
+	memory = TModule.optional(TModule.array(StrictInterfaceResult4)),
+	modules = TModule.optional(TModule.array(StrictInterfaceResult5))
 }), function(p2)
 	local Flag = false
 	
-	for _, thread in pairs(p2.threads) do
-		local Stack = thread.stack
+	for _, Thread in pairs(p2.threads) do
+		local Stack = Thread.stack
 		
 		if Stack ~= nil then
-			for _, value in ipairs(Stack) do
-				if value.registers ~= nil then
+			for _, Value in ipairs(Stack) do
+				if Value.registers ~= nil then
 					Flag = true
 					break
 				end
@@ -108,11 +118,11 @@ local IntersectionResult = TModule.intersection(TModule.strictInterface({
 		return true
 	end
 end)
-local BacktraceReportModule = {
+local Module = {
 	IAttributes = OptionalResult,
 	IAnnotations = OptionalResult1
 }
-BacktraceReportModule.__index = BacktraceReportModule
+Module.__index = Module
 
 local function _(p3)
 	-- upvalues: CryoModule (copy)
@@ -130,14 +140,14 @@ local function _(p3)
 	return ""
 end
 
-function BacktraceReportModule.validate(p3)
+function Module.validate(p3)
 	-- upvalues: IntersectionResult (copy)
 	return IntersectionResult(p3)
 end
 
-function BacktraceReportModule.new()
-	-- upvalues: HttpService (copy), BacktraceReportModule (copy)
-	local config = {
+function Module.new()
+	-- upvalues: HttpService (copy), Module (copy)
+	local Data = {
 		lang = "lua",
 		langVersion = "Roblox",
 		agent = "backtrace-Lua",
@@ -147,114 +157,124 @@ function BacktraceReportModule.new()
 		timestamp = os.time(),
 		threads = {}
 	}
-	setmetatable(config, BacktraceReportModule)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function BacktraceReportModule:addAttributes(p3)
+function Module:addAttributes(p3)
 	-- upvalues: CryoModule (copy)
 	if type(p3) == "table" then
 		self.attributes = CryoModule.Dictionary.join(self.attributes or {}, p3)
-		
-		return
 	else
 		warn("Cannot add attributes of type: ", (type(p3)))
 	end
 end
 
-function BacktraceReportModule:addAnnotations(Annotations)
+function Module:addAnnotations(Annotations)
 	-- upvalues: CryoModule (copy)
 	if type(Annotations) == "table" then
 		self.annotations = CryoModule.Dictionary.join(self.annotations or {}, Annotations)
-		
-		return
 	else
 		warn("Cannot add annotations of type: ", (type(Annotations)))
 	end
 end
 
-function BacktraceReportModule:addStackToThread(Stack, Name)
+function Module:addStackToThread(Stack, Name)
 	-- upvalues: CryoModule (copy)
 	self.threads = CryoModule.Dictionary.join(self.threads, { [Name] = { name = Name, stack = Stack } })
 end
 
-function BacktraceReportModule:addStackToMainThread(Stack)
+function Module:addStackToMainThread(Stack)
 	self:addStackToThread(Stack, self.mainThread)
 end
 
-function BacktraceReportModule.fromMessageAndStack(p3, p4)
-	-- upvalues: BacktraceReportModule (copy), ProcessErrorStackModule (copy), CryoModule (copy)
-	local NewBacktraceReport = BacktraceReportModule.new()
-	NewBacktraceReport:addAttributes({ ["error.message"] = p3 })
+function Module.fromMessageAndStack(p3, p4)
+	-- upvalues: Module (copy), ProcessErrorStackModule (copy), CryoModule (copy)
+	local NewModule = Module.new()
+	NewModule:addAttributes({ ["error.message"] = p3 })
 	local ProcessErrorStackModuleResult, ProcessErrorStackModuleResult2 = ProcessErrorStackModule(p4)
-	NewBacktraceReport:addStackToMainThread(ProcessErrorStackModuleResult)
-	NewBacktraceReport.sourceCode = ProcessErrorStackModuleResult2
-	local t = {}
-	local SourceCode = NewBacktraceReport.sourceCode
+	NewModule:addStackToMainThread(ProcessErrorStackModuleResult)
+	NewModule.sourceCode = ProcessErrorStackModuleResult2
+	local T = {}
+	local SourceCode = NewModule.sourceCode
+	local Flag = false
 	local Path = nil
-	repeat
-		if SourceCode and type(SourceCode) == "table" then
-			local KeysResult = CryoModule.Dictionary.keys(SourceCode)
-			
-			if #KeysResult > 0 then
-				local SourceCodeEntry = SourceCode[KeysResult[1]]
-				
-				if SourceCodeEntry and SourceCodeEntry.path ~= nil then
-					Path = SourceCodeEntry.path
-					break
-				end
-			end
-		end
-		Path = ""
-	until true
-	t.MainSourcePath = Path
-	NewBacktraceReport:addAttributes(t)
 	
-	return NewBacktraceReport
+	if SourceCode and type(SourceCode) == "table" then
+		local KeysResult = CryoModule.Dictionary.keys(SourceCode)
+		
+		if #KeysResult > 0 then
+			local SourceCodeEntry = SourceCode[KeysResult[1]]
+			
+			if SourceCodeEntry and SourceCodeEntry.path ~= nil then
+				Path = SourceCodeEntry.path
+			else
+				Flag = true
+			end
+		else
+			Flag = true
+		end
+	else
+		Flag = true
+	end
+	if Flag then
+		Path = ""
+	end
+	T.MainSourcePath = Path
+	NewModule:addAttributes(T)
+	
+	return NewModule
 end
 
-function BacktraceReportModule:fromDetails()
-	-- upvalues: BacktraceReportModule (copy), ProcessErrorStackModule (copy), CryoModule (copy)
-	local NewBacktraceReport = BacktraceReportModule.new()
-	NewBacktraceReport:addAttributes({ ["error.message"] = self.message })
-	NewBacktraceReport.sourceCode = {}
-	local v1 = 0
+function Module:fromDetails()
+	-- upvalues: Module (copy), ProcessErrorStackModule (copy), CryoModule (copy)
+	local NewModule = Module.new()
+	NewModule:addAttributes({ ["error.message"] = self.message })
+	NewModule.sourceCode = {}
+	local A = 0
 	
-	for i, stack in ipairs(self.stacks) do
-		local ProcessErrorStackModuleResult, ProcessErrorStackModuleResult2, ProcessErrorStackModuleResult3 = ProcessErrorStackModule(stack, v1)
+	for i, Stack in ipairs(self.stacks) do
+		local ProcessErrorStackModuleResult, ProcessErrorStackModuleResult2, ProcessErrorStackModuleResult3 = ProcessErrorStackModule(Stack, A)
 		
 		if i == 1 then
-			NewBacktraceReport:addStackToMainThread(ProcessErrorStackModuleResult)
+			NewModule:addStackToMainThread(ProcessErrorStackModuleResult)
 		else
-			NewBacktraceReport:addStackToThread(ProcessErrorStackModuleResult, "stack" .. i)
+			NewModule:addStackToThread(ProcessErrorStackModuleResult, "stack" .. i)
 		end
-		NewBacktraceReport.sourceCode = CryoModule.Dictionary.join(NewBacktraceReport.sourceCode, ProcessErrorStackModuleResult2)
-		v1 = ProcessErrorStackModuleResult3
+		NewModule.sourceCode = CryoModule.Dictionary.join(NewModule.sourceCode, ProcessErrorStackModuleResult2)
+		A = ProcessErrorStackModuleResult3
 	end
-	NewBacktraceReport:addAnnotations(self.annotations)
-	local t = {}
-	local SourceCode = NewBacktraceReport.sourceCode
+	NewModule:addAnnotations(self.annotations)
+	local T = {}
+	local SourceCode = NewModule.sourceCode
+	local Flag = false
 	local Path = nil
-	repeat
-		if SourceCode and type(SourceCode) == "table" then
-			local KeysResult = CryoModule.Dictionary.keys(SourceCode)
-			
-			if #KeysResult > 0 then
-				local SourceCodeEntry = SourceCode[KeysResult[1]]
-				
-				if SourceCodeEntry and SourceCodeEntry.path ~= nil then
-					Path = SourceCodeEntry.path
-					break
-				end
-			end
-		end
-		Path = ""
-	until true
-	t.MainSourcePath = Path
-	NewBacktraceReport:addAttributes(t)
 	
-	return NewBacktraceReport
+	if SourceCode and type(SourceCode) == "table" then
+		local KeysResult = CryoModule.Dictionary.keys(SourceCode)
+		
+		if #KeysResult > 0 then
+			local SourceCodeEntry = SourceCode[KeysResult[1]]
+			
+			if SourceCodeEntry and SourceCodeEntry.path ~= nil then
+				Path = SourceCodeEntry.path
+			else
+				Flag = true
+			end
+		else
+			Flag = true
+		end
+	else
+		Flag = true
+	end
+	if Flag then
+		Path = ""
+	end
+	T.MainSourcePath = Path
+	NewModule:addAttributes(T)
+	
+	return NewModule
 end
 
-return BacktraceReportModule
+return Module

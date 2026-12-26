@@ -1,7 +1,11 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 30.6ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Parent = script:FindFirstAncestor("PeekView").Parent
 local UserInputService = game:GetService("UserInputService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
+local EventIngestService = game:GetService("EventIngestService")
 local RunService = game:GetService("RunService")
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -13,13 +17,14 @@ local RoactRoduxModule = require(Parent.RoactRodux)
 local PeekViewStateModule = require(script.Parent.PeekViewState)
 local ScrimModule = require(script.Parent.Scrim)
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
+local Images = UIBloxModule.App.ImageSet.Images
 local ExternalEventConnection = require(Parent.RoactUtils).ExternalEventConnection
 local ArgCheckModule = require(Parent.ArgCheck)
 local InputTypeConstants = require(Parent.InputType).InputTypeConstants
 local GamepadUtils = require(Parent.InputUi).Gamepad.GamepadUtils
 local GetInputGroupFunction = require(Parent.InputType).getInputGroup
 local PeekViewDismissedEventModule = require(script.Parent.analytics.peekViewDismissedEvent)
-local NewResult = require(Parent.Analytics).AnalyticsReporters.EventIngest.new((game:GetService("EventIngestService")))
+local NewResult = require(Parent.Analytics).AnalyticsReporters.EventIngest.new(EventIngestService)
 local SwitchAccountScrimErrorFunction = require(Parent.UiShellEvents).switchAccountScrimError
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FocusNavigableSurfaceWrapper = FocusNavigationUtilsModule.FocusNavigableSurfaceWrapper
@@ -35,7 +40,7 @@ local FixPeekViewAnimationJitter = game:DefineFastFlag("FixPeekViewAnimationJitt
 local FFlagPeekViewFixBriefHeightLayoutRace = require(Parent.SharedFlags).FFlagPeekViewFixBriefHeightLayoutRace
 local FFlagPeekViewFixFullHeightLayoutRace = require(Parent.SharedFlags).FFlagPeekViewFixFullHeightLayoutRace
 local _Rect = Rect.new(9, 9, 9, 9)
-local IconsNavigationSwipe = UIBloxModule.App.ImageSet.Images["icons/navigation/swipe"]
+local IconsNavigationSwipe = Images["icons/navigation/swipe"]
 local ScaledFIntPeekViewTransitionDelayTiming = 0.1 * GetFIntPeekViewTransitionDelayTimingFunction()
 local Hidden = PeekViewStateModule.Hidden
 local Closed = PeekViewStateModule.Closed
@@ -93,7 +98,9 @@ function PeekView.init(p1)
 	p1.fillingAreaRef = RoactModule.createRef()
 	p1.swipeScrollingFrameRef = RoactModule.createRef()
 	p1.bottomContainerRef = RoactModule.createRef()
-	p1.transitionPercent, p1.setTransitionPercent = RoactModule.createBinding(0)
+	local Binding, Binding2 = RoactModule.createBinding(0)
+	p1.transitionPercent = Binding
+	p1.setTransitionPercent = Binding2
 	
 	function p1.onAbsoluteWindowSizeChanged(p2)
 		-- upvalues: p1 (copy)
@@ -107,17 +114,21 @@ function PeekView.init(p1)
 	
 	function p1.withStyle(Callback)
 		-- upvalues: p1 (copy), UIBloxModule (upval)
-		return if p1.props.withNewThemeProvider then UIBloxModule.Style.withStyle(Callback) else Callback({
-			Theme = {
-				BackgroundDefault = { Transparency = 0, Color = Color3.fromRGB(35, 37, 39) },
-				UIEmphasis = {
-					Transparency = 0.7,
-					Color = Color3.fromRGB(255, 255, 255)
+		if p1.props.withNewThemeProvider then
+			return UIBloxModule.Style.withStyle(Callback)
+		else
+			return Callback({
+				Theme = {
+					BackgroundDefault = { Transparency = 0, Color = Color3.fromRGB(35, 37, 39) },
+					UIEmphasis = {
+						Transparency = 0.7,
+						Color = Color3.fromRGB(255, 255, 255)
+					},
+					DropShadow = { Transparency = 0, Color = Color3.fromRGB(0, 0, 0) }
 				},
-				DropShadow = { Transparency = 0, Color = Color3.fromRGB(0, 0, 0) }
-			},
-			Settings = { ReducedMotion = false }
-		})
+				Settings = { ReducedMotion = false }
+			})
+		end
 	end
 	
 	function p1.inputBeganCallback(Input)
@@ -125,8 +136,6 @@ function PeekView.init(p1)
 		if not p1.isMounted then return end
 		if Input.UserInputType == Enum.UserInputType.Touch then
 			p1.isTouched = true
-			
-			return
 		end
 	end
 	
@@ -136,8 +145,6 @@ function PeekView.init(p1)
 		if Input.UserInputType == Enum.UserInputType.Touch then
 			p1.isTouched = false
 			p1.checkGoTo()
-			
-			return
 		end
 	end
 	
@@ -257,8 +264,6 @@ function PeekView.init(p1)
 			p1.updateSwipeScrollingFrame()
 		elseif not p1:isAnimating() or p1.viewType ~= Hidden then
 			p1.updateSwipeScrollingFrame()
-			
-			return
 		end
 	end
 	
@@ -313,16 +318,16 @@ function PeekView.init(p1)
 		if Y ~= math.floor(Y) then
 			if not EnableFastScrollingFixTest then
 				if GetFFlagPreventSuperBriefPeekViewCloseFunction() then
-					local Floored = math.floor(Y + 0.5)
+					local FlooredY = math.floor(Y + 0.5)
 					
 					if p1.viewType == PeekViewStateModule.SuperBrief and p1.props.minimizeToSuperBrief then
 						local SuperBriefViewY = p1.getSuperBriefViewY()
 						
-						if SuperBriefViewY ~= nil and Floored ~= nil and Floored < SuperBriefViewY then
-							Floored = SuperBriefViewY
+						if SuperBriefViewY ~= nil and FlooredY ~= nil and FlooredY < SuperBriefViewY then
+							FlooredY = SuperBriefViewY
 						end
 					end
-					Current.CanvasPosition = Vector2.new(0, Floored)
+					Current.CanvasPosition = Vector2.new(0, FlooredY)
 				else
 					Current.CanvasPosition = Vector2.new(0, (math.floor(Y + 0.5)))
 				end
@@ -420,8 +425,6 @@ function PeekView.init(p1)
 			end
 			if Y1 <= SuperBriefViewY then
 				p1:handleCurYFromClosedToSuperBrief(Y1, SuperBriefViewY, Y, IsYAbove, IsYBelow)
-				
-				return
 			end
 		elseif Y1 <= BriefViewY then
 			p1:handleCurYFromClosedToBrief(Y1, IsYAbove, IsYBelow)
@@ -500,8 +503,6 @@ function PeekView.init(p1)
 			
 			if Brief1 == Full then
 				p1:adjustScrollingFramePosition()
-				
-				return
 			end
 		else
 			local CurrentTime = tick()
@@ -522,8 +523,9 @@ function PeekView.init(p1)
 							p1.swipeScrollingFrameRef:getValue().ScrollVelocity = Vector2.new(0, 0)
 						end
 						local Current = if AXMigratePeekViewToFocusNavigation then p1.props.swipeScrollingFrameRef.current else p1.swipeScrollingFrameRef.current
+						local Y = if AXMigratePeekViewToFocusNavigation then p1.props.containerFrameRef.current.AbsoluteSize.Y else p1.containerFrameRef.current.AbsoluteSize.Y
 						local SelfGoToViewSize = ArgCheckModule.isNotNil(p1.getViewSize(Brief1), "self.goTo.viewSize")
-						local NewScale = (if AXMigratePeekViewToFocusNavigation then p1.props.containerFrameRef.current.AbsoluteSize.Y else p1.containerFrameRef.current.AbsoluteSize.Y) * SelfGoToViewSize.Scale + SelfGoToViewSize.Offset
+						local NewY = Y * SelfGoToViewSize.Scale + SelfGoToViewSize.Offset
 						
 						if Brief1 == Brief then
 							Elapsed -= ScaledFIntPeekViewTransitionDelayTiming
@@ -534,10 +536,9 @@ function PeekView.init(p1)
 							if Brief1 == Full then
 								p1:adjustScrollingFramePosition()
 							end
-							return
 						else
-							local Y = Current.CanvasPosition.Y
-							Current.CanvasPosition = Vector2.new(0, Y + (NewScale - Y) * math.sin(Elapsed * 2.468394227820552))
+							local Y1 = Current.CanvasPosition.Y
+							Current.CanvasPosition = Vector2.new(0, Y1 + (NewY - Y1) * math.sin(Elapsed * 2.468394227820552))
 						end
 					end
 				end)
@@ -562,20 +563,19 @@ function PeekView.init(p1)
 				end
 				local Elapsed = tick() - CurrentTime
 				
-				if Elapsed < 0.35 then
+				if Elapsed >= 0.35 then
+					p1:setState({
+						canvasGroupTransparency = if Brief1 == Closed then 1 else 0
+					})
+					p1.setViewType(Brief1, p2)
+					
+					if Brief1 == Full then
+						p1:adjustScrollingFramePosition()
+					end
+				else
 					p1:setState({
 						canvasGroupTransparency = if Brief1 == Closed then Elapsed / 0.35 else 1 - Elapsed / 0.35
 					})
-					
-					return
-				end
-				p1:setState({
-					canvasGroupTransparency = if Brief1 == Closed then 1 else 0
-				})
-				p1.setViewType(Brief1, p2)
-				
-				if Brief1 == Full then
-					p1:adjustScrollingFramePosition()
 				end
 			end)
 		end
@@ -586,8 +586,6 @@ function PeekView.init(p1)
 		if AXMigratePeekViewToFocusNavigation then
 			if p1.props.swipeScrollingFrameRef.current and p1.state.lastInputGroup == InputTypeConstants.Gamepad then
 				p1:adjustScrollingFramePosition()
-				
-				return
 			end
 		elseif p1.swipeScrollingFrameRef.current and p1.state.lastInputGroup == InputTypeConstants.Gamepad then
 			p1:adjustScrollingFramePosition()
@@ -601,11 +599,8 @@ function PeekView.handleCurYAboveFullViewY(p1, p2)
 		if p1.viewType == Full then
 			p1.setViewType(Extended)
 		end
-		return
 	elseif p2 then
 		p1.goTo(Full)
-		
-		return
 	else
 		p1.setViewType(Extended)
 	end
@@ -617,33 +612,25 @@ function PeekView.handleCurYFromBriefToFull(p1, Y, Y1: number, p2, p3)
 	local MinimizeToSuperBrief = p1.props.minimizeToSuperBrief
 	local Value = if AXMigratePeekViewToFocusNavigation then p1.props.swipeScrollingFrameRef:getValue() else p1.swipeScrollingFrameRef:getValue()
 	local BriefViewY = p1.getBriefViewY()
-	local v1 = (if AXMigratePeekViewToFocusNavigation then p1.props.getFullViewY() else p1.getFullViewY()) - BriefViewY
+	local A = (if AXMigratePeekViewToFocusNavigation then p1.props.getFullViewY() else p1.getFullViewY()) - BriefViewY
 	
 	if p1.viewType == Full then
 		if Value.AbsoluteCanvasSize.Y - Value.AbsoluteWindowSize.Y - 1 < Y then return end
-		if p3 or Y < BriefViewY + v1 * 0.8 then
+		if p3 or Y < BriefViewY + A * 0.8 then
 			if CanDragFullViewToBrief and (not (p3 and Y1 > 500) or MinimizeToSuperBrief) then
 				p1.goTo(Brief)
-				
-				return
 			else
 				p1.goTo(Closed, nil, nil, {
 					dismissMethod = PeekViewDismissedEventModule.dismissMethodEnum.swipe
 				})
-				
-				return
 			end
 		end
 	elseif p1.viewType == Extended then
-		if not p3 or Y < BriefViewY + v1 * 0.8 or Y1 > -1 then
+		if not p3 or Y < BriefViewY + A * 0.8 or Y1 > -1 then
 			p1.goTo(Full)
-			
-			return
 		end
-	elseif p2 or BriefViewY + v1 * 0.2 < Y then
+	elseif p2 or BriefViewY + A * 0.2 < Y then
 		p1.goTo(Full)
-		
-		return
 	else
 		p1.goTo(Brief)
 	end
@@ -653,35 +640,24 @@ function PeekView.handleCurYFromSuperBriefToBrief(p1, Y, SuperBriefViewY, Y1: nu
 	-- upvalues: AXMigratePeekViewToFocusNavigation (copy), Full (copy), SuperBrief (copy), Closed (copy), PeekViewDismissedEventModule (copy), Brief (copy), Extended (copy)
 	local CanDragFullViewToBrief = p1.props.canDragFullViewToBrief
 	local MinimizeToSuperBrief = p1.props.minimizeToSuperBrief
-	local v1 = (if AXMigratePeekViewToFocusNavigation then p1.props.getFullViewY() else p1.getFullViewY()) - SuperBriefViewY
+	local A = (if AXMigratePeekViewToFocusNavigation then p1.props.getFullViewY() else p1.getFullViewY()) - SuperBriefViewY
 	
 	if p1.viewType == Full then
-		if not p3 and Y >= SuperBriefViewY + v1 * 0.8 then
+		if not (p3 or Y < SuperBriefViewY + A * 0.8) then
 			p1.goTo(Brief)
-			
-			return
-		end
-		if CanDragFullViewToBrief and (not (p3 and Y1 > 500) or MinimizeToSuperBrief) then
+		elseif CanDragFullViewToBrief and (not (p3 and Y1 > 500) or MinimizeToSuperBrief) then
 			p1.goTo(SuperBrief)
-			
-			return
 		else
 			p1.goTo(Closed, nil, nil, {
 				dismissMethod = PeekViewDismissedEventModule.dismissMethodEnum.swipe
 			})
-			
-			return
 		end
 	elseif p1.viewType == Extended then
-		if not p3 or Y < SuperBriefViewY + v1 * 0.8 or Y1 > -1 then
+		if not p3 or Y < SuperBriefViewY + A * 0.8 or Y1 > -1 then
 			p1.goTo(Brief)
-			
-			return
 		end
-	elseif p2 or SuperBriefViewY + v1 * 0.2 < Y then
+	elseif p2 or SuperBriefViewY + A * 0.2 < Y then
 		p1.goTo(Brief)
-		
-		return
 	else
 		if CanDragFullViewToBrief and (not (p3 and Y1 > 500) or MinimizeToSuperBrief) then
 			p1.goTo(SuperBrief)
@@ -704,19 +680,13 @@ function PeekView.handleCurYFromClosedToSuperBrief(p1, Y, SuperBriefViewY: numbe
 			p1.goTo(Closed, nil, nil, {
 				dismissMethod = PeekViewDismissedEventModule.dismissMethodEnum.swipe
 			})
-			
-			return
 		else
 			p1.goTo(SuperBrief)
-			
-			return
 		end
-	elseif (p2 and Y1 > 500 or not p3 and SuperBriefViewYDelta * 0.8 >= Y) and not MinimizeToSuperBrief then
+	elseif (p2 and Y1 > 500 or not (p3 or SuperBriefViewYDelta * 0.8 < Y)) and not MinimizeToSuperBrief then
 		p1.goTo(Closed, nil, nil, {
 			dismissMethod = PeekViewDismissedEventModule.dismissMethodEnum.swipe
 		})
-		
-		return
 	else
 		p1.goTo(SuperBrief)
 	end
@@ -731,17 +701,11 @@ function PeekView.handleCurYFromClosedToBrief(p1, Y, p2, p3)
 			p1.goTo(Closed, nil, nil, {
 				dismissMethod = PeekViewDismissedEventModule.dismissMethodEnum.swipe
 			})
-			
-			return
 		else
 			p1.goTo(Brief)
-			
-			return
 		end
 	elseif p3 or 0 + BriefViewYDelta * 0.2 < Y then
 		p1.goTo(Brief)
-		
-		return
 	else
 		p1.goTo(Closed, nil, nil, {
 			dismissMethod = PeekViewDismissedEventModule.dismissMethodEnum.swipe
@@ -775,13 +739,13 @@ function PeekView.adjustScrollingFramePosition(p1)
 	Current.CanvasPosition = Vector2.new(Current.CanvasPosition.X, (math.max(0, (math.min(Y2, (Current.AbsoluteCanvasSize.Y or Current.CanvasSize.Y.Offset) - Current.AbsoluteWindowSize.Y)))))
 end
 
-function PeekView.handleThumbstickInput(p1, p2, p3)
+function PeekView.handleThumbstickInput(p1, p2, Scale)
 	-- upvalues: GamepadUtils (copy)
 	local Position = p2.Position
 	local Value = p1.swipeScrollingFrameRef:getValue()
 	
 	if p1.containerFrameRef:getValue() and Value then
-		local NewY = Value.CanvasPosition.Y + p3 * -GamepadUtils.normalizeStickByDeadzone(Position).Y * 1000
+		local NewY = Value.CanvasPosition.Y + Scale * -GamepadUtils.normalizeStickByDeadzone(Position).Y * 1000
 		
 		if p1.getFullViewY() < NewY then
 			Value.CanvasPosition = Vector2.new(0, NewY)
@@ -791,7 +755,7 @@ end
 
 function PeekView.renderWithStyle(p1, p2)
 	-- upvalues: RoactModule (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagProfilePlatformPeekDraggerContrast (copy), AXMigratePeekViewToFocusNavigation (copy), SuperBrief (copy), ImageSetLabel (copy), IconsNavigationSwipe (copy), Focusable (copy), RoactGamepadModule (copy), FFlagPeekViewFixBriefHeightLayoutRace (copy), FFlagPeekViewFixFullHeightLayoutRace (copy), _Rect (copy), Brief (copy), Full (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigationUtilsModule (copy), ExternalEventConnection (copy), UserInputService (copy)
-	local Prop = p1.props[RoactModule.Children]
+	local Property = p1.props[RoactModule.Children]
 	local BottomDockedContainerHeight: number = p1.props.bottomDockedContainerHeight
 	local BottomDockedContainerContent = p1.props.bottomDockedContainerContent
 	local ScrollableViewType = p1.props.thumbstickScrollEnabled and p1.state.scrollableViewType
@@ -815,8 +779,9 @@ function PeekView.renderWithStyle(p1, p2)
 		if Current then
 			local Y = Current.CanvasPosition.Y
 			local BriefViewY = p1.getBriefViewY()
+			local FullViewY = if AXMigratePeekViewToFocusNavigation then p1.props.getFullViewY() else p1.getFullViewY()
 			
-			return Transparency + math.max(0, (math.min(1, (Y - BriefViewY) / ((if AXMigratePeekViewToFocusNavigation then p1.props.getFullViewY() else p1.getFullViewY()) - BriefViewY)))) * (1 - Transparency)
+			return Transparency + math.max(0, (math.min(1, (Y - BriefViewY) / (FullViewY - BriefViewY)))) * (1 - Transparency)
 		else
 			return Transparency
 		end
@@ -925,8 +890,8 @@ function PeekView.renderWithStyle(p1, p2)
 					BackgroundTransparency = 1,
 					Size = UDim2.new(1, 0, 0, 0),
 					AutomaticSize = Enum.AutomaticSize.Y
-				}, Prop)
-			} else Prop),
+				}, Property)
+			} else Property),
 			BottomContainerPlaceHolder = BottomDockedContainerHeight > 0 and RoactModule.createElement("Frame", {
 				LayoutOrder = 5,
 				BackgroundTransparency = 1,
@@ -987,26 +952,28 @@ function PeekView.render(p1)
 			GroupTransparency = p1.state.canvasGroupTransparency
 		}, { p1:renderWithStyle(p2) }) else p1:renderWithStyle(p2)
 		
-		return if p1.props.hasScrim then RoactModule.createElement(ScrimModule, {
-			[RoactModule.Ref] = if AXMigratePeekViewToFocusNavigation then p1.props.containerFrameRef else p1.containerFrameRef,
-			onActivated = function()
-				-- upvalues: p1 (upval), Closed (upval), PeekViewDismissedEventModule (upval)
-				if not p1.isInGoToState then
-					p1.goTo(Closed, nil, nil, {
-						dismissMethod = PeekViewDismissedEventModule.dismissMethodEnum.scrimTap
-					})
-					
-					return
-				end
-			end,
-			onSizeChanged = p1.onContainerFrameAbsoluteSizeChanged
-		}, CanvasGroup) else RoactModule.createElement("Frame", {
-			Size = UDim2.new(1, 0, 1, 0),
-			BackgroundTransparency = 1,
-			ClipsDescendants = false,
-			[RoactModule.Ref] = if AXMigratePeekViewToFocusNavigation then p1.props.containerFrameRef else p1.containerFrameRef,
-			[RoactModule.Change.AbsoluteSize] = p1.onContainerFrameAbsoluteSizeChanged
-		}, CanvasGroup)
+		if p1.props.hasScrim then
+			return RoactModule.createElement(ScrimModule, {
+				[RoactModule.Ref] = if AXMigratePeekViewToFocusNavigation then p1.props.containerFrameRef else p1.containerFrameRef,
+				onActivated = function()
+					-- upvalues: p1 (upval), Closed (upval), PeekViewDismissedEventModule (upval)
+					if not p1.isInGoToState then
+						p1.goTo(Closed, nil, nil, {
+							dismissMethod = PeekViewDismissedEventModule.dismissMethodEnum.scrimTap
+						})
+					end
+				end,
+				onSizeChanged = p1.onContainerFrameAbsoluteSizeChanged
+			}, CanvasGroup)
+		else
+			return RoactModule.createElement("Frame", {
+				Size = UDim2.new(1, 0, 1, 0),
+				BackgroundTransparency = 1,
+				ClipsDescendants = false,
+				[RoactModule.Ref] = if AXMigratePeekViewToFocusNavigation then p1.props.containerFrameRef else p1.containerFrameRef,
+				[RoactModule.Change.AbsoluteSize] = p1.onContainerFrameAbsoluteSizeChanged
+			}, CanvasGroup)
+		end
 	end)
 end
 
@@ -1022,11 +989,12 @@ function PeekView.didMount(p1)
 			end
 		end)
 	end
+	local Hidden = p1.props.hidden
 	local MountAsFullView = p1.props.mountAsFullView
 	local MountAnimation = p1.props.mountAnimation
 	local StateOnMount = if GetFFlagEnablePeekViewStateOnMountParamFunction() then p1.props.stateOnMount else nil
 	
-	if not p1.props.hidden then
+	if not Hidden then
 		if MountAsFullView then
 			p1.goTo(Full, MountAnimation, p1.useReducedMotion)
 		elseif StateOnMount == nil then
@@ -1095,31 +1063,35 @@ end
 
 local function PeekViewContainer(p1)
 	-- upvalues: ReactModule (copy), GamepadUtils (copy), UsePeekViewFocusNavigationBindingsModule (copy), PeekView (ref), CryoModule (copy)
-	local ScrollingFrameRef = if p1.scrollingFrameRef then p1.scrollingFrameRef else ReactModule.useRef(nil)
 	local UseRefResult = ReactModule.useRef(nil)
+	
+	if p1.scrollingFrameRef then
+		UseRefResult = p1.scrollingFrameRef
+	end
+	local UseRefResult1 = ReactModule.useRef(nil)
 	local FullViewContentHeight = nil
 	FullViewContentHeight = if p1.fullViewContentHeight then p1.fullViewContentHeight else UDim.new(1, 0)
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult (copy), FullViewContentHeight (ref)
-		return UseRefResult.current.AbsoluteSize.Y * FullViewContentHeight.Scale + FullViewContentHeight.Offset
-	end, { FullViewContentHeight, UseRefResult })
-	UsePeekViewFocusNavigationBindingsModule((ReactModule.useCallback(function(p2, p3)
-		-- upvalues: ScrollingFrameRef (ref), UseRefResult (copy), GamepadUtils (upval), UseResult (copy)
+		-- upvalues: UseRefResult1 (copy), FullViewContentHeight (ref)
+		return UseRefResult1.current.AbsoluteSize.Y * FullViewContentHeight.Scale + FullViewContentHeight.Offset
+	end, { FullViewContentHeight, UseRefResult1 })
+	UsePeekViewFocusNavigationBindingsModule((ReactModule.useCallback(function(p2, Scale)
+		-- upvalues: UseRefResult (ref), UseRefResult1 (copy), GamepadUtils (upval), UseResult (copy)
 		local Position = p2.Position
-		local Value = ScrollingFrameRef:getValue()
+		local Value = UseRefResult:getValue()
 		
-		if UseRefResult:getValue() and Value then
-			local NewY = Value.CanvasPosition.Y + p3 * -GamepadUtils.normalizeStickByDeadzone(Position).Y * 1000
+		if UseRefResult1:getValue() and Value then
+			local NewY = Value.CanvasPosition.Y + Scale * -GamepadUtils.normalizeStickByDeadzone(Position).Y * 1000
 			
 			if UseResult() < NewY then
 				Value.CanvasPosition = Vector2.new(0, NewY)
 			end
 		end
-	end, { UseResult, ScrollingFrameRef, UseRefResult })))
+	end, { UseResult, UseRefResult, UseRefResult1 })))
 	
 	return ReactModule.createElement(PeekView, CryoModule.Dictionary.join(p1, {
-		swipeScrollingFrameRef = ScrollingFrameRef,
-		containerFrameRef = UseRefResult,
+		swipeScrollingFrameRef = UseRefResult,
+		containerFrameRef = UseRefResult1,
 		fullViewContentHeight = FullViewContentHeight,
 		getFullViewY = UseResult
 	}))

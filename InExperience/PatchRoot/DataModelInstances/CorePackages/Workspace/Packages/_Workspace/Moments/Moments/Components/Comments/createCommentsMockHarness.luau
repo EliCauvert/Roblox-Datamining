@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script:FindFirstAncestor("Moments").Parent
 local MomentsCommentsModule = require(Parent.DataHydration.MomentsComments)
 local MomentsCreateCommentsMockNetworkModule = require(Parent.DataHydration.MomentsCreateCommentsMockNetwork)
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
@@ -28,8 +31,6 @@ return function(p1)
 				Flag = true
 				CommentCollectionStoreModule.dispose()
 				MomentsCommentsStore.dispose()
-				
-				return
 			end
 		end
 	}

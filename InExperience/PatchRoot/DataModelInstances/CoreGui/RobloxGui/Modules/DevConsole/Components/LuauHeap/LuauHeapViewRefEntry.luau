@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local Components = script.Parent.Parent.Parent.Components
@@ -54,9 +57,9 @@ function LuauHeapViewRefEntry:renderValues(List)
 	local _UDim2 = UDim2.new(ValueCellWidth, -ValuePadding, 0, RefEntryFrameHeight)
 	local _UDim2_1 = UDim2.new(1 - ValueCellWidth * #List, ValuePadding, 0, 0)
 	
-	for i, value in List do
+	for i, Value in List do
 		Elements[tostring(i)] = RoactModule.createElement(BorderedCellLabel, {
-			text = tostring(value),
+			text = tostring(Value),
 			size = _UDim2,
 			pos = _UDim2_1 + UDim2.fromScale(ValueCellWidth * (i - 1), 0)
 		})
@@ -69,13 +72,13 @@ function LuauHeapViewRefEntry.renderChildren(p1, Paths)
 	local Elements = {}
 	
 	if p1.state.expanded and Paths and #Paths then
-		for LayoutOrder, path in ipairs(Paths) do
+		for LayoutOrder, Path in ipairs(Paths) do
 			Elements[LayoutOrder] = RoactModule.createElement(LuauHeapViewPathEntryModule, {
 				depth = 1,
 				tokens = p1.props.tokens,
 				layoutOrder = LayoutOrder,
 				name = `Path #{LayoutOrder}`,
-				data = path
+				data = Path
 			})
 		end
 	end
@@ -110,7 +113,7 @@ function LuauHeapViewRefEntry.render(p2)
 		local Size = Props.size or UDim2.new(1, 0, 0, RefEntryFrameHeight)
 		local LayoutOrder = Props.layoutOrder or 0
 		local Data = Props.data
-		local list = { `{Data.Count}`, `{Data.Instances}` }
+		local List = { `{Data.Count}`, `{Data.Instances}` }
 		
 		return RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
@@ -133,10 +136,10 @@ function LuauHeapViewRefEntry.render(p2)
 			}, {
 				name = RoactModule.createElement(CellLabelModule, {
 					text = Data.Name,
-					size = UDim2.new(UDim.new(1 - ValueCellWidth * #list, 0), UDim.new(1, 0)),
+					size = UDim2.new(UDim.new(1 - ValueCellWidth * #List, 0), UDim.new(1, 0)),
 					pos = UDim2.new(0, CellPadding, 0, 0)
 				}),
-				values = RoactModule.createFragment(p2:renderValues(list))
+				values = RoactModule.createFragment(p2:renderValues(List))
 			}),
 			children = RoactModule.createFragment(p2:renderChildren(Data.Paths))
 		})

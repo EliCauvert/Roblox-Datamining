@@ -1,4 +1,7 @@
-﻿local Groups = script:FindFirstAncestor("Groups")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.SduiSharedUtilities)
@@ -9,9 +12,13 @@ local _ = require(Groups.Common.Types)
 
 return function(p1, p2, p3, p4, p5)
 	-- upvalues: SidebarChangeCountsModule (copy), PromiseModule (copy)
-	local function _()
+	local function read()
 		-- upvalues: p3 (copy), SidebarChangeCountsModule (upval), p1 (copy), p4 (copy), p5 (copy)
-		return if p3 then SidebarChangeCountsModule.fetchCounted(p1, p3, true, p4, p5) else SidebarChangeCountsModule.fetchRefresh(p1, p5)
+		if p3 then
+			return SidebarChangeCountsModule.fetchCounted(p1, p3, true, p4, p5)
+		else
+			return SidebarChangeCountsModule.fetchRefresh(p1, p5)
+		end
 	end
 	local Counted = nil
 	local Counted2 = nil

@@ -1,47 +1,50 @@
-﻿return function(p1: number)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+return function(Scale: number)
 	return {
 		Typography = {
 			Title = {
 				LineHeight = 1.032,
 				LetterSpacing = -0.01,
 				Font = Enum.Font.BuilderSansBold,
-				FontSize = 35.28 * p1
+				FontSize = 35.28 * Scale
 			},
 			Header = {
 				LineHeight = 0.952,
 				LetterSpacing = -0.01,
 				Font = Enum.Font.BuilderSansBold,
-				FontSize = 25.2 * p1
+				FontSize = 25.2 * Scale
 			},
 			Subheader = {
 				LineHeight = 1.111,
 				LetterSpacing = 0,
 				Font = Enum.Font.BuilderSansBold,
-				FontSize = 20.16 * p1
+				FontSize = 20.16 * Scale
 			},
 			Body = {
 				LineHeight = 1.111,
 				LetterSpacing = 0,
 				Font = Enum.Font.BuilderSans,
-				FontSize = 20.16 * p1
+				FontSize = 20.16 * Scale
 			},
 			CaptionHeader = {
 				LineHeight = 1.032,
 				LetterSpacing = 0.01,
 				Font = Enum.Font.BuilderSansMedium,
-				FontSize = 15.12 * p1
+				FontSize = 15.12 * Scale
 			},
 			CaptionBody = {
 				LineHeight = 1.032,
 				LetterSpacing = 0,
 				Font = Enum.Font.BuilderSans,
-				FontSize = 15.12 * p1
+				FontSize = 15.12 * Scale
 			},
 			Footer = {
 				LineHeight = 1.111,
 				LetterSpacing = 0.01,
 				Font = Enum.Font.BuilderSansMedium,
-				FontSize = 12.6 * p1
+				FontSize = 12.6 * Scale
 			}
 		},
 		Color = {
@@ -216,22 +219,22 @@
 		Radius = {
 			None = 0,
 			Circle = 9999,
-			Small = 4 * p1,
-			Medium = 8 * p1,
-			Large = 12 * p1,
-			XLarge = 16 * p1
+			Small = 4 * Scale,
+			Medium = 8 * Scale,
+			Large = 12 * Scale,
+			XLarge = 16 * Scale
 		},
 		Icon = {
 			Size = {
-				Small = 16 * p1,
-				Medium = 36 * p1,
-				Large = 48 * p1,
-				XLarge = 96 * p1,
-				XxLarge = 192 * p1
+				Small = 16 * Scale,
+				Medium = 36 * Scale,
+				Large = 48 * Scale,
+				XLarge = 96 * Scale,
+				XxLarge = 192 * Scale
 			}
 		},
-		Stroke = { Input = 1 * p1, Focus = 2 * p1 },
-		Offset = { Focus = { Inset = 0, Standard = 6 * p1 } },
+		Stroke = { Input = 1 * Scale, Focus = 2 * Scale },
+		Offset = { Focus = { Inset = 0, Standard = 6 * Scale } },
 		Opacity = {
 			State = {
 				Lighten = { Hover = 0.88, Pressed = 0.8 },

@@ -1,6 +1,10 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
+local ToastNotificationsProtocolModule = require(Moments.Parent.ToastNotificationsProtocol)
 local ConstantsModule = require(Moments.Constants)
-local Default = require(Moments.Parent.ToastNotificationsProtocol).ToastNotificationProtocol.default
+local Default = ToastNotificationsProtocolModule.ToastNotificationProtocol.default
 
 return {
 	listen = function(Callback)

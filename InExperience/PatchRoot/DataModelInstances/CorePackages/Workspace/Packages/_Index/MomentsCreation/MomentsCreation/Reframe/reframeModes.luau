@@ -1,5 +1,8 @@
-﻿local BuilderIconsModule = require(script:FindFirstAncestor("MomentsCreation").Parent.BuilderIcons)
-local ReframeModesModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local BuilderIconsModule = require(script:FindFirstAncestor("MomentsCreation").Parent.BuilderIcons)
+local Module = {
 	CROPS = { "9:16", "4:5", "1:1", "16:9" },
 	MODES = {
 		{
@@ -30,28 +33,28 @@ local ReframeModesModule = {
 	},
 	DEFAULT_DISTANCE = 0.7
 }
-ReframeModesModule.DEFAULT_DRAFT = table.freeze({
+Module.DEFAULT_DRAFT = table.freeze({
 	crop = "9:16",
 	mode = "follow",
 	reverse = false,
-	distance = ReframeModesModule.DEFAULT_DISTANCE
+	distance = Module.DEFAULT_DISTANCE
 })
-ReframeModesModule.ACTION_SHOT_MIN_SECONDS = 2
+Module.ACTION_SHOT_MIN_SECONDS = 2
 
-function ReframeModesModule.hasAdjustments(p1): boolean
+function Module.hasAdjustments(p1): boolean
 	return p1 ~= "original" and p1 ~= "action"
 end
 
-function ReframeModesModule.isReversible(p1): boolean
+function Module.isReversible(p1): boolean
 	return p1 == "orbit" or p1 == "drone"
 end
 
-function ReframeModesModule.isModeEnabled(p1, p2): boolean
-	-- upvalues: ReframeModesModule (copy)
-	return p1 ~= "action" or p2 == nil or ReframeModesModule.ACTION_SHOT_MIN_SECONDS <= p2
+function Module.isModeEnabled(p1, p2): boolean
+	-- upvalues: Module (copy)
+	return p1 ~= "action" or p2 == nil or Module.ACTION_SHOT_MIN_SECONDS <= p2
 end
 
-function ReframeModesModule.withMode(p1, Mode)
+function Module.withMode(p1, Mode)
 	return {
 		reverse = false,
 		crop = p1.crop,
@@ -60,27 +63,27 @@ function ReframeModesModule.withMode(p1, Mode)
 	}
 end
 
-function ReframeModesModule.withReset(p1)
-	-- upvalues: ReframeModesModule (copy)
+function Module.withReset(p1)
+	-- upvalues: Module (copy)
 	return {
 		crop = p1.crop,
 		mode = p1.mode,
-		distance = ReframeModesModule.DEFAULT_DISTANCE,
+		distance = Module.DEFAULT_DISTANCE,
 		reverse = p1.reverse
 	}
 end
 
-function ReframeModesModule.isAdjusted(p1): boolean
-	-- upvalues: ReframeModesModule (copy)
-	return p1.distance ~= ReframeModesModule.DEFAULT_DISTANCE
+function Module.isAdjusted(p1): boolean
+	-- upvalues: Module (copy)
+	return p1.distance ~= Module.DEFAULT_DISTANCE
 end
 
-function ReframeModesModule.framesTheSame(p1, p2): boolean
-	-- upvalues: ReframeModesModule (copy)
-	local P8 = p1 or ReframeModesModule.DEFAULT_DRAFT
-	local P9 = p2 or ReframeModesModule.DEFAULT_DRAFT
+function Module.framesTheSame(p1, p2): boolean
+	-- upvalues: Module (copy)
+	local p3 = p1 or Module.DEFAULT_DRAFT
+	local p4 = p2 or Module.DEFAULT_DRAFT
 	
-	return P8.crop == P9.crop and (P8.mode == P9.mode and P8.distance == P9.distance) and P8.reverse == P9.reverse
+	return p3.crop == p4.crop and (p3.mode == p4.mode and p3.distance == p4.distance) and p3.reverse == p4.reverse
 end
 
-return ReframeModesModule
+return Module

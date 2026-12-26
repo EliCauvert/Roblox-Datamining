@@ -1,4 +1,8 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.9ms ]]
+
+local Parent = script.Parent
+local AppearanceSnapshotStoreModule = if require(Parent.SharedFlags).FFlagSplitPaneAvatarInitialSnapshot then require(script.Stores.AppearanceSnapshotStore) else nil
 local _ = require(script.Components.CatalogRowItemCard.CatalogRowItemCardFooter)
 local _ = require(script.Components.AXTooltip.useAXTooltipViewModel)
 local _ = require(script.Stores.AnimatedVisibilityStore.createAnimatedVisibilityStore)
@@ -129,7 +133,7 @@ return {
 		}
 	},
 	Stores = {
-		getAppearanceSnapshotStore = if require(Parent.SharedFlags).FFlagSplitPaneAvatarInitialSnapshot then require(script.Stores.AppearanceSnapshotStore) else nil,
+		getAppearanceSnapshotStore = AppearanceSnapshotStoreModule,
 		AnimatedVisibilityStore = {
 			createAnimatedVisibilityStore = require(script.Stores.AnimatedVisibilityStore.createAnimatedVisibilityStore),
 			AnimatedVisibilityContext = require(script.Stores.AnimatedVisibilityStore.AnimatedVisibilityContext),

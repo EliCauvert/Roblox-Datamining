@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
+
+local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local AppLifecycleObserverService = nil
 pcall(function()
 	-- upvalues: AppLifecycleObserverService (ref)
@@ -27,7 +30,8 @@ return function(Current, p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseLocalUserIdResult = if FFlagMomentsRefreshProfileOnPostStatus or FFlagMomentsOptimisticProfilePending then UseLocalUserIdFunction() else nil
 	local IsTextMatch: boolean = UseLocalUserIdResult ~= nil and tostring(UseLocalUserIdResult) == Current
-	local UseSignalStateResult = if FFlagMomentsOptimisticProfilePending then SignalsReactModule.useSignalState(MomentsGetMomentsUserStoreModule(false).getPendingUserMoments) else {}
+	local UseSignalStateResult = if FFlagMomentsRefreshOwnMomentsAfterPublish or FFlagMomentsRefreshProfileOnPostStatus or FFlagMomentsOptimisticProfilePending then SignalsReactModule.useSignalState(MomentsGetMomentsUserStoreModule(false).getUserMomentsVersion) else 0
+	local UseSignalStateResult1 = if FFlagMomentsOptimisticProfilePending then SignalsReactModule.useSignalState(MomentsGetMomentsUserStoreModule(false).getPendingUserMoments) else {}
 	ReactModule.useEffect(function()
 		-- upvalues: Current (copy), MomentsGetMomentsUserStoreModule (upval), FFlagMomentsRefreshProfileOnPostStatus (upval), FFlagMomentsOptimisticProfilePending (upval), UseRefResult (copy), IsTextMatch (copy), UseStateResult2_3 (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy)
 		local Number = if Current == nil then nil else tonumber(Current)
@@ -62,20 +66,16 @@ return function(Current, p1)
 			-- upvalues: Flag (ref)
 			Flag = true
 		end
-	end, {
-		Current,
-		if FFlagMomentsRefreshOwnMomentsAfterPublish or FFlagMomentsRefreshProfileOnPostStatus or FFlagMomentsOptimisticProfilePending then SignalsReactModule.useSignalState(MomentsGetMomentsUserStoreModule(false).getUserMomentsVersion) else 0,
-		IsTextMatch
-	})
+	end, { Current, UseSignalStateResult, IsTextMatch })
 	
 	if FFlagMomentsRefreshProfileOnPostStatus or FFlagMomentsOptimisticProfilePending then
 		ReactModule.useEffect(function()
 			-- upvalues: IsTextMatch (copy), p1 (copy), AppLifecycleObserverService (upval), Current (copy), MomentsGetMomentsUserStoreModule (upval)
 			if not IsTextMatch then return end
-			local P1 = p1 or AppLifecycleObserverService
+			local p2 = p1 or AppLifecycleObserverService
 			
-			if P1 == nil then return end
-			local OnUnhideConnection = P1.OnUnhide:Connect(function()
+			if p2 == nil then return end
+			local OnUnhideConnection = p2.OnUnhide:Connect(function()
 				-- upvalues: Current (upval), MomentsGetMomentsUserStoreModule (upval)
 				local Number = if Current == nil then nil else tonumber(Current)
 				
@@ -108,8 +108,6 @@ return function(Current, p1)
 				-- upvalues: UseStateResult2_4 (upval)
 				UseStateResult2_4(false)
 			end)
-			
-			return
 		end
 	end, {
 		Current,
@@ -130,9 +128,9 @@ return function(Current, p1)
 			end
 			local List1 = {}
 			
-			for _, value in UseStateResult do
-				if not table.find(List, value.momentId) then
-					table.insert(List1, value)
+			for _, Value in UseStateResult do
+				if not table.find(List, Value.momentId) then
+					table.insert(List1, Value)
 				end
 			end
 			return List1
@@ -142,32 +140,32 @@ return function(Current, p1)
 		local Number = if Current == nil then nil else tonumber(Current)
 		local UseStateResult6, UseStateResult2_5 = ReactModule.useState({})
 		local UseMemoResult = ReactModule.useMemo(function()
-			-- upvalues: Number (copy), UseSignalStateResult (copy), UseStateResult (copy), List1 (ref)
-			local T = if Number == nil then {} else UseSignalStateResult[Number] or {}
-			local t = {}
-			local t1 = {}
+			-- upvalues: Number (copy), UseSignalStateResult1 (copy), UseStateResult (copy), List1 (ref)
+			local T = if Number == nil then {} else UseSignalStateResult1[Number] or {}
+			local T1 = {}
+			local T2 = {}
 			
-			for _, value in UseStateResult do
-				t1[value.momentId] = true
-				local FeedItemId = value.recommendationMetadata.feedItemId
+			for _, Value in UseStateResult do
+				T2[Value.momentId] = true
+				local FeedItemId = Value.recommendationMetadata.feedItemId
 				
 				if FeedItemId ~= nil and FeedItemId ~= "" then
-					t1[FeedItemId] = true
+					T2[FeedItemId] = true
 				end
 			end
-			for _, value1 in T do
-				local PublishedMoment = value1.publishedMoment
+			for _, Value1 in T do
+				local PublishedMoment = Value1.publishedMoment
 				
 				if PublishedMoment ~= nil then
 					local FeedItemId = PublishedMoment.recommendationMetadata.feedItemId
 					
-					if t1[PublishedMoment.momentId] or FeedItemId ~= nil and t1[FeedItemId] or List1 ~= nil and table.find(List1, PublishedMoment.momentId) ~= nil then
-						t[value1.moment.momentId] = true
+					if T2[PublishedMoment.momentId] or FeedItemId ~= nil and T2[FeedItemId] or List1 ~= nil and table.find(List1, PublishedMoment.momentId) ~= nil then
+						T1[Value1.moment.momentId] = true
 					end
 				end
 			end
-			return t
-		end, { Number, UseStateResult, UseSignalStateResult, List1 })
+			return T1
+		end, { Number, UseStateResult, UseSignalStateResult1, List1 })
 		ReactModule.useEffect(function()
 			-- upvalues: UseStateResult2_5 (copy), UseMemoResult (copy)
 			UseStateResult2_5(function(Tbl)
@@ -184,20 +182,20 @@ return function(Current, p1)
 				return if Flag then Copy else Tbl
 			end)
 		end, { UseMemoResult })
-		local UseSignalStateResultEntry = if Number == nil then nil else UseSignalStateResult[Number]
+		local UseSignalStateResultEntry = if Number == nil then nil else UseSignalStateResult1[Number]
 		
 		if UseSignalStateResultEntry ~= nil and #UseSignalStateResultEntry > 0 then
-			local List2 = {}
+			local Moments = {}
 			
-			for _, value in UseSignalStateResultEntry do
-				local Moment = value.moment
+			for _, Value in UseSignalStateResultEntry do
+				local Moment = Value.moment
 				
 				if not UseMemoResult[Moment.momentId] and not UseStateResult6[Moment.momentId] then
-					table.insert(List2, Moment)
+					table.insert(Moments, Moment)
 				end
 			end
-			if #List2 > 0 then
-				JoinResult = CryoModule.List.join(List2, JoinResult)
+			if #Moments > 0 then
+				JoinResult = CryoModule.List.join(Moments, JoinResult)
 			end
 		end
 	end

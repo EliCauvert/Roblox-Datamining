@@ -1,4 +1,7 @@
-﻿local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
 local Parent = TimeToInteractiveTracker.Parent
 local CreateSignalFunction = require(Parent.Signals).createSignal
 local FFlagEnableTTIRecordWebViewMilestones = require(Parent.SharedFlags).FFlagEnableTTIRecordWebViewMilestones
@@ -28,8 +31,8 @@ local _ = require(script.Parent.types)
 return function()
 	-- upvalues: CreateSignalFunction (copy), TrackTTIEventEndModule (copy), FFlagTTITrackerDropEventsOnAppHideModule (copy), GetAppLifecycleObserverServiceModule (copy), FFlagLuaAppNavTTIMeasurementV2 (copy), DropInFlightTTIEventsModule (copy), HasNavigationCommittedModule (copy), LogTTIDiscardModule (copy), FFlagTTITrackerDropEventsOnJoinAttemptModule (copy), GetOnNewJoinAttemptModule (copy), UpdateTTIEventMetadataModule (copy), TrackTTIEventStartModule (copy), TrackMilestoneModule (copy), TrackSubphaseModule (copy), TrackRequestModule (copy), FFlagEnableTTIRecordWebViewMilestones (copy), RecordWebViewMilestonesModule (copy), ResetTTIEventModule (copy), DestroyTTIEventModule (copy), DiscardOlderNavigationStartsModule (copy), ConstantsModule (copy), NavigationEventPrefixModule (copy), UseTTIRenderAndMountedTrackingModule (copy)
 	local Signal, Signal2 = CreateSignalFunction({})
-	local t = {}
-	local TrackTTIEventEndModuleResult, TrackTTIEventEndModuleResult2 = TrackTTIEventEndModule(Signal2, t)
+	local T = {}
+	local TrackTTIEventEndModuleResult, TrackTTIEventEndModuleResult2 = TrackTTIEventEndModule(Signal2, T)
 	
 	if FFlagTTITrackerDropEventsOnAppHideModule then
 		local AppLifecycleObserverServiceModule = GetAppLifecycleObserverServiceModule()
@@ -40,9 +43,9 @@ return function()
 				-- upvalues: Signal (copy), DropInFlightTTIEventsModuleResult (copy), HasNavigationCommittedModule (upval), LogTTIDiscardModule (upval)
 				local SignalResult = Signal(false)
 				
-				for _, value in DropInFlightTTIEventsModuleResult() do
-					if HasNavigationCommittedModule(SignalResult[value]) then
-						LogTTIDiscardModule(value, "backgrounded")
+				for _, Value in DropInFlightTTIEventsModuleResult() do
+					if HasNavigationCommittedModule(SignalResult[Value]) then
+						LogTTIDiscardModule(Value, "backgrounded")
 					end
 				end
 			end)
@@ -59,9 +62,9 @@ return function()
 				-- upvalues: Signal (copy), DropInFlightTTIEventsModuleResult1 (copy), HasNavigationCommittedModule (upval), LogTTIDiscardModule (upval)
 				local SignalResult = Signal(false)
 				
-				for _, value in DropInFlightTTIEventsModuleResult1() do
-					if HasNavigationCommittedModule(SignalResult[value]) then
-						LogTTIDiscardModule(value, "joinAttempt")
+				for _, Value in DropInFlightTTIEventsModuleResult1() do
+					if HasNavigationCommittedModule(SignalResult[Value]) then
+						LogTTIDiscardModule(Value, "joinAttempt")
 					end
 				end
 			end)
@@ -73,7 +76,7 @@ return function()
 		getEvents = Signal,
 		setEvents = Signal2,
 		updateMetadata = UpdateTTIEventMetadataModule(Signal2),
-		trackStart = TrackTTIEventStartModule(Signal2, t),
+		trackStart = TrackTTIEventStartModule(Signal2, T),
 		trackEnd = TrackTTIEventEndModuleResult,
 		trackEndAtNextFrame = TrackTTIEventEndModuleResult2,
 		trackMilestone = TrackMilestoneModule(Signal, Signal2),
@@ -82,7 +85,7 @@ return function()
 		recordWebViewMilestones = if FFlagEnableTTIRecordWebViewMilestones then RecordWebViewMilestonesModule(Signal, Signal2) else nil,
 		resetEvent = ResetTTIEventModule(Signal2),
 		destroyEvent = DestroyTTIEventModule(Signal2),
-		discardOlderNavigationStarts = DiscardOlderNavigationStartsModule(Signal2, t),
+		discardOlderNavigationStarts = DiscardOlderNavigationStartsModule(Signal2, T),
 		Milestone = ConstantsModule,
 		NAVIGATION_EVENT_PREFIX = NavigationEventPrefixModule,
 		Hooks = {

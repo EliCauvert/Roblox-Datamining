@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("PeekView").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script:FindFirstAncestor("PeekView").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
@@ -58,8 +61,8 @@ return function(p1)
 			Size = UDim2.new(1, 0, 0, p1.topBarHeight + Top),
 			BackgroundColor3 = UseStyleResult.Theme.BackgroundDefault.Color,
 			BorderColor3 = UseStyleResult.Tokens.Color.Common.Shimmer.Color3,
-			GroupTransparency = UseBindingResult:map(function(p2: number): number
-				return 1 - p2
+			GroupTransparency = UseBindingResult:map(function(A: number): number
+				return 1 - A
 			end)
 		}, {
 			PeekViewTopBarInner = if Top > 0 then ReactModule.createElement("Frame", {

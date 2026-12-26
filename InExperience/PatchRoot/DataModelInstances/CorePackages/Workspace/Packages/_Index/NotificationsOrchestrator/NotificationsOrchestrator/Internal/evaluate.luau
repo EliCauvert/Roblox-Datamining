@@ -1,11 +1,14 @@
-﻿local _ = require(script:FindFirstAncestor("NotificationsOrchestrator").Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
 
-local function _(List, p1, p2): number
+local _ = require(script:FindFirstAncestor("NotificationsOrchestrator").Types)
+
+local function countWithin(List, p1, p2): number
 	local v1 = p1 - p2
 	local Count = 0
 	
-	for _, value in List do
-		if v1 <= value then
+	for _, Value in List do
+		if v1 <= Value then
 			Count += 1
 		end
 	end
@@ -35,8 +38,8 @@ return function(p3, p4, Callback, p5): boolean
 		local v2 = p5 - p4.seconds
 		Count = 0
 		
-		for _, value in CallbackResult.shownAt do
-			if v2 <= value then
+		for _, Value in CallbackResult.shownAt do
+			if v2 <= Value then
 				Count += 1
 			end
 		end

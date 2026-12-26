@@ -1,14 +1,17 @@
-﻿local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
 local DependenciesModule = require(PYMKCarousel.dependencies)
 local _ = require(PYMKCarousel.Common.OmniTypes)
 local TransformOmniRecommendationsToActionsModule = require(script.Parent.transformOmniRecommendationsToActions)
-local RECOMMENDATIONSESSIONIDKEY = require(PYMKCarousel.Common.Constants).RECOMMENDATION_SESSION_ID_KEY
+local RecommendationSessionIdKey = require(PYMKCarousel.Common.Constants).RECOMMENDATION_SESSION_ID_KEY
 local ConvertActionsFunction = DependenciesModule.convertActions
 local RoduxAnalytics = DependenciesModule.RoduxAnalytics
 local InstallReducerResult = RoduxAnalytics.installReducer()
 
 local function v7(p1, _)
-	-- upvalues: RoduxAnalytics (copy), RECOMMENDATIONSESSIONIDKEY (copy)
+	-- upvalues: RoduxAnalytics (copy), RecommendationSessionIdKey (copy)
 	local RecommendationRequestId = nil
 	
 	if p1 and p1.recommendations and #p1.recommendations > 0 and p1.recommendations[1] and p1.recommendations[1].contentMetadata then
@@ -16,7 +19,7 @@ local function v7(p1, _)
 		RecommendationRequestId = if ContentMetadata then ContentMetadata.recommendationRequestId else nil
 	end
 	return RoduxAnalytics.Actions.SessionIdUpdated({
-		sessionKey = RECOMMENDATIONSESSIONIDKEY,
+		sessionKey = RecommendationSessionIdKey,
 		sessionId = RecommendationRequestId
 	})
 end

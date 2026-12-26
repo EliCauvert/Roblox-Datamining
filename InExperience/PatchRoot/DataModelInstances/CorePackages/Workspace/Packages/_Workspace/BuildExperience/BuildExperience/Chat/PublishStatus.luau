@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local UniverseConfigurationModule = require(Parent.DataHydration.UniverseConfiguration)
@@ -18,6 +21,7 @@ return {
 			-- upvalues: UniverseConfigurationModule (upval), p1 (copy)
 			return UniverseConfigurationModule.getUniverseConfigurationStore().getAndFetchSummary(p1.universeId)
 		end, { p1.universeId }).data)
+		local UseSignalStateResult1 = if FFlagBuildExperienceModelPickerModule then SignalsReactModule.useSignalState(LocalUserIdStore.getCurrentUserId) else nil
 		local HasPublishedTurn = UseSessionSummaryModule((ReactModule.useMemo(function()
 			-- upvalues: CreatorAgentChatModule (upval), p1 (copy)
 			return CreatorAgentChatModule.getCreatorAgentChatStore().getSessionForProject(p1.universeId, p1.placeId, p1.sessionId)
@@ -25,7 +29,7 @@ return {
 			p1.universeId,
 			p1.placeId,
 			p1.sessionId,
-			if FFlagBuildExperienceModelPickerModule then SignalsReactModule.useSignalState(LocalUserIdStore.getCurrentUserId) else nil
+			UseSignalStateResult1
 		}))).hasPublishedTurn
 		local IsActive = UseSignalStateResult ~= nil and UseSignalStateResult.isActive
 		

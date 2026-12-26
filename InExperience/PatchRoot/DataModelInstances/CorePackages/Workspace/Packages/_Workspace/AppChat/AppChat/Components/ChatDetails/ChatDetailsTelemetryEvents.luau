@@ -1,13 +1,17 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
+local Parent = AppChat.Parent
 local TelemetryModule = require(AppChat.Telemetry.Telemetry)
 local _ = require(AppChat.Telemetry.Layers.ChatDetailsTelemetryLayer)
 local _ = require(AppChat.Telemetry.Layers.ChatDialogTelemetryLayer)
-local _ = require(AppChat.Parent.SocialLuaAnalytics)
+local _ = require(Parent.SocialLuaAnalytics)
 local DefaultTelemetryEventsModule = require(AppChat.Telemetry.DefaultTelemetryEvents)
 local NamedCounterConfigurationNoEmittedInfoFunction = DefaultTelemetryEventsModule.namedCounterConfigurationNoEmittedInfo
-local EVENTINGESTNOEMITTEDINFO = DefaultTelemetryEventsModule.EVENT_INGEST_NO_EMITTED_INFO
+local EventIngestNoEmittedInfo = DefaultTelemetryEventsModule.EVENT_INGEST_NO_EMITTED_INFO
 local NamedCounterConfigurationNoEmittedInfoFunction1 = DefaultTelemetryEventsModule.namedCounterConfigurationNoEmittedInfo
-local EVENTINGESTNOEMITTEDINFO1 = DefaultTelemetryEventsModule.EVENT_INGEST_NO_EMITTED_INFO
+local EventIngestNoEmittedInfo1 = DefaultTelemetryEventsModule.EVENT_INGEST_NO_EMITTED_INFO
 
 return {
 	ScreenRendered = TelemetryModule.new({
@@ -29,7 +33,7 @@ return {
 		lastUpdated = { 2025, 7, 14 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatDetails.Button.LeaveGroup"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatDetailsCreateUnfilteredChatCellClicked = TelemetryModule.new({
@@ -38,7 +42,7 @@ return {
 		lastUpdated = { 2025, 7, 14 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatDetails.Button.CreateUnfilteredChat"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatDetailsCreateUnfilteredChatCellRendered = TelemetryModule.new({
@@ -47,7 +51,7 @@ return {
 		lastUpdated = { 2025, 7, 14 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatDetails.CreateUnfilteredChatCell.Rendered"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	ChatDetailsAddFriendsBtnClicked = TelemetryModule.new({
@@ -56,7 +60,7 @@ return {
 		lastUpdated = { 2025, 7, 14 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatDetails.Button.AddFriends"),
-			EVENTINGESTNOEMITTEDINFO
+			EventIngestNoEmittedInfo
 		}
 	}),
 	LeaveGroupDialogRendered = TelemetryModule.new({
@@ -65,7 +69,7 @@ return {
 		lastUpdated = { 2025, 7, 14 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction1("AppChat.Dialog.LeaveGroup.Rendered"),
-			EVENTINGESTNOEMITTEDINFO1
+			EventIngestNoEmittedInfo1
 		}
 	}),
 	LeaveGroupDialogLeaveClicked = TelemetryModule.new({
@@ -74,7 +78,7 @@ return {
 		lastUpdated = { 2025, 7, 14 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction1("AppChat.Dialog.LeaveGroup.Button.Leave"),
-			EVENTINGESTNOEMITTEDINFO1
+			EventIngestNoEmittedInfo1
 		}
 	}),
 	LeaveGroupDialogStayClicked = TelemetryModule.new({
@@ -83,7 +87,7 @@ return {
 		lastUpdated = { 2025, 7, 14 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction1("AppChat.Dialog.LeaveGroup.Button.Stay"),
-			EVENTINGESTNOEMITTEDINFO1
+			EventIngestNoEmittedInfo1
 		}
 	}),
 	ParticipantDialogReportUserClicked = TelemetryModule.new({
@@ -92,7 +96,7 @@ return {
 		lastUpdated = { 2025, 7, 14 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction1("AppChat.Dialog.ParticipantDetails.Button.ReportUser"),
-			EVENTINGESTNOEMITTEDINFO1
+			EventIngestNoEmittedInfo1
 		}
 	}),
 	ParticipantDialogChatClicked = TelemetryModule.new({
@@ -101,7 +105,7 @@ return {
 		lastUpdated = { 2026, 4, 2 },
 		backendsList = {
 			NamedCounterConfigurationNoEmittedInfoFunction1("AppChat.Dialog.ParticipantDetails.Button.Chat"),
-			EVENTINGESTNOEMITTEDINFO1
+			EventIngestNoEmittedInfo1
 		}
 	})
 }

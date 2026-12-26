@@ -1,10 +1,14 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local FFlagExpChatDictationFTUXModule = require(ExpChat.Flags.FFlagExpChatDictationFTUX)
+local FFlagExpChatDictationFadeOverrideModule = require(ExpChat.Flags.FFlagExpChatDictationFadeOverride)
 local FFlagExpChatContinuousDictationIdleFadeModule = require(ExpChat.Flags.FFlagExpChatContinuousDictationIdleFade)
-local FFlagExpChatContinuousDictationIdleFadeModule1 = require(ExpChat.Flags.FFlagExpChatDictationFadeOverride) and FFlagExpChatContinuousDictationIdleFadeModule
+local FFlagExpChatContinuousDictationIdleFadeModule1 = FFlagExpChatDictationFadeOverrideModule and FFlagExpChatContinuousDictationIdleFadeModule
 local FFlagExpChatChannelChipMaxWidthModule = require(ExpChat.Flags.FFlagExpChatChannelChipMaxWidth)
 local ConfigModule = require(ExpChat.Config)
 local ChannelChipModule = require(script.Parent.Parent.ChannelChip)
@@ -15,19 +19,20 @@ local UseDictationInputBarModule = require(script.Parent.useDictationInputBar)
 local UseDictationTextAreaModule = require(script.Parent.useDictationTextArea)
 local DictationAffordancesModule = require(script.Parent.DictationAffordances)
 
-local function _(p1, p2, p3)
-	return p1 + (p2 - p1) * p3
+local function lerp(BaseTransparency, A, Alpha) --[[ Line: 27 | Recovered 2 calls inlined by the compiler ]]
+	return BaseTransparency + (A - BaseTransparency) * Alpha
 end
 
-local _ = function(p1, p2)
+local function setTransparency(p1, p2)
+	-- upvalues: lerp (copy)
 	return p2:map(function(p3): number
-		-- upvalues: p1 (copy)
-		return p1 + (1 - p1) * p3
+		-- upvalues: p1 (copy), lerp (upval)
+		return lerp(p1, 1, p3)
 	end)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), UseDictationInputBarModule (copy), DictationAffordancesModule (copy), ReactModule (copy), FFlagExpChatContinuousDictationIdleFadeModule1 (copy), UseDictationTextAreaModule (copy), ConfigModule (copy), StopCountdownModule (copy), ChannelChipModule (copy), FFlagExpChatChannelChipMaxWidthModule (copy), DictationWaveformModule (copy), FFlagExpChatDictationFTUXModule (copy), DictationFTUXModule (copy)
+	-- upvalues: FoundationModule (copy), UseDictationInputBarModule (copy), DictationAffordancesModule (copy), ReactModule (copy), FFlagExpChatContinuousDictationIdleFadeModule1 (copy), UseDictationTextAreaModule (copy), ConfigModule (copy), StopCountdownModule (copy), ChannelChipModule (copy), FFlagExpChatChannelChipMaxWidthModule (copy), DictationWaveformModule (copy), FFlagExpChatDictationFTUXModule (copy), DictationFTUXModule (copy), lerp (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseDictationInputBarModuleResult = UseDictationInputBarModule({
 		inputText = p1.inputText,
@@ -56,14 +61,14 @@ return ReactModule.memo(function(p1)
 		listeningTransparency = UseTokensResult.Color.Shift.Shift_200.Transparency
 	})
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), DeriveBackgroundColorsResult (copy)
+		-- upvalues: p1 (copy), DeriveBackgroundColorsResult (copy), lerp (upval)
 		return p1.transparencyValue:map(function(p2)
-			-- upvalues: DeriveBackgroundColorsResult (upval)
+			-- upvalues: DeriveBackgroundColorsResult (upval), lerp (upval)
 			local BaseTransparency: number = DeriveBackgroundColorsResult.baseTransparency
 			
 			return {
 				Color3 = DeriveBackgroundColorsResult.color3,
-				Transparency = BaseTransparency + (1 - BaseTransparency) * p2
+				Transparency = lerp(BaseTransparency, 1, p2)
 			}
 		end)
 	end, {
@@ -74,9 +79,13 @@ return ReactModule.memo(function(p1)
 	local ShouldPreventFade = DictationAffordancesModule.shouldPreventFade(UseDictationInputBarModuleResult, FFlagExpChatContinuousDictationIdleFadeModule1)
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: ShouldPreventFade (copy), p1 (copy)
-		return if ShouldPreventFade then p1.transparencyValue:map(function(_): number
-			return 0
-		end) else p1.transparencyValue
+		if ShouldPreventFade then
+			return p1.transparencyValue:map(function(_): number
+				return 0
+			end)
+		else
+			return p1.transparencyValue
+		end
 	end, { ShouldPreventFade, p1.transparencyValue })
 	local UseDictationTextAreaModuleResult = UseDictationTextAreaModule(UseDictationInputBarModuleResult, {
 		transparencyValue = p1.transparencyValue,
@@ -87,7 +96,7 @@ return ReactModule.memo(function(p1)
 	local CreateElementFunction1 = ReactModule.createElement
 	local View = FoundationModule.View
 	local ChatInputBarBorderTransparency = ConfigModule.ChatInputBarBorderTransparency
-	local config = {
+	local BackgroundInfo = {
 		Name = "Background",
 		tag = "row align-y-center gap-small size-full-0 auto-y padding-x-xsmall radius-medium",
 		backgroundStyle = UseMemoResult,
@@ -95,11 +104,11 @@ return ReactModule.memo(function(p1)
 			Color = ConfigModule.ChatInputBarBorderColor3,
 			Transparency = p1.transparencyValue:map(function(p2): number
 				-- upvalues: ChatInputBarBorderTransparency (copy)
-				return ChatInputBarBorderTransparency + (1 - ChatInputBarBorderTransparency) * p2
+				return lerp(ChatInputBarBorderTransparency, 1, p2)
 			end)
 		}
 	}
-	local config1 = {
+	local Data = {
 		StopCountdown = ReactModule.createElement(StopCountdownModule, {
 			LayoutOrder = 1,
 			countdownProgress = UseDictationInputBarModuleResult.dictation.bindings.countdownProgress,
@@ -108,8 +117,8 @@ return ReactModule.memo(function(p1)
 		})
 	}
 	local CreateElementFunction = ReactModule.createElement
-	local v1 = "Frame"
-	local config2 = {
+	local Str = "Frame"
+	local Data1 = {
 		BackgroundTransparency = 1,
 		LayoutOrder = 2,
 		AutomaticSize = Enum.AutomaticSize.Y,
@@ -120,12 +129,12 @@ return ReactModule.memo(function(p1)
 		SelectionBehaviorUp = p1.selectionBehavior,
 		SelectionGroup = p1.selectionGroup
 	}
-	local v2 = 0
-	local config3 = {
+	local A = 0
+	local Data2 = {
 		TargetChannelChip = ReactModule.createElement(ChannelChipModule, {
 			transparency = p1.transparencyValue:map(function(p2): number
-				-- upvalues: v2 (copy)
-				return v2 + (1 - v2) * p2
+				-- upvalues: A (copy)
+				return lerp(A, 1, p2)
 			end),
 			onAbsoluteSizeChanged = p1.onChannelChipAbsoluteSizeChanged,
 			onChannelChipActivated = p1.onChannelChipActivated,
@@ -137,7 +146,7 @@ return ReactModule.memo(function(p1)
 	local NoCanLocalUserChat = not p1.canLocalUserChat
 	
 	if NoCanLocalUserChat then
-		local v3: number = if p1.showPlaceholderText then 0.5 else 0
+		local B: number = if p1.showPlaceholderText then 0.5 else 0
 		NoCanLocalUserChat = ReactModule.createElement("TextLabel", {
 			BackgroundTransparency = 1,
 			TextWrapped = true,
@@ -146,14 +155,14 @@ return ReactModule.memo(function(p1)
 			Font = ConfigModule.ChatInputBarFont,
 			Text = p1.disabledChatPlaceholderText,
 			Position = UDim2.fromScale(1, 0),
-			Size = p1.targetChannelWidth:map(function(p2: number): UDim2
-				return UDim2.new(1, -(p2 + 8), 0, 0)
+			Size = p1.targetChannelWidth:map(function(A: number): UDim2
+				return UDim2.new(1, -(A + 8), 0, 0)
 			end),
 			TextColor3 = p1.showPlaceholderText and p1.chatInputBarSettings.PlaceholderColor3 or p1.chatInputBarSettings.TextColor3,
 			TextSize = if p1.isSpatialUIEnabled then p1.chatInputBarSettings.SpatialPanelTextSize else p1.chatInputBarSettings.TextSize,
 			TextTransparency = p1.transparencyValue:map(function(p2): number
-				-- upvalues: v3 (copy)
-				return v3 + (1 - v3) * p2
+				-- upvalues: B (copy)
+				return lerp(B, 1, p2)
 			end),
 			Selectable = p1.isPlaceholderSelectable,
 			SelectionImageObject = p1.placeholderSelectionImageObject,
@@ -162,14 +171,14 @@ return ReactModule.memo(function(p1)
 			ref = p1.placeholderRef
 		})
 	end
-	config3.DisabledPlaceholderLabel = NoCanLocalUserChat
-	config3.TextBoxContainer = p1.canLocalUserChat and ReactModule.createElement("Frame", {
+	Data2.DisabledPlaceholderLabel = NoCanLocalUserChat
+	Data2.TextBoxContainer = p1.canLocalUserChat and ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Position = UDim2.fromScale(1, 0),
-		Size = p1.targetChannelWidth:map(function(p2: number): UDim2
-			return UDim2.new(1, -(p2 + 8), 0, 0)
+		Size = p1.targetChannelWidth:map(function(A: number): UDim2
+			return UDim2.new(1, -(A + 8), 0, 0)
 		end)
 	}, {
 		TextBox = ReactModule.createElement("TextBox", {
@@ -201,7 +210,7 @@ return ReactModule.memo(function(p1)
 			ref = if p1.chatInputBarSettings.TextBox then p1.customTextBoxRef else p1.textBoxRef
 		})
 	}) or nil
-	config3.WaveformOverlay = ReactModule.createElement("Frame", {
+	Data2.WaveformOverlay = ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		ClipsDescendants = true,
 		ZIndex = 3,
@@ -218,9 +227,9 @@ return ReactModule.memo(function(p1)
 			onSample = UseDictationInputBarModuleResult.onWaveformSample
 		})
 	})
-	config3.UIFlexItem = ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill })
-	config1.TextArea = CreateElementFunction(v1, config2, config3)
-	config1.MicButton = ReactModule.createElement(FoundationModule.View, {
+	Data2.UIFlexItem = ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill })
+	Data.TextArea = CreateElementFunction(Str, Data1, Data2)
+	Data.MicButton = ReactModule.createElement(FoundationModule.View, {
 		tag = "auto-xy padding-xsmall",
 		LayoutOrder = 3,
 		ref = UseDictationInputBarModuleResult.micButtonSlotRef,
@@ -248,11 +257,11 @@ return ReactModule.memo(function(p1)
 			[ReactModule.Event.InputEnded] = MicGestureHandlers[ReactModule.Event.InputEnded]
 		}) else nil
 	})
-	config1.FTUX = if FFlagExpChatDictationFTUXModule and UseDictationInputBarModuleResult.ftux and UseDictationInputBarModuleResult.ftux.shouldShow then ReactModule.createElement(DictationFTUXModule, {
+	Data.FTUX = if FFlagExpChatDictationFTUXModule and UseDictationInputBarModuleResult.ftux and UseDictationInputBarModuleResult.ftux.shouldShow then ReactModule.createElement(DictationFTUXModule, {
 		anchorRef = UseDictationInputBarModuleResult.micButtonSlotRef,
 		onDismiss = if FFlagExpChatDictationFTUXModule then UseDictationInputBarModuleResult.ftux.dismiss else nil
 	}) else nil
-	config1.SendIcon = ReactModule.createElement(FoundationModule.Icon, {
+	Data.SendIcon = ReactModule.createElement(FoundationModule.Icon, {
 		Visible = false,
 		name = FoundationModule.Enums.IconName.PaperAirplane,
 		style = {
@@ -262,5 +271,5 @@ return ReactModule.memo(function(p1)
 		size = FoundationModule.Enums.IconSize.Small
 	})
 	
-	return CreateElementFunction1(View, config, config1)
+	return CreateElementFunction1(View, BackgroundInfo, Data)
 end)

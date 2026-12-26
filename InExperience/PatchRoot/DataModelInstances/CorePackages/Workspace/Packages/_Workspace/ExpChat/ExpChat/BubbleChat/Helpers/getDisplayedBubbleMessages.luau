@@ -1,4 +1,7 @@
-﻿local List = require(script:FindFirstAncestor("ExpChat").Parent.llama).List
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local List = require(script:FindFirstAncestor("ExpChat").Parent.llama).List
 local IsBorderlessBubbleChatMessageModule = require(script.Parent.isBorderlessBubbleChatMessage)
 local GetBubbleDurationInMillisModule = require(script.Parent.getBubbleDurationInMillis)
 local GetBubbleChatStartTimeMillisModule = require(script.Parent.getBubbleChatStartTimeMillis)

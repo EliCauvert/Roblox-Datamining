@@ -1,16 +1,19 @@
-﻿local NextDataExpirationTimeRodux = script:FindFirstAncestor("NextDataExpirationTimeRodux")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local NextDataExpirationTimeRodux = script:FindFirstAncestor("NextDataExpirationTimeRodux")
 local SetNextDataExpirationTimeModule = require(NextDataExpirationTimeRodux.SetNextDataExpirationTime)
 local ExpirationTimeNamespaceModule = require(NextDataExpirationTimeRodux.ExpirationTimeNamespace)
 local _ = require(NextDataExpirationTimeRodux.Parent.DiscoveryTypes)
 
 local function initializeExpirationTimes()
 	-- upvalues: ExpirationTimeNamespaceModule (copy)
-	local t = {}
+	local T = {}
 	
-	for _, value in ExpirationTimeNamespaceModule do
-		t[value] = {}
+	for _, Value in ExpirationTimeNamespaceModule do
+		T[Value] = {}
 	end
-	return t
+	return T
 end
 
 return {

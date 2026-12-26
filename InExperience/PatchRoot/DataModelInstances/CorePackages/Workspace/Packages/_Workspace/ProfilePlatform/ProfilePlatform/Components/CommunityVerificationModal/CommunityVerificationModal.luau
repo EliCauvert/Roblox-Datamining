@@ -1,4 +1,7 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
@@ -47,11 +50,11 @@ return function(p1)
 		contentTextMedium = TextKeysModule.ContentTextMedium,
 		contentTextLow = TextKeysModule.ContentTextLow
 	})
-	local Config = nil
-	Config = if FFlagEnableGroupHeader then { disabledReason = p1.disabledReason } else UseNavigationPropsFunction(function(_, p2)
+	local Data = nil
+	Data = if FFlagEnableGroupHeader then { disabledReason = p1.disabledReason } else UseNavigationPropsFunction(function(_, p2)
 		return { disabledReason = p2.disabledReason }
 	end)
-	local config = {
+	local Map = {
 		[EnumsModule.DisabledReasons.InsufficientVerificationLevelHigh] = UseLocalizationResult.contentTextHigh,
 		[EnumsModule.DisabledReasons.InsufficientVerificationLevelMedium] = UseLocalizationResult.contentTextMedium,
 		[EnumsModule.DisabledReasons.InsufficientVerificationLevelLow] = UseLocalizationResult.contentTextLow
@@ -61,7 +64,7 @@ return function(p1)
 		title = UseLocalizationResult.verificationRequired,
 		screenSize = UseScreenSizeResult,
 		middleContent = function()
-			-- upvalues: ReactModule (upval), StyledTextLabel (upval), config (copy), Config (ref), UseStyleResult (copy)
+			-- upvalues: ReactModule (upval), StyledTextLabel (upval), Map (copy), Data (ref), UseStyleResult (copy)
 			return ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				AutomaticSize = Enum.AutomaticSize.XY
@@ -69,7 +72,7 @@ return function(p1)
 				Content = ReactModule.createElement(StyledTextLabel, {
 					layoutOrder = 1,
 					fluidSizing = false,
-					text = config[Config.disabledReason],
+					text = Map[Data.disabledReason],
 					fontStyle = UseStyleResult.Font.Body,
 					colorStyle = UseStyleResult.Theme.TextDefault,
 					size = UDim2.fromScale(1, 0),
@@ -94,7 +97,7 @@ return function(p1)
 					props = {
 						onActivated = ReactModule.useCallback(function()
 							-- upvalues: AppPage (upval), UrlBuilder (upval), UseLocalizationResult (copy), UseNavigationResult (copy), FFlagEnableGroupHeader (upval), OnClose (copy), UseDispatchResult (copy), GetProfilePlatformModule (upval), ProfileType (ref), ProfileId (ref), GetAvailableCommunityComponentsModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), NavigateDownFunction (upval)
-							local config = {
+							local Data = {
 								name = AppPage.GenericWebPage,
 								detail = UrlBuilder.static.settings.account(),
 								extraProps = {
@@ -112,19 +115,15 @@ return function(p1)
 											}))
 										elseif OnClose then
 											OnClose()
-											
-											return
 										end
 									end
 								}
 							}
 							
 							if FFlagSignalsNavP3Dispatch then
-								NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-								
-								return
+								NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
 							else
-								UseDispatchResult(NavigateDownFunction(config))
+								UseDispatchResult(NavigateDownFunction(Data))
 							end
 						end, {
 							UseDispatchResult,

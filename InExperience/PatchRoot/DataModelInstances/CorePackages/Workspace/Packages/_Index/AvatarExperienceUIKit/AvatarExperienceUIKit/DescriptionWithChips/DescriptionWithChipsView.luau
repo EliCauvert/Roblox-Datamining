@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local _ = require(script.Parent.DescriptionWithChipsTypes)
@@ -39,11 +42,11 @@ return ReactModule.forwardRef(function(Frame: Frame, Ref)
 		-- upvalues: Blocks (copy), ReactModule (upval), View (upval), RenderLinkFunction (copy), DescriptionTextBlockModule (upval)
 		local Elements = {}
 		
-		for LayoutOrder, block in Blocks do
-			if block.kind == "link" then
-				Elements["Link" .. LayoutOrder] = ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = LayoutOrder }, { Chip = RenderLinkFunction(block.url, LayoutOrder) })
+		for LayoutOrder, Block in Blocks do
+			if Block.kind == "link" then
+				Elements["Link" .. LayoutOrder] = ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = LayoutOrder }, { Chip = RenderLinkFunction(Block.url, LayoutOrder) })
 			else
-				Elements["Text" .. LayoutOrder] = ReactModule.createElement(DescriptionTextBlockModule, { text = block.text, LayoutOrder = LayoutOrder })
+				Elements["Text" .. LayoutOrder] = ReactModule.createElement(DescriptionTextBlockModule, { text = Block.text, LayoutOrder = LayoutOrder })
 			end
 		end
 		return Elements

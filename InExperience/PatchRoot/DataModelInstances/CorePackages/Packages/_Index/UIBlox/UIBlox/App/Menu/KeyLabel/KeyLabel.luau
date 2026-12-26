@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -18,7 +21,7 @@ return function(Frame: Frame)
 	local UseStyleModuleResult = UseStyleModule()
 	local ThemeEntry = UseStyleModuleResult.Theme[Frame.iconThemeKey or ConstantsModule.DEFAULT_ICON_THEME]
 	local KeyCodeContent = UtilitiesModule.getKeyCodeContent(Frame.keyCode)
-	local config = {
+	local Map = {
 		AnchorPoint = Frame.AnchorPoint,
 		Position = Frame.Position,
 		LayoutOrder = Frame.LayoutOrder,
@@ -49,7 +52,7 @@ return function(Frame: Frame)
 				Position = UDim2.fromScale(0.5, 0.5)
 			})
 		end
-		return ReactModule.createElement(Label, LuauPolyfillModule.Object.assign(config, {
+		return ReactModule.createElement(Label, LuauPolyfillModule.Object.assign(Map, {
 			BackgroundTransparency = 1,
 			ImageTransparency = ThemeEntry.Transparency,
 			ImageColor3 = ThemeEntry.Color,
@@ -72,7 +75,7 @@ return function(Frame: Frame)
 			}, { Icon = Element })
 		})
 	elseif KeyCodeContent.inputType == "gamepad" then
-		return ReactModule.createElement(Label, LuauPolyfillModule.Object.assign(config, {
+		return ReactModule.createElement(Label, LuauPolyfillModule.Object.assign(Map, {
 			BackgroundTransparency = 1,
 			Image = KeyCodeContent.content,
 			ImageColor3 = ThemeEntry.Color,

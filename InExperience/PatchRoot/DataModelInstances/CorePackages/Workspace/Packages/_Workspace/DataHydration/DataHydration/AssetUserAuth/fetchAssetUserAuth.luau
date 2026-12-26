@@ -1,4 +1,7 @@
-﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpService = game:GetService("HttpService")
 local HttpClientModule = require(Parent.HttpClient)
@@ -8,35 +11,35 @@ local _ = require(script.Parent.AssetUserAuthStoreTypes)
 local FetchFunction = HttpClientModule.fetch
 local AsPromiseFunction = HttpClientModule.asPromise
 
-local function _(p1)
+local function resolveBase(p1)
 	-- upvalues: UrlBase (copy)
-	local P0 = p1 or {}
+	local p2 = p1 or {}
 	
-	return P0.network, P0.baseUrl or UrlBase.APIS
+	return p2.network, p2.baseUrl or UrlBase.APIS
 end
 
-local _ = function(p1)
+local function resolveMutatingNetwork(p1) --[[ Line: 32 | Recovered 4 calls inlined by the compiler ]]
 	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy)
 	return (p1 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())
 end
 
-local _ = function(Text, Text1, p1): string
-	local Text2 = (((("" .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"request\"" .. "\r\n") .. "Content-Type: application/json" .. "\r\n") .. "\r\n") .. Text .. "\r\n"
+local function buildMultipartBody(Json, Text, p1): string --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
+	local Text1 = (((("" .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"request\"" .. "\r\n") .. "Content-Type: application/json" .. "\r\n") .. "\r\n") .. Json .. "\r\n"
 	
-	if Text1 then
-		Text2 = ((((Text2 .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"fileContent\"; filename=\"contentToUpload\"" .. "\r\n") .. "Content-Type: " .. (p1 or "application/octet-stream") .. "\r\n") .. "\r\n") .. Text1 .. "\r\n"
+	if Text then
+		Text1 = ((((Text1 .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"fileContent\"; filename=\"contentToUpload\"" .. "\r\n") .. "Content-Type: " .. (p1 or "application/octet-stream") .. "\r\n") .. "\r\n") .. Text .. "\r\n"
 	end
-	return Text2 .. "--" .. "-------PublishServiceCreateAsset" .. "--" .. "\r\n"
+	return Text1 .. "--" .. "-------PublishServiceCreateAsset" .. "--" .. "\r\n"
 end
 
 local CreateRequestFunction = HttpClientModule.createRequest
 local EncodeRawFunction = HttpClientModule.encodeRaw
 local DecodeJsonFunction = HttpClientModule.decodeJson
 
-local function multipartRequest(Network, Method, UpdateMaskName, Body, AnalyticsKey)
+local function multipartRequest(NetworkImpl, Method, UpdateMaskName, Body, AnalyticsKey)
 	-- upvalues: CreateRequestFunction (copy), EncodeRawFunction (copy), DecodeJsonFunction (copy), AsPromiseFunction (copy)
 	return AsPromiseFunction((CreateRequestFunction({
-		networkImpl = Network,
+		networkImpl = NetworkImpl,
 		method = Method,
 		url = UpdateMaskName,
 		body = Body,
@@ -51,33 +54,35 @@ end
 
 return {
 	patchAssetIcon = function(p1, Body, p2)
-		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy)
-		local P13 = p2 or {}
-		local _ = P13.network
+		-- upvalues: UrlBase (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy), resolveMutatingNetwork (copy)
+		local p3 = p2 or {}
+		local _ = p3.network
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "PATCH",
 			analyticsKey = "asset-user-auth.patch-icon",
-			network = (p2 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()),
-			url = ("%s/assets/user-auth/v1/assets/%s?updateMask=icon"):format(P13.baseUrl or UrlBase.APIS, p1),
+			network = resolveMutatingNetwork(p2),
+			url = ("%s/assets/user-auth/v1/assets/%s?updateMask=icon"):format(p3.baseUrl or UrlBase.APIS, p1),
 			body = Body,
-			decode = function(p3)
-				return p3
+			decode = function(p4)
+				return p4
 			end
 		})))
 	end,
 	updateIcon = function(p1, p2, p3)
-		-- upvalues: UrlBase (copy), HttpService (copy), multipartRequest (copy), WithCsrfRetryModule (copy), HttpClientModule (copy)
-		local P17 = p3 or {}
-		local _ = P17.network
+		-- upvalues: UrlBase (copy), HttpService (copy), multipartRequest (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), resolveMutatingNetwork (copy)
+		local p4 = p3 or {}
+		local _ = p4.network
+		local UpdateMaskName: string = ("%s/assets/user-auth/v1/assets/%s?updateMask=icon"):format(p4.baseUrl or UrlBase.APIS, p1)
+		local Text = ((((("" .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"request\"" .. "\r\n") .. "Content-Type: application/json" .. "\r\n") .. "\r\n") .. HttpService:JSONEncode({ assetId = tonumber(p1), icon = `assets/{p2}` }) .. "\r\n") .. "--" .. "-------PublishServiceCreateAsset" .. "--" .. "\r\n"
 		
-		return multipartRequest((p3 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()), "PATCH", ("%s/assets/user-auth/v1/assets/%s?updateMask=icon"):format(P17.baseUrl or UrlBase.APIS, p1), ((((("" .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"request\"" .. "\r\n") .. "Content-Type: application/json" .. "\r\n") .. "\r\n") .. HttpService:JSONEncode({ assetId = tonumber(p1), icon = `assets/{p2}` }) .. "\r\n") .. "--" .. "-------PublishServiceCreateAsset" .. "--" .. "\r\n", "asset-user-auth.update-icon")
+		return multipartRequest(resolveMutatingNetwork(p3), "PATCH", UpdateMaskName, Text, "asset-user-auth.update-icon")
 	end,
 	getAsset = function(p1, Input, p2)
 		-- upvalues: UrlBase (copy), HttpService (copy), FetchFunction (copy), AsPromiseFunction (copy)
-		local P20 = p2 or {}
-		local Network = P20.network
-		local AssetsName: string = ("%s/assets/user-auth/v1/assets/%s"):format(P20.baseUrl or UrlBase.APIS, p1)
+		local p3 = p2 or {}
+		local Network = p3.network
+		local AssetsName: string = ("%s/assets/user-auth/v1/assets/%s"):format(p3.baseUrl or UrlBase.APIS, p1)
 		
 		if Input then
 			AssetsName = ("%s?readMask=%s"):format(AssetsName, HttpService:UrlEncode(Input))
@@ -88,62 +93,59 @@ return {
 			network = Network,
 			retry = if p2 then p2.retry else nil,
 			url = AssetsName,
-			decode = function(p3)
-				return p3
+			decode = function(p4)
+				return p4
 			end
 		})))
 	end,
 	getPreviews = function(p1, p2)
 		-- upvalues: UrlBase (copy), FetchFunction (copy), AsPromiseFunction (copy)
-		local P23 = p2 or {}
+		local p3 = p2 or {}
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "GET",
 			analyticsKey = "asset-user-auth.get-previews",
-			network = P23.network,
-			url = ("%s/assets/user-auth/v1/assets/%s?readMask=previews"):format(P23.baseUrl or UrlBase.APIS, p1),
-			decode = function(p3)
-				return p3.previews or {}
+			network = p3.network,
+			url = ("%s/assets/user-auth/v1/assets/%s?readMask=previews"):format(p3.baseUrl or UrlBase.APIS, p1),
+			decode = function(p4)
+				return p4.previews or {}
 			end
 		})))
 	end,
 	updatePreviews = function(p1, Previews, p2)
-		-- upvalues: UrlBase (copy), HttpService (copy), multipartRequest (copy), WithCsrfRetryModule (copy), HttpClientModule (copy)
-		local P27 = p2 or {}
-		local _ = P27.network
+		-- upvalues: UrlBase (copy), HttpService (copy), multipartRequest (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), resolveMutatingNetwork (copy)
+		local p3 = p2 or {}
+		local _ = p3.network
+		local UpdateMaskName: string = ("%s/assets/user-auth/v1/assets/%s?updateMask=previews"):format(p3.baseUrl or UrlBase.APIS, p1)
+		local Text = ((((("" .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"request\"" .. "\r\n") .. "Content-Type: application/json" .. "\r\n") .. "\r\n") .. HttpService:JSONEncode({ assetId = tonumber(p1), previews = Previews }) .. "\r\n") .. "--" .. "-------PublishServiceCreateAsset" .. "--" .. "\r\n"
 		
-		return multipartRequest((p2 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()), "PATCH", ("%s/assets/user-auth/v1/assets/%s?updateMask=previews"):format(P27.baseUrl or UrlBase.APIS, p1), ((((("" .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"request\"" .. "\r\n") .. "Content-Type: application/json" .. "\r\n") .. "\r\n") .. HttpService:JSONEncode({ assetId = tonumber(p1), previews = Previews }) .. "\r\n") .. "--" .. "-------PublishServiceCreateAsset" .. "--" .. "\r\n", "asset-user-auth.update-previews")
+		return multipartRequest(resolveMutatingNetwork(p2), "PATCH", UpdateMaskName, Text, "asset-user-auth.update-previews")
 	end,
-	createImageAsset = function(Text, p1, p2, p3)
-		-- upvalues: UrlBase (copy), HttpService (copy), multipartRequest (copy), WithCsrfRetryModule (copy), HttpClientModule (copy)
-		local P31 = p3 or {}
-		local _ = P31.network
-		local AssetsName: string = ("%s/assets/user-auth/v1/assets"):format(P31.baseUrl or UrlBase.APIS)
-		local Text1 = (((("" .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"request\"" .. "\r\n") .. "Content-Type: application/json" .. "\r\n") .. "\r\n") .. HttpService:JSONEncode({
+	createImageAsset = function(p1, p2, p3, p4)
+		-- upvalues: UrlBase (copy), HttpService (copy), multipartRequest (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), buildMultipartBody (copy), resolveMutatingNetwork (copy)
+		local p5 = p4 or {}
+		local _ = p5.network
+		local AssetsName: string = ("%s/assets/user-auth/v1/assets"):format(p5.baseUrl or UrlBase.APIS)
+		return multipartRequest(resolveMutatingNetwork(p4), "POST", AssetsName, buildMultipartBody(HttpService:JSONEncode({
 			assetType = "Image",
-			displayName = p2.displayName or "Game Thumbnail",
-			description = p2.description or "Game thumbnail from capture",
+			displayName = p3.displayName or "Game Thumbnail",
+			description = p3.description or "Game thumbnail from capture",
 			creationContext = {
-				creator = if p2.groupId then { groupId = p2.groupId } else { userId = p2.userId or "" }
+				creator = if p3.groupId then { groupId = p3.groupId } else { userId = p3.userId or "" }
 			}
-		}) .. "\r\n"
-		
-		if Text then
-			Text1 = ((((Text1 .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"fileContent\"; filename=\"contentToUpload\"" .. "\r\n") .. "Content-Type: " .. (p1 or "application/octet-stream") .. "\r\n") .. "\r\n") .. Text .. "\r\n"
-		end
-		return multipartRequest((p3 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()), "POST", AssetsName, Text1 .. "--" .. "-------PublishServiceCreateAsset" .. "--" .. "\r\n", "asset-user-auth.create-image-asset")
+		}), p1, p2), "asset-user-auth.create-image-asset")
 	end,
 	fetchOperation = function(p1, p2)
 		-- upvalues: UrlBase (copy), FetchFunction (copy), AsPromiseFunction (copy)
-		local P33 = p2 or {}
+		local p3 = p2 or {}
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "GET",
 			analyticsKey = "asset-user-auth.get-operation",
-			network = P33.network,
-			url = ("%s/assets/user-auth/v1/operations/%s"):format(P33.baseUrl or UrlBase.APIS, p1),
-			decode = function(p3)
-				return p3
+			network = p3.network,
+			url = ("%s/assets/user-auth/v1/operations/%s"):format(p3.baseUrl or UrlBase.APIS, p1),
+			decode = function(p4)
+				return p4
 			end
 		})))
 	end

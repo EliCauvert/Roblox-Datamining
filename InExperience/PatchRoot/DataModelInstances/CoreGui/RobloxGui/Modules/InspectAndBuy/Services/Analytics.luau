@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local CryoModule = require(CorePackages.Packages.Cryo)
@@ -11,7 +14,7 @@ local UnifiedEventLogEnums = require(CorePackages.Workspace.Packages.AvatarExper
 local UnifiedLoggingSurface = require(CorePackages.Workspace.Packages.AvatarExperienceNavigation).Enums.UnifiedLoggingSurface
 local UnifiedEventLogConstants = require(CorePackages.Workspace.Packages.AvatarExperienceAnalytics).UnifiedEventLogConstants
 local ItemTypeEnum = require(CorePackages.Workspace.Packages.AvatarExperienceModel).Enums.ItemTypeEnum
-local TIMEDOPTIONBYDAYS = require(CorePackages.Workspace.Packages.AvatarExperienceAnalytics).Constants.TIMED_OPTION_BY_DAYS
+local TimedOptionByDays = require(CorePackages.Workspace.Packages.AvatarExperienceAnalytics).Constants.TIMED_OPTION_BY_DAYS
 local AXUnifiedEventFilter = require(CorePackages.Workspace.Packages.AvatarExperienceAnalytics).AXUnifiedEventFilter
 local UnifiedEventCounterAggregator = require(CorePackages.Workspace.Packages.AvatarExperienceAnalytics).UnifiedEventCounterAggregator
 local FFlagAXUnifiedEventCounters = require(CorePackages.Workspace.Packages.AvatarExperienceFlags).FFlagAXUnifiedEventCounters
@@ -21,38 +24,38 @@ local JourneySession = require(CorePackages.Workspace.Packages.AvatarExperienceA
 local GetMarketplaceUnifiedItemTypeFunction = require(CorePackages.Workspace.Packages.AvatarExperienceAnalytics).Utils.getMarketplaceUnifiedItemType
 local GetMarketplaceUnifiedAssetTypeFunction = require(CorePackages.Workspace.Packages.AvatarExperienceAnalytics).Utils.getMarketplaceUnifiedAssetType
 local GetMarketplaceUnifiedBundleTypeFunction = require(CorePackages.Workspace.Packages.AvatarExperienceAnalytics).Utils.getMarketplaceUnifiedBundleType
-local AnalyticsModule = {}
-AnalyticsModule.__index = AnalyticsModule
+local Module = {}
+Module.__index = Module
 
-function AnalyticsModule.__tostring(): string
+function Module.__tostring(): string
 	return "Service(Analytics)"
 end
 
-function AnalyticsModule.new(InspecteeUid, Ctx, Version)
-	-- upvalues: AnalyticsModule (copy), EventStreamReporter (copy), Default (copy), Players (copy), UnifiedEventLogEnums (copy), FFlagAXUnifiedEventStrictPayloads (copy), GetMarketplaceUnifiedItemTypeFunction (copy), TIMEDOPTIONBYDAYS (copy), ItemTypeEnum (copy), GetMarketplaceUnifiedAssetTypeFunction (copy), GetMarketplaceUnifiedBundleTypeFunction (copy), UserInputService (copy), HttpService (copy), RunService (copy), RbxAnalyticsService (copy)
-	local t = {}
-	setmetatable(t, AnalyticsModule)
-	t.eventStream = EventStreamReporter.new(Default)
-	t.pid = tostring(game.PlaceId)
-	t.uid = tostring(Players.LocalPlayer.UserId)
-	t.feature = "inspectAndBuy"
-	t.inspecteeUid = InspecteeUid
-	t.ctx = Ctx
-	t.version = Version
+function Module.new(InspecteeUid, Ctx, Version)
+	-- upvalues: Module (copy), EventStreamReporter (copy), Default (copy), Players (copy), UnifiedEventLogEnums (copy), FFlagAXUnifiedEventStrictPayloads (copy), GetMarketplaceUnifiedItemTypeFunction (copy), TimedOptionByDays (copy), ItemTypeEnum (copy), GetMarketplaceUnifiedAssetTypeFunction (copy), GetMarketplaceUnifiedBundleTypeFunction (copy), UserInputService (copy), HttpService (copy), RunService (copy), RbxAnalyticsService (copy)
+	local T = {}
+	setmetatable(T, Module)
+	T.eventStream = EventStreamReporter.new(Default)
+	T.pid = tostring(game.PlaceId)
+	T.uid = tostring(Players.LocalPlayer.UserId)
+	T.feature = "inspectAndBuy"
+	T.inspecteeUid = InspecteeUid
+	T.ctx = Ctx
+	T.version = Version
 	
-	function t.reportOpenInspectMenu()
-		-- upvalues: t (copy)
-		t:report("inspectUser", {})
+	function T.reportOpenInspectMenu()
+		-- upvalues: T (copy)
+		T:report("inspectUser", {})
 	end
 	
-	function t.reportTryOnButtonClicked(ItemType, ItemID)
-		-- upvalues: t (copy)
-		t:report("tryItem", { itemType = ItemType, itemID = ItemID })
+	function T.reportTryOnButtonClicked(ItemType, ItemID)
+		-- upvalues: T (copy)
+		T:report("tryItem", { itemType = ItemType, itemID = ItemID })
 	end
 	
-	function t.reportFavoriteItem(ItemType, ItemID, Favorite, Success, FailureReason, FavoriteCount)
-		-- upvalues: t (copy)
-		t:report("favoriteItem", {
+	function T.reportFavoriteItem(ItemType, ItemID, Favorite, Success, FailureReason, FavoriteCount)
+		-- upvalues: T (copy)
+		T:report("favoriteItem", {
 			itemType = ItemType,
 			itemID = ItemID,
 			favorite = Favorite,
@@ -62,50 +65,50 @@ function AnalyticsModule.new(InspecteeUid, Ctx, Version)
 		})
 	end
 	
-	function t.reportPurchaseAttempt(ItemType, ItemID)
-		-- upvalues: t (copy)
-		t:report("purchaseAttemptItem", { itemType = ItemType, itemID = ItemID })
+	function T.reportPurchaseAttempt(ItemType, ItemID)
+		-- upvalues: T (copy)
+		T:report("purchaseAttemptItem", { itemType = ItemType, itemID = ItemID })
 	end
 	
-	function t.reportPurchaseAttemptUnifiedEvent(ItemType, ItemID, p1)
-		-- upvalues: t (copy), UnifiedEventLogEnums (upval), FFlagAXUnifiedEventStrictPayloads (upval), GetMarketplaceUnifiedItemTypeFunction (upval), TIMEDOPTIONBYDAYS (upval), ItemTypeEnum (upval), GetMarketplaceUnifiedAssetTypeFunction (upval), GetMarketplaceUnifiedBundleTypeFunction (upval)
-		t:reportUnifiedEvent({
+	function T.reportPurchaseAttemptUnifiedEvent(ItemType, ItemID, p1)
+		-- upvalues: T (copy), UnifiedEventLogEnums (upval), FFlagAXUnifiedEventStrictPayloads (upval), GetMarketplaceUnifiedItemTypeFunction (upval), TimedOptionByDays (upval), ItemTypeEnum (upval), GetMarketplaceUnifiedAssetTypeFunction (upval), GetMarketplaceUnifiedBundleTypeFunction (upval)
+		T:reportUnifiedEvent({
 			action = UnifiedEventLogEnums.MarketplaceUnifiedAction.PURCHASE_ATTEMPT,
 			itemId = if FFlagAXUnifiedEventStrictPayloads and ItemID ~= nil then tostring(ItemID) else ItemID,
 			itemType = if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedItemTypeFunction(ItemType) else ItemType,
-			organicTimedOption = if p1.timedOptionDays == nil then nil else TIMEDOPTIONBYDAYS[p1.timedOptionDays],
+			organicTimedOption = if p1.timedOptionDays == nil then nil else TimedOptionByDays[p1.timedOptionDays],
 			assetType = if ItemType == ItemTypeEnum.Asset then if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedAssetTypeFunction(p1.itemSubType) else p1.itemSubType else nil,
 			bundleType = if ItemType == ItemTypeEnum.Bundle then if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedBundleTypeFunction(p1.itemSubType) else p1.itemSubType else nil,
 			organicItemPrice = p1.price or 0
 		})
-		t:report("purchaseAttemptItem", { itemType = ItemType, itemID = ItemID })
+		T:report("purchaseAttemptItem", { itemType = ItemType, itemID = ItemID })
 	end
 	
-	function t.reportPurchaseSuccessUnifiedEvent(ItemType, ItemID, p1)
-		-- upvalues: t (copy), UnifiedEventLogEnums (upval), FFlagAXUnifiedEventStrictPayloads (upval), GetMarketplaceUnifiedItemTypeFunction (upval), TIMEDOPTIONBYDAYS (upval), ItemTypeEnum (upval), GetMarketplaceUnifiedAssetTypeFunction (upval), GetMarketplaceUnifiedBundleTypeFunction (upval)
-		t:reportUnifiedEvent({
+	function T.reportPurchaseSuccessUnifiedEvent(ItemType, ItemID, p1)
+		-- upvalues: T (copy), UnifiedEventLogEnums (upval), FFlagAXUnifiedEventStrictPayloads (upval), GetMarketplaceUnifiedItemTypeFunction (upval), TimedOptionByDays (upval), ItemTypeEnum (upval), GetMarketplaceUnifiedAssetTypeFunction (upval), GetMarketplaceUnifiedBundleTypeFunction (upval)
+		T:reportUnifiedEvent({
 			action = UnifiedEventLogEnums.MarketplaceUnifiedAction.PURCHASE_SUCCESS,
 			itemId = if FFlagAXUnifiedEventStrictPayloads and ItemID ~= nil then tostring(ItemID) else ItemID,
 			itemType = if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedItemTypeFunction(ItemType) else ItemType,
-			organicTimedOption = if p1.timedOptionDays == nil then nil else TIMEDOPTIONBYDAYS[p1.timedOptionDays],
+			organicTimedOption = if p1.timedOptionDays == nil then nil else TimedOptionByDays[p1.timedOptionDays],
 			assetType = if ItemType == ItemTypeEnum.Asset then if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedAssetTypeFunction(p1.itemSubType) else p1.itemSubType else nil,
 			bundleType = if ItemType == ItemTypeEnum.Bundle then if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedBundleTypeFunction(p1.itemSubType) else p1.itemSubType else nil,
 			organicItemPrice = p1.price or 0
 		})
-		t:report("purchaseSuccessItem", { itemType = ItemType, itemID = ItemID })
+		T:report("purchaseSuccessItem", { itemType = ItemType, itemID = ItemID })
 	end
 	
-	function t.reportPurchaseSuccess(ItemType, ItemID)
-		-- upvalues: t (copy)
-		t:report("purchaseSuccessItem", { itemType = ItemType, itemID = ItemID })
+	function T.reportPurchaseSuccess(ItemType, ItemID)
+		-- upvalues: T (copy)
+		T:report("purchaseSuccessItem", { itemType = ItemType, itemID = ItemID })
 	end
 	
-	function t.reportItemDetailPageOpened(ItemType, ItemID)
-		-- upvalues: t (copy)
-		t:report("itemDetailView", { itemType = ItemType, itemID = ItemID })
+	function T.reportItemDetailPageOpened(ItemType, ItemID)
+		-- upvalues: T (copy)
+		T:report("itemDetailView", { itemType = ItemType, itemID = ItemID })
 	end
 	
-	t.platformStr = (function(): string
+	local function getPlatformString(): string
 		-- upvalues: UserInputService (upval), HttpService (upval)
 		local Platform = UserInputService:GetPlatform()
 		local Amazon = "Unknown"
@@ -150,21 +153,21 @@ function AnalyticsModule.new(InspecteeUid, Ctx, Version)
 			end
 		end
 		return Amazon
-	end)()
+	end
 	
-	function t.sendCounter(Text)
-		-- upvalues: RunService (upval), t (copy), RbxAnalyticsService (upval)
+	T.platformStr = getPlatformString()
+	
+	function T.sendCounter(Text)
+		-- upvalues: RunService (upval), T (copy), RbxAnalyticsService (upval)
 		if not RunService:IsStudio() then
-			RbxAnalyticsService:ReportCounter("inspectAndBuy" .. "_" .. t.platformStr .. "_" .. Text)
-			
-			return
+			RbxAnalyticsService:ReportCounter("inspectAndBuy" .. "_" .. T.platformStr .. "_" .. Text)
 		end
 	end
 	
-	return t
+	return T
 end
 
-function AnalyticsModule:report(p1, p2)
+function Module:report(p1, p2)
 	-- upvalues: CryoModule (copy)
 	self.eventStream:sendTelemetryEvent(self.ctx, p1, (CryoModule.Dictionary.join({
 		feature = "inspectAndBuy",
@@ -176,7 +179,7 @@ function AnalyticsModule:report(p1, p2)
 	}, p2)))
 end
 
-function AnalyticsModule:reportUnifiedEvent(p1)
+function Module:reportUnifiedEvent(p1)
 	-- upvalues: UnifiedLoggingSurface (copy), CryoModule (copy), FFlagAXUnifiedEventJourneySession (copy), JourneySession (copy), FFlagAXUnifiedEventCounters (copy), UnifiedEventCounterAggregator (copy), AXUnifiedEventFilter (copy), UnifiedEventLogConstants (copy)
 	local JoinResult = CryoModule.Dictionary.join({
 		surface = UnifiedLoggingSurface.IN_EXPERIENCE_INSPECT_BUY
@@ -188,4 +191,4 @@ function AnalyticsModule:reportUnifiedEvent(p1)
 	self.eventStream:sendTelemetryEvent(self.ctx, UnifiedEventLogConstants.EVENT_NAME, JoinResult)
 end
 
-return AnalyticsModule
+return Module

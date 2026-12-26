@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Players = game:GetService("Players")
 local SignalsModule = require(script:FindFirstAncestor("SplitPane").Parent.Signals)
 
 return function()
@@ -7,7 +10,7 @@ return function()
 	local Connection = nil
 	local Connection1 = nil
 	
-	local function _(Object)
+	local function connectToPlayerGui(Object)
 		-- upvalues: Signal2 (copy), Connection (ref)
 		Signal2(Object.CurrentScreenOrientation)
 		Connection = Object:GetPropertyChangedSignal("CurrentScreenOrientation"):Connect(function()

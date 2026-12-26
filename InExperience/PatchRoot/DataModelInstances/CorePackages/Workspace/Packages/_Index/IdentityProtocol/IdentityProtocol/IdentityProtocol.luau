@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local Parent = script.Parent.Parent
 local MessageBus = require(Parent.MessageBus).MessageBus
 local PromiseModule = require(Parent.Promise)
 local TModule = require(Parent.t)
@@ -8,7 +11,7 @@ local GetFFlagLuaIdentityGetPhoneNumberFunction = require(Parent.SharedFlags).Ge
 local GetFFlagLuaIdentityVerifySNAFunction = require(Parent.SharedFlags).GetFFlagLuaIdentityVerifySNA
 local _ = require(script.Parent.IdentityProtocolTypes)
 local StrictInterfaceResult = TModule.strictInterface({ result = TModule.optional(TModule.string) })
-local IdentityProtocolModule = {
+local Module = {
 	GET_PHONE_NUMBER_METHOD_REQUEST_DESCRIPTOR = {
 		protocolName = "IdentityProtocol",
 		methodName = "getPhoneNumber",
@@ -70,22 +73,22 @@ local IdentityProtocolModule = {
 		validateParams = TModule.table
 	}
 }
-IdentityProtocolModule.__index = IdentityProtocolModule
+Module.__index = Module
 
-function IdentityProtocolModule.new()
-	-- upvalues: MessageBus (copy), IdentityProtocolModule (copy)
-	return (setmetatable({ subscriber = MessageBus.Subscriber.new() }, IdentityProtocolModule))
+function Module.new()
+	-- upvalues: MessageBus (copy), Module (copy)
+	return (setmetatable({ subscriber = MessageBus.Subscriber.new() }, Module))
 end
 
-function IdentityProtocolModule:supportsVerifySNA()
+function Module:supportsVerifySNA()
 	-- upvalues: GetFFlagLuaIdentityProtocolModule (copy), GetFFlagLuaIdentityVerifySNAFunction (copy), PromiseModule (copy), MessageBus (copy)
 	if GetFFlagLuaIdentityProtocolModule() and GetFFlagLuaIdentityVerifySNAFunction() then
 		local NewPromise = PromiseModule.new(function(Callback, _)
 			-- upvalues: self (copy)
-			local SUPPORTSVERIFYSNAMETHODRESPONSEDESCRIPTOR = self.SUPPORTS_VERIFY_SNA_METHOD_RESPONSE_DESCRIPTOR
-			self.subscriber:subscribeProtocolMethodResponse(SUPPORTSVERIFYSNAMETHODRESPONSEDESCRIPTOR, function(p1)
-				-- upvalues: self (upval), SUPPORTSVERIFYSNAMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
-				self.subscriber:unsubscribeToProtocolMethodResponse(SUPPORTSVERIFYSNAMETHODRESPONSEDESCRIPTOR)
+			local SupportsVerifySnaMethodResponseDescriptor = self.SUPPORTS_VERIFY_SNA_METHOD_RESPONSE_DESCRIPTOR
+			self.subscriber:subscribeProtocolMethodResponse(SupportsVerifySnaMethodResponseDescriptor, function(p1)
+				-- upvalues: self (upval), SupportsVerifySnaMethodResponseDescriptor (copy), Callback (copy)
+				self.subscriber:unsubscribeToProtocolMethodResponse(SupportsVerifySnaMethodResponseDescriptor)
 				Callback(p1.support)
 			end)
 		end)
@@ -97,15 +100,15 @@ function IdentityProtocolModule:supportsVerifySNA()
 	end
 end
 
-function IdentityProtocolModule:verifySNA(p1)
+function Module:verifySNA(p1)
 	-- upvalues: GetFFlagLuaIdentityProtocolModule (copy), GetFFlagLuaIdentityVerifySNAFunction (copy), PromiseModule (copy), MessageBus (copy)
 	if GetFFlagLuaIdentityProtocolModule() and GetFFlagLuaIdentityVerifySNAFunction() then
 		local NewPromise = PromiseModule.new(function(Callback, _)
 			-- upvalues: self (copy)
-			local VERIFYSNAMETHODRESPONSEDESCRIPTOR = self.VERIFY_SNA_METHOD_RESPONSE_DESCRIPTOR
-			self.subscriber:subscribeProtocolMethodResponse(VERIFYSNAMETHODRESPONSEDESCRIPTOR, function(p2)
-				-- upvalues: self (upval), VERIFYSNAMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
-				self.subscriber:unsubscribeToProtocolMethodResponse(VERIFYSNAMETHODRESPONSEDESCRIPTOR)
+			local VerifySnaMethodResponseDescriptor = self.VERIFY_SNA_METHOD_RESPONSE_DESCRIPTOR
+			self.subscriber:subscribeProtocolMethodResponse(VerifySnaMethodResponseDescriptor, function(p2)
+				-- upvalues: self (upval), VerifySnaMethodResponseDescriptor (copy), Callback (copy)
+				self.subscriber:unsubscribeToProtocolMethodResponse(VerifySnaMethodResponseDescriptor)
 				Callback(p2.result)
 			end)
 		end)
@@ -117,15 +120,15 @@ function IdentityProtocolModule:verifySNA(p1)
 	end
 end
 
-function IdentityProtocolModule:getPhoneNumber()
+function Module:getPhoneNumber()
 	-- upvalues: GetFFlagLuaIdentityProtocolModule (copy), GetFFlagLuaIdentityGetPhoneNumberFunction (copy), PromiseModule (copy), MessageBus (copy)
 	if GetFFlagLuaIdentityProtocolModule() and GetFFlagLuaIdentityGetPhoneNumberFunction() then
 		local NewPromise = PromiseModule.new(function(Callback, _)
 			-- upvalues: self (copy)
-			local GETPHONENUMBERMETHODRESPONSEDESCRIPTOR = self.GET_PHONE_NUMBER_METHOD_RESPONSE_DESCRIPTOR
-			self.subscriber:subscribeProtocolMethodResponse(GETPHONENUMBERMETHODRESPONSEDESCRIPTOR, function(p1)
-				-- upvalues: self (upval), GETPHONENUMBERMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
-				self.subscriber:unsubscribeToProtocolMethodResponse(GETPHONENUMBERMETHODRESPONSEDESCRIPTOR)
+			local GetPhoneNumberMethodResponseDescriptor = self.GET_PHONE_NUMBER_METHOD_RESPONSE_DESCRIPTOR
+			self.subscriber:subscribeProtocolMethodResponse(GetPhoneNumberMethodResponseDescriptor, function(p1)
+				-- upvalues: self (upval), GetPhoneNumberMethodResponseDescriptor (copy), Callback (copy)
+				self.subscriber:unsubscribeToProtocolMethodResponse(GetPhoneNumberMethodResponseDescriptor)
 				Callback(p1.result)
 			end)
 		end)
@@ -137,15 +140,15 @@ function IdentityProtocolModule:getPhoneNumber()
 	end
 end
 
-function IdentityProtocolModule:supportsGetPhoneNumber()
+function Module:supportsGetPhoneNumber()
 	-- upvalues: GetFFlagLuaIdentityProtocolModule (copy), GetFFlagLuaIdentityGetPhoneNumberFunction (copy), PromiseModule (copy), MessageBus (copy)
 	if GetFFlagLuaIdentityProtocolModule() and GetFFlagLuaIdentityGetPhoneNumberFunction() then
 		local NewPromise = PromiseModule.new(function(Callback, _)
 			-- upvalues: self (copy)
-			local SUPPORTSGETPHONENUMBERMETHODRESPONSEDESCRIPTOR = self.SUPPORTS_GET_PHONE_NUMBER_METHOD_RESPONSE_DESCRIPTOR
-			self.subscriber:subscribeProtocolMethodResponse(SUPPORTSGETPHONENUMBERMETHODRESPONSEDESCRIPTOR, function(p1)
-				-- upvalues: self (upval), SUPPORTSGETPHONENUMBERMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
-				self.subscriber:unsubscribeToProtocolMethodResponse(SUPPORTSGETPHONENUMBERMETHODRESPONSEDESCRIPTOR)
+			local SupportsGetPhoneNumberMethodResponseDescriptor = self.SUPPORTS_GET_PHONE_NUMBER_METHOD_RESPONSE_DESCRIPTOR
+			self.subscriber:subscribeProtocolMethodResponse(SupportsGetPhoneNumberMethodResponseDescriptor, function(p1)
+				-- upvalues: self (upval), SupportsGetPhoneNumberMethodResponseDescriptor (copy), Callback (copy)
+				self.subscriber:unsubscribeToProtocolMethodResponse(SupportsGetPhoneNumberMethodResponseDescriptor)
 				Callback(p1.support)
 			end)
 		end)
@@ -157,15 +160,15 @@ function IdentityProtocolModule:supportsGetPhoneNumber()
 	end
 end
 
-function IdentityProtocolModule:getSMSOTP()
+function Module:getSMSOTP()
 	-- upvalues: GetFFlagLuaIdentityProtocolModule (copy), GetFFlagLuaIdentityGetSMSOTPFunction (copy), PromiseModule (copy), MessageBus (copy)
 	if GetFFlagLuaIdentityProtocolModule() and GetFFlagLuaIdentityGetSMSOTPFunction() then
 		local NewPromise = PromiseModule.new(function(Callback, _)
 			-- upvalues: self (copy)
-			local GETSMSOTPMETHODRESPONSEDESCRIPTOR = self.GET_SMS_OTP_METHOD_RESPONSE_DESCRIPTOR
-			self.subscriber:subscribeProtocolMethodResponse(GETSMSOTPMETHODRESPONSEDESCRIPTOR, function(p1)
-				-- upvalues: self (upval), GETSMSOTPMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
-				self.subscriber:unsubscribeToProtocolMethodResponse(GETSMSOTPMETHODRESPONSEDESCRIPTOR)
+			local GetSmsOtpMethodResponseDescriptor = self.GET_SMS_OTP_METHOD_RESPONSE_DESCRIPTOR
+			self.subscriber:subscribeProtocolMethodResponse(GetSmsOtpMethodResponseDescriptor, function(p1)
+				-- upvalues: self (upval), GetSmsOtpMethodResponseDescriptor (copy), Callback (copy)
+				self.subscriber:unsubscribeToProtocolMethodResponse(GetSmsOtpMethodResponseDescriptor)
 				Callback(p1.result)
 			end)
 		end)
@@ -177,15 +180,15 @@ function IdentityProtocolModule:getSMSOTP()
 	end
 end
 
-function IdentityProtocolModule:supportsGetSMSOTP()
+function Module:supportsGetSMSOTP()
 	-- upvalues: GetFFlagLuaIdentityProtocolModule (copy), GetFFlagLuaIdentityGetSMSOTPFunction (copy), PromiseModule (copy), MessageBus (copy)
 	if GetFFlagLuaIdentityProtocolModule() and GetFFlagLuaIdentityGetSMSOTPFunction() then
 		local NewPromise = PromiseModule.new(function(Callback, _)
 			-- upvalues: self (copy)
-			local SUPPORTSGETSMSOTPMETHODRESPONSEDESCRIPTOR = self.SUPPORTS_GET_SMS_OTP_METHOD_RESPONSE_DESCRIPTOR
-			self.subscriber:subscribeProtocolMethodResponse(SUPPORTSGETSMSOTPMETHODRESPONSEDESCRIPTOR, function(p1)
-				-- upvalues: self (upval), SUPPORTSGETSMSOTPMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
-				self.subscriber:unsubscribeToProtocolMethodResponse(SUPPORTSGETSMSOTPMETHODRESPONSEDESCRIPTOR)
+			local SupportsGetSmsOtpMethodResponseDescriptor = self.SUPPORTS_GET_SMS_OTP_METHOD_RESPONSE_DESCRIPTOR
+			self.subscriber:subscribeProtocolMethodResponse(SupportsGetSmsOtpMethodResponseDescriptor, function(p1)
+				-- upvalues: self (upval), SupportsGetSmsOtpMethodResponseDescriptor (copy), Callback (copy)
+				self.subscriber:unsubscribeToProtocolMethodResponse(SupportsGetSmsOtpMethodResponseDescriptor)
 				Callback(p1.support)
 			end)
 		end)
@@ -197,6 +200,6 @@ function IdentityProtocolModule:supportsGetSMSOTP()
 	end
 end
 
-IdentityProtocolModule.default = IdentityProtocolModule.new()
+Module.default = Module.new()
 
-return IdentityProtocolModule
+return Module

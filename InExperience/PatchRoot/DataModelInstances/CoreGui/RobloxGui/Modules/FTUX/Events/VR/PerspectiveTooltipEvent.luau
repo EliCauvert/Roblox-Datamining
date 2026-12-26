@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local _ = require(script.Parent.Parent.EventType)
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local VRFTUXToolTipsModule = require(script.Parent.Parent.Parent.Components.Tooltips.VRFTUXToolTips)
@@ -9,7 +12,7 @@ return {
 	Name = "PerspectiveTooltipEvent",
 	StartEvent = function()
 		-- upvalues: RoactModule (copy), VRFTUXToolTipsModule (copy), RenderWithCoreScriptsStyleProviderModule (copy), PerspectiveTooltip (ref), CoreGui (copy)
-		PerspectiveTooltip = RoactModule.mount(RenderWithCoreScriptsStyleProviderModule({
+		local RenderWithCoreScriptsStyleProviderModuleResult = RenderWithCoreScriptsStyleProviderModule({
 			(RoactModule.createElement(VRFTUXToolTipsModule, {
 				tooltipButtons = {
 					{
@@ -19,7 +22,8 @@ return {
 					}
 				}
 			}))
-		}), CoreGui:FindFirstChild("FTUXMenu"), "PerspectiveTooltip")
+		})
+		PerspectiveTooltip = RoactModule.mount(RenderWithCoreScriptsStyleProviderModuleResult, CoreGui:FindFirstChild("FTUXMenu"), "PerspectiveTooltip")
 	end,
 	StopEvent = function()
 		-- upvalues: PerspectiveTooltip (ref), RoactModule (copy)

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 35.9ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local FoundationCloudAssetsModule = require(Parent.FoundationCloudAssets)
@@ -39,7 +42,7 @@ local Radius = FoundationModule.Enums.Radius
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local AssetId = if FFlagBuildExperienceMonetizationNativeUIModule then FoundationCloudAssetsModule.Assets["pictograms/robux"].assetId else nil
-local _UDim2 = UDim2.new(0.3333333333333333, -8, 0, 0)
+local _UDim2 = UDim2.new(1 / 3, -8, 0, 0)
 
 local function ProductActionsMenu(p1)
 	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), IconName (copy), Menu (copy), FoundationModule (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy)
@@ -161,7 +164,7 @@ local function ProductCard(Frame)
 		Metadata = ReactModule.createElement(View, {
 			LayoutOrder = 4,
 			sizeConstraint = if FFlagBuildExperienceMonetizationNativeUIModule then {
-				MaxSize = Vector2.new(UseTokensResult.Size.Size_2800, 1e999)
+				MaxSize = Vector2.new(UseTokensResult.Size.Size_2800, math.huge)
 			} else nil,
 			tag = {
 				["row align-y-center gap-xsmall size-full-0 auto-y"] = true,
@@ -258,27 +261,33 @@ end
 
 local function OptionsStatusContent(p1)
 	-- upvalues: ReactModule (copy), Text (copy), View (copy), Button (copy), InputSize (copy), ButtonVariant (copy)
-	return if p1.optionsLoadStatus == "NotReady" then ReactModule.createElement(Text, {
-		tag = "size-full-0 auto-y padding-large text-body-medium text-align-x-center content-muted",
-		testId = "monetization-options-loading",
-		Text = p1.labels.loading
-	}) elseif p1.optionsLoadStatus == "Failed" then ReactModule.createElement(View, {
-		tag = "col align-x-center gap-medium size-full-0 auto-y padding-large",
-		testId = "monetization-options-error"
-	}, {
-		Message = ReactModule.createElement(Text, {
-			LayoutOrder = 1,
-			tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-center content-default",
-			Text = p1.labels.optionsLoadError
-		}),
-		Retry = ReactModule.createElement(Button, {
-			LayoutOrder = 2,
-			onActivated = p1.onRetryOptions,
-			size = InputSize.Medium,
-			text = p1.labels.retry,
-			variant = ButtonVariant.Standard
+	if p1.optionsLoadStatus == "NotReady" then
+		return ReactModule.createElement(Text, {
+			tag = "size-full-0 auto-y padding-large text-body-medium text-align-x-center content-muted",
+			testId = "monetization-options-loading",
+			Text = p1.labels.loading
 		})
-	}) else nil
+	elseif p1.optionsLoadStatus == "Failed" then
+		return ReactModule.createElement(View, {
+			tag = "col align-x-center gap-medium size-full-0 auto-y padding-large",
+			testId = "monetization-options-error"
+		}, {
+			Message = ReactModule.createElement(Text, {
+				LayoutOrder = 1,
+				tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-center content-default",
+				Text = p1.labels.optionsLoadError
+			}),
+			Retry = ReactModule.createElement(Button, {
+				LayoutOrder = 2,
+				onActivated = p1.onRetryOptions,
+				size = InputSize.Medium,
+				text = p1.labels.retry,
+				variant = ButtonVariant.Standard
+			})
+		})
+	else
+		return nil
+	end
 end
 
 local function OptionsContent(p1)
@@ -286,7 +295,7 @@ local function OptionsContent(p1)
 	local OptionsStatusContentResult = OptionsStatusContent(p1)
 	
 	if OptionsStatusContentResult == nil then
-		local config = {
+		local Data = {
 			actions = {
 				{
 					isDisabled = false,
@@ -401,7 +410,7 @@ local function OptionsContent(p1)
 				Content = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
 					Description = ReactModule.createElement(Dialog.Text, { Text = p1.labels.acknowledgementDescription })
 				}),
-				Actions = ReactModule.createElement(Dialog.Actions, config)
+				Actions = ReactModule.createElement(Dialog.Actions, Data)
 			}) else nil
 		})
 	else
@@ -414,11 +423,11 @@ local function ProductCarousel(Frame)
 	local Size2800 = UseTokensFunction().Size.Size_2800
 	local Elements = {}
 	
-	for LayoutOrder, product in Frame.products do
-		local Identity = product.identity or product.id
+	for LayoutOrder, Product in Frame.products do
+		local Identity = Product.identity or Product.id
 		Elements[Identity] = ReactModule.createElement(ProductCard, {
 			LayoutOrder = LayoutOrder,
-			product = product,
+			product = Product,
 			tileWidth = Size2800,
 			onActivated = function()
 				-- upvalues: Frame (copy), Identity (copy)
@@ -443,7 +452,7 @@ local function ProductCarousel(Frame)
 	})
 end
 
-local config = {
+local Data = {
 	GamePass = {
 		icon = IconName.Tag,
 		title = LocalizationStringsModule.MONETIZATION_EMPTY_PASSES_TITLE,
@@ -462,8 +471,8 @@ local config = {
 }
 
 local function EmptyKindCard(Frame)
-	-- upvalues: config (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy), Text (copy)
-	local Entry = config[Frame.kind]
+	-- upvalues: Data (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy), Text (copy)
+	local Entry = Data[Frame.kind]
 	local UseLocalizationResult = UseLocalizationFunction({ title = Entry.title, description = Entry.description })
 	
 	return ReactModule.createElement(View, {
@@ -528,9 +537,9 @@ end
 local function getKindProducts(Products, Kind)
 	local List = {}
 	
-	for _, product in Products do
-		if product.productKind == Kind then
-			table.insert(List, product)
+	for _, Product in Products do
+		if Product.productKind == Kind then
+			table.insert(List, Product)
 		end
 	end
 	return List
@@ -581,16 +590,16 @@ local function KindLoadFailure(Frame)
 	})
 end
 
-local function _(List): boolean
-	for _, value in List do
-		if value.status == "NotReady" then
+local function hasLoadingSource(List): boolean
+	for _, Value in List do
+		if Value.status == "NotReady" then
 			return true
 		end
 	end
 	return false
 end
 
-local _ = function(_, p1, LayoutOrder)
+local function createEmptyKindSection(_, p1, LayoutOrder)
 	-- upvalues: ReactModule (copy), EmptyKindSection (copy)
 	return ReactModule.createElement(EmptyKindSection, {
 		kind = p1.kind,
@@ -602,7 +611,7 @@ end
 local function GroupedCatalogContent(Page)
 	-- upvalues: FFlagBuildExperienceMonetizationPageFixesModule (copy), getKindProducts (copy), ReactModule (copy), EmptyKindSection (copy), Text (copy), KindLoadingTiles (copy), ProductCarousel (copy), KindLoadFailure (copy), View (copy)
 	local Elements = {}
-	local Count = 0
+	local LayoutOrder = 0
 	local List = {}
 	
 	if Page.catalogSources ~= nil then
@@ -611,30 +620,30 @@ local function GroupedCatalogContent(Page)
 		if Flag then
 			Flag = false
 			
-			for _, catalogSource in Page.catalogSources do
-				if catalogSource.status == "NotReady" then
+			for _, CatalogSource in Page.catalogSources do
+				if CatalogSource.status == "NotReady" then
 					Flag = true
 					break
 				end
 			end
 		end
-		for LayoutOrder, catalogSource1 in Page.catalogSources do
-			local Kind = catalogSource1.kind
+		for LayoutOrder1, CatalogSource1 in Page.catalogSources do
+			local Kind = CatalogSource1.kind
 			local KindProducts = getKindProducts(Page.products, Kind)
-			local IsNotReady: boolean = FFlagBuildExperienceMonetizationPageFixesModule and (#KindProducts == 0 and catalogSource1.status == "NotReady")
-			local IsFailed: boolean = FFlagBuildExperienceMonetizationPageFixesModule and catalogSource1.status == "Failed"
+			local IsNotReady: boolean = FFlagBuildExperienceMonetizationPageFixesModule and (#KindProducts == 0 and CatalogSource1.status == "NotReady")
+			local IsFailed: boolean = FFlagBuildExperienceMonetizationPageFixesModule and CatalogSource1.status == "Failed"
 			
 			if #KindProducts ~= 0 or IsNotReady or IsFailed then
-				Count += 1
+				LayoutOrder += 1
 				Elements[`section-{Kind}`] = ReactModule.createElement(View, {
 					tag = "col gap-medium size-full-0 auto-y",
-					LayoutOrder = if Flag then LayoutOrder else Count,
+					LayoutOrder = if Flag then LayoutOrder1 else LayoutOrder,
 					testId = `monetization-section-{Kind}`
 				}, {
 					Title = ReactModule.createElement(Text, {
 						LayoutOrder = 1,
 						tag = "size-full-0 auto-y text-title-large text-align-x-left content-emphasis",
-						Text = catalogSource1.label,
+						Text = CatalogSource1.label,
 						testId = `monetization-section-title-{Kind}`
 					}),
 					Products = if FFlagBuildExperienceMonetizationPageFixesModule and #KindProducts == 0 then if IsNotReady then ReactModule.createElement(KindLoadingTiles, { LayoutOrder = 2, kind = Kind }) else nil else ReactModule.createElement(ProductCarousel, {
@@ -645,24 +654,24 @@ local function GroupedCatalogContent(Page)
 					}),
 					Failure = if IsFailed then ReactModule.createElement(KindLoadFailure, { LayoutOrder = 3, page = Page, kind = Kind }) else nil
 				})
-			elseif catalogSource1.status == "Ready" and not catalogSource1.isIncomplete then
+			elseif CatalogSource1.status == "Ready" and not CatalogSource1.isIncomplete then
 				if Flag then
 					Elements[`empty-section-{Kind}`] = ReactModule.createElement(EmptyKindSection, {
-						kind = catalogSource1.kind,
-						label = catalogSource1.label,
-						LayoutOrder = LayoutOrder
+						kind = CatalogSource1.kind,
+						label = CatalogSource1.label,
+						LayoutOrder = LayoutOrder1
 					})
 				else
-					table.insert(List, catalogSource1)
+					table.insert(List, CatalogSource1)
 				end
 			end
 		end
-		for _, value in List do
-			Count += 1
-			Elements[`empty-section-{value.kind}`] = ReactModule.createElement(EmptyKindSection, {
-				kind = value.kind,
-				label = value.label,
-				LayoutOrder = Count
+		for _, Value in List do
+			LayoutOrder += 1
+			Elements[`empty-section-{Value.kind}`] = ReactModule.createElement(EmptyKindSection, {
+				kind = Value.kind,
+				label = Value.label,
+				LayoutOrder = LayoutOrder
 			})
 		end
 	end
@@ -728,50 +737,58 @@ local function EmptyContent(p2)
 		})
 	})
 	
-	return if FFlagBuildExperienceMonetizationNativeUIModule then ReactModule.createElement(ScrollView, {
-		tag = "size-full",
-		testId = "monetization-empty-scroll",
-		scroll = {
-			AutomaticCanvasSize = Enum.AutomaticSize.Y,
-			CanvasSize = UDim2.new(1, 0, 0, 0),
-			ScrollingDirection = Enum.ScrollingDirection.Y
-		}
-	}, { Content = Element }) else Element
+	if FFlagBuildExperienceMonetizationNativeUIModule then
+		return ReactModule.createElement(ScrollView, {
+			tag = "size-full",
+			testId = "monetization-empty-scroll",
+			scroll = {
+				AutomaticCanvasSize = Enum.AutomaticSize.Y,
+				CanvasSize = UDim2.new(1, 0, 0, 0),
+				ScrollingDirection = Enum.ScrollingDirection.Y
+			}
+		}, { Content = Element })
+	else
+		return Element
+	end
 end
 
 local function CatalogStatusContent(p2)
 	-- upvalues: ReactModule (copy), Text (copy), View (copy), Button (copy), InputSize (copy), ButtonVariant (copy)
-	return if p2.catalogStatus == "NotReady" then ReactModule.createElement(Text, {
-		tag = "size-full-0 auto-y padding-large text-body-medium text-align-x-center content-muted",
-		testId = "monetization-catalog-loading",
-		Text = p2.labels.loading
-	}) else ReactModule.createElement(View, {
-		tag = "col align-x-center gap-large size-full-0 auto-y padding-large",
-		testId = "monetization-catalog-error"
-	}, {
-		Copy = ReactModule.createElement(View, {
-			LayoutOrder = 1,
-			tag = "col align-x-center gap-small size-full-0 auto-y"
-		}, {
-			Title = ReactModule.createElement(Text, {
-				LayoutOrder = 1,
-				tag = "size-full-0 auto-y text-title-medium text-wrap text-align-x-center content-emphasis",
-				Text = p2.labels.loadErrorTitle
-			}),
-			Description = ReactModule.createElement(Text, {
-				LayoutOrder = 2,
-				tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-center content-default",
-				Text = p2.labels.loadErrorDescription
-			})
-		}),
-		Retry = ReactModule.createElement(Button, {
-			LayoutOrder = 2,
-			onActivated = p2.onRetryCatalog,
-			size = InputSize.Medium,
-			text = p2.labels.retry,
-			variant = ButtonVariant.Standard
+	if p2.catalogStatus == "NotReady" then
+		return ReactModule.createElement(Text, {
+			tag = "size-full-0 auto-y padding-large text-body-medium text-align-x-center content-muted",
+			testId = "monetization-catalog-loading",
+			Text = p2.labels.loading
 		})
-	})
+	else
+		return ReactModule.createElement(View, {
+			tag = "col align-x-center gap-large size-full-0 auto-y padding-large",
+			testId = "monetization-catalog-error"
+		}, {
+			Copy = ReactModule.createElement(View, {
+				LayoutOrder = 1,
+				tag = "col align-x-center gap-small size-full-0 auto-y"
+			}, {
+				Title = ReactModule.createElement(Text, {
+					LayoutOrder = 1,
+					tag = "size-full-0 auto-y text-title-medium text-wrap text-align-x-center content-emphasis",
+					Text = p2.labels.loadErrorTitle
+				}),
+				Description = ReactModule.createElement(Text, {
+					LayoutOrder = 2,
+					tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-center content-default",
+					Text = p2.labels.loadErrorDescription
+				})
+			}),
+			Retry = ReactModule.createElement(Button, {
+				LayoutOrder = 2,
+				onActivated = p2.onRetryCatalog,
+				size = InputSize.Medium,
+				text = p2.labels.retry,
+				variant = ButtonVariant.Standard
+			})
+		})
+	end
 end
 
 local function CatalogRefreshWarning(p2)
@@ -803,28 +820,28 @@ local function CatalogSourcesStatus(p2)
 	if CatalogSources == nil then
 		return nil
 	end
-	for LayoutOrder, catalogSource in CatalogSources do
-		if catalogSource.status ~= "Ready" then
-			Elements[catalogSource.kind] = ReactModule.createElement(View, {
+	for LayoutOrder, CatalogSource in CatalogSources do
+		if CatalogSource.status ~= "Ready" then
+			Elements[CatalogSource.kind] = ReactModule.createElement(View, {
 				tag = "col gap-small size-full-0 auto-y padding-medium radius-medium bg-surface-100",
 				LayoutOrder = LayoutOrder,
-				testId = `monetization-catalog-source-{catalogSource.kind}`
+				testId = `monetization-catalog-source-{CatalogSource.kind}`
 			}, {
 				Label = ReactModule.createElement(Text, {
 					LayoutOrder = 1,
 					tag = "size-full-0 auto-y text-title-medium text-wrap text-align-x-left content-emphasis",
-					Text = catalogSource.label
+					Text = CatalogSource.label
 				}),
 				Message = ReactModule.createElement(Text, {
 					LayoutOrder = 2,
 					tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
-					Text = if catalogSource.status == "Failed" then p2.labels.loadErrorDescription else p2.labels.loading
+					Text = if CatalogSource.status == "Failed" then p2.labels.loadErrorDescription else p2.labels.loading
 				}),
-				Retry = if catalogSource.status == "Failed" and p2.onRetryCatalogSource ~= nil then ReactModule.createElement(Button, {
+				Retry = if CatalogSource.status == "Failed" and p2.onRetryCatalogSource ~= nil then ReactModule.createElement(Button, {
 					LayoutOrder = 3,
 					onActivated = function()
-						-- upvalues: p2 (copy), catalogSource (copy)
-						p2.onRetryCatalogSource(catalogSource.kind)
+						-- upvalues: p2 (copy), CatalogSource (copy)
+						p2.onRetryCatalogSource(CatalogSource.kind)
 					end,
 					size = InputSize.Medium,
 					text = p2.labels.retry,
@@ -844,132 +861,136 @@ local function DetailContent(p3)
 	local Emphasis = if FFlagBuildExperienceMonetizationNativeUIModule then UseTokensFunction().Color.Content.Emphasis else nil
 	local SelectedProduct = p3.selectedProduct
 	
-	return if SelectedProduct == nil then ReactModule.createElement(View, { tag = "size-full", testId = "MonetizationPageView" }) else ReactModule.createElement(View, {
-		tag = "col gap-xxlarge size-full-0 auto-y padding-y-large",
-		testId = "MonetizationPageView"
-	}, {
-		Media = ReactModule.createElement(View, {
-			LayoutOrder = 1,
-			tag = if FFlagBuildExperienceMonetizationNativeUIModule then "row align-x-center size-full-0 auto-y padding-y-xlarge radius-medium bg-surface-200" else "row align-x-center size-full-0 auto-y padding-y-medium"
+	if SelectedProduct == nil then
+		return ReactModule.createElement(View, { tag = "size-full", testId = "MonetizationPageView" })
+	else
+		return ReactModule.createElement(View, {
+			tag = "col gap-xxlarge size-full-0 auto-y padding-y-large",
+			testId = "MonetizationPageView"
 		}, {
-			Image = if SelectedProduct.image == nil and not FFlagBuildExperienceMonetizationNativeUIModule then nil else ReactModule.createElement(Image, {
-				testId = "monetization-detail-image",
-				Image = SelectedProduct.image or AssetId,
-				imageStyle = if SelectedProduct.image == nil then Emphasis else nil,
-				ScaleType = Enum.ScaleType.Fit,
-				Size = UDim2.fromOffset(195, 196)
-			})
-		}),
-		Summary = ReactModule.createElement(View, {
-			LayoutOrder = 2,
-			tag = "col gap-xxlarge size-full-0 auto-y"
-		}, {
-			Title = ReactModule.createElement(View, { LayoutOrder = 1, tag = "col size-full-0 auto-y" }, {
-				Name = ReactModule.createElement(Text, {
-					LayoutOrder = 1,
-					Text = SelectedProduct.name,
-					tag = {
-						["size-full-0 auto-y text-heading-small text-align-x-left content-emphasis"] = true,
-						["text-wrap"] = FFlagBuildExperienceMonetizationNativeUIModule
-					}
-				}),
-				Kind = if FFlagBuildExperienceMonetizationMultiKindModule and SelectedProduct.kind ~= nil then ReactModule.createElement(Text, {
-					LayoutOrder = 2,
-					tag = "size-full-0 auto-y padding-top-xsmall text-body-medium text-wrap text-align-x-left content-muted",
-					testId = "monetization-detail-kind",
-					Text = SelectedProduct.kind
-				}) else nil,
-				Price = ReactModule.createElement(View, {
-					LayoutOrder = 3,
-					tag = "row align-y-center gap-xsmall size-full-0 auto-y"
-				}, {
-					Icon = if FFlagBuildExperienceMonetizationMultiKindModule and SelectedProduct.showRobuxIcon == false then nil else ReactModule.createElement(Icon, {
-						LayoutOrder = 1,
-						name = IconName.Robux,
-						size = IconSize.Small
-					}),
-					Value = ReactModule.createElement(Text, {
-						LayoutOrder = 2,
-						tag = "auto-xy text-body-medium content-default",
-						Text = SelectedProduct.price
-					})
-				}),
-				Status = if SelectedProduct.canManage == false and SelectedProduct.saleStatus ~= nil and p3.canChangeSaleStatus ~= true then ReactModule.createElement(Text, {
-					LayoutOrder = 4,
-					tag = "size-full-0 auto-y padding-top-xsmall text-body-medium text-wrap text-align-x-left content-muted",
-					testId = "monetization-detail-sale-status",
-					Text = SelectedProduct.saleStatus
-				}) else nil
-			}),
-			Description = ReactModule.createElement(Text, {
-				LayoutOrder = 2,
-				tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
-				Text = SelectedProduct.description
-			}),
-			SaleStatus = if p3.canManageProduct or p3.canChangeSaleStatus == true then ReactModule.createElement(View, {
-				LayoutOrder = 3,
-				tag = "col gap-small size-full-0 auto-y"
+			Media = ReactModule.createElement(View, {
+				LayoutOrder = 1,
+				tag = if FFlagBuildExperienceMonetizationNativeUIModule then "row align-x-center size-full-0 auto-y padding-y-xlarge radius-medium bg-surface-200" else "row align-x-center size-full-0 auto-y padding-y-medium"
 			}, {
-				Row = ReactModule.createElement(View, {
-					LayoutOrder = 1,
-					tag = "row align-y-center gap-large size-full-0 auto-y padding-y-large"
-				}, {
-					Label = ReactModule.createElement(Text, {
+				Image = if SelectedProduct.image == nil and not FFlagBuildExperienceMonetizationNativeUIModule then nil else ReactModule.createElement(Image, {
+					testId = "monetization-detail-image",
+					Image = SelectedProduct.image or AssetId,
+					imageStyle = if SelectedProduct.image == nil then Emphasis else nil,
+					ScaleType = Enum.ScaleType.Fit,
+					Size = UDim2.fromOffset(195, 196)
+				})
+			}),
+			Summary = ReactModule.createElement(View, {
+				LayoutOrder = 2,
+				tag = "col gap-xxlarge size-full-0 auto-y"
+			}, {
+				Title = ReactModule.createElement(View, { LayoutOrder = 1, tag = "col size-full-0 auto-y" }, {
+					Name = ReactModule.createElement(Text, {
 						LayoutOrder = 1,
-						tag = "fill auto-y text-body-medium text-align-x-left content-default",
-						Text = p3.labels.availableForPurchase
+						Text = SelectedProduct.name,
+						tag = {
+							["size-full-0 auto-y text-heading-small text-align-x-left content-emphasis"] = true,
+							["text-wrap"] = FFlagBuildExperienceMonetizationNativeUIModule
+						}
 					}),
-					Toggle = ReactModule.createElement(Toggle, {
+					Kind = if FFlagBuildExperienceMonetizationMultiKindModule and SelectedProduct.kind ~= nil then ReactModule.createElement(Text, {
 						LayoutOrder = 2,
-						label = "",
+						tag = "size-full-0 auto-y padding-top-xsmall text-body-medium text-wrap text-align-x-left content-muted",
+						testId = "monetization-detail-kind",
+						Text = SelectedProduct.kind
+					}) else nil,
+					Price = ReactModule.createElement(View, {
+						LayoutOrder = 3,
+						tag = "row align-y-center gap-xsmall size-full-0 auto-y"
+					}, {
+						Icon = if FFlagBuildExperienceMonetizationMultiKindModule and SelectedProduct.showRobuxIcon == false then nil else ReactModule.createElement(Icon, {
+							LayoutOrder = 1,
+							name = IconName.Robux,
+							size = IconSize.Small
+						}),
+						Value = ReactModule.createElement(Text, {
+							LayoutOrder = 2,
+							tag = "auto-xy text-body-medium content-default",
+							Text = SelectedProduct.price
+						})
+					}),
+					Status = if SelectedProduct.canManage == false and SelectedProduct.saleStatus ~= nil and p3.canChangeSaleStatus ~= true then ReactModule.createElement(Text, {
+						LayoutOrder = 4,
+						tag = "size-full-0 auto-y padding-top-xsmall text-body-medium text-wrap text-align-x-left content-muted",
 						testId = "monetization-detail-sale-status",
-						isChecked = SelectedProduct.isForSale == true,
-						isDisabled = p3.isProductDisabled or (p3.isProductSaleStatusPending or p3.isProductManagedPricingPending),
-						onActivated = p3.onProductSaleStatusChanged,
-						size = InputSize.Medium
-					})
+						Text = SelectedProduct.saleStatus
+					}) else nil
 				}),
-				Error = if p3.productSaleStatusError then ReactModule.createElement(Text, {
+				Description = ReactModule.createElement(Text, {
 					LayoutOrder = 2,
-					tag = "size-full-0 auto-y text-body-small content-alert",
-					testId = "monetization-sale-status-error",
-					Text = p3.productSaleStatusErrorLabel or (if SelectedProduct.priceInRobux == nil then p3.labels.priceRequiredForSale else p3.labels.updateError)
-				}) else nil
-			}) else nil,
-			Pricing = if SelectedProduct.productKind == nil or SelectedProduct.productKind == "DeveloperProduct" or p3.canChangeKindManagedPricing == true then ReactModule.createElement(View, { LayoutOrder = 4, tag = "col size-full-0 auto-y" }, {
-				Title = ReactModule.createElement(Text, {
-					LayoutOrder = 1,
-					tag = "size-full-0 auto-y padding-bottom-small text-heading-small text-align-x-left content-emphasis",
-					Text = p3.labels.pricing
+					tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
+					Text = SelectedProduct.description
 				}),
-				Regional = ReactModule.createElement(View, {
-					LayoutOrder = 2,
-					tag = "row align-y-center gap-large size-full-0 auto-y padding-y-large"
-				}, {
-					Label = ReactModule.createElement(Text, {
-						LayoutOrder = 1,
-						tag = "fill auto-y text-body-medium text-align-x-left content-default",
-						Text = p3.labels.regionalPricing
-					}),
-					Toggle = ReactModule.createElement(Toggle, {
-						LayoutOrder = 2,
-						label = "",
-						testId = "monetization-detail-managed-pricing",
-						isChecked = SelectedProduct.isManagedPricingEnabled == true,
-						isDisabled = p3.isProductDisabled or (p3.isProductManagedPricingPending or (p3.isProductSaleStatusPending or not p3.canUpdateProductManagedPricing)),
-						onActivated = p3.onProductManagedPricingChanged,
-						size = InputSize.Medium
-					})
-				}),
-				UpdateError = if p3.productManagedPricingError then ReactModule.createElement(Text, {
+				SaleStatus = if p3.canManageProduct or p3.canChangeSaleStatus == true then ReactModule.createElement(View, {
 					LayoutOrder = 3,
-					tag = "size-full-0 auto-y text-body-small content-alert",
-					testId = "monetization-managed-pricing-error",
-					Text = p3.productManagedPricingErrorLabel or (if SelectedProduct.priceInRobux == nil then p3.labels.priceRequiredForSale else p3.labels.updateError)
+					tag = "col gap-small size-full-0 auto-y"
+				}, {
+					Row = ReactModule.createElement(View, {
+						LayoutOrder = 1,
+						tag = "row align-y-center gap-large size-full-0 auto-y padding-y-large"
+					}, {
+						Label = ReactModule.createElement(Text, {
+							LayoutOrder = 1,
+							tag = "fill auto-y text-body-medium text-align-x-left content-default",
+							Text = p3.labels.availableForPurchase
+						}),
+						Toggle = ReactModule.createElement(Toggle, {
+							LayoutOrder = 2,
+							label = "",
+							testId = "monetization-detail-sale-status",
+							isChecked = SelectedProduct.isForSale == true,
+							isDisabled = p3.isProductDisabled or (p3.isProductSaleStatusPending or p3.isProductManagedPricingPending),
+							onActivated = p3.onProductSaleStatusChanged,
+							size = InputSize.Medium
+						})
+					}),
+					Error = if p3.productSaleStatusError then ReactModule.createElement(Text, {
+						LayoutOrder = 2,
+						tag = "size-full-0 auto-y text-body-small content-alert",
+						testId = "monetization-sale-status-error",
+						Text = p3.productSaleStatusErrorLabel or (if SelectedProduct.priceInRobux == nil then p3.labels.priceRequiredForSale else p3.labels.updateError)
+					}) else nil
+				}) else nil,
+				Pricing = if SelectedProduct.productKind == nil or SelectedProduct.productKind == "DeveloperProduct" or p3.canChangeKindManagedPricing == true then ReactModule.createElement(View, { LayoutOrder = 4, tag = "col size-full-0 auto-y" }, {
+					Title = ReactModule.createElement(Text, {
+						LayoutOrder = 1,
+						tag = "size-full-0 auto-y padding-bottom-small text-heading-small text-align-x-left content-emphasis",
+						Text = p3.labels.pricing
+					}),
+					Regional = ReactModule.createElement(View, {
+						LayoutOrder = 2,
+						tag = "row align-y-center gap-large size-full-0 auto-y padding-y-large"
+					}, {
+						Label = ReactModule.createElement(Text, {
+							LayoutOrder = 1,
+							tag = "fill auto-y text-body-medium text-align-x-left content-default",
+							Text = p3.labels.regionalPricing
+						}),
+						Toggle = ReactModule.createElement(Toggle, {
+							LayoutOrder = 2,
+							label = "",
+							testId = "monetization-detail-managed-pricing",
+							isChecked = SelectedProduct.isManagedPricingEnabled == true,
+							isDisabled = p3.isProductDisabled or (p3.isProductManagedPricingPending or (p3.isProductSaleStatusPending or not p3.canUpdateProductManagedPricing)),
+							onActivated = p3.onProductManagedPricingChanged,
+							size = InputSize.Medium
+						})
+					}),
+					UpdateError = if p3.productManagedPricingError then ReactModule.createElement(Text, {
+						LayoutOrder = 3,
+						tag = "size-full-0 auto-y text-body-small content-alert",
+						testId = "monetization-managed-pricing-error",
+						Text = p3.productManagedPricingErrorLabel or (if SelectedProduct.priceInRobux == nil then p3.labels.priceRequiredForSale else p3.labels.updateError)
+					}) else nil
 				}) else nil
-			}) else nil
+			})
 		})
-	})
+	end
 end
 
 local function EditContent(p3)
@@ -1031,31 +1052,31 @@ local function EditContent(p3)
 	})
 end
 
-local _ = function(p3, p4): boolean
+local function showsPageCreate(p3, p4): boolean --[[ Line: 1347 | Recovered 1 call inlined by the compiler ]]
 	return not p4 and (p3.mode == "empty" or p3.mode == "catalog")
 end
 
 return function(p3)
-	-- upvalues: FFlagBuildExperienceMonetizationPageFixesModule (copy), FFlagBuildExperienceMonetizationMultiKindModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), ReactModule (copy), ProductActionsMenu (copy), Button (copy), InputSize (copy), ButtonVariant (copy), IconButton (copy), IconName (copy), DetailContent (copy), GroupedCatalogContent (copy), CatalogSourcesStatus (copy), CatalogStatusContent (copy), EditContent (copy), OptionsContent (copy), EmptyContent (copy), CatalogContent (copy), View (copy), CatalogRefreshWarning (copy), FillBehavior (copy), FFlagBuildCheckGamePermissionsModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), ChatActionsModule (copy), OverflowMenuPageShellModule (copy)
+	-- upvalues: FFlagBuildExperienceMonetizationPageFixesModule (copy), FFlagBuildExperienceMonetizationMultiKindModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), ReactModule (copy), ProductActionsMenu (copy), Button (copy), InputSize (copy), ButtonVariant (copy), IconButton (copy), IconName (copy), DetailContent (copy), GroupedCatalogContent (copy), CatalogSourcesStatus (copy), CatalogStatusContent (copy), EditContent (copy), OptionsContent (copy), EmptyContent (copy), CatalogContent (copy), View (copy), CatalogRefreshWarning (copy), FillBehavior (copy), FFlagBuildCheckGamePermissionsModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), ChatActionsModule (copy), OverflowMenuPageShellModule (copy), showsPageCreate (copy)
 	local IsDetail = p3.mode == "detail"
 	local IsEdit = p3.mode == "edit"
 	local IsOptions = p3.mode == "options"
-	local v1 = #p3.products > 0
+	local Enabled = #p3.products > 0
 	local HasCatalogSources = p3.catalogSources ~= nil
 	local Flag = true
 	
 	if HasCatalogSources then
-		for _, catalogSource in p3.catalogSources do
-			if catalogSource.status ~= "Ready" then
+		for _, CatalogSource in p3.catalogSources do
+			if CatalogSource.status ~= "Ready" then
 				Flag = false
 				break
 			end
 		end
 	end
-	local NoV108: boolean = not IsDetail and (not IsEdit and (not IsOptions and (if HasCatalogSources then not Flag and not v1 else p3.catalogStatus ~= "Ready" and not (p3.catalogStatus == "Failed" and v1))))
-	local NoNoV108: boolean = p3.mode == "empty" and not NoV108
-	local v2: boolean = FFlagBuildExperienceMonetizationPageFixesModule and (FFlagBuildExperienceMonetizationMultiKindModule and (HasCatalogSources and #p3.catalogSources > 0))
-	local V108: boolean = not HasCatalogSources and (not IsDetail and (not IsEdit and (not IsOptions and (p3.catalogStatus == "Failed" and v1))))
+	local Inverted: boolean = not IsDetail and (not IsEdit and (not IsOptions and (if HasCatalogSources then not Flag and not Enabled else p3.catalogStatus ~= "Ready" and not (p3.catalogStatus == "Failed" and Enabled))))
+	local NoInverted: boolean = p3.mode == "empty" and not Inverted
+	local Enabled1: boolean = FFlagBuildExperienceMonetizationPageFixesModule and (FFlagBuildExperienceMonetizationMultiKindModule and (HasCatalogSources and #p3.catalogSources > 0))
+	local Enabled2: boolean = not HasCatalogSources and (not IsDetail and (not IsEdit and (not IsOptions and (p3.catalogStatus == "Failed" and Enabled))))
 	local Element = if IsDetail and (p3.canManageProduct or p3.canEditKindProduct == true) then if FFlagBuildExperienceMonetizationNativeUIModule then ReactModule.createElement(ProductActionsMenu, {
 		isDisabled = p3.isProductDisabled or (p3.isProductSaleStatusPending or p3.isProductManagedPricingPending),
 		editLabel = p3.labels.edit,
@@ -1067,7 +1088,7 @@ return function(p3)
 		size = InputSize.Medium,
 		text = p3.labels.edit,
 		variant = ButtonVariant.Standard
-	}) elseif IsDetail or IsEdit or IsOptions or NoV108 or not p3.showOptions then nil else ReactModule.createElement(IconButton, {
+	}) elseif IsDetail or IsEdit or IsOptions or Inverted or not p3.showOptions then nil else ReactModule.createElement(IconButton, {
 		isCircular = true,
 		testId = "monetization-open-options",
 		icon = if FFlagBuildExperienceMonetizationNativeUIModule then IconName.TwoSwitchesHorizontal else IconName.ThreeSlidersHorizontal,
@@ -1082,88 +1103,92 @@ return function(p3)
 		GroupTransparency = 0.55,
 		Size = UDim2.new(1, 0, 0, 0)
 	}, { Content = ReactModule.createElement(DetailContent, p3) }) else ReactModule.createElement(DetailContent, p3)
-	local Element1 = if NoV108 then if v2 then ReactModule.createElement(GroupedCatalogContent, p3) elseif HasCatalogSources then ReactModule.createElement(CatalogSourcesStatus, p3) else ReactModule.createElement(CatalogStatusContent, p3) elseif IsDetail then CanvasGroup elseif IsEdit then ReactModule.createElement(EditContent, p3) elseif IsOptions then ReactModule.createElement(OptionsContent, p3) elseif p3.mode == "empty" then ReactModule.createElement(EmptyContent, p3) else ReactModule.createElement(CatalogContent, p3)
+	local Element1 = if Inverted then if Enabled1 then ReactModule.createElement(GroupedCatalogContent, p3) elseif HasCatalogSources then ReactModule.createElement(CatalogSourcesStatus, p3) else ReactModule.createElement(CatalogStatusContent, p3) elseif IsDetail then CanvasGroup elseif IsEdit then ReactModule.createElement(EditContent, p3) elseif IsOptions then ReactModule.createElement(OptionsContent, p3) elseif p3.mode == "empty" then ReactModule.createElement(EmptyContent, p3) else ReactModule.createElement(CatalogContent, p3)
 	
-	if HasCatalogSources and not v2 and not Flag and v1 and not IsDetail and not IsEdit and not IsOptions then
+	if HasCatalogSources and not Enabled1 and not Flag and Enabled and not IsDetail and not IsEdit and not IsOptions then
 		Element1 = ReactModule.createElement(View, { tag = "col gap-large size-full-0 auto-y" }, {
 			Status = ReactModule.createElement(CatalogSourcesStatus, p3),
 			Content = Element1
 		})
 	end
-	if V108 then
+	if Enabled2 then
 		Element1 = ReactModule.createElement(View, { tag = "col gap-medium size-full-0 auto-y" }, {
 			Warning = ReactModule.createElement(CatalogRefreshWarning, p3),
 			Content = Element1
 		})
 	end
-	local IsEmpty: boolean = not NoV108 and (p3.mode == "empty" or p3.mode == "catalog")
-	local Element2 = ReactModule.createElement(OverflowMenuPageShellModule, {
+	local ShowsPageCreateResult: boolean = showsPageCreate(p3, Inverted)
+	local Element2 = if IsEdit then ReactModule.createElement(View, {
+		tag = {
+			["row gap-medium size-full-0 auto-y"] = true,
+			["padding-y-medium"] = FFlagBuildExperienceMonetizationNativeUIModule
+		}
+	}, {
+		Cancel = ReactModule.createElement(Button, {
+			LayoutOrder = 1,
+			testId = "monetization-cancel-product-edit",
+			fillBehavior = FillBehavior.Fill,
+			isDisabled = p3.isProductEditPending,
+			onActivated = p3.onCancelProductEdit,
+			size = InputSize.Large,
+			text = p3.labels.cancel,
+			variant = ButtonVariant.Standard,
+			width = UDim.new(0.5, -6)
+		}),
+		Save = ReactModule.createElement(Button, {
+			LayoutOrder = 2,
+			testId = "monetization-save-product-edit",
+			fillBehavior = FillBehavior.Fill,
+			isLoading = p3.isProductEditPending,
+			onActivated = p3.onSaveProductEdit,
+			size = InputSize.Large,
+			text = p3.labels.save,
+			variant = ButtonVariant.Emphasis,
+			width = UDim.new(0.5, -6)
+		})
+	}) elseif ShowsPageCreateResult then ReactModule.createElement(View, {
+		tag = {
+			["row align-x-center size-full-0 auto-y"] = true,
+			["padding-y-medium"] = FFlagBuildExperienceMonetizationNativeUIModule
+		}
+	}, {
+		Create = ReactModule.createElement(Button, {
+			testId = "monetization-create",
+			isDisabled = if FFlagBuildExperienceMonetizationMultiKindModule or FFlagBuildCheckGamePermissionsModule then not p3.canCreateProduct else nil,
+			onActivated = p3.onOpenCreate,
+			size = if FFlagBuildExperienceMonetizationNativeUIModule then InputSize.Large else InputSize.Medium,
+			text = p3.labels.emptyCreateProduct,
+			variant = ButtonVariant.Emphasis,
+			width = if FFlagBuildExperienceMonetizationNativeUIModule then UDim.new(1, 0) else UDim.new(0, 240)
+		})
+	}) else nil
+	
+	if FFlagBuildExperienceDeveloperProductContextModule and IsDetail and p3.chatActions ~= nil then
+		Element2 = ReactModule.createElement(View, {
+			tag = "size-full-0 auto-y padding-y-medium",
+			testId = "monetization-detail-composer"
+		}, {
+			Composer = ReactModule.createElement(ChatActionsModule, p3.chatActions)
+		})
+	end
+	local Element3 = ReactModule.createElement(OverflowMenuPageShellModule, {
 		footerDivider = false,
 		testId = "MonetizationPage",
 		closeIcon = IconName.ChevronLargeLeft,
 		content = Element1,
-		footer = if IsEdit then if FFlagBuildExperienceDeveloperProductContextModule and IsDetail and p3.chatActions ~= nil then ReactModule.createElement(View, {
-			tag = "size-full-0 auto-y padding-y-medium",
-			testId = "monetization-detail-composer"
-		}, {
-			Composer = ReactModule.createElement(ChatActionsModule, p3.chatActions)
-		}) else ReactModule.createElement(View, {
-			tag = {
-				["row gap-medium size-full-0 auto-y"] = true,
-				["padding-y-medium"] = FFlagBuildExperienceMonetizationNativeUIModule
-			}
-		}, {
-			Cancel = ReactModule.createElement(Button, {
-				LayoutOrder = 1,
-				testId = "monetization-cancel-product-edit",
-				fillBehavior = FillBehavior.Fill,
-				isDisabled = p3.isProductEditPending,
-				onActivated = p3.onCancelProductEdit,
-				size = InputSize.Large,
-				text = p3.labels.cancel,
-				variant = ButtonVariant.Standard,
-				width = UDim.new(0.5, -6)
-			}),
-			Save = ReactModule.createElement(Button, {
-				LayoutOrder = 2,
-				testId = "monetization-save-product-edit",
-				fillBehavior = FillBehavior.Fill,
-				isLoading = p3.isProductEditPending,
-				onActivated = p3.onSaveProductEdit,
-				size = InputSize.Large,
-				text = p3.labels.save,
-				variant = ButtonVariant.Emphasis,
-				width = UDim.new(0.5, -6)
-			})
-		}) elseif FFlagBuildExperienceDeveloperProductContextModule and IsDetail and p3.chatActions ~= nil then ReactModule.createElement(View, {
-			tag = "size-full-0 auto-y padding-y-medium",
-			testId = "monetization-detail-composer"
-		}, {
-			Composer = ReactModule.createElement(ChatActionsModule, p3.chatActions)
-		}) elseif IsEmpty then ReactModule.createElement(View, {
-			tag = {
-				["row align-x-center size-full-0 auto-y"] = true,
-				["padding-y-medium"] = FFlagBuildExperienceMonetizationNativeUIModule
-			}
-		}, {
-			Create = ReactModule.createElement(Button, {
-				testId = "monetization-create",
-				isDisabled = if FFlagBuildExperienceMonetizationMultiKindModule or FFlagBuildCheckGamePermissionsModule then not p3.canCreateProduct else nil,
-				onActivated = p3.onOpenCreate,
-				size = if FFlagBuildExperienceMonetizationNativeUIModule then InputSize.Large else InputSize.Medium,
-				text = p3.labels.emptyCreateProduct,
-				variant = ButtonVariant.Emphasis,
-				width = if FFlagBuildExperienceMonetizationNativeUIModule then UDim.new(1, 0) else UDim.new(0, 240)
-			})
-		}) else nil,
-		disableScrolling = FFlagBuildExperienceMonetizationNativeUIModule and NoNoV108,
+		footer = Element2,
+		disableScrolling = FFlagBuildExperienceMonetizationNativeUIModule and NoInverted,
 		headerTrailing = Element,
 		onClose = p3.onClose,
 		title = if IsDetail then if p3.selectedProduct == nil then p3.labels.title else p3.selectedProduct.name elseif IsEdit then p3.labels.editProduct elseif IsOptions then p3.labels.options else p3.labels.title
 	})
 	
-	return if FFlagBuildExperienceDeveloperProductContextModule then ReactModule.createElement(View, {
-		tag = "size-full",
-		padding = { bottom = UDim.new(0, p3.keyboardHeight or 0) }
-	}, { Page = Element2 }) else Element2
+	if FFlagBuildExperienceDeveloperProductContextModule then
+		return ReactModule.createElement(View, {
+			tag = "size-full",
+			padding = { bottom = UDim.new(0, p3.keyboardHeight or 0) }
+		}, { Page = Element3 })
+	else
+		return Element3
+	end
 end

@@ -1,4 +1,7 @@
-﻿local _ = game:GetService("CoreGui").RobloxGui
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local _ = game:GetService("CoreGui").RobloxGui
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local DevConsoleDropdownFlipFix = game:DefineFastFlag("DevConsoleDropdownFlipFix", false)
 local DevConsoleDropdownMultiSelect = game:DefineFastFlag("DevConsoleDropdownMultiSelect", false)
@@ -75,8 +78,6 @@ function DropDown.render(p1)
 					-- upvalues: HasOnToggleFunction (copy), OnToggleFunction (copy), LayoutOrder1 (copy), OnSelectionFunction (copy), p1 (copy)
 					if HasOnToggleFunction then
 						OnToggleFunction(LayoutOrder1)
-						
-						return
 					else
 						OnSelectionFunction(LayoutOrder1)
 						p1:setState({ showDropDown = false })
@@ -89,7 +90,7 @@ function DropDown.render(p1)
 		
 		if DevConsoleDropdownFlipFix then
 			local CurrentCamera = workspace.CurrentCamera
-			local YDelta = (CurrentCamera and CurrentCamera.ViewportSize.Y or 1e999) - p1.guiInset.Y - (AbsolutePosition.Y + AbsoluteSize.Y)
+			local YDelta = (CurrentCamera and CurrentCamera.ViewportSize.Y or math.huge) - p1.guiInset.Y - (AbsolutePosition.Y + AbsoluteSize.Y)
 			local Y = AbsolutePosition.Y
 			local IsYDeltaBelow: boolean = YDelta < NewYOffset and YDelta < Y
 			Size = UDim2.new(0, XOffset + 24, 0, NewYOffset)

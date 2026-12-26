@@ -1,4 +1,7 @@
-﻿local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
 local Parent = FriendsMenu.Parent
 local ReactModule = require(Parent.React)
 local GetRbxthumbWithTypeSizeAndOptionsFunction = require(Parent.UserLib).Utils.getRbxthumbWithTypeSizeAndOptions
@@ -17,7 +20,7 @@ local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local Constants = UserLibModule.Utils.Constants
 local Size150x150 = Constants.RbxThumbnailSizes.Size150x150
 local AvatarHeadShot = Constants.RbxthumbTypes.AvatarHeadShot
-local config = {
+local Map = {
 	[UserModel.PresenceType.ONLINE] = {
 		Image = "component_assets/circle_16",
 		Color = Color3.fromRGB(0, 180, 109),
@@ -28,7 +31,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: UseStyleFunction (copy), ReactModule (copy), Constants (copy), Size150x150 (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), AvatarHeadShot (copy), FFlagFriendsMenuUseProfileFrameThumbnailModule (copy), UserModel (copy), config (copy), Skeleton (copy), Radius (copy), ImageSetLabel (copy), Images (copy), IconSize (copy)
+	-- upvalues: UseStyleFunction (copy), ReactModule (copy), Constants (copy), Size150x150 (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), AvatarHeadShot (copy), FFlagFriendsMenuUseProfileFrameThumbnailModule (copy), UserModel (copy), Map (copy), Skeleton (copy), Radius (copy), ImageSetLabel (copy), Images (copy), IconSize (copy)
 	local Friend = p1.friend
 	assert(Friend, "friend should be non-nil. Silence type checker.")
 	local UseStyleResult = UseStyleFunction()
@@ -37,7 +40,7 @@ return function(p1)
 		return (if Friend then GetRbxthumbWithTypeSizeAndOptionsFunction(Friend.id, AvatarHeadShot, Constants.RbxThumbnailSizeToNumberSize[Size150x150], nil, nil, FFlagFriendsMenuUseProfileFrameThumbnailModule) else nil) or "rbxasset://textures/ui/LuaApp/graphic/ph-avatar-portrait.png"
 	end, { Friend })
 	local PlayerBackgroundDefault = UseStyleResult.Theme.PlayerBackgroundDefault
-	local Entry = if Friend.presence == UserModel.PresenceType.OFFLINE then nil else config[UserModel.PresenceType.ONLINE]
+	local Entry = if Friend.presence == UserModel.PresenceType.OFFLINE then nil else Map[UserModel.PresenceType.ONLINE]
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,

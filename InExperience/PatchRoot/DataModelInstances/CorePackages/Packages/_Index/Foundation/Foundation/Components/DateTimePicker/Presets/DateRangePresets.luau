@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local DateTimeEqualityUtilitiesModule = require(script.Parent.Parent.Utilities.DateTimeEqualityUtilities)
 local DateTimePickerDateRangePresetModule = require(Foundation.Enums.DateTimePickerDateRangePreset)
@@ -7,7 +10,7 @@ local _ = require(script.Parent.Parent.DateTimeUtilities)
 local ChipGroupModule = require(Foundation.Components.ChipGroup)
 local ChipSizeModule = require(Foundation.Enums.ChipSize)
 local TranslatorModule = require(Foundation.Utility.Localization.Translator)
-local list = {
+local List = {
 	DateTimePickerDateRangePresetModule.Today,
 	DateTimePickerDateRangePresetModule.ThisWeek,
 	DateTimePickerDateRangePresetModule.LastWeek,
@@ -31,20 +34,20 @@ local function buildPresetChip(p1, SelectedDates, ReferenceDate, SelectableDateR
 end
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), list (copy), buildPresetChip (copy), ChipGroupModule (copy), ChipSizeModule (copy)
+	-- upvalues: ReactModule (copy), List (copy), buildPresetChip (copy), ChipGroupModule (copy), ChipSizeModule (copy)
 	return ReactModule.createElement(ChipGroupModule, {
 		chips = ReactModule.useMemo(function()
-			-- upvalues: list (upval), buildPresetChip (upval), Frame (copy)
-			local List = {}
+			-- upvalues: List (upval), buildPresetChip (upval), Frame (copy)
+			local List1 = {}
 			
-			for i = 1, #list do
-				local PresetChip = buildPresetChip(list[i], Frame.selectedDates, Frame.referenceDate, Frame.selectableDateRange, Frame.onPresetSelected)
+			for i = 1, #List do
+				local PresetChip = buildPresetChip(List[i], Frame.selectedDates, Frame.referenceDate, Frame.selectableDateRange, Frame.onPresetSelected)
 				
 				if PresetChip then
-					table.insert(List, PresetChip)
+					table.insert(List1, PresetChip)
 				end
 			end
-			return List
+			return List1
 		end, {
 			Frame.selectedDates,
 			Frame.referenceDate,

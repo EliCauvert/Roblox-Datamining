@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script.Parent.Parent
 local SignalsModule = require(Parent.Signals)
 local CreateSignalMapFunction = require(Parent.CoreScriptsRoactCommon).Utilities.createSignalMap
 local _ = require(script.Parent.LeaderboardStoreTypes)
@@ -11,7 +14,7 @@ return function(p1, _)
 	local Signal2_2 = nil
 	local SignalMap = CreateSignalMapFunction()
 	local SignalMap1 = CreateSignalMapFunction()
-	local t = {}
+	local T = {}
 	local Signal1 = nil
 	local Signal = nil
 	local Neutral = nil
@@ -44,30 +47,30 @@ return function(p1, _)
 			end
 		end)
 	end
-	local function _()
-		-- upvalues: t (ref), SignalsModule (upval), SignalMap1 (copy), SignalMap (copy)
-		for i, value in pairs(t) do
+	local function updateAllStats() --[[ Line: 108 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: T (ref), SignalsModule (upval), SignalMap1 (copy), SignalMap (copy)
+		for i, Value in pairs(T) do
 			SignalMap.setData(i, SignalsModule.createComputed(function(p2)
-				-- upvalues: SignalMap1 (upval), value (copy), i (copy)
+				-- upvalues: SignalMap1 (upval), Value (copy), i (copy)
 				local Total = nil
 				local AllData = SignalMap1.getAllData(p2)
 				
 				if typeof(AllData) == "table" then
-					for i, _ in pairs(AllData) do
-						local Amount = value(i, i, p2)
+					for i1, _ in pairs(AllData) do
+						local v1 = Value(i1, i, p2)
 						
-						if Amount and type(Amount) == "number" then
+						if v1 and type(v1) == "number" then
 							if Total then
-								Total += Amount
+								Total += v1
 							else
-								Total = Amount
+								Total = v1
 							end
 						end
 					end
 				end
 				return Total
 			end), false)
-			t[i] = value
+			T[i] = Value
 		end
 	end
 	
@@ -78,99 +81,53 @@ return function(p1, _)
 		getStats = SignalMap,
 		getPlayers = SignalMap1,
 		updateStat = function(Key, p2)
-			-- upvalues: SignalsModule (upval), SignalMap1 (copy), SignalMap (copy), t (ref)
+			-- upvalues: SignalsModule (upval), SignalMap1 (copy), SignalMap (copy), T (ref)
 			SignalMap.setData(Key, SignalsModule.createComputed(function(p3)
 				-- upvalues: SignalMap1 (upval), p2 (copy), Key (copy)
 				local Total = nil
 				local AllData = SignalMap1.getAllData(p3)
 				
 				if typeof(AllData) == "table" then
-					for i, _ in pairs(AllData) do
-						local Amount = p2(i, Key, p3)
+					for i1, _ in pairs(AllData) do
+						local v1 = p2(i1, Key, p3)
 						
-						if Amount and type(Amount) == "number" then
+						if v1 and type(v1) == "number" then
 							if Total then
-								Total += Amount
+								Total += v1
 							else
-								Total = Amount
+								Total = v1
 							end
 						end
 					end
 				end
 				return Total
 			end), false)
-			t[Key] = p2
+			T[Key] = p2
 		end,
 		removeStat = function(Key)
-			-- upvalues: SignalMap (copy), t (ref)
+			-- upvalues: SignalMap (copy), T (ref)
 			SignalMap.removeData(Key, false)
-			t[Key] = nil
+			T[Key] = nil
 		end,
 		addPlayer = function(Player)
-			-- upvalues: SignalMap1 (copy), t (ref), SignalsModule (upval), SignalMap (copy)
+			-- upvalues: SignalMap1 (copy), T (ref), SignalsModule (upval), SignalMap (copy), updateAllStats (copy)
 			SignalMap1.setData(Player, Player.UserId, false)
-			
-			for i, value in pairs(t) do
-				SignalMap.setData(i, SignalsModule.createComputed(function(p3)
-					-- upvalues: SignalMap1 (upval), value (copy), i (copy)
-					local Total = nil
-					local AllData = SignalMap1.getAllData(p3)
-					
-					if typeof(AllData) == "table" then
-						for i, _ in pairs(AllData) do
-							local Amount = value(i, i, p3)
-							
-							if Amount and type(Amount) == "number" then
-								if Total then
-									Total += Amount
-								else
-									Total = Amount
-								end
-							end
-						end
-					end
-					return Total
-				end), false)
-				t[i] = value
-			end
+			updateAllStats()
 		end,
 		removePlayer = function(p3)
-			-- upvalues: SignalMap1 (copy), t (ref), SignalsModule (upval), SignalMap (copy)
+			-- upvalues: SignalMap1 (copy), T (ref), SignalsModule (upval), SignalMap (copy), updateAllStats (copy)
 			SignalMap1.removeData(p3, false)
-			
-			for i, value in pairs(t) do
-				SignalMap.setData(i, SignalsModule.createComputed(function(p4)
-					-- upvalues: SignalMap1 (upval), value (copy), i (copy)
-					local Total = nil
-					local AllData = SignalMap1.getAllData(p4)
-					
-					if typeof(AllData) == "table" then
-						for i, _ in pairs(AllData) do
-							local Amount = value(i, i, p4)
-							
-							if Amount and type(Amount) == "number" then
-								if Total then
-									Total += Amount
-								else
-									Total = Amount
-								end
-							end
-						end
-					end
-					return Total
-				end), false)
-				t[i] = value
-			end
+			updateAllStats()
 		end,
 		destroy = function()
-			-- upvalues: Connections (ref), t (ref)
-			for _, connection in pairs(Connections) do
-				if connection.Disconnect then
-					connection:Disconnect()
+			-- upvalues: Connections (ref), T (ref)
+			for _, Connection in pairs(Connections) do
+				if Connection.Disconnect then
+					Connection:Disconnect()
 				end
 			end
 			Connections = {}
-			t = {}
+			T = {}
 		end
 	}
 end

@@ -1,50 +1,57 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local SafeAppStorageService = require(Parent.AvatarExperienceCommon).Lib.SafeAppStorageService
+local FFlagAXCatalogOffersDismissedStorageKeyFix = require(Parent.AvatarExperienceFlags).FFlagAXCatalogOffersDismissedStorageKeyFix
 local _ = require(AvatarExperienceCatalog.Api.GetMarketplaceOffersBanner.MarketplaceOffersBannerTypes)
 local MarketplaceOffersBannerDisplayModule = require(AvatarExperienceCatalog.Api.GetMarketplaceOffersBanner.marketplaceOffersBannerDisplay)
 local GetLocalUserIdModule = require(script.Parent.getLocalUserId)
 local GetMarketplaceOffersBannerOfferDisplayIdFunction = MarketplaceOffersBannerDisplayModule.getMarketplaceOffersBannerOfferDisplayId
 local GetMarketplaceOffersBannerOfferDisplayTitleFunction = MarketplaceOffersBannerDisplayModule.getMarketplaceOffersBannerOfferDisplayTitle
-local AXCatalogOffersDismissed: string = if require(Parent.AvatarExperienceFlags).FFlagAXCatalogOffersDismissedStorageKeyFix then "AXCatalogOffersDismissed" else "AXCatalogOffersBannerDismissed"
+local AXCatalogOffersDismissed: string = if FFlagAXCatalogOffersDismissedStorageKeyFix then "AXCatalogOffersDismissed" else "AXCatalogOffersBannerDismissed"
 local AXCatalogOffersBannerAppStorageUseMemStorage = game:DefineFastFlag("AXCatalogOffersBannerAppStorageUseMemStorage", false)
 
 local function coerceDecodedToOfferIdMapStorage(List)
 	if typeof(List) ~= "table" then
 		return nil
 	end
-	local t = {}
+	local T = {}
 	local Flag = false
 	
-	for i, value in List do
-		if typeof(i) == "string" and typeof(value) == "table" then
-			local t1 = {}
+	for i, Value in List do
+		if typeof(i) == "string" and typeof(Value) == "table" then
+			local T1 = {}
 			
-			for i1, value1 in value do
-				if typeof(i1) == "string" and value1 == true then
-					t1[i1] = true
+			for i1, Value1 in Value do
+				if typeof(i1) == "string" and Value1 == true then
+					T1[i1] = true
 				end
 			end
-			t[i] = t1
+			T[i] = T1
 			Flag = true
 		end
 	end
-	return if Flag then t else nil
+	return if Flag then T else nil
 end
 
 local function readStorageRecord(AXCatalogOffersDismissed, Callback)
 	-- upvalues: SafeAppStorageService (copy), AXCatalogOffersBannerAppStorageUseMemStorage (copy), HttpService (copy)
 	local Item = SafeAppStorageService.getItem(AXCatalogOffersDismissed, AXCatalogOffersBannerAppStorageUseMemStorage)
 	
-	if Item and Item ~= "" then
-		local Success, Result = pcall(function()
-			-- upvalues: HttpService (upval), Item (copy)
-			return HttpService:JSONDecode(Item)
-		end)
-		
-		return if Success then Callback(Result) else nil
+	if not Item or Item == "" then
+		return nil
+	end
+	local Success, Result = pcall(function()
+		-- upvalues: HttpService (upval), Item (copy)
+		return HttpService:JSONDecode(Item)
+	end)
+	
+	if Success then
+		return Callback(Result)
 	else
 		return nil
 	end
@@ -53,23 +60,23 @@ end
 local function resolveVisibleOffer(p1)
 	-- upvalues: GetLocalUserIdModule (copy), Players (copy), readStorageRecord (copy), AXCatalogOffersDismissed (copy), coerceDecodedToOfferIdMapStorage (copy), GetMarketplaceOffersBannerOfferDisplayTitleFunction (copy), GetMarketplaceOffersBannerOfferDisplayIdFunction (copy)
 	local LocalUserIdModule = GetLocalUserIdModule(Players)
-	local t = {}
+	local T = {}
 	
 	if LocalUserIdModule ~= nil then
 		local StorageRecord = readStorageRecord(AXCatalogOffersDismissed, coerceDecodedToOfferIdMapStorage)
 		
 		if StorageRecord and StorageRecord[LocalUserIdModule] then
-			t = StorageRecord[LocalUserIdModule]
+			T = StorageRecord[LocalUserIdModule]
 		end
 	end
-	for _, offer in p1.offers do
-		local MarketplaceOffersBannerOfferDisplayTitle = GetMarketplaceOffersBannerOfferDisplayTitleFunction(offer)
+	for _, Offer in p1.offers do
+		local MarketplaceOffersBannerOfferDisplayTitle = GetMarketplaceOffersBannerOfferDisplayTitleFunction(Offer)
 		
 		if MarketplaceOffersBannerOfferDisplayTitle and MarketplaceOffersBannerOfferDisplayTitle ~= "" then
-			local MarketplaceOffersBannerOfferDisplayId = GetMarketplaceOffersBannerOfferDisplayIdFunction(offer) or ""
+			local MarketplaceOffersBannerOfferDisplayId = GetMarketplaceOffersBannerOfferDisplayIdFunction(Offer) or ""
 			
-			if LocalUserIdModule == nil or t[MarketplaceOffersBannerOfferDisplayId] ~= true then
-				return offer
+			if LocalUserIdModule == nil or T[MarketplaceOffersBannerOfferDisplayId] ~= true then
+				return Offer
 			end
 		end
 	end
@@ -120,7 +127,7 @@ return {
 		local LocalUserIdModule = GetLocalUserIdModule(Players)
 		
 		if LocalUserIdModule == nil then return end
-		local P9 = p2 or ""
+		local p3 = p2 or ""
 		local StorageRecord = readStorageRecord(AXCatalogOffersDismissed, coerceDecodedToOfferIdMapStorage) or {}
 		local StorageRecordEntry = StorageRecord[LocalUserIdModule]
 		
@@ -128,7 +135,7 @@ return {
 			StorageRecordEntry = {}
 			StorageRecord[LocalUserIdModule] = StorageRecordEntry
 		end
-		StorageRecordEntry[P9] = true
+		StorageRecordEntry[p3] = true
 		pcall(function()
 			-- upvalues: HttpService (upval), StorageRecord (copy), SafeAppStorageService (upval), AXCatalogOffersDismissed (upval), AXCatalogOffersBannerAppStorageUseMemStorage (upval)
 			SafeAppStorageService.setItem(AXCatalogOffersDismissed, HttpService:JSONEncode(StorageRecord), AXCatalogOffersBannerAppStorageUseMemStorage)
@@ -140,7 +147,7 @@ return {
 		local LocalUserIdModule = GetLocalUserIdModule(Players)
 		
 		if LocalUserIdModule == nil then return end
-		local P11 = p2 or ""
+		local p3 = p2 or ""
 		local AXCatalogOffersSheetFTUX = readStorageRecord("AXCatalogOffersSheetFTUX", coerceDecodedToOfferIdMapStorage) or {}
 		local AXCatalogOffersSheetFTUXEntry = AXCatalogOffersSheetFTUX[LocalUserIdModule]
 		
@@ -148,7 +155,7 @@ return {
 			AXCatalogOffersSheetFTUXEntry = {}
 			AXCatalogOffersSheetFTUX[LocalUserIdModule] = AXCatalogOffersSheetFTUXEntry
 		end
-		AXCatalogOffersSheetFTUXEntry[P11] = true
+		AXCatalogOffersSheetFTUXEntry[p3] = true
 		pcall(function()
 			-- upvalues: HttpService (upval), AXCatalogOffersSheetFTUX (copy), SafeAppStorageService (upval), AXCatalogOffersBannerAppStorageUseMemStorage (upval)
 			SafeAppStorageService.setItem("AXCatalogOffersSheetFTUX", HttpService:JSONEncode(AXCatalogOffersSheetFTUX), AXCatalogOffersBannerAppStorageUseMemStorage)

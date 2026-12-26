@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local LocalizationService = game:GetService("LocalizationService")
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -30,7 +33,7 @@ if not CoreGui.RobloxGui:FindFirstChild("SendNotificationInfo") then
 end
 return function(p1, p2)
 	-- upvalues: RoduxModule (copy), ReducerModule (copy), RoactModule (copy), RoactRoduxModule (copy), RoactAppPolicy (copy), AppFeaturePolicies (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), UIBloxModule (copy), Style (copy), DesignTokenProvider (copy), MenuNavigationPromptTokenMapperModule (copy), ReactSceneUnderstandingModule (copy)
-	return RoactModule.mount(RoactModule.createElement(RoactRoduxModule.StoreProvider, {
+	local Element = RoactModule.createElement(RoactRoduxModule.StoreProvider, {
 		store = RoduxModule.Store.new(ReducerModule, nil, { RoduxModule.thunkMiddleware })
 	}, {
 		PolicyProvider = RoactModule.createElement(RoactAppPolicy.Provider, { policy = { AppFeaturePolicies } }, {
@@ -48,5 +51,7 @@ return function(p1, p2)
 				})
 			})
 		})
-	}), p2)
+	})
+	
+	return RoactModule.mount(Element, p2)
 end

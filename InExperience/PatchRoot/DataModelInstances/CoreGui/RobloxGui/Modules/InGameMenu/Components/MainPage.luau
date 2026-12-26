@@ -1,4 +1,7 @@
-﻿local ContextActionService = game:GetService("ContextActionService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.5ms ]]
+
+local ContextActionService = game:GetService("ContextActionService")
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
@@ -39,27 +42,27 @@ local Images = UIBlox.App.ImageSet.Images
 local FocusHandlerModule = require(script.Parent.Connection.FocusHandler)
 local IGMMainPageControllerBarModule = require(script.Parent.IGMMainPageControllerBar)
 local Default = require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
-local config = {
+local Map = {
 	[ConstantsModule.InputType.MouseAndKeyboard] = Enum.KeyCode.R,
 	[ConstantsModule.InputType.Gamepad] = Enum.KeyCode.ButtonY
 }
-local config1 = {
+local Map1 = {
 	[ConstantsModule.InputType.MouseAndKeyboard] = Enum.KeyCode.L,
 	[ConstantsModule.InputType.Gamepad] = Enum.KeyCode.ButtonX
 }
 local MainPage = Roact.PureComponent:extend("MainPage")
 
-local function _(): boolean
+local function areCapturesAllowed(): boolean --[[ Line: 73 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: VRService (copy), TakeAScreenshotOfThis (copy), CorePackages (copy)
 	return not VRService.VREnabled and (not TakeAScreenshotOfThis or not require(CorePackages.Workspace.Packages.CachedPolicyService):IsSubjectToChinaPolicies())
 end
 
 function MainPage.renderButtonModels(p1, _, p2)
-	-- upvalues: VRService (copy), TakeAScreenshotOfThis (copy), CorePackages (copy), Images (copy), RunService (copy), CoreGui (copy), AssetsModule (copy), config (copy)
+	-- upvalues: VRService (copy), TakeAScreenshotOfThis (copy), CorePackages (copy), Images (copy), RunService (copy), CoreGui (copy), AssetsModule (copy), Map (copy), areCapturesAllowed (copy)
 	local List = {}
 	local InputType = p1.props.inputType
 	
-	if not VRService.VREnabled and (not TakeAScreenshotOfThis or not require(CorePackages.Workspace.Packages.CachedPolicyService):IsSubjectToChinaPolicies()) and TakeAScreenshotOfThis then
+	if areCapturesAllowed() and TakeAScreenshotOfThis then
 		table.insert(List, {
 			icon = Images["icons/controls/screenshot"],
 			text = p2.screenCapture,
@@ -82,7 +85,7 @@ function MainPage.renderButtonModels(p1, _, p2)
 				p1:setState({ modalOpen = false })
 				p1.props.startRespawning()
 			end,
-			keyCodeLabel = config[InputType]
+			keyCodeLabel = Map[InputType]
 		})
 	end
 	return List
@@ -212,7 +215,7 @@ function MainPage.renderMoreMenuFocusHandler(p1)
 end
 
 function MainPage.render(p1)
-	-- upvalues: WithFoundationOrUIBloxStyleFunction (copy), WithLocalizationModule (copy), Roact (copy), Button (copy), ButtonType (copy), AssetsModule (copy), ShowContextMenuWhenButtonsArePresent (copy), VRService (copy), UseVRSpecificLeaveButton (copy), config1 (copy), IGMMainPageControllerBarModule (copy), VoiceIndicatorModule (copy), Players (copy), Default (copy), ZonePortalModule (copy), DirectionModule (copy), GameIconHeaderModule (copy), PageNavigationModule (copy), ConstantsModule (copy), ContextualMenu (copy), MenuDirection (copy), KeyLabel (copy)
+	-- upvalues: WithFoundationOrUIBloxStyleFunction (copy), WithLocalizationModule (copy), Roact (copy), Button (copy), ButtonType (copy), AssetsModule (copy), ShowContextMenuWhenButtonsArePresent (copy), VRService (copy), UseVRSpecificLeaveButton (copy), Map1 (copy), IGMMainPageControllerBarModule (copy), VoiceIndicatorModule (copy), Players (copy), Default (copy), ZonePortalModule (copy), DirectionModule (copy), GameIconHeaderModule (copy), PageNavigationModule (copy), ConstantsModule (copy), ContextualMenu (copy), MenuDirection (copy), KeyLabel (copy)
 	local CanGamepadCaptureFocus = p1.canGamepadCaptureFocus(p1.props)
 	
 	return WithFoundationOrUIBloxStyleFunction(function(p2)
@@ -225,13 +228,13 @@ function MainPage.render(p1)
 			}
 		}
 	end, function(p2)
-		-- upvalues: WithLocalizationModule (upval), Roact (upval), Button (upval), ButtonType (upval), p1 (copy), AssetsModule (upval), ShowContextMenuWhenButtonsArePresent (upval), VRService (upval), UseVRSpecificLeaveButton (upval), config1 (upval), IGMMainPageControllerBarModule (upval), CanGamepadCaptureFocus (copy), VoiceIndicatorModule (upval), Players (upval), Default (upval), ZonePortalModule (upval), DirectionModule (upval), GameIconHeaderModule (upval), PageNavigationModule (upval), ConstantsModule (upval), ContextualMenu (upval), MenuDirection (upval), KeyLabel (upval)
+		-- upvalues: WithLocalizationModule (upval), Roact (upval), Button (upval), ButtonType (upval), p1 (copy), AssetsModule (upval), ShowContextMenuWhenButtonsArePresent (upval), VRService (upval), UseVRSpecificLeaveButton (upval), Map1 (upval), IGMMainPageControllerBarModule (upval), CanGamepadCaptureFocus (copy), VoiceIndicatorModule (upval), Players (upval), Default (upval), ZonePortalModule (upval), DirectionModule (upval), GameIconHeaderModule (upval), PageNavigationModule (upval), ConstantsModule (upval), ContextualMenu (upval), MenuDirection (upval), KeyLabel (upval)
 		return WithLocalizationModule({
 			leaveGame = "CoreScripts.InGameMenu.LeaveGame",
 			respawnCharacter = "CoreScripts.InGameMenu.RespawnCharacter",
 			screenCapture = "CoreScripts.InGameMenu.Controls.Screenshot"
 		})(function(p3)
-			-- upvalues: Roact (upval), Button (upval), ButtonType (upval), p1 (upval), AssetsModule (upval), p2 (copy), ShowContextMenuWhenButtonsArePresent (upval), VRService (upval), UseVRSpecificLeaveButton (upval), config1 (upval), IGMMainPageControllerBarModule (upval), CanGamepadCaptureFocus (upval), VoiceIndicatorModule (upval), Players (upval), Default (upval), ZonePortalModule (upval), DirectionModule (upval), GameIconHeaderModule (upval), PageNavigationModule (upval), ConstantsModule (upval), ContextualMenu (upval), MenuDirection (upval), KeyLabel (upval)
+			-- upvalues: Roact (upval), Button (upval), ButtonType (upval), p1 (upval), AssetsModule (upval), p2 (copy), ShowContextMenuWhenButtonsArePresent (upval), VRService (upval), UseVRSpecificLeaveButton (upval), Map1 (upval), IGMMainPageControllerBarModule (upval), CanGamepadCaptureFocus (upval), VoiceIndicatorModule (upval), Players (upval), Default (upval), ZonePortalModule (upval), DirectionModule (upval), GameIconHeaderModule (upval), PageNavigationModule (upval), ConstantsModule (upval), ContextualMenu (upval), MenuDirection (upval), KeyLabel (upval)
 			local Element = Roact.createElement(Button, {
 				buttonType = ButtonType.Secondary,
 				size = UDim2.fromOffset(44, 44),
@@ -245,7 +248,7 @@ function MainPage.render(p1)
 			local RenderButtonModelsResult = p1:renderButtonModels(p2, p3)
 			local RespawnButtonVisible = if ShowContextMenuWhenButtonsArePresent then #RenderButtonModelsResult > 0 else p1.props.respawnButtonVisible
 			local InputType = p1.props.inputType
-			local ButtonX = if VRService.VREnabled and UseVRSpecificLeaveButton then Enum.KeyCode.ButtonX else config1[InputType]
+			local ButtonX = if VRService.VREnabled and UseVRSpecificLeaveButton then Enum.KeyCode.ButtonX else Map1[InputType]
 			local XOffset: number = if RespawnButtonVisible then -56 else 0
 			local ModalOpen = p1.state.modalOpen
 			local Element1 = Roact.createElement(IGMMainPageControllerBarModule, {

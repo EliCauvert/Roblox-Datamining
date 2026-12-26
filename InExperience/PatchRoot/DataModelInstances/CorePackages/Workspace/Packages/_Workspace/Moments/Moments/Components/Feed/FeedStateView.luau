@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -18,15 +21,15 @@ local Button = FoundationModule.Button
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local IconName = FoundationModule.Enums.IconName
-local config = {
+local Config = {
 	somethingWentWrong = "CommonUI.Messages.Response.SomethingWentWrong",
 	retryLabel = "Feature.Moments.Action.Retry"
 }
-local config1 = {
+local Config1 = {
 	failedTitle = "Feature.Moments.Label.FeedFailedToLoad",
 	failedMessage = "Feature.Moments.Label.Error"
 }
-local config2 = { retryLabel = "Feature.Moments.Action.Retry" }
+local Config2 = { retryLabel = "Feature.Moments.Action.Retry" }
 
 local function CenteredOverlay(p1)
 	-- upvalues: ReactModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), View (copy)
@@ -43,9 +46,9 @@ local function CenteredOverlay(p1)
 end
 
 local function FeedErrorMessage(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), config (copy), ReactModule (copy), LocalizationModule (copy), FeedMessageViewModule (copy), IconName (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), Config (copy), ReactModule (copy), LocalizationModule (copy), FeedMessageViewModule (copy), IconName (copy)
 	local UseTokensResult = UseTokensFunction()
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local UseContextResult = ReactModule.useContext(LocalizationModule.LocalizationRoactContext)
 	local Title = "Moments couldn't load"
 	
@@ -75,8 +78,8 @@ local function FeedErrorMessage(p1)
 end
 
 local function LegacyFailedMessage()
-	-- upvalues: UseLocalizationFunction (copy), config1 (copy), ReactModule (copy), Text (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config1)
+	-- upvalues: UseLocalizationFunction (copy), Config1 (copy), ReactModule (copy), Text (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config1)
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Title = ReactModule.createElement(Text, {
@@ -93,7 +96,7 @@ local function LegacyFailedMessage()
 end
 
 local function LoadMoreRetryOverlay(p1)
-	-- upvalues: UseLocalizationFunction (copy), config2 (copy), ReactModule (copy), View (copy), Button (copy), FoundationModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), Config2 (copy), ReactModule (copy), View (copy), Button (copy), FoundationModule (copy)
 	return ReactModule.createElement(View, {
 		tag = "col align-x-center align-y-bottom size-full padding-large",
 		ZIndex = p1.zIndex
@@ -101,7 +104,7 @@ local function LoadMoreRetryOverlay(p1)
 		RetryButton = ReactModule.createElement(Button, {
 			onActivated = p1.onRetry,
 			size = FoundationModule.Enums.InputSize.Small,
-			text = UseLocalizationFunction(config2).retryLabel,
+			text = UseLocalizationFunction(Config2).retryLabel,
 			variant = FoundationModule.Enums.ButtonVariant.Standard
 		})
 	})
@@ -111,19 +114,33 @@ return function(p1)
 	-- upvalues: FFlagMomentsFeedErrorStateRedesignModule (copy), ReactModule (copy), CenteredOverlay (copy), FeedErrorMessage (copy), LegacyFailedMessage (copy), Text (copy), FFlagMomentsParentTimeLimit (copy), View (copy), LoadMoreRetryOverlay (copy)
 	local Status = p1.status
 	
-	return if FFlagMomentsFeedErrorStateRedesignModule and Status == "Failed" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, {
-		Message = ReactModule.createElement(FeedErrorMessage, { onRetry = p1.onRetry })
-	}) elseif Status == "Failed" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, { Message = ReactModule.createElement(LegacyFailedMessage) }) elseif Status == "Empty" and p1.emptyState ~= nil then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, { EmptyState = p1.emptyState }) elseif Status == "Empty" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, {
-		Message = ReactModule.createElement(Text, {
-			LayoutOrder = 1,
-			tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-center content-emphasis",
-			Text = "No moments yet"
-		}),
-		Cta = p1.emptyContent
-	}) elseif FFlagMomentsParentTimeLimit and Status == "LimitReached" then ReactModule.createElement(View, {
-		tag = "col align-x-center align-y-center gap-medium size-full padding-xlarge bg-surface-0",
-		ZIndex = p1.zIndex
-	}, {
-		TimeLimit = ReactModule.createElement(require(script.Parent.Items.TimeLimit.MomentsTimeLimitContainer))
-	}) elseif p1.loadMoreFailed then ReactModule.createElement(LoadMoreRetryOverlay, { onRetry = p1.onRetry, zIndex = p1.zIndex }) else nil
+	if FFlagMomentsFeedErrorStateRedesignModule and Status == "Failed" then
+		return ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, {
+			Message = ReactModule.createElement(FeedErrorMessage, { onRetry = p1.onRetry })
+		})
+	elseif Status == "Failed" then
+		return ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, { Message = ReactModule.createElement(LegacyFailedMessage) })
+	elseif Status == "Empty" and p1.emptyState ~= nil then
+		return ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, { EmptyState = p1.emptyState })
+	elseif Status == "Empty" then
+		return ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, {
+			Message = ReactModule.createElement(Text, {
+				LayoutOrder = 1,
+				tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-center content-emphasis",
+				Text = "No moments yet"
+			}),
+			Cta = p1.emptyContent
+		})
+	elseif FFlagMomentsParentTimeLimit and Status == "LimitReached" then
+		return ReactModule.createElement(View, {
+			tag = "col align-x-center align-y-center gap-medium size-full padding-xlarge bg-surface-0",
+			ZIndex = p1.zIndex
+		}, {
+			TimeLimit = ReactModule.createElement(require(script.Parent.Items.TimeLimit.MomentsTimeLimitContainer))
+		})
+	elseif p1.loadMoreFailed then
+		return ReactModule.createElement(LoadMoreRetryOverlay, { onRetry = p1.onRetry, zIndex = p1.zIndex })
+	else
+		return nil
+	end
 end

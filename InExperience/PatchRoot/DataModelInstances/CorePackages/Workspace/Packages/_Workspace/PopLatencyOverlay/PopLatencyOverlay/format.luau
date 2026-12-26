@@ -1,4 +1,7 @@
-﻿local list = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 24.1ms ]]
+
+local List = {
 	" ", "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"
 }
 local _Color3 = Color3.fromRGB(70, 180, 200)
@@ -10,7 +13,7 @@ local _Color3_5 = Color3.fromRGB(220, 200, 80)
 local _Color3_6 = Color3.fromRGB(220, 80, 80)
 local _Color3_7 = Color3.fromRGB(110, 110, 120)
 
-local function _(p1): string
+local function rgbTag(p1): string
 	return string.format("rgb(%d,%d,%d)", math.floor(p1.R * 255), math.floor(p1.G * 255), (math.floor(p1.B * 255)))
 end
 
@@ -18,13 +21,13 @@ local function colorTag(p1, Repeated): string
 	return string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(p1.R * 255), math.floor(p1.G * 255), (math.floor(p1.B * 255))), Repeated)
 end
 
-local _ = function(Count: number): string
+local function glyphPad(Count: number): string --[[ Line: 68 | Recovered 6 calls inlined by the compiler ]]
 	return "<font transparency=\"1\">" .. string.rep("█", Count) .. "</font>"
 end
 
-local _ = function(Count: number, p1): string
-	-- upvalues: _Color3_7 (copy)
-	return if p1 then "<font transparency=\"1\">" .. string.rep("█", Count) .. "</font>" else string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_7.R * 255), math.floor(_Color3_7.G * 255), (math.floor(_Color3_7.B * 255))), (string.rep(" ", Count)))
+local function cellPad(Count: number, p1): string --[[ Line: 75 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: _Color3_7 (copy), glyphPad (copy)
+	return if p1 then glyphPad(Count) else string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_7.R * 255), math.floor(_Color3_7.G * 255), (math.floor(_Color3_7.B * 255))), (string.rep(" ", Count)))
 end
 
 local function bar(Sort: number)
@@ -39,64 +42,64 @@ local function bar(Sort: number)
 	end
 end
 
-local function sparkline(List, p1): string
-	-- upvalues: _Color3_7 (copy), colorTag (copy), list (copy), _Color3_4 (copy), _Color3_5 (copy), _Color3_6 (copy)
-	if not List or #List == 0 then
-		return if p1 then "<font transparency=\"1\">" .. string.rep("█", 12) .. "</font>" else string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_7.R * 255), math.floor(_Color3_7.G * 255), (math.floor(_Color3_7.B * 255))), (string.rep(" ", 12)))
+local function sparkline(List1, p1): string
+	-- upvalues: _Color3_7 (copy), colorTag (copy), List (copy), _Color3_4 (copy), _Color3_5 (copy), _Color3_6 (copy), glyphPad (copy), cellPad (copy)
+	if not List1 or #List1 == 0 then
+		return cellPad(12, p1)
 	end
-	local v1 = 1
+	local A = 1
 	
-	for _, value in ipairs(List) do
-		if value >= 0 and v1 < value then
-			v1 = value
+	for _, Value in ipairs(List1) do
+		if Value >= 0 and A < Value then
+			A = Value
 		end
 	end
-	local Count = 12 - #List
-	local List1 = {}
+	local B = 12 - #List1
+	local List2 = {}
 	
-	if Count > 0 then
-		table.insert(List1, if p1 then "<font transparency=\"1\">" .. string.rep("█", Count) .. "</font>" else string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_7.R * 255), math.floor(_Color3_7.G * 255), (math.floor(_Color3_7.B * 255))), (string.rep(" ", Count))))
+	if B > 0 then
+		table.insert(List2, cellPad(B, p1))
 	end
-	for _, value1 in ipairs(List) do
-		if value1 < 0 then
-			table.insert(List1, colorTag(_Color3_7, if p1 then "░" else "×"))
+	for _, Value in ipairs(List1) do
+		if Value < 0 then
+			table.insert(List2, colorTag(_Color3_7, if p1 then "░" else "×"))
 			continue
 		end
-		local Smallest = math.min(#list, (math.max(1, (math.floor(value1 / v1 * (#list - 1) + 1)))))
+		local Smallest = math.min(#List, (math.max(1, (math.floor(Value / A * (#List - 1) + 1)))))
 		local Formatted = nil
 		
 		if Smallest == 1 and p1 then
-			Formatted = "<font transparency=\"1\">" .. string.rep("█", 1) .. "</font>"
+			Formatted = glyphPad(1)
 		else
-			local Color = if value1 < 0 then _Color3_7 elseif value1 < 30 then _Color3_4 elseif value1 < 80 then _Color3_5 else _Color3_6
-			Formatted = string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(Color.R * 255), math.floor(Color.G * 255), (math.floor(Color.B * 255))), list[Smallest])
+			local Color = if Value < 0 then _Color3_7 elseif Value < 30 then _Color3_4 elseif Value < 80 then _Color3_5 else _Color3_6
+			Formatted = string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(Color.R * 255), math.floor(Color.G * 255), (math.floor(Color.B * 255))), List[Smallest])
 		end
-		table.insert(List1, Formatted)
+		table.insert(List2, Formatted)
 	end
-	return table.concat(List1)
+	return table.concat(List2)
 end
 
 local function committedHistory(History)
-	local v2: number? = nil
+	local v1: number? = nil
 	
 	for i = 1, #History do
 		local HistoryEntry: number = History[i]
 		
-		if not HistoryEntry or HistoryEntry < 0 then
+		if not (HistoryEntry and HistoryEntry >= 0) then
 			continue
 		end
-		v2 = i
+		v1 = i
 		break
 	end
-	if not v2 then
+	if not v1 then
 		return {}
 	end
-	local t = {}
+	local T = {}
 	
-	for i1 = v2, #History do
-		t[#t + 1] = History[i1]
+	for i = v1, #History do
+		T[#T + 1] = History[i]
 	end
-	return t
+	return T
 end
 
 local function historyStats(List)
@@ -104,11 +107,11 @@ local function historyStats(List)
 	local Total = 0
 	local Count1 = 0
 	
-	for _, value in ipairs(List) do
-		if value < 0 then
+	for _, Value in ipairs(List) do
+		if Value < 0 then
 			Count += 1
 		else
-			Total += value
+			Total += Value
 			Count1 += 1
 		end
 	end
@@ -118,9 +121,9 @@ local function historyStats(List)
 		local TotalRatio = Total / Count1
 		local Total1 = 0
 		
-		for _, value1 in ipairs(List) do
-			if value1 >= 0 then
-				Total1 += (value1 - TotalRatio) * (value1 - TotalRatio)
+		for _, Value in ipairs(List) do
+			if Value >= 0 then
+				Total1 += (Value - TotalRatio) * (Value - TotalRatio)
 			end
 		end
 		SquareRoot = math.sqrt(Total1 / Count1)
@@ -128,12 +131,12 @@ local function historyStats(List)
 	return #List, Count, SquareRoot
 end
 
-local function historyMedian(Amounts)
+local function historyMedian(Hist)
 	local List = {}
 	
-	for _, amount in ipairs(Amounts) do
-		if amount >= 0 then
-			List[#List + 1] = amount
+	for _, Value in ipairs(Hist) do
+		if Value >= 0 then
+			List[#List + 1] = Value
 		end
 	end
 	if #List == 0 then
@@ -146,41 +149,48 @@ local function historyMedian(Amounts)
 	end
 end
 
-local function statsCell(Amounts)
+local function statsCell(Hist)
 	-- upvalues: historyStats (copy), colorTag (copy), _Color3_7 (copy), _Color3_4 (copy), _Color3_6 (copy), _Color3_5 (copy)
-	local HistoryStatsResult, HistoryStatsResult2, HistoryStatsResult3 = historyStats(Amounts)
+	local HistoryStatsResult, HistoryStatsResult2, HistoryStatsResult3 = historyStats(Hist)
 	
 	if HistoryStatsResult == 0 then
 		return colorTag(_Color3_7, (string.format("%-" .. 11 .. "s", "—"):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
 	else
-		local Floored = math.floor(HistoryStatsResult2 / HistoryStatsResult * 100 + 0.5)
+		local FlooredHistoryStatsResult2 = math.floor(HistoryStatsResult2 / HistoryStatsResult * 100 + 0.5)
 		
-		return colorTag(HistoryStatsResult2 == 0 and _Color3_4 or (Floored >= 25 and _Color3_6 or _Color3_5), (string.format("%-" .. 11 .. "s", (string.format("%d%% ±%dms", Floored, (math.floor(HistoryStatsResult3 + 0.5))))):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
+		return colorTag(HistoryStatsResult2 == 0 and _Color3_4 or (FlooredHistoryStatsResult2 >= 25 and _Color3_6 or _Color3_5), (string.format("%-" .. 11 .. "s", (string.format("%d%% ±%dms", FlooredHistoryStatsResult2, (math.floor(HistoryStatsResult3 + 0.5))))):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
 	end
 end
 
 local function rttCell(RttMs: number)
 	-- upvalues: colorTag (copy), _Color3_7 (copy), _Color3_4 (copy), _Color3_5 (copy), _Color3_6 (copy)
-	return if RttMs and RttMs >= 0 then colorTag(if RttMs < 0 then _Color3_7 elseif RttMs < 30 then _Color3_4 elseif RttMs < 80 then _Color3_5 else _Color3_6, (string.format("%" .. 8 .. "s", string.format("%.1fms", RttMs)):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))) else colorTag(_Color3_7, string.rep(" ", 7) .. "—")
+	if not RttMs or RttMs < 0 then
+		return colorTag(_Color3_7, string.rep(" ", 7) .. "—")
+	else
+		return colorTag(if RttMs < 0 then _Color3_7 elseif RttMs < 30 then _Color3_4 elseif RttMs < 80 then _Color3_5 else _Color3_6, (string.format("%" .. 8 .. "s", string.format("%.1fms", RttMs)):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
+	end
 end
 
-local _ = function()
+local function timeoutCell()
 	-- upvalues: colorTag (copy), _Color3_7 (copy)
 	return colorTag(_Color3_7, (string.format("%" .. 8 .. "s", "timeout"):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
 end
 
-local function formatInterval(p2: number): string
-	if not p2 or p2 <= 0 then
+local function formatInterval(A: number): string
+	if not A or A <= 0 then
 		return "?"
 	end
-	local Floored = math.floor(p2 / 1000 + 0.5)
+	local Floored = math.floor(A / 1000 + 0.5)
 	
 	if Floored < 60 then
 		return string.format("%ds", Floored)
+	end
+	local Value = Floored / 60
+	
+	if Value == math.floor(Value) then
+		return string.format("%dm", Value)
 	else
-		local Value = Floored / 60
-		
-		return if Value == math.floor(Value) then string.format("%dm", Value) else string.format("%.1fm", Value)
+		return string.format("%.1fm", Value)
 	end
 end
 
@@ -206,113 +216,106 @@ end
 
 local function vipCell(Text: string, Number: number, p2, p3)
 	-- upvalues: formatIp (copy), colorTag (copy), _Color3_2 (copy)
-	local P21 = p3 or 20
+	local p4 = p3 or 20
 	local Text1 = ":" .. tostring(Number and Number > 0 and Number or 3478)
 	local Text2 = nil
 	
 	if p2 then
-		local PDelta = P21 - #Text1 - 2
+		local PDelta = p4 - #Text1 - 2
 		
 		if #Text <= PDelta then
 			Text2 = "[" .. Text .. "]" .. Text1
 		else
 			local PDeltaDelta = PDelta - 1
-			local Ceiled = math.ceil(PDeltaDelta / 2)
-			local Segment = Text:sub(1, Ceiled)
-			local Segment1: string = Text:sub(#Text - (PDeltaDelta - Ceiled) + 1)
-			local v3 = Segment:match("^(.*:)[^:]*$")
+			local CeiledPDeltaDelta = math.ceil(PDeltaDelta / 2)
+			local Segment = Text:sub(1, CeiledPDeltaDelta)
+			local Segment1: string = Text:sub(#Text - (PDeltaDelta - CeiledPDeltaDelta) + 1)
+			local v2 = Segment:match("^(.*:)[^:]*$")
 			
-			if v3 and #Segment <= #v3 * 2 then
-				Segment = v3
+			if v2 and #Segment <= #v2 * 2 then
+				Segment = v2
 			end
-			local v4: string? = Segment1:match("^[^:]*(:.*)$")
+			local v3: string? = Segment1:match("^[^:]*(:.*)$")
 			
-			if v4 and #Segment1 <= #v4 * 2 then
-				Segment1 = v4
+			if v3 and #Segment1 <= #v3 * 2 then
+				Segment1 = v3
 			end
 			Text2 = "[" .. Segment .. "~" .. Segment1 .. "]" .. Text1
 		end
 	else
 		Text2 = formatIp(Text) .. Text1
 	end
-	return colorTag(_Color3_2, ((Text2 .. string.rep(" ", (math.max(0, P21 - (utf8.len(Text2) or #Text2))))):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
+	return colorTag(_Color3_2, ((Text2 .. string.rep(" ", (math.max(0, p4 - (utf8.len(Text2) or #Text2))))):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
 end
 
 local Text = "    └ v6" .. string.rep(" ", 6)
 local Text1 = "    └ v6 dbg" .. string.rep(" ", 2)
 
-local _ = function(p2, p3): string
+local function ipv6DeltaCell(p2, p3): string --[[ Line: 353 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: _Color3_4 (copy), _Color3_6 (copy)
 	if p2 and p3 then
-		local v3 = p2 - p3
-		local _Color3_4_1 = v3 <= 0 and _Color3_4 or _Color3_6
+		local A = p2 - p3
+		local _Color3_4_1 = A <= 0 and _Color3_4 or _Color3_6
 		
-		return "   " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_4_1.R * 255), math.floor(_Color3_4_1.G * 255), (math.floor(_Color3_4_1.B * 255))), (string.format("Δ %+.1fms", v3):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
+		return "   " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_4_1.R * 255), math.floor(_Color3_4_1.G * 255), (math.floor(_Color3_4_1.B * 255))), (string.format("Δ %+.1fms", A):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
 	else
 		return ""
 	end
 end
 
 local function renderIpv6Row(p2, Med, p3): string
-	-- upvalues: committedHistory (copy), historyMedian (copy), rttCell (copy), _Color3_7 (copy), _Color3_2 (copy), Text1 (copy), Text (copy), statsCell (copy), vipCell (copy), bar (copy), sparkline (copy), _Color3_4 (copy), _Color3_6 (copy)
+	-- upvalues: committedHistory (copy), historyMedian (copy), rttCell (copy), _Color3_7 (copy), _Color3_2 (copy), Text1 (copy), Text (copy), statsCell (copy), vipCell (copy), bar (copy), sparkline (copy), _Color3_4 (copy), _Color3_6 (copy), ipv6DeltaCell (copy)
 	local CommittedHistoryResult = committedHistory(p2.history or {})
 	local IsRttMsAbove: boolean = p2.rttMs ~= nil and p2.rttMs >= 0
 	local HistoryMedianResult = IsRttMsAbove and historyMedian(CommittedHistoryResult) or nil
-	local v3 = nil
+	local v2 = nil
 	
 	if IsRttMsAbove then
 		local Total = 0
 		local Count = 0
 		
-		for _, value in ipairs(CommittedHistoryResult) do
-			if value >= 0 then
-				Total += value
+		for _, Value in ipairs(CommittedHistoryResult) do
+			if Value >= 0 then
+				Total += Value
 				Count += 1
 			end
 		end
-		v3 = (if Count == 0 then nil else Total / Count) or nil
+		v2 = (if Count == 0 then nil else Total / Count) or nil
 	else
-		v3 = nil
+		v2 = nil
 	end
 	local RttCellResult = IsRttMsAbove and rttCell(p2.rttMs) or string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_7.R * 255), math.floor(_Color3_7.G * 255), (math.floor(_Color3_7.B * 255))), (string.format("%" .. 8 .. "s", "timeout"):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
 	local Formatted = string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_2.R * 255), math.floor(_Color3_2.G * 255), (math.floor(_Color3_2.B * 255))), p2.debug and Text1 or Text)
 	local RttCellResult1 = rttCell(HistoryMedianResult)
-	local v4 = " "
-	local RttCellResult2 = rttCell(v3)
-	local v5 = " "
-	local v6 = "   "
+	local Str = " "
+	local RttCellResult2 = rttCell(v2)
+	local Str1 = " "
+	local Str2 = "   "
 	local StatsCellResult = statsCell(CommittedHistoryResult)
-	local v7 = "   "
+	local Str3 = "   "
 	local VipCellResult = vipCell(tostring(p2.ipString or "?"), tonumber(p2.port), true, p3)
-	local v8 = "   "
+	local Str4 = "   "
 	local BarResult = bar(HistoryMedianResult or -1)
-	local v9 = "   "
+	local Str5 = "   "
 	local SparklineResult = sparkline(CommittedHistoryResult, true)
-	local v10 = nil
-	
-	if HistoryMedianResult and Med then
-		local HistoryMedianResultDelta = HistoryMedianResult - Med
-		local _Color3_4_1 = HistoryMedianResultDelta <= 0 and _Color3_4 or _Color3_6
-		v10 = "   " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_4_1.R * 255), math.floor(_Color3_4_1.G * 255), (math.floor(_Color3_4_1.B * 255))), (string.format("Δ %+.1fms", HistoryMedianResultDelta):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
-	else
-		v10 = ""
-	end
-	return Formatted .. RttCellResult1 .. v4 .. RttCellResult2 .. v5 .. RttCellResult .. v6 .. StatsCellResult .. v7 .. VipCellResult .. v8 .. BarResult .. v9 .. SparklineResult .. v10
+	local Ipv6DeltaCellResult: string = ipv6DeltaCell(HistoryMedianResult, Med)
+	return Formatted .. RttCellResult1 .. Str .. RttCellResult2 .. Str1 .. RttCellResult .. Str2 .. StatsCellResult .. Str3 .. VipCellResult .. Str4 .. BarResult .. Str5 .. SparklineResult .. Ipv6DeltaCellResult
 end
 
 local function renderPopRows(List, p4, Formatted, p5, p6, p7)
 	-- upvalues: _Color3_1 (copy), _Color3_2 (copy), rttCell (copy), _Color3_7 (copy), statsCell (copy), formatIp (copy), bar (copy), sparkline (copy), renderIpv6Row (copy)
-	local Text = tostring(p4.ipString or "—")
+	local Text = tostring(p4.popCode or "?")
+	local Text1 = tostring(p4.ipString or "—")
 	local _Color3_1_1 = p5 and _Color3_1 or _Color3_2
-	local Formatted1 = string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_1_1.R * 255), math.floor(_Color3_1_1.G * 255), (math.floor(_Color3_1_1.B * 255))), (string.format("%-10s", (tostring(p4.popCode or "?"))):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
+	local Formatted1 = string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_1_1.R * 255), math.floor(_Color3_1_1.G * 255), (math.floor(_Color3_1_1.B * 255))), (string.format("%-10s", Text):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
 	local RttCellResult = rttCell(p5 and p4.__med or nil)
 	local RttCellResult1 = rttCell(p5 and p4.__avg or nil)
 	local RttCellResult2 = p5 and rttCell(p4.rttMs) or string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_7.R * 255), math.floor(_Color3_7.G * 255), (math.floor(_Color3_7.B * 255))), (string.format("%" .. 8 .. "s", "timeout"):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")))
 	local StatsCellResult = statsCell(p4.__hist)
 	local Number: number? = tonumber(p4.port)
-	local P30 = p6 or 20
-	local Text1 = formatIp(Text) .. (":" .. tostring(Number and Number > 0 and Number or 3478))
-	table.insert(List, Formatted .. " " .. Formatted1 .. RttCellResult .. " " .. RttCellResult1 .. " " .. RttCellResult2 .. "   " .. StatsCellResult .. "   " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_2.R * 255), math.floor(_Color3_2.G * 255), (math.floor(_Color3_2.B * 255))), ((Text1 .. string.rep(" ", (math.max(0, P30 - (utf8.len(Text1) or #Text1))))):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))) .. "   " .. bar(p5 and p4.__sort or -1) .. "   " .. sparkline(p4.__hist, p7))
+	local p8 = p6 or 20
+	local Text2 = formatIp(Text1) .. (":" .. tostring(Number and Number > 0 and Number or 3478))
+	table.insert(List, Formatted .. " " .. Formatted1 .. RttCellResult .. " " .. RttCellResult1 .. " " .. RttCellResult2 .. "   " .. StatsCellResult .. "   " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_2.R * 255), math.floor(_Color3_2.G * 255), (math.floor(_Color3_2.B * 255))), ((Text2 .. string.rep(" ", (math.max(0, p8 - (utf8.len(Text2) or #Text2))))):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))) .. "   " .. bar(p5 and p4.__sort or -1) .. "   " .. sparkline(p4.__hist, p7))
 	
 	if p4.v6 then
 		table.insert(List, (renderIpv6Row(p4.v6, p5 and p4.__med or nil, p6)))
@@ -324,26 +327,26 @@ local function prepareRows(List)
 	local List1 = {}
 	local List2 = {}
 	
-	for _, value in ipairs(List) do
-		value.__hist = committedHistory(value.history or {})
+	for _, Value in ipairs(List) do
+		Value.__hist = committedHistory(Value.history or {})
 		
-		if not value.rttMs or value.rttMs < 0 then
-			table.insert(List2, value)
+		if not (Value.rttMs and Value.rttMs >= 0) then
+			table.insert(List2, Value)
 			continue
 		end
-		value.__med = historyMedian(value.__hist)
+		Value.__med = historyMedian(Value.__hist)
 		local Total = 0
 		local Count = 0
 		
-		for _, value1 in ipairs(value.__hist) do
-			if value1 >= 0 then
-				Total += value1
+		for _, Value1 in ipairs(Value.__hist) do
+			if Value1 >= 0 then
+				Total += Value1
 				Count += 1
 			end
 		end
-		value.__avg = if Count == 0 then nil else Total / Count
-		value.__sort = value.__med or value.rttMs
-		table.insert(List1, value)
+		Value.__avg = if Count == 0 then nil else Total / Count
+		Value.__sort = Value.__med or Value.rttMs
+		table.insert(List1, Value)
 	end
 	table.sort(List1, function(A, B): boolean
 		return A.__sort < B.__sort
@@ -355,9 +358,9 @@ local function prepareRows(List)
 	return List1, List2
 end
 
-local _ = function(List): boolean
-	for _, value in ipairs(List) do
-		if value.ipv6Enabled then
+local function anyIpv6Enabled(List): boolean
+	for _, Value in ipairs(List) do
+		if Value.ipv6Enabled then
 			return true
 		end
 	end
@@ -375,9 +378,9 @@ return {
 	COLOR_DIM = _Color3_2,
 	COLOR_CLOSE = Color3.fromRGB(220, 90, 90),
 	COLOR_RED = _Color3_6,
-	rttColor = function(p4: number)
+	rttColor = function(A: number)
 		-- upvalues: _Color3_7 (copy), _Color3_4 (copy), _Color3_5 (copy), _Color3_6 (copy)
-		return if p4 < 0 then _Color3_7 elseif p4 < 30 then _Color3_4 elseif p4 < 80 then _Color3_5 else _Color3_6
+		return if A < 0 then _Color3_7 elseif A < 30 then _Color3_4 elseif A < 80 then _Color3_5 else _Color3_6
 	end,
 	colorTag = colorTag,
 	escapeRich = function(Text: string)
@@ -394,138 +397,139 @@ return {
 	committedHistory = committedHistory,
 	historyStats = historyStats,
 	historyMedian = historyMedian,
-	historyMean = function(Amounts)
+	historyMean = function(List)
 		local Total = 0
 		local Count = 0
 		
-		for _, amount in ipairs(Amounts) do
-			if amount >= 0 then
-				Total += amount
+		for _, Value in ipairs(List) do
+			if Value >= 0 then
+				Total += Value
 				Count += 1
 			end
 		end
 		return if Count == 0 then nil else Total / Count
 	end,
 	renderSnapshot = function(List, p4, p5, p6: number): string
-		-- upvalues: prepareRows (copy), formatInterval (copy), formatElapsed (copy), _Color3_1 (copy), _Color3_2 (copy), separator (copy), colorTag (copy), _Color3_3 (copy), renderPopRows (copy), _Color3_7 (copy), _Color3_4 (copy), _Color3_6 (copy), _Color3_5 (copy)
-		local t = {}
-		local t1 = {}
+		-- upvalues: prepareRows (copy), formatInterval (copy), formatElapsed (copy), _Color3_1 (copy), _Color3_2 (copy), separator (copy), colorTag (copy), _Color3_3 (copy), renderPopRows (copy), _Color3_7 (copy), _Color3_4 (copy), _Color3_6 (copy), _Color3_5 (copy), glyphPad (copy)
+		local T = {}
+		local T1 = {}
 		
-		for _, value in ipairs(List) do
-			table.insert(value.debug and t1 or t, value)
+		for _, Value in ipairs(List) do
+			table.insert(Value.debug and T1 or T, Value)
 		end
-		local PrepareRowsResult, PrepareRowsResult2 = prepareRows(t)
-		local PrepareRowsResult1, PrepareRowsResult2_1 = prepareRows(t1)
+		local PrepareRowsResult, PrepareRowsResult2 = prepareRows(T)
+		local PrepareRowsResult1, PrepareRowsResult2_1 = prepareRows(T1)
 		local Flag = false
 		
-		for _, value1 in ipairs(List) do
-			if value1.v6 then
+		for _, Value1 in ipairs(List) do
+			if Value1.v6 then
 				Flag = true
 				break
 			end
 		end
-		local v11: number = if Flag then 107 else 96
-		local v12 = 20
+		local A: number = if Flag then 107 else 96
+		local B = 20
 		
-		for _, value2 in ipairs(List) do
-			if Flag or (tonumber(value2.port) or 0) >= 10000 then
-				v12 = 21
+		for _, Value2 in ipairs(List) do
+			if Flag or (tonumber(Value2.port) or 0) >= 10000 then
+				B = 21
 				break
 			end
 		end
 		local List1 = {}
-		local v13 = 0
+		local C = 0
 		
-		for _, value4 in ipairs(List) do
-			local LastSampleEpochMs = value4.lastSampleEpochMs or 0
+		for _, Value4 in ipairs(List) do
+			local LastSampleEpochMs = Value4.lastSampleEpochMs or 0
 			
-			if v13 < LastSampleEpochMs then
-				v13 = LastSampleEpochMs
+			if C < LastSampleEpochMs then
+				C = LastSampleEpochMs
 			end
 		end
-		local Formatted = string.format("probe #%d   every %s%s   up %s", p4, formatInterval(p6), if v13 > 0 and p6 and p6 > 0 then string.format("   next %ds", (math.max(0, (math.floor((v13 + p6 - os.time() * 1000) / 1000 + 0.5))))) else "", formatElapsed(p5))
+		local Formatted: string = if C > 0 and p6 and p6 > 0 then string.format("   next %ds", (math.max(0, (math.floor((C + p6 - os.time() * 1000) / 1000 + 0.5))))) else ""
+		local Formatted1 = string.format("probe #%d   every %s%s   up %s", p4, formatInterval(p6), Formatted, formatElapsed(p5))
 		local Flag1 = false
 		
-		for _, value5 in ipairs(List) do
-			if value5.ipv6Enabled then
+		for _, Value5 in ipairs(List) do
+			if Value5.ipv6Enabled then
 				Flag1 = true
 				break
 			end
 		end
 		local EngineV6Enabled: string = if Flag1 then "[engine] [v6 enabled]" else "[engine]"
-		local Count = v11 - #("Roblox TURN/STUN UDP Latency Monitor " .. EngineV6Enabled .. "   " .. Formatted)
+		local Count = A - #("Roblox TURN/STUN UDP Latency Monitor " .. EngineV6Enabled .. "   " .. Formatted1)
 		
 		if Count < 3 then
 			Count = 3
 		end
-		table.insert(List1, string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_1.R * 255), math.floor(_Color3_1.G * 255), (math.floor(_Color3_1.B * 255))), "Roblox TURN/STUN UDP Latency Monitor") .. " " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_2.R * 255), math.floor(_Color3_2.G * 255), (math.floor(_Color3_2.B * 255))), EngineV6Enabled) .. string.rep(" ", Count) .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_2.R * 255), math.floor(_Color3_2.G * 255), (math.floor(_Color3_2.B * 255))), Formatted))
-		table.insert(List1, separator(v11))
+		table.insert(List1, string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_1.R * 255), math.floor(_Color3_1.G * 255), (math.floor(_Color3_1.B * 255))), "Roblox TURN/STUN UDP Latency Monitor") .. " " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_2.R * 255), math.floor(_Color3_2.G * 255), (math.floor(_Color3_2.B * 255))), EngineV6Enabled) .. string.rep(" ", Count) .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_2.R * 255), math.floor(_Color3_2.G * 255), (math.floor(_Color3_2.B * 255))), Formatted1))
+		table.insert(List1, separator(A))
 		local Text = "%" .. 8 .. "s"
-		table.insert(List1, colorTag(_Color3_3, string.format("%-3s %-10s" .. Text .. " " .. Text .. " " .. Text .. "   " .. ("%-" .. 11 .. "s") .. "   " .. ("%-" .. v12 .. "s") .. "   ", "#", "PoP", "Med RTT", "Avg RTT", "Last RTT", "Loss/Jit", "TURN VIP"):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;") .. "Bar" .. (if Flag1 then "<font transparency=\"1\">" .. string.rep("█", 15) .. "</font>" else string.rep(" ", 15)) .. "   Trend" .. (if Flag then ("<font transparency=\"1\">" .. string.rep("█", 7) .. "</font>") .. "   Δ v6" else "")))
-		table.insert(List1, separator(v11))
+		table.insert(List1, colorTag(_Color3_3, string.format("%-3s %-10s" .. Text .. " " .. Text .. " " .. Text .. "   " .. ("%-" .. 11 .. "s") .. "   " .. ("%-" .. B .. "s") .. "   ", "#", "PoP", "Med RTT", "Avg RTT", "Last RTT", "Loss/Jit", "TURN VIP"):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;") .. "Bar" .. (if Flag1 then glyphPad(15) else string.rep(" ", 15)) .. "   Trend" .. (if Flag then glyphPad(7) .. "   Δ v6" else "")))
+		table.insert(List1, separator(A))
 		local Count1 = 1
 		
-		for _, value7 in ipairs(PrepareRowsResult) do
-			renderPopRows(List1, value7, string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_2.R * 255), math.floor(_Color3_2.G * 255), (math.floor(_Color3_2.B * 255))), (string.format("%2d.", Count1):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))), true, v12, Flag1)
+		for _, Value7 in ipairs(PrepareRowsResult) do
+			renderPopRows(List1, Value7, string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_2.R * 255), math.floor(_Color3_2.G * 255), (math.floor(_Color3_2.B * 255))), (string.format("%2d.", Count1):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))), true, B, Flag1)
 			Count1 += 1
 		end
-		for _, value9 in ipairs(PrepareRowsResult2) do
-			renderPopRows(List1, value9, string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_7.R * 255), math.floor(_Color3_7.G * 255), (math.floor(_Color3_7.B * 255))), " — "), false, v12, Flag1)
+		for _, Value9 in ipairs(PrepareRowsResult2) do
+			renderPopRows(List1, Value9, string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_7.R * 255), math.floor(_Color3_7.G * 255), (math.floor(_Color3_7.B * 255))), " — "), false, B, Flag1)
 		end
-		if #t1 > 0 then
+		if #T1 > 0 then
 			table.insert(List1, colorTag(_Color3_2, (("debug — public STUN servers, not Roblox PoPs"):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))))
 			
-			for _, value10 in ipairs(PrepareRowsResult1) do
-				renderPopRows(List1, value10, string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_2.R * 255), math.floor(_Color3_2.G * 255), (math.floor(_Color3_2.B * 255))), " · "), true, v12, Flag1)
+			for _, Value10 in ipairs(PrepareRowsResult1) do
+				renderPopRows(List1, Value10, string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_2.R * 255), math.floor(_Color3_2.G * 255), (math.floor(_Color3_2.B * 255))), " · "), true, B, Flag1)
 			end
-			for _, value6 in ipairs(PrepareRowsResult2_1) do
-				renderPopRows(List1, value6, string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_7.R * 255), math.floor(_Color3_7.G * 255), (math.floor(_Color3_7.B * 255))), " — "), false, v12, Flag1)
+			for _, Value6 in ipairs(PrepareRowsResult2_1) do
+				renderPopRows(List1, Value6, string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_7.R * 255), math.floor(_Color3_7.G * 255), (math.floor(_Color3_7.B * 255))), " — "), false, B, Flag1)
 			end
 		end
-		table.insert(List1, separator(v11))
-		local v14 = 0
+		table.insert(List1, separator(A))
+		local D = 0
 		local NewSort = 0
-		local v15: string? = nil
-		local v16: number? = nil
-		local v17: string? = nil
-		local v18: number? = nil
+		local v3: string? = nil
+		local v4: number? = nil
+		local v5: string? = nil
+		local v6: number? = nil
 		
-		for _, value8 in ipairs(PrepareRowsResult) do
-			v14 += 1
-			local Sort: number = value8.__sort
+		for _, Value8 in ipairs(PrepareRowsResult) do
+			D += 1
+			local Sort: number = Value8.__sort
 			NewSort += Sort
 			
-			if not v16 or Sort < v16 then
-				v16 = Sort
-				v15 = tostring(value8.popCode)
+			if not v4 or Sort < v4 then
+				v4 = Sort
+				v3 = tostring(Value8.popCode)
 			end
-			if not v18 or v18 < Sort then
-				v18 = Sort
-				v17 = tostring(value8.popCode)
+			if not v6 or v6 < Sort then
+				v6 = Sort
+				v5 = tostring(Value8.popCode)
 			end
 		end
-		local v19 = v14 > 0 and NewSort / v14 or 0
+		local v7 = D > 0 and NewSort / D or 0
 		local CountPrepareRowsResult2 = #PrepareRowsResult2
 		local List2 = {}
 		
-		if v15 then
-			table.insert(List2, "best " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_4.R * 255), math.floor(_Color3_4.G * 255), (math.floor(_Color3_4.B * 255))), (string.format("%s %.1fms", v15, v16))))
+		if v3 then
+			table.insert(List2, "best " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_4.R * 255), math.floor(_Color3_4.G * 255), (math.floor(_Color3_4.B * 255))), (string.format("%s %.1fms", v3, v4))))
 		end
-		if v17 then
-			table.insert(List2, "worst " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_6.R * 255), math.floor(_Color3_6.G * 255), (math.floor(_Color3_6.B * 255))), (string.format("%s %.1fms", v17, v18))))
+		if v5 then
+			table.insert(List2, "worst " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_6.R * 255), math.floor(_Color3_6.G * 255), (math.floor(_Color3_6.B * 255))), (string.format("%s %.1fms", v5, v6))))
 		end
-		if v14 > 0 then
-			table.insert(List2, "avg " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_5.R * 255), math.floor(_Color3_5.G * 255), (math.floor(_Color3_5.B * 255))), (string.format("%.1fms", v19))))
+		if D > 0 then
+			table.insert(List2, "avg " .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_5.R * 255), math.floor(_Color3_5.G * 255), (math.floor(_Color3_5.B * 255))), (string.format("%.1fms", v7))))
 		end
-		table.insert(List2, string.format("%d ok   ", v14) .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_7.R * 255), math.floor(_Color3_7.G * 255), (math.floor(_Color3_7.B * 255))), (string.format("%d timeout", CountPrepareRowsResult2))))
+		table.insert(List2, string.format("%d ok   ", D) .. string.format("<font color=\"%s\">%s</font>", string.format("rgb(%d,%d,%d)", math.floor(_Color3_7.R * 255), math.floor(_Color3_7.G * 255), (math.floor(_Color3_7.B * 255))), (string.format("%d timeout", CountPrepareRowsResult2))))
 		local Count2 = 0
 		local Count3 = 0
 		
-		for _, value3 in ipairs(t) do
-			if value3.v6 and not value3.v6.debug then
+		for _, Value3 in ipairs(T) do
+			if Value3.v6 and not Value3.v6.debug then
 				Count2 += 1
 				
-				if value3.v6.rttMs and value3.v6.rttMs >= 0 then
+				if Value3.v6.rttMs and Value3.v6.rttMs >= 0 then
 					Count3 += 1
 				end
 			end

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local _ = require(BuildExperience.Parent.DataHydration.CreatorAgentChat)
 local _ = require(BuildExperience.Chat.chatTypes)
 local _ = require(BuildExperience.Telemetry.getCreatorCreditUsageImpressionParameters)

@@ -1,18 +1,21 @@
-﻿return function()
-	local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+return function()
+	local T = {}
 	
 	return function(Key)
-		-- upvalues: t (copy)
+		-- upvalues: T (copy)
 		local Text = nil
-		if t[Key] == nil then
-			t[Key] = 1
+		if T[Key] == nil then
+			T[Key] = 1
 			
 			return Key
 		end
 		while true do
-			t[Key] += 1
-			Text = `{Key}_{t[Key]}`
-			if t[Text] == nil then
+			T[Key] += 1
+			Text = `{Key}_{T[Key]}`
+			if T[Text] == nil then
 				break
 			end
 		end

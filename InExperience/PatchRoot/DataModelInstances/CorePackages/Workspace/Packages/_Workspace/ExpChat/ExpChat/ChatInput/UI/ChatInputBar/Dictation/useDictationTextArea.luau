@@ -1,47 +1,59 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local ReactModule = require(ExpChat.Parent.React)
 local FFlagExpChatComposerInputBarFigmaParityModule = require(ExpChat.Flags.FFlagExpChatComposerInputBarFigmaParity)
 local LocalizationModule = require(ExpChat.Localization)
 local _ = require(script.Parent.useDictationInputBar)
 
-local function _(p1, p2, p3)
-	return p1 + (p2 - p1) * p3
+local function lerp(TextStrokeTransparency, A, Fade) --[[ Line: 28 | Recovered 4 calls inlined by the compiler ]]
+	return TextStrokeTransparency + (A - TextStrokeTransparency) * Fade
 end
 
 return function(p1, p2)
-	-- upvalues: LocalizationModule (copy), FFlagExpChatComposerInputBarFigmaParityModule (copy), ReactModule (copy)
+	-- upvalues: LocalizationModule (copy), FFlagExpChatComposerInputBarFigmaParityModule (copy), ReactModule (copy), lerp (copy)
 	local UseLocalizationResult = LocalizationModule.useLocalization({
 		transcribingText = "CoreScripts.TextChat.ChatWindow.Transcribing"
 	})
 	local TranscribingText = if UseLocalizationResult.transcribingText and UseLocalizationResult.transcribingText ~= "" then UseLocalizationResult.transcribingText else "Transcribing..."
 	local IsAudioActive = if p1 then p1.dictation.bindings.isAudioActive else nil
 	local ChatInputBarSettings = if p1 then p1.chatInputBarSettings else nil
+	local State = if p1 then p1.state else nil
 	local IsTranscribing = if p1 then p1.isTranscribing else false
-	local v1: number = if p2.showPlaceholderText and not FFlagExpChatComposerInputBarFigmaParityModule then 0.5 else 0
+	local A: number = if p2.showPlaceholderText and not FFlagExpChatComposerInputBarFigmaParityModule then 0.5 else 0
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: IsAudioActive (copy), p2 (copy), v1 (copy), ReactModule (upval)
-		return if IsAudioActive == nil then p2.transparencyValue:map(function(p3): number
-			-- upvalues: v1 (upval)
-			return v1 + (1 - v1) * p3
-		end) else ReactModule.joinBindings({ fade = p2.transparencyValue, hide = IsAudioActive }):map(function(p3)
-			-- upvalues: v1 (upval)
-			local v2 = if p3.hide then 1 else v1
-			
-			return v2 + (1 - v2) * p3.fade
-		end)
-	end, { p2.transparencyValue, IsAudioActive, v1 })
+		-- upvalues: IsAudioActive (copy), p2 (copy), A (copy), ReactModule (upval), lerp (upval)
+		if IsAudioActive == nil then
+			return p2.transparencyValue:map(function(p3): number
+				-- upvalues: A (upval), lerp (upval)
+				return lerp(A, 1, p3)
+			end)
+		else
+			return ReactModule.joinBindings({ fade = p2.transparencyValue, hide = IsAudioActive }):map(function(p3)
+				-- upvalues: A (upval), lerp (upval)
+				local B = if p3.hide then 1 else A
+				
+				return lerp(B, 1, p3.fade)
+			end)
+		end
+	end, { p2.transparencyValue, IsAudioActive, A })
 	local TextStrokeTransparency = if ChatInputBarSettings then ChatInputBarSettings.TextStrokeTransparency else 0
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: IsAudioActive (copy), p2 (copy), TextStrokeTransparency (copy), ReactModule (upval)
-		return if IsAudioActive == nil then p2.transparencyValue:map(function(p3): number
-			-- upvalues: TextStrokeTransparency (upval)
-			return TextStrokeTransparency + (1 - TextStrokeTransparency) * p3
-		end) else ReactModule.joinBindings({ fade = p2.transparencyValue, hide = IsAudioActive }):map(function(p3)
-			-- upvalues: TextStrokeTransparency (upval)
-			local TextStrokeTransparency1 = if p3.hide then 1 else TextStrokeTransparency
-			
-			return TextStrokeTransparency1 + (1 - TextStrokeTransparency1) * p3.fade
-		end)
+		-- upvalues: IsAudioActive (copy), p2 (copy), TextStrokeTransparency (copy), ReactModule (upval), lerp (upval)
+		if IsAudioActive == nil then
+			return p2.transparencyValue:map(function(p3): number
+				-- upvalues: TextStrokeTransparency (upval), lerp (upval)
+				return lerp(TextStrokeTransparency, 1, p3)
+			end)
+		else
+			return ReactModule.joinBindings({ fade = p2.transparencyValue, hide = IsAudioActive }):map(function(p3)
+				-- upvalues: TextStrokeTransparency (upval), lerp (upval)
+				local TextStrokeTransparency1 = if p3.hide then 1 else TextStrokeTransparency
+				
+				return lerp(TextStrokeTransparency1, 1, p3.fade)
+			end)
+		end
 	end, {
 		p2.transparencyValue,
 		IsAudioActive,
@@ -71,8 +83,8 @@ return function(p1, p2)
 			Current.Text = ""
 		end
 	end, {
-		if p1 then p1.state else nil, IsTranscribing, TranscribingText,
-		CustomTextBoxRef, TextBoxRef, PlaceholderColor3, TextColor3
+		State, IsTranscribing, TranscribingText, CustomTextBoxRef, TextBoxRef,
+		PlaceholderColor3, TextColor3
 	})
 	
 	return {

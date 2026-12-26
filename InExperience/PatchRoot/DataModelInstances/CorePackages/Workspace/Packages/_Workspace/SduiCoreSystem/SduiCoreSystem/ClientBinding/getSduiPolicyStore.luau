@@ -1,21 +1,24 @@
-﻿local Parent = script:FindFirstAncestor("SduiCoreSystem").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Parent = script:FindFirstAncestor("SduiCoreSystem").Parent
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.UniversalAppPolicy)
 
-local function _()
+local function createSduiPolicyStore()
 	-- upvalues: SignalsModule (copy)
 	local Signal, Signal2 = SignalsModule.createSignal(nil)
 	
 	return { getAppPolicy = Signal, setAppPolicy = Signal2 }
 end
 
-local Config = nil
+local Data = nil
 
 return function()
-	-- upvalues: Config (ref), SignalsModule (copy)
-	if Config == nil then
+	-- upvalues: Data (ref), SignalsModule (copy)
+	if Data == nil then
 		local Signal, Signal2 = SignalsModule.createSignal(nil)
-		Config = { getAppPolicy = Signal, setAppPolicy = Signal2 }
+		Data = { getAppPolicy = Signal, setAppPolicy = Signal2 }
 	end
-	return Config
+	return Data
 end

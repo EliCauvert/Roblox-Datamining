@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local DateTimeCalendarViewUtilitiesModule = require(script.Parent.Utilities.DateTimeCalendarViewUtilities)
 local DateTimeEqualityUtilitiesModule = require(script.Parent.Utilities.DateTimeEqualityUtilities)
@@ -22,7 +25,11 @@ return function(p1)
 		-- upvalues: p1 (copy), DateTimeRangeSelectionUtilitiesModule (upval), IsVariantMatch (copy)
 		local DefaultDates = p1.defaultDates
 		
-		return if DefaultDates == nil then nil else DateTimeRangeSelectionUtilitiesModule.normalizeDates({ acceptsDateRange = IsVariantMatch, dates = DefaultDates })
+		if DefaultDates == nil then
+			return nil
+		else
+			return DateTimeRangeSelectionUtilitiesModule.normalizeDates({ acceptsDateRange = IsVariantMatch, dates = DefaultDates })
+		end
 	end, { p1.defaultDates, IsVariantMatch })
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(if UseMemoResult then DateTimeParsingUtilitiesModule.formatInputText({ dates = UseMemoResult, variant = Variant }) else "")
 	local UseRefResult1 = ReactModule.useRef(UseStateResult1)
@@ -65,7 +72,7 @@ return function(p1)
 		end
 	end, {})
 	
-	local function _(p2)
+	local function resolvedViewAnchor(p2)
 		-- upvalues: DateTimeCalendarViewUtilitiesModule (upval), p1 (copy)
 		return DateTime.fromUnixTimestamp(DateTimeCalendarViewUtilitiesModule.resolveAnchorDate(p2, p1.referenceDate).UnixTimestamp)
 	end
@@ -76,9 +83,10 @@ return function(p1)
 		UseStateResult2_1(Current)
 		
 		if UseRefResult3.current ~= nil then
+			local Current1 = UseRefResult3.current
 			UseRefResult3.current = nil
 			
-			if Current == UseRefResult3.current then return end
+			if Current == Current1 then return end
 		end
 		local function clearDraftToReference()
 			-- upvalues: UseResult3 (upval), DateTimeCalendarViewUtilitiesModule (upval), p1 (upval)
@@ -104,12 +112,8 @@ return function(p1)
 					asApplied = true,
 					anchor = ParseInputToDraftDatesResult[1]
 				})
-				
-				return
 			else
 				clearDraftToReference()
-				
-				return
 			end
 		else
 			local ParseDateTimeFromTextResult = DateTimeParsingUtilitiesModule.parseDateTimeFromText(DateTimeParsingUtilitiesModule.trimInputText(Current))
@@ -117,8 +121,6 @@ return function(p1)
 			if ParseDateTimeFromTextResult and (p1.selectableDateRange == nil or DateTimeUtilitiesModule.isDateWithinRange(ParseDateTimeFromTextResult, p1.selectableDateRange)) then
 				UseResult3({ ParseDateTimeFromTextResult }, { asApplied = true, anchor = ParseDateTimeFromTextResult })
 				p1.onChanged(ParseDateTimeFromTextResult)
-				
-				return
 			else
 				clearDraftToReference()
 				p1.onChanged(ParseDateTimeFromTextResult)
@@ -144,8 +146,6 @@ return function(p1)
 			UseRefResult3.current = FormatInputTextResult
 			UseStateResult2_1(FormatInputTextResult)
 			p1.onChanged(ParseInputToDraftDatesResult[1], ParseInputToDraftDatesResult[2])
-			
-			return
 		end
 	end, {
 		IsVariantMatch,
@@ -161,8 +161,6 @@ return function(p1)
 		-- upvalues: p1 (copy), DateTimeEqualityUtilitiesModule (upval), UseResult3 (copy)
 		if not p1.selectableDateRange or DateTimeEqualityUtilitiesModule.isRangeWithinSelectableRange(p2, p1.selectableDateRange) then
 			UseResult3({ p2.startDate, p2.endDate }, { anchor = p2.startDate })
-			
-			return
 		end
 	end, { p1.selectableDateRange, UseResult3 })
 	local UseResult8 = ReactModule.useCallback(function(Entry)
@@ -175,8 +173,6 @@ return function(p1)
 		
 		if not Current or not Entry1 or not CurrentEntry or CurrentEntry.UnixTimestamp ~= Entry1.UnixTimestamp or not CurrentEntry1 ~= not Entry2 or CurrentEntry1 and Entry2 and CurrentEntry1.UnixTimestamp ~= Entry2.UnixTimestamp then
 			UseResult3(Entry)
-			
-			return
 		end
 	end, { UseResult3 })
 	local UseResult9 = ReactModule.useCallback(function()
@@ -207,8 +203,6 @@ return function(p1)
 			UseRefResult3.current = Text
 			UseStateResult2_1(Text)
 			p1.onChanged(Entry1, Entry2)
-			
-			return
 		else
 			local FormatLocalTimeResult = DateTimeUtilitiesModule.formatLocalTime(Entry1, IsVariantMatch2)
 			UseRefResult3.current = FormatLocalTimeResult

@@ -1,3 +1,6 @@
-﻿local GetFFlagEnableCurrencyTransferFlowModule = require(script.Parent.GetFFlagEnableCurrencyTransferFlow)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+
+local GetFFlagEnableCurrencyTransferFlowModule = require(script.Parent.GetFFlagEnableCurrencyTransferFlow)
 
 return game:DefineFastFlag("ProfilePlatformEnableCurrencyTransferV1", false) and GetFFlagEnableCurrencyTransferFlowModule()

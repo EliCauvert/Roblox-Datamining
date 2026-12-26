@@ -1,4 +1,7 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local _ = require(SduiCoreSystem.SduiActionType)
 local _ = require(SduiCoreSystem.SduiBuilderTypes)
 
@@ -28,8 +31,8 @@ local function createSduiActionHandlerRegistry()
 		end,
 		registerActionHandlerConfigs = function(List)
 			-- upvalues: Tbl (copy)
-			for i, value in List do
-				Tbl[i] = value
+			for i, Value in List do
+				Tbl[i] = Value
 			end
 		end,
 		getRegisteredActionTypes = function()

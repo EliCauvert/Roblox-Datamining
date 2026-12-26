@@ -1,4 +1,7 @@
-﻿local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
 local Parent = SocialUpsell.Parent
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -33,9 +36,9 @@ local ForceAegisPhase2Modal = game:DefineFastFlag("ForceAegisPhase2Modal", false
 
 return function(p1)
 	-- upvalues: UseDispatchFunction (copy), UseSocialUpsellOverlayControllerModule (copy), UseLocalizationFunction (copy), FFlagAddFriendsPageFAEUpsell (copy), FFlagEnableAEGIS2CommsFAEUpsell (copy), ReactModule (copy), ForceAegisPhase2Modal (copy), UpsellEntrySurfaceTypeModule (copy), UpsellComponentModule (copy), StartFacialAgeEstimationModule (copy), SocialUpsellTypeModule (copy), FFlagEnableCountdownBadgeModule (copy), FIntCommsFAELockTimestampModule (copy), UpsellOverlayModule (copy), CreateCommonOverlayPropsModule (copy), AssetId1 (ref), AEGISPhase2ShowImageOnFAEOverlay (copy), AssetId (copy)
-	local P0 = p1 or {}
+	local p2 = p1 or {}
 	local UseDispatchResult = UseDispatchFunction()
-	local UseSocialUpsellOverlayControllerModuleResult = UseSocialUpsellOverlayControllerModule(P0.isInExperience)
+	local UseSocialUpsellOverlayControllerModuleResult = UseSocialUpsellOverlayControllerModule(p2.isInExperience)
 	local UseLocalizationResult = UseLocalizationFunction({
 		ToKeepChattingLetsCheckYourAge = "Feature.FAE.Label.ToKeepChattingLetsCheckYourAge",
 		ModalBodyInApp = "Feature.FAE.Label.ModalBodyInApp",
@@ -55,87 +58,85 @@ return function(p1)
 	})
 	local UseRefResult = ReactModule.useRef(false)
 	local UseMemoResult, UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: FFlagEnableAEGIS2CommsFAEUpsell (upval), ForceAegisPhase2Modal (upval), P0 (copy), UseLocalizationResult (copy), UpsellEntrySurfaceTypeModule (upval), UpsellComponentModule (upval), FFlagAddFriendsPageFAEUpsell (upval)
-		if FFlagEnableAEGIS2CommsFAEUpsell and (ForceAegisPhase2Modal or P0.isPhase2) then
+		-- upvalues: FFlagEnableAEGIS2CommsFAEUpsell (upval), ForceAegisPhase2Modal (upval), p2 (copy), UseLocalizationResult (copy), UpsellEntrySurfaceTypeModule (upval), UpsellComponentModule (upval), FFlagAddFriendsPageFAEUpsell (upval)
+		if FFlagEnableAEGIS2CommsFAEUpsell and (ForceAegisPhase2Modal or p2.isPhase2) then
 			return UseLocalizationResult.LetsCheckYourAgeSoYouCanUseChat, UseLocalizationResult.ThisHelpsYouToChatSafelyItOnlyTakesAMoment
-		elseif P0.upsellEntrySurface == UpsellEntrySurfaceTypeModule.Homepage and P0.upsellEntryComponent == UpsellComponentModule.Modal or P0.upsellEntrySurface == UpsellEntrySurfaceTypeModule.NotifPush then
+		elseif p2.upsellEntrySurface == UpsellEntrySurfaceTypeModule.Homepage and p2.upsellEntryComponent == UpsellComponentModule.Modal or p2.upsellEntrySurface == UpsellEntrySurfaceTypeModule.NotifPush then
 			return UseLocalizationResult.YourSafetyMattersLetsCheckYourAge, UseLocalizationResult.YouNeedAnAgeCheckToUseChatThisMakesChatSafer
-		elseif FFlagAddFriendsPageFAEUpsell and P0.upsellEntrySurface == UpsellEntrySurfaceTypeModule.AddFriendsPage then
+		elseif FFlagAddFriendsPageFAEUpsell and p2.upsellEntrySurface == UpsellEntrySurfaceTypeModule.AddFriendsPage then
 			return UseLocalizationResult.ChatWithFriends, UseLocalizationResult.GetASecureAgeCheckToUnlockChatAndAddTrustedFriends
-		elseif P0.upsellEntrySurface == UpsellEntrySurfaceTypeModule.TrustedFriends or P0.upsellEntrySurface == UpsellEntrySurfaceTypeModule.TrustedFriendsInExperience then
+		elseif p2.upsellEntrySurface == UpsellEntrySurfaceTypeModule.TrustedFriends or p2.upsellEntrySurface == UpsellEntrySurfaceTypeModule.TrustedFriendsInExperience then
 			return UseLocalizationResult.LetsCheckYourAge, UseLocalizationResult.ToAddTrustedFriendDoAgeCheck
 		else
 			return UseLocalizationResult.LetsCheckYourAgeSoYouCanUseChat, UseLocalizationResult.ModalBodyInAppV3
 		end
 	end, {
-		if FFlagEnableAEGIS2CommsFAEUpsell then P0.isPhase2 else nil,
-		P0.upsellEntrySurface,
+		if FFlagEnableAEGIS2CommsFAEUpsell then p2.isPhase2 else nil,
+		p2.upsellEntrySurface,
 		UseLocalizationResult,
-		if FFlagAddFriendsPageFAEUpsell then P0.upsellEntryComponent else nil
+		if FFlagAddFriendsPageFAEUpsell then p2.upsellEntryComponent else nil
 	})
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseSocialUpsellOverlayControllerModuleResult (copy), P0 (copy), FFlagEnableAEGIS2CommsFAEUpsell (upval), UseDispatchResult (copy), StartFacialAgeEstimationModule (upval), SocialUpsellTypeModule (upval)
+		-- upvalues: UseSocialUpsellOverlayControllerModuleResult (copy), p2 (copy), FFlagEnableAEGIS2CommsFAEUpsell (upval), UseDispatchResult (copy), StartFacialAgeEstimationModule (upval), SocialUpsellTypeModule (upval)
 		UseSocialUpsellOverlayControllerModuleResult.closeSocialOverlay()
 		
-		if P0.onAccept then
-			P0.onAccept()
+		if p2.onAccept then
+			p2.onAccept()
 		end
 		if game.JobId == "" or FFlagEnableAEGIS2CommsFAEUpsell then
-			UseDispatchResult(StartFacialAgeEstimationModule(if P0.shouldIncludeVPC then P0.entryPointEventCtx or SocialUpsellTypeModule.FacialAgeEstimation .. (P0.upsellEntrySurface or "") else P0.entryPointEventCtx, P0.onSuccess, P0.onFailure, P0.upsellEntrySurface, if FFlagEnableAEGIS2CommsFAEUpsell then P0.isInExperience else nil, P0.shouldIncludeVPC))
-			
-			return
+			UseDispatchResult(StartFacialAgeEstimationModule(if p2.shouldIncludeVPC then p2.entryPointEventCtx or SocialUpsellTypeModule.FacialAgeEstimation .. (p2.upsellEntrySurface or "") else p2.entryPointEventCtx, p2.onSuccess, p2.onFailure, p2.upsellEntrySurface, if FFlagEnableAEGIS2CommsFAEUpsell then p2.isInExperience else nil, p2.shouldIncludeVPC))
 		end
 	end, {
 		UseDispatchResult,
 		UseSocialUpsellOverlayControllerModuleResult.closeSocialOverlay,
-		P0.upsellEntrySurface, P0.entryPointEventCtx, P0.onAccept, P0.onSuccess,
-		P0.onFailure, P0.isInExperience, P0.shouldIncludeVPC
+		p2.upsellEntrySurface, p2.entryPointEventCtx, p2.onAccept,
+		p2.onSuccess, p2.onFailure, p2.isInExperience, p2.shouldIncludeVPC
 	})
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: P0 (copy)
-		if P0.onDismiss then
-			P0.onDismiss()
+		-- upvalues: p2 (copy)
+		if p2.onDismiss then
+			p2.onDismiss()
 		end
-	end, { P0.onDismiss })
+	end, { p2.onDismiss })
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: FFlagEnableCountdownBadgeModule (upval), P0 (copy), FIntCommsFAELockTimestampModule (upval)
-		return if FFlagEnableCountdownBadgeModule and P0.countDownBadgeText then {
-			text = P0.countDownBadgeText,
+		-- upvalues: FFlagEnableCountdownBadgeModule (upval), p2 (copy), FIntCommsFAELockTimestampModule (upval)
+		return if FFlagEnableCountdownBadgeModule and p2.countDownBadgeText then {
+			text = p2.countDownBadgeText,
 			deadlineUtcTimestamp = FIntCommsFAELockTimestampModule
 		} else nil
-	end, { P0.countDownBadgeText })
+	end, { p2.countDownBadgeText })
 	local UseMemoResult3 = ReactModule.useMemo(function()
-		-- upvalues: FFlagAddFriendsPageFAEUpsell (upval), P0 (copy), UpsellEntrySurfaceTypeModule (upval), UseLocalizationResult (copy), FFlagEnableAEGIS2CommsFAEUpsell (upval), ForceAegisPhase2Modal (upval), UseResult (copy)
+		-- upvalues: FFlagAddFriendsPageFAEUpsell (upval), p2 (copy), UpsellEntrySurfaceTypeModule (upval), UseLocalizationResult (copy), FFlagEnableAEGIS2CommsFAEUpsell (upval), ForceAegisPhase2Modal (upval), UseResult (copy)
 		return {
-			text = if FFlagAddFriendsPageFAEUpsell and P0.upsellEntrySurface == UpsellEntrySurfaceTypeModule.AddFriendsPage then UseLocalizationResult.Unlock elseif FFlagEnableAEGIS2CommsFAEUpsell and (ForceAegisPhase2Modal or P0.isPhase2) then if P0.isInExperience then UseLocalizationResult.Continue else UseLocalizationResult.UnlockChat else UseLocalizationResult.Continue,
+			text = if FFlagAddFriendsPageFAEUpsell and p2.upsellEntrySurface == UpsellEntrySurfaceTypeModule.AddFriendsPage then UseLocalizationResult.Unlock elseif FFlagEnableAEGIS2CommsFAEUpsell and (ForceAegisPhase2Modal or p2.isPhase2) then if p2.isInExperience then UseLocalizationResult.Continue else UseLocalizationResult.UnlockChat else UseLocalizationResult.Continue,
 			onActivated = UseResult
 		}
 	end, {
-		if FFlagEnableAEGIS2CommsFAEUpsell then P0.isPhase2 else nil,
-		P0.isInExperience,
+		if FFlagEnableAEGIS2CommsFAEUpsell then p2.isPhase2 else nil,
+		p2.isInExperience,
 		UseLocalizationResult,
 		UseResult,
-		if FFlagAddFriendsPageFAEUpsell then P0.upsellEntrySurface else nil
+		if FFlagAddFriendsPageFAEUpsell then p2.upsellEntrySurface else nil
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), P0 (copy)
-		if not UseRefResult.current and P0.onMounted then
-			P0.onMounted()
+		-- upvalues: UseRefResult (copy), p2 (copy)
+		if not UseRefResult.current and p2.onMounted then
+			p2.onMounted()
 		end
 		UseRefResult.current = true
-	end, { P0.onMounted })
+	end, { p2.onMounted })
 	
 	return ReactModule.createElement(UpsellOverlayModule, CreateCommonOverlayPropsModule({
 		onClose = UseResult1,
 		countDownBadge = UseMemoResult1,
 		bodyText = UseMemoResult2,
 		title = UseMemoResult,
-		imageId = if FFlagAddFriendsPageFAEUpsell and P0.upsellEntrySurface == UpsellEntrySurfaceTypeModule.AddFriendsPage then AssetId1 elseif FFlagEnableAEGIS2CommsFAEUpsell and (ForceAegisPhase2Modal or P0.isPhase2) and (not AEGISPhase2ShowImageOnFAEOverlay and P0.isInExperience) then nil else AssetId,
+		imageId = if FFlagAddFriendsPageFAEUpsell and p2.upsellEntrySurface == UpsellEntrySurfaceTypeModule.AddFriendsPage then AssetId1 elseif FFlagEnableAEGIS2CommsFAEUpsell and (ForceAegisPhase2Modal or p2.isPhase2) and (not AEGISPhase2ShowImageOnFAEOverlay and p2.isInExperience) then nil else AssetId,
 		primaryAction = UseMemoResult3,
-		impressionId = P0.impressionId,
-		upsellEntryComponent = P0.upsellEntryComponent,
-		upsellEntrySurface = P0.upsellEntrySurface,
+		impressionId = p2.impressionId,
+		upsellEntryComponent = p2.upsellEntryComponent,
+		upsellEntrySurface = p2.upsellEntrySurface,
 		upsellPurpose = SocialUpsellTypeModule.FacialAgeEstimation,
-		containerRef = P0.containerRef
-	}, P0))
+		containerRef = p2.containerRef
+	}, p2))
 end

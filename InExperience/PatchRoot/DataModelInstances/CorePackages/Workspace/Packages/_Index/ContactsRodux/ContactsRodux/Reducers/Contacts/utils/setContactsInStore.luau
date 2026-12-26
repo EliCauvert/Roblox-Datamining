@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local Parent = script.Parent.Parent.Parent.Parent
 local Types = Parent.Types
 local _ = require(Types.ReducerTypes)
 local Parent1 = Parent.Parent
@@ -7,11 +10,11 @@ local DashModule = require(Parent1.Dash)
 
 return function(p1)
 	-- upvalues: DashModule (copy)
-	local t = {}
+	local T = {}
 	DashModule.forEach(p1.responseBody.userContactIds, function(Key)
-		-- upvalues: t (copy)
-		t[Key] = {}
+		-- upvalues: T (copy)
+		T[Key] = {}
 	end)
 	
-	return t
+	return T
 end

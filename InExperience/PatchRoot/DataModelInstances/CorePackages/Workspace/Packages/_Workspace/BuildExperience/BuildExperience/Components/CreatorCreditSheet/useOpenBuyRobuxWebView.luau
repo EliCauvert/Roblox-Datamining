@@ -1,4 +1,7 @@
-﻿local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
 local ContentProvider = game:GetService("ContentProvider")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
@@ -13,16 +16,16 @@ local FFlagAppNavMyStatsTab = require(Parent.SharedFlags).FFlagAppNavMyStatsTab
 local FFlagBuildExperienceAdsAndRobuxTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceAdsAndRobuxTelemetry)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 
-local function _(p1): string
+local function getPurchaseRobuxContext(p1): string --[[ Line: 41 | Recovered 1 call inlined by the compiler ]]
 	return if p1 == nil then "build-uapp" else `build-uapp-{string.gsub(string.lower(p1.context), "[^%w]+", "-")}`
 end
 
 local function getPurchaseRobuxUrl(Attempt): string
-	-- upvalues: ContentProvider (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy)
-	return `{string.gsub(string.gsub(ContentProvider.BaseUrl:lower(), "/m.", "/www."), "http:", "https:")}upgrades/robux?ctx={if FFlagBuildExperienceAdsAndRobuxTelemetryModule then if Attempt == nil then "build-uapp" else `build-uapp-{string.gsub(string.lower(Attempt.context), "[^%w]+", "-")}` else "build-uapp"}`
+	-- upvalues: ContentProvider (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), getPurchaseRobuxContext (copy)
+	return `{string.gsub(string.gsub(ContentProvider.BaseUrl:lower(), "/m.", "/www."), "http:", "https:")}upgrades/robux?ctx={if FFlagBuildExperienceAdsAndRobuxTelemetryModule then getPurchaseRobuxContext(Attempt) else "build-uapp"}`
 end
 
-local _ = function()
+local function getCachedRobuxBalance() --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: CreatorCreditModule (copy)
 	local DataResult = CreatorCreditModule.getCreatorCreditStore(false).getQuotaSummarySignals().data(false)
 	
@@ -31,7 +34,7 @@ end
 
 local function reportBuyRobuxReturn(Current)
 	-- upvalues: CreatorCreditModule (copy), SendBuildExperienceEventModule (copy)
-	local config = {
+	local Data = {
 		buyRobuxAttemptId = Current.attempt.id,
 		context = Current.attempt.context,
 		isInExperience = if game.GameId == 0 then "false" else "true",
@@ -40,32 +43,32 @@ local function reportBuyRobuxReturn(Current)
 	local BalanceBefore = Current.balanceBefore
 	
 	if BalanceBefore ~= nil then
-		config.balanceBefore = tostring(BalanceBefore)
+		Data.balanceBefore = tostring(BalanceBefore)
 	end
 	local Granularity = Current.attempt.granularity or {}
 	CreatorCreditModule.getCreatorCreditStore(false).refreshQuotaSummary():andThen(function(Result)
-		-- upvalues: config (copy), BalanceBefore (copy), SendBuildExperienceEventModule (upval), Granularity (copy)
+		-- upvalues: Data (copy), BalanceBefore (copy), SendBuildExperienceEventModule (upval), Granularity (copy)
 		local RobuxBalance = if Result == nil then nil else Result.robuxBalance
 		
 		if RobuxBalance == nil then
-			config.refreshFailed = "true"
+			Data.refreshFailed = "true"
 		else
-			config.balanceAfter = tostring(RobuxBalance)
+			Data.balanceAfter = tostring(RobuxBalance)
 			
 			if BalanceBefore ~= nil then
-				config.purchaseDetected = if BalanceBefore < RobuxBalance then "true" else "false"
+				Data.purchaseDetected = if BalanceBefore < RobuxBalance then "true" else "false"
 			end
 		end
-		SendBuildExperienceEventModule("BUY_ROBUX_RETURN", Granularity, config)
+		SendBuildExperienceEventModule("BUY_ROBUX_RETURN", Granularity, Data)
 	end, function()
-		-- upvalues: config (copy), SendBuildExperienceEventModule (upval), Granularity (copy)
-		config.refreshFailed = "true"
-		SendBuildExperienceEventModule("BUY_ROBUX_RETURN", Granularity, config)
+		-- upvalues: Data (copy), SendBuildExperienceEventModule (upval), Granularity (copy)
+		Data.refreshFailed = "true"
+		SendBuildExperienceEventModule("BUY_ROBUX_RETURN", Granularity, Data)
 	end)
 end
 
 return function(Callback, p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseOpenWebViewFunction (copy), ReactModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), reportBuyRobuxReturn (copy), FFlagAppNavMyStatsTab (copy), AppLifecycleObserverService (copy), getPurchaseRobuxUrl (copy), CreatorCreditModule (copy), OpenWebViewSessionFunction (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseOpenWebViewFunction (copy), ReactModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), reportBuyRobuxReturn (copy), FFlagAppNavMyStatsTab (copy), AppLifecycleObserverService (copy), getPurchaseRobuxUrl (copy), CreatorCreditModule (copy), OpenWebViewSessionFunction (copy), getCachedRobuxBalance (copy)
 	local Title = UseLocalizationFunction({
 		title = LocalizationStringsModule.CREATOR_CREDIT_BUY_ROBUX_SHEET_TITLE
 	}).title
@@ -128,7 +131,7 @@ return function(Callback, p1)
 		end, {})
 	end
 	return ReactModule.useCallback(function(Attempt)
-		-- upvalues: UseRefResult (copy), Callback (copy), getPurchaseRobuxUrl (upval), UseRefResult1 (copy), UseRefResult2 (copy), CreatorCreditModule (upval), OpenWebViewSessionFunction (upval), Title (copy), UseResult1 (copy), UseOpenWebViewResult (copy), UseResult (copy)
+		-- upvalues: UseRefResult (copy), Callback (copy), getPurchaseRobuxUrl (upval), UseRefResult1 (copy), UseRefResult2 (copy), CreatorCreditModule (upval), OpenWebViewSessionFunction (upval), Title (copy), UseResult1 (copy), UseOpenWebViewResult (copy), UseResult (copy), getCachedRobuxBalance (upval)
 		UseRefResult.current = Callback ~= nil
 		local PurchaseRobuxUrl = getPurchaseRobuxUrl(Attempt)
 		
@@ -140,11 +143,10 @@ return function(Callback, p1)
 				UseRefResult2.current = nil
 			end
 			if Attempt ~= nil then
-				local DataResult = CreatorCreditModule.getCreatorCreditStore(false).getQuotaSummarySignals().data(false)
 				UseRefResult1.current = {
 					attempt = Attempt,
 					openedAtMillis = DateTime.now().UnixTimestampMillis,
-					balanceBefore = if DataResult == nil then nil else DataResult.robuxBalance
+					balanceBefore = getCachedRobuxBalance()
 				}
 				local _, OpenWebViewSessionResult2 = OpenWebViewSessionFunction(PurchaseRobuxUrl, Title, UseResult1)
 				UseRefResult2.current = OpenWebViewSessionResult2

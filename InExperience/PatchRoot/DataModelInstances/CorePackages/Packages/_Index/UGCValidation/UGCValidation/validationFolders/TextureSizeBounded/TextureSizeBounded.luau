@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local ConstantsInterfaceModule = require(Parent.ConstantsInterface)
 local _ = require(Parent.util.Types)
@@ -18,8 +21,6 @@ local function checkEditableImageSize(Editable, TextureLimit, FullName, FieldNam
 			p1:fetchError(string.format("Failed to get texture size for '%s'. Make sure the texture exists and try again.", FullName))
 		end
 		p1:fail(ErrorSourceStringsModule.Keys.TextureSize_FailedToLoad, { FullName = FullName }, SurfaceAppearance)
-		
-		return
 	elseif TextureLimit < Result.X or TextureLimit < Result.Y then
 		p1:fail(ErrorSourceStringsModule.Keys.TextureSize_TooBig, {
 			Width = tostring(Result.X),
@@ -58,19 +59,19 @@ return {
 		local Descendants = RootInstance:GetDescendants()
 		table.insert(Descendants, RootInstance)
 		
-		for _, descendant in Descendants do
+		for _, Descendant in Descendants do
 			local Object = nil
 			local Name = ""
 			
-			if descendant:IsA("MeshPart") then
-				Object = descendant
-				Name = descendant.Name
-			elseif descendant:IsA("Part") then
-				local SpecialMesh = descendant:FindFirstChildOfClass("SpecialMesh")
+			if Descendant:IsA("MeshPart") then
+				Object = Descendant
+				Name = Descendant.Name
+			elseif Descendant:IsA("Part") then
+				local SpecialMesh = Descendant:FindFirstChildOfClass("SpecialMesh")
 				
 				if SpecialMesh then
 					Object = SpecialMesh
-					Name = descendant.Name
+					Name = Descendant.Name
 				end
 			end
 			if Object then
@@ -83,17 +84,17 @@ return {
 						local SurfaceAppearance = Object:FindFirstChildWhichIsA("SurfaceAppearance")
 						
 						if SurfaceAppearance then
-							for _, value in {
+							for _, Value in {
 								"ColorMap",
 								"MetalnessMap",
 								"NormalMap",
 								"RoughnessMap",
 								"EmissiveMask"
 							} do
-								local MeshTextureEntry = MeshTexture[value]
+								local MeshTextureEntry = MeshTexture[Value]
 								
 								if MeshTextureEntry and MeshTextureEntry.editable then
-									checkEditableImageSize(MeshTextureEntry.editable, ConstantsInterfaceModule.getTextureLimit(AssetType, SurfaceAppearance, value), SurfaceAppearance:GetFullName() .. "." .. value, value, p1, SurfaceAppearance, ConsumerConfig)
+									checkEditableImageSize(MeshTextureEntry.editable, ConstantsInterfaceModule.getTextureLimit(AssetType, SurfaceAppearance, Value), SurfaceAppearance:GetFullName() .. "." .. Value, Value, p1, SurfaceAppearance, ConsumerConfig)
 								end
 							end
 						end

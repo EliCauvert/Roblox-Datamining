@@ -1,11 +1,15 @@
-﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local PromiseModule = require(Parent.Promise)
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local UrlBase = require(Parent.UrlBuilder).UrlBase
+local ConstantsModule = require(RobloxSubscriptionPurchaseApp.Constants)
 local HttpRequestModule = require(script.Parent.HttpRequest)
 local _ = require(RobloxSubscriptionPurchaseApp.Enums.SubscriptionGrantType)
-local ROBLOXSUBSCRIPTIONPRODUCTTYPE = require(RobloxSubscriptionPurchaseApp.Constants).ROBLOX_SUBSCRIPTION_PRODUCT_TYPE
+local RobloxSubscriptionProductType = ConstantsModule.ROBLOX_SUBSCRIPTION_PRODUCT_TYPE
 local NewUrlBuilder = UrlBuilder.new({
 	path = "subscriptions/v2/products",
 	base = UrlBase.APIS,
@@ -13,7 +17,7 @@ local NewUrlBuilder = UrlBuilder.new({
 		{
 			name = "productType",
 			optional = false,
-			value = ROBLOXSUBSCRIPTIONPRODUCTTYPE
+			value = RobloxSubscriptionProductType
 		},
 		{
 			name = "includePurchased",
@@ -29,7 +33,7 @@ local NewUrlBuilder = UrlBuilder.new({
 })
 local NewUrlBuilder1 = UrlBuilder.new({
 	base = UrlBase.APIS,
-	path = "subscriptions/v2/products/" .. ROBLOXSUBSCRIPTIONPRODUCTTYPE .. "/{productId}/claim",
+	path = "subscriptions/v2/products/" .. RobloxSubscriptionProductType .. "/{productId}/claim",
 	query = {
 		{
 			name = "grantType",
@@ -48,6 +52,10 @@ return function(GrantType)
 		local Product = Result and (Result.products and Result.products[1])
 		local Id = Product and (Product.productKey and Product.productKey.id)
 		
-		return if Id and Id ~= "" then NewHttpRequest:post(NewUrlBuilder1({ productId = Id, grantType = GrantType }), {}) else PromiseModule.reject("No eligible trial product found")
+		if Id and Id ~= "" then
+			return NewHttpRequest:post(NewUrlBuilder1({ productId = Id, grantType = GrantType }), {})
+		else
+			return PromiseModule.reject("No eligible trial product found")
+		end
 	end)
 end

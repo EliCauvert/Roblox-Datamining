@@ -1,4 +1,7 @@
-﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
+
+local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local Parent = FriendsLanding.Parent
 local DependenciesModule = require(FriendsLanding.dependencies)
 local React = DependenciesModule.React
@@ -129,12 +132,16 @@ function FriendTile.render(p1)
 				FormatUsernameResult = UserProfilesModule.Formatters.formatUsername(p1.props.userProfile.names.username)
 				User.isDeleted = p1.props.userProfile.isDeleted
 			end
+			local CombinedName1 = if CombinedName then CombinedName else User.displayName
+			local FormatUsernameResult1 = if FormatUsernameResult then FormatUsernameResult else "@" .. User.username
+			local RelevancyInfo = if CombinedName then p1.makeRelevancyInfo(User, PresenceText, UserPresenceIconModuleEntry, nil, p2.Theme, p1.props.index, p1.props.isLuobu, p2.Font, AccountDeletedText, true) else nil
+			
 			return React.createElement(FriendTileWithTrustedIndicatorModule, {
 				user = User,
 				userPresence = CorrectUserPresenceModule,
-				title = if CombinedName then CombinedName else User.displayName,
-				subtitle = if FormatUsernameResult then FormatUsernameResult else "@" .. User.username,
-				relevancyInfo = if CombinedName then p1.makeRelevancyInfo(User, PresenceText, UserPresenceIconModuleEntry, nil, p2.Theme, p1.props.index, p1.props.isLuobu, p2.Font, AccountDeletedText, true) else nil,
+				title = CombinedName1,
+				subtitle = FormatUsernameResult1,
+				relevancyInfo = RelevancyInfo,
 				index = p1.props.index,
 				openPlayerProfile = p1.openProfilePeekViewHandle,
 				playerTileRef = p1.playerTileRef,

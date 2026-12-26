@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local GuiService = game:GetService("GuiService")
 local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local DisplayModule = require(Parent.Display)
@@ -40,7 +43,9 @@ return ReactModule.memo(function(p1)
 		-- upvalues: SignalsModule (upval), DisplayModule (upval), ResponsiveModule (upval)
 		return SignalsModule.createComputed(function(p2)
 			-- upvalues: DisplayModule (upval), ResponsiveModule (upval)
-			return ResponsiveModule.getIsCompactTouch(DisplayModule.GetDisplayStore(p2).getViewportSize(p2), (ResponsiveModule.GetInputModeStore(p2).getPreferredInputType(p2)))
+			local ViewportSize = DisplayModule.GetDisplayStore(p2).getViewportSize(p2)
+			
+			return ResponsiveModule.getIsCompactTouch(ViewportSize, (ResponsiveModule.GetInputModeStore(p2).getPreferredInputType(p2)))
 		end)
 	end, {}))) else nil
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -70,6 +75,34 @@ return ReactModule.memo(function(p1)
 			end
 		end, { p1.collectionId, p1.universeId })
 	end
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: GuiService (upval), UseRefResult (copy), p1 (copy), UseFocusGuiObjectResult (copy), UndoGameNotInterestedModule (upval), UseDispatchResult (copy), UseRoactServiceResult (copy)
+		UndoGameNotInterestedModule({
+			appPage = p1.appPage,
+			collectionId = p1.collectionId,
+			dispatch = UseDispatchResult,
+			isSponsored = p1.isSponsored,
+			networking = UseRoactServiceResult,
+			onOptimisticUnhide = function()
+				-- upvalues: GuiService (upval), UseRefResult (upval), p1 (upval), UseFocusGuiObjectResult (upval)
+				if GuiService.SelectedCoreObject == UseRefResult.current then
+					task.delay(0, function()
+						-- upvalues: p1 (upval), UseFocusGuiObjectResult (upval)
+						if p1.parentRef then
+							UseFocusGuiObjectResult(p1.parentRef.current)
+						end
+					end)
+				end
+			end,
+			setGameHidden = p1.setGameHidden,
+			universeId = p1.universeId
+		})
+	end, {
+		UseRoactServiceResult, UseFocusGuiObjectResult, p1.setGameHidden,
+		p1.universeId, p1.collectionId, p1.appPage, p1.parentRef, UseDispatchResult,
+		p1.isSponsored
+	})
+	
 	return ReactModule.createElement(View, {
 		tag = "size-full gap-small col align-x-center align-y-center bg-surface-100 radius-medium padding-medium"
 	}, {
@@ -84,33 +117,7 @@ return ReactModule.memo(function(p1)
 		}),
 		UndoButton = ReactModule.createElement(Button, {
 			LayoutOrder = 2,
-			onActivated = ReactModule.useCallback(function()
-				-- upvalues: GuiService (upval), UseRefResult (copy), p1 (copy), UseFocusGuiObjectResult (copy), UndoGameNotInterestedModule (upval), UseDispatchResult (copy), UseRoactServiceResult (copy)
-				UndoGameNotInterestedModule({
-					appPage = p1.appPage,
-					collectionId = p1.collectionId,
-					dispatch = UseDispatchResult,
-					isSponsored = p1.isSponsored,
-					networking = UseRoactServiceResult,
-					onOptimisticUnhide = function()
-						-- upvalues: GuiService (upval), UseRefResult (upval), p1 (upval), UseFocusGuiObjectResult (upval)
-						if GuiService.SelectedCoreObject == UseRefResult.current then
-							task.delay(0, function()
-								-- upvalues: p1 (upval), UseFocusGuiObjectResult (upval)
-								if p1.parentRef then
-									UseFocusGuiObjectResult(p1.parentRef.current)
-								end
-							end)
-						end
-					end,
-					setGameHidden = p1.setGameHidden,
-					universeId = p1.universeId
-				})
-			end, {
-				UseRoactServiceResult, UseFocusGuiObjectResult, p1.setGameHidden,
-				p1.universeId, p1.collectionId, p1.appPage, p1.parentRef, UseDispatchResult,
-				p1.isSponsored
-			}),
+			onActivated = UseResult1,
 			size = InputSize.XSmall,
 			text = UseLocalizationResult.undoLabel,
 			variant = ButtonVariant.Standard,

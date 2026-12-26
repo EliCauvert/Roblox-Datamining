@@ -1,5 +1,9 @@
-﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
+local SquadLocationEnumModule = require(SquadsCore.Enums.SquadLocationEnum)
 local SquadRootViewTypeModule = require(SquadsCore.Enums.SquadRootViewType)
 local _ = require(Parent.LuauPolyfill)
 local PromiseModule = require(Parent.Promise)
@@ -41,7 +45,7 @@ return (ReactModule.createContext({
 	end,
 	setSquadPrompt = function(_, _) end,
 	showSearchOverlay = function(_, _) end,
-	squadLocation = require(SquadsCore.Enums.SquadLocationEnum).Unknown,
+	squadLocation = SquadLocationEnumModule.Unknown,
 	updateSquadViewFlags = function(_, _) end,
 	useGetConversationFromId = function(_)
 		return nil

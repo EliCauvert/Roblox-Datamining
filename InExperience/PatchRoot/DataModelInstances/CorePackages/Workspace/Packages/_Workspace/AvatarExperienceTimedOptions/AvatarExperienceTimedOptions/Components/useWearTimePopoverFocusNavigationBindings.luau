@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Parent = script:FindFirstAncestor("AvatarExperienceTimedOptions").Parent
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
@@ -12,12 +15,12 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local GetFirstFocusableDescendantFunction = FocusNavigationUtilsModule.getFirstFocusableDescendant
 local UseLastInputModeFunction = FocusNavigationUtilsModule.useLastInputMode
-local config = {
+local Map = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack
 }
 
 return function(Callback, p1, p2)
-	-- upvalues: ReactModule (copy), PopoverFocusRestorationContextModule (copy), UseFocusNavigableSurfaceRegistryConnectionFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagAXTimedOptionsPopoverSkipFocusOnCursor (copy), UseLastInputModeFunction (copy), GetFirstFocusableDescendantFunction (copy), GuiService (copy), ReactFocusNavigationModule (copy), config (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy)
+	-- upvalues: ReactModule (copy), PopoverFocusRestorationContextModule (copy), UseFocusNavigableSurfaceRegistryConnectionFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagAXTimedOptionsPopoverSkipFocusOnCursor (copy), UseLastInputModeFunction (copy), GetFirstFocusableDescendantFunction (copy), GuiService (copy), ReactFocusNavigationModule (copy), Map (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseContextResult = ReactModule.useContext(PopoverFocusRestorationContextModule)
@@ -58,6 +61,7 @@ return function(Callback, p1, p2)
 		p2,
 		UseLastInputModeResult
 	})
+	local UseEventMapResult = ReactFocusNavigationModule.useEventMap(Map, UseRefResult)
 	
 	return ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
 		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), Callback (copy)
@@ -70,5 +74,5 @@ return function(Callback, p1, p2)
 				end)
 			}
 		}
-	end, { Callback }), (ReactFocusNavigationModule.useEventMap(config, UseRefResult)))
+	end, { Callback }), UseEventMapResult)
 end

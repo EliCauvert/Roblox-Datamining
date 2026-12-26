@@ -1,4 +1,7 @@
-﻿local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local Parent = PhoneUpsell.Parent
 local ReactModule = require(Parent.React)
 local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
@@ -19,7 +22,7 @@ local Logging = require(Parent.AppCommonLib).Logging
 local FFlagFixUpsellVerificationToNavigateToOverlaysModule = require(PhoneUpsell.Flags.FFlagFixUpsellVerificationToNavigateToOverlays)
 local GetFFlagDisablePVUpsellDataConsentFunction = require(Parent.SharedFlags).GetFFlagDisablePVUpsellDataConsent
 local FFlagHomePhoneVerificationUpsellNewCopy = require(Parent.SharedFlags).FFlagHomePhoneVerificationUpsellNewCopy
-local config = {
+local Data = {
 	addPhoneTitleKey = "Feature.VerificationUpsell.Action.AddPhoneVoice",
 	addPhoneDescriptionKey = "Feature.VerificationUpsell.Description.AddPhoneBodyVoice",
 	onSuccess = function() end,
@@ -27,8 +30,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: MergePropsModule (copy), config (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), ReactModule (copy), UseAppPolicyFunction (copy), ImageSetLabel (copy), Images (copy), PostUserOptInFunction (copy), FFlagFixUpsellVerificationToNavigateToOverlaysModule (copy), Logging (copy), UseLocalizationFunction (copy), UpsellContainerModule (copy), CryoModule (copy), FFlagHomePhoneVerificationUpsellNewCopy (copy), GetFFlagDisablePVUpsellDataConsentFunction (copy), PhoneVerificationStatusOverlayModule (copy)
-	local MergePropsModuleResult = MergePropsModule(config, p1)
+	-- upvalues: MergePropsModule (copy), Data (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), ReactModule (copy), UseAppPolicyFunction (copy), ImageSetLabel (copy), Images (copy), PostUserOptInFunction (copy), FFlagFixUpsellVerificationToNavigateToOverlaysModule (copy), Logging (copy), UseLocalizationFunction (copy), UpsellContainerModule (copy), CryoModule (copy), FFlagHomePhoneVerificationUpsellNewCopy (copy), GetFFlagDisablePVUpsellDataConsentFunction (copy), PhoneVerificationStatusOverlayModule (copy)
+	local MergePropsModuleResult = MergePropsModule(Data, p1)
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
@@ -52,15 +55,11 @@ return function(p1)
 					if FFlagFixUpsellVerificationToNavigateToOverlaysModule then
 						MergePropsModuleResult.closeUpsell()
 						MergePropsModuleResult.onSuccess()
-						
-						return
 					else
 						MergePropsModuleResult.onSuccess()
 						MergePropsModuleResult.closeUpsell()
 					end
 				end)
-				
-				return
 			else
 				UseStateResult2_1(true)
 				task.delay(5, function()
@@ -68,8 +67,6 @@ return function(p1)
 					if FFlagFixUpsellVerificationToNavigateToOverlaysModule then
 						MergePropsModuleResult.closeUpsell()
 						MergePropsModuleResult.onSuccess()
-						
-						return
 					else
 						MergePropsModuleResult.onSuccess()
 						MergePropsModuleResult.closeUpsell()
@@ -85,8 +82,6 @@ return function(p1)
 				if FFlagFixUpsellVerificationToNavigateToOverlaysModule then
 					MergePropsModuleResult.closeUpsell()
 					MergePropsModuleResult.onSuccess()
-					
-					return
 				else
 					MergePropsModuleResult.onSuccess()
 					MergePropsModuleResult.closeUpsell()

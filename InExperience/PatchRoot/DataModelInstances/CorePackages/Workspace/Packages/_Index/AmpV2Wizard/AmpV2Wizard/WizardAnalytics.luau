@@ -1,23 +1,26 @@
-﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local LoggingProtocolModule = require(AmpV2Wizard.Parent.LoggingProtocol)
 local _ = require(AmpV2Wizard.Types)
 local WizardEventNamesModule = require(AmpV2Wizard.WizardEventNames)
 local AmpV2WizardEventThrottleHundredthsPercent = game:DefineFastInt("AmpV2WizardEventThrottleHundredthsPercent", 10000)
 
 local function flattenParams(List)
-	local t = {}
+	local T = {}
 	
 	if List == nil then
-		return t
+		return T
 	end
-	for i, value in List do
-		local ValueType = type(value)
+	for i, Value in List do
+		local ValueType = type(Value)
 		
 		if ValueType == "string" or ValueType == "number" or ValueType == "boolean" then
-			t[i] = value
+			T[i] = Value
 		end
 	end
-	return t
+	return T
 end
 
 local function makeConfig(EventName)

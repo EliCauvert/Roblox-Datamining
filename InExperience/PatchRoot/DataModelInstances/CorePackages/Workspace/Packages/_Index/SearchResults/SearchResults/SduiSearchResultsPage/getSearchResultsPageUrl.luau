@@ -1,19 +1,23 @@
-﻿local Parent = script:FindFirstAncestor("SearchResults").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Parent = script:FindFirstAncestor("SearchResults").Parent
+local Url = require(Parent.Http).Url
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local AddSystemInfoToArgsFunction = require(Parent.DiscoveryUtils).AddSystemInfoToArgs
 local NewUrlBuilder = UrlBuilder.new({
 	path = "search-api/v1/search-results-page-stream",
-	base = require(Parent.Http).Url.APIS_URL
+	base = Url.APIS_URL
 })
 
 return function(SearchQuery, SessionId, GlobalSessionId)
 	-- upvalues: AddSystemInfoToArgsFunction (copy), UrlBuilder (copy), NewUrlBuilder (copy)
-	local config = {
+	local Data = {
 		searchQuery = SearchQuery,
 		sessionId = SessionId,
 		globalSessionId = GlobalSessionId
 	}
-	AddSystemInfoToArgsFunction(config)
+	AddSystemInfoToArgsFunction(Data)
 	
-	return UrlBuilder.addQueryString(NewUrlBuilder(), config)
+	return UrlBuilder.addQueryString(NewUrlBuilder(), Data)
 end

@@ -1,4 +1,7 @@
-﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local ReactModule = require(Parent.React)
 local DataHydrationModule = require(Parent.DataHydration)
@@ -13,8 +16,8 @@ local UseIsUnderFriendCountThresholdModule = require(script.Parent.useIsUnderFri
 local FIntFriendsChatSuggestedUsersFriendRequestCapModule = require(FriendsChat.Flags.FIntFriendsChatSuggestedUsersFriendRequestCap)
 local FIntFriendsChatSuggestedUsersInServerCapModule = require(FriendsChat.Flags.FIntFriendsChatSuggestedUsersInServerCap)
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local config = { sectionHeader = "Feature.AddFriends.Heading.AddFriends" }
-local config1 = { skipFetch = true }
+local Config = { sectionHeader = "Feature.AddFriends.Heading.AddFriends" }
+local Flags = { skipFetch = true }
 local Frozen = table.freeze({})
 
 local function isSameUserIdSet(List, List1): boolean
@@ -32,21 +35,21 @@ local function isSameUserIdSet(List, List1): boolean
 end
 
 local function useFriendUserIds(List)
-	-- upvalues: ReactModule (copy), DataHydrationModule (copy), SignalsModule (copy), config1 (copy), isSameUserIdSet (copy), SignalsReactModule (copy)
+	-- upvalues: ReactModule (copy), DataHydrationModule (copy), SignalsModule (copy), Flags (copy), isSameUserIdSet (copy), SignalsReactModule (copy)
 	return SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: DataHydrationModule (upval), SignalsModule (upval), List (copy), config1 (upval), isSameUserIdSet (upval)
+		-- upvalues: DataHydrationModule (upval), SignalsModule (upval), List (copy), Flags (upval), isSameUserIdSet (upval)
 		local GetResult = DataHydrationModule.Friends.FriendsStore.get()
 		
 		return SignalsModule.createComputed(function(p1)
-			-- upvalues: List (upval), GetResult (copy), config1 (upval)
-			local t = {}
+			-- upvalues: List (upval), GetResult (copy), Flags (upval)
+			local T = {}
 			
-			for _, value in List do
-				if GetResult.GetFriendshipStatus(value, config1).data(p1) == Enum.FriendStatus.Friend then
-					t[value] = true
+			for _, Value in List do
+				if GetResult.GetFriendshipStatus(Value, Flags).data(p1) == Enum.FriendStatus.Friend then
+					T[Value] = true
 				end
 			end
-			return t
+			return T
 		end, isSameUserIdSet)
 	end, { (table.concat(List, ",")) })))
 end
@@ -57,35 +60,35 @@ local function useUserIdsSeenSinceMount(SenderUserIds)
 	local UseRefResult1 = ReactModule.useRef({})
 	local Flag = false
 	
-	for _, senderUserId in SenderUserIds do
-		if not UseRefResult.current[senderUserId] then
-			UseRefResult.current[senderUserId] = true
+	for _, SenderUserId in SenderUserIds do
+		if not UseRefResult.current[SenderUserId] then
+			UseRefResult.current[SenderUserId] = true
 			Flag = true
 		end
 	end
 	if Flag then
-		local List = {}
+		local Current = {}
 		
 		for i in UseRefResult.current do
-			table.insert(List, i)
+			table.insert(Current, i)
 		end
-		table.sort(List)
-		UseRefResult1.current = List
+		table.sort(Current)
+		UseRefResult1.current = Current
 	end
 	return UseRefResult1.current
 end
 
 local function getSortedUserIds(List)
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
-		for _, value1 in value do
-			t[value1.userId] = true
+	for _, Value in List do
+		for _, Value1 in Value do
+			T[Value1.userId] = true
 		end
 	end
 	local List1 = {}
 	
-	for i in t do
+	for i in T do
 		table.insert(List1, i)
 	end
 	table.sort(List1)
@@ -94,33 +97,33 @@ local function getSortedUserIds(List)
 end
 
 local function keepShownItemsInPlace(List, FriendRequest, p1, FIntFriendsChatSuggestedUsersInServerCapModule)
-	local FIntFriendsChatSuggestedUsersInServerCapModule1 = FIntFriendsChatSuggestedUsersInServerCapModule or 1e999
-	local t = {}
+	local FIntFriendsChatSuggestedUsersInServerCapModule1 = FIntFriendsChatSuggestedUsersInServerCapModule or math.huge
+	local T = {}
 	
-	for _, value in List do
-		t[value.userId] = value
+	for _, Value in List do
+		T[Value.userId] = Value
 	end
 	local List1 = {}
-	local t1 = {}
+	local T1 = {}
 	local Count = 0
 	
-	for _, value1 in FriendRequest do
-		local Entry = t[value1.userId]
+	for _, Value1 in FriendRequest do
+		local Entry = T[Value1.userId]
 		
 		if Entry and Count < FIntFriendsChatSuggestedUsersInServerCapModule1 then
 			Count += 1
 			table.insert(List1, Entry)
-			t1[value1.userId] = true
-		elseif p1[value1.userId] then
-			table.insert(List1, value1)
-			t1[value1.userId] = true
+			T1[Value1.userId] = true
+		elseif p1[Value1.userId] then
+			table.insert(List1, Value1)
+			T1[Value1.userId] = true
 		end
 	end
-	for _, value2 in List do
+	for _, Value2 in List do
 		if FIntFriendsChatSuggestedUsersInServerCapModule1 <= Count then break end
-		if not t1[value2.userId] then
+		if not T1[Value2.userId] then
 			Count += 1
-			table.insert(List1, value2)
+			table.insert(List1, Value2)
 		end
 	end
 	return List1
@@ -129,8 +132,8 @@ end
 local function toSourceItems(UserIds)
 	local List = {}
 	
-	for _, userId in UserIds do
-		table.insert(List, { userId = userId })
+	for _, UserId in UserIds do
+		table.insert(List, { userId = UserId })
 	end
 	return List
 end
@@ -139,14 +142,14 @@ local function appendSuggestedUsers(List, p2, List1, Source)
 	-- upvalues: ConversationListTrailingItemsModule (copy)
 	local List2 = {}
 	
-	for _, value in List1 do
-		if not p2[value.userId] then
-			p2[value.userId] = true
-			table.insert(List2, value)
+	for _, Value in List1 do
+		if not p2[Value.userId] then
+			p2[Value.userId] = true
+			table.insert(List2, Value)
 			table.insert(List, ConversationListTrailingItemsModule.suggestedUser({
-				userId = value.userId,
+				userId = Value.userId,
 				source = Source,
-				request = value.request
+				request = Value.request
 			}))
 		end
 	end
@@ -154,8 +157,8 @@ local function appendSuggestedUsers(List, p2, List1, Source)
 end
 
 return function(p3)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), UseIsUnderFriendCountThresholdModule (copy), ReactModule (copy), UseFriendRequestSuggestionsModule (copy), FIntFriendsChatSuggestedUsersFriendRequestCapModule (copy), useUserIdsSeenSinceMount (copy), UseInServerSuggestionsModule (copy), toSourceItems (copy), useFriendUserIds (copy), getSortedUserIds (copy), Frozen (copy), ConversationListTrailingItemsModule (copy), appendSuggestedUsers (copy), keepShownItemsInPlace (copy), FIntFriendsChatSuggestedUsersInServerCapModule (copy)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	-- upvalues: UseLocalizationFunction (copy), Config (copy), UseIsUnderFriendCountThresholdModule (copy), ReactModule (copy), UseFriendRequestSuggestionsModule (copy), FIntFriendsChatSuggestedUsersFriendRequestCapModule (copy), useUserIdsSeenSinceMount (copy), UseInServerSuggestionsModule (copy), toSourceItems (copy), useFriendUserIds (copy), getSortedUserIds (copy), Frozen (copy), ConversationListTrailingItemsModule (copy), appendSuggestedUsers (copy), keepShownItemsInPlace (copy), FIntFriendsChatSuggestedUsersInServerCapModule (copy)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local UseIsUnderFriendCountThresholdModuleResult = UseIsUnderFriendCountThresholdModule()
 	local UseRefResult = ReactModule.useRef(false)
 	local Current = UseRefResult.current or UseIsUnderFriendCountThresholdModuleResult
@@ -183,28 +186,28 @@ return function(p3)
 			return { items = Frozen }
 		end
 		if NoCurrent then
-			local List = {
+			local SuggestedUserPlaceholderResults = {
 				ConversationListTrailingItemsModule.sectionHeader("suggestedUsers", SectionHeader)
 			}
-			table.insert(List, ConversationListTrailingItemsModule.suggestedUserPlaceholder(1))
-			table.insert(List, ConversationListTrailingItemsModule.suggestedUserPlaceholder(2))
+			table.insert(SuggestedUserPlaceholderResults, ConversationListTrailingItemsModule.suggestedUserPlaceholder(1))
+			table.insert(SuggestedUserPlaceholderResults, ConversationListTrailingItemsModule.suggestedUserPlaceholder(2))
 			
-			return { items = List }
+			return { items = SuggestedUserPlaceholderResults }
 		end
 		if IsLoading then
 			return { items = Frozen }
 		end
 		local Current = UseRefResult1.current
 		local Items = {}
-		local t = {}
-		local FriendRequest = appendSuggestedUsers(Items, t, keepShownItemsInPlace(UseFriendRequestSuggestionsModuleResult.items, Current.friendRequest, UseFriendUserIdsResult), "friendRequest")
+		local T = {}
+		local FriendRequest = appendSuggestedUsers(Items, T, keepShownItemsInPlace(UseFriendRequestSuggestionsModuleResult.items, Current.friendRequest, UseFriendUserIdsResult), "friendRequest")
 		
-		for _, value in UseUserIdsSeenSinceMountResult do
-			t[value] = true
+		for _, Value in UseUserIdsSeenSinceMountResult do
+			T[Value] = true
 		end
 		local Shown = {
 			friendRequest = FriendRequest,
-			inServer = appendSuggestedUsers(Items, t, keepShownItemsInPlace(UseMemoResult, Current.inServer, UseFriendUserIdsResult, FIntFriendsChatSuggestedUsersInServerCapModule), "inServer")
+			inServer = appendSuggestedUsers(Items, T, keepShownItemsInPlace(UseMemoResult, Current.inServer, UseFriendUserIdsResult, FIntFriendsChatSuggestedUsersInServerCapModule), "inServer")
 		}
 		
 		if #Items == 0 then
@@ -233,8 +236,8 @@ return function(p3)
 	local Items = UseMemoResult1.items
 	local HasNewFriend = false
 	
-	for _, item in Items do
-		if item.kind == "suggestedUser" and UseFriendUserIdsResult[item.userId] then
+	for _, Item in Items do
+		if Item.kind == "suggestedUser" and UseFriendUserIdsResult[Item.userId] then
 			HasNewFriend = true
 			break
 		end

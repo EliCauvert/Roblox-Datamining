@@ -1,4 +1,7 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
@@ -10,31 +13,28 @@ local TileOverflowMenuItems = require(GameTile.GameTileConstants).TileOverflowMe
 local IconName = FoundationModule.Enums.IconName
 local UseLastInputFunction = ResponsiveModule.useLastInput
 
-local function _(p1): number
+local function countAvailableActions(AvailableMenuItems): number --[[ Line: 18 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: TileOverflowMenuItems (copy)
 	local Count = 0
 	
-	for _, tileOverflowMenuItem in TileOverflowMenuItems do
-		if p1[tileOverflowMenuItem] then
+	for _, TileOverflowMenuItem in TileOverflowMenuItems do
+		if AvailableMenuItems[TileOverflowMenuItem] then
 			Count += 1
 		end
 	end
 	return Count
 end
 
-return function(p2)
-	-- upvalues: UseLastInputFunction (copy), TileOverflowMenuItems (copy), ResponsiveModule (copy), ReactModule (copy), GameTileDirectActionModule (copy), CryoModule (copy), IconName (copy), GameTileOverflowMenuModule (copy)
+return function(p1)
+	-- upvalues: UseLastInputFunction (copy), TileOverflowMenuItems (copy), ResponsiveModule (copy), ReactModule (copy), GameTileDirectActionModule (copy), CryoModule (copy), IconName (copy), GameTileOverflowMenuModule (copy), countAvailableActions (copy)
 	local UseLastInputResult = UseLastInputFunction()
-	local AvailableMenuItems = p2.availableMenuItems
-	local Count = 0
-	
-	for _, tileOverflowMenuItem in TileOverflowMenuItems do
-		if AvailableMenuItems[tileOverflowMenuItem] then
-			Count += 1
-		end
+	local AvailableMenuItems = p1.availableMenuItems
+	if UseLastInputResult == ResponsiveModule.Input.Pointer and not p1.menuOpen and countAvailableActions(AvailableMenuItems) == 1 and p1.availableMenuItems[TileOverflowMenuItems.NotInterested] then
+		return ReactModule.createElement(GameTileDirectActionModule, CryoModule.Dictionary.join(p1, {
+			actionId = TileOverflowMenuItems.NotInterested,
+			iconOverride = { name = IconName.X }
+		}))
+	else
+		return ReactModule.createElement(GameTileOverflowMenuModule, p1)
 	end
-	return if UseLastInputResult == ResponsiveModule.Input.Pointer and not p2.menuOpen and Count == 1 and p2.availableMenuItems[TileOverflowMenuItems.NotInterested] then ReactModule.createElement(GameTileDirectActionModule, CryoModule.Dictionary.join(p2, {
-		actionId = TileOverflowMenuItems.NotInterested,
-		iconOverride = { name = IconName.X }
-	})) else ReactModule.createElement(GameTileOverflowMenuModule, p2)
 end

@@ -1,22 +1,26 @@
-﻿local InlineRichText = script:FindFirstAncestor("InlineRichText")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local InlineRichText = script:FindFirstAncestor("InlineRichText")
+local Parent = InlineRichText.Parent
 local _ = require(InlineRichText.Types)
 local NodeTypeModule = require(InlineRichText.Enums.NodeType)
 local NewResult = require(InlineRichText.Logger):new(script.Name)
-local CryoModule = require(InlineRichText.Parent.Cryo)
+local CryoModule = require(Parent.Cryo)
 local NodeConfigModule = require(InlineRichText.NodeConfig)
-local NodeStackModule = {}
-NodeStackModule.__index = NodeStackModule
+local Module = {}
+Module.__index = Module
 
-function NodeStackModule.new()
-	-- upvalues: NodeStackModule (copy)
-	local self = setmetatable({}, NodeStackModule)
-	self.__stack = {}
-	self.__index = 1
+function Module.new()
+	-- upvalues: Module (copy)
+	local Meta = setmetatable({}, Module)
+	Meta.__stack = {}
+	Meta.__index = 1
 	
-	return self
+	return Meta
 end
 
-function NodeStackModule:push(Default)
+function Module:push(Default)
 	-- upvalues: NodeConfigModule (copy), NewResult (copy), NodeTypeModule (copy), CryoModule (copy)
 	if not NodeConfigModule.getByNode(Default) then
 		return {}, false
@@ -71,7 +75,7 @@ function NodeStackModule:push(Default)
 	end
 end
 
-function NodeStackModule:pushDefault(DefaultParent)
+function Module:pushDefault(DefaultParent)
 	-- upvalues: NodeConfigModule (copy), NewResult (copy)
 	local ByType = NodeConfigModule.getByType(DefaultParent)
 	
@@ -84,7 +88,7 @@ function NodeStackModule:pushDefault(DefaultParent)
 	end
 end
 
-function NodeStackModule:findAndClose(Name)
+function Module:findAndClose(Name)
 	-- upvalues: NewResult (copy)
 	if not self:__has(Name) then
 		return {}, false
@@ -109,7 +113,7 @@ function NodeStackModule:findAndClose(Name)
 	return CloseTopAndReduceResults, Flag
 end
 
-function NodeStackModule:buildRoot()
+function Module:buildRoot()
 	-- upvalues: NewResult (copy), NodeTypeModule (copy)
 	while self:__canCloseTop() do
 		if self:__closeTopAndReduce() then continue end
@@ -134,19 +138,20 @@ function NodeStackModule:buildRoot()
 	}
 end
 
-function NodeStackModule:peek()
+function Module:peek()
 	return self.__stack[#self.__stack]
 end
 
-function NodeStackModule:__push(p1)
+function Module:__push(p1)
 	-- upvalues: CryoModule (copy)
-	table.insert(self.__stack, (CryoModule.Dictionary.join(p1, { index = self.__index })))
+	local JoinResult = CryoModule.Dictionary.join(p1, { index = self.__index })
+	table.insert(self.__stack, JoinResult)
 	self.__index += 1
 	
 	return nil
 end
 
-function NodeStackModule:__closeTopAndReduce()
+function Module:__closeTopAndReduce()
 	-- upvalues: NewResult (copy), CryoModule (copy)
 	local StackEntry = self.__stack[#self.__stack]
 	local StackEntry1 = self.__stack[#self.__stack - 1]
@@ -173,11 +178,11 @@ function NodeStackModule:__closeTopAndReduce()
 	end
 end
 
-function NodeStackModule:__canCloseTop(): boolean
+function Module:__canCloseTop(): boolean
 	return #self.__stack > 1
 end
 
-function NodeStackModule:__has(Name): boolean
+function Module:__has(Name): boolean
 	-- upvalues: CryoModule (copy)
 	return CryoModule.List.findWhere(self.__stack, function(p1): boolean
 		-- upvalues: Name (copy)
@@ -185,4 +190,4 @@ function NodeStackModule:__has(Name): boolean
 	end) ~= nil
 end
 
-return NodeStackModule
+return Module

@@ -1,12 +1,16 @@
-﻿local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
 local Parent = AvatarExperienceControlBar.Parent
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local RoactGamepadModule = require(Parent.RoactGamepad)
-local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
+local UseTokensFunction = FoundationModule.Hooks.useTokens
 local DebounceFunction = require(Parent.AvatarExperienceCommon).Utils.debounce
 local FFlagAXFixVRControlBarFlicker = require(Parent.AvatarExperienceFlags).FFlagAXFixVRControlBarFlicker
 local _ = require(AvatarExperienceControlBar.ControlBarTypes)
-local config = {
+local Set = {
 	[Enum.KeyCode.Up] = true,
 	[Enum.KeyCode.Down] = true,
 	[Enum.KeyCode.Left] = true,
@@ -19,7 +23,7 @@ local config = {
 }
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), RoactGamepadModule (copy), DebounceFunction (copy), config (copy), FFlagAXFixVRControlBarFlicker (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), RoactGamepadModule (copy), DebounceFunction (copy), Set (copy), FFlagAXFixVRControlBarFlicker (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseRefResult = ReactModule.useRef(false)
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -28,18 +32,18 @@ return function(Frame)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: Frame (copy), UseRefCacheResult (copy)
 		local List = {}
-		local t = {}
+		local T = {}
 		
 		if Frame.config then
-			for _, value in Frame.config do
-				if value.children then
-					t[value.id] = value.children
+			for _, Value in Frame.config do
+				if Value.children then
+					T[Value.id] = Value.children
 				end
-				value.ref = UseRefCacheResult[value.id]
-				table.insert(List, value)
+				Value.ref = UseRefCacheResult[Value.id]
+				table.insert(List, Value)
 			end
 		end
-		return List, t
+		return List, T
 	end, { Frame.config })
 	local UseResultResult, UseResultResult2 = UseResult()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(UseResultResult)
@@ -97,8 +101,8 @@ return function(Frame)
 			UseResult1()
 		end, {}),
 		onInputEnded = ReactModule.useCallback(function(Input)
-			-- upvalues: UseStateResult3 (copy), UseRefResult (copy), config (upval), UseStateResult2_2 (copy), FFlagAXFixVRControlBarFlicker (upval)
-			if UseStateResult3 ~= "" and not UseRefResult.current and not config[Input.KeyCode] then
+			-- upvalues: UseStateResult3 (copy), UseRefResult (copy), Set (upval), UseStateResult2_2 (copy), FFlagAXFixVRControlBarFlicker (upval)
+			if UseStateResult3 ~= "" and not UseRefResult.current and not Set[Input.KeyCode] then
 				UseStateResult2_2("")
 			end
 			if not FFlagAXFixVRControlBarFlicker then

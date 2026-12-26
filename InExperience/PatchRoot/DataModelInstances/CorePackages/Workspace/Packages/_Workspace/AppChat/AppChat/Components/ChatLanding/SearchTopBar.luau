@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local SocialLibrariesModule = require(AppChat.SocialLibraries)
 local RoactModule = require(Parent.Roact)
@@ -22,7 +25,7 @@ local CursorKind = UIBloxModule.App.SelectionImage.CursorKind
 local CallbackInputBox = SocialLibrariesModule.Components.CallbackInputBox
 local IconsCommonSearch = Images["icons/common/search"]
 local IconsActionsEditClearSmall = Images["icons/actions/edit/clear_small"]
-local config = {
+local Data = {
 	Image = Images["squircles/fill"],
 	SliceCenter = Rect.new(8, 8, 9, 9)
 }
@@ -84,7 +87,7 @@ function SearchTopBar.willUnmount(p1)
 end
 
 function SearchTopBar.render(p1)
-	-- upvalues: UIBloxModule (copy), RoactModule (copy), TextButton (copy), WithSelectionCursorProviderFunction (copy), FoundationModule (copy), CursorKind (copy), ImageSetLabel (copy), config (copy), IconSize (copy), IconsCommonSearch (copy), CallbackInputBox (copy), IconsActionsEditClearSmall (copy)
+	-- upvalues: UIBloxModule (copy), RoactModule (copy), TextButton (copy), WithSelectionCursorProviderFunction (copy), FoundationModule (copy), CursorKind (copy), ImageSetLabel (copy), Data (copy), IconSize (copy), IconsCommonSearch (copy), CallbackInputBox (copy), IconsActionsEditClearSmall (copy)
 	local function TextChangedCallback(p2)
 		-- upvalues: p1 (copy)
 		if (not p2 or #p2 <= 0) and p1.focusNavigationService and p1.inputBoxRef.current then
@@ -101,11 +104,17 @@ function SearchTopBar.render(p1)
 	end
 	
 	return UIBloxModule.Style.withStyle(function(p2)
-		-- upvalues: p1 (copy), RoactModule (upval), TextButton (upval), WithSelectionCursorProviderFunction (upval), FoundationModule (upval), CursorKind (upval), ImageSetLabel (upval), config (upval), IconSize (upval), IconsCommonSearch (upval), CallbackInputBox (upval), IconsActionsEditClearSmall (upval), TextChangedCallback (copy)
+		-- upvalues: p1 (copy), RoactModule (upval), TextButton (upval), WithSelectionCursorProviderFunction (upval), FoundationModule (upval), CursorKind (upval), ImageSetLabel (upval), Data (upval), IconSize (upval), IconsCommonSearch (upval), CallbackInputBox (upval), IconsActionsEditClearSmall (upval), TextChangedCallback (copy)
 		local CancelText = p1.props.cancelText
 		local Header2 = p2.Font.Header2
 		local TextWidth = p1.getTextWidth(CancelText, Header2.Font, p2.Font.BaseSize * Header2.RelativeSize)
-		local _UDim2: UDim2 = if p1.props.shouldShowCancel then UDim2.new(1, -TextWidth - 12, 1, 0) else UDim2.new(1, 0, 1, 0)
+		local Left = Enum.HorizontalAlignment.Left
+		local _UDim = UDim.new(0, 4)
+		local _UDim2 = UDim2.new(1, 0, 1, 0)
+		
+		if p1.props.shouldShowCancel then
+			_UDim2 = UDim2.new(1, -TextWidth - 12, 1, 0)
+		end
 		local ScaledBaseSize = p2.Font.BaseSize * p2.Font.Body.RelativeSize
 		
 		return RoactModule.createElement("Frame", {
@@ -118,10 +127,10 @@ function SearchTopBar.render(p1)
 		}, {
 			layout = RoactModule.createElement("UIListLayout", {
 				VerticalAlignment = Enum.VerticalAlignment.Center,
-				HorizontalAlignment = Enum.HorizontalAlignment.Left,
+				HorizontalAlignment = Left,
 				FillDirection = Enum.FillDirection.Horizontal,
 				SortOrder = Enum.SortOrder.LayoutOrder,
-				Padding = UDim.new(0, 4)
+				Padding = _UDim
 			}),
 			padding = RoactModule.createElement("UIPadding", {
 				PaddingTop = UDim.new(0, p1.props.filterBoxPaddingTop),
@@ -135,7 +144,7 @@ function SearchTopBar.render(p1)
 				onActivated = p1.props.cancelCallback
 			}) else nil,
 			filterBoxContainer = WithSelectionCursorProviderFunction(function(Callback)
-				-- upvalues: RoactModule (upval), FoundationModule (upval), _UDim2 (ref), CursorKind (upval), p1 (upval), ImageSetLabel (upval), config (upval), p2 (copy), IconSize (upval), IconsCommonSearch (upval), CallbackInputBox (upval), ScaledBaseSize (copy), IconsActionsEditClearSmall (upval), TextChangedCallback (upval)
+				-- upvalues: RoactModule (upval), FoundationModule (upval), _UDim2 (ref), CursorKind (upval), p1 (upval), ImageSetLabel (upval), Data (upval), p2 (copy), IconSize (upval), IconsCommonSearch (upval), CallbackInputBox (upval), ScaledBaseSize (copy), IconsActionsEditClearSmall (upval), TextChangedCallback (upval)
 				return RoactModule.createElement(FoundationModule.View, {
 					LayoutOrder = 1,
 					Size = _UDim2,
@@ -151,11 +160,11 @@ function SearchTopBar.render(p1)
 						BorderSizePixel = 0,
 						Selectable = false,
 						Size = UDim2.fromScale(1, 1),
-						Image = config.Image,
+						Image = Data.Image,
 						ImageColor3 = p2.Theme.UIDefault.Color,
 						ImageTransparency = p2.Theme.UIDefault.Transparency,
 						ScaleType = Enum.ScaleType.Slice,
-						SliceCenter = config.SliceCenter
+						SliceCenter = Data.SliceCenter
 					}, {
 						layout = RoactModule.createElement("UIListLayout", {
 							VerticalAlignment = Enum.VerticalAlignment.Center,
@@ -213,11 +222,12 @@ end
 function FocusableSearchTopBar(p1)
 	-- upvalues: ReactModule (copy), FocusNavigationService (copy), CoreGui (copy), ReactFocusNavigationModule (copy), FocusNavigationEventNameEnum (copy), RoactModule (copy), SearchTopBar (copy), CryoModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
+	local UseRefResult1 = ReactModule.useRef(nil)
 	local NewFocusNavigationService = FocusNavigationService.new(CoreGui)
 	local CancelCallbackFunction = p1.cancelCallback
 	
 	return RoactModule.createElement(SearchTopBar, CryoModule.Dictionary.join({
-		inputBoxRef = ReactModule.useRef(nil),
+		inputBoxRef = UseRefResult1,
 		containerRef = UseRefResult,
 		focusNavigationEventHandlerRef = ReactFocusNavigationModule.useEventHandler(FocusNavigationEventNameEnum.NavigateBack, function(p2)
 			-- upvalues: NewFocusNavigationService (copy), UseRefResult (copy), CancelCallbackFunction (copy)

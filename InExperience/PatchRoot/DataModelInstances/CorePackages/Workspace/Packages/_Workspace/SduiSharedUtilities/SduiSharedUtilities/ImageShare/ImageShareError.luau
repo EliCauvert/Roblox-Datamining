@@ -1,11 +1,14 @@
-﻿local Frozen = table.freeze({
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Frozen = table.freeze({
 	Cancelled = "Cancelled",
 	AlreadyInProgress = "AlreadyInProgress",
 	NoHost = "NoHost",
 	RenderTimeout = "RenderTimeout",
 	CaptureError = "CaptureError"
 })
-local config = {
+local Metatable = {
 	__tostring = function(p1)
 		return p1.message
 	end
@@ -14,8 +17,8 @@ local config = {
 return {
 	Reason = Frozen,
 	new = function(Reason, Message)
-		-- upvalues: config (copy)
-		return (setmetatable({ reason = Reason, message = Message }, config))
+		-- upvalues: Metatable (copy)
+		return (setmetatable({ reason = Reason, message = Message }, Metatable))
 	end,
 	getReason = function(p1)
 		-- upvalues: Frozen (copy)

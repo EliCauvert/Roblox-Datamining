@@ -1,9 +1,12 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.Extension)
 local StrikethroughDelimiterProcessorModule = require(CommonMark.ext.gfm.strikethrough.internal.StrikethroughDelimiterProcessor)
-local StrikethroughExtensionModule = {}
 local Module = {}
-Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
 local function new(p1)
 	-- upvalues: StrikethroughDelimiterProcessorModule (copy), CommonMark (copy)
@@ -27,32 +30,32 @@ local function new(p1)
 	}
 end
 
-function StrikethroughExtensionModule.create()
-	-- upvalues: StrikethroughExtensionModule (copy)
-	return StrikethroughExtensionModule.builder():build()
-end
-
-function StrikethroughExtensionModule.builder()
+function Module.create()
 	-- upvalues: Module (copy)
-	return Module.new()
+	return Module.builder():build()
 end
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({ _requireTwoTildes = false }, Module))
+function Module.builder()
+	-- upvalues: Module1 (copy)
+	return Module1.new()
 end
 
-function Module:requireTwoTildes(_requireTwoTildes)
+function Module1.new()
+	-- upvalues: Module1 (copy)
+	return (setmetatable({ _requireTwoTildes = false }, Module1))
+end
+
+function Module1:requireTwoTildes(_requireTwoTildes)
 	self._requireTwoTildes = _requireTwoTildes
 	
 	return self
 end
 
-function Module.build(p1)
+function Module1.build(p1)
 	-- upvalues: new (copy)
 	return (new(p1))
 end
 
-StrikethroughExtensionModule.Builder = Module
+Module.Builder = Module1
 
-return StrikethroughExtensionModule
+return Module

@@ -1,8 +1,12 @@
-﻿local HttpService = game:GetService("HttpService")
-local HttpClientModule = require(script:FindFirstAncestor("DataHydration").Parent.HttpClient)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("DataHydration").Parent
+local HttpService = game:GetService("HttpService")
+local HttpClientModule = require(Parent.HttpClient)
 local _ = require(script.Parent.ExperienceGuidelinesStoreTypes)
 
-local function _(p1)
+local function bodyOf(p1) --[[ Line: 58 | Recovered 1 call inlined by the compiler ]]
 	local Body = p1.body
 	assert(typeof(Body) == "string", "rating display mock expects a JSON string body")
 	
@@ -60,8 +64,8 @@ return {
 		contentMaturity = { creatorOverrides = "" }
 	},
 	createRatingDisplayMockNetwork = function(p1)
-		-- upvalues: HttpService (copy), HttpClientModule (copy)
-		local function _(UniverseId)
+		-- upvalues: HttpService (copy), HttpClientModule (copy), bodyOf (copy)
+		local function ratingFor(UniverseId) --[[ Line: 68 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: p1 (copy)
 			local Tbl = p1[UniverseId]
 			
@@ -80,24 +84,14 @@ return {
 				{
 					pattern = "/v2beta1/batch-rating-display",
 					respond = function(p2)
-						-- upvalues: HttpService (upval), p1 (copy)
+						-- upvalues: HttpService (upval), p1 (copy), ratingFor (copy), bodyOf (upval)
 						local DisplayRating = {}
-						local Body = p2.body
-						assert(typeof(Body) == "string", "rating display mock expects a JSON string body")
+						local BodyOfResult = bodyOf(p2)
 						
-						for _, universeId in HttpService:JSONDecode(Body).universeIds do
-							local Tbl = p1[universeId]
-							local v1 = nil
-							
-							if Tbl == nil then
-								v1 = nil
-							else
-								local Copy = table.clone(Tbl)
-								Copy.universeId = universeId
-								v1 = Copy
-							end
-							if v1 then
-								table.insert(DisplayRating, v1)
+						for _, UniverseId in HttpService:JSONDecode(BodyOfResult).universeIds do
+							local RatingForResult = ratingFor(UniverseId)
+							if RatingForResult then
+								table.insert(DisplayRating, RatingForResult)
 							end
 						end
 						return { displayRating = DisplayRating }

@@ -1,4 +1,7 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local Url = require(Parent.Http).Url
 local _ = require(Parent.LuauPolyfill)
@@ -12,14 +15,15 @@ local FFlagAXPassScreenSizeToWidgetApi = require(Parent.AvatarExperienceFlags).F
 
 return function(Callback, RequestId, Context, p1)
 	-- upvalues: Url (copy), FFlagAXPassScreenSizeToWidgetApi (copy), WidgetListBreakPointSizeMapModule (copy), MakeAXResponseHandlerModule (copy), NormalizeWidgetListInfoResponseToWidgetListInfoModule (copy), ConstantsModule (copy)
-	local GET, GET2 = Callback(`{Url.APIS_URL}marketplace-widgets/v1/widgets?{Url:makeQueryString({
+	local QueryString = Url:makeQueryString({
 		requestId = RequestId,
 		context = Context,
 		screenSize = if FFlagAXPassScreenSizeToWidgetApi and p1 then WidgetListBreakPointSizeMapModule[p1] else nil
-	})}`, "GET")
+	})
+	local Get, Get2 = Callback(`{Url.APIS_URL}marketplace-widgets/v1/widgets?{QueryString}`, "GET")
 	
-	return MakeAXResponseHandlerModule(GET, NormalizeWidgetListInfoResponseToWidgetListInfoModule, {
+	return MakeAXResponseHandlerModule(Get, NormalizeWidgetListInfoResponseToWidgetListInfoModule, {
 		modelMismatchCounter = ConstantsModule.FETCH_WIDGET_INFO_MODEL_MISMATCH_COUNTER_NAME,
 		latencyCounter = ConstantsModule.FETCH_WIDGET_INFO_LATENCY_COUNTER_NAME
-	}), GET2
+	}), Get2
 end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local NavigationModule = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
 local PlayWithRewardComponentModule = require(Parent.PlayWithRewardComponent)
@@ -40,21 +43,23 @@ return ReactModule.memo(function(p1)
 		-- upvalues: ConfigKey (copy), NoPlayWithRewardData1 (copy), GetSduiClientPageScopeFunction (upval)
 		if ConfigKey and NoPlayWithRewardData1 then
 			GetSduiClientPageScopeFunction(ConfigKey).set("filterPlayWithReward", true)
-			
-			return
 		end
 	end, { ConfigKey, NoPlayWithRewardData1 })
 	
-	return if PlayWithRewardData1 then ReactModule.createElement(PlayWithRewardComponent, {
-		universeId = p1.universeId,
-		placeId = p1.placeId,
-		placeIdOverride = p1.placeIdOverride,
-		experienceJoinData = p1.experienceJoinData,
-		flowId = PlayWithRewardData.flowId,
-		fetchedUniverseId = PlayWithRewardData.universeId,
-		isAdDataExpected = PlayWithRewardData.isAdDataExpected,
-		playWithRewardAdData = PlayWithRewardData.adData,
-		useLargerStyles = p1.useLargerStyles,
-		layoutOrder = p1.layoutOrder
-	}) else nil
+	if PlayWithRewardData1 then
+		return ReactModule.createElement(PlayWithRewardComponent, {
+			universeId = p1.universeId,
+			placeId = p1.placeId,
+			placeIdOverride = p1.placeIdOverride,
+			experienceJoinData = p1.experienceJoinData,
+			flowId = PlayWithRewardData.flowId,
+			fetchedUniverseId = PlayWithRewardData.universeId,
+			isAdDataExpected = PlayWithRewardData.isAdDataExpected,
+			playWithRewardAdData = PlayWithRewardData.adData,
+			useLargerStyles = p1.useLargerStyles,
+			layoutOrder = p1.layoutOrder
+		})
+	else
+		return nil
+	end
 end)

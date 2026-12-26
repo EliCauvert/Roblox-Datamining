@@ -1,4 +1,7 @@
-﻿local Signal, Signal2 = require(script:FindFirstAncestor("DataHydration").Parent.Signals).createSignal(nil)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Signal, Signal2 = require(script:FindFirstAncestor("DataHydration").Parent.Signals).createSignal(nil)
 
 local function updateOpenChat(ChatOpenId, UniverseId, SessionId)
 	-- upvalues: Signal (copy), Signal2 (copy)

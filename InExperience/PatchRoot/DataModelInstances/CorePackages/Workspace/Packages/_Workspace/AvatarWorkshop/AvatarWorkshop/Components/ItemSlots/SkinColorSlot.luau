@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -6,14 +9,14 @@ local _Color3 = Color3.new(1, 1, 1)
 
 local function deduplicateColors(SkinColors)
 	local List = {}
-	local t = {}
+	local T = {}
 	
-	for _, skinColor in SkinColors do
-		local Text = tostring(skinColor)
+	for _, SkinColor in SkinColors do
+		local Text = tostring(SkinColor)
 		
-		if not t[Text] then
-			table.insert(List, skinColor)
-			t[Text] = true
+		if not T[Text] then
+			table.insert(List, SkinColor)
+			T[Text] = true
 		end
 	end
 	return List
@@ -21,13 +24,13 @@ end
 
 local function generateColorSequence(UseMemoResult): ColorSequence
 	local CountUseMemoResult = #UseMemoResult
-	local v1 = 1 / (CountUseMemoResult - 1 + 1.6)
-	local ColorSequenceKeypoints = {}
+	local A = 1 / (CountUseMemoResult - 1 + 1.6)
+	local Keypoints = {}
 	
-	for i, value in UseMemoResult do
-		table.insert(ColorSequenceKeypoints, ColorSequenceKeypoint.new(if i == 1 then 0 elseif i == CountUseMemoResult then 1 else (i - 1 + 0.8) * v1, value))
+	for i, Value in UseMemoResult do
+		table.insert(Keypoints, ColorSequenceKeypoint.new(if i == 1 then 0 elseif i == CountUseMemoResult then 1 else (i - 1 + 0.8) * A, Value))
 	end
-	return ColorSequence.new(ColorSequenceKeypoints)
+	return ColorSequence.new(Keypoints)
 end
 
 return function(p1)
@@ -42,18 +45,22 @@ return function(p1)
 		return if #UseMemoResult > 1 then generateColorSequence(UseMemoResult) else nil
 	end, { UseMemoResult })
 	
-	return if #UseMemoResult == 0 then nil else ReactModule.createElement(FoundationModule.View, {
-		tag = "position-center-center anchor-center-center radius-circle",
-		Size = UDim2.fromScale(0.4, 0.4),
-		backgroundStyle = {
-			Transparency = 0,
-			Color3 = if UseMemoResult1 then _Color3 else UseMemoResult[1]
-		},
-		stroke = {
-			Thickness = 2,
-			Color = UseTokensResult.Color.System.Contrast.Color3
-		}
-	}, {
-		Gradient = if UseMemoResult1 then ReactModule.createElement("UIGradient", { Rotation = 45, Color = UseMemoResult1 }) else nil
-	})
+	if #UseMemoResult == 0 then
+		return nil
+	else
+		return ReactModule.createElement(FoundationModule.View, {
+			tag = "position-center-center anchor-center-center radius-circle",
+			Size = UDim2.fromScale(0.4, 0.4),
+			backgroundStyle = {
+				Transparency = 0,
+				Color3 = if UseMemoResult1 then _Color3 else UseMemoResult[1]
+			},
+			stroke = {
+				Thickness = 2,
+				Color = UseTokensResult.Color.System.Contrast.Color3
+			}
+		}, {
+			Gradient = if UseMemoResult1 then ReactModule.createElement("UIGradient", { Rotation = 45, Color = UseMemoResult1 }) else nil
+		})
+	end
 end

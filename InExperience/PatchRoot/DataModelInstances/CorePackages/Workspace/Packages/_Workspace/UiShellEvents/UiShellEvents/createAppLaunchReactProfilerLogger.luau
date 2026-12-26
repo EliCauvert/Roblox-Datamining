@@ -1,4 +1,7 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local Parent = script.Parent.Parent
 local _ = require(Parent.AppCommonLib)
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
@@ -7,41 +10,41 @@ local SupportTerminalMilestoneInReactProfilerLogger = game:DefineFastFlag("Suppo
 local AppLaunchReactProfilerLoggerCollectionTimeoutSec = game:DefineFastInt("AppLaunchReactProfilerLoggerCollectionTimeoutSec", 30)
 local SupportedAppLaunchMilestonesForReactProfilerLogger = game:DefineFastString("SupportedAppLaunchMilestonesForReactProfilerLogger", "lua_app_starter_script_requires_end,fetch_homepage_data_begin,fetch_homepage_data_end,home_page_interactive")
 
-local function _()
+local function getSupportedMilestones()
 	-- upvalues: SupportedAppLaunchMilestonesForReactProfilerLogger (copy)
-	local t = {}
+	local T = {}
 	
-	for _, value in SupportedAppLaunchMilestonesForReactProfilerLogger:split(",") do
-		t[value] = true
+	for _, Value in SupportedAppLaunchMilestonesForReactProfilerLogger:split(",") do
+		T[Value] = true
 	end
-	return t
+	return T
 end
 
-local config = {
+local Config = {
 	eventName = "AppLaunchReactProfilerUpdateCount",
 	throttlingPercentage = 0,
 	backends = { "RobloxTelemetryStat" },
 	lastUpdated = { 2025, 2, 25 }
 }
-local config1 = {
+local Config1 = {
 	eventName = "AppLaunchReactProfilerRenderDuration",
 	throttlingPercentage = 0,
 	backends = { "RobloxTelemetryStat" },
 	lastUpdated = { 2025, 2, 25 }
 }
-local config2 = {
+local Config2 = {
 	eventName = "AppLaunchReactProfilerCommitDuration",
 	throttlingPercentage = 0,
 	backends = { "RobloxTelemetryStat" },
 	lastUpdated = { 2025, 2, 25 }
 }
-local config3 = {
+local Config3 = {
 	eventName = "AppLaunchReactProfilerExclusiveRenderDuration",
 	throttlingPercentage = 0,
 	backends = { "RobloxTelemetryStat" },
 	lastUpdated = { 2025, 2, 25 }
 }
-local config4 = {
+local Config4 = {
 	eventName = "AppLaunchReactProfilerExclusiveCommitDuration",
 	throttlingPercentage = 0,
 	backends = { "RobloxTelemetryStat" },
@@ -49,34 +52,34 @@ local config4 = {
 }
 
 local function logProfilerData(List)
-	-- upvalues: TelemetryService (copy), config (copy), config1 (copy), config2 (copy), config3 (copy), config4 (copy)
+	-- upvalues: TelemetryService (copy), Config (copy), Config1 (copy), Config2 (copy), Config3 (copy), Config4 (copy)
 	if next(List) == nil then return end
 	for _, ProfilerData in List do
-		TelemetryService:LogStat(config, {
+		TelemetryService:LogStat(Config, {
 			customFields = {
 				profilerId = ProfilerData.profilerId,
 				milestoneName = ProfilerData.milestoneName
 			}
 		}, ProfilerData.updateCount)
-		TelemetryService:LogStat(config1, {
+		TelemetryService:LogStat(Config1, {
 			customFields = {
 				profilerId = ProfilerData.profilerId,
 				milestoneName = ProfilerData.milestoneName
 			}
 		}, ProfilerData.renderDuration)
-		TelemetryService:LogStat(config2, {
+		TelemetryService:LogStat(Config2, {
 			customFields = {
 				profilerId = ProfilerData.profilerId,
 				milestoneName = ProfilerData.milestoneName
 			}
 		}, ProfilerData.commitDuration)
-		TelemetryService:LogStat(config3, {
+		TelemetryService:LogStat(Config3, {
 			customFields = {
 				profilerId = ProfilerData.profilerId,
 				milestoneName = ProfilerData.milestoneName
 			}
 		}, ProfilerData.exclusiveRenderDuration)
-		TelemetryService:LogStat(config4, {
+		TelemetryService:LogStat(Config4, {
 			customFields = {
 				profilerId = ProfilerData.profilerId,
 				milestoneName = ProfilerData.milestoneName
@@ -85,7 +88,7 @@ local function logProfilerData(List)
 	end
 end
 
-local _ = function(ProfilerId, MilestoneName)
+local function createProfilerData(ProfilerId, MilestoneName)
 	return {
 		updateCount = 0,
 		renderDuration = 0,
@@ -97,7 +100,7 @@ local _ = function(ProfilerId, MilestoneName)
 	}
 end
 
-local _ = function(ProfilerData, p1)
+local function updateProfilerData(ProfilerData, p1) --[[ Line: 133 | Recovered 2 calls inlined by the compiler ]]
 	ProfilerData.updateCount += 1
 	ProfilerData.renderDuration += p1.render.duration
 	ProfilerData.commitDuration += p1.commit.duration
@@ -106,22 +109,22 @@ local _ = function(ProfilerData, p1)
 end
 
 return function(p1, EventName)
-	-- upvalues: IsReactProfilingEnabled (copy), SupportTerminalMilestoneInReactProfilerLogger (copy), SupportedAppLaunchMilestonesForReactProfilerLogger (copy), LoggingProtocolModule (copy), AppLaunchReactProfilerLoggerCollectionTimeoutSec (copy), logProfilerData (copy)
+	-- upvalues: IsReactProfilingEnabled (copy), SupportTerminalMilestoneInReactProfilerLogger (copy), SupportedAppLaunchMilestonesForReactProfilerLogger (copy), LoggingProtocolModule (copy), AppLaunchReactProfilerLoggerCollectionTimeoutSec (copy), logProfilerData (copy), updateProfilerData (copy)
 	if not IsReactProfilingEnabled then return end
-	local t = {}
+	local T = {}
 	local List = {}
 	
 	local function correlateProfilerData()
-		-- upvalues: t (ref), List (ref)
+		-- upvalues: T (ref), List (ref), updateProfilerData (upval)
 		local List1 = {}
 		
-		for ProfilerId, value in t do
-			local Count = #value
+		for ProfilerId, Value in T do
+			local Count = #Value
 			local CountList = #List
-			local Count1 = 1
-			local Count2 = 1
-			local ProfilerData = nil
-			local config = {
+			local Index = 1
+			local Index1 = 1
+			local v1 = nil
+			local Data = {
 				milestoneName = "aggregate",
 				updateCount = 0,
 				renderDuration = 0,
@@ -130,75 +133,61 @@ return function(p1, EventName)
 				exclusiveCommitDuration = 0,
 				profilerId = ProfilerId
 			}
-			while Count1 <= Count and Count2 <= CountList do
-				local Entry = value[Count1]
-				local Entry1 = List[Count2]
+			while Index <= Count and Index1 <= CountList do
+				local Entry = Value[Index]
+				local Item = List[Index1]
 				
-				if ProfilerData == nil then
-					ProfilerData = {
+				if v1 == nil then
+					v1 = {
 						updateCount = 0,
 						renderDuration = 0,
 						commitDuration = 0,
 						exclusiveRenderDuration = 0,
 						exclusiveCommitDuration = 0,
 						profilerId = ProfilerId,
-						milestoneName = Entry1.eventName
+						milestoneName = Item.eventName
 					}
 				end
-				if Entry.render.startTime < Entry1.eventTime then
-					ProfilerData.updateCount += 1
-					ProfilerData.renderDuration += Entry.render.duration
-					ProfilerData.commitDuration += Entry.commit.duration
-					ProfilerData.exclusiveRenderDuration += Entry.render.exclusiveDuration
-					ProfilerData.exclusiveCommitDuration += Entry.commit.exclusiveDuration
-					config.updateCount += 1
-					config.renderDuration += Entry.render.duration
-					config.commitDuration += Entry.commit.duration
-					config.exclusiveRenderDuration += Entry.render.exclusiveDuration
-					config.exclusiveCommitDuration += Entry.commit.exclusiveDuration
-					Count1 += 1
+				if Entry.render.startTime < Item.eventTime then
+					updateProfilerData(v1, Entry)
+					updateProfilerData(Data, Entry)
+					Index += 1
 				else
-					if ProfilerData.updateCount > 0 then
-						table.insert(List1, ProfilerData)
+					if v1.updateCount > 0 then
+						table.insert(List1, v1)
 					end
-					Count2 += 1
-					ProfilerData = nil
+					Index1 += 1
+					v1 = nil
 				end
 			end
-			if ProfilerData and ProfilerData.updateCount > 0 then
-				table.insert(List1, ProfilerData)
+			if v1 and v1.updateCount > 0 then
+				table.insert(List1, v1)
 			end
-			if config.updateCount > 0 then
-				table.insert(List1, config)
+			if Data.updateCount > 0 then
+				table.insert(List1, Data)
 			end
 		end
-		t = {}
+		T = {}
 		List = {}
 		
 		return List1
 	end
 	
-	local function _(Key)
-		-- upvalues: t (ref)
-		local Entry = t[Key]
+	local function getOrCreateEventsForProfiler(ProfilerId) --[[ Line: 208 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: T (ref)
+		local Entry = T[ProfilerId]
 		
 		if Entry == nil then
 			Entry = {}
-			t[Key] = Entry
+			T[ProfilerId] = Entry
 		end
 		return Entry
 	end
 	
 	local OnRenderConnection = p1.onRender:connect(function(Render)
-		-- upvalues: t (ref)
+		-- upvalues: T (ref), getOrCreateEventsForProfiler (copy)
 		local ProfilerId = Render.profilerId
-		local Entry = t[ProfilerId]
-		
-		if Entry == nil then
-			Entry = {}
-			t[ProfilerId] = Entry
-		end
-		table.insert(Entry, {
+		table.insert(getOrCreateEventsForProfiler(ProfilerId), {
 			render = Render,
 			commit = {
 				duration = 0,
@@ -209,20 +198,18 @@ return function(p1, EventName)
 		})
 	end)
 	local OnCommitConnection = p1.onCommit:connect(function(Commit)
-		-- upvalues: t (ref)
+		-- upvalues: T (ref)
 		local ProfilerId = Commit.profilerId
-		local Entry = t[ProfilerId]
+		local Entry = T[ProfilerId]
 		
 		if Entry == nil then
 			Entry = {}
-			t[ProfilerId] = Entry
+			T[ProfilerId] = Entry
 		end
 		local Entry1 = Entry[#Entry]
 		
 		if Entry1 == nil or Entry1.render.commitTime ~= Commit.commitTime then
 			warn("Profiler invariants are broken")
-			
-			return
 		else
 			Entry1.commit = Commit
 		end
@@ -230,14 +217,14 @@ return function(p1, EventName)
 	local SetDurationLoggerListenerResult = nil
 	
 	if SupportTerminalMilestoneInReactProfilerLogger then
-		local t1 = {}
+		local T1 = {}
 		
-		for _, value in SupportedAppLaunchMilestonesForReactProfilerLogger:split(",") do
-			t1[value] = true
+		for _, Value in SupportedAppLaunchMilestonesForReactProfilerLogger:split(",") do
+			T1[Value] = true
 		end
 		SetDurationLoggerListenerResult = LoggingProtocolModule.default:setDurationLoggerListener(function(EventName1)
-			-- upvalues: t1 (copy), List (ref), EventName (copy), SetDurationLoggerListenerResult (ref)
-			if t1[EventName1] then
+			-- upvalues: T1 (copy), List (ref), EventName (copy), SetDurationLoggerListenerResult (ref)
+			if T1[EventName1] then
 				table.insert(List, { eventName = EventName1, eventTime = os.clock() * 1000 })
 			end
 			if EventName ~= nil and EventName1 == EventName and SetDurationLoggerListenerResult ~= nil then
@@ -251,7 +238,7 @@ return function(p1, EventName)
 			table.insert(List, { eventName = EventName, eventTime = os.clock() * 1000 })
 		end)
 	end
-	local _ = function()
+	local function disconnectListeners() --[[ Line: 275 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: OnRenderConnection (ref), OnCommitConnection (ref), SetDurationLoggerListenerResult (ref)
 		if OnRenderConnection ~= nil then
 			OnRenderConnection:disconnect()
@@ -268,19 +255,8 @@ return function(p1, EventName)
 	end
 	
 	task.delay(AppLaunchReactProfilerLoggerCollectionTimeoutSec, function()
-		-- upvalues: OnRenderConnection (ref), OnCommitConnection (ref), SetDurationLoggerListenerResult (ref), correlateProfilerData (copy), logProfilerData (upval)
-		if OnRenderConnection ~= nil then
-			OnRenderConnection:disconnect()
-			OnRenderConnection = nil
-		end
-		if OnCommitConnection ~= nil then
-			OnCommitConnection:disconnect()
-			OnCommitConnection = nil
-		end
-		if SetDurationLoggerListenerResult ~= nil then
-			SetDurationLoggerListenerResult:disconnect()
-			SetDurationLoggerListenerResult = nil
-		end
+		-- upvalues: OnRenderConnection (ref), OnCommitConnection (ref), SetDurationLoggerListenerResult (ref), correlateProfilerData (copy), logProfilerData (upval), disconnectListeners (copy)
+		disconnectListeners()
 		logProfilerData((correlateProfilerData()))
 	end)
 end

@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -43,6 +46,15 @@ return ReactModule.memo(function(p1)
 		end
 	end, { UseDebouncedUserSearchModuleResult2 })
 	local IsNotUseDebouncedUserSearchModuleResultMatch = UseDebouncedUserSearchModuleResult3 ~= ""
+	local UseResult1 = ReactModule.useCallback(function(p2)
+		-- upvalues: renderUserEntry (upval), IsNotUseDebouncedUserSearchModuleResultMatch (copy), p1 (copy), UseStyleResult (copy), UseTextSizeOffsetResult (copy)
+		return renderUserEntry(p2.item, IsNotUseDebouncedUserSearchModuleResultMatch, { isDebugEnabled = p1.isDebugEnabled }, UseStyleResult, UseTextSizeOffsetResult)
+	end, {
+		p1.isDebugEnabled,
+		IsNotUseDebouncedUserSearchModuleResultMatch,
+		UseStyleResult,
+		UseTextSizeOffsetResult
+	})
 	
 	return ReactModule.createElement(FoundationModule.View, { tag = "size-full col gap-small bg-surface-0" }, {
 		TopSection = ReactModule.createElement(FoundationModule.View, {
@@ -70,15 +82,7 @@ return ReactModule.memo(function(p1)
 		friendsList = ReactModule.createElement(FoundationModule.View, { LayoutOrder = 3, tag = "size-full-0 fill" }, {
 			paginatedFriendsList = ReactModule.createElement(PaginatedChatMembersModule, {
 				userIds = if IsNotUseDebouncedUserSearchModuleResultMatch then UseDebouncedUserSearchModuleResult else p1.friendIds,
-				renderItem = ReactModule.useCallback(function(p2)
-					-- upvalues: renderUserEntry (upval), IsNotUseDebouncedUserSearchModuleResultMatch (copy), p1 (copy), UseStyleResult (copy), UseTextSizeOffsetResult (copy)
-					return renderUserEntry(p2.item, IsNotUseDebouncedUserSearchModuleResultMatch, { isDebugEnabled = p1.isDebugEnabled }, UseStyleResult, UseTextSizeOffsetResult)
-				end, {
-					p1.isDebugEnabled,
-					IsNotUseDebouncedUserSearchModuleResultMatch,
-					UseStyleResult,
-					UseTextSizeOffsetResult
-				}),
+				renderItem = UseResult1,
 				fetchMoreFriends = if IsNotUseDebouncedUserSearchModuleResultMatch then nil else p1.fetchMoreFriends,
 				headerText = if IsNotUseDebouncedUserSearchModuleResultMatch then nil else UseLocalizationResult.suggested
 			})

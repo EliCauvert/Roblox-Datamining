@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local HttpService = game:GetService("HttpService")
 local AppChatNetworking = script:FindFirstAncestor("AppChatNetworking")
 local Parent = AppChatNetworking.Parent
 local HttpRequestModule = require(Parent.HttpRequest)
@@ -25,15 +28,15 @@ local AppChatNetworkResponse = require(Parent.SocialLuaAnalytics).Telemetry.new(
 	}
 })
 
-local function chunkAndLogString(CONVERSATIONSName: string)
+local function chunkAndLogString(ConversationsName: string)
 	-- upvalues: AppChatNetworking1 (copy)
-	local List = {}
+	local Segments = {}
 	
-	for i = 1, #CONVERSATIONSName, 800 do
-		table.insert(List, CONVERSATIONSName:sub(i, i + 800 - 1))
+	for i = 1, #ConversationsName, 800 do
+		table.insert(Segments, ConversationsName:sub(i, i + 800 - 1))
 	end
-	for _, value in List do
-		AppChatNetworking1:debug(value)
+	for _, Segment in Segments do
+		AppChatNetworking1:debug(Segment)
 	end
 end
 
@@ -47,12 +50,12 @@ return {
 				local PostBody = p2 and p2.postBody or {}
 				
 				if string.find(Text, "get%-conversations") then
-					local v1 = ""
+					local Str = ""
 					
-					for _, value in PostBody.ids or {} do
-						v1 = `{v1}, {value}`
+					for _, Value in PostBody.ids or {} do
+						Str = `{Str}, {Value}`
 					end
-					chunkAndLogString(`FETCHING CONVERSATIONS{v1}`)
+					chunkAndLogString(`FETCHING CONVERSATIONS{Str}`)
 				elseif string.find(Text, "get%-modal%-sequence") then
 					AppChatNetworking1:debug(`FETCHING MODAL SEQUENCE sequence: {PostBody.modal_sequence} id: {PostBody.conversation_id or PostBody.friend_id}`)
 				elseif string.find(Text, "record%-modal%-sequence%-response") then
@@ -80,14 +83,12 @@ return {
 				local ConversationId = p4.options and (p4.options.postBody and (p4.options.postBody.conversation_id or p4.options.postBody.friend_id))
 				
 				if string.find(p4.url, "get%-user%-conversations") or string.find(p4.url, "get%-conversations") then
-					local v2 = ""
+					local Str = ""
 					
-					for _, value in Result and Result.conversations or {} do
-						v2 = `{v2}, {value.id} {value.moderation_type} {value.user_pending_status}`
+					for _, Value in Result and Result.conversations or {} do
+						Str = `{Str}, {Value.id} {Value.moderation_type} {Value.user_pending_status}`
 					end
-					chunkAndLogString(`RETURNED CONVERSATIONS{v2}`)
-					
-					return
+					chunkAndLogString(`RETURNED CONVERSATIONS{Str}`)
 				elseif string.find(p4.url, "get%-modal%-sequence") then
 					AppChatNetworking1:debug(`RETURNED MODAL VARIANT sequence: {p4.options and (p4.options.postBody and p4.options.postBody.modal_sequence)} variant: {Result and Result.modal_variant} conversationId: {ConversationId}`)
 				end

@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local SignalsModule = require(Parent.Signals)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
@@ -66,7 +69,7 @@ return function(p1, PlayerGui)
 	local EndedConnection = nil
 	local Flag = false
 	
-	local function _()
+	local function stopTimeTracking() --[[ Line: 119 | Recovered 7 calls inlined by the compiler ]]
 		-- upvalues: RenderSteppedConnection (ref)
 		if RenderSteppedConnection then
 			RenderSteppedConnection:Disconnect()
@@ -74,12 +77,9 @@ return function(p1, PlayerGui)
 		end
 	end
 	
-	local _ = function()
-		-- upvalues: RenderSteppedConnection (ref), RunService (upval), v1 (ref), Signal2_2 (copy)
-		if RenderSteppedConnection then
-			RenderSteppedConnection:Disconnect()
-			RenderSteppedConnection = nil
-		end
+	local function startTimeTracking() --[[ Line: 126 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: RenderSteppedConnection (ref), RunService (upval), v1 (ref), Signal2_2 (copy), stopTimeTracking (copy)
+		stopTimeTracking()
 		RenderSteppedConnection = RunService.RenderStepped:Connect(function()
 			-- upvalues: v1 (upval), Signal2_2 (upval)
 			if v1 then
@@ -88,8 +88,8 @@ return function(p1, PlayerGui)
 		end)
 	end
 	
-	local _ = function()
-		-- upvalues: v1 (ref), Callback (copy), Parent (ref), EndedConnection (ref), Flag (ref), Idle2 (copy), Signal2_2 (copy), RenderSteppedConnection (ref)
+	local function ensureGraph()
+		-- upvalues: v1 (ref), Callback (copy), Parent (ref), EndedConnection (ref), Flag (ref), Idle2 (copy), Signal2_2 (copy), RenderSteppedConnection (ref), stopTimeTracking (copy)
 		if v1 ~= nil then
 			return v1
 		end
@@ -101,15 +101,11 @@ return function(p1, PlayerGui)
 			v1 = CallbackResult
 			Parent = CallbackResult.Parent
 			EndedConnection = CallbackResult.Ended:Connect(function()
-				-- upvalues: Flag (upval), Idle2 (upval), Signal2_2 (upval), RenderSteppedConnection (upval)
+				-- upvalues: Flag (upval), Idle2 (upval), Signal2_2 (upval), RenderSteppedConnection (upval), stopTimeTracking (upval)
 				if Flag then return end
 				Idle2("ready")
 				Signal2_2(0)
-				
-				if RenderSteppedConnection then
-					RenderSteppedConnection:Disconnect()
-					RenderSteppedConnection = nil
-				end
+				stopTimeTracking()
 			end)
 			
 			return CallbackResult
@@ -137,7 +133,7 @@ return function(p1, PlayerGui)
 		getLoadedVoiceId = Signal6,
 		getWaveform = Signal7,
 		generate = function(Text, p2)
-			-- upvalues: Flag (ref), Signal5 (copy), Signal6 (copy), Idle (copy), v1 (ref), Callback (copy), Parent (ref), EndedConnection (ref), Idle2 (copy), Signal2_2 (copy), RenderSteppedConnection (ref), Signal2 (copy), Count (ref), Signal2_6 (copy), Signal2_4 (copy), Signal2_5 (copy), failGeneration (copy), ClassifyTTSErrorModule (upval), GetFIntMomentsTTSWaveformSamplesPerSecondModule (upval), GetFIntMomentsTTSWaveformMinSamplesModule (upval), GetFIntMomentsTTSWaveformMaxSamplesModule (upval), Signal2_1 (copy), Signal2_3 (copy), NormalizeWaveformModule (upval)
+			-- upvalues: Flag (ref), Signal5 (copy), Signal6 (copy), Idle (copy), v1 (ref), Callback (copy), Parent (ref), EndedConnection (ref), Idle2 (copy), Signal2_2 (copy), RenderSteppedConnection (ref), Signal2 (copy), Count (ref), Signal2_6 (copy), Signal2_4 (copy), Signal2_5 (copy), failGeneration (copy), ClassifyTTSErrorModule (upval), GetFIntMomentsTTSWaveformSamplesPerSecondModule (upval), GetFIntMomentsTTSWaveformMinSamplesModule (upval), GetFIntMomentsTTSWaveformMaxSamplesModule (upval), Signal2_1 (copy), Signal2_3 (copy), NormalizeWaveformModule (upval), stopTimeTracking (copy)
 			if Flag then return end
 			if Text == Signal5(false) and p2 == Signal6(false) and Idle(false) ~= "error" then return end
 			local Sound = nil
@@ -154,11 +150,7 @@ return function(p1, PlayerGui)
 						if Flag then return end
 						Idle2("ready")
 						Signal2_2(0)
-						
-						if RenderSteppedConnection then
-							RenderSteppedConnection:Disconnect()
-							RenderSteppedConnection = nil
-						end
+						stopTimeTracking()
 					end)
 					Sound = CallbackResult
 				end
@@ -174,11 +166,7 @@ return function(p1, PlayerGui)
 			Count += 1
 			local Count1: number = Count
 			Sound:Pause()
-			
-			if RenderSteppedConnection then
-				RenderSteppedConnection:Disconnect()
-				RenderSteppedConnection = nil
-			end
+			stopTimeTracking()
 			Signal2(nil)
 			Idle2("loading")
 			Signal2_2(0)
@@ -226,38 +214,24 @@ return function(p1, PlayerGui)
 			end)
 		end,
 		play = function()
-			-- upvalues: Flag (ref), v1 (ref), Idle2 (copy), RenderSteppedConnection (ref), RunService (upval), Signal2_2 (copy)
+			-- upvalues: Flag (ref), v1 (ref), Idle2 (copy), RenderSteppedConnection (ref), RunService (upval), Signal2_2 (copy), stopTimeTracking (copy), startTimeTracking (copy)
 			if Flag then return end
 			local v2 = v1
 			
 			if v2 and v2.IsLoaded then
 				v2:Play()
 				Idle2("playing")
-				
-				if RenderSteppedConnection then
-					RenderSteppedConnection:Disconnect()
-					RenderSteppedConnection = nil
-				end
-				RenderSteppedConnection = RunService.RenderStepped:Connect(function()
-					-- upvalues: v1 (upval), Signal2_2 (upval)
-					if v1 then
-						Signal2_2(v1.TimePosition)
-					end
-				end)
+				startTimeTracking()
 			end
 		end,
 		pause = function()
-			-- upvalues: Flag (ref), v1 (ref), RenderSteppedConnection (ref), Idle (copy), Idle2 (copy)
+			-- upvalues: Flag (ref), v1 (ref), RenderSteppedConnection (ref), Idle (copy), Idle2 (copy), stopTimeTracking (copy)
 			if Flag then return end
 			local v2 = v1
 			
 			if v2 then
 				v2:Pause()
-				
-				if RenderSteppedConnection then
-					RenderSteppedConnection:Disconnect()
-					RenderSteppedConnection = nil
-				end
+				stopTimeTracking()
 				if Idle(false) == "playing" then
 					Idle2("ready")
 				end
@@ -284,17 +258,14 @@ return function(p1, PlayerGui)
 			end
 		end,
 		reset = function()
-			-- upvalues: Flag (ref), Count (ref), v1 (ref), RenderSteppedConnection (ref), Signal2 (copy), Idle2 (copy), Signal2_2 (copy), Signal2_1 (copy), Signal2_3 (copy), Signal2_4 (copy), Signal2_5 (copy), Signal2_6 (copy)
+			-- upvalues: Flag (ref), Count (ref), v1 (ref), RenderSteppedConnection (ref), Signal2 (copy), Idle2 (copy), Signal2_2 (copy), Signal2_1 (copy), Signal2_3 (copy), Signal2_4 (copy), Signal2_5 (copy), Signal2_6 (copy), stopTimeTracking (copy)
 			if Flag then return end
 			Count += 1
 			
 			if v1 then
 				v1:Pause()
 			end
-			if RenderSteppedConnection then
-				RenderSteppedConnection:Disconnect()
-				RenderSteppedConnection = nil
-			end
+			stopTimeTracking()
 			Signal2(nil)
 			Idle2("idle")
 			Signal2_2(0)
@@ -305,14 +276,10 @@ return function(p1, PlayerGui)
 			Signal2_6({})
 		end,
 		destroy = function()
-			-- upvalues: Flag (ref), RenderSteppedConnection (ref), EndedConnection (ref), Parent (ref), v1 (ref)
+			-- upvalues: Flag (ref), RenderSteppedConnection (ref), EndedConnection (ref), Parent (ref), v1 (ref), stopTimeTracking (copy)
 			if Flag then return end
 			Flag = true
-			
-			if RenderSteppedConnection then
-				RenderSteppedConnection:Disconnect()
-				RenderSteppedConnection = nil
-			end
+			stopTimeTracking()
 			if EndedConnection then
 				EndedConnection:Disconnect()
 				EndedConnection = nil

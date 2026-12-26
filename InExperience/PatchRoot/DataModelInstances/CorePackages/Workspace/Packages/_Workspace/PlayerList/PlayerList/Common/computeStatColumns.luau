@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.Parent.Parent.LeaderboardStore)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local _ = require(script.Parent.Parent.Parent.LeaderboardStore)
 
 return function(p1, p2)
 	if not p1 then
@@ -14,9 +17,9 @@ return function(p1, p2)
 	end)
 	local List1 = {}
 	
-	for i, value in ipairs(List) do
+	for i, Value in ipairs(List) do
 		if p2 < i then break end
-		table.insert(List1, { name = value.name, order = value.order })
+		table.insert(List1, { name = Value.name, order = Value.order })
 	end
 	return List1
 end

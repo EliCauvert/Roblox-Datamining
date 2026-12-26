@@ -1,5 +1,8 @@
-﻿local PlayerCarouselModule = {}
-PlayerCarouselModule.__index = PlayerCarouselModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
+
+local Module = {}
+Module.__index = Module
 local GuiService = game:GetService("GuiService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
@@ -14,18 +17,18 @@ local ImageButtons = {}
 
 local function getSortedCarouselButtons()
 	-- upvalues: Frame (ref)
-	local t = {}
+	local T = {}
 	local List = {}
 	
 	for i, Gui in ipairs(Frame:GetChildren()) do
 		if Gui:IsA("GuiObject") and Gui.Name ~= "_CarouselDivider" then
 			table.insert(List, Gui)
-			t[Gui] = i
+			T[Gui] = i
 		end
 	end
 	table.sort(List, function(A: Frame, B: Frame): boolean
-		-- upvalues: t (copy)
-		return if A.LayoutOrder == B.LayoutOrder then t[A] < t[B] else A.LayoutOrder < B.LayoutOrder
+		-- upvalues: T (copy)
+		return if A.LayoutOrder == B.LayoutOrder then T[A] < T[B] else A.LayoutOrder < B.LayoutOrder
 	end)
 	
 	return List
@@ -121,12 +124,10 @@ local function CreateMenuCarousel(p1)
 	PrevButton.Selectable = false
 	PrevButton.Parent = PlayerCarousel
 	
-	local function _(p2)
+	local function moveChangePage(p2)
 		-- upvalues: PageLayout (upval)
 		if p2 then
 			PageLayout:Next()
-			
-			return
 		else
 			PageLayout:Previous()
 		end
@@ -141,67 +142,63 @@ local function CreateMenuCarousel(p1)
 		PageLayout:Previous()
 	end)
 	
-	local function checkButtonVisibility()
+	local function checkButtonVisibility() --[[ Line: 159 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: UserInputService (upval), PrevButton (copy), Frame (upval), NextButton (copy)
 		local IsLastInputTypeMatch = UserInputService:GetLastInputType() == Enum.UserInputType.Touch
 		PrevButton.Visible = not IsLastInputTypeMatch and #Frame:GetChildren() > 3
 		NextButton.Visible = not IsLastInputTypeMatch and #Frame:GetChildren() > 3
 	end
 	
-	local IsLastInputTypeMatch = UserInputService:GetLastInputType() == Enum.UserInputType.Touch
-	PrevButton.Visible = not IsLastInputTypeMatch and #Frame:GetChildren() > 3
-	NextButton.Visible = not IsLastInputTypeMatch and #Frame:GetChildren() > 3
+	checkButtonVisibility()
 	UserInputService.LastInputTypeChanged:Connect(checkButtonVisibility)
 	
 	return PlayerCarousel
 end
 
-function PlayerCarouselModule:UpdateGuiTheme(p1)
+function Module:UpdateGuiTheme(p1)
 	self.rbxGui.NextButton.Image = p1.ScrollRightImage
 	
 	if p1.ScrollLeftImage == "" then
 		self.rbxGui.PrevButton.Image = p1.ScrollRightImage
 		self.rbxGui.PrevButton.Rotation = 180
-		
-		return
 	else
 		self.rbxGui.PrevButton.Image = p1.ScrollLeftImage
 	end
 end
 
-function PlayerCarouselModule:FadeTowardsEdges()
+function Module:FadeTowardsEdges()
 	-- upvalues: PageLayout (ref), getSortedCarouselButtons (copy)
 	if not PageLayout.CurrentPage then return end
 	local SortedCarouselButtons = getSortedCarouselButtons()
-	local v1 = 0
+	local A = 0
 	
-	for i, sortedCarouselButton in ipairs(SortedCarouselButtons) do
-		if sortedCarouselButton == PageLayout.CurrentPage then
-			v1 = i
+	for i, SortedCarouselButton in ipairs(SortedCarouselButtons) do
+		if SortedCarouselButton == PageLayout.CurrentPage then
+			A = i
 			break
 		end
 	end
-	for i1, sortedCarouselButton1 in ipairs(SortedCarouselButtons) do
-		local Smallest = math.min((v1 - i1) % #SortedCarouselButtons, (i1 - v1) % #SortedCarouselButtons)
+	for i, SortedCarouselButton1 in ipairs(SortedCarouselButtons) do
+		local Smallest = math.min((A - i) % #SortedCarouselButtons, (i - A) % #SortedCarouselButtons)
 		
 		if Smallest >= 2 then
-			sortedCarouselButton1.ImageTransparency = 0.7
+			SortedCarouselButton1.ImageTransparency = 0.7
 		elseif Smallest == 1 then
-			sortedCarouselButton1.ImageTransparency = 0.4
+			SortedCarouselButton1.ImageTransparency = 0.4
 		else
-			sortedCarouselButton1.ImageTransparency = 0
+			SortedCarouselButton1.ImageTransparency = 0
 		end
 	end
 end
 
-function PlayerCarouselModule:AddCarouselDivider()
+function Module:AddCarouselDivider()
 	-- upvalues: Frame (ref)
 	local CarouselDivider = Frame:FindFirstChild("_CarouselDivider")
 	
 	if CarouselDivider then
 		CarouselDivider:Destroy()
 	end
-	if #Frame:GetChildren() - 1 >= 5 then
+	if not (#Frame:GetChildren() - 1 < 5) then
 		local _CarouselDivider = Instance.new("Frame")
 		_CarouselDivider.Name = "_CarouselDivider"
 		_CarouselDivider.Size = UDim2.new(1, 0, 1, 0)
@@ -221,12 +218,10 @@ function PlayerCarouselModule:AddCarouselDivider()
 		local LineClone1 = line:Clone()
 		LineClone1.Position = UDim2.new(0.75, 0, 0, -3)
 		LineClone1.Parent = _CarouselDivider
-		
-		return
 	end
 end
 
-function PlayerCarouselModule:RemovePlayerEntry(Key)
+function Module:RemovePlayerEntry(Key)
 	-- upvalues: ImageButtons (ref), Keys (ref), PageLayout (ref)
 	local ImageButton = ImageButtons[Key]
 	
@@ -242,23 +237,21 @@ function PlayerCarouselModule:RemovePlayerEntry(Key)
 	end
 end
 
-function PlayerCarouselModule:ClearPlayerEntries()
+function Module:ClearPlayerEntries()
 	-- upvalues: Keys (ref), ImageButtons (ref)
-	for key in pairs(Keys) do
-		key:Destroy()
+	for Key in pairs(Keys) do
+		Key:Destroy()
 	end
 	Keys = {}
 	ImageButtons = {}
 end
 
-function PlayerCarouselModule:CreatePlayerEntry(Key, LayoutOrder)
+function Module:CreatePlayerEntry(Key, LayoutOrder)
 	-- upvalues: ImageButtons (ref), _Color3_1 (copy), _Color3 (copy), TweenService (copy), Keys (ref), PageLayout (ref), Frame (ref), AvatarContextMenu (copy), GuiService (copy)
 	local ImageButton = ImageButtons[Key]
 	
 	if ImageButton then
 		ImageButton.LayoutOrder = LayoutOrder
-		
-		return
 	else
 		local ImageButton1 = Instance.new("ImageButton")
 		ImageButton1.Name = Key.Name
@@ -293,8 +286,6 @@ function PlayerCarouselModule:CreatePlayerEntry(Key, LayoutOrder)
 			
 			if ImageButton1 == GuiService.SelectedCoreObject then
 				ImageButton1.BackgroundColor3 = _Color3
-				
-				return
 			else
 				ImageButton1.BackgroundColor3 = _Color3_1
 			end
@@ -302,7 +293,7 @@ function PlayerCarouselModule:CreatePlayerEntry(Key, LayoutOrder)
 	end
 end
 
-function PlayerCarouselModule:SwitchToPlayerEntry(p1, p2)
+function Module:SwitchToPlayerEntry(p1, p2)
 	-- upvalues: ImageButtons (ref), PageLayout (ref)
 	if not p1 then return end
 	local ImageButton = ImageButtons[p1]
@@ -321,34 +312,32 @@ function PlayerCarouselModule:SwitchToPlayerEntry(p1, p2)
 	end)
 end
 
-function PlayerCarouselModule:OffsetPlayerEntry(p1: number)
+function Module:OffsetPlayerEntry(A: number)
 	-- upvalues: PageLayout (ref)
-	if p1 == 0 then return end
-	if p1 > 0 then
+	if A == 0 then return end
+	if A > 0 then
 		PageLayout:Next()
-		
-		return
 	else
 		PageLayout:Previous()
 	end
 end
 
-function PlayerCarouselModule:GetSelectedPlayer()
+function Module:GetSelectedPlayer()
 	-- upvalues: Keys (ref), PageLayout (ref)
 	return Keys[PageLayout.CurrentPage]
 end
 
-function PlayerCarouselModule.new(p1)
-	-- upvalues: PlayerCarouselModule (copy), CreateMenuCarousel (copy), BindableEvent (ref)
-	local self = setmetatable({}, PlayerCarouselModule)
-	self.rbxGui = CreateMenuCarousel(p1)
-	self.PlayerChanged = BindableEvent.Event
+function Module.new(p1)
+	-- upvalues: Module (copy), CreateMenuCarousel (copy), BindableEvent (ref)
+	local Meta = setmetatable({}, Module)
+	Meta.rbxGui = CreateMenuCarousel(p1)
+	Meta.PlayerChanged = BindableEvent.Event
 	BindableEvent.Event:Connect(function()
-		-- upvalues: self (copy)
-		self:FadeTowardsEdges()
+		-- upvalues: Meta (copy)
+		Meta:FadeTowardsEdges()
 	end)
 	
-	return self
+	return Meta
 end
 
-return PlayerCarouselModule
+return Module

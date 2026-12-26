@@ -1,6 +1,9 @@
-﻿local _ = require(script.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local _ = require(script.Parent.types)
 local FFlagDataHydrationAccountReset = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagDataHydrationAccountReset
-local config = {
+local Map = {
 	BLOCK_REASON_FREE_TRIAL_EXHAUSTED = "FreeTrialExhausted",
 	BLOCK_REASON_DAILY_LIMIT_REACHED = "DailyLimitReached",
 	BLOCK_REASON_INSUFFICIENT_ROBUX_BALANCE = "InsufficientRobuxBalance",
@@ -8,23 +11,24 @@ local config = {
 	[2] = "DailyLimitReached",
 	[3] = "FreeTrialExhausted"
 }
-local config1 = {
+local Map1 = {
 	MODEL_TIER_DEFAULT = "default",
 	MODEL_TIER_ADVANCED = "advanced",
 	[1] = "default",
 	[2] = "advanced"
 }
-local config2 = {
+local FreeTrialResetPeriodConfig = {
 	FREE_TRIAL_RESET_PERIOD_DAILY = "Daily",
 	FREE_TRIAL_RESET_PERIOD_WEEKLY = "Weekly",
 	FREE_TRIAL_RESET_PERIOD_MONTHLY = "Monthly"
 }
 
-local function _(p1)
-	return if typeof(p1) == "number" then p1 else typeof(p1) == "string" and tonumber(p1) or 0
+local function decodeNumber(DailyLimit) --[[ Line: 33 | Recovered 7 calls inlined by the compiler ]]
+	return if typeof(DailyLimit) == "number" then DailyLimit else typeof(DailyLimit) == "string" and tonumber(DailyLimit) or 0
 end
 
 local function decodeDailyLimitSettings(LimitSettings)
+	-- upvalues: decodeNumber (copy)
 	local LimitSettings1 = if typeof(LimitSettings) == "table" then LimitSettings else {}
 	local LimitSettings2 = if typeof(LimitSettings1.limitSettings) == "table" then LimitSettings1.limitSettings else LimitSettings1
 	local DailyLimit = LimitSettings2.dailyLimit
@@ -32,28 +36,28 @@ local function decodeDailyLimitSettings(LimitSettings)
 	return {
 		additionalUsageEnabled = LimitSettings2.additionalUsageEnabled == true,
 		dailyLimitSet = LimitSettings2.dailyLimitSet == true,
-		dailyLimit = if typeof(DailyLimit) == "number" then DailyLimit else typeof(DailyLimit) == "string" and tonumber(DailyLimit) or 0
+		dailyLimit = decodeNumber(DailyLimit)
 	}
 end
 
-local _ = function(p1)
-	-- upvalues: config (copy)
-	return if typeof(p1) == "string" then config[p1] else nil
+local function decodeQuotaBlockReason(Reason) --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Map (copy)
+	return if typeof(Reason) == "string" then Map[Reason] else nil
 end
 
-local _ = function(p1)
-	-- upvalues: config2 (copy)
-	return typeof(p1) == "string" and config2[p1] or "Daily"
+local function decodeFreeTrialResetPeriod(FreeTrialResetPeriod) --[[ Line: 63 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: FreeTrialResetPeriodConfig (copy)
+	return typeof(FreeTrialResetPeriod) == "string" and FreeTrialResetPeriodConfig[FreeTrialResetPeriod] or "Daily"
 end
 
-local _ = function(p1)
-	-- upvalues: config1 (copy)
-	return if typeof(p1) == "string" or typeof(p1) == "number" then config1[p1] else nil
+local function decodeModelTier(ModelTier) --[[ Line: 70 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Map1 (copy)
+	return if typeof(ModelTier) == "string" or typeof(ModelTier) == "number" then Map1[ModelTier] else nil
 end
 
-local _ = function(p1)
-	if typeof(p1) == "number" or typeof(p1) == "string" then
-		local Number: number? = tonumber(p1)
+local function decodeOptionalRobux(AvailableRobux) --[[ Line: 77 | Recovered 2 calls inlined by the compiler ]]
+	if typeof(AvailableRobux) == "number" or typeof(AvailableRobux) == "string" then
+		local Number: number? = tonumber(AvailableRobux)
 		
 		return if Number == nil or Number < 0 or Number > 9007199254740991 or Number % 1 ~= 0 then nil else Number
 	else
@@ -62,36 +66,37 @@ local _ = function(p1)
 end
 
 local function decodeQuotaSummary(p1)
-	-- upvalues: decodeDailyLimitSettings (copy), config (copy), config2 (copy), FFlagDataHydrationAccountReset (copy), config1 (copy)
+	-- upvalues: decodeDailyLimitSettings (copy), Map (copy), FreeTrialResetPeriodConfig (copy), FFlagDataHydrationAccountReset (copy), Map1 (copy), decodeOptionalRobux (copy), decodeNumber (copy), decodeQuotaBlockReason (copy), decodeFreeTrialResetPeriod (copy), decodeModelTier (copy)
 	local T = if typeof(p1) == "table" then p1 else {}
 	local Summary = if typeof(T.summary) == "table" then T.summary else T
 	local FreeTrialDailyAllowance = Summary.freeTrialDailyAllowance
-	local FreeTrialDailyAllowance1 = if typeof(FreeTrialDailyAllowance) == "number" then FreeTrialDailyAllowance else typeof(FreeTrialDailyAllowance) == "string" and tonumber(FreeTrialDailyAllowance) or 0
+	local DecodeNumberResult = decodeNumber(FreeTrialDailyAllowance)
 	local FreeTrialRemaining = Summary.freeTrialRemaining
-	local FreeTrialRemaining1 = if typeof(FreeTrialRemaining) == "number" then FreeTrialRemaining else typeof(FreeTrialRemaining) == "string" and tonumber(FreeTrialRemaining) or 0
+	local DecodeNumberResult1 = decodeNumber(FreeTrialRemaining)
 	local FreeTrialPctUsed = Summary.freeTrialPctUsed
-	local FreeTrialPctUsed1 = if typeof(FreeTrialPctUsed) == "number" then FreeTrialPctUsed else typeof(FreeTrialPctUsed) == "string" and tonumber(FreeTrialPctUsed) or 0
+	local DecodeNumberResult2 = decodeNumber(FreeTrialPctUsed)
 	local RobuxBalance = Summary.robuxBalance
-	local RobuxBalance1 = if typeof(RobuxBalance) == "number" then RobuxBalance else typeof(RobuxBalance) == "string" and tonumber(RobuxBalance) or 0
+	local DecodeNumberResult3 = decodeNumber(RobuxBalance)
 	local RobuxSpentToday = Summary.robuxSpentToday
-	local RobuxSpentToday1 = if typeof(RobuxSpentToday) == "number" then RobuxSpentToday else typeof(RobuxSpentToday) == "string" and tonumber(RobuxSpentToday) or 0
+	local DecodeNumberResult4 = decodeNumber(RobuxSpentToday)
 	local LimitRemaining = Summary.limitRemaining
-	local LimitRemaining1 = if typeof(LimitRemaining) == "number" then LimitRemaining else typeof(LimitRemaining) == "string" and tonumber(LimitRemaining) or 0
+	local DecodeNumberResult5 = decodeNumber(LimitRemaining)
+	local Allowed = if typeof(Summary.allowed) == "boolean" then Summary.allowed else nil
 	local Reason = Summary.reason
-	local Entry = if typeof(Reason) == "string" then config[Reason] else nil
+	local DecodeQuotaBlockReasonResult = decodeQuotaBlockReason(Reason)
 	local FreeTrialResetPeriod = Summary.freeTrialResetPeriod
-	local config3 = {
-		freeTrialDailyAllowance = FreeTrialDailyAllowance1,
-		freeTrialRemaining = FreeTrialRemaining1,
-		freeTrialPctUsed = FreeTrialPctUsed1,
+	local Data = {
+		freeTrialDailyAllowance = DecodeNumberResult,
+		freeTrialRemaining = DecodeNumberResult1,
+		freeTrialPctUsed = DecodeNumberResult2,
 		nextResetEligibleTime = Summary.nextResetEligibleTime or "",
-		robuxBalance = RobuxBalance1,
+		robuxBalance = DecodeNumberResult3,
 		limitSettings = decodeDailyLimitSettings(Summary.limitSettings),
-		robuxSpentToday = RobuxSpentToday1,
-		limitRemaining = LimitRemaining1,
-		allowed = if typeof(Summary.allowed) == "boolean" then Summary.allowed else nil,
-		reason = Entry,
-		freeTrialResetPeriod = typeof(FreeTrialResetPeriod) == "string" and config2[FreeTrialResetPeriod] or "Daily"
+		robuxSpentToday = DecodeNumberResult4,
+		limitRemaining = DecodeNumberResult5,
+		allowed = Allowed,
+		reason = DecodeQuotaBlockReasonResult,
+		freeTrialResetPeriod = decodeFreeTrialResetPeriod(FreeTrialResetPeriod)
 	}
 	
 	if FFlagDataHydrationAccountReset then
@@ -99,40 +104,24 @@ local function decodeQuotaSummary(p1)
 		
 		if typeof(BlockDetails1) == "table" then
 			local ModelTier = BlockDetails1.modelTier
-			local BlockDetails = {
-				modelTier = if typeof(ModelTier) == "string" or typeof(ModelTier) == "number" then config1[ModelTier] else nil
-			}
+			local BlockDetails = { modelTier = decodeModelTier(ModelTier) }
 			local RequiredRobux = BlockDetails1.requiredRobux
-			local Number1 = nil
-			
-			if typeof(RequiredRobux) == "number" or typeof(RequiredRobux) == "string" then
-				local Number: number? = tonumber(RequiredRobux)
-				Number1 = if Number == nil or Number < 0 or Number > 9007199254740991 or Number % 1 ~= 0 then nil else Number
-			else
-				Number1 = nil
-			end
-			BlockDetails.requiredRobux = Number1
+			local DecodeOptionalRobuxResult1 = decodeOptionalRobux(RequiredRobux)
+			BlockDetails.requiredRobux = DecodeOptionalRobuxResult1
 			local AvailableRobux = BlockDetails1.availableRobux
-			local Number2 = nil
-			
-			if typeof(AvailableRobux) == "number" or typeof(AvailableRobux) == "string" then
-				local Number: number? = tonumber(AvailableRobux)
-				Number2 = if Number == nil or Number < 0 or Number > 9007199254740991 or Number % 1 ~= 0 then nil else Number
-			else
-				Number2 = nil
-			end
-			BlockDetails.availableRobux = Number2
-			config3.blockDetails = BlockDetails
+			local DecodeOptionalRobuxResult = decodeOptionalRobux(AvailableRobux)
+			BlockDetails.availableRobux = DecodeOptionalRobuxResult
+			Data.blockDetails = BlockDetails
 		end
 	end
-	return config3
+	return Data
 end
 
 return {
 	decodeDailyLimitSettings = decodeDailyLimitSettings,
 	decodeQuotaSummary = decodeQuotaSummary,
 	decodeTierQuotaSummary = function(p1)
-		-- upvalues: decodeQuotaSummary (copy), config (copy)
+		-- upvalues: decodeQuotaSummary (copy), Map (copy)
 		local DecodeQuotaSummaryResult = decodeQuotaSummary(p1)
 		local Summary = if typeof(p1) == "table" then p1.summary else nil
 		
@@ -141,7 +130,7 @@ return {
 				DecodeQuotaSummaryResult.allowed = false
 			end
 			if typeof(Summary.reason) == "number" then
-				DecodeQuotaSummaryResult.reason = config[Summary.reason]
+				DecodeQuotaSummaryResult.reason = Map[Summary.reason]
 			end
 		end
 		return DecodeQuotaSummaryResult

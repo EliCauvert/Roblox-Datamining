@@ -1,31 +1,34 @@
-﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local _ = require(AvatarExperienceCatalog.Parent.AvatarExperienceRodux)
 local _ = require(AvatarExperienceCatalog.Components.ResultsList.WidgetListInfoViewModel)
 
 return function(List, List1)
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
-		local Type = value.type
-		local Text = tostring(value.id)
+	for _, Value in List do
+		local Type = Value.type
+		local Text = tostring(Value.id)
 		
-		if not t[Type] then
-			t[Type] = {}
+		if not T[Type] then
+			T[Type] = {}
 		end
-		local Copy = table.clone(value)
+		local Copy = table.clone(Value)
 		Copy.id = Text
-		t[Type][Text] = Copy
+		T[Type][Text] = Copy
 	end
-	for _, value1 in List1 do
-		local Type = value1.type
-		local Text = tostring(value1.id)
+	for _, Value in List1 do
+		local Type = Value.type
+		local Text = tostring(Value.id)
 		
-		if not t[Type] then
-			t[Type] = {}
+		if not T[Type] then
+			T[Type] = {}
 		end
-		if not t[Type][Text] then
-			t[Type][Text] = { failedToHydrate = true, id = Text, type = Type }
+		if not T[Type][Text] then
+			T[Type][Text] = { failedToHydrate = true, id = Text, type = Type }
 		end
 	end
-	return t
+	return T
 end

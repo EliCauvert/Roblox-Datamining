@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
+
+local Players = game:GetService("Players")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local VoiceChatService = game:GetService("VoiceChatService")
 local SoundService = game:GetService("SoundService")
@@ -37,19 +40,20 @@ if GetFFlagAvatarChatServiceEnabledFunction() then
 		
 		return
 	end
-	local IsEnabled = AvatarChatService:IsEnabled(Result, Enum.AvatarChatServiceFeature.PlaceAudio)
+	local IsEnabled = AvatarChatService:IsEnabled(Result, Enum.AvatarChatServiceFeature.UniverseAudio)
+	local IsEnabled1 = AvatarChatService:IsEnabled(Result, Enum.AvatarChatServiceFeature.PlaceAudio)
 	
-	if not AvatarChatService:IsEnabled(Result, Enum.AvatarChatServiceFeature.UniverseAudio) or not IsEnabled then
+	if not IsEnabled or not IsEnabled1 then
 		log("Universe or place not voice enabled, returning early")
 		
 		return
 	end
 end
-local t = {}
-local t1 = {}
+local T = {}
+local T1 = {}
 local CharacterAddedConnections = {}
 
-local function _(p1, Key)
+local function upsertDeviceList(p1, Key) --[[ Line: 76 | Recovered 1 call inlined by the compiler ]]
 	if p1 == nil then
 		return { [Key] = true }
 	else
@@ -72,102 +76,76 @@ local function addEmitterToHead(Parent)
 	return AudioEmitter
 end
 
-local _ = function(Parent, SourceInstance)
+local function hookupDeviceInputToEmitter(Character, AudioDeviceInput) --[[ Line: 101 | Recovered 4 calls inlined by the compiler ]]
 	-- upvalues: addEmitterToHead (copy), log (copy)
-	local AddEmitterToHeadResult = addEmitterToHead(Parent)
-	log("Hooking input device to emitter", Parent, SourceInstance, AddEmitterToHeadResult)
+	local AddEmitterToHeadResult = addEmitterToHead(Character)
+	log("Hooking input device to emitter", Character, AudioDeviceInput, AddEmitterToHeadResult)
 	local Wire = Instance.new("Wire")
 	Wire.Parent = AddEmitterToHeadResult
-	Wire.SourceInstance = SourceInstance
+	Wire.SourceInstance = AudioDeviceInput
 	Wire.TargetInstance = AddEmitterToHeadResult
 end
 
-local _ = function(Key, p1)
-	-- upvalues: t (copy), t1 (copy), log (copy)
-	if p1 then
-		local Entry = t[p1]
+local function untrackDeviceForPlayer(Key, Player) --[[ Line: 113 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: T (copy), T1 (copy), log (copy)
+	if Player then
+		local Entry = T[Player]
 		
 		if Entry then
 			Entry[Key] = nil
 		end
 	end
-	local Entry1 = t1[Key]
+	local Entry1 = T1[Key]
 	
 	if Entry1 then
 		Entry1.onPlayerChanged:Disconnect()
-		t1[Key] = nil
-		
-		return
+		T1[Key] = nil
 	else
 		log("Attempting to remove connections from untracked AudioDeviceInput")
 	end
 end
 
-local _ = function(Object)
+local function isIgnoredAudioInput(Object)
 	-- upvalues: CoreGui (copy)
 	return Object:IsDescendantOf(CoreGui)
 end
 
 local function trackDevice(AudioDeviceInput)
-	-- upvalues: FFlagExpChatDictation (copy), CoreGui (copy), t (copy), t1 (copy), log (copy), trackDevice (copy)
+	-- upvalues: FFlagExpChatDictation (copy), CoreGui (copy), T (copy), T1 (copy), log (copy), trackDevice (copy), upsertDeviceList (copy), untrackDeviceForPlayer (copy)
 	if FFlagExpChatDictation and AudioDeviceInput:IsDescendantOf(CoreGui) then return end
 	local Player = AudioDeviceInput.Player
 	
 	if Player then
-		local Entry = t[Player]
-		local config = nil
-		
-		if Entry == nil then
-			config = { [AudioDeviceInput] = true }
-		else
-			Entry[AudioDeviceInput] = true
-			config = Entry
-		end
-		t[Player] = config
+		local Entry = T[Player]
+		local UpsertDeviceListResult = upsertDeviceList(Entry, AudioDeviceInput)
+		T[Player] = UpsertDeviceListResult
 	end
 	local Player1 = Player
-	t1[AudioDeviceInput] = {
+	T1[AudioDeviceInput] = {
 		onPlayerChanged = AudioDeviceInput:GetPropertyChangedSignal("Player"):Connect(function()
-			-- upvalues: AudioDeviceInput (copy), Player1 (ref), t (upval), t1 (upval), log (upval), trackDevice (upval)
+			-- upvalues: AudioDeviceInput (copy), Player1 (ref), T (upval), T1 (upval), log (upval), trackDevice (upval), untrackDeviceForPlayer (upval)
 			local Player = Player1
-			
-			if Player then
-				local Entry = t[Player]
-				
-				if Entry then
-					Entry[AudioDeviceInput] = nil
-				end
-			end
-			local Entry1 = t1[AudioDeviceInput]
-			
-			if Entry1 then
-				Entry1.onPlayerChanged:Disconnect()
-				t1[AudioDeviceInput] = nil
-			else
-				log("Attempting to remove connections from untracked AudioDeviceInput")
-			end
+			untrackDeviceForPlayer(AudioDeviceInput, Player)
 			Player1 = AudioDeviceInput.Player
 			trackDevice(AudioDeviceInput)
 		end)
 	}
 	AudioDeviceInput.Destroying:Connect(function()
-		-- upvalues: AudioDeviceInput (copy), t (upval), t1 (upval), log (upval)
+		-- upvalues: AudioDeviceInput (copy), T (upval), T1 (upval), log (upval)
 		local Player = AudioDeviceInput.Player
 		
 		if Player then
-			local Entry = t[Player]
+			local Entry = T[Player]
 			
 			if Entry then
 				Entry[AudioDeviceInput] = nil
 			end
 		end
-		local Entry1 = t1[AudioDeviceInput]
+		local Entry1 = T1[AudioDeviceInput]
 		
 		if Entry1 then
 			Entry1.onPlayerChanged:Disconnect()
-			t1[AudioDeviceInput] = nil
-			
-			return
+			T1[AudioDeviceInput] = nil
 		else
 			log("Attempting to remove connections from untracked AudioDeviceInput")
 		end
@@ -175,7 +153,7 @@ local function trackDevice(AudioDeviceInput)
 end
 
 local function createAudioDevice(Player: Player)
-	-- upvalues: VoiceChatService (copy), log (copy), VoiceDefaultTagsVoiceChatDevice (copy), VoiceChatAudioDeviceInputModule (copy), trackDevice (copy), addEmitterToHead (copy), CharacterAddedConnections (copy)
+	-- upvalues: VoiceChatService (copy), log (copy), VoiceDefaultTagsVoiceChatDevice (copy), VoiceChatAudioDeviceInputModule (copy), trackDevice (copy), addEmitterToHead (copy), CharacterAddedConnections (copy), hookupDeviceInputToEmitter (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: VoiceChatService (upval), Player (copy)
 		return VoiceChatService:IsVoiceEnabledForUserIdAsync(Player.UserId)
@@ -197,27 +175,17 @@ local function createAudioDevice(Player: Player)
 	
 	if Player.Character then
 		local Character = Player.Character
-		local AddEmitterToHeadResult = addEmitterToHead(Character)
-		log("Hooking input device to emitter", Character, AudioDeviceInput, AddEmitterToHeadResult)
-		local Wire = Instance.new("Wire")
-		Wire.Parent = AddEmitterToHeadResult
-		Wire.SourceInstance = AudioDeviceInput
-		Wire.TargetInstance = AddEmitterToHeadResult
+		hookupDeviceInputToEmitter(Character, AudioDeviceInput)
 	end
 	CharacterAddedConnections[Player] = Player.CharacterAdded:Connect(function(Character)
-		-- upvalues: AudioDeviceInput (copy), addEmitterToHead (upval), log (upval)
-		local AddEmitterToHeadResult = addEmitterToHead(Character)
-		log("Hooking input device to emitter", Character, AudioDeviceInput, AddEmitterToHeadResult)
-		local Wire = Instance.new("Wire")
-		Wire.Parent = AddEmitterToHeadResult
-		Wire.SourceInstance = AudioDeviceInput
-		Wire.TargetInstance = AddEmitterToHeadResult
+		-- upvalues: AudioDeviceInput (copy), addEmitterToHead (upval), log (upval), hookupDeviceInputToEmitter (upval)
+		hookupDeviceInputToEmitter(Character, AudioDeviceInput)
 	end)
 	log("Creating device for ", Player.Name)
 end
 
 local function createDefaultVoiceDevice(Player: Player)
-	-- upvalues: CharacterAddedConnections (copy), VoiceDefaultTagsVoiceChatDevice (copy), VoiceChatAudioDeviceInputModule (copy), trackDevice (copy), addEmitterToHead (copy), log (copy)
+	-- upvalues: CharacterAddedConnections (copy), VoiceDefaultTagsVoiceChatDevice (copy), VoiceChatAudioDeviceInputModule (copy), trackDevice (copy), addEmitterToHead (copy), log (copy), hookupDeviceInputToEmitter (copy)
 	local CharacterAddedConnection = CharacterAddedConnections[Player]
 	
 	if CharacterAddedConnection then
@@ -235,30 +203,24 @@ local function createDefaultVoiceDevice(Player: Player)
 	
 	if Player.Character then
 		local Character = Player.Character
-		local AddEmitterToHeadResult = addEmitterToHead(Character)
-		log("Hooking input device to emitter", Character, AudioDeviceInput, AddEmitterToHeadResult)
-		local Wire = Instance.new("Wire")
-		Wire.Parent = AddEmitterToHeadResult
-		Wire.SourceInstance = AudioDeviceInput
-		Wire.TargetInstance = AddEmitterToHeadResult
+		hookupDeviceInputToEmitter(Character, AudioDeviceInput)
 	end
 	CharacterAddedConnections[Player] = Player.CharacterAdded:Connect(function(Character)
-		-- upvalues: AudioDeviceInput (copy), addEmitterToHead (upval), log (upval)
-		local AddEmitterToHeadResult = addEmitterToHead(Character)
-		log("Hooking input device to emitter", Character, AudioDeviceInput, AddEmitterToHeadResult)
-		local Wire = Instance.new("Wire")
-		Wire.Parent = AddEmitterToHeadResult
-		Wire.SourceInstance = AudioDeviceInput
-		Wire.TargetInstance = AddEmitterToHeadResult
+		-- upvalues: AudioDeviceInput (copy), addEmitterToHead (upval), log (upval), hookupDeviceInputToEmitter (upval)
+		hookupDeviceInputToEmitter(Character, AudioDeviceInput)
 	end)
 	log("Creating device for ", Player.Name)
 end
 
 local function playerHasDevice(p1)
-	-- upvalues: t (copy), VoiceDefaultTagsVoiceChatDevice1 (copy), VoiceChatAudioDeviceInputModule (copy)
-	local Entry = t[p1]
+	-- upvalues: T (copy), VoiceDefaultTagsVoiceChatDevice1 (copy), VoiceChatAudioDeviceInputModule (copy)
+	local Entry = T[p1]
 	
-	return if VoiceDefaultTagsVoiceChatDevice1 and VoiceChatAudioDeviceInputModule then VoiceChatAudioDeviceInputModule.hasVoiceChatAudioDeviceInput(Entry) else Entry ~= nil and next(Entry) ~= nil
+	if VoiceDefaultTagsVoiceChatDevice1 and VoiceChatAudioDeviceInputModule then
+		return VoiceChatAudioDeviceInputModule.hasVoiceChatAudioDeviceInput(Entry)
+	else
+		return Entry ~= nil and next(Entry) ~= nil
+	end
 end
 
 if VoiceChatService.UseNewAudioApi then
@@ -287,13 +249,13 @@ if VoiceChatService.UseNewAudioApi then
 			Players1.PlayerAdded:Connect(createAudioDevice)
 		end
 		Players1.PlayerRemoving:Connect(function(Player)
-			-- upvalues: t (copy), CharacterAddedConnections (copy), log (copy)
-			local Entry = t[Player]
+			-- upvalues: T (copy), CharacterAddedConnections (copy), log (copy)
+			local Entry = T[Player]
 			local CharacterAddedConnection = CharacterAddedConnections[Player]
 			log(Player.Name, "removed. Deleting instance", Entry)
 			
 			if Entry then
-				t[Player] = nil
+				T[Player] = nil
 			end
 			if CharacterAddedConnection then
 				CharacterAddedConnection:Disconnect()
@@ -311,11 +273,11 @@ if VoiceChatService.UseNewAudioApi then
 				end
 			end)
 		end
-		for _, player in Players1:GetPlayers() do
+		for _, Player in Players1:GetPlayers() do
 			if AvatarChatServicePlayerClientFeaturesResolvedEngineFeature then
-				Callback(player)
+				Callback(Player)
 			else
-				createAudioDevice(player)
+				createAudioDevice(Player)
 			end
 		end
 	end
@@ -328,8 +290,6 @@ if VoiceChatService.UseNewAudioApi then
 		if not FFlagExpChatDictation or not Key:IsDescendantOf(CoreGui) then
 			Key.Active = false
 			trackDevice(Key)
-			
-			return
 		end
 	end
 	
@@ -354,15 +314,15 @@ if VoiceChatService.UseNewAudioApi then
 			end
 		end)
 	end
-	for _, audioInstance in SoundService:GetAudioInstances() do
-		if audioInstance:IsA("AudioDeviceInput") and (not FFlagExpChatDictation or not audioInstance:IsDescendantOf(CoreGui)) then
-			audioInstance.Active = false
-			trackDevice(audioInstance)
+	for _, AudioInstance in SoundService:GetAudioInstances() do
+		if AudioInstance:IsA("AudioDeviceInput") and (not FFlagExpChatDictation or not AudioInstance:IsDescendantOf(CoreGui)) then
+			AudioInstance.Active = false
+			trackDevice(AudioInstance)
 		end
 	end
 	SetUserActive.OnServerEvent:Connect(function(Player, Active)
-		-- upvalues: t (copy), log (copy)
-		local Entry = t[Player]
+		-- upvalues: T (copy), log (copy)
+		local Entry = T[Player]
 		
 		if not Entry then
 			log("Attempting to set Active property for user", Player, "without saved AudioDeviceInput")

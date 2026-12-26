@@ -1,5 +1,9 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local _ = require(CorePackages.Packages.Cryo)
+local RoduxModule = require(CorePackages.Packages.Rodux)
 local ChatSettingsModule = require(script.Parent.Parent.ChatSettings)
 
 local function deepCopy(ChatSettingsModule)
@@ -7,26 +11,26 @@ local function deepCopy(ChatSettingsModule)
 	if type(ChatSettingsModule) ~= "table" then
 		return ChatSettingsModule
 	end
-	local t = {}
+	local T = {}
 	
-	for i, value in pairs(ChatSettingsModule) do
-		t[i] = deepCopy(value)
+	for i, Value in pairs(ChatSettingsModule) do
+		T[i] = deepCopy(Value)
 	end
-	return t
+	return T
 end
 
 local function mergeInto(p1, Settings)
 	-- upvalues: mergeInto (copy)
-	for i, setting in pairs(Settings) do
-		if type(setting) ~= "table" then
-			p1[i] = setting
+	for i, Setting in pairs(Settings) do
+		if type(Setting) ~= "table" then
+			p1[i] = Setting
 		elseif p1[i] then
-			mergeInto(p1[i], setting)
+			mergeInto(p1[i], Setting)
 		end
 	end
 end
 
-return (require(CorePackages.Packages.Rodux).createReducer(ChatSettingsModule, {
+return (RoduxModule.createReducer(ChatSettingsModule, {
 	[require(script.Parent.Parent.Actions.UpdateChatSettings).name] = function(_, p2)
 		-- upvalues: deepCopy (copy), ChatSettingsModule (copy), mergeInto (copy)
 		local DeepCopyResult = deepCopy(ChatSettingsModule)
@@ -34,10 +38,10 @@ return (require(CorePackages.Packages.Rodux).createReducer(ChatSettingsModule, {
 		local UserSpecificSettings = p2.settings.UserSpecificSettings
 		
 		if UserSpecificSettings then
-			for i, userSpecificSetting in pairs(UserSpecificSettings) do
+			for i, UserSpecificSetting in pairs(UserSpecificSettings) do
 				local DeepCopyResult1 = deepCopy(ChatSettingsModule)
 				DeepCopyResult1.UserSpecificSettings = nil
-				mergeInto(DeepCopyResult1, userSpecificSetting)
+				mergeInto(DeepCopyResult1, UserSpecificSetting)
 				DeepCopyResult.UserSpecificSettings[i] = DeepCopyResult1
 			end
 		end

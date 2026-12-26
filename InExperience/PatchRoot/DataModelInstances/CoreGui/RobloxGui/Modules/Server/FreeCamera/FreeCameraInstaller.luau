@@ -1,7 +1,10 @@
-﻿local AllowLuobuFreecamGroup = game:DefineFastFlag("AllowLuobuFreecamGroup", false)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local AllowLuobuFreecamGroup = game:DefineFastFlag("AllowLuobuFreecamGroup", false)
 local PlayerScriptStatusPropertyEngineFeature = game:DefineFastFlag("FreeCameraToIAS", false) and game:GetEngineFeature("PlayerScriptStatusProperty")
-local list = { 4358041 }
-local list1 = { 7842878 }
+local List = { 4358041 }
+local List1 = { 7842878 }
 local Players = game:GetService("Players")
 local PolicyService = game:GetService("PolicyService")
 local RunService = game:GetService("RunService")
@@ -9,7 +12,7 @@ local StarterPlayer = game:GetService("StarterPlayer")
 local ServerUtilModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Server.ServerUtil)
 
 return function()
-	-- upvalues: PlayerScriptStatusPropertyEngineFeature (copy), StarterPlayer (copy), ServerUtilModule (copy), RunService (copy), list (copy), AllowLuobuFreecamGroup (copy), PolicyService (copy), list1 (copy), Players (copy)
+	-- upvalues: PlayerScriptStatusPropertyEngineFeature (copy), StarterPlayer (copy), ServerUtilModule (copy), RunService (copy), List (copy), AllowLuobuFreecamGroup (copy), PolicyService (copy), List1 (copy), Players (copy)
 	local function WaitForChildOfClass(Object, ClassName)
 		local ClassName1 = Object:FindFirstChildOfClass(ClassName)
 		while not ClassName1 or ClassName1.ClassName ~= ClassName do
@@ -41,7 +44,7 @@ return function()
 	end
 	
 	local function ShouldAddFreeCam(Player): boolean
-		-- upvalues: RunService (upval), list (upval), AllowLuobuFreecamGroup (upval), PolicyService (upval), list1 (upval)
+		-- upvalues: RunService (upval), List (upval), AllowLuobuFreecamGroup (upval), PolicyService (upval), List1 (upval)
 		if RunService:IsStudio() then
 			return true
 		end
@@ -53,16 +56,16 @@ return function()
 		if Success and Result then
 			return true
 		end
-		for _, value in ipairs(list) do
-			local Success1, Result1 = pcall(Player.IsInGroup, Player, value)
+		for _, Value in ipairs(List) do
+			local Success1, Result1 = pcall(Player.IsInGroup, Player, Value)
 			
 			if Success1 and Result1 then
 				return true
 			end
 		end
 		if AllowLuobuFreecamGroup and game:GetEngineFeature("LuobuModerationStatus") and PolicyService.IsLuobuServer == Enum.TriStateBoolean.True then
-			for _, value1 in ipairs(list1) do
-				local Success2, Result2 = pcall(Player.IsInGroup, Player, value1)
+			for _, Value1 in ipairs(List1) do
+				local Success2, Result2 = pcall(Player.IsInGroup, Player, Value1)
 				
 				if Success2 and Result2 then
 					return true
@@ -81,7 +84,7 @@ return function()
 	
 	Players.PlayerAdded:Connect(PlayerAdded)
 	
-	for _, player in ipairs(Players:GetPlayers()) do
-		coroutine.wrap(PlayerAdded)(player)
+	for _, Player in ipairs(Players:GetPlayers()) do
+		coroutine.wrap(PlayerAdded)(Player)
 	end
 end

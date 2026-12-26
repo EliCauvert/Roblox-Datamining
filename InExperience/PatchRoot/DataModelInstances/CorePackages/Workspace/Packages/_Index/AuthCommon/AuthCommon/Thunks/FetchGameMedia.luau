@@ -1,4 +1,7 @@
-﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local PromiseModule = require(AuthCommon.Parent.Promise)
 local GetGameMediaModule = require(AuthCommon.Http.Requests.GetGameMedia)
 
@@ -19,11 +22,11 @@ function FetchGameMedia(p1, p2)
 		end
 		local List = {}
 		
-		for _, entry in ipairs(Data) do
+		for _, Entry in ipairs(Data) do
 			table.insert(List, {
-				id = entry.id,
-				assetTypeId = entry.assetTypeId,
-				imageId = entry.imageId
+				id = Entry.id,
+				assetTypeId = Entry.assetTypeId,
+				imageId = Entry.imageId
 			})
 		end
 		return PromiseModule.resolve(List)

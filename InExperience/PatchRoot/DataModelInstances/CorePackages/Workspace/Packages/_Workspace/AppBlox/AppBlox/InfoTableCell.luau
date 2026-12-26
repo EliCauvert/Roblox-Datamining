@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script:FindFirstAncestor("AppBlox").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -8,11 +11,11 @@ local Enums = FoundationModule.Enums
 
 local function v7() end
 
-local config = { affordance = Enums.StateLayerAffordance.None }
+local Data = { affordance = Enums.StateLayerAffordance.None }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), View (copy), v7 (copy), config (copy), Divider (copy), Icon (copy), Enums (copy)
-	local v1 = (p1.numColumns or 1) == 1
+	-- upvalues: ReactModule (copy), View (copy), v7 (copy), Data (copy), Divider (copy), Icon (copy), Enums (copy)
+	local Enabled = (p1.numColumns or 1) == 1
 	local IsSelectable = p1.selectable ~= false
 	
 	return ReactModule.createElement(View, {
@@ -22,29 +25,29 @@ return ReactModule.memo(function(p1)
 			-- upvalues: IsSelectable (copy), p1 (copy)
 			return if IsSelectable then { Selectable = true, SelectionOrder = p1.selectionOrder } else nil
 		end, { IsSelectable, p1.selectionOrder }),
-		stateLayer = if IsSelectable and not p1.onActivated then config else nil,
+		stateLayer = if IsSelectable and not p1.onActivated then Data else nil,
 		testId = p1.testId
 	}, {
-		TopDivider = if v1 then nil else ReactModule.createElement(Divider, { LayoutOrder = 1 }),
+		TopDivider = if Enabled then nil else ReactModule.createElement(Divider, { LayoutOrder = 1 }),
 		LabelValueContainer = ReactModule.createElement(View, {
 			LayoutOrder = 2,
 			tag = {
-				["row size-full-0 auto-y flex-x-between gap-medium padding-y-large"] = v1,
-				["col size-full-0 auto-y padding-y-medium"] = not v1
+				["row size-full-0 auto-y flex-x-between gap-medium padding-y-large"] = Enabled,
+				["col size-full-0 auto-y padding-y-medium"] = not Enabled
 			}
 		}, {
 			Label = p1.labelComponent,
 			ValueContainer = ReactModule.createElement(View, {
 				LayoutOrder = 2,
 				tag = {
-					["row size-0-full auto-xy fill align-x-right"] = v1,
-					["row size-full-0 auto-y"] = not v1
+					["row size-0-full auto-xy fill align-x-right"] = Enabled,
+					["row size-full-0 auto-y"] = not Enabled
 				}
 			}, {
 				Value = p1.valueComponent,
 				ChevronIcon = if p1.onActivated then ReactModule.createElement(Icon, { name = Enums.IconName.ChevronSmallRight }) else nil
 			})
 		}),
-		BottomDivider = if p1.isLastInSingleColumn or not v1 then nil else ReactModule.createElement(Divider, { LayoutOrder = 3 })
+		BottomDivider = if p1.isLastInSingleColumn or not Enabled then nil else ReactModule.createElement(Divider, { LayoutOrder = 3 })
 	})
 end)

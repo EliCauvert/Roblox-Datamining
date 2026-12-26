@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Badges").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local Parent = script:FindFirstAncestor("Badges").Parent
 local FetchBadgeDetailsPageModule = require(script.Parent.fetchBadgeDetailsPage)
 local GetBadgeDetailsPageKeyModule = require(script.Parent.getBadgeDetailsPageKey)
 local _ = require(Parent.Navigation)
@@ -18,21 +21,20 @@ local CompositionTags = require(Parent.AppComposition).CompositionTags
 local SetIsBadgeDetailsSheetOpenFunction = require(script.Parent.BadgeDetailsSheetState).setIsBadgeDetailsSheetOpen
 local FFlagSduiPageEntryUseSharedHooks = require(Parent.SharedFlags).FFlagSduiPageEntryUseSharedHooks
 
-local function _(p1, p2)
+local function getFromPropsOrNavigationParams(p1, p2) --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
 	local ExtraPropsParam = p1.navigation and p1.navigation.getParam("extraProps")
 	
 	return p1[p2] or ExtraPropsParam and ExtraPropsParam[p2]
 end
 
-local _ = function(Text, Text1): string
+local function _(Text, Text1): string
 	return Text .. "_" .. Text1
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), GetBadgeDetailsPageKeyModule (copy), ReactModule (copy), SduiLoadTimer (copy), UseNavigationFunction (copy), UseRouteNameFunction (copy), UseNavigationFocusFunction (copy), UseBreakpointXOrSmallerFunction (copy), ResponsiveModule (copy), FetchBadgeDetailsPageModule (copy), SetIsBadgeDetailsSheetOpenFunction (copy), SduiFeatureEntryPoint (copy), SduiPageEntryPoint (copy), FFlagSduiPageEntryUseSharedHooks (copy), CompositionTags (copy), FoundationModule (copy)
+	-- upvalues: UseTokensFunction (copy), GetBadgeDetailsPageKeyModule (copy), ReactModule (copy), SduiLoadTimer (copy), UseNavigationFunction (copy), UseRouteNameFunction (copy), UseNavigationFocusFunction (copy), UseBreakpointXOrSmallerFunction (copy), ResponsiveModule (copy), FetchBadgeDetailsPageModule (copy), SetIsBadgeDetailsSheetOpenFunction (copy), SduiFeatureEntryPoint (copy), SduiPageEntryPoint (copy), FFlagSduiPageEntryUseSharedHooks (copy), CompositionTags (copy), FoundationModule (copy), getFromPropsOrNavigationParams (copy)
 	local UseTokensResult = UseTokensFunction()
-	local ExtraPropsParam = p1.navigation and p1.navigation.getParam("extraProps")
-	local BadgeId = p1.badgeId or ExtraPropsParam and ExtraPropsParam.badgeId
+	local BadgeId = getFromPropsOrNavigationParams(p1, "badgeId")
 	local BadgeDetailsPageKeyModule = GetBadgeDetailsPageKeyModule(BadgeId)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), SduiLoadTimer (upval)
@@ -83,50 +85,56 @@ return ReactModule.memo(function(p1)
 		})
 	end, { BadgeDetailsPageKeyModule, UseMemoResult })
 	
-	return if BadgeId == nil then nil elseif UseBreakpointXOrSmallerResult then ReactModule.createElement(SduiPageEntryPoint, {
-		appPage = "BadgeDetails",
-		includeNavigationHeaderBar = true,
-		configKey = BadgeDetailsPageKeyModule,
-		identifier = if FFlagSduiPageEntryUseSharedHooks then "badge_details_feed" else BadgeDetailsPageKeyModule .. "_" .. "badge_details_feed",
-		pageTimer = UseMemoResult,
-		renderUtilities = UseResult1,
-		contentTag = CompositionTags.ContentRegion.Body
-	}) else ReactModule.createElement(FoundationModule.Sheet.Root, {
-		snapPoints = { 1 },
-		isOpen = UseNavigationFocusResult,
-		displaySize = FoundationModule.Enums.DialogSize.Large,
-		onClose = UseResult
-	}, {
-		Header = ReactModule.createElement(FoundationModule.Sheet.Header, { hasCloseAffordance = true }, {
-			ContextMenu = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				Size = UDim2.new(1, 0, 1, 0)
-			}, {
-				UIListLayout = ReactModule.createElement("UIListLayout", {
-					FillDirection = Enum.FillDirection.Horizontal,
-					HorizontalAlignment = Enum.HorizontalAlignment.Right,
-					VerticalAlignment = Enum.VerticalAlignment.Center,
-					SortOrder = Enum.SortOrder.LayoutOrder
-				}),
-				ContextMenuEntryPoint = ReactModule.createElement("Frame", {
-					LayoutOrder = 1,
-					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-					AutomaticSize = Enum.AutomaticSize.XY
-				}, { EntryPoint = UseResult1() })
-			})
-		}),
-		Content = ReactModule.createElement(FoundationModule.Sheet.Content, { scrollingFrameRef = UseRefResult }, ReactModule.createElement(SduiPageEntryPoint, {
+	if BadgeId == nil then
+		return nil
+	elseif UseBreakpointXOrSmallerResult then
+		return ReactModule.createElement(SduiPageEntryPoint, {
 			appPage = "BadgeDetails",
-			includeNavigationHeaderBar = false,
-			disableRootPadding = true,
-			snackbarPortalLayoutOrder = 2147483647,
+			includeNavigationHeaderBar = true,
 			configKey = BadgeDetailsPageKeyModule,
 			identifier = if FFlagSduiPageEntryUseSharedHooks then "badge_details_feed" else BadgeDetailsPageKeyModule .. "_" .. "badge_details_feed",
 			pageTimer = UseMemoResult,
-			backgroundStyle = UseTokensResult.Color.None,
-			scrollingFrameRef = UseRefResult
-		}))
-	})
+			renderUtilities = UseResult1,
+			contentTag = CompositionTags.ContentRegion.Body
+		})
+	else
+		return ReactModule.createElement(FoundationModule.Sheet.Root, {
+			snapPoints = { 1 },
+			isOpen = UseNavigationFocusResult,
+			displaySize = FoundationModule.Enums.DialogSize.Large,
+			onClose = UseResult
+		}, {
+			Header = ReactModule.createElement(FoundationModule.Sheet.Header, { hasCloseAffordance = true }, {
+				ContextMenu = ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					BorderSizePixel = 0,
+					Size = UDim2.new(1, 0, 1, 0)
+				}, {
+					UIListLayout = ReactModule.createElement("UIListLayout", {
+						FillDirection = Enum.FillDirection.Horizontal,
+						HorizontalAlignment = Enum.HorizontalAlignment.Right,
+						VerticalAlignment = Enum.VerticalAlignment.Center,
+						SortOrder = Enum.SortOrder.LayoutOrder
+					}),
+					ContextMenuEntryPoint = ReactModule.createElement("Frame", {
+						LayoutOrder = 1,
+						BackgroundTransparency = 1,
+						BorderSizePixel = 0,
+						AutomaticSize = Enum.AutomaticSize.XY
+					}, { EntryPoint = UseResult1() })
+				})
+			}),
+			Content = ReactModule.createElement(FoundationModule.Sheet.Content, { scrollingFrameRef = UseRefResult }, ReactModule.createElement(SduiPageEntryPoint, {
+				appPage = "BadgeDetails",
+				includeNavigationHeaderBar = false,
+				disableRootPadding = true,
+				snackbarPortalLayoutOrder = 2147483647,
+				configKey = BadgeDetailsPageKeyModule,
+				identifier = if FFlagSduiPageEntryUseSharedHooks then "badge_details_feed" else BadgeDetailsPageKeyModule .. "_" .. "badge_details_feed",
+				pageTimer = UseMemoResult,
+				backgroundStyle = UseTokensResult.Color.None,
+				scrollingFrameRef = UseRefResult
+			}))
+		})
+	end
 end)

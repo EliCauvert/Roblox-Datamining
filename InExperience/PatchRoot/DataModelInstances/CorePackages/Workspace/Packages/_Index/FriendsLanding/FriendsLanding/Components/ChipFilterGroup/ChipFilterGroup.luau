@@ -1,4 +1,7 @@
-﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local Parent = FriendsLanding.Parent
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local DependencyArrayFunction = require(Parent.RoactUtils).Hooks.dependencyArray
@@ -14,19 +17,19 @@ local Ids = {
 	FilterStatesModule.Online,
 	FilterStatesModule.Trusted
 }
-local config = {
+local Map = {
 	[FilterStatesModule.All] = "all",
 	[FilterStatesModule.Online] = "online",
 	[FilterStatesModule.Trusted] = "trusted"
 }
-local list = {
+local List = {
 	"allFriendsChip",
 	"onlineFriendsChip",
 	"trustedFriendsChip"
 }
 
 function ChipFilterGroup(p1)
-	-- upvalues: ReactModule (copy), FriendsLandingContextModule (copy), UseLocalizationFunction (copy), Ids (copy), list (copy), Chip (copy), FFlagTrustedFriendStarEnabled (copy), config (copy), FilterStatesModule (copy), FoundationModule (copy), FFlagDisableFriendsLandingFilterChipsWithNoFriendsModule (copy), DependencyArrayFunction (copy)
+	-- upvalues: ReactModule (copy), FriendsLandingContextModule (copy), UseLocalizationFunction (copy), Ids (copy), List (copy), Chip (copy), FFlagTrustedFriendStarEnabled (copy), Map (copy), FilterStatesModule (copy), FoundationModule (copy), FFlagDisableFriendsLandingFilterChipsWithNoFriendsModule (copy), DependencyArrayFunction (copy)
 	local Filter = ReactModule.useContext(FriendsLandingContextModule.Context).filter
 	local UseLocalizationResult = UseLocalizationFunction({
 		all = "Feature.Friends.Label.All",
@@ -34,21 +37,21 @@ function ChipFilterGroup(p1)
 		trusted = "Feature.Friends.TrustedConnection.Label.Trusted"
 	})
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Ids (upval), list (upval), ReactModule (upval), Chip (upval), FFlagTrustedFriendStarEnabled (upval), config (upval), UseLocalizationResult (copy), FilterStatesModule (upval), FoundationModule (upval), p1 (copy), Filter (copy), FFlagDisableFriendsLandingFilterChipsWithNoFriendsModule (upval)
+		-- upvalues: Ids (upval), List (upval), ReactModule (upval), Chip (upval), FFlagTrustedFriendStarEnabled (upval), Map (upval), UseLocalizationResult (copy), FilterStatesModule (upval), FoundationModule (upval), p1 (copy), Filter (copy), FFlagDisableFriendsLandingFilterChipsWithNoFriendsModule (upval)
 		local Elements = {}
 		
-		for LayoutOrder, id in ipairs(Ids) do
-			Elements[list[LayoutOrder]] = ReactModule.createElement(Chip, {
-				id = id,
-				testId = if FFlagTrustedFriendStarEnabled then `--social-friends-landing-chip-filter-{config[id]}` else nil,
-				text = UseLocalizationResult[config[id]],
-				leading = if FFlagTrustedFriendStarEnabled and id == FilterStatesModule.Trusted then FoundationModule.Enums.IconName.CircleStar else nil,
+		for LayoutOrder, Id in ipairs(Ids) do
+			Elements[List[LayoutOrder]] = ReactModule.createElement(Chip, {
+				id = Id,
+				testId = if FFlagTrustedFriendStarEnabled then `--social-friends-landing-chip-filter-{Map[Id]}` else nil,
+				text = UseLocalizationResult[Map[Id]],
+				leading = if FFlagTrustedFriendStarEnabled and Id == FilterStatesModule.Trusted then FoundationModule.Enums.IconName.CircleStar else nil,
 				LayoutOrder = LayoutOrder,
 				onActivated = function()
-					-- upvalues: p1 (upval), id (copy)
-					p1.onActivated(id)
+					-- upvalues: p1 (upval), Id (copy)
+					p1.onActivated(Id)
 				end,
-				isChecked = Filter == id,
+				isChecked = Filter == Id,
 				isDisabled = if FFlagDisableFriendsLandingFilterChipsWithNoFriendsModule then p1.isDisabled else nil
 			})
 		end

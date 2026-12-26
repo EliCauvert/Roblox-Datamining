@@ -1,13 +1,16 @@
-﻿local _ = require(script.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local _ = require(script.Parent.types)
 local MonetizationClientToolModule = require(script.Parent.monetizationClientTool)
 local FFlagCreatorAgentChatMonetizationOneConsentModule = require(script.Parent.FFlagCreatorAgentChatMonetizationOneConsent)
-local list = {
+local List = {
 	"create", "list", "update", "activate", "deactivate", "delete"
 }
-local MAXIMUMSAFEINTEGER = MonetizationClientToolModule.MAXIMUM_SAFE_INTEGER
-local List = { "consumable", "currency", "durable" }
+local MaximumSafeInteger = MonetizationClientToolModule.MAXIMUM_SAFE_INTEGER
+local List1 = { "consumable", "currency", "durable" }
 
-local function _(p1): boolean
+local function hasRequiredCreateFields(p1): boolean
 	return p1.name ~= nil and (p1.name ~= "" and (p1.productType ~= nil and p1.priceInRobux ~= nil))
 end
 
@@ -20,21 +23,21 @@ return {
 			additionalProperties = false,
 			required = { "action" },
 			properties = {
-				action = { type = "string", enum = list },
+				action = { type = "string", enum = List },
 				name = { type = "string" },
 				description = { type = "string" },
-				productType = { type = "string", enum = List },
+				productType = { type = "string", enum = List1 },
 				priceInRobux = {
 					type = "integer",
 					minimum = 49,
-					maximum = MAXIMUMSAFEINTEGER
+					maximum = MaximumSafeInteger
 				},
 				subscriptionId = { type = "string" },
 				cancelRenewals = { type = "boolean" },
 				imageAssetId = {
 					type = "integer",
 					minimum = 1,
-					maximum = MAXIMUMSAFEINTEGER
+					maximum = MaximumSafeInteger
 				},
 				createAndGoLive = if FFlagCreatorAgentChatMonetizationOneConsentModule then {
 					type = "boolean",
@@ -45,8 +48,8 @@ return {
 	},
 	findRequestInTurnState = MonetizationClientToolModule.createRequestFinder("manage_subscription"),
 	parseInput = function(p1)
-		-- upvalues: MonetizationClientToolModule (copy), list (copy), MAXIMUMSAFEINTEGER (copy), List (copy), FFlagCreatorAgentChatMonetizationOneConsentModule (copy)
-		local ParseActionResult, ParseActionResult2 = MonetizationClientToolModule.parseAction(p1, list)
+		-- upvalues: MonetizationClientToolModule (copy), List (copy), MaximumSafeInteger (copy), List1 (copy), FFlagCreatorAgentChatMonetizationOneConsentModule (copy)
+		local ParseActionResult, ParseActionResult2 = MonetizationClientToolModule.parseAction(p1, List)
 		
 		if ParseActionResult == nil then
 			return nil, ParseActionResult2
@@ -59,17 +62,17 @@ return {
 		if p1.cancelRenewals ~= nil and typeof(p1.cancelRenewals) ~= "boolean" then
 			return nil, "cancelRenewals must be a boolean."
 		end
-		local ParsePriceResult, ParsePriceResult2 = MonetizationClientToolModule.parsePrice(p1.priceInRobux, 49, MAXIMUMSAFEINTEGER)
+		local ParsePriceResult, ParsePriceResult2 = MonetizationClientToolModule.parsePrice(p1.priceInRobux, 49, MaximumSafeInteger)
 		
 		if ParsePriceResult2 ~= nil then
 			return nil, ParsePriceResult2
 		end
 		local Lowered = if p1.productType == nil then nil else string.lower(p1.productType)
 		
-		if Lowered ~= nil and not table.find(List, Lowered) then
+		if Lowered ~= nil and not table.find(List1, Lowered) then
 			return nil, "productType must be consumable, currency or durable."
 		end
-		local config = {
+		local Data = {
 			action = ParseActionResult,
 			name = p1.name,
 			description = p1.description,
@@ -80,8 +83,8 @@ return {
 			imageAssetId = MonetizationClientToolModule.parsePositiveSafeInteger(p1.imageAssetId)
 		}
 		
-		if p1.imageAssetId ~= nil and config.imageAssetId == nil then
-			return nil, ("imageAssetId must be a positive integer no greater than %.0f."):format(MAXIMUMSAFEINTEGER)
+		if p1.imageAssetId ~= nil and Data.imageAssetId == nil then
+			return nil, ("imageAssetId must be a positive integer no greater than %.0f."):format(MaximumSafeInteger)
 		end
 		if p1.createAndGoLive ~= nil and not FFlagCreatorAgentChatMonetizationOneConsentModule then
 			return nil, "createAndGoLive is unavailable."
@@ -91,7 +94,7 @@ return {
 		if ParseCreateAndGoLiveResult2 ~= nil then
 			return nil, ParseCreateAndGoLiveResult2
 		end
-		config.createAndGoLive = ParseCreateAndGoLiveResult
+		Data.createAndGoLive = ParseCreateAndGoLiveResult
 		
 		if (ParseActionResult == "create" or ParseActionResult == "list") and p1.subscriptionId ~= nil then
 			return nil, "subscriptionId is only used to update, activate, deactivate or delete a subscription."
@@ -102,23 +105,23 @@ return {
 		elseif ParseActionResult ~= "deactivate" and p1.cancelRenewals ~= nil then
 			return nil, "cancelRenewals is only used on deactivate."
 		elseif ParseActionResult == "create" then
-			if config.name == nil or (config.name == "" or (config.productType == nil or config.priceInRobux == nil)) then
+			if Data.name == nil or (Data.name == "" or (Data.productType == nil or Data.priceInRobux == nil)) then
 				return nil, "A name, productType and priceInRobux are required to create a subscription."
 			end
-		elseif ParseActionResult ~= "list" and config.subscriptionId == nil then
+		elseif ParseActionResult ~= "list" and Data.subscriptionId == nil then
 			return nil, "A subscriptionId is required for this action."
 		elseif ParseActionResult == "update" then
-			if config.name ~= nil then
+			if Data.name ~= nil then
 				return nil, "A subscription's name can't be changed after it is created."
-			elseif config.productType ~= nil then
+			elseif Data.productType ~= nil then
 				return nil, "A subscription's product type can't be changed after it is created."
-			elseif config.description == nil and (config.priceInRobux == nil and config.imageAssetId == nil) then
+			elseif Data.description == nil and (Data.priceInRobux == nil and Data.imageAssetId == nil) then
 				return nil, "An update needs a description, priceInRobux or imageAssetId."
 			end
-		elseif ParseActionResult == "deactivate" and config.cancelRenewals == nil then
+		elseif ParseActionResult == "deactivate" and Data.cancelRenewals == nil then
 			return nil, "cancelRenewals is required: ask the creator whether current subscribers keep renewing."
 		end
-		return config, nil
+		return Data, nil
 	end,
 	getActionKind = MonetizationClientToolModule.getActionKind,
 	formatResultContent = MonetizationClientToolModule.formatResultContent,

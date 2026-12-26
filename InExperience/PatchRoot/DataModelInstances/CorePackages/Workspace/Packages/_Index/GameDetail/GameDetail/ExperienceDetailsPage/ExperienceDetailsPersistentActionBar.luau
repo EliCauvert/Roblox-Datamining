@@ -1,4 +1,7 @@
-﻿local GameDetail = script:FindFirstAncestor("GameDetail")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local GameDetail = script:FindFirstAncestor("GameDetail")
 local Parent = GameDetail.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -36,31 +39,51 @@ local function PersistentActionBarContextualMessage(p1)
 	local UsePlayButtonStateResult = UsePlayButtonStateFunction(UseRoactServiceResult, p1.universeId)
 	local UsePlayButtonContextualMessageResult = UsePlayButtonContextualMessageFunction(p1.universeId, UsePlayButtonStateResult.playButtonState, UsePlayButtonStateResult.playabilityStatus)
 	
-	return if UsePlayButtonContextualMessageResult == nil or UsePlayButtonContextualMessageResult == "" then nil else ReactModule.createElement(View, {
-		tag = "size-full-0 auto-xy",
-		LayoutOrder = 2,
-		testId = "--edp-persistent-action-bar-contextual-message"
-	}, {
-		Text = ReactModule.createElement(Text, {
-			tag = "auto-xy text-body-medium text-wrap text-align-x-left",
-			textStyle = UseTokensResult.Color.Content.Emphasis,
-			Text = UsePlayButtonContextualMessageResult,
-			ref = UseRefResult
-		}),
-		ImpressionsDetector = ReactModule.createElement(PlayButtonContextualMessageImpressionsDetector, {
-			scrollViewPositionChangedSignal = nil,
-			containerRef = UseRefResult,
-			universeId = p1.universeId,
-			playabilityStatus = UsePlayButtonStateResult.playabilityStatus,
-			contextualMessage = UsePlayButtonContextualMessageResult,
-			pageContext = AppPage.GameDetail
+	if UsePlayButtonContextualMessageResult == nil or UsePlayButtonContextualMessageResult == "" then
+		return nil
+	else
+		return ReactModule.createElement(View, {
+			tag = "size-full-0 auto-xy",
+			LayoutOrder = 2,
+			testId = "--edp-persistent-action-bar-contextual-message"
+		}, {
+			Text = ReactModule.createElement(Text, {
+				tag = "auto-xy text-body-medium text-wrap text-align-x-left",
+				textStyle = UseTokensResult.Color.Content.Emphasis,
+				Text = UsePlayButtonContextualMessageResult,
+				ref = UseRefResult
+			}),
+			ImpressionsDetector = ReactModule.createElement(PlayButtonContextualMessageImpressionsDetector, {
+				scrollViewPositionChangedSignal = nil,
+				containerRef = UseRefResult,
+				universeId = p1.universeId,
+				playabilityStatus = UsePlayButtonStateResult.playabilityStatus,
+				contextualMessage = UsePlayButtonContextualMessageResult,
+				pageContext = AppPage.GameDetail
+			})
 		})
-	})
+	end
 end
 
 return ReactModule.memo(function(p1)
 	-- upvalues: FFlagSduiEdpPlayButtonShowedMaturityRatingModule (copy), UseUiStatusFunction (copy), UiStatus (copy), ReactModule (copy), PlayButton (copy), ButtonSize (copy), FoundationModule (copy), FFlagLuaAppLaunchWhenLoadingEdp (copy), FFlagEnableGameJoinEarlyAccess (copy), View (copy), FFlagEnableSplitPaneEDPFix (copy), ColSizeFull0AutoYGapSmallBgSurface0AlignXCenterPaddingXMediumPaddingTopMedium (copy), SduiFeatureEntryPoint (copy), AppPage (copy), ExperienceDetailsPageConstantsModule (copy), ExperienceDetailsFallbackActionBarModule (copy), PersistentActionBarContextualMessage (copy), PlusEarlyAccessUpsellBanner (copy)
 	local IsUseUiStatusResultMatch = if FFlagSduiEdpPlayButtonShowedMaturityRatingModule then UseUiStatusFunction(p1.configKey) == UiStatus.Resolved else nil
+	local Element = ReactModule.createElement(PlayButton, {
+		useUIBloxButton = true,
+		launchOnReleaseAfterUnmount = true,
+		testId = "--edp-persistent-play-button",
+		universeId = p1.universeId,
+		referralSource = p1.referralSource,
+		launchSource = p1.launchSource,
+		experienceJoinData = p1.experienceJoinData,
+		placeId = p1.placeIdOverride,
+		buttonSize = ButtonSize.Large,
+		fillBehavior = FoundationModule.Enums.FillBehavior.Fill,
+		launchWhenLoading = if FFlagLuaAppLaunchWhenLoadingEdp then true else nil,
+		enableEarlyAccessPlusTooltip = if FFlagEnableGameJoinEarlyAccess then true else nil,
+		enableEarlyAccessState = if FFlagEnableGameJoinEarlyAccess then true else nil,
+		hasShownCompleteIarcRating = if FFlagSduiEdpPlayButtonShowedMaturityRatingModule then IsUseUiStatusResultMatch else nil
+	})
 	
 	return ReactModule.createElement("Frame", {
 		Size = UDim2.new(1, 0, 0, 0),
@@ -103,24 +126,7 @@ return ReactModule.memo(function(p1)
 						placeIdOverride = p1.placeIdOverride
 					})
 				}),
-				PersistentPlayButton = ReactModule.createElement(View, { tag = "grow auto-y", LayoutOrder = 2 }, {
-					PlayBtn = ReactModule.createElement(PlayButton, {
-						useUIBloxButton = true,
-						launchOnReleaseAfterUnmount = true,
-						testId = "--edp-persistent-play-button",
-						universeId = p1.universeId,
-						referralSource = p1.referralSource,
-						launchSource = p1.launchSource,
-						experienceJoinData = p1.experienceJoinData,
-						placeId = p1.placeIdOverride,
-						buttonSize = ButtonSize.Large,
-						fillBehavior = FoundationModule.Enums.FillBehavior.Fill,
-						launchWhenLoading = if FFlagLuaAppLaunchWhenLoadingEdp then true else nil,
-						enableEarlyAccessPlusTooltip = if FFlagEnableGameJoinEarlyAccess then true else nil,
-						enableEarlyAccessState = if FFlagEnableGameJoinEarlyAccess then true else nil,
-						hasShownCompleteIarcRating = if FFlagSduiEdpPlayButtonShowedMaturityRatingModule then IsUseUiStatusResultMatch else nil
-					})
-				})
+				PersistentPlayButton = ReactModule.createElement(View, { tag = "grow auto-y", LayoutOrder = 2 }, { PlayBtn = Element })
 			}),
 			ContextualMessage = ReactModule.createElement(PersistentActionBarContextualMessage, { universeId = p1.universeId }),
 			PlusUpsell = if FFlagEnableGameJoinEarlyAccess then ReactModule.createElement(PlusEarlyAccessUpsellBanner, { LayoutOrder = 3, universeId = p1.universeId }) else nil

@@ -1,6 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("SocialCards").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script:FindFirstAncestor("SocialCards").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local SquadExternalContractProviderModule = require(Parent.SquadsCore.SquadExternalContractProvider)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local UseCurrentSquadIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadId
 local UseCurrentSquadParentChannelIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadParentChannelId
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -10,10 +15,10 @@ local LeaveSquadFunction = require(Parent.SquadsCore.Thunks).leaveSquad
 local SquadButtonClickIntentionEnum = require(Parent.Squads.Enums).SquadButtonClickIntentionEnum
 local SquadButtonSourceEnum = require(Parent.Squads.Enums).SquadButtonSourceEnum
 local EventNamesModule = require(Parent.SquadsCore.EventNames)
-local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
+local SquadExternalContractContext = SquadExternalContractProviderModule.SquadExternalContractContext
 local SquadPromptType = require(Parent.SquadsCore.Enums).SquadPromptType
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local FFlagPartyDevAPIToRespectThirdPartySettingsEnabled = require(Parent.SharedFlags).FFlagPartyDevAPIToRespectThirdPartySettingsEnabled
+local FFlagPartyDevAPIToRespectThirdPartySettingsEnabled = SharedFlagsModule.FFlagPartyDevAPIToRespectThirdPartySettingsEnabled
 local UseCanAccessPartyModule = require(Parent.Squads.useCanAccessParty)
 
 return function(p1)
@@ -29,8 +34,9 @@ return function(p1)
 	local UseCurrentSquadParentChannelIdResult = UseCurrentSquadParentChannelIdFunction()
 	local UseContextResult = ReactModule.useContext(SquadExternalContractContext)
 	local UseParentChannelHasGroupUpResult = UseContextResult.useParentChannelHasGroupUp(p1.conversationId)
+	local UseCanAccessPartyModuleResult = UseCanAccessPartyModule()
 	local UseParentChannelHasSquadAccessResult = UseContextResult.useParentChannelHasSquadAccess(p1.conversationId)
-	local UseParentChannelHasSquadAccessResult1 = UseCanAccessPartyModule() and UseParentChannelHasSquadAccessResult
+	local UseParentChannelHasSquadAccessResult1 = UseCanAccessPartyModuleResult and UseParentChannelHasSquadAccessResult
 	local NoFFlagPartyDevAPIToRespectThirdPartySettingsEnabled = not FFlagPartyDevAPIToRespectThirdPartySettingsEnabled or UseContextResult.useIsChatEnabled()
 	local UseMemoResult = ReactModule.useMemo(function(): boolean
 		-- upvalues: UseCurrentSquadParentChannelIdResult (copy), p1 (copy)
@@ -77,8 +83,6 @@ return function(p1)
 					-- upvalues: UseNavigationResult (upval), p1 (upval)
 					UseNavigationResult.navigate("SquadLobby", { conversationId = p1.conversationId })
 				end, UseContextResult.squadLocation, not FFlagPartyDevAPIToRespectThirdPartySettingsEnabled or NoFFlagPartyDevAPIToRespectThirdPartySettingsEnabled))
-				
-				return
 			else
 				UseNavigationResult.navigate("SquadLobby", { conversationId = p1.conversationId })
 			end

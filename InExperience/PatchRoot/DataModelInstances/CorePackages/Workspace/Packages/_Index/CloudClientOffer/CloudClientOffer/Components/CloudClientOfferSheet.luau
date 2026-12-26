@@ -1,4 +1,7 @@
-﻿local CloudClientOffer = script:FindFirstAncestor("CloudClientOffer")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local CloudClientOffer = script:FindFirstAncestor("CloudClientOffer")
 local Parent = CloudClientOffer.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -14,17 +17,17 @@ local View = FoundationModule.View
 return function(p1)
 	-- upvalues: CloudClientOfferSheetTextModule (copy), UseLocalizationFunction (copy), ReactModule (copy), Text (copy), Sheet (copy), View (copy), Button (copy), ButtonVariant (copy)
 	local CloudClientOfferSheetTextModuleEntry = CloudClientOfferSheetTextModule[p1.offerKind]
-	local config = {
+	local Data = {
 		title = CloudClientOfferSheetTextModuleEntry.title,
 		body = CloudClientOfferSheetTextModuleEntry.body,
 		accept = CloudClientOfferSheetTextModuleEntry.accept,
 		decline = CloudClientOfferSheetTextModuleEntry.decline
 	}
 	
-	for i, feature in CloudClientOfferSheetTextModuleEntry.features do
-		config[`feature{i}`] = feature
+	for i, Feature in CloudClientOfferSheetTextModuleEntry.features do
+		Data[`feature{i}`] = Feature
 	end
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Data)
 	local UseRefResult = ReactModule.useRef(p1.onUnmount)
 	UseRefResult.current = p1.onUnmount
 	ReactModule.useEffect(function()
@@ -38,7 +41,7 @@ return function(p1)
 			end
 		end
 	end, {})
-	local config1 = {
+	local Data1 = {
 		Body = ReactModule.createElement(Text, {
 			LayoutOrder = 1,
 			tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
@@ -46,11 +49,11 @@ return function(p1)
 		})
 	}
 	
-	for feature1 in CloudClientOfferSheetTextModuleEntry.features do
-		config1[`Feature{feature1}`] = ReactModule.createElement(Text, {
+	for Feature1 in CloudClientOfferSheetTextModuleEntry.features do
+		Data1[`Feature{Feature1}`] = ReactModule.createElement(Text, {
 			tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-emphasis",
-			LayoutOrder = 1 + feature1,
-			Text = UseLocalizationResult[`feature{feature1}`]
+			LayoutOrder = 1 + Feature1,
+			Text = UseLocalizationResult[`feature{Feature1}`]
 		})
 	end
 	return ReactModule.createElement(Sheet.Root, {
@@ -65,7 +68,7 @@ return function(p1)
 			})
 		}),
 		Content = ReactModule.createElement(Sheet.Content, nil, {
-			Layout = ReactModule.createElement(View, { tag = "col gap-medium size-full-0 auto-y" }, config1)
+			Layout = ReactModule.createElement(View, { tag = "col gap-medium size-full-0 auto-y" }, Data1)
 		}),
 		Actions = ReactModule.createElement(Sheet.Actions, nil, {
 			Layout = ReactModule.createElement(View, { tag = "col gap-small size-full-0 auto-y" }, {

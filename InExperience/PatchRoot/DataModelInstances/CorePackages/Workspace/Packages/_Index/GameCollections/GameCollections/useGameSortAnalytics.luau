@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GameCollections").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
+
+local Parent = script:FindFirstAncestor("GameCollections").Parent
 local ReactModule = require(Parent.React)
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -15,12 +18,12 @@ local CalculateRowPositionFieldsFunction = require(Parent.UnifiedLogging).calcul
 local CryoModule = require(Parent.Cryo)
 local FFlagLuaAppLogGameAttributionError = require(Parent.SharedFlags).FFlagLuaAppLogGameAttributionError
 local FFlagLuaAppGameDetailsAttributionFix = require(Parent.SharedFlags).FFlagLuaAppGameDetailsAttributionFix
-local t = {}
+local T = {}
 
-local function _(p1, p2)
-	-- upvalues: CryoModule (copy), t (copy)
-	if p1 or p2 then
-		local JoinResult = CryoModule.Dictionary.join(p1 or t, p2 or t)
+local function mergeAnalyticsData(AnalyticsData, AnalyticsData1) --[[ Line: 28 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: CryoModule (copy), T (copy)
+	if AnalyticsData or AnalyticsData1 then
+		local JoinResult = CryoModule.Dictionary.join(AnalyticsData or T, AnalyticsData1 or T)
 		
 		return if next(JoinResult) then JoinResult else nil
 	else
@@ -30,49 +33,49 @@ end
 
 local Config = if FFlagLuaAppLogGameAttributionError then { GameDetail = "GameDetail", PlayIntent = "PlayIntent" } else nil
 
-local _ = function(p1, p2, p3)
-	return if p1 == nil then nil elseif p2 or p3 then p1.topicId else p1.gameSetTypeId
+local function getGameSetTypeId(p1, p2, IsSearchPageMatch) --[[ Line: 49 | Recovered 1 call inlined by the compiler ]]
+	return if p1 == nil then nil elseif p2 or IsSearchPageMatch then p1.topicId else p1.gameSetTypeId
 end
 
-local _ = function(p1, p2)
+local function getGameSetTargetId(p1, p2) --[[ Line: 61 | Recovered 1 call inlined by the compiler ]]
 	return if p2 or p1 == nil then nil else p1.gameSetTargetId
 end
 
-local _ = function(p1, p2)
+local function getAppliedFilters(p1, p2) --[[ Line: 71 | Recovered 1 call inlined by the compiler ]]
 	return if p2 or not p1 then nil else p1.appliedFilters
 end
 
 return function(p1, p2, SortIndex, PageName, p3, p4, p5, p6)
-	-- upvalues: UseStoreFunction (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), AppEventIngestService (copy), AppPage (copy), GameSortLoadSource (copy), ReactModule (copy), FFlagLuaAppGameDetailsAttributionFix (copy), ReportGameAttributionErrorFunction (copy), Config (copy), MutedErrorFunction (copy), CalculateRowPositionFieldsFunction (copy), CryoModule (copy), t (copy), GameCollectionItemTypes (copy), FFlagLuaAppLogGameAttributionError (copy), GamePlayIntentFunction (copy), FeedScrollFunction (copy)
+	-- upvalues: UseStoreFunction (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), AppEventIngestService (copy), AppPage (copy), GameSortLoadSource (copy), ReactModule (copy), FFlagLuaAppGameDetailsAttributionFix (copy), ReportGameAttributionErrorFunction (copy), Config (copy), MutedErrorFunction (copy), CalculateRowPositionFieldsFunction (copy), CryoModule (copy), T (copy), GameCollectionItemTypes (copy), FFlagLuaAppLogGameAttributionError (copy), GamePlayIntentFunction (copy), FeedScrollFunction (copy), getGameSetTypeId (copy), getGameSetTargetId (copy), getAppliedFilters (copy), mergeAnalyticsData (copy)
 	local UseStoreResult = UseStoreFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactAnalyticsCommonGameEvents)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppEventIngestService)
 	local IsPageNameMatch = PageName == AppPage.SearchPage
-	local TopicId = if p1 == nil then nil elseif p2 or IsPageNameMatch then p1.topicId else p1.gameSetTypeId
-	local GameSetTargetId = if p2 or p1 == nil then nil else p1.gameSetTargetId
-	local AppliedFilters = if p2 or not p1 then nil else p1.appliedFilters
+	local GameSetTypeId = getGameSetTypeId(p1, p2, IsPageNameMatch)
+	local GameSetTargetId = getGameSetTargetId(p1, p2)
+	local AppliedFilters = getAppliedFilters(p1, p2)
 	local SortLoadSource = if PageName == AppPage.Home and p1 and p1.topicId then GameSortLoadSource.getSortLoadSource(p1.topicId) else nil
 	local SortSubId = if p1 then p1.sortSubId else nil
 	local AnalyticsData = if p1 then p1.analyticsData else nil
 	
 	return ReactModule.useCallback(function(p7, ClickedUniverseId)
-		-- upvalues: FFlagLuaAppGameDetailsAttributionFix (upval), p4 (copy), ReportGameAttributionErrorFunction (upval), PageName (copy), Config (upval), TopicId (copy), GameSetTargetId (copy), SortIndex (copy), MutedErrorFunction (upval), CalculateRowPositionFieldsFunction (upval), p5 (copy), p6 (copy), AnalyticsData (copy), CryoModule (upval), t (upval), UseRoactServiceResult (copy), AppliedFilters (copy), SortLoadSource (copy), GameCollectionItemTypes (upval), SortSubId (copy)
+		-- upvalues: FFlagLuaAppGameDetailsAttributionFix (upval), p4 (copy), ReportGameAttributionErrorFunction (upval), PageName (copy), Config (upval), GameSetTypeId (copy), GameSetTargetId (copy), SortIndex (copy), MutedErrorFunction (upval), CalculateRowPositionFieldsFunction (upval), p5 (copy), p6 (copy), AnalyticsData (copy), CryoModule (upval), T (upval), UseRoactServiceResult (copy), AppliedFilters (copy), SortLoadSource (copy), GameCollectionItemTypes (upval), SortSubId (copy), mergeAnalyticsData (upval)
 		if FFlagLuaAppGameDetailsAttributionFix then
 			local v1 = nil
-			local v2 = nil
+			local Enabled = nil
 			
 			if p7 and p4 then
 				v1 = p4[p7]
-				v2 = not v1 or v1.universeId ~= ClickedUniverseId
+				Enabled = not v1 or v1.universeId ~= ClickedUniverseId
 			else
-				v2 = true
+				Enabled = true
 			end
-			if v2 then
+			if Enabled then
 				ReportGameAttributionErrorFunction(PageName, {
 					errorType = Config.GameDetail,
 					clickedUniverseId = ClickedUniverseId,
 					universeId = if v1 then v1.universeId else nil,
-					gameSetTypeId = TopicId,
+					gameSetTypeId = GameSetTypeId,
 					gameSetTargetId = GameSetTargetId,
 					sortIndex = SortIndex,
 					sortEntryIndex = p7 or nil
@@ -80,44 +83,37 @@ return function(p1, p2, SortIndex, PageName, p3, p4, p5, p6)
 			end
 		end
 		if p7 ~= nil and p4 ~= nil then
-			local v3 = p4[p7]
+			local v2 = p4[p7]
 			
-			if not v3 then
+			if not v2 then
 				MutedErrorFunction("reportGameDetailOpened requires a valid entry")
 			end
 			local RowPositionFields = CalculateRowPositionFieldsFunction(p7, p5, p6)
-			local AnalyticsData1 = v3.analyticsData
-			local JoinResult1 = nil
-			
-			if AnalyticsData or AnalyticsData1 then
-				local JoinResult = CryoModule.Dictionary.join(AnalyticsData or t, AnalyticsData1 or t)
-				JoinResult1 = if next(JoinResult) then JoinResult else nil
-			else
-				JoinResult1 = nil
-			end
-			UseRoactServiceResult.reportOpenGameDetailWithId(v3.placeIdOverride or v3.placeId, TopicId, GameSetTargetId, SortIndex, p7, #p4, v3.isSponsored, v3.adId, v3.universeId, PageName, ClickedUniverseId, AppliedFilters, v3.topicContentsIndex or p7, nil, RowPositionFields.positionInRow, RowPositionFields.rowInSort, RowPositionFields.rowOnPage, nil, SortLoadSource, v3.tileType or GameCollectionItemTypes.GameCollectionItemType.GameTile, SortSubId, JoinResult1)
+			local AnalyticsData1 = v2.analyticsData
+			local MergeAnalyticsDataResult = mergeAnalyticsData(AnalyticsData, AnalyticsData1)
+			UseRoactServiceResult.reportOpenGameDetailWithId(v2.placeIdOverride or v2.placeId, GameSetTypeId, GameSetTargetId, SortIndex, p7, #p4, v2.isSponsored, v2.adId, v2.universeId, PageName, ClickedUniverseId, AppliedFilters, v2.topicContentsIndex or p7, nil, RowPositionFields.positionInRow, RowPositionFields.rowInSort, RowPositionFields.rowOnPage, nil, SortLoadSource, v2.tileType or GameCollectionItemTypes.GameCollectionItemType.GameTile, SortSubId, MergeAnalyticsDataResult)
 		end
 	end, {
-		UseRoactServiceResult, SortIndex, PageName, TopicId, GameSetTargetId, p4, p5,
-		p6, SortLoadSource, SortSubId, AnalyticsData
+		UseRoactServiceResult, SortIndex, PageName, GameSetTypeId, GameSetTargetId,
+		p4, p5, p6, SortLoadSource, SortSubId, AnalyticsData
 	}), ReactModule.useCallback(function(p7, ReferralSource, _, p8, p9, ActionType)
-		-- upvalues: FFlagLuaAppLogGameAttributionError (upval), p4 (copy), ReportGameAttributionErrorFunction (upval), Config (upval), TopicId (copy), GameSetTargetId (copy), SortIndex (copy), CalculateRowPositionFieldsFunction (upval), p5 (copy), p6 (copy), AnalyticsData (copy), CryoModule (upval), t (upval), GamePlayIntentFunction (upval), UseRoactServiceResult1 (copy), AppliedFilters (copy), PageName (copy), SortLoadSource (copy), SortSubId (copy), GameCollectionItemTypes (upval)
+		-- upvalues: FFlagLuaAppLogGameAttributionError (upval), p4 (copy), ReportGameAttributionErrorFunction (upval), Config (upval), GameSetTypeId (copy), GameSetTargetId (copy), SortIndex (copy), CalculateRowPositionFieldsFunction (upval), p5 (copy), p6 (copy), AnalyticsData (copy), CryoModule (upval), T (upval), GamePlayIntentFunction (upval), UseRoactServiceResult1 (copy), AppliedFilters (copy), PageName (copy), SortLoadSource (copy), SortSubId (copy), GameCollectionItemTypes (upval), mergeAnalyticsData (upval)
 		if FFlagLuaAppLogGameAttributionError then
 			local v1 = nil
-			local v2 = nil
+			local Enabled = nil
 			
 			if p9 and p4 then
 				v1 = p4[p9]
-				v2 = not v1 or v1.universeId ~= p7.universeId
+				Enabled = not v1 or v1.universeId ~= p7.universeId
 			else
-				v2 = true
+				Enabled = true
 			end
-			if v2 then
+			if Enabled then
 				ReportGameAttributionErrorFunction(p8, {
 					errorType = Config.PlayIntent,
 					clickedUniverseId = p7.universeId,
 					universeId = if v1 then v1.universeId else nil,
-					gameSetTypeId = TopicId,
+					gameSetTypeId = GameSetTypeId,
 					gameSetTargetId = GameSetTargetId,
 					sortIndex = SortIndex,
 					sortEntryIndex = p9 or nil
@@ -126,14 +122,7 @@ return function(p1, p2, SortIndex, PageName, p3, p4, p5, p6)
 		end
 		local RowPositionFields = CalculateRowPositionFieldsFunction(p9, p5, p6)
 		local AnalyticsData1 = p7.analyticsData
-		local JoinResult1 = nil
-		
-		if AnalyticsData or AnalyticsData1 then
-			local JoinResult = CryoModule.Dictionary.join(AnalyticsData or t, AnalyticsData1 or t)
-			JoinResult1 = if next(JoinResult) then JoinResult else nil
-		else
-			JoinResult1 = nil
-		end
+		local MergeAnalyticsDataResult = mergeAnalyticsData(AnalyticsData, AnalyticsData1)
 		GamePlayIntentFunction(UseRoactServiceResult1, p8, {
 			placeId = p7.placeIdOverride or p7.placeId,
 			rootPlaceId = tonumber(p7.placeId),
@@ -141,7 +130,7 @@ return function(p1, p2, SortIndex, PageName, p3, p4, p5, p6)
 			sortIndex = tostring(SortIndex),
 			sortEntryIndex = if p9 then tostring(p9) else nil,
 			referralSource = ReferralSource,
-			gameSetTypeId = TopicId,
+			gameSetTypeId = GameSetTypeId,
 			gameSetTargetId = GameSetTargetId,
 			appliedFilters = AppliedFilters,
 			topicDataPosition = p7.topicContentsIndex or p9,
@@ -154,23 +143,23 @@ return function(p1, p2, SortIndex, PageName, p3, p4, p5, p6)
 			launchData = p7.launchDataOverride,
 			sortSubId = SortSubId,
 			tileType = p7.tileType or GameCollectionItemTypes.GameCollectionItemType.GameTile,
-			analyticsData = JoinResult1,
+			analyticsData = MergeAnalyticsDataResult,
 			actionType = ActionType
 		})
 	end, {
-		SortIndex, UseRoactServiceResult1, TopicId, GameSetTargetId,
+		SortIndex, UseRoactServiceResult1, GameSetTypeId, GameSetTargetId,
 		if FFlagLuaAppLogGameAttributionError then p4 else nil, PageName, p5, p6,
 		SortLoadSource, SortSubId, AnalyticsData
 	}), ReactModule.useCallback(function()
-		-- upvalues: UseRoactServiceResult (copy), TopicId (copy), GameSetTargetId (copy), SortIndex (copy)
-		UseRoactServiceResult.reportSeeAllWithId(TopicId, GameSetTargetId, SortIndex)
+		-- upvalues: UseRoactServiceResult (copy), GameSetTypeId (copy), GameSetTargetId (copy), SortIndex (copy)
+		UseRoactServiceResult.reportSeeAllWithId(GameSetTypeId, GameSetTargetId, SortIndex)
 	end, {
 		UseRoactServiceResult,
-		TopicId,
+		GameSetTypeId,
 		GameSetTargetId,
 		SortIndex
 	}), (ReactModule.useCallback(function(Distance, ScrollDuration, StartPos)
-		-- upvalues: p3 (copy), MutedErrorFunction (upval), UseStoreResult (copy), SortIndex (copy), TopicId (copy), GameSetTargetId (copy), FeedScrollFunction (upval), UseRoactServiceResult1 (copy), PageName (copy)
+		-- upvalues: p3 (copy), MutedErrorFunction (upval), UseStoreResult (copy), SortIndex (copy), GameSetTypeId (copy), GameSetTargetId (copy), FeedScrollFunction (upval), UseRoactServiceResult1 (copy), PageName (copy)
 		if p3 and p3.current ~= nil then
 			local ScrollingDirection = p3.current.ScrollingDirection
 			local X = 0
@@ -193,12 +182,12 @@ return function(p1, p2, SortIndex, PageName, p3, p4, p5, p6)
 				startPos = StartPos,
 				scrollDuration = ScrollDuration,
 				sortPos = SortIndex,
-				gameSetTypeId = TopicId,
+				gameSetTypeId = GameSetTypeId,
 				gameSetTargetId = GameSetTargetId
 			})
 		end
 	end, {
-		UseRoactServiceResult1, SortIndex, PageName, p3, TopicId, GameSetTargetId,
-		UseStoreResult
+		UseRoactServiceResult1, SortIndex, PageName, p3, GameSetTypeId,
+		GameSetTargetId, UseStoreResult
 	}))
 end

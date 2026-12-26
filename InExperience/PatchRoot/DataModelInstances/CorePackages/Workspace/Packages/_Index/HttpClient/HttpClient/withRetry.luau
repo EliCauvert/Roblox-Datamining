@@ -1,9 +1,12 @@
-﻿local MutedErrorFunction = require(script:FindFirstAncestor("HttpClient").Parent.Loggers).mutedError
-local _ = require(script.Parent.types)
-local config = { [408] = true, [503] = true, [504] = true }
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
 
-local function _(p1: number, p2, p3)
-	return (p2 + math.random() * (p3 - p2)) * math.pow(2, p1 - 1) / 1000
+local MutedErrorFunction = require(script:FindFirstAncestor("HttpClient").Parent.Loggers).mutedError
+local _ = require(script.Parent.types)
+local Set = { [408] = true, [503] = true, [504] = true }
+
+local function backoffSeconds(Count: number, RetryJitterMinMs, RetryJitterMaxMs) --[[ Line: 16 | Recovered 1 call inlined by the compiler ]]
+	return (RetryJitterMinMs + math.random() * (RetryJitterMaxMs - RetryJitterMinMs)) * math.pow(2, Count - 1) / 1000
 end
 
 local function shouldRetry(p1, RetryOnStatuses, RetryOnHttpErrors)
@@ -27,14 +30,14 @@ local function shouldRetry(p1, RetryOnStatuses, RetryOnHttpErrors)
 end
 
 return function(p1, p2)
-	-- upvalues: config (copy), MutedErrorFunction (copy), shouldRetry (copy)
-	local P7 = p2 or {}
-	local MaxRetryCount = P7.maxRetryCount or 4
-	local RetryJitterMinMs = P7.retryJitterMinMs or 0
-	local RetryJitterMaxMs = P7.retryJitterMaxMs or 4000
-	local RetryOnStatuses = P7.retryOnStatuses or config
-	local RetryOnHttpErrors = P7.retryOnHttpErrors
-	local RetryBudgetSec = P7.retryBudgetSec
+	-- upvalues: Set (copy), MutedErrorFunction (copy), shouldRetry (copy), backoffSeconds (copy)
+	local p3 = p2 or {}
+	local MaxRetryCount = p3.maxRetryCount or 4
+	local RetryJitterMinMs = p3.retryJitterMinMs or 0
+	local RetryJitterMaxMs = p3.retryJitterMaxMs or 4000
+	local RetryOnStatuses = p3.retryOnStatuses or Set
+	local RetryOnHttpErrors = p3.retryOnHttpErrors
+	local RetryBudgetSec = p3.retryBudgetSec
 	
 	if MaxRetryCount < 0 then
 		MutedErrorFunction(`withRetry: maxRetryCount must be >= 0, got {MaxRetryCount}; falling back to default`)
@@ -51,7 +54,7 @@ return function(p1, p2)
 	end
 	return {
 		request = function(Tbl, Callback)
-			-- upvalues: P7 (copy), p1 (copy), shouldRetry (upval), RetryOnStatuses (copy), RetryOnHttpErrors (copy), MaxRetryCount (ref), RetryJitterMinMs (ref), RetryJitterMaxMs (ref), RetryBudgetSec (ref)
+			-- upvalues: p3 (copy), p1 (copy), shouldRetry (upval), RetryOnStatuses (copy), RetryOnHttpErrors (copy), MaxRetryCount (ref), RetryJitterMinMs (ref), RetryJitterMaxMs (ref), RetryBudgetSec (ref), backoffSeconds (upval)
 			local Count = 0
 			local ClockTime = os.clock()
 			local Flag = false
@@ -61,14 +64,14 @@ return function(p1, p2)
 			local _ = nil
 			local OnMessageFunction = Tbl.onMessage
 			
-			local function handleMessage(p3)
+			local function handleMessage(p4)
 				-- upvalues: Flag1 (ref), OnMessageFunction (copy)
 				Flag1 = true
-				OnMessageFunction(p3)
+				OnMessageFunction(p4)
 			end
 			
 			local function v20()
-				-- upvalues: Flag (ref), Tbl (copy), OnMessageFunction (copy), handleMessage (copy), Count (ref), P7 (upval), RequestResult (ref), p1 (upval), Flag1 (ref), Callback (copy), shouldRetry (upval), RetryOnStatuses (upval), RetryOnHttpErrors (upval), MaxRetryCount (upval), RetryJitterMinMs (upval), RetryJitterMaxMs (upval), RetryBudgetSec (upval), ClockTime (copy), DelayedThread (ref), v20 (ref)
+				-- upvalues: Flag (ref), Tbl (copy), OnMessageFunction (copy), handleMessage (copy), Count (ref), p3 (upval), RequestResult (ref), p1 (upval), Flag1 (ref), Callback (copy), shouldRetry (upval), RetryOnStatuses (upval), RetryOnHttpErrors (upval), MaxRetryCount (upval), RetryJitterMinMs (upval), RetryJitterMaxMs (upval), RetryBudgetSec (upval), ClockTime (copy), DelayedThread (ref), v20 (ref), backoffSeconds (upval)
 				if Flag then return end
 				local Copy = Tbl
 				
@@ -85,33 +88,34 @@ return function(p1, p2)
 					end
 					Copy.headers = Copy1
 					
-					if P7.onRetry ~= nil then
-						P7.onRetry(Count)
+					if p3.onRetry ~= nil then
+						p3.onRetry(Count)
 					end
 				end
-				RequestResult = p1.request(Copy, function(p3, p4)
-					-- upvalues: RequestResult (upval), Flag (upval), Flag1 (upval), Callback (upval), shouldRetry (upval), RetryOnStatuses (upval), RetryOnHttpErrors (upval), Count (upval), MaxRetryCount (upval), RetryJitterMinMs (upval), RetryJitterMaxMs (upval), RetryBudgetSec (upval), ClockTime (upval), DelayedThread (upval), v20 (upval)
+				RequestResult = p1.request(Copy, function(p4, p5)
+					-- upvalues: RequestResult (upval), Flag (upval), Flag1 (upval), Callback (upval), shouldRetry (upval), RetryOnStatuses (upval), RetryOnHttpErrors (upval), Count (upval), MaxRetryCount (upval), RetryJitterMinMs (upval), RetryJitterMaxMs (upval), RetryBudgetSec (upval), ClockTime (upval), DelayedThread (upval), v20 (upval), backoffSeconds (upval)
 					RequestResult = nil
 					
 					if Flag then return end
 					if Flag1 then
-						Callback(p3, p4)
+						Callback(p4, p5)
 						
 						return
 					end
 					local v1 = nil
 					
-					if p3 then
-						local ShouldRetry, ShouldRetry2 = shouldRetry(p4, RetryOnStatuses, RetryOnHttpErrors)
+					if p4 then
+						local ShouldRetry, ShouldRetry2 = shouldRetry(p5, RetryOnStatuses, RetryOnHttpErrors)
 						
-						if not ShouldRetry or Count >= MaxRetryCount then
-							Callback(true, p4)
+						if ShouldRetry and Count < MaxRetryCount then
+							v1 = ShouldRetry2
+						else
+							Callback(true, p5)
 							
 							return
 						end
-						v1 = ShouldRetry2
 					elseif RetryOnHttpErrors ~= nil or MaxRetryCount <= Count then
-						Callback(false, p4)
+						Callback(false, p5)
 						
 						return
 					end
@@ -120,18 +124,16 @@ return function(p1, p2)
 					
 					if not Delay then
 						local RetryJitterMinMs1 = RetryJitterMinMs
-						Delay = (RetryJitterMinMs1 + math.random() * (RetryJitterMaxMs - RetryJitterMinMs1)) * math.pow(2, Count - 1) / 1000
+						Delay = backoffSeconds(Count, RetryJitterMinMs1, RetryJitterMaxMs)
 					end
-					if RetryBudgetSec == nil or ClockTime == nil or RetryBudgetSec > os.clock() - ClockTime + Delay then
+					if RetryBudgetSec ~= nil and ClockTime ~= nil and RetryBudgetSec <= os.clock() - ClockTime + Delay then
+						Callback(p4, p5)
+					else
 						DelayedThread = task.delay(Delay, function()
 							-- upvalues: DelayedThread (upval), v20 (upval)
 							DelayedThread = nil
 							v20()
 						end)
-						
-						return
-					else
-						Callback(p3, p4)
 					end
 				end)
 			end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local StepActivityRowModule = require(script.Parent.StepActivityRow)
@@ -12,19 +15,19 @@ return function(Frame)
 	end
 	local Elements = {}
 	
-	for LayoutOrder, row in Frame.rows do
-		Elements[row.key] = ReactModule.createElement(StepActivityRowModule, {
+	for LayoutOrder, Row in Frame.rows do
+		Elements[Row.key] = ReactModule.createElement(StepActivityRowModule, {
 			LayoutOrder = LayoutOrder,
-			index = row.index,
-			title = row.title,
-			body = row.body,
-			markdown = row.markdown,
-			answers = row.answers,
-			isRunning = row.isRunning,
-			isFailed = row.isFailed,
-			isLast = row.isLast,
-			isExpanded = row.isExpanded,
-			onToggle = row.onToggle
+			index = Row.index,
+			title = Row.title,
+			body = Row.body,
+			markdown = Row.markdown,
+			answers = Row.answers,
+			isRunning = Row.isRunning,
+			isFailed = Row.isFailed,
+			isLast = Row.isLast,
+			isExpanded = Row.isExpanded,
+			onToggle = Row.onToggle
 		})
 	end
 	return ReactModule.createElement(View, {

@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Players = game:GetService("Players")
 local CorePackages = game:GetService("CorePackages")
 local GameSettings = UserSettings().GameSettings
 local StyleWidgetsModule = require(game:GetService("CoreGui").RobloxGui.Modules.StyleWidgets)
@@ -15,7 +18,7 @@ function LocalizeWithFallback(p1, p2)
 	return if Success and Result then Result else p2
 end
 
-local StatsUtils = {
+local Module = {
 	SelectedBackgroundColor = Color3.new(0.4, 0.4, 0.4),
 	FontColor = Color3.new(1, 1, 1),
 	GraphBarGreenColor = Color3.new(0.49411764705882355, 0.8274509803921568, 0.12941176470588237),
@@ -40,62 +43,62 @@ local StatsUtils = {
 	GraphAverageLineInnerThickness = 2,
 	GraphAverageLineBorderThickness = 1
 }
-StatsUtils.GraphAverageLineTotalThickness = StatsUtils.GraphAverageLineInnerThickness + 2 * StatsUtils.GraphAverageLineBorderThickness
-StatsUtils.TextPanelTitleHeightY = 52
-StatsUtils.TextPanelLegendItemHeightY = 20
-StatsUtils.TextPanelLeftMarginPix = 10
-StatsUtils.TextPanelTopMarginPix = 10
-StatsUtils.DecorationSize = 12
-StatsUtils.OvalKeySize = 8
-StatsUtils.TargetKeyWidth = 11
-StatsUtils.TargetKeyHeight = 2
-StatsUtils.DecorationMargin = 6
-StatsUtils.StatType_Memory = "st_Memory"
-StatsUtils.StatType_CPU = "st_CPU"
-StatsUtils.StatType_GPU = "st_GPU"
-StatsUtils.StatType_NetworkSent = "st_NetworkSent"
-StatsUtils.StatType_NetworkReceived = "st_NetworkReceived"
-StatsUtils.StatType_Ping = "st_Ping"
-StatsUtils.AllStatTypes = {
-	StatsUtils.StatType_Memory, StatsUtils.StatType_CPU, StatsUtils.StatType_GPU,
-	StatsUtils.StatType_NetworkSent, StatsUtils.StatType_NetworkReceived,
-	StatsUtils.StatType_Ping
+Module.GraphAverageLineTotalThickness = Module.GraphAverageLineInnerThickness + 2 * Module.GraphAverageLineBorderThickness
+Module.TextPanelTitleHeightY = 52
+Module.TextPanelLegendItemHeightY = 20
+Module.TextPanelLeftMarginPix = 10
+Module.TextPanelTopMarginPix = 10
+Module.DecorationSize = 12
+Module.OvalKeySize = 8
+Module.TargetKeyWidth = 11
+Module.TargetKeyHeight = 2
+Module.DecorationMargin = 6
+Module.StatType_Memory = "st_Memory"
+Module.StatType_CPU = "st_CPU"
+Module.StatType_GPU = "st_GPU"
+Module.StatType_NetworkSent = "st_NetworkSent"
+Module.StatType_NetworkReceived = "st_NetworkReceived"
+Module.StatType_Ping = "st_Ping"
+Module.AllStatTypes = {
+	Module.StatType_Memory, Module.StatType_CPU, Module.StatType_GPU,
+	Module.StatType_NetworkSent, Module.StatType_NetworkReceived,
+	Module.StatType_Ping
 }
-StatsUtils.StatNames = {
-	[StatsUtils.StatType_Memory] = "Memory",
-	[StatsUtils.StatType_CPU] = "CPU",
-	[StatsUtils.StatType_GPU] = "GPU",
-	[StatsUtils.StatType_NetworkSent] = "NetworkSent",
-	[StatsUtils.StatType_NetworkReceived] = "NetworkReceived",
-	[StatsUtils.StatType_Ping] = "Ping"
+Module.StatNames = {
+	[Module.StatType_Memory] = "Memory",
+	[Module.StatType_CPU] = "CPU",
+	[Module.StatType_GPU] = "GPU",
+	[Module.StatType_NetworkSent] = "NetworkSent",
+	[Module.StatType_NetworkReceived] = "NetworkReceived",
+	[Module.StatType_Ping] = "Ping"
 }
-StatsUtils.StatMaxNames = {
-	[StatsUtils.StatType_Memory] = "MaxMemory",
-	[StatsUtils.StatType_CPU] = "MaxCPU",
-	[StatsUtils.StatType_GPU] = "MaxGPU",
-	[StatsUtils.StatType_NetworkSent] = "MaxNetworkSent",
-	[StatsUtils.StatType_NetworkReceived] = "MaxNetworkReceived",
-	[StatsUtils.StatType_Ping] = "MaxPing"
+Module.StatMaxNames = {
+	[Module.StatType_Memory] = "MaxMemory",
+	[Module.StatType_CPU] = "MaxCPU",
+	[Module.StatType_GPU] = "MaxGPU",
+	[Module.StatType_NetworkSent] = "MaxNetworkSent",
+	[Module.StatType_NetworkReceived] = "MaxNetworkReceived",
+	[Module.StatType_Ping] = "MaxPing"
 }
-StatsUtils.NumButtonTypes = #StatsUtils.AllStatTypes
+Module.NumButtonTypes = #Module.AllStatTypes
 local InGameUnknownNamespaceNetwork = LocalizeWithFallback("InGame.UnknownNamespace.Network", "Network")
-StatsUtils.TypeToName = {
-	[StatsUtils.StatType_Memory] = "Memory",
-	[StatsUtils.StatType_CPU] = "CPU",
-	[StatsUtils.StatType_GPU] = "GPU",
-	[StatsUtils.StatType_NetworkSent] = LocalizeWithFallback("InGame.UnknownNamespace.Sent", "Sent") .. "\n" .. InGameUnknownNamespaceNetwork,
-	[StatsUtils.StatType_NetworkReceived] = LocalizeWithFallback("InGame.UnknownNamespace.Received", "Received") .. "\n" .. InGameUnknownNamespaceNetwork,
-	[StatsUtils.StatType_Ping] = "NetworkPing"
+Module.TypeToName = {
+	[Module.StatType_Memory] = "Memory",
+	[Module.StatType_CPU] = "CPU",
+	[Module.StatType_GPU] = "GPU",
+	[Module.StatType_NetworkSent] = LocalizeWithFallback("InGame.UnknownNamespace.Sent", "Sent") .. "\n" .. InGameUnknownNamespaceNetwork,
+	[Module.StatType_NetworkReceived] = LocalizeWithFallback("InGame.UnknownNamespace.Received", "Received") .. "\n" .. InGameUnknownNamespaceNetwork,
+	[Module.StatType_Ping] = "NetworkPing"
 }
-StatsUtils.TypeToShortName = {
-	[StatsUtils.StatType_Memory] = "Mem",
-	[StatsUtils.StatType_CPU] = "CPU",
-	[StatsUtils.StatType_GPU] = "GPU",
-	[StatsUtils.StatType_NetworkSent] = "Sent",
-	[StatsUtils.StatType_NetworkReceived] = "Recv",
-	[StatsUtils.StatType_Ping] = "NetworkPing"
+Module.TypeToShortName = {
+	[Module.StatType_Memory] = "Mem",
+	[Module.StatType_CPU] = "CPU",
+	[Module.StatType_GPU] = "GPU",
+	[Module.StatType_NetworkSent] = "Sent",
+	[Module.StatType_NetworkReceived] = "Recv",
+	[Module.StatType_Ping] = "NetworkPing"
 }
-StatsUtils.MemoryAnalyzerTypeToName = {
+Module.MemoryAnalyzerTypeToName = {
 	HumanoidTexture = "Humanoid Textures",
 	HumanoidTextureOrphan = "Humanoid Textures (Unused)",
 	OtherTexture = "Other Textures",
@@ -107,72 +110,74 @@ StatsUtils.MemoryAnalyzerTypeToName = {
 	Meshes = "Meshes"
 }
 
-function StatsUtils.GetMemoryAnalyzerStatName(p1)
-	-- upvalues: StatsUtils (copy)
-	return if StatsUtils.MemoryAnalyzerTypeToName[p1] == nil then p1 else StatsUtils.MemoryAnalyzerTypeToName[p1]
+function Module.GetMemoryAnalyzerStatName(p1)
+	-- upvalues: Module (copy)
+	return if Module.MemoryAnalyzerTypeToName[p1] == nil then p1 else Module.MemoryAnalyzerTypeToName[p1]
 end
 
-function StatsUtils.StyleFrame(p1)
-	-- upvalues: StatsUtils (copy)
-	p1.BackgroundColor3 = StatsUtils.NormalColor
-	p1.BackgroundTransparency = StatsUtils.Transparency
+function Module.StyleFrame(p1)
+	-- upvalues: Module (copy)
+	p1.BackgroundColor3 = Module.NormalColor
+	p1.BackgroundTransparency = Module.Transparency
 end
 
-function StatsUtils.StyleButton(p1)
-	-- upvalues: StatsUtils (copy)
-	p1.BackgroundColor3 = StatsUtils.NormalColor
-	p1.BackgroundTransparency = StatsUtils.Transparency
+function Module.StyleButton(p1)
+	-- upvalues: Module (copy)
+	p1.BackgroundColor3 = Module.NormalColor
+	p1.BackgroundTransparency = Module.Transparency
 end
 
-function StatsUtils.StyleTextWidget(Label)
-	-- upvalues: StatsUtils (copy)
+function Module.StyleTextWidget(Label)
+	-- upvalues: Module (copy)
 	Label.BackgroundTransparency = 1
-	Label.TextColor3 = StatsUtils.FontColor
+	Label.TextColor3 = Module.FontColor
 	Label.Font = Enum.Font.SourceSansBold
 end
 
-function StatsUtils.StyleButtonSelected(p1, p2)
-	-- upvalues: StatsUtils (copy)
-	StatsUtils.StyleButton(p1)
+function Module.StyleButtonSelected(p1, p2)
+	-- upvalues: Module (copy)
+	Module.StyleButton(p1)
 	
 	if p2 then
-		p1.BackgroundColor3 = StatsUtils.SelectedBackgroundColor
+		p1.BackgroundColor3 = Module.SelectedBackgroundColor
 	end
 end
 
-function StatsUtils.FormatTypedValue(p1, StatTypeCPU): string?
-	-- upvalues: StatsUtils (copy)
-	if StatTypeCPU == StatsUtils.StatType_Memory then
+function Module.FormatTypedValue(p1, StatTypeCpu): string?
+	-- upvalues: Module (copy)
+	if StatTypeCpu == Module.StatType_Memory then
 		return string.format("%.2f MB", p1)
-	elseif StatTypeCPU == StatsUtils.StatType_CPU then
+	elseif StatTypeCpu == Module.StatType_CPU then
 		return string.format("%.2f ms", p1)
-	elseif StatTypeCPU == StatsUtils.StatType_GPU then
+	elseif StatTypeCpu == Module.StatType_GPU then
 		return string.format("%.2f ms", p1)
-	elseif StatTypeCPU == StatsUtils.StatType_NetworkSent then
+	elseif StatTypeCpu == Module.StatType_NetworkSent then
 		return string.format("%.2f KB/s", p1)
-	elseif StatTypeCPU == StatsUtils.StatType_NetworkReceived then
+	elseif StatTypeCpu == Module.StatType_NetworkReceived then
 		return string.format("%.2f KB/s", p1)
-	elseif StatTypeCPU ~= StatsUtils.StatType_Ping then return end
+	elseif StatTypeCpu ~= Module.StatType_Ping then
+		return
+	end
 	return string.format("%.0f ms", p1)
 end
 
-function StatsUtils.StyleAverageLine(p1)
-	-- upvalues: StatsUtils (copy)
-	p1.BackgroundColor3 = StatsUtils.GraphAverageLineColor
-	p1.BorderSizePixel = StatsUtils.GraphAverageLineBorderThickness
-	p1.BorderColor3 = StatsUtils.GraphAverageLineBorderColor
+function Module.StyleAverageLine(p1)
+	-- upvalues: Module (copy)
+	p1.BackgroundColor3 = Module.GraphAverageLineColor
+	p1.BorderSizePixel = Module.GraphAverageLineBorderThickness
+	p1.BorderColor3 = Module.GraphAverageLineBorderColor
 end
 
-function StatsUtils.GetColorForValue(p1, p2: number)
-	-- upvalues: StatsUtils (copy)
-	return if p1 < 0.666 * p2 then StatsUtils.GraphBarGreenColor elseif p1 < 1.333 * p2 then StatsUtils.GraphBarYellowColor else StatsUtils.GraphBarRedColor
+function Module.GetColorForValue(p1, Scale: number)
+	-- upvalues: Module (copy)
+	return if p1 < 0.666 * Scale then Module.GraphBarGreenColor elseif p1 < 1.333 * Scale then Module.GraphBarYellowColor else Module.GraphBarRedColor
 end
 
-function StatsUtils.PerformanceStatsShouldBeVisible(): boolean
+function Module.PerformanceStatsShouldBeVisible(): boolean
 	-- upvalues: Players (copy), GameSettings (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
 	return GameSettings.PerformanceStatsVisible and LocalPlayer ~= nil
 end
 
-return StatsUtils
+return Module

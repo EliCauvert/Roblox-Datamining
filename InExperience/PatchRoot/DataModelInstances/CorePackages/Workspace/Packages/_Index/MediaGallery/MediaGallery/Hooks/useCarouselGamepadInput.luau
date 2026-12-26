@@ -1,4 +1,7 @@
-﻿local MediaGallery = script:FindFirstAncestor("MediaGallery")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local MediaGallery = script:FindFirstAncestor("MediaGallery")
 local Parent = MediaGallery.Parent
 local ReactModule = require(Parent.React)
 local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum
@@ -21,34 +24,7 @@ return function(p1)
 			p1.toggleMuteSignal:fire()
 		end
 	end, { p1.toggleMuteSignal, p1.isVideoActive })
-	
-	return (ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
-		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseResult (copy), UseResult1 (copy), FFlagLuaAppMediaGalleryGamepadSupport (upval), p1 (copy)
-		local config = {
-			[FocusNavigationEventNameEnum.Fullscreen] = { handler = InputHandlersModule.onRelease(UseResult) },
-			[FocusNavigationEventNameEnum.ExitFullscreen] = { handler = InputHandlersModule.onRelease(UseResult) },
-			[FocusNavigationEventNameEnum.Mute] = { handler = InputHandlersModule.onRelease(UseResult1) },
-			[FocusNavigationEventNameEnum.Unmute] = { handler = InputHandlersModule.onRelease(UseResult1) }
-		}
-		
-		if FFlagLuaAppMediaGalleryGamepadSupport then
-			config[FocusNavigationEventNameEnum.PageBackward] = { handler = InputHandlersModule.onPress(p1.scrollLeft) }
-			config[FocusNavigationEventNameEnum.PageForward] = { handler = InputHandlersModule.onPress(p1.scrollRight) }
-			config[FocusNavigationEventNameEnum.PlayVideo] = {
-				handler = InputHandlersModule.onRelease(function() end)
-			}
-			config[FocusNavigationEventNameEnum.PauseVideo] = {
-				handler = InputHandlersModule.onRelease(function() end)
-			}
-			
-			return config
-		else
-			config[FocusNavigationEventNameEnum.TabBackward] = { handler = InputHandlersModule.onRelease(p1.scrollLeft) }
-			config[FocusNavigationEventNameEnum.TabForward] = { handler = InputHandlersModule.onRelease(p1.scrollRight) }
-			
-			return config
-		end
-	end, { p1.scrollLeft, p1.scrollRight, UseResult, UseResult1 }), (ReactFocusNavigationModule.useEventMap((ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FFlagLuaAppMediaGalleryGamepadSupport (upval), FocusNavigationEventNameEnum (upval), p1 (copy)
 		return {
 			[Enum.KeyCode.ButtonL1] = if FFlagLuaAppMediaGalleryGamepadSupport then nil else FocusNavigationEventNameEnum.TabBackward,
@@ -65,5 +41,34 @@ return function(p1)
 		p1.isVideoActive,
 		if FFlagLuaAppMediaGalleryGamepadSupport then p1.isVideoPlaying else nil,
 		if FFlagLuaAppMediaGalleryGamepadSupport then p1.isVideoReady else nil
-	}))))))
+	})
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseResult (copy), UseResult1 (copy), FFlagLuaAppMediaGalleryGamepadSupport (upval), p1 (copy)
+		local Map = {
+			[FocusNavigationEventNameEnum.Fullscreen] = { handler = InputHandlersModule.onRelease(UseResult) },
+			[FocusNavigationEventNameEnum.ExitFullscreen] = { handler = InputHandlersModule.onRelease(UseResult) },
+			[FocusNavigationEventNameEnum.Mute] = { handler = InputHandlersModule.onRelease(UseResult1) },
+			[FocusNavigationEventNameEnum.Unmute] = { handler = InputHandlersModule.onRelease(UseResult1) }
+		}
+		
+		if FFlagLuaAppMediaGalleryGamepadSupport then
+			Map[FocusNavigationEventNameEnum.PageBackward] = { handler = InputHandlersModule.onPress(p1.scrollLeft) }
+			Map[FocusNavigationEventNameEnum.PageForward] = { handler = InputHandlersModule.onPress(p1.scrollRight) }
+			Map[FocusNavigationEventNameEnum.PlayVideo] = {
+				handler = InputHandlersModule.onRelease(function() end)
+			}
+			Map[FocusNavigationEventNameEnum.PauseVideo] = {
+				handler = InputHandlersModule.onRelease(function() end)
+			}
+			
+			return Map
+		else
+			Map[FocusNavigationEventNameEnum.TabBackward] = { handler = InputHandlersModule.onRelease(p1.scrollLeft) }
+			Map[FocusNavigationEventNameEnum.TabForward] = { handler = InputHandlersModule.onRelease(p1.scrollRight) }
+			
+			return Map
+		end
+	end, { p1.scrollLeft, p1.scrollRight, UseResult, UseResult1 })
+	
+	return (ReactFocusNavigationModule.useEventHandlerMap(UseMemoResult1, (ReactFocusNavigationModule.useEventMap(UseMemoResult))))
 end

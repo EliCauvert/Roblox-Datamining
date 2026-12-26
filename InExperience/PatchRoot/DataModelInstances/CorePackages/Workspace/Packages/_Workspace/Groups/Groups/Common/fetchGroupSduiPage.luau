@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Groups").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local Parent = script:FindFirstAncestor("Groups").Parent
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local GetGroupSduiPageConfigModule = require(script.Parent.getGroupSduiPageConfig)
 local FFlagEnableGroupOverviewPane = require(Parent.SharedFlags).FFlagEnableGroupOverviewPane
@@ -33,7 +36,7 @@ return function(p1, LoadTimer, p2, StaleTimeSec)
 	end
 	local SduiApiStorePostConfigContentType = SduiSharedUtilitiesModule.SduiApiStorePostConfigContentType
 	local NewGroupEntry = GroupEntry.new(Tbl)
-	local Config = if Page.requestContentType == SduiApiStorePostConfigContentType.Proto then {
+	local Data = if Page.requestContentType == SduiApiStorePostConfigContentType.Proto then {
 		contentType = SduiApiStorePostConfigContentType.Proto,
 		protoMessage = GroupEntry,
 		body = NewGroupEntry
@@ -42,34 +45,33 @@ return function(p1, LoadTimer, p2, StaleTimeSec)
 		body = GroupEntry.jsonEncode(NewGroupEntry)
 	}
 	
-	local function _(p3, Type)
-		local Kind = p3 and (p3.input_data and p3.input_data.kind)
+	local function readInputData(PageEntry, Type) --[[ Line: 72 | Recovered 9 calls inlined by the compiler ]]
+		local Kind = PageEntry and (PageEntry.input_data and PageEntry.input_data.kind)
 		
 		return if Kind and Kind.type == Type then Kind.value else nil
 	end
 	
-	local _ = function(p3)
+	local function readExperiencesPageToken(p3)
+		-- upvalues: readInputData (copy)
 		local PageEntry = p3 and p3.page_entries[1]
-		local Kind = PageEntry and (PageEntry.input_data and PageEntry.input_data.kind)
-		local Value = if Kind and Kind.type == "group_overview_pane" then Kind.value else nil
-		local GroupExperiences = Value and Value.entry_map.groupExperiences
-		local Kind1 = GroupExperiences and (GroupExperiences.input_data and GroupExperiences.input_data.kind)
-		local Value1 = if Kind1 and Kind1.type == "group_experiences" then Kind1.value else nil
-		local NextPageToken = Value1 and (Value1.carousel and Value1.carousel.next_page_token)
+		local GroupOverviewPane = readInputData(PageEntry, "group_overview_pane")
+		local GroupExperiences = GroupOverviewPane and GroupOverviewPane.entry_map.groupExperiences
+		local GroupExperiences1 = readInputData(GroupExperiences, "group_experiences")
+		local NextPageToken = GroupExperiences1 and (GroupExperiences1.carousel and GroupExperiences1.carousel.next_page_token)
 		
 		return if NextPageToken and NextPageToken ~= "" then NextPageToken else nil
 	end
 	
-	local _ = function(p3)
+	local function readNextMembersPage(p3)
+		-- upvalues: readInputData (copy)
 		local PageEntry = p3 and p3.page_entries[1]
-		local Kind = PageEntry and (PageEntry.input_data and PageEntry.input_data.kind)
-		local Value = if Kind and Kind.type == "group_members" then Kind.value else nil
-		local NextCursor = Value and Value.next_cursor
+		local GroupMembers = readInputData(PageEntry, "group_members")
+		local NextCursor = GroupMembers and GroupMembers.next_cursor
 		
 		if NextCursor == nil or NextCursor == "" then
 			return nil, nil
 		else
-			return NextCursor, Value and Value.selected_role_set_id
+			return NextCursor, GroupMembers and GroupMembers.selected_role_set_id
 		end
 	end
 	
@@ -98,7 +100,7 @@ return function(p1, LoadTimer, p2, StaleTimeSec)
 		configKey = p1.configKey,
 		loadTimer = LoadTimer,
 		apiProto = Group[`{Page.protoMessage}Response`],
-		postConfig = Config,
+		postConfig = Data,
 		allowNoConfigsBuilt = Page.allowNoConfigsBuilt,
 		cacheSingleEntryWithIdentifier = Page.cacheSingleEntryWithIdentifier,
 		recoverFromError = if Page.keepsSavedPage then Frozen1 else nil,
@@ -106,11 +108,10 @@ return function(p1, LoadTimer, p2, StaleTimeSec)
 		clearOnEmptyResponse = Page.clearsSavedPageWhenEmpty,
 		staleTimeSec = StaleTimeSec,
 		buildNextPageUrl = if Page.pagesMembers then function(p3)
-			-- upvalues: p1 (copy)
+			-- upvalues: p1 (copy), readInputData (copy)
 			local PageEntry = p3 and p3.page_entries[1]
-			local Kind = PageEntry and (PageEntry.input_data and PageEntry.input_data.kind)
-			local Value = if Kind and Kind.type == "group_members" then Kind.value else nil
-			local NextCursor = Value and Value.next_cursor
+			local GroupMembers = readInputData(PageEntry, "group_members")
+			local NextCursor = GroupMembers and GroupMembers.next_cursor
 			local v1 = nil
 			
 			if NextCursor == nil or NextCursor == "" then
@@ -118,30 +119,27 @@ return function(p1, LoadTimer, p2, StaleTimeSec)
 			else
 				v1 = NextCursor
 				
-				if Value then
-					local _ = Value.selected_role_set_id
+				if GroupMembers then
+					local _ = GroupMembers.selected_role_set_id
 				end
 			end
 			return if v1 then p1.url else nil
 		end elseif PagesExperiences then function(p3)
-			-- upvalues: p1 (copy)
+			-- upvalues: p1 (copy), readInputData (copy)
 			local PageEntry = p3 and p3.page_entries[1]
-			local Kind = PageEntry and (PageEntry.input_data and PageEntry.input_data.kind)
-			local Value = if Kind and Kind.type == "group_overview_pane" then Kind.value else nil
-			local GroupExperiences = Value and Value.entry_map.groupExperiences
-			local Kind1 = GroupExperiences and (GroupExperiences.input_data and GroupExperiences.input_data.kind)
-			local Value1 = if Kind1 and Kind1.type == "group_experiences" then Kind1.value else nil
-			local NextPageToken = Value1 and (Value1.carousel and Value1.carousel.next_page_token)
+			local GroupOverviewPane = readInputData(PageEntry, "group_overview_pane")
+			local GroupExperiences = GroupOverviewPane and GroupOverviewPane.entry_map.groupExperiences
+			local GroupExperiences1 = readInputData(GroupExperiences, "group_experiences")
+			local NextPageToken = GroupExperiences1 and (GroupExperiences1.carousel and GroupExperiences1.carousel.next_page_token)
 			local NextPageToken1 = if NextPageToken and NextPageToken ~= "" then NextPageToken else nil
 			
 			return if NextPageToken1 then p1.url else nil
 		end else nil,
 		buildNextPagePostBody = if Page.pagesMembers then function(p3)
-			-- upvalues: buildPageBody (copy), p1 (copy)
+			-- upvalues: buildPageBody (copy), p1 (copy), readInputData (copy)
 			local PageEntry = p3 and p3.page_entries[1]
-			local Kind = PageEntry and (PageEntry.input_data and PageEntry.input_data.kind)
-			local Value = if Kind and Kind.type == "group_members" then Kind.value else nil
-			local NextCursor = Value and Value.next_cursor
+			local GroupMembers = readInputData(PageEntry, "group_members")
+			local NextCursor = GroupMembers and GroupMembers.next_cursor
 			local Cursor = nil
 			local SelectedRoleSetId = nil
 			
@@ -150,21 +148,19 @@ return function(p1, LoadTimer, p2, StaleTimeSec)
 				SelectedRoleSetId = nil
 			else
 				Cursor = NextCursor
-				SelectedRoleSetId = Value and Value.selected_role_set_id
+				SelectedRoleSetId = GroupMembers and GroupMembers.selected_role_set_id
 			end
 			return if Cursor then buildPageBody({
 				cursor = Cursor,
 				role_set_id = SelectedRoleSetId or p1.roleSetId
 			}) else nil
 		end elseif PagesExperiences then function(p3)
-			-- upvalues: buildPageBody (copy)
+			-- upvalues: buildPageBody (copy), readInputData (copy)
 			local PageEntry = p3 and p3.page_entries[1]
-			local Kind = PageEntry and (PageEntry.input_data and PageEntry.input_data.kind)
-			local Value = if Kind and Kind.type == "group_overview_pane" then Kind.value else nil
-			local GroupExperiences = Value and Value.entry_map.groupExperiences
-			local Kind1 = GroupExperiences and (GroupExperiences.input_data and GroupExperiences.input_data.kind)
-			local Value1 = if Kind1 and Kind1.type == "group_experiences" then Kind1.value else nil
-			local NextPageToken = Value1 and (Value1.carousel and Value1.carousel.next_page_token)
+			local GroupOverviewPane = readInputData(PageEntry, "group_overview_pane")
+			local GroupExperiences = GroupOverviewPane and GroupOverviewPane.entry_map.groupExperiences
+			local GroupExperiences1 = readInputData(GroupExperiences, "group_experiences")
+			local NextPageToken = GroupExperiences1 and (GroupExperiences1.carousel and GroupExperiences1.carousel.next_page_token)
 			local NextPageToken1 = if NextPageToken and NextPageToken ~= "" then NextPageToken else nil
 			
 			return if NextPageToken1 then buildPageBody({ experiences_page_token = NextPageToken1 }) else nil

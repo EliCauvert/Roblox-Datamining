@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local Object = LuauPolyfillModule.Object
@@ -9,11 +12,11 @@ local _ = require(script.Parent.Parent.types.types)
 local OperationData = require(script.Parent.OperationData).OperationData
 local MergeOptionsFunction = require(Parent.core).mergeOptions
 local _ = require(Parent.link.core)
-local self = setmetatable({}, { __index = OperationData })
-self.__index = self
+local Meta = setmetatable({}, { __index = OperationData })
+Meta.__index = Meta
 
-function self.new(Options)
-	-- upvalues: OperationData (copy), Boolean (copy), DocumentType (copy), self (copy)
+function Meta.new(Options)
+	-- upvalues: OperationData (copy), Boolean (copy), DocumentType (copy), Meta (copy)
 	local NewOperationData = OperationData.new(Options.options, Options.context)
 	
 	function NewOperationData.runMutation(p1)
@@ -51,10 +54,10 @@ function self.new(Options)
 	NewOperationData.setResult = Options.setResult
 	NewOperationData.mostRecentMutationId = 0
 	
-	return (setmetatable(NewOperationData, self))
+	return (setmetatable(NewOperationData, Meta))
 end
 
-function self:execute(p1)
+function Meta:execute(p1)
 	-- upvalues: DocumentType (copy), Object (copy)
 	self.isMounted = true
 	self:verifyDocumentType(self:getOptions().mutation, DocumentType.Mutation)
@@ -65,7 +68,7 @@ function self:execute(p1)
 	}
 end
 
-function self:afterExecute()
+function Meta:afterExecute()
 	self.isMounted = true
 	
 	return function(...)
@@ -74,20 +77,20 @@ function self:afterExecute()
 	end
 end
 
-function self:cleanup() end
+function Meta:cleanup() end
 
-function self:mutate(p1)
+function Meta:mutate(p1)
 	-- upvalues: MergeOptionsFunction (copy)
 	return self:refreshClient().client:mutate(MergeOptionsFunction(self:getOptions(), p1))
 end
 
-function self:onMutationStart()
+function Meta:onMutationStart()
 	if not self.result.loading and not self:getOptions().ignoreResults then
 		self:updateResult({ loading = true, error = nil, data = nil, called = true })
 	end
 end
 
-function self:onMutationCompleted(p1, NewMutationId)
+function Meta:onMutationCompleted(p1, NewMutationId)
 	-- upvalues: ApolloError (copy), Boolean (copy)
 	local Options = self:getOptions()
 	local OnCompletedFunction = Options.onCompleted
@@ -96,9 +99,13 @@ function self:onMutationCompleted(p1, NewMutationId)
 	local Errors = p1.errors
 	local NewApolloError = if Errors and #Errors > 0 then ApolloError.new({ graphQLErrors = Errors }) else nil
 	
-	local function _()
+	local function callOncomplete()
 		-- upvalues: Boolean (upval), OnCompletedFunction (copy), Data (copy)
-		return if Boolean.toJSBoolean(OnCompletedFunction) then OnCompletedFunction(Data) else nil
+		if Boolean.toJSBoolean(OnCompletedFunction) then
+			return OnCompletedFunction(Data)
+		else
+			return nil
+		end
 	end
 	
 	if self:isMostRecentMutation(NewMutationId) and not IgnoreResults then
@@ -111,12 +118,10 @@ function self:onMutationCompleted(p1, NewMutationId)
 	end
 	if Boolean.toJSBoolean(OnCompletedFunction) then
 		local _ = OnCompletedFunction(Data)
-		
-		return
 	end
 end
 
-function self:onMutationError(Errors, NewMutationId)
+function Meta:onMutationError(Errors, NewMutationId)
 	if self:isMostRecentMutation(NewMutationId) then
 		self:updateResult({
 			loading = false,
@@ -127,17 +132,17 @@ function self:onMutationError(Errors, NewMutationId)
 	end
 end
 
-function self:generateNewMutationId()
+function Meta:generateNewMutationId()
 	self.mostRecentMutationId += 1
 	
 	return self.mostRecentMutationId
 end
 
-function self:isMostRecentMutation(MostRecentMutationId): boolean
+function Meta:isMostRecentMutation(MostRecentMutationId): boolean
 	return self.mostRecentMutationId == MostRecentMutationId
 end
 
-function self:updateResult(PreviousResult)
+function Meta:updateResult(PreviousResult)
 	-- upvalues: EqualModule (copy)
 	if self.isMounted and (not self.previousResult or not EqualModule(self.previousResult, PreviousResult)) then
 		self:setResult(PreviousResult)
@@ -149,4 +154,4 @@ function self:updateResult(PreviousResult)
 	end
 end
 
-return { MutationData = self }
+return { MutationData = Meta }

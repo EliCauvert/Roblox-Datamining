@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -20,5 +23,9 @@ return function(p1)
 	local UseSignalStateResult = UseSignalStateFunction(if UseMemoResult then UseMemoResult.data else Signal)
 	local UseSignalStateResult1 = UseSignalStateFunction(if UseMemoResult then UseMemoResult.status else Signal1)
 	
-	return if UseMemoResult == nil then nil else GetShareLinkV2PresentationModule(UseSignalStateResult, UseSignalStateResult1)
+	if UseMemoResult == nil then
+		return nil
+	else
+		return GetShareLinkV2PresentationModule(UseSignalStateResult, UseSignalStateResult1)
+	end
 end

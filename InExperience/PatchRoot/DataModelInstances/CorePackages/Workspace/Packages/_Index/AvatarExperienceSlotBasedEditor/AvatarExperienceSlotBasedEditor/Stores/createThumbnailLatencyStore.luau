@@ -1,11 +1,14 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local SignalsModule = require(script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent.Signals)
 
 return function()
 	-- upvalues: SignalsModule (copy)
 	local Signal, Signal2 = SignalsModule.createSignal(nil)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(nil)
 	local Signal3, Signal2_2 = SignalsModule.createSignal({})
-	local t = {}
+	local T = {}
 	
 	return {
 		getStartTime = Signal,
@@ -13,16 +16,16 @@ return function()
 		getThumbnailMap = Signal3,
 		getAnyLoaded = SignalsModule.createComputed(function(p1): boolean
 			-- upvalues: Signal3 (copy)
-			for _, value in Signal3(p1) do
-				if value then
+			for _, Value in Signal3(p1) do
+				if Value then
 					return true
 				end
 			end
 			return false
 		end),
 		getIsLoaded = function(Key)
-			-- upvalues: t (copy), SignalsModule (upval), Signal3 (copy)
-			local Entry = t[Key]
+			-- upvalues: T (copy), SignalsModule (upval), Signal3 (copy)
+			local Entry = T[Key]
 			
 			if Entry then
 				return Entry
@@ -31,7 +34,7 @@ return function()
 					-- upvalues: Signal3 (upval), Key (copy)
 					return Signal3(p2)[Key] == true
 				end)
-				t[Key] = Computed
+				T[Key] = Computed
 				
 				return Computed
 			end
@@ -50,8 +53,6 @@ return function()
 				local Copy = table.clone(SignalResult)
 				Copy[Key] = false
 				Signal2_2(Copy)
-				
-				return
 			end
 		end,
 		setThumbnailLoaded = function(Key)
@@ -62,8 +63,6 @@ return function()
 				local Copy = table.clone(SignalResult)
 				Copy[Key] = true
 				Signal2_2(Copy)
-				
-				return
 			end
 		end,
 		endTracking = function()

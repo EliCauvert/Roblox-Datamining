@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local FFlagSquadsEnableFoundationTestIdsModule = require(Squads.Flags.FFlagSquadsEnableFoundationTestIds)
 local ResponsiveModule = require(Parent.Responsive)
@@ -65,9 +68,9 @@ return function(p1)
 		local Avatars = {}
 		
 		if UseGetConversationFromIdResult and UseGetConversationFromIdResult.participants then
-			for _, participant in ipairs(UseGetConversationFromIdResult.participants) do
-				if participant ~= UseLocalUserIdResult then
-					table.insert(Avatars, participant)
+			for _, Participant in ipairs(UseGetConversationFromIdResult.participants) do
+				if Participant ~= UseLocalUserIdResult then
+					table.insert(Avatars, Participant)
 				end
 			end
 		end
@@ -132,6 +135,35 @@ return function(p1)
 		UseContextResult.fireSquadAnalytics,
 		p1.navigateToSquadInviteFriends
 	})
+	local UseMemoResult2 = React.useMemo(function()
+		-- upvalues: React (upval), Foundation (upval), UseSelectorResult (copy), NetworkStatus (upval), UseResult (copy), UseLocalizationResult (copy), FFlagSquadsEnableFoundationTestIdsModule (upval)
+		return React.createElement(Foundation.Button, {
+			LayoutOrder = 1,
+			fillBehavior = Foundation.Enums.FillBehavior.Fill,
+			isDisabled = UseSelectorResult == NetworkStatus.Fetching,
+			onActivated = UseResult,
+			text = UseLocalizationResult.inviteAgain,
+			size = Foundation.Enums.InputSize.Medium,
+			variant = Foundation.Enums.ButtonVariant.Standard,
+			testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lobby-upsell-card--invite-again-button" else nil
+		})
+	end, {
+		UseResult,
+		UseLocalizationResult.inviteAgain,
+		UseSelectorResult
+	})
+	local UseMemoResult3 = React.useMemo(function()
+		-- upvalues: React (upval), Foundation (upval), UseResult1 (copy), UseLocalizationResult (copy), FFlagSquadsEnableFoundationTestIdsModule (upval)
+		return React.createElement(Foundation.Button, {
+			LayoutOrder = 2,
+			fillBehavior = Foundation.Enums.FillBehavior.Fill,
+			onActivated = UseResult1,
+			text = UseLocalizationResult.addOthers,
+			size = Foundation.Enums.ButtonSize.Medium,
+			variant = Foundation.Enums.ButtonVariant.Standard,
+			testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lobby-upsell-card--add-others-button" else nil
+		})
+	end, { UseResult1, UseLocalizationResult.addOthers })
 	
 	return React.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -173,35 +205,8 @@ return function(p1)
 					row = not UseBreakpointXOrSmallerResult
 				}
 			}, {
-				InviteAgainButton = React.useMemo(function()
-					-- upvalues: React (upval), Foundation (upval), UseSelectorResult (copy), NetworkStatus (upval), UseResult (copy), UseLocalizationResult (copy), FFlagSquadsEnableFoundationTestIdsModule (upval)
-					return React.createElement(Foundation.Button, {
-						LayoutOrder = 1,
-						fillBehavior = Foundation.Enums.FillBehavior.Fill,
-						isDisabled = UseSelectorResult == NetworkStatus.Fetching,
-						onActivated = UseResult,
-						text = UseLocalizationResult.inviteAgain,
-						size = Foundation.Enums.InputSize.Medium,
-						variant = Foundation.Enums.ButtonVariant.Standard,
-						testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lobby-upsell-card--invite-again-button" else nil
-					})
-				end, {
-					UseResult,
-					UseLocalizationResult.inviteAgain,
-					UseSelectorResult
-				}),
-				AddOthersButton = React.useMemo(function()
-					-- upvalues: React (upval), Foundation (upval), UseResult1 (copy), UseLocalizationResult (copy), FFlagSquadsEnableFoundationTestIdsModule (upval)
-					return React.createElement(Foundation.Button, {
-						LayoutOrder = 2,
-						fillBehavior = Foundation.Enums.FillBehavior.Fill,
-						onActivated = UseResult1,
-						text = UseLocalizationResult.addOthers,
-						size = Foundation.Enums.ButtonSize.Medium,
-						variant = Foundation.Enums.ButtonVariant.Standard,
-						testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lobby-upsell-card--add-others-button" else nil
-					})
-				end, { UseResult1, UseLocalizationResult.addOthers })
+				InviteAgainButton = UseMemoResult2,
+				AddOthersButton = UseMemoResult3
 			})
 		})
 	})

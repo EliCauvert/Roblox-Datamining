@@ -1,8 +1,12 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local RoactModule = require(CorePackages.Packages.Roact)
+local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
-local ControllerBar = require(CorePackages.Packages.UIBlox).App.Bar.ControllerBar
+local ControllerBar = UIBloxModule.App.Bar.ControllerBar
 local ControllerShortcutKeycodesModule = require(script.Parent.Common.ControllerShortcutKeycodes)
 local Favorite = ControllerShortcutKeycodesModule.Favorite
 local TryOn = ControllerShortcutKeycodesModule.TryOn

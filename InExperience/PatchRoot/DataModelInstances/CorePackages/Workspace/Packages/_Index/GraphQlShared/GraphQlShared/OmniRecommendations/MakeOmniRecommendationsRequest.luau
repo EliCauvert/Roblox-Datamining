@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GraphQlShared").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Parent = script:FindFirstAncestor("GraphQlShared").Parent
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local Url = require(Parent.Http).Url
 local HttpService = game:GetService("HttpService")
@@ -14,7 +17,7 @@ local NewUrlBuilder = UrlBuilder.new({
 
 return function(Callback, p1, SessionId, PageToken, SupportedTreatmentTypes, RequestIntent, TopicIds, SduiTreatmentTypes, ContextFeatures, IncludePymkSortProfileFrame)
 	-- upvalues: OmniRecommendationsPageType (copy), FFlagEnableContextFeaturesForOmniRecommendations (copy), GetFFlagHomePYMKUseProfileFrameThumbnailFunction (copy), AddSystemInfoToArgsFunction (copy), NewUrlBuilder (copy), HttpService (copy)
-	local config = {
+	local Data = {
 		pageType = OmniRecommendationsPageType.fromAppPage(p1),
 		sessionId = SessionId,
 		pageToken = PageToken,
@@ -25,12 +28,12 @@ return function(Callback, p1, SessionId, PageToken, SupportedTreatmentTypes, Req
 	}
 	
 	if FFlagEnableContextFeaturesForOmniRecommendations and ContextFeatures then
-		config.contextFeatures = ContextFeatures
+		Data.contextFeatures = ContextFeatures
 	end
 	if GetFFlagHomePYMKUseProfileFrameThumbnailFunction() and IncludePymkSortProfileFrame then
-		config.includePymkSortProfileFrame = IncludePymkSortProfileFrame
+		Data.includePymkSortProfileFrame = IncludePymkSortProfileFrame
 	end
-	AddSystemInfoToArgsFunction(config)
+	AddSystemInfoToArgsFunction(Data)
 	
-	return Callback(NewUrlBuilder(), "POST", { postBody = HttpService:JSONEncode(config) })
+	return Callback(NewUrlBuilder(), "POST", { postBody = HttpService:JSONEncode(Data) })
 end

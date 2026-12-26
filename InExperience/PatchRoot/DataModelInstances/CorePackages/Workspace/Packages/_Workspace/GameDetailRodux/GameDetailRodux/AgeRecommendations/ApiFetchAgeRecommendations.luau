@@ -1,4 +1,7 @@
-﻿local GameDetailRodux = script:FindFirstAncestor("GameDetailRodux")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local GameDetailRodux = script:FindFirstAncestor("GameDetailRodux")
 local Parent = GameDetailRodux.Parent
 local Logging = require(Parent.AppCommonLib).Logging
 local PromiseModule = require(Parent.Promise)
@@ -9,7 +12,7 @@ local SetAgeRecommendationModule = require(GameDetailRodux.AgeRecommendations.Se
 local SetAgeRecommendationHeadersModule = require(GameDetailRodux.AgeRecommendations.SetAgeRecommendationHeaders)
 local GetAgeRecommendationModule = require(GameDetailRodux.AgeRecommendations.GetAgeRecommendation)
 
-local function _(Text): string
+local function fetchKeymapper(Text): string
 	return "luaapp.experience_guidelines.get-age-guidelines" .. Text
 end
 

@@ -1,4 +1,7 @@
-﻿local CollectionViews = script:FindFirstAncestor("CollectionViews")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local CollectionViews = script:FindFirstAncestor("CollectionViews")
 local ReactModule = require(CollectionViews.Parent.React)
 local CollectionItemSize = require(CollectionViews.CollectionViewTypes).CollectionItemSize
 local UseCollectionLayoutParamsComputedModule = require(CollectionViews.useCollectionLayoutParamsComputed)
@@ -9,11 +12,11 @@ return function(p1, p2)
 	
 	return (ReactModule.useMemo(function()
 		-- upvalues: CollectionItemSize (upval), UseCollectionLayoutParamsComputedModuleResult (copy)
-		local t = {}
+		local T = {}
 		
-		for _, value in CollectionItemSize do
-			t[value] = UseCollectionLayoutParamsComputedModuleResult(value)
+		for _, Value in CollectionItemSize do
+			T[Value] = UseCollectionLayoutParamsComputedModuleResult(Value)
 		end
-		return t
+		return T
 	end, { UseCollectionLayoutParamsComputedModuleResult }))
 end

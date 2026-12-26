@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local GetFFlagGenerateLinkWithChannelFunction = require(Parent1.SharedFlags).GetFFlagGenerateLinkWithChannel
 local WebViewServiceWrapperModule = require(Parent.utils.WebViewServiceWrapper)
@@ -19,17 +22,16 @@ return function()
 			if p1 and p1.notificationData and p1.notificationData.notificationType and p1.notificationData.clientEventsPayload and p1.notificationData.clientEventsPayload.payload and p1.notificationData.clientEventsPayload.username then
 				local Payload = p1.notificationData.clientEventsPayload.payload
 				local Username = p1.notificationData.clientEventsPayload.username
+				local SecurityAlertWithChannelResult = if GetFFlagGenerateLinkWithChannelFunction() then UrlBuilder.static.securityAlertWithChannel({
+					channel = "toast",
+					payload = Payload,
+					username = Username
+				}) else UrlBuilder.static.securityAlert({ payload = Payload, username = Username })
 				WebViewServiceWrapperModule.new({
 					title = Localization.new(LocalizationService.RobloxLocaleId):Format("Feature.SecurityFeedback.Header.NewLogin"),
-					url = if GetFFlagGenerateLinkWithChannelFunction() then UrlBuilder.static.securityAlertWithChannel({
-						channel = "toast",
-						payload = Payload,
-						username = Username
-					}) else UrlBuilder.static.securityAlert({ payload = Payload, username = Username })
+					url = SecurityAlertWithChannelResult
 				}):open()
 				Default:dismissNotification(p1.notificationData.id)
-				
-				return
 			end
 		end)
 		

@@ -1,4 +1,7 @@
-﻿local AvatarScreen = require(script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent.AvatarExperienceNavigation).Enums.AvatarScreen
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local AvatarScreen = require(script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent.AvatarExperienceNavigation).Enums.AvatarScreen
 
 return {
 	resolve = function(p1)
@@ -17,8 +20,6 @@ return {
 		-- upvalues: AvatarScreen (copy)
 		if p1.navigate ~= nil then
 			p1.navigate(if AvatarExperienceLandingPage == AvatarScreen.AvatarExperienceLandingPage then AvatarScreen.AvatarExperienceLandingPage else AvatarScreen.Catalog)
-			
-			return
 		end
 	end
 }

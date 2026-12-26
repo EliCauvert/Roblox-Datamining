@@ -1,11 +1,15 @@
-﻿local GameInvite = script:FindFirstAncestor("GameInvite")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local GameInvite = script:FindFirstAncestor("GameInvite")
+local Context = GameInvite.Context
 local Parent = GameInvite.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagGameInviteModalUnlockMouse = SharedFlagsModule.FFlagGameInviteModalUnlockMouse
 local FFlagKeepSideSheetOpenBesideMenu = SharedFlagsModule.FFlagKeepSideSheetOpenBesideMenu
-local GameInviteModalLayoutContextModule = require(GameInvite.Context.GameInviteModalLayoutContext)
+local GameInviteModalLayoutContextModule = require(Context.GameInviteModalLayoutContext)
 local GameInviteModalManagerModule = require(GameInvite.GameInviteModalManager)
 local UseInviteFriendsAreaBesideSideSheetModule = require(GameInvite.utils.useInviteFriendsAreaBesideSideSheet)
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
@@ -54,15 +58,15 @@ return function(p1)
 		})
 	end
 	local _Vector2 = nil
-	local v1 = nil
+	local Str = nil
 	local _UDim2 = nil
 	if IsFullWidth or IsFullHeight then
 		_Vector2 = Vector2.new(0.5, 1)
-		v1 = "component_assets/bullet_17"
+		Str = "component_assets/bullet_17"
 		_UDim2 = UDim2.new(0.5, 0, 1, 0)
 	else
 		_Vector2 = Vector2.new(0.5, 0.5)
-		v1 = "component_assets/circle_17"
+		Str = "component_assets/circle_17"
 		_UDim2 = UDim2.new(0.5, 0, 0.5, 0)
 	end
 	return ReactModule.createElement(ImageSet.ImageSetButton, {
@@ -89,7 +93,7 @@ return function(p1)
 			Position = _UDim2,
 			Size = ModalSize,
 			AnchorPoint = _Vector2,
-			Image = Images[v1],
+			Image = Images[Str],
 			ImageColor3 = Theme.BackgroundDefault.Color,
 			ImageTransparency = Theme.BackgroundDefault.Transparency,
 			ScaleType = Enum.ScaleType.Slice,

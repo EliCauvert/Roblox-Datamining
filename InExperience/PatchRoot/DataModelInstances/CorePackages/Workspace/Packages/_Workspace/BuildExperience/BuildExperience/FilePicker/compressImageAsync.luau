@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local _ = require(BuildExperience.Chat.chatTypes)
 local FFlagBuildChatPhotoCompressQualityFlagsModule = require(BuildExperience.Flags.FFlagBuildChatPhotoCompressQualityFlags)
 local FIntBuildChatPhotoCompressMaxBytesModule: number = require(BuildExperience.Flags.FIntBuildChatPhotoCompressMaxBytes)
@@ -22,7 +25,7 @@ local ParseCompressQualityStepsModuleResult = if FFlagBuildChatPhotoCompressQual
 	55
 }
 local FIntBuildChatPhotoCompressMinDimensionModule1 = if FFlagBuildChatPhotoCompressQualityFlagsModule and FIntBuildChatPhotoCompressMinDimensionModule >= 1 then FIntBuildChatPhotoCompressMinDimensionModule else 480
-local config = {
+local Data = {
 	Encoding = "JPEG",
 	MaxDimension = math.max(FIntBuildChatPhotoCompressMinDimensionModule1, FIntBuildChatPhotoCompressMaxDimensionModule),
 	SizeLimit = {
@@ -31,20 +34,20 @@ local config = {
 		MinDimension = FIntBuildChatPhotoCompressMinDimensionModule1
 	}
 }
-local config1 = {
+local Data1 = {
 	Encoding = "JPEG",
 	Quality = ParseCompressQualityStepsModuleResult[#ParseCompressQualityStepsModuleResult],
 	MaxDimension = FIntBuildChatPhotoCompressMinDimensionModule1
 }
 
 return function(p1)
-	-- upvalues: GetLoadedFileServiceModule (copy), config (copy), FFlagBuildChatAttachmentTelemetryModule (copy), config1 (copy)
+	-- upvalues: GetLoadedFileServiceModule (copy), Data (copy), FFlagBuildChatAttachmentTelemetryModule (copy), Data1 (copy)
 	local LoadedFileServiceModule = GetLoadedFileServiceModule()
 	
 	if LoadedFileServiceModule == nil then
 		return { status = "LoadFailed" }
 	end
-	local function _(p2)
+	local function compressAsync(p2)
 		-- upvalues: LoadedFileServiceModule (copy), p1 (copy)
 		local Success, Result = pcall(function()
 			-- upvalues: LoadedFileServiceModule (upval), p1 (upval), p2 (copy)
@@ -55,8 +58,8 @@ return function(p1)
 	end
 	
 	local Success, Result = pcall(function()
-		-- upvalues: LoadedFileServiceModule (copy), p1 (copy), config (copy)
-		return LoadedFileServiceModule:CompressImageAsync(p1, config)
+		-- upvalues: LoadedFileServiceModule (copy), p1 (copy), Data (copy)
+		return LoadedFileServiceModule:CompressImageAsync(p1, Data)
 	end)
 	local Result1 = if Success then Result else nil
 	local EncodeAttempts = if FFlagBuildChatAttachmentTelemetryModule then nil else nil
@@ -68,8 +71,8 @@ return function(p1)
 			IsBudgetUnreachable = true
 		end
 		local Success1, Result2 = pcall(function()
-			-- upvalues: LoadedFileServiceModule (copy), p1 (copy), config1 (copy)
-			return LoadedFileServiceModule:CompressImageAsync(p1, config1)
+			-- upvalues: LoadedFileServiceModule (copy), p1 (copy), Data1 (copy)
+			return LoadedFileServiceModule:CompressImageAsync(p1, Data1)
 		end)
 		Result1 = if Success1 then Result2 else nil
 		
@@ -98,24 +101,24 @@ return function(p1)
 		return { status = "LoadFailed" }
 	else
 		local Resolution = Result1.Resolution
-		local config2 = {
+		local Data2 = {
 			status = "Success",
 			content = Content,
 			mimeType = MimeType,
-			aspectRatio = if Resolution == nil or Resolution.Y <= 0 then nil else Resolution.X / Resolution.Y
+			aspectRatio = if Resolution == nil or not (Resolution.Y > 0) then nil else Resolution.X / Resolution.Y
 		}
 		
 		if FFlagBuildChatAttachmentTelemetryModule then
-			return config2, {
+			return Data2, {
 				mimeType = MimeType,
 				sizeBytes = Result1.SizeBytes,
 				resolution = Resolution,
-				quality = if IsBudgetUnreachable then config1.Quality else Result1.Quality,
+				quality = if IsBudgetUnreachable then Data1.Quality else Result1.Quality,
 				attempts = if IsBudgetUnreachable then if EncodeAttempts == nil then nil else EncodeAttempts + 1 else Result1.EncodeAttempts,
 				isBudgetUnreachable = IsBudgetUnreachable
 			}
 		else
-			return config2, nil
+			return Data2, nil
 		end
 	end
 end

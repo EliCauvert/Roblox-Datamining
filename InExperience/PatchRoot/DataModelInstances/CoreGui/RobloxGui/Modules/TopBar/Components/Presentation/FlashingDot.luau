@@ -1,17 +1,21 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local RunService = game:GetService("RunService")
 local CorePackages = game:GetService("CorePackages")
 local VideoCaptureService = game:GetService("VideoCaptureService")
 local FaceAnimatorService = game:GetService("FaceAnimatorService")
 local RoactModule = require(CorePackages.Packages.Roact)
+local ReactUtilsModule = require(CorePackages.Packages.ReactUtils)
 local TModule = require(CorePackages.Packages.t)
-local EventConnection = require(CorePackages.Packages.ReactUtils).EventConnection
+local EventConnection = ReactUtilsModule.EventConnection
 local Modules = game:GetService("CoreGui").RobloxGui.Modules
 local Default = require(Modules.VoiceChat.VoiceChatServiceManager).default
 local GetCamMicPermissionsModule = require(Modules.Settings.getCamMicPermissions)
 local FlashingDot = RoactModule.PureComponent:extend("FlashingDot")
 
-local function _(p1, p2, p3)
-	return p1 + (p2 - p1) * p3
+local function lerpNum(p1, p2, Alpha)
+	return p1 + (p2 - p1) * Alpha
 end
 
 FlashingDot.validateProps = TModule.strictInterface({})
@@ -24,9 +28,11 @@ function FlashingDot.init(p1)
 		hasMicPermissions = false,
 		hasCameraPermissions = false
 	})
-	p1.prevTime = 1.5707963267948966
+	p1.prevTime = math.pi / 2
 	p1.prevSinTime = 1
-	p1.transparencyBinding, p1.updateTransparencyBinding = RoactModule.createBinding(0)
+	local Binding, Binding2 = RoactModule.createBinding(0)
+	p1.transparencyBinding = Binding
+	p1.updateTransparencyBinding = Binding2
 	
 	function p1.checkNewVisibility()
 		-- upvalues: p1 (copy), Default (upval), FaceAnimatorService (upval), VideoCaptureService (upval)
@@ -59,8 +65,6 @@ function FlashingDot.didMount(p1)
 				hasCameraPermissions = p2.hasCameraPermissions,
 				hasMicPermissions = p2.hasMicPermissions
 			})
-			
-			return
 		end
 	end, nil, nil, "FlashingDot.didMount")
 	p1.checkNewVisibility()

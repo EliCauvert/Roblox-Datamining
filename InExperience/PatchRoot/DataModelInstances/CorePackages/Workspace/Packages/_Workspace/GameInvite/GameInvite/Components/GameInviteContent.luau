@@ -1,4 +1,7 @@
-﻿local GameInvite = script:FindFirstAncestor("GameInvite")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.6ms ]]
+
+local GameInvite = script:FindFirstAncestor("GameInvite")
 local Components = GameInvite.Components
 local Context = GameInvite.Context
 local Parent = GameInvite.Parent
@@ -8,6 +11,7 @@ local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local NotificationsCommonModule = require(Parent.NotificationsCommon)
 local DeviceInfo = NotificationsCommonModule.DeviceInfo
+local RoactUtilsModule = require(Parent.RoactUtils)
 local FriendsMenuFriendsList = FriendsMenuModule.FriendsMenuFriendsList
 local InviteFriendContext = FriendsMenuModule.InviteFriendContext
 local FriendsMenuContextWrapper = FriendsMenuModule.FriendsMenuContextWrapper
@@ -22,7 +26,7 @@ local FriendsAllowedToggleContainerModule = require(Components.FriendsAllowedTog
 local GameInviteConstantsModule = require(GameInvite.GameInviteConstants)
 local GameInviteModalLayoutContextModule = require(Context.GameInviteModalLayoutContext)
 local GameDetailsContextModule = require(Context.GameDetailsContext)
-local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
+local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local GetFFlagEnableCommonFriendsMenuFunction = require(Parent.SharedFlags).GetFFlagEnableCommonFriendsMenu
 local GetFFlagEnableGameInviteRewardsBannerFunction = require(Parent.SharedFlags).GetFFlagEnableGameInviteRewardsBanner
 local NewResult = require(Parent.Loggers).Logger:new(script.Name)
@@ -47,16 +51,20 @@ local function GameInviteLegacyJoinCardPortal(p1)
 	local JoinCard = p1.joinCard
 	local CardComponent = JoinCard.cardComponent
 	
-	return if UseOverlayResult == nil or CardComponent == nil then nil else ReactRobloxModule.createPortal({
-		GameInviteLegacyJoinCard = ReactModule.createElement(CardComponent, {
-			userId = JoinCard.userId,
-			onJoin = p1.onJoin,
-			onClose = JoinCard.close
-		})
-	}, UseOverlayResult)
+	if UseOverlayResult == nil or CardComponent == nil then
+		return nil
+	else
+		return ReactRobloxModule.createPortal({
+			GameInviteLegacyJoinCard = ReactModule.createElement(CardComponent, {
+				userId = JoinCard.userId,
+				onJoin = p1.onJoin,
+				onClose = JoinCard.close
+			})
+		}, UseOverlayResult)
+	end
 end
 
-local function v40(p1)
+local function v41(p1)
 	-- upvalues: NotificationsCommonModule (copy), ReactModule (copy), GameInviteModalLayoutContextModule (copy), GameDetailsContextModule (copy), GetFFlagEnableGameInviteRewardsBannerFunction (copy), GetRewardMetadataModule (copy), NewResult (copy), InGamePrivateServersInvitesExperimentation (copy), GetOwnedVipServerIdModule (copy), FFlagGameInviteLegacyListJoin (copy), IsPioneerEnabledLegacyInviteFriendsListModule (copy), UseGameInviteJoinCardModule (copy), GameInviteLegacyJoinButtonModule (copy), UseSelectorFunction (copy), DeviceInfo (copy), TitleHeight (copy), GameInviteConstantsModule (copy), FriendMenuType (copy), ShouldShowJoinCtaModule (copy), GameInviteTitleModule (copy), FriendsAllowedToggleContainerModule (copy), SidePadding (copy), FriendsMenuSearch (copy), GameInviteAnalyticsManagerModule (copy), GameInviteCustomTextModule (copy), GameInviteRewardsBannerModule (copy), FFlagGameInviteInExpUserListRendererModule (copy), GameInviteFriendsListContainerModule (copy), FFlagGameInviteHidePresenceOnLegacyList (copy), GameInvitePresenceHiddenFriendsListModule (copy), FriendsMenuFriendsList (copy), GameInviteLegacyJoinCardPortal (copy)
 	local IsGameInviteJoinForPioneerEnabled = NotificationsCommonModule.isGameInviteJoinForPioneerEnabled
 	local UseContextResult = ReactModule.useContext(GameInviteModalLayoutContextModule)
@@ -132,14 +140,14 @@ local function v40(p1)
 	local IsConsole = DeviceInfo.isConsole()
 	local IsCompact = UseContextResult.modalMode == "compact"
 	local PromptMessage = UseContextResult1.promptMessage
-	local v1: boolean = PromptMessage and #PromptMessage > 0
+	local Enabled: boolean = PromptMessage and #PromptMessage > 0
 	local NewTitleHeight = TitleHeight + 12
 	local NoIsConsole: boolean = not IsCompact and not IsConsole
 	
 	if NoIsConsole then
 		NewTitleHeight += 48
 	end
-	if v1 then
+	if Enabled then
 		NewTitleHeight += 48
 	end
 	if UseStateResult3 > 0 then
@@ -151,7 +159,7 @@ local function v40(p1)
 		NewTitleHeight += UseSelectorResult.statusBarHeight
 		YOffset += UseSelectorResult.statusBarHeight
 	end
-	local config = {
+	local Data = {
 		layoutOrder = if InGamePrivateServersInvitesExperimentation.isInTreatment() then 4 else 3,
 		size = UDim2.new(1, 0, 1, -NewTitleHeight),
 		parentComponentName = GameInviteConstantsModule.ParentComponentName,
@@ -219,7 +227,7 @@ local function v40(p1)
 				end
 			})
 		}) or nil,
-		CustomTextContainer = v1 and ReactModule.createElement(GameInviteCustomTextModule, {
+		CustomTextContainer = Enabled and ReactModule.createElement(GameInviteCustomTextModule, {
 			layoutOrder = if InGamePrivateServersInvitesExperimentation.isInTreatment() then 3 else 2,
 			size = UDim2.new(1, 0, 0, 36),
 			promptMessage = PromptMessage
@@ -231,13 +239,13 @@ local function v40(p1)
 		FriendsList = if (FFlagGameInviteInExpUserListRendererModule or IsGameInviteJoinForPioneerEnabled) and UseContextResult1.trigger == GameInviteConstantsModule.Triggers.GameMenu then ReactModule.createElement(GameInviteFriendsListContainerModule, {
 			layoutOrder = if InGamePrivateServersInvitesExperimentation.isInTreatment() then 4 else 3,
 			size = UDim2.new(1, 0, 1, -NewTitleHeight)
-		}) elseif FFlagGameInviteHidePresenceOnLegacyList and IsPioneerEnabledLegacyInviteFriendsListModule() then ReactModule.createElement(GameInvitePresenceHiddenFriendsListModule, config) else ReactModule.createElement(FriendsMenuFriendsList, config),
+		}) elseif FFlagGameInviteHidePresenceOnLegacyList and IsPioneerEnabledLegacyInviteFriendsListModule() then ReactModule.createElement(GameInvitePresenceHiddenFriendsListModule, Data) else ReactModule.createElement(FriendsMenuFriendsList, Data),
 		LegacyJoinCard = if JoinCard and UseResult then ReactModule.createElement(GameInviteLegacyJoinCardPortal, { joinCard = JoinCard, onJoin = UseResult }) else nil
 	})
 end
 
 return function(p1)
-	-- upvalues: GetFFlagEnableCommonFriendsMenuFunction (copy), ReactModule (copy), InviteFriendContext (copy), FriendsMenuContextWrapper (copy), v40 (copy)
+	-- upvalues: GetFFlagEnableCommonFriendsMenuFunction (copy), ReactModule (copy), InviteFriendContext (copy), FriendsMenuContextWrapper (copy), v41 (copy)
 	local UseContextResult = if GetFFlagEnableCommonFriendsMenuFunction() then ReactModule.useContext(InviteFriendContext) else {
 		inviteSingleFriend = function() end,
 		getMaxRecipientRowNum = function() end
@@ -247,5 +255,5 @@ return function(p1)
 		inviteSingleFriend = UseContextResult.inviteSingleFriend,
 		inviteMultiFriends = function() end,
 		isLoadingCustomParams = p1.isLoadingCustomParams
-	}, { GameInviteContent = ReactModule.createElement(v40, p1) }) else ReactModule.createElement(v40, p1)
+	}, { GameInviteContent = ReactModule.createElement(v41, p1) }) else ReactModule.createElement(v41, p1)
 end

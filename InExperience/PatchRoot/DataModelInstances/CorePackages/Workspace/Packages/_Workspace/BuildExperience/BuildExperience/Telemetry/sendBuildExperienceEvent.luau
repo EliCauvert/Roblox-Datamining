@@ -1,11 +1,14 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local HttpService = game:GetService("HttpService")
 local TelemetryService = game:GetService("TelemetryService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local FFlagBuildExperienceChatOpenIdModule = require(BuildExperience.Flags.FFlagBuildExperienceChatOpenId)
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local FFlagBuildExperienceUnreadMetrics = require(BuildExperience.Parent.SharedFlags).FFlagBuildExperienceUnreadMetrics
 local GetBuildExperienceEventFieldsModule = require(script.Parent.getBuildExperienceEventFields)
-local config = {
+local Data = {
 	eventName = "buildExperienceEvent",
 	backends = { "Points", "EventIngest" },
 	throttlingPercentage = game:DefineFastInt("BuildExperienceEventThrottleHundredthsPercent", 0),
@@ -14,8 +17,8 @@ local config = {
 }
 
 return function(EventType, p1, Input)
-	-- upvalues: HttpService (copy), TelemetryService (copy), config (copy), FFlagBuildExperienceChatOpenIdModule (copy), GetBuildExperienceEventFieldsModule (copy)
-	local config1 = {
+	-- upvalues: HttpService (copy), TelemetryService (copy), Data (copy), FFlagBuildExperienceChatOpenIdModule (copy), GetBuildExperienceEventFieldsModule (copy)
+	local Data1 = {
 		eventType = EventType,
 		universeId = p1.universeId,
 		placeId = p1.placeId,
@@ -24,7 +27,7 @@ return function(EventType, p1, Input)
 		turnId = p1.turnId,
 		parameters = if Input then HttpService:JSONEncode(Input) else nil
 	}
-	TelemetryService:LogEvent(config, {
-		customFields = if FFlagBuildExperienceChatOpenIdModule then GetBuildExperienceEventFieldsModule(EventType, p1, Input) else config1
+	TelemetryService:LogEvent(Data, {
+		customFields = if FFlagBuildExperienceChatOpenIdModule then GetBuildExperienceEventFieldsModule(EventType, p1, Input) else Data1
 	})
 end

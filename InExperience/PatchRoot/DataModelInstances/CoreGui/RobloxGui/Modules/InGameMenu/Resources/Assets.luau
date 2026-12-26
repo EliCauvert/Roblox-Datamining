@@ -1,6 +1,10 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local CorePackages = game:GetService("CorePackages")
+local UIBlox = require(CorePackages.Packages.InGameMenuDependencies).UIBlox
 local ImagesModule = require(script.Parent.Images)
-local Images = require(CorePackages.Packages.InGameMenuDependencies).UIBlox.App.ImageSet.Images
+local Images = UIBlox.App.ImageSet.Images
 local FFlagCoreUiMigrateUIBloxToFoundation = require(CorePackages.Workspace.Packages.SharedFlags).FFlagCoreUiMigrateUIBloxToFoundation
 local FixInGameMenuMoreButtonIcon = game:DefineFastFlag("FixInGameMenuMoreButtonIcon", false)
 

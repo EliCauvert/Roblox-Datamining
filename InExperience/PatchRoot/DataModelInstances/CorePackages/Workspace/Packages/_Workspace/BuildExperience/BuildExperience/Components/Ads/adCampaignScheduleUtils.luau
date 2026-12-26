@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+return {
 	MS_PER_DAY = 86400000,
 	toStartMs = function(p1)
 		if type(p1) == "string" then
@@ -21,13 +24,13 @@
 		end
 		local Text = tostring(p1)
 		
-		for _, value in List do
-			if value.targetUniverseId == Text and (value.status ~= "CANCELLED" and value.deliveryStatus ~= "REJECTED") then
-				if value.deliveryStatus == "IN_REVIEW" then
+		for _, Value in List do
+			if Value.targetUniverseId == Text and (Value.status ~= "CANCELLED" and Value.deliveryStatus ~= "REJECTED") then
+				if Value.deliveryStatus == "IN_REVIEW" then
 					return true
 				end
-				if value.status ~= "PAUSED" then
-					local StartTime = value.schedule.startTime
+				if Value.status ~= "PAUSED" then
+					local StartTime = Value.schedule.startTime
 					local UnixTimestampMillis = nil
 					
 					if type(StartTime) == "string" then
@@ -36,11 +39,11 @@
 					else
 						UnixTimestampMillis = 0
 					end
-					local IsDurationInDaysAbove: boolean = UnixTimestampMillis > 0 and value.schedule.durationInDays > 0
+					local IsDurationInDaysAbove: boolean = UnixTimestampMillis > 0 and Value.schedule.durationInDays > 0
 					
-					if value.deliveryStatus == "SERVING" and not IsDurationInDaysAbove then
+					if Value.deliveryStatus == "SERVING" and not IsDurationInDaysAbove then
 						return true
-					elseif p2 < UnixTimestampMillis + math.max(0, value.schedule.durationInDays) * 86400000 then
+					elseif p2 < UnixTimestampMillis + math.max(0, Value.schedule.durationInDays) * 86400000 then
 						return true
 					end
 					continue

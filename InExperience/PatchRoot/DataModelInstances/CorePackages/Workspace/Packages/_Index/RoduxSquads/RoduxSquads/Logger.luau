@@ -1,6 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("RoduxSquads").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local Parent = script:FindFirstAncestor("RoduxSquads").Parent
+local LumberyakModule = require(Parent.Lumberyak)
 local FFlagDebugSquadLogsEnabled = require(Parent.SharedFlags).FFlagDebugSquadLogsEnabled
-local RoduxSquads = require(Parent.Lumberyak).Logger.new(nil, "RoduxSquads")
+local RoduxSquads = LumberyakModule.Logger.new(nil, "RoduxSquads")
 RoduxSquads:setContext({ prefix = "[RoduxSquads] - " })
 RoduxSquads:addSink({
 	maxLevel = if FFlagDebugSquadLogsEnabled then RoduxSquads.Levels.Debug else RoduxSquads.Levels.Warning,

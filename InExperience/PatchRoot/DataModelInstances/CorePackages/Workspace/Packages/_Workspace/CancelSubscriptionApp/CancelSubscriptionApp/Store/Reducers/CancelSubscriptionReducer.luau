@@ -1,24 +1,33 @@
-﻿local CancelSubscriptionApp = script:FindFirstAncestor("CancelSubscriptionApp")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local CancelSubscriptionApp = script:FindFirstAncestor("CancelSubscriptionApp")
+local RoduxModule = require(CancelSubscriptionApp.Parent.Rodux)
 local CancelUserSubscriptionAsyncPromptStateEnumModule = require(CancelSubscriptionApp.Enums.CancelUserSubscriptionAsyncPromptStateEnum)
+local CancelSubscriptionEndedModule = require(CancelSubscriptionApp.Store.Actions.CancelSubscriptionEnded)
+local CancelSubscriptionSucceededModule = require(CancelSubscriptionApp.Store.Actions.CancelSubscriptionSucceeded)
+local CancelSubscriptionFailedModule = require(CancelSubscriptionApp.Store.Actions.CancelSubscriptionFailed)
+local CancelSubscriptionStartedModule = require(CancelSubscriptionApp.Store.Actions.CancelSubscriptionStarted)
+local CancelSubscriptionRequestedModule = require(CancelSubscriptionApp.Store.Actions.CancelSubscriptionRequested)
 local _ = require(CancelSubscriptionApp.Store.Types)
 
-local function _()
+local function createInitialState()
 	-- upvalues: CancelUserSubscriptionAsyncPromptStateEnumModule (copy)
 	return {
 		promptState = CancelUserSubscriptionAsyncPromptStateEnumModule.None
 	}
 end
 
-return (require(CancelSubscriptionApp.Parent.Rodux).createReducer({
+return (RoduxModule.createReducer({
 	promptState = CancelUserSubscriptionAsyncPromptStateEnumModule.None
 }, {
-	[require(CancelSubscriptionApp.Store.Actions.CancelSubscriptionEnded).name] = function(_, _)
+	[CancelSubscriptionEndedModule.name] = function(_, _)
 		-- upvalues: CancelUserSubscriptionAsyncPromptStateEnumModule (copy)
 		return {
 			promptState = CancelUserSubscriptionAsyncPromptStateEnumModule.None
 		}
 	end,
-	[require(CancelSubscriptionApp.Store.Actions.CancelSubscriptionSucceeded).name] = function(Tbl, p1)
+	[CancelSubscriptionSucceededModule.name] = function(Tbl, p1)
 		-- upvalues: CancelUserSubscriptionAsyncPromptStateEnumModule (copy)
 		local Copy = table.clone(Tbl)
 		Copy.subscriptionId = p1.subscriptionId
@@ -26,7 +35,7 @@ return (require(CancelSubscriptionApp.Parent.Rodux).createReducer({
 		
 		return Copy
 	end,
-	[require(CancelSubscriptionApp.Store.Actions.CancelSubscriptionFailed).name] = function(Tbl, p1)
+	[CancelSubscriptionFailedModule.name] = function(Tbl, p1)
 		-- upvalues: CancelUserSubscriptionAsyncPromptStateEnumModule (copy)
 		local Copy = table.clone(Tbl)
 		Copy.errorState = p1.errorState
@@ -35,7 +44,7 @@ return (require(CancelSubscriptionApp.Parent.Rodux).createReducer({
 		
 		return Copy
 	end,
-	[require(CancelSubscriptionApp.Store.Actions.CancelSubscriptionRequested).name] = function(Tbl, p1)
+	[CancelSubscriptionRequestedModule.name] = function(Tbl, p1)
 		-- upvalues: CancelUserSubscriptionAsyncPromptStateEnumModule (copy)
 		local Copy = table.clone(Tbl)
 		Copy.subscriptionId = p1.subscriptionId
@@ -43,7 +52,7 @@ return (require(CancelSubscriptionApp.Parent.Rodux).createReducer({
 		
 		return Copy
 	end,
-	[require(CancelSubscriptionApp.Store.Actions.CancelSubscriptionStarted).name] = function(Tbl, p1)
+	[CancelSubscriptionStartedModule.name] = function(Tbl, p1)
 		-- upvalues: CancelUserSubscriptionAsyncPromptStateEnumModule (copy)
 		local Copy = table.clone(Tbl)
 		Copy.promptState = CancelUserSubscriptionAsyncPromptStateEnumModule.Request

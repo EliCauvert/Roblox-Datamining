@@ -1,31 +1,41 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local LuaSocialLibrariesDepsModule = require(Parent1.LuaSocialLibrariesDeps)
+local LumberyakModule = require(Parent1.Lumberyak)
 local HttpRequest = LuaSocialLibrariesDepsModule.httpRequest
+local ShareLinksNetworkingModule = require(Parent1.ShareLinksNetworking)
+local ShareLinksRoduxModule = require(Parent1.ShareLinksRodux)
 local VirtualizedListModule = require(Parent1.VirtualizedList)
-local ContactImporterNetworking = require(Parent1.Lumberyak).Logger.new(nil, "ContactImporter"):new("ContactImporter Networking")
-local RODUXKEY = require(Parent.Common.Constants).RODUX_KEY
-local ConfigResult = LuaSocialLibrariesDepsModule.RoduxNetworking.config({
-	keyPath = RODUXKEY .. ".NetworkStatus",
-	networkImpl = HttpRequest.config({
-		requestFunction = function(p1, p2, p3)
-			-- upvalues: ContactImporterNetworking (copy), HttpRequest (copy)
-			ContactImporterNetworking:info("Fetching: {}", string.format("[ requestMethod = %q, url = %q ]", p2, p1))
-			
-			return HttpRequest.requestFunctions.HttpRbxApi(p1, p2, p3)
-		end,
-		postRequestFunction = function(p1, p2)
-			-- upvalues: ContactImporterNetworking (copy)
-			ContactImporterNetworking:debug("Returned: {}", string.format("[ requestMethod = %q, url = %q, statusCode = %s, body = %s ]", p2.requestMethod, p2.url, p1.StatusCode, p1.Body))
-		end,
-		maxRetryCount = game:DefineFastInt("ContactImporterHttpRetryCount", 3)
-	})
+local UrlBuilderModule = require(Parent1.UrlBuilder)
+local SocialLuaAnalyticsModule = require(Parent1.SocialLuaAnalytics)
+local ContactImporterNetworking = LumberyakModule.Logger.new(nil, "ContactImporter"):new("ContactImporter Networking")
+local ConfigResult = HttpRequest.config({
+	requestFunction = function(p1, p2, p3)
+		-- upvalues: ContactImporterNetworking (copy), HttpRequest (copy)
+		ContactImporterNetworking:info("Fetching: {}", string.format("[ requestMethod = %q, url = %q ]", p2, p1))
+		
+		return HttpRequest.requestFunctions.HttpRbxApi(p1, p2, p3)
+	end,
+	postRequestFunction = function(p1, p2)
+		-- upvalues: ContactImporterNetworking (copy)
+		ContactImporterNetworking:debug("Returned: {}", string.format("[ requestMethod = %q, url = %q, statusCode = %s, body = %s ]", p2.requestMethod, p2.url, p1.StatusCode, p1.Body))
+	end,
+	maxRetryCount = game:DefineFastInt("ContactImporterHttpRetryCount", 3)
 })
+local RoduxKey = require(Parent.Common.Constants).RODUX_KEY
+local ConfigResult1 = LuaSocialLibrariesDepsModule.RoduxNetworking.config({
+	keyPath = RoduxKey .. ".NetworkStatus",
+	networkImpl = ConfigResult
+})
+local ConfigResult2 = require(Parent1.ContactsRodux).config({ keyPath = RoduxKey .. ".Contacts" })
 local RoactAppExperimentModule = require(Parent1.RoactAppExperiment)
 local UIBloxModule = require(Parent1.UIBlox)
 
 return {
-	SocialLuaAnalytics = require(Parent1.SocialLuaAnalytics),
+	SocialLuaAnalytics = SocialLuaAnalyticsModule,
 	Dash = require(Parent1.Dash),
 	UIBlox = UIBloxModule,
 	Roact = require(Parent1.Roact),
@@ -40,24 +50,24 @@ return {
 	Promise = require(Parent1.Promise),
 	llama = LuaSocialLibrariesDepsModule.llama,
 	memoize = require(Parent1.AppCommonLib).memoize,
-	RoduxNetworking = ConfigResult,
+	RoduxNetworking = ConfigResult1,
 	enumerate = require(Parent1.enumerate),
 	IXPService = game:GetService("IXPService"),
-	ShareLinksNetworking = require(Parent1.ShareLinksNetworking).config({ roduxNetworking = ConfigResult }),
+	ShareLinksNetworking = ShareLinksNetworkingModule.config({ roduxNetworking = ConfigResult1 }),
 	SocialLibraries = LuaSocialLibrariesDepsModule.SocialLibraries.config({}),
 	SocialModalsCommon = require(Parent1.SocialModalsCommon),
-	NetworkingContacts = require(Parent1.ContactsNetworking).config({ roduxNetworking = ConfigResult }),
-	NetworkingFriends = require(Parent1.FriendsNetworking).config({ roduxNetworking = ConfigResult }),
-	NetworkingUserSettings = LuaSocialLibrariesDepsModule.NetworkingUserSettings.config({ roduxNetworking = ConfigResult }),
-	NetworkingAccountInformation = LuaSocialLibrariesDepsModule.NetworkingAccountInformation.config({ roduxNetworking = ConfigResult }),
-	NetworkingAccountSettings = LuaSocialLibrariesDepsModule.NetworkingAccountSettings.config({ roduxNetworking = ConfigResult }),
-	UrlBuilder = require(Parent1.UrlBuilder).UrlBuilder,
+	NetworkingContacts = require(Parent1.ContactsNetworking).config({ roduxNetworking = ConfigResult1 }),
+	NetworkingFriends = require(Parent1.FriendsNetworking).config({ roduxNetworking = ConfigResult1 }),
+	NetworkingUserSettings = LuaSocialLibrariesDepsModule.NetworkingUserSettings.config({ roduxNetworking = ConfigResult1 }),
+	NetworkingAccountInformation = LuaSocialLibrariesDepsModule.NetworkingAccountInformation.config({ roduxNetworking = ConfigResult1 }),
+	NetworkingAccountSettings = LuaSocialLibrariesDepsModule.NetworkingAccountSettings.config({ roduxNetworking = ConfigResult1 }),
+	UrlBuilder = UrlBuilderModule.UrlBuilder,
 	ContactsProtocol = require(Parent1.ContactsProtocol).ContactsProtocol,
 	SMSProtocol = require(Parent1.SMSProtocol).SMSProtocol,
 	PermissionsProtocol = require(Parent1.PermissionsProtocol).PermissionsProtocol,
-	RoduxContacts = require(Parent1.ContactsRodux).config({ keyPath = RODUXKEY .. ".Contacts" }),
-	RoduxUserPermissions = LuaSocialLibrariesDepsModule.RoduxUserPermissions.config({ keyPath = RODUXKEY .. ".UserPermissions" }),
-	ShareLinksRodux = require(Parent1.ShareLinksRodux).config({ keyPath = RODUXKEY .. ".ShareLinks" }),
+	RoduxContacts = ConfigResult2,
+	RoduxUserPermissions = LuaSocialLibrariesDepsModule.RoduxUserPermissions.config({ keyPath = RoduxKey .. ".UserPermissions" }),
+	ShareLinksRodux = ShareLinksRoduxModule.config({ keyPath = RoduxKey .. ".ShareLinks" }),
 	AppStorageService = game:GetService("AppStorageService"),
 	UserInputService = game:GetService("UserInputService"),
 	ThrottleUserId = require(Parent1.AppCommonLib).ThrottleUserId,

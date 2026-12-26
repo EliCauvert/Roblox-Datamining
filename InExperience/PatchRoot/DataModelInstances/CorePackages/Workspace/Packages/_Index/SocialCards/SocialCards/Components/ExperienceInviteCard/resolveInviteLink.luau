@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent:FindFirstAncestor("SocialCards").Parent
 local HttpClientModule = require(Parent1.HttpClient)
 local UrlBase = require(Parent1.UrlBuilder).UrlBase
@@ -32,7 +35,7 @@ end
 
 return function(LinkId, p1, Network)
 	-- upvalues: HttpClientModule (copy), UrlBase (copy), decode (copy)
-	return HttpClientModule.asPromise((HttpClientModule.fetch({
+	local FetchResult = HttpClientModule.fetch({
 		method = "POST",
 		analyticsKey = "social-cards.resolve-invite-link",
 		retry = false,
@@ -47,7 +50,9 @@ return function(LinkId, p1, Network)
 			return (decode(p2, p1))
 		end,
 		network = Network
-	}))):timeout(5):catch(function()
+	})
+	
+	return HttpClientModule.asPromise(FetchResult):timeout(5):catch(function()
 		return nil
 	end)
 end

@@ -1,4 +1,7 @@
-﻿local ConstantsModule = require(game:GetService("CoreGui").RobloxGui.Modules.Settings.Pages.ShareGame.Constants)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local ConstantsModule = require(game:GetService("CoreGui").RobloxGui.Modules.Settings.Pages.ShareGame.Constants)
 local FFlagFixPromptGameInviteUIMissingDisplayName = require(game:GetService("CorePackages").Workspace.Packages.SharedFlags).FFlagFixPromptGameInviteUIMissingDisplayName
 
 return function(ExperienceInviteOptions, Callback)
@@ -9,24 +12,24 @@ return function(ExperienceInviteOptions, Callback)
 	if not CallbackResult then
 		return nil
 	end
-	local t = {}
+	local T = {}
 	
 	if FFlagFixPromptGameInviteUIMissingDisplayName and InviteUser then
-		t.inviteUserId = InviteUser
+		T.inviteUserId = InviteUser
 	end
 	if CallbackResult2 and ExperienceInviteOptions then
 		if ExperienceInviteOptions.InviteMessageId ~= "" then
-			t.inviteMessageId = ExperienceInviteOptions.InviteMessageId
+			T.inviteMessageId = ExperienceInviteOptions.InviteMessageId
 		end
 		if ExperienceInviteOptions.InviteUser ~= 0 then
-			t.inviteUserId = ExperienceInviteOptions.InviteUser
+			T.inviteUserId = ExperienceInviteOptions.InviteUser
 		end
 		if ExperienceInviteOptions.PromptMessage ~= "" then
-			t.promptMessage = ExperienceInviteOptions.PromptMessage
+			T.promptMessage = ExperienceInviteOptions.PromptMessage
 		end
 		if ExperienceInviteOptions.LaunchData ~= "" then
-			t.launchData = ExperienceInviteOptions.LaunchData
+			T.launchData = ExperienceInviteOptions.LaunchData
 		end
 	end
-	return t
+	return T
 end

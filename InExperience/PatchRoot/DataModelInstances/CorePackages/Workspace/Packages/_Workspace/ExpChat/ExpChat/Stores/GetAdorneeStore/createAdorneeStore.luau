@@ -1,12 +1,15 @@
-﻿local CreateSignalFunction = require(script:FindFirstAncestor("ExpChat").Parent.Signals).createSignal
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local CreateSignalFunction = require(script:FindFirstAncestor("ExpChat").Parent.Signals).createSignal
 
 local function findFirstChildByNameAndClass(Ter, Name, ClassName)
 	if not Ter then
 		return nil
 	end
-	for _, child in ipairs(Ter:GetChildren()) do
-		if child.Name == Name and child:IsA(ClassName) then
-			return child
+	for _, Child in ipairs(Ter:GetChildren()) do
+		if Child.Name == Name and Child:IsA(ClassName) then
+			return Child
 		end
 	end
 	return nil
@@ -14,57 +17,58 @@ end
 
 return function()
 	-- upvalues: CreateSignalFunction (copy), findFirstChildByNameAndClass (copy)
-	local t = {}
+	local T = {}
 	
-	local function _(p1): string
+	local function getKey(p1): string --[[ Line: 37 | Recovered 5 calls inlined by the compiler ]]
 		return (tostring(p1))
 	end
 	
 	return {
 		getAdornee = function(p1)
-			-- upvalues: t (copy), CreateSignalFunction (upval)
-			local Text = tostring(p1)
+			-- upvalues: T (copy), CreateSignalFunction (upval), getKey (copy)
+			local Key: string = getKey(p1)
 			
-			if not t[Text] then
+			if not T[Key] then
 				local Signal, Signal2 = CreateSignalFunction(nil)
-				t[Text] = { getter = Signal, setter = Signal2 }
+				T[Key] = { getter = Signal, setter = Signal2 }
 			end
-			return t[Text].getter
+			return T[Key].getter
 		end,
 		handleAdorneeAdded = function(p1, p2, Humanoid)
-			-- upvalues: findFirstChildByNameAndClass (upval), t (copy), CreateSignalFunction (upval)
-			local Text = tostring(p1)
+			-- upvalues: findFirstChildByNameAndClass (upval), T (copy), CreateSignalFunction (upval), getKey (copy)
+			local Key: string = getKey(p1)
 			local Head = findFirstChildByNameAndClass(p2, "Head", "BasePart")
 			local Head1 = if Humanoid.Health == 0 then Head else p2
 			
-			if not t[Text] then
-				local Text1 = tostring(p1)
+			if not T[Key] then
+				local Key1: string = getKey(p1)
 				
-				if not t[Text1] then
+				if not T[Key1] then
 					local Signal, Signal2 = CreateSignalFunction(nil)
-					t[Text1] = { getter = Signal, setter = Signal2 }
+					T[Key1] = { getter = Signal, setter = Signal2 }
 				end
-				local _ = t[Text1].getter
+				local _ = T[Key1].getter
 			end
-			t[Text].setter(Head1)
+			T[Key].setter(Head1)
 		end,
 		handleHumanoidDied = function(p1)
-			-- upvalues: t (copy), findFirstChildByNameAndClass (upval)
-			local Text = tostring(p1)
+			-- upvalues: T (copy), findFirstChildByNameAndClass (upval), getKey (copy)
+			local Key: string = getKey(p1)
 			
-			if t[Text] then
-				local Ter = t[Text].getter(false)
-				t[Text].setter(if Ter then findFirstChildByNameAndClass(Ter, "Head", "BasePart") or Ter else nil)
+			if T[Key] then
+				local Ter = T[Key].getter(false)
+				local Head = if Ter then findFirstChildByNameAndClass(Ter, "Head", "BasePart") or Ter else nil
+				T[Key].setter(Head)
 			end
 		end,
 		handlePlayerRemoved = function(p1)
-			-- upvalues: t (copy)
-			local Text = tostring(p1)
+			-- upvalues: T (copy), getKey (copy)
+			local Key: string = getKey(p1)
 			
-			if t[Text] then
-				t[Text].setter(nil)
+			if T[Key] then
+				T[Key].setter(nil)
 			end
-			t[Text] = nil
+			T[Key] = nil
 		end
 	}
 end

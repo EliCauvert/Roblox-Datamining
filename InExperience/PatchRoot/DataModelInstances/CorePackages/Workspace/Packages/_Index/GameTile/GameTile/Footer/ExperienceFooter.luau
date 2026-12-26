@@ -1,4 +1,7 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local CoPlayFooterModule = require(GameTile.Footer.CoPlayFooter)
 local UsePlayerCountTextModule = require(GameTile.Footer.usePlayerCountText)
 local _ = require(GameTile.GameTileTypes)
@@ -86,116 +89,128 @@ return function(p1)
 				})
 			})
 			
-			return if UseExperienceTileMetadata then ReactModule.createElement("Frame", {
-				BorderSizePixel = 0,
-				Size = UDim2.fromScale(1, 1),
-				BackgroundColor3 = UseStyleResult.Tokens.Color.Shift.Shift_200.Color3,
-				BackgroundTransparency = UseStyleResult.Tokens.Color.Shift.Shift_200.Transparency
-			}, {
-				Layout = ReactModule.createElement("UIListLayout", {
-					SortOrder = Enum.SortOrder.LayoutOrder,
-					FillDirection = Enum.FillDirection.Horizontal,
-					VerticalAlignment = Enum.VerticalAlignment.Center,
-					HorizontalAlignment = Enum.HorizontalAlignment.Center,
-					Padding = UDim.new(0, 4)
-				}),
-				Text = ReactModule.createElement("TextLabel", {
-					BackgroundTransparency = 1,
+			if UseExperienceTileMetadata then
+				return (ReactModule.createElement("Frame", {
 					BorderSizePixel = 0,
-					LayoutOrder = 1,
-					Size = UDim2.new(0, 0, 1, 0),
-					AutomaticSize = Enum.AutomaticSize.X,
-					Text = UseLocalizationResult.sponsoredText,
-					TextXAlignment = Enum.TextXAlignment.Center,
-					TextYAlignment = Enum.TextYAlignment.Center,
-					FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.CaptionLarge.Font),
-					TextSize = UseStyleResult.Font.BaseSize * UseStyleResult.Font.CaptionHeader.RelativeSize,
-					TextColor3 = UseStyleResult.Tokens.Color.Content.Emphasis.Color3,
-					TextTransparency = UseStyleResult.Tokens.Color.Content.Emphasis.Transparency
-				}),
-				SponsoredTooltip = ReactModule.createElement(SponsoredTooltipHover, {
-					layoutOrder = 2,
-					supportTenFootUi = true,
-					tooltipOrientation = TooltipOrientation.Bottom,
-					onActivateTooltip = OnActivateSponsoredTooltip,
-					size = UDim2.new(0, 16, 0, 16),
-					color = UseStyleResult.Tokens.Color.Content.Emphasis.Color3,
-					selectable = UserInputIsSelectionOnlyModule
+					Size = UDim2.fromScale(1, 1),
+					BackgroundColor3 = UseStyleResult.Tokens.Color.Shift.Shift_200.Color3,
+					BackgroundTransparency = UseStyleResult.Tokens.Color.Shift.Shift_200.Transparency
+				}, {
+					Layout = ReactModule.createElement("UIListLayout", {
+						SortOrder = Enum.SortOrder.LayoutOrder,
+						FillDirection = Enum.FillDirection.Horizontal,
+						VerticalAlignment = Enum.VerticalAlignment.Center,
+						HorizontalAlignment = Enum.HorizontalAlignment.Center,
+						Padding = UDim.new(0, 4)
+					}),
+					Text = ReactModule.createElement("TextLabel", {
+						BackgroundTransparency = 1,
+						BorderSizePixel = 0,
+						LayoutOrder = 1,
+						Size = UDim2.new(0, 0, 1, 0),
+						AutomaticSize = Enum.AutomaticSize.X,
+						Text = UseLocalizationResult.sponsoredText,
+						TextXAlignment = Enum.TextXAlignment.Center,
+						TextYAlignment = Enum.TextYAlignment.Center,
+						FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.CaptionLarge.Font),
+						TextSize = UseStyleResult.Font.BaseSize * UseStyleResult.Font.CaptionHeader.RelativeSize,
+						TextColor3 = UseStyleResult.Tokens.Color.Content.Emphasis.Color3,
+						TextTransparency = UseStyleResult.Tokens.Color.Content.Emphasis.Transparency
+					}),
+					SponsoredTooltip = ReactModule.createElement(SponsoredTooltipHover, {
+						layoutOrder = 2,
+						supportTenFootUi = true,
+						tooltipOrientation = TooltipOrientation.Bottom,
+						onActivateTooltip = OnActivateSponsoredTooltip,
+						size = UDim2.new(0, 16, 0, 16),
+						color = UseStyleResult.Tokens.Color.Content.Emphasis.Color3,
+						selectable = UserInputIsSelectionOnlyModule
+					})
+				}, {
+					UICorner = ReactModule.createElement("UICorner", {
+						CornerRadius = UDim.new(0, UseStyleResult.Tokens.Radius.Small)
+					})
+				}))
+			else
+				return ReactModule.createElement("Frame", {
+					Size = p1.size or _UDim2,
+					Position = p1.position,
+					AnchorPoint = p1.anchorPoint,
+					LayoutOrder = p1.layoutOrder,
+					BackgroundTransparency = Theme.UIDefault.Transparency,
+					BackgroundColor3 = Theme.UIDefault.Color,
+					AutomaticSize = p1.automaticSize
+				}, {
+					UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 4) }),
+					SponsoredLabel = Frame
 				})
-			}, {
-				UICorner = ReactModule.createElement("UICorner", {
-					CornerRadius = UDim.new(0, UseStyleResult.Tokens.Radius.Small)
-				})
-			}) else ReactModule.createElement("Frame", {
-				Size = p1.size or _UDim2,
-				Position = p1.position,
-				AnchorPoint = p1.anchorPoint,
-				LayoutOrder = p1.layoutOrder,
-				BackgroundTransparency = Theme.UIDefault.Transparency,
-				BackgroundColor3 = Theme.UIDefault.Color,
-				AutomaticSize = p1.automaticSize
-			}, {
-				UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 4) }),
-				SponsoredLabel = Frame
-			})
+			end
 		elseif CoPlayFriends and next(CoPlayFriends) then
-			return if UseExperienceTileMetadata then ReactModule.createElement(CoPlayFooter, {
-				showEmphasisBorder = true,
-				faceGroupCount = 2,
-				users = CoPlayFriends,
-				labelText = UseLocalizationResult.friendsText,
-				styleProps = {
-					badgeBorderWidth = 3,
-					faceWidth = Size.Size_500,
-					faceHeight = Size.Size_500,
-					faceGroupGap = -Size.Size_150,
-					containerGap = Size.Size_100,
-					badgeHeight = Size.Size_500,
-					fontStyle = UseStyleResult.Font.CaptionHeader,
-					badgeSpacingLeading = Size.Size_100,
-					badgeSpacingTrailing = Size.Size_100,
-					badgeBackgroundColor = { Transparency = 0, Color = Colors.Smoke },
-					badgeContentColor = { Transparency = 0, Color = Colors.White }
-				}
-			}) else ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				Size = p1.size or _UDim2,
-				Position = p1.position,
-				AnchorPoint = p1.anchorPoint,
-				LayoutOrder = p1.layoutOrder,
-				AutomaticSize = p1.automaticSize
-			}, {
-				CoPlayFooter = ReactModule.createElement(CoPlayFooterModule, { friends = CoPlayFriends })
-			})
+			if UseExperienceTileMetadata then
+				return ReactModule.createElement(CoPlayFooter, {
+					showEmphasisBorder = true,
+					faceGroupCount = 2,
+					users = CoPlayFriends,
+					labelText = UseLocalizationResult.friendsText,
+					styleProps = {
+						badgeBorderWidth = 3,
+						faceWidth = Size.Size_500,
+						faceHeight = Size.Size_500,
+						faceGroupGap = -Size.Size_150,
+						containerGap = Size.Size_100,
+						badgeHeight = Size.Size_500,
+						fontStyle = UseStyleResult.Font.CaptionHeader,
+						badgeSpacingLeading = Size.Size_100,
+						badgeSpacingTrailing = Size.Size_100,
+						badgeBackgroundColor = { Transparency = 0, Color = Colors.Smoke },
+						badgeContentColor = { Transparency = 0, Color = Colors.White }
+					}
+				})
+			else
+				local Element = ReactModule.createElement(CoPlayFooterModule, { friends = CoPlayFriends })
+				
+				return ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					Size = p1.size or _UDim2,
+					Position = p1.position,
+					AnchorPoint = p1.anchorPoint,
+					LayoutOrder = p1.layoutOrder,
+					AutomaticSize = p1.automaticSize
+				}, { CoPlayFooter = Element })
+			end
 		elseif ShowAgeRating then
 			local LocalizedAgeRatingTextLabel = if p1.localizedAgeRatingTextLabel then p1.localizedAgeRatingTextLabel else UseLocalizationResult.ageRatingText
 			
-			return if UseExperienceTileMetadata then ReactModule.createElement(TextFooter, { text = LocalizedAgeRatingTextLabel }) else ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				Size = p1.size or _UDim2,
-				Position = p1.position,
-				AnchorPoint = p1.anchorPoint,
-				LayoutOrder = p1.layoutOrder,
-				AutomaticSize = p1.automaticSize
-			}, {
-				UIPadding = ReactModule.createElement("UIPadding", {
-					PaddingTop = UDim.new(0, 2),
-					PaddingRight = UDim.new(0, 0),
-					PaddingBottom = UDim.new(0, 2),
-					PaddingLeft = UDim.new(0, 0)
-				}),
-				AgeRatingLabel = ReactModule.createElement(StyledTextLabel, {
-					lineHeight = 1,
-					richText = false,
-					colorStyle = Theme.TextEmphasis,
-					fontStyle = UseStyleResultFont.CaptionHeader,
-					textXAlignment = Enum.TextXAlignment.Left,
-					textYAlignment = Enum.TextYAlignment.Center,
-					size = UDim2.new(1, 0, 2, 0),
-					text = LocalizedAgeRatingTextLabel,
-					textTruncate = Enum.TextTruncate.AtEnd
+			if UseExperienceTileMetadata then
+				return ReactModule.createElement(TextFooter, { text = LocalizedAgeRatingTextLabel })
+			else
+				return ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					Size = p1.size or _UDim2,
+					Position = p1.position,
+					AnchorPoint = p1.anchorPoint,
+					LayoutOrder = p1.layoutOrder,
+					AutomaticSize = p1.automaticSize
+				}, {
+					UIPadding = ReactModule.createElement("UIPadding", {
+						PaddingTop = UDim.new(0, 2),
+						PaddingRight = UDim.new(0, 0),
+						PaddingBottom = UDim.new(0, 2),
+						PaddingLeft = UDim.new(0, 0)
+					}),
+					AgeRatingLabel = ReactModule.createElement(StyledTextLabel, {
+						lineHeight = 1,
+						richText = false,
+						colorStyle = Theme.TextEmphasis,
+						fontStyle = UseStyleResultFont.CaptionHeader,
+						textXAlignment = Enum.TextXAlignment.Left,
+						textYAlignment = Enum.TextYAlignment.Center,
+						size = UDim2.new(1, 0, 2, 0),
+						text = LocalizedAgeRatingTextLabel,
+						textTruncate = Enum.TextTruncate.AtEnd
+					})
 				})
-			})
+			end
 		elseif p1.showFriendActivity and not UseExperienceTileMetadata then
 			return ReactModule.createElement("TextLabel", {
 				BackgroundTransparency = 1,
@@ -210,43 +225,51 @@ return function(p1)
 				TextTransparency = Theme.TextMuted.Transparency
 			})
 		elseif IsPlayable == false and not RequiresPurchase then
-			return if UseExperienceTileMetadata then ReactModule.createElement(TextFooter, { text = UseLocalizationResult.notPlayableText }) else ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				Size = p1.size or _UDim2,
-				Position = p1.position,
-				AnchorPoint = p1.anchorPoint,
-				LayoutOrder = p1.layoutOrder,
-				AutomaticSize = p1.automaticSize
-			}, {
-				UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 4) }),
-				PlayabilityLabel = ReactModule.createElement(StyledTextLabel, {
-					lineHeight = 1,
-					richText = false,
-					colorStyle = Theme.TextMuted,
-					fontStyle = UseStyleResultFont.CaptionHeader,
-					textXAlignment = Enum.TextXAlignment.Left,
-					textYAlignment = Enum.TextYAlignment.Center,
-					size = UDim2.new(1, 0, 1, 0),
-					text = UseLocalizationResult.notPlayableText,
-					textTruncate = Enum.TextTruncate.AtEnd
+			if UseExperienceTileMetadata then
+				return ReactModule.createElement(TextFooter, { text = UseLocalizationResult.notPlayableText })
+			else
+				return ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					Size = p1.size or _UDim2,
+					Position = p1.position,
+					AnchorPoint = p1.anchorPoint,
+					LayoutOrder = p1.layoutOrder,
+					AutomaticSize = p1.automaticSize
+				}, {
+					UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 4) }),
+					PlayabilityLabel = ReactModule.createElement(StyledTextLabel, {
+						lineHeight = 1,
+						richText = false,
+						colorStyle = Theme.TextMuted,
+						fontStyle = UseStyleResultFont.CaptionHeader,
+						textXAlignment = Enum.TextXAlignment.Left,
+						textYAlignment = Enum.TextYAlignment.Center,
+						size = UDim2.new(1, 0, 1, 0),
+						text = UseLocalizationResult.notPlayableText,
+						textTruncate = Enum.TextTruncate.AtEnd
+					})
 				})
-			})
+			end
 		end
 	end
-	return if UseExperienceTileMetadata then ReactModule.createElement(SocialProofFooter, {
-		ratingText = Rating,
-		playingText = UsePlayerCountTextModuleResult
-	}) else ReactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		Size = p1.size or _UDim2,
-		Position = p1.position,
-		AnchorPoint = p1.anchorPoint,
-		LayoutOrder = p1.layoutOrder,
-		AutomaticSize = p1.automaticSize
-	}, {
-		ExperienceStats = ReactModule.createElement(StatGroup, {
+	if UseExperienceTileMetadata then
+		return ReactModule.createElement(SocialProofFooter, {
 			ratingText = Rating,
 			playingText = UsePlayerCountTextModuleResult
 		})
-	})
+	else
+		local Element = ReactModule.createElement(StatGroup, {
+			ratingText = Rating,
+			playingText = UsePlayerCountTextModuleResult
+		})
+		
+		return ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			Size = p1.size or _UDim2,
+			Position = p1.position,
+			AnchorPoint = p1.anchorPoint,
+			LayoutOrder = p1.layoutOrder,
+			AutomaticSize = p1.automaticSize
+		}, { ExperienceStats = Element })
+	end
 end

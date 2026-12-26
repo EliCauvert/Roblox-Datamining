@@ -1,13 +1,17 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
+local NavigationModule = require(Parent.Navigation)
 local InputHandlersModule = require(Parent.InputHandlers)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local ProfileContextualMenuModule = require(script.Parent.ProfileContextualMenu)
 local UseScreenSizeFunction = require(Parent.RobloxAppHooks).useScreenSize
 local UseProfileActionsModule = require(ProfilePlatform.Hooks.useProfileActions)
 local UseProfileJsonComponentModule = require(ProfilePlatform.Hooks.useProfileJsonComponent)
-local UseNavigationFunction = require(Parent.Navigation).useNavigation
+local UseNavigationFunction = NavigationModule.useNavigation
 local FocusNavigableSurfaceWrapper = FocusNavigationUtilsModule.FocusNavigableSurfaceWrapper
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
@@ -23,9 +27,10 @@ return function(_)
 	local UseScreenSizeResult = UseScreenSizeFunction()
 	local UseNavigationResult = UseNavigationFunction()
 	local Param = UseNavigationResult.getParam(ConstantsModule.Navigation.ON_CLOSE)
-	local Param1 = UseNavigationResult.getParam(ConstantsModule.Navigation.ON_DISMISS_REF)
-	local Current = UseNavigationResult.getParam(ConstantsModule.Navigation.GET_ROOT_ELEMENT_REF)()
-	local AbsolutePosition = if Current then Current.AbsolutePosition else Vector2.new(0, 0)
+	local Param1 = UseNavigationResult.getParam(ConstantsModule.Navigation.GET_ROOT_ELEMENT_REF)
+	local Param2 = UseNavigationResult.getParam(ConstantsModule.Navigation.ON_DISMISS_REF)
+	local ParamResult = Param1()
+	local AbsolutePosition = if ParamResult then ParamResult.AbsolutePosition else Vector2.new(0, 0)
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(EnumsModule.Components.Actions) or {}
 	local UseProfileActionsModuleResult = UseProfileActionsModule(EnumsModule.ButtonSurface.ContextualMenu)
 	local Contextual = UseProfileJsonComponentModuleResult.contextual
@@ -50,13 +55,13 @@ return function(_)
 		isFocusable = UseStateResult
 	}) else nil
 	ReactModule.useEffect(function()
-		-- upvalues: Param1 (copy), UseResult (copy)
-		if not Param1 then return end
-		Param1.current = UseResult
+		-- upvalues: Param2 (copy), UseResult (copy)
+		if not Param2 then return end
+		Param2.current = UseResult
 		
 		return function()
-			-- upvalues: Param1 (upval)
-			Param1.current = nil
+			-- upvalues: Param2 (upval)
+			Param2.current = nil
 		end
 	end, { UseResult })
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -66,8 +71,8 @@ return function(_)
 		end
 		local List = {}
 		
-		for _, value in Contextual do
-			local UseProfileActionsModuleResultEntry = UseProfileActionsModuleResult[value]
+		for _, Value in Contextual do
+			local UseProfileActionsModuleResultEntry = UseProfileActionsModuleResult[Value]
 			
 			if UseProfileActionsModuleResultEntry then
 				table.insert(List, {
@@ -85,34 +90,38 @@ return function(_)
 		return List
 	end, { Contextual, UseResult, UseProfileActionsModuleResult })
 	
-	return if FFlagProfileFixMenuNavigation then ReactModule.createElement(ProfileContextualMenuModule, {
-		buttonProps = UseMemoResult,
-		screenSize = UseScreenSizeResult,
-		onDismiss = UseResult,
-		rootElementPosition = AbsolutePosition,
-		rootElementRef = { current = Current },
-		isOpen = UseStateResult,
-		menuRef = UseAppFocusRootResult
-	}) else ReactModule.createElement(FocusNavigableSurfaceWrapper, {
-		isIsolated = true,
-		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-		customEventHandlers = {
-			[FocusNavigationEventNameEnum.NavigateBack] = {
-				handler = InputHandlersModule.onRelease(function(p1)
-					-- upvalues: UseResult (copy)
-					UseResult()
-					p1:cancel()
-				end)
-			}
-		}
-	}, {
-		ReactModule.createElement(ProfileContextualMenuModule, {
+	if FFlagProfileFixMenuNavigation then
+		return ReactModule.createElement(ProfileContextualMenuModule, {
 			buttonProps = UseMemoResult,
 			screenSize = UseScreenSizeResult,
 			onDismiss = UseResult,
 			rootElementPosition = AbsolutePosition,
-			rootElementRef = { current = Current },
-			isOpen = UseStateResult
+			rootElementRef = { current = ParamResult },
+			isOpen = UseStateResult,
+			menuRef = UseAppFocusRootResult
 		})
-	})
+	else
+		return (ReactModule.createElement(FocusNavigableSurfaceWrapper, {
+			isIsolated = true,
+			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
+			customEventHandlers = {
+				[FocusNavigationEventNameEnum.NavigateBack] = {
+					handler = InputHandlersModule.onRelease(function(p1)
+						-- upvalues: UseResult (copy)
+						UseResult()
+						p1:cancel()
+					end)
+				}
+			}
+		}, {
+			ReactModule.createElement(ProfileContextualMenuModule, {
+				buttonProps = UseMemoResult,
+				screenSize = UseScreenSizeResult,
+				onDismiss = UseResult,
+				rootElementPosition = AbsolutePosition,
+				rootElementRef = { current = ParamResult },
+				isOpen = UseStateResult
+			})
+		}))
+	end
 end

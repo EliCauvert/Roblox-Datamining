@@ -1,8 +1,11 @@
-﻿local ReplicatedStorage = game:GetService("ReplicatedStorage")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 
 if not game:GetService("RunService"):IsStudio() then return end
-local function _(ChildName)
+local function ensureRemote(ChildName) --[[ Line: 16 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: RobloxReplicatedStorage (copy)
 	local ChildName1 = RobloxReplicatedStorage:FindFirstChild(ChildName)
 	
@@ -17,35 +20,17 @@ local function _(ChildName)
 	end
 end
 
-local _ = function(ChildName)
+local function waitForBindable(ChildName) --[[ Line: 27 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: ReplicatedStorage (copy)
 	local ChildName1 = ReplicatedStorage:WaitForChild(ChildName, 5)
 	
 	return if ChildName1 == nil or not ChildName1:IsA("BindableEvent") then nil else ChildName1
 end
 
-local PlatformLeaderboardPush = RobloxReplicatedStorage:FindFirstChild("PlatformLeaderboardPush")
-local RemoteEvent = nil
 
-if PlatformLeaderboardPush and PlatformLeaderboardPush:IsA("RemoteEvent") then
-	RemoteEvent = PlatformLeaderboardPush
-else
-	local PlatformLeaderboardPush1 = Instance.new("RemoteEvent")
-	PlatformLeaderboardPush1.Name = "PlatformLeaderboardPush"
-	PlatformLeaderboardPush1.Parent = RobloxReplicatedStorage
-	RemoteEvent = PlatformLeaderboardPush1
-end
-local PlatformLeaderboardTabOpened = RobloxReplicatedStorage:FindFirstChild("PlatformLeaderboardTabOpened")
-local RemoteEvent1 = nil
 
-if PlatformLeaderboardTabOpened and PlatformLeaderboardTabOpened:IsA("RemoteEvent") then
-	RemoteEvent1 = PlatformLeaderboardTabOpened
-else
-	local PlatformLeaderboardTabOpened1 = Instance.new("RemoteEvent")
-	PlatformLeaderboardTabOpened1.Name = "PlatformLeaderboardTabOpened"
-	PlatformLeaderboardTabOpened1.Parent = RobloxReplicatedStorage
-	RemoteEvent1 = PlatformLeaderboardTabOpened1
-end
+local PlatformLeaderboardPush = ensureRemote("PlatformLeaderboardPush")
+local PlatformLeaderboardTabOpened = ensureRemote("PlatformLeaderboardTabOpened")
 local PlatformLeaderboardTabClosed = RobloxReplicatedStorage:FindFirstChild("PlatformLeaderboardTabClosed")
 
 if not PlatformLeaderboardTabClosed or not PlatformLeaderboardTabClosed:IsA("RemoteEvent") then
@@ -53,30 +38,25 @@ if not PlatformLeaderboardTabClosed or not PlatformLeaderboardTabClosed:IsA("Rem
 	PlatformLeaderboardTabClosed1.Name = "PlatformLeaderboardTabClosed"
 	PlatformLeaderboardTabClosed1.Parent = RobloxReplicatedStorage
 end
-local PlatformLeaderboardMockPushToAll = ReplicatedStorage:WaitForChild("PlatformLeaderboardMockPushToAll", 5)
-local PlatformLeaderboardMockPushToAll1 = if PlatformLeaderboardMockPushToAll == nil or not PlatformLeaderboardMockPushToAll:IsA("BindableEvent") then nil else PlatformLeaderboardMockPushToAll
+local PlatformLeaderboardMockPushToAll = waitForBindable("PlatformLeaderboardMockPushToAll")
 
-if PlatformLeaderboardMockPushToAll1 == nil then return end
-local PlatformLeaderboardMockPushToPlayer = ReplicatedStorage:WaitForChild("PlatformLeaderboardMockPushToPlayer", 5)
-local PlatformLeaderboardMockPushToPlayer1 = if PlatformLeaderboardMockPushToPlayer == nil or not PlatformLeaderboardMockPushToPlayer:IsA("BindableEvent") then nil else PlatformLeaderboardMockPushToPlayer
-local PlatformLeaderboardMockTabOpened = ReplicatedStorage:WaitForChild("PlatformLeaderboardMockTabOpened", 5)
-local PlatformLeaderboardMockTabOpened1 = if PlatformLeaderboardMockTabOpened == nil or not PlatformLeaderboardMockTabOpened:IsA("BindableEvent") then nil else PlatformLeaderboardMockTabOpened
+if PlatformLeaderboardMockPushToAll == nil then return end
+local PlatformLeaderboardMockPushToPlayer = waitForBindable("PlatformLeaderboardMockPushToPlayer")
+local PlatformLeaderboardMockTabOpened = waitForBindable("PlatformLeaderboardMockTabOpened")
 
-if PlatformLeaderboardMockPushToPlayer1 ~= nil and PlatformLeaderboardMockTabOpened1 ~= nil then
-	PlatformLeaderboardMockPushToAll1.Event:Connect(function(p1)
-		-- upvalues: RemoteEvent (copy)
-		RemoteEvent:FireAllClients(p1)
+if PlatformLeaderboardMockPushToPlayer ~= nil and PlatformLeaderboardMockTabOpened ~= nil then
+	PlatformLeaderboardMockPushToAll.Event:Connect(function(p1)
+		-- upvalues: PlatformLeaderboardPush (copy)
+		PlatformLeaderboardPush:FireAllClients(p1)
 	end)
-	PlatformLeaderboardMockPushToPlayer1.Event:Connect(function(Player: Player, p1)
-		-- upvalues: RemoteEvent (copy)
+	PlatformLeaderboardMockPushToPlayer.Event:Connect(function(Player: Player, p1)
+		-- upvalues: PlatformLeaderboardPush (copy)
 		if typeof(Player) == "Instance" and Player:IsA("Player") then
-			RemoteEvent:FireClient(Player, p1)
+			PlatformLeaderboardPush:FireClient(Player, p1)
 		end
 	end)
-	RemoteEvent1.OnServerEvent:Connect(function(Player, p1)
-		-- upvalues: PlatformLeaderboardMockTabOpened1 (copy)
-		PlatformLeaderboardMockTabOpened1:Fire(Player, p1)
+	PlatformLeaderboardTabOpened.OnServerEvent:Connect(function(Player, p1)
+		-- upvalues: PlatformLeaderboardMockTabOpened (copy)
+		PlatformLeaderboardMockTabOpened:Fire(Player, p1)
 	end)
-	
-	return
 end

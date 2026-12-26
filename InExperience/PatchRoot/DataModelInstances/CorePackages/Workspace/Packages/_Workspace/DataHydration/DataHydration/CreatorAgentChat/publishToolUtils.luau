@@ -1,35 +1,38 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
+
+local HttpService = game:GetService("HttpService")
 local DebugModule = require(script.Parent.debug)
 local _ = require(script.Parent.types)
-local list = {
+local List = {
 	"studio_save_and_publish",
 	"cas_save_and_publish",
 	"save_and_publish"
 }
-local t = {}
+local T = {}
 
-for _, value in list do
-	t[string.lower((string.gsub(value, "[_%-%s]", "")))] = true
+for _, Value in List do
+	T[string.lower((string.gsub(Value, "[_%-%s]", "")))] = true
 end
-local config = {
+local Set = {
 	save_and_publish = true,
 	cas_save_and_publish = true,
 	studio_save_and_publish = true
 }
 
-local function _(Text: string): string
+local function normalizeToolIdentifier(Text: string): string
 	return string.lower((string.gsub(Text, "[_%-%s]", "")))
 end
 
-local _ = function(Text: string): boolean
-	-- upvalues: t (copy)
+local function identifierMatchesPublish(Text: string): boolean --[[ Line: 44 | Recovered 3 calls inlined by the compiler ]]
+	-- upvalues: T (copy)
 	local Lowered = string.lower((string.gsub(Text, "[_%-%s]", "")))
 	
-	return if t[Lowered] then true else string.find(Lowered, "publishplace", 1, true) ~= nil
+	return if T[Lowered] then true else string.find(Lowered, "publishplace", 1, true) ~= nil
 end
 
-local _ = function(Text: string): boolean
-	-- upvalues: t (copy)
+local function valueLooksLikePublishTool(Text: string): boolean
+	-- upvalues: T (copy)
 	local HasFoundAt = false
 	
 	if typeof(Text) == "string" then
@@ -38,7 +41,7 @@ local _ = function(Text: string): boolean
 		if Text ~= "" then
 			local Lowered = string.lower((string.gsub(Text, "[_%-%s]", "")))
 			
-			if t[Lowered] then
+			if T[Lowered] then
 				return true
 			end
 			HasFoundAt = string.find(Lowered, "publishplace", 1, true) ~= nil
@@ -47,61 +50,58 @@ local _ = function(Text: string): boolean
 	return HasFoundAt
 end
 
-local _ = function(Text: string): boolean
-	-- upvalues: config (copy)
-	return typeof(Text) == "string" and config[string.lower(Text)] == true
+local function isSaveAndPublishValue(Text: string): boolean --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Set (copy)
+	return typeof(Text) == "string" and Set[string.lower(Text)] == true
 end
 
 local function toolCallMatchesPublishPlace(p1): boolean
-	-- upvalues: t (copy)
+	-- upvalues: T (copy), identifierMatchesPublish (copy)
 	local Kind: string = p1.kind
-	local HasFoundAt = false
+	local Flag = false
 	
 	if typeof(Kind) == "string" then
-		HasFoundAt = false
+		Flag = false
 		
 		if Kind ~= "" then
-			local Lowered = string.lower((string.gsub(Kind, "[_%-%s]", "")))
-			HasFoundAt = if t[Lowered] then true else string.find(Lowered, "publishplace", 1, true) ~= nil
+			Flag = identifierMatchesPublish(Kind)
 		end
 	end
-	if not HasFoundAt then
+	if not Flag then
 		local Title: string = p1.title
-		local HasFoundAt1 = false
+		local Flag1 = false
 		
 		if typeof(Title) == "string" then
-			HasFoundAt1 = false
+			Flag1 = false
 			
 			if Title ~= "" then
-				local Lowered = string.lower((string.gsub(Title, "[_%-%s]", "")))
-				HasFoundAt1 = if t[Lowered] then true else string.find(Lowered, "publishplace", 1, true) ~= nil
+				Flag1 = identifierMatchesPublish(Title)
 			end
 		end
-		if not HasFoundAt1 then
+		if not Flag1 then
 			local RawInput = p1.rawInput
 			
 			if typeof(RawInput) ~= "table" then
 				return false
 			end
-			for _, value in {
+			for _, Value in {
 				"tool",
 				"name",
 				"action",
 				"command",
 				"toolName"
 			} do
-				local Text: string = RawInput[value]
-				local HasFoundAt2 = false
+				local RawInputEntry: string = RawInput[Value]
+				local Flag2 = false
 				
-				if typeof(Text) == "string" then
-					HasFoundAt2 = false
+				if typeof(RawInputEntry) == "string" then
+					Flag2 = false
 					
-					if Text ~= "" then
-						local Lowered = string.lower((string.gsub(Text, "[_%-%s]", "")))
-						HasFoundAt2 = if t[Lowered] then true else string.find(Lowered, "publishplace", 1, true) ~= nil
+					if RawInputEntry ~= "" then
+						Flag2 = identifierMatchesPublish(RawInputEntry)
 					end
 				end
-				if HasFoundAt2 then
+				if Flag2 then
 					return true
 				end
 			end
@@ -112,28 +112,28 @@ local function toolCallMatchesPublishPlace(p1): boolean
 end
 
 local function isSaveAndPublishToolCall(p2): boolean
-	-- upvalues: config (copy)
+	-- upvalues: Set (copy), isSaveAndPublishValue (copy)
 	local Title: string = p2.title
 	
-	if typeof(Title) ~= "string" or config[string.lower(Title)] ~= true then
+	if typeof(Title) ~= "string" or Set[string.lower(Title)] ~= true then
 		local Kind: string = p2.kind
 		
-		if typeof(Kind) ~= "string" or config[string.lower(Kind)] ~= true then
+		if typeof(Kind) ~= "string" or Set[string.lower(Kind)] ~= true then
 			local RawInput = p2.rawInput
 			
 			if typeof(RawInput) ~= "table" then
 				return false
 			end
-			for _, value in {
+			for _, Value in {
 				"tool",
 				"name",
 				"action",
 				"command",
 				"toolName"
 			} do
-				local Text: string = RawInput[value]
+				local RawInputEntry: string = RawInput[Value]
 				
-				if typeof(Text) == "string" and config[string.lower(Text)] == true then
+				if isSaveAndPublishValue(RawInputEntry) then
 					return true
 				end
 			end
@@ -143,16 +143,16 @@ local function isSaveAndPublishToolCall(p2): boolean
 	return true
 end
 
-local _ = function(Text: string)
+local function parsePublishedVersionNumber(Text: string) --[[ Line: 111 | Recovered 1 call inlined by the compiler ]]
 	local Match: string? = string.match(Text, "^%s*Saved as version%s+(%d+)%s*%.?%s*$")
 	
 	return if Match == nil then nil else tonumber(Match)
 end
 
-local list1 = { "version", "versionNumber", "publishedVersionNumber" }
-local config1 = { failed = true, failure = true, error = true }
+local List1 = { "version", "versionNumber", "publishedVersionNumber" }
+local Set1 = { failed = true, failure = true, error = true }
 
-local _ = function(p3)
+local function decodeJson(p3)
 	-- upvalues: HttpService (copy)
 	local Success, Result = pcall(HttpService.JSONDecode, HttpService, p3)
 	
@@ -160,16 +160,16 @@ local _ = function(p3)
 end
 
 local function readVersionField(Content)
-	-- upvalues: config1 (copy), list1 (copy)
+	-- upvalues: Set1 (copy), List1 (copy)
 	if typeof(Content) ~= "table" then
 		return nil
 	end
-	if typeof(Content.status) == "string" and config1[string.lower(Content.status)] then
+	if typeof(Content.status) == "string" and Set1[string.lower(Content.status)] then
 		return nil
 	end
 	local Number = nil
-	for _, value in list1 do
-		local ContentEntry = Content[value]
+	for _, Value in List1 do
+		local ContentEntry = Content[Value]
 		Number = if typeof(ContentEntry) == "number" or typeof(ContentEntry) == "string" then tonumber(ContentEntry) else nil
 		
 		if Number ~= nil and Number >= 1 and Number % 1 == 0 then
@@ -180,7 +180,7 @@ local function readVersionField(Content)
 end
 
 local function getValuePublishedVersionNumber(RawOutput, p3)
-	-- upvalues: readVersionField (copy), HttpService (copy)
+	-- upvalues: readVersionField (copy), HttpService (copy), parsePublishedVersionNumber (copy)
 	if typeof(RawOutput) == "table" then
 		return (readVersionField(RawOutput))
 	elseif typeof(RawOutput) ~= "string" then
@@ -199,9 +199,7 @@ local function getValuePublishedVersionNumber(RawOutput, p3)
 		if Text == nil then
 			return nil
 		else
-			local Match: string? = string.match(Text, "^%s*Saved as version%s+(%d+)%s*%.?%s*$")
-			
-			return if Match == nil then nil else tonumber(Match)
+			return parsePublishedVersionNumber(Text)
 		end
 	end
 end
@@ -212,8 +210,8 @@ local function getToolCallPublishedVersionNumber(p3, p4)
 	
 	if typeof(Content) == "table" then
 		local ValuePublishedVersionNumber = nil
-		for _, value in Content do
-			local Content1 = if typeof(value.content) == "table" then value.content else value
+		for _, Value in Content do
+			local Content1 = if typeof(Value.content) == "table" then Value.content else Value
 			ValuePublishedVersionNumber = getValuePublishedVersionNumber(Content1.text, p4) or readVersionField(Content1)
 			
 			if ValuePublishedVersionNumber ~= nil then
@@ -225,11 +223,11 @@ local function getToolCallPublishedVersionNumber(p3, p4)
 end
 
 return {
-	PUBLISH_PLACE_TOOL_IDENTIFIERS = list,
+	PUBLISH_PLACE_TOOL_IDENTIFIERS = List,
 	includesPublishPlaceTool = function(p5): boolean
 		-- upvalues: toolCallMatchesPublishPlace (copy)
-		for _, toolCall in p5.toolCalls do
-			if toolCall.status ~= "failed" and toolCallMatchesPublishPlace(toolCall) then
+		for _, ToolCall in p5.toolCalls do
+			if ToolCall.status ~= "failed" and toolCallMatchesPublishPlace(ToolCall) then
 				return true
 			end
 		end
@@ -243,17 +241,17 @@ return {
 		end
 		local v1 = nil
 		
-		for ToolCallId, toolCall in p6.toolCalls do
-			if toolCall.status == "completed" and isSaveAndPublishToolCall(toolCall) then
-				local ToolCallPublishedVersionNumber: number = getToolCallPublishedVersionNumber(toolCall, true)
+		for ToolCallId, ToolCall in p6.toolCalls do
+			if ToolCall.status == "completed" and isSaveAndPublishToolCall(ToolCall) then
+				local ToolCallPublishedVersionNumber: number = getToolCallPublishedVersionNumber(ToolCall, true)
 				
 				if ToolCallPublishedVersionNumber == nil then
 					DebugModule.log("warn", "completed save_and_publish result is not parseable", {
-						toolCallId = toolCall.toolCallId,
-						title = toolCall.title,
-						status = toolCall.status,
-						contentBlockCount = if typeof(toolCall.content) == "table" then #toolCall.content else 0,
-						hasRawOutput = toolCall.rawOutput ~= nil
+						toolCallId = ToolCall.toolCallId,
+						title = ToolCall.title,
+						status = ToolCall.status,
+						contentBlockCount = if typeof(ToolCall.content) == "table" then #ToolCall.content else 0,
+						hasRawOutput = ToolCall.rawOutput ~= nil
 					})
 				else
 					v1 = {

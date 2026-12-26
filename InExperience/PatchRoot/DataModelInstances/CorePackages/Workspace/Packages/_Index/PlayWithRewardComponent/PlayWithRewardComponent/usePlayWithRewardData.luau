@@ -1,4 +1,7 @@
-﻿local AdService = game:GetService("AdService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local AdService = game:GetService("AdService")
 local ExperienceService = game:GetService("ExperienceService")
 local PlayWithRewardComponent = script:FindFirstAncestor("PlayWithRewardComponent")
 local FetchPlayWithRewardStateModule = require(PlayWithRewardComponent.FetchPlayWithRewardState)
@@ -33,7 +36,9 @@ return function(p1)
 			if UseRefResult.current then
 				UseRefResult.current = false
 			end
-		elseif not ShouldFetch then return end
+		elseif not ShouldFetch then
+			return
+		end
 		local Number: number? = tonumber(UseSelectorResult1)
 		
 		if not Number then return end

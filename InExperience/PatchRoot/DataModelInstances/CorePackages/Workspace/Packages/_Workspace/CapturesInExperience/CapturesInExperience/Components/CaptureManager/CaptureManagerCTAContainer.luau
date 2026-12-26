@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LocalizationModule = require(Parent1.Localization)
 local ReactModule = require(Parent1.React)
@@ -63,38 +66,53 @@ end)(function(Frame: Frame)
 		local Flag = false
 		repeat
 			if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then
-				for _, value in UseSelectorResult do
-					if value.CaptureType == Enum.CaptureType.Video then
+				for _, Value in UseSelectorResult do
+					if Value.CaptureType == Enum.CaptureType.Video then
 						Flag = true
 						break
 					end
 				end
 				break
 			end
-			for _, value1 in UseSelectorResult do
-				if value1.type == CaptureTypeModule.Video then
+			for _, Value1 in UseSelectorResult do
+				if Value1.type == CaptureTypeModule.Video then
 					Flag = true
-				else
-					continue
 				end
 			end
 			break
 		until true
 		UseStateResult2(Flag)
 	end, { UseSelectorResult })
-	local UseResult = ReactModule.useCallback(function(): boolean
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: CountUseSelectorResult (copy), UseLocalizationResult (copy)
+		return if CountUseSelectorResult == 0 then UseLocalizationResult.selectCaptureLabel elseif CountUseSelectorResult == 1 then UseLocalizationResult.oneCaptureSelectedLabel else UseLocalizationResult.multipleCapturesSelectedLabel
+	end, { CountUseSelectorResult })
+	local UseResult1 = ReactModule.useCallback(function(): boolean
 		-- upvalues: Frame (copy), UseRefResult (copy)
 		return if Frame.isDisabled then true else DateTime.now().UnixTimestampMillis - UseRefResult.current < 500
 	end, { Frame.isDisabled })
-	local UseResult1 = ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult (copy)
 		UseRefResult.current = DateTime.now().UnixTimestampMillis
 	end, {})
-	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseResult (copy), IsDisabled (copy), UseSelectorResult (copy), UseResult1 (copy), UseStateResult (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), SocialStopwatchModule (upval), UseDispatchResult (copy), ShareCaptureModule (upval), ExternalShareSourceTypeModule (upval)
-		if UseResult() or IsDisabled then return end
+	local UseResult3 = ReactModule.useCallback(function()
+		-- upvalues: UseResult1 (copy), UseSelectorResult (copy), GetSaveToStoragePermissionModule (upval), Frame (copy), UseDispatchResult (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseResult2 (copy)
+		if not UseResult1() and #UseSelectorResult ~= 0 then
+			GetSaveToStoragePermissionModule(UseSelectorResult, Frame.openPermissionModal, UseDispatchResult)
+			UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesManagerBulkSaveToExternalStorageActivated)
+			UseResult2()
+		end
+	end, {
+		UseSelectorResult,
+		UseResult1,
+		UseResult2,
+		Frame.openPermissionModal
+	})
+	local UseResult4 = ReactModule.useCallback(function()
+		-- upvalues: UseResult1 (copy), IsDisabled (copy), UseSelectorResult (copy), UseResult2 (copy), UseStateResult (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), SocialStopwatchModule (upval), UseDispatchResult (copy), ShareCaptureModule (upval), ExternalShareSourceTypeModule (upval)
+		if UseResult1() or IsDisabled then return end
 		local UseSelectorResultEntry = UseSelectorResult[1]
-		UseResult1()
+		UseResult2()
 		
 		if UseStateResult then
 			UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesManagerShareVideoActivated)
@@ -106,8 +124,27 @@ end)(function(Frame: Frame)
 		end
 		UseDispatchResult(ShareCaptureModule(UseSelectorResultEntry, ExternalShareSourceTypeModule.CapturesManager))
 	end, {
-		UseResult, IsDisabled, UseStateResult, Frame.isDisabled, UseResult1,
+		UseResult1, IsDisabled, UseStateResult, Frame.isDisabled, UseResult2,
 		UseSelectorResult
+	})
+	local UseResult5 = ReactModule.useCallback(function()
+		-- upvalues: UseResult1 (copy), IsDisabled2 (copy), UseResult2 (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), GetIsDeleteWarningModalOptedOutModule (upval), Frame (copy), UseDispatchResult (copy), DeleteWarningModalOpenedModule (upval)
+		if UseResult1() or IsDisabled2 then return end
+		UseResult2()
+		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesDeleteActivatedInCaptureManager)
+		
+		if GetIsDeleteWarningModalOptedOutModule() then
+			assert(Frame.deleteItem ~= nil, "props.deleteItem should not be nil")
+			Frame.deleteItem()
+		else
+			UseDispatchResult(DeleteWarningModalOpenedModule())
+		end
+	end, {
+		UseResult1,
+		IsDisabled2,
+		Frame.deleteItem,
+		Frame.isDisabled,
+		UseResult2
 	})
 	
 	return ReactModule.createElement("Frame", {
@@ -135,10 +172,7 @@ end)(function(Frame: Frame)
 			FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.TitleLarge.Font),
 			Position = UDim2.new(1, 0, 1, 0),
 			Size = _UDim2_1,
-			Text = ReactModule.useCallback(function()
-				-- upvalues: CountUseSelectorResult (copy), UseLocalizationResult (copy)
-				return if CountUseSelectorResult == 0 then UseLocalizationResult.selectCaptureLabel elseif CountUseSelectorResult == 1 then UseLocalizationResult.oneCaptureSelectedLabel else UseLocalizationResult.multipleCapturesSelectedLabel
-			end, { CountUseSelectorResult })(),
+			Text = UseResult(),
 			TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
 			TextSize = UseStyleResult.Font.BaseSize * UseStyleResult.Font.CaptionHeader.RelativeSize,
 			TextXAlignment = Left,
@@ -164,21 +198,7 @@ end)(function(Frame: Frame)
 				icon = Images["icons/actions/download_medium"],
 				iconSize = IconSize.Medium,
 				isDisabled = IsDisabled1,
-				onActivated = ReactModule.useCallback(function()
-					-- upvalues: UseResult (copy), UseSelectorResult (copy), GetSaveToStoragePermissionModule (upval), Frame (copy), UseDispatchResult (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseResult1 (copy)
-					if not UseResult() and #UseSelectorResult ~= 0 then
-						GetSaveToStoragePermissionModule(UseSelectorResult, Frame.openPermissionModal, UseDispatchResult)
-						UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesManagerBulkSaveToExternalStorageActivated)
-						UseResult1()
-						
-						return
-					end
-				end, {
-					UseSelectorResult,
-					UseResult,
-					UseResult1,
-					Frame.openPermissionModal
-				}),
+				onActivated = UseResult3,
 				size = _UDim2
 			}),
 			BulkShareButton = Frame.enableShareCaptureCTA and ReactModule.createElement(IconButton, {
@@ -187,7 +207,7 @@ end)(function(Frame: Frame)
 				icon = Images["icons/actions/share"],
 				iconSize = IconSize.Medium,
 				isDisabled = IsDisabled,
-				onActivated = UseResult2,
+				onActivated = UseResult4,
 				size = _UDim2
 			}),
 			BulkDeleteButton = ReactModule.createElement(IconButton, {
@@ -195,27 +215,7 @@ end)(function(Frame: Frame)
 				icon = Images["icons/actions/edit/delete"],
 				iconSize = IconSize.Medium,
 				isDisabled = IsDisabled2,
-				onActivated = ReactModule.useCallback(function()
-					-- upvalues: UseResult (copy), IsDisabled2 (copy), UseResult1 (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), GetIsDeleteWarningModalOptedOutModule (upval), Frame (copy), UseDispatchResult (copy), DeleteWarningModalOpenedModule (upval)
-					if UseResult() or IsDisabled2 then return end
-					UseResult1()
-					UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesDeleteActivatedInCaptureManager)
-					
-					if GetIsDeleteWarningModalOptedOutModule() then
-						assert(Frame.deleteItem ~= nil, "props.deleteItem should not be nil")
-						Frame.deleteItem()
-						
-						return
-					else
-						UseDispatchResult(DeleteWarningModalOpenedModule())
-					end
-				end, {
-					UseResult,
-					IsDisabled2,
-					Frame.deleteItem,
-					Frame.isDisabled,
-					UseResult1
-				}),
+				onActivated = UseResult5,
 				size = _UDim2
 			})
 		})

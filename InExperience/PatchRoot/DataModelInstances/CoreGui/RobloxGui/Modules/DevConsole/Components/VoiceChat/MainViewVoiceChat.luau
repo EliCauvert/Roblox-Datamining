@@ -1,4 +1,7 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local _ = script.Parent.Parent.Parent.Actions
 local Components = script.Parent.Parent.Parent.Components
 local DataConsumerModule = require(Components.DataConsumer)
@@ -46,7 +49,7 @@ end
 function MainViewVoiceChat.render(p1)
 	-- upvalues: RoactModule (copy), ConstantsModule (copy), MainRowPadding (copy), UtilAndTabModule (copy)
 	local Size = p1.props.size
-	local list = {
+	local List = {
 		{
 			key = "rttMs",
 			format = "Round-trip time: %f",
@@ -74,6 +77,23 @@ function MainViewVoiceChat.render(p1)
 		}
 	}
 	
+	local function renderStatLabels()
+		-- upvalues: List (copy), RoactModule (upval), p1 (copy), ConstantsModule (upval)
+		local TextLabels = {}
+		
+		for LayoutOrder, Value in ipairs(List) do
+			TextLabels[LayoutOrder] = RoactModule.createElement("TextLabel", {
+				BackgroundTransparency = 1,
+				LayoutOrder = LayoutOrder,
+				Size = UDim2.fromOffset(200, 20),
+				Text = string.format(Value.format, p1.state.stats[Value.key] or Value.defaultValue),
+				TextColor3 = ConstantsModule.Color.Text,
+				TextXAlignment = Enum.TextXAlignment.Left
+			})
+		end
+		return RoactModule.createFragment(TextLabels)
+	end
+	
 	return RoactModule.createElement("Frame", { BackgroundTransparency = 1, LayoutOrder = 3, Size = Size }, {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -92,22 +112,7 @@ function MainViewVoiceChat.render(p1)
 		}),
 		StatsContainer = RoactModule.createElement("Frame", { LayoutOrder = 2, BackgroundTransparency = 1 }, {
 			UIListLayout = RoactModule.createElement("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }),
-			Labels = (function()
-				-- upvalues: list (copy), RoactModule (upval), p1 (copy), ConstantsModule (upval)
-				local TextLabels = {}
-				
-				for LayoutOrder, value in ipairs(list) do
-					TextLabels[LayoutOrder] = RoactModule.createElement("TextLabel", {
-						BackgroundTransparency = 1,
-						LayoutOrder = LayoutOrder,
-						Size = UDim2.fromOffset(200, 20),
-						Text = string.format(value.format, p1.state.stats[value.key] or value.defaultValue),
-						TextColor3 = ConstantsModule.Color.Text,
-						TextXAlignment = Enum.TextXAlignment.Left
-					})
-				end
-				return RoactModule.createFragment(TextLabels)
-			end)()
+			Labels = renderStatLabels()
 		})
 	})
 end

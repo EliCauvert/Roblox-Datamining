@@ -1,58 +1,47 @@
-﻿local RunService = game:GetService("RunService")
-local TweenService = game:GetService("TweenService")
-local ReactModule = require(script:FindFirstAncestor("ProfilePlatform").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
 
-local function _(List, p1)
-	local t = {}
+local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local ReactModule = require(Parent.React)
+
+local function fill(Ids, From) --[[ Line: 35 | Recovered 4 calls inlined by the compiler ]]
+	local T = {}
 	
-	for _, value in List do
-		t[value] = p1
+	for _, Id in Ids do
+		T[Id] = From
 	end
-	return t
+	return T
 end
 
-return function(p2)
-	-- upvalues: RunService (copy), ReactModule (copy), TweenService (copy)
-	local RunService1 = p2.runService or RunService
-	local IsShown = p2.isShown
-	local IsIsInstant = p2.isInstant == true
-	local StaggerSeconds = p2.staggerSeconds or 0
-	local Joined = table.concat(p2.ids, "\0")
+return function(p1)
+	-- upvalues: RunService (copy), ReactModule (copy), TweenService (copy), fill (copy)
+	local RunService1 = p1.runService or RunService
+	local IsShown = p1.isShown
+	local IsIsInstant = p1.isInstant == true
+	local StaggerSeconds = p1.staggerSeconds or 0
+	local Joined = table.concat(p1.ids, "\0")
 	local UseRefResult = ReactModule.useRef(nil)
 	
 	if UseRefResult.current == nil then
-		local v1: number = if IsShown and IsIsInstant then 1 else 0
-		local Current = {}
-		
-		for _, id in p2.ids do
-			Current[id] = v1
-		end
-		UseRefResult.current = Current
+		local A: number = if IsShown and IsIsInstant then 1 else 0
+		UseRefResult.current = fill(p1.ids, A)
 	end
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UseRefResult.current)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function()
-		-- upvalues: IsShown (copy), p2 (copy), IsIsInstant (copy)
+		-- upvalues: IsShown (copy), p1 (copy), IsIsInstant (copy), fill (upval)
 		if IsShown then
 			if not IsIsInstant then
 				return {}
 			end
-			local t = {}
-			
-			for _, id1 in p2.ids do
-				t[id1] = 1
-			end
-			return t
+			return fill(p1.ids, 1)
 		else
-			local t = {}
-			
-			for _, id in p2.ids do
-				t[id] = 0
-			end
-			return t
+			return fill(p1.ids, 0)
 		end
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: Joined (copy), IsShown (copy), UseRefResult (copy), IsIsInstant (copy), StaggerSeconds (copy), UseBindingResult2 (copy), UseStateResult2 (copy), RunService1 (copy), TweenService (upval)
+		-- upvalues: Joined (copy), IsShown (copy), UseRefResult (copy), IsIsInstant (copy), StaggerSeconds (copy), UseBindingResult2 (copy), UseStateResult2 (copy), RunService1 (copy), TweenService (upval), fill (upval)
 		local T = if Joined == "" then {} else string.split(Joined, "\0")
 		local From: number = if IsShown then 1 else 0
 		local Current = UseRefResult.current
@@ -86,30 +75,26 @@ return function(p2)
 			local Total = 0
 			local Connection = nil
 			Connection = RunService1.RenderStepped:Connect(function(DeltaTime)
-				-- upvalues: Total (ref), UseRefResult (upval), List (copy), TweenService (upval), From (copy), UseBindingResult2 (upval), Connection (ref), UseStateResult2 (upval), T (copy)
+				-- upvalues: Total (ref), UseRefResult (upval), List (copy), TweenService (upval), From (copy), UseBindingResult2 (upval), Connection (ref), UseStateResult2 (upval), T (copy), fill (upval)
 				Total += DeltaTime
 				local Copy = table.clone(UseRefResult.current)
 				local Flag = true
 				
-				for _, value in List do
-					local ClampedValue = math.clamp((Total - value.delay) / value.duration, 0, 1)
+				for _, Value in List do
+					local ClampedTotal = math.clamp((Total - Value.delay) / Value.duration, 0, 1)
 					
-					if ClampedValue < 1 then
+					if ClampedTotal < 1 then
 						Flag = false
 					end
-					Copy[value.id] = value.from + (From - value.from) * TweenService:GetValue(ClampedValue, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out)
+					local Value1 = TweenService:GetValue(ClampedTotal, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out)
+					Copy[Value.id] = Value.from + (From - Value.from) * Value1
 				end
 				UseRefResult.current = Copy
 				UseBindingResult2(Copy)
 				
 				if Flag then
 					Connection:Disconnect()
-					local Froms = {}
-					
-					for _, value1 in T do
-						Froms[value1] = From
-					end
-					UseStateResult2(Froms)
+					UseStateResult2(fill(T, From))
 				end
 			end)
 			

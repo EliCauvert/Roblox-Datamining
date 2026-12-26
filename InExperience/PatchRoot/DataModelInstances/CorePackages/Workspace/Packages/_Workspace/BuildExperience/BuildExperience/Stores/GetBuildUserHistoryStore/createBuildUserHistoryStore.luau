@@ -1,19 +1,23 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
+local HttpClientModule = require(Parent.HttpClient)
 local LocalUserIdStore = require(Parent.LocalUserIdStore).LocalUserIdStore
 local _ = require(Parent.Signals)
 local CreateSessionScopedSignalFunction = require(Parent.SignalsUtils).createSessionScopedSignal
-local AsPromiseFunction = require(Parent.HttpClient).asPromise
+local AsPromiseFunction = HttpClientModule.asPromise
 local GetCurrentUserIdFunction = LocalUserIdStore.getCurrentUserId
 
-local function _(p1): boolean
+local function isBuildSession(p1): boolean --[[ Line: 31 | Recovered 1 call inlined by the compiler ]]
 	local Roblox = p1._meta and p1._meta._roblox
 	
 	return Roblox ~= nil and (Roblox.pinForBuild == true and Roblox.universeId ~= nil)
 end
 
 return function(p1)
-	-- upvalues: CreatorAgentChatModule (copy), CreateSessionScopedSignalFunction (copy), GetCurrentUserIdFunction (copy), AsPromiseFunction (copy)
+	-- upvalues: CreatorAgentChatModule (copy), CreateSessionScopedSignalFunction (copy), GetCurrentUserIdFunction (copy), AsPromiseFunction (copy), isBuildSession (copy)
 	local SessionList = if p1 == nil or p1.sessionList == nil then function(p2)
 		-- upvalues: CreatorAgentChatModule (upval)
 		return CreatorAgentChatModule.getCreatorAgentChatStore().sessionList(p2)
@@ -24,13 +28,13 @@ return function(p1)
 	return {
 		getIsNewBuildUser = SessionScopedSignal,
 		refresh = function()
-			-- upvalues: GetCurrentUserIdFunction (upval), SessionScopedSignal (copy), v1 (ref), SessionScopedSignal2 (copy), AsPromiseFunction (upval), SessionList (copy)
+			-- upvalues: GetCurrentUserIdFunction (upval), SessionScopedSignal (copy), v1 (ref), SessionScopedSignal2 (copy), AsPromiseFunction (upval), SessionList (copy), isBuildSession (upval)
 			local CurrentUserId = GetCurrentUserIdFunction(false)
 			
 			if SessionScopedSignal(false) ~= false and v1 ~= CurrentUserId then
 				v1 = CurrentUserId
 				
-				local function _(p2)
+				local function finish(p2) --[[ Line: 56 | Recovered 3 calls inlined by the compiler ]]
 					-- upvalues: v1 (upval), CurrentUserId (copy), GetCurrentUserIdFunction (upval), SessionScopedSignal2 (upval)
 					if v1 == CurrentUserId then
 						v1 = nil
@@ -41,38 +45,18 @@ return function(p1)
 				end
 				
 				AsPromiseFunction(SessionList()):andThen(function(Result)
-					-- upvalues: v1 (upval), CurrentUserId (copy), GetCurrentUserIdFunction (upval), SessionScopedSignal2 (upval)
-					local Sessions = Result.sessions or {}
-					for _, session in Sessions do
-						local Roblox = session._meta and session._meta._roblox
-						
-						if Roblox ~= nil and (Roblox.pinForBuild == true and Roblox.universeId ~= nil) then
-							if v1 == CurrentUserId then
-								v1 = nil
-							end
-							if GetCurrentUserIdFunction(false) == CurrentUserId then
-								SessionScopedSignal2(false)
-							end
+					-- upvalues: v1 (upval), CurrentUserId (copy), GetCurrentUserIdFunction (upval), SessionScopedSignal2 (upval), finish (copy), isBuildSession (upval)
+					for _, Value in Result.sessions or {} do
+						if isBuildSession(Value) then
+							finish(false)
 							return
 						end
 					end
-					if v1 == CurrentUserId then
-						v1 = nil
-					end
-					if GetCurrentUserIdFunction(false) == CurrentUserId then
-						SessionScopedSignal2(true)
-					end
+					finish(true)
 				end):catch(function()
-					-- upvalues: v1 (upval), CurrentUserId (copy), GetCurrentUserIdFunction (upval), SessionScopedSignal2 (upval)
-					if v1 == CurrentUserId then
-						v1 = nil
-					end
-					if GetCurrentUserIdFunction(false) == CurrentUserId then
-						SessionScopedSignal2(nil)
-					end
+					-- upvalues: v1 (upval), CurrentUserId (copy), GetCurrentUserIdFunction (upval), SessionScopedSignal2 (upval), finish (copy)
+					finish(nil)
 				end)
-				
-				return
 			end
 		end
 	}

@@ -1,23 +1,26 @@
-﻿local UserInputService = game:GetService("UserInputService")
-local DiagModule = {}
-DiagModule.__index = DiagModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
 
-function DiagModule.new(_reporter)
-	-- upvalues: DiagModule (copy)
+local UserInputService = game:GetService("UserInputService")
+local Module = {}
+Module.__index = Module
+
+function Module.new(_reporter)
+	-- upvalues: Module (copy)
 	local ValueType = type(_reporter)
 	assert(ValueType == "table" or ValueType == "userdata", "Unexpected value for reportingService")
-	local config = { _isEnabled = true, _reporter = _reporter }
-	setmetatable(config, DiagModule)
+	local Data = { _isEnabled = true, _reporter = _reporter }
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function DiagModule:setEnabled(_isEnabled)
+function Module:setEnabled(_isEnabled)
 	assert(type(_isEnabled) == "boolean", "Expected isEnabled to be a boolean")
 	self._isEnabled = _isEnabled
 end
 
-function DiagModule:reportCounter(CounterName: string, Amount)
+function Module:reportCounter(CounterName: string, Amount)
 	-- upvalues: UserInputService (copy)
 	assert(type(CounterName) == "string", "Expected counterName to be a string")
 	assert(type(Amount) == "number", "Expected amount to be a number")
@@ -34,17 +37,17 @@ function DiagModule:reportCounter(CounterName: string, Amount)
 	self._reporter:ReportCounter(CounterName, Amount)
 end
 
-function DiagModule:reportCounterSimple(CounterName, Amount)
+function Module:reportCounterSimple(CounterName, Amount)
 	if self._isEnabled then
 		self._reporter:ReportCounter(CounterName, Amount)
 	end
 end
 
-function DiagModule:reportStats(Category, p1)
+function Module:reportStats(Category, p1)
 	assert(type(Category) == "string", "Expected category to be a string")
 	assert(type(p1) == "number", "Expected value to be a number")
 	assert(self._isEnabled, "This reporting service is disabled")
 	self._reporter:ReportStats(Category, p1)
 end
 
-return DiagModule
+return Module

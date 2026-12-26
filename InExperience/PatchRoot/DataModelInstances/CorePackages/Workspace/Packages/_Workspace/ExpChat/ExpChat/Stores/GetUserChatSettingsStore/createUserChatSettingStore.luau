@@ -1,4 +1,7 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("ExpChat").Parent.Signals)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local SignalsModule = require(script:FindFirstAncestor("ExpChat").Parent.Signals)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
 local GetChatStatusStoreModule = require(script.Parent.Parent.GetChatStatusStore)
@@ -13,11 +16,19 @@ return function(p1)
 	return {
 		getIsSettingVisible = CreateComputedFunction(function(p2)
 			-- upvalues: RequiresChatEnabled (copy), Signal (copy), ChatStatusStoreModule (copy)
-			return if RequiresChatEnabled then Signal(p2) and ChatStatusStoreModule.getChatStatus(p2) == "Enabled" else Signal(p2)
+			if RequiresChatEnabled then
+				return Signal(p2) and ChatStatusStoreModule.getChatStatus(p2) == "Enabled"
+			else
+				return Signal(p2)
+			end
 		end),
 		getIsSettingEnabled = CreateComputedFunction(function(p2)
 			-- upvalues: RequiresChatEnabled (copy), Signal1 (copy), ChatStatusStoreModule (copy)
-			return if RequiresChatEnabled then Signal1(p2) and ChatStatusStoreModule.getChatStatus(p2) == "Enabled" else Signal1(p2)
+			if RequiresChatEnabled then
+				return Signal1(p2) and ChatStatusStoreModule.getChatStatus(p2) == "Enabled"
+			else
+				return Signal1(p2)
+			end
 		end),
 		setIsSettingVisible = if p1.buildFeatureValueHandler then p1.buildFeatureValueHandler(Signal2, Signal2_1) else function(_, _) end,
 		setIsSettingEnabled = function(p2)

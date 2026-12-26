@@ -1,4 +1,7 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -7,16 +10,16 @@ local Dialog = FoundationModule.Dialog
 local Text = FoundationModule.Text
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseCreationFlowStringsModule = require(MomentsCreation.Hooks.useCreationFlowStrings)
-local config = {
+local Config = {
 	title = "Feature.Moments.Title.GenerateTextFeedbackReason",
 	notHelpful = "Feature.Moments.Action.GenerateTextFeedbackNotHelpful",
 	policy = "Feature.Moments.Action.GenerateTextFeedbackPolicy"
 }
 
 return function(p1)
-	-- upvalues: UseCreationFlowStringsModule (copy), UseLocalizationFunction (copy), config (copy), ReactModule (copy), Dialog (copy), FoundationModule (copy), Text (copy)
+	-- upvalues: UseCreationFlowStringsModule (copy), UseLocalizationFunction (copy), Config (copy), ReactModule (copy), Dialog (copy), FoundationModule (copy), Text (copy)
 	local UseCreationFlowStringsModuleResult = UseCreationFlowStringsModule()
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	
 	return ReactModule.createElement(Dialog.Root, {
 		hasBackdrop = true,

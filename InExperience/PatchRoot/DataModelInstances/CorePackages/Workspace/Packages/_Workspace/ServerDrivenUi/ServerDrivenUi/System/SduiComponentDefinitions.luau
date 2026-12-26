@@ -1,4 +1,7 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 19.2ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -51,13 +54,13 @@ local FFlagLuaAppSduiSearchAutocompleteSuggestionComponent = require(Parent.Shar
 local FFlagLuaAppHeroUnitSecondaryLabelTextModule = require(ServerDrivenUi.FFlagLuaAppHeroUnitSecondaryLabelText)
 local FFlagLuaAppSduiFullBleedHero = require(Parent.SharedFlags).FFlagLuaAppSduiFullBleedHero
 local FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint = require(Parent.SharedFlags).FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint
-local t = {}
-local Config = if FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint then { onActivated = ParseCallbackProp } else nil
-local SduiComponentDefinitionsModule = {}
-SduiComponentDefinitionsModule.__index = SduiComponentDefinitionsModule
+local T = {}
+local Data = if FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint then { onActivated = ParseCallbackProp } else nil
+local Module = {}
+Module.__index = Module
 
-function SduiComponentDefinitionsModule.new()
-	-- upvalues: ParseVector2Prop (copy), GetEngineEnumParserFunction (copy), ParseColor3Prop (copy), ParseNumberProp (copy), ParseIntegerProp (copy), ParseUDim2Prop (copy), CryoModule (copy), ParseBooleanProp (copy), ParseStringProp (copy), SduiComponentType (copy), Parent (copy), ParseCallbackProp (copy), ParseUiComponentProp (copy), ParseTypographyTokenProp (copy), ParseColorTokenProp (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseImageStringProp (copy), TModule (copy), FFlagMigrateSduiButton (copy), ParseIconProp (copy), ParseUDimProp (copy), ServerDrivenUi (copy), CollectionItemSize (copy), ItemHeightModeModule (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), GetArrayMetatableParserFunction (copy), ParseLazyUiComponentProp (copy), FFlagSduiCollectionGridPlaceholder (copy), FFlagSduiCollectionCarouselPlaceholderItem (copy), FFlagSduiOptionSelectorCollection (copy), FFlagSduiOptionSelectorFeed (copy), FFlagSduiCollectionGridRevealRows (copy), ParseFocusNavActionsProp (copy), ReactModule (copy), FFlagLuaAppSduiFullBleedHero (copy), ParseGradientProp (copy), FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint (copy), FFlagLuaAppSduiSearchAutocompleteSuggestionComponent (copy), ParseImageSetOrImageProp (copy), FFlagSduiTileDisableLegacyHover (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagSduiGameTileDirectAction (copy), FFlagSduiEnableHeroUnitBottomRow (copy), FFlagLuaAppHeroUnitSecondaryLabelTextModule (copy), FFlagMigrateSduiChip (copy), FFlagSduiChipAccessoryProps (copy), FFlagSduiExperienceDetailsSocialProof (copy), FFlagSduiIndividualFeedItemSpacing (copy), Config (copy), FFlagLuaAppDismissUnlockUpsell (copy), SduiComponentDefinitionsModule (copy)
+function Module.new()
+	-- upvalues: ParseVector2Prop (copy), GetEngineEnumParserFunction (copy), ParseColor3Prop (copy), ParseNumberProp (copy), ParseIntegerProp (copy), ParseUDim2Prop (copy), CryoModule (copy), ParseBooleanProp (copy), ParseStringProp (copy), SduiComponentType (copy), Parent (copy), ParseCallbackProp (copy), ParseUiComponentProp (copy), ParseTypographyTokenProp (copy), ParseColorTokenProp (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseImageStringProp (copy), TModule (copy), FFlagMigrateSduiButton (copy), ParseIconProp (copy), ParseUDimProp (copy), ServerDrivenUi (copy), CollectionItemSize (copy), ItemHeightModeModule (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), GetArrayMetatableParserFunction (copy), ParseLazyUiComponentProp (copy), FFlagSduiCollectionGridPlaceholder (copy), FFlagSduiCollectionCarouselPlaceholderItem (copy), FFlagSduiOptionSelectorCollection (copy), FFlagSduiOptionSelectorFeed (copy), FFlagSduiCollectionGridRevealRows (copy), ParseFocusNavActionsProp (copy), ReactModule (copy), FFlagLuaAppSduiFullBleedHero (copy), ParseGradientProp (copy), FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint (copy), FFlagLuaAppSduiSearchAutocompleteSuggestionComponent (copy), ParseImageSetOrImageProp (copy), FFlagSduiTileDisableLegacyHover (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagSduiGameTileDirectAction (copy), FFlagSduiEnableHeroUnitBottomRow (copy), FFlagLuaAppHeroUnitSecondaryLabelTextModule (copy), FFlagMigrateSduiChip (copy), FFlagSduiChipAccessoryProps (copy), FFlagSduiExperienceDetailsSocialProof (copy), FFlagSduiIndividualFeedItemSpacing (copy), Data (copy), FFlagLuaAppDismissUnlockUpsell (copy), Module (copy)
 	local IconOverrides = {
 		anchorPoint = ParseVector2Prop,
 		automaticSize = GetEngineEnumParserFunction(Enum.AutomaticSize),
@@ -68,6 +71,14 @@ function SduiComponentDefinitionsModule.new()
 		size = ParseUDim2Prop,
 		zIndex = ParseNumberProp
 	}
+	local UnionResult = CryoModule.Dictionary.union({
+		richText = ParseBooleanProp,
+		text = ParseStringProp,
+		textTruncate = GetEngineEnumParserFunction(Enum.TextTruncate),
+		textWrapped = ParseBooleanProp,
+		textXAlignment = GetEngineEnumParserFunction(Enum.TextXAlignment),
+		textYAlignment = GetEngineEnumParserFunction(Enum.TextYAlignment)
+	}, IconOverrides)
 	local LayoutOverrides = {
 		columnGap = ParseNumberProp,
 		sideMargin = ParseNumberProp,
@@ -76,7 +87,7 @@ function SduiComponentDefinitionsModule.new()
 		loadMoreThreshold = ParseNumberProp,
 		verticalGap = ParseNumberProp
 	}
-	local config = {
+	local Data1 = {
 		_registeredComponents = {
 			[SduiComponentType.AttributionRow] = {
 				component = require(Parent.SduiSharedContent).SduiAttributionRow,
@@ -472,14 +483,7 @@ function SduiComponentDefinitionsModule.new()
 					icon = ParseIconProp,
 					iconWidth = ParseNumberProp,
 					iconColor = ParseColor3Prop,
-					textOverrides = CryoModule.Dictionary.union({
-						richText = ParseBooleanProp,
-						text = ParseStringProp,
-						textTruncate = GetEngineEnumParserFunction(Enum.TextTruncate),
-						textWrapped = ParseBooleanProp,
-						textXAlignment = GetEngineEnumParserFunction(Enum.TextXAlignment),
-						textYAlignment = GetEngineEnumParserFunction(Enum.TextYAlignment)
-					}, IconOverrides),
+					textOverrides = UnionResult,
 					iconOverrides = IconOverrides,
 					textFlexMode = GetEngineEnumParserFunction(Enum.UIFlexMode),
 					backgroundStyle = ParseColorTokenProp,
@@ -596,17 +600,17 @@ function SduiComponentDefinitionsModule.new()
 			}
 		}
 	}
-	config._registeredComponents[SduiComponentType.CountdownTextIconRow] = {
+	Data1._registeredComponents[SduiComponentType.CountdownTextIconRow] = {
 		component = require(ServerDrivenUi.Content.SduiCountdownTextIconRow),
-		propParsers = CryoModule.Dictionary.join(config._registeredComponents[SduiComponentType.TextIconRow], {
+		propParsers = CryoModule.Dictionary.join(Data1._registeredComponents[SduiComponentType.TextIconRow], {
 			endTimestamp = ParseNumberProp,
 			formatStringHoursMinutes = ParseStringProp,
 			defaultString = ParseStringProp
 		})
 	}
-	config._registeredComponents[SduiComponentType.GameTile] = {
+	Data1._registeredComponents[SduiComponentType.GameTile] = {
 		component = require(ServerDrivenUi.Content.SduiGameTile),
-		propParsers = CryoModule.Dictionary.join(config._registeredComponents[SduiComponentType.Tile].propParsers, {
+		propParsers = CryoModule.Dictionary.join(Data1._registeredComponents[SduiComponentType.Tile].propParsers, {
 			universeId = ParseStringProp,
 			placeId = ParseStringProp,
 			collectionId = if FFlagLuaAppSduiGameTileFeedback then ParseStringProp else nil,
@@ -624,12 +628,12 @@ function SduiComponentDefinitionsModule.new()
 	}
 	
 	if FFlagLuaAppSduiGameTileFeedback then
-		config._registeredComponents[SduiComponentType.GameTileHiddenState] = {
+		Data1._registeredComponents[SduiComponentType.GameTileHiddenState] = {
 			component = require(ServerDrivenUi.Content.SduiGameTileHiddenState)
 		}
 	end
 	if FFlagSduiEnableHeroUnitBottomRow then
-		config._registeredComponents[SduiComponentType.HeroUnitBottomRow] = {
+		Data1._registeredComponents[SduiComponentType.HeroUnitBottomRow] = {
 			component = require(ServerDrivenUi.Content.SduiHeroUnitBottomRow),
 			propParsers = {
 				layoutOrder = ParseIntegerProp,
@@ -642,7 +646,7 @@ function SduiComponentDefinitionsModule.new()
 			}
 		}
 	end
-	config._registeredComponents[SduiComponentType.Chip] = if FFlagMigrateSduiChip then nil else {
+	Data1._registeredComponents[SduiComponentType.Chip] = if FFlagMigrateSduiChip then nil else {
 		component = require(Parent.SduiFoundation).SduiChip,
 		propParsers = {
 			anchorPoint = ParseVector2Prop,
@@ -666,7 +670,7 @@ function SduiComponentDefinitionsModule.new()
 			trailing = TModule.optional(TModule.table)
 		} else nil
 	}
-	config._registeredComponents[SduiComponentType.DualActionChip] = {
+	Data1._registeredComponents[SduiComponentType.DualActionChip] = {
 		component = require(Parent.SduiSharedContent).SduiDualActionChip,
 		propParsers = {
 			anchorPoint = ParseVector2Prop,
@@ -681,7 +685,7 @@ function SduiComponentDefinitionsModule.new()
 			trailingOnActivated = ParseCallbackProp
 		}
 	}
-	config._registeredComponents[SduiComponentType.AssociatedItemsRow] = {
+	Data1._registeredComponents[SduiComponentType.AssociatedItemsRow] = {
 		component = require(ServerDrivenUi.Content.SduiAssociatedItemsRow),
 		propParsers = {
 			layoutOrder = ParseIntegerProp,
@@ -689,7 +693,7 @@ function SduiComponentDefinitionsModule.new()
 			footerComponent = ParseUiComponentProp
 		}
 	}
-	config._registeredComponents[SduiComponentType.ExperienceAssociatedItemsRow] = {
+	Data1._registeredComponents[SduiComponentType.ExperienceAssociatedItemsRow] = {
 		component = require(ServerDrivenUi.Content.ExperienceDetails.ExperienceAssociatedItemsRow),
 		propParsers = {
 			layoutOrder = ParseIntegerProp,
@@ -698,7 +702,7 @@ function SduiComponentDefinitionsModule.new()
 		},
 		propInterface = { universeId = TModule.string }
 	}
-	config._registeredComponents[SduiComponentType.ExperienceDetailsVoteChip] = {
+	Data1._registeredComponents[SduiComponentType.ExperienceDetailsVoteChip] = {
 		component = require(ServerDrivenUi.Content.ExperienceDetails.ExperienceDetailsVoteChip),
 		propParsers = {
 			layoutOrder = ParseIntegerProp,
@@ -706,7 +710,7 @@ function SduiComponentDefinitionsModule.new()
 		},
 		propInterface = { universeId = TModule.string }
 	}
-	config._registeredComponents[SduiComponentType.ExperienceDetailsFavoriteChip] = {
+	Data1._registeredComponents[SduiComponentType.ExperienceDetailsFavoriteChip] = {
 		component = require(ServerDrivenUi.Content.ExperienceDetails.ExperienceDetailsFavoriteChip),
 		propParsers = {
 			layoutOrder = ParseIntegerProp,
@@ -714,7 +718,7 @@ function SduiComponentDefinitionsModule.new()
 		},
 		propInterface = { universeId = TModule.string }
 	}
-	config._registeredComponents[SduiComponentType.ExperienceDetailsNotifyChip] = {
+	Data1._registeredComponents[SduiComponentType.ExperienceDetailsNotifyChip] = {
 		component = require(ServerDrivenUi.Content.ExperienceDetails.ExperienceDetailsNotifyChip),
 		propParsers = {
 			layoutOrder = ParseIntegerProp,
@@ -722,7 +726,7 @@ function SduiComponentDefinitionsModule.new()
 		},
 		propInterface = { universeId = TModule.string }
 	}
-	config._registeredComponents[SduiComponentType.ExperienceDetailsActiveChip] = {
+	Data1._registeredComponents[SduiComponentType.ExperienceDetailsActiveChip] = {
 		component = require(ServerDrivenUi.Content.ExperienceDetails.ExperienceDetailsActiveChip),
 		propParsers = {
 			layoutOrder = ParseIntegerProp,
@@ -730,7 +734,7 @@ function SduiComponentDefinitionsModule.new()
 		},
 		propInterface = { universeId = TModule.string }
 	}
-	config._registeredComponents[SduiComponentType.ExperienceDetailsShareChip] = {
+	Data1._registeredComponents[SduiComponentType.ExperienceDetailsShareChip] = {
 		component = require(ServerDrivenUi.Content.ExperienceDetails.ExperienceDetailsShareChip),
 		propParsers = {
 			layoutOrder = ParseIntegerProp,
@@ -738,7 +742,7 @@ function SduiComponentDefinitionsModule.new()
 		},
 		propInterface = { universeId = TModule.string }
 	}
-	config._registeredComponents[SduiComponentType.ExperienceDetailsReportChip] = {
+	Data1._registeredComponents[SduiComponentType.ExperienceDetailsReportChip] = {
 		component = require(ServerDrivenUi.Content.ExperienceDetails.ExperienceDetailsReportChip),
 		propParsers = {
 			layoutOrder = ParseIntegerProp,
@@ -748,7 +752,7 @@ function SduiComponentDefinitionsModule.new()
 	}
 	
 	if FFlagSduiExperienceDetailsSocialProof then
-		config._registeredComponents[SduiComponentType.ExperienceDetailsConnectionsPlayedChip] = {
+		Data1._registeredComponents[SduiComponentType.ExperienceDetailsConnectionsPlayedChip] = {
 			component = require(ServerDrivenUi.Content.ExperienceDetails.ExperienceDetailsConnectionsPlayedChip),
 			propParsers = {
 				layoutOrder = ParseIntegerProp,
@@ -756,7 +760,7 @@ function SduiComponentDefinitionsModule.new()
 			},
 			propInterface = { universeId = TModule.string }
 		}
-		config._registeredComponents[SduiComponentType.ExperienceDetailsConnectionsPlayedTextRow] = {
+		Data1._registeredComponents[SduiComponentType.ExperienceDetailsConnectionsPlayedTextRow] = {
 			component = require(ServerDrivenUi.Content.ExperienceDetails.ExperienceDetailsConnectionsPlayedTextRow),
 			propParsers = {
 				layoutOrder = ParseIntegerProp,
@@ -769,7 +773,7 @@ function SduiComponentDefinitionsModule.new()
 			}
 		}
 	end
-	config._registeredComponents[SduiComponentType.VerticalFeed] = {
+	Data1._registeredComponents[SduiComponentType.VerticalFeed] = {
 		component = require(Parent.SduiSharedContent).SduiVerticalFeed,
 		propParsers = {
 			layoutOrder = ParseIntegerProp,
@@ -789,14 +793,14 @@ function SduiComponentDefinitionsModule.new()
 			backgroundStyle = ParseColorTokenProp
 		}
 	}
-	config._registeredComponents[SduiComponentType.BadgeTile] = {
+	Data1._registeredComponents[SduiComponentType.BadgeTile] = {
 		component = require(ServerDrivenUi.Content.SduiBadgeTile),
-		propParsers = CryoModule.Dictionary.join(config._registeredComponents[SduiComponentType.Tile].propParsers, {
+		propParsers = CryoModule.Dictionary.join(Data1._registeredComponents[SduiComponentType.Tile].propParsers, {
 			imageCornerRadius = ParseNumberProp,
 			imagePadding = ParseNumberProp
 		})
 	}
-	config._registeredComponents[SduiComponentType.Badge] = {
+	Data1._registeredComponents[SduiComponentType.Badge] = {
 		component = require(Parent.SduiSharedContent).SduiBadge,
 		propParsers = {
 			anchorPoint = ParseVector2Prop,
@@ -809,8 +813,8 @@ function SduiComponentDefinitionsModule.new()
 			variant = GetLuaTableEnumParserFunction(FoundationModule.Enums.BadgeVariant, "string")
 		}
 	}
-	config._registeredComponents[SduiComponentType.SongTile] = { component = require(ServerDrivenUi.Content.SduiSongTile) }
-	config._registeredComponents[SduiComponentType.InfoTable] = {
+	Data1._registeredComponents[SduiComponentType.SongTile] = { component = require(ServerDrivenUi.Content.SduiSongTile) }
+	Data1._registeredComponents[SduiComponentType.InfoTable] = {
 		component = require(Parent.SduiSharedContent).SduiInfoTable,
 		propParsers = {
 			layoutOrder = ParseIntegerProp,
@@ -821,7 +825,7 @@ function SduiComponentDefinitionsModule.new()
 		},
 		propInterface = { items = TModule.array(TModule.table) }
 	}
-	config._registeredComponents[SduiComponentType.InfoTableCell] = {
+	Data1._registeredComponents[SduiComponentType.InfoTableCell] = {
 		component = require(Parent.AppBlox).InfoTableCell,
 		propParsers = {
 			labelComponent = ParseUiComponentProp,
@@ -836,7 +840,7 @@ function SduiComponentDefinitionsModule.new()
 			isLastInSingleColumn = TModule.optional(TModule.boolean)
 		}
 	}
-	config._registeredComponents[SduiComponentType.ExpandableText] = {
+	Data1._registeredComponents[SduiComponentType.ExpandableText] = {
 		component = require(Parent.SduiSharedContent).SduiExpandableText,
 		propParsers = {
 			layoutOrder = ParseIntegerProp,
@@ -852,7 +856,7 @@ function SduiComponentDefinitionsModule.new()
 		},
 		propInterface = { text = TModule.string }
 	}
-	config._registeredComponents[SduiComponentType.OverflowMenu] = {
+	Data1._registeredComponents[SduiComponentType.OverflowMenu] = {
 		component = require(Parent.SduiSharedContent).SduiOverflowMenu,
 		propParsers = {
 			anchorPoint = ParseVector2Prop,
@@ -867,13 +871,13 @@ function SduiComponentDefinitionsModule.new()
 			popoverAlign = GetLuaTableEnumParserFunction(FoundationModule.Enums.PopoverAlign, "string"),
 			popoverSide = GetLuaTableEnumParserFunction(FoundationModule.Enums.PopoverSide, "string"),
 			menuWidth = ParseUDimProp,
-			items = if FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint then GetArrayMetatableParserFunction(Config) else nil
+			items = if FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint then GetArrayMetatableParserFunction(Data) else nil
 		},
 		propInterface = { items = TModule.table }
 	}
 	
 	if FFlagLuaAppDismissUnlockUpsell then
-		config._registeredComponents[SduiComponentType.AgeCheckUpsellRow] = {
+		Data1._registeredComponents[SduiComponentType.AgeCheckUpsellRow] = {
 			component = require(ServerDrivenUi.Content.SduiAgeCheckUpsellRow),
 			propParsers = {
 				leading = ParseUiComponentProp,
@@ -891,54 +895,54 @@ function SduiComponentDefinitionsModule.new()
 			}
 		}
 	end
-	setmetatable(config, SduiComponentDefinitionsModule)
+	setmetatable(Data1, Module)
 	
-	return config
+	return Data1
 end
 
-function SduiComponentDefinitionsModule:getComponentDefinition(p1)
+function Module:getComponentDefinition(p1)
 	-- upvalues: GetSduiComponentRegistryFunction (copy)
 	return self._registeredComponents[p1] or GetSduiComponentRegistryFunction().getComponentDefinition(p1)
 end
 
-function SduiComponentDefinitionsModule:doesComponentManageChildren(p1)
+function Module:doesComponentManageChildren(p1)
 	local ComponentDefinition = self:getComponentDefinition(p1)
 	
 	return ComponentDefinition and ComponentDefinition.doesManageChildren or false
 end
 
-function SduiComponentDefinitionsModule:getComponent(p1)
+function Module:getComponent(p1)
 	local ComponentDefinition = self:getComponentDefinition(p1)
 	
 	return ComponentDefinition and ComponentDefinition.component
 end
 
-function SduiComponentDefinitionsModule:getPropParsers(p1)
-	-- upvalues: t (copy)
+function Module:getPropParsers(p1)
+	-- upvalues: T (copy)
 	local ComponentDefinition = self:getComponentDefinition(p1)
 	
-	return ComponentDefinition and ComponentDefinition.propParsers or t
+	return ComponentDefinition and ComponentDefinition.propParsers or T
 end
 
-function SduiComponentDefinitionsModule:getPropInterface(p1)
+function Module:getPropInterface(p1)
 	local ComponentDefinition = self:getComponentDefinition(p1)
 	
 	return ComponentDefinition and ComponentDefinition.propInterface or nil
 end
 
-local config = {
+local Set = {
 	[ParseUiComponentProp] = true,
 	[ParseCallbackProp] = true,
 	[ParseFocusNavActionsProp] = true
 }
 
-function SduiComponentDefinitionsModule:doesParserRequireRenderContext(p1): boolean
-	-- upvalues: config (copy)
-	return if p1 and config[p1] then true else typeof(p1) == "table"
+function Module:doesParserRequireRenderContext(p1): boolean
+	-- upvalues: Set (copy)
+	return if p1 and Set[p1] then true else typeof(p1) == "table"
 end
 
-function SduiComponentDefinitionsModule:registerComponent(p1, p2)
+function Module:registerComponent(p1, p2)
 	self._registeredComponents[p1] = p2
 end
 
-return SduiComponentDefinitionsModule
+return Module

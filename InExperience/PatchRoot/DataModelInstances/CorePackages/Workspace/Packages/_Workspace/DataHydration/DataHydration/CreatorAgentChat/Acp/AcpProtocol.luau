@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script:FindFirstAncestor("DataHydration").Parent
 local UrlBase = require(Parent.UrlBuilder).UrlBase
 local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
 local _ = require(script.Parent.Parent.Types.model)
@@ -66,32 +69,32 @@ return {
 	end,
 	buildSessionNewWireParams = function(_roblox)
 		-- upvalues: FFlagDataHydrationAccountReset (copy)
-		local config = {
+		local Data = {
 			universeId = _roblox.project.universeId,
 			placeId = _roblox.project.placeId
 		}
 		
 		if _roblox.experiment ~= nil then
-			config.experiment = _roblox.experiment
+			Data.experiment = _roblox.experiment
 		end
 		if FFlagDataHydrationAccountReset and _roblox.model ~= nil then
-			config.model = _roblox.model
+			Data.model = _roblox.model
 		end
 		if _roblox.application ~= nil then
-			config.application = _roblox.application
+			Data.application = _roblox.application
 		end
 		if _roblox.chatOpenId ~= nil then
-			config.chatOpenId = _roblox.chatOpenId
+			Data.chatOpenId = _roblox.chatOpenId
 		end
 		return {
 			cwd = _roblox.cwd,
 			mcpServers = _roblox.mcpServers,
-			_meta = { _roblox = config }
+			_meta = { _roblox = Data }
 		}
 	end,
 	buildSessionPromptWireParams = function(p1)
 		-- upvalues: FFlagDataHydrationAccountReset (copy)
-		local config = { sessionId = p1.sessionId, prompt = p1.prompt }
+		local Data = { sessionId = p1.sessionId, prompt = p1.prompt }
 		
 		if FFlagDataHydrationAccountReset and (p1.model ~= nil or p1.experiment ~= nil) then
 			local T = if p1.meta == nil then {} else table.clone(p1.meta)
@@ -104,26 +107,26 @@ return {
 				T1.experiment = p1.experiment
 			end
 			T._roblox = T1
-			config._meta = T
+			Data._meta = T
 			
-			return config
+			return Data
 		elseif p1.experiment == nil then
 			if p1.meta ~= nil then
-				config._meta = p1.meta
+				Data._meta = p1.meta
 			end
-			return config
+			return Data
 		else
 			local _roblox = {}
 			
 			if p1.meta ~= nil and p1.meta._roblox ~= nil then
-				for i, value in p1.meta._roblox do
-					_roblox[i] = value
+				for i, Value in p1.meta._roblox do
+					_roblox[i] = Value
 				end
 			end
 			_roblox.experiment = p1.experiment
-			config._meta = { _roblox = _roblox }
+			Data._meta = { _roblox = _roblox }
 			
-			return config
+			return Data
 		end
 	end
 }

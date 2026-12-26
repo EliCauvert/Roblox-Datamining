@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script.Parent.Parent
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local ActionHandlersModule = require(script.Parent.ActionHandlers)
@@ -20,17 +23,21 @@ return function(p1)
 				
 				return v1
 			end
-			local v1 = p1[p2.type]
+			local v2 = p1[p2.type]
 			
-			if v1 and #v1 > 0 then
+			if v2 and #v2 > 0 then
 				SignalsExperimentalModule.batch(function()
-					-- upvalues: v1 (copy), p2 (copy), Callback (upval)
-					local v2 = true
+					-- upvalues: v2 (copy), p2 (copy), Callback (upval)
+					local Enabled = true
 					
-					for _, value in v1 do
-						v2 = value(p2) and v2
+					for _, Value in v2 do
+						Enabled = Value(p2) and Enabled
 					end
-					return if v2 then nil else Callback(p2)
+					if Enabled then
+						return nil
+					else
+						return Callback(p2)
+					end
 				end)
 				
 				return nil

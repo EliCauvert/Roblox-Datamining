@@ -1,10 +1,13 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script.Parent
 local _ = require(Parent.types)
 local FFlagLuaAppInterstitialAdEndCardModule = require(Parent.Flags.FFlagLuaAppInterstitialAdEndCard)
 local FFlagLuaAppInterstitialAdMeasurementSentCounterModule = require(Parent.Flags.FFlagLuaAppInterstitialAdMeasurementSentCounter)
 local LuaAppInterstitialAdMeasurementThrottleHundredthsPercent = game:DefineFastInt("LuaAppInterstitialAdMeasurementThrottleHundredthsPercent", 10000)
 local StandardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
-local config = {
+local ImmersiveAdInfo = {
 	ImmersiveAdLoad = "An interstitial ad's video is downloaded and ready to play.",
 	ImmersiveAdVideoProgress = "An interstitial ad reached 0 (impression), 25, 50, 75 or 100 percent of its video.",
 	ImmersiveAdViewableImpression = "An interstitial ad played on screen for 2 continuous seconds.",
@@ -29,20 +32,20 @@ local function makeConfig(EventName, Description)
 	}
 end
 
-local t = {}
+local T = {}
 
-for i, value in config do
-	t[i] = makeConfig(i, value)
+for i, Value in ImmersiveAdInfo do
+	T[i] = makeConfig(i, Value)
 end
-local config1 = {
+local Config = {
 	eventName = "InterstitialAdMeasurementSentCounter",
 	description = "Counts the interstitial ad's measurement events the player sends, by event name.",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 12, 3 }
 }
-local MeasurementTelemetryModule = {
+local Module = {
 	fieldsFor = function(p1, p2, p3, Client_event_timestamp)
-		local config = {
+		local Data = {
 			ad_format = "Video2D",
 			ad_instance_name = "InterstitialAd",
 			universeid = string.format("%d", p3.universeId),
@@ -53,28 +56,28 @@ local MeasurementTelemetryModule = {
 		}
 		
 		if p3.playSessionId then
-			config.play_session_id = p3.playSessionId
+			Data.play_session_id = p3.playSessionId
 		end
-		for i, field in p1.fields do
-			config[i] = field
+		for i, Field in p1.fields do
+			Data[i] = Field
 		end
-		return config
+		return Data
 	end
 }
 
-function MeasurementTelemetryModule.createSink(TelemetryService, Callback)
-	-- upvalues: t (copy), makeConfig (copy), StandardizedFields (copy), MeasurementTelemetryModule (copy), FFlagLuaAppInterstitialAdMeasurementSentCounterModule (copy), config1 (copy)
+function Module.createSink(TelemetryService, Callback)
+	-- upvalues: T (copy), makeConfig (copy), StandardizedFields (copy), Module (copy), FFlagLuaAppInterstitialAdMeasurementSentCounterModule (copy), Config (copy)
 	return function(p4, p5, p6)
-		-- upvalues: TelemetryService (copy), t (upval), makeConfig (upval), StandardizedFields (upval), MeasurementTelemetryModule (upval), Callback (copy), FFlagLuaAppInterstitialAdMeasurementSentCounterModule (upval), config1 (upval)
-		TelemetryService:LogEvent(t[p4.name] or makeConfig(p4.name, p4.name), {
+		-- upvalues: TelemetryService (copy), T (upval), makeConfig (upval), StandardizedFields (upval), Module (upval), Callback (copy), FFlagLuaAppInterstitialAdMeasurementSentCounterModule (upval), Config (upval)
+		TelemetryService:LogEvent(T[p4.name] or makeConfig(p4.name, p4.name), {
 			standardizedFields = StandardizedFields,
-			customFields = MeasurementTelemetryModule.fieldsFor(p4, p5, p6, Callback())
+			customFields = Module.fieldsFor(p4, p5, p6, Callback())
 		})
 		
 		if FFlagLuaAppInterstitialAdMeasurementSentCounterModule then
-			TelemetryService:LogCounter(config1, { customFields = { event_name = p4.name } }, 1)
+			TelemetryService:LogCounter(Config, { customFields = { event_name = p4.name } }, 1)
 		end
 	end
 end
 
-return MeasurementTelemetryModule
+return Module

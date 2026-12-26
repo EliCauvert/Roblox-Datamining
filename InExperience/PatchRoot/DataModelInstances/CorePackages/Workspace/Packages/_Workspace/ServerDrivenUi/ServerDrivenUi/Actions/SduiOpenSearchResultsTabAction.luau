@@ -1,4 +1,7 @@
-﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local SearchTypes = require(Parent.RobloxAppEnums).SearchTypes
 local SearchSourceEvent = require(Parent.DiscoveryTypes).SearchSourceEvent
@@ -7,7 +10,7 @@ local SduiActionType = SduiCoreSystemModule.SduiActionType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SearchPageTabSwitchBridgeModule = require(ServerDrivenUi.System.SearchPageTabSwitchBridge)
 
-local function _(p1, Message, PropName)
+local function reportInvalidParam(p1, Message, PropName)
 	-- upvalues: SduiErrorType (copy), SduiActionType (copy)
 	p1.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 		name = SduiActionType.OpenSearchResultsTab,

@@ -1,4 +1,7 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local LocalizationModule = require(Parent.Localization)
@@ -9,18 +12,18 @@ local MomentContextModule = require(Moments.Components.Feed.Items.Moment.MomentC
 local MakeRecommendationAttributionModule = require(Moments.Analytics.makeRecommendationAttribution)
 local ShareMomentModule = require(script.Parent.shareMoment)
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local config = {
+local Config = {
 	shareLinkTitle = "Feature.Moments.Label.ShareLinkTitle",
 	linkCopied = "Feature.Moments.Label.LinkCopied",
 	linkCopyFailed = "Feature.Moments.Label.LinkCopyFailed"
 }
 
 return function(p1)
-	-- upvalues: MomentContextModule (copy), ReactModule (copy), FeedContextModule (copy), UseLocalizationFunction (copy), config (copy), MakeRecommendationAttributionModule (copy), SignalActionTypeModule (copy), ShareMomentModule (copy)
+	-- upvalues: MomentContextModule (copy), ReactModule (copy), FeedContextModule (copy), UseLocalizationFunction (copy), Config (copy), MakeRecommendationAttributionModule (copy), SignalActionTypeModule (copy), ShareMomentModule (copy)
 	local UseMomentResult = MomentContextModule.useMoment()
 	local MomentId = UseMomentResult.momentId
 	local UseContextResult = ReactModule.useContext(FeedContextModule.FeedContext)
-	local UseLocalizationResult = UseLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	
 	return {
 		onShareActivated = ReactModule.useCallback(function()

@@ -1,4 +1,7 @@
-﻿local Result1 = false
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 16.5ms ]]
+
+local Result1 = false
 local Success, Result = pcall(function()
 	return UserSettings():IsUserFeatureEnabled("UserShouldMuteUnfilteredMessage")
 end)
@@ -13,7 +16,7 @@ local Success2, Result3 = pcall(function()
 	return UserSettings():IsUserFeatureEnabled("UserIsChatTranslationEnabled2")
 end)
 Result3_1 = Success2 and Result3
-local ChatChannelModule = {}
+local Module = {}
 local Chat = game:GetService("Chat")
 local RunService = game:GetService("RunService")
 local ClientChatModules = Chat:WaitForChild("ClientChatModules")
@@ -32,10 +35,10 @@ if not ChatLocalizationModule.FormatMessageToSend or not ChatLocalizationModule.
 		return p1
 	end
 end
-local Module = {}
-Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
-function Module.SendSystemMessage(p1, Formatted, p2)
+function Module1.SendSystemMessage(p1, Formatted, p2)
 	local InternalCreateMessageObjectResult = p1:InternalCreateMessageObject(Formatted, nil, true, p2)
 	local Success, Result = pcall(function()
 		-- upvalues: p1 (copy), InternalCreateMessageObjectResult (copy)
@@ -47,13 +50,13 @@ function Module.SendSystemMessage(p1, Formatted, p2)
 	end
 	p1:InternalAddMessageToHistoryLog(InternalCreateMessageObjectResult)
 	
-	for _, speaker in pairs(p1.Speakers) do
-		speaker:InternalSendSystemMessage(InternalCreateMessageObjectResult, p1.Name)
+	for _, Speaker in pairs(p1.Speakers) do
+		Speaker:InternalSendSystemMessage(InternalCreateMessageObjectResult, p1.Name)
 	end
 	return InternalCreateMessageObjectResult
 end
 
-function Module.SendSystemMessageToSpeaker(p3, GameChatChatChannelMutedInChannel, Name, p4)
+function Module1.SendSystemMessageToSpeaker(p3, GameChatChatChannelMutedInChannel, Name, p4)
 	-- upvalues: RunService (copy)
 	local Speaker = p3.Speakers[Name]
 	
@@ -67,17 +70,18 @@ function Module.SendSystemMessageToSpeaker(p3, GameChatChatChannelMutedInChannel
 	end
 end
 
-function Module.SendMessageObjToFilters(p3, Message, InternalCreateMessageObjectResult, FromSpeaker)
+function Module1.SendMessageObjToFilters(p3, Message, InternalCreateMessageObjectResult, FromSpeaker)
 	local Message1 = InternalCreateMessageObjectResult.Message
 	InternalCreateMessageObjectResult.Message = Message
 	p3:InternalDoMessageFilter(FromSpeaker.Name, InternalCreateMessageObjectResult, p3.Name)
 	p3.ChatService:InternalDoMessageFilter(FromSpeaker.Name, InternalCreateMessageObjectResult, p3.Name)
+	local Message2 = InternalCreateMessageObjectResult.Message
 	InternalCreateMessageObjectResult.Message = Message1
 	
-	return InternalCreateMessageObjectResult.Message
+	return Message2
 end
 
-function Module:CanCommunicateByUserId(UserId, SpeakerUserId)
+function Module1:CanCommunicateByUserId(UserId, SpeakerUserId)
 	-- upvalues: RunService (copy), Chat (copy)
 	if RunService:IsStudio() then
 		return true
@@ -93,14 +97,18 @@ function Module:CanCommunicateByUserId(UserId, SpeakerUserId)
 	end
 end
 
-function Module.CanCommunicate(p3, Speaker, Speaker1)
+function Module1.CanCommunicate(p3, Speaker, Speaker1)
 	local Player = Speaker:GetPlayer()
 	local Player1 = Speaker1:GetPlayer()
 	
-	return not Player or not Player1 or p3:CanCommunicateByUserId(Player.UserId, Player1.UserId)
+	if Player and Player1 then
+		return p3:CanCommunicateByUserId(Player.UserId, Player1.UserId)
+	else
+		return true
+	end
 end
 
-function Module.SendMessageToSpeaker(p3, Message, p4, FromSpeaker, p5)
+function Module1.SendMessageToSpeaker(p3, Message, p4, FromSpeaker, p5)
 	-- upvalues: RunService (copy)
 	local Speaker = p3.Speakers[p4]
 	local Speaker1 = p3.ChatService:GetSpeaker(FromSpeaker)
@@ -118,15 +126,13 @@ function Module.SendMessageToSpeaker(p3, Message, p4, FromSpeaker, p5)
 			InternalCreateMessageObjectResult.IsFilterResult = InternalApplyRobloxFilterNewAPIResult2
 			InternalCreateMessageObjectResult.IsFiltered = true
 			Speaker:InternalSendFilteredMessageWithFilterResult(InternalCreateMessageObjectResult, p3.Name)
-			
-			return
 		end
 	elseif RunService:IsStudio() then
 		warn(string.format("Speaker '%s' is not in channel '%s' and cannot be sent a message", p4, p3.Name))
 	end
 end
 
-function Module.KickSpeaker(p3, Text, p4)
+function Module1.KickSpeaker(p3, Text, p4)
 	local Speaker = p3.ChatService:GetSpeaker(Text)
 	
 	if not Speaker then
@@ -148,7 +154,7 @@ function Module.KickSpeaker(p3, Text, p4)
 	p3:SendSystemMessage(Formatted1)
 end
 
-function Module.MuteSpeaker(p3, Text: string, p4, p5)
+function Module1.MuteSpeaker(p3, Text: string, p4, p5)
 	local Speaker = p3.ChatService:GetSpeaker(Text)
 	
 	if not Speaker then
@@ -181,7 +187,7 @@ function Module.MuteSpeaker(p3, Text: string, p4, p5)
 	end
 end
 
-function Module.UnmuteSpeaker(p3, Text: string)
+function Module1.UnmuteSpeaker(p3, Text: string)
 	if not p3.ChatService:GetSpeaker(Text) then
 		error("Speaker \"" .. Text .. "\" does not exist!")
 	end
@@ -208,127 +214,123 @@ function Module.UnmuteSpeaker(p3, Text: string)
 	end
 end
 
-function Module.IsSpeakerMuted(p3, Name: string): boolean
+function Module1.IsSpeakerMuted(p3, Name: string): boolean
 	return p3.Mutes[Name:lower()] ~= nil
 end
 
-function Module.GetSpeakerList(p3)
-	local List = {}
+function Module1.GetSpeakerList(p3)
+	local Names = {}
 	
-	for _, speaker in pairs(p3.Speakers) do
-		table.insert(List, speaker.Name)
+	for _, Speaker in pairs(p3.Speakers) do
+		table.insert(Names, Speaker.Name)
 	end
-	return List
+	return Names
 end
 
-function Module.RegisterFilterMessageFunction(p4, p5, p6, p7)
+function Module1.RegisterFilterMessageFunction(p4, p5, p6, p7)
 	if p4.FilterMessageFunctions:HasFunction(p5) then
 		error(string.format("FilterMessageFunction '%s' already exists", p5))
 	end
 	p4.FilterMessageFunctions:AddFunction(p5, p6, p7)
 end
 
-function Module.FilterMessageFunctionExists(p4, p5)
+function Module1.FilterMessageFunctionExists(p4, p5)
 	return p4.FilterMessageFunctions:HasFunction(p5)
 end
 
-function Module.UnregisterFilterMessageFunction(p4, p5)
+function Module1.UnregisterFilterMessageFunction(p4, p5)
 	if not p4.FilterMessageFunctions:HasFunction(p5) then
 		error(string.format("FilterMessageFunction '%s' does not exists", p5))
 	end
 	p4.FilterMessageFunctions:RemoveFunction(p5)
 end
 
-function Module.RegisterProcessCommandsFunction(p4, p5, p6, p7)
+function Module1.RegisterProcessCommandsFunction(p4, p5, p6, p7)
 	if p4.ProcessCommandsFunctions:HasFunction(p5) then
 		error(string.format("ProcessCommandsFunction '%s' already exists", p5))
 	end
 	p4.ProcessCommandsFunctions:AddFunction(p5, p6, p7)
 end
 
-function Module.ProcessCommandsFunctionExists(p4, p5)
+function Module1.ProcessCommandsFunctionExists(p4, p5)
 	return p4.ProcessCommandsFunctions:HasFunction(p5)
 end
 
-function Module.UnregisterProcessCommandsFunction(p4, p5)
+function Module1.UnregisterProcessCommandsFunction(p4, p5)
 	if not p4.ProcessCommandsFunctions:HasFunction(p5) then
 		error(string.format("ProcessCommandsFunction '%s' does not exist", p5))
 	end
 	p4.ProcessCommandsFunctions:RemoveFunction(p5)
 end
 
-local function _(List)
-	local t = {}
+local function ShallowCopy(ChatHistory) --[[ Line: 273 | Recovered 1 call inlined by the compiler ]]
+	local T = {}
 	
-	for i, value in pairs(List) do
-		t[i] = value
+	for i, Value in pairs(ChatHistory) do
+		T[i] = Value
 	end
-	return t
+	return T
 end
 
-function Module.GetHistoryLog(p4)
-	local t = {}
-	
-	for i, value in pairs(p4.ChatHistory) do
-		t[i] = value
-	end
-	return t
+function Module1.GetHistoryLog(p4)
+	-- upvalues: ShallowCopy (copy)
+	return ShallowCopy(p4.ChatHistory)
 end
 
-function Module.GetHistoryLogForSpeaker(p5, p6)
+function Module1.GetHistoryLogForSpeaker(p4, p5)
 	-- upvalues: ChatConstantsModule (copy)
 	local UserId = -1
-	local Player = p6:GetPlayer()
+	local Player = p5:GetPlayer()
 	
 	if Player then
 		UserId = Player.UserId
 	end
 	local List = {}
 	
-	for i = 1, #p5.ChatHistory do
-		if p5:CanCommunicateByUserId(UserId, p5.ChatHistory[i].SpeakerUserId) then
-			local t = {}
+	for i = 1, #p4.ChatHistory do
+		if p4:CanCommunicateByUserId(UserId, p4.ChatHistory[i].SpeakerUserId) then
+			local T = {}
 			
-			for i1, value in pairs(p5.ChatHistory[i]) do
-				t[i1] = value
+			for i1, Value in pairs(p4.ChatHistory[i]) do
+				T[i1] = Value
 			end
-			if t.MessageType == ChatConstantsModule.MessageTypeDefault or t.MessageType == ChatConstantsModule.MessageTypeMeCommand then
-				local FilterResult = t.FilterResult
+			if T.MessageType == ChatConstantsModule.MessageTypeDefault or T.MessageType == ChatConstantsModule.MessageTypeMeCommand then
+				local FilterResult = T.FilterResult
 				
-				if t.IsFilterResult then
+				if T.IsFilterResult then
 					if Player then
-						t.Message = FilterResult:GetChatForUserAsync(Player.UserId)
+						T.Message = FilterResult:GetChatForUserAsync(Player.UserId)
 					else
-						t.Message = FilterResult:GetNonChatStringForBroadcastAsync()
+						T.Message = FilterResult:GetNonChatStringForBroadcastAsync()
 					end
 				else
-					t.Message = FilterResult
+					T.Message = FilterResult
 				end
 			end
-			table.insert(List, t)
+			table.insert(List, T)
 		end
 	end
 	return List
 end
 
-function Module.InternalDestroy(p7)
-	for _, speaker in pairs(p7.Speakers) do
-		speaker:LeaveChannel(p7.Name)
+function Module1.InternalDestroy(p6)
+	for _, Speaker in pairs(p6.Speakers) do
+		Speaker:LeaveChannel(p6.Name)
 	end
-	p7.eDestroyed:Fire()
-	p7.eDestroyed:Destroy()
-	p7.eMessagePosted:Destroy()
-	p7.eSpeakerJoined:Destroy()
-	p7.eSpeakerLeft:Destroy()
-	p7.eSpeakerMuted:Destroy()
-	p7.eSpeakerUnmuted:Destroy()
+	p6.eDestroyed:Fire()
+	p6.eDestroyed:Destroy()
+	p6.eMessagePosted:Destroy()
+	p6.eSpeakerJoined:Destroy()
+	p6.eSpeakerLeft:Destroy()
+	p6.eSpeakerMuted:Destroy()
+	p6.eSpeakerUnmuted:Destroy()
 end
 
-function Module.InternalDoMessageFilter(p8, Name, p9, Name1)
-	for i, value, _ in p8.FilterMessageFunctions:GetIterator() do
+function Module1.InternalDoMessageFilter(p7, Name, p8, Name1)
+	for i, Value, _ in p7.FilterMessageFunctions:GetIterator() do
 		local Success, Result = pcall(function()
-			-- upvalues: value (copy), Name (copy), p9 (copy), Name1 (copy)
-			value(Name, p9, Name1)
+			-- upvalues: Value (copy), Name (copy), p8 (copy), Name1 (copy)
+			Value(Name, p8, Name1)
 		end)
 		
 		if not Success then
@@ -337,11 +339,11 @@ function Module.InternalDoMessageFilter(p8, Name, p9, Name1)
 	end
 end
 
-function Module.InternalDoProcessCommands(p10, Name, Message, Name1): boolean
-	for i, value, _ in p10.ProcessCommandsFunctions:GetIterator() do
+function Module1.InternalDoProcessCommands(p9, Name, Message, Name1): boolean
+	for i, Value, _ in p9.ProcessCommandsFunctions:GetIterator() do
 		local Success, Result = pcall(function()
-			-- upvalues: value (copy), Name (copy), Message (copy), Name1 (copy)
-			local ValueResult = value(Name, Message, Name1)
+			-- upvalues: Value (copy), Name (copy), Message (copy), Name1 (copy)
+			local ValueResult = Value(Name, Message, Name1)
 			
 			if type(ValueResult) ~= "boolean" then
 				error("Process command functions must return a bool")
@@ -364,22 +366,27 @@ function getLanguageCodeFromLocale(Text: string)
 	return if v1 then v1 else "en"
 end
 
-function Module.InternalPostMessage(p11, p12, Message, p13)
+function Module1.InternalPostMessage(p10, p11, Message, p12)
 	-- upvalues: ChatLocalizationModule (ref), Chat (copy), Result1 (ref), Result3_1 (ref), Result2_1 (ref)
-	if p11:InternalDoProcessCommands(p12.Name, Message, p11.Name) then
+	if p10:InternalDoProcessCommands(p11.Name, Message, p10.Name) then
 		return false
 	end
-	if p11.Mutes[p12.Name:lower()] ~= nil then
-		local Mute: number = p11.Mutes[p12.Name:lower()]
+	local Mutes = p10.Mutes
+	local Lowered = p11.Name:lower()
+	
+	if Mutes[Lowered] ~= nil then
+		local Mutes1 = p10.Mutes
+		local Lowered1 = p11.Name:lower()
+		local Mute: number = Mutes1[Lowered1]
 		
-		if Mute <= 0 or Mute >= os.time() then
-			p11:SendSystemMessageToSpeaker(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatChannel_MutedInChannel", "You are muted and cannot talk in this channel"), p12.Name)
+		if not (Mute > 0 and Mute < os.time()) then
+			p10:SendSystemMessageToSpeaker(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatChannel_MutedInChannel", "You are muted and cannot talk in this channel"), p11.Name)
 			
 			return false
 		end
-		p11:UnmuteSpeaker(p12.Name)
+		p10:UnmuteSpeaker(p11.Name)
 	end
-	local InternalCreateMessageObjectResult = p11:InternalCreateMessageObject(Message, p12.Name, false, p13)
+	local InternalCreateMessageObjectResult = p10:InternalCreateMessageObject(Message, p11.Name, false, p12)
 	InternalCreateMessageObjectResult.Message = Message
 	local InvokeChatResult = nil
 	pcall(function()
@@ -394,57 +401,57 @@ function Module.InternalPostMessage(p11, p12, Message, p13)
 		end
 		InternalCreateMessageObjectResult = InvokeChatResult
 	end
-	local SendMessageObjToFiltersResult = p11:SendMessageObjToFilters(Message, InternalCreateMessageObjectResult, p12)
+	local SendMessageObjToFiltersResult = p10:SendMessageObjToFilters(Message, InternalCreateMessageObjectResult, p11)
 	local Names = {}
 	
-	for _, speaker in pairs(p11.Speakers) do
-		if not speaker:IsSpeakerMuted(p12.Name) and p11:CanCommunicate(p12, speaker) then
-			table.insert(Names, speaker.Name)
+	for _, Speaker in pairs(p10.Speakers) do
+		if not Speaker:IsSpeakerMuted(p11.Name) and p10:CanCommunicate(p11, Speaker) then
+			table.insert(Names, Speaker.Name)
 			
-			if speaker.Name ~= p12.Name then
-				speaker:InternalSendMessage(InternalCreateMessageObjectResult, p11.Name)
+			if Speaker.Name ~= p11.Name then
+				Speaker:InternalSendMessage(InternalCreateMessageObjectResult, p10.Name)
 				continue
 			end
-			local t = {}
+			local T = {}
 			
-			for i, value in pairs(InternalCreateMessageObjectResult) do
-				t[i] = value
+			for i, Value in pairs(InternalCreateMessageObjectResult) do
+				T[i] = Value
 			end
 			if Result1 then
-				t.Message = string.rep("_", InternalCreateMessageObjectResult.MessageLengthUtf8 or InternalCreateMessageObjectResult.MessageLength)
+				T.Message = string.rep("_", InternalCreateMessageObjectResult.MessageLengthUtf8 or InternalCreateMessageObjectResult.MessageLength)
 			else
-				t.Message = SendMessageObjToFiltersResult
+				T.Message = SendMessageObjToFiltersResult
 			end
-			t.IsFiltered = true
-			speaker:InternalSendMessage(t, p11.Name)
+			T.IsFiltered = true
+			Speaker:InternalSendMessage(T, p10.Name)
 		end
 	end
 	local Success, Result = pcall(function()
-		-- upvalues: p11 (copy), InternalCreateMessageObjectResult (ref)
-		p11.eMessagePosted:Fire(InternalCreateMessageObjectResult)
+		-- upvalues: p10 (copy), InternalCreateMessageObjectResult (ref)
+		p10.eMessagePosted:Fire(InternalCreateMessageObjectResult)
 	end)
 	
 	if not Success and Result then
 		print("Error posting message: " .. Result)
 	end
-	local PrivateChat = p11.Private and Enum.TextFilterContext.PrivateChat or Enum.TextFilterContext.PublicChat
+	local PrivateChat = p10.Private and Enum.TextFilterContext.PrivateChat or Enum.TextFilterContext.PublicChat
 	local v1 = nil
 	
 	if Result3_1 then
 		local List = {}
-		local t = {}
+		local T = {}
 		
-		for _, speaker1 in pairs(p11.Speakers) do
-			local Player = speaker1:GetPlayer()
+		for _, Speaker in pairs(p10.Speakers) do
+			local Player = Speaker:GetPlayer()
 			
 			if Player ~= nil and Player.LocaleId ~= nil then
-				t[getLanguageCodeFromLocale(Player.LocaleId)] = true
+				T[getLanguageCodeFromLocale(Player.LocaleId)] = true
 			end
 		end
-		for i1, _ in t do
+		for i1, _ in T do
 			table.insert(List, i1)
 		end
-		local InternalApplyRobloxFilterAndTranslateResult, InternalApplyRobloxFilterAndTranslateResult2, InternalApplyRobloxFilterAndTranslateResult3 = p11.ChatService:InternalApplyRobloxFilterAndTranslate(InternalCreateMessageObjectResult.FromSpeaker, List, SendMessageObjToFiltersResult, PrivateChat)
+		local InternalApplyRobloxFilterAndTranslateResult, InternalApplyRobloxFilterAndTranslateResult2, InternalApplyRobloxFilterAndTranslateResult3 = p10.ChatService:InternalApplyRobloxFilterAndTranslate(InternalCreateMessageObjectResult.FromSpeaker, List, SendMessageObjToFiltersResult, PrivateChat)
 		
 		if InternalApplyRobloxFilterAndTranslateResult then
 			if InternalApplyRobloxFilterAndTranslateResult2 then
@@ -466,7 +473,7 @@ function Module.InternalPostMessage(p11, p12, Message, p13)
 			InternalCreateMessageObjectResult.MessageLength = 0
 		end
 	else
-		local InternalApplyRobloxFilterNewAPIResult, InternalApplyRobloxFilterNewAPIResult2, InternalApplyRobloxFilterNewAPIResult3 = p11.ChatService:InternalApplyRobloxFilterNewAPI(InternalCreateMessageObjectResult.FromSpeaker, SendMessageObjToFiltersResult, PrivateChat)
+		local InternalApplyRobloxFilterNewAPIResult, InternalApplyRobloxFilterNewAPIResult2, InternalApplyRobloxFilterNewAPIResult3 = p10.ChatService:InternalApplyRobloxFilterNewAPI(InternalCreateMessageObjectResult.FromSpeaker, SendMessageObjToFiltersResult, PrivateChat)
 		
 		if InternalApplyRobloxFilterNewAPIResult then
 			InternalCreateMessageObjectResult.FilterResult = InternalApplyRobloxFilterNewAPIResult3
@@ -481,57 +488,57 @@ function Module.InternalPostMessage(p11, p12, Message, p13)
 		end
 	end
 	InternalCreateMessageObjectResult.IsFiltered = true
-	p11:InternalAddMessageToHistoryLog(InternalCreateMessageObjectResult)
+	p10:InternalAddMessageToHistoryLog(InternalCreateMessageObjectResult)
 	
-	for _, name in pairs(Names) do
-		local Speaker = p11.Speakers[name]
+	for _, Name in pairs(Names) do
+		local Speaker1 = p10.Speakers[Name]
 		
-		if Speaker then
-			if Result3_1 and (v1 and (p12:GetPlayer() ~= nil and (Speaker:GetPlayer() ~= nil and p12:GetPlayer().LocaleId ~= Speaker:GetPlayer().LocaleId))) then
-				Speaker:InternalSendFilteredMessageWithTranslatedFilterResult(InternalCreateMessageObjectResult, p11.Name, v1)
+		if Speaker1 then
+			if Result3_1 and (v1 and (p11:GetPlayer() ~= nil and (Speaker1:GetPlayer() ~= nil and p11:GetPlayer().LocaleId ~= Speaker1:GetPlayer().LocaleId))) then
+				Speaker1:InternalSendFilteredMessageWithTranslatedFilterResult(InternalCreateMessageObjectResult, p10.Name, v1)
 			else
-				Speaker:InternalSendFilteredMessageWithFilterResult(InternalCreateMessageObjectResult, p11.Name)
+				Speaker1:InternalSendFilteredMessageWithFilterResult(InternalCreateMessageObjectResult, p10.Name)
 			end
 		end
 	end
-	local List = {}
+	local Names1 = {}
 	local Flag = nil
 	
-	for _, speaker2 in pairs(p11.Speakers) do
-		if not speaker2:IsSpeakerMuted(p12.Name) and p11:CanCommunicate(p12, speaker2) then
+	for _, Speaker2 in pairs(p10.Speakers) do
+		if not Speaker2:IsSpeakerMuted(p11.Name) and p10:CanCommunicate(p11, Speaker2) then
 			Flag = false
 			
-			for _, name1 in pairs(Names) do
-				if speaker2.Name == name1 then
+			for _, Name1 in pairs(Names) do
+				if Speaker2.Name == Name1 then
 					Flag = true
 					break
 				end
 			end
 			if not Flag then
-				table.insert(List, speaker2.Name)
+				table.insert(Names1, Speaker2.Name)
 			end
 		end
 	end
-	for _, value1 in pairs(List) do
-		local Speaker = p11.Speakers[value1]
+	for _, Value1 in pairs(Names1) do
+		local Speaker3 = p10.Speakers[Value1]
 		
-		if Speaker then
-			Speaker:InternalSendFilteredMessageWithFilterResult(InternalCreateMessageObjectResult, p11.Name)
+		if Speaker3 then
+			Speaker3:InternalSendFilteredMessageWithFilterResult(InternalCreateMessageObjectResult, p10.Name)
 		end
 	end
 	return InternalCreateMessageObjectResult
 end
 
-function Module.InternalAddSpeaker(p14, p15)
-	if p14.Speakers[p15.Name] then
-		warn("Speaker \"" .. p15.name .. "\" is already in the channel!")
+function Module1.InternalAddSpeaker(p13, p14)
+	if p13.Speakers[p14.Name] then
+		warn("Speaker \"" .. p14.name .. "\" is already in the channel!")
 		
 		return
 	end
-	p14.Speakers[p15.Name] = p15
+	p13.Speakers[p14.Name] = p14
 	local Success, Result = pcall(function()
-		-- upvalues: p14 (copy), p15 (copy)
-		p14.eSpeakerJoined:Fire(p15.Name)
+		-- upvalues: p13 (copy), p14 (copy)
+		p13.eSpeakerJoined:Fire(p14.Name)
 	end)
 	
 	if not Success and Result then
@@ -539,16 +546,16 @@ function Module.InternalAddSpeaker(p14, p15)
 	end
 end
 
-function Module.InternalRemoveSpeaker(p14, p15)
-	if not p14.Speakers[p15.Name] then
-		warn("Speaker \"" .. p15.name .. "\" is not in the channel!")
+function Module1.InternalRemoveSpeaker(p13, p14)
+	if not p13.Speakers[p14.Name] then
+		warn("Speaker \"" .. p14.name .. "\" is not in the channel!")
 		
 		return
 	end
-	p14.Speakers[p15.Name] = nil
+	p13.Speakers[p14.Name] = nil
 	local Success, Result = pcall(function()
-		-- upvalues: p14 (copy), p15 (copy)
-		p14.eSpeakerLeft:Fire(p15.Name)
+		-- upvalues: p13 (copy), p14 (copy)
+		p13.eSpeakerLeft:Fire(p14.Name)
 	end)
 	
 	if not Success and Result then
@@ -556,32 +563,32 @@ function Module.InternalRemoveSpeaker(p14, p15)
 	end
 end
 
-function Module.InternalRemoveExcessMessagesFromLog(p14)
+function Module1.InternalRemoveExcessMessagesFromLog(p13)
 	local RemoveFunction: (any, any) -> () = table.remove
-	while p14.MaxHistory < #p14.ChatHistory do
-		RemoveFunction(p14.ChatHistory, 1)
+	while p13.MaxHistory < #p13.ChatHistory do
+		RemoveFunction(p13.ChatHistory, 1)
 	end
 end
 
-function Module.InternalAddMessageToHistoryLog(p15, InternalCreateMessageObjectResult)
-	table.insert(p15.ChatHistory, InternalCreateMessageObjectResult)
-	p15:InternalRemoveExcessMessagesFromLog()
+function Module1.InternalAddMessageToHistoryLog(p14, InternalCreateMessageObjectResult)
+	table.insert(p14.ChatHistory, InternalCreateMessageObjectResult)
+	p14:InternalRemoveExcessMessagesFromLog()
 end
 
-function Module:GetMessageType(_, FromSpeaker)
+function Module1:GetMessageType(_, FromSpeaker)
 	-- upvalues: ChatConstantsModule (copy)
 	return if FromSpeaker == nil then ChatConstantsModule.MessageTypeSystem else ChatConstantsModule.MessageTypeDefault
 end
 
-function Module.InternalCreateMessageObject(p15, Text: string, FromSpeaker, IsFiltered, List)
+function Module1.InternalCreateMessageObject(p14, Text: string, FromSpeaker, IsFiltered, List)
 	-- upvalues: ChatSettingsModule (copy)
-	local MessageType = p15:GetMessageType(Text, FromSpeaker)
+	local MessageType = p14:GetMessageType(Text, FromSpeaker)
 	local UserId = -1
 	local NameForDisplay = nil
 	local Speaker = nil
 	
 	if FromSpeaker then
-		Speaker = p15.ChatService:GetSpeaker(FromSpeaker)
+		Speaker = p14.ChatService:GetSpeaker(FromSpeaker)
 		
 		if Speaker then
 			local Player = Speaker:GetPlayer()
@@ -597,12 +604,12 @@ function Module.InternalCreateMessageObject(p15, Text: string, FromSpeaker, IsFi
 			end
 		end
 	end
-	local config = {
-		ID = p15.ChatService:InternalGetUniqueMessageId(),
+	local Data = {
+		ID = p14.ChatService:InternalGetUniqueMessageId(),
 		FromSpeaker = FromSpeaker,
 		SpeakerDisplayName = NameForDisplay,
 		SpeakerUserId = UserId,
-		OriginalChannel = p15.Name,
+		OriginalChannel = p14.Name,
 		MessageLength = string.len(Text),
 		MessageLengthUtf8 = utf8.len(utf8.nfcnormalize(Text)),
 		MessageType = MessageType,
@@ -613,81 +620,81 @@ function Module.InternalCreateMessageObject(p15, Text: string, FromSpeaker, IsFi
 	}
 	
 	if Speaker then
-		for i, value in pairs(Speaker.ExtraData) do
-			config.ExtraData[i] = value
+		for i, Value in pairs(Speaker.ExtraData) do
+			Data.ExtraData[i] = Value
 		end
 	end
 	if List then
-		for i1, value1 in pairs(List) do
-			config.ExtraData[i1] = value1
+		for i1, Value1 in pairs(List) do
+			Data.ExtraData[i1] = Value1
 		end
 	end
-	return config
+	return Data
 end
 
-function Module.SetChannelNameColor(p16, ChannelNameColor)
-	p16.ChannelNameColor = ChannelNameColor
+function Module1.SetChannelNameColor(p15, ChannelNameColor)
+	p15.ChannelNameColor = ChannelNameColor
 	
-	for _, speaker in pairs(p16.Speakers) do
-		speaker:UpdateChannelNameColor(p16.Name, ChannelNameColor)
+	for _, Speaker in pairs(p15.Speakers) do
+		Speaker:UpdateChannelNameColor(p15.Name, ChannelNameColor)
 	end
 end
 
-function Module.GetWelcomeMessageForSpeaker(p17, p18)
-	if p17.GetWelcomeMessageFunction then
-		local WelcomeMessageFunction = p17.GetWelcomeMessageFunction(p18)
+function Module1.GetWelcomeMessageForSpeaker(p16, p17)
+	if p16.GetWelcomeMessageFunction then
+		local WelcomeMessageFunction = p16.GetWelcomeMessageFunction(p17)
 		
 		if WelcomeMessageFunction then
 			return WelcomeMessageFunction
 		end
 	end
-	return p17.WelcomeMessage
+	return p16.WelcomeMessage
 end
 
-function Module.RegisterGetWelcomeMessageFunction(p17, Callback)
+function Module1.RegisterGetWelcomeMessageFunction(p16, Callback)
 	if type(Callback) ~= "function" then
 		error("RegisterGetWelcomeMessageFunction must be called with a function.")
 	end
-	p17.GetWelcomeMessageFunction = Callback
+	p16.GetWelcomeMessageFunction = Callback
 end
 
-function Module.UnRegisterGetWelcomeMessageFunction(p17)
-	p17.GetWelcomeMessageFunction = nil
+function Module1.UnRegisterGetWelcomeMessageFunction(p16)
+	p16.GetWelcomeMessageFunction = nil
 end
 
-function ChatChannelModule.new(ChatService, Name, p17, ChannelNameColor)
-	-- upvalues: Module (copy), UtilModule (copy)
-	local self = setmetatable({}, Module)
-	self.ChatService = ChatService
-	self.Name = Name
-	self.WelcomeMessage = p17 or ""
-	self.GetWelcomeMessageFunction = nil
-	self.ChannelNameColor = ChannelNameColor
-	self.Joinable = true
-	self.Leavable = true
-	self.AutoJoin = false
-	self.Private = false
-	self.Speakers = {}
-	self.Mutes = {}
-	self.MaxHistory = 200
-	self.HistoryIndex = 0
-	self.ChatHistory = {}
-	self.FilterMessageFunctions = UtilModule:NewSortedFunctionContainer()
-	self.ProcessCommandsFunctions = UtilModule:NewSortedFunctionContainer()
-	self.eDestroyed = Instance.new("BindableEvent")
-	self.eMessagePosted = Instance.new("BindableEvent")
-	self.eSpeakerJoined = Instance.new("BindableEvent")
-	self.eSpeakerLeft = Instance.new("BindableEvent")
-	self.eSpeakerMuted = Instance.new("BindableEvent")
-	self.eSpeakerUnmuted = Instance.new("BindableEvent")
-	self.MessagePosted = self.eMessagePosted.Event
-	self.SpeakerJoined = self.eSpeakerJoined.Event
-	self.SpeakerLeft = self.eSpeakerLeft.Event
-	self.SpeakerMuted = self.eSpeakerMuted.Event
-	self.SpeakerUnmuted = self.eSpeakerUnmuted.Event
-	self.Destroyed = self.eDestroyed.Event
+function Module.new(ChatService, Name, p16, ChannelNameColor)
+	-- upvalues: Module1 (copy), UtilModule (copy)
+	local Meta = setmetatable({}, Module1)
+	Meta.ChatService = ChatService
+	Meta.Name = Name
+	Meta.WelcomeMessage = p16 or ""
+	Meta.GetWelcomeMessageFunction = nil
+	Meta.ChannelNameColor = ChannelNameColor
+	Meta.Joinable = true
+	Meta.Leavable = true
+	Meta.AutoJoin = false
+	Meta.Private = false
+	Meta.Speakers = {}
+	Meta.Mutes = {}
+	Meta.MaxHistory = 200
+	Meta.HistoryIndex = 0
+	Meta.ChatHistory = {}
+	Meta.FilterMessageFunctions = UtilModule:NewSortedFunctionContainer()
+	Meta.ProcessCommandsFunctions = UtilModule:NewSortedFunctionContainer()
+	Meta.eDestroyed = Instance.new("BindableEvent")
+	Meta.eMessagePosted = Instance.new("BindableEvent")
+	Meta.eSpeakerJoined = Instance.new("BindableEvent")
+	Meta.eSpeakerLeft = Instance.new("BindableEvent")
+	Meta.eSpeakerMuted = Instance.new("BindableEvent")
+	Meta.eSpeakerUnmuted = Instance.new("BindableEvent")
+	Meta.MessagePosted = Meta.eMessagePosted.Event
+	Meta.SpeakerJoined = Meta.eSpeakerJoined.Event
+	Meta.SpeakerLeft = Meta.eSpeakerLeft.Event
+	Meta.SpeakerMuted = Meta.eSpeakerMuted.Event
+	Meta.SpeakerUnmuted = Meta.eSpeakerUnmuted.Event
+	Meta.Destroyed = Meta.eDestroyed.Event
 	
-	return self
+	return Meta
 end
 
-return ChatChannelModule
+return Module

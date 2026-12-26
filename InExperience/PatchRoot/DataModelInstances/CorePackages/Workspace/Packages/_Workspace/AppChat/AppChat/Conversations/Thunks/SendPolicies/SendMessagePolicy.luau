@@ -1,20 +1,23 @@
-﻿local PromiseModule = require(script:FindFirstAncestor("AppChat").Parent.Promise)
-local SendMessagePolicyModule = {}
-SendMessagePolicyModule.__index = SendMessagePolicyModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
 
-function SendMessagePolicyModule:onBeforeSendingMessage(_) end
+local PromiseModule = require(script:FindFirstAncestor("AppChat").Parent.Promise)
+local Module = {}
+Module.__index = Module
 
-function SendMessagePolicyModule:sendMessage(_)
+function Module:onBeforeSendingMessage(_) end
+
+function Module:sendMessage(_)
 	-- upvalues: PromiseModule (copy)
 	return PromiseModule.reject("Not implemented")
 end
 
-function SendMessagePolicyModule:onSuccess(_, p1)
+function Module:onSuccess(_, p1)
 	return p1
 end
 
-function SendMessagePolicyModule:onFailure(_, p1)
+function Module:onFailure(_, p1)
 	return p1
 end
 
-return SendMessagePolicyModule
+return Module

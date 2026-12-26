@@ -1,4 +1,7 @@
-﻿local GraphQLServer = script:FindFirstAncestor("GraphQLServer")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local GraphQLServer = script:FindFirstAncestor("GraphQLServer")
 local UrlBuilder = require(GraphQLServer.Parent.UrlBuilder).UrlBuilder
 local UrlBase = require(GraphQLServer.Parent.UrlBuilder).UrlBase
 local _ = require(GraphQLServer.Parent.LuauPolyfill)
@@ -73,10 +76,10 @@ return {
 			end
 			local Features = {}
 			
-			for _, feature in v2.features do
+			for _, Feature in v2.features do
 				table.insert(Features, {
-					featureName = feature.featureName,
-					access = feature.access
+					featureName = Feature.featureName,
+					access = Feature.access
 				})
 			end
 			Callback1({ features = Features })
@@ -120,8 +123,6 @@ return {
 					recourses = v2.recourses,
 					shouldPrompt = v2.shouldPrompt
 				})
-				
-				return
 			else
 				Callback(GraphQLError.new("Failed to decode HTTP response as JSON for AMP Upsell Feature Access API"))
 			end

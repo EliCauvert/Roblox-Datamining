@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -30,11 +33,7 @@ end)
 
 return ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), MemoResult (copy), KeyboardActionModule (copy), View (copy)
-	return ReactModule.createElement(View, {
-		tag = "col align-y-top align-x-center size-full gap-xxsmall",
-		testId = "KeyboardGroup",
-		LayoutOrder = p1.group.layoutOrder
-	}, (ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval), MemoResult (upval), p1 (copy), KeyboardActionModule (upval)
 		local Elements = {}
 		table.insert(Elements, ReactModule.createElement(MemoResult, {
@@ -43,15 +42,21 @@ return ReactModule.memo(function(p1)
 			key = "groupTitle-" .. p1.group.id
 		}))
 		
-		for _, control in p1.controls do
-			if control.keyboardInput ~= nil then
+		for _, Control in p1.controls do
+			if Control.keyboardInput ~= nil then
 				table.insert(Elements, (ReactModule.createElement(KeyboardActionModule, {
-					control = control,
-					LayoutOrder = control.keyboardInput.layoutOrder,
-					key = control.label .. control.keyboardInput.layoutOrder
+					control = Control,
+					LayoutOrder = Control.keyboardInput.layoutOrder,
+					key = Control.label .. Control.keyboardInput.layoutOrder
 				})))
 			end
 		end
 		return Elements
-	end, { p1.controls, p1.group })))
+	end, { p1.controls, p1.group })
+	
+	return ReactModule.createElement(View, {
+		tag = "col align-y-top align-x-center size-full gap-xxsmall",
+		testId = "KeyboardGroup",
+		LayoutOrder = p1.group.layoutOrder
+	}, UseMemoResult)
 end)

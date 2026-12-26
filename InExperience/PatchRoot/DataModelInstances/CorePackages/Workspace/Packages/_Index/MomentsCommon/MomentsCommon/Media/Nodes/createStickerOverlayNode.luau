@@ -1,9 +1,13 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
+local SignalsReactModule = require(Parent.SignalsReact)
 local _ = require(Parent.MomentsTypes)
-local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
+local UseSignalStateFunction = SignalsReactModule.useSignalState
 local StickerOverlayModule = require(MomentsCommon.Components.StickerOverlay)
 local OverlayDisplayModule = require(MomentsCommon.Components.OverlayDisplay)
 local _ = require(MomentsCommon.Media.MediaTypes)
@@ -24,6 +28,7 @@ local function StickerOverlayLayer(p1)
 	end, { GetResolutionFunction })
 	local UseSignalStateResult = UseSignalStateFunction(p1.getItemSize)
 	local UseSignalStateResult1 = UseSignalStateFunction(UseMemoResult)
+	local UseSignalStateResult2 = UseSignalStateFunction(p1.getScaleType or Signal)
 	
 	return ReactModule.createElement(OverlayDisplayModule, {
 		draggable = false,
@@ -31,7 +36,7 @@ local function StickerOverlayLayer(p1)
 		overlayComponent = StickerOverlayModule,
 		itemResolution = if UseSignalStateResult1 == nil then UseSignalStateResult else UseSignalStateResult1,
 		itemSize = UseSignalStateResult,
-		scaleType = UseSignalStateFunction(p1.getScaleType or Signal),
+		scaleType = UseSignalStateResult2,
 		overlayEdits = { p1.overlay }
 	})
 end
@@ -64,12 +69,16 @@ return {
 			zIndex = p1.zIndex or Overlay.zIndex,
 			render = function(p2)
 				-- upvalues: GetFFlagMomentsStickerOverlayMediaRectModule (upval), ReactModule (upval), LegacyStickerOverlayLayer (upval), Overlay (copy), StickerOverlayLayer (upval)
-				return if GetFFlagMomentsStickerOverlayMediaRectModule() then ReactModule.createElement(StickerOverlayLayer, {
-					overlay = Overlay,
-					getItemSize = p2.getItemSize,
-					getResolution = p2.getResolution,
-					getScaleType = p2.getScaleType
-				}) else ReactModule.createElement(LegacyStickerOverlayLayer, { overlay = Overlay, getItemSize = p2.getItemSize })
+				if GetFFlagMomentsStickerOverlayMediaRectModule() then
+					return ReactModule.createElement(StickerOverlayLayer, {
+						overlay = Overlay,
+						getItemSize = p2.getItemSize,
+						getResolution = p2.getResolution,
+						getScaleType = p2.getScaleType
+					})
+				else
+					return ReactModule.createElement(LegacyStickerOverlayLayer, { overlay = Overlay, getItemSize = p2.getItemSize })
+				end
 			end,
 			dispose = function() end
 		}

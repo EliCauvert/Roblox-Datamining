@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local _ = require(script.Parent.types)
 
 return {
 	hasReasons = function(p1): boolean
@@ -13,8 +16,8 @@ return {
 		if Reasons == nil then
 			return not p2
 		end
-		for _, reason in Reasons do
-			if reason == "content_rating" then
+		for _, Reason in Reasons do
+			if Reason == "content_rating" then
 				if p3 then
 					return true
 				end
@@ -26,17 +29,17 @@ return {
 	end,
 	anyShowsDot = function(List, UniverseId, p4): boolean
 		local NoIsUniverseIdMatch = nil
-		for _, value in List do
-			local IsUniverseIdMatch = value.universeId == UniverseId
-			local Reasons = value.reasons
+		for _, Value in List do
+			local IsUniverseIdMatch = Value.universeId == UniverseId
+			local Reasons = Value.reasons
 			
 			if Reasons == nil then
 				NoIsUniverseIdMatch = not IsUniverseIdMatch
 			else
 				NoIsUniverseIdMatch = false
 				
-				for _, reason in Reasons do
-					if reason == "content_rating" then
+				for _, Reason in Reasons do
+					if Reason == "content_rating" then
 						if p4 then
 							NoIsUniverseIdMatch = true
 							break

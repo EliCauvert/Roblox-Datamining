@@ -1,4 +1,7 @@
-﻿local IAPExperience = script:FindFirstAncestor("IAPExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local IAPExperience = script:FindFirstAncestor("IAPExperience")
 local Parent = IAPExperience.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -13,13 +16,13 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local InputSize = FoundationModule.Enums.InputSize
 local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local PopoverSide = FoundationModule.Enums.PopoverSide
-local Config = if FFlagPurchasePromptVLOPUpsellMenuFocusNavigationModule then {
+local Map = if FFlagPurchasePromptVLOPUpsellMenuFocusNavigationModule then {
 	[Enum.KeyCode.ButtonB] = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
 } else nil
 
 return function(p1)
-	-- upvalues: FFlagPurchasePromptVLOPUpsellMenuFocusNavigationModule (copy), ReactModule (copy), FocusNavigationUtilsModule (copy), InputHandlersModule (copy), Config (copy), BuilderIconsModule (copy), Menu (copy), PopoverAlign (copy), PopoverSide (copy), InputSize (copy), IconButton (copy), ButtonVariant (copy)
+	-- upvalues: FFlagPurchasePromptVLOPUpsellMenuFocusNavigationModule (copy), ReactModule (copy), FocusNavigationUtilsModule (copy), InputHandlersModule (copy), Map (copy), BuilderIconsModule (copy), Menu (copy), PopoverAlign (copy), PopoverSide (copy), InputSize (copy), IconButton (copy), ButtonVariant (copy)
 	local UseFocusRootResult = nil
 	
 	if FFlagPurchasePromptVLOPUpsellMenuFocusNavigationModule then
@@ -28,7 +31,7 @@ return function(p1)
 			isAutoFocusRoot = true,
 			surfaceIdentifier = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.CentralOverlay,
 			isFocusable = p1.isOpen,
-			eventMap = Config,
+			eventMap = Map,
 			eventHandlers = ReactModule.useMemo(function()
 				-- upvalues: FocusNavigationUtilsModule (upval), InputHandlersModule (upval), OnDismissFunction (copy)
 				return {

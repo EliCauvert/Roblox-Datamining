@@ -1,10 +1,14 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
+
+local HttpService = game:GetService("HttpService")
 local LocalizationService = game:GetService("LocalizationService")
+local Parent = script:FindFirstAncestor("DataHydration").Parent
 local AcpProtocolModule = require(script.Parent.Acp.AcpProtocol)
-local Localization = require(script:FindFirstAncestor("DataHydration").Parent.RobloxAppLocales).Localization
+local Localization = require(Parent.RobloxAppLocales).Localization
 local ParseFrameModule = require(script.Parent.Acp.parseFrame)
 local _ = require(script.Parent.types)
-local config = {
+local Set = {
 	studio_ask_user = true,
 	ask_user = true,
 	present_plan = true,
@@ -19,14 +23,14 @@ local function extractRawFrame(p1)
 		return nil
 	end
 	local v1 = nil
-	for _, value in {
+	for _, Value in {
 		"frame",
 		"payload",
 		"message",
 		"data",
 		"body"
 	} do
-		v1 = p1[value]
+		v1 = p1[Value]
 		
 		if typeof(v1) == "string" and v1 ~= "" then
 			return v1
@@ -35,11 +39,11 @@ local function extractRawFrame(p1)
 	return nil
 end
 
-local function _(p2)
-	if typeof(p2) == "number" and p2 ~= 0 then
-		return p2
-	elseif typeof(p2) == "string" and p2 ~= "" then
-		local Number: number? = tonumber(p2)
+local function normalizeUniverseId(UniverseId) --[[ Line: 50 | Recovered 3 calls inlined by the compiler ]]
+	if typeof(UniverseId) == "number" and UniverseId ~= 0 then
+		return UniverseId
+	elseif typeof(UniverseId) == "string" and UniverseId ~= "" then
+		local Number: number? = tonumber(UniverseId)
 		
 		return if Number == nil or Number == 0 then nil else Number
 	else
@@ -47,32 +51,24 @@ local function _(p2)
 	end
 end
 
-local _ = function(p2)
+local function getUniverseId(p2)
+	-- upvalues: normalizeUniverseId (copy)
 	local UniverseId = p2.universeId
-	local UniverseId1 = nil
-	
-	if typeof(UniverseId) == "number" and UniverseId ~= 0 then
-		UniverseId1 = UniverseId
-	elseif typeof(UniverseId) == "string" and UniverseId ~= "" then
-		local Number: number? = tonumber(UniverseId)
-		UniverseId1 = if Number == nil or Number == 0 then nil else Number
-	else
-		UniverseId1 = nil
-	end
-	if UniverseId1 ~= nil then
-		return UniverseId1
+	local NormalizeUniverseIdResult = normalizeUniverseId(UniverseId)
+	if NormalizeUniverseIdResult ~= nil then
+		return NormalizeUniverseIdResult
 	end
 	local Roblox = p2._meta and p2._meta._roblox
 	
 	if typeof(Roblox) ~= "table" then
 		return nil
 	end
-	local UniverseId2 = Roblox.universeId
+	local UniverseId1 = Roblox.universeId
 	
-	if typeof(UniverseId2) == "number" and UniverseId2 ~= 0 then
-		return UniverseId2
-	elseif typeof(UniverseId2) == "string" and UniverseId2 ~= "" then
-		local Number: number? = tonumber(UniverseId2)
+	if typeof(UniverseId1) == "number" and UniverseId1 ~= 0 then
+		return UniverseId1
+	elseif typeof(UniverseId1) == "string" and UniverseId1 ~= "" then
+		local Number: number? = tonumber(UniverseId1)
 		
 		return if Number == nil or Number == 0 then nil else Number
 	else
@@ -80,39 +76,39 @@ local _ = function(p2)
 	end
 end
 
-local _ = function(Text: string): boolean
-	-- upvalues: config (copy)
-	return typeof(Text) == "string" and config[string.lower(Text)] == true
+local function valueLooksLikeLocalTool(Text: string): boolean --[[ Line: 74 | Recovered 6 calls inlined by the compiler ]]
+	-- upvalues: Set (copy)
+	return typeof(Text) == "string" and Set[string.lower(Text)] == true
 end
 
-local _ = function(p2): boolean
-	-- upvalues: config (copy)
+local function updateLooksLikeLocalTool(p2): boolean
+	-- upvalues: Set (copy), valueLooksLikeLocalTool (copy)
 	local Kind: string = p2.kind
 	
-	if typeof(Kind) ~= "string" or config[string.lower(Kind)] ~= true then
+	if typeof(Kind) ~= "string" or Set[string.lower(Kind)] ~= true then
 		local Title: string = p2.title
 		
-		if typeof(Title) ~= "string" or config[string.lower(Title)] ~= true then
+		if typeof(Title) ~= "string" or Set[string.lower(Title)] ~= true then
 			local RawInput = p2.rawInput
 			
 			if typeof(RawInput) ~= "table" then
 				return false
 			end
 			local Name: string = RawInput.name
-			local IsEntry: boolean = typeof(Name) == "string" and config[string.lower(Name)] == true
+			local ValueLooksLikeLocalToolResult: boolean = valueLooksLikeLocalTool(Name)
 			
-			if not IsEntry then
+			if not ValueLooksLikeLocalToolResult then
 				local ToolName: string = RawInput.toolName
-				IsEntry = typeof(ToolName) == "string" and config[string.lower(ToolName)] == true
+				ValueLooksLikeLocalToolResult = valueLooksLikeLocalTool(ToolName)
 			end
-			return IsEntry
+			return ValueLooksLikeLocalToolResult
 		end
 	end
 	return true
 end
 
 local function getSessionUpdate(p2)
-	-- upvalues: AcpProtocolModule (copy)
+	-- upvalues: AcpProtocolModule (copy), normalizeUniverseId (copy)
 	if p2.kind ~= "notification" then
 		return nil, nil, nil, nil
 	end
@@ -129,42 +125,25 @@ local function getSessionUpdate(p2)
 		return nil, nil, nil, nil
 	end
 	local UniverseId = Params.universeId
-	local UniverseId1 = nil
-	
-	if typeof(UniverseId) == "number" and UniverseId ~= 0 then
-		UniverseId1 = UniverseId
-	elseif typeof(UniverseId) == "string" and UniverseId ~= "" then
-		local Number: number? = tonumber(UniverseId)
-		UniverseId1 = if Number == nil or Number == 0 then nil else Number
-	else
-		UniverseId1 = nil
-	end
-	local UniverseId2 = nil
-	if UniverseId1 == nil then
+	local NormalizeUniverseIdResult = normalizeUniverseId(UniverseId)
+	local NormalizeUniverseIdResult1 = nil
+	if NormalizeUniverseIdResult == nil then
 		local Roblox = Params._meta and Params._meta._roblox
 		
 		if typeof(Roblox) == "table" then
-			local UniverseId3 = Roblox.universeId
-			
-			if typeof(UniverseId3) == "number" and UniverseId3 ~= 0 then
-				UniverseId2 = UniverseId3
-			elseif typeof(UniverseId3) == "string" and UniverseId3 ~= "" then
-				local Number: number? = tonumber(UniverseId3)
-				UniverseId2 = if Number == nil or Number == 0 then nil else Number
-			else
-				UniverseId2 = nil
-			end
+			local UniverseId1 = Roblox.universeId
+			NormalizeUniverseIdResult1 = normalizeUniverseId(UniverseId1)
 		else
-			UniverseId2 = nil
+			NormalizeUniverseIdResult1 = nil
 		end
 	else
-		UniverseId2 = UniverseId1
+		NormalizeUniverseIdResult1 = NormalizeUniverseIdResult
 	end
-	return Update, SessionId, UniverseId2, Params.pinForBuild == true
+	return Update, SessionId, NormalizeUniverseIdResult1, Params.pinForBuild == true
 end
 
 local function classifyFrame(p2)
-	-- upvalues: getSessionUpdate (copy), config (copy)
+	-- upvalues: getSessionUpdate (copy), Set (copy), valueLooksLikeLocalTool (copy)
 	local SessionUpdate, SessionUpdate2, SessionUpdate3, SessionUpdate4 = getSessionUpdate(p2)
 	
 	if SessionUpdate == nil or SessionUpdate2 == nil then
@@ -180,45 +159,52 @@ local function classifyFrame(p2)
 			universeId = SessionUpdate3
 		}
 	end
-	repeat
-		if SessionUpdate.sessionUpdate ~= "tool_call_update" then break end
+	if SessionUpdate.sessionUpdate == "tool_call_update" then
 		local Status = SessionUpdate.status
 		
-		if Status == "completed" or (Status == "failed" or Status == "cancelled") then break end
-		local Kind: string = SessionUpdate.kind
-		local Flag = nil
-		repeat
-			if typeof(Kind) ~= "string" or config[string.lower(Kind)] ~= true then
+		if Status ~= "completed" and (Status ~= "failed" and Status ~= "cancelled") then
+			local Kind: string = SessionUpdate.kind
+			local Flag = false
+			local Flag1 = nil
+			
+			if valueLooksLikeLocalTool(Kind) then
+				Flag = true
+			else
 				local Title: string = SessionUpdate.title
 				
-				if typeof(Title) ~= "string" or config[string.lower(Title)] ~= true then
+				if valueLooksLikeLocalTool(Title) then
+					Flag = true
+				else
 					local RawInput = SessionUpdate.rawInput
 					
 					if typeof(RawInput) == "table" then
 						local Name: string = RawInput.name
-						Flag = typeof(Name) == "string" and config[string.lower(Name)] == true
+						Flag1 = valueLooksLikeLocalTool(Name)
 						
-						if Flag then break end
-						local ToolName: string = RawInput.toolName
-						Flag = typeof(ToolName) == "string" and config[string.lower(ToolName)] == true
-						break
+						if not Flag1 then
+							local ToolName: string = RawInput.toolName
+							Flag1 = valueLooksLikeLocalTool(ToolName)
+						end
+					else
+						Flag1 = false
 					end
-					Flag = false
 				end
 			end
-			Flag = true
-			break
-		until true
-		if not Flag then break end
-		local ToolCallId = SessionUpdate.toolCallId
-		
-		return {
-			kind = "local_tool_call",
-			sessionId = SessionUpdate2,
-			universeId = SessionUpdate3,
-			toolCallId = if typeof(ToolCallId) == "string" and ToolCallId ~= "" then ToolCallId else nil
-		}
-	until true
+			if Flag then
+				Flag1 = true
+			end
+			if Flag1 then
+				local ToolCallId = SessionUpdate.toolCallId
+				
+				return {
+					kind = "local_tool_call",
+					sessionId = SessionUpdate2,
+					universeId = SessionUpdate3,
+					toolCallId = if typeof(ToolCallId) == "string" and ToolCallId ~= "" then ToolCallId else nil
+				}
+			end
+		end
+	end
 	return nil
 end
 
@@ -247,7 +233,7 @@ local function getToastCopy(p2)
 	}
 end
 
-local _ = function(p2)
+local function getActionEventParams(p2)
 	-- upvalues: HttpService (copy), getResumeDeepLink (copy)
 	return HttpService:JSONEncode({
 		sessionId = p2.sessionId,

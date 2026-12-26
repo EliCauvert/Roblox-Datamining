@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GameInfosRodux").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script:FindFirstAncestor("GameInfosRodux").Parent
 local AddGamesModule = require(script.Parent.AddGames)
 local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.DiscoveryTypes)
@@ -21,12 +24,12 @@ return {
 	key = "GameInfosKey",
 	reducer = function(p2, p3)
 		-- upvalues: AddGamesModule (copy), getMergedState (copy)
-		local P2 = p2 or {}
-		assert(P2, "")
+		local p4 = p2 or {}
+		assert(p4, "")
 		
 		if p3.type == AddGamesModule.name then
-			P2 = getMergedState(P2, p3.games)
+			p4 = getMergedState(p4, p3.games)
 		end
-		return P2
+		return p4
 	end
 }

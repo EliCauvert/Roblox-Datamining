@@ -1,21 +1,24 @@
-﻿local TelemetryService = game:GetService("TelemetryService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local TelemetryService = game:GetService("TelemetryService")
 local GuiService = game:GetService("GuiService")
 local RunService = game:GetService("RunService")
-local config = {
+local Config = {
 	eventName = "GlobalAutoFocusFailureCounter",
 	throttlingPercentage = 10000,
 	description = "Records the number of times we detect global autofocus failing. If focus is re-gained, this re-enables the app to increment the counter again.",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 6, 17 }
 }
-local config1 = {
+local Config1 = {
 	eventName = "GlobalAutoFocusRecoveryCounter",
 	throttlingPercentage = 10000,
 	description = "Records the number of times we detect global autofocus recovery. If focus is regained then and lost again, this re-enables the app to increment the counter again.",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 6, 17 }
 }
-local config2 = {
+local Config2 = {
 	eventName = "GlobalAutoFocusFailureEvent",
 	throttlingPercentage = 10000,
 	description = "Records data associated with global autofocus failing. If focus is re-gained, this re-enables the app to send another event.",
@@ -25,23 +28,23 @@ local config2 = {
 
 return {
 	sendAutoFocusFailureCounter = function(p1)
-		-- upvalues: TelemetryService (copy), config (copy)
-		TelemetryService:LogCounter(config, {
+		-- upvalues: TelemetryService (copy), Config (copy)
+		TelemetryService:LogCounter(Config, {
 			customFields = {
 				FailureReason = if #p1 == 0 then "NoFocusTargets" else "FocusingTargetFailed"
 			}
 		})
 	end,
 	sendAutoFocusRecoveryCounter = function()
-		-- upvalues: TelemetryService (copy), config1 (copy), RunService (copy)
-		TelemetryService:LogCounter(config1)
+		-- upvalues: TelemetryService (copy), Config1 (copy), RunService (copy)
+		TelemetryService:LogCounter(Config1)
 		
 		if RunService:IsStudio() then
 			warn("[GlobalFocusTelemetry] Global autofocus recovered")
 		end
 	end,
 	sendAutoFocusFailureEvent = function(Object, List, List1, List2, PrevRoute, CurrentRoute, OverlayType)
-		-- upvalues: GuiService (copy), TelemetryService (copy), config2 (copy), RunService (copy)
+		-- upvalues: GuiService (copy), TelemetryService (copy), Config2 (copy), RunService (copy)
 		local FullNames = {
 			SelectedCoreObject = if GuiService.SelectedCoreObject then GuiService.SelectedCoreObject:GetFullName() else "nil",
 			SelectedObject = if GuiService.SelectedObject then GuiService.SelectedObject:GetFullName() else "nil",
@@ -52,12 +55,12 @@ return {
 		}
 		
 		if List then
-			for i, value in List do
-				FullNames["PrevFocusTarget" .. i] = if value then value:GetFullName() else "nil"
+			for i, Value in List do
+				FullNames["PrevFocusTarget" .. i] = if Value then Value:GetFullName() else "nil"
 			end
 		end
-		for i1, value1 in List1 do
-			FullNames["FocusTarget" .. i1] = if value1 then value1:GetFullName() else "nil"
+		for i1, Value1 in List1 do
+			FullNames["FocusTarget" .. i1] = if Value1 then Value1:GetFullName() else "nil"
 		end
 		if List2.moderationOverlay then
 			FullNames.FocusPriority = "ModerationOverlay"
@@ -82,10 +85,10 @@ return {
 		elseif List2.headerView then
 			FullNames.FocusPriority = "HeaderView"
 		end
-		for Text, value2 in pairs(List2) do
-			FullNames["FocusSurface_" .. Text:gsub("^%l", string.upper)] = if value2 then value2:GetFullName() else "nil"
+		for Text, Value2 in pairs(List2) do
+			FullNames["FocusSurface_" .. Text:gsub("^%l", string.upper)] = if Value2 then Value2:GetFullName() else "nil"
 		end
-		TelemetryService:LogEvent(config2, {
+		TelemetryService:LogEvent(Config2, {
 			customFields = FullNames,
 			standardizedFields = {
 				Enum.TelemetryStandardizedField.AddSessionInfo,

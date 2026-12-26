@@ -1,7 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("ProfilePlatformCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script:FindFirstAncestor("ProfilePlatformCommon").Parent
+local InputUiModule = require(Parent.InputUi)
 local UseScreenSizeFunction = require(Parent.RobloxAppHooks).useScreenSize
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
-local GetSafeAreaSizeFunction = require(Parent.InputUi).getSafeAreaSize
+local GetSafeAreaSizeFunction = InputUiModule.getSafeAreaSize
 local UseNavBarSizeFunction = require(Parent.AppNavBar).useNavBarSize
 local FFlagProfilePlatformNewProfileHeader = require(Parent.SharedFlags).FFlagProfilePlatformNewProfileHeader
 

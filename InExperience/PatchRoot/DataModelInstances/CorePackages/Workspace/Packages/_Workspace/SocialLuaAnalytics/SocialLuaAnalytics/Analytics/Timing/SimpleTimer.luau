@@ -1,31 +1,34 @@
-﻿local LoggerModule = require(script.Parent.Parent.Logger)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
 
-local function _(p1, p2)
+local LoggerModule = require(script.Parent.Parent.Logger)
+
+local function v1(p1, p2) --[[ Line: 3 | Recovered 1 call inlined by the compiler ]]
 	return (p1.UnixTimestampMillis - p2.UnixTimestampMillis) / 1000
 end
 
 return function(p1)
-	-- upvalues: LoggerModule (copy)
-	local UnixTimestampMillisRatio = nil
+	-- upvalues: LoggerModule (copy), v1 (copy)
 	local ClockTime = nil
+	local ClockTime1 = nil
 	local v1 = nil
 	local DelayedThread = nil
 	local TimeoutThreshold = p1 and p1.timeoutThreshold or nil
 	local OnReachingThreshold = p1 and p1.onReachingThreshold or nil
 	
-	local function _()
-		-- upvalues: UnixTimestampMillisRatio (ref), ClockTime (ref)
-		return if UnixTimestampMillisRatio and ClockTime then ClockTime - UnixTimestampMillisRatio else -1
+	local function v8() --[[ Line: 33 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: ClockTime (ref), ClockTime1 (ref)
+		return if ClockTime and ClockTime1 then ClockTime1 - ClockTime else -1
 	end
 	
-	local _ = function()
+	local function v9() --[[ Line: 54 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: DelayedThread (ref)
 		if DelayedThread then
 			task.cancel(DelayedThread)
 		end
 	end
 	
-	local _ = function()
+	local function _()
 		-- upvalues: TimeoutThreshold (copy), OnReachingThreshold (copy), DelayedThread (ref)
 		if TimeoutThreshold and OnReachingThreshold then
 			DelayedThread = task.delay(TimeoutThreshold, function()
@@ -33,22 +36,20 @@ return function(p1)
 				DelayedThread = nil
 				OnReachingThreshold()
 			end)
-			
-			return
 		end
 	end
 	
 	return {
 		start = function(p2)
-			-- upvalues: UnixTimestampMillisRatio (ref), v1 (ref), TimeoutThreshold (copy), OnReachingThreshold (copy), DelayedThread (ref), LoggerModule (upval)
-			if UnixTimestampMillisRatio then
+			-- upvalues: ClockTime (ref), v1 (ref), TimeoutThreshold (copy), OnReachingThreshold (copy), DelayedThread (ref), LoggerModule (upval), v1 (upval)
+			if ClockTime then
 				LoggerModule:warning("Timer has been already started")
 			else
-				UnixTimestampMillisRatio = os.clock()
+				ClockTime = os.clock()
 				v1 = p2 or DateTime.now()
 				
 				if p2 then
-					UnixTimestampMillisRatio = (v1.UnixTimestampMillis - DateTime.now().UnixTimestampMillis) / 1000
+					ClockTime = v1(v1, DateTime.now())
 				end
 				if TimeoutThreshold then
 					if OnReachingThreshold then
@@ -60,7 +61,6 @@ return function(p1)
 						
 						return
 					end
-					return
 				end
 			end
 		end,
@@ -75,40 +75,35 @@ return function(p1)
 			end
 		end,
 		stop = function(): number
-			-- upvalues: DelayedThread (ref), UnixTimestampMillisRatio (ref), ClockTime (ref), LoggerModule (upval)
-			if DelayedThread then
-				task.cancel(DelayedThread)
-			end
-			if UnixTimestampMillisRatio and not ClockTime then
-				ClockTime = os.clock()
-			elseif UnixTimestampMillisRatio then
+			-- upvalues: DelayedThread (ref), ClockTime (ref), ClockTime1 (ref), LoggerModule (upval), v9 (copy), v8 (copy)
+			v9()
+			if ClockTime and not ClockTime1 then
+				ClockTime1 = os.clock()
+			elseif ClockTime then
 				LoggerModule:warning("Timer has been already stopped")
 			else
 				LoggerModule:warning("Timer has not been started yet")
 			end
-			return if UnixTimestampMillisRatio and ClockTime then ClockTime - UnixTimestampMillisRatio else -1
+			return v8()
 		end,
 		clear = function()
-			-- upvalues: UnixTimestampMillisRatio (ref), ClockTime (ref), DelayedThread (ref)
-			UnixTimestampMillisRatio = nil
+			-- upvalues: ClockTime (ref), ClockTime1 (ref), DelayedThread (ref), v9 (copy)
 			ClockTime = nil
-			
-			if DelayedThread then
-				task.cancel(DelayedThread)
-			end
+			ClockTime1 = nil
+			v9()
 		end,
 		getTime = function(): number
-			-- upvalues: UnixTimestampMillisRatio (ref), ClockTime (ref), LoggerModule (upval)
-			local ClockTime1: number? = nil
+			-- upvalues: ClockTime (ref), ClockTime1 (ref), LoggerModule (upval)
+			local ClockTime2: number? = nil
 			
-			if UnixTimestampMillisRatio and not ClockTime then
-				ClockTime1 = os.clock()
-			elseif UnixTimestampMillisRatio then
+			if ClockTime and not ClockTime1 then
+				ClockTime2 = os.clock()
+			elseif ClockTime then
 				LoggerModule:warning("Timer has been already stopped")
 			else
 				LoggerModule:warning("Timer has not been started yet")
 			end
-			return if UnixTimestampMillisRatio and ClockTime1 then ClockTime1 - UnixTimestampMillisRatio else -1
+			return if ClockTime and ClockTime2 then ClockTime2 - ClockTime else -1
 		end
 	}
 end

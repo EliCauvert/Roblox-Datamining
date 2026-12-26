@@ -1,4 +1,7 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.0ms ]]
+
+local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local ContextActionService = game:GetService("ContextActionService")
 local ReactModule = require(Parent.React)
@@ -10,23 +13,23 @@ local Default = require(Parent.ExternalContentSharingProtocol).ExternalContentSh
 local _ = require(script.Parent.VIPServerConfigurationView)
 local _ = require(PurchasePrompt.types)
 
-local function _(p1)
-	return (p1:match("^%s*(.-)%s*$"))
+local function trim(SearchText) --[[ Line: 44 | Recovered 2 calls inlined by the compiler ]]
+	return (SearchText:match("^%s*(.-)%s*$"))
 end
 
 local function getOtherPlayers(Players)
-	local List = {}
+	local LocalPlayers = {}
 	
-	for _, player in Players:GetPlayers() do
-		if player ~= Players.LocalPlayer then
-			table.insert(List, player)
+	for _, Player in Players:GetPlayers() do
+		if Player ~= Players.LocalPlayer then
+			table.insert(LocalPlayers, Player)
 		end
 	end
-	return List
+	return LocalPlayers
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), getOtherPlayers (copy), Default (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ContextActionService (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), getOtherPlayers (copy), Default (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ContextActionService (copy), trim (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		title = "Feature.PrivateServers.Heading.ConfigurePrivateServer",
 		serverName = "Feature.PrivateServers.Label.ServerName",
@@ -116,9 +119,9 @@ return function(p1)
 				-- upvalues: Player (copy)
 				local List1 = {}
 				
-				for _, value in List do
-					if value ~= Player then
-						table.insert(List1, value)
+				for _, Value in List do
+					if Value ~= Player then
+						table.insert(List1, Value)
 					end
 				end
 				return List1
@@ -131,15 +134,15 @@ return function(p1)
 			PlayerRemovingConnection:Disconnect()
 		end
 	end, { p1.players })
-	local SS = UseStateResult:match("^%s*(.-)%s*$")
-	local v1 = (utf8.len(SS) or 0) >= 3
+	local TrimResult = trim(UseStateResult)
+	local Enabled = (utf8.len(TrimResult) or 0) >= 3
 	ReactModule.useEffect(function()
-		-- upvalues: v1 (copy), UseStateResult2_4 (copy), p1 (copy), SS (copy)
-		if v1 then
+		-- upvalues: Enabled (copy), UseStateResult2_4 (copy), p1 (copy), TrimResult (copy)
+		if Enabled then
 			local Flag = true
 			local DelayedThread = task.delay(0.3, function()
-				-- upvalues: p1 (upval), SS (upval), Flag (ref), UseStateResult2_4 (upval)
-				p1.searchUsers(SS):andThen(function(Result)
+				-- upvalues: p1 (upval), TrimResult (upval), Flag (ref), UseStateResult2_4 (upval)
+				p1.searchUsers(TrimResult):andThen(function(Result)
 					-- upvalues: Flag (upval), UseStateResult2_4 (upval)
 					if Flag then
 						UseStateResult2_4(Result)
@@ -162,7 +165,7 @@ return function(p1)
 			
 			return nil
 		end
-	end, { SS, v1, p1.searchUsers })
+	end, { TrimResult, Enabled, p1.searchUsers })
 	local UseResult = ReactModule.useCallback(function(p2, p3)
 		-- upvalues: UseStateResult2_3 (copy)
 		UseStateResult2_3(function(Tbl)
@@ -202,20 +205,20 @@ return function(p1)
 	end, { UseStateResult11, UseStateResult4, UseResult })
 	local UserId = p1.players.LocalPlayer.UserId
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: v1 (copy), UseStateResult5 (copy), UserId (copy), UseStateResult4 (copy), UseResult (copy), UseStateResult2 (copy)
+		-- upvalues: Enabled (copy), UseStateResult5 (copy), UserId (copy), UseStateResult4 (copy), UseResult (copy), UseStateResult2 (copy)
 		local List = {}
 		
-		if not v1 then
+		if not Enabled then
 			return List
 		end
-		for _, value in UseStateResult5 do
-			if value.userId ~= UserId and UseStateResult4[value.userId] == nil then
+		for _, Value in UseStateResult5 do
+			if Value.userId ~= UserId and UseStateResult4[Value.userId] == nil then
 				table.insert(List, {
-					userId = value.userId,
-					displayName = value.displayName,
+					userId = Value.userId,
+					displayName = Value.displayName,
 					onSelected = function()
-						-- upvalues: UseResult (upval), value (copy), UseStateResult2 (upval)
-						UseResult(value.userId, value.displayName)
+						-- upvalues: UseResult (upval), Value (copy), UseStateResult2 (upval)
+						UseResult(Value.userId, Value.displayName)
 						UseStateResult2("")
 					end
 				})
@@ -223,7 +226,7 @@ return function(p1)
 		end
 		return List
 	end, {
-		v1,
+		Enabled,
 		UseStateResult5,
 		UseStateResult4,
 		UserId,
@@ -277,8 +280,6 @@ return function(p1)
 					UseStateResult2_9(true)
 				end
 			end)
-			
-			return
 		end
 	end, { p1.generateLink, p1.logEvent, UseBindingResult2_1 })
 	local UseResult2 = ReactModule.useCallback(function(Link)
@@ -321,12 +322,12 @@ return function(p1)
 		UseStateResult2_2(p2)
 	end, { p1.logEvent })
 	local UseResult5 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult2 (copy), UseStateResult2_8 (copy), UseStateResult2_9 (copy), UseBindingResult (copy), UseStateResult4 (copy), p1 (copy), UseStateResult3 (copy), UseRefResult3 (copy)
+		-- upvalues: UseRefResult2 (copy), UseStateResult2_8 (copy), UseStateResult2_9 (copy), UseBindingResult (copy), UseStateResult4 (copy), p1 (copy), UseStateResult3 (copy), UseRefResult3 (copy), trim (upval)
 		if UseRefResult2.current then return end
 		UseRefResult2.current = true
 		UseStateResult2_8(true)
 		UseStateResult2_9(false)
-		local SS = UseBindingResult:getValue():match("^%s*(.-)%s*$")
+		local TrimResult = trim(UseBindingResult:getValue())
 		local UsersToAdd = {}
 		
 		for i in UseStateResult4 do
@@ -340,7 +341,7 @@ return function(p1)
 			friends_allowed = UseStateResult3
 		})
 		p1.save({
-			name = if SS == "" or SS == p1.defaultServerName then nil else SS,
+			name = if TrimResult == "" or TrimResult == p1.defaultServerName then nil else TrimResult,
 			friendsAllowed = UseStateResult3,
 			usersToAdd = UsersToAdd
 		}):andThen(function()

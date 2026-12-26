@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local HttpService = game:GetService("HttpService")
 local PromiseModule = require(Parent.Promise)
 local Url = require(Parent.UrlBuilder).UrlBuilder.new({
@@ -41,8 +44,8 @@ return function()
 				return
 			end
 			local Identifier = nil
-			for _, pageEntry in PageEntries do
-				local PageEntry = pageEntry.pageEntry or pageEntry.page_entry
+			for _, PageEntry1 in PageEntries do
+				local PageEntry = PageEntry1.pageEntry or PageEntry1.page_entry
 				
 				if (PageEntry and (PageEntry.robloxComponent or PageEntry.roblox_component)) == "ProfileCompletionCardCarousel" then
 					Identifier = PageEntry.identifier

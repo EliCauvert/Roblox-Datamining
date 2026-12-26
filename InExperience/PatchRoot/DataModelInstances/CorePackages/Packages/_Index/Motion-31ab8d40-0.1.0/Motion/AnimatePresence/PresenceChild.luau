@@ -1,8 +1,11 @@
-﻿local ReactModule = require(script.Parent.Parent.Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local ReactModule = require(script.Parent.Parent.Parent.React)
 local UseIdFallbackFunction = require(script.Parent.utils).useIdFallback
 local PresenceContextModule = require(script.Parent.PresenceContext)
 
-local function _()
+local function newChildrenMap()
 	return {}
 end
 
@@ -20,18 +23,20 @@ return function(p1)
 	local Children = p1.children
 	local IsPresent = p1.isPresent
 	local OnExitCompleteFunction = p1.onExitComplete
+	local PassThroughData = p1.passThroughData
+	local PresenceId = p1.presenceId
 	local Current = ReactModule.useRef({}).current
-	local config = {
-		id = p1.presenceId or UseIdFallbackFunction(),
+	local Data = {
+		id = PresenceId or UseIdFallbackFunction(),
 		isPresent = IsPresent ~= false,
-		passThroughData = p1.passThroughData,
+		passThroughData = PassThroughData,
 		onExitComplete = function(Key)
 			-- upvalues: Current (copy), OnExitCompleteFunction (copy)
 			Current[Key] = true
 			local Flag = true
 			
-			for _, value in pairs(Current) do
-				if not value then
+			for _, Value in pairs(Current) do
+				if not Value then
 					Flag = false
 					break
 				end
@@ -47,5 +52,5 @@ return function(p1)
 			Current[i] = false
 		end
 	end
-	return ReactModule.createElement(PresenceContextModule.Provider, { value = config }, Children)
+	return ReactModule.createElement(PresenceContextModule.Provider, { value = Data }, Children)
 end

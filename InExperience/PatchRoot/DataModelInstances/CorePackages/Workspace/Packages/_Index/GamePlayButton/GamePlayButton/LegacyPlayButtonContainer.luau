@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GamePlayButton").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
+
+local Parent = script:FindFirstAncestor("GamePlayButton").Parent
 local CryoModule = require(Parent.Cryo)
 local TModule = require(Parent.t)
 local GamesProductInfoReducer = require(Parent.GameProductInfoRodux).GamesProductInfoReducer
@@ -85,8 +88,6 @@ function PlayButtonContainer.init(p1)
 		-- upvalues: p1 (copy)
 		if p1.isMounted then
 			p1.props.onPlayButtonCallback(p1.props.playButtonState)
-			
-			return
 		end
 	end
 	
@@ -94,8 +95,6 @@ function PlayButtonContainer.init(p1)
 		-- upvalues: p1 (copy)
 		if p1.isMounted then
 			p1.props.onPlayButtonCallback(p1.props.secondaryPlayButtonState)
-			
-			return
 		end
 	end
 	
@@ -103,8 +102,6 @@ function PlayButtonContainer.init(p1)
 		-- upvalues: p1 (copy)
 		if p1.isMounted then
 			p1.props.onPlaySquadButtonCallback(p2)
-			
-			return
 		end
 	end else nil
 end
@@ -242,10 +239,12 @@ end)(function(p1)
 			SecondaryPlayButtonState = nil
 		end
 	end
-	return RoactModule.createElement(PlayButtonContainer, (CryoModule.Dictionary.join(p1, {
+	local JoinResult = CryoModule.Dictionary.join(p1, {
 		onPlayButtonCallback = PlayButton,
 		onPlaySquadButtonCallback = OnPlaySquadButtonCallback,
 		playButtonState = PlayButtonState,
 		secondaryPlayButtonState = SecondaryPlayButtonState
-	})))
+	})
+	
+	return RoactModule.createElement(PlayButtonContainer, JoinResult)
 end))

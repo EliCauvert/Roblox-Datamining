@@ -1,23 +1,20 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(script:FindFirstAncestor("DictationCore").Parent.React)
 
-local function _(Input): boolean
+local function isPointerInput(Input): boolean --[[ Line: 22 | Recovered 1 call inlined by the compiler ]]
 	return Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch
 end
 
-local _ = function(Input): boolean
+local function isGamepadActivation(Input): boolean --[[ Line: 26 | Recovered 1 call inlined by the compiler ]]
 	return Input.KeyCode == Enum.KeyCode.ButtonA
 end
 
-local _ = function(Input): boolean
-	-- upvalues: UserInputService (copy)
-	if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
-		return true
-	elseif UserInputService.GamepadEnabled and Input.KeyCode == Enum.KeyCode.ButtonA then
-		return true
-	else
-		return false
-	end
+local function isGestureInput(Input): boolean
+	-- upvalues: UserInputService (copy), isPointerInput (copy), isGamepadActivation (copy)
+	return isPointerInput(Input) or (UserInputService.GamepadEnabled and isGamepadActivation(Input) or false)
 end
 
 return function(p1)
@@ -52,57 +49,32 @@ return function(p1)
 	end, { OnTapFunction })
 	local UseResult1 = ReactModule.useCallback(function(_, Input)
 		-- upvalues: OnLongPressFunction (copy), UserInputService (upval), UseRefResult (copy), UseRefResult1 (copy), ThresholdSeconds (copy)
-		if OnLongPressFunction ~= nil then
-			local Flag = nil
-			if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
-				Flag = true
-			elseif UserInputService.GamepadEnabled and Input.KeyCode == Enum.KeyCode.ButtonA then
-				Flag = true
-			else
-				Flag = false
-			end
-			if Flag then
-				local Current = UseRefResult.current
-				
-				if Current ~= nil then
-					pcall(task.cancel, Current)
-					UseRefResult.current = nil
-				end
-				UseRefResult1.current = false
-				UseRefResult.current = task.delay(ThresholdSeconds, function()
-					-- upvalues: UseRefResult (upval), UseRefResult1 (upval), OnLongPressFunction (upval)
-					UseRefResult.current = nil
-					UseRefResult1.current = true
-					
-					if OnLongPressFunction ~= nil then
-						OnLongPressFunction()
-					end
-				end)
-				
-				return
-			end
+		if OnLongPressFunction == nil or Input.UserInputType ~= Enum.UserInputType.MouseButton1 and Input.UserInputType ~= Enum.UserInputType.Touch and ((not UserInputService.GamepadEnabled or Input.KeyCode ~= Enum.KeyCode.ButtonA) and true) then return end
+		local Current = UseRefResult.current
+		
+		if Current ~= nil then
+			pcall(task.cancel, Current)
+			UseRefResult.current = nil
 		end
+		UseRefResult1.current = false
+		UseRefResult.current = task.delay(ThresholdSeconds, function()
+			-- upvalues: UseRefResult (upval), UseRefResult1 (upval), OnLongPressFunction (upval)
+			UseRefResult.current = nil
+			UseRefResult1.current = true
+			
+			if OnLongPressFunction ~= nil then
+				OnLongPressFunction()
+			end
+		end)
 	end, { OnLongPressFunction, ThresholdSeconds })
 	local UseResult2 = ReactModule.useCallback(function(_, Input)
 		-- upvalues: OnLongPressFunction (copy), UserInputService (upval), UseRefResult (copy)
-		if OnLongPressFunction ~= nil then
-			local Flag = nil
-			if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
-				Flag = true
-			elseif UserInputService.GamepadEnabled and Input.KeyCode == Enum.KeyCode.ButtonA then
-				Flag = true
-			else
-				Flag = false
-			end
-			if Flag then
-				local Current = UseRefResult.current
-				
-				if Current ~= nil then
-					pcall(task.cancel, Current)
-					UseRefResult.current = nil
-				end
-				return
-			end
+		if OnLongPressFunction == nil or Input.UserInputType ~= Enum.UserInputType.MouseButton1 and Input.UserInputType ~= Enum.UserInputType.Touch and ((not UserInputService.GamepadEnabled or Input.KeyCode ~= Enum.KeyCode.ButtonA) and true) then return end
+		local Current = UseRefResult.current
+		
+		if Current ~= nil then
+			pcall(task.cancel, Current)
+			UseRefResult.current = nil
 		end
 	end, { OnLongPressFunction })
 	

@@ -1,7 +1,10 @@
-﻿local Lighting = game:GetService("Lighting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.5ms ]]
+
+local Lighting = game:GetService("Lighting")
 local ColorUtilityModule = require(script.Parent.ColorUtility)
 local VectorUtilityModule = require(script.Parent.VectorUtility)
-local LightUtilityModule = {
+local Module = {
 	AddLight = function(p1, p2)
 		local Part = Instance.new("Part")
 		Part.Anchored = true
@@ -21,16 +24,16 @@ local LightUtilityModule = {
 	end
 }
 
-function LightUtilityModule.AddLightsFromExtraParams(p1, p2): boolean
-	-- upvalues: ColorUtilityModule (copy), VectorUtilityModule (copy), LightUtilityModule (copy), Lighting (copy)
+function Module.AddLightsFromExtraParams(p1, Scale): boolean
+	-- upvalues: ColorUtilityModule (copy), VectorUtilityModule (copy), Module (copy), Lighting (copy)
 	local Flag = false
 	local PointLights = p1 and p1.pointLights
 	
 	if PointLights then
-		for i, pointLight in ipairs(PointLights) do
-			LightUtilityModule.AddLight({
-				color = ColorUtilityModule.Color3FromString(pointLight.color),
-				worldPos = p2 * VectorUtilityModule.Vector3FromJson(pointLight.pos)
+		for i, PointLight in ipairs(PointLights) do
+			Module.AddLight({
+				color = ColorUtilityModule.Color3FromString(PointLight.color),
+				worldPos = Scale * VectorUtilityModule.Vector3FromJson(PointLight.pos)
 			}, i)
 			Flag = true
 		end
@@ -50,17 +53,17 @@ function LightUtilityModule.AddLightsFromExtraParams(p1, p2): boolean
 	return Flag
 end
 
-function LightUtilityModule.AddDefaultPointLightRelativeTo(p3)
-	-- upvalues: LightUtilityModule (copy)
-	LightUtilityModule.AddLight({
+function Module.AddDefaultPointLightRelativeTo(Scale)
+	-- upvalues: Module (copy)
+	Module.AddLight({
 		color = Color3.new(1, 1, 1),
-		worldPos = p3 * vector.create(-5, 7, -5)
+		worldPos = Scale * Vector3.new(-5, 7, -5)
 	}, 0)
 end
 
-function LightUtilityModule.SetupSunlightWithJsonConfig(p3)
+function Module.SetupSunlightWithJsonConfig(p2)
 	-- upvalues: Lighting (copy)
-	local P5 = p3 or {
+	local p3 = p2 or {
 		brightness = "1",
 		ambient = "124,124,124",
 		colorShiftBottom = "108,94,66",
@@ -75,58 +78,58 @@ function LightUtilityModule.SetupSunlightWithJsonConfig(p3)
 		exposureCompensation = "0",
 		timeOfDay = "09:30:00"
 	}
-	Lighting.Brightness = P5.brightness and tonumber(P5.brightness) or 1
-	local v1 = P5.ambient and P5.ambient:split(",") or { "124", "124", "124" }
+	Lighting.Brightness = p3.brightness and tonumber(p3.brightness) or 1
+	local v1 = p3.ambient and p3.ambient:split(",") or { "124", "124", "124" }
 	Lighting.Ambient = Color3.fromRGB(tonumber(v1[1]), tonumber(v1[2]), (tonumber(v1[3])))
-	local v2 = P5.colorShiftBottom and P5.colorShiftBottom:split(",") or { "108", "94", "66" }
-	local v3 = P5.colorShiftTop and P5.colorShiftTop:split(",") or { "94", "100", "172" }
+	local v2 = p3.colorShiftBottom and p3.colorShiftBottom:split(",") or { "108", "94", "66" }
+	local v3 = p3.colorShiftTop and p3.colorShiftTop:split(",") or { "94", "100", "172" }
 	Lighting.ColorShift_Bottom = Color3.fromRGB(tonumber(v2[1]), tonumber(v2[2]), (tonumber(v2[3])))
 	Lighting.ColorShift_Top = Color3.fromRGB(tonumber(v3[1]), tonumber(v3[2]), (tonumber(v3[3])))
-	Lighting.EnvironmentDiffuseScale = P5.environmentDiffuseScale and tonumber(P5.environmentDiffuseScale) or 0
-	Lighting.EnvironmentSpecularScale = P5.environmentSpecularScale and tonumber(P5.environmentSpecularScale) or 1
-	Lighting.GlobalShadows = if P5.globalShadows then P5.globalShadows == "true" else false
-	Lighting.ShadowSoftness = P5.shadowSoftness and tonumber(P5.shadowSoftness) or 0
-	local v4 = P5.outdoorAmbient and P5.outdoorAmbient:split(",") or { "0", "0", "0" }
+	Lighting.EnvironmentDiffuseScale = p3.environmentDiffuseScale and tonumber(p3.environmentDiffuseScale) or 0
+	Lighting.EnvironmentSpecularScale = p3.environmentSpecularScale and tonumber(p3.environmentSpecularScale) or 1
+	Lighting.GlobalShadows = if p3.globalShadows then p3.globalShadows == "true" else false
+	Lighting.ShadowSoftness = p3.shadowSoftness and tonumber(p3.shadowSoftness) or 0
+	local v4 = p3.outdoorAmbient and p3.outdoorAmbient:split(",") or { "0", "0", "0" }
 	Lighting.OutdoorAmbient = Color3.fromRGB(tonumber(v4[1]), tonumber(v4[2]), (tonumber(v4[3])))
-	Lighting.ClockTime = P5.clockTime and tonumber(P5.clockTime) or 9.5
-	Lighting.GeographicLatitude = P5.geographicLatitude and tonumber(P5.geographicLatitude) or 330
-	Lighting.ExposureCompensation = P5.exposureCompensation and tonumber(P5.exposureCompensation) or 0
-	Lighting.TimeOfDay = P5.timeOfDay or "09:30:00"
+	Lighting.ClockTime = p3.clockTime and tonumber(p3.clockTime) or 9.5
+	Lighting.GeographicLatitude = p3.geographicLatitude and tonumber(p3.geographicLatitude) or 330
+	Lighting.ExposureCompensation = p3.exposureCompensation and tonumber(p3.exposureCompensation) or 0
+	Lighting.TimeOfDay = p3.timeOfDay or "09:30:00"
 end
 
-function LightUtilityModule.SetupSceneLight(p3, p4)
-	local P6 = p3 or {}
-	local LightType = P6.lightType or "SpotLight"
-	local P7 = p4 or LightType
+function Module.SetupSceneLight(p2, p3)
+	local p4 = p2 or {}
+	local LightType = p4.lightType or "SpotLight"
+	local p5 = p3 or LightType
 	local Part = Instance.new("Part")
 	Part.Anchored = true
 	Part.Transparency = 1
-	Part.Size = P6.partSize or vector.create(4, 1, 2)
-	Part.Shape = P6.partType or Enum.PartType.Block
-	Part.Name = "ThumbnailLightAnchor_" .. tostring(P7)
+	Part.Size = p4.partSize or Vector3.new(4, 1, 2)
+	Part.Shape = p4.partType or Enum.PartType.Block
+	Part.Name = "ThumbnailLightAnchor_" .. tostring(p5)
 	Part.Parent = workspace
 	local NewInstance = Instance.new(LightType)
-	NewInstance.Enabled = P6.enabled == nil or P6.enabled
-	NewInstance.Color = P6.color or Color3.fromRGB(255, 255, 255)
-	NewInstance.Brightness = P6.brightness or 10
-	NewInstance.Range = P6.range or 12
-	NewInstance.Angle = P6.angle or 30
-	NewInstance.Shadows = P6.shadows == nil or P6.shadows
-	NewInstance.Name = tostring(P7)
+	NewInstance.Enabled = p4.enabled == nil or p4.enabled
+	NewInstance.Color = p4.color or Color3.fromRGB(255, 255, 255)
+	NewInstance.Brightness = p4.brightness or 10
+	NewInstance.Range = p4.range or 12
+	NewInstance.Angle = p4.angle or 30
+	NewInstance.Shadows = p4.shadows == nil or p4.shadows
+	NewInstance.Name = tostring(p5)
 	NewInstance.Parent = Part
-	Part.CFrame = P6.partCFrame
+	Part.CFrame = p4.partCFrame
 end
 
-function LightUtilityModule.SetupSpotLight(FillLight, p3)
-	-- upvalues: LightUtilityModule (copy)
+function Module.SetupSpotLight(FillLight, p2)
+	-- upvalues: Module (copy)
 	local FillLight1 = FillLight or {}
 	FillLight1.lightType = "SpotLight"
-	LightUtilityModule.SetupSceneLight(FillLight1, p3)
+	Module.SetupSceneLight(FillLight1, p2)
 end
 
-function LightUtilityModule.SetupSpotLightsIn3PointLighting(p3)
-	-- upvalues: LightUtilityModule (copy)
-	local P10 = p3 or {
+function Module.SetupSpotLightsIn3PointLighting(p2)
+	-- upvalues: Module (copy)
+	local p3 = p2 or {
 		keyLight = {
 			brightness = 11.2,
 			range = 12,
@@ -143,17 +146,17 @@ function LightUtilityModule.SetupSpotLightsIn3PointLighting(p3)
 		}
 	}
 	
-	if P10.keyLight then
-		LightUtilityModule.SetupSpotLight(P10.keyLight, "KeyLight")
+	if p3.keyLight then
+		Module.SetupSpotLight(p3.keyLight, "KeyLight")
 	end
-	if P10.fillLight then
-		LightUtilityModule.SetupSpotLight(P10.fillLight, "FillLight")
+	if p3.fillLight then
+		Module.SetupSpotLight(p3.fillLight, "FillLight")
 	end
 end
 
-function LightUtilityModule.SetupSpotLightsIn3PointLightingWithJsonConfig(p3)
-	-- upvalues: LightUtilityModule (copy)
-	local P11 = p3 or {
+function Module.SetupSpotLightsIn3PointLightingWithJsonConfig(p2)
+	-- upvalues: Module (copy)
+	local p3 = p2 or {
 		rotation = "105",
 		keyCFrame = "2.219,103.178,4.675,30,60,-90",
 		keyBrightness = "11.2",
@@ -166,32 +169,39 @@ function LightUtilityModule.SetupSpotLightsIn3PointLightingWithJsonConfig(p3)
 		fillAngle = "36",
 		fillColor = "255,255,255"
 	}
-	local _CFrame = CFrame.Angles(0, math.rad(P11.rotation and tonumber(P11.rotation) or 105), 0)
-	local v1 = P11.keyCFrame and P11.keyCFrame:split(",") or {
+	local _CFrame = CFrame.Angles(0, math.rad(p3.rotation and tonumber(p3.rotation) or 105), 0)
+	local v1 = p3.keyCFrame and p3.keyCFrame:split(",") or {
 		"2.219", "103.178", "4.675", "30", "60", "-90"
 	}
 	local WorldPoint = _CFrame:ToWorldSpace(CFrame.new(tonumber(v1[1]) or 0, tonumber(v1[2]) or 0, tonumber(v1[3]) or 0) * CFrame.Angles(math.rad(tonumber(v1[4]) or 0), math.rad(tonumber(v1[5]) or 0), (math.rad(tonumber(v1[6]) or 0))))
-	local v2 = P11.fillCFrame and P11.fillCFrame:split(",") or {
+	local v2 = p3.fillCFrame and p3.fillCFrame:split(",") or {
 		"3.554", "107.01", "-1.036", "-15", "90", "-90"
 	}
-	local v3 = P11.keyColor and P11.keyColor:split(",") or { "218", "196", "144" }
-	local v4 = P11.fillColor and P11.fillColor:split(",") or { "255", "255", "255" }
-	LightUtilityModule.SetupSpotLightsIn3PointLighting({
+	local WorldPoint1 = _CFrame:ToWorldSpace(CFrame.new(tonumber(v2[1]) or 0, tonumber(v2[2]) or 0, tonumber(v2[3]) or 0) * CFrame.Angles(math.rad(tonumber(v2[4]) or 0), math.rad(tonumber(v2[5]) or 0), (math.rad(tonumber(v2[6]) or 0))))
+	local Number: number = p3.keyBrightness and tonumber(p3.keyBrightness) or 11.2
+	local Number1: number = p3.keyRange and tonumber(p3.keyRange) or 12
+	local Number2: number = p3.keyAngle and tonumber(p3.keyAngle) or 54
+	local v3 = p3.keyColor and p3.keyColor:split(",") or { "218", "196", "144" }
+	local Number3: number = p3.fillBrightness and tonumber(p3.fillBrightness) or 1.6
+	local Number4: number = p3.fillRange and tonumber(p3.fillRange) or 12
+	local Number5: number = p3.fillAngle and tonumber(p3.fillAngle) or 36
+	local v4 = p3.fillColor and p3.fillColor:split(",") or { "255", "255", "255" }
+	Module.SetupSpotLightsIn3PointLighting({
 		keyLight = {
 			partCFrame = WorldPoint,
 			color = Color3.fromRGB(tonumber(v3[1]), tonumber(v3[2]), (tonumber(v3[3]))),
-			brightness = P11.keyBrightness and tonumber(P11.keyBrightness) or 11.2,
-			range = P11.keyRange and tonumber(P11.keyRange) or 12,
-			angle = P11.keyAngle and tonumber(P11.keyAngle) or 54
+			brightness = Number,
+			range = Number1,
+			angle = Number2
 		},
 		fillLight = {
-			partCFrame = _CFrame:ToWorldSpace(CFrame.new(tonumber(v2[1]) or 0, tonumber(v2[2]) or 0, tonumber(v2[3]) or 0) * CFrame.Angles(math.rad(tonumber(v2[4]) or 0), math.rad(tonumber(v2[5]) or 0), (math.rad(tonumber(v2[6]) or 0)))),
+			partCFrame = WorldPoint1,
 			color = Color3.fromRGB(tonumber(v4[1]), tonumber(v4[2]), (tonumber(v4[3]))),
-			brightness = P11.fillBrightness and tonumber(P11.fillBrightness) or 1.6,
-			range = P11.fillRange and tonumber(P11.fillRange) or 12,
-			angle = P11.fillAngle and tonumber(P11.fillAngle) or 36
+			brightness = Number3,
+			range = Number4,
+			angle = Number5
 		}
 	})
 end
 
-return LightUtilityModule
+return Module

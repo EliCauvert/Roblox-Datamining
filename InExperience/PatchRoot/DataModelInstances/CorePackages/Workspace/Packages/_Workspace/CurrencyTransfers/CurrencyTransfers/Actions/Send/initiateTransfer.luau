@@ -1,4 +1,7 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local SharedFlagsModule = require(CurrencyTransfers.Parent.SharedFlags)
 local GetFFlagCurrencyTransferUseBackendTransferLimitsModule = require(CurrencyTransfers.Flags.GetFFlagCurrencyTransferUseBackendTransferLimits)
 local FFlagCurrencyTransferNoFreeTransfersRemainingUpsellModule = require(CurrencyTransfers.Flags.FFlagCurrencyTransferNoFreeTransfersRemainingUpsell)
@@ -21,6 +24,7 @@ local LogRobuxTransferFlowEventModule = require(CurrencyTransfers.Utils.logRobux
 return function(p1)
 	-- upvalues: PromptStateModule (copy), SharedFlagsModule (copy), LogRobuxTransferFlowEventModule (copy), RobuxTransferFlowEventNameModule (copy), InitiateTransferRequestModule (copy), SetTransferPromptStateModule (copy), GetFFlagCurrencyTransferUseBackendTransferLimitsModule (copy), FFlagShowRemainingTransfersForNonPlusModule (copy), LogCurrencyTransferCounterModule (copy), CurrencyTransferTelemetryModule (copy), FFlagCurrencyTransferNoFreeTransfersRemainingUpsellModule (copy), FailureReasonModule (copy), HandleTransferBlockModule (copy), TransferRetryOriginModule (copy), HandleTransferErrorModule (copy)
 	local NetworkImpl = p1.getNetworkImpl()
+	local SetPromptStateFunction: (any) -> () = p1.setPromptState
 	local SetTransferRequestIdFunction = p1.setTransferRequestId
 	local SetRobuxBalanceAmountFunction = p1.setRobuxBalanceAmount
 	local SetBalanceReceivedFromApiFunction = p1.setBalanceReceivedFromApi
@@ -32,18 +36,18 @@ return function(p1)
 	local SetTransferBenefitSourceFunction = p1.setTransferBenefitSource
 	local SetNumFreeTransfersRemainingFunction = p1.setNumFreeTransfersRemaining
 	local RecipientUserId = p1.getRecipientUserId(false)
-	p1.setPromptState(PromptStateModule.TransferRequested)
+	SetPromptStateFunction(PromptStateModule.TransferRequested)
 	
 	if SharedFlagsModule.FFlagEnableRobuxTransferFlowEventIngest then
 		LogRobuxTransferFlowEventModule(p1, RobuxTransferFlowEventNameModule.initiate_attempted)
 	end
-	local config = { recipientId = RecipientUserId }
+	local Data = { recipientId = RecipientUserId }
 	local TransferOrigination = p1.getTransferOrigination()
 	
 	if TransferOrigination then
-		config.transferOrigination = TransferOrigination
+		Data.transferOrigination = TransferOrigination
 	end
-	InitiateTransferRequestModule(config, nil, NetworkImpl):andThen(function(Result)
+	InitiateTransferRequestModule(Data, nil, NetworkImpl):andThen(function(Result)
 		-- upvalues: SetTransferPromptStateModule (upval), p1 (copy), PromptStateModule (upval), SetTransferRequestIdFunction (copy), SetRobuxBalanceAmountFunction (copy), SetBalanceReceivedFromApiFunction (copy), SetUserRelationshipDetailFunction (copy), SetRecipientFunction (copy), SetSenderFunction (copy), GetFFlagCurrencyTransferUseBackendTransferLimitsModule (upval), SetMinimumTransferAmountFunction (copy), SetMaximumTransferAmountFunction (copy), FFlagShowRemainingTransfersForNonPlusModule (upval), SetTransferBenefitSourceFunction (copy), SetNumFreeTransfersRemainingFunction (copy), LogCurrencyTransferCounterModule (upval), CurrencyTransferTelemetryModule (upval), SharedFlagsModule (upval), LogRobuxTransferFlowEventModule (upval), RobuxTransferFlowEventNameModule (upval)
 		SetTransferPromptStateModule(p1, PromptStateModule.TransferStarted)
 		
@@ -90,8 +94,6 @@ return function(p1)
 		
 		if (Err.failureReason == FailureReasonModule.AmpRecourseAvailable or IsFailureReasonMatch) and (Err.ampRecourseActions and Err.ampFeatureCheck) then
 			HandleTransferBlockModule(p1, Err.ampRecourseActions, Err.ampFeatureCheck, TransferRetryOriginModule.InitiateTransfer, IsFailureReasonMatch)
-			
-			return
 		else
 			HandleTransferErrorModule(p1, Err)
 		end

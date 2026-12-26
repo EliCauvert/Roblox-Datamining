@@ -1,5 +1,8 @@
-﻿local _ = require(script:FindFirstAncestor("DataHydration").Parent.MomentsTypes)
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local _ = require(script:FindFirstAncestor("DataHydration").Parent.MomentsTypes)
+local Config = {
 	feedItemId = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
 	commentId = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
 	secondCommentId = "cccccccc-cccc-cccc-cccc-cccccccccccc",
@@ -9,7 +12,7 @@ local config = {
 	thumbsUpEmoteId = "ceaa4d10-c6e5-4dbe-97ef-9c2ee37f9a30",
 	unknownEmoteId = "b19f82d3-774b-45a3-a9f7-729d643d126e"
 }
-local config1 = {
+local Config1 = {
 	roblox = {
 		userId = "1",
 		username = "Roblox",
@@ -40,8 +43,8 @@ local config1 = {
 	unavailableAvatar = { userId = "999999999999999" },
 	malformedAvatar = { userId = "not-a-user-id" }
 }
-local config2 = {
-	AUTHORS = config1,
+local Data = {
+	AUTHORS = Config1,
 	ERRORS = {
 		TextFilterRejected = {
 			errorCode = "TextFilterRejected",
@@ -53,39 +56,39 @@ local config2 = {
 			message = "the viewer cannot react to comments"
 		}
 	},
-	REACTION_IDS = config,
+	REACTION_IDS = Config,
 	REACTIONS = {
 		empty = { userReaction = nil, counts = {} },
 		selectedThumbsUp = {
-			counts = { { count = 3, emoteId = config.thumbsUpEmoteId } },
-			userReaction = { emoteId = config.thumbsUpEmoteId }
+			counts = { { count = 3, emoteId = Config.thumbsUpEmoteId } },
+			userReaction = { emoteId = Config.thumbsUpEmoteId }
 		},
 		selectedUnknown = {
-			counts = { { count = 1, emoteId = config.unknownEmoteId } },
-			userReaction = { emoteId = config.unknownEmoteId }
+			counts = { { count = 1, emoteId = Config.unknownEmoteId } },
+			userReaction = { emoteId = Config.unknownEmoteId }
 		}
 	},
 	makeComment = function(List)
-		-- upvalues: config1 (copy)
-		local config = {
+		-- upvalues: Config1 (copy)
+		local Data = {
 			commentId = "c-1",
 			feedItemId = "feed-1",
 			status = "Active",
 			text = "This moment is fire",
 			createdAt = "2026-08-12T12:00:00Z",
 			isAuthoredByViewer = false,
-			author = config1.roblox
+			author = Config1.roblox
 		}
 		
 		if List then
-			for i, value in List do
-				config[i] = value
+			for i, Value in List do
+				Data[i] = Value
 			end
 		end
-		return config
+		return Data
 	end,
 	makeEnvelope = function(List)
-		local config = {
+		local Config = {
 			count = 25,
 			countIsCapped = false,
 			creatorEnabled = true,
@@ -94,14 +97,14 @@ local config2 = {
 		}
 		
 		if List then
-			for i, value in List do
-				config[i] = value
+			for i, Value in List do
+				Config[i] = Value
 			end
 		end
-		return config
+		return Config
 	end
 }
-local config3 = { count = 99, countIsCapped = true }
+local Config2 = { count = 99, countIsCapped = true }
 local CappedEnvelope = {
 	count = 25,
 	countIsCapped = false,
@@ -110,11 +113,11 @@ local CappedEnvelope = {
 	viewerCanWrite = true
 }
 
-if config3 then
-	for i, value in config3 do
-		CappedEnvelope[i] = value
+if Config2 then
+	for i, Value in Config2 do
+		CappedEnvelope[i] = Value
 	end
 end
-config2.cappedEnvelope = CappedEnvelope
+Data.cappedEnvelope = CappedEnvelope
 
-return config2
+return Data

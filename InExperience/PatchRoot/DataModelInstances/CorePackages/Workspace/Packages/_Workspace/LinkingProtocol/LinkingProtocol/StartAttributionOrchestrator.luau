@@ -1,8 +1,11 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent
 local _ = require(Parent.LinkingProtocolTypes)
 local AttributionTelemetryModule = require(Parent.AttributionTelemetry)
 local GetFFlagAdConsentSkipOptOutAuthPublishModule = require(Parent.Flags.getFFlagAdConsentSkipOptOutAuthPublish)
-local config = {
+local Set = {
 	AT = true,
 	BE = true,
 	BG = true,
@@ -37,51 +40,49 @@ local config = {
 	CH = true
 }
 
-local function _(Text: string): boolean
-	-- upvalues: config (copy)
-	return Text == nil or (string.match(Text, "^%a%a$") == nil or config[string.upper(Text)] == true)
+local function isSubjectToGdpr(Text: string): boolean --[[ Line: 87 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: Set (copy)
+	return Text == nil or (string.match(Text, "^%a%a$") == nil or Set[string.upper(Text)] == true)
 end
 
-local _ = function(Consented, Text: string)
-	-- upvalues: config (copy)
+local function toDmaConsent(Consented, Str: string)
+	-- upvalues: Set (copy), isSubjectToGdpr (copy)
 	return {
-		isSubjectToGdpr = Text == nil or (string.match(Text, "^%a%a$") == nil or config[string.upper(Text)] == true),
+		isSubjectToGdpr = isSubjectToGdpr(Str),
 		consented = Consented
 	}
 end
 
-local StartAttributionOrchestratorModule = {
-	computeDecision = function(Consented, Text: string)
-		-- upvalues: config (copy)
+local Module = {
+	computeDecision = function(Consented, Str: string)
+		-- upvalues: Set (copy), isSubjectToGdpr (copy)
 		return if Consented == nil then { applySharingFilter = true, dmaConsent = nil } else {
 			applySharingFilter = not Consented,
 			dmaConsent = {
-				isSubjectToGdpr = Text == nil or (string.match(Text, "^%a%a$") == nil or config[string.upper(Text)] == true),
+				isSubjectToGdpr = isSubjectToGdpr(Str),
 				consented = Consented
 			}
 		}
 	end
 }
 
-local _ = function(p1, Enabled): boolean
+local function shouldPublish(p1, Enabled): boolean
 	-- upvalues: GetFFlagAdConsentSkipOptOutAuthPublishModule (copy)
 	return not GetFFlagAdConsentSkipOptOutAuthPublishModule() or p1 ~= "Auth" or Enabled ~= false
 end
 
-local _ = function(p1): boolean
+local function isAwaitingConsent(p1): boolean
 	return p1 == nil
 end
 
-function StartAttributionOrchestratorModule.resolveAndPublish(p1, p2, Enabled, p3)
-	-- upvalues: GetFFlagAdConsentSkipOptOutAuthPublishModule (copy), StartAttributionOrchestratorModule (copy), AttributionTelemetryModule (copy)
+function Module.resolveAndPublish(p1, p2, Enabled, p3)
+	-- upvalues: GetFFlagAdConsentSkipOptOutAuthPublishModule (copy), Module (copy), AttributionTelemetryModule (copy)
 	if GetFFlagAdConsentSkipOptOutAuthPublishModule() and p2 == "Auth" and Enabled == false then return end
 	if Enabled ~= nil then
-		local Decision = StartAttributionOrchestratorModule.computeDecision(Enabled, p3)
+		local Decision = Module.computeDecision(Enabled, p3)
 		p1:adConsentResolved(Decision)
 		AttributionTelemetryModule.logDecisionPublished(p2, Decision.applySharingFilter)
-		
-		return
 	end
 end
 
-return StartAttributionOrchestratorModule
+return Module

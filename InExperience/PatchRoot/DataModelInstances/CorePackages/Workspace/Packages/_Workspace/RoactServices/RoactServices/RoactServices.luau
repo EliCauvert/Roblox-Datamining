@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Parent = script.Parent.Parent
 local RoactModule = require(Parent.Roact)
 local Immutable = require(Parent.AppCommonLib).Immutable
 local Symbol = require(Parent.AppCommonLib).Symbol
@@ -13,9 +16,9 @@ function ServiceProvider.init(p1, p2)
 		assert(p2.services, "Expected some services to connect, found none")
 		assert(type(p2.services) == "table", "Expected the provided services to be a map")
 		
-		for i, service in pairs(p2.services) do
+		for i, Service in pairs(p2.services) do
 			if type(i) == "table" then
-				i.set(Services, service)
+				i.set(Services, Service)
 			end
 		end
 	end
@@ -57,12 +60,12 @@ return {
 			
 			function ExtendResult:init(p5)
 				-- upvalues: p3 (upval), GetResults (copy)
-				for i, value in pairs(p3) do
+				for i, Value in pairs(p3) do
 					assert(type(i) == "string", string.format("serviceMap must be indexed by strings, not %s", (type(i))))
-					assert(type(value) == "table", "serviceMap must have a service created by createService()")
-					assert(type(value.get) == "function", "serviceMap must have a service created by createService()")
+					assert(type(Value) == "table", "serviceMap must have a service created by createService()")
+					assert(type(Value.get) == "function", "serviceMap must have a service created by createService()")
 					assert(p5.innerProps[i] == nil, "Naming conflict with prop : " .. i)
-					GetResults[i] = value.get(p5.services)
+					GetResults[i] = Value.get(p5.services)
 				end
 			end
 			

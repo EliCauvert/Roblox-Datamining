@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent.Parent
 local ThunkModule = require(Parent.Thunk)
 local ConstantsModule = require(Parent.Constants)
 local BundleInfoModule = require(Parent.Models.BundleInfo)
@@ -15,8 +18,6 @@ return function(p1, Asset)
 		if Asset == ConstantsModule.ItemType.Asset then
 			if State.assets[p1] then
 				p2:dispatch(SetAssetsModule({ (AssetInfoModule.fromPurchaseSuccess(p1)) }))
-				
-				return
 			end
 		elseif Asset == ConstantsModule.ItemType.Bundle and State.bundles[p1] then
 			p2:dispatch(SetBundlesModule({ (BundleInfoModule.fromPurchaseSuccess(p1)) }))

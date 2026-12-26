@@ -1,4 +1,7 @@
-﻿local DsaIllegalContentReporting = script:FindFirstAncestor("DsaIllegalContentReporting")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local DsaIllegalContentReporting = script:FindFirstAncestor("DsaIllegalContentReporting")
 local HttpService = game:GetService("HttpService")
 local GuiService = game:GetService("GuiService")
 local ConstantsModule = require(DsaIllegalContentReporting.Utility.Constants)
@@ -24,6 +27,32 @@ function DSAReportLink()
 		reportLinkText = "Feature.ReportAbuse.DSAIllegal.ReportLink",
 		readonlyLinkText = "Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody"
 	})
+	local Element = if IsUsePreferredInputResultMatch1 then ReactModule.createElement(StyledTextLabel, {
+		layoutOrder = 2,
+		lineHeight = 1,
+		fluidSizing = true,
+		richText = false,
+		size = UDim2.new(0, 500, 0, 60),
+		text = UseLocalizationResult.readonlyLinkText,
+		textXAlignment = Enum.TextXAlignment.Center,
+		textYAlignment = Enum.TextYAlignment.Center,
+		fontStyle = UseStyleResult.Font.Body,
+		colorStyle = UseStyleResult.Theme.TextEmphasis
+	}) else ReactModule.createElement(LinkButton, {
+		layoutOrder = 2,
+		fontStyle = if IsUsePreferredInputResultMatch then "CaptionBody" else "Footer",
+		size = UDim2.new(0, 100, 0, 20),
+		text = UseLocalizationResult.reportLinkText,
+		onActivated = function()
+			-- upvalues: HttpService (upval), ConstantsModule (upval), GuiService (upval)
+			GuiService:BroadcastNotification(HttpService:JSONEncode({
+				presentationStyle = nil,
+				visible = true,
+				title = ConstantsModule.HELP_PAGE_TITLE,
+				url = ConstantsModule.DSA_REPORT_LINK
+			}), 20)
+		end
+	})
 	
 	return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
 		Layout = ReactModule.createElement("UIListLayout", {
@@ -40,32 +69,7 @@ function DSAReportLink()
 			Position = UDim2.new(0, 0, 1, 0),
 			AnchorPoint = Vector2.new(0, 1)
 		}),
-		Link = if IsUsePreferredInputResultMatch1 then ReactModule.createElement(StyledTextLabel, {
-			layoutOrder = 2,
-			lineHeight = 1,
-			fluidSizing = true,
-			richText = false,
-			size = UDim2.new(0, 500, 0, 60),
-			text = UseLocalizationResult.readonlyLinkText,
-			textXAlignment = Enum.TextXAlignment.Center,
-			textYAlignment = Enum.TextYAlignment.Center,
-			fontStyle = UseStyleResult.Font.Body,
-			colorStyle = UseStyleResult.Theme.TextEmphasis
-		}) else ReactModule.createElement(LinkButton, {
-			layoutOrder = 2,
-			fontStyle = if IsUsePreferredInputResultMatch then "CaptionBody" else "Footer",
-			size = UDim2.new(0, 100, 0, 20),
-			text = UseLocalizationResult.reportLinkText,
-			onActivated = function()
-				-- upvalues: HttpService (upval), ConstantsModule (upval), GuiService (upval)
-				GuiService:BroadcastNotification(HttpService:JSONEncode({
-					presentationStyle = nil,
-					visible = true,
-					title = ConstantsModule.HELP_PAGE_TITLE,
-					url = ConstantsModule.DSA_REPORT_LINK
-				}), 20)
-			end
-		})
+		Link = Element
 	})
 end
 

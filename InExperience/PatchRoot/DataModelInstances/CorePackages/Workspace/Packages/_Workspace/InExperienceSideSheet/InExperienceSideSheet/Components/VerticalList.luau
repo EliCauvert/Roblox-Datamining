@@ -1,10 +1,14 @@
-﻿local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
 local Parent = InExperienceSideSheet.Parent
 local _ = require(Parent.Chrome)
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
-local View = require(Parent.Foundation).View
+local View = FoundationModule.View
 local VerticalItemModule = require(InExperienceSideSheet.Components.VerticalItem)
 local ConstantsModule = require(InExperienceSideSheet.Common.Constants)
 local GetDidSideSheetOpenWithPeoplePageModule = require(InExperienceSideSheet.Utils.getDidSideSheetOpenWithPeoplePage)
@@ -18,21 +22,22 @@ local FFlagSideSheetOpenPeoplePage = FlagsModule.FFlagSideSheetOpenPeoplePage
 
 return ReactModule.memo(function(p1)
 	-- upvalues: SignalsReactModule (copy), FFlagSideSheetOpenPeoplePage (copy), GetDidSideSheetOpenWithPeoplePageModule (copy), FFlagHidePeoplePageInviteFriends (copy), FFlagAddInviteFriendsIntegration (copy), FFlagKeepSideSheetOpenBesideMenu (copy), ConstantsModule (copy), ShouldShowInviteFriendsInSideSheetModule (copy), ReactModule (copy), VerticalItemModule (copy), View (copy)
-	local UseSignalStateResult = if FFlagSideSheetOpenPeoplePage then SignalsReactModule.useSignalState(GetDidSideSheetOpenWithPeoplePageModule) else false
+	local UseSignalStateResult = SignalsReactModule.useSignalState(p1.integrationsGetter)
+	local UseSignalStateResult1 = if FFlagSideSheetOpenPeoplePage then SignalsReactModule.useSignalState(GetDidSideSheetOpenWithPeoplePageModule) else false
 	local Inverted = not (FFlagHidePeoplePageInviteFriends and FFlagAddInviteFriendsIntegration)
 	local Elements = {}
 	local LayoutOrder = 0
 	
-	for _, value in SignalsReactModule.useSignalState(p1.integrationsGetter) do
-		if (not FFlagSideSheetOpenPeoplePage or not FFlagKeepSideSheetOpenBesideMenu or not Inverted or value.id ~= ConstantsModule.IntegrationIds.InviteFriends) and ShouldShowInviteFriendsInSideSheetModule(value.id, UseSignalStateResult, Inverted) then
+	for _, Value in UseSignalStateResult do
+		if (not FFlagSideSheetOpenPeoplePage or not FFlagKeepSideSheetOpenBesideMenu or not Inverted or Value.id ~= ConstantsModule.IntegrationIds.InviteFriends) and ShouldShowInviteFriendsInSideSheetModule(Value.id, UseSignalStateResult1, Inverted) then
 			LayoutOrder += 1
-			Elements[value.id] = ReactModule.createElement(VerticalItemModule, {
-				integrationId = if FFlagKeepSideSheetOpenBesideMenu then value.id else nil,
-				sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then value.integration.sideSheetOpenBehavior else nil,
-				label = value.integration.label,
+			Elements[Value.id] = ReactModule.createElement(VerticalItemModule, {
+				integrationId = if FFlagKeepSideSheetOpenBesideMenu then Value.id else nil,
+				sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then Value.integration.sideSheetOpenBehavior else nil,
+				label = Value.integration.label,
 				layoutOrder = LayoutOrder,
-				onActivated = value.activated,
-				icon = value.component,
+				onActivated = Value.activated,
+				icon = Value.component,
 				disableGamepadDirections = { left = true, right = not p1.allowRightFocusEscape },
 				firstIntegrationToFocusCallback = if LayoutOrder == 1 then p1.firstIntegrationToFocusCallback else nil
 			})

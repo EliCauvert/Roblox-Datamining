@@ -1,4 +1,7 @@
-﻿local LocalizationService = game:GetService("LocalizationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local LocalizationService = game:GetService("LocalizationService")
 local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local Parent = SduiSharedUtilities.Parent
 local SduiApiStorePostConfigModule = require(SduiSharedUtilities.SduiApiStorePostConfig)
@@ -14,7 +17,7 @@ local SduiLogger = SduiCoreSystemModule.SduiLogger
 local DisplayLocation = ServiceContractsProtoModule.apppageplatform.shared.display_location.DisplayLocation
 local TemplateApiMessages = ServiceContractsProtoModule.apppageplatform.templates.template_api_messages
 
-local function _(): string
+local function getTemplatesUrl(): string --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: UrlBuilderModule (copy)
 	return `{UrlBuilderModule.UrlBase.APIS}/landing-page-api/v1/templates`
 end
@@ -58,19 +61,19 @@ end
 
 local function resolveSurfaceKeys(SurfaceKeys)
 	-- upvalues: resolveSurfaceKey (copy), SduiLogger (copy), SduiErrors (copy)
-	local config = {
+	local Config = {
 		displayLocationNumbers = {},
 		uniqueDisplayLocationNumbers = {},
 		surfaceKeysByDisplayLocation = {}
 	}
 	
-	for _, surfaceKey in SurfaceKeys do
-		resolveSurfaceKey(surfaceKey, config)
+	for _, SurfaceKey in SurfaceKeys do
+		resolveSurfaceKey(SurfaceKey, Config)
 	end
-	if #config.displayLocationNumbers ~= 0 then
-		table.sort(config.displayLocationNumbers)
+	if #Config.displayLocationNumbers ~= 0 then
+		table.sort(Config.displayLocationNumbers)
 		
-		return config
+		return Config
 	end
 	if #SurfaceKeys == 0 then
 		SduiLogger.reportError(SduiErrors.SduiErrorType.CodeError, {
@@ -81,36 +84,36 @@ local function resolveSurfaceKeys(SurfaceKeys)
 	return nil
 end
 
-local _ = function(List)
-	local Buffer = table.create(#List)
+local function getDisplayLocationValues(DisplayLocationNumbers) --[[ Line: 110 | Recovered 1 call inlined by the compiler ]]
+	local Buffer = table.create(#DisplayLocationNumbers)
 	
-	for _, value in List do
-		table.insert(Buffer, (tostring(value)))
+	for _, DisplayLocationNumber in DisplayLocationNumbers do
+		table.insert(Buffer, (tostring(DisplayLocationNumber)))
 	end
 	return Buffer
 end
 
 local function buildCachedComponentMappings(DisplayLocationNumbers, SurfaceKeysByDisplayLocation)
 	-- upvalues: GetSduiTemplateStoreModule (copy), DisplayLocation (copy), TemplateApiMessages (copy)
-	local List = {}
+	local NewResults = {}
 	local SduiTemplateStoreModule = GetSduiTemplateStoreModule()
 	
-	for _, displayLocationNumber in DisplayLocationNumbers do
+	for _, DisplayLocationNumber in DisplayLocationNumbers do
 		local Roblox_component_to_template_id = {}
-		local SurfaceKeysByDisplayLocationEntry = SurfaceKeysByDisplayLocation[DisplayLocation.fromNumber(displayLocationNumber)] or {}
-		for _, value in SurfaceKeysByDisplayLocationEntry do
-			for i, value1 in SduiTemplateStoreModule.getCachedRobloxComponentToTemplateId(value) do
-				Roblox_component_to_template_id[i] = value1
+		
+		for _, Value in SurfaceKeysByDisplayLocation[DisplayLocation.fromNumber(DisplayLocationNumber)] or {} do
+			for i, Value1 in SduiTemplateStoreModule.getCachedRobloxComponentToTemplateId(Value) do
+				Roblox_component_to_template_id[i] = Value1
 			end
 		end
 		if next(Roblox_component_to_template_id) then
-			table.insert(List, TemplateApiMessages.DisplayLocationTemplateMapping.new({
-				display_location = displayLocationNumber,
+			table.insert(NewResults, TemplateApiMessages.DisplayLocationTemplateMapping.new({
+				display_location = DisplayLocationNumber,
 				roblox_component_to_template_id = Roblox_component_to_template_id
 			}))
 		end
 	end
-	return List
+	return NewResults
 end
 
 local function buildPostConfigWithRuntimeSupport(p2, Locale, Client_capabilities)
@@ -127,14 +130,14 @@ local function buildPostConfigWithRuntimeSupport(p2, Locale, Client_capabilities
 	}
 end
 
-local _ = function(p2)
+local function getDisplayLocationName(DisplayLocation1) --[[ Line: 190 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: DisplayLocation (copy)
-	if type(p2) == "number" then
-		local Success, Result = pcall(DisplayLocation.fromNumber, p2)
+	if type(DisplayLocation1) == "number" then
+		local Success, Result = pcall(DisplayLocation.fromNumber, DisplayLocation1)
 		
 		return if Success then Result else nil
 	else
-		return p2
+		return DisplayLocation1
 	end
 end
 
@@ -142,9 +145,9 @@ local function extractTemplates(p2)
 	local Templates = {}
 	
 	if p2.templates then
-		for i, template in p2.templates do
-			if template.template then
-				Templates[i] = template.template
+		for i, Template in p2.templates do
+			if Template.template then
+				Templates[i] = Template.template
 			end
 		end
 	end
@@ -153,7 +156,7 @@ end
 
 return {
 	createRequest = function(p3)
-		-- upvalues: resolveSurfaceKeys (copy), LocalizationService (copy), SduiCapabilities (copy), UrlBuilderModule (copy), buildPostConfigWithRuntimeSupport (copy), TemplateApiMessages (copy)
+		-- upvalues: resolveSurfaceKeys (copy), LocalizationService (copy), SduiCapabilities (copy), UrlBuilderModule (copy), buildPostConfigWithRuntimeSupport (copy), TemplateApiMessages (copy), getDisplayLocationValues (copy), getTemplatesUrl (copy)
 		local ResolveSurfaceKeysResult = resolveSurfaceKeys(p3.surfaceKeys)
 		
 		if ResolveSurfaceKeysResult == nil then
@@ -163,94 +166,73 @@ return {
 		local Copy = table.clone(SduiCapabilities.getEnabledCapabilities())
 		table.sort(Copy)
 		local ClientCapabilities = SduiCapabilities.buildClientCapabilities()
-		local config = {
-			url = `{UrlBuilderModule.UrlBase.APIS}/landing-page-api/v1/templates`
-		}
-		local v1 = "sdui-template-api:%*:%*:%*"
+		local Data = { url = getTemplatesUrl() }
+		local Str = "sdui-template-api:%*:%*:%*"
 		local ConcatFunction = table.concat
 		local DisplayLocationNumbers = ResolveSurfaceKeysResult.displayLocationNumbers
-		local Buffer = table.create(#DisplayLocationNumbers)
+		Data.cacheKey = Str:format(ConcatFunction(getDisplayLocationValues(DisplayLocationNumbers), ","), Locale, (table.concat(Copy, ",")))
+		Data.postConfig = buildPostConfigWithRuntimeSupport(ResolveSurfaceKeysResult, Locale, ClientCapabilities)
+		Data.responseProto = TemplateApiMessages.GetTemplatesResponse
+		Data.surfaceKeysByDisplayLocation = ResolveSurfaceKeysResult.surfaceKeysByDisplayLocation
 		
-		for _, displayLocationNumber in DisplayLocationNumbers do
-			table.insert(Buffer, (tostring(displayLocationNumber)))
-		end
-		config.cacheKey = v1:format(ConcatFunction(Buffer, ","), Locale, (table.concat(Copy, ",")))
-		config.postConfig = buildPostConfigWithRuntimeSupport(ResolveSurfaceKeysResult, Locale, ClientCapabilities)
-		config.responseProto = TemplateApiMessages.GetTemplatesResponse
-		config.surfaceKeysByDisplayLocation = ResolveSurfaceKeysResult.surfaceKeysByDisplayLocation
-		
-		return config
+		return Data
 	end,
-	parseResponseForSurface = function(p4, p5)
-		-- upvalues: SduiSurfaceToDisplayLocationModule (copy), extractTemplates (copy), DisplayLocation (copy), GetSduiTemplateStoreModule (copy)
-		local SduiSurfaceToDisplayLocationModuleEntry = SduiSurfaceToDisplayLocationModule[p5]
-		local ExtractTemplatesResult = extractTemplates(p4)
+	parseResponseForSurface = function(p3, p4)
+		-- upvalues: SduiSurfaceToDisplayLocationModule (copy), extractTemplates (copy), DisplayLocation (copy), GetSduiTemplateStoreModule (copy), getDisplayLocationName (copy)
+		local SduiSurfaceToDisplayLocationModuleEntry = SduiSurfaceToDisplayLocationModule[p4]
+		local ExtractTemplatesResult = extractTemplates(p3)
 		local RobloxComponentToTemplateId = {}
 		
-		if p4.component_mappings then
-			for _, componentMapping in p4.component_mappings do
-				local DisplayLocation1 = componentMapping.display_location
-				local Result1 = nil
-				
-				if type(DisplayLocation1) == "number" then
-					local Success, Result = pcall(DisplayLocation.fromNumber, DisplayLocation1)
-					Result1 = if Success then Result else nil
-				else
-					Result1 = DisplayLocation1
-				end
-				if Result1 == SduiSurfaceToDisplayLocationModuleEntry then
-					RobloxComponentToTemplateId = componentMapping.roblox_component_to_template_id
+		if p3.component_mappings then
+			for _, ComponentMapping in p3.component_mappings do
+				local DisplayLocation1 = ComponentMapping.display_location
+				local DisplayLocationName = getDisplayLocationName(DisplayLocation1)
+				if DisplayLocationName == SduiSurfaceToDisplayLocationModuleEntry then
+					RobloxComponentToTemplateId = ComponentMapping.roblox_component_to_template_id
 					break
 				end
 			end
 		end
-		local t = {}
+		local T = {}
 		local SduiTemplateStoreModule = GetSduiTemplateStoreModule()
 		
-		for i, value in RobloxComponentToTemplateId do
-			local ExtractTemplatesResultEntry = ExtractTemplatesResult[value] or SduiTemplateStoreModule.getTemplate(value)
+		for i, Value in RobloxComponentToTemplateId do
+			local ExtractTemplatesResultEntry = ExtractTemplatesResult[Value] or SduiTemplateStoreModule.getTemplate(Value)
 			
 			if ExtractTemplatesResultEntry then
-				t[i] = ExtractTemplatesResultEntry
+				T[i] = ExtractTemplatesResultEntry
 			end
 		end
-		return ExtractTemplatesResult, t, RobloxComponentToTemplateId
+		return ExtractTemplatesResult, T, RobloxComponentToTemplateId
 	end,
-	storeResponse = function(p6, p7)
-		-- upvalues: GetSduiTemplateStoreModule (copy), extractTemplates (copy), DisplayLocation (copy), SduiLogger (copy), SduiErrors (copy)
+	storeResponse = function(p5, p6)
+		-- upvalues: GetSduiTemplateStoreModule (copy), extractTemplates (copy), DisplayLocation (copy), SduiLogger (copy), SduiErrors (copy), getDisplayLocationName (copy)
 		local SduiTemplateStoreModule = GetSduiTemplateStoreModule()
-		SduiTemplateStoreModule.addTemplates((extractTemplates(p6)))
+		SduiTemplateStoreModule.addTemplates((extractTemplates(p5)))
 		
-		if p6.component_mappings then
-			for _, componentMapping in p6.component_mappings do
-				local DisplayLocation1 = componentMapping.display_location
-				local Result1 = nil
-				
-				if type(DisplayLocation1) == "number" then
-					local Success, Result = pcall(DisplayLocation.fromNumber, DisplayLocation1)
-					Result1 = if Success then Result else nil
-				else
-					Result1 = DisplayLocation1
-				end
-				if Result1 == nil then
-					local _, Value = next(p7.surfaceKeysByDisplayLocation)
+		if p5.component_mappings then
+			for _, ComponentMapping in p5.component_mappings do
+				local DisplayLocation1 = ComponentMapping.display_location
+				local DisplayLocationName = getDisplayLocationName(DisplayLocation1)
+				if DisplayLocationName == nil then
+					local _, Value = next(p6.surfaceKeysByDisplayLocation)
 					SduiLogger.reportError(SduiErrors.SduiErrorType.FailedToMapRobloxComponentToTemplate, {
-						name = tostring(componentMapping.display_location),
-						message = `Unknown DisplayLocation {componentMapping.display_location}`
+						name = tostring(ComponentMapping.display_location),
+						message = `Unknown DisplayLocation {ComponentMapping.display_location}`
 					}, if Value then Value[1] else "Unknown")
 				else
-					local SurfaceKeysByDisplayLocationEntry = p7.surfaceKeysByDisplayLocation[Result1]
+					local SurfaceKeysByDisplayLocationEntry = p6.surfaceKeysByDisplayLocation[DisplayLocationName]
 					
 					if SurfaceKeysByDisplayLocationEntry then
-						for _, value in SurfaceKeysByDisplayLocationEntry do
-							SduiTemplateStoreModule.recordSurfaceTemplates(value, componentMapping.roblox_component_to_template_id)
+						for _, Value1 in SurfaceKeysByDisplayLocationEntry do
+							SduiTemplateStoreModule.recordSurfaceTemplates(Value1, ComponentMapping.roblox_component_to_template_id)
 						end
 					end
 				end
 			end
 		end
-		SduiTemplateStoreModule.addLocalizedLiterals(p6.localized_literals or {})
+		SduiTemplateStoreModule.addLocalizedLiterals(p5.localized_literals or {})
 		
-		return p6
+		return p5
 	end
 }

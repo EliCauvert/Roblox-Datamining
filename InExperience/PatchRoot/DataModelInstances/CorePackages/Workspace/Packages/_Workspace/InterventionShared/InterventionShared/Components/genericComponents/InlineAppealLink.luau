@@ -1,4 +1,7 @@
-﻿local InterventionShared = script:FindFirstAncestor("InterventionShared")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local InterventionShared = script:FindFirstAncestor("InterventionShared")
 local Parent = InterventionShared.Parent
 local ReactModule = require(Parent.React)
 local ConstantsModule = require(InterventionShared.Utils.Constants)
@@ -12,20 +15,20 @@ local LinkElement = InlineLayoutModule.Components.InlineLayoutElements.LinkEleme
 local TextElement = InlineLayoutModule.Components.InlineLayoutElements.TextElement
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FFlagUFRSupportDisclaimerVariantModule = require(InterventionShared.Flags.FFlagUFRSupportDisclaimerVariant)
-local config = { name = "u", attributes = {} }
-local config1 = {
+local Config = { name = "u", attributes = {} }
+local Config1 = {
 	SendFeedback = "Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback",
 	SendAppeal = "Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal"
 }
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), FFlagUFRSupportDisclaimerVariantModule (copy), config1 (copy), ConstantsModule (copy), UseLocalizationFunction (copy), TextElement (copy), LinkElement (copy), config (copy), ReactModule (copy), View (copy), InlineLayout (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagUFRSupportDisclaimerVariantModule (copy), Config1 (copy), ConstantsModule (copy), UseLocalizationFunction (copy), TextElement (copy), LinkElement (copy), Config (copy), ReactModule (copy), View (copy), InlineLayout (copy)
 	local UseTokensResult = UseTokensFunction()
 	local BodyMedium = UseTokensResult.Typography.BodyMedium
 	local Default = UseTokensResult.Color.Content.Default
 	local A, A2, A3 = UseLocalizationFunction({
 		disclaimer = {
-			(if FFlagUFRSupportDisclaimerVariantModule and Frame.disclaimerVariant then config1[Frame.disclaimerVariant] else nil) or ConstantsModule.localizationKeys.DisclaimerText,
+			(if FFlagUFRSupportDisclaimerVariantModule and Frame.disclaimerVariant then Config1[Frame.disclaimerVariant] else nil) or ConstantsModule.localizationKeys.DisclaimerText,
 			startLink = "<a>",
 			endLink = "</a>"
 		}
@@ -36,7 +39,7 @@ return ReactModule.memo(function(Frame)
 			TextElement.new({
 				testId = "inline-appeal-link-action-text",
 				Text = A2,
-				EngineTags = { config },
+				EngineTags = { Config },
 				fontStyle = BodyMedium,
 				textStyle = Default
 			})

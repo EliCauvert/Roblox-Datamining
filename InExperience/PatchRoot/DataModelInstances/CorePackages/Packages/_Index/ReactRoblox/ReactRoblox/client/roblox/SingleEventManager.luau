@@ -1,9 +1,12 @@
-﻿local Console = require(script.Parent.Parent.Parent.Parent.Shared).console
-local SingleEventManager = {}
-SingleEventManager.__index = SingleEventManager
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
 
-function SingleEventManager.new(_instance)
-	-- upvalues: SingleEventManager (copy)
+local Console = require(script.Parent.Parent.Parent.Parent.Shared).console
+local Module = {}
+Module.__index = Module
+
+function Module.new(_instance)
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		_status = "Disabled",
 		_isResuming = false,
@@ -11,14 +14,14 @@ function SingleEventManager.new(_instance)
 		_connections = {},
 		_listeners = {},
 		_instance = _instance
-	}, SingleEventManager))
+	}, Module))
 end
 
-function SingleEventManager:connectEvent(p1, p2)
+function Module:connectEvent(p1, p2)
 	self:_connect(p1, self._instance[p1], p2)
 end
 
-function SingleEventManager:connectPropertyChange(Text, p1)
+function Module:connectPropertyChange(Text, p1)
 	local Success, Result = pcall(self._instance.GetPropertyChangedSignal, self._instance, Text)
 	
 	if not Success then
@@ -27,15 +30,13 @@ function SingleEventManager:connectPropertyChange(Text, p1)
 	self:_connect("Change." .. Text, Result, p1)
 end
 
-function SingleEventManager:_connect(p1, Signal, p2)
+function Module:_connect(p1, Signal, p2)
 	if p2 == nil then
 		if self._connections[p1] ~= nil then
 			self._connections[p1]:Disconnect()
 			self._connections[p1] = nil
 		end
 		self._listeners[p1] = nil
-		
-		return
 	else
 		if self._connections[p1] == nil then
 			self._connections[p1] = Signal:Connect(function(...)
@@ -54,28 +55,25 @@ function SingleEventManager:_connect(p1, Signal, p2)
 	end
 end
 
-function SingleEventManager:suspend()
+function Module:suspend()
 	self._status = "Suspended"
 end
 
-function SingleEventManager:resume()
+function Module:resume()
 	-- upvalues: Console (copy)
 	if self._isResuming then return end
 	self._isResuming = true
 	
-	for _, value in self._suspendedEventQueue do
-		local Listener = self._listeners[value[1]]
-		local v1: number = value[2]
-		local NoListener = Listener == nil
-		local Result = nil
+	for _, Value in self._suspendedEventQueue do
+		local Listener = self._listeners[Value[1]]
+		local A: number = Value[2]
 		
-		if not NoListener then
-			local Success
-			Success, Result = coroutine.resume(coroutine.create(Listener), self._instance, unpack(value, 3, 2 + v1))
-			NoListener = Success
-		end
-		if not NoListener then
-			Console.warn("%s", Result)
+		if Listener ~= nil then
+			local Success, Result = coroutine.resume(coroutine.create(Listener), self._instance, unpack(Value, 3, 2 + A))
+			
+			if not Success then
+				Console.warn("%s", Result)
+			end
 		end
 	end
 	self._isResuming = false
@@ -83,4 +81,4 @@ function SingleEventManager:resume()
 	table.clear(self._suspendedEventQueue)
 end
 
-return SingleEventManager
+return Module

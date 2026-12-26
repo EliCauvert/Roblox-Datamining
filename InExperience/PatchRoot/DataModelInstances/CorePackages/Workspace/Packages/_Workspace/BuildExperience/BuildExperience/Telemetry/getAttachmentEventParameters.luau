@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local _ = require(BuildExperience.Chat.chatTypes)
 local PastedTextAttachmentModule = require(BuildExperience.Chat.pastedTextAttachment)
 local PickedTextFileAttachmentModule = require(BuildExperience.Chat.pickedTextFileAttachment)
@@ -28,7 +31,7 @@ local Frozen = table.freeze({
 	"zip", "gz", "tgz", "tar", "rar", "7z"
 })
 
-local function _(Text: string)
+local function getExtension(Text: string) --[[ Line: 231 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: Frozen (copy)
 	local Match: string? = string.match(Text, "%.(%w+)$")
 	
@@ -42,23 +45,15 @@ local function _(Text: string)
 end
 
 local function forPickedFile(p1)
-	-- upvalues: IsUnknownMimeTypeModule (copy), Frozen (copy)
+	-- upvalues: IsUnknownMimeTypeModule (copy), Frozen (copy), getExtension (copy)
 	local MimeType = p1:GetMimeType()
-	local config = {
+	local Data = {
 		mimeType = if IsUnknownMimeTypeModule(MimeType) then nil else MimeType
 	}
-	local Match: string? = string.match(p1:GetName(), "%.(%w+)$")
-	local Extension = nil
+	local Extension = getExtension(p1:GetName())
+	Data.extension = Extension
 	
-	if Match == nil then
-		Extension = nil
-	else
-		local Lowered = string.lower(Match)
-		Extension = if table.find(Frozen, Lowered) then Lowered else nil
-	end
-	config.extension = Extension
-	
-	return config
+	return Data
 end
 
 return {
@@ -70,7 +65,7 @@ return {
 		}
 	end,
 	forResource = function(p1)
-		-- upvalues: GetResourceAttachmentKindModule (copy), PastedTextAttachmentModule (copy), GetUtf16LengthModule (copy), PickedTextFileAttachmentModule (copy), Frozen (copy)
+		-- upvalues: GetResourceAttachmentKindModule (copy), PastedTextAttachmentModule (copy), GetUtf16LengthModule (copy), PickedTextFileAttachmentModule (copy), Frozen (copy), getExtension (copy)
 		local ResourceAttachmentKindModule = GetResourceAttachmentKindModule(p1)
 		
 		if p1.type == "resource_link" then
@@ -97,54 +92,47 @@ return {
 				mimeType = p1.resource.mimeType
 			}
 		end
-		local config = {
+		local Data = {
 			kind = ResourceAttachmentKindModule,
 			attachmentId = PickedTextFileAttachmentModule.getId(p1)
 		}
-		local Match: string? = string.match(FileName, "%.(%w+)$")
-		local Extension = nil
+		local Extension = getExtension(FileName)
+		Data.extension = Extension
+		Data.mimeType = p1.resource.mimeType
 		
-		if Match == nil then
-			Extension = nil
-		else
-			local Lowered = string.lower(Match)
-			Extension = if table.find(Frozen, Lowered) then Lowered else nil
-		end
-		config.extension = Extension
-		config.mimeType = p1.resource.mimeType
-		
-		return config
+		return Data
 	end,
 	forPickedFile = forPickedFile,
 	withPickedFile = function(Tbl, p1)
 		-- upvalues: forPickedFile (copy)
 		local Copy = table.clone(Tbl)
 		
-		for i, value in forPickedFile(p1) do
+		for i, Value in forPickedFile(p1) do
 			if Copy[i] == nil then
-				Copy[i] = value
+				Copy[i] = Value
 			end
 		end
 		return Copy
 	end,
 	forPrompt = function(p2)
 		-- upvalues: GetImageAttachmentKindModule (copy), GetResourceAttachmentKindModule (copy)
-		local t = {}
+		local T = {}
 		local Images = p2.images or {}
 		local ResourceAttachments = p2.resourceAttachments or {}
-		for _, image in Images do
-			local ImageAttachmentKindModule = GetImageAttachmentKindModule(image)
-			t[ImageAttachmentKindModule] = (t[ImageAttachmentKindModule] or 0) + 1
+		
+		for _, Image in Images do
+			local ImageAttachmentKindModule = GetImageAttachmentKindModule(Image)
+			T[ImageAttachmentKindModule] = (T[ImageAttachmentKindModule] or 0) + 1
 		end
-		for _, resourceAttachment in ResourceAttachments do
-			local ResourceAttachmentKindModule = GetResourceAttachmentKindModule(resourceAttachment)
-			t[ResourceAttachmentKindModule] = (t[ResourceAttachmentKindModule] or 0) + 1
+		for _, ResourceAttachment in ResourceAttachments do
+			local ResourceAttachmentKindModule = GetResourceAttachmentKindModule(ResourceAttachment)
+			T[ResourceAttachmentKindModule] = (T[ResourceAttachmentKindModule] or 0) + 1
 		end
 		return {
-			captureCount = tostring(t.Capture or 0),
-			photoCount = tostring(t.Photo or 0),
-			fileCount = tostring(t.File or 0),
-			pastedTextCount = tostring(t.PastedText or 0),
+			captureCount = tostring(T.Capture or 0),
+			photoCount = tostring(T.Photo or 0),
+			fileCount = tostring(T.File or 0),
+			pastedTextCount = tostring(T.PastedText or 0),
 			attachmentCount = tostring(#Images + #ResourceAttachments)
 		}
 	end

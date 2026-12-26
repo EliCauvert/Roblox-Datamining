@@ -1,84 +1,87 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
+local AppCommonLibModule = require(Parent1.AppCommonLib)
 local SharedFlagsModule = require(Parent1.SharedFlags)
-local Signal = require(Parent1.AppCommonLib).Signal
+local Signal = AppCommonLibModule.Signal
 local _ = require(Parent.PlatformLeaderboardTypes)
 local _ = require(Parent.PlatformLeaderboardFetcher)
 local PlatformLeaderboardConfigPollIntervalSeconds = game:DefineFastInt("PlatformLeaderboardConfigPollIntervalSeconds", 300)
 local PlatformLeaderboardConfigPollMaxJitterSeconds = game:DefineFastInt("PlatformLeaderboardConfigPollMaxJitterSeconds", 60)
 local FFlagPlatformLeaderboardDebugLogging = SharedFlagsModule.FFlagPlatformLeaderboardDebugLogging
-local PlatformLeaderboardConfigService = {}
-PlatformLeaderboardConfigService.__index = PlatformLeaderboardConfigService
+local Module = {}
+Module.__index = Module
 
-function PlatformLeaderboardConfigService.new(_fetcher)
-	-- upvalues: Signal (copy), PlatformLeaderboardConfigService (copy), PlatformLeaderboardConfigPollMaxJitterSeconds (copy), PlatformLeaderboardConfigPollIntervalSeconds (copy), FFlagPlatformLeaderboardDebugLogging (copy)
-	local self = setmetatable({
+function Module.new(_fetcher)
+	-- upvalues: Signal (copy), Module (copy), PlatformLeaderboardConfigPollMaxJitterSeconds (copy), PlatformLeaderboardConfigPollIntervalSeconds (copy), FFlagPlatformLeaderboardDebugLogging (copy)
+	local Meta = setmetatable({
 		_config = nil,
 		_pollTimer = nil,
 		_fetcher = _fetcher,
 		_configChanged = Signal.new()
-	}, PlatformLeaderboardConfigService)
+	}, Module)
 	local Success, Result, Result3 = pcall(_fetcher.fetchConfig)
 	
 	if Success and Result then
-		self._config = Result3
+		Meta._config = Result3
 	end
 	local DeferredThread = nil
 	
 	local function pollLoop()
-		-- upvalues: self (copy), DeferredThread (ref), PlatformLeaderboardConfigPollMaxJitterSeconds (upval), PlatformLeaderboardConfigPollIntervalSeconds (upval)
-		while self._pollTimer == DeferredThread do
+		-- upvalues: Meta (copy), DeferredThread (ref), PlatformLeaderboardConfigPollMaxJitterSeconds (upval), PlatformLeaderboardConfigPollIntervalSeconds (upval)
+		while Meta._pollTimer == DeferredThread do
 			task.wait(PlatformLeaderboardConfigPollIntervalSeconds + math.random() * PlatformLeaderboardConfigPollMaxJitterSeconds)
-			local Success, Result, Result3 = pcall(self._fetcher.fetchConfig)
+			local Success, Result, Result3 = pcall(Meta._fetcher.fetchConfig)
 			
 			if Success and Result then
-				self:updateConfig(Result3)
+				Meta:updateConfig(Result3)
 			end
 		end
 	end
 	
 	DeferredThread = task.defer(function()
-		-- upvalues: pollLoop (copy), self (copy), DeferredThread (ref), FFlagPlatformLeaderboardDebugLogging (upval)
-		if not pcall(pollLoop) and self._pollTimer == DeferredThread then
+		-- upvalues: pollLoop (copy), Meta (copy), DeferredThread (ref), FFlagPlatformLeaderboardDebugLogging (upval)
+		if not pcall(pollLoop) and Meta._pollTimer == DeferredThread then
 			if FFlagPlatformLeaderboardDebugLogging then
 				warn("[PlatformLeaderboard] ConfigService poll loop terminated unexpectedly")
 			end
-			self._pollTimer = nil
+			Meta._pollTimer = nil
 		end
 	end)
-	self._pollTimer = DeferredThread
+	Meta._pollTimer = DeferredThread
 	
-	return self
+	return Meta
 end
 
-local function _(p1, p2): boolean
+local function configsEqual(p1, p2): boolean
 	return p1 == p2 or p1 ~= nil and p2 ~= nil and (p1.leaderboardId == p2.leaderboardId and p1.unit == p2.unit)
 end
 
-function PlatformLeaderboardConfigService:updateConfig(_config)
+function Module:updateConfig(_config)
 	local Config = self._config
 	
 	if Config ~= _config and (Config == nil or _config == nil or (Config.leaderboardId ~= _config.leaderboardId or Config.unit ~= _config.unit)) then
+		local Config1 = self._config
 		self._config = _config
-		self._configChanged:fire(self._config, self._config)
-		
-		return
+		self._configChanged:fire(Config1, self._config)
 	end
 end
 
-function PlatformLeaderboardConfigService:getConfig()
+function Module:getConfig()
 	return self._config
 end
 
-function PlatformLeaderboardConfigService:hasActiveConfig(): boolean
+function Module:hasActiveConfig(): boolean
 	return self._config ~= nil
 end
 
-function PlatformLeaderboardConfigService:onConfigChanged(p1)
+function Module:onConfigChanged(p1)
 	return self._configChanged:connect(p1)
 end
 
-function PlatformLeaderboardConfigService:teardown()
+function Module:teardown()
 	-- upvalues: FFlagPlatformLeaderboardDebugLogging (copy)
 	local PollTimer = self._pollTimer
 	self._pollTimer = nil
@@ -88,4 +91,4 @@ function PlatformLeaderboardConfigService:teardown()
 	end
 end
 
-return PlatformLeaderboardConfigService
+return Module

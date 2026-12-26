@@ -1,4 +1,7 @@
-﻿local _ = require(script.Parent.Registry)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local _ = require(script.Parent.Registry)
 local RendererNodesModule = require(script.Parent.RendererNodes)
 local _ = require(script:FindFirstAncestor("Markdown").Types)
 local Frozen = table.freeze({ QUOTE = true })
@@ -10,27 +13,27 @@ return {
 	end,
 	finish = function(List, List1, p1)
 		-- upvalues: RendererNodesModule (copy)
-		for i, value in List do
-			i.text = table.concat(value)
+		for i, Value in List do
+			i.text = table.concat(Value)
 		end
 		if not p1.dropEmpty then return end
-		local t = {}
-		local t1 = {}
+		local T = {}
+		local T1 = {}
 		
-		for i1, value1 in List1 do
+		for i1, Value1 in List1 do
 			if #i1.children == 0 then
-				t[i1] = true
-				t1[value1] = true
+				T[i1] = true
+				T1[Value1] = true
 			end
 		end
-		for i3 in t1 do
+		for i3 in T1 do
 			local Children = i3.children
 			local Index = 0
 			
 			for i2 = 1, #Children do
 				local Child = Children[i2]
 				
-				if not t[Child] then
+				if not T[Child] then
 					Index += 1
 					Children[Index] = Child
 					Child.index = Index

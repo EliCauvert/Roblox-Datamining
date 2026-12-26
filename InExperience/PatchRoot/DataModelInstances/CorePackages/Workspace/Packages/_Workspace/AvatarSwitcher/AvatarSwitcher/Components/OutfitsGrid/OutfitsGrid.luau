@@ -1,4 +1,7 @@
-﻿local AvatarSwitcher = script:FindFirstAncestor("AvatarSwitcher")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local AvatarSwitcher = script:FindFirstAncestor("AvatarSwitcher")
 local Parent = AvatarSwitcher.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -22,6 +25,24 @@ return function(p1)
 			p1.fetchNextOutfitsPage()
 		end)
 	end, {})
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), UseStateResult (copy)
+		local List = {}
+		
+		for i = 1, #p1.outfits, UseStateResult do
+			table.insert(List, { unpack(p1.outfits, i, i + UseStateResult - 1) })
+		end
+		return List
+	end, { p1.outfits, UseStateResult })
+	local UseResult = ReactModule.useCallback(function(p2)
+		-- upvalues: ReactModule (upval), OutfitsRowModule (upval), UseStateResult (copy), p1 (copy)
+		return ReactModule.createElement(OutfitsRowModule, {
+			outfits = p2.item,
+			desiredItemsCount = UseStateResult,
+			rowNumber = p2.index,
+			disabled = p1.disabled
+		})
+	end, { UseStateResult })
 	
 	return (ReactModule.createElement(FoundationModule.View, {
 		tag = "size-full-full",
@@ -43,24 +64,8 @@ return function(p1)
 			}
 		}, {
 			OutfitsList = ReactModule.createElement(FlatList, {
-				renderItem = ReactModule.useCallback(function(p2)
-					-- upvalues: ReactModule (upval), OutfitsRowModule (upval), UseStateResult (copy), p1 (copy)
-					return ReactModule.createElement(OutfitsRowModule, {
-						outfits = p2.item,
-						desiredItemsCount = UseStateResult,
-						rowNumber = p2.index,
-						disabled = p1.disabled
-					})
-				end, { UseStateResult }),
-				data = ReactModule.useMemo(function()
-					-- upvalues: p1 (copy), UseStateResult (copy)
-					local List = {}
-					
-					for i = 1, #p1.outfits, UseStateResult do
-						table.insert(List, { unpack(p1.outfits, i, i + UseStateResult - 1) })
-					end
-					return List
-				end, { p1.outfits, UseStateResult }),
+				renderItem = UseResult,
+				data = UseMemoResult,
 				onEndReached = p1.fetchNextOutfitsPage,
 				windowSize = AvatarSwitcherGridWindowSize,
 				initialNumToRender = AvatarSwitcherGridInitialNumToRender,

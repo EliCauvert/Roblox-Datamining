@@ -1,16 +1,19 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local Packages = game:GetService("CorePackages").Packages
 local ReactModule = require(Packages.React)
 local LuauPolyfillModule = require(Packages.LuauPolyfill)
 local SetTimeoutFunction = LuauPolyfillModule.setTimeout
 local ClearTimeoutFunction = LuauPolyfillModule.clearTimeout
 
-local function _(Input): boolean
+local function isClickOrTap(Input): boolean --[[ Line: 12 | Recovered 1 call inlined by the compiler ]]
 	return Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ClearTimeoutFunction (copy), SetTimeoutFunction (copy), UserInputService (copy)
+	-- upvalues: ReactModule (copy), ClearTimeoutFunction (copy), SetTimeoutFunction (copy), UserInputService (copy), isClickOrTap (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState("")
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState("")
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
@@ -27,7 +30,7 @@ return function(p1)
 		end
 	end, { UseRefResult1, UseRefResult })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseResult (copy), UseStateResult2_2 (copy), UseRefResult1 (copy), SetTimeoutFunction (upval), p1 (copy), UseRefResult (copy), UserInputService (upval)
+		-- upvalues: UseResult (copy), UseStateResult2_2 (copy), UseRefResult1 (copy), SetTimeoutFunction (upval), p1 (copy), UseRefResult (copy), UserInputService (upval), isClickOrTap (upval)
 		UseResult()
 		UseStateResult2_2(true)
 		UseRefResult1.current = SetTimeoutFunction(function()
@@ -36,12 +39,10 @@ return function(p1)
 			UseStateResult2_2(false)
 		end, p1)
 		UseRefResult.current = UserInputService.InputBegan:Connect(function(Input, _)
-			-- upvalues: UseResult (upval), UseStateResult2_2 (upval)
-			if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
+			-- upvalues: UseResult (upval), UseStateResult2_2 (upval), isClickOrTap (upval)
+			if isClickOrTap(Input) then
 				UseResult()
 				UseStateResult2_2(false)
-				
-				return
 			end
 		end)
 	end, { UseRefResult1, UseRefResult })

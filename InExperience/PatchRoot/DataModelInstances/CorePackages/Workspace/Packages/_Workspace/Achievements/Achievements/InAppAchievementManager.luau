@@ -1,4 +1,7 @@
-﻿local Achievements = script:FindFirstAncestor("Achievements")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local Achievements = script:FindFirstAncestor("Achievements")
 local AvatarEditorService = game:GetService("AvatarEditorService")
 local Parent = Achievements.Parent
 local SignalModule = require(Parent.Signal)
@@ -32,7 +35,7 @@ pcall(function()
 	-- upvalues: AchievementService (ref)
 	AchievementService = game:GetService("AchievementService")
 end)
-local InAppAchievementManager = {
+local Module = {
 	startUp = function(p1)
 		task.spawn(function()
 			-- upvalues: p1 (copy)
@@ -53,12 +56,12 @@ local InAppAchievementManager = {
 		p1:setupAchievements(ReadableSignal2_1, ReadableSignal2_2)
 	end,
 	hasPendingLoginStreakAchievement = function(p1): boolean
-		for _, value in {
+		for _, Value in {
 			p1.achievement3DayRoll,
 			p1.achievement10DayRoll,
 			p1.achievement20DayRoll
 		} do
-			if value.hasAchieved == false and p1.achievementService:IsAchievementAvailable(value.achievementName) then
+			if Value.hasAchieved == false and p1.achievementService:IsAchievementAvailable(Value.achievementName) then
 				return true
 			end
 		end
@@ -78,8 +81,6 @@ local InAppAchievementManager = {
 				
 				if Count == nil then
 					LoggerModule:warning("Day count is missing.")
-					
-					return
 				else
 					Callback(Count)
 				end
@@ -107,20 +108,16 @@ local InAppAchievementManager = {
 					end
 				end)
 				p2.saveAvatarCompletedConnection = Connection
-				
-				return
+			else
+				p2.saveAvatarCompletedConnection = p2.avatarEditorService.PromptSaveAvatarCompleted:Connect(function(AvatarPromptResult)
+					-- upvalues: Callback1 (copy), p2 (copy)
+					if AvatarPromptResult == Enum.AvatarPromptResult.Success then
+						Callback1(true)
+						p2.saveAvatarCompletedConnection:Disconnect()
+						p2.saveAvatarCompletedConnection = nil
+					end
+				end)
 			end
-			local Connection = p2.avatarEditorService
-			Connection = Connection.PromptSaveAvatarCompleted
-			Connection = Connection:Connect(function(AvatarPromptResult)
-				-- upvalues: Callback1 (copy), p2 (copy)
-				if AvatarPromptResult == Enum.AvatarPromptResult.Success then
-					Callback1(true)
-					p2.saveAvatarCompletedConnection:Disconnect()
-					p2.saveAvatarCompletedConnection = nil
-				end
-			end)
-			p2.saveAvatarCompletedConnection = Connection
 		end
 	end,
 	shutDown = function(p2)
@@ -138,63 +135,63 @@ local InAppAchievementManager = {
 	end
 }
 
-function InAppAchievementManager.new(Store, p2, AchievementService1, p3, p4)
-	-- upvalues: ConfigResult (copy), AvatarEditorService (copy), PlatformCloudStorageService (ref), AchievementService (ref), InAppAchievementManager (copy), FFlagUseSignalsForAuthenticationStatus (copy), SignalsModule (copy), GetAuthenticationStatusStore (copy), LoginStatus (copy)
-	local self = setmetatable({
+function Module.new(Store, p2, AchievementService1, p3, p4)
+	-- upvalues: ConfigResult (copy), AvatarEditorService (copy), PlatformCloudStorageService (ref), AchievementService (ref), Module (copy), FFlagUseSignalsForAuthenticationStatus (copy), SignalsModule (copy), GetAuthenticationStatusStore (copy), LoginStatus (copy)
+	local Meta = setmetatable({
 		store = Store,
 		requestImpl = if p2 then p2 else ConfigResult,
 		avatarEditorService = if AchievementService1 then AchievementService1 else AvatarEditorService,
 		platformCloudStorageService = p3 or PlatformCloudStorageService,
 		achievementService = if p4 then p4 else AchievementService
-	}, { __index = InAppAchievementManager })
+	}, { __index = Module })
 	
 	if FFlagUseSignalsForAuthenticationStatus then
-		self._authStatusInitialized = false
-		self._lastAuthStatus = nil
-		self._disposeAuthStatus = SignalsModule.createEffect(function(p5)
-			-- upvalues: GetAuthenticationStatusStore (upval), self (copy), LoginStatus (upval)
+		Meta._authStatusInitialized = false
+		Meta._lastAuthStatus = nil
+		Meta._disposeAuthStatus = SignalsModule.createEffect(function(p5)
+			-- upvalues: GetAuthenticationStatusStore (upval), Meta (copy), LoginStatus (upval)
 			local Status = GetAuthenticationStatusStore(false).getStatus(p5)
 			
-			if not self._authStatusInitialized then
-				self._authStatusInitialized = true
-				self._lastAuthStatus = Status
+			if not Meta._authStatusInitialized then
+				Meta._authStatusInitialized = true
+				Meta._lastAuthStatus = Status
 				
 				return
 			end
-			if Status ~= self._lastAuthStatus then
-				self._lastAuthStatus = Status
+			if Status ~= Meta._lastAuthStatus then
+				Meta._lastAuthStatus = Status
 				
 				if Status == LoginStatus.LOGGED_IN then
-					self:startUp()
+					Meta:startUp()
 					
 					return
 				end
 				if Status == LoginStatus.LOGGED_OUT then
-					self:shutDown()
+					Meta:shutDown()
 				end
 			end
 		end)
 		
-		return self
+		return Meta
 	else
 		Store.changed:connect(function(Value, p5)
-			-- upvalues: LoginStatus (upval), self (copy)
+			-- upvalues: LoginStatus (upval), Meta (copy)
 			local Status = if Value.AuthenticationStatus then Value.AuthenticationStatus.status else LoginStatus.UNKNOWN
 			
 			if Status ~= (if p5.AuthenticationStatus then p5.AuthenticationStatus.status else LoginStatus.UNKNOWN) then
 				if Status == LoginStatus.LOGGED_IN then
-					self:startUp()
+					Meta:startUp()
 					
 					return
 				end
 				if Status == LoginStatus.LOGGED_OUT then
-					self:shutDown()
+					Meta:shutDown()
 				end
 			end
 		end)
 		
-		return self
+		return Meta
 	end
 end
 
-return InAppAchievementManager
+return Module

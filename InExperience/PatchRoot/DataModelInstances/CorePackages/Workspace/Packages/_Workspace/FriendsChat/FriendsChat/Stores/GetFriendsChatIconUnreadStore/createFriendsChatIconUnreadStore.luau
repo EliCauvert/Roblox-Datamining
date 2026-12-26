@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local SignalsModule = require(Parent.Signals)
 local InExperienceAppChatModalModule = require(Parent.AppChat.InExperienceAppChatModal)
 local GetFriendsTabVisibilityStoreModule = require(script.Parent.Parent.GetFriendsTabVisibilityStore)
@@ -12,7 +15,11 @@ return function()
 	local Flag = false
 	local Computed = CreateComputedFunction(function(p1)
 		-- upvalues: GetFriendsTabVisibilityStoreModule (upval), Signal (copy)
-		return if GetFriendsTabVisibilityStoreModule(p1).getIsFriendsTabVisible(p1) then Signal(p1) else 0
+		if GetFriendsTabVisibilityStoreModule(p1).getIsFriendsTabVisible(p1) then
+			return Signal(p1)
+		else
+			return 0
+		end
 	end)
 	
 	local function establishBaseline(p1)
@@ -25,16 +32,16 @@ return function()
 	local function recordCanonicalCount(p1)
 		-- upvalues: Flag (ref), GetFriendsTabVisibilityStoreModule (upval), UnreadCount (ref), Signal2 (copy), Signal (copy)
 		if Flag and GetFriendsTabVisibilityStoreModule(false).getIsFriendsTabVisible(false) then
-			local v1 = p1 - UnreadCount
+			local A = p1 - UnreadCount
 			
-			if v1 > 0 then
-				Signal2(Signal(false) + v1)
+			if A > 0 then
+				Signal2(Signal(false) + A)
 			end
 		end
 		UnreadCount = p1
 	end
 	
-	local function clearDisplayCount()
+	local function clearDisplayCount() --[[ Line: 75 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Signal2 (copy)
 		Signal2(0)
 	end
@@ -44,7 +51,7 @@ return function()
 	if Default.hasReceivedInitialUnreadCount then
 		Flag = true
 		UnreadCount = Default.unreadCount or 0
-		Signal2(0)
+		clearDisplayCount()
 	end
 	Default.initialUnreadCountSignal.Event:Connect(establishBaseline)
 	Default.unreadCountSignal.Event:Connect(recordCanonicalCount)

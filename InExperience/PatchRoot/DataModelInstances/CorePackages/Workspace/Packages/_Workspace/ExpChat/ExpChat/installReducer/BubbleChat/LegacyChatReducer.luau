@@ -1,4 +1,7 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local RoduxModule = require(Parent.Rodux)
 local Dictionary = require(Parent.llama).Dictionary
@@ -22,14 +25,14 @@ return RoduxModule.createReducer(LegacyDefaultSettingsModule, {
 		local JoinResult = Dictionary.join(LegacyDefaultSettingsModule, ChatSettings)
 		
 		if ChatSettings and ChatSettings.UserSpecificSettings then
-			for i, userSpecificSetting in pairs(ChatSettings.UserSpecificSettings) do
+			for i, UserSpecificSetting in pairs(ChatSettings.UserSpecificSettings) do
 				local CopyDeepResult = Dictionary.copyDeep(LegacyDefaultSettingsModule)
 				
-				if userSpecificSetting.Transparency then
-					userSpecificSetting.BackgroundTransparency = userSpecificSetting.Transparency
+				if UserSpecificSetting.Transparency then
+					UserSpecificSetting.BackgroundTransparency = UserSpecificSetting.Transparency
 				end
 				CopyDeepResult.UserSpecificSettings = nil
-				JoinResult.UserSpecificSettings[i] = Dictionary.join(CopyDeepResult, userSpecificSetting)
+				JoinResult.UserSpecificSettings[i] = Dictionary.join(CopyDeepResult, UserSpecificSetting)
 			end
 		end
 		return JoinResult

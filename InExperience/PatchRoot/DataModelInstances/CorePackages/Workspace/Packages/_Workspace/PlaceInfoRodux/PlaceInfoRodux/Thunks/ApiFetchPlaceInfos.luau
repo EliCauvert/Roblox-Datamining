@@ -1,4 +1,7 @@
-﻿local PlaceInfoRodux = script:FindFirstAncestor("PlaceInfoRodux")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local PlaceInfoRodux = script:FindFirstAncestor("PlaceInfoRodux")
 local Functional = require(PlaceInfoRodux.Parent.AppCommonLib).Functional
 local GetPlaceInfosFunction = require(PlaceInfoRodux.Requests).GetPlaceInfos
 local PlaceInfoModel = require(PlaceInfoRodux.Models).PlaceInfoModel

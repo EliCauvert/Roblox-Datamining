@@ -1,4 +1,7 @@
-﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -19,11 +22,11 @@ return function(p1)
 		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseStableSignalModuleResult2 (copy)
 		local Elements = {}
 		
-		for _, value in UseRefResult.current do
-			Elements[value.stableKey] = value.element
+		for _, Value in UseRefResult.current do
+			Elements[Value.stableKey] = Value.element
 		end
-		for _, value1 in UseRefResult1.current do
-			Elements[value1.stableKey] = value1.element
+		for _, Value1 in UseRefResult1.current do
+			Elements[Value1.stableKey] = Value1.element
 		end
 		UseStableSignalModuleResult2(Elements)
 	end
@@ -32,22 +35,22 @@ return function(p1)
 		-- upvalues: UseRefResult3 (copy), UseRefResult (copy), UseRefResult1 (copy), publishChildrenFromCache (copy)
 		local CurrentFunction = UseRefResult3.current
 		
-		for _, value in UseRefResult.current do
-			value.element = CurrentFunction({
-				getMessageId = value.getMessageId,
-				getLayoutOrder = value.getLayoutOrder
+		for _, Value in UseRefResult.current do
+			Value.element = CurrentFunction({
+				getMessageId = Value.getMessageId,
+				getLayoutOrder = Value.getLayoutOrder
 			})
 		end
-		for _, value1 in UseRefResult1.current do
-			value1.element = CurrentFunction({
-				getMessageId = value1.getMessageId,
-				getLayoutOrder = value1.getLayoutOrder
+		for _, Value1 in UseRefResult1.current do
+			Value1.element = CurrentFunction({
+				getMessageId = Value1.getMessageId,
+				getLayoutOrder = Value1.getLayoutOrder
 			})
 		end
 		publishChildrenFromCache()
 	end
 	
-	local function _(p2)
+	local function reconcile(p2)
 		-- upvalues: SignalsExperimentalModule (upval), UseRefResult (copy), UseRefResult1 (copy), MaxSlots (copy), UseRefResult2 (copy), SignalsModule (upval), UseRefResult3 (copy), publishChildrenFromCache (copy)
 		SignalsExperimentalModule.batch(function()
 			-- upvalues: UseRefResult (upval), UseRefResult1 (upval), p2 (copy), MaxSlots (upval), UseRefResult2 (upval), SignalsModule (upval), UseRefResult3 (upval), publishChildrenFromCache (upval)
@@ -56,20 +59,20 @@ return function(p1)
 			local Flag = false
 			local Count = #p2
 			local Largest = math.max(1, Count - MaxSlots + 1)
-			local t = {}
+			local T = {}
 			
 			for i = Largest, Count do
-				t[p2[i]] = true
+				T[p2[i]] = true
 			end
-			for i1, value in Current do
-				if not t[i1] then
-					value.setMessageId(nil)
-					Current1[#Current1 + 1] = value
-					Current[i1] = nil
+			for i, Value in Current do
+				if not T[i] then
+					Value.setMessageId(nil)
+					Current1[#Current1 + 1] = Value
+					Current[i] = nil
 				end
 			end
-			for i2 = Largest, Count do
-				local v1 = p2[i2]
+			for i = Largest, Count do
+				local v1 = p2[i]
 				
 				if not Current[v1] then
 					local CurrentEntry = nil
@@ -95,19 +98,19 @@ return function(p1)
 					Current[v1] = CurrentEntry
 				end
 			end
-			local v2 = 0
+			local A = 0
 			
-			for i3 = Largest, Count do
-				local CurrentEntry = Current[p2[i3]]
+			for i1 = Largest, Count do
+				local CurrentEntry = Current[p2[i1]]
 				
 				if CurrentEntry ~= nil then
 					local LayoutOrder = CurrentEntry.getLayoutOrder(false)
 					
-					if LayoutOrder <= v2 then
-						LayoutOrder = v2 + 1
+					if LayoutOrder <= A then
+						LayoutOrder = A + 1
 						CurrentEntry.setLayoutOrder(LayoutOrder)
 					end
-					v2 = LayoutOrder
+					A = LayoutOrder
 				end
 			end
 			if Flag then
@@ -128,31 +131,31 @@ return function(p1)
 			local Flag = false
 			local Count = #MessageIdsSignalResult
 			local Largest = math.max(1, Count - MaxSlots + 1)
-			local t = {}
+			local T = {}
 			
 			for i = Largest, Count do
-				t[MessageIdsSignalResult[i]] = true
+				T[MessageIdsSignalResult[i]] = true
 			end
-			for i1, value in Current do
-				if not t[i1] then
-					value.setMessageId(nil)
-					Current1[#Current1 + 1] = value
-					Current[i1] = nil
+			for i, Value in Current do
+				if not T[i] then
+					Value.setMessageId(nil)
+					Current1[#Current1 + 1] = Value
+					Current[i] = nil
 				end
 			end
-			for i2 = Largest, Count do
-				local v3 = MessageIdsSignalResult[i2]
+			for i = Largest, Count do
+				local v2 = MessageIdsSignalResult[i]
 				
-				if not Current[v3] then
+				if not Current[v2] then
 					local CurrentEntry = nil
 					if #Current1 > 0 then
 						CurrentEntry = Current1[#Current1]
 						Current1[#Current1] = nil
-						CurrentEntry.setMessageId(v3)
+						CurrentEntry.setMessageId(v2)
 					else
 						UseRefResult2.current += 1
 						local Text = "slot-" .. UseRefResult2.current
-						local Signal, Signal2 = SignalsModule.createSignal(v3)
+						local Signal, Signal2 = SignalsModule.createSignal(v2)
 						local Signal1, Signal2_1 = SignalsModule.createSignal(0)
 						CurrentEntry = {
 							stableKey = Text,
@@ -164,22 +167,22 @@ return function(p1)
 						}
 						Flag = true
 					end
-					Current[v3] = CurrentEntry
+					Current[v2] = CurrentEntry
 				end
 			end
-			local v4 = 0
+			local A = 0
 			
-			for i3 = Largest, Count do
-				local CurrentEntry = Current[MessageIdsSignalResult[i3]]
+			for i1 = Largest, Count do
+				local CurrentEntry = Current[MessageIdsSignalResult[i1]]
 				
 				if CurrentEntry ~= nil then
 					local LayoutOrder = CurrentEntry.getLayoutOrder(false)
 					
-					if LayoutOrder <= v4 then
-						LayoutOrder = v4 + 1
+					if LayoutOrder <= A then
+						LayoutOrder = A + 1
 						CurrentEntry.setLayoutOrder(LayoutOrder)
 					end
-					v4 = LayoutOrder
+					A = LayoutOrder
 				end
 			end
 			if Flag then
@@ -199,31 +202,31 @@ return function(p1)
 				local Flag = false
 				local Count = #MessageIdsSignalResult
 				local Largest = math.max(1, Count - MaxSlots + 1)
-				local t = {}
+				local T = {}
 				
 				for i = Largest, Count do
-					t[MessageIdsSignalResult[i]] = true
+					T[MessageIdsSignalResult[i]] = true
 				end
-				for i1, value in Current do
-					if not t[i1] then
-						value.setMessageId(nil)
-						Current1[#Current1 + 1] = value
-						Current[i1] = nil
+				for i, Value in Current do
+					if not T[i] then
+						Value.setMessageId(nil)
+						Current1[#Current1 + 1] = Value
+						Current[i] = nil
 					end
 				end
-				for i2 = Largest, Count do
-					local v5 = MessageIdsSignalResult[i2]
+				for i = Largest, Count do
+					local v3 = MessageIdsSignalResult[i]
 					
-					if not Current[v5] then
+					if not Current[v3] then
 						local CurrentEntry = nil
 						if #Current1 > 0 then
 							CurrentEntry = Current1[#Current1]
 							Current1[#Current1] = nil
-							CurrentEntry.setMessageId(v5)
+							CurrentEntry.setMessageId(v3)
 						else
 							UseRefResult2.current += 1
 							local Text = "slot-" .. UseRefResult2.current
-							local Signal, Signal2 = SignalsModule.createSignal(v5)
+							local Signal, Signal2 = SignalsModule.createSignal(v3)
 							local Signal1, Signal2_1 = SignalsModule.createSignal(0)
 							CurrentEntry = {
 								stableKey = Text,
@@ -235,22 +238,22 @@ return function(p1)
 							}
 							Flag = true
 						end
-						Current[v5] = CurrentEntry
+						Current[v3] = CurrentEntry
 					end
 				end
-				local v6 = 0
+				local A = 0
 				
-				for i3 = Largest, Count do
-					local CurrentEntry = Current[MessageIdsSignalResult[i3]]
+				for i1 = Largest, Count do
+					local CurrentEntry = Current[MessageIdsSignalResult[i1]]
 					
 					if CurrentEntry ~= nil then
 						local LayoutOrder = CurrentEntry.getLayoutOrder(false)
 						
-						if LayoutOrder <= v6 then
-							LayoutOrder = v6 + 1
+						if LayoutOrder <= A then
+							LayoutOrder = A + 1
 							CurrentEntry.setLayoutOrder(LayoutOrder)
 						end
-						v6 = LayoutOrder
+						A = LayoutOrder
 					end
 				end
 				if Flag then
@@ -268,8 +271,6 @@ return function(p1)
 		-- upvalues: UseRefResult5 (copy), rebuildElementsFromFactory (copy)
 		if UseRefResult5.current then
 			rebuildElementsFromFactory()
-			
-			return
 		else
 			UseRefResult5.current = true
 		end

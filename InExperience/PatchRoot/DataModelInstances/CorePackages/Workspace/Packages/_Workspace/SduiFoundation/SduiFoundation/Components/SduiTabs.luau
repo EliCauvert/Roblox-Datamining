@@ -1,6 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("SduiFoundation").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script:FindFirstAncestor("SduiFoundation").Parent
+local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local Tabs = require(Parent.Foundation).Tabs
+local Tabs = FoundationModule.Tabs
 
 local function compact(p1)
 	local List = {}

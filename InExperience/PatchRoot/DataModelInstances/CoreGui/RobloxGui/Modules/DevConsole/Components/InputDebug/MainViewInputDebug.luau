@@ -1,4 +1,7 @@
-﻿local CorePackages = game:GetService("CorePackages")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local CorePackages = game:GetService("CorePackages")
 local RunService = game:GetService("RunService")
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local ReactModule = require(CorePackages.Packages.React)
@@ -12,9 +15,9 @@ local Segments = {
 	{ id = "Enumeration", text = "Enumeration" },
 	{ id = "Inspection", text = "Inspection" }
 }
-local config = { Keyboard = {}, Mouse = {}, Gamepad = {} }
+local Config = { Keyboard = {}, Mouse = {}, Gamepad = {} }
 
-local function _(p1)
+local function keepIfEqual(p1)
 	-- upvalues: InputDebugUtilsModule (copy)
 	return function(p2)
 		-- upvalues: InputDebugUtilsModule (upval), p1 (copy)
@@ -23,12 +26,12 @@ local function _(p1)
 end
 
 return function(p1)
-	-- upvalues: InputDebugApiModule (copy), RunService (copy), ReactModule (copy), config (copy), InputDebugUtilsModule (copy), InputEnumerationContentModule (copy), InputInspectionContentModule (copy), MainRowPadding (copy), UtilAndTabModule (copy), FoundationModule (copy), Segments (copy)
+	-- upvalues: InputDebugApiModule (copy), RunService (copy), ReactModule (copy), Config (copy), InputDebugUtilsModule (copy), InputEnumerationContentModule (copy), InputInspectionContentModule (copy), MainRowPadding (copy), UtilAndTabModule (copy), FoundationModule (copy), Segments (copy)
 	local InputDebugApi = p1.inputDebugApi or InputDebugApiModule
 	local RunService1 = p1.runService or RunService
 	local Enumeration, Enumeration2 = ReactModule.useState("Enumeration")
 	local UseStateResult, UseStateResult2 = ReactModule.useState({})
-	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(config)
+	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(Config)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(0)
 	local UseRefResult = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
@@ -37,12 +40,12 @@ return function(p1)
 		local Connection = nil
 		
 		if Current then
-			local function syncHeight()
+			local function syncHeight() --[[ Line: 58 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: UseStateResult2_2 (upval), Current (copy)
 				UseStateResult2_2(Current.Size.Y.Offset)
 			end
 			
-			UseStateResult2_2(Current.Size.Y.Offset)
+			syncHeight()
 			Connection = Current:GetPropertyChangedSignal("Size"):Connect(syncHeight)
 		end
 		return function()
@@ -63,7 +66,7 @@ return function(p1)
 	end, { InputDebugApi })
 	ReactModule.useEffect(function()
 		-- upvalues: Enumeration (copy), UseStateResult2 (copy), InputDebugApi (copy), InputDebugUtilsModule (upval), UseStateResult2_1 (copy), RunService1 (copy)
-		local function _()
+		local function poll() --[[ Line: 80 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Enumeration (upval), UseStateResult2 (upval), InputDebugApi (upval), InputDebugUtilsModule (upval), UseStateResult2_1 (upval)
 			if Enumeration == "Enumeration" then
 				local Devices = InputDebugApi.getDevices()
@@ -83,19 +86,8 @@ return function(p1)
 			end
 		end
 		
-		if Enumeration == "Enumeration" then
-			local Devices = InputDebugApi.getDevices()
-			UseStateResult2(function(p2)
-				-- upvalues: InputDebugUtilsModule (upval), Devices (copy)
-				return if InputDebugUtilsModule.deepEqual(p2, Devices) then p2 else Devices
-			end)
-		elseif Enumeration == "Inspection" then
-			local States = InputDebugApi.getStates()
-			UseStateResult2_1(function(p2)
-				-- upvalues: InputDebugUtilsModule (upval), States (copy)
-				return if InputDebugUtilsModule.deepEqual(p2, States) then p2 else States
-			end)
-		end
+		
+		poll()
 		local Total = 0
 		local HeartbeatConnection = RunService1.Heartbeat:Connect(function(DeltaTime: number)
 			-- upvalues: Total (ref), Enumeration (upval), UseStateResult2 (upval), InputDebugApi (upval), InputDebugUtilsModule (upval), UseStateResult2_1 (upval)

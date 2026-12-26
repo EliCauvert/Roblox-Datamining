@@ -1,26 +1,29 @@
-﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local PartyVoiceVolumeEngineFeature = game:GetEngineFeature("PartyVoiceVolume")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local _ = require(script:FindFirstAncestor("CrossExperience").Types)
 local PartyVoiceAudioFaderVolumePerc = game:DefineFastInt("PartyVoiceAudioFaderVolumePerc", 100)
 local AudioPlayerUpdateAssetAPIEngineFeature = game:GetEngineFeature("AudioPlayerUpdateAssetAPI")
-local PartyAudioPlayerModule = {}
-PartyAudioPlayerModule.__index = PartyAudioPlayerModule
+local Module = {}
+Module.__index = Module
 
-function PartyAudioPlayerModule.new()
-	-- upvalues: PartyAudioPlayerModule (copy)
-	local config = {
+function Module.new()
+	-- upvalues: Module (copy)
+	local Config = {
 		isInitialized = false,
 		sfxAudioFader = nil,
 		onPartyVoiceVolumeChangedSignal = nil,
 		audioPlayers = {}
 	}
-	setmetatable(config, PartyAudioPlayerModule)
+	setmetatable(Config, Module)
 	
-	return config
+	return Config
 end
 
-function PartyAudioPlayerModule:addSound(p1, Asset)
+function Module:addSound(p1, Asset)
 	-- upvalues: AudioPlayerUpdateAssetAPIEngineFeature (copy)
 	local AudioPlayer = Instance.new("AudioPlayer")
 	AudioPlayer.Parent = workspace
@@ -37,7 +40,7 @@ function PartyAudioPlayerModule:addSound(p1, Asset)
 	self.audioPlayers[p1] = AudioPlayer
 end
 
-function PartyAudioPlayerModule:initialize()
+function Module:initialize()
 	-- upvalues: PartyVoiceAudioFaderVolumePerc (copy), ReplicatedStorage (copy), PartyVoiceVolumeEngineFeature (copy), UserGameSettings (copy)
 	if PartyVoiceAudioFaderVolumePerc ~= 100 then
 		ReplicatedStorage:WaitForChild("AudioFader").Volume = PartyVoiceAudioFaderVolumePerc / 100
@@ -67,24 +70,22 @@ function PartyAudioPlayerModule:initialize()
 	end
 end
 
-function PartyAudioPlayerModule:playSound(p1)
+function Module:playSound(p1)
 	if not self.isInitialized then
 		self:initialize()
 	end
 	if self.isInitialized and self.audioPlayers[p1] then
 		self.audioPlayers[p1].TimePosition = 0
 		self.audioPlayers[p1]:Play()
-		
-		return
 	end
 end
 
-function PartyAudioPlayerModule:disconnect()
+function Module:disconnect()
 	if self.onPartyVoiceVolumeChangedSignal then
 		self.onPartyVoiceVolumeChangedSignal:Disconnect()
 	end
 end
 
-PartyAudioPlayerModule.default = PartyAudioPlayerModule.new()
+Module.default = Module.new()
 
-return PartyAudioPlayerModule
+return Module

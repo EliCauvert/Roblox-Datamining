@@ -1,4 +1,7 @@
-﻿local Replacement = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Map = {
 	["&"] = "&amp;",
 	["<"] = "&lt;",
 	[">"] = "&gt;",
@@ -6,9 +9,9 @@
 	["'"] = "&apos;"
 }
 
-local function _(Text: string): string
-	-- upvalues: Replacement (copy)
-	return (string.gsub(Text, "[&<>\"']", Replacement))
+local function escape(Text: string): string --[[ Line: 17 | Recovered 4 calls inlined by the compiler ]]
+	-- upvalues: Map (copy)
+	return (string.gsub(Text, "[&<>\"']", Map))
 end
 
 local function findMatchStart(Text: string, Pattern): number
@@ -24,26 +27,26 @@ local function findMatchStart(Text: string, Pattern): number
 end
 
 return function(Text: string, Text1: string, p1): string
-	-- upvalues: Replacement (copy), findMatchStart (copy)
+	-- upvalues: Map (copy), findMatchStart (copy), escape (copy)
 	if Text1 == nil or Text1 == "" then
-		return (string.gsub(Text, "[&<>\"']", Replacement))
+		return escape(Text)
 	end
 	local MatchStart: number = findMatchStart(string.lower(Text), string.lower(Text1))
 	
 	if MatchStart == nil then
-		return (string.gsub(Text, "[&<>\"']", Replacement))
+		return escape(Text)
 	else
 		local EndIndex = MatchStart + #Text1 - 1
 		local ColorName: string = `<font color="#{p0:ToHex()}">`
 		
-		local function _(Text: string): string
-			-- upvalues: ColorName (copy), Replacement (upval)
-			return if Text == "" then "" else `{ColorName}{string.gsub(Text, "[&<>\"']", Replacement)}</font>`
+		local function muted(Segment: string): string --[[ Line: 51 | Recovered 2 calls inlined by the compiler ]]
+			-- upvalues: ColorName (copy), Map (upval), escape (upval)
+			return if Segment == "" then "" else `{ColorName}{escape(Segment)}</font>`
 		end
 		
 		local Segment = string.sub(Text, 1, MatchStart - 1)
 		local Segment1 = string.sub(Text, EndIndex + 1)
 		
-		return (if Segment == "" then "" else `{ColorName}{string.gsub(Segment, "[&<>\"']", Replacement)}</font>`) .. `<b>{string.gsub(string.sub(Text, MatchStart, EndIndex), "[&<>\"']", Replacement)}</b>` .. (if Segment1 == "" then "" else `{ColorName}{string.gsub(Segment1, "[&<>\"']", Replacement)}</font>`)
+		return muted(Segment) .. `<b>{escape(string.sub(Text, MatchStart, EndIndex))}</b>` .. muted(Segment1)
 	end
 end

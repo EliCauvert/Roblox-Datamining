@@ -1,4 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local HttpModule = require(Parent.Http)
@@ -28,11 +31,11 @@ local UseChatSettingsRetrievalStatusModule = require(AppChat.Hooks.useChatSettin
 local UseIsGroupChatEnabledModule = require(AppChat.Hooks.useIsGroupChatEnabled)
 local IsNavigationAvailableFunction = require(Parent.RobloxAppNavigation).isNavigationAvailable
 
-local function _(Status, ConversationId)
+local function makeSendResult(Status, ConversationId)
 	return { conversationId = ConversationId, status = Status }
 end
 
-local _ = function(p1): boolean
+local function isSuccessfulResponse(p1): boolean --[[ Line: 68 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: StatusCodes (copy), AppChatNetworkingModule (copy)
 	local Message = p1 and (p1.responseCode == StatusCodes.OK and (p1.responseBody and (p1.responseBody.messages and p1.responseBody.messages[1])))
 	local Status = Message and Message.status
@@ -41,7 +44,7 @@ local _ = function(p1): boolean
 end
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), GetChatModerationStatusDataHydrationModule (copy), UseAppPolicyModule (copy), UseChatSettingsRetrievalStatusModule (copy), UseSelectorFunction (copy), UseIsChatEnabledModule (copy), UseIsChatUserMessagesEnabledModule (copy), UseIsGroupChatEnabledModule (copy), RetrievalStatus (copy), ReactModule (copy), GetConversationSendEligibilityStatusModule (copy), GetUserSendEligibilityStatusModule (copy), ReceivedConversationModule (copy), PromiseModule (copy), SendTextMessageModule (copy), StatusCodes (copy), AppChatNetworkingModule (copy), NavigateWithOsaGateModule (copy), CreateConversationFromFriendPlaceholderModule (copy), CreateConversationModule (copy), NavigateIntoChatModule1 (copy), NavigateIntoChatModule (copy), EnumScreensModule (copy), IsNavigationAvailableFunction (copy)
+	-- upvalues: UseDispatchFunction (copy), GetChatModerationStatusDataHydrationModule (copy), UseAppPolicyModule (copy), UseChatSettingsRetrievalStatusModule (copy), UseSelectorFunction (copy), UseIsChatEnabledModule (copy), UseIsChatUserMessagesEnabledModule (copy), UseIsGroupChatEnabledModule (copy), RetrievalStatus (copy), ReactModule (copy), GetConversationSendEligibilityStatusModule (copy), GetUserSendEligibilityStatusModule (copy), ReceivedConversationModule (copy), PromiseModule (copy), SendTextMessageModule (copy), StatusCodes (copy), AppChatNetworkingModule (copy), NavigateWithOsaGateModule (copy), CreateConversationFromFriendPlaceholderModule (copy), CreateConversationModule (copy), NavigateIntoChatModule1 (copy), NavigateIntoChatModule (copy), EnumScreensModule (copy), IsNavigationAvailableFunction (copy), isSuccessfulResponse (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local ChatModerationStatusDataHydrationModule = GetChatModerationStatusDataHydrationModule()
 	local UseAppPolicyModuleResult = UseAppPolicyModule(function(p2)
@@ -91,9 +94,9 @@ return function(p1)
 		}) == "eligible"
 	end, { UseIsChatUserMessagesEnabledModuleResult1 })
 	local UseResult3 = ReactModule.useCallback(function(Promise, p2, p3)
-		-- upvalues: UseResult (copy), UseDispatchResult (copy), ReceivedConversationModule (upval), PromiseModule (upval), SendTextMessageModule (upval), StatusCodes (upval), AppChatNetworkingModule (upval), NavigateWithOsaGateModule (upval)
+		-- upvalues: UseResult (copy), UseDispatchResult (copy), ReceivedConversationModule (upval), PromiseModule (upval), SendTextMessageModule (upval), StatusCodes (upval), AppChatNetworkingModule (upval), NavigateWithOsaGateModule (upval), isSuccessfulResponse (upval)
 		return Promise:andThen(function(Result)
-			-- upvalues: UseResult (upval), p2 (copy), UseDispatchResult (upval), ReceivedConversationModule (upval), PromiseModule (upval), SendTextMessageModule (upval), p3 (copy), StatusCodes (upval), AppChatNetworkingModule (upval), NavigateWithOsaGateModule (upval)
+			-- upvalues: UseResult (upval), p2 (copy), UseDispatchResult (upval), ReceivedConversationModule (upval), PromiseModule (upval), SendTextMessageModule (upval), p3 (copy), StatusCodes (upval), AppChatNetworkingModule (upval), NavigateWithOsaGateModule (upval), isSuccessfulResponse (upval)
 			local Id = Result and Result.id
 			
 			if Result == nil or Id == nil or Id == "" or Result.source == "friends" or UseResult(Result, p2) ~= "eligible" then
@@ -103,15 +106,13 @@ return function(p1)
 				UseDispatchResult(ReceivedConversationModule(Result))
 			end
 			return PromiseModule.new(function(Callback)
-				-- upvalues: UseDispatchResult (upval), SendTextMessageModule (upval), Id (copy), p3 (upval), StatusCodes (upval), AppChatNetworkingModule (upval), NavigateWithOsaGateModule (upval)
+				-- upvalues: UseDispatchResult (upval), SendTextMessageModule (upval), Id (copy), p3 (upval), StatusCodes (upval), AppChatNetworkingModule (upval), NavigateWithOsaGateModule (upval), isSuccessfulResponse (upval)
 				local function sendMessage()
-					-- upvalues: UseDispatchResult (upval), SendTextMessageModule (upval), Id (upval), p3 (upval), Callback (copy), StatusCodes (upval), AppChatNetworkingModule (upval)
+					-- upvalues: UseDispatchResult (upval), SendTextMessageModule (upval), Id (upval), p3 (upval), Callback (copy), StatusCodes (upval), AppChatNetworkingModule (upval), isSuccessfulResponse (upval)
 					UseDispatchResult(SendTextMessageModule(Id, p3, nil)):andThen(function(Result)
-						-- upvalues: Callback (upval), StatusCodes (upval), AppChatNetworkingModule (upval), Id (upval)
-						local Message = Result and (Result.responseCode == StatusCodes.OK and (Result.responseBody and (Result.responseBody.messages and Result.responseBody.messages[1])))
-						local Status = Message and Message.status
-						local NoStatus: boolean = Message ~= nil and (Status == nil or (Status == "" or Status == AppChatNetworkingModule.Constants.ResponseStatus.SUCCESS))
-						Callback(if NoStatus then { status = "success", conversationId = Id } else { conversationId = nil, status = "failure" })
+						-- upvalues: Callback (upval), StatusCodes (upval), AppChatNetworkingModule (upval), Id (upval), isSuccessfulResponse (upval)
+						local IsSuccessfulResponse: boolean = isSuccessfulResponse(Result)
+						Callback(if IsSuccessfulResponse then { status = "success", conversationId = Id } else { conversationId = nil, status = "failure" })
 					end, function()
 						-- upvalues: Callback (upval)
 						Callback({ conversationId = nil, status = "failure" })
@@ -160,7 +161,11 @@ return function(p1)
 	end, { UseResult1, UseSelectorResult, UseResult3 })
 	local UseResult5 = ReactModule.useCallback(function(p2, p3)
 		-- upvalues: UseResult2 (copy), PromiseModule (upval), UseResult3 (copy), UseDispatchResult (copy), CreateConversationModule (upval)
-		return if UseResult2(p2) then UseResult3(UseDispatchResult(CreateConversationModule("one_to_one", { p2 })), true, p3) else PromiseModule.resolve({ conversationId = nil, status = "failure" })
+		if UseResult2(p2) then
+			return UseResult3(UseDispatchResult(CreateConversationModule("one_to_one", { p2 })), true, p3)
+		else
+			return PromiseModule.resolve({ conversationId = nil, status = "failure" })
+		end
 	end, { UseResult2, UseDispatchResult, UseResult3 })
 	local UseResult6 = ReactModule.useCallback(function(ConversationId)
 		-- upvalues: UseDispatchResult (copy), NavigateIntoChatModule1 (upval), NavigateIntoChatModule (upval), EnumScreensModule (upval)

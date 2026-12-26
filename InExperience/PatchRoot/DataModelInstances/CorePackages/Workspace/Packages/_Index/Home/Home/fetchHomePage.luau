@@ -1,4 +1,7 @@
-﻿local Home = script:FindFirstAncestor("Home")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.2ms ]]
+
+local Home = script:FindFirstAncestor("Home")
 local Parent = Home.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local DiscoveryAvailabilityModule = require(Parent.DiscoveryAvailability)
@@ -43,9 +46,9 @@ local FFlagLuaAppSduiHomeTtiMilestones = SharedFlagsModule.FFlagLuaAppSduiHomeTt
 local FFlagLuaAppAddHasOneByTwoFieldSdui = SharedFlagsModule.FFlagLuaAppAddHasOneByTwoFieldSdui
 local FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui = SharedFlagsModule.FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui
 
-local function _(p1, p2)
+local function resolveRequestIntent(RequestIntent, ForceRefresh) --[[ Line: 88 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: HomeConstantsModule (copy)
-	return if typeof(p1) == "string" and p1 ~= "" then p1 elseif p2 then HomeConstantsModule.RequestIntent.ManualRefresh else HomeConstantsModule.RequestIntent.LogIn
+	return if typeof(RequestIntent) == "string" and RequestIntent ~= "" then RequestIntent elseif ForceRefresh then HomeConstantsModule.RequestIntent.ManualRefresh else HomeConstantsModule.RequestIntent.LogIn
 end
 
 local function createHomePageRequestConfig(p1, p2)
@@ -78,7 +81,7 @@ local function createHomePageRequestConfig(p1, p2)
 	}
 end
 
-local _ = function(p1)
+local function readRequestId(p1) --[[ Line: 133 | Recovered 2 calls inlined by the compiler ]]
 	local RequestId = if type(p1) == "table" then p1.request_id else nil
 	
 	return if RequestId == nil or RequestId == "" then nil else RequestId
@@ -88,17 +91,15 @@ local function hasOneByTwoInResponse(p1): boolean
 	if type(p1) ~= "table" then
 		return false
 	end
-	local PageEntries = p1.page_entries or {}
-	for _, pageEntry in PageEntries do
-		local InputData = pageEntry.input_data
-		local Value = if InputData and InputData.kind then InputData.kind.value else nil
-		local ContentPools = if Value then Value.content_pools else nil
+	for _, Value in p1.page_entries or {} do
+		local InputData = Value.input_data
+		local Value1 = if InputData and InputData.kind then InputData.kind.value else nil
+		local ContentPools = if Value1 then Value1.content_pools else nil
 		
 		if ContentPools then
-			for _, contentPool in ContentPools do
-				local Items = contentPool.items or {}
-				for _, item in Items do
-					local Layout = item.layout
+			for _, ContentPool in ContentPools do
+				for _, Value11 in ContentPool.items or {} do
+					local Layout = Value11.layout
 					local ColSpan = if Layout then Layout.col_span or 1 else nil
 					
 					if Layout and Layout.row_span == 2 and ColSpan == 1 then
@@ -121,7 +122,7 @@ end
 
 local SduiPoolStore1 = nil
 
-local _ = function()
+local function registerOneByTwoTileFunnelListener()
 	-- upvalues: SduiPoolStore1 (ref), SduiPoolStore (copy), HomeConstantsModule (copy), OneByTwoTileTelemetry (copy)
 	SduiPoolStore1 = SduiPoolStore.getSduiPoolStore(HomeConstantsModule.ConfigKey)
 	SduiPoolStore1.setOneByTwoTileFunnelListener({
@@ -133,20 +134,19 @@ end
 local function logOneByTwoTileResponseReceivedFromDecodedResponse(p2)
 	-- upvalues: SduiCoreSystemModule (copy), OneByTwoTileTelemetry (copy)
 	if type(p2) ~= "table" then return end
-	local PageEntries = p2.page_entries or {}
-	for _, pageEntry in PageEntries do
-		local Value = pageEntry.input_data and (pageEntry.input_data.kind and pageEntry.input_data.kind.value)
-		local ContentPools = Value and Value.content_pools
+	for _, Value in p2.page_entries or {} do
+		local Value1 = Value.input_data and (Value.input_data.kind and Value.input_data.kind.value)
+		local ContentPools = Value1 and Value1.content_pools
 		
 		if ContentPools then
-			for _, value in SduiCoreSystemModule.getOneByTwoTileFlowIdsFromPools(ContentPools) do
+			for _, Value11 in SduiCoreSystemModule.getOneByTwoTileFlowIdsFromPools(ContentPools) do
 				OneByTwoTileTelemetry.logOneByTwoTileResponseReceived({
 					componentType = "OneByTwoTile",
 					isSdui = true,
-					oneByTwoTileFlowId = value.oneByTwoTileFlowId,
-					contentType = value.contentType,
-					adId = value.adId,
-					alignmentType = value.alignmentType
+					oneByTwoTileFlowId = Value11.oneByTwoTileFlowId,
+					contentType = Value11.contentType,
+					adId = Value11.adId,
+					alignmentType = Value11.alignmentType
 				})
 			end
 		end
@@ -154,24 +154,20 @@ local function logOneByTwoTileResponseReceivedFromDecodedResponse(p2)
 end
 
 local function commitHomeSession(_, p3)
-	-- upvalues: HomePageSessionModule (copy), GetSduiServiceDependenciesStoreFunction (copy), AppPage (copy), SetPageSessionTimestampFunction (copy)
-	local RequestId = if type(p3) == "table" then p3.request_id else nil
-	
-	if HomePageSessionModule:Commit(if RequestId == nil or RequestId == "" then nil else RequestId) then
+	-- upvalues: HomePageSessionModule (copy), GetSduiServiceDependenciesStoreFunction (copy), AppPage (copy), SetPageSessionTimestampFunction (copy), readRequestId (copy)
+	if HomePageSessionModule:Commit(readRequestId(p3)) then
 		local Dependencies = GetSduiServiceDependenciesStoreFunction().getDependencies(AppPage.Home)
 		assert(Dependencies, "dependencies is nil")
 		Dependencies.dispatch(SetPageSessionTimestampFunction(AppPage.Home))
-		
-		return
 	end
 end
 
-local _ = function(p3)
+local function setHomePageDataSource(Str) --[[ Line: 222 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: DiscoveryAvailabilityModule (copy)
-	DiscoveryAvailabilityModule.Signals.getCacheStore().setHomePageDataSource(p3)
+	DiscoveryAvailabilityModule.Signals.getCacheStore().setHomePageDataSource(Str)
 end
 
-local _ = function(): boolean
+local function isServingCachedHomePage(): boolean
 	-- upvalues: DiscoveryAvailabilityModule (copy)
 	return DiscoveryAvailabilityModule.Signals.getCacheStore().getHomePageDataSource(false) == "Cache"
 end
@@ -193,13 +189,11 @@ local function setHomePageDataStatuses(Status)
 	if Dependencies ~= nil then
 		Dependencies.dispatch({ type = "SetHomePageDataStatus", status = Status })
 		Dependencies.dispatch({ type = "SetFetchHomePageDataStatusAll", status = Status })
-		
-		return
 	end
 end
 
 local function fetchHomePage(PageTimer, p3)
-	-- upvalues: FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui (copy), SduiPoolStore1 (ref), SduiPoolStore (copy), HomeConstantsModule (copy), OneByTwoTileTelemetry (copy), GetSduiApiStoreFunction (copy), FFlagLuaAppSduiHomeTtiMilestones (copy), Count (ref), v1 (ref), LoggingProtocolModule (copy), setHomePageDataStatuses (copy), RetrievalStatus (copy), FFlagEnableHomePageSduiPrefetch (copy), HomePageSessionModule (copy), PrefetchProtocol (copy), GetResult (ref), Parent (copy), SduiCapabilities (copy), MeasureHomeCollectionLayoutModule (copy), HomePageFocusedFetchUtilsModule (copy), PromiseModule (copy), createHomePageRequestConfig (copy), SduiSharedUtilitiesModule (copy), FFlagLuaAppSduiHomePageSupport (copy), FriendRecommendations (copy), readFriendRecommendations (copy), commitHomeSession (copy), FFlagLuaAppSduiHomeFeedStats (copy), SduiLogger (copy), BuildHomeFeedStatsModule (copy), AppPage (copy), FFlagLuaAppAddHasOneByTwoFieldSdui (copy), hasOneByTwoInResponse (copy), logOneByTwoTileResponseReceivedFromDecodedResponse (copy), SduiErrors (copy), SduiParseHelpers (copy), SduiHomePageCachePayloadModule (copy), HomeOmniFeedCache (copy), DiscoveryAvailabilityModule (copy), FFlagHomePageSduiPrefetchExtendedClientCapabilities (copy), WriteHomePageSduiPrefetchClientCapabilitiesModule (copy), WriteHomePageSduiPrefetchDescriptorModule (copy), fetchHomePage (copy)
+	-- upvalues: FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui (copy), SduiPoolStore1 (ref), SduiPoolStore (copy), HomeConstantsModule (copy), OneByTwoTileTelemetry (copy), GetSduiApiStoreFunction (copy), FFlagLuaAppSduiHomeTtiMilestones (copy), Count (ref), v1 (ref), LoggingProtocolModule (copy), setHomePageDataStatuses (copy), RetrievalStatus (copy), FFlagEnableHomePageSduiPrefetch (copy), HomePageSessionModule (copy), PrefetchProtocol (copy), GetResult (ref), Parent (copy), SduiCapabilities (copy), MeasureHomeCollectionLayoutModule (copy), HomePageFocusedFetchUtilsModule (copy), PromiseModule (copy), createHomePageRequestConfig (copy), SduiSharedUtilitiesModule (copy), FFlagLuaAppSduiHomePageSupport (copy), FriendRecommendations (copy), readFriendRecommendations (copy), commitHomeSession (copy), FFlagLuaAppSduiHomeFeedStats (copy), SduiLogger (copy), BuildHomeFeedStatsModule (copy), AppPage (copy), FFlagLuaAppAddHasOneByTwoFieldSdui (copy), hasOneByTwoInResponse (copy), logOneByTwoTileResponseReceivedFromDecodedResponse (copy), SduiErrors (copy), SduiParseHelpers (copy), SduiHomePageCachePayloadModule (copy), HomeOmniFeedCache (copy), DiscoveryAvailabilityModule (copy), FFlagHomePageSduiPrefetchExtendedClientCapabilities (copy), WriteHomePageSduiPrefetchClientCapabilitiesModule (copy), WriteHomePageSduiPrefetchDescriptorModule (copy), fetchHomePage (copy), resolveRequestIntent (copy), readRequestId (copy), setHomePageDataSource (copy)
 	if FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui then
 		SduiPoolStore1 = SduiPoolStore.getSduiPoolStore(HomeConstantsModule.ConfigKey)
 		SduiPoolStore1.setOneByTwoTileFunnelListener({
@@ -212,7 +206,7 @@ local function fetchHomePage(PageTimer, p3)
 	local ForceRefresh = if p3 then p3.forceRefresh else nil
 	local ContextualFeatures = if p3 then p3.contextualFeatures else nil
 	local RequestIntent = if p3 then p3.requestIntent else nil
-	local RequestIntent1 = if typeof(RequestIntent) == "string" and RequestIntent ~= "" then RequestIntent elseif ForceRefresh then HomeConstantsModule.RequestIntent.ManualRefresh else HomeConstantsModule.RequestIntent.LogIn
+	local ResolveRequestIntentResult = resolveRequestIntent(RequestIntent, ForceRefresh)
 	local FocusedRefresh = if p3 then p3.focusedRefresh else nil
 	local _, Data2 = SduiApiStore.getData(ConfigKey)
 	local NoFocusedRefresh: boolean = if ForceRefresh then not SduiApiStore.isInFlight(ConfigKey) and not FocusedRefresh else Data2 and (not SduiApiStore.isInFlight(ConfigKey) and not FocusedRefresh)
@@ -243,12 +237,13 @@ local function fetchHomePage(PageTimer, p3)
 	if FFlagLuaAppSduiHomeTtiMilestones and NoFocusedRefresh1 then
 		GetResult = HomePageSessionModule:Get()
 	end
+	local HomePage = require(Parent.ServiceContractsProto).apppageplatform.home.home_page
 	local EnabledCapabilityNumbersWithoutExtendedMarker = SduiCapabilities.getEnabledCapabilityNumbersWithoutExtendedMarker()
 	local ClientCapabilities = SduiCapabilities.buildClientCapabilities()
-	local config = {
+	local Data = {
 		pageTimer = PageTimer,
-		homeApi = require(Parent.ServiceContractsProto).apppageplatform.home.home_page,
-		requestIntent = RequestIntent1,
+		homeApi = HomePage,
+		requestIntent = ResolveRequestIntentResult,
 		contextualFeatures = ContextualFeatures,
 		clientCapabilities = ClientCapabilities,
 		collectionLayout = if FFlagEnableHomePageSduiPrefetch then MeasureHomeCollectionLayoutModule() else nil
@@ -259,7 +254,7 @@ local function fetchHomePage(PageTimer, p3)
 		return PromiseModule.resolve(false), ConfigKey
 	end
 	local GetResult1 = if FFlagLuaAppSduiHomeTtiMilestones then HomePageSessionModule:Get() else nil
-	local HomePageRequestConfig = createHomePageRequestConfig(config, {
+	local HomePageRequestConfig = createHomePageRequestConfig(Data, {
 		configKey = ConfigKey,
 		sessionId = if FFlagLuaAppSduiHomeTtiMilestones then GetResult1 else HomePageSessionModule:Get(),
 		topicIds = if FocusedRefresh then { FocusedRefresh.topicId } else nil
@@ -271,15 +266,17 @@ local function fetchHomePage(PageTimer, p3)
 	end
 	if RegisterResult == nil then
 		function HomePageRequestConfig.onSuccess(p4, p5)
-			-- upvalues: FFlagLuaAppSduiHomePageSupport (upval), FriendRecommendations (upval), readFriendRecommendations (upval), commitHomeSession (upval), FFlagLuaAppSduiHomeFeedStats (upval), SduiLogger (upval), BuildHomeFeedStatsModule (upval), AppPage (upval), FFlagLuaAppAddHasOneByTwoFieldSdui (upval), hasOneByTwoInResponse (upval), FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui (upval), logOneByTwoTileResponseReceivedFromDecodedResponse (upval), SduiErrors (upval), SduiParseHelpers (upval), setHomePageDataStatuses (upval), RetrievalStatus (upval), FFlagLuaAppSduiHomeTtiMilestones (upval), v1 (upval), GetResult (upval), GetResult1 (copy), LoggingProtocolModule (upval), SduiHomePageCachePayloadModule (upval), HomeOmniFeedCache (upval), DiscoveryAvailabilityModule (upval), FFlagEnableHomePageSduiPrefetch (upval), FFlagHomePageSduiPrefetchExtendedClientCapabilities (upval), WriteHomePageSduiPrefetchClientCapabilitiesModule (upval), ClientCapabilities (copy), WriteHomePageSduiPrefetchDescriptorModule (upval), EnabledCapabilityNumbersWithoutExtendedMarker (copy)
+			-- upvalues: FFlagLuaAppSduiHomePageSupport (upval), FriendRecommendations (upval), readFriendRecommendations (upval), commitHomeSession (upval), FFlagLuaAppSduiHomeFeedStats (upval), SduiLogger (upval), BuildHomeFeedStatsModule (upval), AppPage (upval), FFlagLuaAppAddHasOneByTwoFieldSdui (upval), hasOneByTwoInResponse (upval), FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui (upval), logOneByTwoTileResponseReceivedFromDecodedResponse (upval), SduiErrors (upval), SduiParseHelpers (upval), setHomePageDataStatuses (upval), RetrievalStatus (upval), FFlagLuaAppSduiHomeTtiMilestones (upval), v1 (upval), GetResult (upval), GetResult1 (copy), LoggingProtocolModule (upval), SduiHomePageCachePayloadModule (upval), HomeOmniFeedCache (upval), DiscoveryAvailabilityModule (upval), FFlagEnableHomePageSduiPrefetch (upval), FFlagHomePageSduiPrefetchExtendedClientCapabilities (upval), WriteHomePageSduiPrefetchClientCapabilitiesModule (upval), ClientCapabilities (copy), WriteHomePageSduiPrefetchDescriptorModule (upval), EnabledCapabilityNumbersWithoutExtendedMarker (copy), readRequestId (upval), setHomePageDataSource (upval)
 			if FFlagLuaAppSduiHomePageSupport then
 				FriendRecommendations.getStore().replaceFriendRecommendations((readFriendRecommendations(p5)))
 			end
 			commitHomeSession(p4, p5)
 			
 			if FFlagLuaAppSduiHomeFeedStats then
-				local RequestId = if type(p5) == "table" then p5.request_id else nil
-				SduiLogger.reportSduiV2FeedStats(BuildHomeFeedStatsModule(p5), AppPage.Home, if RequestId == nil or RequestId == "" then nil else RequestId, nil, if FFlagLuaAppAddHasOneByTwoFieldSdui then hasOneByTwoInResponse(p5) else nil)
+				local ReportSduiV2FeedStatsFunction: (any, any, any, any, any) -> () = SduiLogger.reportSduiV2FeedStats
+				local HomeFeedStatsModule = BuildHomeFeedStatsModule(p5)
+				local Home = AppPage.Home
+				ReportSduiV2FeedStatsFunction(HomeFeedStatsModule, Home, readRequestId(p5), nil, if FFlagLuaAppAddHasOneByTwoFieldSdui then hasOneByTwoInResponse(p5) else nil)
 			end
 			if FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui then
 				local Success, Result = pcall(function()
@@ -312,7 +309,7 @@ local function fetchHomePage(PageTimer, p3)
 						HomeOmniFeedCache.cacheSduiHomePageData(SduiHomePageCachePayloadModule.serializeSduiHomePageCache(SduiHomePageCachePayload))
 					end
 				end)
-				DiscoveryAvailabilityModule.Signals.getCacheStore().setHomePageDataSource("API")
+				setHomePageDataSource("API")
 			end
 			if FFlagEnableHomePageSduiPrefetch then
 				if FFlagHomePageSduiPrefetchExtendedClientCapabilities then
@@ -330,8 +327,8 @@ local function fetchHomePage(PageTimer, p3)
 				return SduiHomePageCachePayloadModule.deserializeSduiHomePageCache(HomeOmniFeedCache.getCachedSduiHomePageData())
 			end,
 			onApplied = function()
-				-- upvalues: DiscoveryAvailabilityModule (upval), setHomePageDataStatuses (upval), RetrievalStatus (upval), FFlagLuaAppSduiHomeTtiMilestones (upval), v1 (upval), GetResult (upval), GetResult1 (copy), LoggingProtocolModule (upval)
-				DiscoveryAvailabilityModule.Signals.getCacheStore().setHomePageDataSource("Cache")
+				-- upvalues: DiscoveryAvailabilityModule (upval), setHomePageDataStatuses (upval), RetrievalStatus (upval), FFlagLuaAppSduiHomeTtiMilestones (upval), v1 (upval), GetResult (upval), GetResult1 (copy), LoggingProtocolModule (upval), setHomePageDataSource (upval)
+				setHomePageDataSource("Cache")
 				setHomePageDataStatuses(RetrievalStatus.Done)
 				
 				if FFlagLuaAppSduiHomeTtiMilestones and v1 ~= nil and GetResult == GetResult1 then

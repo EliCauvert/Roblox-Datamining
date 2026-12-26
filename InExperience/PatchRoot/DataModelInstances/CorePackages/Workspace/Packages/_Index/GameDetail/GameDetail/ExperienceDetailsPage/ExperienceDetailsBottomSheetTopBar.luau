@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GameDetail").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Parent = script:FindFirstAncestor("GameDetail").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
@@ -24,12 +27,12 @@ return function(p1)
 			
 			return
 		end
-		local function updateTopBarState()
+		local function updateTopBarState() --[[ Line: 49 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: Current (copy), p1 (upval), NewSmall (upval), UseBindingResult2 (upval)
 			UseBindingResult2(1 - math.clamp((math.ceil(Current.AbsolutePosition.Y) + p1.deviceInsets.top - p1.topBarHeight - NewSmall) / math.max(p1.fullH - p1.briefH, 1), 0, 1))
 		end
 		
-		UseBindingResult2(1 - math.clamp((math.ceil(Current.AbsolutePosition.Y) + p1.deviceInsets.top - p1.topBarHeight - NewSmall) / math.max(p1.fullH - p1.briefH, 1), 0, 1))
+		updateTopBarState()
 		local Connection = Current:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateTopBarState)
 		
 		return function()
@@ -75,8 +78,8 @@ return function(p1)
 			Position = UDim2.new(0, 0, 0, if ShouldUseDeviceSafeInsets then -p1.deviceInsets.top else 0),
 			Size = UDim2.new(1, 0, 0, p1.topBarHeight),
 			BackgroundColor3 = Tokens.Color.Surface.Surface_0.Color3,
-			GroupTransparency = if p1.shouldMountAsFullView then 0 else UseBindingResult:map(function(p2: number): number
-				return 1 - p2
+			GroupTransparency = if p1.shouldMountAsFullView then 0 else UseBindingResult:map(function(A: number): number
+				return 1 - A
 			end),
 			BorderColor3 = Tokens.Color.Common.Shimmer.Color3
 		}, {

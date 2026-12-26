@@ -1,5 +1,9 @@
-﻿local GameTile = script:FindFirstAncestor("GameTile")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
+
+local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
+local DiscoveryTypesModule = require(Parent.DiscoveryTypes)
 local ReactModule = require(Parent.React)
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local VideoActions = require(Parent.VideoUtils).AnalyticsEnums.VideoActions
@@ -16,20 +20,20 @@ local DiscoveryVideoPlayEventFunction = DiscoveryAnalyticsModule.Events.discover
 local FFlagLuaAppEnableNxMRoduxApportioning = require(Parent.SharedFlags).FFlagLuaAppEnableNxMRoduxApportioning
 local FFlagLuaAppHomeMomentVideoFallback = require(Parent.SharedFlags).FFlagLuaAppHomeMomentVideoFallback
 local FFlagLuaAppDiscoveryMomentVideoTelemetry = require(Parent.SharedFlags).FFlagLuaAppDiscoveryMomentVideoTelemetry
-local OmniRecommendationsContentType = require(Parent.DiscoveryTypes).OmniRecommendationsContentType
+local OmniRecommendationsContentType = DiscoveryTypesModule.OmniRecommendationsContentType
 
-local function _(p1, p2)
+local function getGameSortId(p1, p2) --[[ Line: 33 | Recovered 1 call inlined by the compiler ]]
 	return if p1 == nil then nil elseif p2 then p1.topicId else p1.gameSetTypeId
 end
 
-local _ = function(p1, p2)
+local function getVideoAssetId(p1, GameSetTypeId) --[[ Line: 45 | Recovered 4 calls inlined by the compiler ]]
 	-- upvalues: FFlagLuaAppEnableNxMRoduxApportioning (copy), GetGameTileLayoutDataModule (copy), FFlagLuaAppHomeMomentVideoFallback (copy), GetLayoutDataVideoModule (copy)
 	if p1 and p1.primaryWideVideoAssetId then
 		return p1.primaryWideVideoAssetId
 	elseif FFlagLuaAppEnableNxMRoduxApportioning and p1 and p1.primaryVideoAssetId then
 		return p1.primaryVideoAssetId
 	else
-		local GameTileLayoutDataModule = GetGameTileLayoutDataModule(p1, p2)
+		local GameTileLayoutDataModule = GetGameTileLayoutDataModule(p1, GameSetTypeId)
 		
 		if FFlagLuaAppHomeMomentVideoFallback then
 			local LayoutDataVideoModule = GetLayoutDataVideoModule(GameTileLayoutDataModule)
@@ -41,7 +45,7 @@ local _ = function(p1, p2)
 	end
 end
 
-local _ = function(p1, p2)
+local function getVideoAssetIdAndIsMoment(p1, p2)
 	-- upvalues: FFlagLuaAppEnableNxMRoduxApportioning (copy), GetGameTileLayoutDataModule (copy), GetLayoutDataVideoModule (copy)
 	if FFlagLuaAppEnableNxMRoduxApportioning and p1 and p1.primaryVideoAssetId then
 		return p1.primaryVideoAssetId, false
@@ -53,70 +57,15 @@ local _ = function(p1, p2)
 end
 
 return function(p1, p2, PageContext, SortPos, p3)
-	-- upvalues: ReactModule (copy), MutedErrorFunction (copy), FFlagLuaAppDiscoveryMomentVideoTelemetry (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), GetGameTileLayoutDataModule (copy), GetLayoutDataVideoModule (copy), FFlagLuaAppHomeMomentVideoFallback (copy), DiscoveryVideoPlayEventFunction (copy), OmniRecommendationsContentType (copy), DiscoveryEventErrorLogger (copy), DiscoveryVideoLoadEventFunction (copy), VideoLogger (copy), VideoActions (copy), DiscoveryVideoLoopEventFunction (copy), DiscoveryVideoEndEventFunction (copy)
-	local TopicId = if p1 == nil then nil elseif p2 then p1.topicId else p1.gameSetTypeId
+	-- upvalues: ReactModule (copy), MutedErrorFunction (copy), FFlagLuaAppDiscoveryMomentVideoTelemetry (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), GetGameTileLayoutDataModule (copy), GetLayoutDataVideoModule (copy), FFlagLuaAppHomeMomentVideoFallback (copy), DiscoveryVideoPlayEventFunction (copy), OmniRecommendationsContentType (copy), DiscoveryEventErrorLogger (copy), DiscoveryVideoLoadEventFunction (copy), VideoLogger (copy), VideoActions (copy), DiscoveryVideoLoopEventFunction (copy), DiscoveryVideoEndEventFunction (copy), getGameSortId (copy), getVideoAssetId (copy)
+	local GameSortId = getGameSortId(p1, p2)
 	local UseResult = ReactModule.useCallback(function(p4, p5)
-		-- upvalues: p3 (copy), MutedErrorFunction (upval), FFlagLuaAppDiscoveryMomentVideoTelemetry (upval), TopicId (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), GetGameTileLayoutDataModule (upval), GetLayoutDataVideoModule (upval), FFlagLuaAppHomeMomentVideoFallback (upval), DiscoveryVideoPlayEventFunction (upval), PageContext (copy), SortPos (copy)
+		-- upvalues: p3 (copy), MutedErrorFunction (upval), FFlagLuaAppDiscoveryMomentVideoTelemetry (upval), GameSortId (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), GetGameTileLayoutDataModule (upval), GetLayoutDataVideoModule (upval), FFlagLuaAppHomeMomentVideoFallback (upval), DiscoveryVideoPlayEventFunction (upval), PageContext (copy), SortPos (copy), getVideoAssetId (upval)
 		if p4 ~= nil and p3 ~= nil then
 			local v1 = p3[p4]
 			
 			if not v1 then
 				MutedErrorFunction("reportVideoPlay requires a valid entry")
-			end
-			local v2: boolean? = nil
-			local AssetId1 = nil
-			
-			if FFlagLuaAppDiscoveryMomentVideoTelemetry then
-				local AssetId = nil
-				local IsIsMoment = nil
-				if FFlagLuaAppEnableNxMRoduxApportioning and v1 and v1.primaryVideoAssetId then
-					AssetId = v1.primaryVideoAssetId
-					IsIsMoment = false
-				else
-					local LayoutDataVideoModule = GetLayoutDataVideoModule(GetGameTileLayoutDataModule(v1, TopicId), v1 and v1.primaryWideVideoAssetId)
-					AssetId = LayoutDataVideoModule and LayoutDataVideoModule.assetId
-					IsIsMoment = LayoutDataVideoModule ~= nil and LayoutDataVideoModule.isMoment == true
-				end
-				AssetId1 = AssetId
-				v2 = IsIsMoment
-			elseif v1 and v1.primaryWideVideoAssetId then
-				AssetId1 = v1.primaryWideVideoAssetId
-			elseif FFlagLuaAppEnableNxMRoduxApportioning and v1 and v1.primaryVideoAssetId then
-				AssetId1 = v1.primaryVideoAssetId
-			else
-				local GameTileLayoutDataModule = GetGameTileLayoutDataModule(v1, TopicId)
-				
-				if FFlagLuaAppHomeMomentVideoFallback then
-					local LayoutDataVideoModule = GetLayoutDataVideoModule(GameTileLayoutDataModule)
-					AssetId1 = LayoutDataVideoModule and LayoutDataVideoModule.assetId
-				else
-					AssetId1 = GameTileLayoutDataModule and (GameTileLayoutDataModule.primaryMediaAsset and GameTileLayoutDataModule.primaryMediaAsset.wideVideoAssetId)
-				end
-			end
-			if not AssetId1 then
-				MutedErrorFunction("reportVideoPlay requires a valid videoAssetId")
-			end
-			DiscoveryVideoPlayEventFunction(PageContext, {
-				videoAssetId = AssetId1,
-				videoPlaybackSessionId = p5 or "INVALID_SESSION_ID",
-				universeId = v1.universeId,
-				rootPlaceId = v1.placeId,
-				gameSetTypeId = TopicId,
-				sortPos = SortPos,
-				nativeAdData = v1.adId,
-				tileType = v1.componentType,
-				contentType = v1.contentType,
-				isMoment = if FFlagLuaAppDiscoveryMomentVideoTelemetry then v2 else nil
-			})
-		end
-	end, { PageContext, p3, TopicId, SortPos })
-	local UseResult1 = ReactModule.useCallback(function(Index, p4, TotalDuration, LoadTime)
-		-- upvalues: p3 (copy), MutedErrorFunction (upval), FFlagLuaAppDiscoveryMomentVideoTelemetry (upval), TopicId (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), GetGameTileLayoutDataModule (upval), GetLayoutDataVideoModule (upval), FFlagLuaAppHomeMomentVideoFallback (upval), OmniRecommendationsContentType (upval), DiscoveryEventErrorLogger (upval), PageContext (copy), DiscoveryVideoLoadEventFunction (upval), SortPos (copy), VideoLogger (upval), VideoActions (upval)
-		if Index ~= nil and p3 ~= nil then
-			local v1 = p3[Index]
-			
-			if not v1 then
-				MutedErrorFunction("reportVideoLoad requires a valid entry")
 			end
 			local v2: boolean? = nil
 			local VideoAssetId = nil
@@ -128,25 +77,58 @@ return function(p1, p2, PageContext, SortPos, p3)
 					AssetId = v1.primaryVideoAssetId
 					IsIsMoment = false
 				else
-					local LayoutDataVideoModule = GetLayoutDataVideoModule(GetGameTileLayoutDataModule(v1, TopicId), v1 and v1.primaryWideVideoAssetId)
+					local LayoutDataVideoModule = GetLayoutDataVideoModule(GetGameTileLayoutDataModule(v1, GameSortId), v1 and v1.primaryWideVideoAssetId)
 					AssetId = LayoutDataVideoModule and LayoutDataVideoModule.assetId
 					IsIsMoment = LayoutDataVideoModule ~= nil and LayoutDataVideoModule.isMoment == true
 				end
 				VideoAssetId = AssetId
 				v2 = IsIsMoment
-			elseif v1 and v1.primaryWideVideoAssetId then
-				VideoAssetId = v1.primaryWideVideoAssetId
-			elseif FFlagLuaAppEnableNxMRoduxApportioning and v1 and v1.primaryVideoAssetId then
-				VideoAssetId = v1.primaryVideoAssetId
 			else
-				local GameTileLayoutDataModule = GetGameTileLayoutDataModule(v1, TopicId)
-				
-				if FFlagLuaAppHomeMomentVideoFallback then
-					local LayoutDataVideoModule = GetLayoutDataVideoModule(GameTileLayoutDataModule)
-					VideoAssetId = LayoutDataVideoModule and LayoutDataVideoModule.assetId
+				VideoAssetId = getVideoAssetId(v1, GameSortId)
+			end
+			if not VideoAssetId then
+				MutedErrorFunction("reportVideoPlay requires a valid videoAssetId")
+			end
+			DiscoveryVideoPlayEventFunction(PageContext, {
+				videoAssetId = VideoAssetId,
+				videoPlaybackSessionId = p5 or "INVALID_SESSION_ID",
+				universeId = v1.universeId,
+				rootPlaceId = v1.placeId,
+				gameSetTypeId = GameSortId,
+				sortPos = SortPos,
+				nativeAdData = v1.adId,
+				tileType = v1.componentType,
+				contentType = v1.contentType,
+				isMoment = if FFlagLuaAppDiscoveryMomentVideoTelemetry then v2 else nil
+			})
+		end
+	end, { PageContext, p3, GameSortId, SortPos })
+	local UseResult1 = ReactModule.useCallback(function(Index, p4, TotalDuration, LoadTime)
+		-- upvalues: p3 (copy), MutedErrorFunction (upval), FFlagLuaAppDiscoveryMomentVideoTelemetry (upval), GameSortId (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), GetGameTileLayoutDataModule (upval), GetLayoutDataVideoModule (upval), FFlagLuaAppHomeMomentVideoFallback (upval), OmniRecommendationsContentType (upval), DiscoveryEventErrorLogger (upval), PageContext (copy), DiscoveryVideoLoadEventFunction (upval), SortPos (copy), VideoLogger (upval), VideoActions (upval), getVideoAssetId (upval)
+		if Index ~= nil and p3 ~= nil then
+			local v1 = p3[Index]
+			
+			if not v1 then
+				MutedErrorFunction("reportVideoLoad requires a valid entry")
+			end
+			local v2: boolean? = nil
+			local VideoAssetId = nil
+			
+			if FFlagLuaAppDiscoveryMomentVideoTelemetry then
+				local IsIsMoment = nil
+				local AssetId = nil
+				if FFlagLuaAppEnableNxMRoduxApportioning and v1 and v1.primaryVideoAssetId then
+					AssetId = v1.primaryVideoAssetId
+					IsIsMoment = false
 				else
-					VideoAssetId = GameTileLayoutDataModule and (GameTileLayoutDataModule.primaryMediaAsset and GameTileLayoutDataModule.primaryMediaAsset.wideVideoAssetId)
+					local LayoutDataVideoModule = GetLayoutDataVideoModule(GetGameTileLayoutDataModule(v1, GameSortId), v1 and v1.primaryWideVideoAssetId)
+					AssetId = LayoutDataVideoModule and LayoutDataVideoModule.assetId
+					IsIsMoment = LayoutDataVideoModule ~= nil and LayoutDataVideoModule.isMoment == true
 				end
+				VideoAssetId = AssetId
+				v2 = IsIsMoment
+			else
+				VideoAssetId = getVideoAssetId(v1, GameSortId)
 			end
 			if not VideoAssetId then
 				MutedErrorFunction("reportVideoLoad requires a valid videoAssetId")
@@ -157,7 +139,7 @@ return function(p1, p2, PageContext, SortPos, p3)
 				DiscoveryEventErrorLogger.reportError("UnifiedVideoEngagementEvent_MissingUniverseId", `reportVideoLoad: entry at index {Index} is missing universeId for unified "load" on page "{PageContext}"`, {
 					index = Index,
 					pageContext = PageContext,
-					gameSortId = TopicId,
+					gameSortId = GameSortId,
 					placeId = v1.placeId,
 					videoAssetId = VideoAssetId
 				})
@@ -169,7 +151,7 @@ return function(p1, p2, PageContext, SortPos, p3)
 				loadTime = LoadTime,
 				universeId = v1.universeId,
 				rootPlaceId = v1.placeId,
-				gameSetTypeId = TopicId,
+				gameSetTypeId = GameSortId,
 				sortPos = SortPos,
 				nativeAdData = v1.adId,
 				tileType = v1.componentType,
@@ -185,8 +167,6 @@ return function(p1, p2, PageContext, SortPos, p3)
 						sourceId = if IsContentTypeMatch then tostring(v1.clickoutUrl) else tostring(v1.universeId),
 						playbackSessionId = p4 or "INVALID_SESSION_ID"
 					}, { loadTime = LoadTime })
-					
-					return
 				end
 			elseif v1.universeId and VideoAssetId then
 				VideoLogger.reportVideoAction(VideoActions.load, PageContext, {
@@ -197,9 +177,9 @@ return function(p1, p2, PageContext, SortPos, p3)
 				}, { loadTime = LoadTime })
 			end
 		end
-	end, { PageContext, p3, TopicId, SortPos })
+	end, { PageContext, p3, GameSortId, SortPos })
 	local UseResult2 = ReactModule.useCallback(function(p5, p6)
-		-- upvalues: p3 (copy), MutedErrorFunction (upval), FFlagLuaAppDiscoveryMomentVideoTelemetry (upval), TopicId (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), GetGameTileLayoutDataModule (upval), GetLayoutDataVideoModule (upval), FFlagLuaAppHomeMomentVideoFallback (upval), DiscoveryVideoLoopEventFunction (upval), PageContext (copy), SortPos (copy)
+		-- upvalues: p3 (copy), MutedErrorFunction (upval), FFlagLuaAppDiscoveryMomentVideoTelemetry (upval), GameSortId (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), GetGameTileLayoutDataModule (upval), GetLayoutDataVideoModule (upval), FFlagLuaAppHomeMomentVideoFallback (upval), DiscoveryVideoLoopEventFunction (upval), PageContext (copy), SortPos (copy), getVideoAssetId (upval)
 		if p5 ~= nil and p3 ~= nil then
 			local v3 = p3[p5]
 			
@@ -207,7 +187,7 @@ return function(p1, p2, PageContext, SortPos, p3)
 				MutedErrorFunction("reportVideoLoop requires a valid entry")
 			end
 			local v4: boolean? = nil
-			local AssetId1 = nil
+			local VideoAssetId = nil
 			
 			if FFlagLuaAppDiscoveryMomentVideoTelemetry then
 				local AssetId = nil
@@ -216,35 +196,24 @@ return function(p1, p2, PageContext, SortPos, p3)
 					AssetId = v3.primaryVideoAssetId
 					IsIsMoment = false
 				else
-					local LayoutDataVideoModule = GetLayoutDataVideoModule(GetGameTileLayoutDataModule(v3, TopicId), v3 and v3.primaryWideVideoAssetId)
+					local LayoutDataVideoModule = GetLayoutDataVideoModule(GetGameTileLayoutDataModule(v3, GameSortId), v3 and v3.primaryWideVideoAssetId)
 					AssetId = LayoutDataVideoModule and LayoutDataVideoModule.assetId
 					IsIsMoment = LayoutDataVideoModule ~= nil and LayoutDataVideoModule.isMoment == true
 				end
-				AssetId1 = AssetId
+				VideoAssetId = AssetId
 				v4 = IsIsMoment
-			elseif v3 and v3.primaryWideVideoAssetId then
-				AssetId1 = v3.primaryWideVideoAssetId
-			elseif FFlagLuaAppEnableNxMRoduxApportioning and v3 and v3.primaryVideoAssetId then
-				AssetId1 = v3.primaryVideoAssetId
 			else
-				local GameTileLayoutDataModule = GetGameTileLayoutDataModule(v3, TopicId)
-				
-				if FFlagLuaAppHomeMomentVideoFallback then
-					local LayoutDataVideoModule = GetLayoutDataVideoModule(GameTileLayoutDataModule)
-					AssetId1 = LayoutDataVideoModule and LayoutDataVideoModule.assetId
-				else
-					AssetId1 = GameTileLayoutDataModule and (GameTileLayoutDataModule.primaryMediaAsset and GameTileLayoutDataModule.primaryMediaAsset.wideVideoAssetId)
-				end
+				VideoAssetId = getVideoAssetId(v3, GameSortId)
 			end
-			if not AssetId1 then
+			if not VideoAssetId then
 				MutedErrorFunction("reportVideoLoop requires a valid videoAssetId")
 			end
 			DiscoveryVideoLoopEventFunction(PageContext, {
-				videoAssetId = AssetId1,
+				videoAssetId = VideoAssetId,
 				videoPlaybackSessionId = p6 or "INVALID_SESSION_ID",
 				universeId = v3.universeId,
 				rootPlaceId = v3.placeId,
-				gameSetTypeId = TopicId,
+				gameSetTypeId = GameSortId,
 				sortPos = SortPos,
 				nativeAdData = v3.adId,
 				tileType = v3.componentType,
@@ -252,9 +221,9 @@ return function(p1, p2, PageContext, SortPos, p3)
 				isMoment = if FFlagLuaAppDiscoveryMomentVideoTelemetry then v4 else nil
 			})
 		end
-	end, { PageContext, p3, TopicId, SortPos })
+	end, { PageContext, p3, GameSortId, SortPos })
 	local UseResult3 = ReactModule.useCallback(function(p5, EndReason, p6, PlaybackTime, TargetUniverseId)
-		-- upvalues: p3 (copy), MutedErrorFunction (upval), FFlagLuaAppDiscoveryMomentVideoTelemetry (upval), TopicId (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), GetGameTileLayoutDataModule (upval), GetLayoutDataVideoModule (upval), FFlagLuaAppHomeMomentVideoFallback (upval), DiscoveryVideoEndEventFunction (upval), PageContext (copy), SortPos (copy)
+		-- upvalues: p3 (copy), MutedErrorFunction (upval), FFlagLuaAppDiscoveryMomentVideoTelemetry (upval), GameSortId (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), GetGameTileLayoutDataModule (upval), GetLayoutDataVideoModule (upval), FFlagLuaAppHomeMomentVideoFallback (upval), DiscoveryVideoEndEventFunction (upval), PageContext (copy), SortPos (copy), getVideoAssetId (upval)
 		if p5 ~= nil and p3 ~= nil then
 			local v3 = p3[p5]
 			
@@ -262,7 +231,7 @@ return function(p1, p2, PageContext, SortPos, p3)
 				MutedErrorFunction("reportVideoEnd requires a valid entry")
 			end
 			local v4: boolean? = nil
-			local AssetId1 = nil
+			local VideoAssetId = nil
 			
 			if FFlagLuaAppDiscoveryMomentVideoTelemetry then
 				local AssetId = nil
@@ -271,37 +240,26 @@ return function(p1, p2, PageContext, SortPos, p3)
 					AssetId = v3.primaryVideoAssetId
 					IsIsMoment = false
 				else
-					local LayoutDataVideoModule = GetLayoutDataVideoModule(GetGameTileLayoutDataModule(v3, TopicId), v3 and v3.primaryWideVideoAssetId)
+					local LayoutDataVideoModule = GetLayoutDataVideoModule(GetGameTileLayoutDataModule(v3, GameSortId), v3 and v3.primaryWideVideoAssetId)
 					AssetId = LayoutDataVideoModule and LayoutDataVideoModule.assetId
 					IsIsMoment = LayoutDataVideoModule ~= nil and LayoutDataVideoModule.isMoment == true
 				end
-				AssetId1 = AssetId
+				VideoAssetId = AssetId
 				v4 = IsIsMoment
-			elseif v3 and v3.primaryWideVideoAssetId then
-				AssetId1 = v3.primaryWideVideoAssetId
-			elseif FFlagLuaAppEnableNxMRoduxApportioning and v3 and v3.primaryVideoAssetId then
-				AssetId1 = v3.primaryVideoAssetId
 			else
-				local GameTileLayoutDataModule = GetGameTileLayoutDataModule(v3, TopicId)
-				
-				if FFlagLuaAppHomeMomentVideoFallback then
-					local LayoutDataVideoModule = GetLayoutDataVideoModule(GameTileLayoutDataModule)
-					AssetId1 = LayoutDataVideoModule and LayoutDataVideoModule.assetId
-				else
-					AssetId1 = GameTileLayoutDataModule and (GameTileLayoutDataModule.primaryMediaAsset and GameTileLayoutDataModule.primaryMediaAsset.wideVideoAssetId)
-				end
+				VideoAssetId = getVideoAssetId(v3, GameSortId)
 			end
-			if not AssetId1 then
+			if not VideoAssetId then
 				MutedErrorFunction("reportVideoEnd requires a valid videoAssetId")
 			end
 			DiscoveryVideoEndEventFunction(PageContext, {
-				videoAssetId = AssetId1,
+				videoAssetId = VideoAssetId,
 				videoPlaybackSessionId = p6 or "INVALID_SESSION_ID",
 				endReason = EndReason,
 				playbackTime = PlaybackTime,
 				universeId = v3.universeId,
 				rootPlaceId = v3.placeId,
-				gameSetTypeId = TopicId,
+				gameSetTypeId = GameSortId,
 				sortPos = SortPos,
 				targetUniverseId = TargetUniverseId,
 				nativeAdData = v3.adId,
@@ -310,7 +268,7 @@ return function(p1, p2, PageContext, SortPos, p3)
 				isMoment = if FFlagLuaAppDiscoveryMomentVideoTelemetry then v4 else nil
 			})
 		end
-	end, { PageContext, p3, TopicId, SortPos })
+	end, { PageContext, p3, GameSortId, SortPos })
 	
 	return (ReactModule.useMemo(function()
 		-- upvalues: UseResult (copy), UseResult1 (copy), UseResult2 (copy), UseResult3 (copy)

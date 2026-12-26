@@ -1,19 +1,22 @@
-﻿return function(p1): string
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+return function(p1): string
 	local Traceback: string = debug.traceback()
 	local v1: number? = nil
-	local v2 = 1
+	local A = 1
 	
 	for _ = 1, 1 + (p1 or 5) do
-		local _, EndIndex = Traceback:find("\n", v2, true)
+		local _, EndIndex = Traceback:find("\n", A, true)
 		
 		if not EndIndex then
 			return Traceback:sub(v1 or 1)
 		end
-		v2 = EndIndex + 1
+		A = EndIndex + 1
 		
 		if not v1 then
-			v1 = v2
+			v1 = A
 		end
 	end
-	return Traceback:sub(v1 or 1, v2 - 1)
+	return Traceback:sub(v1 or 1, A - 1)
 end

@@ -1,7 +1,10 @@
-﻿local Default = require(script:FindFirstAncestor("AuthAnalytics").Parent.LoggingProtocol).default
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Default = require(script:FindFirstAncestor("AuthAnalytics").Parent.LoggingProtocol).default
 local TelemetryConfigsModule = require(script.Parent.TelemetryConfigs)
 local LuaAppCredentialSheetEventStream = game:DefineFastFlag("LuaAppCredentialSheetEventStream", false)
-local config = {
+local Map = {
 	[TelemetryConfigsModule.IosAuthServiceLoginCredentialSheetShownConfig.eventName] = TelemetryConfigsModule.IosAuthServiceLoginCredentialSheetShownEventConfig,
 	[TelemetryConfigsModule.IosAuthServiceLoginCredentialSheetPasswordSelectedConfig.eventName] = TelemetryConfigsModule.IosAuthServiceLoginCredentialSheetPasswordSelectedEventConfig,
 	[TelemetryConfigsModule.IosAuthServiceLoginCredentialSheetPasskeySelectedConfig.eventName] = TelemetryConfigsModule.IosAuthServiceLoginCredentialSheetPasskeySelectedEventConfig,
@@ -14,16 +17,14 @@ local config = {
 
 return {
 	report = function(p1, p2)
-		-- upvalues: Default (copy), LuaAppCredentialSheetEventStream (copy), config (copy)
+		-- upvalues: Default (copy), LuaAppCredentialSheetEventStream (copy), Map (copy)
 		Default:logRobloxTelemetryCounter(p1, 1, p2)
 		
 		if not LuaAppCredentialSheetEventStream then return end
-		local Entry = config[p1.eventName]
+		local Entry = Map[p1.eventName]
 		
 		if Entry ~= nil then
 			Default:logRobloxTelemetryEvent(Entry, nil, p2)
-			
-			return
 		end
 	end
 }

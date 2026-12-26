@@ -1,4 +1,7 @@
-﻿local ExperienceStateRecordingService = game:GetService("ExperienceStateRecordingService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local ExperienceStateRecordingService = game:GetService("ExperienceStateRecordingService")
 local UserInputService = game:GetService("UserInputService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Parent = script.Parent
@@ -38,12 +41,8 @@ return {
 			if PlayButton == p1.PlayButton then
 				if p1.state.Playing then
 					p1.SetPaused()
-					
-					return
 				else
 					p1.SetPlaying()
-					
-					return
 				end
 			elseif PlayButton == p1.StopButton then
 				p1.StopButton:SetAttribute("useHoverColor", false)
@@ -52,8 +51,6 @@ return {
 				p1.LoadingLabel.Text = "Returning To Replay Browser"
 				p1.state.Loading = true
 				ReplicatedStorage:WaitForChild("TeleportRequest"):FireServer()
-				
-				return
 			else
 				if PlayButton == p1.ReverseButton then
 					p1.state.Reversing = true

@@ -1,15 +1,18 @@
-﻿local Ended = game:GetEngineFeature("VoiceChatSupported") and Enum.VoiceChatState.Ended or nil
-local config = { voiceEnabled = false, voiceState = Ended }
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Ended = game:GetEngineFeature("VoiceChatSupported") and Enum.VoiceChatState.Ended or nil
+local Data = { voiceEnabled = false, voiceState = Ended }
 local ReactModule = require(game:GetService("CorePackages").Packages.React)
 local Default = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.VoiceChat.VoiceChatServiceManager).default
-local Context = ReactModule.createContext(config)
+local Context = ReactModule.createContext(Data)
 
 return {
 	Provider = function(p1)
-		-- upvalues: ReactModule (copy), config (copy), Default (copy), Ended (copy), Context (copy)
-		local UseStateResult, UseStateResult2 = ReactModule.useState(config)
+		-- upvalues: ReactModule (copy), Data (copy), Default (copy), Ended (copy), Context (copy)
+		local UseStateResult, UseStateResult2 = ReactModule.useState(Data)
 		
-		local function updateVoiceState(_, NewState)
+		local function updateVoiceState(_, NewState) --[[ Line: 52 | Recovered 2 calls inlined by the compiler ]]
 			-- upvalues: UseStateResult (copy), UseStateResult2 (copy)
 			if NewState ~= UseStateResult.voiceState then
 				UseStateResult2({
@@ -33,24 +36,13 @@ return {
 						
 						if Service then
 							local VoiceChatState = Service.VoiceChatState
-							
-							if VoiceChatState ~= UseStateResult.voiceState then
-								UseStateResult2({
-									voiceEnabled = VoiceChatState ~= Enum.VoiceChatState.Ended,
-									voiceState = VoiceChatState
-								})
-							end
+							updateVoiceState(nil, VoiceChatState)
 							StateChangedConnection = Service.StateChanged:Connect(updateVoiceState)
 						end
 					end
 				end):catch(function()
-					-- upvalues: Ended (upval), UseStateResult (upval), UseStateResult2 (upval)
-					if Ended ~= UseStateResult.voiceState then
-						UseStateResult2({
-							voiceEnabled = Ended ~= Enum.VoiceChatState.Ended,
-							voiceState = Ended
-						})
-					end
+					-- upvalues: Ended (upval), UseStateResult (upval), UseStateResult2 (upval), updateVoiceState (upval)
+					updateVoiceState(nil, Ended)
 				end)
 			end
 			return function()

@@ -1,9 +1,38 @@
-﻿local Parent = script:FindFirstAncestor("SduiCoreSystem").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script:FindFirstAncestor("SduiCoreSystem").Parent
 local FoundationModule = require(Parent.Foundation)
 local SharedFlagsModule = require(Parent.SharedFlags)
 
-local function _()
+local function isPinShortcutServiceEnabled()
 	return game:GetEngineFeature("PinShortcutServiceEnabled")
+end
+
+local function isPinShortcutAvailable(): boolean
+	-- upvalues: SharedFlagsModule (copy)
+	if not SharedFlagsModule.FFlagSduiPinShortcutAction then
+		return false
+	elseif not game:GetEngineFeature("PinShortcutServiceEnabled") then
+		return false
+	else
+		local PinShortcutService = nil
+		pcall(function()
+			-- upvalues: PinShortcutService (ref)
+			PinShortcutService = game:GetService("PinShortcutService")
+		end)
+		
+		if PinShortcutService == nil then
+			return false
+		else
+			local Success, Result = pcall(function()
+				-- upvalues: PinShortcutService (ref)
+				return PinShortcutService:IsAvailable()
+			end)
+			
+			return if Success then Result == true else false
+		end
+	end
 end
 
 return {
@@ -13,31 +42,7 @@ return {
 	CAPABILITY_SUPPORTS_EDP_PERSISTENT_ACTION_BAR_PLAY_BUTTON = SharedFlagsModule.FFlagSduiEdpPersistentActionBarPlayButton,
 	CAPABILITY_SUPPORTS_EDP_BUILD_TAG = SharedFlagsModule.FFlagLuaAppEdpShowBuildTag,
 	CAPABILITY_SUPPORTS_OPEN_EXPERIENCE_STORE_SEE_ALL_WITH_WEBVIEW_FALLBACK_ACTION = true,
-	CAPABILITY_SUPPORTS_PIN_SHORTCUT_ACTION = (function(): boolean
-		-- upvalues: SharedFlagsModule (copy)
-		if not SharedFlagsModule.FFlagSduiPinShortcutAction then
-			return false
-		elseif not game:GetEngineFeature("PinShortcutServiceEnabled") then
-			return false
-		else
-			local PinShortcutService = nil
-			pcall(function()
-				-- upvalues: PinShortcutService (ref)
-				PinShortcutService = game:GetService("PinShortcutService")
-			end)
-			
-			if PinShortcutService == nil then
-				return false
-			else
-				local Success, Result = pcall(function()
-					-- upvalues: PinShortcutService (ref)
-					return PinShortcutService:IsAvailable()
-				end)
-				
-				return if Success then Result == true else false
-			end
-		end
-	end)(),
+	CAPABILITY_SUPPORTS_PIN_SHORTCUT_ACTION = isPinShortcutAvailable(),
 	CAPABILITY_SUPPORTS_EVENT_RSVP_FACE_PILE = SharedFlagsModule.FFlagSduiEventRsvpFacePile,
 	CAPABILITY_SUPPORTS_SCALED_PLAY_BUTTON_AND_IMAGE_SIZES = SharedFlagsModule.FFlagSduiScalePlayButtonAndImageSizes,
 	CAPABILITY_SUPPORTS_EXTENDED_CLIENT_CAPABILITIES = true,

@@ -1,8 +1,12 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
+
+local GuiService = game:GetService("GuiService")
 local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
+local PurchasePromptDepsModule = require(Parent.PurchasePromptDeps)
 local IAPExperienceModule = require(Parent.IAPExperience)
-local Roact = require(Parent.PurchasePromptDeps).Roact
+local Roact = PurchasePromptDepsModule.Roact
 local ReactModule = require(Parent.React)
 local CoreScriptsRootProvider = require(Parent.CoreScriptsRoactCommon).CoreScriptsRootProvider
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -69,10 +73,13 @@ function ExtendResult.init(p1)
 		-- upvalues: p1 (copy), RequestTypeModule (upval)
 		if p2 == nil then
 			return nil
+		end
+		local RequestType = p1.props.requestType
+		
+		if RequestType == RequestTypeModule.GamePass or RequestType == RequestTypeModule.Product then
+			return p1.props.fetchInGameItemCartPricing(p2)
 		else
-			local RequestType = p1.props.requestType
-			
-			return if RequestType == RequestTypeModule.GamePass or RequestType == RequestTypeModule.Product then p1.props.fetchInGameItemCartPricing(p2) else p1.props.fetchCartPricing(p2)
+			return p1.props.fetchCartPricing(p2)
 		end
 	end
 	
@@ -102,8 +109,6 @@ function ExtendResult.init(p1)
 					p1.isRobloxPlusUpsellStarting = false
 				end
 			})
-			
-			return
 		end
 	end
 end
@@ -209,8 +214,6 @@ function ExtendResult.createElement(CoreScriptsRootProvider)
 					-- upvalues: FFlagSetMenuOnPurchasePromptModule (upval), CoreScriptsRootProvider (copy), Props (copy)
 					if FFlagSetMenuOnPurchasePromptModule and CoreScriptsRootProvider.menuOpenedBySelf then
 						CoreScriptsRootProvider.menuOpenedBySelf = false
-						
-						return
 					else
 						Props.completeRequest()
 					end
@@ -230,13 +233,17 @@ function ExtendResult.render(p1)
 		end
 		GuiService:SetMenuIsOpen(Element ~= nil, "RobuxUpsellContainer")
 	end
-	return if GetFFLagUseCoreScriptsRootProviderForUpsellModalModule() then Roact.createElement(CoreScriptsRootProvider, {}, {
-		FocusNavigationCoreScriptsWrapper = ReactModule.createElement(FocusRoot, {
-			isIsolated = true,
-			isAutoFocusRoot = true,
-			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay
-		}, { RobuxUpsellContainer = Element })
-	}) else Element
+	if GetFFLagUseCoreScriptsRootProviderForUpsellModalModule() then
+		return Roact.createElement(CoreScriptsRootProvider, {}, {
+			FocusNavigationCoreScriptsWrapper = ReactModule.createElement(FocusRoot, {
+				isIsolated = true,
+				isAutoFocusRoot = true,
+				surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay
+			}, { RobuxUpsellContainer = Element })
+		})
+	else
+		return Element
+	end
 end
 
 return (ConnectToStoreModule(function(p1)

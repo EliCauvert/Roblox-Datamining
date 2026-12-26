@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local FFlagBuildExperienceAdvancedPreviewSpecs = require(Parent.SharedFlags).FFlagBuildExperienceAdvancedPreviewSpecs
 local FoundationModule = require(Parent.Foundation)
@@ -37,31 +40,31 @@ local function getRows(UseSignalStateResult)
 	}
 	
 	if UseSignalStateResult ~= nil then
-		local t = {}
-		local t1 = {}
-		local t2 = {}
+		local T = {}
+		local T1 = {}
+		local T2 = {}
 		
-		for _, item in UseSignalStateResult.items do
-			local IsPinnedMatch = item.pinned == CreatorAgentChatModule.PreviewSpecs.PreviewSpecPinned.Hash
-			local HashName: string = if IsPinnedMatch then `pr-{item.prNumber}-hash` else `pr-{item.prNumber}`
+		for _, Item in UseSignalStateResult.items do
+			local IsPinnedMatch = Item.pinned == CreatorAgentChatModule.PreviewSpecs.PreviewSpecPinned.Hash
+			local HashName: string = if IsPinnedMatch then `pr-{Item.prNumber}-hash` else `pr-{Item.prNumber}`
 			
-			if not t2[HashName] then
-				t2[HashName] = true
-				table.insert(if item.pinned == nil then t1 else t, {
+			if not T2[HashName] then
+				T2[HashName] = true
+				table.insert(if Item.pinned == nil then T1 else T, {
 					value = HashName,
-					title = if item.title == "" then `PR #{item.prNumber}` else item.title,
-					description = `#{item.prNumber} · {item.override}`,
-					override = item.override,
-					isPinned = item.pinned ~= nil
+					title = if Item.title == "" then `PR #{Item.prNumber}` else Item.title,
+					description = `#{Item.prNumber} · {Item.override}`,
+					override = Item.override,
+					isPinned = Item.pinned ~= nil
 				})
 			end
 		end
-		for _, value in t do
-			table.insert(List, value)
+		for _, Value in T do
+			table.insert(List, Value)
 		end
-		for i, value1 in t1 do
+		for i, Value1 in T1 do
 			if i > 25 then break end
-			table.insert(List, value1)
+			table.insert(List, Value1)
 		end
 	end
 	return List
@@ -74,9 +77,9 @@ local function getSelectedValue(UseMemoResult, Override, p1)
 	end
 	local v1 = ""
 	
-	for _, value in UseMemoResult do
-		if value.value ~= "default" and value.override == Override and (v1 == "" or value.value == p1) then
-			v1 = value.value
+	for _, Value in UseMemoResult do
+		if Value.value ~= "default" and Value.override == Override and (v1 == "" or Value.value == p1) then
+			v1 = Value.value
 		end
 	end
 	return v1
@@ -107,9 +110,9 @@ return function(p2)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(nil)
 	local UseResult = ReactModule.useCallback(function(p3)
 		-- upvalues: UseMemoResult (copy), UseStateResult2 (copy), UseStateResult2_2 (copy)
-		for _, value in UseMemoResult do
-			if value.value == p3 then
-				UseStateResult2(value.override)
+		for _, Value in UseMemoResult do
+			if Value.value == p3 then
+				UseStateResult2(Value.override)
 				UseStateResult2_2(p3)
 				break
 			end
@@ -123,11 +126,11 @@ return function(p2)
 			tag = "size-full-0 auto-y text-body-small text-wrap text-align-x-left content-default"
 		})
 	elseif UseSignalStateResult == "Ready" then
-		local Ceiled = math.ceil(UseTokensResult.Typography.TitleMedium.FontSize * UseTokensResult.Typography.TitleMedium.LineHeight)
+		local CeiledFontSize = math.ceil(UseTokensResult.Typography.TitleMedium.FontSize * UseTokensResult.Typography.TitleMedium.LineHeight)
 		local Elements = {}
 		
-		for LayoutOrder, value in UseMemoResult do
-			Elements[value.value] = ReactModule.createElement(View, {
+		for LayoutOrder, Value1 in UseMemoResult do
+			Elements[Value1.value] = ReactModule.createElement(View, {
 				tag = "col size-full-0 auto-y",
 				LayoutOrder = LayoutOrder
 			}, {
@@ -135,8 +138,8 @@ return function(p2)
 					LayoutOrder = 1,
 					tag = "row align-y-center gap-medium size-full-0 auto-y padding-y-small",
 					onActivated = function()
-						-- upvalues: UseResult (copy), value (copy)
-						UseResult(value.value)
+						-- upvalues: UseResult (copy), Value1 (copy)
+						UseResult(Value1.value)
 					end
 				}, {
 					Text = ReactModule.createElement(View, { LayoutOrder = 1, tag = "col fill gap-xsmall auto-y" }, {
@@ -147,27 +150,27 @@ return function(p2)
 							Title = ReactModule.createElement(Text, {
 								LayoutOrder = 2,
 								tag = "auto-xy text-title-medium text-wrap text-align-x-left content-emphasis",
-								Text = value.title
+								Text = Value1.title
 							}),
-							Pin = if value.isPinned then ReactModule.createElement(View, {
+							Pin = if Value1.isPinned then ReactModule.createElement(View, {
 								LayoutOrder = 1,
 								tag = "row align-y-center auto-x",
-								Size = UDim2.fromOffset(0, Ceiled)
+								Size = UDim2.fromOffset(0, CeiledFontSize)
 							}, {
 								Icon = ReactModule.createElement(Icon, { name = IconName.Pin, size = IconSize.XSmall })
 							}) else nil
 						}),
-						Description = if value.description then ReactModule.createElement(Text, {
+						Description = if Value1.description then ReactModule.createElement(Text, {
 							LayoutOrder = 2,
 							tag = "auto-xy text-body-medium text-wrap text-align-x-left",
-							Text = value.description
+							Text = Value1.description
 						}) else nil
 					}),
 					Radio = ReactModule.createElement(RadioGroup.Item, {
 						LayoutOrder = 2,
 						label = "",
 						size = InputSize.Medium,
-						value = value.value
+						value = Value1.value
 					})
 				}),
 				Divider = if LayoutOrder < #UseMemoResult then ReactModule.createElement(Divider, { LayoutOrder = 2 }) else nil

@@ -1,4 +1,7 @@
-﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
 local Parent = SocialCarousel.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -26,8 +29,8 @@ return function(Frame)
 	local UseTokensResult = UseTokensFunction()
 	local UsePreferencesResult = UsePreferencesFunction()
 	local FontStyle = Frame.fontStyle or UseTokensResult.Typography.LabelSmall
-	local DEFAULTSPEED = if Frame.speed == nil then MarqueeTextMotionModule.DEFAULT_SPEED else Frame.speed
-	local DEFAULTMAXLOOPS = if Frame.maxLoops == nil then MarqueeTextMotionModule.DEFAULT_MAX_LOOPS else Frame.maxLoops
+	local DefaultSpeed = if Frame.speed == nil then MarqueeTextMotionModule.DEFAULT_SPEED else Frame.speed
+	local DefaultMaxLoops = if Frame.maxLoops == nil then MarqueeTextMotionModule.DEFAULT_MAX_LOOPS else Frame.maxLoops
 	local PlayStatus = Frame.playStatus or MarqueePlayStatus.Playing
 	local ReducedMotion = if Frame.reducedMotion == nil then UsePreferencesResult.reducedMotion else Frame.reducedMotion
 	local Direction = Frame.direction or MarqueeTextMotionModule.textDirectionFromLocale(game:GetService("LocalizationService").RobloxLocaleId)
@@ -63,19 +66,19 @@ return function(Frame)
 		end
 	end, {
 		Frame.text,
-		DEFAULTMAXLOOPS,
+		DefaultMaxLoops,
 		ReducedMotion,
 		Frame.runId,
 		UseRefResult3
 	})
 	local UseResult = ReactModule.useCallback(function(p1)
-		-- upvalues: IsPlayStatusMatch (copy), MarqueeTextMotionModule (upval), UseBindingResult (copy), UseRefResult1 (copy), TravelDistanceResult (copy), DEFAULTSPEED (copy), DEFAULTMAXLOOPS (copy), UseRefResult2 (copy), UseBindingResult2 (copy), UseStateResult2_2 (copy), Frame (copy), UseRefResult3 (copy)
+		-- upvalues: IsPlayStatusMatch (copy), MarqueeTextMotionModule (upval), UseBindingResult (copy), UseRefResult1 (copy), TravelDistanceResult (copy), DefaultSpeed (copy), DefaultMaxLoops (copy), UseRefResult2 (copy), UseBindingResult2 (copy), UseStateResult2_2 (copy), Frame (copy), UseRefResult3 (copy)
 		if not IsPlayStatusMatch then return end
 		local AdvanceResult = MarqueeTextMotionModule.advance({
 			finished = false,
 			offset = UseBindingResult:getValue(),
 			loopsCompleted = UseRefResult1.current
-		}, TravelDistanceResult, DEFAULTSPEED, p1, DEFAULTMAXLOOPS)
+		}, TravelDistanceResult, DefaultSpeed, p1, DefaultMaxLoops)
 		UseRefResult1.current = AdvanceResult.loopsCompleted
 		
 		if not AdvanceResult.finished then
@@ -85,18 +88,18 @@ return function(Frame)
 			if CurrentFunction ~= nil then
 				CurrentFunction(AdvanceResult.offset)
 			end
-		elseif UseRefResult2.current then return end
+		elseif UseRefResult2.current then
+			return
+		end
 		UseRefResult2.current = true
 		UseBindingResult2(0)
 		UseStateResult2_2(true)
 		
 		if Frame.onFinished then
 			Frame.onFinished()
-			
-			return
 		end
 	end, {
-		IsPlayStatusMatch, TravelDistanceResult, DEFAULTSPEED, DEFAULTMAXLOOPS,
+		IsPlayStatusMatch, TravelDistanceResult, DefaultSpeed, DefaultMaxLoops,
 		Frame.onFinished, UseBindingResult, UseRefResult3
 	})
 	ReactModule.useEffect(function()
@@ -127,14 +130,35 @@ return function(Frame)
 	local IsDirectionMatch = Direction == Enum.TextDirection.RightToLeft
 	local MapResult = UseBindingResult:map(function(p1): UDim2
 		-- upvalues: OverflowsResult1_1 (copy), MarqueeTextMotionModule (upval), Direction (copy), IsDirectionMatch (copy)
-		if OverflowsResult1_1 then
-			local SignedOffsetResult = MarqueeTextMotionModule.signedOffset(p1, Direction)
-			
-			return if IsDirectionMatch then UDim2.new(1, SignedOffsetResult, 0, 0) else UDim2.fromOffset(SignedOffsetResult, 0)
-		else
+		if not OverflowsResult1_1 then
 			return UDim2.fromOffset(0, 0)
 		end
+		local SignedOffsetResult = MarqueeTextMotionModule.signedOffset(p1, Direction)
+		
+		if IsDirectionMatch then
+			return UDim2.new(1, SignedOffsetResult, 0, 0)
+		else
+			return UDim2.fromOffset(SignedOffsetResult, 0)
+		end
 	end)
+	local Element = if OverflowsResult1_1 then ReactModule.createElement(View, {
+		tag = "auto-y no-clip",
+		Size = UDim2.fromOffset(TravelDistanceResult + UseStateResult, 0),
+		AnchorPoint = if IsDirectionMatch then Vector2.new(1, 0) else Vector2.new(0, 0),
+		Position = MapResult
+	}, {
+		Leading = renderCopy(Frame.text, FontStyle, if IsDirectionMatch then TravelDistanceResult else 0, UseStateResult),
+		Trailing = renderCopy(Frame.text, FontStyle, if IsDirectionMatch then 0 else TravelDistanceResult, UseStateResult)
+	}) else ReactModule.createElement(Text, {
+		testId = "marquee-text",
+		Text = Frame.text,
+		fontStyle = FontStyle,
+		TextTruncate = if OverflowsResult3 then Enum.TextTruncate.AtEnd else Enum.TextTruncate.None,
+		tag = {
+			["size-full-0 auto-y text-align-x-center text-truncate-end content-default"] = OverflowsResult3,
+			["size-full-0 auto-y text-align-x-center content-default"] = not OverflowsResult3
+		}
+	})
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y clip",
@@ -155,23 +179,6 @@ return function(Frame)
 				UseStateResult2(Frame.AbsoluteSize.X)
 			end
 		}),
-		Content = if OverflowsResult1_1 then ReactModule.createElement(View, {
-			tag = "auto-y no-clip",
-			Size = UDim2.fromOffset(TravelDistanceResult + UseStateResult, 0),
-			AnchorPoint = if IsDirectionMatch then Vector2.new(1, 0) else Vector2.new(0, 0),
-			Position = MapResult
-		}, {
-			Leading = renderCopy(Frame.text, FontStyle, if IsDirectionMatch then TravelDistanceResult else 0, UseStateResult),
-			Trailing = renderCopy(Frame.text, FontStyle, if IsDirectionMatch then 0 else TravelDistanceResult, UseStateResult)
-		}) else ReactModule.createElement(Text, {
-			testId = "marquee-text",
-			Text = Frame.text,
-			fontStyle = FontStyle,
-			TextTruncate = if OverflowsResult3 then Enum.TextTruncate.AtEnd else Enum.TextTruncate.None,
-			tag = {
-				["size-full-0 auto-y text-align-x-center text-truncate-end content-default"] = OverflowsResult3,
-				["size-full-0 auto-y text-align-x-center content-default"] = not OverflowsResult3
-			}
-		})
+		Content = Element
 	})
 end

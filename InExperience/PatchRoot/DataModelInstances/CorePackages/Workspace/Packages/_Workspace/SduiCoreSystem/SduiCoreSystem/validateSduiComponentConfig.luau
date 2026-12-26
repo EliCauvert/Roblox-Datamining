@@ -1,7 +1,11 @@
-﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local SduiComponentTypeModule = require(SduiCoreSystem.SduiComponentType)
+local SduiConfigTypesModule = require(SduiCoreSystem.SduiConfigTypes)
 local SduiErrorType = require(SduiCoreSystem.SduiErrors).SduiErrorType
-local UiComponentInterface = require(SduiCoreSystem.SduiConfigTypes).UiComponentInterface
+local UiComponentInterface = SduiConfigTypesModule.UiComponentInterface
 local ValidateInterfaceModule = require(SduiCoreSystem.validateInterface)
 
 return function(p1, p2)

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("AmpUpsell").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local Parent = script:FindFirstAncestor("AmpUpsell").Parent
 local ReactModule = require(Parent.React)
 local AppLinking = require(Parent.RoactServiceTags).AppLinking
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
@@ -19,13 +22,13 @@ local InputHandlersModule = if FFlagAgeVerificationFocusNav then require(Parent.
 local FocusNavigableSurfaceIdentifierEnum = if FFlagAgeVerificationFocusNav then FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum else nil
 local FocusNavigationEventNameEnum = if FFlagAgeVerificationFocusNav then FocusNavigationUtilsModule.FocusNavigationEventNameEnum else nil
 local UseFocusRoot = if FFlagAgeVerificationFocusNav then FocusNavigationUtilsModule.useFocusRoot else nil
-local Config = if FFlagAgeVerificationFocusNav then {
+local Map = if FFlagAgeVerificationFocusNav then {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 } else nil
 
 return function(p1)
-	-- upvalues: UseScreenSizeFunction (copy), UseTokensFunction (copy), UseRoactServiceFunction (copy), AppLinking (copy), UseLocalizationFunction (copy), ReactModule (copy), AuthButtonClickFunction (copy), FFlagAgeVerificationFocusNav (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), Config (copy), UseDefaultFocusBehaviorFunction (copy), PartialPageModal (copy), ButtonType (copy), Images (copy), Text (copy)
+	-- upvalues: UseScreenSizeFunction (copy), UseTokensFunction (copy), UseRoactServiceFunction (copy), AppLinking (copy), UseLocalizationFunction (copy), ReactModule (copy), AuthButtonClickFunction (copy), FFlagAgeVerificationFocusNav (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), UseDefaultFocusBehaviorFunction (copy), PartialPageModal (copy), ButtonType (copy), Images (copy), Text (copy)
 	local WebLink = p1.webLink
 	local OnCancelFunction = p1.onCancel
 	local SessionId = p1.sessionId
@@ -61,7 +64,7 @@ return function(p1)
 		v1, Ref = UseDefaultFocusBehaviorFunction((UseFocusRoot({
 			shouldRestoreFocus = false,
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-			eventMap = Config,
+			eventMap = Map,
 			eventHandlers = ReactModule.useMemo(function()
 				-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseResult1 (copy)
 				return {
@@ -126,14 +129,18 @@ return function(p1)
 		})
 	})
 	
-	return if FFlagAgeVerificationFocusNav then ReactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		SelectionGroup = true,
-		Size = UDim2.fromScale(1, 1),
-		SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
-		SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
-		SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
-		SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
-		ref = Ref
-	}, { Modal = Element }) else Element
+	if FFlagAgeVerificationFocusNav then
+		return ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			SelectionGroup = true,
+			Size = UDim2.fromScale(1, 1),
+			SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
+			ref = Ref
+		}, { Modal = Element })
+	else
+		return Element
+	end
 end

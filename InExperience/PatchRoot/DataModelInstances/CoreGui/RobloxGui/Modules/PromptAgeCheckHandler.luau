@@ -1,4 +1,7 @@
-﻿local Players = game:GetService("Players")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Players = game:GetService("Players")
 local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
@@ -21,7 +24,7 @@ local function onPromptAgeCheckRequested(Player)
 	if Success1 and Result1 then
 		Result.InExpAmpWizardController.OpenAmpWizardContainerInExp(FStringLuaAppPlayButtonAgeCheckAmpFeatureName, function(p1, p2)
 			-- upvalues: LocalPlayer (copy), Logging (upval), FFlagPioneerLeaveOnInExpFaeDownAge (upval), Result (copy), MaybeLeavePioneerOnFaeDownAgeModule (upval)
-			local function notifyIfGranted()
+			local function notifyIfGranted() --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
 				-- upvalues: p1 (copy), LocalPlayer (upval), Logging (upval)
 				if p1 == "Granted" then
 					local Success, Result = pcall(function()
@@ -41,19 +44,8 @@ local function onPromptAgeCheckRequested(Player)
 				
 				return
 			end
-			if p1 == "Granted" then
-				local Success, Result1 = pcall(function()
-					-- upvalues: LocalPlayer (upval)
-					LocalPlayer:NotifyAgeCheckPassed()
-				end)
-				
-				if not Success then
-					Logging.warn("PromptAgeCheckRequested: NotifyAgeCheckPassed failed: " .. tostring(Result1))
-				end
-			end
+			notifyIfGranted()
 		end, nil, "PromptAgeCheckRequested", nil, FStringLuaAppPlayButtonAgeCheckAmpNameSpace, Result1)
-		
-		return
 	end
 end
 

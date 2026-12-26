@@ -1,55 +1,59 @@
-﻿local Parent = script:FindFirstAncestor("AuthCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Parent = script:FindFirstAncestor("AuthCommon").Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local _DateTime = require(Parent.Time).DateTime
-local t = {}
-local BirthdayModule = { [t] = true }
+local T = {}
+local Module = { [T] = true }
 
-function BirthdayModule.new(Values)
-	-- upvalues: ArgCheckModule (copy), BirthdayModule (copy)
-	local config = { Month = 1, Day = 1, Year = 1970 }
+function Module.new(Values)
+	-- upvalues: ArgCheckModule (copy), Module (copy)
+	local Config = { Month = 1, Day = 1, Year = 1970 }
 	
 	if Values then
-		config.Month = Values.Month or config.Month
-		config.Day = Values.Day or config.Day
-		config.Year = Values.Year or config.Year
-		ArgCheckModule.isNonNegativeNumber(config.Month, "month in Birthday constructor")
-		ArgCheckModule.isNonNegativeNumber(config.Day, "day in Birthday constructor")
-		ArgCheckModule.isNonNegativeNumber(config.Year, "year in Birthday constructor")
+		Config.Month = Values.Month or Config.Month
+		Config.Day = Values.Day or Config.Day
+		Config.Year = Values.Year or Config.Year
+		ArgCheckModule.isNonNegativeNumber(Config.Month, "month in Birthday constructor")
+		ArgCheckModule.isNonNegativeNumber(Config.Day, "day in Birthday constructor")
+		ArgCheckModule.isNonNegativeNumber(Config.Year, "year in Birthday constructor")
 	end
-	setmetatable(config, BirthdayModule)
+	setmetatable(Config, Module)
 	
-	return config
+	return Config
 end
 
-function BirthdayModule:IsUnder13(): boolean
-	-- upvalues: BirthdayModule (copy), _DateTime (copy)
-	local NewBirthday = BirthdayModule.new(_DateTime.now():GetValues())
+function Module:IsUnder13(): boolean
+	-- upvalues: Module (copy), _DateTime (copy)
+	local NewModule = Module.new(_DateTime.now():GetValues())
 	
-	return NewBirthday.Year - 13 < self.Year or self.Year >= NewBirthday.Year - 13 and (NewBirthday.Month < self.Month or NewBirthday.Month == self.Month and NewBirthday.Day < self.Day)
+	return NewModule.Year - 13 < self.Year or not (self.Year < NewModule.Year - 13) and (NewModule.Month < self.Month or NewModule.Month == self.Month and NewModule.Day < self.Day)
 end
 
-function BirthdayModule.GetAgeInYears(p1, p2)
-	-- upvalues: _DateTime (copy), BirthdayModule (copy)
-	local NewBirthday = BirthdayModule.new(if p2 then p2 else _DateTime.now():GetValues())
+function Module.GetAgeInYears(p1, p2)
+	-- upvalues: _DateTime (copy), Module (copy)
+	local Values = if p2 then p2 else _DateTime.now():GetValues()
+	local NewModule = Module.new(Values)
 	
-	return if NewBirthday.Month < p1.Month or NewBirthday.Month == p1.Month and NewBirthday.Day < p1.Day then NewBirthday.Year - p1.Year - 1 else NewBirthday.Year - p1.Year
+	return if NewModule.Month < p1.Month or NewModule.Month == p1.Month and NewModule.Day < p1.Day then NewModule.Year - p1.Year - 1 else NewModule.Year - p1.Year
 end
 
-function BirthdayModule:FormatForEndpoint(): string
+function Module:FormatForEndpoint(): string
 	return self.Year .. "-" .. self.Month .. "-" .. self.Day .. "T12:00:00.000Z"
 end
 
-function BirthdayModule:ToString(p1): string
-	local P6 = p1 or " "
+function Module:ToString(p1): string
+	local p2 = p1 or " "
 	
-	return self.Month .. P6 .. self.Day .. P6 .. self.Year
+	return self.Month .. p2 .. self.Day .. p2 .. self.Year
 end
 
-function BirthdayModule:is(): boolean
-	-- upvalues: t (copy)
-	return type(self) == "table" and self[t] == true
+function Module:is(): boolean
+	-- upvalues: T (copy)
+	return type(self) == "table" and self[T] == true
 end
 
-BirthdayModule.__index = BirthdayModule
+Module.__index = Module
 
-return BirthdayModule
+return Module

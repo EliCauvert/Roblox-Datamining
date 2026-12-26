@@ -1,4 +1,7 @@
-﻿local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Config = {
 	candidateType = nil,
 	protocol = nil,
 	priority = nil,
@@ -6,9 +9,9 @@
 }
 
 return function(Text: string)
-	-- upvalues: config (copy)
+	-- upvalues: Config (copy)
 	if Text == nil or Text == "" then
-		return config
+		return Config
 	end
 	local List = {}
 	
@@ -17,13 +20,13 @@ return function(Text: string)
 	end
 	local CandidateType = nil
 	
-	for i1, value in List do
-		if value == "typ" then
+	for i1, Value in List do
+		if Value == "typ" then
 			CandidateType = List[i1 + 1]
 			break
 		end
 	end
-	return if CandidateType == nil then config else {
+	return if CandidateType == nil then Config else {
 		candidateType = CandidateType,
 		protocol = List[3],
 		priority = List[4],

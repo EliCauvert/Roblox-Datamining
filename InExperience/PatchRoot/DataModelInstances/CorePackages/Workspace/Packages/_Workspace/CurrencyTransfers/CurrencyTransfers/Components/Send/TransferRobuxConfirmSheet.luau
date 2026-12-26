@@ -1,4 +1,7 @@
-﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.2ms ]]
+
+local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local ReactModule = require(Parent.React)
@@ -96,7 +99,7 @@ return function(_)
 			end
 			local FriendSinceDate = UseStateResult.friendSinceDate
 			local Timestamp = os.time()
-			local Floored = math.floor((Timestamp - os.time({
+			local FlooredTimestamp = math.floor((Timestamp - os.time({
 				hour = 0,
 				min = 0,
 				sec = 0,
@@ -105,7 +108,7 @@ return function(_)
 				day = FriendSinceDate.day
 			})) / 86400)
 			
-			if Floored < 1 then
+			if FlooredTimestamp < 1 then
 				return UseLocalizationResult.NewConnection
 			end
 			local DateInfo = os.date("*t", Timestamp)
@@ -114,13 +117,29 @@ return function(_)
 			if DateInfo.day < FriendSinceDate.day then
 				NewYear -= 1
 			end
-			return if NewYear >= 12 then string.gsub(UseLocalizationResult.ConnectedYear, "{year}", (tostring((math.floor(NewYear / 12))))) elseif NewYear >= 1 then if NewYear <= 1 then string.gsub(UseLocalizationResult.ConnectedMonthsSingular, "{amount}", (tostring(NewYear))) else string.gsub(UseLocalizationResult.ConnectedMonths, "{amount}", (tostring(NewYear))) elseif Floored <= 1 then string.gsub(UseLocalizationResult.ConnectedDaysSingular, "{amount}", (tostring(Floored))) else string.gsub(UseLocalizationResult.ConnectedDays, "{amount}", (tostring(Floored)))
-		elseif UseStateResult and UseStateResult.friendSinceYear then
+			if NewYear >= 12 then
+				return string.gsub(UseLocalizationResult.ConnectedYear, "{year}", (tostring((math.floor(NewYear / 12)))))
+			elseif NewYear >= 1 then
+				if NewYear <= 1 then
+					return string.gsub(UseLocalizationResult.ConnectedMonthsSingular, "{amount}", (tostring(NewYear)))
+				else
+					return string.gsub(UseLocalizationResult.ConnectedMonths, "{amount}", (tostring(NewYear)))
+				end
+			elseif FlooredTimestamp <= 1 then
+				return string.gsub(UseLocalizationResult.ConnectedDaysSingular, "{amount}", (tostring(FlooredTimestamp)))
+			else
+				return string.gsub(UseLocalizationResult.ConnectedDays, "{amount}", (tostring(FlooredTimestamp)))
+			end
+		elseif not UseStateResult or not UseStateResult.friendSinceYear then
+			return UseLocalizationResult.NewConnection
+		else
 			local YearDelta = Year - UseStateResult.friendSinceYear
 			
-			return if YearDelta == 0 then UseLocalizationResult.NewConnection else string.gsub(UseLocalizationResult.ConnectedYear, "{year}", (tostring(YearDelta)))
-		else
-			return UseLocalizationResult.NewConnection
+			if YearDelta == 0 then
+				return UseLocalizationResult.NewConnection
+			else
+				return string.gsub(UseLocalizationResult.ConnectedYear, "{year}", (tostring(YearDelta)))
+			end
 		end
 	end, {
 		Year, UseStateResult, UseLocalizationResult.ConnectedYear,
@@ -134,7 +153,11 @@ return function(_)
 		-- upvalues: UseStateResult (copy), GetFFlagCurrencyTransferFlowUIImprovementFixModule (upval), UseLocalizationResult (copy)
 		local MutualFriendsCount: number = UseStateResult.mutualFriendsCount
 		
-		return if GetFFlagCurrencyTransferFlowUIImprovementFixModule() and UseStateResult.areFriends and MutualFriendsCount <= 1 then string.gsub(UseLocalizationResult.MutualConnectionSingular, "{amount}", (tostring(MutualFriendsCount))) else string.gsub(UseLocalizationResult.MutualConnection, "{amount}", (tostring(MutualFriendsCount)))
+		if GetFFlagCurrencyTransferFlowUIImprovementFixModule() and UseStateResult.areFriends and MutualFriendsCount <= 1 then
+			return string.gsub(UseLocalizationResult.MutualConnectionSingular, "{amount}", (tostring(MutualFriendsCount)))
+		else
+			return string.gsub(UseLocalizationResult.MutualConnection, "{amount}", (tostring(MutualFriendsCount)))
+		end
 	end, {
 		UseStateResult.mutualFriendsCount,
 		UseStateResult.areFriends,
@@ -147,7 +170,17 @@ return function(_)
 	end, { UseStateResult.userAccountSinceYear })
 	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: GetFFlagCurrencyTransferFlowUIImprovementFixModule (upval), IsTransferOriginationMatch (copy), UseSignalStateResult1 (copy), GetFIntCurrencyTransferDeveloperCommissionRateModule (upval), GetFIntCurrencyTransferPlatformFeeRateModule (upval), UseLocalizationResult (copy)
-		return if GetFFlagCurrencyTransferFlowUIImprovementFixModule() then if IsTransferOriginationMatch and UseSignalStateResult1 then string.gsub(string.gsub(UseLocalizationResult.RecipientWillGetInGame, "{amount}", (tostring((math.ceil(UseSignalStateResult1 * (1 - (GetFIntCurrencyTransferDeveloperCommissionRateModule() + GetFIntCurrencyTransferPlatformFeeRateModule()) / 100)))))), "{commissionPercentage}", (tostring((GetFIntCurrencyTransferDeveloperCommissionRateModule())))) elseif UseSignalStateResult1 then string.gsub(UseLocalizationResult.RecipientWillGetInApp, "{amount}", (tostring(UseSignalStateResult1))) else nil elseif IsTransferOriginationMatch and UseSignalStateResult1 then string.gsub(UseLocalizationResult.RecipientWillGet, "{amount}", (tostring((math.ceil(UseSignalStateResult1 * (1 - (GetFIntCurrencyTransferDeveloperCommissionRateModule() + GetFIntCurrencyTransferPlatformFeeRateModule()) / 100)))))) else nil
+		if not GetFFlagCurrencyTransferFlowUIImprovementFixModule() then
+			return if IsTransferOriginationMatch and UseSignalStateResult1 then string.gsub(UseLocalizationResult.RecipientWillGet, "{amount}", (tostring((math.ceil(UseSignalStateResult1 * (1 - (GetFIntCurrencyTransferDeveloperCommissionRateModule() + GetFIntCurrencyTransferPlatformFeeRateModule()) / 100)))))) else nil
+		elseif IsTransferOriginationMatch and UseSignalStateResult1 then
+			local CeiledUseSignalStateResult1 = math.ceil(UseSignalStateResult1 * (1 - (GetFIntCurrencyTransferDeveloperCommissionRateModule() + GetFIntCurrencyTransferPlatformFeeRateModule()) / 100))
+			
+			return (string.gsub(string.gsub(UseLocalizationResult.RecipientWillGetInGame, "{amount}", (tostring(CeiledUseSignalStateResult1))), "{commissionPercentage}", (tostring((GetFIntCurrencyTransferDeveloperCommissionRateModule())))))
+		elseif UseSignalStateResult1 then
+			return string.gsub(UseLocalizationResult.RecipientWillGetInApp, "{amount}", (tostring(UseSignalStateResult1)))
+		else
+			return nil
+		end
 	end, {
 		IsTransferOriginationMatch, UseSignalStateResult1,
 		UseLocalizationResult.RecipientWillGet,
@@ -156,6 +189,9 @@ return function(_)
 		GetFFlagCurrencyTransferFlowUIImprovementFixModule()
 	})
 	local SizeFull0AutoYTextBodySmallTextWrapTextAlignXCenterContentDefault: string = if GetFFlagCurrencyTransferFlowUIImprovementFixModule() then "size-full-0 auto-y text-body-small text-wrap text-align-x-center content-default" else "auto-xy text-caption-small text-align-x-center content-muted"
+	local ColAlignXCenterAlignYCenterSizeFull0AutoYRadiusMediumBgShift100PaddingLarge: string = if GetFFlagCurrencyTransferFlowUIImprovementFixModule() then "col align-x-center align-y-center size-full-0 auto-y radius-medium bg-shift-100 padding-large" else "col align-x-center align-y-center size-full-2000 radius-medium bg-shift-100"
+	local _UDim2 = if GetFFlagCurrencyTransferFlowUIImprovementFixModule() then nil else UDim2.new(1, 0, 0, 250)
+	local ColGapXlargeAlignXCenterBgShift100SizeFull0AutoYRadiusMediumPaddingLarge: string = if GetFFlagCurrencyTransferFlowUIImprovementFixModule() then "col gap-xlarge align-x-center bg-shift-100 size-full-0 auto-y radius-medium padding-large" else "col gap-xlarge align-x-center bg-shift-100 align-y-center radius-medium padding-large"
 	local NoAreFriends: boolean = GetFFlagCurrencyTransferFlowUIImprovementFixModule() and not UseStateResult.areFriends
 	
 	return ReactModule.createElement(Sheet.Root, {
@@ -173,8 +209,8 @@ return function(_)
 			SheetContentContainer = ReactModule.createElement(View, { tag = "col gap-large auto-y size-full-0 align-x-center" }, {
 				ProfileCard = ReactModule.createElement(View, {
 					LayoutOrder = 1,
-					Size = if GetFFlagCurrencyTransferFlowUIImprovementFixModule() then nil else UDim2.new(1, 0, 0, 250),
-					tag = if GetFFlagCurrencyTransferFlowUIImprovementFixModule() then "col gap-xlarge align-x-center bg-shift-100 size-full-0 auto-y radius-medium padding-large" else "col gap-xlarge align-x-center bg-shift-100 align-y-center radius-medium padding-large"
+					Size = _UDim2,
+					tag = ColGapXlargeAlignXCenterBgShift100SizeFull0AutoYRadiusMediumPaddingLarge
 				}, {
 					RecipientProfile = if UseStateResult1 and UseStateResult1.targetId then ReactModule.createElement(TransferProfileThumbnailModule, {
 						showUsername = true,
@@ -232,7 +268,7 @@ return function(_)
 				}),
 				AmountDisplay = ReactModule.createElement(View, {
 					LayoutOrder = 2,
-					tag = if GetFFlagCurrencyTransferFlowUIImprovementFixModule() then "col align-x-center align-y-center size-full-0 auto-y radius-medium bg-shift-100 padding-large" else "col align-x-center align-y-center size-full-2000 radius-medium bg-shift-100"
+					tag = ColAlignXCenterAlignYCenterSizeFull0AutoYRadiusMediumBgShift100PaddingLarge
 				}, {
 					Amount = ReactModule.createElement(RobuxTextModule, { layoutOrder = 1, amount = UseSignalStateResult1 or 0 }),
 					RecipientText = if UseMemoResult3 then ReactModule.createElement(Text, {
@@ -259,8 +295,6 @@ return function(_)
 							-- upvalues: UseSignalStateResult1 (copy), UseSignalStateResult (copy), SetTransferPromptStateModule (upval), UseTransferStoreModuleResult (copy), PromptStateModule (upval), ProcessTransferModule (upval)
 							if UseSignalStateResult1 and UseSignalStateResult < UseSignalStateResult1 then
 								SetTransferPromptStateModule(UseTransferStoreModuleResult, PromptStateModule.TransferInsufficientBalance)
-								
-								return
 							else
 								ProcessTransferModule(UseTransferStoreModuleResult, UseSignalStateResult1 or 0)
 							end

@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local Context = ReactModule.createContext(nil)
@@ -6,16 +9,16 @@ local Context = ReactModule.createContext(nil)
 local function createVoiceSpeakingStore()
 	-- upvalues: SignalsModule (copy)
 	local Signal, Signal2 = SignalsModule.createSignal({})
-	local t = {}
+	local T = {}
 	local ClockTimes = {}
 	
-	local function _()
-		-- upvalues: ClockTimes (copy), t (copy)
+	local function pruneCache() --[[ Line: 22 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: ClockTimes (copy), T (copy)
 		local ClockTime = os.clock()
 		
-		for i, clockTime in ClockTimes do
-			if ClockTime - clockTime > 300 then
-				t[i] = nil
+		for i, ClockTime1 in ClockTimes do
+			if ClockTime - ClockTime1 > 300 then
+				T[i] = nil
 				ClockTimes[i] = nil
 			end
 		end
@@ -23,39 +26,32 @@ local function createVoiceSpeakingStore()
 	
 	return {
 		getIsSpeaking = function(Key)
-			-- upvalues: ClockTimes (copy), t (copy), SignalsModule (upval), Signal (copy)
+			-- upvalues: ClockTimes (copy), T (copy), SignalsModule (upval), Signal (copy)
 			ClockTimes[Key] = os.clock()
 			
-			if not t[Key] then
-				t[Key] = SignalsModule.createComputed(function(p1): boolean
+			if not T[Key] then
+				T[Key] = SignalsModule.createComputed(function(p1): boolean
 					-- upvalues: Signal (upval), Key (copy)
 					return Signal(p1)[Key] == true
 				end)
 			end
-			return t[Key]
+			return T[Key]
 		end,
 		setParticipants = function(p1)
-			-- upvalues: ClockTimes (copy), t (copy), Signal2 (copy)
-			local ClockTime = os.clock()
-			
-			for i, clockTime in ClockTimes do
-				if ClockTime - clockTime > 300 then
-					t[i] = nil
-					ClockTimes[i] = nil
-				end
-			end
+			-- upvalues: ClockTimes (copy), T (copy), Signal2 (copy), pruneCache (copy)
+			pruneCache()
 			Signal2(p1)
 		end
 	}
 end
 
 local function buildParticipantsMap(Participants)
-	local t = {}
+	local T = {}
 	
-	for i, participant in pairs(Participants) do
-		t[tostring(i)] = participant.isSignalActive == true
+	for i, Participant in pairs(Participants) do
+		T[tostring(i)] = Participant.isSignalActive == true
 	end
-	return t
+	return T
 end
 
 return {

@@ -1,38 +1,41 @@
-﻿local SoundService = game:GetService("SoundService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local SoundService = game:GetService("SoundService")
 local VoiceChatService = game:GetService("VoiceChatService")
 local RunService = game:GetService("RunService")
 local LocalPlayer = game:GetService("Players").LocalPlayer
 
-local function _()
+local function ShouldUseDefaultVoice() --[[ Line: 7 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: SoundService (copy), VoiceChatService (copy)
 	return SoundService.DefaultListenerLocation == Enum.ListenerLocation.Default and VoiceChatService.UseAudioApi == Enum.AudioApiRollout.Enabled and VoiceChatService.EnableDefaultVoice
 end
 
-local _ = function(): boolean
+local function ShouldUseCamera(): boolean --[[ Line: 13 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: SoundService (copy)
 	return SoundService.DefaultListenerLocation == Enum.ListenerLocation.Camera
 end
 
-local _ = function(): boolean
+local function ShouldUseCharacter(): boolean --[[ Line: 17 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: SoundService (copy)
 	return SoundService.DefaultListenerLocation == Enum.ListenerLocation.Character
 end
 
-local _ = function()
-	-- upvalues: SoundService (copy), VoiceChatService (copy)
-	return SoundService.DefaultListenerLocation ~= Enum.ListenerLocation.None and (SoundService.DefaultListenerLocation == Enum.ListenerLocation.Camera or (SoundService.DefaultListenerLocation == Enum.ListenerLocation.Character or SoundService.DefaultListenerLocation == Enum.ListenerLocation.Default and VoiceChatService.UseAudioApi == Enum.AudioApiRollout.Enabled and VoiceChatService.EnableDefaultVoice))
+local function ShouldSpawnListener()
+	-- upvalues: SoundService (copy), VoiceChatService (copy), ShouldUseCamera (copy), ShouldUseCharacter (copy), ShouldUseDefaultVoice (copy)
+	return SoundService.DefaultListenerLocation ~= Enum.ListenerLocation.None and (ShouldUseCamera() or (ShouldUseCharacter() or ShouldUseDefaultVoice()))
 end
 
-local _ = function(Parent, TargetInstance)
+local function WireUp(AudioListener, TargetInstance) --[[ Line: 28 | Recovered 2 calls inlined by the compiler ]]
 	local Wire = Instance.new("Wire")
-	Wire.SourceInstance = Parent
+	Wire.SourceInstance = AudioListener
 	Wire.TargetInstance = TargetInstance
-	Wire.Parent = Parent
+	Wire.Parent = AudioListener
 	
 	return Wire
 end
 
-local _ = function()
+local function GetMainOut() --[[ Line: 36 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: SoundService (copy)
 	local AudioDeviceOutput = SoundService:FindFirstChildWhichIsA("AudioDeviceOutput", true)
 	
@@ -45,7 +48,7 @@ local _ = function()
 end
 
 local function SpawnCharacterListener(Character)
-	-- upvalues: SpawnCharacterListener (copy), SoundService (copy), RunService (copy)
+	-- upvalues: SpawnCharacterListener (copy), SoundService (copy), RunService (copy), WireUp (copy), GetMainOut (copy)
 	local PrimaryPart = Character.PrimaryPart
 	
 	if not PrimaryPart then
@@ -58,7 +61,7 @@ local function SpawnCharacterListener(Character)
 	end
 	local Attachment = Instance.new("Attachment")
 	
-	local function UpdateCFrame()
+	local function UpdateCFrame() --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: Attachment (copy)
 		local CurrentCamera = workspace.CurrentCamera
 		
@@ -66,32 +69,16 @@ local function SpawnCharacterListener(Character)
 			local Rotation = CurrentCamera.CFrame.Rotation
 			Attachment.WorldAxis = Rotation.XVector
 			Attachment.WorldSecondaryAxis = Rotation.YVector
-			
-			return
 		end
 	end
 	
-	local CurrentCamera = workspace.CurrentCamera
 	
-	if CurrentCamera then
-		local Rotation = CurrentCamera.CFrame.Rotation
-		Attachment.WorldAxis = Rotation.XVector
-		Attachment.WorldSecondaryAxis = Rotation.YVector
-	end
+	
+	UpdateCFrame()
 	local AudioListener = Instance.new("AudioListener")
 	AudioListener.Parent = Attachment
 	Attachment.Parent = PrimaryPart
-	local AudioDeviceOutput = SoundService:FindFirstChildWhichIsA("AudioDeviceOutput", true)
-	
-	if not AudioDeviceOutput then
-		local AudioDeviceOutput1 = Instance.new("AudioDeviceOutput")
-		AudioDeviceOutput1.Parent = SoundService
-		AudioDeviceOutput = AudioDeviceOutput1
-	end
-	local Wire = Instance.new("Wire")
-	Wire.SourceInstance = AudioListener
-	Wire.TargetInstance = AudioDeviceOutput
-	Wire.Parent = AudioListener
+	local _ = WireUp(AudioListener, GetMainOut())
 	local HeartbeatConnection = RunService.Heartbeat:Connect(UpdateCFrame)
 	local Connection = nil
 	Connection = Attachment.AncestryChanged:Connect(function()
@@ -106,17 +93,17 @@ end
 local Flag = false
 
 local function Initialize()
-	-- upvalues: SoundService (copy), VoiceChatService (copy), Flag (ref), LocalPlayer (copy), SpawnCharacterListener (copy)
+	-- upvalues: SoundService (copy), VoiceChatService (copy), Flag (ref), LocalPlayer (copy), SpawnCharacterListener (copy), WireUp (copy), ShouldUseCharacter (copy), ShouldUseCamera (copy)
 	if SoundService.DefaultListenerLocation == Enum.ListenerLocation.None or SoundService.DefaultListenerLocation ~= Enum.ListenerLocation.Camera and (SoundService.DefaultListenerLocation ~= Enum.ListenerLocation.Character and (SoundService.DefaultListenerLocation ~= Enum.ListenerLocation.Default or (VoiceChatService.UseAudioApi ~= Enum.AudioApiRollout.Enabled or not VoiceChatService.EnableDefaultVoice))) then return end
 	if Flag then return end
-	if SoundService.DefaultListenerLocation == Enum.ListenerLocation.Character then
+	if ShouldUseCharacter() then
 		local Character = LocalPlayer.Character
 		
 		if Character then
 			SpawnCharacterListener(Character)
 		end
 		LocalPlayer.CharacterAdded:Connect(SpawnCharacterListener)
-	elseif SoundService.DefaultListenerLocation == Enum.ListenerLocation.Camera then
+	elseif ShouldUseCamera() then
 		local AudioDeviceOutput = SoundService:FindFirstChildWhichIsA("AudioDeviceOutput", true)
 		
 		if not AudioDeviceOutput then
@@ -126,10 +113,7 @@ local function Initialize()
 		end
 		local AudioListener = Instance.new("AudioListener")
 		AudioListener.Parent = workspace.CurrentCamera
-		local Wire = Instance.new("Wire")
-		Wire.SourceInstance = AudioListener
-		Wire.TargetInstance = AudioDeviceOutput
-		Wire.Parent = AudioListener
+		local _ = WireUp(AudioListener, AudioDeviceOutput)
 	elseif SoundService.DefaultListenerLocation == Enum.ListenerLocation.Default and (VoiceChatService.UseAudioApi == Enum.AudioApiRollout.Enabled and VoiceChatService.EnableDefaultVoice) then
 		local AudioListener = Instance.new("AudioListener")
 		AudioListener.Parent = workspace.CurrentCamera

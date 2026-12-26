@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
+
+local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local Composer = require(Parent.AppBlox).Composer
@@ -15,37 +18,39 @@ return function(Frame)
 	local IsSubmitting = Frame.isSubmitting or IsIsReadOnly
 	local Elements = {}
 	
-	for LayoutOrder, option in Frame.options do
-		Elements[option.id] = ReactModule.createElement(View, {
+	for LayoutOrder, Option in Frame.options do
+		local Element = if Frame.isMultiSelect then ReactModule.createElement(FoundationModule.Checkbox, {
+			label = "",
+			Selectable = false,
+			isChecked = Option.isSelected,
+			isDisabled = IsSubmitting,
+			onActivated = Option.onActivated
+		}) elseif Option.isSelected then ReactModule.createElement(FoundationModule.Icon, {
+			name = FoundationModule.Enums.IconName.Check,
+			style = UseTokensResult.Color.Content.Emphasis,
+			testId = `AnswerForm.OptionSelected.{Option.id}`
+		}) else nil
+		local Element1 = ReactModule.createElement(List.Item, {
+			title = Option.title,
+			description = Option.description,
+			LayoutOrder = LayoutOrder,
+			testId = `AnswerForm.Option.{Option.id}`,
+			trailing = Element
+		})
+		Elements[Option.id] = ReactModule.createElement(View, {
 			tag = "col size-full-0 auto-y radius-medium",
 			LayoutOrder = LayoutOrder,
-			onActivated = option.onActivated,
+			onActivated = Option.onActivated,
 			isDisabled = IsSubmitting,
 			selection = { Selectable = not IsSubmitting }
 		}, {
 			Item = ReactModule.createElement(View, {
 				LayoutOrder = 1,
 				tag = "size-full-0 auto-y padding-x-large"
-			}, (ReactModule.createElement(List.Item, {
-				title = option.title,
-				description = option.description,
-				LayoutOrder = LayoutOrder,
-				testId = `AnswerForm.Option.{option.id}`,
-				trailing = if Frame.isMultiSelect then ReactModule.createElement(FoundationModule.Checkbox, {
-					label = "",
-					Selectable = false,
-					isChecked = option.isSelected,
-					isDisabled = IsSubmitting,
-					onActivated = option.onActivated
-				}) elseif option.isSelected then ReactModule.createElement(FoundationModule.Icon, {
-					name = FoundationModule.Enums.IconName.Check,
-					style = UseTokensResult.Color.Content.Emphasis,
-					testId = `AnswerForm.OptionSelected.{option.id}`
-				}) else nil
-			}))),
+			}, Element1),
 			Divider = ReactModule.createElement(Divider, {
 				LayoutOrder = 2,
-				testId = `AnswerForm.OptionDivider.{option.id}`
+				testId = `AnswerForm.OptionDivider.{Option.id}`
 			})
 		})
 	end
@@ -58,7 +63,7 @@ return function(Frame)
 		isDisabled = IsIsReadOnly,
 		onActivated = Frame.onStop
 	})
-	local Element1 = ReactModule.createElement(Composer, {
+	local Element2 = ReactModule.createElement(Composer, {
 		LayoutOrder = 1,
 		label = "",
 		placeholder = "",
@@ -79,7 +84,7 @@ return function(Frame)
 			top = UDim.new(0, UseTokensResult.Size.Size_150),
 			bottom = UDim.new(0, UseTokensResult.Size.Size_150)
 		}
-	}, { Input = Element1 }) else ReactModule.createElement(View, {
+	}, { Input = Element2 }) else ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y padding-large",
 		testId = "AnswerForm.Custom",
 		LayoutOrder = #Frame.options + 1,

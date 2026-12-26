@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -38,35 +41,35 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v13 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 2 then
-				NewModule.rank, v13 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.rank, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 3 then
-				NewModule.score, v13 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.score, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v13 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v13 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.id = buffer.tostring(Buffer1)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v13 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v13 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -75,18 +78,18 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.id ~= nil and self.id ~= "" then
-		t.id = self.id
+		T.id = self.id
 	end
 	if self.rank ~= nil then
-		t.rank = self.rank
+		T.rank = self.rank
 	end
 	if self.score ~= nil and self.score ~= 0 then
-		t.score = self.score
+		T.score = self.score
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -109,7 +112,7 @@ Module.descriptor = {
 	name = "LeaderboardStatsData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.LeaderboardStatsData"
 }
-local config = { LeaderboardStatsData = Module }
-TypeRegistryModule.default:register(config.LeaderboardStatsData)
+local Data = { LeaderboardStatsData = Module }
+TypeRegistryModule.default:register(Data.LeaderboardStatsData)
 
-return { LeaderboardStatsData = config.LeaderboardStatsData }
+return { LeaderboardStatsData = Data.LeaderboardStatsData }

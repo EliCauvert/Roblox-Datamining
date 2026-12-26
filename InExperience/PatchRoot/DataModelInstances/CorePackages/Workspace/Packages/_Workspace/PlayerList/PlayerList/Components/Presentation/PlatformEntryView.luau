@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local Text = require(Parent1.Foundation).Text
@@ -19,7 +22,13 @@ local Signal1 = SignalsModule.createSignal(nil)
 
 local function formatScoreCell(p1)
 	-- upvalues: FFlagPlayerListPlatformLeaderboardAbbreviateScoresModule (copy), FormatStatStringModule (copy), NumberLocalization (copy), LocalizationService (copy)
-	return if FFlagPlayerListPlatformLeaderboardAbbreviateScoresModule then FormatStatStringModule(p1) elseif p1 == nil then "-" else NumberLocalization.localize(p1, LocalizationService.RobloxLocaleId)
+	if FFlagPlayerListPlatformLeaderboardAbbreviateScoresModule then
+		return FormatStatStringModule(p1)
+	elseif p1 == nil then
+		return "-"
+	else
+		return NumberLocalization.localize(p1, LocalizationService.RobloxLocaleId)
+	end
 end
 
 local function formatRankCell(p1)
@@ -39,12 +48,20 @@ return ReactModule.memo(function(p1)
 	local ScoreLabel = p1.scoreLabel
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: IsIsHeader (copy), ScoreLabel (copy), UseSignalBindingResult (copy), formatScoreCell (upval)
-		return if IsIsHeader then ScoreLabel or "-" else UseSignalBindingResult:map(formatScoreCell)
+		if IsIsHeader then
+			return ScoreLabel or "-"
+		else
+			return UseSignalBindingResult:map(formatScoreCell)
+		end
 	end, { IsIsHeader, UseSignalBindingResult, ScoreLabel })
 	local RankHeaderText = p1.rankHeaderText
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: IsIsHeader (copy), RankHeaderText (copy), UseSignalBindingResult1 (copy), formatRankCell (upval)
-		return if IsIsHeader then RankHeaderText or "Rank" else UseSignalBindingResult1:map(formatRankCell)
+		if IsIsHeader then
+			return RankHeaderText or "Rank"
+		else
+			return UseSignalBindingResult1:map(formatRankCell)
+		end
 	end, { IsIsHeader, UseSignalBindingResult1, RankHeaderText })
 	local SizeFullTextCaptionSmallTextAlignXLeftContentMuted: string = if IsIsHeader then "size-full text-caption-small text-align-x-left content-muted" else "size-full text-body-small text-align-x-left content-default"
 	local SizeFullTextCaptionSmallTextAlignXRightContentMuted: string = if IsIsHeader then "size-full text-caption-small text-align-x-right content-muted" else "size-full text-body-small text-align-x-right content-default"
@@ -56,7 +73,11 @@ return ReactModule.memo(function(p1)
 		rowHeight = RowHeight,
 		layoutOrder = ReactModule.useMemo(function()
 			-- upvalues: p1 (copy), UseSignalBindingResult1 (copy), rankToLayoutOrder (upval)
-			return if p1.layoutOrder == nil then UseSignalBindingResult1:map(rankToLayoutOrder) else p1.layoutOrder
+			if p1.layoutOrder == nil then
+				return UseSignalBindingResult1:map(rankToLayoutOrder)
+			else
+				return p1.layoutOrder
+			end
 		end, { p1.layoutOrder, UseSignalBindingResult1 }),
 		isHighlighted = p1.isViewer == true and p1.highlightViewerRow ~= false,
 		showDivider = p1.showDivider == true,

@@ -1,20 +1,23 @@
-﻿local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
 local ExpChatMessageHistoryLayer = game:DefineFastString("ExpChatMessageHistoryLayer", "ExperienceChat.MessageHistory")
 local ExpChatHistoryMessageCountVariable = game:DefineFastString("ExpChatHistoryMessageCountVariable", "historyMessageCount")
 local ExpChatHistoryMaxAgeSecondsVariable = game:DefineFastString("ExpChatHistoryMaxAgeSecondsVariable", "historyMaxAgeSeconds")
 local ForceEnableExpChatMessageHistory = game:DefineFastFlag("ForceEnableExpChatMessageHistory", false)
 local DebugExpChatHistoryMessageCount = game:DefineFastInt("DebugExpChatHistoryMessageCount", 10)
 local DebugExpChatHistoryMaxAgeSeconds = game:DefineFastInt("DebugExpChatHistoryMaxAgeSeconds", 0)
-local Config = nil
+local Data = nil
 local Flag = false
 
 return {
 	getHistoryArm = function(p1)
-		-- upvalues: Config (ref), ExperimentCacheManager (copy), ExpChatMessageHistoryLayer (copy), ExpChatHistoryMessageCountVariable (copy), ForceEnableExpChatMessageHistory (copy), DebugExpChatHistoryMessageCount (copy), DebugExpChatHistoryMaxAgeSeconds (copy), ExpChatHistoryMaxAgeSecondsVariable (copy)
+		-- upvalues: Data (ref), ExperimentCacheManager (copy), ExpChatMessageHistoryLayer (copy), ExpChatHistoryMessageCountVariable (copy), ForceEnableExpChatMessageHistory (copy), DebugExpChatHistoryMessageCount (copy), DebugExpChatHistoryMaxAgeSeconds (copy), ExpChatHistoryMaxAgeSecondsVariable (copy)
 		if not p1 then
 			return nil
-		elseif Config then
-			return Config
+		elseif Data then
+			return Data
 		else
 			local LayerVariables = ExperimentCacheManager.default:getLayerVariables(ExpChatMessageHistoryLayer)
 			
@@ -24,12 +27,12 @@ return {
 					maxAgeSeconds = DebugExpChatHistoryMaxAgeSeconds
 				} else nil
 			else
-				Config = {
+				Data = {
 					maxCount = LayerVariables[ExpChatHistoryMessageCountVariable] or 0,
 					maxAgeSeconds = LayerVariables[ExpChatHistoryMaxAgeSecondsVariable] or 0
 				}
 				
-				return Config
+				return Data
 			end
 		end
 	end,
@@ -44,8 +47,6 @@ return {
 				-- upvalues: ExperimentCacheManager (upval), ExpChatMessageHistoryLayer (upval)
 				ExperimentCacheManager.default:logLayerExposure(ExpChatMessageHistoryLayer)
 			end)
-			
-			return
 		end
 	end
 }

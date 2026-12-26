@@ -1,4 +1,7 @@
-﻿local Squads = script:FindFirstAncestor("Squads")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.4ms ]]
+
+local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local FriendsMenuModule = require(Parent.FriendsMenu)
 local NotificationModalsManagerModule = require(Parent.NotificationModalsManager)
@@ -42,7 +45,7 @@ local InviteToSquadModule = require(Squads.Thunks.inviteToSquad)
 
 local function InviteSingleFriend() end
 
-local config = {
+local Data = {
 	buttonText = "Add",
 	preselectedUsers = nil,
 	preselectedUsersUnremovable = false,
@@ -57,13 +60,12 @@ local config = {
 local function SelectedFriendsListener(p1)
 	-- upvalues: React (copy), SelectedUsersContext (copy), FFlagEnablePartyQuickStartButton (copy), UseIsInviteButtonDisabledModule (copy)
 	local UseContextResult = React.useContext(SelectedUsersContext)
+	local SelectedFriendsSize = UseContextResult.selectedFriendsSize
 	local SelectedFriends = UseContextResult.selectedFriends
 	local UseResult = React.useCallback(function()
 		-- upvalues: FFlagEnablePartyQuickStartButton (upval), p1 (copy), SelectedFriends (copy)
 		if FFlagEnablePartyQuickStartButton and p1.onMultiInvite then
 			p1.onMultiInvite(SelectedFriends)
-			
-			return
 		else
 			p1.fallbackOnMultiInvite(SelectedFriends)
 		end
@@ -72,7 +74,7 @@ local function SelectedFriendsListener(p1)
 		p1.fallbackOnMultiInvite,
 		SelectedFriends
 	})
-	local UseIsInviteButtonDisabledModuleResult = UseIsInviteButtonDisabledModule(UseContextResult.selectedFriendsSize, UseContextResult.selectedFriends or {}, UseContextResult.preselectedUsers or {})
+	local UseIsInviteButtonDisabledModuleResult = UseIsInviteButtonDisabledModule(SelectedFriendsSize, UseContextResult.selectedFriends or {}, UseContextResult.preselectedUsers or {})
 	React.useEffect(function()
 		-- upvalues: p1 (copy), UseIsInviteButtonDisabledModuleResult (copy), UseResult (copy)
 		p1.onSelectedFriendsChanged(not UseIsInviteButtonDisabledModuleResult, UseResult)
@@ -86,8 +88,8 @@ local function SelectedFriendsListener(p1)
 end
 
 return function(p1)
-	-- upvalues: Cryo (copy), config (copy), React (copy), FocusNavigationContext (copy), SquadExternalContractContext (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), UseStoreFunction (copy), UseStyleFunction (copy), UseAppPolicyFunction (copy), UseLocalUserIdFunction (copy), UseCurrentSquadSelectorFunction (copy), UseLocalizationFunction (copy), SquadInviteSourceEnumModule (copy), EventNamesModule (copy), NotificationModalsManagerModule (copy), Images (copy), PromiseModule (copy), InviteToParentChannelModule (copy), InviteToSquadModule (copy), ConstantsModule1 (copy), SquadPromptType (copy), FocusBehaviorsModule (copy), FocusNavigationService (copy), CoreGui (copy), FriendsMenuContextWrapper (copy), InviteSingleFriend (copy), FFlagEnablePartyQuickStartButton (copy), ConstantsModule (copy), SelectedFriendsListener (copy), FriendsMenuSearch (copy), SelectedUsersScroller (copy), FriendsMenuFriendsList (copy), FriendMenuType (copy), SquadInviteFriendsButtonModule (copy)
-	local JoinResult = Cryo.Dictionary.join(config, p1)
+	-- upvalues: Cryo (copy), Data (copy), React (copy), FocusNavigationContext (copy), SquadExternalContractContext (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), UseStoreFunction (copy), UseStyleFunction (copy), UseAppPolicyFunction (copy), UseLocalUserIdFunction (copy), UseCurrentSquadSelectorFunction (copy), UseLocalizationFunction (copy), SquadInviteSourceEnumModule (copy), EventNamesModule (copy), NotificationModalsManagerModule (copy), Images (copy), PromiseModule (copy), InviteToParentChannelModule (copy), InviteToSquadModule (copy), ConstantsModule1 (copy), SquadPromptType (copy), FocusBehaviorsModule (copy), FocusNavigationService (copy), CoreGui (copy), FriendsMenuContextWrapper (copy), InviteSingleFriend (copy), FFlagEnablePartyQuickStartButton (copy), ConstantsModule (copy), SelectedFriendsListener (copy), FriendsMenuSearch (copy), SelectedUsersScroller (copy), FriendsMenuFriendsList (copy), FriendMenuType (copy), SquadInviteFriendsButtonModule (copy)
+	local JoinResult = Cryo.Dictionary.join(Data, p1)
 	local UseContextResult = React.useContext(FocusNavigationContext)
 	local UseContextResult1 = React.useContext(SquadExternalContractContext)
 	local UseDispatchResult = UseDispatchFunction()
@@ -116,24 +118,26 @@ return function(p1)
 	})
 	local UseResult1 = React.useCallback(function(p2)
 		-- upvalues: Cryo (upval), ParentChannelId (copy), SquadInviteSourceEnumModule (upval), UseContextResult1 (copy), EventNamesModule (upval)
-		UseContextResult1.fireSquadAnalytics(EventNamesModule.SquadInvite, (Cryo.Dictionary.union({
+		local UnionResult = Cryo.Dictionary.union({
 			parentChannelId = ParentChannelId,
 			source = SquadInviteSourceEnumModule.SourceSquadInvitePage
-		}, p2)))
+		}, p2)
+		UseContextResult1.fireSquadAnalytics(EventNamesModule.SquadInvite, UnionResult)
 	end, { ParentChannelId, UseContextResult1.fireSquadAnalytics })
 	local UseResult2 = React.useCallback(function(p2)
 		-- upvalues: Cryo (upval), UseLocalizationResult (copy), NotificationModalsManagerModule (upval), Images (upval)
 		local KeysResult = Cryo.Dictionary.keys(p2)
 		local DisplayName = p2[KeysResult[1]].displayName
+		local ToastTitle = if #KeysResult > 2 then UseLocalizationResult.youAddedMoreThanTwoToChat:gsub("{(.-)}", {
+			username = DisplayName,
+			userCountMinusOne = tostring(#KeysResult - 1)
+		}) elseif #KeysResult == 2 then UseLocalizationResult.youAddedTwoToChat:gsub("{(.-)}", {
+			username1 = DisplayName,
+			username2 = p2[KeysResult[2]].displayName
+		}) else UseLocalizationResult.youAddedToChat:gsub("{(.-)}", { username = DisplayName })
 		NotificationModalsManagerModule.SetUIBloxToast({
 			iconImage = Images["icons/actions/friends/friendAdd"],
-			toastTitle = if #KeysResult > 2 then UseLocalizationResult.youAddedMoreThanTwoToChat:gsub("{(.-)}", {
-				username = DisplayName,
-				userCountMinusOne = tostring(#KeysResult - 1)
-			}) elseif #KeysResult == 2 then UseLocalizationResult.youAddedTwoToChat:gsub("{(.-)}", {
-				username1 = DisplayName,
-				username2 = p2[KeysResult[2]].displayName
-			}) else UseLocalizationResult.youAddedToChat:gsub("{(.-)}", { username = DisplayName })
+			toastTitle = ToastTitle
 		})
 	end, {
 		UseLocalizationResult.youAddedMoreThanTwoToChat,
@@ -150,18 +154,18 @@ return function(p1)
 			return Set[p3] == nil
 		end)
 		
-		local function v66()
+		local function v69()
 			-- upvalues: Cryo (upval), UseGetConversationFromIdResult (upval), KeysResult (copy), UseLocalUserIdResult (upval), UseContextResult1 (upval), UseDispatchResult (upval), PromiseModule (upval), FilterResult (copy), InviteToParentChannelModule (upval), UseNavigationResult (upval), InviteToSquadModule (upval), UseCurrentSquadSelectorResult (upval), UseResult1 (upval), UseResult2 (upval), p2 (copy)
 			local FilterResult1 = Cryo.List.filter(UseGetConversationFromIdResult.participants, function(p3): boolean
 				-- upvalues: Cryo (upval), KeysResult (upval), UseLocalUserIdResult (upval)
 				return Cryo.List.find(KeysResult, (tostring(p3))) == nil and p3 ~= UseLocalUserIdResult
 			end)
-			local List = {}
+			local RemoveUserFromParentChannelResults = {}
 			
-			for _, value in ipairs(FilterResult1) do
-				table.insert(List, UseContextResult1.removeUserFromParentChannel(UseDispatchResult, UseGetConversationFromIdResult.id, value))
+			for _, Value in ipairs(FilterResult1) do
+				table.insert(RemoveUserFromParentChannelResults, UseContextResult1.removeUserFromParentChannel(UseDispatchResult, UseGetConversationFromIdResult.id, Value))
 			end
-			PromiseModule.all(List):andThen(function()
+			PromiseModule.all(RemoveUserFromParentChannelResults):andThen(function()
 				-- upvalues: FilterResult (upval), UseDispatchResult (upval), InviteToParentChannelModule (upval), FilterResult1 (copy), UseNavigationResult (upval), UseGetConversationFromIdResult (upval), InviteToSquadModule (upval), UseCurrentSquadSelectorResult (upval), UseLocalUserIdResult (upval), UseResult1 (upval), UseResult2 (upval), p2 (upval), UseContextResult1 (upval)
 				if #FilterResult > 0 then
 					UseDispatchResult(InviteToParentChannelModule({
@@ -182,8 +186,6 @@ return function(p1)
 						squadExternalContext = UseContextResult1,
 						userIds = FilterResult
 					}))
-					
-					return
 				else
 					UseNavigationResult.pop()
 				end
@@ -195,14 +197,12 @@ return function(p1)
 				hideCancelButton = false,
 				promptType = SquadPromptType.ConfirmInviteToSquad,
 				onConfirm = function()
-					-- upvalues: v66 (copy)
-					v66()
+					-- upvalues: v69 (copy)
+					v69()
 				end
 			})
-			
-			return
 		else
-			v66()
+			v69()
 		end
 	end, {
 		UseCurrentSquadSelectorResult, UseDispatchResult, UseNavigationResult,

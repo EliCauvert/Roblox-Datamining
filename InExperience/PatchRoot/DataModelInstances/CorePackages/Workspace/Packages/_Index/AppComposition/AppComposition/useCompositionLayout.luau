@@ -1,4 +1,7 @@
-﻿local AppComposition = script:FindFirstAncestor("AppComposition")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local AppComposition = script:FindFirstAncestor("AppComposition")
 local Parent = AppComposition.Parent
 local DisplayModule = require(Parent.Display)
 local FoundationModule = require(Parent.Foundation)

@@ -1,4 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -8,12 +11,12 @@ local Image = FoundationModule.Image
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 
-local function _(p1)
-	return p1.gameIcon or `rbxthumb://type=GameIcon&id={p1.universeId}&w=150&h=150`
+local function getGameIconUrl(Target) --[[ Line: 25 | Recovered 1 call inlined by the compiler ]]
+	return Target.gameIcon or `rbxthumb://type=GameIcon&id={Target.universeId}&w=150&h=150`
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), View (copy), Image (copy), Text (copy), VerifiedBadgeModule (copy)
+	-- upvalues: ReactModule (copy), View (copy), Image (copy), Text (copy), VerifiedBadgeModule (copy), getGameIconUrl (copy)
 	local TestId = p1.testId or "publish-experience-title"
 	local Target = p1.target
 	
@@ -25,7 +28,7 @@ return function(p1)
 		GameIcon = ReactModule.createElement(Image, {
 			LayoutOrder = 1,
 			tag = "size-1200-1200 radius-medium clip bg-surface-200",
-			Image = Target.gameIcon or `rbxthumb://type=GameIcon&id={Target.universeId}&w=150&h=150`,
+			Image = getGameIconUrl(Target),
 			ScaleType = Enum.ScaleType.Crop,
 			testId = `{TestId}-game-icon`
 		}),

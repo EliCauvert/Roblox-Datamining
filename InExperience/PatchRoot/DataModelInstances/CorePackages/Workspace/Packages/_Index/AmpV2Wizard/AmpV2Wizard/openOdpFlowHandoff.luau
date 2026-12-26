@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local NavigationRoduxModule = require(Parent.NavigationRodux)
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
@@ -8,7 +11,7 @@ return function(ExtraProps)
 	-- upvalues: AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationRoduxModule (copy), NavigationCommands (copy)
 	return function(p1)
 		-- upvalues: AppPage (upval), ExtraProps (copy), FFlagSignalsNavP3Dispatch (upval), NavigationRoduxModule (upval), NavigationCommands (upval)
-		local config = { name = AppPage.AmpV2Wizard, extraProps = ExtraProps }
+		local Data = { name = AppPage.AmpV2Wizard, extraProps = ExtraProps }
 		local CurrentPage = if FFlagSignalsNavP3Dispatch then NavigationRoduxModule.GetLegacyNavigationStore(false).getCurrentPage(false) else NavigationRoduxModule.Selectors.selectCurrentLegacyPage(p1:getState())
 		local ExtraProps1 = CurrentPage.extraProps
 		local OdpSessionId = if ExtraProps.flow and ExtraProps.flow.name == "OdpCheckpointResume" then ExtraProps.flow.props.odpSessionId else nil
@@ -18,20 +21,14 @@ return function(ExtraProps)
 		
 		if FFlagSignalsNavP3Dispatch then
 			if IsNameMatch then
-				NavigationCommands.fromWebView(NavigationCommands.fromLegacyPage(config), true)
-				
-				return
+				NavigationCommands.fromWebView(NavigationCommands.fromLegacyPage(Data), true)
 			else
-				NavigationCommands.down(NavigationCommands.fromLegacyPage(config), true)
-				
-				return
+				NavigationCommands.down(NavigationCommands.fromLegacyPage(Data), true)
 			end
 		elseif IsNameMatch then
-			p1:dispatch(NavigationRoduxModule.Thunks.NavigateFromWebView(config, true))
-			
-			return
+			p1:dispatch(NavigationRoduxModule.Thunks.NavigateFromWebView(Data, true))
 		else
-			p1:dispatch(NavigationRoduxModule.Thunks.NavigateDown(config, true))
+			p1:dispatch(NavigationRoduxModule.Thunks.NavigateDown(Data, true))
 		end
 	end
 end

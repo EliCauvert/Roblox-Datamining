@@ -1,8 +1,12 @@
-﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
+local RoactUtilsModule = require(Parent.RoactUtils)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local NavigationRoduxModule = require(Parent.NavigationRodux)
 local NavigateDownFunction = NavigationRoduxModule.Thunks.NavigateDown
@@ -40,6 +44,65 @@ function ViewFullProfile(p1)
 		viewFullProfileLabel = TextKeysModule.ViewFullProfile,
 		viewCommunityLabel = TextKeysModule.ViewCommunity
 	})
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: ProfileType (copy), EnumsModule (upval), UseLocalizationResult (copy), UseProfileJsonComponentModuleResult (copy)
+		if ProfileType == EnumsModule.ProfileTypes.User then
+			return UseLocalizationResult.viewFullProfileLabel
+		elseif ProfileType == EnumsModule.ProfileTypes.Community then
+			if UseProfileJsonComponentModuleResult.type == EnumsModule.ViewFullProfileTypes.Profile then
+				return UseLocalizationResult.viewFullProfileLabel
+			elseif UseProfileJsonComponentModuleResult.type == EnumsModule.ViewFullProfileTypes.Community then
+				return UseLocalizationResult.viewCommunityLabel
+			end
+		end
+		return UseLocalizationResult.viewFullProfileLabel
+	end, {
+		UseLocalizationResult,
+		if FFlagEnableGroupOverviewPane then ProfileType else nil,
+		if FFlagEnableGroupOverviewPane then UseProfileJsonComponentModuleResult.type else nil
+	})
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseProfileWrapperContextModuleResult (copy), EnumsModule (upval), ProfileType (copy), UseDispatchResult (copy), NavigateDownToViewUserProfileFunction (upval), ProfileId (copy), UseProfileJsonComponentModuleResult (copy), AppPage (upval), UrlBuilder (upval), UrlBase (upval), TextKeysModule (upval), MakeViewGroupPageModule (upval), FFlagEnableGroupSidebarSdui (upval), OpenViewGroupPageModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), NavigateDownFunction (upval)
+		UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.ViewPlayerProfileButton, {
+			absolutePosition = UseProfileWrapperContextModuleResult.sourceInfo.homepageCarouselAbsolutePosition,
+			isHomePageCarousel = UseProfileWrapperContextModuleResult.sourceInfo.source == EnumsModule.Sources.HomepageFriendsCarousel,
+			source = UseProfileWrapperContextModuleResult.sourceInfo.source,
+			isRecommendation = UseProfileWrapperContextModuleResult.sourceInfo.isRecommendation,
+			recommendationContextType = UseProfileWrapperContextModuleResult.sourceInfo.recommendationContextType,
+			recommendationRank = UseProfileWrapperContextModuleResult.sourceInfo.recommendationRank,
+			recommendationSessionId = UseProfileWrapperContextModuleResult.sourceInfo.recommendationSessionId
+		})
+		
+		if ProfileType == EnumsModule.ProfileTypes.User then
+			UseDispatchResult(NavigateDownToViewUserProfileFunction(ProfileId))
+			
+			return
+		end
+		if ProfileType == EnumsModule.ProfileTypes.Community then
+			local Data = if UseProfileJsonComponentModuleResult.type == EnumsModule.ViewFullProfileTypes.Profile then {
+				name = AppPage.GenericWebPage,
+				detail = UrlBuilder.new({ base = UrlBase.WWW, path = `profiles/{ProfileId}` })(),
+				extraProps = { titleKey = TextKeysModule.Profile }
+			} else MakeViewGroupPageModule(ProfileId, nil, if FFlagEnableGroupSidebarSdui then UseProfileWrapperContextModuleResult.sourceInfo.source else nil)
+			
+			if FFlagEnableGroupSidebarSdui then
+				OpenViewGroupPageModule(Data, UseDispatchResult)
+				
+				return
+			end
+			if FFlagSignalsNavP3Dispatch then
+				NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+				
+				return
+			end
+			UseDispatchResult(NavigateDownFunction(Data))
+		end
+	end, {
+		UseDispatchResult, ProfileId, UseProfileAnalyticsContextModuleResult,
+		UseProfileWrapperContextModuleResult,
+		if FFlagEnableGroupOverviewPane then ProfileType else nil,
+		if FFlagEnableGroupOverviewPane then UseProfileJsonComponentModuleResult.type else nil
+	})
 	
 	return ReactModule.createElement(HorizontalPageMargin, {
 		backgroundTransparency = 1,
@@ -59,65 +122,8 @@ function ViewFullProfile(p1)
 			ViewFullProfile = ReactModule.createElement(Button, {
 				buttonType = ButtonType.Secondary,
 				size = UDim2.new(1, 0, 0, ConstantsModule.CTA_BUTTON_HEIGHT),
-				onActivated = ReactModule.useCallback(function()
-					-- upvalues: UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseProfileWrapperContextModuleResult (copy), EnumsModule (upval), ProfileType (copy), UseDispatchResult (copy), NavigateDownToViewUserProfileFunction (upval), ProfileId (copy), UseProfileJsonComponentModuleResult (copy), AppPage (upval), UrlBuilder (upval), UrlBase (upval), TextKeysModule (upval), MakeViewGroupPageModule (upval), FFlagEnableGroupSidebarSdui (upval), OpenViewGroupPageModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), NavigateDownFunction (upval)
-					UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.ViewPlayerProfileButton, {
-						absolutePosition = UseProfileWrapperContextModuleResult.sourceInfo.homepageCarouselAbsolutePosition,
-						isHomePageCarousel = UseProfileWrapperContextModuleResult.sourceInfo.source == EnumsModule.Sources.HomepageFriendsCarousel,
-						source = UseProfileWrapperContextModuleResult.sourceInfo.source,
-						isRecommendation = UseProfileWrapperContextModuleResult.sourceInfo.isRecommendation,
-						recommendationContextType = UseProfileWrapperContextModuleResult.sourceInfo.recommendationContextType,
-						recommendationRank = UseProfileWrapperContextModuleResult.sourceInfo.recommendationRank,
-						recommendationSessionId = UseProfileWrapperContextModuleResult.sourceInfo.recommendationSessionId
-					})
-					
-					if ProfileType == EnumsModule.ProfileTypes.User then
-						UseDispatchResult(NavigateDownToViewUserProfileFunction(ProfileId))
-						
-						return
-					end
-					if ProfileType == EnumsModule.ProfileTypes.Community then
-						local Config = if UseProfileJsonComponentModuleResult.type == EnumsModule.ViewFullProfileTypes.Profile then {
-							name = AppPage.GenericWebPage,
-							detail = UrlBuilder.new({ base = UrlBase.WWW, path = `profiles/{ProfileId}` })(),
-							extraProps = { titleKey = TextKeysModule.Profile }
-						} else MakeViewGroupPageModule(ProfileId, nil, if FFlagEnableGroupSidebarSdui then UseProfileWrapperContextModuleResult.sourceInfo.source else nil)
-						
-						if FFlagEnableGroupSidebarSdui then
-							OpenViewGroupPageModule(Config, UseDispatchResult)
-							
-							return
-						end
-						if FFlagSignalsNavP3Dispatch then
-							NavigationCommands.down(NavigationCommands.fromLegacyPage(Config))
-							
-							return
-						end
-						UseDispatchResult(NavigateDownFunction(Config))
-					end
-				end, {
-					UseDispatchResult, ProfileId, UseProfileAnalyticsContextModuleResult,
-					UseProfileWrapperContextModuleResult,
-					if FFlagEnableGroupOverviewPane then ProfileType else nil,
-					if FFlagEnableGroupOverviewPane then UseProfileJsonComponentModuleResult.type else nil
-				}),
-				text = ReactModule.useMemo(function()
-					-- upvalues: ProfileType (copy), EnumsModule (upval), UseLocalizationResult (copy), UseProfileJsonComponentModuleResult (copy)
-					if ProfileType == EnumsModule.ProfileTypes.User then
-						return UseLocalizationResult.viewFullProfileLabel
-					elseif ProfileType == EnumsModule.ProfileTypes.Community then
-						if UseProfileJsonComponentModuleResult.type == EnumsModule.ViewFullProfileTypes.Profile then
-							return UseLocalizationResult.viewFullProfileLabel
-						elseif UseProfileJsonComponentModuleResult.type == EnumsModule.ViewFullProfileTypes.Community then
-							return UseLocalizationResult.viewCommunityLabel
-						end
-					end
-					return UseLocalizationResult.viewFullProfileLabel
-				end, {
-					UseLocalizationResult,
-					if FFlagEnableGroupOverviewPane then ProfileType else nil,
-					if FFlagEnableGroupOverviewPane then UseProfileJsonComponentModuleResult.type else nil
-				})
+				onActivated = UseResult,
+				text = UseMemoResult
 			})
 		})
 	})

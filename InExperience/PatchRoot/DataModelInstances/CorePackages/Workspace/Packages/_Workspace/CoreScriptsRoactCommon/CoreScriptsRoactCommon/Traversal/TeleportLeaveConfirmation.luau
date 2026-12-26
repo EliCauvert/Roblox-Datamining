@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("CoreScriptsRoactCommon").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script:FindFirstAncestor("CoreScriptsRoactCommon").Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
@@ -21,6 +24,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			PREVIOUS_EXPERIENCE = p1.teleportName
 		}
 	})
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: TraversalTelemetryModule (upval), p1 (copy), TeleportBackModule (upval)
+		TraversalTelemetryModule.sendTeleportConfirmationActions({ event_type = "confirm", source = p1.source })
+		TeleportBackModule(p1.placeId)
+	end, { TeleportBackModule, p1.placeId })
 	
 	return ReactModule.createElement(Dialog.Root, {
 		size = DialogSize.Small,
@@ -50,11 +58,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 					testId = "--teleport-leave-continue",
 					text = UseLocalizationResult.leaveContinueAction,
 					variant = ButtonVariant.Emphasis,
-					onActivated = ReactModule.useCallback(function()
-						-- upvalues: TraversalTelemetryModule (upval), p1 (copy), TeleportBackModule (upval)
-						TraversalTelemetryModule.sendTeleportConfirmationActions({ event_type = "confirm", source = p1.source })
-						TeleportBackModule(p1.placeId)
-					end, { TeleportBackModule, p1.placeId })
+					onActivated = UseResult
 				},
 				{
 					testId = "--teleport-leave-cancel",
